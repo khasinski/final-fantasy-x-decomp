@@ -36,8 +36,8 @@ extern Obj9394_2 *D_01B097A8;
 extern void func_01B01928(P8Task *);
 
 extern void effect_screen_shake_start(ParticleShake *, int);
-extern void func_01B09330(void *, int, float *, int);
-extern void func_01B09360(void *, int, float *, int);
+extern void effect_light_mgr_set_dir(void *, int, float *, int);
+extern void effect_light_mgr_set_color(void *, int, float *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -91,23 +91,23 @@ void func_01B01AA0(void)
 
     v2[0] = 2.4434611797332764f;
     v2[1] = -3.071779727935791f;
-    func_01B09330(s2, 2, v2, 60);
+    effect_light_mgr_set_dir(s2, 2, v2, 60);
 
     v3[0] = 0.0f;
     v3[1] = 0.0f;
     v3[2] = 0.0f;
-    func_01B09360(s2, 0, v3, 120);
-    func_01B09360(s2, 1, v3, 120);
+    effect_light_mgr_set_color(s2, 0, v3, 120);
+    effect_light_mgr_set_color(s2, 1, v3, 120);
 
     v3[0] = 0.8f;
     v3[1] = 0.8352941274642944f;
     v3[2] = 1.0f;
-    func_01B09360(s2, 2, v3, 120);
+    effect_light_mgr_set_color(s2, 2, v3, 120);
 
     v3[0] = s2->f250 * 0.5f;
     v3[1] = s2->f254 * 0.5f;
     v3[2] = s2->f258 * 0.5f;
-    func_01B09360(s2, 3, v3, 120);
+    effect_light_mgr_set_color(s2, 3, v3, 120);
 }
 
 void func_01B01D20(void)

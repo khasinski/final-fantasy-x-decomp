@@ -664,7 +664,7 @@
       "func_01B1EF20": "0x01B1EF20",
       "EgoTgts_init": "0x01B211E8",
       "func_01B212F8": "0x01B212F8",
-      "func_01B213C8": "0x01B213C8",
+      "EgoRing_detach": "0x01B213C8",
       "func_01B22798": "0x01B22798",
       "func_01B22838": "0x01B22838",
       "func_01B22940": "0x01B22940",

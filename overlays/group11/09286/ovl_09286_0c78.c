@@ -25,7 +25,7 @@ extern ShapeParticle *simple_particle_pool_alloc(void);
 extern int *particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(void *, int);
 
-void ovl_09286_0c78(void *arg0)
+void thrown_item_arc_spark_task(void *arg0)
 {
     Ovl09286State_0c78 *st = &g_ovl_state;
     P8PObj *ctx;

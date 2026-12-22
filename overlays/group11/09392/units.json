@@ -51,10 +51,10 @@
       "effect_color_flash_start": "0x01B08BD8",
       "effect_screen_shake_start": "0x01B08D48",
       "effect_screen_fade_gray_start": "0x01B09028",
-      "func_01B09260": "0x01B09260",
-      "func_01B09408": "0x01B09408",
-      "func_01B09498": "0x01B09498",
-      "func_01B094C8": "0x01B094C8"
+      "effect_light_mgr_init": "0x01B09260",
+      "effect_light_mgr_restore": "0x01B09408",
+      "effect_light_mgr_set_dir": "0x01B09498",
+      "effect_light_mgr_set_color": "0x01B094C8"
     }
   },
   {

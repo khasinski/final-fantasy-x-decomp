@@ -85,7 +85,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B09260(void *);
+extern void effect_light_mgr_init(void *);
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
@@ -93,11 +93,11 @@ extern int particle_mgr_update(void *, void *);
 extern void effect_set_party_visible(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B09408(void *);
+extern void effect_light_mgr_restore(void *);
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void func_01B094C8(void *, int, void *, int);
+extern void effect_light_mgr_set_color(void *, int, void *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_gs_set_overlay_blend_state(void);
@@ -111,7 +111,7 @@ extern void func_01B015A0(void *, void *);
 extern void pppFpIDdispOff(int);
 extern void effect_color_flash_start(void *, int);
 extern void effect_target_get_bone_pos(int, int, int, void *);
-extern void func_01B09498(void *, int, void *, int);
+extern void effect_light_mgr_set_dir(void *, int, void *, int);
 extern void effect_target_set_effect_level(int, int);
 
 void func_01B02508(P8Task *a0);
@@ -145,7 +145,7 @@ int func_01B023E8(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    func_01B09260(&D_01B09910->subD590);
+    effect_light_mgr_init(&D_01B09910->subD590);
 
     task = effect_task_alloc(func_01B025A0);
     task->group = 2;
@@ -192,7 +192,7 @@ void func_01B02610(void)
 
 void func_01B02680(void)
 {
-    func_01B09408(&D_01B09910->subD590);
+    effect_light_mgr_restore(&D_01B09910->subD590);
     effect_set_party_visible(1);
 }
 
@@ -221,7 +221,7 @@ void func_01B02730(void)
     v3[2] = zero;
     v3[1] = zero;
     v3[0] = zero;
-    func_01B094C8(&s0->subD590, 3, v3, 30);
+    effect_light_mgr_set_color(&s0->subD590, 3, v3, 30);
     effect_screen_fade_gray_start(s0->subD510, 30, 0, 1.0f, 0.5f);
 }
 
@@ -361,18 +361,18 @@ void func_01B02C00(void)
     s0->w84 = 0;
     v2[0] = 0.6981315613f;
     v2[1] = 0.0f;
-    func_01B09498(s0, 2, v2, 100);
+    effect_light_mgr_set_dir(s0, 2, v2, 100);
 
     v3[0] = 0.0f;
     v3[1] = 0.0f;
     v3[2] = 0.0f;
-    func_01B094C8(s0, 0, v3, 30);
-    func_01B094C8(s0, 1, v3, 30);
+    effect_light_mgr_set_color(s0, 0, v3, 30);
+    effect_light_mgr_set_color(s0, 1, v3, 30);
 
     v3[0] = 1.5f;
     v3[1] = 1.4f;
     v3[2] = 1.3f;
-    func_01B094C8(s0, 2, v3, 100);
+    effect_light_mgr_set_color(s0, 2, v3, 100);
     effect_target_set_effect_level(-1, 0);
 }
 
@@ -390,13 +390,13 @@ void func_01B02DA0(void)
     s1->pos.v.y = tmp;
 
     s0 = &s2->subD590;
-    func_01B09498(s0, 0, s0->sub1C0, 80);
-    func_01B09498(s0, 1, s0->sub1D0, 80);
-    func_01B09498(s0, 2, s0->sub1E0, 80);
-    func_01B094C8(s0, 0, s0->sub220, 80);
-    func_01B094C8(s0, 1, s0->sub230, 80);
-    func_01B094C8(s0, 2, s0->sub240, 80);
-    func_01B094C8(s0, 3, s0->sub250, 80);
+    effect_light_mgr_set_dir(s0, 0, s0->sub1C0, 80);
+    effect_light_mgr_set_dir(s0, 1, s0->sub1D0, 80);
+    effect_light_mgr_set_dir(s0, 2, s0->sub1E0, 80);
+    effect_light_mgr_set_color(s0, 0, s0->sub220, 80);
+    effect_light_mgr_set_color(s0, 1, s0->sub230, 80);
+    effect_light_mgr_set_color(s0, 2, s0->sub240, 80);
+    effect_light_mgr_set_color(s0, 3, s0->sub250, 80);
     effect_screen_fade_gray_start(s2->subD550, 80, 0, 0.5f, 1.0f);
     effect_target_set_effect_level(-1, 2);
 }

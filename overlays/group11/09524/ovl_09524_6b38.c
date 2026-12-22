@@ -31,7 +31,7 @@ extern void Sg_LightSetColor(int, void *);
 extern void effect_task_free(LightTask *);
 extern float angle_unwrap_signed(float, float);
 
-void ovl_09524_6b38(LightMgr_09524 *mgr)
+void effect_light_mgr_restore(LightMgr_09524 *mgr)
 {
     int i;
 
@@ -46,7 +46,7 @@ void ovl_09524_6b38(LightMgr_09524 *mgr)
     }
 }
 
-void ovl_09524_6bc8(LightMgr_09524 *mgr, int idx, float *target, int duration)
+void effect_light_mgr_set_dir(LightMgr_09524 *mgr, int idx, float *target, int duration)
 {
     LightSlot_09524 *s = &mgr->dir[idx];
 
@@ -56,7 +56,7 @@ void ovl_09524_6bc8(LightMgr_09524 *mgr, int idx, float *target, int duration)
     s->timer = duration;
 }
 
-void ovl_09524_6bf8(LightMgr_09524 *mgr, int idx, float *target, int duration)
+void effect_light_mgr_set_color(LightMgr_09524 *mgr, int idx, float *target, int duration)
 {
     LightSlot_09524 *s = &mgr->col[idx];
 
@@ -66,7 +66,7 @@ void ovl_09524_6bf8(LightMgr_09524 *mgr, int idx, float *target, int duration)
     s->timer = duration;
 }
 
-void ovl_09524_6c30(LightTask *task)
+void effect_light_mgr_task(LightTask *task)
 {
     float id[16];
     float rot[16];

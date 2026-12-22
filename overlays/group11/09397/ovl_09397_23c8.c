@@ -42,14 +42,14 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B09750(void *);
+extern void effect_light_mgr_init(void *);
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B098F8(void *);
+extern void effect_light_mgr_restore(void *);
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void effect_target_set_calc_norm(int, int);
@@ -94,7 +94,7 @@ int func_01B023C8(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    func_01B09750(D_01B09E00->sub1190);
+    effect_light_mgr_init(D_01B09E00->sub1190);
 
     task = effect_task_alloc(func_01B025B0);
     task->group = 2;
@@ -141,7 +141,7 @@ void func_01B02618(void)
 
 void func_01B02678(void)
 {
-    func_01B098F8(D_01B09E00->sub1190);
+    effect_light_mgr_restore(D_01B09E00->sub1190);
     Ch_ClutDispose(effect_target_get_handle(-1));
     effect_target_set_calc_norm(-1, 0);
     effect_target_set_draw_en_effect(-1, 0);

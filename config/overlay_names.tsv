@@ -1232,3 +1232,20 @@ overlays/group11/09559/ovl_09559_01b064e8.c	func_01B06648	scene_camera_set_ref_t
 overlays/group11/09559/ovl_09559_01b064e8.c	func_01B066C8	scene_camera_set_depth_table_until	Sets slot-0 camera depth table using remaining duration (endFrame - cam->frame)
 overlays/group11/09559/ovl_09559_01b064e8.c	func_01B06730	scene_camera_set_depth_table_eased_until	Sets slot-0 camera eased depth table using remaining duration (endFrame - cam->frame)
 overlays/group11/09559/ovl_09559_01b064e8.c	func_01B067A8	scene_camera_set_depth_lerp_until	Sets slot-0 camera linear depth ramp using remaining duration (endFrame - cam->frame)
+overlays/group11/09524/ovl_09524_6990.c	ovl_09524_6990	effect_light_mgr_init	Saves current 3 light directions and 4 light colors via Sg_LightGetDir/Color, converts dirs to pitch/yaw, and enqueues group-1 light interpolation task
+overlays/group11/09524/ovl_09524_6b38.c	ovl_09524_6b38	effect_light_mgr_restore	Restores saved 3 light directions and 4 light colors via Sg_LightSetDir/Color and frees the light manager task
+overlays/group11/09524/ovl_09524_6b38.c	ovl_09524_6bc8	effect_light_mgr_set_dir	Starts light direction interpolation on LightMgr slot idx from cur to target over duration frames
+overlays/group11/09524/ovl_09524_6b38.c	ovl_09524_6bf8	effect_light_mgr_set_color	Starts light color interpolation on LightMgr slot idx from cur to target over duration frames
+overlays/group11/09524/ovl_09524_6b38.c	ovl_09524_6c30	effect_light_mgr_task	Task interpolating 3 light directions (pitch/yaw via angle_unwrap_signed) and 4 light colors and applying via Sg_LightSetDir/Color
+overlays/group11/09525/ovl_09525_01b035d0.c	ovl_09525_01b035d0	mtx_look_dir	Builds orthonormal 4x4 basis matrix with normalized forward dir in row 2, horizontal right in row 0, and cross(v2,v0) in row 1
+overlays/group11/09473/ovl_09473_0c58.c	ovl_09473_0c58	effect_wait_ready_gated	Sg_GetCurExecFrames-gated readiness check waiting on op_et_cue_busy_check(0x2000), MsEffectReady(id,0), and MsEffectMotionLevel>0
+overlays/group11/09438/ovl_09438_01b00f28.c	func_01B00F28	effect_limit_overlay_draw	After-OT3D draw callback capturing/restoring framebuffer, pausing scene, and drawing dim + letterbox fade for overdrive limit overlays
+overlays/group11/09086/ovl_09086_01b14148.c	func_01B14148	EgoOmd_init	Initializes EgoOmd node (5 EgoOmd containers): attaches via EgoNode_attach, stores matrix/model ptrs, and sets default color 0x80808080
+overlays/group11/09086/ovl_09086_01b141e8.c	func_01B141E8	EgoOmd_visit	EgoOmd::visit (docs/ego-methods.tsv, 5 containers): multiplies view matrix with node transform and submits OMD via op1_md_draw
+overlays/group11/09114/ovl_09114_01b0fdc8.c	ovl_09114_01b0fdc8	EgoRing_visit_children	Visits EgoRing short children list via EgoVisitShortChildren
+overlays/group11/09114/ovl_09114_01b0fdc8.c	ovl_09114_01b0fe58	EgoRing_append_child	Appends a child node to EgoRing via EgoAppendChild
+overlays/group11/09114/ovl_09114_01b0fdc8.c	ovl_09114_01b0fe90	EgoRing_detach	Detaches an EgoRing child node via EgoDetachChild
+overlays/group11/09127/ovl_09127_19e8.c	func_01B019E8	ego_effect_init_with_stream	Initializes Ego battle effect scene (targets, task tag, root/chr nodes, PPP heap, OEF2 tex/sound/stream cues, and main effect task)
+overlays/group11/09286/ovl_09286_0960.c	ovl_09286_0960	thrown_item_arc_spark_scene_init	Initializes thrown item arc scene with an additional 0x80-slot simple_particle_pool for trailing sparks
+overlays/group11/09286/ovl_09286_0bc8.c	ovl_09286_0bc8	shape_draw_work_reset_packet	Identical body to shape_draw_work_reset_packet: calls shape_draw_work_reset() and resets packet write pointer
+overlays/group11/09286/ovl_09286_0c78.c	ovl_09286_0c78	thrown_item_arc_spark_task	Task animating thrown item along quadratic Bezier arc while spawning 4 spark particles per frame from simple_particle_pool_alloc

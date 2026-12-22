@@ -22,8 +22,8 @@ extern void func_01B01920(P8Task *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
-extern void func_01B08368(void *, int, float *, int);
-extern void func_01B08338(void *, int, float *, int);
+extern void effect_light_mgr_set_color(void *, int, float *, int);
+extern void effect_light_mgr_set_dir(void *, int, float *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -62,22 +62,22 @@ void func_01B01E40(void)
     v3[2] = zero;
     v3[1] = zero;
     v3[0] = zero;
-    func_01B08368(s0, 3, v3, 30);
+    effect_light_mgr_set_color(s0, 3, v3, 30);
 
     v2[1] = zero;
     v2[0] = 2.268928050994873f;
-    func_01B08338(s0, 2, v2, 100);
+    effect_light_mgr_set_dir(s0, 2, v2, 100);
 
     v3[0] = zero;
     v3[1] = zero;
     v3[2] = zero;
-    func_01B08368(s0, 0, v3, 100);
-    func_01B08368(s0, 1, v3, 100);
+    effect_light_mgr_set_color(s0, 0, v3, 100);
+    effect_light_mgr_set_color(s0, 1, v3, 100);
 
     v3[0] = 1.3f;
     v3[1] = 1.3f;
     v3[2] = 1.3f;
-    func_01B08368(s0, 2, v3, 100);
+    effect_light_mgr_set_color(s0, 2, v3, 100);
 
     effect_screen_fade_gray_start(s1->sub310, 60, 0, 1.0f, 0.5f);
     effect_task_enqueue(effect_task_alloc(func_01B01920));

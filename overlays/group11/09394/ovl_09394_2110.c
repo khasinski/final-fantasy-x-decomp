@@ -29,8 +29,8 @@ typedef struct {
 extern Obj9394_3 *D_01B097A8;
 
 extern void effect_target_get_bone_pos(int, int, int, void *);
-extern void func_01B09330(void *, int, void *, int);
-extern void func_01B09360(void *, int, void *, int);
+extern void effect_light_mgr_set_dir(void *, int, void *, int);
+extern void effect_light_mgr_set_color(void *, int, void *, int);
 
 void func_01B02110(void)
 {
@@ -53,12 +53,12 @@ void func_01B021E0(void)
     Obj9394_3 *s1 = D_01B097A8;
     u8 *s0 = s1->subC30;
 
-    func_01B09330(s0, 0, s1->subDF0, 30);
-    func_01B09330(s0, 1, s1->subE00, 30);
-    func_01B09330(s0, 2, s1->subE10, 30);
-    func_01B09360(s0, 0, s1->subE50, 30);
-    func_01B09360(s0, 1, s1->subE60, 30);
-    func_01B09360(s0, 2, s1->subE70, 30);
-    func_01B09360(s0, 3, s1->subE80, 30);
+    effect_light_mgr_set_dir(s0, 0, s1->subDF0, 30);
+    effect_light_mgr_set_dir(s0, 1, s1->subE00, 30);
+    effect_light_mgr_set_dir(s0, 2, s1->subE10, 30);
+    effect_light_mgr_set_color(s0, 0, s1->subE50, 30);
+    effect_light_mgr_set_color(s0, 1, s1->subE60, 30);
+    effect_light_mgr_set_color(s0, 2, s1->subE70, 30);
+    effect_light_mgr_set_color(s0, 3, s1->subE80, 30);
     effect_screen_fade_gray_start(s1->subBF0, 30, 0, 0.5f, 1.0f);
 }

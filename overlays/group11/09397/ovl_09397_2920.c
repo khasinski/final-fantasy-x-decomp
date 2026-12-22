@@ -47,8 +47,8 @@ extern int D_01B00708[];
 extern Obj9397_B *D_01B09E00;
 extern void func_01B02788(P8Task *);
 
-extern void func_01B099B8(void *, int, float *, int);
-extern void func_01B09988(void *, int, float *, int);
+extern void effect_light_mgr_set_color(void *, int, float *, int);
+extern void effect_light_mgr_set_dir(void *, int, float *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern Spawn9397 *particle_obj_pool_alloc(void);
@@ -85,18 +85,18 @@ void func_01B02920(void)
     v3[0] = 0.0f;
     v3[1] = 0.0f;
     v3[2] = 0.0f;
-    func_01B099B8(s5, 0, v3, 1);
-    func_01B099B8(s5, 1, v3, 1);
-    func_01B099B8(s5, 3, v3, 1);
+    effect_light_mgr_set_color(s5, 0, v3, 1);
+    effect_light_mgr_set_color(s5, 1, v3, 1);
+    effect_light_mgr_set_color(s5, 3, v3, 1);
 
     v3[0] = 1.0f;
     v3[1] = 0.8196078539f;
     v3[2] = 0.6823529601f;
-    func_01B099B8(s5, 2, v3, 1);
+    effect_light_mgr_set_color(s5, 2, v3, 1);
 
     v2[0] = -1.500983119f;
     v2[1] = 0.0f;
-    func_01B09988(s5, 2, v2, 1);
+    effect_light_mgr_set_dir(s5, 2, v2, 1);
 }
 
 void func_01B02AF0(void)
