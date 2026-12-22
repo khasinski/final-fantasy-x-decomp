@@ -49,7 +49,7 @@ int func_01B03D48(void)
     op_oef2_tex_clut_cue_multi(D_01B00708, 0, 1000, 2);
     func_002944B0(D_01B00708, 0, 1000, 2);
     func_01B03CF0(D_01B015C0);
-    r = func_001BB3F0(D_01B00724, D_01B00730, &out, &out, &out);
+    r = MsGetDamageInfo(D_01B00724, D_01B00730, &out, &out, &out);
     MsEffectSetCameraBuf(0, (r - 1) * 85 + 292);
     func_0029A878();
     return 0;

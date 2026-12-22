@@ -117,7 +117,7 @@ void ovl_09662_3f28(void **arg)
     case 10:
         ctx->total = 0;
         for (i = 0; i < b10->count; i++) {
-            int n = func_001BB3F0(g_4f4, *(int *)(b10->items[i] + 84), &dummy, &dummy, &dummy);
+            int n = MsGetDamageInfo(g_4f4, *(int *)(b10->items[i] + 84), &dummy, &dummy, &dummy);
             ctx->counts[i] = n;
             ctx->total += n;
         }

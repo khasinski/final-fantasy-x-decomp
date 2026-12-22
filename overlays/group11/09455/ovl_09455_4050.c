@@ -124,7 +124,7 @@ void ovl_09455_4050(OvlTask_09455_4050 *task)
     case 10:
         st->w44 = 0;
         for (i = 0; i < g9d0->count; i++) {
-            r = func_001BB3F0(g_4f4, *(int *)((u8 *)g9d0 + i * sizeof(OvlItem_09455_4050) + 0x74), &tmp, &tmp, &tmp);
+            r = MsGetDamageInfo(g_4f4, *(int *)((u8 *)g9d0 + i * sizeof(OvlItem_09455_4050) + 0x74), &tmp, &tmp, &tmp);
             st->arr48[i] = r;
             st->w44 += r;
         }

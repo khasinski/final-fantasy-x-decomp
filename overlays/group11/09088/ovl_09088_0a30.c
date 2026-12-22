@@ -36,7 +36,7 @@ void func_01B00A30(int a0_in)
             int n;
             ctx->ids[i] = id;
             ctx->byId.objects[id] = func_01B01BF0(id);
-            n = func_001BB3F0(a0, id, pa, pb, pc);
+            n = MsGetDamageInfo(a0, id, pa, pb, pc);
             pc[1] = n; /* hits follows the third damage output. */
             sum += n;
             pb += 4;

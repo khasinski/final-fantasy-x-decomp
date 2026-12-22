@@ -32,7 +32,7 @@ extern s32 D_01B00730;
 void func_01B1CC08(SCC08Obj *a0, SCC08Src *a1)
 {
     void *m[4];
-    u8 buf[0x10];
+    s32 buf[4];
     s32 i;
     float total_f;
 
@@ -49,7 +49,7 @@ void func_01B1CC08(SCC08Obj *a0, SCC08Src *a1)
     for (i = 0; i < a1->count; i++) {
         SCC08Item *it = &a1->items[i];
         s32 n;
-        n = func_001BB3F0(D_01B00730, it->s74, buf, buf, buf) - 2;
+        n = MsGetDamageInfo(D_01B00730, it->s74, buf, buf, buf) - 2;
         a0->lens[i] = n;
         a0->total += n;
     }

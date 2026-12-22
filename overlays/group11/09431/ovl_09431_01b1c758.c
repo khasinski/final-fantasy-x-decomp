@@ -119,7 +119,7 @@ void ovl_09431_01b1c758(ObjC758 *s3, SubC758_S6 *s6, SubC758_S5 *s5, void *s7)
 
     s3->w28 = 0;
     for (i = 0; i < s5->count; i++) {
-        s3->w2C[i] = func_001BB3F0(g_ptr_0730, *(s32 *)((u8 *)s5 + i * 0xA0 + 0x74), &dummy, &dummy, &dummy) - 2;
+        s3->w2C[i] = MsGetDamageInfo(g_ptr_0730, *(s32 *)((u8 *)s5 + i * 0xA0 + 0x74), &dummy, &dummy, &dummy) - 2;
         s3->w28 += s3->w2C[i];
     }
 
