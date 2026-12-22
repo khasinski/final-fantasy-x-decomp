@@ -5,7 +5,7 @@
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
-#include "vu0.h"
+#include "opu_vu0.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_entry.h"
@@ -743,17 +743,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         break;
     case 0xB000:
         Ch_GetVel(owu_chr_hd[sub->characterId], th->result.values[0]);
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "vmul.xyz $vf31, $vf31, $vf31\n"
-                         "vaddy.x  $vf31, $vf31, $vf31y\n"
-                         "vaddz.x  $vf31, $vf31, $vf31z\n"
-                         "vsqrt    Q, $vf31x\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf31, $vf0, Q\n"
-                         "sqc2     $vf31, 0x10(%0)"
-                         :
-                         : "r"(th)
-                         : "memory");
+        OPU_LENGTH_XYZ(th);
         f = th->result.vectors[1].x;
         switch (th->flags & 0xF00) {
         case 0x000:

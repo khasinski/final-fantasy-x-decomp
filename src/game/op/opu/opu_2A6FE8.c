@@ -7,7 +7,7 @@
 #include "ffx/gs_env.h"
 #include "ffx/oef2_range.h"
 #include "ffx/model_draw.h"
-#include "vu0.h"
+#include "opu_vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/particle_light.h"
@@ -15,6 +15,16 @@
 #include "ffx/particle_vector.h"
 #include "ffx/status_history.h"
 #include "ffx/platform_cd.h"
+
+VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
+VU0_CHECK_OFFSET(MdcBreakWork, center, 0x10);
+VU0_CHECK_OFFSET(MdcBreakPiece, uv0, 0x30);
+VU0_CHECK_OFFSET(MdcBreakPiece, centroid, 0x60);
+VU0_CHECK_OFFSET(MdcBreakPiece, direction, 0x70);
+VU0_CHECK_OFFSET(MdcBreakPiece, distance, 0x7C);
+VU0_CHECK_OFFSET(MdcBreakPiece, rotation, 0x90);
+VU0_CHECK_OFFSET(MdcBreakPiece, spin, 0xA0);
+VU0_CHECK_OFFSET(MdcBreakPiece, xB0, 0xB0);
 
 s8 Ch_ModelGetHide(Chr *chr, int i);
 int Ch_ModelCalcSizeEffectPacket(Chr *chr, int i);
@@ -293,7 +303,7 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
     out->params = prm;
     out->center = *center;
     out->model = mdc;
-    __asm__ volatile("lqc2 $vf12, 0(%0)" : : "r"(center) : "memory");
+    OPU_BREAK_SET_CENTER(center);
     e = out->pieces;
     ent = mdc->entries;
     for (i = 0; i < mdc->count; i++, ent++) {
@@ -305,13 +315,7 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
         MdcTriangle *t;
 
         op_mul_m(mtx, m, ent->mat);
-        __asm__ volatile("lqc2     $vf16, 0x0(%0)\n"
-                         "lqc2     $vf17, 0x10(%0)\n"
-                         "lqc2     $vf18, 0x20(%0)\n"
-                         "lqc2     $vf19, 0x30(%0)"
-                         :
-                         : "r"(mtx)
-                         : "memory");
+        OPU_BREAK_SET_MATRIX(mtx);
         obj = mdcModel(ent);
         w8 = obj->va;
         h = mdcTriangleGroups(obj);
@@ -346,18 +350,7 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
                     w1 = t->uv[1];
                     w2 = t->uv[2];
                     __asm__("" : : "r"(w0), "r"(w1), "r"(w2)); /* DEBT(ORDER): load all three UV pairs before unpacking */
-                    __asm__ volatile("pextlh %0, $0, %1" : "=r"(w0) : "r"(w0));
-                    __asm__ volatile("pextlh %0, $0, %1" : "=r"(w1) : "r"(w1));
-                    __asm__ volatile("pextlh %0, $0, %1" : "=r"(w2) : "r"(w2));
-                    __asm__ volatile("qmtc2.ni %0, $vf28" : : "r"(w0));
-                    __asm__ volatile("qmtc2.ni %0, $vf29" : : "r"(w1));
-                    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(w2));
-                    __asm__ volatile("vitof12.xyzw $vf28, $vf28");
-                    __asm__ volatile("vitof12.xyzw $vf29, $vf29");
-                    __asm__ volatile("vitof12.xyzw $vf30, $vf30");
-                    __asm__ volatile("sqc2 $vf28, 0x30(%0)" : : "r"(e) : "memory");
-                    __asm__ volatile("sqc2 $vf29, 0x40(%0)" : : "r"(e) : "memory");
-                    __asm__ volatile("sqc2 $vf30, 0x50(%0)" : : "r"(e) : "memory");
+                    OPU_BREAK_UNPACK_UV(e, w0, w1, w2);
                     {
                         float x0, y0, z0;
                         float x1, y1, z1;
@@ -395,46 +388,7 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
                         e->vertices[2][1] = y2 - cy;
                         e->vertices[2][2] = z2 - cz;
                     }
-                    __asm__ volatile("lqc2     $vf24, 0x60(%0)\n"
-                                     "lqc2     $vf25, 0x0(%0)\n"
-                                     "lqc2     $vf26, 0x10(%0)\n"
-                                     "lqc2     $vf27, 0x20(%0)\n"
-                                     "vmulax.xyzw ACC, $vf16, $vf24x\n"
-                                     "vmadday.xyzw ACC, $vf17, $vf24y\n"
-                                     "vmaddaz.xyzw ACC, $vf18, $vf24z\n"
-                                     "vmaddw.xyzw $vf28, $vf19, $vf0w\n"
-                                     "vmulax.xyzw ACC, $vf16, $vf25x\n"
-                                     "vmadday.xyzw ACC, $vf17, $vf25y\n"
-                                     "vmaddaz.xyzw ACC, $vf18, $vf25z\n"
-                                     "vmaddw.xyzw $vf29, $vf0, $vf25w\n"
-                                     "vmulax.xyzw ACC, $vf16, $vf26x\n"
-                                     "vmadday.xyzw ACC, $vf17, $vf26y\n"
-                                     "vmaddaz.xyzw ACC, $vf18, $vf26z\n"
-                                     "vmaddw.xyzw $vf30, $vf0, $vf26w\n"
-                                     "vmulax.xyzw ACC, $vf16, $vf27x\n"
-                                     "vmadday.xyzw ACC, $vf17, $vf27y\n"
-                                     "vmaddaz.xyzw ACC, $vf18, $vf27z\n"
-                                     "vmaddw.xyzw $vf31, $vf0, $vf27w\n"
-                                     "sqc2     $vf28, 0x60(%0)\n"
-                                     "sqc2     $vf29, 0x0(%0)\n"
-                                     "sqc2     $vf30, 0x10(%0)\n"
-                                     "sqc2     $vf31, 0x20(%0)\n"
-                                     "vsub.xyz $vf30, $vf28, $vf12\n"
-                                     "vmul.xyz $vf31, $vf30, $vf30\n"
-                                     "vaddy.x  $vf31, $vf31, $vf31y\n"
-                                     "vaddz.x  $vf31, $vf31, $vf31z\n"
-                                     "vsqrt    Q, $vf31x\n"
-                                     "vwaitq\n"
-                                     "vmulq.w  $vf31, $vf0, Q\n"
-                                     "vdiv     Q, $vf0w, $vf31w\n"
-                                     "vwaitq\n"
-                                     "vmulq.xyz $vf31, $vf30, Q\n"
-                                     "sqc2     $vf31, 0x70(%0)\n"
-                                     "sq       $0, 0xB4(%0)\n"
-                                     "sq       $0, 0x90(%0)"
-                                     :
-                                     : "r"(e)
-                                     : "memory");
+                    OPU_BREAK_PLACE_PIECE(e);
                     j++;
                     t++;
                     a = prm->radialSpeed;
@@ -467,45 +421,6 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
 }
 
 
-/* OP_MDC_BREAK_DRAW_PIECE alternates two 0x800-byte DMA buffers. */
-typedef struct {
-    Vec4 viewLocal[4];
-    Vec4 viewPiece[4];
-    Vec4 identity[4];
-    u8 reservedC0[0x140];
-    s32 processed;
-    s32 pieces;
-    u32 batchPieces;
-    u8 reserved20C[0x14];
-    u32 packingMasks[2][4];
-    void *base;
-    void *cursor;
-    u32 bufferIndex;
-} MdcBreakContext;
-
-typedef struct {
-    u64 dma[2];
-    u64 gif[2];
-    struct {
-        u32 value;
-        u32 high;
-        u64 reg;
-    } alpha;
-    u_long128 test;
-    u_long128 zbuf;
-    GsAdPacket clamp;
-} MdcBreakSetup;
-
-typedef struct {
-    Qword buffers[2][128];
-    MdcBreakSetup setup;
-    u8 reserved1060[0xA0];
-    Qword pieceTag;
-    u8 reserved1110[0x2F0];
-    MdcBreakContext context;
-    u8 reserved1650[0x1B0];
-} MdcBreakScratch;
-
 #include "opu_mdc_break_vu0.h"
 
 void *op_spr_alloc(int size);
@@ -536,13 +451,7 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
                 e->verticalSpeed += e->verticalAccel;
                 e->distance += e->radialSpeed;
                 e->verticalOffset += e->verticalSpeed;
-                __asm__ volatile("lqc2     $vf24, 0x90(%0)\n"
-                                 "lqc2     $vf25, 0xA0(%0)\n"
-                                 "vadd.xyz $vf31, $vf24, $vf25\n"
-                                 "sqc2     $vf31, 0x90(%0)"
-                                 :
-                                 : "r"(e)
-                                 : "memory");
+                OPU_BREAK_SPIN(e);
                 frames = e->framesLeft - 1;
                 if (frames <= 0) {
                     frames = 0;
@@ -599,16 +508,7 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
         }
 
         for (i = 0; i < work->count; i++, e++) {
-            __asm__ volatile("lqc2     $vf24, 0x10(%0)\n"
-                             "lqc2     $vf25, 0x70(%1)\n"
-                             "lqc2     $vf26, 0xB0(%1)\n"
-                             "vmulw.xyz $vf25, $vf25, $vf25w\n"
-                             "vadd.xyz $vf31, $vf24, $vf25\n"
-                             "vadd.y   $vf31, $vf31, $vf26\n"
-                             "sqc2     $vf31, 0x60(%1)"
-                             :
-                             : "r"(work), "r"(e)
-                             : "memory");
+            OPU_BREAK_MOVE(e, work);
             if (e->centroid[1] >= work->ground) {
                 e->verticalSpeed = -e->verticalSpeed;
             }
@@ -750,8 +650,7 @@ void opus_mdc_rec_init(OpWeaponTrail *l, int history, int subdivisions, int segm
             } \
             { \
                 u8 *src = (u8 *)&s->history[idx]; \
-                MMI_ASM_LQ_NM(2, offset, src); \
-                MMI_ASM_SQ_NM(2, 0, dst); \
+                OPU_COPY_TRAIL_POINT(dst, src, offset); \
                 (reg3) = idx + 1; \
                 idx = (s16)(reg3); \
             } \
@@ -772,13 +671,7 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
     s16 n0 = s->sampleCount;
 
     e += (s16)(n0 % n2);
-    __asm__ volatile("lq       $2, 0(%0)\n"
-                     "sq       $2, 0(%1)\n"
-                     "lq       $2, 0(%2)\n"
-                     "sq       $2, 0x10(%1)"
-                     :
-                     : "r"(a1), "r"(e), "r"(a2)
-                     : "$2", "memory");
+    OPU_STORE_TRAIL_PAIR(e, a1, a2);
     s->visiblePairs = 0;
     e->second[3] = 1.0f;
     e->first[3] = 1.0f;
@@ -2089,11 +1982,11 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         u8 *base;
         /* DEBT(FAKE): the table address is materialised again here (not shared with the first loop) */
         /* DEBT(ORDER): empty asm statements keep the statement order of the original */
-        __asm__("lui %0, %%hi(eff_sin_t)" : "=r"(t));
+        MIPS_HI(t, eff_sin_t);
         f9 = B->params[1].xyz[0];
         f8 = B->params[1].xyz[1];
         __asm__("");
-        __asm__("addiu %0, %1, %%lo(eff_sin_t)" : "=r"(sinb) : "r"(t));
+        MIPS_LO(sinb, t, eff_sin_t);
         __asm__("" : "+r"(vertexOffset) : "r"(sinb)); /* DEBT(FAKE): keeps out + vertexOffset from being shared across the sections */
         g3 = B->params[0].xyz[0];
         i = 0;
@@ -2118,16 +2011,7 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
             c = sinb[n];
             c2 = c * c;
             /* DEBT(FAKE): the square root is moved to $f5 and never read; one instruction, no C equivalent */
-            __asm__ volatile("mfc1     %0, %1\n"
-                             "qmtc2.ni %0, $vf31\n"
-                             "vsqrt    Q, $vf31x\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf31, $vf0, Q\n"
-                             "qmfc2.ni %0, $vf31\n"
-                             "mtc1     %0, $f5"
-                             : "=r"(bits)
-                             : "f"(c2)
-                             : "$f5");
+            OPU_UNUSED_SQRT(c2, bits);
             one = 1.0f;
             for (j = ENC_SECTORS; j >= 0; j--) {
                 q->z = y;
@@ -2336,13 +2220,7 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
                     __asm__ volatile("" : "+r"(col), "+f"(f9)); /* DEBT(ORDER): prevent loop.c from hoisting 0x808080 */
                     col |= al;
                     /* DEBT(FAKE): orig emits andi+dsll (64-bit u64); plain C p->color[0..3] narrows col and interleaves mul.s */
-                    __asm__ volatile("sw       %0, 0(%1)\n"
-                                     "sw       %0, 4(%1)\n"
-                                     "sw       %0, 8(%1)\n"
-                                     "sw       %0, 12(%1)"
-                                     :
-                                     : "r"(col), "r"(p)
-                                     : "memory");
+                    MIPS_FILL_4W(p, col);
                     x = c0 * f9;
                     y = s0 * f9;
                     f8 += d;
@@ -2599,12 +2477,7 @@ void opus_encount4_init(EncModels *p_arg, Oef2Hdr *res, OpusPool *p324, ScriptSu
             }
         }
 
-        __asm__ volatile("sq       $0, 0(%0)\n"
-                         "sq       $0, 0(%1)\n"
-                         "sq       $0, 0(%2)"
-                         :
-                         : "r"(&p->displacement), "r"(&p->velocity), "r"(&p->acceleration)
-                         : "memory");
+        MMI_ZERO_3Q(&p->displacement, &p->velocity, &p->acceleration);
         p->spin[0] = op_random_min_ratio(16.0f, 0.5f);
         i = i_next;
         p->spin[1] = op_random_min_ratio(16.0f, 0.5f);
@@ -3213,6 +3086,7 @@ typedef struct MimicPart {
     float pos[4];               /* pos[3] restores v30[1] when motion stops */
     u8 mat[0x40];
 } MimicPart;
+VU0_CHECK_OFFSET(MimicPart, pos, 0x10);
 
 typedef struct OpuMimicWork {
     OpCharacterStatus *srcEntry;
@@ -3265,8 +3139,7 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
         parts[idx].modelIdx = (s32)t->params[1].xyz[0];
         parts[idx].boneIdx = (s32)t->params[1].w;
         parts[idx].sub = t;
-        __asm__ volatile("lq %0, 0x30(%1)" : "=r"(q) : "r"(t));
-        __asm__ volatile("sq %0, 0x10(%1)" : : "r"(q), "r"(&parts[idx]) : "memory");
+        OPU_COPY_PARAM_TO_PART(&parts[idx], t, q);
         parts[idx].pos[3] = 0.0f;
         m->numParts++;
         p += 2;
@@ -3439,19 +3312,9 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     {
         u32 v;
         r7p = (u8 *)sub;
-        __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(thread) : "memory");
+        OPU_COLOR_LOAD_RESULT(thread);
         v = 0x437F0000;
-        __asm__ volatile("ctc2.ni  %0, $vi21\n"
-                         "vsub.xyzw $vf30, $vf0, $vf0\n"
-                         "vminii.xyzw $vf31, $vf31, I\n"
-                         "vmax.xyzw $vf31, $vf31, $vf30\n"
-                         "vftoi0.xyzw $vf31, $vf31"
-                         :
-                         : "r"(v));
-        __asm__ volatile("qmfc2.ni %0, $vf31\n"
-                         "ppach    %0, $0, %0\n"
-                         "ppacb    %0, $0, %0"
-                         : "=r"(v));
+        OPU_COLOR_PACK_IN_PLACE(v);
         ((ScriptSub *)r7p)->data.draw.color.word = v;
     }
     {

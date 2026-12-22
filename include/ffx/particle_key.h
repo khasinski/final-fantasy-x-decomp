@@ -2,23 +2,13 @@
 #define FFX_PARTICLE_KEY_H
 
 #include "ffx/types.h"
+#include "vu0.h"
 
 /* VU0 macro-mode RNG: returns a uniform float in [0, 1). */
 static inline float particleKeyRandom(void) {
     float a;
 
-    __asm__ volatile(
-        "addi     $8, $0, -1\n\t"
-        "qmtc2.ni $8, $vf2\n\t"
-        "vrxor    R, $vf2x\n\t"
-        "vitof0.x $vf2, $vf2\n\t"
-        "vrnext.x $vf1, R\n\t"
-        "vadd.x   $vf1, $vf1, $vf2\n\t"
-        "qmfc2.ni %0, $vf1"
-        : "=r"(a)
-        :
-        : "$8"
-    );
+    VU0_RAND_UNIT(a);
     return a;
 }
 

@@ -299,18 +299,7 @@ void abmap_draw_shape(u8 *arg0, float x, float y, float z)
     MMI_ZERO_MAT4(m2);
     mats[2][3][2] = z;
     mats[2][3][3] = 1.0f;
-    __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0\n"
-                     "vadd.w   $vf4, $vf4, $vf0\n"
-                     "vmr32.xyzw $vf5, $vf4\n"
-                     "vmr32.xyzw $vf6, $vf5\n"
-                     "vmr32.xyzw $vf7, $vf6\n"
-                     "sqc2     $vf4, 0x30(%0)\n"
-                     "sqc2     $vf5, 0x20(%0)\n"
-                     "sqc2     $vf6, 0x10(%0)\n"
-                     "sqc2     $vf7, 0(%0)"
-                     :
-                     : "r"(mat)
-                     : "memory");
+    VU0_UNIT_MATRIX_VF4(mat);
     mats[1][3][0] = x + 1792.0f;
     mats[1][3][1] = y + 1840.0f;
     {

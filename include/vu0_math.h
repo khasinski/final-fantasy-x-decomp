@@ -312,4 +312,104 @@ static inline float vu0m_rand_unit(void)
     return vu0m_float((s32)(r | 0x3F800000)) - 1.0f;
 }
 
+/* ---- added with the conversion of src/game/op/opp, src/game/op/opu, src/game/abm and src/game/particle ---- */
+
+/* the four bytes of v as four words, lowest first */
+static inline u_long128 vu0m_expand_u8x4(u32 v)
+{
+    u32 w[4];
+    u_long128 q;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        w[i] = v >> (i * 8) & 0xFF;
+    }
+    __builtin_memcpy(&q, w, sizeof(q));
+    return q;
+}
+
+/* v.xyz / length, w kept */
+static inline Vu0Vec vu0m_normalizev(Vu0Vec v)
+{
+    return vu0m_scalev(v, vu0m_div(1.0f, vu0m_len3v(v)), 3);
+}
+
+/* the first n lanes limited to lo..hi */
+static inline Vu0Vec vu0m_clampv(Vu0Vec v, float lo, float hi, int n)
+{
+    int i;
+
+    for (i = 0; i < n; i++) {
+        v.f[i] = v.f[i] < hi ? v.f[i] : hi;
+        v.f[i] = v.f[i] > lo ? v.f[i] : lo;
+    }
+    return v;
+}
+
+/* next number of the VU0 generator, in [1, 2) */
+static inline float vu0m_rand_next(void)
+{
+    u32 r = vu0_regs.r;
+
+    r = ((r << 1) ^ ((r >> 4) & 1) ^ ((r >> 22) & 1)) & 0x7FFFFF;
+    vu0_regs.r = r;
+    return vu0m_float((s32)(r | 0x3F800000));
+}
+
+/* four bytes as four words, and the low bytes of four words */
+static inline Vu0Vec vu0m_unpack_u8x4(u32 bytes)
+{
+    Vu0Vec v;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        v.u[i] = bytes >> (i * 8) & 0xFF;
+    }
+    return v;
+}
+
+static inline u32 vu0m_pack_u8x4(Vu0Vec v)
+{
+    return (v.u[0] & 0xFF) | (v.u[1] & 0xFF) << 8 | (v.u[2] & 0xFF) << 16 | (v.u[3] & 0xFF) << 24;
+}
+
+/* a colour of four floats 0..255 as four bytes */
+static inline u32 vu0m_pack_color(Vu0Vec color)
+{
+    return vu0m_pack_u8x4(vu0m_ftoiv(vu0m_clampv(color, 0.0f, 255.0f, 4), 0, 4));
+}
+
+/* next number of the VU0 generator, in [1, 2). The generator is then seeded with the mantissa of that number - 1.8872... */
+static inline float vu0m_rand_reseed(void)
+{
+    float next = vu0m_rand_next();
+
+    vu0_regs.r = (u32)vu0m_bits(next - vu0m_float(0x3FF19120)) & 0x7FFFFF;
+    return next;
+}
+
+/* d.xyz = a.xyz, d.w stays */
+static inline void vu0m_store3(void *d, Vu0Vec a)
+{
+    __builtin_memcpy(d, &a, 12);
+}
+
+/* d.xy = a.xy, d.zw stay */
+static inline void vu0m_store2(void *d, Vu0Vec a)
+{
+    __builtin_memcpy(d, &a, 8);
+}
+
+/* |v.xy| */
+static inline float vu0m_len_xy(Vu0Vec v)
+{
+    return vu0m_sqrt(v.f[0] * v.f[0] + v.f[1] * v.f[1]);
+}
+
+static inline float vu0m_max(float a, float b) { return a > b ? a : b; }
+
+/* d = the 16 bytes of a, for a variable d of 128 bits; a shorter d gets the first bytes */
+#define VU0M_SET_VEC(d, a) \
+    ((d) = ({ Vu0Vec _a = (a); __typeof__(d) _d; __builtin_memcpy(&_d, &_a, sizeof(_d)); _d; }))
+
 #endif /* VU0_MATH_H */

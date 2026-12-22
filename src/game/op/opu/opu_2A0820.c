@@ -7,6 +7,10 @@
 #include "ffx/particle_light.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_packed_resource.h"
+#include "opu_vu0.h"
+
+VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
+VU0_CHECK_OFFSET(AnimWork, finishArgs, 0x40);
 
 ScriptSub *opus_osu_set(OpusPool *p, ScriptSub *arg, u16 *pc, int key)
 {
@@ -580,20 +584,6 @@ u16 *opu_alpha(ScriptThread *th, u16 *pc) {
     return pc + 2;
 }
 
-#include "vu0.h"
-
-#define OPU_PACK_COLOR(rgba, sub) do { \
-    VU0_LQC2(31, 0x40, sub); \
-    VU0_CTC2_NI(21, 0x437F0000); \
-    VU0_OP("vsub.xyzw $vf30, $vf0, $vf0"); \
-    VU0_OP("vminii.xyzw $vf31, $vf31, I"); \
-    VU0_OP("vmax.xyzw $vf31, $vf31, $vf30"); \
-    VU0_OP("vftoi0.xyzw $vf31, $vf31"); \
-    VU0_QMFC2_NI(rgba, 31); \
-    MMI_OP2Z("ppach", rgba, rgba); \
-    MMI_OP2Z("ppacb", rgba, rgba); \
-} while (0)
-
 void ope_flash_final(void *slot, void *command);
 
 u16 *ope_flash(ScriptThread *th, u16 *pc)
@@ -612,7 +602,7 @@ u16 *ope_flash(ScriptThread *th, u16 *pc)
         u32 color;
         OPU_PACK_COLOR(rgba, sub);
         arg = ((u8 *)pc)[2];
-        __asm__ volatile("move %0, %1" : "=&r"(color) : "r"(rgba));
+        MIPS_COPY_REG(color, rgba);
         op_flash_path3(color, arg, ((u8 *)pc)[3]);
         break;
     }
@@ -632,7 +622,7 @@ void ope_flash_final(void *slot, void *command)
     u32 color;
     OPU_PACK_COLOR(rgba, sub);
     arg = params[3];
-    __asm__ volatile("move %0, %1" : "=&r"(color) : "r"(rgba));
+    MIPS_COPY_REG(color, rgba);
     op_flash_path3(color, params[2], arg);
 }
 
@@ -772,14 +762,13 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
 
                 list->writeCursor = next_cur;
                 entry = &list->entries[idx];
-                MMI_SQ_ZERO(0, entry);
+                OPU_CLEAR_ANIM_HEAD(entry);
                 {
                     s32 v = (s16)pc[1];
                     entry->control.state.commandDelay = 1;
                     entry->animation = 0;
                     entry->pc = (u8 *)pc + v;
-                    /* SQ aligns down to clear the final quadword, including subIndex. */
-                    MMI_SQ_ZERO(0x4C, entry);
+                    OPU_CLEAR_ANIM_TAIL(entry);
                     {
                         register u32 d __asm__("$3") = ((uptr)orig_sub - (uptr)th->pool.slots.subs) / sizeof(ScriptSub); /* DEBT(REG): Compute the source slot in v1 before storing its low half. */
                         entry->subIndex = d;
@@ -827,21 +816,14 @@ u16 *opu_rgba(ScriptThread *th, u16 *instruction)
     switch (th->flags >> 12) {
     case 0:
         p = opus_no_get(pool, sub, s0[1]);
-        __asm__ volatile("lqc2 $vf31, 0x40(%0)" : : "r"(p) : "memory");
+        OPU_COLOR_LOAD_PARAM(p, 1);
         s0 += 2;
         break;
     case 1:
         p = opus_no_get(pool, sub, s0[1]);
-        __asm__ volatile("ctc2.ni %0, $vi21" : : "r"(0x3C000000));
-        __asm__ volatile("lqc2 $vf31, 0x40(%0)" : : "r"(p) : "memory");
-        __asm__ volatile("vmulw.xyz $vf31, $vf31, $vf31w");
-        __asm__ volatile("vmuli.xyz $vf31, $vf31, I");
+        OPU_COLOR_LOAD_SHADED(p);
         th->result.words[3] = 0x43000000;
-        __asm__ volatile("lqc2     $vf30, 0(%0)\n"
-                         "vmove.w  $vf31, $vf30"
-                         :
-                         : "r"(th)
-                         : "memory");
+        OPU_COLOR_LOAD_ALPHA(th);
         s0 += 2;
         break;
     case 2:
@@ -849,20 +831,16 @@ u16 *opu_rgba(ScriptThread *th, u16 *instruction)
         th->result.words[1] = s0[2];
         th->result.words[2] = s0[3];
         th->result.words[3] = s0[4];
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "vitof0.xyzw $vf31, $vf31"
-                         :
-                         : "r"(th)
-                         : "memory");
+        OPU_COLOR_LOAD_WORDS(th);
         s0 += 5;
         break;
     case 3:
-        __asm__ volatile("lqc2 $vf31, 0x30(%0)" : : "r"(sub) : "memory");
+        OPU_COLOR_LOAD_PARAM(sub, 0);
         s0 += 1;
         break;
     case 4:
         p = opus_no_get(pool, sub, s0[1]);
-        __asm__ volatile("lqc2 $vf31, 0x30(%0)" : : "r"(p) : "memory");
+        OPU_COLOR_LOAD_PARAM(p, 0);
         s0 += 2;
         break;
     case 5:
@@ -870,25 +848,12 @@ u16 *opu_rgba(ScriptThread *th, u16 *instruction)
         th->result.words[1] = sub->data.draw.color.channel[1];
         th->result.words[2] = sub->data.draw.color.channel[2];
         th->result.words[3] = s0[1];
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "vitof0.xyzw $vf31, $vf31"
-                         :
-                         : "r"(th)
-                         : "memory");
+        OPU_COLOR_LOAD_WORDS(th);
         s0 += 2;
         break;
     }
 
-    __asm__ volatile("ctc2.ni  %1, $vi21\n"
-                     "vsub.xyzw $vf30, $vf0, $vf0\n"
-                     "vminii.xyzw $vf31, $vf31, I\n"
-                     "vmax.xyzw $vf31, $vf31, $vf30\n"
-                     "vftoi0.xyzw $vf31, $vf31\n"
-                     "qmfc2.ni %0, $vf31\n"
-                     "ppach    %0, $0, %0\n"
-                     "ppacb    %0, $0, %0"
-                     : "=r"(rgba)
-                     : "r"(0x437F0000));
+    OPU_COLOR_PACK(rgba);
     sub->data.draw.color.word = rgba;
     return (u16 *)s0;
 }
@@ -908,7 +873,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
 
     switch (th->flags & 0xF000) {
     case 0x0000:
-        __asm__ volatile("lqc2 $vf31, 0x40(%0)" : : "r"(sub) : "memory");
+        OPU_COLOR_LOAD_PARAM(sub, 1);
         pc += 1;
         break;
     case 0x1000:
@@ -975,18 +940,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         return pc + 1;
     }
     }
-    __asm__ volatile("lui      $2, 0x3f80\n\t"
-                     "lui      $3, 0x3c00\n\t"
-                     "ctc2.ni  $2, $vi21\n\t"
-                     "qmtc2.ni $3, $vf29\n\t"
-                     "vmulx.xyzw $vf31, $vf31, $vf29x\n\t"
-                     "vsub.xyzw $vf30, $vf0, $vf0\n\t"
-                     "vminii.xyzw $vf31, $vf31, I\n\t"
-                     "vmax.xyzw $vf31, $vf31, $vf30\n\t"
-                     "sqc2     $vf31, 0(%0)"
-                     :
-                     : "r"(th)
-                     : "$2", "$3", "memory");
+    OPU_COLOR_STORE_UNIT(th);
     yiRenderEnable(4);
     yiSetColorScale(th->result.values[0]);
     return pc;

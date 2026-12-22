@@ -3,11 +3,16 @@
 #define opu_v_get _hdr_opu_v_get
 #include "common.h"
 #include "ffx/opus_operand.h"
-#include "vu0.h"
+#include "opu_vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/particle_vector.h"
 #include "ffx/status_history.h"
 #include "ffx/particle_light.h"
+
+VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
+VU0_CHECK_OFFSET(ScriptSub, velocity, 0x50);
+VU0_CHECK_OFFSET(ScriptSub, acceleration, 0x70);
+VU0_CHECK_OFFSET(ScriptSub, pos, 0x90);
 #undef opu_v_get
 
 void opus_v_en_all(OpEffectStatus *e, float *out, int check_flag);
@@ -343,11 +348,7 @@ u16 *opu_vzero(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        __asm__ volatile("sq       $0, 0x30(%0)\n"
-                         "sq       $0, 0x40(%0)"
-                         :
-                         : "r"(sub)
-                         : "memory");
+        OPU_ZERO_PARAMS(sub);
         jtbl_00373518[sub->updateSelector](th, pc);
         break;
     case 0x1000:
@@ -359,13 +360,7 @@ u16 *opu_vzero(ScriptThread *th, u16 *pc)
         jtbl_00373518[sub->updateSelector](th, pc);
         break;
     case 0x4000:
-        __asm__ volatile("sq       $0, 0x50(%0)\n"
-                         "sq       $0, 0x60(%0)\n"
-                         "sq       $0, 0x70(%0)\n"
-                         "sq       $0, 0x80(%0)"
-                         :
-                         : "r"(sub)
-                         : "memory");
+        OPU_ZERO_MOTION(sub);
         break;
     case 0x5000:
         opusClearXYZ(sub->velocity[1].xyz);
@@ -673,20 +668,7 @@ u16 *opu_v_u2(ScriptThread *th, u16 *pc)
         /* DEBT(FAKE): Explicit MIPS_MFC1 keeps weight/height mfc1 ahead of the split qmtc2/lqc2 sequence (direct float "r" shifts schedule). */
         MIPS_MFC1(t3, weight);
         MIPS_MFC1(t4, height);
-        __asm__ volatile("qmtc2.ni %0, $vf20" : : "r"(t3));
-        __asm__ volatile("qmtc2.ni %0, $vf21" : : "r"(t4));
-        __asm__ volatile("lqc2 $vf22, 0(%0)" : : "r"(start) : "memory");
-        __asm__ volatile("lqc2 $vf23, 0(%0)" : : "r"(end) : "memory");
-        __asm__ volatile("qmtc2.ni %0, $vf31" : : "r"(scale));
-        __asm__ volatile("vsub.xyz $vf30, $vf23, $vf22");
-        __asm__ volatile("vmulx.xyz $vf30, $vf30, $vf20x");
-        __asm__ volatile("vmulx.xyz $vf30, $vf30, $vf31x");
-        __asm__ volatile("vadd.xyz $vf30, $vf30, $vf22");
-        __asm__ volatile("vaddx.y $vf30, $vf30, $vf21x");
-        __asm__ volatile("qmfc2.ni %0, $vf30" : "=r"(v));
-        *(u64 *)dst = v;
-        __asm__ volatile("pextuw %0, $0, %1" : "=r"(w) : "r"(v));
-        *(u32 *)&dst[2] = w;
+        OPU_LERP_POS(dst, start, end, t3, t4, scale, v, w);
     }
     return pc;
 }
@@ -875,16 +857,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             entry = base + idx;
             __asm__(""); /* DEBT(ORDER): finish the point address before loading 16.0f. */
             f16 = 0x41800000;
-            __asm__ volatile("qmtc2.ni %0, $vf28\n"
-                             "lqc2     $vf31, 0(%1)\n"
-                             "lqc2     $vf30, 0x90(%2)\n"
-                             "lqc2     $vf29, 0x60(%2)\n"
-                             "vsub.xyz $vf29, $vf30, $vf31\n"
-                             "vmulx.xyz $vf29, $vf29, $vf28x\n"
-                             "sqc2     $vf29, 0x60(%2)"
-                             :
-                             : "r"(f16), "r"(entry), "r"(sub)
-                             : "memory");
+            OPU_VELOCITY_FROM_POINT(sub, entry, f16);
             pc += 2;
         }
         break;
@@ -894,14 +867,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             u32 w;
             opu_code_name_print(th, pc);
             MsGetMapCenter(th);
-            __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                             "qmfc2.ni %0, $vf31"
-                             : "=r"(v)
-                             : "r"(th)
-                             : "memory");
-            *(u64 *)sub->pos = v;
-            __asm__ volatile("pexew %0, %1" : "=r"(w) : "r"(v) : "memory");
-            *(u32 *)&sub->pos[2] = w;
+            OPU_COPY_XYZ(sub->pos, th, v, w);
             __asm__(""); /* DEBT(ORDER): store Z before preparing the scale argument. */
             pc += 1;
             op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
@@ -1176,16 +1142,7 @@ u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
             ofs = pc[7];
             op_rot_m_y_apply(a0, a1, *OPUS_FLOAT_AT(sub, ofs));
         }
-        __asm__ volatile("lqc2     $vf31, 0x40(%1)\n"
-                         "lqc2     $vf30, 0(%2)\n"
-                         "vadd.xyz $vf31, $vf30, $vf31\n"
-                         "qmfc2.ni %0, $vf31"
-                         : "=r"(v)
-                         : "r"(sub), "r"(th)
-                         : "memory");
-        *(u64 *)&sub->params[1] = v;
-        __asm__ volatile("pexew %0, %1" : "=r"(v32) : "r"(v));
-        *(u32 *)&sub->params[1].xyz[2] = v32;
+        OPU_ADD_PARAM_XYZ(sub, th, v, v32);
         __asm__("");
         op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
         pc += 8;

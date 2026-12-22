@@ -6,7 +6,7 @@
 #include "common.h"
 #include "ffx/menu_sound.h"
 #include "ffx/particle_slot.h"
-#include "vu0.h"
+#include "abm_vu0.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
 #include "ffx/status_history.h"
@@ -190,15 +190,7 @@ WorkEnt *AbmapFindNodeInDirection(AbmGridPoint *pt, float *dir, EntFilterFn cb)
         }
         dot = sceVu0InnerProduct(v, dir);
         if (dot > 0.5f) {
-            __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                             "vmul.xyz $vf10, $vf10, $vf10\n"
-                             "vaddx.y  $vf10, $vf10, $vf10x\n"
-                             "vaddy.z  $vf10, $vf10, $vf10y\n"
-                             "vsqrt    Q, $vf10z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf10, $vf0, Q\n"
-                             "qmfc2.ni %0, $vf10"
-                             : "=r"(dist) : "r"(v));
+            VU0_ABM_LENGTH_XYZ(dist, v);
             if (dist > 0.0f) {
                 score = dot / (dist * dist);
                 if (score > best_score) {
@@ -233,15 +225,7 @@ WorkEnt *AbmapFindNearestNode(float *out_dist, AbmGridPoint *pt, EntFilterFn cb)
         v[0] = (float)e->x - pt->x;
         v[1] = (float)e->y - pt->y;
         {
-            __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                             "vmul.xyz $vf10, $vf10, $vf10\n"
-                             "vaddx.y  $vf10, $vf10, $vf10x\n"
-                             "vaddy.z  $vf10, $vf10, $vf10y\n"
-                             "vsqrt    Q, $vf10z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf10, $vf0, Q\n"
-                             "qmfc2.ni %0, $vf10"
-                             : "=r"(dist) : "r"(v));
+            VU0_ABM_LENGTH_XYZ(dist, v);
         }
         if (dist < best_dist) {
             best_dist = dist;
@@ -662,19 +646,7 @@ finish:
             }
             {
                 float dist;
-                __asm__ volatile("lqc2     $vf9, 0(%1)\n"
-                                 "lqc2     $vf10, 0(%2)\n"
-                                 "vsub.xyz $vf10, $vf10, $vf9\n"
-                                 "vmul.xyz $vf10, $vf10, $vf10\n"
-                                 "vaddy.x  $vf10, $vf10, $vf10y\n"
-                                 "vaddz.x  $vf10, $vf10, $vf10z\n"
-                                 "vsqrt    Q, $vf10x\n"
-                                 "vwaitq\n"
-                                 "vaddq.x  $vf10, $vf0, Q\n"
-                                 "qmfc2.ni %0, $vf10"
-                                 : "=r"(dist)
-                                 : "r"(lpamng->moveStart), "r"(v0)
-                                 : "memory");
+                VU0_DISTANCE_XYZ_VF9(dist, lpamng->moveStart, v0);
                 if (dist > 0.0f) {
                     lpamng->moveStep = 8.0f / dist;
                 } else {
@@ -737,14 +709,7 @@ void abmap_state_lerp_radius(void)
         lpamng->active.update = lpamng->resume.update;
         lpamng->resume.update = 0;
     } else {
-        __asm__ volatile("qmtc2.ni %0, $vf2\n"
-                         "vsqrt    Q, $vf2x\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf2, $vf0, Q"
-                         :
-                         : "r"(mng->moveProgress)
-                         : "memory");
-        __asm__ volatile("qmfc2.ni %0, $vf2" : "=r"(t));
+        VU0_ABM_SQRT_SPLIT(t, mng->moveProgress);
         mng = lpamng;
         t = (mng->targetRadius - mng->startRadius) * t + mng->startRadius;
         p = mng->points;
@@ -1958,19 +1923,7 @@ after_25B160:
     {
         u8 *m = lpamng->transform.matrix;
         float *s = &lpamng->scale[0];
-        __asm__ volatile("lqc2     $vf9, 0x0(%0)\n"
-                         "lqc2     $vf10, 0x0(%1)\n"
-                         "lqc2     $vf11, 0x10(%1)\n"
-                         "lqc2     $vf12, 0x20(%1)\n"
-                         "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                         "vmuly.xyz $vf11, $vf11, $vf9y\n"
-                         "vmulz.xyz $vf12, $vf12, $vf9z\n"
-                         "sqc2     $vf10, 0x0(%1)\n"
-                         "sqc2     $vf11, 0x10(%1)\n"
-                         "sqc2     $vf12, 0x20(%1)"
-                         :
-                         : "r"(s), "r"(m)
-                         : "memory");
+        VU0_SCALE_BASIS_VF9_INPLACE(m, s);
     }
     v0.w = 1.0f;
     sceVu0ApplyMatrix(&lpamng->transform.parts.translation[0], lpamng->transform.matrix, &v0);
