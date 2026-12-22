@@ -11,7 +11,7 @@ extern void func_01B03CF0(void *);
 extern void *D_01B0004C;
 extern T6_PrOps D_01B00050;
 extern void *D_01B00708;
-extern void *D_01B00724;
+extern int D_01B00724;
 extern u8 D_01B00730;
 extern u8 D_01B00AE0[];
 extern u8 D_01B00AF8[];
