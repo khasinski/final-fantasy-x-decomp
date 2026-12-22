@@ -5,7 +5,8 @@
 extern int D_01B00710[], D_01B006A0[];
 extern float D_01B00720[];
 extern u8 D_01B008B0[], D_01B00B28[], D_01B2E0A8[];
-extern void *D_01B2E0D4, *D_01B00730;
+extern void *D_01B2E0D4;
+extern s32 D_01B00730;
 extern void *D_01B00640;
 extern void func_01B261F0(void *);
 extern void func_01B28CC0(void *);
@@ -24,7 +25,7 @@ extern void func_01B2CCC8(void *);
 
 typedef struct {
     u8 pad[0x74];
-    void *handle;
+    s32 handle;
     u8 tail[0x28];
 } Actor_09431;
 typedef struct {
@@ -241,7 +242,7 @@ again:
     case 0x12:
         if (obj->timer <= 0) {
             for (i = 0; i < obj->actors->count; i++)
-                func_001C5E90((int)D_01B00730, (int)obj->actors->actors[i].handle, 0);
+                func_001C5E90(D_01B00730, obj->actors->actors[i].handle, 0);
             obj->state = 0x1000;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
