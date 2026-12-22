@@ -4,9 +4,9 @@
 extern s32 D_01B0BC8C;
 extern ParticleScene9607 *D_01B0BC98;
 
-extern void func_01B049D0(s32, void *, s32);
-extern s32 func_01B05100(void *);
-extern float func_01B04E20(s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern s32 effect_targets_get_focus_pos(void *);
+extern float effect_target_get_ground_y(s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void func_01B05C40(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
@@ -22,10 +22,10 @@ void func_01B015F8(void) {
     float *start = scene->start;
     float *ground;
 
-    func_01B049D0(-1, sp0, 0);
+    effect_target_get_pos(-1, sp0, 0);
     MMI_COPY_VEC_A3(start, sp0);
     ground = scene->ground;
-    scene->ground[1] = func_01B04E20(func_01B05100(ground));
+    scene->ground[1] = effect_target_get_ground_y(effect_targets_get_focus_pos(ground));
     vec3_dir_to_pitch_yaw(sp10, sp0, ground);
     sp10[0] = 0.0f;
     MMI_COPY_VEC_A3(scene->facing, sp10);

@@ -6,7 +6,7 @@ extern unsigned char D_01B0B130[];
 extern unsigned char *D_01B0B174;
 extern unsigned char *D_01B0B204;
 extern unsigned char D_01B88370[];
-extern float func_01B044E8(int);
+extern float effect_target_get_ground_y(int);
 extern void func_01B051B8(int, int);
 extern void func_01B05308(int, void *);
 extern void func_01B05458(void *);

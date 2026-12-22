@@ -21,7 +21,7 @@ extern EffectScriptWord g_data_0590[];
 extern void g_fn_0c18(P8Task *);
 extern void g_fn_0c48(P8Task *);
 
-extern void func_01B01298(int);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B07498(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -38,7 +38,7 @@ int ovl_09411_0b00(void)
     g_ptr_7f4c = p + 0x140000;
     g_state_0608.w00 = 0x14;
     g_state_0608.w04 = 0;
-    func_01B01298(g_arg_7a20);
+    effect_targets_init_field(g_arg_7a20);
     {
         P8PppMgr *mgr = &g_mgr_7f50;
         mgr->cfg = P8ParticleConfig(g_buf_d740, 0);

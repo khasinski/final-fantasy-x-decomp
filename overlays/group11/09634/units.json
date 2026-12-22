@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 20,
     "syms": {
-      "fn_ovl_1498": "0x01B01498"
+      "effect_target_get_bone_pos": "0x01B01498"
     },
     "cflags": [
       "-O2"
@@ -20,7 +20,7 @@
         "text_start": "0x01B00C20",
         "text_end": "0x01B00C34",
         "syms": {
-          "fn_ovl_1498": "0x01B01498"
+          "effect_target_get_bone_pos": "0x01B01498"
         }
       }
     ]
@@ -37,8 +37,8 @@
     "syms": {
       "fn_ovl_09a8": "0x01B009A8",
       "fn_ovl_0c20": "0x01B00C20",
-      "fn_ovl_0ed0": "0x01B00ED0",
-      "fn_ovl_0ff8": "0x01B00FF8",
+      "effect_target_get_yaw": "0x01B00ED0",
+      "effect_target_get_pos": "0x01B00FF8",
       "effect_set_map_color_mod": "0x01B02E28",
       "effect_sound_seq_init": "0x01B030A0",
       "effect_task_alloc": "0x01B035B8",
@@ -67,8 +67,8 @@
         "syms": {
           "fn_ovl_09a8": "0x01B009A8",
           "fn_ovl_0c20": "0x01B00C20",
-          "fn_ovl_0ed0": "0x01B00ED0",
-          "fn_ovl_0ff8": "0x01B00FF8",
+          "effect_target_get_yaw": "0x01B00ED0",
+          "effect_target_get_pos": "0x01B00FF8",
           "effect_set_map_color_mod": "0x01B02E28",
           "effect_sound_seq_init": "0x01B030A0",
           "effect_task_alloc": "0x01B035B8",

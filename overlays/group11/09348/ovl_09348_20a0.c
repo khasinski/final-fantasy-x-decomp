@@ -14,8 +14,8 @@ extern PartScene9348 *D_01B0AB88;
 extern s32 D_01B0AB7C;
 extern s32 D_01B0AB5C;
 
-void fn_01b03990(s32, float *, s32);
-float fn_01b03868(s32);
+void effect_target_get_pos(s32, float *, s32);
+float effect_target_get_yaw(s32);
 void fn_01b04c00(s32, void *);
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
 void fn_01b046f8(s32, s32);
@@ -28,10 +28,10 @@ void ovl_09348_20a0(void) {
     float v2[4];
     PartScene9348 *s1 = D_01B0AB88;
 
-    fn_01b03990(0, v0, 0);
+    effect_target_get_pos(0, v0, 0);
     copy_vec(s1->vec1570, v0);
     v1[0] = 0.0f;
-    v1[1] = fn_01b03868(0);
+    v1[1] = effect_target_get_yaw(0);
     {
         void *p = s1->vec1530;
         v1[2] = 0.0f;

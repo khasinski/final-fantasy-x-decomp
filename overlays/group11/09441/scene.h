@@ -47,7 +47,7 @@ void func_01B02750(P8PObj *);
 s32 particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
 void particle_mgr_free(P8PppMgr *, P8PObj *);
 
-void func_01B03328(int, float *, int);
+void effect_target_get_pos(int, float *, int);
 void effect_target_make_scale_rot_mtx(int, float (*)[4], float *);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void vec3_add_rotated_offset(float *, float *, float *);

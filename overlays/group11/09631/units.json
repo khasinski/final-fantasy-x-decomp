@@ -46,7 +46,7 @@
     "syms": {
       "D_01B0A1E0": "0x01B0A1E0",
       "D_01B0A1E4": "0x01B0A1E4",
-      "func_01B03790": "0x01B03790",
+      "effect_target_get_handle": "0x01B03790",
       "effect_copy_screen_camera_mtx": "0x01B05018",
       "effect_target_set_texture_base": "0x01B052D8",
       "func_01B07630": "0x01B07630"
@@ -66,7 +66,7 @@
       "D_01B0A1E0": "0x01B0A1E0",
       "func_01B019A8": "0x01B019A8",
       "func_01B01D18": "0x01B01D18",
-      "func_01B03DE8": "0x01B03DE8"
+      "effect_target_get_bone_pos": "0x01B03DE8"
     }
   },
   {
@@ -227,8 +227,8 @@
       "D_01B01244": "0x01B01244",
       "func_01B019D8": "0x01B019D8",
       "func_01B01A70": "0x01B01A70",
-      "func_01B03820": "0x01B03820",
-      "func_01B03948": "0x01B03948",
+      "effect_target_get_yaw": "0x01B03820",
+      "effect_target_get_pos": "0x01B03948",
       "func_01B044A0": "0x01B044A0",
       "func_01B04610": "0x01B04610",
       "func_01B046B0": "0x01B046B0",

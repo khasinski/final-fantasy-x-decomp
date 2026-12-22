@@ -19,7 +19,7 @@ void func_01B021B0(void) {
     for (i = 0; i < count; i++, item++) {
         P8Task *task;
         MMI_COPY_VEC_A3(item->start, pos);
-        func_01B04A88(i, item->end, 4);
+        effect_target_get_pos(i, item->end, 4);
         vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
         item->remaining = (s32)(func_01B08270(item->start, item->end) / 6.0f);
         if (item->remaining < 0) {

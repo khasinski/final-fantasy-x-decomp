@@ -40,7 +40,7 @@ extern const P8MotCmd D_01B00878[];
 extern void D_01B01298(P8Task *);
 extern void D_01B012C8(P8Task *);
 
-extern void func_01B01940(s32, s32);
+extern void effect_targets_sort_list(s32, s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -66,7 +66,7 @@ s32 ovl_09314_0dd8(void)
     D_01B089D0 = s4;
     D_01B089D4 = s4 + 0x40000;
     D_01B085F0 = s4 + 0x140000;
-    func_01B01940(D_01B08400, 0);
+    effect_targets_sort_list(D_01B08400, 0);
 
     s2 = &D_01B0E110;
     s1 = &D_01B085F8;
@@ -79,7 +79,7 @@ s32 ovl_09314_0dd8(void)
         s6 = D_01B08640;
         particle_mgr_start(s1, s6, 0, 16, 0, 0, 0.192f);
         s5 = (u8 *)&s6->x;
-        func_01B01BD8(-1, s5, 0);
+        effect_target_get_pos(-1, s5, 0);
         s6->y -= 28.0f;
         s6->e8 -= 32.0f;
         s3 = D_01B01720;
@@ -89,14 +89,14 @@ s32 ovl_09314_0dd8(void)
         s6++;
 
         particle_mgr_start(s1, s6, 1, 122, 0, 0, 0.216f);
-        func_01B01BD8(-1, &s6->x, 0);
+        effect_target_get_pos(-1, &s6->x, 0);
         s6->y -= 23.0f;
         s6->e8 -= 30.0f;
         s6->fn104 = s3;
 
         s6 = (Obj130_09314 *)(s5 + 400);
         particle_mgr_start(s1, s6, 2, 16, 0, 0, 1.08f);
-        func_01B01BD8(-1, s5 + 608, 3);
+        effect_target_get_pos(-1, s5 + 608, 3);
         s6->y -= 0.1f;
         s6->e8 -= 30.0f;
         s6->fn104 = s3;

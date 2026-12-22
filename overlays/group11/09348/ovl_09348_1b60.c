@@ -5,7 +5,7 @@
 extern void *D_01B0A9B8;
 extern s32 D_01B0A9BC;
 
-extern void func_01B035D0(void);
+extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
@@ -15,7 +15,7 @@ extern void effect_sound_stream_cue(void *, s32, s32);
 
 s32 func_01B01B60(void *a0) {
     D_01B0A9B8 = a0;
-    func_01B035D0();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

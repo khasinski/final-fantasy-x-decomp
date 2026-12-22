@@ -10,8 +10,8 @@ extern u8 D_01C03DD0[];
 extern void *func_01B06880(void);
 extern void func_01B069A8(void *);
 extern void func_01B06FA8(void *, void *, s32);
-extern float func_01B07A48(s32);
-extern void func_01B07C40(void *);
+extern float effect_target_get_ground_y(s32);
+extern void effect_targets_get_center_pos(void *);
 extern void effect_apply_damage(s32, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float func_01B0AF68(void *, void *);
@@ -51,7 +51,7 @@ void func_01B05E50(P8Task *arg0) {
         if (obj->target == 0) {
             type = 0x19;
             for (i = 0; i < s->current->count; i++) {
-                effect_apply_damage(func_01B073A8(s->current->targets[i]), 0);
+                effect_apply_damage(effect_target_get_chr_id(s->current->targets[i]), 0);
             }
             effect_vibrate_stream_play(D_01B17DF0, 1, 2);
             effect_se_3d_play(D_01C03DD0, 0x12, p270, 0x100);
@@ -91,8 +91,8 @@ void func_01B060C0(void) {
     v2.z = 0.0f;
     v2.w = 0.0f;
     v3.w = 1.0f;
-    func_01B07C40(&v1);
-    v1.y = func_01B07A48(0);
+    effect_targets_get_center_pos(&v1);
+    v1.y = effect_target_get_ground_y(0);
 
     obj = sub->items;
     for (i = 0; i < 3; i++, obj++) {

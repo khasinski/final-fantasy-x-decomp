@@ -5,8 +5,8 @@ extern Scene9654 *g_state_ptr;
 extern s32 g_flag_daf4;
 extern s32 g_flag_db14;
 
-extern void g_fn_65a0(s32, void *, s32);
-extern float g_fn_6478(s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern float effect_target_get_yaw(s32);
 extern void g_fn_7810(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void g_fn_73a8(s32);
@@ -25,11 +25,11 @@ void ovl_09654_01b04160(void)
     float *position;
     float *p_v1;
 
-    g_fn_65a0(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     copy_vec(base->scene.origin.f, v0);
 
     v1[0] = 0.0f;
-    v1[1] = g_fn_6478(-1);
+    v1[1] = effect_target_get_yaw(-1);
     {
         float *rotation = base->scene.poses[0].rotation.f;
         v1[2] = 0.0f;

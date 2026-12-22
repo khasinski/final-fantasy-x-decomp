@@ -2,19 +2,19 @@
 
 /* F3 TU rank 62. */
 
-void func_01B01918(int idx, float *pos)
+void effect_target_set_pos(int idx, float *pos)
 {
     int chr;
     void *h;
 
     if (D_01B005A0.mode == 0) {
-        chr = func_01B01598(idx);
+        chr = effect_target_get_chr_id(idx);
         if (chr < 32) {
             MsSetChrPos(chr, pos);
             return;
         }
     }
-    h = func_01B01630(idx);
+    h = effect_target_get_handle(idx);
     if (Ch_GetGravMode(h) == 0) {
         Ch_SetPos3(h, pos[0], pos[1], pos[2]);
     } else {

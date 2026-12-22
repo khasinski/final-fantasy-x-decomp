@@ -112,7 +112,7 @@ extern OvlTbl660 g_tbl_0660[];
 extern float g_tbl_0c20[][4];
 extern OvlTblD00 g_tbl_0d00[];
 
-extern void func_01B02618(int);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void func_01B08818(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -125,7 +125,7 @@ extern int particle_mgr_update(void *, void *);
 extern void particle_mgr_free_all(void *);
 extern AnimatedParticleSlot *func_01B08EE0(void);
 extern void func_01B06650(ShapePlayer *, ShapeAnimation *);
-extern void func_01B02E08(int, int, int, void *);
+extern void effect_target_get_bone_pos(int, int, int, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
 extern void effect_copy_screen_camera_mtx(void *, void *);
@@ -153,7 +153,7 @@ int ovl_09717_1a20(void)
     g_ovl_998c = (Ovl09717Work *)(p + 0x230000);
     g_ovl_1540[0] = 20;
     g_ovl_1540[1] = 0;
-    func_01B02618(g_ovl_9880);
+    effect_targets_init_field(g_ovl_9880);
     mgr = &g_ovl_9888;
     mgr->cfg = P8ParticleConfig(&g_ovl_f140, 0);
     particle_mgr_init(mgr, g_data_0040, g_ovl_98c8, 0x100000);
@@ -212,7 +212,7 @@ void ovl_09717_1c70(void)
     p = func_01B08EE0();
     if (p != 0) {
         func_01B06650(&p->animation, op_oef2_a_get(&g_ovl_f140, 9, 0));
-        func_01B02E08(-1, 10, 0, p);
+        effect_target_get_bone_pos(-1, 10, 0, p);
         p->pos[0] += op_random(2.0f);
         p->pos[2] += op_random(2.0f);
         p->velocity[0] = op_random(0.1f);

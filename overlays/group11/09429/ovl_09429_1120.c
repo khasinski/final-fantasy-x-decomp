@@ -16,13 +16,13 @@ extern void fn_0b50(P8Task *);
 
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(P8PppMgr *, u8 *);
-extern void func_01B01E98(void *);
-extern float func_01B01CA0(int);
-extern void func_01B01850(int, void *, int);
+extern void effect_targets_get_center_pos(void *);
+extern float effect_target_get_ground_y(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern P8PObj *func_01B05F98(void);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void func_01B01E10(int, int, void *);
+extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 
 void ovl_09429_1120(P8Task *task)
 {
@@ -62,12 +62,12 @@ void ovl_09429_11d8(void)
     }
     g_68c8 = 0;
 
-    func_01B01E98(vA0);
-    vA0[1] = func_01B01CA0(0) - 12.0f;
+    effect_targets_get_center_pos(vA0);
+    vA0[1] = effect_target_get_ground_y(0) - 12.0f;
     vB0[0] = 0.0f;
     vB0[1] = 0.0f;
     vB0[3] = 1.0f;
-    func_01B01850(-1, v80, 0);
+    effect_target_get_pos(-1, v80, 0);
     v80[1] = vA0[1];
     vec3_dir_to_pitch_yaw(v90, vA0, v80);
     sceVu0UnitMatrix(m1);
@@ -99,7 +99,7 @@ void ovl_09429_1400(P8PObj *obj)
     float m0[16];
     float m1[16];
 
-    func_01B01E10(-1, g_0688[obj->param.chr], m0);
+    effect_target_get_bone_mtx_unscaled(-1, g_0688[obj->param.chr], m0);
     sceVu0UnitMatrix(m1);
     sceVu0RotMatrixZ(m1, m1, 1.5707964f);
     sceVu0MulMatrix(obj->basis.matrix[0], m0, m1);

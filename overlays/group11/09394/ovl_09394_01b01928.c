@@ -17,8 +17,8 @@ typedef struct {
 extern Work1928 *D_01B097A8;
 extern Oef2Hdr D_01B0F2B0;
 extern void func_01B00C88(void);
-extern s32 func_01B024C0(s32);
-extern void func_01B02BC8(s32, float *);
+extern s32 effect_target_get_handle(s32);
+extern void effect_target_get_root_mtx(s32, float *);
 extern void func_01B00E58(s32, void *, float *, float *, u64, float, s32, float);
 extern void func_01B00D68(void);
 
@@ -52,10 +52,10 @@ void ovl_09394_01b01928(void *a0)
     }
 
     func_01B00C88();
-    id = func_01B024C0(-1);
+    id = effect_target_get_handle(-1);
     tex = oef2Texture(&D_01B0F2B0, 6)->header.tex0;
     sceVu0UnitMatrix(m1);
-    func_01B02BC8(-1, m0);
+    effect_target_get_root_mtx(-1, m0);
     func_01B00E58(id, D_01B097AC, m0, m1, tex, 0.0f, alpha, w->fEA0);
     func_01B00D68();
 }

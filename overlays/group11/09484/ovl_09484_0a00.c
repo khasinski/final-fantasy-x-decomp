@@ -25,10 +25,10 @@ extern void *g_ovl_ptr_79e0;
 extern void fn_ovl_0dc0(P8Task *);
 extern void fn_ovl_0ed0(struct ScriptWork *, int);
 extern void fn_ovl_0f60(struct ScriptWork *, int);
-extern int fn_ovl_1158(int);
-extern void fn_ovl_1280(int);
-extern void fn_ovl_13a8(int, void *, int);
-extern float fn_ovl_17f8(int);
+extern int effect_target_get_chr_id(int);
+extern void effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_ground_y(int);
 extern int fn_ovl_1ce8(int);
 extern int effect_targets_pick_weighted_hits(s8 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -64,7 +64,7 @@ int ovl_09484_0a00(void)
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_79e0, 0x40000);
     effect_targets_pick_weighted_hits(ids);
     ctx = g_ovl_53e0;
-    fn_ovl_1280(-1);
+    effect_target_get_yaw(-1);
 
     g_ovl_dat_0450[30] = fn_ovl_0ed0;
     g_ovl_dat_04d8[30] = fn_ovl_0f60;
@@ -75,14 +75,14 @@ int ovl_09484_0a00(void)
         float ang = op_random(3.1415927410125732f);
         float scale = op_random_p(0.2f) + 1.0f;
 
-        fn_ovl_13a8(id, pos, 5);
+        effect_target_get_pos(id, pos, 5);
         if (fn_ovl_1ce8(id) == 0) {
             P8HitSound *hit;
 
             particle_mgr_start(mgr, ctx, 1, delay, 18, particle_apply_damage, scale * 0.4f);
             copy_vec(ctx->trans.f, pos);
             ctx->rot.v.y = ang;
-            ctx->param.chr = fn_ovl_1158(id);
+            ctx->param.chr = effect_target_get_chr_id(id);
             hit = (P8HitSound *)(p + 0x200000) + i;
             effect_sound_seq_init(&hit->sound, g_ovl_res, g_ovl_dat_05a0);
             ctx->attachment = &hit->sound;
@@ -90,7 +90,7 @@ int ovl_09484_0a00(void)
             ctx++;
             particle_mgr_start(mgr, ctx, 0, delay + 20, 0, 0, scale * 0.3f);
             copy_vec(ctx->trans.f, pos);
-            ctx->trans.f[1] = fn_ovl_17f8(id) - 0.5f;
+            ctx->trans.f[1] = effect_target_get_ground_y(id) - 0.5f;
             ctx->rot.v.y = ang;
             ctx->slotCallbacks = g_ovl_dat_0450;
             ctx++;
@@ -100,7 +100,7 @@ int ovl_09484_0a00(void)
             particle_mgr_start(mgr, ctx, 2, delay, 18, particle_apply_damage, scale * 0.3f);
             copy_vec(ctx->trans.f, pos);
             ctx->rot.v.y = ang;
-            ctx->param.chr = fn_ovl_1158(id);
+            ctx->param.chr = effect_target_get_chr_id(id);
             hit = (P8HitSound *)(p + 0x200000) + i;
             effect_sound_seq_init(&hit->sound, g_ovl_res, g_ovl_dat_05a0);
             ctx->attachment = &hit->sound;

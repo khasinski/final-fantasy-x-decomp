@@ -15,8 +15,8 @@ extern P8PObj g_ovl_ctx[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void fn_ovl_0eb0(int, void *, int);
-extern int fn_ovl_0c60(int);
+extern void effect_target_get_pos(int, void *, int);
+extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -38,9 +38,9 @@ int ovl_09277_0948(void)
         u8 *q;
         particle_mgr_start(mgr, ctx, 0, delay, 20, particle_apply_damage, 0.15f);
         delay += 15;
-        fn_ovl_0eb0(i, &ctx->trans.v.x, 2);
+        effect_target_get_pos(i, &ctx->trans.v.x, 2);
         ctx->trans.v.y += 3.0f;
-        ctx->param.chr = fn_ovl_0c60(i);
+        ctx->param.chr = effect_target_get_chr_id(i);
         q = p + ((i << 6) + 0x140000);
         effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_04a0);
         ctx->attachment = q;

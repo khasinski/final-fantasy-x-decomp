@@ -54,9 +54,9 @@ extern u8 D_01B82100[];
 
 extern double sqrt(double);
 
-extern s32 func_01B00FD0(int);
-extern void func_01B01220(int, Vec4 *, int);
-extern void func_01B017E0(int, int, float (*)[4]);
+extern s32 effect_target_get_chr_id(int);
+extern void effect_target_get_pos(int, Vec4 *, int);
+extern void effect_target_get_bone_mtx_unscaled(int, int, float (*)[4]);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -95,18 +95,18 @@ int ovl_09216_0970(void)
 
     ctx = &D_01B052D0;
     obj = particle_mgr_start(mgr, ctx, 0.14f, 1, 16, 0, 0);
-    func_01B01220(-1, &ctx->pos, 1);
+    effect_target_get_pos(-1, &ctx->pos, 1);
     obj->f68 *= 1.9f;
     ctx->p104 = (void *)ovl_09216_0db8;
     p += 0x140000;
     effect_sound_seq_init(p, res, D_01B00518);
     ctx->p110 = p;
 
-    func_01B01220(-1, &vec10, 3);
+    effect_target_get_pos(-1, &vec10, 3);
     {
         OvlCtx_09216_0970 *e = D_01B04660;
         for (i = 0; i < D_01B00578.w04; i++, e++) {
-            func_01B01220(i, &e->v130, 3);
+            effect_target_get_pos(i, &e->v130, 3);
             copy_vec(&e->v140, &vec10);
             sceVu0SubVector(&tmp, &vec10, &e->v130);
             e->f150 = (float)sqrt((double)(tmp.x * tmp.x + tmp.z * tmp.z));
@@ -156,8 +156,8 @@ void ovl_09216_0c18(void)
                 sceVu0SubVector(&diff, &tmp, &e->v130);
                 if ((float)sqrt((double)(diff.x * diff.x + diff.z * diff.z)) < e->f150 * e->f150 * 0.0018f) {
                     particle_mgr_start(&D_01B05160, e, 0.1f, 0, 0, 0, particle_apply_damage);
-                    func_01B01220(i, &e->pos, 1);
-                    e->w120 = func_01B00FD0(i);
+                    effect_target_get_pos(i, &e->pos, 1);
+                    e->w120 = effect_target_get_chr_id(i);
                     e->w154 = 1;
                 }
             }
@@ -176,7 +176,7 @@ void ovl_09216_0db8(OvlCtx_09216_0970 *a0)
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixX(mat, mat, 0.095993116f);
     mat[3][2] = -3.0f;
-    func_01B017E0(-1, 21, a0->mat80);
+    effect_target_get_bone_mtx_unscaled(-1, 21, a0->mat80);
     sceVu0MulMatrix(a0->mat80, a0->mat80, mat);
     {
         Vec4 *dst = &a0->pos;

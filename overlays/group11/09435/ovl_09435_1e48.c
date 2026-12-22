@@ -43,8 +43,8 @@ extern struct Oef2Hdr D_01B0ED00;
 extern void MsSetAllBodyHit(int);
 extern void MsSetChrMoveFlagAll(int);
 
-extern void func_01B02BD8(int, Vec4_09435 *, int);
-extern void func_01B02D08(int, Vec4_09435 *);
+extern void effect_target_get_pos(int, Vec4_09435 *, int);
+extern void effect_target_set_pos(int, Vec4_09435 *);
 extern void func_01B03700(int, int);
 extern void func_01B03F98(Vec4_09435 *);
 extern int effect_targets_pick_weighted_hits(u8 *);
@@ -57,7 +57,7 @@ int func_01B01E48(Sub9435 *sub)
 {
     Vec4_09435 pos;
 
-    func_01B02BD8(-1, &pos, 0);
+    effect_target_get_pos(-1, &pos, 0);
     return func_01B06410(&pos, &sub->v770) < 30.0f;
 }
 
@@ -65,7 +65,7 @@ int func_01B01EA0(Sub9435 *sub)
 {
     Vec4_09435 pos;
 
-    func_01B02BD8(-1, &pos, 0);
+    effect_target_get_pos(-1, &pos, 0);
     return func_01B06410(&pos, &sub->v750) < 30.0f;
 }
 
@@ -98,7 +98,7 @@ void func_01B01F68(Vec4_09435 *pos)
             return;
         }
     }
-    func_01B02D08(-1, pos);
+    effect_target_set_pos(-1, pos);
 }
 
 int func_01B01FF0(Sub9435 *sub)
@@ -108,7 +108,7 @@ int func_01B01FF0(Sub9435 *sub)
     if (sub->w964 == 0 || sub->w960 <= 0) {
         return 1;
     }
-    func_01B02BD8(-1, &pos, 0);
+    effect_target_get_pos(-1, &pos, 0);
     pos.v[0] += sub->v780.v[0];
     pos.v[2] += sub->v780.v[2];
     func_01B01F68(&pos);
@@ -123,7 +123,7 @@ void func_01B02078(void)
     int i;
 
     tex = op_oef2_a_get(&D_01B0ED00, 9, 0);
-    func_01B02BD8(-1, &pos, 3);
+    effect_target_get_pos(-1, &pos, 3);
     pos.v[1] -= 2.0f;
     for (i = 0; i < 1; i++) {
         AnimatedParticleSlot *p = func_01B08C40();

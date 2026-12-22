@@ -5,7 +5,7 @@
 extern int D_01B0A34C;
 extern u8 D_01BEC6E0[];
 
-extern void func_01B03520(void);
+extern void effect_targets_init_battle(void);
 extern void func_01B04F58(void *, int, int);
 extern void effect_save_screen_color(void);
 extern void effect_sound_cue_range(void *, int, int);
@@ -16,7 +16,7 @@ extern void effect_list_pool_init(void);
 int func_01B00C70(int a0)
 {
     D_01B0A348 = a0;
-    func_01B03520();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

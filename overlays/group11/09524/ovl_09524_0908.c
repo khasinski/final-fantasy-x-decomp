@@ -51,7 +51,7 @@ extern EffectScriptWord g_3b0[];
 extern Light9524_09524_0908 g_75d0;
 extern SubObj9524 g_objs[];
 
-extern void ovl_0d20(int);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void ovl_6870(EffectScript *, EffectScriptWord *);
 extern void ovl_6990(void *);
@@ -62,8 +62,8 @@ extern int particle_mgr_update(void *, void *);
 extern void ovl_6b38(void *);
 extern void ovl_08e8(P8Task *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void ovl_1070(int, void *, int);
-extern float ovl_0f48(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void ovl_6bc8(void *, int, void *, int);
 extern void ovl_6bf8(void *, int, void *, int);
 
@@ -78,7 +78,7 @@ int ovl_09524_0908(void)
     g_7884 = p + 0x40000;
     g_440[0] = 0;
     g_440[1] = 0;
-    ovl_0d20(g_6f70);
+    effect_targets_init_field(g_6f70);
     mgr = &g_7840;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
     particle_mgr_init(mgr, g_hdr_40, g_7880, 0x40000);
@@ -110,10 +110,10 @@ void ovl_09524_0a60(SeqArg9524 *arg)
     float zero = 0.0f;
 
     particle_mgr_start(&g_7840, obj, 0, 0, 0, 0, 0.025f);
-    ovl_1070(-1, obj->posd0, 0);
+    effect_target_get_pos(-1, obj->posd0, 0);
     obj->posd0[1] -= 6.0f;
     obj->fe8 = -4.0f;
-    obj->fc4 = ovl_0f48(-1);
+    obj->fc4 = effect_target_get_yaw(-1);
     arg->w2c++;
 
     v0[0] = 1.3962631f;

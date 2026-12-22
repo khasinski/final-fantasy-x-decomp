@@ -26,12 +26,12 @@ extern void fn_ovl_0df0(struct ScriptWork *, int);
 extern void effect_apply_damage_all(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern float fn_ovl_1100(int);
-extern void fn_ovl_1228(int, P8Vec *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, P8Vec *, int);
 extern int fn_ovl_1b68(int);
 extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern float fn_ovl_1678(int);
+extern float effect_target_get_ground_y(int);
 extern void fn_ovl_4648(float, float);
 extern void fn_ovl_4f18(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
@@ -53,8 +53,8 @@ int ovl_09136_0a10(void)
     s2 = &g_work_51f8;
     s2->cfg = op_oef2_a_get(&g_res_data, 8, 0);
     particle_mgr_init(s2, g_hdr_40, g_ptr_55d0, 0x40000);
-    f20 = fn_ovl_1100(-1);
-    fn_ovl_1228(0, &pos, 5);
+    f20 = effect_target_get_yaw(-1);
+    effect_target_get_pos(0, &pos, 5);
 
     if (fn_ovl_1b68(0) == 0) {
         u8 *s0;
@@ -71,7 +71,7 @@ int ovl_09136_0a10(void)
         particle_mgr_start(s2, s1, 0, 0x14, 0, 0, 0.3f);
         copy_vec(&s1->trans, &pos);
         {
-            float y = fn_ovl_1678(0) - 0.5f;
+            float y = effect_target_get_ground_y(0) - 0.5f;
             ScriptSlotCallback *tbl = g_tbl_450;
             *(s1->rot.f + 1) = f20;
             *(s1->trans.f + 1) = y;

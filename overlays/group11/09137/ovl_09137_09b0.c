@@ -19,7 +19,7 @@ extern void effect_apply_damage_all(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void fn_ovl_1030(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_4450(float, float);
 extern void fn_ovl_4d20(P8Fade *, int, int, float, float);
@@ -42,7 +42,7 @@ int ovl_09137_09b0(void)
 
     s1 = &g_obj_5040;
     particle_mgr_start(s2, s1, 0, 0, 0x12, effect_apply_damage_all, 0.3f);
-    fn_ovl_1030(0, &s1->trans, 5);
+    effect_target_get_pos(0, &s1->trans, 5);
 
     s0 = s0 + 0x140000;
     effect_sound_seq_init(s0, &g_res_data, g_tbl_540);

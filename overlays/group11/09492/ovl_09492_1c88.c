@@ -7,8 +7,7 @@
 extern void MsSetAllBodyHit(int);
 extern void MsSetChrMoveFlagAll(int);
 
-extern void func_01B02A30(int, float *, int);
-extern void func_01B02B60(int, float *);
+extern void effect_target_set_pos(int, float *);
 extern void func_01B03558(int, int);
 extern int effect_targets_pick_weighted_hits(u8 *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
@@ -21,7 +20,7 @@ int func_01B01C88(TargetMotion_09492 *sub)
 {
     float pos[4];
 
-    func_01B02A30(-1, pos, 0);
+    effect_target_get_pos(-1, pos, 0);
     return func_01B06228(pos, sub->waypoint) < 30.0f;
 }
 
@@ -29,7 +28,7 @@ int func_01B01CE0(TargetMotion_09492 *sub)
 {
     float pos[4];
 
-    func_01B02A30(-1, pos, 0);
+    effect_target_get_pos(-1, pos, 0);
     return func_01B06228(pos, sub->destination) < 30.0f;
 }
 
@@ -62,7 +61,7 @@ void func_01B01DA8(float *pos)
             return;
         }
     }
-    func_01B02B60(-1, pos);
+    effect_target_set_pos(-1, pos);
 }
 
 int func_01B01E18(TargetMotion_09492 *sub)
@@ -74,7 +73,7 @@ int func_01B01E18(TargetMotion_09492 *sub)
     if (sub->duration == 0 || sub->remaining <= 0) {
         return 1;
     }
-    func_01B02A30(-1, pos, 0);
+    effect_target_get_pos(-1, pos, 0);
     vec3_dir_to_pitch_yaw(rot, pos, sub->pivot);
     rot[2] = 0.0f;
     ofs[0] = 0.0f;
@@ -94,7 +93,7 @@ void func_01B01ED0(void)
     int i;
 
     tex = *particle_mgr_get_shape_anim(&D_01B08FD0, 3);
-    func_01B02A30(-1, pos, 0);
+    effect_target_get_pos(-1, pos, 0);
     for (i = 0; i < 1; i++) {
         AnimatedParticleSlot *p = func_01B08A98();
         if (p == 0) {

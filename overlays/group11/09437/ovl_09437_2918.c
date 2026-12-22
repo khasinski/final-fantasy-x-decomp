@@ -62,8 +62,8 @@ extern Ovl09494Work_09437_2918 *D_01B0A310;
 
 extern void Ch_SetDirF(int, float);
 
-extern int func_01B03630(int);
-extern void func_01B03918(int, void *);
+extern int effect_target_get_handle(int);
+extern void effect_target_set_pos(int, void *);
 extern void func_01B04A58(int, void *);
 
 void func_01B028B8(SubObj_09437_2918 *o);
@@ -81,14 +81,14 @@ void func_01B027A0(void)
     float b;
     int h;
 
-    func_01B03918(2, &w->v1C10);
+    effect_target_set_pos(2, &w->v1C10);
     a = w->f1F10 + 2.3561945f;
     if (a > 3.1415927f) {
         a -= 6.2831855f;
     } else if (a < -3.1415927f) {
         a += 6.2831855f;
     }
-    h = func_01B03630(2);
+    h = effect_target_get_handle(2);
     b = 4.712389f - a;
     if (b > 3.1415927f) {
         b -= 6.2831855f;

@@ -2,12 +2,12 @@
 
 /* F3 TU rank 77. */
 
-void func_01B01550(int arg, int a1)
+void effect_targets_sort_list(int arg, int a1)
 {
     effect_targets_fill_damage_info(arg, &D_01B005A0, MsGetTargetSortList(arg, &D_01B005A0.count, a1));
 }
 
-int func_01B01598(int idx)
+int effect_target_get_chr_id(int idx)
 {
     P7Targets *t = &D_01B005A0;
     int chr;

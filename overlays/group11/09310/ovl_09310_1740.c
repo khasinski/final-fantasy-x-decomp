@@ -28,7 +28,7 @@ void func_01B01740(void)
     int r0, r1, r2, r3;
 
     func_01B01DE8();
-    func_01B02378(-1, pos, 0);
+    effect_target_get_pos(-1, pos, 0);
     effect_vec_copy(D_01B07110, pos);
     r0 = effect_sound_seq_update(D_01B07110);
     r1 = func_01B01858();

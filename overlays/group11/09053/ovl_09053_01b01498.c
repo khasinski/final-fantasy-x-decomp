@@ -1,7 +1,7 @@
 /* Shared 09053-family helper (TU rank 36, 215 containers): init target handles. */
 #include "p7_overlay.h"
 
-void func_01B01498(int arg)
+void effect_targets_init_field(int arg)
 {
     P7Targets *t = &D_01B005A0;
     int i;

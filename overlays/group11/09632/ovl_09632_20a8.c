@@ -156,7 +156,7 @@ void func_01B023C0(void)
 
 void func_01B02448(void)
 {
-    void *p = func_01B02858(1);
+    void *p = effect_target_get_handle(1);
 
     Ch_TextureSetImageBase(p, -1, 0x3540);
     Ch_TextureSetClutBase(p, -1, 0x3BD0);

@@ -156,8 +156,8 @@
       "func_01B007B8": "0x01B007B8",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "effect_apply_damage": "0x01B013E8",
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
@@ -190,8 +190,8 @@
       "func_01B008B0": "0x01B008B0",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "effect_apply_damage": "0x01B013E8",
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
@@ -223,8 +223,8 @@
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
       "func_01B00BA8": "0x01B00BA8",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "effect_apply_damage": "0x01B013E8",
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
@@ -255,8 +255,8 @@
       "D_01B07A10": "0x01B07A10",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "func_01B00F20": "0x01B00F20",
       "func_01B00F48": "0x01B00F48",
       "effect_apply_damage": "0x01B013E8",
@@ -289,8 +289,8 @@
       "D_01B07A10": "0x01B07A10",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "func_01B011D0": "0x01B011D0",
       "effect_apply_damage": "0x01B013E8",
       "effect_save_screen_color_no_bg": "0x01B01A68",
@@ -322,8 +322,8 @@
       "D_01B07A10": "0x01B07A10",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "func_01B01228": "0x01B01228",
       "func_01B01258": "0x01B01258",
       "effect_apply_damage": "0x01B013E8",
@@ -356,8 +356,8 @@
       "D_01B07A10": "0x01B07A10",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "effect_apply_damage": "0x01B013E8",
       "effect_motion_seq_set_speed_battle": "0x01B01A08",
       "effect_motion_seq_end_battle": "0x01B01A38",
@@ -390,8 +390,8 @@
       "D_01B07A10": "0x01B07A10",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "effect_apply_damage": "0x01B013E8",
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
@@ -424,8 +424,8 @@
       "D_01B07A10": "0x01B07A10",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "effect_apply_damage": "0x01B013E8",
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
@@ -457,8 +457,8 @@
       "D_01B07A10": "0x01B07A10",
       "func_01B008D8": "0x01B008D8",
       "func_01B00A30": "0x01B00A30",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08",
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08",
       "effect_apply_damage": "0x01B013E8",
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
@@ -506,8 +506,8 @@
     "discovered_code_bytes": 392,
     "syms": {
       "D_01B0062C": "0x01B0062C",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08"
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08"
     }
   },
   {
@@ -520,7 +520,7 @@
     "functions": 1,
     "discovered_code_bytes": 116,
     "syms": {
-      "func_01B00C08": "0x01B00C08"
+      "effect_target_get_handle": "0x01B00C08"
     }
   },
   {
@@ -546,8 +546,8 @@
     "syms": {
       "D_01B00620": "0x01B00620",
       "D_01B0062C": "0x01B0062C",
-      "func_01B00BE0": "0x01B00BE0",
-      "func_01B00C08": "0x01B00C08"
+      "effect_target_get_chr_id": "0x01B00BE0",
+      "effect_target_get_handle": "0x01B00C08"
     }
   },
   {
@@ -560,7 +560,7 @@
     "functions": 2,
     "discovered_code_bytes": 128,
     "syms": {
-      "func_01B00BE0": "0x01B00BE0"
+      "effect_target_get_chr_id": "0x01B00BE0"
     }
   },
   {

@@ -36,7 +36,7 @@ extern u8 D_01B02D88[];
 
 extern void particle_mgr_free(void *, void *);
 extern s32 func_01B04408(s32);
-extern void func_01B03AC8(s32, float *, s32);
+extern void effect_target_get_pos(s32, float *, s32);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B04D38(s32, void *);
@@ -58,10 +58,10 @@ void func_01B02DA8(void)
 
     particle_mgr_free(D_01B0A508, w->f5F0);
     if (func_01B04408(0) == 0) {
-        func_01B03AC8(0, sp0, 6);
+        effect_target_get_pos(0, sp0, 6);
         sp0[1] -= 0.5f;
     } else {
-        func_01B03AC8(0, sp0, 4);
+        effect_target_get_pos(0, sp0, 4);
     }
 
     copy_vec(w->f1C40, sp0);

@@ -37,8 +37,8 @@ extern int func_01B01FF0(Sub2590 *);
 extern int func_01B02220(Sub2590 *);
 extern void func_01B02358(Sub2590 *);
 extern void func_01B02500(Sub2590 *);
-extern void func_01B02B68(int, float);
-extern void func_01B02BD8(int, void *, int);
+extern void effect_target_set_yaw(int, float);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_end(void *, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 
@@ -74,7 +74,7 @@ void func_01B02590(EffectScript *a0)
                     a0->state = r1;
                 }
             } else if (s->f960 == 0x17) {
-                func_01B02BD8(-1, pos, 0);
+                effect_target_get_pos(-1, pos, 0);
                 effect_se_3d_play(D_01B0ED00, 0, pos, 0x100);
                 copy_vec4_a3(s->v740, s->v730);
                 s->f968 = 10;
@@ -109,6 +109,6 @@ void func_01B02590(EffectScript *a0)
         } else if (ang < -3.14159274f) {
             ang += 6.28318548f;
         }
-        func_01B02B68(-1, ang);
+        effect_target_set_yaw(-1, ang);
     }
 }

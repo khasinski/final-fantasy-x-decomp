@@ -6,7 +6,7 @@ extern void func_01B04018(int a0, float *a1);
 extern void *func_01B06578(void);
 extern void func_01B066A0(float *dst);
 extern void func_01B06CD8(float *a0, float *a1, int a2);
-extern void func_01B07328(int a0, float *a1, int a2);
+extern void effect_target_get_pos(int a0, float *a1, int a2);
 extern void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
 extern float func_01B0AC98(float *a0, float *a1);
 

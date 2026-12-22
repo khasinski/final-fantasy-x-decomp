@@ -8,7 +8,7 @@ extern u8 effect_apply_damage_all[];
 extern int D_01B00748[];
 
 extern float op_random(float);
-extern void func_01B03AC8(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 
 static inline void copy_vec(float *dst, float *src)
@@ -17,7 +17,7 @@ static inline void copy_vec(float *dst, float *src)
 }
 
 #define SHARED_FN func_01B02380
-#define SHARED_S1 func_01B03AC8
+#define SHARED_S1 effect_target_get_pos
 #define SHARED_S2 particle_mgr_start
 #include "shared/func_01B02380_09437.inc.c"
 #undef SHARED_FN

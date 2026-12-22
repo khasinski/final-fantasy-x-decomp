@@ -26,8 +26,8 @@ extern const P8MotCmd g_568[];
 extern Sub58a0 g_58a0;
 extern u8 g_550[];
 
-extern int ovl_1a28(int);
-extern float ovl_1488(int);
+extern int effect_target_get_model_id(int);
+extern float effect_target_get_yaw(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void ovl_5580(void *, void *, void *, int);
 extern OvlTask9099 *effect_task_alloc(void (*)(void *));
@@ -37,9 +37,9 @@ extern void effect_task_free(void *);
 extern void ovl_2790(int, int, float);
 extern float ovl_4ab0(float, void *, int, int);
 extern float angle_table_sample_smooth(float, void *, int, int);
-extern int ovl_1360(int);
+extern int effect_target_get_chr_id(int);
 extern void MsSetChrDirF(int, float);
-extern void ovl_16e0(int, void *);
+extern void effect_target_set_pos(int, void *);
 
 void ovl_09099_1060(void *task);
 
@@ -59,7 +59,7 @@ void ovl_09099_0e08(void)
     int i;
     OvlTask9099 *t;
 
-    id = ovl_1a28(0);
+    id = effect_target_get_model_id(0);
     for (p = g_498; *p != -1; p++) {
         if (*p == id) {
             found = 1;
@@ -68,11 +68,11 @@ void ovl_09099_0e08(void)
     }
     g_5910 = found;
 
-    ovl_15b0(-1, v60, 0);
-    ovl_15b0(0, v40, 0);
+    effect_target_get_pos(-1, v60, 0);
+    effect_target_get_pos(0, v40, 0);
     vec3_dir_to_pitch_yaw(v70, v40, v60);
     if (found == 1) {
-        v70[1] = ovl_1488(0);
+        v70[1] = effect_target_get_yaw(0);
     }
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixY(mat, mat, v70[1]);
@@ -80,7 +80,7 @@ void ovl_09099_0e08(void)
     MMI_COPY_VEC_A3(v50, v40);
     dst = g_5800[0];
     MMI_COPY_VEC_A3(dst, v40);
-    dst[3] = ovl_1488(0);
+    dst[3] = effect_target_get_yaw(0);
 
     src = (found == 0) ? g_4b0[0] : g_500[0];
     for (i = 0; i < 5; i++, src += 4) {
@@ -133,7 +133,7 @@ void ovl_09099_1060(void *task)
         } else if (ang < -3.1415927f) {
             ang += 6.2831855f;
         }
-        MsSetChrDirF(ovl_1360(0), ang);
+        MsSetChrDirF(effect_target_get_chr_id(0), ang);
     }
-    ovl_16e0(0, pos);
+    effect_target_set_pos(0, pos);
 }

@@ -12,9 +12,9 @@ typedef struct {
 } OvlTblEntry;
 
 extern OvlTblEntry g_ovl_tbl[];
-extern void fn_ovl_1680(int, int, void *, void *);
+extern void effect_target_get_bone_pos(int, int, void *, void *);
 
 void ovl_09358_0df8(Ovl09358Ctx *ctx)
 {
-    fn_ovl_1680(-1, 11, &g_ovl_tbl[ctx->w120], &ctx->fD0);
+    effect_target_get_bone_pos(-1, 11, &g_ovl_tbl[ctx->w120], &ctx->fD0);
 }

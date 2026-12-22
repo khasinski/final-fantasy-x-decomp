@@ -42,8 +42,8 @@ extern void *D_01B06314;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void func_01B01A00(int, void *, int);
-extern float func_01B018D8(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -69,8 +69,8 @@ int func_01B00930(void)
     particle_mgr_init(mgr, D_01B00040, D_01B06310, 0x40000);
     ctx = &D_01B061E0;
     particle_mgr_start(mgr, ctx, 1, 0x16, 0, 0, 0.15f);
-    func_01B01A00(-1, ctx->fD0, 0);
-    ctx->fC4 = func_01B018D8(-1);
+    effect_target_get_pos(-1, ctx->fD0, 0);
+    ctx->fC4 = effect_target_get_yaw(-1);
     ctx->w104 = (void *)func_01B00C00;
     p += 0x140000;
     effect_sound_seq_init(p, res, D_01B004C8);
@@ -79,7 +79,7 @@ int func_01B00930(void)
     ctx = D_01B056E0;
     for (i = 0; i < D_01B00538.cnt; i++, ctx++) {
         particle_mgr_start(mgr, ctx, 0, 0x2E, 0, effect_apply_damage_all, 0.1f);
-        func_01B01A00(i, ctx->fD0, 1);
+        effect_target_get_pos(i, ctx->fD0, 1);
         vec3_dir_to_pitch_yaw(vec, ctx->fD0, D_01B061E0.fD0);
         ctx->fC4 = vec[1];
     }

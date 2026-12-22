@@ -29,14 +29,14 @@ extern P8Motion D_01B0DC88;
 extern const P8MotCmd D_01B00FB8[];
 
 void func_01B066A0(void *a0);
-void func_01B07328(u32 a0, void *a1, s32 a2);
+void effect_target_get_pos(u32 a0, void *a1, s32 a2);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 float func_01B0AC98(void *a0, void *a1);
 void func_01B04B40(void *a0, s32 a1);
 void func_01B04A10(P8Task *);
 void func_01B066E8(void);
 void *func_01B06578(void);
-s32 func_01B070D8(s32 a0);
+s32 effect_target_get_chr_id(s32 a0);
 s32 MsGetSaveChrWeaponModel(s32 a0);
 void particle_apply_damage(P8PObj *);
 void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
@@ -45,7 +45,7 @@ void func_01B06CD8(void *a0, void *a1, s32 a2);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void func_01B06710(void);
 float bezier_eval_quad(float f0, float f1, float f2, float f3);
-void func_01B07828(s32 a0, s32 a1, void *a2);
+void effect_target_get_opt_pos(s32 a0, s32 a1, void *a2);
 void func_01B0D470(ColorTrack *a0, s32 a1);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 
@@ -66,7 +66,7 @@ void func_01B04B80(void)
     for (i = 0; i < cnt; i++, sub++) {
         u8 id = base->cur_slot->targets[i];
         copy_vec(sub->start, v0);
-        func_01B07328(id, sub->end, 4);
+        effect_target_get_pos(id, sub->end, 4);
         vec3_dir_to_pitch_yaw(sub->rotation, sub->start, sub->end);
         sub->remaining = (s32)(func_01B0AC98(sub->start, sub->end) * 0.125f);
         if (sub->remaining < 0) {
@@ -121,13 +121,13 @@ void func_01B04DC8(SceneMotion *sub, float *ang)
     s32 idx;
     s32 id;
 
-    idx = MsGetSaveChrWeaponModel(func_01B070D8(-1)) - 16425;
+    idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 16425;
     particle_mgr_start(&D_01B0DBE0, w, D_01B00DB0[idx], 0, 0, particle_apply_damage, D_01B00DC8[idx]);
     copy_vec(&w->trans.q, sub->end);
     *w->rot.f = ang[0];
     *(w->rot.f + 1) = ang[1];
     {
-        s32 p120 = func_01B070D8(sub->target);
+        s32 p120 = effect_target_get_chr_id(sub->target);
         Scene9688 *base;
         s32 flag;
         /* DEBT(ORDER): Form the vector pointer separately from the v1 temporary. */
@@ -210,7 +210,7 @@ void func_01B050A0(P8Task *task)
 
     if (sub->remaining <= 0) {
         group->delay -= 1;
-        func_01B07828(-1, 5, tmp);
+        effect_target_get_opt_pos(-1, 5, tmp);
     }
     if (sub->remaining > 0) {
         func_01B06CD8(sub->rotation, tmp, 128);
@@ -268,7 +268,7 @@ void func_01B05230(P8Task *task)
             next_t = sub->duration + 8;
             sub->duration = next_t;
             sub->remaining = next_t;
-            func_01B07828(-1, 11, sub->start);
+            effect_target_get_opt_pos(-1, 11, sub->start);
             task->top->fn = func_01B050A0;
         } else {
             float *v2a0;

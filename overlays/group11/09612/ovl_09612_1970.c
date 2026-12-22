@@ -4,7 +4,7 @@
 #include "externs.h"
 extern int D_01B0A3BC;
 
-extern void func_01B02FD0(void);
+extern void effect_targets_init_battle(void);
 extern void func_01B04A08(void *, int, int);
 extern void effect_save_screen_color(void);
 extern void effect_sound_cue_range(void *, int, int);
@@ -15,7 +15,7 @@ extern void effect_list_pool_init(void);
 int func_01B01970(int a0)
 {
     D_01B0A3B8 = a0;
-    func_01B02FD0();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

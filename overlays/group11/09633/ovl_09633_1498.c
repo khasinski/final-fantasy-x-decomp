@@ -88,7 +88,7 @@ extern s32 D_01B0A264;
 extern Work9633 *D_01B0A270;
 extern u8 *D_01B0A274;
 
-extern s32 func_01B03098(s32);
+extern s32 effect_target_get_chr_id(s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B09198(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
@@ -101,15 +101,15 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B077B8(void);
 extern void effect_task_free(void *);
 extern s32 particle_mgr_update(void *, void *);
-extern void func_01B032E8(s32, void *, s32);
-extern float func_01B031C0(s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern float effect_target_get_yaw(s32);
 extern void func_01B04558(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B04050(s32, s32);
 extern void func_01B03FB0(s32, s32);
 extern void func_01B07640(s32);
 extern EffectCamera *func_01B07970(s32);
-extern void *func_01B03130(s32);
+extern void *effect_target_get_handle(s32);
 extern void func_01B04930(s32);
 extern void effect_set_map_render(s32);
 extern void func_01B07780(void);
@@ -142,7 +142,7 @@ s32 ovl_09633_1498(void)
     D_01B0A270 = (Work9633 *)(p + 0x1A0000);
 
     f98 = &D_01B00F98;
-    id = func_01B03098(-1);
+    id = effect_target_get_chr_id(-1);
     f98->b15 = --id;
     f98->arr44[id].p = MsGetChrHandle(id);
     f98->b16 = --id;
@@ -214,10 +214,10 @@ void ovl_09633_17c8(void)
     float *p10;
 
     w = D_01B0A270;
-    func_01B032E8(-1, v00, 0);
+    effect_target_get_pos(-1, v00, 0);
     copy_vec(w->v1A00, v00);
     v10[0] = 0.0f;
-    v10[1] = func_01B031C0(-1);
+    v10[1] = effect_target_get_yaw(-1);
     {
         float *dst = w->v1940;
         v10[2] = 0.0f;
@@ -272,9 +272,9 @@ void ovl_09633_1980(void)
 
 void ovl_09633_19f0(void)
 {
-    Ch_Dispose(func_01B03130(3));
-    Ch_Dispose(func_01B03130(4));
-    Ch_Dispose(func_01B03130(5));
+    Ch_Dispose(effect_target_get_handle(3));
+    Ch_Dispose(effect_target_get_handle(4));
+    Ch_Dispose(effect_target_get_handle(5));
     func_01B04930(0x301A);
     func_01B04930(0x301B);
     func_01B04930(0x301C);

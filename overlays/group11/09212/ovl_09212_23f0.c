@@ -5,7 +5,7 @@ extern int D_01B00838[];
 
 void func_01B01AC8(void *a0, int a1);
 void sceVu0UnitMatrix(void *a0);
-void func_01B04038(int a0, int a1, int a2, void *a3);
+void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void func_01B01E38(void *a0, void *a1, void *a2);
 
 void func_01B023F0(u8 *a0)
@@ -32,7 +32,7 @@ void func_01B02438(void)
     trail = scene->set.trails;
     m[0][0] = m[1][1] = m[2][2] = 0.3f;
     for (i = 0; i < 4; i++) {
-        func_01B04038(-1, D_01B00838[i], 0, pos);
+        effect_target_get_bone_pos(-1, D_01B00838[i], 0, pos);
         if (scene->set.enabled == 0) {
             if (trail->startColor.rgba[3] >= 2) {
                 trail->startColor.rgba[3]--;

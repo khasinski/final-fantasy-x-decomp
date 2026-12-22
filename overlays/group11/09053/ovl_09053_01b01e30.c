@@ -1,7 +1,7 @@
 /* Shared 09053-family helper (TU rank 33, 226 containers): average target positions. */
 #include "p7_overlay.h"
 
-void func_01B01E30(float *out)
+void effect_targets_get_center_pos(float *out)
 {
     P7Targets *t = &D_01B005A0;
     float pos[4];

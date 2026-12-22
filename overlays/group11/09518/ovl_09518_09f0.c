@@ -21,10 +21,10 @@ extern void *g_ovl_ptr_4cf4;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void fn_ovl_1100(int, void *, int);
-extern float fn_ovl_0fd8(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern int fn_ovl_0eb0(int);
+extern int effect_target_get_chr_id(int);
 extern void fn_ovl_4508(void *, int);
 extern void fn_ovl_46c0(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
@@ -49,8 +49,8 @@ int ovl_09518_09f0(void)
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4cf0, 0x40000);
     ctx = &g_ovl_ctx[0];
     particle_mgr_start(mgr, ctx, 0, 0.8f, 0, 0, 0);
-    fn_ovl_1100(-1, &ctx->trans.v.x, 0);
-    ctx->rot.v.y = fn_ovl_0fd8(-1);
+    effect_target_get_pos(-1, &ctx->trans.v.x, 0);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 20.0f;
     ctx->offset.v.z = -150.0f;
     {
@@ -58,7 +58,7 @@ int ovl_09518_09f0(void)
         effect_sound_seq_init(q1, g_ovl_res, g_ovl_dat_0558);
         ctx->attachment = q1;
     }
-    if ((unsigned int)(fn_ovl_0eb0(0) - 8) < 10) {
+    if ((unsigned int)(effect_target_get_chr_id(0) - 8) < 10) {
         scale = 0.17999999f;
         g_ovl_obj.start[3] = 128;
         g_ovl_obj.start[2] = 255;
@@ -77,8 +77,8 @@ int ovl_09518_09f0(void)
     }
     ctx = &g_ovl_ctx[1];
     particle_mgr_start(mgr, ctx, 1, scale, 60, 0, effect_apply_damage_all);
-    fn_ovl_1100(0, &ctx->trans.v.x, 1);
-    ctx->rot.v.y = fn_ovl_0fd8(0);
+    effect_target_get_pos(0, &ctx->trans.v.x, 1);
+    ctx->rot.v.y = effect_target_get_yaw(0);
     {
         u8 *q2 = p + 0x140000;
         effect_sound_seq_init(q2, g_ovl_res, g_ovl_dat_0540);

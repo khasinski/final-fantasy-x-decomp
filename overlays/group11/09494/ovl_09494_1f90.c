@@ -13,9 +13,9 @@ typedef struct {
 extern u8 D_01B0A228[];
 extern Ovl09494Work_09437 *D_01B0A310;
 
-extern void *func_01B03630(int);
-extern void func_01B037E8(int, void *, int);
-extern float func_01B03B58(int);
+extern void *effect_target_get_handle(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_width(int);
 extern void func_01B04A58(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
@@ -25,7 +25,7 @@ extern void func_01B09970(void *, int, int, float, float);
 void func_01B01F90(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
-    w->w1F14 = op_et_weapon_afterimage(func_01B03630(-1), 0, 0, 0, 0, 0, 0);
+    w->w1F14 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01FE0(void)
@@ -66,8 +66,8 @@ void func_01B02120(void)
     rot.z = 0.0f;
     off.x = 0.0f;
     off.y = 0.0f;
-    off.z = func_01B03B58(0) + 35.0f;
-    func_01B037E8(0, &w->v1C20, 0);
+    off.z = effect_target_get_width(0) + 35.0f;
+    effect_target_get_pos(0, &w->v1C20, 0);
     vec3_add_rotated_offset(&rot, &w->v1C20, &off);
     copy_vec(&w->v1BA0, &w->v1C20);
 }

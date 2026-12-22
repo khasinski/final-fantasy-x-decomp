@@ -55,7 +55,7 @@ void func_01B030C8(EffectScript *arg0) {
     MMI_COPY_VEC_A3(positionPtr, &v0);
 
     destinationPtr = &obj->motion.destination;
-    func_01B04A88(0, &destinationPtr->x, 4);
+    effect_target_get_pos(0, &destinationPtr->x, 4);
     if (sub->mode == 0) {
         obj->motion.destination.x += op_random(4.0f);
         obj->motion.destination.y += op_random(4.0f);

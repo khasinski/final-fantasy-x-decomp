@@ -2,7 +2,7 @@
 #define OVL_09642_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09642. */
-extern int func_01B01F58(int, int);
+extern int effect_target_get_weapon_handle(int, int);
 extern void func_01B02D18(int, int);
 extern void func_01B02DA0(int, int);
 extern void func_01B031C8(int, int);

@@ -15,7 +15,7 @@ typedef struct P7Targets {
     int chr;            /* 0x000 effect owner (MsGetEff2Chr) */
     int count;          /* 0x004 number of targets */
     u8 *list;           /* 0x008 target chr ids (MsGetTargetList result or ids[]) */
-    int mode;           /* 0x00C 0: battle chr ids, 1: ids[] / handles[] set by func_01B01498 */
+    int mode;           /* 0x00C 0: battle chr ids, 1: ids[] / handles[] set by effect_targets_init_field */
     void *handle;       /* 0x010 owner handle */
     u8 ids[48];         /* 0x014 */
     void *handles[105]; /* 0x044 indexed by chr id */
@@ -28,15 +28,15 @@ extern int D_01B00578[];    /* -1 terminated */
 extern int D_01B00598[];    /* -1 terminated */
 
 /* library functions (file09053 addresses) */
-int func_01B01598(int idx);
-void *func_01B01630(int idx);
-float func_01B01698(int idx);
-void func_01B01748(int idx, float dir);
+int effect_target_get_chr_id(int idx);
+void *effect_target_get_handle(int idx);
+float effect_target_get_rot(int idx);
+void effect_target_set_rot(int idx, float dir);
 void func_01B017E8(int idx, float *out, int kind);
-float func_01B01B10(int idx);
-int func_01B01C60(int idx);
-void func_01B01D68(int idx, int a1, void *a2);
-void func_01B01E30(float *out);
+float effect_target_get_height(int idx);
+int effect_target_get_model_id(int idx);
+void effect_target_get_bone_mtx(int idx, int a1, void *a2);
+void effect_targets_get_center_pos(float *out);
 int func_01B021E8(int idx);
 void func_01B02210(int idx, int speed);
 void func_01B024B0(int idx, int visible);

@@ -5,7 +5,7 @@ extern int g_7430;
 extern int g_7434;
 extern u8 g_res_data[];
 
-extern void ovl_1188(void);
+extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
@@ -15,7 +15,7 @@ extern void effect_sound_cue_range(void *, int, int);
 int ovl_09297_0970(int arg0)
 {
     g_7430 = arg0;
-    ovl_1188();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

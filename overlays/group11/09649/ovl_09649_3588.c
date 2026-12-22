@@ -11,7 +11,7 @@ extern ParticleScene9649 *D_01B0B1F8;
 extern s32 D_01B008F4;
 extern P8Motion D_01B0B1D8;
 
-extern void func_01B04098(s32, float *, s32);
+extern void effect_target_get_pos(s32, float *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
 extern void func_01B034F0(ParticleModel *);
@@ -32,7 +32,7 @@ void func_01B03588(void) {
     for (i = 0; i < count; i++) {
         s32 trigger;
         target->motion.done = 1;
-        func_01B04098(i, v, 3);
+        effect_target_get_pos(i, v, 3);
         trigger = delay + 16;
 
         target->position[0] = v[0];

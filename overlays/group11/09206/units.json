@@ -18273,7 +18273,7 @@
     "functions": 1,
     "discovered_code_bytes": 52,
     "syms": {
-      "func_01B01F58": "0x01B053E0"
+      "effect_target_get_weapon_handle": "0x01B053E0"
     }
   },
   {
@@ -18288,7 +18288,7 @@
     "syms": {
       "D_01B0C0B8": "0x01B0C890",
       "D_01B0C0BC": "0x01B0C894",
-      "func_01B04BF0": "0x01B053A8"
+      "effect_target_get_handle": "0x01B053A8"
     }
   },
   {
@@ -18425,7 +18425,7 @@
       "D_01B0C6FC": "0x01B0C6FC",
       "D_01B11E30": "0x01B11E30",
       "D_01BCD960": "0x01BCD960",
-      "func_01B051A0": "0x01B051A0",
+      "effect_targets_init_battle": "0x01B051A0",
       "func_01B06BD8": "0x01B06BD8",
       "effect_save_screen_color": "0x01B07308",
       "effect_sound_cue_range": "0x01B074A0",
@@ -18509,8 +18509,8 @@
     "syms": {
       "D_01B0C808": "0x01B0C808",
       "D_01B0C828": "0x01B0C828",
-      "func_01B053A8": "0x01B053A8",
-      "func_01B053E0": "0x01B053E0",
+      "effect_target_get_handle": "0x01B053A8",
+      "effect_target_get_weapon_handle": "0x01B053E0",
       "func_01B061A0": "0x01B061A0",
       "func_01B06228": "0x01B06228",
       "func_01B06420": "0x01B06420",
@@ -18549,7 +18549,7 @@
     "discovered_code_bytes": 152,
     "syms": {
       "D_01B0C888": "0x01B0C888",
-      "func_01B053A8": "0x01B053A8",
+      "effect_target_get_handle": "0x01B053A8",
       "effect_task_free": "0x01B07BA0"
     }
   },
@@ -18633,7 +18633,7 @@
     "syms": {
       "D_01B0C708": "0x01B0C700",
       "D_01B0C870": "0x01B0C888",
-      "func_01B05A00": "0x01B05A00",
+      "effect_target_get_bone_pos": "0x01B05A00",
       "particle_mgr_get_shape_anim": "0x01B08410",
       "vec3_add_rotated_offset": "0x01B08CB8",
       "func_01B09248": "0x01B09248",
@@ -18889,7 +18889,7 @@
       "fn_01b02960": "0x01B02960",
       "fn_01b02a40": "0x01B02A40",
       "fn_01b02b30": "0x01B02B30",
-      "fn_01b053a8": "0x01B053A8",
+      "effect_target_get_handle": "0x01B053A8",
       "effect_copy_screen_camera_mtx": "0x01B06C30",
       "effect_get_light_color_mtx": "0x01B06E10",
       "mtx_rot_zxy": "0x01B08DD8",
@@ -18907,8 +18907,8 @@
     "functions": 1,
     "syms": {
       "D_01B0C888": "0x01B0C888",
-      "func_01B05560": "0x01B05560",
-      "func_01B05438": "0x01B05438",
+      "effect_target_get_pos": "0x01B05560",
+      "effect_target_get_yaw": "0x01B05438",
       "func_01B067D0": "0x01B067D0",
       "effect_target_make_scale_rot_mtx": "0x01B06D50",
       "func_01B062C8": "0x01B062C8",

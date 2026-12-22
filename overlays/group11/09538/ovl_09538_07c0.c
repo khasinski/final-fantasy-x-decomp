@@ -19,10 +19,10 @@ extern P8PObj g_ovl_ctx[];
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int effect_targets_pick_weighted_hits(signed char *);
-extern void fn_ovl_0cb0(int);
+extern void effect_target_get_yaw(int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void fn_ovl_0dd8(int, void *, int);
-extern int fn_ovl_0b88(int);
+extern void effect_target_get_pos(int, void *, int);
+extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -45,15 +45,15 @@ int ovl_09538_07c0(void)
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5560, 0x40000);
     effect_targets_pick_weighted_hits(order);
     ctx = g_ovl_ctx;
-    fn_ovl_0cb0(-1);
+    effect_target_get_yaw(-1);
     for (i = 0; i < g_ovl_info.total; i++) {
         int idx = order[i];
         P8HitSound *hit;
         float scale = op_random_p(0.2f) * 0.2f + 0.2f;
         particle_mgr_start(mgr, ctx, 0, delay, 18, particle_apply_damage, scale);
         delay += 15;
-        fn_ovl_0dd8(idx, &ctx->trans.v.x, 5);
-        ctx->param.chr = fn_ovl_0b88(idx);
+        effect_target_get_pos(idx, &ctx->trans.v.x, 5);
+        ctx->param.chr = effect_target_get_chr_id(idx);
         hit = (P8HitSound *)(p + 0x140000) + i;
         effect_sound_seq_init(&hit->sound, g_ovl_res, g_ovl_dat_0360);
         ctx->attachment = &hit->sound;

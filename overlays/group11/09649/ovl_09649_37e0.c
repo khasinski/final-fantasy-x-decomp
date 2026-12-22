@@ -11,7 +11,7 @@ extern ParticleScene9649 *D_01B0B1F8;
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B10960;
 
-extern void func_01B046E0(float *);
+extern void effect_targets_get_center_pos(float *);
 extern AnimatedParticleSlot *func_01B0A788(void);
 extern void func_01B07D80(ShapePlayer *, ShapeAnimation *);
 
@@ -26,7 +26,7 @@ void func_01B037E0(void) {
     v2[0] = 0.0f;
     v2[1] = 0.0f;
     v2[3] = 1.0f;
-    func_01B046E0(v0);
+    effect_targets_get_center_pos(v0);
     v0[1] = 0.0f;
 
     for (i = 0; i < 3; i++) {

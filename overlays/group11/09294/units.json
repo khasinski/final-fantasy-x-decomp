@@ -254,10 +254,10 @@
       "func_01B00DA0": "0x01B00DA0",
       "func_01B00EC8": "0x01B00EC8",
       "func_01B013A8": "0x01B013A8",
-      "func_01B016B0": "0x01B016B0",
-      "func_01B017D8": "0x01B017D8",
-      "func_01B019B0": "0x01B019B0",
-      "func_01B01E20": "0x01B01E20",
+      "effect_target_get_yaw": "0x01B016B0",
+      "effect_target_get_pos": "0x01B017D8",
+      "effect_target_get_btl_pos": "0x01B019B0",
+      "effect_targets_get_center_pos": "0x01B01E20",
       "effect_motion_seq_init": "0x01B031C0",
       "effect_task_alloc": "0x01B03D98",
       "effect_task_enqueue": "0x01B03F60",
@@ -308,7 +308,7 @@
     "discovered_code_bytes": 108,
     "syms": {
       "g_7100": "0x01B07100",
-      "func_01B019B0": "0x01B019B0",
+      "effect_target_get_btl_pos": "0x01B019B0",
       "func_01B06580": "0x01B06580"
     }
   }

@@ -5,7 +5,7 @@
 extern void func_01B05530(P8Task *);
 extern void func_01B05910(P8PObj *);
 extern void func_01B069A8(void *);
-extern void func_01B075F8(s32, void *, s32);
+extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float func_01B0AF68(void *, void *);
@@ -57,7 +57,7 @@ void func_01B05958(EffectScript *arg0) {
 
     p270 = &obj->motion.destination;
     idx = s->current->targets[sub->next];
-    func_01B075F8(idx, p270, 4);
+    effect_target_get_pos(idx, p270, 4);
     if (sub->mode == 0) {
         obj->motion.destination.x += op_random(4.0f);
         obj->motion.destination.y += op_random(4.0f);

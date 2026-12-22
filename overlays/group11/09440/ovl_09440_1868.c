@@ -23,14 +23,14 @@ int func_01B09760(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void effect_task_free(void *a0);
 int particle_mgr_update(void *a0, void *a1);
-void func_01B03890(int a0, void *a1, int a2);
-float func_01B03768(int a0);
+void effect_target_get_pos(int a0, void *a1, int a2);
+float effect_target_get_yaw(int a0);
 void func_01B00C58(void);
-void *func_01B036D8(int a0);
+void *effect_target_get_handle(int a0);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
 void effect_se_play(void *a0, int a1, int a2, int a3);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
-void *func_01B03710(int a0, int a1);
+void *effect_target_get_weapon_handle(int a0, int a1);
 float Ch_GetDataScale(void *a0);
 void func_01B09860(void *a0, int a1);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
@@ -79,8 +79,8 @@ void func_01B01980(void)
 {
     EffectWork *w = D_01B0A2C0;
 
-    func_01B03890(-1, w->origin, 0);
-    w->angle = func_01B03768(-1);
+    effect_target_get_pos(-1, w->origin, 0);
+    w->angle = effect_target_get_yaw(-1);
     w->ready = 0;
     w->characterKey = -1;
     D_01B0A2B4 = 1;
@@ -96,7 +96,7 @@ void func_01B019E0(void)
 {
     EffectWork *w = D_01B0A2C0;
 
-    w->characterKey = op_et_weapon_afterimage(func_01B036D8(-1), 0, 0, 0, 0, 0, 0);
+    w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01A30(void)
@@ -172,7 +172,7 @@ void func_01B01C48(P8PObj *obj)
     void *s1;
     float sc;
 
-    s1 = func_01B03710(-1, 0);
+    s1 = effect_target_get_weapon_handle(-1, 0);
     Ch_ElemGetMatrix(s1, 1, m0);
     sc = 1000.0f / Ch_GetDataScale(s1);
     sceVu0ScaleVectorXYZ(m0[0], m0[0], sc);

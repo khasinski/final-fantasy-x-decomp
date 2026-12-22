@@ -61,8 +61,8 @@ extern u8 fn_11a0[];
 extern u8 effect_apply_damage_all[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern float fn_1b40(int);
-extern void fn_16f0(int, void *, int);
+extern float effect_target_get_ground_y(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
@@ -107,11 +107,11 @@ int ovl_09349_0b50(void)
     mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
     particle_mgr_init(mgr, g_hdr_40, g_ptr_7010, 0x40000);
 
-    y = fn_1b40(0) - 10.0f;
+    y = effect_target_get_ground_y(0) - 10.0f;
     p10 = v10;
-    fn_16f0(-1, p10, 0);
+    effect_target_get_pos(-1, p10, 0);
     p20 = v20;
-    fn_16f0(0, p20, 4);
+    effect_target_get_pos(0, p20, 4);
     v20[1] -= 2.0f;
     if (v20[1] > y) {
         v20[1] = y;
@@ -124,7 +124,7 @@ int ovl_09349_0b50(void)
 
     obj = &g_objs_6a20[2];
     particle_mgr_start(mgr, obj, 2, 0.03f, 0, 0, 0);
-    fn_16f0(-1, obj->pos, 0);
+    effect_target_get_pos(-1, obj->pos, 0);
     obj->fC4 = v00[1];
     obj->p104 = fn_1188;
 
@@ -144,7 +144,7 @@ int ovl_09349_0b50(void)
 
     obj = &g_objs_6a20[3];
     particle_mgr_start(mgr, obj, 3, 0.08f, 45, 0, 0);
-    fn_16f0(-1, obj->pos, 0);
+    effect_target_get_pos(-1, obj->pos, 0);
     COPY_VEC(obj->pos, p10);
     obj->fC4 = v00[1];
 

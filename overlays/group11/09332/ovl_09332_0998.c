@@ -11,7 +11,7 @@ extern u8 g_ovl_mgr[];
 extern P8PObj g_ovl_ctx[];
 
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_0fc0(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void MsScreenOffset(float, float);
 extern int particle_mgr_update(void *, void *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -32,7 +32,7 @@ void ovl_09332_0998(P8Task *t)
         if (--g_ovl_w4460 == 0) {
             ctx = &g_ovl_ctx[0];
             particle_mgr_start(g_ovl_mgr, ctx, 0, 0, 0.8f, 0, 0);
-            fn_ovl_0fc0(0, &ctx->trans.v.x, 0);
+            effect_target_get_pos(0, &ctx->trans.v.x, 0);
             ctx->trans.v.y -= 65.0f;
         }
     }
@@ -40,7 +40,7 @@ void ovl_09332_0998(P8Task *t)
         if (--g_ovl_w4464 == 0) {
             ctx = &g_ovl_ctx[1];
             particle_mgr_start(g_ovl_mgr, ctx, 1, 0, 0.8f, 0, 0);
-            fn_ovl_0fc0(0, &ctx->trans.v.x, 3);
+            effect_target_get_pos(0, &ctx->trans.v.x, 3);
             ctx->trans.v.y -= 10.0f;
         }
     }
@@ -61,7 +61,7 @@ void ovl_09332_0998(P8Task *t)
     for (i = 0; i < 2; i++) {
         effect_motion_seq_update(&g_ovl_snd[i]);
     }
-    fn_ovl_0fc0(-1, pos, 0);
+    effect_target_get_pos(-1, pos, 0);
     effect_vec_copy(g_ovl_dat_4420, pos);
     r1 = effect_sound_seq_update(g_ovl_dat_4420);
     if (r0 == 1 && r1 == 1 && g_ovl_snd[0].done == 1 && g_ovl_snd[1].done == 1) {

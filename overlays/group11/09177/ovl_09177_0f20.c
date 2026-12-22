@@ -19,7 +19,7 @@ void ovl_09177_0f20(BeamWork *work)
     int delay;
     P8PObj *ctx;
 
-    fn_ovl_17a0(-1, vec, 5);
+    effect_target_get_pos(-1, vec, 5);
     switch (fn_ovl_0bd0()) {
         case 1:
             type = 2;
@@ -38,8 +38,8 @@ void ovl_09177_0f20(BeamWork *work)
     ctx = &work->impact;
     particle_mgr_start(&g_ovl_mgr, ctx, type, 0, 0, g_ovl_dat_4680, 0.06f);
     MMI_COPY_VEC_A3(ctx->trans.f, vec);
-    ctx->rot.v.y = fn_ovl_1678(-1);
-    ctx->param.chr = fn_ovl_1550(-1);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
+    ctx->param.chr = effect_target_get_chr_id(-1);
 
     delay = 0;
     i = 0;
@@ -53,7 +53,7 @@ void ovl_09177_0f20(BeamWork *work)
             if ((i & 3) == 0) {
                 delay++;
             }
-            fn_ovl_17a0(-1, part->pos, 5);
+            effect_target_get_pos(-1, part->pos, 5);
             vec[0] = frnd() - 1.5f;
             vec[1] = frnd() - 1.5f;
             vec[2] = frnd() - 1.5f;

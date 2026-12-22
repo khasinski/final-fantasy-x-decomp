@@ -42,8 +42,8 @@ void Ch_Dispose(void *v);
 int Ch_EnClip(void *chr, int enable);
 void MsEffectTerminate(int eff_id);
 
-void *func_01B01AE8(int idx);
-float func_01B01B78(int a0);
+void *effect_target_get_handle(int idx);
+float effect_target_get_yaw(int a0);
 void func_01B01CA0(int a0, void *a1, int a2);
 void func_01B029D8(int idx, int val);
 void func_01B02F10(int idx, void *dst);
@@ -66,7 +66,7 @@ void func_01B00F20(void)
     int i;
 
     w->unk1A10 = 0;
-    w->unk1A14 = func_01B01B78(-1);
+    w->unk1A14 = effect_target_get_yaw(-1);
     w->unk1A18 = 0;
     w->unk1A1C = 0;
     func_01B01CA0(-1, w->unk1A20, 3);
@@ -82,9 +82,9 @@ void func_01B00FB0(void)
     func_01B029D8(0, 1);
     func_01B029D8(1, 1);
     func_01B029D8(2, 1);
-    Ch_Dispose(func_01B01AE8(0));
-    Ch_Dispose(func_01B01AE8(1));
-    Ch_Dispose(func_01B01AE8(2));
+    Ch_Dispose(effect_target_get_handle(0));
+    Ch_Dispose(effect_target_get_handle(1));
+    Ch_Dispose(effect_target_get_handle(2));
     func_01B032E8(0x10AF);
 }
 

@@ -13,9 +13,9 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern float fn_ovl_0ed8(int);
+extern float effect_target_get_yaw(int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_1000(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -34,7 +34,7 @@ int ovl_09514_0a00(void)
     g_ovl_ptr_46c0 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_46c0, 0x40000);
-    ang = fn_ovl_0ed8(-1) + 1.5707964f;
+    ang = effect_target_get_yaw(-1) + 1.5707964f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
@@ -42,7 +42,7 @@ int ovl_09514_0a00(void)
     }
     ctx = g_ovl_ctx;
     particle_mgr_start(mgr, ctx, 0, 70, 1.2f, 130, effect_apply_damage_all);
-    fn_ovl_1000(-1, &ctx->trans.v.x, 0);
+    effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = ang;
     ctx->offset.v.x = -400.0f;
     ctx->trans.v.y += 150.0f;
@@ -54,7 +54,7 @@ int ovl_09514_0a00(void)
     }
     ctx++;
     particle_mgr_start(mgr, ctx, 1, 0, 2.0f, 0, 0);
-    ctx->rot.v.y = fn_ovl_0ed8(-1);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->on_tick = fn_ovl_0c28;
     {
         u8 *q2 = p + 0x140040;

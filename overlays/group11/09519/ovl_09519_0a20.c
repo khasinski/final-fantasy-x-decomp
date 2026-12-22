@@ -19,7 +19,7 @@ extern P8Fade g_ovl_fade[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
-extern float fn_ovl_0ed8(int);
+extern float effect_target_get_yaw(int);
 extern void fn_ovl_4f28(P8SoundFollower *, void *, void *, int);
 extern void fn_ovl_4cf0(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
@@ -44,7 +44,7 @@ int ovl_09519_0a20(void)
     ctx = g_ovl_ctx;
     particle_mgr_start(mgr, ctx, 0, 60, 0.35f, 130, effect_apply_damage_all);
     ctx->offset.v.z = -70.0f;
-    ctx->rot.v.y = fn_ovl_0ed8(-1);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     obj = &g_ovl_obj;
     fn_ovl_4f28(obj, g_ovl_res, g_ovl_dat_05b8, 1);
     obj->target = -1;

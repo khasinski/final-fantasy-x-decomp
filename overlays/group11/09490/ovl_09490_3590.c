@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 extern void effect_apply_damage_all(P8PObj *);
 
-extern float func_01B04EA0(s32);
-extern void func_01B05098(float *);
+extern float effect_target_get_ground_y(s32);
+extern void effect_targets_get_center_pos(float *);
 extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float func_01B08270(float *, float *);
@@ -72,8 +72,8 @@ void func_01B03758(void) {
     v2[2] = 0.0f;
     v2[3] = 0.0f;
     v3[3] = 1.0f;
-    func_01B05098(v1);
-    v1[1] = func_01B04EA0(0);
+    effect_targets_get_center_pos(v1);
+    v1[1] = effect_target_get_ground_y(0);
 
     item = blk->items;
     for (i = 0; i < 3; i++, item++) {

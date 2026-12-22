@@ -19,8 +19,8 @@ typedef struct {
 
 extern Ovl09493Work_1120 *D_01B08E28;
 
-extern void *func_01B02540(int);
-extern void func_01B02D40(void *);
+extern void *effect_target_get_handle(int);
+extern void effect_targets_get_center_pos(void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B05EF0(void *, void *);
@@ -53,7 +53,7 @@ void ovl_09493_1120(void)
         s0->w5720 = n;
         s0->w5724 = n;
     }
-    func_01B02D40(s0->fFC0);
+    effect_targets_get_center_pos(s0->fFC0);
     vec3_dir_to_pitch_yaw(s0->fFB0, &s.sp00, s0->fFC0);
-    s0->w5728 = op_et_weapon_afterimage(func_01B02540(-1), 0, 0, 0, 0, 0, 0);
+    s0->w5728 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }

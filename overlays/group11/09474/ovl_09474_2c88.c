@@ -14,7 +14,7 @@ extern FadeWork *D_01B0A480;
 extern MdcHdr *D_01B0A488;
 
 extern void effect_target_set_texture_base(s32, s32, s32);
-extern void *func_01B035F8(s32);
+extern void *effect_target_get_handle(s32);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
 void func_01B02C88(void) {
@@ -27,7 +27,7 @@ void func_01B02C88(void) {
     float (*mat_ptr)[4];
 
     effect_target_set_texture_base(0, 0x3C00, 0x2EE0);
-    h = func_01B035F8(0);
+    h = effect_target_get_handle(0);
     Ch_TextureLoadImage(h, -1);
     Ch_TextureLoadClut(h, -1);
 

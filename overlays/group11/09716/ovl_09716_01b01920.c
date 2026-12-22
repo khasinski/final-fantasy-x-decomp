@@ -17,8 +17,8 @@ extern Work1920 *D_01B07ED0;
 extern u8 *D_01B07ED4;
 extern Oef2Hdr D_01B0D630;
 extern void func_01B00AD0(void);
-extern s32 func_01B020D8(s32);
-extern void func_01B027E0(s32, float *);
+extern s32 effect_target_get_handle(s32);
+extern void effect_target_get_root_mtx(s32, float *);
 extern void func_01B00CB0(s32, void *, float *, float *, u64, s32, float, float);
 extern void func_01B00BB0(void);
 extern void effect_task_free(void *);
@@ -48,10 +48,10 @@ void ovl_09716_01b01920(void *a0)
     }
 
     func_01B00AD0();
-    id = func_01B020D8(-1);
+    id = effect_target_get_handle(-1);
     tex = oef2Texture(&D_01B0D630, 7)->header.tex0;
     sceVu0UnitMatrix(m1);
-    func_01B027E0(-1, m0);
+    effect_target_get_root_mtx(-1, m0);
     func_01B00CB0(id, D_01B07ED4, m0, m1, tex, alpha, 0.0f, w->f5B4);
     func_01B00BB0();
 

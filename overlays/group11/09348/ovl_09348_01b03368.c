@@ -5,7 +5,7 @@ extern u8 D_01B0AA48;
 extern PartScene9348 *D_01B0AB88;
 
 extern void Ch_Vu1SetClipmode(void *, int);
-extern void *func_01B03810(int, int);
+extern void *effect_target_get_weapon_handle(int, int);
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B09960(BlurTrack *, int);
 extern void func_01B09A68(ParticleShake *, int);
@@ -90,9 +90,9 @@ void func_01B03568(void) {
 }
 
 void func_01B03580(void) {
-    Ch_Vu1SetClipmode(func_01B03810(0, 0), 1);
+    Ch_Vu1SetClipmode(effect_target_get_weapon_handle(0, 0), 1);
 }
 
 void func_01B035A8(void) {
-    Ch_Vu1SetClipmode(func_01B03810(0, 0), 0);
+    Ch_Vu1SetClipmode(effect_target_get_weapon_handle(0, 0), 0);
 }

@@ -17,7 +17,7 @@ void ovl_09311_1d28(P8Task *task)
     int a;
     int b;
 
-    func_01B02770(-1, pos, 0);
+    effect_target_get_pos(-1, pos, 0);
     effect_vec_copy(D_01B066D0, pos);
     effect_sound_seq_update(D_01B066D0);
     a = effect_motion_seq_update(&D_01B06598);

@@ -30,5 +30,5 @@ void func_01B01E90(TrailFlight *obj, float *vec, s32 idx) {
     /* EE GCC allocates the object and impact pointers differently for named lanes. */
     *elem->rot.f = vec[0];
     *(elem->rot.f + 1) = vec[1];
-    elem->param.chr = func_01B04838(obj->target);
+    elem->param.chr = effect_target_get_chr_id(obj->target);
 }

@@ -41,7 +41,7 @@ extern void func_01B01710(P8Task *);
 extern void func_01B01740(P8Task *);
 extern void func_01B01B00(P8Task *);
 extern void func_01B01D88(void);
-extern float func_01B02250(int);
+extern float effect_target_get_yaw(int);
 extern void func_01B035E8(int, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -88,9 +88,9 @@ int func_01B01278(void)
     w = &D_01B071B0;
     particle_mgr_start(w7170, w, 0, 0x76, 0x25, effect_apply_damage_all, 0.2f);
 
-    func_01B02378(-1, w->trans.f, 0);
+    effect_target_get_pos(-1, w->trans.f, 0);
     w->rot.f[0] = 0.5235988f;
-    w->rot.f[1] = func_01B02250(-1);
+    w->rot.f[1] = effect_target_get_yaw(-1);
     e = D_01B06C70;
     w->trans.f[1] -= 30.0f;
     w->offset.f[2] += 45.0f;
@@ -104,8 +104,8 @@ int func_01B01278(void)
         e->rot[2] = 0.0f;
         e->rot[3] = 0.0f;
         effect_target_make_scale_rot_mtx(i, e, e->rot);
-        func_01B02378(i, e->pos, 0);
-        func_01B02378(i, e->base, 0);
+        effect_target_get_pos(i, e->pos, 0);
+        effect_target_get_pos(i, e->base, 0);
         e->ang[0] = -0.5235988f;
         e->ang[1] = wrap_angle(w->rot.f[1] + 3.1415927f);
         e->ang[2] = 0.0f;

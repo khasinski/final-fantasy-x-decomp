@@ -31,7 +31,7 @@ extern unsigned char *g_ovl_ptr_62d4;
 extern unsigned char g_ovl_res[];
 
 extern void fn_ovl_0d18(void);
-extern void fn_ovl_10c8(int);
+extern void effect_targets_init_field(int);
 extern void effect_set_map_color_mod(int);
 extern Ovl09369Task *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(Ovl09369Task *);
@@ -49,7 +49,7 @@ int ovl_09369_0b80(void) {
     g_ovl_ptr_62d4 = p + 0x80000;
     g_ovl_cfg[0] = 20;
     g_ovl_cfg[1] = 0;
-    fn_ovl_10c8(g_ovl_5620);
+    effect_targets_init_field(g_ovl_5620);
 
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);

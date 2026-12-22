@@ -28,7 +28,7 @@
     "syms": {
       "D_01B0AA48": "0x01B0AA48",
       "D_01B0AB88": "0x01B0AB88",
-      "func_01B03810": "0x01B03810",
+      "effect_target_get_weapon_handle": "0x01B03810",
       "particle_mgr_start": "0x01B062B0",
       "func_01B09960": "0x01B09960",
       "func_01B09A68": "0x01B09A68",
@@ -138,7 +138,7 @@
     "discovered_code_bytes": 108,
     "syms": {
       "D_01B0AB88": "0x01B0AB88",
-      "func_01B03DE0": "0x01B03DE0"
+      "effect_target_get_ground_y": "0x01B03DE0"
     }
   },
   {
@@ -196,7 +196,7 @@
       "D_01B0A9BC": "0x01B0A9BC",
       "D_01B10130": "0x01B10130",
       "D_01C00590": "0x01C00590",
-      "func_01B035D0": "0x01B035D0",
+      "effect_targets_init_battle": "0x01B035D0",
       "func_01B05008": "0x01B05008",
       "effect_save_screen_color": "0x01B05738",
       "effect_sound_cue_range": "0x01B058D0",
@@ -237,8 +237,8 @@
       "D_01B0AB5C": "0x01B0AB5C",
       "D_01B0AB7C": "0x01B0AB7C",
       "D_01B0AB88": "0x01B0AB88",
-      "fn_01b03868": "0x01B03868",
-      "fn_01b03990": "0x01B03990",
+      "effect_target_get_yaw": "0x01B03868",
+      "effect_target_get_pos": "0x01B03990",
       "fn_01b04658": "0x01B04658",
       "fn_01b046f8": "0x01B046F8",
       "fn_01b04c00": "0x01B04C00",

@@ -12,8 +12,8 @@ extern u8 *D_01B05AE4;
 
 extern void *MsGetWeaponHandle(u32, int);
 
-extern void func_01B015A0(int, MotionVector *, int);
-extern void func_01B016D0(int, MotionVector *);
+extern void effect_target_get_pos(int, MotionVector *, int);
+extern void effect_target_set_pos(int, MotionVector *);
 extern s32 func_01B02098(int, int);
 extern void effect_apply_damage(s32, int);
 extern int effect_motion_seq_update(P8Motion *);
@@ -59,9 +59,9 @@ void ovl_09342_0fb0(P8Task *a0)
     }
     VU0_ADD_XYZ_INPLACE(&e->velocity, &e->acceleration);
 
-    func_01B015A0(e->target, &v00, 0);
+    effect_target_get_pos(e->target, &v00, 0);
     VU0_ADD_XYZ_INPLACE(&v00, &e->velocity);
-    func_01B016D0(e->target, &v00);
+    effect_target_set_pos(e->target, &v00);
 
     if (e->remaining > 0) {
         if (--e->remaining > 0) {

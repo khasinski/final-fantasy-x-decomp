@@ -20,8 +20,8 @@ extern void D_01B00B88(P8Task *);
 extern void D_01B00BB8(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void func_01B01260(s32, void *, s32);
-extern float func_01B01138(s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern float effect_target_get_yaw(s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B05128(AnimatedTrail *, ShapeAnimation *, EffectVec *);
@@ -51,13 +51,13 @@ s32 ovl_09224_08b0(void)
 
     s0 = &D_01B060C0[0];
     particle_mgr_start(s4, s0, 0, 24, 0, 0, 0.03f);
-    func_01B01260(-1, &s0->trans.f, 0);
-    s0->rot.v.y = func_01B01138(-1);
+    effect_target_get_pos(-1, &s0->trans.f, 0);
+    s0->rot.v.y = effect_target_get_yaw(-1);
     s0->trans.v.y -= 8.0f;
     effect_sound_seq_init(D_01B05FF0, s2, D_01B003D8);
     s0->attachment = D_01B05FF0;
 
-    func_01B01260(0, &v10, 1);
+    effect_target_get_pos(0, &v10, 1);
     vec3_dir_to_pitch_yaw(&v00, &s0->trans.f, &v10);
     v00.x = 0.0f;
     v20.x = -0.5f;

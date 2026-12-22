@@ -27,7 +27,7 @@ void func_01B02358(TargetMotion_09492 *s)
         tbl = g_data_630;
     }
     effect_motion_seq_init(-1, &g_state_9078, tbl);
-    func_ovl_2a30(-1, s->start, 0);
+    effect_target_get_pos(-1, s->start, 0);
     copy_vec4(s->end, s->pivot);
     s->duration = 0x1A;
     s->remaining = 0x1A;

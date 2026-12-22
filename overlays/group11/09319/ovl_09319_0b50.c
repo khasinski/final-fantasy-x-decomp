@@ -51,8 +51,8 @@ extern u8 D_01B93040[];
 
 extern void func_01B01200(void);
 extern void func_01B01318(void);
-extern float func_01B01788(int);
-extern void func_01B018B0(int, Vec4 *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, Vec4 *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -80,10 +80,10 @@ int ovl_09319_0b50(void)
     mgr->cfg = op_oef2_a_get(&D_01B0B310, 8, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B05C00, 0x40000);
     w = D_01B056EC;
-    ang = func_01B01788(-1);
+    ang = effect_target_get_yaw(-1);
     eff = &D_01B059A0;
     particle_mgr_start(mgr, eff, 2, 0.05f, 50, 0, 0);
-    func_01B018B0(-1, &eff->vD0, 3);
+    effect_target_get_pos(-1, &eff->vD0, 3);
     eff->fC4 = ang;
     eff->fE8 = -6.0f;
     v40.x = 0.0f;

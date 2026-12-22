@@ -7,7 +7,7 @@ extern AttachedParticle *g_b5fc;
 extern ShapeDrawParams g_0930;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
-extern void func_01B01CF0(int, int, float *, float *);
+extern void effect_target_get_bone_pos(int, int, float *, float *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 void ovl_09429_6290(P8Task *task)
@@ -93,7 +93,7 @@ void ovl_09429_6290(P8Task *task)
         }
 
         sceVu0RotMatrixZ(m3, m0, p->angle);
-        func_01B01CF0(p->target, p->joint, (p->flags & 2) ? p->offset : 0, v140);
+        effect_target_get_bone_pos(p->target, p->joint, (p->flags & 2) ? p->offset : 0, v140);
         sceVu0ApplyMatrix(&m3[12], m2, v140);
 
         ctx->secondMatrix = 0;

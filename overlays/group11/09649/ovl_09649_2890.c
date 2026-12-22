@@ -3,8 +3,8 @@
 #define EFFECT D_01B0B1F8
 #define RESOURCES D_01B0B130
 #define GET_ANIMATION particle_mgr_get_shape_anim
-#define GET_HEIGHT func_01B044E8
-#define GET_JOINT func_01B04538
+#define GET_HEIGHT effect_target_get_ground_y
+#define GET_JOINT effect_target_get_bone_pos
 #define ROTATE_MATRIX mtx_rot_zxy
 #define ALLOC_SLOT func_01B0A788
 #define PLAY_SHAPE func_01B07D80

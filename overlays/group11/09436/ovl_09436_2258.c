@@ -91,7 +91,7 @@ void func_01B02258(void) {
             }
             if (it->unkD0 == 0) {
                 func_01B03E98(i, 0);
-                effect_apply_damage(func_01B029D8(i), 0);
+                effect_apply_damage(effect_target_get_chr_id(i), 0);
             }
         }
     }

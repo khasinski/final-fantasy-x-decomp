@@ -2,7 +2,7 @@
 #define EFFECT D_01B0BC98
 #define RESOURCES D_01B0BB70
 #define GET_ANIMATION particle_mgr_get_shape_anim
-#define GET_HEIGHT func_01B04E20
+#define GET_HEIGHT effect_target_get_ground_y
 #define SCALE_MATRIX mtx_scale_xyz
 #define ALLOC_SLOT func_01B0B1C8
 #define PLAY_SHAPE func_01B086B8

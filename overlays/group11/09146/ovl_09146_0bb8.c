@@ -17,10 +17,10 @@ extern void *g_ovl_ptr_4c10;
 extern void *g_ovl_ptr_4c14;
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void fn_ovl_1898(float *);
-extern int fn_ovl_16c8(int);
-extern float fn_ovl_16a0(int);
-extern void fn_ovl_1250(int, float *, int);
+extern void effect_targets_get_center_pos(float *);
+extern int effect_target_get_model_id(int);
+extern float effect_target_get_ground_y(int);
+extern void effect_target_get_pos(int, float *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_46a0(P8Fade *, int, int, float, float);
@@ -47,8 +47,8 @@ int ovl_09146_0bb8(void)
     g_ovl_ptr_4c10 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4c10, 0x40000);
-    fn_ovl_1898(pos);
-    id = fn_ovl_16c8(0);
+    effect_targets_get_center_pos(pos);
+    id = effect_target_get_model_id(0);
     found = 0;
     for (tp = g_ovl_tab_06f8; *tp != -1; tp++) {
         if (*tp == id) {
@@ -57,12 +57,12 @@ int ovl_09146_0bb8(void)
         }
     }
     if (!found) {
-        y = fn_ovl_16a0(0) - 40.0f;
+        y = effect_target_get_ground_y(0) - 40.0f;
     } else {
-        fn_ovl_1250(0, pos, 5);
+        effect_target_get_pos(0, pos, 5);
         y = pos[1];
     }
-    id = fn_ovl_16c8(-1);
+    id = effect_target_get_model_id(-1);
     tp = g_ovl_tab_0708;
     found = 0;
     for (; *tp != -1; tp++) {

@@ -45,8 +45,8 @@ extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
 extern void func_01B03628(int);
-extern float func_01B02550(int);
-extern void func_01B02678(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void func_01B092A0(void *);
 
 void func_01B01710(P8Task *a0);
@@ -119,10 +119,10 @@ void func_01B01818(void)
 
     func_01B03628(0);
     s0->w980 = 0;
-    s0->f984 = func_01B02550(-1);
+    s0->f984 = effect_target_get_yaw(-1);
     s0->w988 = 0;
     s0->w98C = 0;
-    func_01B02678(-1, s0->sub990, 3);
+    effect_target_get_pos(-1, s0->sub990, 3);
     s0->wEBC = 0;
     D_01B0979C = 1;
 }

@@ -7,7 +7,7 @@ typedef __typeof__(((P8Vec *)0)->v) VecF;
 extern P8PppMgr D_01B08FE0;
 extern Scene9642 *D_01B09148;
 
-extern void func_01B02578(int, int, int, void *);
+extern void effect_target_get_bone_pos(int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B05DC0(ShapePlayer *, ShapeAnimation *);
@@ -44,7 +44,7 @@ void func_01B01970(void)
                 break;
             }
             func_01B05DC0(&p->animation, tex);
-            func_01B02578(1, func_002EFD78() % 0x65 + 3, 0, &v2);
+            effect_target_get_bone_pos(1, func_002EFD78() % 0x65 + 3, 0, &v2);
             p->pos[0] = v2.x + op_random(5.0f);
             p->pos[1] = v2.y + op_random(5.0f);
             p->pos[2] = v2.z + op_random(5.0f);

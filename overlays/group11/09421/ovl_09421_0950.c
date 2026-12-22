@@ -48,9 +48,9 @@ extern void fn_ovl_0c38(P8Task *);
 extern void fn_ovl_0c68(P8Task *);
 extern void fn_ovl_0d00(void);
 extern void fn_ovl_0f00(P8Task *);
-extern int fn_ovl_12c8(int);
-extern float fn_ovl_13f0(int);
-extern void fn_ovl_1518(int, void *, int);
+extern int effect_target_get_chr_id(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -77,8 +77,8 @@ int ovl_09421_0950(void)
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_62d0, 0x40000);
 
     particle_mgr_start(mgr, &g_ovl_6070, 0, 23, 0, 0, 0.15f);
-    fn_ovl_1518(-1, g_ovl_6070.pos, 0);
-    g_ovl_6070.fC4 = fn_ovl_13f0(-1);
+    effect_target_get_pos(-1, g_ovl_6070.pos, 0);
+    g_ovl_6070.fC4 = effect_target_get_yaw(-1);
     g_ovl_6070.pos[1] -= 8.0f;
     g_ovl_6070.w104 = (void *)fn_ovl_0d00;
     {
@@ -94,9 +94,9 @@ int ovl_09421_0950(void)
         u8 *sub;
 
         particle_mgr_start(mgr, ctx, 1, d, 0, particle_apply_damage, 0.15f);
-        fn_ovl_1518(i, pos, 1);
-        ctx->fC4 = fn_ovl_13f0(i);
-        ctx->w120 = fn_ovl_12c8(i);
+        effect_target_get_pos(i, pos, 1);
+        ctx->fC4 = effect_target_get_yaw(i);
+        ctx->w120 = effect_target_get_chr_id(i);
         sub = p + ((i << 6) + 0x190040);
         effect_sound_seq_init(sub, g_ovl_res, g_ovl_dat_04b8);
         ctx->w110 = sub;

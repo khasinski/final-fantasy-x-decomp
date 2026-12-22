@@ -35,7 +35,7 @@ extern u8 *D_01B09E04;
 extern u8 *D_01B09E08;
 extern u8 D_01B0F490[];
 
-extern void func_01B03380(int);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B09678(void *, int);
 extern void func_01B08ED0(EffectScript *, EffectScriptWord *);
@@ -47,11 +47,11 @@ extern int func_01B08EF0(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
-extern float func_01B035A8(int);
-extern void func_01B036D0(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void func_01B098F8(void *);
 struct Chr;
-extern struct Chr *func_01B03518(int);
+extern struct Chr *effect_target_get_handle(int);
 extern void func_01B047C0(int, int);
 extern void func_01B04768(int, int);
 extern void Ch_ClutCreate(struct Chr *);
@@ -78,7 +78,7 @@ int func_01B023C8(void)
     D_01B09E00 = (Obj9397 *)(base + 0x1C6800);
     D_01B00808[0] = 0x14;
     D_01B00808[1] = 0;
-    func_01B03380(D_01B09D30);
+    effect_targets_init_field(D_01B09D30);
 
     s0 = &D_01B09D38;
     s0->cfg = P8ParticleConfig(D_01B0F490, 0);
@@ -130,10 +130,10 @@ void func_01B02618(void)
     Obj9397 *s0 = D_01B09E00;
 
     s0->wE40 = 0;
-    s0->fE44 = func_01B035A8(-1);
+    s0->fE44 = effect_target_get_yaw(-1);
     s0->wE48 = 0;
     s0->wE4C = 0;
-    func_01B036D0(-1, &s0->qE50, 3);
+    effect_target_get_pos(-1, &s0->qE50, 3);
     s0->w1440 = 0;
     s0->w145C = 0;
     D_01B09DF4 = 1;
@@ -142,14 +142,14 @@ void func_01B02618(void)
 void func_01B02678(void)
 {
     func_01B098F8(D_01B09E00->sub1190);
-    Ch_ClutDispose(func_01B03518(-1));
+    Ch_ClutDispose(effect_target_get_handle(-1));
     func_01B047C0(-1, 0);
     func_01B04768(-1, 0);
 }
 
 void func_01B026C0(void)
 {
-    struct Chr *s0 = func_01B03518(-1);
+    struct Chr *s0 = effect_target_get_handle(-1);
 
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
@@ -161,7 +161,7 @@ void func_01B026C0(void)
 
 void func_01B02748(void)
 {
-    struct Chr *s0 = func_01B03518(-1);
+    struct Chr *s0 = effect_target_get_handle(-1);
 
     Ch_ClutCreate(s0);
     op_chara_hsv_make(s0, (struct T6_PackBuf *)D_01B09E08);

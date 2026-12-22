@@ -24,7 +24,7 @@
           "D_01B081B0": "0x01B0906C",
           "D_01B081A8": "0x01B09064",
           "func_01B00FF8": "0x01B00F28",
-          "func_01B01ED0": "0x01B024F8",
+          "effect_target_get_chr_id": "0x01B024F8",
           "D_01B080D0": "0x01B08F88",
           "D_01B081B4": "0x01B09070"
         }
@@ -39,7 +39,7 @@
           "D_01B081B0": "0x01B081B0",
           "D_01B081A8": "0x01B081A8",
           "func_01B00FF8": "0x01B00FF8",
-          "func_01B01ED0": "0x01B01ED0",
+          "effect_target_get_chr_id": "0x01B01ED0",
           "D_01B080D0": "0x01B080D0",
           "D_01B081B4": "0x01B081B4"
         }
@@ -54,7 +54,7 @@
           "D_01B081B0": "0x01B0A2D4",
           "D_01B081A8": "0x01B0A2CC",
           "func_01B00FF8": "0x01B01148",
-          "func_01B01ED0": "0x01B03640",
+          "effect_target_get_chr_id": "0x01B03640",
           "D_01B080D0": "0x01B0A1F0",
           "D_01B081B4": "0x01B0A2D8"
         }
@@ -69,7 +69,7 @@
           "D_01B081B0": "0x01B093B8",
           "D_01B081A8": "0x01B093B0",
           "func_01B00FF8": "0x01B01160",
-          "func_01B01ED0": "0x01B030D8",
+          "effect_target_get_chr_id": "0x01B030D8",
           "D_01B080D0": "0x01B092D8",
           "D_01B081B4": "0x01B093BC"
         }
@@ -84,7 +84,7 @@
           "D_01B081B0": "0x01B0A324",
           "D_01B081A8": "0x01B0A31C",
           "func_01B00FF8": "0x01B014C0",
-          "func_01B01ED0": "0x01B03598",
+          "effect_target_get_chr_id": "0x01B03598",
           "D_01B080D0": "0x01B0A220",
           "D_01B081B4": "0x01B0A328"
         }
@@ -121,10 +121,10 @@
       "effect_motion_seq_update": "0x01B03BC0",
       "effect_task_free": "0x01B04760",
       "particle_mgr_update": "0x01B04B20",
-      "func_01B02120": "0x01B02120",
-      "func_01B01FF8": "0x01B01FF8",
+      "effect_target_get_pos": "0x01B02120",
+      "effect_target_get_yaw": "0x01B01FF8",
       "func_01B00B08": "0x01B00B08",
-      "func_01B01F68": "0x01B01F68",
+      "effect_target_get_handle": "0x01B01F68",
       "particle_mgr_start": "0x01B04A40",
       "effect_sound_seq_init": "0x01B041C8",
       "func_01B07A40": "0x01B07A40",
@@ -133,7 +133,7 @@
       "effect_vibrate_stream_play": "0x01B043D0",
       "effect_targets_pick_weighted_hits": "0x01B03510",
       "func_01B02A60": "0x01B02A60",
-      "func_01B01ED0": "0x01B01ED0",
+      "effect_target_get_chr_id": "0x01B01ED0",
       "func_01B07BB0": "0x01B07BB0"
     }
   },

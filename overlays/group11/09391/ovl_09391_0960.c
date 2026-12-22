@@ -30,7 +30,7 @@ extern void *g_ovl_ptr_6528;
 extern u8 *MsGetTargetRandomList2(int, int *);
 extern void fn_ovl_0b98(void);
 extern void fn_ovl_0bc8(void);
-extern int fn_ovl_0c60(int);
+extern int effect_targets_find_chr_index(int);
 extern void fn_ovl_1290(void);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
@@ -62,7 +62,7 @@ int ovl_09391_0960(void)
     work = (OvlWork_09391_0960 *)(p + 0x190000);
     delay = 1;
     for (i = 0; i < count; i++, work++) {
-        work->w518 = fn_ovl_0c60(list[i]);
+        work->w518 = effect_targets_find_chr_index(list[i]);
         work->w51C = 12;
         work->w520 = delay;
         delay += 25;

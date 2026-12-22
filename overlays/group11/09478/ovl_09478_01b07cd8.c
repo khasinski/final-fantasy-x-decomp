@@ -15,8 +15,8 @@ extern void func_01B03970(P8Task *arg0);
 extern void func_01B03A60(void);
 extern void func_01B03AF0(void *p, float m[4][4], void *a2, int a3);
 extern void func_01B07A08(int idx, int a1, float f);
-extern void *func_01B08B20(int idx);
-extern void *func_01B08BB8(int idx);
+extern void *effect_target_get_chr_id(int idx);
+extern void *effect_target_get_handle(int idx);
 extern void func_01B09798(int idx, int a1);
 extern void effect_apply_damage(void *p, int a1);
 extern void effect_task_free(P8Task *arg0);
@@ -62,7 +62,7 @@ void func_01B07CD8(P8Task *arg0) {
                 item->delay--;
                 if (item->delay == 0) {
                     func_01B09798(i, -1);
-                    effect_apply_damage(func_01B08B20(i), 0);
+                    effect_apply_damage(effect_target_get_chr_id(i), 0);
                 }
             }
             continue;
@@ -71,7 +71,7 @@ void func_01B07CD8(P8Task *arg0) {
         if (item->delay > 0) {
             item->delay--;
             if (item->delay == 0) {
-                effect_apply_damage(func_01B08B20(i), 0);
+                effect_apply_damage(effect_target_get_chr_id(i), 0);
             }
         } else {
             wrap_add(&item->rot[0], item->drot[0]);
@@ -103,7 +103,7 @@ void func_01B07CD8(P8Task *arg0) {
             func_01B07A08(i, item->alpha, item->height);
         }
 
-        tex = func_01B08BB8(i);
+        tex = effect_target_get_handle(i);
         Ch_TextureSetImageBase(tex, -1, 0x3C00);
         Ch_TextureSetClutBase(tex, -1, 0x2EE0);
         Ch_TextureLoadImage(tex, -1);

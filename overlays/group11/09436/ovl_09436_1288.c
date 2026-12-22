@@ -7,7 +7,7 @@ static inline void copy_vec(void *dst, void *src) {
 }
 
 
-extern void func_01B02C28(s32, float *, s32);
+extern void effect_target_get_pos(s32, float *, s32);
 extern float func_01B06420(void *, float *);
 
 void func_01B01288(void) {
@@ -18,14 +18,14 @@ void func_01B01288(void) {
     float d;
     s32 n;
 
-    func_01B02C28(*(s32 *)(s + 0x54A4), v0, 0);
+    effect_target_get_pos(*(s32 *)(s + 0x54A4), v0, 0);
     v2[0] = 0.0f;
     v2[1] = *(float *)(s + 0x54A0);
     v2[2] = 0.0f;
     v2[3] = 0.0f;
     v1[0] = 0.0f;
     v1[1] = 0.0f;
-    v1[2] = func_01B02F98(*(s32 *)(s + 0x54A4)) + 20.0f;
+    v1[2] = effect_target_get_width(*(s32 *)(s + 0x54A4)) + 20.0f;
     v1[3] = 1.0f;
     vec3_add_rotated_offset(v2, v0, v1);
 

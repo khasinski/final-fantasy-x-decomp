@@ -9,9 +9,9 @@ extern void g_fn_4398(DelayedRibbon *);
 extern void *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
 extern u8 *g_fn_d4a8(void);
-extern void g_fn_6a40(int, u32, int, void *);
-extern float g_fn_69f0(int);
-extern void *g_fn_63e8(int);
+extern void effect_target_get_bone_pos(int, u32, int, void *);
+extern float effect_target_get_ground_y(int);
+extern void *effect_target_get_handle(int);
 struct Chr;
 extern void Ch_EffectSetMotionEventFunc(struct Chr *chr, void (*a)(void *, int), s32 b);
 extern void g_fn_4bd0(void *);
@@ -23,8 +23,8 @@ void func_01B04BE0(void *a0)
     u8 *st = g_state_db20;
     DelayedRibbon *trail;
 
-    g_fn_6aa0(0, 12, &right);
-    g_fn_6aa0(0, 11, &left);
+    effect_target_get_opt_pos(0, 12, &right);
+    effect_target_get_opt_pos(0, 11, &left);
     trail = (DelayedRibbon *)(st + 0x1350);
     if (trail->fadeDelay > 0) {
         trail->fadeDelay -= 1;
@@ -51,21 +51,21 @@ void func_01B04CC0(void *a0, int a1)
         if (obj != 0) {
             float r = op_random_p(1.0f);
             particle_mgr_start(g_sym_d9d8, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
-            g_fn_6a40(-1, g_tbl_0770[a1], 0, obj + 0xD0);
+            effect_target_get_bone_pos(-1, g_tbl_0770[a1], 0, obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);
-            *(float *)(obj + 0xD4) = g_fn_69f0(-1);
+            *(float *)(obj + 0xD4) = effect_target_get_ground_y(-1);
         }
     }
 }
 
 void func_01B04D98(void)
 {
-    Ch_EffectSetMotionEventFunc(g_fn_63e8(-1), func_01B04CC0, 0);
+    Ch_EffectSetMotionEventFunc(effect_target_get_handle(-1), func_01B04CC0, 0);
 }
 
 void func_01B04DC8(void)
 {
-    Ch_EffectSetMotionEventFunc(g_fn_63e8(-1), 0, 0);
+    Ch_EffectSetMotionEventFunc(effect_target_get_handle(-1), 0, 0);
 }
 
 void func_01B04DF0(u8 *a0)
@@ -80,7 +80,7 @@ void func_01B04DF0(u8 *a0)
             particle_mgr_start(g_sym_d9d8, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);
             g_fn_4bd0(obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);
-            *(float *)(obj + 0xD4) = g_fn_69f0(-1);
+            *(float *)(obj + 0xD4) = effect_target_get_ground_y(-1);
         }
     }
 }

@@ -2,14 +2,14 @@
 
 /* F3 TU rank 78: index of a chr id in the target list (0 if absent). */
 
-int func_01B015C0(int chr)
+int effect_targets_find_chr_index(int chr)
 {
     int n = D_01B005A0.count;
     int found = 0;
     int i;
 
     for (i = 0; i < n; i++) {
-        if (chr == func_01B01598(i)) {
+        if (chr == effect_target_get_chr_id(i)) {
             found = i;
             break;
         }

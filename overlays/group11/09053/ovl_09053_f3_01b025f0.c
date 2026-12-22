@@ -14,7 +14,7 @@ void func_01B025F0(int visible)
         return;
     }
     list = MsGetBattleList(11, &n);
-    self = func_01B01598(-1);
+    self = effect_target_get_chr_id(-1);
     for (i = 0; i < n; i++) {
         if (list[i] != self) {
             MsSetChrVisible(list[i], visible);
@@ -65,17 +65,17 @@ void func_01B02798(int visible)
 
 int func_01B02810(int idx, int a1, int a2)
 {
-    return Ch_ModelSetHide(func_01B01630(idx), a1, a2);
+    return Ch_ModelSetHide(effect_target_get_handle(idx), a1, a2);
 }
 
 void func_01B02850(int idx, int a1)
 {
-    MsSetChrShadow(func_01B01598(idx), a1);
+    MsSetChrShadow(effect_target_get_chr_id(idx), a1);
 }
 
 void func_01B02880(int idx, int a1)
 {
-    void *h = func_01B01630(idx);
+    void *h = effect_target_get_handle(idx);
 
     Ch_DrawEnEffect(h, a1);
     if (a1 == 0) {
@@ -87,15 +87,15 @@ void func_01B02880(int idx, int a1)
 
 int func_01B028D8(int idx, int a1)
 {
-    return Ch_SetCalcNorm(func_01B01630(idx), a1);
+    return Ch_SetCalcNorm(effect_target_get_handle(idx), a1);
 }
 
 void func_01B02908(int idx, int a1)
 {
-    MsChrSEfoot(func_01B01598(idx), a1);
+    MsChrSEfoot(effect_target_get_chr_id(idx), a1);
 }
 
 void func_01B02938(int idx, int a1)
 {
-    MsSetBtlChrWeight(func_01B01598(idx), a1);
+    MsSetBtlChrWeight(effect_target_get_chr_id(idx), a1);
 }

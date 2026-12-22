@@ -33,9 +33,9 @@ extern void fn_ovl_0bc8(P8Task *);
 extern void fn_ovl_0bf8(P8Task *);
 extern void fn_ovl_0c78(P8Task *);
 extern int fn_ovl_0e88(void);
-extern float fn_ovl_1168(int);
-extern void fn_ovl_1290(int, float *, int);
-extern void fn_ovl_18d8(u128 *);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, float *, int);
+extern void effect_targets_get_center_pos(u128 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -69,16 +69,16 @@ int ovl_09286_0960(void)
     val = g_ovl_tab_0478[idx];
 
     particle_mgr_start(mgr, ctx, 0, val - 1, 0, 0, 0.12f);
-    fn_ovl_1290(-1, ctx->trans.f, 0);
-    ctx->rot.v.y = fn_ovl_1168(-1);
+    effect_target_get_pos(-1, ctx->trans.f, 0);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     effect_sound_seq_init(p + 0x163000, g_ovl_res, g_ovl_dat_04b0);
     ctx->attachment = p + 0x163000;
-    fn_ovl_18d8(&v);
+    effect_targets_get_center_pos(&v);
 
     ctx++;
     particle_mgr_start(mgr, ctx, 1, val + 0x13, 0, (void *)effect_apply_damage_all, 0.9f);
-    fn_ovl_1290(0, ctx->trans.f, 0);
-    ctx->rot.v.y = fn_ovl_1168(-1);
+    effect_target_get_pos(0, ctx->trans.f, 0);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     MMI_COPY_VEC_A3(ctx->trans.f, &v);
     effect_sound_seq_init(p + 0x163040, g_ovl_res, g_ovl_dat_0498);
     ctx->attachment = p + 0x163040;

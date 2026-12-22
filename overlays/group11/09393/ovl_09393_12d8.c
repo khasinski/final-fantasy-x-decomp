@@ -10,14 +10,14 @@ typedef struct Work09393_09393_12d8 {
 
 extern Work09393_09393_12d8 *D_01B07C10;
 
-void func_01B02140(int a0, int a1, int a2, void *a3);
+void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void func_01B03030(int a0, int a1);
 
 void func_01B012D8(u8 *a0)
 {
     Work09393_09393_12d8 *w = D_01B07C10;
 
-    func_01B02140(*(int *)(a0 + 0x120), 0x10, 0, a0 + 0xD0);
+    effect_target_get_bone_pos(*(int *)(a0 + 0x120), 0x10, 0, a0 + 0xD0);
     *(int *)(a0 + 0x104) = 0;
     *(float *)(a0 + 0xD4) = w->unk1A20[1] - 0.5f;
 }

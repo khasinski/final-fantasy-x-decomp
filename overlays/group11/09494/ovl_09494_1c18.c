@@ -40,9 +40,9 @@ extern Ovl09494Work_09494 *D_01B0A310;
 extern void *D_01B0A318;
 
 extern void func_01B00FD0(void);
-extern void *func_01B03630(int);
-extern float func_01B036C0(int);
-extern void func_01B037E8(int, void *, int);
+extern void *effect_target_get_handle(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void func_01B04A58(int, void *);
 extern void func_01B04D80(int);
 extern int effect_motion_seq_update(P8Motion *);
@@ -95,8 +95,8 @@ void func_01B01D80(void)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
 
-    func_01B037E8(-1, &w->v1C10, 0);
-    w->f1F10 = func_01B036C0(-1);
+    effect_target_get_pos(-1, &w->v1C10, 0);
+    w->f1F10 = effect_target_get_yaw(-1);
     w->w1F2C = 0;
     w->w1F1C = -1;
     w->w1F14 = -1;
@@ -110,9 +110,9 @@ void func_01B01DE8(void)
     Ovl09494Work_09494 *w = D_01B0A310;
 
     Sg_SetPause(0);
-    Ch_Dispose(func_01B03630(1));
+    Ch_Dispose(effect_target_get_handle(1));
     if (w->w1F1C != -1) {
-        Ch_Dispose(func_01B03630(2));
+        Ch_Dispose(effect_target_get_handle(2));
     }
 }
 

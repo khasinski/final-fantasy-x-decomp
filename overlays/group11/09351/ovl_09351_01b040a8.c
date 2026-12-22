@@ -14,7 +14,7 @@ extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a
 extern void func_01B0C1C8(ParticleImpactModel *a0, s32 a1, float f0);
 extern void particle_mgr_free(void *a0, void *a1);
 extern void effect_task_free(P8Task *a0);
-extern void func_01B06698(s32 a0, s32 a1, s32 a2, float *a3);
+extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, float *a3);
 extern AnimatedParticleSlot *func_01B0CD08(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
 extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
@@ -98,11 +98,11 @@ void func_01B042A0(P8Task *a0)
         return;
     }
 
-    func_01B06698(-1, 0x11, 0, pts[0]);
-    func_01B06698(-1, 0x37, 0, pts[1]);
-    func_01B06698(-1, 0x92, 0, pts[2]);
-    func_01B06698(-1, 0xA3, 0, pts[3]);
-    floor_y = func_01B06648(-1) - 2.0f;
+    effect_target_get_bone_pos(-1, 0x11, 0, pts[0]);
+    effect_target_get_bone_pos(-1, 0x37, 0, pts[1]);
+    effect_target_get_bone_pos(-1, 0x92, 0, pts[2]);
+    effect_target_get_bone_pos(-1, 0xA3, 0, pts[3]);
+    floor_y = effect_target_get_ground_y(-1) - 2.0f;
 
     pt = pts;
     for (i = 0; i < 2; pt++, i++) {

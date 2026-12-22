@@ -24,7 +24,7 @@ void func_01B02780(void) {
     for (i = 0; i < count; i++, motion++) {
         s32 rnd;
         P8PObj *object;
-        func_01B03328(i, v, 3);
+        effect_target_get_pos(i, v, 3);
         motion->position[0] = v[0];
         motion->position[1] -= 200.0f;
         motion->position[2] = v[2];
@@ -66,7 +66,7 @@ void func_01B02780(void) {
             }
             object->trans.v.y -= 1.0f;
             object->rot.v.y = base->targetYaw;
-            object->param.chr = func_01B030D8(i);
+            object->param.chr = effect_target_get_chr_id(i);
 
             attachment = base->attachments[i];
             effect_sound_seq_init(attachment, D_01B10250, D_01B00598);
@@ -101,9 +101,9 @@ void func_01B02780(void) {
             } else {
                 particle_mgr_start(&D_01B092E0, object, 0.0f, 4, 0, 20, func_01B02750);
             }
-            func_01B03328(i, object->trans.f, 4);
+            effect_target_get_pos(i, object->trans.f, 4);
             object->rot.v.y = base->targetYaw;
-            object->param.chr = func_01B030D8(i);
+            object->param.chr = effect_target_get_chr_id(i);
         }
     }
 

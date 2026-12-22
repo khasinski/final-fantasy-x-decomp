@@ -7,8 +7,8 @@ extern s32 D_01B0C084;
 extern s32 D_01B0C0A4;
 extern MeshEffect09630 *D_01B0C0B0;
 
-extern void func_01B04DA8(s32, void *, s32);
-extern float func_01B04C80(s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern float effect_target_get_yaw(s32);
 extern void func_01B06018(s32, void *);
 extern void func_01B05B10(s32, s32);
 extern void func_01B05A70(s32, s32);
@@ -21,10 +21,10 @@ void func_01B036E8(void) {
     float sp20[4];
     MeshEffect09630 *s0 = D_01B0C0B0;
 
-    func_01B04DA8(-1, sp0, 0);
+    effect_target_get_pos(-1, sp0, 0);
     MMI_COPY_VEC_A3(s0->origin.f, sp0);
     sp10[0] = 0.0f;
-    sp10[1] = func_01B04C80(-1);
+    sp10[1] = effect_target_get_yaw(-1);
     sp10[2] = 0.0f;
     sp10[3] = 0.0f;
     MMI_COPY_VEC_A3(s0->poses[0].rotation.f, sp10);

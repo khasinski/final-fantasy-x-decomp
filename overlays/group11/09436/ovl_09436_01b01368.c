@@ -13,7 +13,7 @@ typedef struct {
 } Work1368;
 
 extern Work1368 *D_01B09358;
-extern void func_01B03128(s32, s32, float *);
+extern void effect_target_get_opt_pos(s32, s32, float *);
 extern float func_01B06420(float *, float *);
 
 void ovl_09436_01b01368(void)
@@ -25,7 +25,7 @@ void ovl_09436_01b01368(void)
     s32 n;
     float inv;
 
-    func_01B03128(s0->i54A4, 1, s1);
+    effect_target_get_opt_pos(s0->i54A4, 1, s1);
     s0->vF90[1] += 5.0f;
     n = (s32)(func_01B06420(s2, s1) * 0.5f);
     if (n <= 8) {

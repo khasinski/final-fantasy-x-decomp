@@ -10,8 +10,8 @@
     "discovered_code_bytes": 964,
     "syms": {
       "func_01B00E78": "0x01B00E78",
-      "func_01B01228": "0x01B01228",
-      "func_01B01350": "0x01B01350",
+      "effect_target_get_yaw": "0x01B01228",
+      "effect_target_get_pos": "0x01B01350",
       "effect_motion_seq_init": "0x01B02D38",
       "effect_sound_seq_init": "0x01B033F8",
       "effect_task_alloc": "0x01B03910",

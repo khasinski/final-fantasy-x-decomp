@@ -37,7 +37,7 @@ void func_01B064F0(P8Task *arg0) {
     case 1:
         func_01B0AA00();
         if (func_01B0D640(&D_01B0DEF8) == 1) {
-            MsRestartMagicCamera(func_01B073A8(-1));
+            MsRestartMagicCamera(effect_target_get_chr_id(-1));
             func_01B06720();
             work->state = 2;
         }
@@ -94,7 +94,7 @@ void func_01B06720(void) {
             for (j = 0; j < cnt; j++) {
                 s32 k;
                 for (k = 0; k < n; k++) {
-                    if (arr[j] == func_01B073A8(k)) {
+                    if (arr[j] == effect_target_get_chr_id(k)) {
                         slot->targets[j] = k;
                         break;
                     }

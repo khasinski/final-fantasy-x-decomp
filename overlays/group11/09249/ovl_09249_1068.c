@@ -31,7 +31,7 @@ extern P8Motion D_01B06290;
 extern const P8MotCmd D_01B00560[];
 
 extern void *func_01B02D00(s32);
-extern float func_01B015D0(s32);
+extern float effect_target_get_yaw(s32);
 extern void func_01B02968(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
@@ -54,7 +54,7 @@ void ovl_09249_1068(void)
         s1->w3D0 = 0;
         s0->w04 = next + 1;
     }
-    ang = func_01B015D0(0) + 3.1415927f;
+    ang = effect_target_get_yaw(0) + 3.1415927f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
@@ -63,7 +63,7 @@ void ovl_09249_1068(void)
     s1->w3D8 = 0;
     s1->w3DC = 0;
     s1->f3D4 = ang;
-    func_01B016F8(0, &s1->vec3F0, 0);
+    effect_target_get_pos(0, &s1->vec3F0, 0);
     s1->vec3F0.y -= 20.0f;
     MMI_COPY_VEC_A3(&s1->vec3E0, &s1->vec3F0);
     s1->vec3E0.y -= 50.0f;

@@ -79,8 +79,8 @@ void func_0029A890(void);
 
 void func_01B01AF8(void *);
 void func_01B01B90(void);
-float func_01B03A70(s32);
-void func_01B03B98(s32, void *, s32);
+float effect_target_get_yaw(s32);
+void effect_target_get_pos(s32, void *, s32);
 void func_01B046F0(s32);
 void func_01B04860(s32, s32);
 void func_01B04900(s32, s32);
@@ -181,10 +181,10 @@ void func_01B01888(void)
     float pos[4];
     float rot[4];
 
-    func_01B03B98(0, pos, 0);
+    effect_target_get_pos(0, pos, 0);
     copy_q(&w->qAC0, pos);
     rot[0] = 0.0f;
-    rot[1] = func_01B03A70(0);
+    rot[1] = effect_target_get_yaw(0);
     rot[2] = 0.0f;
     rot[3] = 0.0f;
     copy_q2(&w->qA80, rot);

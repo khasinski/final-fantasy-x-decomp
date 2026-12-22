@@ -27,8 +27,8 @@ extern u8 *D_01B06864;
 extern Oef2Hdr D_01B0BF40;
 extern u8 D_01BA7F40[];
 
-extern void func_01B015A8(int, P8Vec *, int);
-extern void func_01B01780(int, P8Vec *);
+extern void effect_target_get_pos(int, P8Vec *, int);
+extern void effect_target_get_btl_pos(int, P8Vec *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -61,8 +61,8 @@ int ovl_09398_0a90(void)
     mgr = &D_01B06490;
     mgr->cfg = op_oef2_a_get(&D_01B0BF40, 8, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B06860, 0x40000);
-    func_01B015A8(-1, &v0, 0);
-    func_01B01780(-1, &v1);
+    effect_target_get_pos(-1, &v0, 0);
+    effect_target_get_btl_pos(-1, &v1);
     v1.v.y = v0.v.y;
     s0 = (s32)(func_01B04DA0(&v0, &v1) / 5.0f);
     o6360 = &D_01B06360;
@@ -78,7 +78,7 @@ int ovl_09398_0a90(void)
     D_01B06484 = 0;
     eff = &D_01B06730;
     particle_mgr_start(mgr, eff, 2, 0.1f, 10, 0, effect_apply_damage_all);
-    func_01B015A8(0, &eff->trans, 0);
+    effect_target_get_pos(0, &eff->trans, 0);
     eff->trans.v.y -= 15.0f;
     ang = v2.v.y + 3.1415927f;
     if (ang > 3.1415927f) {
@@ -92,7 +92,7 @@ int ovl_09398_0a90(void)
     eff->attachment = q;
     eff = &D_01B06600;
     particle_mgr_start(mgr, eff, 1, 0.15f, D_01B06480 + 4, 0, 0);
-    func_01B015A8(0, &eff->trans, 0);
+    effect_target_get_pos(0, &eff->trans, 0);
     VEC_COPY(&eff->trans, &v1);
     {
         float f1 = eff->trans.v.y;

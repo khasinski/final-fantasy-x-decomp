@@ -42,10 +42,10 @@ extern u8 g_6a8[];
 extern u8 g_6c0[];
 extern u8 effect_apply_damage_all[];
 
-extern void *ovl_get_se(int);
-extern void ovl_1d58(int, int, int, void *);
-extern void ovl_1e78(int, int, void *);
-extern float ovl_get_dist(int);
+extern void *effect_target_get_handle(int);
+extern void effect_target_get_bone_pos(int, int, int, void *);
+extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
+extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern int ovl_23b0(int, int);
@@ -53,7 +53,7 @@ extern float ovl_50f0(void *, void *);
 extern void ovl_fade(void *, int, int, float, float);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float bezier_eval_quad(float, float, float, float);
-extern void ovl_set_pos(int, void *);
+extern void effect_target_set_pos(int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_71d8(void *, int);
 
@@ -61,15 +61,15 @@ void ovl_09434_0ed8(void)
 {
     Work9434_09434 *w = g_work;
 
-    w->fc9c = op_et_weapon_afterimage(ovl_get_se(-1), 0, 0, 0, 0, 0, 0);
+    w->fc9c = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void ovl_09434_0f28(SubObj9434 *obj)
 {
     float mat[16];
 
-    ovl_1d58(-1, 3, 0, obj->posd0);
-    ovl_1e78(-1, 3, obj->mat80);
+    effect_target_get_bone_pos(-1, 3, 0, obj->posd0);
+    effect_target_get_bone_mtx_unscaled(-1, 3, obj->mat80);
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixZ(mat, mat, 1.5707964f);
     sceVu0MulMatrix(obj->mat80, obj->mat80, mat);
@@ -85,13 +85,13 @@ void ovl_09434_0fb0(void)
     int i;
     float d;
 
-    ovl_get_pos(0, w->posac0, 3);
+    effect_target_get_pos(0, w->posac0, 3);
     v0[0] = 0.0f;
-    v0[1] = ovl_get_scale(-1);
+    v0[1] = effect_target_get_yaw(-1);
     v0[2] = 0.0f;
     v1[0] = 0.0f;
     v1[1] = 0.0f;
-    v1[2] = ovl_get_dist(0) + 10.0f;
+    v1[2] = effect_target_get_width(0) + 10.0f;
     vec3_add_rotated_offset(v0, w->posac0, v1);
 
     w->fc98 = 50;
@@ -107,7 +107,7 @@ void ovl_09434_0fb0(void)
     }
 
     w->fca0 = ovl_23b0(-1, 0);
-    ovl_get_pos(-1, tmp, 3);
+    effect_target_get_pos(-1, tmp, 3);
     d = ovl_50f0(tmp, w->posac0);
     if (d > 100.0f) {
         if (d < 200.0f) {
@@ -142,7 +142,7 @@ void ovl_09434_11c8(void)
     if (w->fc98 < 23) {
         pos[1] += bezier_eval_quad(0.0f, w->fc90, 0.0f, (float)w->fc98 / 23.0f);
     }
-    ovl_set_pos(-1, pos);
+    effect_target_set_pos(-1, pos);
 }
 
 void ovl_09434_1360(void)
@@ -162,7 +162,7 @@ void ovl_09434_1360(void)
     }
     obj = &w->objs[idx];
     particle_mgr_start(g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
-    ovl_get_pos(0, obj->posd0, 6);
+    effect_target_get_pos(0, obj->posd0, 6);
     obj->fc4 = w->fc94;
     if (MsGetBattleScene() == 0x018B0046) {
         obj->posd0[1] = w->posab0[1] - 0.5f;

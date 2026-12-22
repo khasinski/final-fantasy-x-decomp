@@ -28,8 +28,8 @@ extern P8PObj g_ovl_ctx;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern OvlNode_09289_0890 *particle_mgr_start(void *, void *, int, int, float, int, int);
-extern void fn_ovl_0fa8(int, void *, int);
-extern float fn_ovl_0e80(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern double sqrt(double);
 extern void fn_ovl_4c50(void *, void *, void *, int);
@@ -51,15 +51,15 @@ int ovl_09289_0890(void) {
 
     ctx = &g_ovl_ctx;
     node = particle_mgr_start(mgr, ctx, 0, 34, 1.0f, 0, 0);
-    fn_ovl_0fa8(-1, &ctx->trans.v.x, 0);
-    ctx->rot.v.y = fn_ovl_0e80(-1);
+    effect_target_get_pos(-1, &ctx->trans.v.x, 0);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 0.2f;
     node->f64 = 0.8f;
     effect_motion_seq_init(-1, &g_ovl_dat_4dc8, g_ovl_dat_0440);
 
     for (i = 0; i < g_ovl_hdr.count; i++) {
         float d;
-        fn_ovl_0fa8(i, vec, 0);
+        effect_target_get_pos(i, vec, 0);
         vec[0] -= ctx->trans.v.x;
         vec[2] -= ctx->trans.v.z;
         d = (float)sqrt((double)(vec[0] * vec[0] + vec[2] * vec[2]));

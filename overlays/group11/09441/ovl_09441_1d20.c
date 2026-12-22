@@ -10,7 +10,7 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src); \
 }
 
-extern void func_01B03458(s32, float *);
+extern void effect_target_set_pos(s32, float *);
 
 void func_01B01D20(void) {
     float v0[4];
@@ -44,5 +44,5 @@ void func_01B01D20(void) {
         v2[1] = 0.0f;
         vec3_add_rotated_offset(v1, a1, v2);
     }
-    func_01B03458(-1, v0);
+    effect_target_set_pos(-1, v0);
 }

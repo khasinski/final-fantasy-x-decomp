@@ -49,8 +49,8 @@
     "syms": {
       "fn_ovl_0aa0": "0x01B00AA0",
       "fn_ovl_0b28": "0x01B00B28",
-      "fn_ovl_0e38": "0x01B00E38",
-      "fn_ovl_0f60": "0x01B00F60",
+      "effect_target_get_yaw": "0x01B00E38",
+      "effect_target_get_pos": "0x01B00F60",
       "effect_set_map_color_mod": "0x01B02D90",
       "effect_sound_seq_init": "0x01B03008",
       "effect_task_alloc": "0x01B03520",

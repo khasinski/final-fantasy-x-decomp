@@ -34,7 +34,7 @@ extern Work2BA0 *D_01B0A310;
 extern u8 D_01B0A228[];
 
 extern void func_01B02B80(void);
-extern void func_01B037E8(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void func_01B04A58(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
@@ -60,7 +60,7 @@ void func_01B02BA0(void)
 
     particle_mgr_free(s2, s0->unk5F0);
     s5 = s0->vec1C40;
-    func_01B037E8(0, v00, 4);
+    effect_target_get_pos(0, v00, 4);
     MMI_COPY_VEC_A3(s5, v00);
     v00[1] = s0->f1BA4;
     v10[0] = 0.0f;

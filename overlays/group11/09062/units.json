@@ -2809,7 +2809,7 @@
       "effect_apply_damage_all": "0x01B04940",
       "particle_mgr_start": "0x01B043A0",
       "effect_sound_seq_init": "0x01B03B28",
-      "func_01B01ED0": "0x01B01ED0"
+      "effect_target_get_ground_y": "0x01B01ED0"
     }
   },
   {
@@ -2854,11 +2854,11 @@
       "func_01B00E88": "0x01B00E88",
       "func_01B00FE0": "0x01B00FE0",
       "func_01B016A0": "0x01B016A0",
-      "func_01B01830": "0x01B01830",
-      "func_01B01A80": "0x01B01A80",
-      "func_01B01DF0": "0x01B01DF0",
-      "func_01B01ED0": "0x01B01ED0",
-      "func_01B01F20": "0x01B01F20",
+      "effect_target_get_chr_id": "0x01B01830",
+      "effect_target_get_pos": "0x01B01A80",
+      "effect_target_get_width": "0x01B01DF0",
+      "effect_target_get_ground_y": "0x01B01ED0",
+      "effect_target_get_bone_pos": "0x01B01F20",
       "effect_sound_seq_init": "0x01B03B28",
       "particle_mgr_start": "0x01B043A0",
       "vec3_dir_to_pitch_yaw": "0x01B050D0",

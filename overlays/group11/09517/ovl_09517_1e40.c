@@ -20,8 +20,8 @@ extern Obj9517_2 *D_01B087B0;
 extern void func_01B01920(P8Task *);
 
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void func_01B023F0(int, void *, int);
-extern float func_01B022C8(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void func_01B08368(void *, int, float *, int);
 extern void func_01B08338(void *, int, float *, int);
 extern void func_01B07EC8(void *, int, int, float, float);
@@ -55,8 +55,8 @@ void func_01B01E40(void)
 
     particle_mgr_start(D_01B086E8, s1, 0, 0, 0, 0, 0.15f);
     zero = 0.0f;
-    func_01B023F0(-1, &s1->fD0, 0);
-    s1->fC4 = func_01B022C8(-1);
+    effect_target_get_pos(-1, &s1->fD0, 0);
+    s1->fC4 = effect_target_get_yaw(-1);
     s1->fE8 = -50.0f;
 
     v3[2] = zero;

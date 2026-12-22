@@ -3,7 +3,7 @@
 #include "externs.h"
 
 
-extern float func_01B03778(s32);
+extern float effect_target_get_ground_y(s32);
 extern float func_01B06B20(float *, void *);
 
 void func_01B02240(void) {
@@ -20,8 +20,8 @@ void func_01B02240(void) {
         float dy;
         float vel;
 
-        func_01B03328(i, v0, 0);
-        h = func_01B03778(i);
+        effect_target_get_pos(i, v0, 0);
+        h = effect_target_get_ground_y(i);
         p->position[1] = v0[1];
         dy = (op_random(5.0f) + 300.0f + (v0[1] - h)) / 499.0f;
         v0[1] = base->center[1];
@@ -41,7 +41,7 @@ void func_01B02240(void) {
         p->acceleration[2] = 0.0f;
         p->acceleration[3] = 0.0f;
         p->rotation[0] = 0.0f;
-        p->rotation[1] = func_01B03200(i);
+        p->rotation[1] = effect_target_get_yaw(i);
         p->rotation[2] = 0.0f;
         p->rotation[3] = 0.0f;
         p->scale[0] = 1.0f;

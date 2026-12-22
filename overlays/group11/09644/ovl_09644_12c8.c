@@ -31,8 +31,8 @@ extern Work8A90 *D_01B08A90;
 extern s32 D_01B08A64;
 extern s32 D_01B08A84;
 
-extern void func_01B01E00(int, QVec *, int);
-extern float func_01B01CD8(int);
+extern void effect_target_get_pos(int, QVec *, int);
+extern float effect_target_get_yaw(int);
 extern void func_01B03070(int, u_long128 *);
 extern void effect_target_make_scale_rot_mtx(int, u_long128 *, QVec *);
 extern void func_01B02B68(int, int);
@@ -49,11 +49,11 @@ void func_01B012C8(void)
     QVec v0;
     QVec v1;
 
-    func_01B01E00(0, &v0, 0);
+    effect_target_get_pos(0, &v0, 0);
     copy_q(&w->vCD0, &v0.q);
 
     v1.f[0] = 0.0f;
-    v1.f[1] = func_01B01CD8(0);
+    v1.f[1] = effect_target_get_yaw(0);
     v1.f[2] = 0.0f;
     v1.f[3] = 0.0f;
     copy_q(&w->vC50, &v1.q);

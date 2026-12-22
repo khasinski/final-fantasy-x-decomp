@@ -50,8 +50,8 @@ extern Oef2Hdr D_01B0E0A0;
 extern u8 D_01B89D80[];
 
 extern void func_01B011F0(void);
-extern float func_01B016A0(int);
-extern void func_01B017C8(int, Vec4 *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, Vec4 *, int);
 extern void func_01B02490(int, int);
 extern void func_01B02530(int, int);
 extern void func_01B02A38(int, void *);
@@ -149,11 +149,11 @@ void ovl_09640_1008(void)
         Vec4 *p0 = &v0;
         /* DEBT(ORDER): Keep z live at this point to preserve instruction scheduling. */
         __asm__("" : "+r"(z) : "r"(s1));
-        func_01B017C8(z, p0, 0);
+        effect_target_get_pos(z, p0, 0);
     }
     VEC_COPY(&s1->v450, &v0);
     v1.x = 0.0f;
-    v1.y = func_01B016A0(0);
+    v1.y = effect_target_get_yaw(0);
     {
         Vec4 *v410 = &s1->v410;
         v1.z = 0.0f;

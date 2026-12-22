@@ -25,8 +25,8 @@ extern MotionControl D_01B0C828[];
 extern MotionControl D_01B0C848[];
 extern MotionControl D_01B0C868[];
 
-extern void func_01B05560(int, void *, int);
-extern float func_01B05438(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void func_01B067D0(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void func_01B062C8(int, int);
@@ -42,10 +42,10 @@ void func_01B03928(void)
     Vec4f v2;
     MeshEffect09206 *s = D_01B0C888;
 
-    func_01B05560(0, &v0, 0);
+    effect_target_get_pos(0, &v0, 0);
     copy_vec(&s->origin, &v0);
     v1.x = 0.0f;
-    v1.y = func_01B05438(0);
+    v1.y = effect_target_get_yaw(0);
     v1.z = 0.0f;
     v1.w = 0.0f;
     copy_vec(&s->poses[0].rotation, &v1);

@@ -14,7 +14,7 @@ extern u8 D_01C03DD0[];
 
 extern s32 MsGetSaveChrWeaponModel(s32);
 extern void func_01B06FA8(void *, void *, s32);
-extern void func_01B07AF8(s32, s32, void *);
+extern void effect_target_get_opt_pos(s32, s32, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float bezier_eval_quad(float, float, float, float);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
@@ -41,13 +41,13 @@ void func_01B04F38(BounceFlight *arg0, float *arg1) {
     s32 idx;
     s32 se;
 
-    idx = MsGetSaveChrWeaponModel(func_01B073A8(-1)) - 0x4029;
+    idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 0x4029;
     w = &arg0->impact;
     particle_mgr_start(&D_01B0DEB0, w, D_01B00DF0[idx], 0, 0, particle_apply_damage, D_01B00E08[idx]);
     MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
     *w->rot.f = arg1[0];
     *(w->rot.f + 1) = arg1[1];
-    w->param.chr = func_01B073A8(arg0->target);
+    w->param.chr = effect_target_get_chr_id(arg0->target);
 
     if (D_01B0DF78->bounce.mode == 0) {
         se = 0xD;
@@ -204,7 +204,7 @@ void func_01B053A0(P8Task *arg0) {
 
     if (obj->remaining <= 0) {
         sub->delay--;
-        func_01B07AF8(-1, 5, &pos);
+        effect_target_get_opt_pos(-1, 5, &pos);
     }
 
     if (obj->remaining > 0) {
@@ -272,7 +272,7 @@ void func_01B05530(P8Task *arg0) {
             sub2->drawArgs[1] = 0;
             func_01B0D740(sub2, 0x14);
             obj->remaining = obj->duration = obj->duration + 8;
-            func_01B07AF8(-1, 0xB, v260);
+            effect_target_get_opt_pos(-1, 0xB, v260);
             arg0->top->fn = func_01B053A0;
         } else {
             float len;

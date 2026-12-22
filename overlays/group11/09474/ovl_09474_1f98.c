@@ -12,8 +12,8 @@ extern s32 D_01B0A434;
 extern s32 D_01B0A454;
 extern s32 D_01B0A474;
 
-extern void func_01B037B0(s32, float *, s32);
-extern float func_01B03688(s32);
+extern void effect_target_get_pos(s32, float *, s32);
+extern float effect_target_get_yaw(s32);
 extern void func_01B04A20(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B04518(s32, s32);
@@ -27,10 +27,10 @@ void func_01B01F98(void) {
     float *v1_p;
 
     s = D_01B0A480;
-    func_01B037B0(0, v0, 0);
+    effect_target_get_pos(0, v0, 0);
     copy_vec(s + 0xCD0, v0);
     v1[0] = 0.0f;
-    v1[1] = func_01B03688(0);
+    v1[1] = effect_target_get_yaw(0);
     {
         u8 *pc50 = s + 0xC50;
         v1[2] = 0.0f;

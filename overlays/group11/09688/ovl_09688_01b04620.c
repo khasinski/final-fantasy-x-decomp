@@ -30,7 +30,7 @@ void func_01B04620(void *a0)
         P8Task *t;
 
         copy_vec(ent->start, v00);
-        func_01B07328(target, ent->end, 4);
+        effect_target_get_pos(target, ent->end, 4);
         vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
         frames = (s32)(func_01B0AC98(ent->start, ent->end) / 6.0f);
         ent->remaining = frames;

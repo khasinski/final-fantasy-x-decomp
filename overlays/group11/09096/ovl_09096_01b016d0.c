@@ -4,20 +4,20 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void *func_01B01BA0(int);
+extern void *effect_target_get_handle(int);
 struct Chr;
-extern void func_01B022A8(int, void *);
+extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_root_light_mtx(int, void *);
 extern void effect_get_light_color_mtx(void *);
 extern void func_01B00588(void *, void *, void *, void *, void *, void *, float, float);
-extern void func_01B01E88(int, void *);
-extern float func_01B01C30(int);
+extern void effect_target_set_pos(int, void *);
+extern float effect_target_get_yaw(int);
 extern float bezier_eval_quad(float, float, float, float);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B016D0(void)
 {
-    void *s0 = func_01B01BA0(0);
+    void *s0 = effect_target_get_handle(0);
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
     op_mdc_all_make_delhide(D_01B05540, s0, 1, 0);
@@ -25,7 +25,7 @@ void func_01B016D0(void)
 
 void func_01B01730(void)
 {
-    void *s0 = func_01B01BA0(0);
+    void *s0 = effect_target_get_handle(0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
 }
@@ -39,7 +39,7 @@ void func_01B01778(void)
     float f0;
     float f1;
 
-    func_01B022A8(0, a);
+    effect_target_get_root_mtx(0, a);
     f1 = 1.0f;
     effect_target_get_root_light_mtx(0, b);
     effect_get_light_color_mtx(c);
@@ -54,7 +54,7 @@ void func_01B01778(void)
     } else {
         f0 = (float)D_01B05544 / 50.0f;
     }
-    func_01B00588(func_01B01BA0(0), D_01B05540, a, b, c, col, f0, f1);
+    func_01B00588(effect_target_get_handle(0), D_01B05540, a, b, c, col, f0, f1);
 }
 
 void func_01B01898(void)
@@ -67,12 +67,12 @@ void func_01B01898(void)
     float z;
 
     if (s0 >= 51) {
-        func_01B01E88(0, D_01B054D0);
+        effect_target_set_pos(0, D_01B054D0);
         return;
     }
-    func_01B01D58(0, v00, 0);
+    effect_target_get_pos(0, v00, 0);
     v20[0] = 0.0f;
-    v20[1] = func_01B01C30(0);
+    v20[1] = effect_target_get_yaw(0);
     v20[2] = 0.0f;
     z = v20[2];
     f = bezier_eval_quad(z, 0.8f, z, (float)s0 / 50.0f);
@@ -84,5 +84,5 @@ void func_01B01898(void)
         v10[0] = -f;
     }
     vec3_add_rotated_offset(v20, v00, v10);
-    func_01B01E88(0, v00);
+    effect_target_set_pos(0, v00);
 }

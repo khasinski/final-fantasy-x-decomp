@@ -28,7 +28,7 @@ void func_01B05968(void)
     s6 = g_sym_2f8;
     it = st->scene.effects.items;
     sceVu0UnitMatrix(m10);
-    g_fn_8d70(-1, v110, 0);
+    effect_target_get_pos(-1, v110, 0);
 
     for (i = 1; i < g_cnt_ee8[1]; i++, it++) {
         int mode;
@@ -41,9 +41,9 @@ void func_01B05968(void)
             float ang;
             float r;
 
-            sceVu0RotMatrixY(p_m50, m10, g_fn_8c48(i));
+            sceVu0RotMatrixY(p_m50, m10, effect_target_get_yaw(i));
             sceVu0CopyMatrix(mD0, p_m50);
-            g_fn_8d70(i, v120, 0);
+            effect_target_get_pos(i, v120, 0);
             vec3_dir_to_pitch_yaw(v130, v110, v120);
             ang = -v130[1] + 3.1415927f;
             p_m90 = m90;
@@ -55,9 +55,9 @@ void func_01B05968(void)
             sceVu0RotMatrixY(p_m90, m10, ang);
             sceVu0MulMatrix(p_m50, p_m90, p_m50);
             it->pA8 = p140;
-            s6 = g_fn_13e8(g_fn_8bb8(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
-            g_fn_92c0(i, it);
-            g_fn_92c0(i, it->m1);
+            s6 = g_fn_13e8(effect_target_get_handle(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
+            effect_target_get_root_mtx(i, it);
+            effect_target_get_root_mtx(i, it->m1);
             v120[0] = 0.0f;
             v120[1] = it->height;
             v120[2] = 0.0f;

@@ -8,7 +8,7 @@ typedef struct {
 extern u8 *D_01B09358;
 extern Cnt1160 D_01B008F8;
 
-extern void func_01B02C28(s32, float *, s32);
+extern void effect_target_get_pos(s32, float *, s32);
 extern float func_01B06420(void *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
@@ -23,7 +23,7 @@ void func_01B01160(void) {
 
     for (i = 0; i < D_01B008F8.count; i++) {
         float d;
-        func_01B02C28(i, v0, 0);
+        effect_target_get_pos(i, v0, 0);
         d = func_01B06420(s + 0xF70, v0);
         if (d < best) {
             best = d;
@@ -31,8 +31,8 @@ void func_01B01160(void) {
         }
     }
 
-    func_01B02C28(-1, v1, 0);
-    func_01B02C28(best_idx, v0, 0);
+    effect_target_get_pos(-1, v1, 0);
+    effect_target_get_pos(best_idx, v0, 0);
     vec3_dir_to_pitch_yaw(v2, v1, v0);
     *(s32 *)(s + 0x54A4) = best_idx;
     *(float *)(s + 0x54A0) = v2[1];

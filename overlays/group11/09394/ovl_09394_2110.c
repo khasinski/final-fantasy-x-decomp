@@ -28,7 +28,7 @@ typedef struct {
 
 extern Obj9394_3 *D_01B097A8;
 
-extern void func_01B02B18(int, int, int, void *);
+extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void func_01B09330(void *, int, void *, int);
 extern void func_01B09360(void *, int, void *, int);
 
@@ -39,12 +39,12 @@ void func_01B02110(void)
     Sub720_9394 *s2 = &s1->sub720;
 
     particle_mgr_start(s0, s2, 5, 0, 0, 0, 0.19f);
-    func_01B02B18(-1, 0x17, 0, s2->subD0);
+    effect_target_get_bone_pos(-1, 0x17, 0, s2->subD0);
     s2->fC4 = s1->f984;
 
     s2 = &s1->sub850;
     particle_mgr_start(s0, s2, 5, 0, 0, 0, 0.19f);
-    func_01B02B18(-1, 0x1A, 0, s2->subD0);
+    effect_target_get_bone_pos(-1, 0x1A, 0, s2->subD0);
     s2->fC4 = s1->f984;
 }
 

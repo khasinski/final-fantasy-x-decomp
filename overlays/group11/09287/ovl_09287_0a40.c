@@ -34,8 +34,8 @@ extern const P8MotCmd D_01B004E0[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern void func_01B016C0(s32, void *, s32);
-extern s32 func_01B01470(s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern s32 effect_target_get_chr_id(s32);
 extern void MsMoveSplineSet(s32);
 extern void MsMoveSplineRegist(s32, s32, s32, void *);
 extern void MsMoveSpline(s32, s32, s32, s32, float);
@@ -68,17 +68,17 @@ s32 ovl_09287_0a40(void)
     particle_mgr_init(mgr, D_01B00040, D_01B06DD0, 0x100000);
     e = &D_01B06CA0;
     particle_mgr_start(mgr, e, 2, 0x30, 0xA, (void *)func_01B011D0, 0.4f);
-    func_01B016C0(0, e->subD0, 0);
+    effect_target_get_pos(0, e->subD0, 0);
     e->p104 = (void *)func_01B012A8;
 
     e = D_01B06010;
     for (i = 0; i < D_01B00618[1]; i++, e++) {
         particle_mgr_start(mgr, e, 1, 0x3A, 0, (void *)particle_apply_damage, 0.4f);
-        func_01B016C0(i, e->subD0, 1);
-        e->w120 = func_01B01470(i);
+        effect_target_get_pos(i, e->subD0, 1);
+        e->w120 = effect_target_get_chr_id(i);
     }
 
-    s2 = func_01B01470(-1);
+    s2 = effect_target_get_chr_id(-1);
     MsMoveSplineSet(0);
     MsMoveSplineRegist(0, s2, 6, 0);
     MsMoveSplineRegist(0, s2, 6, 0);

@@ -42,9 +42,9 @@ void ovl_09314_1368(Task1368 *a0)
         return;
     }
 
-    func_01B01BD8(p->w00, &v00, 1);
+    effect_target_get_pos(p->w00, &v00, 1);
     v10.x = 0.0f;
-    v10.y = func_01B01AB0(-1);
+    v10.y = effect_target_get_yaw(-1);
     v10.z = 0.0f;
     v10.w = 0.0f;
     v30.x = 0.0f;

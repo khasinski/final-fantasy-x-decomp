@@ -39,10 +39,10 @@ extern void ovl_22b0(int, int);
 extern void ovl_5330(void);
 extern void ovl_0b48(P8Task *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void ovl_1548(int, void *, int);
-extern float ovl_1420(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void ovl_2040(int, int);
-extern int ovl_1390(int);
+extern int effect_target_get_handle(int);
 extern void Ch_EnMapID(int, int);
 extern void ovl_5638(EffectCamera *, int, float *, int, int);
 extern void ovl_7190(ParticleShake *, int);
@@ -103,23 +103,23 @@ void ovl_09297_0d98(void)
 
     obj = &g_objs[2];
     particle_mgr_start(&g_7590, obj, 2, 0, 0, 0, 0.48f);
-    ovl_1548(-1, obj->trans.f, 2);
-    obj->rot.v.y = ovl_1420(-1);
+    effect_target_get_pos(-1, obj->trans.f, 2);
+    obj->rot.v.y = effect_target_get_yaw(-1);
     obj->trans.f[1] -= 8.0f;
     obj->offset.v.x = -20.0f;
     obj->offset.v.z = 20.0f;
 
     obj = &g_objs[0];
     particle_mgr_start(&g_7590, obj, 0, 0x30, 0, 0, 0.8f);
-    ovl_1548(-1, obj->trans.f, 1);
-    obj->rot.v.y = ovl_1420(-1);
+    effect_target_get_pos(-1, obj->trans.f, 1);
+    obj->rot.v.y = effect_target_get_yaw(-1);
     obj->trans.f[1] += 5.0f;
     obj->offset.v.z = 20.0f;
 
     obj = &g_objs[4];
     particle_mgr_start(&g_7590, obj, 4, 0x30, 0, 0, 0.6f);
-    ovl_1548(-1, obj->trans.f, 1);
-    obj->rot.v.y = ovl_1420(-1);
+    effect_target_get_pos(-1, obj->trans.f, 1);
+    obj->rot.v.y = effect_target_get_yaw(-1);
 
     obj = &g_objs[1];
     particle_mgr_start(&g_7590, obj, 1, 0x64, 0, 0, 0.6f);
@@ -158,7 +158,7 @@ void ovl_09297_0f98(void)
     s->increment = 0.02f;
     s->progress = 0.0f;
     ovl_2040(-1, 0);
-    Ch_EnMapID(ovl_1390(-1), 0);
+    Ch_EnMapID(effect_target_get_handle(-1), 0);
 }
 
 void ovl_09297_1078(void)

@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern MeshEffect09206 *D_01B0C888;
 
-extern s32 func_01B053A8(s32);
+extern s32 effect_target_get_handle(s32);
 extern void effect_task_free(P8Task *);
 
 void func_01B04490(void)
@@ -15,10 +15,10 @@ void func_01B04490(void)
         effect_task_free(s0->drawTask);
         s0->drawTask = 0;
     }
-    h = func_01B053A8(-1);
+    h = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(h, -1, -1);
     Ch_TextureSetClutBase(h, -1, -1);
-    h = func_01B053A8(1);
+    h = effect_target_get_handle(1);
     Ch_TextureSetImageBase(h, -1, -1);
     Ch_TextureSetClutBase(h, -1, -1);
 }

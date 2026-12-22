@@ -6,11 +6,11 @@ extern ParticleScene9607 *D_01B0BC98;
 extern u8 D_01B0BB70[];
 extern u8 D_01B0BC78[];
 extern ParticleObjectConfig D_01B00E98;
-extern void func_01B049D0(int, float *, int);
-extern float func_01B048A8(int);
+extern void effect_target_get_pos(int, float *, int);
+extern float effect_target_get_yaw(int);
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 extern void particle_apply_damage(void);
-extern void *func_01B04780(int);
+extern void *effect_target_get_chr_id(int);
 extern void func_01B05C40(int, void *);
 extern void effect_motion_seq_end(void *, int);
 extern void func_01B057D8(int);
@@ -26,8 +26,8 @@ void func_01B04108(void)
         int delay;
         int j;
 
-        func_01B049D0(target, buf, 5);
-        heading = func_01B048A8(target);
+        effect_target_get_pos(target, buf, 5);
+        heading = effect_target_get_yaw(target);
         delay = MsRnd() % 5;
         for (j = 0; j < 3; j++) {
             float speed = (op_random(0.2f) + 1.0f) * 0.2f;
@@ -44,7 +44,7 @@ void func_01B04108(void)
             obj->heading = heading;
             if (j == 2) {
                 obj->onEvent = particle_apply_damage;
-                obj->arg.ptr = func_01B04780(target);
+                obj->arg.ptr = effect_target_get_chr_id(target);
             }
             delay += MsRnd() % 10 + 5;
             obj++;

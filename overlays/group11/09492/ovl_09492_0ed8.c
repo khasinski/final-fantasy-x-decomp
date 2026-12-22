@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 
-extern void *func_01B02878(int);
+extern void *effect_target_get_handle(int);
 extern void func_01B03B80(int, int);
 
 void func_01B00EE0(int);
@@ -24,5 +24,5 @@ void func_01B00F50(void)
 {
     TargetScene *w = D_01B09098;
 
-    w->character = op_et_weapon_afterimage(func_01B02878(-1), 0, 0, 0, 0, 0, 0);
+    w->character = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }

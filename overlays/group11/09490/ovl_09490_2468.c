@@ -18,7 +18,7 @@ void func_01B02468(TrailFlight *item, float *rot, s32 idx) {
     copy_vec(item->impact.trans.f, item->end);
     *sub->rot.f = rot[0];
     *(sub->rot.f + 1) = rot[1];
-    sub->param.chr = func_01B04838(item->target);
+    sub->param.chr = effect_target_get_chr_id(item->target);
 }
 
 void func_01B02510(P8Task *arg0) {

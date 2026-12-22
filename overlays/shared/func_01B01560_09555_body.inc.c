@@ -1,5 +1,5 @@
     D_01B0AA58 = a0;
-    func_01B038A0();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

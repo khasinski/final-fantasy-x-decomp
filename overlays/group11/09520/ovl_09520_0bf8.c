@@ -40,10 +40,10 @@ extern u8 D_01B8F400[];
 extern void Ch_ClutCreate(void *);
 extern void op_chara_hsv_make(void *, void *);
 
-extern void func_01B010C0(int);
-extern void *func_01B01258(int);
-extern float func_01B012E8(int);
-extern void func_01B01410(int, Vec4 *, int);
+extern void effect_targets_init_field(int);
+extern void *effect_target_get_handle(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, Vec4 *, int);
 extern void func_01B01F88(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -74,14 +74,14 @@ int ovl_09520_0bf8(void)
     D_01B04B50 = p + 0x140000;
     D_01B00808.w00 = 20;
     D_01B00808.w04 = 0;
-    func_01B010C0(D_01B04AA0);
+    effect_targets_init_field(D_01B04AA0);
 
     res = D_01B0A2D0;
     mgr = &D_01B04B58;
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B05060, 0x40000);
-    func_01B01410(-1, &pos, 0);
-    f20 = func_01B012E8(-1);
+    effect_target_get_pos(-1, &pos, 0);
+    f20 = effect_target_get_yaw(-1);
 
     ctx = &D_01B04BA0[2];
     particle_mgr_start(mgr, ctx, 0.4f, 2, 0, 0, 0);
@@ -105,7 +105,7 @@ int ovl_09520_0bf8(void)
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
 
-    chr = func_01B01258(-1);
+    chr = effect_target_get_handle(-1);
     Ch_ClutCreate(chr);
     op_chara_hsv_make(chr, D_01B04B50);
 
@@ -125,7 +125,7 @@ void ovl_09520_0ed8(P8Task *a0)
 {
     int r = effect_motion_seq_update(&D_01B04AA8);
     if (particle_mgr_update(&D_01B04B58, D_01B05064) == 1 && r == 1) {
-        Ch_ClutDispose(func_01B01258(-1));
+        Ch_ClutDispose(effect_target_get_handle(-1));
         a0->arg.value = 3;
         a0->top->fn = D_01B00BD8;
     }

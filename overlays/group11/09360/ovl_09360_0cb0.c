@@ -31,11 +31,11 @@ extern u8 *D_01B08640;
 extern u8 *D_01B08644;
 extern u8 D_01B0DBB0[];
 
-extern void func_01B01658(int);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern float func_01B01880(int);
+extern float effect_target_get_yaw(int);
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern void func_01B019A8(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B07B30(void *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
@@ -72,16 +72,16 @@ int func_01B00CB0(void)
     D_01B08398 = s4 + 0x140000;
     D_01B007B8[0] = 0x14;
     D_01B007B8[1] = 0;
-    func_01B01658(D_01B08310);
+    effect_targets_init_field(D_01B08310);
 
     s1 = &D_01B083A0;
     s1->cfg = P8ParticleConfig(D_01B0DBB0, 0);
     particle_mgr_init(s1, D_01B00040, D_01B08640, 0x40000);
 
-    fs0 = func_01B01880(-1);
+    fs0 = effect_target_get_yaw(-1);
     s3 = &D_01B083E0[1];
     particle_mgr_start(s1, s3, 0.3f, 1, 0xB9, 0x78, func_01B01250);
-    func_01B019A8(-1, &s3->trans.v.x, 3);
+    effect_target_get_pos(-1, &s3->trans.v.x, 3);
     s3->trans.v.y -= 0.5f;
     s3->rot.v.y = fs0;
     p1 = s4 + 0x180130;
@@ -90,7 +90,7 @@ int func_01B00CB0(void)
 
     s3 = &D_01B083E0[0];
     particle_mgr_start(s1, s3, 0.5f, 0, 0x131, 0x3C, func_01B01270);
-    func_01B019A8(-1, &s3->trans.v.x, 0);
+    effect_target_get_pos(-1, &s3->trans.v.x, 0);
     {
         float f2 = fs0 + 3.1415927410125732f;
         if (f2 > 3.1415927410125732f) {

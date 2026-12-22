@@ -23,9 +23,9 @@ extern u8 *D_01B06304;
 extern u8 D_01B0C030[];
 extern u8 D_01BC9940[];
 
-extern float func_01B011B0(int);
-extern void func_01B012D8(int, P8Vec *, int);
-extern int func_01B01750(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, P8Vec *, int);
+extern int effect_target_get_model_id(int);
 extern int func_01B01C18(int);
 extern void effect_set_map_color_mod(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -65,11 +65,11 @@ int ovl_09207_09e0(void)
     D_01B06300 = p;
     mgr->cfg = P8ParticleConfig(D_01B0C030, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B06300, 0x40000);
-    rot = func_01B011B0(0);
-    if (func_01B01750(0) == 0x108C) {
-        func_01B012D8(0, &pos0, 5);
+    rot = effect_target_get_yaw(0);
+    if (effect_target_get_model_id(0) == 0x108C) {
+        effect_target_get_pos(0, &pos0, 5);
     } else {
-        func_01B012D8(0, &pos0, 0);
+        effect_target_get_pos(0, &pos0, 0);
     }
 
     ctx = &D_01B05D10[1];

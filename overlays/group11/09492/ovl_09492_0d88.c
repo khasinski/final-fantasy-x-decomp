@@ -4,9 +4,9 @@
 extern int D_01B004A0[];
 extern int D_01B004B0[];
 
-extern void func_01B02A30(int, void *, int);
-extern float func_01B02908(int);
-extern int func_01B02EA8(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern int effect_target_get_model_id(int);
 extern void func_01B00EE0(int);
 
 void func_01B00D88(void)
@@ -15,8 +15,8 @@ void func_01B00D88(void)
     TargetMotion_09492 *s1 = &s2->motion;
     int res;
 
-    func_01B02A30(-1, s2->origin, 0);
-    s2->yaw = func_01B02908(-1);
+    effect_target_get_pos(-1, s2->origin, 0);
+    s2->yaw = effect_target_get_yaw(-1);
 
     res = -1;
     {
@@ -32,7 +32,7 @@ void func_01B00D88(void)
     }
     s1->preset = res;
     if (res == -1) {
-        int id = func_01B02EA8(0);
+        int id = effect_target_get_model_id(0);
         int idx = 0;
         int *p0 = D_01B004B0;
         for (; *p0 != -1; p0++, idx++) {

@@ -11,7 +11,7 @@ extern u8 D_01B06D38[];
 extern Oef2Hdr D_01B0C730;
 
 extern ImpactParticle *func_01B013B8(void);
-extern void func_01B022B8(s32, s32, float *);
+extern void effect_target_get_bone_mtx_unscaled(s32, s32, float *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void func_01B059E0(ShapePlayer *, ShapeAnimation *);
 
@@ -75,7 +75,7 @@ void func_01B00DB8(void) {
         sceVu0RotMatrixY(mat0, mat0, wrap_rad_9116(ry));
     }
 
-    func_01B022B8(-1, 16, mat1);
+    effect_target_get_bone_mtx_unscaled(-1, 16, mat1);
     sceVu0MulMatrix(mat1, mat1, mat0);
 
     off[0] = 0.0f;

@@ -53,7 +53,7 @@ int ovl_09176_0948(void)
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6418, 0x40000);
     {
         int *info = g_ovl_6328;
-        info[3] = MsGetDamageInfo(g_ovl_6320, fn_ovl_1550(-1), &info[0], &info[1], &info[2]);
+        info[3] = MsGetDamageInfo(g_ovl_6320, effect_target_get_chr_id(-1), &info[0], &info[1], &info[2]);
     }
 
     work = (OvlWork_09176_0948 *)(p + 0x190000);

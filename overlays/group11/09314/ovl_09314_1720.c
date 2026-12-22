@@ -32,12 +32,12 @@ extern Pair8_09314_1720 D_01B085B0[];
 
 extern Node14 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
-extern s32 func_01B01988(s32);
+extern s32 effect_target_get_chr_id(s32);
 extern s32 effect_apply_damage(s32, s32);
 
 void ovl_09314_1720(ObjC4 *s0)
 {
-    s0->fC4 = func_01B01AB0(-1);
+    s0->fC4 = effect_target_get_yaw(-1);
 }
 
 void ovl_09314_1750(Arg2C *s0)
@@ -53,7 +53,7 @@ void ovl_09314_1788(Arg2C *s2)
     Pair8_09314_1720 *s0;
     Node14 *n;
 
-    effect_apply_damage(func_01B01988(s1), 0);
+    effect_apply_damage(effect_target_get_chr_id(s1), 0);
     {
         Pair8_09314_1720 *tbl = D_01B085B0;
         s0 = &tbl[s1];

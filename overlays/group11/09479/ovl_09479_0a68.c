@@ -41,11 +41,11 @@ extern u8 *D_01B05194;
 extern u8 D_01B0A560[];
 extern u8 D_01B48380[];
 
-extern s32 func_01B01150(int, int);
-extern float func_01B011A8(int);
-extern void func_01B01260(int, float);
-extern void func_01B012D0(int, Vec4 *, int);
-extern void func_01B01400(int, float *);
+extern s32 effect_target_get_weapon_handle(int, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_set_yaw(int, float);
+extern void effect_target_get_pos(int, Vec4 *, int);
+extern void effect_target_set_pos(int, float *);
 extern void func_01B01F98(int, int);
 extern void func_01B024B0(int, int, float);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -77,7 +77,7 @@ int ovl_09479_0a68(void)
 
     D_01B05194 = p + 0x40000;
     D_01B05190 = p;
-    obj->wBC = func_01B01150(-1, 0);
+    obj->wBC = effect_target_get_weapon_handle(-1, 0);
     obj->b14 = 30;
     obj->w04 = 1;
 
@@ -87,9 +87,9 @@ int ovl_09479_0a68(void)
     particle_mgr_init(mgr, D_01B00040, D_01B05190, 0x40000);
     ctx = &D_01B05060;
     particle_mgr_start(mgr, ctx, 0, 10, 0.8f, 0, 0);
-    func_01B012D0(-1, &ctx->pos, 0);
+    effect_target_get_pos(-1, &ctx->pos, 0);
     ctx->pos.y -= 0.5f;
-    ctx->fC4 = func_01B011A8(-1);
+    ctx->fC4 = effect_target_get_yaw(-1);
     ovl_09479_0cb8();
     D_01B05018 = 50;
     D_01B0501C = 0;
@@ -133,13 +133,13 @@ void ovl_09479_0cb8(void)
     int i;
     P8Task *t;
 
-    func_01B012D0(0, &v40, 0);
+    effect_target_get_pos(0, &v40, 0);
     sceVu0UnitMatrix(mat);
-    sceVu0RotMatrixY(mat, mat, func_01B011A8(0));
+    sceVu0RotMatrixY(mat, mat, effect_target_get_yaw(0));
     copy_vec(&v50, &v40);
     dst = D_01B04FD0;
     copy_vec(dst, &v40);
-    dst->w = func_01B011A8(0);
+    dst->w = effect_target_get_yaw(0);
 
     src = D_01B005E0;
     for (i = 0; i < 3; i++) {
@@ -185,6 +185,6 @@ void ovl_09479_0e10(P8Task *a0)
     pos[1] = D_01B04FD0[0].y;
     pos[2] = func_01B047D0(t, &D_01B04FD0[0].z, 4, 4);
     pos[3] = 1.0f;
-    func_01B01260(0, angle_table_sample_smooth(t, &D_01B04FD0[0].w, 4, 4));
-    func_01B01400(0, pos);
+    effect_target_set_yaw(0, angle_table_sample_smooth(t, &D_01B04FD0[0].w, 4, 4));
+    effect_target_set_pos(0, pos);
 }

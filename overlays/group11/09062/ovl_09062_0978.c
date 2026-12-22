@@ -19,17 +19,17 @@ extern u8 D_01B064C0[];
 extern P8PppMgr D_01B06540[];
 extern u8 D_01B0C3F0[];
 
-extern s32 func_01B01830(s32);
+extern s32 effect_target_get_chr_id(s32);
 extern s32 MsGetBtlGilAmount(s32);
 extern s32 func_01B016A0(void);
-extern void func_01B01F20(s32, s32, s32, void *);
-extern void func_01B01A80(s32, void *, s32);
+extern void effect_target_get_bone_pos(s32, s32, s32, void *);
+extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float func_01B05278(void *, void *);
 extern void sceVu0DivVectorXYZ(void *, void *, float);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern float func_01B01DF0(s32);
-extern float func_01B01ED0(s32);
+extern float effect_target_get_width(s32);
+extern float effect_target_get_ground_y(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B05DD8(void *, s32, float);
@@ -58,7 +58,7 @@ void ovl_09062_0978(P8Task *task)
         return;
     }
 
-    s5 = MsGetBtlGilAmount(func_01B01830(-1));
+    s5 = MsGetBtlGilAmount(effect_target_get_chr_id(-1));
     if (s5 < 0) {
         s5 = 1;
     }
@@ -68,9 +68,9 @@ void ovl_09062_0978(P8Task *task)
 
     {
         s32 r = func_01B016A0();
-        func_01B01F20(-1, D_01B00368[r], 0, &v00);
+        effect_target_get_bone_pos(-1, D_01B00368[r], 0, &v00);
     }
-    func_01B01A80(0, &v10, 4);
+    effect_target_get_pos(0, &v10, 4);
     vec3_dir_to_pitch_yaw(&v20, &v00, &v10);
     s0 = (s32)(func_01B05278(&v00, &v10) / 5.0f);
 
@@ -112,8 +112,8 @@ void ovl_09062_0978(P8Task *task)
     s3 = 0;
     v20.x = 0.0f;
     i = 0;
-    fs2 = -func_01B01DF0(0) * 0.5f;
-    fs0f = func_01B01ED0(0);
+    fs2 = -effect_target_get_width(0) * 0.5f;
+    fs0f = effect_target_get_ground_y(0);
     while (s5 > 0) {
         float d;
         if (s5 < D_01B00308[i]) {

@@ -53,8 +53,8 @@ extern OvlObj_09369_0d18 g_ovl_obj2;
 extern unsigned char g_ovl_res[];
 
 extern void fn_ovl_0fb0(P8Task *);
-extern float fn_ovl_12f0(int);
-extern void fn_ovl_1418(int, OvlVec3_09369_0d18 *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, OvlVec3_09369_0d18 *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, OvlObj_09369_0d18 *, int, float, int, int, void *);
 extern void fn_ovl_50c0(OvlColor *, int);
@@ -74,18 +74,18 @@ void ovl_09369_0d18(P8Task *t) {
     }
 
     mgr = g_ovl_mgr;
-    rot = fn_ovl_12f0(-1);
+    rot = effect_target_get_yaw(-1);
 
     obj = &g_ovl_obj0;
     particle_mgr_start(mgr, obj, 0, 0.18f, 0, 0, 0);
-    fn_ovl_1418(-1, &obj->pos, 1);
+    effect_target_get_pos(-1, &obj->pos, 1);
     obj->fC4 = rot;
     obj->fE8 = 5.0f;
 
     obj = g_ovl_objs;
     for (i = 0; i < 6; i++, obj++) {
         particle_mgr_start(mgr, obj, 1, 0.2f, g_ovl_delays[i], 0, 0);
-        fn_ovl_1418(-1, &obj->pos, 1);
+        effect_target_get_pos(-1, &obj->pos, 1);
         obj->fE0 = g_ovl_fx[i];
         obj->fE4 = g_ovl_fy[i];
         obj->fE8 = g_ovl_fz[i] + 5.0f;
@@ -94,7 +94,7 @@ void ovl_09369_0d18(P8Task *t) {
 
     obj = &g_ovl_obj2;
     particle_mgr_start(mgr, obj, 2, 0.32f, 180, 0, 0);
-    fn_ovl_1418(-1, &obj->pos, 1);
+    effect_target_get_pos(-1, &obj->pos, 1);
     obj->fC4 = rot;
     obj->fE8 = 5.0f;
 

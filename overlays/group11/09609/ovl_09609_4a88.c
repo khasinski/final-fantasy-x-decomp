@@ -19,7 +19,7 @@ void func_01B04A88(TrailFlight *item, float *rot, s32 idx) {
     MMI_COPY_VEC_A3_SRC_FIRST(dst, item->end);
     *sub->rot.f = rot[0];
     *(sub->rot.f + 1) = rot[1];
-    sub->param.chr = func_01B073A8(item->target);
+    sub->param.chr = effect_target_get_chr_id(item->target);
     if (item->unk51C == 0) {
         effect_se_3d_play(&D_01C03DD0, D_01B00CD0[idx], dst, 0x100);
     }

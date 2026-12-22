@@ -36,8 +36,8 @@ extern void func_01B02338(s32, s32);
 extern void func_01B02850(s32, s32, float);
 extern void func_01B021E8(s32);
 extern void func_01B07A98(BlurTrack *, s32);
-extern void func_01B01670(s32, void *, s32);
-extern void func_01B017A0(s32, void *);
+extern void effect_target_get_pos(s32, void *, s32);
+extern void effect_target_set_pos(s32, void *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern CamObj_09347 *func_01B068F8(s32);
 extern void func_01B06A10(void *, s32, void *, s32, s32);
@@ -82,19 +82,19 @@ void ovl_09347_1060(void)
 {
     float v[4];
 
-    func_01B01670(-1, v, 0);
+    effect_target_get_pos(-1, v, 0);
     v[1] -= 0.09f;
-    func_01B017A0(-1, v);
+    effect_target_set_pos(-1, v);
 }
 
 void ovl_09347_10a8(void)
 {
     float v[4];
 
-    func_01B01670(-1, v, 0);
+    effect_target_get_pos(-1, v, 0);
     D_01B07E84 += 0.005f;
     v[1] += D_01B07E84;
-    func_01B017A0(-1, v);
+    effect_target_set_pos(-1, v);
 }
 
 void ovl_09347_1100(void)
@@ -102,7 +102,7 @@ void ovl_09347_1100(void)
     P8PObj *s0 = &D_01B07ED0;
 
     particle_mgr_start(&D_01B07E88, s0, 0, 0, 8, ovl_09347_1008, 0.4f);
-    func_01B01670(-1, s0->trans.f, 1);
+    effect_target_get_pos(-1, s0->trans.f, 1);
     s0->trans.f[1] += 5.0f;
 }
 

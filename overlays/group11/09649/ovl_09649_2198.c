@@ -6,10 +6,10 @@ extern ParticleScene9649 *D_01B0B1F8;
 extern ParticleObjectConfig D_01B008F0;
 extern void D_01B01D38(P8Task *);
 
-extern void func_01B04098(s32, float *, s32);
+extern void effect_target_get_pos(s32, float *, s32);
 extern float func_01B07890(float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
-extern float func_01B03F70(s32);
+extern float effect_target_get_yaw(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -28,8 +28,8 @@ void func_01B02198(void) {
         float dist, angle, speed;
 
         target->motion.done = 1;
-        func_01B04098(i, position, 0);
-        func_01B044E8(i);
+        effect_target_get_pos(i, position, 0);
+        effect_target_get_ground_y(i);
         target->position[1] = position[1];
         op_random(5.0f);
         target->position[1] = op_random(5.0f) + -130.0f + position[1];
@@ -57,7 +57,7 @@ void func_01B02198(void) {
         target->angularVelocity = speed;
 
         {
-            float yaw = func_01B03F70(i);
+            float yaw = effect_target_get_yaw(i);
             target->rotation[1] = yaw;
             target->rotation[2] = 0;
             target->rotation[3] = 0;

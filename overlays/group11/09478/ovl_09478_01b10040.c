@@ -2,8 +2,8 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B08D70(void *a0, float *a1, s32 a2);
-extern void func_01B09210(void *a0, s32 a1, void *a2, float *a3);
+extern void effect_target_get_pos(void *a0, float *a1, s32 a2);
+extern void effect_target_get_bone_pos(void *a0, s32 a1, void *a2, float *a3);
 extern u8 *func_01B0D958(s32 a0);
 extern void effect_copy_screen_camera_mtx(float (*a0)[4], float (*a1)[4]);
 extern void sceVu0RotTransPers(s32 *dst, float (*mat)[4], float *src, s32 a3);
@@ -21,15 +21,15 @@ void ovl_09478_01b10040(u8 *a0)
         case 0:
             break;
         case 1:
-            func_01B08D70(*(void **)(a0 + 284), vC0, *(s32 *)(a0 + 288));
+            effect_target_get_pos(*(void **)(a0 + 284), vC0, *(s32 *)(a0 + 288));
             flag = 1;
             break;
         case 2:
-            func_01B09210(*(void **)(a0 + 284), *(s32 *)(a0 + 288), 0, vC0);
+            effect_target_get_bone_pos(*(void **)(a0 + 284), *(s32 *)(a0 + 288), 0, vC0);
             flag = 1;
             break;
         case 3:
-            func_01B09210(*(void **)(a0 + 284), *(s32 *)(a0 + 288), a0 + 224, vC0);
+            effect_target_get_bone_pos(*(void **)(a0 + 284), *(s32 *)(a0 + 288), a0 + 224, vC0);
             flag = 1;
             break;
         case 4: {

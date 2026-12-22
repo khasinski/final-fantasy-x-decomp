@@ -30,11 +30,11 @@ extern u8 D_01BADF00[];
 
 struct Chr;
 
-extern void *func_01B012C0(int);
-extern float func_01B01350(int);
-extern void func_01B01478(int, P8Point *, int);
-extern void func_01B01650(int, P8Point *);
-extern float func_01B017E8(int);
+extern void *effect_target_get_handle(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, P8Point *, int);
+extern void effect_target_get_btl_pos(int, P8Point *);
+extern float effect_target_get_width(int);
 extern int func_01B01DB8(int, int, int);
 extern int func_01B01E78(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -84,20 +84,20 @@ int ovl_09552_0a58(void)
     particle_mgr_init(mgr, D_01B00040, D_01B061B0, 0x40000);
 
     v10.x = 0.0f;
-    v10.y = func_01B01350(-1);
+    v10.y = effect_target_get_yaw(-1);
     v10.z = 0.0f;
 
     ctx = &D_01B05CF0[3];
     particle_mgr_start(mgr, ctx, 0.01f, 3, 53, 0, 0);
-    func_01B01478(-1, &ctx->trans.v, 0);
+    effect_target_get_pos(-1, &ctx->trans.v, 0);
     ctx->rot.v.y = v10.y;
     ctx->trans.v.y -= 0.5f;
     ctx->offset.v.z = -4.0f;
 
-    func_01B01478(0, &v00, 3);
+    effect_target_get_pos(0, &v00, 3);
     v20.x = 0.0f;
     v20.y = 0.0f;
-    v20.z = func_01B017E8(0) + 32.0f;
+    v20.z = effect_target_get_width(0) + 32.0f;
     vec3_add_rotated_offset(&v10, &v00, &v20);
 
     func_01B05120(&D_01B059F0[0], -1, &v00, 27, 0.2f, 1.0f, 1.0f);
@@ -110,7 +110,7 @@ int ovl_09552_0a58(void)
         u8 *buf;
         ctx = &D_01B05CF0[1];
         particle_mgr_start(mgr, ctx, 0.015f, 1, 83, 0, effect_apply_damage_all);
-        func_01B01478(0, &ctx->trans.v, 3);
+        effect_target_get_pos(0, &ctx->trans.v, 3);
         copy_vec(&ctx->trans.v, &v00);
         ctx->rot.v.y = v10.y;
         ctx->trans.v.y -= 0.5f;
@@ -123,7 +123,7 @@ int ovl_09552_0a58(void)
         u8 *buf;
         ctx = &D_01B05CF0[0];
         particle_mgr_start(mgr, ctx, 0.015f, 0, 80, 0, effect_apply_damage_all);
-        func_01B01478(0, &ctx->trans.v, 4);
+        effect_target_get_pos(0, &ctx->trans.v, 4);
         delay = 80;
         ctx->rot.v.y = v10.y;
         ctx->on_tick = ovl_09552_1078;
@@ -136,7 +136,7 @@ int ovl_09552_0a58(void)
 
         ctx = &D_01B05CF0[2];
         particle_mgr_start(mgr, ctx, 0.015f, 2, 83, 0, 0);
-        func_01B01478(-1, &ctx->trans.v, 3);
+        effect_target_get_pos(-1, &ctx->trans.v, 3);
         ctx->rot.v.y = v10.y;
         copy_vec(&ctx->trans.v, &v00);
         ctx->trans.v.y -= 0.5f;
@@ -170,7 +170,7 @@ int ovl_09552_0a58(void)
 
         func_01B05850(&D_01B05C40, res2, D_01B005B8, 1);
         D_01B05C40.target = -1;
-        D_01B05CA0 = op_et_weapon_afterimage(func_01B012C0(-1), 0, 0, 0, 0, 0, 0);
+        D_01B05CA0 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
         D_01B05CA4 = 83;
         if (func_01B01E78(-1) == 1) {
             effect_vibrate_stream_play(res2, 0, 0);
@@ -190,7 +190,7 @@ void ovl_09552_0f30(P8Task *a0)
 
     if (D_01B05CA8 > 0) {
         if (--D_01B05CA8 == 0) {
-            func_01B01650(-1, &v00);
+            effect_target_get_btl_pos(-1, &v00);
             func_01B05120(&D_01B059F0[1], -1, &v00, 19, 0.1f, 1.2f, 1.0f);
             D_01B059F0[1].motion.done = 1;
         }
@@ -211,7 +211,7 @@ void ovl_09552_0f30(P8Task *a0)
 void ovl_09552_1078(P8PObj *a0)
 {
     P8Point v00;
-    func_01B01478(0, &v00, 4);
+    effect_target_get_pos(0, &v00, 4);
     a0->trans.v.y = v00.y;
     a0->on_tick = 0;
 }

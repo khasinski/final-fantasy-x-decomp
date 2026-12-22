@@ -20,7 +20,7 @@ extern u8 g_res_data[];
 extern u8 g_hdr_40[];
 extern EffectScriptWord g_528[];
 
-extern void ovl_0f50(int);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void ovl_7150(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -48,7 +48,7 @@ int ovl_09732_0a60(void)
     g_78bc = (OvlWork9732 *)(p + 0x170000);
     g_588[0] = 20;
     g_588[1] = 0;
-    ovl_0f50(g_7810);
+    effect_targets_init_field(g_7810);
     mgr = &g_7818;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
     particle_mgr_init(mgr, g_hdr_40, g_7858, 0x40000);

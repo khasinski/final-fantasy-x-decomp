@@ -9,7 +9,7 @@ typedef struct {
 
 struct Oef2Hdr;
 extern struct Oef2Hdr g_sym_67a0;
-extern void g_fn_8d70(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern AnimatedParticleSlot *g_fn_f728(void);
 extern void g_fn_cfb8(ShapePlayer *, ShapeAnimation *);
 
@@ -19,7 +19,7 @@ void func_01B05238(int a0, int a1, float f12)
     Vec7A08 pos;
     int i;
 
-    g_fn_8d70(a0, &pos, 0);
+    effect_target_get_pos(a0, &pos, 0);
     pos.y = f12;
     i = 0;
     do {

@@ -9,7 +9,7 @@ typedef struct {
 
 extern u8 D_01B06490[];
 
-extern void func_01B015A8(int, Vec4 *, int);
+extern void effect_target_get_pos(int, Vec4 *, int);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void func_01B05290(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B05CC0(void);
@@ -19,7 +19,7 @@ void ovl_09398_0f08(P8CharacterPath *path)
     Vec4 v0;
     AnimatedParticleSlot *p;
 
-    func_01B015A8(-1, &v0, 0);
+    effect_target_get_pos(-1, &v0, 0);
     p = func_01B05CC0();
     if (p != 0) {
         func_01B05290(&p->animation, *particle_mgr_get_shape_anim(D_01B06490, 0));

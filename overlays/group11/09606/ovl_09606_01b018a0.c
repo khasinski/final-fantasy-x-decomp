@@ -42,8 +42,8 @@ extern u8 D_01BB6500[];
 
 void func_01B02160(void);
 void func_01B021A8(void);
-float func_01B02680(int a0);
-void func_01B027A8(int a0, float *a1, int a2);
+float effect_target_get_yaw(int a0);
+void effect_target_get_pos(int a0, float *a1, int a2);
 void func_01B03840(int a0, int a1);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void effect_set_map_color_mod(int a0);
@@ -74,8 +74,8 @@ int func_01B018A0(void)
     mgr->cfg = P8ParticleConfig(D_01B0D450, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B081B0, 0x40000);
 
-    func_01B027A8(-1, v00, 0);
-    dir = func_01B02680(-1);
+    effect_target_get_pos(-1, v00, 0);
+    dir = effect_target_get_yaw(-1);
 
     p = &D_01B07740[0];
     particle_mgr_start(&D_01B08170, p, 3, 10, -1, 0, 0.06f);

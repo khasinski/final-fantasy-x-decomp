@@ -9,7 +9,7 @@ extern int g_ovl_timers[];
 extern char g_ovl_mgr[];
 extern void *g_ovl_ptr_4fe4;
 
-extern int fn_ovl_0d58(int);
+extern int effect_target_get_chr_id(int);
 extern void effect_apply_damage(int, int);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
@@ -24,7 +24,7 @@ void ovl_09289_0ac8(P8Task *t)
     for (i = 0; i < g_ovl_hdr.count; i++) {
         if (g_ovl_timers[i] > 0) {
             if (--g_ovl_timers[i] == 0) {
-                effect_apply_damage(fn_ovl_0d58(i), 0);
+                effect_apply_damage(effect_target_get_chr_id(i), 0);
             }
         }
     }

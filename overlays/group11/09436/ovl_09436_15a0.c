@@ -8,7 +8,7 @@ extern P8Motion D_01B09338;
 extern const P8MotCmd D_01B00898[];
 extern u8 *D_01B09358;
 
-int func_01B02A70(int a0);
+int effect_target_get_handle(int a0);
 int op_et_weapon_afterimage(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
@@ -19,7 +19,7 @@ void func_01B015A0(void)
 {
     u8 *s0 = D_01B09358;
 
-    *(int *)(s0 + 0x54BC) = op_et_weapon_afterimage(func_01B02A70(-1), 0, 0, 0, 0, 0, 0);
+    *(int *)(s0 + 0x54BC) = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B015F0(void)

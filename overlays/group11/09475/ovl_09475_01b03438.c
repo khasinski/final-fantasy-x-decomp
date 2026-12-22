@@ -3,7 +3,7 @@
 #include "externs.h"
 
 
-extern void func_01B03E48(s32, s32, float *, void *);
+extern void effect_target_get_bone_pos(s32, s32, float *, void *);
 
 void func_01B03438(void) {
     float vec[4];
@@ -17,7 +17,7 @@ void func_01B03438(void) {
     vec[1] = 0.0f;
     vec[2] = 0.0f;
     vec[3] = 1.0f;
-    func_01B03E48(-1, 0x73, vec, sub->position);
+    effect_target_get_bone_pos(-1, 0x73, vec, sub->position);
 
     particle_mgr_start(D_01B09F20, &work->actors[0], 0, 0, 0, 0, 0.05f);
     ang = work->yaw - 1.5707964f;

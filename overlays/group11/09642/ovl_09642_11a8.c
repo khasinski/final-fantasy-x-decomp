@@ -14,8 +14,8 @@ extern int D_01B0911C;
 extern int D_01B0913C;
 extern Scene9642 *D_01B09148;
 
-extern float func_01B01FB0(int);
-extern void func_01B020D8(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void func_01B02E40(int, int);
 extern void func_01B03348(int, void *);
 
@@ -26,10 +26,10 @@ void func_01B011A8(void)
     VecF v2;
     Scene9642 *w = D_01B09148;
 
-    func_01B020D8(0, &v0, 0);
+    effect_target_get_pos(0, &v0, 0);
     copy_vec4_a3(&w->origin.v, &v0);
     v1.x = 0.0f;
-    v1.y = func_01B01FB0(0);
+    v1.y = effect_target_get_yaw(0);
     v1.z = 0.0f;
     v1.w = 0.0f;
     copy_vec4_a3(&w->poses[0].rotation.v, &v1);

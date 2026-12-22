@@ -888,7 +888,7 @@
     "functions": 1,
     "discovered_code_bytes": 588,
     "syms": {
-      "fn_1318": "0x01B01318",
+      "effect_target_get_opt_pos": "0x01B01318",
       "fn_1840": "0x01B01840",
       "effect_task_free": "0x01B03458",
       "fn_4438": "0x01B04438",
@@ -907,7 +907,7 @@
         "text_start": "0x01B007E8",
         "text_end": "0x01B00A34",
         "syms": {
-          "fn_1318": "0x01B01318",
+          "effect_target_get_opt_pos": "0x01B01318",
           "fn_1840": "0x01B01840",
           "effect_task_free": "0x01B03458",
           "fn_4438": "0x01B04438",
@@ -923,7 +923,7 @@
         "text_start": "0x01B00900",
         "text_end": "0x01B00B4C",
         "syms": {
-          "fn_1318": "0x01B01430",
+          "effect_target_get_opt_pos": "0x01B01430",
           "fn_1840": "0x01B01958",
           "effect_task_free": "0x01B03570",
           "fn_4438": "0x01B04550",

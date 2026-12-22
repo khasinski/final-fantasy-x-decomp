@@ -40,7 +40,7 @@ extern u8 D_01B012E8[];
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern float func_01B04FC0(void *, void *);
-extern float func_01B01C18(s32);
+extern float effect_target_get_ground_y(s32);
 extern void func_01B05B20(void *, s32, float);
 extern void effect_task_free(void *);
 
@@ -70,7 +70,7 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     {
         Vec4 *p10 = &v10;
         MMI_COPY_VEC_A3(p10, pD0);
-        func_01B017C8(0, &v20, 0);
+        effect_target_get_pos(0, &v20, 0);
         v10.y = 0.0f;
         v20.y = 0.0f;
         p360 = &s4->vec360;
@@ -80,8 +80,8 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     v00.y = 0.0f;
     v00.z = 0.0f;
     v00.w = 1.0f;
-    func_01B01C68(-1, 6, &v00, p360);
-    s4->vec360.y = func_01B01C18(-1) - 15.0f;
+    effect_target_get_bone_pos(-1, 6, &v00, p360);
+    s4->vec360.y = effect_target_get_ground_y(-1) - 15.0f;
     s4->vec360.y += op_random(2.0f);
     s4->vec360.w = 1.0f;
     s4->p380 = s2;

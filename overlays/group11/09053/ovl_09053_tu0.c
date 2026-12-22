@@ -13,7 +13,7 @@ int func_01B00938(void);
 int func_01B00988(void);
 int func_01B009B0(int a);
 void func_01B009D8(void);
-void func_01B01428(void);
+void effect_targets_init_battle(void);
 void func_01B02E60(void *a, int b, int c);
 void effect_clear_blur_and_offset(void);
 void effect_save_screen_color(void);
@@ -29,7 +29,7 @@ int func_01B007D8(int eff_id)
     void *res;
 
     D_01B05B50 = eff_id;
-    func_01B01428();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

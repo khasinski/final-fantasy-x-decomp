@@ -24,7 +24,7 @@ extern void *g_ovl_ptr_4a54;
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int fn_ovl_1860(int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_0f20(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_45a8(void *);
 extern void fn_ovl_4370(P8Fade *, int, int, float, float);
@@ -49,12 +49,12 @@ int ovl_09144_08a0(void)
     if (fn_ovl_1860(0) == 0) {
         ctx = &g_ovl_ctx[0];
         particle_mgr_start(mgr, ctx, 0, 0, 0.12f, 30, effect_apply_damage_all);
-        fn_ovl_0f20(0, &ctx->trans.v.x, 7);
+        effect_target_get_pos(0, &ctx->trans.v.x, 7);
         ctx->trans.v.y -= 0.5f;
     } else {
         ctx = &g_ovl_ctx[1];
         particle_mgr_start(mgr, ctx, 1, 0, 0.12f, 30, effect_apply_damage_all);
-        fn_ovl_0f20(0, &ctx->trans.v.x, 5);
+        effect_target_get_pos(0, &ctx->trans.v.x, 5);
     }
     q = p + 0x140000;
     effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_0450);

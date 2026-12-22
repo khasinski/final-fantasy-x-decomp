@@ -53,8 +53,8 @@ void func_01B01940(void);
 void effect_task_free(void *a0);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
 extern void MsEffectTerminate(int);
-void func_01B03948(int a0, void *a1, int a2);
-float func_01B03820(int a0);
+void effect_target_get_pos(int a0, void *a1, int a2);
+float effect_target_get_yaw(int a0);
 void func_01B04BB8(int a0, void *a1);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void func_01B046B0(int a0, int a1);
@@ -144,10 +144,10 @@ void func_01B017B8(void)
     u8 *s0;
     u8 *p;
 
-    func_01B03948(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     copy_vec4(s1 + 0xA60, v0);
     v1[0] = 0.0f;
-    v1[1] = func_01B03820(-1);
+    v1[1] = effect_target_get_yaw(-1);
     v1[2] = 0.0f;
     v1[3] = 0.0f;
     {

@@ -8,7 +8,7 @@ static __inline__ void copy_vec4(void *dst, void *src)
 
 extern const P8MotCmd D_01B00590[];
 
-extern void func_01B02A30(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void func_01B01610(TargetMotion_09492 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float func_01B06228(void *, void *);
@@ -19,14 +19,14 @@ void func_01B01B70(TargetMotion_09492 *s)
     int frames;
 
     if (s->next == 0) {
-        func_01B02A30(-1, s->pivot, 0);
+        effect_target_get_pos(-1, s->pivot, 0);
         func_01B01610(s);
         copy_vec4(s->turnRotation, s->targetRotation);
         s->turnFrames = 6;
         s->alternateSide = 1;
         effect_motion_seq_init(-1, &D_01B09078, D_01B00590);
     }
-    func_01B02A30(-1, tmp, 0);
+    effect_target_get_pos(-1, tmp, 0);
     {
         float dist = func_01B06228(tmp, s->destination);
         void *p770 = s->waypoint;

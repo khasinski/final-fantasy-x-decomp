@@ -2,7 +2,7 @@
 
 /* F3 TU rank 175. */
 
-float func_01B01C38(int idx)
+float effect_target_get_ground_y(int idx)
 {
-    return Ch_GetJimen(func_01B01630(idx));
+    return Ch_GetJimen(effect_target_get_handle(idx));
 }

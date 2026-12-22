@@ -10,8 +10,8 @@ extern int func_01B01E18(TargetMotion_09492 *);
 extern int func_01B02078(TargetMotion_09492 *);
 extern void func_01B021B0(TargetMotion_09492 *);
 extern void func_01B02358(TargetMotion_09492 *);
-extern void func_01B029C0(int, float);
-extern void func_01B02A30(int, void *, int);
+extern void effect_target_set_yaw(int, float);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_end(P8Motion *, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 
@@ -52,7 +52,7 @@ void func_01B023E8(EffectScript *a0)
                     a0->state = r1;
                 }
             } else if (s->remaining == 0x17) {
-                func_01B02A30(-1, pos, 0);
+                effect_target_get_pos(-1, pos, 0);
                 effect_se_3d_play(D_01B0EA20, 2, pos, 0x100);
                 copy_vec4(s->turnRotation, s->targetRotation);
                 s->turnFrames = 10;
@@ -87,6 +87,6 @@ void func_01B023E8(EffectScript *a0)
         } else if (ang < -3.14159274f) {
             ang += 6.28318548f;
         }
-        func_01B029C0(-1, ang);
+        effect_target_set_yaw(-1, ang);
     }
 }

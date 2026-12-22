@@ -27,7 +27,7 @@ extern Info968 D_01B00968;
 extern u8 D_01B0A350[];
 extern OvlState_09650_26b0 *D_01B0A478;
 
-extern void func_01B03D80(int, int, int, void *);
+extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void func_01B04308(int, int);
 extern void func_01B04A60(int, float, float, float, int);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
@@ -44,7 +44,7 @@ void func_01B026B0(void)
 
 void func_01B02708(void *a0)
 {
-    func_01B03D80(-1, 0x8A, 0, a0);
+    effect_target_get_bone_pos(-1, 0x8A, 0, a0);
 }
 
 void func_01B02720(void)

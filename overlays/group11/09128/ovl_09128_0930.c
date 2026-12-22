@@ -23,8 +23,8 @@ extern void effect_apply_damage_all(P8PObj *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int fn_ovl_19e0(int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void fn_ovl_10a0(int, void *, int);
-extern float fn_ovl_0f78(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_44c0(float, float);
 extern void fn_ovl_4d90(P8Fade *, int, int, float, float);
@@ -50,7 +50,7 @@ int ovl_09128_0930(void)
         ScriptSlotCallback *tbl;
         s1 = &g_obj_50b0;
         particle_mgr_start(s2, s1, 0, 0, 0x14, effect_apply_damage_all, 0.2f);
-        fn_ovl_10a0(0, &s1->trans, 7);
+        effect_target_get_pos(0, &s1->trans, 7);
         *(s1->trans.f + 1) -= 0.5f;
         tbl = g_tbl_428;
         tbl[10] = fn_ovl_0bf0;
@@ -59,13 +59,13 @@ int ovl_09128_0930(void)
         ScriptSlotCallback *tbl;
         s1 = &g_obj_51e0;
         particle_mgr_start(s2, s1, 1, 0, 0x14, effect_apply_damage_all, 0.2f);
-        fn_ovl_10a0(0, &s1->trans, 5);
+        effect_target_get_pos(0, &s1->trans, 5);
         tbl = g_tbl_470;
         tbl[13] = fn_ovl_0c68;
         s1->slotCallbacks = tbl;
     }
 
-    s1->rot.v.y = fn_ovl_0f78(-1);
+    s1->rot.v.y = effect_target_get_yaw(-1);
     s0 = s3 + 0x140000;
     effect_sound_seq_init(s0, &g_res_data, g_tbl_4c0);
     s1->attachment = s0;

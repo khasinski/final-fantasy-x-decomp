@@ -40,8 +40,8 @@ void func_01B03E98(SeededTrail *, ShapeAnimation *);
 void func_01B03F18(SeededTrail *, EffectVec *basis, float *position);
 void func_01B04478(float *angles, float *position, int alpha);
 void func_01B046A8(P8PObj *);
-int func_01B04838(int);
-void func_01B04A88(int, float *position, int);
+int effect_target_get_chr_id(int);
+void effect_target_get_pos(int, float *position, int);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 void particle_apply_damage(P8PObj *);
 

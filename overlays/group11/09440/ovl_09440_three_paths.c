@@ -2,7 +2,7 @@
 #include "paths.h"
 
 extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void vec3_add_rotated_offset(void *, void *, void *), func_01B03890(int, void *, int);
+extern void vec3_add_rotated_offset(void *, void *, void *), effect_target_get_pos(int, void *, int);
 extern void func_01B07758(void *, void *, void *);
 extern PathTask *effect_task_alloc(void (*)(PathTask *));
 extern void effect_task_enqueue(PathTask *);
@@ -86,7 +86,7 @@ static __inline__ PathFrame *stackFrame(PathFrame *base)
     copyPathPoint(quarter, frame.point.f); \
     middle[-2][1] = work->origin[1] - 18; \
     endpoint = end; \
-    func_01B03890(0, end, 4); \
+    effect_target_get_pos(0, end, 4); \
     frame.offset.f[0] = (sign) * 3.0f; \
     frame.offset.w[2] = 0; \
     vec3_add_rotated_offset(scratch->rotation.f, end, scratch->offset.f); \
@@ -192,7 +192,7 @@ void func_01B02D18(void)
             copyPathPoint(spline->control[0], frame.point.f);
             spline->control[0][1] = work->origin[1] - 18;
             endpoint = end;
-            func_01B03890(0, end, 4);
+            effect_target_get_pos(0, end, 4);
             {
                 float y = end[1];
                 /* DEBT(ORDER): Keep y live across this point. */

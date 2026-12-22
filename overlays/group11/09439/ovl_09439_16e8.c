@@ -24,10 +24,10 @@ int func_01B07940(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void effect_task_free(P8Task *a0);
 int particle_mgr_update(void *a0, void *a1);
-void func_01B02120(int a0, void *a1, int a2);
-float func_01B01FF8(int a0);
+void effect_target_get_pos(int a0, void *a1, int a2);
+float effect_target_get_yaw(int a0);
 void func_01B00B08(void);
-void *func_01B01F68(int a0);
+void *effect_target_get_handle(int a0);
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void func_01B07A40(ColorTrack *a0, int a1);
@@ -36,7 +36,7 @@ void func_01B07E90(P8EffectTrack *a0, int a1, int a2, float f0, float f1);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
 void effect_targets_pick_weighted_hits(u8 *buf);
 int func_01B02A60(int a0);
-int func_01B01ED0(int a0);
+int effect_target_get_chr_id(int a0);
 void func_01B07BB0(TargetTrack *a0, int a1);
 
 void func_01B01848(void);
@@ -75,8 +75,8 @@ void func_01B017F0(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
-    func_01B02120(-1, w->origin, 0);
-    w->yaw = func_01B01FF8(-1);
+    effect_target_get_pos(-1, w->origin, 0);
+    w->yaw = effect_target_get_yaw(-1);
     w->ready = 0;
     w->characterKey = -1;
     D_01B08194 = 1;
@@ -92,7 +92,7 @@ void func_01B01850(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
-    w->characterKey = op_et_weapon_afterimage(func_01B01F68(-1), 0, 0, 0, 0, 0, 0);
+    w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B018A0(void)
@@ -174,14 +174,14 @@ void func_01B01A70(void)
                 f0 = 0.09f;
             }
             particle_mgr_start(&D_01B080D8, object, a2, delay, 0, particle_apply_damage, f0);
-            func_01B02120(id, object->trans.f, 6);
+            effect_target_get_pos(id, object->trans.f, 6);
             object->trans.v.y -= 0.5f;
         } else {
             particle_mgr_start(&D_01B080D8, object, D_01B081B4 == 0, delay, 0, particle_apply_damage, 0.09f);
-            func_01B02120(id, object->trans.f, 4);
+            effect_target_get_pos(id, object->trans.f, 4);
         }
         object->rot.v.y = w->yaw;
-        object->param.chr = func_01B01ED0(id);
+        object->param.chr = effect_target_get_chr_id(id);
         attachment = w->targetAttachments[i];
         effect_sound_seq_init(attachment, D_01B0DF70, tbl);
         object->attachment = attachment;

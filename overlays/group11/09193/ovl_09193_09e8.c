@@ -20,7 +20,7 @@ extern unsigned char g_ovl_res[];
 
 extern void sceVu0InterVectorXYZ(P8Vec *, P8Vec *, P8Vec *, float);
 extern void fn_ovl_0d98(P8Task *);
-extern void fn_ovl_1230(int, P8Vec *, int);
+extern void effect_target_get_pos(int, P8Vec *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -49,8 +49,8 @@ int ovl_09193_09e8(void) {
 
     obj = &g_ovl_objs[3];
     particle_mgr_start(mgr, obj, 3, 0.06f, 38, 0, 0);
-    fn_ovl_1230(-1, &obj->trans, 1);
-    fn_ovl_1230(0, &pos2, 1);
+    effect_target_get_pos(-1, &obj->trans, 1);
+    effect_target_get_pos(0, &pos2, 1);
     vec3_dir_to_pitch_yaw(&ang, &obj->trans, &pos2);
     obj->rot.v.x = ang.v.x;
     obj->rot.v.y = ang.v.y;
@@ -62,7 +62,7 @@ int ovl_09193_09e8(void) {
 
     obj--;
     particle_mgr_start(mgr, obj, 2, 0.06f, 48, 2, effect_apply_damage_all);
-    fn_ovl_1230(0, &obj->trans, 1);
+    effect_target_get_pos(0, &obj->trans, 1);
     {
         float a1 = ang.v.x + 3.1415927f;
         if (a1 > 3.1415927f) {
@@ -80,7 +80,7 @@ int ovl_09193_09e8(void) {
 
     obj = &g_ovl_objs[0];
     particle_mgr_start(mgr, obj, 0, 0.04f, 48, 0, 0);
-    fn_ovl_1230(0, &obj->trans, 3);
+    effect_target_get_pos(0, &obj->trans, 3);
     obj->rot.v.x = 1.5707964f;
     a = ang.v.y + 3.1415927f;
     if (a > 3.1415927f) {

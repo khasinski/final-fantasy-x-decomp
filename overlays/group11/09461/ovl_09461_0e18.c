@@ -11,8 +11,8 @@ extern s32 D_01B06D54;
 extern u8 D_01B0D3E0;
 extern u8 D_01B06D78;
 
-extern void func_1B021D8(s32, s32, s32, float *);
-extern float func_1B01C10(s32);
+extern void effect_target_get_bone_pos(s32, s32, s32, float *);
+extern float effect_target_get_yaw(s32);
 extern ScaledImpactParticle *func_1B01440(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void func_1B05A20(ShapePlayer *, ShapeAnimation *);
@@ -56,9 +56,9 @@ void ovl_09461_0e18(void)
     cnt = D_01B06D60;
     t = (float)cnt / 60.0f;
     spread = (1.0f - t) * 0.7853981852531433f + t * 0.3141592741012573f;
-    func_1B021D8(-1, 11, 0, vec40.v);
+    effect_target_get_bone_pos(-1, 11, 0, vec40.v);
     rx = 0.0f;
-    ry = func_1B01C10(-1);
+    ry = effect_target_get_yaw(-1);
     rx = (op_random(0.15707963705062866f) + op_random_p(0.15707963705062866f)) + rx;
     ry += op_random(spread);
     if (rx > 3.1415927410125732f) {

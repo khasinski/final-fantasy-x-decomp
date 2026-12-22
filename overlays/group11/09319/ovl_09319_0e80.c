@@ -28,8 +28,8 @@ extern u8 D_01B0B310[];
 
 
 extern void func_01B01360(P8Vec *, int);
-extern void *func_01B016F8(int);
-extern void func_01B018B0(int, P8Vec *, int);
+extern void *effect_target_get_handle(int);
+extern void effect_target_get_pos(int, P8Vec *, int);
 extern void effect_target_make_scale_rot_mtx(int, P8Vec *, Work09319_09319 *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_task_free(void *);
@@ -65,8 +65,8 @@ void ovl_09319_0e80(void *task)
             *(eff->rot.f + 1) = w->f04;
             eff = &D_01B05740[0];
             particle_mgr_start(D_01B056F8, eff, 0, 0.18f, 95, 0, effect_apply_damage_all);
-            func_01B018B0(0, &eff->trans, 1);
-            *(eff->rot.f + 1) = func_01B01788(0);
+            effect_target_get_pos(0, &eff->trans, 1);
+            *(eff->rot.f + 1) = effect_target_get_yaw(0);
             effect_sound_seq_init(w->sub60, D_01B0B310, D_01B006C0);
             eff->attachment = w->sub60;
             w->w10C = 90;
@@ -103,8 +103,8 @@ void ovl_09319_0e80(void *task)
         break;
     case 3:
         if (cnt == 0) {
-            Ch_ClutDispose(func_01B016F8(1));
-            Ch_Dispose(func_01B016F8(1));
+            Ch_ClutDispose(effect_target_get_handle(1));
+            Ch_Dispose(effect_target_get_handle(1));
             w->w110 = 1;
             effect_task_free(task);
             return;

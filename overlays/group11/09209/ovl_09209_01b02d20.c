@@ -13,7 +13,7 @@ extern MdcHdr *g_val_bd5c;
 
 struct Chr;
 extern void effect_target_set_texture_base(s32 a0, s32 a1, s32 a2);
-extern struct Chr *func_01B04B70(s32 a0);
+extern struct Chr *effect_target_get_handle(s32 a0);
 extern void Ch_TextureLoadClut(struct Chr *chr, int v);
 extern void *Sg_PacketGetPtr(void);
 extern void effect_copy_screen_camera_mtx(float *a0, float *a1);
@@ -42,7 +42,7 @@ void ovl_09209_01b02d20(void)
     }
 
     effect_target_set_texture_base(-1, 15360, 12000);
-    id = func_01B04B70(-1);
+    id = effect_target_get_handle(-1);
     Ch_TextureLoadImage(id, -1);
     Ch_TextureLoadClut(id, -1);
 

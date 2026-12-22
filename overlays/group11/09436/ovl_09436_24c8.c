@@ -19,10 +19,10 @@ extern Cnt24C8 D_01B008F8;
 
 extern void func_01B08BF8(void *, s32);
 extern void func_01B08D68(ParticleShake *, s32);
-extern void func_01B03178(s32, void *);
+extern void effect_target_get_root_mtx(s32, void *);
 extern void func_01B03E98(s32, void *);
 extern s32 func_01B03600(s32);
-extern float func_01B02F50(s32);
+extern float effect_target_get_height(s32);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
 extern void func_01B02258(void);
@@ -113,7 +113,7 @@ void func_01B024C8(void) {
         float half_neg;
         s32 st;
 
-        func_01B03178(i, it->mat40);
+        effect_target_get_root_mtx(i, it->mat40);
         copy_vec(it->unkA0, it->vec70);
         func_01B03E98(i, it->mat40);
 
@@ -140,8 +140,8 @@ void func_01B024C8(void) {
             }
             it->unk94 = op_random(0.31415927f);
             it->unk98 = op_random(1.5707964f);
-            r1 = func_01B02F98(i);
-            r2 = func_01B02F50(i);
+            r1 = effect_target_get_width(i);
+            r2 = effect_target_get_height(i);
             if (r1 <= 13.0f && r2 <= 26.0f) {
                 it->unkD8 = 1;
             } else {

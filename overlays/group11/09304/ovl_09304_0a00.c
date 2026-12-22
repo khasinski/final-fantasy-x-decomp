@@ -23,8 +23,8 @@ extern u8 *g_ptr_7634;
 extern u8 g_buf_01B58C00[];
 
 extern void func_01B00E78(ParticleProjectile *);
-extern float func_01B01228(int);
-extern void func_01B01350(int, float *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, float *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(void *);
@@ -63,8 +63,8 @@ int func_01B00A00(void)
     particle_mgr_init(mgr, g_data_0040, g_ptr_7630, 0x40000);
     particle_mgr_start(mgr, &g_slot_73d0, 1, 0x12, 0, 0, 0.12f);
 
-    func_01B01350(-1, vec, 0);
-    g_slot_73d0.rot.v.y = func_01B01228(-1);
+    effect_target_get_pos(-1, vec, 0);
+    g_slot_73d0.rot.v.y = effect_target_get_yaw(-1);
     g_slot_73d0.trans.f[1] -= 10.0f;
 
     base += 0x160000;
@@ -72,7 +72,7 @@ int func_01B00A00(void)
     g_slot_73d0.attachment = base;
 
     v50 = vec50;
-    func_01B01350(0, v50, 1);
+    effect_target_get_pos(0, v50, 1);
     vec3_dir_to_pitch_yaw(vec40, vec, v50);
     vec40[0] = 0.0f;
     vec60[0] = 0.0f;

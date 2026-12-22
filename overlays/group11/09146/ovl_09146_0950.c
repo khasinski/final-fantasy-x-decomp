@@ -5,7 +5,7 @@ extern int g_ovl_arg;
 extern int g_ovl_flag;
 extern unsigned char g_ovl_res[];
 
-extern void fn_ovl_0e90(void);
+extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
@@ -16,7 +16,7 @@ extern void effect_sound_stream_cue(void *, int, int);
 int ovl_09146_0950(int arg)
 {
     g_ovl_arg = arg;
-    fn_ovl_0e90();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

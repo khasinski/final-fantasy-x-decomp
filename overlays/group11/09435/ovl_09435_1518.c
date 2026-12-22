@@ -28,7 +28,7 @@ typedef struct {
 extern float D_01B00500[][4];
 extern float D_01B005D0[][4];
 
-extern void func_01B02BD8(int, float *, int);
+extern void effect_target_get_pos(int, float *, int);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 
 void func_01B01518(State9435_1518 *s1)
@@ -45,10 +45,10 @@ void func_01B01518(State9435_1518 *s1)
     } else {
         p0 = D_01B005D0[s1->w974];
         v3[0] = 0.0f;
-        v3[1] = func_01B02AB0(0);
+        v3[1] = effect_target_get_yaw(0);
         v3[2] = 0.0f;
         v3[3] = 0.0f;
-        func_01B02BD8(0, v0, 0);
+        effect_target_get_pos(0, v0, 0);
         v1[0] = p0[0];
         v1[1] = 0.0f;
         v1[2] = p0[1];
@@ -56,7 +56,7 @@ void func_01B01518(State9435_1518 *s1)
         vec3_add_rotated_offset(v3, v0, v1);
         v4[0] = v0[0];
         v4[1] = v0[2];
-        func_01B02BD8(0, v0, 0);
+        effect_target_get_pos(0, v0, 0);
         v1[0] = p0[2];
         v1[1] = 0.0f;
         v1[2] = p0[3];
@@ -89,7 +89,7 @@ void func_01B01518(State9435_1518 *s1)
     COPY_VEC4_BOTH(s1->v750, v1);
 
     s1->v720[0] = 0.0f;
-    s1->v720[1] = func_01B02AB0(-1);
+    s1->v720[1] = effect_target_get_yaw(-1);
     {
         float *p730 = s1->v730;
         s1->v720[2] = 0.0f;
@@ -97,7 +97,7 @@ void func_01B01518(State9435_1518 *s1)
         COPY_VEC4_BOTH(p730, v3);
     }
 
-    func_01B02BD8(0, v1, 0);
+    effect_target_get_pos(0, v1, 0);
     vec3_dir_to_pitch_yaw(v3, v0, v1);
     if (s1->v730[1] <= angle_unwrap_signed(s1->v730[1], v3[1])) {
         s1->w954 = 0;

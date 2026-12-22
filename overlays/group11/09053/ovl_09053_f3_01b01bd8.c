@@ -2,9 +2,9 @@
 
 /* F3 TU rank 85. */
 
-float func_01B01BD8(int idx)
+float effect_target_get_height_scale(int idx)
 {
-    float f = func_01B01B10(idx) / 17.0f;
+    float f = effect_target_get_height(idx) / 17.0f;
 
     if (f < 1.0f) {
         f = 1.0f;

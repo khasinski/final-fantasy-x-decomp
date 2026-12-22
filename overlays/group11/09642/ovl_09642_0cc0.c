@@ -6,7 +6,7 @@ extern int g_ovl_8fdc;
 extern u8 g_ovl_e8a0[];
 extern u8 g_ovl_1bc6ba0[];
 
-extern void func_01B01D18(void);
+extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
@@ -18,7 +18,7 @@ extern void effect_sound_stream_cue(void *, int, int);
 int ovl_09642_0cc0(int a0)
 {
     g_ovl_8fd8 = a0;
-    func_01B01D18();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

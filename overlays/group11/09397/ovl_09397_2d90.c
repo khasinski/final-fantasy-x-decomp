@@ -70,10 +70,10 @@ extern void func_01B02D48(Slot9397_D *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void func_01B09160(ParticleShake *, int);
 extern float bezier_eval_quad(float, float, float, float);
-extern void func_01B03C20(int, void *);
+extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_root_light_mtx(int, void *);
 extern void effect_get_light_color_mtx(void *);
-extern int func_01B03518(int);
+extern int effect_target_get_handle(int);
 extern void func_01B01848(int, void *, void *, void *, void *, void *, int);
 extern void effect_task_free(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -168,10 +168,10 @@ void func_01B03030(P8Task *a0)
     int s0;
 
     s3 = func_01B02EF0();
-    func_01B03C20(-1, m0);
+    effect_target_get_root_mtx(-1, m0);
     effect_target_get_root_light_mtx(-1, m1);
     effect_get_light_color_mtx(m2);
-    s0 = func_01B03518(-1);
+    s0 = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
     func_01B01848(s0, D_01B09E04, m0, m1, m2, s4->sub1400, 1);

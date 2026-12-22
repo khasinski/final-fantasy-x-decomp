@@ -32,9 +32,9 @@ extern int D_01B004A0[];
 extern int D_01B004D8[];
 extern int D_01B004E8[];
 
-extern void func_01B02BD8(int, void *, int);
-extern float func_01B02AB0(int);
-extern int func_01B03050(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern int effect_target_get_model_id(int);
 extern void func_01B03F98(void *);
 extern float func_01B06410(void *, void *);
 extern void func_01B01038(int);
@@ -48,8 +48,8 @@ void func_01B00E28(void)
     int res;
     float radius;
 
-    func_01B02BD8(-1, s1->f260, 0);
-    s1->fD30 = func_01B02AB0(-1);
+    effect_target_get_pos(-1, s1->f260, 0);
+    s1->fD30 = effect_target_get_yaw(-1);
     id = MsGetBattleScene();
     __asm__("" : "+r"(id)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     res = -1;
@@ -81,7 +81,7 @@ void func_01B00E28(void)
                 v = *p0;
             }
         }
-        id = func_01B03050(0);
+        id = effect_target_get_model_id(0);
         res = -1;
         __asm__("" :  :  : "$4", "$5"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         {

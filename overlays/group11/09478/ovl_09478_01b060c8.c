@@ -5,12 +5,12 @@
 extern void *D_01B10300;
 
 struct Chr;
-extern struct Chr *func_01B08BB8(int);
+extern struct Chr *effect_target_get_handle(int);
 extern void func_01B09E60(int, int);
 
 void func_01B060C8(void)
 {
-    struct Chr *h = func_01B08BB8(0);
+    struct Chr *h = effect_target_get_handle(0);
     Ch_TextureSetImageBase(h, -1, 0x3C00);
     Ch_TextureSetClutBase(h, -1, 0x2EE0);
     op_mdc_all_make_delhide(D_01B10300, h, 1, 0);

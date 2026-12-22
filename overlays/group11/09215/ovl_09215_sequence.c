@@ -41,9 +41,9 @@ extern u8 D_01B09140[][64], D_01B0EBC0[], D_01B00568[];
 extern void func_01B02938(int, int, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, void *, int, int, int, void (*)(Effect_09215 *), float);
-extern void func_01B01628(int, float *, int);
-extern float func_01B01500(int);
-extern int func_01B013D8(int);
+extern void effect_target_get_pos(int, float *, int);
+extern float effect_target_get_yaw(int);
+extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
@@ -92,15 +92,15 @@ void ovl_09215_sequence(void)
         index = state->index - 1;
         effect = &D_01B06140[index];
         particle_mgr_start(D_01B09348, effect, 2, 0, 0, 0, 0.1f);
-        func_01B01628(-1, effect->pos, 2);
-        effect->heading = func_01B01500(-1);
+        effect_target_get_pos(-1, effect->pos, 2);
+        effect->heading = effect_target_get_yaw(-1);
         effect->pos[1] += 11.0f;
         effect->rot[2] -= 17.0f;
 
         burst = &D_01B07440[index];
         particle_mgr_start(D_01B09348, burst, 0, 0, 0, 0, 0.11f);
-        func_01B01628(-1, burst->effect.pos, 2);
-        func_01B01628(index, burst->target, 1);
+        effect_target_get_pos(-1, burst->effect.pos, 2);
+        effect_target_get_pos(index, burst->target, 1);
         model = D_01B09140[index];
         effect_sound_seq_init(model, D_01B0EBC0, D_01B00568);
         burst->effect.model = model;
@@ -133,9 +133,9 @@ void ovl_09215_sequence(void)
             frames--;
         effect = &D_01B06AC0[index];
         particle_mgr_start(D_01B09348, effect, 1, frames, 0, particle_apply_damage, 0.14f);
-        func_01B01628(index, effect->pos, 1);
-        effect->heading = func_01B01500(index);
-        effect->handle = func_01B013D8(index);
+        effect_target_get_pos(index, effect->pos, 1);
+        effect->heading = effect_target_get_yaw(index);
+        effect->handle = effect_target_get_chr_id(index);
         state->phase = 0;
         break;
     }

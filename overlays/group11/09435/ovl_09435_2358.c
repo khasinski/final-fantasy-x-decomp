@@ -39,8 +39,8 @@ extern u8 D_01B09180[];
 extern P8Motion D_01B09228;
 
 extern void func_01B01790(Sub2358 *);
-extern int func_01B02988(int);
-extern void func_01B02BD8(int, void *, int);
+extern int effect_target_get_chr_id(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_vibrate_stream_play(void *, int, int);
@@ -77,14 +77,14 @@ void func_01B02358(Sub2358 *s)
     idx = s->f958 - 1;
     p = &s->parts[idx];
     particle_mgr_start(D_01B09180, p, 1, 3, 0, particle_apply_damage, scale);
-    func_01B02BD8(s->b984[idx], p->trans.f, 4);
+    effect_target_get_pos(s->b984[idx], p->trans.f, 4);
     p->rot.v.y = s->v720[1];
-    p->param.chr = func_01B02988(s->b984[idx]);
+    p->param.chr = effect_target_get_chr_id(s->b984[idx]);
     sub = s->sub7D0[idx];
     effect_sound_seq_init(sub, D_01B0ED00, D_01B00610);
     p->attachment = sub;
     effect_vibrate_stream_play(D_01B0ED00, 1, 0);
-    func_01B02BD8(-1, s->v7B0, 0);
+    effect_target_get_pos(-1, s->v7B0, 0);
     copy_vec4_a3(s->v7C0, s->v7A0);
     s->f964 = 0x24;
     s->f960 = 0x24;

@@ -2,8 +2,8 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B03EF8(int, void *);
-extern void func_01B039A8(int, void *, int);
+extern void effect_target_get_root_mtx(int, void *);
+extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B01938(void *, void *, void *, void *);
@@ -43,10 +43,10 @@ void ovl_09475_choose_triangles(void)
     int count, stride, i;
     int scale = 0x447A0000; /* 1000.0f as IEEE bits for VEC_SCALE */
 
-    func_01B03EF8(0, world);
+    effect_target_get_root_mtx(0, world);
     world[3][0] = world[3][1] = world[3][2] = 0.0f;
-    func_01B039A8(-1, origin, 1);
-    func_01B039A8(0, position, 4);
+    effect_target_get_pos(-1, origin, 1);
+    effect_target_get_pos(0, position, 4);
     vec3_dir_to_pitch_yaw(angles, origin, position);
     sceVu0UnitMatrix(matrix);
     angle = -angles[1] + 3.1415927f;
@@ -56,12 +56,12 @@ void ovl_09475_choose_triangles(void)
         angle += 6.2831855f;
     sceVu0RotMatrixY(matrix, matrix, angle);
     sceVu0MulMatrix(world, matrix, world);
-    func_01B039A8(0, origin, 0);
+    effect_target_get_pos(0, origin, 0);
     VEC_SUB(position, position, origin);
     sceVu0ApplyMatrix(position, matrix, position);
     count = func_01B02138(hits, world, position);
     if (count < 3) {
-        func_01B039A8(0, position, 5);
+        effect_target_get_pos(0, position, 5);
         item = work->selected;
         origin[0] = 5000.0f;
         origin[3] = 1.0f;
@@ -90,7 +90,7 @@ void ovl_09475_choose_triangles(void)
         return;
     }
 
-    func_01B03EF8(0, world);
+    effect_target_get_root_mtx(0, world);
     origin[0] = 0.0f;
     origin[1] = 0.0f;
     origin[2] = 0.0f;

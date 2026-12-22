@@ -7,7 +7,7 @@
 extern P8PppMgr D_01B07170;
 
 extern ShapeParticle *func_01B06768(void);
-extern void func_01B02818(int, int, float *, float *);
+extern void effect_target_get_bone_pos(int, int, float *, float *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void func_01B06060(ShapePlayer *, ShapeAnimation *);
 
@@ -36,7 +36,7 @@ void func_01B01B00(void)
     {
         /* DEBT(REG): Keep b in $5 to pass joint 62 to the position helper. */
         register int b __asm__("$5") = 62;
-        func_01B02818(-1, b, v0, v1);
+        effect_target_get_bone_pos(-1, b, v0, v1);
     }
 
     func_01B06060(&p->animation, *particle_mgr_get_shape_anim(&D_01B07170, 1));

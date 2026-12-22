@@ -3,6 +3,6 @@
 #define PROJECT_MATRICES effect_copy_screen_camera_mtx
 #define LIGHT_MATRIX effect_get_light_dir_mtx
 #define PROJECT_POINTS func_01B004E8
-#define CHARACTER_POSITION func_01B01D58
-#define CHARACTER_HEIGHT func_01B02080
+#define CHARACTER_POSITION effect_target_get_pos
+#define CHARACTER_HEIGHT effect_target_get_height
 #include "draw_height_band_mesh.inc.c"

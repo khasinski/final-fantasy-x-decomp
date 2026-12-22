@@ -13,7 +13,7 @@ void func_01B05658(ParticleModel *model)
     int index = model->arg.value;
     ParticleTarget *target = &D_01B0E828->targets[index];
 
-    effect_apply_damage(func_01B05FA8(index), 2);
+    effect_apply_damage(effect_target_get_chr_id(index), 2);
     func_01B07468(index, 0);
     func_01B07588(index, 6);
     func_01B07318(index, 1);

@@ -136,3 +136,35 @@ overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A08	effect_motion_seq_s
 overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A38	effect_motion_seq_end_battle	Unconditionally calls MsEffectEndMotion(t->chr, mode) and marks MotionSequence finished=1.
 overlays/group11/09053/ovl_09053_dmginfo.c	func_01B03B08	effect_targets_fill_damage_info	Populates target ids, handles, per-target MsGetDamageInfo/MsGetDamageStatus records, and total hit count.
 overlays/group11/09053/ovl_09053_pickslot.c	func_01B02BD8	effect_targets_pick_weighted_hits	Fills out[0..total) with random target indices drawn without replacement weighted by each target's damage hit count.
+overlays/group11/09053/ovl_09053_f3_01b01428.c	func_01B01428	effect_targets_init_battle	Initializes D_01B005A0 in battle mode (mode=0) with caster from MsGetEff2Chr and target list from MsGetTargetList.
+overlays/group11/09053/ovl_09053_01b01498.c	func_01B01498	effect_targets_init_field	Initializes D_01B005A0 in field/bind-PC mode (mode=1) by resolving character handles for ids[0..count).
+overlays/group11/09053/ovl_09053_f3_01b01550.c	func_01B01550	effect_targets_sort_list	Populates D_01B005A0 target list sorted via MsGetTargetSortList and fills damage info.
+overlays/group11/09053/ovl_09053_f3_01b01550.c	func_01B01598	effect_target_get_chr_id	Returns effect owner chr id when idx==-1, otherwise target list[idx].
+overlays/group11/09088/ovl_09088_next_scene2.c	func_01B00BE0	effect_target_get_chr_id	Returns effect caster chr id when i==-1, otherwise target order[i] (09088 copy).
+overlays/group11/09053/ovl_09053_f3_01b015c0.c	func_01B015C0	effect_targets_find_chr_index	Linearly searches D_01B005A0 targets for chr id and returns its index (or 0 if absent).
+overlays/group11/09053/ovl_09053_f3_01b01630.c	func_01B01630	effect_target_get_handle	Returns owner Chr* handle when idx==-1, otherwise handles[list[idx]].
+overlays/group11/09088/ovl_09088_next_scene2.c	func_01B00C08	effect_target_get_handle	Returns caster Chr* handle when i==-1, otherwise byId.objects[order[i]] (09088 copy).
+overlays/group11/09053/ovl_09053_f3_01b01630.c	func_01B01668	effect_target_get_weapon_handle	Returns MsGetWeaponHandle for target character at idx.
+overlays/group11/09053/ovl_09053_f3_01b01698.c	func_01B01698	effect_target_get_rot	Returns Ch_GetRot for target character handle at idx.
+overlays/group11/09053/ovl_09053_f3_01b01698.c	func_01B016C0	effect_target_get_yaw	Converts target's Ch_GetRot via 3*pi/2 - rot wrapped into [-pi, pi].
+overlays/group11/09053/ovl_09053_f3_01b01748.c	func_01B01748	effect_target_set_rot	Sets target character rotation via Ch_SetRot(handle, dir).
+overlays/group11/09053/ovl_09053_f3_01b01778.c	func_01B01778	effect_target_set_yaw	Converts yaw via 3*pi/2 - dir wrapped into [-pi, pi] and applies it via effect_target_set_rot.
+overlays/group11/09053/ovl_09053_01b017e8.c	func_01B017E8	effect_target_get_pos	Resolves target position for anchor modes 0..7 (base, optpos 6/0x10/0x11, mid-height, ground y) with w=1.
+overlays/group11/09053/ovl_09053_f3_01b01918.c	func_01B01918	effect_target_set_pos	Sets target position via MsSetChrPos in battle or Ch_SetPos3/Ch_SetPos according to gravity mode.
+overlays/group11/09053/ovl_09053_f3_01b019c0.c	func_01B019C0	effect_target_get_btl_pos	Fetches target's battle home position via MsGetChrBtlPos.
+overlays/group11/09053/ovl_09053_f3_01b019f0.c	func_01B019F0	effect_target_get_scale	Computes target's world XYZ scale as Ch_GetScale{X,Y,Z} * Ch_GetDataScale * 0.001.
+overlays/group11/09053/ovl_09053_f3_01b019f0.c	func_01B01A70	effect_target_set_scale	Sets target's XYZ scale via Ch_SetScale(handle, 7, v[0], v[1], v[2]).
+overlays/group11/09053/ovl_09053_f3_01b019f0.c	func_01B01AA8	effect_targets_set_uniform_scale	Sets uniform scale (f, f, f) on all targets 0..count-1.
+overlays/group11/09053/ovl_09053_f3_01b019f0.c	func_01B01B10	effect_target_get_height	Returns scaled target height Ch_GetFixHeight(h) * Ch_GetScaleY(h).
+overlays/group11/09053/ovl_09053_f3_01b01b58.c	func_01B01B58	effect_target_get_width	Returns MsGetChrWidth in battle or Ch_GetThicknessBtl(h) * Ch_GetScaleZ(h) otherwise.
+overlays/group11/09053/ovl_09053_f3_01b01bd8.c	func_01B01BD8	effect_target_get_height_scale	Returns target height divided by 17.0f clamped to [1.0f, 3.0f].
+overlays/group11/09053/ovl_09053_f3_01b01c38.c	func_01B01C38	effect_target_get_ground_y	Returns target's ground height via Ch_GetJimen(handle).
+overlays/group11/09053/ovl_09053_f3_01b01c60.c	func_01B01C60	effect_target_get_model_id	Returns MsGetChrModelID for target character at idx.
+overlays/group11/09053/ovl_09053_f3_01b01c88.c	func_01B01C88	effect_target_get_bone_pos	Transforms local vector by target bone via Ch_ElemGetPos and sets out[3]=1.0f.
+overlays/group11/09053/ovl_09053_f3_01b01c88.c	func_01B01CE8	effect_target_get_opt_pos	Fetches target opt-position via Ch_OptposGet and sets out[3]=1.0f.
+overlays/group11/09053/ovl_09053_f3_01b01d38.c	func_01B01D38	effect_target_get_root_mtx	Fetches target's root global matrix via Ch_GetRootGlobalMatrix.
+overlays/group11/09053/ovl_09053_f3_01b01d68.c	func_01B01D68	effect_target_get_bone_mtx	Fetches target's bone matrix via Ch_ElemGetMatrix.
+overlays/group11/09053/ovl_09053_f3_01b01da8.c	func_01B01DA8	effect_target_get_bone_mtx_unscaled	Fetches target bone matrix and divides basis rows 0..2 by dataScale/1000.0f.
+overlays/group11/09053/ovl_09053_01b01e30.c	func_01B01E30	effect_targets_get_center_pos	Computes arithmetic mean position of all targets 0..count-1 with out[3]=1.0f.
+overlays/group11/09053/ovl_09053_f3_01b01f18.c	func_01B01F18	effect_targets_get_focus_pos	Returns targets center pos on normal scenes, or anchor-4 position of boss model 4228/target 0 on special battle scenes.
+overlays/group11/09053/ovl_09053_01b02028.c	func_01B02028	effect_get_enemies_center_pos	Averages positions of all cursor-selectable monsters from MsGetBattleList(0x13) via VU0.

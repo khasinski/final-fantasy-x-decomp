@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern s32 fn_01b08bb8(s32);
+extern s32 effect_target_get_handle(s32);
 extern void fn_00110300(s32, float);
 
 void ovl_09478_01b08cd0(s32 a0, float f12) {
-    fn_00110300(fn_01b08bb8(a0), f12);
+    fn_00110300(effect_target_get_handle(a0), f12);
 }
 
 void ovl_09478_01b08d00(s32 a0, float f12) {

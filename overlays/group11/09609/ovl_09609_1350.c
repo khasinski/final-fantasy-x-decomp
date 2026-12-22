@@ -8,14 +8,14 @@ extern u8 D_01B17DF0;
 extern u8 D_01C03DD0;
 
 extern void func_01B06380(void);
-extern void func_01B07238(void);
+extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 
 s32 func_01B01350(void *arg0) {
     D_01B0DEA8 = arg0;
-    func_01B07238();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

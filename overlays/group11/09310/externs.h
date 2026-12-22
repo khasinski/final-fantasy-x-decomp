@@ -11,7 +11,7 @@ extern int D_01B07168;
 extern int D_01B0716C;
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0CBD0;
-extern void func_01B02378(int, float *, int);
+extern void effect_target_get_pos(int, float *, int);
 extern void func_01B03468(int, int);
 extern void effect_target_make_scale_rot_mtx(int, void *, float *);
 

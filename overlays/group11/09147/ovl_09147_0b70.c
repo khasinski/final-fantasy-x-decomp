@@ -14,7 +14,7 @@ extern P8PObj g_ovl_ctx[];
 extern P8Fade g_ovl_fade[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void fn_ovl_1740(float *);
+extern void effect_targets_get_center_pos(float *);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_4548(P8Fade *, int, int, float, float);
@@ -35,7 +35,7 @@ int ovl_09147_0b70(void)
     g_ovl_ptr_4ac4 = p + 0x40000;
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4ac0, 0x40000);
-    fn_ovl_1740(pos);
+    effect_targets_get_center_pos(pos);
     ctx = g_ovl_ctx;
     particle_mgr_start(mgr, ctx, 0, 0, 0.27f, 30, effect_apply_damage_all);
     ctx->trans.v.x = pos[0];

@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void func_01B03AC8(s32, void *, s32);
-extern float func_01B03E38(s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern float effect_target_get_width(s32);
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
@@ -23,8 +23,8 @@ void func_01B02190(void)
     v0[2] = 0.0f;
     v1[0] = 0.0f;
     v1[1] = 0.0f;
-    v1[2] = func_01B03E38(0) + 35.0f;
-    func_01B03AC8(0, s2, 3);
+    v1[2] = effect_target_get_width(0) + 35.0f;
+    effect_target_get_pos(0, s2, 3);
     *(float *)(s0 + 0x1C24) = *(float *)(s0 + 0x1C14);
     vec3_add_rotated_offset(v0, s2, v1);
     copy_vec(s0 + 0x1BA0, s2);

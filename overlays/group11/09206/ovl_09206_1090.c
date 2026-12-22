@@ -6,7 +6,7 @@ extern s32 D_01B0C6FC;
 extern u8 D_01B11E30[];
 extern u8 D_01BCD960[];
 
-extern void func_01B051A0(void);
+extern void effect_targets_init_battle(void);
 extern void func_01B06BD8(void *, s32, s32);
 extern void effect_save_screen_color(void);
 extern void effect_sound_cue_range(void *, s32, s32);
@@ -17,7 +17,7 @@ extern void effect_list_pool_init(void);
 s32 func_01B01090(s32 a0)
 {
     D_01B0C6F8 = a0;
-    func_01B051A0();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

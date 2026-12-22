@@ -48,10 +48,10 @@ extern void particle_apply_damage(P8PObj *);
 extern void particle_apply_hit_motion_only(P8PObj *);
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void fn_1728(int);
+extern void effect_target_get_yaw(int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-extern void fn_1850(int, void *, int);
-extern int fn_1600(int);
+extern void effect_target_get_pos(int, void *, int);
+extern int effect_target_get_chr_id(int);
 extern void fn_5f48(void *, int);
 extern P8Task *fn_6148(AttachedParticle *, int);
 extern AttachedParticle *fn_61e0(void);
@@ -91,7 +91,7 @@ int ovl_09429_0b70(void)
 
         mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
         particle_mgr_init(mgr, g_hdr_40, g_ptr_6920, 0x40000);
-        fn_1728(-1);
+        effect_target_get_yaw(-1);
 
         t = 40;
         obj = (P8PObj *)(heap + 0x165000);
@@ -119,7 +119,7 @@ int ovl_09429_0b70(void)
         int c6a20 = 0x166A20;
         off += c6a20;
         obj = (P8PObj *)(heap + off);
-        fn_1850(i, v00, 0);
+        effect_target_get_pos(i, v00, 0);
         t = 140;
         for (j = 0; j < 3; j++) {
             P8PObjFn cb;
@@ -130,7 +130,7 @@ int ovl_09429_0b70(void)
             obj->rot.v.y = op_random(6.2831855f);
             obj->rot.v.z = op_random(0.17453293f);
             copy_vec(obj->trans.f, v00);
-            obj->param.chr = fn_1600(i);
+            obj->param.chr = effect_target_get_chr_id(i);
             obj++;
         }
     }

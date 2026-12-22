@@ -13,11 +13,11 @@ extern u8 D_01BFC030[];
 void func_01B06F08(P8PObj *);
 void func_01B066A0(void *a0);
 void func_01B06CD8(void *a0, void *a1, s32 a2);
-void *func_01B070D8(u32 a0);
+void *effect_target_get_chr_id(u32 a0);
 void effect_apply_damage(void *a0, s32 a1);
 void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
 void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
-void func_01B07970(void *a0);
+void effect_targets_get_center_pos(void *a0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 float func_01B0AC98(void *a0, void *a1);
@@ -113,7 +113,7 @@ void func_01B05B60(P8Task *task)
         P8PObj *w;
         if (sub->target == 0) {
             for (i = 0; i < base->cur_slot->count; i++) {
-                effect_apply_damage(func_01B070D8(base->cur_slot->targets[i]), 0);
+                effect_apply_damage(effect_target_get_chr_id(base->cur_slot->targets[i]), 0);
             }
             effect_vibrate_stream_play(D_01B17B30, 1, 2);
             effect_se_3d_play(D_01BFC030, 18, sub->end, 256);
@@ -149,7 +149,7 @@ void func_01B05DC0(void)
     v2[2] = 0.0f;
     v2[3] = 0.0f;
     v3[3] = 1.0f;
-    func_01B07970(v1);
+    effect_targets_get_center_pos(v1);
 
     for (i = 0; i < 3; i++, sub++) {
         MMI_COPY_VEC_A3(sub->start, v0);

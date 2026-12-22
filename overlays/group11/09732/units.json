@@ -22,7 +22,7 @@
       "g_res_data": "0x01B0D040",
       "g_hdr_40": "0x01B00040",
       "g_528": "0x01B00528",
-      "ovl_0f50": "0x01B00F50",
+      "effect_targets_init_field": "0x01B00F50",
       "particle_mgr_init": "0x01B03AE8",
       "ovl_7150": "0x01B07150",
       "effect_task_alloc": "0x01B03860",
@@ -56,7 +56,7 @@
       "particle_mgr_start": "0x01B03BC0",
       "ovl_7308": "0x01B07308",
       "ovl_4f88": "0x01B04F88",
-      "ovl_1740": "0x01B01740"
+      "effect_target_get_bone_pos": "0x01B01740"
     },
     "cflags": [
       "-O2"

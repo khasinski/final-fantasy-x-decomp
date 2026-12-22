@@ -23,9 +23,9 @@
       "g_56f8": "0x01B056F8",
       "g_568": "0x01B00568",
       "particle_mgr_init": "0x01B03DF8",
-      "ovl_15b0": "0x01B015B0",
+      "effect_target_get_pos": "0x01B015B0",
       "vec3_dir_to_pitch_yaw": "0x01B04C00",
-      "ovl_1920": "0x01B01920",
+      "effect_target_get_width": "0x01B01920",
       "vec3_add_rotated_offset": "0x01B04D08",
       "ovl_4da8": "0x01B04DA8",
       "ovl_0d88": "0x01B00D88",
@@ -62,10 +62,10 @@
       "g_58a0": "0x01B058A0",
       "g_res_data": "0x01B0B600",
       "g_550": "0x01B00550",
-      "ovl_1a28": "0x01B01A28",
-      "ovl_15b0": "0x01B015B0",
+      "effect_target_get_model_id": "0x01B01A28",
+      "effect_target_get_pos": "0x01B015B0",
       "vec3_dir_to_pitch_yaw": "0x01B04C00",
-      "ovl_1488": "0x01B01488",
+      "effect_target_get_yaw": "0x01B01488",
       "effect_motion_seq_init": "0x01B02F98",
       "ovl_5580": "0x01B05580",
       "effect_task_alloc": "0x01B03B70",
@@ -75,8 +75,8 @@
       "ovl_2790": "0x01B02790",
       "ovl_4ab0": "0x01B04AB0",
       "angle_table_sample_smooth": "0x01B04FD8",
-      "ovl_1360": "0x01B01360",
-      "ovl_16e0": "0x01B016E0"
+      "effect_target_get_chr_id": "0x01B01360",
+      "effect_target_set_pos": "0x01B016E0"
     },
     "cflags": [
       "-O2"

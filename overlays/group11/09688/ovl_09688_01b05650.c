@@ -54,7 +54,7 @@ void func_01B05650(EffectScript *a0)
 
     COPY_VEC(ent->start, v00);
     target = g->cur_slot->targets[subC->next];
-    func_01B07328(target, ent->end, 4);
+    effect_target_get_pos(target, ent->end, 4);
     if (subC->mode == 0) {
         ent->end[0] += op_random(4.0f);
         ent->end[1] += op_random(4.0f);

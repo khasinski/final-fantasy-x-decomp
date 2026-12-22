@@ -21,13 +21,13 @@ void func_01B063F0(void);
 int func_01B08618(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
-void func_01B02748(int a0, void *a1, int a2);
-float func_01B02620(int a0);
-float func_01B02AB8(int a0);
+void effect_target_get_pos(int a0, void *a1, int a2);
+float effect_target_get_yaw(int a0);
+float effect_target_get_width(int a0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void func_01B00A38(void);
-void *func_01B02590(int a0);
-void func_01B02878(int a0, void *a1);
+void *effect_target_get_handle(int a0);
+void effect_target_set_pos(int a0, void *a1);
 float func_01B05F80(void *a0, void *a1);
 void func_01B08E20(SceneEffect *a0, void *a1, void *a2, int a3);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *a0, int a1);
@@ -77,17 +77,17 @@ void func_01B01760(void)
     SceneWork_09438 *w = D_01B09058;
     float *p;
 
-    func_01B02748(-1, w->origin, 0);
+    effect_target_get_pos(-1, w->origin, 0);
     p = w->target;
-    w->yaw = func_01B02620(-1);
-    func_01B02748(0, p, 0);
+    w->yaw = effect_target_get_yaw(-1);
+    effect_target_get_pos(0, p, 0);
     rot[0] = 0.0f;
     rot[1] = w->yaw;
     rot[2] = 0.0f;
     rot[3] = 0.0f;
     ofs[0] = 0.0f;
     ofs[1] = 0.0f;
-    ofs[2] = func_01B02AB8(0) + 10.0f;
+    ofs[2] = effect_target_get_width(0) + 10.0f;
     ofs[3] = 1.0f;
     vec3_add_rotated_offset(rot, p, ofs);
     w->ready = 0;
@@ -105,7 +105,7 @@ void func_01B01830(void)
 {
     SceneWork_09438 *w = D_01B09058;
 
-    w->characterKey = op_et_weapon_afterimage(func_01B02590(-1), 0, 0, 0, 0, 0, 0);
+    w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01880(void)
@@ -123,7 +123,7 @@ void func_01B018B8(EffectScript *command)
     float ofs[4];
     SceneWork_09438 *w = D_01B09058;
 
-    func_01B02748(-1, pos, 0);
+    effect_target_get_pos(-1, pos, 0);
     rot[0] = 0.0f;
     rot[1] = w->yaw;
     rot[2] = 0.0f;
@@ -133,7 +133,7 @@ void func_01B018B8(EffectScript *command)
     ofs[2] = -3.0f;
     ofs[3] = 1.0f;
     vec3_add_rotated_offset(rot, pos, ofs);
-    func_01B02878(-1, pos);
+    effect_target_set_pos(-1, pos);
     if (func_01B05F80(pos, w->target) < 30.0f) {
         float *dst = w->returnPoint;
         SceneEffect *effect;
@@ -153,7 +153,7 @@ void func_01B019B8(void)
     AnimatedParticleSlot *slot;
     int i;
 
-    func_01B02748(-1, pos, 3);
+    effect_target_get_pos(-1, pos, 3);
     pos[1] -= 2.0f;
     animation = *particle_mgr_get_shape_anim(&D_01B08F90, 4);
     for (i = 0; i < 2; i++) {
@@ -222,7 +222,7 @@ void func_01B01C60(EffectScript *command)
         float d = p1[i] - p0[i];
         pos[i] = p0[i] + curve_blend_5pt(d, d, d * 1.2f, d * 0.5f, 0.0f, t);
     }
-    func_01B02878(-1, pos);
+    effect_target_set_pos(-1, pos);
     if (w->moveFrames < 0xF) {
         func_01B019B8();
     }

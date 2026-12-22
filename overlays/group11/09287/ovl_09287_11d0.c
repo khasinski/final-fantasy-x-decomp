@@ -20,8 +20,8 @@ typedef struct {
 extern Hdr618 D_01B00618;
 extern Obj130_09287_11d0 D_01B06010[];
 
-extern float func_01B01598(s32);
-extern void func_01B01B60(s32, s32, s32, void *);
+extern float effect_target_get_yaw(s32);
+extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 
 void ovl_09287_11d0(void)
 {
@@ -29,7 +29,7 @@ void ovl_09287_11d0(void)
     Obj130_09287_11d0 *s1 = D_01B06010;
 
     for (i = 0; i < D_01B00618.count; i++, s1++) {
-        float ang = func_01B01598(-1) + 3.1415927f;
+        float ang = effect_target_get_yaw(-1) + 3.1415927f;
         if (ang > 3.1415927f) {
             ang -= 6.2831855f;
         } else if (ang < -3.1415927f) {
@@ -42,8 +42,8 @@ void ovl_09287_11d0(void)
 void ovl_09287_12a8(Obj130_09287_11d0 *s0)
 {
     if (s0->w118 == 0) {
-        func_01B01B60(-1, 6, 0, s0->vecD0);
-        s0->fC4 = func_01B01598(-1);
+        effect_target_get_bone_pos(-1, 6, 0, s0->vecD0);
+        s0->fC4 = effect_target_get_yaw(-1);
         s0->fE8 = -30.0f;
     }
 }

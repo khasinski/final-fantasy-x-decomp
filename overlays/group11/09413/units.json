@@ -9,8 +9,8 @@
     "functions": 1,
     "discovered_code_bytes": 128,
     "syms": {
-      "fn_ovl_0cf8": "0x01B00CF8",
-      "fn_ovl_0e20": "0x01B00E20",
+      "effect_target_get_yaw": "0x01B00CF8",
+      "effect_target_get_pos": "0x01B00E20",
       "particle_mgr_start": "0x01B03740",
       "g_ovl_ctx": "0x01B06760",
       "g_ovl_mgr": "0x01B068F0"
@@ -30,7 +30,7 @@
     "discovered_code_bytes": 200,
     "syms": {
       "fn_ovl_0960": "0x01B00960",
-      "fn_ovl_0ad0": "0x01B00AD0",
+      "effect_targets_init_field": "0x01B00AD0",
       "effect_task_alloc": "0x01B033E0",
       "effect_task_enqueue": "0x01B035A8",
       "particle_mgr_init": "0x01B03668",

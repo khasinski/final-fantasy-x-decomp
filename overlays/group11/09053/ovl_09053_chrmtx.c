@@ -1,8 +1,8 @@
 #include "p8_motion.h"
 #include "p8_overlay.h"
 
-int func_01B01598(int id);
-void *func_01B01630(int id);
+int effect_target_get_chr_id(int id);
+void *effect_target_get_handle(int id);
 void effect_target_make_scale_mtx(int id, P8Mtx *m);
 void *effect_chr_get_handle(int slot);
 
@@ -24,7 +24,7 @@ void effect_target_make_scale_rot_mtx(int id, P8Mtx *m, float *rot)
 
 void effect_target_get_root_light_mtx(int id, void *v)
 {
-    Ch_GetRootLightMatrix(func_01B01630(id), v);
+    Ch_GetRootLightMatrix(effect_target_get_handle(id), v);
 }
 
 void effect_get_light_dir_mtx(P8Mtx *dst)
@@ -49,7 +49,7 @@ void effect_get_light_color_mtx(P8Mtx *out)
 
 void effect_target_set_texture_base(int id, int image, int clut)
 {
-    void *chr = func_01B01630(id);
+    void *chr = effect_target_get_handle(id);
 
     Ch_TextureSetImageBase(chr, -1, image);
     Ch_TextureSetClutBase(chr, -1, clut);
@@ -59,7 +59,7 @@ void effect_motion_seq_init(int id, P8Motion *r, const P8MotCmd *cmds)
 {
     r->cmds = cmds;
     r->id = id;
-    r->slot = func_01B01598(id);
+    r->slot = effect_target_get_chr_id(id);
     r->handle.chr = effect_chr_get_handle(r->slot);
     r->pc = -1;
     r->done = 0;
@@ -76,5 +76,5 @@ void effect_motion_seq_init_sys(int id, P8Motion *r, const P8MotCmd *cmds)
 {
     effect_motion_seq_init(-1, r, cmds);
     r->kind = 2;
-    r->handle.chr = func_01B01630(id);
+    r->handle.chr = effect_target_get_handle(id);
 }

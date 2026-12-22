@@ -13,7 +13,7 @@ extern void func_01B06298(void);
 
 void ovl_09644_1478(void)
 {
-    Ch_Dispose(func_01B01C48(2));
+    Ch_Dispose(effect_target_get_handle(2));
     func_01B03448(0x3016);
     func_01B03070(0, 0);
     func_01B03070(-1, 0);

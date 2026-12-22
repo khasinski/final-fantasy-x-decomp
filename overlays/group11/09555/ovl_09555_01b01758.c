@@ -93,9 +93,9 @@ extern u8 D_01C510C0[];
 void *memcpy(void *, const void *, u32);
 
 void func_01B01D08(void);
-s32 func_01B03A10(s32);
-float func_01B03B38(s32);
-void func_01B03C60(s32, void *, s32);
+s32 effect_target_get_chr_id(s32);
+float effect_target_get_yaw(s32);
+void effect_target_get_pos(s32, void *, s32);
 void func_01B04928(s32, s32);
 void func_01B049C8(s32, s32);
 void func_01B04ED0(s32, void *);
@@ -136,7 +136,7 @@ s32 func_01B01758(void)
     D_01B0ABE8 = (Ovl09555Work *)(base + 0x1A0000);
 
     d1258 = &D_01B01258;
-    idx = func_01B03A10(-1);
+    idx = effect_target_get_chr_id(-1);
     d1258->b15 = ++idx;
     d1258->w44[idx].p = MsGetChrHandle(idx);
     d1258->b16 = ++idx;
@@ -205,10 +205,10 @@ void func_01B01A98(void)
     float pos[4];
     float rot[4];
 
-    func_01B03C60(0, pos, 0);
+    effect_target_get_pos(0, pos, 0);
     copy_q(&w->q1A60, pos);
     rot[0] = 0.0f;
-    rot[1] = func_01B03B38(0);
+    rot[1] = effect_target_get_yaw(0);
     rot[2] = 0.0f;
     rot[3] = 0.0f;
     copy_q2(&w->q1980, rot);

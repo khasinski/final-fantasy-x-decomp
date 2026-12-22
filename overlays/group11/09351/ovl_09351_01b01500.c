@@ -5,7 +5,7 @@
 extern s32 D_01B0D6B0;
 extern s32 D_01B0D6B4;
 
-extern void func_01B05E38(void);
+extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);

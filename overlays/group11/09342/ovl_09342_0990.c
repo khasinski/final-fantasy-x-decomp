@@ -36,9 +36,9 @@ extern void sceVu0RotMatrix(float *, float *, float *);
 extern void fn_ovl_0ed0(P8Task *);
 extern void fn_ovl_0fb0(P8Task *);
 extern void fn_ovl_10d0(int);
-extern float fn_ovl_1478(int);
-extern void fn_ovl_15a0(int, void *, int);
-extern float fn_ovl_19f0(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_ground_y(int);
 extern int fn_ovl_2098(int, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -83,8 +83,8 @@ int ovl_09342_0990(void)
 
     ctx = &g_ovl_59b0;
     particle_mgr_start(mgr, ctx, 1.2f, 0, 66, 0, 0);
-    fn_ovl_15a0(-1, ctx->trans.f, 3);
-    ctx->rot.f[1] = fn_ovl_1478(-1);
+    effect_target_get_pos(-1, ctx->trans.f, 3);
+    ctx->rot.f[1] = effect_target_get_yaw(-1);
     p += 0x240000;
     effect_sound_seq_init(p, res, g_ovl_dat_04f0);
     pos0p = pos0;
@@ -101,7 +101,7 @@ int ovl_09342_0990(void)
     for (i = 0; i < g_ovl_dat_0588.count; i++, work++) {
         work->savedState = fn_ovl_2098(i, 0);
         effect_motion_seq_init(i, &work->motion, g_ovl_dat_0540);
-        fn_ovl_15a0(i, pos1, 3);
+        effect_target_get_pos(i, pos1, 3);
         pos0[1] = pos1[1];
         vec3_dir_to_pitch_yaw(rot, pos0p, pos1);
         sceVu0UnitMatrix(m);
@@ -169,7 +169,7 @@ void ovl_09342_0d50(void)
     sceVu0UnitMatrix(m);
     sceVu0RotMatrix(m, m, ctx->rot.f);
     MMI_COPY_VEC_A3(pos, ctx->trans.f);
-    pos[1] = fn_ovl_19f0(-1);
+    pos[1] = effect_target_get_ground_y(-1);
     off[0] = 1.5f;
     off[1] = 0.0f;
     off[2] = -1.5f;

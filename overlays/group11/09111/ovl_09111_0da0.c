@@ -31,9 +31,9 @@ extern void effect_task_free(void *);
 extern void ovl_2660(int, int, float);
 extern float ovl_4980(float, void *, int, int);
 extern float angle_table_sample_smooth(float, void *, int, int);
-extern int ovl_1230(int);
+extern int effect_target_get_chr_id(int);
 extern void MsSetChrDirF(int, float);
-extern void ovl_15b0(int, void *);
+extern void effect_target_set_pos(int, void *);
 
 void ovl_09111_0f40(void *task);
 
@@ -49,8 +49,8 @@ void ovl_09111_0da0(void)
     int i;
     OvlTask9111 *t;
 
-    ovl_1480(-1, v60, 0);
-    ovl_1480(0, v40, 0);
+    effect_target_get_pos(-1, v60, 0);
+    effect_target_get_pos(0, v40, 0);
     vec3_dir_to_pitch_yaw(v70, v40, v60);
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixY(mat, mat, v70[1]);
@@ -58,7 +58,7 @@ void ovl_09111_0da0(void)
     MMI_COPY_VEC_A3(v50, v40);
     dst = g_56d0[0];
     MMI_COPY_VEC_A3(dst, v40);
-    dst[3] = ovl_1358(0);
+    dst[3] = effect_target_get_yaw(0);
 
     for (i = 0; i < 5; i++) {
         dst += 4;
@@ -111,6 +111,6 @@ void ovl_09111_0f40(void *task)
         ang += 6.2831855f;
     }
 
-    MsSetChrDirF(ovl_1230(0), ang);
-    ovl_15b0(0, pos);
+    MsSetChrDirF(effect_target_get_chr_id(0), ang);
+    effect_target_set_pos(0, pos);
 }

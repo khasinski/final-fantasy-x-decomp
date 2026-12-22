@@ -75,9 +75,9 @@ extern Ovl09493Work *D_01B08E28;
 
 struct Chr;
 
-extern float func_01B02A20(s32);
-extern float func_01B02A68(s32);
-extern void func_01B02C48(s32, float *);
+extern float effect_target_get_height(s32);
+extern float effect_target_get_width(s32);
+extern void effect_target_get_root_mtx(s32, float *);
 extern s32 func_01B030A8(s32, s32);
 extern void func_01B03968(s32, float *);
 extern u8 *effect_task_alloc(void (*)(void));
@@ -153,7 +153,7 @@ void func_01B01F20(void) {
     for (i = 0; i < D_01B00880.count; i++, item++) {
         /* DEBT(REG): Keep duration in a1 for the frame counters. */
         register s32 dur __asm__("$5");
-        func_01B02C48(i, item->mat40);
+        effect_target_get_root_mtx(i, item->mat40);
         MMI_COPY_VEC_A3(item->vA0, item->v70);
         func_01B03968(i, item->mat40);
         dur = func_002EFD78() % 6 + 45;
@@ -194,8 +194,8 @@ void func_01B01F20(void) {
             }
             item->v90[1] = op_random(0.3141592741012573f);
             item->v90[2] = op_random(1.5707963705062866f);
-            a = func_01B02A68(i);
-            b = func_01B02A20(i);
+            a = effect_target_get_width(i);
+            b = effect_target_get_height(i);
             if (a <= 13.0f && b <= 26.0f) {
                 item->unkD8 = 1;
             } else {

@@ -16,8 +16,8 @@ extern void *g_ovl_ptr_5104;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_1180(int, void *, int);
-extern float fn_ovl_1058(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void vec3_dir_to_pitch_yaw(float *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -44,8 +44,8 @@ int ovl_09220_0af8(void)
     ctx = &g_ovl_ctx[0];
     pos0 = &ctx->trans.v.x;
     particle_mgr_start(mgr, ctx, 0, 0, 0.4f, 0, 0);
-    fn_ovl_1180(-1, pos0, 0);
-    ctx->rot.v.y = fn_ovl_1058(-1);
+    effect_target_get_pos(-1, pos0, 0);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->on_tick = fn_ovl_0da8;
     p += 0x140000;
     effect_sound_seq_init(p, res, g_ovl_dat_0680);
@@ -53,7 +53,7 @@ int ovl_09220_0af8(void)
     ctx++;
     particle_mgr_start(mgr, ctx, 1, 23, 0.1f, 0, effect_apply_damage_all);
     pos1 = &ctx->trans.v.x;
-    fn_ovl_1180(0, pos1, 1);
+    effect_target_get_pos(0, pos1, 1);
     ctx->trans.v.y -= 2.0f;
     ctx->offset.v.z = -2.0f;
     vec3_dir_to_pitch_yaw(rot, pos0, pos1);

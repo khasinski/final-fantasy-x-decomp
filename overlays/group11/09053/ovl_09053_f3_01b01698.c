@@ -2,14 +2,14 @@
 
 /* F3 TU rank 60. */
 
-float func_01B01698(int idx)
+float effect_target_get_rot(int idx)
 {
-    return Ch_GetRot(func_01B01630(idx));
+    return Ch_GetRot(effect_target_get_handle(idx));
 }
 
-float func_01B016C0(int idx)
+float effect_target_get_yaw(int idx)
 {
-    float d = 4.712389f - func_01B01698(idx);
+    float d = 4.712389f - effect_target_get_rot(idx);
 
     if (d > 3.1415927f) {
         d -= 6.2831855f;

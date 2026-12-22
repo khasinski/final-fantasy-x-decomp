@@ -7,7 +7,7 @@
 #include "externs.h"
 extern int D_01B0A1F4;
 
-void func_01B034D0(void);
+void effect_targets_init_battle(void);
 void effect_save_screen_color(void);
 void effect_task_pool_init(void);
 void effect_list_pool_init(void);
@@ -18,7 +18,7 @@ void effect_sound_stream_cue(void *a0, int a1, int a2);
 int func_01B00A70(int a0)
 {
     D_01B0A1F0 = a0;
-    func_01B034D0();
+    effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

@@ -10,8 +10,8 @@ extern void effect_apply_damage_all(P8PObj *);
 extern u8 D_01B004C8[];
 
 void func_01B01298(SeededTrail *, ShapeAnimation *);
-void func_01B01D10(s32, Vec4, s32);
-float func_01B02160(s32);
+void effect_target_get_pos(s32, Vec4, s32);
+float effect_target_get_ground_y(s32);
 void vec3_dir_to_pitch_yaw(Vec4, Vec4, Vec4);
 void sceVu0InterVectorXYZ(Vec4, Vec4, Vec4, float);
 void effect_sound_seq_init(void *, void *, void *);
@@ -43,7 +43,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     }
     func_01B01250(e);
 
-    func_01B01D10(0, e->control[3].f, 1);
+    effect_target_get_pos(0, e->control[3].f, 1);
     e->control[3].f[1] += op_random(5.0f);
 
     sp50[0] = 0.0f;
@@ -64,7 +64,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     e->control[3].f[0] += sp50[0];
     e->control[3].f[2] += sp50[2];
 
-    lim = func_01B02160(0) + 5.0f;
+    lim = effect_target_get_ground_y(0) + 5.0f;
     vec3_dir_to_pitch_yaw(sp40, e->control[0].f, e->control[3].f);
 
     sceVu0UnitMatrix(mat);
@@ -113,7 +113,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
         {
             s32 z = 0;
             /* DEBT(ORDER): Materialize the fade address before the position lookup. */
-            func_01B01D10(z, s0->trans.f, 0);
+            effect_target_get_pos(z, s0->trans.f, 0);
         }
         s0->trans.f[1] -= 3.0f;
         s0->rot.v.y = w->yaw;

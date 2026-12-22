@@ -6,8 +6,8 @@
 extern u8 D_01B0BB70[];
 extern ParticleScene9607 *D_01B0BC98;
 
-float func_01B04E20(int a0);
-void func_01B04E70(int a0, int a1, int a2, float *a3);
+float effect_target_get_ground_y(int a0);
+void effect_target_get_bone_pos(int a0, int a1, int a2, float *a3);
 void effect_task_free(P8Task *a0);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B086B8(ShapePlayer *, ShapeAnimation *);
@@ -80,12 +80,12 @@ void func_01B02CE0(P8Task *a0)
         return;
     }
 
-    func_01B04E70(-1, 0x11, 0, v[0]);
-    func_01B04E70(-1, 0x37, 0, v[1]);
-    func_01B04E70(-1, 0x92, 0, v[2]);
-    func_01B04E70(-1, 0xA3, 0, v[3]);
+    effect_target_get_bone_pos(-1, 0x11, 0, v[0]);
+    effect_target_get_bone_pos(-1, 0x37, 0, v[1]);
+    effect_target_get_bone_pos(-1, 0x92, 0, v[2]);
+    effect_target_get_bone_pos(-1, 0xA3, 0, v[3]);
 
-    y = func_01B04E20(-1) - 2.0f;
+    y = effect_target_get_ground_y(-1) - 2.0f;
     vp = v;
     for (i = 0; i < 2; vp++, i++) {
         AnimatedParticleSlot *p;

@@ -13,7 +13,7 @@ void func_01B01820(float (*m)[4])
 void func_01B01860(int a0, MotionSequence *s, MotionCommand *commands)
 {
     s->commands = commands;
-    s->chr = func_01B00BE0(a0);
+    s->chr = effect_target_get_chr_id(a0);
     s->index = -1;
     s->wait = 1;
     s->finished = 0;

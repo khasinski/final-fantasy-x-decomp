@@ -130,7 +130,7 @@
     "discovered_code_bytes": 56,
     "functions": 1,
     "syms": {
-      "func_01B03630": "0x01B03630"
+      "effect_target_get_weapon_handle": "0x01B03630"
     }
   },
   {
@@ -163,7 +163,7 @@
     "functions": 2,
     "syms": {
       "D_01B0A480": "0x01B0A480",
-      "func_01B035F8": "0x01B035F8",
+      "effect_target_get_handle": "0x01B035F8",
       "vec3_add_rotated_offset": "0x01B06F08"
     }
   },
@@ -181,7 +181,7 @@
       "D_01B0A2F4": "0x01B0A2F4",
       "D_01B0FA30": "0x01B0FA30",
       "D_01BDDF90": "0x01BDDF90",
-      "func_01B033F0": "0x01B033F0",
+      "effect_targets_init_battle": "0x01B033F0",
       "func_01B04E28": "0x01B04E28",
       "effect_save_screen_color": "0x01B05558",
       "effect_sound_cue_range": "0x01B056F0",
@@ -201,7 +201,7 @@
     "functions": 1,
     "syms": {
       "D_01B0A488": "0x01B0A488",
-      "func_01B035F8": "0x01B035F8",
+      "effect_target_get_handle": "0x01B035F8",
       "effect_target_set_texture_base": "0x01B05140"
     }
   },
@@ -218,7 +218,7 @@
       "D_01B0A2F8": "0x01B0A2F8",
       "D_01B0A400": "0x01B0A400",
       "D_01B0A420": "0x01B0A420",
-      "func_01B035F8": "0x01B035F8",
+      "effect_target_get_handle": "0x01B035F8",
       "func_01B04478": "0x01B04478",
       "func_01B04670": "0x01B04670",
       "func_01B04A20": "0x01B04A20",
@@ -369,8 +369,8 @@
       "D_01B0A454": "0x01B0A454",
       "D_01B0A474": "0x01B0A474",
       "D_01B0A480": "0x01B0A480",
-      "func_01B03688": "0x01B03688",
-      "func_01B037B0": "0x01B037B0",
+      "effect_target_get_yaw": "0x01B03688",
+      "effect_target_get_pos": "0x01B037B0",
       "func_01B04478": "0x01B04478",
       "func_01B04518": "0x01B04518",
       "func_01B04A20": "0x01B04A20",
@@ -431,7 +431,7 @@
     "syms": {
       "D_01B0A480": "0x01B0A480",
       "D_01B0A488": "0x01B0A488",
-      "func_01B035F8": "0x01B035F8",
+      "effect_target_get_handle": "0x01B035F8",
       "effect_copy_screen_camera_mtx": "0x01B04E80",
       "effect_target_set_texture_base": "0x01B05140"
     }

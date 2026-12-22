@@ -19,7 +19,7 @@ extern OvlCtx g_ovl_ctx;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void fn_ovl_0e40(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -40,7 +40,7 @@ int OVL_9076_FUNC(void)
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_43d0, 0x40000);
     particle_mgr_start(mgr, &g_ovl_ctx, 0, 0, OVL_9076_ARG4, effect_apply_damage_all, OVL_9076_ARG6);
-    fn_ovl_0e40(0, g_ovl_ctx.bD0, 5);
+    effect_target_get_pos(0, g_ovl_ctx.bD0, 5);
     p += 0x140000;
     effect_sound_seq_init(p, g_ovl_res, g_ovl_dat_04c8);
     g_ovl_ctx.w110 = p;

@@ -11,7 +11,7 @@ extern void *D_01B0DCB4;
 extern int MsRestartMagicCamera(s32);
 extern void func_01B06418(void);
 extern void func_01B06678(void);
-extern s32 func_01B070D8(s32);
+extern s32 effect_target_get_chr_id(s32);
 extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B0A730(void);
 extern void func_01B0B148(void);
@@ -32,7 +32,7 @@ void func_01B061E8(P8Task *arg0) {
     case 1:
         func_01B0A730();
         if (func_01B0D370(&D_01B0DC28) == 1) {
-            MsRestartMagicCamera(func_01B070D8(-1));
+            MsRestartMagicCamera(effect_target_get_chr_id(-1));
             func_01B06418();
             work->state = 2;
         }

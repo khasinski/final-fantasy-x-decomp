@@ -32,8 +32,8 @@ extern u8 *D_01B05744;
 extern u8 D_01B0AAA0[];
 extern u8 D_01B9B5C0[];
 
-extern float func_01B00EF8(int);
-extern void func_01B01020(int, Vec4 *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, Vec4 *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -67,10 +67,10 @@ int ovl_09243_0900(void)
     particle_mgr_init(mgr, D_01B00040, D_01B05740, 0x40000);
 
     ctx = D_01B05190;
-    rot = func_01B00EF8(0);
+    rot = effect_target_get_yaw(0);
     for (i = 0; i < 2; i++, ctx++) {
         particle_mgr_start(mgr, ctx, 0.35f, 0, 28, 0, 0);
-        func_01B01020(0, &ctx->pos, 1);
+        effect_target_get_pos(0, &ctx->pos, 1);
         ctx->pos.x += op_random(2.0f);
         ctx->pos.y += op_random(4.0f);
         ctx->pos.z += op_random(2.0f);
@@ -79,11 +79,11 @@ int ovl_09243_0900(void)
     }
 
     particle_mgr_start(mgr, ctx, 0.35f, 0, 28, 0, effect_apply_damage_all);
-    func_01B01020(0, &ctx->pos, 1);
+    effect_target_get_pos(0, &ctx->pos, 1);
     ctx->fC4 = rot;
 
-    func_01B01020(-1, &v00, 0);
-    func_01B01020(0, &v10, 0);
+    effect_target_get_pos(-1, &v00, 0);
+    effect_target_get_pos(0, &v10, 0);
     vec3_dir_to_pitch_yaw(&v20, &v00, &v10);
     v30.x = 0.0f;
     v30.y = 0.0f;

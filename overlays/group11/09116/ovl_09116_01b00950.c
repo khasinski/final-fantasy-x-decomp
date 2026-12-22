@@ -33,8 +33,8 @@ extern u8 D_01B7E0C0[];
 
 int func_002EFD78(void);
 P8Task *func_01B01320(ImpactParticle *a0, int a1);
-int func_01B01AA8(int a0);
-void func_01B01CF8(int a0, float *a1, int a2);
+int effect_target_get_chr_id(int a0);
+void effect_target_get_pos(int a0, float *a1, int a2);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void effect_set_map_color_mod(int a0);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
@@ -72,15 +72,15 @@ int func_01B00950(void)
 
     obj = &D_01B06D80;
     particle_mgr_start(mgr, obj, 0, 0x1D, 0, 0, 0.12f);
-    func_01B01CF8(-1, obj->trans.f, 1);
+    effect_target_get_pos(-1, obj->trans.f, 1);
     obj->on_tick = D_01B01830;
     effect_sound_seq_init(base + 0x18E000, D_01B0C730, D_01B004A0);
     obj->attachment = base + 0x18E000;
 
-    func_01B01CF8(-1, v00, 1);
+    effect_target_get_pos(-1, v00, 1);
     n = D_01B0052C;
     for (; i < n; i++) {
-        func_01B01CF8(i, v10, 1);
+        effect_target_get_pos(i, v10, 1);
         d = func_01B054F0(v00, v10);
         if (max_dist < d) {
             max_dist = d;
@@ -95,8 +95,8 @@ int func_01B00950(void)
     obj = D_01B06310;
     for (i = 0; i < n; i++, obj++) {
         particle_mgr_start(mgr, obj, 1, delay + (func_002EFD78() % 10), 0, particle_apply_damage, 0.2f);
-        func_01B01CF8(i, obj->trans.f, 1);
-        obj->param.chr = func_01B01AA8(i);
+        effect_target_get_pos(i, obj->trans.f, 1);
+        obj->param.chr = effect_target_get_chr_id(i);
         vec3_dir_to_pitch_yaw(v20, obj->trans.f, v00);
         obj->rot.v.y = v20[1];
         effect_sound_seq_init(base + (i * 0x40 + 0x18E040), D_01B0C730, D_01B004B8);

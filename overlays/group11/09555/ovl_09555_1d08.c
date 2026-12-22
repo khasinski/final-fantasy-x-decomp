@@ -94,8 +94,8 @@ extern Work9555_09555_1d08 *D_01B0ABE8;
 
 extern void yiSetBackColor(void *);
 
-extern void *func_01B03AA8(s32);
-extern void *func_01B03AE0(s32, s32);
+extern void *effect_target_get_handle(s32);
+extern void *effect_target_get_weapon_handle(s32, s32);
 extern void func_01B04ED0(s32, void *);
 extern void func_01B051F8(s32);
 extern void *func_01B05268(s32);
@@ -121,9 +121,9 @@ void func_01B02B90(void);
 
 void func_01B01D08(void)
 {
-    Ch_Dispose(func_01B03AA8(3));
-    Ch_Dispose(func_01B03AA8(4));
-    Ch_Dispose(func_01B03AA8(5));
+    Ch_Dispose(effect_target_get_handle(3));
+    Ch_Dispose(effect_target_get_handle(4));
+    Ch_Dispose(effect_target_get_handle(5));
     func_01B052A8(0x301A);
     func_01B052A8(0x301B);
     func_01B052A8(0x301C);
@@ -479,7 +479,7 @@ void func_01B029A8(void)
 
 void func_01B02AE0(float *a0)
 {
-    Ch_OptposGet(func_01B03AE0(0, 0), 0xE, a0);
+    Ch_OptposGet(effect_target_get_weapon_handle(0, 0), 0xE, a0);
 }
 
 void func_01B02B18(Sub130_09555_1d08 *a0)

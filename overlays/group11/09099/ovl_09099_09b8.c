@@ -22,7 +22,7 @@ extern P8Motion g_56f8;
 extern const P8MotCmd g_568[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern float ovl_1920(int);
+extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float ovl_4da8(void *, void *);
 extern int ovl_0d88(void);
@@ -49,14 +49,14 @@ int ovl_09099_09b8(void)
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
     particle_mgr_init(mgr, g_hdr_40, g_5cf0, 0x40000);
 
-    ovl_15b0(-1, v0, 0);
-    ovl_15b0(0, v1, 0);
+    effect_target_get_pos(-1, v0, 0);
+    effect_target_get_pos(0, v1, 0);
     v1[1] = v0[1];
     vec3_dir_to_pitch_yaw(v2, v0, v1);
     v2[0] = 0.0f;
     v3[0] = 0.0f;
     v3[1] = 0.0f;
-    v3[2] = ovl_1920(0) + 12.0f;
+    v3[2] = effect_target_get_width(0) + 12.0f;
     vec3_add_rotated_offset(v2, v1, v3);
 
     dist = (int)(ovl_4da8(v0, v1) * 0.5f);

@@ -38,9 +38,9 @@
       "func_002B3DB0": "0x002B3DB0",
       "func_002B3DF8": "0x002B3DF8",
       "func_01B01350": "0x01B01350",
-      "func_01B017C8": "0x01B017C8",
-      "func_01B01C18": "0x01B01C18",
-      "func_01B01C68": "0x01B01C68",
+      "effect_target_get_pos": "0x01B017C8",
+      "effect_target_get_ground_y": "0x01B01C18",
+      "effect_target_get_bone_pos": "0x01B01C68",
       "effect_task_free": "0x01B03E08",
       "particle_mgr_start": "0x01B040E8",
       "func_01B04FC0": "0x01B04FC0",
@@ -67,8 +67,8 @@
       "func_002DCE08": "0x002DCE08",
       "func_01B01350": "0x01B01350",
       "func_01B01398": "0x01B01398",
-      "func_01B01578": "0x01B01578",
-      "func_01B017C8": "0x01B017C8",
+      "effect_target_get_chr_id": "0x01B01578",
+      "effect_target_get_pos": "0x01B017C8",
       "effect_apply_damage": "0x01B02B28",
       "vec3_dir_to_pitch_yaw": "0x01B04E18"
     },
@@ -91,8 +91,8 @@
       "func_002DCE38": "0x002DCE38",
       "func_002DD128": "0x002DD128",
       "func_002DD318": "0x002DD318",
-      "func_01B01C68": "0x01B01C68",
-      "func_01B01D88": "0x01B01D88"
+      "effect_target_get_bone_pos": "0x01B01C68",
+      "effect_target_get_bone_mtx_unscaled": "0x01B01D88"
     },
     "cflags": [
       "-O2"

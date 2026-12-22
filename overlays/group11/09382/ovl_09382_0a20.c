@@ -14,9 +14,9 @@ extern unsigned char g_ovl_dat_9fc0[];
 
 extern void fn_ovl_09c8(P8Task *);
 extern void fn_ovl_0bf0(struct ScriptWork *, void *);
-extern float fn_ovl_1000(int);
-extern void fn_ovl_1128(int, P8Vec *, int);
-extern float fn_ovl_1578(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, P8Vec *, int);
+extern float effect_target_get_ground_y(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -40,8 +40,8 @@ int ovl_09382_0a20(void) {
 
     obj = &g_ovl_objs[1];
     particle_mgr_start(mgr, obj, 1, 0, 40, effect_apply_damage_all, 0.07f);
-    fn_ovl_1128(0, &obj->trans, 2);
-    *(obj->rot.f + 1) = fn_ovl_1000(0);
+    effect_target_get_pos(0, &obj->trans, 2);
+    *(obj->rot.f + 1) = effect_target_get_yaw(0);
     obj->trans.f[1] += 6.0f;
     slot = p + 0x102800;
     effect_sound_seq_init(slot, g_ovl_dat_9fc0, g_ovl_dat_0578);
@@ -49,13 +49,13 @@ int ovl_09382_0a20(void) {
 
     obj--;
     particle_mgr_start(mgr, obj, 0, 20, 0, 0, 0.03f);
-    fn_ovl_1128(0, &obj->trans, 2);
-    *(obj->rot.f + 1) = fn_ovl_1000(0);
+    effect_target_get_pos(0, &obj->trans, 2);
+    *(obj->rot.f + 1) = effect_target_get_yaw(0);
     obj->trans.f[1] += 6.0f;
     g_ovl_cb_cfg[2] = fn_ovl_0bf0;
     obj->partCallbacks = g_ovl_cb_cfg;
 
-    g_ovl_floor_y = fn_ovl_1578(0);
+    g_ovl_floor_y = effect_target_get_ground_y(0);
     fn_ovl_4530(p + 0x100000, 32);
     t = effect_task_alloc(fn_ovl_09c8);
     effect_task_enqueue(t);

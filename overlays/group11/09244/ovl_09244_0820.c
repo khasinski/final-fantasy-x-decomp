@@ -42,9 +42,9 @@ extern void particle_apply_hit_motion_only(void);
 
 float op_random(float);
 void particle_mgr_init(void *, void *, void *, int);
-void func_01B00FE0(int, void *, int);
+void effect_target_get_pos(int, void *, int);
 void *particle_mgr_start(void *, void *, int, int, float, int, void *);
-int func_01B00D90(int);
+int effect_target_get_chr_id(int);
 void vec3_dir_to_pitch_yaw(void *, void *, void *);
 void vec3_add_rotated_offset(void *, void *, void *);
 void func_01B04C88(P8CharacterPath *, int, void *, int, float, float, float);
@@ -71,7 +71,7 @@ int func_01B00820(void)
     particle_mgr_init(mgr, D_01B00040, D_01B05838, 0x40000);
 
     ctx = D_01B05150;
-    func_01B00FE0(0, &v0, 1);
+    effect_target_get_pos(0, &v0, 1);
     for (i = 0; i < 4; i++) {
         particle_mgr_start(mgr, ctx, 0, D_01B00388[i], 0.15f, 0,
                       (i == 3) ? particle_apply_damage : particle_apply_hit_motion_only);
@@ -85,12 +85,12 @@ int func_01B00820(void)
         ctx->fE0 += op_random(4.0f);
         ctx->fE4 += op_random(3.0f);
         ctx->fE8 += op_random(4.0f);
-        ctx->w120 = func_01B00D90(0);
+        ctx->w120 = effect_target_get_chr_id(0);
         ctx++;
     }
 
     v0.y = 0.0f;
-    func_01B00FE0(-1, &v1, 3);
+    effect_target_get_pos(-1, &v1, 3);
     vec3_dir_to_pitch_yaw(&v2, &v1, &v0);
     v1.x = 0.0f;
     v1.y = 0.0f;

@@ -8,8 +8,8 @@ static inline void copy_vec(void *dst, void *src) {
 extern PartScene9612 *D_01B0A568;
 extern s32 D_01B0A55C;
 
-extern void func_01B03390(s32, float *, s32);
-extern float func_01B03268(s32);
+extern void effect_target_get_pos(s32, float *, s32);
+extern float effect_target_get_yaw(s32);
 extern void func_01B04600(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B040F8(s32, s32);
@@ -24,10 +24,10 @@ void func_01B01E90(void) {
     float *v1_p;
 
     s = D_01B0A568;
-    func_01B03390(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     copy_vec(s->vec1510, v0);
     v1[0] = 0.0f;
-    v1[1] = func_01B03268(-1);
+    v1[1] = effect_target_get_yaw(-1);
     {
         float *p14f0 = s->vec14F0;
         v1[2] = 0.0f;

@@ -47,8 +47,7 @@ typedef struct {
 })
 
 extern void func_01B013C0(TargetMotion_09492 *);
-extern void func_01B02A30(int, float *, int);
-extern float func_01B02DA0(int);
+extern float effect_target_get_width(int);
 
 void func_01B01610(TargetMotion_09492 *motion)
 {
@@ -74,7 +73,7 @@ void func_01B01610(TargetMotion_09492 *motion)
 
     COPY_VEC4(vectors.pivot, motion->pivot);
     target = vectors.target;
-    func_01B02A30(targetId, target, 0);
+    effect_target_get_pos(targetId, target, 0);
     rotation = vectors.rotation;
     vec3_dir_to_pitch_yaw(rotation, vectors.pivot, target);
     vectors.rotation[0] = 0.0f;
@@ -84,7 +83,7 @@ void func_01B01610(TargetMotion_09492 *motion)
         int next = motion->targets[motion->next + 1];
         if (targetId != next) {
             double diff;
-            func_01B02A30(next, vectors.nextTarget, 0);
+            effect_target_get_pos(next, vectors.nextTarget, 0);
             vec3_dir_to_pitch_yaw(vectors.nextRotation, vectors.pivot, vectors.nextTarget);
             vectors.nextRotation[1] = angle_unwrap_signed(vectors.rotation[1], vectors.nextRotation[1]);
             diff = (double)(vectors.nextRotation[1] - vectors.rotation[1]);
@@ -130,7 +129,7 @@ void func_01B01610(TargetMotion_09492 *motion)
         /* DEBT(ORDER): Prepare the destination before loading the target position. */
         COPY_VEC4_B(approach, target);
         {
-            float d = TargetClearance(func_01B02DA0(targetId));
+            float d = TargetClearance(effect_target_get_width(targetId));
             if (motion->side != 0) {
                 d = -d;
             }
@@ -173,7 +172,7 @@ void func_01B01610(TargetMotion_09492 *motion)
                 float f20;
                 COPY_VEC4(position, target);
                 {
-                    float d = TargetClearance(func_01B02DA0(targetId));
+                    float d = TargetClearance(effect_target_get_width(targetId));
                     if (motion->side == 0) {
                         d = -d;
                     }
@@ -194,7 +193,7 @@ void func_01B01610(TargetMotion_09492 *motion)
                         vectors.offset[0] = 0.0f;
                         vectors.offset[1] = 0.0f;
                         {
-                            float r = func_01B02DA0(radiusTarget);
+                            float r = effect_target_get_width(radiusTarget);
                             float s7 = 7.0f;
                             float *a0 = FRAME_VECTOR(rotation);
                             vectors.offset[3] = f20;
@@ -325,7 +324,7 @@ void func_01B01610(TargetMotion_09492 *motion)
     }
 
     motion->initialRotation[0] = 0.0f;
-    motion->initialRotation[1] = func_01B02908(-1);
+    motion->initialRotation[1] = effect_target_get_yaw(-1);
     {
         float *targetRotation = motion->targetRotation;
         motion->initialRotation[3] = 0.0f;

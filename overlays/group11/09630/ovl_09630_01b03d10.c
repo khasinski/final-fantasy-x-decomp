@@ -13,7 +13,7 @@ void mtx_rot_zxy(void *, void *);
 void effect_copy_screen_camera_mtx(void *, void *);
 void effect_get_light_color_mtx(void *);
 void func_01B02710(void);
-void *func_01B04BF0(s32);
+void *effect_target_get_handle(s32);
 void func_01B028E0(void *, void *, void *, void *, void *, void *, s32, s32, s32);
 void func_01B027F0(void);
 
@@ -51,7 +51,7 @@ void ovl_09630_01b03d10(void) {
     effect_get_light_color_mtx(m_D0);
     func_01B02710();
 
-    s7 = func_01B04BF0(-1);
+    s7 = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(s7, -1, 15360);
     Ch_TextureSetClutBase(s7, -1, 12000);
     Ch_TextureLoadImage(s7, -1);
@@ -60,7 +60,7 @@ void ovl_09630_01b03d10(void) {
     mtx_rot_zxy(m_90, work->poses[0].rotation.f);
     func_01B028E0(s7, D_01B0C0B8, work->transforms[0].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
 
-    s7 = func_01B04BF0(1);
+    s7 = effect_target_get_handle(1);
     Ch_TextureSetImageBase(s7, -1, 15360);
     Ch_TextureSetClutBase(s7, -1, 12000);
     Ch_TextureLoadImage(s7, -1);

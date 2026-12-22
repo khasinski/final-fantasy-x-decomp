@@ -8,7 +8,7 @@ extern void func_01B04CB0(TrailFlight *, s32);
 extern struct Chr *func_01B06880(void);
 extern void func_01B069A8(float *);
 extern void func_01B069F0(void);
-extern void func_01B075F8(s32, float *, s32);
+extern void effect_target_get_pos(s32, float *, s32);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern float func_01B0AF68(float *, float *);
 
@@ -26,7 +26,7 @@ void func_01B04CF0(void) {
         P8Task *task;
 
         MMI_COPY_VEC_A3(item->start, pos);
-        func_01B075F8(id, item->end, 4);
+        effect_target_get_pos(id, item->end, 4);
         vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
         item->remaining = (s32)(func_01B0AF68(item->start, item->end) / 8.0f);
         if (item->remaining < 0) {

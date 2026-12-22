@@ -10,8 +10,8 @@
     "functions": 1,
     "discovered_code_bytes": 464,
     "syms": {
-      "fn_ovl_0ce0": "0x01B00CE0",
-      "fn_ovl_0e08": "0x01B00E08",
+      "effect_target_get_yaw": "0x01B00CE0",
+      "effect_target_get_pos": "0x01B00E08",
       "effect_motion_seq_init": "0x01B027F0",
       "effect_task_alloc": "0x01B033C8",
       "effect_task_enqueue": "0x01B03590",
@@ -40,8 +40,8 @@
         "text_start": "0x01B007F8",
         "text_end": "0x01B009C8",
         "syms": {
-          "fn_ovl_0ce0": "0x01B00CE0",
-          "fn_ovl_0e08": "0x01B00E08",
+          "effect_target_get_yaw": "0x01B00CE0",
+          "effect_target_get_pos": "0x01B00E08",
           "effect_motion_seq_init": "0x01B027F0",
           "effect_task_alloc": "0x01B033C8",
           "effect_task_enqueue": "0x01B03590",
@@ -67,8 +67,8 @@
         "text_start": "0x01B007F8",
         "text_end": "0x01B009C8",
         "syms": {
-          "fn_ovl_0ce0": "0x01B00CE0",
-          "fn_ovl_0e08": "0x01B00E08",
+          "effect_target_get_yaw": "0x01B00CE0",
+          "effect_target_get_pos": "0x01B00E08",
           "effect_motion_seq_init": "0x01B027F0",
           "effect_task_alloc": "0x01B033C8",
           "effect_task_enqueue": "0x01B03590",

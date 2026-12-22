@@ -16,7 +16,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern void D_01B05658(ParticleModel *);
 extern P8Motion D_01B0E808;
 
-extern void func_01B061F8(s32, void *, s32);
+extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
 extern void func_01B0C758(ParticleShake *, s32);
@@ -24,7 +24,7 @@ extern void func_01B07468(s32, s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
 extern void func_01B07000(s32);
 
-extern void func_01B06840(void *);
+extern void effect_targets_get_center_pos(void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0CD08(void);
@@ -47,7 +47,7 @@ void ovl_09351_01b056f0(void)
     for (i = 0; i < count; i++) {
         s32 trigger;
         target->motion.done = 1;
-        func_01B061F8(i, &sp00, 3);
+        effect_target_get_pos(i, &sp00, 3);
         trigger = delay + 16;
         target->position[0] = sp00.f[0];
         target->position[1] -= 200.0f;
@@ -119,7 +119,7 @@ void ovl_09351_01b05948(void)
     sp60.f[0] = 0.0f;
     sp60.f[1] = 0.0f;
     sp60.f[3] = 1.0f;
-    func_01B06840(&sp40);
+    effect_targets_get_center_pos(&sp40);
     sp40.f[1] = 0.0f;
 
     for (i = 0; i < 3; i++) {

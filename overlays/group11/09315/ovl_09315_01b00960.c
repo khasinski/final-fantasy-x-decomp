@@ -17,8 +17,8 @@ extern void func_01B00C28(P8Task *);
 extern void func_01B01248(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void func_01B01D10(int, void *, int);
-extern float func_01B01BE8(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void effect_set_map_color_mod(int);
 extern void effect_se_play(void *, int, int, int);
@@ -45,14 +45,14 @@ int func_01B00960(void)
     manager->cfg = P8ParticleConfig(&D_01B0BCC0, 0);
     particle_mgr_init(manager, D_01B00040, D_01B066F0, 0x40000);
     particle_mgr_start(manager, &D_01B06360, 0, 0x1E, 0, 0, 0.055f);
-    func_01B01D10(-1, D_01B06360.trans.f, 0);
-    D_01B06360.rot.v.y = func_01B01BE8(-1);
+    effect_target_get_pos(-1, D_01B06360.trans.f, 0);
+    D_01B06360.rot.v.y = effect_target_get_yaw(-1);
     D_01B06360.on_tick = func_01B01248;
 
     scene = D_01B06318;
-    func_01B01D10(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     fade = scene->fades;
-    func_01B01D10(0, v1, 0);
+    effect_target_get_pos(0, v1, 0);
     vec3_dir_to_pitch_yaw(v2, v1, v0);
 
     scene->yaw = v2[1];

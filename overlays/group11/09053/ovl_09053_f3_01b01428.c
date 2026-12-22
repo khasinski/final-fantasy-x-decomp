@@ -2,7 +2,7 @@
 
 /* F3 TU rank 45: target set setup. */
 
-void func_01B01428(int arg)
+void effect_targets_init_battle(int arg)
 {
     int chr;
 

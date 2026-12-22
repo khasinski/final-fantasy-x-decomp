@@ -5,7 +5,7 @@
 extern u8 D_01B090E8[];
 extern u8 D_01B09108[];
 
-extern void *func_01B01F20(int);
+extern void *effect_target_get_handle(int);
 extern void func_01B02F98(int);
 extern void func_01B03348(int, int);
 extern void func_01B03720(int);
@@ -16,7 +16,7 @@ void func_01B013C8(void)
 {
     int p;
 
-    Ch_Dispose(func_01B01F20(1));
+    Ch_Dispose(effect_target_get_handle(1));
     func_01B03720(0x3013);
     func_01B03348(0, 0);
     func_01B03348(-1, 0);
@@ -30,7 +30,7 @@ void func_01B013C8(void)
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     Sg_Blur(0);
-    p = func_01B01F58(0, 1);
+    p = effect_target_get_weapon_handle(0, 1);
     if (p != 0) {
         Ch_SetHideEffect(p, 0);
     }

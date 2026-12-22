@@ -21,7 +21,7 @@ extern MeshEffect09630 *D_01B0C0B0;
 
 
 extern void func_01B03688(void);
-extern void *func_01B04BF0(int);
+extern void *effect_target_get_handle(int);
 extern void func_01B059E8(int, int);
 extern void func_01B05A70(int, int);
 extern void func_01B05BB0(int);
@@ -54,8 +54,8 @@ void func_01B03890(void)
 
 void func_01B03908(void)
 {
-    Ch_Dispose(func_01B04BF0(1));
-    Ch_Dispose(func_01B04BF0(2));
+    Ch_Dispose(effect_target_get_handle(1));
+    Ch_Dispose(effect_target_get_handle(2));
     func_01B063F0(0x3011);
     func_01B063F0(0x3013);
     func_01B06018(-1, 0);

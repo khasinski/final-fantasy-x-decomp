@@ -19,8 +19,8 @@ extern u8 *D_01B05784;
 extern u8 D_01B0ACA0[];
 extern u8 D_01B67E00[];
 
-extern float func_01B00F20(int);
-extern void func_01B01048(int, P8Vec *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, P8Vec *, int);
 extern void func_01B01D10(int, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
@@ -57,16 +57,16 @@ int ovl_09355_0948(void)
 
     ctx = &D_01B05650;
     particle_mgr_start(mgr, ctx, 0.07f, 0, 30, 2, effect_apply_damage_all);
-    func_01B01048(-1, &ctx->trans, 3);
-    ctx->rot.v.y = func_01B00F20(-1);
+    effect_target_get_pos(-1, &ctx->trans, 3);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 20.0f;
 
     p += 0x140000;
     effect_sound_seq_init(p, res, D_01B004F0);
     ctx->attachment = p;
 
-    func_01B01048(-1, &v00, 0);
-    func_01B01048(0, &v10, 0);
+    effect_target_get_pos(-1, &v00, 0);
+    effect_target_get_pos(0, &v10, 0);
     v10.v.y = v00.v.y;
     vec3_dir_to_pitch_yaw(&v20, &v00, &v10);
     v20.v.x = 0.0f;

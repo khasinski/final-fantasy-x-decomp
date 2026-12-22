@@ -25,7 +25,7 @@ extern const P8MotCmd D_01B00420[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B063C8(void *, s32);
-extern float func_01B01648(s32);
+extern float effect_target_get_yaw(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern P8PObj *func_01B06418(void);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -75,7 +75,7 @@ s32 ovl_09328_08a0(void)
     v80[2] = -150.0f;
     v80[3] = 1.0f;
 
-    fs0f = func_01B01648(-1);
+    fs0f = effect_target_get_yaw(-1);
     fs0 = fs0f - 0.7853982f;
     if (fs0 > 3.1415927f) {
         fs0 -= 6.2831855f;
@@ -93,7 +93,7 @@ s32 ovl_09328_08a0(void)
     vB0[2] = -13.0f;
     vB0[3] = 1.0f;
 
-    func_01B01770(-1, v90, 0);
+    effect_target_get_pos(-1, v90, 0);
     v90[1] -= 41.0f;
     vec3_add_rotated_offset(vA0, v90, vB0);
 
@@ -137,7 +137,7 @@ s32 ovl_09328_08a0(void)
         s32 id = arrC0[s2];
         copy_vec(&s1->pos, v90);
         s1->pos.y += D_01B003D8[func_002EFD78() % 5];
-        func_01B01770(id, &s1->target, 1);
+        effect_target_get_pos(id, &s1->target, 1);
         s1->target.x += op_random(1.0f);
         s1->target.y += op_random(4.0f);
         s1->target.z += op_random(1.0f);

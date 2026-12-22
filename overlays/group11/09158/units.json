@@ -11,8 +11,8 @@
     "discovered_code_bytes": 520,
     "syms": {
       "fn_ovl_0940": "0x01B00940",
-      "fn_ovl_0d10": "0x01B00D10",
-      "fn_ovl_0f60": "0x01B00F60",
+      "effect_target_get_chr_id": "0x01B00D10",
+      "effect_target_get_pos": "0x01B00F60",
       "effect_sound_seq_init": "0x01B03008",
       "effect_task_alloc": "0x01B03520",
       "effect_task_enqueue": "0x01B036E8",
@@ -39,8 +39,8 @@
         "text_end": "0x01B00BA0",
         "syms": {
           "fn_ovl_0940": "0x01B00940",
-          "fn_ovl_0d10": "0x01B00D10",
-          "fn_ovl_0f60": "0x01B00F60",
+          "effect_target_get_chr_id": "0x01B00D10",
+          "effect_target_get_pos": "0x01B00F60",
           "effect_sound_seq_init": "0x01B03008",
           "effect_task_alloc": "0x01B03520",
           "effect_task_enqueue": "0x01B036E8",
@@ -64,8 +64,8 @@
         "text_end": "0x01B00BA0",
         "syms": {
           "fn_ovl_0940": "0x01B00940",
-          "fn_ovl_0d10": "0x01B00D10",
-          "fn_ovl_0f60": "0x01B00F60",
+          "effect_target_get_chr_id": "0x01B00D10",
+          "effect_target_get_pos": "0x01B00F60",
           "effect_sound_seq_init": "0x01B03008",
           "effect_task_alloc": "0x01B03520",
           "effect_task_enqueue": "0x01B036E8",

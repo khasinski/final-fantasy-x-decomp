@@ -2,8 +2,8 @@
 #include "vu0.h"
 
 float angle_unwrap_signed(float a0, float a1);
-void func_01B032B8(int a0, float a1);
-void func_01B037C8(int a0, int a1, int a2, void *a3);
+void effect_target_set_yaw(int a0, float a1);
+void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 
 void func_01B01B10(void)
 {
@@ -23,7 +23,7 @@ void func_01B01B10(void)
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
-    func_01B032B8(-1, ang);
+    effect_target_set_yaw(-1, ang);
 }
 
 void func_01B01BE0(P8PObj *a0)
@@ -34,7 +34,7 @@ void func_01B01BE0(P8PObj *a0)
     SceneWork_09441 *v = D_01B093A8;
 
     if (a0->frame < 0xC0) {
-        func_01B037C8(-1, 1, 0, v0);
+        effect_target_get_bone_pos(-1, 1, 0, v0);
         a0->trans.v.x = v0[0];
         a0->trans.v.z = v0[2];
     } else {

@@ -32,9 +32,9 @@ extern void *D_01B07024;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void func_01B01D38(int, void *, int);
-extern float func_01B01C10(int);
-extern int func_01B01AE8(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float func_01B05530(float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
@@ -71,19 +71,19 @@ int func_01B00950(void)
 
     ctx = &D_01B06DC0;
     particle_mgr_start(mgr, ctx, 0, 0.03f, 0x1D, 0, D_01B01940);
-    func_01B01D38(-1, ctx->trans.f, 1);
-    ctx->rot.v.y = func_01B01C10(-1);
+    effect_target_get_pos(-1, ctx->trans.f, 1);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->offset.v.z = -0.5f;
     ctx->on_tick = func_01B01928;
     effect_sound_seq_init(heap + 0x1F0000, D_01B0D3E0, D_01B004A0);
     ctx->attachment = heap + 0x1F0000;
 
-    func_01B01D38(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     maxDist = 0.0f;
     n = D_01B0052C;
     for (i = 0; i < n; i++) {
         float d;
-        func_01B01D38(i, v1, 0);
+        effect_target_get_pos(i, v1, 0);
         d = func_01B05530(v0, v1);
         if (maxDist < d) {
             maxDist = d;
@@ -101,8 +101,8 @@ int func_01B00950(void)
         for (i = 0; i < n; i++, ctx++) {
             int r = func_002EFD78() % 10;
             particle_mgr_start(mgr, ctx, 1, 0.2f, t49 + r, 0, particle_apply_damage);
-            func_01B01D38(i, ctx->trans.f, 1);
-            ctx->param.chr = func_01B01AE8(i);
+            effect_target_get_pos(i, ctx->trans.f, 1);
+            ctx->param.chr = effect_target_get_chr_id(i);
             vec3_dir_to_pitch_yaw(v2, ctx->trans.f, v0);
             ctx->rot.v.y = v2[1];
             effect_sound_seq_init(heap + 0x1F0040 + (i << 6), D_01B0D3E0, D_01B004B8);

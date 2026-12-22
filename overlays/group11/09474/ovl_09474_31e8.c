@@ -4,12 +4,12 @@
 
 extern Ovl09474Work_31e8 *D_01B0A480;
 
-extern void *func_01B035F8(int);
+extern void *effect_target_get_handle(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B031E8(void)
 {
-    void *s0 = func_01B035F8(2);
+    void *s0 = effect_target_get_handle(2);
 
     Ch_TextureSetImageBase(s0, -1, 0x3540);
     Ch_TextureSetClutBase(s0, -1, 0x3BD0);

@@ -35,7 +35,7 @@ int ovl_09096_13b0(void)
     val = D_01B00040[idx];
     D_01B05548 = val;
     if (flag == 1) {
-        func_01B01D58(0, D_01B054D0, 0);
+        effect_target_get_pos(0, D_01B054D0, 0);
         func_01B016D0();
         func_01B02DF0(0, 1);
         D_01B00060[1] = D_01B05548;

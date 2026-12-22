@@ -25,8 +25,8 @@ extern void func_01B00C00(void);
 extern void func_01B00CE8(struct Chr *, MdcHdr *, Matrix, float (*)[4], u64, s32);
 extern void func_01B017C8(void);
 extern void func_01B022E0(void);
-extern void *func_01B037F0(s32);
-extern void func_01B03EF8(s32, void *);
+extern void *effect_target_get_handle(s32);
+extern void effect_target_get_root_mtx(s32, void *);
 extern void func_01B046E0(s32, s32);
 extern void func_01B04C18(s32, void *);
 extern s32 func_01B04FB0(s32);
@@ -52,12 +52,12 @@ void func_01B02850(SceneTask *task) {
     float ang;
 
     func_01B00B28();
-    p = func_01B037F0(1);
+    p = effect_target_get_handle(1);
     val = *(u64 *)op_oef2_a_get(&D_01B0FCB0, 2, 5);
     add_angle(&work->angle, 0.062831856f);
 
     sceVu0UnitMatrix(mat);
-    ang = func_01B03880(-1) + 3.1415927f + work->angle;
+    ang = effect_target_get_yaw(-1) + 3.1415927f + work->angle;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
@@ -99,7 +99,7 @@ void func_01B029D0(void) {
     }
     work = D_01B0A068;
     func_01B04C18(1, work->model);
-    func_01B03EF8(-1, work->model);
+    effect_target_get_root_mtx(-1, work->model);
     func_01B017C8();
     func_01B022E0();
     func_01B046E0(1, 1);

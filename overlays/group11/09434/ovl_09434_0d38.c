@@ -37,7 +37,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void ovl_0ed0(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
-extern int ovl_get_chr(int);
+extern int effect_target_get_chr_id(int);
 extern void ovl_init_bf0(void *, void *, void *, int);
 
 void ovl_09434_0d38(void *task)
@@ -67,9 +67,9 @@ void ovl_09434_0e28(void)
     Work9434_09434_0d38 *w = g_work;
     SubBF0 *sub = &w->subbf0;
 
-    ovl_get_pos(-1, w->posab0, 0);
-    w->fc94 = ovl_get_scale(-1);
-    w->fca4 = MsGetDamageLimit(g_eff_handle, ovl_get_chr(0));
+    effect_target_get_pos(-1, w->posab0, 0);
+    w->fc94 = effect_target_get_yaw(-1);
+    w->fca4 = MsGetDamageLimit(g_eff_handle, effect_target_get_chr_id(0));
     ovl_init_bf0(sub, g_res_data, g_680, 1);
     sub->f54 = -1;
     w->fc9c = -1;

@@ -74,7 +74,7 @@ void ovl_09290_0d48(void *task)
         sceVu0CopyVector(ctx->pos, arc->p0);
         ctx->w10C = &g_ovl_dat_0568;
         g_ovl_dat_0568.w24 = (void *)fn_ovl_0ee8;
-        fn_ovl_1428(0, tmp, 0);
+        effect_target_get_pos(0, tmp, 0);
         g_ovl_5140 = tmp[1];
         for (i = 0; i < 12; i++) {
             g_ovl_5f90[i] = 0;

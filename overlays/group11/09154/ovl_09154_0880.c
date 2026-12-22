@@ -17,8 +17,8 @@ extern P8Fade g_ovl_fade[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_0e48(int, void *, int);
-extern int fn_ovl_0bf8(int);
+extern void effect_target_get_pos(int, void *, int);
+extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_4298(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
@@ -42,8 +42,8 @@ int ovl_09154_0880(void)
         u8 *q;
         particle_mgr_start(mgr, ctx, 0, delay, 0.17f, 18, particle_apply_damage);
         delay += 15;
-        fn_ovl_0e48(i, &ctx->trans.v.x, 5);
-        ctx->param.chr = fn_ovl_0bf8(i);
+        effect_target_get_pos(i, &ctx->trans.v.x, 5);
+        ctx->param.chr = effect_target_get_chr_id(i);
         q = p + ((i << 6) + 0x140000);
         effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_03d8);
         ctx->attachment = q;

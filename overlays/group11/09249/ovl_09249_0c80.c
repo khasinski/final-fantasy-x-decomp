@@ -42,7 +42,7 @@ extern void func_01B05A98(void *, float, float, s32, s32);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float bezier_eval_cubic(float, float, float, float, float);
-extern struct Chr *func_01B01540(s32);
+extern struct Chr *effect_target_get_handle(s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
 extern void func_01B02D40(s32);
 extern void func_01B011B8(void);
@@ -78,7 +78,7 @@ void ovl_09249_0c80(void)
 
             obj = &s4->objs[1];
             particle_mgr_start(D_01B062C0, obj, 1, 189, 0, effect_apply_damage_all, 0.5f);
-            func_01B016F8(0, &obj->trans, 0);
+            effect_target_get_pos(0, &obj->trans, 0);
             obj->rot.v.y = s4->f3D4;
             obj->trans.v.y -= 1.0f;
             effect_sound_seq_init(s4->sub4C0, &D_01B0BA10, D_01B00530);
@@ -108,7 +108,7 @@ void ovl_09249_0c80(void)
         break;
     case 2:
         if (--s4->w54C <= 0) {
-            Ch_SetTransparent(func_01B01540(1), 0.0f, 24);
+            Ch_SetTransparent(effect_target_get_handle(1), 0.0f, 24);
             s4->w550 = 25;
             s4->state = 3;
         }
@@ -118,7 +118,7 @@ void ovl_09249_0c80(void)
         s4->w540 = (s4->w550 << 7) / 25;
         if (s4->w550 <= 0) {
             effect_motion_seq_end(&D_01B06290, 0);
-            Ch_Dispose(func_01B01540(1));
+            Ch_Dispose(effect_target_get_handle(1));
             func_01B02D40(12308);
             func_01B05A98(s4->sub440, 0.3f, 1.0f, 30, 10);
             s4->done = 1;

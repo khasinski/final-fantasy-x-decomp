@@ -16,15 +16,15 @@ void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void effect_apply_damage(int a0, int a1);
 void func_01B034B0(int a0, int a1);
 void func_01B039B8(int a0, void *a1);
-float func_01B02620(int a0);
-void func_01B02748(int a0, void *a1, int a2);
+float effect_target_get_yaw(int a0);
+void effect_target_get_pos(int a0, void *a1, int a2);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void func_01B037B0(int a0, int a1);
 void func_01B08718(ColorTrack *a0, int a1);
-void func_01B02920(int a0, void *a1);
+void effect_target_get_btl_pos(int a0, void *a1);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
-void func_01B02878(int a0, void *a1);
+void effect_target_set_pos(int a0, void *a1);
 
 void func_01B01F80(void)
 {
@@ -61,10 +61,10 @@ void func_01B01F80(void)
         func_01B034B0(0, 1);
         func_01B039B8(0, w->matrix);
         w->rot[0] = 0.0f;
-        w->rot[1] = func_01B02620(0);
+        w->rot[1] = effect_target_get_yaw(0);
         w->rot[2] = 0.0f;
         w->rot[3] = 0.0f;
-        func_01B02748(0, w->pos, 0);
+        effect_target_get_pos(0, w->pos, 0);
         w->vel[0] = 0.0f;
         w->vel[1] = -4.0f;
         w->vel[2] = 0.0f;
@@ -101,7 +101,7 @@ void func_01B01F80(void)
     color->delay = 0;
     color->fix = 0;
     func_01B08718(color, 0x14);
-    func_01B02920(-1, w->returnPoint);
+    effect_target_get_btl_pos(-1, w->returnPoint);
     {
         int flag = D_01B09070;
         w->moveFrames = 0xE;
@@ -132,7 +132,7 @@ void func_01B02258(EffectScript *command)
         float d = p1[i] - p0[i];
         pos[i] = p0[i] + curve_blend_5pt(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
     }
-    func_01B02878(-1, pos);
+    effect_target_set_pos(-1, pos);
     if (w->moveFrames <= 0) {
         command->state = EFFECT_SCRIPT_RUNNING;
     }

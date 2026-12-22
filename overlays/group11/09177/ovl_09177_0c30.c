@@ -10,7 +10,7 @@ typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 
 extern u8 g_ovl_dat_04c8[];
 
-extern float fn_ovl_1bf0(int);
+extern float effect_target_get_ground_y(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void fn_ovl_5668(AnimatedTrail *, ShapeAnimation *, float *);
@@ -27,12 +27,12 @@ void ovl_09177_0c30(BeamWork *work)
     float dz;
     float fy;
 
-    fn_ovl_17a0(work->target, p0, 5);
-    fn_ovl_17a0(-1, p1, 5);
+    effect_target_get_pos(work->target, p0, 5);
+    effect_target_get_pos(-1, p1, 5);
     particle_mgr_start(&g_ovl_mgr, &work->projectile, 1, 0, 16, g_ovl_dat_4680, 0.06f);
     MMI_COPY_VEC_A3(work->projectile.trans.f, p0);
-    work->projectile.rot.v.y = fn_ovl_1678(0);
-    work->projectile.param.chr = fn_ovl_1550(work->target);
+    work->projectile.rot.v.y = effect_target_get_yaw(0);
+    work->projectile.param.chr = effect_target_get_chr_id(work->target);
     effect_sound_seq_init(work->attachment, &g_ovl_res, g_ovl_dat_04c8);
     work->projectile.attachment = work->attachment;
 
@@ -56,7 +56,7 @@ void ovl_09177_0c30(BeamWork *work)
         vp[1] = p0[1] + dy + off[1];
         vp[2] = p0[2] + dz + off[2];
         vp[3] = 1.0f;
-        fy = fn_ovl_1bf0(work->target);
+        fy = effect_target_get_ground_y(work->target);
         if (vp[1] > fy) {
             vp[1] = fy - 1.0f;
         }

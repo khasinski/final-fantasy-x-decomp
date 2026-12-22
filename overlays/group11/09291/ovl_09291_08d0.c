@@ -32,9 +32,9 @@ extern void D_01B00BE0(P8Task *);
 
 extern double sqrt(double);
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void func_01B01050(s32, void *, s32);
+extern void effect_target_get_pos(s32, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
-extern s32 func_01B00E00(s32);
+extern s32 effect_target_get_chr_id(s32);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B04CF8(P8SoundFollower *, void *, void *, s32);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -59,11 +59,11 @@ s32 ovl_09291_08d0(void)
     mgr->cfg = P8ParticleConfig(D_01B0BEC0, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B06918, 0x40000);
 
-    func_01B01050(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     for (i = 0; i < D_01B004D8.w04; i++) {
         s32 delay = 92;
 
-        func_01B01050(i, v1, 0);
+        effect_target_get_pos(i, v1, 0);
         v1[0] -= v0[0];
         v1[2] -= v0[2];
         if ((float)sqrt((double)(v1[0] * v1[0] + v1[2] * v1[2])) > 100.0f) {
@@ -74,12 +74,12 @@ s32 ovl_09291_08d0(void)
             Sub40_09291_08d0 *sub;
 
             particle_mgr_start(mgr, ctx, 0, delay, 0.3f, 0, particle_apply_hit_motion_only);
-            func_01B01050(i, ctx->trans.f, 1);
+            effect_target_get_pos(i, ctx->trans.f, 1);
             ctx->rot.v.x += 0.34906587f;
             ctx->trans.f[0] += op_random(5.0f);
             ctx->trans.f[1] += op_random(5.0f);
             ctx->trans.f[2] += op_random(5.0f);
-            ctx->param.chr = func_01B00E00(i);
+            ctx->param.chr = effect_target_get_chr_id(i);
             sub = &D_01B06450[i][j];
             effect_sound_seq_init(sub, D_01B0BEC0, D_01B00468);
             ctx->attachment = sub;

@@ -21,7 +21,7 @@ void ovl_09314_1578(P8Task *a0)
         return;
     }
 
-    func_01B01BD8(-1, &v00, 3);
+    effect_target_get_pos(-1, &v00, 3);
     v00.y -= 1.0f;
     v20.x = 0.0f;
     v20.z = 0.0f;

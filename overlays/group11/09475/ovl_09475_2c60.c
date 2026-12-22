@@ -1,8 +1,8 @@
 #include "triangle_scene.h"
 
 #include "ovl_resident.h"
-extern void func_01B03EF8(s32, float (*)[4]);
-extern void *func_01B037F0(s32);
+extern void effect_target_get_root_mtx(s32, float (*)[4]);
+extern void *effect_target_get_handle(s32);
 extern s32 Ch_TextureSetImageBase(void *, s32, s32);
 extern s32 Ch_TextureSetClutBase(void *, s32, s32);
 extern void Ch_TextureLoadClut(void *, s32);
@@ -40,8 +40,8 @@ void func_01B02C60(SceneTask *task) {
         scene->fadeFrames -= 1;
     }
 
-    func_01B03EF8(0, m4);
-    p = func_01B037F0(2);
+    effect_target_get_root_mtx(0, m4);
+    p = effect_target_get_handle(2);
     Ch_TextureSetImageBase(p, -1, 0x3C00);
     Ch_TextureSetClutBase(p, -1, 0x2EE0);
     Ch_TextureLoadImage(p, -1);

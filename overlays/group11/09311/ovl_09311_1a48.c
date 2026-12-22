@@ -36,10 +36,10 @@ extern P8PppMgr D_01B06728;
 extern P8PObj D_01B06770[];
 extern void *D_01B069D0;
 
-extern void func_01B02420(int);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern float func_01B02648(int);
+extern float effect_target_get_yaw(int);
 extern void func_01B06418(void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -65,7 +65,7 @@ int func_01B01A48(void)
     D_01B069D4 = p + 0x40000;
     D_01B007F0.w00 = 0x14;
     D_01B007F0.w04 = 0;
-    func_01B02420(D_01B06590);
+    effect_targets_init_field(D_01B06590);
 
     res = &D_01B0BD20;
     mgr = &D_01B06728;
@@ -76,8 +76,8 @@ int func_01B01A48(void)
     trans = &ctx->trans.f;
     particle_mgr_start(mgr, ctx, 0, 0.55f, 0, 0, 0);
     d0 = *trans;
-    func_01B02770(-1, d0, 0);
-    ctx->rot.v.y = func_01B02648(-1);
+    effect_target_get_pos(-1, d0, 0);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.f[1] += 35.0f;
     MMI_COPY_VEC_A3(&vec, d0);
 
@@ -86,9 +86,9 @@ int func_01B01A48(void)
     d0 = ctx->trans.f;
     {
         float *a1 = d0;
-        func_01B02770(-1, a1, 0);
+        effect_target_get_pos(-1, a1, 0);
     }
-    ctx->rot.v.y = func_01B02648(-1);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     MMI_COPY_VEC_A3(d0, &vec);
 
     w = &D_01B065C0;
@@ -97,7 +97,7 @@ int func_01B01A48(void)
     w->f40[1] = ctx->rot.v.y;
     w->f40[2] = 0.0f;
     w->f40[3] = 0.0f;
-    func_01B02770(-1, w->f50, 0);
+    effect_target_get_pos(-1, w->f50, 0);
     {
         float f64 = 1.0f;
         int w6c = 0x70;

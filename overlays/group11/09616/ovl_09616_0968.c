@@ -15,9 +15,9 @@ extern P8PObj g_ovl_ctx[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_0f88(int, void *, int);
-extern float fn_ovl_0e60(int);
-extern int fn_ovl_0d38(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern int effect_target_get_chr_id(int);
 extern int fn_ovl_1988(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -40,11 +40,11 @@ int ovl_09616_0968(void)
         P8PObj *ctx = &g_ovl_ctx[i];
         u8 *q;
         particle_mgr_start(mgr, ctx, 0, delay, 0.1f, 20, particle_apply_damage);
-        fn_ovl_0f88(i, &ctx->trans.v.x, 0);
-        ctx->rot.v.y = fn_ovl_0e60(i);
+        effect_target_get_pos(i, &ctx->trans.v.x, 0);
+        ctx->rot.v.y = effect_target_get_yaw(i);
         ctx->offset.v.z = -6.0f;
         ctx->trans.v.y -= 13.0f;
-        ctx->param.chr = fn_ovl_0d38(i);
+        ctx->param.chr = effect_target_get_chr_id(i);
         if (fn_ovl_1988(-1) == 1) {
             ctx->on_tick = fn_ovl_0b90;
         }

@@ -35,7 +35,7 @@ extern void *D_01B07ED8;
 extern Part9716 *func_01B07D70(void);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 struct Chr;
-extern struct Chr *func_01B020D8(int);
+extern struct Chr *effect_target_get_handle(int);
 extern void op_chara_hsv(struct Chr *, void *, int, int, int, int);
 extern void func_01B07BB0(void *, int);
 struct Chr;
@@ -116,7 +116,7 @@ void func_01B01D28(void *a0)
         s1 = lerp_int(-40, t, 80);
     }
 
-    op_chara_hsv(func_01B020D8(-1), D_01B07ED8, s0, s2, s1, 0);
+    op_chara_hsv(effect_target_get_handle(-1), D_01B07ED8, s0, s2, s1, 0);
     if (s3->w5C8 <= 0) {
         effect_task_free(a0);
     }
@@ -138,5 +138,5 @@ void func_01B01E18(void)
     v0->blend = 0x48;
     v0->fix = 0;
     func_01B07BB0(v0, 0x1E);
-    Ch_TextureSetAnimTimer(func_01B020D8(-1), 0);
+    Ch_TextureSetAnimTimer(effect_target_get_handle(-1), 0);
 }

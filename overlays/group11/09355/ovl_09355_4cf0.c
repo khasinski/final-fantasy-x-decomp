@@ -4,7 +4,7 @@
 #include "vu0.h"
 extern int MsSetChrPos(int, P8Point *);
 
-extern int func_01B00DF8(int);
+extern int effect_target_get_chr_id(int);
 extern int effect_motion_seq_update(P8Motion *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(P8Task *);
@@ -26,7 +26,7 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
     int i;
     P8Task *t;
 
-    id = func_01B00DF8(a1);
+    id = effect_target_get_chr_id(a1);
     MsGetChrPos(id, (float *)&v00);
     copy_vec(&a0->origin, &v00);
     copy_vec(&a0->destination, a2);

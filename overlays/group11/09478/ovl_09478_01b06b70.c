@@ -29,11 +29,11 @@ extern void func_01B06B60(float *out);
 extern AnimatedParticleSlot *func_01B0F728(void);
 extern void func_01B0CFB8(ShapePlayer *, ShapeAnimation *);
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
-extern void func_01B09210(s32 a0, s32 a1, s32 a2, void *a3);
+extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, void *a3);
 extern void func_01B0F2A0(void *a0, s32 a1);
 extern void func_01B0F458(void *a0, s32 a1, s32 a2, float f12, float f13);
 
-extern void *func_01B08BB8(s32 a0);
+extern void *effect_target_get_handle(s32 a0);
 extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
 extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
 extern void Ch_TextureLoadClut(void *a0, s32 a1);
@@ -104,7 +104,7 @@ void ovl_09478_01b06d48(void)
 
     particle_mgr_start(D_01B101A8, s2, 5, 0, 0, 0, 0.006f);
     s2->rotation[1] = g->scene.heading;
-    func_01B09210(-1, 76, 0, s2->translation);
+    effect_target_get_bone_pos(-1, 76, 0, s2->translation);
 
     s2 = &g->scene.particles.poses[9];
     particle_mgr_start(D_01B101A8, s2, 9, 60, 0, 0, 0.03f);
@@ -138,7 +138,7 @@ void ovl_09478_01b06e90(void)
     u8 st140[0x40];           /* sp+0x140 */
     float v180[4];            /* sp+0x180 */
     Scene9478 *g = D_01B102F0;
-    void *s8 = func_01B08BB8(0);
+    void *s8 = effect_target_get_handle(0);
     Res300 *res;
     u64 *tex;
 

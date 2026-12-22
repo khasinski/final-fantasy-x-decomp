@@ -57,9 +57,9 @@
     "functions": 6,
     "discovered_code_bytes": 408,
     "syms": {
-      "func_01B017A0": "0x01B017A0",
-      "func_01B018B8": "0x01B018B8",
-      "func_01B01C80": "0x01B01C80"
+      "effect_target_get_handle": "0x01B017A0",
+      "effect_target_set_rot": "0x01B018B8",
+      "effect_target_get_height": "0x01B01C80"
     }
   }
 ]

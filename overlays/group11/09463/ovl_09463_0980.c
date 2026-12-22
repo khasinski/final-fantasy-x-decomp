@@ -22,9 +22,9 @@ extern void func_01B00D28(P8Task *);
 extern void func_01B00D58(P8Task *);
 extern void func_01B00E20(P8Task *);
 extern void func_01B01038(P8PObj *);
-extern float func_01B01308(s32);
-extern void func_01B01430(s32, float *, s32);
-extern float func_01B017A0(s32);
+extern float effect_target_get_yaw(s32);
+extern void effect_target_get_pos(s32, float *, s32);
+extern float effect_target_get_width(s32);
 extern void func_01B025B0(s32, s32, float, float, float);
 extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(s32);
@@ -62,22 +62,22 @@ s32 func_01B00980(void) {
     s6638->cfg = P8ParticleConfig(D_01B0C420, 0);
     particle_mgr_init(s6638, D_01B00040, D_01B067B0, 0x40000);
 
-    func_01B01430(-1, vec0, 0);
+    effect_target_get_pos(-1, vec0, 0);
     {
         float *pvec1 = vec1;
-        func_01B01430(0, pvec1, 0);
+        effect_target_get_pos(0, pvec1, 0);
         vec1[1] = vec0[1];
         vec3_dir_to_pitch_yaw(vec2, vec0, pvec1);
         vec2[0] = 0.0f;
         vec3[0] = 0.0f;
         vec3[1] = 0.0f;
-        vec3[2] = func_01B017A0(0);
+        vec3[2] = effect_target_get_width(0);
         vec3_add_rotated_offset(vec2, pvec1, vec3);
 
         n = (s32)(func_01B04C28(vec0, pvec1) / 3.0f);
         particle_mgr_start(s6638, &D_01B06680, 0, n + 3, 0.07f, 2, effect_apply_damage_all);
-        func_01B01430(-1, &D_01B06680.trans.v.x, 3);
-        D_01B06680.rot.v.y = func_01B01308(-1);
+        effect_target_get_pos(-1, &D_01B06680.trans.v.x, 3);
+        D_01B06680.rot.v.y = effect_target_get_yaw(-1);
         D_01B06680.trans.v.y -= 20.0f;
         D_01B06680.on_tick = func_01B01038;
 

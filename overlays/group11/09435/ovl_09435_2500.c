@@ -25,7 +25,7 @@ extern const P8MotCmd D_01B006D0[];
 extern P8Motion D_01B09228;
 
 extern void func_01B01790(Sub2500 *);
-extern void func_01B02BD8(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float angle_unwrap_signed(float, float);
 
@@ -42,7 +42,7 @@ void func_01B02500(Sub2500 *s)
         tbl = D_01B006D0;
     }
     effect_motion_seq_init(-1, &D_01B09228, tbl);
-    func_01B02BD8(-1, s->v7B0, 0);
+    effect_target_get_pos(-1, s->v7B0, 0);
     copy_vec4_a3(s->v7C0, s->v7A0);
     s->f964 = 0x1A;
     s->f960 = 0x1A;

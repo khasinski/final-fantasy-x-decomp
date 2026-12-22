@@ -28,8 +28,8 @@ extern Ovl09632State_1b58 *D_01B096A0;
 extern int D_01B09694;
 extern int D_01B09674;
 
-extern void func_01B02A10(int, float *, int);
-extern float func_01B028E8(int);
+extern void effect_target_get_pos(int, float *, int);
+extern float effect_target_get_yaw(int);
 extern void func_01B03C80(int, float *);
 extern void effect_target_make_scale_rot_mtx(int, float *, float *);
 extern void func_01B03778(int, int);
@@ -41,11 +41,11 @@ void func_01B01B58(void)
     float v1[4];
     Ovl09632State_1b58 *s = D_01B096A0;
 
-    func_01B02A10(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     copy_vec(v0, s->vecC10);
 
     v1[0] = 0.0f;
-    v1[1] = func_01B028E8(-1);
+    v1[1] = effect_target_get_yaw(-1);
     {
         float *dst = s->vecBD0;
         v1[2] = 0.0f;

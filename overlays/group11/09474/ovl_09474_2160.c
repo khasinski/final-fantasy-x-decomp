@@ -5,7 +5,7 @@ extern u8 D_01B0A400[];
 extern u8 D_01B0A420[];
 extern u8 D_01B0A2F8[];
 
-void *func_01B035F8(int a0);
+void *effect_target_get_handle(int a0);
 void func_01B04DF8(int a0);
 void func_01B04A20(int a0, int a1);
 void effect_motion_seq_end(void *a0, int a1);
@@ -17,7 +17,7 @@ void func_0029A890(void);
 
 void func_01B02160(void)
 {
-    Ch_Dispose(func_01B035F8(2));
+    Ch_Dispose(effect_target_get_handle(2));
     func_01B04DF8(0x3016);
     func_01B04A20(0, 0);
     func_01B04A20(-1, 0);

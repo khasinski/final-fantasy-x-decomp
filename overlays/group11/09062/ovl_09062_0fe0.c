@@ -26,7 +26,7 @@ extern void effect_apply_damage_all(P8PObj *);
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern float func_01B01ED0(int);
+extern float effect_target_get_ground_y(int);
 
 void ovl_09062_0fe0(ParticleProjectile *obj)
 {
@@ -83,7 +83,7 @@ void ovl_09062_0fe0(ParticleProjectile *obj)
     s->obj = obj;
     s->f24 = 0.0f;
     s->f28 = 0.15f;
-    s->f2C = func_01B01ED0(0) - 1.0f;
+    s->f2C = effect_target_get_ground_y(0) - 1.0f;
     s->f30 = 0.95f;
     s->f34 = 0.6f;
     s->f38 = op_random_p(1.0f);

@@ -3,7 +3,7 @@
 extern ParticleScene9351 *g_st_e828;
 extern void g_sym_2860(P8Task *);
 
-extern void g_fn_6698(int, int, int, void *);
+extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void g_fn_2ae0(BeamPath *, float *, float *, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -16,11 +16,11 @@ void func_01B02CE0(void)
     float *end;
     BlurTrack *blur;
 
-    g_fn_6698(-1, 17, 0, start);
+    effect_target_get_bone_pos(-1, 17, 0, start);
     end = scene->groundCopy;
     g_fn_2ae0(&scene->beams[0], start, end, 90.0f);
 
-    g_fn_6698(-1, 55, 0, start);
+    effect_target_get_bone_pos(-1, 55, 0, start);
     g_fn_2ae0(&scene->beams[1], start, end, -90.0f);
 
     effect_task_enqueue(effect_task_alloc(g_sym_2860));

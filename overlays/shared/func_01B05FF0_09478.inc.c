@@ -3,7 +3,7 @@ void SHARED_FN(void)
 {
     int i;
 
-    Ch_Dispose(g_fn_63e8(0));
+    Ch_Dispose(effect_target_get_handle(0));
     g_fn_7be8(0x3018);
     for (i = 1; i < g_cnt_aa8[1]; i++) {
         g_fn_7198(i);

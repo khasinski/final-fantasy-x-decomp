@@ -197,7 +197,7 @@
     "functions": 1,
     "discovered_code_bytes": 84,
     "syms": {
-      "func_01B01430": "0x01B01430"
+      "effect_target_get_handle": "0x01B01430"
     },
     "cflags": [
       "-O2"
@@ -250,8 +250,8 @@
     "functions": 1,
     "discovered_code_bytes": 144,
     "syms": {
-      "func_01B014C0": "0x01B014C0",
-      "func_01B015E8": "0x01B015E8",
+      "effect_target_get_yaw": "0x01B014C0",
+      "effect_target_get_pos": "0x01B015E8",
       "particle_mgr_start": "0x01B03F08",
       "g_mgr_7f50": "0x01B07F50",
       "g_slot_7a30": "0x01B07A30"
@@ -271,8 +271,8 @@
     "discovered_code_bytes": 188,
     "syms": {
       "func_01B00F10": "0x01B00F10",
-      "func_01B01430": "0x01B01430",
-      "func_01B01AE8": "0x01B01AE8"
+      "effect_target_get_handle": "0x01B01430",
+      "effect_target_get_opt_pos": "0x01B01AE8"
     },
     "cflags": [
       "-O2"
@@ -288,7 +288,7 @@
     "functions": 1,
     "discovered_code_bytes": 276,
     "syms": {
-      "func_01B01298": "0x01B01298",
+      "effect_targets_init_field": "0x01B01298",
       "effect_task_alloc": "0x01B03BA8",
       "effect_task_enqueue": "0x01B03D70",
       "particle_mgr_init": "0x01B03E30",
