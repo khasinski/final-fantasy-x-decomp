@@ -113,7 +113,7 @@ extern s32 MsEffectCheckMotion(s32);
 extern void MsEffectEndMotion(s32, s32);
 
 static __inline__ void call_8ed8(void *obj) { void *m = obj; func_01B08ED8(&m); }
-static __inline__ void call_f230(void *obj) { void *m = obj; func_01B0F230(&m); }
+static __inline__ void call_f230(void *obj) { void *m = obj; EgoListItm_unlink(&m); }
 
 typedef union {
     u8 *p;

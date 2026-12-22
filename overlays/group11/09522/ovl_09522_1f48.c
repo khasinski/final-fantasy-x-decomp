@@ -103,7 +103,7 @@ void ovl_09522_1f48(Ovl09522Ctx *a0)
 
     case 10000:
         arg10 = a0->w00;
-        fn_ovl_be88(&arg10);
+        EgoListItm_unlink(&arg10);
         s0->state = 20000;
         break;
     }

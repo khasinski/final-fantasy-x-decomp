@@ -23,7 +23,7 @@ extern int Sg_AccSetAlpha(int, int);
 extern void MsSetScreenInfo(int, int, int);
 extern int MsCameraFree(int id);
 extern void MsCameraSetRect(int h, int which, void *v);
-extern void func_01B183A8(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B064E8(TaskArg_09196 *s1)
 {
@@ -56,7 +56,7 @@ loop:
             MsCameraFree(s0->cam);
             t = s1->task;
             arg[0] = t;
-            func_01B183A8(arg);
+            EgoListItm_unlink(arg);
             return;
         }
         break;

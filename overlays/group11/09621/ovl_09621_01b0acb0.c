@@ -1,7 +1,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B0B138(void *);
+extern void EgoNode_detach(void *);
 extern void yiRenderDisable(int);
 extern void yiRenderEnable(int);
 extern void yiSetFogColor(void *);
@@ -16,7 +16,7 @@ void ovl_09621_01b0acb0(char **a0)
     int *v1;
 
     arg[0] = *a0;
-    func_01B0B138(arg);
+    EgoNode_detach(arg);
     p = *a0;
     v1 = vec1;
     src = p + 0x80;

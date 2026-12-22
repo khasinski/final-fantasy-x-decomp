@@ -1,6 +1,6 @@
 #include "model_node.h"
 
-void func_01B0FC98(void *a0);
+void EgoListItm_unlink(void *a0);
 
 void func_01B03E98(CharacterTask *task)
 {
@@ -77,7 +77,7 @@ top:
         }
         {
             void *arg = task->task;
-            func_01B0FC98(&arg);
+            EgoListItm_unlink(&arg);
         }
         s->state = 0x4E20;
         break;

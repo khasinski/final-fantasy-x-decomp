@@ -35,7 +35,7 @@ extern u8 D_01B0CB50[];
 extern void *D_01B0CB7C;
 
 extern float sceVu0InnerProduct(Vector, Vector);
-extern void func_01B03178(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B041E8(void *);
 extern void func_01B042C8(void *);
 extern void func_01B045A0(void *);
@@ -50,7 +50,7 @@ extern void func_01B09F40(void *);
 extern void func_01B0A7B0(void *);
 extern void func_01B048D0(void *);
 extern void func_01B047C8(void *);
-extern void func_01B0B808(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef union {
     struct { EgoTgts *pool; EgoNode *parent; int source, mode; u8 flags; u8 pad[3]; } init;
@@ -121,7 +121,7 @@ retry:
             stk.u.init.source = r5.i;
             stk.u.init.flags = (u8)r3.u;
             stk.u.init.mode = 0;
-            func_01B03178(a0);
+            EgoTgts_init(a0);
         }
 
         s0->bind.parent = (EgoNode *)r19;
@@ -622,7 +622,7 @@ retry:
         stk.m47c8 = D_01B01050;
         func_01B047C8(&stk.m47c8);
         stk.mb808 = task->node;
-        func_01B0B808(&stk.mb808);
+        EgoListItm_unlink(&stk.mb808);
         break;
     }
     effect->timer++;

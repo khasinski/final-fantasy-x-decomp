@@ -16,9 +16,9 @@ typedef struct {
 extern void *D_01B005A4;
 extern EgoNode D_01B00970, D_01B00988, D_01B009D0;
 extern void func_01B01F48(void *);
-extern void func_01B03238(NodeMessage *);
-extern void func_01B0EA00(void **);
-extern void func_01B0EE08(void **);
+extern void EgoTgts_init(NodeMessage *);
+extern void EgoTask_init(void **);
+extern void EgoTaskTag_push_back(void **);
 
 static __inline__ void set_parent(NodeMessage *msg, EgoNode *parent)
 {
@@ -35,12 +35,12 @@ void func_01B02470(Effect_09306 *effect)
         task[1] = callback;
         task[0] = effect;
         task[2] = effect;
-        func_01B0EA00(args);
+        EgoTask_init(args);
     }
 
     task[1] = effect;
     task[0] = &D_01B00970;
-    func_01B0EE08(task);
+    EgoTaskTag_push_back(task);
 
     {
         register void *data __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -57,6 +57,6 @@ void func_01B02470(Effect_09306 *effect)
         message.index = 0;
         message.active = active;
     }
-    func_01B03238(&message);
+    EgoTgts_init(&message);
     effect->state = 0;
 }

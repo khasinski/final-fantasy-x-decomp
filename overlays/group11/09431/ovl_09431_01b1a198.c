@@ -20,7 +20,7 @@ typedef struct {
     Data1a198 *data;
 } Arg1a198;
 
-extern void func_01B2CCF0(void **a0);
+extern void EgoListItm_unlink(void **a0);
 
 void ovl_09431_01b1a198(Arg1a198 *arg)
 {
@@ -64,7 +64,7 @@ void ovl_09431_01b1a198(Arg1a198 *arg)
             if (MsEffectCheckMotion(sub->obj) != 0) {
                 void *tmp;
                 tmp = arg->ctx0;
-                func_01B2CCF0(&tmp);
+                EgoListItm_unlink(&tmp);
                 data->state = 20000;
             }
             break;

@@ -3,7 +3,7 @@
 
 #include "ovl_resident.h"
 extern void fn_ovl_1870(void);
-extern void fn_ovl_a868(void *msg);
+extern void EgoTaskTag_init(void *msg);
 extern void fn_ovl_26b0(void *msg);
 extern void fn_ovl_1ce8(void *);
 
@@ -28,7 +28,7 @@ int ovl_09121_1e58(void) {
 
     g_ovl_ptr_004c = g_ovl_buf_end;
     m16 = g_ovl_dat_0750;
-    fn_ovl_a868(&m16);
+    EgoTaskTag_init(&m16);
 
     m0[0] = g_ovl_dat_0768;
     m0[1] = 0;

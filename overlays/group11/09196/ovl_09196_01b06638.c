@@ -39,8 +39,8 @@ extern u8 g_sym_0b18[];
 extern u8 g_sym_0b50[];
 
 extern void fn_01b064e8(void);
-extern void fn_01b18300(void *);
-extern void fn_01b18708(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void fn_01b11270(void *);
 extern void fn_01b13678(void *);
 extern void fn_01b14ac8(void *);
@@ -55,8 +55,8 @@ extern void Sg_AccSetAlpha(s32, s32);
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }
 
-DEF_CALL3(fn_01b18300)
-DEF_CALL2(fn_01b18708)
+DEF_CALL3(EgoTask_init)
+DEF_CALL2(EgoTaskTag_push_back)
 DEF_CALL2(fn_01b11270)
 DEF_CALL2(fn_01b13678)
 DEF_CALL3(fn_01b12fe0)
@@ -85,8 +85,8 @@ static __inline__ void call_fn_01b14ac8_x(Obj6638 *s0, void *a, void *b, void *c
 }
 
 void ovl_09196_01b06638(Obj6638 *s0, void *a1) {
-    call_fn_01b18300(s0, fn_01b064e8, s0);
-    call_fn_01b18708(g_sym_0b18, s0);
+    call_EgoTask_init(s0, fn_01b064e8, s0);
+    call_EgoTaskTag_push_back(g_sym_0b18, s0);
 
     s0->f20 = MsCameraGet(1, 1, 7);
     MsSetScreenInfo(0, 1, 0);

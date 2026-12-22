@@ -47,7 +47,7 @@ extern P8PppCfg *D_01B1055C;
 extern void func_01B04328(void *);
 extern void func_01B0E198(void *);
 struct AtelRumbleBank;
-extern void func_01B0F1F0(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B02F60(Msg2F60 *a0) {
     u8 pad00[0x10];
@@ -112,7 +112,7 @@ loop:
         break;
     case 10000:
         a40[0] = a0->p0;
-        func_01B0F1F0(a40);
+        EgoListItm_unlink(a40);
         *(s32 *)(s1 + 0x18) = 20000;
         break;
     }

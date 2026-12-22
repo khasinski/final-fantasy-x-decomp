@@ -191,7 +191,7 @@ state2:
 
 state10000:
     m1[0] = arg->p00;
-    func_01B10968(m1);
+    EgoListItm_unlink(m1);
     tmr = o->timer;
     o->state = 20000;
     goto done; /* DEBT(GOTO): manual switch dispatch; switch likely original */

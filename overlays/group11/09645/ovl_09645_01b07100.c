@@ -79,7 +79,7 @@ extern void func_01B12498(void *);
 extern void func_01B12460(void *);
 extern void func_01B0A900(void *);
 extern void func_01B0A7F8(void *);
-extern void func_01B13D60(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B07100(Arg7100 *a0) {
     Work7100 *s5 = a0->f04;
@@ -294,7 +294,7 @@ again:
         arg2 = p2830;
         func_01B0A7F8(&arg2);
         arg3 = a0->f00;
-        func_01B13D60(&arg3);
+        EgoListItm_unlink(&arg3);
         break;
     }
 }

@@ -134,7 +134,7 @@ extern void MsEffectEndMotion(int, int);
 extern void func_01B0A000(void *);
 extern void func_01B0B208(void *);
 extern void func_01B0B290(void *);
-extern void func_01B0B850(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B0B8B8(void *);
 extern void func_01B0C320(void *);
 extern void func_01B0C3D8(void *);
@@ -154,7 +154,7 @@ extern void func_01B10DA8(void *);
 extern void func_01B11C20(void *);
 extern void func_01B11C58(void *);
 extern void func_01B124C8(void *);
-extern void func_01B13520(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B09308(Arg9308 *arg)
 {
@@ -472,7 +472,7 @@ void func_01B09308(Arg9308 *arg)
         /* fallthrough */
     case 10000:
         p30 = &D_01B03470;
-        func_01B0B850(&p30);
+        EgoNode_detach(&p30);
         p34 = &D_01B03470;
         func_01B0B290(&p34);
         p38 = &D_01B033B0;
@@ -484,7 +484,7 @@ void func_01B09308(Arg9308 *arg)
         p44 = &D_01B03350;
         func_01B0C3D8(&p44);
         p48 = arg->p00;
-        func_01B13520(&p48);
+        EgoListItm_unlink(&p48);
         break;
     }
 }

@@ -17,7 +17,7 @@ extern u8 g_heap_b700[];
 extern u8 g_heap_1ce_b700[];
 
 extern void fn_ovl_1f30(void);
-extern void fn_ovl_c2f8(void *);
+extern void EgoTaskTag_init(void *);
 extern void fn_ovl_3488(void *);
 extern void fn_ovl_2878(void *);
 
@@ -31,7 +31,7 @@ int ovl_09387_28d8(void)
     fn_ovl_1f30();
     g_ovl_4c = g_heap_1ce_b700;
     arg10 = g_ovl_a30;
-    fn_ovl_c2f8(&arg10);
+    EgoTaskTag_init(&arg10);
 
     s0 = g_ovl_a48;
     arg0[0] = s0;

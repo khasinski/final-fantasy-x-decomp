@@ -7,7 +7,7 @@
 extern EgoClass D_01B05B00; /* EgoCamMat */
 extern void func_01B128B8(void *);
 extern void func_01B10B48(void *);
-extern void func_01B0BCE8(void *);
+extern void EgoNode_append_child(void *);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsEffectCameraGet(int, int, int);
 extern void MsCameraResetMove(int, int);
@@ -117,17 +117,17 @@ static __inline__ void init_battle_effect(ArgB708 *a0, int prepare)
             a2->p12C = p08;
             m[0] = s0;
             m[1] = s2;
-            func_01B0BCE8(mp);
+            EgoNode_append_child(mp);
         }
     }
 
     m[0] = s0;
     m[1] = s3;
-    func_01B0BCE8(m);
+    EgoNode_append_child(m);
 
     m[0] = s0;
     m[1] = s4;
-    func_01B0BCE8(m);
+    EgoNode_append_child(m);
 
     {
         void *p200 = s0->x200;

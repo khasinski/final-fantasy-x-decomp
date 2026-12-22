@@ -13,11 +13,11 @@ typedef struct {
     void *p8;
 } Arg8B10;
 
-extern void func_01B08D60(Arg8B10 *);
+extern void EgoNode_attach(Arg8B10 *);
 
 void func_01B08B10(register Arg8B10 *a)
 {
-    func_01B08D60(a);
+    EgoNode_attach(a);
     a->obj->p3C = a->p8;
     a->obj->f2C = 1.0f;
 }

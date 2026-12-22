@@ -36,8 +36,8 @@ extern void *g_PppCurrentHeapMgr;
 
 extern void func_01B0A578(void);
 extern void func_01B16E20(MsgDB18 *);
-extern void func_01B1B1C8(MsgDB18B *);
-extern void func_01B10D68(MsgDB18 *);
+extern void EgoTaskTag_run_tasks(MsgDB18B *);
+extern void EgoCtrl_visit(MsgDB18 *);
 
 int func_01B0DB18(void)
 {
@@ -56,15 +56,15 @@ int func_01B0DB18(void)
     func_01B16E20(&m0);
 
     m1.p0 = &D_01B00CD8;
-    func_01B1B1C8(&m1);
+    EgoTaskTag_run_tasks(&m1);
 
     m0.p0 = D_01B00CF0;
     m0.tag = D_01B0084C;
-    func_01B10D68(&m0);
+    EgoCtrl_visit(&m0);
 
     m0.p0 = &D_01B00D30;
     m0.tag = D_01B0084C;
-    func_01B10D68(&m0);
+    EgoCtrl_visit(&m0);
 
     if (D_01B00CD8.f10 & D_01B00CD0) {
         if (D_01B00D30.count == 0) {

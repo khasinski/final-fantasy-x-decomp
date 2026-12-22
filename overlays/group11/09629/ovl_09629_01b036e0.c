@@ -26,7 +26,7 @@ typedef struct Ctx36E0 {
     Obj36E0 *obj;
 } Ctx36E0;
 
-extern void g_fn_d0f8(void *);
+extern void EgoListItm_unlink(void *);
 extern void Sg_LightSetColor(s32, float *);
 extern void sceVu0InterVector(float *, float *, float *, float);
 extern s32 Sg_LightSetDir(s32, float *);
@@ -94,7 +94,7 @@ retry:
                 *(volatile float *)&o->fB4 = 0.0f;
                 *(volatile float *)&o->fB0 = 0.0f;
                 msg = ctx->p00;
-                g_fn_d0f8(&msg);
+                EgoListItm_unlink(&msg);
                 o->state = 20000;
             }
         }

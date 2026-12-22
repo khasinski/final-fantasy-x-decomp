@@ -278,7 +278,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
         m3c = D_01B00AC0;
         func_01B04120(&m3c);
         m40 = task->self;
-        func_01B0F230(&m40);
+        EgoListItm_unlink(&m40);
 
         break;
     }

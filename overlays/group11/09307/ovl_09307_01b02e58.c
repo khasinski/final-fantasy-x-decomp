@@ -26,9 +26,9 @@ extern Ovl09307Table D_01B00AC0;
 
 unsigned char MsGetChrEffectVariable(s32);
 void func_01B027F8(void *);
-void func_01B04010(void *);
-void func_01B0F188(void *);
-void func_01B0F590(void *);
+void EgoTgts_init(void *);
+void EgoTask_init(void *);
+void EgoTaskTag_push_back(void *);
 
 typedef struct {
     void *a;
@@ -45,7 +45,7 @@ static __inline__ void call_01B0F188(void *a, void *b, void *c)
     m[0] = a;
     m[1] = b;
     m[2] = c;
-    func_01B0F188(m);
+    EgoTask_init(m);
 }
 
 static __inline__ void call_01B0F590(void *a, void *b)
@@ -53,7 +53,7 @@ static __inline__ void call_01B0F590(void *a, void *b)
     void *m[2];
     m[0] = a;
     m[1] = b;
-    func_01B0F590(m);
+    EgoTaskTag_push_back(m);
 }
 
 static __inline__ void call_01B04010(void *a, void *b, s32 c, s32 d, u8 e)
@@ -64,7 +64,7 @@ static __inline__ void call_01B04010(void *a, void *b, s32 c, s32 d, u8 e)
     m.e = e;
     m.a = a;
     m.d = d;
-    func_01B04010(&m);
+    EgoTgts_init(&m);
 }
 
 void func_01B02E58(Ovl09307Work *a0)

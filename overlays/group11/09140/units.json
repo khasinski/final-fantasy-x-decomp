@@ -33,8 +33,8 @@
       "fn_ovl_ace8": "0x01B0ACE8",
       "fn_ovl_ad20": "0x01B0AD20",
       "fn_ovl_b590": "0x01B0B590",
-      "fn_ovl_c540": "0x01B0C540",
-      "fn_ovl_c948": "0x01B0C948"
+      "EgoTask_init": "0x01B0C540",
+      "EgoTaskTag_push_back": "0x01B0C948"
     },
     "cflags": [
       "-O2"

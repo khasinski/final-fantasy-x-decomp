@@ -51,7 +51,7 @@ extern void *D_01B0E3FC;
 
 extern int func_01B01BC8(u32);
 extern void func_01B06CB8(void *);
-extern void func_01B0D088(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09138_1f18(Task9138 *a0)
 {
@@ -178,7 +178,7 @@ void ovl_09138_1f18(Task9138 *a0)
             func_01B06CB8(p);
 
             p[12] = a0->w00;
-            func_01B0D088(&p[12]);
+            EgoListItm_unlink(&p[12]);
         }
         break;
     }

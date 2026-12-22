@@ -25,7 +25,7 @@ extern void func_01B107A0(void *);
 extern void func_01B12030(void *);
 extern void func_01B14760(void *);
 extern void func_01B14798(void *);
-extern void func_01B16060(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B063B8(TaskArg63B8 *s2) {
     EgoMessages6 args;
@@ -161,7 +161,7 @@ void func_01B063B8(TaskArg63B8 *s2) {
         m3C[0] = p1;
         func_01B0C280(m3C);
         m40[0] = s2->task;
-        func_01B16060(m40);
+        EgoListItm_unlink(m40);
         break;
     }
     }

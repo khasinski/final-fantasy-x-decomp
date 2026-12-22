@@ -6,16 +6,16 @@ int op_oef2_se_on(struct PtrHolder8 *se, int vol, int b);
 struct PtrHolder8;
 int op_oef2_se_3d_on(struct PtrHolder8 *ent, const void *a, int b);
 int op_oef2_se_3d_move(struct PtrHolder8 *ent, const void *a, int b);
-void func_01B0A640(EgoIter *it);
+void EgoNode_visit(EgoIter *it);
 
-void func_01B0A370(register EgoIter *it)
+void EgoSe_visit(register EgoIter *it)
 {
     EgoSe *obj = (EgoSe *)it->cur;
     EgoFloat4 pos;
     EgoIter m0;
     EgoIter m1;
 
-    func_01B0A640(it);
+    EgoNode_visit(it);
     if (!(it->done & 1)) {
         return;
     }

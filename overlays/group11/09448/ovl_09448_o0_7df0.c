@@ -3,7 +3,7 @@
 #include "model_light_fade.h"
 
 #include "ovl_resident.h"
-extern void func_01B08398(void *);
+extern void EgoNode_visit(void *);
 extern void func_01B084B8(void *);
 extern void yiSetFogColor(int *);
 
@@ -13,7 +13,7 @@ void func_01B07DF0(register EgoIter *it)
     int col[4] __attribute__((aligned(16)));
     int zero;
 
-    func_01B08398(it);
+    EgoNode_visit(it);
     if ((it->done & 1) == 0) {
         return;
     }

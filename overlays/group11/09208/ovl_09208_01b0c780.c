@@ -52,7 +52,7 @@ extern float MsGetChrWidth(int);
 extern void func_01B1BF88(void *);
 extern void func_01B1B718(void *);
 extern void func_01B1B6E0(void *);
-extern void func_01B1CFE0(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef struct {
     u8 *object;
@@ -227,7 +227,7 @@ case_21: {
 
 case_10000:
     m2[0] = a0->f00;
-    func_01B1CFE0(m2);
+    EgoListItm_unlink(m2);
 
 end_sw:
     s7->f30++;

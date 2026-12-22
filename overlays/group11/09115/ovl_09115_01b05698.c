@@ -30,7 +30,7 @@ extern u8 D_01B04E78[];
 
 extern void func_01B0DB08(void *);
 extern void func_01B094D8(void *);
-extern void func_01B118F0(void *);
+extern void EgoNdPart_free(void *);
 extern void func_01B117E8(void *);
 
 static __inline__ void p6_cfa0(void *a0, void *a1)
@@ -252,7 +252,7 @@ static __inline__ void p6_9270(void *a0, void *a1)
 static __inline__ void p6_118f0(void *a0)
 {
     void *msg = a0;
-    func_01B118F0(&msg);
+    EgoNdPart_free(&msg);
 }
 
 static __inline__ void p6_117e8(void *a0)
@@ -264,7 +264,7 @@ static __inline__ void p6_117e8(void *a0)
 static __inline__ void p6_127f0(void *a0)
 {
     void *msg = a0;
-    func_01B127F0(&msg);
+    EgoListItm_unlink(&msg);
 }
 
 void func_01B05698(OrbitTask *task)

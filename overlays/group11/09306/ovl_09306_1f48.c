@@ -85,7 +85,7 @@ extern void func_01B044F0(void *msg);
 extern void func_01B07648(void *msg);
 extern void func_01B080C8(void *msg);
 extern void func_01B0AA78(void *msg);
-extern void func_01B0EAA8(void *msg);
+extern void EgoListItm_unlink(void *msg);
 
 static __inline__ void init_particle_msg(void *data, void **q, float one, void *node)
 {
@@ -408,7 +408,7 @@ case_10000:
         msg38 = s0;
         func_01B03348(&msg38);
         msg3C = a0->p00;
-        func_01B0EAA8(&msg3C);
+        EgoListItm_unlink(&msg3C);
     }
 
 done:

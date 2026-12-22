@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern void fn_ovl_14e0(void);
-extern void fn_ovl_c768(void *);
+extern void EgoTaskTag_init(void *);
 extern void fn_ovl_2310(void *);
 extern void fn_ovl_7068(void *);
 extern void fn_ovl_83a0(void *);
@@ -34,7 +34,7 @@ int ovl_09135_19f0(void) {
     fn_ovl_14e0();
     g_ovl_p4c = g_ovl_buf_ca;
     m1 = g_ovl_dat_08a0;
-    fn_ovl_c768(&m1);
+    EgoTaskTag_init(&m1);
 
     m0[0] = g_ovl_obj_8b8;
     m0[1] = 0;

@@ -99,7 +99,7 @@ extern void op_et_bindeff_off(void *);
 extern void func_01B02C30(void *);
 extern void func_01B03580(void *);
 extern void func_01B03478(void *);
-extern void func_01B0A4B8(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09203_1858(OvlTask_09203_1858 *task)
 {
@@ -308,7 +308,7 @@ void ovl_09203_1858(OvlTask_09203_1858 *task)
         a34 = g_ae0;
         func_01B03478(&a34);
         a38 = task->w00;
-        func_01B0A4B8(&a38);
+        EgoListItm_unlink(&a38);
         break;
     }
     st->w2C++;

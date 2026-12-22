@@ -4,7 +4,7 @@
 
 #include "ovl_resident.h"
 extern void func_01B05680(void);
-extern void func_01B16DE8(void *);
+extern void EgoTaskTag_init(void *);
 extern void func_01B0CF88(void *);
 extern void func_01B0DDB8(void *);
 extern void func_01B0B7D8(void *);
@@ -59,10 +59,10 @@ s32 func_01B09AE0(void) {
     D_01B0004C = D_01DF2BE0;
 
     tmp0 = D_01B00B80;
-    func_01B16DE8(&tmp0);
+    EgoTaskTag_init(&tmp0);
 
     tmp1 = D_01B00B98;
-    func_01B16DE8(&tmp1);
+    EgoTaskTag_init(&tmp1);
 
     arg.p.a = D_01B00BB0;
     arg.p.b = 0;

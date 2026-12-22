@@ -11,11 +11,11 @@ void func_01B04D48(EffectBatch *s4, EgoStdMat *s5, EgoStdMat *s8, void *s7, EgoV
     args[0] = s4;
     args[1] = (void *)func_01B04B18;
     args[2] = s4;
-    func_01B0FBF0(args);
+    EgoTask_init(args);
 
     args[0] = D_01B00B80;
     args[1] = s4;
-    func_01B0FFF8(args);
+    EgoTaskTag_push_back(args);
 
     args[0] = &s4->origin;
     args[1] = D_01B00B98;

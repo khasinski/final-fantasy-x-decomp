@@ -15,11 +15,11 @@ extern HeapMgr D_01B106A0;
 extern u8 D_01B02068[];
 
 extern void func_01B02650(void);
-extern void func_01B0F608(void *);
+extern void EgoTaskTag_init(void *);
 extern void func_01B055B8(void *);
 extern void func_01B03208(void *);
 
-static __inline__ void call_f608(void *a) { void *m[1]; m[0] = a; func_01B0F608(m); }
+static __inline__ void call_f608(void *a) { void *m[1]; m[0] = a; EgoTaskTag_init(m); }
 static __inline__ void call_55b8(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; func_01B055B8(m); }
 
 int func_01B03260(void)

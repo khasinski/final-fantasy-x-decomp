@@ -633,7 +633,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
         st.m4 = &obj->actors[1];
         func_01B0F068(&st.m4);
         st.m5 = ctx->task;
-        func_01B16D00(&st.m5);
+        EgoListItm_unlink(&st.m5);
       }
       break;
     }

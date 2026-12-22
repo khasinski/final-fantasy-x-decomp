@@ -171,13 +171,13 @@ void func_01B03C58(TaskArg3C58 *a0)
         {
             int i;
             tmp30 = D_01B00CA0;
-            func_01B0C1A0(&tmp30);
+            EgoNdPart_free(&tmp30);
             tmp34 = D_01B00CA0;
             func_01B0C098(&tmp34);
             for (i = 0; i < 7; i++) {
                 /* DEBT(ORDER): D_01B005E4[i] flips addu $2,$16,$2 to addu $2,$2,$16. */
                 tmp38 = (void *)((i << 8) + (u32)D_01B005E4);
-                func_01B0C1A0(&tmp38);
+                EgoNdPart_free(&tmp38);
                 tmp3C = (void *)((i << 8) + (u32)D_01B005E4);
                 func_01B0C098(&tmp3C);
             }
@@ -231,7 +231,7 @@ void func_01B03C58(TaskArg3C58 *a0)
         break;
     case 10000:
         tmp40 = a0->p00;
-        func_01B0D0A0(&tmp40);
+        EgoListItm_unlink(&tmp40);
         break;
     }
     fp->cnt++;

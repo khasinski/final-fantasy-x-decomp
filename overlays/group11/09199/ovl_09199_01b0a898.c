@@ -9,10 +9,10 @@ void func_01B0A898(u8 *a0, int a1)
     m[0] = a0;
     m[2] = a0;
     m[1] = g_fn_cb;
-    g_fn_reg1(m);
+    EgoTask_init(m);
     m[1] = a0;
     m[0] = g_sym_0cd8;
-    g_fn_reg2(m);
+    EgoTaskTag_push_back(m);
     *(int *)(a0 + 0x1C) = a1;
     *(int *)(a0 + 0x2C) = 0;
     *(int *)(a0 + 0x18) = 0;

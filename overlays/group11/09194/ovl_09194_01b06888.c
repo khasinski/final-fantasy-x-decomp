@@ -252,7 +252,7 @@ void func_01B06888(TaskArg6888 *s2)
         m3C[0] = p1;
         func_01B0C990(m3C);
         m40[0] = s2->task;
-        func_01B16770(m40);
+        EgoListItm_unlink(m40);
         break;
     }
     }

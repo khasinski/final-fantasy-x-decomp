@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void func_01B07440(void *);
+extern void EgoNode_attach(void *);
 extern void func_01B073C0(void *, void *, void *);
 extern float func_01B07360(void *);
 extern float func_01B0C600(void *);
@@ -32,7 +32,7 @@ void func_01B06FE0(register Arg6FE0 *a0) {
 
     p0 = a0->unk00;
     p1 = a0->unk04;
-    func_01B07440(a0);
+    EgoNode_attach(a0);
     func_01B073C0(v0, a0->unk08, p1->unk20);
     v0[3] = func_01B07360(v0);
     v1[1] = -func_01B0C600(v0);

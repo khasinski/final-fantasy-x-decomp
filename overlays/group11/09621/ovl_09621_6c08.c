@@ -3,8 +3,8 @@
 #include "ovl_msg_types.h"
 #include "externs.h"
 extern void func_01B069D8(void *);
-extern void func_01B16A98(void *);
-extern void func_01B16EA0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 
 typedef struct {
@@ -30,12 +30,12 @@ void func_01B06C08(u8 *a0, void *a1, void *a2) {
     arg.p.a = a0;
     arg.p.b = (void *)func_01B069D8;
     arg.p.c = a0;
-    func_01B16A98(&arg.p);
+    EgoTask_init(&arg.p);
 
     f20 = 1.0f;
     arg.p.a = D_01B00B80;
     arg.p.b = a0;
-    func_01B16EA0(&arg.p);
+    EgoTaskTag_push_back(&arg.p);
 
     {
         u8 *bb0 = D_01B00BB0;

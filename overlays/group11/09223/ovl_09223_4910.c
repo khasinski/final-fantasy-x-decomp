@@ -47,14 +47,14 @@ void func_01B04910(Sub4910 *a0) {
     p->b = (void *)func_01B04768;
     arg.p.a = a0;
     arg.p.c = a0;
-    func_01B0BDC0(p);
+    EgoTask_init(p);
 
     {
         float f20 = 1.0f;
 
         arg.p.a = D_01B008B0;
         arg.p.b = a0;
-        func_01B0C1C8(p);
+        EgoTaskTag_push_back(p);
 
         *(volatile s16 *)&a0->unk20 = 0;
         {

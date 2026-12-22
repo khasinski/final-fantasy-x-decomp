@@ -13,7 +13,7 @@ typedef struct {
     Obj9557_09557_3250 *o;
 } TaskArg_09557_3250;
 
-extern void func_01B0F1F0(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B03250(TaskArg_09557_3250 *a)
 {
@@ -30,7 +30,7 @@ retry:
         {
             struct { u8 pad[0x10]; void *t; } s;
             s.t = a->p0;
-            func_01B0F1F0(&s.t);
+            EgoListItm_unlink(&s.t);
             o->state = 20000;
         }
         break;

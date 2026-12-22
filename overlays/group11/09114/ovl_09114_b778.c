@@ -1142,7 +1142,7 @@ void ovl_09114_b778(ArgB778 *update)
         m3.obj = p43b0;
         func_01B11278(&m3);
         m4.obj = update->node;
-        func_01B1D7E8(&m4);
+        EgoListItm_unlink(&m4);
         break;
     }
     }

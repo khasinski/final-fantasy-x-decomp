@@ -30,7 +30,7 @@ s32 func_01B09EC8(void) {
     func_01B05758();
 
     p = D_01B00B80;
-    func_01B16F40(&p);
+    EgoTaskTag_run_tasks(&p);
 
     arg.a = D_01B00970;
     arg.b = D_01B00CE0;
@@ -38,11 +38,11 @@ s32 func_01B09EC8(void) {
 
     arg.a = D_01B00BB0;
     arg.b = D_01B00CE0;
-    func_01B0D000(&arg);
+    EgoCtrl_visit(&arg);
 
     arg.a = D_01B00BF0;
     arg.b = D_01B00CE0;
-    func_01B0D000(&arg);
+    EgoCtrl_visit(&arg);
 
     {
         u32 flag = *(u32 *)(D_01B00B80 + 0x10) & 1;

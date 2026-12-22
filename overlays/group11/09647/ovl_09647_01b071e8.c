@@ -32,7 +32,7 @@ int func_01B071E8(void)
     func_01B04E08();
 
     m[0] = &D_01B00A60;
-    func_01B16460(m);
+    EgoTaskTag_run_tasks(m);
 
     ctx.node = D_01B00830;
     ctx.tick = D_01B00A74;
@@ -40,11 +40,11 @@ int func_01B071E8(void)
 
     ctx.node = D_01B00A78;
     ctx.tick = D_01B00A74;
-    func_01B0B428(&ctx);
+    EgoCtrl_visit(&ctx);
 
     ctx.node = &D_01B00AB8;
     ctx.tick = D_01B00A74;
-    func_01B0B428(&ctx);
+    EgoCtrl_visit(&ctx);
 
     if (D_01B00A60.f10 & D_01B00A58) {
         if (D_01B00AB8.f18 == 0) {

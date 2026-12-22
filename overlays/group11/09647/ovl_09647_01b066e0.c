@@ -32,8 +32,8 @@ extern u8 g_sym_0b30[];
 extern u8 g_sym_12e0[];
 
 extern void fn_01b063b8(void);
-extern void fn_01b15fb8(void *);
-extern void fn_01b163c0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void fn_01b08028(void *);
 extern void fn_01b0c1e0(void *);
 
@@ -41,8 +41,8 @@ extern void fn_01b0c1e0(void *);
 #define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
 
-DEF_CALL3(fn_01b15fb8)
-DEF_CALL2(fn_01b163c0)
+DEF_CALL3(EgoTask_init)
+DEF_CALL2(EgoTaskTag_push_back)
 DEF_CALL4(fn_01b08028)
 
 static __inline__ void call_fn_01b0c1e0(void *a, void *b, s32 c, u8 d) {
@@ -65,11 +65,11 @@ void ovl_09647_01b066e0(Obj66E0 *s0) {
     msg.p[0] = s0;
     msg.p[1] = (void *)fn_01b063b8;
     msg.p[2] = s0;
-    fn_01b15fb8(&msg);
+    EgoTask_init(&msg);
 
     msg.p[0] = g_sym_0a60;
     msg.p[1] = s0;
-    fn_01b163c0(&msg);
+    EgoTaskTag_push_back(&msg);
 
     s0->f1C = 0;
     msg.p[0] = s0->f20;

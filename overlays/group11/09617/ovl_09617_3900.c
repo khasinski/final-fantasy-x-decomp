@@ -11,7 +11,7 @@ extern void func_01B05728(void *);
 extern void func_01B09708(void *);
 extern void func_01B02DB0(void *, void *, void *);
 extern void func_01B0D9C0(void *);
-extern void func_01B0DB88(void *);
+extern void EgoNdPart_free(void *);
 extern void func_01B0DA80(void *);
 extern void func_01B04478(void *);
 extern void func_01B060B0(void *);
@@ -65,12 +65,12 @@ typedef struct {
     s32 f;
 } MsgDA30;
 
-static __inline__ void call_db88(void *p) { void *m = p; func_01B0DB88(&m); }
+static __inline__ void call_db88(void *p) { void *m = p; EgoNdPart_free(&m); }
 static __inline__ void call_da80(void *p) { void *m = p; func_01B0DA80(&m); }
 static __inline__ void call_4478(void *p) { void *m = p; func_01B04478(&m); }
 static __inline__ void call_60b0(void *p) { void *m = p; func_01B060B0(&m); }
 static __inline__ void call_5fa8(void *p) { void *m = p; func_01B05FA8(&m); }
-static __inline__ void call_ea88(void *p) { void *m = p; func_01B0EA88(&m); }
+static __inline__ void call_ea88(void *p) { void *m = p; EgoListItm_unlink(&m); }
 
 void func_01B03900(Ctx3900 *a0) {
     register u8 *r3 __asm__("$3"); /* DEBT(REG): pin $v1 across case 0/11 call setups to match ee-gcc register selection */

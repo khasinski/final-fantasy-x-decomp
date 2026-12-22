@@ -14,7 +14,7 @@ extern void func_01B09488(void *);
 extern void func_01B100E0(void *);
 extern void func_01B100A8(void *);
 extern void Sg_FadeOutW(s32);
-extern void func_01B10AA8(void *);
+extern void EgoNdPart_free(void *);
 extern void func_01B109A0(void *);
 extern void func_01B0AA70(void *);
 extern void func_01B0A968(void *);
@@ -247,7 +247,7 @@ retry:
                 if ((*(s32 *)(s + 0x6508) & 4) == 0) {
                     u8 *s0 = s + 0x6420;
                     tmp0 = s0;
-                    func_01B10AA8(&tmp0);
+                    EgoNdPart_free(&tmp0);
                     tmp1 = s0;
                     func_01B109A0(&tmp1);
                 }
@@ -267,7 +267,7 @@ retry:
             tmp3 = s0;
             func_01B0A968(&tmp3);
             tmp4 = a0->p00;
-            func_01B119A8(&tmp4);
+            EgoListItm_unlink(&tmp4);
             break;
         }
     }

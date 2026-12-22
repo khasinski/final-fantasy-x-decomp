@@ -16,7 +16,7 @@ extern void *D_01B17B84;
 extern void fn_01b12740(void *);
 extern int MsGetSummonerNum(int);
 extern void func_01B10348(void *);
-extern void func_01B16770(void *);
+extern void EgoListItm_unlink(void *);
 extern int g_sym_0680;
 extern unsigned char g_sym_0830[];
 extern unsigned char g_sym_0a48[];

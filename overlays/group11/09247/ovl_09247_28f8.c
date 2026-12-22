@@ -19,7 +19,7 @@ typedef struct {
 } Arg28F8;
 
 extern void MsEffectEndMotion(s32, int);
-extern void func_01B0E408(void **);
+extern void EgoListItm_unlink(void **);
 
 void func_01B028F8(Arg28F8 *a)
 {
@@ -35,7 +35,7 @@ void func_01B028F8(Arg28F8 *a)
         sub = o->sub;
         MsEffectEndMotion(sub->p54, 6);
         tmp = a->p00;
-        func_01B0E408(&tmp);
+        EgoListItm_unlink(&tmp);
     }
 }
 
@@ -46,11 +46,11 @@ void func_01B02970(Obj28F8 *o, Sub28F8 *sub)
     args[0] = o;
     args[1] = (void *)func_01B028F8;
     args[2] = o;
-    func_01B0E360(args);
+    EgoTask_init(args);
 
     args[0] = D_01B00C20;
     args[1] = o;
-    func_01B0E768(args);
+    EgoTaskTag_push_back(args);
 
     o->sub = sub;
     MsEffectSetMotion(sub->p54, 0xB2);

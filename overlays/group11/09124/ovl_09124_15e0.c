@@ -1,7 +1,7 @@
 #include "externs.h"
 typedef unsigned char u8;
 extern void fn_ovl_1130(void);
-extern void fn_ovl_a010(void *);
+extern void EgoTaskTag_init(void *);
 extern void fn_ovl_1e58(void *);
 extern void fn_sys_2b4980(void *);
 extern void *fn_sys_2b49a0(void *, int, int);
@@ -24,7 +24,7 @@ int ovl_09124_15e0(void) {
     fn_ovl_1130();
     g_ovl_ptr_4c = g_ovl_dat_1d90bb0;
     m1 = g_ovl_dat_850;
-    fn_ovl_a010(&m1);
+    EgoTaskTag_init(&m1);
     m0[0] = g_ovl_dat_868;
     m0[1] = 0;
     fn_ovl_1e58(m0);

@@ -116,10 +116,10 @@ extern void func_01B03AE0(Pkt27D8 *);
 extern void func_01B03BA8(Pkt27D8 *);
 extern void func_01B04178(Pkt27D8 *);
 extern void func_01B042B8(void **);
-extern void func_01B04688(void **);
+extern void EgoNode_detach(void **);
 extern void func_01B047A0(Pkt27D8 *);
 extern void func_01B04AE0(Pkt27D8 *);
-extern void func_01B04E38(Pkt27D8 *);
+extern void EgoTgts_init(Pkt27D8 *);
 extern void func_01B09188(Pkt27D8 *);
 extern void func_01B09658(Pkt27D8 *);
 extern void func_01B0A0C8(Pkt27D8 *);
@@ -132,8 +132,8 @@ extern void func_01B0DA60(Pkt27D8 *);
 extern void func_01B0DA98(Pkt27D8 *);
 extern void func_01B0E308(Pkt27D8 *);
 extern void func_01B0E358(void **);
-extern void func_01B0E460(void **);
-extern void func_01B0F360(void **);
+extern void EgoNdPart_free(void **);
+extern void EgoListItm_unlink(void **);
 void func_01B027D8(Ctx27D8 *ctx)
 {
     register void *r2_18_1 __asm__("$18");
@@ -166,7 +166,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       p.w[2].i = D_01B005F4;
       p.w[3].i = 0;
       p.w[4].b[0] = 1;
-      func_01B04E38(&p);
+      EgoTgts_init(&p);
       st->state = 10;
 
     case 10:
@@ -561,12 +561,12 @@ void func_01B027D8(Ctx27D8 *ctx)
       if (!(p_1e40->flags & 4))
       {
         d2 = p_1e40;
-        func_01B0E460(&d2);
+        EgoNdPart_free(&d2);
       }
       d3 = p_1e40;
       func_01B0E358(&d3);
       d4 = p_1a30;
-      func_01B04688(&d4);
+      EgoNode_detach(&d4);
       d5 = p_1a30;
       func_01B042B8(&d5);
       MsEffectEndMotion(D_01B005F8, 0);
@@ -671,7 +671,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p.w[5].i = 4;
         func_01B0E308(&p);
         d7 = p_1a30;
-        func_01B04688(&d7);
+        EgoNode_detach(&d7);
         d8 = p_1a30;
         func_01B042B8(&d8);
         p.w[0].p = D_01B00A88;
@@ -697,7 +697,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       break;
     }
       d9 = ctx->w00;
-      func_01B0F360(&d9);
+      EgoListItm_unlink(&d9);
       break;
 
   }

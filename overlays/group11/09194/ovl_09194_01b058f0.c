@@ -103,7 +103,7 @@ extern void MsScreenOffset(float, float);
 extern float MsGetChrGround(s32);
 extern int MsGetChrMotionLevel(int);
 
-extern void func_01B07E50(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B08390(void *);
 extern void func_01B08538(void *);
 extern void func_01B0BF88(void *);
@@ -345,9 +345,9 @@ retry:
             m34[0] = &D_01B00D10;
             func_01B08538(m34);
             m38[0] = &D_01B01550;
-            func_01B07E50(m38);
+            EgoNode_detach(m38);
             m3C[0] = arg0[0];
-            func_01B16770(m3C);
+            EgoListItm_unlink(m3C);
         }
         break;
     case 100: {
@@ -484,9 +484,9 @@ retry:
             m40[0] = &D_01B00D10;
             func_01B08538(m40);
             m44[0] = &D_01B01550;
-            func_01B07E50(m44);
+            EgoNode_detach(m44);
             m48[0] = arg0[0];
-            func_01B16770(m48);
+            EgoListItm_unlink(m48);
         }
         break;
     }

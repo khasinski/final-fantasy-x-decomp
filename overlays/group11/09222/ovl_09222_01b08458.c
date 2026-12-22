@@ -34,7 +34,7 @@ typedef struct {
     float f14;
 } St8458;
 
-extern void func_01B08AA0(Msg8458 *);
+extern void EgoNode_attach(Msg8458 *);
 extern void func_01B08A60(float *, void *, u8 *);
 extern float func_01B08A00(float *);
 extern float func_01B0EB20(float *);
@@ -53,7 +53,7 @@ void func_01B08458(register Msg8458 *s0)
     (void)pad08;
     (void)pad80;
 
-    func_01B08AA0(s0);
+    EgoNode_attach(s0);
     func_01B08A60(v70, s0->p08, p + 0x20);
     st.f0C = func_01B08A00(v70);
     st.f14 = -func_01B0EB20(v70);

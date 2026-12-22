@@ -62,10 +62,10 @@ extern Fade_09489_3370 D_01B00B40;
 extern VectorNode_09489_3370 D_01B01140[2];
 extern ComponentTransformNode D_01B008D0, D_01B01270;
 extern AnimationNode D_01B013C0[2];
-extern void func_01B043D0(void *), func_01B093D8(void *), func_01B0BE50(void *), func_01B0BE18(void *),
+extern void EgoTgts_init(void *), func_01B093D8(void *), func_01B0BE50(void *), func_01B0BE18(void *),
     func_01B08720(void *), func_01B040A0(void *), func_01B0C6C0(void *), func_01B08850(void *),
     func_01B0A560(void *), func_01B042A8(void *), func_01B08930(void *),
-    func_01B0D718(void *), func_01B04368(void *), func_01B04118(void *);
+    EgoListItm_unlink(void *), EgoNode_detach(void *), func_01B04118(void *);
 extern int MsSetChrTransparent(int id, float f, int b), MsSetChrVisible(int a, int b);
 extern int MsGetDamageInfo(int, int, int *, int *, int *), MsEffectCheckMotion(int v);
 extern void MsEffectEndMotion(int id, int value), MsEffectPlayEndMotion(int);
@@ -74,8 +74,8 @@ extern u8 *MsGetBattleList(int, int *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
-DEF_CALL1(func_01B0D718)
-DEF_CALL1(func_01B04368)
+DEF_CALL1(EgoListItm_unlink)
+DEF_CALL1(EgoNode_detach)
 DEF_CALL1(func_01B04118)
 DEF_CALL2(func_01B093D8)
 DEF_CALL2(func_01B08720)
@@ -88,7 +88,7 @@ typedef union {
 } Word;
 
 #define SHARED_FN start_group
-#define SHARED_S1 func_01B043D0
+#define SHARED_S1 EgoTgts_init
 #include "shared/start_group_09150.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -315,12 +315,12 @@ again:
             break;
         D_01B00B40.targetColor[0] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[2] = D_01B00B40.targetAmbient[0] = D_01B00B40.targetAmbient[1] = D_01B00B40.targetAmbient[2] = D_01B00B40.targetAmbient[3] = 1;
         restore_light(&D_01B00B40, 0, 0.05f, 1);
-        call_func_01B04368(&D_01B01210);
+        call_EgoNode_detach(&D_01B01210);
         call_func_01B04118(&D_01B01210);
         s->state = 10000;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 10000:
-        call_func_01B0D718(u->node);
+        call_EgoListItm_unlink(u->node);
         break;
     }
     s->frame++;

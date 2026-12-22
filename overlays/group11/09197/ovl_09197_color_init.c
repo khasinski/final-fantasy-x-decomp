@@ -12,7 +12,7 @@ typedef struct {
 } EgoBgAmb;
 
 extern EgoClass D_01B08CF0; /* EgoBgAmb */
-extern void func_01B0C720(EgoBgAmb **);
+extern void EgoNode_attach(EgoBgAmb **);
 
 /* DEBT(REG): the original helper uses $2 to broadcast 128.0f
  * as the intensity to a float color and its packed integer counterpart. */
@@ -36,7 +36,7 @@ void func_01B0C320(EgoBgAmb **command)
 
     (*command)->klass = &D_01B08CF0;
     effect = *command;
-    func_01B0C720(command);
+    EgoNode_attach(command);
     /* DEBT(FAKE): INIT_COLORS supplies the handwritten lui sequence at this use. */
     INIT_COLORS(effect->startColor, effect->endColor, packed);
     yiSetColorOffset(packed);

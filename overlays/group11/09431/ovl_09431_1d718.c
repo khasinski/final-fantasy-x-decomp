@@ -17,7 +17,7 @@ extern void func_01B28DB8(void *);
 extern void func_01B28D10(void *);
 extern void func_01B26338(void *);
 extern void func_01B26240(void *);
-extern void func_01B2CCF0(void *);
+extern void EgoListItm_unlink(void *);
 extern void func_01B2CCC8(void *);
 
 /* Group 11 effect overlays are loaded at this address. */
@@ -292,7 +292,7 @@ again:
             drop[9] = effect + 0x180;
             func_01B278C0(&drop[9]);
             drop[10] = ctx->node;
-            func_01B2CCF0(&drop[10]);
+            EgoListItm_unlink(&drop[10]);
             drop[11] = ctx->node;
             func_01B2CCC8(&drop[11]);
             obj->state = 0x2000;

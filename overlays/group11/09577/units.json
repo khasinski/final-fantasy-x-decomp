@@ -201,7 +201,7 @@
     "functions": 1,
     "discovered_code_bytes": 88,
     "syms": {
-      "func_01B12568": "0x01B12568"
+      "EgoNode_attach": "0x01B12568"
     },
     "container_layouts": [
       {
@@ -209,7 +209,7 @@
         "text_start": "0x01B12320",
         "text_end": "0x01B12378",
         "syms": {
-          "func_01B12568": "0x01B12568"
+          "EgoNode_attach": "0x01B12568"
         }
       },
       {
@@ -217,7 +217,7 @@
         "text_start": "0x01B10D78",
         "text_end": "0x01B10DD0",
         "syms": {
-          "func_01B12568": "0x01B10FC0"
+          "EgoNode_attach": "0x01B10FC0"
         }
       }
     ]
@@ -235,8 +235,8 @@
       "D_01B00B00": "0x01B00B00",
       "D_01B00B30": "0x01B00B30",
       "func_01B06218": "0x01B06218",
-      "func_01B17540": "0x01B17540",
-      "func_01B17948": "0x01B17948"
+      "EgoTask_init": "0x01B17540",
+      "EgoTaskTag_push_back": "0x01B17948"
     }
   },
   {
@@ -253,7 +253,7 @@
       "D_01B05B00": "0x01B05B00",
       "func_01B128B8": "0x01B128B8",
       "func_01B10B48": "0x01B10B48",
-      "func_01B0BCE8": "0x01B0BCE8"
+      "EgoNode_append_child": "0x01B0BCE8"
     },
     "container_layouts": [
       {
@@ -264,7 +264,7 @@
           "D_01B05B00": "0x01B05B00",
           "func_01B128B8": "0x01B128B8",
           "func_01B10B48": "0x01B10B48",
-          "func_01B0BCE8": "0x01B0BCE8"
+          "EgoNode_append_child": "0x01B0BCE8"
         }
       },
       {
@@ -275,7 +275,7 @@
           "D_01B05B00": "0x01B05CF0",
           "func_01B128B8": "0x01B0FEF0",
           "func_01B10B48": "0x01B0E1B0",
-          "func_01B0BCE8": "0x01B09350"
+          "EgoNode_append_child": "0x01B09350"
         }
       }
     ]
@@ -334,7 +334,7 @@
       "fn_01b13678": "0x01B128B8",
       "fn_01b13c30": "0x01B12E70",
       "fn_01b14ac8": "0x01B13D08",
-      "fn_01b183a8": "0x01B175E8"
+      "EgoListItm_unlink": "0x01B175E8"
     },
     "container_layouts": [
       {
@@ -386,7 +386,7 @@
           "fn_01b13678": "0x01B128B8",
           "fn_01b13c30": "0x01B12E70",
           "fn_01b14ac8": "0x01B13D08",
-          "fn_01b183a8": "0x01B175E8"
+          "EgoListItm_unlink": "0x01B175E8"
         }
       }
     ]
@@ -470,8 +470,8 @@
       "func_01B15CE8": "0x01B15CE8",
       "func_01B15D20": "0x01B15D20",
       "func_01B16590": "0x01B16590",
-      "func_01B166E8": "0x01B166E8",
-      "func_01B175E8": "0x01B175E8"
+      "EgoNdPart_free": "0x01B166E8",
+      "EgoListItm_unlink": "0x01B175E8"
     }
   },
   {

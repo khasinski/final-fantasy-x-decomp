@@ -29,11 +29,11 @@ void func_01B04628(u8 *a0, void *a1, void *a2, s32 a3) {
     arg.p.a = a0;
     arg.p.b = (void *)func_01B043D8;
     arg.p.c = a0;
-    func_01B0BDC0(&arg.p);
+    EgoTask_init(&arg.p);
 
     arg.p.a = D_01B008B0;
     arg.p.b = a0;
-    func_01B0C1C8(&arg.p);
+    EgoTaskTag_push_back(&arg.p);
 
     *(s16 *)(a0 + 0x1C) = 0;
     *(float *)(a0 + 0x18) = 0.0f;

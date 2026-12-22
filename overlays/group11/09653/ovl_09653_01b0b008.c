@@ -49,7 +49,7 @@ extern void func_01B0E2E0(CameraPosition *);
 extern void func_01B0E430(CameraRange *);
 extern void func_01B0E4C0(CameraInit *);
 extern void func_01B0E5D0(void *);
-extern void func_01B0EBD0(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B11078(void *);
 extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B13E88(ModelLightInit *);
@@ -537,11 +537,11 @@ next_chr:
         void *mA4 = p5310;
         void *mA8;
         void *mAC;
-        func_01B0EBD0(&mA4);
+        EgoNode_detach(&mA4);
         mA8 = p5310;
         func_01B0E5D0(&mA8);
         mAC = s0->p0;
-        func_01B1A390(&mAC);
+        EgoListItm_unlink(&mAC);
         break;
     }
     }

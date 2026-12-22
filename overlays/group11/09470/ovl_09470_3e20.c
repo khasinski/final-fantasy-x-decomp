@@ -23,9 +23,9 @@ typedef struct {
 } Obj8B8;
 
 extern void func_1B03438(void);
-extern void func_1B0F250(CallArg1 *);
+extern void EgoTaskTag_run_tasks(CallArg1 *);
 extern void func_1B0BD20(CallArg0 *);
-extern void func_1B05728(CallArg0 *);
+extern void EgoCtrl_visit(CallArg0 *);
 
 extern s32 D_01B00044;
 extern u32 D_01B00048;
@@ -51,16 +51,16 @@ s32 ovl_09470_3e20(void)
     func_1B03438();
     D_01B00894++;
     c1.p00 = &D_01B00880;
-    func_1B0F250(&c1);
+    EgoTaskTag_run_tasks(&c1);
     c0.p00 = &D_01B00670;
     c0.b05 = D_01B00894;
     func_1B0BD20(&c0);
     c0.p00 = &D_01B00898;
     c0.b05 = D_01B00894;
-    func_1B05728(&c0);
+    EgoCtrl_visit(&c0);
     c0.p00 = &D_01B008B8;
     c0.b05 = D_01B00894;
-    func_1B05728(&c0);
+    EgoCtrl_visit(&c0);
     if ((D_01B00880.w10 & 1) && D_01B008B8.h18 == 0) {
         MsEffectTerminate(D_01B004B4);
     }

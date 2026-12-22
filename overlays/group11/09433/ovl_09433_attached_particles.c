@@ -25,7 +25,7 @@ extern float D_01B00850[16];
 extern float eff_sin_t[4096];
 
 extern void func_01B041C8(EgoReservation *arg);
-extern void func_01B04B40(EgoNode **arg);
+extern void EgoNode_detach(EgoNode **arg);
 
 /* 05AB8 forwards this record to 07D88, which requests the joint origin from character->chr. */
 typedef struct {
@@ -210,7 +210,7 @@ void func_01B04380(EgoIter *arg)
             }
         } else if (st->live == 0) {
             kill_arg = &st->ring.node;
-            func_01B04B40(&kill_arg);
+            EgoNode_detach(&kill_arg);
             return;
         }
 

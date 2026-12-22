@@ -3,8 +3,8 @@
 extern u8 D_01B00B80[];
 extern u8 D_01B089B8[];
 
-extern void func_01B16A98(void *);
-extern void func_01B16EA0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B09A60(u8 *s0, s32 s2, s32 s1)
 {
@@ -17,10 +17,10 @@ void func_01B09A60(u8 *s0, s32 s2, s32 s1)
     m.a = s0;
     m.b = D_01B089B8;
     m.c = s0;
-    func_01B16A98(&m);
+    EgoTask_init(&m);
     m.a = D_01B00B80;
     m.b = s0;
-    func_01B16EA0(&m);
+    EgoTaskTag_push_back(&m);
     *(s32 *)(s0 + 0x1400) = s1;
     *(s32 *)(s0 + 0x570) = s2;
     *(s32 *)(s0 + 0x1C) = 0;

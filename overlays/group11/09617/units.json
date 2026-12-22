@@ -7,7 +7,7 @@
     "functions": 1,
     "src": "ovl_09617_01b02cd8.c",
     "syms": {
-      "func_01B0EA88": "0x01B0EA88"
+      "EgoListItm_unlink": "0x01B0EA88"
     },
     "text_end": "0x01B02DB0",
     "text_start": "0x01B02CD8"
@@ -26,8 +26,8 @@
       "D_01B00B00": "0x01B00B00",
       "D_01B00B18": "0x01B00B18",
       "func_01B02EE0": "0x01B02EE0",
-      "func_01B0E9E0": "0x01B0E9E0",
-      "func_01B0EDE8": "0x01B0EDE8",
+      "EgoTask_init": "0x01B0E9E0",
+      "EgoTaskTag_push_back": "0x01B0EDE8",
       "func_01B08CA8": "0x01B08CA8",
       "func_01B05B50": "0x01B05B50",
       "func_01B09DA0": "0x01B09DA0",
@@ -74,8 +74,8 @@
     "functions": 1,
     "syms": {
       "func_01B02CD8": "0x01B02CD8",
-      "func_01B0E9E0": "0x01B0E9E0",
-      "func_01B0EDE8": "0x01B0EDE8",
+      "EgoTask_init": "0x01B0E9E0",
+      "EgoTaskTag_push_back": "0x01B0EDE8",
       "func_01B08CA8": "0x01B08CA8",
       "func_01B0AA58": "0x01B0AA58",
       "func_01B0DA30": "0x01B0DA30",
@@ -98,8 +98,8 @@
     "functions": 1,
     "syms": {
       "func_01B03310": "0x01B03310",
-      "func_01B0E9E0": "0x01B0E9E0",
-      "func_01B0EDE8": "0x01B0EDE8",
+      "EgoTask_init": "0x01B0E9E0",
+      "EgoTaskTag_push_back": "0x01B0EDE8",
       "func_01B08CA8": "0x01B08CA8",
       "func_01B05610": "0x01B05610",
       "func_01B09DA0": "0x01B09DA0",
@@ -126,7 +126,7 @@
       "func_001CE050": "0x001CE050",
       "func_01B05A70": "0x01B05A70",
       "func_001CE2F0": "0x001CE2F0",
-      "func_01B0EA88": "0x01B0EA88",
+      "EgoListItm_unlink": "0x01B0EA88",
       "D_01B00710": "0x01B00710"
     }
   },
@@ -156,7 +156,7 @@
       "func_01B0D188": "0x01B0D188",
       "func_001C5E90": "0x001C5E90",
       "func_001CE2F0": "0x001CE2F0",
-      "func_01B0EA88": "0x01B0EA88",
+      "EgoListItm_unlink": "0x01B0EA88",
       "D_01B008F0": "0x01B008F0",
       "D_01B00B14": "0x01B00B14",
       "D_01B00B18": "0x01B00B18",
@@ -195,12 +195,12 @@
       "func_01B02DB0": "0x01B02DB0",
       "func_01B0D9C0": "0x01B0D9C0",
       "func_001C5E90": "0x001C5E90",
-      "func_01B0DB88": "0x01B0DB88",
+      "EgoNdPart_free": "0x01B0DB88",
       "func_01B0DA80": "0x01B0DA80",
       "func_01B04478": "0x01B04478",
       "func_01B060B0": "0x01B060B0",
       "func_01B05FA8": "0x01B05FA8",
-      "func_01B0EA88": "0x01B0EA88",
+      "EgoListItm_unlink": "0x01B0EA88",
       "D_01B00B18": "0x01B00B18",
       "D_01B00B38": "0x01B00B38",
       "D_01B00860": "0x01B00860",

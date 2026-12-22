@@ -85,7 +85,7 @@ extern void func_01B04B00(void *), func_01B06670(void *), func_01B0A0C8(void *),
     func_01B09410(void *), func_01B09540(void *), func_01B0B250(void *), func_01B0D3B0(void *),
     func_01B05E90(void *), func_01B04DC8(void *), func_01B06280(void *), func_01B04FF8(void *),
     func_01B04128(void *), func_01B04680(void *), func_01B04888(void *), func_01B048D8(void *),
-    func_01B09620(void *), func_01B04DB0(void *), func_01B0E408(void *);
+    func_01B09620(void *), func_01B04DB0(void *), EgoListItm_unlink(void *);
 extern void func_01B02970(void *, Actor *);
 extern void func_01B02CB8(Child_09247_summon_scene *, float *, int, Actor **, int);
 extern void func_01B02720(void *, VectorNode_09247_summon_scene *, Rotation *);
@@ -98,7 +98,7 @@ struct Oef2Hdr;
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 DEF_CALL1(func_01B04DB0)
-DEF_CALL1(func_01B0E408)
+DEF_CALL1(EgoListItm_unlink)
 DEF_CALL2(func_01B0A0C8)
 DEF_CALL2(func_01B0A598)
 DEF_CALL2(func_01B06600)
@@ -487,7 +487,7 @@ void func_01B02F90(Update_09247_summon_scene *update)
         break;
     case 10001:
         if (s->frame >= 3)
-            call_func_01B0E408(update->node);
+            call_EgoListItm_unlink(update->node);
         break;
     }
     s->frame++;

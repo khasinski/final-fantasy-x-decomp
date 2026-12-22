@@ -12,8 +12,8 @@ typedef struct {
 
 extern u8 D_01B00790[];
 extern void func_01B01828(void *);
-extern void func_01B0A1E8(void *);
-extern void func_01B0A5F0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 static __inline__ void call_a1e8(void *a0, void *a1, void *a2)
 {
@@ -21,7 +21,7 @@ static __inline__ void call_a1e8(void *a0, void *a1, void *a2)
     m[0] = a0;
     m[1] = a1;
     m[2] = a2;
-    func_01B0A1E8(m);
+    EgoTask_init(m);
 }
 
 static __inline__ void call_a5f0(void *a0, void *a1)
@@ -29,7 +29,7 @@ static __inline__ void call_a5f0(void *a0, void *a1)
     void *m[2];
     m[0] = a0;
     m[1] = a1;
-    func_01B0A5F0(m);
+    EgoTaskTag_push_back(m);
 }
 
 void func_01B01AC8(Ovl9354Eff *eff)

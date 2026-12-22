@@ -60,7 +60,7 @@ extern u8 D_01B009E0[];
 
 int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 extern void func_01B04A78(void *msg);
-extern void func_01B04C48(void *msg);
+extern void EgoNode_detach(void *msg);
 
 void ovl_09629_01b04a80(Ctx4A80 *a0)
 {
@@ -127,7 +127,7 @@ void ovl_09629_01b04a80(Ctx4A80 *a0)
 
         if (s1->hA4 & 0x10) {
             msg1 = s1;
-            func_01B04C48(&msg1);
+            EgoNode_detach(&msg1);
             msg2 = s1;
             func_01B04A78(&msg2);
         }

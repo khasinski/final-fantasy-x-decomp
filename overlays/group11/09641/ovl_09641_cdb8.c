@@ -26,7 +26,7 @@ extern u8 D_01C072E0[];
 extern u8 D_01D072E0[];
 
 extern void func_01B0B460(void);
-extern void func_01B18F80(void *);
+extern void EgoTaskTag_init(void *);
 extern void func_01B0EC00(void *);
 struct Oef2Hdr;
 extern int MsSetChrVisibleAppear(s32, s32);
@@ -50,9 +50,9 @@ s32 func_01B0CDB8(void) {
     D_01B0004C = D_01D072E0 + 0x5190;
 
     sp10 = D_01B00F40;
-    func_01B18F80(&sp10);
+    EgoTaskTag_init(&sp10);
     sp14 = D_01B00F58;
-    func_01B18F80(&sp14);
+    EgoTaskTag_init(&sp14);
 
     msg.p0 = D_01B00F70;
     msg.p4 = 0;

@@ -24,8 +24,8 @@ typedef struct {
 } Work9662_09662;
 
 extern void fn_ovl_38b8(void);
-extern void fn_ovl_d9c8(void *);
-extern void fn_ovl_ddd0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void fn_ovl_c1a8(void *);
 extern void fn_ovl_c170(void *);
 
@@ -51,13 +51,13 @@ void ovl_09662_3cc8(Work9662_09662 *w, void *target, float scale)
         p[0] = w;
         p[2] = w;
         p[1] = v0_;
-        fn_ovl_d9c8(p);
+        EgoTask_init(p);
     }
 
     c99 = 0.99f;
     p[0] = g_ovl_dat_8b0;
     p[1] = w;
-    fn_ovl_ddd0(p);
+    EgoTaskTag_push_back(p);
 
     c10 = 10.0f;
     p8c8 = g_ovl_dat_8c8;

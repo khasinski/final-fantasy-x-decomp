@@ -32,12 +32,12 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
     args[0] = s0;
     args[1] = (void *)func_01B0B518;
     args[2] = s0;
-    func_01B174D8(args);
+    EgoTask_init(args);
 
     firstOrigin = &s0->origin[0];
     args[0] = D_01B00960;
     args[1] = s0;
-    func_01B178E0(args);
+    EgoTaskTag_push_back(args);
 
     s1 = D_01B00978;
     firstTransform = &s0->transform[0];

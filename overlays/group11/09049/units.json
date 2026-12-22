@@ -28,7 +28,7 @@
       "D_01B02560": "0x01B02560",
       "D_01B0D8C0": "0x01B0D8C0",
       "D_01B0D8EC": "0x01B0D8EC",
-      "func_01B03480": "0x01B03480",
+      "EgoTgts_init": "0x01B03480",
       "func_01B04170": "0x01B04170",
       "func_01B077D0": "0x01B077D0",
       "func_01B07CA0": "0x01B07CA0",
@@ -36,7 +36,7 @@
       "func_01B0AC80": "0x01B0AC80",
       "func_01B0ACB8": "0x01B0ACB8",
       "func_01B0B528": "0x01B0B528",
-      "func_01B0C580": "0x01B0C580"
+      "EgoListItm_unlink": "0x01B0C580"
     },
     "containers": [
       9049

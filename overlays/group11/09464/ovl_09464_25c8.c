@@ -41,7 +41,7 @@ void ovl_09464_25c8(TaskArg_09464 *ctx)
             TaskArg_09464 arg;
             MsEffectEndMotion(D_01B00418, 0);
             arg.task = ctx->task;
-            func_01B0E418(&arg);
+            EgoListItm_unlink(&arg);
         }
         break;
     }

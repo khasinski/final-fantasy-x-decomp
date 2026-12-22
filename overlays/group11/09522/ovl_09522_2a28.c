@@ -11,9 +11,9 @@ extern u8 g_ovl_b34;
 extern void *g_PppCurrentHeapMgr;
 
 extern void fn_ovl_1e98(void);
-extern void fn_ovl_c288(void *);
+extern void EgoTaskTag_run_tasks(void *);
 extern void fn_ovl_8d58(void *);
-extern void fn_ovl_3338(void *);
+extern void EgoCtrl_visit(void *);
 
 int ovl_09522_2a28(void)
 {
@@ -35,7 +35,7 @@ int ovl_09522_2a28(void)
 
     g_ovl_b34++;
     a10 = g_ovl_b20;
-    fn_ovl_c288(&a10);
+    EgoTaskTag_run_tasks(&a10);
 
     a00.p00 = g_ovl_910;
     a00.b05 = g_ovl_b34;
@@ -43,11 +43,11 @@ int ovl_09522_2a28(void)
 
     a00.p00 = g_ovl_b38;
     a00.b05 = g_ovl_b34;
-    fn_ovl_3338(&a00);
+    EgoCtrl_visit(&a00);
 
     a00.p00 = g_ovl_b58;
     a00.b05 = g_ovl_b34;
-    fn_ovl_3338(&a00);
+    EgoCtrl_visit(&a00);
 
     if ((*(u32 *)(g_ovl_b20 + 0x10) & 1) && *(u16 *)(g_ovl_b58 + 0x18) == 0) {
         MsEffectTerminate(g_ovl_75c);

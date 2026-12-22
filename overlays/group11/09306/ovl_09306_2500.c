@@ -103,7 +103,7 @@ extern void func_01B0C330(void *);
 extern void func_01B0D1A8(void *);
 extern void func_01B0D1E0(void *);
 extern void func_01B0DA50(void *);
-extern void func_01B0EAA8(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef struct { void *a; void *b; s32 c; u8 d; } Msg48A8;
 typedef struct { void *a; u8 *b; u8 *c; u8 *d; u8 *e; } MsgC330;
@@ -432,7 +432,7 @@ void func_01B02500(Arg2500 *a0)
 
     case 10000:
         st.d.m50 = a0->p00;
-        func_01B0EAA8(&st.d.m50);
+        EgoListItm_unlink(&st.d.m50);
         break;
     }
 

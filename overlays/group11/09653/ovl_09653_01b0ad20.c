@@ -44,9 +44,9 @@ typedef struct {
 } Arg3AD20;
 
 extern u8 D_01B00CE8[];
-extern void func_01B1A2E8(void *);
-extern void func_01B1A390(void *);
-extern void func_01B1A6F0(void *);
+extern void EgoTask_init(void *);
+extern void EgoListItm_unlink(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B0AD20(MsgAD20 *a0)
 {
@@ -98,7 +98,7 @@ retry:
     case 10000:
         {
             void *m = a0->p00;
-            func_01B1A390(&m);
+            EgoListItm_unlink(&m);
         }
         break;
     }
@@ -114,11 +114,11 @@ void func_01B0AEF0(ObjAD20 *a0, SubB_AD20 *a1, SubB_AD20 *a2, SubA_AD20 *a3, Sub
     m.a = a0;
     m.b = func_01B0AD20;
     m.c = a0;
-    func_01B1A2E8(&m);
+    EgoTask_init(&m);
 
     m.a = D_01B00CE8;
     m.b = a0;
-    func_01B1A6F0(&m);
+    EgoTaskTag_push_back(&m);
 
     a3->f38 = 5.0f;
     a3->f30 = 30.0f;

@@ -38,8 +38,8 @@ extern u8 D_01B0D800[];
 extern void *D_01B0D82C;
 
 extern void func_01B01668(void *);
-extern void func_01B0C410(void *);
-extern void func_01B0C818(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void func_01B03138(void *);
 extern void func_01B06B90(void *);
 extern void func_01B02E98(void *);
@@ -59,11 +59,11 @@ void func_01B01778(Ovl9141Eff *eff)
     message.words[0] = eff;
     message.words[1] = (void *)func_01B01668;
     message.words[2] = eff;
-    func_01B0C410(message.words);
+    EgoTask_init(message.words);
 
     message.words[0] = D_01B008A0;
     message.words[1] = eff;
-    func_01B0C818(message.words);
+    EgoTaskTag_push_back(message.words);
 
     eff->f2D0 = 0.0f;
     eff->h2D4 = 0;

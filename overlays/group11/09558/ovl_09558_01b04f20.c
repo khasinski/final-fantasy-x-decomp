@@ -4,9 +4,9 @@ typedef struct { void *p0; Emitter *work; } Ovl09558Task;
 
 extern u8 D_01B00B80[];
 
-void func_01B0FBF0(void *a0);
-void func_01B0FC98(void *a0);
-void func_01B0FFF8(void *a0);
+void EgoTask_init(void *a0);
+void EgoListItm_unlink(void *a0);
+void EgoTaskTag_push_back(void *a0);
 
 void func_01B04F20(Ovl09558Task *task)
 {
@@ -38,7 +38,7 @@ void func_01B04F20(Ovl09558Task *task)
             }
             if (mask != 0) {
                 void *arg = task->p0;
-                func_01B0FC98(&arg);
+                EgoListItm_unlink(&arg);
                 s->state = 0x4E20;
             }
         }
@@ -55,11 +55,11 @@ void func_01B05018(Emitter *s, EgoStdMat *a1, EgoStdMat *a2, void *a3, EgoVec *a
     args[0] = s;
     args[1] = (void *)func_01B04F20;
     args[2] = s;
-    func_01B0FBF0(args);
+    EgoTask_init(args);
 
     args[0] = D_01B00B80;
     args[1] = s;
-    func_01B0FFF8(args);
+    EgoTaskTag_push_back(args);
 
     for (i = 0; i >= 0; i--) {
         s->batch[i].state = 0x4E20;

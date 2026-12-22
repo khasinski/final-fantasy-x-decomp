@@ -93,14 +93,14 @@ void func_01B0E680(void *);
 void func_01B0F198(void *);
 void func_01B0FEF0(void *);
 void func_01B10BA8(void *);
-void func_01B14008(void *);
+void EgoTaskTag_init(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 
-DEF_CALL1(func_01B14008)
+DEF_CALL1(EgoTaskTag_init)
 DEF_CALL2(func_01B09928)
 DEF_CALL2(func_01B0E1B0)
 DEF_CALL4(func_01B0E680)
@@ -149,8 +149,8 @@ s32 func_01B07860(void)
     op_oef2_stream_cue(op_oef2_a_get(D_01B00734, 6, 1), 0, 2);
     op_oef2_stream_cue(op_oef2_a_get(D_01B00734, 6, 2), 1, 2);
 
-    call_func_01B14008(D_01B00B00);
-    call_func_01B14008(D_01B00B18);
+    call_EgoTaskTag_init(D_01B00B00);
+    call_EgoTaskTag_init(D_01B00B18);
 
     call_func_01B09928(&D_01B00B30, 0);
     D_01B00B30.b1B = 1;

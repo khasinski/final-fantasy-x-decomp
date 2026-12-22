@@ -118,7 +118,7 @@ void func_01B10EB0(void *);
 void func_01B11A28(void *);
 void func_01B11AB0(void *);
 void func_01B13FF8(void *);
-void func_01B16A18(void *);
+void EgoTaskTag_init(void *);
 
 typedef struct { void *obj; } PtrMsg_09194_01b06f20;
 typedef struct { void *obj; s32 arg; } InitMsg_09194_01b06f20;
@@ -127,7 +127,7 @@ typedef struct { OffsetObj_09194_01b06f20 *obj; FlagObj_09194_01b06f20 *grp; Lin
 typedef struct { LinkObj_09194_01b06f20 *obj; FlagObj_09194_01b06f20 *grp; void *a; void *b; void *c; } LinkMsg_09194_01b06f20;
 typedef struct { NodeObj_09194_01b06f20 *obj; FlagObj_09194_01b06f20 *grp; void *res; VecObj_09194_01b06f20 *pos; VecObj_09194_01b06f20 *rot; VecObj_09194_01b06f20 *scale; } NodeMsg_09194_01b06f20;
 
-static __inline__ void call_func_01B16A18(void *a) { PtrMsg_09194_01b06f20 m; m.obj = a; func_01B16A18(&m); }
+static __inline__ void call_func_01B16A18(void *a) { PtrMsg_09194_01b06f20 m; m.obj = a; EgoTaskTag_init(&m); }
 static __inline__ void call_func_01B0BAC0(void *a, s32 b) { InitMsg_09194_01b06f20 m; m.obj = a; m.arg = b; func_01B0BAC0(&m); }
 static __inline__ void call_func_01B10348(void *a, FlagObj_09194_01b06f20 *b) { AttachMsg_09194_01b06f20 m; m.obj = a; m.grp = b; func_01B10348(&m); }
 static __inline__ void call_func_01B10EB0(void *a, FlagObj_09194_01b06f20 *b) { AttachMsg_09194_01b06f20 m; m.obj = a; m.grp = b; func_01B10EB0(&m); }

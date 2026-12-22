@@ -528,3 +528,40 @@ overlays/group11/09335/ovl_09335_p1_5e50.c	func_01B05E50	opus_md_draw_band_nofog
 overlays/group11/09044/ovl_09044_p1_7518.c	func_01B07518	opus_md_draw_tri_dissolve_fog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha with fog (p1_md_7938.inc.c, VTX_SHIFT=5, HAS_FOG).
 overlays/group11/09065/ovl_09065_p1_7938.c	func_01B07938	opus_md_draw_tri_dissolve_fog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha with fog (p1_md_7938.inc.c, VTX_SHIFT=5, HAS_FOG).
 overlays/group11/09335/ovl_09335_p1_73a8.c	func_01B073A8	opus_md_draw_tri_dissolve_nofog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha without fog (p1_md_7938.inc.c, VTX_SHIFT=4).
+overlays/group11/09047/ovl_09047_base.c	func_01B03548	EgoBs2_init	Installs EgoBs2 class pointer (D_01B025F0) on a->node.
+overlays/group11/09047/ovl_09047_base.c	func_01B035C8	EgoBs2_reset_count	Resets EgoCounter::count to 0.
+overlays/group11/09047/ovl_09047_base.c	func_01B035F8	EgoNode_init	Installs EgoNode class pointer (D_01B02610) and attaches node via EgoNode_attach.
+overlays/group11/09047/ovl_09047_node.c	func_01B03778	EgoNode_attach	Initializes EgoNode child ring/mark=255 and appends node to parent child list if parent != NULL (func_01B03778_09047.inc.c).
+overlays/group11/09125/ovl_09125_o0_1f60.c	func_01B01F60	EgoNode_attach	Initializes EgoNode child ring/mark=255 and appends node to parent child list if parent != NULL (func_01B03778_09047.inc.c).
+overlays/group11/09047/ovl_09047_node.c	func_01B03868	EgoNode_visit	Visits EgoNode children in reverse order when root->mark != it->mark, updates mark, and sets it->done = 1 (func_01B03868_09047.inc.c).
+overlays/group11/09125/ovl_09125_o0_2050.c	func_01B02050	EgoNode_visit	Visits EgoNode children in reverse order when root->mark != it->mark, updates mark, and sets it->done = 1 (func_01B03868_09047.inc.c).
+overlays/group11/09047/ovl_09047_p6_33d8.c	func_01B033D8	EgoNode_visit	Optimized (-O2) copy of EgoNode_visit: visits children reverse-order when root->mark != it->mark and updates mark/done.
+overlays/group11/09047/ovl_09047_node.c	func_01B03940	EgoNode_detach	Unlinks EgoNode from its parent circular child list and clears node->parent (func_01B03940_09047.inc.c).
+overlays/group11/09125/ovl_09125_o0_2170.c	func_01B02170	EgoNode_detach	Unlinks EgoNode from its parent circular child list and clears node->parent (func_01B03940_09047.inc.c).
+overlays/group11/09047/ovl_09047_p6_34a0.c	func_01B034A0	EgoNode_detach	Optimized (-O2) copy of EgoNode_detach: unlinks EgoNode from its parent circular child list.
+overlays/group11/09047/ovl_09047_node2.c	func_01B07CB8	EgoNode_append_child	Appends a child node to the tail of parent circular child list and increments parent->count.
+overlays/group11/09125/ovl_09125_o0_1a10.c	func_01B01A10	EgoNode_append_child	Appends a child node to the tail of parent circular child list and increments parent->count.
+overlays/group11/09047/ovl_09047_p6_3468.c	func_01B03468	EgoNode_append_child	Optimized (-O2) copy of EgoNode_append_child: appends child node to parent circular child list.
+overlays/group11/09125/ovl_09125_o0_1e20.c	func_01B01E20	EgoCtrl_visit	EgoCtrl visit method (docs/ego-methods.tsv): skips traversal when cur->b1B != 0 and global pause D_01B00040 != 0, else calls EgoNode_visit.
+overlays/group11/09047/ovl_09047_p6_32c0.c	func_01B032C0	EgoTgts_init	Initializes EgoTgts node (klass = D_01B025B0), attaches to parent, fetches MsGetTargetList, and initializes per-target EgoChr slots.
+overlays/group11/09047/ovl_09047_p6_2fa0.c	func_01B02FA0	ego_effect_init	Initializes Ego effect runtime: targets, root EgoTaskTag and EgoNodes, OEF2 header/PPP heap, texture/sound cues, and group effect.
+overlays/group11/09047/ovl_09047_unlink.c	func_01B0B6A8	EgoListItm_unlink	EgoListItm/EgoTaskItm/EgoTask unlink method (docs/ego-methods.tsv): removes item from its doubly-linked ring.
+overlays/group11/09047/ovl_09047_task2.c	func_01B0B818	EgoTaskItm_run	EgoTaskItm run method (docs/ego-methods.tsv): unlinks self and sets removed=1 when flags & 1, else removed=0.
+overlays/group11/09047/ovl_09047_task2.c	func_01B0B8A8	EgoTask_init	Initializes EgoTask (klass = D_01B02790, self-linked ring, callback func and context).
+overlays/group11/09047/ovl_09047_task.c	func_01B0B9C8	EgoTask_run	EgoTask run method (docs/ego-methods.tsv): unlinks self if flags & 1, otherwise invokes a->obj->func(&call).
+overlays/group11/09047/ovl_09047_task.c	func_01B0BAB0	EgoListTag_init	Initializes EgoListTag (klass = D_01B027B8) and initializes its empty ring.
+overlays/group11/09047/ovl_09047_ringadd.c	func_01B0BB38	EgoListTag_push_back	Inserts an EgoListItm at the tail of an EgoListTag circular ring.
+overlays/group11/09047/ovl_09047_task3.c	func_01B0BBF8	EgoTaskTag_init	Initializes EgoTaskTag (klass = D_01B027D8), empties its ring, and sets idle flag=1.
+overlays/group11/09047/ovl_09047_link.c	func_01B0BCB0	EgoTaskTag_push_back	Appends a task item to EgoTaskTag ring and clears the idle bit (flags &= ~1).
+overlays/group11/09047/ovl_09047_link.c	func_01B0BD50	EgoTaskTag_run_tasks	EgoTaskTag runTasks method (docs/ego-methods.tsv): dispatches EGO_TASK_RUN across ring items when unpaused and marks idle when empty.
+overlays/group11/09047/ovl_09047_se2.c	func_01B0A260	EgoSe_start	Sets EgoSe delay and arms pending sound trigger flag (flags |= 1).
+overlays/group11/09047/ovl_09047_se2.c	func_01B0A2A8	EgoSe_init	Initializes EgoSe node with OEF2 sound entry (chunk 6), transform frame, position node, vol=64, and w28=256.
+overlays/group11/09047/ovl_09047_se.c	func_01B0A370	EgoSe_visit	Visits EgoSe position/frame, counts down delay to trigger op_oef2_se_on/op_oef2_se_3d_on, or updates 3D sound position via op_oef2_se_3d_move.
+overlays/group11/09047/ovl_09047_pppfree.c	func_01B0AA50	EgoNdPart_free	Frees EgoNdPart particle via _pppAllFreePObject on its HeapMgr and invokes parent cleanup.
+overlays/group11/09047/ovl_09047_pppctl.c	func_01B0AB00	EgoNdPart_set_delay	Sets EgoNdPart start delay field from control message.
+overlays/group11/09047/ovl_09047_pppctl.c	func_01B0AB38	EgoNdPart_set_active	Clears or sets EgoNdPart suspended flag (bit 2) based on a->val.
+overlays/group11/09047/ovl_09047_pppctl.c	func_01B0ABA8	EgoNdPart_start_color_fade	Starts linear color fade on EgoNdPart from current particle.scale/4096 to targetColor over a->time frames.
+overlays/group11/09047/ovl_09047_ppp.c	func_01B0ACD8	EgoNdPart_init	Initializes EgoNdPart node, attaches transform and HeapMgr, starts particle via _pppStartPart, and copies scale.
+overlays/group11/09047/ovl_09047_ppp.c	func_01B0ADE0	EgoNdPart_stop	Stops EgoNdPart particle via _pppAllFreePObject unless already finished (flags & 4).
+overlays/group11/09125/ovl_09125_o0_91b8.c	func_01B091B8	EgoNdPart_visit	EgoNdPart visit method: steps delay/color fade, builds world/view/screen matrices, runs _pppRunPart, destroys when done, and fires callbacks.
+overlays/group11/09047/ovl_09047_pprun.c	func_01B0B568	ego_ppp_run_part	Selects g_PppCurrentHeapMgr = heap and invokes _pppRunPart(part, flags).

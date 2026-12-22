@@ -9,7 +9,7 @@ extern float D_01B009F0[16];
 extern float eff_sin_t[4096];
 
 extern void func_01B07118(EgoReservation *arg);
-extern void func_01B07948(EgoAncBld **arg);
+extern void EgoNode_detach(EgoAncBld **arg);
 
 void func_01B072D0(EgoIter *arg)
 {
@@ -78,7 +78,7 @@ void func_01B072D0(EgoIter *arg)
         }
     } else if (st->live == 0) {
         kill_arg = st;
-        func_01B07948(&kill_arg);
+        EgoNode_detach(&kill_arg);
         return;
     }
 

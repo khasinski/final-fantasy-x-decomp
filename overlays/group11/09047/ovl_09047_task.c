@@ -6,7 +6,7 @@ extern EgoClass D_01B027B8; /* EgoListTag */
 
 void func_01B0BBB0(EgoListItm *ring);
 
-void func_01B0B9C8(EgoTaskMsg *a)
+void EgoTask_run(EgoTaskMsg *a)
 {
     EgoTaskCall call;
     u32 flags;
@@ -28,7 +28,7 @@ void func_01B0B9C8(EgoTaskMsg *a)
     }
 }
 
-void func_01B0BAB0(EgoTaskTag **a)
+void EgoListTag_init(EgoTaskTag **a)
 {
     EgoTaskTag *obj;
 

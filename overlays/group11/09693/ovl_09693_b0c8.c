@@ -144,7 +144,7 @@ void func_01B0B0C8(EgoPairTask9693 *s0) {
                 chr = s4->common.actor;
                 MsEffectEndMotion(chr->animation, 0);
                 m30[0] = s0->task;
-                func_01B16D00(m30);
+                EgoListItm_unlink(m30);
                 s4->common.state = 20000;
             }
             break;

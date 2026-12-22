@@ -12,7 +12,7 @@ typedef struct {
 } SceneTask09317;
 
 extern EgoTaskTag D_01B00990;
-extern void func_01B0DA80(EgoTaskInit *);
-extern void func_01B0DE88(EgoTaskArg *);
+extern void EgoTask_init(EgoTaskInit *);
+extern void EgoTaskTag_push_back(EgoTaskArg *);
 
 #endif /* OVL_09317_EXTERNS_H */

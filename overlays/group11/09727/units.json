@@ -25,7 +25,7 @@
       "fn_ovl_c3e8": "0x01B0C3E8",
       "fn_ovl_c4f0": "0x01B0C4F0",
       "fn_ovl_cc08": "0x01B0CC08",
-      "fn_ovl_dc60": "0x01B0DC60"
+      "EgoListItm_unlink": "0x01B0DC60"
     },
     "cflags": [
       "-O2"
@@ -56,8 +56,8 @@
       "func_01B0C360": "0x01B0C360",
       "func_01B0C398": "0x01B0C398",
       "func_01B0CC08": "0x01B0CC08",
-      "func_01B0DBB8": "0x01B0DBB8",
-      "func_01B0DFC0": "0x01B0DFC0"
+      "EgoTask_init": "0x01B0DBB8",
+      "EgoTaskTag_push_back": "0x01B0DFC0"
     },
     "cflags": [
       "-O2"

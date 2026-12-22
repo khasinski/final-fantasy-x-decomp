@@ -24,7 +24,7 @@ extern u8 D_01B69B80[];
 extern u8 D_01C69B80[];
 
 extern void func_01B01110(void);
-extern void func_01B09F60(void *);
+extern void EgoTaskTag_init(void *);
 extern void func_01B01DA8(void *);
 extern void func_01B01318(void *);
 
@@ -32,7 +32,7 @@ static __inline__ void call_9f60(void *a0)
 {
     void *m[1];
     m[0] = a0;
-    func_01B09F60(m);
+    EgoTaskTag_init(m);
 }
 
 int func_01B01530(void)

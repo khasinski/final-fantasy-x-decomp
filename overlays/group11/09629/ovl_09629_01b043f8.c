@@ -13,12 +13,12 @@ extern HeapMgr D_01B0E470;
 extern u8 D_01B00B40[];
 
 extern void func_01B028F0(void);
-extern void func_01B0D3A0(void *);
+extern void EgoTaskTag_init(void *);
 extern void func_01B051E8(void *);
 extern void pppFpIDoff(int);
 extern void func_01B04398(void *);
 
-static __inline__ void call_d3a0(void *a) { void *m[1]; m[0] = a; func_01B0D3A0(m); }
+static __inline__ void call_d3a0(void *a) { void *m[1]; m[0] = a; EgoTaskTag_init(m); }
 static __inline__ void call_51e8(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; func_01B051E8(m); }
 
 int func_01B043F8(void)

@@ -67,7 +67,7 @@ extern void MsEffectEndMotion(u32, s32);
 extern void func_01B0A318(void *);
 extern void func_01B0A550(void *);
 extern void func_01B0A598(void *);
-extern void func_01B0A908(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B0EC58(void *);
 extern void func_01B0F128(void *);
 extern void func_01B0FB98(void *);
@@ -76,7 +76,7 @@ extern void func_01B11668(void *);
 extern void func_01B12F20(void *);
 extern void func_01B12F58(void *);
 extern void func_01B137C8(void *);
-extern void func_01B14820(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef union {
     void *p;
@@ -93,7 +93,7 @@ typedef struct {
     u8 b16;
 } InitMsg9828;
 
-static __inline__ void call_14820(void *p) { void *m = p; func_01B14820(&m); }
+static __inline__ void call_14820(void *p) { void *m = p; EgoListItm_unlink(&m); }
 
 void ovl_09217_9828(OvlCtx9828 *ctx)
 {
@@ -120,7 +120,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
         msg.init.w2 = D_01B006F4;
         msg.init.w3 = 0;
         msg.init.b16 = 1;
-        func_01B0A908(&msg);
+        EgoTgts_init(&msg);
         obj->state = 10;
         /* fall through */
 

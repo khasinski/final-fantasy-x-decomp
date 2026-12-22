@@ -16,7 +16,7 @@ typedef struct {
 extern int g_ovl_6c0;
 
 extern int MsGetMotionNum(int);
-extern void func_01B0D6D0(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09526_2068(OvlTask_09526_2068 *task)
 {
@@ -46,7 +46,7 @@ retry:
     case 11:
         if (MsEffectCheckMotion(g_ovl_6c0)) {
             x = task->w00;
-            func_01B0D6D0(&x);
+            EgoListItm_unlink(&x);
             st->state = 20000;
         }
         break;

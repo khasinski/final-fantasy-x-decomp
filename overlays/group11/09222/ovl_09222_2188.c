@@ -21,8 +21,8 @@ extern float Ch_GetJimen(void *);
 extern void func_01B082E0(void *);
 extern void func_01B09C10(void *);
 extern void func_01B0C360(void *);
-extern void func_01B0E2E0(void *);
-extern void func_01B0E6E8(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B02188(u8 *s1)
 {
@@ -284,7 +284,7 @@ void func_01B02188(u8 *s1)
         r_2_1 = r_2_1 + 0x1F00;
         u.s10.u10.p[0] = r_3_1;
         p->p[1] = r_2_1;
-        func_01B0E2E0(p);
+        EgoTask_init(p);
     }
 
     {
@@ -292,7 +292,7 @@ void func_01B02188(u8 *s1)
         r_2_1 = D_01B007E0;
         u.s10.u10.p[1] = r2_4_1;
         u.s10.u10.p[0] = r_2_1;
-        func_01B0E6E8(p);
+        EgoTaskTag_push_back(p);
     }
 
     {

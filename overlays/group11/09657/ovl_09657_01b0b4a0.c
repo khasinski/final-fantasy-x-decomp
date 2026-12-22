@@ -121,7 +121,7 @@ extern void func_01B18798(ResourceCountdown *);
 extern void func_01B187D0(ResourceNodeInit *);
 extern void func_01B19040(AnimationNodeInit *);
 extern void func_01B19090(AnimationNode **);
-extern void func_01B19198(AnimationNode **);
+extern void EgoNdPart_free(AnimationNode **);
 
 typedef struct {
     ComponentTransformNode *object;
@@ -711,7 +711,7 @@ retry:
         case 53:
             if (p5290->flags & 1) {
                 m74 = p90d0;
-                func_01B19198(&m74);
+                EgoNdPart_free(&m74);
                 m78 = p90d0;
                 func_01B19090(&m78);
                 m7C = p7d10;
@@ -796,7 +796,7 @@ retry:
                 MsSetChrPos(D_01B00918, s4->vec30);
                 sceVu0CopyVector(&targets->center.v, s4->vec40);
                 m88 = p8ed0;
-                func_01B19198(&m88);
+                EgoNdPart_free(&m88);
                 m8C = p8ed0;
                 func_01B19090(&m8C);
                 s4->state = 70;
@@ -816,11 +816,11 @@ retry:
                 m94 = p6e50;
                 func_01B0F0A8(&m94);
                 m98 = p91d0;
-                func_01B19198(&m98);
+                EgoNdPart_free(&m98);
                 m9C = p91d0;
                 func_01B19090(&m9C);
                 mA0 = p8fd0;
-                func_01B19198(&mA0);
+                EgoNdPart_free(&mA0);
                 mA4 = p8fd0;
                 func_01B19090(&mA4);
                 mA8 = p5290;
@@ -891,7 +891,7 @@ retry:
             mDC = p7010;
             func_01B10E90(&mDC);
             mE0 = arg->p0;
-            func_01B1A098(&mE0);
+            EgoListItm_unlink(&mE0);
             break;
         }
     }

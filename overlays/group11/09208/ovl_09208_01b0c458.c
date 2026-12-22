@@ -21,7 +21,7 @@ typedef struct {
 
 extern void func_01B137F8(void *msg);
 extern void func_01B138D8(void *msg);
-extern void func_01B1CFE0(void *msg);
+extern void EgoListItm_unlink(void *msg);
 
 void ovl_09208_01b0c458(CtxC458 *ctx)
 {
@@ -130,7 +130,7 @@ retry:
             break;
         case 10000:
             m5 = ctx->p00;
-            func_01B1CFE0(&m5);
+            EgoListItm_unlink(&m5);
             break;
     }
 

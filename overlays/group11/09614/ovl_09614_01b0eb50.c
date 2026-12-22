@@ -31,7 +31,7 @@ extern u8 g_sym_1b0ace8[];
 extern u8 g_sym_1b0aca8[];
 
 extern void g_fn_b330(void);
-extern void g_fn_1c508(void *);
+extern void EgoTaskTag_init(void *);
 extern void g_fn_12188(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
@@ -52,9 +52,9 @@ int func_01B0EB50(void)
     g_ptr_004c = g_sym_1d04720 + 0x5190;
 
     p1 = g_sym_0f40;
-    g_fn_1c508(&p1);
+    EgoTaskTag_init(&p1);
     p2 = g_sym_0f58;
-    g_fn_1c508(&p2);
+    EgoTaskTag_init(&p2);
 
     msg[0] = g_sym_0f70;
     msg[1] = 0;

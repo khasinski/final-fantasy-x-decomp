@@ -111,7 +111,7 @@ extern void MsEffectEndMotion(s32 a0, s32 a1);
 extern void MsSetMove(int id, int mode, int target, float speed, int frames, int d0, int d1,
                       float offset, float scale, float z, float accel);
 
-extern void func_01B03E58(void *msg);
+extern void EgoTgts_init(void *msg);
 extern void func_01B05408(void *msg);
 extern void func_01B081A8(void *msg);
 extern void func_01B082D8(void *msg);
@@ -125,12 +125,12 @@ extern void func_01B0CB78(void *msg);
 extern void func_01B0D9F0(void *msg);
 extern void func_01B0DA28(void *msg);
 extern void func_01B0E298(void *msg);
-extern void func_01B0F2F0(void *msg);
+extern void EgoListItm_unlink(void *msg);
 
 static __inline__ void call_f2f0(void *p)
 {
     void *m = p;
-    func_01B0F2F0(&m);
+    EgoListItm_unlink(&m);
 }
 
 /* DEBT(FAKE): Some overlay addresses in cases 20-22 are split into 0x01B00000/0x01B10000
@@ -173,7 +173,7 @@ retry:
         msg.m3e58.source = D_01B0057C;
         msg.m3e58.w0C = 0;
         msg.m3e58.b10 = s5;
-        func_01B03E58(&msg);
+        EgoTgts_init(&msg);
 
         msg.m5408.node = D_01B01130;
         msg.m5408.parent = s3;

@@ -49,13 +49,13 @@ void func_01B035E8(Ovl09557Work_09557_35e8 *a0, void *a1, void *a2) {
         p[0] = a0;
         p[1] = func_01B034A0;
         p[2] = a0;
-        func_01B0F148(p);
+        EgoTask_init(p);
     }
     {
         void **p = (void **)&a00;
         p[0] = D_01B00A10;
         p[1] = a0;
-        func_01B0F550(p);
+        EgoTaskTag_push_back(p);
     }
     {
         void **p = (void **)&a00;

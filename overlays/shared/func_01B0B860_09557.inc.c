@@ -37,7 +37,7 @@ void SHARED_FN(MsgB860 *a0)
                 node->flags &= ~1;
                 if (node->flags & 2) {
                     m0 = node;
-                    func_01B0BA60(&m0);
+                    EgoNode_detach(&m0);
                     m1 = node;
                     func_01B0B840(&m1);
                 }

@@ -51,7 +51,7 @@ extern void func_01B0DFE8(void *);
 extern void func_01B0E138(void *);
 extern void func_01B0E1C8(void *);
 extern void func_01B0E2D8(void *);
-extern void func_01B0E8D8(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B10C68(void *);
 extern void func_01B10D80(void *);
 extern void func_01B10DF0(void *);
@@ -616,11 +616,11 @@ void func_01B0AA28(ControllerTask *a0)
         break;
     case 10000:
         frame.m2 = camera;
-        func_01B0E8D8(&frame.m2);
+        EgoNode_detach(&frame.m2);
         frame.m3 = camera;
         func_01B0E2D8(&frame.m3);
         frame.m4 = a0->task;
-        func_01B1A098(&frame.m4);
+        EgoListItm_unlink(&frame.m4);
         break;
     }
 

@@ -92,7 +92,7 @@ void ovl_09374_30c58(void **arg) {
         *(int *)(ctx + 2836) += 1;
         if (*(int *)(ctx + 2836) >= 4) {
             m_end = arg[0];
-            fn_ovl_39c10(&m_end);
+            EgoListItm_unlink(&m_end);
         }
     }
 }

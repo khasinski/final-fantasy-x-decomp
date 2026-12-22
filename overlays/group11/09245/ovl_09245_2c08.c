@@ -12,7 +12,7 @@ typedef struct {
     Sub2C08 *sub;
 } Arg2C08;
 
-void func_01B0D028(void *);
+void EgoListItm_unlink(void *);
 
 void func_01B02C08(Arg2C08 *a0)
 {
@@ -33,7 +33,7 @@ retry:
         break;
     case 10000:
         arg[0] = a0->p00;
-        func_01B0D028(arg);
+        EgoListItm_unlink(arg);
         break;
     }
     s0->timer--;

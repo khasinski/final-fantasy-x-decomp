@@ -48,7 +48,7 @@ extern void func_01B072E8(void *);
 extern void func_01B07990(void *);
 extern void func_01B09438(void *);
 extern void func_01B0AB38(void *);
-extern void func_01B0E6C0(void *);
+extern void EgoTaskTag_init(void *);
 extern float func_01B0EBB0(float *);
 
 int ovl_09464_2780(void)
@@ -82,7 +82,7 @@ int ovl_09464_2780(void)
     D_01B0004C = D_01C73C20;
 
     u.s30.p[0] = D_01B007E0;
-    func_01B0E6C0(u.s30.p);
+    EgoTaskTag_init(u.s30.p);
 
     u.p[0] = D_01B007F8;
     u.p[1] = 0;

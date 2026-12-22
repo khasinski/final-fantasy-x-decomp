@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 extern void Ch_ModelSetAlpha(void *, s32, float);
-extern void func_01B16B40(void *);
+extern void EgoListItm_unlink(void *);
 struct Chr;
 extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 i, void *v);
 
@@ -42,7 +42,7 @@ void func_01B074D0(Ctx74D0 *a0) {
             break;
         case 10000:
             tmp = a0->p00;
-            func_01B16B40(&tmp);
+            EgoListItm_unlink(&tmp);
             *(u32 *)(s + 0x20) = 20000;
             break;
     }

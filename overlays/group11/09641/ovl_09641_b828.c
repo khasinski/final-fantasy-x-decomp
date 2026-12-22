@@ -96,7 +96,7 @@ extern void func_01B0D648(void *);
 extern void func_01B0D6A8(void *);
 extern void func_01B0D738(void *);
 extern void func_01B0D848(void *);
-extern void func_01B0DE48(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B0F0C8(void *);
 extern void func_01B0F8A8(void *);
 extern void func_01B0F988(void *);
@@ -129,7 +129,7 @@ DEF_PPF(func_01B0D648)
 DEF_PFII(func_01B0D6A8)
 DEF_PPF_021(func_01B0D738)
 DEF_P1(func_01B0D848)
-DEF_P1(func_01B0DE48)
+DEF_P1(EgoNode_detach)
 DEF_PIFF(func_01B0E640)
 DEF_P1(func_01B0F0C8)
 typedef struct { void *a0; void *a1; } MsgPP;
@@ -158,7 +158,7 @@ static inline void call_func_01B13FF0_v(void *a0, void *a1) { struct { void *a0;
 static inline void call_func_01B13FF0_10(void *a0, void *a1) { struct { void *a0; void *a1; } m; m.a1 = a1; m.a0 = a0; func_01B13FF0(&m); }
 DEF_PPPPPP(func_01B14CA8)
 DEF_PB1(func_01B14D30)
-DEF_P1(func_01B18CD8)
+DEF_P1(EgoListItm_unlink)
 
 #define call_p1(fn, a0) call_##fn(a0)
 #define call_pp(fn, a0, a1) call_##fn(a0, a1)
@@ -604,9 +604,9 @@ void func_01B0B828(ArgB828 *arg)
     case 905:
         break;
     case 10000:
-        call_p1(func_01B0DE48, p43B0);
+        call_p1(EgoNode_detach, p43B0);
         call_p1(func_01B0D848, p43B0);
-        call_p1(func_01B18CD8, arg->p0);
+        call_p1(EgoListItm_unlink, arg->p0);
         break;
     }
 

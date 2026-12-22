@@ -9,9 +9,9 @@ extern unsigned char D_01B00A38[];
 extern unsigned char D_01B00A58[];
 extern void func_01B0B7F8(void *msg);
 extern void func_01B0B830(void *msg);
-extern void func_01B0D050(void *msg);
-extern void func_01B0D0F8(void *msg);
-extern void func_01B0D458(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoListItm_unlink(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void *g_ptr_0618;
 extern unsigned char g_sym_0a20[];
 

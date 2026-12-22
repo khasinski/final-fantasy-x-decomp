@@ -54,11 +54,11 @@ extern void func_01B26338(void *m);
 extern void func_01B26240(void *m);
 extern void func_01B28DB8(void *m);
 extern void func_01B28D10(void *m);
-extern void func_01B21180(void *m);
+extern void EgoNode_detach(void *m);
 extern void func_01B20F88(void *m);
 extern void func_01B27968(void *m);
 extern void func_01B278C0(void *m);
-extern void func_01B2CCF0(void *m);
+extern void EgoListItm_unlink(void *m);
 extern void func_01B2CCC8(void *m);
 
 void ovl_09431_01b1a340(ArgA340 *arg)
@@ -195,7 +195,7 @@ retry:
             c5[0] = o->sub8D0;
             func_01B28D10(c5);
             c6[0] = o->subC20;
-            func_01B21180(c6);
+            EgoNode_detach(c6);
             c7[0] = o->subC20;
             func_01B20F88(c7);
             c8[0] = o->sub690;
@@ -215,7 +215,7 @@ retry:
             c15[0] = o->sub780;
             func_01B28D10(c15);
             c16[0] = arg_r->p00;
-            func_01B2CCF0(c16);
+            EgoListItm_unlink(c16);
             c17[0] = arg_r->p00;
             func_01B2CCC8(c17);
             o->state = 0x2000;

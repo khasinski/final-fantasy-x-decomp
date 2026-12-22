@@ -2,14 +2,14 @@
 
 /* This unit keeps the shared callback name. Its 09693 entry is 01B0B4C8. */
 void func_01B0DA98(void *);
-void func_01B0DBC0(void *);
+void EgoNode_detach(void *);
 void func_01B11D80(void *);
 void func_01B11E78(void *);
 void func_01B135A0(void *);
 void func_01B13648(void *);
 void func_01B16578(void *);
-void func_01B16680(void *);
-void func_01B17580(void *);
+void EgoNdPart_free(void *);
+void EgoListItm_unlink(void *);
 
 #define SHARED_FN func_01B0B278
 #include "shared/func_01B0B278_09622.inc.c"

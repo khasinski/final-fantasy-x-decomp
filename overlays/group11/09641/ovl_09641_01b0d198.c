@@ -21,8 +21,8 @@ extern int D_01B00B80;
 
 extern void func_01B0B538(void);
 extern void func_01B14D30(void *msg);
-extern void func_01B190D8(void *msg);
-extern void func_01B0EC78(void *msg);
+extern void EgoTaskTag_run_tasks(void *msg);
+extern void EgoCtrl_visit(void *msg);
 extern void MsEffectTerminate(int);
 s32 ovl_09641_01b0d198(void)
 {
@@ -44,15 +44,15 @@ s32 ovl_09641_01b0d198(void)
     func_01B14D30(&m0);
 
     p10 = g_sym_0f58;
-    func_01B190D8(&p10);
+    EgoTaskTag_run_tasks(&p10);
 
     m0.p0 = g_sym_0f70;
     m0.b5 = D_01B00F6C;
-    func_01B0EC78(&m0);
+    EgoCtrl_visit(&m0);
 
     m0.p0 = g_sym_0fb0;
     m0.b5 = D_01B00F6C;
-    func_01B0EC78(&m0);
+    EgoCtrl_visit(&m0);
 
     {
         s32 v = *(s32 *)(g_sym_0f58 + 16) & 1;

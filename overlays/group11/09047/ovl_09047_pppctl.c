@@ -8,14 +8,14 @@ typedef struct EgoPartColArg {
     u16 time;               /* 0x08 */
 } EgoPartColArg;
 
-void func_01B0AB00(register EgoPartControl *a)
+void EgoNdPart_set_delay(register EgoPartControl *a)
 {
     EgoNdPart *obj = a->obj;
 
     obj->delay = a->val;
 }
 
-void func_01B0AB38(register EgoPartControl *a)
+void EgoNdPart_set_active(register EgoPartControl *a)
 {
     EgoNdPart *obj = a->obj;
 
@@ -26,7 +26,7 @@ void func_01B0AB38(register EgoPartControl *a)
     }
 }
 
-void func_01B0ABA8(register EgoPartColArg *a)
+void EgoNdPart_start_color_fade(register EgoPartColArg *a)
 {
     EgoNdPart *obj = a->obj;
     float k = 1.0f / 4096.0f;

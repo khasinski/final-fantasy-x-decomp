@@ -14,7 +14,7 @@ typedef struct { void *a, *b, *c, *d, *e, *f; } Msg6_09423;
 typedef struct { void *a, *b; float c; } Msg6bd8;
 typedef struct { void *a, *b; float c, d; } Msg6cb8;
 
-extern void fn_ovl_2758(void *);
+extern void EgoTgts_init(void *);
 extern void fn_ovl_98f0(void *);
 extern void fn_ovl_86a0(void *);
 extern void fn_ovl_6aa8(void *);
@@ -29,7 +29,7 @@ extern void fn_ovl_7c30(void *);
 extern void fn_ovl_8d78(void *);
 extern void fn_ovl_6cb8(void *);
 extern void fn_ovl_3790(void *);
-extern void fn_ovl_da10(void *);
+extern void EgoListItm_unlink(void *);
 extern int fn_sys_1ce050(void *, int);
 extern int fn_sys_1ce1a8(void *);
 
@@ -52,7 +52,7 @@ extern u8 g_ovl_dat_15c0[];
 extern u8 g_ovl_dat_16c0[];
 extern u8 g_ovl_dat_16f8[];
 
-static __inline__ void call_2758(void *a, void *b, void *c, void *d, u8 e) { Msg2758 m; m.a=a; m.b=b; m.c=c; m.d=d; m.e=e; fn_ovl_2758(&m); }
+static __inline__ void call_2758(void *a, void *b, void *c, void *d, u8 e) { Msg2758 m; m.a=a; m.b=b; m.c=c; m.d=d; m.e=e; EgoTgts_init(&m); }
 static __inline__ void call_98f0(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; fn_ovl_98f0(&m); }
 static __inline__ void call_86a0(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; fn_ovl_86a0(&m); }
 static __inline__ void call_6aa8(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; fn_ovl_6aa8(&m); }
@@ -197,7 +197,7 @@ retry:
 
     case 10000:
         m_end = arg[0];
-        fn_ovl_da10(&m_end);
+        EgoListItm_unlink(&m_end);
         break;
     }
     ctx->frame += 1;

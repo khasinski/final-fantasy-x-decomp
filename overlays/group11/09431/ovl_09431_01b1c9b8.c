@@ -30,7 +30,7 @@ typedef struct Ctx1C9B8 {
 } Ctx1C9B8;
 
 extern int g_ptr_0730;
-extern void g_fn_2ccf0(void *);
+extern void EgoListItm_unlink(void *);
 extern void g_fn_2ccc8(void *);
 
 void ovl_09431_01b1c9b8(Ctx1C9B8 *ctx)
@@ -82,7 +82,7 @@ retry:
         break;
     case 10000:
         d[0] = ctx->p00;
-        g_fn_2ccf0(&d[0]);
+        EgoListItm_unlink(&d[0]);
         d[1] = ctx->p00;
         g_fn_2ccc8(&d[1]);
         o->state = 20000;

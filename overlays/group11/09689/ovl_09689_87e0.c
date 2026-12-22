@@ -24,11 +24,11 @@ void func_01B087E0(u8 *a0, void *a1) {
         p->b = (void *)func_01B086C8;
         arg.a = a0 + 0x10;
         arg.c = a0;
-        func_01B11900(p);
+        EgoTask_init(p);
 
         arg.a = D_01B009E0;
         arg.b = a0 + 0x10;
-        func_01B11D08(p);
+        EgoTaskTag_push_back(p);
     }
 
     for (i = 1; i >= 0; i--) {

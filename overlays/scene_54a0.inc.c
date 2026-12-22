@@ -55,8 +55,8 @@ struct Oef2Hdr;
 extern struct Oef2Hdr *D_01B00668;
 extern s32 D_01B011E0;
 
-extern void func_01B15FB8(void *);
-extern void func_01B163C0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void func_01B0FC38(void *);
 extern void func_01B107A0(void *);
 extern void func_01B12030(void *);
@@ -114,12 +114,12 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         __asm__("" : "+r"(s1), "=m"(sp.sub418) : "r"(s8_29b0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         *(void *volatile *)&sp.sub418 = v0_418;
         s4_29e0 = s1->sub29E0;
-        func_01B15FB8(p);
+        EgoTask_init(p);
     }
 
     u.m.p04 = s3_400;
     u.m.p00 = D_01B00A60;
-    func_01B163C0(p);
+    EgoTaskTag_push_back(p);
     *(s32 volatile *)&s1->w2B3C = s5_val;
 
     {
@@ -130,7 +130,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         v0_5310 = s1->sub430;
         u.m.p08 = s1;
         sp.sub430 = v0_5310;
-        func_01B15FB8(p);
+        EgoTask_init(p);
     }
 
     {
@@ -142,7 +142,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         s5_val = 90;
         __asm__("" :  : "r"(D_01B00A60), "r"(s5_val)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         u.m.p04 = c_3_0;
-        func_01B163C0(a0p);
+        EgoTaskTag_push_back(a0p);
     }
     s1->w2B40 = 0;
 

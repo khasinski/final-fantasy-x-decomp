@@ -26,7 +26,7 @@ extern u8 D_01B11100[];
 
 struct AtelRumbleBank;
 extern void func_01B07868(void *);
-extern void func_01B062B8(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B0B2C0(void *);
 extern void func_01B074B0(void *);
 extern void func_01B06F70(void *);
@@ -39,11 +39,11 @@ extern void func_01B0A738(void *);
 extern void func_01B0E3D0(void *);
 extern void func_01B0E398(void *);
 extern void func_01B0A818(void *);
-extern void func_01B06498(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B063C8(void *);
 extern void func_01B07A10(void *);
 extern void func_01B07908(void *);
-extern void func_01B0FC98(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B050D8(SceneTask_09558_50d8 *a0) {
     u32 r_3_1;
@@ -111,7 +111,7 @@ loop:
                 a10.actorInit.message.id = D_01B007BC;
                 a10.actorInit.message.data = 0;
                 a10.actorInit.message.mode = 0;
-                func_01B062B8(actor);
+                EgoTgts_init(actor);
             }
 
             a10.p[0] = origin;
@@ -296,7 +296,7 @@ loop:
                     u8 *s0 = fp->actor;
                     CharacterNode *s1 = &fp->character;
                     m40[0] = s0;
-                    func_01B06498(m40);
+                    EgoNode_detach(m40);
                     m44[0] = s0;
                     func_01B063C8(m44);
                     m48[0] = s1;
@@ -304,7 +304,7 @@ loop:
                     m4C[0] = s1;
                     func_01B07908(m4C);
                     m50[0] = a0->task;
-                    func_01B0FC98(m50);
+                    EgoListItm_unlink(m50);
                 }
             }
         }

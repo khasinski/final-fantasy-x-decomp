@@ -1,7 +1,7 @@
 /* Shared P6 -O2 helper: EgoNode detach (hash 3878e5, 100B). */
 #include "p6_overlay.h"
 
-void func_01B034A0(EgoAttachArg *arg)
+void EgoNode_detach(EgoAttachArg *arg)
 {
     EgoNode *node = arg->node;
     EgoNode *parent = node->parent;

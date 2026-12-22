@@ -86,7 +86,7 @@ void func_01B043D8(Arg43D8 *a0) {
             /* fallthrough */
         case 1:
             p2 = a0->unk00;
-            func_01B0BE68(&p2);
+            EgoListItm_unlink(&p2);
             break;
     }
 }

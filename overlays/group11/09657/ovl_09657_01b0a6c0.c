@@ -3,8 +3,8 @@
 extern void g_sym_a478(ActorTask *);
 extern u8 g_sym_0ce8[];
 
-extern void g_fn_19ff0(void *);
-extern void g_fn_1a3f8(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void g_fn_10990(void *);
 
 void func_01B0A6C0(ActorController *controller, EgoChr *actor)
@@ -28,11 +28,11 @@ void func_01B0A6C0(ActorController *controller, EgoChr *actor)
     msg.start.object = controller;
     msg.start.callback = g_sym_a478;
     msg.start.work = controller;
-    g_fn_19ff0(&msg.start);
+    EgoTask_init(&msg.start);
 
     msg.attach.parent = g_sym_0ce8;
     msg.attach.child = controller;
-    g_fn_1a3f8(&msg.attach);
+    EgoTaskTag_push_back(&msg.attach);
 
     controller->actor = actor;
     msg.animation.actor = actor;

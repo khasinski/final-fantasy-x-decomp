@@ -67,10 +67,10 @@ extern void func_1B0A500(Call1 *);
 extern void func_1B0A458(Call1 *);
 extern void func_1B0A080(Call1 *);
 extern void func_1B09F88(Call1 *);
-extern void func_1B0EE50(Call1 *);
+extern void EgoListItm_unlink(Call1 *);
 
-extern void func_1B0EDA8(Call3_09470 *);
-extern void func_1B0F1B0(Call2 *);
+extern void EgoTask_init(Call3_09470 *);
+extern void EgoTaskTag_push_back(Call2 *);
 extern void func_1B09F38(Call2 *);
 extern void func_1B06128(Call2 *);
 extern void func_1B0A408(Call2 *);
@@ -141,7 +141,7 @@ retry:
             {
                 Call1 c;
                 c.p00 = s4->p00;
-                func_1B0EE50(&c);
+                EgoListItm_unlink(&c);
             }
             s3->w18 = 20000;
         }
@@ -172,11 +172,11 @@ void ovl_09470_3628(Obj34E8 *s0, void *s2, void *s7, void *fp)
     u.c3.p00 = s0;
     u.c3.p08 = s0;
     u.c3.p04 = ovl_09470_34e8;
-    func_1B0EDA8(&u.c3);
+    EgoTask_init(&u.c3);
 
     u.c2.p00 = &D_01B00880;
     u.c2.p04 = s0;
-    func_1B0F1B0(&u.c2);
+    EgoTaskTag_push_back(&u.c2);
 
     s1 = &D_01B00898;
     u.c2.p00 = s4;

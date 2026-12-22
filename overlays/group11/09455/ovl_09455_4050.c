@@ -71,13 +71,13 @@ extern int g_4f4;
 extern u8 g_8c8[];
 extern u8 g_8e8[];
 
-extern void func_01B04860(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B08BB0(void *);
 extern void func_01B08CE0(void *);
 extern void func_01B08DC0(void *);
 extern void func_01B03CC8(void *, void *, float);
 extern void MsEffectEndMotion(int, int);
-extern void func_01B0DBA8(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09455_4050(OvlTask_09455_4050 *task)
 {
@@ -102,7 +102,7 @@ void ovl_09455_4050(OvlTask_09455_4050 *task)
         args.a.w08 = g_4f0;
         args.a.w0C = 0;
         args.a.b10 = 1;
-        func_01B04860(&args);
+        EgoTgts_init(&args);
 
         args.b.p00 = g910;
         args.b.p04 = g_8e8;
@@ -176,7 +176,7 @@ void ovl_09455_4050(OvlTask_09455_4050 *task)
         if (MsEffectCheckMotion(g_4f4)) {
             MsEffectEndMotion(g_4f4, 0);
             x = task->w00;
-            func_01B0DBA8(&x);
+            EgoListItm_unlink(&x);
         }
         break;
     }

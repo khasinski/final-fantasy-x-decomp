@@ -96,7 +96,7 @@ extern Obj0930 D_01B00930;
 
 struct AtelRumbleBank;
 extern void func_01B07D58(void *m);
-extern void func_01B067A8(void *m);
+extern void EgoTgts_init(void *m);
 extern void func_01B0B7B0(void *m);
 extern void func_01B07460(void *m);
 extern void func_01B0BC80(void *m);
@@ -187,7 +187,7 @@ retry:
             sub6d0 = *sub6d0_p2;
             u.s2.m2.p0C = 0;
             u.s2.m2.b10 = 0;
-            func_01B067A8(p2);
+            EgoTgts_init(p2);
         }
 
         subc90 = o->subC90;
@@ -421,7 +421,7 @@ retry:
         s2_val = o->wCE8 & 0x4E20;
         if (s2_val) {
             c0[0] = arg->p00;
-            func_01B10968(c0);
+            EgoListItm_unlink(c0);
         }
         break;
     }

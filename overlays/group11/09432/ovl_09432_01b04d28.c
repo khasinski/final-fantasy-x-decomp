@@ -39,11 +39,11 @@ void func_01B04D28(Ovl09432A *a0, void *a1) {
     arg.p00 = a0;
     arg.p04 = func_01B045A8;
     arg.p08 = a0;
-    func_01B0E668(&arg);
+    EgoTask_init(&arg);
 
     arg.p00 = &D_01B00B50;
     arg.p04 = a0;
-    func_01B0EA70(&arg);
+    EgoTaskTag_push_back(&arg);
 
     for (i = 11; i >= 0; i--) {
         a0->sub[i].state18 = 20000;
@@ -87,7 +87,7 @@ void func_01B04DC0(Ovl09432Ctx *a0) {
     case 10:
         if (s->timer1C == 0) {
             tmp20 = a0->p00;
-            func_01B0E710(&tmp20);
+            EgoListItm_unlink(&tmp20);
             tmp24 = a0->p00;
             func_01B0E6E8(&tmp24);
             s->state18 = 20000;
@@ -107,11 +107,11 @@ void func_01B04EA0(Ovl09432B *a0, void *a1) {
     arg.p00 = a0;
     arg.p04 = func_01B04DC0;
     arg.p08 = a0;
-    func_01B0E668(&arg);
+    EgoTask_init(&arg);
 
     arg.p00 = &D_01B00B50;
     arg.p04 = a0;
-    func_01B0EA70(&arg);
+    EgoTaskTag_push_back(&arg);
 
     arg.p00 = a1;
     arg.p04 = (void *)0x108E101A;

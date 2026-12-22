@@ -14,7 +14,7 @@ typedef struct {
     int f298;
 } Ovl09617A;
 
-extern void func_01B0EA88(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B02CD8(Ovl09432Ctx *a0) {
     void *tmp0;
@@ -34,7 +34,7 @@ void func_01B02CD8(Ovl09432Ctx *a0) {
     case 10000:
         if (s->f298 & 4) {
             tmp0 = a0->p00;
-            func_01B0EA88(&tmp0);
+            EgoListItm_unlink(&tmp0);
             s->state18 = 20000;
         }
         break;

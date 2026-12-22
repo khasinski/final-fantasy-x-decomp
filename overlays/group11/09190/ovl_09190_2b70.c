@@ -28,7 +28,7 @@ extern u8 D_01C80B30;
 extern void func_01B01D60(void);
 extern void func_01B02B18(void *);
 extern void func_01B03C88(PairArg *);
-extern void func_01B0D1C8(void **);
+extern void EgoTaskTag_init(void **);
 
 int func_01B02B70(void)
 {
@@ -38,7 +38,7 @@ int func_01B02B70(void)
     func_01B01D60();
     D_01B0004C = &D_01C80B30;
     arg10 = &D_01B00A80;
-    func_01B0D1C8(&arg10);
+    EgoTaskTag_init(&arg10);
     p.a = &D_01B00A98;
     p.b = 0;
     func_01B03C88(&p);

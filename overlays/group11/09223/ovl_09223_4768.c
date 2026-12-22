@@ -62,7 +62,7 @@ void func_01B04768(Arg4768 *a0) {
         func_01B04628(s0->arr9F0[s0->unk20], s0->unk850, vec, s0->unk20 >= 7);
         if (++s0->unk20 >= 8) {
             p2 = a0->unk00;
-            func_01B0BE68(&p2);
+            EgoListItm_unlink(&p2);
         }
         s0->unk1C += 0.2f;
     }

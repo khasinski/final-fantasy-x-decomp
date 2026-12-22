@@ -22,8 +22,8 @@ extern int D_01B00900;
 
 extern void func_01B0C3A8(void);
 extern void func_01B19038(void *);
-extern void func_01B1D3E0(void *);
-extern void func_01B12F80(void *);
+extern void EgoTaskTag_run_tasks(void *);
+extern void EgoCtrl_visit(void *);
 extern void MsEffectTerminate(int);
 int func_01B0FBB8(void)
 {
@@ -45,15 +45,15 @@ int func_01B0FBB8(void)
     }
 
     m[0] = &D_01B00CD8;
-    func_01B1D3E0(m);
+    EgoTaskTag_run_tasks(m);
 
     ctx.node = D_01B00CF0;
     ctx.tick = D_01B00CEC;
-    func_01B12F80(&ctx);
+    EgoCtrl_visit(&ctx);
 
     ctx.node = &D_01B00D30;
     ctx.tick = D_01B00CEC;
-    func_01B12F80(&ctx);
+    EgoCtrl_visit(&ctx);
 
     if (D_01B00CD8.f10 & D_01B00CD0) {
         if (D_01B00D30.f18 == 0) {

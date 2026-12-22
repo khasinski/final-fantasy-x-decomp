@@ -8,11 +8,11 @@ extern u8 g_9d0[];
 extern u8 g_910[];
 extern void *g_4f0;
 
-extern void fn_4728(void *msg);
+extern void EgoTgts_init(void *msg);
 extern void fn_8a78(void *msg);
 extern void fn_8ba8(void *msg);
 extern void fn_8c88(void *msg);
-extern void fn_da70(void *msg);
+extern void EgoListItm_unlink(void *msg);
 extern void fn_3cc8(void *a0, void *a1, float farg);
 
 typedef struct {
@@ -45,7 +45,7 @@ static __inline__ void call_4728(void *a, void *b, void *c, void *d, u8 e)
     m.c = c;
     m.d = d;
     m.e = e;
-    fn_4728(&m);
+    EgoTgts_init(&m);
 }
 
 static __inline__ void call_8a78(void *a, void *b)
@@ -177,7 +177,7 @@ void ovl_09662_3f28(void **arg)
         break;
     case 10000:
         m_end = arg[0];
-        fn_da70(&m_end);
+        EgoListItm_unlink(&m_end);
         break;
     }
     ctx->frame += 1;

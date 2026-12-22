@@ -26,7 +26,7 @@ struct Chr;
 s32 Ch_EffectGetEffectLevel(struct Chr *chr);
 void Ch_EffectSetEffectLevel(struct Chr *a0, s32 a1);
 
-void func_01B026C0(void *arg);
+void EgoTgts_init(void *arg);
 void func_01B036F8(void *arg);
 void func_01B03960(void *arg);
 void func_01B03C70(void *arg);
@@ -37,7 +37,7 @@ void func_01B07B98(void *arg);
 void func_01B09450(void *arg);
 void func_01B09488(void *arg);
 void func_01B09CF8(void *arg);
-void func_01B0AD50(void *arg);
+void EgoListItm_unlink(void *arg);
 
 typedef struct {
     u8 pad00[0x18];
@@ -101,7 +101,7 @@ void func_01B01DD8(Ovl09301Arg *a0)
         arg.c26c0.a2 = D_01B0075C;
         arg.c26c0.a3 = 0;
         arg.c26c0.a4 = 1;
-        func_01B026C0(&arg);
+        EgoTgts_init(&arg);
 
         {
             u8 *p = D_01B010C0;
@@ -257,7 +257,7 @@ void func_01B01DD8(Ovl09301Arg *a0)
         p36 = D_01B010C0;
         func_01B03D10(&p36);
         p40 = a0->unk00;
-        func_01B0AD50(&p40);
+        EgoListItm_unlink(&p40);
         break;
     }
 

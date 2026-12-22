@@ -33,7 +33,7 @@ extern void func_01B14DB0(EgoStdMatInit *);
 extern void func_01B16668(void *);
 extern void func_01B166A0(EgoGroupMotion64 *);
 extern void func_01B16F10(EgoPartArg *);
-extern void func_01B17F68(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B0F158(EgoGroupCallback *arg)
 {
@@ -152,7 +152,7 @@ void func_01B0F158(EgoGroupCallback *arg)
                 if (next >= grp->count) {
                     void *end_msg[1];
                     end_msg[0] = arg->task;
-                    func_01B17F68(end_msg);
+                    EgoListItm_unlink(end_msg);
                 }
             }
             eff->state--;

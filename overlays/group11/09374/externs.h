@@ -3,7 +3,7 @@
 
 /* Shared extern declarations for overlay container 09374. */
 extern void fn_ovl_358d0(void *msg);
-extern void fn_ovl_39c10(void *msg);
+extern void EgoListItm_unlink(void *msg);
 extern unsigned char g_ovl_dat_3af50[];
 extern unsigned char g_ovl_dat_540[];
 extern unsigned char g_ovl_dat_750[];

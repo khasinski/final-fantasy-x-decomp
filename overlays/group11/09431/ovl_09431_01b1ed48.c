@@ -29,7 +29,7 @@ typedef struct Visit1ED48 {
 extern float func_001aced8(void);
 extern s32 func_001acea0(void);
 extern void func_001aac18(float, float);
-extern void func_01B1EF20(EgoShake **);
+extern void EgoNode_detach(EgoShake **);
 extern void func_01B1ED28(EgoShake **);
 
 void func_01B1ED48(Visit1ED48 *v) {
@@ -64,7 +64,7 @@ void func_01B1ED48(Visit1ED48 *v) {
                     EgoShake *arg0;
                     EgoShake *arg1;
                     arg0 = self;
-                    func_01B1EF20(&arg0);
+                    EgoNode_detach(&arg0);
                     arg1 = self;
                     func_01B1ED28(&arg1);
                 }

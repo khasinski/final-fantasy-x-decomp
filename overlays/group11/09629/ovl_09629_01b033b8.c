@@ -23,7 +23,7 @@ typedef struct {
 } Arg33B8;
 
 extern void func_01B04748(void *msg);
-extern void func_01B0D0F8(void *msg);
+extern void EgoListItm_unlink(void *msg);
 
 void ovl_09629_01b033b8(Arg33B8 *a0)
 {
@@ -85,7 +85,7 @@ retry:
         case 11:
             if (s0->timer <= 0) {
                 msg[1] = a0->p00;
-                func_01B0D0F8(&msg[1]);
+                EgoListItm_unlink(&msg[1]);
                 s0->state = 20000;
             }
             break;

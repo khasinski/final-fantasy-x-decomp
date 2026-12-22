@@ -4,7 +4,7 @@
 
 extern int D_01B00040;
 
-void func_01B0BCB0(EgoTaskArg *a)
+void EgoTaskTag_push_back(EgoTaskArg *a)
 {
     EgoListItm *ring = &a->task->ring;
     EgoListItm *link = a->link;
@@ -16,7 +16,7 @@ void func_01B0BCB0(EgoTaskArg *a)
     a->task->flags &= ~1;
 }
 
-void func_01B0BD50(EgoTaskTag **a)
+void EgoTaskTag_run_tasks(EgoTaskTag **a)
 {
     EgoTaskTag *task = *a;
     EgoListItm *ring = &task->ring;

@@ -12,8 +12,8 @@
       "D_01B00B00": "0x01B00B00",
       "D_01B00B2C": "0x01B00B2C",
       "func_01B06780": "0x01B06780",
-      "func_01B13CB8": "0x01B13CB8",
-      "func_01B140C0": "0x01B140C0"
+      "EgoTask_init": "0x01B13CB8",
+      "EgoTaskTag_push_back": "0x01B140C0"
     }
   },
   {
@@ -28,8 +28,8 @@
     "syms": {
       "D_01B00B18": "0x01B00B18",
       "func_01B07100": "0x01B07100",
-      "func_01B13CB8": "0x01B13CB8",
-      "func_01B140C0": "0x01B140C0"
+      "EgoTask_init": "0x01B13CB8",
+      "EgoTaskTag_push_back": "0x01B140C0"
     }
   },
   {
@@ -96,7 +96,7 @@
       "func_01B0F198": "0x01B0F198",
       "func_01B0FEF0": "0x01B0FEF0",
       "func_01B10BA8": "0x01B10BA8",
-      "func_01B14008": "0x01B14008"
+      "EgoTaskTag_init": "0x01B14008"
     }
   },
   {
@@ -156,7 +156,7 @@
       "fn_01b0e1b0": "0x01B0E1B0",
       "fn_01b0fef0": "0x01B0FEF0",
       "fn_01b10ba8": "0x01B10BA8",
-      "fn_01b13d60": "0x01B13D60",
+      "EgoListItm_unlink": "0x01B13D60",
       "g_sym_0734": "0x01B00734",
       "g_sym_0740": "0x01B00740",
       "g_sym_0750": "0x01B00750",
@@ -225,7 +225,7 @@
       "func_01B12460": "0x01B12460",
       "func_01B0A900": "0x01B0A900",
       "func_01B0A7F8": "0x01B0A7F8",
-      "func_01B13D60": "0x01B13D60"
+      "EgoListItm_unlink": "0x01B13D60"
     }
   }
 ]

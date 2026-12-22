@@ -2,8 +2,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void fn_ovl_1788(void);
-extern void fn_ovl_c530(void *msg);
-extern void fn_ovl_c938(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_3258(void *msg);
 extern void fn_ovl_6cb0(void *msg);
 extern void fn_ovl_2fb8(void *msg);
@@ -86,11 +86,11 @@ void OVL_9130_FUNC(Ovl9130Eff *eff) {
     m0[0] = eff;
     m0[1] = (void *)fn_ovl_1788;
     m0[2] = eff;
-    fn_ovl_c530(m0);
+    EgoTask_init(m0);
 
     m0[0] = g_ovl_dat_9c0;
     m0[1] = eff;
-    fn_ovl_c938(m0);
+    EgoTaskTag_push_back(m0);
 
     eff->w2D0 = 0;
     eff->h2D4 = 0;

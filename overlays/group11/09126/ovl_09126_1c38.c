@@ -57,8 +57,8 @@ extern void func_01B064D0(void *);
 extern void func_01B06600(void *);
 extern void func_01B0B1B0(void *);
 extern void func_01B0B1E8(void *);
-extern void func_01B0CA08(void *);
-extern void func_01B0CE10(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void ovl_09126_1c38(Work9126_09126_1c38 *w)
 {
@@ -84,11 +84,11 @@ void ovl_09126_1c38(Work9126_09126_1c38 *w)
         a.c3p.a = w;
         a.c3p.b = (void *)ovl_09126_1918;
         a.c3p.c = w;
-        func_01B0CA08(&a.c3p);
+        EgoTask_init(&a.c3p);
 
         a.c2p.a = D_01B008A0;
         a.c2p.b = w;
-        func_01B0CE10(&a.c2p);
+        EgoTaskTag_push_back(&a.c2p);
 
         w->f580 = 0.0f;
         w->state = 0;
@@ -137,11 +137,11 @@ void ovl_09126_1c38(Work9126_09126_1c38 *w)
         a.c3p.a = w;
         a.c3p.b = (void *)ovl_09126_1a20;
         a.c3p.c = w;
-        func_01B0CA08(&a.c3p);
+        EgoTask_init(&a.c3p);
 
         a.c2p.a = D_01B008A0;
         a.c2p.b = w;
-        func_01B0CE10(&a.c2p);
+        EgoTaskTag_push_back(&a.c2p);
 
         w->f580 = 0.0f;
         w->state = 0;

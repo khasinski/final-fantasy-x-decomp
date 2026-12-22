@@ -81,7 +81,7 @@ top:
         break;
     case 10000:
         arg0 = a0->w00;
-        func_01B0E710(&arg0);
+        EgoListItm_unlink(&arg0);
         arg1 = a0->w00;
         func_01B0E6E8(&arg1);
         st->state = 20000;

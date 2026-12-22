@@ -3,7 +3,7 @@
 #include "externs.h"
 
 extern EgoClass D_01B057B0; /* EgoCamMat */
-extern void func_01B0A740(void *);
+extern void EgoNode_append_child(void *);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsCameraGetID(int);
 
@@ -107,17 +107,17 @@ void func_01B0A180(ArgA180 *a0)
             a2->p148 = p10;
             m[0] = s0;
             m[1] = s2;
-            func_01B0A740(mp);
+            EgoNode_append_child(mp);
         }
     }
 
     m[0] = s0;
     m[1] = s3;
-    func_01B0A740(m);
+    EgoNode_append_child(m);
 
     m[0] = s0;
     m[1] = s4;
-    func_01B0A740(m);
+    EgoNode_append_child(m);
 
     __asm__ volatile(
         "vaddw.xyz $vf31xyz, $vf0xyz, $vf0w\n\t"

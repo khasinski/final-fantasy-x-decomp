@@ -15,7 +15,7 @@ typedef struct {
     u8 flags;
 } ColorCommand;
 
-extern void func_01B0C810(ColorCommand *);
+extern void EgoNode_visit(ColorCommand *);
 extern void yiSetColorOffset(int *);
 
 /* Interpolate the current color toward the target and pack all four lanes. */
@@ -46,7 +46,7 @@ void func_01B0C458(ColorCommand *command)
 {
     int packed[4] __attribute__((aligned(16)));
     ColorEffect_09197 *effect;
-    func_01B0C810(command);
+    EgoNode_visit(command);
     if (!(u8)(command->flags & 1)) return;
     effect = command->effect;
     if (effect->smooth) {

@@ -30,7 +30,7 @@ typedef struct {
 
 extern void func_01B0F910(void *m);
 extern void func_01B0F8A0(void *m);
-extern void func_01B0FA68(void *m);
+extern void EgoNdPart_free(void *m);
 extern void func_01B0F960(void *m);
 extern void func_01B0CA30(void *m);
 extern void func_01B0C988(void *m);
@@ -111,7 +111,7 @@ retry:
         break;
     case 10000:
         c0[0] = o->sub210;
-        func_01B0FA68(c0);
+        EgoNdPart_free(c0);
         c1[0] = o->sub210;
         func_01B0F960(c1);
         c2[0] = o->sub30;
@@ -131,7 +131,7 @@ retry:
         c9[0] = o->sub1E0;
         func_01B0BCD0(c9);
         c10[0] = arg->p00;
-        func_01B10968(c10);
+        EgoListItm_unlink(c10);
         o->state = 20000;
         break;
     }

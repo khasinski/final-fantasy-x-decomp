@@ -20,7 +20,7 @@ extern u8 g_heap1[];
 extern u8 g_heap2[];
 
 extern void fn_3730(void);
-extern void fn_dd18(PtrArg *);
+extern void EgoTaskTag_init(PtrArg *);
 extern void fn_4ea8(Arg2i *);
 extern void fn_43b0(void *);
 
@@ -32,7 +32,7 @@ int ovl_09662_4408(void)
     fn_3730();
     g_4c = g_heap2;
     a1.p = g_8b0;
-    fn_dd18(&a1);
+    EgoTaskTag_init(&a1);
     a2.p0 = g_8c8;
     a2.w1 = 0;
     fn_4ea8(&a2);

@@ -23,7 +23,7 @@ extern void *D_01B00578;
 extern void *D_01B0DEEC;
 
 extern void func_01B01AB8(void);
-extern void func_01B0CE18(CallCE18 *);
+extern void EgoTaskTag_init(CallCE18 *);
 extern void func_01B041F0(Call41F0 *);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
@@ -39,7 +39,7 @@ int func_01B02270(void) {
     D_01B009F4 = p;
     D_01B0004C = p + 0x80000;
     c1.p00 = D_01B009A0;
-    func_01B0CE18(&c1);
+    EgoTaskTag_init(&c1);
     c0.p00 = D_01B009B8;
     c0.w04 = 0;
     func_01B041F0(&c0);

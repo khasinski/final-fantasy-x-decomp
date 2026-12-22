@@ -25,11 +25,11 @@ void ovl_09629_01b03020(Obj3020 *a0, void *a1)
     p[1] = g_sym_2a78;
     msg[0] = a0->subE54;
     msg[2] = a0;
-    func_01B0D050(p);
+    EgoTask_init(p);
 
     msg[0] = g_sym_0a20;
     msg[1] = a0->subE54;
-    func_01B0D458(p);
+    EgoTaskTag_push_back(p);
 
     p[1] = (void *)250;
     msg[0] = a1;

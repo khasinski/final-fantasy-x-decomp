@@ -4,7 +4,7 @@
 
 extern EgoClass D_01B02790; /* EgoTask */
 
-void func_01B0B818(EgoTaskMsg *a)
+void EgoTaskItm_run(EgoTaskMsg *a)
 {
     u32 flags;
     EgoListItm *self;
@@ -19,7 +19,7 @@ void func_01B0B818(EgoTaskMsg *a)
     }
 }
 
-void func_01B0B8A8(EgoTaskInit *a)
+void EgoTask_init(EgoTaskInit *a)
 {
     EgoListItm *t;
 

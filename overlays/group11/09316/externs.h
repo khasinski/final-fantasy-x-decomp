@@ -9,6 +9,6 @@ extern void *D_01B0E160;
 extern void func_01B077D8(void *);
 extern void func_01B09C38(void *);
 struct EgoListItm;
-extern void func_01B0CDF0(struct EgoListItm **);
+extern void EgoListItm_unlink(struct EgoListItm **);
 
 #endif /* OVL_09316_EXTERNS_H */

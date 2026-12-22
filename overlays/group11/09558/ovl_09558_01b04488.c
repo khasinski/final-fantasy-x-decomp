@@ -4,7 +4,7 @@ void func_01B0B310(void *a0);
 void func_01B0B408(void *a0);
 void func_01B0CB30(void *a0);
 void func_01B0CBD8(void *a0);
-void func_01B0FC98(void *a0);
+void EgoListItm_unlink(void *a0);
 
 void func_01B04488(SecondaryTask *task)
 {
@@ -47,7 +47,7 @@ top:
             a5 = p1B0;
             func_01B0B310(&a5);
             a6 = task->task;
-            func_01B0FC98(&a6);
+            EgoListItm_unlink(&a6);
             s->state = 0x4E20;
         }
         break;

@@ -48,11 +48,11 @@ int func_01B09DB8(void)
         func_002B37A0();
         D_01B00CE0++;
         m1[0] = D_01B00B98;
-        func_01B16F40(m1);
+        EgoTaskTag_run_tasks(m1);
 
         m0.node = D_01B00BD0;
         m0.tag = D_01B00CE0;
-        func_01B0D000(&m0);
+        EgoCtrl_visit(&m0);
 
         return 0;
     }

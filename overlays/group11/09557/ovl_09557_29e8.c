@@ -21,7 +21,7 @@ typedef struct {
 
 extern void MsEffectEndMotion(s32, s32);
 extern void func_01B057B0(void *);
-extern void func_01B0F1F0(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B029E8(TaskArg29E8 *s2) {
     float sp0[4];
@@ -95,7 +95,7 @@ void func_01B029E8(TaskArg29E8 *s2) {
             m10[0] = s1;
             func_01B057B0(m10);
             m14[0] = s2->task;
-            func_01B0F1F0(m14);
+            EgoListItm_unlink(m14);
             s0->state = 20000;
         }
         break;

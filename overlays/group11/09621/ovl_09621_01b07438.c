@@ -12,8 +12,8 @@ typedef struct S7438Obj {
 } S7438Obj;
 
 extern void func_01B06FB8(void);
-extern void func_01B16A98(void *a0);
-extern void func_01B16EA0(void *a0);
+extern void EgoTask_init(void *a0);
+extern void EgoTaskTag_push_back(void *a0);
 extern u8 D_01B00B80[];
 
 void func_01B07438(S7438Obj *a0, void *a1, void *a2)
@@ -26,11 +26,11 @@ void func_01B07438(S7438Obj *a0, void *a1, void *a2)
     s1[1] = func_01B06FB8;
     m[0] = a0->s10;
     m[2] = a0;
-    func_01B16A98(s1);
+    EgoTask_init(s1);
 
     m[0] = D_01B00B80;
     m[1] = a0->s10;
-    func_01B16EA0(s1);
+    EgoTaskTag_push_back(s1);
 
     a0->p4C = a2;
     a0->p48 = a1;

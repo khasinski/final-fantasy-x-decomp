@@ -110,7 +110,7 @@ extern void func_01B13D38(void *);
 extern int func_01B17790(void *);
 extern void func_01B17C60(void *);
 extern void func_01B182F8(void *);
-extern void func_01B1CFE0(void *);
+extern void EgoListItm_unlink(void *);
 
 extern s32 D_01B00904;
 extern u8 D_01B00A50[];
@@ -285,7 +285,7 @@ static __inline__ void p6_125c0(void *a0) { void *m = a0; func_01B125C0(&m); }
 static __inline__ void p6_11ff0(void *a0) { void *m = a0; func_01B11FF0(&m); }
 static __inline__ void p6_11820(void *a0) { void *m = a0; func_01B11820(&m); }
 static __inline__ void p6_11220(void *a0) { void *m = a0; func_01B11220(&m); }
-static __inline__ void p6_1cfe0(void *a0) { void *m = a0; func_01B1CFE0(&m); }
+static __inline__ void p6_1cfe0(void *a0) { void *m = a0; EgoListItm_unlink(&m); }
 
 void func_01B0CE38(EffectUpdate *update)
 {

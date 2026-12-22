@@ -53,7 +53,7 @@ extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *),
     func_01B068F8(void *), func_01B068C0(void *), func_01B0A970(void *), func_01B0CAD0(void *),
     func_01B0C260(void *), func_01B0C228(void *), func_01B04DC8(void *), func_01B06658(void *),
     func_01B06310(void *), func_01B053D0(void *), func_01B06818(void *), func_01B06BF0(void *),
-    func_01B06AE8(void *), func_01B0DB28(void *);
+    func_01B06AE8(void *), EgoListItm_unlink(void *);
 
 /* Each message is built in the frame of an inline helper, so the frames of consecutive calls share
    stack; the replies that are read back after the call are block locals of their case. */
@@ -62,7 +62,7 @@ extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *),
 #define DEF_CALL2I(name) static __inline__ void call_##name(void *a, int b) { struct { void *a; int b; } m; m.a = a; m.b = b; name(&m); }
 DEF_CALL1(func_01B06BF0)
 DEF_CALL1(func_01B06AE8)
-DEF_CALL1(func_01B0DB28)
+DEF_CALL1(EgoListItm_unlink)
 DEF_CALL2(func_01B05430)
 DEF_CALL2(func_01B04E48)
 static __inline__ void init_transform(void *transform, void *parent)
@@ -475,7 +475,7 @@ again:
     case 10000:
         call_func_01B06BF0(D_01B010A0);
         call_func_01B06AE8(D_01B010A0);
-        call_func_01B0DB28(&call->task->link);
+        call_EgoListItm_unlink(&call->task->link);
         break;
     }
     w->frame++;

@@ -109,7 +109,7 @@ extern void func_1B04110(void *);
 extern void func_1B08F70(void *);
 extern void func_1B05A80(void *);
 extern void func_1B06060(void *);
-extern void func_1B0D590(void *);
+extern void EgoListItm_unlink(void *);
 
 static inline void call_8d60(void *a0, void *a1)
 {
@@ -246,7 +246,7 @@ static inline void call_6060(void *a0)
 static inline void call_d590(void *a0)
 {
     void *p = a0;
-    func_1B0D590(&p);
+    EgoListItm_unlink(&p);
 }
 
 void func_01B03458(Arg3458 *arg)

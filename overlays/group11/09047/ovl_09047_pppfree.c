@@ -5,7 +5,7 @@
 
 void func_01B0AAB8(EgoPartRef *a);
 
-void func_01B0AA50(EgoPartRef *a)
+void EgoNdPart_free(EgoPartRef *a)
 {
     g_PppCurrentHeapMgr = a->obj->heap;
     _pppAllFreePObject(&a->obj->particle);

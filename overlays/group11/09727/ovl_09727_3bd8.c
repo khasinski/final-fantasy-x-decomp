@@ -52,7 +52,7 @@ extern void fn_ovl_aba0(void *);
 extern void fn_ovl_c3e8(void *);
 extern void fn_ovl_c4f0(void *);
 extern void fn_ovl_cc08(void *);
-extern void fn_ovl_dc60(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09727_3bd8(void **arg)
 {
@@ -169,7 +169,7 @@ void ovl_09727_3bd8(void **arg)
             end[13] = p1428;
             fn_ovl_c3e8(&end[13]);
             end[14] = arg[0];
-            fn_ovl_dc60(&end[14]);
+            EgoListItm_unlink(&end[14]);
             eff->w58C = 255;
         }
         break;

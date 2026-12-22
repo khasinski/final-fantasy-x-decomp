@@ -5,7 +5,7 @@
 extern u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
 
 extern void Ch_TextureLoadClut(struct Chr *, s32);
-extern void func_01B06250(void *);
+extern void EgoNode_detach(void *);
 
 typedef struct {
     float matrix[16];
@@ -90,7 +90,7 @@ void func_01B05FA0(EgoIter *visit) {
             }
             if (draw->flags & RESTORE_CHARACTER) {
                 detach[0] = draw;
-                func_01B06250(detach);
+                EgoNode_detach(detach);
                 restore[0] = draw;
                 func_01B05F48(restore);
             }

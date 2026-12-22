@@ -1,7 +1,9 @@
 [
   {
     "src": "ovl_09223_43d8.c",
-    "containers": [9223],
+    "containers": [
+      9223
+    ],
     "text_start": "0x01B043D8",
     "text_end": "0x01B04624",
     "discovered_code_bytes": 588,
@@ -22,12 +24,14 @@
       "func_01B05C60": "0x01B05C60",
       "func_01B08CB0": "0x01B08CB0",
       "func_01B0AE10": "0x01B0AE10",
-      "func_01B0BE68": "0x01B0BE68"
+      "EgoListItm_unlink": "0x01B0BE68"
     }
   },
   {
     "src": "ovl_09223_4628.c",
-    "containers": [9223],
+    "containers": [
+      9223
+    ],
     "text_start": "0x01B04628",
     "text_end": "0x01B04768",
     "discovered_code_bytes": 320,
@@ -42,13 +46,15 @@
       "func_01B05C60": "0x01B05C60",
       "func_01B06EB0": "0x01B06EB0",
       "func_01B08CB0": "0x01B08CB0",
-      "func_01B0BDC0": "0x01B0BDC0",
-      "func_01B0C1C8": "0x01B0C1C8"
+      "EgoTask_init": "0x01B0BDC0",
+      "EgoTaskTag_push_back": "0x01B0C1C8"
     }
   },
   {
     "src": "ovl_09223_4768.c",
-    "containers": [9223],
+    "containers": [
+      9223
+    ],
     "text_start": "0x01B04768",
     "text_end": "0x01B0490C",
     "discovered_code_bytes": 420,
@@ -59,12 +65,14 @@
       "D_01B0D1F4": "0x01B0D1F4",
       "func_01B04628": "0x01B04628",
       "func_01B0AE10": "0x01B0AE10",
-      "func_01B0BE68": "0x01B0BE68"
+      "EgoListItm_unlink": "0x01B0BE68"
     }
   },
   {
     "src": "ovl_09223_4910.c",
-    "containers": [9223],
+    "containers": [
+      9223
+    ],
     "text_start": "0x01B04910",
     "text_end": "0x01B04ADC",
     "discovered_code_bytes": 460,
@@ -86,13 +94,15 @@
       "func_01B08CB0": "0x01B08CB0",
       "func_01B0A568": "0x01B0A568",
       "func_01B0A5A0": "0x01B0A5A0",
-      "func_01B0BDC0": "0x01B0BDC0",
-      "func_01B0C1C8": "0x01B0C1C8"
+      "EgoTask_init": "0x01B0BDC0",
+      "EgoTaskTag_push_back": "0x01B0C1C8"
     }
   },
   {
     "src": "ovl_09223_4ae0.c",
-    "containers": [9223],
+    "containers": [
+      9223
+    ],
     "text_start": "0x01B04AE0",
     "text_end": "0x01B04C44",
     "rodata_start": "0x01B0D1B0",
@@ -104,12 +114,14 @@
       "D_01B03D58": "0x01B03D58",
       "D_01B03D5C": "0x01B03D5C",
       "func_01B04910": "0x01B04910",
-      "func_01B0BE68": "0x01B0BE68"
+      "EgoListItm_unlink": "0x01B0BE68"
     }
   },
   {
     "src": "ovl_09223_4ca8.c",
-    "containers": [9223],
+    "containers": [
+      9223
+    ],
     "text_start": "0x01B04CA8",
     "text_end": "0x01B05074",
     "discovered_code_bytes": 972,
@@ -152,14 +164,18 @@
       "func_01B07790": "0x01B07790",
       "func_01B07D48": "0x01B07D48",
       "func_01B08CB0": "0x01B08CB0",
-      "func_01B0C110": "0x01B0C110",
+      "EgoTaskTag_init": "0x01B0C110",
       "func_01B0C600": "0x01B0C600"
     }
   },
   {
     "src": "ovl_09223_6fe0.c",
-    "containers": [9223],
-    "cflags": ["-O0"],
+    "containers": [
+      9223
+    ],
+    "cflags": [
+      "-O0"
+    ],
     "text_start": "0x01B06FE0",
     "text_end": "0x01B071AC",
     "discovered_code_bytes": 460,
@@ -167,15 +183,19 @@
     "syms": {
       "func_01B07360": "0x01B07360",
       "func_01B073C0": "0x01B073C0",
-      "func_01B07440": "0x01B07440",
+      "EgoNode_attach": "0x01B07440",
       "func_01B0C600": "0x01B0C600",
       "func_01B0CE28": "0x01B0CE28"
     }
   },
   {
     "src": "ovl_09223_71d8.c",
-    "containers": [9223],
-    "cflags": ["-O0"],
+    "containers": [
+      9223
+    ],
+    "cflags": [
+      "-O0"
+    ],
     "text_start": "0x01B071D8",
     "text_end": "0x01B0728C",
     "discovered_code_bytes": 180,

@@ -9,7 +9,7 @@ extern void func_01B07AB8(void *m);
 extern void func_01B07CE8(void *m);
 extern void func_01B0F068(void *m);
 extern void func_01B0F0A0(void *m);
-extern void func_01B10968(void *m);
+extern void EgoListItm_unlink(void *m);
 extern void *g_ptr_0500;
 extern void *g_ptr_1cdc;
 extern unsigned char g_sym_06c0[];

@@ -5,7 +5,7 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 extern void func_01B04250(void);
-extern void func_01B0C110(void *);
+extern void EgoTaskTag_init(void *);
 extern void func_01B05798(void *);
 extern void func_01B06130(void *);
 extern void func_01B07D48(void *);
@@ -65,7 +65,7 @@ s32 func_01B04CA8(void) {
     func_01B04250();
     D_01B0004C = D_01D58200;
     p0 = D_01B008B0;
-    func_01B0C110(&p0);
+    EgoTaskTag_init(&p0);
 
     arg.p.a = D_01B008C8;
     arg.p.b = 0;

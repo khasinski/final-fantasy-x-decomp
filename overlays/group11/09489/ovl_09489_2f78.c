@@ -8,7 +8,7 @@ extern void func_01B0A658(void *);
 extern void func_01B0A5B0(void *);
 extern void func_01B0BFA8(void *);
 extern void func_01B0BEA0(void *);
-extern void func_01B0D718(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef struct {
     u8 pad000[0x108];
@@ -71,7 +71,7 @@ void func_01B02F78(Arg2F78 *a)
             m7 = w->sub2E4;
             func_01B0BEA0(&m7);
             m8 = a->owner;
-            func_01B0D718(&m8);
+            EgoListItm_unlink(&m8);
             w->state2DC = 0xFF;
         }
         break;

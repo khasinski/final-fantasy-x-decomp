@@ -5,7 +5,7 @@
 extern EgoClass D_01B025B0; /* EgoTgts */
 extern void func_01B04870(EgoChrSlotArg *);
 
-void func_01B032C0(EgoTgtsInit *arg)
+void EgoTgts_init(EgoTgtsInit *arg)
 {
     EgoChrSlotArg msg;
     EgoTgts *group = arg->group;

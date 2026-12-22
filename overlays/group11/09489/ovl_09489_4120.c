@@ -1,4 +1,4 @@
-#define CLEAR_COLOR func_01B04368
+#define CLEAR_COLOR EgoNode_detach
 #include "color_transition_update.h"
 
 void func_01B04120(EgoIter *it)

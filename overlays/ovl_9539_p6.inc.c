@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 
 extern void fn_ovl_29d8(void);
-extern void fn_ovl_c7f0(void *msg);
-extern void fn_ovl_cbf8(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_8558(void *msg);
 extern void fn_ovl_4860(void *msg);
 extern void fn_ovl_96e0(void *msg);
@@ -34,11 +34,11 @@ void OVL_9539_FUNC(u8 *ctx, u8 *arg1, float farg) {
     m0[0] = ctx;
     m0[1] = (void *)fn_ovl_29d8;
     m0[2] = ctx;
-    fn_ovl_c7f0(m0);
+    EgoTask_init(m0);
 
     m0[0] = g_ovl_dat_9f0;
     m0[1] = ctx;
-    fn_ovl_cbf8(m0);
+    EgoTaskTag_push_back(m0);
 
     m0[0] = p288;
     m0[1] = g_ovl_dat_a08;

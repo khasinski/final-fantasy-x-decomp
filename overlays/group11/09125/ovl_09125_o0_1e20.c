@@ -2,13 +2,13 @@
 #include "p6_overlay.h"
 
 extern int D_01B00040;
-extern void func_01B02050(EgoIter *it);
+extern void EgoNode_visit(EgoIter *it);
 
-void func_01B01E20(EgoIter *it)
+void EgoCtrl_visit(EgoIter *it)
 {
     if (it->cur->b1B != 0 && D_01B00040 != 0) {
         return;
     } else {
-        func_01B02050(it);
+        EgoNode_visit(it);
     }
 }

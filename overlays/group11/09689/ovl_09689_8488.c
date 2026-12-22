@@ -33,7 +33,7 @@ void func_01B08488(Arg8488 *a0) {
         p5 = s2;
         func_01B0E840(&p5);
         p6 = a0->unk00;
-        func_01B119A8(&p6);
+        EgoListItm_unlink(&p6);
         p7 = a0->unk00;
         func_01B11980(&p7);
         *(s32 *)(s3 + 0x18) = 20000;

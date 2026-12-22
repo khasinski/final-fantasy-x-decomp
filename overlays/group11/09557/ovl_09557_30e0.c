@@ -39,13 +39,13 @@ void func_01B030E0(u8 *s0, void *s3, u8 *s2) {
         p[0] = s0;
         p[1] = (void *)func_01B02F60;
         p[2] = s0;
-        func_01B0F148(p);
+        EgoTask_init(p);
     }
     {
         void **p = (void **)&a00;
         p[0] = D_01B00A10;
         p[1] = s0;
-        func_01B0F550(p);
+        EgoTaskTag_push_back(p);
     }
     {
         void **p = (void **)&a00;

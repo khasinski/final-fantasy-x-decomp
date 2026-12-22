@@ -33,7 +33,7 @@ extern int D_01B004E0;
 extern Ovl9133ObjC30 D_01B00C30;
 
 extern void func_01B060E8(void *);
-extern void func_01B0C4B8(void *);
+extern void EgoListItm_unlink(void *);
 
 static __inline__ void call_60e8(Ovl9133ObjC30 *o, void *p1, float f2, float f3)
 {
@@ -49,7 +49,7 @@ static __inline__ void call_c4b8(void *p0)
 {
     void *m[1];
     m[0] = p0;
-    func_01B0C4B8(m);
+    EgoListItm_unlink(m);
 }
 
 void func_01B01548(Ovl9133Msg1548 *msg)

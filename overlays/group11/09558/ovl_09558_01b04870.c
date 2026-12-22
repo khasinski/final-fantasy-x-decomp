@@ -1,12 +1,12 @@
 #include "model_node.h"
 
 void func_01B05A18(void *a0);
-void func_01B05B90(void *a0);
+void EgoNode_detach(void *a0);
 void func_01B0B310(void *a0);
 void func_01B0B408(void *a0);
 void func_01B0CB30(void *a0);
 void func_01B0CBD8(void *a0);
-void func_01B0FC98(void *a0);
+void EgoListItm_unlink(void *a0);
 
 void func_01B04870(MeshTask *task)
 {
@@ -40,7 +40,7 @@ top:
             void *a6;
             void *a7;
             void *a8;
-            func_01B05B90(&a0);
+            EgoNode_detach(&a0);
             a1 = p1D0;
             func_01B05A18(&a1);
             a2 = p20;
@@ -56,7 +56,7 @@ top:
             a7 = p1A0;
             func_01B0B310(&a7);
             a8 = task->task;
-            func_01B0FC98(&a8);
+            EgoListItm_unlink(&a8);
             s->state = 0x4E20;
         }
         break;

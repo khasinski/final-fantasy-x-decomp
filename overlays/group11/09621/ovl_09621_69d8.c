@@ -98,7 +98,7 @@ retry:
             u32 f = *(u32 *)(s + 0x408) & 4;
             if (f & *(u32 *)(s + 0x508)) {
                 tmp = a0->p00;
-                func_01B16B40(&tmp);
+                EgoListItm_unlink(&tmp);
                 *(u32 *)(s + 0x1C) = 20000;
             }
             break;

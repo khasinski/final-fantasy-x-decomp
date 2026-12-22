@@ -133,7 +133,7 @@ void ovl_09126_1a20(Task9126_09126_1a20 *a0)
             func_01B066E0(&u.args);
 
             end_p = a0->w00;
-            func_01B0CAB0(&end_p);
+            EgoListItm_unlink(&end_p);
         }
         break;
     }

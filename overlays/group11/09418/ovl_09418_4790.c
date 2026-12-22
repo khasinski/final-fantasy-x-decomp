@@ -37,9 +37,9 @@ extern u8 D_01B0F4C0[];
 extern u32 D_01B00780;
 
 void func_01B02E58(void);
-void func_01B0D4A0(void *);
+void EgoTaskTag_run_tasks(void *);
 void func_01B0A738(void *);
-void func_01B04F60(void *);
+void EgoCtrl_visit(void *);
 int func_01B02F08(void *, void *, void *);
 void func_01B03830(void);
 extern void MsEffectTerminate(int);
@@ -59,13 +59,13 @@ int func_01B04790(void)
         func_01B02E58();
         D_01B00B54++;
         arg.p10 = &D_01B00B40;
-        func_01B0D4A0(&arg.p10);
+        EgoTaskTag_run_tasks(&arg.p10);
         arg.a = D_01B00930;
         arg.b5 = D_01B00B54;
         func_01B0A738(&arg);
         arg.a = D_01B00B58;
         arg.b5 = D_01B00B54;
-        func_01B04F60(&arg);
+        EgoCtrl_visit(&arg);
         if (D_01B005C8 != 0) {
             Node4790 *n = D_01B005D4[D_01B005D0].p50;
             int s2 = func_01B02F08(n->p140 + 0x20, n->p148 + 0x20, n->p144 + 0x20);
@@ -88,7 +88,7 @@ int func_01B04790(void)
         }
         arg.a = D_01B00B78;
         arg.b5 = D_01B00B54;
-        func_01B04F60(&arg);
+        EgoCtrl_visit(&arg);
         if ((D_01B00B40.flags & 1) == 0) {
             return 0;
         }

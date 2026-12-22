@@ -11,8 +11,8 @@ typedef struct Ovl09645Work2 {
 extern u8 D_01B00B18[];
 
 void func_01B07100(void *);
-void func_01B13CB8(void *);
-void func_01B140C0(void *);
+void EgoTask_init(void *);
+void EgoTaskTag_push_back(void *);
 
 void func_01B077F0(Ovl09645Work2 *a0)
 {
@@ -21,11 +21,11 @@ void func_01B077F0(Ovl09645Work2 *a0)
     args[0] = a0->f29D0;
     args[1] = func_01B07100;
     args[2] = a0;
-    func_01B13CB8(args);
+    EgoTask_init(args);
 
     args[0] = D_01B00B18;
     args[1] = a0->f29D0;
-    func_01B140C0(args);
+    EgoTaskTag_push_back(args);
 
     a0->w29E8 = 0;
     a0->f29EC = a0->f29F0 = 0.0f;

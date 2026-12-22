@@ -8,8 +8,8 @@
 
 float func_01B071D8(P5Vec *v);
 void func_01B03A40(P5Args *a);
-void func_01B07348(CharacterNodeInit *a);
-void func_01B07438(P5Args *a);
+void EgoNode_attach(CharacterNodeInit *a);
+void EgoNode_visit(P5Args *a);
 float func_01B0C0E8(P5Vec *v);
 float func_01B07238(float f);
 int func_01B07278(float f);
@@ -628,7 +628,7 @@ void func_01B067D0(register CharacterNodeInit *a)
     int r;
 
     c = a->object;
-    func_01B07348(a);
+    EgoNode_attach(a);
     c->id = a->characterId;
     c->flags = a->flags;
     c->i6C = 0;
@@ -698,7 +698,7 @@ void func_01B06B40(register P5Args *a)
     P5Msg m;
     int w;
 
-    func_01B07438(a);
+    EgoNode_visit(a);
     if (!(a->a[0].b & 1)) {
         return;
     }

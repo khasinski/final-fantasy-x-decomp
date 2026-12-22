@@ -103,7 +103,7 @@ extern void func_01B18A90(ResourceCountdown *);
 extern void func_01B18AC8(ResourceNodeInit *);
 extern void func_01B19338(AnimationNodeInit *);
 extern void func_01B19388(AnimationNode **);
-extern void func_01B19490(AnimationNode **);
+extern void EgoNdPart_free(AnimationNode **);
 
 typedef struct {
     ComponentTransformNode *object;
@@ -634,7 +634,7 @@ retry:
         case 53:
             if (p5290->flags & 1) {
                 trackerAnimationDetach = p90c0;
-                func_01B19490(&trackerAnimationDetach);
+                EgoNdPart_free(&trackerAnimationDetach);
                 trackerAnimationAfterDetach = p90c0;
                 func_01B19388(&trackerAnimationAfterDetach);
                 trackerTransformDetach = p7d00;
@@ -717,7 +717,7 @@ retry:
         case 64:
             if (s4->w2C >= 58) {
                 firstAnimationDetach = p8ec0;
-                func_01B19490(&firstAnimationDetach);
+                EgoNdPart_free(&firstAnimationDetach);
                 firstAnimationAfterDetach = p8ec0;
                 func_01B19388(&firstAnimationAfterDetach);
                 s4->state = 70;
@@ -737,11 +737,11 @@ retry:
                 blurAfterDetach = p6e40;
                 func_01B0F3A0(&blurAfterDetach);
                 animationDetach = p91c0;
-                func_01B19490(&animationDetach);
+                EgoNdPart_free(&animationDetach);
                 animationAfterDetach = p91c0;
                 func_01B19388(&animationAfterDetach);
                 previousAnimationDetach = p8fc0;
-                func_01B19490(&previousAnimationDetach);
+                EgoNdPart_free(&previousAnimationDetach);
                 previousAnimationAfterDetach = p8fc0;
                 func_01B19388(&previousAnimationAfterDetach);
                 trackerDetach = p5290;
@@ -818,7 +818,7 @@ retry:
             mEC = p7000;
             func_01B11188(&mEC);
             mF0 = arg->p0;
-            func_01B1A390(&mF0);
+            EgoListItm_unlink(&mF0);
             break;
     }
 

@@ -41,7 +41,7 @@
       "func_01B07708": "0x01B07708",
       "func_01B08398": "0x01B08398",
       "func_01B09300": "0x01B09300",
-      "func_01B0C760": "0x01B0C760"
+      "EgoTaskTag_init": "0x01B0C760"
     },
     "cflags": [
       "-O2"
@@ -80,7 +80,7 @@
           "func_01B07708": "0x01B07D00",
           "func_01B08398": "0x01B08990",
           "func_01B09300": "0x01B098F8",
-          "func_01B0C760": "0x01B0CD58"
+          "EgoTaskTag_init": "0x01B0CD58"
         }
       },
       {
@@ -116,7 +116,7 @@
           "func_01B07708": "0x01B07708",
           "func_01B08398": "0x01B08398",
           "func_01B09300": "0x01B09300",
-          "func_01B0C760": "0x01B0C760"
+          "EgoTaskTag_init": "0x01B0C760"
         }
       },
       {
@@ -152,7 +152,7 @@
           "func_01B07708": "0x01B07828",
           "func_01B08398": "0x01B084B8",
           "func_01B09300": "0x01B09420",
-          "func_01B0C760": "0x01B0C880"
+          "EgoTaskTag_init": "0x01B0C880"
         }
       },
       {
@@ -188,7 +188,7 @@
           "func_01B07708": "0x01B078E8",
           "func_01B08398": "0x01B08578",
           "func_01B09300": "0x01B094E0",
-          "func_01B0C760": "0x01B0C940"
+          "EgoTaskTag_init": "0x01B0C940"
         }
       },
       {
@@ -224,7 +224,7 @@
           "func_01B07708": "0x01B082D8",
           "func_01B08398": "0x01B08F68",
           "func_01B09300": "0x01B09ED0",
-          "func_01B0C760": "0x01B0D330"
+          "EgoTaskTag_init": "0x01B0D330"
         }
       }
     ]
@@ -242,7 +242,7 @@
       "D_01B004E0": "0x01B004E0",
       "D_01B00C30": "0x01B00C30",
       "func_01B060E8": "0x01B060E8",
-      "func_01B0C4B8": "0x01B0C4B8"
+      "EgoListItm_unlink": "0x01B0C4B8"
     },
     "cflags": [
       "-O2"
@@ -256,7 +256,7 @@
           "D_01B004E0": "0x01B004E0",
           "D_01B00C30": "0x01B00C30",
           "func_01B060E8": "0x01B060E8",
-          "func_01B0C4B8": "0x01B0C4B8"
+          "EgoListItm_unlink": "0x01B0C4B8"
         }
       }
     ]
@@ -295,8 +295,8 @@
       "func_01B0ABB8": "0x01B0ABB8",
       "func_01B0ABF0": "0x01B0ABF0",
       "func_01B0B460": "0x01B0B460",
-      "func_01B0C410": "0x01B0C410",
-      "func_01B0C818": "0x01B0C818"
+      "EgoTask_init": "0x01B0C410",
+      "EgoTaskTag_push_back": "0x01B0C818"
     },
     "cflags": [
       "-O2"
@@ -331,8 +331,8 @@
           "func_01B0ABB8": "0x01B0ABB8",
           "func_01B0ABF0": "0x01B0ABF0",
           "func_01B0B460": "0x01B0B460",
-          "func_01B0C410": "0x01B0C410",
-          "func_01B0C818": "0x01B0C818"
+          "EgoTask_init": "0x01B0C410",
+          "EgoTaskTag_push_back": "0x01B0C818"
         }
       }
     ]

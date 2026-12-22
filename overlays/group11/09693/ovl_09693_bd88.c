@@ -2,7 +2,7 @@
 
 extern void func_01B0E858(void *);
 extern void func_01B0CEC8(void *);
-extern void func_01B16D00(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B0BD88(EgoFadeTask *s1) {
     EgoFadeScale m;
@@ -57,7 +57,7 @@ loop:
     case 11:
         if (s0->timer <= 0) {
             m1[0] = s1->task;
-            func_01B16D00(m1);
+            EgoListItm_unlink(m1);
             s0->state = 20000;
         }
         break;

@@ -17,7 +17,7 @@ typedef struct {
 extern void *g_ptr_1cdc;
 
 extern void func_01B0F910(void *msg);
-extern void func_01B10968(void *msg);
+extern void EgoListItm_unlink(void *msg);
 
 void ovl_09556_01b04d68(Arg4D68 *arg)
 {
@@ -72,7 +72,7 @@ retry:
         break;
     case 10000:
         m1[0] = arg->p00;
-        func_01B10968(m1);
+        EgoListItm_unlink(m1);
         o->state = 20000;
         break;
     }

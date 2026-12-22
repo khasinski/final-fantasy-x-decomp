@@ -335,7 +335,7 @@ again:
             func_01B034B0(&detach);
             MsEffectEndMotion(D_01B00530, 0);
             release = &arg0->task->link;
-            func_01B0CDF0(&release);
+            EgoListItm_unlink(&release);
         }
         break;
     }

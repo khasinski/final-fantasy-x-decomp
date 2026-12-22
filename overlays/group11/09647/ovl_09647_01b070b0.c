@@ -42,15 +42,15 @@ int func_01B070B0(void)
     D_01B00A74++;
 
     m[0] = D_01B00A48;
-    func_01B16460(m);
+    EgoTaskTag_run_tasks(m);
 
     ctx.node = D_01B00A98;
     ctx.tick = D_01B00A74;
-    func_01B0B428(&ctx);
+    EgoCtrl_visit(&ctx);
 
     ctx.node = D_01B00AD8;
     ctx.tick = D_01B00A74;
-    func_01B0B428(&ctx);
+    EgoCtrl_visit(&ctx);
 
     return 0;
 }

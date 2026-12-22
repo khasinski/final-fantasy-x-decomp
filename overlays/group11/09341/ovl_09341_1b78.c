@@ -97,11 +97,11 @@ extern void func_01B099B8(void *);
 extern void func_01B0B270(void *);
 extern void func_01B0B2A8(void *);
 extern void func_01B0BB18(void *);
-extern void func_01B0CB70(void *);
+extern void EgoListItm_unlink(void *);
 
 static __inline__ void call_2a28(void *p) { void *m = p; func_01B02A28(&m); }
 static __inline__ void call_50c0(void *p) { void *m = p; func_01B050C0(&m); }
-static __inline__ void call_cb70(void *p) { void *m = p; func_01B0CB70(&m); }
+static __inline__ void call_cb70(void *p) { void *m = p; EgoListItm_unlink(&m); }
 
 void ovl_09341_1b78(OvlCtx1B78 *ctx)
 {

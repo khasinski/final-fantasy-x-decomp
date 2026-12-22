@@ -53,8 +53,8 @@ extern int D_01B00578;
 extern u8 D_01B0D930[];
 extern int D_01B0D95C;
 
-extern void fn_ovl_c540(void *);
-extern void fn_ovl_c948(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void fn_ovl_3268(void *);
 extern void fn_ovl_6cc0(void *);
 extern void fn_ovl_9430(void *);
@@ -85,11 +85,11 @@ void ovl_09140_1818(Arg09140 *arg0)
     a.c540.a = arg0;
     a.c540.b = D_01B01708;
     a.c540.c = arg0;
-    fn_ovl_c540(&a.c540);
+    EgoTask_init(&a.c540);
 
     a.c948.a = D_01B00940;
     a.c948.b = arg0;
-    fn_ovl_c948(&a.c948);
+    EgoTaskTag_push_back(&a.c948);
 
     arg0->unk2d0 = 0;
     arg0->unk2d4 = 0;

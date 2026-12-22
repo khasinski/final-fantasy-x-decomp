@@ -37,7 +37,7 @@
       "func_01B0B728": "0x01B0B728",
       "func_01B0B760": "0x01B0B760",
       "func_01B0BFD0": "0x01B0BFD0",
-      "func_01B0D028": "0x01B0D028"
+      "EgoListItm_unlink": "0x01B0D028"
     }
   },
   {
@@ -71,8 +71,8 @@
       "func_01B08CE8": "0x01B08CE8",
       "func_01B091B8": "0x01B091B8",
       "func_01B09E70": "0x01B09E70",
-      "func_01B0CF80": "0x01B0CF80",
-      "func_01B0D388": "0x01B0D388"
+      "EgoTask_init": "0x01B0CF80",
+      "EgoTaskTag_push_back": "0x01B0D388"
     }
   },
   {
@@ -88,7 +88,7 @@
     "functions": 1,
     "syms": {
       "func_01B04598": "0x01B04598",
-      "func_01B04778": "0x01B04778"
+      "EgoNode_detach": "0x01B04778"
     },
     "container_layouts": [
       {
@@ -97,7 +97,7 @@
         "text_end": "0x01B04740",
         "syms": {
           "func_01B04598": "0x01B04598",
-          "func_01B04778": "0x01B04778"
+          "EgoNode_detach": "0x01B04778"
         }
       },
       {
@@ -106,7 +106,7 @@
         "text_end": "0x01B05268",
         "syms": {
           "func_01B04598": "0x01B050C0",
-          "func_01B04778": "0x01B052A0"
+          "EgoNode_detach": "0x01B052A0"
         }
       },
       {
@@ -115,7 +115,7 @@
         "text_end": "0x01B05640",
         "syms": {
           "func_01B04598": "0x01B05498",
-          "func_01B04778": "0x01B05678"
+          "EgoNode_detach": "0x01B05678"
         }
       }
     ]
@@ -180,7 +180,7 @@
     "discovered_code_bytes": 136,
     "functions": 1,
     "syms": {
-      "func_01B0D028": "0x01B0D028"
+      "EgoListItm_unlink": "0x01B0D028"
     }
   },
   {
@@ -208,7 +208,7 @@
       "func_01B02A80": "0x01B02A80",
       "func_01B03F20": "0x01B03F20",
       "func_01B05118": "0x01B05118",
-      "func_01B0D2D0": "0x01B0D2D0"
+      "EgoTaskTag_init": "0x01B0D2D0"
     }
   },
   {
@@ -326,7 +326,7 @@
       "func_01B044D0": "0x01B044D0",
       "func_01B04530": "0x01B04530",
       "func_01B04598": "0x01B04598",
-      "func_01B04778": "0x01B04778",
+      "EgoNode_detach": "0x01B04778",
       "func_01B04930": "0x01B04930",
       "func_01B05A08": "0x01B05A08",
       "func_01B05AE8": "0x01B05AE8",
@@ -346,7 +346,7 @@
       "func_01B0B728": "0x01B0B728",
       "func_01B0B760": "0x01B0B760",
       "func_01B0BFD0": "0x01B0BFD0",
-      "func_01B0D028": "0x01B0D028"
+      "EgoListItm_unlink": "0x01B0D028"
     }
   },
   {

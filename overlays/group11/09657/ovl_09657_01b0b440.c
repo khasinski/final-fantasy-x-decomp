@@ -7,8 +7,8 @@ typedef struct {
 } Msg3_09657;
 
 extern u8 D_01B00CD0[];
-extern void func_01B19FF0(void *);
-extern void func_01B1A3F8(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B0B440(SceneController *o)
 {
@@ -16,10 +16,10 @@ void func_01B0B440(SceneController *o)
     m.object = o;
     m.arg.callback = func_01B0AA28;
     m.work = o;
-    func_01B19FF0(&m);
+    EgoTask_init(&m);
     m.object = D_01B00CD0;
     m.arg.controller = o;
-    func_01B1A3F8(&m);
+    EgoTaskTag_push_back(&m);
     o->totalFrames = 0;
     o->state = 410;
 }

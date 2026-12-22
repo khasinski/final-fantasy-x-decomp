@@ -23,7 +23,7 @@ typedef struct Ctx3100 {
 } Ctx3100;
 
 extern TblEntry0620 g_tbl_0620[];
-extern void g_fn_d0f8(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09629_01b03100(Ctx3100 *ctx)
 {
@@ -45,7 +45,7 @@ retry:
         {
             void *msg[1];
             msg[0] = ctx->p00;
-            g_fn_d0f8(msg);
+            EgoListItm_unlink(msg);
         }
         t->state = 20000;
         break;

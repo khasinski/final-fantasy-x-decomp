@@ -59,16 +59,16 @@ extern PositionNode_09150_1e68 D_01B01270;
 extern VectorNode_09150_1e68 D_01B012B0[2];
 extern ComponentTransformNode D_01B008C0, D_01B01310;
 extern AnimationNode D_01B01460[3];
-extern void func_01B02E70(void *), func_01B07E78(void *), func_01B0AFC0(void *), func_01B0AF88(void *),
+extern void EgoTgts_init(void *), func_01B07E78(void *), func_01B0AFC0(void *), func_01B0AF88(void *),
     func_01B071C0(void *), func_01B02B40(void *), func_01B0B830(void *), func_01B072F0(void *),
     func_01B08348(void *), func_01B096D0(void *), func_01B02D98(void *), func_01B073D0(void *),
-    func_01B0C888(void *);
+    EgoListItm_unlink(void *);
 extern s8 MsEffectGetTargetFlag(u8 id);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }
-DEF_CALL1(func_01B0C888)
+DEF_CALL1(EgoListItm_unlink)
 DEF_CALL2(func_01B07E78)
 DEF_CALL2(func_01B071C0)
 DEF_CALL2(func_01B02B40)
@@ -93,7 +93,7 @@ static __inline__ void start_group(void *group, void *parent, int selector, void
     m.selector = selector;
     m.context = context;
     m.flags = flags;
-    func_01B02E70(&m);
+    EgoTgts_init(&m);
 }
 
 static __inline__ void start_sound(void *sound, void *parent, void *frame, void *position, void *resource, int index)
@@ -332,7 +332,7 @@ again:
         s->state = 10000;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 10000:
-        call_func_01B0C888(u->node);
+        call_EgoListItm_unlink(u->node);
         break;
     }
     s->frame = (s32)((u32)s->frame + 1U);

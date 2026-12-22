@@ -12,7 +12,7 @@
       "fn_ovl_1f30": "0x01B01F30",
       "fn_ovl_2878": "0x01B02878",
       "fn_ovl_3488": "0x01B03488",
-      "fn_ovl_c2f8": "0x01B0C2F8",
+      "EgoTaskTag_init": "0x01B0C2F8",
       "g_heap_1ce_b700": "0x01CDB700",
       "g_heap_b700": "0x01BDB700",
       "g_ovl_19e8": "0x01B019E8",
@@ -64,7 +64,7 @@
       "g_19b0": "0x01B019B0",
       "g_d390": "0x01B0D390",
       "g_d3bc": "0x01B0D3BC",
-      "func_1B02D08": "0x01B02D08",
+      "EgoTgts_init": "0x01B02D08",
       "func_1B042B8": "0x01B042B8",
       "func_1B07058": "0x01B07058",
       "func_1B03E90": "0x01B03E90",
@@ -81,7 +81,7 @@
       "func_1B03D40": "0x01B03D40",
       "func_1B04460": "0x01B04460",
       "func_1B04358": "0x01B04358",
-      "func_1B0C050": "0x01B0C050"
+      "EgoListItm_unlink": "0x01B0C050"
     },
     "cflags": [
       "-O2"

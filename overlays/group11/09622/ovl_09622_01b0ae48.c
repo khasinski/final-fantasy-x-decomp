@@ -5,7 +5,7 @@
 
 extern EgoPairModes D_01B004E0[];
 
-extern void func_01B17580(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B0AE48(EgoPairTask9622 *s0) {
     EgoMessages6 args;
@@ -146,7 +146,7 @@ loop:
             chr = s4->common.actor;
             MsEffectEndMotion(chr->animation, 0);
             m30[0] = s0->task;
-            func_01B17580(m30);
+            EgoListItm_unlink(m30);
             s4->common.state = 20000;
         }
         break;

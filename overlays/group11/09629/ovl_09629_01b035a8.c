@@ -37,7 +37,7 @@ static __inline__ void call_d050(void *p0, void *p1, void *p2)
     m[0] = p0;
     m[1] = p1;
     m[2] = p2;
-    func_01B0D050(m);
+    EgoTask_init(m);
 }
 
 static __inline__ void call_d458(void *p0, void *p1)
@@ -45,7 +45,7 @@ static __inline__ void call_d458(void *p0, void *p1)
     void *m[2];
     m[0] = p0;
     m[1] = p1;
-    func_01B0D458(m);
+    EgoTaskTag_push_back(m);
 }
 
 static __inline__ void call_4990(void *p0, void *p1, s32 p2, s32 p3, void *p4)

@@ -2,8 +2,8 @@
 #include "transform_node_init.h"
 
 extern void fn_ovl_28c8(void);
-extern void fn_ovl_c790(void *msg);
-extern void fn_ovl_cb98(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_84f8(void *msg);
 extern void fn_ovl_9680(ComponentTransformInit *msg);
 extern int fn_ovl_2578(int);
@@ -49,11 +49,11 @@ void OVL_9458_FUNC(Ovl9458Eff *eff, EgoChr *tgt, float scale)
     message.words[0] = eff;
     message.words[1] = (void *)fn_ovl_28c8;
     message.words[2] = eff;
-    fn_ovl_c790(message.words);
+    EgoTask_init(message.words);
 
     message.words[0] = g_ovl_dat_8e0;
     message.words[1] = eff;
-    fn_ovl_cb98(message.words);
+    EgoTaskTag_push_back(message.words);
 
     message.words[0] = position;
     message.words[1] = parent;

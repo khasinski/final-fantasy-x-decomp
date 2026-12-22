@@ -5,7 +5,7 @@
 extern void ChN_DataDispose(s32, s32);
 extern void ChN_DisposeSystemMGRP(s32, s32);
 extern void func_01B0B840(void *);
-extern void func_01B0BA60(void *);
+extern void EgoNode_detach(void *);
 
 s32 func_01B09D38(void)
 {
@@ -19,7 +19,7 @@ s32 func_01B09D38(void)
     m1 = D_01B015B0;
     func_01B0DE58(&m1);
     m2 = D_01B00C10;
-    func_01B0BA60(&m2);
+    EgoNode_detach(&m2);
     m3 = D_01B00C10;
     func_01B0B840(&m3);
     ChN_DataDispose(0x301E, 0);

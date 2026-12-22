@@ -36,9 +36,9 @@
       "func_01B0B788": "0x01B0B788",
       "func_01B0B7C0": "0x01B0B7C0",
       "func_01B0C030": "0x01B0C030",
-      "func_01B0CFE0": "0x01B0CFE0",
-      "func_01B0D088": "0x01B0D088",
-      "func_01B0D3E8": "0x01B0D3E8"
+      "EgoTask_init": "0x01B0CFE0",
+      "EgoListItm_unlink": "0x01B0D088",
+      "EgoTaskTag_push_back": "0x01B0D3E8"
     },
     "cflags": [
       "-O2"
@@ -76,9 +76,9 @@
           "func_01B0B788": "0x01B0B788",
           "func_01B0B7C0": "0x01B0B7C0",
           "func_01B0C030": "0x01B0C030",
-          "func_01B0CFE0": "0x01B0CFE0",
-          "func_01B0D088": "0x01B0D088",
-          "func_01B0D3E8": "0x01B0D3E8"
+          "EgoTask_init": "0x01B0CFE0",
+          "EgoListItm_unlink": "0x01B0D088",
+          "EgoTaskTag_push_back": "0x01B0D3E8"
         }
       }
     ]
@@ -117,8 +117,8 @@
       "func_01B0B788": "0x01B0B788",
       "func_01B0B7C0": "0x01B0B7C0",
       "func_01B0C030": "0x01B0C030",
-      "func_01B0CFE0": "0x01B0CFE0",
-      "func_01B0D3E8": "0x01B0D3E8"
+      "EgoTask_init": "0x01B0CFE0",
+      "EgoTaskTag_push_back": "0x01B0D3E8"
     },
     "cflags": [
       "-O2"

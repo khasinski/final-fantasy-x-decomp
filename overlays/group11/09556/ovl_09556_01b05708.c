@@ -22,8 +22,8 @@ typedef struct {
 
 extern u8 g_fn_5478[];
 
-extern void func_01B108C0(void *m);
-extern void func_01B10CC8(void *m);
+extern void EgoTask_init(void *m);
+extern void EgoTaskTag_push_back(void *m);
 extern void func_01B0B7B0(void *m);
 extern void func_01B0BC80(void *m);
 extern void func_01B07498(void *m);
@@ -42,11 +42,11 @@ void ovl_09556_01b05708(Obj5708 *s0, void *s3, void *s2, u32 a3)
     u.m[0] = s0;
     u.m[1] = g_fn_5478;
     u.m[2] = s0;
-    func_01B108C0(u.m);
+    EgoTask_init(u.m);
 
     u.m[0] = g_sym_08d0;
     u.m[1] = s0;
-    func_01B10CC8(u.m);
+    EgoTaskTag_push_back(u.m);
 
     u.m[0] = sub2d0;
     u.m[1] = g_sym_08e8;

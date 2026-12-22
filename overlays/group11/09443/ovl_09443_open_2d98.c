@@ -22,7 +22,7 @@ extern struct HeapMgr D_01B0DC90;
 extern void *D_01B0DCBC;
 
 extern int func_01B02A48(int);
-extern void func_01B03608(EgoTgtsInit *);
+extern void EgoTgts_init(EgoTgtsInit *);
 extern void func_01B048E0(void *);
 extern void func_01B04918(void *);
 extern void func_01B07958(void *);
@@ -33,7 +33,7 @@ extern void func_01B09798(EgoStdMatInit *);
 extern void func_01B0B050(void *);
 extern void func_01B0B088(EgoGroupMotion *);
 extern void func_01B0B8F8(EgoPartArg *);
-extern void func_01B0C950(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B02D98(EgoGroupCallback *arg)
 {
@@ -59,7 +59,7 @@ void func_01B02D98(EgoGroupCallback *arg)
         msg.grp.sourceId = D_01B005A4;
         msg.grp.context = 0;
         msg.grp.flags = 0;
-        func_01B03608(&msg.grp);
+        EgoTgts_init(&msg.grp);
 
         msg.p[0] = fade;
         msg.p[1] = &D_01B009A8;
@@ -192,7 +192,7 @@ void func_01B02D98(EgoGroupCallback *arg)
         {
             void *end_msg[1];
             end_msg[0] = arg->task;
-            func_01B0C950(end_msg);
+            EgoListItm_unlink(end_msg);
         }
         break;
     }

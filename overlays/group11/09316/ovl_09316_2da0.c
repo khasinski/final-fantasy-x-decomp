@@ -30,7 +30,7 @@ extern u8 D_01DB60D0[];
 extern void func_01B022B0(void);
 extern void func_01B02D48(void *);
 extern void func_01B03C08(Arg8_09316_2da0 *);
-extern void func_01B0D098(Arg4 *);
+extern void EgoTaskTag_init(Arg4 *);
 
 int ovl_09316_2da0(void)
 {
@@ -43,7 +43,7 @@ int ovl_09316_2da0(void)
     D_01B0E160 = p;
     D_01B0004C = p + 0x40000;
     a1.p00 = D_01B008F0;
-    func_01B0D098(&a1);
+    EgoTaskTag_init(&a1);
     a0.p00 = &D_01B00908;
     a0.p04 = 0;
     func_01B03C08(&a0);

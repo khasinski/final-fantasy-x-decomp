@@ -134,7 +134,7 @@ extern void *D_01B1A06C;
 extern void op_et_bindeff(void *);
 
 extern void func_01B0DF80(void *);
-extern void func_01B0E5D8(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B0F1A8(void *);
 extern void func_01B0F288(void *);
 extern void func_01B0F528(void *);
@@ -148,7 +148,7 @@ extern void func_01B173D8(void *);
 extern void func_01B17410(void *);
 extern void func_01B17C80(void *);
 extern void func_01B17CD0(void *);
-extern void func_01B17DD8(void *);
+extern void EgoNdPart_free(void *);
 
 #define DEF_P1(fn) static inline void call_##fn(void *a0) { void *m = a0; fn(&m); }
 #define DEF_PP(fn) static inline void call_##fn(void *a0, void *a1) { struct { void *a0; void *a1; } m; m.a0 = a0; m.a1 = a1; fn(&m); }
@@ -165,7 +165,7 @@ extern void func_01B17DD8(void *);
 #define DEF_PPPPPI(fn) static inline void call_##fn(void *a0, void *a1, void *a2, void *a3, void *a4, s32 a5) { struct { void *a0; void *a1; void *a2; void *a3; void *a4; s32 a5; } m; m.a0 = a0; m.a1 = a1; m.a3 = a3; m.a4 = a4; m.a5 = a5; m.a2 = a2; fn(&m); }
 
 DEF_PPPP(func_01B0DF80)
-DEF_P1(func_01B0E5D8)
+DEF_P1(EgoNode_detach)
 DEF_PIFF(func_01B0E640)
 DEF_PP_R(func_01B0F138)
 DEF_PI(func_01B0F1A8)
@@ -188,8 +188,8 @@ DEF_PI(func_01B173D8)
 DEF_PPPPII(func_01B17410)
 DEF_PPPPPI(func_01B17C80)
 DEF_P1(func_01B17CD0)
-DEF_P1(func_01B17DD8)
-DEF_P1(func_01B18CD8)
+DEF_P1(EgoNdPart_free)
+DEF_P1(EgoListItm_unlink)
 
 typedef struct { void *a0; void *a1; void *a2; void *a3; void *a4; s32 a5; } Msg6I;
 typedef struct { void *a0; void *a1; void *a2; void *a3; s32 a4; s32 a5; } Msg6II;
@@ -858,8 +858,8 @@ loop:
         w->state++;
         break;
     case 10002:
-        call_func_01B0E5D8(p4330);
-        call_func_01B17DD8(D_01B061D0);
+        call_EgoNode_detach(p4330);
+        call_EgoNdPart_free(D_01B061D0);
         call_func_01B17CD0(D_01B061D0);
         call_func_01B0F800(p4AF0, vec1);
         call_func_01B0F560(p4AF0, vec1);
@@ -867,7 +867,7 @@ loop:
         call_func_01B0FAD0(p4AF0);
         call_func_01B0F800(&D_01B04B90_10, vec1);
         do_case_10002_tail(vec1);
-        call_func_01B18CD8(arg->p0);
+        call_EgoListItm_unlink(arg->p0);
         break;
     }
 

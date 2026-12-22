@@ -109,7 +109,7 @@ extern Vec D_01B00900, D_01B00CF0;
 extern void func_01B0B260(void *);
 extern void func_01B0B3A8(void *);
 extern void func_01B0B3B0(void *);
-extern void func_01B0B6F0(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B0B758(PulseArgs_09621_scene *);
 extern void func_01B0D840(void *);
 extern void func_01B0DE58(void *);
@@ -127,8 +127,8 @@ extern void func_01B15278(ResourceNodeInit *);
 extern void func_01B15A78(void *);
 extern void func_01B15AE8(SceneAnimationInit *);
 extern void func_01B15B38(void *);
-extern void func_01B15C40(void *);
-extern void func_01B16B40(void *);
+extern void EgoNdPart_free(void *);
+extern void EgoListItm_unlink(void *);
 
 /* f and e are the same message: the original stores the transform and resource through the frame
    and the rest through the message pointer. */
@@ -401,7 +401,7 @@ again:
     case 51:
         if (w->delay < 11) {
             release0 = &w->effects[0];
-            func_01B15C40(&release0);
+            EgoNdPart_free(&release0);
             release1 = &w->effects[0];
             func_01B15B38(&release1);
             w->initialScale.value[0] = 1.0f;
@@ -410,7 +410,7 @@ again:
             w->initialScale.value[3] = 0.1f;
             if (!(w->effects[2].flags & 4)) {
                 release2 = &w->effects[2];
-                func_01B15C40(&release2);
+                EgoNdPart_free(&release2);
             }
             release3 = &w->effects[2];
             func_01B15B38(&release3);
@@ -455,7 +455,7 @@ again:
     case 32:
         if (w->delay <= 0) {
             release4 = &w->effects[2];
-            func_01B15C40(&release4);
+            EgoNdPart_free(&release4);
             release5 = &w->effects[2];
             func_01B15B38(&release5);
             w->stage = 10;
@@ -509,7 +509,7 @@ again:
         w->rotation.angles[2] = 0;
         if (!(w->effects[1].flags & 4)) {
             release6 = &w->effects[1];
-            func_01B15C40(&release6);
+            EgoNdPart_free(&release6);
         }
         release7 = &w->effects[1];
         func_01B15B38(&release7);
@@ -576,7 +576,7 @@ again:
 
         if (!(w->effects[1].flags & 4)) {
             release8 = &w->effects[1];
-            func_01B15C40(&release8);
+            EgoNdPart_free(&release8);
         }
         release9 = &w->effects[1];
         func_01B15B38(&release9);
@@ -651,7 +651,7 @@ again:
         release17 = &w->positionNode;
         func_01B11078(&release17);
         release18 = &w->tracking;
-        func_01B0B6F0(&release18);
+        EgoNode_detach(&release18);
         release19 = &w->tracking;
         func_01B0B3A8(&release19);
         release20 = &w->actor;
@@ -660,7 +660,7 @@ again:
         func_01B0DE58(&release21);
         Ch_Dispose(w->actor.actor);
         release22 = task->task;
-        func_01B16B40(&release22);
+        EgoListItm_unlink(&release22);
         w->stage = 20000;
         break;
     }

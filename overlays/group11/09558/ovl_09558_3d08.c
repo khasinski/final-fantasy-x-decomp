@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 extern void MsEffectEndMotion(s32, s32);
-extern void func_01B0FC98(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B03D08(AnimationTask *s2) {
     void *m0[1];
@@ -40,7 +40,7 @@ loop:
         if (MsEffectCheckMotion(s1->animation) != 0) {
             MsEffectEndMotion(s1->animation, 0);
             m0[0] = s2->task;
-            func_01B0FC98(m0);
+            EgoListItm_unlink(m0);
             s0->state = 20000;
         }
         break;

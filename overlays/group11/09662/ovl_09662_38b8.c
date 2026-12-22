@@ -23,7 +23,7 @@ extern void fn_a9b0(void *);
 extern void fn_a908(void *);
 extern void fn_c300(void *);
 extern void fn_c1f8(void *);
-extern void fn_da70(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09662_38b8(void **arg)
 {
@@ -62,7 +62,7 @@ void ovl_09662_38b8(void **arg)
             end[7] = p3;
             fn_c1f8(&end[7]);
             end[8] = arg[0];
-            fn_da70(&end[8]);
+            EgoListItm_unlink(&end[8]);
             o->state = 0xFF;
         }
         break;

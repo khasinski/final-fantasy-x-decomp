@@ -29,9 +29,9 @@
       "func_1B0AF80": "0x01B0AF80",
       "func_1B0AFD0": "0x01B0AFD0",
       "func_1B0B078": "0x01B0B078",
-      "func_1B0EDA8": "0x01B0EDA8",
-      "func_1B0EE50": "0x01B0EE50",
-      "func_1B0F1B0": "0x01B0F1B0"
+      "EgoTask_init": "0x01B0EDA8",
+      "EgoListItm_unlink": "0x01B0EE50",
+      "EgoTaskTag_push_back": "0x01B0F1B0"
     }
   },
   {
@@ -55,9 +55,9 @@
       "D_01B008B8": "0x01B008B8",
       "D_01B101A0": "0x01B101A0",
       "func_1B03438": "0x01B03438",
-      "func_1B05728": "0x01B05728",
+      "EgoCtrl_visit": "0x01B05728",
       "func_1B0BD20": "0x01B0BD20",
-      "func_1B0F250": "0x01B0F250"
+      "EgoTaskTag_run_tasks": "0x01B0F250"
     }
   },
   {
@@ -112,7 +112,7 @@
       "D_01B701D0": "0x01B701D0",
       "func_01B03F40": "0x01B03F40",
       "func_01B04B68": "0x01B04B68",
-      "func_01B04EC8": "0x01B04EC8"
+      "EgoNode_detach": "0x01B04EC8"
     }
   },
   {

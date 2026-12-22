@@ -124,7 +124,7 @@ retry:
         goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 10000:
         m1[0] = arg->p00;
-        func_01B10968(m1);
+        EgoListItm_unlink(m1);
         o->state = 20000;
         break;
     }

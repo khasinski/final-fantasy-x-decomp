@@ -39,7 +39,7 @@ extern void func_01B28DB8(void *);
 extern void func_01B28D10(void *);
 extern void func_01B26338(void *);
 extern void func_01B26240(void *);
-extern void func_01B2CCF0(void *);
+extern void EgoListItm_unlink(void *);
 extern void func_01B2CCC8(void *);
 
 void func_01B1CD50(MsgCD50 *a0)
@@ -117,7 +117,7 @@ loop:
             d[9] = p4; func_01B278C0(&d[9]);
             d[10] = p5; func_01B20D88(&d[10]);
             d[11] = p5; func_01B20C38(&d[11]);
-            d[12] = a0->p00; func_01B2CCF0(&d[12]);
+            d[12] = a0->p00; EgoListItm_unlink(&d[12]);
             d[13] = a0->p00; func_01B2CCC8(&d[13]);
             s4->state = 0x2000;
         }

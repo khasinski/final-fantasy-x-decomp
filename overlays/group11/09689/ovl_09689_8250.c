@@ -35,11 +35,11 @@ void func_01B08250(u8 *a0, u8 *a1) {
     p->b = (void *)func_01B08050;
     arg.p.a = a0;
     arg.p.c = a0;
-    func_01B11900(p);
+    EgoTask_init(p);
 
     arg.p.a = D_01B009E0;
     arg.p.b = a0;
-    func_01B11D08(p);
+    EgoTaskTag_push_back(p);
 
     arg.p.a = a0 + 0x30;
     p->b = D_01B009F8;

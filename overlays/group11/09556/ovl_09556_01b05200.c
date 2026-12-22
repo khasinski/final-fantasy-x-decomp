@@ -38,8 +38,8 @@ typedef struct
   float v370[4];
 } Obj5200;
 extern u8 D_01B04FB0[];
-extern void func_01B108C0(void *m);
-extern void func_01B10CC8(void *m);
+extern void EgoTask_init(void *m);
+extern void EgoTaskTag_push_back(void *m);
 extern void func_01B0B7B0(void *m);
 extern void func_01B06338(void *m);
 void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
@@ -56,10 +56,10 @@ void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
   msg[0] = s0;
   msg[2] = s0;
   f20 = 1.0f;
-  func_01B108C0(p0);
+  EgoTask_init(p0);
   msg[0] = D_01B008D0;
   msg[1] = s0;
-  func_01B10CC8(*(new_var = &msg));
+  EgoTaskTag_push_back(*(new_var = &msg));
   msg[0] = s0->sub350;
   (*(new_var = &msg))[1] = D_01B008E8;
   func_01B0B7B0(*(new_var = &msg));

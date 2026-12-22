@@ -50,11 +50,11 @@ void func_01B07C60(OvlEmitter *a0, void *a1) {
     arg.p00 = pE54;
     arg.p04 = func_01B07788;
     arg.p08 = a0;
-    func_01B11900(&arg);
+    EgoTask_init(&arg);
 
     arg.p00 = &D_01B009E0;
     arg.p04 = pE54;
-    func_01B11D08(&arg);
+    EgoTaskTag_push_back(&arg);
 
     a0->flagE7C = 0;
     a0->pE50 = op_oef2_a_get(D_01B00618, 9, 0);
@@ -115,7 +115,7 @@ retry:
         break;
     case 10000:
         tmp10 = a0->p00;
-        func_01B119A8(&tmp10);
+        EgoListItm_unlink(&tmp10);
         tmp14 = a0->p00;
         func_01B11980(&tmp14);
         s->state18 = 20000;

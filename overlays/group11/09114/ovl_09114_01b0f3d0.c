@@ -32,7 +32,7 @@ extern void g_sym_1b1f2d8(void *arg0, void *arg1);
 extern int g_word_1b2fbd8;
 
 extern void g_fn_b3b0(void);
-extern void g_fn_1da90(void *);
+extern void EgoTaskTag_init(void *);
 extern void g_fn_13180(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
@@ -58,9 +58,9 @@ int func_01B0F3D0(void)
     op_wot_triger(1);
 
     m2_0 = g_sym_0f40;
-    g_fn_1da90(&m2_0);
+    EgoTaskTag_init(&m2_0);
     m2_1 = g_sym_0f58;
-    g_fn_1da90(&m2_1);
+    EgoTaskTag_init(&m2_1);
 
     m1[0] = g_sym_0f70;
     m1[1] = 0;

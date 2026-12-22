@@ -75,7 +75,7 @@ void ovl_09126_1918(Task9126_09126_1918 *a0)
             func_01B066E0(p);
 
             p[4] = a0->w00;
-            func_01B0CAB0(&p[4]);
+            EgoListItm_unlink(&p[4]);
         }
         break;
     }

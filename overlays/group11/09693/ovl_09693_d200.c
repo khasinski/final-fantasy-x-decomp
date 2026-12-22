@@ -62,7 +62,7 @@ typedef struct {
 extern u32 D_01B00048;
 
 int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
-extern void func_01B0D3C8(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B0D1F8(void *);
 
 void func_01B0D200(CtxD200 *s1) {
@@ -115,7 +115,7 @@ void func_01B0D200(CtxD200 *s1) {
             }
             if (n->hA4 & 0x10) {
                 mC0[0] = n;
-                func_01B0D3C8(mC0);
+                EgoNode_detach(mC0);
                 mC4[0] = n;
                 func_01B0D1F8(mC4);
             }

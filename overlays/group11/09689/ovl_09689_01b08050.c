@@ -81,7 +81,7 @@ retry:
         break;
     case 10000:
         tmp10 = a0->p00;
-        func_01B119A8(&tmp10);
+        EgoListItm_unlink(&tmp10);
         tmp14 = a0->p00;
         func_01B11980(&tmp14);
         s->state18 = 20000;
