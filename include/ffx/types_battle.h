@@ -1,6 +1,8 @@
 #ifndef FFX_TYPES_BATTLE_H
 #define FFX_TYPES_BATTLE_H
 
+#include "ffx/effect_overlay.h"
+
 /* ======== types from the 0x1A8850-0x1D0D48 battle/party/system code (w4) ======== */
 
 /* Worker 4 header: 0x1A8850-0x1D0D48. This range looks like the battle character / party / system
@@ -282,34 +284,6 @@ typedef struct BtlItemSlot {
     u8 gilStealBase;
     u8 pad114[4];
 } BtlItemSlot;
-
-/* 532 group 11 overlays contain three sections with the script at +0x10.
- * Overlay 09252 has a non-null pointer but a different payload layout. */
-typedef struct BattleEffectScript {
-    u32 sectionCount;
-    s32 scriptOffset;
-    s32 requestTableOffset;
-} BattleEffectScript;
-
-/* Slots at +8, +0x14 and +0x18 include integer-returning and bare return stubs.
- * The resident code does not establish a common call signature. */
-typedef union BattleEffectEntry {
-    int (*withResult)(void);
-    void (*withoutResult)(void);
-} BattleEffectEntry;
-
-/* Shared by the resident effect dispatcher and character and event overlays.
- * The script pointer separates two runs of callback vectors. */
-typedef struct BattleEffectOverlay {
-    int (*start)(int effectId);
-    int (*release)(int); /* DEBT(TYPE): event cleanup needs the int return convention, but ignores the result. */
-    BattleEffectEntry callback08;
-    void (*process0)(int);
-    void (*process1)(int);
-    BattleEffectEntry callbacks14[2];
-    BattleEffectScript *script;
-    BattleEffectEntry callbacks20[8]; /* optional vectors at 0x20 through 0x3c */
-} BattleEffectOverlay;
 
 typedef struct MonsterTextEntry {
     u16 offset;

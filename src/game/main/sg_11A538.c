@@ -5,6 +5,7 @@
 #define op_gs1_transfer _hdr_op_gs1_transfer
 #define TkSyncV _hdr_TkSyncV
 #include "common.h"
+#include "ffx/effect_overlay.h"
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -607,7 +608,7 @@ void Sg_MainLoop(void)
             Counters_Flush(5);
             if (g_SgDispMode == 0) {
                 op_loop_ffx_before();
-                MsEffectProcess(0);
+                MsEffectProcess(EFFECT_BEFORE_CAMERA);
                 Counters_Flush(0xB);
             }
             MsCameraProcess();
@@ -622,7 +623,7 @@ void Sg_MainLoop(void)
             Sg_CameraSetPlayer();
         }
         if (Sg_GetCurExecFrames() == 0) {
-            MsEffectProcess(0);
+            MsEffectProcess(EFFECT_BEFORE_CAMERA);
             if (g_SgEnableCalcCam != 0) {
                 Sg_CameraSetPlayer();
                 MsCameraProcess();
@@ -735,7 +736,7 @@ void Sg_MainLoop(void)
                     if (g_SgTkAnti != 0) {
                         yiCallFieldParticle();
                     }
-                    MsEffectProcess(1);
+                    MsEffectProcess(EFFECT_DRAW_PASS);
                     func_00293168();
                     Counters_Flush(0xB);
                     Sg_MFIFOSync();
