@@ -22,7 +22,7 @@ extern float D_01B01C50[4][4];
 extern float D_01B01C80[4];
 extern float D_01B01C90[4];
 extern float D_01B01CE0[4];
-extern float D_01B01CF0[4];
+extern Vec4 D_01B01CF0;
 extern float D_01B01D00[4];
 extern int D_01B01D10;
 extern int D_01B01D1C;
@@ -30,7 +30,6 @@ extern int D_01B01D1C;
 extern void func_01B00CF0(W3Task *t);
 extern void func_01B01AD8(W3Task *t);
 
-extern void func_0018F170(float *v);
 extern void rcefObjClearMode(RcefObj *o);
 extern void MsSetChrPos_thunk(int chr_id, float *pos);
 extern void rcefScaleMatrix100(float *m);
@@ -208,16 +207,16 @@ void func_01B011C8(W3Task *t)
     D_01B01D10 = 0;
     rcefGetChrPos(target, 0, D_01B01CE0);
     rcefGetChrFrontVec(caster, dir);
-    D_01B01CF0[0] = dir[0];
-    D_01B01CF0[1] = -1.0f;
-    D_01B01CF0[2] = dir[2];
-    D_01B01CF0[3] = 0.0f;
-    func_0018F170(D_01B01CF0);
+    D_01B01CF0.x = dir[0];
+    D_01B01CF0.y = -1.0f;
+    D_01B01CF0.z = dir[2];
+    D_01B01CF0.w = 0.0f;
+    rcVec3fNormalize(&D_01B01CF0);
     s = 1.5f;
-    VEC3_SCALE(D_01B01CF0, D_01B01CF0, s);
-    D_01B01D00[0] = -D_01B01CF0[0] / 6.0f;
-    D_01B01D00[1] = -D_01B01CF0[1] / 6.0f;
-    D_01B01D00[2] = -D_01B01CF0[2] / 6.0f;
+    VEC3_SCALE(&D_01B01CF0, &D_01B01CF0, s);
+    D_01B01D00[0] = -D_01B01CF0.x / 6.0f;
+    D_01B01D00[1] = -D_01B01CF0.y / 6.0f;
+    D_01B01D00[2] = -D_01B01CF0.z / 6.0f;
     rcefTaskSetSeqCont(t, func_01B012E8);
 }
 
@@ -237,8 +236,8 @@ void func_01B012E8(W3Task *t)
 
     if (D_01B01D10 < 10) {
         if (D_01B01D10 >= 5) {
-            VEC3_ADD(D_01B01CF0, D_01B01CF0, D_01B01D00);
-            VEC3_ADD(D_01B01CE0, D_01B01CE0, D_01B01CF0);
+            VEC3_ADD(&D_01B01CF0, &D_01B01CF0, D_01B01D00);
+            VEC3_ADD(D_01B01CE0, D_01B01CE0, &D_01B01CF0);
             rcMat4fSetScale001(m2);
             rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
             rot[1] = rcefGetChrDir(target);
@@ -281,19 +280,19 @@ void func_01B012E8(W3Task *t)
         MsSetChrVisible_thunk(target, 1);
         rcefWeaponSetHide(target, 1);
         rcefGetChrPos(target, 0, D_01B01CE0);
-        rcefGetChrFrontVec(caster, D_01B01CF0);
+        rcefGetChrFrontVec(caster, &D_01B01CF0.x);
         D_01B01D00[0] = 0.0f;
         D_01B01D00[1] = 1.0f;
         D_01B01D00[2] = 0.0f;
         D_01B01D00[3] = 0.0f;
         {
             float s = -2.0f;
-            VEC3_SCALE(D_01B01CF0, D_01B01CF0, s);
+            VEC3_SCALE(&D_01B01CF0, &D_01B01CF0, s);
         }
-        D_01B01D00[2] = -D_01B01CF0[2] / 20.0f;
+        D_01B01D00[2] = -D_01B01CF0.z / 20.0f;
         D_01B01D10 = 0;
-        D_01B01CF0[1] += 2.0f;
-        D_01B01CF0[2] *= 2.5f;
+        D_01B01CF0.y += 2.0f;
+        D_01B01CF0.z *= 2.5f;
         rcefSetMotion(target, 72);
         rcefTaskSetSeqCont(t, func_01B016C8);
     }
@@ -306,13 +305,13 @@ void func_01B016C8(W3Task *t)
     int target = D_00313CB0.targets[0];
     int ki;
 
-    VEC3_ADD(D_01B01CF0, D_01B01CF0, D_01B01D00);
-    VEC3_ADD(D_01B01CE0, D_01B01CE0, D_01B01CF0);
-    if (D_01B01CF0[1] >= 0.0f && D_01B01CE0[1] >= 0.0f) {
-        VEC3_SCALE(D_01B01CF0, D_01B01CF0, 0.6f);
+    VEC3_ADD(&D_01B01CF0, &D_01B01CF0, D_01B01D00);
+    VEC3_ADD(D_01B01CE0, D_01B01CE0, &D_01B01CF0);
+    if (D_01B01CF0.y >= 0.0f && D_01B01CE0[1] >= 0.0f) {
+        VEC3_SCALE(&D_01B01CF0, &D_01B01CF0, 0.6f);
         VEC3_SCALE(D_01B01D00, D_01B01D00, 0.8f);
         D_01B01CE0[1] = 0.0f;
-        D_01B01CF0[1] = -D_01B01CF0[1];
+        D_01B01CF0.y = -D_01B01CF0.y;
         if (D_01B01D10 == 0) {
             rcefSetDamage(target, 2);
         }
