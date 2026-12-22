@@ -82,7 +82,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     if (r->count < 9) ++r->count;
     if (r->count < 3) return;
     for (i = 0; i < 2; ++i) {
-        p = (RibbonVector *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (i & 1) == 0 ? (RibbonVector *)0x70000000 : (RibbonVector *)0x70002000;
         p->quad = 0;
         p->i[0] = 0x70000009;
         p++;
@@ -119,7 +119,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
         color1.i[3] = r->colors[1].channel[3] * (segments - i) / segments;
         RIBBON_SAMPLE_SPLINE(&next0, a, knotsA, ca.x, ca.y, ca.z, r->count, t);
         RIBBON_SAMPLE_SPLINE(&next1, b, knotsB, cb.x, cb.y, cb.z, r->count, t);
-        p = (RibbonVector *)((submitted & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (submitted & 1) == 0 ? (RibbonVector *)0x70000000 : (RibbonVector *)0x70002000;
         packet = p;
         p += 2;
         copyQuad(p, &color0);
