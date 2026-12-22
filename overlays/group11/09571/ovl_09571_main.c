@@ -18,7 +18,7 @@ extern u8 D_01B005B8[];
 extern int D_01B005E8;
 extern int D_01B005EC;
 extern int D_01B005F0;
-extern void *D_01B005F4;
+extern int D_01B005F4;
 extern int D_01B005F8;
 extern void *D_01B005FC;
 extern u8 *D_01B00600;
@@ -44,7 +44,7 @@ extern void func_01B010C8(void *);
 struct Chr;
 extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *func_0013B150(int);
-extern void func_001CDDD8(void *);
+extern void func_001CDDD8(int);
 
 void func_01B00898(void)
 {
@@ -93,7 +93,7 @@ int func_01B00AA8(void)
     return 1;
 }
 
-int func_01B00AB0(void *arg)
+int func_01B00AB0(int arg)
 {
     HeapCfg *c;
 
