@@ -25,7 +25,7 @@ void func_01B00580(W3Task *t)
     Chr *chr = rcefGetChrHandle(D_00313CB0.caster);
 
     func_00110C30(chr, 1, 1.0f);
-    Ch_ModelSetHide((struct Chr *)(int)chr, 1, 0);
+    Ch_ModelSetHide(chr, 1, 0);
     D_01B00CC0 = 0;
     func_001A1D08(t, func_01B00608);
     func_001A1D50(t, func_001A2058);
@@ -70,7 +70,7 @@ void func_01B00698(W3Task *t)
 
             func_00110C30(chr, 1, 1.0f - v);
         } else {
-            Ch_ModelSetHide((struct Chr *)(int)chr, 1, 1);
+            Ch_ModelSetHide(chr, 1, 1);
             func_001A1D08(t, func_01B00838);
             func_001A1D50(t, func_001A21E0);
         }
