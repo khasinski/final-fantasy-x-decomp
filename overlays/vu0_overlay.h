@@ -1044,4 +1044,761 @@ static inline void ovl_camera_reset(void *v)
 #define OVL_SCALE_VF29_BY_VF30X() vu0m_store3(&vu0_regs.vf[29], vu0m_scalev(vu0_regs.vf[31], vu0_regs.vf[30].f[0], 3))
 #endif
 
+/* ---- vertex loops ----
+ * n > 0 points of src with the 4x4 matrix M in $vf1-$vf4 (VU0_LOAD_MATRIX_ROWS). src, dst and n are variables; the PS2 loops advance them.
+ *   OVL_PROJECT_POINTS(src, dst, n)             p = M * *src++, *dst++ = (p.xyz / p.w, 1 / p.w)
+ *   OVL_PROJECT_POINTS_PIPELINED(src, dst, n)   the same, reads one point too many
+ *   OVL_PROJECT_POINTS_S16(src, dst, n)         the same from three s16 per point
+ *   OVL_PROJECT_POINTS_BOTH(src, dst, n, dst2, m2)
+ *                                               OVL_PROJECT_POINTS, and *dst2++ = m2 * *src
+ *   OVL_LOAD_MATRIX_PAIR(m, m2)                 $vf1-$vf4 = m, $vf9-$vf12 = m2
+ *   OVL_PROJECT_POINTS_DEPTH(limits, src, dst, n, dst2, depth)
+ *                                               the same with m2 in $vf9-$vf12, and *depth++ = p.w * limits.x + I, limited to
+ *                                               limits.y..I. limits: number of the register that holds the two factors
+ *   OVL_PROJECT_POINTS_KEEP_W(m, src, dst, n)   p = m * *src++, *dst++ = (p.xyz / p.w, p.w)
+ *   OVL_TRANSFORM_POINTS(m, v, n)               *v = m * *v, v++ */
+#if VU0_ASM
+/* d = the matrix in $vf<r0>-$vf<r3> times $vf<v>; _POINT: with 1 for w. The last one is without the newline */
+#define OVL_ASM_XFORM_W(d, r0, r1, r2, r3, v, w) \
+    "vmulax.xyzw ACC, $vf" #r0 ", $vf" #v "x\n\tvmadday.xyzw ACC, $vf" #r1 ", $vf" #v "y\n\t" \
+    "vmaddaz.xyzw ACC, $vf" #r2 ", $vf" #v "z\n\tvmaddw.xyzw $vf" #d ", $vf" #r3 ", $vf" #w "w\n\t"
+#define OVL_ASM_XFORM(d, r0, r1, r2, r3, v) OVL_ASM_XFORM_W(d, r0, r1, r2, r3, v, v)
+#define OVL_ASM_XFORM_POINT(d, r0, r1, r2, r3, v) OVL_ASM_XFORM_W(d, r0, r1, r2, r3, v, 0)
+#define OVL_ASM_LOAD4(r0, r1, r2, r3, op) \
+    "lqc2 $vf" #r0 ", 0(" op ")\n\tlqc2 $vf" #r1 ", 16(" op ")\n\tlqc2 $vf" #r2 ", 32(" op ")\n\tlqc2 $vf" #r3 ", 48(" op ")"
+#define OVL_ASM_DIVIDE_VF30 "vwaitq\n\tvmulq.xyz $vf30, $vf30, Q\n\tvmulq.w $vf30, $vf0, Q\n\tsqc2 $vf30, 0(%1)\n\taddi %2, %2, -1\n\t"
+#define OVL_PROJECT_POINTS(src, dst, n) \
+    __asm__ volatile( \
+        ".set noreorder\n1:\n\tlqc2 $vf31, 0(%0)\n\t" OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) "vdiv Q, $vf0w, $vf30w\n\t" \
+        OVL_ASM_DIVIDE_VF30 "addi %0, %0, 16\n\tbne $0, %2, 1b\n\taddi %1, %1, 16\n\t.set reorder" \
+        : "+r"(src), "+r"(dst), "+r"(n) : : "memory")
+#define OVL_PROJECT_POINTS_PIPELINED(src, dst, n) \
+    __asm__ volatile( \
+        ".set noreorder\n\tlqc2 $vf31, 0(%0)\n\tvmulax.xyzw ACC, $vf1, $vf31x\n\tvmadday.xyzw ACC, $vf2, $vf31y\n\t" \
+        "vmaddaz.xyzw ACC, $vf3, $vf31z\n1:\n\tvmaddw.xyzw $vf30, $vf4, $vf31w\n\tvdiv Q, $vf0w, $vf30w\n\taddi %0, %0, 16\n\t" \
+        "lqc2 $vf31, 0(%0)\n\taddi %2, %2, -1\n\tvmulax.xyzw ACC, $vf1, $vf31x\n\tvmadday.xyzw ACC, $vf2, $vf31y\n\t" \
+        "vmaddaz.xyzw ACC, $vf3, $vf31z\n\tvwaitq\n\tvmulq.xyz $vf30, $vf30, Q\n\tvmulq.w $vf30, $vf0, Q\n\tsqc2 $vf30, 0(%1)\n\t" \
+        "bne $0, %2, 1b\n\taddi %1, %1, 16\n\t.set reorder" \
+        : "+r"(src), "+r"(dst), "+r"(n) : : "memory")
+#define OVL_PROJECT_POINTS_S16(src, dst, n) \
+    __asm__ volatile( \
+        ".set noreorder\n\taddiu $10, $0, 1\n1:\n\tlh $7, 0(%0)\n\tlh $8, 2(%0)\n\tlh $9, 4(%0)\n\tpextlw $7, $9, $7\n\t" \
+        "pextlw $9, $10, $8\n\tpextlw $7, $9, $7\n\tqmtc2.ni $7, $vf31\n\tvitof0.xyzw $vf31, $vf31\n\t" \
+        OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) "vdiv Q, $vf0w, $vf30w\n\t" \
+        OVL_ASM_DIVIDE_VF30 "addi %0, %0, 6\n\tbne $0, %2, 1b\n\taddi %1, %1, 16\n\t.set reorder" \
+        : "+r"(src), "+r"(dst), "+r"(n) : : "$7", "$8", "$9", "$10", "memory")
+#define OVL_PROJECT_POINTS_BOTH(src, dst, n, dst2, m2) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" OVL_ASM_LOAD4(9, 10, 11, 12, "%4") "\n1:\n\tlqc2 $vf31, 0(%0)\n\t" \
+        OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) "vdiv Q, $vf0w, $vf30w\n\t" OVL_ASM_XFORM(29, 9, 10, 11, 12, 31) "sqc2 $vf29, 0(%3)\n\t" \
+        OVL_ASM_DIVIDE_VF30 "addi %0, %0, 16\n\taddi %1, %1, 16\n\tbne $0, %2, 1b\n\taddi %3, %3, 16\n\t.set reorder" \
+        : "+r"(src), "+r"(dst), "+r"(n), "+r"(dst2) : "r"(m2) : "memory")
+#define OVL_LOAD_MATRIX_PAIR(m, m2) \
+    __asm__ volatile(OVL_ASM_LOAD4(1, 2, 3, 4, "%0") "\n\t" OVL_ASM_LOAD4(9, 10, 11, 12, "%1") : : "r"(m), "r"(m2) : "memory")
+#define OVL_PROJECT_POINTS_DEPTH(limits, src, dst, n, dst2, depth) OVL_PROJECT_POINTS_DEPTH_(limits, src, dst, n, dst2, depth)
+#define OVL_PROJECT_POINTS_DEPTH_(limits, src, dst, n, dst2, depth) \
+    __asm__ volatile( \
+        ".set noreorder\n1:\n\tlqc2 $vf31, 0(%0)\n\t" OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) "vdiv Q, $vf0w, $vf30w\n\t" \
+        "vmulx.w $vf29, $vf30, $vf" #limits "x\n\tvaddi.w $vf29, $vf29, I\n\tvminii.w $vf29, $vf29, I\n\t" \
+        "vmaxy.w $vf29, $vf29, $vf" #limits "y\n\tvaddw.x $vf29, $vf21, $vf29w\n\tqmfc2.ni $7, $vf29\n\tsw $7, 0(%4)\n\t" \
+        OVL_ASM_XFORM(29, 9, 10, 11, 12, 31) "sqc2 $vf29, 0(%3)\n\t" OVL_ASM_DIVIDE_VF30 "addi %0, %0, 16\n\taddi %1, %1, 16\n\t" \
+        "addi %3, %3, 16\n\tbne $0, %2, 1b\n\taddi %4, %4, 4\n\t.set reorder" \
+        : "+r"(src), "+r"(dst), "+r"(n), "+r"(dst2), "+r"(depth) : : "$7", "memory")
+#define OVL_PROJECT_POINTS_KEEP_W(m, src, dst, n) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" OVL_ASM_LOAD4(1, 2, 3, 4, "%3") "\n1:\n\tlqc2 $vf31, 0(%0)\n\t" OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) \
+        "vdiv Q, $vf0w, $vf30w\n\tvwaitq\n\tvmulq.xyz $vf30, $vf30, Q\n\tsqc2 $vf30, 0(%1)\n\taddi %2, %2, -1\n\t" \
+        "addi %0, %0, 16\n\tbne $0, %2, 1b\n\taddi %1, %1, 16\n\t.set reorder" \
+        : "+r"(src), "+r"(dst), "+r"(n) : "r"(m) : "memory")
+#define OVL_TRANSFORM_POINTS(m, v, n) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" OVL_ASM_LOAD4(1, 2, 3, 4, "%2") "\n1:\n\tlqc2 $vf31, 0(%0)\n\t" OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) \
+        "sqc2 $vf30, 0(%0)\n\taddi %1, %1, -1\n\tbne $0, %1, 1b\n\taddi %0, %0, 16\n\t.set reorder" \
+        : "+r"(v), "+r"(n) : "r"(m) : "memory")
+#else
+/* the matrix in $vf<row>.. times v */
+static inline Vu0Vec ovl_xform(int row, Vu0Vec v)
+{
+    return vu0m_xform(&vu0_regs.vf[row], v.f[0], v.f[1], v.f[2], v.f[3]);
+}
+
+static inline Vu0Vec ovl_perspective(Vu0Vec p)
+{
+    float q = vu0m_div(1.0f, p.f[3]);
+
+    p = vu0m_scalev(p, q, 3);
+    p.f[3] = q;
+    return p;
+}
+
+/* three s16 with frac fraction bits; w is given as an s16 as well */
+static inline Vu0Vec ovl_load_s16(const void *src, s32 w, int frac)
+{
+    s16 h[3];
+    Vu0Vec v;
+
+    __builtin_memcpy(h, src, sizeof(h));
+    v.i[0] = h[0];
+    v.i[1] = h[1];
+    v.i[2] = h[2];
+    v.i[3] = w;
+    return vu0m_itofv(v, frac, 4);
+}
+
+static inline void ovl_project_points(const void *src, void *dst, s32 n)
+{
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        vu0m_store((u8 *)dst + i * 16, ovl_perspective(ovl_xform(1, vu0m_load((const u8 *)src + i * 16))));
+    }
+}
+
+static inline void ovl_project_points_s16(const void *src, void *dst, s32 n)
+{
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        vu0m_store((u8 *)dst + i * 16, ovl_perspective(ovl_xform(1, ovl_load_s16((const u8 *)src + i * 6, 1, 0))));
+    }
+}
+
+static inline void ovl_project_points_both(const void *src, void *dst, s32 n, void *dst2)
+{
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        Vu0Vec v = vu0m_load((const u8 *)src + i * 16);
+
+        vu0m_store((u8 *)dst2 + i * 16, ovl_xform(9, v));
+        vu0m_store((u8 *)dst + i * 16, ovl_perspective(ovl_xform(1, v)));
+    }
+}
+
+/* w * limits.x + I, limited to limits.y..I */
+static inline float ovl_fog(float w, int limits)
+{
+    float fog = w * vu0_regs.vf[limits].f[0] + vu0_regs.i;
+
+    fog = fog < vu0_regs.i ? fog : vu0_regs.i;
+    return fog > vu0_regs.vf[limits].f[1] ? fog : vu0_regs.vf[limits].f[1];
+}
+
+static inline void ovl_project_points_depth(int limits, const void *src, void *dst, s32 n, void *dst2, void *depth)
+{
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        float fog = vu0_regs.vf[21].f[0] + ovl_fog(ovl_xform(1, vu0m_load((const u8 *)src + i * 16)).f[3], limits);
+
+        __builtin_memcpy((u8 *)depth + i * 4, &fog, 4);
+    }
+    ovl_project_points_both(src, dst, n, dst2);
+}
+
+static inline void ovl_project_points_keep_w(const void *m, const void *src, void *dst, s32 n)
+{
+    s32 i;
+
+    vu0m_load4(&vu0_regs.vf[1], m);
+    for (i = 0; i < n; i++) {
+        Vu0Vec p = ovl_xform(1, vu0m_load((const u8 *)src + i * 16));
+
+        vu0m_store((u8 *)dst + i * 16, vu0m_scalev(p, vu0m_div(1.0f, p.f[3]), 3));
+    }
+}
+
+static inline void ovl_transform_points(const void *m, void *v, s32 n)
+{
+    s32 i;
+
+    vu0m_load4(&vu0_regs.vf[1], m);
+    for (i = 0; i < n; i++) {
+        vu0m_store((u8 *)v + i * 16, ovl_xform(1, vu0m_load((u8 *)v + i * 16)));
+    }
+}
+#define OVL_PROJECT_POINTS(src, dst, n) ovl_project_points(src, dst, n)
+#define OVL_PROJECT_POINTS_PIPELINED(src, dst, n) ovl_project_points(src, dst, n)
+#define OVL_PROJECT_POINTS_S16(src, dst, n) ovl_project_points_s16(src, dst, n)
+#define OVL_PROJECT_POINTS_BOTH(src, dst, n, dst2, m2) (vu0m_load4(&vu0_regs.vf[9], m2), ovl_project_points_both(src, dst, n, dst2))
+#define OVL_LOAD_MATRIX_PAIR(m, m2) (vu0m_load4(&vu0_regs.vf[1], m), vu0m_load4(&vu0_regs.vf[9], m2))
+#define OVL_PROJECT_POINTS_DEPTH(limits, src, dst, n, dst2, depth) ovl_project_points_depth(limits, src, dst, n, dst2, depth)
+#define OVL_PROJECT_POINTS_KEEP_W(m, src, dst, n) ovl_project_points_keep_w(m, src, dst, n)
+#define OVL_TRANSFORM_POINTS(m, v, n) ovl_transform_points(m, v, n)
+#endif
+
+/* ---- textured meshes ----
+ * Registers of the mesh renderers: $vf1-$vf4 vertex to screen, $vf5-$vf8 normal to texture coordinate, $vf9-$vf11 normal to light,
+ * $vf13-$vf16 light to colour, $vf18 the normal, $vf19 the base colour, $vf20 the screen size (VU0_SET_GUARD_BAND), $vf21 zero,
+ * $vf22-$vf24 the projected corners a, b, c, $vf25 (1, 1, 1, 0), $vf12 (0.5, 0.5, 0, 0), I = 255. vf is the register number of a corner,
+ * p the place in the packet.
+ *   OVL_ZERO_VF21()                          $vf21 = 0
+ *   OVL_LUI_255(r)  OVL_SET_I(r)             r = the bits of 255.0f; I = the float with the bits r
+ *   OVL_QMTC2_64(vf, v)                      $vf.xy = the 64 bits of v
+ *   OVL_LOAD_ROWS4(r0, r1, r2, r3, m)        the registers = the rows of m
+ *   OVL_LOAD_ROWS3(r0, r1, r2, m)            the first three
+ *   OVL_LOAD_2(r0, p0, r1, p1)               $vf<r0> = *p0, $vf<r1> = *p1
+ *   OVL_MUL_MATRIX_VF31(dst, m, a)           dst = m * a (4x4)
+ *   OVL_XFORM_POINT_VF1(dst, v)              dst = ($vf1-$vf4) * v
+ *   OVL_FACE_NORMAL(dst, a, b, c)            loads the corners; dst = (b - a) x (c - a), dst.w undefined. a, b, c are addresses as integers
+ *   OVL_FACE_NORMAL_DST2(dst, a, b, c)       the same
+ *   OVL_FACE_NORMAL_SPLIT(dst, a, b, c)      the same
+ *   OVL_LOAD_CORNERS(a, b, c)                only loads the corners
+ *   OVL_FACE_NORMAL_LOADED(dst)  _SPLIT      the normal of loaded corners
+ *   OVL_OFF_SCREEN(flags)                    flags != 0 if a corner has x, y or w <= 0, or x, y >= the screen size
+ *   OVL_OFF_SCREEN_BLOCK  _BLOCK4  _SPLIT    the same
+ *   OVL_PUT_STQ(vf, p, st)                   *p = st.xyz * corner.w
+ *   OVL_PUT_STQ_S16(vf, p, uv)               *p = (u, v, 1) * corner.w, two s16 with 12 fraction bits
+ *   OVL_PUT_STQ_NORMAL(vf, p, normal)        $vf18 = normal, *p = ((texture * $vf18).xy + $vf25) * $vf12 and $vf25.z, times corner.w
+ *   OVL_PUT_LIT_COLOR(p)                     *p = colour matrix * max(light * $vf18, 0) * base colour, limited to 0..I, as integers
+ *   OVL_PUT_LIT_COLOR_NORMAL(p, normal)      the same after $vf18 = normal
+ *   OVL_PUT_LIT_COLOR_VF31(p, normal)        the same, normal in $vf31
+ *   OVL_PUT_XYZ(vf, p)                       *p = corner.xy with 4 fraction bits, zw as integers
+ *   OVL_PUT_XYZF(vf, p)                      *p = corner with 4 fraction bits
+ *   OVL_PUT_XYZF_2(vf, p, q)                 the same to *p and *q */
+#if VU0_ASM
+#define OVL_ZERO_VF21() __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0")
+#define OVL_LUI_255(r) __asm__ volatile("lui %0, 0x437f" : "=r"(r))
+#define OVL_QMTC2_64(vf, v) __asm__ volatile("qmtc2 %0, $vf" #vf : : "r"(v))
+#define OVL_SET_I(r) __asm__ volatile("ctc2 %0, $vi21" : : "r"(r))
+#define OVL_LOAD_ROWS4(r0, r1, r2, r3, m) __asm__ volatile(OVL_ASM_LOAD4(r0, r1, r2, r3, "%0") : : "r"(m) : "memory")
+#define OVL_LOAD_ROWS3(r0, r1, r2, m) \
+    __asm__ volatile("lqc2 $vf" #r0 ", 0(%0)\n\tlqc2 $vf" #r1 ", 16(%0)\n\tlqc2 $vf" #r2 ", 32(%0)" : : "r"(m) : "memory")
+#define OVL_LOAD_2(r0, p0, r1, p1) \
+    __asm__ volatile("lqc2 $vf" #r0 ", 0(%0)\n\tlqc2 $vf" #r1 ", 0(%1)" : : "r"(p0), "r"(p1) : "memory")
+#define OVL_ASM_MUL_COLUMN(off) "lqc2 $vf27, " #off "(%2)\n\t" OVL_ASM_XFORM(26, 31, 30, 29, 28, 27) "sqc2 $vf26, " #off "(%0)\n\t"
+#define OVL_MUL_MATRIX_VF31(dst, m, a) \
+    __asm__ volatile( \
+        OVL_ASM_LOAD4(31, 30, 29, 28, "%1") "\n\t" OVL_ASM_MUL_COLUMN(0) OVL_ASM_MUL_COLUMN(16) OVL_ASM_MUL_COLUMN(32) \
+        OVL_ASM_MUL_COLUMN(48) : : "r"(dst), "r"(m), "r"(a) : "memory")
+#define OVL_XFORM_POINT_VF1(dst, v) \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\t" OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) "sqc2 $vf30, 0(%0)" : : "r"(dst), "r"(v) : "memory")
+#define OVL_ASM_LOAD_CORNERS "lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)"
+#define OVL_ASM_FACE_NORMAL \
+    "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\tvopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t" \
+    "sqc2 $vf30, 0(%0)"
+#define OVL_FACE_NORMAL(dst, a, b, c) \
+    __asm__ volatile(OVL_ASM_LOAD_CORNERS "\n\t" OVL_ASM_FACE_NORMAL : : "r"(dst), "r"(a), "r"(b), "r"(c) : "memory")
+#define OVL_FACE_NORMAL_DST2(dst, a, b, c) \
+    __asm__ volatile(OVL_ASM_LOAD_CORNERS "\n\t" OVL_ASM_FACE_NORMAL : : "r"(dst), "r"(a), "r"(b), "r"(c), "r"(dst) : "memory")
+#define OVL_FACE_NORMAL_SPLIT(dst, a, b, c) \
+    __asm__ volatile(OVL_ASM_LOAD_CORNERS : : "r"(dst), "r"(a), "r"(b), "r"(c) : "memory"); \
+    OVL_FACE_NORMAL_LOADED_SPLIT(dst)
+#define OVL_LOAD_CORNERS(a, b, c) \
+    __asm__ volatile("lqc2 $vf22, 0(%0)\n\tlqc2 $vf23, 0(%1)\n\tlqc2 $vf24, 0(%2)" : : "r"(a), "r"(b), "r"(c) : "memory")
+#define OVL_FACE_NORMAL_LOADED_SPLIT(dst) \
+    __asm__ volatile("vsub.xyz $vf31, $vf23, $vf22"); \
+    __asm__ volatile("vsub.xyz $vf30, $vf24, $vf22"); \
+    __asm__ volatile("vopmula.xyz ACC, $vf31, $vf30"); \
+    __asm__ volatile("vopmsub.xyz $vf30, $vf30, $vf31"); \
+    VU0_SQC2(30, 0, dst)
+#define OVL_FACE_NORMAL_LOADED(dst) __asm__ volatile(OVL_ASM_FACE_NORMAL : : "r"(dst) : "memory")
+#define OVL_ASM_TEST_CORNERS_BC \
+    "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\tvsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"
+#define OVL_ASM_READ_FLAGS "cfc2 $7, $vi16\n\tandi %0, $7, 0xc0"
+#define OVL_ASM_WAIT_FLAGS "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\t" OVL_ASM_READ_FLAGS
+#define OVL_OFF_SCREEN(flags) \
+    __asm__ volatile("vnop"); \
+    __asm__ volatile("ctc2 $0, $vi16"); \
+    __asm__ volatile("vsub.xyw $vf30, $vf22, $vf21"); \
+    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t" OVL_ASM_TEST_CORNERS_BC OVL_ASM_WAIT_FLAGS : "=r"(flags) : : "$7")
+#define OVL_OFF_SCREEN_BLOCK(flags) \
+    __asm__ volatile("vnop\n\tctc2 $0, $vi16\n\tvsub.xyw $vf30, $vf22, $vf21\n\tvsub.xy $vf30, $vf20, $vf22\n\t" \
+                     OVL_ASM_TEST_CORNERS_BC OVL_ASM_WAIT_FLAGS : "=r"(flags) : : "$7")
+#define OVL_OFF_SCREEN_BLOCK4(flags) \
+    __asm__ volatile("vnop\n\tctc2 $0, $vi16"); \
+    __asm__ volatile("vsub.xyw $vf30, $vf22, $vf21\n\tvsub.xy $vf30, $vf20, $vf22"); \
+    __asm__ volatile("vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23"); \
+    __asm__ volatile("vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t" OVL_ASM_WAIT_FLAGS : "=r"(flags) : : "$7")
+#define OVL_OFF_SCREEN_SPLIT(flags) \
+    __asm__ volatile("vnop"); \
+    __asm__ volatile("ctc2 $0, $vi16"); \
+    __asm__ volatile("vsub.xyw $vf30, $vf22, $vf21"); \
+    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22"); \
+    __asm__ volatile("vsub.xyw $vf30, $vf23, $vf21"); \
+    __asm__ volatile("vsub.xy $vf30, $vf20, $vf23"); \
+    __asm__ volatile("vsub.xyw $vf30, $vf24, $vf21"); \
+    __asm__ volatile("vsub.xy $vf30, $vf20, $vf24"); \
+    __asm__ volatile("vnop"); \
+    __asm__ volatile("vnop"); \
+    __asm__ volatile("vnop"); \
+    __asm__ volatile("vnop"); \
+    __asm__ volatile("vnop"); \
+    __asm__ volatile(OVL_ASM_READ_FLAGS : "=r"(flags) : : "$7")
+#define OVL_PUT_STQ(vf, p, st) \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)" : : "r"(p), "r"(st) : "memory")
+/* $vf31 = (u, v, 1, 0) from the two s16 at %1 */
+#define OVL_ASM_LOAD_UV \
+    "li $9, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\tpextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\tqmtc2 $7, $vf31\n\t" \
+    "vitof12.xyzw $vf31, $vf31\n\t"
+#define OVL_PUT_STQ_S16(vf, p, uv) \
+    __asm__ volatile(OVL_ASM_LOAD_UV "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)" \
+                     : : "r"(p), "r"(uv) : "$7", "$8", "$9", "memory")
+/* $vf31 = texture coordinate of the normal in $vf18, times the w of a corner */
+#define OVL_ASM_NORMAL_STQ(vf) \
+    OVL_ASM_XFORM(31, 5, 6, 7, 8, 18) "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf12\n\tvadd.z $vf31, $vf0, $vf25\n\t" \
+    "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\t"
+#define OVL_PUT_STQ_NORMAL(vf, p, normal) \
+    __asm__ volatile("lqc2 $vf18, 0(%1)\n\t" OVL_ASM_NORMAL_STQ(vf) "sqc2 $vf31, 0(%0)" : : "r"(p), "r"(normal) : "memory")
+/* $vf30 = light of the normal in $vf<n> */
+#define OVL_ASM_LIGHT(n) \
+    "vmulax.xyzw ACC, $vf9, $vf" #n "x\n\tvmadday.xyzw ACC, $vf10, $vf" #n "y\n\tvmaddz.xyzw $vf30, $vf11, $vf" #n "z\n\t" \
+    "vmaxx.xyz $vf30, $vf30, $vf0x\n\t" OVL_ASM_XFORM_POINT(30, 13, 14, 15, 16, 30)
+#define OVL_ASM_PUT_COLOR \
+    "vmul.xyzw $vf30, $vf30, $vf19\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\tvminii.xyz $vf30, $vf30, I\n\tvftoi0.xyzw $vf30, $vf30\n\t" \
+    "sqc2 $vf30, 0(%0)"
+#define OVL_PUT_LIT_COLOR(p) __asm__ volatile(OVL_ASM_LIGHT(18) OVL_ASM_PUT_COLOR : : "r"(p) : "memory")
+#define OVL_PUT_LIT_COLOR_NORMAL(p, normal) \
+    __asm__ volatile("lqc2 $vf18, 0(%1)\n\t" OVL_ASM_LIGHT(18) OVL_ASM_PUT_COLOR : : "r"(p), "r"(normal) : "memory")
+#define OVL_PUT_LIT_COLOR_VF31(p, normal) \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\t" OVL_ASM_LIGHT(31) OVL_ASM_PUT_COLOR : : "r"(p), "r"(normal) : "memory")
+#define OVL_PUT_XYZ(vf, p) \
+    __asm__ volatile("vftoi4.xy $vf31, $vf" #vf "\n\tvftoi0.zw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
+#define OVL_PUT_XYZF(vf, p) __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
+#define OVL_PUT_XYZF_2(vf, p, q) \
+    __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)\n\tsqc2 $vf31, 0(%1)" : : "r"(p), "r"(q) : "memory")
+#else
+static inline Vu0Vec ovl_zero(void) { return vu0m_vec(0.0f, 0.0f, 0.0f, 0.0f); }
+
+static inline void ovl_face_normal(void *dst)
+{
+    vu0m_store(dst, vu0m_crossv(vu0m_subv(vu0_regs.vf[23], vu0_regs.vf[22], 3), vu0m_subv(vu0_regs.vf[24], vu0_regs.vf[22], 3)));
+}
+
+static inline void ovl_load_corners(const void *a, const void *b, const void *c)
+{
+    vu0_regs.vf[22] = vu0m_load(a);
+    vu0_regs.vf[23] = vu0m_load(b);
+    vu0_regs.vf[24] = vu0m_load(c);
+}
+
+/* the PS2 status flags of d: 0x40 zero, 0x80 negative */
+static inline int ovl_sign_flags(float d) { return d < 0.0f ? 0x80 : d == 0.0f ? 0x40 : 0; }
+
+static inline int ovl_off_screen(void)
+{
+    const Vu0Vec *zero = &vu0_regs.vf[21], *size = &vu0_regs.vf[20];
+    int i, flags = 0;
+
+    for (i = 22; i <= 24; i++) {
+        const Vu0Vec *v = &vu0_regs.vf[i];
+
+        flags |= ovl_sign_flags(v->f[0] - zero->f[0]) | ovl_sign_flags(v->f[1] - zero->f[1]) | ovl_sign_flags(v->f[3] - zero->f[3]);
+        flags |= ovl_sign_flags(size->f[0] - v->f[0]) | ovl_sign_flags(size->f[1] - v->f[1]);
+    }
+    return flags;
+}
+
+/* st.xyz times the w of a corner */
+static inline Vu0Vec ovl_stq(int corner, Vu0Vec st) { return vu0m_scalev(st, vu0_regs.vf[corner].f[3], 3); }
+
+static inline Vu0Vec ovl_load_uv(const void *uv)
+{
+    s16 h[3];
+
+    __builtin_memcpy(h, uv, 4);
+    h[2] = 4096;
+    return ovl_load_s16(h, 0, 12);
+}
+
+/* ((texture matrix * v).xy + $vf25) * scale and $vf25.z */
+static inline Vu0Vec ovl_normal_st(Vu0Vec v, Vu0Vec scale)
+{
+    v = vu0m_mulv(vu0m_addv(ovl_xform(5, v), vu0_regs.vf[25], 2), scale, 4);
+    v.f[2] = vu0_regs.vf[25].f[2];
+    return v;
+}
+
+static inline Vu0Vec ovl_light(Vu0Vec n)
+{
+    Vu0Vec *row = &vu0_regs.vf[9];
+    Vu0Vec l;
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        l.f[i] = vu0m_max((row[0].f[i] * n.f[0] + row[1].f[i] * n.f[1]) + row[2].f[i] * n.f[2], 0.0f);
+    }
+    l.f[3] = 1.0f;
+    return ovl_xform(13, l);
+}
+
+static inline void ovl_put_lit_color(void *p, Vu0Vec normal)
+{
+    vu0m_store(p, vu0m_ftoiv(vu0m_clampv(vu0m_mulv(ovl_light(normal), vu0_regs.vf[19], 4), 0.0f, vu0_regs.i, 3), 0, 4));
+}
+
+static inline void ovl_put_xyz(int corner, void *p)
+{
+    Vu0Vec v = vu0_regs.vf[corner];
+    Vu0Vec xy = vu0m_ftoiv(v, 4, 2);
+
+    v = vu0m_ftoiv(v, 0, 4);
+    v.i[0] = xy.i[0];
+    v.i[1] = xy.i[1];
+    vu0m_store(p, v);
+}
+
+static inline void ovl_put_xyzf(int corner, void *p) { vu0m_store(p, vu0m_ftoiv(vu0_regs.vf[corner], 4, 4)); }
+
+#define OVL_ZERO_VF21() ((void)(vu0_regs.vf[21] = ovl_zero()))
+#define OVL_LUI_255(r) ((r) = 0x437f0000)
+#define OVL_QMTC2_64(reg, v) \
+    do { \
+        __typeof__(v) _v = (v); \
+        __builtin_memcpy(&vu0_regs.vf[reg], &_v, 8); \
+    } while (0)
+#define OVL_SET_I(r) ((void)(vu0_regs.i = vu0m_float((s32)(r))))
+#define OVL_LOAD_ROWS4(r0, r1, r2, r3, m) (OVL_LOAD_ROWS3(r0, r1, r2, m), VU0_LQC2(r3, 48, m))
+#define OVL_LOAD_ROWS3(r0, r1, r2, m) (VU0_LQC2(r0, 0, m), VU0_LQC2(r1, 16, m), VU0_LQC2(r2, 32, m))
+#define OVL_LOAD_2(r0, p0, r1, p1) (VU0_LQC2(r0, 0, p0), VU0_LQC2(r1, 0, p1))
+#define OVL_MUL_MATRIX_VF31(dst, m, a) vu0m_mul_matrix(dst, m, a)
+#define OVL_XFORM_POINT_VF1(dst, v) vu0m_store(dst, ovl_xform(1, vu0m_load(v)))
+#define OVL_FACE_NORMAL(dst, a, b, c) (ovl_load_corners((const void *)(a), (const void *)(b), (const void *)(c)), ovl_face_normal(dst))
+#define OVL_FACE_NORMAL_DST2(dst, a, b, c) OVL_FACE_NORMAL(dst, a, b, c)
+#define OVL_FACE_NORMAL_SPLIT(dst, a, b, c) OVL_FACE_NORMAL(dst, a, b, c)
+#define OVL_LOAD_CORNERS(a, b, c) ovl_load_corners((const void *)(a), (const void *)(b), (const void *)(c))
+#define OVL_FACE_NORMAL_LOADED_SPLIT(dst) ovl_face_normal(dst)
+#define OVL_FACE_NORMAL_LOADED(dst) ovl_face_normal(dst)
+#define OVL_OFF_SCREEN(flags) ((flags) = ovl_off_screen())
+#define OVL_OFF_SCREEN_BLOCK(flags) ((flags) = ovl_off_screen())
+#define OVL_OFF_SCREEN_BLOCK4(flags) ((flags) = ovl_off_screen())
+#define OVL_OFF_SCREEN_SPLIT(flags) ((flags) = ovl_off_screen())
+#define OVL_PUT_STQ(corner, p, st) vu0m_store(p, ovl_stq(corner, vu0m_load(st)))
+#define OVL_PUT_STQ_S16(corner, p, uv) vu0m_store(p, ovl_stq(corner, ovl_load_uv(uv)))
+#define OVL_PUT_STQ_NORMAL(corner, p, normal) \
+    (VU0_LQC2(18, 0, normal), vu0m_store(p, ovl_stq(corner, ovl_normal_st(vu0_regs.vf[18], vu0_regs.vf[12]))))
+#define OVL_PUT_LIT_COLOR(p) ovl_put_lit_color(p, vu0_regs.vf[18])
+#define OVL_PUT_LIT_COLOR_NORMAL(p, normal) (VU0_LQC2(18, 0, normal), ovl_put_lit_color(p, vu0_regs.vf[18]))
+#define OVL_PUT_LIT_COLOR_VF31(p, normal) ovl_put_lit_color(p, vu0m_load(normal))
+#define OVL_PUT_XYZ(corner, p) ovl_put_xyz(corner, p)
+#define OVL_PUT_XYZF(corner, p) ovl_put_xyzf(corner, p)
+#define OVL_PUT_XYZF_2(corner, p, q) (ovl_put_xyzf(corner, p), ovl_put_xyzf(corner, q))
+#endif
+
+/* ---- textured meshes, forms that one renderer uses ----
+ * Registers as above. $vf17: scroll offset, or the fog factors.
+ *   OVL_ZERO_VF21_LOAD_2(r0, p0, r1, p1)  _3 OVL_ZERO_VF21 and two or three loads
+ *   OVL_LOAD_ROWS3_AND(r0, r1, r2, m, r, p)  OVL_LOAD_ROWS3 and $vf<r> = *p
+ *   OVL_LOAD_ROWS_0122(r0, r1, r2, r3, m)    rows 0, 1, 2, 2 of m
+ *   OVL_LOAD_ROWS4_PAIRS(r0, r1, r2, r3, m)  OVL_LOAD_ROWS4 in two statements
+ *   OVL_LIT_MESH_SETUP(fog, m)               I = 255, the screen size, $vf21 = 0, $vf17 = fog, $vf1-$vf4 = m
+ *   OVL_XFORM_POINT_VF26(dst, v, m)          dst = m * v
+ *   OVL_XFORM_VF18(dst, v)                   dst = $vf18 = ($vf5-$vf8) * v
+ *   OVL_PROJECT_CORNER(vf, v, st, p)         corner = M * v, divided by its w (w kept); p[0] = st.xyz / w, p[2] = corner with fog in w, 4
+ *                                            fraction bits
+ *   OVL_PROJECT_CORNER_S16(vf, dst, v)       dst = corner = M * v for three s16, (xyz / w, 1 / w)
+ *   OVL_LOAD_S16_VF31(v)                     $vf31 = (v.x, v.y, v.z, 1), three s16
+ *   OVL_LOAD_UV_VF31(uv)                     $vf31 = (u, v, 1, 0), two s16 with 12 fraction bits
+ *   OVL_PROJECT_VF31(vf)                     corner = ($vf10-$vf13) * ($vf31.xyz - $vf19.xyz, $vf31.w), divided by its w
+ *   OVL_STQ_VF31(vf)  OVL_XYZF_VF31(vf)      $vf31.xyz *= corner.w; $vf31 = corner with 4 fraction bits
+ *   OVL_LOAD_STQ_VF31(vf, st)                $vf31 = st.xyz * corner.w
+ *   OVL_PUT_STQ_SCROLL(vf, p, normal)        as OVL_PUT_STQ_NORMAL with the scale in $vf19, plus $vf17.xy
+ *   OVL_PUT_STQ_SCROLL_POSITION(vf, p, normal, v)
+ *                                            the same plus (texture * v) * $vf16
+ *   OVL_PUT_STQ_SCROLL_POSITION_2(vf, p, normal, v)
+ *                                            the same, and p[11] with the texture matrix $vf9-$vf12 for v and the offset $vf15
+ *   OVL_PUT_STQ_S16_SHIFTED(vf, p, uv)       p[11] = OVL_PUT_STQ_S16 with $vf19.xy added to uv
+ *   OVL_PUT_STQ_NORMAL_S16(vf, p, normal)    p[22] = OVL_PUT_STQ_NORMAL for three s16 with 12 fraction bits
+ *   OVL_PUT_STQ_NORMAL_TO(vf, dst, p, normal)
+ *                                            dst = $vf5-$vf8 * (normal, three s16 with 12 fraction bits); *p as OVL_PUT_STQ_NORMAL with
+ *                                            the scale in $vf19
+ *   OVL_PUT_XYZF_RAISED(vf, p)  _2           corner.z += $vf17.z, then OVL_PUT_XYZF, _2: also to p[11]
+ *   OVL_PUT_XYZF_AND(vf, p, off)             OVL_PUT_XYZF to p and p + off bytes
+ *   OVL_PUT_XYZF_3(vf, p, unused)            OVL_PUT_XYZF to p[0], p[11] and p[22]
+ *   OVL_PUT_XYZF_FOG(vf, p, f)               corner.w = f, then OVL_PUT_XYZF
+ *   OVL_SET_CORNER_FOG(vf, f)                corner.w = f
+ *   OVL_FOG_XYZF_VF31(vf, f)                 corner.w = f, $vf31 = corner with 4 fraction bits
+ *   OVL_PUT_LIT_RGBA(p, normal, color)       $vf18 = normal, *p = color.xyz * light colour, limited to 0..I, and color.w, as integers
+ *   OVL_PUT_LIT_RGBA_COLOR2(p, normal, color)
+ *                                            the same
+ *   OVL_LIT_RGBA_VF31(p, normal, color)      the same, left in $vf31
+ *   OVL_BLEND_VF5_VF6(dst, t)                dst = $vf5 * (1 - t) + $vf6 * t
+ *   OVL_PROJECT_ORIGIN(m, v)                 $vf17.xyz = (m * v).xyz / w
+ *   OVL_ENV_DIRECTION(dst, v)                p = ($vf5-$vf8) * v, dst.xyz = p.xyz / p.w - $vf17.xyz
+ *   OVL_NORMALIZE_VF29(v)                    v.xyz /= |v.xyz|
+ *   OVL_PUT_ENV_CORNER(vf, p, dir)           p[0] = (dir.xy + 1) * $vf16 and 1, times corner.w; p[1] = base colour with the alpha times
+ *                                            1 - |(light * $vf18).xy|; p[10] = ((($vf12-$vf15) * $vf18).xy squared + 1) * $vf26 and 1, times
+ *                                            corner.w */
+#if VU0_ASM
+#define OVL_ZERO_VF21_LOAD_2(r0, p0, r1, p1) \
+    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0\n\tlqc2 $vf" #r0 ", 0(%0)\n\tlqc2 $vf" #r1 ", 0(%1)" \
+                     : : "r"(p0), "r"(p1) : "memory")
+#define OVL_ZERO_VF21_LOAD_3(r0, p0, r1, p1, r2, p2) \
+    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0\n\tlqc2 $vf" #r0 ", 0(%0)\n\tlqc2 $vf" #r1 ", 0(%1)\n\tlqc2 $vf" #r2 ", 0(%2)" \
+                     : : "r"(p0), "r"(p1), "r"(p2) : "memory")
+#define OVL_LOAD_ROWS3_AND(r0, r1, r2, m, r, p) \
+    __asm__ volatile("lqc2 $vf" #r0 ", 0(%0)\n\tlqc2 $vf" #r1 ", 16(%0)\n\tlqc2 $vf" #r2 ", 32(%0)\n\tlqc2 $vf" #r ", 0(%1)" \
+                     : : "r"(m), "r"(p) : "memory")
+#define OVL_LOAD_ROWS_0122(r0, r1, r2, r3, m) \
+    __asm__ volatile("lqc2 $vf" #r0 ", 0(%0)\n\tlqc2 $vf" #r1 ", 16(%0)\n\tlqc2 $vf" #r2 ", 32(%0)\n\tlqc2 $vf" #r3 ", 32(%0)" \
+                     : : "r"(m) : "memory")
+#define OVL_LOAD_ROWS4_PAIRS(r0, r1, r2, r3, m) \
+    __asm__ volatile("lqc2 $vf" #r0 ", 0(%0)\n\tlqc2 $vf" #r1 ", 16(%0)" : : "r"(m) : "memory"); \
+    __asm__ volatile("lqc2 $vf" #r2 ", 32(%0)\n\tlqc2 $vf" #r3 ", 48(%0)" : : "r"(m) : "memory")
+#define OVL_LIT_MESH_SETUP(fog, m) \
+    __asm__ volatile("lui $7, 0x437f\n\tctc2 $7, $vi21\n\tdli $7, 0x4580000045800000\n\tqmtc2 $7, $vf20\n\tvsub.xyzw $vf21, $vf0, $vf0\n\t" \
+                     "lqc2 $vf17, 0(%0)\n\t" OVL_ASM_LOAD4(1, 2, 3, 4, "%1") : : "r"(fog), "r"(m) : "$7", "memory")
+#define OVL_XFORM_POINT_VF26(dst, v, m) \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\t" OVL_ASM_LOAD4(30, 29, 28, 27, "%2") "\n\t" OVL_ASM_XFORM(26, 30, 29, 28, 27, 31) \
+                     "sqc2 $vf26, 0(%0)" : : "r"(dst), "r"(v), "r"(m) : "memory")
+#define OVL_XFORM_VF18(dst, v) \
+    __asm__ volatile("lqc2 $vf18, 0(%1)\n\t" OVL_ASM_XFORM(18, 5, 6, 7, 8, 18) "sqc2 $vf18, 0(%0)" : : "r"(dst), "r"(v) : "memory")
+#define OVL_PROJECT_CORNER(vf, v, st, p) \
+    __asm__ volatile( \
+        "lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0(%1)\n\t" OVL_ASM_XFORM(vf, 1, 2, 3, 4, 31) "vdiv Q, $vf0w, $vf" #vf "w\n\t" \
+        "vmulx.w $vf29, $vf" #vf ", $vf17x\n\tvaddi.w $vf29, $vf29, I\n\tvminii.w $vf29, $vf29, I\n\tvmaxy.w $vf29, $vf29, $vf17y\n\t" \
+        "vwaitq\n\tvmulq.xyz $vf30, $vf30, Q\n\tsqc2 $vf30, 0(%2)\n\tvmulq.xyz $vf" #vf ", $vf" #vf ", Q\n\t" \
+        "vftoi4.xyz $vf29, $vf" #vf "\n\tvftoi4.w $vf29, $vf29\n\tsqc2 $vf29, 32(%2)" \
+        : : "r"(v), "r"(st), "r"(p) : "memory")
+/* $vf<d> = the three s16 at op and the number one in $10 */
+#define OVL_ASM_LOAD_S16(d, one, op) \
+    "li $10, " one "\n\tlh $7, 0(" op ")\n\tlh $8, 2(" op ")\n\tlh $9, 4(" op ")\n\tpextlw $7, $9, $7\n\tpextlw $9, $10, $8\n\t" \
+    "pextlw $7, $9, $7\n\tqmtc2 $7, $vf" #d
+#define OVL_PROJECT_CORNER_S16(vf, dst, v) \
+    __asm__ volatile( \
+        OVL_ASM_LOAD_S16(31, "1", "%1") "\n\tvitof0.xyzw $vf31, $vf31\n\t" OVL_ASM_XFORM(30, 1, 2, 3, 4, 31) \
+        "vdiv Q, $vf0w, $vf30w\n\tvwaitq\n\tvmulq.xyz $vf" #vf ", $vf30, Q\n\tvmulq.w $vf" #vf ", $vf0, Q\n\tsqc2 $vf" #vf ", 0(%0)" \
+        : : "r"(dst), "r"(v) : "$7", "$8", "$9", "$10", "memory")
+#define OVL_LOAD_S16_VF31(v) \
+    __asm__ volatile(OVL_ASM_LOAD_S16(31, "1", "%0") : : "r"(v) : "$7", "$8", "$9", "$10"); \
+    __asm__ volatile("vitof0.xyzw $vf31, $vf31")
+/* DEBT(FAKE): the $3 clobber makes the PS2 compiler forget the flags of OVL_OFF_SCREEN_SPLIT that it holds there */
+#define OVL_LOAD_UV_VF31(uv) \
+    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%0)\n\tlh $8, 2(%0)\n\tpextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\t" \
+                     "qmtc2 $7, $vf31" : : "r"(uv) : "$3", "$7", "$8", "$9"); \
+    __asm__ volatile("vitof12.xyzw $vf31, $vf31")
+#define OVL_PROJECT_VF31(vf) \
+    __asm__ volatile("vsub.xyz $vf31, $vf31, $vf19"); \
+    __asm__ volatile("vmulax.xyzw ACC, $vf10, $vf31x"); \
+    __asm__ volatile("vmadday.xyzw ACC, $vf11, $vf31y"); \
+    __asm__ volatile("vmaddaz.xyzw ACC, $vf12, $vf31z"); \
+    __asm__ volatile("vmaddw.xyzw $vf" #vf ", $vf13, $vf31w"); \
+    __asm__ volatile("vdiv Q, $vf0w, $vf" #vf "w"); \
+    __asm__ volatile("vwaitq"); \
+    __asm__ volatile("vmulq.xyz $vf" #vf ", $vf" #vf ", Q"); \
+    __asm__ volatile("vmulq.w $vf" #vf ", $vf" #vf ", Q")
+#define OVL_STQ_VF31(vf) __asm__ volatile("vmulw.xyz $vf31, $vf31, $vf" #vf "w")
+#define OVL_XYZF_VF31(vf) __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf)
+#define OVL_LOAD_STQ_VF31(vf, st) \
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w" : : "r"(st) : "memory")
+#define OVL_PUT_STQ_SCROLL(vf, p, normal) \
+    __asm__ volatile( \
+        "lqc2 $vf18, 0(%1)\n\t" OVL_ASM_XFORM(31, 5, 6, 7, 8, 18) "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf19\n\t" \
+        "vadd.xy $vf31, $vf31, $vf17\n\tvadd.z $vf31, $vf0, $vf25\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)" \
+        : : "r"(p), "r"(normal) : "memory")
+#define OVL_ASM_STQ_SCROLL_POSITION(vf) \
+    "lqc2 $vf18, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\t" OVL_ASM_XFORM(31, 5, 6, 7, 8, 18) OVL_ASM_XFORM(29, 5, 6, 7, 8, 30) \
+    "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf19\n\tvmul.xyzw $vf29, $vf29, $vf16\n\tvadd.xy $vf28, $vf29, $vf17\n\t" \
+    "vadd.xy $vf28, $vf28, $vf31\n\tvadd.zw $vf28, $vf0, $vf25\n\tvmulw.xyz $vf28, $vf28, $vf" #vf "w\n\tsqc2 $vf28, 0(%0)"
+#define OVL_PUT_STQ_SCROLL_POSITION(vf, p, normal, v) \
+    __asm__ volatile(OVL_ASM_STQ_SCROLL_POSITION(vf) : : "r"(p), "r"(normal), "r"(v) : "memory")
+#define OVL_PUT_STQ_SCROLL_POSITION_2(vf, p, normal, v) \
+    __asm__ volatile( \
+        OVL_ASM_STQ_SCROLL_POSITION(vf) "\n\t" OVL_ASM_XFORM(29, 9, 10, 11, 12, 30) "vmul.xyzw $vf29, $vf29, $vf16\n\t" \
+        "vadd.xy $vf28, $vf29, $vf15\n\tvadd.xy $vf28, $vf28, $vf31\n\tvmulw.xy $vf28, $vf28, $vf" #vf "w\n\tsqc2 $vf28, 176(%0)" \
+        : : "r"(p), "r"(normal), "r"(v) : "memory")
+#define OVL_PUT_STQ_S16_SHIFTED(vf, p, uv) \
+    __asm__ volatile(OVL_ASM_LOAD_UV "vadd.xy $vf31, $vf31, $vf19\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 176(%0)" \
+                     : : "r"(p), "r"(uv) : "$7", "$8", "$9", "memory")
+#define OVL_PUT_STQ_NORMAL_S16(vf, p, normal) \
+    __asm__ volatile(OVL_ASM_LOAD_S16(18, "4096", "%1") "\n\tvitof12.xyzw $vf18, $vf18\n\t" OVL_ASM_NORMAL_STQ(vf) "sqc2 $vf31, 352(%0)" \
+                     : : "r"(p), "r"(normal) : "$7", "$8", "$9", "$10", "memory")
+#define OVL_PUT_STQ_NORMAL_TO(vf, dst, p, normal) \
+    __asm__ volatile( \
+        OVL_ASM_LOAD_S16(18, "4096", "%2") "\n\tvitof12.xyzw $vf18, $vf18\n\t" OVL_ASM_XFORM(31, 5, 6, 7, 8, 18) "sqc2 $vf31, 0(%0)\n\t" \
+        "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xy $vf31, $vf31, $vf19\n\tvadd.z $vf31, $vf0, $vf25\n\t" \
+        "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%1)" \
+        : : "r"(dst), "r"(p), "r"(normal) : "$7", "$8", "$9", "$10", "memory")
+#define OVL_PUT_XYZF_RAISED(vf, p) \
+    __asm__ volatile("vadd.z $vf" #vf ", $vf" #vf ", $vf17z\n\tvftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
+#define OVL_PUT_XYZF_RAISED_2(vf, p) \
+    __asm__ volatile("vadd.z $vf" #vf ", $vf" #vf ", $vf17z\n\tvftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)\n\tsqc2 $vf31, 176(%0)" \
+                     : : "r"(p) : "memory")
+#define OVL_PUT_XYZF_AND(vf, p, off) \
+    __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)\n\tsqc2 $vf31, " #off "(%0)" : : "r"(p) : "memory")
+#define OVL_PUT_XYZF_3(vf, p, unused) \
+    __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)\n\tsqc2 $vf31, 176(%0)\n\tsqc2 $vf31, 352(%0)" \
+                     : : "r"(p), "r"(unused) : "memory")
+#define OVL_PUT_XYZF_FOG(vf, p, f) \
+    __asm__ volatile("qmtc2 %1, $vf31\n\tvaddx.w $vf" #vf ", $vf21, $vf31x\n\tvftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)" \
+                     : : "r"(p), "r"(f) : "memory")
+#define OVL_SET_CORNER_FOG(vf, f) __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #vf ", $vf21, $vf31x" : : "r"(f) : "memory")
+#define OVL_FOG_XYZF_VF31(vf, f) \
+    __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #vf ", $vf21, $vf31x\n\tvftoi4.xyzw $vf31, $vf" #vf : : "r"(f))
+#define OVL_ASM_LIT_RGBA \
+    "lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t" OVL_ASM_LIGHT(18) "vmul.xyz $vf31, $vf31, $vf30\n\tvmaxx.xyz $vf31, $vf31, $vf0x\n\t" \
+    "vminii.xyz $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31"
+#define OVL_PUT_LIT_RGBA(p, normal, color) \
+    __asm__ volatile(OVL_ASM_LIT_RGBA "\n\tsqc2 $vf31, 0(%0)" : : "r"(p), "r"(normal), "r"(color) : "memory")
+#define OVL_PUT_LIT_RGBA_COLOR2(p, normal, color) \
+    __asm__ volatile(OVL_ASM_LIT_RGBA "\n\tsqc2 $vf31, 0(%0)" : : "r"(p), "r"(normal), "r"(color), "r"(color) : "memory")
+#define OVL_LIT_RGBA_VF31(p, normal, color) \
+    __asm__ volatile(OVL_ASM_LIT_RGBA : : "r"(p), "r"(normal), "r"(color) : "memory")
+#define OVL_BLEND_VF5_VF6(dst, t) \
+    __asm__ volatile("qmtc2 %0, $vf31\n\tvaddw.x $vf30, $vf0, $vf0w\n\tvsub.x $vf29, $vf30, $vf31\n\tvmulax.xyzw ACC, $vf6, $vf31x\n\t" \
+                     "vmaddx.xyzw $vf28, $vf5, $vf29x\n\tsqc2 $vf28, 0(%1)" : : "r"(t), "r"(dst) : "memory")
+#define OVL_PROJECT_ORIGIN(m, v) \
+    __asm__ volatile(OVL_ASM_LOAD4(31, 30, 29, 28, "%0") "\n\tlqc2 $vf27, 0(%1)\n\t" OVL_ASM_XFORM(27, 31, 30, 29, 28, 27) \
+                     "vdiv Q, $vf0w, $vf27w\n\tvwaitq\n\tvmulq.xyz $vf17, $vf27, Q" : : "r"(m), "r"(v) : "memory")
+#define OVL_ENV_DIRECTION(dst, v) \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\t" OVL_ASM_XFORM(30, 5, 6, 7, 8, 31) "vdiv Q, $vf0w, $vf30w\n\tvwaitq\n\t" \
+                     "vmulq.xyz $vf30, $vf30, Q\n\tvsub.xyz $vf30, $vf30, $vf17\n\tsqc2 $vf30, 0(%0)" : : "r"(dst), "r"(v) : "memory")
+#define OVL_NORMALIZE_VF29(v) \
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmul.xyz $vf30, $vf31, $vf31\n\tvaddy.x $vf30, $vf30, $vf30y\n\tvaddz.x $vf30, $vf30, $vf30z\n\t" \
+                     "vsqrt Q, $vf30x\n\tvwaitq\n\tvaddq.x $vf30, $vf0, Q\n\tvdiv Q, $vf0w, $vf30x\n\tvwaitq\n\tvmulq.xyz $vf29, $vf31, Q\n\t" \
+                     "sqc2 $vf29, 0(%0)" : : "r"(v) : "memory")
+#define OVL_PUT_ENV_CORNER(vf, p, dir) \
+    __asm__ volatile( \
+        "lqc2 $vf31, 0(%1)\n\tvadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf16\n\tvadd.z $vf31, $vf0, $vf25\n\t" \
+        "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)\n\t" \
+        "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\tvmaddz.xyzw $vf31, $vf11, $vf18z\n\t" \
+        "vmul.xyz $vf30, $vf31, $vf31\n\tvaddy.x $vf30, $vf30, $vf30y\n\tvsqrt Q, $vf30x\n\tvwaitq\n\tvaddq.w $vf30, $vf21, Q\n\t" \
+        "vsub.w $vf31, $vf0, $vf30\n\tvadd.xyz $vf31, $vf0, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf19\n\tvmaxx.xyzw $vf31, $vf31, $vf0x\n\t" \
+        "vminii.xyzw $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 16(%0)\n\t" OVL_ASM_XFORM(31, 12, 13, 14, 15, 18) \
+        "vmul.xyz $vf31, $vf31, $vf31\n\tvadd.xy $vf30, $vf31, $vf25\n\tvmul.xyzw $vf30, $vf30, $vf26\n\tvadd.z $vf30, $vf0, $vf25\n\t" \
+        "vmulw.xyz $vf30, $vf30, $vf" #vf "w\n\tsqc2 $vf30, 160(%0)" : : "r"(p), "r"(dir) : "memory")
+#else
+static inline void ovl_project_corner(int corner, const void *v, const void *st, void *p)
+{
+    Vu0Vec *c = &vu0_regs.vf[corner], xyzf;
+    float q;
+
+    *c = ovl_xform(1, vu0m_load(v));
+    q = vu0m_div(1.0f, c->f[3]);
+    vu0m_store(p, vu0m_scalev(vu0m_load(st), q, 3));
+    *c = vu0m_scalev(*c, q, 3);
+    xyzf = *c;
+    xyzf.f[3] = ovl_fog(c->f[3], 17);
+    vu0m_store((u8 *)p + 32, vu0m_ftoiv(xyzf, 4, 4));
+}
+
+/* the texture coordinate of a normal ($vf18) and a position, two passes if p2 is not 0 */
+static inline void ovl_put_stq_scroll_position(int corner, void *p, void *p2, const void *v)
+{
+    Vu0Vec st = ovl_normal_st(vu0_regs.vf[18], vu0_regs.vf[19]), pos = vu0m_load(v), shift;
+
+    shift = vu0m_addv(vu0m_mulv(ovl_xform(5, pos), vu0_regs.vf[16], 2), vu0_regs.vf[17], 2);
+    shift = vu0m_addv(shift, st, 2);
+    shift.f[2] = vu0_regs.vf[25].f[2];
+    shift.f[3] = vu0_regs.vf[0].f[3] + vu0_regs.vf[25].f[3];
+    shift = ovl_stq(corner, shift);
+    vu0m_store(p, shift);
+    if (p2 != 0) {
+        Vu0Vec second = vu0m_addv(vu0m_mulv(ovl_xform(9, pos), vu0_regs.vf[16], 2), vu0_regs.vf[15], 2);
+
+        second = ovl_stq(corner, vu0m_addv(second, st, 2));
+        shift.f[0] = second.f[0];
+        shift.f[1] = second.f[1];
+        vu0m_store(p2, shift);
+    }
+}
+
+static inline void ovl_put_stq_scroll(int corner, void *p)
+{
+    vu0m_store(p, ovl_stq(corner, vu0m_addv(ovl_normal_st(vu0_regs.vf[18], vu0_regs.vf[19]), vu0_regs.vf[17], 2)));
+}
+
+static inline Vu0Vec ovl_lit_rgba(const void *normal, const void *color)
+{
+    vu0_regs.vf[18] = vu0m_load(normal);
+    return vu0m_ftoiv(vu0m_clampv(vu0m_mulv(vu0m_load(color), ovl_light(vu0_regs.vf[18]), 3), 0.0f, vu0_regs.i, 3), 0, 4);
+}
+
+static inline void ovl_put_stq_normal_to(int corner, void *dst, void *p, const void *normal)
+{
+    Vu0Vec v;
+
+    vu0_regs.vf[18] = ovl_load_s16(normal, 4096, 12);
+    v = ovl_xform(5, vu0_regs.vf[18]);
+    vu0m_store(dst, v);
+    v = vu0m_mulv(vu0m_addv(v, vu0_regs.vf[25], 2), vu0_regs.vf[19], 2);
+    v.f[2] = vu0_regs.vf[25].f[2];
+    vu0m_store(p, ovl_stq(corner, v));
+}
+
+static inline void ovl_env_direction(void *dst, const void *v)
+{
+    Vu0Vec p = ovl_xform(5, vu0m_load(v));
+
+    vu0m_store(dst, vu0m_subv(vu0m_scalev(p, vu0m_div(1.0f, p.f[3]), 3), vu0_regs.vf[17], 3));
+}
+
+static inline void ovl_blend(void *dst, float t)
+{
+    vu0m_store(dst, vu0m_addv(vu0m_scalev(vu0_regs.vf[6], t, 4), vu0m_scalev(vu0_regs.vf[5], 1.0f - t, 4), 4));
+}
+
+static inline void ovl_project_vf31(int corner)
+{
+    Vu0Vec v = ovl_xform(10, vu0m_subv(vu0_regs.vf[31], vu0_regs.vf[19], 3));
+
+    vu0_regs.vf[corner] = vu0m_scalev(v, vu0m_div(1.0f, v.f[3]), 4);
+}
+
+static inline void ovl_put_env_corner(int corner, void *p, const void *dir)
+{
+    const Vu0Vec *normal = &vu0_regs.vf[18], *one = &vu0_regs.vf[25], *light = &vu0_regs.vf[9];
+    Vu0Vec v = vu0m_mulv(vu0m_addv(vu0m_load(dir), *one, 2), vu0_regs.vf[16], 4);
+    float x, y, length;
+
+    v.f[2] = one->f[2];
+    vu0m_store(p, ovl_stq(corner, v));
+    x = (light[0].f[0] * normal->f[0] + light[1].f[0] * normal->f[1]) + light[2].f[0] * normal->f[2];
+    y = (light[0].f[1] * normal->f[0] + light[1].f[1] * normal->f[1]) + light[2].f[1] * normal->f[2];
+    length = vu0_regs.vf[21].f[3] + vu0m_sqrt(x * x + y * y);
+    v = vu0m_vec(one->f[0], one->f[1], one->f[2], 1.0f - length);
+    vu0m_store((u8 *)p + 16, vu0m_ftoiv(vu0m_clampv(vu0m_mulv(v, vu0_regs.vf[19], 4), 0.0f, vu0_regs.i, 4), 0, 4));
+    v = ovl_xform(12, *normal);
+    v = vu0m_addv(vu0m_mulv(v, v, 2), *one, 2);
+    v.f[3] = length;
+    v = vu0m_mulv(v, vu0_regs.vf[26], 4);
+    v.f[2] = one->f[2];
+    vu0m_store((u8 *)p + 160, ovl_stq(corner, v));
+}
+
+#define OVL_ZERO_VF21_LOAD_2(r0, p0, r1, p1) (OVL_ZERO_VF21(), OVL_LOAD_2(r0, p0, r1, p1))
+#define OVL_ZERO_VF21_LOAD_3(r0, p0, r1, p1, r2, p2) (OVL_ZERO_VF21_LOAD_2(r0, p0, r1, p1), VU0_LQC2(r2, 0, p2))
+#define OVL_LOAD_ROWS3_AND(r0, r1, r2, m, r, p) (OVL_LOAD_ROWS3(r0, r1, r2, m), VU0_LQC2(r, 0, p))
+#define OVL_LOAD_ROWS_0122(r0, r1, r2, r3, m) (OVL_LOAD_ROWS3(r0, r1, r2, m), VU0_LQC2(r3, 32, m))
+#define OVL_LOAD_ROWS4_PAIRS(r0, r1, r2, r3, m) OVL_LOAD_ROWS4(r0, r1, r2, r3, m)
+#define OVL_LIT_MESH_SETUP(fog, m) \
+    (VU0_SET_I_255(), VU0_SET_GUARD_BAND(20), OVL_ZERO_VF21(), VU0_LQC2(17, 0, fog), VU0_LOAD_MATRIX_ROWS(m))
+#define OVL_XFORM_POINT_VF26(dst, v, m) vu0m_apply(dst, m, v)
+#define OVL_XFORM_VF18(dst, v) (vu0_regs.vf[18] = ovl_xform(5, vu0m_load(v)), VU0_SQC2(18, 0, dst))
+#define OVL_PROJECT_CORNER(corner, v, st, p) ovl_project_corner(corner, v, st, p)
+#define OVL_PROJECT_CORNER_S16(corner, dst, v) \
+    (vu0_regs.vf[corner] = ovl_perspective(ovl_xform(1, ovl_load_s16(v, 1, 0))), VU0_SQC2(corner, 0, dst))
+#define OVL_LOAD_S16_VF31(v) ((void)(vu0_regs.vf[31] = ovl_load_s16(v, 1, 0)))
+#define OVL_LOAD_UV_VF31(uv) ((void)(vu0_regs.vf[31] = ovl_load_uv(uv)))
+#define OVL_PROJECT_VF31(corner) ovl_project_vf31(corner)
+#define OVL_STQ_VF31(corner) ((void)(vu0_regs.vf[31] = ovl_stq(corner, vu0_regs.vf[31])))
+#define OVL_XYZF_VF31(corner) ((void)(vu0_regs.vf[31] = vu0m_ftoiv(vu0_regs.vf[corner], 4, 4)))
+#define OVL_LOAD_STQ_VF31(corner, st) ((void)(vu0_regs.vf[31] = ovl_stq(corner, vu0m_load(st))))
+#define OVL_PUT_STQ_SCROLL(corner, p, normal) (VU0_LQC2(18, 0, normal), ovl_put_stq_scroll(corner, p))
+#define OVL_PUT_STQ_SCROLL_POSITION(corner, p, normal, v) (VU0_LQC2(18, 0, normal), ovl_put_stq_scroll_position(corner, p, 0, v))
+#define OVL_PUT_STQ_SCROLL_POSITION_2(corner, p, normal, v) \
+    (VU0_LQC2(18, 0, normal), ovl_put_stq_scroll_position(corner, p, (u8 *)(p) + 176, v))
+#define OVL_PUT_STQ_S16_SHIFTED(corner, p, uv) \
+    vu0m_store((u8 *)(p) + 176, ovl_stq(corner, vu0m_addv(ovl_load_uv(uv), vu0_regs.vf[19], 2)))
+#define OVL_PUT_STQ_NORMAL_S16(corner, p, normal) \
+    (vu0_regs.vf[18] = ovl_load_s16(normal, 4096, 12), \
+     vu0m_store((u8 *)(p) + 352, ovl_stq(corner, ovl_normal_st(vu0_regs.vf[18], vu0_regs.vf[12]))))
+#define OVL_PUT_STQ_NORMAL_TO(corner, dst, p, normal) ovl_put_stq_normal_to(corner, dst, p, normal)
+#define OVL_PUT_XYZF_RAISED(corner, p) (vu0_regs.vf[corner].f[2] += vu0_regs.vf[17].f[2], ovl_put_xyzf(corner, p))
+#define OVL_PUT_XYZF_RAISED_2(corner, p) (OVL_PUT_XYZF_RAISED(corner, p), ovl_put_xyzf(corner, (u8 *)(p) + 176))
+#define OVL_PUT_XYZF_AND(corner, p, off) (ovl_put_xyzf(corner, p), ovl_put_xyzf(corner, (u8 *)(p) + (off)))
+#define OVL_PUT_XYZF_3(corner, p, unused) (OVL_PUT_XYZF_AND(corner, p, 176), ovl_put_xyzf(corner, (u8 *)(p) + 352))
+#define OVL_PUT_XYZF_FOG(corner, p, fog) (OVL_SET_CORNER_FOG(corner, fog), ovl_put_xyzf(corner, p))
+#define OVL_SET_CORNER_FOG(corner, fog) ((void)(vu0_regs.vf[corner].f[3] = vu0_regs.vf[21].f[3] + VU0M_RAW(fog)))
+#define OVL_FOG_XYZF_VF31(corner, fog) (OVL_SET_CORNER_FOG(corner, fog), OVL_XYZF_VF31(corner))
+#define OVL_PUT_LIT_RGBA(p, normal, color) vu0m_store(p, ovl_lit_rgba(normal, color))
+#define OVL_PUT_LIT_RGBA_COLOR2(p, normal, color) OVL_PUT_LIT_RGBA(p, normal, color)
+#define OVL_LIT_RGBA_VF31(p, normal, color) ((void)(vu0_regs.vf[31] = ovl_lit_rgba(normal, color)))
+#define OVL_BLEND_VF5_VF6(dst, t) ovl_blend(dst, VU0M_RAW(t))
+#define OVL_PROJECT_ORIGIN(m, v) (vu0m_apply(&vu0_regs.vf[17], m, v), (void)(vu0_regs.vf[17] = ovl_perspective(vu0_regs.vf[17])))
+#define OVL_ENV_DIRECTION(dst, v) ovl_env_direction(dst, v)
+#define OVL_NORMALIZE_VF29(v) vu0m_store3(v, vu0m_normalizev(vu0m_load(v)))
+#define OVL_PUT_ENV_CORNER(corner, p, dir) ovl_put_env_corner(corner, p, dir)
+#endif
+
 #endif /* FFX_VU0_OVERLAY_H */

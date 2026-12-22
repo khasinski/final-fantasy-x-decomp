@@ -3,6 +3,7 @@
  * the direction from the model origin to each vertex and shades it by the length of the lit normal; the second pass
  * maps a second texture by the squared view-space normal. */
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef unsigned long u64;
 typedef float Vec[4];
@@ -21,100 +22,14 @@ extern void func_01B04320(Vec *, Vec *, int);
 
 #include "ovl_qword.h"
 #include "ovl_resident.h"
-/* Tier 1.5: four matrix rows into consecutive VU0 registers. */
-#define LOAD_ROWS(a, b, c, d, m)                                                                   \
-    __asm__ volatile("lqc2 $vf" #a ", 0(%0)\n\tlqc2 $vf" #b ", 16(%0)\n\t"                         \
-                     "lqc2 $vf" #c ", 32(%0)\n\tlqc2 $vf" #d ", 48(%0)"                             \
-                     :                                                                             \
-                     : "r"(m)                                                                      \
-                     : "memory")
 
-/* Tier 1.5: three matrix rows into consecutive VU0 registers. */
-#define LOAD_ROWS3(a, b, c, m)                                                                     \
-    __asm__ volatile("lqc2 $vf" #a ", 0(%0)\n\tlqc2 $vf" #b ", 16(%0)\n\tlqc2 $vf" #c ", 32(%0)"   \
-                     :                                                                             \
-                     : "r"(m)                                                                      \
-                     : "memory")
-
-/* Tier 1.5: perspective transform of one point by a matrix, kept in vf17. */
-#define ORIGIN_POINT(m, v)                                                                         \
-    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 16(%0)\n\t"                                 \
-                     "lqc2 $vf29, 32(%0)\n\tlqc2 $vf28, 48(%0)\n\tlqc2 $vf27, 0(%1)\n\t"           \
-                     "vmulax.xyzw ACC, $vf31, $vf27x\n\tvmadday.xyzw ACC, $vf30, $vf27y\n\t"       \
-                     "vmaddaz.xyzw ACC, $vf29, $vf27z\n\tvmaddw.xyzw $vf27, $vf28, $vf27w\n\t"     \
-                     "vdiv Q, $vf0w, $vf27w\n\tvwaitq\n\tvmulq.xyz $vf17, $vf27, Q"                \
-                     :                                                                             \
-                     : "r"(m), "r"(v)                                                              \
-                     : "memory")
-
-/* Tier 1.5: load the three projected corners into vf22..vf24 and store their face normal. */
-#define FACE_NORMAL(dst, a, b, c)                                                                  \
-    __asm__ volatile("lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)\n\t"             \
-                     "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\t"            \
-                     "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
-                     "sqc2 $vf30, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b), "r"(c)                                            \
-                     : "memory")
-
-/* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
-/* DEBT(REG): retail reads the clip flags through a3 and masks them inside the block. */
-#define CLIP_FLAGS(flags) \
-    __asm__ volatile("vnop\n\tctc2 $0, $vi16\n\tvsub.xyw $vf30, $vf22, $vf21\n\tvsub.xy $vf30, $vf20, $vf22\n\t" \
-                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\tvsub.xyw $vf30, $vf24, $vf21\n\t" \
-                     "vsub.xy $vf30, $vf20, $vf24\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" : "=r"(flags) : : "$7")
-
-/* Tier 1.5: one corner of both passes: the environment STQ and the shade of the first pass, the normal STQ of the
- * second pass (the lit normal is in vf18, the projected corner in vf<vf>). */
-#define ENV_CORNER(vf, vertex)                                                                     \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\t"                                                      \
-                     "vmulax.xyzw ACC, $vf5, $vf31x\n\tvmadday.xyzw ACC, $vf6, $vf31y\n\t"        \
-                     "vmaddaz.xyzw ACC, $vf7, $vf31z\n\tvmaddw.xyzw $vf30, $vf8, $vf31w\n\t"      \
-                     "vdiv Q, $vf0w, $vf30w\n\tvwaitq\n\tvmulq.xyz $vf30, $vf30, Q\n\t"           \
-                     "vsub.xyz $vf30, $vf30, $vf17\n\tsqc2 $vf30, 0(%0)"                           \
-                     :                                                                             \
-                     : "r"(tmp), "r"(vertex)                                                       \
-                     : "memory");                                                                  \
-    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmul.xyz $vf30, $vf31, $vf31\n\t"                      \
-                     "vaddy.x $vf30, $vf30, $vf30y\n\tvaddz.x $vf30, $vf30, $vf30z\n\t"           \
-                     "vsqrt Q, $vf30x\n\tvwaitq\n\tvaddq.x $vf30, $vf0, Q\n\t"                     \
-                     "vdiv Q, $vf0w, $vf30x\n\tvwaitq\n\tvmulq.xyz $vf29, $vf31, Q\n\t"            \
-                     "sqc2 $vf29, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(tmp)                                                                    \
-                     : "memory");                                                                  \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\t"                                                      \
-                     "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf16\n\t"           \
-                     "vadd.z $vf31, $vf0, $vf25\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\t"       \
-                     "sqc2 $vf31, 0(%0)\n\t"                                                      \
-                     "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"       \
-                     "vmaddz.xyzw $vf31, $vf11, $vf18z\n\tvmul.xyz $vf30, $vf31, $vf31\n\t"       \
-                     "vaddy.x $vf30, $vf30, $vf30y\n\tvsqrt Q, $vf30x\n\tvwaitq\n\t"              \
-                     "vaddq.w $vf30, $vf21, Q\n\tvsub.w $vf31, $vf0, $vf30\n\t"                   \
-                     "vadd.xyz $vf31, $vf0, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf19\n\t"           \
-                     "vmaxx.xyzw $vf31, $vf31, $vf0x\n\tvminii.xyzw $vf31, $vf31, I\n\t"          \
-                     "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 16(%0)\n\t"                         \
-                     "vmulax.xyzw ACC, $vf12, $vf18x\n\tvmadday.xyzw ACC, $vf13, $vf18y\n\t"      \
-                     "vmaddaz.xyzw ACC, $vf14, $vf18z\n\tvmaddw.xyzw $vf31, $vf15, $vf18w\n\t"    \
-                     "vmul.xyz $vf31, $vf31, $vf31\n\tvadd.xy $vf30, $vf31, $vf25\n\t"            \
-                     "vmul.xyzw $vf30, $vf30, $vf26\n\tvadd.z $vf30, $vf0, $vf25\n\t"             \
-                     "vmulw.xyz $vf30, $vf30, $vf" #vf "w\n\tsqc2 $vf30, 160(%0)"                 \
-                     :                                                                             \
-                     : "r"(p), "r"(tmp)                                                            \
-                     : "memory")
-
-/* Tier 1.5: XYZF2 of one corner into both passes. */
-#define CORNER_XYZ(vf)                                                                             \
-    __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)\n\tsqc2 $vf31, 160(%0)"   \
-                     :                                                                             \
-                     : "r"(p)                                                                      \
-                     : "memory")
-
-#define WRITE_VERTEX(vf, k)                                                                        \
-    VU0_LQC2(18, 0, normals[tri->normal[k]]);                                                      \
-    ENV_CORNER(vf, vertices[tri->vertex[k]]);                                                      \
-    p += 2;                                                                                        \
-    CORNER_XYZ(vf);                                                                                \
+#define WRITE_VERTEX(vf, k) \
+    VU0_LQC2(18, 0, normals[tri->normal[k]]); \
+    OVL_ENV_DIRECTION(tmp, vertices[tri->vertex[k]]); \
+    OVL_NORMALIZE_VF29(tmp); \
+    OVL_PUT_ENV_CORNER(vf, p, tmp); \
+    p += 2; \
+    OVL_PUT_XYZF_AND(vf, p, 160); \
     p++
 
 static inline void copy_qword(void *dst, void *src)
@@ -212,7 +127,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     scale[2] = 0.0f;
     scale[3] = 0.0f;
     VU0_SET_I_255();
-    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0\n\tlqc2 $vf25, 0(%0)\n\tlqc2 $vf16, 0(%1)" : : "r"(v), "r"(scale) : "memory");
+    OVL_ZERO_VF21_LOAD_2(25, v, 16, scale);
     VU0_SET_GUARD_BAND(20);
 
     pkt = (Qword *)0x70000000;
@@ -228,30 +143,27 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     transform[3][1] = 0.0f;
     transform[3][2] = 0.0f;
     transform[3][3] = 1.0f;
-    ORIGIN_POINT(transform, origin);
+    OVL_PROJECT_ORIGIN(transform, origin);
     multiply_matrix(transform, transform, *entry->matrix);
-    LOAD_ROWS(5, 6, 7, 8, transform);
+    OVL_LOAD_ROWS4(5, 6, 7, 8, transform);
     v[0] = 128.0f;
     v[1] = 128.0f;
     v[2] = 128.0f;
     v[3] = shade;
     multiply_matrix(transform, envMatrix, *entry->matrix);
     multiply_matrix(transform, camera, transform);
-    __asm__ volatile("lqc2 $vf9, 0(%0)\n\tlqc2 $vf10, 16(%0)\n\tlqc2 $vf11, 32(%0)\n\tlqc2 $vf19, 0(%1)" : : "r"(transform), "r"(v) : "memory");
+    OVL_LOAD_ROWS3_AND(9, 10, 11, transform, 19, v);
     multiply_matrix(transform, normalMatrix, *entry->matrix);
     multiply_matrix(transform, camera, transform);
     multiply_matrix(transform, screen, transform);
-    LOAD_ROWS(1, 2, 3, 4, transform);
+    OVL_LOAD_ROWS4(1, 2, 3, 4, transform);
     v[0] = 0.5f;
     v[1] = 0.5f;
     v[2] = 0.0f;
     v[3] = 0.0f;
     /* The fourth texture row repeats the third, as in retail. */
-    __asm__ volatile("lqc2 $vf12, 0(%0)\n\tlqc2 $vf13, 16(%0)\n\tlqc2 $vf14, 32(%0)\n\tlqc2 $vf15, 32(%0)"
-                     :
-                     : "r"(texture)
-                     : "memory");
-    __asm__ volatile("lqc2 $vf26, 0(%0)" : : "r"(v) : "memory");
+    OVL_LOAD_ROWS_0122(12, 13, 14, 15, texture);
+    VU0_LQC2(26, 0, v);
     projected = Sg_PacketGetPtr();
     func_01B04320(vertices, projected, sub->points);
     for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
@@ -259,15 +171,15 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
                 /* DEBT(ORDER): pointer indexing (&projected[tri->vertex[k]]) flips addu operand order with sll. */
-                FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected, tri->vertex[1] * 16 + (u32)projected,
-                            tri->vertex[2] * 16 + (u32)projected);
+                OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected, tri->vertex[1] * 16 + (uptr)projected,
+                            tri->vertex[2] * 16 + (uptr)projected);
                 if (normal[2] > 0.0f) {
                     continue;
                 }
                 {
                     u32 clipped;
 
-                    CLIP_FLAGS(clipped);
+                    OVL_OFF_SCREEN_BLOCK(clipped);
                     if (clipped != 0) {
                         continue;
                     }

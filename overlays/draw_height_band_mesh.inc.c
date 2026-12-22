@@ -3,6 +3,7 @@
 #include "ffx/dma_channel.h"
 #include "textured_mesh_matrix.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
 typedef union {
@@ -34,17 +35,10 @@ static inline Word *bank(int n) { return n ? (Word *)0x70002100 : (Word *)0x7000
         func_002DA610(0, 0);                                                                                           \
         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(w));                                                                      \
     }
-#define CLIP(f)                                                                                                        \
-    VU0_OP("vsub.xyw $vf30,$vf" #f ",$vf21");                                                                          \
-    VU0_OP("vsub.xy $vf30,$vf20,$vf" #f)
-/* Tier 1.5: blend the neutral (vf5) and target (vf6) colors by weight into output. */
+/* blend the neutral (vf5) and target (vf6) colors by weight into output */
 static inline void blend_vertex_color(Vec output, float weight)
 {
-    __asm__ volatile("qmtc2 %0, $vf31\n\tvaddw.x $vf30, $vf0, $vf0w\n\tvsub.x $vf29, $vf30, $vf31\n\t"
-                     "vmulax.xyzw ACC, $vf6, $vf31x\n\tvmaddx.xyzw $vf28, $vf5, $vf29x\n\tsqc2 $vf28, 0(%1)"
-                     :
-                     : "r"(weight), "r"(output)
-                     : "memory");
+    OVL_BLEND_VF5_VF6(output, weight);
 }
 /* A 28-byte triangle holds position indices at +0, UV pairs at +8, and normal indices at +0x14. */
 #define WRITE_VERTEX(f, k)                                                                                                    \
@@ -63,25 +57,16 @@ static inline void blend_vertex_color(Vec output, float weight)
         }                                                                              \
         st[0] = face->uv[k][0] * uvScale;                                                                        \
         st[1] = face->uv[k][1] * uvScale;                                                                        \
-        /* Tier 1.5: STQ = ST * Q of the projected corner. */                                                        \
-        __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmulw.xyz $vf31, $vf31, $vf" #f "w" : : "r"(st) : "memory"); \
-        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(out) : "memory"); \
+        /* STQ */ \
+        OVL_LOAD_STQ_VF31(f, st); \
+        VU0_SQC2(31, 0, out); \
         out++;                                                                                                         \
-        /* Tier 1.5: light the blended color with the vertex normal and store RGBAQ. */                             \
-        __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                                 \
-                         "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"                       \
-                         "vmaddz.xyzw $vf30, $vf11, $vf18z\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\t"                       \
-                         "vmulax.xyzw ACC, $vf13, $vf30x\n\tvmadday.xyzw ACC, $vf14, $vf30y\n\t"                      \
-                         "vmaddaz.xyzw ACC, $vf15, $vf30z\n\tvmaddw.xyzw $vf30, $vf16, $vf0w\n\t"                     \
-                         "vmul.xyz $vf31, $vf31, $vf30\n\tvmaxx.xyz $vf31, $vf31, $vf0x\n\t"                          \
-                         "vminii.xyz $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%0)"               \
-                         :                                                                                              \
-                         : "r"(out), "r"(normals[face->normal[k]]), "r"(color)                                          \
-                         : "memory");                                                                                   \
+        /* RGBA: the blended color lit by the vertex normal */ \
+        OVL_PUT_LIT_RGBA(out, normals[face->normal[k]], color); \
         out++;                                                                                                         \
-        /* Tier 1.5: XYZF2 with the vertex fog in w. */                                                               \
-        __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #f ", $vf21, $vf31x\n\tvftoi4.xyzw $vf31, $vf" #f : : "r"(fog[face->vertex[k]])); \
-        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(out) : "memory"); \
+        /* XYZF with the vertex fog in w */ \
+        OVL_FOG_XYZF_VF31(f, fog[face->vertex[k]]); \
+        VU0_SQC2(31, 0, out); \
         out++;                                                                                                         \
     }
 
@@ -170,16 +155,12 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
     neutral[2] = 128.0f;
     neutral[3] = 128.0f;
     VU0_SET_I_255();
-    __asm__ volatile("lqc2 $vf7, 0(%0)" : : "r"(depth) : "memory");
+    VU0_LQC2(7, 0, depth);
     VU0_SET_GUARD_BAND(20);
-    __asm__ volatile("vsub.xyzw $vf21,$vf0,$vf0");
-    /* Tier 1.5: light matrix rows into vf13..vf16. */
-    __asm__ volatile("lqc2 $vf13, 0(%0)\n\tlqc2 $vf14, 16(%0)\n\tlqc2 $vf15, 32(%0)\n\tlqc2 $vf16, 48(%0)"
-                     :
-                     : "r"(light)
-                     : "memory");
-    __asm__ volatile("lqc2 $vf5, 0(%0)" : : "r"(neutral) : "memory");
-    __asm__ volatile("lqc2 $vf6, 0(%0)" : : "r"(targetColor) : "memory");
+    OVL_ZERO_VF21();
+    OVL_LOAD_ROWS4(13, 14, 15, 16, light);
+    VU0_LQC2(5, 0, neutral);
+    VU0_LQC2(6, 0, targetColor);
     out = bank(0);
     base = out;
     out->q = 0;
@@ -204,8 +185,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
         PROJECT_POINTS(transform, positions, projected, sub->points, worldPoints, object, fog);
         multiply_matrix(transform, normal, e->mat);
         multiply_matrix(transform, lighting, transform);
-        /* Tier 1.5: normal matrix rows into vf9..vf11. */
-        __asm__ volatile("lqc2 $vf9, 0(%0)\n\tlqc2 $vf10, 16(%0)\n\tlqc2 $vf11, 32(%0)" : : "r"(transform) : "memory");
+        OVL_LOAD_ROWS3(9, 10, 11, transform);
         for (remaining = sub->faces; remaining > 0;) {
             Triangle *face;
             ad(BASE + 2, ((unsigned long)group->tex0[1] << 32) | group->tex0[0], 6);
@@ -218,32 +198,13 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
             if (group->kind == 16)
                 for (j = 0; j < group->count; j++, face++) {
                     unsigned flags;
-                    /* Tier 1: load the three projected corners into vf22..vf24.
-                     * DEBT(ORDER): projected[face->vertex[k]] flips addu operands due to sll canonicalization */
-                    __asm__ volatile("lqc2 $vf22, 0(%0)\n\tlqc2 $vf23, 0(%1)\n\tlqc2 $vf24, 0(%2)"
-                                     :
-                                     : "r"(face->vertex[0] * 16 + (u32)projected), "r"(face->vertex[1] * 16 + (u32)projected),
-                                       "r"(face->vertex[2] * 16 + (u32)projected)
-                                     : "memory");
-                    __asm__ volatile("vsub.xyz $vf31,$vf23,$vf22");
-                    __asm__ volatile("vsub.xyz $vf30,$vf24,$vf22");
-                    __asm__ volatile("vopmula.xyz ACC,$vf31,$vf30");
-                    __asm__ volatile("vopmsub.xyz $vf30,$vf30,$vf31");
-                    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(cross) : "memory");
+                    /* DEBT(ORDER): projected[face->vertex[k]] flips addu operands due to sll canonicalization */
+                    OVL_LOAD_CORNERS(face->vertex[0] * 16 + (uptr)projected, face->vertex[1] * 16 + (uptr)projected,
+                                     face->vertex[2] * 16 + (uptr)projected);
+                    OVL_FACE_NORMAL_LOADED_SPLIT(cross);
                     if (cross[2] >= 0)
                         continue;
-                    __asm__ volatile("vnop");
-                    __asm__ volatile("ctc2 $0, $vi16");
-                    CLIP(22);
-                    CLIP(23);
-                    CLIP(24);
-                    __asm__ volatile("vnop");
-                    __asm__ volatile("vnop");
-                    __asm__ volatile("vnop");
-                    __asm__ volatile("vnop");
-                    __asm__ volatile("vnop");
-                    /* DEBT(REG): retail reads the clip flags through a3 and masks them inside the block. */
-                    __asm__ volatile("cfc2 $7, $vi16\n\tandi %0, $7, 0xc0" : "=r"(flags) : : "$7");
+                    OVL_OFF_SCREEN_SPLIT(flags);
                     if (flags)
                         continue;
                     out++;

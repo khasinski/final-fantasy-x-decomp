@@ -148,8 +148,13 @@
 #define MMI_OP3V(name, d, a, b) __asm__ volatile("" name " %0, %1, %2" : "=r"(d) : "r"(a), "r"(b))
 
 /* DEBT(ORDER): lqc2 that also names the other operand of the inline VU operation it starts, so both are prepared together */
+#if VU0_ASM
 #define VU0_LQC2_IN1(vf, p, p1) __asm__ volatile("lqc2 $vf" #vf ", 0(%0)" : : "r"(p), "r"(p1) : "memory")
 #define VU0_SQC2_IN1(vf, p, p1) __asm__ volatile("sqc2 $vf" #vf ", 0(%0)" : : "r"(p), "r"(p1) : "memory")
+#else
+#define VU0_LQC2_IN1(reg, p, p1) VU0_LQC2(reg, 0, p)
+#define VU0_SQC2_IN1(reg, p, p1) VU0_SQC2(reg, 0, p)
+#endif
 
 /* GPR -> FPU raw bit move (mtc1) */
 #if VU0_ASM

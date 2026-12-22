@@ -4,6 +4,7 @@
  * The including file defines DRAW_INFLUENCE_MESH, DEPTH_PARAMS, PROJECT_MATRICES, LIGHT_MATRIX, PROJECT_POINTS and
  * COMPUTE_ALPHA, and PACKED_SIGNED_UV when the mesh UVs are signed 4.12 fixed point. */
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef unsigned long u64;
 typedef float Vec[4];
@@ -39,144 +40,43 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
 #define TRIANGLES_PER_BANK 40
 #endif
 
-/* Tier 1.5: four matrix rows into consecutive VU0 registers. */
-#define LOAD_ROWS(a, b, c, d, m)                                                                   \
-    __asm__ volatile("lqc2 $vf" #a ", 0(%0)\n\tlqc2 $vf" #b ", 16(%0)\n\t"                         \
-                     "lqc2 $vf" #c ", 32(%0)\n\tlqc2 $vf" #d ", 48(%0)"                             \
-                     :                                                                             \
-                     : "r"(m)                                                                      \
-                     : "memory")
-
-/* Tier 1.5: three matrix rows into consecutive VU0 registers. */
-#define LOAD_ROWS3(a, b, c, m)                                                                     \
-    __asm__ volatile("lqc2 $vf" #a ", 0(%0)\n\tlqc2 $vf" #b ", 16(%0)\n\tlqc2 $vf" #c ", 32(%0)"   \
-                     :                                                                             \
-                     : "r"(m)                                                                      \
-                     : "memory")
-
 #ifdef PACKED_SIGNED_UV
-/* DEBT(REG): a repeated operand raises the face normal and color addresses to retail's s4/s3. */
-#define NORMAL_PIN(x) , "r"(x)
-#define COLOR_PIN(x) , "r"(x)
-#else
-#define NORMAL_PIN(x)
-#define COLOR_PIN(x)
-#endif
-
-/* Tier 1.5: one influence centre into object space. */
-#define TRANSFORM_INFLUENCE(dst, src, m)                                                           \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tlqc2 $vf29, 16(%2)\n\t"            \
-                     "lqc2 $vf28, 32(%2)\n\tlqc2 $vf27, 48(%2)\n\t"                                 \
-                     "vmulax.xyzw ACC, $vf30, $vf31x\n\tvmadday.xyzw ACC, $vf29, $vf31y\n\t"       \
-                     "vmaddaz.xyzw ACC, $vf28, $vf31z\n\tvmaddw.xyzw $vf26, $vf27, $vf31w\n\t"     \
-                     "sqc2 $vf26, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(dst), "r"(src), "r"(m)                                                  \
-                     : "memory")
-
-/* Tier 1.5: load the three projected corners into vf22..vf24 and store their face normal. */
-#define FACE_NORMAL(dst, a, b, c)                                                                  \
-    __asm__ volatile("lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)\n\t"             \
-                     "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\t"            \
-                     "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
-                     "sqc2 $vf30, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(dst), "r"((a)), "r"((b)), "r"((c)) NORMAL_PIN(dst)                              \
-                     : "memory")
-
-/* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
-#define CLIP_FLAGS(flags)                                                                          \
-    VU0_OP("vnop");                                                                                \
-    VU0_OP("ctc2 $0, $vi16");                                                                      \
-    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");                                                        \
-    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t"                                             \
-                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
-                     "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
-                     "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" \
-                     : "=r"(flags)                                                                 \
-                     :                                                                             \
-                     : "$7")
-
-#ifdef PACKED_SIGNED_UV
-/* Tier 1.5: STQ of one corner from its signed 4.12 fixed-point mesh UV. */
-/* DEBT(REG): retail unpacks the UV through a3, t0 and t1. */
-#define CORNER_STQ(vf, k)                                                                          \
-    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\t"                             \
-                     "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\t"             \
-                     "qmtc2 $7, $vf31\n\tvitof12.xyzw $vf31, $vf31\n\t"                            \
-                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)"                    \
-                     :                                                                             \
-                     : "r"(p), "r"(tri->uv[k])                                                     \
-                     : "$7", "$8", "$9", "memory")
-#else
-/* Tier 1.5: STQ of one corner, its texture coordinates divided by the clip w.
- * DEBT(ORDER): split in two asm statements like CORNER_LIGHT and CORNER_XYZF below. */
-#define CORNER_STQ(vf, k)                                                                          \
-    st[0] = tri->uv[k][0] * scale;                                                                 \
-    st[1] = tri->uv[k][1] * scale;                                                                 \
-    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w" : : "r"(st) : "memory"); \
-    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
-#endif
-
-#ifdef PACKED_SIGNED_UV
-/* Tier 1.5: RGBA of one corner: the base color with its influence alpha, lit by its normal. */
-#define CORNER_LIGHT(normal)                                                                       \
-    __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                  \
-                     "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"        \
-                     "vmaddz.xyzw $vf30, $vf11, $vf18z\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\t"       \
-                     "vmulax.xyzw ACC, $vf13, $vf30x\n\tvmadday.xyzw ACC, $vf14, $vf30y\n\t"       \
-                     "vmaddaz.xyzw ACC, $vf15, $vf30z\n\tvmaddw.xyzw $vf30, $vf16, $vf0w\n\t"      \
-                     "vmul.xyz $vf31, $vf31, $vf30\n\tvmaxx.xyz $vf31, $vf31, $vf0x\n\t"           \
-                     "vminii.xyz $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%0)" \
-                     :                                                                             \
-                     : "r"(p), "r"(normal), "r"(color) COLOR_PIN(color)                                \
-                     : "memory")
-
-/* Tier 1.5: XYZF2 of one corner with its fog coefficient in w. */
-#define CORNER_XYZF(vf, f)                                                                         \
-    __asm__ volatile("qmtc2 %1, $vf31\n\tvaddx.w $vf" #vf ", $vf21, $vf31x\n\t"                    \
-                     "vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)"                          \
-                     :                                                                             \
-                     : "r"(p), "r"(f)                                                              \
-                     : "memory")
-
+/* DEBT(REG): the helpers with a repeated operand raise the face normal and color addresses to retail's s4/s3. */
+#define FACE_NORMAL OVL_FACE_NORMAL_DST2
+#define PUT_STQ(vf, k) OVL_PUT_STQ_S16(vf, p, tri->uv[k])
+#define PUT_COLOR(normal) OVL_PUT_LIT_RGBA_COLOR2(p, normal, color)
+#define PUT_XYZF(vf, f) OVL_PUT_XYZF_FOG(vf, p, f)
 #else
 /* DEBT(ORDER): the float-UV build stores each corner in its own asm statement; the extra statements
  * resize GCSE's hash table so the stack addresses spill in retail's slot order. */
-/* Tier 1.5: RGBA of one corner: the base color with its influence alpha, lit by its normal. */
-#define CORNER_LIGHT(normal)                                                                       \
-    __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                  \
-                     "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"        \
-                     "vmaddz.xyzw $vf30, $vf11, $vf18z\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\t"       \
-                     "vmulax.xyzw ACC, $vf13, $vf30x\n\tvmadday.xyzw ACC, $vf14, $vf30y\n\t"       \
-                     "vmaddaz.xyzw ACC, $vf15, $vf30z\n\tvmaddw.xyzw $vf30, $vf16, $vf0w\n\t"      \
-                     "vmul.xyz $vf31, $vf31, $vf30\n\tvmaxx.xyz $vf31, $vf31, $vf0x\n\t"           \
-                     "vminii.xyz $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31"                     \
-                     :                                                                             \
-                     : "r"(p), "r"(normal), "r"(color) COLOR_PIN(color)                                \
-                     : "memory");                                                                  \
-    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
-
-/* Tier 1.5: XYZF2 of one corner with its fog coefficient in w. */
-#define CORNER_XYZF(vf, f)                                                                         \
-    __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #vf ", $vf21, $vf31x" : : "r"(f) : "memory"); \
-    __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
-
+#define FACE_NORMAL OVL_FACE_NORMAL
+#define PUT_STQ(vf, k) \
+    st[0] = tri->uv[k][0] * scale; \
+    st[1] = tri->uv[k][1] * scale; \
+    OVL_LOAD_STQ_VF31(vf, st); \
+    VU0_SQC2(31, 0, p)
+#define PUT_COLOR(normal) \
+    OVL_LIT_RGBA_VF31(p, normal, color); \
+    VU0_SQC2(31, 0, p)
+#define PUT_XYZF(vf, f) \
+    OVL_SET_CORNER_FOG(vf, f); \
+    OVL_PUT_XYZF(vf, p)
 #endif
 
-#define WRITE_VERTEX(vf, k)                                                                        \
-    CORNER_STQ(vf, k);                                                                             \
-    p++;                                                                                           \
-    color[3] = alpha[tri->vertex[k]];                                                              \
-    CORNER_LIGHT(normals[tri->normal[k]]);                                                         \
-    p++;                                                                                           \
-    CORNER_XYZF(vf, fog[tri->vertex[k]]);                                                          \
+/* One corner: STQ, the base color with its influence alpha lit by the normal, XYZF with the fog of the vertex. */
+#define WRITE_VERTEX(vf, k) \
+    PUT_STQ(vf, k); \
+    p++; \
+    color[3] = alpha[tri->vertex[k]]; \
+    PUT_COLOR(normals[tri->normal[k]]); \
+    p++; \
+    PUT_XYZF(vf, fog[tri->vertex[k]]); \
     p++
 
 /* One influence centre into object space; the inlined call keeps its own copy of the source. */
 static inline void apply_influence(float *dst, float *src, float *m)
 {
-    TRANSFORM_INFLUENCE(dst, src, m);
+    OVL_XFORM_POINT_VF26(dst, src, m);
 }
 
 void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMatrix, Matrix light,
@@ -276,13 +176,13 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
         register u32 unit __asm__("$7");
 
         /* DEBT(ORDER): keeps the lui after the vector stores. */
-        __asm__ volatile("lui %0, 0x437f" : "=r"(unit));
-        __asm__ volatile("ctc2 %0, $vi21" : : "r"(unit));
+        OVL_LUI_255(unit);
+        OVL_SET_I(unit);
     }
-    __asm__ volatile("lqc2 $vf25, 0(%0)" : : "r"(depth) : "memory");
+    VU0_LQC2(25, 0, depth);
     VU0_SET_GUARD_BAND(20);
-    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0");
-    LOAD_ROWS(13, 14, 15, 16, light);
+    OVL_ZERO_VF21();
+    OVL_LOAD_ROWS4(13, 14, 15, 16, light);
 
     p = (Qword *)0x70000100;
     p->q = 0;
@@ -308,7 +208,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
         PROJECT_POINTS(transform, vertices, projected, sub->points, worldPoints, object, fog);
         multiply_matrix(transform, normalMatrix, entry->mat);
         multiply_matrix(transform, lighting, transform);
-        LOAD_ROWS3(9, 10, 11, transform);
+        OVL_LOAD_ROWS3(9, 10, 11, transform);
         for (j = 0; j < count; j++) {
             apply_influence(influences[j].transformed, influences[j].position, (float *)object);
         }
@@ -328,15 +228,15 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
                     /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
-                    FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
-                                tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
+                    FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected,
+                                tri->vertex[1] * 16 + (uptr)projected, tri->vertex[2] * 16 + (uptr)projected);
                     if (normal[2] >= 0.0f) {
                         continue;
                     }
                     {
                         u32 clipped;
 
-                        CLIP_FLAGS(clipped);
+                        OVL_OFF_SCREEN(clipped);
                         if (clipped != 0) {
                             continue;
                         }

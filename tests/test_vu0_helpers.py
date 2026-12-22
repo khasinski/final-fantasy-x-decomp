@@ -168,6 +168,59 @@ CASES.update({
     "OVL_LENGTH_XYZ_VF31": call("OVL_LENGTH_XYZ_VF31", "Fp"),
     "OVL_DISTANCE_XYZ_VF31": call("OVL_DISTANCE_XYZ_VF31", "Fpp"),
     "OVL_SCALE_VF29_BY_VF30X": ("ppf", "VU0_LQC2(31, 0, a1); VU0_LQC2(29, 0, a0); VU0_QMTC2(30, a2); OVL_SCALE_VF29_BY_VF30X(); VU0_SQC2(29, 0, a0);"),
+    "OVL_PROJECT_POINTS": ("ppp", "int n; VU0_LOAD_MATRIX_ROWS(a2); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS(a1, a0, n);"),
+    "OVL_PROJECT_POINTS_PIPELINED": ("ppp", "int n; VU0_LOAD_MATRIX_ROWS(a2); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_PIPELINED(a1, a0, n);"),
+    "OVL_PROJECT_POINTS_S16": ("php", "int n; VU0_LOAD_MATRIX_ROWS(a2); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_S16(a1, a0, n);"),
+    "OVL_PROJECT_POINTS_BOTH": ("ppppp", "int n; VU0_LOAD_MATRIX_ROWS(a2); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_BOTH(a1, a0, n, a3, a4);"),
+    "OVL_PROJECT_POINTS_DEPTH": ("ppppppp", "int n; VU0_LOAD_VF1_I(a6, a6); OVL_LOAD_MATRIX_PAIR(a2, a4); OVL_ZERO_VF21(); VU0_LQC2(7, 0, a6); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_DEPTH(7, a1, a0, n, a3, a5);"),
+    "OVL_PROJECT_POINTS_KEEP_W": ("ppp", "int n; MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_KEEP_W(a2, a1, a0, n);"),
+    "OVL_TRANSFORM_POINTS": ("pp", "int n; MIPS_ADDI0(n, 3); OVL_TRANSFORM_POINTS(a1, a0, n);"),
+    "OVL_MUL_MATRIX_VF31": ("ppp", "OVL_MUL_MATRIX_VF31(a0, a1, a2);"),
+    "OVL_XFORM_POINT_VF1": ("ppp", "VU0_LOAD_MATRIX_ROWS(a2); OVL_XFORM_POINT_VF1(a0, a1);"),
+    "OVL_FACE_NORMAL": ("pppp", "OVL_FACE_NORMAL(a0, a1, a2, a3);"),
+    "OVL_FACE_NORMAL_DST2": ("pppp", "OVL_FACE_NORMAL_DST2(a0, a1, a2, a3);"),
+    "OVL_FACE_NORMAL_SPLIT": ("pppp", "OVL_FACE_NORMAL_SPLIT(a0, a1, a2, a3);"),
+    "OVL_FACE_NORMAL_LOADED": ("pppp", "OVL_LOAD_CORNERS(a1, a2, a3); OVL_FACE_NORMAL_LOADED(a0);"),
+    "OVL_FACE_NORMAL_LOADED_SPLIT": ("pppp", "OVL_LOAD_CORNERS(a1, a2, a3); OVL_FACE_NORMAL_LOADED_SPLIT(a0);"),
+    "OVL_OFF_SCREEN": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN(a0);"),
+    "OVL_OFF_SCREEN_BLOCK": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN_BLOCK(a0);"),
+    "OVL_OFF_SCREEN_BLOCK4": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN_BLOCK4(a0);"),
+    "OVL_OFF_SCREEN_SPLIT": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN_SPLIT(a0);"),
+    "OVL_PUT_STQ": ("ppp", "VU0_LQC2(22, 0, a2); OVL_PUT_STQ(22, a0, a1);"),
+    "OVL_LOAD_STQ_VF31": ("ppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_STQ_VF31(22, a1); VU0_SQC2(31, 0, a0);"),
+    "OVL_PUT_STQ_S16": ("php", "VU0_LQC2(22, 0, a2); OVL_PUT_STQ_S16(22, a0, a1);"),
+    "OVL_PUT_STQ_S16_SHIFTED": ("php", "VU0_LQC2(22, 0, a2); VU0_LQC2(19, 16, a2); OVL_PUT_STQ_S16_SHIFTED(22, a0, a1);"),
+    "OVL_PUT_STQ_NORMAL": ("ppppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_PUT_STQ_NORMAL(22, a0, a1);"),
+    "OVL_PUT_STQ_NORMAL_S16": ("phppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_PUT_STQ_NORMAL_S16(22, a0, a1);"),
+    "OVL_PUT_STQ_NORMAL_TO": ("phpppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_PUT_STQ_NORMAL_TO(22, a5, a0, a1);"),
+    "OVL_PUT_STQ_SCROLL": ("ppppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_PUT_STQ_SCROLL(22, a0, a1);"),
+    "OVL_PUT_STQ_SCROLL_POSITION": ("pppppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); VU0_LQC2(16, 16, a5); OVL_PUT_STQ_SCROLL_POSITION(22, a0, a1, a5);"),
+    "OVL_PUT_STQ_SCROLL_POSITION_2": ("ppppppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_LOAD_ROWS4(9, 10, 11, 12, a6); OVL_LOAD_2(16, a4, 15, a6); OVL_PUT_STQ_SCROLL_POSITION_2(22, a0, a1, a5);"),
+    "OVL_PUT_LIT_COLOR": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); VU0_LQC2(18, 0, a1); OVL_PUT_LIT_COLOR(a0);"),
+    "OVL_PUT_LIT_COLOR_NORMAL": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_PUT_LIT_COLOR_NORMAL(a0, a1);"),
+    "OVL_PUT_LIT_COLOR_VF31": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_PUT_LIT_COLOR_VF31(a0, a1);"),
+    "OVL_PUT_LIT_RGBA": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_PUT_LIT_RGBA(a0, a1, a2);"),
+    "OVL_PUT_LIT_RGBA_COLOR2": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_PUT_LIT_RGBA_COLOR2(a0, a1, a2);"),
+    "OVL_LIT_RGBA_VF31": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_LIT_RGBA_VF31(a0, a1, a2); VU0_SQC2(31, 0, a0);"),
+    "OVL_PUT_XYZ": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZ(22, a0);"),
+    "OVL_PUT_XYZF": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF(22, a0);"),
+    "OVL_PUT_XYZF_2": ("ppp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_2(22, a0, a2);"),
+    "OVL_PUT_XYZF_AND": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_AND(22, a0, 160);"),
+    "OVL_PUT_XYZF_3": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_3(22, a0, a1);"),
+    "OVL_PUT_XYZF_RAISED": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_RAISED(22, a0);"),
+    "OVL_PUT_XYZF_RAISED_2": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_RAISED_2(22, a0);"),
+    "OVL_PUT_XYZF_FOG": ("ppf", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_FOG(22, a0, a2);"),
+    "OVL_SET_CORNER_FOG": ("ppf", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_SET_CORNER_FOG(22, a2); VU0_SQC2(22, 0, a0);"),
+    "OVL_FOG_XYZF_VF31": ("ppf", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_FOG_XYZF_VF31(22, a2); VU0_SQC2(31, 0, a0);"),
+    "OVL_LIT_MESH_SETUP": ("ppppp", "OVL_LIT_MESH_SETUP(a4, a3); OVL_PROJECT_CORNER(23, a1, a2, a0); VU0_SQC2(23, 48, a0); VU0_SQC2(21, 64, a0);"),
+    "OVL_XFORM_POINT_VF26": ("ppp", "OVL_XFORM_POINT_VF26(a0, a1, a2);"),
+    "OVL_XFORM_VF18": ("ppp", "OVL_LOAD_ROWS4_PAIRS(5, 6, 7, 8, a2); OVL_XFORM_VF18(a0, a1); VU0_SQC2(18, 16, a0);"),
+    "OVL_PROJECT_CORNER_S16": ("php", "VU0_LOAD_MATRIX_ROWS(a2); OVL_PROJECT_CORNER_S16(24, a0, a1); VU0_SQC2(24, 16, a0);"),
+    "OVL_PROJECT_VF31": ("phph", "OVL_LOAD_ROWS4_PAIRS(10, 11, 12, 13, a2); VU0_LQC2(19, 0, a2); OVL_LOAD_S16_VF31(a1); OVL_PROJECT_VF31(23); VU0_SQC2(23, 0, a0); OVL_LOAD_UV_VF31(a3); OVL_STQ_VF31(23); VU0_SQC2(31, 16, a0); OVL_XYZF_VF31(23); VU0_SQC2(31, 32, a0);"),
+    "OVL_BLEND_VF5_VF6": ("ppf", "OVL_LOAD_2(5, a1, 6, a0); OVL_BLEND_VF5_VF6(a0, a2);"),
+    "OVL_PROJECT_ORIGIN": ("pppp", "OVL_PROJECT_ORIGIN(a1, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); OVL_ENV_DIRECTION(a0, a2);"),
+    "OVL_NORMALIZE_VF29": ("p", "OVL_NORMALIZE_VF29(a0);"),
+    "OVL_PUT_ENV_CORNER": ("ppppppp", "VU0_SET_I_255(); VU0_LQC2(22, 0, a1); VU0_LQC2(18, 16, a1); OVL_ZERO_VF21_LOAD_3(25, a2, 16, a3, 26, a4); OVL_LOAD_ROWS3_AND(9, 10, 11, a5, 19, a6); OVL_LOAD_ROWS_0122(12, 13, 14, 15, a6); OVL_PUT_ENV_CORNER(22, a0, a3);"),
 })
 # overlays end
 # helpers of the rc, yi and platform files
@@ -666,6 +719,9 @@ class Machine:
             self.store(addr(args[1]) & (~15 if op == "sq" else ~0), reg(args[0])[:{"sq": 4, "sd": 2, "sw": 1}[op]])
         elif op in ("sh", "sb"):
             self.store_bytes(addr(args[1]), split(reg(args[0]), 8)[:1 + (op == "sh")])
+        elif op in ("li", "dli"):
+            n = int(args[1], 0)
+            put_reg(args[0], [n & U32, n >> 32 & U32, None, None])
         elif op in ("addi", "addiu", "andi"):
             n = int(args[2], 0)
             put_reg(args[0], word(val(args[1]) & n if op == "andi" else val(args[1]) + n))
