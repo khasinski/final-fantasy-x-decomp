@@ -504,7 +504,8 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0xF) {
             func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00848, 5, 0));
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0xB:
@@ -539,7 +540,8 @@ dispatch:
             /* DEBT(FAKE): The index is dead after the call. A dummy output prevents
                GCC from merging the program 5 and program 8 call sequences. */
             asm("" : "+m"(command.particle.idx));
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0xC:
@@ -551,11 +553,11 @@ dispatch:
             message->slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
             particleScale->v.x = 1.0f;
-            *(volatile float *)&particleScale->v.w = 0.05f;
-            *(volatile float *)&particleScale->v.y = 1.0f;
-            *(volatile float *)&particleScale->v.z = 1.0f;
-            *(void *volatile *)&command.slots[0].pointer = node91a0;
-            message->slots[1].pointer = &D_01B00CF0;
+            particleScale->v.w = 0.05f;
+            particleScale->v.y = 1.0f;
+            particleScale->v.z = 1.0f;
+            ((SceneNodeInit *)&command)->node = node91a0;
+            ((SceneNodeInit *)message)->parent = &D_01B00CF0;
             func_01B17790(message);
             {
                 int bone = D_01B00854;
@@ -594,7 +596,8 @@ dispatch:
                 message->particle.idx = r3;
             }
             func_01B1BF88(&message->particle);
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0xD:
@@ -665,7 +668,8 @@ dispatch:
             r3 = 0x96;
 
             ((CompanionController *)r4)->state = r3;
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0x16:
@@ -756,16 +760,15 @@ dispatch:
                 P6Obj150 *parent;
                 command.component.obj = particleTransform2;
                 parent = &D_01B00AB0;
-                /* DEBT(ORDER): Store W and the two node pointers before XYZ, then both parents. */
-                *(volatile float *)&scaleNode3->v.w = 0.048f;
-                ((volatile P6LinkArg *)&command)->n1 = rotation;
-                ((volatile P6LinkArg *)&command)->n2 = scaleNode3;
-                *(volatile float *)&scaleNode3->v.x = 1.0f;
-                *(volatile float *)&scaleNode3->v.y = 1.0f;
-                *(volatile float *)&scaleNode3->v.z = 1.0f;
-                ((volatile P6LinkArg *)&message->component)->ringParent = &D_01B00CF0; /* DEBT(FAKE): volatile cast steers store order */
-                ((P6LinkArg *)&message->component)->parent = parent;
-                command.component.n0 = &translation0->node;
+                scaleNode3->v.x = 1.0f;
+                scaleNode3->v.y = 1.0f;
+                scaleNode3->v.z = 1.0f;
+                scaleNode3->v.w = 0.048f;
+                ((P6LinkArg *)message)->ringParent = &D_01B00CF0;
+                ((P6LinkArg *)message)->parent = parent;
+                ((P6LinkArg *)&command)->n0 = &translation0->node;
+                ((P6LinkArg *)&command)->n1 = rotation;
+                ((P6LinkArg *)&command)->n2 = scaleNode3;
             }
             func_01B18FB0(&message->component);
             {
@@ -849,7 +852,8 @@ dispatch:
             r3 = 0xC8;
 
             ((CompanionController *)r4)->state = r3;
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0x2A:
@@ -859,7 +863,8 @@ dispatch:
             r3 = 0x32;
 
             ((CharacterController *)r4)->state = r3;
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0x2B:
@@ -973,7 +978,8 @@ dispatch:
             command.countdown.frames = 0;
             command.countdown.object = &D_01B0B8C0[4];
             func_01B1B6E0(&command.countdown);
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0x35: {
@@ -1058,7 +1064,8 @@ dispatch:
             message->color.step = step;
             message->color.repetitions = 1;
             func_01B128F8(&message->color);
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0x40:
@@ -1120,7 +1127,8 @@ dispatch:
             func_01B11EE0(&mD0);
             mD4 = linked1;
             func_01B11D90(&mD4);
-            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
+            frame = object->stateFrames;
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0x48:
@@ -1148,7 +1156,6 @@ dispatch:
             lighting->factors[3] = 1.0f;
             command.lightThreshold.fade.mode = 0;
             func_01B16CE8(&message->lightThreshold);
-        advanceState:
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }
