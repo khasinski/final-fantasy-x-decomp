@@ -36,8 +36,8 @@ void func_01B04B40(void *a0, s32 a1);
 void func_01B04A10(P8Task *);
 void func_01B066E8(void);
 void *func_01B06578(void);
-void *func_01B070D8(s32 a0);
-s32 MsGetSaveChrWeaponModel(void *a0);
+s32 func_01B070D8(s32 a0);
+s32 MsGetSaveChrWeaponModel(s32 a0);
 void func_01B0A208(P8PObj *);
 void func_01B095D8(void *a0, s32 a1, s32 a2);
 void func_01B09338(void *a0, s32 a1, void *a2, s32 a3);
@@ -110,8 +110,8 @@ void func_01B04D48(void)
         u8 *hi;
         copy_vec(&w->trans.q, base->origin);
         hi = (u8 *)base + 0x8000;
-        *(s32 *)(hi + (offsetof(Scene9688, subC.mode) - 0x8000)) = 0;
-        w->rot.v.y = *(float *)(hi + (offsetof(Scene9688, heading) - 0x8000));
+        *(s32 *)(hi + (((u8 *)&base->subC.mode - (u8 *)base) - 0x8000)) = 0;
+        w->rot.v.y = *(float *)(hi + (((u8 *)&base->heading - (u8 *)base) - 0x8000));
     }
 }
 
@@ -127,11 +127,11 @@ void func_01B04DC8(SceneMotion *sub, float *ang)
     *w->rot.f = ang[0];
     *(w->rot.f + 1) = ang[1];
     {
-        u8 *p120 = func_01B070D8(sub->target);
+        s32 p120 = func_01B070D8(sub->target);
         Scene9688 *base;
         s32 flag;
         /* DEBT(ORDER): Form the vector pointer separately from the v1 temporary. */
-        w->param.chr = (s32)p120;
+        w->param.chr = p120;
         base = D_01B0DCA8;
         /* DEBT(ORDER): Adjust the work base before accessing the next field. */
         flag = base->subC.mode;
