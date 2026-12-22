@@ -515,7 +515,7 @@ again:
                     func_01B10EF0(p);
                 }
             }
-            func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00690, 5, 0));
+            func_0014D3F0(7, 1, op_oef2_a_get(D_01B00690, 5, 0));
 
             for (i = 0; i < 8; i++, p42f0++) {
                 p6_118f0(p42f0);
