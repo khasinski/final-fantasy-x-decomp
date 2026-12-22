@@ -108,7 +108,7 @@ extern void func_01B04050(s32, s32);
 extern void func_01B03FB0(s32, s32);
 extern void func_01B07640(s32);
 extern P9Camera *func_01B07970(s32);
-extern s32 func_01B03130(s32);
+extern void *func_01B03130(s32);
 extern void func_01B04930(s32);
 extern void func_01B05138(s32);
 extern void func_01B07780(void);
