@@ -6,7 +6,7 @@ extern int D_01B011EC;
 extern int D_01B00F58;
 extern int D_01B00F60[];
 extern u8 *D_01B00F54;
-extern void *D_01B009BC;
+extern int D_01B009BC;
 
 int func_01B03108(void)
 {
@@ -20,7 +20,7 @@ int func_01B03108(void)
     }
     for (i = 0; i < 3 && i <= D_01B00F58 - 1; i++) {
         if (D_01B00F60[i] != 0) {
-            func_001C5E90((int)D_01B009BC, D_01B00F54[i], 0);
+            func_001C5E90(D_01B009BC, D_01B00F54[i], 0);
         }
     }
     return 0;
