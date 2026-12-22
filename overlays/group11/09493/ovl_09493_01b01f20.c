@@ -211,6 +211,6 @@ void func_01B01F20(void) {
     func_01B04E80(p);
     func_01B08B18(&work->unk1210, 30, 50, 0.5f, 1.0f);
     work->unk1210 = 0.6f;
-    func_00297CE8((struct Chr *)work->unk5728);
+    func_00297CE8(work->unk5728);
     work->unk5728 = -1;
 }
