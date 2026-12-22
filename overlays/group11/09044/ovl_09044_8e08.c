@@ -90,6 +90,11 @@ typedef struct F4bTriPkt {
     F4bVert v[3];
 } F4bTriPkt; /* size 0xB0 */
 
+typedef union {
+    u8 *p;
+    u32 u;
+} F4bPtr; /* DEBT(TYPE): alias-set-0 union keeps pkt_cur/start from reordering past *(u32 *)r8 |= 0x8000 and preserves $9 reg */
+
 typedef struct F4bBuf {
     union {
         F4bSetupPkt setup;
@@ -104,9 +109,9 @@ typedef struct F4bBuf {
     u32 u1034;
     u32 u1038;
     u32 u103C;
-    u32 pkt_start;
-    u32 pkt_cur;
-    u32 last_giftag;
+    F4bPtr pkt_start;
+    F4bPtr pkt_cur;
+    F4bPtr last_giftag;
     u8 pad104C[0xB4];
     F4bTags tags;
     u8 pad1130[0xD0];
@@ -167,11 +172,11 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
     F4bBuf *buf;
     u_long128 *t_ce0;
     u_long128 *t_d90;
-    long buf2;
-    register u32 r2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */
+    F4bBuf *buf2;
+    register u8 *r2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 r6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
     register u8 *r8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register u32 r9 __asm__("$9"); /* DEBT(REG): pin to match ee-gcc allocation */
+    register F4bPtr r9 __asm__("$9"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 a2v __asm__("$11"); /* DEBT(REG): pin to match ee-gcc allocation */
 
     buf = (F4bBuf *)func_002B3888(0x1300);
@@ -183,13 +188,13 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
         setup->gif_hi = 0xEEEEEEEEULL;
         t_ce0 = D_006F2CE0;
         t_d90 = D_006F2D90;
-        buf2 = (long)(s32)buf;
+        buf2 = buf;
         setup->alpha_lo = sub->bC2;
         setup->alpha_hi = sub->bC3;
         setup->alpha_reg = 0x42ULL;
     }
     func_002DA610(0, 0);
-    sceDmaSend(g_OpDmaGif, (void *)((u32)buf | 0x80000000));
+    sceDmaSend(g_OpDmaGif, (void *)((uptr)buf | 0x80000000U));
     func_002DA610(0, 0);
 
     {
@@ -242,12 +247,12 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
         register u32 ir __asm__("$14"); /* DEBT(REG): pin to match ee-gcc loop allocation */
         register F4bTri *tr __asm__("$12"); /* DEBT(REG): pin to match ee-gcc loop allocation */
         u32 nvert_r;
-        u32 p10 = (u32)&buf->pkt.setup.gif_lo;
+        u8 *p10 = (u8 *)&buf->pkt.setup.gif_lo;
 
-        buf->pkt_start = p10;
+        *(u8 **)&buf->pkt_start.p = p10;
         ir = 0;
         tr = tris->ents;
-        buf->pkt_cur = p10;
+        *(u8 **)&buf->pkt_cur.p = p10;
         nvert_r = 0;
         if (tris->count != 0) {
             do {
@@ -402,27 +407,27 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                                  : "=&r"(r9)
                                  : "r"(tr), "r"(buf)
                                  : "$2", "$3", "$4", "memory");
-                r9 += 0xB0;
+                r9.p += 0xB0;
                 nvert_r++;
-                buf->pkt_cur = r9;
+                buf->pkt_cur.p = r9.p;
             }
 
             __asm__(""); /* DEBT(ORDER): publish pkt_cur before batch limit branch */
             a2v = ((s32)nvert_r < 8);
             if (!a2v) {
                 u32 idx;
-                u32 next;
+                u8 *next;
 
-                r8 = (u8 *)buf->last_giftag;
+                r8 = buf->last_giftag.p;
                 *(u32 *)r8 |= 0x8000;
-                r8 = (u8 *)buf->pkt_start;
-                r2 = buf->pkt_cur;
-                r6 = (u8 *)r2 - r8;
+                r8 = buf->pkt_start.p;
+                r2 = buf->pkt_cur.p;
+                r6 = r2 - r8;
                 __asm__(""); /* DEBT(ORDER): compute diff before decrementing start */
                 r8 -= 0x10;
                 MMI_SQ_ZERO(0, r8);
                 next_tr = tr + 1;
-                r9 = ir + 1;
+                r9.u = ir + 1;
                 r6 = (r6 / 16) + 0x70000000;
                 *(u32 *)r8 = (u32)r6;
                 tri_cnt = tris->count;
@@ -432,16 +437,16 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                 idx = (buf->buf_idx + 1) & 1;
                 buf->total_verts += nvert_r;
                 buf->buf_idx = idx;
-                next = (u32)buf->pkt.bank[idx];
+                next = buf->pkt.bank[idx];
                 nvert_r = 0;
-                buf->pkt_cur = next;
-                buf->pkt_start = next;
+                buf->pkt_cur.p = next;
+                buf->pkt_start.p = next;
             } else {
                 next_tr = tr + 1;
-                r9 = ir + 1;
+                r9.u = ir + 1;
                 tri_cnt = tris->count;
             }
-            ir = r9;
+            ir = r9.u;
             tr = next_tr;
             if ((s32)ir < (s32)tri_cnt) {
                 continue;
@@ -451,11 +456,11 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
         }
 
         if (nvert_r != 0) {
-            r8 = (u8 *)buf->last_giftag;
+            r8 = buf->last_giftag.p;
             *(u32 *)r8 |= 0x8000;
-            r8 = (u8 *)buf->pkt_start;
-            r2 = buf->pkt_cur;
-            r6 = (u8 *)r2 - r8;
+            r8 = buf->pkt_start.p;
+            r2 = buf->pkt_cur.p;
+            r6 = r2 - r8;
             __asm__(""); /* DEBT(ORDER): compute diff before decrementing start */
             r8 -= 0x10;
             MMI_SQ_ZERO(0, r8);
