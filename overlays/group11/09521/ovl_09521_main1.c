@@ -55,7 +55,7 @@ int func_01B19868(void)
     D_01B00840.pose.angles[3] = 1;
     D_01B00840.pose.scale[2] = D_01B00840.pose.scale[1] = D_01B00840.pose.scale[0] = 0.0625f;
     D_01B00840.pose.scale[3] = 1.0f;
-    func_00107428((struct Chr *)D_01B181E0, 0x55, 0, (struct SceneVector_09521_main1 *)D_01B187A0);
+    func_00107428(D_01B181E0, 0x55, 0, (struct SceneVector_09521_main1 *)D_01B187A0);
     return 1;
 }
 

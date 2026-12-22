@@ -126,7 +126,7 @@ void func_01B18968(void *a0, void *a1, float *a2)
 
 int func_01B18C90(void)
 {
-    func_00107428((struct Chr *)D_01B181E0, 0x66, 0, (struct SceneVector_09521_main0 *)D_01B18740);
+    func_00107428(D_01B181E0, 0x66, 0, (struct SceneVector_09521_main0 *)D_01B18740);
     D_01B18740[1] -= 0.2f;
     D_006A3924 = &D_01B00510;
     func_001AACA0(D_006A3A70);
