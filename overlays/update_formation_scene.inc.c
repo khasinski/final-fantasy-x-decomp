@@ -114,12 +114,13 @@ extern u8 SCENE_OPENING_SCRIPT[], SCENE_OPENING_PARTICLE[];
 extern void func_0014D3F0(int, int, int), SCENE_PREPARE_ACTORS(Actor *, int), SCENE_UPDATE_OPENING(void);
 extern void func_00107428(int, int, int, float *);
 extern float MsGetChrGround(int);
-extern int SCENE_GET_LAYER(int);
-extern void SCENE_SET_LAYER_SCALE(int, int, int, float, float), SCENE_CLEAR_LAYER(int);
+extern float *SCENE_GET_LAYER(int);
+extern void SCENE_SET_LAYER_SCALE(float *, int, int, float, float), SCENE_CLEAR_LAYER(float *);
 
 extern void func_0014D3F0(int, int, int), func_00107428(int, int, int, float *);
-extern void SCENE_SET_LAYER_SCALE(int, int, int, float, float), SCENE_CLEAR_LAYER(int);
-extern int SCENE_GET_LAYER(int), SCENE_MOTION_RESOURCE;
+extern void SCENE_SET_LAYER_SCALE(float *, int, int, float, float), SCENE_CLEAR_LAYER(float *);
+extern float *SCENE_GET_LAYER(int);
+extern int SCENE_MOTION_RESOURCE;
 extern s16 SCENE_FINALE_STARTED;
 extern s16 SCENE_FINALE_FRAME, SCENE_FADE_FRAME;
 extern u8 SCENE_FINALE_SCRIPT[], SCENE_FINALE_EFFECT_A[], SCENE_FINALE_EFFECT_B[];
@@ -312,7 +313,8 @@ int UPDATE_FORMATION_SCENE(void)
 #endif
     {
         float scale;
-        int i, layer;
+        int i;
+        float *layer;
         if (!SCENE_OPENING_STARTED) {
             SCENE_OPENING_STARTED = 1;
 #ifdef SCENE_MODEL_PARTS
@@ -978,7 +980,7 @@ int UPDATE_FORMATION_SCENE(void)
                 }
                 if (SCENE_STORM_FRAME == 150) {
                     Actor *a = SCENE_PARTY;
-                    float *layer = (float *)SCENE_GET_LAYER(0);
+                    float *layer = SCENE_GET_LAYER(0);
                     int i;
                     SCENE_CAMERA_KEYS[0] = layer[36];
                     SCENE_CAMERA_KEYS[1] = layer[37];
@@ -1131,7 +1133,7 @@ int UPDATE_FORMATION_SCENE(void)
             }
             frame = (s16)*(u16 *)&SCENE_BURST_FRAME;
             if (frame >= delay + 15 && frame < delay + 30) {
-                int layer;
+                float *layer;
                 {
                     /* DEBT(FAKE): hand-expanded u32->float; the asm stops gas from moving cvt.s.w into the
                      * b delay slot, which retail leaves as a nop */
