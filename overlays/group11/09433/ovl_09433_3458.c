@@ -76,7 +76,7 @@ top:
             ego_chr_init(chr, &g_8e8, 20, 1);
         }
         scene->phase = 10;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         {
@@ -112,7 +112,7 @@ top:
         }
         scene->phase = 20;
         scene->timer = 0;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
         if (scene->timer < 150) {
