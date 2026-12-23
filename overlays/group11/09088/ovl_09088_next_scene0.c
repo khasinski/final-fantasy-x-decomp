@@ -5,10 +5,10 @@ extern struct Oef2Hdr D_01B07A10;
 void effect_set_map_color_mod(int);
 void effect_task_pool_init(void);
 
-int func_01B00730(int id)
+int effect_simple_ovl_init(int id)
 {
     D_01B02C40 = id;
-    func_01B00A30(id);
+    effect_targets_init_battle(id);
     effect_save_screen_color_no_bg();
     effect_task_pool_init();
     effect_list_pool_init();
@@ -20,7 +20,7 @@ int func_01B00730(int id)
     return 0;
 }
 
-int func_01B007B8(int a)
+int effect_simple_ovl_fini(int a)
 {
     effect_restore_screen_color_no_bg();
     effect_set_map_color_mod(0);

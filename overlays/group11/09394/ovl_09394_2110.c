@@ -32,7 +32,7 @@ extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void effect_light_mgr_set_dir(void *, int, void *, int);
 extern void effect_light_mgr_set_color(void *, int, void *, int);
 
-void func_01B02110(void)
+void metamorphosis2_hand_flares_start(void)
 {
     Obj9394_3 *s1 = D_01B097A8;
     u8 *s0 = D_01B096E0;
@@ -48,7 +48,7 @@ void func_01B02110(void)
     s2->fC4 = s1->f984;
 }
 
-void func_01B021E0(void)
+void metamorphosis2_restore_lights_start(void)
 {
     Obj9394_3 *s1 = D_01B097A8;
     u8 *s0 = s1->subC30;

@@ -120,9 +120,9 @@
     "discovered_code_bytes": 732,
     "syms": {
       "D_01B00C00": "0x01B00C00",
-      "func_01B03158": "0x01B03158",
-      "func_01B03198": "0x01B03198",
-      "func_01B031B8": "0x01B031B8",
+      "effect_debug_line_pkt_alloc": "0x01B03158",
+      "effect_debug_line_pkt_free": "0x01B03198",
+      "effect_debug_emit_line_xyz": "0x01B031B8",
       "vu0_ftoi4_xy": "0x01B03480"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -142,7 +142,7 @@
     "discovered_code_bytes": 48,
     "syms": {
       "D_01B00AC0": "0x01B00AB0",
-      "func_01B03440": "0x01B00C18"
+      "doom_mdc_delhide_init": "0x01B00C18"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -160,9 +160,9 @@
     "functions": 1,
     "discovered_code_bytes": 128,
     "syms": {
-      "func_01B03B28": "0x01B03158",
-      "func_01B03B68": "0x01B03198",
-      "func_01B03CB0": "0x01B032E0"
+      "effect_debug_line_pkt_alloc": "0x01B03158",
+      "effect_debug_line_pkt_free": "0x01B03198",
+      "effect_debug_emit_line_xy": "0x01B032E0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -263,7 +263,7 @@
       "D_01B00AB0": "0x01B00AB0",
       "D_01B00AB4": "0x01B00AB4",
       "D_01B00AB8": "0x01B00AB8",
-      "func_01B00CA8": "0x01B00CA8"
+      "doom_draw_glow_model": "0x01B00CA8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -345,8 +345,8 @@
       "D_01B00AB8": "0x01B00AB8",
       "D_01B007F0": "0x01B007F0",
       "D_01B009C0": "0x01B009C0",
-      "func_01B02B00": "0x01B02B00",
-      "func_01B023C8": "0x01B023C8"
+      "timed_effect_ring_update": "0x01B02B00",
+      "timed_effect_pause_ring_update": "0x01B023C8"
     }
   },
   {
@@ -367,7 +367,7 @@
       "D_01B00BDC": "0x01B00BDC",
       "D_01B00BE0": "0x01B00BE0",
       "D_01B00BE4": "0x01B00BE4",
-      "func_01B00CA8": "0x01B00CA8"
+      "doom_draw_glow_model": "0x01B00CA8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -393,10 +393,10 @@
       "D_01B00A80": "0x01B00A80",
       "D_01B00AB4": "0x01B00AB4",
       "D_01B00BC8": "0x01B00BC8",
-      "func_01B01228": "0x01B01228",
+      "doom_build_reaper_mtx": "0x01B01228",
       "func_01B03780": "0x01B03780",
       "effect_sys_motion_seq_update": "0x01B03A38",
-      "func_01B01D98": "0x01B01D98"
+      "doom_chr_update": "0x01B01D98"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -452,7 +452,7 @@
       "D_01B00A48": "0x01B00A48",
       "D_01B00A80": "0x01B00A80",
       "effect_chr_get_team_side": "0x01B00F80",
-      "func_01B02798": "0x01B02798"
+      "mtx_look_at": "0x01B02798"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -520,8 +520,8 @@
       "D_01B00808": "0x01B00808",
       "D_01B009D0": "0x01B009D0",
       "D_01B00A50": "0x01B00A50",
-      "func_01B02610": "0x01B02610",
-      "func_01B026A0": "0x01B026A0"
+      "mtx_make_scale_uniform": "0x01B02610",
+      "mtx_look_dir": "0x01B026A0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -678,8 +678,8 @@
       "D_01B00BFC": "0x01B00BFC",
       "D_01B00C00": "0x01B00C00",
       "D_01B03C10": "0x01B03C10",
-      "func_01B02D18": "0x01B02D18",
-      "func_01B03658": "0x01B03658",
+      "effect_debug_pad_transform_ctrl": "0x01B02D18",
+      "effect_debug_draw_axis_cross": "0x01B03658",
       "func_01B03788": "0x01B03788"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -701,7 +701,7 @@
       "effect_chr_get_team_side": "0x01B00F80",
       "D_01B00A40": "0x01B00A40",
       "D_01B00A48": "0x01B00A48",
-      "func_01B00E40": "0x01B00E40",
+      "doom_get_target_thickness": "0x01B00E40",
       "D_01B0079C": "0x01B0079C",
       "D_01B007B4": "0x01B007B4",
       "D_01B007A8": "0x01B007A8"
@@ -743,11 +743,11 @@
       "D_01B00A50": "0x01B00A50",
       "D_01B00A70": "0x01B00A70",
       "D_01B009D0": "0x01B009D0",
-      "func_01B01038": "0x01B01038",
+      "doom_compute_anchor_pos": "0x01B01038",
       "D_01B00A74": "0x01B00A74",
       "D_01B00AB8": "0x01B00AB8",
       "D_01B006B0": "0x01B006B0",
-      "func_01B02A80": "0x01B02A80",
+      "timed_effect_ring_init_quiet": "0x01B02A80",
       "D_01B009C4": "0x01B009C4"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

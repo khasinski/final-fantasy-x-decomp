@@ -2,7 +2,7 @@
 
 extern EgoClass D_01B05008; /* EgoCirPos */
 
-void func_01B07FB0(AttachFollower *a0)
+void EgoCirPos_init(AttachFollower *a0)
 {
     OrbitFollower *follower = a0->node;
     EgoNode *n = &follower->node;

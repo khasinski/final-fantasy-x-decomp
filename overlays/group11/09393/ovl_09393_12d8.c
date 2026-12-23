@@ -13,7 +13,7 @@ extern Work09393_09393_12d8 *D_01B07C10;
 void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void effect_target_set_damage_motion(int a0, int a1);
 
-void func_01B012D8(u8 *a0)
+void hellbiter_snap_par_to_head_cb(u8 *a0)
 {
     Work09393_09393_12d8 *w = D_01B07C10;
 
@@ -22,7 +22,7 @@ void func_01B012D8(u8 *a0)
     *(float *)(a0 + 0xD4) = w->unk1A20[1] - 0.5f;
 }
 
-void func_01B01338(u8 *a0)
+void hellbiter_trigger_hit_motion_cb(u8 *a0)
 {
     effect_target_set_damage_motion(*(int *)(a0 + 0x120), 0xE);
 }

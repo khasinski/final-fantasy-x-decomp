@@ -4,7 +4,7 @@
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);
 
-void func_01B02A60(u8 *s2)
+void blitz_ace_speedlines_update(u8 *s2)
 {
     float m0[4][4];
     float m1[4][4];

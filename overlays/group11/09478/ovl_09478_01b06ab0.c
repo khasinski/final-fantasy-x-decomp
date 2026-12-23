@@ -6,7 +6,7 @@
 extern void particle_mgr_free(void *, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
-void func_01B06AB0(void)
+void zanmato_slash_wave_start(void)
 {
     u8 *s1 = D_01B102F0;
 

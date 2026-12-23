@@ -12,13 +12,13 @@ extern int D_01B012C8;
 extern char D_01B04C70[];
 
 
-extern void func_01B03508(int, int, void *);
-extern void func_01B03608(void *, float);
-extern void func_01B03698(void *, void *);
+extern void chr_get_elem_mtx_normalized(int, int, void *);
+extern void mtx_make_scale_uniform(void *, float);
+extern void mtx_look_dir(void *, void *);
 extern int func_01B03970(char *, ...);
 extern void func_01B04860(void *, float);
 
-int func_01B020F0(Slot80 *p)
+int macalania_spring3_floatmove_init(Slot80 *p)
 {
     func_01B03970(D_01B04C70, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;
@@ -45,7 +45,7 @@ int func_01B020F0(Slot80 *p)
     return 1;
 }
 
-int func_01B021E8(Slot80 *p)
+int macalania_spring3_floatmove_update(Slot80 *p)
 {
     float m0[4][4];
     float m1[4][4];
@@ -54,22 +54,22 @@ int func_01B021E8(Slot80 *p)
     float v1[4];
 
     if (p - D_01B00BC0 == 0) {
-        func_01B03508(D_01B012C8, 0x64, m1);
+        chr_get_elem_mtx_normalized(D_01B012C8, 0x64, m1);
         sceVu0CopyVector(v0, m1[1]);
         sceVu0ScaleVectorXYZ(v0, v0, -1.0f);
     } else {
-        func_01B03508(D_01B012C8, 7, m1);
+        chr_get_elem_mtx_normalized(D_01B012C8, 7, m1);
         sceVu0CopyVector(v0, m1[0]);
         sceVu0ScaleVectorXYZ(v0, v0, -1.0f);
     }
     v0[1] = 0.0f;
-    func_01B03698(m0, v0);
+    mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = D_01B007D0;
     sceVu0ApplyMatrix(v1, m0, &p->pose.position.x);
     sceVu0CopyVector(m0[3], v1);
     func_01B04860(m0, 20.0f);
-    func_01B03608(m2, p->pose.scale[0]);
+    mtx_make_scale_uniform(m2, p->pose.scale[0]);
     sceVu0MulMatrix(m0, m0, m2);
     sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);

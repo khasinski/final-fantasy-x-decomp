@@ -8,7 +8,7 @@ extern char D_01B02840[];
 
 int func_01B023F0(char *, ...);
 
-int func_01B01928(Slot80 *p)
+int seymour_pyrefly_charge_init(Slot80 *p)
 {
     func_01B023F0(D_01B02840, D_01B00D60);
     g_PppCurrentHeapMgr = &D_01B00928;

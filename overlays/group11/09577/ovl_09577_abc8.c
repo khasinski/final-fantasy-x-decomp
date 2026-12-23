@@ -11,7 +11,7 @@ typedef struct {
     EgoNode *src;        /* 0x10 */
 } ArgABC8;
 
-void func_01B0ABC8(ArgABC8 *a)
+void EgoVecStk_init(ArgABC8 *a)
 {
     EgoAttachNode(&a->obj->ring.node, a->parent, &D_01B05AC0);
     a->obj->ring.capacity = a->cap;

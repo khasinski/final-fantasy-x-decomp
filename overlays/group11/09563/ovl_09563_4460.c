@@ -19,7 +19,7 @@ typedef struct {
 extern float Ch_GetRot(struct Chr *chr);
 extern struct Chr *op_get_chrhd_by_chrno(int key);
 
-void func_01B04460(u8 *base)
+void event_particle_group_reset(u8 *base)
 {
     Elem4460 *e = (Elem4460 *)(base + 0x10);
     int i;
@@ -31,7 +31,7 @@ void func_01B04460(u8 *base)
     }
 }
 
-void func_01B04498(Info4498 *s, int a1)
+void event_particle_group_bind_chr(Info4498 *s, int a1)
 {
     struct Chr *h = op_get_chrhd_by_chrno(a1);
     s->w00 = h;

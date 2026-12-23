@@ -1,6 +1,6 @@
 #include "../../ribbon.h"
 
-void ovl_09476_0dc8(Ribbon *obj)
+void wakizashi_ribbon_init(Ribbon *obj)
 {
     obj->colors[0].packed = 0x00808000;
     obj->colors[1].packed = 0x80808060;

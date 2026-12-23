@@ -20,7 +20,7 @@ typedef struct {
     u8 sub3B0[0x10];        /* 0x3B0 */
 } Obj5708;
 
-extern u8 g_fn_5478[];
+extern u8 razzia_target_hit_task[];
 
 extern void EgoTask_init(void *m);
 extern void EgoTaskTag_push_back(void *m);
@@ -29,7 +29,7 @@ extern void func_01B0BC80(void *m);
 extern void func_01B07498(void *m);
 extern void func_01B0C938(void *m);
 
-void ovl_09556_01b05708(Obj5708 *s0, void *s3, void *s2, u32 a3)
+void razzia_target_hit_start(Obj5708 *s0, void *s3, void *s2, u32 a3)
 {
     u8 *s6c0;
     u8 *sub2d0 = s0->sub2D0;
@@ -40,7 +40,7 @@ void ovl_09556_01b05708(Obj5708 *s0, void *s3, void *s2, u32 a3)
     } u;                    /* sp+0x00, sp+0x10 */
 
     u.m[0] = s0;
-    u.m[1] = g_fn_5478;
+    u.m[1] = razzia_target_hit_task;
     u.m[2] = s0;
     EgoTask_init(u.m);
 

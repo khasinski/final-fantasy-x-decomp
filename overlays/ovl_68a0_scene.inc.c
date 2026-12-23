@@ -136,13 +136,13 @@ extern u8 g_sym_2840[];
 extern FadeObj68A0 g_sym_28e0;
 extern BlurCtrl68A0 g_sym_29a0;
 
-extern void fn_01b06638(void *, void *);
+extern void anima_summon_viewport_start(void *, void *);
 extern void fn_01b0a1f0(void *);
 extern void fn_01b0a638(void *);
-extern void fn_01b0a6c0(void *);
+extern void EgdBlur2_init(void *);
 extern void fn_01b0a748(void *);
 extern void fn_01b0acd0(void *);
-extern void fn_01b0ad38(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void fn_01b0be38(void *);
 extern void fn_01b0ceb0(void *);
 extern void fn_01b0d070(void *);
@@ -263,7 +263,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.p[1] = g_sym_0b70;
             msg.p[2] = g_sym_2600;
             msg.p[3] = g_sym_08f0;
-            fn_01b0a6c0(&msg);
+            EgdBlur2_init(&msg);
 
             yiSetDrawMask(yiGetDrawMask() & ~4U);
 
@@ -620,7 +620,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
-            fn_01b0ad38(&msg);
+            ego_color_scalar_fade_start(&msg);
             s7->f384 -= 0.5f;
             g_sym_0b2c++;
         case 64:
@@ -647,7 +647,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
                 msg.p[1] = 0;
                 fn_01b0d070(&msg);
                 MsEffectSetMotion(g_sym_0750, 0xB8);
-                fn_01b06638(s7->f3C0, g_sym_26f0);
+                anima_summon_viewport_start(s7->f3C0, g_sym_26f0);
                 g_sym_0b2c++;
 #endif
             }
@@ -665,7 +665,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
-            fn_01b0ad38(&msg);
+            ego_color_scalar_fade_start(&msg);
             g_sym_0b2c++;
             break;
 
@@ -720,7 +720,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.1f;
             msg.mf.f0C = 0.1f;
-            fn_01b0ad38(&msg);
+            ego_color_scalar_fade_start(&msg);
             s7->f20 = 0;
             g_sym_0b2c++;
         case 112:
@@ -731,7 +731,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
                 msg.mf.f04 = 1;
                 msg.mf.f08 = (1.0f / 15.0f);
                 msg.mf.f0C = (1.0f / 15.0f);
-                fn_01b0ad38(&msg);
+                ego_color_scalar_fade_start(&msg);
                 s7->f20 = 0;
                 g_sym_0b2c++;
             }

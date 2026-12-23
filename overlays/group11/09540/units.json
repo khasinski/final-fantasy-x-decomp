@@ -255,9 +255,9 @@
       "func_01B03010": "0x01B03010",
       "func_01B03038": "0x01B03038",
       "func_01B03078": "0x01B03078",
-      "func_01B03130": "0x01B03130",
-      "func_01B03288": "0x01B03288",
-      "func_01B03080": "0x01B03080"
+      "timed_effect_ring_update": "0x01B03130",
+      "timed_effect_ring_end_quiet": "0x01B03288",
+      "timed_effect_ring_init": "0x01B03080"
     }
   }
 ]

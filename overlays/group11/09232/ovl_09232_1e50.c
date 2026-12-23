@@ -12,13 +12,13 @@ extern int D_01B00AB4;
 extern void Sg_PLightDefine(int, float, float, float, int, int, int, int, float);
 struct Chr;
 
-#define SHARED_FN func_01B01E50
+#define SHARED_FN effect_plight_init_4
 #define SHARED_S1 D_01B006A8
 #include "shared/func_01B01E50_09232.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-int func_01B01F58(void)
+int reaper_plight_update(void)
 {
     sceVu0AddVector(D_01B00AA0, D_01B009D0, D_01B007C0);
     Sg_PLightDefine(0, D_01B00AA0[0], D_01B00AA0[1], D_01B00AA0[2], 0xFF, 0xFF, 0xFF, 0, 1000.0f);
@@ -26,7 +26,7 @@ int func_01B01F58(void)
     return D_01B00AB4 != 1;
 }
 
-int func_01B02000(void)
+int effect_plight_dispose_done(void)
 {
     Ch_SetCalcNorm(D_01B006A8, 0);
     Sg_PLightDispose();

@@ -27,9 +27,9 @@ typedef struct {
 } Pkt5F60;
 
 extern Pkt5F60 D_01B05F60;
-extern void func_01B04108(void);
+extern void earthquake_restore_gs_env(void);
 
-void func_01B04178(u32 alpha)
+void event_scene_draw_fb_fade_quad(u32 alpha)
 {
     s32 idx;
     u8 *p = (u8 *)Sg_GetDBuffDC(&idx);
@@ -99,5 +99,5 @@ void func_01B04178(u32 alpha)
     D_01B05F60.xyz3[3] = 0;
 
     op_packet_add_ot_after_ppp(&D_01B05F60, 16, 1, 0);
-    func_01B04108();
+    earthquake_restore_gs_env();
 }

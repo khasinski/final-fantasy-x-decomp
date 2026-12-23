@@ -33,8 +33,8 @@ typedef struct {
 } SideTask;
 
 extern PairPalette D_01B004F0[];
-void func_01B0B768(SideTask *);
-void func_01B0BAA8(SideEffect *, EgoPairActor *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
-void func_01B0BF68(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
+void power_wave_side_beam_task(SideTask *);
+void power_wave_side_beam_start(SideEffect *, EgoPairActor *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
+void power_wave_chr_glow_start(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 
 #endif

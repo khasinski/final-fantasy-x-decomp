@@ -7,7 +7,7 @@
 extern HeapMgr D_01B00808;
 
 
-s32 func_01B01BF8(Slot80 *s1) {
+s32 particle_step_pobject_alive(Slot80 *s1) {
     pppSetMatrix(s1);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);

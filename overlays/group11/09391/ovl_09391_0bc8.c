@@ -12,7 +12,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern int animated_particle_pool_get_active_count(void);
 
-void ovl_09391_0bc8(P8Task *task)
+void effect_motion_particles_anim_wait_task(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_ovl_6438);
 

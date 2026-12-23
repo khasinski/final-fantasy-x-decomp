@@ -17,7 +17,7 @@ extern struct Oef2Hdr g_ovl_res;
 extern OvlPart7650 *simple_particle_pool_alloc(void);
 extern void shape_player_init(OvlPart7650 *, void *);
 
-void ovl_09411_0f10(u128 *src)
+void klikk_appear_emit_droplets(u128 *src)
 {
     int i;
     int n = func_002EFD78() % 3 + 1;

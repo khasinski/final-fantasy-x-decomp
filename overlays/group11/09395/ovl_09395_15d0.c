@@ -9,7 +9,7 @@ extern Vec15D0 D_01B05980;
 extern float D_01B0095C;
 extern float D_01B00960;
 
-void func_01B015D0(float *s5, float *a1, float *s0, s32 s3) {
+void mega_death_build_jittered_path(float *s5, float *a1, float *s0, s32 s3) {
     float diff[4];
     float tmp[4];
     Vec15D0 up;

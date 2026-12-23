@@ -19,7 +19,7 @@ extern void *D_01B00B30, *D_01B00A9C;
 extern float D_01B00B70[4];
 extern u8 D_01B00C48[], D_01B00660[];
 extern int MsGetEff2Chr(int);
-extern void func_01B03300(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 extern void *D_01B0086C, *D_01B00870;
 extern int D_01B00B34, D_01B00AB4;
@@ -28,10 +28,10 @@ extern float D_01B00AC0[4], D_01B00AE0[4], D_01B00B40[4], D_01B00B50[4], D_01B00
 extern u8 D_01B00AF0[], D_01B00D58[], D_01B00720[];
 extern float Ch_GetThicknessBtl(void *);
 extern int effect_chr_get_team_side(int);
-extern void func_01B01280(void *, void *);
-extern void func_01B013F8(void *, void *);
-extern void func_01B015A0(void *, void *);
-extern void func_01B01040(void *);
+extern void death_compute_target_front_pos(void *, void *);
+extern void death_compute_caster_to_target_pos(void *, void *);
+extern void death_build_reaper_mtx(void *, void *);
+extern void death_compute_cardinal_offsets(void *);
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
     *dst = op_oef2_a_get(res, 6, idx);
@@ -48,7 +48,7 @@ static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
     *id_slot = id;
 }
 
-int func_01B025C8(int id)
+int death_effect_setup(int id)
 {
     float transform[4][4] __attribute__((aligned(16)));
     float scale[4] __attribute__((aligned(16)));
@@ -83,7 +83,7 @@ int func_01B025C8(int id)
     D_01B00B64 = Ch_GetFixHeight(D_01B00B30);
     source_type = effect_chr_get_team_side(D_01B00AB8);
     target_type = effect_chr_get_team_side(D_01B00B34);
-    if (source_type == 1 && target_type == 1) { func_01B01280(D_01B00AC0, D_01B00B30); } else if (source_type == 0 && target_type == 0) { func_01B01280(D_01B00AC0, D_01B00B30); } else { func_01B013F8(D_01B00AC0, D_01B00B30); }
+    if (source_type == 1 && target_type == 1) { death_compute_target_front_pos(D_01B00AC0, D_01B00B30); } else if (source_type == 0 && target_type == 0) { death_compute_target_front_pos(D_01B00AC0, D_01B00B30); } else { death_compute_caster_to_target_pos(D_01B00AC0, D_01B00B30); }
     *((float *)((u8 *)scale + 0)) = 0.0010000001f;
     D_01B00AE0[0] = 1.0f;
     D_01B00AE0[1] = 1.0f;
@@ -93,8 +93,8 @@ int func_01B025C8(int id)
     D_01B00AE0[3] = 1.0f;
     scale[3] = 1.0f;
     Ch_OptposGet((void *)(((ASlot *)&D_01B00B30)->v), 0x10, D_01B00B70);
-    func_01B015A0(D_01B00AF0, scale);
-    func_01B01040(D_01B00AF0);
+    death_build_reaper_mtx(D_01B00AF0, scale);
+    death_compute_cardinal_offsets(D_01B00AF0);
     MsEffectSetCameraBufFloat(0, D_01B00AC0[0]);
     MsEffectSetCameraBufFloat(1, D_01B00AC0[1]);
     MsEffectSetCameraBufFloat(2, D_01B00AC0[2]);
@@ -113,9 +113,9 @@ int func_01B025C8(int id)
     MsGetDamageStatus(D_01B0085C, D_01B00B34, &info.flags, 0, 0, 0, 0, 0);
     D_01B00AB4 = info.flags & 1;
     if (D_01B00AB4 != 0) {
-        func_01B03300(D_01B00C48, D_01B00660, 8);
+        timed_effect_ring_init_quiet(D_01B00C48, D_01B00660, 8);
     } else {
-        func_01B03300(D_01B00D58, D_01B00720, 6);
+        timed_effect_ring_init_quiet(D_01B00D58, D_01B00720, 6);
     }
     return 1;
 }

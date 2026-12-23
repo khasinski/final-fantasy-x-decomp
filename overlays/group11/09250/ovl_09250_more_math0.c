@@ -6,17 +6,17 @@
 #include "../../types/TtVec.h"
 extern float D_01B02BD0[4];
 
-void func_01B01A08(float *dst, float *src)
+void mtx_copy_z_axis(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B01A10(float *v)
+void vec3_random_unit(float *v)
 {
     OVL_VEC3_RANDOM_UNIT_BODY(v);
 }
 
-void func_01B01AE0(float *m, float scale)
+void mtx_make_scale_uniform(float *m, float scale)
 {
     sceVu0UnitMatrix(m);
     m[10] = scale;
@@ -24,7 +24,7 @@ void func_01B01AE0(float *m, float scale)
     m[0] = scale;
 }
 
-void func_01B01B20(float *a, float *b)
+void vec4_swap(float *a, float *b)
 {
     float tmp[4];
 
@@ -33,13 +33,13 @@ void func_01B01B20(float *a, float *b)
     sceVu0CopyVector(b, tmp);
 }
 
-#define SHARED_FN func_01B01B70
+#define SHARED_FN mtx_look_dir
 #define SHARED_S1 D_01B02BD0
 #include "shared/func_01B01DC8_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-#define SHARED_FN func_01B01C68
+#define SHARED_FN mtx_look_at
 #define SHARED_S1 D_01B02BD0
 #include "shared/func_01B01EC0_09089.inc.c"
 #undef SHARED_FN

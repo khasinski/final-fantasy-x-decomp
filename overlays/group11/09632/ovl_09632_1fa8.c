@@ -34,7 +34,7 @@ extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_color_flash_start(void *, int);
 extern void yiSetBackColor(int *);
 
-void func_01B01FA8(void)
+void yojimbo_summon_portal_open_start(void)
 {
     int arr[4];
     Ovl09632State_1fa8 *s = D_01B096A0;

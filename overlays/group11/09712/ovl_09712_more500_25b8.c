@@ -3,7 +3,7 @@
 extern int D_01B0B2F0;
 extern SceneCamera D_01B0B300[];
 
-SceneCamera *func_01B025B8(int i)
+SceneCamera *scene_camera_get_slot(int i)
 {
     if (i == -1) {
         i = D_01B0B2F0;

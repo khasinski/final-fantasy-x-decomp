@@ -3,7 +3,7 @@
 
 extern EgoClass D_01B04FA8; /* EgoAncBld */
 
-void func_01B07048(EgoAncBldInit *a0)
+void EgoAncBld_init(EgoAncBldInit *a0)
 {
     EgoClass *klass = &D_01B04FA8;
     EgoAncBld *n = a0->node;

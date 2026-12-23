@@ -4,7 +4,7 @@
 
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
-void func_01B02140(void)
+void diamond_dust_particle_task(void)
 {
     u8 *st = D_01B0BD58;
 

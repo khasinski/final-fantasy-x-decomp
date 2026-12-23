@@ -9,17 +9,17 @@ extern float D_01B00AA0;
 extern s32 D_01B00AA4;
 extern s32 D_01B00AA8;
 
-extern void func_01B00C08(void);
-extern void func_01B00C98(float);
+extern void doom_mdc_delhide_init(void);
+extern void doom_draw_glow_model(float);
 
-int func_01B01400(void)
+int doom_fade_init(void)
 {
-    func_01B00C08();
+    doom_mdc_delhide_init();
     D_01B00AA0 = 1.0f;
     return 1;
 }
 
-int func_01B01430(void)
+int doom_fade_update(void)
 {
     if (D_01B009B4 != 0 && D_01B00AA8 < 153) {
         return 1;
@@ -29,7 +29,7 @@ int func_01B01430(void)
     }
     D_01B00AA0 = (D_01B00AA0 < 0.0f) ? 0.0f : ((D_01B00AA0 > 1.0f) ? 1.0f : D_01B00AA0);
     Ch_SetTransparent(D_01B006A8, D_01B00AA0, 0);
-    func_01B00C98(D_01B00AA0);
+    doom_draw_glow_model(D_01B00AA0);
     if (D_01B00AA0 == 0.0f) {
         D_01B00AA4 = 1;
         return 0;

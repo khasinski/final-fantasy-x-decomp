@@ -16,7 +16,7 @@ extern void effect_camera_update_all(void);
 extern void func_01B020C8(void);
 extern void effect_task_free(P8Task *);
 
-void func_01B014E0(P8Task *a0)
+void dark_hellfire_script_task(P8Task *a0)
 {
     ParticleScene9607 *s1 = D_01B0BC98;
     int s0;

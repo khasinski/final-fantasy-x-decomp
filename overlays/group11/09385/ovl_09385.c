@@ -55,7 +55,7 @@ void pppGetRotMatrixY(float *mtx, int angle);
 #define ROW_SCALE(row, f, ki) \
     OVL_SCALE_XYZ_VF9(row, f, ki)
 
-void func_01B00698(Slot80 *o, int id,
+void particle_slot_start_transform(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -76,7 +76,7 @@ void func_01B00698(Slot80 *o, int id,
     o->pose.scale[3] = 1.0f;
 }
 
-void func_01B007A8(Slot80 *o)
+void particle_slot_update_active(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
@@ -89,7 +89,7 @@ void func_01B007A8(Slot80 *o)
     }
 }
 
-void func_01B00840(void *res)
+void oef2_cue_tex_and_sound_100(void *res)
 {
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
@@ -102,7 +102,7 @@ int func_01B00888(int eff_id)
     func_00266F40();
     D_01B01570 = AtelGetCharHandleFromBindPC2(7);
     D_01B01574 = AtelGetCharHandleFromBindPC2(20);
-    func_01B00840(D_01B18920);
+    oef2_cue_tex_and_sound_100(D_01B18920);
     D_01B0156C = D_01B01578 = D_01B0157C = D_01B01580 = D_01B01588 = D_01B0158C = D_01B01590 = 0;
     return 0;
 }
@@ -176,7 +176,7 @@ int func_01B00A80(void)
         float a[4];
         float b[4];
         if (D_01B01584 == 0 && D_01B01594 == 0) {
-            func_01B00698(&D_01B014C0, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.121998f, 0.121998f, 0.121998f);
+            particle_slot_start_transform(&D_01B014C0, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.121998f, 0.121998f, 0.121998f);
             D_01B01594 = 1;
         }
         func_00107428_i(D_01B01574, 19, 0, (struct Vec4 *)a);
@@ -184,14 +184,14 @@ int func_01B00A80(void)
         D_01B014C0.pose.position.x = (a[0] + b[0]) * 0.5f + D_01B00670.x;
         D_01B014C0.pose.position.y = (a[1] + b[1]) * 0.5f + D_01B00670.y;
         D_01B014C0.pose.position.z = (a[2] + b[2]) * 0.5f + D_01B00670.z;
-        func_01B007A8(&D_01B014C0);
-        func_01B007A8(&D_01B01340);
+        particle_slot_update_active(&D_01B014C0);
+        particle_slot_update_active(&D_01B01340);
         if (g_pppUpdatePaused == 0) {
             D_01B01584++;
         }
     } else if (AtelGetEffectFlag(3)) {
         if (D_01B01580 == 0 && D_01B01590 == 0) {
-            func_01B00698(&D_01B01440, 5, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.45f, 0.45f, 0.45f);
+            particle_slot_start_transform(&D_01B01440, 5, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.45f, 0.45f, 0.45f);
             D_01B00630[2] = func_01B009C8;
             D_01B01590 = 1;
         }
@@ -218,47 +218,47 @@ int func_01B00A80(void)
             D_01B015C0[14] = -D_01B01440.pose.position.z * inv;
         }
         pppCallObjectCallbacks(&D_01B01440, D_01B00630, 0);
-        func_01B007A8(&D_01B01440);
-        func_01B007A8(&D_01B01340);
-        func_01B007A8(&D_01B012C0);
+        particle_slot_update_active(&D_01B01440);
+        particle_slot_update_active(&D_01B01340);
+        particle_slot_update_active(&D_01B012C0);
         if (g_pppUpdatePaused == 0) {
             D_01B01580++;
         }
     } else if (AtelGetEffectFlag(2)) {
         if (D_01B0157C == 0 && D_01B0158C == 0) {
-            func_01B00698(&D_01B012C0, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.03f, 0.03f, 0.03f);
+            particle_slot_start_transform(&D_01B012C0, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.03f, 0.03f, 0.03f);
             Ch_GetPos(D_01B01570, &D_01B012C0.pose.position.x, &D_01B012C0.pose.position.y, &D_01B012C0.pose.position.z);
-            func_01B00698(&D_01B01340, 3, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.03f, 0.03f, 0.03f);
-            func_01B00698(&D_01B013C0, 4, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.038f, 0.038f, 0.038f);
+            particle_slot_start_transform(&D_01B01340, 3, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.03f, 0.03f, 0.03f);
+            particle_slot_start_transform(&D_01B013C0, 4, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.038f, 0.038f, 0.038f);
             D_01B0158C = 1;
         }
         if (D_01B0157C >= 20) {
-            func_01B007A8(&D_01B012C0);
+            particle_slot_update_active(&D_01B012C0);
         }
         if (D_01B0157C >= 70) {
             func_00107428_i(D_01B01570, 35, 0, &D_01B013C0.pose.position);
             D_01B013C0.pose.position.x += D_01B00680.x;
             D_01B013C0.pose.position.y += D_01B00680.y;
             D_01B013C0.pose.position.z += D_01B00680.z;
-            func_01B007A8(&D_01B013C0);
+            particle_slot_update_active(&D_01B013C0);
         }
         if (D_01B0157C >= 80) {
             func_00107428_i(D_01B01570, 35, 0, &D_01B01340.pose.position);
             D_01B01340.pose.position.x += D_01B00650.x;
             D_01B01340.pose.position.y += D_01B00650.y;
             D_01B01340.pose.position.z += D_01B00650.z;
-            func_01B007A8(&D_01B01340);
+            particle_slot_update_active(&D_01B01340);
         }
-        func_01B007A8(&D_01B01240);
+        particle_slot_update_active(&D_01B01240);
         if (g_pppUpdatePaused == 0) {
             D_01B0157C++;
         }
     } else if (AtelGetEffectFlag(1)) {
         if (D_01B01578 == 0 && D_01B01588 == 0) {
-            func_01B00698(&D_01B01240, 0, -60.875988f, -10.102066f, -56.469658f, 0.0f, 0.0f, 0.0f, 0.073f, 0.073f, 0.073f);
+            particle_slot_start_transform(&D_01B01240, 0, -60.875988f, -10.102066f, -56.469658f, 0.0f, 0.0f, 0.0f, 0.073f, 0.073f, 0.073f);
             D_01B01588 = 1;
         }
-        func_01B007A8(&D_01B01240);
+        particle_slot_update_active(&D_01B01240);
         if (g_pppUpdatePaused == 0) {
             D_01B01578++;
         }

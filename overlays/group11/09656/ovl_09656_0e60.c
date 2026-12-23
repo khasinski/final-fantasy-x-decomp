@@ -13,7 +13,7 @@ extern void effect_list_pool_init(void);
 extern void effect_tex_clut_cue_range(void *a0, int a1, int a2);
 extern void effect_sound_cue_range(void *a0, int a1, int a2);
 
-int func_01B00E60(int a0)
+int dark_hellfire_effect_init(int a0)
 {
     D_01B0A858 = a0;
     effect_targets_init_battle();

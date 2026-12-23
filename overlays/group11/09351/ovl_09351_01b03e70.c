@@ -1,6 +1,6 @@
 #include "model_particle_scene.h"
 
-void func_01B03E70(ParticleModel *model)
+void hellfire_blast_wave_grow_update(ParticleModel *model)
 {
     float f;
 

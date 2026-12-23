@@ -39,7 +39,7 @@ extern int particle_mgr_update(void *, void *);
 extern int effect_target_get_chr_id(int);
 extern void effect_sound_follower_start(void *, void *, void *, int);
 
-void ovl_09491_0d38(void *task)
+void spiral_cut_script_task(void *task)
 {
     Work9491_09491_0d38 *w = g_work;
     int a = effect_script_run(&g_seq);
@@ -52,7 +52,7 @@ void ovl_09491_0d38(void *task)
     }
 }
 
-void ovl_09491_0dc0(void)
+void spiral_cut_particle_task(void)
 {
     Work9491_09491_0d38 *w = g_work;
 
@@ -61,7 +61,7 @@ void ovl_09491_0dc0(void)
     }
 }
 
-void ovl_09491_0e28(void)
+void spiral_cut_init_state(void)
 {
     Work9491_09491_0d38 *w = g_work;
     Sub750 *sub = &w->sub750;

@@ -3,7 +3,7 @@
 extern u8 *D_01B00628;
 u8 *MsGetTargetSortList(int, int *, int);
 
-void func_01B00BA8(int a, int b)
+void effect_targets_sort_list(int a, int b)
 {
     SceneTargets *p = &D_01B00620;
     p->order = MsGetTargetSortList(a, &p->count, b);

@@ -6,7 +6,7 @@ extern u8 D_01B00B70[];
 
 extern void mtx_look_at(void *, void *, void *);
 
-void func_01B015A0(float *a0, float *a1) {
+void death_build_reaper_mtx(float *a0, float *a1) {
     float scale[4][4];
     float rot[4][4];
 

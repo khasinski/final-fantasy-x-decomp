@@ -38,9 +38,9 @@ extern u8 *D_01B072E4;
 extern u8 D_01B7A3C0[];
 
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void func_01B01740(P8Task *);
-extern void func_01B01B00(P8Task *);
-extern void func_01B01D88(void);
+extern void blender_main_task(P8Task *);
+extern void blender_emit_sparks_step(P8Task *);
+extern void blender_build_caster_mdc(void);
 extern float effect_target_get_yaw(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -64,7 +64,7 @@ static inline float wrap_angle(float v)
     return v;
 }
 
-int func_01B01278(void)
+int blender_scene_init(void)
 {
     float m0[16];
     float v40[4];
@@ -131,7 +131,7 @@ int func_01B01278(void)
         e->timer = 8;
     }
 
-    func_01B01D88();
+    blender_build_caster_mdc();
     effect_target_set_calc_norm(-1, 1);
     effect_sound_seq_init(D_01B07110, &D_01B0CBD0, D_01B004A0);
     effect_motion_seq_init(-1, &D_01B06C48, D_01B004B8);
@@ -140,7 +140,7 @@ int func_01B01278(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(func_01B01B00);
+    t = effect_task_alloc(blender_emit_sparks_step);
     effect_task_enqueue(t);
 
     simple_particle_pool_init(base + 0x1A0000, 0x100);
@@ -154,7 +154,7 @@ int func_01B01278(void)
         effect_screen_blur_start(p, 0x50);
     }
 
-    t = effect_task_alloc(func_01B01740);
+    t = effect_task_alloc(blender_main_task);
     t->group = 2;
     effect_task_enqueue(t);
 

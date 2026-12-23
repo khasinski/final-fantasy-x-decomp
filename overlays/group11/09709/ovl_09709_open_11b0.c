@@ -14,9 +14,9 @@ extern struct Chr *D_01B00A98;
 extern char D_01B02598[];
 
 int func_01B02170(char *, ...);
-void func_01B00BB8(float (*)[4], void *, int, float, float);
+void lake_build_surface_mtx_bone(float (*)[4], void *, int, float, float);
 
-int func_01B011B0(Slot80 *p)
+int macalania_spring2_ripple_init(Slot80 *p)
 {
     func_01B02170(D_01B02598, D_01B00A90);
     g_PppCurrentHeapMgr = &D_01B00658;
@@ -39,14 +39,14 @@ int func_01B011B0(Slot80 *p)
     return 1;
 }
 
-int func_01B01288(Slot80 *p)
+int macalania_spring2_ripple_update(Slot80 *p)
 {
     float m[4][4];
 
     if (p - D_01B00790 == 0) {
-        func_01B00BB8(m, D_01B00A98, 3, D_01B00620, p->pose.scale[0]);
+        lake_build_surface_mtx_bone(m, D_01B00A98, 3, D_01B00620, p->pose.scale[0]);
     } else {
-        func_01B00BB8(m, D_01B00A94, 3, D_01B00628, p->pose.scale[0]);
+        lake_build_surface_mtx_bone(m, D_01B00A94, 3, D_01B00628, p->pose.scale[0]);
     }
     sceVu0CopyMatrix(g_pppWorldMatrix, m);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);

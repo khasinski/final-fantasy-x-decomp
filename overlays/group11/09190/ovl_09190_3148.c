@@ -15,7 +15,7 @@ typedef struct {
     int res;
 } Arg3148;
 
-void func_01B03148(Arg3148 *a)
+void EgoThCst_get_flag_2000(Arg3148 *a)
 {
     a->res = a->obj->sub->flags & 0x2000;
 }

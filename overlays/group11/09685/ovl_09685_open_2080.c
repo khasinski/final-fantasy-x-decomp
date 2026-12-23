@@ -25,11 +25,11 @@ extern char D_01B044F0[];
 extern u8 D_01B05770[];
 extern u8 D_01B4F690[];
 
-extern void func_01B01628(void *arg0, void *arg1);
+extern void jecht_shot_window_before_wot_cb(void *arg0, void *arg1);
 extern void func_01B02910(const char *, ...);
-extern void func_01B03248(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 
-int func_01B02080(void *arg)
+int jecht_shot_effect_init(void *arg)
 {
     HeapCfg *c;
 
@@ -52,9 +52,9 @@ int func_01B02080(void *arg)
     pppInitEnv(&D_01B00478, D_01B00474, D_01B00458, 0x80000);
     c = D_01B00474;
     BindParticleResources(&D_01B00478, c);
-    func_01B03248(D_01B00F98, D_01B00338, 2);
-    func_01B03248(D_01B010A8, D_01B00368, 1);
-    D_01B00E74 = op_func_before_wot_set(func_01B01628, 0, 0, 0);
+    timed_effect_ring_init(D_01B00F98, D_01B00338, 2);
+    timed_effect_ring_init(D_01B010A8, D_01B00368, 1);
+    D_01B00E74 = op_func_before_wot_set(jecht_shot_window_before_wot_cb, 0, 0, 0);
     op_wot_triger(1);
     return 1;
 }

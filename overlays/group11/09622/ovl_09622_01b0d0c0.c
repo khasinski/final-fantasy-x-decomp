@@ -5,7 +5,7 @@ typedef struct {
     u16 flagsA4;
 } NodeD0C0;
 
-void func_01B0D0C0(NodeD0C0 **arg)
+void EgoChrOvr_enable(NodeD0C0 **arg)
 {
     NodeD0C0 *n = *arg;
     n->flagsA4 |= 1;

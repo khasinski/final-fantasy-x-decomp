@@ -4,7 +4,7 @@ extern int D_01B0A7B4;
 extern int D_01B00350;
 extern short TOBtlLibraGetState(void);
 
-int func_01B0AC38(void)
+int scan_poll_libra_window_close(void)
 {
     int r = TOBtlLibraGetState();
     D_01B0A7B4 = r;

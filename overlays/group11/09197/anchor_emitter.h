@@ -39,6 +39,6 @@ typedef struct {
     SpriteAnchor *transform;
 } EgoAncBldAnchorInit;
 
-void func_01B0A870(EgoAncBldAnchorInit *init);
+void EgoAncBld_init_anchor(EgoAncBldAnchorInit *init);
 
 #endif

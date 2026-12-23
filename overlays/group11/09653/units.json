@@ -51,7 +51,7 @@
       "EgoTask_init": "0x01B1A2E8",
       "EgoTaskTag_push_back": "0x01B1A6F0",
       "g_sym_0ce8": "0x01B00CE8",
-      "g_sym_a638": "0x01B0A638"
+      "thors_hammer_short_caster_task": "0x01B0A638"
     }
   },
   {
@@ -99,7 +99,7 @@
       "EgoTask_init": "0x01B1A2E8",
       "EgoTaskTag_push_back": "0x01B1A6F0",
       "g_sym_0ce8": "0x01B00CE8",
-      "g_sym_a900": "0x01B0A900"
+      "thors_hammer_short_hits_task": "0x01B0A900"
     }
   },
   {
@@ -179,10 +179,10 @@
       "func_002DCE08": "0x002DCE08",
       "func_002DCF48": "0x002DCF48",
       "func_002DD0B0": "0x002DD0B0",
-      "func_01B0A880": "0x01B0A880",
-      "func_01B0ACA8": "0x01B0ACA8",
+      "thors_hammer_short_caster_start": "0x01B0A880",
+      "thors_hammer_short_hits_start": "0x01B0ACA8",
       "EgoGrpPos_init": "0x01B0D3C0",
-      "func_01B0D728": "0x01B0D728",
+      "EgoTgts_init_height_offset": "0x01B0D728",
       "EgoCam_set_eye_src": "0x01B0DFF0",
       "EgoCam_set_target_src": "0x01B0E010",
       "EgoCam_set_target_damp": "0x01B0E090",
@@ -254,15 +254,15 @@
       "D_01B09DD0": "0x01B09DD0",
       "D_01B09E08": "0x01B09E08",
       "D_01B09E50": "0x01B09E50",
-      "func_01B0A638": "0x01B0A638",
-      "func_01B0A900": "0x01B0A900",
-      "func_01B0AD20": "0x01B0AD20",
-      "func_01B0AEF0": "0x01B0AEF0",
-      "func_01B0B008": "0x01B0B008",
+      "thors_hammer_short_caster_task": "0x01B0A638",
+      "thors_hammer_short_hits_task": "0x01B0A900",
+      "thors_hammer_short_arcs_task": "0x01B0AD20",
+      "thors_hammer_short_arcs_start": "0x01B0AEF0",
+      "thors_hammer_short_camera_task": "0x01B0B008",
       "EgoThLine_init": "0x01B0D1B0",
       "func_01B0D230": "0x01B0D230",
       "EgoThLine_detach": "0x01B0D358",
-      "func_01B0EDC0": "0x01B0EDC0",
+      "EgoThCst_init": "0x01B0EDC0",
       "func_01B0EE80": "0x01B0EE80",
       "func_01B0F068": "0x01B0F068",
       "EgoThTgt_init": "0x01B0F0D0",
@@ -271,7 +271,7 @@
       "EgdBlur2_init": "0x01B0F318",
       "func_01B0F3A0": "0x01B0F3A0",
       "func_01B0F970": "0x01B0F970",
-      "func_01B0F9D8": "0x01B0F9D8",
+      "ego_color_scalar_fade_start": "0x01B0F9D8",
       "EgoFlash_init": "0x01B0FA60",
       "EgoFlash_start_fade_and_detach": "0x01B0FCA8",
       "func_01B10BE0": "0x01B10BE0",

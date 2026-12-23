@@ -100,9 +100,9 @@ extern BlurCtrl5EC8 g_sym_2640;
 extern EffObj5EC8 g_sym_2768;
 
 extern void fn_01b08980(void *);
-extern void fn_01b089e8(void *);
+extern void EgoThTgt_clear_active(void *);
 extern void fn_01b09018(void *);
-extern void fn_01b09080(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void fn_01b118c8(void *);
@@ -113,7 +113,7 @@ extern void EgoListItm_unlink(void *);
 extern void MsCameraSetRoll(s32, float);
 extern void MsScreenOffset(float, float);
 
-void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
+void anima_summon_event_camera_task(Arg5EC8 *arg0) {
     register u8 *p180 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
     union {
         void *p[10];
@@ -371,7 +371,7 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
-            fn_01b09080(&msg);
+            ego_color_scalar_fade_start(&msg);
             g_sym_0b18++;
             break;
 
@@ -410,7 +410,7 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             EgoBgVal_start_fade_with_threshold(&msg);
 
             msg34 = &g_sym_2640;
-            fn_01b089e8(&msg34);
+            EgoThTgt_clear_active(&msg34);
             msg38 = &g_sym_2640;
             fn_01b09018(&msg38);
 

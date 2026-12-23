@@ -26,13 +26,13 @@ typedef struct {
     Obj9557_09557_2c48 *o;
 } TaskArg_09557_2c48;
 
-extern void func_01B029E8(void);
+extern void camisade_cindy_anim_task(void);
 
-void func_01B02C48(Obj9557_09557_2c48 *o, int a1, int a2, void *a3)
+void camisade_cindy_anim_start(Obj9557_09557_2c48 *o, int a1, int a2, void *a3)
 {
     Msg3_09557_2c48 m;
     m.p0 = o;
-    m.p4 = (void *)func_01B029E8;
+    m.p4 = (void *)camisade_cindy_anim_task;
     m.p8 = o;
     EgoTask_init(&m);
     m.p0 = D_01B00A10;
@@ -44,7 +44,7 @@ void func_01B02C48(Obj9557_09557_2c48 *o, int a1, int a2, void *a3)
     o->state = 0;
 }
 
-void func_01B02CD8(TaskArg_09557_2c48 *a)
+void camisade_leap_burst_task(TaskArg_09557_2c48 *a)
 {
     Obj9557_09557_2c48 *o = a->o;
 retry:

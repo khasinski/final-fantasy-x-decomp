@@ -41,9 +41,9 @@ typedef struct Ovl9621Ctx {
 } Ovl9621Ctx;
 
 extern void yiSetFogColor(int *a0);
-extern void func_01B0ACB0(void *a0);
+extern void EgoBgValL_cleanup(void *a0);
 
-void func_01B0AD38(Ovl9621Ctx *ctx) {
+void EgoBgValL_visit(Ovl9621Ctx *ctx) {
     int tmp[4];
     void *p10;
     EgoBgValL *node = ctx->node;
@@ -142,7 +142,7 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
 
         if ((n->flags & 4) && n->vD0[1] >= n->fD8) {
             p10 = n;
-            func_01B0ACB0(&p10);
+            EgoBgValL_cleanup(&p10);
         }
     }
 }

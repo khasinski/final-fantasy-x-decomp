@@ -10,7 +10,7 @@ extern void *D_01B00828;
 
 int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
-void func_01B01700(float f20)
+void death_draw_glow_model(float f20)
 {
     void *s1;
 

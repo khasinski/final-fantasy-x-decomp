@@ -13,7 +13,7 @@ typedef struct {
 
 extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 
-void func_01B01830(AttachmentEffect *effect)
+void cone_breath_attach_bone16_cb(AttachmentEffect *effect)
 {
     QuadVector rotation[4];
     QuadVector transform[4];

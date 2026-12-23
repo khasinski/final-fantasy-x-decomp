@@ -6,7 +6,7 @@ extern HeapMgr D_HEAP;
 extern HeapCfg D_CFG;
 extern void sceVu0CopyMatrix(void *, void *);
 
-void func_01B00A90(Slot80 *o, int id,
+void particle_slot_start_transform(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -27,7 +27,7 @@ void func_01B00A90(Slot80 *o, int id,
     o->pose.scale[3] = 1.0f;
 }
 
-void func_01B00BA0(Slot80 *o)
+void particle_slot_update_active(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
@@ -40,7 +40,7 @@ void func_01B00BA0(Slot80 *o)
     }
 }
 
-void func_01B00C38(Slot80 *o)
+void particle_slot_update_view_space(Slot80 *o)
 {
     pppSetMatrix(o);
     sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppWorldMatrix);
@@ -51,7 +51,7 @@ void func_01B00C38(Slot80 *o)
     }
 }
 
-void func_01B00CB8(void *res)
+void effect_cue_tex_clut_all(void *res)
 {
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);

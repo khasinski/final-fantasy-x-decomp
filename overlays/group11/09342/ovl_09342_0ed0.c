@@ -20,10 +20,10 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09342_10d0(int a0);
-void ovl_09342_1128(u8 *a0, int a1, int a2);
+void earthquake_crack_set_all_draw_situation(int a0);
+void earthquake_crack_set_list_draw_situation(u8 *a0, int a1, int a2);
 
-void ovl_09342_0ed0(P8Task *a0)
+void earthquake_crack_main_task(P8Task *a0)
 {
     int r1 = effect_motion_seq_update(&D_01B055F8);
     int r2 = particle_mgr_update(D_01B05970, D_01B05AE4);
@@ -39,13 +39,13 @@ void ovl_09342_0ed0(P8Task *a0)
             }
         }
         if (i == n) {
-            ovl_09342_10d0(0);
+            earthquake_crack_set_all_draw_situation(0);
             SetTaskCountdown(a0, 3, effect_task_terminate_after_delay);
         }
     }
 }
 
-void ovl_09342_0fb0(P8Task *a0)
+void earthquake_crack_target_launch_task(P8Task *a0)
 {
     MotionVector v00;
     TargetMotion_09342 *e = a0->arg.work;
@@ -79,18 +79,18 @@ void ovl_09342_0fb0(P8Task *a0)
     }
 }
 
-void ovl_09342_10d0(int a0)
+void earthquake_crack_set_all_draw_situation(int a0)
 {
     s32 n;
     u8 *p;
 
     p = MsGetBattleList(9, &n);
-    ovl_09342_1128(p, n, a0);
+    earthquake_crack_set_list_draw_situation(p, n, a0);
     p = MsGetBattleList(11, &n);
-    ovl_09342_1128(p, n, a0);
+    earthquake_crack_set_list_draw_situation(p, n, a0);
 }
 
-void ovl_09342_1128(u8 *a0, int a1, int a2)
+void earthquake_crack_set_list_draw_situation(u8 *a0, int a1, int a2)
 {
     int i;
     for (i = 0; i < a1; i++) {

@@ -19,11 +19,11 @@ extern u8 D_01B29170;
 extern void *g_pppPacketPtr;
 
 extern int func_01B063F0(char *, ...);
-extern void func_01B06DD8(void *);
-extern int func_01B06F30(void *);
+extern void timed_effect_ring_update(void *);
+extern int timed_effect_ring_end(void *);
 extern void op_oef2_tex_clut_cue_trans(int);
 
-#define SHARED_FN func_01B05D48
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00498
 #define SHARED_S2 D_01B0049C
 #define SHARED_S3 D_01B004B4
@@ -35,7 +35,7 @@ extern void op_oef2_tex_clut_cue_trans(int);
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B05E00(void)
+int blitzoff_effect_update(void)
 {
     if (Sg_GetCurExecFrames() == 0 || D_01B004A0 == 0) {
         return 0;
@@ -43,14 +43,14 @@ int func_01B05E00(void)
     g_pppPacketPtr = D_01B004A8;
     D_01B004B0 = D_01B004AC;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B06DD8(&D_01B051A8);
+        timed_effect_ring_update(&D_01B051A8);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B06DD8(&D_01B052B8);
+        timed_effect_ring_update(&D_01B052B8);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B06F30(&D_01B051A8);
-        func_01B06F30(&D_01B052B8);
+        timed_effect_ring_end(&D_01B051A8);
+        timed_effect_ring_end(&D_01B052B8);
         func_01B063F0(D_01B07098, D_01B051A4);
         D_01B004B8 = &D_01B29170;
         op_oef2_set2(D_01B004B8);

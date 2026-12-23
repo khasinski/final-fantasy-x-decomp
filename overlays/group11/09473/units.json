@@ -2481,8 +2481,8 @@
       "D_01B00768": "0x01B00768",
       "D_01B00770": "0x01B00770",
       "func_01B013B0": "0x01B013B0",
-      "func_01B01450": "0x01B01450",
-      "func_01B015B0": "0x01B015B0"
+      "timed_effect_ring_update": "0x01B01450",
+      "timed_effect_ring_end_quiet": "0x01B015B0"
     },
     "container_layouts": [
       {
@@ -2501,8 +2501,8 @@
           "D_01B00768": "0x01B00768",
           "D_01B00770": "0x01B00770",
           "func_01B013B0": "0x01B013B0",
-          "func_01B01450": "0x01B01450",
-          "func_01B015B0": "0x01B015B0"
+          "timed_effect_ring_update": "0x01B01450",
+          "timed_effect_ring_end_quiet": "0x01B015B0"
         }
       }
     ]
@@ -2590,7 +2590,7 @@
       "D_01B00770": "0x01B00770",
       "D_01B01CD0": "0x01B01CD0",
       "D_01B6E300": "0x01B6E300",
-      "func_01B013D0": "0x01B013D0"
+      "timed_effect_ring_init_quiet": "0x01B013D0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

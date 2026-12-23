@@ -10,7 +10,7 @@
     "discovered_code_bytes": 104,
     "syms": {
       "D_01B00B80": "0x01B008D0",
-      "func_01B03D08": "0x01B03E58",
+      "razzia_sandy_anim_task": "0x01B03E58",
       "EgoTask_init": "0x01B108C0",
       "EgoTaskTag_push_back": "0x01B10CC8"
     }
@@ -26,7 +26,7 @@
     "functions": 1,
     "syms": {
       "D_01B008D0": "0x01B008D0",
-      "func_01B05990": "0x01B05990",
+      "razzia_scene_task": "0x01B05990",
       "EgoTask_init": "0x01B108C0",
       "EgoTaskTag_push_back": "0x01B10CC8"
     }
@@ -41,7 +41,7 @@
     "functions": 1,
     "discovered_code_bytes": 392,
     "syms": {
-      "g_fn_4470": "0x01B04470",
+      "razzia_lance_trail_task": "0x01B04470",
       "g_sym_06c0": "0x01B006C0",
       "g_sym_08d0": "0x01B008D0",
       "g_sym_08e8": "0x01B008E8",
@@ -181,7 +181,7 @@
     "discovered_code_bytes": 316,
     "functions": 1,
     "syms": {
-      "g_fn_4d68": "0x01B04D68",
+      "razzia_slash_ring_task": "0x01B04D68",
       "EgoTask_init": "0x01B108C0",
       "g_sym_08d0": "0x01B008D0",
       "EgoTaskTag_push_back": "0x01B10CC8",
@@ -201,7 +201,7 @@
     "discovered_code_bytes": 644,
     "functions": 1,
     "syms": {
-      "g_fn_5478": "0x01B05478",
+      "razzia_target_hit_task": "0x01B05478",
       "EgoTask_init": "0x01B108C0",
       "g_sym_08d0": "0x01B008D0",
       "EgoTaskTag_push_back": "0x01B10CC8",
@@ -225,7 +225,7 @@
     "discovered_code_bytes": 364,
     "functions": 1,
     "syms": {
-      "g_fn_40d0": "0x01B040D0",
+      "razzia_lance_aura_task": "0x01B040D0",
       "EgoTask_init": "0x01B108C0",
       "g_sym_08d0": "0x01B008D0",
       "EgoTaskTag_push_back": "0x01B10CC8",
@@ -255,12 +255,12 @@
       "D_01B00908": "0x01B00908",
       "D_01B00930": "0x01B00930",
       "ego_chr_is_flying": "0x01B03B08",
-      "func_01B04068": "0x01B04068",
-      "func_01B04300": "0x01B04300",
-      "func_01B04BE0": "0x01B04BE0",
-      "func_01B04E70": "0x01B04E70",
-      "func_01B05200": "0x01B05200",
-      "func_01B05708": "0x01B05708",
+      "razzia_sandy_anim_start": "0x01B04068",
+      "razzia_lance_aura_start": "0x01B04300",
+      "razzia_lance_trail_start": "0x01B04BE0",
+      "razzia_slash_ring_start": "0x01B04E70",
+      "razzia_slash_arc_start": "0x01B05200",
+      "razzia_target_hit_start": "0x01B05708",
       "EgoTgts_init": "0x01B067A8",
       "func_01B07460": "0x01B07460",
       "func_01B079A0": "0x01B079A0",
@@ -291,8 +291,8 @@
     "syms": {
       "D_01B008D0": "0x01B008D0",
       "D_01B008E8": "0x01B008E8",
-      "D_01B04FB0": "0x01B04FB0",
-      "func_01B06338": "0x01B06338",
+      "razzia_slash_arc_task": "0x01B04FB0",
+      "EgoMovMat_init": "0x01B06338",
       "func_01B0B7B0": "0x01B0B7B0",
       "EgoTask_init": "0x01B108C0",
       "EgoTaskTag_push_back": "0x01B10CC8"

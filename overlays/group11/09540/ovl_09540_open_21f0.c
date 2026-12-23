@@ -15,7 +15,7 @@ int func_01B021F0(void)
     return 1;
 }
 
-int func_01B021F8(Slot80 *p)
+int kilika_port_ripple_init(Slot80 *p)
 {
     int idx;
     float s;

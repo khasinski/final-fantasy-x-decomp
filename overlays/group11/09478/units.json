@@ -166,7 +166,7 @@
       "effect_chr_alloc_with_mgrp": "0x01B0A378",
       "effect_target_set_org_mtx": "0x01B09FE0",
       "effect_target_make_scale_rot_mtx": "0x01B0A560",
-      "func_01B060C8": "0x01B060C8",
+      "zanmato_capture_blade_mdc": "0x01B060C8",
       "effect_target_set_hide_effect": "0x01B09AA8"
     }
   },
@@ -420,13 +420,13 @@
       "effect_color_flash_start": "0x01B0F2A0",
       "effect_screen_fade_gray_start": "0x01B0F458",
       "effect_target_get_handle": "0x01B08BB8",
-      "func_01B04F78": "0x01B04F78",
+      "effect_gs_set_test_gequal_zbuf_clamp": "0x01B04F78",
       "mtx_rot_zxy": "0x01B0C5E8",
       "effect_get_light_color_mtx": "0x01B0A620",
-      "func_01B05138": "0x01B05138",
+      "mesh_draw_lit_entry": "0x01B05138",
       "func_01B05050": "0x01B05050",
       "effect_gs_set_overlay_blend_state": "0x01B04190",
-      "func_01B04360": "0x01B04360",
+      "zanmato_draw_blade_reflection": "0x01B04360",
       "effect_gs_restore_test_zbuf": "0x01B04270",
       "effect_target_make_scale_rot_mtx": "0x01B0A560",
       "effect_task_alloc": "0x01B0B330",
@@ -610,7 +610,7 @@
     "functions": 1,
     "syms": {
       "g_state_ptr": "0x01B102F0",
-      "g_sym_6e90": "0x01B06E90",
+      "zanmato_blade_draw_task": "0x01B06E90",
       "effect_target_make_scale_rot_mtx": "0x01B0A560",
       "effect_task_alloc": "0x01B0B330",
       "effect_task_enqueue": "0x01B0B4F8"
@@ -642,10 +642,10 @@
       "g_dat_0778": "0x01B00778",
       "g_sym_0250": "0x01B10250",
       "g_sym_0b30": "0x01B00B30",
-      "g_sym_5d58": "0x01B05D58",
-      "g_sym_5e28": "0x01B05E28",
+      "zanmato_script_task": "0x01B05D58",
+      "zanmato_particle_task": "0x01B05E28",
       "particle_mgr_init": "0x01B0B5B8",
-      "func_01B05E90": "0x01B05E90",
+      "zanmato_init_state": "0x01B05E90",
       "particle_obj_pool_init": "0x01B0FC28",
       "zanmato_camera_init": "0x01B05F80",
       "effect_script_start": "0x01B0F180",
@@ -684,8 +684,8 @@
     "syms": {
       "D_01B00EE8": "0x01B00EE8",
       "D_01B102F0": "0x01B102F0",
-      "func_01B03970": "0x01B03970",
-      "func_01B03A60": "0x01B03A60",
+      "effect_gs_restore_zbuf_clamp_fog": "0x01B03970",
+      "effect_gs_restore_zbuf": "0x01B03A60",
       "func_01B03AF0": "0x01B03AF0",
       "zanmato_spawn_slice_sparks": "0x01B07A08",
       "effect_target_get_chr_id": "0x01B08B20",
@@ -703,8 +703,8 @@
         "syms": {
           "D_01B00EE8": "0x01B00EE8",
           "D_01B102F0": "0x01B102F0",
-          "func_01B03970": "0x01B03970",
-          "func_01B03A60": "0x01B03A60",
+          "effect_gs_restore_zbuf_clamp_fog": "0x01B03970",
+          "effect_gs_restore_zbuf": "0x01B03A60",
           "func_01B03AF0": "0x01B03AF0",
           "zanmato_spawn_slice_sparks": "0x01B07A08",
           "effect_target_get_chr_id": "0x01B08B20",
@@ -720,7 +720,7 @@
         "text_start": "0x01B05508",
         "text_end": "0x01B0593C",
         "syms": {
-          "func_01B03970": "0x01B03530",
+          "effect_gs_restore_zbuf_clamp_fog": "0x01B03530",
           "effect_target_set_motion_speed": "0x01B06FC8",
           "effect_target_get_chr_id": "0x01B06350",
           "effect_apply_damage": "0x01B07900",
@@ -729,7 +729,7 @@
           "effect_target_get_handle": "0x01B063E8",
           "mtx_rot_zxy": "0x01B09E18",
           "func_01B03AF0": "0x01B036B0",
-          "func_01B03A60": "0x01B03620",
+          "effect_gs_restore_zbuf": "0x01B03620",
           "D_01B00EE8": "0x01B00AA8",
           "D_01B102F0": "0x01B0DB20"
         }

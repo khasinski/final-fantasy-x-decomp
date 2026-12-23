@@ -25,7 +25,7 @@ extern u8 g_sym_1c04720[];
 extern void *g_ptrs_09c0[];
 extern SlotEB50 g_arr_1b1d5f0[];
 extern u8 g_tbl_0b20[];
-extern u8 g_sym_1b0b4b8[];
+extern u8 ego_random_debris_particle_step[];
 extern int g_word_0b84;
 extern u8 g_sym_1b0ace8[];
 extern u8 g_sym_1b0aca8[];
@@ -37,9 +37,9 @@ extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 extern int MsSetChrVisibleAppear(int, int);
 extern void ego_effect_start_task_reset_frame(void *);
-extern void g_fn_d1e8(void *);
+extern void ixion_summon_camera_start(void *);
 
-int func_01B0EB50(void)
+int dark_ixion_summon_init(void)
 {
     void *msg[4];
     void *p1;
@@ -81,7 +81,7 @@ int func_01B0EB50(void)
 
     for (i = 86; i >= 0; i--) {
         g_arr_1b1d5f0[i].b22 = 0;
-        g_ptrs_09c0[g_tbl_0b20[i]] = g_sym_1b0b4b8;
+        g_ptrs_09c0[g_tbl_0b20[i]] = ego_random_debris_particle_step;
     }
 
     op_oef2_tex_clut_cue_multi(g_word_0960, 0, 9, 2);
@@ -91,7 +91,7 @@ int func_01B0EB50(void)
     MsSetChrVisibleAppear(g_word_0b84, 1);
     MsSetChrVisible(g_word_0b84, 0);
     ego_effect_start_task_reset_frame(g_sym_1b0ace8);
-    g_fn_d1e8(g_sym_1b0aca8);
+    ixion_summon_camera_start(g_sym_1b0aca8);
     Ch_DrawSetSituation(MsGetChrHandle(g_word_0b84), 255);
 
     return 0;

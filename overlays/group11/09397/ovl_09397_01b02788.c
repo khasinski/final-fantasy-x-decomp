@@ -19,11 +19,11 @@ extern Oef2Hdr D_01B0F490;
 extern void effect_gs_set_overlay_blend_state(void);
 extern s32 effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, float *);
-extern void func_01B00E90(s32, void *, float *, float *, u64, float, float, s32);
+extern void mesh_draw_animated_uv(s32, void *, float *, float *, u64, float, float, s32);
 extern void effect_gs_restore_test_zbuf(void);
 extern void effect_task_free(void *);
 
-void ovl_09397_01b02788(void *a0)
+void dissolve_death_uv_shell_task(void *a0)
 {
     float m0[16];
     float m1[16];
@@ -53,7 +53,7 @@ void ovl_09397_01b02788(void *a0)
     sceVu0UnitMatrix(m1);
     sceVu0RotMatrixY(m1, m1, 1.5707964f);
     effect_target_get_root_mtx(-1, m0);
-    func_01B00E90(id, D_01B09E04, m0, m1, tex, w->f1448, 0.0f, alpha);
+    mesh_draw_animated_uv(id, D_01B09E04, m0, m1, tex, w->f1448, 0.0f, alpha);
     effect_gs_restore_test_zbuf();
 
     if (w->i1454 <= 0) {

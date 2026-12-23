@@ -10,7 +10,7 @@ static inline void copy_vec(void *dst, void *src) {
 extern void effect_target_get_pos(s32, float *, s32);
 extern float vec3_distance(void *, float *);
 
-void func_01B01288(void) {
+void energy_rain_plan_approach(void) {
     float v0[4];
     float v1[4];
     float v2[4];

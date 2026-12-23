@@ -7,29 +7,29 @@ extern HeapMgr D_01B00658;
 extern int D_01B00A90;
 extern char D_01B02508[];
 
-void func_01B01D08(void *, int, float (*)[4]);
-void func_01B01E98(float (*)[4], float *);
-void func_01B01E08(float (*)[4], float);
+void chr_get_elem_mtx_normalized(void *, int, float (*)[4]);
+void mtx_look_dir(float (*)[4], float *);
+void mtx_make_scale_uniform(float (*)[4], float);
 int func_01B02170(char *, ...);
 
-void func_01B00BB8(float (*out)[4], void *chr, int bone, float y, float s)
+void lake_build_surface_mtx_bone(float (*out)[4], void *chr, int bone, float y, float s)
 {
     float m0[4][4];
     float m1[4][4];
     float m2[4][4];
     float v[4];
 
-    func_01B01D08(chr, bone, m1);
+    chr_get_elem_mtx_normalized(chr, bone, m1);
     sceVu0CopyVector(v, m1[1]);
     v[1] = 0.0f;
-    func_01B01E98(m0, v);
+    mtx_look_dir(m0, v);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = y;
-    func_01B01E08(m2, s);
+    mtx_make_scale_uniform(m2, s);
     sceVu0MulMatrix(out, m0, m2);
 }
 
-int func_01B00C58(Slot80 *p)
+int macalania_spring2_hand_splash_init(Slot80 *p)
 {
     func_01B02170(D_01B02508, D_01B00A90);
     g_PppCurrentHeapMgr = &D_01B00658;

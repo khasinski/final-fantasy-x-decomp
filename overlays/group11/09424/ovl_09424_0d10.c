@@ -14,7 +14,7 @@ extern void effect_task_terminate_after_delay(P8Task *);
 extern int effect_motion_seq_update(P8Motion *);
 extern s32 particle_mgr_update(void *, void *);
 
-void ovl_09424_0d10(P8Task *a0)
+void desperado_main_task(P8Task *a0)
 {
     s32 s0 = effect_motion_seq_update(&D_01B06358);
     s32 s1 = effect_motion_seq_update(&D_01B06378);

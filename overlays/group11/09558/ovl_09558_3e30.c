@@ -11,12 +11,12 @@ extern u8 D_01B00B80[];
 extern void EgoTask_init(Msg3E30_09558_3e30 *);
 extern void EgoTaskTag_push_back(Msg3E30_09558_3e30 *);
 
-void func_01B03E30(Animation *a0, CharacterNode *a1)
+void passado_mindy_anim_start(Animation *a0, CharacterNode *a1)
 {
     Msg3E30_09558_3e30 m;
 
     m.a0 = a0;
-    m.a1 = func_01B03D08;
+    m.a1 = passado_mindy_anim_task;
     m.a2 = a0;
     EgoTask_init(&m);
 

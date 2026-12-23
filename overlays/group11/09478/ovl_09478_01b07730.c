@@ -6,7 +6,7 @@ extern void zanmato_screen_slash_sync_cam(P8PObj *);
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
-void ovl_09478_01b07730(void)
+void zanmato_screen_slash_blur_start(void)
 {
     Scene9478 *base = g_state_ptr;
     P8PObj *p1 = &base->scene.particles.objects[7];

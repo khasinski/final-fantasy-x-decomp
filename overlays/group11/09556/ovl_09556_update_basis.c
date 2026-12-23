@@ -48,7 +48,7 @@ static inline float horizontal_length(float *v)
     return len;
 }
 
-void func_01B06468(Update_09556_update_basis *ctx)
+void EgoMovMat_visit(Update_09556_update_basis *ctx)
 {
     EgoMovMat *n = ctx->node;
     if (n->tick == ctx->tick) {

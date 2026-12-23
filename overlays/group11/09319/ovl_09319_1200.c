@@ -40,7 +40,7 @@ extern void *effect_chr_alloc_with_mgrp(void *);
 extern void effect_copy_screen_camera_mtx(float (*)[4], float (*)[4]);
 extern void effect_target_set_texture_base(int, int, int);
 
-void ovl_09319_1200(void)
+void voodoo_spawn_clone(void)
 {
     Obj758 *o = &D_01B00758;
     void *s1;
@@ -69,13 +69,13 @@ void ovl_09319_1200(void)
     op_chara_hsv_make(s1, D_01B056F0);
 }
 
-void ovl_09319_1318(void)
+void voodoo_set_clone_scale(void)
 {
     State9319_09319 *s0 = D_01B056EC;
     s0->f104 = D_01B006D8[effect_target_get_chr_id(0) - 8];
 }
 
-void ovl_09319_1360(float (*a0)[4], u8 a1)
+void voodoo_draw_clone(float (*a0)[4], u8 a1)
 {
     OverlayDraw draw;
     float m0[4][4];

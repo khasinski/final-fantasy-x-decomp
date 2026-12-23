@@ -88,7 +88,7 @@ extern void func_01B0F608(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
-extern void func_01B10410(ColorAndScalarFade *);
+extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 typedef struct {
     void *object;
     float *position;
@@ -157,7 +157,7 @@ typedef union {
     } m80;
 } Msg70;
 
-void func_01B0B098(ArgB098 *s0)
+void ixion_thors_hammer_camera_task(ArgB098 *s0)
 {
     register float *r_5_1 __asm__("$5");
     register float rf3 __asm__("$f3");
@@ -406,7 +406,7 @@ next_chr:
             /* DEBT(ORDER): Write the mode after the target zoom and before the color rate. */
             *(s32 volatile *)&m70.fade.mode = 0;
             m->fade.colorRate = f29;
-            func_01B10410(&a0->fade);
+            ego_color_scalar_fade_start(&a0->fade);
             {
                 float z;
                 s32 k1000;

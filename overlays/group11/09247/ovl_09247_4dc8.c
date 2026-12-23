@@ -25,7 +25,7 @@ typedef struct {
     s32 f10;
 } Arg4DC8_09247_4dc8;
 
-void func_01B04DC8(Arg4DC8_09247_4dc8 *arg) {
+void EgoChrDraw_init(Arg4DC8_09247_4dc8 *arg) {
     EgoChrDraw *node = arg->node;
     EgoChrDraw *parent = arg->parent;
     s32 a, b, c;

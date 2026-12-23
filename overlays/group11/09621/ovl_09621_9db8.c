@@ -13,7 +13,7 @@ typedef struct {
     u8 pad06[10];
 } Msg9DB8;
 
-int func_01B09DB8(void)
+int jecht_shot_pre_update(void)
 {
     Msg9DB8 m0;
     void *m1[4];

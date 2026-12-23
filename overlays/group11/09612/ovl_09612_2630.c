@@ -18,7 +18,7 @@ static inline void copy_vec_r(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B02630(void) {
+void ifrit_summon_spawn_burst_embers(void) {
     float mat0[16];
     float mat1[16];
     float vec0[4];

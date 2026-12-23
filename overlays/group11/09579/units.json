@@ -10,13 +10,13 @@
       "D_01B01ABC": "0x01B01ABC",
       "D_01B01AC4": "0x01B01AC4",
       "D_01B01BD0": "0x01B01BD0",
-      "func_01B00970": "0x01B00970",
-      "func_01B00A68": "0x01B00A68",
-      "func_01B00A78": "0x01B00A78",
-      "func_01B00B20": "0x01B00B20",
-      "func_01B00EA8": "0x01B00EA8",
-      "func_01B017E0": "0x01B017E0",
-      "func_01B01898": "0x01B01898"
+      "aqua_breath_sustain_m193_90f_seq": "0x01B00970",
+      "aqua_breath_task_end_seq": "0x01B00A68",
+      "aqua_breath_mouth_mist_bone72_seq": "0x01B00A78",
+      "aqua_breath_mouth_mist_fade_seq": "0x01B00B20",
+      "aqua_breath_ring_sweep_seq": "0x01B00EA8",
+      "aqua_breath_target_hit_wait_seq": "0x01B017E0",
+      "aqua_breath_target_splash_seq": "0x01B01898"
     },
     "text_end": "0x01B00B64",
     "text_start": "0x01B00A78"
@@ -32,12 +32,12 @@
       "D_01B01ABC": "0x01B01ABC",
       "D_01B01AC4": "0x01B01AC4",
       "D_01B01BD0": "0x01B01BD0",
-      "func_01B00970": "0x01B00970",
-      "func_01B00A68": "0x01B00A68",
-      "func_01B00B20": "0x01B00B20",
-      "func_01B00EA8": "0x01B00EA8",
-      "func_01B017E0": "0x01B017E0",
-      "func_01B01898": "0x01B01898"
+      "aqua_breath_sustain_m193_90f_seq": "0x01B00970",
+      "aqua_breath_task_end_seq": "0x01B00A68",
+      "aqua_breath_mouth_mist_fade_seq": "0x01B00B20",
+      "aqua_breath_ring_sweep_seq": "0x01B00EA8",
+      "aqua_breath_target_hit_wait_seq": "0x01B017E0",
+      "aqua_breath_target_splash_seq": "0x01B01898"
     },
     "text_end": "0x01B0195C",
     "text_start": "0x01B017E0"
@@ -54,14 +54,14 @@
       "D_01B00548": "0x01B00548",
       "D_01B01ABC": "0x01B01ABC",
       "D_01B01C10": "0x01B01C10",
-      "func_01B00580": "0x01B00580",
-      "func_01B007C0": "0x01B007C0",
-      "func_01B00808": "0x01B00808",
-      "func_01B00850": "0x01B00850",
-      "func_01B00970": "0x01B00970",
-      "func_01B009B8": "0x01B009B8",
-      "func_01B00A28": "0x01B00A28",
-      "func_01B00A68": "0x01B00A68"
+      "aqua_breath_init_bone48_seq": "0x01B00580",
+      "aqua_breath_ready_seq": "0x01B007C0",
+      "aqua_breath_windup_m192_19f_seq": "0x01B00808",
+      "rcef_seq_spawn_target_waves_wait_motion": "0x01B00850",
+      "aqua_breath_sustain_m193_90f_seq": "0x01B00970",
+      "aqua_breath_recover_m194_seq": "0x01B009B8",
+      "aqua_breath_finish_seq": "0x01B00A28",
+      "aqua_breath_task_end_seq": "0x01B00A68"
     },
     "text_end": "0x01B00850",
     "text_start": "0x01B007C0"
@@ -78,14 +78,14 @@
       "D_01B00548": "0x01B00548",
       "D_01B01ABC": "0x01B01ABC",
       "D_01B01C10": "0x01B01C10",
-      "func_01B00580": "0x01B00580",
-      "func_01B007C0": "0x01B007C0",
-      "func_01B00808": "0x01B00808",
-      "func_01B00850": "0x01B00850",
-      "func_01B00970": "0x01B00970",
-      "func_01B009B8": "0x01B009B8",
-      "func_01B00A28": "0x01B00A28",
-      "func_01B00A68": "0x01B00A68"
+      "aqua_breath_init_bone48_seq": "0x01B00580",
+      "aqua_breath_ready_seq": "0x01B007C0",
+      "aqua_breath_windup_m192_19f_seq": "0x01B00808",
+      "rcef_seq_spawn_target_waves_wait_motion": "0x01B00850",
+      "aqua_breath_sustain_m193_90f_seq": "0x01B00970",
+      "aqua_breath_recover_m194_seq": "0x01B009B8",
+      "aqua_breath_finish_seq": "0x01B00A28",
+      "aqua_breath_task_end_seq": "0x01B00A68"
     },
     "text_end": "0x01B00A78",
     "text_start": "0x01B00970"
@@ -102,14 +102,14 @@
       "D_01B00548": "0x01B00548",
       "D_01B01ABC": "0x01B01ABC",
       "D_01B01C10": "0x01B01C10",
-      "func_01B00580": "0x01B00580",
-      "func_01B007C0": "0x01B007C0",
-      "func_01B00808": "0x01B00808",
-      "func_01B00850": "0x01B00850",
-      "func_01B00970": "0x01B00970",
-      "func_01B009B8": "0x01B009B8",
-      "func_01B00A28": "0x01B00A28",
-      "func_01B00A68": "0x01B00A68",
+      "aqua_breath_init_bone48_seq": "0x01B00580",
+      "aqua_breath_ready_seq": "0x01B007C0",
+      "aqua_breath_windup_m192_19f_seq": "0x01B00808",
+      "rcef_seq_spawn_target_waves_wait_motion": "0x01B00850",
+      "aqua_breath_sustain_m193_90f_seq": "0x01B00970",
+      "aqua_breath_recover_m194_seq": "0x01B009B8",
+      "aqua_breath_finish_seq": "0x01B00A28",
+      "aqua_breath_task_end_seq": "0x01B00A68",
       "rcef_ovl_init": "0x01B01960",
       "rcef_ovl_fini": "0x01B019D0",
       "rcef_ovl_set_env": "0x01B019F8",
@@ -141,7 +141,7 @@
       "D_01B01AC4": "0x01B01AC4",
       "D_01B01AD0": "0x01B01AD0",
       "D_01B01BD0": "0x01B01BD0",
-      "func_01B007C0": "0x01B007C0"
+      "aqua_breath_ready_seq": "0x01B007C0"
     },
     "text_start": "0x01B00580",
     "text_end": "0x01B007C0"
@@ -163,7 +163,7 @@
           "D_01B01AC4": "0x01B01AC4",
           "rcef_0970": "0x01B00970",
           "rcef_0ea8": "0x01B00EA8",
-          "func_01B017E0": "0x01B017E0"
+          "aqua_breath_target_hit_wait_seq": "0x01B017E0"
         }
       },
       {
@@ -174,7 +174,7 @@
           "D_01B01AC4": "0x01B01B28",
           "rcef_0970": "0x01B00980",
           "rcef_0ea8": "0x01B00EE0",
-          "func_01B017E0": "0x01B01840"
+          "aqua_breath_target_hit_wait_seq": "0x01B01840"
         }
       }
     ],
@@ -194,8 +194,8 @@
       "D_01B01AB0": "0x01B01AB0",
       "D_01B01AB4": "0x01B01AB4",
       "D_01B01AB8": "0x01B01AB8",
-      "func_01B00A78": "0x01B00A78",
-      "func_01B01070": "0x01B01070",
+      "aqua_breath_mouth_mist_bone72_seq": "0x01B00A78",
+      "rcef_arc_wave_emitter_task": "0x01B01070",
       "func_01B014D8": "0x01B014D8",
       "rcef_kick_par_fade_in_task": "0x01B014E0"
     },
@@ -218,8 +218,8 @@
         "syms": {
           "D_01B01AA0": "0x01B01AA0",
           "D_01B01AB4": "0x01B01AB4",
-          "func_01B00B68": "0x01B00B68",
-          "func_01B01400": "0x01B01400",
+          "aqua_breath_ring_particle_spawn": "0x01B00B68",
+          "rcef_spark_trail_hit_check_task": "0x01B01400",
           "func_01B014D8": "0x01B014D8",
           "rcef_kick_par_fade_in_task": "0x01B014E0"
         }
@@ -231,8 +231,8 @@
         "syms": {
           "D_01B01AA0": "0x01B01AD0",
           "D_01B01AB4": "0x01B01AE4",
-          "func_01B00B68": "0x01B00B98",
-          "func_01B01400": "0x01B01430",
+          "aqua_breath_ring_particle_spawn": "0x01B00B98",
+          "rcef_spark_trail_hit_check_task": "0x01B01430",
           "func_01B014D8": "0x01B01508",
           "rcef_kick_par_fade_in_task": "0x01B01510"
         }
@@ -260,7 +260,7 @@
           "D_01B01AB4": "0x01B01AB4",
           "D_01B01AB8": "0x01B01AB8",
           "D_01B01AC0": "0x01B01AC0",
-          "func_01B00B68": "0x01B00B68",
+          "aqua_breath_ring_particle_spawn": "0x01B00B68",
           "func_01B014D8": "0x01B014D8",
           "rcef_spark_child_spawn_task": "0x01B01630"
         }
@@ -274,7 +274,7 @@
           "D_01B01AB4": "0x01B01B14",
           "D_01B01AB8": "0x01B01B1C",
           "D_01B01AC0": "0x01B01B24",
-          "func_01B00B68": "0x01B00B98",
+          "aqua_breath_ring_particle_spawn": "0x01B00B98",
           "func_01B014D8": "0x01B01538",
           "rcef_spark_child_spawn_task": "0x01B01690"
         }
@@ -288,7 +288,7 @@
           "D_01B01AB4": "0x01B01AE4",
           "D_01B01AB8": "0x01B01AE8",
           "D_01B01AC0": "0x01B01AF0",
-          "func_01B00B68": "0x01B00B98",
+          "aqua_breath_ring_particle_spawn": "0x01B00B98",
           "func_01B014D8": "0x01B01508",
           "rcef_spark_child_spawn_task": "0x01B01660"
         }
@@ -349,7 +349,7 @@
         "syms": {
           "D_01B01AB8": "0x01B01AB8",
           "D_01B01AC0": "0x01B01AC0",
-          "func_01B00A68": "0x01B00A68",
+          "aqua_breath_task_end_seq": "0x01B00A68",
           "rcef_kick_par_fade_out_task": "0x01B015B0"
         }
       },
@@ -360,7 +360,7 @@
         "syms": {
           "D_01B01AB8": "0x01B01B1C",
           "D_01B01AC0": "0x01B01B24",
-          "func_01B00A68": "0x01B00A78",
+          "aqua_breath_task_end_seq": "0x01B00A78",
           "rcef_kick_par_fade_out_task": "0x01B01610"
         }
       },
@@ -371,7 +371,7 @@
         "syms": {
           "D_01B01AB8": "0x01B01AE8",
           "D_01B01AC0": "0x01B01AF0",
-          "func_01B00A68": "0x01B00A98",
+          "aqua_breath_task_end_seq": "0x01B00A98",
           "rcef_kick_par_fade_out_task": "0x01B015E0"
         }
       }

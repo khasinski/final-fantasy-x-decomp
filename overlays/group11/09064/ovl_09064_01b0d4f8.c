@@ -31,7 +31,7 @@ typedef struct PktD4F8 {
 
 extern u128 g_GsEnvInitPacket[];
 
-void ovl_09064_01b0d4f8(PktD4F8 *pkt, float u0, float v0, float u1, float v1, float x0, float y0, float x1, float y1)
+void scan_ot_copy_scratch_to_scratch(PktD4F8 *pkt, float u0, float v0, float u1, float v1, float x0, float y0, float x1, float y1)
 {
     volatile s32 idx; /* DEBT(FAKE): volatile delays reload of idx until after packet setup */
     u8 *db = (u8 *)Sg_GetDBuffDC(&idx);

@@ -14,7 +14,7 @@ extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_sound_stream_cue(void *, int, int);
 
-int ovl_09640_0ba0(void *a0)
+int rock_swirl_init(void *a0)
 {
     D_01B087F0 = a0;
     effect_targets_init_battle();

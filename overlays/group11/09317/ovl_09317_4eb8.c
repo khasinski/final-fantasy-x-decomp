@@ -34,7 +34,7 @@ extern void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
 extern void func_01B04EB0(void *p);
 extern void EgoNode_detach(void *p);
 
-void func_01B04EB8(Ctx4EB8 *arg0) {
+void EgdBlur_visit(Ctx4EB8 *arg0) {
     BlurPktParams p;
     void *arg80;
     void *arg84;

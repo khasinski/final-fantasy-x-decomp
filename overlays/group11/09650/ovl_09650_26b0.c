@@ -33,7 +33,7 @@ extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B026B0(void)
+void diamond_dust_short_gray_fade_in(void)
 {
     OvlState_09650_26b0 *s = D_01B0A478;
 
@@ -42,12 +42,12 @@ void func_01B026B0(void)
     effect_screen_fade_gray_start(s->sub5D20, 0x14, 0, 1.0f, 0.5f);
 }
 
-void func_01B02708(void *a0)
+void diamond_dust_get_hand_pos(void *a0)
 {
     effect_target_get_bone_pos(-1, 0x8A, 0, a0);
 }
 
-void func_01B02720(void)
+void diamond_dust_targets_tint_ice_fast(void)
 {
     int i;
 
@@ -56,7 +56,7 @@ void func_01B02720(void)
     }
 }
 
-void func_01B027A8(void)
+void diamond_dust_targets_thaw_fade_out(void)
 {
     OvlState_09650_26b0 *s = D_01B0A478;
     int i;
@@ -67,7 +67,7 @@ void func_01B027A8(void)
     effect_screen_fade_gray_start(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
 }
 
-void func_01B02858(void)
+void diamond_dust_targets_freeze_stop(void)
 {
     int i;
 
@@ -76,7 +76,7 @@ void func_01B02858(void)
     }
 }
 
-void func_01B028B8(void)
+void diamond_dust_targets_resume_motion(void)
 {
     int i;
 
@@ -85,14 +85,14 @@ void func_01B028B8(void)
     }
 }
 
-void func_01B02918(void)
+void diamond_dust_snap_spark_start(void)
 {
     OvlState_09650_26b0 *s = D_01B0A478;
     Sub720_09650_26b0 *m = &s->sub720;
     float ang;
 
     particle_mgr_start(D_01B0A350, m, 6, 0, 0, 0, 0.015f);
-    func_01B02708(m->vecD0);
+    diamond_dust_get_hand_pos(m->vecD0);
     m->fC0 = 0.7853982f;
     ang = s->f6278 + 0.7853982f;
     if (ang > 3.1415927f) {

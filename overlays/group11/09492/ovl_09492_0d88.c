@@ -7,9 +7,9 @@ extern int D_01B004B0[];
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_model_id(int);
-extern void effect_targets_apply_int(int);
+extern void slice_dice_set_target_weights(int);
 
-void func_01B00D88(void)
+void slice_dice_uw_init_state(void)
 {
     TargetScene *s2 = D_01B09098;
     TargetMotion_09492 *s1 = &s2->motion;
@@ -49,7 +49,7 @@ void func_01B00D88(void)
 
     s1->limitRadius = 0;
     s1->alternateSide = 0;
-    effect_targets_apply_int(-1);
+    slice_dice_set_target_weights(-1);
     s2->character = -1;
     s2->done = 0;
     D_01B09078.done = 1;

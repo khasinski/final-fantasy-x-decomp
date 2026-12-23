@@ -1,6 +1,6 @@
 #include "model_node.h"
 
-void func_01B05DB0(void *arg)
+void EgoChrOvr_set_color_cfg(void *arg)
 {
     struct {
         CharacterDraw *n;

@@ -61,7 +61,7 @@ extern void effect_target_set_motion_speed(int, int);
 extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B03780(void)
+void diamond_dust_targets_tint_ice(void)
 {
     int i;
 
@@ -70,7 +70,7 @@ void func_01B03780(void)
     }
 }
 
-void func_01B03808(void)
+void diamond_dust_targets_thaw_fade_out(void)
 {
     OvlState_09209_01b03780 *s = D_01B0BD58;
     int i;
@@ -81,7 +81,7 @@ void func_01B03808(void)
     effect_screen_fade_gray_start(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
 }
 
-void func_01B038B8(Work38B8 *w)
+void diamond_dust_targets_slow_step(Work38B8 *w)
 {
     OvlState_09209_01b03780 *s = D_01B0BD58;
     int t = w->w30;
@@ -96,7 +96,7 @@ void func_01B038B8(Work38B8 *w)
     }
 }
 
-void func_01B03968(void)
+void diamond_dust_targets_resume_motion(void)
 {
     int i;
 
@@ -105,7 +105,7 @@ void func_01B03968(void)
     }
 }
 
-void func_01B039C8(void)
+void diamond_dust_ice_layers_hide(void)
 {
     OvlState_09209_01b03780 *s = D_01B0BD58;
     Item130 *it = &s->items[s->idx62AC];
@@ -114,7 +114,7 @@ void func_01B039C8(void)
     s->items[4].flags124 |= 1;
 }
 
-void func_01B03A00(void)
+void diamond_dust_ice_layers_show(void)
 {
     OvlState_09209_01b03780 *s = D_01B0BD58;
     Item130 *it = &s->items[s->idx62AC];

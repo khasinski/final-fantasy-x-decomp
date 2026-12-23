@@ -13,7 +13,7 @@ extern float g_pppWorldViewMatrix[4][4];
 extern float g_pppScreenMatrix[4][4];
 extern float g_pppWorldScreenMatrix[4][4];
 
-s32 ovl_09064_01b0b170(Slot80 *a0)
+s32 scan_ring_part_update(Slot80 *a0)
 {
     float m00[4][4];
     float m40[4][4];

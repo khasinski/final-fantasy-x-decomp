@@ -33,7 +33,7 @@ typedef struct {
 } Obj9394_2;
 
 extern Obj9394_2 *D_01B097A8;
-extern void func_01B01928(P8Task *);
+extern void metamorphosis2_uv_shell_task(P8Task *);
 
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_light_mgr_set_dir(void *, int, float *, int);
@@ -41,7 +41,7 @@ extern void effect_light_mgr_set_color(void *, int, float *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B01AA0(void)
+void metamorphosis2_intro_quake_start(void)
 {
     float v3[4];
     float v2[2];
@@ -110,7 +110,7 @@ void func_01B01AA0(void)
     effect_light_mgr_set_color(s2, 3, v3, 120);
 }
 
-void func_01B01D20(void)
+void metamorphosis2_uv_shell_start(void)
 {
     Obj9394_2 *v0 = D_01B097A8;
 
@@ -119,10 +119,10 @@ void func_01B01D20(void)
     v0->wEA8 = 30;
     v0->wEAC = 222;
     v0->wEB0 = 222;
-    effect_task_enqueue(effect_task_alloc(func_01B01928));
+    effect_task_enqueue(effect_task_alloc(metamorphosis2_uv_shell_task));
 }
 
-void func_01B01D68(void)
+void metamorphosis2_bone_motes_start(void)
 {
     Obj9394_2 *v1 = D_01B097A8;
 

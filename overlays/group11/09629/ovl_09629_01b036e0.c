@@ -31,7 +31,7 @@ extern void Sg_LightSetColor(s32, float *);
 extern void sceVu0InterVector(float *, float *, float *, float);
 extern s32 Sg_LightSetDir(s32, float *);
 
-void ovl_09629_01b036e0(Ctx36E0 *ctx)
+void draws_sword_light_pulse_task(Ctx36E0 *ctx)
 {
     float tmp[4];             /* sp+0x00 */
     void *msg;                /* sp+0x10 */

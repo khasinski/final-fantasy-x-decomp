@@ -3,11 +3,11 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void func_01B08050(void *);
+extern void ego_death_cluster_task(void *);
 extern void func_01B0DB38(void *);
 extern void func_01B0A858(void *);
 extern void func_01B0E878(void *);
-extern void func_01B07EC8(void *, void *, void *);
+extern void ego_death_subpart_start(void *, void *, void *);
 
 extern u8 D_01B009E0[];
 extern u8 D_01B00770[];
@@ -19,7 +19,7 @@ typedef struct {
     u8 b;
 } Args2B_09689_8250;
 
-void func_01B08250(u8 *a0, u8 *a1) {
+void ego_death_cluster_start(u8 *a0, u8 *a1) {
     float v0[4];
     float v1[4];
     union {
@@ -32,7 +32,7 @@ void func_01B08250(u8 *a0, u8 *a1) {
     } arg;
     Args6 *p = &arg.p;
 
-    p->b = (void *)func_01B08050;
+    p->b = (void *)ego_death_cluster_task;
     arg.p.a = a0;
     arg.p.c = a0;
     EgoTask_init(p);
@@ -92,10 +92,10 @@ void func_01B08250(u8 *a0, u8 *a1) {
     arg.pb.b = D_01B009F4;
     func_01B0E878(p);
 
-    func_01B07EC8(a0 + 0x1080, a1, a0 + 0x90);
-    func_01B07EC8(a0 + 0x2130, a1 + 0xA0, a0 + 0x90);
-    func_01B07EC8(a0 + 0x31E0, a1 + 0x140, a0 + 0x90);
-    func_01B07EC8(a0 + 0x4290, a1 + 0x1E0, a0 + 0x90);
+    ego_death_subpart_start(a0 + 0x1080, a1, a0 + 0x90);
+    ego_death_subpart_start(a0 + 0x2130, a1 + 0xA0, a0 + 0x90);
+    ego_death_subpart_start(a0 + 0x31E0, a1 + 0x140, a0 + 0x90);
+    ego_death_subpart_start(a0 + 0x4290, a1 + 0x1E0, a0 + 0x90);
 
     *(void **)(a0 + 0x1070) = a1;
     *(float *)(a0 + 0x28) = *(float *)(a0 + 0x50);

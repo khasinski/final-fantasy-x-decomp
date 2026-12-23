@@ -8,7 +8,7 @@ extern char D_01B02AD0[];
 
 extern int func_01B01E48(char *, ...);
 
-int func_01B012A0(Slot80 *p)
+int shield_break_smoke_init(Slot80 *p)
 {
     func_01B01E48(D_01B02AD0, D_01B00850);
     if (p - D_01B00610 == 0) {

@@ -17,7 +17,7 @@ int SHARED_FN(Elem3900 *p)
             p->f08 = 0x23;
             p->f04 = flag & 1;
             Ch_OptposGet(MsGetChrHandle(p->f00), 0x10, p->f10);
-            func_01B03778(p->f20, p->f10);
+            death_fury_ppp_start_part(p->f20, p->f10);
             i++;
             p++;
             n = D_01B032C0;

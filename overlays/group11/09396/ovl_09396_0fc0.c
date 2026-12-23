@@ -17,7 +17,7 @@ extern u8 *D_01B07B68;
 float effect_camera_get_depth_scale(void);
 int particle_mgr_start(void *, void *, int, int, float, int, void *);
 
-void func_01B00FC0(void)
+void mind_blast_pre_shatter_lens_start(void)
 {
     Ovl09396Ctx *ctx = (Ovl09396Ctx *)(D_01B07B68 + 0x5F0);
     float sc = effect_camera_get_depth_scale() * 0.008f;
@@ -27,5 +27,5 @@ void func_01B00FC0(void)
         int two = 2;
         ctx->b126 = two;
     }
-    ctx->p104 = func_01B00FB0;
+    ctx->p104 = mind_blast_follow_camera_cb;
 }

@@ -23,13 +23,13 @@ typedef struct SCC08Obj {
     SCC08Src *src;
 } SCC08Obj;
 
-extern void func_01B1C9B8(void);
+extern void total_annihilation_damage_seq_task(void);
 extern void EgoTask_init(void *a0);
 extern void EgoTaskTag_push_back(void *a0);
 extern u8 D_01B00AF0[];
 extern s32 D_01B00730;
 
-void func_01B1CC08(SCC08Obj *a0, SCC08Src *a1)
+void total_annihilation_damage_seq_start(SCC08Obj *a0, SCC08Src *a1)
 {
     void *m[4];
     s32 buf[4];
@@ -37,7 +37,7 @@ void func_01B1CC08(SCC08Obj *a0, SCC08Src *a1)
     float total_f;
 
     m[0] = a0;
-    m[1] = func_01B1C9B8;
+    m[1] = total_annihilation_damage_seq_task;
     m[2] = a0;
     EgoTask_init(m);
 

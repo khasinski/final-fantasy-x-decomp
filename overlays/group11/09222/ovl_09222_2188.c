@@ -24,7 +24,7 @@ extern void func_01B0C360(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B02188(u8 *s1)
+void seed_cannon_shot_start(u8 *s1)
 {
     register void *r2_4_1 __asm__("$4");
     register u8 *r_2_1 __asm__("$2");

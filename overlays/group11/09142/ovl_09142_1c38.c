@@ -13,7 +13,7 @@ extern u8 D_01B007F0[];
 struct Chr;
 extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 
-s32 func_01B01C38(void)
+s32 death_chr_init(void)
 {
     D_01B00BA4 = 0;
     if (D_01B00658 == 0) {

@@ -2,7 +2,7 @@
 
 #include "ovl_msg_types.h"
 #include "externs.h"
-extern void func_01B069D8(void *);
+extern void jecht_shot_impact_burst_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
@@ -14,7 +14,7 @@ typedef struct {
     float d;
 } Args4F;
 
-void func_01B06C08(u8 *a0, void *a1, void *a2) {
+void jecht_shot_impact_burst_start(u8 *a0, void *a1, void *a2) {
     union {
         Args6 p;
         Args4F pf;
@@ -28,7 +28,7 @@ void func_01B06C08(u8 *a0, void *a1, void *a2) {
     float f20;
 
     arg.p.a = a0;
-    arg.p.b = (void *)func_01B069D8;
+    arg.p.b = (void *)jecht_shot_impact_burst_task;
     arg.p.c = a0;
     EgoTask_init(&arg.p);
 
@@ -91,7 +91,7 @@ void func_01B06C08(u8 *a0, void *a1, void *a2) {
         arg.pf.b = 0;
         arg.pf.c = 1.0f / 30.0f;
         arg.pf.d = f20;
-        func_01B0A6C8(&arg.pf);
+        ego_color_scalar_fade_start(&arg.pf);
     }
 
     *(s32 *)(a0 + 0x1C) = 0;

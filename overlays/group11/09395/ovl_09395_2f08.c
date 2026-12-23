@@ -6,7 +6,7 @@ extern float D_01B00FE0;
 extern s32 D_01B011EC;
 extern s32 D_01B011F8;
 
-int func_01B02F08(void)
+int mega_death_screen_tint_update(void)
 {
     float v[4];
     int c[4];

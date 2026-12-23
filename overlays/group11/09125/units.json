@@ -49927,7 +49927,7 @@
       "func_00294468": "0x00294468",
       "func_002B4980": "0x002B4980",
       "ego_targets_init_battle": "0x01B01110",
-      "func_01B01318": "0x01B01318",
+      "elemental_spell_ego_scene_init": "0x01B01318",
       "func_01B01DA8": "0x01B01DA8",
       "EgoTaskTag_init": "0x01B09F60"
     },
@@ -49956,7 +49956,7 @@
           "func_00294468": "0x00294468",
           "func_002B4980": "0x002B4980",
           "ego_targets_init_battle": "0x01B01200",
-          "func_01B01318": "0x01B01408",
+          "elemental_spell_ego_scene_init": "0x01B01408",
           "func_01B01DA8": "0x01B01E98",
           "EgoTaskTag_init": "0x01B0A050"
         }
@@ -49982,7 +49982,7 @@
           "func_00294468": "0x00294468",
           "func_002B4980": "0x002B4980",
           "ego_targets_init_battle": "0x01B01200",
-          "func_01B01318": "0x01B01408",
+          "elemental_spell_ego_scene_init": "0x01B01408",
           "func_01B01DA8": "0x01B01E98",
           "EgoTaskTag_init": "0x01B0A050"
         }
@@ -50008,7 +50008,7 @@
           "func_00294468": "0x00294468",
           "func_002B4980": "0x002B4980",
           "ego_targets_init_battle": "0x01B01110",
-          "func_01B01318": "0x01B01318",
+          "elemental_spell_ego_scene_init": "0x01B01318",
           "func_01B01DA8": "0x01B01DA8",
           "EgoTaskTag_init": "0x01B09F60"
         }

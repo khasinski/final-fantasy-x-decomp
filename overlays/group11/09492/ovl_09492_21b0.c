@@ -13,7 +13,7 @@ extern P8PppMgr g_env_8fd0;
 extern P8Motion g_state_9078;
 extern u8 g_buf_ea20[];
 
-extern void func_ovl_1610(TargetMotion_09492 *);
+extern void slice_dice_compute_dash_path(TargetMotion_09492 *);
 extern int effect_target_get_chr_id(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -25,7 +25,7 @@ static __inline__ void copy_vec4(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B021B0(TargetMotion_09492 *s)
+void slice_dice_strike_start(TargetMotion_09492 *s)
 {
     int flag = s->side;
     float ang;
@@ -35,7 +35,7 @@ void func_01B021B0(TargetMotion_09492 *s)
     P8PObj *p;
     u8 *sub;
 
-    func_ovl_1610(s);
+    slice_dice_compute_dash_path(s);
     ang = angle_unwrap_signed(s->initialRotation[1], s->targetRotation[1]);
     if (flag == 0) {
         if (s->initialRotation[1] <= ang) {

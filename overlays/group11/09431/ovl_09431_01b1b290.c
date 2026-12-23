@@ -37,7 +37,7 @@ DEF_CALL1(func_01B28D10)
 DEF_CALL1(EgoListItm_unlink)
 DEF_CALL1(func_01B2CCC8)
 
-void func_01B1B290(PositionTrailTask *task)
+void total_annihilation_orb_trail_task(PositionTrailTask *task)
 {
     struct {
         u8 pad00[0x80];

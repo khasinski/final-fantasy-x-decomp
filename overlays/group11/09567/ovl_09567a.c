@@ -33,7 +33,7 @@ int func_01B00FB8(void)
     return 1;
 }
 
-void func_01B00FC0(Slot80 *p)
+void home_outside_part0_start(Slot80 *p)
 {
     int index = p - D_01B00860;
     int i;
@@ -56,7 +56,7 @@ void func_01B00FC0(Slot80 *p)
     }
 }
 
-int func_01B01148(Slot80 *p)
+int home_outside_part0_update(Slot80 *p)
 {
     int index = p - D_01B00860;
     Ch_ElemGetPos(D_01B00DE4, D_01B00760[index], 0, (struct Vec4 *)&p->pose.position.x);
@@ -66,7 +66,7 @@ int func_01B01148(Slot80 *p)
     g_PppCurrentHeapMgr = &D_01B007B0;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
-int func_01B01208(Slot80 *p)
+int home_outside_part0_end(Slot80 *p)
 {
     func_01B019A0(D_01B01D10, D_01B00DE8);
     g_PppCurrentHeapMgr = &D_01B007B0;
@@ -74,7 +74,7 @@ int func_01B01208(Slot80 *p)
     return 1;
 }
 
-void func_01B01258(Slot80 *p)
+void home_outside_part1_start(Slot80 *p)
 {
     float s;
     g_PppCurrentHeapMgr = &D_01B007B0;

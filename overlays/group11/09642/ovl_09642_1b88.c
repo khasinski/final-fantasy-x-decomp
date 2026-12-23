@@ -8,7 +8,7 @@ extern Scene9642 *D_01B09148;
 
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
-void func_01B01B88(void)
+void shiva_summon_short_yuna_reposition_fade_out(void)
 {
     VecF v0;
     VecF v1;

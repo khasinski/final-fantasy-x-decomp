@@ -50,7 +50,7 @@ typedef struct {
 extern EgoClass D_01B02310; /* EgoShake */
 
 
-void func_01B04328(Arg4328_09557_4328 *a)
+void EgoShake_start(Arg4328_09557_4328 *a)
 {
     Target4328_09557_4328 *d = a->dst;
     d->f1C = a->f04;
@@ -72,7 +72,7 @@ static inline void init_node(EgoShake *n, EgoShake *p, EgoClass *klass)
 #include "shared/init_node_09230_body.inc.c"
 }
 
-void func_01B043A8(Arg43A8_09557_4328 *a)
+void EgoShake_init(Arg43A8_09557_4328 *a)
 {
     EgoShake *n = a->n;
     init_node(n, a->p, &D_01B02310);

@@ -21,46 +21,46 @@ extern char D_01B07088[];
 extern u8 D_01B07210;
 extern u8 D_01B48760;
 
-extern void func_01B05400(void *, void *, void *);
+extern void blitzoff_spawn_bubble(void *, void *, void *);
 extern int func_01B063F0(char *, ...);
 extern void func_01B06420(char *, ...);
-extern void func_01B06998(void *, void *, int);
-extern void func_01B06A10(void *);
-extern void *func_01B06BA8(void *, void *, void *, float);
-extern void func_01B06C80(void *, int, float, float);
-extern void func_01B06D28(void *, void *, int);
+extern void anim_particle_pool_init(void *, void *, int);
+extern void anim_particle_pool_update(void *);
+extern void *anim_particle_pool_draw(void *, void *, void *, float);
+extern void anim_particle_pool_set_forces(void *, int, float, float);
+extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-void func_01B059D8(void)
+void blitzoff_bubble_init(void)
 {
     func_01B063F0(D_01B07068);
     D_01B005F0 = op_oef2_a_get(D_01B004B8, 4, 0);
     func_002EF0D0(&D_01B00600, 0, 0x30);
     D_01B00600.draw.flags = 0x80;
     D_01B00600.draw.color.word = 0x80808080;
-    func_01B06998(&D_01B05130, &D_01B00630, 100);
-    func_01B06C80(&D_01B05130, 0, 0.100000001f, 0.0f);
+    anim_particle_pool_init(&D_01B05130, &D_01B00630, 100);
+    anim_particle_pool_set_forces(&D_01B05130, 0, 0.100000001f, 0.0f);
 }
 
-void func_01B05A88(void)
+void blitzoff_bubble_update(void)
 {
     float pos[4];
 
     Ch_ElemGetPos(D_01B051A0, 0, 0, (struct Vec4 *)pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B06A10(&D_01B05130);
-    D_01B004B0 = func_01B06BA8(&D_01B05130, &D_01B00600, D_01B004B0, 0.0f);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    anim_particle_pool_update(&D_01B05130);
+    D_01B004B0 = anim_particle_pool_draw(&D_01B05130, &D_01B00600, D_01B004B0, 0.0f);
 }
 
-int func_01B05B60(void *a0)
+int blitzoff_effect_init(void *a0)
 {
     func_01B063F0(D_01B07078);
     D_01B004A4 = &D_01B48760;
@@ -74,8 +74,8 @@ int func_01B05B60(void *a0)
     _pppInitData(D_01B004BC, &D_01B00040);
     pppInitEnv(&D_01B004C0, D_01B004BC, D_01B004A4, 0x80000);
     BindParticleResources(&D_01B004C0, D_01B004BC);
-    func_01B06D28(&D_01B051A8, &D_01B00450, 1);
-    func_01B06D28(&D_01B052B8, &D_01B00468, 2);
+    timed_effect_ring_init(&D_01B051A8, &D_01B00450, 1);
+    timed_effect_ring_init(&D_01B052B8, &D_01B00468, 2);
     D_01B051A0 = AtelGetCharHandleFromBindPC2(0x14);
     if (D_01B051A0 == 0) {
         func_01B06420(D_01B07088);
@@ -84,7 +84,7 @@ int func_01B05B60(void *a0)
     func_002EF0D0(&D_01B00600, 0, 0x30);
     D_01B00600.draw.flags = 0x80;
     D_01B00600.draw.color.word = 0x80808080;
-    func_01B06998(&D_01B05130, &D_01B00630, 100);
-    func_01B06C80(&D_01B05130, 0, 0.100000001f, 0.0f);
+    anim_particle_pool_init(&D_01B05130, &D_01B00630, 100);
+    anim_particle_pool_set_forces(&D_01B05130, 0, 0.100000001f, 0.0f);
     return 1;
 }

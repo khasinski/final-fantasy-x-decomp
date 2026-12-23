@@ -13,7 +13,7 @@ typedef struct {
     float positions[20];
 } DrawFrame_09558;
 
-void func_01B05FA0(EgoIter *visit) {
+void EgoChrOvr_visit(EgoIter *visit) {
     DrawFrame_09558 frame;
     NodeDrawRequest pkt;
     EgoIter transformVisit;
@@ -92,7 +92,7 @@ void func_01B05FA0(EgoIter *visit) {
                 detach[0] = draw;
                 EgoNode_detach(detach);
                 restore[0] = draw;
-                func_01B05F48(restore);
+                EgoChrOvr_cleanup_norm(restore);
             }
         }
     }

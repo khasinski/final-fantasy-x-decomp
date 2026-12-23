@@ -35,12 +35,12 @@ extern u8 D_01B39EE0[];
 
 void *AtelGetCharHandleFromBindPC2(int a);
 
-float func_01B010D0(float *v);
+float vec3_normalize_len(float *v);
 int func_01B01190(char *fmt, ...);
 void func_01B011C0(char *fmt, ...);
-void func_01B01230(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
-int func_01B00A40(void)
+int besaid_swim_wake_start(void)
 {
     func_01B01190(D_01B01530, D_01B00458);
     g_PppCurrentHeapMgr = &D_01B00470;
@@ -58,12 +58,12 @@ int func_01B00A40(void)
     D_01B00870[1] = -6.149711f;
     D_01B00870[2] = -87.749146f;
     D_01B00870[3] = 0.0f;
-    func_01B010D0(D_01B00430);
+    vec3_normalize_len(D_01B00430);
     D_01B00880 = 5.0f;
     return 1;
 }
 
-int func_01B00B48(void)
+int besaid_swim_wake_update(void)
 {
     float s;
     D_01B00870[0] += D_01B00430[0] * D_01B00880;
@@ -91,7 +91,7 @@ int func_01B00B48(void)
     return 1;
 }
 
-int func_01B00CC0(void)
+int besaid_swim_wake_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00470;
     _pppAllFreePObject(&D_01B00520);
@@ -104,7 +104,7 @@ int func_01B00D08(void)
     return 1;
 }
 
-int func_01B00D10(int a0)
+int besaid_swim_init(int a0)
 {
     func_01B01190(D_01B01560);
     D_01B0044C = a0;
@@ -117,8 +117,8 @@ int func_01B00D10(int a0)
     _pppInitData(D_01B00468, D_01B00040);
     pppInitEnv(&D_01B00470, D_01B00468, D_01B00460, 0x80000);
     BindParticleResources(&D_01B00470, D_01B00468);
-    func_01B01230(&D_01B00640, D_01B00418, 1);
-    func_01B01230(&D_01B00750, D_01B00400, 1);
+    timed_effect_ring_init(&D_01B00640, D_01B00418, 1);
+    timed_effect_ring_init(&D_01B00750, D_01B00400, 1);
     D_01B00454 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B00454 == 0) {
         func_01B011C0(D_01B01570);

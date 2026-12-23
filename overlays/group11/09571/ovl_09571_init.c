@@ -11,7 +11,7 @@ extern char D_01B01190[];
 
 extern int func_01B00E20(char *, ...);
 
-int func_01B007E0(void)
+int celestial_sphere_part0_start(void)
 {
     func_01B00E20(D_01B01190, D_01B005F8);
     g_PppCurrentHeapMgr = &D_01B00610;

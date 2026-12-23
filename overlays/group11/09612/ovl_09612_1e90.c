@@ -16,7 +16,7 @@ extern void effect_target_set_visible_appear(s32, s32);
 extern void effect_target_set_visible(s32, s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-void func_01B01E90(void) {
+void dark_ifrit_summon_work_init(void) {
     float v0[4];
     float v1[4];
     float v2[4];

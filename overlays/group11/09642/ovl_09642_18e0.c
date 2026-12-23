@@ -6,7 +6,7 @@ extern Scene9642 *D_01B09148;
 
 extern void particle_mgr_free(void *, void *);
 
-void func_01B018E0(void)
+void shiva_summon_short_cloak_drop_start(void)
 {
     Scene9642 *w = D_01B09148;
     int i;

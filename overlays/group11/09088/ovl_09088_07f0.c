@@ -1,7 +1,7 @@
 #include "scene.h"
 
 #include "ovl_resident.h"
-int func_01B007F0(void)
+int effect_simple_ovl_ready_poll(void)
 {
     if (op_et_cue_busy_check(D_01B02C40) != 0) {
         return 0;
@@ -14,8 +14,8 @@ int func_01B007F0(void)
     if (MsEffectMotionLevel(D_01B02C40) <= 0) {
         return 0;
     }
-    func_01B00958();
-    D_01B00000.update = func_01B00890;
-    D_01B00000.draw = func_01B008B0;
+    effect_simple_single_particle_start();
+    D_01B00000.update = effect_run_update_tasks;
+    D_01B00000.draw = effect_run_camera_tasks;
     return 0;
 }

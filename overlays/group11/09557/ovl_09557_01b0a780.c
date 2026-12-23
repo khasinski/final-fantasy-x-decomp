@@ -14,7 +14,7 @@ extern void func_01B0AB78(EgoIter *);
 extern void ego_vec3_scale(void *, void *, float);
 extern void vu0_vec3_sub(void *, void *, void *);
 
-void func_01B0A780(register EgoIter *s0)
+void EgoVecGdHit_visit(register EgoIter *s0)
 {
     float v[4];
     float w[4];

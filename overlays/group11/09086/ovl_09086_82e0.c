@@ -4,7 +4,7 @@ extern u8 D_01B02440[];
 extern void func_01B0B330(void *);
 extern void func_01B0BBE8(void *);
 
-int func_01B082E0(void)
+int anima_summon_event_cleanup(void)
 {
     struct {
         void *p;

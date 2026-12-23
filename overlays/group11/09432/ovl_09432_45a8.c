@@ -39,13 +39,13 @@ typedef struct {
 extern void *D_01B00780;
 extern u8 D_01B008B0[];
 
-extern void func_01B04428(void *, void *, float);
+extern void ego_spark_spawn(void *, void *, float);
 extern void EgoFlash_start_fade(void *);
 extern void func_01B06A90(void *);
 extern void func_01B0CE10(void *);
 extern void func_01B0CE48(void *);
 
-void func_01B045A8(Ctx45A8 *a0)
+void ego_spark_shower_task(Ctx45A8 *a0)
 {
     register float t __asm__("$f2"); /* DEBT(REG): pin to match ee-gcc allocation */
     register float r_f3_1 __asm__("$f3"); /* DEBT(REG): pin to match ee-gcc allocation */
@@ -114,22 +114,22 @@ void func_01B045A8(Ctx45A8 *a0)
                 float z = v00[2] + (-60.0f) + frnd() * 40.0f;
                 float *vp10 = v10;
                 v10[2] = z;
-                func_01B04428(p0, vp10, frnd());
+                ego_spark_spawn(p0, vp10, frnd());
 
                 v10[0] = v00[0] + (frnd() - 0.99f) * 50.0f;
                 v10[1] = v00[1] - (frnd() - 0.99f) * 50.0f;
                 v10[2] = v00[2] + (-60.0f) + frnd() * 40.0f;
-                func_01B04428(p1, vp10, frnd());
+                ego_spark_spawn(p1, vp10, frnd());
 
                 v10[0] = v00[0] - (frnd() - 0.99f) * 50.0f;
                 v10[1] = v00[1] - (frnd() - 0.99f) * 50.0f;
                 v10[2] = v00[2] + (-60.0f) + frnd() * 40.0f;
-                func_01B04428(p2, vp10, frnd());
+                ego_spark_spawn(p2, vp10, frnd());
 
                 v10[0] = v00[0] - (frnd() - 0.99f) * 50.0f;
                 v10[1] = v00[1] + (frnd() - 0.99f) * 50.0f;
                 v10[2] = v00[2] + (-60.0f) + frnd() * 40.0f;
-                func_01B04428(p3, vp10, frnd());
+                ego_spark_spawn(p3, vp10, frnd());
             }
 
             u20.s20.p00 = sub30;
@@ -194,7 +194,7 @@ void func_01B045A8(Ctx45A8 *a0)
             v00[1] += frnd() * 50.0f + (-75.0f);
             v00[2] += frnd() * 50.0f + (-75.0f);
             v10[0] = 1.0f;
-            func_01B04428(&s->sub[s->cnt20], v00, frnd() + 0.3f);
+            ego_spark_spawn(&s->sub[s->cnt20], v00, frnd() + 0.3f);
 
             {
                 float c96 = 96.0f;
@@ -235,7 +235,7 @@ void func_01B045A8(Ctx45A8 *a0)
             v00[1] += frnd() * 50.0f + (-75.0f);
             v00[2] += frnd() * 50.0f + (-75.0f);
             v10[0] = 1.0f;
-            func_01B04428(&s->sub[s->cnt20], v00, frnd() + 0.3f);
+            ego_spark_spawn(&s->sub[s->cnt20], v00, frnd() + 0.3f);
 
             {
                 float c96 = 96.0f;
@@ -274,7 +274,7 @@ void func_01B045A8(Ctx45A8 *a0)
                 v00[0] += frnd() * 50.0f + (-75.0f);
                 v00[1] += frnd() * 50.0f + (-75.0f);
                 v00[2] += frnd() * 50.0f + (-75.0f);
-                func_01B04428(&s->sub[idx], v00, frnd() - 0.99f);
+                ego_spark_spawn(&s->sub[idx], v00, frnd() - 0.99f);
 
                 s->cnt20++;
                 s->timer1C = MsRnd() % 8 + 1;

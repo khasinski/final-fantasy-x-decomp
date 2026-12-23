@@ -33,12 +33,12 @@ extern P8Motion D_01B09228;
 extern const P8MotCmd D_01B00650[];
 
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B01790(Sub1CD8 *);
+extern void slice_dice_compute_dash_path(Sub1CD8 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float vec3_distance_xz(void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-void func_01B01CD8(Sub1CD8 *s)
+void slice_dice_dash_setup(Sub1CD8 *s)
 {
     float tmp[4];
     float v10[4];
@@ -47,7 +47,7 @@ void func_01B01CD8(Sub1CD8 *s)
 
     if (s->f958 == 0) {
         effect_target_get_pos(-1, s->v7A0, 0);
-        func_01B01790(s);
+        slice_dice_compute_dash_path(s);
         copy_vec4_a3(s->v740, s->v730);
         s->f968 = 6;
         s->f97C = 1;

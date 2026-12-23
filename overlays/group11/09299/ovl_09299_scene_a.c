@@ -23,7 +23,7 @@ void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out)
 
 int func_01B016D8(char *fmt, ...);
 
-int func_01B00A20(Slot80 *p)
+int event_death_pyrefly1_init(Slot80 *p)
 {
     func_01B016D8(D_01B01A70, D_01B00900);
     g_PppCurrentHeapMgr = &D_01B00748;
@@ -43,7 +43,7 @@ int func_01B00A20(Slot80 *p)
     return 1;
 }
 
-int func_01B00AF0(Slot80 *p)
+int event_death_pyrefly1_update(Slot80 *p)
 {
     if (AtelGetEffectFlag(2) != 0) {
         p->pose.position.x = 7.0f;
@@ -58,7 +58,7 @@ int func_01B00AF0(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00BB8(Slot80 *p)
+int event_death_pyrefly1_close(Slot80 *p)
 {
     func_01B016D8(D_01B01A88, D_01B00900);
     g_PppCurrentHeapMgr = &D_01B00748;
@@ -66,7 +66,7 @@ int func_01B00BB8(Slot80 *p)
     return 1;
 }
 
-int func_01B00C08(Slot80 *p)
+int event_death_pyrefly2_init(Slot80 *p)
 {
     func_01B016D8(D_01B01AA0, D_01B00900);
     g_PppCurrentHeapMgr = &D_01B00748;
@@ -86,7 +86,7 @@ int func_01B00C08(Slot80 *p)
     return 1;
 }
 
-int func_01B00CD8(Slot80 *p)
+int event_death_pyrefly2_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -95,7 +95,7 @@ int func_01B00CD8(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00D60(Slot80 *p)
+int event_death_pyrefly2_close(Slot80 *p)
 {
     func_01B016D8(D_01B01AB8, D_01B00900);
     g_PppCurrentHeapMgr = &D_01B00748;
@@ -103,7 +103,7 @@ int func_01B00D60(Slot80 *p)
     return 1;
 }
 
-int func_01B00DB0(Slot80 *p)
+int event_death_blur_init(Slot80 *p)
 {
     func_01B016D8(D_01B01AD0, D_01B00900);
     g_PppCurrentHeapMgr = &D_01B00748;
@@ -123,7 +123,7 @@ int func_01B00DB0(Slot80 *p)
     return 1;
 }
 
-int func_01B00E68(Slot80 *p)
+int event_death_blur_update(Slot80 *p)
 {
     Ch_ElemGetPos(D_01B00904, 0x20, 0, (struct Vec4 *)&p->pose.position.x);
     pppSetMatrix(p);
@@ -133,7 +133,7 @@ int func_01B00E68(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00F08(Slot80 *p)
+int event_death_blur_close(Slot80 *p)
 {
     func_01B016D8(D_01B01AE0, D_01B00900);
     g_PppCurrentHeapMgr = &D_01B00748;

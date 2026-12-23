@@ -7,7 +7,7 @@ typedef int qword __attribute__((mode(TI)));
 
 extern Vec4Q_09414 D_01B02C10;
 
-void func_01B01CD0(float m[4][4], void *eye, void *at)
+void mtx_look_at(float m[4][4], void *eye, void *at)
 {
     float dir[4];
     float x[4];

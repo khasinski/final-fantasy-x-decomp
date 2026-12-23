@@ -4,7 +4,7 @@
 extern void MsEffectEndMotion(s32, s32);
 extern void EgoListItm_unlink(void *);
 
-void func_01B03D08(AnimationTask *s2) {
+void passado_mindy_anim_task(AnimationTask *s2) {
     void *m0[1];
     Animation *s0 = s2->work;
     CharacterNode *s1 = s0->source;

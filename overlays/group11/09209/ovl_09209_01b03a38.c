@@ -3,7 +3,7 @@
 
 extern void effect_zoom_blur_start(void *, int);
 
-void func_01B03A38(void)
+void diamond_dust_ice_layers_free_blur(void)
 {
     u8 *s0 = D_01B0BD58;
     u8 *p;

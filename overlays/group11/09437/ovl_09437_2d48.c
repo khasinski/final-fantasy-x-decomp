@@ -68,12 +68,12 @@ extern void particle_mgr_free(void *, void *);
 void func_01B028B8(SubObj_09437_2d48 *o);
 void func_01B02A88(SubObj_09437_2d48 *o);
 
-void func_01B02B40(void)
+void blitz_ace_ball_unbind(void)
 {
     Ch_BindToElem(effect_target_get_handle(1), 0, 0);
 }
 
-void func_01B02B68(void)
+void blitz_ace_speedlines_stop(void)
 {
     particle_mgr_free(D_01B0A228, &D_01B0A310->s850);
 }

@@ -9,16 +9,16 @@ typedef struct {
 } Work7DF8;
 
 extern u8 D_01B00B00[];
-extern void func_01B06C38(void *);
+extern void anima_summon_event_scene_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B07DF8(Work7DF8 *w)
+void anima_summon_event_scene_start(Work7DF8 *w)
 {
     void *m[3];
 
     m[0] = w->sub;
-    m[1] = (void *)func_01B06C38;
+    m[1] = (void *)anima_summon_event_scene_task;
     m[2] = w;
     EgoTask_init(m);
     m[0] = D_01B00B00;

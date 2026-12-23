@@ -15,7 +15,7 @@ extern ObjB60 D_01B00B60;
 extern void effect_target_set_hide_effect(int, int);
 extern void *effect_chr_alloc_with_mgrp(int);
 
-void func_01B01D68(void)
+void dark_yojimbo_summon_alloc_gate(void)
 {
     ObjB60 *o = &D_01B00B60;
     void *p = effect_chr_alloc_with_mgrp(0x3016);

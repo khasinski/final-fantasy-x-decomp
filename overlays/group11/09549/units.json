@@ -12,9 +12,9 @@
       "D_01B070D0": "0x01B070D0",
       "D_01B070E0": "0x01B070E0",
       "D_01B070F0": "0x01B070F0",
-      "func_01B06D28": "0x01B06D28",
-      "func_01B06DD8": "0x01B06DD8",
-      "func_01B06F30": "0x01B06F30"
+      "timed_effect_ring_init": "0x01B06D28",
+      "timed_effect_ring_update": "0x01B06DD8",
+      "timed_effect_ring_end": "0x01B06F30"
     }
   },
   {
@@ -30,15 +30,15 @@
       "D_01B070D0": "0x01B070D0",
       "D_01B070E0": "0x01B070E0",
       "D_01B070F0": "0x01B070F0",
-      "func_01B05F48": "0x01B05F48",
-      "func_01B05F88": "0x01B05F88",
-      "func_01B05FB0": "0x01B05FB0",
-      "func_01B05FB8": "0x01B05FB8",
-      "func_01B06088": "0x01B06088",
-      "func_01B060C8": "0x01B060C8",
-      "func_01B06118": "0x01B06118",
-      "func_01B06210": "0x01B06210",
-      "func_01B06330": "0x01B06330",
+      "mtx_normalize_3x3": "0x01B05F48",
+      "chr_get_elem_mtx_normalized": "0x01B05F88",
+      "mtx_copy_z_axis": "0x01B05FB0",
+      "vec3_random_unit": "0x01B05FB8",
+      "mtx_make_scale_uniform": "0x01B06088",
+      "vec4_swap": "0x01B060C8",
+      "mtx_look_dir": "0x01B06118",
+      "mtx_look_at": "0x01B06210",
+      "vec3_normalize_len": "0x01B06330",
       "func_01B063F0": "0x01B063F0",
       "func_01B06420": "0x01B06420",
       "func_01B06448": "0x01B06448",
@@ -71,7 +71,7 @@
       "D_01B051A4": "0x01B051A4",
       "D_01B07020": "0x01B07020",
       "D_01B07050": "0x01B07050",
-      "func_01B05768": "0x01B05768",
+      "blitzoff_spinball_close": "0x01B05768",
       "func_01B063F0": "0x01B063F0"
     },
     "text_end": "0x01B057B0",
@@ -98,7 +98,7 @@
       "D_01B051A4": "0x01B051A4",
       "D_01B07020": "0x01B07020",
       "D_01B07050": "0x01B07050",
-      "func_01B05990": "0x01B05990",
+      "blitzoff_ballup_close": "0x01B05990",
       "func_01B063F0": "0x01B063F0"
     },
     "text_end": "0x01B059D8",
@@ -114,8 +114,8 @@
     "syms": {
       "particle_anim_init": "0x01B064A8",
       "particle_anim_draw_zbias": "0x01B06530",
-      "func_01B06720": "0x01B06720",
-      "func_01B06780": "0x01B06780",
+      "anim_particle_spawn": "0x01B06720",
+      "anim_particle_reset": "0x01B06780",
       "particle_anim_step": "0x01B067B0"
     },
     "text_end": "0x01B067B0",
@@ -131,16 +131,16 @@
     "syms": {
       "particle_anim_init": "0x01B064A8",
       "particle_anim_draw_zbias": "0x01B06530",
-      "func_01B06720": "0x01B06720",
-      "func_01B06780": "0x01B06780",
+      "anim_particle_spawn": "0x01B06720",
+      "anim_particle_reset": "0x01B06780",
       "particle_anim_step": "0x01B067B0",
-      "func_01B06990": "0x01B06990",
-      "func_01B06998": "0x01B06998",
-      "func_01B06A10": "0x01B06A10",
-      "func_01B06B48": "0x01B06B48",
-      "func_01B06BA8": "0x01B06BA8",
-      "func_01B06C80": "0x01B06C80",
-      "func_01B06CE8": "0x01B06CE8"
+      "anim_particle_set_alpha": "0x01B06990",
+      "anim_particle_pool_init": "0x01B06998",
+      "anim_particle_pool_update": "0x01B06A10",
+      "anim_particle_pool_alloc": "0x01B06B48",
+      "anim_particle_pool_draw": "0x01B06BA8",
+      "anim_particle_pool_set_forces": "0x01B06C80",
+      "anim_particle_pool_count_active": "0x01B06CE8"
     },
     "text_end": "0x01B06D24",
     "text_start": "0x01B06990"
@@ -162,7 +162,7 @@
       "D_01B053D0": "0x01B053D0",
       "D_01B07008": "0x01B07008",
       "func_01B063F0": "0x01B063F0",
-      "func_01B06B48": "0x01B06B48"
+      "anim_particle_pool_alloc": "0x01B06B48"
     }
   },
   {
@@ -216,14 +216,14 @@
       "D_01B07088": "0x01B07088",
       "D_01B07210": "0x01B07210",
       "D_01B48760": "0x01B48760",
-      "func_01B05400": "0x01B05400",
+      "blitzoff_spawn_bubble": "0x01B05400",
       "func_01B063F0": "0x01B063F0",
       "func_01B06420": "0x01B06420",
-      "func_01B06998": "0x01B06998",
-      "func_01B06A10": "0x01B06A10",
-      "func_01B06BA8": "0x01B06BA8",
-      "func_01B06C80": "0x01B06C80",
-      "func_01B06D28": "0x01B06D28"
+      "anim_particle_pool_init": "0x01B06998",
+      "anim_particle_pool_update": "0x01B06A10",
+      "anim_particle_pool_draw": "0x01B06BA8",
+      "anim_particle_pool_set_forces": "0x01B06C80",
+      "timed_effect_ring_init": "0x01B06D28"
     }
   },
   {
@@ -251,8 +251,8 @@
       "D_01B070B0": "0x01B070B0",
       "D_01B29170": "0x01B29170",
       "func_01B063F0": "0x01B063F0",
-      "func_01B06DD8": "0x01B06DD8",
-      "func_01B06F30": "0x01B06F30"
+      "timed_effect_ring_update": "0x01B06DD8",
+      "timed_effect_ring_end": "0x01B06F30"
     }
   }
 ]

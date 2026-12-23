@@ -38,7 +38,7 @@ extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void ovl_09249_1068(void)
+void rising_actor_spawn(void)
 {
     Work62B0_09249_1068 *s1 = D_01B062B0;
     Obj5E8 *s0 = &D_01B005E8;
@@ -72,7 +72,7 @@ void ovl_09249_1068(void)
     effect_motion_seq_init_sys(1, &D_01B06290, D_01B00560);
 }
 
-void ovl_09249_11b8(void)
+void rising_actor_emit_particles(void)
 {
     Work62B0_09249_1068 *s1 = D_01B062B0;
     AnimatedParticleSlot *s0 = animated_particle_pool_alloc();

@@ -9,9 +9,9 @@ extern float D_01B016DC;
 extern void MsEffectEndMotion(s32, s32);
 extern int MsEffectSetMotionAlias(s32, s32);
 extern s32 MsTestCheckMotion(s32);
-extern void func_01B02188(void *);
+extern void seed_cannon_shot_start(void *);
 
-void ovl_09222_2588(Arg4 *ctx)
+void seed_cannon_scene_task(Arg4 *ctx)
 {
     switch (D_01B016D8) {
     case 0:
@@ -22,7 +22,7 @@ void ovl_09222_2588(Arg4 *ctx)
     case 2:
         D_01B016DC += (1.0f / 30.0f);
         if (D_01B016DC >= 0.85f) {
-            func_01B02188(D_01B00E90);
+            seed_cannon_shot_start(D_01B00E90);
             D_01B016D8 = 3;
         }
         break;

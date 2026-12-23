@@ -1001,7 +1001,7 @@
       "shape_draw_work_reset_packet": "0x01B007A8",
       "fn_ovl_07d8": "0x01B007D8",
       "fn_ovl_08b8": "0x01B008B8",
-      "fn_ovl_0900": "0x01B00900",
+      "effect_timed_opt1_particle_burst_task": "0x01B00900",
       "effect_get_caster_chr_id": "0x01B00B50",
       "effect_motion_seq_init": "0x01B02918",
       "effect_task_alloc": "0x01B034F0",

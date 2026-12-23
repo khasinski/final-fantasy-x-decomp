@@ -35,7 +35,7 @@ extern void EgoNode_detach(void *);
 extern void g_fn_a1a8(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B05310(Arg5310 *a0)
+void energy_ray_short_beam_motion_task(Arg5310 *a0)
 {
     float v[4];
     void *m1;

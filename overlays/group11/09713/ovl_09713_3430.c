@@ -1,7 +1,7 @@
 #include "ffx/dma_channel.h"
 int func_002DA610(int, int);
 
-void func_01B03430(void *p)
+void effect_gif_dma_send_scratchpad(void *p)
 {
     while (func_002DA610(1, 0) & 0x10) {}
     sceDmaSync(DMA_GIF_CHANNEL, 0, 0);

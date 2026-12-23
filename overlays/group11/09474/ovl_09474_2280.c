@@ -5,7 +5,7 @@ extern u8 *D_01B0A480;
 void Sg_SetFocus(int a0, int a1);
 void effect_screen_fade_gray_start(void *a0, int a1, int a2, float f0, float f1);
 
-void func_01B02280(void)
+void yojimbo_summon_fade_in(void)
 {
     u8 *s0 = D_01B0A480;
 

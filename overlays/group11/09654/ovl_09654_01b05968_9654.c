@@ -3,12 +3,12 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern Scene9654 *g_state_2f0;
-extern void g_sym_7cd8(P8Task *);
+extern void zanmato_sliced_targets_task(P8Task *);
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B05968(void)
+void zanmato_slice_targets_start(void)
 {
     float m10[16];
     float m50[16];
@@ -55,7 +55,7 @@ void func_01B05968(void)
             sceVu0RotMatrixY(p_m90, m10, ang);
             sceVu0MulMatrix(p_m50, p_m90, p_m50);
             it->pA8 = p140;
-            s6 = g_fn_13e8(effect_target_get_handle(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
+            s6 = zanmato_slice_target_mesh(effect_target_get_handle(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
             effect_target_get_root_mtx(i, it);
             effect_target_get_root_mtx(i, it->m1);
             v120[0] = 0.0f;
@@ -84,6 +84,6 @@ void func_01B05968(void)
         it->delay = 0x37;
     }
 
-    st->scene.reflectionTask = effect_task_alloc(g_sym_7cd8);
+    st->scene.reflectionTask = effect_task_alloc(zanmato_sliced_targets_task);
     effect_task_enqueue(st->scene.reflectionTask);
 }

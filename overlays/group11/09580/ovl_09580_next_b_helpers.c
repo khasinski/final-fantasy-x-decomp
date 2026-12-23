@@ -8,17 +8,17 @@ extern char D_01B019B0[];
 extern char D_01B019C0[];
 #include "../../types/TtVec.h"
 
-void func_01B01130(float *dst, float *src)
+void mtx_copy_z_axis(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B01138(float *v)
+void vec3_random_unit(float *v)
 {
     OVL_VEC3_RANDOM_UNIT_BODY(v);
 }
 
-void func_01B01208(float *m, float scale)
+void mtx_make_scale_uniform(float *m, float scale)
 {
     sceVu0UnitMatrix(m);
     m[10] = scale;
@@ -26,7 +26,7 @@ void func_01B01208(float *m, float scale)
     m[0] = scale;
 }
 
-void func_01B01248(float *a, float *b)
+void vec4_swap(float *a, float *b)
 {
     float tmp[4];
 
@@ -35,19 +35,19 @@ void func_01B01248(float *a, float *b)
     sceVu0CopyVector(b, tmp);
 }
 
-#define SHARED_FN func_01B01298
+#define SHARED_FN mtx_look_dir
 #define SHARED_S1 D_01B019A0
 #include "shared/func_01B01DC8_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-#define SHARED_FN func_01B01390
+#define SHARED_FN mtx_look_at
 #define SHARED_S1 D_01B019A0
 #include "shared/func_01B01EC0_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-float func_01B014B0(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
@@ -82,7 +82,7 @@ void func_01B01610(void)
 {
 }
 
-#define SHARED_FN func_01B01618
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B01570
 #define SHARED_S2 D_01B019B0
 #define SHARED_S3 func_01B015A0
@@ -92,12 +92,12 @@ void func_01B01610(void)
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B016C8(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01820
+#define SHARED_FN timed_effect_ring_end
 #define SHARED_S1 func_01B01570
 #define SHARED_S2 D_01B019C0
 #define SHARED_S3 func_01B015A0

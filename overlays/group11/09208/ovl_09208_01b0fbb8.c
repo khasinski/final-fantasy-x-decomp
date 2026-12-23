@@ -25,7 +25,7 @@ extern void func_01B19038(void *);
 extern void EgoTaskTag_run_tasks(void *);
 extern void EgoCtrl_visit(void *);
 extern void MsEffectTerminate(int);
-int func_01B0FBB8(void)
+int thors_hammer_update(void)
 {
     CtxTick ctx;
     void *m[4];

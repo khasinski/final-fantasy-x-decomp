@@ -14,16 +14,16 @@ extern Slot80 D_01B007B0[];
 extern void *D_01B008B4;
 extern void *D_01B008B8;
 
-extern void func_01B00D60(float *, void *, float, float);
+extern void lake_build_surface_mtx_bone3(float *, void *, float, float);
 
-int func_01B00ED8(Slot80 *o)
+int spring_hamon2_update(Slot80 *o)
 {
     float mtx[16];
 
     if (o - D_01B007B0 == 0) {
-        func_01B00D60(mtx, D_01B008B8, D_01B005D0, o->pose.scale[0]);
+        lake_build_surface_mtx_bone3(mtx, D_01B008B8, D_01B005D0, o->pose.scale[0]);
     } else {
-        func_01B00D60(mtx, D_01B008B4, D_01B005D4, o->pose.scale[0]);
+        lake_build_surface_mtx_bone3(mtx, D_01B008B4, D_01B005D4, o->pose.scale[0]);
     }
     sceVu0CopyMatrix(g_pppWorldMatrix, mtx);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);

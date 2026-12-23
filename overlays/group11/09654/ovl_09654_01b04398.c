@@ -1,6 +1,6 @@
 #include "../../ribbon.h"
 
-void func_01B04398(DelayedRibbon *trail)
+void zanmato_short_ribbon_init(DelayedRibbon *trail)
 {
     u32 c80 = 0x80;
     u32 c0 = 0x80800040;

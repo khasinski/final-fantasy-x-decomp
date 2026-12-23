@@ -9,9 +9,9 @@ extern int D_01B00C30;
 extern struct Chr *D_01B00C34;
 extern struct Chr *D_01B00C38;
 extern unsigned char D_01B00D50;
-extern void func_01B00E68(void *, struct Chr *, float, float);
-extern void func_01B01FC8(struct Chr *, int, void *);
-extern void func_01B020C8(void *, float);
-extern void func_01B02158(void *, void *);
+extern void lake_build_surface_mtx_bone3(void *, struct Chr *, float, float);
+extern void chr_get_elem_mtx_normalized(struct Chr *, int, void *);
+extern void mtx_make_scale_uniform(void *, float);
+extern void mtx_look_dir(void *, void *);
 
 #endif /* OVL_09708_EXTERNS_H */

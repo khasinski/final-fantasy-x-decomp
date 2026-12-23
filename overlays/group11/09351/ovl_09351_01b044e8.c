@@ -3,7 +3,7 @@
 
 #define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
-extern void D_01B042A0(P8Task *);
+extern void hellfire_foot_sparks_task(P8Task *);
 extern u8 D_01B0D6B8[];
 extern ParticleModel D_01B0D960[];
 extern ParticleScene9351 *D_01B0E828;
@@ -15,7 +15,7 @@ extern void effect_zoom_blur_start(Burst *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B044E8(void)
+void hellfire_rear_stance_start(void)
 {
     ParticleScene9351 *s2 = D_01B0E828;
     ParticleModel *s0;
@@ -68,7 +68,7 @@ void func_01B044E8(void)
     SetImpactBurst(impact, 124);
     effect_zoom_blur_start(impact, 0x50);
 
-    t = effect_task_alloc(D_01B042A0);
+    t = effect_task_alloc(hellfire_foot_sparks_task);
     t->arg.half[0] = 0xA;
     t->arg.half[1] = 0x2E;
     effect_task_enqueue(t);

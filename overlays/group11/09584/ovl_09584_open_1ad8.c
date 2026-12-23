@@ -40,15 +40,15 @@ extern char D_01B02908[];
 extern u8 D_01B02970[];
 extern u8 D_01B8F220[];
 
-void func_01B01190(void *arg0, void *arg1);
+void seymour_pyrefly_before_ot_cb(void *arg0, void *arg1);
 int func_01B023F0(char *, ...);
 void func_01B02420(char *);
-void func_01B024A8(void *, void *, int);
-void func_01B02558(void *);
-int func_01B026B0(void *);
+void timed_effect_ring_init(void *, void *, int);
+void timed_effect_ring_update(void *);
+int timed_effect_ring_end(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
-int func_01B01AD8(int a0)
+int seymour_pyrefly_effect_init(int a0)
 {
     u8 *mem;
 
@@ -64,9 +64,9 @@ int func_01B01AD8(int a0)
     _pppInitData(D_01B00920, D_01B00040);
     pppInitEnv(&D_01B00928, D_01B00920, D_01B0090C, 0x80000);
     BindParticleResources(&D_01B00928, D_01B00920);
-    func_01B024A8(D_01B00DA0, D_01B007C8, 2);
-    func_01B024A8(D_01B00EB0, D_01B007F8, 1);
-    func_01B024A8(D_01B00FC0, D_01B00810, 10);
+    timed_effect_ring_init(D_01B00DA0, D_01B007C8, 2);
+    timed_effect_ring_init(D_01B00EB0, D_01B007F8, 1);
+    timed_effect_ring_init(D_01B00FC0, D_01B00810, 10);
     D_01B00D68[0] = AtelGetCharHandleFromBindPC2(3);
     if (D_01B00D68[0] == 0) func_01B02420(D_01B02878);
     D_01B00D68[1] = AtelGetCharHandleFromBindPC2(0x16);
@@ -98,7 +98,7 @@ int func_01B01D28(void)
     return 1;
 }
 
-#define SHARED_FN func_01B01D30
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00900
 #define SHARED_S2 D_01B00904
 #define SHARED_S3 D_01B00914
@@ -111,7 +111,7 @@ int func_01B01D28(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B01DE8(void)
+int seymour_pyrefly_effect_update(void)
 {
     if (D_01B00908 == 0) {
         return 0;
@@ -122,21 +122,21 @@ int func_01B01DE8(void)
     g_pppPacketPtr = D_01B00910;
     if (AtelGetEffectFlag(3) != 0) {
         if (D_01B007C0 == 0) {
-            D_01B00918 = op_func_before_ot_set(func_01B01190, 0, 0, 0);
+            D_01B00918 = op_func_before_ot_set(seymour_pyrefly_before_ot_cb, 0, 0, 0);
             D_01B007C0++;
         }
     }
     if (AtelGetEffectFlag(3) != 0) {
-        func_01B02558(D_01B00EB0);
+        timed_effect_ring_update(D_01B00EB0);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B02558(D_01B00FC0);
+        timed_effect_ring_update(D_01B00FC0);
     }
     if (AtelGetEffectFlag(1) != 0) {
         op_func_before_ot_free(D_01B00918);
-        func_01B026B0(D_01B00DA0);
-        func_01B026B0(D_01B00EB0);
-        func_01B026B0(D_01B00FC0);
+        timed_effect_ring_end(D_01B00DA0);
+        timed_effect_ring_end(D_01B00EB0);
+        timed_effect_ring_end(D_01B00FC0);
         func_01B023F0(D_01B02908, D_01B00D60);
         MsEffectTerminate(D_01B00914);
         return 1;

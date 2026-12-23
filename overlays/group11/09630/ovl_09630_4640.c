@@ -16,7 +16,7 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B04640(void) {
+void dark_shiva_summon_cloak_burst_start(void) {
     MeshEffect09630 *s3 = D_01B0C0B0;
     P8PObj *s2;
     u8 *v0;

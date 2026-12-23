@@ -1,6 +1,6 @@
 #include "scene.h"
 
-s32 ovl_09229_01b00740(s32 arg0) {
+s32 earthquake_init(s32 arg0) {
     Mat4 m00;
     SceneVector v40;
     SceneVector v50;
@@ -72,6 +72,6 @@ s32 ovl_09229_01b00740(s32 arg0) {
     D_01B01B40.slotIndex = 1;
     D_01B01AC0.slotIndex = 1;
     D_01B01A40.slotIndex = 1;
-    func_01B00B30();
+    earthquake_debris_clear();
     return 0;
 }

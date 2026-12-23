@@ -9,7 +9,7 @@ extern char D_01B044F8[];
 int func_01B03858(char *, ...);
 int func_002EFD78(void);
 
-void func_01B01D98(Slot80 *p)
+void geosgano_fallrock_init(Slot80 *p)
 {
     int idx = p - D_01B00AB0;
 

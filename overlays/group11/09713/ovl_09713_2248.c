@@ -15,9 +15,9 @@ extern u8 D_878;
 extern void *g_pppPacketPtr;
 
 extern int func_DBG(char *, ...);
-extern void func_2820(void *);
-extern int func_2978(void *);
-int func_01B02248(void)
+extern void timed_effect_ring_update(void *);
+extern int timed_effect_ring_end(void *);
+int yu_yevon_effect_update(void)
 {
     if (D_53C == 0) {
         return 0;
@@ -28,10 +28,10 @@ int func_01B02248(void)
     g_pppPacketPtr = D_544;
     D_54C = D_548;
     if (AtelGetEffectFlag(0) != 0) {
-        func_2820(&D_878);
+        timed_effect_ring_update(&D_878);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_2978(&D_878);
+        timed_effect_ring_end(&D_878);
         func_DBG(D_STR, D_850);
         MsEffectTerminate(D_554);
         return 1;

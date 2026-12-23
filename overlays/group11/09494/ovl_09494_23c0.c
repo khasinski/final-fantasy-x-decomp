@@ -36,7 +36,7 @@ typedef struct {
 extern Ovl09494Work_09494_23c0 *D_01B0A310;
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 
-void func_01B023C0(void)
+void blitz_ace_uw_ascend_update(void)
 {
     Ovl09494Work_09494_23c0 *w = D_01B0A310;
     float t;
@@ -50,7 +50,7 @@ void func_01B023C0(void)
     lerp_vec(&w->v1BA0, &w->v1C40, &w->v1C30, t);
 }
 
-void func_01B02470(void)
+void blitz_ace_uw_reset_pose(void)
 {
     Ovl09494Work_09494_23c0 *w = D_01B0A310;
 

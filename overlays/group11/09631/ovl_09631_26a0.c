@@ -5,7 +5,7 @@ extern u8 *D_01B0A1E0;
 
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
-void func_01B026A0(void)
+void bahamut_summon_approach_spin_step(void)
 {
     float m[4][4];
     u8 *s0 = D_01B0A1E0;

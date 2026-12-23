@@ -16,14 +16,14 @@ extern u8 g_460[];
 
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void ovl_0d68(P8PObj *);
+extern void bribe_attach_caster_bone_cb(P8PObj *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_0da0(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09111_0b20(P8Task *task)
+void bribe_main_task(P8Task *task)
 {
     int a;
     int b;
@@ -35,7 +35,7 @@ void ovl_09111_0b20(P8Task *task)
             idx = g_420[effect_get_caster_chr_id()];
             particle_mgr_start(&g_57e8, &g_5830, 0, idx, 0, 0, 0.02f);
             g_5830.rot.v.y = effect_target_get_yaw(-1);
-            g_5830.on_tick = ovl_0d68;
+            g_5830.on_tick = bribe_attach_caster_bone_cb;
             effect_sound_seq_init(g_5730, g_res_data, g_460);
             g_5830.attachment = g_5730;
             g_57d8 = g_440[effect_get_caster_chr_id()] + idx;

@@ -106,11 +106,11 @@ extern AnimationPrograms *D_01B17EB4;
 extern struct Oef2Hdr *D_01B0070C;
 extern int D_01B007C0;
 extern Vec D_01B00900, D_01B00CF0;
-extern void func_01B0B260(void *);
+extern void EgoMovMat_set_target_scale(void *);
 extern void func_01B0B3A8(void *);
-extern void func_01B0B3B0(void *);
+extern void EgoMovMat_visit(void *);
 extern void EgoNode_detach(void *);
-extern void func_01B0B758(PulseArgs_09621_scene *);
+extern void EgoShake_start(PulseArgs_09621_scene *);
 extern void func_01B0D840(void *);
 extern void func_01B0DE58(void *);
 extern void func_01B0DF60(void *);
@@ -152,7 +152,7 @@ static __inline__ void start_effect(SceneAnimationInit *f, SceneAnimationInit *e
     __asm__("" : "=m"((message).scale) : "f"(factor)); \
 }
 
-void func_01B07890(Task_09621_scene *task)
+void jecht_shot_meteor_task(Task_09621_scene *task)
 {
     Vec v;
     Args a;
@@ -362,7 +362,7 @@ again:
             a.reparent.parent = parent;
             p->reparent.weight = 0.25f;
         }
-        func_01B0B260(p);
+        EgoMovMat_set_target_scale(p);
         a.attach.init.object = &w->endOffset;
         p->attach.init.parent = D_01B00BB0;
         func_01B10B58(p);
@@ -394,7 +394,7 @@ again:
         p->pulse.finalGain = 1.0f;
         p->pulse.duration = 15.0f;
         a.pulse.flags = 0;
-        func_01B0B758(&p->pulse);
+        EgoShake_start(&p->pulse);
         w->delay = 30;
         w->stage++;
     }
@@ -494,10 +494,10 @@ again:
         p->reparent.parent = D_01B00970;
         a.reparent.object = tracking;
         p->reparent.weight = 1.0f;
-        func_01B0B260(p);
+        EgoMovMat_set_target_scale(p);
         a.update.object = tracking;
         a.update.tick = D_01B00CE0;
-        func_01B0B3B0(p);
+        EgoMovMat_visit(p);
         sceVu0CopyVector(w->endOffset.value, w->positionNode.position);
         w->endScale.value[3] = 0.1f;
         w->rotation.angles[0] = 0x3000;
@@ -583,7 +583,7 @@ again:
         sceVu0InversMatrix(w->matrix, w->matrix);
         p = &a;
         for (i = 0; i < 20; i++)
-            func_01B07730(&w->children[i], &w->actor, i, w->tracking.position, w->matrix);
+            jecht_shot_debris_piece_start(&w->children[i], &w->actor, i, w->tracking.position, w->matrix);
         {
             float initialX = 2.0f;
             float finalX = 5.0f;
@@ -614,7 +614,7 @@ again:
             p->pulse.duration = duration;
             a.pulse.flags = 0;
         }
-        func_01B0B758(&p->pulse);
+        EgoShake_start(&p->pulse);
         w->stage++;
     }
     case 61: {

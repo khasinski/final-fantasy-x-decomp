@@ -7,7 +7,7 @@ extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B01938(void *, void *, void *, void *);
+extern void tri_calc_normal(void *, void *, void *, void *);
 extern void effect_target_set_hide_effect(int, int);
 
 /* Tier 1.5: dst = a - b over xyzw. */
@@ -24,7 +24,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09475_choose_triangles(void)
+void kozuka_choose_hit_triangles(void)
 {
     Matrix world, matrix;
     Vec origin, position, angles, a, b, c;
@@ -54,7 +54,7 @@ void ovl_09475_choose_triangles(void)
     effect_target_get_pos(0, origin, 0);
     VEC_SUB(position, position, origin);
     sceVu0ApplyMatrix(position, matrix, position);
-    count = func_01B02138(hits, world, position);
+    count = kozuka_find_hit_triangles(hits, world, position);
     if (count < 3) {
         effect_target_get_pos(0, position, 5);
         item = work->selected;
@@ -120,7 +120,7 @@ void ovl_09475_choose_triangles(void)
         sceVu0ApplyMatrix(a, matrix, item->points[0]);
         sceVu0ApplyMatrix(b, matrix, item->points[1]);
         sceVu0ApplyMatrix(c, matrix, item->points[2]);
-        func_01B01938(position, a, b, c);
+        tri_calc_normal(position, a, b, c);
         VEC_SCALE(position, position, scale);
         vec3_dir_to_pitch_yaw(item->direction, origin, position);
         effect_target_set_hide_effect(part, 1);

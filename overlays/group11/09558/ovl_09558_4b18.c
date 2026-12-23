@@ -6,7 +6,7 @@ extern void func_01B0B408(void *);
 extern void func_01B0B310(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B04B18(BatchTask *s4) {
+void passado_volley_task(BatchTask *s4) {
     /* DEBT(PADDING): Reserve the first stack quadword before the teardown messages. */
     u8 pad00[0x10];
     void *m10[1];
@@ -41,12 +41,12 @@ loop:
         }
         v = s3->count % 5;
         if (s3->meshes[v].state == 20000 && s3->secondary[v].state == s3->meshes[v].state) {
-            func_01B04998(&s3->meshes[v], s3->source, &s3->origin);
+            passado_needle_mesh_start(&s3->meshes[v], s3->source, &s3->origin);
             if (--s3->count != 0) {
-                func_01B045A8(&s3->secondary[v], s3->target, s3->context, s3->rotation, 0);
+                passado_needle_hit_start(&s3->secondary[v], s3->target, s3->context, s3->rotation, 0);
                 s3->timer = 6;
             } else {
-                func_01B045A8(&s3->secondary[v], s3->target, s3->context, s3->rotation, 1);
+                passado_needle_hit_start(&s3->secondary[v], s3->target, s3->context, s3->rotation, 1);
                 s3->state = 10000;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }

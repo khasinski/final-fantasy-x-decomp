@@ -37,7 +37,7 @@ extern u8 effect_apply_damage_all[];
 extern u8 D_01B00530[];
 extern P8Motion D_01B06290;
 
-extern void func_01B01068(void);
+extern void rising_actor_spawn(void);
 extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -45,10 +45,10 @@ extern float bezier_eval_cubic(float, float, float, float, float);
 extern struct Chr *effect_target_get_handle(s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
 extern void effect_chr_dispose_with_mgrp(s32);
-extern void func_01B011B8(void);
+extern void rising_actor_emit_particles(void);
 extern int effect_motion_seq_update(P8Motion *);
 
-void ovl_09249_0c80(void)
+void rising_actor_main_task(void)
 {
     Work62B0_09249 *s4 = D_01B062B0;
     s32 st;
@@ -58,7 +58,7 @@ void ovl_09249_0c80(void)
         {
             P8PObj *obj;
 
-            func_01B01068();
+            rising_actor_spawn();
             effect_screen_fade_gray_start(s4->sub400, 1.0f, 0.3f, 30, 0);
             obj = &s4->objs[2];
             particle_mgr_start(D_01B062C0, obj, 2, 0, 0, 0, 0.035f);
@@ -131,7 +131,7 @@ void ovl_09249_0c80(void)
 
     st = s4->state;
     if (st != 0 && st != 4) {
-        func_01B011B8();
+        rising_actor_emit_particles();
     }
     MMI_COPY_VEC_A3(&s4->vec3C0, &s4->vec3E0);
     effect_motion_seq_update(&D_01B06290);

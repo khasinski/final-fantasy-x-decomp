@@ -1,6 +1,6 @@
 #include "particle_tracker.h"
 
-void ovl_09622_d668(ParticlePositionQuery *args)
+void EgoThCst_sample_pos(ParticlePositionQuery *args)
 {
     ParticleNode *obj = args->particle;
     int idx = (int)(args->sampleTime / obj->p40->samplePeriod);

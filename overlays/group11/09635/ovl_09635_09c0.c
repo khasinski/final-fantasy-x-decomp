@@ -10,8 +10,8 @@ extern int D_01B07504;
 
 void effect_run_camera_tasks(void);
 void effect_run_update_tasks(void);
-int func_01B00AF8(void);
-void func_01B00B20(void);
+int hellbiter_load_head_chr_poll(void);
+void hellbiter_scene_init(void);
 
 int func_01B009C0(void)
 {
@@ -20,7 +20,7 @@ int func_01B009C0(void)
     if (op_et_cue_busy_check(1) != 0) {
         return 0;
     }
-    ready = func_01B00AF8();
+    ready = hellbiter_load_head_chr_poll();
     if (ready != 1) {
         return 0;
     }
@@ -31,7 +31,7 @@ int func_01B009C0(void)
     if (MsEffectMotionLevel(D_01B07500) <= 0) {
         return 0;
     }
-    func_01B00B20();
+    hellbiter_scene_init();
     D_01B00000[3] = effect_run_camera_tasks;
     D_01B00000[4] = effect_run_update_tasks;
     return 0;

@@ -48,7 +48,7 @@ typedef struct {
     s32 w24;            /* 0x24 */
 } ArgA180;
 
-void func_01B0A180(ArgA180 *a0)
+void EgoCamMat_init(ArgA180 *a0)
 {
     void *m[2];
     ObjA180 *s0 = a0->obj;

@@ -1,2 +1,2 @@
-#define TRACE_MODEL func_01B0A998
+#define TRACE_MODEL trail_trace_model_triangles
 #include "../../trace_model.inc.c"

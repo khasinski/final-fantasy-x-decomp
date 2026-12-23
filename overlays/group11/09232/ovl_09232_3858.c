@@ -13,18 +13,18 @@ extern s32 D_01B00BFC;
 extern u_long128 D_01B00C00;
 extern u8 D_01B03C10[];
 
-extern void func_01B02D18(void *, void *, void *);
-extern void func_01B03658(void);
+extern void effect_debug_pad_transform_ctrl(void *, void *, void *);
+extern void effect_debug_draw_axis_cross(void);
 extern void func_01B03788(void *, int);
 
-void func_01B03858(float *a0, Vec4_09232_3858 *pts, int count)
+void effect_debug_spline_editor(float *a0, Vec4_09232_3858 *pts, int count)
 {
     float mtx[16];
     Vec4_09232_3858 *p;
 
     p = &pts[D_01B00BFC];
     D_01B00C00 = *(u_long128 *)p;
-    func_01B02D18(&D_01B00C00, 0, 0);
+    effect_debug_pad_transform_ctrl(&D_01B00C00, 0, 0);
     if (D_01B00BF0 != 0) {
         if (D_01B00BF4 & 0x100) {
             func_01B03788(pts, count);
@@ -48,7 +48,7 @@ reload:
         *(u_long128 *)p = D_01B00C00;
         op_spline_xyz_table(a0, &pts[0].x, count);
     }
-    func_01B03658();
+    effect_debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
     op_spline_draw_path3(pts, a0, count, mtx, D_01B03C10);
 }

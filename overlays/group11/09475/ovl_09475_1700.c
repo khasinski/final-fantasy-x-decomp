@@ -6,7 +6,7 @@ extern s32 D_01B0A03C;
 extern void effect_target_get_pos(s32, void *, s32);
 extern float effect_target_get_yaw(s32);
 
-void func_01B01700(void) {
+void kozuka_init_state(void) {
     TriangleScene *s = D_01B0A068;
     float y;
 

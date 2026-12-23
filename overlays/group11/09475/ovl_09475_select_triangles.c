@@ -5,7 +5,7 @@
 #include "vu0_overlay.h"
 
 extern float vec3_distance(float *, float *);
-extern void func_01B01938(float *, float *, float *, float *);
+extern void tri_calc_normal(float *, float *, float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 /* Add xyz, retaining w from the first vector. */
@@ -20,7 +20,7 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 #define MUL_XYZ(p, k)                                                                              \
     OVL_SCALE_XYZ_INPLACE(p, k)
 
-s32 func_01B01D80(Hit *out, float *reference, float *low, float *high, Vec *projected, float radius,
+s32 kozuka_filter_hit_triangles(Hit *out, float *reference, float *low, float *high, Vec *projected, float radius,
                   int trim_height, int filter_angles, int cull) {
     MdcModelEntry *entry;
     Vec center, origin, angles, direction, normal;
@@ -77,7 +77,7 @@ s32 func_01B01D80(Hit *out, float *reference, float *low, float *high, Vec *proj
                             center[3] = 1.0f;
                             if (radius < vec3_distance(reference, center))
                                 continue;
-                            func_01B01938(direction_ptr, a, b, c);
+                            tri_calc_normal(direction_ptr, a, b, c);
                             MUL_XYZ(direction_ptr, 0x447A0000);
                             vec3_dir_to_pitch_yaw(angles, origin, direction_ptr);
                             if (filter_angles == 1) {

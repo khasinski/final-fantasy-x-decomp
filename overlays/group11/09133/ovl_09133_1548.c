@@ -52,7 +52,7 @@ static __inline__ void call_c4b8(void *p0)
     EgoListItm_unlink(m);
 }
 
-void func_01B01548(Ovl9133Msg1548 *msg)
+void ego_multi_hit_strike_damage_fade_task_05s(Ovl9133Msg1548 *msg)
 {
     Ovl9133Eff1548 *eff;
     float t;

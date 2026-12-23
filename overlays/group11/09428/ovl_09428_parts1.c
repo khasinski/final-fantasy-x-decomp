@@ -1,13 +1,13 @@
 #include "rcef_overlay.h"
 void rcefMainKickPar(RcefMainCtx *, RcefObj *, int, int);
-void func_01B00980(W3Task *);
-void func_01B018F8(W3Task *);
-void func_01B01840(W3Task *);
-void func_01B00EE0(W3Task *);
-void func_01B00A78(W3Task *);
-void func_01B00B50(W3Task *);
+void aqua_breath_sustain_m179_60f_seq(W3Task *);
+void aqua_breath_target_splash_seq(W3Task *);
+void aqua_breath_target_hit_wait_seq(W3Task *);
+void aqua_breath_sweep_out_seq(W3Task *);
+void aqua_breath_task_end_seq(W3Task *);
+void aqua_breath_mouth_mist_fade_seq(W3Task *);
 
-void func_01B00A88(W3Task *t)
+void aqua_breath_mouth_mist_bone73_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     rcefObjAttachChr(o, D_00313CB0.caster, 73);
@@ -25,13 +25,13 @@ void func_01B00A88(W3Task *t)
     o->scale[2] = 0.2f;
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
-    rcefTaskSetSeq(t, func_01B00B50);
+    rcefTaskSetSeq(t, aqua_breath_mouth_mist_fade_seq);
     rcefTaskWait(t, 70);
 }
 
-void func_01B00B50(W3Task *t)
+void aqua_breath_mouth_mist_fade_seq(W3Task *t)
 {
     ((RcefObj *)t)->rgba_vel[3] = -0.1f;
-    rcefTaskSetSeq(t, func_01B00A78);
+    rcefTaskSetSeq(t, aqua_breath_task_end_seq);
     rcefTaskWait(t, 10);
 }

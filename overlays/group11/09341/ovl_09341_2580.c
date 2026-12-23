@@ -31,7 +31,7 @@ typedef struct {
 extern u32 D_01B00790;
 extern EgoClass D_01B01490; /* EgoChrMat2 */
 
-void ovl_09341_2580(Arg2580 *a)
+void EgoChrMat2_init(Arg2580 *a)
 {
     EgoChrMat2 *a2 = a->obj;
     EgoChrMat2 *v1 = a->parent;

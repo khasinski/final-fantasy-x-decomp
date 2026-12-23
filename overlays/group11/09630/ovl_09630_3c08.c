@@ -8,7 +8,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 
-void func_01B03C08(void) {
+void dark_shiva_summon_descent_start(void) {
     MeshEffect09630 *s0 = D_01B0C0B0;
     P8PObj *s1 = &s0->objects[2];
     float *s3;

@@ -22,7 +22,7 @@ typedef struct {
     u8 pad06[10];
 } MsgD010;
 
-int func_01B0D010(void)
+int aerospark_uw_pre_update(void)
 {
     MsgD010 m0;
     void *m1[4];

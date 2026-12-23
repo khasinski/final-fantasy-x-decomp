@@ -55,6 +55,6 @@ typedef union {
     void *p;
 } AliasP5008;
 
-#define SHARED_FN ovl_09647_01b04eb8
+#define SHARED_FN energy_ray_beam_damage_task
 #include "shared/ovl_09194_01b05008_09194.inc.c"
 #undef SHARED_FN

@@ -34,7 +34,7 @@ extern void effect_camera_init(int);
 extern void effect_camera_free(void);
 extern EffectCamera *effect_camera_get_slot(int);
 
-void func_01B01C50(void)
+void yojimbo_summon_camera_init(void)
 {
     Ovl09632State_1c50 *s = D_01B096A0;
     EffectCamera *m;
@@ -47,7 +47,7 @@ void func_01B01C50(void)
     copy_vec(s->vecBE0, m->transform.m[3]);
 }
 
-void func_01B01CC0(void)
+void dark_yojimbo_summon_scene_cleanup(void)
 {
     Ch_Dispose(effect_target_get_handle(1));
     effect_chr_dispose_with_mgrp(0x3016);

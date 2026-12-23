@@ -13,7 +13,7 @@ typedef union {
 
 extern void effect_get_fog_params(s32 *a0, s32 *a1);
 
-void ovl_09209_01b01370(void)
+void effect_gs_setup_shards_fog(void)
 {
     s32 buf0[4];
     s32 buf1[4];

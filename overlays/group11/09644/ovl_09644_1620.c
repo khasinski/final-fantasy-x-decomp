@@ -26,7 +26,7 @@ extern void particle_mgr_start(void *, EffObj_09644_1620 *, int, int, int, int, 
 #include "shared/copy_q_09474.inc.c"
 #undef SHARED_FN
 
-void func_01B01620(void)
+void yojimbo_summon_petals_loop_task(void)
 {
     Work8A90_09644_1620 *w = D_01B08A90;
     EffObj_09644_1620 *e;

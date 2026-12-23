@@ -2,7 +2,7 @@
 
 extern EgoClass D_01B03650; /* EgoOmd */
 
-void func_01B05998(MeshInit *arg)
+void EgoOmd_init(MeshInit *arg)
 {
     MeshDraw *draw = arg->draw;
     EgoLinkChild(&draw->node, arg->parent);

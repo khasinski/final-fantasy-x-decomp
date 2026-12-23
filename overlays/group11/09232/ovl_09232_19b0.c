@@ -5,7 +5,7 @@ extern float D_01B00A90;
 extern s32 D_01B00AB8;
 
 
-int func_01B019B0(void)
+int doom_screen_darken_update(void)
 {
     float v[4];
     int c[4];

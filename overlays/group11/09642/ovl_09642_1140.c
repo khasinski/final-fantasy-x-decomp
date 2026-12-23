@@ -8,7 +8,7 @@ extern Scene9642 *D_01B09148;
 extern void MsEffectTerminate(int);
 extern int particle_mgr_update(void *, void *);
 
-void func_01B01140(P8Task *task)
+void shiva_summon_particle_task(P8Task *task)
 {
     Scene9642 *w = D_01B09148;
 

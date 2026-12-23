@@ -38,15 +38,15 @@ typedef struct {
 /* DEBT(FAKE): reads sp+off directly to prevent CSE reusing s4/s5 saved pointers */
 #define SP_OFF(off) ({ register u8 *_sp __asm__("$29"); __asm__("" : "=r"(_sp)); (float *)(_sp + (off)); })
 
-extern void func_01B010F8(float *, float *, float *, float);
-extern void func_01B01518(State9435_1790 *);
+extern void slice_dice_intersect_arena_circle(float *, float *, float *, float);
+extern void slice_dice_select_preset_waypoint(State9435_1790 *);
 extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_width(int);
 extern void effect_get_map_center(float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance_xz(float *, float *);
 
-void func_01B01790(State9435_1790 *s1)
+void slice_dice_compute_dash_path(State9435_1790 *s1)
 {
     float vec0[4];
     float vec1[4];
@@ -63,7 +63,7 @@ void func_01B01790(State9435_1790 *s1)
     register float *pvec4 __asm__("$20"); /* DEBT(REG): keeps vec4 pointer in s4 across transforms */
 
     if (s1->w96C != -1) {
-        func_01B01518(s1);
+        slice_dice_select_preset_waypoint(s1);
         return;
     }
 
@@ -203,7 +203,7 @@ void func_01B01790(State9435_1790 *s1)
                         rad = s1->f950;
                         dist = r;
                         if (dist > rad) {
-                            func_01B010F8(vec8, vec0, pvec2_0, rad);
+                            slice_dice_intersect_arena_circle(vec8, vec0, pvec2_0, rad);
                             vec2[0] = vec8[0];
                             vec2[2] = vec8[2];
                             vec6[0] = 0.0f;
@@ -276,7 +276,7 @@ void func_01B01790(State9435_1790 *s1)
                         float *a1;
                         float *a2;
                         if (dist > h100) {
-                            func_01B010F8(vec8, vec0, pvec2_0, h100);
+                            slice_dice_intersect_arena_circle(vec8, vec0, pvec2_0, h100);
                             {
                                 float f2 = vec8[0];
                                 float f1;

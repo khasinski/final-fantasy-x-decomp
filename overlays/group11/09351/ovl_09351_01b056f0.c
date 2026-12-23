@@ -13,7 +13,7 @@ typedef union QWord_09351 {
 } QWord_09351;
 
 extern ParticleScene9351 *D_01B0E828;
-extern void D_01B05658(ParticleModel *);
+extern void hellfire_target_impact_cb(ParticleModel *);
 extern P8Motion D_01B0E808;
 
 extern void effect_target_get_pos(s32, void *, s32);
@@ -29,7 +29,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void ovl_09351_01b056f0(void)
+void hellfire_targets_fall_start(void)
 {
     QWord_09351 sp00;
     ParticleModel *model;
@@ -77,7 +77,7 @@ void ovl_09351_01b056f0(void)
         target->delay = delay;
         target->mode = 0;
         target->finished = 0;
-        particle_mgr_start(D_01B0D6B8, model, 13, trigger, 0, D_01B05658, 0.1f);
+        particle_mgr_start(D_01B0D6B8, model, 13, trigger, 0, hellfire_target_impact_cb, 0.1f);
 
         {
             void *dst = model->position;
@@ -107,7 +107,7 @@ void ovl_09351_01b056f0(void)
     effect_set_other_allies_visible(1);
 }
 
-void ovl_09351_01b05948(void)
+void hellfire_rising_embers_update(void)
 {
     float mtx[16];
     QWord_09351 sp40;

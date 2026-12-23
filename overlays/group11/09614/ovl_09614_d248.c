@@ -89,11 +89,11 @@ extern void EgoChrDraw_init_simple(EffectInitMessage_09614 *);
 extern void func_01B0F0A0(void *);
 extern void EgoChrDraw_detach(void *);
 extern void EgoAncBld_init_directional(EgoAncBldDirectionalInit *);
-extern void func_01B111B8(void *);
+extern void EgoThTgt_clear_active(void *);
 extern void EgdBlur2_init(void *);
 extern void func_01B11260(void *);
 extern void func_01B11830(void *);
-extern void func_01B11898(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void EgoFlash_start_fade(ColorTransitionMessage *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 extern void func_01B12730(EffectFlagMessage *);
@@ -281,7 +281,7 @@ static inline void setGrayscaleTransition(ColorTransition *transition, float cur
     transition->target.a = alpha;
 }
 
-void ovl_09614_d248(EffectControllerArg *arg)
+void dark_ixion_summon_scene_task(EffectControllerArg *arg)
 {
     /* DEBT(TYPE): unpinned int locals alter regalloc/order on pinned $2-$6 */
     typedef union { void *p; u32 u; } RegU;
@@ -638,7 +638,7 @@ retry:
             (&m60.h.f1)->p4 = NULL;
             (&command->f1)->f8 = 0.05f;
             (&command->f1)->fC = 0.05f;
-            func_01B11898(&m60.h);
+            ego_color_scalar_fade_start(&m60.h);
             s->state = 60;
         }
         break;
@@ -826,7 +826,7 @@ retry:
                 EgoFlash_start_fade(fade);
             }
             m90 = &D_01B042B0;
-            func_01B111B8(&m90);
+            EgoThTgt_clear_active(&m90);
             {
                 MsgU *command = &m60.h;
                 /* DEBT(REG): Hold the header in a3 across the parent and source stores. */

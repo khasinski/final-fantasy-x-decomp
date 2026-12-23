@@ -63,12 +63,12 @@ extern u8 D_01B769F0[];
 
 extern int func_01B02BC0(void *, ...);
 extern int func_01B02BF0(void *, ...);
-extern void func_01B034E0(void *, void *, s32);
+extern void timed_effect_ring_init(void *, void *, s32);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, s32);
 extern void *AtelGetCharHandleFromBindPC2(s32);
 
-int func_01B024C8(s32 a0)
+int ss_liki_effect_init(s32 a0)
 {
     u8 *p0;
     u8 *p1;
@@ -109,11 +109,11 @@ int func_01B024C8(s32 a0)
     func_002EF0D0(&D_01B00C80, 0, 0x30);
     D_01B00C80.h02 = 0x80;
 
-    func_01B034E0(D_01B00E68, D_01B00540, 4);
-    func_01B034E0(D_01B00F78, D_01B005A0, 2);
-    func_01B034E0(D_01B01088, D_01B005D0, 2);
-    func_01B034E0(D_01B01198, D_01B00600, 2);
-    func_01B034E0(D_01B012A8, D_01B00630, 2);
+    timed_effect_ring_init(D_01B00E68, D_01B00540, 4);
+    timed_effect_ring_init(D_01B00F78, D_01B005A0, 2);
+    timed_effect_ring_init(D_01B01088, D_01B005D0, 2);
+    timed_effect_ring_init(D_01B01198, D_01B00600, 2);
+    timed_effect_ring_init(D_01B012A8, D_01B00630, 2);
 
     if ((D_01B00DA0 = AtelGetCharHandleFromBindPC2(0)) == 0) {
         func_01B02BF0(D_01B03898);

@@ -30,7 +30,7 @@ typedef struct {
 } PairedEffectTask;
 
 extern PairPalette D_01B004F0[];
-void func_01B0B518(PairedEffectTask *);
-void func_01B0B880(PairedEffect *, EgoPairActor *, EgoPairActor *, s32, EgoVec *);
+void power_wave_dual_beam_task(PairedEffectTask *);
+void power_wave_dual_beam_start(PairedEffect *, EgoPairActor *, EgoPairActor *, s32, EgoVec *);
 
 #endif

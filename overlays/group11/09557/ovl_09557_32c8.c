@@ -53,18 +53,18 @@ typedef struct {
 } ArgsB;
 
 extern void *D_01B1055C;
-extern void func_01B03250(void);
+extern void camisade_landing_burst_task(void);
 
 extern void func_01B09718(void *);
 
-void func_01B032C8(Ovl09557Work_09557_32c8 *a0, Ovl09557Src *a1, Ovl09557Src *a2) {
+void camisade_landing_burst_start(Ovl09557Work_09557_32c8 *a0, Ovl09557Src *a1, Ovl09557Src *a2) {
     ArgsB a00;
     Args20_09557_32c8 a10;
 
     {
         void **p = (void **)&a00;
         p[0] = a0;
-        p[1] = func_01B03250;
+        p[1] = camisade_landing_burst_task;
         p[2] = a0;
         EgoTask_init(p);
     }

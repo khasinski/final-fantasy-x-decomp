@@ -4,9 +4,9 @@
 
 extern ParticleScene9351 *D_01B0E828;
 extern void effect_screen_blur_start(BlurTrack *, int);
-extern void func_01B03778(float *);
+extern void hellfire_get_mouth_fireball_pos(float *);
 
-void func_01B03800(ParticleModel *model)
+void hellfire_fireball_launch_update(ParticleModel *model)
 {
     ParticleScene9351 *effect = D_01B0E828;
     ParticleModelMotion *motion = &effect->motion;
@@ -27,7 +27,7 @@ void func_01B03800(ParticleModel *model)
             blur->delay = 0;
             effect_screen_blur_start(blur, 20);
         }
-        func_01B03778(model->position);
+        hellfire_get_mouth_fireball_pos(model->position);
     } else {
         scale = 0.05f;
     }

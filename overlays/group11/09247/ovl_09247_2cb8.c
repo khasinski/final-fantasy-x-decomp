@@ -47,11 +47,11 @@ typedef struct {
 } Param6_09247;
 
 extern u8 D_01B009E0[];
-extern u8 D_01B029E8[];
+extern u8 meteor_rock_task[];
 
 extern void func_01B0A598(void *);
 
-void func_01B02CB8(Obj9247 *obj, void *a1, int a2, int a3, int a4)
+void meteor_rock_start(Obj9247 *obj, void *a1, int a2, int a3, int a4)
 {
     register u8 *p050 __asm__("$23") = obj->s050; /* DEBT(REG): pin to match ee-gcc register allocation */
     float f20;
@@ -64,7 +64,7 @@ void func_01B02CB8(Obj9247 *obj, void *a1, int a2, int a3, int a4)
     } u;
 
     u.p.f0 = (u8 *)obj;
-    u.p.f4 = D_01B029E8;
+    u.p.f4 = meteor_rock_task;
     u.p.f8 = (u8 *)obj;
     EgoTask_init(&u.p);
 

@@ -22,7 +22,7 @@ void effect_target_set_visible_appear(s32, s32);
 void effect_target_set_visible(s32, s32);
 void vec3_add_rotated_offset(void *, void *, void *);
 
-void ovl_09348_20a0(void) {
+void ifrit_summon_work_init(void) {
     float v0[4];
     float v1[4];
     float v2[4];

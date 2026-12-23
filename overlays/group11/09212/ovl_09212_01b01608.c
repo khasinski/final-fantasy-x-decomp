@@ -77,8 +77,8 @@ void op_et_tex_load_triger(s32);
 int MsPauseChrEffectAll(s32);
 void func_0029A890(void);
 
-void func_01B01AF8(void *);
-void func_01B01B90(void);
+void bahamut_summon_back_color_lerp_step(void *);
+void bahamut_summon_build_mdc_model(void);
 float effect_target_get_yaw(s32);
 void effect_target_get_pos(s32, void *, s32);
 void effect_target_bindeff_on(s32);
@@ -105,14 +105,14 @@ EffectCamera *effect_camera_get_slot(s32);
 void effect_script_start(EffectScript *, EffectScriptWord *);
 s32 effect_script_run(EffectScript *);
 
-void func_01B01748(P8Task *a0);
-void func_01B01820(P8Task *);
-void func_01B01888(void);
-void func_01B019E8(void);
-void func_01B01A58(void);
-void func_01B01AC8(void *a0, s32 a1);
+void bahamut_summon_script_task(P8Task *a0);
+void bahamut_summon_particles_task(P8Task *);
+void bahamut_summon_work_init(void);
+void bahamut_summon_camera_init(void);
+void bahamut_summon_scene_cleanup(void);
+void bahamut_summon_back_color_lerp_start(void *a0, s32 a1);
 
-s32 func_01B01608(void)
+s32 bahamut_summon_scene_init(void)
 {
     u8 *base;
     P8PppMgr *mgr;
@@ -128,22 +128,22 @@ s32 func_01B01608(void)
     mgr = &D_01B0A7A0;
     mgr->cfg = P8ParticleConfig(D_01B0FE70, 0);
     particle_mgr_init(mgr, D_01B00040, base, 0x40000);
-    func_01B01888();
-    func_01B01B90();
-    func_01B019E8();
+    bahamut_summon_work_init();
+    bahamut_summon_build_mdc_model();
+    bahamut_summon_camera_init();
     effect_script_start(&D_01B0A7E8, D_01B00848);
     effect_script_start(&D_01B0A848, D_01B00CF0);
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(func_01B01748);
+    t = effect_task_alloc(bahamut_summon_script_task);
     t->group = 1;
     effect_task_enqueue(t);
-    t = effect_task_alloc(func_01B01820);
+    t = effect_task_alloc(bahamut_summon_particles_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void func_01B01748(P8Task *a0)
+void bahamut_summon_script_task(P8Task *a0)
 {
     Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
     s32 ret;
@@ -157,16 +157,16 @@ void func_01B01748(P8Task *a0)
         copy_q(&w->q9F0, &w->qAB0);
         effect_motion_seq_update(&D_01B0A8A8);
         effect_motion_seq_update(&D_01B0A8C8);
-        func_01B01AF8(&w->vEC0);
+        bahamut_summon_back_color_lerp_step(&w->vEC0);
         effect_camera_update_all();
     } else {
         w->w31D8 = 1;
-        func_01B01A58();
+        bahamut_summon_scene_cleanup();
         effect_task_free(a0);
     }
 }
 
-void func_01B01820(P8Task *task)
+void bahamut_summon_particles_task(P8Task *task)
 {
     Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
 
@@ -175,7 +175,7 @@ void func_01B01820(P8Task *task)
     }
 }
 
-void func_01B01888(void)
+void bahamut_summon_work_init(void)
 {
     Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
     float pos[4];
@@ -206,7 +206,7 @@ void func_01B01888(void)
         ec0[1] = 0;
         ec0[2] = 0;
         ec0[3] = 0x80;
-        func_01B01AC8(ec0, 1);
+        bahamut_summon_back_color_lerp_start(ec0, 1);
     }
     w->w31C0 = 0;
     w->w31C4 = 0;
@@ -215,7 +215,7 @@ void func_01B01888(void)
     D_01B0A8DC = 1;
 }
 
-void func_01B019E8(void)
+void bahamut_summon_camera_init(void)
 {
     Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
     EffectCamera *obj;
@@ -228,7 +228,7 @@ void func_01B019E8(void)
     copy_q(&obj->transform.q[3], &w->qA90);
 }
 
-void func_01B01A58(void)
+void bahamut_summon_scene_cleanup(void)
 {
     effect_target_set_draw_en_effect(-1, 0);
     effect_target_set_shadow(-1, -1);
@@ -241,7 +241,7 @@ void func_01B01A58(void)
     effect_set_map_render(1);
 }
 
-void func_01B01AC8(void *a0, s32 a1)
+void bahamut_summon_back_color_lerp_start(void *a0, s32 a1)
 {
     Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
     s32 *f = &w->vEC0.s.w0;

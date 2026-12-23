@@ -1,6 +1,6 @@
 #include "scene.h"
 
-void func_01B02CC8(void) {
+void tornado_double_flash_start(void) {
     SceneWork_09441 *s = D_01B093A8;
     ColorTrack *p = &s->colors[1];
 

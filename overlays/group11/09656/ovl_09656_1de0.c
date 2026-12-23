@@ -11,7 +11,7 @@ extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_zoom_blur_start(Burst *, int);
 
-void func_01B01DE0(void) {
+void dark_hellfire_short_rear_stance_start(void) {
     ParticleScene9607 *s = D_01B0A988;
     ParticleShake *s0;
     Burst *impact;

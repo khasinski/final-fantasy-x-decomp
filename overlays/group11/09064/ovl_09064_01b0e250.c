@@ -37,7 +37,7 @@ typedef struct PktE250 {
 
 extern u128 g_GsEnvInitPacket[];
 
-void ovl_09064_01b0e250(PktE250 *pkt)
+void scan_dma_capture_fb_half(PktE250 *pkt)
 {
     s32 idx;
     u8 *db = (u8 *)Sg_GetDBuffDC(&idx);

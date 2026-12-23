@@ -9,7 +9,7 @@ void *func_002EF0D0(void *p, int v, int n);
 int func_01B01CA8(char *fmt, ...);
 void func_01B01CD8(char *fmt, ...);
 
-#define SHARED_FN func_01B025C8
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B01CA8
 #define SHARED_S2 D_01B02A00
 #define SHARED_S3 func_01B01CD8
@@ -19,12 +19,12 @@ void func_01B01CD8(char *fmt, ...);
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B02678(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B027D0
+#define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 func_01B01CD8
 #define SHARED_S2 D_01B02A10
 #include "shared/func_01B01098_09336.inc.c"

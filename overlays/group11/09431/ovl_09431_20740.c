@@ -41,7 +41,7 @@ static inline void call_dep(Traversal *tmp, EgoMovMat *dep, u8 b05)
     dep->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)tmp);
 }
 
-void ovl_09431_20740(Traversal *ctx)
+void EgoMovMat_visit(Traversal *ctx)
 {
     float v00[4];
     EgoMovMat *n = ctx->node;

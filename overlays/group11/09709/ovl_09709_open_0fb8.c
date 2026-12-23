@@ -12,9 +12,9 @@ extern struct Chr *D_01B00A94;
 extern char D_01B02568[];
 
 int func_01B02170(char *, ...);
-void func_01B00BB8(float (*)[4], void *, int, float, float);
+void lake_build_surface_mtx_bone(float (*)[4], void *, int, float, float);
 
-#define SHARED_FN func_01B00FB8
+#define SHARED_FN lake_ripple_light_init
 #define SHARED_S1 func_01B02170
 #define SHARED_S2 D_01B02568
 #define SHARED_S3 D_01B00A90
@@ -29,11 +29,11 @@ void func_01B00BB8(float (*)[4], void *, int, float, float);
 #undef SHARED_S4
 #undef SHARED_S5
 
-int func_01B01068(Slot80 *p)
+int macalania_spring2_ripple_light_update(Slot80 *p)
 {
     float m[4][4];
 
-    func_01B00BB8(m, D_01B00A94, 0x74, D_01B0061C, p->pose.scale[0]);
+    lake_build_surface_mtx_bone(m, D_01B00A94, 0x74, D_01B0061C, p->pose.scale[0]);
     sceVu0CopyMatrix(g_pppWorldMatrix, m);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);

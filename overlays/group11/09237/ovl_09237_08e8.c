@@ -10,35 +10,35 @@ extern float D_01B013D0[4];
 
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 
-void func_01B00920(W3Task *t);
-void func_01B009D8(W3Task *t);
-void func_01B00AC0(W3Task *t);
-void func_01B00B00(W3Task *t);
-void func_01B00B10(W3Task *t);
-void func_01B00BB8(W3Task *t);
-void func_01B00E10(W3Task *t);
-void func_01B010F0(W3Task *t);
+void bad_breath_seq_emit_clouds_loop(W3Task *t);
+void bad_breath_seq_apply_all_damage_wait(W3Task *t);
+void rcef_seq_reset_caster_wait_sound(W3Task *t);
+void rcef_seq_task_finish(W3Task *t);
+void bad_breath_bone119_mouth_par_task(W3Task *t);
+void bad_breath_cloud_puff_spawn_task(W3Task *t);
+void bad_breath_cloud_puff_wave_tick(W3Task *t);
+void bad_breath_target_hit_par_task(W3Task *t);
 
-void func_01B008E8(W3Task *t)
+void bad_breath_seq_play_se0_emit(W3Task *t)
 {
     rcefPlaySe(0);
-    rcefTaskSetSeqCont(t, func_01B00920);
+    rcefTaskSetSeqCont(t, bad_breath_seq_emit_clouds_loop);
 }
 
-void func_01B00920(W3Task *t)
+void bad_breath_seq_emit_clouds_loop(W3Task *t)
 {
     if (D_01B01390 >= 0x14) {
-        rcefTaskSetSeq(t, func_01B009D8);
+        rcefTaskSetSeq(t, bad_breath_seq_apply_all_damage_wait);
         rcefTaskWait(t, D_01B01394 - 0x23);
     } else {
-        rcefMainCreateTask(&D_00313CB0, func_01B00BB8);
-        rcefMainCreateTask(&D_00313CB0, func_01B00BB8);
-        rcefMainCreateTask(&D_00313CB0, func_01B00BB8);
+        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
         D_01B01390++;
     }
 }
 
-void func_01B009D8(W3Task *t)
+void bad_breath_seq_apply_all_damage_wait(W3Task *t)
 {
     int i;
     W3Task *r;
@@ -46,26 +46,26 @@ void func_01B009D8(W3Task *t)
     rcefPlaySe(1);
     for (i = 0; i < D_00313CB0.target_count; i++) {
         rcefSetDamage(D_00313CB0.targets[i], 0);
-        r = RcefStartTask(&D_00313CB0, func_01B010F0);
+        r = RcefStartTask(&D_00313CB0, bad_breath_target_hit_par_task);
         r->frame[r->sp].count = i;
     }
-    rcefTaskSetSeq(t, func_01B00AC0);
+    rcefTaskSetSeq(t, rcef_seq_reset_caster_wait_sound);
     rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
-void func_01B00AC0(W3Task *t)
+void rcef_seq_reset_caster_wait_sound(W3Task *t)
 {
     rcefResetCasterMotion();
-    rcefTaskSetSeq(t, func_01B00B00);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitSoundCueSeq);
 }
 
-void func_01B00B00(W3Task *t)
+void rcef_seq_task_finish(W3Task *t)
 {
     t->flags |= 4;
 }
 
-void func_01B00B10(W3Task *t)
+void bad_breath_bone119_mouth_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -80,15 +80,15 @@ void func_01B00B10(W3Task *t)
     o->scale[1] = 0.5f;
     o->scale[2] = 0.5f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
-    rcefTaskSetSeq(t, func_01B00B00);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-#define SHARED_FN func_01B00BB8
+#define SHARED_FN bad_breath_cloud_puff_spawn_task
 #define SHARED_S1 D_01B01394
 #define SHARED_S2 D_01B013B0
 #define SHARED_S3 D_01B013D0
-#define SHARED_S4 func_01B00E10
+#define SHARED_S4 bad_breath_cloud_puff_wave_tick
 #include "shared/func_01B00BB8_09237.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

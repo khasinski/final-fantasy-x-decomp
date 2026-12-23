@@ -49,11 +49,11 @@ int func_01B00FE8(char *fmt, ...);
 void func_01B01018(char *fmt, ...);
 int func_01B01040(char *fmt, ...);
 void func_01B01080(int a, int b);
-void func_01B01090(TtRing *r, TtEnt *tbl, int n);
-int func_01B01140(TtRing *r);
-int func_01B01298(TtRing *r);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
+int timed_effect_ring_update(TtRing *r);
+int timed_effect_ring_end(TtRing *r);
 
-int func_01B00700(Slot80 *p)
+int dome_column_trans_init(Slot80 *p)
 {
     func_01B00FE8(D_01B01370, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B00528;
@@ -72,7 +72,7 @@ int func_01B00700(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B007C8(Slot80 *p)
+int dome_column_trans_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -81,7 +81,7 @@ int func_01B007C8(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00850(Slot80 *p)
+int dome_column_trans_close(Slot80 *p)
 {
     func_01B00FE8(D_01B01388, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B00528;
@@ -89,7 +89,7 @@ int func_01B00850(Slot80 *p)
     return 1;
 }
 
-int func_01B008A0(int a)
+int dome_column_effect_init(int a)
 {
     u8 *base;
     HeapCfg *c;
@@ -107,7 +107,7 @@ int func_01B008A0(int a)
     pppInitEnv(&D_01B00528, D_01B00524, D_01B00514, 0x80000);
     c = D_01B00524;
     BindParticleResources(&D_01B00528, c);
-    func_01B01090(&D_01B005E8, D_01B004F0, 1);
+    timed_effect_ring_init(&D_01B005E8, D_01B004F0, 1);
     D_01B005E0 = AtelGetCharHandleFromBindPC2(5);
     if (D_01B005E0 == 0) {
         func_01B01018(D_01B013B0);
@@ -125,7 +125,7 @@ int func_01B009E0(void)
     return 1;
 }
 
-#define SHARED_FN func_01B009E8
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00508
 #define SHARED_S2 D_01B0050C
 #define SHARED_S3 D_01B0051C
@@ -137,7 +137,7 @@ int func_01B009E0(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00AA0(void)
+int dome_column_effect_update(void)
 {
     int running = 1;
 
@@ -151,10 +151,10 @@ int func_01B00AA0(void)
     if (AtelGetEffectFlag(1) != 0) {
         func_01B01080(0x20, 0x1A);
         func_01B01040(D_01B013B8, D_01B005E8.frame);
-        running = func_01B01140(&D_01B005E8);
+        running = timed_effect_ring_update(&D_01B005E8);
     }
     if (running == 0) {
-        func_01B01298(&D_01B005E8);
+        timed_effect_ring_end(&D_01B005E8);
         func_01B00FE8(D_01B013C8, D_01B005E4);
         MsEffectTerminate(D_01B0051C);
         return 1;
@@ -175,17 +175,17 @@ int func_01B00BA0(void)
 
 #include "../../types/TtVec.h"
 
-void func_01B00BA8(float *dst, float *src)
+void mtx_copy_z_axis(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B00BB0(float *v)
+void vec3_random_unit(float *v)
 {
     OVL_VEC3_RANDOM_UNIT_BODY(v);
 }
 
-void func_01B00C80(float *m, float scale)
+void mtx_make_scale_uniform(float *m, float scale)
 {
     sceVu0UnitMatrix(m);
     m[10] = scale;
@@ -193,7 +193,7 @@ void func_01B00C80(float *m, float scale)
     m[0] = scale;
 }
 
-void func_01B00CC0(float *a, float *b)
+void vec4_swap(float *a, float *b)
 {
     float tmp[4];
 
@@ -202,19 +202,19 @@ void func_01B00CC0(float *a, float *b)
     sceVu0CopyVector(b, tmp);
 }
 
-#define SHARED_FN func_01B00D10
+#define SHARED_FN mtx_look_dir
 #define SHARED_S1 D_01B013F0
 #include "shared/func_01B01DC8_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-#define SHARED_FN func_01B00E08
+#define SHARED_FN mtx_look_at
 #define SHARED_S1 D_01B013F0
 #include "shared/func_01B01EC0_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-float func_01B00F28(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
@@ -249,7 +249,7 @@ void func_01B01088(void)
 {
 }
 
-#define SHARED_FN func_01B01090
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B00FE8
 #define SHARED_S2 D_01B01400
 #define SHARED_S3 func_01B01018
@@ -259,12 +259,12 @@ void func_01B01088(void)
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B01140(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01298
+#define SHARED_FN timed_effect_ring_end
 #define SHARED_S1 func_01B00FE8
 #define SHARED_S2 D_01B01410
 #define SHARED_S3 func_01B01018

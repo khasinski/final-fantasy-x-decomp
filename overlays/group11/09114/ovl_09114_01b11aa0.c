@@ -80,7 +80,7 @@ static inline void iter_children(Visit11AA0 *it)
     it->visited = 1;
 }
 
-void func_01B11AA0(Visit11AA0 *ctx)
+void EgoThCst_visit(Visit11AA0 *ctx)
 {
     u8 unused[0x40];
     Vec4F vec = D_01B1FBE0;

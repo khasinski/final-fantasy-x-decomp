@@ -8,7 +8,7 @@ extern Ovl09474Work_31e8 *D_01B0A480;
 extern void *effect_target_get_handle(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-void func_01B031E8(void)
+void yojimbo_summon_load_gate_tex(void)
 {
     void *s0 = effect_target_get_handle(2);
 
@@ -18,7 +18,7 @@ void func_01B031E8(void)
     Ch_TextureLoadClut(s0, -1);
 }
 
-#define SHARED_FN func_01B03248
+#define SHARED_FN yojimbo_summon_offset_yojimbo
 #define SHARED_S1 D_01B0A480
 #define SHARED_S2 vec3_add_rotated_offset
 #include "shared/func_01B03248_09474.inc.c"

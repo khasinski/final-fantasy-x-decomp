@@ -25,8 +25,8 @@
     "syms": {
       "particle_anim_init": "0x01B01420",
       "particle_anim_draw_zbias": "0x01B014A8",
-      "func_01B01698": "0x01B01698",
-      "func_01B016F8": "0x01B016F8",
+      "anim_particle_spawn": "0x01B01698",
+      "anim_particle_reset": "0x01B016F8",
       "particle_anim_step": "0x01B01728"
     },
     "text_end": "0x01B01728",
@@ -42,16 +42,16 @@
     "syms": {
       "particle_anim_init": "0x01B01420",
       "particle_anim_draw_zbias": "0x01B014A8",
-      "func_01B01698": "0x01B01698",
-      "func_01B016F8": "0x01B016F8",
+      "anim_particle_spawn": "0x01B01698",
+      "anim_particle_reset": "0x01B016F8",
       "particle_anim_step": "0x01B01728",
-      "func_01B01908": "0x01B01908",
-      "func_01B01910": "0x01B01910",
-      "func_01B01988": "0x01B01988",
-      "func_01B01AC0": "0x01B01AC0",
-      "func_01B01B20": "0x01B01B20",
-      "func_01B01BF8": "0x01B01BF8",
-      "func_01B01C60": "0x01B01C60"
+      "anim_particle_set_alpha": "0x01B01908",
+      "anim_particle_pool_init": "0x01B01910",
+      "anim_particle_pool_update": "0x01B01988",
+      "anim_particle_pool_alloc": "0x01B01AC0",
+      "anim_particle_pool_draw": "0x01B01B20",
+      "anim_particle_pool_set_forces": "0x01B01BF8",
+      "anim_particle_pool_count_active": "0x01B01C60"
     },
     "text_end": "0x01B01C9C",
     "text_start": "0x01B01908"
@@ -83,11 +83,11 @@
       "D_01B01F98": "0x01B01F98",
       "D_01B01FB0": "0x01B01FB0",
       "func_01B01380": "0x01B01380",
-      "func_01B01910": "0x01B01910",
-      "func_01B01988": "0x01B01988",
-      "func_01B01AC0": "0x01B01AC0",
-      "func_01B01B20": "0x01B01B20",
-      "func_01B01BF8": "0x01B01BF8"
+      "anim_particle_pool_init": "0x01B01910",
+      "anim_particle_pool_update": "0x01B01988",
+      "anim_particle_pool_alloc": "0x01B01AC0",
+      "anim_particle_pool_draw": "0x01B01B20",
+      "anim_particle_pool_set_forces": "0x01B01BF8"
     }
   },
   {
@@ -119,7 +119,7 @@
       "D_01B1BE80": "0x01B1BE80",
       "func_01B01380": "0x01B01380",
       "func_01B013B0": "0x01B013B0",
-      "func_01B01CA0": "0x01B01CA0"
+      "timed_effect_ring_init": "0x01B01CA0"
     }
   },
   {
@@ -147,8 +147,8 @@
       "func_01B01380": "0x01B01380",
       "func_01B013D8": "0x01B013D8",
       "func_01B01418": "0x01B01418",
-      "func_01B01D50": "0x01B01D50",
-      "func_01B01EA8": "0x01B01EA8"
+      "timed_effect_ring_update": "0x01B01D50",
+      "timed_effect_ring_end_quiet": "0x01B01EA8"
     }
   },
   {

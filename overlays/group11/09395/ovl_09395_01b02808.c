@@ -12,7 +12,7 @@ extern void func_01B05450(void *, float);
 extern void effect_sys_motion_seq_update(void *);
 extern void func_01B05458(void *, float);
 
-int func_01B02808(void)
+int mega_death_chr_update(void)
 {
     float mat0[4][4];
     float mat1[4][4];

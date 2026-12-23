@@ -19,7 +19,7 @@ extern void func_01B01FA0(float *, float);
 extern void Sg_PLightAllocate(int);
 extern void Sg_PLightDefine(int, int, int, int, int, float, float, float, float);
 
-int func_01B005E8(void)
+int bevelle_transform_lights_start(void)
 {
     int i;
 
@@ -37,7 +37,7 @@ int func_01B005E8(void)
     return 1;
 }
 
-int func_01B006F0(void)
+int bevelle_transform_lights_update(void)
 {
     int i;
 
@@ -49,7 +49,7 @@ int func_01B006F0(void)
     return 1;
 }
 
-int func_01B007A0(void)
+int bevelle_transform_lights_end(void)
 {
     func_01B010B8(D_01B022D0, D_01B00490);
     Ch_SetCalcNorm(D_01B00494, 0);
@@ -58,7 +58,7 @@ int func_01B007A0(void)
     return 1;
 }
 
-int func_01B007F8(Slot80 *o)
+int bevelle_transform_part0_start(Slot80 *o)
 {
     func_01B010B8(D_01B022E8, D_01B00490);
     g_PppCurrentHeapMgr = &D_01B003E0;

@@ -14,7 +14,7 @@ extern Ovl09644Work_1578 *D_01B08A90;
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void ovl_09644_1578(void)
+void yojimbo_summon_short_fade_flash_in(void)
 {
     Ovl09644Work_1578 *w = D_01B08A90;
     ColorTrack *s0;

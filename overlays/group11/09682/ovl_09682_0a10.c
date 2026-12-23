@@ -27,11 +27,11 @@ extern void fn_ovl_0bd8(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
-void ovl_09682_0af8(P8Task *task);
-void ovl_09682_0b60(P8Task *);
-void ovl_09682_0bc8(void);
+void znkd_shatter_script_task(P8Task *task);
+void znkd_shatter_particles_task(P8Task *);
+void znkd_shatter_work_init(void);
 
-int ovl_09682_0a10(void)
+int znkd_shatter_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;
@@ -42,18 +42,18 @@ int ovl_09682_0a10(void)
     g_ovl_work = (Ovl09682Work *)(p + 0x140000);
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_69a0, 0x40000);
-    ovl_09682_0bc8();
+    znkd_shatter_work_init();
     effect_script_start(&g_ovl_script, g_ovl_dat_0510);
-    task = effect_task_alloc(ovl_09682_0af8);
+    task = effect_task_alloc(znkd_shatter_script_task);
     task->group = 1;
     effect_task_enqueue(task);
-    task = effect_task_alloc(ovl_09682_0b60);
+    task = effect_task_alloc(znkd_shatter_particles_task);
     task->group = 2;
     effect_task_enqueue(task);
     return 0;
 }
 
-void ovl_09682_0af8(P8Task *task)
+void znkd_shatter_script_task(P8Task *task)
 {
     Ovl09682Work *w = g_ovl_work;
 
@@ -64,7 +64,7 @@ void ovl_09682_0af8(P8Task *task)
     }
 }
 
-void ovl_09682_0b60(P8Task *task)
+void znkd_shatter_particles_task(P8Task *task)
 {
     Ovl09682Work *w = g_ovl_work;
 
@@ -73,7 +73,7 @@ void ovl_09682_0b60(P8Task *task)
     }
 }
 
-void ovl_09682_0bc8(void)
+void znkd_shatter_work_init(void)
 {
     g_ovl_work->done = 0;
 }

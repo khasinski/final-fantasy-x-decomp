@@ -15,8 +15,8 @@ extern int D_01B00F0C;
 extern unsigned short D_01B00F10;
 extern unsigned short D_01B00F14;
 extern unsigned char D_01B00F16;
-extern void func_01B03B28(void);
-extern void func_01B03B68(void);
+extern void effect_debug_line_pkt_alloc(void);
+extern void effect_debug_line_pkt_free(void);
 extern void func_01B04148(void *, float);
 extern void func_01B04150(void *, float);
 

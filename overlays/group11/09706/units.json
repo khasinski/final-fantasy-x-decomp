@@ -45,7 +45,7 @@
       "func_002D0698": "0x002D0698",
       "func_002D0750": "0x002D0750",
       "func_002B2730": "0x002B2730",
-      "func_01B01440": "0x01B01440",
+      "timed_effect_ring_update": "0x01B01440",
       "func_002DA928": "0x002DA928",
       "func_002DA610": "0x002DA610",
       "func_002DAC50": "0x002DAC50"
@@ -103,7 +103,7 @@
       "func_002DD0C0": "0x002DD0C0",
       "func_002DCE08": "0x002DCE08",
       "func_002DD0B0": "0x002DD0B0",
-      "func_01B00F50": "0x01B00F50",
+      "mtx_make_scale_uniform": "0x01B00F50",
       "func_002DCE38": "0x002DCE38",
       "func_00267658": "0x00267658"
     },
@@ -136,7 +136,7 @@
       "D_01B00430": "0x01B00430",
       "D_006A3A70": "0x006A3A70",
       "D_006A3970": "0x006A3970",
-      "D_01B00658": "0x01B00658",
+      "title_vram_swap_draw_cb": "0x01B00658",
       "D_01B00538": "0x01B00538",
       "func_002D28E8": "0x002D28E8",
       "func_001AACA0": "0x001AACA0",
@@ -145,7 +145,7 @@
       "func_002B2E30": "0x002B2E30",
       "func_002B2C50": "0x002B2C50",
       "func_002B2F20": "0x002B2F20",
-      "func_01B015A0": "0x01B015A0"
+      "timed_effect_ring_end_quiet": "0x01B015A0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -178,7 +178,7 @@
       "D_01B00430": "0x01B00430",
       "D_01B00538": "0x01B00538",
       "D_01B003E0": "0x01B003E0",
-      "func_01B013C0": "0x01B013C0"
+      "timed_effect_ring_init_quiet": "0x01B013C0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

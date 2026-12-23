@@ -4,7 +4,7 @@
 
 extern float D_01B01AA4;
 
-extern void func_01B00B68(RcefObj *, float, int, int);
+extern void aqua_breath_ring_particle_spawn(RcefObj *, float, int, int);
 extern void func_01B014D8(W3Task *);
 extern void rcef_spark_child_spawn_task(W3Task *);
 
@@ -23,7 +23,7 @@ void rcef_dual_ring_emitter_task(W3Task *t)
     ang = D_01B01AA4;
     for (i = 0; i < 2; i++) {
         RcefObj *o = rcefMainCreateTask(&D_00313CB0, func_01B014D8);
-        func_01B00B68(o, ang, i, 2);
+        aqua_breath_ring_particle_spawn(o, ang, i, 2);
     }
     D_01B01AB4++;
     if (D_01B01AB8 + 20 < D_01B01AB4) {

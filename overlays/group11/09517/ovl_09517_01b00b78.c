@@ -6,7 +6,7 @@
 typedef unsigned int u128 __attribute__((mode(TI)));
 
 
-void ovl_09517_01b00b78(void)
+void effect_gs_set_test_tex1_zbuf_texa(void)
 {
     DmaChannel *ch;
     Qword *spad;

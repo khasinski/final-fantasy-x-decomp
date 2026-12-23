@@ -28,7 +28,7 @@ extern const s32 D_01B011EC;
 extern void op_spline_xyz(void *, void *, void *, s32, float);
 extern void op_oef2_se_3d_move(void *, void *, s32);
 
-s32 func_01B02148(Slot80 *s3)
+s32 mega_death_soul_spline_update(Slot80 *s3)
 {
     s32 idx;
     s32 i;

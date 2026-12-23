@@ -12,7 +12,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void func_01B02D98(void) {
+void ifrit_summon_spawn_rising_sparks(void) {
     float mat0[16];
     float mat1[16];
     float v80[4];
@@ -62,14 +62,14 @@ void func_01B02D98(void) {
     }
 }
 
-void func_01B03020(void) {
+void ifrit_summon_yuna_rise_step(void) {
     PartScene9348 *s = D_01B0AB88;
     float y = s->vec1540[1] - 1.0f;
     s->vec1540[1] = y;
     s->vec14E0[1] = y;
 }
 
-void func_01B03048(void) {
+void ifrit_summon_yuna_hover_offset(void) {
     float mat[16];
     float v[4];
     PartScene9348 *s = D_01B0AB88;
@@ -88,7 +88,7 @@ void func_01B03048(void) {
     s->vec14E0[1] = y;
 }
 
-void func_01B030E0(void) {
+void ifrit_summon_ascent_step(void) {
     PartScene9348 *s = D_01B0AB88;
     float y;
     s->vec1560[1] -= 1.0f;
@@ -97,7 +97,7 @@ void func_01B030E0(void) {
     s->vec14E0[1] = y;
 }
 
-void func_01B03118(void) {
+void ifrit_summon_pillar_flame_start(void) {
     PartScene9348 *s = D_01B0AB88;
     P8PObj *obj = &s->parts.objects[6];
     particle_mgr_start(&D_01B0AA48, obj, 1, 0, 0, 0, 0.055f);

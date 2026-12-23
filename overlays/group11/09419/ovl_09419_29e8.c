@@ -7,7 +7,7 @@ extern char D_01B04198[];
 
 extern int func_01B03408(char *, ...);
 
-void func_01B029E8(Slot80 *p)
+void geosgano_escape_s1_ripple_init(Slot80 *p)
 {
     func_01B03408(D_01B04198, D_01B01058);
     g_PppCurrentHeapMgr = &D_01B007E8;

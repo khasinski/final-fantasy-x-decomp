@@ -77,7 +77,7 @@ DEF_CALL1(func_01B10940)
 #define ROTATE_TRAIL_BASIS(matrix, rotation) \
     OVL_ROTATE_XY_M_FIRST(matrix, rotation)
 
-void func_01B04470(Task_09556 *task)
+void razzia_lance_trail_task(Task_09556 *task)
 {
     struct {
         u8 pad00[0x80];

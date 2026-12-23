@@ -13,7 +13,7 @@ extern void effect_tex_clut_cue_range(void *, s32, s32);
 extern void effect_sound_cue_range(void *, s32, s32);
 extern void effect_sound_stream_cue(void *, s32, s32);
 
-s32 func_01B01B60(void *a0) {
+s32 ifrit_summon_init(void *a0) {
     D_01B0A9B8 = a0;
     effect_targets_init_battle();
     effect_save_screen_color();

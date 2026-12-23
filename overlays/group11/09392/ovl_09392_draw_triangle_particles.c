@@ -54,7 +54,7 @@ static inline void add_xyz(float *d, float *a, float *b) {
     }
 /* Draw the live triangle particles of a mesh: each one moves, spins and fades, then its triangle is
  * projected and packed into the double-buffered scratchpad banks.  Returns the triangles drawn. */
-int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
+int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int alpha)
 {
     Matrix screen, view, combined, identity, local;
     u32 color[4];

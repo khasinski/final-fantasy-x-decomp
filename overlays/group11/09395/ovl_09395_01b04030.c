@@ -29,7 +29,7 @@ typedef struct Obj4030_09395 {
 } Obj4030_09395;
 
 
-int func_01B04030(Obj4030_09395 *t0)
+int particle_anim_step(Obj4030_09395 *t0)
 {
     u32 flags = t0->flags;
 

@@ -23,10 +23,10 @@ extern u8 D_01B00658[];
 extern const P8MotCmd D_01B006F0[];
 extern int D_01B00738[];
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void D_01B01DE0(P8Task *);
-extern void D_01B01EA0(P8Task *);
-extern u8 D_01B020D0[];
-extern u8 D_01B02140[];
+extern void death_effect_update_task(P8Task *);
+extern void death_blade_spark_emitter_task(P8Task *);
+extern u8 death_sync_par_to_bone45_cb[];
+extern u8 death_aura_activate_cb[];
 extern int D_01B074D0;
 extern P8Motion D_01B074D8;
 extern P8PObj D_01B07760[];
@@ -40,8 +40,8 @@ extern u8 *D_01B081D0;
 extern u8 *D_01B081D4;
 extern u8 D_01BB65C0[];
 
-void func_01B02178(void);
-void func_01B021C0(void);
+void death_aura_nodes_init(void);
+void death_target_apply_tex_and_mdc(void);
 void effect_targets_init_field(int a0);
 float effect_target_get_yaw(int a0);
 void effect_target_get_pos(int a0, float *a1, int a2);
@@ -95,7 +95,7 @@ int func_01B01898(void)
     p->trans.f[1] -= 30.0;
 
     p = &D_01B07760[2];
-    particle_mgr_start(&D_01B08190, p, 1, 98, 0, D_01B020D0, 0.6f);
+    particle_mgr_start(&D_01B08190, p, 1, 98, 0, death_sync_par_to_bone45_cb, 0.6f);
     p->offset.v.x += 500.0f;
 
     p = &D_01B07760[3];
@@ -113,15 +113,15 @@ int func_01B01898(void)
     p->offset.v.z -= 5.0f;
 
     p = &D_01B07760[5];
-    particle_mgr_start(&D_01B08190, p, 2, 208, 0, D_01B02140, 0.32f);
+    particle_mgr_start(&D_01B08190, p, 2, 208, 0, death_aura_activate_cb, 0.32f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 12.0f;
     p->offset.v.z -= 7.0f;
 
-    func_01B021C0();
+    death_target_apply_tex_and_mdc();
     effect_target_set_draw_en_effect(-1, 1);
-    func_01B02178();
+    death_aura_nodes_init();
 
     D_01B08188 = 0;
     D_01B0818C = 0;
@@ -154,24 +154,24 @@ int func_01B01898(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(D_01B01EA0);
+    t = effect_task_alloc(death_blade_spark_emitter_task);
     t->arg.half[0] = 0;
     t->arg.half[1] = 0x19;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(D_01B01EA0);
+    t = effect_task_alloc(death_blade_spark_emitter_task);
     t->arg.half[0] = 0x3C;
     t->arg.half[1] = 0x1A;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(D_01B01EA0);
+    t = effect_task_alloc(death_blade_spark_emitter_task);
     t->arg.half[0] = 0x69;
     t->arg.half[1] = 0x0C;
     effect_task_enqueue(t);
 
     simple_particle_pool_init(base + 0x190000, 0x100);
 
-    t = effect_task_alloc(D_01B01DE0);
+    t = effect_task_alloc(death_effect_update_task);
     t->group = 2;
     effect_task_enqueue(t);
 

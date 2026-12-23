@@ -24,7 +24,7 @@ extern void func_01B14D30(void *msg);
 extern void EgoTaskTag_run_tasks(void *msg);
 extern void EgoCtrl_visit(void *msg);
 extern void MsEffectTerminate(int);
-s32 ovl_09641_01b0d198(void)
+s32 aerospark_uw_update(void)
 {
     MsgD198 m0;
     void *p10;

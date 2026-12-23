@@ -35,7 +35,7 @@ extern OvlSys *g_PppCurrentHeapMgr;
 extern void vu0_env_tri_set_rot(float, float);
 extern void vu0_env_tri_draw(void *, void *, long, int, int);
 
-void ovl_09724_0e78(OvlCbObj *a0)
+void effect_env_tri_draw_shape1_rot094(OvlCbObj *a0)
 {
     void *p50;
     Ovl09724Sub *sub;
@@ -50,7 +50,7 @@ void ovl_09724_0e78(OvlCbObj *a0)
     vu0_env_tri_draw(gfx->w5C, p50, *p, (short)sub->h06 >> 7, 1);
 }
 
-void ovl_09724_0f08(OvlCbObj *a0)
+void effect_env_tri_draw_shape8_rot0(OvlCbObj *a0)
 {
     void *p50;
     Ovl09724Sub *sub;

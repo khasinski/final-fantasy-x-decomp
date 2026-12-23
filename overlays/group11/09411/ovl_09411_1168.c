@@ -6,9 +6,9 @@ struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern int Ch_MotionGetFrame(struct Chr *chr);
 extern void effect_target_get_opt_pos(int, int, float *);
-extern void func_01B00F10(float *);
+extern void klikk_appear_emit_droplets(float *);
 
-void ovl_09411_1168(void)
+void klikk_appear_footstep_check(void)
 {
     float pos[4];
     int v = Ch_MotionGetFrame(effect_target_get_handle(-1)) >> 8;
@@ -21,15 +21,15 @@ void ovl_09411_1168(void)
     switch (v) {
     case 0:
         effect_target_get_opt_pos(-1, 5, pos);
-        func_01B00F10(pos);
+        klikk_appear_emit_droplets(pos);
         effect_target_get_opt_pos(-1, 7, pos);
-        func_01B00F10(pos);
+        klikk_appear_emit_droplets(pos);
         break;
     case 6:
         effect_target_get_opt_pos(-1, 4, pos);
-        func_01B00F10(pos);
+        klikk_appear_emit_droplets(pos);
         effect_target_get_opt_pos(-1, 8, pos);
-        func_01B00F10(pos);
+        klikk_appear_emit_droplets(pos);
         break;
     }
 }

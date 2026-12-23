@@ -12,20 +12,20 @@ extern u8 *D_01B07B68;
 extern u8 *D_01B07B6C;
 extern u64 g_GsEnvInitPacket[];
 
-void func_01B00F20(void *a0, float *a1);
+void mind_blast_calc_camera_front_pose(void *a0, float *a1);
 int func_002DA610(int a0, int a1);
 int sceGsSetDefLoadImage(void *a0, short a1, short a2, short a3, short a4, short a5, short a6, short a7);
 void FlushCache(int a0);
 int sceGsExecLoadImage(void *a0, void *a1);
 void effect_task_free(void *a0);
 
-void func_01B01030(u8 *a0)
+void mind_blast_upload_capture_cb(u8 *a0)
 {
     u8 buf[0x60];
     DmaChannel *ch;
     SprQword *p;
 
-    func_01B00F20(a0 + 0x80, (float *)(a0 + 0xD0));
+    mind_blast_calc_camera_front_pose(a0 + 0x80, (float *)(a0 + 0xD0));
     func_002DA610(0, 0);
     sceGsSetDefLoadImage(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
@@ -47,7 +47,7 @@ void func_01B01030(u8 *a0)
     func_002DA610(0, 0);
 }
 
-void func_01B01110(void *a0)
+void mind_blast_white_fade_task(void *a0)
 {
     u8 *w = D_01B07B68;
     DmaChannel *ch;

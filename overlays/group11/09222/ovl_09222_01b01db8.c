@@ -2,7 +2,7 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-s32 ovl_09222_01b01db8(float c, float a, float b, s32 pickMax, float *out)
+s32 ballistic_solve_time_vu0(float c, float a, float b, s32 pickMax, float *out)
 {
     float tmp[4];
     float f05 = 0.5f;

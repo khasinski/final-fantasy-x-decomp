@@ -7,7 +7,7 @@ extern void Sg_PLightAllocate(int);
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
 extern s32 Ch_SetCalcNorm(struct Chr *chr, s32 v);
 
-int func_01B01DB8(void)
+int effect_plight_init_4(void)
 {
     Sg_PLightAllocate(4);
     Sg_PLightDefine(0, 0.0f, 0.0f, 0.0f, 100.0f, 0xFF, 0xFF, 0xFF, 0);

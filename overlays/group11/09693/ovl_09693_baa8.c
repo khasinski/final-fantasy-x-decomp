@@ -10,9 +10,9 @@ extern void EgoOptpos_init(void *);
 extern float MsGetChrWidth(s32);
 extern void func_01B127C8(void *);
 extern void EgoThTgt_init(void *);
-extern void func_01B0D730(void *);
+extern void EgoThCst_init(void *);
 
-void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, s32 side, EgoVec *anchor, EgoStdMat *parent) {
+void power_wave_side_beam_start(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, s32 side, EgoVec *anchor, EgoStdMat *parent) {
     EgoMessages6 args;
     u8 *origin = effect->origin;
     EgoStdMat *transform = &effect->transform;
@@ -21,7 +21,7 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
     u8 *ring;
 
     args[0] = effect;
-    args[1] = (void *)func_01B0B768;
+    args[1] = (void *)power_wave_side_beam_task;
     args[2] = effect;
     EgoTask_init(args);
 
@@ -119,7 +119,7 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
             p[4] = buffer;
             p[5] = &D_01B004F0[side];
             p[6] = transform;
-            func_01B0D730(p);
+            EgoThCst_init(p);
         }
     }
 

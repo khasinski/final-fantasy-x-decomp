@@ -26,7 +26,7 @@ typedef struct {
 
 extern EgoClass g_vtable_d3f8; /* EgoThTgt */
 
-void ovl_09622_d3f8(InitArgsD3F8 *args)
+void EgoThTgt_init(InitArgsD3F8 *args)
 {
     EgoThTgt *node = args->node;
     EgoThTgt *parent = args->parent;

@@ -18,12 +18,12 @@ void chr_get_elem_mtx_normalized(void *a, int b, float *m)
     Ch_ElemGetMatrix(a, b, m);
     mtx_normalize_3x3(m);
 }
-void func_01B02D80(float *dst, float *src)
+void mtx_copy_z_axis(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B02D98(float *dst, float *src)
+void mat4_copy_row2(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }

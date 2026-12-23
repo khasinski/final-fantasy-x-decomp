@@ -5,14 +5,14 @@
 extern s32 D_01B0B1EC;
 extern ParticleScene9649 *D_01B0B1F8;
 
-extern void func_01B01318(void);
+extern void hellfire_init_ground_slab_bounds(void);
 extern void func_01B01568(void);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-void func_01B01120(void)
+void hellfire_init_arena_layout(void)
 {
     float v0[4];
     float v1[4];
@@ -62,6 +62,6 @@ void func_01B01120(void)
     scene->updateTask = 0;
     scene->acknowledged = 0;
     D_01B0B1EC = 1;
-    func_01B01318();
+    hellfire_init_ground_slab_bounds();
     func_01B01568();
 }

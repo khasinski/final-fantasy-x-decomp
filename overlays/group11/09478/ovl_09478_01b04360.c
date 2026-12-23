@@ -37,7 +37,7 @@ static inline void copy_qword(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, Matrix envMatrix, Matrix texture,
+void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix, Matrix model, Matrix envMatrix, Matrix texture,
                    u64 tex0, int alpha, float shade)
 {
     Matrix view, screen, camera, transform;

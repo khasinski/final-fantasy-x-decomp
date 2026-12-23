@@ -25,7 +25,7 @@ extern s32 effect_target_can_jump(s32);
 extern float effect_target_get_height(s32);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
-extern void func_01B02258(void);
+extern void energy_rain_targets_knockback_task(void);
 struct Chr;
 
 typedef struct {
@@ -56,7 +56,7 @@ typedef struct {
     s32 unkDC;
 } Item24C8;
 
-void func_01B024C8(void) {
+void energy_rain_explosion_start(void) {
     u8 *s = D_01B09358;
     s32 idx;
     void *tbl;
@@ -152,7 +152,7 @@ void func_01B024C8(void) {
         }
     }
 
-    task = effect_task_alloc((void *)func_01B02258);
+    task = effect_task_alloc((void *)energy_rain_targets_knockback_task);
     task[0x18] = 1;
     effect_task_enqueue(task);
     effect_screen_fade_gray_start(s + 0x11E0, 30, 50, 0.5f, 1.0f);

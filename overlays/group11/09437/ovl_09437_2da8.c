@@ -32,7 +32,7 @@ typedef struct {
 
 extern Work2DA8 *D_01B0A5F0;
 extern u8 D_01B0A508[];
-extern u8 D_01B02D88[];
+extern u8 blitz_ace_ball_trail_track[];
 
 extern void particle_mgr_free(void *, void *);
 extern s32 effect_target_is_flying(s32);
@@ -48,7 +48,7 @@ static inline void copy_vec(float *dst, float *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B02DA8(void)
+void blitz_ace_ball_shot_init(void)
 {
     float sp0[4];
     float sp10[4];
@@ -93,7 +93,7 @@ void func_01B02DA8(void)
 
     sub->rot[0] = sp10[0];
     sub->rot[1] = sp10[1];
-    sub->cb104 = D_01B02D88;
+    sub->cb104 = blitz_ace_ball_trail_track;
     copy_vec(w->f1C50, sp10);
 
     w->w1F24 = 12;

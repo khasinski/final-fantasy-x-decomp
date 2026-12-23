@@ -40,7 +40,7 @@ typedef struct {
     u8 sub1D0[0x10];    /* 0x1D0 (464) */
 } Obj4BE0;
 
-extern u8 g_fn_4470[];
+extern u8 razzia_lance_trail_task[];
 extern struct Oef2Hdr *g_val_0500;
 
 extern void EgoTask_init(void *msg);
@@ -49,14 +49,14 @@ extern void func_01B0B7B0(void *msg);
 extern void func_01B0BC80(void *msg);
 extern void func_01B0C938(void *msg);
 
-void ovl_09556_01b04be0(Obj4BE0 *o, Arg4BE0 *a1, s32 a2)
+void razzia_lance_trail_start(Obj4BE0 *o, Arg4BE0 *a1, s32 a2)
 {
     void *m0[3];              /* sp+0x00 */
     void *m1[6];              /* sp+0x10 */
     void **p1;
 
     m0[0] = o;
-    m0[1] = g_fn_4470;
+    m0[1] = razzia_lance_trail_task;
     m0[2] = o;
     EgoTask_init(m0);
 

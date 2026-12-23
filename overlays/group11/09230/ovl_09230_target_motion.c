@@ -52,7 +52,7 @@ extern void func_01B06180(Query_09230_target_motion *);
 #define PROJECT_TO_DISTANCE(result, target, origin, distance) \
     OVL_POINT_AT_DISTANCE(result, target, origin, distance)
 
-void func_01B04B98(Update_09230_target_motion *ctx)
+void EgoGoTgt_visit(Update_09230_target_motion *ctx)
 {
     Vector target;
     Update_09230_target_motion sub;

@@ -37,7 +37,7 @@ void func_01B09CB8(Args *);
 void func_01B0A970(Args *);
 void func_01B0CAD0(Args *);
 void EgoListItm_unlink(EgoListItm **);
-void func_01B032E0(EgoTaskCall *call);
+void double_reaper_slash_task(EgoTaskCall *call);
 
 extern u8 D_01B00F20[];
 
@@ -49,7 +49,7 @@ typedef union {
     u8 byte[4];
 } FrameSlot32E0;
 
-void func_01B032E0(EgoTaskCall *call) {
+void double_reaper_slash_task(EgoTaskCall *call) {
     register void *a3 __asm__("$7"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 a2 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
     register u8 *r_5_1 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */

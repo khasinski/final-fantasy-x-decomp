@@ -21,7 +21,7 @@ extern int Ch_GetSeqFrame(struct Chr *chr);
 extern int Ch_MotionGetFrame(struct Chr *chr);
 extern void Ch_ResetMotion(struct Chr *chr);
 
-void func_01B03858(SeqCtrl *s0)
+void effect_sys_motion_seq_update(SeqCtrl *s0)
 {
     SeqEntry *tbl = s0->tbl;
     int done;

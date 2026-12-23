@@ -18,7 +18,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B02A90(void)
+void dark_hellfire_origin_sparks_update(void)
 {
     float mat[16];
     float v40[4];
@@ -63,7 +63,7 @@ void func_01B02A90(void)
     }
 }
 
-void func_01B02CE0(P8Task *a0)
+void hellfire_foot_sparks_task(P8Task *a0)
 {
     float v[4][4];
     float (*vp)[4];

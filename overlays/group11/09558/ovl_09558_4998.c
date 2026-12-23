@@ -4,7 +4,7 @@
 
 
 
-void func_01B04998(MeshEffect *effect, EgoStdMat *parent, EgoVec *origin) {
+void passado_needle_mesh_start(MeshEffect *effect, EgoStdMat *parent, EgoVec *origin) {
     union {
         void *words[4];
         MeshInit mesh;
@@ -16,7 +16,7 @@ void func_01B04998(MeshEffect *effect, EgoStdMat *parent, EgoVec *origin) {
     EgoVec *scale = &effect->scale;
 
     arg.task.effect = effect;
-    arg.task.callback = func_01B04870;
+    arg.task.callback = passado_needle_mesh_task;
     arg.task.work = effect;
     EgoTask_init(&arg);
 
@@ -59,7 +59,7 @@ void func_01B04998(MeshEffect *effect, EgoStdMat *parent, EgoVec *origin) {
         arg.mesh.parent = (EgoNode *)D_01B00BB8;
         arg.mesh.transform = transform;
         arg.mesh.mesh = mesh;
-        func_01B05998(&arg.mesh);
+        EgoOmd_init(&arg.mesh);
     }
 
     effect->state = 0;

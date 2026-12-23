@@ -22,7 +22,7 @@ typedef struct {
     float duration;
 } TransitionCommand;
 
-void func_01B0B1A0(TransitionCommand *command)
+void EgoBgValL_start_fade(TransitionCommand *command)
 {
     VectorTransition *transition = command->transition;
     int enabled = command->enabled;

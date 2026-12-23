@@ -13,7 +13,7 @@ extern char D_01B02850[];
 
 extern int func_01B02430(char *, ...);
 
-int func_01B015A8(Slot80 *p)
+int macalania_spring1_legmove_init(Slot80 *p)
 {
     int idx;
 
@@ -41,7 +41,7 @@ int func_01B015A8(Slot80 *p)
     return 1;
 }
 
-int func_01B016B8(Slot80 *p)
+int macalania_spring1_legmove_update(Slot80 *p)
 {
     float m0[4][4];
     float m1[4][4];
@@ -49,16 +49,16 @@ int func_01B016B8(Slot80 *p)
     float v0[4];
 
     if (p - D_01B00830 == 0) {
-        func_01B01FC8(D_01B00C34, 0xBA, m1);
+        chr_get_elem_mtx_normalized(D_01B00C34, 0xBA, m1);
     } else {
-        func_01B01FC8(D_01B00C34, 0xBE, m1);
+        chr_get_elem_mtx_normalized(D_01B00C34, 0xBE, m1);
     }
     sceVu0CopyVector(v0, m1[0]);
     v0[1] = 0.0f;
-    func_01B02158(m0, v0);
+    mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = D_01B00634;
-    func_01B020C8(m2, p->pose.scale[0]);
+    mtx_make_scale_uniform(m2, p->pose.scale[0]);
     sceVu0MulMatrix(m0, m0, m2);
     sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);

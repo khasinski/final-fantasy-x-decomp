@@ -5,7 +5,7 @@
 
 float MsCameraGetScrDpt(void);
 
-float func_01B05FF0(void)
+float effect_camera_get_depth_scale(void)
 {
     return 1024.0f / MsCameraGetScrDpt();
 }

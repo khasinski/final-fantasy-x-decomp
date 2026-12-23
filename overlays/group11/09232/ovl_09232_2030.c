@@ -30,8 +30,8 @@ extern float D_01B00A70;
 extern float D_01B00A74;
 
 extern float Ch_GetThicknessBtl(void *);
-extern void func_01B01038(void *, void *);
-extern void func_01B02A80(void *, void *, int);
+extern void doom_compute_anchor_pos(void *, void *);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
@@ -49,7 +49,7 @@ static __inline__ void init_resources(int id, u8 **block1, u8 **block2,
     D_01B007F4 = &D_01B06160;
 }
 
-int func_01B02030(int a0)
+int doom_effect_setup(int a0)
 {
     float mat[4][4];
     int sp40;
@@ -80,12 +80,12 @@ int func_01B02030(int a0)
     sceVu0CopyVector(D_01B00A50, mat[3]);
     D_01B00A70 = Ch_GetThicknessBtl(D_01B00A4C);
     D_01B00A74 = Ch_GetFixHeight(D_01B00A4C);
-    func_01B01038(D_01B009D0, D_01B00A4C);
+    doom_compute_anchor_pos(D_01B009D0, D_01B00A4C);
     MsGetDamageStatus(D_01B007F0, D_01B00A48, 0, 0, &sp44, 0, 0, 0);
     {
         s32 f = (sp44 >> 14) & 1;
         D_01B009C4 = f;
     }
-    func_01B02A80(D_01B00AB8, D_01B006B0, 7);
+    timed_effect_ring_init_quiet(D_01B00AB8, D_01B006B0, 7);
     return 1;
 }

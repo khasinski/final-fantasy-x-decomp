@@ -54,7 +54,7 @@ extern EgoClass g_vtbl_ad28; /* EgoLzrMv */
 extern u32 MsGetChrModelID(void *);
 struct Chr;
 
-void ovl_09194_01b0ad28(ArgAd28 *a0) {
+void EgoLzrMv_init_with_mdc(ArgAd28 *a0) {
     EgoLzrMv *n = a0->obj;
     EgoLzrMv *p = a0->parent;
     EgoLzrMv *cur;

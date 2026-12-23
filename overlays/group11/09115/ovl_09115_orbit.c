@@ -8,7 +8,7 @@ extern float eff_sin_t[];
 #define ORBIT_POINT(point, origin, axisX, axisY, weights) \
     OVL_PLANE_POINT(point, origin, axisX, axisY, weights)
 
-void func_01B07CE0(OrbitCommand *command)
+void EgoCirLine_eval_point(OrbitCommand *command)
 {
     float weights[4] __attribute__((aligned(16)));
     OrbitNode *basis = command->basis;
@@ -21,7 +21,7 @@ void func_01B07CE0(OrbitCommand *command)
 
 extern EgoClass D_01B04FE8; /* EgoCirLine */
 
-void func_01B07D70(OrbitInitCommand *command)
+void EgoCirLine_init(OrbitInitCommand *command)
 {
     float params[4] __attribute__((aligned(16)));
     OrbitNode *node = command->node;

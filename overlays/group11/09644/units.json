@@ -45,7 +45,7 @@
       "D_01B08944": "0x01B08944",
       "D_01B0E1E0": "0x01B0E1E0",
       "D_01BDC740": "0x01BDC740",
-      "func_01B00FD0": "0x01B00FD0",
+      "yojimbo_summon_load_gate": "0x01B00FD0",
       "effect_targets_init_battle": "0x01B01A40",
       "effect_tex_clut_cue_range": "0x01B03478",
       "effect_save_screen_color": "0x01B03BA8",
@@ -140,7 +140,7 @@
       "D_01B08A70": "0x01B08A70",
       "D_01B08A90": "0x01B08A90",
       "D_01B08A94": "0x01B08A94",
-      "func_01B01478": "0x01B01478",
+      "yojimbo_summon_short_scene_cleanup": "0x01B01478",
       "effect_motion_seq_update": "0x01B038A0",
       "effect_task_free": "0x01B04440",
       "shape_draw_work_reset": "0x01B05AA8",
@@ -242,7 +242,7 @@
     "functions": 1,
     "discovered_code_bytes": 92,
     "syms": {
-      "D_01B01620": "0x01B01620",
+      "yojimbo_summon_petals_loop_task": "0x01B01620",
       "D_01B08A90": "0x01B08A90",
       "effect_task_alloc": "0x01B043C0",
       "effect_task_enqueue": "0x01B04588"
@@ -329,16 +329,16 @@
       "D_01B08A94": "0x01B08A94",
       "D_01B0E1E0": "0x01B0E1E0",
       "particle_mgr_init": "0x01B04648",
-      "func_01B012C8": "0x01B012C8",
-      "func_01B01408": "0x01B01408",
+      "yojimbo_summon_short_init_state": "0x01B012C8",
+      "yojimbo_summon_camera_init": "0x01B01408",
       "effect_script_start": "0x01B07CB0",
       "effect_set_map_color_mod": "0x01B03C30",
       "particle_obj_pool_init": "0x01B08860",
       "effect_task_alloc": "0x01B043C0",
       "effect_task_enqueue": "0x01B04588",
       "animated_particle_pool_init": "0x01B082C8",
-      "func_01B01170": "0x01B01170",
-      "func_01B01260": "0x01B01260"
+      "yojimbo_summon_short_script_task": "0x01B01170",
+      "yojimbo_summon_particle_task": "0x01B01260"
     }
   },
   {

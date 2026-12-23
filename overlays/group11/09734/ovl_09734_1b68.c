@@ -10,7 +10,7 @@ extern HeapMgr D_01B00560;
 void sceVu0MulMatrix(void *a, void *b, void *c);
 
 
-int func_01B011C8(Slot80 *p)
+int particle_step_pobject_alive(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);

@@ -112,7 +112,7 @@ extern void func_01B0C6C0(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 
-void func_01B058F0(void **arg0)
+void energy_ray_camera_task(void **arg0)
 {
     union {
         float v[4];

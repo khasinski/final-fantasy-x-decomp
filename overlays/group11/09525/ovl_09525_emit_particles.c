@@ -27,7 +27,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void func_01B02DB8(void *model, int count, float bias, float scale)
+void salvage_sin_debris_emit(void *model, int count, float bias, float scale)
 {
     int points = Ch_GetNbElem(model);
     int end = -1;

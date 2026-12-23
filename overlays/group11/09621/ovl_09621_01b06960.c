@@ -8,17 +8,17 @@ typedef struct S6960Obj {
     void *p88C;
 } S6960Obj;
 
-extern void func_01B05808(void);
+extern void jecht_shot_camera_task(void);
 extern void EgoTask_init(void *a0);
 extern void EgoTaskTag_push_back(void *a0);
 extern u8 D_01B00B80[];
 
-void func_01B06960(S6960Obj *a0, void *a1, void *a2)
+void jecht_shot_camera_start(S6960Obj *a0, void *a1, void *a2)
 {
     void *m[4];
 
     m[0] = a0;
-    m[1] = func_01B05808;
+    m[1] = jecht_shot_camera_task;
     m[2] = a0;
     EgoTask_init(m);
 

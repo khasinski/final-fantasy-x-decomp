@@ -33,8 +33,8 @@
       "D_01B00750": "0x01B00750",
       "D_01B00768": "0x01B00768",
       "D_01B00A00": "0x01B00A00",
-      "func_01B036D0": "0x01B036D0",
-      "func_01B04BB8": "0x01B04BB8"
+      "reaper_compute_anchor_mtx": "0x01B036D0",
+      "mtx_normalize_3x3": "0x01B04BB8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -138,7 +138,7 @@
     "discovered_code_bytes": 80,
     "syms": {
       "D_01B00A80": "0x01B00A80",
-      "func_01B036A0": "0x01B036A0"
+      "reaper_reset_calc_norm": "0x01B036A0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -165,7 +165,7 @@
       "D_01B00A30": "0x01B00A30",
       "D_01B00AA8": "0x01B00AA8",
       "D_01B033D8": "0x01B033D8",
-      "func_01B04D30": "0x01B04D30",
+      "mtx_make_scale_uniform": "0x01B04D30",
       "effect_sys_motion_seq_init": "0x01B05428",
       "effect_sys_motion_seq_update": "0x01B05478",
       "D_01B05B80": "0x01B05B80"
@@ -219,7 +219,7 @@
       "D_01B009F0": "0x01B009F0",
       "D_01B00A00": "0x01B00A00",
       "D_01B032C8": "0x01B032C8",
-      "func_01B05220": "0x01B05220"
+      "timed_effect_ring_update": "0x01B05220"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -288,7 +288,7 @@
       "D_01B00A7C": "0x01B00A7C",
       "D_01B032C0": "0x01B032C0",
       "D_01B032C4": "0x01B032C4",
-      "func_01B03778": "0x01B03778"
+      "death_fury_ppp_start_part": "0x01B03778"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -311,7 +311,7 @@
       "D_01B00AA0": "0x01B00AA0",
       "D_01B00AA4": "0x01B00AA4",
       "D_01B00AA8": "0x01B00AA8",
-      "func_01B034C8": "0x01B034C8"
+      "death_fury_draw_glow_model": "0x01B034C8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -377,7 +377,7 @@
       "D_01B00AA4": "0x01B00AA4",
       "D_01B032C0": "0x01B032C0",
       "D_01B032C4": "0x01B032C4",
-      "func_01B03820": "0x01B03820",
+      "death_fury_ppp_step_part": "0x01B03820",
       "particle_free_pobject_done": "0x01B038D0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -417,7 +417,7 @@
       "effect_transform": "0x01B00A30",
       "effect_group": "0x01B032C8",
       "effect_group_data": "0x01B00660",
-      "init_group": "0x01B051A0"
+      "timed_effect_ring_init_quiet": "0x01B051A0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

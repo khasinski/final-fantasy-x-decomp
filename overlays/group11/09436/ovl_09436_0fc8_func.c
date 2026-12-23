@@ -16,10 +16,10 @@ extern P8Motion D_01B09338;
 extern void shape_draw_work_reset(void);
 extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-extern void func_01B01150(void);
+extern void energy_rain_clear_caster_mtx(void);
 extern void effect_task_free(void *);
 
-void func_01B00FC8(void *a0) {
+void energy_rain_script_task(void *a0) {
     u8 *s = D_01B09358;
     s32 r1;
     s32 r2;
@@ -30,7 +30,7 @@ void func_01B00FC8(void *a0) {
     r2 = effect_motion_seq_update(&D_01B09338);
     if (r1 != 0 && r2 != 0) {
         *(s32 *)(s + 0x54C8) = 1;
-        func_01B01150();
+        energy_rain_clear_caster_mtx();
         effect_task_free(a0);
     } else {
         copy_vec(s + 0xD40, s + 0xF60);

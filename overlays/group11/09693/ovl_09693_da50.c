@@ -18,7 +18,7 @@ typedef struct {
     void *p08;
 } ArgDC20;
 
-void func_01B0DC20(ArgDC20 *a)
+void EgoThLine_init(ArgDC20 *a)
 {
     EgoLinkChild(&a->obj->node, a->parent);
     a->obj->node.klass = &g_vt_dc20;

@@ -9,9 +9,9 @@
     "functions": 2,
     "discovered_code_bytes": 1344,
     "syms": {
-      "fn_ovl_0ed0": "0x01B00ED0",
-      "fn_ovl_0fb0": "0x01B00FB0",
-      "fn_ovl_10d0": "0x01B010D0",
+      "earthquake_crack_main_task": "0x01B00ED0",
+      "earthquake_crack_target_launch_task": "0x01B00FB0",
+      "earthquake_crack_set_all_draw_situation": "0x01B010D0",
       "effect_target_get_yaw": "0x01B01478",
       "effect_target_get_pos": "0x01B015A0",
       "effect_target_get_ground_y": "0x01B019F0",

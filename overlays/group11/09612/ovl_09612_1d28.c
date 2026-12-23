@@ -18,7 +18,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B02010(void);
 extern void effect_task_free(void *);
 
-void func_01B01D28(void *a0) {
+void dark_ifrit_summon_script_task(void *a0) {
     PartScene9612 *s = D_01B0A568;
     s32 r;
 

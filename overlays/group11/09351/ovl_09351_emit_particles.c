@@ -9,11 +9,11 @@ extern struct {
     int unused, count;
 } D_01B011F0;
 extern void particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
-extern void func_01B04ED8(ParticleModel *);
+extern void particle_model_inv_cam_mtx(ParticleModel *);
 extern void effect_color_flash_start(ColorTrack *, int);
 extern void effect_zoom_blur_start(Burst *, int);
 
-void func_01B04F20(void) {
+void hellfire_slab_phase1_update(void) {
     float matrix[4][4], point[4];
     ParticleScene9351 *effect = D_01B0E828;
     Emitter *emitter = &effect->emitter;
@@ -68,7 +68,7 @@ void func_01B04F20(void) {
         /* DEBT(TYPE): pinned $3 holds update callback pointer then s32 phase. */
         register union { ParticleModelUpdate fn; s32 i; } v1_tmp __asm__("$3");
         register float *position __asm__("$2");
-        v1_tmp.fn = func_01B04ED8;
+        v1_tmp.fn = particle_model_inv_cam_mtx;
         a0_tmp.u = 2;
         model->mode = (u8)a0_tmp.u;
         model->update = v1_tmp.fn;

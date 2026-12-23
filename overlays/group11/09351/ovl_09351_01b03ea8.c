@@ -9,8 +9,8 @@ typedef struct {
 } Cfg11F0;
 
 extern Cfg11F0 D_01B011F0;
-extern void D_01B03A78(ParticleModel *);
-extern void D_01B03E70(ParticleModel *);
+extern void hellfire_explosion_sparks_update(ParticleModel *);
+extern void hellfire_blast_wave_grow_update(ParticleModel *);
 extern u8 D_01B0D6B8[];
 extern ParticleModel D_01B0E540[];
 extern ParticleScene9351 *D_01B0E828;
@@ -21,7 +21,7 @@ extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void particle_mgr_free(void *, void *);
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
-void func_01B03EA8(ParticleImpactModel *a0)
+void hellfire_meteor_impact_cb(ParticleImpactModel *a0)
 {
     ParticleScene9351 *s3 = D_01B0E828;
     ColorTrack *v0 = &s3->colors[1];
@@ -70,13 +70,13 @@ void func_01B03EA8(ParticleImpactModel *a0)
         particle_mgr_start(s2, s5, 5, 0, 0, 0, 0.120000005f);
         COPY_VEC(s5->position, a0->target);
         s5->heading = s3->heading;
-        s5->update = D_01B03A78;
+        s5->update = hellfire_explosion_sparks_update;
 
         s5 = s1 - 9;
         particle_mgr_start(s2, s5, 3, 0, 0, 0, 0.10800001f);
         COPY_VEC(s5->position, a0->target);
         s5->heading = s3->heading;
-        s5->update = D_01B03E70;
+        s5->update = hellfire_blast_wave_grow_update;
     }
 
     e = s3->targets;

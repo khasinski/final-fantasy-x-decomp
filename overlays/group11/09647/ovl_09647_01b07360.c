@@ -135,7 +135,7 @@ static inline void build_blur_pkt(BlurPktParams_09647_01b07360 *p) {
     p->pkt += 272;
 }
 
-void func_01B07360(Ovl09647Ctx *arg0) {
+void EgdBlur_visit(Ovl09647Ctx *arg0) {
     BlurPktParams_09647_01b07360 p;
     s32 dbIdx;
     EgdBlur *s1;

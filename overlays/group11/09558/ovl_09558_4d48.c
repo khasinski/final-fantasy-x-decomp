@@ -3,13 +3,13 @@
 
 
 
-void func_01B04D48(EffectBatch *s4, EgoStdMat *s5, EgoStdMat *s8, void *s7, EgoVec *s6) {
+void passado_volley_start(EffectBatch *s4, EgoStdMat *s5, EgoStdMat *s8, void *s7, EgoVec *s6) {
     s32 i;
 
     EffectArgs args;
 
     args[0] = s4;
-    args[1] = (void *)func_01B04B18;
+    args[1] = (void *)passado_volley_task;
     args[2] = s4;
     EgoTask_init(args);
 

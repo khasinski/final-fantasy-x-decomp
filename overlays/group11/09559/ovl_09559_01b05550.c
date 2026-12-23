@@ -15,7 +15,7 @@ typedef struct ChrEnt {
 extern int D_01B0D294;
 void scene_actors_place_in_circle(ChrEnt *, int, float *, u16, u16);
 
-void func_01B05550(ChrEnt *arr, int count, float *base, u16 a3, u16 dir)
+void delta_attack_place_targets(ChrEnt *arr, int count, float *base, u16 a3, u16 dir)
 {
     int i;
     ChrEnt *p;

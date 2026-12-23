@@ -26,7 +26,7 @@ typedef struct {
 
 extern u8 D_01B0A2F8[];
 extern State9474 *D_01B0A480;
-extern void func_01B02928(void);
+extern void yojimbo_summon_emit_point_light(void);
 extern s32 particle_mgr_start(void *, void *, int, int, int, int, float);
 
 static inline void copy_vec(void *dst, void *src)
@@ -40,7 +40,7 @@ static inline void copy_vec_v1(void *dst, void *src)
     MMI_COPY_VEC_A3(d, src);
 }
 
-void func_01B02A40(void)
+void yojimbo_summon_petals_lights_start(void)
 {
     State9474 *s = D_01B0A480;
     u8 *pA2F8 = D_01B0A2F8;
@@ -90,7 +90,7 @@ void func_01B02A40(void)
     }
 
     sub->p10C = s->arrAB0;
-    s->arrAB0[2] = func_01B02928;
-    s->arrAB0[1] = func_01B02928;
-    s->arrAB0[0] = func_01B02928;
+    s->arrAB0[2] = yojimbo_summon_emit_point_light;
+    s->arrAB0[1] = yojimbo_summon_emit_point_light;
+    s->arrAB0[0] = yojimbo_summon_emit_point_light;
 }

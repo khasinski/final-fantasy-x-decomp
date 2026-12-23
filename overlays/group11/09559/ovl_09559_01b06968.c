@@ -9,12 +9,12 @@ extern CamSeq *D_01B1DBA0;
 extern int D_01B1DBA4;
 extern int D_01B1DBA8;
 
-int func_01B06498(void);
+int scene_camera_frame_inc(void);
 void scene_camera_apply_keyframe(CamSeq *);
 
 void scene_camera_seq_step(void)
 {
-    int cur = func_01B06498();
+    int cur = scene_camera_frame_inc();
     CamSeq *p = D_01B1DBA0;
 
     if (p != 0) {

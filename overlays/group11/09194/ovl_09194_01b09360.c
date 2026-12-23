@@ -20,7 +20,7 @@ static inline u32 stripColor(float *base, float *delta, float sample, float opac
   return ra | bg;
 }
 
-void func_01B09360(void *node, void *unused)
+void EgoLzr_draw_strip(void *node, void *unused)
 {
     /* DEBT(TYPE): unpinned typed locals alter regalloc/order on pinned $3-$6/$9 and r_v0 */
     typedef union { void *p; u32 u; } RegU;

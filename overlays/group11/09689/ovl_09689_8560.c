@@ -3,11 +3,11 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void func_01B08488(void *);
+extern void ego_death_burst_wait_task(void *);
 
 extern u8 D_01B009E0[];
 
-void func_01B08560(u8 *a0, void *a1) {
+void ego_death_burst_start(u8 *a0, void *a1) {
     union {
         Args6 p;
         struct {
@@ -21,7 +21,7 @@ void func_01B08560(u8 *a0, void *a1) {
     float f20;
 
     arg.p.a = a0;
-    arg.p.b = (void *)func_01B08488;
+    arg.p.b = (void *)ego_death_burst_wait_task;
     arg.p.c = a0;
     EgoTask_init(&arg.p);
 

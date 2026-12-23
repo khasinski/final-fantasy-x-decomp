@@ -18,7 +18,7 @@ typedef struct {
 
 extern void func_1B05C58(Call5C58_09470_4860 *);
 
-void ovl_09470_4860(Arg4860 *a)
+void EgoChrOvr_restore_chr(Arg4860 *a)
 {
     OvlObj_09470_4860 *s0 = a->obj;
     Call5C58_09470_4860 c;

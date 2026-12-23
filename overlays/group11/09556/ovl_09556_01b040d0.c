@@ -39,7 +39,7 @@ extern void func_01B0B800(void *m);
 extern void func_01B0BD78(void *m);
 extern void func_01B0BCD0(void *m);
 
-void ovl_09556_01b040d0(Arg40D0 *arg)
+void razzia_lance_aura_task(Arg40D0 *arg)
 {
     Obj40D0 *o = arg->obj;
     float col[4];       /* sp+0x00 */

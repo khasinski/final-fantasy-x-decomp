@@ -12,13 +12,13 @@ extern void func_01B2BC98(void *a0);
 extern u8 D_01B008E0[];
 extern void *D_01B00640;
 
-void func_01B1B880(PositionTrail *trail, EgoStdMat *source)
+void total_annihilation_orb_trail_start(PositionTrail *trail, EgoStdMat *source)
 {
     void *m[10];
     EgoIVec *rotation;
 
     m[0] = trail;
-    m[1] = func_01B1B290;
+    m[1] = total_annihilation_orb_trail_task;
     m[2] = trail;
     EgoTask_init(m);
 

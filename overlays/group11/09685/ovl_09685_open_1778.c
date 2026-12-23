@@ -27,7 +27,7 @@ extern char D_01B04458[];
 extern char D_01B04470[];
 extern char D_01B04488[];
 
-extern void func_01B025A8(float *, float);
+extern void mtx_make_scale_uniform(float *, float);
 extern int func_01B02910(const char *, int);
 extern void func_01B04080(void *, float);
 
@@ -47,7 +47,7 @@ static inline void clamp_f(float *p, float lo, float hi)
     *p = clamp_val(*p, lo, hi);
 }
 
-void func_01B01778(int flag)
+void jecht_shot_windows_state_update(int flag)
 {
     int i;
 
@@ -83,7 +83,7 @@ void func_01B01778(int flag)
     }
 }
 
-void func_01B019A8(Slot80 *o)
+void jecht_shot_winclose_part_start(Slot80 *o)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
     _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B00474->parts, 0), 1);
@@ -101,7 +101,7 @@ void func_01B019A8(Slot80 *o)
     o->pose.scale[3] = 1.0f;
 }
 
-void func_01B01A30(int idx, Slot80 *o)
+void jecht_shot_winclose_part_draw(int idx, Slot80 *o)
 {
     float m0[16];
     float m1[16];
@@ -119,7 +119,7 @@ void func_01B01A30(int idx, Slot80 *o)
     D_01B00390[idx][2] = D_01B00380;
     sceVu0ApplyMatrix(v1, m3[0], D_01B00390[idx]);
     sceVu0AddVector(m3[3], m3[3], v1);
-    func_01B025A8(m2, D_01B00384);
+    mtx_make_scale_uniform(m2, D_01B00384);
     sceVu0MulMatrix(m3, m3, m2);
     sceVu0CopyMatrix(g_pppWorldMatrix, m3);
     func_01B04080(g_pppWorldMatrix, 50.0f);
@@ -129,31 +129,31 @@ void func_01B01A30(int idx, Slot80 *o)
     _pppRunPart(o, PARTICLE_STEP_CALLBACKS);
 }
 
-void func_01B01B90(Slot80 *o)
+void jecht_shot_winclose_init(Slot80 *o)
 {
     int i;
 
     for (i = 0; i < 9; i++) {
-        func_01B019A8(&o[i]);
+        jecht_shot_winclose_part_start(&o[i]);
     }
 }
 
-int func_01B01BD0(Slot80 *o)
+int jecht_shot_winclose_update(Slot80 *o)
 {
     int i;
 
     for (i = 0; i < 9; i++) {
         if (D_01B00EF8[i] != 0) {
             if (D_01B00F70[i] == 0x17) {
-                func_01B019A8(&o[i]);
+                jecht_shot_winclose_part_start(&o[i]);
             }
-            func_01B01A30(i, &o[i]);
+            jecht_shot_winclose_part_draw(i, &o[i]);
         }
     }
     return 1;
 }
 
-int func_01B01C90(Slot80 *o)
+int jecht_shot_winclose_close(Slot80 *o)
 {
     int i;
 
@@ -165,7 +165,7 @@ int func_01B01C90(Slot80 *o)
     return 1;
 }
 
-void func_01B01D10(Slot80 *o)
+void jecht_shot_window_part_start(Slot80 *o)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
     _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B00474->parts, 1), 1);
@@ -183,7 +183,7 @@ void func_01B01D10(Slot80 *o)
     o->pose.scale[3] = 1.0f;
 }
 
-void func_01B01D98(int idx, Slot80 *o, float alpha)
+void jecht_shot_window_part_draw(int idx, Slot80 *o, float alpha)
 {
     float m0[16];
     float m1[16];
@@ -201,7 +201,7 @@ void func_01B01D98(int idx, Slot80 *o, float alpha)
     D_01B00390[idx][2] = D_01B00380;
     sceVu0ApplyMatrix(v1, m3[0], D_01B00390[idx]);
     sceVu0AddVector(m3[3], m3[3], v1);
-    func_01B025A8(m2, D_01B00420);
+    mtx_make_scale_uniform(m2, D_01B00420);
     m2[0] = D_01B00428[idx];
     sceVu0MulMatrix(m3, m3, m2);
     sceVu0CopyMatrix(g_pppWorldMatrix, m3);
@@ -213,28 +213,28 @@ void func_01B01D98(int idx, Slot80 *o, float alpha)
     _pppRunPart(o, PARTICLE_STEP_CALLBACKS);
 }
 
-void func_01B01F40(Slot80 *o)
+void jecht_shot_window_init(Slot80 *o)
 {
     int i;
 
     for (i = 0; i < 9; i++) {
-        func_01B01D10(&o[i]);
+        jecht_shot_window_part_start(&o[i]);
     }
 }
 
-int func_01B01F80(Slot80 *o)
+int jecht_shot_window_update(Slot80 *o)
 {
     int i;
 
     for (i = 0; i < 9; i++) {
         if (D_01B00ED0[i] != 0) {
-            func_01B01D98(i, &o[i], D_01B00F20[i]);
+            jecht_shot_window_part_draw(i, &o[i], D_01B00F20[i]);
         }
     }
     return 1;
 }
 
-int func_01B02000(Slot80 *o)
+int jecht_shot_window_close(Slot80 *o)
 {
     int i;
 

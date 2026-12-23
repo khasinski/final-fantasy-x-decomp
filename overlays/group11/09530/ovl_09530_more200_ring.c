@@ -3,8 +3,8 @@
 #define TT_RING_FN_LOG func_01B016A0
 #define TT_RING_FN_ERR func_01B016D0
 
-#define TT_RING_FN_INIT func_01B01740
-#define TT_RING_FN_UPDATE func_01B017F0
-#define TT_RING_FN_END func_01B01948
+#define TT_RING_FN_INIT timed_effect_ring_init
+#define TT_RING_FN_UPDATE timed_effect_ring_update
+#define TT_RING_FN_END timed_effect_ring_end_quiet
 
 #include "../../timed_effect_ring.inc.c"

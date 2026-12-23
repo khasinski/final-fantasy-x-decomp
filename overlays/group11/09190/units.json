@@ -10,7 +10,7 @@
     "discovered_code_bytes": 88,
     "syms": {
       "D_01B00A80": "0x01B00A80",
-      "func_01B022F8": "0x01B022F8",
+      "holy_scene_task": "0x01B022F8",
       "EgoTask_init": "0x01B0CE78",
       "EgoTaskTag_push_back": "0x01B0D280"
     }
@@ -64,7 +64,7 @@
       "D_01B80B30": "0x01B80B30",
       "D_01C80B30": "0x01C80B30",
       "ego_targets_init_battle": "0x01B01D60",
-      "func_01B02B18": "0x01B02B18",
+      "holy_scene_start": "0x01B02B18",
       "func_01B03C88": "0x01B03C88",
       "EgoTaskTag_init": "0x01B0D1C8"
     }
@@ -143,9 +143,9 @@
       "D_01B01180": "0x01B01180",
       "D_01B0E280": "0x01B0E280",
       "D_01B0E2AC": "0x01B0E2AC",
-      "func_01B03148": "0x01B03148",
-      "func_01B031A8": "0x01B031A8",
-      "func_01B03518": "0x01B03518",
+      "EgoThCst_get_flag_2000": "0x01B03148",
+      "EgoThCst_init": "0x01B031A8",
+      "EgoThTgt_init_with_aux": "0x01B03518",
       "func_01B08510": "0x01B08510",
       "func_01B090B0": "0x01B090B0",
       "func_01B09D68": "0x01B09D68",
@@ -190,7 +190,7 @@
       "D_01B0E2AC": "0x01B0E2AC",
       "D_01B0E2B0": "0x01B0E2B0",
       "ego_effect_start_task": "0x01B022A0",
-      "func_01B02EB0": "0x01B02EB0",
+      "EgoTgts_init_link_list": "0x01B02EB0",
       "func_01B047E0": "0x01B047E0",
       "func_01B07858": "0x01B07858",
       "EgoBgVal_start_fade": "0x01B07988",

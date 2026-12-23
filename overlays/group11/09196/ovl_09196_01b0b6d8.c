@@ -21,7 +21,7 @@ typedef struct {
 
 extern EgoClass D_01B05D90; /* EgoDttTail */
 
-void func_01B0B6D8(ArgB6D8 *a)
+void EgoDttTail_init(ArgB6D8 *a)
 {
     EgoDttTail *n = a->n;
     EgoDttTail *p = a->p;

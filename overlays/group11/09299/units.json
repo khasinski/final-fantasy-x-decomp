@@ -69,9 +69,9 @@
       "D_01B01B18": "0x01B01B18",
       "func_01B016D8": "0x01B016D8",
       "func_01B01708": "0x01B01708",
-      "func_01B01790": "0x01B01790",
-      "func_01B01840": "0x01B01840",
-      "func_01B01998": "0x01B01998"
+      "timed_effect_ring_init": "0x01B01790",
+      "timed_effect_ring_update": "0x01B01840",
+      "timed_effect_ring_end": "0x01B01998"
     }
   }
 ]

@@ -6,7 +6,7 @@
 extern P8PppMgr D_01B0C700;
 extern MeshEffect09206 *D_01B0C888;
 
-extern void func_01B04568(P8Task *);
+extern void shiva_summon_crystal_draw_task(P8Task *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -20,7 +20,7 @@ static inline float wrap_val(float a) {
     return a;
 }
 
-void func_01B046E8(void)
+void shiva_summon_crystal_draw_start(void)
 {
     float v0[4];
     float v1[4];
@@ -60,7 +60,7 @@ void func_01B046E8(void)
     } else {
         s1->restorePose = 0;
     }
-    t = effect_task_alloc(func_01B04568);
+    t = effect_task_alloc(shiva_summon_crystal_draw_task);
     effect_task_enqueue(t);
     s1->meshTask = t;
 }

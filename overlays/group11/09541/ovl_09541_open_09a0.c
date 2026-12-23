@@ -21,10 +21,10 @@ extern u8 D_01B163E0[];
 
 extern void func_01B010B8(const char *);
 extern void func_01B010E8(const char *);
-extern void func_01B01160(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int func_01B009A0(void *arg)
+int bevelle_transform_init(void *arg)
 {
     HeapCfg *c;
 
@@ -40,7 +40,7 @@ int func_01B009A0(void *arg)
     pppInitEnv(&D_01B003E0, D_01B003D8, D_01B003C8, 0x80000);
     c = D_01B003D8;
     BindParticleResources(&D_01B003E0, c);
-    func_01B01160(D_01B004B0, D_01B00388, 2);
+    timed_effect_ring_init(D_01B004B0, D_01B00388, 2);
     D_01B00494 = AtelGetCharHandleFromBindPC2(7);
     if (D_01B00494 == 0) {
         func_01B010E8(D_01B02328);

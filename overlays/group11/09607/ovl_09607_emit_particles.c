@@ -9,7 +9,7 @@
 #define RESOURCES D_01B0BB70
 #define OBJECTS D_01B00E98
 #define INIT_MODEL particle_mgr_start
-#define MODEL_UPDATE func_01B03940
+#define MODEL_UPDATE particle_model_inv_cam_mtx
 #define INIT_COLOR effect_color_flash_start
 #define SET_OBJECT effect_target_set_damage_motion
 #define INIT_BURST effect_zoom_blur_start

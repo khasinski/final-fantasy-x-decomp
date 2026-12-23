@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
 
-extern void func_01B01A08(float *, float *, float *, float *);
+extern void tri_calc_normal(float *, float *, float *, float *);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 
 typedef struct {
@@ -43,7 +43,7 @@ static inline void extend_bounds(float *v, float *min, float *max)
         max[2] = v[2];
 }
 
-void func_01B01550(Mesh_09206_mesh_bounds *mesh, float *min, float *max, float *center, float *unused)
+void mesh_calc_bounds_center(Mesh_09206_mesh_bounds *mesh, float *min, float *max, float *center, float *unused)
 {
     float a[4], b[4], c[4], face[4], normal[4];
     Batch *batch;
@@ -93,7 +93,7 @@ void func_01B01550(Mesh_09206_mesh_bounds *mesh, float *min, float *max, float *
                 center[1] += c[1];
                 center[2] += c[2];
 
-                func_01B01A08(face, a, b, c);
+                tri_calc_normal(face, a, b, c);
                 OVL_ADD_XYZ_SPLIT(normal, normal, face);
             }
         }

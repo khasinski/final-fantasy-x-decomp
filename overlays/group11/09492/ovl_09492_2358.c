@@ -6,7 +6,7 @@ extern const P8MotCmd g_data_620[];
 extern const P8MotCmd g_data_630[];
 extern P8Motion g_state_9078;
 
-extern void func_ovl_1610(TargetMotion_09492 *);
+extern void slice_dice_compute_dash_path(TargetMotion_09492 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
 static __inline__ void copy_vec4(void *dst, void *src)
@@ -14,12 +14,12 @@ static __inline__ void copy_vec4(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B02358(TargetMotion_09492 *s)
+void slice_dice_return_start(TargetMotion_09492 *s)
 {
     float ang;
     const P8MotCmd *tbl;
 
-    func_ovl_1610(s);
+    slice_dice_compute_dash_path(s);
     ang = angle_unwrap_signed(s->initialRotation[1], s->targetRotation[1]);
     if (s->initialRotation[1] <= ang) {
         tbl = g_data_620;

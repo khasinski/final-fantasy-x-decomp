@@ -11,14 +11,14 @@ extern Ovl09209State *D_01B0BD58;
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B02FA0(void)
+void diamond_dust_gray_fade_in(void)
 {
     effect_screen_fade_gray_start(D_01B0BD58->sub5D20, 0x1E, 0, 1.0f, 0.5f);
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
 }
 
-void func_01B02FF0(void *a0)
+void diamond_dust_get_hand_pos(void *a0)
 {
     effect_target_get_bone_pos(-1, 0x8A, 0, a0);
 }

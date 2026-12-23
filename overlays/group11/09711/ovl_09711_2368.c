@@ -23,7 +23,7 @@ void Cam_GetPos(int, int, float *, float *, float *);
 float vec3_distance(void *, void *);
 void op_num(const char *, ...);
 
-#define SHARED_FN func_01B02368
+#define SHARED_FN scene_camera_update_slot
 #define SHARED_S1 effect_camera_track_step_checked
 #define SHARED_S2 effect_camera_roll_step_checked
 #define SHARED_S3 effect_camera_depth_step_checked

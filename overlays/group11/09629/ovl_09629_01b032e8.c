@@ -13,16 +13,16 @@ typedef struct Obj32E8 {
 extern u8 g_sym_0780[];
 extern u8 g_sym_0810[];
 extern u8 g_sym_0a38[];
-extern u8 g_sym_3238[];
+extern u8 draws_sword_aura_fp_task[];
 
 
-void ovl_09629_01b032e8(Obj32E8 *a0)
+void draws_sword_aura_fp_start(Obj32E8 *a0)
 {
     void *msg[4];             /* sp+0x00 */
     void *msg2[6];            /* sp+0x10 */
 
     msg[0] = a0;
-    msg[1] = g_sym_3238;
+    msg[1] = draws_sword_aura_fp_task;
     msg[2] = a0;
     EgoTask_init(msg);
 

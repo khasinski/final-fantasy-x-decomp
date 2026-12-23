@@ -40,7 +40,7 @@ extern void MsGetMapCenter(void *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
 
-extern void func_01B10060(void *);
+extern void EgdBlur_init_zero_flag(void *);
 extern void func_01B104A8(void *);
 extern void EgoCam_set_eye_src(CameraTarget *);
 extern void EgoCam_set_target_src(CameraTarget *);
@@ -61,7 +61,7 @@ extern void func_01B10AA0(void *);
 extern void func_01B110A0(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B11830(BlurNode **);
-extern void func_01B11898(ColorAndScalarFade *);
+extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 extern void func_01B12650(void *);
 extern void func_01B12F10(void *);
@@ -166,7 +166,7 @@ typedef union {
     } withVector;
 } SceneWork_09614;
 
-void ovl_09614_b6f8(ArgB6F8 *arg)
+void dark_ixion_summon_camera_task(ArgB6F8 *arg)
 {
     /* DEBT(PADDING): The retail frame places its first working vector at sp + 0x40. */
     u8 reserved00[0x40];
@@ -352,7 +352,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             GlowInit *glow = &work.withVector.command.glow;
             glow->object = p4280;
             glow->parent = D_01B00FB0;
-            func_01B10060(glow);
+            EgdBlur_init_zero_flag(glow);
         }
         p4280->w24 = 0;
         p4280->f20 = 1.0f;
@@ -532,7 +532,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
             fade->colorRate = 0.1f;
             fade->scalarRate = 1.0f;
-            func_01B11898(fade);
+            ego_color_scalar_fade_start(fade);
         }
         s->stateFrames = 0;
         s->state++;
@@ -604,7 +604,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 fade->colorRate = 0.05f;
                 fade->scalarRate = 1.0f;
                 work.withVector.command.fade.mode = 0;
-                func_01B11898(fade);
+                ego_color_scalar_fade_start(fade);
             }
             s->state++;
         }
@@ -882,7 +882,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
                 fade->colorRate = 0.05f;
                 fade->scalarRate = 1.0f;
-                func_01B11898(fade);
+                ego_color_scalar_fade_start(fade);
             }
             s->state++;
         }
@@ -941,7 +941,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
             fade->colorRate = 1.0f;
             fade->scalarRate = 1.0f;
-            func_01B11898(fade);
+            ego_color_scalar_fade_start(fade);
         }
         vec40[0] = -2.0f;
         vec40[1] = -20.0f;
@@ -1045,7 +1045,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
                 fade->colorRate = 1.0f / 45.0f;
                 fade->scalarRate = 1.0f;
-                func_01B11898(fade);
+                ego_color_scalar_fade_start(fade);
             }
             s->f1C = 0.0f;
             s->stateFrames = 0;
@@ -1094,7 +1094,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
                 fade->colorRate = 0.05f;
                 fade->scalarRate = 1.0f;
-                func_01B11898(fade);
+                ego_color_scalar_fade_start(fade);
             }
             s->state++;
         }

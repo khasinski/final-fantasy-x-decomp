@@ -7,11 +7,11 @@ typedef struct {
 
 extern Ovl09476Work_14f8 *D_01B08868;
 
-extern void func_01B00DF0(Ribbon *, RibbonVector *, RibbonVector *);
+extern void ribbon_trail_draw(Ribbon *, RibbonVector *, RibbonVector *);
 extern void effect_target_get_opt_pos(int, int, void *);
 extern void effect_task_free(void *);
 
-void ovl_09476_14f8(void *a0)
+void wakizashi_blade_ribbon_task(void *a0)
 {
     RibbonVector right;
     RibbonVector left;
@@ -25,6 +25,6 @@ void ovl_09476_14f8(void *a0)
         effect_task_free(a0);
     } else {
         ribbon->colors[1].channel[3] -= 2;
-        func_01B00DF0(ribbon, &left, &right);
+        ribbon_trail_draw(ribbon, &left, &right);
     }
 }

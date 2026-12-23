@@ -15,7 +15,7 @@ typedef struct {
     u16 req;
 } Arg10110;
 
-void func_01B10110(Arg10110 *a0)
+void EgoRing_pop_front(Arg10110 *a0)
 {
     Ring10110 *a1 = a0->ring;
     int req = a0->req;

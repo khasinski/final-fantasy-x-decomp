@@ -12,7 +12,7 @@ void sceVu0MulMatrix(void *a, void *b, void *c);
 
 int func_01B023F0(char *fmt, ...);
 
-int func_01B01850(Slot80 *p)
+int seymour_pyrefly_swarm_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -21,7 +21,7 @@ int func_01B01850(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B018D8(Slot80 *p)
+int seymour_pyrefly_swarm_close(Slot80 *p)
 {
     func_01B023F0(D_01B02828, D_01B00D60);
     g_PppCurrentHeapMgr = &D_01B00928;

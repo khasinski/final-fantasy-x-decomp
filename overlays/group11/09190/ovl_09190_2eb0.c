@@ -51,7 +51,7 @@ static __inline__ void call_4ab8(void *p00, void *p04, int w08, u8 b0C)
     func_01B04AB8(&a);
 }
 
-void ovl_09190_2eb0(Ovl2eb0Args *args)
+void EgoTgts_init_link_list(Ovl2eb0Args *args)
 {
     EgoTgtsView *node = args->p00;
     EgoTgtsView *parent = args->p04;

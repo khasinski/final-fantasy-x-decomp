@@ -8,7 +8,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern void effect_get_map_center(void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 
-#define SHARED_FN func_01B00E00
+#define SHARED_FN hellfire_face_map_center
 #define SHARED_S1 effect_target_get_pos
 #define SHARED_S2 effect_get_map_center
 #define SHARED_S3 vec3_dir_to_pitch_yaw

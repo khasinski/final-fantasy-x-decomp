@@ -111,14 +111,14 @@ extern u8 D_01B106A0[];
 extern void *D_01B106CC;
 extern void Ch_CalcElement(void *);
 extern void MsEffectEndMotion(s32, s32);
-extern void func_01B03580(Pkt27D8 *);
-extern void func_01B03AE0(Pkt27D8 *);
-extern void func_01B03BA8(Pkt27D8 *);
-extern void func_01B04178(Pkt27D8 *);
-extern void func_01B042B8(void **);
+extern void EgoSpinVec_init(Pkt27D8 *);
+extern void EgoFixMat_init(Pkt27D8 *);
+extern void EgoFixMat_copy_from(Pkt27D8 *);
+extern void EgoOvrMat_init(Pkt27D8 *);
+extern void EgoOvrMat_cleanup(void **);
 extern void EgoNode_detach(void **);
-extern void func_01B047A0(Pkt27D8 *);
-extern void func_01B04AE0(Pkt27D8 *);
+extern void EgoLookAng_init(Pkt27D8 *);
+extern void EgoGoTgt_init(Pkt27D8 *);
 extern void EgoTgts_init(Pkt27D8 *);
 extern void func_01B09188(Pkt27D8 *);
 extern void func_01B09658(Pkt27D8 *);
@@ -134,7 +134,7 @@ extern void func_01B0E308(Pkt27D8 *);
 extern void func_01B0E358(void **);
 extern void EgoNdPart_free(void **);
 extern void EgoListItm_unlink(void **);
-void func_01B027D8(Ctx27D8 *ctx)
+void blast_punch_scene_task(Ctx27D8 *ctx)
 {
     register void *r2_18_1 __asm__("$18");
     register u8 *p_1000 __asm__("$20");
@@ -263,7 +263,7 @@ void func_01B027D8(Ctx27D8 *ctx)
           Pkt27D8 *a0r = &p;
           __asm__ __volatile__("" : "+r"(a0r));
           p.w[1].p = p_9d8;
-          func_01B03AE0(a0r);
+          EgoFixMat_init(a0r);
         }
         __asm__("");
         p_1000 = (u8 *) (p_1d40 - 1);
@@ -318,13 +318,13 @@ void func_01B027D8(Ctx27D8 *ctx)
           *((volatile float *) (&p.w[4].f)) = f1_05;
           *((void * volatile *) (&p.w[0].p)) = p_11c0;
           p.w[1].p = p_9d8;
-          func_01B04AE0(a0r);
+          EgoGoTgt_init(a0r);
         }
       }
       sceVu0CopyVector(p_11c0 + 0x30, ((u8 *) r2_18_1) + 0xD0);
       p.w[0].p = p_1290;
       p.w[1].p = p_9d8;
-      func_01B03580(&p);
+      EgoSpinVec_init(&p);
       {
         s32 id = D_01B005F8;
         void *r;
@@ -339,7 +339,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p.w[3].p = p_1290;
         p.w[6].i = 0x63;
         p.w[7].i = 0;
-        func_01B04178(&p);
+        EgoOvrMat_init(&p);
       }
       p.w[0].p = p_1100;
       ((Trans27D8 *) r_s5)->enabled = 1;
@@ -351,7 +351,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       p_1100->v[3] = 0.05f;
       p.w[0].p = r_s1;
       p.w[1].p = p_9d8;
-      func_01B03580(&p);
+      EgoSpinVec_init(&p);
       {
         s32 v1_w30 = p_1290->w30;
         ((RotNode27D8 *) r_s1)->a1 = -0x4000;
@@ -477,7 +477,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p.w[1].p = p_1260;
         p.w[2].p = p_1050;
         p.w[3].p = p_1000;
-        func_01B047A0(&p);
+        EgoLookAng_init(&p);
         p_1330->w38 = -0x4000;
         p_1330->f48 = f20_1;
         p_1330->f4C = f20_1;
@@ -568,7 +568,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       d4 = p_1a30;
       EgoNode_detach(&d4);
       d5 = p_1a30;
-      func_01B042B8(&d5);
+      EgoOvrMat_cleanup(&d5);
       MsEffectEndMotion(D_01B005F8, 0);
       st->timer = 0;
       st->state++;
@@ -598,7 +598,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p.w[0].p = p_1a30;
         p.w[3].p = p_1290;
         p.w[7].i = 0;
-        func_01B04178(&p);
+        EgoOvrMat_init(&p);
       }
       {
         s32 one = 1;
@@ -643,7 +643,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p.w[1].p = v0_1780;
         p.w[0].p = r_s1;
         __asm__("");
-        func_01B03BA8(&p);
+        EgoFixMat_copy_from(&p);
         p.w[0].p = p_1160;
         p_9d8 = D_01B009D8;
         p.w[1].p = p_9d8;
@@ -673,7 +673,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         d7 = p_1a30;
         EgoNode_detach(&d7);
         d8 = p_1a30;
-        func_01B042B8(&d8);
+        EgoOvrMat_cleanup(&d8);
         p.w[0].p = D_01B00A88;
         p.w[1].p = p_9d8;
         p.w[2].p = r_s5;

@@ -8,7 +8,7 @@
     "src": "ovl_09432_01b04d28.c",
     "syms": {
       "D_01B00B50": "0x01B00B50",
-      "func_01B045A8": "0x01B045A8",
+      "ego_spark_shower_task": "0x01B045A8",
       "func_01B06A58": "0x01B06A58",
       "func_01B06B38": "0x01B06B38",
       "EgoTask_init": "0x01B0E668",
@@ -30,7 +30,7 @@
     "functions": 1,
     "syms": {
       "D_01B00B50": "0x01B00B50",
-      "func_01B03FF8": "0x01B03FF8",
+      "ego_rise_and_drift_task": "0x01B03FF8",
       "EgoTask_init": "0x01B0E668",
       "EgoTaskTag_push_back": "0x01B0EA70"
     }
@@ -51,7 +51,7 @@
       "func_01B0B650": "0x01B0B650",
       "func_01B0E6E8": "0x01B0E6E8",
       "EgoListItm_unlink": "0x01B0E710",
-      "func_01B04350": "0x01B04350"
+      "ego_spark_cleanup_task": "0x01B04350"
     }
   },
   {
@@ -84,9 +84,9 @@
       "D_01B00B88": "0x01B00B88",
       "D_01B0FA50": "0x01B0FA50",
       "D_01B0FA7C": "0x01B0FA7C",
-      "func_01B042E8": "0x01B042E8",
-      "func_01B04D28": "0x01B04D28",
-      "func_01B04EA0": "0x01B04EA0",
+      "ego_rise_and_drift_start": "0x01B042E8",
+      "ego_spark_shower_start": "0x01B04D28",
+      "ego_actor_motion_start": "0x01B04EA0",
       "EgoFlash_init": "0x01B05900",
       "EgoFlash_start_fade_and_detach": "0x01B05B58",
       "func_01B066A0": "0x01B066A0",
@@ -120,7 +120,7 @@
       "D_01B00940": "0x01B00940",
       "D_01B00B68": "0x01B00B68",
       "D_01B00B88": "0x01B00B88",
-      "func_01B04428": "0x01B04428",
+      "ego_spark_spawn": "0x01B04428",
       "EgoFlash_init": "0x01B05900",
       "EgoFlash_start_fade": "0x01B05B08",
       "EgoFlash_start_fade_and_detach": "0x01B05B58",
@@ -146,7 +146,7 @@
       "D_01B00B50": "0x01B00B50",
       "D_01B00B68": "0x01B00B68",
       "D_01B00B88": "0x01B00B88",
-      "D_01B04350": "0x01B04350",
+      "ego_spark_cleanup_task": "0x01B04350",
       "D_01B0FA50": "0x01B0FA50",
       "D_01B0FA7C": "0x01B0FA7C",
       "func_01B09D38": "0x01B09D38",

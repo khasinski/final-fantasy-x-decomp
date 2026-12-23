@@ -44,14 +44,14 @@ extern u8 D_01B18A70[];
 
 extern void func_01B0EF90(void *);
 extern void func_01B0E698(void *);
-extern void func_01B0B1F0(EgoPair9622 *, EgoPairActor *, s32, EgoVec *);
+extern void power_wave_caster_motion_start(EgoPair9622 *, EgoPairActor *, s32, EgoVec *);
 extern void func_01B15CB8(void *);
 extern void func_01B15C80(void *);
 extern int MsSetChrTransparent(s32, s32, float);
 extern void EgoFlash_init(void *);
 extern void EgoFlash_start_fade_and_detach(void *);
 extern int MsGetMotionNum(s32);
-extern void func_01B0BF88(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
+extern void power_wave_chr_glow_start(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 extern void func_01B0F138(void *);
 extern void func_01B0F030(void *);
 extern void EgoListItm_unlink(void *);
@@ -77,7 +77,7 @@ static inline void call_01B17580(void *p)
     EgoListItm_unlink(m);
 }
 
-void func_01B0C0B8(TaskArgC0B8 *arg)
+void power_wave_scene_task(TaskArgC0B8 *arg)
 {
     /* DEBT(PADDING): Reserve the quadword before the color_09622_01b0c0b8 message. */
     u8 pad00[16];
@@ -171,8 +171,8 @@ loop:
         w->origins[1].v.z -= 0.0f;
         w->origins[1].v.w = 1.0f;
 
-        func_01B0B1F0(&w->sequences[0], &w->actors[0], 0, &w->origins[0]);
-        func_01B0B1F0(&w->sequences[1], &w->actors[1], 1, &w->origins[1]);
+        power_wave_caster_motion_start(&w->sequences[0], &w->actors[0], 0, &w->origins[0]);
+        power_wave_caster_motion_start(&w->sequences[1], &w->actors[1], 1, &w->origins[1]);
 
         args[0] = w->obj9BF4;
         *(volatile void **)&mp[1] = D_01B00978;
@@ -230,15 +230,15 @@ loop:
             } else {
                 MsEffectSetMotion(w->lead.animation, 184);
             }
-            func_01B0B880(&w->effects[0], &w->lead, &w->actors[0], 0, &w->origins[0]);
-            func_01B0B880(&w->effects[1], &w->lead, &w->actors[1], 1, &w->origins[1]);
+            power_wave_dual_beam_start(&w->effects[0], &w->lead, &w->actors[0], 0, &w->origins[0]);
+            power_wave_dual_beam_start(&w->effects[1], &w->lead, &w->actors[1], 1, &w->origins[1]);
             w->timer = 40;
             w->state++;
         }
         break;
     case 12:
         if (w->timer <= 0) {
-            func_01B0BF88(&w->fade, &w->lead, &w->transform, D_01B18A70, 0x60000);
+            power_wave_chr_glow_start(&w->fade, &w->lead, &w->transform, D_01B18A70, 0x60000);
             w->state++;
         }
         break;

@@ -88,8 +88,8 @@ typedef struct {
 } Table7240;
 
 extern int MsGetChrModelID(int);
-extern void func_01B0C710(void *, void *);
-extern void func_01B10380(void *);
+extern void ego_task_start_with_arg(void *, void *);
+extern void EgoTgts_init_special_center(void *);
 extern void EgoCam_set_eye_src(void *);
 extern void EgoCam_set_target_src(void *);
 extern void EgoCam_set_target_damp(void *);
@@ -103,7 +103,7 @@ extern void func_01B11820(void *);
 extern void EgdBlur2_init(void *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
-extern void func_01B12628(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void func_01B138D8(void *);
 extern void func_01B13CC8(void *);
 extern void func_01B13D38(void *);
@@ -191,7 +191,7 @@ static __inline__ void p6_138d8(void *a0, s32 a1) {
 static __inline__ void p6_10380(void *a0, void *a1, s32 a2, s32 a3, s8 a4) {
     struct { void *a0; void *a1; s32 a2; s32 a3; s8 a4; } m;
     m.a1 = a1; m.a2 = a2; m.a3 = a3; m.a4 = a4; m.a0 = a0;
-    func_01B10380(&m);
+    EgoTgts_init_special_center(&m);
 }
 static __inline__ void p6_17c60(void *a0, void *a1, void *a2) {
     struct { void *a0; void *a1; void *a2; } m;
@@ -226,7 +226,7 @@ static __inline__ void p6_11f68(void *a0, void *a1, void *a2, void *a3) {
 static __inline__ void p6_12628(void *a0, void *a1, float a2, float a3) {
     struct { void *a0; void *a1; float a2; float a3; } m;
     m.a0 = a0; m.a1 = a1; m.a2 = a2; m.a3 = a3;
-    func_01B12628(&m);
+    ego_color_scalar_fade_start(&m);
 }
 static __inline__ void p6_10f30(void *a0, void *a1) {
     struct { void *a0; void *a1; } m;
@@ -287,7 +287,7 @@ static __inline__ void p6_11820(void *a0) { void *m = a0; func_01B11820(&m); }
 static __inline__ void p6_11220(void *a0) { void *m = a0; func_01B11220(&m); }
 static __inline__ void p6_1cfe0(void *a0) { void *m = a0; EgoListItm_unlink(&m); }
 
-void func_01B0CE38(EffectUpdate *update)
+void thors_hammer_camera_task(EffectUpdate *update)
 {
     float mtx[16];
     float vec[4];
@@ -320,7 +320,7 @@ void func_01B0CE38(EffectUpdate *update)
         int i, j, n;
 
         p6_13d38(p8ea0, D_01B00D10, D_01B00904, 0);
-        func_01B0C710(D_01B0B9D8, p8ea0);
+        ego_task_start_with_arg(D_01B0B9D8, p8ea0);
         p6_17790_a1(p9140, D_01B00D10);
         {
             register u8 *p9160 __asm__("$2") = (u8 *)p9230 - 0xD0; /* DEBT(REG): Keep p9230-0xD0 in $v0 instead of $v1 to match addiu v0, s6, -208. */

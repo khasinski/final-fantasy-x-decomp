@@ -37,7 +37,7 @@ typedef struct PktE490 {
 
 extern u128 g_GsEnvInitPacket[];
 
-void ovl_09064_01b0e490(PktE490 *pkt, float alpha, float x0, float y0, float x1, float y1)
+void scan_dma_blend_half_to_fb(PktE490 *pkt, float alpha, float x0, float y0, float x1, float y1)
 {
     s32 idx;
     u8 *db = (u8 *)Sg_GetDBuffDC(&idx);

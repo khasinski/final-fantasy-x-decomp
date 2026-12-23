@@ -30,7 +30,7 @@ extern void effect_chr_path_start(void *, int, void *, int, float, float, float)
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void ovl_0b88(P8Task *);
+extern void bribe_main_task(P8Task *);
 
 int ovl_09099_09b8(void)
 {
@@ -75,6 +75,6 @@ int ovl_09099_09b8(void)
     g_572c = 1;
     g_5914 = 0;
     effect_motion_seq_init(-1, &g_56f8, g_568);
-    effect_task_enqueue(effect_task_alloc(ovl_0b88));
+    effect_task_enqueue(effect_task_alloc(bribe_main_task));
     return 0;
 }

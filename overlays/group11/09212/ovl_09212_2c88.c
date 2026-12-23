@@ -11,7 +11,7 @@ void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, fl
 void effect_target_set_transparent(int a0, int a1, float f0);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
-#define SHARED_FN func_01B02C88
+#define SHARED_FN bahamut_summon_fade_ascent_emitters_step
 #define SHARED_S1 D_01B0A8E8
 #define SHARED_S2 particle_mgr_free
 #define SHARED_S3 D_01B0A7A0
@@ -21,7 +21,7 @@ void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 #undef SHARED_S2
 #undef SHARED_S3
 
-void func_01B02D38(void)
+void bahamut_summon_start_descent(void)
 {
     u8 *s1 = D_01B0A8E8;
     FadeScene *scene = (FadeScene *)s1;
@@ -54,12 +54,12 @@ void func_01B02D38(void)
     scene->set.enabled = 1;
 }
 
-void func_01B02E80(void)
+void bahamut_summon_fade_in_opaque(void)
 {
     effect_target_set_transparent(-1, 10, 1.0f);
 }
 
-void func_01B02E98(void)
+void bahamut_summon_descent_spin_step(void)
 {
     u8 *s0 = D_01B0A8E8;
     float *p;

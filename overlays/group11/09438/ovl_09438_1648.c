@@ -25,7 +25,7 @@ void effect_target_get_pos(int a0, void *a1, int a2);
 float effect_target_get_yaw(int a0);
 float effect_target_get_width(int a0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
-void func_01B00A38(void);
+void effect_overdrive_slot_reset(void);
 void *effect_target_get_handle(int a0);
 void effect_target_set_pos(int a0, void *a1);
 float vec3_distance_xz(void *a0, void *a1);
@@ -35,9 +35,9 @@ AnimatedParticleSlot *animated_particle_pool_alloc(void);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
 
-void func_01B01828(void);
+void effect_clear_pause(void);
 
-void func_01B01648(P8Task *a0)
+void shooting_star_script_task(P8Task *a0)
 {
     SceneWork_09438 *w = D_01B09058;
     int r;
@@ -49,13 +49,13 @@ void func_01B01648(P8Task *a0)
         int r2 = effect_motion_seq_update(&D_01B09038);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
-            func_01B01828();
+            effect_clear_pause();
             effect_task_free(a0);
         }
     }
 }
 
-void func_01B016F0(P8Task *task)
+void shooting_star_particle_task(P8Task *task)
 {
     SceneWork_09438 *w = D_01B09058;
     int r;
@@ -70,7 +70,7 @@ void func_01B016F0(P8Task *task)
     }
 }
 
-void func_01B01760(void)
+void shooting_star_init_state(void)
 {
     float rot[4];
     float ofs[4];
@@ -93,22 +93,22 @@ void func_01B01760(void)
     w->ready = 0;
     w->characterKey = -1;
     D_01B0904C = 1;
-    func_01B00A38();
+    effect_overdrive_slot_reset();
 }
 
-void func_01B01828(void)
+void effect_clear_pause(void)
 {
     Sg_SetPause(0);
 }
 
-void func_01B01830(void)
+void shooting_star_afterimage_start(void)
 {
     SceneWork_09438 *w = D_01B09058;
 
     w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
-void func_01B01880(void)
+void shooting_star_afterimage_fade(void)
 {
     SceneWork_09438 *w = D_01B09058;
 
@@ -116,7 +116,7 @@ void func_01B01880(void)
     w->characterKey = -1;
 }
 
-void func_01B018B8(EffectScript *command)
+void shooting_star_dash_step(EffectScript *command)
 {
     float pos[4];
     float rot[4];
@@ -146,7 +146,7 @@ void func_01B018B8(EffectScript *command)
     }
 }
 
-void func_01B019B8(void)
+void shooting_star_emit_skid_dust(void)
 {
     float pos[4];
     ShapeAnimation *animation;
@@ -203,7 +203,7 @@ void func_01B019B8(void)
     }
 }
 
-void func_01B01C60(EffectScript *command)
+void shooting_star_skid_step(EffectScript *command)
 {
     float pos[4];
     SceneWork_09438 *w = D_01B09058;
@@ -224,7 +224,7 @@ void func_01B01C60(EffectScript *command)
     }
     effect_target_set_pos(-1, pos);
     if (w->moveFrames < 0xF) {
-        func_01B019B8();
+        shooting_star_emit_skid_dust();
     }
     if (w->moveFrames <= 0) {
         command->state = EFFECT_SCRIPT_RUNNING;

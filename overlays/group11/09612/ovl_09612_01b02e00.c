@@ -10,17 +10,17 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void effect_zoom_blur_start(void *, int);
 
-void func_01B02E00(void) {
+void dark_ifrit_summon_drop_prepare(void) {
     PartScene9612 *s = D_01B0A568;
     s->vec1500[1] = s->vec1510[1] - 120.0f;
 }
 
-void func_01B02E20(void) {
+void dark_ifrit_summon_drop_step(void) {
     PartScene9612 *s = D_01B0A568;
     s->vec1500[1] += 1.5f;
 }
 
-void func_01B02E40(void) {
+void dark_ifrit_summon_landing_impact_start(void) {
     PartScene9612 *s = D_01B0A568;
     P8PObj *obj = &s->parts.objects[7];
     BlurTrack *blur;

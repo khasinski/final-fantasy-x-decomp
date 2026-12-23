@@ -8,7 +8,7 @@ extern int D_01B00848;
 extern int D_01B0085C;
 
 
-#define SHARED_FN func_01B02AD0
+#define SHARED_FN timed_effect_ready_poll_motion
 #define SHARED_S1 D_01B00840
 #define SHARED_S2 D_01B00844
 #define SHARED_S3 D_01B0085C

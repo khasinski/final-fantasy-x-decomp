@@ -3,7 +3,7 @@
 
 extern u8 *g_ptr_bd58;
 
-void ovl_09209_01b04860(void)
+void diamond_dust_pillar_rescale_target(void)
 {
     u8 *s = g_ptr_bd58;
     u8 *p = s + 912;

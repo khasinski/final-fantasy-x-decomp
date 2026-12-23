@@ -17,14 +17,14 @@ extern struct Chr *effect_target_get_handle(s32 a0);
 extern void Ch_TextureLoadClut(struct Chr *chr, int v);
 extern void *Sg_PacketGetPtr(void);
 extern void effect_copy_screen_camera_mtx(float *a0, float *a1);
-extern void func_01B02FF0(float *out);
+extern void diamond_dust_get_hand_pos(float *out);
 
 static inline s32 lerp_i(s32 a, s32 b, s32 t, s32 max_t)
 {
     return (a * t + b * (max_t - t)) / max_t;
 }
 
-void ovl_09209_01b02d20(void)
+void diamond_dust_draw_shiva_mdc(void)
 {
     OverlayDraw draw;        /* sp+0x00 (0) */
     float mtx70[16];        /* sp+0x70 (112) */
@@ -95,7 +95,7 @@ void ovl_09209_01b02d20(void)
     mtx170[14] = 0.0f;
     mtx170[15] = 1.0f;
 
-    func_01B02FF0(vec1F0);
+    diamond_dust_get_hand_pos(vec1F0);
 
     mtx1B0[0] = vec1F0[0];
     mtx1B0[1] = vec1F0[1];

@@ -20,7 +20,7 @@ extern void effect_target_set_hide_effect(int, int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 
-void ovl_09644_17b0(void)
+void yojimbo_summon_short_gate_show_raised(void)
 {
     Ovl09644Work_17b0 *s0 = D_01B08A90;
     void *s1 = s0->fB90;

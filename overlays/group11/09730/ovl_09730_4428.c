@@ -15,19 +15,19 @@ extern u8 D_01B05B80;
 
 extern void *g_PppCurrentHeapMgr;
 
-extern void func_01B04D30(void *, float);
+extern void mtx_make_scale_uniform(void *, float);
 extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 extern void effect_sys_motion_seq_update(void *);
 struct Chr;
 
-int func_01B04428(void *a0)
+int particle_free_pobject_done(void *a0)
 {
     g_PppCurrentHeapMgr = &D_01B007B8;
     _pppAllFreePObject(a0);
     return 1;
 }
 
-#define SHARED_FN func_01B04458
+#define SHARED_FN reaper_chr_init
 #define SHARED_S1 D_01B00AA8
 #define SHARED_S2 D_01B00A20
 #define SHARED_S3 D_01B00748
@@ -45,11 +45,11 @@ int func_01B04428(void *a0)
 #undef SHARED_S6
 #undef SHARED_S7
 
-int func_01B04528(void)
+int farplane_wind_chr_update(void)
 {
     float mat[4][4];
 
-    func_01B04D30(mat, D_01B00748 * 0.00100000005f);
+    mtx_make_scale_uniform(mat, D_01B00748 * 0.00100000005f);
     sceVu0MulMatrix(&D_01B05B80, &D_01B00A30, mat);
     Ch_SetOrgMatrix(D_01B00658, &D_01B05B80);
     effect_sys_motion_seq_update(&D_01B033D8);

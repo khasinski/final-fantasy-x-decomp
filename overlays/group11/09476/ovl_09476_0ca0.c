@@ -9,7 +9,7 @@ extern Ovl09476Work *D_01B08868;
 extern void MsEffectTerminate(int);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09476_0ca0(void)
+void wakizashi_particle_task(void)
 {
     Ovl09476Work *s0 = D_01B08868;
 

@@ -98,8 +98,8 @@ void _pppInitData(void *, void *);
 void pppInitEnv(void *, void *, void *, s32);
 
 void ego_targets_init_battle(void);
-void func_01B062B8(void);
-void func_01B066E0(void *);
+void energy_ray_short_camera_start(void);
+void energy_ray_short_scene_start(void *);
 void func_01B0B3B0(void *);
 void func_01B0FC38(void *);
 void func_01B10108(void *);
@@ -136,7 +136,7 @@ static __inline__ void call_func_01B113A0(void *node, u8 b)
 #include "shared/calc_center_09194.inc.c"
 #undef SHARED_FN
 
-s32 func_01B06808(void)
+s32 energy_ray_short_init(void)
 {
     float dir[4];
     float ofs[4];
@@ -302,9 +302,9 @@ s32 func_01B06808(void)
 
     op_oef2_stream_cue(op_oef2_a_get(D_01B00668, 6, 4), 0, 2);
 
-    func_01B066E0(D_01B015C0);
+    energy_ray_short_scene_start(D_01B015C0);
 
-    func_01B062B8();
+    energy_ray_short_camera_start();
 
     Ch_EnClip(D_01B00FF0, 0);
     return 0;

@@ -4,7 +4,7 @@
 extern void *effect_camera_get_slot(int);
 extern void effect_targets_get_center_pos(void *);
 
-void func_01B05DA8(void *dst)
+void hellfire_targets_center_cam_local(void *dst)
 {
     float mtx[16];
     float vec[4];

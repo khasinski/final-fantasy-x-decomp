@@ -58,14 +58,14 @@ extern void Ch_ClutCreate(struct Chr *);
 struct T6_PackBuf;
 extern void op_chara_hsv_make(struct Chr *chr, struct T6_PackBuf *buf);
 
-void func_01B02530(P8Task *a0);
-void func_01B025B0(P8Task *);
-void func_01B02618(void);
-void func_01B02678(void);
-void func_01B026C0(void);
-void func_01B02748(void);
+void dissolve_death_script_task(P8Task *a0);
+void dissolve_death_particles_task(P8Task *);
+void dissolve_death_work_init(void);
+void dissolve_death_cleanup(void);
+void dissolve_death_build_mdc(void);
+void dissolve_death_init_hsv(void);
 
-int func_01B023C8(void)
+int dissolve_death_scene_init(void)
 {
     u8 *base = D_01B90200;
     P8PppMgr *s0;
@@ -83,27 +83,27 @@ int func_01B023C8(void)
     s0 = &D_01B09D38;
     s0->cfg = P8ParticleConfig(D_01B0F490, 0);
     particle_mgr_init(s0, D_01B00040, base, 0x40000);
-    func_01B02618();
-    func_01B026C0();
-    func_01B02748();
+    dissolve_death_work_init();
+    dissolve_death_build_mdc();
+    dissolve_death_init_hsv();
     particle_obj_pool_init(base + 0x1C4000, 0x20);
     effect_script_start(&D_01B09D80, D_01B00718);
     effect_set_map_color_mod(1);
 
-    task = effect_task_alloc(func_01B02530);
+    task = effect_task_alloc(dissolve_death_script_task);
     task->group = 1;
     effect_task_enqueue(task);
 
     effect_light_mgr_init(D_01B09E00->sub1190);
 
-    task = effect_task_alloc(func_01B025B0);
+    task = effect_task_alloc(dissolve_death_particles_task);
     task->group = 2;
     effect_task_enqueue(task);
 
     return 0;
 }
 
-void func_01B02530(P8Task *a0)
+void dissolve_death_script_task(P8Task *a0)
 {
     Obj9397 *s1 = D_01B09E00;
     int s0 = effect_script_run(&D_01B09D80);
@@ -111,12 +111,12 @@ void func_01B02530(P8Task *a0)
     effect_motion_seq_update(&D_01B09DE0);
     if (s0 == 1) {
         s1->w145C = 1;
-        func_01B02678();
+        dissolve_death_cleanup();
         effect_task_free(a0);
     }
 }
 
-void func_01B025B0(P8Task *task)
+void dissolve_death_particles_task(P8Task *task)
 {
     Obj9397 *s0 = D_01B09E00;
 
@@ -125,7 +125,7 @@ void func_01B025B0(P8Task *task)
     }
 }
 
-void func_01B02618(void)
+void dissolve_death_work_init(void)
 {
     Obj9397 *s0 = D_01B09E00;
 
@@ -139,7 +139,7 @@ void func_01B02618(void)
     D_01B09DF4 = 1;
 }
 
-void func_01B02678(void)
+void dissolve_death_cleanup(void)
 {
     effect_light_mgr_restore(D_01B09E00->sub1190);
     Ch_ClutDispose(effect_target_get_handle(-1));
@@ -147,7 +147,7 @@ void func_01B02678(void)
     effect_target_set_draw_en_effect(-1, 0);
 }
 
-void func_01B026C0(void)
+void dissolve_death_build_mdc(void)
 {
     struct Chr *s0 = effect_target_get_handle(-1);
 
@@ -159,7 +159,7 @@ void func_01B026C0(void)
     effect_target_set_calc_norm(-1, 1);
 }
 
-void func_01B02748(void)
+void dissolve_death_init_hsv(void)
 {
     struct Chr *s0 = effect_target_get_handle(-1);
 

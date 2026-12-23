@@ -44,7 +44,7 @@ extern EffectScriptWord D_01B00748[];
 extern P8SoundFollower D_01B07E20;
 extern u8 D_01B00680[];
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void D_01B00F38(P8Task *);
+extern void float_death_main_task(P8Task *);
 extern s32 D_01B07E84;
 
 extern void effect_targets_init_field(s32);
@@ -61,7 +61,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void simple_particle_pool_init(void *, s32);
 
-s32 ovl_09347_0ce0(void)
+s32 float_death_scene_init(void)
 {
     Vec4 v;
     u8 *s3 = D_01B92C00;
@@ -107,7 +107,7 @@ s32 ovl_09347_0ce0(void)
     n->group = 1;
     effect_task_enqueue(n);
     simple_particle_pool_init(s3 + 0x160000, 512);
-    n = effect_task_alloc(D_01B00F38);
+    n = effect_task_alloc(float_death_main_task);
     n->group = 2;
     effect_task_enqueue(n);
     D_01B07E84 = 0;

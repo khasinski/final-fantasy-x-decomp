@@ -53,29 +53,29 @@ extern char D_01B1B0F8[];
 extern u8 D_01B1B260[];
 extern u8 D_01B5E7D0[];
 
-void func_01B18968(void *, void *, float *);
+void besaid_splash_spawn_ball_spray(void *, void *, float *);
 int func_01B1A348(char *, ...);
 void func_01B1A378(char *);
-void func_01B1A8D8(void *, void *, int);
-void func_01B1ABC0(void *, int, float, float);
-void func_01B1AC68(void *, void *, int);
+void anim_particle_pool_init(void *, void *, int);
+void anim_particle_pool_set_forces(void *, int, float, float);
+void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B19C58(void)
+int besaid_splash_emit_ball_spray(void)
 {
     float v[4];
     int i;
 
     Ch_ElemGetPos(D_01B181E4, 0, 0, (struct Vec4 *)v);
     for (i = 0; i < 83; i++) {
-        func_01B18968(&D_01B18100[1], D_01B009C0, v);
+        besaid_splash_spawn_ball_spray(&D_01B18100[1], D_01B009C0, v);
     }
     return 1;
 }
 
-int func_01B19CD0(int a0)
+int besaid_splash_effect_init(int a0)
 {
     u8 *mem = D_01B5E7D0;
     int i;
@@ -92,11 +92,11 @@ int func_01B19CD0(int a0)
     _pppInitData(D_01B0050C, D_01B00040);
     pppInitEnv(&D_01B00510, D_01B0050C, D_01B004F4, 0x80000);
     BindParticleResources(&D_01B00510, D_01B0050C);
-    func_01B1AC68(D_01B181F0, D_01B00428, 1);
-    func_01B1AC68(D_01B18300, D_01B00440, 2);
-    func_01B1AC68(D_01B18410, D_01B00470, 2);
-    func_01B1AC68(D_01B18520, D_01B004A0, 2);
-    func_01B1AC68(D_01B18630, D_01B004D0, 1);
+    timed_effect_ring_init(D_01B181F0, D_01B00428, 1);
+    timed_effect_ring_init(D_01B18300, D_01B00440, 2);
+    timed_effect_ring_init(D_01B18410, D_01B00470, 2);
+    timed_effect_ring_init(D_01B18520, D_01B004A0, 2);
+    timed_effect_ring_init(D_01B18630, D_01B004D0, 1);
     D_01B181E0 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B181E0 == 0) {
         func_01B1A378(D_01B1B0E8);
@@ -110,9 +110,9 @@ int func_01B19CD0(int a0)
     D_01B009D0.u.s.h02 = 0x80;
     D_01B009D0.u.s.w04 = 0x80808080;
     for (i = 0; i < 2; i++) {
-        func_01B1A8D8(&D_01B18100[i], &D_01B00A00[i], 0xFA);
-        func_01B1ABC0(&D_01B18100[i], 0, 0.1f, 0.0f);
+        anim_particle_pool_init(&D_01B18100[i], &D_01B00A00[i], 0xFA);
+        anim_particle_pool_set_forces(&D_01B18100[i], 0, 0.1f, 0.0f);
     }
-    func_01B1ABC0(&D_01B18100[1], 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(&D_01B18100[1], 0, 0.0f, 0.0f);
     return 1;
 }

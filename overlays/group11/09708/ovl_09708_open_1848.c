@@ -16,7 +16,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int func_01B01848(Slot80 *p)
+int macalania_spring1_leg_init(Slot80 *p)
 {
     func_01B02430(D_01B02880, D_01B00C30);
     g_PppCurrentHeapMgr = &D_01B00678;
@@ -34,7 +34,7 @@ int func_01B01848(Slot80 *p)
     return 1;
 }
 
-int func_01B018F8(Slot80 *p)
+int macalania_spring1_leg_update(Slot80 *p)
 {
     if (p - D_01B00730 == 0) {
         Ch_ElemGetPos(D_01B00C34, 0xBA, 0, (struct Vec4 *)&p->pose.position.x);

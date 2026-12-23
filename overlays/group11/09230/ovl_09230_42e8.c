@@ -48,7 +48,7 @@ static __inline__ float tenth(void)
     __asm__("" : "+f"(scale)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     return scale;
 }
-void func_01B042E8(Update_09230_42e8 *ctx)
+void EgoOvrMat_visit(Update_09230_42e8 *ctx)
 {
     Vector mats[8];
     Vector scale;

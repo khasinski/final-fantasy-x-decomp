@@ -8,7 +8,7 @@ extern char D_01B04D00[];
 
 extern int func_01B03970(char *, ...);
 
-int func_01B028A0(Slot80 *p)
+int macalania_spring3_hand_ripple_init(Slot80 *p)
 {
     func_01B03970(D_01B04D00, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;

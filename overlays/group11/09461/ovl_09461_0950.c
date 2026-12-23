@@ -14,7 +14,7 @@ extern u8 D_01B004A0[];
 extern u8 D_01B004B8[];
 extern const P8MotCmd D_01B004D0[];
 extern int D_01B0052C;
-extern u8 D_01B01940[];
+extern u8 stone_breath_vibrate_cb[];
 extern u8 particle_apply_damage[];
 extern P8Motion D_01B06328;
 extern P8PObj D_01B06350[];
@@ -44,11 +44,11 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern P8Task *func_01B013A8(ScaledImpactParticle *, int);
-extern void func_01B01928(P8PObj *);
+extern void stone_breath_attach_bone11_cb(P8PObj *);
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void func_01B00D78(P8Task *);
+extern void stone_breath_main_task(P8Task *);
 
-int func_01B00950(void)
+int stone_breath_scene_init(void)
 {
     float v0[4];
     float v1[4];
@@ -70,11 +70,11 @@ int func_01B00950(void)
     particle_mgr_init(mgr, D_01B00040, D_01B07020, 0x80000);
 
     ctx = &D_01B06DC0;
-    particle_mgr_start(mgr, ctx, 0, 0.03f, 0x1D, 0, D_01B01940);
+    particle_mgr_start(mgr, ctx, 0, 0.03f, 0x1D, 0, stone_breath_vibrate_cb);
     effect_target_get_pos(-1, ctx->trans.f, 1);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->offset.v.z = -0.5f;
-    ctx->on_tick = func_01B01928;
+    ctx->on_tick = stone_breath_attach_bone11_cb;
     effect_sound_seq_init(heap + 0x1F0000, D_01B0D3E0, D_01B004A0);
     ctx->attachment = heap + 0x1F0000;
 
@@ -123,7 +123,7 @@ int func_01B00950(void)
 
     func_01B013A8((ScaledImpactParticle *)(heap + 0x1E0000), 0x200);
 
-    task = effect_task_alloc(func_01B00D78);
+    task = effect_task_alloc(stone_breath_main_task);
     task->group = 2;
     effect_task_enqueue(task);
 

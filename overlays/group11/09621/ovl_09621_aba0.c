@@ -7,7 +7,7 @@ extern void yiGetFogColor(void *);
 extern void yiSetColorScale(void *);
 extern void yiRenderEnable(int);
 
-void func_01B0ABA0(EgoAttachArg *arg) {
+void EgoBgValL_init(EgoAttachArg *arg) {
     int color[4];
     EgoNode *obj = arg->node;
     EgoNode *parent = arg->parent;

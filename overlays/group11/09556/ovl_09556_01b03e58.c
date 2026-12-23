@@ -27,7 +27,7 @@ typedef struct {
 extern void MsEffectEndMotion(s32 a0, s32 a1);
 extern void func_01B0B7B0(void *m);
 
-void ovl_09556_01b03e58(Arg3E58 *arg)
+void razzia_sandy_anim_task(Arg3E58 *arg)
 {
     Obj3E58 *o = arg->obj;
     Sub3E58 *sub = o->p20;

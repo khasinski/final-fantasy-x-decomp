@@ -25,7 +25,7 @@ typedef struct {
 extern void func_01B0F910(void *m);
 extern void func_01B0F830(void *m);
 
-void ovl_09556_01b04fb0(Arg4FB0 *arg)
+void razzia_slash_arc_task(Arg4FB0 *arg)
 {
     Obj4FB0 *o = arg->obj;
     float col[4];           /* sp+0x00 (col[3] = sp+0x0C) */

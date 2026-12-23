@@ -21,7 +21,7 @@ typedef struct {
 extern void MsEffectEndMotion(s32, int);
 extern void EgoListItm_unlink(void **);
 
-void func_01B028F8(Arg28F8 *a)
+void meteor_caster_motion_task(Arg28F8 *a)
 {
     Obj28F8 *o = a->obj;
     void *tmp;
@@ -39,12 +39,12 @@ void func_01B028F8(Arg28F8 *a)
     }
 }
 
-void func_01B02970(Obj28F8 *o, Sub28F8 *sub)
+void meteor_caster_motion_start(Obj28F8 *o, Sub28F8 *sub)
 {
     void *args[3];
 
     args[0] = o;
-    args[1] = (void *)func_01B028F8;
+    args[1] = (void *)meteor_caster_motion_task;
     args[2] = o;
     EgoTask_init(args);
 

@@ -2,13 +2,13 @@
 
 void effect_task_run_group(int);
 
-int func_01B00890(void)
+int effect_run_update_tasks(void)
 {
     effect_task_run_group(1);
     return 0;
 }
 
-int func_01B008B0(void)
+int effect_run_camera_tasks(void)
 {
     effect_task_run_group(0);
     effect_task_run_group(2);

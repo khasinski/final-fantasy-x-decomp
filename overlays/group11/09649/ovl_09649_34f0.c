@@ -8,7 +8,7 @@ extern void effect_apply_damage(s32, s32);
 extern void effect_target_set_damage_motion(s32, s32);
 extern void effect_se_3d_play(void *, s32, void *, s32);
 
-void func_01B034F0(ParticleModel *model)
+void hellfire_target_impact_cb(ParticleModel *model)
 {
     s32 index = model->arg.value;
     ParticleTarget *target = &D_01B0B1F8->targets[index];

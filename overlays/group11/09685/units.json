@@ -35,10 +35,10 @@
     "functions": 7,
     "discovered_code_bytes": 836,
     "syms": {
-      "func_01B02C40": "0x01B02C40",
+      "anim_particle_spawn": "0x01B02C40",
       "particle_anim_draw_zbias": "0x01B02A50",
       "particle_anim_step": "0x01B02CD0",
-      "func_01B02CA0": "0x01B02CA0"
+      "anim_particle_reset": "0x01B02CA0"
     }
   },
   {
@@ -91,15 +91,15 @@
       "func_002DA610": "0x002DA610",
       "func_002EF0D0": "0x002EF0D0",
       "func_002EFD78": "0x002EFD78",
-      "func_01B01778": "0x01B01778",
+      "jecht_shot_windows_state_update": "0x01B01778",
       "func_01B02910": "0x01B02910",
       "func_01B02940": "0x01B02940",
-      "func_01B02EB8": "0x01B02EB8",
-      "func_01B02F30": "0x01B02F30",
-      "func_01B03068": "0x01B03068",
-      "func_01B030C8": "0x01B030C8",
-      "func_01B031A0": "0x01B031A0",
-      "func_01B032F8": "0x01B032F8"
+      "anim_particle_pool_init": "0x01B02EB8",
+      "anim_particle_pool_update": "0x01B02F30",
+      "anim_particle_pool_alloc": "0x01B03068",
+      "anim_particle_pool_draw": "0x01B030C8",
+      "anim_particle_pool_set_forces": "0x01B031A0",
+      "timed_effect_ring_update": "0x01B032F8"
     }
   },
   {
@@ -147,7 +147,7 @@
       "func_002DCF48": "0x002DCF48",
       "func_002DD020": "0x002DD020",
       "func_002DD0C0": "0x002DD0C0",
-      "func_01B025A8": "0x01B025A8",
+      "mtx_make_scale_uniform": "0x01B025A8",
       "func_01B02910": "0x01B02910",
       "func_01B04080": "0x01B04080"
     }
@@ -190,9 +190,9 @@
       "func_002B2E30": "0x002B2E30",
       "func_002B4980": "0x002B4980",
       "func_002D02E8": "0x002D02E8",
-      "func_01B01628": "0x01B01628",
+      "jecht_shot_window_before_wot_cb": "0x01B01628",
       "func_01B02910": "0x01B02910",
-      "func_01B03248": "0x01B03248"
+      "timed_effect_ring_init": "0x01B03248"
     }
   },
   {
@@ -231,8 +231,8 @@
       "func_002B2C50": "0x002B2C50",
       "func_002B2F20": "0x002B2F20",
       "func_01B02910": "0x01B02910",
-      "func_01B032F8": "0x01B032F8",
-      "func_01B03450": "0x01B03450"
+      "timed_effect_ring_update": "0x01B032F8",
+      "timed_effect_ring_end": "0x01B03450"
     }
   }
 ]

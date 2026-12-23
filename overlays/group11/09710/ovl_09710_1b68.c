@@ -7,7 +7,7 @@ extern char D_01B04BE0[];
 
 extern int func_01B03970(char *, ...);
 
-int func_01B01B68(Slot80 *p)
+int macalania_spring3_dive_splash_init(Slot80 *p)
 {
     func_01B03970(D_01B04BE0, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;

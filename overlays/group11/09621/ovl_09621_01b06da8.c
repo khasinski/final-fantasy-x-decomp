@@ -26,7 +26,7 @@ extern void EgoListItm_unlink(void *a0);
 extern void EgoTask_init(void *a0);
 extern void EgoTaskTag_push_back(void *a0);
 
-void func_01B06DA8(S6DA8Ctx *a0)
+void jecht_shot_target_hit_task(S6DA8Ctx *a0)
 {
     void *m0;
     S6DA8Obj *s0 = a0->obj;
@@ -86,12 +86,12 @@ set_motion:
     s0->s18--;
 }
 
-void func_01B06F40(S6DA8Obj *a0, S6DA8Sub20 *a1)
+void jecht_shot_target_hit_start(S6DA8Obj *a0, S6DA8Sub20 *a1)
 {
     void *m[4];
 
     m[0] = a0;
-    m[1] = func_01B06DA8;
+    m[1] = jecht_shot_target_hit_task;
     m[2] = a0;
     EgoTask_init(m);
 

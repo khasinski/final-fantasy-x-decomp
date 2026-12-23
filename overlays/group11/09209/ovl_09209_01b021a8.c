@@ -41,10 +41,10 @@ extern void effect_target_set_effect_level(s32, s32);
 extern s32 effect_targets_get_focus_pos(void *);
 extern float effect_target_get_ground_y(s32);
 extern void effect_set_other_allies_visible(s32);
-extern void func_01B024C0(void);
+extern void diamond_dust_ice_shards_init(void);
 extern s32 effect_target_get_normal_motion_speed(s32);
 
-void ovl_09209_01b021a8(void)
+void diamond_dust_init_state(void)
 {
     Ovl09209Work21a8 *w = D_01B0BD58;
     float v0[4];
@@ -88,7 +88,7 @@ void ovl_09209_01b021a8(void)
     }
     w->f6278 = v1[1];
     effect_set_other_allies_visible(0);
-    func_01B024C0();
+    diamond_dust_ice_shards_init();
     for (i = 0; i < D_01B00E48.count; i++) {
         w->arr627C[i] = effect_target_get_normal_motion_speed(i);
     }

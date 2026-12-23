@@ -40,13 +40,13 @@ extern int D_01B006A8[4];
 extern u8 D_01B00AB8[];
 
 extern void func_01B090B0(void *);
-extern void func_01B03518(void *);
-extern void func_01B031A8(void *);
-extern void func_01B03148(void *);
+extern void EgoThTgt_init_with_aux(void *);
+extern void EgoThCst_init(void *);
+extern void EgoThCst_get_flag_2000(void *);
 extern void KeVu0CopyVecXYZ(void *, void *);
 extern void MsEffectEndMotion(int, int);
 
-void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
+void holy_bolt_task(OvlTask_09190_1ee8 *task)
 {
     void *sp00[4];
     OvlArgs28 args;
@@ -82,7 +82,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                 sp00[1] = pa98;
                 sp00[2] = D_01B01180;
                 sp00[3] = 0;
-                func_01B03518(sp00);
+                EgoThTgt_init_with_aux(sp00);
 
                 *(int *)(sF70 + 0x34) = 0;
                 *(int *)(sF70 + 0x38) = 0;
@@ -96,7 +96,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                 args.p14 = p600;
                 args.p18 = s030;
                 args.p00 = sFC0;
-                func_01B031A8(a);
+                EgoThCst_init(a);
 
                 sFC0[0x34] |= 0x2C;
                 sFC0[0x54] |= 1;
@@ -110,7 +110,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
             register u8 *sFC0 __asm__("$18") = st->sFC0; /* DEBT(REG): pin to match ee-gcc register allocation */
             __asm__("" : "+r"(sFC0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             sp00[0] = sFC0;
-            func_01B03148(sp00);
+            EgoThCst_get_flag_2000(sp00);
             if (sp00[1] != 0) {
                 u8 *p = *(u8 **)((u8 *)sp00[0] + 0x30);
                 u8 *s060 = st->s060;

@@ -20,7 +20,7 @@
       "D_01B08190": "0x01B08190",
       "D_01B081D4": "0x01B081D4",
       "D_01B0D520": "0x01B0D520",
-      "func_01B00CF8": "0x01B00CF8",
+      "mesh_draw_influence_spheres": "0x01B00CF8",
       "effect_target_get_handle": "0x01B02608",
       "effect_target_get_bone_pos": "0x01B02C60",
       "effect_target_get_root_mtx": "0x01B02D10",
@@ -53,7 +53,7 @@
           "D_01B08190": "0x01B08190",
           "D_01B081D4": "0x01B081D4",
           "D_01B0D520": "0x01B0D520",
-          "func_01B00CF8": "0x01B00CF8",
+          "mesh_draw_influence_spheres": "0x01B00CF8",
           "effect_target_get_handle": "0x01B02608",
           "effect_target_get_bone_pos": "0x01B02C60",
           "effect_target_get_root_mtx": "0x01B02D10",
@@ -86,7 +86,7 @@
           "D_01B08190": "0x01B08170",
           "D_01B081D4": "0x01B081B4",
           "D_01B0D520": "0x01B0D450",
-          "func_01B00CF8": "0x01B00D00",
+          "mesh_draw_influence_spheres": "0x01B00D00",
           "effect_target_get_handle": "0x01B025F0",
           "effect_target_get_bone_pos": "0x01B02C48",
           "effect_target_get_root_mtx": "0x01B02CF8",
@@ -121,10 +121,10 @@
       "D_01B006F0": "0x01B006F0",
       "D_01B00738": "0x01B00738",
       "shape_draw_work_reset_packet": "0x01B01DB0",
-      "D_01B01DE0": "0x01B01DE0",
-      "D_01B01EA0": "0x01B01EA0",
-      "D_01B020D0": "0x01B020D0",
-      "D_01B02140": "0x01B02140",
+      "death_effect_update_task": "0x01B01DE0",
+      "death_blade_spark_emitter_task": "0x01B01EA0",
+      "death_sync_par_to_bone45_cb": "0x01B020D0",
+      "death_aura_activate_cb": "0x01B02140",
       "D_01B074D0": "0x01B074D0",
       "D_01B074D8": "0x01B074D8",
       "D_01B07760": "0x01B07760",
@@ -140,8 +140,8 @@
       "D_01B081D4": "0x01B081D4",
       "D_01B0D520": "0x01B0D520",
       "D_01BB65C0": "0x01BB65C0",
-      "func_01B02178": "0x01B02178",
-      "func_01B021C0": "0x01B021C0",
+      "death_aura_nodes_init": "0x01B02178",
+      "death_target_apply_tex_and_mdc": "0x01B021C0",
       "effect_targets_init_field": "0x01B02470",
       "effect_target_get_yaw": "0x01B02698",
       "effect_target_get_pos": "0x01B027C0",
@@ -228,8 +228,8 @@
       "effect_get_fog_params": "0x01B04678",
       "effect_copy_screen_camera_mtx": "0x01B03E90",
       "effect_get_light_dir_mtx": "0x01B04040",
-      "func_01B00C58": "0x01B00C58",
-      "func_01B00B58": "0x01B00B58"
+      "vu0_project_points_depth": "0x01B00C58",
+      "mesh_fade_points_by_spheres": "0x01B00B58"
     },
     "container_layouts": [
       {
@@ -240,8 +240,8 @@
           "effect_get_fog_params": "0x01B04678",
           "effect_copy_screen_camera_mtx": "0x01B03E90",
           "effect_get_light_dir_mtx": "0x01B04040",
-          "func_01B00C58": "0x01B00C58",
-          "func_01B00B58": "0x01B00B58"
+          "vu0_project_points_depth": "0x01B00C58",
+          "mesh_fade_points_by_spheres": "0x01B00B58"
         }
       }
     ]

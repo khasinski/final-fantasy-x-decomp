@@ -28,10 +28,10 @@ extern char D_01B03C50[];
 extern u8 D_01B03CB0[];
 extern u8 D_01B2FE50[];
 
-void func_01B02288(void);
+void celestial_mirror_update_weapon_rings(void);
 int func_01B03748(char *, ...);
-void func_01B03800(void *, void *, int);
-int func_01B02FD8(int a0)
+void timed_effect_ring_init(void *, void *, int);
+int celestial_mirror_effect_init(int a0)
 {
     int arg0 = a0;
     u8 *mem;
@@ -50,7 +50,7 @@ int func_01B02FD8(int a0)
     pppInitEnv(&D_01B01068, D_01B01064, D_01B01054, 0x80000);
     BindParticleResources(&D_01B01068, D_01B01064);
     for (i = 0; i < 14; i++) {
-        func_01B03800(&D_01B01358[i], D_01B01010[i], D_01B006B0[i]);
+        timed_effect_ring_init(&D_01B01358[i], D_01B01010[i], D_01B006B0[i]);
     }
     return 1;
 }
@@ -65,7 +65,7 @@ int func_01B03128(void)
     return 1;
 }
 
-#define SHARED_FN func_01B03130
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B01048
 #define SHARED_S2 D_01B0104C
 #define SHARED_S3 D_01B0105C
@@ -78,7 +78,7 @@ int func_01B03128(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B031E8(void)
+int celestial_mirror_effect_update(void)
 {
     if (D_01B01050 == 0) {
         return 0;
@@ -87,7 +87,7 @@ int func_01B031E8(void)
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = D_01B01058;
-    func_01B02288();
+    celestial_mirror_update_weapon_rings();
     if (AtelGetEffectFlag(0x1C) != 0) {
         func_01B03748(D_01B03C50, D_01B012A0);
         MsEffectTerminate(D_01B0105C);

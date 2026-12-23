@@ -2,7 +2,7 @@
 
 extern void effect_target_set_visible(int, int);
 
-void func_01B037C8(int visible)
+void slice_dice_set_targets_visible(int visible)
 {
     int i;
 

@@ -14,7 +14,7 @@ extern s32 D_01B00B84;
 
 extern void Sg_FilterAdd(s32, s32, s32, s32);
 
-s32 func_01B02210(Slot80 *s1) {
+s32 death_impact_part_update(Slot80 *s1) {
     float v[4];
     s32 idx;
 

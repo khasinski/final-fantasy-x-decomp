@@ -25,7 +25,7 @@ extern int D_01B00924;
 extern int D_01B00928;
 
 extern int MsGetMotionNum(int);
-extern void func_01B01C30(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
@@ -53,9 +53,9 @@ static __inline__ void finish_setup(int input)
     value &= 1;
     *out = value;
     if (mode == 0) {
-        func_01B01C30(D_01B00930, D_01B006A8, 5);
+        timed_effect_ring_init_quiet(D_01B00930, D_01B006A8, 5);
     } else {
-        func_01B01C30(D_01B00A40, D_01B00720, 5);
+        timed_effect_ring_init_quiet(D_01B00A40, D_01B00720, 5);
     }
 }
 

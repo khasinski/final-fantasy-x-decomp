@@ -17,7 +17,7 @@ extern u8 D_01B00FB0[];
 extern u8 D_01B00FD0[];
 extern u8 D_01B0ACA8[];
 extern u8 D_01B0ACF0[];
-extern u8 D_01B0B5E8[];
+extern u8 ego_random_debris_particle_step[];
 extern HeapMgr D_01B1A040;
 extern HeapCfg *D_01B1A06C;
 extern u8 D_01B1A070[];
@@ -31,14 +31,14 @@ extern void func_01B0EC00(void *);
 struct Oef2Hdr;
 extern int MsSetChrVisibleAppear(s32, s32);
 extern void ego_effect_start_task_reset_frame(void *);
-extern void func_01B0C290(void *);
+extern void aerospark_uw_camera_start(void *);
 
 typedef struct {
     void *p0;
     void *p4;
 } Msg2_09641_cdb8;
 
-s32 func_01B0CDB8(void) {
+s32 aerospark_uw_init(void) {
     Msg2_09641_cdb8 msg;
     void *sp10;
     void *sp14;
@@ -80,7 +80,7 @@ s32 func_01B0CDB8(void) {
     for (i = 0x56; i >= 0; i--) {
         void **tbl = (void **)D_01B009C0;
         D_01B1A070[i * 0x30 + 0x22] = 0;
-        tbl[D_01B00B20[i]] = D_01B0B5E8;
+        tbl[D_01B00B20[i]] = ego_random_debris_particle_step;
     }
 
     op_oef2_tex_clut_cue_multi(D_01B00960, 0, 9, 2);
@@ -89,7 +89,7 @@ s32 func_01B0CDB8(void) {
     MsSetChrVisibleAppear(D_01B00B84, 1);
     MsSetChrVisible(D_01B00B84, 0);
     ego_effect_start_task_reset_frame(D_01B0ACF0);
-    func_01B0C290(D_01B0ACA8);
+    aerospark_uw_camera_start(D_01B0ACA8);
 
     return 0;
 }

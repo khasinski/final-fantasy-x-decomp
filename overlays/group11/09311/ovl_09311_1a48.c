@@ -46,10 +46,10 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B01D20(P8Task *);
-extern void func_01B01D28(P8Task *);
-extern void func_01B020A0(void *arg0, void *arg1);
+extern void orb_death_main_task(P8Task *);
+extern void orb_death_mesh_draw_cb(void *arg0, void *arg1);
 
-int func_01B01A48(void)
+int orb_death_scene_init(void)
 {
     u_long128 vec;
     u8 *p = D_01B9D100;
@@ -131,7 +131,7 @@ int func_01B01A48(void)
     D_01B06714 = 0;
     D_01B06718 = 0;
     D_01B0671C = 0;
-    D_01B06720 = op_func_after_ot3d_set(func_01B020A0, 0, 0, 0);
+    D_01B06720 = op_func_after_ot3d_set(orb_death_mesh_draw_cb, 0, 0, 0);
     effect_sound_seq_init(D_01B066D0, res, D_01B00770);
     effect_motion_seq_init(-1, &D_01B06598, D_01B007A0);
 
@@ -139,7 +139,7 @@ int func_01B01A48(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(func_01B01D28);
+    t = effect_task_alloc(orb_death_main_task);
     t->group = 2;
     effect_task_enqueue(t);
 

@@ -55,7 +55,7 @@
     "discovered_code_bytes": 468,
     "syms": {
       "D_01B01930": "0x01B01930",
-      "func_01B004F8": "0x01B004F8"
+      "earthquake_restore_gs_env": "0x01B004F8"
     }
   },
   {
@@ -99,7 +99,7 @@
       "D_01D01C00": "0x01D01C00",
       "D_01D01C04": "0x01D01C04",
       "D_01D01C08": "0x01D01C08",
-      "func_01B00D80": "0x01B00D80"
+      "earthquake_debris_emit": "0x01B00D80"
     }
   },
   {
@@ -129,7 +129,7 @@
       "D_01D01E50": "0x01D01E50",
       "D_01D01E90": "0x01D01E90",
       "D_01D02EF0": "0x01D02EF0",
-      "func_01B00568": "0x01B00568",
+      "earthquake_draw_screen_blur": "0x01B00568",
       "func_01B00BA8": "0x01B00BA8"
     }
   },
@@ -168,7 +168,7 @@
       "D_01D01ED0": "0x01D01ED0",
       "D_01D01EE0": "0x01D01EE0",
       "func_01B00B70": "0x01B00B70",
-      "func_01B00D28": "0x01B00D28"
+      "earthquake_yaw_to_dir": "0x01B00D28"
     }
   },
   {
@@ -202,7 +202,7 @@
       "D_01D02EF0": "0x01D02EF0",
       "D_01D0E790": "0x01D0E790",
       "opus_cue_oef2_tex_sound_shapes": "0x01B00468",
-      "func_01B00B30": "0x01B00B30"
+      "earthquake_debris_clear": "0x01B00B30"
     }
   }
 ]

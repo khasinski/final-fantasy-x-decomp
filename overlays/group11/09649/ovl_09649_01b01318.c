@@ -15,7 +15,7 @@ extern Work1318 *D_01B0B1F8;
 extern void *D_01B0B1FC;
 extern void vec3_add_rotated_offset(float *, float *, float *);
 
-void ovl_09649_01b01318(void)
+void hellfire_init_ground_slab_bounds(void)
 {
     float m0[4][4];
     float m1[4][4];

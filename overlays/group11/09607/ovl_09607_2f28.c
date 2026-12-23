@@ -10,9 +10,9 @@ extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void effect_zoom_blur_start(Burst *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B02CE0(P8Task *);
+extern void hellfire_foot_sparks_task(P8Task *);
 
-void func_01B02F28(void) {
+void hellfire_rear_stance_start(void) {
     ParticleScene9607 *scene = D_01B0BC98;
     ParticleModel *model;
     ParticleShake *shake;
@@ -57,7 +57,7 @@ void func_01B02F28(void) {
     SetImpactBurst(&scene->impact, 124);
     effect_zoom_blur_start(&scene->impact, 0x50);
 
-    task = effect_task_alloc(func_01B02CE0);
+    task = effect_task_alloc(hellfire_foot_sparks_task);
     task->arg.half[0] = 10;
     task->arg.half[1] = 46;
     effect_task_enqueue(task);

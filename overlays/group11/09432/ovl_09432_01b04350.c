@@ -6,7 +6,7 @@ extern void func_01B09D88(void *);
 extern void func_01B0B650(void *);
 extern void func_01B0B5A8(void *);
 
-void func_01B04350(void **s4)
+void ego_spark_cleanup_task(void **s4)
 {
     void *a0;
     void *a1;

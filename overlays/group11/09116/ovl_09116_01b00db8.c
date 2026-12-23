@@ -11,7 +11,7 @@ extern s32 D_01B06D20;
 extern u8 D_01B06D38[];
 extern Oef2Hdr D_01B0C730;
 
-extern ImpactParticle *func_01B013B8(void);
+extern ImpactParticle *impact_particle_pool_alloc(void);
 extern void effect_target_get_bone_mtx_unscaled(s32, s32, float *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
@@ -25,7 +25,7 @@ static __inline__ float wrap_rad_9116(float a) {
     return a;
 }
 
-void func_01B00DB8(void) {
+void cone_breath_emit_cloud_step(void) {
     float mat0[16];
     float mat1[16];
     float pos[4];
@@ -92,7 +92,7 @@ void func_01B00DB8(void) {
 
     frame = D_01B06D14;
     for (i = 0; i < 2; i++) {
-        elem = func_01B013B8();
+        elem = impact_particle_pool_alloc();
         if (elem == 0) {
             return;
         }
@@ -119,7 +119,7 @@ void func_01B00DB8(void) {
         elem->floorY = -6.0f;
         elem->delay = 0;
 
-        elem = func_01B013B8();
+        elem = impact_particle_pool_alloc();
         if (elem == 0) {
             return;
         }
@@ -145,7 +145,7 @@ void func_01B00DB8(void) {
         elem->delay = 0;
     }
 
-    elem = func_01B013B8();
+    elem = impact_particle_pool_alloc();
     if (elem == 0) {
         return;
     }

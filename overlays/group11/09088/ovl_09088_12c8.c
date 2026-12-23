@@ -8,12 +8,12 @@ extern int MsSetChrTransparent(int, float, int);
 extern int MsSetChrDirTarget(int, int, int, int, int);
 
 
-void func_01B012C8(int a0, int a1, float f)
+void effect_target_set_transparent(int a0, int a1, float f)
 {
     MsSetChrTransparent(effect_target_get_chr_id(a0), f, a1);
 }
 
-void func_01B01308(int a0, void *a1)
+void effect_target_set_org_mtx(int a0, void *a1)
 {
     float buf[4];
     struct Chr *s2 = effect_target_get_handle(a0);
@@ -28,7 +28,7 @@ void func_01B01308(int a0, void *a1)
     Ch_SetOrgMatrix(s2, a1);
 }
 
-void func_01B013A0(int a0, int a1, int a2)
+void effect_target_face_target(int a0, int a1, int a2)
 {
     int p = effect_target_get_chr_id(a0);
     MsSetChrDirTarget(D_01B00620.caster, 2, p, a1, a2);

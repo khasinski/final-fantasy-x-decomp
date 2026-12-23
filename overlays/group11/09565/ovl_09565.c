@@ -7,71 +7,71 @@ extern int D_01B00518[];
 extern u8 D_01B00520[0x38];
 extern u8 D_01B00A90[];
 
-void func_01B00590(W3Task *t);
-void func_01B005D8(W3Task *t);
-void func_01B00628(W3Task *t);
-void func_01B00678(W3Task *t);
-void func_01B006B8(W3Task *t);
-void func_01B00708(W3Task *t);
-void func_01B00738(W3Task *t);
-void func_01B00748(W3Task *t);
-void func_01B007F8(W3Task *t);
-void func_01B008A8(W3Task *t);
-void func_01B00918(W3Task *t);
+void rcef_seq_ready0_wait_motion(W3Task *t);
+void bingo_seq_start_caster_motion(W3Task *t);
+void bingo_seq_spawn_bone35_par(W3Task *t);
+void bingo_seq_play_se0_delay(W3Task *t);
+void bingo_seq_spawn_opt0_par_wait(W3Task *t);
+void rcef_seq_reset_caster_motion(W3Task *t);
+void rcef_seq_task_finish(W3Task *t);
+void bingo_caster_bone35_par_task(W3Task *t);
+void bingo_caster_opt0_par_task(W3Task *t);
+void bingo_caster_motion_186_wait(W3Task *t);
+void bingo_caster_motion_187_finish(W3Task *t);
 
-void func_01B00558(W3Task *t)
+void rcef_seq_wait_cue_idle(W3Task *t)
 {
-    rcefTaskSetSeq(t, func_01B00590);
+    rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
-void func_01B00590(W3Task *t)
+void rcef_seq_ready0_wait_motion(W3Task *t)
 {
     rcefEffectReady(0);
-    rcefTaskSetSeq(t, func_01B005D8);
+    rcefTaskSetSeq(t, bingo_seq_start_caster_motion);
     rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
-void func_01B005D8(W3Task *t)
+void bingo_seq_start_caster_motion(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, func_01B008A8);
-    rcefTaskSetSeq(t, func_01B00628);
+    rcefMainCreateTask(&D_00313CB0, bingo_caster_motion_186_wait);
+    rcefTaskSetSeq(t, bingo_seq_spawn_bone35_par);
     rcefTaskWait(t, 70);
 }
 
-void func_01B00628(W3Task *t)
+void bingo_seq_spawn_bone35_par(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, func_01B00748);
-    rcefTaskSetSeq(t, func_01B00678);
+    rcefMainCreateTask(&D_00313CB0, bingo_caster_bone35_par_task);
+    rcefTaskSetSeq(t, bingo_seq_play_se0_delay);
     rcefTaskWait(t, 5);
 }
 
-void func_01B00678(W3Task *t)
+void bingo_seq_play_se0_delay(W3Task *t)
 {
     rcefPlaySe(0);
-    rcefTaskSetSeq(t, func_01B006B8);
+    rcefTaskSetSeq(t, bingo_seq_spawn_opt0_par_wait);
     rcefTaskWait(t, 54);
 }
 
-void func_01B006B8(W3Task *t)
+void bingo_seq_spawn_opt0_par_wait(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, func_01B007F8);
-    rcefTaskSetSeq(t, func_01B00708);
+    rcefMainCreateTask(&D_00313CB0, bingo_caster_opt0_par_task);
+    rcefTaskSetSeq(t, rcef_seq_reset_caster_motion);
     rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
-void func_01B00708(W3Task *t)
+void rcef_seq_reset_caster_motion(W3Task *t)
 {
     rcefResetCasterMotion();
-    rcefTaskSetSeq(t, func_01B00738);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
 }
 
-void func_01B00738(W3Task *t)
+void rcef_seq_task_finish(W3Task *t)
 {
     t->flags |= 4;
 }
 
-void func_01B00748(W3Task *t)
+void bingo_caster_bone35_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -84,11 +84,11 @@ void func_01B00748(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = 0.13f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
-    rcefTaskSetSeq(t, func_01B00738);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B007F8(W3Task *t)
+void bingo_caster_opt0_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -101,21 +101,21 @@ void func_01B007F8(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = 0.13f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
-    rcefTaskSetSeq(t, func_01B00738);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B008A8(W3Task *t)
+void bingo_caster_motion_186_wait(W3Task *t)
 {
     int caster = D_00313CB0.caster;
 
     rcefSetMotion(caster, 186);
-    rcefTaskSetSeq(t, func_01B00918);
+    rcefTaskSetSeq(t, bingo_caster_motion_187_finish);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
-void func_01B00918(W3Task *t)
+void bingo_caster_motion_187_finish(W3Task *t)
 {
     rcefSetMotion(D_00313CB0.caster, 187);
     t->flags |= 4;
@@ -124,7 +124,7 @@ void func_01B00918(W3Task *t)
 int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B00A90, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00518, (struct HeapMgr *)D_01B00520);
-    rcefMainCreateTask(&D_00313CB0, func_01B00558);
+    rcefMainCreateTask(&D_00313CB0, rcef_seq_wait_cue_idle);
     return 0;
 }
 

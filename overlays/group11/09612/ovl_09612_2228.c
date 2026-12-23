@@ -5,7 +5,7 @@ extern u8 D_01B01030[];
 extern PartScene9612 *D_01B0A568;
 extern float float_table_sample_smooth(void *, int, int, float);
 
-void func_01B02228(void)
+void dark_ifrit_summon_platform_rise_step(void)
 {
     PartScene9612 *s = D_01B0A568;
     float d = float_table_sample_smooth(D_01B01030, 5, 1, s->phase);

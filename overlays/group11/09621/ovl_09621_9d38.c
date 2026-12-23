@@ -7,7 +7,7 @@ extern void ChN_DisposeSystemMGRP(s32, s32);
 extern void effect_clear_screen_offset(void *);
 extern void EgoNode_detach(void *);
 
-s32 func_01B09D38(void)
+s32 jecht_shot_cleanup(void)
 {
     void *m0;
     void *m1;

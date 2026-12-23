@@ -11,7 +11,7 @@ extern HeapMgr D_01B00808;
 extern float D_01B009D0[4];
 
 
-s32 func_01B01730(Slot80 *s0) {
+s32 doom_finger_beam_part0_init(Slot80 *s0) {
     float pos[4];
     /* DEBT(REG): retain the configuration in a2 until the part table load. */
     register HeapCfg *cfg __asm__("$6") = D_01B00800;

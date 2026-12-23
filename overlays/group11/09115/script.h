@@ -62,10 +62,10 @@ typedef union {
 extern OrbitNode D_01B04BF0;
 extern OrbitWork D_01B04EB0;
 
-void func_01B05698(OrbitTask *task);
-void func_01B05FC0(OrbitWork *work, const float *end, const float *start);
-void func_01B07FB0(AttachFollower *);
-void func_01B07D70(OrbitInitCommand *command);
-void func_01B07CE0(OrbitCommand *command);
+void aerospark_orbit_streams_task(OrbitTask *task);
+void aerospark_orbit_streams_start(OrbitWork *work, const float *end, const float *start);
+void EgoCirPos_init(AttachFollower *);
+void EgoCirLine_init(OrbitInitCommand *command);
+void EgoCirLine_eval_point(OrbitCommand *command);
 
 #endif

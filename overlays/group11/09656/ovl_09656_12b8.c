@@ -11,13 +11,13 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B013D8(void);
+extern void hellfire_build_arena_bounds(void);
 extern void func_01B01628(void);
 
 #define COPY_VEC(dst, src) \
     MMI_COPY_VEC_A3(dst, src)
 
-void func_01B012B8(void) {
+void dark_hellfire_init_arena_layout(void) {
     float v0[4];
     float v1[4];
     float v2[4];
@@ -58,6 +58,6 @@ void func_01B012B8(void) {
     scene->updateTask = 0;
     scene->finished = 0;
     D_01B0A97C = 1;
-    func_01B013D8();
+    hellfire_build_arena_bounds();
     func_01B01628();
 }

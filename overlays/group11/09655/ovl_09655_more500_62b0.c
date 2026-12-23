@@ -2,7 +2,7 @@
 
 extern SceneSlot80 D_01B18A80[256];
 
-SceneSlot80 *func_01B062B0(void)
+SceneSlot80 *scene_slot80_pool_alloc(void)
 {
     int i;
     SceneSlot80 *p = D_01B18A80;

@@ -24,12 +24,12 @@ extern Obj9716 *D_01B07ED0;
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, int);
-extern void func_01B01778(void);
+extern void boss_hsv_death_cleanup(void);
 extern void MsEffectTerminate(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 
-void func_01B01630(void *a0)
+void boss_hsv_death_script_task(void *a0)
 {
     Obj9716 *s1 = D_01B07ED0;
     int s0 = effect_script_run(&D_01B07E50);
@@ -40,16 +40,16 @@ void func_01B01630(void *a0)
     }
 }
 
-void func_01B016A8(void)
+void boss_hsv_death_particles_task(void)
 {
     Obj9716 *s0 = D_01B07ED0;
     if (particle_mgr_update(D_01B07E08, D_01B07E4C) == 1 && s0->w5D0 == 1) {
-        func_01B01778();
+        boss_hsv_death_cleanup();
         MsEffectTerminate(D_01B07E00);
     }
 }
 
-void func_01B01718(void)
+void boss_hsv_death_work_init(void)
 {
     Obj9716 *s0 = D_01B07ED0;
     s0->w260 = 0;

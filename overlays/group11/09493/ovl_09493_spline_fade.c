@@ -42,7 +42,7 @@ typedef struct {
     int pad3CC;
 } Item1CA0_09493;
 
-void func_01B01608(void) {
+void energy_rain_uw_beams_task(void) {
     float mat[16];
     float vec[4];
     u8 *s = D_01B08E28;

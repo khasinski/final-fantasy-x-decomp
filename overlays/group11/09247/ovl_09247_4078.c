@@ -25,7 +25,7 @@ typedef struct {
     EffectNode *node;
 } Arg4240;
 
-void func_01B04078(Arg4078 *arg) {
+void EgoNdPartL_start_scale_lerp(Arg4078 *arg) {
     EffectNode *o = arg->node;
     /* DEBT(ORDER): store the flags before the two frame counters. */
     volatile EffectNode *ordered = o;
@@ -45,7 +45,7 @@ void func_01B04078(Arg4078 *arg) {
 void func_01B04120(void) {
 }
 
-void func_01B04128(Arg4128 *arg) {
+void EgoNdPartL_init(Arg4128 *arg) {
     EffectNode *node = arg->node;
     EffectNode *parent = arg->parent;
     /* DEBT(ORDER): keep alpha and the callback fields ahead of the RGB stores. */
@@ -95,7 +95,7 @@ void func_01B04128(Arg4128 *arg) {
     ordered->color[2] = 4096.0f;
 }
 
-void func_01B04240(Arg4240 *arg) {
+void EgoNdPartL_cleanup(Arg4240 *arg) {
     EffectNode *o = arg->node;
     if (!(o->flags & 4)) {
         g_PppCurrentHeapMgr = o->mgr;

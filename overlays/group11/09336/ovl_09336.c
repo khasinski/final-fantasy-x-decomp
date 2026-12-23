@@ -48,11 +48,11 @@ extern void *g_pppPacketPtr;
 int func_01B00DF0(char *fmt, ...);
 int func_01B00E48(char *fmt, ...);
 void func_01B00E88(int a, int b);
-void func_01B00E90(TtRing *r, TtEnt *tbl, int n);
-int func_01B00F40(TtRing *r);
-int func_01B01098(TtRing *r);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
+int timed_effect_ring_update(TtRing *r);
+int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B007D8(void)
+int cage_part0_start(void)
 {
     float matrix[16];
     Slot80 *p;
@@ -74,7 +74,7 @@ int func_01B007D8(void)
     return 1;
 }
 
-int func_01B00940(void)
+int cage_part0_update(void)
 {
     float matrix[16];
     pppSetMatrix(&D_01B00630);
@@ -90,7 +90,7 @@ int func_01B00940(void)
     return 1;
 }
 
-int func_01B00A10(void)
+int cage_part0_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B005F8;
     _pppAllFreePObject(&D_01B00630);
@@ -100,7 +100,7 @@ int func_01B00A10(void)
 
 int func_01B00A58(void) { return 1; }
 
-int func_01B00A60(int a)
+int cage_init(int a)
 {
     u8 *base;
     HeapCfg *c;
@@ -118,7 +118,7 @@ int func_01B00A60(int a)
     pppInitEnv(&D_01B005F8, D_01B005F0, D_01B005E8, 0x80000);
     c = D_01B005F0;
     BindParticleResources(&D_01B005F8, c);
-    func_01B00E90(&D_01B006B0, D_01B005B8, 1);
+    timed_effect_ring_init(&D_01B006B0, D_01B005B8, 1);
     return 1;
 }
 
@@ -132,7 +132,7 @@ int func_01B00B78(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00B80
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B005D0
 #define SHARED_S2 D_01B005D4
 #define SHARED_S3 D_01B005DC
@@ -144,7 +144,7 @@ int func_01B00B78(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00C38(void)
+int cage_update(void)
 {
     if (D_01B005D8 == 0) {
         return 0;
@@ -156,11 +156,11 @@ int func_01B00C38(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B00E88(0x20, 0x1A);
         func_01B00E48(D_01B01198, D_01B006B0.frame);
-        func_01B00F40(&D_01B006B0);
+        timed_effect_ring_update(&D_01B006B0);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B00DF0(D_01B011A8);
-        func_01B01098(&D_01B006B0);
+        timed_effect_ring_end_quiet(&D_01B006B0);
         MsEffectTerminate(D_01B005DC);
         return 1;
     }
@@ -178,7 +178,7 @@ int func_01B00D28(void)
     return 1;
 }
 
-float func_01B00D30(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
@@ -209,7 +209,7 @@ void func_01B00E88(int a, int b)
 {
 }
 
-#define SHARED_FN func_01B00E90
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B00DF0
 #define SHARED_S2 D_01B011C0
 #define SHARED_S3 func_01B00E20
@@ -219,12 +219,12 @@ void func_01B00E88(int a, int b)
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B00F40(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01098
+#define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 func_01B00E20
 #define SHARED_S2 D_01B011D0
 #include "shared/func_01B01098_09336.inc.c"

@@ -36,7 +36,7 @@ static inline void initDraw(CharacterDraw *draw, EgoNode *parent, CharacterNode 
     arg.draw = draw;
     arg.source = source;
     arg.resource = resource;
-    func_01B05E38(&arg);
+    EgoChrOvr_init(&arg);
 }
 
 static inline void buildModel(CharacterDraw *draw, MdcHdr *buffer, s32 size)
@@ -50,16 +50,16 @@ static inline void buildModel(CharacterDraw *draw, MdcHdr *buffer, s32 size)
     arg.mode = 2;
     arg.work = g_SgPacketPtr;
     arg.flags = 1;
-    func_01B05C78(&arg);
+    EgoChrOvr_build_mdc(&arg);
 }
 
-void func_01B04080(CharacterEffect *s, CharacterNode *source, EgoStdMat *transform, MdcHdr *buffer, s32 size)
+void passado_chr_glow_start(CharacterEffect *s, CharacterNode *source, EgoStdMat *transform, MdcHdr *buffer, s32 size)
 {
     EgoVec *light = &s->light;
     CharacterDraw *draw = &s->draw;
     void *res;
 
-    call_FBF0(s, func_01B03E98, s);
+    call_FBF0(s, passado_chr_glow_task, s);
     call_FFF8(D_01B00B80, s);
     call_B790(light, D_01B00B98, transform);
     {

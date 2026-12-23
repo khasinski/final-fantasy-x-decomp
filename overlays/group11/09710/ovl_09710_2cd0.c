@@ -18,10 +18,10 @@ extern u8 g_pppWorldViewMatrix;
 extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
-extern void func_01B01628(void *, int, float, float);
+extern void lake_build_surface_mtx_bone3(void *, int, float, float);
 extern int func_01B03970(char *, ...);
 
-int func_01B02CD0(Slot80 *p)
+int macalania_spring3_s3_ripple_init(Slot80 *p)
 {
     func_01B03970(D_01B04D60, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;
@@ -39,7 +39,7 @@ int func_01B02CD0(Slot80 *p)
     return 1;
 }
 
-#define SHARED_FN func_01B02D80
+#define SHARED_FN macalania_spring3_s3_ripple_update
 #define SHARED_S1 D_01B01140
 #include "shared/func_01B02518_09710.inc.c"
 #undef SHARED_FN

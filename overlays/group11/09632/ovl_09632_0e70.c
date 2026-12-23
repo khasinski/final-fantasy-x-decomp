@@ -14,7 +14,7 @@ extern void effect_sound_stream_cue(void *, int, int);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 
-int func_01B00E70(int a0)
+int dark_yojimbo_summon_effect_init(int a0)
 {
     D_01B09550 = a0;
     effect_targets_init_battle();

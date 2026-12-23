@@ -11,9 +11,9 @@ extern int D_01B01D14;
 extern int D_01B01D18;
 extern int D_01B01D1C;
 
-extern void func_01B006D0(W3Task *t);
+extern void munch_ready_seq(W3Task *t);
 
-void func_01B005F8(W3Task *t)
+void munch_init_seq(W3Task *t)
 {
     int target = D_00313CB0.targets[0];
     int caster = D_00313CB0.caster;
@@ -23,6 +23,6 @@ void func_01B005F8(W3Task *t)
     D_01B01D14 = (MsGetChrModelID(caster) == 0x1041);
     D_01B01D18 = MsGetDamageStatus(D_00313CB0.eff_id, target, 0, 0, 0, 0, 0, 0);
     rcefPlayStream(2, 0);
-    rcefTaskSetSeq(t, func_01B006D0);
+    rcefTaskSetSeq(t, munch_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

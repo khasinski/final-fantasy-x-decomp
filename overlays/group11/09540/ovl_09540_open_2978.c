@@ -11,7 +11,7 @@ extern char D_01B03410[];
 int func_01B02FE0(char *, ...);
 int func_002EFD78(void);
 
-int func_01B02978(Slot80 *p)
+int kilika_port_smoke_vib_init(Slot80 *p)
 {
     int idx;
     float s;

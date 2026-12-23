@@ -1,16 +1,16 @@
 #include "common.h"
 
 extern u8 g_sym_0a80[];
-void g_fn_cb1(void *);
+void total_annihilation_caster_motion_task(void *);
 void EgoTask_init(void *m);
 void EgoTaskTag_push_back(void *m);
 
-void func_01B1A2D0(u8 *a0, int a1)
+void total_annihilation_caster_motion_start(u8 *a0, int a1)
 {
     void *m[4];
 
     m[0] = a0;
-    m[1] = g_fn_cb1;
+    m[1] = total_annihilation_caster_motion_task;
     m[2] = a0;
     EgoTask_init(m);
     m[0] = g_sym_0a80;

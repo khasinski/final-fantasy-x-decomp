@@ -21,7 +21,7 @@ static __inline__ void add_angle(float *p, float d) {
     *p = f;
 }
 
-void func_01B02468(void) {
+void hellfire_short_rear_stance_start(void) {
     ParticleScene9649 *s = D_01B0B1F8;
     ParticleShake *shake;
     Burst *impact;

@@ -11,7 +11,7 @@ extern u8 *Ch_ClutGetPtr(void *, int);
 extern void *Ch_TextureGetClutPtr(struct Chr *chr, int i, s32 *out);
 extern void effect_target_set_calc_norm(int, int);
 
-void func_01B01778(void)
+void boss_hsv_death_cleanup(void)
 {
     int sz;
     int s0;
@@ -32,7 +32,7 @@ void func_01B01778(void)
     effect_target_set_calc_norm(-1, 0);
 }
 
-void func_01B01858(void)
+void boss_hsv_death_build_mdc(void)
 {
     void *s0 = effect_target_get_handle(-1);
 

@@ -1,11 +1,11 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern u8 *func_01B04400(void *, void *);
+extern u8 *anim_particle_pool_alloc(void *, void *);
 
-void func_01B017C8(void *a0, void *a1, float *s1)
+void mega_death_wisp_spawn(void *a0, void *a1, float *s1)
 {
-    u8 *s0 = func_01B04400(a0, a1);
+    u8 *s0 = anim_particle_pool_alloc(a0, a1);
     float f;
 
     if (s0 == 0) {

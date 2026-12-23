@@ -2,7 +2,7 @@
 
 void particle_anim_init(ParticleAnimation *, ShapeAnimation *);
 
-void func_01B1A660(AnimatedParticle *p, ShapeAnimation *a)
+void anim_particle_spawn(AnimatedParticle *p, ShapeAnimation *a)
 {
     p->active = 1;
     p->remaining = 60;
@@ -10,7 +10,7 @@ void func_01B1A660(AnimatedParticle *p, ShapeAnimation *a)
     ResetParticleMotion(p);
 }
 
-void func_01B1A6C0(AnimatedParticle *p)
+void anim_particle_reset(AnimatedParticle *p)
 {
     func_002EF0D0(p, 0, sizeof(*p));
     p->active = 0;

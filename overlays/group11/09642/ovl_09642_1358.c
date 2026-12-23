@@ -8,7 +8,7 @@ extern Scene9642 *D_01B09148;
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
-void func_01B01358(void)
+void shiva_summon_camera_init(void)
 {
     Scene9642 *w = D_01B09148;
     EffectCamera *o;

@@ -7,7 +7,7 @@ extern Slot80 D_01B00C90[];
 
 extern void _pppAllFreePObject(Slot80 *);
 
-s32 func_01B02420(Slot80 *a0) {
+s32 mega_death_soul_spline_close(Slot80 *a0) {
     s32 idx = a0 - D_01B00C90;
 
     if (idx > D_01B00F58 - 1) {

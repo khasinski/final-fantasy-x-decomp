@@ -7,7 +7,7 @@ extern int D_01B101A0;
 
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
-void func_01B05E28(void)
+void zanmato_particle_task(void)
 {
     Scene9478 *st = D_01B102F0;
 

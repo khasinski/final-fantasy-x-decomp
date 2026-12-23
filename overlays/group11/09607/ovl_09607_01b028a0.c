@@ -16,7 +16,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B028A0(void)
+void hellfire_ground_burst_start(void)
 {
     ParticleScene9607 *w = D_01B0BC98;
     ColorTrack *f;

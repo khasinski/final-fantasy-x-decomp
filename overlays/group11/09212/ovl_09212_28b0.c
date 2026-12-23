@@ -13,11 +13,11 @@ void sceVu0MulMatrix(void *a0, void *a1, void *a2);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void particle_mgr_free(void *a0, void *a1);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
-void func_01B01DC8(ModelTrail *trail, TrailRes *resource);
+void model_trail_init(ModelTrail *trail, TrailRes *resource);
 void effect_target_set_shade_color(int a0, int a1, float f0, float f1, float f2);
 void effect_screen_blur_start(BlurTrack *a0, int a1);
 
-void func_01B028B0(void)
+void bahamut_summon_approach_spin_step(void)
 {
     float m[4][4];
     u8 *s0 = D_01B0A8E8;
@@ -55,7 +55,7 @@ void func_01B028B0(void)
     *(u16 *)(v0 + 0x70) = h;
 }
 
-void func_01B02A20(void)
+void bahamut_summon_start_emblem_burst(void)
 {
     u8 *s0 = D_01B0A8E8;
     u8 *s1 = s0 + 0x4C0;
@@ -69,7 +69,7 @@ void func_01B02A20(void)
     *(float *)(s1 + 0xC4) = ((FadeScene *)s0)->set.yaw;
 }
 
-void func_01B02A98(void)
+void bahamut_summon_start_ascent_burst(void)
 {
     u8 *s3 = D_01B0A8E8;
     FadeScene *scene = (FadeScene *)s3;
@@ -101,7 +101,7 @@ void func_01B02A98(void)
     tex = *particle_mgr_get_shape_anim(D_01B0A7A0, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
-        func_01B01DC8(trail, tex);
+        model_trail_init(trail, tex);
         trail->steps = 0x96;
         trail->spacing = 4.0f;
         trail->startColor.rgba[3] = 0x18;
@@ -116,13 +116,13 @@ void func_01B02A98(void)
     effect_screen_blur_start(s4, 0x2D);
 }
 
-void func_01B02C30(void)
+void bahamut_summon_rise_step(void)
 {
     u8 *v1 = D_01B0A8E8;
     *(float *)(v1 + 0xAB4) -= 15.0f;
 }
 
-void func_01B02C50(void)
+void bahamut_summon_decel_rise_step(void)
 {
     u8 *v1 = D_01B0A8E8;
     float f = *(float *)(v1 + 0xAE4) - *(float *)(v1 + 0xAF4);

@@ -58,12 +58,12 @@ extern Ovl09631Work_09631 *D_01B0A1E0;
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern float bezier_eval_quad(float, float, float, float);
 extern void effect_get_saved_back_color(void *);
-extern void func_01B019A8(void *, s32);
+extern void bahamut_summon_back_color_lerp_start(void *, s32);
 extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 extern void effect_set_map_draw_group2(s32);
 extern void effect_task_free(void *);
 
-void func_01B030C0(void) {
+void bahamut_summon_lit_descent_step(void) {
     Ovl09631Work_09631 *w = D_01B0A1E0;
     float mtx[4][4];
     float vec[4];
@@ -110,17 +110,17 @@ void func_01B030C0(void) {
     Sg_SetFocus(1, func_002EFD78() % 0x8000);
 }
 
-void func_01B03330(void) {
+void bahamut_summon_restore_bg_and_fade(void) {
     u8 buf[16];
     Ovl09631Work_09631 *w = D_01B0A1E0;
 
     effect_get_saved_back_color(buf);
-    func_01B019A8(buf, 20);
+    bahamut_summon_back_color_lerp_start(buf, 20);
     effect_screen_fade_gray_start(w->fC80, 20, 0, 0.0f, 1.0f);
     effect_set_map_draw_group2(0);
 }
 
-void func_01B03390(void) {
+void bahamut_summon_stop_aux_task(void) {
     Ovl09631Work_09631 *w = D_01B0A1E0;
 
     if (w->p3144 != 0) {

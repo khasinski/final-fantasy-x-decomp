@@ -19,11 +19,11 @@ typedef struct {
 } OvlObj4428;
 
 extern u8 D_01B00B50[];
-extern u8 D_01B04350[];
+extern u8 ego_spark_cleanup_task[];
 extern void *D_01B0FA7C;
 
 
-void ovl_09432_4428(OvlObj4428 *obj, void *a1, float f12)
+void ego_spark_spawn(OvlObj4428 *obj, void *a1, float f12)
 {
     union {
         void *w[10];
@@ -40,7 +40,7 @@ void ovl_09432_4428(OvlObj4428 *obj, void *a1, float f12)
     void **p2;
 
     msg.w[0] = obj;
-    msg.w[1] = D_01B04350;
+    msg.w[1] = ego_spark_cleanup_task;
     msg.w[2] = obj;
     EgoTask_init(&msg);
 

@@ -2,7 +2,7 @@
 
 #include "ovl_msg_types.h"
 #include "externs.h"
-extern void func_01B043D8(void *);
+extern void seed_burst_seed_task(void *);
 extern void *sceVu0CopyVector(void *, void *);
 extern void func_01B06EB0(void *);
 
@@ -16,7 +16,7 @@ typedef struct {
     s32 f;
 } Args6F;
 
-void func_01B04628(u8 *a0, void *a1, void *a2, s32 a3) {
+void seed_burst_seed_start(u8 *a0, void *a1, void *a2, s32 a3) {
     union {
         Args6F p;
         struct {
@@ -27,7 +27,7 @@ void func_01B04628(u8 *a0, void *a1, void *a2, s32 a3) {
     u8 *s2 = a0 + 0x50;
 
     arg.p.a = a0;
-    arg.p.b = (void *)func_01B043D8;
+    arg.p.b = (void *)seed_burst_seed_task;
     arg.p.c = a0;
     EgoTask_init(&arg.p);
 

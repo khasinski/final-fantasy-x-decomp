@@ -78,7 +78,7 @@ struct SgDBuffDc;
 struct SgDBuffDc *Sg_GetDBuffDC(s32 *p);
 float frnd(void);
 
-void func_01B00618(float *out, float len, int angle)
+void vec3_from_yaw_len(float *out, float len, int angle)
 {
     float m[16];
     float z;
@@ -94,7 +94,7 @@ void func_01B00618(float *out, float len, int angle)
     sceVu0ApplyMatrix(out, m, out);
 }
 
-void func_01B00680(float *out, int angle, float *in)
+void vec3_rotate_neg_yaw(float *out, int angle, float *in)
 {
     float m[16];
 
@@ -102,7 +102,7 @@ void func_01B00680(float *out, int angle, float *in)
     sceVu0ApplyMatrix(out, m, in);
 }
 
-void func_01B006C8(void *res)
+void obliteration_cue_resources(void *res)
 {
     void **p0 = &D_01B01BB4;
     void **p1 = &D_01B01BB8;
@@ -114,7 +114,7 @@ void func_01B006C8(void *res)
     *p1 = op_oef2_a_get(res, 6, 1);
 }
 
-void func_01B00758(P49Ent *e, int chr)
+void obliteration_actor_init(P49Ent *e, int chr)
 {
     int pad[4];
 
@@ -126,7 +126,7 @@ void func_01B00758(P49Ent *e, int chr)
     }
 }
 
-void func_01B007D8(P49Ent *e, int state)
+void penance_actor_set_motion(P49Ent *e, int state)
 {
     if (e->chr != 255) {
         e->cnt = 0;
@@ -135,7 +135,7 @@ void func_01B007D8(P49Ent *e, int state)
     }
 }
 
-float func_01B00818(int cur, int start, int fin, int hold, int fout)
+float effect_trapezoid_envelope(int cur, int start, int fin, int hold, int fout)
 {
     int t = cur - start;
 
@@ -154,13 +154,13 @@ float func_01B00818(int cur, int start, int fin, int hold, int fout)
     return 0.0f;
 }
 
-void func_01B008B0(int cur, int start, int fin, int hold, int fout, int unused,
+void obliteration_color_scale_step(int cur, int start, int fin, int hold, int fout, int unused,
     float a, float b, float c, float d)
 {
     float v[4];
     float k;
 
-    k = func_01B00818(cur, start, fin, hold, fout);
+    k = effect_trapezoid_envelope(cur, start, fin, hold, fout);
     v[0] = 1.0f - a * k;
     v[1] = 1.0f - b * k;
     v[2] = 1.0f - c * k;
@@ -168,17 +168,17 @@ void func_01B008B0(int cur, int start, int fin, int hold, int fout, int unused,
     yiSetColorScale(v);
 }
 
-#define SHARED_FN func_01B00938
+#define SHARED_FN scene_screen_flash_draw
 #include "shared/func_01B048A8_09559.inc.c"
 #undef SHARED_FN
 
-void func_01B00A48(void)
+void effect_ot_restore_gs_env(void)
 {
     D_01B01A00 = g_GsEnvInitPacket;
     op_packet_add_ot_after_ppp(&D_01B01A00, 0xb, 1, 0);
 }
 
-void func_01B00AB8(int cur, int start, int fin, int hold, int fout, int alpha)
+void obliteration_fb_fade_quad_step(int cur, int start, int fin, int hold, int fout, int alpha)
 {
     float k;
     s32 idx;
@@ -188,7 +188,7 @@ void func_01B00AB8(int cur, int start, int fin, int hold, int fout, int alpha)
     int *w;
     float *f;
 
-    k = func_01B00818(cur, start, fin, hold, fout);
+    k = effect_trapezoid_envelope(cur, start, fin, hold, fout);
     if (k != 0.0f) {
         alpha = (int)((float)alpha * k);
         base = (u8 *)Sg_GetDBuffDC(&idx);
@@ -245,11 +245,11 @@ void func_01B00AB8(int cur, int start, int fin, int hold, int fout, int alpha)
         w[61] = 0x8D10;
         w[62] = 0xFFFFFF;
         op_packet_add_ot_after_ppp(D_01B01AB0, 0x10, 1, 0);
-        func_01B00A48();
+        effect_ot_restore_gs_env();
     }
 }
 
-void func_01B00CC8(OefParticleSlot *o, int id,
+void particle_slot_start_transform(OefParticleSlot *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -270,13 +270,13 @@ void func_01B00CC8(OefParticleSlot *o, int id,
     o->effect.scale[3] = 1.0f;
 }
 
-#define SHARED_FN func_01B00DD8
+#define SHARED_FN particle_slot_update_active
 #define SHARED_S1 D_01B02AD0
 #include "shared/func_01B00B28_09748.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-int func_01B00E70(int eff_id)
+int obliteration_init(int eff_id)
 {
     int targetCount;
     u8 *list;
@@ -289,12 +289,12 @@ int func_01B00E70(int eff_id)
     D_01D02B08 = *MsGetTargetList(D_01B01BB0, &targetCount);
     D_01D02B0C = MsGetChrHandle(D_01D02B04);
     D_01D02B10 = MsGetChrHandle(D_01D02B08);
-    func_01B00758(&D_01D02B30, D_01D02B04);
+    obliteration_actor_init(&D_01D02B30, D_01D02B04);
     D_01D02B20[0] = D_01D02B20[1] = D_01D02B20[2] = 0.0f;
     list = MsGetTargetList(D_01B01BB0, &D_01D02BF0);
     for (i = 0; i < D_01D02BF0; i++) {
         e = &D_01D02B60[i];
-        func_01B00758(e, list[i]);
+        obliteration_actor_init(e, list[i]);
         D_01D02B20[0] += e->pos[0];
         D_01D02B20[1] += MsGetChrGround(e->chr);
         D_01D02B20[2] += e->pos[2];
@@ -308,7 +308,7 @@ int func_01B00E70(int eff_id)
     D_01D02B00 = 0;
     D_01B01BC0 = 0;
     D_01B01BBC = 0;
-    func_01B006C8(D_01D13500);
+    obliteration_cue_resources(D_01D13500);
     _pppInitData(&D_01D02C10, D_01B00040);
     pppInitEnv(&D_01B02AD0, &D_01D02C10, D_01B02B00, 0x100000);
     yiRenderEnable(4);
@@ -325,21 +325,21 @@ int func_01B010B0(void)
     return 0;
 }
 
-void func_01B010B8(float *out, float len)
+void obliteration_get_muzzle_pos(float *out, float len)
 {
     float a[4];
     float b[4];
 
     Ch_ElemGetPos(D_01D02B30.hnd, 0x11, 0, (struct Vec4 *)a);
     Ch_ElemGetPos(D_01D02B30.hnd, 0x14, 0, (struct Vec4 *)b);
-    func_01B00618(out, len, D_01D02B30.a14);
+    vec3_from_yaw_len(out, len, D_01D02B30.a14);
     out[0] += (a[0] + b[0]) * 0.5f;
     out[1] = (a[1] + b[1]) * 0.5f + 5.0f;
     out[2] += (a[2] + b[2]) * 0.5f;
     out[3] = 1.0f;
 }
 
-int func_01B01198(void)
+int obliteration_update(void)
 {
     int n;
     unsigned sw;
@@ -378,7 +378,7 @@ int func_01B01198(void)
     }
     if (D_01D02B00 == 0) {
         op_oef2_se_on(D_01B01BB4, 64, 256);
-        func_01B007D8(&D_01D02B30, 0xC0);
+        penance_actor_set_motion(&D_01D02B30, 0xC0);
     }
     e = &D_01D02B30;
     for (n = 0; n < 1; n++, e++) {
@@ -389,24 +389,24 @@ int func_01B01198(void)
         goto *D_01B019B0[sw]; /* DEBT(GOTO): computed goto jump table; switch likely original */
     L_c0:
         if (e->cnt == e->dur) {
-            func_01B007D8(e, 0xC1);
+            penance_actor_set_motion(e, 0xC1);
         }
         continue;
     L_c1:
         if (e->cnt == 0x58) {
-            func_01B00CC8(&D_01B01BD0, 2, 0.0f, 0.0f, 0.0f, 0.0f,
+            particle_slot_start_transform(&D_01B01BD0, 2, 0.0f, 0.0f, 0.0f, 0.0f,
                 (float)(-e->a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
-            func_01B007D8(e, 0xC2);
+            penance_actor_set_motion(e, 0xC2);
         }
         continue;
     L_c2:
         if (e->cnt == e->dur) {
-            func_01B007D8(e, 0xC3);
+            penance_actor_set_motion(e, 0xC3);
         }
         continue;
     L_c3:
         if (e->cnt == 0x2C) {
-            func_01B007D8(e, 0xC4);
+            penance_actor_set_motion(e, 0xC4);
         }
         continue;
     L_c4:
@@ -418,22 +418,22 @@ int func_01B01198(void)
     if ((unsigned)n < 0x58 && (unsigned)n % 7 == 0) {
         if (D_01B01BBC < 12) {
             t = D_01B00550[D_01B01BBC];
-            func_01B00CC8(&D_01B024D0[D_01B01BBC], 3,
+            particle_slot_start_transform(&D_01B024D0[D_01B01BBC], 3,
                 t[0], t[1], t[2],
                 0.0f, (float)(-D_01D02B30.a14 - 0x4000), 0.0f, 0.4f, 0.4f, 0.4f);
             D_01B01BBC++;
         }
     }
     if (D_01B01BD0.effect.enabled != 0) {
-        func_01B010B8(D_01B01BD0.effect.position, 20.0f);
+        obliteration_get_muzzle_pos(D_01B01BD0.effect.position, 20.0f);
         if (D_01B01BD0.runtime.currentTime == 0x3C000) {
-            func_01B00CC8(&D_01B01C50, 1, 0.0f, 0.0f, 0.0f, -3640.0f,
+            particle_slot_start_transform(&D_01B01C50, 1, 0.0f, 0.0f, 0.0f, -3640.0f,
                 (float)(-D_01D02B30.a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
             D_01B01BC4 = 0;
         }
     }
     if (D_01B01C50.effect.enabled != 0) {
-        func_01B010B8(D_01B01C50.effect.position, 15.0f);
+        obliteration_get_muzzle_pos(D_01B01C50.effect.position, 15.0f);
     }
     if (D_01B01BC4 >= 0 && D_01B01BC0 < 16) {
         n = D_01B01BC4 - 0x50;
@@ -445,12 +445,12 @@ int func_01B01198(void)
             v[2] = (float)(((double)(frnd() - 1.0f) - 0.5) * 100.0);
             v[1] = 0.0f;
             v[3] = 1.0f;
-            func_01B00680(v, D_01D02B30.a14, v);
+            vec3_rotate_neg_yaw(v, D_01D02B30.a14, v);
             sceVu0AddVector(v, v, D_01D02B20);
             ry = (frnd() - 1.0f) * 65536.0f;
             sz = frnd() - 1.0f;
             sz = sz * 0.1f + 0.25f;
-            func_01B00CC8(&D_01B01CD0[D_01B01BC0], 0, v[0], v[1] - 1.0f, v[2], 0.0f,
+            particle_slot_start_transform(&D_01B01CD0[D_01B01BC0], 0, v[0], v[1] - 1.0f, v[2], 0.0f,
                 ry, 0.0f, sz, sz, sz);
             D_01B01BC0++;
         }
@@ -470,7 +470,7 @@ int func_01B01198(void)
     return 0;
 }
 
-int func_01B01770(void)
+int obliteration_draw(void)
 {
     float m[16];
     union { float f[4]; u_long128 q; } t;
@@ -489,13 +489,13 @@ int func_01B01770(void)
     MsCopyScreenMatrix(g_pppScreenMatrix);
     alive = 1;
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    func_01B008B0(D_01D02B00, 0, 60, 270, 60, 0x44, 0.66f, 0.66f, 0.66f, 0.66f);
-    func_01B00938(D_01B01BC4, 0x50, 1, 0x1E, 0xFF, 0xFF, 0xFF, 0x44);
-    func_01B00DD8(&D_01B01BD0);
-    func_01B00DD8(&D_01B01C50);
+    obliteration_color_scale_step(D_01D02B00, 0, 60, 270, 60, 0x44, 0.66f, 0.66f, 0.66f, 0.66f);
+    scene_screen_flash_draw(D_01B01BC4, 0x50, 1, 0x1E, 0xFF, 0xFF, 0xFF, 0x44);
+    particle_slot_update_active(&D_01B01BD0);
+    particle_slot_update_active(&D_01B01C50);
     p = D_01B01CD0;
     for (i = 0; i < 16; i++, p++) {
-        func_01B00DD8(p);
+        particle_slot_update_active(p);
         if (p->effect.enabled != 0) {
             alive = 0;
         }
@@ -507,7 +507,7 @@ int func_01B01770(void)
         if (p->effect.enabled != 0) {
             t.q = p->savedPose.position;
             sceVu0ApplyMatrix(&p->runtime.pose.position, m, &t);
-            func_01B00DD8(p);
+            particle_slot_update_active(p);
             p->savedPose.position = t.q;
         }
     }
@@ -519,7 +519,7 @@ int func_01B01770(void)
         yiRenderDisable(4);
         MsEffectTerminate(D_01B01BB0);
     }
-    func_01B00AB8(D_01B01BC4, 0, 1, 100, 20, 96);
+    obliteration_fb_fade_quad_step(D_01B01BC4, 0, 1, 100, 20, 96);
     if (g_pppUpdatePaused == 0) {
         D_01D02B00++;
         return 0;

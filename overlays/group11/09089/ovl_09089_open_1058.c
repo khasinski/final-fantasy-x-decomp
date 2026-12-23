@@ -14,7 +14,7 @@ extern char D_01B02B90[];
 extern void func_01B020A0(const char *, int);
 extern void func_01B02430(float *, int, float *, int, float, float);
 
-int func_01B01058(Slot80 *o)
+int spring_hamon_init(Slot80 *o)
 {
     func_01B020A0(D_01B02B90, D_01B008B0);
     g_PppCurrentHeapMgr = &D_01B005F8;
@@ -34,7 +34,7 @@ int func_01B01058(Slot80 *o)
     return 1;
 }
 
-int func_01B01130(Slot80 *o)
+int spring_hamon_update(Slot80 *o)
 {
     func_01B02430(&o->pose.position.x, 0, &o->pose.scale[0], 1, 0.100000001f, 9.99999975e-06f);
     pppSetMatrix(o);

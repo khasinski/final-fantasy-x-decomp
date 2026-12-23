@@ -2,12 +2,12 @@
 
 extern ParticleScene9607 *D_01B0BC98;
 
-void func_01B040D8(void)
+void dark_hellfire_source_model_hide(void)
 {
     D_01B0BC98->sourceModel.flags |= 1;
 }
 
-void func_01B040F0(void)
+void dark_hellfire_source_model_show(void)
 {
     D_01B0BC98->sourceModel.flags &= ~1;
 }

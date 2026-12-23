@@ -13,7 +13,7 @@ extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 
-void ovl_09314_1140(void)
+void mana_beam_select_script(void)
 {
     Vec4 v00;
     Vec4 v10;

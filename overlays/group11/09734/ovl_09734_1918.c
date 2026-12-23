@@ -4,14 +4,14 @@
 extern float D_01B00A80;
 extern s32 D_01B00AA8;
 
-int func_01B01918(void)
+int reaper_render_enable_init(void)
 {
     yiRenderEnable(4);
     D_01B00A80 = 1.0f;
     return 1;
 }
 
-int func_01B01948(void)
+int doom_screen_darken_update(void)
 {
     float v[4];
     int c[4];

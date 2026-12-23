@@ -8,7 +8,7 @@ extern HeapMgr D_01B00800;
 extern void *D_01B00A3C;
 
 
-s32 func_01B01548(Slot80 *s0) {
+s32 doom_target_curse_part1_init(Slot80 *s0) {
     float f;
 
     g_PppCurrentHeapMgr = &D_01B00800;

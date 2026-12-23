@@ -18,7 +18,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B033D0(void)
+void dark_bahamut_summon_landing_impact_start(void)
 {
     u8 *s0;
     u8 *s2;

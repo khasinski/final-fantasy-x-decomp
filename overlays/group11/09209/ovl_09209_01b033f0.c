@@ -23,11 +23,11 @@ typedef struct {
 
 extern State33f0 *D_01B0BD58;
 extern u8 D_01B0BC30[];
-extern void func_01B033E8(void);
+extern void diamond_dust_track_hand_pos(void);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 
-void ovl_09209_01b033f0(void)
+void diamond_dust_hand_charge_start(void)
 {
     State33f0 *s = D_01B0BD58;
     Item33f0 *obj = &s->items[2];
@@ -36,7 +36,7 @@ void ovl_09209_01b033f0(void)
 
     particle_mgr_start(D_01B0BC30, obj, 2, 0, 0, 0, 0.11f);
     {
-        void (*fn)(void) = func_01B033E8;
+        void (*fn)(void) = diamond_dust_track_hand_pos;
         s32 v80 = 0x50;
         s32 v20 = 0x14;
         cur = &s->items[s->idx];

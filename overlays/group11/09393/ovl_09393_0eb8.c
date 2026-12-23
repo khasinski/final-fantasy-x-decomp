@@ -51,7 +51,7 @@ void *effect_chr_alloc_with_mgrp(int id);
 void effect_chr_dispose_with_mgrp(int id);
 int particle_mgr_update(void *a0, void *a1);
 
-void func_01B00EB8(void)
+void hellbiter_particles_task(void)
 {
     Work09393_09393_0eb8 *w = D_01B07C10;
 
@@ -60,7 +60,7 @@ void func_01B00EB8(void)
     }
 }
 
-void func_01B00F20(void)
+void hellbiter_work_init(void)
 {
     Work09393_09393_0eb8 *w = D_01B07C10;
     int i;
@@ -77,7 +77,7 @@ void func_01B00F20(void)
     }
 }
 
-void func_01B00FB0(void)
+void hellbiter_dispose_head_chrs(void)
 {
     effect_target_set_hide_effect(0, 1);
     effect_target_set_hide_effect(1, 1);
@@ -88,7 +88,7 @@ void func_01B00FB0(void)
     effect_chr_dispose_with_mgrp(0x10AF);
 }
 
-void func_01B01020(void)
+void hellbiter_alloc_head_chrs(void)
 {
     Work09393_09393_0eb8 *w = D_01B07C10;
     Cfg09393_09393_0eb8 *p = &D_01B00740;

@@ -51,7 +51,7 @@ static inline int lerp_int(int x, int t, int d)
     return (t * x) / d;
 }
 
-void func_01B01AD8(Timer9716 *a0)
+void boss_hsv_death_spawn_sparks1_step(Timer9716 *a0)
 {
     Obj9716_2 *s1 = D_01B07ED0;
 
@@ -72,7 +72,7 @@ void func_01B01AD8(Timer9716 *a0)
     }
 }
 
-void func_01B01C00(Timer9716 *a0)
+void boss_hsv_death_spawn_sparks0_step(Timer9716 *a0)
 {
     Obj9716_2 *s1 = D_01B07ED0;
 
@@ -93,7 +93,7 @@ void func_01B01C00(Timer9716 *a0)
     }
 }
 
-void func_01B01D28(void *a0)
+void boss_hsv_death_hsv_shift_task(void *a0)
 {
     Obj9716_2 *s3 = D_01B07ED0;
     int rem;
@@ -122,7 +122,7 @@ void func_01B01D28(void *a0)
     }
 }
 
-void func_01B01E18(void)
+void boss_hsv_death_flash_stop_tex_anim(void)
 {
     ColorTrack *v0 = &D_01B07ED0->sub280;
 

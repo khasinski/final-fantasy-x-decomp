@@ -1,7 +1,7 @@
 #include "triangle_selection.h"
 #include "ovl_resident.h"
 
-extern void func_01B019C0(float *matrix, float *src, float *dst, int n);
+extern void vu0_project_points_keep_w(float *matrix, float *src, float *dst, int n);
 
 static __inline__ void extendBounds(float *low, float *high, Vec *projected, u16 index)
 {
@@ -16,7 +16,7 @@ static __inline__ void extendBounds(float *low, float *high, Vec *projected, u16
     if (high[2] < v[2]) high[2] = v[2];
 }
 
-s32 func_01B01A10(MdcHdr *model, Matrix transform, Vec *projected, float *low, float *high) {
+s32 kozuka_project_target_bounds(MdcHdr *model, Matrix transform, Vec *projected, float *low, float *high) {
     float mat[16];
     s32 total;
     s32 i;
@@ -38,7 +38,7 @@ s32 func_01B01A10(MdcHdr *model, Matrix transform, Vec *projected, float *low, f
         s32 rem;
 
         sceVu0MulMatrix(mat, transform, entry->mat);
-        func_01B019C0(mat, *verts, *projected, sub->points);
+        vu0_project_points_keep_w(mat, *verts, *projected, sub->points);
 
         rem = sub->faces;
         total += rem;

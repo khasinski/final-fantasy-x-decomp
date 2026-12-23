@@ -19,7 +19,7 @@ typedef struct {
 
 extern EgoClass g_vt_72f0; /* EgdBlur */
 
-void func_01B072F0(Arg72F0 *a0)
+void EgdBlur_init(Arg72F0 *a0)
 {
     EgdBlur *n = a0->node;
     EgdBlur *p = a0->parent;

@@ -29,7 +29,7 @@ extern void func_01B08BD8(Msg8660 *);
 extern void ego_vec3_scale(void *, void *, float);
 extern void vu0_vec3_sub(void *, void *, void *);
 
-void func_01B08660(register Msg8660 *s0)
+void EgoTrwGdHit_visit(register Msg8660 *s0)
 {
     func_01B08BD8(s0);
     if (!(s0->flags & 1)) {

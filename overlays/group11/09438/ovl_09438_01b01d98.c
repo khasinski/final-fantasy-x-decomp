@@ -7,7 +7,7 @@ extern void effect_target_make_scale_rot_mtx(s32, float *, float *);
 extern void effect_target_set_transparent(s32, s32, float);
 extern void effect_target_set_visible_appear(s32, s32);
 
-void ovl_09438_01b01d98(P8Task *a0)
+void shooting_star_eject_flight_task(P8Task *a0)
 {
     SceneWork_09438 *work = D_01B09058;
     float *vel;

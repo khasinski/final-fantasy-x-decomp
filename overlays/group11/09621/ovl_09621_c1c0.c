@@ -9,7 +9,7 @@ typedef struct {
     u32 uC;
 } ArgC1C0;
 
-void func_01B0C1C0(ArgC1C0 *arg) {
+void EgoCam_start_depth_ramp_apply(ArgC1C0 *arg) {
     u8 *v1 = arg->obj;
     float f;
     float f4;

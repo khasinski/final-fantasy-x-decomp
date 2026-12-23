@@ -9,7 +9,7 @@
     "discovered_code_bytes": 324,
     "functions": 1,
     "syms": {
-      "func_01B1C9B8": "0x01B1C9B8",
+      "total_annihilation_damage_seq_task": "0x01B1C9B8",
       "EgoTask_init": "0x01B2CC48",
       "EgoTaskTag_push_back": "0x01B2D050",
       "D_01B00AF0": "0x01B00AF0",
@@ -26,7 +26,7 @@
     "discovered_code_bytes": 432,
     "functions": 1,
     "syms": {
-      "func_01B1B290": "0x01B1B290",
+      "total_annihilation_orb_trail_task": "0x01B1B290",
       "EgoTask_init": "0x01B2CC48",
       "EgoTaskTag_push_back": "0x01B2D050",
       "func_01B261F0": "0x01B261F0",
@@ -53,7 +53,7 @@
     "discovered_code_bytes": 108,
     "functions": 1,
     "syms": {
-      "g_fn_cb1": "0x01B1A198",
+      "total_annihilation_caster_motion_task": "0x01B1A198",
       "EgoTask_init": "0x01B2CC48",
       "g_sym_0a80": "0x01B00AF0",
       "EgoTaskTag_push_back": "0x01B2D050"
@@ -97,7 +97,7 @@
     "functions": 1,
     "syms": {
       "EgoRing_get_spans": "0x01B1F758",
-      "g_fn_1f1c0": "0x01B1F1C0",
+      "EgoLzrMv_get_ground_point": "0x01B1F1C0",
       "func_002DD0B0": "0x002DD0B0"
     }
   },
@@ -111,7 +111,7 @@
     "discovered_code_bytes": 624,
     "functions": 1,
     "syms": {
-      "func_01B20DF0": "0x01B20DF0",
+      "EgoThCst_get_flag_800": "0x01B20DF0",
       "func_01B2BC28": "0x01B2BC28",
       "func_01B21180": "0x01B21180",
       "func_01B20F88": "0x01B20F88",
@@ -214,7 +214,7 @@
     "discovered_code_bytes": 584,
     "functions": 1,
     "syms": {
-      "g_sym_1a340": "0x01B1A340",
+      "total_annihilation_bolt_task": "0x01B1A340",
       "g_sym_0af0": "0x01B00AF0",
       "g_sym_0b08": "0x01B00B08",
       "g_sym_08e0": "0x01B008E0",
@@ -228,7 +228,7 @@
       "func_01B27870": "0x01B27870",
       "func_01B28CC0": "0x01B28CC0",
       "func_01B2BC98": "0x01B2BC98",
-      "func_01B20EC8": "0x01B20EC8"
+      "EgoThCst_init": "0x01B20EC8"
     }
   },
   {
@@ -309,7 +309,7 @@
       "g_sym_08e0": "0x01B008E0",
       "g_sym_0af0": "0x01B00AF0",
       "g_sym_0b08": "0x01B00B08",
-      "g_sym_c2b0": "0x01B1C2B0"
+      "total_annihilation_barrage_task": "0x01B1C2B0"
     }
   },
   {
@@ -322,7 +322,7 @@
     "discovered_code_bytes": 904,
     "functions": 1,
     "syms": {
-      "func_01B20DF0": "0x01B20DF0",
+      "EgoThCst_get_flag_800": "0x01B20DF0",
       "func_01B20F88": "0x01B20F88",
       "EgoNode_detach": "0x01B21180",
       "func_01B261F0": "0x01B261F0",
@@ -386,10 +386,10 @@
       "D_01B00AF0": "0x01B00AF0",
       "D_01B00B08": "0x01B00B08",
       "D_01B00B28": "0x01B00B28",
-      "func_01B1CFC0": "0x01B1CFC0",
-      "func_01B1D1F0": "0x01B1D1F0",
-      "func_01B1EF88": "0x01B1EF88",
-      "func_01B1F268": "0x01B1F268",
+      "total_annihilation_arc_start": "0x01B1CFC0",
+      "total_annihilation_laser_task": "0x01B1D1F0",
+      "EgoLinePos_init": "0x01B1EF88",
+      "EgoLzrMv_init": "0x01B1F268",
       "func_01B20038": "0x01B20038",
       "func_01B261F0": "0x01B261F0",
       "func_01B28CC0": "0x01B28CC0",
@@ -412,8 +412,8 @@
       "D_01B008E0": "0x01B008E0",
       "D_01B00AF0": "0x01B00AF0",
       "D_01B00B08": "0x01B00B08",
-      "func_01B1D528": "0x01B1D528",
-      "func_01B1D718": "0x01B1D718",
+      "total_annihilation_laser_start": "0x01B1D528",
+      "total_annihilation_dual_laser_task": "0x01B1D718",
       "func_01B22728": "0x01B22728",
       "func_01B261F0": "0x01B261F0",
       "func_01B27870": "0x01B27870",
@@ -440,9 +440,9 @@
       "D_01B00B28": "0x01B00B28",
       "D_01B2E0A8": "0x01B2E0A8",
       "D_01B2E0D4": "0x01B2E0D4",
-      "func_01B1CD50": "0x01B1CD50",
+      "total_annihilation_arc_task": "0x01B1CD50",
       "EgoThTgt_init": "0x01B20BC8",
-      "func_01B20EC8": "0x01B20EC8",
+      "EgoThCst_init": "0x01B20EC8",
       "func_01B261F0": "0x01B261F0",
       "func_01B271D8": "0x01B271D8",
       "func_01B27870": "0x01B27870",
@@ -467,8 +467,8 @@
       "D_01B00AF0": "0x01B00AF0",
       "D_01B00B08": "0x01B00B08",
       "D_01B00B28": "0x01B00B28",
-      "func_01B1BA30": "0x01B1BA30",
-      "func_01B20610": "0x01B20610",
+      "total_annihilation_missile_task": "0x01B1BA30",
+      "EgoMovMat_init": "0x01B20610",
       "func_01B20968": "0x01B20968",
       "func_01B261F0": "0x01B261F0",
       "func_01B26C70": "0x01B26C70",
@@ -498,7 +498,7 @@
       "D_01B00B28": "0x01B00B28",
       "D_01B2E0A8": "0x01B2E0A8",
       "D_01B2E0D4": "0x01B2E0D4",
-      "func_01B1A910": "0x01B1A910",
+      "total_annihilation_bolt_volley_task": "0x01B1A910",
       "func_01B22728": "0x01B22728",
       "func_01B261F0": "0x01B261F0",
       "func_01B27870": "0x01B27870",
@@ -521,7 +521,7 @@
       "D_01B00850": "0x01B00850",
       "D_01B008E0": "0x01B008E0",
       "D_01B00B08": "0x01B00B08",
-      "func_01B1BFD0": "0x01B1BFD0",
+      "total_annihilation_missile_start": "0x01B1BFD0",
       "func_01B26778": "0x01B26778",
       "func_01B268E8": "0x01B268E8",
       "func_01B278C0": "0x01B278C0",
@@ -599,7 +599,7 @@
     "functions": 1,
     "syms": {
       "D_01B00B08": "0x01B00B08",
-      "func_01B1A6C8": "0x01B1A6C8",
+      "total_annihilation_bolt_start": "0x01B1A6C8",
       "EgoThTgt_init": "0x01B20BC8",
       "func_01B20C38": "0x01B20C38",
       "func_01B20D88": "0x01B20D88",
@@ -629,8 +629,8 @@
       "D_01B00048": "0x01B00048",
       "D_01B00A30": "0x01B00A30",
       "D_01B00A70": "0x01B00A70",
-      "func_01B1F340": "0x01B1F340",
-      "func_01B1F7D8": "0x01B1F7D8",
+      "EgoLzrMv_visit": "0x01B1F340",
+      "trail_draw_three_vertex_ribbon": "0x01B1F7D8",
       "EgoRing_get_spans": "0x01B1F758"
     }
   },
@@ -654,11 +654,11 @@
       "D_01B00B28": "0x01B00B28",
       "D_01B00B50": "0x01B00B50",
       "D_01B00C10": "0x01B00C10",
-      "func_01B1A2D0": "0x01B1A2D0",
-      "func_01B1AFD8": "0x01B1AFD8",
-      "func_01B1C758": "0x01B1C758",
-      "func_01B1CC08": "0x01B1CC08",
-      "func_01B1DC80": "0x01B1DC80",
+      "total_annihilation_caster_motion_start": "0x01B1A2D0",
+      "total_annihilation_bolt_volley_start": "0x01B1AFD8",
+      "total_annihilation_barrage_start": "0x01B1C758",
+      "total_annihilation_damage_seq_start": "0x01B1CC08",
+      "total_annihilation_dual_laser_start": "0x01B1DC80",
       "EgoShake_init": "0x01B1ECC0",
       "effect_clear_screen_offset": "0x01B1ED28",
       "func_01B1EF20": "0x01B1EF20",
@@ -722,7 +722,7 @@
       "func_002DCFF8": "0x002DCFF8",
       "func_002DD038": "0x002DD038",
       "func_002DD068": "0x002DD068",
-      "func_01B1B880": "0x01B1B880",
+      "total_annihilation_orb_trail_start": "0x01B1B880",
       "EgoShake_start": "0x01B1EC60",
       "func_01B20738": "0x01B20738",
       "func_01B20900": "0x01B20900",

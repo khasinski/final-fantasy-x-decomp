@@ -26,7 +26,7 @@ typedef struct {
     u8 pad3A8[0x8];
 } Item1CA0_09436_1ca0;
 
-void func_01B01CA0(void) {
+void energy_rain_beams_task(void) {
     float mat[16];
     float vec[4];
     u8 *s = D_01B09358;

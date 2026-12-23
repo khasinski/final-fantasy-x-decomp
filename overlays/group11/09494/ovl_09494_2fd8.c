@@ -36,13 +36,13 @@ extern u8 effect_apply_damage_all[];
 extern u8 D_01B0A228[];
 extern ObjA310_09494_2fd8 *D_01B0A310;
 
-extern void func_01B02D40(void);
+extern void blitz_ace_ball_shot_sparks_emit(void);
 extern void particle_mgr_free(void *, void *);
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void effect_color_flash_start(ColorTrack *, int);
 extern void effect_target_set_visible(int, int);
 
-void func_01B02FD8(void)
+void blitz_ace_ball_shot_update(void)
 {
     float tmp[4];
     ObjA310_09494_2fd8 *s2 = D_01B0A310;
@@ -52,7 +52,7 @@ void func_01B02FD8(void)
     int i;
 
     if (s2->w1F20 > 0) {
-        func_01B02D40();
+        blitz_ace_ball_shot_sparks_emit();
         s2->w1F20--;
         f1 = (float)s2->w1F20 / 12.0f;
     } else {

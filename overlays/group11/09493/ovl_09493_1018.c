@@ -25,7 +25,7 @@ extern Ovl09493Work_1018 *D_01B08E28;
 extern void effect_target_set_org_mtx(int, void *);
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 
-void ovl_09493_1018(void)
+void energy_rain_uw_launch_start(void)
 {
     Ovl09493Work_1018 *s0 = D_01B08E28;
     P8PObj *s1 = &s0->sub;

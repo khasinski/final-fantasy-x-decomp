@@ -28,7 +28,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void simple_particle_pool_init(void *, int);
 
-int ovl_09411_0b00(void)
+int klikk_appear_scene_init(void)
 {
     u8 *p = g_buf_bac0;
     P8Task *t;

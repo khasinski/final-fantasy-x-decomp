@@ -42,8 +42,8 @@ extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
 extern void ego_targets_init_battle(void);
-extern void func_01B03760(void);
-extern void func_01B043A8(void *);
+extern void camisade_scene_task(void);
+extern void EgoShake_init(void *);
 extern void effect_clear_screen_offset(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B04E18(void *);
@@ -51,11 +51,11 @@ extern void EgoTask_init(void *);
 extern void EgoTaskTag_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B03F78(Obj3F78 *o)
+void camisade_scene_start(Obj3F78 *o)
 {
     Msg3_09557_3f78 m;
     m.p0 = o;
-    m.p4 = (void *)func_01B03760;
+    m.p4 = (void *)camisade_scene_task;
     m.p8 = o;
     EgoTask_init(&m);
     m.p0 = D_01B00A10;
@@ -65,7 +65,7 @@ void func_01B03F78(Obj3F78 *o)
     o->w18 = 0;
 }
 
-int func_01B03FD8(void)
+int camisade_effect_init(void)
 {
     Msg2_09557_3f78 m;
     void *p;
@@ -83,18 +83,18 @@ int func_01B03FD8(void)
     func_01B04E18(&m);
     m.p0 = D_01B00A68;
     m.p4 = &D_01B00A28;
-    func_01B043A8(&m);
+    EgoShake_init(&m);
     op_oef2_set2(D_01B00640);
     D_01B1055C = P8ParticleConfig(D_01B00640, 0);
     _pppInitData(D_01B1055C, D_01B00050);
     pppInitEnv(&D_01B10530, D_01B1055C, D_01BADF80, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B00640, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B00640, 0, 1000, 2);
-    func_01B03F78((Obj3F78 *)D_01B00B70);
+    camisade_scene_start((Obj3F78 *)D_01B00B70);
     return 0;
 }
 
-int func_01B04108(void)
+int camisade_effect_fini(void)
 {
     void *p0;
     void *p1;

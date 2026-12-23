@@ -25,11 +25,11 @@ extern u8 D_01B631B0;
 
 extern int func_01B01CA8(char *, ...);
 extern void func_01B01CD8(char *, ...);
-extern void func_01B025C8(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B01700(void *a0)
+int sahagin_dive_effect_init(void *a0)
 {
     func_01B01CA8(D_01B02958, D_01B00594);
     D_01B0057C = a0;
@@ -45,7 +45,7 @@ int func_01B01700(void *a0)
     _pppInitData(D_01B005B0, &D_01B00040);
     pppInitEnv(&D_01B005B8, D_01B005B0, D_01B0059C, 0x80000);
     BindParticleResources(&D_01B005B8, D_01B005B0);
-    func_01B025C8(&D_01B00AF0, &D_01B00400, 10);
+    timed_effect_ring_init(&D_01B00AF0, &D_01B00400, 10);
     D_01B00580 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B00580 == 0) {
         func_01B01CA8(D_01B02970);
@@ -67,7 +67,7 @@ int func_01B01700(void *a0)
     return 1;
 }
 
-int func_01B018D0(void)
+int sahagin_dive_effect_close(void)
 {
     func_01B01CA8(D_01B029B0, D_01B00594);
     return 1;

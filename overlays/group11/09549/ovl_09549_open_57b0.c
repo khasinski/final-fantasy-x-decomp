@@ -16,7 +16,7 @@ extern u8 g_pppWorldScreenMatrix;
 
 extern int func_01B063F0(char *, ...);
 
-void func_01B057B0(void)
+void blitzoff_ballup_init(void)
 {
     func_01B063F0(D_01B07038);
     g_PppCurrentHeapMgr = &D_01B004C0;

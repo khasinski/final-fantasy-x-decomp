@@ -24,9 +24,9 @@ extern u8 D_01B05E30[];
 extern u8 D_01B75560[];
 
 extern int func_01B027D8(char *, ...);
-extern void func_01B03110(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 
-int func_01B01FD0(void *a0)
+int yu_yevon_effect_init(void *a0)
 {
     func_01B027D8(D_01B04AD8);
     D_01B00884 = D_01B75560;
@@ -47,6 +47,6 @@ int func_01B01FD0(void *a0)
     _pppInitData(D_01B008A0, &D_01B00040);
     pppInitEnv(&D_01B008A8, D_01B008A0, D_01B00884, 0x100000);
     BindParticleResources(&D_01B008A8, D_01B008A0);
-    func_01B03110(D_01B00BB0, D_01B007A0, 5);
+    timed_effect_ring_init(D_01B00BB0, D_01B007A0, 5);
     return 1;
 }

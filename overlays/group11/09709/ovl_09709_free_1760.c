@@ -6,7 +6,7 @@ extern char D_01B02608[];
 void sceVu0MulMatrix(void *, void *, void *);
 int func_01B02170(char *, ...);
 
-int func_01B01760(Slot80 *p)
+int macalania_spring2_swim_close(Slot80 *p)
 {
     func_01B02170(D_01B02608, D_01B00A90);
     g_PppCurrentHeapMgr = &D_01B00658;

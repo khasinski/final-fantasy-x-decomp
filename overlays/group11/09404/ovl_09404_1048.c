@@ -10,20 +10,20 @@ extern u8 D_01B01380[];
 
 void rcefTaskWaitAnimeEndSeq(W3Task *t);
 
-extern void func_01B00738(W3Task *t);
-extern void func_01B00BE8(W3Task *t);
-void func_01B01080(W3Task *t);
+extern void mortar_seq_init_wait_cue(W3Task *t);
+extern void rcef_seq_task_finish(W3Task *t);
+void mortar_smoke_puff_anime_task(W3Task *t);
 
-void func_01B01048(W3Task *t)
+void mortar_smoke_trail_emitter_task(W3Task *t)
 {
     if (--D_01B01374 >= 0) {
-        rcefMainCreateTask(&D_00313CB0, func_01B01080);
+        rcefMainCreateTask(&D_00313CB0, mortar_smoke_puff_anime_task);
     } else {
-        rcefTaskSetSeq(t, func_01B00BE8);
+        rcefTaskSetSeq(t, rcef_seq_task_finish);
     }
 }
 
-void func_01B01080(W3Task *t)
+void mortar_smoke_puff_anime_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float pos[4];
@@ -47,11 +47,11 @@ void func_01B01080(W3Task *t)
     o->rgba[3] = 0.3f;
     o->flagsBC |= 0x4000;
     rcefObjAnimeStart(&D_00313CB0, o, 0);
-    rcefTaskSetSeq(t, func_01B00BE8);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
 
-void func_01B011B0(W3Task *t)
+void mortar_ground_blast_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -62,13 +62,13 @@ void func_01B011B0(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = 0.5f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
-    rcefTaskSetSeq(t, func_01B00BE8);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B01380, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B006F8, (struct HeapMgr *)D_01B00700);
-    rcefMainCreateTask(&D_00313CB0, func_01B00738);
+    rcefMainCreateTask(&D_00313CB0, mortar_seq_init_wait_cue);
     return 0;
 }

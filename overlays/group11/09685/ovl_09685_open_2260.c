@@ -23,9 +23,9 @@ extern char D_01B04508[];
 extern char D_01B04530[];
 
 extern int func_01B02910(const char *, ...);
-extern int func_01B032F8(void *);
-extern int func_01B03450(void *);
-#define SHARED_FN func_01B02260
+extern int timed_effect_ring_update(void *);
+extern int timed_effect_ring_end(void *);
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B0044C
 #define SHARED_S2 D_01B00450
 #define SHARED_S3 D_01B0046C
@@ -38,7 +38,7 @@ extern int func_01B03450(void *);
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B02318(void)
+int jecht_shot_effect_update(void)
 {
     if (D_01B00454 == 0) {
         return 0;
@@ -49,7 +49,7 @@ int func_01B02318(void)
     g_pppPacketPtr = D_01B0045C;
     D_01B00464 = D_01B00460;
     if (AtelGetEffectFlag(0xD) != 0) {
-        func_01B03450(D_01B00F98);
+        timed_effect_ring_end(D_01B00F98);
         op_func_before_wot_free((u32)D_01B00E74);
         op_wot_triger(0);
         func_01B02910(D_01B04508);
@@ -58,11 +58,11 @@ int func_01B02318(void)
         return 1;
     }
     if (AtelGetEffectFlag(0xB) != 0) {
-        func_01B032F8(D_01B010A8);
+        timed_effect_ring_update(D_01B010A8);
     }
     if (AtelGetEffectFlag(0xC) != 0) {
-        func_01B03450(D_01B00F98);
-        func_01B03450(D_01B010A8);
+        timed_effect_ring_end(D_01B00F98);
+        timed_effect_ring_end(D_01B010A8);
         op_func_before_wot_free((u32)D_01B00E74);
         op_wot_triger(0);
         func_01B02910(D_01B04530, D_01B00E70);

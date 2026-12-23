@@ -8,16 +8,16 @@ typedef struct {
 
 extern u8 D_01B00B00[];
 extern int D_01B00B30;
-extern void func_01B06218(void *);
+extern void dark_anima_summon_camera_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B072D0(Work72D0 *w)
+void dark_anima_summon_camera_start(Work72D0 *w)
 {
     void *m[3];
 
     m[0] = w;
-    m[1] = (void *)func_01B06218;
+    m[1] = (void *)dark_anima_summon_camera_task;
     m[2] = w;
     EgoTask_init(m);
     m[0] = D_01B00B00;

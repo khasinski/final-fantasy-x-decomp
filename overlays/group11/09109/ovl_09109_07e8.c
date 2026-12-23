@@ -18,7 +18,7 @@ extern void effect_target_get_opt_pos(int, int, Vec4 *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void ovl_09109_07e8(void)
+void effect_timed_opt1_particle_burst_task(void)
 {
     Vec4 pos;
     int i;

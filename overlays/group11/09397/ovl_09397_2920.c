@@ -45,7 +45,7 @@ typedef struct {
 extern int D_01B006F8[];
 extern int D_01B00708[];
 extern Obj9397_B *D_01B09E00;
-extern void func_01B02788(P8Task *);
+extern void dissolve_death_uv_shell_task(P8Task *);
 
 extern void effect_light_mgr_set_color(void *, int, float *, int);
 extern void effect_light_mgr_set_dir(void *, int, float *, int);
@@ -54,7 +54,7 @@ extern void effect_task_enqueue(P8Task *);
 extern Spawn9397 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
-void func_01B02920(void)
+void dissolve_death_intro_flashes_start(void)
 {
     float v3[4];
     float v2[2];
@@ -99,7 +99,7 @@ void func_01B02920(void)
     effect_light_mgr_set_dir(s5, 2, v2, 1);
 }
 
-void func_01B02AF0(void)
+void dissolve_death_uv_shell_start(void)
 {
     Obj9397_B *v0 = D_01B09E00;
 
@@ -108,10 +108,10 @@ void func_01B02AF0(void)
     v0->w1458 = 185;
     v0->w1450 = 120;
     v0->f1448 = 0.0f;
-    effect_task_enqueue(effect_task_alloc(func_01B02788));
+    effect_task_enqueue(effect_task_alloc(dissolve_death_uv_shell_task));
 }
 
-void func_01B02B38(TaskArg9397 *a0)
+void dissolve_death_spawn_sparks_step(TaskArg9397 *a0)
 {
     Obj9397_B *s1 = D_01B09E00;
     Spawn9397 *s0;

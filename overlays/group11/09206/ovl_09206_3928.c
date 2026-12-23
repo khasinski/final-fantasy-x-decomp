@@ -34,9 +34,9 @@ extern void effect_target_set_visible_appear(int, int);
 extern void effect_target_set_visible(int, int);
 extern void effect_target_set_effect_level(int, int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B012B0(void);
+extern void shiva_summon_build_crystal_uvs(void);
 
-void func_01B03928(void)
+void shiva_summon_init_state(void)
 {
     Vec4f v0;
     Vec4f v1;
@@ -73,7 +73,7 @@ void func_01B03928(void)
     v2.y = 0.0f;
     v2.z = 24.0f;
     vec3_add_rotated_offset(&v1, &s->restorePosition, &v2);
-    func_01B012B0();
+    shiva_summon_build_crystal_uvs();
     {
         MotionControl *motion0 = D_01B0C808;
         MotionControl *motion1 = D_01B0C828;

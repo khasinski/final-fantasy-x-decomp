@@ -2891,8 +2891,8 @@
       "D_01B004D0": "0x01B004D0",
       "D_01B0052C": "0x01B0052C",
       "shape_draw_work_reset_packet": "0x01B00CF8",
-      "D_01B00D28": "0x01B00D28",
-      "D_01B01830": "0x01B01830",
+      "cone_breath_main_task": "0x01B00D28",
+      "cone_breath_attach_bone16_cb": "0x01B01830",
       "particle_apply_damage": "0x01B04BD8",
       "D_01B062E8": "0x01B062E8",
       "D_01B06310": "0x01B06310",
@@ -2909,7 +2909,7 @@
       "D_01B06FE4": "0x01B06FE4",
       "D_01B0C730": "0x01B0C730",
       "D_01B7E0C0": "0x01B7E0C0",
-      "func_01B01320": "0x01B01320",
+      "impact_particle_pool_init": "0x01B01320",
       "effect_target_get_chr_id": "0x01B01AA8",
       "effect_target_get_pos": "0x01B01CF8",
       "effect_motion_seq_init": "0x01B036E0",
@@ -2939,7 +2939,7 @@
       "D_01B06D34": "0x01B06D34",
       "D_01B06D38": "0x01B06D38",
       "D_01B06FE4": "0x01B06FE4",
-      "func_01B00DB8": "0x01B00DB8",
+      "cone_breath_emit_cloud_step": "0x01B00DB8",
       "effect_motion_seq_update": "0x01B03798",
       "particle_mgr_update": "0x01B046F8"
     }
@@ -2954,7 +2954,7 @@
     "discovered_code_bytes": 152,
     "functions": 1,
     "syms": {
-      "D_01B01440": "0x01B01440",
+      "impact_particle_pool_update": "0x01B01440",
       "D_01B06D28": "0x01B06D28",
       "D_01B06D2C": "0x01B06D2C",
       "D_01B06D30": "0x01B06D30",
@@ -3012,8 +3012,8 @@
       "D_01B06D20": "0x01B06D20",
       "D_01B06D38": "0x01B06D38",
       "D_01B0C730": "0x01B0C730",
-      "func_01B00DB8": "0x01B00DB8",
-      "func_01B013B8": "0x01B013B8",
+      "cone_breath_emit_cloud_step": "0x01B00DB8",
+      "impact_particle_pool_alloc": "0x01B013B8",
       "effect_target_get_bone_mtx_unscaled": "0x01B022B8",
       "particle_mgr_get_shape_anim": "0x01B04BA8",
       "shape_player_init": "0x01B059E0"

@@ -45,7 +45,7 @@ extern u8 g_ptr_0738[];
 extern u8 g_sym_0b28[];
 extern s32 g_tbl_06a0[];
 
-extern void func_01B20DF0(void *m);
+extern void EgoThCst_get_flag_800(void *m);
 extern void func_01B261F0(void *m);
 extern void KeVu0CopyVecXYZ(void *dst, void *src);
 extern void func_01B28CC0(void *m);
@@ -61,7 +61,7 @@ extern void func_01B278C0(void *m);
 extern void EgoListItm_unlink(void *m);
 extern void func_01B2CCC8(void *m);
 
-void ovl_09431_01b1a340(ArgA340 *arg)
+void total_annihilation_bolt_task(ArgA340 *arg)
 {
     ArgA340 *arg_r = arg;
     ObjA340 *o = arg_r->obj;
@@ -100,7 +100,7 @@ retry:
         goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x10:
         m0[0] = o->subC20;
-        func_01B20DF0(m0);
+        EgoThCst_get_flag_800(m0);
         if (m0[1] != 0) {
             u8 *m0_0 = (u8 *)m0[0];
             u8 *sub6f0 = o->sub6F0;

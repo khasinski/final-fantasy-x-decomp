@@ -12,7 +12,7 @@ typedef struct {
     u8 *p04;
 } Ctx69D8;
 
-void func_01B069D8(Ctx69D8 *a0) {
+void jecht_shot_impact_burst_task(Ctx69D8 *a0) {
     union {
         Args6 p;
         struct {

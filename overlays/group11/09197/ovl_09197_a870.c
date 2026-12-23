@@ -2,7 +2,7 @@
 
 extern EgoClass D_01B08C30; /* EgoAncBld */
 
-void func_01B0A870(EgoAncBldAnchorInit *a)
+void EgoAncBld_init_anchor(EgoAncBldAnchorInit *a)
 {
     EgoAncBldAnchorInit *ap = a;
     EgoClass *klass = &D_01B08C30;

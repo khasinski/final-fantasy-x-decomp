@@ -33,7 +33,7 @@ extern int g_ptr_0730;
 extern void EgoListItm_unlink(void *);
 extern void g_fn_2ccc8(void *);
 
-void ovl_09431_01b1c9b8(Ctx1C9B8 *ctx)
+void total_annihilation_damage_seq_task(Ctx1C9B8 *ctx)
 {
     u8 pad00[0x10];
     void *d[2];

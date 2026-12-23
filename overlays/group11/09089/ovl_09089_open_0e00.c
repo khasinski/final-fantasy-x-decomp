@@ -11,7 +11,7 @@ extern char D_01B02B60[];
 
 extern void func_01B020A0(const char *, int);
 
-int func_01B00E00(Slot80 *o)
+int spring_hamon2_init(Slot80 *o)
 {
     func_01B020A0(D_01B02B60, D_01B008B0);
     g_PppCurrentHeapMgr = &D_01B005F8;

@@ -3,7 +3,7 @@
 
 extern TargetDamage D_01B006D4[];
 
-s32 ovl_09088_1418(s8 *out)
+s32 effect_targets_shuffle_hit_order(s8 *out)
 {
     s32 cnt[8];
     s8 pool[0x100];

@@ -23,7 +23,7 @@ extern void *D_01B1055C;
 static inline void set_p4(Msg34A0 *p, void *v) { p->p4 = v; }
 static inline void set_p10_14(Msg34A0 *p, void *p10, s32 w14) { p->p10 = p10; p->w14 = w14; }
 
-void func_01B034A0(TaskArg34A0 *a0) {
+void camisade_impact_hit_task(TaskArg34A0 *a0) {
     u8 pad00[0x10];
     Msg34A0 m;
     void *m30[1];

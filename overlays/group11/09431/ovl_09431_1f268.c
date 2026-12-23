@@ -45,7 +45,7 @@ static inline void link_node(EgoNode *n, EgoNode *parent)
     }
 }
 
-void ovl_09431_1f268(RingInit *message)
+void EgoLzrMv_init(RingInit *message)
 {
     register RingInit *msg __asm__("$9") = message; /* DEBT(REG): pin to match ee-gcc register allocation */
     RingNode_09431 *n = msg->obj;

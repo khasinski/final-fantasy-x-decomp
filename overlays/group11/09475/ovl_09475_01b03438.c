@@ -5,7 +5,7 @@
 
 extern void effect_target_get_bone_pos(s32, s32, float *, void *);
 
-void func_01B03438(void) {
+void kozuka_throw_particles_start(void) {
     float vec[4];
     TriangleScene *work = D_01B0A068;
     TriangleActor *sub = &work->actors[1];
@@ -32,7 +32,7 @@ void func_01B03438(void) {
     work->actors[0].unkE0 = -20.0f;
 }
 
-void func_01B035A8(void) {
+void kozuka_embedded_knives_stop(void) {
     TriangleScene *work = D_01B0A068;
 
     if (work->triangleTask != 0) {

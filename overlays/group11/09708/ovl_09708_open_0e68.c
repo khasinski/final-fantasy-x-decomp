@@ -15,24 +15,24 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void func_01B00E68(void *out, struct Chr *a1, float f0, float f1)
+void lake_build_surface_mtx_bone3(void *out, struct Chr *a1, float f0, float f1)
 {
     float m0[4][4];
     float m1[4][4];
     float m2[4][4];
     float v0[4];
 
-    func_01B01FC8(a1, 3, m1);
+    chr_get_elem_mtx_normalized(a1, 3, m1);
     sceVu0CopyVector(v0, m1[1]);
     v0[1] = 0.0f;
-    func_01B02158(m0, v0);
+    mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = f0;
-    func_01B020C8(m2, f1);
+    mtx_make_scale_uniform(m2, f1);
     sceVu0MulMatrix(out, m0, m2);
 }
 
-int func_01B00F08(Slot80 *p)
+int macalania_spring1_dive_init(Slot80 *p)
 {
     func_01B02430(D_01B027C8, D_01B00C30);
     g_PppCurrentHeapMgr = &D_01B00678;
@@ -50,7 +50,7 @@ int func_01B00F08(Slot80 *p)
     return 1;
 }
 
-int func_01B00FB8(Slot80 *p)
+int macalania_spring1_dive_update(Slot80 *p)
 {
     Ch_ElemGetPos(D_01B00C34, 3, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.position.y = D_01B0064C;

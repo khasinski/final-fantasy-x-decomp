@@ -3,6 +3,6 @@
 
 /* Intersect the line from start to end with the arena circle in the XZ plane.
  * Returns the number of intersections. The caller uses the forward point. */
-int func_01B00FA0(float *out, float *start, float *end);
+int slice_dice_uw_intersect_arena(float *out, float *start, float *end);
 
 #endif

@@ -7,7 +7,7 @@ extern u16 D_01B00BF2;
 
 extern u16 TkGetControlerHist(int, int, int);
 
-void func_01B02D18(float *pos, s32 *rot, float *scale)
+void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale)
 {
     float dpos[4] __attribute__((aligned(16)));
     s32 drot[4] __attribute__((aligned(16)));

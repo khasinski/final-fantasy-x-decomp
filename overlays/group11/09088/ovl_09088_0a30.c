@@ -1,7 +1,7 @@
 #include "scene.h"
 
 #include "ovl_resident.h"
-void func_01B00A30(int a0_in)
+void effect_targets_init_battle(int a0_in)
 {
     int a0 = a0_in;
     int zero = 0;

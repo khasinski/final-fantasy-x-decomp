@@ -26,7 +26,7 @@ static __inline__ void copy_last_position(P8PObj *part, float *src)
 extern PartScene9348 *D_01B0AB88;
 extern int D_01B01008[];
 extern u8 D_01B01028[];
-extern void D_01B022B8(P8PObj *);
+extern void ifrit_summon_emblem_lift_cb(P8PObj *);
 
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -34,7 +34,7 @@ extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 
-void func_01B02328(void)
+void ifrit_summon_eruption_intro_start(void)
 {
     PartScene9348 *s;
     int id;
@@ -74,7 +74,7 @@ void func_01B02328(void)
     s->parts.objects[0].trans.f[1] -= 12.0f;
     s->parts.objects[0].rot.v.y = s->f1840;
     s->parts.objects[0].offset.v.x = -0.5f;
-    s->parts.objects[0].on_tick = D_01B022B8;
+    s->parts.objects[0].on_tick = ifrit_summon_emblem_lift_cb;
 
     sub2 = &s->parts.objects[2];
     particle_mgr_start(D_01B0A9C0, sub2, 2, 0x98, 0, 0, 0.003f);

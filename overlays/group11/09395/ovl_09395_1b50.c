@@ -19,11 +19,11 @@ extern int D_01B00F58, D_01B00F60[3], D_01B011F8;
 extern float D_01B01020[3][4], D_01B00748[17];
 extern Pool D_01B00EE0;
 extern int D_01B009B4;
-extern void func_01B017C8(Pool *, void *, float *);
-extern void func_01B042B8(Pool *);
-extern int func_01B04460(Pool *, void *, int, float);
+extern void mega_death_wisp_spawn(Pool *, void *, float *);
+extern void anim_particle_pool_update(Pool *);
+extern int anim_particle_pool_draw(Pool *, void *, int, float);
 
-int func_01B01B50(Pool *pool)
+int mega_death_wisp_pool_update(Pool *pool)
 {
     int i;
     Particle_09395 *particle;
@@ -43,7 +43,7 @@ int func_01B01B50(Pool *pool)
             if (*enabled++) {
                 if (D_01B011F8 % 5 == 0) {
                     __asm__("" : : : "$2"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    func_01B017C8(&D_01B00EE0, D_01B00E90, *position);
+                    mega_death_wisp_spawn(&D_01B00EE0, D_01B00E90, *position);
                 }
             }
             position++;
@@ -56,10 +56,10 @@ int func_01B01B50(Pool *pool)
             particle->alpha = D_01B00748[16 - particle->remaining];
         }
     }
-    func_01B042B8(&D_01B00EE0);
+    anim_particle_pool_update(&D_01B00EE0);
     {
         int packet = D_01B009B4;
-        D_01B009B4 = func_01B04460(&D_01B00EE0, D_01B00EA0, packet, 0.0f);
+        D_01B009B4 = anim_particle_pool_draw(&D_01B00EE0, D_01B00EA0, packet, 0.0f);
     }
     return 1;
 }

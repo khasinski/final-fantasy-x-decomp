@@ -12,9 +12,9 @@ void effect_camera_get_slot(s32);
 void mtx_rot_zxy(void *, void *);
 void effect_copy_screen_camera_mtx(void *, void *);
 void effect_get_light_color_mtx(void *);
-void fn_01b02960(void);
+void effect_gs_set_test_tex1_zbuf_clamp(void);
 void *effect_target_get_handle(s32);
-void fn_01b02b30(void *, void *, void *, void *, void *, void *, s32, s32, s32);
+void mesh_draw_two_pass(void *, void *, void *, void *, void *, void *, s32, s32, s32);
 void effect_gs_restore_test_zbuf(void);
 
 static inline void add_angle(float *p, float d) {
@@ -27,7 +27,7 @@ static inline void add_angle(float *p, float d) {
     *p = f;
 }
 
-void ovl_09206_4078(P8Task *task) {
+void shiva_summon_blend_draw_task(P8Task *task) {
     float m_10[4][4] __attribute__((aligned(16)));
     float m_50[4][4] __attribute__((aligned(16)));
     float m_90[4][4] __attribute__((aligned(16)));
@@ -49,7 +49,7 @@ void ovl_09206_4078(P8Task *task) {
     finalWeight = work->blend.finalWeight;
     overlayWeight = work->blend.overlayWeight;
     effect_get_light_color_mtx(m_D0);
-    fn_01b02960();
+    effect_gs_set_test_tex1_zbuf_clamp();
 
     s7 = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(s7, -1, 15360);
@@ -58,7 +58,7 @@ void ovl_09206_4078(P8Task *task) {
     Ch_TextureLoadClut(s7, -1);
     sceVu0UnitMatrix(m_90);
     mtx_rot_zxy(m_90, work->poses[1].rotation.f);
-    fn_01b02b30(s7, D_01B0C890, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
+    mesh_draw_two_pass(s7, D_01B0C890, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
 
     s7 = effect_target_get_handle(1);
     Ch_TextureSetImageBase(s7, -1, 15360);
@@ -67,7 +67,7 @@ void ovl_09206_4078(P8Task *task) {
     Ch_TextureLoadClut(s7, -1);
     sceVu0UnitMatrix(m_90);
     mtx_rot_zxy(m_90, work->poses[2].rotation.f);
-    fn_01b02b30(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);
-    fn_01b02b30(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
+    mesh_draw_two_pass(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);
+    mesh_draw_two_pass(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
     effect_gs_restore_test_zbuf();
 }

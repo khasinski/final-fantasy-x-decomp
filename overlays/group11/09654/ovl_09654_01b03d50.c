@@ -13,7 +13,7 @@ extern Scene9654 *g_ptr_db20;
 extern void effect_chr_load_start(s32 a0);
 extern s32 zanmato_target_can_slice(s32 a0);
 
-void ovl_09654_01b03d50(void)
+void zanmato_short_load_props_check_slice(void)
 {
     s32 flag = 1;
     s32 arg = 0;

@@ -8,7 +8,7 @@ extern void effect_target_set_org_mtx(int, int);
 extern void effect_target_play_foot_se(int, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 
-void func_01B05658(ParticleModel *model)
+void hellfire_target_impact_cb(ParticleModel *model)
 {
     int index = model->arg.value;
     ParticleTarget *target = &D_01B0E828->targets[index];

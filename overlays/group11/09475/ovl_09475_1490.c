@@ -12,12 +12,12 @@ extern u8 *D_01B0A06C;
 extern u8 D_01B91140[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void func_01B01700(void);
+extern void kozuka_init_state(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
 extern void animated_particle_pool_init(void *, s32);
 
-s32 func_01B01490(void) {
+s32 kozuka_scene_start(void) {
     u8 *base = D_01B91140;
     P8PppMgr *t;
     SceneTask *p;
@@ -34,17 +34,17 @@ s32 func_01B01490(void) {
     t->cfg = P8ParticleConfig(&D_01B0FCB0, 0);
     particle_mgr_init(t, D_01B00040, base, 0x40000);
 
-    func_01B01700();
+    kozuka_init_state();
     effect_script_start(&D_01B09F68, D_01B00508);
     effect_set_map_color_mod(1);
 
-    p = effect_task_alloc(func_01B015D0);
+    p = effect_task_alloc(kozuka_script_task);
     p->unk18 = 1;
     effect_task_enqueue(p);
 
     animated_particle_pool_init(base + 0x1F0000, 0x400);
 
-    p = effect_task_alloc(func_01B01698);
+    p = effect_task_alloc(kozuka_particle_task);
     p->unk18 = 2;
     effect_task_enqueue(p);
 

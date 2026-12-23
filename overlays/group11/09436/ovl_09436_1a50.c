@@ -11,9 +11,9 @@ extern u8 *D_01B09358;
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float angle_unwrap_signed(float, float);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern void func_01B01998(void);
+extern void energy_rain_charge_orb_start(void);
 
-void func_01B01A50(EffectScript *a0) {
+void energy_rain_backflip_step(EffectScript *a0) {
     u8 *s = D_01B09358;
     s32 rem;
     float t;
@@ -47,7 +47,7 @@ void func_01B01A50(EffectScript *a0) {
     effect_target_make_scale_rot_mtx(-1, s + 0xD10, s + 0xF50);
 
     if (*(s32 *)(s + 0x54B4) == 10) {
-        func_01B01998();
+        energy_rain_charge_orb_start();
     }
     if (*(s32 *)(s + 0x54B4) <= 0) {
         copy_vec(dst, p1);

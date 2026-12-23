@@ -1,13 +1,13 @@
 #include "common.h"
 
 extern float D_01B009F4[];
-extern void func_01B044F8(float *);
+extern void dark_hellfire_ground_cam_local(float *);
 
-void func_01B04550(void)
+void dark_hellfire_cam_target_y28(void)
 {
     float v[4];
 
-    func_01B044F8(v);
+    dark_hellfire_ground_cam_local(v);
     D_01B009F4[0] = v[0];
     D_01B009F4[1] = -28.0f;
     D_01B009F4[2] = v[2];

@@ -2,7 +2,7 @@
 
 int MsGetChrFly(int);
 
-int func_01B011D0(int i)
+int effect_target_is_flying(int i)
 {
     return MsGetChrFly(effect_target_get_chr_id(i));
 }

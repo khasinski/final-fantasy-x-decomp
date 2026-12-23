@@ -3,14 +3,14 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void func_01B07CF0(void *);
+extern void ego_death_subpart_task(void *);
 extern void func_01B09FD0(void *);
 extern void func_01B0A1C8(void *);
-extern void func_01B07C60(void *, void *);
+extern void ego_death_sprite_batch_start(void *, void *);
 
 extern u8 D_01B009E0[];
 
-void func_01B07EC8(u8 *a0, void *a1, u8 *a2) {
+void ego_death_subpart_start(u8 *a0, void *a1, u8 *a2) {
     float mat[16];
     union {
         Args6 p;
@@ -21,7 +21,7 @@ void func_01B07EC8(u8 *a0, void *a1, u8 *a2) {
     } arg;
     Args6 *p = &arg.p;
 
-    p->b = (void *)func_01B07CF0;
+    p->b = (void *)ego_death_subpart_task;
     arg.p.a = a0;
     arg.p.c = a0;
     EgoTask_init(p);
@@ -66,7 +66,7 @@ void func_01B07EC8(u8 *a0, void *a1, u8 *a2) {
     arg.p.a = a1;
     func_01B0A1C8(p);
 
-    func_01B07C60(a0 + 0x210, a1);
+    ego_death_sprite_batch_start(a0 + 0x210, a1);
 
     *(void **)(a0 + 0x10A0) = a1;
     *(float *)(a0 + 0x28) = *(float *)(a0 + 0x50);

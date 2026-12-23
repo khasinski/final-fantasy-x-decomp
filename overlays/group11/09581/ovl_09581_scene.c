@@ -28,16 +28,16 @@ extern char D_01B01328[];
 extern void *g_pppPacketPtr;
 
 int func_01B00F88(char *fmt, ...);
-void func_01B01028(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
-void func_01B007B8(void);
+void home_pyreflies_lerp_origin(void);
 
-int func_01B00BD8(int a)
+int home_pyreflies_init(int a)
 {
     u8 *base;
     HeapCfg *c;
 
-    func_01B007B8();
+    home_pyreflies_lerp_origin();
     func_01B00F88(D_01B01328);
     base = D_01B2D720;
     D_01B0052C = base;
@@ -51,7 +51,7 @@ int func_01B00BD8(int a)
     pppInitEnv(&D_01B00540, D_01B0053C, D_01B0052C, 0x80000);
     c = D_01B0053C;
     BindParticleResources(&D_01B00540, c);
-    func_01B01028(&D_01B00698, D_01B004D0, 2);
+    timed_effect_ring_init(&D_01B00698, D_01B004D0, 2);
     return 1;
 }
 
@@ -65,7 +65,7 @@ int func_01B00CF8(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00D00
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00520
 #define SHARED_S2 D_01B00524
 #define SHARED_S3 D_01B00534
@@ -83,10 +83,10 @@ extern char D_01B01338[];
 extern char D_01B01340[];
 int func_01B00FE0(char *fmt, ...);
 void func_01B01020(int, int);
-int func_01B010D8(TtRing *r);
-int func_01B01230(TtRing *r);
+int timed_effect_ring_update(TtRing *r);
+int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B00DB8(void)
+int home_pyreflies_update(void)
 {
     /* DEBT(PADDING): unused local matching original 0x30 stack frame. */
     int pad[4];
@@ -101,10 +101,10 @@ int func_01B00DB8(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B01020(0x820, 0x80E);
         func_01B00FE0(D_01B01338, D_01B00698.frame);
-        func_01B010D8(&D_01B00698);
+        timed_effect_ring_update(&D_01B00698);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B01230(&D_01B00698);
+        timed_effect_ring_end_quiet(&D_01B00698);
         func_01B00F88(D_01B01340, D_01B00694);
         MsEffectTerminate(D_01B00534);
         return 1;

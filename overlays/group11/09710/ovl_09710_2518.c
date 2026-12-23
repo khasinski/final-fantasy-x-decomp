@@ -16,9 +16,9 @@ extern u8 g_pppWorldViewMatrix;
 extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
-extern void func_01B01628(void *, int, float, float);
+extern void lake_build_surface_mtx_bone3(void *, int, float, float);
 
-#define SHARED_FN func_01B02518
+#define SHARED_FN macalania_spring3_s2_ripple_update
 #define SHARED_S1 D_01B00CC0
 #include "shared/func_01B02518_09710.inc.c"
 #undef SHARED_FN

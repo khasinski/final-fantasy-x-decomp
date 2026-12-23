@@ -8,16 +8,16 @@ typedef struct Ovl09645Work1 {
 } Ovl09645Work1;
 
 
-void func_01B06780(void *);
+void unused_anima_summon_camera_task(void *);
 void EgoTask_init(void *);
 void EgoTaskTag_push_back(void *);
 
-void func_01B07090(Ovl09645Work1 *a0)
+void unused_anima_summon_camera_start(Ovl09645Work1 *a0)
 {
     void *args[3];
 
     args[0] = a0;
-    args[1] = func_01B06780;
+    args[1] = unused_anima_summon_camera_task;
     args[2] = a0;
     EgoTask_init(args);
 

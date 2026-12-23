@@ -22,7 +22,7 @@ extern void ego_effect_start_task(void *);
 static __inline__ void call_f608(void *a) { void *m[1]; m[0] = a; EgoTaskTag_init(m); }
 static __inline__ void call_55b8(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; func_01B055B8(m); }
 
-int func_01B03260(void)
+int blast_punch_init(void)
 {
     HeapCfg *v0;
 

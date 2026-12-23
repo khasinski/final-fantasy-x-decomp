@@ -6,7 +6,7 @@ extern HeapMgr D_01B00878;
 extern u8 D_01B00AC0[];
 
 
-int func_01B023B0(Slot80 *s0)
+int death_portal_part0_init(Slot80 *s0)
 {
     HeapCfg *cfg = D_01B00874;
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);

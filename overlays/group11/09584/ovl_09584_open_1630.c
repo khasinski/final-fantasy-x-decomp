@@ -9,7 +9,7 @@ extern char D_01B02810[];
 
 int func_01B023F0(char *, ...);
 
-int func_01B01630(Slot80 *p)
+int seymour_pyrefly_swarm_init(Slot80 *p)
 {
     int idx;
 

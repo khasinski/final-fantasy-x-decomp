@@ -36,8 +36,8 @@ typedef struct {
 extern u8 D_01B00040[];
 extern u8 D_01B006A8[];
 extern const P8MotCmd D_01B00700[];
-extern void D_01B00DF0(P8Task *);
-extern void D_01B00E80(P8Task *);
+extern void voodoo_main_task(P8Task *);
+extern void voodoo_doll_task(P8Task *);
 extern P8Motion D_01B056C8;
 extern u8 *D_01B056E8;
 extern Work09319_09319_0b50 *D_01B056EC;
@@ -49,8 +49,8 @@ extern u8 *D_01B05C04;
 extern Oef2Hdr D_01B0B310;
 extern u8 D_01B93040[];
 
-extern void func_01B01200(void);
-extern void func_01B01318(void);
+extern void voodoo_spawn_clone(void);
+extern void voodoo_set_clone_scale(void);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, Vec4 *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -60,7 +60,7 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, ObjEff *, int, float, int, int, void *);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-int ovl_09319_0b50(void)
+int voodoo_scene_init(void)
 {
     float mat[16];
     Vec4 v40;
@@ -115,16 +115,16 @@ int ovl_09319_0b50(void)
     __asm__("" : "+f"(ang) : "m"(w->w08), "m"(w->w0C), "m"(w->w108));
     w->f04 = ang;
     w->w10C = 50;
-    func_01B01200();
-    func_01B01318();
+    voodoo_spawn_clone();
+    voodoo_set_clone_scale();
     {
         P8SoundFollower *sub = &w->subA0;
         effect_sound_follower_start(sub, &D_01B0B310, D_01B006A8, 1);
         sub->target = -1;
     }
     effect_motion_seq_init(-1, &D_01B056C8, D_01B00700);
-    effect_task_enqueue(effect_task_alloc(D_01B00E80));
-    t = effect_task_alloc(D_01B00DF0);
+    effect_task_enqueue(effect_task_alloc(voodoo_doll_task));
+    t = effect_task_alloc(voodoo_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

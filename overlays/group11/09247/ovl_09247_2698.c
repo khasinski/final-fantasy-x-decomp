@@ -7,7 +7,7 @@ typedef struct {
     u8 *f4;
 } Arg2698;
 
-void func_01B02698(Arg2698 *arg) {
+void meteor_decal_wait_task(Arg2698 *arg) {
     u8 *s = arg->f4;
 
 loop:

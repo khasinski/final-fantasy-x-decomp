@@ -86,7 +86,7 @@
     "discovered_code_bytes": 476,
     "functions": 1,
     "syms": {
-      "func_01B07FD8": "0x01B07FD8",
+      "ballistic_solve_time": "0x01B07FD8",
       "vu0_vec3_length_xz": "0x01B08A00",
       "vu0_vec3_sub": "0x01B08A60",
       "EgoNode_attach": "0x01B08AA0",
@@ -98,7 +98,7 @@
         "text_start": "0x01B08458",
         "text_end": "0x01B08634",
         "syms": {
-          "func_01B07FD8": "0x01B07FD8",
+          "ballistic_solve_time": "0x01B07FD8",
           "vu0_vec3_length_xz": "0x01B08A00",
           "vu0_vec3_sub": "0x01B08A60",
           "EgoNode_attach": "0x01B08AA0",
@@ -110,7 +110,7 @@
         "text_start": "0x01B084E8",
         "text_end": "0x01B086C4",
         "syms": {
-          "func_01B07FD8": "0x01B08068",
+          "ballistic_solve_time": "0x01B08068",
           "vu0_vec3_length_xz": "0x01B08A90",
           "vu0_vec3_sub": "0x01B08AF0",
           "EgoNode_attach": "0x01B08B30",
@@ -232,7 +232,7 @@
       "D_01B00E90": "0x01B00E90",
       "D_01B016D8": "0x01B016D8",
       "D_01B016DC": "0x01B016DC",
-      "func_01B02188": "0x01B02188",
+      "seed_cannon_shot_start": "0x01B02188",
       "EgoListItm_unlink": "0x01B0E388"
     }
   },

@@ -70,8 +70,8 @@ extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
 extern float Ch_GetDataScale(P1Chr *);
 
-extern void func_01B03F40(DrawCtx_09470_4bb0 *);
-extern void func_01B04B68(EgoChrOvr **);
+extern void EgoChrOvr_draw_mdc(DrawCtx_09470_4bb0 *);
+extern void EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoNode_detach(EgoChrOvr **);
 
 typedef struct {
@@ -119,7 +119,7 @@ static __inline__ DrawFrame_09470_4bb0 *draw_frame(DrawFrame_09470_4bb0 *frame)
         sceVu0ApplyMatrix(row, fm->mtx, row);                                                          \
     }
 
-void func_01B04BB0(Visitor_09470_4bb0 *visitor)
+void EgoChrOvr_visit(Visitor_09470_4bb0 *visitor)
 {
     DrawFrame_09470_4bb0 frame;
     EgoChrOvr *root = visitor->node;
@@ -226,11 +226,11 @@ void func_01B04BB0(Visitor_09470_4bb0 *visitor)
     f98 = node->f98 * scale * 10.0f;
     frame.ctx.matrix = frame.mtx;
     frame.ctx.f50 = f94 + f98;
-    func_01B03F40(&frame.ctx);
+    EgoChrOvr_draw_mdc(&frame.ctx);
     if (node->flags & 0x10) {
         frame.arg1 = node;
         EgoNode_detach(&frame.arg1);
         frame.arg2 = node;
-        func_01B04B68(&frame.arg2);
+        EgoChrOvr_cleanup(&frame.arg2);
     }
 }

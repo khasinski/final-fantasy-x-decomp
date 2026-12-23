@@ -9,7 +9,7 @@ extern HeapMgr D_01B007B8;
 extern float D_01B00A00[4];
 
 
-int func_01B03B90(Slot80 *p)
+int reaper_aura_part2_init(Slot80 *p)
 {
     HeapCfg *cfg = D_01B007B0;
     DISC_WORD(PppPdt) *arr = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);

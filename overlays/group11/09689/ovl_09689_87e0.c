@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void func_01B086C8(void *);
+extern void ego_death_burst_spawner_task(void *);
 
 extern u8 D_01B009E0[];
 
@@ -12,7 +12,7 @@ typedef struct {
     void *c;
 } Args3_09689_87e0;
 
-void func_01B087E0(u8 *a0, void *a1) {
+void ego_death_burst_spawner_start(u8 *a0, void *a1) {
     float mat[16];
     float vec[4];
     Args3_09689_87e0 arg;
@@ -21,7 +21,7 @@ void func_01B087E0(u8 *a0, void *a1) {
 
     {
         Args3_09689_87e0 *p = &arg;
-        p->b = (void *)func_01B086C8;
+        p->b = (void *)ego_death_burst_spawner_task;
         arg.a = a0 + 0x10;
         arg.c = a0;
         EgoTask_init(p);

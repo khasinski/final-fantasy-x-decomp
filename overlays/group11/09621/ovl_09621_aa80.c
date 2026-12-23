@@ -8,7 +8,7 @@ typedef struct {
     s32 flag;
 } ArgAA80;
 
-void func_01B0AA80(ArgAA80 *arg) {
+void EgoBgValL_start_color_fade(ArgAA80 *arg) {
     float sp[4];
     u8 *s0 = arg->obj;
 

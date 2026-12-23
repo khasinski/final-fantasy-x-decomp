@@ -13,7 +13,7 @@ extern void vec3_add_rotated_offset(float *, void *, float *);
 #define DIFFERENCE(dst, left, right) \
     OVL_SUB_XYZ(dst, left, right)
 
-void func_01B08448(void)
+void zanmato_compute_target_depth_anchors(void)
 {
     float matrix[4][4];
     float relative[4], world[4], rotation[4], displacement[4];

@@ -24,7 +24,7 @@
       "D_01B097B0": "0x01B097B0",
       "D_01B0F2B0": "0x01B0F2B0",
       "D_01BCAB40": "0x01BCAB40",
-      "func_01B018A8": "0x01B018A8",
+      "effect_build_target_mdc_vram_3c00": "0x01B018A8",
       "effect_target_get_yaw": "0x01B02550",
       "effect_target_get_pos": "0x01B02678",
       "effect_set_party_visible": "0x01B03628",
@@ -55,7 +55,7 @@
     "syms": {
       "D_01B096E0": "0x01B096E0",
       "D_01B097A8": "0x01B097A8",
-      "func_01B01928": "0x01B01928",
+      "metamorphosis2_uv_shell_task": "0x01B01928",
       "effect_task_alloc": "0x01B04C38",
       "effect_task_enqueue": "0x01B04E00",
       "particle_mgr_start": "0x01B04F98",
@@ -101,7 +101,7 @@
       "effect_gs_set_overlay_blend_state": "0x01B00C88",
       "effect_target_get_handle": "0x01B024C0",
       "effect_target_get_root_mtx": "0x01B02BC8",
-      "func_01B00E58": "0x01B00E58",
+      "mesh_draw_animated_uv": "0x01B00E58",
       "effect_gs_restore_test_zbuf": "0x01B00D68"
     }
   },

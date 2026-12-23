@@ -809,7 +809,7 @@
     "syms": {
       "D_01B0A508": "0x01B0A508",
       "D_01B0A5F0": "0x01B0A5F0",
-      "func_01B02C90": "0x01B02C90",
+      "blitz_ace_track_ball_opt6_once": "0x01B02C90",
       "particle_mgr_start": "0x01B063E8"
     }
   },
@@ -834,9 +834,9 @@
       "D_01B0A5F8": "0x01B0A5F8",
       "D_01B12470": "0x01B12470",
       "D_01C00A80": "0x01C00A80",
-      "func_01B01C18": "0x01B01C18",
-      "func_01B01D00": "0x01B01D00",
-      "func_01B01D98": "0x01B01D98",
+      "blitz_ace_script_task": "0x01B01C18",
+      "blitz_ace_particle_task": "0x01B01D00",
+      "blitz_ace_init_state": "0x01B01D98",
       "effect_set_map_color_mod": "0x01B058F8",
       "effect_task_alloc": "0x01B06088",
       "effect_task_enqueue": "0x01B06250",
@@ -862,7 +862,7 @@
       "D_01B0A5D0": "0x01B0A5D0",
       "D_01B0A5F0": "0x01B0A5F0",
       "D_01B0A5F8": "0x01B0A5F8",
-      "func_01B01E58": "0x01B01E58",
+      "blitz_ace_cleanup": "0x01B01E58",
       "effect_motion_seq_update": "0x01B05568",
       "effect_task_free": "0x01B06108",
       "shape_draw_work_reset": "0x01B07770",
@@ -902,7 +902,7 @@
       "D_01B0A5E4": "0x01B0A5E4",
       "D_01B0A5F0": "0x01B0A5F0",
       "D_01B12470": "0x01B12470",
-      "func_01B00FD0": "0x01B00FD0",
+      "effect_overdrive_slot_reset": "0x01B00FD0",
       "effect_target_get_yaw": "0x01B039A0",
       "effect_target_get_pos": "0x01B03AC8",
       "effect_sound_stream_cue": "0x01B05A18"
@@ -956,7 +956,7 @@
     "syms": {
       "D_01B0A508": "0x01B0A508",
       "D_01B0A5F0": "0x01B0A5F0",
-      "func_01B024F0": "0x01B024F0",
+      "blitz_ace_track_caster_opt8_once": "0x01B024F0",
       "particle_mgr_start": "0x01B063E8"
     }
   },
@@ -1016,7 +1016,7 @@
     "syms": {
       "D_01B0A508": "0x01B0A508",
       "D_01B0A5F0": "0x01B0A5F0",
-      "func_01B02A60": "0x01B02A60",
+      "blitz_ace_speedlines_update": "0x01B02A60",
       "effect_target_get_handle": "0x01B03910",
       "effect_target_get_weapon_handle": "0x01B03948",
       "particle_mgr_start": "0x01B063E8"
@@ -1035,7 +1035,7 @@
       "effect_apply_damage_all": "0x01B06988",
       "D_01B0A508": "0x01B0A508",
       "D_01B0A5F0": "0x01B0A5F0",
-      "func_01B02F78": "0x01B02F78",
+      "blitz_ace_ball_shot_sparks_emit": "0x01B02F78",
       "effect_target_is_flying": "0x01B04408",
       "effect_target_set_visible": "0x01B04790",
       "particle_mgr_start": "0x01B063E8",
@@ -1142,7 +1142,7 @@
     "syms": {
       "D_01B0A5F0": "0x01B0A5F0",
       "D_01B0A508": "0x01B0A508",
-      "D_01B02D88": "0x01B02D88",
+      "blitz_ace_ball_trail_track": "0x01B02D88",
       "particle_mgr_free": "0x01B06858",
       "effect_target_is_flying": "0x01B04408",
       "effect_target_get_pos": "0x01B03AC8",

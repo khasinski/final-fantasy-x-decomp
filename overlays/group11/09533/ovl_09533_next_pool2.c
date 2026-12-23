@@ -1,14 +1,14 @@
 #define ANIM_PART_POOL_EXT_DRAW_ANIM particle_anim_draw_zbias
-#define ANIM_PART_POOL_EXT_SPAWN_ONE func_01B02ED8
-#define ANIM_PART_POOL_EXT_RESET_ONE func_01B02F38
+#define ANIM_PART_POOL_EXT_SPAWN_ONE anim_particle_spawn
+#define ANIM_PART_POOL_EXT_RESET_ONE anim_particle_reset
 #define ANIM_PART_POOL_EXT_STEP_ONE particle_anim_step
 
-#define ANIM_PART_POOL_FN_SET_ALPHA func_01B03148
-#define ANIM_PART_POOL_FN_INIT func_01B03150
-#define ANIM_PART_POOL_FN_UPDATE func_01B031C8
-#define ANIM_PART_POOL_FN_ALLOC func_01B03300
-#define ANIM_PART_POOL_FN_DRAW func_01B03360
-#define ANIM_PART_POOL_FN_SET_FORCES func_01B03438
-#define ANIM_PART_POOL_FN_COUNT_ACTIVE func_01B034A0
+#define ANIM_PART_POOL_FN_SET_ALPHA anim_particle_set_alpha
+#define ANIM_PART_POOL_FN_INIT anim_particle_pool_init
+#define ANIM_PART_POOL_FN_UPDATE anim_particle_pool_update
+#define ANIM_PART_POOL_FN_ALLOC anim_particle_pool_alloc
+#define ANIM_PART_POOL_FN_DRAW anim_particle_pool_draw
+#define ANIM_PART_POOL_FN_SET_FORCES anim_particle_pool_set_forces
+#define ANIM_PART_POOL_FN_COUNT_ACTIVE anim_particle_pool_count_active
 
 #include "../../animated_particle_pool.inc.c"

@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 
-s32 func_01B00F80(s32 a0) {
+s32 effect_chr_get_team_side(s32 a0) {
     s32 cnt1;
     s32 cnt2;
     s8 *p1;

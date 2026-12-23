@@ -11,10 +11,10 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B01718(void);
+extern void hellfire_build_arena_bounds(void);
 extern void func_01B01968(void);
 
-void func_01B015F8(void) {
+void dark_hellfire_init_arena_layout(void) {
     float sp0[4];
     float sp10[4];
     float sp20[4];
@@ -44,6 +44,6 @@ void func_01B015F8(void) {
     scene->updateTask = 0;
     scene->finished = 0;
     D_01B0BC8C = 1;
-    func_01B01718();
+    hellfire_build_arena_bounds();
     func_01B01968();
 }

@@ -9,29 +9,29 @@ extern char D_01B01B60[];
 
 #include "../../types/TtVec.h"
 
-void func_01B01230(float *m)
+void mtx_normalize_3x3(float *m)
 {
     sceVu0Normalize(m, m);
     sceVu0Normalize(m + 4, m + 4);
     sceVu0Normalize(m + 8, m + 8);
 }
 
-void func_01B01270(void *chr, int bone, float *m)
+void chr_get_elem_mtx_normalized(void *chr, int bone, float *m)
 {
     Ch_ElemGetMatrix(chr, bone, m);
-    func_01B01230(m);
+    mtx_normalize_3x3(m);
 }
-void func_01B01298(float *dst, float *src)
+void mtx_copy_z_axis(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B012A0(float *v)
+void vec3_random_unit(float *v)
 {
     OVL_VEC3_RANDOM_UNIT_BODY(v);
 }
 
-void func_01B01370(float *m, float scale)
+void mtx_make_scale_uniform(float *m, float scale)
 {
     sceVu0UnitMatrix(m);
     m[10] = scale;
@@ -39,7 +39,7 @@ void func_01B01370(float *m, float scale)
     m[0] = scale;
 }
 
-void func_01B013B0(float *a, float *b)
+void vec4_swap(float *a, float *b)
 {
     float tmp[4];
 
@@ -48,19 +48,19 @@ void func_01B013B0(float *a, float *b)
     sceVu0CopyVector(b, tmp);
 }
 
-#define SHARED_FN func_01B01400
+#define SHARED_FN mtx_look_dir
 #define SHARED_S1 D_01B01B40
 #include "shared/func_01B01DC8_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-#define SHARED_FN func_01B014F8
+#define SHARED_FN mtx_look_at
 #define SHARED_S1 D_01B01B40
 #include "shared/func_01B01EC0_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-float func_01B01618(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
@@ -98,7 +98,7 @@ void func_01B01778(void)
 void func_01B01780(void) {}
 void func_01B01788(void) {}
 
-#define SHARED_FN func_01B01790
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B016D8
 #define SHARED_S2 D_01B01B50
 #define SHARED_S3 func_01B01708
@@ -108,12 +108,12 @@ void func_01B01788(void) {}
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B01840(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01998
+#define SHARED_FN timed_effect_ring_end
 #define SHARED_S1 func_01B016D8
 #define SHARED_S2 D_01B01B60
 #define SHARED_S3 func_01B01708

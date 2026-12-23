@@ -60,7 +60,7 @@ typedef struct {
     s32 w1C;
 } Call8;
 
-extern void func_1B04860(Call1 *);
+extern void EgoChrOvr_restore_chr(Call1 *);
 extern void func_1B0B078(Call1 *);
 extern void func_1B0AFD0(Call1 *);
 extern void func_1B0A500(Call1 *);
@@ -76,15 +76,15 @@ extern void func_1B06128(Call2 *);
 extern void func_1B0A408(Call2 *);
 extern void func_1B06470(Call2 *);
 extern void func_1B0AF80(Call6_09470 *);
-extern void func_1B04AA8(Call4 *);
-extern void func_1B048E0(Call8 *);
-extern void func_1B04A90(Call1 *);
+extern void EgoChrOvr_init(Call4 *);
+extern void EgoChrOvr_build_mdc(Call8 *);
+extern void EgoChrOvr_enable(Call1 *);
 
 extern u8 D_01B00880;
 extern u8 D_01B00610;
 extern u8 D_01B008B8;
 
-void ovl_09470_34e8(Arg34E8 *s4)
+void vitality_chr_aura_task(Arg34E8 *s4)
 {
     Obj34E8 *s3 = s4->p04;
 
@@ -103,7 +103,7 @@ retry:
         {
             Call1 c;
             c.p00 = s3->sub20;
-            func_1B04860(&c);
+            EgoChrOvr_restore_chr(&c);
         }
         s3->w18++;
     case 10001:
@@ -150,7 +150,7 @@ retry:
     s3->w1C--;
 }
 
-void ovl_09470_3628(Obj34E8 *s0, void *s2, void *s7, void *fp)
+void vitality_chr_aura_start(Obj34E8 *s0, void *s2, void *s7, void *fp)
 {
     register u8 *s1 __asm__("$17"); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *s6 = s0->sub140;
@@ -171,7 +171,7 @@ void ovl_09470_3628(Obj34E8 *s0, void *s2, void *s7, void *fp)
 
     u.c3.p00 = s0;
     u.c3.p08 = s0;
-    u.c3.p04 = ovl_09470_34e8;
+    u.c3.p04 = vitality_chr_aura_task;
     EgoTask_init(&u.c3);
 
     u.c2.p00 = &D_01B00880;
@@ -216,7 +216,7 @@ void ovl_09470_3628(Obj34E8 *s0, void *s2, void *s7, void *fp)
     u.c4.p04 = &D_01B008B8;
     u.c4.p08 = s2;
     u.c4.p0C = s6;
-    func_1B04AA8(&u.c4);
+    EgoChrOvr_init(&u.c4);
 
     u.c8.p00 = s3;
     u.c8.p04 = s7;
@@ -226,10 +226,10 @@ void ovl_09470_3628(Obj34E8 *s0, void *s2, void *s7, void *fp)
     u.c8.w14 = 1;
     u.c8.w18 = 0;
     u.c8.w1C = 1;
-    func_1B048E0(&u.c8);
+    EgoChrOvr_build_mdc(&u.c8);
 
     c1.p00 = s3;
-    func_1B04A90(&c1);
+    EgoChrOvr_enable(&c1);
 
     s0->w18 = 0;
 }

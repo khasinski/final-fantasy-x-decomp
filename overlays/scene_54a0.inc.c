@@ -41,7 +41,7 @@ typedef struct {
     } u1C;
 } Msg54A0;
 
-extern u8 D_01B04EB8[];
+extern u8 energy_ray_beam_damage_task[];
 extern u8 D_01B05310[];
 extern u8 D_01B00A60[];
 extern u8 D_01B00A78[];
@@ -60,8 +60,8 @@ extern void EgoTaskTag_push_back(void *);
 extern void func_01B0FC38(void *);
 extern void func_01B107A0(void *);
 extern void func_01B12030(void *);
-extern void func_01B0A618(void *);
-extern void func_01B09968(void *);
+extern void EgoLzrMv_init_with_mdc(void *);
+extern void EgoLzr_init(void *);
 extern void sceVu0CopyVector(void *, void *);
 extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern s32 MsRnd(void);
@@ -100,7 +100,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
     p = &u.m;
     *(void *volatile *)&sp.a1 = a1;
     s5_val = 1;
-    p->p04 = D_01B04EB8;
+    p->p04 = energy_ray_beam_damage_task;
     s3_400 = s1->sub400;
     {
         void *v0_418;
@@ -187,7 +187,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
             *(void *volatile *)&u.m.u1C.p = a2_a40;
             u.m.p00 = v0_430;
             u.m.p14 = c_3_0;
-            func_01B0A618(p);
+            EgoLzrMv_init_with_mdc(p);
         }
     }
 
@@ -222,7 +222,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         u.m.p14 = r9;
         u.m.p10 = v1_540;
         u.m.u1C.i = v0_fl;
-        func_01B09968(p);
+        EgoLzr_init(p);
     }
 
     s1->w2B30 = ((MsRnd() % 20) << 14) / 90;

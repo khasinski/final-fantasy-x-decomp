@@ -16,7 +16,7 @@ extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void EgoListItm_unlink(void *msg);
 extern int fn_sys_1bb3f0(void *a0, void *a1, int *a2, int *a3, int *a4);
 extern float fn_sys_1aced8(void);
-extern void fn_ovl_2ad0(void *a0, void *a1, float farg);
+extern void water_fury_ego_scene_init(void *a0, void *a1, float farg);
 extern int fn_sys_1ce1a8(void *a0);
 extern void fn_sys_1ce2f0(void *a0, int a1);
 extern void fn_sys_1cdd38(void *a0);
@@ -108,7 +108,7 @@ void ovl_09485_p6_2d78(void **arg) {
                 if (r < ctx->probs[dummy]) break;
                 r -= ctx->probs[dummy];
             }
-            fn_ovl_2ad0(ctx->slots[i], b10->items[dummy],
+            water_fury_ego_scene_init(ctx->slots[i], b10->items[dummy],
                         (fn_sys_1aced8() - 0.99f) * 0.4f + 0.8f);
             ctx->total -= 1;
             if (ctx->total == 0) {

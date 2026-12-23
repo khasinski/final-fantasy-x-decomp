@@ -22,7 +22,7 @@ extern float D_01B00920[];
 extern float D_01B00960[];
 
 
-void func_01B07788(Ovl9689Ctx *a0)
+void ego_death_sprite_batch_task(Ovl9689Ctx *a0)
 {
     float m0[4][4];
     float m1[4][4];

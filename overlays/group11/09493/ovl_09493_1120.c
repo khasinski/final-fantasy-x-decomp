@@ -25,7 +25,7 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void vec3_distance(void *, void *);
 
-void ovl_09493_1120(void)
+void energy_rain_uw_plan_swim_back(void)
 {
     struct {
         u_long128 sp00;

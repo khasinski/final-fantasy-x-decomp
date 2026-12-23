@@ -2,7 +2,7 @@
 #include "externs.h"
 
 
-void func_01B0BBD8(u8 **arg) {
+void EgoTgts_cleanup(u8 **arg) {
     u8 *s3;
     s32 i;
     u8 *p;

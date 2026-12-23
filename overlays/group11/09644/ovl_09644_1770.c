@@ -9,7 +9,7 @@ extern Ovl09644Work_1770 *D_01B08A90;
 
 extern void effect_task_free(void *);
 
-void ovl_09644_1770(void)
+void yojimbo_summon_petals_loop_stop(void)
 {
     Ovl09644Work_1770 *s0 = D_01B08A90;
 

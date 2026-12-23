@@ -15,7 +15,7 @@ extern char D_01B046C8[];
 
 extern int TkGetControlerHist(s32, s32, s32);
 
-void func_01B02000(float *pos, s32 *ang, float *scl) {
+void effect_debug_pad_transform_ctrl(float *pos, s32 *ang, float *scl) {
     float d00[4];
     s32 d10[4];
     float d20[4];

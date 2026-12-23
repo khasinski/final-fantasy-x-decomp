@@ -8,9 +8,9 @@ extern void *D_01B00470[];
 extern void *D_01B00338[];
 extern int D_01B0A7B8;
 
-extern void func_01B0C268(int, float);
+extern void scan_draw_layered_blur(int, float);
 
-int func_01B0AEA0(void)
+int scan_blur_fade_step(void)
 {
     if (D_01B00350 == 0) {
         if (D_01B0A9E0 >= 6) {
@@ -25,7 +25,7 @@ int func_01B0AEA0(void)
             D_01B00348 = 0.0f;
         }
     }
-    func_01B0C268(D_01B0A7B0, D_01B00348);
+    scan_draw_layered_blur(D_01B0A7B0, D_01B00348);
     if (D_01B00350 != 0) {
         int i;
         for (i = 0; i < D_01B00468; i++) {

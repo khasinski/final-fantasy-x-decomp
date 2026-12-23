@@ -15,7 +15,7 @@ struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 void sceVu0MulMatrix(void *, void *, void *);
 
-int func_01B01B60(Slot80 *p)
+int geosgano_absorb_init(Slot80 *p)
 {
     func_01B03858(D_01B044A8, D_01B01258);
     g_PppCurrentHeapMgr = &D_01B00880;
@@ -33,7 +33,7 @@ int func_01B01B60(Slot80 *p)
     return 1;
 }
 
-int func_01B01C18(Slot80 *p)
+int geosgano_absorb_update(Slot80 *p)
 {
     int cnt;
 

@@ -14,7 +14,7 @@ struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 void sceVu0MulMatrix(void *, void *, void *);
 
-int func_01B015C0(Slot80 *p)
+int macalania_spring2_swim_init(Slot80 *p)
 {
     func_01B02170(D_01B025F8, D_01B00A90);
     g_PppCurrentHeapMgr = &D_01B00658;
@@ -32,7 +32,7 @@ int func_01B015C0(Slot80 *p)
     return 1;
 }
 
-int func_01B01670(Slot80 *p)
+int macalania_spring2_swim_update(Slot80 *p)
 {
     Ch_ElemGetPos(D_01B00A94, 7, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.position.y = D_01B0062C;

@@ -18,12 +18,12 @@ typedef struct {
 
 extern Ovl09493Work_13a0 *D_01B08E28;
 
-extern void func_01B012E8(void);
+extern void energy_rain_charge_orb_start(void);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float angle_unwrap_signed(float, float);
 
-void ovl_09493_13a0(EffectScript *arg)
+void energy_rain_uw_swim_back_step(EffectScript *arg)
 {
     Ovl09493Work_13a0 *s2 = D_01B08E28;
     float t;
@@ -47,7 +47,7 @@ void ovl_09493_13a0(EffectScript *arg)
     s2->fF50[1] = ang;
     effect_target_make_scale_rot_mtx(-1, s2->fD10, s2->fF50);
     if (s2->w5720 == 50) {
-        func_01B012E8();
+        energy_rain_charge_orb_start();
     }
     if (s2->w5720 <= 0) {
         MMI_COPY_VEC_A3(s2->fF60, s2->fFA0);

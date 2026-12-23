@@ -2,7 +2,7 @@
 
 void EgoListItm_unlink(void *a0);
 
-void func_01B03E98(CharacterTask *task)
+void passado_chr_glow_task(CharacterTask *task)
 {
     CharacterEffect *s = task->work;
 
@@ -66,7 +66,7 @@ top:
         s->draw.baseLevel += 2;
         if (s->draw.baseLevel == 0x80) {
             CharacterDraw *arg = &s->draw;
-            func_01B05BF8(&arg);
+            EgoChrOvr_restore_chr(&arg);
             s->timer = 2;
             s->state++;
         }

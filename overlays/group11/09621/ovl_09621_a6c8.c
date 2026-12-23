@@ -1,7 +1,7 @@
 #include "ffx/rc_vu0.h"
 #include "../../color_and_scalar_fade.h"
 
-void func_01B0A6C8(ColorAndScalarFade *arg)
+void ego_color_scalar_fade_start(ColorAndScalarFade *arg)
 {
     ColorAndScalarTarget *target = arg->object;
     target->channels.colorRate = arg->colorRate;

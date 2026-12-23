@@ -16,13 +16,13 @@ extern u8 g_pppScreenMatrix;
 extern int g_pppUpdatePaused;
 extern int g_pppPacketPtr;
 
-extern int func_01B05328(void *);
+extern int timed_effect_ring_update(void *);
 
-#define SHARED_FN func_01B04BC0
+#define SHARED_FN reaper_main_update
 #define SHARED_S1 D_01B007AC
 #define SHARED_S2 D_01B007D8
 #define SHARED_S3 D_01B007B4
-#define SHARED_S4 func_01B05328
+#define SHARED_S4 timed_effect_ring_update
 #define SHARED_S5 D_01B032F8
 #define SHARED_S6 D_01B007C0
 #define SHARED_S7 D_01B007C8

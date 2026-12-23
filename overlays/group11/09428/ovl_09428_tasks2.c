@@ -2,19 +2,19 @@
 extern int D_01B00540[];
 extern u8 D_01B00548[];
 extern u8 D_01B01C70[];
-void func_01B00580(W3Task *t);
-void func_01B007D0(W3Task *t);
-void func_01B00818(W3Task *t);
-void func_01B00860(W3Task *t);
-void func_01B00980(W3Task *t);
-void func_01B009C8(W3Task *t);
-void func_01B00A38(W3Task *t);
-void func_01B00A78(W3Task *t);
+void aqua_breath_init_bone4a_seq(W3Task *t);
+void aqua_breath_ready_seq(W3Task *t);
+void aqua_breath_windup_m178_30f_seq(W3Task *t);
+void rcef_seq_spawn_target_waves_wait_motion(W3Task *t);
+void aqua_breath_sustain_m179_60f_seq(W3Task *t);
+void aqua_breath_recover_m180_seq(W3Task *t);
+void aqua_breath_finish_seq(W3Task *t);
+void aqua_breath_task_end_seq(W3Task *t);
 
 int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B01C70, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, D_01B00540, (struct HeapMgr *)D_01B00548);
-    rcefMainCreateTask(&D_00313CB0, func_01B00580);
+    rcefMainCreateTask(&D_00313CB0, aqua_breath_init_bone4a_seq);
     return 0;
 }
 

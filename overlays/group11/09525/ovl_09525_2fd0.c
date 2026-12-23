@@ -49,10 +49,10 @@ extern void op_spr_free(int);
 extern void *op_shape_draw(void *, void *, void *);
 extern void sceVu0CopyMatrix(void *, void *);
 extern void sceVu0UnitMatrix(void *);
-extern void func_01B01E68(void *);
-extern void func_01B02D48(void);
+extern void oef2_cue_tex_and_sound_100(void *);
+extern void salvage_sin_debris_clear(void);
 
-void func_01B02FD0(void)
+void salvage_sin_debris_update_draw(void)
 {
     Part30_09525 *p = D_01B00660;
     WorkC0 *w = (WorkC0 *)op_spr_alloc(0xC0);
@@ -98,13 +98,13 @@ void func_01B02FD0(void)
     op_spr_free(0xC0);
 }
 
-int func_01B031A8(int eff_id)
+int salvage_sin_init(int eff_id)
 {
     D_01B057E0 = eff_id;
     func_00266F40();
     D_01B062A0 = AtelGetCharHandleFromBindPC2(0);
-    func_01B01E68(D_01B65100);
-    func_01B02D48();
+    oef2_cue_tex_and_sound_100(D_01B65100);
+    salvage_sin_debris_clear();
     D_01B0629C = D_01B062A4 = D_01B062A8 = D_01B062B0 = D_01B062B4 = D_01B062B8 = D_01B062BC =
     D_01B062C0 = D_01B062C4 = D_01B062C8 = D_01B062CC = D_01B062D0 = D_01B062D4 = D_01B062D8 =
     D_01B062DC = D_01B062E0 = D_01B062E4 = D_01B062E8 = D_01B062EC = D_01B062F0 = D_01B062F4 =

@@ -532,9 +532,9 @@
     "discovered_code_bytes": 128,
     "functions": 1,
     "syms": {
-      "func_01B03B28": "0x01B03B28",
-      "func_01B03B68": "0x01B03B68",
-      "func_01B03CB0": "0x01B03CB0"
+      "effect_debug_line_pkt_alloc": "0x01B03B28",
+      "effect_debug_line_pkt_free": "0x01B03B68",
+      "effect_debug_emit_line_xy": "0x01B03CB0"
     },
     "container_layouts": [
       {
@@ -542,9 +542,9 @@
         "text_start": "0x01B03DD0",
         "text_end": "0x01B03E50",
         "syms": {
-          "func_01B03B28": "0x01B03B28",
-          "func_01B03B68": "0x01B03B68",
-          "func_01B03CB0": "0x01B03CB0"
+          "effect_debug_line_pkt_alloc": "0x01B03B28",
+          "effect_debug_line_pkt_free": "0x01B03B68",
+          "effect_debug_emit_line_xy": "0x01B03CB0"
         }
       },
       {
@@ -552,9 +552,9 @@
         "text_start": "0x01B050D8",
         "text_end": "0x01B05158",
         "syms": {
-          "func_01B03B28": "0x01B04E30",
-          "func_01B03B68": "0x01B04E70",
-          "func_01B03CB0": "0x01B04FB8"
+          "effect_debug_line_pkt_alloc": "0x01B04E30",
+          "effect_debug_line_pkt_free": "0x01B04E70",
+          "effect_debug_emit_line_xy": "0x01B04FB8"
         }
       }
     ],
@@ -576,9 +576,9 @@
     "functions": 2,
     "syms": {
       "D_01B00F20": "0x01B00F20",
-      "func_01B03B28": "0x01B03B28",
-      "func_01B03B68": "0x01B03B68",
-      "func_01B03B88": "0x01B03B88",
+      "effect_debug_line_pkt_alloc": "0x01B03B28",
+      "effect_debug_line_pkt_free": "0x01B03B68",
+      "effect_debug_emit_line_xyz": "0x01B03B88",
       "vu0_ftoi4_xy": "0x01B03E50"
     },
     "container_layouts": [
@@ -588,9 +588,9 @@
         "text_end": "0x01B04148",
         "syms": {
           "D_01B00F20": "0x01B00F20",
-          "func_01B03B28": "0x01B03B28",
-          "func_01B03B68": "0x01B03B68",
-          "func_01B03B88": "0x01B03B88",
+          "effect_debug_line_pkt_alloc": "0x01B03B28",
+          "effect_debug_line_pkt_free": "0x01B03B68",
+          "effect_debug_emit_line_xyz": "0x01B03B88",
           "vu0_ftoi4_xy": "0x01B03E50"
         }
       },
@@ -600,9 +600,9 @@
         "text_end": "0x01B05450",
         "syms": {
           "D_01B00F20": "0x01B01340",
-          "func_01B03B28": "0x01B04E30",
-          "func_01B03B68": "0x01B04E70",
-          "func_01B03B88": "0x01B04E90",
+          "effect_debug_line_pkt_alloc": "0x01B04E30",
+          "effect_debug_line_pkt_free": "0x01B04E70",
+          "effect_debug_emit_line_xyz": "0x01B04E90",
           "vu0_ftoi4_xy": "0x01B05158"
         }
       }
@@ -951,7 +951,7 @@
       "D_01B047D0": "0x01B047D0",
       "D_01B047F0": "0x01B047F0",
       "effect_debug_pad_transform_ctrl": "0x01B03598",
-      "func_01B04028": "0x01B04028",
+      "effect_debug_draw_axis_cross": "0x01B04028",
       "effect_debug_print_vec4_array": "0x01B04158"
     },
     "container_layouts": [
@@ -968,7 +968,7 @@
           "D_01B047D0": "0x01B047D0",
           "D_01B047F0": "0x01B047F0",
           "effect_debug_pad_transform_ctrl": "0x01B03598",
-          "func_01B04028": "0x01B04028",
+          "effect_debug_draw_axis_cross": "0x01B04028",
           "effect_debug_print_vec4_array": "0x01B04158"
         }
       },
@@ -985,7 +985,7 @@
           "D_01B047D0": "0x01B05A70",
           "D_01B047F0": "0x01B05B90",
           "effect_debug_pad_transform_ctrl": "0x01B048A0",
-          "func_01B04028": "0x01B05330",
+          "effect_debug_draw_axis_cross": "0x01B05330",
           "effect_debug_print_vec4_array": "0x01B05460"
         }
       }
@@ -1115,8 +1115,8 @@
       "dpadd": "0x002EBC08",
       "dpsub": "0x002EBBB0",
       "dpdiv": "0x002EBF18",
-      "func_01B00F38": "0x01B00F38",
-      "func_01B00FE8": "0x01B00FE8",
+      "death_get_target_thickness": "0x01B00F38",
+      "mtx_flatten_yaw_copy_pos": "0x01B00FE8",
       "func_01B04148": "0x01B04148",
       "func_01B04150": "0x01B04150"
     },
@@ -1264,7 +1264,7 @@
       "D_01B00658": "0x01B00658",
       "D_01B00BA4": "0x01B00BA4",
       "func_01B01898": "0x01B01898",
-      "func_01B01C00": "0x01B01C00"
+      "death_fade_close": "0x01B01C00"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -1284,8 +1284,8 @@
     "syms": {
       "D_01B00658": "0x01B00658",
       "D_01B00BA0": "0x01B00BA0",
-      "func_01B01658": "0x01B01658",
-      "func_01B01AC8": "0x01B01AC8"
+      "death_mdc_delhide_init": "0x01B01658",
+      "death_fade_init": "0x01B01AC8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -1315,7 +1315,7 @@
       "func_01B04148": "0x01B04148",
       "func_01B04150": "0x01B04150",
       "effect_sys_motion_seq_update": "0x01B044D0",
-      "func_01B01D28": "0x01B01D28"
+      "death_chr_update": "0x01B01D28"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -1336,7 +1336,7 @@
       "D_01B00874": "0x01B00874",
       "D_01B00878": "0x01B00878",
       "D_01B00AC0": "0x01B00AC0",
-      "func_01B023B0": "0x01B023B0"
+      "death_portal_part0_init": "0x01B023B0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -1408,8 +1408,8 @@
       "D_01B00AC0": "0x01B00AC0",
       "D_01B00C48": "0x01B00C48",
       "D_01B00D58": "0x01B00D58",
-      "func_01B03380": "0x01B03380",
-      "func_01B034E0": "0x01B034E0"
+      "timed_effect_ring_update": "0x01B03380",
+      "timed_effect_ring_end_quiet": "0x01B034E0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -1471,7 +1471,7 @@
       "D_01B00658": "0x01B00658",
       "D_01B00AB4": "0x01B00AB4",
       "D_01B00BA0": "0x01B00BA0",
-      "func_01B01700": "0x01B01700"
+      "death_draw_glow_model": "0x01B01700"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -1593,14 +1593,14 @@
       "D_01B00B60": "0x01B00B60",
       "effect_chr_get_team_side": "0x01B02510",
       "D_01B00B64": "0x01B00B64",
-      "func_01B01280": "0x01B01280",
+      "death_compute_target_front_pos": "0x01B01280",
       "D_01B00AC0": "0x01B00AC0",
-      "func_01B013F8": "0x01B013F8",
+      "death_compute_caster_to_target_pos": "0x01B013F8",
       "D_01B00AE0": "0x01B00AE0",
       "D_01B00B70": "0x01B00B70",
       "D_01B00AF0": "0x01B00AF0",
-      "func_01B015A0": "0x01B015A0",
-      "func_01B01040": "0x01B01040",
+      "death_build_reaper_mtx": "0x01B015A0",
+      "death_compute_cardinal_offsets": "0x01B01040",
       "D_01B00C00": "0x01B00C00",
       "D_01B00C10": "0x01B00C10",
       "D_01B00C30": "0x01B00C30",
@@ -1609,7 +1609,7 @@
       "D_01B00AB4": "0x01B00AB4",
       "D_01B00C48": "0x01B00C48",
       "D_01B00660": "0x01B00660",
-      "func_01B03300": "0x01B03300",
+      "timed_effect_ring_init_quiet": "0x01B03300",
       "D_01B00D58": "0x01B00D58",
       "D_01B00720": "0x01B00720"
     },
@@ -1640,7 +1640,7 @@
       "D_01B00F0C": "0x01B00F0C",
       "D_01B00854": "0x01B00854",
       "D_01B00828": "0x01B00828",
-      "func_01B01700": "0x01B01700"
+      "death_draw_glow_model": "0x01B01700"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

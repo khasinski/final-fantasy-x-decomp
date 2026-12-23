@@ -4,7 +4,7 @@
 
 extern u8 g_sym_7090[];
 
-int func_01B0D980(void)
+int ixion_thors_hammer_cleanup(void)
 {
     void *a[2];
 

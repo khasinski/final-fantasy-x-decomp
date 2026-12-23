@@ -10,11 +10,11 @@ extern Slot80 D_01B011A0[];
 extern char D_01B03BB0[];
 
 void sceVu0CopyVector(float *, float *);
-int func_01B02240(void);
+int celestial_mirror_find_active_slot(void);
 int func_01B03748(char *, ...);
 void func_01B03778(char *);
 
-int func_01B02A10(Slot80 *p)
+int celestial_mirror_sparkle_init(Slot80 *p)
 {
     int idx;
     int slot;
@@ -23,7 +23,7 @@ int func_01B02A10(Slot80 *p)
     idx = p - D_01B011A0;
     g_PppCurrentHeapMgr = &D_01B01068;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B01064->parts, 2), 1);
-    slot = func_01B02240();
+    slot = celestial_mirror_find_active_slot();
     if (slot == -1) {
         func_01B03778(D_01B03B28);
     }

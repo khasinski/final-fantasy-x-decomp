@@ -17,12 +17,12 @@ extern double atan(double);
 extern double sqrt(double);
 extern double dpadd(double, double);
 
-extern float func_01B00F38(int);
-extern void func_01B00FE8(void *, void *);
+extern float death_get_target_thickness(int);
+extern void mtx_flatten_yaw_copy_pos(void *, void *);
 
 extern int abs(int);
 
-void func_01B01040(u8 *a0)
+void death_compute_cardinal_offsets(u8 *a0)
 {
     float v[4];
     float mat[4][4];
@@ -31,7 +31,7 @@ void func_01B01040(u8 *a0)
     float d;
     float f;
 
-    func_01B00FE8(mat, a0);
+    mtx_flatten_yaw_copy_pos(mat, a0);
 
     v[0] = 0.0f;
     v[1] = 0.0f;
@@ -70,7 +70,7 @@ void func_01B01040(u8 *a0)
     func_01B04148(mat, 20.0f);
 }
 
-void func_01B01280(float *a0, void *a1)
+void death_compute_target_front_pos(float *a0, void *a1)
 {
     float mat[4][4];
     float v40[4];
@@ -85,7 +85,7 @@ void func_01B01280(float *a0, void *a1)
     sceVu0CopyVector(v50, mat[2]);
     sceVu0Normalize(v50, v50);
     sceVu0ScaleVectorXYZ(v50, v50, -1.0f);
-    r = func_01B00F38(D_01B00B34);
+    r = death_get_target_thickness(D_01B00B34);
     Ch_GetFixHeight(a1);
     Ch_OptposGet(a1, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));
@@ -99,7 +99,7 @@ void func_01B01280(float *a0, void *a1)
     }
 }
 
-void func_01B013F8(float *a0, void *a1)
+void death_compute_caster_to_target_pos(float *a0, void *a1)
 {
     float mat[4][4];
     float v40[4];
@@ -117,7 +117,7 @@ void func_01B013F8(float *a0, void *a1)
     MsGetChrPos(D_01B00AB8, v90);
     sceVu0SubVector(v50, v90, v80);
     sceVu0Normalize(v50, v50);
-    r = func_01B00F38(D_01B00B34) + D_01B00824;
+    r = death_get_target_thickness(D_01B00B34) + D_01B00824;
     Ch_GetFixHeight(a1);
     Ch_OptposGet(a1, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));

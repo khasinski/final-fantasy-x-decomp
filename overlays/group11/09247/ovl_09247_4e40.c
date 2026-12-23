@@ -20,7 +20,7 @@ void func_01B04E40(void **a)
     (void)a;
 }
 
-void func_01B04E48(EgoShortVisit *a)
+void EgoChrDraw_visit(EgoShortVisit *a)
 {
     EgoNode *o = a->cur;
 

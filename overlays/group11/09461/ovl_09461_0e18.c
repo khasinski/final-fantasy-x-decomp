@@ -27,7 +27,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09461_0e18(void)
+void stone_breath_emit_cloud_step(void)
 {
     ShapeAnimation *data;
     float mat[4][4];

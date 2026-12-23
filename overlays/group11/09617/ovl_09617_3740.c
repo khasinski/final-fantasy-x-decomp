@@ -3,12 +3,12 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void func_01B03310(void *);
-extern void func_01B046B8(void *);
+extern void triumphant_grasp_grab_task(void *);
+extern void EgoMovMat_init_scaled(void *);
 extern void func_01B05D48(void *);
 
 
-void func_01B03740(u8 *a0, void *a1, void *a2, void *a3) {
+void triumphant_grasp_grab_start(u8 *a0, void *a1, void *a2, void *a3) {
     float mat[16];
     float vec[4];
     union {
@@ -20,7 +20,7 @@ void func_01B03740(u8 *a0, void *a1, void *a2, void *a3) {
     } arg;
     Args6 *p = &arg.p;
 
-    p->b = (void *)func_01B03310;
+    p->b = (void *)triumphant_grasp_grab_task;
     arg.p.a = a0;
     arg.p.c = a0;
     EgoTask_init(p);
@@ -55,7 +55,7 @@ void func_01B03740(u8 *a0, void *a1, void *a2, void *a3) {
             arg.u.q.e = a0 + 0x60;
             arg.u.q.a = a0 + 0x120;
             arg.u.q.f = a1;
-            func_01B046B8(q);
+            EgoMovMat_init_scaled(q);
         }
     }
 

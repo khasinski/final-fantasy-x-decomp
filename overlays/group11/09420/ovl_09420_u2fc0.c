@@ -7,7 +7,7 @@ extern char D_01B04620[];
 
 int func_01B03858(char *, ...);
 
-void func_01B02FC0(Slot80 *p)
+void geosgano_nuki_init(Slot80 *p)
 {
     func_01B03858(D_01B04620, D_01B01258);
     g_PppCurrentHeapMgr = &D_01B00880;

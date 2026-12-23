@@ -30,8 +30,8 @@
       "D_01B0FE70": "0x01B0FE70",
       "D_01BEC690": "0x01BEC690",
       "D_01CD60C0": "0x01CD60C0",
-      "func_01B01AF8": "0x01B01AF8",
-      "func_01B01B90": "0x01B01B90",
+      "bahamut_summon_back_color_lerp_step": "0x01B01AF8",
+      "bahamut_summon_build_mdc_model": "0x01B01B90",
       "effect_target_get_yaw": "0x01B03A70",
       "effect_target_get_pos": "0x01B03B98",
       "effect_target_bindeff_on": "0x01B046F0",
@@ -84,8 +84,8 @@
           "D_01B0FE70": "0x01B0FE70",
           "D_01BEC690": "0x01BEC690",
           "D_01CD60C0": "0x01CD60C0",
-          "func_01B01AF8": "0x01B01AF8",
-          "func_01B01B90": "0x01B01B90",
+          "bahamut_summon_back_color_lerp_step": "0x01B01AF8",
+          "bahamut_summon_build_mdc_model": "0x01B01B90",
           "effect_target_get_yaw": "0x01B03A70",
           "effect_target_get_pos": "0x01B03B98",
           "effect_target_bindeff_on": "0x01B046F0",
@@ -138,8 +138,8 @@
           "D_01B0FE70": "0x01B0EBE0",
           "D_01BEC690": "0x01BDE0A0",
           "D_01CD60C0": "0x01BECC00",
-          "func_01B01AF8": "0x01B015C8",
-          "func_01B01B90": "0x01B01660",
+          "bahamut_summon_back_color_lerp_step": "0x01B015C8",
+          "bahamut_summon_build_mdc_model": "0x01B01660",
           "effect_target_get_yaw": "0x01B02AC8",
           "effect_target_get_pos": "0x01B02BF0",
           "effect_target_bindeff_on": "0x01B03748",
@@ -181,7 +181,7 @@
     "functions": 1,
     "syms": {
       "D_01B0A8E8": "0x01B0A8E8",
-      "func_01B01C00": "0x01B01C00"
+      "bahamut_summon_draw_fading_model": "0x01B01C00"
     },
     "container_layouts": [
       {
@@ -190,7 +190,7 @@
         "text_end": "0x01B02FA0",
         "syms": {
           "D_01B0A8E8": "0x01B0A8E8",
-          "func_01B01C00": "0x01B01C00"
+          "bahamut_summon_draw_fading_model": "0x01B01C00"
         }
       },
       {
@@ -199,7 +199,7 @@
         "text_end": "0x01B01FF8",
         "syms": {
           "D_01B0A8E8": "0x01B094A8",
-          "func_01B01C00": "0x01B016D0"
+          "bahamut_summon_draw_fading_model": "0x01B016D0"
         }
       }
     ]
@@ -254,7 +254,7 @@
     "functions": 2,
     "syms": {
       "D_01B0A8E8": "0x01B0A8E8",
-      "func_01B01AC8": "0x01B01AC8",
+      "bahamut_summon_back_color_lerp_start": "0x01B01AC8",
       "effect_get_saved_back_color": "0x01B059B0",
       "effect_set_map_draw_group2": "0x01B05A08",
       "effect_task_free": "0x01B061D8",
@@ -267,7 +267,7 @@
         "text_end": "0x01B035DC",
         "syms": {
           "D_01B0A8E8": "0x01B0A8E8",
-          "func_01B01AC8": "0x01B01AC8",
+          "bahamut_summon_back_color_lerp_start": "0x01B01AC8",
           "effect_get_saved_back_color": "0x01B059B0",
           "effect_set_map_draw_group2": "0x01B05A08",
           "effect_task_free": "0x01B061D8",
@@ -280,7 +280,7 @@
         "text_end": "0x01B02634",
         "syms": {
           "D_01B0A8E8": "0x01B094A8",
-          "func_01B01AC8": "0x01B01598",
+          "bahamut_summon_back_color_lerp_start": "0x01B01598",
           "effect_get_saved_back_color": "0x01B04A08",
           "effect_set_map_draw_group2": "0x01B04A60",
           "effect_task_free": "0x01B05230",
@@ -392,7 +392,7 @@
     "syms": {
       "D_01B00838": "0x01B00838",
       "D_01B0A8E8": "0x01B0A8E8",
-      "func_01B01AC8": "0x01B01AC8",
+      "bahamut_summon_back_color_lerp_start": "0x01B01AC8",
       "model_trail_draw": "0x01B01E38",
       "effect_target_get_bone_pos": "0x01B04038"
     }
@@ -422,8 +422,8 @@
     "syms": {
       "D_01B0A7A0": "0x01B0A7A0",
       "D_01B0A8E8": "0x01B0A8E8",
-      "func_01B01DC8": "0x01B01DC8",
-      "func_01B02F80": "0x01B02F80",
+      "model_trail_init": "0x01B01DC8",
+      "bahamut_summon_fading_model_task": "0x01B02F80",
       "effect_target_make_scale_rot_mtx": "0x01B05388",
       "effect_task_alloc": "0x01B06158",
       "effect_task_enqueue": "0x01B06320",
@@ -480,7 +480,7 @@
     "syms": {
       "D_01B0A7A0": "0x01B0A7A0",
       "D_01B0A8E8": "0x01B0A8E8",
-      "func_01B01DC8": "0x01B01DC8",
+      "model_trail_init": "0x01B01DC8",
       "effect_target_set_shade_color": "0x01B04D18",
       "effect_target_make_scale_rot_mtx": "0x01B05388",
       "particle_mgr_start": "0x01B064B8",
@@ -568,8 +568,8 @@
     "syms": {
       "D_01B0A7A0": "0x01B0A7A0",
       "D_01B0A8E8": "0x01B0A8E8",
-      "func_01B01DC8": "0x01B01DC8",
-      "func_01B02438": "0x01B02438",
+      "model_trail_init": "0x01B01DC8",
+      "bahamut_summon_wing_trails_task": "0x01B02438",
       "effect_target_set_shade_color": "0x01B04D18",
       "effect_target_make_scale_rot_mtx": "0x01B05388",
       "effect_task_alloc": "0x01B06158",

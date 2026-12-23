@@ -12,7 +12,7 @@ extern float D_01B009C0[4];
 
 void sceVu0CopyVector(void *, void *);
 
-s32 ovl_09734_16d0(Slot80 *s0) {
+s32 doom_finger_beam_part0_init(Slot80 *s0) {
     float v[4];
     float s;
 

@@ -4,7 +4,7 @@
 #include "externs.h"
 
 
-void func_01B05A20(EgoIter *visit) {
+void EgoOmd_visit(EgoIter *visit) {
     float mat[16];
     NodeDrawRequest pkt;
     EgoVisitChildren(visit);

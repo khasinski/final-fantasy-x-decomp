@@ -25,7 +25,7 @@ typedef struct Ctx3100 {
 extern TblEntry0620 g_tbl_0620[];
 extern void EgoListItm_unlink(void *);
 
-void ovl_09629_01b03100(Ctx3100 *ctx)
+void draws_sword_fp_enable_task(Ctx3100 *ctx)
 {
     Task3100 *t = ctx->task;
 

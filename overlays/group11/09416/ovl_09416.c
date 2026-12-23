@@ -52,15 +52,15 @@ int func_01B00DE8(char *fmt, ...);
 void func_01B00E18(char *fmt, ...);
 int func_01B00E40(char *fmt, ...);
 void func_01B00E80(int a, int b);
-void func_01B00E88(TtRing *r, TtEnt *tbl, int n);
-int func_01B00F38(TtRing *r);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
+int timed_effect_ring_update(TtRing *r);
 
 int func_01B006F8(void)
 {
     return 1;
 }
 
-int func_01B00700(Slot80 *p)
+int besaid_wakka_ripple_init(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B004A0;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0049C->parts, 1), 1);
@@ -76,7 +76,7 @@ int func_01B00700(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B007B0(Slot80 *p)
+int besaid_wakka_ripple_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -85,7 +85,7 @@ int func_01B007B0(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00838(Slot80 *p)
+int besaid_wakka_ripple_close(Slot80 *p)
 {
     func_01B00DE8(D_01B01158, D_01B005D8);
     g_PppCurrentHeapMgr = &D_01B004A0;
@@ -93,7 +93,7 @@ int func_01B00838(Slot80 *p)
     return 1;
 }
 
-int func_01B00888(Slot80 *p)
+int besaid_wakka_splash_init(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B004A0;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0049C->parts, 0), 1);
@@ -111,7 +111,7 @@ int func_01B00888(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B00940(Slot80 *p)
+int besaid_wakka_splash_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -120,7 +120,7 @@ int func_01B00940(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B009C8(Slot80 *p)
+int besaid_wakka_splash_close(Slot80 *p)
 {
     func_01B00DE8(D_01B01170, D_01B005D8);
     g_PppCurrentHeapMgr = &D_01B004A0;
@@ -128,7 +128,7 @@ int func_01B009C8(Slot80 *p)
     return 1;
 }
 
-int func_01B00A18(int a)
+int besaid_wakka_effect_init(int a)
 {
     u8 *base;
     HeapCfg *c;
@@ -146,7 +146,7 @@ int func_01B00A18(int a)
     pppInitEnv(&D_01B004A0, D_01B0049C, D_01B0048C, 0x80000);
     c = D_01B0049C;
     BindParticleResources(&D_01B004A0, c);
-    func_01B00E88(&D_01B005E0, D_01B00450, 2);
+    timed_effect_ring_init(&D_01B005E0, D_01B00450, 2);
     D_01B005D0 = AtelGetCharHandleFromBindPC2(4);
     if (D_01B005D0 == 0) {
         func_01B00E18(D_01B01198);
@@ -168,7 +168,7 @@ int func_01B00B78(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00B80
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00480
 #define SHARED_S2 D_01B00484
 #define SHARED_S3 D_01B00494
@@ -180,7 +180,7 @@ int func_01B00B78(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00C38(void)
+int besaid_wakka_effect_update(void)
 {
     if (D_01B00488 == 0) {
         return 0;
@@ -192,7 +192,7 @@ int func_01B00C38(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B00E80(0x20, 0x1A);
         func_01B00E40(D_01B011B8, D_01B005E0.frame);
-        if (func_01B00F38(&D_01B005E0) == 0) {
+        if (timed_effect_ring_update(&D_01B005E0) == 0) {
             func_01B00DE8(D_01B011C0, D_01B005D8);
             MsEffectTerminate(D_01B00494);
             return 1;
@@ -212,7 +212,7 @@ int func_01B00D20(void)
     return 1;
 }
 
-float func_01B00D28(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
@@ -243,7 +243,7 @@ void func_01B00E80(int a, int b)
 {
 }
 
-#define SHARED_FN func_01B00E88
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B00DE8
 #define SHARED_S2 D_01B011E0
 #define SHARED_S3 func_01B00E18
@@ -253,12 +253,12 @@ void func_01B00E80(int a, int b)
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B00F38(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01090
+#define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 func_01B00E18
 #define SHARED_S2 D_01B011F0
 #include "shared/func_01B01098_09336.inc.c"

@@ -17,7 +17,7 @@ extern struct Chr *D_01B011F4;
 
 extern void effect_sys_motion_seq_init(void *, void *, void *);
 
-s32 func_01B02688(Slot2688 *a0) {
+s32 mega_death_target_part2_close(Slot2688 *a0) {
     s32 idx = a0 - D_01B00B10;
 
     if (idx > D_01B00F58 - 1) {
@@ -31,7 +31,7 @@ s32 func_01B02688(Slot2688 *a0) {
     return 1;
 }
 
-s32 func_01B026F0(void) {
+s32 mega_death_chr_init(void) {
     float f;
 
     D_01B01004 = 0;

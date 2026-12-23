@@ -12,7 +12,7 @@ int func_01B016A8(void)
     return 1;
 }
 
-int func_01B016B0(Slot80 *p)
+int geosgano_absorb2_init(Slot80 *p)
 {
     func_01B03858(D_01B04448, D_01B01258);
     g_PppCurrentHeapMgr = &D_01B00880;

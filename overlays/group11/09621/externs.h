@@ -17,7 +17,7 @@ extern unsigned char D_01B00CE0;
 extern unsigned char D_01B015B0[];
 extern unsigned char D_01B17E88[];
 extern void *D_01B17EB4;
-extern void func_01B0A6C8(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void EgoCtrl_visit(void *);
 extern void func_01B0D610(void *);
 extern void func_01B0D6B8(void *);

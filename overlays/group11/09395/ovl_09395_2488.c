@@ -13,7 +13,7 @@ extern u8 *D_01B00F54;
 struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
-int func_01B02488(Slot80 *p)
+int mega_death_target_part2_init(Slot80 *p)
 {
     int index = p - D_01B00B10;
     void *actor;

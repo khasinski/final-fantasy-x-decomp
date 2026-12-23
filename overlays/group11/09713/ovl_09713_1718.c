@@ -14,10 +14,10 @@ extern void *D_01B00AA0;
 extern char D_01B049F8[];
 
 extern void func_01B027D8(char *, ...);
-extern void func_01B02D80(void *, void *, int);
-extern void func_01B03068(void *, int, float, float);
+extern void anim_particle_pool_init(void *, void *, int);
+extern void anim_particle_pool_set_forces(void *, int, float, float);
 
-int func_01B01718(void)
+int yu_yevon_s1_tail_genko_init(void)
 {
     void **p60 = &D_01B00A60;
     void **p64 = &D_01B00A64;
@@ -30,7 +30,7 @@ int func_01B01718(void)
         D_01B00A70.w04 = col;
         D_01B00A70.h02 = 0x80;
     }
-    func_01B02D80(D_01B00AB0, D_01B00AA0, 500);
-    func_01B03068(D_01B00AB0, 0, 0.0f, 0.0f);
+    anim_particle_pool_init(D_01B00AB0, D_01B00AA0, 500);
+    anim_particle_pool_set_forces(D_01B00AB0, 0, 0.0f, 0.0f);
     return 1;
 }

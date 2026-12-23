@@ -11,7 +11,7 @@ typedef struct {
 extern EffSlot_09411 g_slot_7b60;
 
 
-void ovl_09411_0e18(void)
+void klikk_appear_start_splash(void)
 {
     EffSlot_09411 *s = &g_slot_7b60;
 

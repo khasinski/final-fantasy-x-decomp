@@ -9,7 +9,7 @@ extern s32 D_01B00B84;
 
 extern void Ch_ElemGetPos(void *, s32, void *, void *);
 
-s32 func_01B020C8(Slot80 *s0)
+s32 death_impact_part_init(Slot80 *s0)
 {
     float v[4];
     s32 idx;

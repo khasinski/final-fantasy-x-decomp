@@ -16,7 +16,7 @@ extern char D_01B047D0[];
 extern u8 D_01B047F0[];
 
 extern void effect_debug_pad_transform_ctrl(void *, void *, void *);
-extern void func_01B04028(void);
+extern void effect_debug_draw_axis_cross(void);
 extern void effect_debug_print_vec4_array(void *, int);
 
 void effect_debug_spline_editor(float *a0, Vec4_09142_01b042b0 *pts, int count)
@@ -51,7 +51,7 @@ reload:
         func_002EF240(D_01B047D0, (double)p->x, (double)p->y, (double)p->z);
         op_spline_xyz_table(a0, &pts[0].x, count);
     }
-    func_01B04028();
+    effect_debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
     op_spline_draw_path3((u8 *)pts, a0, count, mtx, D_01B047F0);
 }

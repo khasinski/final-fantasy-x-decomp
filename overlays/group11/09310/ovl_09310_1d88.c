@@ -7,7 +7,7 @@ struct Chr;
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_texture_base(int, int, int);
 
-void func_01B01D88(void)
+void blender_build_caster_mdc(void)
 {
     void *p = effect_target_get_handle(-1);
 

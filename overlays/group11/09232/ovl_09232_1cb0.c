@@ -16,7 +16,7 @@ extern void Ch_SetFieldMode(struct Chr *, s32);
 extern void Ch_SetGravMode(struct Chr *, s32);
 extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 
-s32 func_01B01CB0(void)
+s32 doom_chr_init(void)
 {
     D_01B00AB4 = 0;
     if (D_01B006A8 == 0) {

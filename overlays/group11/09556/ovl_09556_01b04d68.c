@@ -19,7 +19,7 @@ extern void *g_ptr_1cdc;
 extern void func_01B0F910(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
-void ovl_09556_01b04d68(Arg4D68 *arg)
+void razzia_slash_ring_task(Arg4D68 *arg)
 {
     Obj4D68 *o = arg->obj;
     u8 pad0[0x10];      /* sp+0x00 */

@@ -45,7 +45,7 @@ extern void func_01B07A10(void *);
 extern void func_01B07908(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B050D8(SceneTask_09558_50d8 *a0) {
+void passado_scene_task(SceneTask_09558_50d8 *a0) {
     u32 r_3_1;
     /* DEBT(PADDING): Keep the message union at sp + 0x10. */
     u8 pad00[0x10];
@@ -215,8 +215,8 @@ loop:
             a10.p[1] = 0;
             func_01B0E398(p);
 
-            func_01B03E30(&fp->animation, character);
-            func_01B04080(&fp->model, character, &fp->source, (MdcHdr *)D_01B11100, 0x20000);
+            passado_mindy_anim_start(&fp->animation, character);
+            passado_chr_glow_start(&fp->model, character, &fp->source, (MdcHdr *)D_01B11100, 0x20000);
             fp->state = 10;
             goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
@@ -224,7 +224,7 @@ loop:
         if (fp->frame < 40) {
             break;
         }
-        func_01B04320(&fp->attached, &fp->source);
+        passado_muzzle_aura_start(&fp->attached, &fp->source);
         fp->state += 1;
         break;
     case 11:
@@ -234,7 +234,7 @@ loop:
         fp->state = 30;
         goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     case 30:
-        func_01B05018(&fp->emitter, &fp->source, &fp->target, fp->context, &fp->rotation);
+        passado_emitter_start(&fp->emitter, &fp->source, &fp->target, fp->context, &fp->rotation);
         fp->timer = 39;
         fp->state += 1;
         /* fallthrough */

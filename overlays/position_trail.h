@@ -24,6 +24,6 @@ typedef struct {
     PositionTrail *trail;
 } PositionTrailTask;
 
-extern void func_01B1B290(PositionTrailTask *);
+extern void total_annihilation_orb_trail_task(PositionTrailTask *);
 
 #endif

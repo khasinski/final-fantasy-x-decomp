@@ -16,7 +16,7 @@ extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern s32 effect_script_run(EffectScript *);
 
-void func_01B01008(P8Task *a0)
+void hellfire_script_task(P8Task *a0)
 {
     ParticleScene9649 *s0 = D_01B0B1F8;
 

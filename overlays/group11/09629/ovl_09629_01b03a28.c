@@ -20,18 +20,18 @@ typedef struct {
     s32 wD0;                  /* 0xD0 (208) */
 } Obj3A28;
 
-extern u8 g_fn_36e0[];
+extern u8 draws_sword_light_pulse_task[];
 
 extern void Sg_LightGetColor(s32 idx, float *out);
 extern void Sg_LightGetDir(s32 idx, float *out);
 
-void ovl_09629_01b03a28(Obj3A28 *o)
+void draws_sword_light_pulse_start(Obj3A28 *o)
 {
     float tmp[4];             /* sp+0x00 */
     void *msg[3];             /* sp+0x10 */
     void **p = msg;
 
-    p[1] = g_fn_36e0;
+    p[1] = draws_sword_light_pulse_task;
     msg[0] = o->subB8;
     msg[2] = o;
     EgoTask_init(p);

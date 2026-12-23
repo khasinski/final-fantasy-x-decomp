@@ -21,10 +21,10 @@ extern char D_01B046D8[];
 int func_01B03858(char *, ...);
 void func_01B038B0(char *, ...);
 void func_01B038F0(int, int);
-void func_01B04228(void *);
-int func_01B04380(void *);
+void timed_effect_ring_update(void *);
+int timed_effect_ring_end_quiet(void *);
 
-int func_01B035B8(void)
+int geosgano_effect_update(void)
 {
     if (D_01B00858 == 0) {
         return 0;
@@ -37,28 +37,28 @@ int func_01B035B8(void)
     if (AtelGetEffectFlag(1) != 0) {
         func_01B038F0(0x20, 0x1A);
         func_01B038B0(D_01B04698, D_01B01260[0]);
-        func_01B04228(D_01B01260);
+        timed_effect_ring_update(D_01B01260);
     }
     if (AtelGetEffectFlag(2) != 0) {
         func_01B038F0(0x20, 0x1B);
         func_01B038B0(D_01B046A8, D_01B01370[0]);
-        func_01B04228(D_01B01370);
+        timed_effect_ring_update(D_01B01370);
     }
     if (AtelGetEffectFlag(3) != 0) {
         func_01B038F0(0x20, 0x1C);
         func_01B038B0(D_01B046B8, D_01B01480[0]);
-        func_01B04228(D_01B01480);
+        timed_effect_ring_update(D_01B01480);
     }
     if (AtelGetEffectFlag(4) != 0) {
         func_01B038F0(0x20, 0x1D);
         func_01B038B0(D_01B046C8, D_01B01590[0]);
-        func_01B04228(D_01B01590);
+        timed_effect_ring_update(D_01B01590);
     }
     if (AtelGetEffectFlag(5) != 0) {
-        func_01B04380(D_01B01260);
-        func_01B04380(D_01B01370);
-        func_01B04380(D_01B01480);
-        func_01B04380(D_01B01590);
+        timed_effect_ring_end_quiet(D_01B01260);
+        timed_effect_ring_end_quiet(D_01B01370);
+        timed_effect_ring_end_quiet(D_01B01480);
+        timed_effect_ring_end_quiet(D_01B01590);
         func_01B03858(D_01B046D8, D_01B01258);
         MsEffectTerminate(D_01B00870);
         return 1;

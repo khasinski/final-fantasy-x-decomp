@@ -92,7 +92,7 @@ typedef union {
     } s;
 } StackCmd_09245;
 
-void func_01B02E70(Arg2E70 *arg)
+void heave_launch_task(Arg2E70 *arg)
 {
     StackCmd_09245 sc;
     void *p30;

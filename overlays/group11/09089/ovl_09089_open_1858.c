@@ -29,10 +29,10 @@ extern u8 D_01B57E90[];
 
 extern void func_01B020A0(const char *);
 extern void func_01B020D0(const char *);
-extern void func_01B02158(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int func_01B01858(int arg)
+int spring_effect_init(int arg)
 {
     HeapCfg *c;
 
@@ -48,10 +48,10 @@ int func_01B01858(int arg)
     pppInitEnv(&D_01B005F8, D_01B005F4, D_01B005E4, 0x80000);
     c = D_01B005F4;
     BindParticleResources(&D_01B005F8, c);
-    func_01B02158(D_01B00908, D_01B00550, 1);
-    func_01B02158(D_01B00A18, D_01B00568, 1);
-    func_01B02158(D_01B00B28, D_01B00580, 1);
-    func_01B02158(D_01B00C38, D_01B00598, 2);
+    timed_effect_ring_init(D_01B00908, D_01B00550, 1);
+    timed_effect_ring_init(D_01B00A18, D_01B00568, 1);
+    timed_effect_ring_init(D_01B00B28, D_01B00580, 1);
+    timed_effect_ring_init(D_01B00C38, D_01B00598, 2);
     D_01B008B4 = AtelGetCharHandleFromBindPC2(1);
     if (D_01B008B4 == 0) {
         func_01B020D0(D_01B02C28);

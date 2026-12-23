@@ -4,7 +4,7 @@ void func_01B0D7B8(void *);
 void EgoNode_detach(void *);
 void EgoListItm_unlink(void *);
 
-void func_01B0B768(SideTask *arg)
+void power_wave_side_beam_task(SideTask *arg)
 {
     SideEffect *w = arg->work;
 

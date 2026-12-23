@@ -6,9 +6,9 @@
 extern Ovl09632State_1de8 *D_01B096A0;
 extern int D_01B096A8;
 
-extern void func_01B01360(float, int);
+extern void warp_grid_draw(float, int);
 
-void func_01B01DE8(void *arg0, void *arg1)
+void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1)
 {
     Ovl09632State_1de8 *s = D_01B096A0;
     float f = 0.0f;
@@ -50,5 +50,5 @@ void func_01B01DE8(void *arg0, void *arg1)
     }
     }
 
-    func_01B01360(f, val);
+    warp_grid_draw(f, val);
 }

@@ -30,14 +30,14 @@ extern P8Motion D_01B09680;
 extern Ovl09632State *D_01B096A0;
 
 extern void MsEffectTerminate(int);
-extern void func_01B01CC0(void);
+extern void dark_yojimbo_summon_scene_cleanup(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern int effect_script_run(EffectScript *);
 
-void func_01B01A20(void *a0)
+void dark_yojimbo_summon_script_task(void *a0)
 {
     Ovl09632State *s = D_01B096A0;
     int r;
@@ -54,12 +54,12 @@ void func_01B01A20(void *a0)
         effect_camera_update_all();
     } else {
         s->wE1C = 1;
-        func_01B01CC0();
+        dark_yojimbo_summon_scene_cleanup();
         effect_task_free(a0);
     }
 }
 
-void func_01B01AF0(void)
+void yojimbo_summon_particle_task(void)
 {
     Ovl09632State *s = D_01B096A0;
 

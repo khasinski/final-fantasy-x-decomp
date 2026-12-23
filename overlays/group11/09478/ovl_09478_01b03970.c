@@ -14,7 +14,7 @@ extern void func_002da610(s32, s32);
 extern void *func_002db6d8(s32);
 extern void func_002dba28(void *, void *);
 
-void ovl_09478_01b03970(void)
+void effect_gs_restore_zbuf_clamp_fog(void)
 {
     s32 a[4];
     s32 col[4];

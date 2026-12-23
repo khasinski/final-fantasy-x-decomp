@@ -3,14 +3,14 @@
 
 
 
-void func_01B04320(AttachedEffect *s0, EgoStdMat *s5) {
+void passado_muzzle_aura_start(AttachedEffect *s0, EgoStdMat *s5) {
     EgoStdMat *s4 = &s0->transform;
     EgoVec *s2 = &s0->origin;
     EgoVec *s3 = &s0->scale;
     EffectArgs args;
 
     args[0] = s0;
-    args[1] = (void *)func_01B04230;
+    args[1] = (void *)passado_muzzle_aura_task;
     args[2] = s0;
     EgoTask_init(args);
 

@@ -41,13 +41,13 @@ extern Work638 D_01B00638;
 extern Work8868 *D_01B08868;
 
 extern void effect_target_get_pos(int, QVec *, int);
-extern void func_01B016C8(void);
+extern void wakizashi_wave_trail_cb(void);
 extern void particle_projectile_start(void *, int, float);
 extern float vec3_distance(QVec *, QVec *);
 extern int effect_target_is_flying(int);
 extern void particle_apply_damage(void);
 extern int particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void func_01B01778(P8PObj *);
+extern void wakizashi_hit_vibrate_cb(P8PObj *);
 extern s32 effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 
@@ -56,7 +56,7 @@ static __inline__ void copy_q(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B017B0(void)
+void wakizashi_waves_launch(void)
 {
     QVec v0;
     QVec v1;
@@ -80,7 +80,7 @@ void func_01B017B0(void)
         copy_q(&e1->vD0, &v0);
         copy_q(&e1->v360, &v1);
 
-        e1->p384 = (void *)func_01B016C8;
+        e1->p384 = (void *)wakizashi_wave_trail_cb;
         e1->w388 = 0;
         e1->w394 = 0;
         e1->h39C = 2;
@@ -105,7 +105,7 @@ void func_01B017B0(void)
 
         rate = (op_random(0.3f) + 1.0f) * 0.036f;
         particle_mgr_start(D_01B087A0, e2, mode, (int)(dist / 20.0f), 0, (void *)particle_apply_damage, rate);
-        e2->on_tick = func_01B01778;
+        e2->on_tick = wakizashi_hit_vibrate_cb;
         e2->param.chr = effect_target_get_chr_id(i);
         copy_q(&e2->trans, &v1);
 

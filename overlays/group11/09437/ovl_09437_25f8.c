@@ -17,7 +17,7 @@ typedef struct {
 extern Work25F8 *D_01B0A5F0;
 extern void func_0029A848(Vec4 *);
 
-void func_01B025F8(void)
+void blitz_ace_jump_back_pos(void)
 {
     Work25F8 *w = D_01B0A5F0;
     copy_vec(&w->v1BA0, &w->v1C10);
@@ -25,7 +25,7 @@ void func_01B025F8(void)
     func_0029A848(&w->v1BA0);
 }
 
-int func_01B02628(void)
+int blitz_ace_has_no_partner(void)
 {
     return D_01B0A5F0->w1F1C == -1;
 }

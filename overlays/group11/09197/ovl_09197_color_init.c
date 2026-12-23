@@ -15,7 +15,7 @@ typedef struct {
 extern EgoClass D_01B08CF0; /* EgoBgAmb */
 extern void EgoNode_attach(EgoBgAmb **);
 
-void func_01B0C320(EgoBgAmb **command)
+void EgoBgAmb_init(EgoBgAmb **command)
 {
     EgoBgAmb *effect;
     int packed[4] __attribute__((aligned(16)));

@@ -24,7 +24,7 @@ typedef struct {
     u8 unk04;
 } Arg71D8;
 
-void func_01B071D8(register Arg71D8 *a0) {
+void EgoVecThrow_visit(register Arg71D8 *a0) {
     func_01B07578(a0);
     if (!(a0->unk04 & 1)) {
         return;

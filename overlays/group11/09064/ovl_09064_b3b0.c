@@ -4,7 +4,7 @@ extern HeapCfg *D_01B004F4;
 extern HeapMgr D_01B004F8;
 extern Slot80 D_01B00530[];
 
-void func_01B0B3B0(Slot80 *p) {
+void scan_reticle_part_init(Slot80 *p) {
     int idx = p - D_01B00530;
     if (idx == 0) {
         HeapCfg *cfg = D_01B004F4;

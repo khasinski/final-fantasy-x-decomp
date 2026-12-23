@@ -11,89 +11,89 @@ extern u8 D_01B00598[8];
 extern int D_01B00EC8; /* charge pulse counter */
 extern u8 D_01B00ED0[8];
 
-void func_01B00610(W3Task *t);
-void func_01B00658(W3Task *t);
-void func_01B006B0(W3Task *t);
-void func_01B00700(W3Task *t);
-void func_01B007B8(W3Task *t);
-void func_01B00808(W3Task *t);
-void func_01B00858(W3Task *t);
-void func_01B00888(W3Task *t);
-void func_01B00898(W3Task *t);
-void func_01B00948(W3Task *t);
-void func_01B009D8(W3Task *t);
-void func_01B00A90(W3Task *t);
-void func_01B00CD8(W3Task *t);
-void func_01B00D48(W3Task *t);
+void rcef_seq_ready0_wait_motion(W3Task *t);
+void self_destruct_seq_start_motion(W3Task *t);
+void self_destruct_seq_spawn_charge_par(W3Task *t);
+void self_destruct_seq_emit_sparks_loop(W3Task *t);
+void self_destruct_seq_detonate(W3Task *t);
+void self_destruct_seq_hide_caster_wait(W3Task *t);
+void rcef_seq_reset_caster_motion(W3Task *t);
+void rcef_seq_task_finish(W3Task *t);
+void self_destruct_charge_par_task(W3Task *t);
+void self_destruct_blast_par_task(W3Task *t);
+void self_destruct_apply_all_damage(W3Task *t);
+void self_destruct_radial_spark_task(W3Task *t);
+void self_destruct_motion_178_wait(W3Task *t);
+void self_destruct_motion_179_delay(W3Task *t);
 
-void func_01B005D0(W3Task *t)
+void self_destruct_seq_wait_cue_idle(W3Task *t)
 {
     D_01B00EC8 = 0;
-    rcefTaskSetSeq(t, func_01B00610);
+    rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
-void func_01B00610(W3Task *t)
+void rcef_seq_ready0_wait_motion(W3Task *t)
 {
     rcefEffectReady(0);
-    rcefTaskSetSeq(t, func_01B00658);
+    rcefTaskSetSeq(t, self_destruct_seq_start_motion);
     rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
-void func_01B00658(W3Task *t)
+void self_destruct_seq_start_motion(W3Task *t)
 {
     rcefPlaySe(0);
-    rcefMainCreateTask(&D_00313CB0, func_01B00CD8);
-    rcefTaskSetSeq(t, func_01B006B0);
+    rcefMainCreateTask(&D_00313CB0, self_destruct_motion_178_wait);
+    rcefTaskSetSeq(t, self_destruct_seq_spawn_charge_par);
     rcefTaskWait(t, 84);
 }
 
-void func_01B006B0(W3Task *t)
+void self_destruct_seq_spawn_charge_par(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, func_01B00898);
-    rcefTaskSetSeq(t, func_01B00700);
+    rcefMainCreateTask(&D_00313CB0, self_destruct_charge_par_task);
+    rcefTaskSetSeq(t, self_destruct_seq_emit_sparks_loop);
     rcefTaskWait(t, 2);
 }
 
-void func_01B00700(W3Task *t)
+void self_destruct_seq_emit_sparks_loop(W3Task *t)
 {
     int i;
 
     for (i = 0; i < 6; i++) {
-        rcefMainCreateTask(&D_00313CB0, func_01B00A90);
+        rcefMainCreateTask(&D_00313CB0, self_destruct_radial_spark_task);
     }
     if (++D_01B00EC8 >= 10) {
-        rcefTaskSetSeq(t, func_01B007B8);
+        rcefTaskSetSeq(t, self_destruct_seq_detonate);
         rcefTaskWait(t, 10);
     }
 }
 
-void func_01B007B8(W3Task *t)
+void self_destruct_seq_detonate(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, func_01B00948);
-    rcefTaskSetSeq(t, func_01B00808);
+    rcefMainCreateTask(&D_00313CB0, self_destruct_blast_par_task);
+    rcefTaskSetSeq(t, self_destruct_seq_hide_caster_wait);
     rcefTaskWait(t, 8);
 }
 
-void func_01B00808(W3Task *t)
+void self_destruct_seq_hide_caster_wait(W3Task *t)
 {
     MsSetChrVisible(D_00313CB0.caster, 0);
-    rcefTaskSetSeq(t, func_01B00858);
+    rcefTaskSetSeq(t, rcef_seq_reset_caster_motion);
     rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
-void func_01B00858(W3Task *t)
+void rcef_seq_reset_caster_motion(W3Task *t)
 {
     rcefResetCasterMotion();
-    rcefTaskSetSeq(t, func_01B00888);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
 }
 
-void func_01B00888(W3Task *t)
+void rcef_seq_task_finish(W3Task *t)
 {
     t->flags |= 4;
 }
 
-void func_01B00898(W3Task *t)
+void self_destruct_charge_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     int caster = D_00313CB0.caster;
@@ -109,11 +109,11 @@ void func_01B00898(W3Task *t)
     o->scale[2] = 0.15f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
-    rcefTaskSetSeq(t, func_01B00888);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B00948(W3Task *t)
+void self_destruct_blast_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     int caster = D_00313CB0.caster;
@@ -125,23 +125,23 @@ void func_01B00948(W3Task *t)
     o->scale[2] = 0.8f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
-    rcefTaskSetSeq(t, func_01B009D8);
+    rcefTaskSetSeq(t, self_destruct_apply_all_damage);
     rcefTaskWait(t, 10);
 }
 
-void func_01B009D8(W3Task *t)
+void self_destruct_apply_all_damage(W3Task *t)
 {
     int i;
 
     for (i = 0; i < D_00313CB0.target_count; i++) {
         rcefSetDamage(D_00313CB0.targets[i], 0);
     }
-    rcefTaskSetSeq(t, func_01B00888);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 /* radial ring-spark spawner */
-void func_01B00A90(W3Task *t)
+void self_destruct_radial_spark_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float k = 4.656612873077393e-10f;
@@ -190,34 +190,34 @@ void func_01B00A90(W3Task *t)
     o->rgba_vel[2] = 0;
     o->rgba_vel[3] = -0.045f;
     rcefObjAnimeStart(&D_00313CB0, o, 0);
-    rcefTaskSetSeq(t, func_01B00888);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskWait(t, 20);
 }
 
-void func_01B00CD8(W3Task *t)
+void self_destruct_motion_178_wait(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     int caster = D_00313CB0.caster;
 
     rcefSetMotion(caster, 178);
-    rcefTaskSetSeq(t, func_01B00D48);
+    rcefTaskSetSeq(t, self_destruct_motion_179_delay);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     o->task.frame[o->task.sp].count = caster;
 }
 
-void func_01B00D48(W3Task *t)
+void self_destruct_motion_179_delay(W3Task *t)
 {
     int caster = D_00313CB0.caster;
 
     rcefSetMotion(caster, 179);
-    rcefTaskSetSeq(t, func_01B00888);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskWait(t, 10);
 }
 
 int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B00ED0, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00590, (struct HeapMgr *)D_01B00598);
-    rcefMainCreateTask(&D_00313CB0, func_01B005D0);
+    rcefMainCreateTask(&D_00313CB0, self_destruct_seq_wait_cue_idle);
     return 0;
 }
 

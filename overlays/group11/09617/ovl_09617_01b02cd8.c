@@ -16,7 +16,7 @@ typedef struct {
 
 extern void EgoListItm_unlink(void *);
 
-void func_01B02CD8(Ovl09432Ctx *a0) {
+void triumphant_grasp_scale_task(Ovl09432Ctx *a0) {
     void *tmp0;
     Ovl09617A *s = a0->p04;
 

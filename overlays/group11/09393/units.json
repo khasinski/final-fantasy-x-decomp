@@ -26,9 +26,9 @@
           "D_01B07C10": "0x01B07C10",
           "D_01B0DB50": "0x01B0DB50",
           "D_01B93700": "0x01B93700",
-          "func_01B00DB8": "0x01B00DB8",
-          "func_01B00EB8": "0x01B00EB8",
-          "func_01B00F20": "0x01B00F20",
+          "hellbiter_script_task": "0x01B00DB8",
+          "hellbiter_particles_task": "0x01B00EB8",
+          "hellbiter_work_init": "0x01B00F20",
           "effect_chr_load_start": "0x01B03238",
           "effect_chr_load_poll": "0x01B03268",
           "effect_set_map_color_mod": "0x01B03AD0",
@@ -53,9 +53,9 @@
           "D_01B07C10": "0x01B07630",
           "D_01B0DB50": "0x01B0D590",
           "D_01B93700": "0x01B92C80",
-          "func_01B00DB8": "0x01B00C98",
-          "func_01B00EB8": "0x01B00D98",
-          "func_01B00F20": "0x01B00E00",
+          "hellbiter_script_task": "0x01B00C98",
+          "hellbiter_particles_task": "0x01B00D98",
+          "hellbiter_work_init": "0x01B00E00",
           "effect_chr_load_start": "0x01B02EF0",
           "effect_chr_load_poll": "0x01B02F20",
           "effect_set_map_color_mod": "0x01B03788",
@@ -177,7 +177,7 @@
         "text_end": "0x01B017A0",
         "syms": {
           "D_01B00740": "0x01B00740",
-          "func_01B01348": "0x01B01348",
+          "hellbiter_bite_strike_task": "0x01B01348",
           "effect_task_alloc": "0x01B04260",
           "effect_task_enqueue": "0x01B04428"
         }
@@ -188,7 +188,7 @@
         "text_end": "0x01B01540",
         "syms": {
           "D_01B00740": "0x01B00620",
-          "func_01B01348": "0x01B010E8",
+          "hellbiter_bite_strike_task": "0x01B010E8",
           "effect_task_alloc": "0x01B03F18",
           "effect_task_enqueue": "0x01B040E0"
         }
@@ -236,7 +236,7 @@
           "D_01B07C10": "0x01B07C10",
           "effect_script_run": "0x01B074C0",
           "effect_motion_seq_update": "0x01B03740",
-          "func_01B00FB0": "0x01B00FB0",
+          "hellbiter_dispose_head_chrs": "0x01B00FB0",
           "effect_task_free": "0x01B042E0"
         }
       },
@@ -251,7 +251,7 @@
           "D_01B07C10": "0x01B07630",
           "effect_script_run": "0x01B07178",
           "effect_motion_seq_update": "0x01B033F8",
-          "func_01B00FB0": "0x01B00E90",
+          "hellbiter_dispose_head_chrs": "0x01B00E90",
           "effect_task_free": "0x01B03F98"
         }
       }
@@ -299,8 +299,8 @@
           "D_01B07BB0": "0x01B07BB0",
           "D_01B07C10": "0x01B07C10",
           "D_01B0DB50": "0x01B0DB50",
-          "func_01B012D8": "0x01B012D8",
-          "func_01B01338": "0x01B01338",
+          "hellbiter_snap_par_to_head_cb": "0x01B012D8",
+          "hellbiter_trigger_hit_motion_cb": "0x01B01338",
           "particle_apply_damage": "0x01B04B80",
           "particle_apply_hit_motion_only": "0x01B04B90",
           "particle_mgr_start": "0x01B045C0",
@@ -324,8 +324,8 @@
           "D_01B07BB0": "0x01B075D0",
           "D_01B07C10": "0x01B07630",
           "D_01B0DB50": "0x01B0D590",
-          "func_01B012D8": "0x01B01078",
-          "func_01B01338": "0x01B010D8",
+          "hellbiter_snap_par_to_head_cb": "0x01B01078",
+          "hellbiter_trigger_hit_motion_cb": "0x01B010D8",
           "particle_apply_damage": "0x01B04838",
           "particle_apply_hit_motion_only": "0x01B04848",
           "particle_mgr_start": "0x01B04278",

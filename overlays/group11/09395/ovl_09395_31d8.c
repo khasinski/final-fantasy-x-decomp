@@ -30,7 +30,7 @@ extern void pppInitEnv(void *, void *, void *, int);
 extern int Ch_DataRead(int);
 extern void ChN_ReadSystemMGRPstart(int, int);
 extern u8 *MsGetTargetSortList(int, int *, int);
-extern void func_01B04608(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **slot, void *res, int i)
 {
@@ -58,7 +58,7 @@ static __inline__ void apply_resources(int first, void **slot, void **second, vo
     *slot = arena;
 }
 
-int func_01B031D8(int effect)
+int mega_death_effect_setup(int effect)
 {
     int i;
     u32 hit;
@@ -94,7 +94,7 @@ int func_01B031D8(int effect)
         }
     }
     D_01B011EC = 0;
-    func_01B04608(&D_01B011F8, D_01B00790, 16);
+    timed_effect_ring_init_quiet(&D_01B011F8, D_01B00790, 16);
     D_01B00F70[0] = 0.0f;
     D_01B00F70[1] = -30.0f;
     D_01B00F70[2] = -54.0f;

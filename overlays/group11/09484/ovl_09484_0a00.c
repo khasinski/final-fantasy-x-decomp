@@ -23,8 +23,8 @@ extern P8PObj g_ovl_53e0[];
 extern void *g_ovl_ptr_79e0;
 
 extern void fn_ovl_0dc0(P8Task *);
-extern void fn_ovl_0ed0(struct ScriptWork *, int);
-extern void fn_ovl_0f60(struct ScriptWork *, int);
+extern void effect_env_tri_draw_shape1_rot094(struct ScriptWork *, int);
+extern void effect_env_tri_draw_shape8_rot0(struct ScriptWork *, int);
 extern int effect_target_get_chr_id(int);
 extern void effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
@@ -66,8 +66,8 @@ int ovl_09484_0a00(void)
     ctx = g_ovl_53e0;
     effect_target_get_yaw(-1);
 
-    g_ovl_dat_0450[30] = fn_ovl_0ed0;
-    g_ovl_dat_04d8[30] = fn_ovl_0f60;
+    g_ovl_dat_0450[30] = effect_env_tri_draw_shape1_rot094;
+    g_ovl_dat_04d8[30] = effect_env_tri_draw_shape8_rot0;
 
     delay = 0;
     for (i = 0; i < g_ovl_dat_0608.total; i++, delay += 45) {

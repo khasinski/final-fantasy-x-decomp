@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern void effect_target_get_root_mtx(s32, float (*)[4]);
 extern void *effect_target_get_handle(s32);
-extern void func_01B01938(float *, float *, float *, float *);
+extern void tri_calc_normal(float *, float *, float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 static inline float wrap_angle(float a) {
@@ -15,7 +15,7 @@ static inline float wrap_angle(float a) {
     return a;
 }
 
-void func_01B02C60(SceneTask *task) {
+void kozuka_embedded_knives_task(SceneTask *task) {
     float m0[4][4];
     float m1[4][4];
     float m2[4][4];
@@ -59,7 +59,7 @@ void func_01B02C60(SceneTask *task) {
         sceVu0ApplyMatrix(va, m2, (*it->points[0]));
         sceVu0ApplyMatrix(vb, m2, (*it->points[1]));
         sceVu0ApplyMatrix(vc, m2, (*it->points[2]));
-        func_01B01938(ve, va, vb, vc);
+        tri_calc_normal(ve, va, vb, vc);
 
         ve[0] *= 1000.0f;
         ve[1] *= 1000.0f;
@@ -97,6 +97,6 @@ void func_01B02C60(SceneTask *task) {
         sceVu0ScaleVectorXYZ(m0[0], m0[0], 0.002f);
         sceVu0ScaleVectorXYZ(m0[1], m0[1], 0.002f);
         sceVu0ScaleVectorXYZ(m0[2], m0[2], 0.002f);
-        func_01B02AF8(m0);
+        kozuka_draw_embedded_knife(m0);
     }
 }

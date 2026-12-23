@@ -11,7 +11,7 @@ extern char D_01B03FF8[];
 
 extern int func_01B03408(char *, ...);
 
-void func_01B014B0(Slot80 *p)
+void geosgano_escape_distortion_init(Slot80 *p)
 {
     func_01B03408(D_01B03FF8, D_01B01058);
     g_PppCurrentHeapMgr = &D_01B007E8;
@@ -28,7 +28,7 @@ void func_01B014B0(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B01570(Slot80 *p)
+int geosgano_escape_distortion_update(Slot80 *p)
 {
 #include "shared/slot80_09419_body.inc.c"
 }

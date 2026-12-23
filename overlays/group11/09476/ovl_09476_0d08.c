@@ -17,7 +17,7 @@ extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 
-void ovl_09476_0d08(void)
+void wakizashi_init_state(void)
 {
     float sp00[4];
     float sp10[4];

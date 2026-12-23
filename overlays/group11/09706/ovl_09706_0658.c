@@ -9,11 +9,11 @@ extern void *g_pppPacketPtr;
 extern int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, short);
 extern int sceGsExecStoreImage(void *, void *);
 extern void op_oef2_tex_clut_cue_trans(int);
-extern void func_01B01440(void *);
+extern void timed_effect_ring_update(void *);
 extern int sceGsSetDefLoadImage(void *, short, short, short, short, short, short, short);
 extern int sceGsExecLoadImage(void *, void *);
 
-void func_01B00658(void *arg0, void *arg1) {
+void title_vram_swap_draw_cb(void *arg0, void *arg1) {
     sceGsSetDefStoreImage(D_01B01650, 0x2E00, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
     sceGsExecStoreImage(D_01B01650, D_01B0040C);
@@ -30,7 +30,7 @@ void func_01B00658(void *arg0, void *arg1) {
     op_oef2_tex_clut_ovl_clear(0x2000);
     op_zbuf_fill(0);
     g_pppPacketPtr = D_01B00408;
-    func_01B01440(D_01B00538);
+    timed_effect_ring_update(D_01B00538);
     sceGsSetDefLoadImage(D_01B01730, 0x2E00, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
     func_002DA610(0, 0);

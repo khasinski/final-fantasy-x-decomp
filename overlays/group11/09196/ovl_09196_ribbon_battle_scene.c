@@ -1,4 +1,4 @@
-#define UPDATE_SCENE func_01B07A38
+#define UPDATE_SCENE anima_summon_scene_task
 #define SCENE_09196
 #define SYM_actors "D_01B00BB0"
 #define SYM_character "D_01B00740"
@@ -17,8 +17,8 @@
 #define SYM_emitterTable "D_01B196F0"
 #define SYM_initEffect "func_01B16AE0"
 #define SYM_initNode "func_01B11270"
-#define SYM_initPass "func_01B0B6D8"
-#define SYM_initRibbon "func_01B0B2F8"
+#define SYM_initPass "EgoDttTail_init"
+#define SYM_initRibbon "EgoVecStk_init"
 #define SYM_initRotation "func_01B13678"
 #define SYM_leadActor "D_01B00BAC"
 #define SYM_linkA "func_01B12258"

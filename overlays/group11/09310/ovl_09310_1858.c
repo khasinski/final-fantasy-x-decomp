@@ -34,7 +34,7 @@ static inline void wrap_angle(float *p, float d)
     *p = v;
 }
 
-int func_01B01858(void)
+int blender_spin_targets_step(void)
 {
     float m0[16];
     float m1[16];

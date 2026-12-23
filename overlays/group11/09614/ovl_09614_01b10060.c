@@ -21,7 +21,7 @@ typedef struct {
     EgdBlur *parent;
 } Arg10060;
 
-void func_01B10060(Arg10060 *a0)
+void EgdBlur_init_zero_flag(Arg10060 *a0)
 {
     EgdBlur *a1 = a0->obj;
     EgdBlur *a2 = a0->parent;

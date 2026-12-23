@@ -27,9 +27,9 @@ typedef struct {
 } Pkt1930;
 
 extern Pkt1930 D_01B01930;
-extern void func_01B004F8(void);
+extern void earthquake_restore_gs_env(void);
 
-void ovl_09229_0568(u32 alpha)
+void earthquake_draw_screen_blur(u32 alpha)
 {
     s32 idx;
     u8 *p = (u8 *)Sg_GetDBuffDC(&idx);
@@ -99,5 +99,5 @@ void ovl_09229_0568(u32 alpha)
     D_01B01930.xyz3[3] = 0;
 
     op_packet_add_ot_after_ppp(&D_01B01930, 16, 1, 0);
-    func_01B004F8();
+    earthquake_restore_gs_env();
 }

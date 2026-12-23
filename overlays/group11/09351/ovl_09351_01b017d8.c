@@ -16,10 +16,10 @@ extern struct YiMesh1854D8 *D_01B0E82C;
 extern u8 *D_01B0E834;
 extern u8 D_01B13FE0[];
 
-extern void func_01B01908(P8Task *);
-extern void func_01B019B8(P8Task *);
-extern void func_01B01A20(void);
-extern void func_01B022D0(void);
+extern void hellfire_script_task(P8Task *);
+extern void hellfire_particle_task(P8Task *);
+extern void hellfire_init_arena_layout(void);
+extern void hellfire_camera_init(void);
 extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -27,7 +27,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void animated_particle_pool_init(void *, s32);
 
-s32 func_01B017D8(void)
+s32 hellfire_scene_start(void)
 {
     u8 *s1;
     P8PppMgr *s0;
@@ -43,15 +43,15 @@ s32 func_01B017D8(void)
     s0 = &D_01B0D6B8;
     s0->cfg = P8ParticleConfig(D_01B13FE0, 0);
     particle_mgr_init(s0, D_01B00040, s1, 0x40000);
-    func_01B01A20();
-    func_01B022D0();
+    hellfire_init_arena_layout();
+    hellfire_camera_init();
     effect_set_map_color_mod(1);
     effect_script_start(&D_01B0E7A8, D_01B009A0);
-    p = effect_task_alloc(func_01B01908);
+    p = effect_task_alloc(hellfire_script_task);
     p->group = 1;
     effect_task_enqueue(p);
     animated_particle_pool_init(s1 + 0x1F0000, 0x200);
-    p = effect_task_alloc(func_01B019B8);
+    p = effect_task_alloc(hellfire_particle_task);
     p->group = 2;
     effect_task_enqueue(p);
     return 0;

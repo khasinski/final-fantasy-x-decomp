@@ -16,7 +16,7 @@ void effect_color_flash_start(ColorTrack *, s32);
 void effect_zoom_blur_start(Burst *, s32);
 void Sg_SetFocus(s32, s32);
 
-void ovl_09206_49a8(void) {
+void shiva_summon_cloak_burst_start(void) {
     MeshEffect09206 *s3 = D_01B0C888;
     P8PObj *s2 = &s3->objects[4];
     float a, b;

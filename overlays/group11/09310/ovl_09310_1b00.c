@@ -11,7 +11,7 @@ extern void effect_target_get_bone_pos(int, int, float *, float *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void func_01B01B00(void)
+void blender_emit_sparks_step(void)
 {
     float v0[4];
     float v1[4];

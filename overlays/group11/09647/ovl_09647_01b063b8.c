@@ -16,7 +16,7 @@ extern u8 D_01B01000[];
 extern u8 D_01B012E0[];
 extern u8 D_01B01490[];
 
-extern void func_01B054A0(void *, void *);
+extern void energy_ray_short_beam_start(void *, void *);
 extern void EgoLookAng_init(void *);
 extern void func_01B0C280(void *);
 extern void func_01B0C388(void *);
@@ -27,7 +27,7 @@ extern void func_01B14760(void *);
 extern void func_01B14798(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B063B8(TaskArg63B8 *s2) {
+void energy_ray_short_scene_task(TaskArg63B8 *s2) {
     EgoMessages6 args;
     void *m30[1];
     void *m34[1];
@@ -132,7 +132,7 @@ void func_01B063B8(TaskArg63B8 *s2) {
     }
     case 5: {
         u8 *p140 = s4 + 0x140;
-        func_01B054A0(s4 + 0x620, p140);
+        energy_ray_short_beam_start(s4 + 0x620, p140);
         {
             void **p = args;
             p[0] = D_01B01490;

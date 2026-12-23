@@ -25,7 +25,7 @@ typedef struct {
 extern void EgoChrOvr_mark_done(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
-void ovl_09629_01b033b8(Arg33B8 *a0)
+void draws_sword_chr_glow_task(Arg33B8 *a0)
 {
     void *msg[2];
     Obj33B8 *s0 = a0->p04;

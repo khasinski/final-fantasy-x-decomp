@@ -1,7 +1,7 @@
 #include "animated_particle.h"
 #include "vu0_overlay.h"
 
-void func_01B04540(AnimatedParticlePool *pool, float *matrix, float gravity, float drag)
+void anim_particle_pool_set_forces(AnimatedParticlePool *pool, float *matrix, float gravity, float drag)
 {
     float *destination = pool->matrix;
     /* DEBT(REG): Test the matrix in a2 while a1 retains the copy source. */

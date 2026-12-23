@@ -12,7 +12,7 @@ typedef struct {
 
 extern void func_01B04948(void **);
 
-void func_01B03348(Arg3348 *a)
+void EgoTgts_cleanup_simple(Arg3348 *a)
 {
     Obj3348 *o = a->obj;
     int i;

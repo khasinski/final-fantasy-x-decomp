@@ -15,7 +15,7 @@ extern float D_01B004F0[][4];
 extern float D_01B00520[][4];
 extern float D_01B00530[][4];
 
-void func_01B013C0(TargetMotion_09492 *s2)
+void slice_dice_select_preset_waypoint(TargetMotion_09492 *s2)
 {
     float v0[4];
     float v1[4];

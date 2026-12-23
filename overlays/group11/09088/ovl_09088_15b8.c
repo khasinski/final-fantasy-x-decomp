@@ -4,7 +4,7 @@
 extern void op_oef2_texture_load(void *, int);
 extern void op_oef2_clut_load(void *, int);
 
-void func_01B015B8(void *a0, int n1, int n2)
+void effect_load_tex_clut_counts(void *a0, int n1, int n2)
 {
     int i;
     for (i = 0; i < n1; i++) {
@@ -15,7 +15,7 @@ void func_01B015B8(void *a0, int n1, int n2)
     }
 }
 
-void func_01B01668(void *a0, int base, int n1, int n2)
+void effect_load_tex_clut_offset(void *a0, int base, int n1, int n2)
 {
     int i;
     for (i = 0; i < n1; i++) {
@@ -26,7 +26,7 @@ void func_01B01668(void *a0, int base, int n1, int n2)
     }
 }
 
-void func_01B01720(void *a0, s16 *p1, s16 *p2)
+void effect_load_tex_clut_lists(void *a0, s16 *p1, s16 *p2)
 {
     if (p1 != 0) {
         while (*p1 != -1) {

@@ -23,7 +23,7 @@ extern void MsEffectEndMotion(s32, s32);
 extern void func_01B057B0(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B029E8(TaskArg29E8 *s2) {
+void camisade_cindy_anim_task(TaskArg29E8 *s2) {
     float sp0[4];
     void *m10[1];
     void *m14[1];

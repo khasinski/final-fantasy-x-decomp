@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern EgoClass D_01B020B8; /* EgoFixMat */
 
-void func_01B03BA8(u8 **s1)
+void EgoFixMat_copy_from(u8 **s1)
 {
     u8 *s0 = s1[0];
 

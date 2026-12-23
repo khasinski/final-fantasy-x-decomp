@@ -10,7 +10,7 @@ typedef struct {
     u8 *p04;
 } Ctx2EE0;
 
-void func_01B02EE0(Ctx2EE0 *a0) {
+void triumphant_grasp_caster_motion_task(Ctx2EE0 *a0) {
     u8 pad[0x10];
     void *tmp0;
     void *tmp1;

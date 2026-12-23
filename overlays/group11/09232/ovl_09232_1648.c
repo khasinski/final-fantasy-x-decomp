@@ -9,7 +9,7 @@ extern HeapMgr D_01B00808;
 extern s32 D_01B009C4;
 
 
-s32 func_01B01648(Slot80 *s1) {
+s32 doom_target_curse_part1_update(Slot80 *s1) {
     float f;
 
     if (D_01B009C4 == 0) {

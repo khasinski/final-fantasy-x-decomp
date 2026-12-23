@@ -8,7 +8,7 @@ void effect_target_set_texture_base(int a0, int a1, int a2);
 void *Sg_PacketGetPtr(void);
 struct Chr;
 
-void func_01B01F28(void)
+void yojimbo_summon_capture_yuna_mdc(void)
 {
     void *s0 = effect_target_get_handle(0);
 

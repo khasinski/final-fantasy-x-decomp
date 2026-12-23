@@ -107,7 +107,7 @@ extern void sceVu0InversMatrix(float (*)[4], float (*)[4]);
 extern void sceVu0ScaleVector(float *, float *, float);
 extern void FlushCache(s32);
 
-extern void func_01B02AE0(EgoChrOvr **);
+extern void EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoNode_detach(EgoChrOvr **);
 
 /* Keep repeated stack addresses local to each vector-library call. */
@@ -146,7 +146,7 @@ typedef union {
     s32 i;
 } Reg2B28; /* DEBT(TYPE): splitting $3/$5/$6/$8 into separate int and pointer vars alters CLUT/DMA reg allocation */
 
-void func_01B02B28(Visitor *visitor)
+void EgoChrOvr_visit(Visitor *visitor)
 {
     register Reg2B28 r_3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
     register Reg2B28 r_5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
@@ -184,7 +184,7 @@ void func_01B02B28(Visitor *visitor)
             frame.arg1 = node;
             EgoNode_detach(&frame.arg1);
             frame.arg2 = node;
-            func_01B02AE0(&frame.arg2);
+            EgoChrOvr_cleanup(&frame.arg2);
             return;
         }
         if (node->flags & 4) {
@@ -255,7 +255,7 @@ void func_01B02B28(Visitor *visitor)
             frame.arg3 = node;
             EgoNode_detach(&frame.arg3);
             frame.arg4 = node;
-            func_01B02AE0(&frame.arg4);
+            EgoChrOvr_cleanup(&frame.arg4);
             return;
         }
     }

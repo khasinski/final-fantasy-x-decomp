@@ -201,7 +201,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
         p.word[0] = obj0AC0;
         p.word[1] = (obj14C0 + 0x20);
         p.word[2] = D_01B007C0;
-        func_01B03EE0(p.word);
+        effect_calc_target_group_center(p.word);
         sceVu0CopyVector((obj1520 + 0x30), (obj1520 + 0x20));
         p.word[1] = obj14C0;
         p.word[0] = obj1520;

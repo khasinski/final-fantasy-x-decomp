@@ -44,9 +44,9 @@ extern u8 D_01B3C7A0[];
 
 int func_01B016A0(char *, ...);
 void func_01B016D0(char *);
-void func_01B01740(void *, void *, int);
-void func_01B017F0(void *);
-int func_01B01948(void *);
+void timed_effect_ring_init(void *, void *, int);
+void timed_effect_ring_update(void *);
+int timed_effect_ring_end_quiet(void *);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr *AtelGetCharHandleFromBindPC(int id);
@@ -55,7 +55,7 @@ int func_01B00BB8(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00BC0
+#define SHARED_FN oasis_splash_part0_start
 #define SHARED_S1 func_01B016A0
 #define SHARED_S2 D_01B01A10
 #define SHARED_S3 D_01B00498
@@ -70,7 +70,7 @@ int func_01B00BB8(void)
 #undef SHARED_S4
 #undef SHARED_S5
 
-int func_01B00C70(void)
+int oasis_splash_part0_update(void)
 {
     Ch_ElemGetPos((struct Chr *)D_01B00950, 0x66, 0, (struct Vec4 *)D_01B00B80);
     D_01B00B80[1] -= 0.2f;
@@ -88,7 +88,7 @@ int func_01B00C70(void)
     return 1;
 }
 
-int func_01B00D90(void)
+int oasis_splash_part0_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     _pppAllFreePObject(&D_01B004D0);
@@ -96,7 +96,7 @@ int func_01B00D90(void)
     return 1;
 }
 
-int func_01B00DD8(void)
+int oasis_splash_part1_start(void)
 {
     func_01B016A0(D_01B01A38, D_01B00954);
     g_PppCurrentHeapMgr = &D_01B00498;
@@ -115,7 +115,7 @@ int func_01B00DD8(void)
     return 1;
 }
 
-int func_01B00EA0(void)
+int oasis_splash_part1_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -131,7 +131,7 @@ int func_01B00EA0(void)
     return 1;
 }
 
-int func_01B00FB0(void)
+int oasis_splash_part1_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     _pppAllFreePObject(&D_01B00550);
@@ -139,7 +139,7 @@ int func_01B00FB0(void)
     return 0;
 }
 
-int func_01B00FF0(void)
+int oasis_splash_part2_start(void)
 {
     func_01B016A0(D_01B01A68);
     g_PppCurrentHeapMgr = &D_01B00498;
@@ -158,7 +158,7 @@ int func_01B00FF0(void)
     return 1;
 }
 
-int func_01B010B0(void)
+int oasis_splash_part2_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -174,7 +174,7 @@ int func_01B010B0(void)
     return 1;
 }
 
-int func_01B011C8(void)
+int oasis_splash_part2_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     _pppAllFreePObject(&D_01B005D0);
@@ -182,7 +182,7 @@ int func_01B011C8(void)
     return 0;
 }
 
-int func_01B01208(int a0)
+int oasis_splash_init(int a0)
 {
     u8 *mem = D_01B3C7A0;
 
@@ -198,8 +198,8 @@ int func_01B01208(int a0)
     _pppInitData(D_01B00494, D_01B00040);
     pppInitEnv(&D_01B00498, D_01B00494, D_01B0047C, 0x80000);
     BindParticleResources(&D_01B00498, D_01B00494);
-    func_01B01740(D_01B00958, D_01B00428, 1);
-    func_01B01740(D_01B00A68, D_01B00440, 2);
+    timed_effect_ring_init(D_01B00958, D_01B00428, 1);
+    timed_effect_ring_init(D_01B00A68, D_01B00440, 2);
     D_01B00950 = AtelGetCharHandleFromBindPC(0);
     if (D_01B00950 == 0) {
         func_01B016D0(D_01B01A98);
@@ -217,7 +217,7 @@ int func_01B01368(void)
     return 1;
 }
 
-int func_01B01370(void)
+int oasis_splash_ready_check(void)
 {
     if (D_01B00470 == 0) {
         if (op_et_cue_busy_check(0x2000) != 0) {
@@ -238,7 +238,7 @@ int func_01B01370(void)
     return D_01B00478;
 }
 
-void func_01B01418(void)
+void oasis_splash_busy_wait(void)
 {
     int i;
 
@@ -255,7 +255,7 @@ void func_01B01418(void)
     do { i--; } while (i != 0);
 }
 
-int func_01B014E8(void)
+int oasis_splash_update(void)
 {
     int pad[4]; /* DEBT(PADDING): match 0x20 stack frame */
     if (Sg_GetCurExecFrames() == 0 || D_01B00478 == 0) {
@@ -264,14 +264,14 @@ int func_01B014E8(void)
     g_pppPacketPtr = D_01B00480;
     D_01B00488 = D_01B00484;
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B017F0(D_01B00958);
+        timed_effect_ring_update(D_01B00958);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B017F0(D_01B00A68);
+        timed_effect_ring_update(D_01B00A68);
     }
     if (AtelGetEffectFlag(3) != 0) {
-        func_01B01948(D_01B00958);
-        func_01B01948(D_01B00A68);
+        timed_effect_ring_end_quiet(D_01B00958);
+        timed_effect_ring_end_quiet(D_01B00A68);
         func_01B016A0(D_01B01AA8, D_01B00954);
         MsEffectTerminate(D_01B0048C);
         return 1;

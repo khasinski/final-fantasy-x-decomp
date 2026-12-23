@@ -5,11 +5,11 @@ extern void func_01B05F08(void *);
 extern void EgoChrDraw_init(void *);
 extern void func_01B0C310(void *);
 extern void EgoOptpos_init(void *);
-extern void func_01B03168(void *, void *);
-extern void func_01B03740(void *, void *, void *, void *);
+extern void triumphant_grasp_caster_motion_start(void *, void *);
+extern void triumphant_grasp_grab_start(void *, void *, void *, void *);
 extern void func_01B05728(void *);
 extern void func_01B09708(void *);
-extern void func_01B02DB0(void *, void *, void *);
+extern void triumphant_grasp_scale_start(void *, void *, void *);
 extern void func_01B0D9C0(void *);
 extern void EgoNdPart_free(void *);
 extern void func_01B0DA80(void *);
@@ -72,7 +72,7 @@ static __inline__ void call_60b0(void *p) { void *m = p; func_01B060B0(&m); }
 static __inline__ void call_5fa8(void *p) { void *m = p; func_01B05FA8(&m); }
 static __inline__ void call_ea88(void *p) { void *m = p; EgoListItm_unlink(&m); }
 
-void func_01B03900(Ctx3900 *a0) {
+void triumphant_grasp_scene_task(Ctx3900 *a0) {
     register u8 *r3 __asm__("$3"); /* DEBT(REG): pin $v1 across case 0/11 call setups to match ee-gcc register selection */
     register u8 *v0_ __asm__("$2"); /* DEBT(REG): pin $v0 across case 0/11 address computations to match ee-gcc register selection */
     float vec[4];
@@ -172,10 +172,10 @@ retry:
                 }
             }
 
-            func_01B03168(s + 0xFD0, s3);
+            triumphant_grasp_caster_motion_start(s + 0xFD0, s3);
             {
                 void *a3 = s4;
-                func_01B03740(s + 0x11E0, s2, s3, a3);
+                triumphant_grasp_grab_start(s + 0x11E0, s2, s3, a3);
             }
 
             p->b = s1;
@@ -441,7 +441,7 @@ retry:
             /* fallthrough */
         case 31:
             if (*(s32 *)(s + 0x20) <= 0) {
-                func_01B02DB0(s + 0x1750, s + 0x3E0, s + 0x170);
+                triumphant_grasp_scale_start(s + 0x1750, s + 0x3E0, s + 0x170);
                 *(u32 *)(s + 0x18) = 50;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }

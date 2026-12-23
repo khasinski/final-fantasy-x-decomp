@@ -16,7 +16,7 @@ typedef struct {
 
 extern Ovl09063Obj *g_ptr_6008;
 
-void ovl_09063_0e90(Ovl09063Obj *obj)
+void particle_step_euler_angles_cb(Ovl09063Obj *obj)
 {
     Ovl09063Obj *p;
     float a;

@@ -15,7 +15,7 @@ typedef struct Ctx3238 {
 
 extern void EgoListItm_unlink(void *);
 
-void ovl_09629_01b03238(Ctx3238 *ctx)
+void draws_sword_aura_fp_task(Ctx3238 *ctx)
 {
     Task3238 *t = ctx->task;
 

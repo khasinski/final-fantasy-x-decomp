@@ -92,7 +92,7 @@ extern int MsGetChrModelID(int);
 extern int MsSetChrTransparent(int, int, float);
 extern int MsSetChrShadow(int, int);
 extern void ego_effect_start_task(void *);
-extern void func_01B02EB0(void *);
+extern void EgoTgts_init_link_list(void *);
 extern void func_01B047E0(void *);
 extern void func_01B07858(void *);
 extern void EgoBgVal_start_fade(void *);
@@ -101,7 +101,7 @@ extern void func_01B089E0(void *);
 extern void func_01B0B620(void *);
 extern void func_01B0B658(void *);
 
-void ovl_09190_22f8(OvlTask_09190_22f8 *task)
+void holy_scene_task(OvlTask_09190_22f8 *task)
 {
     OvlStack sk;
     Ovl22f8State *st = (Ovl22f8State *)task->p04;
@@ -114,7 +114,7 @@ retry:
         sk.args.u08.w = D_01B006B8;
         sk.args.u0C.w = 0;
         sk.args.u10.b = 1;
-        func_01B02EB0(&sk.args);
+        EgoTgts_init_link_list(&sk.args);
 
         sk.args.p00 = D_01B01180;
         sk.args.p04 = D_01B00A98;

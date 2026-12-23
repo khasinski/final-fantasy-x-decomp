@@ -1,6 +1,6 @@
 #include "transform_node_init.h"
 
-extern void fn_ovl_12b8(void);
+extern void ego_multi_hit_strike_damage_fade_task_05s(void);
 extern void EgoTask_init(void *msg);
 extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_2c88(void *msg);
@@ -70,7 +70,7 @@ void ovl_09132_16f0(Ovl9124Eff_09132_16f0 *eff)
     u8 *p888;
 
     message.words[0] = eff;
-    message.words[1] = (void *)fn_ovl_12b8;
+    message.words[1] = (void *)ego_multi_hit_strike_damage_fade_task_05s;
     message.words[2] = eff;
     EgoTask_init(message.words);
 

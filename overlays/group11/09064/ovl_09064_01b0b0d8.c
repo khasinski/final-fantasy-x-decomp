@@ -4,7 +4,7 @@
 extern HeapCfg *D_01B004F4;
 extern HeapMgr D_01B004F8;
 
-void func_01B0B0D8(Slot80 *a0)
+void scan_ring_part_init(Slot80 *a0)
 {
     DISC_WORD(PppPdt) *p = DISC_PTR(DISC_WORD(PppPdt), D_01B004F4->parts);
     g_PppCurrentHeapMgr = &D_01B004F8;

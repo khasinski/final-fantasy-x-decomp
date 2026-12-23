@@ -27,18 +27,18 @@ extern Oef2Hdr D_01B0E1E0;
 
 extern void *MsGetChrHandle(int);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void func_01B012C8(void);
-extern void func_01B01408(void);
+extern void yojimbo_summon_short_init_state(void);
+extern void yojimbo_summon_camera_init(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern void particle_obj_pool_init(void *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void animated_particle_pool_init(void *, int);
-extern void func_01B01170(P8Task *);
-extern void func_01B01260(P8Task *);
+extern void yojimbo_summon_short_script_task(P8Task *);
+extern void yojimbo_summon_particle_task(P8Task *);
 
-int func_01B01000(void)
+int yojimbo_summon_short_scene_start(void)
 {
     u8 *base = D_01BFADC0;
     P8Task *t;
@@ -58,20 +58,20 @@ int func_01B01000(void)
     }
     w->cfg = op_oef2_a_get(&D_01B0E1E0, 8, 0);
     particle_mgr_init(w, D_01B00040, base, 0x40000);
-    func_01B012C8();
-    func_01B01408();
+    yojimbo_summon_short_init_state();
+    yojimbo_summon_camera_init();
     effect_script_start(&D_01B08990, D_01B00810);
     effect_script_start(&D_01B089F0, D_01B00938);
     effect_set_map_color_mod(1);
     particle_obj_pool_init(base + 0x1D0000, 0x10);
 
-    t = effect_task_alloc(func_01B01170);
+    t = effect_task_alloc(yojimbo_summon_short_script_task);
     t->group = 1;
     effect_task_enqueue(t);
 
     animated_particle_pool_init(base + 0x1B0000, 0x400);
 
-    t = effect_task_alloc(func_01B01260);
+    t = effect_task_alloc(yojimbo_summon_particle_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

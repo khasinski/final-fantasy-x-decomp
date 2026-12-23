@@ -52,10 +52,10 @@
       "D_01B01580": "0x01B01580",
       "D_01B015F0": "0x01B015F0",
       "D_01B39EE0": "0x01B39EE0",
-      "func_01B010D0": "0x01B010D0",
+      "vec3_normalize_len": "0x01B010D0",
       "func_01B01190": "0x01B01190",
       "func_01B011C0": "0x01B011C0",
-      "func_01B01230": "0x01B01230"
+      "timed_effect_ring_init": "0x01B01230"
     }
   },
   {
@@ -83,8 +83,8 @@
       "func_01B01190": "0x01B01190",
       "func_01B011E8": "0x01B011E8",
       "func_01B01228": "0x01B01228",
-      "func_01B012E0": "0x01B012E0",
-      "func_01B01438": "0x01B01438"
+      "timed_effect_ring_update": "0x01B012E0",
+      "timed_effect_ring_end_quiet": "0x01B01438"
     }
   },
   {

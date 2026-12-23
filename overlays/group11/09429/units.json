@@ -10,9 +10,9 @@
     "discovered_code_bytes": 1404,
     "syms": {
       "shape_draw_work_reset_packet": "0x01B010F0",
-      "fn_1120": "0x01B01120",
-      "fn_11d8": "0x01B011D8",
-      "fn_1400": "0x01B01400",
+      "rainbow_main_task": "0x01B01120",
+      "rainbow_emit_rays_task": "0x01B011D8",
+      "rainbow_attach_bone_cb": "0x01B01400",
       "effect_target_get_chr_id": "0x01B01600",
       "effect_target_get_yaw": "0x01B01728",
       "effect_target_get_pos": "0x01B01850",
@@ -29,8 +29,8 @@
       "effect_screen_shake_start": "0x01B05CB0",
       "particle_obj_pool_init": "0x01B05F48",
       "effect_target_shade_pulse_start": "0x01B06020",
-      "fn_6148": "0x01B06148",
-      "fn_61e0": "0x01B061E0",
+      "attached_particle_pool_init": "0x01B06148",
+      "attached_particle_pool_alloc": "0x01B061E0",
       "effect_sound_follower_start": "0x01B06738",
       "g_0630": "0x01B00630",
       "g_0658": "0x01B00658",
@@ -118,7 +118,7 @@
       "g_b600": "0x01B0B600",
       "g_b604": "0x01B0B604",
       "g_b608": "0x01B0B608",
-      "fn_6290": "0x01B06290",
+      "attached_particle_pool_update": "0x01B06290",
       "effect_task_alloc": "0x01B03E10",
       "effect_task_enqueue": "0x01B03FD8"
     }

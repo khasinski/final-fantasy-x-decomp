@@ -12,7 +12,7 @@ void sceVu0MulMatrix(void *a, void *b, void *c);
 
 int func_01B03858(char *fmt, ...);
 
-int func_01B02C10(Slot80 *p)
+int geosgano_splash_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -21,7 +21,7 @@ int func_01B02C10(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B02C98(Slot80 *p)
+int geosgano_splash_close(Slot80 *p)
 {
     func_01B03858(D_01B045E0, D_01B01258);
     g_PppCurrentHeapMgr = &D_01B00880;

@@ -18,11 +18,11 @@ extern u8 D_01B1BE80;
 
 extern int func_01B01380(char *, ...);
 extern void func_01B013B0(char *, ...);
-extern void func_01B01CA0(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B00F78(int a0)
+int luca_water_effect_init(int a0)
 {
     int i;
 
@@ -40,7 +40,7 @@ int func_01B00F78(int a0)
     _pppInitData(D_01B00520, &D_01B00040);
     pppInitEnv(&D_01B00528, D_01B00520, D_01B0050C, 0x80000);
     BindParticleResources(&D_01B00528, D_01B00520);
-    func_01B01CA0(&D_01B007E0, &D_01B00428, 5);
+    timed_effect_ring_init(&D_01B007E0, &D_01B00428, 5);
     for (i = 0; i < 5; i++) {
         D_01B004F0[i] = AtelGetCharHandleFromBindPC2(i + 0x14);
         if (D_01B004F0[i] == 0) {

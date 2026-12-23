@@ -2,13 +2,13 @@
 
 extern float D_01B00820[];
 
-extern void func_01B03C48(void *);
+extern void hellfire_targets_center_cam_local(void *);
 
-void func_01B03CA0(void)
+void hellfire_update_cam_target_xz(void)
 {
     float v[4];
 
-    func_01B03C48(v);
+    hellfire_targets_center_cam_local(v);
     D_01B00820[0] = v[0];
     D_01B00820[2] = v[2];
 }

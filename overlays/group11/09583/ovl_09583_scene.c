@@ -28,12 +28,12 @@ extern char D_01B01B88[];
 extern void *g_pppPacketPtr;
 
 int func_01B017B8(char *fmt, ...);
-void func_01B01858(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
 extern TtRing D_01B00E98;
 extern TtEnt D_01B00B88[];
 
-int func_01B013B0(int a)
+int evrae_pyreflies_init(int a)
 {
     u8 *base;
     HeapCfg *c;
@@ -51,8 +51,8 @@ int func_01B013B0(int a)
     pppInitEnv(&D_01B00BC8, D_01B00BBC, D_01B00BAC, 0x80000);
     c = D_01B00BBC;
     BindParticleResources(&D_01B00BC8, c);
-    func_01B01858(&D_01B00D88, D_01B00B58, 2);
-    func_01B01858(&D_01B00E98, D_01B00B88, 1);
+    timed_effect_ring_init(&D_01B00D88, D_01B00B58, 2);
+    timed_effect_ring_init(&D_01B00E98, D_01B00B88, 1);
     return 1;
 }
 
@@ -66,7 +66,7 @@ int func_01B014E8(void)
     return 1;
 }
 
-#define SHARED_FN func_01B014F0
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00BA0
 #define SHARED_S2 D_01B00BA4
 #define SHARED_S3 D_01B00BB4
@@ -84,8 +84,8 @@ extern char D_01B01B98[];
 extern char D_01B01BA0[];
 int func_01B01810(char *fmt, ...);
 void func_01B01850(int, int);
-int func_01B01908(TtRing *r);
-int func_01B01A60(TtRing *r);
+int timed_effect_ring_update(TtRing *r);
+int timed_effect_ring_end_quiet(TtRing *r);
 
 int func_01B015A8(void)
 {
@@ -100,16 +100,16 @@ int func_01B015A8(void)
         func_01B01850(0x20, 0x1A);
         func_01B01850(0x20, 0);
         func_01B01810(D_01B01B98, D_01B00D88.frame);
-        func_01B01908(&D_01B00D88);
+        timed_effect_ring_update(&D_01B00D88);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B01850(0x20, 1);
         func_01B01810(D_01B01B98, D_01B00E98.frame);
-        func_01B01908(&D_01B00E98);
+        timed_effect_ring_update(&D_01B00E98);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B01A60(&D_01B00D88);
-        func_01B01A60(&D_01B00E98);
+        timed_effect_ring_end_quiet(&D_01B00D88);
+        timed_effect_ring_end_quiet(&D_01B00E98);
         func_01B017B8(D_01B01BA0, D_01B00D84);
         MsEffectTerminate(D_01B00BB4);
         return 1;

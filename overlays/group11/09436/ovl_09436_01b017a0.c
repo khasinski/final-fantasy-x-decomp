@@ -36,7 +36,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_target_set_damage_motion(s32, s32);
 
-void ovl_09436_01b017a0(EffectScript *a0)
+void energy_rain_vault_step(EffectScript *a0)
 {
     Work17A0 *s1 = D_01B09358;
     float *s2;

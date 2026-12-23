@@ -92,7 +92,7 @@ extern u8 D_01C510C0[];
 
 void *memcpy(void *, const void *, u32);
 
-void func_01B01D08(void);
+void magus_summon_cleanup(void);
 s32 effect_target_get_chr_id(s32);
 float effect_target_get_yaw(s32);
 void effect_target_get_pos(s32, void *, s32);
@@ -115,12 +115,12 @@ void effect_script_start(EffectScript *, EffectScriptWord *);
 s32 effect_script_run(EffectScript *);
 void animated_particle_pool_init(void *, s32);
 
-void func_01B018F8(P8Task *a0);
-void func_01B01A30(P8Task *);
-void func_01B01A98(void);
-void func_01B01C98(void);
+void magus_summon_script_task(P8Task *a0);
+void magus_summon_particles_task(P8Task *);
+void magus_summon_work_init(void);
+void magus_summon_camera_init(void);
 
-s32 func_01B01758(void)
+s32 magus_summon_scene_init(void)
 {
     u8 *base;
     Ovl09555D1258 *d1258;
@@ -146,22 +146,22 @@ s32 func_01B01758(void)
     mgr = &D_01B0AA60;
     mgr->cfg = P8ParticleConfig(D_01B10320, 0);
     particle_mgr_init(mgr, D_01B00040, base, 0x40000);
-    func_01B01A98();
-    func_01B01C98();
+    magus_summon_work_init();
+    magus_summon_camera_init();
     effect_script_start(&D_01B0AAA8, D_01B007D0);
     effect_script_start(&D_01B0AB08, D_01B00D80);
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(func_01B018F8);
+    t = effect_task_alloc(magus_summon_script_task);
     t->group = 1;
     effect_task_enqueue(t);
     animated_particle_pool_init(base + 0x180000, 0x400);
-    t = effect_task_alloc(func_01B01A30);
+    t = effect_task_alloc(magus_summon_particles_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void func_01B018F8(P8Task *a0)
+void magus_summon_script_task(P8Task *a0)
 {
     Ovl09555Work *w = D_01B0ABE8;
     s32 ret;
@@ -185,12 +185,12 @@ void func_01B018F8(P8Task *a0)
         effect_camera_update_all();
     } else {
         w->w230C = 1;
-        func_01B01D08();
+        magus_summon_cleanup();
         effect_task_free(a0);
     }
 }
 
-void func_01B01A30(P8Task *task)
+void magus_summon_particles_task(P8Task *task)
 {
     Ovl09555Work *w = D_01B0ABE8;
 
@@ -199,7 +199,7 @@ void func_01B01A30(P8Task *task)
     }
 }
 
-void func_01B01A98(void)
+void magus_summon_work_init(void)
 {
     Ovl09555Work *w = D_01B0ABE8;
     float pos[4];
@@ -250,7 +250,7 @@ void func_01B01A98(void)
     D_01B0ABDC = 1;
 }
 
-void func_01B01C98(void)
+void magus_summon_camera_init(void)
 {
     Ovl09555Work *w = D_01B0ABE8;
     EffectCamera *obj;

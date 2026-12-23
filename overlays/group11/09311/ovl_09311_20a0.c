@@ -20,8 +20,8 @@ extern Ovl65C0_09311 D_01B065C0;
 extern float D_01B06714;
 extern float D_01B06718;
 
-extern void func_01B00C48(void *, void *, void *, int, int);
-extern void func_01B02308(void);
+extern void mesh_draw_lit_dual_mode(void *, void *, void *, int, int);
+extern void effect_gs_restore_test_zbuf(void);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
 static __inline__ void wrap_angle(float *p, float d)
@@ -35,7 +35,7 @@ static __inline__ void wrap_angle(float *p, float d)
     *p = v;
 }
 
-void ovl_09311_20a0(void *arg0, void *arg1)
+void orb_death_mesh_draw_cb(void *arg0, void *arg1)
 {
     sceVu0FMATRIX m0;
     sceVu0FMATRIX m1;
@@ -76,7 +76,7 @@ void ovl_09311_20a0(void *arg0, void *arg1)
     m3[3][1] = 0.0f;
     m3[3][2] = 0.0f;
     res = op_oef2_a_get(&D_01B0BD20, 4, 0);
-    func_01B00C48(res, m0, m3, D_01B0671C, 1);
-    func_01B00C48(res, m0, m3, D_01B0671C / 2, 0);
-    func_01B02308();
+    mesh_draw_lit_dual_mode(res, m0, m3, D_01B0671C, 1);
+    mesh_draw_lit_dual_mode(res, m0, m3, D_01B0671C / 2, 0);
+    effect_gs_restore_test_zbuf();
 }

@@ -15,7 +15,7 @@ typedef struct {
 
 extern void EgoNode_attach(Msg12A48 *);
 
-void func_01B12A48(register Msg12A48 *s0)
+void EgoNode_attach_with_ptrs(register Msg12A48 *s0)
 {
     EgoNode_attach(s0);
     s0->node->p30 = s0->p08;

@@ -7,7 +7,7 @@ double func_002E9290(double);
 float func_002EC440(double);
 extern char D_01B015C0[];
 extern char D_01B015D0[];
-#define SHARED_FN func_01B010D0
+#define SHARED_FN vec3_normalize_len
 #include "shared/func_01B00F60_09528.inc.c"
 #undef SHARED_FN
 
@@ -37,7 +37,7 @@ void func_01B01228(int a, int b)
 {
 }
 
-#define SHARED_FN func_01B01230
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B01190
 #define SHARED_S2 D_01B015C0
 #define SHARED_S3 func_01B011C0
@@ -47,12 +47,12 @@ void func_01B01228(int a, int b)
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B012E0(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01438
+#define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 func_01B011C0
 #define SHARED_S2 D_01B015D0
 #include "shared/func_01B01098_09336.inc.c"

@@ -18,7 +18,7 @@ typedef struct Obj35A8 {
 } Obj35A8;
 
 extern u8 g_sym_0a58[];
-extern u8 g_sym_33b8[];
+extern u8 draws_sword_chr_glow_task[];
 
 extern void EgoChrOvr_build_mdc(void *msg);
 extern void EgoChrOvr_init(void *msg);
@@ -82,11 +82,11 @@ static __inline__ void call_4798(void *p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p
     EgoChrOvr_build_mdc(&m);
 }
 
-void ovl_09629_01b035a8(Obj35A8 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
+void draws_sword_chr_glow_start(Obj35A8 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
     void *sub = a0->sub50;
 
-    call_d050(a0, g_sym_33b8, a0);
+    call_d050(a0, draws_sword_chr_glow_task, a0);
     call_d458(g_sym_0a20, a0);
     call_4990(sub, g_sym_0a58, a1, a2, op_oef2_a_get(g_ptr_0618, 2, 10));
     call_4798(sub, a3, a4, 0x000F0000, 0x000BB800, 2, g_SgPacketPtr, 1);

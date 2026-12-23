@@ -1,14 +1,14 @@
 #include "particle_part_scene.h"
 
 extern PartScene9612 *D_01B0A568;
-extern void func_01B025D0(struct ScriptWork *, void *);
-extern void func_01B02600(struct ScriptWork *, void *);
-extern void func_01B02630(void);
-extern void func_01B02908(void);
+extern void ifrit_summon_debris_part1_cb(struct ScriptWork *, void *);
+extern void ifrit_summon_debris_part2_cb(struct ScriptWork *, void *);
+extern void ifrit_summon_spawn_burst_embers(void);
+extern void ifrit_summon_spawn_rising_sparks(void);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 
-void func_01B02C38(void) {
+void ifrit_summon_debris_explode_start(void) {
     PartScene9612 *base = D_01B0A568;
     PartCallback *firstCallbacks = base->parts.firstCallbacks;
     ParticlePart *firstParts = base->parts.first;
@@ -25,7 +25,7 @@ void func_01B02C38(void) {
         firstCallbacks[i] = 0;
     }
     for (i = 0x16; i < 0x30; i++) {
-        firstCallbacks[i] = func_01B025D0;
+        firstCallbacks[i] = ifrit_summon_debris_part1_cb;
     }
     p = firstParts;
     for (i = 0; i < 0x1A; i++, p++) {
@@ -37,7 +37,7 @@ void func_01B02C38(void) {
         secondCallbacks[i] = 0;
     }
     for (i = 4; i < 0x1F; i++) {
-        secondCallbacks[i] = func_01B02600;
+        secondCallbacks[i] = ifrit_summon_debris_part2_cb;
     }
     p = secondParts;
     for (i = 0; i < 0x1B; i++, p++) {
@@ -45,8 +45,8 @@ void func_01B02C38(void) {
     }
     secondObject->partCallbacks = secondCallbacks;
 
-    func_01B02630();
-    func_01B02908();
+    ifrit_summon_spawn_burst_embers();
+    ifrit_summon_spawn_rising_sparks();
 
     ClearBlurCallback(&base->blurs[0]);
     blur->start = 0x64;

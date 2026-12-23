@@ -8,7 +8,7 @@ extern char D_01B04CD0[];
 
 extern int func_01B03970(char *, ...);
 
-int func_01B02698(Slot80 *p)
+int macalania_spring3_hand_splash_init(Slot80 *p)
 {
     func_01B03970(D_01B04CD0, D_01B012C0);
     if (p - D_01B00DC0 == 0) {

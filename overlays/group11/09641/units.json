@@ -23,7 +23,7 @@
     "discovered_code_bytes": 108,
     "syms": {
       "D_01B00F40": "0x01B00F40",
-      "func_01B0B828": "0x01B0B828",
+      "aerospark_uw_camera_task": "0x01B0B828",
       "EgoTask_init": "0x01B18C30",
       "EgoTaskTag_push_back": "0x01B19038"
     }
@@ -53,7 +53,7 @@
       "D_01B00FD0": "0x01B00FD0",
       "D_01B0ACA8": "0x01B0ACA8",
       "D_01B0ACF0": "0x01B0ACF0",
-      "D_01B0B5E8": "0x01B0B5E8",
+      "ego_random_debris_particle_step": "0x01B0B5E8",
       "D_01B1A040": "0x01B1A040",
       "D_01B1A06C": "0x01B1A06C",
       "D_01B1A070": "0x01B1A070",
@@ -64,7 +64,7 @@
       "EgoTaskTag_init": "0x01B18F80",
       "func_01B0EC00": "0x01B0EC00",
       "ego_effect_start_task_reset_frame": "0x01B0CD58",
-      "func_01B0C290": "0x01B0C290"
+      "aerospark_uw_camera_start": "0x01B0C290"
     }
   },
   {
@@ -153,8 +153,8 @@
       "D_01B051E0": "0x01B051E0",
       "D_01B05600": "0x01B05600",
       "D_01B05B40": "0x01B05B40",
-      "func_01B0D2D8": "0x01B0D2D8",
-      "func_01B0D370": "0x01B0D370",
+      "EgoCam_set_target_src": "0x01B0D2D8",
+      "EgoCam_set_target_damp": "0x01B0D370",
       "EgoCam_set_roll": "0x01B0D518",
       "EgoCam_start_screen_offset": "0x01B0D588",
       "EgoCam_start_eye_ramp": "0x01B0D648",
@@ -162,7 +162,7 @@
       "EgoCam_init": "0x01B0D738",
       "func_01B0D848": "0x01B0D848",
       "EgoNode_detach": "0x01B0DE48",
-      "func_01B0E640": "0x01B0E640",
+      "ego_color_scalar_fade_start": "0x01B0E640",
       "func_01B0F0C8": "0x01B0F0C8",
       "func_01B0F138": "0x01B0F138",
       "func_01B0F330": "0x01B0F330",
@@ -242,9 +242,9 @@
       "D_01B0ACC0": "0x01B0ACC0",
       "D_01B1A040": "0x01B1A040",
       "D_01B1A06C": "0x01B1A06C",
-      "func_01B0DF80": "0x01B0DF80",
+      "EgdBlur2_init": "0x01B0DF80",
       "EgoNode_detach": "0x01B0E5D8",
-      "func_01B0E640": "0x01B0E640",
+      "ego_color_scalar_fade_start": "0x01B0E640",
       "func_01B0F138": "0x01B0F138",
       "func_01B0F1A8": "0x01B0F1A8",
       "func_01B0F288": "0x01B0F288",

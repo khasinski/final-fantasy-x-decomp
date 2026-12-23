@@ -22,7 +22,7 @@ extern void effect_camera_update_all(void);
 extern void func_01B02288(void);
 extern void effect_task_free(void *);
 
-void func_01B01F28(void *a0) {
+void ifrit_summon_script_task(void *a0) {
     PartScene9348 *s = D_01B0AB88;
     s32 r;
 

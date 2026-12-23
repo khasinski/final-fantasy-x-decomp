@@ -3,7 +3,7 @@
 
 extern void EgoNode_visit(EgoShortVisit *);
 
-void func_01B08030(EgoShortVisit *arg)
+void EgoCirPos_visit(EgoShortVisit *arg)
 {
     EgoVisitShortChildren(arg);
     if (arg->done & 1) {
@@ -27,6 +27,6 @@ void func_01B08030(EgoShortVisit *arg)
             tmp.s.basis = basis;
             tmp.s.angle = f;
         }
-        func_01B07CE0(&tmp.s);
+        EgoCirLine_eval_point(&tmp.s);
     }
 }

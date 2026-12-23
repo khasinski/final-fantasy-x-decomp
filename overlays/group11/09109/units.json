@@ -3411,7 +3411,7 @@
       "g_ovl_539c": "0x01B0539C",
       "shape_draw_work_reset_packet": "0x01B00708",
       "fn_ovl_0738": "0x01B00738",
-      "fn_ovl_07e8": "0x01B007E8",
+      "effect_timed_opt1_particle_burst_task": "0x01B007E8",
       "effect_get_caster_chr_id": "0x01B00A38",
       "effect_motion_seq_init": "0x01B02800",
       "effect_task_alloc": "0x01B033D8",

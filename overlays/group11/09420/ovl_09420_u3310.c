@@ -39,11 +39,11 @@ extern u8 D_01B8FC50[];
 
 int func_01B03858(char *, ...);
 void func_01B03888(char *, ...);
-void func_01B04178(void *, void *, int);
+void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B03310(int a0)
+int geosgano_effect_init(int a0)
 {
     func_01B03858(D_01B04678);
     D_01B0085C = D_01B8FC50;
@@ -62,10 +62,10 @@ int func_01B03310(int a0)
     BindParticleResources(&D_01B00880, D_01B00878);
     func_002EF0D0(&D_01B01130, 0, 0x30);
     D_01B01130.h02 = 0x80;
-    func_01B04178(D_01B01260, D_01B005E0, 8);
-    func_01B04178(D_01B01370, D_01B006A0, 1);
-    func_01B04178(D_01B01480, D_01B006B8, 1);
-    func_01B04178(D_01B01590, D_01B006D0, 8);
+    timed_effect_ring_init(D_01B01260, D_01B005E0, 8);
+    timed_effect_ring_init(D_01B01370, D_01B006A0, 1);
+    timed_effect_ring_init(D_01B01480, D_01B006B8, 1);
+    timed_effect_ring_init(D_01B01590, D_01B006D0, 8);
     D_01B01250 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B01250 == 0) {
         func_01B03888(D_01B04688);

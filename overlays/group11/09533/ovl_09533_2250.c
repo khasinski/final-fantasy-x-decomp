@@ -13,7 +13,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int func_01B02250(Slot80 *p)
+int ss_liki_splash_init(Slot80 *p)
 {
     func_01B02BC0(D_01B03858, D_01B00E60);
     g_PppCurrentHeapMgr = &D_01B006D0;

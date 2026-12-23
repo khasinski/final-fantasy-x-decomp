@@ -14,7 +14,7 @@ void effect_tex_clut_cue_range(void *a0, int a1, int a2);
 void effect_sound_cue_range(void *a0, int a1, int a2);
 void effect_sound_stream_cue(void *a0, int a1, int a2);
 
-int func_01B011B0(u32 a0)
+int yojimbo_summon_effect_init(u32 a0)
 {
     D_01B0A2F0 = a0;
     effect_targets_init_battle();

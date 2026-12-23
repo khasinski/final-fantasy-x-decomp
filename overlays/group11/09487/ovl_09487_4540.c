@@ -12,7 +12,7 @@ extern u8 D_01B03408;
 extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 struct Chr;
 
-#define SHARED_FN func_01B04540
+#define SHARED_FN reaper_chr_init
 #define SHARED_S1 D_01B00AC8
 #define SHARED_S2 D_01B00A40
 #define SHARED_S3 D_01B00760

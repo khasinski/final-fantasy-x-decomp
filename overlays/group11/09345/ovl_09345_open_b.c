@@ -4,10 +4,10 @@
 void rcefPlaySe(int a0);
 void rcefGetChrElemPos(int chr, int bone, float *in_off, float *out_pos);
 
-void func_01B00F58(W3Task *t);
-void func_01B01328(W3Task *t);
+void all_attack_recover_motion_seq(W3Task *t);
+void all_attack_projectile_launch_seq(W3Task *t);
 
-void func_01B00DF8(W3Task *t)
+void all_attack_second_volley_fire_seq(W3Task *t)
 {
     float off[4];
     float pos[4];
@@ -16,7 +16,7 @@ void func_01B00DF8(W3Task *t)
     RcefObj *o;
 
     rcefPlaySe(0);
-    o = rcefMainCreateTask(c, func_01B01328);
+    o = rcefMainCreateTask(c, all_attack_projectile_launch_seq);
     o->task.frame[o->task.sp].count = 2;
     off[0] = 0.0f;
     off[1] = 23.0f;
@@ -28,7 +28,7 @@ void func_01B00DF8(W3Task *t)
     o->pos[2] = pos[2];
     o->pos[3] = 0.0f;
 
-    o = rcefMainCreateTask(c, func_01B01328);
+    o = rcefMainCreateTask(c, all_attack_projectile_launch_seq);
     o->task.frame[o->task.sp].count = 3;
     off[0] = 0.0f;
     off[1] = -23.0f;
@@ -40,6 +40,6 @@ void func_01B00DF8(W3Task *t)
     o->pos[2] = pos[2];
     o->pos[3] = 0.0f;
 
-    rcefTaskSetSeq(t, func_01B00F58);
+    rcefTaskSetSeq(t, all_attack_recover_motion_seq);
     rcefTaskWait(t, 5);
 }

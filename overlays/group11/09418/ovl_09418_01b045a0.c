@@ -17,8 +17,8 @@ extern u8 D_01BC3480;
 extern u8 D_01CC3480;
 
 extern void ego_targets_init_simple(void);
-extern void func_01B040C8(void *);
-extern void func_01B04120(void *);
+extern void geosgano_collapse_debris_start(void *);
+extern void geosgano_collapse_scene_task(void *);
 extern void func_01B04EE8(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_init(void *);
@@ -33,7 +33,7 @@ typedef struct {
     int f28;
 } OvlB_09418_01b045a0;
 
-void func_01B04538(OvlB_09418_01b045a0 *a0) {
+void geosgano_collapse_scene_start(OvlB_09418_01b045a0 *a0) {
     struct {
         void *p00;
         void *p04;
@@ -41,7 +41,7 @@ void func_01B04538(OvlB_09418_01b045a0 *a0) {
     } arg0;
 
     arg0.p00 = a0;
-    arg0.p04 = (void *)func_01B04120;
+    arg0.p04 = (void *)geosgano_collapse_scene_task;
     arg0.p08 = a0;
     EgoTask_init(&arg0);
 
@@ -54,7 +54,7 @@ void func_01B04538(OvlB_09418_01b045a0 *a0) {
     a0->f28 = 0;
 }
 
-int func_01B045A0(void) {
+int geosgano_collapse_init(void) {
     struct {
         void *p00;
         int p04;
@@ -84,7 +84,7 @@ int func_01B045A0(void) {
     pppInitEnv(&D_01B0F4D0, D_01B0F4FC, &D_01BC3480, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B005C4, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B005C4, 0, 1000, 2);
-    func_01B040C8(&D_01B027A0);
-    func_01B04538((OvlB_09418_01b045a0 *)&D_01B028C0);
+    geosgano_collapse_debris_start(&D_01B027A0);
+    geosgano_collapse_scene_start((OvlB_09418_01b045a0 *)&D_01B028C0);
     return 0;
 }

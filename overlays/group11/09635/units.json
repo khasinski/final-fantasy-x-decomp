@@ -14,8 +14,8 @@
       "D_01B07504": "0x01B07504",
       "effect_run_camera_tasks": "0x01B00A70",
       "effect_run_update_tasks": "0x01B00AC0",
-      "func_01B00AF8": "0x01B00AF8",
-      "func_01B00B20": "0x01B00B20"
+      "hellbiter_load_head_chr_poll": "0x01B00AF8",
+      "hellbiter_scene_init": "0x01B00B20"
     }
   },
   {

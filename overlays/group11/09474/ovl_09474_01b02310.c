@@ -47,13 +47,13 @@ extern int D_01B0A48C;
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0FA30;
 
-extern void func_01B016B0(float, int);
-extern void func_01B022D8(void *);
+extern void warp_grid_draw(float, int);
+extern void yojimbo_summon_get_staff_tip_pos(void *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void func_01B02310(Ovl09474Obj *a0) {
+void yojimbo_summon_staff_sparks_cb(Ovl09474Obj *a0) {
     AnimatedParticleSlot *p;
     ShapeAnimation *t;
     float vz;
@@ -62,7 +62,7 @@ void func_01B02310(Ovl09474Obj *a0) {
         a0->f104 = 0;
         return;
     }
-    func_01B022D8(a0->pos);
+    yojimbo_summon_get_staff_tip_pos(a0->pos);
     p = animated_particle_pool_alloc();
     if (p == 0) {
         return;
@@ -87,12 +87,12 @@ void func_01B02310(Ovl09474Obj *a0) {
     p->endColor.rgba[3] = 0x50;
 }
 
-void func_01B02448(Ovl09474Obj *a0) {
-    func_01B022D8(a0->pos);
+void yojimbo_summon_staff_snap_pos_cb(Ovl09474Obj *a0) {
+    yojimbo_summon_get_staff_tip_pos(a0->pos);
     a0->f104 = 0;
 }
 
-void func_01B02478(void) {
+void yojimbo_summon_staff_aura_start(void) {
     Ovl09474State *s = D_01B0A480;
     Ovl09474Obj *obj;
 
@@ -104,16 +104,16 @@ void func_01B02478(void) {
 
     obj = &s->obj[3];
     particle_mgr_start(&D_01B0A2F8, obj, 3, 58, 0, 0, 0.045f);
-    obj->f104 = func_01B02310;
+    obj->f104 = yojimbo_summon_staff_sparks_cb;
     obj->rotC0[1] = s->fEC8;
 
     obj = &s->obj[2];
     particle_mgr_start(&D_01B0A2F8, obj, 2, 58, 0, 0, 0.045f);
-    obj->f104 = func_01B02448;
+    obj->f104 = yojimbo_summon_staff_snap_pos_cb;
     obj->rotC0[1] = s->fEC8;
 }
 
-void func_01B02598(void *arg0, void *arg1) {
+void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1) {
     Ovl09474State *s = D_01B0A480;
     float f = 0.0f;
     int a = 128;
@@ -148,5 +148,5 @@ void func_01B02598(void *arg0, void *arg1) {
         break;
     }
     }
-    func_01B016B0(f, a);
+    warp_grid_draw(f, a);
 }

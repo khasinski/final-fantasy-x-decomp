@@ -48,7 +48,7 @@ extern HeapCfg *D_01B0D1F4;
 extern u8 D_01D58200[];
 extern u8 D_01B58200[];
 
-s32 func_01B04CA8(void) {
+s32 seed_burst_init(void) {
     union {
         Args6 p;
         struct {

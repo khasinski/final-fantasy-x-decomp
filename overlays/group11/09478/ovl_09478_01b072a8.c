@@ -2,13 +2,13 @@
 #include "vu0.h"
 
 extern Scene9478 *g_state_ptr;
-extern void g_sym_6e90(P8Task *);
+extern void zanmato_blade_draw_task(P8Task *);
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void ovl_09478_01b072a8(void)
+void zanmato_blade_draw_start(void)
 {
     Scene9478 *base = g_state_ptr;
     float *rotation;
@@ -27,7 +27,7 @@ void ovl_09478_01b072a8(void)
     base->scene.poses[1].position.v.y -= 15.0f;
     effect_target_make_scale_rot_mtx(0, base->scene.transforms[1].r, rotation);
 
-    p = effect_task_alloc(g_sym_6e90);
+    p = effect_task_alloc(zanmato_blade_draw_task);
     base->scene.poseTask = p;
     effect_task_enqueue(p);
 }

@@ -1,6 +1,6 @@
 #include "model_node.h"
 
-s32 func_01B05F48(CharacterDraw **arg)
+s32 EgoChrOvr_cleanup_norm(CharacterDraw **arg)
 {
     struct Chr *h = (*arg)->source->character;
 

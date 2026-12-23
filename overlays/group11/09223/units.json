@@ -42,7 +42,7 @@
       "D_01B008C8": "0x01B008C8",
       "D_01B00D50": "0x01B00D50",
       "D_01B00D80": "0x01B00D80",
-      "func_01B043D8": "0x01B043D8",
+      "seed_burst_seed_task": "0x01B043D8",
       "func_01B05C60": "0x01B05C60",
       "func_01B06EB0": "0x01B06EB0",
       "func_01B08CB0": "0x01B08CB0",
@@ -63,7 +63,7 @@
       "D_01B008E8": "0x01B008E8",
       "D_01B0D1C8": "0x01B0D1C8",
       "D_01B0D1F4": "0x01B0D1F4",
-      "func_01B04628": "0x01B04628",
+      "seed_burst_seed_start": "0x01B04628",
       "func_01B0AE10": "0x01B0AE10",
       "EgoListItm_unlink": "0x01B0BE68"
     }
@@ -89,7 +89,7 @@
       "D_01B00BD4": "0x01B00BD4",
       "D_01B00C00": "0x01B00C00",
       "D_01B00E18": "0x01B00E18",
-      "func_01B04768": "0x01B04768",
+      "seed_burst_volley_task": "0x01B04768",
       "func_01B05C60": "0x01B05C60",
       "func_01B08CB0": "0x01B08CB0",
       "func_01B0A568": "0x01B0A568",
@@ -113,7 +113,7 @@
       "D_01B00E50": "0x01B00E50",
       "D_01B03D58": "0x01B03D58",
       "D_01B03D5C": "0x01B03D5C",
-      "func_01B04910": "0x01B04910",
+      "seed_burst_volley_start": "0x01B04910",
       "EgoListItm_unlink": "0x01B0BE68"
     }
   },

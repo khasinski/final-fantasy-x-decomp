@@ -13,17 +13,17 @@ typedef struct {
 } StateB48_09206_3cb0;
 
 extern StateB48_09206_3cb0 D_01B00B48;
-extern void func_01B03688(void);
+extern void shiva_summon_capture_prop_mdc(void);
 extern void effect_chr_load_start(int);
 extern void *effect_chr_alloc_with_mgrp(int);
 
-void func_01B039D8(void)
+void shiva_summon_load_props(void)
 {
     effect_chr_load_start(0x3011);
     effect_chr_load_start(0x3013);
 }
 
-void func_01B039F8(void)
+void shiva_summon_alloc_props(void)
 {
     StateB48_09206_3cb0 *s = &D_01B00B48;
     void *h;
@@ -39,5 +39,5 @@ void func_01B039F8(void)
     Ch_EnClip(h, 0);
 
     s->w04 = 3;
-    func_01B03688();
+    shiva_summon_capture_prop_mdc();
 }

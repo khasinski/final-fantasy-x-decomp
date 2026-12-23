@@ -9,7 +9,7 @@
 extern u8 D_01B0F660[];
 extern u8 D_01B00440[];
 extern int D_01B09070;
-extern void D_01B01D98(P8Task *);
+extern void shooting_star_eject_flight_task(P8Task *);
 
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
@@ -26,7 +26,7 @@ void effect_vibrate_stream_play(void *a0, int a1, int a2);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
 void effect_target_set_pos(int a0, void *a1);
 
-void func_01B01F80(void)
+void shooting_star_impact_start(void)
 {
     SceneWork_09438 *w = D_01B09058;
     float ang;
@@ -84,7 +84,7 @@ void func_01B01F80(void)
         w->acc[3] = 0.0f;
         w->flightFrames = 0x41;
         effect_target_set_shadow(0, 0);
-        t = effect_task_alloc(D_01B01D98);
+        t = effect_task_alloc(shooting_star_eject_flight_task);
         t->group = 1;
         effect_task_enqueue(t);
     }
@@ -113,7 +113,7 @@ void func_01B01F80(void)
     }
 }
 
-void func_01B02258(EffectScript *command)
+void shooting_star_return_step(EffectScript *command)
 {
     float pos[4];
     SceneWork_09438 *w = D_01B09058;

@@ -1,4 +1,4 @@
-#define DRAW_THREE_PASS_MESH func_01B01840
+#define DRAW_THREE_PASS_MESH mesh_draw_three_pass
 #define GET_VIEW effect_camera_get_slot
 #define EFFECT D_01B0C0B0
 #define TEXTURES D_01B11810

@@ -12,11 +12,11 @@ extern Oef2Hdr D_01B10250;
 extern u8 D_01C01380[];
 
 void particle_mgr_init(void *, void *, void *, int);
-void func_01B01958(void);
+void tornado_init_state(void);
 void effect_script_start(EffectScript *, EffectScriptWord *);
 void effect_set_map_color_mod(int);
 
-#define SHARED_FN func_01B01750
+#define SHARED_FN effect_script_work_scene_init
 #define SHARED_S1 D_01C01380
 #define SHARED_S2 D_01B092E0
 #define SHARED_S3 D_01B09324
@@ -25,15 +25,15 @@ void effect_set_map_color_mod(int);
 #define SHARED_S6 D_01B09320
 #define SHARED_S7 D_01B10250
 #define SHARED_S8 particle_mgr_init
-#define SHARED_S9 func_01B01958
+#define SHARED_S9 tornado_init_state
 #define SHARED_S10 effect_script_start
 #define SHARED_S11 D_01B09328
 #define SHARED_S12 D_01B005B0
 #define SHARED_S13 effect_set_map_color_mod
 #define SHARED_S14 effect_task_alloc
-#define SHARED_S15 func_01B01850
+#define SHARED_S15 tornado_script_task
 #define SHARED_S16 effect_task_enqueue
-#define SHARED_S17 func_01B018E8
+#define SHARED_S17 tornado_particle_task
 #include "shared/func_01B015E8_09439.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

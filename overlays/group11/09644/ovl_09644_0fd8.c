@@ -2,7 +2,7 @@
 
 extern int effect_chr_load_poll(int);
 
-int ovl_09644_0fd8(void)
+int yojimbo_summon_poll_gate(void)
 {
     return effect_chr_load_poll(0x3016) == 1;
 }

@@ -5,7 +5,7 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-void func_01B015A0(Mesh *mesh, Particle *p)
+void triangle_particles_init_from_mesh(Mesh *mesh, Particle *p)
 {
     float xyz[4][4];
     int count = mesh->count;

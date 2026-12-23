@@ -15,7 +15,7 @@ void MsEffectEndMotion(s32, s32);
 void MsEffectSetMotionFlag(s32);
 void func_01B0BFF8(void *);
 
-s32 func_01B09EC0(void)
+s32 anima_summon_cleanup(void)
 {
     void *args[1];
 

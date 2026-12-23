@@ -14,7 +14,7 @@ extern u64 g_GsEnvTestEntry;
 void effect_framebuffer_capture(void);
 void effect_framebuffer_restore(void);
 
-void func_01B00FF8(void *arg0, void *arg1)
+void effect_limit_overlay_draw(void *arg0, void *arg1)
 {
     u32 yc;
     DmaChannel *ch;

@@ -9,7 +9,7 @@ extern float effect_target_get_width(s32);
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-void func_01B02190(void)
+void blitz_ace_approach_target(void)
 {
     u8 *s0 = D_01B0A5F0;
     float v0[4];

@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 
 
-void func_01B05C78(ModelBuild *arg)
+void EgoChrOvr_build_mdc(ModelBuild *arg)
 {
     CharacterDraw *o = arg->draw;
     struct Chr *character = o->source->character;

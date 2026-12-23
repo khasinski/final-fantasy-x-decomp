@@ -16,7 +16,7 @@ static inline void copyVec128(float *dst, const float *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B03A78(ParticleModel *s2)
+void hellfire_explosion_sparks_update(ParticleModel *s2)
 {
     float m00[4][4];
     float m40[4][4];

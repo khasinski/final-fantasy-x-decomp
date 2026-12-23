@@ -24,11 +24,11 @@ extern u8 g_sym_1c1c6d0[];
 extern EntryEB80 g_arr_1b2eb80[87];
 extern void *g_ptrs_09c0[];
 extern u8 g_tbl_0b20[];
-extern u8 g_sym_1b1b538[];
+extern u8 ego_random_debris_particle_step[];
 extern int g_word_0b84;
 extern u8 g_sym_1b1ace8[];
 extern u8 g_sym_1b1aca8[];
-extern void g_sym_1b1f2d8(void *arg0, void *arg1);
+extern void ixion_summon_update(void *arg0, void *arg1);
 extern int g_word_1b2fbd8;
 
 extern void ego_targets_init_battle(void);
@@ -37,10 +37,10 @@ extern void g_fn_13180(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 extern int MsSetChrVisibleAppear(int, int);
-extern void g_fn_f278(void *);
-extern void g_fn_d1f8(void *);
+extern void ixion_summon_scene_start(void *);
+extern void ixion_summon_camera_start(void *);
 
-int func_01B0F3D0(void)
+int ixion_summon_init(void)
 {
     u8 pad00[0x10];
     void *m1[4];
@@ -87,7 +87,7 @@ int func_01B0F3D0(void)
 
     for (i = 86; i >= 0; i--) {
         g_arr_1b2eb80[i].b22 = 0;
-        g_ptrs_09c0[g_tbl_0b20[i]] = g_sym_1b1b538;
+        g_ptrs_09c0[g_tbl_0b20[i]] = ego_random_debris_particle_step;
     }
 
     op_oef2_tex_clut_cue_multi(g_word_0960, 0, 9, 2);
@@ -95,9 +95,9 @@ int func_01B0F3D0(void)
     op_oef2_stream_cue(op_oef2_a_get(g_word_0960, 6, 5), 0, 2);
     MsSetChrVisibleAppear(g_word_0b84, 1);
     MsSetChrVisible(g_word_0b84, 0);
-    g_fn_f278(g_sym_1b1ace8);
-    g_fn_d1f8(g_sym_1b1aca8);
+    ixion_summon_scene_start(g_sym_1b1ace8);
+    ixion_summon_camera_start(g_sym_1b1aca8);
     Ch_DrawSetSituation(MsGetChrHandle(g_word_0b84), 255);
-    g_word_1b2fbd8 = op_func_before_wot_set(g_sym_1b1f2d8, 0, 0, 0);
+    g_word_1b2fbd8 = op_func_before_wot_set(ixion_summon_update, 0, 0, 0);
     return 0;
 }

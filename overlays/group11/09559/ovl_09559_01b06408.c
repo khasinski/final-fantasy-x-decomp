@@ -2,12 +2,12 @@
 #include "scene_camera.h"
 #include "vu0.h"
 
-SceneCamera *func_01B02810(int);
+SceneCamera *scene_camera_get_slot(int);
 void pppGetRotMatrixY(void *, int);
 void sceVu0InversMatrix(void *, void *);
 
 void scene_camera_set_yaw_pos(u_long128 *a0, int a1) {
-    SceneCamera *c = func_01B02810(0);
+    SceneCamera *c = scene_camera_get_slot(0);
     c->useMatrix = 1;
     pppGetRotMatrixY(c->transform, -a1 - 0x4000);
     MMI_COPY_VEC_A3(&c->transform[3], a0);

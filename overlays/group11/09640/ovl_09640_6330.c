@@ -2,7 +2,7 @@
 
 extern void effect_camera_update_all(void);
 
-void ovl_09640_6330(void)
+void effect_camera_update_all_cb(void)
 {
     effect_camera_update_all();
 }

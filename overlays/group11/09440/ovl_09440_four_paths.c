@@ -94,7 +94,7 @@ extern void effect_task_enqueue(PathTask *);
 
 #define BEND_POINT(control, drop) do { if ((drop) == 10.0f) BEND_TEN(control); else BEND_GENERAL(control, drop); } while (0)
 
-void func_01B02280(void)
+void banishing_blade_four_paths_start(void)
 {
     PathFrame frame;
     EffectWork *work = D_01B0A2C0;
@@ -217,7 +217,7 @@ void func_01B02280(void)
         threeQuarter = (void *)((u8 *)threeQuarter + sizeof(CurvedPath));
         end = (void *)((u8 *)end + sizeof(CurvedPath));
         middleOffset += sizeof(CurvedPath);
-        task = effect_task_alloc(func_01B01FF0);
+        task = effect_task_alloc(banishing_blade_path_task);
         recordOffset += sizeof(CurvedPath);
         task->work = path;
         i++;

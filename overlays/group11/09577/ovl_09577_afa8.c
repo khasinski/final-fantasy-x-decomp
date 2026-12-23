@@ -14,7 +14,7 @@ typedef struct {
     void *p08;
 } ArgAFA8;
 
-void func_01B0AFA8(ArgAFA8 *a)
+void EgoDttTail_init(ArgAFA8 *a)
 {
     EgoAttachNode(&a->obj->node, a->parent, &D_01B05AE0);
     a->obj->p1C = a->p08;

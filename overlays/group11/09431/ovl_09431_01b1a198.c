@@ -22,7 +22,7 @@ typedef struct {
 
 extern void EgoListItm_unlink(void **a0);
 
-void ovl_09431_01b1a198(Arg1a198 *arg)
+void total_annihilation_caster_motion_task(Arg1a198 *arg)
 {
     Data1a198 *data = arg->data;
     Inner1a198 *sub = data->sub;

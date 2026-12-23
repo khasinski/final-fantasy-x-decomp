@@ -10,16 +10,16 @@ typedef struct Ovl09645Work2 {
 
 extern u8 D_01B00B18[];
 
-void func_01B07100(void *);
+void unused_anima_summon_scene_task(void *);
 void EgoTask_init(void *);
 void EgoTaskTag_push_back(void *);
 
-void func_01B077F0(Ovl09645Work2 *a0)
+void unused_anima_summon_scene_start(Ovl09645Work2 *a0)
 {
     void *args[3];
 
     args[0] = a0->f29D0;
-    args[1] = func_01B07100;
+    args[1] = unused_anima_summon_scene_task;
     args[2] = a0;
     EgoTask_init(args);
 

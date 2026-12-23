@@ -11,7 +11,7 @@ extern u8 D_01B0AA48[];
 
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 
-void func_01B02738(void) {
+void ifrit_summon_rock_pillars_start(void) {
     PartScene9348 *s = D_01B0AB88;
     P8PObj *obj;
     float f1840 = s->f1840;

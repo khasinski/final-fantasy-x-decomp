@@ -9,7 +9,7 @@ typedef struct {
 
 extern void effect_target_get_opt_pos(int, int, void *);
 
-void func_01B024F0(Sub24F0 *o)
+void blitz_ace_track_caster_opt8_once(Sub24F0 *o)
 {
     effect_target_get_opt_pos(-1, 8, o->vD0);
     o->p104 = 0;

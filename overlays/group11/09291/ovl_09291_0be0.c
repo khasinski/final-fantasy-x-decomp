@@ -12,7 +12,7 @@ extern void effect_apply_damage(int, int);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09291_0be0(P8Task *t)
+void effect_motion_particles_damage_on_end_task(P8Task *t)
 {
     int r0 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_691c);
     int r1;

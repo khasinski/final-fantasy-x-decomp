@@ -17,15 +17,15 @@ extern char D_01B027C8[];
 extern char D_01B027E0[];
 
 int func_01B023F0(char *, ...);
-void func_01B02558(void *);
+void timed_effect_ring_update(void *);
 
-void func_01B010D8(struct Chr **p)
+void seymour_pyrefly_chr_fadeout_init(struct Chr **p)
 {
     func_01B023F0(D_01B02788, D_01B00D60);
     Ch_SetTransparent(*p, 0.0f, 0x14);
 }
 
-int func_01B01118(void)
+int seymour_pyrefly_bghide_init(void)
 {
     func_01B023F0(D_01B027A0, D_01B00D60);
     yiRenderDisable(1);
@@ -37,20 +37,20 @@ int func_01B01150(void)
     return 1;
 }
 
-int func_01B01158(void)
+int seymour_pyrefly_bghide_close(void)
 {
     func_01B023F0(D_01B027B0, D_01B00D60);
     yiRenderEnable(1);
     return 1;
 }
 
-void func_01B01190(void *arg0, void *arg1)
+void seymour_pyrefly_before_ot_cb(void *arg0, void *arg1)
 {
     g_pppPacketPtr = D_01B00910;
-    func_01B02558(D_01B00DA0);
+    timed_effect_ring_update(D_01B00DA0);
 }
 
-int func_01B011B0(Slot80 *p)
+int seymour_pyrefly_dark_init(Slot80 *p)
 {
     int i;
 
@@ -73,7 +73,7 @@ int func_01B011B0(Slot80 *p)
     return 1;
 }
 
-int func_01B012C0(Slot80 *p)
+int seymour_pyrefly_dark_update(Slot80 *p)
 {
     func_002DA610(0, 0);
     op_zbuf_fill(0);
@@ -89,7 +89,7 @@ int func_01B012C0(Slot80 *p)
     return 1;
 }
 
-int func_01B01380(Slot80 *p)
+int seymour_pyrefly_dark_close(Slot80 *p)
 {
     int i;
 
@@ -102,7 +102,7 @@ int func_01B01380(Slot80 *p)
     return 1;
 }
 
-int func_01B01410(Slot80 *p)
+int seymour_pyrefly_seymour_init(Slot80 *p)
 {
     func_01B023F0(D_01B027E0, D_01B00D60);
     if (p - D_01B00C60 == 0) {

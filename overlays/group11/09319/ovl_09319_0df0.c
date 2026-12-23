@@ -14,7 +14,7 @@ extern State9319_09319_0df0 *D_01B056EC;
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09319_0df0(P8Task *a0)
+void voodoo_main_task(P8Task *a0)
 {
     int r1 = effect_motion_seq_update(&D_01B056C8);
     int r2 = particle_mgr_update(D_01B056F8, D_01B05C04);

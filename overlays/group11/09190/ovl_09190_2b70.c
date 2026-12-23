@@ -26,11 +26,11 @@ extern u8 D_01B80B30;
 extern u8 D_01C80B30;
 
 extern void ego_targets_init_battle(void);
-extern void func_01B02B18(void *);
+extern void holy_scene_start(void *);
 extern void func_01B03C88(PairArg *);
 extern void EgoTaskTag_init(void **);
 
-int func_01B02B70(void)
+int holy_init(void)
 {
     PairArg p;
     void *arg10;
@@ -52,7 +52,7 @@ int func_01B02B70(void)
     pppInitEnv(&D_01B0E280, D_01B0E2AC, &D_01B80B30, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B005F0, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B005F0, 0, 1000, 2);
-    func_01B02B18(&D_01B017C0);
+    holy_scene_start(&D_01B017C0);
     func_0029A878();
     return 0;
 }

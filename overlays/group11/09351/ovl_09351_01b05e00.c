@@ -1,13 +1,13 @@
 #include "common.h"
 
 extern float D_01B010E8[];
-extern void func_01B05DA8(void *);
+extern void hellfire_targets_center_cam_local(void *);
 
-void func_01B05E00(void)
+void hellfire_update_cam_target_xz(void)
 {
     float v[4];
 
-    func_01B05DA8(v);
+    hellfire_targets_center_cam_local(v);
     D_01B010E8[0] = v[0];
     D_01B010E8[2] = v[2];
 }

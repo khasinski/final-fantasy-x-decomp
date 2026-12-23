@@ -49,7 +49,7 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void effect_zoom_blur_start(void *, int);
 
-void ovl_09640_11f8(void)
+void rock_swirl_darken_and_focus(void)
 {
     Work09640_09640 *s0 = D_01B08940;
 
@@ -58,7 +58,7 @@ void ovl_09640_11f8(void)
     effect_screen_fade_gray_start(s0->sub510, 20, 0, 1.0f, 0.5f);
 }
 
-void ovl_09640_1250(void)
+void rock_swirl_burst_and_zoom_blur(void)
 {
     Work09640_09640 *s1 = D_01B08940;
     Eff260 *s2 = &s1->eff260;
@@ -121,7 +121,7 @@ void ovl_09640_1250(void)
     effect_screen_fade_gray_start(s1->sub550, 16, 180, 0.5f, 1.0f);
 }
 
-void ovl_09640_13f0(void)
+void rock_swirl_sync_anchor_y(void)
 {
     Work09640_09640 *v1 = D_01B08940;
     float y = v1->v450.y;

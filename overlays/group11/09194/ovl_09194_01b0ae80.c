@@ -17,7 +17,7 @@ extern float D_01B00688;
 
 extern float Ch_GetScaleX(void *);
 extern float Ch_GetDataScale(void *);
-extern TrailModelTrace func_01B0A998;
+extern TrailModelTrace trail_trace_model_triangles;
 extern void EgoRing_reserve_full_wrap(TrailReservation *);
 extern void EgoRing_get_spans(TrailQuery *);
 extern void func_01B0C730(void *);
@@ -65,7 +65,7 @@ static inline void fadeTrail(TrailQuery *query)
     }
 }
 
-void func_01B0AE80(EgoIter *visit)
+void EgoLzrMv_visit(EgoIter *visit)
 {
     TrailUpdateFrame frame;
 
@@ -199,7 +199,7 @@ void func_01B0AE80(EgoIter *visit)
                                 s32 selection = selectMinimum;
                                 /* DEBT(ORDER): Preserve the fifth collision argument while addressing the stack vectors. */
                                 __asm__("" : : "r"(selection));
-                                trail->hit = func_01B0A998(model, trail_frame(&frame)->direction,
+                                trail->hit = trail_trace_model_triangles(model, trail_frame(&frame)->direction,
                                                             trail_frame(&frame)->origin,
                                                             trail_frame(&frame)->endpoint, selection);
                             }

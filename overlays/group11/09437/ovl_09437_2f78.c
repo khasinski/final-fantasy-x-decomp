@@ -32,7 +32,7 @@ static inline void copy_vec(float *dst, float *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B02F78(void)
+void blitz_ace_ball_shot_sparks_emit(void)
 {
     Work2D40_09437_2f78 *s0 = D_01B0A310;
     int i;

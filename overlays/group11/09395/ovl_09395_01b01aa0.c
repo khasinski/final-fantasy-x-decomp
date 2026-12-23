@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_01B00E38(void);
+extern void reaper_reset_calc_norm(void);
 
 int func_01B01590(void)
 {
-    func_01B00E38();
+    reaper_reset_calc_norm();
     return 1;
 }

@@ -31,14 +31,14 @@ extern u8 *D_01B089D4;
 extern P8PppMgr D_01B085F8;
 extern u8 D_01B00040[];
 extern Obj130_09314 D_01B08640[];
-extern u8 D_01B01720[];
+extern u8 mana_beam_sync_caster_yaw[];
 extern u8 D_01B00680[];
 extern Obj8490 D_01B08490;
 extern u8 D_01B08530[];
 extern P8Motion D_01B08468;
 extern const P8MotCmd D_01B00878[];
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void D_01B012C8(P8Task *);
+extern void mana_beam_main_task(P8Task *);
 
 extern void effect_targets_sort_list(s32, s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -48,12 +48,12 @@ extern void effect_color_flash_start(void *, s32);
 extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 extern void effect_set_map_color_mod(s32);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void func_01B01140(void);
+extern void mana_beam_select_script(void);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void simple_particle_pool_init(void *, s32);
 
-s32 ovl_09314_0dd8(void)
+s32 mana_beam_scene_init(void)
 {
     u8 *s4 = D_01BF8B80;
     struct Oef2Hdr *s2;
@@ -82,7 +82,7 @@ s32 ovl_09314_0dd8(void)
         effect_target_get_pos(-1, s5, 0);
         s6->y -= 28.0f;
         s6->e8 -= 32.0f;
-        s3 = D_01B01720;
+        s3 = mana_beam_sync_caster_yaw;
         s6->fn104 = s3;
         effect_sound_seq_init(s4 + 0x16C000, s2, D_01B00680);
         s6->p110 = s4 + 0x16C000;
@@ -122,12 +122,12 @@ s32 ovl_09314_0dd8(void)
     effect_set_map_color_mod(1);
     effect_caster_face_target(0, 2, 12);
     effect_motion_seq_init(-1, &D_01B08468, D_01B00878);
-    func_01B01140();
+    mana_beam_select_script();
     n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
     simple_particle_pool_init(s4 + 0x160000, 512);
-    n = effect_task_alloc(D_01B012C8);
+    n = effect_task_alloc(mana_beam_main_task);
     n->group = 2;
     effect_task_enqueue(n);
     return 0;

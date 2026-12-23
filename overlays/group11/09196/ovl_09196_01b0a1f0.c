@@ -21,7 +21,7 @@ typedef struct {
 
 extern EgoClass D_01B05CF0; /* EgdBlur */
 
-void func_01B0A1F0(ArgA1F0 *a)
+void EgdBlur_init_zero_flag(ArgA1F0 *a)
 {
     EgdBlur *n = a->n;
     EgdBlur *p = a->p;

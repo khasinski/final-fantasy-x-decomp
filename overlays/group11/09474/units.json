@@ -11,8 +11,8 @@
       "D_01B0A480": "0x01B0A480",
       "D_01B0A48C": "0x01B0A48C",
       "D_01B0FA30": "0x01B0FA30",
-      "func_01B016B0": "0x01B016B0",
-      "func_01B022D8": "0x01B022D8",
+      "warp_grid_draw": "0x01B016B0",
+      "yojimbo_summon_get_staff_tip_pos": "0x01B022D8",
       "particle_mgr_start": "0x01B060D0",
       "shape_player_init": "0x01B07498",
       "animated_particle_pool_alloc": "0x01B09D10"
@@ -31,7 +31,7 @@
       "D_01B0A2F8": "0x01B0A2F8",
       "D_01B0A480": "0x01B0A480",
       "D_01B0A48C": "0x01B0A48C",
-      "func_01B02598": "0x01B02598",
+      "yojimbo_summon_warp_grid_cb": "0x01B02598",
       "particle_mgr_start": "0x01B060D0",
       "effect_color_flash_start": "0x01B09780"
     },
@@ -64,7 +64,7 @@
     "src": "ovl_09474_01b02e50.c",
     "syms": {
       "D_01B0A480": "0x01B0A480",
-      "func_01B02C88": "0x01B02C88",
+      "yojimbo_summon_draw_yuna_mdc_task": "0x01B02C88",
       "effect_task_alloc": "0x01B05D70",
       "effect_task_free": "0x01B05DF0",
       "effect_task_enqueue": "0x01B05F38"
@@ -254,7 +254,7 @@
     "syms": {
       "D_01B0A2F8": "0x01B0A2F8",
       "D_01B0A480": "0x01B0A480",
-      "func_01B022D8": "0x01B022D8",
+      "yojimbo_summon_get_staff_tip_pos": "0x01B022D8",
       "particle_mgr_start": "0x01B060D0",
       "vec3_add_rotated_offset": "0x01B06F08"
     }
@@ -278,7 +278,7 @@
       "D_01B0A460": "0x01B0A460",
       "D_01B0A480": "0x01B0A480",
       "D_01B0A484": "0x01B0A484",
-      "func_01B02160": "0x01B02160",
+      "yojimbo_summon_scene_cleanup": "0x01B02160",
       "effect_motion_seq_update": "0x01B05250",
       "effect_task_free": "0x01B05DF0",
       "shape_draw_work_reset": "0x01B07458",
@@ -340,11 +340,11 @@
       "D_01B0A48C": "0x01B0A48C",
       "D_01B0FA30": "0x01B0FA30",
       "D_01C028C0": "0x01C028C0",
-      "func_01B01DB8": "0x01B01DB8",
-      "func_01B01EC0": "0x01B01EC0",
-      "func_01B01F28": "0x01B01F28",
-      "func_01B01F98": "0x01B01F98",
-      "func_01B020F0": "0x01B020F0",
+      "yojimbo_summon_script_task": "0x01B01DB8",
+      "yojimbo_summon_particle_task": "0x01B01EC0",
+      "yojimbo_summon_capture_yuna_mdc": "0x01B01F28",
+      "yojimbo_summon_init_state": "0x01B01F98",
+      "yojimbo_summon_camera_init": "0x01B020F0",
       "effect_set_map_color_mod": "0x01B055E0",
       "effect_task_alloc": "0x01B05D70",
       "effect_task_enqueue": "0x01B05F38",
@@ -448,7 +448,7 @@
     "syms": {
       "D_01B0A2F8": "0x01B0A2F8",
       "D_01B0A480": "0x01B0A480",
-      "func_01B02928": "0x01B02928",
+      "yojimbo_summon_emit_point_light": "0x01B02928",
       "particle_mgr_start": "0x01B060D0"
     }
   },
@@ -501,7 +501,7 @@
     "functions": 1,
     "src": "ovl_09474_warp_grid.c",
     "syms": {
-      "func_01B013D0": "0x01B013D0"
+      "warp_grid_build_uvs": "0x01B013D0"
     },
     "text_end": "0x01B01C28",
     "text_start": "0x01B016B0"

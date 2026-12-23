@@ -43,7 +43,7 @@ static __inline__ void copy_q(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B012C8(void)
+void yojimbo_summon_short_init_state(void)
 {
     Work8A90 *w = D_01B08A90;
     QVec v0;

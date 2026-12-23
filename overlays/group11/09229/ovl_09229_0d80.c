@@ -8,9 +8,9 @@ extern double func_002EBC70(double, double);
 
 extern FrameParticle *func_01B00B70(void);
 extern int D_01D01ED0;
-extern void func_01B00D28(float *, int);
+extern void earthquake_yaw_to_dir(float *, int);
 
-void func_01B00D80(float *base)
+void earthquake_debris_emit(float *base)
 {
     float v[4];
     float w[4];
@@ -22,7 +22,7 @@ void func_01B00D80(float *base)
     int odd;
     double d;
 
-    func_01B00D28(v, D_01D01ED0);
+    earthquake_yaw_to_dir(v, D_01D01ED0);
     v[0] = v[0] * -40.0f;
     v[2] = v[2] * -40.0f;
     do {
@@ -41,7 +41,7 @@ void func_01B00D80(float *base)
         {
             /* DEBT(REG): Load the base angle into $6 before adding the signed offset. */
             register int e __asm__("$6") = D_01D01ED0;
-            func_01B00D28(w, e + a);
+            earthquake_yaw_to_dir(w, e + a);
         }
         PARTICLE_RANDOM_FLOAT(r);
         len = r * 20.0f + 30.0f;

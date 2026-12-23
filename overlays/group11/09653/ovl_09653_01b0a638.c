@@ -11,7 +11,7 @@ typedef struct {
     int d;
 } Msg;
 
-void func_01B0A638(u8 *a0)
+void thors_hammer_short_caster_task(u8 *a0)
 {
     u8 *s0 = *(u8 **)(a0 + 4);
     Msg msg0;

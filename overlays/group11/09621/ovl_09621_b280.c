@@ -14,7 +14,7 @@ typedef struct {
     void *unk14;
 } ArgB280;
 
-void func_01B0B280(ArgB280 *a0) {
+void EgoMovMat_init_scaled(ArgB280 *a0) {
     u8 *s1 = a0->unk00;
     EgoNode *parent = a0->unk04;
     EgoNode *node = (EgoNode *)s1;

@@ -32,7 +32,7 @@ extern s32 D_01B007E8;
 
 int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
-void ovl_09734_0c98(float arg0) {
+void doom_draw_glow_model(float arg0) {
     float mat0[4][4] __attribute__((aligned(16)));
     float mat1[4][4] __attribute__((aligned(16)));
     Ovl09734Param param;

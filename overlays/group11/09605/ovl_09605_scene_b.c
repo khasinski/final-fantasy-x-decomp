@@ -24,15 +24,15 @@ extern void *g_pppPacketPtr;
 int func_01B01078(char *fmt, ...);
 int func_01B010D0(char *fmt, ...);
 void func_01B01110(int a, int b);
-int func_01B011D0(TtRing *r);
-int func_01B01328(TtRing *r);
+int timed_effect_ring_update(TtRing *r);
+int timed_effect_ring_end(TtRing *r);
 
 int func_01B00A78(void)
 {
     return 1;
 }
 
-#define SHARED_FN func_01B00A80
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00478
 #define SHARED_S2 D_01B0047C
 #define SHARED_S3 D_01B0048C
@@ -44,7 +44,7 @@ int func_01B00A78(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-#define SHARED_FN func_01B00B38
+#define SHARED_FN timed_effect_atel_main_update
 #define SHARED_S1 D_01B00480
 #define SHARED_S2 D_01B00498
 #define SHARED_S3 D_01B00488
@@ -52,8 +52,8 @@ int func_01B00A78(void)
 #define SHARED_S5 func_01B010D0
 #define SHARED_S6 D_01B01448
 #define SHARED_S7 D_01B005D8
-#define SHARED_S8 func_01B011D0
-#define SHARED_S9 func_01B01328
+#define SHARED_S8 timed_effect_ring_update
+#define SHARED_S9 timed_effect_ring_end
 #define SHARED_S10 func_01B01078
 #define SHARED_S11 D_01B01458
 #define SHARED_S12 D_01B005D4

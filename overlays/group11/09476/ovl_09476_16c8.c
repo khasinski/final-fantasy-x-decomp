@@ -17,7 +17,7 @@ extern u8 D_01B087A0[];
 extern void particle_mgr_start(void *, void *, int, int, float, int, int);
 extern Ovl09476Obj *particle_obj_pool_alloc(void);
 
-void ovl_09476_16c8(Ovl09476Obj *s1)
+void wakizashi_wave_trail_cb(Ovl09476Obj *s1)
 {
     Ovl09476Obj *s0 = particle_obj_pool_alloc();
 

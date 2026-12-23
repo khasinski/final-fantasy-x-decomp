@@ -1,4 +1,4 @@
-#define UPDATE_FORMATION_SCENE func_01B06DD0
+#define UPDATE_FORMATION_SCENE delta_attack_formation_scene_update
 #define SCENE_SHORT_OPENING
 #define SCENE_CHARACTER D_01B0B2D0
 #define SCENE_PARTICLES_READY D_01B0CA58
@@ -22,12 +22,12 @@
 #define SCENE_UPDATE_SCENE scene_curve_pool_tick
 #define SCENE_UPDATE_PARTICLES scene_camera_seq_step
 #define SCENE_DRAW_ACTORS scene_actors_build_matrices
-#define SCENE_DRAW_SECONDARY func_01B02320
+#define SCENE_DRAW_SECONDARY scene_camera_update_all
 #define SCENE_SET_CENTER scene_camera_set_yaw_pos
 #define SCENE_SET_MOTION scene_actor_set_motion
 #define SCENE_RESET_SPRITES scene_curve_pool_init
 #define SCENE_CIRCLE_PARTY scene_actors_place_in_circle
-#define SCENE_START_SCRIPT func_01B06550
+#define SCENE_START_SCRIPT scene_camera_start_script
 #define SCENE_START_SPRITE scene_curve_init
 #define SCENE_START_EFFECT scene_ppp_start_part
 #define SCENE_FORMATION_ORIGIN D_01B0CA00
@@ -39,7 +39,7 @@
 #define SCENE_MARKERS D_01B01040
 #define SCENE_FORMATION_TEXTURE D_01BE9180
 #define SCENE_FORMATION_EFFECT D_01B0C370
-#define SCENE_RESET_PATH func_01B05EB0
+#define SCENE_RESET_PATH scene_slot80_pool_clear
 #define SCENE_SELECT_VIEW scene_targets_set_visible
 #define SCENE_PLACE_ACTOR scene_actor_set_pos
 #define SCENE_MOVE_ALONG_PATH scene_sprite_pool_spawn_on_bones
@@ -61,7 +61,7 @@
 #define SCENE_EXTRA_ACTOR D_01B0EC90
 #define SCENE_PREPARE_ACTORS scene_actors_apply_org_matrices
 #define SCENE_UPDATE_OPENING scene_actors_hide_shadows
-#define SCENE_GET_LAYER func_01B025B8
+#define SCENE_GET_LAYER scene_camera_get_slot
 #define SCENE_SET_LAYER_SCALE effect_camera_shake_start
 #define SCENE_CLEAR_LAYER effect_camera_shake_stop
 #define SCENE_MOTION_RESOURCE D_01B0BFE0
@@ -73,7 +73,7 @@
 #define SCENE_FINALE_FRAME D_01B0C9EC
 #define SCENE_FADE_FRAME D_01B0C9EE
 #define SCENE_FINALE_SOUND D_01B0BFDC
-#define SCENE_TARGET_CIRCLE func_01B05260
+#define SCENE_TARGET_CIRCLE scene_formation_place_circle
 #define SCENE_BURST_STARTED D_01B0C9BC
 #define SCENE_BURST_FRAME D_01B0C9E8
 #define SCENE_BURST_SHOTS D_01B0C9F0
@@ -119,7 +119,7 @@
 #define SCENE_TICK_SPARK scene_sprite_step_motion
 #define SCENE_RESET_SPARKS scene_actors_restore_shadows
 #define SCENE_REFRESH_ACTORS scene_actors_bindeff_draw_on
-#define SCENE_ALLOCATE_SPARK func_01B05EE8
+#define SCENE_ALLOCATE_SPARK scene_slot80_pool_alloc
 #define SCENE_STORM_FRAME D_01B0C9E6
 #define SCENE_STORM_STARTED D_01B0C9BA
 #define SCENE_STORM_SCRIPT D_01B01208
@@ -135,6 +135,6 @@
 #define SCENE_DIRECTION_ANGLE atan2_to_u16_angle
 #define SCENE_DIRECTION_MATRIX mtx_look_dir
 #define SCENE_BEAM scene_line_trail_pool_add
-#define SCENE_CLEAR_BEAMS func_01B057F0
+#define SCENE_CLEAR_BEAMS scene_slot64_pool_clear
 #define SCENE_ALLOCATE_SPRITE scene_curve_pool_alloc
 #include "../../update_formation_scene.inc.c"

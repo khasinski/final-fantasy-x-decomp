@@ -11,7 +11,7 @@ extern s32 D_01B00F60[];
 
 
 
-int func_01B025A8(Slot80 *p)
+int mega_death_target_part2_update(Slot80 *p)
 {
     int idx = p - D_01B00B10;
     float s;

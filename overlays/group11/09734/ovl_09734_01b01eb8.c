@@ -9,7 +9,7 @@ extern int D_01B00AA4;
 
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
 
-int func_01B01EB8(void)
+int reaper_plight_update(void)
 {
     sceVu0AddVector(D_01B00A90, D_01B009C0, D_01B007C0);
     Sg_PLightDefine(0, D_01B00A90[0], D_01B00A90[1], D_01B00A90[2], 1000.0f, 0xFF, 0xFF, 0xFF, 0);

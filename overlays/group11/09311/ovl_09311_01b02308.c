@@ -8,7 +8,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 extern u64 g_GsEnvInitPacket[];
 
-void ovl_09311_01b02308(void)
+void effect_gs_restore_test_zbuf(void)
 {
     DmaChannel *ch;
     Qword *spad;

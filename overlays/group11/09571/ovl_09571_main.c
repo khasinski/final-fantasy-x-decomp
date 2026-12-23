@@ -37,14 +37,14 @@ extern u8 D_01B3C510[];
 
 extern int func_01B00E20(char *, ...);
 extern int func_01B00E50(char *, ...);
-extern void func_01B00EC0(void *, void *, int);
-extern void func_01B00F70(void *);
-extern void func_01B010C8(void *);
+extern void timed_effect_ring_init(void *, void *, int);
+extern void timed_effect_ring_update(void *);
+extern void timed_effect_ring_end_quiet(void *);
 
 struct Chr;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
-void func_01B00898(void)
+void celestial_sphere_busy_wait(void)
 {
     int i;
     /* Five separate busy waits. EE GCC emits the loop delay slots. */
@@ -60,7 +60,7 @@ void func_01B00898(void)
     do { i--; } while (i != 0);
 }
 
-int func_01B00968(void)
+int celestial_sphere_part0_update(void)
 {
     float pos[4];
 
@@ -78,7 +78,7 @@ int func_01B00968(void)
     return _pppRunPart(&D_01B00640, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00A60(void)
+int celestial_sphere_part0_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00610;
     _pppAllFreePObject(&D_01B00640);
@@ -91,7 +91,7 @@ int func_01B00AA8(void)
     return 1;
 }
 
-int func_01B00AB0(int arg)
+int celestial_sphere_init(int arg)
 {
     HeapCfg *c;
 
@@ -107,7 +107,7 @@ int func_01B00AB0(int arg)
     pppInitEnv(&D_01B00610, D_01B00608, D_01B00600, 0x100000);
     c = D_01B00608;
     BindParticleResources(&D_01B00610, c);
-    func_01B00EC0(D_01B006C8, D_01B005B8, 1);
+    timed_effect_ring_init(D_01B006C8, D_01B005B8, 1);
     D_01B006C0 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B006C0 == 0) {
         func_01B00E50(D_01B011C8);
@@ -125,7 +125,7 @@ int func_01B00BE8(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00BF0
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B005E8
 #define SHARED_S2 D_01B005EC
 #define SHARED_S3 D_01B005F4
@@ -144,10 +144,10 @@ int func_01B00CA8(void)
     }
     g_pppPacketPtr = D_01B00604;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B00F70(D_01B006C8);
+        timed_effect_ring_update(D_01B006C8);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B010C8(D_01B006C8);
+        timed_effect_ring_end_quiet(D_01B006C8);
         func_01B00E20(D_01B011D8);
         MsEffectTerminate(D_01B005F4);
         return 1;

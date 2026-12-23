@@ -16,6 +16,6 @@ extern u8 g_pppWorldViewMatrix;
 extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
-#define SHARED_FN func_01B03C48
+#define SHARED_FN reaper_aura_part2_update
 #include "shared/func_01B03C48_09487.inc.c"
 #undef SHARED_FN

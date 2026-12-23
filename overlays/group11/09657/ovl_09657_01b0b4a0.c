@@ -67,21 +67,21 @@ extern int MsSetChrPos(int, float *);
 extern void MsEffectEndMotion(s32, s32);
 extern int MsGetSummonerNum(int);
 
-extern void func_01B0A910(void *, void *, void *, void *, void *, void *);
+extern void thors_hammer_short_arcs_start(void *, void *, void *, void *, void *, void *);
 
-extern void func_01B0CD80(ParticleTrackerInit *);
+extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0CE00(ParticleTracker **);
 extern void EgoThLine_detach(ParticleTracker **);
-extern void func_01B0EAC8(ParticleNodeInit *);
+extern void EgoThCst_init(ParticleNodeInit *);
 extern void func_01B0EB88(ParticleNode **);
 extern void func_01B0ED70(ParticleNode **);
-extern void func_01B0EDD8(LinkedEffectInit *);
+extern void EgoThTgt_init(LinkedEffectInit *);
 extern void func_01B0EE48(LinkedEffectNode **);
 extern void EgoThTgt_detach(LinkedEffectNode **);
-extern void func_01B0F020(BlurNodeInit *);
+extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B0F0A8(BlurNode **);
 extern void func_01B0F678(BlurNode **);
-extern void func_01B0F6E0(ColorAndScalarFade *);
+extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 
 extern void EgoFlash_init(ColorTransitionInit *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
@@ -184,7 +184,7 @@ typedef union {
     } v;
 } Msg50;
 
-void func_01B0B4A0(ArgB4A0 *arg)
+void thors_hammer_uw_scene_task(ArgB4A0 *arg)
 {
     /* DEBT(TYPE): unpinned int locals change regalloc on pinned $2/$5 */
     typedef union { u8 *p; u32 u; s32 i; } RegB4A0;
@@ -331,13 +331,13 @@ retry:
                 m50.linkedInit.source = p6e10;
                 p7150->translation[2] = -0.1f;
                 m50.linkedInit.link = 0;
-                func_01B0EDD8(message);
+                EgoThTgt_init(message);
             }
             m->linkedInit.parent = D_01B00D00;
             m->linkedInit.node = p5240;
             m50.linkedInit.source = p71a0;
             m50.linkedInit.link = p51f0;
-            func_01B0EDD8(&m->linkedInit);
+            EgoThTgt_init(&m->linkedInit);
             KeThResHd_Init(p0d80, 1, 96);
             KeThResHd_Init(p1fe0, 4, 64);
 
@@ -348,7 +348,7 @@ retry:
             m50.particle.pool = p0d80;
             m50.particle.p40 = p0860;
             m50.particle.p48 = p6bf0;
-            func_01B0EAC8(&m->particle);
+            EgoThCst_init(&m->particle);
 
             m->particle.parent = &D_01B00D40;
             m50.particle.node = p5190;
@@ -358,17 +358,17 @@ retry:
             m50.particle.p40 = p08b0;
             m50.particle.p48 = p6bf0;
 
-            func_01B0EAC8(&m->particle);
+            EgoThCst_init(&m->particle);
             m->trackerInit.parent = &D_01B00D40;
             m->trackerInit.node = p5290;
             m50.trackerInit.particle = p5130;
-            func_01B0CD80(&m->trackerInit);
+            EgoThLine_init(&m->trackerInit);
             m->trackerInit.parent = &D_01B00D40;
             m->trackerInit.node = p52d0;
             m50.trackerInit.particle = p5130;
 
-            func_01B0CD80(&m->trackerInit);
-            func_01B0A910(D_01B09C20, p5130, p5190, p51f0, p5240, p5290);
+            EgoThLine_init(&m->trackerInit);
+            thors_hammer_short_arcs_start(D_01B09C20, p5130, p5190, p51f0, p5240, p5290);
             s4->stateFrames = 0;
             s4->state++;
             /* fallthrough */
@@ -772,8 +772,8 @@ retry:
                 m->blur.parent = &D_01B00D40;
                 m->blur.transform = &D_01B00AC0;
                 m->blur.object = p6e50;
-                func_01B0F020(&m->blur);
-                START_BLUR_FADE_29(m50, m, colorFade, p6e50, func_01B0F6E0);
+                EgdBlur2_init(&m->blur);
+                START_BLUR_FADE_29(m50, m, colorFade, p6e50, ego_color_scalar_fade_start);
                 s4->stateFrames = 0;
                 s4->state++;
             }

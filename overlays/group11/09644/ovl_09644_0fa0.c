@@ -2,7 +2,7 @@
 
 extern void effect_task_run_group(int);
 
-int ovl_09644_0fa0(void)
+int effect_run_update_tasks(void)
 {
     effect_task_run_group(0);
     effect_task_run_group(2);

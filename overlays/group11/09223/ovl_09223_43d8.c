@@ -12,7 +12,7 @@ typedef struct {
     u8 *unk04;
 } Arg43D8;
 
-void func_01B043D8(Arg43D8 *a0) {
+void seed_burst_seed_task(Arg43D8 *a0) {
     u8 pad[0x30];
     union {
         Args6 p;

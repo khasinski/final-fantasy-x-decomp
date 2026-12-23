@@ -7,6 +7,6 @@ extern u64 g_GsEnvInitPacket[];
 extern int D_01B00BE8;
 extern DbgPkt *D_01B04A00[2];
 
-extern void func_01B02F88(void *);
+extern void effect_gif_dma_send_scratchpad(void *);
 
 #endif

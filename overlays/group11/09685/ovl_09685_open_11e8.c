@@ -38,29 +38,29 @@ extern char D_01B043C0[];
 extern char D_01B043C8[];
 extern char D_01B043E8[];
 
-extern void func_01B016A0(void);
-extern void func_01B016E0(void);
-extern void func_01B01778(int);
+extern void jecht_shot_window_flags_clear(void);
+extern void jecht_shot_window_flags_poll(void);
+extern void jecht_shot_windows_state_update(int);
 extern void func_01B02910(const char *);
 extern void func_01B02940(const char *);
-extern void func_01B02EB8(void *, void *, int);
-extern void func_01B02F30(void *);
-extern PObj9685 *func_01B03068(void *, void *);
-extern u8 *func_01B030C8(void *, void *, void *, float);
-extern void func_01B031A0(void *, int, float, float);
-extern void func_01B032F8(void *);
+extern void anim_particle_pool_init(void *, void *, int);
+extern void anim_particle_pool_update(void *);
+extern PObj9685 *anim_particle_pool_alloc(void *, void *);
+extern u8 *anim_particle_pool_draw(void *, void *, void *, float);
+extern void anim_particle_pool_set_forces(void *, int, float, float);
+extern void timed_effect_ring_update(void *);
 
 struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-void func_01B011E8(void *a0, void *a1, float *pos)
+void jecht_shot_trail_spawn_particle(void *a0, void *a1, float *pos)
 {
     PObj9685 *p;
     float f;
 
-    p = func_01B03068(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         func_01B02910(D_01B043A0);
         return;
@@ -89,7 +89,7 @@ void func_01B011E8(void *a0, void *a1, float *pos)
     p->fb4 = f * 4.0f;
 }
 
-int func_01B01460(void)
+int jecht_shot_trail_init(void)
 {
     func_01B02910(D_01B043B0);
     D_01B00E78 = AtelGetCharHandleFromBindPC2(0x14);
@@ -100,20 +100,20 @@ int func_01B01460(void)
     func_002EF0D0(&D_01B00DC0, 0, 0x30);
     D_01B00DC0.h02 = 0x80;
     D_01B00DC0.w04 = 0x80808080;
-    func_01B02EB8(D_01B00E00, D_01B00DF0, 0x64);
-    func_01B031A0(D_01B00E00, 0, 0.0f, 0.0f);
+    anim_particle_pool_init(D_01B00E00, D_01B00DF0, 0x64);
+    anim_particle_pool_set_forces(D_01B00E00, 0, 0.0f, 0.0f);
     return 1;
 }
 
-int func_01B01530(void)
+int jecht_shot_trail_update(void)
 {
     float pos[4];
 
     Ch_ElemGetPos(D_01B00E78, 0, 0, (struct Vec4 *)pos);
-    func_01B011E8(D_01B00E00, D_01B00DB0, pos);
-    func_01B011E8(D_01B00E00, D_01B00DB0, pos);
-    func_01B02F30(D_01B00E00);
-    D_01B00464 = func_01B030C8(D_01B00E00, &D_01B00DC0, D_01B00464, 0.0f);
+    jecht_shot_trail_spawn_particle(D_01B00E00, D_01B00DB0, pos);
+    jecht_shot_trail_spawn_particle(D_01B00E00, D_01B00DB0, pos);
+    anim_particle_pool_update(D_01B00E00);
+    D_01B00464 = anim_particle_pool_draw(D_01B00E00, &D_01B00DC0, D_01B00464, 0.0f);
     if (D_01B00464 >= D_01B00460 + 0x80000) {
         func_01B02940(D_01B043C8);
     }
@@ -121,29 +121,29 @@ int func_01B01530(void)
     return 1;
 }
 
-int func_01B01600(void)
+int jecht_shot_trail_close(void)
 {
     func_01B02910(D_01B043E8);
     return 1;
 }
 
-void func_01B01628(void *arg0, void *arg1)
+void jecht_shot_window_before_wot_cb(void *arg0, void *arg1)
 {
     if (AtelGetEffectFlag(9) == 0) {
         return;
     }
     op_zbuf_fill(0);
     if (AtelGetEffectFlag(10) != 0) {
-        func_01B016A0();
-        func_01B01778(0);
+        jecht_shot_window_flags_clear();
+        jecht_shot_windows_state_update(0);
     } else {
-        func_01B016E0();
-        func_01B01778(1);
+        jecht_shot_window_flags_poll();
+        jecht_shot_windows_state_update(1);
     }
-    func_01B032F8(D_01B00F98);
+    timed_effect_ring_update(D_01B00F98);
 }
 
-void func_01B016A0(void)
+void jecht_shot_window_flags_clear(void)
 {
     int i;
 
@@ -153,7 +153,7 @@ void func_01B016A0(void)
     }
 }
 
-void func_01B016E0(void)
+void jecht_shot_window_flags_poll(void)
 {
     int i;
 

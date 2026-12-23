@@ -85,7 +85,7 @@
     "functions": 1,
     "syms": {
       "D_01B02098": "0x01B02098",
-      "func_01B03580": "0x01B03580"
+      "EgoSpinVec_init": "0x01B03580"
     }
   },
   {
@@ -98,7 +98,7 @@
     "discovered_code_bytes": 44,
     "functions": 1,
     "syms": {
-      "func_01B042B8": "0x01B042B8"
+      "EgoOvrMat_cleanup": "0x01B042B8"
     }
   },
   {
@@ -112,7 +112,7 @@
     "functions": 1,
     "syms": {
       "D_01B020B8": "0x01B020B8",
-      "func_01B03BA8": "0x01B03BA8"
+      "EgoFixMat_copy_from": "0x01B03BA8"
     }
   },
   {
@@ -140,7 +140,7 @@
       "EgoTaskTag_init": "0x01B0F608",
       "func_01B055B8": "0x01B055B8",
       "ego_effect_start_task": "0x01B03208",
-      "func_01B03260": "0x01B03260"
+      "blast_punch_init": "0x01B03260"
     }
   },
   {
@@ -245,15 +245,15 @@
       "D_01B01F40": "0x01B01F40",
       "D_01B106A0": "0x01B106A0",
       "D_01B106CC": "0x01B106CC",
-      "func_01B027D8": "0x01B027D8",
-      "func_01B03580": "0x01B03580",
-      "func_01B03AE0": "0x01B03AE0",
-      "func_01B03BA8": "0x01B03BA8",
-      "func_01B04178": "0x01B04178",
-      "func_01B042B8": "0x01B042B8",
+      "blast_punch_scene_task": "0x01B027D8",
+      "EgoSpinVec_init": "0x01B03580",
+      "EgoFixMat_init": "0x01B03AE0",
+      "EgoFixMat_copy_from": "0x01B03BA8",
+      "EgoOvrMat_init": "0x01B04178",
+      "EgoOvrMat_cleanup": "0x01B042B8",
       "EgoNode_detach": "0x01B04688",
-      "func_01B047A0": "0x01B047A0",
-      "func_01B04AE0": "0x01B04AE0",
+      "EgoLookAng_init": "0x01B047A0",
+      "EgoGoTgt_init": "0x01B04AE0",
       "EgoTgts_init": "0x01B04E38",
       "func_01B09188": "0x01B09188",
       "func_01B09658": "0x01B09658",

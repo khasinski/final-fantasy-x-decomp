@@ -10,7 +10,7 @@ extern void effect_target_get_pos(s32, float *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void ovl_09360_01b01330(void)
+void spark_death_burst_particles(void)
 {
     float m0[4][4];
     float m1[4][4];

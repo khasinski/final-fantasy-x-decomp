@@ -2,7 +2,7 @@
 
 extern void sceVu0UnitMatrix(float (*m)[4]);
 
-void func_01B01820(float (*m)[4])
+void mtx_make_unit_scale_001(float (*m)[4])
 {
     sceVu0UnitMatrix(m);
     m[2][2] = 0.01f;
@@ -10,7 +10,7 @@ void func_01B01820(float (*m)[4])
     m[0][0] = 0.01f;
 }
 
-void func_01B01860(int a0, MotionSequence *s, MotionCommand *commands)
+void effect_motion_seq_init(int a0, MotionSequence *s, MotionCommand *commands)
 {
     s->commands = commands;
     s->chr = effect_target_get_chr_id(a0);

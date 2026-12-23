@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 
 
-void ovl_09475_0b28(void) {
+void effect_gs_set_test_tex1_zbuf_clamp_nowait(void) {
     DmaChannel *ch;
     Qword *p;
 

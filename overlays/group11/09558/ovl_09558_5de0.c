@@ -6,7 +6,7 @@ typedef struct {
     u16 val;
 } Arg5DE0;
 
-void func_01B05DE0(Arg5DE0 *a0)
+void EgoChrOvr_start_ramp(Arg5DE0 *a0)
 {
     CharacterDraw *o = a0->obj;
     float cnt = (float)a0->count;

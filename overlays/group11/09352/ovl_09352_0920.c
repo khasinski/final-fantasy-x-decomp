@@ -22,7 +22,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0a48(P8Task *);
+extern void effect_motion_particles_hide_caster_task(P8Task *);
 
 int ovl_09352_0920(void)
 {
@@ -45,6 +45,6 @@ int ovl_09352_0920(void)
     ctx->attachment = p;
     g_ovl_timer = 45;
     effect_motion_seq_init(-1, &g_ovl_dat_42c8, g_ovl_dat_04b8);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0a48));
+    effect_task_enqueue(effect_task_alloc(effect_motion_particles_hide_caster_task));
     return 0;
 }

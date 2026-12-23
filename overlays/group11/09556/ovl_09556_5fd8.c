@@ -14,15 +14,15 @@ typedef struct {
 } Msg3_09556_5fd8;
 
 extern u8 D_01B008D0[];
-extern void func_01B05990(void);
+extern void razzia_scene_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B05FD8(Obj5FD8 *o)
+void razzia_scene_start(Obj5FD8 *o)
 {
     Msg3_09556_5fd8 m;
     m.p0 = o;
-    m.p4 = (void *)func_01B05990;
+    m.p4 = (void *)razzia_scene_task;
     m.p8 = o;
     EgoTask_init(&m);
     m.p0 = D_01B008D0;

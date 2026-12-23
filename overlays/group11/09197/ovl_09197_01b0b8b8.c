@@ -24,7 +24,7 @@ typedef struct {
     float f0C;     /* 0x0C */
 } ArgsB8B8;
 
-void ovl_09197_01b0b8b8(ArgsB8B8 *a)
+void ego_color_scalar_fade_start(ArgsB8B8 *a)
 {
     ObjB8B8 *o = a->obj;
 

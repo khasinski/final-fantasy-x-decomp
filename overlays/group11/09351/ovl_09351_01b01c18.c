@@ -7,7 +7,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern struct YiMesh1854D8 *D_01B0E82C;
 extern void vec3_add_rotated_offset(float *, float *, float *);
 
-void ovl_09351_01b01c18(void)
+void hellfire_init_ground_slab_bounds(void)
 {
     float m0[4][4];
     float m1[4][4];

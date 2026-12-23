@@ -7,7 +7,7 @@ extern HeapCfg *D_01B00800;
 extern HeapMgr D_01B00808;
 extern u8 D_01B009D0[];
 
-int func_01B01B18(Slot80 *a0)
+int doom_portal_part2_init(Slot80 *a0)
 {
     HeapCfg *cfg = D_01B00800;
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);

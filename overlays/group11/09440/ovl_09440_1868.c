@@ -25,7 +25,7 @@ void effect_task_free(void *a0);
 int particle_mgr_update(void *a0, void *a1);
 void effect_target_get_pos(int a0, void *a1, int a2);
 float effect_target_get_yaw(int a0);
-void func_01B00C58(void);
+void effect_overdrive_slot_reset(void);
 void *effect_target_get_handle(int a0);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
 void effect_se_play(void *a0, int a1, int a2, int a3);
@@ -40,9 +40,9 @@ void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 void animated_trail_draw(void *a0, void *a1, void *a2);
 void particle_mgr_free(void *a0, void *a1);
 
-void func_01B019D8(void);
+void effect_clear_pause(void);
 
-void func_01B01868(void *a0)
+void banishing_blade_script_task(void *a0)
 {
     EffectWork *w = D_01B0A2C0;
     int r;
@@ -54,13 +54,13 @@ void func_01B01868(void *a0)
         int r2 = effect_motion_seq_update(&D_01B0A2A0);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
-            func_01B019D8();
+            effect_clear_pause();
             effect_task_free(a0);
         }
     }
 }
 
-void func_01B01910(void)
+void banishing_blade_particle_task(void)
 {
     EffectWork *w = D_01B0A2C0;
     int r;
@@ -75,7 +75,7 @@ void func_01B01910(void)
     }
 }
 
-void func_01B01980(void)
+void banishing_blade_init_state(void)
 {
     EffectWork *w = D_01B0A2C0;
 
@@ -84,22 +84,22 @@ void func_01B01980(void)
     w->ready = 0;
     w->characterKey = -1;
     D_01B0A2B4 = 1;
-    func_01B00C58();
+    effect_overdrive_slot_reset();
 }
 
-void func_01B019D8(void)
+void effect_clear_pause(void)
 {
     Sg_SetPause(0);
 }
 
-void func_01B019E0(void)
+void banishing_blade_afterimage_start(void)
 {
     EffectWork *w = D_01B0A2C0;
 
     w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
-void func_01B01A30(void)
+void banishing_blade_afterimage_fade(void)
 {
     EffectWork *w = D_01B0A2C0;
 
@@ -107,7 +107,7 @@ void func_01B01A30(void)
     w->characterKey = -1;
 }
 
-void func_01B01A68(void)
+void banishing_blade_play_sake_se(void)
 {
     int a1;
 
@@ -121,7 +121,7 @@ void func_01B01A68(void)
     effect_se_play(D_01B10910, a1, 0x40, 0x100);
 }
 
-void func_01B01AD0(void)
+void banishing_blade_play_slash_se(void)
 {
     int a1;
 
@@ -133,7 +133,7 @@ void func_01B01AD0(void)
     effect_se_play(D_01B10910, a1, 0x40, 0x100);
 }
 
-void func_01B01AF8(void)
+void banishing_blade_sake_spray_start(void)
 {
     EffectWork *w = D_01B0A2C0;
 
@@ -165,7 +165,7 @@ void func_01B01AF8(void)
     }
 }
 
-void func_01B01C48(P8PObj *obj)
+void banishing_blade_track_sword_bone1(P8PObj *obj)
 {
     float m0[4][4];
     float m1[4][4];
@@ -184,7 +184,7 @@ void func_01B01C48(P8PObj *obj)
     Ch_OptposGet(s1, 0xE, obj->trans.f);
 }
 
-void func_01B01D30(P8PObj *obj)
+void banishing_blade_sword_fade_tick(P8PObj *obj)
 {
     int c = obj->param.countdown - 1;
     int v;
@@ -200,13 +200,13 @@ void func_01B01D30(P8PObj *obj)
     }
 }
 
-void func_01B01D78(P8PObj *obj)
+void banishing_blade_sword_fade_start(P8PObj *obj)
 {
     obj->param.countdown = 0x1E;
-    obj->on_tick = func_01B01D30;
+    obj->on_tick = banishing_blade_sword_fade_tick;
 }
 
-void func_01B01D90(void)
+void banishing_blade_sword_glow_start(void)
 {
     EffectWork *w = D_01B0A2C0;
     int idx;
@@ -219,13 +219,13 @@ void func_01B01D90(void)
         idx = 7;
     }
     s0 = &w->objects[idx];
-    particle_mgr_start(&D_01B0A1F8, s0, idx, 0, 0x9B, func_01B01D78, 0.02f);
+    particle_mgr_start(&D_01B0A1F8, s0, idx, 0, 0x9B, banishing_blade_sword_fade_start, 0.02f);
     s0->rot.f[1] = w->angle;
-    s0->on_tick = func_01B01C48;
+    s0->on_tick = banishing_blade_track_sword_bone1;
     s0->mode = 2;
 }
 
-void func_01B01E60(void)
+void banishing_blade_slash_wave_start(void)
 {
     EffectWork *w = D_01B0A2C0;
     P8PObj *s0 = &w->objects[9];
@@ -267,7 +267,7 @@ void func_01B01E60(void)
     }
 }
 
-void func_01B01FF0(PathTask *arg)
+void banishing_blade_path_task(PathTask *arg)
 {
     float m[4][4];
     float pos[4];

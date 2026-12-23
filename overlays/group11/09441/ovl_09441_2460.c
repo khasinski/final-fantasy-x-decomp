@@ -13,7 +13,7 @@ static inline void add_angle(float *dst, float delta) {
     *dst = a;
 }
 
-void func_01B02460(P8Task *task) {
+void tornado_targets_drop_task(P8Task *task) {
     float mat[4][4];
     float v0[4];
     float v1[4];

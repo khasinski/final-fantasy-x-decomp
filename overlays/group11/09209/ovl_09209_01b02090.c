@@ -14,10 +14,10 @@ extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
-extern void func_01B02428(void);
+extern void diamond_dust_scene_cleanup(void);
 extern void effect_task_free(void *);
 
-void func_01B02090(void *a0)
+void diamond_dust_script_task(void *a0)
 {
     u8 *s1 = D_01B0BD58;
     int r;
@@ -32,7 +32,7 @@ void func_01B02090(void *a0)
         effect_camera_update_all();
     } else {
         *(int *)(s1 + 0x62B0) = 1;
-        func_01B02428();
+        diamond_dust_scene_cleanup();
         effect_task_free(a0);
     }
 }

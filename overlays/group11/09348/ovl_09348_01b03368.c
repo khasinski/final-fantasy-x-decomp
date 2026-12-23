@@ -12,7 +12,7 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void effect_zoom_blur_start(void *, int);
 
-void func_01B03368(void) {
+void ifrit_summon_drop_prepare(void) {
     PartScene9348 *s = D_01B0AB88;
     float y;
     s->vec14E0[0] = s->vec1540[0];
@@ -22,7 +22,7 @@ void func_01B03368(void) {
     s->vec14E0[1] = y;
 }
 
-void func_01B03398(void) {
+void ifrit_summon_drop_step(void) {
     PartScene9348 *s = D_01B0AB88;
     float y = s->vec1540[1] + 1.5f;
     s->vec1540[1] = y;
@@ -30,7 +30,7 @@ void func_01B03398(void) {
     s->vec14E0[1] = y;
 }
 
-void func_01B033C8(void) {
+void ifrit_summon_landing_impact_start(void) {
     PartScene9348 *s = D_01B0AB88;
     P8PObj *obj = &s->parts.objects[7];
     BlurTrack *blur;
@@ -82,17 +82,17 @@ void func_01B033C8(void) {
     effect_screen_fade_gray_start(s->buf1630, 16, 180, 0.5f, 1.0f);
 }
 
-void func_01B03568(void) {
+void ifrit_summon_yuna_ground_snap(void) {
     PartScene9348 *s = D_01B0AB88;
     float y = s->vec1570[1];
     s->vec1540[1] = y;
     s->vec14E0[1] = y;
 }
 
-void func_01B03580(void) {
+void ifrit_summon_staff_clip_on(void) {
     Ch_Vu1SetClipmode(effect_target_get_weapon_handle(0, 0), 1);
 }
 
-void func_01B035A8(void) {
+void ifrit_summon_staff_clip_off(void) {
     Ch_Vu1SetClipmode(effect_target_get_weapon_handle(0, 0), 0);
 }

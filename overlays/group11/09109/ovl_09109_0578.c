@@ -31,7 +31,7 @@ extern int g_ovl_539c;
 
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void fn_ovl_0738(P8Task *);
-extern void fn_ovl_07e8(P8Task *);
+extern void effect_timed_opt1_particle_burst_task(P8Task *);
 extern int effect_get_caster_chr_id(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -84,7 +84,7 @@ int ovl_09109_0578(void)
     animated_particle_pool_init(p + 0x20000, 0x80);
     switch (flag) {
     case 1:
-        effect_task_enqueue(effect_task_alloc(fn_ovl_07e8));
+        effect_task_enqueue(effect_task_alloc(effect_timed_opt1_particle_burst_task));
         break;
     }
     t = effect_task_alloc(fn_ovl_0738);

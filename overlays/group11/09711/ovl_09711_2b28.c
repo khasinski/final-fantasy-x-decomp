@@ -26,11 +26,11 @@ extern float D_01B0BEE0[];
 extern float D_01B0BFE0[];
 extern int D_01B0C0E0;
 
-int func_01B02180(int);
-int func_01B021B0(int);
+int scene_pad_get_held(int);
+int scene_pad_get_trigger(int);
 int effect_camera_get_active_index(void);
 void effect_camera_set_active(int);
-SceneCamera *func_01B025B8(int);
+SceneCamera *scene_camera_get_slot(int);
 void op_num(const char *, ...);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void effect_camera_track_set_table(SceneCamera *, int, Vec3 *, int, int);
@@ -52,7 +52,7 @@ static inline void wrap_angle(float *p, float d)
     *p = v;
 }
 
-void func_01B02B28(void)
+void scene_camera_debug_print_edit(void)
 {
     float mtx[16];
     float delta[4];
@@ -69,10 +69,10 @@ void func_01B02B28(void)
     float mov_step;
     int i;
 
-    pad0_h = func_01B02180(0);
-    pad0_t = func_01B021B0(0);
-    pad1_h = func_01B02180(1);
-    pad1_t = func_01B021B0(1);
+    pad0_h = scene_pad_get_held(0);
+    pad0_t = scene_pad_get_trigger(0);
+    pad1_h = scene_pad_get_held(1);
+    pad1_t = scene_pad_get_trigger(1);
 
     op_num(D_01B0AE60);
     op_num(D_01B0AE88, effect_camera_get_active_index());
@@ -92,7 +92,7 @@ void func_01B02B28(void)
             D_01B000E0 = 1;
         }
     }
-    c = func_01B025B8(-1);
+    c = scene_camera_get_slot(-1);
     if (pad0_t & 0x10) {
         c->targetSelect = (c->targetSelect + 1) & 1;
     }

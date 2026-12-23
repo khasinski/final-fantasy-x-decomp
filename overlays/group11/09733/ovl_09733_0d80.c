@@ -44,7 +44,7 @@ Ovl09733Ctx *ovl_09733_0d80(int idx)
     return ctx;
 }
 
-void ovl_09733_0e08(Ovl09733Ctx *ctx)
+void overpass_expl2_fade_cb(Ovl09733Ctx *ctx)
 {
     int t = --ctx->w120;
 
@@ -62,15 +62,15 @@ void ovl_09733_0e08(Ovl09733Ctx *ctx)
     }
 }
 
-void ovl_09733_0e60(int idx, int delay)
+void overpass_expl2_start_fade(int idx, int delay)
 {
     Ovl09733Ctx *ctx = ovl_09733_0d80(idx);
 
     ctx->w120 = delay + 164;
-    ctx->fn104 = (void *)ovl_09733_0e08;
+    ctx->fn104 = (void *)overpass_expl2_fade_cb;
 }
 
-void ovl_09733_0e98(void)
+void overpass_expl2_start_default(void)
 {
-    ovl_09733_0e60(0, 0);
+    overpass_expl2_start_fade(0, 0);
 }

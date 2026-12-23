@@ -37,8 +37,8 @@ extern u8 D_01B09DD0[];
 extern float D_01B1B6E8;
 
 
-extern void func_01B0A880(void *, void *);
-extern void func_01B0ACA8(void *, void *);
+extern void thors_hammer_short_caster_start(void *, void *);
+extern void thors_hammer_short_hits_start(void *, void *);
 extern void EgoGrpPos_init(GroupPositionInit *);
 extern void EgoCam_set_eye_src(CameraTarget *);
 extern void EgoCam_set_target_src(CameraTarget *);
@@ -67,7 +67,7 @@ typedef union {
 extern void func_01B10F60(SceneCommand_09653 *);
 extern void func_01B156A8(SceneCommand_09653 *);
 
-extern void func_01B0D728(TargetGroupInit *);
+extern void EgoTgts_init_height_offset(TargetGroupInit *);
 
 static inline void set_translation(SceneTranslation *node, float x, float y, float z) {
     node->translation[2] = z;
@@ -193,7 +193,7 @@ static inline void initialize_target_group(TargetGroup *group, void *parent, s32
     message.heightOffset = heightOffset;
     message.group = group; 
     message.w0C = groupArg;
-    func_01B0D728(command);
+    EgoTgts_init_height_offset(command);
 }
 
 static inline void initGroupPosition(GroupPosition *object, EgoNode *parent, TargetGroup *group) {
@@ -283,7 +283,7 @@ static inline void set_camera_value_60(void *object, float value)
     EgoCam_set_eye_damp(&message);
 }
 
-void func_01B0B008(ArgB008 *s0)
+void thors_hammer_short_camera_task(ArgB008 *s0)
 {
     float mat00[16];
     float vec40[4];
@@ -360,7 +360,7 @@ void func_01B0B008(ArgB008 *s0)
         /* DEBT(FAKE): The two unused pointers one byte into each object reproduce register allocation across character setup. */
         __asm__("" : : "g"(p7430_b), "g"(p6e00_b));
         m40 = -40.0f;
-        func_01B0A880(D_01B09DD0, p70a0);
+        thors_hammer_short_caster_start(D_01B09DD0, p70a0);
         initVectorNode(p7340, &D_01B00D20);
         queryInitialPosition(p70a0, &p7340->vector[0]);
         p7340->vector[3] = f1_0;
@@ -377,7 +377,7 @@ void func_01B0B008(ArgB008 *s0)
         p6d40->color[0] = 0.5f;
         start_light_fade(p6d40, 1.0f);
         initialize_target_group(p5450, &D_01B00D20, D_01B0090C, 0, 0, -112.0f);
-        func_01B0ACA8(D_01B09BD8, p5450);
+        thors_hammer_short_hits_start(D_01B09BD8, p5450);
         initGroupPosition(p6e00, &D_01B00D20, p5450);
         call_15010_a(p7190, p6be0);
         set_translation(p7190, -0.55f, 15.0f, -0.1f);

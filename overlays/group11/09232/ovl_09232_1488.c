@@ -9,9 +9,9 @@ extern float D_01B00AB0;
 extern s32 D_01B00AB4;
 extern s32 D_01B00AB8;
 
-extern void func_01B00CA8(float);
+extern void doom_draw_glow_model(float);
 
-int func_01B01488(void)
+int doom_fade_update(void)
 {
     if (D_01B009C4 != 0 && D_01B00AB8 < 153) {
         return 1;
@@ -26,7 +26,7 @@ int func_01B01488(void)
         __asm__("" :  :  : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         Ch_SetTransparent(p, v, 0);
     }
-    func_01B00CA8(D_01B00AB0);
+    doom_draw_glow_model(D_01B00AB0);
     if (D_01B00AB0 == 0.0f) {
         D_01B00AB4 = 1;
         return 0;

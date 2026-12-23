@@ -133,7 +133,7 @@ extern void *D_01B1A06C;
 
 extern void op_et_bindeff(void *);
 
-extern void func_01B0DF80(void *);
+extern void EgdBlur2_init(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B0F1A8(void *);
 extern void func_01B0F288(void *);
@@ -164,9 +164,9 @@ extern void EgoNdPart_free(void *);
 #define DEF_PPPPII(fn) static inline void call_##fn(void *a0, void *a1, void *a2, void *a3, s32 a4, s32 a5) { struct { void *a0; void *a1; void *a2; void *a3; s32 a4; s32 a5; } m; m.a1 = a1; m.a2 = a2; m.a3 = a3; m.a4 = a4; m.a0 = a0; m.a5 = a5; fn(&m); }
 #define DEF_PPPPPI(fn) static inline void call_##fn(void *a0, void *a1, void *a2, void *a3, void *a4, s32 a5) { struct { void *a0; void *a1; void *a2; void *a3; void *a4; s32 a5; } m; m.a0 = a0; m.a1 = a1; m.a3 = a3; m.a4 = a4; m.a5 = a5; m.a2 = a2; fn(&m); }
 
-DEF_PPPP(func_01B0DF80)
+DEF_PPPP(EgdBlur2_init)
 DEF_P1(EgoNode_detach)
-DEF_PIFF(func_01B0E640)
+DEF_PIFF(ego_color_scalar_fade_start)
 DEF_PP_R(func_01B0F138)
 DEF_PI(func_01B0F1A8)
 DEF_PI(func_01B0F288)
@@ -674,7 +674,7 @@ static inline void do_case(int which, FadeObj_09641_c300 *p4330) {
     ((void **)s0)[2] = s4p;
     ((void **)s0)[3] = D_01B00D30;
     u.m60.a0 = p4330;
-    func_01B0DF80(s0);
+    EgdBlur2_init(s0);
 
     f0 = 128.0f;
     u.m60f.a0 = p4330;
@@ -691,7 +691,7 @@ static inline void do_case(int which, FadeObj_09641_c300 *p4330) {
     *(volatile float *)&p4330->f64 = f20;
     u.m60f.a1 = 0;
     ((Msg4F *)s0)->a2 = f20;
-    func_01B0E640(s0);
+    ego_color_scalar_fade_start(s0);
     }
 }
 
@@ -753,7 +753,7 @@ static inline s32 read_s32_fresh(s32 *p) {
     return *p;
 }
 
-void func_01B0C300(ArgC300 *arg)
+void aerospark_uw_scene_task(ArgC300 *arg)
 {
     u8 pad10[0x40];
     float vec1[4];
@@ -814,7 +814,7 @@ loop:
             p4330->f60 = 1.0f;
             p4330->f64 = 0.95f;
             p4330->p70 = &D_01B04CD0;
-            call_func_01B0E640(p4330, 0, 1.0f / 45.0f, 1.0f);
+            call_ego_color_scalar_fade_start(p4330, 0, 1.0f / 45.0f, 1.0f);
             w->state++;
         }
         break;

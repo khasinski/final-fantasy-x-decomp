@@ -19,7 +19,7 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 #define ADD_ACCELERATION(velocity, accel) \
     VU0_ADD_XYZ_INPLACE(velocity, accel)
 
-void func_01B02848(Motion_09348 *motion, Model_09348 *model, int rotation[3])
+void debris_ballistic_spin_step(Motion_09348 *motion, Model_09348 *model, int rotation[3])
 {
     float mat[16];
     float vec[4], angles[4];

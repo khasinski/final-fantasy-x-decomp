@@ -20,13 +20,13 @@ typedef struct {
 extern char D_01B037B0[];
 
 extern int func_01B02BC0(char *, ...);
-extern PtObj2 *func_01B03300(void *, void *);
+extern PtObj2 *anim_particle_pool_alloc(void *, void *);
 
-void func_01B01850(void *pool, void *tex, float *pos, float *dir)
+void ss_liki_spawn_smoke_particle(void *pool, void *tex, float *pos, float *dir)
 {
     float v[4];
     float s;
-    PtObj2 *p = func_01B03300(pool, tex);
+    PtObj2 *p = anim_particle_pool_alloc(pool, tex);
     if (p == 0) {
         func_01B02BC0(D_01B037B0);
         return;

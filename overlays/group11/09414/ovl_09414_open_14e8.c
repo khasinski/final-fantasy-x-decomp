@@ -13,7 +13,7 @@ extern char D_01B02B38[];
 
 extern int func_01B01EB0(char *, ...);
 
-int func_01B014E8(void)
+int sahagin_eaten_pole_init(void)
 {
     func_01B01EB0(D_01B02B38, D_01B00458);
     g_PppCurrentHeapMgr = &D_01B00478;
@@ -71,7 +71,7 @@ int func_01B014E8(void)
     }
 }
 
-int func_01B015D8(void)
+int sahagin_eaten_pole_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
     MsCopyScreenMatrix(&g_pppScreenMatrix);

@@ -32,7 +32,7 @@ extern void vu0_project_points(Vec *, Vec *, int);
     OVL_PUT_XYZ(vf, p); \
     p++
 
-void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, Matrix light, int alpha)
+void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, Matrix light, int alpha)
 {
     Matrix screen, camera, transform, lighting;
     Vec st, color;

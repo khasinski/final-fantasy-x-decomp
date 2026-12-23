@@ -143,7 +143,7 @@ extern void MsGetMapCenter(u_long128 *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
 
-extern void func_01B10838(void *);
+extern void EgdBlur_init_zero_flag(void *);
 extern void func_01B10C80(void *);
 extern void EgoCam_set_eye_src(CameraTarget *);
 extern void EgoCam_set_target_src(CameraTarget *);
@@ -164,7 +164,7 @@ extern void func_01B11278(void *);
 extern void EgoCam_visit(void *);
 extern void func_01B11878(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
-extern void func_01B12890(ColorAndScalarFade *);
+extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 extern void func_01B136B8(CharacterVectorOutput *);
 extern void func_01B13AE0(CharacterPositionInput *);
@@ -178,7 +178,7 @@ extern void func_01B197B8(ComponentTransformInit *);
 
 typedef struct { void *obj; } PtrMsg_09114_b778;
 
-void ovl_09114_b778(ArgB778 *update)
+void ixion_summon_camera_task(ArgB778 *update)
 {
     /* DEBT(PADDING): The retail frame leaves 64 bytes before its first live vector. */
     u8 reserved00[0x40];
@@ -404,7 +404,7 @@ void ovl_09114_b778(ArgB778 *update)
             SceneCommand *message = &work.withVector.command;
             work.withVector.command.p.p0 = p4280;
             message->p.p4 = D_01B00FB0;
-            func_01B10838(&work.withVector.command);
+            EgdBlur_init_zero_flag(&work.withVector.command);
         }
         {
             u8 flag;
@@ -592,7 +592,7 @@ void ovl_09114_b778(ArgB778 *update)
             ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
             fade->colorRate = 0.1f;
             fade->scalarRate = 1.0f;
-            func_01B12890(fade);
+            ego_color_scalar_fade_start(fade);
         }
         controller->stateFrames = 0;
         controller->state++;
@@ -666,7 +666,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
                 work.withVector.command.fade.mode = 0;
-                func_01B12890(message);
+                ego_color_scalar_fade_start(message);
             }
             controller->state++;
         }
@@ -921,7 +921,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
                 work.withVector.command.fade.mode = 0;
-                func_01B12890(message);
+                ego_color_scalar_fade_start(message);
             }
             controller->state++;
         }
@@ -964,7 +964,7 @@ void ovl_09114_b778(ArgB778 *update)
             ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
             message->colorRate = 1.0f;
             message->scalarRate = 1.0f;
-            func_01B12890(message);
+            ego_color_scalar_fade_start(message);
         }
         vec40[0] = -2.0f;
         vec40[1] = -20.0f;
@@ -1069,7 +1069,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->colorRate = 1.0f / 45.0f;
                 message->scalarRate = 1.0f;
                 ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
-                func_01B12890(message);
+                ego_color_scalar_fade_start(message);
             }
             controller->f1C = 0.0f;
             controller->stateFrames = 0;
@@ -1120,7 +1120,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
                 work.withVector.command.fade.mode = 0;
-                func_01B12890(message);
+                ego_color_scalar_fade_start(message);
             }
             controller->state++;
         }

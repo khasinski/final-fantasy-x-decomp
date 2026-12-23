@@ -20,7 +20,7 @@ extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec
 extern void mtx_make_scale_uniform(void *, float);
 extern void vec4_swap(void *, void *);
 
-s32 func_01B01DF0(Slot80 *a0)
+s32 death_scythe_slash_init(Slot80 *a0)
 {
     float m0[16];
     float m1[16];

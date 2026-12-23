@@ -24,7 +24,7 @@ extern void *D_01D00C30;
 extern HeapCfg D_01D00C50;
 extern u8 D_01D1E710[];
 
-void func_01B00508(void *res)
+void extract_cue_resources(void *res)
 {
     void **p = &D_01B00B44;
 
@@ -34,7 +34,7 @@ void func_01B00508(void *res)
     *p = op_oef2_a_get(res, 6, 0);
 }
 
-void func_01B00578(Slot80 *o, int id,
+void particle_slot_start_transform(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -55,7 +55,7 @@ void func_01B00578(Slot80 *o, int id,
     o->pose.scale[3] = 1.0f;
 }
 
-void func_01B00688(Slot80 *o)
+void particle_slot_update_active(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
@@ -68,7 +68,7 @@ void func_01B00688(Slot80 *o)
     }
 }
 
-int func_01B00720(int eff_id)
+int extract_power_init(int eff_id)
 {
     int targetCount;
     int size;
@@ -80,10 +80,10 @@ int func_01B00720(int eff_id)
     D_01D00C0C = MsGetChrHandle(D_01D00C04);
     D_01D00C10 = MsGetChrHandle(D_01D00C08);
     D_01D00C00 = -1;
-    func_01B00508(D_01D1E710);
+    extract_cue_resources(D_01D1E710);
     _pppInitData(&D_01D00C50, D_01B00040);
     pppInitEnv(&D_01B00BD0, &D_01D00C50, D_01B00C00, 0x100000);
-    func_01B00578(&D_01B00B50, 3, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.04f, 0.04f, 0.04f);
+    particle_slot_start_transform(&D_01B00B50, 3, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.04f, 0.04f, 0.04f);
     Ch_OptposGet(D_01D00C10, 16, &D_01B00B50.pose.position.x);
     D_01B00B50.pose.position.w = 1.0f;
     Ch_ClutCreate(D_01D00C10);
@@ -103,11 +103,11 @@ int func_01B00898(void)
     return 0;
 }
 
-#define SHARED_FN func_01B008A0
+#define SHARED_FN chr_hsv_fade_step
 #include "shared/func_01B008A0_09744.inc.c"
 #undef SHARED_FN
 
-int func_01B008F0(void)
+int extract_power_update(void)
 {
     if (D_01B004F0 == 0) {
         if (op_et_cue_busy_check(D_01B00B40) != 0) {
@@ -134,12 +134,12 @@ int func_01B008F0(void)
         D_01D00C00 = 0;
     }
     op_chara_hsv_make(D_01D00C10, D_01D00C30);
-    func_01B008A0(D_01D00C10, D_01D00C30, D_01D00C00, 0, 15, 0, 64);
-    func_01B008A0(D_01D00C10, D_01D00C30, D_01D00C00, 15, 30, 64, 0);
+    chr_hsv_fade_step(D_01D00C10, D_01D00C30, D_01D00C00, 0, 15, 0, 64);
+    chr_hsv_fade_step(D_01D00C10, D_01D00C30, D_01D00C00, 15, 30, 64, 0);
     return 0;
 }
 
-int func_01B00A40(void)
+int extract_power_draw(void)
 {
     if (D_01B004F8 == 0 || D_01D00C00 < 0) {
         return 0;
@@ -148,7 +148,7 @@ int func_01B00A40(void)
     g_PppCurrentHeapMgr = &D_01B00BD0;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    func_01B00688(&D_01B00B50);
+    particle_slot_update_active(&D_01B00B50);
     if (D_01B00B50.slotIndex == 0) {
         Ch_ClutDispose(D_01D00C10);
         MsEffectTerminate(D_01B00B40);

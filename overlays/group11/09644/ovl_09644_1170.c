@@ -32,13 +32,13 @@ extern P8Motion D_01B08A50;
 extern P8Motion D_01B08A70;
 extern Ovl09644Work *D_01B08A90;
 
-extern void func_01B01478(void);
+extern void yojimbo_summon_short_scene_cleanup(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern int effect_script_run(EffectScript *);
 
-void ovl_09644_1170(void *s2)
+void yojimbo_summon_short_script_task(void *s2)
 {
     Ovl09644Work *s1 = D_01B08A90;
     int s0;
@@ -73,7 +73,7 @@ void ovl_09644_1170(void *s2)
         effect_camera_update_all();
     } else {
         s1->wEDC = 1;
-        func_01B01478();
+        yojimbo_summon_short_scene_cleanup();
         effect_task_free(s2);
     }
 }

@@ -15,7 +15,7 @@ extern u8 D_01B009E0;
 extern void func_01B0A388(void *);
 extern void func_01B0A468(void *);
 
-void func_01B088D8(Ovl09432Ctx *a0) {
+void ego_death_boss_motion_task(Ovl09432Ctx *a0) {
     struct {
         void *p00;
         int res;
@@ -57,7 +57,7 @@ void func_01B088D8(Ovl09432Ctx *a0) {
     s->timer1C--;
 }
 
-void func_01B089A0(OvlSmall *a0, void *a1) {
+void ego_death_boss_motion_start(OvlSmall *a0, void *a1) {
     struct {
         void *p00;
         void *p04;
@@ -65,7 +65,7 @@ void func_01B089A0(OvlSmall *a0, void *a1) {
     } arg;
 
     arg.p00 = a0;
-    arg.p04 = func_01B088D8;
+    arg.p04 = ego_death_boss_motion_task;
     arg.p08 = a0;
     EgoTask_init(&arg);
 

@@ -58,7 +58,7 @@ static inline float lerp_ang(float a, float b, float t) {
     return r;
 }
 
-void func_01B02258(void) {
+void energy_rain_targets_knockback_task(void) {
     float mat[16];
     Item2258_09436_2258 *it = (Item2258_09436_2258 *)(D_01B09358 + 0x4D20);
     s32 i;

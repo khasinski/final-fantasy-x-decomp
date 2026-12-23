@@ -38,7 +38,7 @@ extern u8 particle_apply_damage[];
 extern u8 D_01B09180[];
 extern P8Motion D_01B09228;
 
-extern void func_01B01790(Sub2358 *);
+extern void slice_dice_compute_dash_path(Sub2358 *);
 extern int effect_target_get_chr_id(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -46,7 +46,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_vibrate_stream_play(void *, int, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 
-void func_01B02358(Sub2358 *s)
+void slice_dice_strike_start(Sub2358 *s)
 {
     int flag = s->f954;
     float ang;
@@ -56,7 +56,7 @@ void func_01B02358(Sub2358 *s)
     P8PObj *p;
     u8 *sub;
 
-    func_01B01790(s);
+    slice_dice_compute_dash_path(s);
     ang = angle_unwrap_signed(s->v720[1], s->v730[1]);
     if (flag == 0) {
         if (s->v720[1] <= ang) {

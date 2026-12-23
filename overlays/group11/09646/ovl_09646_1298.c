@@ -145,20 +145,20 @@ extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_color_flash_start(void *, s32);
 extern void effect_zoom_blur_start(void *, s32);
 
-void ovl_09646_14c8(P8Task *a0);
-void ovl_09646_1600(P8Task *);
-void ovl_09646_1668(void);
-void ovl_09646_1868(void);
-void ovl_09646_18d8(void);
+void magus_summon_script_task(P8Task *a0);
+void magus_summon_particles_task(P8Task *);
+void magus_summon_work_init(void);
+void magus_summon_camera_init(void);
+void magus_summon_cleanup(void);
 
-void ovl_09646_1298(void)
+void magus_summon_load_sisters(void)
 {
     effect_chr_load_start(0x301A);
     effect_chr_load_start(0x301B);
     effect_chr_load_start(0x301C);
 }
 
-s32 ovl_09646_12c0(void)
+s32 magus_summon_poll_sisters_loaded(void)
 {
     s32 r1 = effect_chr_load_poll(0x301A);
     if (r1 != 1) {
@@ -176,7 +176,7 @@ s32 ovl_09646_12c0(void)
     }
 }
 
-s32 ovl_09646_1328(void)
+s32 magus_summon_scene_init(void)
 {
     u8 *p;
     ObjD78 *d78;
@@ -202,25 +202,25 @@ s32 ovl_09646_1328(void)
     mgr = &D_01B09718;
     mgr->cfg = P8ParticleConfig(D_01B0EFE0, 0);
     particle_mgr_init(mgr, D_01B00040, p, 0x40000);
-    ovl_09646_1668();
-    ovl_09646_1868();
+    magus_summon_work_init();
+    magus_summon_camera_init();
     effect_script_start(&D_01B09760, D_01B007D0);
     effect_script_start(&D_01B097C0, D_01B00AE8);
     effect_set_map_color_mod(1);
 
-    t = effect_task_alloc(ovl_09646_14c8);
+    t = effect_task_alloc(magus_summon_script_task);
     t->group = 1;
     effect_task_enqueue(t);
 
     animated_particle_pool_init(p + 0x180000, 0x400);
 
-    t = effect_task_alloc(ovl_09646_1600);
+    t = effect_task_alloc(magus_summon_particles_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void ovl_09646_14c8(P8Task *a0)
+void magus_summon_script_task(P8Task *a0)
 {
     Work9646 *w = D_01B098A0;
     s32 r;
@@ -244,12 +244,12 @@ void ovl_09646_14c8(P8Task *a0)
         effect_camera_update_all();
     } else {
         w->w230C = 1;
-        ovl_09646_18d8();
+        magus_summon_cleanup();
         effect_task_free(a0);
     }
 }
 
-void ovl_09646_1600(P8Task *task)
+void magus_summon_particles_task(P8Task *task)
 {
     Work9646 *w = D_01B098A0;
     if (particle_mgr_update(&D_01B09718, D_01B0975C) == 1 && w->w230C == 1) {
@@ -257,7 +257,7 @@ void ovl_09646_1600(P8Task *task)
     }
 }
 
-void ovl_09646_1668(void)
+void magus_summon_work_init(void)
 {
     float v00[4];
     float v10[4];
@@ -314,7 +314,7 @@ void ovl_09646_1668(void)
     D_01B09894 = 1;
 }
 
-void ovl_09646_1868(void)
+void magus_summon_camera_init(void)
 {
     Work9646 *w = D_01B098A0;
     EffectCamera *m;
@@ -327,7 +327,7 @@ void ovl_09646_1868(void)
     copy_vec(m->transform.m[3], w->v1990);
 }
 
-void ovl_09646_18d8(void)
+void magus_summon_cleanup(void)
 {
     Ch_Dispose(effect_target_get_handle(3));
     Ch_Dispose(effect_target_get_handle(4));
@@ -339,7 +339,7 @@ void ovl_09646_18d8(void)
     effect_camera_free();
 }
 
-void ovl_09646_1940(void)
+void magus_summon_spawn_sisters_ready(void)
 {
     float v00[4];
     float v10[4];
@@ -420,7 +420,7 @@ void ovl_09646_1940(void)
     effect_target_set_org_mtx_scale(5, 2.0f);
 }
 
-void ovl_09646_1c00(void)
+void magus_summon_short_dim_focus(void)
 {
     Work9646 *w = D_01B098A0;
     Sg_SetFocus(0, 0x10000);
@@ -428,7 +428,7 @@ void ovl_09646_1c00(void)
     effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
 }
 
-void ovl_09646_1c60(void)
+void magus_summon_reveal_sister_center(void)
 {
     Work9646 *w = D_01B098A0;
     P8PppMgr *mgr = &D_01B09718;
@@ -477,7 +477,7 @@ void ovl_09646_1c60(void)
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
-void ovl_09646_1de8(void)
+void magus_summon_reveal_sister_left(void)
 {
     Work9646 *w = D_01B098A0;
     Sub130_09646_1298 *s = &w->sub[2];
@@ -520,7 +520,7 @@ void ovl_09646_1de8(void)
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
-void ovl_09646_1f68(void)
+void magus_summon_reveal_sister_right(void)
 {
     Work9646 *w = D_01B098A0;
     Sub130_09646_1298 *s = &w->sub[3];
@@ -563,7 +563,7 @@ void ovl_09646_1f68(void)
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
-void ovl_09646_20e8(void)
+void magus_summon_start_trio_formation(void)
 {
     float v00[4];
     float v10[4];
@@ -612,7 +612,7 @@ void ovl_09646_20e8(void)
     vec3_add_rotated_offset(v00, w->v19F0, v10);
 }
 
-void ovl_09646_2278(void)
+void magus_summon_start_glide_in(void)
 {
     float v00[4];
     float v10[4];
@@ -661,7 +661,7 @@ void ovl_09646_2278(void)
     s->pos[1] -= 0.5f;
 }
 
-void ovl_09646_2470(void)
+void magus_summon_update_glide_in(void)
 {
     float v[3][4];
     Work9646 *w = D_01B098A0;

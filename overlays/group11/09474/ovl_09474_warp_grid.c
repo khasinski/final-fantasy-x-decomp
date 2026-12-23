@@ -1,3 +1,3 @@
-#define DRAW_WARP_GRID func_01B016B0
-#define UPDATE_WARP_UV func_01B013D0
+#define DRAW_WARP_GRID warp_grid_draw
+#define UPDATE_WARP_UV warp_grid_build_uvs
 #include "../../warp_grid.inc.c"

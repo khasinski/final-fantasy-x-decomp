@@ -28,9 +28,9 @@ extern void effect_target_set_transparent(int, int, float);
 extern void effect_target_set_visible(int, int);
 extern void effect_color_flash_start(void *, int);
 
-void func_01B012B8(void);
+void spark_death_hide_target_cb(void);
 
-void func_01B010F0(Timer9360 *a0)
+void spark_death_ambient_sparks_task(Timer9360 *a0)
 {
     float pos[4];
 
@@ -62,24 +62,24 @@ void func_01B010F0(Timer9360 *a0)
     }
 }
 
-void func_01B01250(void)
+void spark_death_brighten_target(void)
 {
     effect_target_set_shade_color(-1, 0x10, 2.0f, 2.0f, 2.0f);
 }
 
-void func_01B01270(Part1270_9360 *a0)
+void spark_death_fade_out_cb(Part1270_9360 *a0)
 {
     effect_target_set_transparent(-1, 0x1E, 0.0f);
     a0->w11C = 0x5A;
-    a0->p100 = func_01B012B8;
+    a0->p100 = spark_death_hide_target_cb;
 }
 
-void func_01B012B8(void)
+void spark_death_hide_target_cb(void)
 {
     effect_target_set_visible(-1, 0);
 }
 
-void func_01B012C8(void)
+void spark_death_flash_start(void)
 {
     ColorTrack *s0 = D_01B0839C;
 

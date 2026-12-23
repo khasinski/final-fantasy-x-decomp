@@ -15,7 +15,7 @@ typedef struct {
     int *pair;
 } Arg5D38_09629_4890;
 
-void func_01B05D38(Arg5D38_09629_4890 *a0)
+void EgoChrOvr_set_tex_mode(Arg5D38_09629_4890 *a0)
 {
     Obj5D38_09629_4890 *o = a0->obj;
     int mode = a0->mode;

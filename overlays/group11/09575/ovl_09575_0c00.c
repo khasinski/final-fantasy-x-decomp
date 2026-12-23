@@ -3,7 +3,7 @@
 extern int D_01B008A4;
 extern int MsGetMotionNum(int);
 
-int func_01B00C00(void)
+int blaster_caster_motion_start(void)
 {
     int r = MsGetMotionNum(D_01B008A4);
     if ((unsigned int)(r - 177) < 2) {
@@ -14,7 +14,7 @@ int func_01B00C00(void)
     return 1;
 }
 
-int func_01B00C70(void)
+int blaster_caster_motion_wait(void)
 {
     if (MsEffectCheckMotion(D_01B008A4) == -1) {
         MsEffectEndMotion(D_01B008A4, 0);

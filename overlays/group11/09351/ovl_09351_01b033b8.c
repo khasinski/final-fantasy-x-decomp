@@ -11,7 +11,7 @@ typedef struct S33B8Count {
 
 extern ParticleScene9351 *D_01B0E828;
 extern S33B8Count D_01B011F0;
-extern void D_01B02F58(P8Task *);
+extern void hellfire_targets_lift_task(P8Task *);
 
 extern void effect_target_get_pos(s32 a0, float *a1, s32 a2);
 extern float effect_target_get_ground_y(s32 a0);
@@ -27,7 +27,7 @@ extern void mtx_rot_zxy(float (*m)[4], float *v);
 extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, float *a3);
 extern void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 
-void func_01B033B8(void)
+void hellfire_targets_lift_start(void)
 {
     float v00[4];
     float v10[4];
@@ -92,12 +92,12 @@ void func_01B033B8(void)
         }
     }
 
-    t = effect_task_alloc(D_01B02F58);
+    t = effect_task_alloc(hellfire_targets_lift_task);
     effect_task_enqueue(t);
     g->targetTask = t;
 }
 
-void func_01B03640(void)
+void hellfire_ifrit_charge_pose(void)
 {
     float m00[4][4];
     float v40[4];
@@ -130,7 +130,7 @@ void func_01B03640(void)
     Sg_Blur(0x28);
 }
 
-void func_01B03778(float *a0)
+void hellfire_get_mouth_fireball_pos(float *a0)
 {
     float v00[4];
     ParticleScene9351 *g = D_01B0E828;
@@ -142,10 +142,10 @@ void func_01B03778(float *a0)
     vec3_add_rotated_offset(g->facing, a0, v00);
 }
 
-void func_01B037E0(ParticleModel *a0)
+void hellfire_mouth_charge_update(ParticleModel *a0)
 {
     if (a0->frame < 0x3B) {
-        func_01B03778(a0->position);
+        hellfire_get_mouth_fireball_pos(a0->position);
     } else {
         a0->update = 0;
     }

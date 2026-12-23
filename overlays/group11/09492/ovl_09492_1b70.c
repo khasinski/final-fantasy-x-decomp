@@ -9,18 +9,18 @@ static __inline__ void copy_vec4(void *dst, void *src)
 extern const P8MotCmd D_01B00590[];
 
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B01610(TargetMotion_09492 *);
+extern void slice_dice_compute_dash_path(TargetMotion_09492 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float vec3_distance(void *, void *);
 
-void func_01B01B70(TargetMotion_09492 *s)
+void slice_dice_dash_setup(TargetMotion_09492 *s)
 {
     float tmp[4];
     int frames;
 
     if (s->next == 0) {
         effect_target_get_pos(-1, s->pivot, 0);
-        func_01B01610(s);
+        slice_dice_compute_dash_path(s);
         copy_vec4(s->turnRotation, s->targetRotation);
         s->turnFrames = 6;
         s->alternateSide = 1;

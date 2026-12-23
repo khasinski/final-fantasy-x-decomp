@@ -5,7 +5,7 @@ extern u8 g_sym_0f40[];
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B0D1F8(u8 *a0)
+void ixion_summon_camera_start(u8 *a0)
 {
     void *m[4];
 

@@ -20,7 +20,7 @@ extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 
-void ovl_09493_0f90(void)
+void energy_rain_uw_init_state(void)
 {
     Ovl09493Work_0f90 *s0 = D_01B08E28;
 

@@ -9,16 +9,16 @@ typedef struct Work79D0 {
 extern u8 D_01B00B00[];
 extern int D_01B00B2C;
 
-void func_01B068A0(void *);
+void anima_summon_camera_task(void *);
 void EgoTask_init(void *);
 void EgoTaskTag_push_back(void *);
 
-void func_01B079D0(Work79D0 *w)
+void anima_summon_camera_start(Work79D0 *w)
 {
     void *m[3];
 
     m[0] = w;
-    m[1] = (void *)func_01B068A0;
+    m[1] = (void *)anima_summon_camera_task;
     m[2] = w;
     EgoTask_init(m);
 
