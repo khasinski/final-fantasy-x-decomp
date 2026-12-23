@@ -28,7 +28,6 @@ typedef struct JechtBeamScene {
     int timer;                  /* 0x020 */
     u8 pad024[0xC];
     EgoTgts targets;            /* 0x030 */
-    u8 pad564[0xC];
     EgoChr caster;              /* 0x570 */
     EgoVec targetPosition;      /* 0x610 */
     EgoVec scale;               /* 0x640 */
