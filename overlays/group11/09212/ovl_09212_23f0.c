@@ -1,7 +1,7 @@
 #include "model_trail.h"
 
-extern u8 *D_01B0A8E8;
-extern int D_01B00838[];
+extern u8 *g_scene_work;
+extern int g_wing_trail_bone_ids[];
 
 void bahamut_summon_back_color_lerp_start(void *a0, int a1);
 void sceVu0UnitMatrix(void *a0);
@@ -23,7 +23,7 @@ void bahamut_summon_wing_trails_task(void)
 {
     float m[4][4];
     float pos[4];
-    u8 *s3 = D_01B0A8E8;
+    u8 *s3 = g_scene_work;
     FadeScene *scene = (FadeScene *)s3;
     ModelTrail *trail;
     int i;
@@ -32,7 +32,7 @@ void bahamut_summon_wing_trails_task(void)
     trail = scene->set.trails;
     m[0][0] = m[1][1] = m[2][2] = 0.3f;
     for (i = 0; i < 4; i++) {
-        effect_target_get_bone_pos(-1, D_01B00838[i], 0, pos);
+        effect_target_get_bone_pos(-1, g_wing_trail_bone_ids[i], 0, pos);
         if (scene->set.enabled == 0) {
             if (trail->startColor.rgba[3] >= 2) {
                 trail->startColor.rgba[3]--;

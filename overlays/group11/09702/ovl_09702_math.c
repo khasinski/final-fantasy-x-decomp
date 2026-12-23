@@ -52,16 +52,16 @@ float vec3_normalize_len(float *v)
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
 
-int func_01B01110(char *fmt, ...)
+int effect_debug_log(char *fmt, ...)
 {
     return 0;
 }
 
-void func_01B01140(char *fmt, ...)
+void effect_debug_error(char *fmt, ...)
 {
 }
 
-int func_01B01168(char *fmt, ...)
+int effect_debug_screen_print(char *fmt, ...)
 {
     return 0;
 }

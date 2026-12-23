@@ -1,15 +1,15 @@
 #include "rcef_overlay.h"
 void rcefMainKickPar(RcefMainCtx *, RcefObj *, int, int);
-extern int D_01B01AEC;
-extern int D_01B01C00[];
+extern int g_cast_done;
+extern int g_target_hit_flags[];
 void aqua_breath_target_splash_seq(W3Task *);
 void aqua_breath_target_hit_wait_seq(W3Task *);
 void aqua_breath_task_end_seq(W3Task *);
 
 #define SHARED_FN aqua_breath_target_hit_wait_seq
-#define SHARED_S1 D_01B01C00
+#define SHARED_S1 g_target_hit_flags
 #define SHARED_S2 aqua_breath_target_splash_seq
-#define SHARED_S3 D_01B01AEC
+#define SHARED_S3 g_cast_done
 #include "shared/func_01B01840_09428.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

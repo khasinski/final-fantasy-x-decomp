@@ -3,12 +3,12 @@
 
 /* Shared extern declarations for overlay container 09415. */
 struct Chr;
-extern struct Chr *D_01B00588[];
-extern int D_01B00594;
-extern void *D_01B00598;
-extern void *D_01B005A0;
-extern void *D_01B005A4;
-extern void *D_01B005A8;
-extern void *D_01B00C40;
+extern struct Chr *g_monster_chrs[];
+extern int g_effect_frame;
+extern void *g_effect_oef2;
+extern void *g_ppp_packet_buf;
+extern void *g_shape_packet_buf;
+extern void *g_shape_packet_ptr;
+extern void *g_bubble_particles;
 
 #endif /* OVL_09415_EXTERNS_H */

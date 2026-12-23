@@ -10,7 +10,7 @@ int SHARED_FN(void)
     SHARED_S5 = p + 0x140000;
     SHARED_S6 = p + 0x1C0000;
     mgr->cfg = P8ParticleConfig(SHARED_S7, 0);
-    SHARED_S8(mgr, D_01B00040, p, 0x40000);
+    SHARED_S8(mgr, g_particle_prop_ops, p, 0x40000);
     SHARED_S9();
     SHARED_S10(&SHARED_S11, SHARED_S12);
     SHARED_S13(1);

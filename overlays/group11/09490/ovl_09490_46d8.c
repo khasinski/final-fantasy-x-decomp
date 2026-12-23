@@ -10,7 +10,7 @@ typedef struct {
     s32 unk44[0x20];
 } Unk46D8;
 
-extern Unk46D8 D_01B00D28;
+extern Unk46D8 g_targets;
 
 extern s32 MsGetEff2Chr(int);
 extern u8 *MsGetTargetList(int, int *);
@@ -18,7 +18,7 @@ extern s32 effect_chr_get_handle(s32);
 extern void effect_targets_fill_damage_info(s32, Unk46D8 *, u8 *);
 
 void effect_targets_init_battle_no_arg(s32 arg0) {
-    Unk46D8 *p = &D_01B00D28;
+    Unk46D8 *p = &g_targets;
 
     p->unk0C = 0;
     p->unk00 = MsGetEff2Chr(arg0);
@@ -27,7 +27,7 @@ void effect_targets_init_battle_no_arg(s32 arg0) {
 }
 
 void effect_targets_init_field_no_arg(void) {
-    Unk46D8 *p = &D_01B00D28;
+    Unk46D8 *p = &g_targets;
     s32 i;
 
     p->unk0C = 1;

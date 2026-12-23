@@ -19,8 +19,8 @@ typedef struct {
     s32 w28;
 } Obj8270;
 
-extern Obj8250 D_01B08250;
-extern Obj8270 D_01B08270;
+extern Obj8250 g_screen_blur;
+extern Obj8270 g_screen_shake;
 
 extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern void effect_target_get_bone_mtx_unscaled(s32, s32, void *);
@@ -37,14 +37,14 @@ void desperado_muzzle_attach_cb(u8 *a0)
 
 void desperado_blur_shake_reset(void)
 {
-    Obj8250 *o1 = &D_01B08250;
+    Obj8250 *o1 = &g_screen_blur;
     s32 c16 = 16;
     Obj8270 *o2;
     register s32 c10 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
     s32 c80;
     float f0;
 
-    o2 = &D_01B08270;
+    o2 = &g_screen_shake;
     f0 = 0.1f;
     c10 = 10;
     o1->w10 = c16;

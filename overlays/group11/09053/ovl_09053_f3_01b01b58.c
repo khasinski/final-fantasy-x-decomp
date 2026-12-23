@@ -7,7 +7,7 @@ float effect_target_get_width(int idx)
     int chr;
     void *h;
 
-    if (D_01B005A0.mode == 0) {
+    if (g_targets.mode == 0) {
         chr = effect_target_get_chr_id(idx);
         if (chr < 32) {
             return MsGetChrWidth(chr);

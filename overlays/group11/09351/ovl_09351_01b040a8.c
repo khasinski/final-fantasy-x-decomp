@@ -6,8 +6,8 @@
 
 #define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 
-extern ParticleScene9351 *D_01B0E828;
-extern ParticleModel D_01B0DA90[];
+extern ParticleScene9351 *g_scene_work;
+extern ParticleModel g_blast_wave_models[];
 extern void hellfire_meteor_impact_cb(ParticleImpactModel *);
 
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
@@ -21,18 +21,18 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void hellfire_meteor_launch_start(void)
 {
-    ParticleScene9351 *g = D_01B0E828;
+    ParticleScene9351 *g = g_scene_work;
     ParticleImpactModel *big = &g->impactModel;
     s32 n;
     s32 i;
     ParticleTarget *e;
 
-    particle_mgr_start(D_01B0D6B8, big, 9, 0, 0, 0, 0.06000000238418579f);
+    particle_mgr_start(g_particle_mgr, big, 9, 0, 0, 0, 0.06000000238418579f);
     COPY_VEC(big->model.position, g->launchPoint);
     big->model.pitch = g->facing[0];
     big->model.heading = g->facing[1];
     COPY_VEC(big->target, g->origin);
-    big->resources = D_01B0D6B8;
+    big->resources = g_particle_mgr;
     big->state = 0;
     big->field394 = 0;
     big->field398 = 0;
@@ -40,7 +40,7 @@ void hellfire_meteor_launch_start(void)
     big->callback = hellfire_meteor_impact_cb;
     particle_projectile_start(big, 1, 12.0f);
 
-    n = D_01B011F4;
+    n = g_target_count;
     e = g->targets;
     for (i = 0; i < n; i++, e++) {
         e->scale[2] = 0.75f;
@@ -51,26 +51,26 @@ void hellfire_meteor_launch_start(void)
 
 void hellfire_slab_ring_hide(void)
 {
-    D_01B0DA90[0].flags |= 1;
+    g_blast_wave_models[0].flags |= 1;
 }
 
 void hellfire_slab_ring_show(void)
 {
-    D_01B0DA90[0].modelScale[3] = 0.18f;
-    D_01B0DA90[0].modelScale[2] = 0.18f;
-    D_01B0DA90[0].modelScale[1] = 0.18f;
-    D_01B0DA90[0].modelScale[0] = 0.18f;
-    D_01B0DA90[0].flags &= ~1;
+    g_blast_wave_models[0].modelScale[3] = 0.18f;
+    g_blast_wave_models[0].modelScale[2] = 0.18f;
+    g_blast_wave_models[0].modelScale[1] = 0.18f;
+    g_blast_wave_models[0].modelScale[0] = 0.18f;
+    g_blast_wave_models[0].flags &= ~1;
 }
 
 void hellfire_slab_ring_explode(void)
 {
-    ParticleScene9351 *g = D_01B0E828;
-    ParticleModel *it0 = &D_01B0DA90[0];
-    ParticleModel *it1 = &D_01B0DA90[1];
+    ParticleScene9351 *g = g_scene_work;
+    ParticleModel *it0 = &g_blast_wave_models[0];
+    ParticleModel *it1 = &g_blast_wave_models[1];
 
-    particle_mgr_free(D_01B0D6B8, it0);
-    particle_mgr_start(D_01B0D6B8, it1, 4, 0, 0, 0, 0.18f);
+    particle_mgr_free(g_particle_mgr, it0);
+    particle_mgr_start(g_particle_mgr, it1, 4, 0, 0, 0, 0.18f);
     {
         /* DEBT(REG): Keep src in $3 for the vector load. */
         register void *src __asm__("$3") = it0->position;
@@ -114,7 +114,7 @@ void hellfire_foot_sparks_task(P8Task *a0)
         if (p == 0) {
             break;
         }
-        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 2));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr, 2));
         COPY_VEC(p->pos, *pt);
         p->pos[0] += op_random(1.0f);
         p->pos[1] = floor_y - 1.0f;

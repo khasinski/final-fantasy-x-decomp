@@ -39,21 +39,21 @@ typedef struct {
 } OvlProj;
 
 extern u8 g_heap_base[];
-extern u8 *g_ptr_7010;
-extern u8 *g_ptr_7014;
-extern u8 *g_ptr_69d0;
-extern int g_69d4;
-extern int g_69d8;
-extern P8PppMgr g_mgr_69e0;
-extern Ovl09349Obj g_objs_6a20[4];
-extern OvlProj g_proj_65b0;
-extern u8 g_fade_6950[];
-extern P8Motion g_data_6588;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 *g_shape_packet_buf;
+extern int g_meteor_vibrate_delay_frames;
+extern int g_hit_vibrate_delay_frames;
+extern P8PppMgr g_particle_mgr;
+extern Ovl09349Obj g_particles[4];
+extern OvlProj g_meteor_projectile;
+extern u8 g_screen_fades[];
+extern P8Motion g_caster_motion_seq;
 extern Oef2Hdr g_res_data;
-extern u8 g_hdr_40[];
-extern u8 g_data_06a8[];
-extern u8 g_data_06c0[];
-extern const P8MotCmd g_data_06d8[];
+extern u8 g_particle_prop_ops[];
+extern u8 g_meteor_sound_cmds[];
+extern u8 g_hit_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
 extern u8 shape_draw_work_reset_packet[];
 extern u8 meteor_strike_main_task[];
 extern u8 meteor_strike_attach_bone92_cb[];
@@ -100,12 +100,12 @@ int meteor_strike_scene_init(void)
     float *p10;
     float *p20;
 
-    g_ptr_7010 = heap;
-    g_ptr_7014 = heap + 0x40000;
-    g_ptr_69d0 = heap + 0x140000;
-    mgr = &g_mgr_69e0;
+    g_particle_heap_buf = heap;
+    g_ppp_packet_buf = heap + 0x40000;
+    g_shape_packet_buf = heap + 0x140000;
+    mgr = &g_particle_mgr;
     mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    particle_mgr_init(mgr, g_hdr_40, g_ptr_7010, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     y = effect_target_get_ground_y(0) - 10.0f;
     p10 = v10;
@@ -122,17 +122,17 @@ int meteor_strike_scene_init(void)
     v30[2] = -12.0f;
     vec3_add_rotated_offset(v00, p10, v30);
 
-    obj = &g_objs_6a20[2];
+    obj = &g_particles[2];
     particle_mgr_start(mgr, obj, 2, 0.03f, 0, 0, 0);
     effect_target_get_pos(-1, obj->pos, 0);
     obj->fC4 = v00[1];
     obj->p104 = meteor_strike_attach_bone92_cb;
 
-    obj = (Ovl09349Obj *)&g_proj_65b0;
+    obj = (Ovl09349Obj *)&g_meteor_projectile;
     particle_mgr_start(mgr, obj, 4, 0.1f, 24, 0, 0);
     COPY_VEC(((OvlProj *)obj)->pos, p10);
     ((OvlProj *)obj)->fC4 = v00[1];
-    effect_sound_seq_init(heap + 0x168000, &g_res_data, g_data_06a8);
+    effect_sound_seq_init(heap + 0x168000, &g_res_data, g_meteor_sound_cmds);
     ((OvlProj *)obj)->p110 = heap + 0x168000;
     COPY_VEC(((OvlProj *)obj)->pos2, p20);
     ((OvlProj *)obj)->mgr = mgr;
@@ -142,7 +142,7 @@ int meteor_strike_scene_init(void)
     ((OvlProj *)obj)->h39C = 0;
     particle_projectile_start(obj, 0, 10.0f);
 
-    obj = &g_objs_6a20[3];
+    obj = &g_particles[3];
     particle_mgr_start(mgr, obj, 3, 0.08f, 45, 0, 0);
     effect_target_get_pos(-1, obj->pos, 0);
     COPY_VEC(obj->pos, p10);
@@ -150,7 +150,7 @@ int meteor_strike_scene_init(void)
 
     t = (int)(vec3_distance(p10, p20) / 10.0f) - 1;
 
-    obj = &g_objs_6a20[1];
+    obj = &g_particles[1];
     particle_mgr_start(mgr, obj, 1, 0.1f, t + 45, 0, effect_apply_damage_all);
     COPY_VEC(obj->pos, p20);
     obj->fE8 = -6.0f;
@@ -161,10 +161,10 @@ int meteor_strike_scene_init(void)
         ang += 6.2831855f;
     }
     obj->fC4 = ang;
-    effect_sound_seq_init(heap + 0x168040, &g_res_data, g_data_06c0);
+    effect_sound_seq_init(heap + 0x168040, &g_res_data, g_hit_sound_cmds);
     obj->p110 = heap + 0x168040;
 
-    obj = &g_objs_6a20[0];
+    obj = &g_particles[0];
     particle_mgr_start(mgr, obj, 0, 0.25f, t + 47, 0, 0);
     COPY_VEC(obj->pos, p20);
     obj->fE8 = -6.0f;
@@ -176,12 +176,12 @@ int meteor_strike_scene_init(void)
     }
     obj->fC4 = ang;
 
-    effect_screen_fade_gray_start(g_fade_6950, 1.0f, 0.5f, 30, 0);
-    effect_screen_fade_gray_start(g_fade_6950 + 0x40, 0.5f, 1.0f, 16, t + 57);
+    effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.5f, 30, 0);
+    effect_screen_fade_gray_start(g_screen_fades + 0x40, 0.5f, 1.0f, 16, t + 57);
     effect_set_map_color_mod(1);
-    g_69d4 = 24;
-    g_69d8 = t + 45;
-    effect_motion_seq_init(-1, &g_data_6588, g_data_06d8);
+    g_meteor_vibrate_delay_frames = 24;
+    g_hit_vibrate_delay_frames = t + 45;
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     p = effect_task_alloc(shape_draw_work_reset_packet);
     p[0x18] = 1;
     effect_task_enqueue(p);

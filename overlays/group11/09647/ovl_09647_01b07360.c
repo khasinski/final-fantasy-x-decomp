@@ -42,7 +42,7 @@ typedef struct BlurPktParams_09647_01b07360 {
 } BlurPktParams_09647_01b07360;
 
 extern u_long128 g_GsEnvTestEntry;
-extern u8 *D_01B00048;
+extern u8 *g_ego_packet_ptr;
 
 void *Sg_GetDBuffDC(s32 *p);
 void op_packet_add_ot_after_ppp(void *pkt, u32 qwc, s32 pri, s32 flag);
@@ -160,7 +160,7 @@ void EgdBlur_visit(Ovl09647Ctx *arg0) {
     if (arg0->cur->b1C != 0) {
         EgdBlur *cur;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
-        base = D_01B00048;
+        base = g_ego_packet_ptr;
         p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);
         p.pkt = base + 16;
         p.xyoff = *(unsigned long *)(dbuf + 128);
@@ -176,6 +176,6 @@ void EgdBlur_visit(Ovl09647Ctx *arg0) {
         p.zoom = cur->f20;
         build_blur_pkt(&p);
         op_packet_add_ot_after_ppp(base, (u32)(p.pkt - base) >> 4, 0, 0);
-        D_01B00048 = p.pkt;
+        g_ego_packet_ptr = p.pkt;
     }
 }

@@ -25,7 +25,7 @@ void effect_targets_set_uniform_scale(float f)
     v[2] = f;
     v[1] = f;
     v[0] = f;
-    for (i = 0; i < D_01B005A0.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_scale(i, v);
     }
 }

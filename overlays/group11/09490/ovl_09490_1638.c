@@ -11,7 +11,7 @@ void reels_elem_spawn_ice_particles(float *arg0) {
     ShapeAnimation *val;
     AnimatedParticleSlot *p;
 
-    val = *particle_mgr_get_shape_anim(&D_01B0B2D0, 0);
+    val = *particle_mgr_get_shape_anim(&g_particle_mgr, 0);
     p = animated_particle_pool_alloc();
     if (p != 0) {
         shape_player_init(&p->animation, val);
@@ -38,7 +38,7 @@ void reels_elem_spawn_ice_particles(float *arg0) {
         if ((D_00307F2C & 7) == 0) {
             p = animated_particle_pool_alloc();
             if (p != 0) {
-                val = *particle_mgr_get_shape_anim(&D_01B0B2D0, 10);
+                val = *particle_mgr_get_shape_anim(&g_particle_mgr, 10);
                 shape_player_init(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];
@@ -67,7 +67,7 @@ void reels_elem_spawn_water_particles(float *arg0) {
     if ((D_00307F2C & 3) == 0) {
         p = animated_particle_pool_alloc();
         if (p != 0) {
-            val = *particle_mgr_get_shape_anim(&D_01B0B2D0, 14);
+            val = *particle_mgr_get_shape_anim(&g_particle_mgr, 14);
             shape_player_init(&p->animation, val);
             p->pos[0] = arg0[0] + op_random(2.0f);
             p->pos[1] = arg0[1];
@@ -89,7 +89,7 @@ void reels_elem_spawn_water_particles(float *arg0) {
 
             p = animated_particle_pool_alloc();
             if (p != 0) {
-                val = *particle_mgr_get_shape_anim(&D_01B0B2D0, 15);
+                val = *particle_mgr_get_shape_anim(&g_particle_mgr, 15);
                 shape_player_init(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];

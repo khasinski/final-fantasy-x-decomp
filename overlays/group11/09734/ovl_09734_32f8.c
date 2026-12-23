@@ -6,7 +6,7 @@ typedef unsigned long u64;
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
-extern float D_01B00BF0[3];
+extern float g_debug_cursor_pos[3];
 
 extern void effect_debug_line_pkt_alloc(void);
 extern void effect_debug_line_pkt_free(void);
@@ -63,7 +63,7 @@ void effect_debug_draw_line_3d(void *mtx, float *p0, float *p1, u64 rgba)
 }
 
 #define SHARED_FN effect_debug_draw_axis_cross
-#define SHARED_S1 D_01B00BF0
+#define SHARED_S1 g_debug_cursor_pos
 #define SHARED_S2 effect_debug_draw_line_3d
 #include "shared/func_01B04028_09142.inc.c"
 #undef SHARED_FN

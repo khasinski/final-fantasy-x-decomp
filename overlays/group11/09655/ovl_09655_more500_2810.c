@@ -1,12 +1,12 @@
 #include "scene_camera.h"
 
-extern int D_01B0B9E0;
-extern SceneCamera D_01B0B9F0[];
+extern int g_active_camera_index;
+extern SceneCamera g_scene_cameras[];
 
 SceneCamera *scene_camera_get_slot(int i)
 {
     if (i == -1) {
-        i = D_01B0B9E0;
+        i = g_active_camera_index;
     }
-    return &D_01B0B9F0[i];
+    return &g_scene_cameras[i];
 }

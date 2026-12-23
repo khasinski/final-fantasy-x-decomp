@@ -38,13 +38,13 @@ typedef struct {
     Work9126_09126_1918 *work;
 } Task9126_09126_1918;
 
-extern ObjC30_09126_1918 D_01B00C30;
+extern ObjC30_09126_1918 g_bg_light;
 
 
 
 void fira_single_task(Task9126_09126_1918 *a0)
 {
-    ObjC30_09126_1918 *o = &D_01B00C30;
+    ObjC30_09126_1918 *o = &g_bg_light;
     Work9126_09126_1918 *w = a0->work;
     float t;
     void *p[5];
@@ -54,7 +54,7 @@ void fira_single_task(Task9126_09126_1918 *a0)
     switch (w->state) {
     case 0:
         if (t >= 0.25f) {
-            MsSetDamage(D_01B004E0, -5, 0);
+            MsSetDamage(g_caster_id, -5, 0);
             w->state++;
         }
         break;

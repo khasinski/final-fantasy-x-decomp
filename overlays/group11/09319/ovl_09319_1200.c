@@ -16,11 +16,11 @@ typedef struct {
     void *pC4;
 } Obj758;
 
-extern float D_01B006D8[];
-extern Obj758 D_01B00758;
-extern MdcHdr *D_01B056E8;
-extern State9319_09319 *D_01B056EC;
-extern u8 *D_01B056F0;
+extern float g_clone_scales[];
+extern Obj758 g_targets;
+extern MdcHdr *g_clone_mdc;
+extern State9319_09319 *g_scene_work;
+extern u8 *g_clone_hsv_palette;
 
 extern void *Sg_PacketGetPtr(void);
 extern void Ch_SetSysMotion(void *, int, int);
@@ -42,7 +42,7 @@ extern void effect_target_set_texture_base(int, int, int);
 
 void voodoo_spawn_clone(void)
 {
-    Obj758 *o = &D_01B00758;
+    Obj758 *o = &g_targets;
     void *s1;
     int s0;
 
@@ -55,7 +55,7 @@ void voodoo_spawn_clone(void)
     if (s0 == 13) {
         Ch_ModelSetHide(s1, 1, 1);
     }
-    op_mdc_all_make_delhide(D_01B056E8, s1, 1, 0);
+    op_mdc_all_make_delhide(g_clone_mdc, s1, 1, 0);
     Ch_MotionSetNextHokan(s1, 0);
     if (s0 == 8) {
         Ch_SetSysMotion(s1, 1, 18);
@@ -66,13 +66,13 @@ void voodoo_spawn_clone(void)
     Ch_EnClip(s1, 0);
     effect_target_set_draw_en_effect(1, 1);
     Ch_ClutCreate(s1);
-    op_chara_hsv_make(s1, D_01B056F0);
+    op_chara_hsv_make(s1, g_clone_hsv_palette);
 }
 
 void voodoo_set_clone_scale(void)
 {
-    State9319_09319 *s0 = D_01B056EC;
-    s0->f104 = D_01B006D8[effect_target_get_chr_id(0) - 8];
+    State9319_09319 *s0 = g_scene_work;
+    s0->f104 = g_clone_scales[effect_target_get_chr_id(0) - 8];
 }
 
 void voodoo_draw_clone(float (*a0)[4], u8 a1)
@@ -85,7 +85,7 @@ void voodoo_draw_clone(float (*a0)[4], u8 a1)
     float m4[4][4];
     void *s0;
 
-    op_chara_hsv(effect_target_get_handle(1), D_01B056F0, 0, -128, -32, 0);
+    op_chara_hsv(effect_target_get_handle(1), g_clone_hsv_palette, 0, -128, -32, 0);
     s0 = effect_target_get_handle(1);
     Ch_TextureLoadImage(s0, -1);
     Ch_TextureLoadClut(s0, -1);
@@ -126,5 +126,5 @@ void voodoo_draw_clone(float (*a0)[4], u8 a1)
     draw.lightColors = m4;
     draw.lightPositions = m3;
     draw.localMatrix = a0;
-    op1_mdc_draw(D_01B056E8, mdcRequest(&draw), a0, m2, m1);
+    op1_mdc_draw(g_clone_mdc, mdcRequest(&draw), a0, m2, m1);
 }

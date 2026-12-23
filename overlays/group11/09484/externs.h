@@ -2,8 +2,8 @@
 #define OVL_09484_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09484. */
-extern float g_ovl_ang;
-extern void *g_ovl_ptr_5390;
-extern void *g_ovl_ptr_79e4;
+extern float g_env_tri_rot_y;
+extern void *g_env_tri_packet_buf;
+extern void *g_ppp_packet_buf;
 
 #endif /* OVL_09484_EXTERNS_H */

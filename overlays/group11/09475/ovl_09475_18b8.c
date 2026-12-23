@@ -10,7 +10,7 @@ void kozuka_capture_target_mdc(void)
 
     Ch_TextureSetImageBase(p, -1, 0x3C00);
     Ch_TextureSetClutBase(p, -1, 0x2EE0);
-    op_mdc_all_make_delhide(D_01B0A070, p, 1, 0);
+    op_mdc_all_make_delhide(g_target_mdc, p, 1, 0);
     Ch_TextureSetImageBase(p, -1, -1);
     Ch_TextureSetClutBase(p, -1, -1);
 }

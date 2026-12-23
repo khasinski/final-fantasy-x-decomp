@@ -1,6 +1,6 @@
 #include "init_model_emitter.h"
 
-extern ParticleScene9607 *D_01B0A988;
+extern ParticleScene9607 *g_scene_work;
 extern struct YiMesh1854D8 *D_01B0A98C;
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -8,7 +8,7 @@ extern void hellfire_slab_emitter_task(P8Task *);
 extern void func_01B01F40(P8Task *);
 
 #define SHARED_FN hellfire_slab_emitter_start
-#define SHARED_S1 D_01B0A988
+#define SHARED_S1 g_scene_work
 #define SHARED_S2 D_01B0A98C
 #define SHARED_S3 effect_task_alloc
 #define SHARED_S4 hellfire_slab_emitter_task

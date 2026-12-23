@@ -4,15 +4,15 @@
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
+extern u8 g_particle_prop_ops[];
 extern u8 effect_apply_damage_all[];
-extern u8 g_ovl_dat_0590[];
-extern int g_ovl_tbl[];
-extern void *g_ovl_ptr_4920;
-extern void *g_ovl_ptr_4924;
+extern u8 g_target_sound_cmds[];
+extern int g_optpos17_target_models[];
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_ctx[];
-extern P8Fade g_ovl_fade[];
+extern P8PObj g_hit_particle[];
+extern P8Fade g_screen_fades[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int effect_target_get_model_id(int);
@@ -37,18 +37,18 @@ int flare_scene_init(void)
     int *tbl;
     u8 *q;
 
-    g_ovl_ptr_4924 = p + 0x40000;
-    g_ovl_ptr_4920 = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_particle_heap_buf = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4920, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     id = effect_target_get_model_id(0);
-    for (tbl = g_ovl_tbl; *tbl != -1; tbl++) {
+    for (tbl = g_optpos17_target_models; *tbl != -1; tbl++) {
         if (*tbl == id) {
             mode = 5;
             break;
         }
     }
-    ctx = g_ovl_ctx;
+    ctx = g_hit_particle;
     particle_mgr_start(mgr, ctx, 0, 0, 0.4f, 30, effect_apply_damage_all);
     effect_target_get_pos(0, &ctx->trans.v.x, mode);
     if (id == 4215 || id == 4440 || id == 4441 || id == 4442) {
@@ -56,9 +56,9 @@ int flare_scene_init(void)
     }
     ctx->trans.v.y -= 0.5f;
     q = p + 0x140000;
-    effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_0590);
+    effect_sound_seq_init(q, g_ovl_res, g_target_sound_cmds);
     ctx->attachment = q;
-    fade = g_ovl_fade;
+    fade = g_screen_fades;
     effect_screen_fade_gray_start(&fade[0], 8, 0, 1.0f, 0.33f);
     fade[0].end[0] = 0.45f;
     effect_screen_fade_gray_start(&fade[1], 16, 69, 0.33f, 1.0f);

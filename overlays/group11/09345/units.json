@@ -9,9 +9,9 @@
     "functions": 9,
     "discovered_code_bytes": 288,
     "syms": {
-      "D_01B00608": "0x01B00608",
-      "D_01B019C0": "0x01B019C0",
-      "D_01B00610": "0x01B00610",
+      "g_particle_prop_ops_tbl": "0x01B00608",
+      "g_effect_oef2_packet": "0x01B019C0",
+      "g_particle_heap_mgr": "0x01B00610",
       "D_00313CB0": "0x00313CB0",
       "all_attack_init_targets_seq": "0x01B00648"
     }
@@ -89,8 +89,8 @@
       "-g"
     ],
     "syms": {
-      "D_01B01970": "0x01B01970",
-      "D_01B019B0": "0x01B019B0",
+      "g_projectile_landing_positions": "0x01B01970",
+      "g_volley_target_ids": "0x01B019B0",
       "all_attack_ready_seq": "0x01B00A20",
       "D_00313CB0": "0x00313CB0"
     }
@@ -136,8 +136,8 @@
     "functions": 8,
     "discovered_code_bytes": 1504,
     "syms": {
-      "D_01B01970": "0x01B01970",
-      "D_01B019B0": "0x01B019B0",
+      "g_projectile_landing_positions": "0x01B01970",
+      "g_volley_target_ids": "0x01B019B0",
       "all_attack_task_end_seq": "0x01B01008",
       "all_attack_impact_se_wait_seq": "0x01B01608",
       "all_attack_impact_blast_seq": "0x01B01650",

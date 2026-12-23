@@ -11,30 +11,30 @@ typedef struct {
     float f0C;
 } ArgRot;
 
-extern u8 D_01B00600[];
-extern EgoIVec D_01B00660;
-extern EgoStdMat D_01B00690;
-extern EgoNode D_01B008B8;
-extern EgoNode D_01B008D8;
-extern EgoTgts D_01B00900;
-extern EgoGroupNodes D_01B00E40;
-extern EgoStdMat D_01B01140[8];
-extern EgoNdPart D_01B01BC0[8];
-extern EgoMotionSlot D_01B023C0[8];
-extern struct HeapMgr D_01B0CC90;
-extern void *D_01B0CCBC;
+extern u8 g_root_pos[];
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern EgoTgts g_target_group;
+extern EgoGroupNodes g_target_part_vecs;
+extern EgoStdMat g_target_part_mats[8];
+extern EgoNdPart g_target_parts[8];
+extern EgoMotionSlot g_target_ses[8];
+extern struct HeapMgr g_particle_heap_mgr;
+extern void *g_particle_cfg;
 
 extern void EgoTgts_init(EgoTgtsInit *);
-extern void func_01B03FB0(void *);
-extern void func_01B04598(void *);
-extern void func_01B07610(void *);
-extern void func_01B08798(EgoStdMatInit *);
-extern void func_01B0A050(void *);
-extern void func_01B0A088(EgoGroupMotion *);
-extern void func_01B0A8F8(EgoPartArg *);
+extern void EgoChr_get_clamped_width_thunk(void *);
+extern void EgoChr_get_optpos17_thunk(void *);
+extern void EgoVec_init(void *);
+extern void EgoStdMat_init(EgoStdMatInit *);
+extern void EgoSe_start_thunk(void *);
+extern void EgoSe_init(EgoGroupMotion *);
+extern void EgoNdPart_init(EgoPartArg *);
 extern void EgoListItm_unlink(EgoListItm **);
 
-void func_01B02BE8(EgoTaskCall *arg)
+void ego_group_effect_task(EgoTaskCall *arg)
 {
     union {
         void *p[6];
@@ -52,9 +52,9 @@ void func_01B02BE8(EgoTaskCall *arg)
 
     switch (eff->state) {
     case 0:
-        msg.grp.group = &D_01B00900;
-        msg.grp.parent = &D_01B008B8;
-        msg.grp.sourceId = D_01B004DC;
+        msg.grp.group = &g_target_group;
+        msg.grp.parent = &g_scene_root;
+        msg.grp.sourceId = g_effect_id;
         msg.grp.context = 0;
         msg.grp.flags = 0;
         EgoTgts_init(&msg.grp);
@@ -68,60 +68,60 @@ void func_01B02BE8(EgoTaskCall *arg)
     case 11:
         if (eff->frame > 45) {
             int i = eff->index;
-            EgoVec *pos = &D_01B00E40.pos[i];
-            EgoVec *scl = &D_01B00E40.scl[i];
-            EgoStdMat *xf = &D_01B01140[i];
-            EgoNdPart *ppp = &D_01B01BC0[i];
-            EgoTgts *grp = &D_01B00900;
+            EgoVec *pos = &g_target_part_vecs.pos[i];
+            EgoVec *scl = &g_target_part_vecs.scl[i];
+            EgoStdMat *xf = &g_target_part_mats[i];
+            EgoNdPart *ppp = &g_target_parts[i];
+            EgoTgts *grp = &g_target_group;
 
             msg.p[0] = pos;
-            msg.p[1] = &D_01B008B8;
-            func_01B07610(&msg);
+            msg.p[1] = &g_scene_root;
+            EgoVec_init(&msg);
 
             msg.p[0] = P6_GROUP_SLOT(grp, eff->index);
             msg.p[1] = &pos->v;
-            func_01B04598(&msg);
+            EgoChr_get_optpos17_thunk(&msg);
             pos->v.y += 12.5f;
 
             msg.p[0] = scl;
-            msg.p[1] = &D_01B008B8;
-            func_01B07610(&msg);
+            msg.p[1] = &g_scene_root;
+            EgoVec_init(&msg);
 
             msg.rot.w00 = P6_GROUP_SLOT(grp, eff->index);
             msg.rot.w04 = &scl->v;
             msg.rot.w08 = 0;
             msg.rot.f0C = 100.0f;
-            func_01B03FB0(&msg);
+            EgoChr_get_clamped_width_thunk(&msg);
             scl->v.w *= 0.2f;
 
             msg.link.obj = xf;
-            msg.link.ringParent = &D_01B008B8;
-            msg.link.parent = &D_01B00690;
+            msg.link.ringParent = &g_scene_root;
+            msg.link.parent = &g_root_mat;
             msg.link.n0 = pos;
-            msg.link.n1 = &D_01B00660;
+            msg.link.n1 = &g_root_rot;
             msg.link.n2 = scl;
-            func_01B08798(&msg.link);
+            EgoStdMat_init(&msg.link);
             xf->order = 1;
 
             msg.part.obj = ppp;
-            msg.part.parent = &D_01B008D8;
+            msg.part.parent = &g_effect_root;
             msg.part.transform = xf;
-            msg.part.res = D_01B0CCBC;
-            msg.part.heap = &D_01B0CC90;
+            msg.part.res = g_particle_cfg;
+            msg.part.heap = &g_particle_heap_mgr;
             msg.part.idx = 0;
-            func_01B0A8F8(&msg.part);
+            EgoNdPart_init(&msg.part);
 
-            msg.mot.obj = &D_01B023C0[eff->index];
-            msg.mot.parent = &D_01B008B8;
+            msg.mot.obj = &g_target_ses[eff->index];
+            msg.mot.parent = &g_scene_root;
             msg.mot.transform = xf;
-            msg.mot.data = D_01B00600;
-            msg.mot.resource = D_01B004D8;
+            msg.mot.data = g_root_pos;
+            msg.mot.resource = g_effect_oef2;
             msg.mot.mode = 0;
-            func_01B0A088(&msg.mot);
+            EgoSe_init(&msg.mot);
 
-            msg.p[0] = &D_01B023C0[eff->index];
+            msg.p[0] = &g_target_ses[eff->index];
             msg.p[1] = 0;
-            func_01B0A050(&msg);
+            EgoSe_start_thunk(&msg);
 
             eff->index++;
             if (eff->index >= grp->count) {

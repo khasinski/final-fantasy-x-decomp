@@ -44,11 +44,11 @@ extern void EgoAddIVec_init(void *);
 extern void EgoFlash_start_fade(void *);
 extern void EgdBlur2_detach(void *);
 extern void EgdBlur2_free(void *);
-extern void EgoRtPos2_detach(void *);
-extern void EgoRtPos2_free(void *);
-extern void EgoBoneMat_detach(void *);
-extern void EgoBoneMat_free(void *);
-extern void EgoBonePos_detach(void *);
+extern void EgoRtPos2_detach_thunk(void *);
+extern void EgoRtPos2_free_thunk(void *);
+extern void EgoBoneMat_detach_thunk(void *);
+extern void EgoBoneMat_free_thunk(void *);
+extern void EgoBonePos_detach_thunk(void *);
 extern void EgoBonePos_free(void *);
 extern void EgoThLine_detach(void *);
 extern void EgoThLine_free(void *);
@@ -323,31 +323,31 @@ static __inline__ void ego_blur_free(BlurNode *blur)
 static __inline__ void ego_rt_pos2_detach(SceneTranslation *position)
 {
     SceneTranslation *m = position;
-    EgoRtPos2_detach(&m);
+    EgoRtPos2_detach_thunk(&m);
 }
 
 static __inline__ void ego_rt_pos2_free(SceneTranslation *position)
 {
     SceneTranslation *m = position;
-    EgoRtPos2_free(&m);
+    EgoRtPos2_free_thunk(&m);
 }
 
 static __inline__ void ego_bone_mat_detach(EgoBoneMat *mat)
 {
     EgoBoneMat *m = mat;
-    EgoBoneMat_detach(&m);
+    EgoBoneMat_detach_thunk(&m);
 }
 
 static __inline__ void ego_bone_mat_free(EgoBoneMat *mat)
 {
     EgoBoneMat *m = mat;
-    EgoBoneMat_free(&m);
+    EgoBoneMat_free_thunk(&m);
 }
 
 static __inline__ void ego_bone_pos_detach(EgoBonePos *position)
 {
     EgoBonePos *m = position;
-    EgoBonePos_detach(&m);
+    EgoBonePos_detach_thunk(&m);
 }
 
 static __inline__ void ego_bone_pos_free(EgoBonePos *position)

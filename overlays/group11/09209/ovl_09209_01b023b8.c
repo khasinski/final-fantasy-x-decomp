@@ -15,8 +15,8 @@ typedef struct Ovl09209E48_09209 {
     int count;          /* 0x04 */
 } Ovl09209E48_09209;
 
-extern Ovl09209E48_09209 D_01B00E48;
-extern Ovl09209Work *D_01B0BD58;
+extern Ovl09209E48_09209 g_targets;
+extern Ovl09209Work *g_scene_work;
 
 void effect_target_set_motion_speed(int a0, int a1);
 void effect_target_set_effect_level(int a0, int a1);
@@ -32,7 +32,7 @@ static inline void copy_vec(void *dst, void *src)
 
 void diamond_dust_camera_init(void)
 {
-    Ovl09209Work *w = D_01B0BD58;
+    Ovl09209Work *w = g_scene_work;
     EffectCamera *obj;
 
     effect_camera_init(0);
@@ -48,7 +48,7 @@ void diamond_dust_scene_cleanup(void)
     int i;
 
     effect_target_set_effect_level(-1, 1);
-    for (i = 0; i < D_01B00E48.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 1);
         effect_target_set_motion_speed(i, -1);
     }

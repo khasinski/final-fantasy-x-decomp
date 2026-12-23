@@ -90,43 +90,43 @@ typedef struct {
     float f0C;
 } MsgFade6780;
 
-extern void *g_sym_0734;
-extern s32 g_sym_0740;
-extern u8 g_sym_0750;
-extern u8 g_sym_0860[];
-extern u8 g_sym_0890[];
-extern u8 g_sym_08f0[];
-extern s32 g_sym_0b2c;
-extern u8 g_sym_0b50[];
-extern u8 g_sym_0b70[];
-extern u8 g_sym_0b90[];
-extern CamObj6780 g_sym_0bc0;
-extern u8 g_sym_0e30[];
-extern u8 g_sym_1d50[];
-extern u8 g_sym_2010[];
-extern u8 g_sym_2470[];
-extern u8 g_sym_25f0[];
-extern u8 g_sym_26e0[];
-extern u8 g_sym_2830[];
-extern FadeObj6780 g_sym_28d0;
-extern BlurCtrl6780 g_sym_2990;
+extern void *g_sound_oef2;
+extern s32 g_caster_id;
+extern u8 g_target_ids;
+extern u8 g_root_pos[];
+extern u8 g_ego_unit_scale[];
+extern u8 g_root_mat[];
+extern s32 g_camera_state;
+extern u8 g_precam_scene_root[];
+extern u8 g_effect_root[];
+extern u8 g_precam_effect_root[];
+extern CamObj6780 g_camera_mat;
+extern u8 g_scene_origin_pos_mat[];
+extern u8 g_scene_origin_mat[];
+extern u8 g_anima_mat[];
+extern u8 g_caster_rot[];
+extern u8 g_caster_bone_pos[];
+extern u8 g_target_mat[];
+extern u8 g_target_ego_chr[];
+extern FadeObj6780 g_bg_light;
+extern BlurCtrl6780 g_screen_blur;
 
 extern void anima_summon_viewport_start(void *, void *);
 extern void EgdBlur_init_zero_flag(void *);
-extern void fn_01b085e8(void *);
+extern void EgdBlur_detach(void *);
 extern void EgdBlur2_init(void *);
-extern void fn_01b086f8(void *);
-extern void fn_01b08c80(void *);
+extern void EgdBlur2_free(void *);
+extern void EgdBlur2_detach(void *);
 extern void ego_color_scalar_fade_start(void *);
 extern void dark_anima_summon_battle_effect_init(void *);
-extern void fn_01b09fb0(void *);
-extern void fn_01b0a058(void *);
-extern void fn_01b0d4f8(void *);
+extern void EgoChr_set_hide_thunk(void *);
+extern void EgoChr_set_org_mtx_thunk(void *);
+extern void EgoBgVal_init(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void fn_01b0e1b0(void *);
-extern int fn_01b0fef0(void *);
-extern void fn_01b10ba8(void *);
+extern void EgoVec_init(void *);
+extern int EgoIVec_init(void *);
+extern void EgoStdMat_init(void *);
 extern void EgoListItm_unlink(void *);
 
 extern void MsEffectSetSpeed(s32, s32);
@@ -145,100 +145,100 @@ void unused_anima_summon_camera_task(Arg6780 *arg0) {
     void *msg3C;
     void *msg40;
     Obj6780 *fp = arg0->f04;
-    u8 *p2830 = g_sym_2830;
+    u8 *p2830 = g_target_ego_chr;
 
     fp->f18 += (1.0f / 30.0f);
     fp->f1C += (1.0f / 30.0f);
     fp->f20++;
 
-    switch (g_sym_0b2c) {
+    switch (g_camera_state) {
         case 60:
-            MsEffectSetSpeed(g_sym_0740, 0x100);
-            TkSetVibrateStream(7, 2, op_oef2_a_get(g_sym_0734, 5, 0));
-            MsSetChrVisibleAppear(g_sym_0740, 1);
-            MsSetChrVisible(g_sym_0740, 0);
-            MsSetChrShadow(g_sym_0740, 0);
+            MsEffectSetSpeed(g_caster_id, 0x100);
+            TkSetVibrateStream(7, 2, op_oef2_a_get(g_sound_oef2, 5, 0));
+            MsSetChrVisibleAppear(g_caster_id, 1);
+            MsSetChrVisible(g_caster_id, 0);
+            MsSetChrShadow(g_caster_id, 0);
 
             msg.p[0] = p2830;
-            msg.p[1] = g_sym_26e0;
-            fn_01b0a058(&msg);
+            msg.p[1] = g_target_mat;
+            EgoChr_set_org_mtx_thunk(&msg);
 
             msg.p[0] = fp->f2D0;
-            msg.p[1] = g_sym_0b50;
-            fn_01b0fef0(&msg);
+            msg.p[1] = g_precam_scene_root;
+            EgoIVec_init(&msg);
 
             {
-                u8 *p1d50 = g_sym_1d50;
-                u8 *p0860 = g_sym_0860;
-                register u8 *p0890 __asm__("$19") = g_sym_0890; /* DEBT(REG): pin to match ee-gcc register allocation */
+                u8 *p1d50 = g_scene_origin_mat;
+                u8 *p0860 = g_root_pos;
+                register u8 *p0890 __asm__("$19") = g_ego_unit_scale; /* DEBT(REG): pin to match ee-gcc register allocation */
                 void **m = &msg.p[4];
                 msg.p[4] = fp->f180;
                 fp->f2F0 = 0;
                 fp->f2F4 = 0;
                 fp->f2F8 = 0;
                 msg.p[8] = fp->f2D0;
-                m[1] = g_sym_0b50;
+                m[1] = g_precam_scene_root;
                 m[2] = p1d50;
                 m[3] = p0860;
                 m[5] = p0890;
-                fn_01b10ba8(m);
+                EgoStdMat_init(m);
             }
 
             fp->f2CC = 1;
             msg.p[0] = fp->f330;
-            msg.p[1] = g_sym_0b50;
-            fn_01b0e1b0(&msg);
+            msg.p[1] = g_precam_scene_root;
+            EgoVec_init(&msg);
             fp->f35C = 1.0f;
 
             msg.p[0] = fp->f360;
-            msg.p[1] = g_sym_0b50;
-            fn_01b0e1b0(&msg);
+            msg.p[1] = g_precam_scene_root;
+            EgoVec_init(&msg);
             fp->f38C = 1.0f;
 
-            msg.p[0] = &g_sym_0bc0;
-            msg.p[1] = g_sym_0b50;
-            msg.p[2] = g_sym_08f0;
+            msg.p[0] = &g_camera_mat;
+            msg.p[1] = g_precam_scene_root;
+            msg.p[2] = g_root_mat;
             msg.p[3] = 0;
             msg.p[4] = 0;
             msg.p[5] = 0;
             msg.p[6] = fp->f360;
-            msg.p[7] = g_sym_2010;
+            msg.p[7] = g_anima_mat;
             msg.p[8] = fp->f330;
-            msg.p[9] = g_sym_08f0;
+            msg.p[9] = g_root_mat;
             dark_anima_summon_battle_effect_init(&msg);
-            g_sym_0bc0.f170 = 1.0f;
-            MsCameraSetScrDpt(g_sym_0bc0.f174, 900.0f);
+            g_camera_mat.f170 = 1.0f;
+            MsCameraSetScrDpt(g_camera_mat.f174, 900.0f);
 
-            msg.p[0] = &g_sym_28d0;
-            msg.p[1] = g_sym_0b90;
-            fn_01b0d4f8(&msg);
-            g_sym_28d0.f6C = 0.5f;
-            g_sym_28d0.f68 = 0.5f;
-            g_sym_28d0.f64 = 0.5f;
-            g_sym_28d0.f60 = 0.5f;
-            g_sym_28d0.f38 = 0.5f;
-            g_sym_28d0.f34 = 0.5f;
-            g_sym_28d0.f30 = 0.5f;
-            msg.mf.f00 = &g_sym_28d0;
+            msg.p[0] = &g_bg_light;
+            msg.p[1] = g_precam_effect_root;
+            EgoBgVal_init(&msg);
+            g_bg_light.f6C = 0.5f;
+            g_bg_light.f68 = 0.5f;
+            g_bg_light.f64 = 0.5f;
+            g_bg_light.f60 = 0.5f;
+            g_bg_light.f38 = 0.5f;
+            g_bg_light.f34 = 0.5f;
+            g_bg_light.f30 = 0.5f;
+            msg.mf.f00 = &g_bg_light;
             msg.mf.f04 = 0;
             msg.mf.f08 = 1.0f;
             EgoBgVal_start_fade(&msg);
 
             msg.p[0] = fp->f30;
-            msg.p[1] = g_sym_0b50;
-            msg.p[2] = g_sym_0e30;
-            msg.p[3] = g_sym_0860;
-            msg.p[4] = g_sym_2470;
-            msg.p[5] = g_sym_0890;
-            fn_01b10ba8(&msg);
+            msg.p[1] = g_precam_scene_root;
+            msg.p[2] = g_scene_origin_pos_mat;
+            msg.p[3] = g_root_pos;
+            msg.p[4] = g_caster_rot;
+            msg.p[5] = g_ego_unit_scale;
+            EgoStdMat_init(&msg);
 
             {
-                fp->f2C8 = g_sym_2470;
+                fp->f2C8 = g_caster_rot;
                 fp->f380 = 0.0f;
                 fp->f384 = 30.0f;
                 fp->f388 = 0.0f;
-                g_sym_0bc0.f160 = fp->f30;
-                g_sym_0bc0.f164 = g_sym_1d50;
+                g_camera_mat.f160 = fp->f30;
+                g_camera_mat.f164 = g_scene_origin_mat;
             }
             switch (MsGetBattleScene()) {
                 case 0x01BE0000:
@@ -267,72 +267,72 @@ void unused_anima_summon_camera_task(Arg6780 *arg0) {
                     MsSetChrVisible(*list++, 0);
                 }
             }
-            g_sym_0bc0.f170 = 1.0f;
-            g_sym_0b2c++;
+            g_camera_mat.f170 = 1.0f;
+            g_camera_state++;
             break;
 
         case 61:
             msg.p[0] = fp->f390;
-            msg.p[1] = g_sym_0b70;
+            msg.p[1] = g_effect_root;
             EgdBlur_init_zero_flag(&msg);
             fp->f3AC = 0x30;
             fp->f3B0 = 1.0f;
-            msg.p[0] = &g_sym_2990;
-            msg.p[1] = g_sym_0b70;
-            msg.p[2] = g_sym_25f0;
-            msg.p[3] = g_sym_08f0;
+            msg.p[0] = &g_screen_blur;
+            msg.p[1] = g_effect_root;
+            msg.p[2] = g_caster_bone_pos;
+            msg.p[3] = g_root_mat;
             EgdBlur2_init(&msg);
-            g_sym_0b2c++;
+            g_camera_state++;
             break;
 
         case 62:
             fp->f384 -= 0.5f;
-            g_sym_0b2c++;
+            g_camera_state++;
             break;
 
         case 63:
-            g_sym_2990.f78 = 0;
-            g_sym_2990.f28 = 128.0f;
-            g_sym_2990.f24 = 128.0f;
-            g_sym_2990.f20 = 128.0f;
-            g_sym_2990.f2C = 0.0f;
-            g_sym_2990.f38 = 128.0f;
-            g_sym_2990.f34 = 128.0f;
-            g_sym_2990.f30 = 128.0f;
-            g_sym_2990.f3C = 78.0f;
-            g_sym_2990.f60 = 1.0f;
-            g_sym_2990.f64 = 0.975f;
-            msg.mf.f00 = &g_sym_2990;
+            g_screen_blur.f78 = 0;
+            g_screen_blur.f28 = 128.0f;
+            g_screen_blur.f24 = 128.0f;
+            g_screen_blur.f20 = 128.0f;
+            g_screen_blur.f2C = 0.0f;
+            g_screen_blur.f38 = 128.0f;
+            g_screen_blur.f34 = 128.0f;
+            g_screen_blur.f30 = 128.0f;
+            g_screen_blur.f3C = 78.0f;
+            g_screen_blur.f60 = 1.0f;
+            g_screen_blur.f64 = 0.975f;
+            msg.mf.f00 = &g_screen_blur;
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
             ego_color_scalar_fade_start(&msg);
             fp->f384 -= 0.5f;
-            g_sym_0b2c++;
+            g_camera_state++;
 
         case 64:
             fp->f384 -= 0.5f;
             break;
 
         case 70:
-            fp->f15C = g_sym_08f0;
-            fp->f170 = g_sym_25f0;
+            fp->f15C = g_root_mat;
+            fp->f170 = g_caster_bone_pos;
             fp->f350 = 30.0f;
             fp->f354 = -20.0f;
             fp->f358 = -80.0f;
             fp->f384 = 0.0f;
             fp->f1C = 0.0f;
-            g_sym_0b2c = 71;
+            g_camera_state = 71;
             break;
 
         case 71:
             if (fp->f1C >= 2.0f) {
                 msg.p[0] = p2830;
                 msg.p[1] = 0;
-                fn_01b09fb0(&msg);
-                MsEffectSetMotion(g_sym_0750, 0xB8);
-                anima_summon_viewport_start(fp->f3C0, g_sym_26e0);
-                g_sym_0b2c++;
+                EgoChr_set_hide_thunk(&msg);
+                MsEffectSetMotion(g_target_ids, 0xB8);
+                anima_summon_viewport_start(fp->f3C0, g_target_mat);
+                g_camera_state++;
             }
             break;
 
@@ -340,27 +340,27 @@ void unused_anima_summon_camera_task(Arg6780 *arg0) {
             break;
 
         case 80:
-            g_sym_2990.f38 = 128.0f;
-            g_sym_2990.f34 = 128.0f;
-            g_sym_2990.f3C = 0.0f;
-            g_sym_2990.f30 = 128.0f;
-            msg.mf.f00 = &g_sym_2990;
+            g_screen_blur.f38 = 128.0f;
+            g_screen_blur.f34 = 128.0f;
+            g_screen_blur.f3C = 0.0f;
+            g_screen_blur.f30 = 128.0f;
+            msg.mf.f00 = &g_screen_blur;
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
             ego_color_scalar_fade_start(&msg);
-            g_sym_0b2c++;
+            g_camera_state++;
             break;
 
         case 81:
-            g_sym_0b2c = 82;
+            g_camera_state = 82;
             break;
 
         case 82:
             break;
 
         case 110:
-            MsCameraSetScrDpt(g_sym_0bc0.f174, 1024.0f);
+            MsCameraSetScrDpt(g_camera_mat.f174, 1024.0f);
             MsScreenOffset(0.0f, 0.0f);
             fp->f380 = 0.0f;
             fp->f384 = -70.0f;
@@ -368,22 +368,22 @@ void unused_anima_summon_camera_task(Arg6780 *arg0) {
             fp->f350 = 50.0f;
             fp->f354 = -150.0f;
             fp->f358 = -100.0f;
-            g_sym_0bc0.f160 = g_sym_0e30;
-            g_sym_0bc0.f164 = g_sym_1d50;
-            g_sym_0bc0.f170 = 0.1f;
-            g_sym_28d0.f6C = 1.0f;
-            g_sym_28d0.f68 = 1.0f;
-            g_sym_28d0.f64 = 1.0f;
-            g_sym_28d0.f60 = 1.0f;
-            g_sym_28d0.f38 = 1.0f;
-            g_sym_28d0.f34 = 1.0f;
-            g_sym_28d0.f30 = 1.0f;
-            msg.mf.f00 = &g_sym_28d0;
+            g_camera_mat.f160 = g_scene_origin_pos_mat;
+            g_camera_mat.f164 = g_scene_origin_mat;
+            g_camera_mat.f170 = 0.1f;
+            g_bg_light.f6C = 1.0f;
+            g_bg_light.f68 = 1.0f;
+            g_bg_light.f64 = 1.0f;
+            g_bg_light.f60 = 1.0f;
+            g_bg_light.f38 = 1.0f;
+            g_bg_light.f34 = 1.0f;
+            g_bg_light.f30 = 1.0f;
+            msg.mf.f00 = &g_bg_light;
             msg.mf.f04 = 0;
             msg.mf.f08 = 0.01f;
             msg.mf.f0C = 1.0f;
             EgoBgVal_start_fade_with_threshold(&msg);
-            g_sym_0b2c++;
+            g_camera_state++;
             break;
 
         case 111:
@@ -391,33 +391,33 @@ void unused_anima_summon_camera_task(Arg6780 *arg0) {
                 float c128 = 128.0f;
                 float c32 = 32.0f;
                 float c60 = 60.0f;
-                g_sym_2990.f2C = c32;
-                g_sym_2990.f38 = c128;
-                g_sym_2990.f34 = c128;
-                g_sym_2990.f30 = c128;
-                g_sym_2990.f3C = c60;
-                g_sym_2990.f60 = 0.85f;
-                g_sym_2990.f64 = 0.97f;
+                g_screen_blur.f2C = c32;
+                g_screen_blur.f38 = c128;
+                g_screen_blur.f34 = c128;
+                g_screen_blur.f30 = c128;
+                g_screen_blur.f3C = c60;
+                g_screen_blur.f60 = 0.85f;
+                g_screen_blur.f64 = 0.97f;
             }
-            msg.mf.f00 = &g_sym_2990;
+            msg.mf.f00 = &g_screen_blur;
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.1f;
             msg.mf.f0C = 0.1f;
             ego_color_scalar_fade_start(&msg);
             fp->f20 = 0;
-            g_sym_0b2c++;
+            g_camera_state++;
 
         case 112:
             if (fp->f20 >= 0x4B) {
-                g_sym_2990.f64 = 0.9f;
-                g_sym_2990.f3C = 0.0f;
-                msg.mf.f00 = &g_sym_2990;
+                g_screen_blur.f64 = 0.9f;
+                g_screen_blur.f3C = 0.0f;
+                msg.mf.f00 = &g_screen_blur;
                 msg.mf.f04 = 1;
                 msg.mf.f08 = (1.0f / 15.0f);
                 msg.mf.f0C = (1.0f / 15.0f);
                 ego_color_scalar_fade_start(&msg);
                 fp->f20 = 0;
-                g_sym_0b2c++;
+                g_camera_state++;
             }
             break;
 
@@ -425,12 +425,12 @@ void unused_anima_summon_camera_task(Arg6780 *arg0) {
             break;
 
         case 10000:
-            msg34 = &g_sym_2990;
-            fn_01b08c80(&msg34);
-            msg38 = &g_sym_2990;
-            fn_01b086f8(&msg38);
+            msg34 = &g_screen_blur;
+            EgdBlur2_detach(&msg34);
+            msg38 = &g_screen_blur;
+            EgdBlur2_free(&msg38);
             msg3C = fp->f390;
-            fn_01b085e8(&msg3C);
+            EgdBlur_detach(&msg3C);
             msg40 = arg0->f00;
             EgoListItm_unlink(&msg40);
             break;

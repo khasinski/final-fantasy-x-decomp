@@ -1,6 +1,6 @@
 #include "ego.h"
 
-extern EgoClass D_01B02020; /* EgoChrDraw */
+extern EgoClass g_ego_chr_draw_class; /* EgoChrDraw */
 
 typedef struct EgoChrDraw {
     EgoClass *klass;
@@ -30,7 +30,7 @@ void EgoChrDraw_init(Arg4DC8_09247_4dc8 *arg) {
     EgoChrDraw *parent = arg->parent;
     s32 a, b, c;
 
-    node->klass = &D_01B02020;
+    node->klass = &g_ego_chr_draw_class;
     node->f1A = 0xFF;
     node->tail = node;
     node->head = node;

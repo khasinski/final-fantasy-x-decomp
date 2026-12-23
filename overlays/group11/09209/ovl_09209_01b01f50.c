@@ -2,19 +2,19 @@
 #include "effect_script.h"
 #include "common.h"
 
-extern u8 D_01C35380[];
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00740[];
-extern EffectScriptWord D_01B00A90[];
-extern P8PppMgr D_01B0BC30;
-extern int D_01B0BC70;
-extern u8 *D_01B0BC74;
-extern EffectScript D_01B0BC78;
-extern EffectScript D_01B0BCD8;
-extern u8 *D_01B0BD58;
-extern u8 *D_01B0BD5C;
-extern u8 *D_01B0BD60;
-extern u8 D_01B123A0[];
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScriptWord g_camera_script_code[];
+extern P8PppMgr g_particle_mgr;
+extern int g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern u8 *g_scene_work;
+extern u8 *g_shiva_mdc;
+extern u8 *g_shape_packet_buf;
+extern u8 g_effect_oef2_data[];
 
 extern void diamond_dust_script_task(void);
 extern void diamond_dust_particle_task(void);
@@ -30,23 +30,23 @@ extern void animated_particle_pool_init(void *, int);
 
 int diamond_dust_scene_start(void)
 {
-    u8 *s1 = D_01C35380;
+    u8 *s1 = g_work_mem;
     P8PppMgr *s0;
     u8 *p;
 
-    D_01B0BC70 = 0;
-    D_01B0BC74 = s1 + 0x40000;
-    D_01B0BD60 = s1 + 0x1C0000;
-    D_01B0BD5C = s1 + 0x1E0000;
-    D_01B0BD58 = s1 + 0x230000;
-    s0 = &D_01B0BC30;
-    s0->cfg = P8ParticleConfig(D_01B123A0, 0);
-    particle_mgr_init(s0, D_01B00040, s1, 0x40000);
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = s1 + 0x40000;
+    g_shape_packet_buf = s1 + 0x1C0000;
+    g_shiva_mdc = s1 + 0x1E0000;
+    g_scene_work = s1 + 0x230000;
+    s0 = &g_particle_mgr;
+    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
     diamond_dust_init_state();
     diamond_dust_capture_shiva_mdc();
     diamond_dust_camera_init();
-    effect_script_start(&D_01B0BC78, D_01B00740);
-    effect_script_start(&D_01B0BCD8, D_01B00A90);
+    effect_script_start(&g_scene_script, g_scene_script_code);
+    effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
     p = effect_task_alloc(diamond_dust_script_task);
     p[0x18] = 1;

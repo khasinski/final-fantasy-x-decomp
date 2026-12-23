@@ -1,19 +1,19 @@
 #include "particle_runtime.h"
 
-extern HeapCfg *D_01B00800;
-extern HeapMgr D_01B00808;
-extern Slot80 D_01B00EC0[];
-extern int D_01B012C0;
-extern char D_01B04D00[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_hand_ripple_parts[];
+extern int g_effect_frame;
+extern char g_msg_s2_handhamon_init[];
 
-extern int func_01B03970(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 int macalania_spring3_hand_ripple_init(Slot80 *p)
 {
-    func_01B03970(D_01B04D00, D_01B012C0);
-    g_PppCurrentHeapMgr = &D_01B00808;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 3), 1);
-    if (p - D_01B00EC0 == 0) {
+    effect_debug_log(g_msg_s2_handhamon_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 3), 1);
+    if (p - g_hand_ripple_parts == 0) {
         p->pose.position.x = 2.829998016f;
         p->pose.position.y = -0.009999999776f;
         p->pose.position.z = -3.529999018f;

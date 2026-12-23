@@ -3,10 +3,10 @@
  */
 #include "rcef_overlay.h"
 
-extern int D_01B01390;
-extern int D_01B01394;
-extern float D_01B013B0[4];
-extern float D_01B013D0[4];
+extern int g_emit_frame;
+extern int g_cloud_life_frames;
+extern float g_breath_start_pos[4];
+extern float g_cloud_velocity[4];
 
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 
@@ -27,14 +27,14 @@ void bad_breath_seq_play_se0_emit(W3Task *t)
 
 void bad_breath_seq_emit_clouds_loop(W3Task *t)
 {
-    if (D_01B01390 >= 0x14) {
+    if (g_emit_frame >= 0x14) {
         rcefTaskSetSeq(t, bad_breath_seq_apply_all_damage_wait);
-        rcefTaskWait(t, D_01B01394 - 0x23);
+        rcefTaskWait(t, g_cloud_life_frames - 0x23);
     } else {
         rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
         rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
         rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
-        D_01B01390++;
+        g_emit_frame++;
     }
 }
 
@@ -85,9 +85,9 @@ void bad_breath_bone119_mouth_par_task(W3Task *t)
 }
 
 #define SHARED_FN bad_breath_cloud_puff_spawn_task
-#define SHARED_S1 D_01B01394
-#define SHARED_S2 D_01B013B0
-#define SHARED_S3 D_01B013D0
+#define SHARED_S1 g_cloud_life_frames
+#define SHARED_S2 g_breath_start_pos
+#define SHARED_S3 g_cloud_velocity
 #define SHARED_S4 bad_breath_cloud_puff_wave_tick
 #include "shared/func_01B00BB8_09237.inc.c"
 #undef SHARED_FN

@@ -44,9 +44,9 @@ typedef struct {
     s32 w1F28;      /* 0x1F28 */
 } Ovl09494Work_09494_3188;
 
-extern Ovl09494Work_09494_3188 *D_01B0A310;
-extern u8 D_01B00768[];
-extern u8 D_01B00790[];
+extern Ovl09494Work_09494_3188 *g_scene_work;
+extern u8 g_return_blend_curve[];
+extern u8 g_return_pitch_curve[];
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
@@ -54,14 +54,14 @@ extern float float_table_sample_smooth(void *, s32, s32, float);
 extern float angle_table_sample_smooth(void *, s32, s32, float);
 
 void blitz_ace_uw_landing_start(void) {
-    Ovl09494Work_09494_3188 *w = D_01B0A310;
+    Ovl09494Work_09494_3188 *w = g_scene_work;
 
     copy_vec(&w->v1BA0, &w->v1C10);
     effect_screen_fade_gray_start(w->f1E10, 30, 60, 0.5f, 1.0f);
 }
 
 void blitz_ace_uw_return_start(void) {
-    Ovl09494Work_09494_3188 *w = D_01B0A310;
+    Ovl09494Work_09494_3188 *w = g_scene_work;
 
     copy_vec(&w->v1C30, &w->v1BA0);
     w->v1C30.y = w->v1C10.y - 80.0f;
@@ -70,17 +70,17 @@ void blitz_ace_uw_return_start(void) {
 }
 
 void blitz_ace_uw_return_update(void) {
-    Ovl09494Work_09494_3188 *w = D_01B0A310;
+    Ovl09494Work_09494_3188 *w = g_scene_work;
 
     if (w->w1F28 > 0) {
         float t;
         float a;
         w->w1F28--;
         t = (float)w->w1F28 / 60.0f;
-        t = float_table_sample_smooth(D_01B00768, 8, 1, t * 8.0f);
+        t = float_table_sample_smooth(g_return_blend_curve, 8, 1, t * 8.0f);
         lerp_vec(&w->v1BA0, &w->v1C10, &w->v1C30, t);
         a = (float)w->w1F28 / 60.0f;
-        a = angle_table_sample_smooth(D_01B00790, 12, 1, a * 12.0f);
+        a = angle_table_sample_smooth(g_return_pitch_curve, 12, 1, a * 12.0f);
         if (a > 3.1415927f) {
             a -= 6.2831855f;
         } else if (a < -3.1415927f) {

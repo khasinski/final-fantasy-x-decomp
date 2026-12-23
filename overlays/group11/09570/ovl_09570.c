@@ -4,10 +4,10 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 
-extern int D_01B00540[];
-extern u8 D_01B00548[0x38];
-extern int D_01B00DE0;
-extern u8 D_01B00DF0[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern int g_target_index;
+extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
 void rcefSetChrDirTarget2(int a0, int a1, int a2, int a3);
@@ -31,7 +31,7 @@ void slime_splash_hit_and_damage(W3Task *t);
 
 void slime_seq_wait_cue_idle(W3Task *t)
 {
-    D_01B00DE0 = 0;
+    g_target_index = 0;
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
@@ -64,7 +64,7 @@ void slime_seq_launch_first_and_branch(W3Task *t)
     int caster = D_00313CB0.caster;
 
     rcefMainCreateTask(&D_00313CB0, slime_projectile_par_task);
-    D_01B00DE0++;
+    g_target_index++;
     if (D_00313CB0.target_count >= 2) {
         rcefTaskSetSeq(t, slime_seq_aim_next_target);
         rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
@@ -80,7 +80,7 @@ void slime_seq_aim_next_target(W3Task *t)
 {
     int caster = D_00313CB0.caster;
 
-    rcefSetChrDirTarget2(caster, D_00313CB0.targets[D_01B00DE0], 4, 8);
+    rcefSetChrDirTarget2(caster, D_00313CB0.targets[g_target_index], 4, 8);
     rcefSetMotion(caster, 187);
     rcefTaskSetSeq(t, slime_seq_spit_muzzle_next);
     rcefTaskWait(t, 30);
@@ -97,9 +97,9 @@ void slime_seq_launch_next_and_loop(W3Task *t)
     W3Task *r = RcefStartTask(&D_00313CB0, slime_projectile_par_task);
     int i;
 
-    i = D_01B00DE0;
+    i = g_target_index;
     r->frame[r->sp].count = i;
-    D_01B00DE0 = i + 1;
+    g_target_index = i + 1;
     if (i + 1 < D_00313CB0.target_count) {
         rcefTaskSetSeqCont(t, slime_seq_aim_next_target);
     } else {
@@ -208,7 +208,7 @@ void slime_splash_hit_and_damage(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00DF0, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00540, (struct HeapMgr *)D_01B00548);
+    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0, slime_seq_wait_cue_idle);
     return 0;
 }
@@ -237,7 +237,7 @@ int rcef_ovl_run_after(void)
     return 0;
 }
 
-int func_01B00DB8(void) { return 0; }
-int func_01B00DC0(void) { return 0; }
-int func_01B00DC8(void) { return 0; }
-int func_01B00DD0(void) { return 0; }
+int rcef_ovl_callback14_stub(void) { return 0; }
+int rcef_ovl_callback18_stub(void) { return 0; }
+int rcef_ovl_callback3c_stub(void) { return 0; }
+int rcef_ovl_callback20_stub(void) { return 0; }

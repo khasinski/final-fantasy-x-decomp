@@ -17,14 +17,14 @@ void tornado_targets_drop_task(P8Task *task) {
     float mat[4][4];
     float v0[4];
     float v1[4];
-    TargetMotion_09441 *p = D_01B093A8->motion;
+    TargetMotion_09441 *p = g_scene->motion;
     s32 i;
 
     v0[0] = 0.0f;
     v0[1] = 0.0f;
     v0[3] = 0.0f;
 
-    for (i = 0; i < D_01B007C0.count; i++, p++) {
+    for (i = 0; i < g_targets.count; i++, p++) {
         float ratio;
         float r;
 

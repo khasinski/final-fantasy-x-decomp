@@ -4,16 +4,16 @@
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
+extern u8 g_particle_prop_ops[];
 extern u8 effect_apply_damage_all[];
-extern u8 g_ovl_dat_0658[];
-extern const P8MotCmd g_ovl_dat_06d0[];
-extern P8Motion g_ovl_dat_45f8;
-extern void *g_ovl_ptr_5110;
-extern void *g_ovl_ptr_5114;
+extern u8 g_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_ctx[];
-extern P8PObj g_ovl_ctx_b[];
+extern P8PObj g_caster_bone_particles[];
+extern P8PObj g_particles[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_yaw(int);
@@ -36,20 +36,20 @@ int convergence_scene_init(void)
     float ang2;
     int i;
 
-    g_ovl_ptr_5110 = p;
-    g_ovl_ptr_5114 = p + 0x40000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5110, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ang = effect_target_get_yaw(-1);
-    ctx = &g_ovl_ctx_b[1];
+    ctx = &g_particles[1];
     particle_mgr_start(mgr, ctx, 1, 0, 0.17f, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v.x, 1);
     ctx->rot.v.y = ang;
     ctx->offset.v.z = -70.0f;
     ctx->trans.v.y += 7.0f;
     p += 0x140000;
-    effect_sound_seq_init(p, res, g_ovl_dat_0658);
+    effect_sound_seq_init(p, res, g_sound_cmds);
     ctx->attachment = p;
     ctx--;
     particle_mgr_start(mgr, ctx, 0, 66, 0.15f, 0, effect_apply_damage_all);
@@ -62,14 +62,14 @@ int convergence_scene_init(void)
     }
     ctx->rot.v.y = ang2;
     ctx->trans.v.y -= 13.0f;
-    ctx = g_ovl_ctx;
+    ctx = g_caster_bone_particles;
     for (i = 0; i < 6; i++, ctx++) {
         particle_mgr_start(mgr, ctx, 2, 0, 0.1f, 0, 0);
         ctx->param.chr = i;
         ctx->rot.v.y = ang;
         ctx->on_tick = convergence_attach_bone11_cb;
     }
-    effect_motion_seq_init(-1, &g_ovl_dat_45f8, g_ovl_dat_06d0);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

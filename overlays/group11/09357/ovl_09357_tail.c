@@ -21,22 +21,22 @@ int rcef_ovl_run_after(void)
     return 0;
 }
 
-int func_01B010E0(void)
+int rcef_ovl_callback14_stub(void)
 {
     return 0;
 }
 
-int func_01B010E8(void)
+int rcef_ovl_callback18_stub(void)
 {
     return 0;
 }
 
-int func_01B010F0(void)
+int rcef_ovl_callback3c_stub(void)
 {
     return 0;
 }
 
-int func_01B010F8(void)
+int rcef_ovl_callback20_stub(void)
 {
     return 0;
 }

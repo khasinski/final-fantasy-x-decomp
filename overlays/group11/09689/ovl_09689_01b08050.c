@@ -64,7 +64,7 @@ retry:
             arg0.p00 = s->p1070;
             arg0.p04 = 0;
             arg0.p08 = 64;
-            func_01B0A350(&arg0);
+            EgoChr_set_transparent_thunk(&arg0);
             s->f105C = 1;
             s->timer1C = 64;
             s->state18++;

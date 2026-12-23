@@ -2,19 +2,19 @@
 #include "haze_scene.h"
 #include "p8_particle_setup.h"
 
-extern u8 D_01B9A340[];
-extern u8 D_01B00040[];
-extern const P8MotCmd D_01B004E0[];
-extern P8Motion D_01B062F8;
-extern u8 *D_01B0631C;
-extern P8PObj D_01B06360;
-extern u8 *D_01B066F0;
-extern u8 *D_01B066F4;
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern u8 *g_shape_packet_buf;
+extern P8PObj g_caster_bone_particle;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
 
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
 extern void karma_spawn_trails_task(P8Task *);
-extern void func_01B01248(P8PObj *);
+extern void effect_anchor_sync_pobj_pos(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void effect_target_get_pos(int, void *, int);
@@ -35,21 +35,21 @@ int karma_scene_init(void)
     P8Task *proc;
     P8PppMgr *manager;
 
-    p = D_01B9A340;
-    D_01B066F0 = p;
-    D_01B066F4 = p + 0x40000;
-    D_01B0631C = p + 0x140000;
-    D_01B06318 = (HazeScene *)(p + 0x180000);
+    p = g_work_mem;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_shape_packet_buf = p + 0x140000;
+    g_scene_work = (HazeScene *)(p + 0x180000);
 
-    manager = &D_01B06320;
-    manager->cfg = P8ParticleConfig(&D_01B0BCC0, 0);
-    particle_mgr_init(manager, D_01B00040, D_01B066F0, 0x40000);
-    particle_mgr_start(manager, &D_01B06360, 0, 0x1E, 0, 0, 0.055f);
-    effect_target_get_pos(-1, D_01B06360.trans.f, 0);
-    D_01B06360.rot.v.y = effect_target_get_yaw(-1);
-    D_01B06360.on_tick = func_01B01248;
+    manager = &g_particle_mgr;
+    manager->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
+    particle_mgr_init(manager, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particle_mgr_start(manager, &g_caster_bone_particle, 0, 0x1E, 0, 0, 0.055f);
+    effect_target_get_pos(-1, g_caster_bone_particle.trans.f, 0);
+    g_caster_bone_particle.rot.v.y = effect_target_get_yaw(-1);
+    g_caster_bone_particle.on_tick = effect_anchor_sync_pobj_pos;
 
-    scene = D_01B06318;
+    scene = g_scene_work;
     effect_target_get_pos(-1, v0, 0);
     fade = scene->fades;
     effect_target_get_pos(0, v1, 0);
@@ -64,8 +64,8 @@ int karma_scene_init(void)
     fade->end[0] = 0.7f;
     fade->end[2] = 0.7f;
     effect_set_map_color_mod(1);
-    effect_se_play(&D_01B0BCC0, 0, 0x40, 0x100);
-    effect_motion_seq_init(-1, &D_01B062F8, D_01B004E0);
+    effect_se_play(&g_effect_oef2_data, 0, 0x40, 0x100);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
 
     proc = effect_task_alloc(shape_draw_work_reset_packet);
     proc->group = 1;

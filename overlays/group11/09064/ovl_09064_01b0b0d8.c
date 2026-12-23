@@ -1,13 +1,13 @@
 #include "particle_runtime.h"
 #include "common.h"
 
-extern HeapCfg *D_01B004F4;
-extern HeapMgr D_01B004F8;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
 
 void scan_ring_part_init(Slot80 *a0)
 {
-    DISC_WORD(PppPdt) *p = DISC_PTR(DISC_WORD(PppPdt), D_01B004F4->parts);
-    g_PppCurrentHeapMgr = &D_01B004F8;
+    DISC_WORD(PppPdt) *p = DISC_PTR(DISC_WORD(PppPdt), g_particle_cfg->parts);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, p[0]), 1);
     a0->pose.position.x = 0;
     a0->pose.position.y = 0;

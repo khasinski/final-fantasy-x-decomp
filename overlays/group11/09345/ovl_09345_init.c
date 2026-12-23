@@ -2,8 +2,8 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 
-extern float D_01B01970[4][4];
-extern int D_01B019B0[2];
+extern float g_projectile_landing_positions[4][4];
+extern int g_volley_target_ids[2];
 
 void rcefGetChrElemOff(int chr, int bone, float *out);
 float rcVec3fLength(Vec4 *v);
@@ -41,7 +41,7 @@ void all_attack_init_targets_seq(W3Task *t)
     half_len = rcVec3fLength((Vec4 *)p0) * 0.5f;
 
     rcefGetChrMatrixOpt(t0, 0, &mat[0][0]);
-    D_01B019B0[0] = t0;
+    g_volley_target_ids[0] = t0;
     VEC3_SCALE(vx, mat[0], half_len);
     VEC3_SCALE(vz, mat[2], -20.0f);
     r = RAND_SCALE();
@@ -52,13 +52,13 @@ void all_attack_init_targets_seq(W3Task *t)
     VEC3_SCALE(vz2, vz, r);
     r = RAND_SCALE();
     VEC3_SCALE(vz, vz, r);
-    VEC3_ADD(D_01B01970[0], vz, mat[3]);
-    VEC3_SUB(D_01B01970[0], D_01B01970[0], vx);
-    VEC3_ADD(D_01B01970[1], vx2, vz2);
-    VEC3_ADD(D_01B01970[1], D_01B01970[1], mat[3]);
+    VEC3_ADD(g_projectile_landing_positions[0], vz, mat[3]);
+    VEC3_SUB(g_projectile_landing_positions[0], g_projectile_landing_positions[0], vx);
+    VEC3_ADD(g_projectile_landing_positions[1], vx2, vz2);
+    VEC3_ADD(g_projectile_landing_positions[1], g_projectile_landing_positions[1], mat[3]);
 
     rcefGetChrMatrixOpt(t1, 0, &mat[0][0]);
-    D_01B019B0[1] = t1;
+    g_volley_target_ids[1] = t1;
     VEC3_SCALE(vx, mat[0], half_len);
     VEC3_SCALE(vz, mat[2], -20.0f);
     r = RAND_SCALE();
@@ -69,10 +69,10 @@ void all_attack_init_targets_seq(W3Task *t)
     VEC3_SCALE(vz2, vz, r);
     r = RAND_SCALE();
     VEC3_SCALE(vz, vz, r);
-    VEC3_ADD(D_01B01970[2], vz, mat[3]);
-    VEC3_SUB(D_01B01970[2], D_01B01970[2], vx);
-    VEC3_ADD(D_01B01970[3], vx2, vz2);
-    VEC3_ADD(D_01B01970[3], D_01B01970[3], mat[3]);
+    VEC3_ADD(g_projectile_landing_positions[2], vz, mat[3]);
+    VEC3_SUB(g_projectile_landing_positions[2], g_projectile_landing_positions[2], vx);
+    VEC3_ADD(g_projectile_landing_positions[3], vx2, vz2);
+    VEC3_ADD(g_projectile_landing_positions[3], g_projectile_landing_positions[3], mat[3]);
 
     rcefTaskSetSeq(t, all_attack_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);

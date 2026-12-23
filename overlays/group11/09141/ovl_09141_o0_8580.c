@@ -15,11 +15,11 @@ typedef struct {
     Ovl9141Data8580 *p; /* 0x00 */
 } Ovl9141Arg8580;
 
-extern void func_01B086D0(Ovl9141Arg8580 *arg);
+extern void EgoIVec_visit(Ovl9141Arg8580 *arg);
 extern s32 ego_chr_get_yaw16(u8 a);
 
 void EgoChrAng_visit(register Ovl9141Arg8580 *arg)
 {
-    func_01B086D0(arg);
+    EgoIVec_visit(arg);
     arg->p->w24 = ego_chr_get_yaw16(arg->p->b34) + arg->p->w30;
 }

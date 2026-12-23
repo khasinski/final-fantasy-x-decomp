@@ -15,7 +15,7 @@ typedef struct {
     Ovl9122Eff1388 *eff; /* 0x04 */
 } Ovl9122Msg1388;
 
-extern int D_01B00558;
+extern int g_caster_id;
 extern void EgoListItm_unlink(void *);
 
 static __inline__ void call_9da8(void *a0)
@@ -35,7 +35,7 @@ void ego_multi_hit_strike_damage_task_012s(Ovl9122Msg1388 *msg)
     eff->f2D0 = t;
     if (eff->h2D4 == 0 && t >= 0.12f) {
         void *p0;
-        MsSetDamage(D_01B00558, -5, 0);
+        MsSetDamage(g_caster_id, -5, 0);
         p0 = msg->p00;
         call_9da8(p0);
     }

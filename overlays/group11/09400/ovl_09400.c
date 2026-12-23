@@ -7,10 +7,10 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 
-extern int D_01B003D8[];
-extern u8 D_01B003E0[0x38];
-extern int D_01B00D68;
-extern u8 D_01B00D70[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern int g_volley_frame;
+extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
 float func_001A30E0_f(int chr_id) __asm__("rcefGetChrEyeHeight");
@@ -33,7 +33,7 @@ void rcef_seq_apply_damage_finish(W3Task *t);
 
 void needles_seq_wait_cue_idle(W3Task *t)
 {
-    D_01B00D68 = 0;
+    g_volley_frame = 0;
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
@@ -67,7 +67,7 @@ void needles_seq_emit_2x60(W3Task *t)
 {
     rcefMainCreateTask(&D_00313CB0, needles_projectile_task_1k);
     rcefMainCreateTask(&D_00313CB0, needles_projectile_task_1k);
-    if (++D_01B00D68 >= 60) {
+    if (++g_volley_frame >= 60) {
         rcefTaskSetSeq(t, needles_seq_end_motion_wait);
     }
 }
@@ -224,7 +224,7 @@ void rcef_seq_apply_damage_finish(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00D70, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B003D8, (struct HeapMgr *)D_01B003E0);
+    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0, needles_seq_wait_cue_idle);
     return 0;
 }
@@ -253,7 +253,7 @@ int rcef_ovl_run_after(void)
     return 0;
 }
 
-int func_01B00D40(void) { return 0; }
-int func_01B00D48(void) { return 0; }
-int func_01B00D50(void) { return 0; }
-int func_01B00D58(void) { return 0; }
+int rcef_ovl_callback14_stub(void) { return 0; }
+int rcef_ovl_callback18_stub(void) { return 0; }
+int rcef_ovl_callback3c_stub(void) { return 0; }
+int rcef_ovl_callback20_stub(void) { return 0; }

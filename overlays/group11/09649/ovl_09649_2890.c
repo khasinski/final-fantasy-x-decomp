@@ -1,7 +1,7 @@
 #define JOINT_COUNT 1
 #define PARTICLE_SCENE ParticleScene9649
-#define EFFECT D_01B0B1F8
-#define RESOURCES D_01B0B130
+#define EFFECT g_scene_work
+#define RESOURCES g_particle_mgr
 #define GET_ANIMATION particle_mgr_get_shape_anim
 #define GET_HEIGHT effect_target_get_ground_y
 #define GET_JOINT effect_target_get_bone_pos

@@ -75,5 +75,5 @@ void screen_overlay_draw_white_flash_cb(void *arg0, void *arg1)
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
-    particle_mgr_update(g_ovl_mgr, g_ovl_ptr_6b94);
+    particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
 }

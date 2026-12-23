@@ -9,8 +9,8 @@
 
 int yu_yevon_s1_spirit_close(void *o)
 {
-    func_01B020A0(D_01B02B78, D_01B008B0);
-    g_PppCurrentHeapMgr = D_01B005F8;
+    func_01B020A0(D_01B02B78, g_effect_frame);
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     _pppAllFreePObject(o);
     return 1;
 }

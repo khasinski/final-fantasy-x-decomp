@@ -1,10 +1,10 @@
 #include "common.h"
 #include "externs.h"
 
-extern void func_01B0D7B0(void *);
-extern void func_01B0D6B8(void *);
-extern void func_01B0E8E8(void *);
-extern void func_01B0E840(void *);
+extern void EgoVec_detach_thunk(void *);
+extern void EgoVec_free(void *);
+extern void EgoStdMat_detach_thunk(void *);
+extern void EgoStdMat_free_thunk(void *);
 
 typedef struct {
     void *unk00;
@@ -21,17 +21,17 @@ void ego_death_burst_wait_task(Arg8488 *a0) {
         u8 *s2 = s3 + 0x20;
 
         p0 = s0;
-        func_01B0D7B0(&p0);
+        EgoVec_detach_thunk(&p0);
         p1 = s0;
-        func_01B0D6B8(&p1);
+        EgoVec_free(&p1);
         p2 = s1;
-        func_01B0D7B0(&p2);
+        EgoVec_detach_thunk(&p2);
         p3 = s1;
-        func_01B0D6B8(&p3);
+        EgoVec_free(&p3);
         p4 = s2;
-        func_01B0E8E8(&p4);
+        EgoStdMat_detach_thunk(&p4);
         p5 = s2;
-        func_01B0E840(&p5);
+        EgoStdMat_free_thunk(&p5);
         p6 = a0->unk00;
         EgoListItm_unlink(&p6);
         p7 = a0->unk00;

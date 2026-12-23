@@ -10,7 +10,7 @@ extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 void blitz_ace_kick_pose_start(void)
 {
-    u8 *s0 = D_01B0A5F0;
+    u8 *s0 = g_scene_work;
     void *s1;
 
     copy_vec(s0 + 0x1BA0, s0 + 0x1C10);
@@ -21,7 +21,7 @@ void blitz_ace_kick_pose_start(void)
     }
     Ch_BindToElem(s1, effect_target_get_handle(-1), 18);
     s0 += 0x850;
-    particle_mgr_start(D_01B0A508, s0, 7, 0, 0, 0, 0.001f);
+    particle_mgr_start(g_particle_mgr, s0, 7, 0, 0, 0, 0.001f);
     *(void (**)(void))(s0 + 0x104) = blitz_ace_speedlines_update;
     s0[0x126] = 2;
     *(s32 *)(s0 + 0x120) = 6;

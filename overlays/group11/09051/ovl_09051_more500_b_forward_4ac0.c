@@ -4,12 +4,12 @@
 void EgoChr_restore(void *);
 void EgoChr_visit(void *);
 
-void func_01B04AC0(void *arg)
+void EgoChr_restore_thunk(void *arg)
 {
     EgoChr_restore(arg);
 }
 
-void func_01B04AF8(void *arg)
+void EgoChr_visit_thunk(void *arg)
 {
     EgoChr_visit(arg);
 }

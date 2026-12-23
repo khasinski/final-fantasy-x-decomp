@@ -34,7 +34,7 @@ typedef struct {
     const float *origin;
 } CenterCommand;
 
-extern void func_01B13A60(PositionQuery *);
+extern void EgoChr_get_optpos17_thunk(PositionQuery *);
 
 static __inline__ float *copy_origin_vec(float *dst, const float *src)
 {
@@ -44,7 +44,7 @@ static __inline__ float *copy_origin_vec(float *dst, const float *src)
 
 static __inline__ PositionQuery *query_pos(PositionQuery *q)
 {
-    func_01B13A60(q);
+    EgoChr_get_optpos17_thunk(q);
     return q;
 }
 
