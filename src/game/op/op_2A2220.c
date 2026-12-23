@@ -19,109 +19,109 @@ void opus_chara_weapon_rgba_set(Chr *a0, int a1, s32 a2);
 void opus_chara_status_rgb_set(Chr *, s32);
 void Ch_ModelSetAlpha(Chr *, s32, float);
 
+/* out = the four floats at base + off, limited to 0..255, as an RGBA word. tmp is an integer scratch variable, it may be out as well. */
+#if VU0_ASM
+/* DEBT(REG): out is only a result, but "+r" keeps its register busy from the function start, as in the original. */
+#define OPU_CLAMP_RGBA(out, base, off, tmp) \
+    { \
+        VU0_LQC2(31, off, base); \
+        tmp = 0x437F0000U; \
+        __asm__ volatile( \
+            "ctc2.ni %1, $vi21\n\t" \
+            "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
+            "vminii.xyzw $vf31, $vf31, I\n\t" \
+            "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
+            "vftoi0.xyzw $vf31, $vf31\n\t" \
+            "qmfc2.ni %0, $vf31\n\t" \
+            "ppach %0, $0, %0\n\t" \
+            "ppacb %0, $0, %0" \
+            : "+r"(out) \
+            : "r"(tmp)); \
+    }
+#else
+#define OPU_CLAMP_RGBA(out, base, off, tmp) ((out) = vu0m_pack_rgba((const u8 *)(base) + (off)))
+#endif
+
 u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
     ScriptSub *sub = th->sub;
-    /* DEBT(REG): Reuse v0 for overlay limit, flag mask, status index, and bytecode offset. */
-    register sptr r2 __asm__("$2") = 0x01AFFFFF;
-    /* DEBT(REG): Keep the opcode flags in t0 across dispatch. */
-    register u16 flags __asm__("$8") = th->flags;
-    /* DEBT(REG): Retain the address comparison in t1 until the shared color path. */
-    register u32 is_hi __asm__("$9") = (uptr)sub > (uptr)r2;
+    u16 flags = th->flags;
+    u32 is_hi = (uptr)sub > 0x01AFFFFF;
     /* DEBT(REG): Use a0 for the character table lookup and status entry. */
     register Chr **hd __asm__("$4") = owu_chr_hd;
     Chr *chr = hd[sub->characterId];
-    register u32 rgba7 __asm__("$7"); /* DEBT(REG): Pack the color in a3 before passing it to the character helpers. */
+    u32 rgba;
+    int tmp;
     s32 a1;
-    float f;
+    float alpha;
 
     switch (flags & 0xF000) {
     case 0x0000:
-        r2 = flags & 0x800;
-        if (r2 == 0 && !is_hi) {
+        if ((flags & 0x800) == 0 && !is_hi) {
             goto set_rgb10; /* DEBT(GOTO): structured if/loop likely original */
         }
-        OP_CLAMP_RGBA(rgba7, sub, 0x40, r2);
+        OPU_CLAMP_RGBA(rgba, sub, 0x40, tmp);
         pc += 1;
-        opus_chara_rgba_set(chr, rgba7, th->inBattle);
+        opus_chara_rgba_set(chr, rgba, th->inBattle);
         break;
     case 0x3000:
-        {
-            u32 rgba;
-            OpCharacterStatus *st;
-            r2 = opus_get_chr_status_index(chr, 0, 0);
-            hd = (Chr **)owu_chr_status;
-            r2 *= sizeof(*st);
-            st = (OpCharacterStatus *)((u8 *)hd + r2);
-            OP_CLAMP_RGBA(rgba, sub, 0x40, r2);
-            st->secondaryRgba = rgba;
-            /* DEBT(ORDER): Store the packed color before reloading the thread flag. */
-            __asm__("");
-            a1 = th->inBattle;
-            goto call_rgb_set; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
+        tmp = opus_get_chr_status_index(chr, 0, 0);
+        hd = (Chr **)owu_chr_status;
+        tmp *= sizeof(OpCharacterStatus);
+        hd = (Chr **)((u8 *)hd + tmp);
+        OPU_CLAMP_RGBA(tmp, sub, 0x40, tmp);
+        ((OpCharacterStatus *)hd)->secondaryRgba = tmp;
+        /* DEBT(ORDER): Store the packed color before reloading the thread flag. */
+        __asm__("");
+        a1 = th->inBattle;
+        goto call_rgb_set; /* DEBT(GOTO): preserve ee-gcc CFG */
     set_rgb10:
-        {
-            u32 rgba;
-            OpCharacterStatus *st;
-            /* DEBT(ORDER): Keep is_hi live here to preserve instruction scheduling. */
-            __asm__("" : "+r"(is_hi));
-            r2 = opus_get_chr_status_index(chr, 0, 0);
-            hd = (Chr **)owu_chr_status;
-            r2 *= sizeof(*st);
-            st = (OpCharacterStatus *)((u8 *)hd + r2);
-            OP_CLAMP_RGBA(rgba, sub, 0x40, r2);
-            st->primaryRgba = rgba;
-            a1 = th->inBattle;
-        }
+        tmp = opus_get_chr_status_index(chr, 0, 0);
+        hd = (Chr **)owu_chr_status;
+        tmp *= sizeof(OpCharacterStatus);
+        hd = (Chr **)((u8 *)hd + tmp);
+        OPU_CLAMP_RGBA(tmp, sub, 0x40, tmp);
+        ((OpCharacterStatus *)hd)->primaryRgba = tmp;
+        a1 = th->inBattle;
     call_rgb_set:
         opus_chara_status_rgb_set(chr, a1);
         pc += 1;
         break;
     case 0x5000:
         a1 = (s32)*OPUS_FLOAT_AT(sub, pc[1]);
-        f = *OPUS_FLOAT_AT(sub, pc[2]);
+        alpha = *OPUS_FLOAT_AT(sub, pc[2]);
         goto set_alpha; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x1000:
-        f = (float)pc[2];
-        a1 = pc[1];
-        goto set_alpha; /* DEBT(GOTO): preserve ee-gcc CFG */
+        alpha = (float)pc[2];
+        goto read_index; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x2000:
-        {
-            s32 o2 = pc[2];
-            r2 = (sptr)OPUS_FLOAT_AT(sub, o2);
-            /* DEBT(ORDER): Keep r2 live here to preserve instruction scheduling. */
-            __asm__("" : "+r"(r2), "+r"(pc));
-            f = *(float *)r2;
-            a1 = pc[1];
-        }
+        alpha = *OPUS_FLOAT_AT(sub, pc[2]);
+    read_index:
+        a1 = pc[1];
     set_alpha:
-        f *= 0.0078125f;
-        if (f < 0.0f) {
-            f = 0.0f;
+        alpha *= 0.0078125f;
+        if (alpha < 0.0f) {
+            alpha = 0.0f;
         }
-        if (f > 1.99f) {
-            f = 1.99f;
+        if (alpha > 1.99f) {
+            alpha = 1.99f;
         }
         pc += 3;
-        Ch_ModelSetAlpha(chr, a1, f);
+        Ch_ModelSetAlpha(chr, a1, alpha);
         break;
     case 0x4000:
-        {
-            u32 rgba;
-            Ch_DrawCalcShade(chr, &th->result.vectors[0].x, &th->result.vectors[0].y, &th->result.vectors[0].z);
-            th->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, 0);
-            op_xyz_scale(th->result.values[0], th->result.values[0], 256.0f);
-            OP_CLAMP_RGBA(rgba, th, 0, r2);
-            sub->data.draw.color.word = rgba;
-            pc += 1;
-        }
+        Ch_DrawCalcShade(chr, &th->result.vectors[0].x, &th->result.vectors[0].y, &th->result.vectors[0].z);
+        th->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, 0);
+        op_xyz_scale(th->result.values[0], th->result.values[0], 256.0f);
+        OPU_CLAMP_RGBA(tmp, th, 0, tmp);
+        sub->data.draw.color.word = tmp;
+        pc += 1;
         break;
     case 0x6000:
-        OP_CLAMP_RGBA(rgba7, sub, 0x40, r2);
+        OPU_CLAMP_RGBA(rgba, sub, 0x40, tmp);
         pc += 1;
-        opus_chara_weapon_rgba_set(chr, rgba7, th->inBattle);
+        opus_chara_weapon_rgba_set(chr, rgba, th->inBattle);
         break;
     }
     return (u16 *)pc;
@@ -637,7 +637,8 @@ u16 *ope_blur(ScriptThread *c, u16 *pc) {
     return pc;
 }
 
-extern u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int col, int s0_, int s1_);
+extern u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, int prio, int texelX, int texelY, int color,
+                                       u8 alphaLow, u8 alphaHigh);
 extern void opus_frame_grab_path3(ScriptThread *, u8 *, int);
 
 u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)

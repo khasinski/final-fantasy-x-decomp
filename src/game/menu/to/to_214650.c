@@ -373,7 +373,6 @@ void TOClearBtlActiveChr(int unused)
     D_00690698 = 0;
 }
 
-extern u32 g_TOBtlTargetSelectedMask;
 
 void TOControlMsSetMenuCommand(void)
 {
@@ -426,7 +425,7 @@ void TOControlMsSetMenuCommand(void)
     if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 0) {
         mask = 1 << g_TOBtlMenuWindowStack[g_BtlActionDepth].owner;
     } else {
-        mask = g_TOBtlTargetSelectedMask;
+        mask = toTarget.selectedMask;
     }
     if (g_TOBtlPendingCommand.actions[0].commandIds[1] == 0xFF) {
         TOBtlCtrlCtbWindow((s16)g_TOBtlPendingCommand.actions[0].commandIds[0], mask);
@@ -507,7 +506,6 @@ int TOCheckBtlCommandUse(int owner, int item)
 s32 TOCheckBtlCommandTarget(s32 a, s32 b) {
     s32 temp_3;
 
-    __asm__("" : : : "memory"); /* DEBT(ORDER): keep setup calls after the entry barrier */
     TOBtlInitTargetWork(a, b);
     TOBtlMakeTargetListBit();
     TOBtlMakeTargetGroupBit();
@@ -733,7 +731,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
             g_TOBtlPendingCommand.actionCount = 1;
             g_TOBtlPendingCommand.actions[0].commandIds[0] = skip;
             g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
-            g_TOBtlTargetSelectedMask = 1 << wk->owner;
+            toTarget.selectedMask = 1 << wk->owner;
             g_TOBtlPendingCommand.actions[0].targets = 1 << wk->owner;
             MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
             TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
@@ -883,7 +881,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
             g_TOBtlPendingCommand.actionCount = 1;
             g_TOBtlPendingCommand.actions[0].commandIds[0] = skip;
             g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
-            g_TOBtlTargetSelectedMask = 1 << wk->owner;
+            toTarget.selectedMask = 1 << wk->owner;
             g_TOBtlPendingCommand.actions[0].targets = 1 << wk->owner;
             MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
             TOClearBtlActiveChr(g_TOBtlActiveChrIdx);

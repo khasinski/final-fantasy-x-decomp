@@ -4,7 +4,7 @@
 #include "ffx/menu_layout.h"
 #include "ffx/menu_queue.h"
 
-void TOMkpPlainDrawRegs(void)
+int TOMkpPlainDrawRegs(void)
 {
     GIF_AD_TAG(5);
     GIF_AD(0, 0x3F);
@@ -13,6 +13,7 @@ void TOMkpPlainDrawRegs(void)
     GIF_AD(0x60, 0x14);
     GIF_AD(5, 8);
     TOCtrlPkt();
+    NO_RESULT;
 }
 
 void TOGlyphAdvance(TextItem *it, TOGlyphInfo *ci)

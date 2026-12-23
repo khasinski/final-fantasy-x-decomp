@@ -5,6 +5,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
+#include "chr_packet.h"
 
 /* DEBT(TYPE): global type guessed from the access width only */
 void func_0010EA50(s32 v)
@@ -108,13 +109,6 @@ void Ch_EffectToggleTexLinear(void)
 {
     g_ChrEffectTexLinear = (g_ChrEffectTexLinear + 1) & 1;
 }
-
-typedef union {
-    u_long128 q;
-    u64 d[2];
-    u32 w[4];
-    float f[4];
-} QwPkt;
 
 typedef union {
     u_long128 q;
@@ -324,15 +318,15 @@ void *Ch_DrawBuildSetupPacket(QwPkt *pkt) {
     return Ch_PacketBuildDrawSetup(pkt + 1);
 }
 
-/* DEBT(CAST) */
-void *Ch_PacketAppendFlush(void *arg0) {
-    (*(s64 *)((u8 *)(arg0) + (0))) = 0x10000001;
-    (*(s32 *)((u8 *)(arg0) + (8))) = 0x11000000;
-    (*(s32 *)((u8 *)(arg0) + (0xC))) = 0x11000000;
-    arg0 = (u8 *)arg0 + 0x10;
-    (*(s64 *)((u8 *)(arg0) + (8))) = 0x11000000;
-    (*(s64 *)((u8 *)(arg0) + (0))) = 0;
-    return (u8 *)arg0 + 0x10;
+QwPkt *Ch_PacketAppendFlush(QwPkt *pkt)
+{
+    pkt->d[0] = 0x10000001;
+    pkt->w[2] = 0x11000000;
+    pkt->w[3] = 0x11000000;
+    pkt++;
+    pkt->d[1] = 0x11000000;
+    pkt->d[0] = 0;
+    return pkt + 1;
 }
 
 void *Ch_PacketSetMaterialColor(QwPkt *pkt, s32 idx)
