@@ -15,7 +15,7 @@ extern PartScene9612 *D_01B0A568;
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
-void func_01B01FA0(void)
+void ifrit_summon_camera_init(void)
 {
     PartScene9612 *s = D_01B0A568;
     EffectCamera *p;

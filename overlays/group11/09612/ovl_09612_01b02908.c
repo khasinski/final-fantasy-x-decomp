@@ -12,7 +12,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void func_01B02908(void) {
+void ifrit_summon_spawn_rising_sparks(void) {
     float mat0[16];
     float mat1[16];
     float v80[4];
@@ -62,12 +62,12 @@ void func_01B02908(void) {
     }
 }
 
-void func_01B02B90(void) {
+void dark_ifrit_summon_ascent_step(void) {
     PartScene9612 *s = D_01B0A568;
     s->vec1500[1] -= 1.0f;
 }
 
-void func_01B02BB0(void) {
+void ifrit_summon_pillar_flame_start(void) {
     PartScene9612 *s = D_01B0A568;
     P8PObj *obj = &s->parts.objects[6];
     particle_mgr_start(&D_01B0A448, obj, 1, 0, 0, 0, 0.055f);

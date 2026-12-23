@@ -4244,3 +4244,20 @@ overlays/group11/09348/ovl_09348_01b03368.c	func_01B033C8	ifrit_summon_landing_i
 overlays/group11/09348/ovl_09348_01b03368.c	func_01B03568	ifrit_summon_yuna_ground_snap	Snaps Yuna's vertical coordinate back to her saved ground height.
 overlays/group11/09348/ovl_09348_01b03368.c	func_01B03580	ifrit_summon_staff_clip_on	Enables VU1 clip mode on Yuna's staff weapon during Ifrit summon.
 overlays/group11/09348/ovl_09348_01b03368.c	func_01B035A8	ifrit_summon_staff_clip_off	Disables VU1 clip mode on Yuna's staff weapon during Ifrit summon.
+overlays/group11/09612/ovl_09612_1970.c	func_01B01970	dark_ifrit_summon_init	Initializes battle targets, pools, VRAM, textures, sounds, and stream (0,1) for Dark Ifrit summon.
+overlays/group11/09612/ovl_09612_1b80.c	func_01B01B80	dark_ifrit_summon_scene_init	Allocates work buffers, initializes three particle managers, animated particle pool, scripts, and spawns Dark Ifrit summon tasks.
+overlays/group11/09612/ovl_09612_1d28.c	func_01B01D28	dark_ifrit_summon_script_task	Runs Dark Ifrit summon effect scripts, updates Dark Ifrit motion sequence, draws animated particles, and updates camera.
+overlays/group11/09612/ovl_09612_1dd8.c	func_01B01DD8	ifrit_summon_particles_task	Updates all three Ifrit summon particle managers and terminates the effect once all finish and the script ends.
+overlays/group11/09612/ovl_09612_1e90.c	func_01B01E90	dark_ifrit_summon_work_init	Captures Dark Ifrit transform, sets origin matrix and visibility, and initializes summon scene work state.
+overlays/group11/09612/ovl_09612_1fa0.c	func_01B01FA0	ifrit_summon_camera_init	Initializes camera slot 0 transform aligned to Ifrit summon yaw and origin.
+overlays/group11/09612/ovl_09612_2040.c	ovl_09612_2040	dark_ifrit_summon_eruption_intro_start	Starts the opening lava ring emitters, sound sequence, blur, screen shake, and gray fade for Dark Ifrit summon.
+overlays/group11/09612/ovl_09612_2228.c	func_01B02228	dark_ifrit_summon_platform_rise_step	Samples the smooth height table to elevate Dark Ifrit and both rock pillar emitters.
+overlays/group11/09612/ovl_09612_22c0.c	ovl_09612_22c0	dark_ifrit_summon_rock_pillars_start	Spawns the two erupting rock pillar particle emitters for Dark Ifrit summon.
+overlays/group11/09612/ovl_09612_2630.c	func_01B02630	ifrit_summon_spawn_burst_embers	Spawns two 60-particle radial waves of flying ember shapes from the erupting rock pillar.
+overlays/group11/09612/ovl_09612_01b02908.c	func_01B02908	ifrit_summon_spawn_rising_sparks	Spawns 25x8 rising fire spark particles around the summon pillar.
+overlays/group11/09612/ovl_09612_01b02908.c	func_01B02B90	dark_ifrit_summon_ascent_step	Raises Dark Ifrit vertically during the pre-eruption ascent step.
+overlays/group11/09612/ovl_09612_01b02908.c	func_01B02BB0	ifrit_summon_pillar_flame_start	Starts the rising flame column particle emitter 6 above the summon origin.
+overlays/group11/09612/ovl_09612_2c38.c	func_01B02C38	ifrit_summon_debris_explode_start	Attaches ballistic debris callbacks to rock emitters, spawns embers and sparks, and triggers blur and shake.
+overlays/group11/09612/ovl_09612_01b02e00.c	func_01B02E00	dark_ifrit_summon_drop_prepare	Positions Dark Ifrit 120 units above the arena before the drop.
+overlays/group11/09612/ovl_09612_01b02e00.c	func_01B02E20	dark_ifrit_summon_drop_step	Advances Dark Ifrit's rapid downward drop toward the arena floor.
+overlays/group11/09612/ovl_09612_01b02e00.c	func_01B02E40	dark_ifrit_summon_landing_impact_start	Snaps Dark Ifrit to ground, starts landing shockwave emitter 7, blur, shake, gray fade, and zoom blur.

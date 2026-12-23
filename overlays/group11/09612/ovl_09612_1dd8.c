@@ -10,7 +10,7 @@ extern PartScene9612 *D_01B0A568;
 extern void MsEffectTerminate(int);
 extern int particle_mgr_update(void *, void *);
 
-void func_01B01DD8(void)
+void ifrit_summon_particles_task(void)
 {
     PartScene9612 *s = D_01B0A568;
     int r0, r1, r2;

@@ -3,12 +3,12 @@
 extern PartScene9612 *D_01B0A568;
 extern void ifrit_summon_debris_part1_cb(struct ScriptWork *, void *);
 extern void ifrit_summon_debris_part2_cb(struct ScriptWork *, void *);
-extern void func_01B02630(void);
-extern void func_01B02908(void);
+extern void ifrit_summon_spawn_burst_embers(void);
+extern void ifrit_summon_spawn_rising_sparks(void);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 
-void func_01B02C38(void) {
+void ifrit_summon_debris_explode_start(void) {
     PartScene9612 *base = D_01B0A568;
     PartCallback *firstCallbacks = base->parts.firstCallbacks;
     ParticlePart *firstParts = base->parts.first;
@@ -45,8 +45,8 @@ void func_01B02C38(void) {
     }
     secondObject->partCallbacks = secondCallbacks;
 
-    func_01B02630();
-    func_01B02908();
+    ifrit_summon_spawn_burst_embers();
+    ifrit_summon_spawn_rising_sparks();
 
     ClearBlurCallback(&base->blurs[0]);
     blur->start = 0x64;

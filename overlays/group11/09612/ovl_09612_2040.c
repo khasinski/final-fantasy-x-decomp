@@ -15,7 +15,7 @@ void effect_screen_fade_gray_start(void *, s32, float, float, s32);
 void effect_screen_blur_start(BlurTrack *, s32);
 void effect_screen_shake_start(ParticleShake *, s32);
 
-void ovl_09612_2040(void) {
+void dark_ifrit_summon_eruption_intro_start(void) {
     PartScene9612 *s1 = D_01B0A568;
     P8PObj *s4 = &s1->parts.objects[2];
     BlurTrack *v1;

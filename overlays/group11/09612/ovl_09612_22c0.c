@@ -11,7 +11,7 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09612_22c0(void) {
+void dark_ifrit_summon_rock_pillars_start(void) {
     PartScene9612 *s0 = D_01B0A568;
     P8PObj *s2 = &s0->parts.objects[3];
     float f22 = s0->f1800;
