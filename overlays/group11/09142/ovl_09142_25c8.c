@@ -52,8 +52,7 @@ int death_effect_setup(int id)
 {
     float transform[4][4] __attribute__((aligned(16)));
     float scale[4] __attribute__((aligned(16)));
-    /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-    volatile int source_type, target_type;
+    struct { int source, target; } sides;
     struct { int count; int flags; } info __attribute__((aligned(16)));
     u8 *targets;
     init_resources(&D_01B0084C, id, &D_01B00850, D_01B8BE20, &D_01B0085C, &D_01B00854, &D_01B00858);
@@ -81,16 +80,22 @@ int death_effect_setup(int id)
     sceVu0CopyVector(D_01B00B40, transform[3]);
     D_01B00B60 = Ch_GetThicknessBtl(D_01B00B30);
     D_01B00B64 = Ch_GetFixHeight(D_01B00B30);
-    source_type = effect_chr_get_team_side(D_01B00AB8);
-    target_type = effect_chr_get_team_side(D_01B00B34);
-    if (source_type == 1 && target_type == 1) { death_compute_target_front_pos(D_01B00AC0, D_01B00B30); } else if (source_type == 0 && target_type == 0) { death_compute_target_front_pos(D_01B00AC0, D_01B00B30); } else { death_compute_caster_to_target_pos(D_01B00AC0, D_01B00B30); }
-    *((float *)((u8 *)scale + 0)) = 0.0010000001f;
+    sides.source = effect_chr_get_team_side(D_01B00AB8);
+    sides.target = effect_chr_get_team_side(D_01B00B34);
+    if (sides.source == 1 && sides.target == 1) {
+        death_compute_target_front_pos(D_01B00AC0, D_01B00B30);
+    } else if (sides.source == 0 && sides.target == 0) {
+        death_compute_target_front_pos(D_01B00AC0, D_01B00B30);
+    } else {
+        death_compute_caster_to_target_pos(D_01B00AC0, D_01B00B30);
+    }
     D_01B00AE0[0] = 1.0f;
     D_01B00AE0[1] = 1.0f;
-    *((float *)((u8 *)scale + 4)) = 0.0010000001f;
     D_01B00AE0[2] = 1.0f;
-    scale[2] = 0.0010000001f;
     D_01B00AE0[3] = 1.0f;
+    scale[0] = 0.0010000001f;
+    scale[1] = 0.0010000001f;
+    scale[2] = 0.0010000001f;
     scale[3] = 1.0f;
     Ch_OptposGet((void *)(((ASlot *)&D_01B00B30)->v), 0x10, D_01B00B70);
     death_build_reaper_mtx(D_01B00AF0, scale);

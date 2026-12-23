@@ -16,6 +16,23 @@ VU0_CHECK_OFFSET(ScriptSub, pos, offsetof(ScriptSub, params) + 0x60);
 #define OPF_POS_FROM_PARAM(ret, sub, pc) (vu0m_scale((sub)->pos, (sub)->params[1].xyz, 1.0f / 16.0f, 4), (ret) = (pc))
 #endif
 
+/* OPF_LOAD_FTOI0(i, f)  i = (int)f for a float f in memory. As in OPP_LOAD_FTOI0 (opp_vu0.h) the block of the original loads f itself:
+ *                       the address of eff_sin_t follows it, and with a separate load the compiler puts that address in front.
+ * OPF_SQRT(r, x)        r = sqrt(x), float variables, the bits go through $2.
+ *                       DEBT(REG): r is only a result, but "+f" makes it an input too, so that it lives from the start of the
+ *                       function. This explains why the original keeps it in a saved register ($f20) although no call follows. */
+#if VU0_ASM
+#define OPF_LOAD_FTOI0(i, f) \
+    __asm__("lw %0, %1\n\tqmtc2.ni %0, $vf31\n\tvftoi0.xyzw $vf31, $vf31\n\tqmfc2.ni %0, $vf31" : "=r"(i) : "m"(f))
+#define OPF_SQRT(r, x) \
+    __asm__ volatile("mfc1 $2, %1\n\tqmtc2.ni $2, $vf31\n\t.word 0x4A1F03BD\n\tvwaitq\n\tvaddq.x $vf31, $vf0, Q\n\t" \
+                     "qmfc2.ni $2, $vf31\n\tmtc1 $2, %0" \
+                     : "+f"(r) : "f"(x) : "$2")
+#else
+#define OPF_LOAD_FTOI0(i, f) ((i) = vu0m_ftoi(f))
+#define OPF_SQRT(r, x) ((r) = vu0m_sqrt(x))
+#endif
+
 /* result.xyz = start.xyz + (end.xyz - start.xyz) * factor.x / 256 */
 static inline u_long128 opf_lerp(const float *factor, const float *start, const float *end)
 {

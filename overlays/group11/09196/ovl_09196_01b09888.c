@@ -1,3 +1,4 @@
+#include "p6_overlay.h"
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
 #include "common.h"
@@ -94,7 +95,6 @@ void EgoTaskTag_init(void *);
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
-#define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 
 DEF_CALL1(EgoTaskTag_init)
 DEF_CALL2(func_01B0C9E8)
@@ -103,21 +103,17 @@ DEF_CALL4(EgoBonePos_init)
 DEF_CALL4(func_01B12258)
 DEF_CALL2(func_01B13678)
 
-static __inline__ void call_func_01B14AC8_a(void *a, void *b, void *c, void *d, void *e, void *f)
+static __inline__ void init_std_mat(void *mat, void *ringParent, void *parent, void *position, void *rotation, void *scale)
 {
-    void *m[6];
-    /* DEBT(REG): use a0 for the first word before passing the message address */
-    register void *a0_tmp __asm__("$4") = a;
-    m[0] = a0_tmp;
-    m[4] = e;
-    m[1] = b;
-    m[2] = c;
-    m[3] = d;
-    m[5] = f;
-    func_01B14AC8(m);
+    EgoStdMatInit m;
+    m.obj = mat;
+    m.ringParent = ringParent;
+    m.parent = parent;
+    m.n0 = position;
+    m.n1 = rotation;
+    m.n2 = scale;
+    func_01B14AC8(&m);
 }
-
-DEF_CALL6(func_01B14AC8)
 
 s32 anima_summon_init(void)
 {
@@ -155,7 +151,7 @@ s32 anima_summon_init(void)
     call_func_01B11270(&D_01B00E10, &D_01B00B30);
     sceVu0CopyVector(D_01B00E10.v20_09196_01b09888.f, &D_01B00BC0);
 
-    call_func_01B14AC8_a(D_01B00E40, &D_01B00B30, D_01B008F0, &D_01B00E10, D_01B008C0, D_01B00890);
+    init_std_mat(D_01B00E40, &D_01B00B30, D_01B008F0, &D_01B00E10, D_01B008C0, D_01B00890);
 
     D_01B02410 = MsGetChrHandle(D_01B00740);
 
@@ -172,7 +168,7 @@ s32 anima_summon_init(void)
     D_01B02480.v20_09196_01b09888.w[2] = 0;
     D_01B02480.v20_09196_01b09888.w[1] = (s32)((4.712389f - f38) * 32768.0f / 3.1415927f);
 
-    call_func_01B14AC8(&D_01B024B0, &D_01B00B30, D_01B008F0, &D_01B02450, &D_01B02480, &D_01B02420);
+    init_std_mat(&D_01B024B0, &D_01B00B30, D_01B008F0, &D_01B02450, &D_01B02480, &D_01B02420);
     D_01B024B0.b14C = 1;
 
     call_EgoBonePos_init(D_01B02600, &D_01B00B30, D_01B02410, (void *)0x6B);
@@ -186,7 +182,7 @@ s32 anima_summon_init(void)
         D_01B01CD0.v20_09196_01b09888.w[1] = y;
         D_01B01CD0.v20_09196_01b09888.w[2] = z;
     }
-    call_func_01B14AC8(D_01B01D60, &D_01B00B30, D_01B008F0, &D_01B00E10, &D_01B01CD0, D_01B00890);
+    init_std_mat(D_01B01D60, &D_01B00B30, D_01B008F0, &D_01B00E10, &D_01B01CD0, D_01B00890);
 
     D_01B02650 = MsGetChrHandle(D_01B00750);
     call_func_01B11270(&D_01B02690, &D_01B00B30);
@@ -204,7 +200,7 @@ s32 anima_summon_init(void)
     D_01B026C0.v20_09196_01b09888.w[1] = 0;
     D_01B026C0.v20_09196_01b09888.w[2] = 0;
 
-    call_func_01B14AC8(&D_01B026F0, &D_01B00B30, D_01B01D60, &D_01B02690, &D_01B026C0, &D_01B02660);
+    init_std_mat(&D_01B026F0, &D_01B00B30, D_01B01D60, &D_01B02690, &D_01B026C0, &D_01B02660);
     D_01B026F0.b14C = 1;
 
     ChN_ReadSystemMGRPstart(0x300F, 1);
@@ -227,7 +223,7 @@ s32 anima_summon_init(void)
 
     call_func_01B12258(D_01B01F50, &D_01B00B30, &D_01B01F90, &D_01B00DE0);
 
-    call_func_01B14AC8(&D_01B02020, &D_01B00B30, D_01B008F0, D_01B01F50, &D_01B01FF0, &D_01B01FC0);
+    init_std_mat(&D_01B02020, &D_01B00B30, D_01B008F0, D_01B01F50, &D_01B01FF0, &D_01B01FC0);
     D_01B02020.b14C = 1;
 
     ChN_ReadSystemMGRPstart(0x3010, 1);

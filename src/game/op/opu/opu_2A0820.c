@@ -785,10 +785,8 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *opu_rgba(ScriptThread *th, u16 *instruction)
+u16 *opu_rgba(ScriptThread *th, u16 *pc)
 {
-    s16 *pc = (s16 *)instruction;
-    register s16 *s0 __asm__("$16") = pc; /* DEBT(REG): Advance the color command in s0 across lookups. */
     OpusPool *pool = &th->pool;
     ScriptSub *sub = th->sub;
     register ScriptSub *p __asm__("$3"); /* DEBT(REG): Use v1 for the VU load base after slot lookup. */
@@ -796,47 +794,45 @@ u16 *opu_rgba(ScriptThread *th, u16 *instruction)
 
     switch (th->flags >> 12) {
     case 0:
-        p = opus_no_get(pool, sub, s0[1]);
+        p = opus_no_get(pool, sub, (s16)pc[1]);
         OPU_COLOR_LOAD_PARAM(p, 1);
-        s0 += 2;
+        pc += 2;
         break;
     case 1:
-        p = opus_no_get(pool, sub, s0[1]);
-        OPU_COLOR_LOAD_SHADED(p);
-        th->result.words[3] = 0x43000000;
-        OPU_COLOR_LOAD_ALPHA(th);
-        s0 += 2;
+        p = opus_no_get(pool, sub, (s16)pc[1]);
+        OPU_COLOR_LOAD_SHADED(p, th);
+        pc += 2;
         break;
     case 2:
-        th->result.words[0] = s0[1];
-        th->result.words[1] = s0[2];
-        th->result.words[2] = s0[3];
-        th->result.words[3] = s0[4];
+        th->result.words[0] = (s16)pc[1];
+        th->result.words[1] = (s16)pc[2];
+        th->result.words[2] = (s16)pc[3];
+        th->result.words[3] = (s16)pc[4];
         OPU_COLOR_LOAD_WORDS(th);
-        s0 += 5;
+        pc += 5;
         break;
     case 3:
         OPU_COLOR_LOAD_PARAM(sub, 0);
-        s0 += 1;
+        pc += 1;
         break;
     case 4:
-        p = opus_no_get(pool, sub, s0[1]);
+        p = opus_no_get(pool, sub, (s16)pc[1]);
         OPU_COLOR_LOAD_PARAM(p, 0);
-        s0 += 2;
+        pc += 2;
         break;
     case 5:
         th->result.words[0] = sub->data.draw.color.channel[0];
         th->result.words[1] = sub->data.draw.color.channel[1];
         th->result.words[2] = sub->data.draw.color.channel[2];
-        th->result.words[3] = s0[1];
+        th->result.words[3] = (s16)pc[1];
         OPU_COLOR_LOAD_WORDS(th);
-        s0 += 2;
+        pc += 2;
         break;
     }
 
     OPU_COLOR_PACK(rgba);
     sub->data.draw.color.word = rgba;
-    return (u16 *)s0;
+    return pc;
 }
 
 void yiSetRenderParam(s32);

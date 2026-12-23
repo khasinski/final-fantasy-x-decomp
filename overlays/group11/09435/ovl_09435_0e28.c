@@ -1,23 +1,6 @@
 #include "motion.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    u8 pad00[0x260];
-    float origin[4];
-    u8 pad270[0x10];
-    TargetMotion_09435 motion;  /* 0x280 */
-    u8 padC14[0x11C];
-    float yaw;                  /* 0xD30 */
-    int afterimage, done;
-} Scene_09435;
-
-typedef struct {
-    u8 pad00[0x14];
-    int f14;
-} State9228;
-
-extern Scene_09435 *D_01B09248;
-extern State9228 D_01B09228;
 extern int D_01B004A0[];
 extern int D_01B004D8[];
 extern int D_01B004E8[];
@@ -28,7 +11,7 @@ extern void slice_dice_set_target_weights(int);
 void slice_dice_init_state(void)
 {
     float center[4];
-    Scene_09435 *scene = D_01B09248;
+    TargetScene *scene = D_01B09248;
     TargetMotion_09435 *motion = &scene->motion;
     int id;
     int index;
@@ -92,5 +75,5 @@ void slice_dice_init_state(void)
     slice_dice_set_target_weights(-1);
     scene->afterimage = -1;
     scene->done = 0;
-    D_01B09228.f14 = 1;
+    D_01B09228.done = 1;
 }
