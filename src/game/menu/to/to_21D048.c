@@ -276,7 +276,6 @@ void TOBtlMakeTargetCommandBit(void)
     u8 *buf;
     BattleActionData *com = MsGetComData(toTarget.commandId, &buf);
     u64 f = com->targeting;
-    int one; /* DEBT(FAKE): preserve the 64-bit shift and branch without a sign extension */
 
     if (((u16)f >> 6) & 1) {
         toTarget.aliveMask = 0xFFFFFFFF;
@@ -288,13 +287,12 @@ void TOBtlMakeTargetCommandBit(void)
     if (((u16)f >> 10) & 1) {
         toTarget.eventMask |= toTarget.event0Mask;
     }
-    one = 1;
     if (((u16)f >> 1) & 1) {
         toTarget.preferredSideMask = 0xFFF00000;
     } else {
         toTarget.preferredSideMask = 0xFFFFF;
     }
-    if ((f >> 5) & one) {
+    if (((f >> 5) & 1) == 1) {
         toTarget.switchSideMask = 0xFFFFFFFF;
     } else {
         toTarget.switchSideMask = 0;

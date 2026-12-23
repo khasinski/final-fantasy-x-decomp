@@ -162,18 +162,12 @@ int sceSifGetOtherData(SifClientData *cd, void *src, void *dst, int size, int mo
     if (pkt == 0) {
         return -1;
     }
-    {
-        /* DEBT(ORDER): preserve the client and packet store order before dispatch. */
-        volatile SifClientData *client = cd;
-        volatile SifRpcPkt *request = pkt; /* DEBT(FAKE): SIF packet view that steers load/store order */
-
-        client->pkt = pkt;
-        client->rpc_id = pkt->rpc_id;
-        request->data.transfer.src = src;
-        request->data.transfer.dst = dst;
-        request->data.transfer.size = size;
-        request->pkt_addr = pkt;
-    }
+    cd->pkt = pkt;
+    cd->rpc_id = pkt->rpc_id;
+    pkt->data.transfer.src = src;
+    pkt->data.transfer.dst = dst;
+    pkt->data.transfer.size = size;
+    pkt->pkt_addr = pkt;
     pkt->client = cd;
     if (!(mode & 1)) {
         sema.maxCount = 1;
@@ -286,13 +280,13 @@ void _request_call(void *packet, void *context) {
 
     if (q->start == 0) {
         q->start = sd;
+        q->end = sd;
     } else {
         q->end->next = sd;
+        q->end = sd;
     }
-    /* DEBT(ORDER): finish updating the tail before reading the two request pointers. */
-    ((volatile SifQueueData *)q)->end = sd;
-    sd->paddr = ((volatile SifRpcPkt *)pkt)->pkt_addr; /* DEBT(FAKE): SIF packet view that steers load order */
-    sd->client = ((volatile SifRpcPkt *)pkt)->client; /* DEBT(FAKE): SIF packet view that steers load order */
+    sd->paddr = pkt->pkt_addr;
+    sd->client = pkt->client;
     sd->fno = pkt->data.call.command;
     sd->size = pkt->data.call.send_size;
     sd->recv = pkt->data.call.recv;
@@ -304,36 +298,25 @@ void _request_call(void *packet, void *context) {
     }
 }
 
-int sceSifCallRpc(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *volatile efarg) { /* volatile: SIF RPC end-callback argument */
+int sceSifCallRpc(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *efarg) { /* volatile: SIF RPC end-callback argument */
     SifRpcPkt *pkt;
     SemaParam sema;
-    s32 rpc_id;
-    void *serve;
 
     pkt = _sceRpcGetPacket(&g_SifRpcState);
     if (pkt == 0) {
         return -1;
     }
-    {
-        /* DEBT(ORDER): fetch the callback argument before the ID and preserve packet store order. */
-        volatile SifClientData *client = cd;
-        volatile SifRpcPkt *request = pkt; /* DEBT(FAKE): SIF packet view that steers load/store order */
-        volatile void *ef = efarg; /* volatile: SIF RPC end-callback argument */
-
-        rpc_id = request->rpc_id;
-        client->end_param = ef;
-        client->pkt = pkt;
-        client->rpc_id = rpc_id;
-        client->end_func = endfunc;
-        request->data.call.command = rpc;
-        request->data.call.send_size = ssize;
-        request->data.call.recv = recv;
-        request->data.call.recv_size = rsize;
-        request->pkt_addr = pkt;
-        serve = client->serve;
-        request->client = cd;
-    }
-    pkt->data.call.server = serve;
+    cd->pkt = pkt;
+    cd->rpc_id = pkt->rpc_id;
+    cd->end_func = endfunc;
+    cd->end_param = efarg;
+    pkt->data.call.command = rpc;
+    pkt->data.call.send_size = ssize;
+    pkt->data.call.recv = recv;
+    pkt->data.call.recv_size = rsize;
+    pkt->pkt_addr = pkt;
+    pkt->client = cd;
+    pkt->data.call.server = cd->serve;
     if (!(mode & 2)) {
         if (send == recv) {
             sceSifWriteBackDCache(send, ssize < rsize ? rsize : ssize);
@@ -367,8 +350,7 @@ int sceSifCallRpc(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
         return -3;
     }
     pkt->data.call.rmode = 1;
-    /* DEBT(CAST): a word load keeps the buffer address after the reply mode store. */
-    if (sceSifSendCmd(SIF_RPC_CALL, pkt, sizeof(*pkt), send, *(s32 *)&cd->buff, ssize) == 0) {
+    if (sceSifSendCmd(SIF_RPC_CALL, pkt, sizeof(*pkt), send, (int)cd->buff, ssize) == 0) {
         DeleteSema(cd->sema);
         _sceRpcFreePacket(pkt);
         return -2;
@@ -433,11 +415,10 @@ void sceSifRegisterRpc(SifServeData *server, u32 command,
     SifServeData *current;
 
     DIntr();
-    /* DEBT(ORDER): clear both links before reading the registered server list. */
-    ((volatile SifServeData *)server)->next = 0;
-    ((volatile SifServeData *)server)->link = 0; /* DEBT(FAKE): queue view that steers store order */
+    server->next = 0;
+    server->link = 0;
     server->command = command;
-    first = ((volatile SifQueueData *)queue)->link; /* DEBT(FAKE): queue view that steers load order */
+    first = queue->link;
     server->func = func;
     server->buff = buffer;
     server->cfunc = cfunc;

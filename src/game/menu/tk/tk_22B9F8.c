@@ -212,9 +212,13 @@ again:
         if (g_TkMn2ArmsRefreshIndex < total) {
             Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
             int id = AtelGetBoundPcId(w);
-            register int ok __asm__("$5") = 0; /* DEBT(REG): keep the eligibility flag in a1 and actor ID in a0. */
+            int ok = 0;
+
             if (w->bindingType == ATEL_BIND_CHARACTER && w->character != 0) {
-                ok = (u32)id < 7;
+                ok = 1;
+                if ((u32)id >= 7) {
+                    ok = 0;
+                }
             }
             if (ok) {
                 *stp = 2;
@@ -235,26 +239,20 @@ again:
     case 3: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         int id = AtelGetBoundPcId(w);
-        if (w->attachmentMask & 1) {
-            if (g_TkMenuEquipCharWeaponIds[id] != TkMenuGetWeapon(id)) {
-                if (w->attachments.bindings.parts.characters[0] != 0) {
-                    TkCh_Dispose(w->attachments.bindings.parts.characters[0]);
-                }
-                ChN_DataDispose(w->attachments.modelIds[0], 0);
-                w->attachments.bindings.parts.characters[0] = 0;
-                w->attachments.modelIds[0] = MsGetSaveChrWeaponModel(id);
-                Ch_DataRead(w->attachments.modelIds[0]);
-                *stp = 4;
-                goto case_4; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
+        if (!(w->attachmentMask & 1) || g_TkMenuEquipCharWeaponIds[id] == TkMenuGetWeapon(id)) {
             st = 6;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        st = 6;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        if (w->attachments.bindings.parts.characters[0] != 0) {
+            TkCh_Dispose(w->attachments.bindings.parts.characters[0]);
+        }
+        ChN_DataDispose(w->attachments.modelIds[0], 0);
+        w->attachments.bindings.parts.characters[0] = 0;
+        w->attachments.modelIds[0] = MsGetSaveChrWeaponModel(id);
+        Ch_DataRead(w->attachments.modelIds[0]);
+        *stp = 4;
     }
-    case 4:
-    case_4: {
+    case 4: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         if (Ch_DataReadSync(w->attachments.modelIds[0]) == 1) {
             break;

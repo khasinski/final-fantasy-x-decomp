@@ -58,17 +58,19 @@ void MenuSummon_StatusWindowCtrl(Task *o)
         *state = 4;
         break;
     case 4:
-        if (n < 0x12) {
-            if (n >= 0xE) {
-                goto skip7; /* DEBT(GOTO): preserve ee-gcc CFG */
+        switch (n) {
+        case 0xE:
+        case 0xF:
+        case 0x10:
+        case 0x11:
+            break;
+        default:
+            if (c & 0x20) {
+                PLAY_SE(0x80000001);
+                *state = 7;
+                return;
             }
         }
-        if (c & 0x20) {
-            PLAY_SE(0x80000001);
-            *state = 7;
-            break;
-        }
-    skip7:
         if (c & 0x40) {
             PLAY_SE(0x80000004);
             *state = 0xF;

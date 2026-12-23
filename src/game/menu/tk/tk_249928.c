@@ -252,7 +252,9 @@ again:
     case 8:
         g_TkMenuMainCursorPlayer = -1;
         *state = 9;
-        goto case9; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 9:
+        *state = 2;
+        break;
     case 10:
         g_TkMenuMainSwapRows[0] = TkMenuGetCurrentPlayerPos();
         g_TkMenuMainSwapRows[1] = -1;
@@ -398,8 +400,6 @@ again:
         if (TkMenuGetDrawShadeRatio() > 0) {
             break;
         }
-    case 9:
-    case9:
         *state = 2;
         break;
     case 35:

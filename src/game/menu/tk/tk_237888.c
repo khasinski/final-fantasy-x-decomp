@@ -160,6 +160,8 @@ void Menu_DrawWeaponAbilities(int x, int y, SaveEquipment *w)
 
 void MenuWShop_DrawCompare(Task *t, int is_buy)
 {
+    int x;
+    int y;
     u8 *buf0;
     u8 *buf1;
     SaveEquipment *cur;
@@ -198,10 +200,9 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
         } else {
             int bx = g_TkMn2WShopComparePlate.rect[0] + 0x1D;
             int by = g_TkMn2WShopComparePlate.rect[1] + 1;
-            register int gx __asm__("$6") = g_TkMn2WShopCompareWeaponOfs[0];
-            register int gy __asm__("$7") = g_TkMn2WShopCompareWeaponOfs[1];
-            int x = gx + bx;
-            int y = gy + by;
+
+            x = g_TkMn2WShopCompareWeaponOfs[0] + bx;
+            y = g_TkMn2WShopCompareWeaponOfs[1] + by;
             TkMn2DrawMesL(x, y, TOMenuGetStatusMes(0x17), 0);
         }
         TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon1Pos[0], g_TkMn2WShopCompareIcon1Pos[1], 0x13);
@@ -215,10 +216,9 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
         } else {
             int bx = g_TkMn2WShopComparePlate.rect[0] + 0x1D;
             int by = g_TkMn2WShopComparePlate.rect[1] + 1;
-            register int gx __asm__("$6") = g_TkMn2WShopCompareWeaponOfs[0];
-            register int gy __asm__("$7") = g_TkMn2WShopCompareWeaponOfs[1];
-            int x = gx + bx;
-            int y = gy + by;
+
+            x = g_TkMn2WShopCompareWeaponOfs[0] + bx;
+            y = g_TkMn2WShopCompareWeaponOfs[1] + by;
             TkMn2DrawMesL(x, y, TOMenuGetStatusMes(0x17), 0);
         }
         TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon1Pos[0], g_TkMn2WShopCompareIcon1Pos[1], 0x13);
@@ -228,26 +228,26 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
 
 int MenuShop_WeaponPrice(SaveEquipment *w)
 {
-    register int sum __asm__("$18") = 0; /* DEBT(REG): ee-gcc permutes s0/s1/s3/s4 */
-    int i = 0;
-    register int empty __asm__("$16") = w->slots; /* DEBT(REG): keep the empty slot count in s0 across ability lookups. */
-    int slots = empty;
+    int empty = w->slots;
+    int slots = w->slots;
+    int sum = 0;
+    int i;
     int price;
 
-    if (empty != 0) {
-        do {
-            u16 abil = w->abilities[i];
+    for (i = 0; i < slots; i++) {
+        u16 abil = w->abilities[i];
 
-            if (abil != 0xFF && abil != 0) {
-                ShopPrice *e = TkMn2GetExcelData(abil & 0xFFF, g_MenuWShopAbilityPriceTable);
+        if (abil != 0xFF && abil != 0) {
+            ShopPrice *e = TkMn2GetExcelData(abil & 0xFFF, g_MenuWShopAbilityPriceTable);
 
-                empty--;
-                sum += e->gil;
-            }
-            i++;
-        } while (i < slots);
+            empty--;
+            sum += e->gil;
+        }
     }
-    price = AbmapScaledLevelValue(sum, slots, empty < 0 ? 0 : empty);
+    if (empty < 0) {
+        empty = 0;
+    }
+    price = AbmapScaledLevelValue(sum, slots, empty);
     price = (price * Get_g_AtelShopRatio()) / 100;
     if (price == 0) {
         price = 1;
@@ -257,25 +257,22 @@ int MenuShop_WeaponPrice(SaveEquipment *w)
 
 int MenuShop_WeaponSellPrice(SaveEquipment *w)
 {
-    register int sum __asm__("$18") = 0; /* DEBT(REG): ee-gcc permutes s0/s1/s3/s4 (same as MenuShop_WeaponPrice) */
-    int i = 0;
-    int empty = w->slots;
-    int slots = empty;
+    int slots = w->slots;
+    int empty = slots;
+    int sum = 0;
+    int i;
     int price;
     int flags;
 
-    if (empty != 0) {
-        do {
-            u16 abil = w->abilities[i];
+    for (i = 0; i < slots; i++) {
+        u16 abil = w->abilities[i];
 
-            if (abil != 0xFF && abil != 0) {
-                ShopPrice *e = TkMn2GetExcelData(abil & 0xFFF, g_MenuWShopAbilityPriceTable);
+        if (abil != 0xFF && abil != 0) {
+            ShopPrice *e = TkMn2GetExcelData(abil & 0xFFF, g_MenuWShopAbilityPriceTable);
 
-                empty--;
-                sum += e->gil;
-            }
-            i++;
-        } while (i < slots);
+            empty--;
+            sum += e->gil;
+        }
     }
     empty = AbmapScaledLevelValue(sum, slots, empty < 0 ? 0 : empty);
     price = NkzGetWeaponSellPrice(g_TkMenuWShopShopId, empty);
