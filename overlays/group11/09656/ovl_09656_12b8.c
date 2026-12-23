@@ -17,7 +17,7 @@ extern void func_01B01628(void);
 #define COPY_VEC(dst, src) \
     MMI_COPY_VEC_A3(dst, src)
 
-void func_01B012B8(void) {
+void dark_hellfire_init_arena_layout(void) {
     float v0[4];
     float v1[4];
     float v2[4];

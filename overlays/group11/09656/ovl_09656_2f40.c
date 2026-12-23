@@ -20,7 +20,7 @@ extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_motion_seq_end(void *, s32);
 extern void effect_set_other_allies_visible(s32);
 
-void func_01B02F40(void) {
+void dark_hellfire_targets_hit_start(void) {
     float v[4];
     ParticleModel *obj = D_01B0A988->targetModels;
     s32 i;

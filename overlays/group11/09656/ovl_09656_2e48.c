@@ -8,7 +8,7 @@ void effect_task_free(P8Task *a0);
 void particle_mgr_free(void *a0, void *a1);
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 
-void func_01B02E48(void)
+void dark_hellfire_slab_emitter_stop(void)
 {
     ParticleScene9607 *s1 = D_01B0A988;
 
@@ -20,7 +20,7 @@ void func_01B02E48(void)
     particle_mgr_free(D_01B0A860, &s1->model);
 }
 
-void func_01B02EA8(void)
+void dark_hellfire_short_ground_flame_start(void)
 {
     ParticleScene9607 *s0 = D_01B0A988;
     ParticleModel *model = &s0->sourceModel;
