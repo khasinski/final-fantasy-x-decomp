@@ -34,7 +34,7 @@ void timed_effect_ring_update(void *);
 int timed_effect_ring_end(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
-int func_01B019D0(int a0)
+int macalania_spring2_effect_init(int a0)
 {
     u8 *mem;
 
@@ -85,7 +85,7 @@ int func_01B01B30(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B01BF0(void)
+int macalania_spring2_effect_update(void)
 {
     if (D_01B00640 == 0) {
         return 0;

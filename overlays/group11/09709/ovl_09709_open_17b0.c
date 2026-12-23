@@ -15,7 +15,7 @@ void chr_get_elem_mtx_normalized(void *, int, float (*)[4]);
 void mtx_look_dir(float (*)[4], float *);
 void mtx_make_scale_uniform(float (*)[4], float);
 
-int func_01B017B0(Slot80 *p)
+int macalania_spring2_swimmove_init(Slot80 *p)
 {
     func_01B02170(D_01B02620, D_01B00A90);
     g_PppCurrentHeapMgr = &D_01B00658;
@@ -33,7 +33,7 @@ int func_01B017B0(Slot80 *p)
     return 1;
 }
 
-int func_01B01860(Slot80 *p)
+int macalania_spring2_swimmove_update(Slot80 *p)
 {
     float m0[4][4];
     float m1[4][4];

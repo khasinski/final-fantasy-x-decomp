@@ -140,7 +140,7 @@
       "D_01B00658": "0x01B00658",
       "D_01B00A90": "0x01B00A90",
       "D_01B02508": "0x01B02508",
-      "func_01B00BB8": "0x01B00BB8",
+      "lake_build_surface_mtx_bone": "0x01B00BB8",
       "chr_get_elem_mtx_normalized": "0x01B01D08",
       "mtx_make_scale_uniform": "0x01B01E08",
       "mtx_look_dir": "0x01B01E98",
@@ -180,7 +180,7 @@
       "D_01B00A90": "0x01B00A90",
       "D_01B00A94": "0x01B00A94",
       "D_01B02568": "0x01B02568",
-      "func_01B00BB8": "0x01B00BB8",
+      "lake_build_surface_mtx_bone": "0x01B00BB8",
       "func_01B02170": "0x01B02170"
     }
   },
@@ -203,7 +203,7 @@
       "D_01B00A94": "0x01B00A94",
       "D_01B00A98": "0x01B00A98",
       "D_01B02598": "0x01B02598",
-      "func_01B00BB8": "0x01B00BB8",
+      "lake_build_surface_mtx_bone": "0x01B00BB8",
       "func_01B02170": "0x01B02170"
     }
   },

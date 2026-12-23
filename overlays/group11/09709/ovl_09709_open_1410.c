@@ -11,7 +11,7 @@ int func_01B02170(char *, ...);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int func_01B01410(Slot80 *p)
+int macalania_spring2_head_splash_init(Slot80 *p)
 {
     func_01B02170(D_01B025C8, D_01B00A90);
     g_PppCurrentHeapMgr = &D_01B00658;

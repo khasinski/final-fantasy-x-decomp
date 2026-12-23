@@ -3082,3 +3082,27 @@ overlays/group11/09708/ovl_09708_open_1a58.c	func_01B01B08	macalania_spring1_rip
 overlays/group11/09708/ovl_09708_simple5.c	func_01B01C00	macalania_spring1_ripple_close	Logs s1_hamon_close and frees primary water ripple PObject
 overlays/group11/09708/ovl_09708_open_1c50.c	func_01B01C50	macalania_spring1_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Tidus and PC_Yuna for 09708
 overlays/group11/09708/ovl_09708_open_1e88.c	func_01B01E88	macalania_spring1_effect_update	Main frame loop stepping 09708 Macalania Spring TtRings under Atel flags
+overlays/group11/09709/ovl_09709_open_0bb8.c	func_01B00BB8	lake_build_surface_mtx_bone	Builds horizontal water-surface ripple matrix from specified character bone at height y with uniform scale s
+overlays/group11/09709/ovl_09709_open_0bb8.c	func_01B00C58	macalania_spring2_hand_splash_init	Logs s1_splash_hand_init and starts hand splash PPP part 11
+overlays/group11/09709/ovl_09709_part_0d30.c	func_01B00D30	macalania_spring2_hand_splash_update	Steps hand splash PPP slot paired with s1_splash_hand_close
+overlays/group11/09709/ovl_09709_part_0d30.c	func_01B00DB8	macalania_spring2_hand_splash_close	Logs s1_splash_hand_close and frees hand splash PObject
+overlays/group11/09709/ovl_09709_open_0e08.c	func_01B00E08	macalania_spring2_rise_splash_init	Logs s1_splash_rise_init and starts surfacing splash PPP part
+overlays/group11/09709/ovl_09709_part_0ee0.c	func_01B00EE0	macalania_spring2_rise_splash_update	Steps surfacing splash PPP slot paired with s1_splash_rise_close
+overlays/group11/09709/ovl_09709_part_0ee0.c	func_01B00F68	macalania_spring2_rise_splash_close	Logs s1_splash_rise_close and frees surfacing splash PObject
+overlays/group11/09709/ovl_09709_open_0fb8.c	func_01B00FB8	lake_ripple_light_init	shared/func_01B01378_09708.inc.c: logs s1_hamonlight_init and starts water ripple light PPP part 5
+overlays/group11/09709/ovl_09709_open_0fb8.c	func_01B01068	macalania_spring2_ripple_light_update	Builds bone-0x74 water surface matrix and steps ripple light PPP slot
+overlays/group11/09709/ovl_09709_free_1160.c	func_01B01160	macalania_spring2_ripple_light_close	Logs s1_hamonlight_close and frees ripple light PObject
+overlays/group11/09709/ovl_09709_open_11b0.c	func_01B011B0	macalania_spring2_ripple_init	Logs s1_hamon_init and starts water ripple PPP part
+overlays/group11/09709/ovl_09709_open_11b0.c	func_01B01288	macalania_spring2_ripple_update	Builds Tidus/Yuna water surface ripple matrix and steps PPP slot
+overlays/group11/09709/ovl_09709_free_13c0.c	func_01B013C0	macalania_spring2_ripple_close	Logs s1_hamon_close and frees water ripple PObject
+overlays/group11/09709/ovl_09709_open_1410.c	func_01B01410	macalania_spring2_head_splash_init	Logs s1_splash_head_init and starts head splash PPP part
+overlays/group11/09709/ovl_09709_part_14e8.c	func_01B014E8	macalania_spring2_head_splash_update	Steps head splash PPP slot paired with s1_splash_head_close
+overlays/group11/09709/ovl_09709_part_14e8.c	func_01B01570	macalania_spring2_head_splash_close	Logs s1_splash_head_close and frees head splash PObject
+overlays/group11/09709/ovl_09709_open_15c0.c	func_01B015C0	macalania_spring2_swim_init	Logs s1_swim_init and starts swimming wake PPP part
+overlays/group11/09709/ovl_09709_open_15c0.c	func_01B01670	macalania_spring2_swim_update	Tracks character bone 7 and steps swimming wake PPP slot
+overlays/group11/09709/ovl_09709_free_1760.c	func_01B01760	macalania_spring2_swim_close	Logs s1_swim_close and frees swimming wake PObject
+overlays/group11/09709/ovl_09709_open_17b0.c	func_01B017B0	macalania_spring2_swimmove_init	Logs s1_swimmove_init and starts swim-motion surface wake PPP part
+overlays/group11/09709/ovl_09709_open_17b0.c	func_01B01860	macalania_spring2_swimmove_update	Builds swim-motion surface matrix and steps PPP slot
+overlays/group11/09709/ovl_09709_free_1980.c	func_01B01980	macalania_spring2_swimmove_close	Logs s1_swimmove_close and frees swim-motion wake PObject
+overlays/group11/09709/ovl_09709_open_19d0.c	func_01B019D0	macalania_spring2_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Tidus and PC_Yuna for 09709
+overlays/group11/09709/ovl_09709_open_19d0.c	func_01B01BF0	macalania_spring2_effect_update	Main frame loop stepping 09709 Macalania Spring TtRings under Atel flags

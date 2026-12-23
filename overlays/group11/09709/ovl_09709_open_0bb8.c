@@ -12,7 +12,7 @@ void mtx_look_dir(float (*)[4], float *);
 void mtx_make_scale_uniform(float (*)[4], float);
 int func_01B02170(char *, ...);
 
-void func_01B00BB8(float (*out)[4], void *chr, int bone, float y, float s)
+void lake_build_surface_mtx_bone(float (*out)[4], void *chr, int bone, float y, float s)
 {
     float m0[4][4];
     float m1[4][4];
@@ -29,7 +29,7 @@ void func_01B00BB8(float (*out)[4], void *chr, int bone, float y, float s)
     sceVu0MulMatrix(out, m0, m2);
 }
 
-int func_01B00C58(Slot80 *p)
+int macalania_spring2_hand_splash_init(Slot80 *p)
 {
     func_01B02170(D_01B02508, D_01B00A90);
     g_PppCurrentHeapMgr = &D_01B00658;
