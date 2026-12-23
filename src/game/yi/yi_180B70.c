@@ -284,22 +284,23 @@ s32 yiExecVIFpacket(YiVifCtx *ctx, u32 *packet, u32 len)
         if ((cmd & 0x60) == 0x60) {
             cmd = 0x60;
         }
+        /* Only MSCAL, MSCALF and MSCNT end the packet scan. */
         switch (cmd) {
         case 0x00:
         case 0x06:
         case 0x10:
         case 0x11:
         case 0x13:
-            break;
+            continue;
         case 0x01:
             ctx->wl = code.s.imm >> 8;
             ctx->cl = code.c.cl;
-            break;
+            continue;
         case 0x02:
             ctx->offset = code.s.imm & 0x3FF;
             ctx->stat.f.dbf = 0;
             ctx->tops = ctx->base;
-            break;
+            continue;
         case 0x03:
             {
                 u32 v = code.s.imm & 0x3FF;
@@ -307,16 +308,16 @@ s32 yiExecVIFpacket(YiVifCtx *ctx, u32 *packet, u32 len)
                 ctx->stat.f.dbf = 0;
                 ctx->tops = v;
             }
-            break;
+            continue;
         case 0x04:
             ctx->tops = code.s.imm & 0x3FF;
-            break;
+            continue;
         case 0x05:
             ctx->mode = code.s.imm & 3;
-            break;
+            continue;
         case 0x07:
             ctx->mark = code.s.imm;
-            break;
+            continue;
         case 0x14:
         case 0x15:
         case 0x17:
@@ -328,38 +329,38 @@ s32 yiExecVIFpacket(YiVifCtx *ctx, u32 *packet, u32 len)
                 ctx->tops = ctx->base + ctx->offset;
                 ctx->stat.f.dbf = 1;
             }
-            goto end; /* DEBT(GOTO): preserve ee-gcc CFG */
+            break;
         case 0x20:
             ctx->mask = *p++;
-            break;
+            continue;
         case 0x30:
             for (i = 0; i < 4; i++) {
                 ctx->row[i] = *p++;
             }
-            break;
+            continue;
         case 0x31:
             for (i = 0; i < 4; i++) {
                 ctx->col[i] = *p++;
             }
-            break;
+            continue;
         case 0x4A:
             for (i = 0; i < code.s.num; i++) {
                 p += 2;
             }
-            break;
+            continue;
         case 0x50:
         case 0x51:
             p += code.s.imm * 4;
-            break;
+            continue;
         case 0x60:
             p += yiExecVIFpacketUNPACK(ctx, p, &code);
-            break;
+            continue;
         default:
             BREAK();
-            break;
+            continue;
         }
+        break;
     }
-end:
     return p - packet;
 }
 
