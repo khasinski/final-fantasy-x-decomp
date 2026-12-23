@@ -48,7 +48,7 @@ typedef struct {
 struct Chr;
 struct Chr;
 
-void func_01B0CE90(NodeCE90 **a0)
+void EgoChrOvr_mark_done(NodeCE90 **a0)
 {
     (*a0)->fA4 |= 0x10;
 }
@@ -64,7 +64,7 @@ void func_01B0CEA8(MsgCEA8 *a0)
     n->f88 = a0->f10;
 }
 
-int func_01B0CEE0(MsgCEE0 *a0)
+int EgoChrOvr_build_mdc(MsgCEE0 *a0)
 {
     NodeCE90 *s2 = a0->node;
     void *s1 = s2->p68->p58;

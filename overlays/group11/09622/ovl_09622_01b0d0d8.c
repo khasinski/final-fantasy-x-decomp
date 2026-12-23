@@ -40,7 +40,7 @@ typedef struct ArgD0D8 {
 
 extern EgoClass D_01B0A770; /* EgoChrOvr */
 
-void func_01B0D0D8(ArgD0D8 *a0)
+void EgoChrOvr_init(ArgD0D8 *a0)
 {
     EgoChrOvr *s0 = a0->node;
     EgoChrOvr *parent = a0->parent;

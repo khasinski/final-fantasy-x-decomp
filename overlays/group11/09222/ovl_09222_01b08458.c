@@ -36,7 +36,7 @@ typedef struct {
 
 extern void EgoNode_attach(Msg8458 *);
 extern void vu0_vec3_sub(float *, void *, u8 *);
-extern float func_01B08A00(float *);
+extern float vu0_vec3_length_xz(float *);
 extern float ego_vec_angle_xz(float *);
 extern int func_01B07FD8(void *, float, float, float, float *);
 
@@ -55,7 +55,7 @@ void func_01B08458(register Msg8458 *s0)
 
     EgoNode_attach(s0);
     vu0_vec3_sub(v70, s0->p08, p + 0x20);
-    st.f0C = func_01B08A00(v70);
+    st.f0C = vu0_vec3_length_xz(v70);
     st.f14 = -ego_vec_angle_xz(v70);
     st.f00 = 5.0f;
 

@@ -21,7 +21,7 @@ typedef struct {
     u16 h0E;
 } Arg7960;
 
-void func_01B07960(Arg7960 *a)
+void EgoRing_init(Arg7960 *a)
 {
     u16 h0E;
     EgoAttachNode(&a->obj->node, a->parent, &g_vt_7960);

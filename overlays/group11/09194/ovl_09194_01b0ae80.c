@@ -18,8 +18,8 @@ extern float D_01B00688;
 extern float Ch_GetScaleX(void *);
 extern float Ch_GetDataScale(void *);
 extern TrailModelTrace func_01B0A998;
-extern void func_01B0B430(TrailReservation *);
-extern void func_01B0B508(TrailQuery *);
+extern void EgoRing_reserve_full_wrap(TrailReservation *);
+extern void EgoRing_get_spans(TrailQuery *);
 extern void func_01B0C730(void *);
 extern void func_01B127C8(EgoIter *);
 
@@ -248,7 +248,7 @@ void func_01B0AE80(EgoIter *visit)
                         }
                         }
                     }
-                    func_01B0B430(&trail_frame(&frame)->reservation);
+                    EgoRing_reserve_full_wrap(&trail_frame(&frame)->reservation);
                     sceVu0CopyVector(frame.reservation.points[0], trail_frame(&frame)->point);
                     {
                         u8 *dest = (u8 *)(trail_frame(&frame)->delta);
@@ -282,7 +282,7 @@ void func_01B0AE80(EgoIter *visit)
 
                 if (D_01B00040 == 0) {
                     frame.message.query.ring = &trail->ring;
-                    func_01B0B508(&trail_frame(&frame)->message.query);
+                    EgoRing_get_spans(&trail_frame(&frame)->message.query);
                     fadeTrail(&frame.message.query);
 
                     if (D_01B00040 == 0) {

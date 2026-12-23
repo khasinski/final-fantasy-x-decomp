@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-float ovl_09222_01b08a00(register void *a0)
+float vu0_vec3_length_xz(register void *a0)
 {
     float ret;
     int v0;

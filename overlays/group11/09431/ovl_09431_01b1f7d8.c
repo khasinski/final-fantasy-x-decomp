@@ -52,7 +52,7 @@ typedef struct {
 extern u8 D_01B2E100[];
 extern void *D_01B00048;
 extern Matrix D_01B00980, D_01B00AB0, D_01B00A30;
-extern void func_01B1F758(TrailQuery *);
+extern void EgoRing_get_spans(TrailQuery *);
 struct OpMdDrawReq;
 extern void *op1_md_draw(void *a, struct OpMdDrawReq *req);
 /* DEBT(TYPE): Pinned caller-saved registers ($2..$7) carry both addresses and
@@ -116,7 +116,7 @@ void func_01B1F7D8(void *arg)
     if (trail->count < 2)
         return;
     q.ring = trail;
-    func_01B1F758(&q);
+    EgoRing_get_spans(&q);
     {
         void *m980 = D_01B00980;
         /* DEBT(ORDER): each matrix call needs a separate copy of m980

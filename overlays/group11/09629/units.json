@@ -217,7 +217,7 @@
     "functions": 1,
     "discovered_code_bytes": 492,
     "syms": {
-      "func_01B04748": "0x01B04748",
+      "EgoChrOvr_mark_done": "0x01B04748",
       "EgoListItm_unlink": "0x01B0D0F8"
     }
   },
@@ -264,8 +264,8 @@
       "g_sym_0a20": "0x01B00A20",
       "g_sym_0a58": "0x01B00A58",
       "g_sym_33b8": "0x01B033B8",
-      "func_01B04798": "0x01B04798",
-      "func_01B04990": "0x01B04990",
+      "EgoChrOvr_build_mdc": "0x01B04798",
+      "EgoChrOvr_init": "0x01B04990",
       "EgoTask_init": "0x01B0D050",
       "EgoTaskTag_push_back": "0x01B0D458"
     }

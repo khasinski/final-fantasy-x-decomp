@@ -23,7 +23,7 @@ extern s32 op_oef2_tex_clut_cue_check(s32);
 extern void EgoTaskTag_run_tasks(void *);
 extern void EgoCtrl_visit(Ctx9FA8 *);
 
-s32 ovl_09196_01b09fa8(void) {
+s32 ego_effect_wait_ready_and_step(void) {
     Ctx9FA8 ctx;
     void *m1[1];
 

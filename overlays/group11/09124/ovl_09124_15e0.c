@@ -18,7 +18,7 @@ extern u8 g_ovl_dat_9c0[];
 extern u8 g_ovl_dat_1b90bb0[];
 extern u8 g_ovl_dat_1d90bb0[];
 
-int ovl_09124_15e0(void) {
+int ego_effect_init_with_stream_2m(void) {
     void *m0[2];
     void *m1;
     ego_targets_init_battle();

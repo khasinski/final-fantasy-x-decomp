@@ -41,7 +41,7 @@ struct Oef2Hdr;
 extern void ego_targets_init_battle(void);
 extern void func_01B01EF8(void);
 extern void func_01B02580(void);
-extern void func_01B02690(void);
+extern void ego_effect_start_task_clear_frame(void);
 extern void func_01B031B8(void *);
 extern void func_01B03D10(void *);
 extern void func_01B03FE8(void *);
@@ -196,6 +196,6 @@ int ovl_09222_26f0(void)
     op_oef2_stream_cue(op_oef2_a_get(scene->resource, 6, 2), 0, 2);
     func_01B01EF8();
     func_01B02580();
-    func_01B02690();
+    ego_effect_start_task_clear_frame();
     return 0;
 }

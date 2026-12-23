@@ -26,7 +26,7 @@ extern struct HeapMgr D_01B192B0;
 extern void *D_01B192DC;
 
 extern int ego_chr_is_flying(int);
-extern void func_01B0F8D8(EgoTgtsInit64 *);
+extern void EgoTgts64_init_random(EgoTgtsInit64 *);
 extern void func_01B10BE8(void *);
 extern void func_01B13C28(void *);
 extern void func_01B14DB0(EgoStdMatInit *);
@@ -58,7 +58,7 @@ void func_01B0F158(EgoGroupCallback *arg)
         msg.grp.sourceId = D_01B0048C;
         msg.grp.context = 0;
         msg.grp.flags = 1;
-        func_01B0F8D8(&msg.grp);
+        EgoTgts64_init_random(&msg.grp);
         eff->state = 10;
         /* fallthrough */
     case 10:

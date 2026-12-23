@@ -1,6 +1,6 @@
 #include "../../trail_ring.h"
 
-void func_01B08310(TrailQuery *query)
+void EgoRing_get_spans(TrailQuery *query)
 {
     TrailRing *ring = query->ring;
     u8 *buf = ring->buf;

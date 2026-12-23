@@ -63,7 +63,7 @@ void func_01B12198(Ovl09194Arg *);
 void ego_vec3_add(void *, void *, void *);
 void sceVu0MulVector(void *, void *, void *);
 
-void func_01B11C40(register Ovl09194Arg *arg)
+void EgoChrMat_visit(register Ovl09194Arg *arg)
 {
     Ovl09194Node *node = arg->node;
     Ovl09194Node *parent = node->v120.s.parent;

@@ -32,7 +32,7 @@ typedef struct {
 } SampleRequest_09431;
 extern void (*D_01B19C80)(void *, void *);
 extern void func_01B28D48(Visit_09431 *);
-extern void func_01B1F680(SampleRequest_09431 *);
+extern void EgoRing_reserve_full_wrap(SampleRequest_09431 *);
 
 static __inline__ void update_ring_samples(Visit_09431 *ctx)
 {
@@ -69,7 +69,7 @@ static __inline__ void update_ring_samples(Visit_09431 *ctx)
         if (ring->active && !D_01B00040 && ring->enabled) {
             request.node = ring;
             request.count = 4;
-            func_01B1F680(&request);
+            EgoRing_reserve_full_wrap(&request);
             sceVu0ScaleVector(step, ring->velocity, 1.0f / request.count);
             delta[0] = ring->spin[0] / request.count;
             delta[1] = ring->spin[1] / request.count;

@@ -35,7 +35,7 @@ static __inline__ void call_9f60(void *a0)
     EgoTaskTag_init(m);
 }
 
-int func_01B01530(void)
+int ego_effect_init_with_stream_1m(void)
 {
     void *m0[2];
 

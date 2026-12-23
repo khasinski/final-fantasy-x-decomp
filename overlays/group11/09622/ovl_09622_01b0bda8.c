@@ -1,7 +1,7 @@
 #include "p6_fade_model.h"
 
 extern void func_01B0E820(EgoFadeScale *msg);
-extern void func_01B0CE90(void *msg);
+extern void EgoChrOvr_mark_done(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
 void ovl_09622_01b0bda8(EgoFadeTask *a0)
@@ -52,7 +52,7 @@ retry:
             break;
         case 10:
             msg[0] = &s0->draw;
-            func_01B0CE90(&msg[0]);
+            EgoChrOvr_mark_done(&msg[0]);
             s0->timer = 2;
             s0->state++;
             /* fallthrough */

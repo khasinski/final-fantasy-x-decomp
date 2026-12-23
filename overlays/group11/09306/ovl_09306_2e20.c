@@ -33,7 +33,7 @@ struct Ctx2E20 {
     u8 unk05;
 };
 
-void func_01B02E20(Ctx2E20 *ctx) {
+void EgoMoveVec_visit(Ctx2E20 *ctx) {
     float tmp[4];
     Ctx2E20 sub;
     EgoMoveVec *n = ctx->node;

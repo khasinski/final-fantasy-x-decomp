@@ -33,7 +33,7 @@ typedef struct {
     u8 *pC;
 } QueryF000;
 
-extern void g_fn_1f758(void *);
+extern void EgoRing_get_spans(void *);
 extern void g_fn_1f1c0(void *);
 
 void func_01B1F000(MsgF000 *a0)
@@ -65,7 +65,7 @@ void func_01B1F000(MsgF000 *a0)
         m1.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m1);
 
         m0.p0 = s0->p30;
-        g_fn_1f758(&m0);
+        EgoRing_get_spans(&m0);
         if (m0.h4 == 0) {
             m2[0] = s0->p30;
             m2[1] = s0->v20;

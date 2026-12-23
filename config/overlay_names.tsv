@@ -1397,3 +1397,29 @@ overlays/group11/09419/ovl_09419_more200_b_debug.c	func_01B03348	vec3_normalize_
 overlays/group11/09664/ovl_09664_p6_29d8.c	ovl_09664_p6_29d8	ego_multi_hit_strike_cleanup_task	Multi-hit Ego Mix strike task waiting for particle done bit (ctx+264 & 4), detaching 4 Ego nodes, unlinking itself, and setting state 255
 overlays/group11/09664/ovl_09664_p6_2d50.c	ovl_09664_p6_2d50	ego_multi_hit_director_task	Multi-hit Ego Mix director task querying MsGetDamageInfo hit counts, fading BG via EgoBgVal, spawning weighted-random strikes across 5 slots, and unlinking
 overlays/group11/09665/ovl_09665_p6_2848.c	ovl_09665_p6_2848	ego_multi_hit_strike_damage_task_05s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.5s, then waiting for done bit (ctx+264 & 4), tearing down 4 Ego nodes, and unlinking
+overlays/group11/09047/ovl_09047_p6_f8e0.c	func_01B0F8E0	EgoTgts64_init_random	Initializes 64-slot EgoTgts node via MsGetTargetRandomList and attaches each EgoChr slot
+overlays/group11/09124/ovl_09124_15e0.c	ovl_09124_15e0	ego_effect_init_with_stream_2m	Initializes Ego battle scene without chr nodes using 0x200000 PPP heap and OEF2 tex/sound/stream cues
+overlays/group11/09125/ovl_09125_1530.c	func_01B01530	ego_effect_init_with_stream_1m	Initializes Ego battle scene without chr nodes using 0x100000 PPP heap and OEF2 tex/sound/stream cues
+overlays/group11/09141/ovl_09141_19e8.c	func_01B019E8	ego_effect_init_with_stream	Identical body to 09127 ego_effect_init_with_stream: sets up chr pos/ang/scale/mat nodes, 0x200000 PPP heap, and OEF2 tex/sound/stream cues
+overlays/group11/09194/ovl_09194_01b077b8.c	ovl_09194_01b077b8	ego_effect_wait_ready_and_step	Polls OEF2 cue/tex/sound ready -> MsEffectReady, calls func_002B37A0, advances tick, runs EgoTaskTag_run_tasks and two EgoCtrl_visit trees
+overlays/group11/09196/ovl_09196_01b09fa8.c	ovl_09196_01b09fa8	ego_effect_wait_ready_and_step	Identical body to 09194 ego_effect_wait_ready_and_step
+overlays/group11/09197/ovl_09197_9e20.c	func_01B09E20	ego_effect_wait_ready_hooked	Polls OEF2 cue/tex/sound ready -> MsEffectReady and calls timing hook func_002B37A0 without stepping tasks
+overlays/group11/09194/ovl_09194_01b07f40.c	ovl_09194_01b07f40	EgoRing_visit_children	EgoRing short child visitor calling EgoVisitShortChildren
+overlays/group11/09194/ovl_09194_01b07f40.c	ovl_09194_01b07fd0	EgoRing_append_child	Appends child EgoNode to tail of parent list via EgoAppendChild
+overlays/group11/09194/ovl_09194_01b07f40.c	ovl_09194_01b08008	EgoRing_detach	Detaches EgoNode from parent list via EgoDetachChild
+overlays/group11/09194/ovl_09194_01b07f40.c	ovl_09194_01b08070	EgoRing_init	Initializes EgoRing node with g_vtbl_7f40 (EgoRing), capacity, storage, stride, and zeroes read/used/write indices
+overlays/group11/09194/ovl_09194_01b08310.c	func_01B08310	EgoRing_get_spans	Computes 1 or 2 contiguous read spans (points[0..1], count[0..1]) for a TrailRing circular buffer
+overlays/group11/09194/ovl_09194_01b0b430.c	ovl_09194_01b0b430	EgoRing_reserve_full_wrap	Identical body to EgoRing_reserve_full_wrap: reserves requested slots in TrailRing reporting remaining capacity on wrap
+overlays/group11/09194/ovl_09194_01b11b58.c	func_01B11B58	EgoChrMat_init	EgoChrMat constructor (same 3 containers as EgoChrMat in docs/ego-methods.tsv): initializes base matrix node and binds pos/rot/scale/parent nodes
+overlays/group11/09194/ovl_09194_01b11c40.c	func_01B11C40	EgoChrMat_visit	EgoChrMat::visit (same 3 containers as EgoChrMat): visits pos/rot/scale/parent nodes, applies character scale (w*0.001f), and builds world/local matrices
+overlays/group11/09199/ovl_09199_01b0dc20.c	func_01B0DC20	EgoThLine_init	Initializes EgoThLine node with g_vt_dc20 (EgoThLine), links into parent, stores tracked particle, sets position.w=1.0f and flags=0
+overlays/group11/09222/ovl_09222_2690.c	ovl_09222_2690	ego_effect_start_task_clear_frame	Identical body to ego_effect_start_task_clear_frame: initializes EgoTask, pushes onto EgoTaskTag, and zeroes frame counter
+overlays/group11/09222/ovl_09222_01b08a00.c	ovl_09222_01b08a00	vu0_vec3_length_xz	Computes XZ-plane Euclidean length via OVL_LENGTH_XZ
+overlays/group11/09245/ovl_09245_01b045b8.c	func_01B045B8	EgoShake_visit	EgoShake::visit (docs/ego-methods.tsv): visits children and updates screen shake offset
+overlays/group11/09306/ovl_09306_2e20.c	func_01B02E20	EgoMoveVec_visit	EgoMoveVec::visit (docs/ego-methods.tsv): visits children and advances moving vector node
+overlays/group11/09386/ovl_09386_3b00.c	ovl_09386_3b00	ego_effect_init_512k	Initializes Ego battle scene without chr nodes using 0x80000 PPP heap and OEF2 tex/sound cues
+overlays/group11/09622/ovl_09622_01b0ce90.c	func_01B0CE90	EgoChrOvr_mark_done	Sets (*a0)->fA4 |= 0x10 so next EgoChrOvr_visit detaches and tears down the character overlay node
+overlays/group11/09622/ovl_09622_01b0ce90.c	func_01B0CEE0	EgoChrOvr_build_mdc	Sets Ch_TextureSetImageBase/ClutBase from EgoChrOvr->p70, builds MDC via op_mdc_all_make(_delhide), and restores texture bases
+overlays/group11/09622/ovl_09622_01b0d0d8.c	func_01B0D0D8	EgoChrOvr_init	Initializes EgoChrOvr node with D_01B0A770 (EgoChrOvr), sets identity mat20, binds chr/mtx/tex pointers, and sets default color/flags
+overlays/group11/09647/ovl_09647_01b077a8.c	func_01B077A8	EgoTbl_init	Initializes EgoTbl node with g_vt_77a8 (EgoTbl), links into parent, and stores buffer pointer/capacity/stride
+overlays/group11/09647/ovl_09647_01b07960.c	func_01B07960	EgoRing_init	Initializes EgoRing node with g_vt_7960 (EgoRing), links into parent, stores buffer/capacity/stride, and zeroes indices

@@ -1,6 +1,6 @@
 #include "../../trail_ring.h"
 
-void ovl_09194_01b0b430(TrailReservation *request) {
+void EgoRing_reserve_full_wrap(TrailReservation *request) {
     TrailRing *r = request->ring;
     u16 req = request->requested;
     s32 cap = r->max;

@@ -1,7 +1,7 @@
 #include "p6_fade_model.h"
 
 extern void func_01B0E858(void *);
-extern void func_01B0CEC8(void *);
+extern void EgoChrOvr_mark_done(void *);
 extern void EgoListItm_unlink(void *);
 
 void func_01B0BD88(EgoFadeTask *s1) {
@@ -51,7 +51,7 @@ loop:
         break;
     case 10:
         m0[0] = &s0->draw;
-        func_01B0CEC8(m0);
+        EgoChrOvr_mark_done(m0);
         s0->timer = 2;
         s0->state += 1;
     case 11:

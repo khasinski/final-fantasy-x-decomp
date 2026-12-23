@@ -6,7 +6,7 @@ extern int D_01B006E4;
 
 extern int op_oef2_tex_clut_cue_check(int);
 
-int func_01B09E20(void)
+int ego_effect_wait_ready_hooked(void)
 {
     for (;;) {
         switch (D_01B00044) {

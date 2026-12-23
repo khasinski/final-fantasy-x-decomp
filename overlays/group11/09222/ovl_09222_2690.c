@@ -14,7 +14,7 @@ extern u8 D_01B02588[];
 extern void EgoTask_init(Arg12 *);
 extern void EgoTaskTag_push_back(Arg12 *);
 
-void ovl_09222_2690(void)
+void ego_effect_start_task_clear_frame(void)
 {
     Arg12 arg;
 

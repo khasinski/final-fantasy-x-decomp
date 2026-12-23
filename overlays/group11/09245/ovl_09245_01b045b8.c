@@ -31,7 +31,7 @@ extern void MsScreenOffset(float, float);
 extern void EgoNode_detach(void *);
 extern void effect_clear_screen_offset(void *);
 
-void func_01B045B8(Msg45B8 *a0)
+void EgoShake_visit(Msg45B8 *a0)
 {
     void *m0;
     void *m1;

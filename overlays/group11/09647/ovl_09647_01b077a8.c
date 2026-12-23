@@ -18,7 +18,7 @@ typedef struct {
     u16 h0E;
 } Arg77A8;
 
-void func_01B077A8(Arg77A8 *a)
+void EgoTbl_init(Arg77A8 *a)
 {
     EgoAttachNode(&a->obj->node, a->parent, &g_vt_77a8);
     a->obj->h20 = a->h0C;

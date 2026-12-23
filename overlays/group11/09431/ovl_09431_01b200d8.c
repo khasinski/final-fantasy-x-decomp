@@ -48,7 +48,7 @@ extern float D_01B00A70[16];
 
 extern void func_01B1F340(Visit_09431_01b200d8 *);
 extern void func_01B1F7D8(EgoLzr *, int);
-extern void func_01B1F758(SampleRequest_09431_01b200d8 *);
+extern void EgoRing_get_spans(SampleRequest_09431_01b200d8 *);
 
 static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
 {
@@ -91,7 +91,7 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
         func_01B1F340(&visit);
         func_01B1F7D8(node, 0);
         req.node = node->source;
-        func_01B1F758(&req);
+        EgoRing_get_spans(&req);
 
         prev = node->prev_count;
         if (prev < (int)node->count && node->count < 48) {

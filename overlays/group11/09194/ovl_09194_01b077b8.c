@@ -21,7 +21,7 @@ typedef struct {
     u8 pad06[10];
 } Msg77B8;
 
-int ovl_09194_01b077b8(void)
+int ego_effect_wait_ready_and_step(void)
 {
     Msg77B8 m0;
     void *m1[4];

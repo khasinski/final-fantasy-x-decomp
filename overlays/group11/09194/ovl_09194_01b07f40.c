@@ -4,17 +4,17 @@
 
 extern EgoClass g_vtbl_7f40; /* EgoRing */
 
-void ovl_09194_01b07f40(EgoShortVisit *visit)
+void EgoRing_visit_children(EgoShortVisit *visit)
 {
     EgoVisitShortChildren(visit);
 }
 
-void ovl_09194_01b07fd0(EgoAppendChildArg *arg)
+void EgoRing_append_child(EgoAppendChildArg *arg)
 {
     EgoAppendChild(arg);
 }
 
-void ovl_09194_01b08008(EgoNode **node)
+void EgoRing_detach(EgoNode **node)
 {
     EgoDetachChild(*node);
 }
@@ -34,7 +34,7 @@ typedef struct {
     u16 capacity, stride;
 } EgoRingViewInit;
 
-void ovl_09194_01b08070(EgoRingViewInit *arg)
+void EgoRing_init(EgoRingViewInit *arg)
 {
     EgoAttachNode(&arg->obj->node, arg->parent, &g_vtbl_7f40);
     arg->obj->capacity = arg->capacity;

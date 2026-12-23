@@ -11,15 +11,15 @@ extern u8 D_01B00998[];
 extern void func_01B0BDA8(EgoFadeTask *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
-extern void func_01B0D0D8(void *);
-extern void func_01B0CEE0(void *);
+extern void EgoChrOvr_init(void *);
+extern void EgoChrOvr_build_mdc(void *);
 
 #define SHARED_FN func_01B0BF88
 #define SHARED_S1 func_01B0BDA8
 #define SHARED_S2 EgoTask_init
 #define SHARED_S3 EgoTaskTag_push_back
-#define SHARED_S4 func_01B0D0D8
-#define SHARED_S5 func_01B0CEE0
+#define SHARED_S4 EgoChrOvr_init
+#define SHARED_S5 EgoChrOvr_build_mdc
 #include "ovl_resident.h"
 #include "shared/func_01B0BF88_09622.inc.c"
 #undef SHARED_FN

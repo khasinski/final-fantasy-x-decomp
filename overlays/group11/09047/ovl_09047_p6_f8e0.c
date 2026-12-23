@@ -5,7 +5,7 @@ extern EgoClass D_01B0EBF0; /* EgoTgts */
 extern void func_01B10E90(EgoChrSlotArg *);
 extern u8 *MsGetTargetRandomList(int, int *, int);
 
-void func_01B0F8E0(EgoTgtsInit64 *arg)
+void EgoTgts64_init_random(EgoTgtsInit64 *arg)
 {
     EgoChrSlotArg msg;
     EgoTgts64 *group = arg->group;

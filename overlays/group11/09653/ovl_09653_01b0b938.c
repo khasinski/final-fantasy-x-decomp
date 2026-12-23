@@ -65,7 +65,7 @@ extern SceneControllerState D_01B09E50; /* Updated by func_01B0B008. */
 extern int MsGetSummonerNum(int);
 
 extern void func_01B0AEF0(void *, void *, void *, void *, void *, void *);
-extern void func_01B0D1B0(ParticleTrackerInit *);
+extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0D230(ParticleTracker **);
 extern void EgoThLine_detach(ParticleTracker **);
 extern void func_01B0EDC0(ParticleNodeInit *);
@@ -316,14 +316,14 @@ retry:
                 message->parent = &D_01B00D40;
                 message->node = p5290;
                 m50.tracker.particle = p5130;
-                func_01B0D1B0(message);
+                EgoThLine_init(message);
             }
             {
                 ParticleTrackerInit *message = &m50.tracker;
                 message->parent = &D_01B00D40;
                 message->node = p52d0;
                 m50.tracker.particle = p5130;
-                func_01B0D1B0(message);
+                EgoThLine_init(message);
             }
             func_01B0AEF0(&D_01B09E08, p5130, p5190, p51f0, p5240, p5290);
             s4->w2C = 0;

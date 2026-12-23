@@ -20,8 +20,8 @@ typedef struct Obj35A8 {
 extern u8 g_sym_0a58[];
 extern u8 g_sym_33b8[];
 
-extern void func_01B04798(void *msg);
-extern void func_01B04990(void *msg);
+extern void EgoChrOvr_build_mdc(void *msg);
+extern void EgoChrOvr_init(void *msg);
 
 typedef struct Msg35A8 {
     void *p00;
@@ -56,7 +56,7 @@ static __inline__ void call_4990(void *p0, void *p1, s32 p2, s32 p3, void *p4)
     m.p00 = p0;
     m.w08 = p2;
     m.p10 = p4;
-    func_01B04990(&m);
+    EgoChrOvr_init(&m);
 }
 
 static __inline__ void call_4798(void *p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7)
@@ -79,7 +79,7 @@ static __inline__ void call_4798(void *p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p
     m.p5 = p5;
     m.p6 = p6;
     m.p7 = p7;
-    func_01B04798(&m);
+    EgoChrOvr_build_mdc(&m);
 }
 
 void ovl_09629_01b035a8(Obj35A8 *a0, s32 a1, s32 a2, s32 a3, s32 a4)

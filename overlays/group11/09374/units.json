@@ -105,7 +105,7 @@
     "discovered_code_bytes": 376,
     "syms": {
       "fn_ovl_30f40": "0x01B30F40",
-      "fn_ovl_31580": "0x01B31580",
+      "EgoTgts64_init_random": "0x01B31580",
       "EgoListItm_unlink": "0x01B39C10",
       "g_ovl_cnt_2fd0": "0x01B02FD0",
       "g_ovl_dat_3df0": "0x01B03DF0",
@@ -123,7 +123,7 @@
         "text_end": "0x01B311F8",
         "syms": {
           "fn_ovl_30f40": "0x01B30F40",
-          "fn_ovl_31580": "0x01B31580",
+          "EgoTgts64_init_random": "0x01B31580",
           "EgoListItm_unlink": "0x01B39C10",
           "g_ovl_cnt_2fd0": "0x01B02FD0",
           "g_ovl_dat_3df0": "0x01B03DF0",

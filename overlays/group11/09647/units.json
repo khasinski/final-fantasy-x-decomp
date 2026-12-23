@@ -709,7 +709,7 @@
       "D_01B009C0": "0x01B009C0",
       "D_01B00A00": "0x01B00A00",
       "D_01B17480": "0x01B17480",
-      "func_01B0ADF8": "0x01B0ADF8"
+      "EgoRing_get_spans": "0x01B0ADF8"
     }
   },
   {
@@ -727,7 +727,7 @@
       "D_01B009C0": "0x01B009C0",
       "D_01B00A00": "0x01B00A00",
       "D_01B17480": "0x01B17480",
-      "func_01B0ADF8": "0x01B0ADF8"
+      "EgoRing_get_spans": "0x01B0ADF8"
     }
   }
 ]

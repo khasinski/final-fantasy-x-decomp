@@ -22,7 +22,7 @@ typedef struct {
 extern void func_01B12130(Msg11B58 *);
 extern void func_01B12108(void *);
 
-void func_01B11B58(register Msg11B58 *s0)
+void EgoChrMat_init(register Msg11B58 *s0)
 {
     Node11B58 *n = s0->node;
 

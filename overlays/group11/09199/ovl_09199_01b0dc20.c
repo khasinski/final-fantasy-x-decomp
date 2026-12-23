@@ -3,7 +3,7 @@
 
 extern EgoClass g_vt_dc20; /* EgoThLine */
 
-void func_01B0DC20(ParticleTrackerInit *a)
+void EgoThLine_init(ParticleTrackerInit *a)
 {
     EgoLinkChild(&a->node->node, (EgoNode *)a->parent);
     a->node->node.klass = &g_vt_dc20;

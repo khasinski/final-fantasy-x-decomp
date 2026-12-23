@@ -81,7 +81,7 @@ struct AtelRumbleBank;
 extern s32 MsGetSummonerNum(s32);
 
 extern void func_01B0AFE8(void *, void *, void *, void *, void *, void *);
-extern void func_01B0DC20(ParticleTrackerInit *);
+extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0DCA0(void *);
 extern void EgoThLine_detach(void *);
 extern void EgoGrpPos_init(void *);
@@ -369,11 +369,11 @@ retry:
         m->tracker.parent = &D_01B00D30;
         m50.tracker.node = p5280;
         m50.tracker.particle = p5120;
-        func_01B0DC20(&m->tracker);
+        EgoThLine_init(&m->tracker);
         m->tracker.parent = &D_01B00D30;
         m50.tracker.node = p52c0;
         m50.tracker.particle = p5120;
-        func_01B0DC20(&m->tracker);
+        EgoThLine_init(&m->tracker);
         func_01B0AFE8(&D_01B09DF8, p5120, p5180, p51e0, p5230, p5280);
         {
             struct Oef2Hdr *res = D_01B00848;

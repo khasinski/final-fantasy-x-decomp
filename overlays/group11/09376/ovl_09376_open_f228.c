@@ -19,7 +19,7 @@ extern EgoMotionSlot D_01B0DDC0[64];
 extern struct HeapMgr D_01B192B0;
 extern void *D_01B192DC;
 
-extern void func_01B0F8E0(EgoTgtsInit64 *);
+extern void EgoTgts64_init_random(EgoTgtsInit64 *);
 extern void func_01B10BB8(void *);
 extern void func_01B13C30(void *);
 extern void func_01B14DB8(EgoStdMatInit *);
@@ -50,7 +50,7 @@ void func_01B0F228(EgoGroupCallback *arg)
         msg.grp.sourceId = D_01B00554;
         msg.grp.context = 0;
         msg.grp.flags = 1;
-        func_01B0F8E0(&msg.grp);
+        EgoTgts64_init_random(&msg.grp);
         eff->state = 10;
         /* fallthrough */
     case 10:

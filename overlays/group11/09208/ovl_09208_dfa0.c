@@ -63,7 +63,7 @@ extern void sceVu0AddVector(void *, void *, void *);
 extern void sceVu0CopyVector(void *, void *);
 extern void func_01B0CD88(SceneEffectGroup *object, void *firstEffect, void *secondEffect,
                           void *firstNode, void *secondNode, void *controller);
-extern void func_01B0FCC8(ParticleTrackerInit *);
+extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0FD48(void *);
 extern void EgoThLine_detach(void *);
 extern void EgoGrpPos_init(void *);
@@ -472,11 +472,11 @@ dispatch:
         message->tracker.parent = (ParticleNode *)&D_01B00D30;
         command.tracker.node = &positionEffect0->tracker;
         command.tracker.particle = particle0;
-        func_01B0FCC8(&message->tracker);
+        EgoThLine_init(&message->tracker);
         message->tracker.parent = (ParticleNode *)&D_01B00D30;
         command.tracker.node = &positionEffect1->tracker;
         command.tracker.particle = particle0;
-        func_01B0FCC8(&message->tracker);
+        EgoThLine_init(&message->tracker);
         func_01B0CD88(&D_01B0BC08, particle0, particle1,
                       linked0, linked1, positionEffect0);
         {

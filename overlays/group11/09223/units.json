@@ -156,7 +156,7 @@
       "D_01B58200": "0x01B58200",
       "D_01D58200": "0x01D58200",
       "ego_targets_init_battle": "0x01B04250",
-      "func_01B04C48": "0x01B04C48",
+      "ego_effect_start_task_clear_frame": "0x01B04C48",
       "func_01B05798": "0x01B05798",
       "func_01B05C60": "0x01B05C60",
       "func_01B06130": "0x01B06130",
@@ -181,7 +181,7 @@
     "discovered_code_bytes": 460,
     "functions": 1,
     "syms": {
-      "func_01B07360": "0x01B07360",
+      "vu0_vec3_length_xz": "0x01B07360",
       "vu0_vec3_sub": "0x01B073C0",
       "EgoNode_attach": "0x01B07440",
       "ego_vec_angle_xz": "0x01B0C600",

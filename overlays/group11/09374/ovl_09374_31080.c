@@ -1,7 +1,7 @@
 #include "externs.h"
 typedef unsigned char u8;
 
-extern void fn_ovl_31580(void *msg);
+extern void EgoTgts64_init_random(void *msg);
 extern void fn_ovl_30f40(void *a0, int a1);
 
 extern void *g_ovl_ptr_388;
@@ -34,7 +34,7 @@ void ovl_09374_31080(void **arg) {
         ((Msg31580 *)m0)->c = g_ovl_ptr_388;
         ((Msg31580 *)m0)->d = 0;
         ((Msg31580 *)m0)->e = 1;
-        fn_ovl_31580(m0);
+        EgoTgts64_init_random(m0);
         *(unsigned int *)(ctx + 24) = 10;
         *(int *)(ctx + 44) = 0;
     case 10:

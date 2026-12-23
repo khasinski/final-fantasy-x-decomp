@@ -96,7 +96,7 @@
     "discovered_code_bytes": 288,
     "functions": 1,
     "syms": {
-      "g_fn_1f758": "0x01B1F758",
+      "EgoRing_get_spans": "0x01B1F758",
       "g_fn_1f1c0": "0x01B1F1C0",
       "func_002DD0B0": "0x002DD0B0"
     }
@@ -584,7 +584,7 @@
       "D_01B00040": "0x01B00040",
       "D_01B00738": "0x01B00738",
       "D_01B19C80": "0x01B19C80",
-      "func_01B1F680": "0x01B1F680",
+      "EgoRing_reserve_full_wrap": "0x01B1F680",
       "func_01B28D48": "0x01B28D48"
     }
   },
@@ -631,7 +631,7 @@
       "D_01B00A70": "0x01B00A70",
       "func_01B1F340": "0x01B1F340",
       "func_01B1F7D8": "0x01B1F7D8",
-      "func_01B1F758": "0x01B1F758"
+      "EgoRing_get_spans": "0x01B1F758"
     }
   },
   {
@@ -759,7 +759,7 @@
       "D_01B00A30": "0x01B00A30",
       "D_01B00AB0": "0x01B00AB0",
       "D_01B2E100": "0x01B2E100",
-      "func_01B1F758": "0x01B1F758"
+      "EgoRing_get_spans": "0x01B1F758"
     }
   }
 ]

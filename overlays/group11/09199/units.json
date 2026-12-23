@@ -1204,7 +1204,7 @@
       "D_01B1C130": "0x01B1C130",
       "D_01B1C15C": "0x01B1C15C",
       "func_01B0AFE8": "0x01B0AFE8",
-      "func_01B0DC20": "0x01B0DC20",
+      "EgoThLine_init": "0x01B0DC20",
       "func_01B0DCA0": "0x01B0DCA0",
       "EgoThLine_detach": "0x01B0DDC8",
       "EgoGrpPos_init": "0x01B0DE30",
