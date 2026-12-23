@@ -14,7 +14,7 @@ extern s32 effect_target_get_model_id(s32 a0);
 extern void effect_chr_load_start(s32 a0);
 extern s32 zanmato_target_can_slice(s32 a0);
 
-void ovl_09478_01b05a38(void)
+void zanmato_load_props_check_slice(void)
 {
     s32 id = 0x110D;
     s32 flag = 1;

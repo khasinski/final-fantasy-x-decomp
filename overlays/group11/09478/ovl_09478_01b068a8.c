@@ -5,7 +5,7 @@ extern u8 *D_01B102F0;
 
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B068A8(void)
+void zanmato_fade_in(void)
 {
     u8 *s0 = D_01B102F0;
 

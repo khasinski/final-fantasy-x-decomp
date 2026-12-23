@@ -7,10 +7,10 @@ extern u8 D_01B00EE8[];
 
 extern void *effect_chr_alloc_with_mgrp(int);
 extern void effect_target_set_org_mtx(int, void *);
-extern void func_01B060C8(void);
+extern void zanmato_capture_blade_mdc(void);
 extern void effect_target_set_hide_effect(int, int);
 
-void func_01B06800(void)
+void zanmato_alloc_blade_prop(void)
 {
     u8 *s0 = D_01B102F0;
     u8 *s1 = D_01B00EE8;
@@ -33,6 +33,6 @@ void func_01B06800(void)
         MMI_COPY_VEC_A3(dst, src);
     }
     effect_target_make_scale_rot_mtx(0, s2);
-    func_01B060C8();
+    zanmato_capture_blade_mdc();
     effect_target_set_hide_effect(0, 1);
 }

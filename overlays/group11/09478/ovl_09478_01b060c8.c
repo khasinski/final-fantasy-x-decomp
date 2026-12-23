@@ -8,7 +8,7 @@ struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void effect_target_set_calc_norm(int, int);
 
-void func_01B060C8(void)
+void zanmato_capture_blade_mdc(void)
 {
     struct Chr *h = effect_target_get_handle(0);
     Ch_TextureSetImageBase(h, -1, 0x3C00);

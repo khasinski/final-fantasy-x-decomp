@@ -37,13 +37,13 @@ extern void *effect_target_get_handle(s32 a0);
 extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
 extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
 extern void Ch_TextureLoadClut(void *a0, s32 a1);
-extern void func_01B04F78(void);
+extern void effect_gs_set_test_gequal_zbuf_clamp(void);
 extern void mtx_rot_zxy(float (*)[4], float *);
 extern void effect_get_light_color_mtx(void *);
-extern void func_01B05138(void *, void *, float (*)[4], float (*)[4], void *, s32);
+extern void mesh_draw_lit_entry(void *, void *, float (*)[4], float (*)[4], void *, s32);
 extern void func_01B05050(void);
 extern void effect_gs_set_overlay_blend_state(void);
-extern void func_01B04360(void *, void *, float (*)[4], float (*)[4], float (*)[4], float (*)[4], u64, s32, float);
+extern void zanmato_draw_blade_reflection(void *, void *, float (*)[4], float (*)[4], float (*)[4], float (*)[4], u64, s32, float);
 extern void effect_gs_restore_test_zbuf(void);
 extern void effect_target_make_scale_rot_mtx(s32, float (*)[4]);
 
@@ -58,7 +58,7 @@ static inline void wrap_angle(float *dst, float delta)
     *dst = a;
 }
 
-void ovl_09478_01b06b70(Emitter6B70 *em)
+void zanmato_blade_sparks_cb(Emitter6B70 *em)
 {
     float base[4];
     s32 alpha;
@@ -96,7 +96,7 @@ void ovl_09478_01b06b70(Emitter6B70 *em)
     } while (i < 2);
 }
 
-void ovl_09478_01b06d48(void)
+void zanmato_slash_flash_start(void)
 {
     Scene9478 *g = D_01B102F0;
     ParticlePoseView *s2 = &g->scene.particles.poses[5];
@@ -128,7 +128,7 @@ void ovl_09478_01b06d48(void)
     effect_screen_fade_gray_start(g->scene.effects.screen.sub17F0, 30, 0, 0.7f, 0.5f);
 }
 
-void ovl_09478_01b06e90(void)
+void zanmato_blade_draw_task(void)
 {
     float m00[4][4];          /* sp+0x00 */
     float m40[4][4];          /* sp+0x40 */
@@ -147,7 +147,7 @@ void ovl_09478_01b06e90(void)
     Ch_TextureLoadImage(s8, -1);
     Ch_TextureLoadClut(s8, -1);
     func_002DA610(0, 0);
-    func_01B04F78();
+    effect_gs_set_test_gequal_zbuf_clamp();
 
     g->scene.offsetY -= 0.08f;
     g->scene.offsetZ -= 0.004f;
@@ -188,9 +188,9 @@ void ovl_09478_01b06e90(void)
         sceVu0UnitMatrix(m100);
         mtx_rot_zxy(m100, g->scene.poses[0].rotation.f);
 
-        func_01B05138(s8, sub10, g->scene.transforms[1].m, m100, st140, 128);
-        func_01B05138(s8, res->sub20, m00, m100, st140, 128);
-        func_01B05138(s8, res->sub30, m00, m100, st140, 128);
+        mesh_draw_lit_entry(s8, sub10, g->scene.transforms[1].m, m100, st140, 128);
+        mesh_draw_lit_entry(s8, res->sub20, m00, m100, st140, 128);
+        mesh_draw_lit_entry(s8, res->sub30, m00, m100, st140, 128);
     }
     func_01B05050();
     effect_gs_set_overlay_blend_state();
@@ -210,7 +210,7 @@ void ovl_09478_01b06e90(void)
     {
         Res300 *res2 = D_01B10300;
         tex = (u64 *)op_oef2_a_get(&D_01B167A0, 2, 11);
-        func_01B04360(s8, res2->sub30, m00, m40, m80, mC0, *tex, 96, 80.0f);
+        zanmato_draw_blade_reflection(s8, res2->sub30, m00, m40, m80, mC0, *tex, 96, 80.0f);
     }
     effect_gs_restore_test_zbuf();
 

@@ -4103,3 +4103,30 @@ overlays/group11/09475/ovl_09475_3110.c	func_01B03110	kozuka_impact_track_cb	One
 overlays/group11/09475/ovl_09475_3200.c	func_01B03200	kozuka_impact_start	Stops glint task, spawns 3 hit emitters at stuck triangle centroids, applies damage, and starts embedded knives task.
 overlays/group11/09475/ovl_09475_01b03438.c	func_01B03438	kozuka_throw_particles_start	Starts Kozuka throwing particle emitters at Yojimbo hand bone 0x73 and origin.
 overlays/group11/09475/ovl_09475_01b03438.c	func_01B035A8	kozuka_embedded_knives_stop	Frees active kozuka_embedded_knives_task.
+overlays/group11/09478/ovl_09478_light_model.c	func_01B033D0	mesh_light_project_bounds	Transforms and lights MDC model vertices into world space while computing min/max bounds via light_model.inc.c.
+overlays/group11/09478/ovl_09478_3a60.c	func_01B03A60	effect_gs_restore_zbuf	Shared [9478, 9654] GIF DMA helper restoring GS ZBUF_1 register from g_GsEnvInitPacket[6].
+overlays/group11/09478/ovl_09478_draw_lit_mesh.c	func_01B03AF0	mesh_draw_lit	Renders a vertex-lit sliced MDC mesh half via draw_lit_mesh.inc.c.
+overlays/group11/09478/ovl_09478_01b04360.c	func_01B04360	zanmato_draw_blade_reflection	Two-pass scratchpad/VU0 triangle renderer drawing Zanmato blade metallic reflection pass.
+overlays/group11/09478/ovl_09478_01b04f78.c	ovl_09478_01b04f78	effect_gs_set_test_gequal_zbuf_clamp	Uploads GS TEST_1 (GEQUAL), TEX1_1, ZBUF_1, and CLAMP_1 via scratchpad GIF DMA.
+overlays/group11/09478/ovl_09478_draw_lit_entry.c	func_01B05138	mesh_draw_lit_entry	Scratchpad/VU0 renderer drawing a single lit/textured MDC entry for Zanmato blade submeshes.
+overlays/group11/09478/ovl_09478_01b05a38.c	ovl_09478_01b05a38	zanmato_load_props_check_slice	Starts loading blade prop (0x3018 or 0x110D), tests zanmato_target_can_slice on all targets, and configures camera buffer.
+overlays/group11/09478/ovl_09478_01b05b10.c	func_01B05B10	zanmato_poll_prop	Polls async load completion for Zanmato blade prop resourceId.
+overlays/group11/09478/ovl_09478_01b05b40.c	ovl_09478_01b05b40	zanmato_scene_start	Carves Zanmato work/MDC arenas, reserves target slot 0 for blade prop, initializes P8/pools/camera/scripts and tasks.
+overlays/group11/09478/ovl_09478_01b05d58.c	func_01B05D58	zanmato_script_task	Per-frame Zanmato paired script/motion/camera update task via paired_scene_step.inc.c.
+overlays/group11/09478/ovl_09478_01b05e28.c	func_01B05E28	zanmato_particle_task	Updates Zanmato P8 particle manager and calls MsEffectTerminate once finished.
+overlays/group11/09478/ovl_09478_01b05e90.c	ovl_09478_01b05e90	zanmato_init_state	Initializes Yojimbo transform and heading, hides allies, and resets Zanmato scene/task state.
+overlays/group11/09478/ovl_09478_01b05ff0.c	func_01B05FF0	zanmato_scene_cleanup	Shared [9478, 9654] cleanup disposing blade prop 0x3018, restoring target draw flags, visibility, and camera.
+overlays/group11/09478/ovl_09478_01b060c8.c	func_01B060C8	zanmato_capture_blade_mdc	Captures Zanmato blade prop (target 0) MDC geometry into D_01B10300 and enables normal calculation.
+overlays/group11/09478/ovl_09478_01b06150.c	func_01B06150	zanmato_ribbon_init	Initializes Zanmato blade trail DelayedRibbon colors and 150-frame fadeDelay.
+overlays/group11/09478/ovl_09478_01b06800.c	func_01B06800	zanmato_alloc_blade_prop	Allocates blade prop 0x3018 into target slot 0, binds transform, captures blade MDC, and hides default model.
+overlays/group11/09478/ovl_09478_01b068a8.c	func_01B068A8	zanmato_fade_in	Sets camera focus depths and starts 30-frame gray fade from 1.0 to 0.7.
+overlays/group11/09478/ovl_09478_01b06998.c	ovl_09478_01b06998	zanmato_draw_flash_start	Starts camera-synced screen overlay emitter (slot 8), hand bone 0x73 emitter (slot 1), and 80-frame zoom blur.
+overlays/group11/09478/ovl_09478_01b06ab0.c	func_01B06AB0	zanmato_slash_wave_start	Frees screen overlay emitter and starts Zanmato slash wave emitter (slot 0) at origin.
+overlays/group11/09478/ovl_09478_01b06b70.c	ovl_09478_01b06b70	zanmato_blade_sparks_cb	Emits two fading sparkle particles per frame from zanmato_get_blade_tip_pos.
+overlays/group11/09478/ovl_09478_01b06b70.c	ovl_09478_01b06d48	zanmato_slash_flash_start	Starts bone-76 emitter (slot 5), delayed origin emitter (slot 9), white flash, and gray fade 0.7 to 0.5.
+overlays/group11/09478/ovl_09478_01b06b70.c	ovl_09478_01b06e90	zanmato_blade_draw_task	Animates blade unsheathing offset and draws 3 lit blade submeshes plus metallic reflection pass.
+overlays/group11/09478/ovl_09478_01b072a8.c	ovl_09478_01b072a8	zanmato_blade_draw_start	Orients Zanmato blade prop horizontally, initializes spin timers, and enqueues zanmato_blade_draw_task.
+overlays/group11/09478/ovl_09478_01b07348.c	func_01B07348	zanmato_blade_draw_stop	Resets blade prop pose to Yojimbo pose and frees active zanmato_blade_draw_task.
+overlays/group11/09478/ovl_09478_01b07cd8.c	func_01B07CD8	zanmato_sliced_targets_task	Shared [9478, 9654] task animating sliced enemy upper/lower MDC halves separating, spinning, sparking, and applying damage.
+overlays/group11/09478/ovl_09478_01b08828.c	func_01B08828	zanmato_is_unslicable_mode	Returns 1 when Zanmato cannot slice all targets (mode == 0).
+overlays/group11/09478/ovl_09478_01b08840.c	func_01B08840	zanmato_finish_camera_restore	Frees sliced-targets task, restores Yojimbo/allies/opponents visibility and camera, and marks cleanedUp.

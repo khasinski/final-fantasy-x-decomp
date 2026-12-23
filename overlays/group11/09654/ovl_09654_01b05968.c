@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern Scene9478 *g_state_2f0;
-extern void g_sym_7cd8(P8Task *);
+extern void zanmato_sliced_targets_task(P8Task *);
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -84,6 +84,6 @@ void func_01B05968(void)
         it->delay = 0x37;
     }
 
-    st->scene.reflectionTask = effect_task_alloc(g_sym_7cd8);
+    st->scene.reflectionTask = effect_task_alloc(zanmato_sliced_targets_task);
     effect_task_enqueue(st->scene.reflectionTask);
 }

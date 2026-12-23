@@ -12,7 +12,7 @@ extern void effect_set_other_allies_visible(int);
 extern void effect_set_opponents_visible(int);
 extern void effect_camera_free(void);
 
-void func_01B08840(void)
+void zanmato_finish_camera_restore(void)
 {
     Scene9478 *s0 = D_01B102F0;
     P8Task *p = s0->scene.reflectionTask;

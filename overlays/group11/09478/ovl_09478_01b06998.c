@@ -7,7 +7,7 @@ extern void zanmato_screen_overlay_sync_cam(P8PObj *);
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 
-void ovl_09478_01b06998(void)
+void zanmato_draw_flash_start(void)
 {
     Scene9478 *base = g_state_ptr;
     P8PObj *p1 = &base->scene.particles.objects[8];

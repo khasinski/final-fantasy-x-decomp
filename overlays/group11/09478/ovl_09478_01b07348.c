@@ -6,7 +6,7 @@ extern Scene9478 *D_01B102F0;
 extern void effect_target_make_scale_rot_mtx(int, void *);
 extern void effect_task_free(void *);
 
-void func_01B07348(void)
+void zanmato_blade_draw_stop(void)
 {
     Scene9478 *s0 = D_01B102F0;
     P8Task *p;
