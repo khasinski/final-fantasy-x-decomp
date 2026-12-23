@@ -20,7 +20,7 @@ struct Ctx85 {
 
 extern void func_01B08800(Ctx85 *);
 
-void func_01B08500(register Ctx85 *ctx)
+void EgoOfsVec_visit(register Ctx85 *ctx)
 {
     Node85 *n;
     Node85 *c;

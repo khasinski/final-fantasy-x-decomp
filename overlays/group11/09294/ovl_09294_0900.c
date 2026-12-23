@@ -42,13 +42,13 @@ extern void effect_task_enqueue(P8Task *);
 extern void simple_particle_pool_init(void *, s32);
 extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void func_01B00C78(P8Task *);
-extern void func_01B00DA0(P8CharacterPath *);
-extern void func_01B00EC8(P8CharacterPath *);
-extern void func_01B013A8(P8CharacterPath *);
+extern void thwack_main_task(P8Task *);
+extern void thwack_path_dust_cb(P8CharacterPath *);
+extern void thwack_path_debris_cb(P8CharacterPath *);
+extern void thwack_return_path_cb(P8CharacterPath *);
 extern void effect_apply_damage_all_no_motion(void);
 
-s32 ovl_09294_0900(void)
+s32 thwack_scene_init(void)
 {
     float v00[4];
     u8 *p = D_01B6F3C0;
@@ -80,8 +80,8 @@ s32 ovl_09294_0900(void)
     effect_chr_path_start(c, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
     c->motion.done = 1;
     c->delay = 0xE;
-    c->onStep = func_01B00EC8;
-    c->onArrival = func_01B013A8;
+    c->onStep = thwack_path_debris_cb;
+    c->onArrival = thwack_return_path_cb;
     c++;
 
     for (i = 0; i < 18; i++) {
@@ -98,7 +98,7 @@ s32 ovl_09294_0900(void)
         effect_chr_path_start(c, i, v00, 0x10, 0.6f, 1.2f, 1.0f);
         effect_motion_seq_init(i, &c->motion, D_01B00468);
         c->delay = 0x25;
-        c->onStep = func_01B00DA0;
+        c->onStep = thwack_path_dust_cb;
     }
 
     {
@@ -115,7 +115,7 @@ s32 ovl_09294_0900(void)
     simple_particle_pool_init(p + 0x160000, 0x80);
     bounce_particle_pool_init((BounceParticle *)(p + 0x163000), 0x80);
 
-    t = effect_task_alloc(func_01B00C78);
+    t = effect_task_alloc(thwack_main_task);
     t->group = 2;
     effect_task_enqueue(t);
 

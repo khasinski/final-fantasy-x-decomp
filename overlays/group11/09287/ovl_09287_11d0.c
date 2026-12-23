@@ -23,7 +23,7 @@ extern Obj130_09287_11d0 D_01B06010[];
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 
-void ovl_09287_11d0(void)
+void bash_charge_orient_targets_cb(void)
 {
     s32 i;
     Obj130_09287_11d0 *s1 = D_01B06010;
@@ -39,7 +39,7 @@ void ovl_09287_11d0(void)
     }
 }
 
-void ovl_09287_12a8(Obj130_09287_11d0 *s0)
+void bash_charge_attach_bone6_cb(Obj130_09287_11d0 *s0)
 {
     if (s0->w118 == 0) {
         effect_target_get_bone_pos(-1, 6, 0, s0->vecD0);

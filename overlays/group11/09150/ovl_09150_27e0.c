@@ -31,7 +31,7 @@ extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern void ego_effect_start_task(void *);
 
-int ovl_09150_27e0(void)
+int ultima_init(void)
 {
     Arg35F0 arg;
     void *p;

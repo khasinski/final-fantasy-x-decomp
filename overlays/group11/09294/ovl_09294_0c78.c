@@ -21,7 +21,7 @@ extern ShapeParticle *simple_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void ovl_09294_0c78(P8Task *task)
+void thwack_main_task(P8Task *task)
 {
     int ok;
     int i;
@@ -42,7 +42,7 @@ void ovl_09294_0c78(P8Task *task)
     }
 }
 
-void ovl_09294_0da0(P8CharacterPath *arg)
+void thwack_path_dust_cb(P8CharacterPath *arg)
 {
     float pos[4];
     ShapeParticle *p;

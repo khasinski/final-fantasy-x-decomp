@@ -5,7 +5,7 @@
 
 void func_0029A890(void);
 
-int func_01B02920(void)
+int ultima_cleanup(void)
 {
     func_0029A890();
     return 0;

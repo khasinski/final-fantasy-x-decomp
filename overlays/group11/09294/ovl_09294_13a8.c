@@ -4,7 +4,7 @@ extern P8CharacterPath g_7100;
 extern void effect_target_get_btl_pos(int, void *);
 extern void effect_chr_path_start(P8CharacterPath *, s32, float *, int, float, float, float);
 
-void ovl_09294_13a8(P8CharacterPath *path)
+void thwack_return_path_cb(P8CharacterPath *path)
 {
     float v[4];
     P8CharacterPath *obj;

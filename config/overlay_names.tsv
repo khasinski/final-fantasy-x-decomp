@@ -5342,3 +5342,33 @@ overlays/group11/09111/ovl_09111_0b20.c	ovl_09111_0b20	bribe_main_task	Shared [9
 overlays/group11/09111/ovl_09111_0d68.c	ovl_09111_0d68	bribe_attach_caster_bone_cb	Shared [9111, 9099] Bribe particle callback sampling caster bone position into particle posd0 and clearing callback.
 overlays/group11/09111/ovl_09111_0da0.c	ovl_09111_0da0	bribe_uw_flee_start	Builds curved 6-point underwater flee path for bribed target and enqueues bribe_uw_flee_task.
 overlays/group11/09111/ovl_09111_0da0.c	ovl_09111_0f40	bribe_uw_flee_task	Task steering bribed target along smooth spline path, fading target transparent, and applying completion.
+overlays/group11/09150/ovl_09150_1e68.c	func_01B01E68	ultima_scene_task	Ultima main scene Ego state-machine task driving sound, ambient light restore, and teardown.
+overlays/group11/09150/ovl_09150_27e0.c	ovl_09150_27e0	ultima_init	Ultima overlay init setting up battle targets, Ego task tag, particle env, cues, and starting scene task.
+overlays/group11/09150/ovl_09150_2920.c	func_01B02920	ultima_cleanup	Ultima overlay cleanup callback invoking func_0029A890 to restore state set by ultima_init.
+overlays/group11/09150/ovl_09150_8478.c	func_01B08478	EgoOfsVec_init	EgoOfsVec constructor attaching node, binding reference child pointer, and initializing scale factor to 1.0f.
+overlays/group11/09150/ovl_09150_8500.c	func_01B08500	EgoOfsVec_visit	EgoOfsVec::visit visiting referenced child node and setting output vector to child position plus offset.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0970	shade_breath_scene_init	Breath (401E) scene init configuring particle mgr, per-target distances, motion seq, and main task.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0c00	shade_breath_main_task	Breath (401E) main task stepping target shade hits, particles, motion seq, restoring shade colors, and terminating.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0ce8	shade_breath_update_targets	Checks breath wave arrival against each target, dims target shade color to 0.5, and restores after 40 frames.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0f28	shade_breath_attach_mouth_cb	Particle callback orienting breath stream along caster bone 21 matrix for first 80 frames.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0fd0	shade_breath_attach_ground_cb	Particle callback aligning ground breath projection to caster bone 21 yaw and ground height.
+overlays/group11/09242/ovl_09242.c	func_01B00508	self_destruct_load_resources	Loads all OEF2 textures and CLUTs, cues sounds, and fetches blast SE entry for Self-Destruct.
+overlays/group11/09242/ovl_09242.c	func_01B005F0	self_destruct_init	Self-Destruct overlay init capturing caster/target positions and starting explosion particle part 0.
+overlays/group11/09242/ovl_09242.c	func_01B007E0	self_destruct_draw_flash	Computes triangular ramp alpha and submits fullscreen flash packet via op_flash_ot.
+overlays/group11/09242/ovl_09242.c	func_01B00870	self_destruct_ready_and_motion_step	Waits for cues, tints caster red at peak, plays blast SE, hides caster, and applies damage at frame 85.
+overlays/group11/09242/ovl_09242.c	func_01B00AD0	self_destruct_update	Self-Destruct per-frame update stepping blast particles and flash overlay and terminating after detonation.
+overlays/group11/09287/ovl_09287_0a40.c	ovl_09287_0a40	bash_charge_scene_init	Bash/Nautilus Charge scene init configuring particle mgr, simple particle pool, and main and dust tasks.
+overlays/group11/09287/ovl_09287_0d70.c	ovl_09287_0d70	bash_charge_main_task	Bash/Nautilus Charge main task updating particle mgr and motion seq and terminating after delay.
+overlays/group11/09287/ovl_09287_0df0.c	ovl_09287_0df0	bash_charge_emit_dust_task	Spawns two randomized dust/spray simple particles per frame near caster bone 6 during charge.
+overlays/group11/09287/ovl_09287_11d0.c	ovl_09287_11d0	bash_charge_orient_targets_cb	Sets each target hit particle yaw opposite caster facing angle.
+overlays/group11/09287/ovl_09287_11d0.c	ovl_09287_12a8	bash_charge_attach_bone6_cb	Snaps initial charge particle position and yaw to caster bone 6 on tick 0.
+overlays/group11/09290/ovl_09290_0a50.c	ovl_09290_0a50	toxic_spray_scene_init	Toxic Spray/Venom scene init configuring particle mgr, parabolic arc state, motion seq, and tasks.
+overlays/group11/09290/ovl_09290_0cb8.c	ovl_09290_0cb8	toxic_spray_main_task	Toxic Spray/Venom main task updating motion seq and particles and scheduling termination once arc completes.
+overlays/group11/09290/ovl_09290_0d48.c	ovl_09290_0d48	toxic_spray_arc_task	Task advancing venom projectile along quadratic Bezier arc and spawning spray emitter on launch.
+overlays/group11/09290/ovl_09290_0d48.c	ovl_09290_0ee8	toxic_spray_droplet_hit_cb	Transforms droplet to world space and spawns ground puddle particle via toxic_spray_puddle_alloc on floor hit.
+overlays/group11/09290/ovl_09290_1020.c	ovl_09290_1020	toxic_spray_puddle_alloc	Allocates next free slot from 12-entry Toxic Spray ground puddle pool.
+overlays/group11/09294/ovl_09294_0900.c	ovl_09294_0900	thwack_scene_init	Thwack (6010) scene init configuring particle mgr, simple/bounce particle pools, character paths, and main task.
+overlays/group11/09294/ovl_09294_0c78.c	ovl_09294_0c78	thwack_main_task	Thwack (6010) main task polling all character paths, motion seq, and particle mgr before terminating.
+overlays/group11/09294/ovl_09294_0c78.c	ovl_09294_0da0	thwack_path_dust_cb	Character-path callback spawning rising dust sprite every other frame along path.
+overlays/group11/09294/ovl_09294_0ec8.c	ovl_09294_0ec8	thwack_path_debris_cb	Character-path callback emitting randomized impact debris sprites while remaining < 19.
+overlays/group11/09294/ovl_09294_13a8.c	ovl_09294_13a8	thwack_return_path_cb	Character-path completion callback returning caster to battle home position over 12 frames.

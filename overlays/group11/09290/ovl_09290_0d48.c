@@ -47,11 +47,11 @@ extern void sceVu0CopyVectorXYZ(float *, float *);
 extern void sceVu0InterVectorXYZ(float *, float *, float *, float);
 
 extern void fn_ovl_0ee8(OvlPart_09290_0d48 *);
-extern OvlCtx_09290_0d48 *fn_ovl_1020(void);
+extern OvlCtx_09290_0d48 *toxic_spray_puddle_alloc(void);
 extern void effect_task_free(void *);
 extern float bezier_eval_quad(float, float, float, float);
 
-void ovl_09290_0d48(void *task)
+void toxic_spray_arc_task(void *task)
 {
     float tmp[4];
     OvlArc_09290_0d48 *arc = &g_ovl_5110;
@@ -92,7 +92,7 @@ void ovl_09290_0d48(void *task)
     }
 }
 
-void ovl_09290_0ee8(OvlPart_09290_0d48 *part)
+void toxic_spray_droplet_hit_cb(OvlPart_09290_0d48 *part)
 {
     float m[16];
     float v[4];
@@ -113,7 +113,7 @@ void ovl_09290_0ee8(OvlPart_09290_0d48 *part)
     sceVu0ApplyMatrix(v, m, v);
 
     if (v[1] >= g_ovl_5140) {
-        ctx = fn_ovl_1020();
+        ctx = toxic_spray_puddle_alloc();
         if (ctx != 0) {
             particle_mgr_start(g_ovl_mgr, ctx, 0.3f, 3, 0, 0, 0);
             ctx->pos[0] = v[0];

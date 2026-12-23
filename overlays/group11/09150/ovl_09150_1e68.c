@@ -198,7 +198,7 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
-void func_01B01E68(Update_09150_1e68 *u)
+void ultima_scene_task(Update_09150_1e68 *u)
 {
     Controller_09150_1e68 *s = u->controller;
     int i, j;
