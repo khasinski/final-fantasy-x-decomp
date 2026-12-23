@@ -1298,16 +1298,6 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
     next_prim:
         switch ((s8)ptByte) {
         case OMD_G3:
-            break;
-        case OMD_GT3:
-            goto case_2; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-        case OMD_G4:
-            goto case_4; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-        case OMD_GT4:
-            goto case_6; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-        default:
-            goto done_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-        }
             MODEL_DRAW(spr)->dma[0] = 0x20000009ULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0x8035C00000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x414141EEULL;
@@ -1322,7 +1312,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             ptByte = (u8)prim->ptype;
             goto tail_0; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
-        case_2:
+        case OMD_GT3:
             MODEL_DRAW(spr)->dma[0] = 0x2000000DULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0xC03DC00000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412EEEULL;
@@ -1346,7 +1336,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             ptByte = (u8)prim->ptype;
             goto tail_2; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
-        case_4:
+        case OMD_G4:
             MODEL_DRAW(spr)->dma[0] = 0x2000000BULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0xA036400000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x41414141EEULL;
@@ -1358,7 +1348,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             ptByte = (u8)prim->ptype;
             goto tail_4; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
-        case_6:
+        case OMD_GT4:
             MODEL_DRAW(spr)->dma[0] = 0x20000010ULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0xF03E400000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412EEEULL;
@@ -1414,7 +1404,9 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             OP_MD_KEEP_PTBYTE(ptByte);
             goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
-        done_prim:;
+        default:
+            break;
+        }
     }
     {
         s32 s1e0 = MODEL_RENDER(spr)->triangles;
@@ -2961,23 +2953,16 @@ u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
     OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 
 next_prim:
-    {
-        s8 ptype = prim->ptype;
-        if (ptype < 0) {
-            goto done_prims; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-        }
-        if (ptype >= 2) {
-            if (ptype == MDC_TRIANGLE_GROUP) {
-                goto case_10; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-            }
-            goto done_prims; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-        }
+    switch (prim->ptype) {
+    case OMD_G3:
+    case OMD_G3L:
         MODEL_RENDER(spr)->primitiveTag.control = 0x6005C00000008001ULL;
         MODEL_RENDER(spr)->primitiveTag.registers = 0x414141ULL;
         DebugPrintf(g_OpMdCharaPath3Fmt, prim);
         func_002EA328(1);
+        break;
 
-    case_10:
+    case MDC_TRIANGLE_GROUP:
         MODEL_RENDER(spr)->primitiveTag.control = 0x903DC00000008001ULL;
         {
             u32 t0 = opTextureBase(&reqBuf->textureOffsets.base.texture);
@@ -3000,8 +2985,10 @@ next_prim:
             OP_MD_DRAW_TRI_LIT(prim, count, spr2, vtxBuf, normBuf);
         }
         goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+
+    default:
+        break;
     }
-done_prims:
 
     g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
     g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
