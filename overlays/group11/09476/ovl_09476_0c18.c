@@ -13,7 +13,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int effect_script_run(EffectScript *);
 
-void ovl_09476_0c18(void *a0)
+void wakizashi_script_task(void *a0)
 {
     Ovl09476Work *s1 = D_01B08868;
     int s0 = effect_script_run(&D_01B087E8);

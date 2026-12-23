@@ -7,7 +7,7 @@ typedef struct {
 
 extern void effect_target_get_bone_pos(int, int, void *, void *);
 
-void ovl_09476_1448(Ovl09476Ctx *ctx)
+void wakizashi_track_sword_bone(Ovl09476Ctx *ctx)
 {
     float v[4];
 

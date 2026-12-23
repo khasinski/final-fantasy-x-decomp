@@ -4,7 +4,7 @@
 
 extern u32 g_tbl_0770[];
 
-extern void g_fn_43c0(Ribbon *, RibbonVector *, RibbonVector *);
+extern void ribbon_trail_draw(Ribbon *, RibbonVector *, RibbonVector *);
 extern void g_fn_4398(DelayedRibbon *);
 extern void *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
@@ -34,7 +34,7 @@ void zanmato_blade_ribbon_task(void *a0)
         effect_task_free(a0);
         return;
     }
-    g_fn_43c0(&trail->ribbon, &left, &right);
+    ribbon_trail_draw(&trail->ribbon, &left, &right);
 }
 
 void zanmato_blade_ribbon_start(void)

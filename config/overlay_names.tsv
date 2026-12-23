@@ -4147,3 +4147,16 @@ overlays/group11/09654/ovl_09654_01b05968.c	func_01B05968	zanmato_slice_targets_
 overlays/group11/09654/ovl_09654_01b05968_9654.c	func_01B05968	zanmato_slice_targets_start	Freezes targets, slices each target MDC mesh in half via zanmato_slice_target_mesh, and enqueues zanmato_sliced_targets_task (container 9654).
 overlays/group11/09654/ovl_09654_01b06058.c	func_01B06058	zanmato_is_unslicable_mode	Returns 1 when Zanmato cannot slice all targets (mode == 0).
 overlays/group11/09654/ovl_09654_01b06058.c	func_01B06070	zanmato_finish_camera_restore	Frees sliced-targets task, restores Yojimbo/allies/opponents visibility and camera, and marks cleanedUp.
+overlays/group11/09476/ovl_09476_0b18.c	ovl_09476_0b18	wakizashi_scene_start	Carves Wakizashi arena, initializes P8 mgr, object pool, EffectScript, and script/particle tasks.
+overlays/group11/09476/ovl_09476_0c18.c	ovl_09476_0c18	wakizashi_script_task	Runs Wakizashi EffectScript and motion sequence, marks finished and frees task on completion.
+overlays/group11/09476/ovl_09476_0ca0.c	ovl_09476_0ca0	wakizashi_particle_task	Updates Wakizashi P8 particle manager and calls MsEffectTerminate once finished.
+overlays/group11/09476/ovl_09476_0d08.c	ovl_09476_0d08	wakizashi_init_state	Initializes Wakizashi attacker position, yaw, single-vs-multi target flag, and motion flag.
+overlays/group11/09476/ovl_09476_0dc8.c	ovl_09476_0dc8	wakizashi_ribbon_init	Initializes Wakizashi sword slash Ribbon colors and clears segment count.
+overlays/group11/09476/ovl_09476_ribbon_draw.c	func_01B00DF0	ribbon_trail_draw	Shared [9476, 9478, 9654] smooth quad-strip ribbon trail updater and renderer.
+overlays/group11/09476/ovl_09476_1448.c	ovl_09476_1448	wakizashi_track_sword_bone	Updates Wakizashi glint emitter position to Yojimbo bone 0xE2 offset (-30, 0, 0).
+overlays/group11/09476/ovl_09476_1490.c	ovl_09476_1490	wakizashi_sword_glint_start	Starts Wakizashi sword glint emitter (slot 0) tracking bone 0xE2.
+overlays/group11/09476/ovl_09476_14f8.c	ovl_09476_14f8	wakizashi_blade_ribbon_task	Samples Yojimbo weapon opt points 0xB and 0xC, fades alpha, and draws slash ribbon via ribbon_trail_draw.
+overlays/group11/09476/ovl_09476_1590.c	ovl_09476_1590	wakizashi_slash_start	Starts angled Wakizashi slash arc emitter (slot 3), initializes ribbon, and enqueues wakizashi_blade_ribbon_task.
+overlays/group11/09476/ovl_09476_16c8.c	ovl_09476_16c8	wakizashi_wave_trail_cb	Allocates pooled P8 object and spawns trailing slash wave burst (slot 4) behind Wakizashi shockwave projectile.
+overlays/group11/09476/ovl_09476_1778.c	ovl_09476_1778	wakizashi_hit_vibrate_cb	One-shot callback playing Wakizashi hit vibration stream 2.
+overlays/group11/09476/ovl_09476_17b0.c	func_01B017B0	wakizashi_waves_launch	Launches ground-skimming Wakizashi wave projectiles and timed hit/damage emitters toward every target.

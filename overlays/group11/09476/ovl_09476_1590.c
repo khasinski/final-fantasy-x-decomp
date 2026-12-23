@@ -26,16 +26,16 @@ typedef struct {
     float f3380;
 } Ovl09476Work_1590;
 
-extern void D_01B014F8(P8Task *);
+extern void wakizashi_blade_ribbon_task(P8Task *);
 extern u8 D_01B087A0[];
 extern Ovl09476Work_1590 *D_01B08868;
 
-extern void func_01B00DC8(void *);
+extern void wakizashi_ribbon_init(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_start(void *, void *, int, int, float, int, int);
 
-void ovl_09476_1590(void)
+void wakizashi_slash_start(void)
 {
     Ovl09476Work_1590 *s1 = D_01B08868;
     Ovl09476Sub *s0 = &s1->sub;
@@ -60,6 +60,6 @@ void ovl_09476_1590(void)
     s0->fD4 -= 22.0f;
     s0->fE0 = 5.0f;
     s0->fE8 = 5.0f;
-    func_01B00DC8(s1->fF80);
-    effect_task_enqueue(effect_task_alloc(D_01B014F8));
+    wakizashi_ribbon_init(s1->fF80);
+    effect_task_enqueue(effect_task_alloc(wakizashi_blade_ribbon_task));
 }
