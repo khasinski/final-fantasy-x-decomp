@@ -1,5 +1,6 @@
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
+#include "p6_overlay.h"
 #include "common.h"
 #include "externs.h"
 
@@ -98,7 +99,6 @@ void EgoTaskTag_init(void *);
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
-#define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 
 DEF_CALL1(EgoTaskTag_init)
 DEF_CALL2(func_01B09928)
@@ -107,18 +107,17 @@ DEF_CALL4(EgoBonePos_init)
 DEF_CALL4(func_01B0F198)
 DEF_CALL2(func_01B0FEF0)
 
-static __inline__ void call_func_01B10BA8_a(void *a, void *b, void *c, void *d, void *e, void *f)
+/* func_01B10BA8 is this overlay's EgoStdMat_init. */
+static __inline__ void call_func_01B10BA8(void *mat, void *ringParent, void *parent, void *position, void *rotation, void *scale)
 {
-    void *m[6];
-    /* DEBT(REG): use a0 for the first word before passing the message address */
-    register void *a0_tmp __asm__("$4") = a;
-    m[0] = a0_tmp;
-    m[4] = e;
-    m[1] = b;
-    m[2] = c;
-    m[3] = d;
-    m[5] = f;
-    func_01B10BA8(m);
+    EgoStdMatInit m;
+    m.obj = mat;
+    m.ringParent = ringParent;
+    m.parent = parent;
+    m.n0 = position;
+    m.n1 = rotation;
+    m.n2 = scale;
+    func_01B10BA8(&m);
 }
 
 static __inline__ void call_func_01B0A758(void *a, void *b, s32 c, u8 d)
@@ -130,8 +129,6 @@ static __inline__ void call_func_01B0A758(void *a, void *b, s32 c, u8 d)
     m.a = a;
     func_01B0A758(&m);
 }
-
-DEF_CALL6(func_01B10BA8)
 
 s32 unused_anima_summon_init(void)
 {
@@ -169,7 +166,7 @@ s32 unused_anima_summon_init(void)
     call_func_01B0E1B0(&D_01B00E00, &D_01B00B30);
     sceVu0CopyVector(D_01B00E00.v20_09645_01b07860.f, &D_01B00BB0);
 
-    call_func_01B10BA8_a(D_01B00E30, &D_01B00B30, D_01B008F0, &D_01B00E00, D_01B008C0, D_01B00890);
+    call_func_01B10BA8(D_01B00E30, &D_01B00B30, D_01B008F0, &D_01B00E00, D_01B008C0, D_01B00890);
 
     D_01B02400 = MsGetChrHandle(D_01B00740);
 

@@ -84,7 +84,7 @@ retry:
     case 13:
         if (s0->f40 >= 5) {
             s0->state = 20;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20:

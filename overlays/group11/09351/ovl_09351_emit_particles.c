@@ -8,7 +8,7 @@ extern ParticleModel D_01B0D700;
 extern struct {
     int unused, count;
 } D_01B011F0;
-extern void particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
 extern void particle_model_inv_cam_mtx(ParticleModel *);
 extern void effect_color_flash_start(ColorTrack *, int);
 extern void effect_zoom_blur_start(Burst *, int);
@@ -23,14 +23,13 @@ void hellfire_slab_phase1_update(void) {
     ColorTrack *first, *second;
     Burst *burst;
     int i;
-    /* DEBT(REG): Keep accel/tag in $4 across disjoint live ranges. */
-    /* DEBT(TYPE): pinned $4 holds float *acceleration then u32 mode tag. */
-    register union { float *p; u32 u; } a0_tmp __asm__("$4");
+    /* DEBT(REG): Keep accel in $4 for EMITTER_ADD_VECTOR operands. */
+    register float *accel __asm__("$4");
 
     {
         float *velocity = effect->emitter.velocity;
-        a0_tmp.p = effect->emitter.acceleration;
-        EMITTER_ADD_VECTOR(velocity, a0_tmp.p);
+        accel = effect->emitter.acceleration;
+        EMITTER_ADD_VECTOR(velocity, accel);
         EMITTER_ADD_VECTOR(effect->emitter.position, velocity);
     }
     sceVu0UnitMatrix(matrix);
@@ -63,22 +62,10 @@ void hellfire_slab_phase1_update(void) {
 
     model = &D_01B0D700;
     particle_mgr_start(D_01B0D6B8, model, 0, 0, 0, 0, 0.2f);
-    {
-        /* DEBT(REG): Keep callback/phase in $3, position in $2, tag in $4. */
-        /* DEBT(TYPE): pinned $3 holds update callback pointer then s32 phase. */
-        register union { ParticleModelUpdate fn; s32 i; } v1_tmp __asm__("$3");
-        register float *position __asm__("$2");
-        v1_tmp.fn = particle_model_inv_cam_mtx;
-        a0_tmp.u = 2;
-        model->mode = (u8)a0_tmp.u;
-        model->update = v1_tmp.fn;
-        /* DEBT(ORDER): Keep model->update store before model->position address setup. */
-        __asm__("");
-        position = model->position;
-        MMI_COPY_VEC_A3(position, effect->origin);
-        v1_tmp.i = 2;
-        emitter->phase = v1_tmp.i;
-    }
+    model->update = particle_model_inv_cam_mtx;
+    model->mode = 2;
+    MMI_COPY_VEC_A3(model->position, effect->origin);
+    emitter->phase = 2;
 
     first = &effect->colors[0];
     first->start[0] = first->start[1] = first->start[2] = 0;

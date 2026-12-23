@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-#include "vu0_overlay.h"
+#include "vector_ops.h"
 extern P8PppMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[4][4];
 extern float g_pppCameraMatrix[4][4];
@@ -29,8 +29,6 @@ s32 particle_mgr_update_gated(P8PppMgr *manager, u8 *packet) {
     s32 count;
     P8PObj *cur;
     P8List *list;
-    /* DEBT(REG): retain the identity matrix in s6 across matrix calls. */
-    register float *id_p __asm__("$22");
 
     list = &manager->list;
     /* DEBT(ORDER): Keep the cursor reset before the simulation flag store. */
@@ -46,8 +44,7 @@ s32 particle_mgr_update_gated(P8PppMgr *manager, u8 *packet) {
     }
 
     effect_copy_screen_camera_mtx(&g_pppScreenMatrix[0][0], &g_pppCameraMatrix[0][0]);
-    id_p = &id_mat[0][0];
-    sceVu0UnitMatrix(id_p);
+    sceVu0UnitMatrix(&id_mat[0][0]);
 
     while ((cur = effect_list_iter_get(list)) != 0) {
         if (cur->flags & 0x8000) {
@@ -67,21 +64,16 @@ s32 particle_mgr_update_gated(P8PppMgr *manager, u8 *packet) {
 
                     switch (cur->mode) {
                     case 1:
-                        sceVu0RotMatrix(&mat[0][0], id_p, cur->rot.f);
+                        sceVu0RotMatrix(&mat[0][0], &id_mat[0][0], cur->rot.f);
                         break;
                     case 2:
-                        MMI_COPY_VEC_A3(mat[0], cur->basis.matrix[0]);
-                        /* DEBT(FAKE): hand-scheduled row copy uses the destination already in s2. */
-                        OVL_LQ_A3_IN3(mat[1], cur->basis.matrix[1]);
-                        OVL_SQ_A3_S2(mat[1]);
-                        /* DEBT(ORDER): Keep lq/sq split on mat[2]/mat[3] so ee-gcc keeps mat[1] (sp+16) in v1 and mat[2] (sp+32) in s8 (merging swaps them). */
-                        MMI_COPY_LQ_A3(mat[2], cur->basis.matrix[2]);
-                        MMI_COPY_SQ_A3(mat[2]);
-                        MMI_COPY_LQ_A3(mat[3], id_mat[3]);
-                        MMI_COPY_SQ_A3(mat[3]);
+                        copy_vec(mat[0], cur->basis.matrix[0]);
+                        copy_vec(mat[1], cur->basis.matrix[1]);
+                        copy_vec(mat[2], cur->basis.matrix[2]);
+                        copy_vec(mat[3], id_mat[3]);
                         break;
                     default:
-                        sceVu0RotMatrixZ(&mat[0][0], id_p, cur->rot.f[2]);
+                        sceVu0RotMatrixZ(&mat[0][0], &id_mat[0][0], cur->rot.f[2]);
                         sceVu0RotMatrixX(&mat[0][0], &mat[0][0], cur->rot.f[0]);
                         sceVu0RotMatrixY(&mat[0][0], &mat[0][0], cur->rot.f[1]);
                         break;

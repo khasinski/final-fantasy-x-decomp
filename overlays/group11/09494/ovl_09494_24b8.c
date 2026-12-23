@@ -3,10 +3,6 @@
 #include "vector_ops.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
-static inline void copy_vec_sp(void *dst, void *src) {
-    MMI_COPY_LQ_A3_SRC(src);
-    OVL_SQ_A3_M(dst);
-}
 
 typedef struct {
     u8 pad00[0x1BB0];
@@ -37,7 +33,7 @@ void blitz_ace_ball_toss_init(void)
     ObjA310_09494 *s2 = D_01B0A310;
     float ang;
 
-    copy_vec_sp(v0, s2->f1C10);
+    copy_vec(v0, s2->f1C10);
     v1[0] = 0.0f;
     ang = s2->f1F10 + 2.356194496154785f;
     if (ang > 3.1415927410125732f) {

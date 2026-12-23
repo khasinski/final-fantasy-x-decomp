@@ -260,7 +260,7 @@ top:
         call_8d60(&g_2cf0, g_908);
         call_5fc0(a29a0, g_8e8, 20, 1);
         s->phase = 10;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
 
     case 10: {
@@ -301,7 +301,7 @@ top:
         call_c538(p2bf0, g_908, p2aa0, g_e8fc, g_e8d0, 0);
         s->phase = 20;
         s->timer = 0;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
 
     case 20:

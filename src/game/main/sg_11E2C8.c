@@ -66,22 +66,22 @@ void Sg_DbColor(s32 a, s32 b, s32 c)
 
 void Sg_DbLine(void)
 {
-    u8 *p = g_SgDbBufferCur;
+    s16 *p = (s16 *)g_SgDbBufferCur;
 
     if (ffx_debugmode) {
-        *(s16 *)(p + 2) = 1; /* DEBT(CAST): s16 stores through the byte cursor (a union/s16 member does not reload the cursor like the original); DEBT(ORDER): scheduler flips these two stores */
-        *(s16 *)p = 1;
+        p[0] = 1;
+        p[1] = 1;
         g_SgDbBufferCur += 4;
     }
 }
 
 void Sg_DbLineStrip(void)
 {
-    u8 *p = g_SgDbBufferCur;
+    s16 *p = (s16 *)g_SgDbBufferCur;
 
     if (ffx_debugmode) {
-        *(s16 *)(p + 2) = 2; /* DEBT(CAST), DEBT(ORDER): see Sg_DbLine */
-        *(s16 *)p = 1;
+        p[0] = 1;
+        p[1] = 2;
         g_SgDbBufferCur += 4;
     }
 }
@@ -101,12 +101,12 @@ void Sg_DbVertex(float *v)
 
 void Sg_Db2DVertex(s32 a, s32 b)
 {
-    u8 *p = g_SgDbBufferCur;
+    s16 *p = (s16 *)g_SgDbBufferCur;
 
     if (ffx_debugmode) {
-        *(s16 *)p = 4; /* DEBT(CAST): see Sg_DbLine */
-        *(s16 *)(p + 2) = a;
-        *(s16 *)(p + 4) = b;
+        p[0] = 4;
+        p[1] = a;
+        p[2] = b;
         g_SgDbBufferCur += 8;
     }
 }

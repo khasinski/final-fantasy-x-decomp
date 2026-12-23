@@ -3,11 +3,8 @@
 void EgoChrOvr_restore_chr(CharacterDraw **arg)
 {
     CharacterDraw *n = *arg;
-    CharacterMessage message;
 
-    message.source = n->source;
-    message.restore = 1;
-    func_01B06FE0(&message);
+    ego_chr_set_draw_en_effect(n->source, 1);
     n->flags |= RESTORE_CHARACTER;
 }
 

@@ -1,0 +1,42 @@
+#ifndef FFX_EGO_TGTS_H
+#define FFX_EGO_TGTS_H
+
+#include "ego_init.h"
+
+/* All targets of a command, each with its own character block. */
+typedef struct EgoTgts {
+    EgoNode node;
+    u8 pad1C[4];
+    EgoChr chrs[8];             /* 0x020 */
+    int count;                  /* 0x520 */
+    u8 pad524[0x1C];
+} EgoTgts;
+
+extern void EgoTgts_init(void *);
+extern void EgoTgts_free(void *);
+extern void EgoTgts_detach(void *);
+
+static __inline__ void ego_tgts_init(EgoTgts *targets, EgoNode *parent, int context, void *unk0C, u8 flags)
+{
+    struct { EgoTgts *targets; EgoNode *parent; int context; void *unk0C; u8 flags; } m;
+    m.targets = targets;
+    m.parent = parent;
+    m.context = context;
+    m.unk0C = unk0C;
+    m.flags = flags;
+    EgoTgts_init(&m);
+}
+
+static __inline__ void ego_tgts_free(EgoTgts *targets)
+{
+    EgoTgts *m = targets;
+    EgoTgts_free(&m);
+}
+
+static __inline__ void ego_tgts_detach(EgoTgts *targets)
+{
+    EgoTgts *m = targets;
+    EgoTgts_detach(&m);
+}
+
+#endif
