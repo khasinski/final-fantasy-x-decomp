@@ -1,21 +1,13 @@
-#include "common.h"
-#include "externs.h"
+#include "ego_tgts.h"
 
+void EgoTgts_cleanup(EgoTgts **arg)
+{
+    EgoTgts *targets = *arg;
+    EgoChr *chr = targets->chrs;
+    int i;
 
-void EgoTgts_cleanup(u8 **arg) {
-    u8 *s3;
-    s32 i;
-    u8 *p;
-    void *sp0;
-    void *sp4;
-
-    s3 = *arg;
-    p = s3 + 0x20;
-    for (i = 0; i < *(s32 *)(s3 + 0x520); i++) {
-        sp0 = p;
-        func_01B0DF60(&sp0);
-        sp4 = p;
-        func_01B0DE58(&sp4);
-        p += 0xA0;
+    for (i = 0; i < targets->count; i++, chr++) {
+        ego_chr_detach(chr);
+        ego_chr_restore(chr);
     }
 }

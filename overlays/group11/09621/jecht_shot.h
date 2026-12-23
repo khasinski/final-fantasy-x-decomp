@@ -195,6 +195,25 @@ extern void sceVu0SubVector(void *, void *, void *);
 extern void sceVu0ScaleVector(void *, void *, float);
 extern void sceVu0CopyVector(void *, void *);
 
+extern void EgoCtrl_visit(void *);
+extern void EgoTaskTag_run_tasks(void *);
+
+/* Runs the tasks of a list. */
+static __inline__ void ego_task_tag_run_tasks(EgoTaskTag *tag)
+{
+    EgoTaskTag *m = tag;
+    EgoTaskTag_run_tasks(&m);
+}
+
+/* Visits all objects below `node`; objects that carry `mark` were visited already. */
+static __inline__ void ego_ctrl_visit(EgoNode *node, u8 mark)
+{
+    struct { EgoNode *node; u8 done, mark; } m;
+    m.node = node;
+    m.mark = mark;
+    EgoCtrl_visit(&m);
+}
+
 /* Vector helpers; each returns the vector that was written. */
 static __inline__ EgoFloat4 *chr_get_btl_pos(int id, EgoFloat4 *out)
 {
