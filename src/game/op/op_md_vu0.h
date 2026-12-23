@@ -9705,7 +9705,10 @@ typedef char OmdDrawRecordCheck[
 
 
 /* INLINE_ASM: VU0 skinning vertex transform and directional lighting loop (op_md_path3).
- * Evidence: VU0 COP2 (lqc2/vmulax/vsqrt/vwaitq/sqc2), MMI (pextlb/ppacb), .set noreorder. */
+ * Evidence: VU0 COP2 (lqc2/vmulax/vsqrt/vwaitq/sqc2), MMI (pextlb/ppacb), .set noreorder.
+ * DEBT(REG): the loop reads the points through $19 and the normals through $20, but nothing sets them, neither this
+ * block nor op_md_path3: the original relies on what its caller left there. No C variable holds these values, so there
+ * is no operand to give. op_md_c.h takes both tables from the request. */
 #define OP_MD_SKIN_TRANSFORM_AND_LIGHT(req, omd, vert_cnt, norm_buf, vtx_buf) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -11022,8 +11025,11 @@ typedef char OmdDrawRecordCheck[
     }
 
 /* INLINE_ASM: VU0 direct textured triangle type-0x22 packet loop (op_md_path3).
- * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
-#define OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr, vtx_buf) \
+ * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub.
+ * norm_buf is in $25, which func_002B37A0 may change: the lq in the loop loads it again from saved_norm, the copy that the
+ * caller made before the call. For the C code the variable keeps its value, so it is an input. In retail this lq is
+ * most likely gcc's own reload. */
+#define OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr, vtx_buf, norm_buf, saved_norm) \
     { \
         __asm__ volatile(OP_MD_SAVE_S012_ASM(%0, %1) : : "r"(spr), "i"(offsetof(ModelRenderScratch, savedS2)) : "memory"); \
         __asm__ volatile( \
@@ -11119,7 +11125,7 @@ typedef char OmdDrawRecordCheck[
         "and $4, $4, $3\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
-        "lq $25, 0xA0($29)\n\t" \
+        "lq %6, %7\n\t" \
         "qmfc2.ni $6, $vf21\n\t" \
         OP_MD_LOAD_TRI_COLORS \
         "pextlb $2, $0, $2\n\t" \
@@ -11253,7 +11259,9 @@ typedef char OmdDrawRecordCheck[
         "8:\n\t" \
         OP_MD_LOAD_S012_ASM(%2, %4) \
         ".set reorder\n\t" \
-        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), OP_MD_DRAW_OFFSETS \
+        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), \
+            "i"(offsetof(ModelRenderScratch, savedS2)), "i"(offsetof(ModelRenderScratch, state.shading.color)), \
+            "r"(norm_buf), "m"(saved_norm) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 

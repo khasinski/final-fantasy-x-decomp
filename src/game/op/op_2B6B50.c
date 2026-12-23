@@ -843,8 +843,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
         s32 primOfs;
         register u32 blendVal __asm__("$5");
         MODEL_RENDER(spr)->vertices = vb;
-        MODEL_RENDER(spr)->normals = nb;
-        __asm__(""); /* DEBT(ORDER): store 0x394/0x390 before loading flags */
+        MODEL_ROWS(spr)->normals = nb;
         flags = reqBuf->flags;
         if (!(flags & 0x40)) {
             if ((flags | omd->flag) & 0x400) {
@@ -857,9 +856,10 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                 op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                 OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                 {
-                    register s32 ncnt __asm__("$24") = omd->nc;
                     u8 *nsrc = reqBuf->geometry.tables.normals;
-                    if (ncnt > 0) {
+
+                    count = omd->nc;
+                    if (count > 0) {
                         nbOut = MODEL_RENDER(spr)->normals;
                         vbOut = MODEL_RENDER(spr)->vertices;
                         primOfs = omd->pa;
@@ -868,8 +868,8 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                             OP_MD_LIGHT_NORMAL_S16(nsrc, nbDst);
                             nbDst += 0x10;
                             nsrc += 6;
-                            ncnt--;
-                        } while (ncnt > 0);
+                            count--;
+                        } while (count > 0);
                         goto gs_setup; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 }
@@ -1305,11 +1305,11 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
 {
     u32 stackPad[8]; /* DEBT(PADDING): 0x0..0x1F($sp) — preserve original 0x150 stack frame */
     u8 mtxBuf[0x80]; /* 0x20..0x9F($sp) */
-    volatile u_long128 savedT9; /* volatile: 0xA0..0xAF($sp) slot spilled/restored directly by inline asm across func_002B37A0 */
+    u_long128 savedT9; /* normBuf during func_002B37A0; OP_MD_DRAW_DIRECT_TRI_TEX_22 loads it again */
     uptr vcnt;
     u8 *nbS1;
     OmdH *omd;
-    register sptr ncnt __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register u32 *texTab __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
     s32 count;
     OmdPrimH *prim;
     register u8 *spr2 __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -1349,8 +1349,7 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
         vcnt = (u16)omd->vc;
         nb = vb + (tmp2 << 4);
         MODEL_RENDER(spr)->vertices = vb;
-        MODEL_RENDER(spr)->normals = nb;
-        __asm__("" :  : "r"(nb)); /* DEBT(ORDER): keep buffer stores before flag check */
+        MODEL_ROWS(spr)->normals = nb;
         flags = reqBuf->flags;
         if (!(flags & 0x40)) {
             if ((flags | omd->flag) & 0x400) {
@@ -1365,8 +1364,8 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
                     OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                     {
                         u8 *nsrc = reqBuf->geometry.tables.normals;
-                        ncnt = omd->nc;
-                        if (ncnt > 0) {
+                        count = omd->nc;
+                        if (count > 0) {
                             nbOut = MODEL_RENDER(spr)->normals;
                             vbOut = MODEL_RENDER(spr)->vertices;
                             tmp2 = omd->pa;
@@ -1374,8 +1373,8 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
                                 OP_MD_LIGHT_NORMAL_S16(nsrc, nbS1);
                                 nbS1 += 0x10;
                                 nsrc += 6;
-                                ncnt--;
-                            } while (ncnt > 0);
+                                count--;
+                            } while (count > 0);
                             __asm__("" : "+r"(tmp2)); /* DEBT(ORDER): lw nbOut before lui $t2 and lw vbOut */
                             prim = (OmdPrimH *)((u8 *)omd + tmp2);
                             goto after_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
@@ -1458,8 +1457,8 @@ next_prim:
             MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
             MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-            ncnt = (sptr)g_OpTexSizeTable;
-            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)ncnt, reqBuf);
+            texTab = g_OpTexSizeTable;
+            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, texTab, reqBuf);
         }
         {
             s32 litVal;
@@ -1507,8 +1506,8 @@ next_prim:
             MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
             MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-            ncnt = (sptr)g_OpTexSizeTable;
-            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)ncnt, reqBuf);
+            texTab = g_OpTexSizeTable;
+            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, texTab, reqBuf);
         }
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
@@ -1590,7 +1589,7 @@ next_prim:
             tmp2 = st->submittedTriangles;
             st->submittedTriangles = tmp2 + count;
         }
-        OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr2, vtxBuf);
+        OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr2, vtxBuf, normBuf, savedT9);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     lit_tri_untex:
