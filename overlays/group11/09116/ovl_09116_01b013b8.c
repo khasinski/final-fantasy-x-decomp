@@ -3,7 +3,7 @@ extern ImpactParticle *D_01B06D28;
 extern int D_01B06D2C;
 extern int D_01B06D30;
 
-ImpactParticle *func_01B013B8(void)
+ImpactParticle *impact_particle_pool_alloc(void)
 {
     int i;
     int idx;

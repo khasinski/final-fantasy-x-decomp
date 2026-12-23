@@ -2,7 +2,7 @@
 
 extern FrameParticle D_01D01BC0[64];
 
-void ovl_09228_0468(void)
+void regurgitate_debris_clear(void)
 {
     int i;
 

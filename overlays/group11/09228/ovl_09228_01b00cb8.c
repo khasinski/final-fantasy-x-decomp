@@ -1,6 +1,6 @@
 #include "scene.h"
 
-s32 func_01B00CB8(void)
+s32 regurgitate_ready_and_motion_step(void)
 {
     Vec4 v0 __attribute__((aligned(16)));
     Vec4 v1 __attribute__((aligned(16)));
@@ -123,7 +123,7 @@ s32 func_01B00CB8(void)
             tmpMtx[2][0] = D_01D02580[3][0] + D_01D02410[0];
             tmpMtx[2][1] = D_01D02580[3][1];
             tmpMtx[2][2] = D_01D02580[3][2] + D_01D02410[2];
-            func_01B00660(tmpMtx[2], 2, 15.0f, (float)((ft + 0.1) * 0.2));
+            regurgitate_debris_emit(tmpMtx[2], 2, 15.0f, (float)((ft + 0.1) * 0.2));
             D_01D02580[3][1] -= s * inv2 * 10.0f;
             if (t2 == 0xA) {
                 MsSetDamage(D_01B01940, -5, 6);

@@ -1,9 +1,9 @@
 #include "../frame_particle.h"
 #include "vu0.h"
 
-extern FrameParticle *func_01B004A8(void);
+extern FrameParticle *regurgitate_debris_alloc(void);
 
-void func_01B00660(float *base, int n, float k0, float k1)
+void regurgitate_debris_emit(float *base, int n, float k0, float k1)
 {
     int c = n - 1;
     FrameParticle *p;
@@ -16,7 +16,7 @@ void func_01B00660(float *base, int n, float k0, float k1)
         return;
     }
     do {
-        p = func_01B004A8();
+        p = regurgitate_debris_alloc();
         if (p == 0) {
             return;
         }

@@ -16,7 +16,7 @@ typedef struct {
     float val;
 } ArgC680;
 
-void ovl_09197_01b0c680(ArgC680 *a0)
+void EgoBgAmb_start_fade(ArgC680 *a0)
 {
     ObjC680 *obj = a0->obj;
     obj->f50 = a0->val;

@@ -41,9 +41,9 @@ extern P8Motion g_68a8;
 extern BlurTrack *g_68d4;
 extern ParticleShake *g_68d8;
 extern u8 shape_draw_work_reset_packet[];
-extern u8 fn_1120[];
-extern u8 fn_11d8[];
-extern void fn_1400(P8PObj *);
+extern u8 rainbow_main_task[];
+extern u8 rainbow_emit_rays_task[];
+extern void rainbow_attach_bone_cb(P8PObj *);
 extern void particle_apply_damage(P8PObj *);
 extern void particle_apply_hit_motion_only(P8PObj *);
 
@@ -53,8 +53,8 @@ extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8POb
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void particle_obj_pool_init(void *, int);
-extern P8Task *fn_6148(AttachedParticle *, int);
-extern AttachedParticle *fn_61e0(void);
+extern P8Task *attached_particle_pool_init(AttachedParticle *, int);
+extern AttachedParticle *attached_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_screen_blur_start(BlurTrack *, int);
@@ -65,7 +65,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
 
-int ovl_09429_0b70(void)
+int rainbow_scene_init(void)
 {
     float v00[4];
     u8 *heap = g_heap_base;
@@ -99,11 +99,11 @@ int ovl_09429_0b70(void)
         for (i = 0; i < 11; i++) {
             particle_mgr_start(mgr, obj, 1, 0.15f, t, 0, 0);
             obj->param.chr = k0;
-            obj->on_tick = fn_1400;
+            obj->on_tick = rainbow_attach_bone_cb;
             obj->mode = 2;
             particle_mgr_start(mgr, o1, 1, 0.15f, t, 0, 0);
             o1->param.chr = k1;
-            o1->on_tick = fn_1400;
+            o1->on_tick = rainbow_attach_bone_cb;
             o1->mode = 2;
             obj += 2;
             o1 += 2;
@@ -136,7 +136,7 @@ int ovl_09429_0b70(void)
     }
 
     particle_obj_pool_init(heap + 0x160000, 64);
-    fn_6148((AttachedParticle *)(heap + 0x168720), 32);
+    attached_particle_pool_init((AttachedParticle *)(heap + 0x168720), 32);
 
     t = 0;
     i = 0;
@@ -147,7 +147,7 @@ int ovl_09429_0b70(void)
         for (; i < 22; i++) {
             /* DEBT(ORDER): Preserve the store order from joint through scaleFrame. */
             volatile AttachedParticle *ordered;
-            AttachedParticle *n = fn_61e0();
+            AttachedParticle *n = attached_particle_pool_alloc();
             if (n == 0) {
                 break;
             }
@@ -220,8 +220,8 @@ int ovl_09429_0b70(void)
     q = effect_task_alloc(shape_draw_work_reset_packet);
     q[0x18] = 1;
     effect_task_enqueue(q);
-    effect_task_enqueue(effect_task_alloc(fn_11d8));
-    q = effect_task_alloc(fn_1120);
+    effect_task_enqueue(effect_task_alloc(rainbow_emit_rays_task));
+    q = effect_task_alloc(rainbow_main_task);
     q[0x18] = 2;
     effect_task_enqueue(q);
     return 0;

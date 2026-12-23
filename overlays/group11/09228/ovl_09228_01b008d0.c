@@ -1,6 +1,6 @@
 #include "scene.h"
 
-s32 ovl_09228_01b008d0(s32 arg0) {
+s32 regurgitate_init(s32 arg0) {
     Mat4 m00;
     SceneVector v40;
     Vec4 v50 __attribute__((aligned(16)));
@@ -39,7 +39,7 @@ s32 ovl_09228_01b008d0(s32 arg0) {
     Ch_SetOrgMatrix(D_01D023D0, D_01D02580[0]);
     D_01D023D8 = 0;
     D_01D023C0 = 0x47;
-    func_01B00800(D_01D0C970);
+    regurgitate_load_resources(D_01D0C970);
     func_0029B810(0, 0, -1);
     _pppInitData(&D_01D02620, D_01B00040);
     pppInitEnv(&D_01B01B60, &D_01D02620, D_01B01B90, 0x100000);
@@ -55,7 +55,7 @@ s32 ovl_09228_01b008d0(s32 arg0) {
     D_01B01A60.slotIndex = 1;
     D_01B019E0.slotIndex = 1;
     D_01B01960.slotIndex = 1;
-    func_01B00468();
+    regurgitate_debris_clear();
     func_002EF240(D_01B018F8, D_01B01908, 0x142);
     return 0;
 }

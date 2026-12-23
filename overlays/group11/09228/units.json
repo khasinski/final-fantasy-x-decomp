@@ -87,7 +87,7 @@
       "D_01D02600": "0x01D02600",
       "D_01D02620": "0x01D02620",
       "func_01B004E0": "0x01B004E0",
-      "func_01B00660": "0x01B00660"
+      "regurgitate_debris_emit": "0x01B00660"
     },
     "rodata_start": "0x01B01918"
   },
@@ -137,7 +137,7 @@
       "D_01D02600": "0x01D02600",
       "D_01D02620": "0x01D02620",
       "func_01B004E0": "0x01B004E0",
-      "func_01B00660": "0x01B00660"
+      "regurgitate_debris_emit": "0x01B00660"
     }
   },
   {
@@ -207,7 +207,7 @@
     "functions": 1,
     "discovered_code_bytes": 416,
     "syms": {
-      "func_01B004A8": "0x01B004A8"
+      "regurgitate_debris_alloc": "0x01B004A8"
     },
     "cflags": [
       "-O2"
@@ -250,8 +250,8 @@
       "D_01D02600": "0x01D02600",
       "D_01D02620": "0x01D02620",
       "D_01D0C970": "0x01D0C970",
-      "func_01B00468": "0x01B00468",
-      "func_01B00800": "0x01B00800"
+      "regurgitate_debris_clear": "0x01B00468",
+      "regurgitate_load_resources": "0x01B00800"
     },
     "rodata_start": "0x01B01910"
   }

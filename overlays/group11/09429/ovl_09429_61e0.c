@@ -3,7 +3,7 @@ extern AttachedParticle *D_01B0B5FC;
 extern s32 D_01B0B600;
 extern s32 D_01B0B604;
 
-AttachedParticle *ovl_09429_61e0(void)
+AttachedParticle *attached_particle_pool_alloc(void)
 {
     s32 i;
     s32 idx = D_01B0B600;

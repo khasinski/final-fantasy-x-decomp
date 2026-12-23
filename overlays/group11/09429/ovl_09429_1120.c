@@ -24,7 +24,7 @@ extern P8PObj *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 
-void ovl_09429_1120(P8Task *task)
+void rainbow_main_task(P8Task *task)
 {
     int r0;
     int r1;
@@ -37,7 +37,7 @@ void ovl_09429_1120(P8Task *task)
     }
 }
 
-void ovl_09429_11d8(void)
+void rainbow_emit_rays_task(void)
 {
     float m0[16];
     float m1[16];
@@ -94,7 +94,7 @@ void ovl_09429_11d8(void)
     }
 }
 
-void ovl_09429_1400(P8PObj *obj)
+void rainbow_attach_bone_cb(P8PObj *obj)
 {
     float m0[16];
     float m1[16];

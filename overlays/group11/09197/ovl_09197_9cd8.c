@@ -30,7 +30,7 @@ extern void ego_group_effect_start(void *);
 extern void func_01B0BE58(PairPtr *);
 extern void EgoTaskTag_init(void **);
 
-int func_01B09CD8(void)
+int pain_init(void)
 {
     PairPtr pair;
     void *p10;

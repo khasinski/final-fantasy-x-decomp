@@ -135,11 +135,11 @@ extern void EgoLookAng_init(void *);
 extern void EgdBlur_init(void *);
 extern void func_01B0B290(void *);
 extern void EgoNode_detach(void *);
-extern void func_01B0B8B8(void *);
-extern void func_01B0C320(void *);
+extern void ego_color_scalar_fade_start(void *);
+extern void EgoBgAmb_init(void *);
 extern void EgoBgAmb_cleanup(void *);
 extern void func_01B0C648(void *);
-extern void func_01B0C680(void *);
+extern void EgoBgAmb_start_fade(void *);
 extern void func_01B0CA78(void *);
 extern void func_01B0CAC8(void *);
 extern void func_01B0CB70(void *);
@@ -156,7 +156,7 @@ extern void func_01B11C58(void *);
 extern void func_01B124C8(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B09308(Arg9308 *arg)
+void pain_scene_task(Arg9308 *arg)
 {
     StackCmd sc;
     void *p30;
@@ -192,7 +192,7 @@ void func_01B09308(Arg9308 *arg)
 
         sc.c2.p00 = &D_01B03350;
         sc.c2.p04 = D_01B00AC8;
-        func_01B0C320(&sc.c2);
+        EgoBgAmb_init(&sc.c2);
 
         D_01B03350.f20 = 128.0f;
         D_01B03350.f24 = 128.0f;
@@ -205,7 +205,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c4f.p00 = &D_01B03350;
         sc.c4f.w04 = 1;
         sc.c4f.f08 = 0.01f;
-        func_01B0C680(&sc.c4f);
+        EgoBgAmb_start_fade(&sc.c4f);
 
         sc.c2.p00 = &D_01B033B0;
         sc.c2.p04 = D_01B00AC8;
@@ -245,7 +245,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c4f.w04 = 0;
         sc.c4f.f08 = 0.01f;
         sc.c4f.f0C = 0.01f;
-        func_01B0B8B8(&sc.c4f);
+        ego_color_scalar_fade_start(&sc.c4f);
 
         ctx->state = 10;
         /* fallthrough */
@@ -340,7 +340,7 @@ void func_01B09308(Arg9308 *arg)
         sc.emitter.stride = 0;
         sc.emitter.origin = &D_01B00EA0;
         sc.emitter.transform = &D_01B01180.anchor;
-        func_01B0A870(&sc.emitter);
+        EgoAncBld_init_anchor(&sc.emitter);
 
         D_01B012E0.anims[0] = op_oef2_a_get(D_01B006E0, 9, 0);
         D_01B012E0.anims[1] = op_oef2_a_get(D_01B006E0, 9, 1);
@@ -364,7 +364,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c4f.w04 = 1;
         sc.c4f.f08 = 0.7f;
         sc.c4f.f0C = 0.7f;
-        func_01B0B8B8(&sc.c4f);
+        ego_color_scalar_fade_start(&sc.c4f);
 
         sc.c6.p00 = D_01B08B68;
         sc.c6.p04 = D_01B00AC8;
@@ -460,7 +460,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c4f.p00 = &D_01B03350;
         sc.c4f.w04 = 0;
         sc.c4f.f08 = 0.02f;
-        func_01B0C680(&sc.c4f);
+        EgoBgAmb_start_fade(&sc.c4f);
 
         ctx->state++;
         /* fallthrough */

@@ -1,7 +1,7 @@
 #include "ffx/particle_step.h"
 #include "scene.h"
 
-s32 func_01B013D8(void)
+s32 regurgitate_update(void)
 {
     s32 frame;
     s32 t0;

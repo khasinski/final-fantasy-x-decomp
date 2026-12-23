@@ -12,8 +12,8 @@ extern u8 D_01B004B8[];
 extern const P8MotCmd D_01B004D0[];
 extern int D_01B0052C;
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void D_01B00D28(P8Task *);
-extern void D_01B01830(P8PObj *);
+extern void cone_breath_main_task(P8Task *);
+extern void cone_breath_attach_bone16_cb(P8PObj *);
 extern u8 particle_apply_damage[];
 extern P8Motion D_01B062E8;
 extern P8PObj D_01B06310[];
@@ -32,7 +32,7 @@ extern u8 D_01B0C730[];
 extern u8 D_01B7E0C0[];
 
 int func_002EFD78(void);
-P8Task *func_01B01320(ImpactParticle *a0, int a1);
+P8Task *impact_particle_pool_init(ImpactParticle *a0, int a1);
 int effect_target_get_chr_id(int a0);
 void effect_target_get_pos(int a0, float *a1, int a2);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -46,7 +46,7 @@ void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
 float vec3_distance(float *a0, float *a1);
 void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
 
-int func_01B00950(void)
+int cone_breath_scene_init(void)
 {
     u8 *base = D_01B7E0C0;
     float v00[4];
@@ -73,7 +73,7 @@ int func_01B00950(void)
     obj = &D_01B06D80;
     particle_mgr_start(mgr, obj, 0, 0x1D, 0, 0, 0.12f);
     effect_target_get_pos(-1, obj->trans.f, 1);
-    obj->on_tick = D_01B01830;
+    obj->on_tick = cone_breath_attach_bone16_cb;
     effect_sound_seq_init(base + 0x18E000, D_01B0C730, D_01B004A0);
     obj->attachment = base + 0x18E000;
 
@@ -115,9 +115,9 @@ int func_01B00950(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    func_01B01320((ImpactParticle *)(base + 0x180000), 0x200);
+    impact_particle_pool_init((ImpactParticle *)(base + 0x180000), 0x200);
 
-    t = effect_task_alloc(D_01B00D28);
+    t = effect_task_alloc(cone_breath_main_task);
     t->group = 2;
     effect_task_enqueue(t);
 

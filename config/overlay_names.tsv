@@ -5258,3 +5258,30 @@ overlays/group11/09571/ovl_09571_main.c	func_01B00898	celestial_sphere_busy_wait
 overlays/group11/09571/ovl_09571_main.c	func_01B00968	celestial_sphere_part0_update	Tracks Tidus bone 0x2B position and steps Celestial Sphere particle part 0.
 overlays/group11/09571/ovl_09571_main.c	func_01B00A60	celestial_sphere_part0_end	Frees particle objects for Macalania Celestial Sphere part 0.
 overlays/group11/09571/ovl_09571_main.c	func_01B00AB0	celestial_sphere_init	Macalania Celestial Sphere overlay init binding particle resources, timed ring, and player char handle.
+overlays/group11/09116/ovl_09116_01b00950.c	func_01B00950	cone_breath_scene_init	Breath (4025) scene init setting up particle mgr, motion seq, impact particle pool, and main task.
+overlays/group11/09116/ovl_09116_01b00d28.c	func_01B00D28	cone_breath_main_task	Breath (4025) main task stepping cloud emission, particles, motion seq, and terminating when done.
+overlays/group11/09116/ovl_09116_01b00db8.c	func_01B00DB8	cone_breath_emit_cloud_step	Breath (4025) per-frame emitter spawning randomized cone breath ImpactParticles.
+overlays/group11/09116/ovl_09116_01b01320.c	func_01B01320	impact_particle_pool_init	Clears ImpactParticle pool slots, resets cursor/count, and enqueues impact_particle_pool_update task.
+overlays/group11/09116/ovl_09116_01b013b8.c	func_01B013B8	impact_particle_pool_alloc	Allocates next inactive ImpactParticle slot with default 0x80808080 colors and active=1.
+overlays/group11/09116/ovl_09116_01b01440.c	ovl_09116_01b01440	impact_particle_pool_update	Steps active ImpactParticle animations and renders them via op_shape_draw.
+overlays/group11/09116/ovl_09116_attachment_point.c	func_01B01830	cone_breath_attach_bone16_cb	Computes rotated bone 16 offset transform and adds it to particle attachment position.
+overlays/group11/09228/ovl_09228_0468.c	ovl_09228_0468	regurgitate_debris_clear	Clears all 64 Regurgitate debris FrameParticle slots by setting frame to -1.
+overlays/group11/09228/ovl_09228_particle_slot.c	func_01B004A8	regurgitate_debris_alloc	Allocates a free FrameParticle slot from the 64-entry Regurgitate debris pool.
+overlays/group11/09228/ovl_09228_0660.c	func_01B00660	regurgitate_debris_emit	Spawns n randomized FrameParticle debris sprites around base position with scale factor k1.
+overlays/group11/09228/ovl_09228_0800.c	func_01B00800	regurgitate_load_resources	Cues OEF2 textures and sounds and fetches 4 sound entries for Regurgitate.
+overlays/group11/09228/ovl_09228_01b008d0.c	ovl_09228_01b008d0	regurgitate_init	Regurgitate overlay init capturing caster/target, starting 4 particle parts, and clearing debris pool.
+overlays/group11/09228/ovl_09228_01b00cb8.c	func_01B00CB8	regurgitate_ready_and_motion_step	Waits for cues, animates swallowed target launch trajectory, applies damage, and sets landing motion.
+overlays/group11/09228/ovl_09228_01b013d8.c	func_01B013D8	regurgitate_update	Regurgitate per-frame update playing SEs, rendering debris particles, and terminating after target motion.
+overlays/group11/09429/ovl_09429_0b70.c	ovl_09429_0b70	rainbow_scene_init	Rainbow/Photon Wings scene init setting up particle mgr, blur/shake/sound followers, motion seq, and tasks.
+overlays/group11/09429/ovl_09429_1120.c	ovl_09429_1120	rainbow_main_task	Rainbow/Photon Wings main task updating motion seq and particles and terminating when emitters finish.
+overlays/group11/09429/ovl_09429_1120.c	ovl_09429_11d8	rainbow_emit_rays_task	Rainbow/Photon Wings task periodically spawning randomized beam particle bursts around target center.
+overlays/group11/09429/ovl_09429_1120.c	ovl_09429_1400	rainbow_attach_bone_cb	Rainbow/Photon Wings particle callback attaching particle basis and position to indexed caster bone.
+overlays/group11/09429/ovl_09429_6148.c	ovl_09429_6148	attached_particle_pool_init	Clears AttachedParticle pool slots, resets cursor/count, and enqueues attached_particle_pool_update task.
+overlays/group11/09429/ovl_09429_61e0.c	ovl_09429_61e0	attached_particle_pool_alloc	Allocates next inactive AttachedParticle slot with default 0x80808080 colors, scaleFactor=1.0f, and active=1.
+overlays/group11/09429/ovl_09429_6290.c	ovl_09429_6290	attached_particle_pool_update	Steps active AttachedParticle lifetimes and animations and renders them via op_shape_draw.
+overlays/group11/09197/ovl_09197_9308.c	func_01B09308	pain_scene_task	Pain main scene Ego state-machine task playing vibration, ambient/blur fades, caster motion, and cleanup.
+overlays/group11/09197/ovl_09197_9cd8.c	func_01B09CD8	pain_init	Pain overlay init setting up battle targets, Ego task tag, particle env, cues, and starting group effect.
+overlays/group11/09197/ovl_09197_a870.c	func_01B0A870	EgoAncBld_init_anchor	EgoAncBld constructor attaching ring node, initializing ring storage, and binding origin and transform pointers.
+overlays/group11/09197/ovl_09197_01b0b8b8.c	ovl_09197_01b0b8b8	ego_color_scalar_fade_start	Starts color and scalar fade interpolation on an EgdBlur/Ego fade target node.
+overlays/group11/09197/ovl_09197_color_init.c	func_01B0C320	EgoBgAmb_init	EgoBgAmb constructor attaching node, setting initial color offset via yiSetColorOffset, and enabling render flag 4.
+overlays/group11/09197/ovl_09197_01b0c680.c	ovl_09197_01b0c680	EgoBgAmb_start_fade	Starts ambient color fade interpolation on an EgoBgAmb node by computing end-start delta.

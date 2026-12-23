@@ -12,7 +12,7 @@ extern s32 D_01B06D34;
 void effect_copy_screen_camera_mtx(float *, float *);
 void *op_shape_draw(void *, ShapeDrawParams *);
 
-void ovl_09116_01b01440(P8Task *task) {
+void impact_particle_pool_update(P8Task *task) {
     float mat00[16];
     float mat40[16];
     float mat80[16];

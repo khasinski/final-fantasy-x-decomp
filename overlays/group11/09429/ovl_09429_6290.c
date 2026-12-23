@@ -10,7 +10,7 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void effect_target_get_bone_pos(int, int, float *, float *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
-void ovl_09429_6290(P8Task *task)
+void attached_particle_pool_update(P8Task *task)
 {
     float m0[16];
     float m1[16];
