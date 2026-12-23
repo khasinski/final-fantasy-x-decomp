@@ -885,7 +885,7 @@ void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3);
 void opp_flash(ScriptThread *o, OpusPool *b)
 {
     ScriptSub *t = o->sub;
-    register int rgba __asm__("$6"); /* DEBT(REG): rgba in $6 holds the packed color returned by the vector calculation. */
+    int rgba;
 
     OPP_PACK_COLOR(rgba, t);
     b->packetCursor = op_flash_ot(b->packetCursor, rgba, t->a8.ub[0], t->a8.ub[1]);
