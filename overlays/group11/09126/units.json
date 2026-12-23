@@ -151,7 +151,14 @@
       "func_01B0B1E8": "0x01B0B1E8",
       "func_01B0BA58": "0x01B0BA58",
       "EgoTask_init": "0x01B0CA08",
-      "EgoTaskTag_push_back": "0x01B0CE10"
+      "EgoTaskTag_push_back": "0x01B0CE10",
+      "EgoChr_get_optpos17_grounded": "0x01B03490",
+      "EgoChr_init": "0x01B03730",
+      "EgoVec_init": "0x01B07188",
+      "EgoStdMat_init": "0x01B098F8",
+      "EgoSe_start": "0x01B0B1B0",
+      "EgoSe_init": "0x01B0B1E8",
+      "EgoNdPart_init": "0x01B0BA58"
     },
     "cflags": [
       "-O2"
