@@ -1912,12 +1912,8 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
         mtx[5] = one;
         mtx[11] = one;
         mtx[15] = 0.0f;
-        {
-            float f1 = 1.000030517578125f;
-            float f0 = -2.000030517578125f;
-            mtx[10] = f1;
-            mtx[14] = f0;
-        }
+        mtx[10] = 1.000030517578125f;
+        mtx[14] = -2.000030517578125f;
         op_mul_m(mtx, mtx, reqBuf->viewMatrix);
     }
 
@@ -2138,11 +2134,8 @@ next_prim:
         }
         OP_MD_KICK_STATE(spr2);
         count = prim->pc;
-        {
-            s32 c = g_OpDrawStats.submittedQuads;
-            prim++;
-            g_OpDrawStats.submittedQuads = c + count;
-        }
+        g_OpDrawStats.submittedQuads += count;
+        prim++;
         OP_MD_DRAW_CLIP_QUAD_UNTEX(prim, count, spr2, rawVtxBuf);
         goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
@@ -2160,11 +2153,8 @@ next_prim:
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         }
         count = prim->pc;
-        {
-            s32 c = g_OpDrawStats.submittedQuads;
-            prim++;
-            g_OpDrawStats.submittedQuads = c + count;
-        }
+        g_OpDrawStats.submittedQuads += count;
+        prim++;
         OP_MD_DRAW_CLIP_QUAD_TEX(prim, count, spr2, rawVtxBuf);
         goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
@@ -2818,12 +2808,9 @@ void op_md_ref_nolight(OmdH *omd, OpMdDrawReq *reqBuf, const Oef2Texture *envTex
     OP_MD_TRANSFORM_VERTS_DUAL(omd, reqBuf, spr);
     op_md_ref_uv_make(omd, reqBuf, spr, envBuf, (int)param, envTex->bufferWidth << 4, envTex->b0B << 4);
 
-    {
-        OmdPrimH *p = (OmdPrimH *)((u8 *)omd + omd->pa);
-        vtxBuf = MODEL_RENDER(spr)->vertices;
-        normBuf = MODEL_RENDER(spr)->normals;
-        prim = p;
-    }
+    prim = omdPrimitives(omd);
+    vtxBuf = MODEL_RENDER(spr)->vertices;
+    normBuf = MODEL_RENDER(spr)->normals;
     OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 
 next_prim:
@@ -2853,10 +2840,7 @@ next_prim:
         ((ModelPackedTex *)spr)->tex0.data = tex0;
         OP_MD_ENV_UV_SCROLL_AND_KICK(spr, texTab, count, scrollV);
         count = prim->pc;
-        {
-            s32 c = g_OpDrawStats.submittedQuads;
-            g_OpDrawStats.submittedQuads = c + count;
-        }
+        g_OpDrawStats.submittedQuads += count;
         prim++;
         OP_MD_DRAW_ENV_QUAD_VCOL(prim, count, spr, vtxBuf, normBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

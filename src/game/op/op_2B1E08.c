@@ -244,7 +244,6 @@ void op_vram_clear(s32 x0, s32 n)
             MMI_SQ_ZERO(0, p);
             k0 = 0x10000004;
             *(u32 *)p = k0;
-            __asm__(""); /* DEBT(ORDER) */
             ((OpImageQuad *)(p + 0x20))->quad = ((OpImageQuad *)(buf + 0x10))->quad;
             *(u64 *)(p + 0x10) = 0x2000000000000001ULL;
             *(u64 *)(p + 0x18) = 0xEEEE;
@@ -325,7 +324,6 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
             MMI_SQ_ZERO(0, q);
             k = 0x10000004;
             *(u32 *)q = k;
-            __asm__(""); /* DEBT(ORDER) */
             ((OpImageQuad *)(q + 0x20))->quad = ((OpImageQuad *)(buf + 0x10))->quad;
             *(u64 *)(q + 0x10) = 0x2000000000000001ULL;
             *(u64 *)(q + 0x18) = 0xEEEE;
@@ -432,7 +430,8 @@ void op_ot_draw(void) {
         (bucket)->last = (bucket); \
     } while (0)
 
-/* A DMA tag occupies an entire quadword. */
+/* A DMA tag occupies an entire quadword. The setter needs both the inline function and the macro in it: with the macro
+ * alone the compiler loads the addresses of the end tags before the loop, with the function alone it reorders the stores. */
 #define OP_TAG_STORE(tag, value) \
     do { \
         *(tag) = (value); \
