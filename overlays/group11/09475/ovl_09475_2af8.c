@@ -7,7 +7,7 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void effect_get_light_color_mtx(void *);
 extern void effect_get_light_dir_mtx(void *);
 
-void func_01B02AF8(Matrix model)
+void kozuka_draw_embedded_knife(Matrix model)
 {
     int c28;
     OverlayDraw draw;

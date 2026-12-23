@@ -4,7 +4,7 @@
 extern void *effect_target_get_handle(int);
 extern void effect_chr_dispose_with_mgrp(int);
 
-void func_01B01768(void)
+void kozuka_dispose_props(void)
 {
     Ch_Dispose(effect_target_get_handle(1));
     Ch_Dispose(effect_target_get_handle(2));

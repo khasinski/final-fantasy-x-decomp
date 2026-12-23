@@ -4079,3 +4079,27 @@ overlays/group11/09632/ovl_09632_20a8.c	func_01B02380	yojimbo_summon_petals_loop
 overlays/group11/09632/ovl_09632_20a8.c	func_01B023C0	dark_yojimbo_summon_gate_show_raised	Binds summon gate prop (target 1) transform, raises Y by -5.0, and unhides it.
 overlays/group11/09632/ovl_09632_20a8.c	func_01B02448	dark_yojimbo_summon_load_gate_tex	Loads summon gate prop (target 1) image and CLUT textures at VRAM 0x3540/0x3BD0.
 overlays/group11/09632/ovl_09632_20a8.c	func_01B024A8	yojimbo_summon_offset_yojimbo	Offsets Dark Yojimbo's position by rotated (-20, 0, -10).
+overlays/group11/09475/ovl_09475_0b28.c	ovl_09475_0b28	effect_gs_set_test_tex1_zbuf_clamp_nowait	Uploads GS TEST_1, TEX1_1, ZBUF_1, and CLAMP_1 via scratchpad GIF DMA without leading sync wait.
+overlays/group11/09475/ovl_09475_textured_mesh.c	func_01B00CE8	kozuka_draw_env_mesh	VU0/scratchpad double-buffered triangle renderer drawing MDC mesh with environment-mapped texture matrix.
+overlays/group11/09475/ovl_09475_1428.c	func_01B01428	kozuka_load_props	Starts async character loads for Kozuka props 0x3019 and 0x301F (throwing daggers).
+overlays/group11/09475/ovl_09475_1428.c	func_01B01448	kozuka_poll_props	Polls completion of async loads for Kozuka props 0x3019 and 0x301F.
+overlays/group11/09475/ovl_09475_1490.c	func_01B01490	kozuka_scene_start	Carves Kozuka work arena and MDC buffers, initializes P8 mgr, EffectScript, and script/particle tasks.
+overlays/group11/09475/ovl_09475_15d0.c	func_01B015D0	kozuka_script_task	Runs Kozuka dual EffectScripts and motion sequences, disposes props and frees task on completion.
+overlays/group11/09475/ovl_09475_15d0.c	func_01B01698	kozuka_particle_task	Updates Kozuka P8 particle manager and calls MsEffectTerminate once ready.
+overlays/group11/09475/ovl_09475_1700.c	func_01B01700	kozuka_init_state	Initializes Kozuka attacker origin, yaw, task handles, and motion completion flags.
+overlays/group11/09475/ovl_09475_1768.c	func_01B01768	kozuka_dispose_props	Disposes Kozuka prop targets 1-4 and character resources 0x3019 and 0x301F.
+overlays/group11/09475/ovl_09475_17c8.c	func_01B017C8	kozuka_capture_props_mdc	Captures Kozuka glint (target 1) and dagger (target 2) MDC geometries into scratch buffers.
+overlays/group11/09475/ovl_09475_18b8.c	func_01B018B8	kozuka_capture_target_mdc	Captures target 0 MDC geometry into D_01B0A070 for knife-sticking triangle selection.
+overlays/group11/09475/ovl_09475_project_points.c	func_01B019C0	vu0_project_points_keep_w	Transforms an array of 4D vertices by a 4x4 matrix via VU0 preserving W.
+overlays/group11/09475/ovl_09475_1a10.c	func_01B01A10	kozuka_project_target_bounds	Transforms target MDC vertices into world space and computes min/max bounding box.
+overlays/group11/09475/ovl_09475_select_triangles.c	func_01B01D80	kozuka_filter_hit_triangles	Filters target MDC triangles by backface culling, distance radius, facing angle, and height.
+overlays/group11/09475/ovl_09475_01b02138.c	func_01B02138	kozuka_find_hit_triangles	Captures and projects target MDC mesh and progressively relaxes filter criteria to collect at least 3 hit triangles.
+overlays/group11/09475/ovl_09475_choose_triangles.c	ovl_09475_choose_triangles	kozuka_choose_hit_triangles	Selects 3 spread-out target triangles and computes initial sticking orientations for the three Kozuka daggers.
+overlays/group11/09475/ovl_09475_01b02850.c	func_01B02850	kozuka_draw_glint_task	Rotates environment map matrix and draws target 1 MDC glint via kozuka_draw_env_mesh.
+overlays/group11/09475/ovl_09475_01b02850.c	func_01B029D0	kozuka_alloc_props_start	Allocates prop 0x3019 and three 0x301F daggers, captures MDCs, picks 3 target triangles, and enqueues glint task.
+overlays/group11/09475/ovl_09475_2af8.c	func_01B02AF8	kozuka_draw_embedded_knife	Draws a single fading stuck Kozuka dagger MDC at the given world transform.
+overlays/group11/09475/ovl_09475_2c60.c	func_01B02C60	kozuka_embedded_knives_task	Tracks the 3 chosen target triangles on the animating enemy and renders the 3 embedded Kozuka daggers.
+overlays/group11/09475/ovl_09475_3110.c	func_01B03110	kozuka_impact_track_cb	One-shot callback snapping hit particle emitter to stuck triangle centroid and playing vibration.
+overlays/group11/09475/ovl_09475_3200.c	func_01B03200	kozuka_impact_start	Stops glint task, spawns 3 hit emitters at stuck triangle centroids, applies damage, and starts embedded knives task.
+overlays/group11/09475/ovl_09475_01b03438.c	func_01B03438	kozuka_throw_particles_start	Starts Kozuka throwing particle emitters at Yojimbo hand bone 0x73 and origin.
+overlays/group11/09475/ovl_09475_01b03438.c	func_01B035A8	kozuka_embedded_knives_stop	Frees active kozuka_embedded_knives_task.

@@ -6,7 +6,7 @@ extern u8 D_01B0FCB0[];
 extern void effect_target_get_root_mtx(s32, float (*)[4]);
 extern void effect_vibrate_stream_play(void *, s32, s32);
 
-void func_01B03110(TriangleActor *actor) {
+void kozuka_impact_track_cb(TriangleActor *actor) {
     float base[4][4], transform[4][4], center[4];
     Selected *item = &D_01B0A068->selected[actor->selectionIndex];
     effect_target_get_root_mtx(0, base);

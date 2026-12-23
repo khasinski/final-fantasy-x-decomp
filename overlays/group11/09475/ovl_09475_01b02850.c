@@ -20,11 +20,11 @@ extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void sceVu0MulMatrix(float (*)[4], float (*)[4], float (*)[4]);
 extern void sceVu0UnitMatrix(float (*)[4]);
 extern void sceVu0RotMatrixY(float (*)[4], float (*)[4], float);
-extern void func_01B00B28(void);
+extern void effect_gs_set_test_tex1_zbuf_clamp_nowait(void);
 extern void effect_gs_restore_test_zbuf(void);
-extern void func_01B00CE8(struct Chr *, MdcHdr *, Matrix, float (*)[4], u64, s32);
-extern void func_01B017C8(void);
-extern void func_01B022E0(void);
+extern void kozuka_draw_env_mesh(struct Chr *, MdcHdr *, Matrix, float (*)[4], u64, s32);
+extern void kozuka_capture_props_mdc(void);
+extern void kozuka_choose_hit_triangles(void);
 extern void *effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, void *);
 extern void effect_target_set_hide_effect(s32, s32);
@@ -44,14 +44,14 @@ static inline void add_angle(float *p, float d) {
     *p = ang;
 }
 
-void func_01B02850(SceneTask *task) {
+void kozuka_draw_glint_task(SceneTask *task) {
     float mat[4][4];
     TriangleScene *work = D_01B0A068;
     struct Chr *p;
     u64 val;
     float ang;
 
-    func_01B00B28();
+    effect_gs_set_test_tex1_zbuf_clamp_nowait();
     p = effect_target_get_handle(1);
     val = *(u64 *)op_oef2_a_get(&D_01B0FCB0, 2, 5);
     add_angle(&work->angle, 0.062831856f);
@@ -64,11 +64,11 @@ void func_01B02850(SceneTask *task) {
         ang += 6.2831855f;
     }
     sceVu0RotMatrixY(mat, mat, ang);
-    func_01B00CE8(p, D_01B0A074, work->model, mat, val, 0x80);
+    kozuka_draw_env_mesh(p, D_01B0A074, work->model, mat, val, 0x80);
     effect_gs_restore_test_zbuf();
 }
 
-void func_01B029D0(void) {
+void kozuka_alloc_props_start(void) {
     SceneResources *tbl = &D_01B00628;
     TriangleScene *work;
     s32 id;
@@ -100,10 +100,10 @@ void func_01B029D0(void) {
     work = D_01B0A068;
     effect_target_set_org_mtx(1, work->model);
     effect_target_get_root_mtx(-1, work->model);
-    func_01B017C8();
-    func_01B022E0();
+    kozuka_capture_props_mdc();
+    kozuka_choose_hit_triangles();
     effect_target_set_hide_effect(1, 1);
     work->angle = 0.0f;
-    work->modelTask = effect_task_alloc(func_01B02850);
+    work->modelTask = effect_task_alloc(kozuka_draw_glint_task);
     effect_task_enqueue(work->modelTask);
 }

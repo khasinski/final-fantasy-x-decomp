@@ -11,7 +11,7 @@ extern void effect_target_get_root_mtx(s32, float (*)[4]);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_apply_damage(s32, s32);
 
-void func_01B03200(void) {
+void kozuka_impact_start(void) {
     float world[4][4];
     float transform[4][4];
     float center[4];
@@ -64,7 +64,7 @@ void func_01B03200(void) {
         sceVu0ApplyMatrix(actor->position, transform, center);
         actor->position[3] = 1.0f;
         actor->selectionIndex = i;
-        actor->update = func_01B03110;
+        actor->update = kozuka_impact_track_cb;
         if (i == 0) {
             effect_sound_seq_init(attachment, &D_01B0FCB0, D_01B004F0);
             actor->attachment = attachment;
@@ -80,7 +80,7 @@ void func_01B03200(void) {
         scene->holdFrames = hold;
         scene->fadeFrames = fade;
     }
-    task = effect_task_alloc(func_01B02C60);
+    task = effect_task_alloc(kozuka_embedded_knives_task);
     scene->triangleTask = task;
     effect_task_enqueue(task);
 }

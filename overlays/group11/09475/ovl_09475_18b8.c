@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 extern void *effect_target_get_handle(int);
 
-void func_01B018B8(void)
+void kozuka_capture_target_mdc(void)
 {
     struct Chr *p = effect_target_get_handle(0);
 

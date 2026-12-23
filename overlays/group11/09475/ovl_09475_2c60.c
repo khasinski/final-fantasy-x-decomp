@@ -18,7 +18,7 @@ static inline float wrap_angle(float a) {
     return a;
 }
 
-void func_01B02C60(SceneTask *task) {
+void kozuka_embedded_knives_task(SceneTask *task) {
     float m0[4][4];
     float m1[4][4];
     float m2[4][4];
@@ -100,6 +100,6 @@ void func_01B02C60(SceneTask *task) {
         sceVu0ScaleVectorXYZ(m0[0], m0[0], 0.002f);
         sceVu0ScaleVectorXYZ(m0[1], m0[1], 0.002f);
         sceVu0ScaleVectorXYZ(m0[2], m0[2], 0.002f);
-        func_01B02AF8(m0);
+        kozuka_draw_embedded_knife(m0);
     }
 }

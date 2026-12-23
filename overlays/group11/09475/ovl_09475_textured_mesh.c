@@ -34,7 +34,7 @@ static inline void copy_qword(void *dst, void *src)
     MMI_COPY_SQ_A3(dst);
 }
 
-void func_01B00CE8(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix texture, u64 tex0, int alpha)
+void kozuka_draw_env_mesh(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix texture, u64 tex0, int alpha)
 {
     Matrix screen, camera, transform;
     Vec bias, scale;

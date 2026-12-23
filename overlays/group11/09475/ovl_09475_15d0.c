@@ -13,13 +13,13 @@ extern P8Motion D_01B0A048;
 extern void *D_01B0A06C;
 
 extern void MsEffectTerminate(int);
-extern void func_01B01768(void);
+extern void kozuka_dispose_props(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 
-void func_01B015D0(SceneTask *task)
+void kozuka_script_task(SceneTask *task)
 {
     TriangleScene *s = D_01B0A068;
     int r0, r1;
@@ -32,12 +32,12 @@ void func_01B015D0(SceneTask *task)
     effect_motion_seq_update(&D_01B0A048);
     if (r0 != 0 && r1 != 0) {
         s->ready = 1;
-        func_01B01768();
+        kozuka_dispose_props();
         effect_task_free(task);
     }
 }
 
-void func_01B01698(SceneTask *task)
+void kozuka_particle_task(SceneTask *task)
 {
     TriangleScene *s = D_01B0A068;
 

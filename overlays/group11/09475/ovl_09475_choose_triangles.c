@@ -24,7 +24,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09475_choose_triangles(void)
+void kozuka_choose_hit_triangles(void)
 {
     Matrix world, matrix;
     Vec origin, position, angles, a, b, c;
@@ -54,7 +54,7 @@ void ovl_09475_choose_triangles(void)
     effect_target_get_pos(0, origin, 0);
     VEC_SUB(position, position, origin);
     sceVu0ApplyMatrix(position, matrix, position);
-    count = func_01B02138(hits, world, position);
+    count = kozuka_find_hit_triangles(hits, world, position);
     if (count < 3) {
         effect_target_get_pos(0, position, 5);
         item = work->selected;

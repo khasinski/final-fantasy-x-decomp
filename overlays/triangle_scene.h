@@ -53,10 +53,10 @@ extern TriangleScene *D_01B0A068;
 SceneTask *effect_task_alloc(void (*callback)(SceneTask *));
 void effect_task_enqueue(SceneTask *);
 void effect_task_free(SceneTask *);
-void func_01B015D0(SceneTask *);
-void func_01B01698(SceneTask *);
-void func_01B02AF8(Matrix model);
-void func_01B02C60(SceneTask *);
-void func_01B03110(TriangleActor *);
+void kozuka_script_task(SceneTask *);
+void kozuka_particle_task(SceneTask *);
+void kozuka_draw_embedded_knife(Matrix model);
+void kozuka_embedded_knives_task(SceneTask *);
+void kozuka_impact_track_cb(TriangleActor *);
 
 #endif
