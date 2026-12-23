@@ -4473,3 +4473,15 @@ overlays/group11/09088/ovl_09088_15b8.c	func_01B01668	effect_load_tex_clut_offse
 overlays/group11/09088/ovl_09088_15b8.c	func_01B01720	effect_load_tex_clut_lists	Loads textures and CLUTs from -1-terminated index lists via op_oef2_texture_load/clut_load.
 overlays/group11/09088/ovl_09088_1820.c	func_01B01820	mtx_make_unit_scale_001	Initializes a 4x4 matrix to an identity matrix uniformly scaled by 0.01f.
 overlays/group11/09088/ovl_09088_1820.c	func_01B01860	effect_motion_seq_init	Initializes a MotionSequence for a target character ID and command list (canonical effect_motion_seq_init).
+overlays/group11/09089/ovl_09089_open_0d60.c	func_01B00D60	lake_build_surface_mtx_bone3	Builds a horizontal surface-aligned scaled matrix from character bone 3 (matches 09710 lake_build_surface_mtx_bone3).
+overlays/group11/09089/ovl_09089_open_0e00.c	func_01B00E00	spring_hamon2_init	Starts looping water-ripple part 13 (rodata string 's1_hamon2_init %d') for Tidus/Yuna slots.
+overlays/group11/09089/ovl_09089_open_0ed8.c	func_01B00ED8	spring_hamon2_update	Updates water-ripple part 13 matrix from character bone 3 at water surface height and restarts on completion.
+overlays/group11/09089/ovl_09089_open_1008.c	func_01B01008	spring_part_close	Logs close string ('s1_hamon2_close'/'s1_hamon_close'/'s1_tear2_close'/'s1_tear_close') and frees PPP particle slot.
+overlays/group11/09089/ovl_09089_open_1058.c	func_01B01058	spring_hamon_init	Starts stationary water-ripple part 2 at world coordinates (-36.64, 0.3, -9.74) (rodata 's1_hamon_init %d').
+overlays/group11/09089/ovl_09089_open_1058.c	func_01B01130	spring_hamon_update	Updates stationary water-ripple part 2 matrix and advances PPP particle.
+overlays/group11/09089/ovl_09089_open_1238.c	func_01B01238	spring_tear2_init	Starts Yuna tear particle part 1 with scale 0.00865f (rodata string 's1_tear2_init %d').
+overlays/group11/09089/ovl_09089_open_1238.c	func_01B01358	spring_tear2_update	Tracks Yuna's face bone matrix without X-pitch offset and loops tear particle part 1.
+overlays/group11/09089/ovl_09089_open_1530.c	func_01B01530	spring_tear_init	Starts Yuna tear particle part 1 with scale 0.00925f (rodata string 's1_tear_init %d').
+overlays/group11/09089/ovl_09089_open_1530.c	func_01B01650	spring_tear_update	Tracks Yuna's face bone matrix with X-pitch rotation and loops tear particle part 1.
+overlays/group11/09089/ovl_09089_open_1858.c	func_01B01858	spring_effect_init	Initializes OEF2 resources, PPP heap, 4 timed rings, and Atel character handles 0/1 for Macalania Spring event.
+overlays/group11/09089/ovl_09089_open_1ac0.c	func_01B01AC0	spring_effect_draw	Drives timed ripple/tear rings from AtelEffectFlags 0..4 and terminates on flag 3.

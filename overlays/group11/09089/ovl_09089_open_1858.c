@@ -32,7 +32,7 @@ extern void func_01B020D0(const char *);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int func_01B01858(int arg)
+int spring_effect_init(int arg)
 {
     HeapCfg *c;
 

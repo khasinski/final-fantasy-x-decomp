@@ -13,7 +13,7 @@ extern char D_01B02C30[];
 extern int func_01B020A0(const char *, int);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
-int func_01B01AC0(void)
+int spring_effect_draw(void)
 {
     if (D_01B005E0 == 0) {
         return 0;

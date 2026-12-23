@@ -20,7 +20,7 @@ extern void mtx_make_scale_uniform(float *, float);
 extern void func_01B020A0(const char *, int);
 extern void func_01B02430(float *, int, float *, int, float, float);
 
-int func_01B01238(Slot80 *o)
+int spring_tear2_init(Slot80 *o)
 {
     float m0[16];
     float m1[16];
@@ -47,7 +47,7 @@ int func_01B01238(Slot80 *o)
     return 1;
 }
 
-int func_01B01358(Slot80 *o)
+int spring_tear2_update(Slot80 *o)
 {
     float m0[16];
     float m1[16];

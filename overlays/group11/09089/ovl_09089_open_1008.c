@@ -10,7 +10,7 @@ extern char D_01B02B78[];
 extern int func_01B020A0(const char *, int);
 struct PppMngFull;
 extern void _pppAllFreePObject(struct PppMngFull *);
-int func_01B01008(void *o)
+int spring_part_close(void *o)
 {
     func_01B020A0(D_01B02B78, D_01B008B0);
     g_PppCurrentHeapMgr = D_01B005F8;
