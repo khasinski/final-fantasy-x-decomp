@@ -7,7 +7,7 @@ extern void sceVu0DivVectorXYZ(float *, float *, float);
 extern void sceVu0FTOI4Vector(int *, float *);
 extern void func_01B055D8(int, int, int, int, int, int, unsigned long);
 
-int func_01B05720(float *a0, float *a1, unsigned long a2)
+int effect_debug_line_draw_clip(float *a0, float *a1, unsigned long a2)
 {
     float v0[4];
     float v1[4];

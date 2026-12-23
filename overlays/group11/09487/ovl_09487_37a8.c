@@ -8,12 +8,12 @@ extern int D_01B032F0;
 extern int D_01B032F4;
 
 
-int func_01B037A8(void)
+int death_fury_end_motion_init(void)
 {
     D_01B00AE0 = 0;
 }
 
-int func_01B037B8(void)
+int death_fury_end_motion_update(void)
 {
     if (D_01B00AE0 == 0) {
         if ((D_01B032F0 == 1 && D_01B032F4 == 1) || (D_01B032F0 - 1 == D_01B032F4)) {
