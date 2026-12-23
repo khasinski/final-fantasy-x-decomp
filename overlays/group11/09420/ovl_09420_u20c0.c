@@ -8,7 +8,7 @@ extern char D_01B04528[];
 
 int func_01B03858(char *, ...);
 
-int func_01B020C0(Slot80 *p)
+int geosgano_lake_init(Slot80 *p)
 {
     int idx = p - D_01B009B0;
 

@@ -57,7 +57,7 @@ void anim_particle_pool_set_forces(void *, int, float, float);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-SpawnParticle_09420_u24d0 *func_01B024D0(void *a0, void *a1, float *a2)
+SpawnParticle_09420_u24d0 *geosgano_spawn_smoke_particle(void *a0, void *a1, float *a2)
 {
     SpawnParticle_09420_u24d0 *p = anim_particle_pool_alloc(a0, a1);
 
@@ -79,7 +79,7 @@ SpawnParticle_09420_u24d0 *func_01B024D0(void *a0, void *a1, float *a2)
     return p;
 }
 
-int func_01B026D8(void)
+int geosgano_s3_smoke_init(void)
 {
     func_01B03858(D_01B04590);
     D_01B01164 = (u8 *)op_oef2_a_get(D_01B00874, 4, 0);
@@ -88,7 +88,7 @@ int func_01B026D8(void)
     return 1;
 }
 
-int func_01B02758(PPool_09420 *pool)
+int geosgano_s3_smoke_update(PPool_09420 *pool)
 {
     float pos[4];
     int i;
@@ -96,7 +96,7 @@ int func_01B02758(PPool_09420 *pool)
 
     Ch_ElemGetPos(D_01B01250, 0x85, 0, (struct Vec4 *)pos);
     if (D_01B01590 < 100) {
-        p = func_01B024D0(pool, D_01B01164, pos);
+        p = geosgano_spawn_smoke_particle(pool, D_01B01164, pos);
         if (p == 0) {
             func_01B03888(D_01B045A0);
         }
@@ -122,7 +122,7 @@ int func_01B02758(PPool_09420 *pool)
     return 1;
 }
 
-int func_01B02978(void)
+int geosgano_s0_smoke_init(void)
 {
     func_01B03858(D_01B045B0);
     D_01B01164 = (u8 *)op_oef2_a_get(D_01B00874, 4, 0);
@@ -131,7 +131,7 @@ int func_01B02978(void)
     return 1;
 }
 
-int func_01B029F8(PPool_09420 *pool)
+int geosgano_s0_smoke_update(PPool_09420 *pool)
 {
     float pos[4];
     int i;
@@ -139,7 +139,7 @@ int func_01B029F8(PPool_09420 *pool)
 
     Ch_ElemGetPos(D_01B01254, 0xA, 0, (struct Vec4 *)pos);
     if (D_01B01260 < 0x235 && D_01B01260 % 5 == 0) {
-        func_01B024D0(pool, D_01B01164, pos);
+        geosgano_spawn_smoke_particle(pool, D_01B01164, pos);
     }
     p = pool->items;
     for (i = 0; i < pool->count; i++, p++) {
@@ -161,7 +161,7 @@ int func_01B029F8(PPool_09420 *pool)
     return 1;
 }
 
-void func_01B02B48(Slot80 *p)
+void geosgano_splash_init(Slot80 *p)
 {
     func_01B03858(D_01B045C8, D_01B01258);
     g_PppCurrentHeapMgr = &D_01B00880;

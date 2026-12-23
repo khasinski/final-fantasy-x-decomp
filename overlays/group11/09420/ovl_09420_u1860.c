@@ -14,7 +14,7 @@ extern char D_01B04478[];
 
 int func_01B03858(char *, ...);
 
-int func_01B01860(Slot80 *p)
+int geosgano_swimsplash_init(Slot80 *p)
 {
     func_01B03858(D_01B04478, D_01B01258);
     if (p - D_01B01030 == 0) {
@@ -47,7 +47,7 @@ int func_01B01860(Slot80 *p)
     return 1;
 }
 
-int func_01B019B8(Slot80 *p)
+int geosgano_swimsplash_update(Slot80 *p)
 {
     float diff[4];
     float scaled[4];

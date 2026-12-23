@@ -8,7 +8,7 @@ extern char D_01B045F8[];
 
 int func_01B03858(char *, ...);
 
-void func_01B02CE8(Slot80 *p)
+void geosgano_pole_init(Slot80 *p)
 {
     int idx;
 

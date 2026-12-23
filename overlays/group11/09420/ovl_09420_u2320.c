@@ -7,7 +7,7 @@ extern char D_01B04550[];
 
 int func_01B03858(char *, ...);
 
-int func_01B02320(Slot80 *p)
+int geosgano_distortion_init(Slot80 *p)
 {
     func_01B03858(D_01B04550, D_01B01258);
     g_PppCurrentHeapMgr = &D_01B00880;

@@ -43,7 +43,7 @@ void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B03310(int a0)
+int geosgano_effect_init(int a0)
 {
     func_01B03858(D_01B04678);
     D_01B0085C = D_01B8FC50;

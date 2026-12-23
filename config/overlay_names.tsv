@@ -2999,3 +2999,40 @@ overlays/group11/09419/ovl_09419_2d30.c	func_01B02DF8	geosgano_escape_s0_bubble_
 overlays/group11/09419/ovl_09419_more200_b_particle_2e90.c	func_01B02E90	geosgano_escape_s0_bubble_close	Logs s0_bubble_close and frees ambient bubble PObject
 overlays/group11/09419/ovl_09419_2ee0.c	func_01B02EE0	geosgano_escape_effect_init	Logs op_effect_init, initializes PPP, TtRings, and binds PC_Tidus for 09419 Geosgano Escape
 overlays/group11/09419/ovl_09419_3168.c	func_01B03168	geosgano_escape_effect_update	Main frame loop stepping 09419 Geosgano Escape TtRings under Atel flags and terminating on finish
+overlays/group11/09420/ovl_09420_u16a8.c	func_01B016B0	geosgano_absorb2_init	Logs s3_absorb2_init and starts Geosgano suction burst PPP part
+overlays/group11/09420/ovl_09420_more200_b_particle_1788.c	func_01B01788	geosgano_absorb2_update	Steps Geosgano suction burst PPP slot paired with s3_absorb2_close
+overlays/group11/09420/ovl_09420_more200_b_particle_1788.c	func_01B01810	geosgano_absorb2_close	Logs s3_absorb2_close and frees suction burst PObject
+overlays/group11/09420/ovl_09420_u1860.c	func_01B01860	geosgano_swimsplash_init	Logs s3_swimsplash_init and starts swimming splash PPP parts
+overlays/group11/09420/ovl_09420_u1860.c	func_01B019B8	geosgano_swimsplash_update	Interpolates swimming splash position over 51 frames and steps PPP slot
+overlays/group11/09420/ovl_09420_more200_b_particle_1b10.c	func_01B01B10	geosgano_swimsplash_close	Logs s3_swimsplash_close and frees swimming splash PObject
+overlays/group11/09420/ovl_09420_u1b60.c	func_01B01B60	geosgano_absorb_init	Logs s3_absorb_init and starts Geosgano vortex suction PPP part
+overlays/group11/09420/ovl_09420_u1b60.c	func_01B01C18	geosgano_absorb_update	Tracks monster bone 0xB and steps vortex suction PPP part (logs change PPMID_FP_PDT_UZ_BAJ01)
+overlays/group11/09420/ovl_09420_more200_b_particle_1d48.c	func_01B01D48	geosgano_absorb_close	Logs s3_absorb_close and frees vortex suction PObject
+overlays/group11/09420/ovl_09420_u1d98.c	func_01B01D98	geosgano_fallrock_init	Logs s0_fallrock_init and starts stage-0 falling rocks PPP parts
+overlays/group11/09420/ovl_09420_more200_b_particle_1fe8.c	func_01B01FE8	geosgano_fallrock_update	Steps stage-0 falling rocks PPP slot paired with s0_fallrock_close
+overlays/group11/09420/ovl_09420_more200_b_particle_1fe8.c	func_01B02070	geosgano_fallrock_close	Logs s0_fallrock_close and frees falling rocks PObject
+overlays/group11/09420/ovl_09420_u20c0.c	func_01B020C0	geosgano_lake_init	Logs s0_lake_init and starts underwater lake surface PPP parts
+overlays/group11/09420/ovl_09420_more200_b_particle_2248.c	func_01B02248	geosgano_lake_update	Steps lake surface PPP slot paired with s0_lake_close
+overlays/group11/09420/ovl_09420_more200_b_particle_2248.c	func_01B022D0	geosgano_lake_close	Logs s0_lake_close and frees lake surface PObject
+overlays/group11/09420/ovl_09420_u2320.c	func_01B02320	geosgano_distortion_init	Logs s0_distortion_init and starts underwater distortion PPP part
+overlays/group11/09420/ovl_09420_more200_b_particle_23f8.c	func_01B023F8	geosgano_distortion_update	Steps underwater distortion PPP slot paired with s0_distortion_close
+overlays/group11/09420/ovl_09420_more200_b_particle_23f8.c	func_01B02480	geosgano_distortion_close	Logs s0_distortion_close and frees underwater distortion PObject
+overlays/group11/09420/ovl_09420_u24d0.c	func_01B024D0	geosgano_spawn_smoke_particle	Allocates a drifting underwater dust/smoke AnimatedParticle (logs per_overflow on fail)
+overlays/group11/09420/ovl_09420_u24d0.c	func_01B026D8	geosgano_s3_smoke_init	Logs s3_smoke_init, loads OEF2 shape 4, and initializes stage-3 smoke pool
+overlays/group11/09420/ovl_09420_u24d0.c	func_01B02758	geosgano_s3_smoke_update	Emits smoke around Tidus bone 0x85, applies alpha curve, and updates/draws pool
+overlays/group11/09420/ovl_09420_u24d0.c	func_01B02978	geosgano_s0_smoke_init	Logs s0_smoke_init, loads OEF2 shape 4, and initializes stage-0 smoke pool
+overlays/group11/09420/ovl_09420_u24d0.c	func_01B029F8	geosgano_s0_smoke_update	Emits smoke around Geosgano bone 0xA every 5 frames, applies alpha curve, and draws pool
+overlays/group11/09420/ovl_09420_u24d0.c	func_01B02B48	geosgano_splash_init	Logs s2_splash_init and starts stage-2 splash PPP part 5
+overlays/group11/09420/ovl_09420_more200_b_particle_2c10.c	func_01B02C10	geosgano_splash_update	Steps stage-2 splash PPP slot paired with s2_splash_close
+overlays/group11/09420/ovl_09420_more200_b_particle_2c10.c	func_01B02C98	geosgano_splash_close	Logs s2_splash_close and frees stage-2 splash PObject
+overlays/group11/09420/ovl_09420_u2ce8.c	func_01B02CE8	geosgano_pole_init	Logs s3_pole_init and starts temple pillar/pole collapse PPP parts
+overlays/group11/09420/ovl_09420_more200_b_particle_2ee8.c	func_01B02EE8	geosgano_pole_update	Steps pillar collapse PPP slot paired with s3_pole_close
+overlays/group11/09420/ovl_09420_more200_b_particle_2ee8.c	func_01B02F70	geosgano_pole_close	Logs s3_pole_close and frees pillar collapse PObject
+overlays/group11/09420/ovl_09420_u2fc0.c	func_01B02FC0	geosgano_nuki_init	Logs s1_nuki_init and starts stage-1 breakthrough PPP part
+overlays/group11/09420/ovl_09420_more200_b_particle_3090.c	func_01B03090	geosgano_nuki_update	Steps stage-1 breakthrough PPP slot paired with s1_nuki_close
+overlays/group11/09420/ovl_09420_more200_b_particle_3090.c	func_01B03118	geosgano_nuki_close	Logs s1_nuki_close and frees stage-1 breakthrough PObject
+overlays/group11/09420/ovl_09420_u3168.c	func_01B03168	geosgano_crash_init	Logs s0_crash_init and starts stage-0 crash impact PPP part
+overlays/group11/09420/ovl_09420_more200_b_particle_3238.c	func_01B03238	geosgano_crash_update	Steps stage-0 crash impact PPP slot paired with s0_crash_close
+overlays/group11/09420/ovl_09420_more200_b_particle_3238.c	func_01B032C0	geosgano_crash_close	Logs s0_crash_close and frees stage-0 crash PObject
+overlays/group11/09420/ovl_09420_u3310.c	func_01B03310	geosgano_effect_init	Logs op_effect_init, initializes PPP, TtRings, and binds tida_hd and mon_hd for 09420 Geosgano
+overlays/group11/09420/ovl_09420_u35b8.c	func_01B035B8	geosgano_effect_update	Main frame loop stepping 09420 Geosgano TtRings under Atel flags and terminating on finish

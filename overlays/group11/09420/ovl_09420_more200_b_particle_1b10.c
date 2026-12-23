@@ -7,7 +7,7 @@ extern char D_01B04490[];
 
 int func_01B03858(char *fmt, ...);
 
-int func_01B01B10(Slot80 *p)
+int geosgano_swimsplash_close(Slot80 *p)
 {
     func_01B03858(D_01B04490, D_01B01258);
     g_PppCurrentHeapMgr = &D_01B00880;

@@ -24,7 +24,7 @@ void func_01B038F0(int, int);
 void timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
 
-int func_01B035B8(void)
+int geosgano_effect_update(void)
 {
     if (D_01B00858 == 0) {
         return 0;
