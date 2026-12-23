@@ -6,7 +6,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern void effect_camera_init(int);
 extern ParticleMeshTransform *effect_camera_get_slot(int);
 
-void func_01B022D0(void)
+void hellfire_camera_init(void)
 {
     ParticleScene9351 *scene = D_01B0E828;
     ParticleMeshTransform *obj;
@@ -19,7 +19,7 @@ void func_01B022D0(void)
     MMI_COPY_VEC_A3(obj->matrix[3], scene->front);
 }
 
-void func_01B02340(void)
+void hellfire_draw_state_init(void)
 {
     InitParticleDraw(&D_01B0E828->draw);
 }
@@ -27,7 +27,7 @@ void func_01B02340(void)
 extern u8 *D_01B0E830;
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
-#define SHARED_FN func_01B023E0
+#define SHARED_FN hellfire_draw_mesh_mtx
 #define SHARED_S1 effect_copy_screen_camera_mtx
 #define SHARED_S2 D_01B0E828
 #define SHARED_S3 D_01B0E830

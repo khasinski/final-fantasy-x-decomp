@@ -13,10 +13,10 @@ extern void effect_target_set_org_mtx(s32 a0, void *a1);
 extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, float *a2);
 extern void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 extern float effect_target_get_ground_y(s32 a0);
-extern void func_01B01C18(void);
+extern void hellfire_init_ground_slab_bounds(void);
 extern void func_01B01E68(void);
 
-void ovl_09351_01b01a20(void)
+void hellfire_init_arena_layout(void)
 {
     float v00[4];             /* sp+0x00 */
     float v10[4];             /* sp+0x10 */
@@ -66,6 +66,6 @@ void ovl_09351_01b01a20(void)
     g->updateTask = 0;
     g->acknowledged = 0;
     D_01B0E81C = 1;
-    func_01B01C18();
+    hellfire_init_ground_slab_bounds();
     func_01B01E68();
 }

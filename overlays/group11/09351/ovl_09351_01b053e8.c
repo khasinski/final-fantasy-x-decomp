@@ -5,7 +5,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern void func_01B049F8(void);
 extern void func_01B04F20(void);
 extern void func_01B052C0(void);
-extern void func_01B02488(void);
+extern void hellfire_draw_slab_particles(void);
 
 void func_01B053E8(P8Task *task)
 {
@@ -20,5 +20,5 @@ void func_01B053E8(P8Task *task)
         func_01B052C0();
         break;
     }
-    func_01B02488();
+    hellfire_draw_slab_particles();
 }

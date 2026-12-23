@@ -13,7 +13,7 @@ extern void func_01B01700(void);
 extern void effect_tex_clut_cue_range(void *, s32, s32);
 extern void effect_sound_cue_range(void *, s32, s32);
 
-s32 func_01B01500(s32 a0)
+s32 hellfire_effect_init(s32 a0)
 {
 #include "shared/func_01B01500_09351_body.inc.c"
 }

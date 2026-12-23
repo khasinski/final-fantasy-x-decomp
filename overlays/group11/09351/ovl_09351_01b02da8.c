@@ -12,7 +12,7 @@ extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 extern int particle_mgr_start(void *, ParticleModel *, s32, s32, s32, s32, float);
 
-void func_01B02DA8(void)
+void hellfire_ground_burst_start(void)
 {
     ParticleScene9351 *scene = D_01B0E828;
     ColorTrack *color = &scene->colors[0];

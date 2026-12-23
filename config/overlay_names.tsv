@@ -3511,3 +3511,28 @@ overlays/group11/09734/ovl_09734_01b03858.c	func_01B03858	effect_sys_motion_seq_
 overlays/group11/09418/ovl_09418_01b02f08.c	func_01B02F08	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.
 overlays/group11/09525/ovl_09525_01b02000.c	func_01B02000	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.
 overlays/group11/09574/ovl_09574_01b01ec8.c	func_01B01EC8	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.
+overlays/group11/09351/ovl_09351_01b01500.c	func_01B01500	hellfire_effect_init	Initializes Hellfire targets/pools, clears VRAM, faces map center, and cues OEF2 textures and sounds.
+overlays/group11/09351/ovl_09351_01b01700.c	func_01B01700	hellfire_face_map_center	Computes caster-to-map-center yaw and turns caster via MsSetChrTargetDir.
+overlays/group11/09351/ovl_09351_01b017d8.c	func_01B017D8	hellfire_scene_start	Carves Hellfire work arena, initializes P8 particle manager, arena layout, camera, EffectScript, and update tasks.
+overlays/group11/09351/ovl_09351_01b01908.c	func_01B01908	hellfire_script_task	Steps EffectScript, updates motion and cameras, and frees task once scene finished flag is set.
+overlays/group11/09351/ovl_09351_01b01908.c	func_01B019B8	hellfire_particle_task	Steps particle_mgr_update and calls MsEffectTerminate once finished and acknowledged.
+overlays/group11/09351/ovl_09351_01b01a20.c	ovl_09351_01b01a20	hellfire_init_arena_layout	Computes Ifrit facing, front, rear, and ground anchor transforms relative to map center.
+overlays/group11/09351/ovl_09351_01b01c18.c	ovl_09351_01b01c18	hellfire_init_ground_slab_bounds	Builds rotated slab mesh transform and bounding box from front position and facing angle.
+overlays/group11/09351/ovl_09351_01b022d0.c	func_01B022D0	hellfire_camera_init	Initializes effect camera slot 0 aligned to Ifrit heading and front position.
+overlays/group11/09351/ovl_09351_01b022d0.c	func_01B02340	hellfire_draw_state_init	Initializes Hellfire scene OMD draw state via InitParticleDraw.
+overlays/group11/09351/ovl_09351_01b022d0.c	func_01B023E0	hellfire_draw_mesh_mtx	Multiplies screen, camera, and model matrices and draws OMD mesh via op1_md_draw.
+overlays/group11/09351/ovl_09351_01b02488.c	func_01B02488	hellfire_draw_slab_particles	Draws all active rock slab model particles via draw_model_particles.inc.
+overlays/group11/09351/ovl_09351_01b025e0.c	func_01B025E0	hellfire_camera_free	Frees Hellfire effect camera via effect_camera_free.
+overlays/group11/09351/ovl_09351_01b025e0.c	func_01B025E8	hellfire_darken_focus_start	Sets Sg_SetFocus depth planes and fades screen gray from 1.0 to 0.5 over 30 frames.
+overlays/group11/09351/ovl_09351_01b025e0.c	func_01B02638	hellfire_ifrit_leap_init	Initializes Ifrit vertical leap velocity (-6.0) and gravity (+0.1).
+overlays/group11/09351/ovl_09351_01b025e0.c	func_01B02678	hellfire_ifrit_leap_update	Integrates vertical leap velocity and gravity onto Ifrit world transform Y.
+overlays/group11/09351/ovl_09351_01b025e0.c	func_01B026A0	hellfire_ifrit_dive_init	Positions Ifrit 60 units above front anchor with dive velocity -2.0 and accel 0.0667.
+overlays/group11/09351/ovl_09351_01b025e0.c	func_01B026F8	hellfire_front_flame_start	Starts Hellfire front flame particle model 7 at front anchor.
+overlays/group11/09351/ovl_09351_01b02788.c	func_01B02788	particle_model_track_caster_bone	Copies caster bone position (model->arg.value) into model->position via effect_target_get_bone_pos.
+overlays/group11/09351/ovl_09351_01b027a0.c	func_01B027A0	hellfire_hand_flames_start	Starts particle part 11 tracking both Ifrit hand bones (0x11 and 0x37).
+overlays/group11/09351/ovl_09351_01b027a0.c	func_01B02860	hellfire_bezier_beams_task	Advances both hand-to-ground cubic bezier beams via bezier_eval_cubic and emits trail particles.
+overlays/group11/09351/ovl_09351_01b02ce0.c	func_01B02CE0	hellfire_bezier_beams_start	Initializes two bezier beam paths from bones 17 and 55 to groundCopy, enqueues task, and starts screen blur.
+overlays/group11/09351/ovl_09351_01b02da8.c	func_01B02DA8	hellfire_ground_burst_start	Triggers white screen flash, phase blur, screen shake, and ground burst particle models.
+overlays/group11/09351/ovl_09351_01b02f58.c	func_01B02F58	hellfire_targets_lift_task	Steps lifted target trajectories, rotation, and motion sequences during Hellfire eruption.
+overlays/group11/09351/ovl_09351_01b033b8.c	func_01B033B8	hellfire_targets_lift_start	Computes radial/vertical launch parameters for all targets and enqueues hellfire_targets_lift_task.
+overlays/group11/09351/ovl_09351_01b033b8.c	func_01B03640	hellfire_ifrit_charge_pose	Orients Ifrit from offsetPoint toward origin and computes meteor launchPoint.

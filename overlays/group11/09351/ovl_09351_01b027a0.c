@@ -7,7 +7,7 @@
 
 extern ParticleScene9351 *D_01B0E828;
 extern u8 D_01B0D6B8[];
-extern void D_01B02788(ParticleModel *);
+extern void particle_model_track_caster_bone(ParticleModel *);
 
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
@@ -17,21 +17,21 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_task_free(P8Task *a0);
 
-void func_01B027A0(void)
+void hellfire_hand_flames_start(void)
 {
     ParticleScene9351 *g = D_01B0E828;
     ParticleModel *it = &g->items[8];
 
     particle_mgr_start(D_01B0D6B8, it, 11, 0, 0, 0, 0.05f);
     it->arg.value = 0x11;
-    it->update = D_01B02788;
+    it->update = particle_model_track_caster_bone;
 
     it = &g->items[9];
     particle_mgr_start(D_01B0D6B8, it, 11, 0, 0, 0, 0.05f);
-    BindSecondBeamModel(it, D_01B02788);
+    BindSecondBeamModel(it, particle_model_track_caster_bone);
 }
 
-void func_01B02860(P8Task *a0)
+void hellfire_bezier_beams_task(P8Task *a0)
 {
     float v00[4];
     BeamPath *beam = D_01B0E828->beams;
