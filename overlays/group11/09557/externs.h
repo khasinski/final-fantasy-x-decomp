@@ -11,7 +11,7 @@ extern unsigned char D_01B00A28[];
 extern unsigned char D_01B00A48[];
 extern unsigned char D_01B00A68[];
 extern unsigned char D_01B10530[];
-extern void func_01B04328(void *);
+extern void EgoShake_start(void *);
 extern void func_01B05970(void *);
 extern void func_01B05BD8(void *);
 extern void func_01B096A0(void *);

@@ -44,12 +44,12 @@ extern struct Oef2Hdr *D_01B00640;
 extern struct HeapMgr D_01B10530;
 extern P8PppCfg *D_01B1055C;
 
-extern void func_01B04328(void *);
+extern void EgoShake_start(void *);
 extern void func_01B0E198(void *);
 struct AtelRumbleBank;
 extern void EgoListItm_unlink(void *);
 
-void func_01B02F60(Msg2F60 *a0) {
+void camisade_charge_burst_task(Msg2F60 *a0) {
     u8 pad00[0x10];
     Args30 a10;
     void *a40[4];
@@ -88,7 +88,7 @@ loop:
                 *(volatile float *)&p->f1C = f15;
             }
             a10.p20 = 0;
-            func_01B04328(a0_arg);
+            EgoShake_start(a0_arg);
         }
         {
             MsgE198 *p = (MsgE198 *)&a10;

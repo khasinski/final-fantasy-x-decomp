@@ -15,7 +15,7 @@ typedef struct {
 
 extern void EgoListItm_unlink(void *);
 
-void func_01B03250(TaskArg_09557_3250 *a)
+void camisade_landing_burst_task(TaskArg_09557_3250 *a)
 {
     Obj9557_09557_3250 *o = a->o;
 retry:

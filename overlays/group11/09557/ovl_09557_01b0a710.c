@@ -11,7 +11,7 @@ typedef struct ArgA710 {
 
 extern void EgoNode_attach(ArgA710 *);
 
-void func_01B0A710(register ArgA710 *s0)
+void EgoVecGdHit_init(register ArgA710 *s0)
 {
     EgoNode_attach(s0);
     s0->obj->f38 = 0;

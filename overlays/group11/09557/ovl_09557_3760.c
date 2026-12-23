@@ -24,19 +24,19 @@ extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B0D928(void *);
 extern void func_01B0D8F0(void *);
-extern void func_01B02C48(void *, void *, void *, void *);
-extern void func_01B030E0(void *, void *, void *);
-extern void func_01B02D50(void *, void *, void *);
+extern void camisade_cindy_anim_start(void *, void *, void *, void *);
+extern void camisade_charge_burst_start(void *, void *, void *);
+extern void camisade_leap_burst_start(void *, void *, void *);
 extern void func_01B09B70(void *);
-extern void func_01B032C8(void *, void *, void *);
-extern void func_01B035E8(void *, void *, void *);
+extern void camisade_landing_burst_start(void *, void *, void *);
+extern void camisade_impact_hit_start(void *, void *, void *);
 
 static __inline__ void call_f1f0(void *p) {
     void *m = p;
     EgoListItm_unlink(&m);
 }
 
-void func_01B03760(TaskArg3760 *a0) {
+void camisade_scene_task(TaskArg3760 *a0) {
     register void *r2_2_1 __asm__("$2"); /* DEBT(REG): pin $v0 for D_01B00800 in case 22 func_01B0D928 call setup */
     register void *r_3_1 __asm__("$3");  /* DEBT(REG): pin $v1 across case 0 pointer setups to match ee-gcc register selection */
     u8 *r_16_1;
@@ -332,12 +332,12 @@ loop:
             a10.p[0] = pa40;
             func_01B0D8F0(&a10);
 
-            func_01B02C48(fp + 0xB40, p5a0, p640, p40);
+            camisade_cindy_anim_start(fp + 0xB40, p5a0, p640, p40);
             *(s32 *)(fp + 0x18) = 10;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     case 10:
-        func_01B030E0(fp + 0x14A0, fp + 0x40, fp + 0x700);
+        camisade_charge_burst_start(fp + 0x14A0, fp + 0x40, fp + 0x700);
         *(s32 *)(fp + 0x54) = 60;
         *(s32 *)(fp + 0x18) += 1;
         /* fallthrough */
@@ -352,7 +352,7 @@ loop:
         *(s32 *)(fp + 0x18) = 31;
         break;
     case 31:
-        func_01B02D50(fp + 0xBA0, fp + 0x40, fp + 0x700);
+        camisade_leap_burst_start(fp + 0xBA0, fp + 0x40, fp + 0x700);
         *(s32 *)(fp + 0xB58) = 10;
         *(s32 *)(fp + 0x54) = 15;
         *(s32 *)(fp + 0x18) += 1;
@@ -456,16 +456,16 @@ loop:
                     *(volatile float *)&((float *)p)[7] = f20;
                     a10.m4328.p20 = 0;
                 }
-                func_01B04328(p_arg);
+                EgoShake_start(p_arg);
             }
 
-            func_01B032C8(fp + 0xEA0, s2, fp + 0x700);
+            camisade_landing_burst_start(fp + 0xEA0, s2, fp + 0x700);
 
             a10.p[0] = s1;
             a10.p[1] = sp0;
             func_01B05970(p);
 
-            func_01B035E8(fp + 0x11A0, s1, fp + 0x5A0);
+            camisade_impact_hit_start(fp + 0x11A0, s1, fp + 0x5A0);
 
             {
                 void *v1 = D_01B00A28;

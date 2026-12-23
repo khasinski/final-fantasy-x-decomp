@@ -4184,3 +4184,23 @@ overlays/group11/09558/ovl_09558_5db0.c	func_01B05DB0	EgoChrOvr_set_color_cfg	Co
 overlays/group11/09558/ovl_09558_5de0.c	func_01B05DE0	EgoChrOvr_start_ramp	Starts EgoChrOvr ramp animation with progress=1.0, step=1/count, target hA8, and flag bit 8.
 overlays/group11/09558/ovl_09558_5e20.c	func_01B05E20	EgoChrOvr_enable	Sets flag bit 1 on EgoChrOvr.
 overlays/group11/09558/ovl_09558_5e38.c	func_01B05E38	EgoChrOvr_init	Initializes EgoChrOvr node (class D_01B03670), links to parent, configures defaults, and enables Ch_SetCalcNorm.
+overlays/group11/09557/ovl_09557_29e8.c	func_01B029E8	camisade_cindy_anim_task	Drives Cindy's Camisade motion sequence (184-189, return leap 181-183 with linear position interpolation) and unlinks on finish.
+overlays/group11/09557/ovl_09557_2c48.c	func_01B02C48	camisade_cindy_anim_start	Copies Cindy's starting origin and enqueues camisade_cindy_anim_task.
+overlays/group11/09557/ovl_09557_2c48.c	func_01B02CD8	camisade_leap_burst_task	Waits for Camisade leap burst P8 particle completion flag (bit 4) then unlinks task.
+overlays/group11/09557/ovl_09557_01b02d50.c	func_01B02D50	camisade_leap_burst_start	Spawns Camisade leap P8 emitter (mode 0), starts EgoShake, plays vibration stream 1, and enqueues camisade_leap_burst_task.
+overlays/group11/09557/ovl_09557_2f60.c	func_01B02F60	camisade_charge_burst_task	After 38-frame delay starts EgoShake, spawns Camisade charge P8 emitter (mode 3), and plays vibration stream 0.
+overlays/group11/09557/ovl_09557_30e0.c	func_01B030E0	camisade_charge_burst_start	Builds Camisade charge transform at Cindy's origin and enqueues camisade_charge_burst_task.
+overlays/group11/09557/ovl_09557_3250.c	func_01B03250	camisade_landing_burst_task	Waits for Camisade landing burst P8 particle completion flag (bit 4) then unlinks task.
+overlays/group11/09557/ovl_09557_32c8.c	func_01B032C8	camisade_landing_burst_start	Spawns Camisade landing P8 emitter (mode 2) at Cindy's landing point and enqueues camisade_landing_burst_task.
+overlays/group11/09557/ovl_09557_34a0.c	func_01B034A0	camisade_impact_hit_task	After 3-frame delay spawns Camisade impact P8 emitter (mode 1), applies MsSetDamage, and plays vibration stream 2.
+overlays/group11/09557/ovl_09557_35e8.c	func_01B035E8	camisade_impact_hit_start	Builds scaled impact transform on target and enqueues camisade_impact_hit_task.
+overlays/group11/09557/ovl_09557_3760.c	func_01B03760	camisade_scene_task	Main Camisade Ego scene task orchestrating Cindy's bounce arc, background fade, shake, leap/landing/impact bursts, and return.
+overlays/group11/09557/ovl_09557_3f78.c	func_01B03F78	camisade_scene_start	Initializes Camisade scene work and enqueues camisade_scene_task on EgoTaskTag.
+overlays/group11/09557/ovl_09557_3f78.c	func_01B03FD8	camisade_effect_init	Entry point for Camisade overlay initializing Ego tree, EgoShake, P8 particle env, OEF2 cues, and camisade_scene_start.
+overlays/group11/09557/ovl_09557_3f78.c	func_01B04108	camisade_effect_fini	Detaches Camisade EgoShake node and clears screen offset.
+overlays/group11/09557/ovl_09557_4328.c	func_01B04328	EgoShake_start	Configures EgoShake X/Y amplitude ranges, duration, decay, and active/auto-detach flags.
+overlays/group11/09557/ovl_09557_4328.c	func_01B043A8	EgoShake_init	Initializes EgoShake node (class D_01B02310) and clears active flags and amplitude.
+overlays/group11/09557/ovl_09557_01b04430.c	func_01B0B860	EgoShake_visit	Shared [09557, 09621] EgoShake visit method driving randomized damped MsScreenOffset camera shake.
+overlays/group11/09621/ovl_09621_b860.c	func_01B0B860	EgoShake_visit	Shared [09557, 09621] EgoShake visit method driving randomized damped MsScreenOffset camera shake.
+overlays/group11/09557/ovl_09557_01b0a710.c	func_01B0A710	EgoVecGdHit_init	Attaches EgoVecGdHit ground-collision physics node and clears ground height f38.
+overlays/group11/09557/ovl_09557_01b0a780.c	func_01B0A780	EgoVecGdHit_visit	EgoVecGdHit visit method integrating parent position with velocity and bouncing/damping off ground plane f38.

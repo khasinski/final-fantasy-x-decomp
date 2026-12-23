@@ -31,11 +31,11 @@ typedef struct {
     void *p1C;
 } Args20_09557_35e8;
 
-extern void func_01B034A0(void);
+extern void camisade_impact_hit_task(void);
 
 extern void func_01B05388(void *);
 
-void func_01B035E8(Ovl09557Work_09557_35e8 *a0, void *a1, void *a2) {
+void camisade_impact_hit_start(Ovl09557Work_09557_35e8 *a0, void *a1, void *a2) {
     struct {
         void *p00;
         void *p04;
@@ -47,7 +47,7 @@ void func_01B035E8(Ovl09557Work_09557_35e8 *a0, void *a1, void *a2) {
     {
         void **p = (void **)&a00;
         p[0] = a0;
-        p[1] = func_01B034A0;
+        p[1] = camisade_impact_hit_task;
         p[2] = a0;
         EgoTask_init(p);
     }

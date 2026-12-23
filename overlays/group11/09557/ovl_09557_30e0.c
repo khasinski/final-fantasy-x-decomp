@@ -13,14 +13,14 @@ typedef struct {
 
 
 
-extern void func_01B02F60(void *);
+extern void camisade_charge_burst_task(void *);
 
 static inline void set_p4_p8(Msg30E0 *p, void *p4, void *p8) {
     p->p4 = p4;
     p->p8 = p8;
 }
 
-void func_01B030E0(u8 *s0, void *s3, u8 *s2) {
+void camisade_charge_burst_start(u8 *s0, void *s3, u8 *s2) {
     struct {
         void *p0;
         u8 b4;
@@ -37,7 +37,7 @@ void func_01B030E0(u8 *s0, void *s3, u8 *s2) {
     {
         void **p = (void **)&a00;
         p[0] = s0;
-        p[1] = (void *)func_01B02F60;
+        p[1] = (void *)camisade_charge_burst_task;
         p[2] = s0;
         EgoTask_init(p);
     }
