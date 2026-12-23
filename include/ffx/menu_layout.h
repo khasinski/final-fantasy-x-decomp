@@ -53,7 +53,7 @@ typedef struct V4MenuDef {
     MessageHandler initWindow;
     u8 pad20[4];
 } V4MenuDef;
-extern V4MenuDef g_TOMessageCallbackTable[];
+extern const V4MenuDef g_TOMessageCallbackTable[];
 s32 TOGetMessageWindowMode(void);
 s32 _TODrawMovieMessageWaitNamesp(struct TOMsgWindow *m);
 
@@ -137,7 +137,7 @@ int TOBtlMakeTargetListBit(void);
 void TOBtlMakeTargetGroupBit(void);
 void TOBtlMakeTargetChrStatusBit(void);
 void TOBtlMakeTargetCommandBit(void);
-void TOBtlMakeTargetTargetBit(void);
+int TOBtlMakeTargetTargetBit(void); /* no return value */
 extern s32 g_TOBtlTwoSelectMode;
 
 /* icon id tables copied to the stack by TOMkpPadShapeByIndex */

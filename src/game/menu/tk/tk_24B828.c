@@ -363,7 +363,7 @@ void MenuItem_DrawGearInfo(Task *t) {
         } else {
             wpn = 0;
         }
-        EE_PROTO(int (*)(int, int, int), TkMn2DrawChrSmallPlate)(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, chr);
+        TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, chr);
         if (e->id != 0 && e->b2 != 0) {
             int eq;
             SaveEquipment *cur;
@@ -391,7 +391,7 @@ void MenuItem_DrawGearInfo(Task *t) {
             Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos1[0], g_TkMn2WShopCompareAbilitiesPos1[1], wpn);
         }
     } else {
-        EE_PROTO(int (*)(int, int, int), TkMn2DrawChrSmallPlate)(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, -1);
+        TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, -1);
     }
     TkMn2DrawKickSyncPacket2();
 }
@@ -1918,6 +1918,38 @@ extern Task *g_TkMenuItemNameEntryWindow;
 void TkMenuRestartSubCmdWindow1(void);
 void TkMenuCloseSubCmdWindow1(void);
 
+/* Uses the selected item on the selected target. Returns the next state of TkMenuCtrlItem. */
+static inline int MenuItem_UseSelected(s32 *state)
+{
+    int target;
+
+    if (MENU_RAW(g_TkMenuItemTargetWindow)->words[0] == 0) {
+        target = TkMenuGetPlayerFromIndex(g_TkMenuItemTargetWindow->selection);
+    } else {
+        target = TkMenuGetSummonFromIndex(g_TkMenuItemTargetWindow->selection);
+    }
+    switch (g_TkMenuTargetMode) {
+    case 0:
+        SndSepPlaySimple(0x80000062);
+        MenuItem_ApplyHeal(target);
+        break;
+    case 1:
+        SndSepPlaySimple(0x80000062);
+        MenuItem_UseOnTargets(target);
+        break;
+    case 2:
+        SndSepPlaySimple(0x80000062);
+        MenuItem_ApplyHeal(target);
+        MenuItem_UseOnTargets(target);
+        break;
+    case 3:
+        EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
+        *state = 17;
+        return 17;
+    }
+    return 15;
+}
+
 void TkMenuCtrlItem(Task *o)
 {
     s32 *state = &o->control.step;
@@ -1967,7 +1999,7 @@ loop:
         break;
     case 7:
         TkMenuItemRefresh(0);
-        EE_PROTO(void (*)(int, int), TkMenuMainActiveMenu)(23, 0);
+        TkMenuMainActiveMenu(23, 0);
         *state = 8;
         /* fallthrough */
     case 8:
@@ -2029,42 +2061,14 @@ loop:
             *state = 14;
         }
         break;
-    case 14: {
-        int target;
-
-        if (MENU_RAW(g_TkMenuItemTargetWindow)->words[0] == 0) {
-            target = TkMenuGetPlayerFromIndex(g_TkMenuItemTargetWindow->selection);
-        } else {
-            target = TkMenuGetSummonFromIndex(g_TkMenuItemTargetWindow->selection);
-        }
-        switch (g_TkMenuTargetMode) {
-        case 0:
-            SndSepPlaySimple(0x80000062);
-            MenuItem_ApplyHeal(target);
-            break;
-        case 1:
-            SndSepPlaySimple(0x80000062);
-            MenuItem_UseOnTargets(target);
-            break;
-        case 2:
-            SndSepPlaySimple(0x80000062);
-            MenuItem_ApplyHeal(target);
-            MenuItem_UseOnTargets(target);
-            break;
-        case 3:
-            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
-            *state = 17;
-            st = 17;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        st = 15;
+    case 14:
+        st = MenuItem_UseSelected(state);
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
     case 15: {
         MenuListRow *e;
 
         MsSaveItemUse(g_TkMenuUseItemId, -1);
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(0);
+        TkMenuItemRefresh(0);
         e = (MenuListRow *)0x1D57300;
         e += g_TkMenuItemListWindow->selection * 2 + MENU_GRID(g_TkMenuItemListWindow)->positions[0];
         if (e->b2 != 0) {
@@ -2083,7 +2087,7 @@ loop:
         *state = 20;
         break;
     case 20:
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
+        TkMenuItemRefresh(4);
         *state = 52;
         st = 52;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -2110,7 +2114,7 @@ loop:
         b[0] = TkMenuItemHelp(4);
         TkMenuOpenSubCmdWindowBeside(0, a, b, 2, 2);
         MenuSubCmd_SetValue(-0x199);
-        EE_PROTO(int (*)(int), MenuSubCmd_SetValue2)(0x199);
+        MenuSubCmd_SetValue2(0x199);
         *state = 22;
         break;
     }
@@ -2121,7 +2125,7 @@ loop:
         TkMenuRestartSubCmdWindow1();
         /* fallthrough */
     case 23:
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
+        TkMenuItemRefresh(4);
         *state = 25;
         break;
     case 25:
@@ -2144,7 +2148,7 @@ loop:
         TkMenuItemClearWindow();
         g_TkMenuItemListWindow->requiredSelections = 2;
         g_TkMenuItemListWindow->control.step = 0;
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
+        TkMenuItemRefresh(4);
         *state = 27;
         /* fallthrough */
     case 27:
@@ -2183,7 +2187,7 @@ loop:
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 52:
         TkMenuRestartSubCmdWindow2();
-        EE_PROTO(int (*)(int), MenuSubCmd_SetValue)(0x199);
+        MenuSubCmd_SetValue(0x199);
         *state = 53;
         break;
     case 53:
@@ -2244,7 +2248,7 @@ loop:
         b[0] = TkMenuItemHelp(13);
         TkMenuOpenSubCmdWindowBeside(0, a, b, 2, 2);
         MenuSubCmd_SetValue(-0x199);
-        EE_PROTO(int (*)(int), MenuSubCmd_SetValue2)(0x199);
+        MenuSubCmd_SetValue2(0x199);
         *state = 31;
         break;
     }
@@ -2360,7 +2364,7 @@ loop:
         MenuSubCmd_SetValue2(-0x199);
         MenuSubCmd_SetValue(0x199);
         TkMenuCloseSubCmdWindow1();
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
+        TkMenuItemRefresh(4);
         *state = 51;
         /* fallthrough */
     case 49:
@@ -2509,9 +2513,44 @@ extern s16 g_TkMenuAbilityCursorRow[];
 extern s16 g_TkMenuAbilityCursorColumn[];
 extern s16 g_TkMenuAbilityTopRow[];
 
-void TkMenuCtrlAbility(Task *o)
+/* Uses the selected ability on the selected target and pays its MP. Returns the next state of TkMenuCtrlAbility. */
+static inline int MenuAbility_UseSelected(void)
 {
     u8 *buf;
+    int p = TkMenuGetCurrentPlayer();
+    int mp = TkMenuGetMP(p);
+    int cost = MsGetRomPlyCommand(g_TkMenuUseItemId, &buf)->action.mpCost;
+    int target;
+
+    mp -= cost;
+    TkMenuSetMP(p, mp);
+    if (MENU_RAW(g_TkMenuItemTargetWindow)->words[0] == 0) {
+        target = TkMenuGetPlayerFromIndex(g_TkMenuItemTargetWindow->selection);
+    } else {
+        target = TkMenuGetSummonFromIndex(g_TkMenuItemTargetWindow->selection);
+    }
+    switch (g_TkMenuTargetMode) {
+    case 0:
+        SndSepPlaySimple(0x80000062);
+        MenuAbility_ApplyHeal(target, p);
+        break;
+    case 1:
+        break;
+    case 2:
+        SndSepPlaySimple(0x80000062);
+        MenuAbility_ApplyHeal(target, p);
+        break;
+    }
+    MenuAbility_RefreshList(p);
+    if (mp < cost) {
+        return 14;
+    }
+    MenuAbility_CommandTargetMask(g_TkMenuUseItemId);
+    return 10;
+}
+
+void TkMenuCtrlAbility(Task *o)
+{
     s32 *state = &o->control.step;
     u16 pad;
     u16 rep;
@@ -2638,40 +2677,9 @@ loop:
     case 12:
         *state = 13;
         /* fallthrough */
-    case 13: {
-        int p = TkMenuGetCurrentPlayer();
-        int mp = TkMenuGetMP(p);
-        int cost = MsGetRomPlyCommand(g_TkMenuUseItemId, &buf)->action.mpCost;
-        int target;
-
-        mp -= cost;
-        TkMenuSetMP(p, mp);
-        if (MENU_RAW(g_TkMenuItemTargetWindow)->words[0] == 0) {
-            target = TkMenuGetPlayerFromIndex(g_TkMenuItemTargetWindow->selection);
-        } else {
-            target = TkMenuGetSummonFromIndex(g_TkMenuItemTargetWindow->selection);
-        }
-        switch (g_TkMenuTargetMode) {
-        case 0:
-            SndSepPlaySimple(0x80000062);
-            MenuAbility_ApplyHeal(target, p);
-            break;
-        case 1:
-            break;
-        case 2:
-            SndSepPlaySimple(0x80000062);
-            MenuAbility_ApplyHeal(target, p);
-            break;
-        }
-        MenuAbility_RefreshList(p);
-        if (mp < cost) {
-            st = 14;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        MenuAbility_CommandTargetMask(g_TkMenuUseItemId);
-        st = 10;
+    case 13:
+        st = MenuAbility_UseSelected();
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
     case 14:
         TkMenuItemCloseWindow2();
         *state = 15;

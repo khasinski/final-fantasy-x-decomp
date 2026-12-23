@@ -1,195 +1,135 @@
-/* PAL 0x01B07788: particle effect update state machine (1,240 B). */
-#include "common.h"
-
-#include "sprite_batch.h"
-
+/* Group 11 effect 09689 (death of a boss): the sprites that fly from a body part. */
+#include "ego_init.h"
+#include "sprite_animation.h"
 #include "ovl_resident.h"
-#include "externs.h"
-typedef struct {
-    SpriteBatch batch;
-    int alpha;
-    int fading;
-    void *attachment;
-} Ovl9689State;
 
-typedef struct {
-    void *owner;
-    Ovl9689State *st;
-} Ovl9689Ctx;
+#define DEATH_SPRITES 96
 
-extern void *D_01B00048;
-extern float D_01B00920[];
-extern float D_01B00960[];
+typedef struct DeathSprites {
+    EgoFloat4 previous;                     /* 0x000 not used here */
+    EgoFloat4 position[DEATH_SPRITES];      /* 0x010 */
+    EgoFloat4 velocity[DEATH_SPRITES];      /* 0x610 w = size of the sprite */
+    s16 angle[DEATH_SPRITES];               /* 0xC10 stored, not used here */
+    SpriteFrameCursor frames[DEATH_SPRITES]; /* 0xCD0 */
+    ShapeAnimation *animation;              /* 0xE50 */
+    EgoTask task;                           /* 0xE54 */
+    u32 state;                              /* 0xE6C */
+    s32 timer;                              /* 0xE70 */
+    s32 count;                              /* 0xE74 spawned so far; the oldest sprites are replaced */
+    s32 alpha;                              /* 0xE78 */
+    s32 fading;                             /* 0xE7C */
+    EgoChr *source;                         /* 0xE80 */
+} DeathSprites;
 
+extern void *D_01B00048;        /* GS packet */
+extern float D_01B00920[4][4], D_01B00960[4][4];    /* view, projection */
 
-void ego_death_sprite_batch_task(Ovl9689Ctx *a0)
+static __inline__ void clear_frame(SpriteFrameCursor *cursor)
 {
-    float m0[4][4];
-    float m1[4][4];
-    float m2[4][4];
-    float padC0[4];
-    float vec[4];
-    u8 padE0[0x10];
-    SpriteDraw param;
-    void *msg[4];
-    void *arg130;
-    void *arg134;
-    Ovl9689State *st = a0->st;
-    int i, idx;
-    /* DEBT(REG): Keep the message address in v1 while filling its matrix slot. */
-    register void **pmsg __asm__("$3") = msg;
-    /* DEBT(REG): Pass the completed request in a0. */
-    register void **a0m __asm__("$4");
+    cursor->frame = 0;
+    cursor->timer = 0;
+}
 
-    pmsg[1] = m1;
-    a0m = pmsg;
-    /* DEBT(ORDER): Keep the message base live until the attachment store. */
-    __asm__("" : : "r"(pmsg));
-    msg[0] = st->attachment;
-    func_01B0A708(a0m);
+void ego_death_sprite_batch_task(EgoTaskCall *call)
+{
+    float mat[4][4];
+    float screen[4][4];
+    float second[4][4];
+    EgoFloat4 vector;           /* not used */
+    EgoFloat4 offset;
+    EgoFloat4 vector2;          /* not used */
+    SpriteDraw draw;
+    DeathSprites *work = call->context;
+    int i, end;
+    int slot;                   /* below also the number of sprites to draw */
+
+    ego_chr_get_root_mtx(work->source, (EgoFloat4 *)screen);
 
 loop:
-    switch (st->batch.phase) {
+    switch (work->state) {
     case 0:
-        st->batch.timer = 20;
-        st->batch.phase = 1;
+        work->timer = 20;
+        work->state = 1;
         /* fallthrough */
     case 1:
-        if (st->batch.timer > 0) {
-            break;
-        }
-        st->alpha = 0xFF;
-        st->batch.phase = 10;
-        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
-    case 10:
-        if (st->alpha <= 0) {
-            st->batch.phase = 10000;
+        if (work->timer <= 0) {
+            work->alpha = 255;
+            work->state = 10;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
-        {
-            /* DEBT(REG): Preserve the spawn limit in s7 across random samples. */
-            register int end __asm__("$23");
-            /* DEBT(REG): Carry the next spawn index in s0 across calls. */
-            register int next __asm__("$16");
-            i = st->batch.count;
-            end = i + 1;
-            next = end;
-            st->batch.count = end;
-            if (i < end) {
-                int off4;
-                float *vptr;
-                u8 *fbase = (u8 *)&st->batch.frames[0].timer;
-                vptr = vec;
-                goto loop_body; /* DEBT(GOTO): rotated loop entry; structured for loop likely original */
-            loop_top:
-                next = i + 1;
-            loop_body:
-                {
-                u8 *p;
-                u8 *cursorBase;
-                SpriteFrameCursor *pa;
-                float r;
-                idx = i % 96;
-                i = next;
+        break;
+    case 10:
+        if (work->alpha <= 0) {
+            work->state = 10000;
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        }
+        i = work->count;
+        end = i + 1;
+        work->count = end;
+        for (; i < end; i++) {
+            float spread;
 
-                off4 = idx * sizeof(SpriteFrameCursor);
-                cursorBase = (u8 *)((__SIZE_TYPE__)off4 + (__SIZE_TYPE__)st);
-                pa = (SpriteFrameCursor *)(cursorBase + SPRITE_BATCH_OFFSET(frames));
-                pa->timer = 0;
-                /* DEBT(ORDER): Clear the timer before the frame index. */
-                __asm__("" : "+r"(pa));
-                pa->frame = 0;
-                p = (u8 *)st + idx * 16;
-                r = frnd() - 0.99f;
-                *(s16 *)(fbase + off4) = MsRnd();
-                vec[0] = (0.5f - (frnd() - 0.99f)) * 8.0f * 1000.0f;
-                vec[1] = (0.5f - (frnd() - 0.99f)) * 8.0f * 1000.0f;
-                vec[2] = 0.0f;
-                vec[3] = 1.0f;
-                sceVu0ApplyMatrix(st->batch.pos[idx], m1, vptr);
-                SPRITE_VELOCITY(p)[0] = 0.5f - (frnd() - 0.99f);
-                SPRITE_VELOCITY(p)[1] = 0.5f - (frnd() - 0.99f);
-                SPRITE_VELOCITY(p)[2] = 0.5f - (frnd() - 0.99f);
-                st->batch.angle[idx] = *(s16 *)(fbase + off4);
-                SPRITE_VELOCITY(p)[3] = (r * 0.75f + 0.15f) * 1.6f * 0.5f;
-                if (i < end) goto loop_top; /* DEBT(GOTO): rotated loop back-edge; structured for loop likely original */
-                }
-            }
+            slot = i % DEATH_SPRITES;
+            clear_frame(&work->frames[slot]);
+            spread = frnd() - 0.99f;
+            work->frames[slot].timer = MsRnd();
+            offset.x = (0.5f - (frnd() - 0.99f)) * 8.0f * 1000.0f;
+            offset.y = (0.5f - (frnd() - 0.99f)) * 8.0f * 1000.0f;
+            offset.z = 0.0f;
+            offset.w = 1.0f;
+            sceVu0ApplyMatrix(&work->position[slot], screen, &offset);
+            work->velocity[slot].x = 0.5f - (frnd() - 0.99f);
+            work->velocity[slot].y = 0.5f - (frnd() - 0.99f);
+            work->velocity[slot].z = 0.5f - (frnd() - 0.99f);
+            work->angle[slot] = work->frames[slot].timer;
+            work->velocity[slot].w = (spread * 0.75f + 0.15f) * 1.6f * 0.5f;
         }
         /* fallthrough */
-
     case 11:
-        {
-            param.field18 = 0;
-            param.flags = 0x80;
-            param.matrix = m1;
-            m0[0][1] = 0.0f;
-            m0[0][2] = 0.0f;
-            m0[0][3] = 0.0f;
-            m0[1][0] = 0.0f;
-            m0[1][2] = 0.0f;
-            m0[1][3] = 0.0f;
-            m0[2][0] = 0.0f;
-            m0[2][1] = 0.0f;
-            m0[2][3] = 0.0f;
-            param.secondMatrix = m2;
-            param.packedParams = 0;
-            param.packet = D_01B00048;
-            param.color = 0x00808080;
-            ((u8 *)&param.color)[3] = (u8)st->alpha;
+        draw.field18 = 0;
+        draw.flags = 0x80;
+        draw.matrix = screen;
+        mat[0][1] = 0.0f;
+        mat[0][2] = 0.0f;
+        mat[0][3] = 0.0f;
+        mat[1][0] = 0.0f;
+        mat[1][2] = 0.0f;
+        mat[1][3] = 0.0f;
+        mat[2][0] = 0.0f;
+        mat[2][1] = 0.0f;
+        mat[2][3] = 0.0f;
+        draw.secondMatrix = second;
+        draw.packedParams = 0;
+        draw.packet = D_01B00048;
+        draw.color = 0x00808080;
+        ((u8 *)&draw.color)[3] = work->alpha;
 
-            {
-                int lim = 95;
-                int cnt;
-                idx = 96;
-                cnt = st->batch.count;
-                if (cnt <= lim) {
-                    idx = cnt;
-                }
-            }
-            for (i = 0; i < idx; i++) {
-                int off = i * 16;
-                int off2;
-                float sc;
-                sceVu0ApplyMatrix(m0[3], D_01B00920, st->batch.pos[i]);
-                off2 = off;
-                sc = SPRITE_VELOCITY((u8 *)st + off2)[3];
-                m0[2][2] = sc;
-                m0[1][1] = sc;
-                m0[0][0] = sc;
-                sceVu0MulMatrix(m1, D_01B00960, m0);
-                sceVu0CopyMatrix(m2, m0);
-                m2[3][2] -= 20.0f;
-                sceVu0MulMatrix(m2, D_01B00960, m2);
-
-                draw_batch_frame(&st->batch, i * sizeof(SpriteFrameCursor), &param);
-                {
-                    u8 *p = (u8 *)st + off2;
-                    float vy = SPRITE_VELOCITY(p)[1];
-                    float px = SPRITE_POSITION(p)[0];
-                    float py = SPRITE_POSITION(p)[1];
-                    float vx = SPRITE_VELOCITY(p)[0];
-                    SPRITE_VELOCITY(p)[1] = vy - 0.05f;
-                    SPRITE_POSITION(p)[1] = py + vy;
-                    SPRITE_POSITION(p)[0] = px + vx;
-                }
-            }
-            D_01B00048 = param.packet;
-            if (st->fading != 0) {
-                st->alpha -= 4;
-            }
+        slot = DEATH_SPRITES;
+        if (work->count < DEATH_SPRITES)
+            slot = work->count;
+        for (i = 0; i < slot; i++) {
+            sceVu0ApplyMatrix(mat[3], D_01B00920, &work->position[i]);
+            mat[0][0] = mat[1][1] = mat[2][2] = work->velocity[i].w;
+            sceVu0MulMatrix(screen, D_01B00960, mat);
+            sceVu0CopyMatrix(second, mat);
+            second[3][2] -= 20.0f;
+            sceVu0MulMatrix(second, D_01B00960, second);
+            step_sprite_animation(&work->frames[i], work->animation, &draw, 0);
+            work->position[i].x += work->velocity[i].x;
+            work->position[i].y += work->velocity[i].y;
+            work->velocity[i].y -= 0.05f;
+        }
+        D_01B00048 = draw.packet;
+        if (work->fading != 0) {
+            work->alpha -= 4;
         }
         break;
-
     case 10000:
-        arg130 = a0->owner;
-        EgoListItm_unlink(&arg130);
-        arg134 = a0->owner;
-        func_01B11980(&arg134);
-        st->batch.phase = 20000;
+        ego_task_unlink(call->task);
+        ego_task_free(call->task);
+        work->state = 20000;
         break;
     }
 
-    st->batch.timer--;
+    work->timer--;
 }

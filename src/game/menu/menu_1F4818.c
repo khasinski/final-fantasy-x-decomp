@@ -127,7 +127,7 @@ void *TOAdpShapeByKind(void *list, int a, int b, int sel)
     return list;
 }
 
-void TOMkpShapeByKind(int a, int b, int sel)
+int TOMkpShapeByKind(int a, int b, int sel)
 {
     switch (sel) {
     case 0:
@@ -179,4 +179,5 @@ void TOMkpShapeByKind(int a, int b, int sel)
         TOMkpShapeDaDbIcon10a(a, b, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     }
+    NO_RESULT;
 }

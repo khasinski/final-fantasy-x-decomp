@@ -1,5 +1,5 @@
 #include "p6_node.h"
-#include "vu0.h"
+#include "vu0_overlay.h"
 #include "ovl_resident.h"
 
 typedef struct EgoLookAng EgoLookAng;
@@ -69,22 +69,10 @@ void EgoLookAng_visit(Ovl09194Ctx87D0 *ctx) {
 
         sceVu0SubVector(vec, cur->src0->vec20, cur->src1->vec20);
 
-        VU0_LQC2(31, 0, vec);
-        VU0_OP("vmul.xz $vf31, $vf31, $vf31");
-        VU0_OP("vaddz.x $vf31, $vf31, $vf31");
-        VU0_OP("vsqrt Q, $vf31x");
-        VU0_OP("vwaitq");
-        VU0_OP("vaddq.x $vf31, $vf0, Q");
-        VU0_QMFC2(len, 31);
-        {
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            {
-                float *p = vec;
-                vec[3] = len;
-                ang[0] = (s32)(ego_vec_angle_wy(p) * 32768.0f / 3.1415927410125732421875f);
-            }
-            ang[1] = (s32)((4.7123889923095703125f - ego_vec_angle_xz(vec)) * 32768.0f / 3.1415927410125732421875f);
-        }
+        OVL_LENGTH_XZ(len, vec);
+        vec[3] = len;
+        ang[0] = (s32)(ego_vec_angle_wy(vec) * 32768.0f / 3.1415927410125732421875f);
+        ang[1] = (s32)((4.7123889923095703125f - ego_vec_angle_xz(vec)) * 32768.0f / 3.1415927410125732421875f);
         ang[2] = 0;
 
         for (i = 2; i >= 0; i--) {

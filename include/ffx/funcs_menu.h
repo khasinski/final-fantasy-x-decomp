@@ -15,12 +15,12 @@ void TOSetPolyG4A_RGBA(struct R4Quad *q, u32 i, u8 r, u8 g, u8 b, u8 a);
 void TODrawPolyG4A(struct R4Quad *q);
 void TOMkpSetEnvScreenScissor(void);
 void TOMkpValueFontLClutRightType(int a, int b, int c, int d, int e);
-void TOMkpBaseMesFontPlain(void *a, int b, int c);
+int TOMkpBaseMesFontPlain(void *a, int b, int c); /* no return value */
 void TOMkpBaseMesFont(void *a, int b, int c, int d);
 void TOMkpBaseMesFontLClutTypeRGBA(int a, void *b, int c, int d, int e, int f, int g, int h, int i, int j);
-void TOMkpShapeByKind(int a, int b, int sel);
-void TOMkpMenuIconItemName(int a, int b, int c, int d);
-void TOMkpValueFontMClutRight(int a, int b, int c, int d);
+int TOMkpShapeByKind(int a, int b, int sel); /* no return value */
+int TOMkpMenuIconItemName(int a, int b, int c, int d); /* no return value */
+int TOMkpValueFontMClutRight(int a, int b, int c, int d); /* no return value */
 void TOMkpWindowFrame(int x, int y, int w, int h, int c0, int c1);
 void TOMkpSetEnvBtlWindow(void);
 void TOMakePktButtonIconBox(u8 kind, s16 x, s16 y);
@@ -132,7 +132,7 @@ int TOGetMessageSizePacked(u8 *text);
 int TOGetMessageSizePackedFont2(int font, u8 *text);
 int TOGetEasyMesWHFontL(u8 *text, int *w, int *h);
 void _TOScanSelecterWH(int id, u8 *s, int a2, int a3);
-void MacroDic_Load(void);
+int MacroDic_Load(void); /* no return value */
 void TODrawChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item);
 void TODrawMovieChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item);
 int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg);
@@ -424,12 +424,12 @@ void MenuWorldMap_SleepNop(void);
 void MenuWorldMap_RemoveNop(void);
 void MenuWorldMap_WindowInitNop(Task *window);
 void Menu_FadeStep(Task *o);
-sptr TkMn2GetDrawEndMax(void);
+void *TkMn2GetDrawEndMax(void);
 int Menu_RowSlideOffset(int a0, int a1);
 int Menu_Scale32(int a0, int a1);
 void TkMn2RefreshList(int a0);
 void TkMn2BuildItemList_thunk(int a0, sptr a1);
-void func_002429E0(int unused);
+int func_002429E0(int unused); /* no return value */
 void TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d);
 u8 TkMn2GetOverDriveId(int idx);
 void TkMn2SetOverDriveId(int idx, int v);
@@ -443,11 +443,11 @@ int TkMn2DrawKickSyncPacket2(void); /* returns no value */
 void TkMn2DrawCharFace(int a, int b, int c);
 void TkMn2DrawEntryBar(int a, int x, int y, int v);
 void TkMn2DrawWindowEntryBar(int a, int x, int y, int v);
-void TkMn2TransFaceTex(int a0);
+int TkMn2TransFaceTex(int a0);
 void TkMn2DrawVertBar(int x, int y, int w, int h, int top, int visible, int count);
 void TkMn2DrawChrHpMpPlate(int a, int b, int c, int d);
 void TkMn2DrawChrNamePlate(int a, int b, int c, int d);
-void TkMn2DrawSheetCellPlateShade(int a, int b, int c);
+int TkMn2DrawSheetCellPlateShade(int a, int b, int c); /* no return value */
 void TkMn2DrawMesL(int a, int b, u8 *c, int d);
 void TkMn2DrawMesExtL(int a, int b, u8 *c, int d);
 int TkMn2GetMainFrameRatio(void);
@@ -491,10 +491,10 @@ int TOMenuGetAbilitymapWorkSize_thunk(void);
 void *TkMn2GetExcelData(int id, ExcelTable *table);
 void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int unit_price, int gil);
 void TkMn2WeaponBuySellWindow(int x, int y, sptr item, int price, int gil);
-void TkMn2InitStatusBG(void);
+int TkMn2InitStatusBG(void); /* no return value */
 s16 TkMn2GetStatusBG(void);
 int MenuMn2_Ease(int x, int dir);
-void TkMn2DrawStatusBG(int a, int b);
+int TkMn2DrawStatusBG(int a, int b); /* no return value */
 void MenuPlayer_DrawFaceSlide(int x, int y, int a, int b, int c);
 void MenuNameEntry_DrawSummonFaceSlide(int x, int y, int a, int b, int c);
 void MenuStatus_DrawNop(void);
@@ -596,8 +596,8 @@ void MenuSubCmd_CenterOpen(void);
 void TkMenuSetSubCmdWindowCursor(int v);
 void TkMenuRestartSubCmdWindow2(void);
 void TkMenuCloseSubCmdWindow(void);
-void MenuSubCmd_SetValue(int v);
-void MenuSubCmd_SetValue2(int v);
+int MenuSubCmd_SetValue(int v); /* no return value */
+int MenuSubCmd_SetValue2(int v); /* no return value */
 int MenuWShop_EquipLoss(int a0);
 void MenuWShop_EquipBought(int a0);
 int MenuWShop_ListWindowCanClose(Task *window);
@@ -629,7 +629,7 @@ void MenuTuto_SleepNop(void);
 void TkMenuCtrlSaveChoiceNop(Task *window);
 int TkMenuSaveChoiceCanClose(Task *window);
 void TkMenuSaveLoad_SubWindowDrawNop(Task *window);
-void TkMenuRestartSelFileWindow(Task *o);
+int TkMenuRestartSelFileWindow(Task *o); /* no return value */
 void TkMenuDrawSelectedRowBarCaps(Task *o, int a1, int a2);
 void TkMenuDrawSelectedRowSp30(Task *o, int a1, int a2);
 void MenuSaveLoad_WindowInit(Task *o);
@@ -649,12 +649,12 @@ void TkMenuSndUpdate(void);
 void TkMenuFlushDummyControler(void);
 void TkMenuDraw(void);
 void TkMenuDrawShadeRatioDiff(int v);
-void TkMenuSetDrawShadeRatioStep(int v);
-void TkMenuMainSetIgnoreJoinFlag(int v);
+int TkMenuSetDrawShadeRatioStep(int v); /* no return value */
+int TkMenuMainSetIgnoreJoinFlag(int v); /* no return value */
 void TkMenuFullDaiji(void);
 void TkInitMenuIconNop(void);
 void func_00242058(void);
-s32 TkMenuGetTime(int idx);
+u32 TkMenuGetTime(void);
 int TkMenuGetWeapon(int idx);
 u8 *TOGetSaveGilAddress(void);
 int TOBit16(u16 *a0, int a1);
@@ -696,7 +696,7 @@ void TOMenuFirstReadRegistNop(void);
 void TOMenuFirstReadRemoveNop(void);
 void MenuMain_RemoveAllMenus(void);
 int TkMenuMainGetMenuActiveMask(void);
-void TkMn2SetMainFrameRatioDiff(int v);
+int TkMn2SetMainFrameRatioDiff(int v); /* no return value */
 void MenuMain_SaveVram(void);
 void MenuMain_SaveVram7Blocks(void);
 void MenuMain_RestoreVram(void);

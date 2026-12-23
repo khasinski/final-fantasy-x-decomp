@@ -57,8 +57,6 @@ void EgoTgts_compute_center(CenterCommand *cmd)
     float *result;
     float inverseCount;
 
-    /* DEBT(ORDER): Keep command live across this point. */
-    __asm__("" :  : "r"(command));
     if (group->flags & 8) {
         sceVu0SubVector(command->result, group->origin, command->origin);
         result = command->result;

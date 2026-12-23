@@ -2,7 +2,6 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
 extern ParticleScene9351 *D_01B0E828;
 extern struct YiMesh1854D8 *D_01B0E82C;
 extern void vec3_add_rotated_offset(float *, float *, float *);
@@ -18,7 +17,6 @@ void hellfire_init_ground_slab_bounds(void)
     float pmax[4];
     ParticleScene9351 *s3;
     float a;
-    s32 bits;
 
     off[0] = 23.4334011f;
     off[1] = 0.0f;
@@ -55,8 +53,7 @@ void hellfire_init_ground_slab_bounds(void)
         float *dst;
         float sc = 0.100000001f;
         dst = m0[3];
-        /* DEBT(ORDER): Materialize the translation address before moving the scale into the VU. */
-        OVL_SCALE_XYZ_F(dst, v0, sc, bits);
+        VU0_SCALE_XYZ_VF1(dst, v0, sc);
     }
 
     sceVu0InversMatrix(&m1[0][0], &m0[0][0]);
