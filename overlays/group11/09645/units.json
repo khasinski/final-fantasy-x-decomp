@@ -11,7 +11,7 @@
     "syms": {
       "D_01B00B00": "0x01B00B00",
       "D_01B00B2C": "0x01B00B2C",
-      "func_01B06780": "0x01B06780",
+      "unused_anima_summon_camera_task": "0x01B06780",
       "EgoTask_init": "0x01B13CB8",
       "EgoTaskTag_push_back": "0x01B140C0"
     }
@@ -27,7 +27,7 @@
     "functions": 1,
     "syms": {
       "D_01B00B18": "0x01B00B18",
-      "func_01B07100": "0x01B07100",
+      "unused_anima_summon_scene_task": "0x01B07100",
       "EgoTask_init": "0x01B13CB8",
       "EgoTaskTag_push_back": "0x01B140C0"
     }
@@ -87,8 +87,8 @@
       "D_01C1C870": "0x01C1C870",
       "D_01D1C870": "0x01D1C870",
       "ego_targets_init_battle": "0x01B06240",
-      "func_01B07090": "0x01B07090",
-      "func_01B077F0": "0x01B077F0",
+      "unused_anima_summon_camera_start": "0x01B07090",
+      "unused_anima_summon_scene_start": "0x01B077F0",
       "func_01B09928": "0x01B09928",
       "func_01B0A758": "0x01B0A758",
       "func_01B0E1B0": "0x01B0E1B0",
@@ -141,7 +141,7 @@
     "functions": 1,
     "syms": {
       "anima_summon_viewport_start": "0x01B06518",
-      "fn_01b081a0": "0x01B081A0",
+      "EgdBlur_init_zero_flag": "0x01B081A0",
       "fn_01b085e8": "0x01B085E8",
       "EgdBlur2_init": "0x01B08670",
       "fn_01b086f8": "0x01B086F8",

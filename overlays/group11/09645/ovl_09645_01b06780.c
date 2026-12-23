@@ -112,7 +112,7 @@ extern FadeObj6780 g_sym_28d0;
 extern BlurCtrl6780 g_sym_2990;
 
 extern void anima_summon_viewport_start(void *, void *);
-extern void fn_01b081a0(void *);
+extern void EgdBlur_init_zero_flag(void *);
 extern void fn_01b085e8(void *);
 extern void EgdBlur2_init(void *);
 extern void fn_01b086f8(void *);
@@ -134,7 +134,7 @@ extern int MsSetChrVisibleAppear(s32, s32);
 extern int MsSetChrShadow(s32, s32);
 extern void MsScreenOffset(float, float);
 
-void ovl_09645_01b06780(Arg6780 *arg0) {
+void unused_anima_summon_camera_task(Arg6780 *arg0) {
     union {
         void *p[10];
         MsgFade6780 mf;
@@ -274,7 +274,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
         case 61:
             msg.p[0] = fp->f390;
             msg.p[1] = g_sym_0b70;
-            fn_01b081a0(&msg);
+            EgdBlur_init_zero_flag(&msg);
             fp->f3AC = 0x30;
             fp->f3B0 = 1.0f;
             msg.p[0] = &g_sym_2990;

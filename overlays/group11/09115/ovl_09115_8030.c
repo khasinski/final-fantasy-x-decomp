@@ -27,6 +27,6 @@ void EgoCirPos_visit(EgoShortVisit *arg)
             tmp.s.basis = basis;
             tmp.s.angle = f;
         }
-        func_01B07CE0(&tmp.s);
+        EgoCirLine_eval_point(&tmp.s);
     }
 }

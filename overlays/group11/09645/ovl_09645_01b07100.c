@@ -81,7 +81,7 @@ extern void func_01B0A900(void *);
 extern void func_01B0A7F8(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B07100(Arg7100 *a0) {
+void unused_anima_summon_scene_task(Arg7100 *a0) {
     Work7100 *s5 = a0->f04;
     u8 *p2830 = D_01B02830;
     void *msg[10];

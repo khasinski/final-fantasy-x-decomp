@@ -84,8 +84,8 @@ int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
 void sceVu0CopyVector(void *, void *);
 
 void ego_targets_init_battle(void);
-void func_01B07090(void *);
-void func_01B077F0(void *);
+void unused_anima_summon_camera_start(void *);
+void unused_anima_summon_scene_start(void *);
 void func_01B09928(void *);
 void func_01B0A758(void *);
 void func_01B0E1B0(void *);
@@ -133,7 +133,7 @@ static __inline__ void call_func_01B0A758(void *a, void *b, s32 c, u8 d)
 
 DEF_CALL6(func_01B10BA8)
 
-s32 func_01B07860(void)
+s32 unused_anima_summon_init(void)
 {
     float f38;
 
@@ -247,7 +247,7 @@ s32 func_01B07860(void)
     MsBattleSpecialCameraPause(1);
     Sg_AccSetClear(1, 0, 0, 0);
     call_func_01B0A758(D_01B02830, &D_01B00B30, D_01B00750, 0);
-    func_01B077F0(D_01B032B0);
-    func_01B07090(D_01B02C40);
+    unused_anima_summon_scene_start(D_01B032B0);
+    unused_anima_summon_camera_start(D_01B02C40);
     return 0;
 }

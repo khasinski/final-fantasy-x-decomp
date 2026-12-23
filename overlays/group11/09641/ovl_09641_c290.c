@@ -8,17 +8,17 @@ typedef struct {
 } WorkC290;
 
 extern u8 D_01B00F40[];
-extern void func_01B0B828(void *);
+extern void aerospark_uw_camera_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B0C290(WorkC290 *w)
+void aerospark_uw_camera_start(WorkC290 *w)
 {
     u8 pad[0x70];
     void *m[3];
     void **mp = m;
     (void)pad;
-    mp[1] = (void *)func_01B0B828;
+    mp[1] = (void *)aerospark_uw_camera_task;
     m[0] = w;
     m[2] = w;
     EgoTask_init(mp);

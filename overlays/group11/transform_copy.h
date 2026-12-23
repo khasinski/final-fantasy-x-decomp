@@ -10,6 +10,6 @@ typedef struct {
     EgoStdMat *source;
 } TransformCopy;
 
-void func_01B03BA8(TransformCopy *args);
+void EgoFixMat_init(TransformCopy *args);
 
 #endif

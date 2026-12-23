@@ -92,7 +92,7 @@ extern void func_01B096F0(void *);
 extern void EgoFlash_init(void *);
 extern s32 MsEffectCheckMotion(s32);
 
-void func_01B06060(SceneTask_09115 *task)
+void aerospark_scene_task(SceneTask_09115 *task)
 {
     /* The position query writes the first four words as the starting point. */
     union {
@@ -275,7 +275,7 @@ again:
             {
                 float *v20 = d->v20;
                 f01 = 0.1f;
-                func_01B05FC0(&D_01B04EB0, v20, scratch.start);
+                aerospark_orbit_streams_start(&D_01B04EB0, v20, scratch.start);
             }
             {
                 s32 one = 1;
@@ -365,7 +365,7 @@ again:
                 scratch.emitter.init.storage = 0;
                 scratch.emitter.init.capacity = 0;
                 scratch.emitter.init.stride = 0;
-                func_01B07048(init);
+                EgoAncBld_init(init);
             }
             pB90->anims[0] = op_oef2_a_get(D_01B00690, 9, 0);
             pB90->anims[1] = op_oef2_a_get(D_01B00690, 9, 0);

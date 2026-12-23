@@ -24,6 +24,6 @@ typedef struct EgoAncBldInit {
     void *direction;
 } EgoAncBldInit;
 
-void func_01B07048(EgoAncBldInit *init);
+void EgoAncBld_init(EgoAncBldInit *init);
 
 #endif

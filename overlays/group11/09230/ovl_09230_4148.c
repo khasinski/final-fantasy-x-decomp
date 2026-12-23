@@ -51,7 +51,7 @@ static inline void init_node(Node_09230 *n, Node_09230 *p, EgoClass *klass)
 #include "shared/init_node_09230_body.inc.c"
 }
 
-void func_01B04148(Arg4148 *a)
+void EgoOvrMat_start_lerp(Arg4148 *a)
 {
     Node_09230 *n = a->n;
     n->w1FC = 1;

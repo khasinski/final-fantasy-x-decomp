@@ -23,7 +23,7 @@
     "discovered_code_bytes": 108,
     "syms": {
       "D_01B00F40": "0x01B00F40",
-      "func_01B0B828": "0x01B0B828",
+      "aerospark_uw_camera_task": "0x01B0B828",
       "EgoTask_init": "0x01B18C30",
       "EgoTaskTag_push_back": "0x01B19038"
     }
@@ -64,7 +64,7 @@
       "EgoTaskTag_init": "0x01B18F80",
       "func_01B0EC00": "0x01B0EC00",
       "ego_effect_start_task_reset_frame": "0x01B0CD58",
-      "func_01B0C290": "0x01B0C290"
+      "aerospark_uw_camera_start": "0x01B0C290"
     }
   },
   {

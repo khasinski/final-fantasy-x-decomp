@@ -17,7 +17,7 @@ extern EgoNode D_01B00A88;
 void EgoTask_init(StartOrbit *);
 void EgoTaskTag_push_back(QueueOrbit *);
 
-void func_01B05FC0(OrbitWork *work, const float *end, const float *start)
+void aerospark_orbit_streams_start(OrbitWork *work, const float *end, const float *start)
 {
     union {
         StartOrbit init;
@@ -26,7 +26,7 @@ void func_01B05FC0(OrbitWork *work, const float *end, const float *start)
     } args;
 
     args.init.task = &work->task;
-    args.init.callback = func_01B05698;
+    args.init.callback = aerospark_orbit_streams_task;
     args.init.work = work;
     EgoTask_init(&args.init);
 
@@ -38,7 +38,7 @@ void func_01B05FC0(OrbitWork *work, const float *end, const float *start)
     args.orbit.parent = &D_01B00A88;
     args.orbit.end = end;
     args.orbit.start = start;
-    func_01B07D70(&args.orbit);
+    EgoCirLine_init(&args.orbit);
 
     work->frames = 0;
     work->state = 0;

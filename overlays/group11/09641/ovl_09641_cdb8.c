@@ -31,14 +31,14 @@ extern void func_01B0EC00(void *);
 struct Oef2Hdr;
 extern int MsSetChrVisibleAppear(s32, s32);
 extern void ego_effect_start_task_reset_frame(void *);
-extern void func_01B0C290(void *);
+extern void aerospark_uw_camera_start(void *);
 
 typedef struct {
     void *p0;
     void *p4;
 } Msg2_09641_cdb8;
 
-s32 func_01B0CDB8(void) {
+s32 aerospark_uw_init(void) {
     Msg2_09641_cdb8 msg;
     void *sp10;
     void *sp14;
@@ -89,7 +89,7 @@ s32 func_01B0CDB8(void) {
     MsSetChrVisibleAppear(D_01B00B84, 1);
     MsSetChrVisible(D_01B00B84, 0);
     ego_effect_start_task_reset_frame(D_01B0ACF0);
-    func_01B0C290(D_01B0ACA8);
+    aerospark_uw_camera_start(D_01B0ACA8);
 
     return 0;
 }

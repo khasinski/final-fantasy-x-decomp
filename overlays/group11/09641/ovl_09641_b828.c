@@ -326,7 +326,7 @@ static inline void set_902_cam(VecObj_09641_b828 *p5060, RotObj_09641_b828 *p51E
     }
 }
 
-void func_01B0B828(ArgB828 *arg)
+void aerospark_uw_camera_task(ArgB828 *arg)
 {
     u8 pad10[0x40];
     float vec1[4];

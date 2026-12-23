@@ -404,7 +404,7 @@ retry:
             msg.copy.target = s2;
             msg.copy.parent = s3;
             msg.copy.source = &((CharacterTransform *)hs1)->transform;
-            func_01B03BA8(&msg.copy);
+            EgoFixMat_init(&msg.copy);
 
             {
                 void *res = D_01B1065C;
@@ -442,10 +442,10 @@ retry:
                 EgoStdMat *p1860 = (EgoStdMat *)D_01B01860;
                 TransformCopy *a0p = &msg.copy;
                 msg.copy.parent = s3;
-                __asm__("" : "+r"(a0p) : "m"(msg.copy.parent)); /* DEBT(ORDER): keep sw v0,0(sp) in jal func_01B03BA8 delay slot */
+                __asm__("" : "+r"(a0p) : "m"(msg.copy.parent)); /* DEBT(ORDER): keep sw v0,0(sp) in jal EgoFixMat_init delay slot */
                 msg.copy.source = &s7->transform;
                 msg.copy.target = p1860;
-                func_01B03BA8(a0p);
+                EgoFixMat_init(a0p);
             }
 
             {
@@ -453,7 +453,7 @@ retry:
                 void *a0p;
                 r_2_1.p = D_01B1065C;
                 r_5_1.p = (u8 *)0x01B00000;
-                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01860 across func_01B03BA8 */
+                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01860 across EgoFixMat_init */
                 p1860 = (EgoStdMat *)(r_5_1.p + 0x1860);
                 a0p = &msg;
                 __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp ahead of msg.part.obj store */

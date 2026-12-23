@@ -64,7 +64,7 @@ static inline float load_1e6(void)
     return f;
 }
 
-void func_01B04178(Arg4178_09230 *a0)
+void EgoOvrMat_init(Arg4178_09230 *a0)
 {
     Arg4178_09230 *arg = a0;
     EgoOvrMat *n = arg->node;

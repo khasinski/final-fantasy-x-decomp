@@ -5145,3 +5145,31 @@ overlays/group11/09360/ovl_09360_10f0.c	func_01B01270	spark_death_fade_out_cb	Fa
 overlays/group11/09360/ovl_09360_10f0.c	func_01B012B8	spark_death_hide_target_cb	Hides target character visibility after fade-out completes.
 overlays/group11/09360/ovl_09360_10f0.c	func_01B012C8	spark_death_flash_start	Triggers 16-frame additive gray-white screen flash.
 overlays/group11/09360/ovl_09360_01b01330.c	ovl_09360_01b01330	spark_death_burst_particles	Spawns radial burst of fading animated particles from offset in front of target.
+overlays/group11/09115/ovl_09115_01b05698.c	func_01B05698	aerospark_orbit_streams_task	Aerospark Ego orbit-streams state-machine task advancing orbiting emitters and unlinking at state 10000.
+overlays/group11/09115/ovl_09115_01b05fc0.c	func_01B05FC0	aerospark_orbit_streams_start	Initializes EgoTask for aerospark_orbit_streams_task, pushes onto task queue, and initializes EgoCirLine orbit node.
+overlays/group11/09115/ovl_09115_01b06060.c	func_01B06060	aerospark_scene_task	Aerospark main scene Ego task driving attack sequence, EgoAncBld emitters, and teardown.
+overlays/group11/09115/ovl_09115_7048.c	func_01B07048	EgoAncBld_init	EgoAncBld constructor attaching ring node to parent, configuring particle ring storage, and copying direction vector.
+overlays/group11/09115/ovl_09115_01b07fb0.c	func_01B07FB0	EgoCirPos_init	EgoCirPos constructor attaching orbit follower node to parent and binding basis pointer.
+overlays/group11/09115/ovl_09115_orbit.c	func_01B07CE0	EgoCirLine_eval_point	EgoCirLine method evaluating a point along circular orbit basis from angle via eff_sin_t and ORBIT_POINT.
+overlays/group11/09115/ovl_09115_orbit.c	func_01B07D70	EgoCirLine_init	EgoCirLine constructor attaching orbit basis node to parent and computing center and perpendicular semiaxes via OVL_ORBIT_AXES.
+overlays/group11/09641/ovl_09641_b828.c	func_01B0B828	aerospark_uw_camera_task	Underwater Aerospark camera/backdrop Ego state-machine task starting at state 900 and detaching on state 10000.
+overlays/group11/09641/ovl_09641_c290.c	func_01B0C290	aerospark_uw_camera_start	Initializes EgoTask for aerospark_uw_camera_task, pushes onto task queue, and sets initial state 900.
+overlays/group11/09641/ovl_09641_c300.c	func_01B0C300	aerospark_uw_scene_task	Underwater Aerospark main scene Ego state-machine task orchestrating target effects and cleanup.
+overlays/group11/09641/ovl_09641_cdb8.c	func_01B0CDB8	aerospark_uw_init	Underwater Aerospark overlay init setting up battle targets, Ego task tags, particle heap, and starting scene and camera tasks.
+overlays/group11/09641/ovl_09641_d010.c	func_01B0D010	aerospark_uw_pre_update	Underwater Aerospark pre-update waiting for cue readiness and stepping pre-pass Ego task tag and controller visits.
+overlays/group11/09641/ovl_09641_01b0d198.c	ovl_09641_01b0d198	aerospark_uw_update	Underwater Aerospark per-frame update syncing camera, stepping main Ego tasks/controllers, and terminating when complete.
+overlays/group11/09645/ovl_09645_01b06780.c	ovl_09645_01b06780	unused_anima_summon_camera_task	Unused Anima Summon camera/fade Ego state-machine task starting at state 60.
+overlays/group11/09645/ovl_09645_01b07090.c	func_01B07090	unused_anima_summon_camera_start	Initializes EgoTask for unused_anima_summon_camera_task, pushes onto queue, and sets initial state 0x3C.
+overlays/group11/09645/ovl_09645_01b07100.c	func_01B07100	unused_anima_summon_scene_task	Unused Anima Summon main scene Ego task loading Anima MGRP 0x300F, staging summon sequence, and cleaning up.
+overlays/group11/09645/ovl_09645_01b077f0.c	func_01B077F0	unused_anima_summon_scene_start	Initializes EgoTask for unused_anima_summon_scene_task and pushes onto scene task tag.
+overlays/group11/09645/ovl_09645_01b07860.c	func_01B07860	unused_anima_summon_init	Unused Anima Summon overlay init setting up particle heap, textures/sounds, pause camera, and starting scene and camera tasks.
+overlays/group11/09645/ovl_09645_01b07ea8.c	func_01B07EA8	unused_anima_summon_cleanup	Unused Anima Summon overlay teardown disposing Anima model/MGRP 0x300F, resetting org matrices, and ending caster motion.
+overlays/group11/09645/ovl_09645_81a0.c	func_01B081A0	EgdBlur_init_zero_flag	Attaches EgdBlur node to parent and zeroes field w24 (matches canonical EgdBlur_init_zero_flag).
+overlays/group11/09230/ovl_09230_27d8.c	func_01B027D8	blast_punch_scene_task	Blast Punch main scene Ego state-machine task advancing punch impact sequence and unlinking at state 10000.
+overlays/group11/09230/ovl_09230_01b03260.c	func_01B03260	blast_punch_init	Blast Punch overlay init setting up battle targets, particle environment, textures/sounds, and starting scene task.
+overlays/group11/09230/ovl_09230_01b03580.c	func_01B03580	EgoSpinVec_init	EgoSpinVec constructor attaching node to parent and zeroing angular acceleration, velocity, and position fields.
+overlays/group11/09230/ovl_09230_3ae0.c	func_01B03BA8	EgoFixMat_init	EgoFixMat constructor attaching node to parent and copying three matrices and scale from source via transform_copy.inc.
+overlays/group11/09230/ovl_09230_01b03ba8.c	func_01B03BA8	EgoFixMat_copy_from	Sets EgoFixMat vtable and copies three matrices and scale vector from source node without attaching to a parent.
+overlays/group11/09230/ovl_09230_4148.c	func_01B04148	EgoOvrMat_start_lerp	Starts scalar interpolation on an EgoOvrMat node by computing delta from current value and setting duration.
+overlays/group11/09230/ovl_09230_4178.c	func_01B04178	EgoOvrMat_init	EgoOvrMat constructor attaching node to parent and initializing matrix/vector override channels.
+overlays/group11/09230/ovl_09230_4ae0.c	func_01B04AE0	EgoGoTgt_init	EgoGoTgt constructor attaching target-seeking node to parent and configuring motion parameters.

@@ -56,7 +56,7 @@ static inline void init_node(EgoGoTgt *n, EgoGoTgt *p, EgoClass *klass)
     }
 }
 
-void func_01B04AE0(Arg4AE0 *a0)
+void EgoGoTgt_init(Arg4AE0 *a0)
 {
     Arg4AE0 *arg = a0;
     EgoGoTgt *n = arg->node;

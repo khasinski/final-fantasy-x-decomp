@@ -753,7 +753,7 @@ static inline s32 read_s32_fresh(s32 *p) {
     return *p;
 }
 
-void func_01B0C300(ArgC300 *arg)
+void aerospark_uw_scene_task(ArgC300 *arg)
 {
     u8 pad10[0x40];
     float vec1[4];
