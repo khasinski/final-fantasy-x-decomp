@@ -425,64 +425,47 @@ void op_ot_draw(void) {
     g_OpOtDrawTime = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
-/* A DMA NEXT tag occupies the entire 16-byte bucket before its links are filled. */
-static inline void init_bucket_tag(OpChain10 *bucket, u_long128 tag)
+/* Link a bucket into the doubly linked chain: next is the following bucket, last points to the bucket itself (empty). */
+#define OP_BUCKET_LINK(bucket, following) \
+    do { \
+        (bucket)->next = (following); \
+        (bucket)->last = (bucket); \
+    } while (0)
+
+/* A DMA tag occupies an entire quadword. */
+#define OP_TAG_STORE(tag, value) \
+    do { \
+        *(tag) = (value); \
+    } while (0)
+
+static inline void op_tag_set(u_long128 *tag, u_long128 value)
 {
-    *(volatile u_long128 *)bucket = tag; /* DEBT(CAST): emit one aligned quadword store. */
-    __asm__(""); /* DEBT(ORDER): write the full tag before linking it. */
+    OP_TAG_STORE(tag, value);
 }
 
+/* Every bucket starts as a DMA NEXT tag to the following one; END tags close the three tables. */
 void op_ot_chain_init(void)
 {
-    OpChain10 *next;
     OpChain10 *bucket;
-    s32 remaining;
-    u_long128 val;
-    register u_long128 *p1 __asm__("$3"); /* DEBT(REG): address the first and last end tags through v1. */
-    u_long128 end;
-    u_long128 *p2;
+    s32 i;
 
-    bucket = g_OpOtBucketMain;
-    val = 0x20000000;
-    remaining = 0x103A;
-    do {
-        init_bucket_tag(bucket, val);
-        next = bucket + 1;
-        bucket->last = bucket;
-        bucket->next = next;
-        remaining -= 1;
-        bucket = next;
-        __asm__(""); /* DEBT(ORDER): keep the bucket advance out of the branch delay slot. */
-    } while (remaining >= 0);
-    p1 = &g_OpModelOrderingTableEndTag;
-    end = 0x70000000;
-    *p1 = end;
-    __asm__(""); /* DEBT(ORDER): finish this end tag before loading the next address. */
-    p2 = &g_OpWotChainEndTag;
-    *p2 = end;
-    __asm__(""); /* DEBT(ORDER): finish this end tag before loading the next address. */
-    p1 = &g_OpOtBucketLastEndTag;
-    *p1 = end;
+    for (bucket = g_OpOtBucketMain, i = 0; i < 0x103B; i++, bucket++) {
+        *(u_long128 *)bucket = 0x20000000;
+        OP_BUCKET_LINK(bucket, bucket + 1);
+    }
+    op_tag_set(&g_OpModelOrderingTableEndTag, 0x70000000);
+    op_tag_set(&g_OpWotChainEndTag, 0x70000000);
+    op_tag_set(&g_OpOtBucketLastEndTag, 0x70000000);
 }
 
 void op_wot_chain_init(void) {
-    OpChain10 *next;
     OpChain10 *bucket;
-    s32 remaining;
-    u_long128 val;
+    s32 i;
 
-    bucket = g_OpWotBucket;
-    val = 0x20000000;
-    remaining = 0x1022;
-    do {
-        init_bucket_tag(bucket, val);
-        next = bucket + 1;
-        bucket->next = next;
-        bucket->last = bucket;
-        remaining -= 1;
-        bucket = next;
-        __asm__(""); /* DEBT(ORDER): keep the bucket advance out of the branch delay slot. */
-    } while (remaining >= 0);
+    for (bucket = g_OpWotBucket, i = 0; i < 0x1023; i++, bucket++) {
+        *(u_long128 *)bucket = 0x20000000;
+        OP_BUCKET_LINK(bucket, bucket + 1);
+    }
     g_OpWotChainEndTag = 0x70000000;
 }
 
