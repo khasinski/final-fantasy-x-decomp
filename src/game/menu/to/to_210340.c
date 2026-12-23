@@ -1072,7 +1072,7 @@ void TOInitGilInput(int n)
     char buf[0x10];
     s32 max;
 
-    func_002EF0D0(&g_TOBtlGilInputBox, 0, 0x1C);
+    memset(&g_TOBtlGilInputBox, 0, 0x1C);
     max = MsGetGIL();
     g_TOBtlGilInputBox.w8 = max;
     if (n < 0 || max < n) {
@@ -1084,8 +1084,8 @@ void TOInitGilInput(int n)
     g_TOBtlGilInputBox.w10 = 0;
     g_TOBtlGilInputBox.h6 = 0;
     g_TOBtlGilInputBox.h4 = 0;
-    func_002F0008(buf, g_TOBtlGilInputFmt, g_TOBtlGilInputBox.wC);
-    g_TOBtlGilInputBox.h2 = func_002F0840(buf) - 1;
+    sprintf(buf, g_TOBtlGilInputFmt, g_TOBtlGilInputBox.wC);
+    g_TOBtlGilInputBox.h2 = strlen(buf) - 1;
     g_TOBtlGilInputAmount = 0;
 }
 

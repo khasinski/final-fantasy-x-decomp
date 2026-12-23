@@ -48,8 +48,8 @@ extern IntTab4 g_NkzTidusLimitTargetWidthTable;
 
 Chr *Ch_HandleGetNext(void);
 
-double func_002E9290(double a); /* newlib libm sqrt wrapper (w_sqrt.c, name "sqrt") */
-double func_002EBC70(double a, double b); /* libgcc fp-bit.c __muldf3 */
+double sqrt(double a); /* newlib libm sqrt wrapper (w_sqrt.c, name "sqrt") */
+double dpmul(double a, double b); /* libgcc fp-bit.c __muldf3 */
 
 extern char g_TOMenuYesNoSeqScene7[];
 extern char g_TkMenuDebugNoTaskStr[];

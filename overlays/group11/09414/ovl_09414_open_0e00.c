@@ -49,10 +49,10 @@ void sahagin_eaten_spawn_blood_particle(void *a0, void *a1, float *a2, int a3)
     p->pos[0] = a2[0];
     p->pos[1] = a2[1];
     p->pos[2] = a2[2];
-    p->velocity[0] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
-    p->velocity[1] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
-    p->velocity[2] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
-    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->velocity[0] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
+    p->velocity[1] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
+    p->velocity[2] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = 0.1875f;
     if (a3 == 0) {
         p->anim.r = 0x18;
@@ -82,7 +82,7 @@ void sahagin_eaten_blood_init(void)
         }
         D_01B00A60[i] = tex;
         sp = &D_01B00A70[i];
-        func_002EF0D0(sp, 0, 0x30);
+        memset(sp, 0, 0x30);
         sp->draw.flags = 0x80;
     }
     for (i = 0; i < 2; i++) {
@@ -97,12 +97,12 @@ int sahagin_eaten_blood_update(void)
     int i;
 
     Ch_ElemGetPos(D_01B00454, 0x3C, 0, (struct Vec4 *)pos);
-    if ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f > 0.0f) {
+    if ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f > 0.0f) {
         for (i = 0; i < 1; i++) {
             sahagin_eaten_spawn_blood_particle(&D_01B00AE0[0], D_01B00A60[0], pos, 0);
         }
     }
-    if (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) < 0.25f) {
+    if (((float)(rand() & 0x7FFF) / 32767.0f) < 0.25f) {
         for (i = 0; i < 1; i++) {
             sahagin_eaten_spawn_blood_particle(&D_01B00AE0[1], D_01B00A60[1], pos, 1);
         }

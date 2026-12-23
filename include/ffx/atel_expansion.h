@@ -183,7 +183,7 @@ void func_2059B48(void);
 
 int MsGetSaveCommandMenuPanel(int v);
 int MsSetSaveCommandMenuPanel(int a, int b);
-int func_002F0008(char *buf, const char *fmt, ...);
+int sprintf(char *buf, const char *fmt, ...);
 void FFXSetLang(int v);
 extern char g_AtelDebugPs2DecFmt[];
 extern char g_AtelDebugPs2HexFmt[];

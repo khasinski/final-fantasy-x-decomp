@@ -92,32 +92,32 @@ void Sg_MapInitAll(void)
     value0 = Sg_RegGetPtr(5);
     if (value0 != 0)
     {
-        func_002F072C((s8 *) g_SgMapDirNames, (s8 *) value0);
+        strcpy((s8 *) g_SgMapDirNames, (s8 *) value0);
     }
     value1 = Sg_RegGetPtr(7);
     if (value1 != 0)
     {
-        func_002F072C(g_SgMapDirName1, (s8 *) value1);
+        strcpy(g_SgMapDirName1, (s8 *) value1);
     }
     value2 = Sg_RegGetPtr(6);
     if (value2 != 0)
     {
-        func_002F072C((s8 *) g_SgMapNames, (s8 *) value2);
+        strcpy((s8 *) g_SgMapNames, (s8 *) value2);
     }
     value3 = Sg_RegGetPtr(8);
     if (value3 != 0)
     {
-        func_002F072C(g_SgMapName1, (s8 *) value3);
+        strcpy(g_SgMapName1, (s8 *) value3);
     }
     value4 = Sg_RegGetPtr(0xC);
     if (value4 != 0)
     {
-        func_002F072C(g_SgMapDirName2, (s8 *) value4);
+        strcpy(g_SgMapDirName2, (s8 *) value4);
     }
     value5 = Sg_RegGetPtr(0xD);
     if (value5 != 0)
     {
-        func_002F072C(g_SgMapName2, (s8 *) value5);
+        strcpy(g_SgMapName2, (s8 *) value5);
     }
     Sg_SetResource9(1 - EE_PROTO(int (*)(int), Sg_RegGetValue)(9 HOST_ONLY(, 0))) /* entry 9 has one byte, so the default is not used */;
 }
@@ -154,9 +154,9 @@ Rec64 *Sg_MapGetName(s32 which)
 void Sg_MapSetName(const char *s, int on)
 {
     if (on) {
-        func_002F072C(g_SgMapNames[g_SgMapDirSelect].b, s);
+        strcpy(g_SgMapNames[g_SgMapDirSelect].b, s);
     } else {
-        func_002F072C(g_SgMapDirNames[g_SgMapDirSelect].b, s);
+        strcpy(g_SgMapDirNames[g_SgMapDirSelect].b, s);
     }
     Sg_MapSaveNamesToReg();
 }
@@ -198,33 +198,33 @@ void Sg_MapInit(void)
     switch (Sg_MapGetDirSelect()) {
     case 1:
         if (g_SgMapEnableShade != 0) {
-            func_002F0008(g_SgStringWorkBuf, g_SgMapPathSugiDataFmt, g_SgMapCurDirName, g_SgMapCurName);
-            func_002F072C(path0, g_SgMapCurName);
-            func_002F072C(path1, g_SgMapCurName);
+            sprintf(g_SgStringWorkBuf, g_SgMapPathSugiDataFmt, g_SgMapCurDirName, g_SgMapCurName);
+            strcpy(path0, g_SgMapCurName);
+            strcpy(path1, g_SgMapCurName);
             path0[4] = 0;
             path1[6] = 0;
-            func_002F0008(base, g_SgMapPathMasterFmt, path0, path1);
+            sprintf(base, g_SgMapPathMasterFmt, path0, path1);
         } else {
-            func_002F0008(base, g_SgMapPathSugiDataFmt, g_SgMapCurDirName, g_SgMapCurName);
+            sprintf(base, g_SgMapPathSugiDataFmt, g_SgMapCurDirName, g_SgMapCurName);
         }
         break;
     case 0:
-        func_002F0008(base, g_SgMapPathMasterFmt, g_SgMapCurDirName, g_SgMapCurName);
+        sprintf(base, g_SgMapPathMasterFmt, g_SgMapCurDirName, g_SgMapCurName);
         break;
     case 2:
-        func_002F0008(base, g_SgMapPathBtlMasterFmt, g_SgMapCurDirName, g_SgMapCurName);
+        sprintf(base, g_SgMapPathBtlMasterFmt, g_SgMapCurDirName, g_SgMapCurName);
         break;
     }
-    func_002F0008(path0, g_SgMapObjDataFileFmt, base);
-    func_002F0008(path1, g_SgMapTexDataFileFmt, base);
+    sprintf(path0, g_SgMapObjDataFileFmt, base);
+    sprintf(path1, g_SgMapTexDataFileFmt, base);
     yiMapSetup(path0, path1);
     p = 0;
     if (g_SgStringWorkBuf[0] != 0) {
-        func_002F0008(path0, g_SgMapIdFileFmt, g_SgStringWorkBuf);
+        sprintf(path0, g_SgMapIdFileFmt, g_SgStringWorkBuf);
         p = Sg_PcRead(path0);
     }
     if (p == 0) {
-        func_002F0008(path0, g_SgMapIdFileFmt, base);
+        sprintf(path0, g_SgMapIdFileFmt, base);
         p = Sg_PcRead(path0);
     }
     Sg_IdFixupAndSet(p);
@@ -483,9 +483,9 @@ void Sg_IdDrawMain(void)
         i = 0;
         b2 = Ch_SysGetScreenMatrixPtr();
         b1 = Ch_SysGetCameraMatrixPtr();
-        func_002EF0D0(m2, 0, sizeof(m2));
+        memset(m2, 0, sizeof(m2));
         sceVu0UnitMatrix(m2);
-        m2[0][0] = m2[1][1] = m2[2][2] = func_002EC440(func_002EBF18(1.0, func_002ED038(Sg_IdGetZoom())));
+        m2[0][0] = m2[1][1] = m2[2][2] = dptofp(dpdiv(1.0, fptodp(Sg_IdGetZoom())));
         sceVu0MulMatrix(m1, b1, b2);
         sceVu0MulMatrix(m1, m1, m2);
         for (; i < m->ngrp; i++) {

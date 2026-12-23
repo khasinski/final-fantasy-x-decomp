@@ -291,7 +291,7 @@ int pppDrawShapeFieldRevAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (s->parts == 0) {
         return 0;
     }
-    func_002EF0D0(s->parts, 0, k->count * sizeof(*s->parts));
+    memset(s->parts, 0, k->count * sizeof(*s->parts));
     s->aux = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, 0xC);
     if (s->aux == 0) {
         return 0;
@@ -300,7 +300,7 @@ int pppDrawShapeFieldRevAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (s->colors == 0) {
         return 0;
     }
-    func_002EF0D0(s->colors, 0, s->nrec * sizeof(*s->colors));
+    memset(s->colors, 0, s->nrec * sizeof(*s->colors));
     return 1;
 }
 

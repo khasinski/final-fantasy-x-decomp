@@ -196,7 +196,7 @@ void Ch_PLightSetEnableMask(Chr *chr, s32 val, s32 mask)
 }
 
 float sqrtf(float);
-double func_002E8E60(double, double);
+double pow(double, double);
 
 void Ch_PLightCalc(Chr *chr)
 {
@@ -228,7 +228,7 @@ void Ch_PLightCalc(Chr *chr)
                 continue;
             }
             if (pl->attenuation != 0.0f) {
-                att = (float)(1.0 - func_002E8E60((double)(1.0f - att / pl->radius), (double)pl->attenuation));
+                att = (float)(1.0 - pow((double)(1.0f - att / pl->radius), (double)pl->attenuation));
             } else {
                 att = 1.0f;
             }

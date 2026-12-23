@@ -157,7 +157,7 @@ void energy_rain_explosion_start(void) {
         effect_target_get_root_mtx(i, item->mat40);
         MMI_COPY_VEC_A3(item->vA0, item->v70);
         effect_target_set_org_mtx(i, item->mat40);
-        dur = func_002EFD78() % 6 + 45;
+        dur = rand() % 6 + 45;
         item->unkD0 = dur;
         item->unkD4 = dur;
         item->unkDC = effect_target_can_move(i, dur);
@@ -179,7 +179,7 @@ void energy_rain_explosion_start(void) {
             item->v80[0] = 0;
             item->v80[1] = 0;
             item->v80[2] = 0;
-            if ((func_002EFD78() & 1) == 0) {
+            if ((rand() & 1) == 0) {
                 item->v90[0] = 6.2831854820251465f;
             } else {
                 item->v90[0] = -6.2831854820251465f;

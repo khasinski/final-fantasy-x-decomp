@@ -228,7 +228,7 @@ int Native_700b_btlSetDirectCommand(Actor *a, AtelOpState *unused, ScriptCtx *ct
     if (id != 0xFF) {
         c = MsGetChr(id);
         v = MsAutoCommandStatusCheck(c, 0, c->params.provokeCommandFlag == 0, 1);
-        func_002EF240(g_MsDirectCommandFmt, id, x, MsGetChrBit(id, y, 0, 1), v);
+        printf(g_MsDirectCommandFmt, id, x, MsGetChrBit(id, y, 0, 1), v);
         if (v != 0 && g_BtlAutoOff == 0) {
             MsActCommandAdd(id, x, MsGetChrBit(id, y, 0, 1), 0, -1);
             r = 1;
@@ -556,9 +556,9 @@ int MsChrRelifeByMask(Actor *a0, int mask, int a2)
                 Ch_SetTransparent(chr, 1.0f, 0);
                 Ch_SetHideEffect(chr, 0);
                 if (a2 != 0) {
-                    func_002EF240(g_MsChrStatusResetFmt, chr);
+                    printf(g_MsChrStatusResetFmt, chr);
                     op_chr_status_reset_exception_wrap(chr);
-                    func_002EF240(g_MsEffectCheckFmt, i);
+                    printf(g_MsEffectCheckFmt, i);
                 }
             }
             MsStatusEffectCheck(i);
@@ -741,13 +741,13 @@ int MsSetCommandScriptTarget(int id, int a, int b)
     if (v < 0) {
         mask = 0;
     }
-    func_002EF240(g_MsCommandTargetDebugFmt, id, a, v, c->fA80, mask);
+    printf(g_MsCommandTargetDebugFmt, id, a, v, c->fA80, mask);
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
-            func_002EF240(g_MsCommandTargetIdFmt, i);
+            printf(g_MsCommandTargetIdFmt, i);
         }
     }
-    func_002EF240(g_MsCommandScriptTargetNewlineStr);
+    printf(g_MsCommandScriptTargetNewlineStr);
     return mask;
 }
 
@@ -799,7 +799,7 @@ int Native_70f5_btlCheckUseCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     int y = AtelPopStackInteger(a, ctx);
     int h = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), y, 0, 1);
     int v = MsCheckUseCommand(h, MsGetComData(x, 0), 0);
-    func_002EF240(g_MsUseCommandDebugFmt, h, x, v);
+    printf(g_MsUseCommandDebugFmt, h, x, v);
     return v;
 }
 
@@ -818,7 +818,7 @@ int MsRandCheck(int a, int b)
     }
     if (a == 0 || g_BtlRandFixed == 0) {
         n = (u8)brnd(0x12);
-        func_002EF240(g_MsRandCheckDebugFmt, a, n, b);
+        printf(g_MsRandCheckDebugFmt, a, n, b);
         return n < b;
     }
     return a == g_BtlRandFixed;
@@ -1366,7 +1366,7 @@ int Native_706c_btlSoundEffectNormal(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         if (c->soundReady != 0 && slot >= 0 && slot < 0x20) {
             h = c->sepIds[slot];
             if (D_003172F0.f3B != 0) {
-                func_002EF240(g_MsSePlayDebugFmt, h, target, owner);
+                printf(g_MsSePlayDebugFmt, h, target, owner);
             }
             if (h != 0 && D_003172F0.f2010 != h) {
                 MsSEP3Dregist(3, target, h, 0, 0);

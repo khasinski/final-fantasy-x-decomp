@@ -19,8 +19,8 @@ extern int D_01B01100[7];
 extern u8 D_01B01120[];
 extern s32 g_RcefMainCaster;
 
-void *func_002EF0D0(void *dst, int val, int size);
-int func_002EFD78(void);
+void *memset(void *dst, int val, int size);
+int rand(void);
 void rcefGetChrPosOpt(int chr_id, int idx, float *out);
 void rcRandomDirXZ(float *out);
 
@@ -55,11 +55,11 @@ void full_auto_seq_init_targets_wait_cue(W3Task *t)
 
     D_01B01060 = 0;
     D_01B01064 = 0;
-    func_002EF0D0(D_01B010E0, 0, 28);
-    func_002EF0D0(D_01B01100, 0, sizeof(D_01B01100));
+    memset(D_01B010E0, 0, 28);
+    memset(D_01B01100, 0, sizeof(D_01B01100));
     for (i = 0; i < 7; i++) {
         do {
-            idx = func_002EFD78() % 7;
+            idx = rand() % 7;
             slot = &D_01B010E0[idx];
         } while (*slot != 0);
         if (i < D_00313CB0.target_count) {
@@ -67,9 +67,9 @@ void full_auto_seq_init_targets_wait_cue(W3Task *t)
             D_01B010E0[idx] = 1;
             D_01B01100[idx] = D_00313CB0.targets[i];
         } else {
-            rcefGetChrPosOpt(D_00313CB0.targets[func_002EFD78() % D_00313CB0.target_count], 0, D_01B01070[idx]);
+            rcefGetChrPosOpt(D_00313CB0.targets[rand() % D_00313CB0.target_count], 0, D_01B01070[idx]);
             rcRandomDirXZ(d);
-            k = (float)func_002EFD78() * 4.656612873077393e-10f * 10.0f + 10.0f;
+            k = (float)rand() * 4.656612873077393e-10f * 10.0f + 10.0f;
             /* DEBT(FAKE): Explicit MIPS_MFC1 prevents ee-gcc from rescheduling the random float move across VEC3_SCALE. */
             MIPS_MFC1(ki, k);
             VEC3_SCALE(d, d, ki);

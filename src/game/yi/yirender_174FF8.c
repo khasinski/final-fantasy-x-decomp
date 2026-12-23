@@ -314,21 +314,21 @@ void yiRender_init(Sys597F00 *s0, int a1, int a2, int a3)
     s32 i;
     u8 *p;
 
-    func_002EF0D0(v10, 0, sizeof(v10));
+    memset(v10, 0, sizeof(v10));
     v10[3] = 1.0f;
     v20[0] = D_0056C300[0];
     v20[1] = D_0056C300[1];
-    func_002EF0D0(m30, 0, sizeof(m30));
+    memset(m30, 0, sizeof(m30));
     m30[0][0] = 1.0f;
     m30[1][1] = 1.0f;
     m30[2][2] = 1.0f;
     m30[3][3] = 1.0f;
-    func_002EF0D0(m70, 0, sizeof(m70));
+    memset(m70, 0, sizeof(m70));
     m70[0][3] = 1.0f;
     m70[1][3] = 1.0f;
     m70[2][3] = 1.0f;
     m70[3][3] = 1.0f;
-    func_002EF0D0(mB0, 0, sizeof(mB0));
+    memset(mB0, 0, sizeof(mB0));
     mB0[0][3] = 1.0f;
     mB0[1][3] = 1.0f;
     mB0[2][3] = 1.0f;
@@ -640,20 +640,20 @@ extern float g_YiFrustumCosX;
 extern float g_YiFrustumCosY;
 extern float g_YiFrustumNegCosX;
 extern float g_YiFrustumNegCosY;
-double func_002E9290(double);
+double sqrt(double);
 
 void yiRender_setfrustum(float a, float b)
 {
     g_YiFrustumRatioX = ((b * 3.0f + 512.0f) / 1.6f) / a;
     g_YiFrustumRatioY = ((b * 3.0f + 416.0f) / 1.6f) / a;
-    func_002ED038(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
-    g_YiFrustumCosX = func_002E9290(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
-    func_002ED038(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
-    g_YiFrustumCosY = func_002E9290(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
-    func_002ED038(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f);
-    g_YiFrustumNegCosX = -func_002EBF18(1.0, func_002E9290(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
-    func_002ED038(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f);
-    g_YiFrustumNegCosY = -func_002EBF18(1.0, func_002E9290(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
+    fptodp(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    g_YiFrustumCosX = sqrt(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    fptodp(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
+    g_YiFrustumCosY = sqrt(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
+    fptodp(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f);
+    g_YiFrustumNegCosX = -dpdiv(1.0, sqrt(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    fptodp(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f);
+    g_YiFrustumNegCosY = -dpdiv(1.0, sqrt(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
 }
 
 void func_00176360(void) {

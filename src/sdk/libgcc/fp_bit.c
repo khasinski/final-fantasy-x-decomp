@@ -5,7 +5,7 @@
 #include "ffx/platform_cd.h"
 #include "ffx/platform_libc_ext.h"
 
-double func_002EB7A0(fp_number_type *src)
+double __pack_d(fp_number_type *src)
 {
     FLO_union_type dst;
     fractype fraction = src->fraction.ll;
@@ -60,7 +60,7 @@ double func_002EB7A0(fp_number_type *src)
     return dst.value;
 }
 
-void func_002EB8D0(FLO_union_type *src, fp_number_type *dst)
+void __unpack_d(FLO_union_type *src, fp_number_type *dst)
 {
     fractype fraction;
     int exp;
@@ -103,7 +103,7 @@ void func_002EB8D0(FLO_union_type *src, fp_number_type *dst)
     }
 }
 
-fp_number_type *func_002EB970(fp_number_type *a, fp_number_type *b, fp_number_type *tmp)
+fp_number_type *_fpadd_parts_d(fp_number_type *a, fp_number_type *b, fp_number_type *tmp)
 {
     long long tfraction;
     int a_normal_exp, b_normal_exp;
@@ -201,7 +201,7 @@ fp_number_type *func_002EB970(fp_number_type *a, fp_number_type *b, fp_number_ty
     return tmp;
 }
 
-double func_002EBBB0(double arg_a, double arg_b)
+double dpadd(double arg_a, double arg_b)
 {
     fp_number_type a;
     fp_number_type b;
@@ -210,12 +210,12 @@ double func_002EBBB0(double arg_a, double arg_b)
 
     au.value = arg_a;
     bu.value = arg_b;
-    func_002EB8D0(&au, &a);
-    func_002EB8D0(&bu, &b);
-    return func_002EB7A0(func_002EB970(&a, &b, &tmp));
+    __unpack_d(&au, &a);
+    __unpack_d(&bu, &b);
+    return __pack_d(_fpadd_parts_d(&a, &b, &tmp));
 }
 
-double func_002EBC08(double arg_a, double arg_b)
+double dpsub(double arg_a, double arg_b)
 {
     fp_number_type a;
     fp_number_type b;
@@ -224,16 +224,16 @@ double func_002EBC08(double arg_a, double arg_b)
 
     au.value = arg_a;
     bu.value = arg_b;
-    func_002EB8D0(&au, &a);
-    func_002EB8D0(&bu, &b);
+    __unpack_d(&au, &a);
+    __unpack_d(&bu, &b);
     b.sign ^= 1;
-    return func_002EB7A0(func_002EB970(&a, &b, &tmp));
+    return __pack_d(_fpadd_parts_d(&a, &b, &tmp));
 }
 
 /* Module: libgcc soft-float (fp-bit.c: double + single precision), newlib libm helpers */
 
 /* _fpmul_parts from libgcc fp-bit.c, inlined into __muldf3 */
-extern fractype fpmul_muldi3(fractype a, fractype b) __asm__("func_002EAC30") __attribute__((const));
+extern fractype fpmul_muldi3(fractype a, fractype b) __asm__("__muldi3") __attribute__((const));
 
 static inline fp_number_type *fpmul_parts(fp_number_type *a, fp_number_type *b, fp_number_type *tmp)
 {
@@ -327,7 +327,7 @@ static inline fp_number_type *fpmul_parts(fp_number_type *a, fp_number_type *b, 
     return tmp;
 }
 
-double func_002EBC70(double arg_a, double arg_b)
+double dpmul(double arg_a, double arg_b)
 {
     fp_number_type a;
     fp_number_type b;
@@ -336,9 +336,9 @@ double func_002EBC70(double arg_a, double arg_b)
 
     au.value = arg_a;
     bu.value = arg_b;
-    func_002EB8D0(&au, &a);
-    func_002EB8D0(&bu, &b);
-    return func_002EB7A0(fpmul_parts(&a, &b, &tmp));
+    __unpack_d(&au, &a);
+    __unpack_d(&bu, &b);
+    return __pack_d(fpmul_parts(&a, &b, &tmp));
 }
 
 /* _fpdiv_parts from libgcc fp-bit.c, inlined into __divdf3 */
@@ -404,7 +404,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b)
     return a;
 }
 
-double func_002EBF18(double arg_a, double arg_b)
+double dpdiv(double arg_a, double arg_b)
 {
     fp_number_type a;
     fp_number_type b;
@@ -412,12 +412,12 @@ double func_002EBF18(double arg_a, double arg_b)
 
     au.value = arg_a;
     bu.value = arg_b;
-    func_002EB8D0(&au, &a);
-    func_002EB8D0(&bu, &b);
-    return func_002EB7A0(fpdiv_parts(&a, &b));
+    __unpack_d(&au, &a);
+    __unpack_d(&bu, &b);
+    return __pack_d(fpdiv_parts(&a, &b));
 }
 
-int func_002EC080(fp_number_type *a, fp_number_type *b)
+int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b)
 {
     if (isnan(a) || isnan(b)) {
         return 1;
@@ -456,7 +456,7 @@ int func_002EC080(fp_number_type *a, fp_number_type *b)
     return 0;
 }
 
-int func_002EC198(double arg_a, double arg_b)
+int dpcmp(double arg_a, double arg_b)
 {
     fp_number_type a;
     fp_number_type b;
@@ -464,12 +464,12 @@ int func_002EC198(double arg_a, double arg_b)
 
     au.value = arg_a;
     bu.value = arg_b;
-    func_002EB8D0(&au, &a);
-    func_002EB8D0(&bu, &b);
-    return func_002EC080(&a, &b);
+    __unpack_d(&au, &a);
+    __unpack_d(&bu, &b);
+    return __fpcmp_parts_d(&a, &b);
 }
 
-double func_002EC1E8(int arg_a)
+double litodp(int arg_a)
 {
     fp_number_type in;
 
@@ -493,17 +493,17 @@ double func_002EC1E8(int arg_a)
             in.normal_exp -= 1;
         }
     }
-    return func_002EB7A0(&in);
+    return __pack_d(&in);
 }
 
-int func_002EC2A0(double arg_a)
+int dptoli(double arg_a)
 {
     fp_number_type a;
     FLO_union_type au;
     int tmp;
 
     au.value = arg_a;
-    func_002EB8D0(&au, &a);
+    __unpack_d(&au, &a);
 
     if (iszero(&a)) {
         return 0;
@@ -523,13 +523,13 @@ int func_002EC2A0(double arg_a)
     return a.sign ? -tmp : tmp;
 }
 
-unsigned int func_002EC338(double arg_a)
+unsigned int dptoul(double arg_a)
 {
     fp_number_type a;
     FLO_union_type au;
 
     au.value = arg_a;
-    func_002EB8D0(&au, &a);
+    __unpack_d(&au, &a);
 
     if (iszero(&a)) {
         return 0;
@@ -553,18 +553,18 @@ unsigned int func_002EC338(double arg_a)
     return a.fraction.ll >> ((52 + NGARDS) - a.normal_exp);
 }
 
-double func_002EC3D8(double arg_a)
+double __negdf2(double arg_a)
 {
     fp_number_type a;
     FLO_union_type au;
 
     au.value = arg_a;
-    func_002EB8D0(&au, &a);
+    __unpack_d(&au, &a);
     a.sign = !a.sign;
-    return func_002EB7A0(&a);
+    return __pack_d(&a);
 }
 
-double func_002EC410(fp_class_type class, unsigned int sign, int exp, fractype frac)
+double __make_dp(fp_class_type class, unsigned int sign, int exp, fractype frac)
 {
     fp_number_type in;
 
@@ -572,26 +572,26 @@ double func_002EC410(fp_class_type class, unsigned int sign, int exp, fractype f
     in.sign = sign;
     in.normal_exp = exp;
     in.fraction.ll = frac;
-    return func_002EB7A0(&in);
+    return __pack_d(&in);
 }
 
-float func_002EC440(double arg_a)
+float dptofp(double arg_a)
 {
     fp_number_type in;
     FLO_union_type au;
     unsigned int sf;
 
     au.value = arg_a;
-    func_002EB8D0(&au, &in);
+    __unpack_d(&au, &in);
 
     sf = in.fraction.ll >> 30;
     if (in.fraction.ll & 0x3fffffff) {
         sf |= 1; /* sticky bit */
     }
-    return func_002ED008(in.class, in.sign, in.normal_exp, sf);
+    return __make_fp(in.class, in.sign, in.normal_exp, sf);
 }
 
-float func_002EC498(fp_number_sf *src)
+float __pack_f(fp_number_sf *src)
 {
     FLO_union_sf dst;
     unsigned int fraction = src->fraction.ll;
@@ -647,7 +647,7 @@ float func_002EC498(fp_number_sf *src)
 }
 
 /* DEBT(TYPE): libgcc passes a FLO_union_sf *, but only a plain float local reproduces the swc1 stores in the callers */
-void func_002EC5A8(float *src_f, fp_number_sf *dst)
+void __unpack_f(float *src_f, fp_number_sf *dst)
 {
     FLO_union_sf *src = (FLO_union_sf *)src_f; /* DEBT(CAST): see above */
     unsigned int fraction;
@@ -679,7 +679,7 @@ void func_002EC5A8(float *src_f, fp_number_sf *dst)
     }
 }
 
-fp_number_sf *func_002EC638(fp_number_sf *a, fp_number_sf *b, fp_number_sf *tmp)
+fp_number_sf *_fpadd_parts_f(fp_number_sf *a, fp_number_sf *b, fp_number_sf *tmp)
 {
     int tfraction;
     int a_normal_exp, b_normal_exp;
@@ -776,7 +776,7 @@ fp_number_sf *func_002EC638(fp_number_sf *a, fp_number_sf *b, fp_number_sf *tmp)
     return tmp;
 }
 
-float func_002EC870(float arg_a, float arg_b)
+float fpadd(float arg_a, float arg_b)
 {
     fp_number_sf a;
     fp_number_sf b;
@@ -785,9 +785,9 @@ float func_002EC870(float arg_a, float arg_b)
 
     au = arg_a;
     bu = arg_b;
-    func_002EC5A8(&au, &a);
-    func_002EC5A8(&bu, &b);
-    return func_002EC498(func_002EC638(&a, &b, &tmp));
+    __unpack_f(&au, &a);
+    __unpack_f(&bu, &b);
+    return __pack_f(_fpadd_parts_f(&a, &b, &tmp));
 }
 
 float fpsub(float arg_a, float arg_b)
@@ -799,10 +799,10 @@ float fpsub(float arg_a, float arg_b)
 
     au = arg_a;
     bu = arg_b;
-    func_002EC5A8(&au, &a);
-    func_002EC5A8(&bu, &b);
+    __unpack_f(&au, &a);
+    __unpack_f(&bu, &b);
     b.sign ^= 1;
-    return func_002EC498(func_002EC638(&a, &b, &tmp));
+    return __pack_f(_fpadd_parts_f(&a, &b, &tmp));
 }
 
 /* _fpmul_parts (single precision) from libgcc fp-bit.c, inlined into __mulsf3 */
@@ -879,7 +879,7 @@ static inline fp_number_sf *fpmul_parts_sf(fp_number_sf *a, fp_number_sf *b, fp_
     return tmp;
 }
 
-float func_002EC930(float arg_a, float arg_b)
+float fpmul(float arg_a, float arg_b)
 {
     fp_number_sf a;
     fp_number_sf b;
@@ -888,9 +888,9 @@ float func_002EC930(float arg_a, float arg_b)
 
     au = arg_a;
     bu = arg_b;
-    func_002EC5A8(&au, &a);
-    func_002EC5A8(&bu, &b);
-    return func_002EC498(fpmul_parts_sf(&a, &b, &tmp));
+    __unpack_f(&au, &a);
+    __unpack_f(&bu, &b);
+    return __pack_f(fpmul_parts_sf(&a, &b, &tmp));
 }
 
 /* _fpdiv_parts (single precision) from libgcc fp-bit.c, inlined into __divsf3 */
@@ -956,7 +956,7 @@ static inline fp_number_sf *fpdiv_parts_sf(fp_number_sf *a, fp_number_sf *b)
     return a;
 }
 
-float func_002ECB28(float arg_a, float arg_b)
+float fpdiv(float arg_a, float arg_b)
 {
     fp_number_sf a;
     fp_number_sf b;
@@ -964,14 +964,14 @@ float func_002ECB28(float arg_a, float arg_b)
 
     au = arg_a;
     bu = arg_b;
-    func_002EC5A8(&au, &a);
-    func_002EC5A8(&bu, &b);
-    return func_002EC498(fpdiv_parts_sf(&a, &b));
+    __unpack_f(&au, &a);
+    __unpack_f(&bu, &b);
+    return __pack_f(fpdiv_parts_sf(&a, &b));
 }
 
 /* Module: libgcc soft-float (fp-bit.c: double + single precision), newlib libm helpers */
 
-int func_002ECC88(fp_number_sf *a, fp_number_sf *b)
+int __fpcmp_parts_f(fp_number_sf *a, fp_number_sf *b)
 {
     if (isnan_sf(a) || isnan_sf(b)) {
         return 1;
@@ -1010,7 +1010,7 @@ int func_002ECC88(fp_number_sf *a, fp_number_sf *b)
     return 0;
 }
 
-int func_002ECDA0(float arg_a, float arg_b)
+int fpcmp(float arg_a, float arg_b)
 {
     fp_number_sf a;
     fp_number_sf b;
@@ -1018,9 +1018,9 @@ int func_002ECDA0(float arg_a, float arg_b)
 
     au = arg_a;
     bu = arg_b;
-    func_002EC5A8(&au, &a);
-    func_002EC5A8(&bu, &b);
-    return func_002ECC88(&a, &b);
+    __unpack_f(&au, &a);
+    __unpack_f(&bu, &b);
+    return __fpcmp_parts_f(&a, &b);
 }
 
 float sitofp(int arg_a)
@@ -1046,7 +1046,7 @@ float sitofp(int arg_a)
             in.normal_exp -= 1;
         }
     }
-    return func_002EC498(&in);
+    return __pack_f(&in);
 }
 
 int fptosi(float arg_a)
@@ -1056,7 +1056,7 @@ int fptosi(float arg_a)
     int tmp;
 
     au = arg_a;
-    func_002EC5A8(&au, &a);
+    __unpack_f(&au, &a);
 
     if (iszero_sf(&a)) {
         return 0;
@@ -1076,13 +1076,13 @@ int fptosi(float arg_a)
     return a.sign ? -tmp : tmp;
 }
 
-unsigned int func_002ECF38(float arg_a)
+unsigned int fptoui(float arg_a)
 {
     fp_number_sf a;
     float au;
 
     au = arg_a;
-    func_002EC5A8(&au, &a);
+    __unpack_f(&au, &a);
 
     if (iszero_sf(&a)) {
         return 0;
@@ -1106,18 +1106,18 @@ unsigned int func_002ECF38(float arg_a)
     return a.fraction.ll >> ((23 + SF_NGARDS) - a.normal_exp);
 }
 
-float func_002ECFD0(float arg_a)
+float __negsf2(float arg_a)
 {
     fp_number_sf a;
     float au;
 
     au = arg_a;
-    func_002EC5A8(&au, &a);
+    __unpack_f(&au, &a);
     a.sign = !a.sign;
-    return func_002EC498(&a);
+    return __pack_f(&a);
 }
 
-float func_002ED008(fp_class_type class, unsigned int sign, int exp, unsigned int frac)
+float __make_fp(fp_class_type class, unsigned int sign, int exp, unsigned int frac)
 {
     fp_number_sf in;
 
@@ -1125,15 +1125,15 @@ float func_002ED008(fp_class_type class, unsigned int sign, int exp, unsigned in
     in.sign = sign;
     in.normal_exp = exp;
     in.fraction.ll = frac;
-    return func_002EC498(&in);
+    return __pack_f(&in);
 }
 
-double func_002ED038(float arg_a)
+double fptodp(float arg_a)
 {
     fp_number_sf in;
     float au;
 
     au = arg_a;
-    func_002EC5A8(&au, &in);
-    return func_002EC410(in.class, in.sign, in.normal_exp, (fractype)in.fraction.ll << 30);
+    __unpack_f(&au, &in);
+    return __make_dp(in.class, in.sign, in.normal_exp, (fractype)in.fraction.ll << 30);
 }

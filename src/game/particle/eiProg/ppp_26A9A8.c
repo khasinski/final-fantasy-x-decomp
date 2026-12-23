@@ -17,7 +17,7 @@ void pppDumpHeap(R6BlkHead *h) {
     R6Blk *b = h->first;
 
     do {
-        func_002EF240(g_pppDumpHeapBlockFmt, b->w8, b, b->next, b->w4, (int)((sptr)b->next - (sptr)b));
+        printf(g_pppDumpHeapBlockFmt, b->w8, b, b->next, b->w4, (int)((sptr)b->next - (sptr)b));
         b = b->next;
     } while (b != 0);
 }

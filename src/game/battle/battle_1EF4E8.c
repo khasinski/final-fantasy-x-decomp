@@ -118,7 +118,7 @@ int Native_7116_btlSetSummonDefenseEffect(Actor *a)
 
 int Native_9000_DebugPrint(void)
 {
-    func_002EF240(g_AtelTestPrintMsg);
+    printf(g_AtelTestPrintMsg);
     return 0;
 }
 

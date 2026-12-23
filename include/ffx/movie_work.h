@@ -157,7 +157,7 @@ extern char g_HddFormatCheckInMsg[];
 extern char g_HddFormatCheckOutMsg[];
 int sceDevctl(char *dev, int cmd, void *arg, int arglen, void *buf, int buflen); /* devctl */
 void TkyiAssert(const char *msg);
-long func_002E9C38(long a, long b); /* as in s6.h: 64-bit divide */
+long __divdi3(long a, long b); /* as in s6.h: 64-bit divide */
 extern s64 g_HddInstallTotal;
 extern s64 g_HddInstallDone;
 int sceDopen(char *path); /* dopen */

@@ -262,7 +262,7 @@ extern s32 g_SgPlayerStickRawX;
 extern s32 g_SgPlayerStickRawY;
 
 float sqrtf(float);
-double func_002E8C28(double y, double x);
+double atan2(double y, double x);
 
 #define FABS_M(x) ((x) < 0.0f ? -(x) : (x))
 
@@ -415,7 +415,7 @@ void Sg_ControlPlayer(void)
     }
     {
         register float fzero __asm__("$f23");
-        g_SgPlayerStickDir = func_002E8C28(fy, ({
+        g_SgPlayerStickDir = atan2(fy, ({
             double _b;
             _b = (double)fx;
             __asm__("" :  : "m"(g_SgPlayerCameraYaw));
@@ -426,7 +426,7 @@ void Sg_ControlPlayer(void)
         {
             register s32 c3 __asm__("$4") = 3;
             if (g_SgPlayerCameraFollowFlags == c3) {
-            g_SgPlayerStickDir = func_002E8C28(fy, fx);
+            g_SgPlayerStickDir = atan2(fy, fx);
             g_SgPlayerPadDir = pad & 0xF000;
             if (g_SgPlayerPadDir != 0) {
                 if (g_SgPlayerPadDir != g_SgPlayerPadDirPrev) {

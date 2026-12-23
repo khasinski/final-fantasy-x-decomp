@@ -9,8 +9,8 @@ void SHARED_FN(W3Task *t)
     float k;
     int ki;
 
-    ang = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
-    sc = (float)func_002EFD78() * 4.656612873077393e-10f * 0.15f + 0.25f;
+    ang = (float)rand() * 4.656612873077393e-10f * 360.0f;
+    sc = (float)rand() * 4.656612873077393e-10f * 0.15f + 0.25f;
     o->flagsBC |= 0x4000;
     VEC3_COPY(v, s->pos);
     VEC3_COPY(&v[4], s->vel);

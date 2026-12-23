@@ -161,7 +161,7 @@ void yiSendTexFlush(sptr a);
 
 void MovieSetFlags(int a);
 
-int func_002F0008(char *buf, const char *fmt, ...);
+int sprintf(char *buf, const char *fmt, ...);
 
 int chr_texanim_set(ChrParamSub *sub, Chr *owner);
 void chr_texanim_memory_move_old(ChrParamSub *sub, int idx);

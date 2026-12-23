@@ -99,11 +99,11 @@ void broken_shell_spark_par_task(W3Task *t)
     float h;
     int caster = D_00313CB0.caster;
 
-    dir[0] = (float)func_002EFD78() * k * 2.0f - one;
-    dir[1] = (float)func_002EFD78() * k * 2.0f - one;
-    dir[2] = (float)func_002EFD78() * k * 2.0f - one;
+    dir[0] = (float)rand() * k * 2.0f - one;
+    dir[1] = (float)rand() * k * 2.0f - one;
+    dir[2] = (float)rand() * k * 2.0f - one;
     sceVu0Normalize(dir, dir);
-    h = (float)func_002EFD78() * k * 20.0f + 10.0f;
+    h = (float)rand() * k * 20.0f + 10.0f;
     sceVu0ScaleVectorXYZ(pos, dir, h);
     sceVu0ScaleVectorXYZ(vel, dir, 0.1f);
     o->flagsBC |= 0x2000;

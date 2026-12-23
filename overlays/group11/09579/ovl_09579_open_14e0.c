@@ -46,11 +46,11 @@ void rcef_spark_child_spawn_task(W3Task *t)
 
     parent = (RcefObj *)t->frame[t->sp].count;
     OVL_COPY_VEC_NR(pos, parent->pos);
-    vel[0] = (float)func_002EFD78() * 4.6566128730773926e-10f - 0.5f;
-    vel[1] = (float)func_002EFD78() * 4.6566128730773926e-10f - 0.5f;
-    vel[2] = (float)func_002EFD78() * 4.6566128730773926e-10f - 0.5f;
-    rotz = (float)func_002EFD78() * 4.6566128730773926e-10f * 360.0f;
-    sc = (float)func_002EFD78() * 4.6566128730773926e-10f * 0.24f + 0.08f;
+    vel[0] = (float)rand() * 4.6566128730773926e-10f - 0.5f;
+    vel[1] = (float)rand() * 4.6566128730773926e-10f - 0.5f;
+    vel[2] = (float)rand() * 4.6566128730773926e-10f - 0.5f;
+    rotz = (float)rand() * 4.6566128730773926e-10f * 360.0f;
+    sc = (float)rand() * 4.6566128730773926e-10f * 0.24f + 0.08f;
     o->flagsBC |= 0x4000;
     o->pos[0] = pos[0];
     o->pos[1] = pos[1];

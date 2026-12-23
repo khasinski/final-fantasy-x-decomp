@@ -198,7 +198,7 @@ extern volatile u8 g_TkLang;
 extern volatile u8 D_00567EB1;
 extern u8 D_00567EB2;
 extern volatile u8 g_FFXAsiaMode;
-extern W11Reent *g_LibcImpurePtr; /* newlib _impure_ptr (_REENT): printf, strtod, strtol, fflush(NULL) all go through it */
+extern W11Reent *_impure_ptr; /* newlib _impure_ptr (_REENT): printf, strtod, strtol, fflush(NULL) all go through it */
 extern int g_SceFsSema; /* kernel semaphore id stored from CreateSema and passed to WaitSema/SignalSema */
 extern s32 g_TkBuildDateStringA;
 extern s32 g_TkBuildDateStringB;

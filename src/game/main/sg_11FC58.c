@@ -143,14 +143,14 @@ void Sg_Assert(int flag, const char *msg, const char *file, int line, char *expr
         s_cur = g_SgEmptyStr;
     }
     s_ra = Sg_GetFuncName(ra);
-    func_002F0008(buf1, g_SgAssertConsoleFmt, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
+    sprintf(buf1, g_SgAssertConsoleFmt, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
     Sg_SjisToEucStr_thunk(buf1, buf2);
     if (flag != 0) {
         Ch_FunctionHistoryDump();
         EE_PROTO(int (*)(int), Sg_MemDump)(0);
-        func_002F0008(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
+        sprintf(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
         Sg_SjisToEucStr_thunk(buf1, buf2);
-        func_002F0008(buf1, g_SgAssertTitleFmt, s_ra, msg);
+        sprintf(buf1, g_SgAssertTitleFmt, s_ra, msg);
         yiAssert(flag == 2, buf1, buf2);
     }
 }
@@ -165,7 +165,7 @@ void Sg_AssertMsg(int a, const char *b, const char *c, int d, char *fmt, int f, 
 #else
     va_start(ap, f);
 #endif
-    func_002F46B0(buf, fmt, ap);
+    vsprintf(buf, fmt, ap);
     va_end(ap);
     Sg_Assert(a, b, c, d, buf, f);
 }
@@ -176,9 +176,9 @@ void DebugPrintf(char *fmt, ...)
     va_list ap;
 
     va_start(ap, fmt);
-    func_002F46B0(buf, fmt, ap);
+    vsprintf(buf, fmt, ap);
     va_end(ap);
-    func_002EF240(buf);
+    printf(buf);
 }
 
 void DebugPrintfEuc(char *fmt, ...)
@@ -188,8 +188,8 @@ void DebugPrintfEuc(char *fmt, ...)
     va_list ap;
 
     va_start(ap, fmt);
-    func_002F46B0(buf, fmt, ap);
+    vsprintf(buf, fmt, ap);
     va_end(ap);
     Sg_SjisToEucStr(buf, out);
-    func_002EF240(out);
+    printf(out);
 }

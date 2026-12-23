@@ -63,7 +63,7 @@ void overpass_expl1_emit_debris(void)
     tmp[1] = op_random(1.0f) * 1000.0f;
     tmp[2] = op_random(1.0f) * 1000.0f;
     tmp[3] = 1.0f;
-    effect_target_get_bone_pos(-1, g_510[func_002EFD78() % 5], tmp, p);
+    effect_target_get_bone_pos(-1, g_510[rand() % 5], tmp, p);
     p->velocity[0] = op_random(5.0f);
     p->velocity[1] = -(op_random_p(5.0f) + 3.0f);
     p->velocity[2] = op_random(5.0f);

@@ -6,7 +6,7 @@
 #include "ffx/op_sif_ext.h"
 #include "ffx/platform_sound_ext.h"
 
-void func_002E9B10(void)
+void __do_global_dtors(void)
 {
     while (*g_CrtFuncListCursor) {
         g_CrtFuncListCursor++;
@@ -21,7 +21,7 @@ extern void (*g_CtorList[])(void); /* __CTOR_LIST__ */
 /* __do_global_ctors */
 
 /* __do_global_ctors (DO_GLOBAL_CTORS_BODY from gbl-ctors.h) */
-void func_002E9B68(void)
+void __do_global_ctors(void)
 {
     do {
         unsigned long nptrs = (int)g_CtorList[0];
@@ -37,11 +37,11 @@ void func_002E9B68(void)
     } while (0);
 }
 
-void func_002E9C18(void)
+void __main(void)
 {
     if (g_GccMainInitialized == 0) {
         g_GccMainInitialized = 1;
-        func_002E9B68();
+        __do_global_ctors();
     }
 }
 
@@ -190,7 +190,7 @@ extern const u8 g_LibgccClzTabDivdi3[];
 #include "divmoddi.h"
 #undef CLZ_TABLE
 #undef DIVMOD
-long func_002E9C38(long u, long v)
+long __divdi3(long u, long v)
 {
   long c = 0;
   DIunion uu, vv;
@@ -215,12 +215,12 @@ long func_002E9C38(long u, long v)
 
 void func_002EA328(int status)
 {
-    func_002E9B10();
-    func_002ED4F0();
+    __do_global_dtors();
+    _cleanup();
     func_001000B8(status);
 }
 
-unsigned long func_002EA358(float input)
+unsigned long __fixunssfdi(float input)
 {
     unsigned long high;
     double value = input;
@@ -238,23 +238,23 @@ unsigned long func_002EA358(float input)
     return high;
 }
 
-double func_002EA450(s64 u)
+double __floatdidf(s64 u)
 {
-    double d = func_002EC1E8(u >> 32);
+    double d = litodp(u >> 32);
     s32 v;
     double f;
 
-    d = func_002EBC70(d, 65536.0);
-    d = func_002EBC70(d, 65536.0);
+    d = dpmul(d, 65536.0);
+    d = dpmul(d, 65536.0);
     v = u & 0xFFFFFFFFLL;
-    f = func_002EC1E8(v);
+    f = litodp(v);
     if (v < 0) {
-        f = func_002EBBB0(f, 4294967296.0);
+        f = dpadd(f, 4294967296.0);
     }
-    return func_002EBBB0(d, f);
+    return dpadd(d, f);
 }
 
-float func_002EA4E8(long value)
+float __floatdisf(long value)
 {
     double high;
 
@@ -276,7 +276,7 @@ extern const u8 g_LibgccClzTabModdi3[];
 #include "divmoddi.h"
 #undef CLZ_TABLE
 #undef DIVMOD
-long func_002EA5C8(long u, long v)
+long __moddi3(long u, long v)
 {
   long c = 0;
   DIunion uu, vv;
@@ -300,7 +300,7 @@ long func_002EA5C8(long u, long v)
 
 /* Module: libgcc soft-float (fp-bit.c: double + single precision), newlib libm helpers */
 
-long long func_002EAC30(long long u, long long v)
+long long __muldi3(long long u, long long v)
 {
     DIunion w;
     DIunion uu, vv;
@@ -318,7 +318,7 @@ extern const u8 g_LibgccClzTabUdivdi3[];
 #include "divmoddi.h"
 #undef CLZ_TABLE
 #undef DIVMOD
-unsigned long func_002EAC90(unsigned long n, unsigned long d)
+unsigned long __udivdi3(unsigned long n, unsigned long d)
 {
   return divmod_unsigned_quotient (n, d, (unsigned long *) 0);
 }
@@ -329,7 +329,7 @@ extern const u8 g_LibgccClzTabUmoddi3[];
 #include "divmoddi.h"
 #undef CLZ_TABLE
 #undef DIVMOD
-unsigned long func_002EB260(unsigned long u, unsigned long v)
+unsigned long __umoddi3(unsigned long u, unsigned long v)
 {
   unsigned long w;
 

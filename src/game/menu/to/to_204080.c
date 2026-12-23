@@ -68,8 +68,8 @@ void TOInitMessage(int i)
 {
     int j;
 
-    func_002EF0D0(D_00668740[i], 0, 0x110);
-    func_002EF0D0(g_TOMsgSelects[i], 0, sizeof(MessageInput));
+    memset(D_00668740[i], 0, 0x110);
+    memset(g_TOMsgSelects[i], 0, sizeof(MessageInput));
     D_00668740[i]->slot = g_TOMsgSelects[i];
     for (j = 0; j < 32; j++) {
         D_0066AB00[i][j]->type = D_0066AB00[i][j]->baseType;
@@ -194,7 +194,7 @@ void TODrawSelectCursor(int i)
 {
     TextItem *p = &g_TOTextItem;
 
-    func_002EF0D0(p, 0, 0x14);
+    memset(p, 0, 0x14);
     if (D_00668740[i]->state == 2) {
         if (g_TOMsgSelects[i]->state == 0) {
             g_TOMsgSelects[i]->state = 1;
@@ -1404,7 +1404,7 @@ int TOGetChangeMacroWidth(int a, u8 *b, int flags)
 
 int TODrawChangeMacroLimit(int id, u8 *s, TextItem *item, int count, int limit)
 {
-    func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
+    memset(g_TOGlyphInfo, 0, 0x20);
     s = TOGetChangeMacroAddress(id, s);
     if (s == 0) {
         return 0;
@@ -1430,7 +1430,7 @@ int TODrawChangeMacroLimit(int id, u8 *s, TextItem *item, int count, int limit)
 
 void TODrawChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
 {
-    func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
+    memset(g_TOGlyphInfo, 0, 0x20);
     s = TOGetChangeMacroAddress(m->id, s);
     if (s == 0) {
         return;
@@ -1458,7 +1458,7 @@ void TODrawChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
 
 void TODrawMovieChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
 {
-    func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
+    memset(g_TOGlyphInfo, 0, 0x20);
     s = TOGetChangeMacroAddress(m->id, s);
     if (s == 0) {
         return;
@@ -1492,8 +1492,8 @@ char *TOFuncMacroCmdValue(U3NumFmt *f)
     int n;
     int i;
 
-    func_002F0008(buf, g_TOMacroCmdValueFmt, f->w4);
-    n = func_002F0840(buf);
+    sprintf(buf, g_TOMacroCmdValueFmt, f->w4);
+    n = strlen(buf);
     s = buf;
     d = g_TONumberFmtBuf;
     for (i = 0; n > 0; i++, n--) {

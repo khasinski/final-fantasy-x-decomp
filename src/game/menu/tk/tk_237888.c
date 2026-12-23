@@ -696,7 +696,7 @@ void MenuWShop_SellConfirmCtrl(Task *o)
             continue;
         case 2:
             MsGetSaveWeapon(MENU_SHOP(o)->inventoryIndex, &buf);
-            func_002F072C(g_TkMenuWShopSellNameBuf, (char *)buf);
+            strcpy(g_TkMenuWShopSellNameBuf, (char *)buf);
             TkMn2SetMacroParam(0, 0, (sptr)g_TkMenuWShopSellNameBuf);
             a = TkMenuMainMes(0x29);
             b = TkMenuMainMes(0x1C);
@@ -1287,7 +1287,7 @@ void TkMenuDebugPrintTaskState(char *label, Task *t)
     char *s;
 
     if (t != 0) {
-        func_002F0008(buf, g_TkMenuDebugStateFmt, t->state);
+        sprintf(buf, g_TkMenuDebugStateFmt, t->state);
         s = buf;
     } else {
         s = g_TkMenuDebugNoTaskStr;
@@ -1299,7 +1299,7 @@ void TkMenuDebugPrintProcState(char *label, V5Proc *p)
 {
     char buf[0x20];
 
-    func_002F0008(buf, g_TkMenuDebugStateFmt, p->w1C);
+    sprintf(buf, g_TkMenuDebugStateFmt, p->w1C);
     TODapsPrintf(g_TkMenuDebugLabelStateFmt, label, buf);
 }
 

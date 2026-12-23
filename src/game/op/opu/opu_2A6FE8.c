@@ -3044,7 +3044,7 @@ u16 *opu_file(ScriptThread *th, u16 *p)
                 for (i = 0; i < cnt; i++) {
                     ptr = Ch_TextureGetImagePtr(chr, i, &w, &h);
                     DebugPrintf(g_OpuFileTexWriteFmt, i, w * h);
-                    func_002F0008(path, g_OpuFileTexPathFmt, chrno, i);
+                    sprintf(path, g_OpuFileTexPathFmt, chrno, i);
                     fd = sceOpen(path, 0x602);
                     if (fd >= 0) {
                         sceWrite(fd, ptr, w * h);
@@ -3060,7 +3060,7 @@ u16 *opu_file(ScriptThread *th, u16 *p)
                 for (i = 0; i < cnt; i++) {
                     ptr = Ch_TextureGetClutPtr(chr, i, &nb);
                     DebugPrintf(g_OpuFileClutWriteFmt, i, nb);
-                    func_002F0008(path, g_OpuFileClutPathFmt, chrno, i);
+                    sprintf(path, g_OpuFileClutPathFmt, chrno, i);
                     fd = sceOpen(path, 0x602);
                     if (fd >= 0) {
                         sceWrite(fd, ptr, nb * 4);

@@ -28,7 +28,7 @@ void rcbgModelInit(void *p) {
     o->draw = rcbgModelDraw;
     o->flags = 0;
     o->data = 0;
-    func_002EF0D0(o->drawState.bytes, 0, 0x70);
+    memset(o->drawState.bytes, 0, 0x70);
     rcBBoxInit(&o->v90);
     o->fB0 = o->fB4 = o->fB8 = o->fBC = 0.0f;
     sceVu0UnitMatrix(o->matC0);
@@ -88,7 +88,7 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
         total_size = prim_size + nrm_size + v;
     }
     ptr = _rcAlloc(total_size, g_RcbgModelSrcFileName, 0x63);
-    func_002EF0D0(ptr, 0, total_size);
+    memset(ptr, 0, total_size);
 
     hdr = (RcModelHdr *)ptr;
     {

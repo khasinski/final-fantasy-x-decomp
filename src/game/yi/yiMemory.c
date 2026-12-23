@@ -9,14 +9,14 @@ void *user_mallocD(s32 size, s32 align, u8 *name, s32 line);
 
 extern char g_YiMemoryDebugDecFmt[];
 void yiMemoryPrintConstants(void) {
-    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
-    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
-    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
-    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
-    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
-    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
-    func_002EF240(g_YiMemoryDebugDecFmt, 0x80);
-    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
+    printf(g_YiMemoryDebugDecFmt, 0x40);
+    printf(g_YiMemoryDebugDecFmt, 0x40);
+    printf(g_YiMemoryDebugDecFmt, 0x40);
+    printf(g_YiMemoryDebugDecFmt, 0x40);
+    printf(g_YiMemoryDebugDecFmt, 0x40);
+    printf(g_YiMemoryDebugDecFmt, 0x40);
+    printf(g_YiMemoryDebugDecFmt, 0x80);
+    printf(g_YiMemoryDebugDecFmt, 0x40);
 }
 
 void *yiMalloc(int size) {

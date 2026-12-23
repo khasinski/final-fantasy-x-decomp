@@ -71,17 +71,17 @@ void giga_graviton_uv_shell_task(void) {
 
     c = &work->c600;
     if (--work->c600.w00 < 0) {
-        s32 v = (func_002EFD78() % 21) + 20;
+        s32 v = (rand() % 21) + 20;
         c->w04 = v;
         work->c600.w00 = v;
-        v = func_002EFD78() % 33;
+        v = rand() % 33;
         c->w18 = v;
         c->w08 = v * 2;
         c->w1C = 32;
         c->w0C = 64;
         c->w20 = 0;
         c->w10 = 0;
-        v = (func_002EFD78() % 101) + 28;
+        v = (rand() % 101) + 28;
         c->w24 = v;
         c->w14 = v * 2;
     }
@@ -113,17 +113,17 @@ void giga_graviton_uv_shell_task(void) {
 
     c = &work->c628;
     if (--work->c628.w00 < 0) {
-        s32 v = (func_002EFD78() % 21) + 20;
+        s32 v = (rand() % 21) + 20;
         c->w04 = v;
         work->c628.w00 = v;
         c->w18 = 0;
         c->w08 = 0;
         c->w1C = 0;
         c->w0C = 0;
-        v = func_002EFD78() % 49;
+        v = rand() % 49;
         c->w20 = v;
         c->w10 = v * 2;
-        v = (func_002EFD78() % 101) + 28;
+        v = (rand() % 101) + 28;
         c->w24 = v;
         c->w14 = v * 2;
     }

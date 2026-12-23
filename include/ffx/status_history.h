@@ -56,7 +56,7 @@ void op_mul_m(void *a, void *b, void *c);
 extern int g_SqsStraightPlaybackIndex;
 extern SqsStreamStatus g_SqsStraightStreamStatus;
 extern char g_SqsStraightPlaybackIndexFmt[];
-long func_002E9C38(long a, long b); /* DEBT(TYPE): guessed 64-bit divide */
+long __divdi3(long a, long b); /* DEBT(TYPE): guessed 64-bit divide */
 
 void *TOAddPktBaseMesFontRGBA(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
 void *TOAdpStrFontMCode(void *a, u8 *s, int c, int d, int e, int f, int g, int h, int i);

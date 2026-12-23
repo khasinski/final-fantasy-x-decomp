@@ -476,10 +476,10 @@ void TkMenuDrawMain(void)
             TOMkpBaseMesFont(TOGetSaveChrName(ply), dx + base_x + g_TOChrPlateNameX, py + g_TOChrPlateNameY,
                           MenuPlayer_DamageClass2(ply));
             TOMkpShapeXY(0x21, dx + base_x + g_TOChrPlateHpIconX, py + g_TOChrPlateHpIconY);
-            func_002F0008(buf, g_TkMenuMainHpFmt, TkMenuGetHP(ply), TkMenuGetMaxHP(ply));
+            sprintf(buf, g_TkMenuMainHpFmt, TkMenuGetHP(ply), TkMenuGetMaxHP(ply));
             TOMkpFont3d80StringColour(buf, dx + base_x + g_TOChrPlateHpX, py + g_TOChrPlateHpY, 0x25);
             TOMkpShapeXY(0x22, dx + base_x + g_TOChrPlateMpIconX, py + g_TOChrPlateMpIconY);
-            func_002F0008(buf, g_TkMenuMainMpFmt, TkMenuGetMP(ply), TkMenuGetMaxMP(ply));
+            sprintf(buf, g_TkMenuMainMpFmt, TkMenuGetMP(ply), TkMenuGetMaxMP(ply));
             TOMkpFont3d80StringColour(buf, dx + base_x + g_TOChrPlateMpX, py + g_TOChrPlateMpY, 0x25);
             TOMkpShapeXY(0x3D, dx + base_x + g_TOChrPlateApBaseX, py + g_TOChrPlateApBaseY);
             {
@@ -597,12 +597,12 @@ void TOMenuDrawTimer(u32 val, int x, int y, int c1, int c2)
     mins = (val / 60) % 60;
     hrs = val / 3600;
     hrs = hrs < 1000 ? hrs : 999;
-    func_002F0008(buf1, g_TOMenuTimerMinutesFmt, mins);
+    sprintf(buf1, g_TOMenuTimerMinutesFmt, mins);
     TOMkpFont3d80StringColour(buf1, x, y, c1);
     x -= 0xA;
     TOMkpFont3d80StringColour((char *)&buf2, x, y, c2);
     x -= 0x1E;
-    func_002F0008(buf1, g_TOMenuTimerHoursFmt, hrs);
+    sprintf(buf1, g_TOMenuTimerHoursFmt, hrs);
     TOMkpFont3d80StringColour(buf1, x, y, c1);
 }
 
@@ -796,7 +796,7 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
         if (TkMenuSummonEnableMask() != 0 && (story >= 0xD0 || story == 0)) {
             mask |= 0x20;
         }
-        func_002EF0D0(tmp, 0, sizeof(tmp));
+        memset(tmp, 0, sizeof(tmp));
         for (i = 0; i < 32; i++) {
             if ((mask >> i) & 1) {
                 tmp[g_TkMenuMainCmdRowOrder[i]].w0 = i;

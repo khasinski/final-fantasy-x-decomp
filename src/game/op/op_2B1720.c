@@ -13,7 +13,7 @@ void op_effect_init(int unused)
 
     g_OpusResidentStorage.header.pool.callbacks = &g_OpusCallbacks;
     for (i = 0; i < OP_PARTICLE_SLOTS; i++) {
-        func_002EF0D0(s, 0, sizeof(Slot80));
+        memset(s, 0, sizeof(Slot80));
         s->slotIndex = i;
         s++;
         g_OpPartSlotKeys[i] = 0;

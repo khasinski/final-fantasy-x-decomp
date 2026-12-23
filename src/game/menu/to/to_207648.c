@@ -16,12 +16,12 @@ void TOValueToMesFontL(int val, void *out, int width)
     int i;
 
     if (width > 0) {
-        func_002F0008(fmt, g_TOValueWidthFmtFmt, width);
-        func_002F0008(buf, fmt, val);
+        sprintf(fmt, g_TOValueWidthFmtFmt, width);
+        sprintf(buf, fmt, val);
     } else {
-        func_002F0008(buf, g_TOValueToMesFmt, val);
+        sprintf(buf, g_TOValueToMesFmt, val);
     }
-    for (i = 0; (u32)i < func_002F0840(buf); i++) {
+    for (i = 0; (u32)i < strlen(buf); i++) {
         if (buf[i] >= '0' && buf[i] <= '9') {
             *dst++ = buf[i];
         } else if (buf[i] == ' ') {
@@ -54,8 +54,8 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
     val = val < 0 ? 0 : val;
 
     if (mode == 0) {
-        func_002F0008(buf, g_TOValueToMesFmt, val);
-        len = func_002F0840(buf);
+        sprintf(buf, g_TOValueToMesFmt, val);
+        len = strlen(buf);
         if (len > width) {
             register int off __asm__("$3") = width << 2; /* DEBT(REG): pin to match ee-gcc allocation */
             register int div __asm__("$3") = *(s32 *)((u8 *)g_TOPowersOfTen + off); /* DEBT(REG): pin to match ee-gcc allocation */
@@ -63,8 +63,8 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
             __asm__("" : "+r"(mode)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             rem = val % div;
             val = rem;
-            func_002F0008(buf, g_TOValueToMesFmt, val);
-            len = func_002F0840(buf);
+            sprintf(buf, g_TOValueToMesFmt, val);
+            len = strlen(buf);
         }
         if (len < width) {
             register int c5d __asm__("$21") = 0x5D; /* DEBT(REG): pin to match ee-gcc allocation */
@@ -94,8 +94,8 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
         register int raw __asm__("$4") = *tp; /* DEBT(REG): pin to match ee-gcc allocation */
         register int max __asm__("$3") = raw - 1; /* DEBT(REG): pin to match ee-gcc allocation */
         val = val > max ? max : val < 0 ? 0 : val;
-        func_002F0008(buf, g_TOValueToMesFmt, val);
-        len = func_002F0840(buf);
+        sprintf(buf, g_TOValueToMesFmt, val);
+        len = strlen(buf);
         if (len < width) {
             len = width - len;
             do {
@@ -177,7 +177,7 @@ void TOFuncPadMessageInputValue(int id)
     int val;
     int i;
 
-    func_002EF0D0(digits, 0, 16);
+    memset(digits, 0, 16);
     val = g_TOMsgSelects[id]->value;
     for (i = 7; i >= 0; i--) {
         digits[i] = val / g_TOPowersOfTen[i];

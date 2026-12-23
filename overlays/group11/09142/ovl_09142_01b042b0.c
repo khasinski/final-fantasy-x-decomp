@@ -48,7 +48,7 @@ reload:
             }
         }
         *(u_long128 *)p = D_01B00F20;
-        func_002EF240(D_01B047D0, (double)p->x, (double)p->y, (double)p->z);
+        printf(D_01B047D0, (double)p->x, (double)p->y, (double)p->z);
         op_spline_xyz_table(a0, &pts[0].x, count);
     }
     effect_debug_draw_axis_cross();

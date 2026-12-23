@@ -14,7 +14,7 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3);
 void SqsBattleStreamingDataSend(sptr a, sptr b);
 void SqsShoutStreamingDataSend(sptr a, int b);
 extern s32 g_GccMainInitialized;
-void func_002E9B68(void);
+void __do_global_ctors(void);
 
 extern char g_SifLoadElfAllSectionName[];
 extern W11Ring g_TtyQueue;
@@ -31,7 +31,7 @@ void InitAlarm(void);
 int func_002F9240(void);
 int _open_r(W11Reent *ptr, const char *path, int flags, int mode); /* _open_r */
 W11File *_fopen_r(W11Reent *r, const char *file, const char *mode); /* _fopen_r */
-void func_002E9B10(void);
+void __do_global_dtors(void);
 void func_001000B8(int a);
 
 extern u8 g_LibcCtypeByChar[]; /* ctype table (bit0 upper, bit1 lower) */
@@ -127,11 +127,11 @@ long _read_r(W11Reent *ptr, int fd, void *buf, int n);
 extern SifClientData g_PadRpcClients[2];
 
 
-float func_002E6888(float x, float y); /* fdlibm __kernel_cosf (kf_cos.c) */
-float func_002E7330(float x, float y, int iy); /* fdlibm __kernel_sinf (kf_sin.c) */
-int func_002E53E0(float x, float *y); /* fdlibm __ieee754_rem_pio2f (ef_rem_pio2.c) */
+float __kernel_cosf(float x, float y); /* fdlibm __kernel_cosf (kf_cos.c) */
+float __kernel_sinf(float x, float y, int iy); /* fdlibm __kernel_sinf (kf_sin.c) */
+int __ieee754_rem_pio2f(float x, float *y); /* fdlibm __ieee754_rem_pio2f (ef_rem_pio2.c) */
 
-int func_002E69E0(float *x, float *y, int e0, int nx, int prec, const int *ipio2); /* fdlibm __kernel_rem_pio2f (kf_rem_pio2.c) */
+int __kernel_rem_pio2f(float *x, float *y, int e0, int nx, int prec, const int *ipio2); /* fdlibm __kernel_rem_pio2f (kf_rem_pio2.c) */
 extern int g_LibmNpio2Hwf[]; /* npio2_hw */
 extern int g_LibmTwoOverPiF[]; /* two_over_pi */
 
@@ -157,6 +157,6 @@ extern float g_LibmAtanfCoef[]; /* aT[11] */
 #define CALL_EIntr_INT EE_PROTO(int (*)(void), EIntr)
 
 /* DEBT(TYPE): soft-double libcall takes raw double bits in general-purpose argument registers. */
-#define CALL_func_002EC198_BITS EE_PROTO(int (*)(s64, s64), func_002EC198)
+#define CALL_dpcmp_BITS EE_PROTO(int (*)(s64, s64), dpcmp)
 
 #endif

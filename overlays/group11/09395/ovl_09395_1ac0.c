@@ -15,7 +15,7 @@ void mega_death_wisp_pool_init(void)
     void *a1;
 
     D_01B00E90 = op_oef2_a_get(D_01B009C0, 4, 0);
-    func_002EF0D0(D_01B00EA0, 0, 0x30);
+    memset(D_01B00EA0, 0, 0x30);
     *(s16 *)(D_01B00EA0 + 2) = 0x80;
     s0 = D_01B00EE0;
     a1 = D_01B00ED0;

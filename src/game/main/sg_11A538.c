@@ -332,7 +332,7 @@ s32 Sg_GetFukaTotal(void)
 
 void Sg_ClearCounters(void)
 {
-    func_002EF0D0(&g_SgCounters, 0, sizeof(g_SgCounters));
+    memset(&g_SgCounters, 0, sizeof(g_SgCounters));
     T0_COUNT = 0;
 }
 
@@ -780,7 +780,7 @@ void Sg_MainLoop(void)
 
 /* program entry after crt0: init, then run the main loop forever */
 void Sg_Main(int argc, char **argv) {
-    func_002E9C18();
+    __main();
     Sg_MemSetup();
     Sg_InitViewerArgs(argc, argv);
     Sg_MainInit();

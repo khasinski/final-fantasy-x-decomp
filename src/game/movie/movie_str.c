@@ -766,13 +766,13 @@ void print_sound_debug_info(void)
     char buf[0x80];
     int *p = (int *)(D_0030DDF0 + 0x50730);
 
-    func_002F0008(buf, g_MovieDbgFmtEe, p[0], p[1]);
+    sprintf(buf, g_MovieDbgFmtEe, p[0], p[1]);
     MovieDebug_PrintStub(0x20, 0x66, buf);
-    func_002F0008(buf, g_MovieDbgFmtIop, p[3], p[2]);
+    sprintf(buf, g_MovieDbgFmtIop, p[3], p[2]);
     MovieDebug_PrintStub(0x20, 0x76, buf);
-    func_002F0008(buf, g_MovieDbgFmtPcm, p[4]);
+    sprintf(buf, g_MovieDbgFmtPcm, p[4]);
     MovieDebug_PrintStub(0x20, 0x86, buf);
-    func_002F0008(buf, g_MovieDbgFmtVol, p[5]);
+    sprintf(buf, g_MovieDbgFmtVol, p[5]);
     MovieDebug_PrintStub(0x20, 0x96, buf);
 }
 
@@ -782,10 +782,10 @@ void movie_csc(void)
     u8 *p = D_0030DDF0;
     int v;
 
-    func_002F0008(buf, g_MovieDbgFmtFrame, *(int *)(p + 0x50528), *(int *)(p + 0x50708));
+    sprintf(buf, g_MovieDbgFmtFrame, *(int *)(p + 0x50528), *(int *)(p + 0x50708));
     MovieDebug_PrintStub(0x20, 0x20, buf);
     v = EE_PROTO(int (*)(int), Sg_GetFukaTotal)(EE_ONLY(0));
-    func_002F0008(buf, g_MovieDbgFmtFuka, v);
+    sprintf(buf, g_MovieDbgFmtFuka, v);
     MovieDebug_PrintStub(0x20, 0x36, buf);
 }
 

@@ -85,8 +85,8 @@ int MenuShop_Price(int id)
     long r;
 
     ShopPrice *price = TkMn2GetExcelData(id & 0xFFF, g_TkMenuIShopPriceTable);
-    r = func_002EAC30((u32)price->gil, Get_g_AtelShopRatio());
-    r = func_002E9C38(r, 100);
+    r = __muldi3((u32)price->gil, Get_g_AtelShopRatio());
+    r = __divdi3(r, 100);
     if (r == 0) {
         r = 1;
     }

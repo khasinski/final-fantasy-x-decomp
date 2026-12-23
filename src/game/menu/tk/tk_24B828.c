@@ -74,19 +74,19 @@ void MenuItem_SortGear(SysEntry *tbl, int ofs, int count)
             masks[i * 8 + j] = 0;
         }
         w = MsGetSaveWeapon((tbl + ofs)[i].h0, &tmp);
-        func_002EF240(g_MenuItemSortGearIdPosFmt, (tbl + ofs)[i].h0, ofs + i);
+        printf(g_MenuItemSortGearIdPosFmt, (tbl + ofs)[i].h0, ofs + i);
         for (j = 0; j < w->slots; j++) {
             u16 ab = w->abilities[j];
             if (ab != 0xFF) {
                 int idx;
                 int bit;
-                func_002EF240(g_MenuItemSortGearAbilityIdFmt, ab);
+                printf(g_MenuItemSortGearAbilityIdFmt, ab);
                 ab &= 0xFF;
                 idx = ab >> 5;
                 bit = 31 - (ab & 0x1F);
                 masks[i * 8 + idx] |= 1 << bit;
-                func_002EF240(g_MenuItemSortGearMaskPosFmt, idx);
-                func_002EF240(g_MenuItemSortGearMaskBitFmt, bit);
+                printf(g_MenuItemSortGearMaskPosFmt, idx);
+                printf(g_MenuItemSortGearMaskBitFmt, bit);
             }
         }
     }
@@ -95,7 +95,7 @@ void MenuItem_SortGear(SysEntry *tbl, int ofs, int count)
         for (j = i + 1; j < count; j++) {
             int cmp = MenuItem_CompareEntries(masks, best, j);
             if (cmp < 0) {
-                func_002EF240(g_MenuItemSortGearSrcDstFmt, best, i);
+                printf(g_MenuItemSortGearSrcDstFmt, best, i);
                 best = j;
             } else if (cmp == 0) {
                 SaveEquipment *wb = MsGetSaveWeapon((tbl + ofs)[best].h0, &tmp);
@@ -123,7 +123,7 @@ void MenuItem_SortGear(SysEntry *tbl, int ofs, int count)
         if (best != i) {
             u16 a = (tbl + ofs)[i].h0;
             u16 b = (tbl + ofs)[best].h0;
-            func_002EF240(g_MenuItemSortGearExchangeFmt, ofs + i, ofs + best);
+            printf(g_MenuItemSortGearExchangeFmt, ofs + i, ofs + best);
             SwapSaveGear(a, b);
             MenuItem_SwapEntries(masks, i, best);
         }

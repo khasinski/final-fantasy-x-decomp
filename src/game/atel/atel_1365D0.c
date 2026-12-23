@@ -106,7 +106,7 @@ int Native_c00c_LoadFieldParticle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug() != 0) {
-        func_002EF240(g_AtelMsgLoadFieldParticleWarn);
+        printf(g_AtelMsgLoadFieldParticleWarn);
         /* The loader leaves -1 in $v0. */
         EE_ONLY(return ((int (*)(int))yiLoadFieldParticleNo)(v);)
         HOST_ONLY(yiLoadFieldParticleNo(v); return -1;)
@@ -118,7 +118,7 @@ int Native_c00b_LoadBtlFieldParticle(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
     int v = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug() != 0) {
-        func_002EF240(g_AtelMsgLoadBtlFieldParticleWarn);
+        printf(g_AtelMsgLoadBtlFieldParticleWarn);
         /* The loader leaves -1 in $v0. */
         EE_ONLY(return ((int (*)(int))yiLoadBattleFieldParticleNo)(v);)
         HOST_ONLY(yiLoadBattleFieldParticleNo(v); return -1;)

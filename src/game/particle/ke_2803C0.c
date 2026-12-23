@@ -867,15 +867,15 @@ int KeAngleXY(float *v, float *out)
         if (x > 0.0f) {
             a = 0.0f;
         }
-        t = func_002E76D0(func_002ED038(y / x));
-        a = func_002EC440(func_002EBBB0(func_002ED038(a), t));
+        t = atan(fptodp(y / x));
+        a = dptofp(dpadd(fptodp(a), t));
     } else if (a < 0.0f) {
         a = -1.5707964f;
         if (y > 0.0f) {
             a = 1.5707964f;
         }
-        t = func_002E76D0(func_002ED038(x / y));
-        a = func_002EC440(func_002EBC08(func_002ED038(a), t));
+        t = atan(fptodp(x / y));
+        a = dptofp(dpsub(fptodp(a), t));
     } else if (x != 0.0f) {
         a = 3.1415927f;
         if (x > 0.0f) {
@@ -1416,9 +1416,9 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
             double x = (double)(s32)ev->h54;
             double d;
             MIPS_LD_CONST_SPLIT(d, D_005743E8);
-            x = func_002EBC70(x, d);
+            x = dpmul(x, d);
             MIPS_LD_CONST_SPLIT(d, D_005743F0);
-            sub->angle = func_002EC440(func_002EBC70(x, d));
+            sub->angle = dptofp(dpmul(x, d));
         }
         sub->depthMax = ev->b56;
         sub->mask = ev->b57;
@@ -2237,8 +2237,8 @@ int KeBornPtAtan2(const Vec4 *v, float *out)
 
 extern double D_005743F8;
 extern double D_00574400;
-double func_002EBF18(double a, double b);
-int func_002EC2A0(double a);
+double dpdiv(double a, double b);
+int dptoli(double a);
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
@@ -2275,18 +2275,18 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     v.y = vx;
     v.x = -vy;
     if (KeBornPtAtan2(&v, &ang) != 0) {
-        double x = func_002ED038(ang * 32768.0f);
+        double x = fptodp(ang * 32768.0f);
         double d;
         MIPS_LD_CONST(d, D_005743F8);
-        rot[2] = func_002EC2A0(func_002EBF18(x, d));
+        rot[2] = dptoli(dpdiv(x, d));
     }
     v.x = KeVu0Sqrt(vy * vy + vx * vx);
     v.y = -v.z;
     if (KeBornPtAtan2(&v, &ang) != 0) {
-        double x = func_002ED038(ang * 32768.0f);
+        double x = fptodp(ang * 32768.0f);
         double d;
         MIPS_LD_CONST(d, D_00574400);
-        rot[0] = func_002EC2A0(func_002EBF18(x, d));
+        rot[0] = dptoli(dpdiv(x, d));
     }
     rot[1] = 0;
 }

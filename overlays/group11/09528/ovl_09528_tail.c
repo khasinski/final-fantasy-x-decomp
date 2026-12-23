@@ -4,10 +4,10 @@
 extern char D_01B01458[];
 extern char D_01B01468[];
 
-void *func_002EF0D0(void *p, int v, int n);
-double func_002ED038(float f);
-double func_002E9290(double d);
-float func_002EC440(double d);
+void *memset(void *p, int v, int n);
+double fptodp(float f);
+double sqrt(double d);
+float dptofp(double d);
 
 int func_01B00F50(void)
 {

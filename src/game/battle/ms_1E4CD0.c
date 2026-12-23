@@ -406,7 +406,7 @@ float MsLineSideDist(int mode, float *a, float *b, float *c) {
     }
     d = -dx * a[0] + dz * a[2];
     len = sqrtf(dz * dz + dx * dx);
-    if (func_002EC198(func_002ED038(len), 0) != 0) {
+    if (dpcmp(fptodp(len), 0) != 0) {
         return (dx * c[0] - dz * c[2] + d) / len;
     }
     return 0.0f;
@@ -593,7 +593,7 @@ int MsGetNativePollResult(int *p)
 void Native_7002_btlExe(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
-    func_002EF240(g_MsBtlExeDebugFmt, y, x);
+    printf(g_MsBtlExeDebugFmt, y, x);
     MsBattleLabelExe(y, 1, x);
 }
 
@@ -724,21 +724,21 @@ s8 Native_7005_btlGetWater(void)
 int Native_7015_btlPrint(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     int v = AtelPopStackInteger(a, ctx);
-    func_002EF240(g_MsScriptPrintStarFmt, v, v, id);
+    printf(g_MsScriptPrintStarFmt, v, v, id);
     return 0;
 }
 
 int Native_70b1_btlPrintSp(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     int v = AtelPopStackInteger(a, ctx);
-    func_002EF240(g_MsScriptPrintHashFmt, v, v, id);
+    printf(g_MsScriptPrintHashFmt, v, v, id);
     return 0;
 }
 
 int Native_705f_btlPrintF(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     float f = AtelPopStackFloat(a, ctx);
-    func_002EF240(g_MsScriptPrintFloatFmt, f, id);
+    printf(g_MsScriptPrintFloatFmt, f, id);
     return 0;
 }
 
@@ -821,7 +821,7 @@ int Native_703c_btlOff(Actor *a, int *out, ScriptCtx *ctx) {
         }
     }
     *out = v;
-    return func_002EF240(g_MsBtlOffInitFmt, v, D_003172F0.f14);
+    return printf(g_MsBtlOffInitFmt, v, D_003172F0.f14);
 }
 
 int Native_703c_btlOff_Poll(int a, int *b) {
@@ -838,7 +838,7 @@ int Native_7097_btlOff2(Actor *a, int *out, ScriptCtx *ctx) {
         }
     }
     *out = v;
-    return func_002EF240(g_MsBtlOff2InitFmt, v, D_003172F0.f14);
+    return printf(g_MsBtlOff2InitFmt, v, D_003172F0.f14);
 }
 
 int Native_7097_btlOff2_Poll(int a, int *b) {
@@ -867,7 +867,7 @@ int Native_703e_btlWait_Poll(void) {
         ret = 0;
         D_003172F0.effects.bytes.effectId = 0xDE;
         if (D_003172F0.f3B != 0) {
-            func_002EF240(g_MsWaitIdleCountsFmt, D_003172F0.f2114, D_003172F0.f2100, D_003172F0.f2108, D_003172F0.commandQueue.count);
+            printf(g_MsWaitIdleCountsFmt, D_003172F0.f2114, D_003172F0.f2100, D_003172F0.f2108, D_003172F0.commandQueue.count);
         }
     } else {
         for (i = 0; i < 0x1F; i++) {
@@ -878,14 +878,14 @@ int Native_703e_btlWait_Poll(void) {
                 D_003172F0.effects.bytes.effectId = 0xDF;
                 D_003172F0.effects.bytes.actorId = i;
                 if (D_003172F0.f3B != 0) {
-                    func_002EF240(g_MsWaitIdleChrMotionFmt, i, c->adjustPos, c->fF2, c->effectState);
+                    printf(g_MsWaitIdleChrMotionFmt, i, c->adjustPos, c->fF2, c->effectState);
                 }
                 hit = 1;
             } else if (c->f10 != 0 && (c->fF6 != 0 || c->fAB0 != 0)) {
                 D_003172F0.effects.bytes.effectId = 0xDD;
                 D_003172F0.effects.bytes.actorId = i;
                 if (D_003172F0.f3B != 0) {
-                    func_002EF240(g_MsWaitIdleChrDeathFmt, i, c->fF6, c->fAB0);
+                    printf(g_MsWaitIdleChrDeathFmt, i, c->fF6, c->fAB0);
                 }
                 hit = 1;
             }
@@ -915,7 +915,7 @@ int Native_703f_camReq(Actor *a, int *out, ScriptCtx *ctx) {
         y = 0;
     }
     if (g_BtlDebugTrace != 0) {
-        func_002EF240(g_MsScriptCallFmt, x);
+        printf(g_MsScriptCallFmt, x);
     }
     r = MsAtelRequestCamera(y, 0xFF, x, 0xFFFF, 1, 2, a, &v);
     *out = v;
@@ -1113,7 +1113,7 @@ int Native_7079_btlResetWeapon(Actor *a) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         BtlChr *c;
-        func_002EF240(g_MsResetWeaponFmt, id);
+        printf(g_MsResetWeaponFmt, id);
         c = MsGetChr(id);
         MsResetAutoStatus(c);
         MsSetRamChrParam(id);
@@ -1169,7 +1169,7 @@ int Native_70a5_btlSetMapCenter(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     _gs_7510.f0[1] = AtelPopStackFloat(a, ctx);
     _gs_7510.f0[0] = AtelPopStackFloat(a, ctx);
     _gs_7510.f212D = 1;
-    func_002EF240(g_MsSetMapCenterFmt, _gs_7510.f0[0], _gs_7510.f0[1], _gs_7510.f0[2]);
+    printf(g_MsSetMapCenterFmt, _gs_7510.f0[0], _gs_7510.f0[1], _gs_7510.f0[2]);
     return 0;
 }
 
@@ -1221,7 +1221,7 @@ int Native_70ee_btlGetYoujinboCommand(Actor *a, AtelOpState *unused, ScriptCtx *
     } else if (sum <= 0x4F) {
         msg = 0x30E1;
     }
-    func_002EF240(g_MsSetCommandFmt, msg, y, x);
+    printf(g_MsSetCommandFmt, msg, y, x);
     return msg;
 }
 
@@ -1334,7 +1334,7 @@ int Native_7016_btlTerminateMotion(Actor *a, void *op, ScriptCtx *ctx) {
         MsTerminateMotion(c);
         c->fB2 = motion;
         if (g_BtlDebugTrace != 0) {
-            func_002EF240(g_MsMotionTerminateFmt, id, motion, c->fF2, c->hitTerminateFlag);
+            printf(g_MsMotionTerminateFmt, id, motion, c->fF2, c->hitTerminateFlag);
         }
     }
     return 0;

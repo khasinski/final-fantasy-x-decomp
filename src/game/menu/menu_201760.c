@@ -104,7 +104,7 @@ float TOEaseCosine(s32 arg0, s32 arg1)
     {
         angle = 0.0f;
     }
-    angle = func_002E8648(angle);
+    angle = cosf(angle);
     angle += 1.0f;
     return angle * 0.5f;
 }
@@ -114,7 +114,7 @@ void TOClearAllEntries(void)
     int i;
 
     for (i = 0; i < 16; i++) {
-        func_002EF0D0(&g_TOWindowEntries[i], 0, 0x10);
+        memset(&g_TOWindowEntries[i], 0, 0x10);
     }
 }
 
@@ -183,7 +183,7 @@ void TOStartWindowEntry(int i, int x, int y, int v)
 void TOClearEntry(int i)
 {
     if (i < 16) {
-        func_002EF0D0(&g_TOWindowEntries[i], 0, 0x10);
+        memset(&g_TOWindowEntries[i], 0, 0x10);
     }
 }
 

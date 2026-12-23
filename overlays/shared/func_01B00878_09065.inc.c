@@ -19,7 +19,7 @@ void SHARED_FN(OvlR6Obj *o)
     o->vt50 = D_01B00000;
     s = SHARED_S1;
     for (i = 0; i < 64; i++) {
-        func_002EF0D0(s, 0, sizeof(Slot80));
+        memset(s, 0, sizeof(Slot80));
         s->slotIndex = i;
         s++;
         SHARED_S2[i] = 0;
@@ -27,6 +27,6 @@ void SHARED_FN(OvlR6Obj *o)
     for (i = 63; i >= 0; i--) {
         SHARED_S3[i] = 0;
     }
-    func_002EF0D0(&SHARED_S4, 0, sizeof(HeapMgr));
+    memset(&SHARED_S4, 0, sizeof(HeapMgr));
     o->p0C = (char *)o + 0x21200;
 }

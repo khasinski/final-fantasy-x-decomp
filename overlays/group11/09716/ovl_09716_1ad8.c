@@ -58,7 +58,7 @@ void boss_hsv_death_spawn_sparks1_step(Timer9716 *a0)
     if (--a0->w2C <= 0) {
         Part9716 *p;
 
-        a0->w2C = func_002EFD78() % 6 + 5;
+        a0->w2C = rand() % 6 + 5;
         p = particle_obj_pool_alloc();
         if (p != 0) {
             float f = op_random(0.2f);
@@ -79,7 +79,7 @@ void boss_hsv_death_spawn_sparks0_step(Timer9716 *a0)
     if (--a0->w2C <= 0) {
         Part9716 *p;
 
-        a0->w2C = func_002EFD78() % 6 + 5;
+        a0->w2C = rand() % 6 + 5;
         p = particle_obj_pool_alloc();
         if (p != 0) {
             float f = op_random(0.2f);

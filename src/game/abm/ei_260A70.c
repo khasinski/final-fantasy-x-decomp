@@ -1983,7 +1983,7 @@ void AbmapBuildInitialSave(SaveSphereGrid *dst)
         abmap_load_cd_file(11, buf);
         break;
     }
-    func_002EF0D0(dst, 0, 0x1320);
+    memset(dst, 0, 0x1320);
     if (*hdr++ == 0x31) {
         int n = *hdr;
         u8 *src = (u8 *)hdr + 6;

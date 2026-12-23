@@ -514,8 +514,8 @@ again:
         item = (e->h0 != 0) ? e->h0 : 0xFF;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
-        func_002EF240(g_TkMenuEquipKeepHpFmt, g_TkMenuEquipKeptHP[chr]);
-        func_002EF240(g_TkMenuEquipNowHpFmt, TkMenuGetHP(chr));
+        printf(g_TkMenuEquipKeepHpFmt, g_TkMenuEquipKeptHP[chr]);
+        printf(g_TkMenuEquipNowHpFmt, TkMenuGetHP(chr));
         flag = 0;
         if (g_TkMenuEquipKeptHP[chr] > TkMenuGetHP(chr)) {
             flag |= 1;
@@ -523,7 +523,7 @@ again:
         if (g_TkMenuEquipKeptMP[chr] > TkMenuGetMP(chr)) {
             flag |= 2;
         }
-        func_002EF240(g_TkMenuEquipMaskFmt, flag);
+        printf(g_TkMenuEquipMaskFmt, flag);
         s_yes = TkMn2ArmsMes(0x11);
         s_no = TkMn2ArmsMes(0x12);
         switch (flag) {
@@ -573,7 +573,7 @@ again:
             }
             break;
         }
-        func_002EF240(g_TkMenuEquipNoWindowMsg);
+        printf(g_TkMenuEquipNoWindowMsg);
         break;
     }
     case 23: {

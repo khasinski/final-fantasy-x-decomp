@@ -85,6 +85,6 @@ void bahamut_summon_lit_descent_step(void)
     w->fA00[1] = val;
     w->fA00[0] = val;
 
-    Sg_SetFocus(0, func_002EFD78() % 0x8000);
-    Sg_SetFocus(1, func_002EFD78() % 0x8000);
+    Sg_SetFocus(0, rand() % 0x8000);
+    Sg_SetFocus(1, rand() % 0x8000);
 }

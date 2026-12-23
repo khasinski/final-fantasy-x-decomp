@@ -13,7 +13,7 @@ void ANIM_PART_POOL_FN_SET_ALPHA(AnimatedParticle *p, float alpha)
 void ANIM_PART_POOL_FN_INIT(AnimatedParticlePool *p, AnimatedParticle *items, int n)
 {
     int i;
-    func_002EF0D0(p, 0, sizeof(*p));
+    memset(p, 0, sizeof(*p));
     p->count = n;
     p->items = items;
     p->gravity_on = 0;

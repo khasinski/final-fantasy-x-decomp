@@ -40,7 +40,7 @@ void yiObjInit(YiObj17A9C0 *o)
     float v[4];
     int i;
 
-    func_002EF0D0(v, 0, 0x10);
+    memset(v, 0, 0x10);
     v[3] = 1.0f;
     o->h84 = 0;
     o->h82 = 0;
@@ -1005,8 +1005,8 @@ int yiSwizzlePage4(int w, int h, u8 *src, u8 *dst)
     }
     nx = w / 32;
     ny = h / 16;
-    func_002EF0D0(buf1, 0, 0x100);
-    func_002EF0D0(buf2, 0, 0x100);
+    memset(buf1, 0, 0x100);
+    memset(buf2, 0, 0x100);
     for (i = 0; i < ny; i++) {
         for (j = 0; j < nx; j++) {
             int blk = g_YiSwizzlePage4BlockTable[i * nx + j];
@@ -1058,8 +1058,8 @@ int yiSwizzlePage(int w, int h, u8 *src, u8 *dst)
     }
     nx = w / 16;
     ny = h / 16;
-    func_002EF0D0(buf1, 0, 0x100);
-    func_002EF0D0(buf2, 0, 0x100);
+    memset(buf1, 0, 0x100);
+    memset(buf2, 0, 0x100);
     for (i = 0; i < ny; i++) {
         for (j = 0; j < nx; j++) {
             int blk = g_YiSwizzlePageBlockTable[i * nx + j];
@@ -1090,7 +1090,7 @@ int yiSwizzlePage(int w, int h, u8 *src, u8 *dst)
 extern char g_YiSwizzleWidthErrorMsg[];
 void *yiMalloc(int size);
 int yiSwizzlePage(int w, int h, u8 *src, u8 *dst);
-int func_002ED6A0(void *f, const char *fmt, ...);
+int fprintf(void *f, const char *fmt, ...);
 
 int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
 {
@@ -1107,7 +1107,7 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
         }
     }
     if (i == 11) {
-        func_002ED6A0(*(void **)((u8 *)g_LibcImpurePtr + 0xC), "Error : width is not 2^n\n");
+        fprintf(*(void **)((u8 *)_impure_ptr + 0xC), "Error : width is not 2^n\n");
         return -1;
     }
     for (i = 0; i < 11; i++) {
@@ -1116,14 +1116,14 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
         }
     }
     if (i == 11) {
-        func_002ED6A0(*(void **)((u8 *)g_LibcImpurePtr + 0xC), "Error : width is not 2^n\n");
+        fprintf(*(void **)((u8 *)_impure_ptr + 0xC), "Error : width is not 2^n\n");
         return -1;
     }
 
     buf1 = (u8 *)yiMalloc(0x20000);
     buf2 = (u8 *)yiMalloc(0x10000);
-    func_002EF0D0(buf1, 0, 0x2000);
-    func_002EF0D0(buf2, 0, 0x2000);
+    memset(buf1, 0, 0x2000);
+    memset(buf2, 0, 0x2000);
 
     nx = (w - 1) / 128 + 1;
     ny = (h - 1) / 64 + 1;
@@ -1147,7 +1147,7 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
             u8 *s = src + (bw * i) * (nx << 6) + (bw * j);
             u8 *d = buf1;
             for (k = 0; k < bh; k++) {
-                func_002EEF1C(d, s, bw);
+                memcpy(d, s, bw);
                 d += 0x80;
                 s += bw * nx;
             }
@@ -1158,7 +1158,7 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
             }
             d = buf2;
             for (k = 0; k < bh2; k++) {
-                func_002EEF1C(s, d, bw2);
+                memcpy(s, d, bw2);
                 s += bw2 * nx;
                 d += 0x100;
             }
@@ -1222,7 +1222,7 @@ void yiSendLoadImageGifVif1(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     p[2] = 0;
     p[3] = 0;
     p += 4;
-    func_002EEF1C(p, a3, size << 4);
+    memcpy(p, a3, size << 4);
     p += size << 2;
     qwc = ((u8 *)p - (u8 *)start) >> 4;
     pkt[0] = 0x11000000;
@@ -1356,11 +1356,11 @@ void yiStoreVramToTextureData(YiLoadCtx *ctx) {
 }
 
 void yiArc_ClearFileHeader(void *p) {
-    func_002EF0D0(p, 0, 0x40);
+    memset(p, 0, 0x40);
 }
 
 void yiArc_ClearChunkHeader(void *arg0) {
-    func_002EF0D0(arg0, 0, 0x40);
+    memset(arg0, 0, 0x40);
 }
 
 

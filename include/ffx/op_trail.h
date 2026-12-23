@@ -140,12 +140,12 @@ extern int g_CdPowerOffCallbackArg;
 extern int g_SceCdPowerOffBusy;
 extern void (**g_CrtFuncListCursor)(void);
 
-extern int g_LibcErrno; /* DEBT(NAME): errno set by the syscall stubs, copied into reent->_errno by the *_r wrappers */
-u32 func_002F8A38(int a);
-int func_002F8900(int fd, const void *buf, int n);
-int func_002F8980(int fd, void *buf, int n);
-int func_002F8A20(int a);
-int func_002F8A30(int fd, long off, int whence);
+extern int errno; /* DEBT(NAME): errno set by the syscall stubs, copied into reent->_errno by the *_r wrappers */
+u32 sbrk(int a);
+int write(int fd, const void *buf, int n);
+int read(int fd, void *buf, int n);
+int close(int a);
+int lseek(int fd, long off, int whence);
 struct V7Stat;
 int fstat(int fd, struct V7Stat *st);
 void mcHearAlarm(void);

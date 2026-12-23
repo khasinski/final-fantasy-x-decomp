@@ -29,15 +29,15 @@ void ss_liki_spawn_bubble_particle(void *pool, void *tex, float *pos, float *dir
         func_01B02BC0(D_01B037B0);
         return;
     }
-    sceVu0ScaleVectorXYZ(v, dir, (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) + 1.902639031f);
+    sceVu0ScaleVectorXYZ(v, dir, (((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) + 1.902639031f);
     p->w34 = 16;
-    p->f10 = pos[0] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 1.5;
-    p->f14 = pos[1] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 1.5;
-    p->f18 = pos[2] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 1.5;
+    p->f10 = pos[0] + (((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 1.5;
+    p->f14 = pos[1] + (((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 1.5;
+    p->f18 = pos[2] + (((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 1.5;
     p->f20 = v[0];
     p->f24 = v[1];
     p->f28 = v[2];
-    p->f70 = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.00625f + 0.001;
+    p->f70 = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.00625f + 0.001;
     p->w78 = 0x80;
     p->w7C = 0x80;
     p->w80 = 0x80;

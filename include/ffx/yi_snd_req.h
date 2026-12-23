@@ -201,11 +201,11 @@ typedef struct V2Save17A {
 } V2Save17A;
 void yiCopyVec4(void *dst, void *src);
 
-int func_002F2110(int c); /* toupper */
-int func_002F2130(int c); /* tolower */
+int tolower(int c); /* toupper */
+int toupper(int c); /* tolower */
 
 /* ======== 0x17A1xx: debug dumps ======== */
-/* printf (func_002EF240) is called without a prototype here: these callers evaluate the arguments in K&R order. DEBT(TYPE) */
+/* printf (printf) is called without a prototype here: these callers evaluate the arguments in K&R order. DEBT(TYPE) */
 extern char g_YiMatrixElemFmt[]; /* "%f " style format */
 extern char g_YiDumpMatrixNewlineStr[]; /* "\n" */
 

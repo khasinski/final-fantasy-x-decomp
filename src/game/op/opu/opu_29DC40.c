@@ -586,7 +586,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         break;
     case 0x2000:
         dir = opus_normaldeg_to_ffxdeg(sub->params[0].xyz[1]);
-        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, func_002ED038(dir));
+        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, fptodp(dir));
         pc += 1;
         break;
     case 0x3000:
@@ -615,7 +615,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         MsGetChrBtlPos(sub->characterId, th->result.values[0]);
         opus_set_chr_pos(sub->characterId, th->result.values[0]);
         dir = MsGetChrBtlDir(sub->characterId);
-        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, func_002ED038(dir));
+        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, fptodp(dir));
         break;
     case 0x6000:
         opu_code_name_print(th, pc);

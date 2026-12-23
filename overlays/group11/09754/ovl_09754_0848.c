@@ -25,7 +25,7 @@ void opus_ovl_init_no_vram_clear(OvlR6Obj *o)
     o->vt50 = D_01B00000;
     s = D_01B0A880;
     for (i = 0; i < 64; i++) {
-        func_002EF0D0(s, 0, sizeof(Slot80));
+        memset(s, 0, sizeof(Slot80));
         s->slotIndex = i;
         s++;
         D_01B0A780[i] = 0;
@@ -33,6 +33,6 @@ void opus_ovl_init_no_vram_clear(OvlR6Obj *o)
     for (i = 63; i >= 0; i--) {
         D_01B0A580[i] = 0;
     }
-    func_002EF0D0(&D_01B0C880, 0, sizeof(HeapMgr));
+    memset(&D_01B0C880, 0, sizeof(HeapMgr));
     o->p0C = (char *)o + 0x21200;
 }

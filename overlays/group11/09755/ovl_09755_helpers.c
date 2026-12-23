@@ -100,7 +100,7 @@ void timed_effect_ring_init_quiet(TtRing *r, TtEnt *tbl, int n)
 {
     int i;
 
-    func_002EF0D0(r, 0, sizeof(*r));
+    memset(r, 0, sizeof(*r));
     r->entries = tbl;
     r->count = n;
     r->active = n;

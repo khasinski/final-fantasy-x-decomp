@@ -195,7 +195,7 @@ void set_movie_matrix_sub(S58FE54 *a)
     }
 }
 
-float func_002E8AB0(float);
+float tanf(float);
 void sceVu0ViewScreenMatrix(float *, float, float, float, float, float, float, float, float, float);
 
 void set_movie_camera_data(float *a0, int a1, int a2, S58FE54 *a3)
@@ -217,7 +217,7 @@ void set_movie_camera_data(float *a0, int a1, int a2, S58FE54 *a3)
         t = fov * 0.5f;
     }
 
-    t = func_002E8AB0(t);
+    t = tanf(t);
 
     if (a3->b5076C == 0) {
         a3->f50510 = 1024.0f;
@@ -248,7 +248,7 @@ int sa_meth00dec(u8 *p, void *dst, int *out)
 {
     int len = p[1] + (p[2] << 8) + (p[3] << 16) + (p[4] << 24);
 
-    func_002EEF1C(dst, p + 5, len);
+    memcpy(dst, p + 5, len);
     *out = len;
     return len;
 }

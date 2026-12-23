@@ -79,7 +79,7 @@ int mega_death_effect_setup(int effect)
     Ch_DataRead(0x3015);
     ChN_ReadSystemMGRPstart(0x3015, 1);
     D_01B00F54 = MsGetTargetSortList(D_01B009BC, &D_01B00F58, 0);
-    func_002EF0D0(D_01B00F60, 0, sizeof(D_01B00F60));
+    memset(D_01B00F60, 0, sizeof(D_01B00F60));
     for (i = 0; i < D_01B00F58; i++) {
         MsGetDamageStatus(D_01B009BC, D_01B00F54[i], &hit, 0, 0, 0, 0, 0);
         D_01B00F60[i] = hit & 1;

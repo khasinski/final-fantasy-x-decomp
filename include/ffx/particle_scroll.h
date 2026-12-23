@@ -24,7 +24,7 @@ typedef struct ParticleScrollWork {
     ParticleUvMotion uv;
 } ParticleScrollWork;
 
-extern double func_002E8D40(double, double);
+extern double fmod(double, double);
 
 /* Loop resets retain the current texture coordinates. */
 #define PARTICLE_STOP_SCROLL(w) \
@@ -49,8 +49,8 @@ extern double func_002E8D40(double, double);
     (work)->uv.u += (work)->uv.vu; \
     (work)->uv.vv += (work)->uv.av; \
     (work)->uv.v += (work)->uv.vv; \
-    (work)->uv.u = (float)func_002E8D40((double)(work)->uv.u, 32768.0); \
-    (work)->uv.v = (float)func_002E8D40((double)(work)->uv.v, 32768.0); \
+    (work)->uv.u = (float)fmod((double)(work)->uv.u, 32768.0); \
+    (work)->uv.v = (float)fmod((double)(work)->uv.v, 32768.0); \
 }
 
 #endif

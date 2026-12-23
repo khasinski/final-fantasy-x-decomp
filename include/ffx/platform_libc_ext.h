@@ -36,24 +36,24 @@ int sceDmaPutEnv(void *env);
 struct V7Uio;
 struct W11Glue;
 void *_malloc_r(W11Reent *ptr, int size); /* _malloc_r */
-int func_002F0108(void *cookie, char *buf, int n); /* __sread */
-int func_002F0170(void *cookie, const char *buf, int n); /* __swrite */
-long func_002F01F0(void *cookie, long off, int whence); /* __sseek */
-int func_002F5E90(W11File *fp, struct V7Uio *uio); /* __sfvwrite */
+int __sread(void *cookie, char *buf, int n); /* __sread */
+int __swrite(void *cookie, const char *buf, int n); /* __swrite */
+long __sseek(void *cookie, long off, int whence); /* __sseek */
+int __sfvwrite(W11File *fp, struct V7Uio *uio); /* __sfvwrite */
 int _vfprintf_r(W11Reent *ptr, W11File *fp, const char *fmt, void *ap); /* _vfprintf_r */
-int func_002F3A70(W11File *fp, const char *fmt, void *ap); /* __svfscanf */
-int func_002F0078(void *cookie, char *buf, int n); /* eofread */
+int __svfscanf(W11File *fp, const char *fmt, void *ap); /* __svfscanf */
+int eofread(void *cookie, char *buf, int n); /* eofread */
 extern char g_LibcPutsNewlineStr[]; /* "\n" */
-extern double g_LibcPow10Tens[]; /* mprec tens[] */
+extern double __mprec_tens[]; /* mprec tens[] */
 int _lseek_r(W11Reent *ptr, int fd, long off, int whence); /* _lseek_r */
 long _write_r(W11Reent *ptr, int fd, const void *buf, int n); /* _write_r */
-/* libgcc soft-double helpers (__muldf3, __subdf3 = func_002EBC08, __cmpdf2 = func_002EC198, ...)
+/* libgcc soft-double helpers (__muldf3, __subdf3 = dpsub, __cmpdf2 = dpcmp, ...)
    are called by address: the link has no libgcc symbol names, so a double operation that the
    original compiled to a libcall is written as that call */
 unsigned long func_003003B0(double a); /* __fixunsdfdi */
-double func_002EBC70(double a, double b); /* __muldf3 (also in u4.h) */
+double dpmul(double a, double b); /* __muldf3 (also in u4.h) */
 
-void func_002ED500(W11Reent *ptr); /* __sinit */
+void __sinit(W11Reent *ptr); /* __sinit */
 extern char g_LibcLocaleNameC[]; /* "C" */
 extern char g_LibcLocaleNameEmpty[]; /* "" */
 int sceTtyInit(void);
@@ -91,18 +91,18 @@ static inline int v7_tolower(int c)
     return (g_LibcCtypeByChar[c] & 1) ? c - 'A' + 'a' : c;
 }
 
-void func_002ED338(W11File *ptr, int flags, int file, W11Reent *data); /* std() */
+void std(W11File *ptr, int flags, int file, W11Reent *data); /* std() */
 
 double _b2d(W11Bigint *a, int *e); /* b2d */
-W11File *func_002ED400(W11Reent *ptr); /* __sfp */
-struct W11Glue *func_002ED390(W11Reent *d, int n); /* __sfmoreglue */
+W11File *__sfp(W11Reent *ptr); /* __sfp */
+struct W11Glue *__sfmoreglue(W11Reent *d, int n); /* __sfmoreglue */
 int fseek(W11File *fp, long off, int whence); /* fseek */
 
-W11Bigint *func_002F64D0(W11Reent *ptr, W11Bigint *b, int m, int a); /* __multadd */
-W11Bigint *func_002F68B0(W11Reent *ptr, W11Bigint *a, W11Bigint *b); /* __multiply */
+W11Bigint *_multadd(W11Reent *ptr, W11Bigint *b, int m, int a); /* __multadd */
+W11Bigint *_multiply(W11Reent *ptr, W11Bigint *a, W11Bigint *b); /* __multiply */
 void _Bfree(W11Reent *ptr, W11Bigint *v); /* _Bfree */
 extern const int g_LibcPow5Small[3]; /* pow5mult p05[] */
-void *func_002F7A50(W11Reent *ptr, void *p, int n); /* _realloc_r */
+void *_realloc_r(W11Reent *ptr, void *p, int n); /* _realloc_r */
 
 void _free_r(W11Reent *ptr, void *p); /* _free_r */
 
@@ -110,17 +110,17 @@ void _free_r(W11Reent *ptr, void *p); /* _free_r */
 #define V7_CHECK_INIT(fp) \
     do { \
         if ((fp)->_data == 0) { \
-            (fp)->_data = g_LibcImpurePtr; \
+            (fp)->_data = _impure_ptr; \
         } \
         if (!(fp)->_data->__sdidinit) { \
-            func_002ED500((fp)->_data); \
+            __sinit((fp)->_data); \
         } \
     } while (0)
 
-void func_002EE288(W11File *fp); /* __smakebuf */
-int func_002EFDC8(W11File *fp); /* __srefill */
-int func_002F0A58(const char *a, const char *b, unsigned n); /* strncmp (also in t2.h) */
-extern char **g_LibcEnviron; /* environ */
+void __smakebuf(W11File *fp); /* __smakebuf */
+int __srefill(W11File *fp); /* __srefill */
+int strncmp(const char *a, const char *b, unsigned n); /* strncmp (also in t2.h) */
+extern char **environ; /* environ */
 
 int isatty(int fd); /* isatty */
 struct V7Stat;
@@ -135,20 +135,20 @@ typedef struct V7Stat {
     long st_size;
     u8 pad18[0x48 - 0x18];
     u64 field48; /* cleared by the console fstat stub */
-    u8 pad50[0x70 - 0x50]; /* DEBT(PADDING): size from the frames of func_002EE288/fseek */
+    u8 pad50[0x70 - 0x50]; /* DEBT(PADDING): size from the frames of __smakebuf/fseek */
 } V7Stat;
 
-int func_002F6730(u32 x); /* __hi0bits */
-int func_002F67B8(u32 *y); /* __lo0bits */
+int _hi0bits(u32 x); /* __hi0bits */
+int _lo0bits(u32 *y); /* __lo0bits */
 
-int func_002F6D58(W11Bigint *a, W11Bigint *b); /* __mcmp */
-int func_002F7718(W11File *fp); /* __submore */
+int __mcmp(W11Bigint *a, W11Bigint *b); /* __mcmp */
+int __submore(W11File *fp); /* __submore */
 
 char *_dtoa_r(W11Reent *ptr, double d, int mode, int ndigits, int *decpt, int *sign, char **rve); /* _dtoa_r */
 
-void *func_002EEFCC(void *dst, const void *src, int n); /* memmove */
-void *func_002EEDA8(const void *s, int c, int n); /* memchr */
-int func_002F4768(W11File *fp); /* __swsetup */
+void *memmove(void *dst, const void *src, int n); /* memmove */
+void *memchr(const void *s, int c, int n); /* memchr */
+int __swsetup(W11File *fp); /* __swsetup */
 
 /* newlib dlmalloc (2.6) chunk and bin macros */
 typedef struct V7MChunk {
@@ -157,11 +157,11 @@ typedef struct V7MChunk {
     struct V7MChunk *fd;
     struct V7MChunk *bk;
 } V7MChunk;
-extern V7MChunk *g_MallocAv[]; /* av_ */
-extern unsigned long g_MallocTrimThreshold; /* trim_threshold */
-extern unsigned long g_MallocTopPad; /* top_pad */
+extern V7MChunk *__malloc_av_[]; /* av_ */
+extern unsigned long __malloc_trim_threshold; /* trim_threshold */
+extern unsigned long __malloc_top_pad; /* top_pad */
 int _malloc_trim_r(W11Reent *ptr, u32 pad); /* _malloc_trim_r */
-#define V7_BIN_AT(i) ((V7MChunk *)((char *)&g_MallocAv[2 * (i) + 2] - 2 * sizeof(u32)))
+#define V7_BIN_AT(i) ((V7MChunk *)((char *)&__malloc_av_[2 * (i) + 2] - 2 * sizeof(u32)))
 #define V7_TOP (V7_BIN_AT(0)->fd)
 #define V7_LAST_REMAINDER (V7_BIN_AT(1))
 #define V7_BINBLOCKS (V7_BIN_AT(0)->size)

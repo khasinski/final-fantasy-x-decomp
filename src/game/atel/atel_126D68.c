@@ -46,7 +46,7 @@ s32 Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
             if (temp_20 != 0) {
                 ChN_DataDispose((s32) a->bindingId, 0);
                 temp_5 = a->bindingId;
-                func_002EF240(g_AtelChNDataDisposeFmt, temp_5, temp_5);
+                printf(g_AtelChNDataDisposeFmt, temp_5, temp_5);
             }
             a->character = 0;
         }

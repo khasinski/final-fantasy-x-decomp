@@ -155,8 +155,8 @@ void Sg_DbInitTables(void)
 
     for (i = 0; i < 13; i++) {
         a = (float)i * (3.141592f * 2.0f) / 12.0f;
-        g_SgDbCosTable[i] = func_002E8648(a);
-        g_SgDbSinTable[i] = func_002E89C0(a);
+        g_SgDbCosTable[i] = cosf(a);
+        g_SgDbSinTable[i] = sinf(a);
     }
 }
 

@@ -102,7 +102,7 @@ void stone_breath_emit_cloud_step(void)
             p1->motion.colorHold = (float)d54;
             shape_player_init(&p1->motion.animation, data);
             p1->motion.startColor.rgba[2] = 0x60;
-            p1->motion.startColor.rgba[3] = (func_002EFD78() % 0x41) + 0x20;
+            p1->motion.startColor.rgba[3] = (rand() % 0x41) + 0x20;
             p1->motion.endColor.rgba[3] = 0;
             p1->colorDuration = 8;
             sc = (op_random_p(1.0f) + 1.0f) * 0.30000001192092896f;

@@ -20,8 +20,8 @@ extern void OPEN_RING_TRAIL_FN(W3Task *);
 
 extern void rcefGetChrElemPos(int, int, float *, float *);
 extern float rcefLerp(int, float, float, float);
-extern float func_002E8648(float);
-extern float func_002E89C0(float);
+extern float cosf(float);
+extern float sinf(float);
 
 #ifdef OPEN_RING_EXTRA_DECL
 OPEN_RING_EXTRA_DECL
@@ -45,12 +45,12 @@ void OPEN_RING_SPAWN_FN(RcefObj *o, float ang, int idx, int count)
     float c;
 
     if (idx != 0) {
-        ang_r += (float)func_002EFD78() * 4.6566128730773926e-10f * 0.34906584f - 0.17453292f;
+        ang_r += (float)rand() * 4.6566128730773926e-10f * 0.34906584f - 0.17453292f;
     }
-    vel[0] = -func_002E89C0(ang_r) * OPEN_RING_DIST;
+    vel[0] = -sinf(ang_r) * OPEN_RING_DIST;
     vel[1] = OPEN_RING_VEL_Y;
     one_f = 1.0f;
-    c = func_002E8648(ang_r);
+    c = cosf(ang_r);
     vel[2] = -c * OPEN_RING_DIST;
     vel_p = vel;
     VEC3_SCALE(vel_p, vel_p, one_f / (float)OPEN_RING_DUR);
@@ -66,12 +66,12 @@ void OPEN_RING_SPAWN_FN(RcefObj *o, float ang, int idx, int count)
 #endif
     rng_k = 4.6566128730773926e-10f;
     {
-        float r0 = (float)func_002EFD78();
+        float r0 = (float)rand();
         float k360 = 360.0f;
         r0 *= rng_k;
         ang_r = r0 * k360;
     }
-    sc = (float)func_002EFD78() * rng_k * 0.2f + 0.14f;
+    sc = (float)rand() * rng_k * 0.2f + 0.14f;
     {
         sc_v = sc * 1.5f;
         sc = sc * 0.5f;
@@ -83,7 +83,7 @@ void OPEN_RING_SPAWN_FN(RcefObj *o, float ang, int idx, int count)
         VEC3_ADD(pos, pos, tmp);
 #endif
     }
-    vel[1] -= ((float)func_002EFD78() * rng_k * 15.0f) / (float)OPEN_RING_DUR;
+    vel[1] -= ((float)rand() * rng_k * 15.0f) / (float)OPEN_RING_DUR;
     o->flagsBC |= 0x4000;
     o->pos[0] = pos[0];
     o->pos[1] = pos[1];

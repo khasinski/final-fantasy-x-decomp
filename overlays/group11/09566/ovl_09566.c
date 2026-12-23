@@ -154,16 +154,16 @@ void self_destruct_radial_spark_task(W3Task *t)
     int caster = D_00313CB0.caster;
     int idx;
 
-    ang = (float)func_002EFD78() * k * 360.0f;
-    rad = (float)func_002EFD78() * k * 0.06f + 0.02f;
-    idx = ((int)func_002EFD78() & 1) != 0 ? 15 : 26;
+    ang = (float)rand() * k * 360.0f;
+    rad = (float)rand() * k * 0.06f + 0.02f;
+    idx = ((int)rand() & 1) != 0 ? 15 : 26;
     rcefGetChrPos(caster, idx, dir);
-    dir[1] = dir[1] + (float)func_002EFD78() * k * 5.0f;
-    b = (float)func_002EFD78() * k * 6.2831853f;
-    c = (float)func_002EFD78() * k * 0.6f;
-    vel[0] = func_002E8648(b) * c;
-    vel[1] = (float)func_002EFD78() * k * 0.2f;
-    vel[2] = func_002E89C0(b) * c;
+    dir[1] = dir[1] + (float)rand() * k * 5.0f;
+    b = (float)rand() * k * 6.2831853f;
+    c = (float)rand() * k * 0.6f;
+    vel[0] = cosf(b) * c;
+    vel[1] = (float)rand() * k * 0.2f;
+    vel[2] = sinf(b) * c;
     o->flagsBC |= 0x4000;
     o->rot[2] = ang;
     o->scale[0] = rad;

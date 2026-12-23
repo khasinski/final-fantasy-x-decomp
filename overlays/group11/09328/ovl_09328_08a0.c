@@ -136,7 +136,7 @@ s32 blitzball_rush_scene_init(void)
     for (s2 = 0; s2 < D_01B00478.total; s2++) {
         s32 id = arrC0[s2];
         copy_vec(&s1->pos, v90);
-        s1->pos.y += D_01B003D8[func_002EFD78() % 5];
+        s1->pos.y += D_01B003D8[rand() % 5];
         effect_target_get_pos(id, &s1->target, 1);
         s1->target.x += op_random(1.0f);
         s1->target.y += op_random(4.0f);
@@ -147,7 +147,7 @@ s32 blitzball_rush_scene_init(void)
         s1->cbHit = blitzball_rush_target_hit_cb;
         shape_projectile_launch_trail(s1);
         s1++;
-        s3 += 2 + func_002EFD78() % 3;
+        s3 += 2 + rand() % 3;
     }
 
     effect_sound_seq_init(D_01B064E0, D_01B0B8E0, D_01B003F0);

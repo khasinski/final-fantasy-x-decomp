@@ -21,7 +21,7 @@ void Ch_ResetMotion(void *ctx);
 
 void effect_sys_motion_seq_init(Ovl09142Ctrl *ctrl, Ovl09142Entry *entries, void *ctx)
 {
-    func_002EF0D0(ctrl, 0, sizeof(Ovl09142Ctrl));
+    memset(ctrl, 0, sizeof(Ovl09142Ctrl));
     ctrl->entries = entries;
     ctrl->ctx = ctx;
 }

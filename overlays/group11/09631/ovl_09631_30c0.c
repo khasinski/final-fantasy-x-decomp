@@ -106,8 +106,8 @@ void bahamut_summon_lit_descent_step(void) {
     w->v9C0.y = val;
     w->v9C0.x = val;
 
-    Sg_SetFocus(0, func_002EFD78() % 0x8000);
-    Sg_SetFocus(1, func_002EFD78() % 0x8000);
+    Sg_SetFocus(0, rand() % 0x8000);
+    Sg_SetFocus(1, rand() % 0x8000);
 }
 
 void bahamut_summon_restore_bg_and_fade(void) {

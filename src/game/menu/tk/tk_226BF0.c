@@ -291,12 +291,12 @@ void TkMn2DrawScissorWipeY(int y, int h, int mode, int ratio)
 
 void TkMn2DumpPlate(FlagRec *a)
 {
-    func_002EF240(g_TkMn2DumpPlateXFmt, a->rect[0]);
-    func_002EF240(g_TkMn2DumpPlateYFmt, a->rect[1]);
-    func_002EF240(g_TkMn2DumpPlateWFmt, a->rect[2]);
-    func_002EF240(g_TkMn2DumpPlateHFmt, a->rect[3]);
-    func_002EF240(g_TkMn2DumpPlateC0Fmt, a->x08);
-    func_002EF240(g_TkMn2DumpPlateC1Fmt, a->x0C);
+    printf(g_TkMn2DumpPlateXFmt, a->rect[0]);
+    printf(g_TkMn2DumpPlateYFmt, a->rect[1]);
+    printf(g_TkMn2DumpPlateWFmt, a->rect[2]);
+    printf(g_TkMn2DumpPlateHFmt, a->rect[3]);
+    printf(g_TkMn2DumpPlateC0Fmt, a->x08);
+    printf(g_TkMn2DumpPlateC1Fmt, a->x0C);
 }
 
 u8 *TkMn2GetCommandName(int id) {

@@ -25,7 +25,7 @@ u8 *TOGetSaveChrName(int i)
 
 void TOInitPadData(void)
 {
-    func_002EF0D0(&D_003238D0, 0, 0x40);
+    memset(&D_003238D0, 0, 0x40);
     D_003238D0.b1E = 0x80;
     D_003238D0.b1F = 0x80;
     D_003238D0.b20 = 0x80;
@@ -59,11 +59,11 @@ int TOFTCTransfer(FtcHdr *p)
     g_TOFonts[p->h08].width = p->h28;
     g_TOFonts[p->h08].height = p->h2A;
     if (p->h08 == 0) {
-        func_002EEF1C(g_TOFont0PixelBuf, (u8 *)p + p->w20, p->w24);
+        memcpy(g_TOFont0PixelBuf, (u8 *)p + p->w20, p->w24);
         g_TOFonts[p->h08].pixels = g_TOFont0PixelBuf;
     }
     if (p->h08 == 4) {
-        func_002EEF1C(g_TOFontPixelBuf, (u8 *)p + p->w20, p->w24);
+        memcpy(g_TOFontPixelBuf, (u8 *)p + p->w20, p->w24);
         g_TOFonts[p->h08].pixels = g_TOFontPixelBuf;
     }
     switch (p->h08) {
@@ -86,7 +86,7 @@ int TOFTCTransfer(FtcHdr *p)
         g_TOFonts[p->h08].widths = 0;
         return 1;
     }
-    func_002EEF1C(g_TOFonts[p->h08].widths, (u8 *)p + p->w30, p->w10);
+    memcpy(g_TOFonts[p->h08].widths, (u8 *)p + p->w30, p->w10);
     return 0;
 }
 

@@ -122,8 +122,8 @@ void TOBtlInitCtbWindow(void)
     D_00324988 = 0;
     g_TOBtlCtbScrollPos = 0;
     g_TOBtlCtbWindowVisibleMask = 0;
-    func_002EF0D0(g_TOBtlCtbWindowEntries, 0, sizeof(g_TOBtlCtbWindowEntries));
-    func_002EF0D0(g_TOBtlCtbWindowPtrs, 0, sizeof(g_TOBtlCtbWindowPtrs));
+    memset(g_TOBtlCtbWindowEntries, 0, sizeof(g_TOBtlCtbWindowEntries));
+    memset(g_TOBtlCtbWindowPtrs, 0, sizeof(g_TOBtlCtbWindowPtrs));
     src = MsGetCTBlist(&count);
     dst = g_TOBtlCtbWindowEntries;
     for (i = 0; i < 16; i++) {
@@ -181,7 +181,7 @@ void TOBtlCtrlCtbWindow(int a0, int mask)
                 g_TOBtlCtbWindowPtrs[i] = 0;
             }
         }
-        func_002EF0D0(tmp, 0, sizeof(tmp));
+        memset(tmp, 0, sizeof(tmp));
         for (i = 0; i < 16; i++) {
             for (j = 0; j < 16; j++) {
                 if (tmp[j] == 0 && g_TOBtlCtbWindowPtrs[i]->id == src[j].id) {
@@ -510,7 +510,7 @@ void TOBtlDrawChangePrim(int id, int x, int y)
 
 int TOInitBtlWinChange(BattleMenuWindow *o)
 {
-    func_002EF0D0(&g_TOBtlChangeWinSel, 0, 0x18);
+    memset(&g_TOBtlChangeWinSel, 0, 0x18);
     g_TOBtlChangeWinSel.h0 = 3;
     g_TOBtlChangeWinSel.h2 = o->owner;
     o->cursor = 0;

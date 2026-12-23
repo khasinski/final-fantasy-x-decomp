@@ -68,7 +68,7 @@ int Yi_OpenHostFile(char *name) {
 
     n = 2;
     __builtin_memcpy(path, g_YiHostPathPrefix, 7); /* strcpy(path, "host0:") with the literal kept in rodata */
-    func_002F032C(path, name);
+    strcat(path, name);
     FlushCache(0);
     do {
         fd = sceOpen(path, 1);
@@ -86,7 +86,7 @@ int Yi_ReadFileChunked(int fd, char *buf, int size) {
         n = sceRead(fd, buf, size > 0x40000 ? 0x40000 : size);
         if (n < 0) {
             sceClose(fd);
-            func_002EF240(g_YiFileReadErrorMsg);
+            printf(g_YiFileReadErrorMsg);
             return -1;
         }
         size -= n;
@@ -130,7 +130,7 @@ char *TkResolveMapFileName(u32 group, int idx)
     int fd;
 
     if (group >= 2) {
-        func_002EF240(g_YiMapFileNameBadGroupMsg);
+        printf(g_YiMapFileNameBadGroupMsg);
         func_002EA328(0);
     }
     g_YiPackedFileName[0] = 0;
@@ -141,11 +141,11 @@ char *TkResolveMapFileName(u32 group, int idx)
     Yi_FileSeek(fd, hdr[0], 0);
     Yi_ReadFileChunked(fd, g_YiPackedFileName, hdr[1]);
     Yi_FileClose(fd);
-    func_002EF240(g_YiMapFileNameInFuncMsg);
-    func_002EF240(g_YiMapFileNameOffsetFmt, hdr[0]);
-    func_002EF240(g_YiMapFileNameIndexFmt, idx);
-    func_002EF240(g_YiMapFileNameSizeFmt, hdr[1]);
-    func_002EF240(g_YiMapFileNameResultFmt, g_YiPackedFileName);
+    printf(g_YiMapFileNameInFuncMsg);
+    printf(g_YiMapFileNameOffsetFmt, hdr[0]);
+    printf(g_YiMapFileNameIndexFmt, idx);
+    printf(g_YiMapFileNameSizeFmt, hdr[1]);
+    printf(g_YiMapFileNameResultFmt, g_YiPackedFileName);
     return g_YiPackedFileName;
 }
 
@@ -154,7 +154,7 @@ void TkReadMapFile(u32 group, int idx, char *buf) {
     int fd;
     int size;
 
-    func_002EF240(g_YiReadMapFileFmt, name);
+    printf(g_YiReadMapFileFmt, name);
     fd = Yi_OpenHostFile(name);
     size = Yi_FileGetSize(fd);
     Yi_FileSeek(fd, 0, 0);

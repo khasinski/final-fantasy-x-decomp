@@ -75,7 +75,7 @@ extern char *g_SgSymStrings;
 
 void *SgMalloc(s32);
 void SgFree(void *h);
-void func_002EF340(void *, s32, s32, int (*)(R0Sort *, R0Sort *));
+void qsort(void *, s32, s32, int (*)(R0Sort *, R0Sort *));
 
 void Sg_LoadElfSymbols(char *filename)
 {
@@ -91,7 +91,7 @@ void Sg_LoadElfSymbols(char *filename)
 
     g_SgSymLoaded = 0;
     eh = &ehdr;
-    func_002EF240(g_SgAnalyzeElfFmt, filename);
+    printf(g_SgAnalyzeElfFmt, filename);
     Sg_PcReadL(filename, eh, 0, sizeof(Elf32Ehdr_119F30));
     phdr = SgMalloc(eh->e_phentsize * eh->e_phnum);
     shdr = SgMalloc(eh->e_shentsize * eh->e_shnum);
@@ -135,12 +135,12 @@ void Sg_LoadElfSymbols(char *filename)
         }
     }
 
-    func_002EF240(g_SgSymStringsAddrFmt, g_SgSymStrings);
-    func_002EF240(g_SgSymTableAddrFmt, g_SgSymTable);
-    func_002EF240(g_SgDebugLastFmt, addr);
+    printf(g_SgSymStringsAddrFmt, g_SgSymStrings);
+    printf(g_SgSymTableAddrFmt, g_SgSymTable);
+    printf(g_SgDebugLastFmt, addr);
 
     if (g_SgSymTable != 0 && g_SgSymStrings != 0) {
-        func_002EF340(g_SgSymTable, num_syms, 0x10, Sg_SymCompare);
+        qsort(g_SgSymTable, num_syms, 0x10, Sg_SymCompare);
         g_SgSymCount = 0;
         g_SgSymFuncStart = 0;
         for (i = 0; i < num_syms; i++) {
@@ -161,7 +161,7 @@ void Sg_LoadElfSymbols(char *filename)
                 i++;
             } while (i < num_syms);
         }
-        func_002EF240(g_SgSymTopCountFmt, g_SgSymFuncStart, g_SgSymCount);
+        printf(g_SgSymTopCountFmt, g_SgSymFuncStart, g_SgSymCount);
         {
             s32 cnt = g_SgSymCount;
             if (cnt != 0) {

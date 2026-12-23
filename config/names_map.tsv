@@ -8992,54 +8992,55 @@ func_002E23D8	sceIpuRestartDMA	ico	ico-mainmap-sizeseq	high	ICO sce/libipu/libip
 func_002E2528	sceIpuSync	ico	ico-mainmap-sizeseq	high	ICO sce/libipu/libipu size-seq run 3
 func_002E2590	setD4_CHCR	scedb	bytes+calls	high	libipu; called by name x1, bytes match
 func_002E25F8	sceIpuInit	scedb	bytes	high	libipu; bytes match
-func_002E2830	__ieee754_acos	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E2E00	__ieee754_atan2	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E3138	__ieee754_fmod	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E3528	__ieee754_pow	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E4250	__ieee754_rem_pio2	scedb	bytes+calls	high	libm; called by name x2, bytes match
-func_002E4770	__ieee754_sqrt	scedb	bytes+calls	high	libm; called by name x4, bytes match
-func_002E4A78	__ieee754_acosf	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E4EA8	__ieee754_atan2f	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E5190	__ieee754_fmodf	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E53E0	__ieee754_rem_pio2f	scedb	bytes+calls	high	libm; called by name x3, bytes match
-func_002E57C0	__ieee754_sqrtf	scedb	bytes+calls	high	libm; called by name x3, bytes match
-func_002E58F8	__kernel_cos	scedb	bytes+calls	high	libm; called by name x5, bytes match
-func_002E5B48	__kernel_rem_pio2	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E66B0	__kernel_sin	scedb	bytes+calls	high	libm; called by name x5, bytes match
-func_002E6888	__kernel_cosf	scedb	bytes+calls	high	libm; called by name x5, bytes match
-func_002E69E0	__kernel_rem_pio2f	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E7330	__kernel_sinf	scedb	bytes+calls	high	libm; called by name x5, bytes match
-func_002E7438	__kernel_tanf	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E76D0	atan	scedb	bytes+calls	high	libm; called by name x2, bytes match
-func_002E7AE0	copysign	scedb	bytes+calls	high	libc/libm; called by name x3, bytes match
-func_002E7B28	cos	scedb	bytes	high	libm; bytes match
-func_002E7C30	fabs	scedb	bytes+calls	high	libm; called by name x5, bytes match
-func_002E7C68	finite	scedb	bytes+calls	high	libc/libm; called by name x6, bytes match
-func_002E7C88	floor	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E7E60	isnan	scedb	bytes+calls	high	libc/libm; called by name x10, bytes match
-func_002E7E98	matherr	scedb	bytes+calls	high	libm; called by name x13, bytes match
-func_002E7EC0	rint	scedb	bytes+calls	high	libm; called by name x2, bytes match
-func_002E80C0	scalbn	scedb	bytes+calls	high	libc/libm; called by name x5, bytes match
-func_002E8278	sin	scedb	bytes	high	libm; bytes match
-func_002E8370	atanf	scedb	bytes+calls	high	libm; called by name x2, bytes match
-func_002E8618	copysignf	scedb	bytes+calls	high	libc/libm; called by name x1, bytes match
-func_002E8648	cosf	scedb	bytes	high	libm; bytes match
-func_002E8730	fabsf	scedb	bytes+calls	high	libm; called by name x5, bytes match
-func_002E8750	floorf	scedb	bytes+calls	high	libm; called by name x1, bytes match
-func_002E8838	isnanf	scedb	bytes+calls	high	libc/libm; called by name x6, bytes match
-func_002E8860	scalbnf	scedb	bytes+calls	high	libc/libm; called by name x4, bytes match
-func_002E89C0	sinf	scedb	bytes	high	libm; bytes match
-func_002E8AB0	tanf	scedb	bytes	high	libm; bytes match
-func_002E8B38	acos	scedb	bytes	high	libm; bytes match
-func_002E8C28	atan2	scedb	bytes	high	libm; bytes match
-func_002E8D40	fmod	scedb	bytes	high	libm; bytes match
-func_002E8E60	pow	scedb	bytes	high	libm; bytes match
-func_002E9290	sqrt	scedb	bytes	high	libm; bytes match
-func_002E93A0	acosf	scedb	bytes	high	libm; bytes match
-func_002E94A0	atan2f	scedb	bytes	high	libm; bytes match
-func_002E95C8	fmodf	scedb	bytes	high	libm; bytes match
-func_002E9708	sqrtf	scedb	bytes	high	libm; bytes match
+func_002E2830	__ieee754_acos	newlib	source	high	libm/math/e_acos: the compiled source has the same bytes
+func_002E2E00	__ieee754_atan2	newlib	source	high	libm/math/e_atan2: the compiled source has the same bytes
+func_002E3138	__ieee754_fmod	newlib	source	high	libm/math/e_fmod: the compiled source has the same bytes
+func_002E3528	__ieee754_pow	newlib	source	high	libm/math/e_pow: the compiled source has the same bytes
+func_002E4250	__ieee754_rem_pio2	newlib	source	high	libm/math/e_rem_pio2: the compiled source has the same bytes
+func_002E4770	__ieee754_sqrt	newlib	source	high	libm/math/e_sqrt: the compiled source has the same bytes
+func_002E4A78	__ieee754_acosf	newlib	source	high	libm/math/ef_acos: the compiled source has the same bytes
+func_002E4EA8	__ieee754_atan2f	newlib	source	high	libm/math/ef_atan2: the compiled source has the same bytes
+func_002E5190	__ieee754_fmodf	newlib	source	high	libm/math/ef_fmod: the compiled source has the same bytes
+func_002E53E0	__ieee754_rem_pio2f	newlib	source	high	libm/math/ef_rem_pio2: the compiled source has the same bytes
+func_002E57C0	__ieee754_sqrtf	newlib	source	high	libm/math/ef_sqrt: the compiled source has the same bytes
+func_002E58F8	__kernel_cos	newlib	source	high	libm/math/k_cos: the compiled source has the same bytes
+func_002E5B48	__kernel_rem_pio2	newlib	source	high	libm/math/k_rem_pio2: the compiled source has the same bytes
+func_002E66B0	__kernel_sin	newlib	source	high	libm/math/k_sin: the compiled source has the same bytes
+func_002E6888	__kernel_cosf	newlib	source	high	libm/math/kf_cos: the compiled source has the same bytes
+func_002E69E0	__kernel_rem_pio2f	newlib	source	high	libm/math/kf_rem_pio2: the compiled source has the same bytes
+func_002E7330	__kernel_sinf	newlib	source	high	libm/math/kf_sin: the compiled source has the same bytes
+func_002E7438	__kernel_tanf	newlib	source	high	libm/math/kf_tan: the compiled source has the same bytes
+func_002E76D0	atan	newlib	source	high	libm/math/s_atan: the compiled source has the same bytes
+func_002E7AE0	copysign	newlib	source	high	libm/common/s_copysign: the compiled source has the same bytes
+func_002E7B28	cos	newlib	source	high	libm/math/s_cos: the compiled source has the same bytes
+func_002E7C30	fabs	newlib	source	high	libm/math/s_fabs: the compiled source has the same bytes
+func_002E7C68	finite	newlib	source	high	libm/common/s_finite: the compiled source has the same bytes
+func_002E7C88	floor	newlib	source	high	libm/math/s_floor: the compiled source has the same bytes
+func_002E7E60	isnan	newlib	source	high	libm/math/s_isnan: the compiled source has the same bytes
+func_002E7E98	matherr	newlib	source	high	libm/common/s_matherr: the compiled source has the same bytes
+func_002E7EC0	rint	newlib	source	high	libm/common/s_rint: the compiled source has the same bytes
+func_002E80C0	scalbn	newlib	source	high	libm/common/s_scalbn: the compiled source has the same bytes
+func_002E8278	sin	newlib	source	high	libm/math/s_sin: the compiled source has the same bytes
+func_002E8370	atanf	newlib	source	high	libm/math/sf_atan: the compiled source has the same bytes
+func_002E8618	copysignf	newlib	source	high	libm/common/sf_copysign: the compiled source has the same bytes
+func_002E8648	cosf	newlib	source	high	libm/math/sf_cos: the compiled source has the same bytes
+func_002E8730	fabsf	newlib	source	high	libm/math/sf_fabs: the compiled source has the same bytes
+func_002E8750	floorf	newlib	source	high	libm/math/sf_floor: the compiled source has the same bytes
+func_002E8838	isnanf	newlib	source	high	libm/math/sf_isnan: the compiled source has the same bytes
+func_002E8860	scalbnf	newlib	source	high	libm/common/sf_scalbn: the compiled source has the same bytes
+func_002E89C0	sinf	newlib	source	high	libm/math/sf_sin: the compiled source has the same bytes
+func_002E8AB0	tanf	newlib	source	high	libm/math/sf_tan: the compiled source has the same bytes
+func_002E8B38	acos	newlib	source	high	libm/math/w_acos: the compiled source has the same bytes
+func_002E8C28	atan2	newlib	source	high	libm/math/w_atan2: the compiled source has the same bytes
+func_002E8D40	fmod	newlib	source	high	libm/math/w_fmod: the compiled source has the same bytes
+func_002E8E60	pow	newlib	source	high	libm/math/w_pow: the compiled source has the same bytes
+func_002E9290	sqrt	newlib	source	high	libm/math/w_sqrt: the compiled source has the same bytes
+func_002E93A0	acosf	newlib	source	high	libm/math/wf_acos: the compiled source has the same bytes
+func_002E94A0	atan2f	newlib	source	high	libm/math/wf_atan2: the compiled source has the same bytes
+func_002E95C8	fmodf	newlib	source	high	libm/math/wf_fmod: the compiled source has the same bytes
+func_002E9708	sqrtf	newlib	source	high	libm/math/wf_sqrt: the compiled source has the same bytes
 func_002E9828	sceGsSetDefTexEnv	scedb	bytes	high	libgraph; bytes match
+func_002E9938	modf	newlib	source	high	libm/common/s_modf: the compiled source has the same bytes
 func_002E9B10	__do_global_dtors	scedb	calls	high	; called by name x1, bytes differ
 func_002E9B68	__do_global_ctors	ico	ico-mainmap-sizeseq	high	ICO sce/libgcc/__main size-seq run 4
 func_002E9C18	__main	ico	ico-mainmap-sizeseq	high	ICO sce/libgcc/__main size-seq run 4
@@ -9054,7 +9055,7 @@ func_002EAC90	__udivdi3	scedb	bytes+calls	high	libgcc; called by name x5, bytes 
 func_002EB260	__umoddi3	scedb	bytes+calls	high	libgcc; called by name x4, bytes match
 func_002EB7A0	__pack_d	scedb	bytes+calls	high	libgcc; called by name x7, bytes match
 func_002EB8D0	__unpack_d	scedb	bytes+calls	high	libgcc; called by name x14, bytes match
-func_002EB970	_fpadd_parts	scedb	bytes+calls	high	libgcc; called by name x2, bytes match
+func_002EB970	_fpadd_parts_d	scedb	bytes+calls	high	libgcc; called by name x2, bytes match; static _fpadd_parts of dp-bit.c
 func_002EBBB0	dpadd	scedb	bytes+calls	high	libgcc; called by name x140, bytes match
 func_002EBC08	dpsub	scedb	bytes+calls	high	libgcc; called by name x139, bytes match
 func_002EBC70	dpmul	scedb	bytes+calls	high	libgcc; called by name x186, bytes match
@@ -9069,7 +9070,7 @@ func_002EC410	__make_dp	scedb	bytes+calls	high	libgcc; called by name x1, bytes 
 func_002EC440	dptofp	scedb	bytes+calls	high	libgcc; called by name x7, bytes match
 func_002EC498	__pack_f	scedb	bytes+calls	high	libgcc; called by name x7, bytes match
 func_002EC5A8	__unpack_f	scedb	bytes+calls	high	libgcc; called by name x14, bytes match
-func_002EC638	_fpadd_parts	scedb	bytes+calls	high	libgcc; called by name x2, bytes match
+func_002EC638	_fpadd_parts_f	scedb	bytes+calls	high	libgcc; called by name x2, bytes match; static _fpadd_parts of fp-bit.c
 func_002EC870	fpadd	scedb	bytes	high	libgcc; bytes match
 func_002EC8C8	fpsub	ico	ico-mainmap-sizeseq	high	ICO sce/libgcc/fp-bit size-seq run 12
 func_002EC930	fpmul	scedb	bytes	high	libgcc; bytes match
@@ -9082,130 +9083,132 @@ func_002ECF38	fptoui	scedb	bytes	high	libgcc; bytes match
 func_002ECFD0	__negsf2	scedb	bytes	high	libgcc; bytes match
 func_002ED008	__make_fp	scedb	bytes+calls	high	libgcc; called by name x1, bytes match
 func_002ED038	fptodp	scedb	bytes+calls	high	libgcc; called by name x9, bytes match
-func_002ED078	atof	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002ED098	atoi	switch	agent-review	high	name checked against the C body; sw@710089cdf8 votes=3 struct=2 size=0.41 strs=0
-func_002ED0C0	atol	scedb	bytes	high	libc; bytes match
-func_002ED0E0	bzero	scedb	bytes	high	libc; bytes match
-func_002ED118	__errno	scedb	bytes+calls	high	libc; called by name x24, bytes match
-func_002ED128	fclose	scedb	bytes	high	libc; bytes match
-func_002ED230	fflush	scedb	bytes+calls	high	libc; called by name x10, bytes match
-func_002ED338	std	scedb	bytes+calls	high	libc; called by name x3, bytes match
-func_002ED390	__sfmoreglue	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002ED400	__sfp	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002ED4E0	_cleanup_r	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdio/findfp size-seq run 7
-func_002ED4F0	_cleanup	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002ED500	__sinit	scedb	bytes+calls	high	libc; called by name x8, bytes match
-func_002ED590	_fopen_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002ED670	fopen	scedb	bytes	high	libc; bytes match
-func_002ED6D8	_free_r	scedb	bytes+calls	high	libc; called by name x11, bytes match
-func_002ED9F8	_malloc_trim_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002EDB68	fseek	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002EDFF8	_fstat_r	scedb	bytes+calls	high	libc; called by name x3, bytes match
-func_002EE058	_fwalk	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002EE0F0	_findenv	scedb	bytes	high	libc; bytes match
-func_002EE120	getenv	scedb	bytes	high	libc; bytes match
-func_002EE148	_findenv_r	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002EE268	_getenv_r	scedb	bytes	high	libc; bytes match
-func_002EE288	__smakebuf	scedb	bytes+calls	high	libc; called by name x3, bytes match
-func_002EE3D8	malloc_extend_top	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002EE630	_malloc_r	scedb	bytes+calls	high	libc; called by name x6, bytes match
-func_002EEDA8	memchr	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002EEE88	memcmp	scedb	bytes	high	libc; bytes match
-func_002EEF1C	memcpy	scedb	bytes+calls	high	libc; called by name x17, bytes match
-func_002EEFCC	memmove	scedb	bytes+calls	high	libc; called by name x5, bytes match
-func_002EF0D0	memset	scedb	bytes+calls	high	libc; called by name x5, bytes match
-func_002EF190	__malloc_lock	scedb	bytes+calls	high	libc; called by name x4, bytes match
-func_002EF198	__malloc_unlock	scedb	bytes+calls	high	libc; called by name x12, bytes match
-func_002EF1A0	_open_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002EF200	_printf_r	scedb	bytes	high	libc; bytes match
-func_002EF240	printf	scedb	bytes+calls	high	libc; called by name x36, bytes match
-func_002EF290	_puts_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002EF318	puts	scedb	bytes	high	libc; bytes match
-func_002EF340	qsort	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002EFD68	srand	scedb	bytes	high	libc; bytes match
-func_002EFD78	rand	switch	agent-review	high	name checked against the C body; sw@71008a0e98 votes=5 struct=3 size=0.34 strs=0
-func_002EFDA8	lflush	scedb	bytes	high	libc; bytes match
-func_002EFDC8	__srefill	scedb	bytes+calls	high	libc; called by name x13, bytes match
-func_002EFF40	_sbrk_r	scedb	bytes+calls	high	libc; called by name x5, bytes match
-func_002EFFA0	_sprintf_r	scedb	bytes	high	libc; bytes match
-func_002F0008	sprintf	scedb	bytes	high	libc; bytes match
-func_002F0080	sscanf	scedb	bytes	high	libc; bytes match
-func_002F0108	__sread	scedb	bytes	high	libc; bytes match
-func_002F0170	__swrite	scedb	bytes	high	libc; bytes match
-func_002F01F0	__sseek	scedb	bytes	high	libc; bytes match
-func_002F0258	__sclose	scedb	bytes	high	libc; bytes match
-func_002F0278	strcasecmp	scedb	bytes	high	libc; bytes match
-func_002F032C	strcat	scedb	bytes	high	libc; bytes match
-func_002F0458	strchr	scedb	bytes	high	libc; bytes match
-func_002F05E8	strcmp	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F072C	strcpy	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F0840	strlen	scedb	bytes+calls	high	libc; called by name x6, bytes match
-func_002F0978	strncasecmp	scedb	bytes	high	libc; bytes match
-func_002F0A58	strncmp	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F0C10	strncpy	scedb	bytes+calls	high	libc; called by name x12, bytes match
-func_002F0DD0	strrchr	scedb	bytes	high	libc; bytes match
-func_002F0E20	_strtod_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F1D20	strtod	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F1D50	strtodf	scedb	bytes	high	libc; bytes match
-func_002F1D78	strtok	scedb	bytes	high	libc; bytes match
-func_002F1DA0	strtok_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F1E40	_strtol_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F2078	strtol	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F20B0	_system_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F20E8	system	scedb	bytes	high	libc; bytes match
-func_002F2110	tolower	scedb	bytes	high	libc; bytes match
-func_002F2130	toupper	scedb	bytes	high	libc; bytes match
-func_002F2150	__sprint	scedb	bytes+calls	high	libc; called by name x28, bytes match
-func_002F2198	__sbprintf	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F2250	vfprintf	scedb	bytes+calls	high	libc; called by name x6, bytes match
-func_002F22C8	_vfprintf_r	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F37E0	cvt	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F3990	exponent	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F3A70	__svfscanf	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F4578	__sccl	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F4680	vprintf	scedb	bytes	high	libc; bytes match
-func_002F46B0	vsprintf	scedb	bytes	high	libc; bytes match
-func_002F4708	_write_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F4768	__swsetup	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F4878	_close_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F48D0	quorem	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F4AE8	_dtoa_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F5CB8	__env_lock	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F5CC0	__env_unlock	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F5CC8	__sflags	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F5D70	fread	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F5E90	__sfvwrite	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F6268	_setlocale_r	ico	ico-mainmap-sizeseq	high	ICO sce/libc/locale/locale size-seq run 4
-func_002F62F0	_localeconv_r	ico	ico-mainmap-sizeseq	high	ICO sce/libc/locale/locale size-seq run 4
-func_002F6300	setlocale	ico	ico-mainmap-sizeseq	high	ICO sce/libc/locale/locale size-seq run 4
-func_002F6330	localeconv	ico	ico-mainmap-sizeseq	high	ICO sce/libc/locale/locale size-seq run 4
-func_002F6358	_lseek_r	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F63B8	_mbtowc_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F63F8	_Balloc	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F64A0	_Bfree	scedb	bytes+calls	high	libc; called by name x20, bytes match
-func_002F64D0	_multadd	scedb	bytes+calls	high	libc; called by name x11, bytes match
-func_002F65E8	_s2b	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F6730	_hi0bits	scedb	bytes+calls	high	libc; called by name x3, bytes match
-func_002F67B8	_lo0bits	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F6878	_i2b	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F68B0	_multiply	scedb	bytes+calls	high	libc; called by name x4, bytes match
-func_002F6AE0	_pow5mult	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F6BE0	_lshift	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F6D58	__mcmp	scedb	bytes+calls	high	libc; called by name x10, bytes match
-func_002F6DC0	__mdiff	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F6F50	_ulp	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F6FE8	_b2d	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F7168	_d2b	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F72E8	_ratio	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F73A8	_mprec_log10	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/mprec size-seq run 17
-func_002F7418	_read_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F7478	isinf	scedb	bytes+calls	high	libc/libm; called by name x1, bytes match
-func_002F74C0	_strtoul_r	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/strtoul size-seq run 4
-func_002F76E0	strtoul	scedb	bytes	high	libc; bytes match
-func_002F7718	__submore	scedb	bytes+calls	high	libc; called by name x1, bytes match
-func_002F7808	ungetc	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdio/ungetc size-seq run 4
-func_002F7990	_calloc_r	scedb	bytes+calls	high	libc; called by name x2, bytes match
-func_002F7A50	_realloc_r	scedb	bytes+calls	high	libc; called by name x1, bytes match
+func_002ED078	atof	newlib	source	high	libc/stdlib/atof: the compiled source has the same bytes
+func_002ED098	atoi	newlib	source	high	libc/stdlib/atoi: the compiled source has the same bytes
+func_002ED0C0	atol	newlib	source	high	libc/stdlib/atol: the compiled source has the same bytes
+func_002ED0E0	bzero	newlib	source	high	libc/string/bzero: the compiled source has the same bytes
+func_002ED118	__errno	newlib	source	high	libc/errno/errno: the compiled source has the same bytes
+func_002ED128	fclose	newlib	source	high	libc/stdio/fclose: the compiled source has the same bytes
+func_002ED230	fflush	newlib	source	high	libc/stdio/fflush: the compiled source has the same bytes
+func_002ED338	std	newlib	source	high	libc/stdio/findfp: the compiled source has the same bytes; static
+func_002ED390	__sfmoreglue	newlib	source	high	libc/stdio/findfp: the compiled source has the same bytes
+func_002ED400	__sfp	newlib	source	high	libc/stdio/findfp: the compiled source has the same bytes
+func_002ED4E0	_cleanup_r	newlib	source	high	libc/stdio/findfp: the compiled source has the same bytes
+func_002ED4F0	_cleanup	newlib	source	high	libc/stdio/findfp: the compiled source has the same bytes
+func_002ED500	__sinit	newlib	source	high	libc/stdio/findfp: the compiled source has the same bytes
+func_002ED590	_fopen_r	newlib	source	high	libc/stdio/fopen: the compiled source has the same bytes
+func_002ED670	fopen	newlib	source	high	libc/stdio/fopen: the compiled source has the same bytes
+func_002ED6A0	fprintf	newlib	source	high	libc/stdio/fprintf: the compiled source has the same bytes
+func_002ED6D8	_free_r	newlib	source	high	libc/stdlib/freer: the compiled source has the same bytes
+func_002ED9F8	_malloc_trim_r	newlib	source	high	libc/stdlib/freer: the compiled source has the same bytes
+func_002EDB68	fseek	newlib	source	high	libc/stdio/fseek: the compiled source has the same bytes
+func_002EDFF8	_fstat_r	newlib	source	high	libc/reent/fstatr: the compiled source has the same bytes
+func_002EE058	_fwalk	newlib	source	high	libc/stdio/fwalk: the compiled source has the same bytes
+func_002EE0F0	_findenv	newlib	source	high	libc/stdlib/getenv: the compiled source has the same bytes
+func_002EE120	getenv	newlib	source	high	libc/stdlib/getenv: the compiled source has the same bytes
+func_002EE148	_findenv_r	newlib	source	high	libc/stdlib/getenv_r: the compiled source has the same bytes
+func_002EE268	_getenv_r	newlib	source	high	libc/stdlib/getenv_r: the compiled source has the same bytes
+func_002EE288	__smakebuf	newlib	source	high	libc/stdio/makebuf: the compiled source has the same bytes
+func_002EE3D8	malloc_extend_top	newlib	source	high	libc/stdlib/mallocr: the compiled source has the same bytes; static
+func_002EE630	_malloc_r	newlib	source	high	libc/stdlib/mallocr: the compiled source has the same bytes
+func_002EEDA8	memchr	newlib	source	high	libc/machine/r5900/memchr: the compiled source has the same bytes
+func_002EEE88	memcmp	newlib	source	high	libc/machine/r5900/memcmp: the compiled source has the same bytes
+func_002EEF1C	memcpy	newlib	source	high	libc/machine/r5900/memcpy: the compiled source has the same bytes
+func_002EEFCC	memmove	newlib	source	high	libc/machine/r5900/memmove: the compiled source has the same bytes
+func_002EF0D0	memset	newlib	source	high	libc/machine/r5900/memset: the compiled source has the same bytes
+func_002EF190	__malloc_lock	newlib	source	high	libc/stdlib/mlock: the compiled source has the same bytes
+func_002EF198	__malloc_unlock	newlib	source	high	libc/stdlib/mlock: the compiled source has the same bytes
+func_002EF1A0	_open_r	newlib	source	high	libc/reent/openr: the compiled source has the same bytes
+func_002EF200	_printf_r	newlib	source	high	libc/stdio/printf: the compiled source has the same bytes
+func_002EF240	printf	newlib	source	high	libc/stdio/printf: the compiled source has the same bytes
+func_002EF290	_puts_r	newlib	source	high	libc/stdio/puts: the compiled source has the same bytes
+func_002EF318	puts	newlib	source	high	libc/stdio/puts: the compiled source has the same bytes
+func_002EF340	qsort	newlib	source	high	libc/stdlib/qsort: the compiled source has the same bytes
+func_002EFD68	srand	newlib	source	high	libc/stdlib/rand: the compiled source has the same bytes
+func_002EFD78	rand	newlib	source	high	libc/stdlib/rand: the compiled source has the same bytes
+func_002EFDA8	lflush	newlib	source	high	libc/stdio/refill: the compiled source has the same bytes; static
+func_002EFDC8	__srefill	newlib	source	high	libc/stdio/refill: the compiled source has the same bytes
+func_002EFF40	_sbrk_r	newlib	source	high	libc/reent/sbrkr: the compiled source has the same bytes
+func_002EFFA0	_sprintf_r	newlib	source	high	libc/stdio/sprintf: the compiled source has the same bytes
+func_002F0008	sprintf	newlib	source	high	libc/stdio/sprintf: the compiled source has the same bytes
+func_002F0078	eofread	newlib	source	high	libc/stdio/sscanf: the compiled source has the same bytes; static
+func_002F0080	sscanf	newlib	source	high	libc/stdio/sscanf: the compiled source has the same bytes
+func_002F0108	__sread	newlib	source	high	libc/stdio/stdio: the compiled source has the same bytes
+func_002F0170	__swrite	newlib	source	high	libc/stdio/stdio: the compiled source has the same bytes
+func_002F01F0	__sseek	newlib	source	high	libc/stdio/stdio: the compiled source has the same bytes
+func_002F0258	__sclose	newlib	source	high	libc/stdio/stdio: the compiled source has the same bytes
+func_002F0278	strcasecmp	newlib	source	high	libc/string/strcasecmp: the compiled source has the same bytes
+func_002F032C	strcat	newlib	source	high	libc/machine/r5900/strcat: the compiled source has the same bytes
+func_002F0458	strchr	newlib	source	high	libc/machine/r5900/strchr: the compiled source has the same bytes
+func_002F05E8	strcmp	newlib	source	high	libc/machine/r5900/strcmp: the compiled source has the same bytes
+func_002F072C	strcpy	newlib	source	high	libc/machine/r5900/strcpy: the compiled source has the same bytes
+func_002F0840	strlen	newlib	source	high	libc/machine/r5900/strlen: the compiled source has the same bytes
+func_002F0978	strncasecmp	newlib	source	high	libc/string/strncasecmp: the compiled source has the same bytes
+func_002F0A58	strncmp	newlib	source	high	libc/machine/r5900/strncmp: the compiled source has the same bytes
+func_002F0C10	strncpy	newlib	source	high	libc/machine/r5900/strncpy: the compiled source has the same bytes
+func_002F0DD0	strrchr	newlib	source	high	libc/string/strrchr: the compiled source has the same bytes
+func_002F0E20	_strtod_r	newlib	source	high	libc/stdlib/strtod: the compiled source has the same bytes
+func_002F1D20	strtod	newlib	source	high	libc/stdlib/strtod: the compiled source has the same bytes
+func_002F1D50	strtodf	newlib	source	high	libc/stdlib/strtod: the compiled source has the same bytes
+func_002F1D78	strtok	newlib	source	high	libc/string/strtok: the compiled source has the same bytes
+func_002F1DA0	strtok_r	newlib	source	high	libc/string/strtok_r: the compiled source has the same bytes
+func_002F1E40	_strtol_r	newlib	source	high	libc/stdlib/strtol: the compiled source has the same bytes
+func_002F2078	strtol	newlib	source	high	libc/stdlib/strtol: the compiled source has the same bytes
+func_002F20B0	_system_r	newlib	source	high	libc/stdlib/system: the compiled source has the same bytes
+func_002F20E8	system	newlib	source	high	libc/stdlib/system: the compiled source has the same bytes
+func_002F2110	tolower	newlib	source	high	libc/ctype/tolower: the compiled source has the same bytes
+func_002F2130	toupper	newlib	source	high	libc/ctype/toupper: the compiled source has the same bytes
+func_002F2150	__sprint	newlib	source	high	libc/stdio/vfprintf: the compiled source has the same bytes; static
+func_002F2198	__sbprintf	newlib	source	high	libc/stdio/vfprintf: the compiled source has the same bytes; static
+func_002F2250	vfprintf	newlib	source	high	libc/stdio/vfprintf: the compiled source has the same bytes
+func_002F22C8	_vfprintf_r	newlib	source	high	libc/stdio/vfprintf: the compiled source has the same bytes
+func_002F37E0	cvt	newlib	source	high	libc/stdio/vfprintf: the compiled source has the same bytes; static
+func_002F3990	exponent	newlib	source	high	libc/stdio/vfprintf: the compiled source has the same bytes; static
+func_002F3A70	__svfscanf	newlib	source	high	libc/stdio/vfscanf: the compiled source has the same bytes
+func_002F4578	__sccl	newlib	source	high	libc/stdio/vfscanf: the compiled source has the same bytes
+func_002F4680	vprintf	newlib	source	high	libc/stdio/vprintf: the compiled source has the same bytes
+func_002F46B0	vsprintf	newlib	source	high	libc/stdio/vsprintf: the compiled source has the same bytes
+func_002F4708	_write_r	newlib	source	high	libc/reent/writer: the compiled source has the same bytes
+func_002F4768	__swsetup	newlib	source	high	libc/stdio/wsetup: the compiled source has the same bytes
+func_002F4878	_close_r	newlib	source	high	libc/reent/closer: the compiled source has the same bytes
+func_002F48D0	quorem	newlib	source	high	libc/stdlib/dtoa: the compiled source has the same bytes; static
+func_002F4AE8	_dtoa_r	newlib	source	high	libc/stdlib/dtoa: the compiled source has the same bytes
+func_002F5CB8	__env_lock	newlib	source	high	libc/stdlib/envlock: the compiled source has the same bytes
+func_002F5CC0	__env_unlock	newlib	source	high	libc/stdlib/envlock: the compiled source has the same bytes
+func_002F5CC8	__sflags	newlib	source	high	libc/stdio/flags: the compiled source has the same bytes
+func_002F5D70	fread	newlib	source	high	libc/stdio/fread: the compiled source has the same bytes
+func_002F5E90	__sfvwrite	newlib	source	high	libc/stdio/fvwrite: the compiled source has the same bytes
+func_002F6268	_setlocale_r	newlib	source	high	libc/locale/locale: the compiled source has the same bytes
+func_002F62F0	_localeconv_r	newlib	source	high	libc/locale/locale: the compiled source has the same bytes
+func_002F6300	setlocale	newlib	source	high	libc/locale/locale: the compiled source has the same bytes
+func_002F6330	localeconv	newlib	source	high	libc/locale/locale: the compiled source has the same bytes
+func_002F6358	_lseek_r	newlib	source	high	libc/reent/lseekr: the compiled source has the same bytes
+func_002F63B8	_mbtowc_r	newlib	source	high	libc/stdlib/mbtowc_r: the compiled source has the same bytes
+func_002F63F8	_Balloc	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F64A0	_Bfree	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F64D0	_multadd	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F65E8	_s2b	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F6730	_hi0bits	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F67B8	_lo0bits	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F6878	_i2b	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F68B0	_multiply	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F6AE0	_pow5mult	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F6BE0	_lshift	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F6D58	__mcmp	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F6DC0	__mdiff	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F6F50	_ulp	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F6FE8	_b2d	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F7168	_d2b	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F72E8	_ratio	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F73A8	_mprec_log10	newlib	source	high	libc/stdlib/mprec: the compiled source has the same bytes
+func_002F7418	_read_r	newlib	source	high	libc/reent/readr: the compiled source has the same bytes
+func_002F7478	isinf	newlib	source	high	libm/math/s_isinf: the compiled source has the same bytes
+func_002F74C0	_strtoul_r	newlib	source	high	libc/stdlib/strtoul: the compiled source has the same bytes
+func_002F76E0	strtoul	newlib	source	high	libc/stdlib/strtoul: the compiled source has the same bytes
+func_002F7718	__submore	newlib	source	high	libc/stdio/ungetc: the compiled source has the same bytes
+func_002F7808	ungetc	newlib	source	high	libc/stdio/ungetc: the compiled source has the same bytes
+func_002F7990	_calloc_r	newlib	source	high	libc/stdlib/callocr: the compiled source has the same bytes
+func_002F7A50	_realloc_r	newlib	source	high	libc/stdlib/reallocr: the compiled source has the same bytes
 func_002F7FC0	RFU000_FullReset	scedb	bytes	high	libkernl; bytes match
 func_002F7FD0	ResetEE	scedb	bytes	high	libkernl; bytes match
 func_002F7FE0	SetGsCrt	scedb	bytes+calls	high	libkernl; called by name x2, bytes match

@@ -933,8 +933,8 @@ again:
                         g = &TkMn2GetSummonGrow()[e->b3];
                         r = MsSetSaveCommand(chr, e->h0, 1);
                         MsSaveItemUse(g->materialId, -g->amount);
-                        func_002EF240(g_TkMenuSummonLearnFmt, chr, e->h0, e->h0, r);
-                        func_002EF240(g_TkMenuSummonSnd102Msg);
+                        printf(g_TkMenuSummonLearnFmt, chr, e->h0, e->h0, r);
+                        printf(g_TkMenuSummonSnd102Msg);
                         SndSepPlaySimple(0x80000066);
                         TkMn2RefreshList(3);
                         s = 0x16;
@@ -1025,7 +1025,7 @@ again:
                 if (sel == 0) {
                     int idx = g_TkMenuSummonWindow2->selection;
                     MenuSummon_GrowStat(idx, TkMenuGetCurrentSummon());
-                    func_002EF240(g_TkMenuSummonSnd103Msg);
+                    printf(g_TkMenuSummonSnd103Msg);
                     SndSepPlaySimple(0x80000067);
                     MenuSummon_RefreshGrowMasks(TkMenuGetCurrentSummon());
                     *st = 0x1E;

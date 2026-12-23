@@ -1001,7 +1001,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
         Actor *a;
 
         g_AtelCurActorIndex = i;
-        func_002F0008(buf, g_AtelCtrlEventIniFmt, i, w->w20C);
+        sprintf(buf, g_AtelCtrlEventIniFmt, i, w->w20C);
         AtelPs2DebugString(buf);
         a = AtelGetBasicWork(g_AtelCurActorIndex);
         if (!(a->flags34.w & 0x10)) {
@@ -1023,7 +1023,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
         AtelClearPauseFlag();
         w->f210.b.b4 = 1;
     } else {
-        func_002F0008(buf, g_AtelCtrlEventInitFmt, w->w20C);
+        sprintf(buf, g_AtelCtrlEventInitFmt, w->w20C);
         EE_PROTO(int (*)(const char *), AtelPs2DebugString)(buf);
         w->w20C++;
     }

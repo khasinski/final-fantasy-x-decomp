@@ -50,7 +50,7 @@ void V6_RT0_FN_INIT(OvlR6Obj *o)
     o->vt50 = V6_RT0_VT50;
     s = V6_RT0_SLOTS;
     for (i = 0; i < 64; i++) {
-        func_002EF0D0(s, 0, sizeof(Slot80));
+        memset(s, 0, sizeof(Slot80));
         s->slotIndex = i;
         s++;
         V6_RT0_KEYS[i] = 0;
@@ -58,7 +58,7 @@ void V6_RT0_FN_INIT(OvlR6Obj *o)
     for (i = 63; i >= 0; i--) {
         V6_RT0_CFGS[i] = 0;
     }
-    func_002EF0D0(&V6_RT0_HEAP, 0, sizeof(HeapMgr));
+    memset(&V6_RT0_HEAP, 0, sizeof(HeapMgr));
     o->p0C = (char *)o + 0x21200;
 }
 #elif defined(V6_RT0_FN_INIT_DECL)

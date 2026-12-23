@@ -372,7 +372,7 @@ int Native_7045_btlDistTargetFrame(Actor *a, AtelOpState *b, ScriptCtx *c) {
     float f;
     MsGetChr(id);
     v = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, c), 0, 1);
-    f = func_002EC440(func_002EBF18(func_002ED038(MsGetChrTargetDist(v, 12)), 2.5));
+    f = dptofp(dpdiv(fptodp(MsGetChrTargetDist(v, 12)), 2.5));
     return f;
 }
 
@@ -434,7 +434,7 @@ int Native_7077_btlDistTargetFrameBall(Actor *a, AtelOpState *b, ScriptCtx *ctx)
     if (id != 0xFF) {
         f = MsGetMoveTargetDist(id, y, 0);
     }
-    f = func_002EC440(func_002EBBB0(func_002EBF18(func_002ED038(f), 20.0), 4.0));
+    f = dptofp(dpadd(dpdiv(fptodp(f), 20.0), 4.0));
     if (f > 20.0f) {
         f = 20.0f;
     }

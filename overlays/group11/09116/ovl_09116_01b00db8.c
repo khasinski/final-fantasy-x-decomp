@@ -111,7 +111,7 @@ void cone_breath_emit_cloud_step(void) {
         elem->motion.colorHold = (float)frame;
         shape_player_init(&elem->motion.animation, tex);
         elem->motion.startColor.rgba[2] = 0x60;
-        elem->motion.startColor.rgba[3] = (func_002EFD78() % 65) + 32;
+        elem->motion.startColor.rgba[3] = (rand() % 65) + 32;
         elem->motion.endColor.rgba[3] = 0;
         elem->colorDuration = 8;
         elem->scale = (op_random_p(1.0f) + 1.0f) * 0.3f;

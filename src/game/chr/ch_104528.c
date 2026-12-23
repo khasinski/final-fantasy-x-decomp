@@ -37,7 +37,7 @@ char *ch_create_chrname(int v)
     int k = (v >> 12) & 0xF;
     char *buf = g_ChrChrNameBuf;
 
-    func_002F0008(buf, g_ChrFmtNameTypeId, sg_getdbname(k), sg_getdbtype(k), v & 0xFFF);
+    sprintf(buf, g_ChrFmtNameTypeId, sg_getdbname(k), sg_getdbtype(k), v & 0xFFF);
     return buf;
 }
 
@@ -50,7 +50,7 @@ char *ch_create_name(int v)
         return g_ChrNameZeroString;
     }
     buf = g_ChrNameBuf;
-    func_002F0008(buf, g_ChrFmtTypeId, sg_getdbtype(k), v & 0xFFF);
+    sprintf(buf, g_ChrFmtTypeId, sg_getdbtype(k), v & 0xFFF);
     return buf;
 }
 

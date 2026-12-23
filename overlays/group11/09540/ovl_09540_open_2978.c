@@ -9,7 +9,7 @@ extern int D_01B01EB4;
 extern char D_01B03410[];
 
 int func_01B02FE0(char *, ...);
-int func_002EFD78(void);
+int rand(void);
 
 int kilika_port_smoke_vib_init(Slot80 *p)
 {
@@ -28,7 +28,7 @@ int kilika_port_smoke_vib_init(Slot80 *p)
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    s = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.0625f + 0.1875f;
+    s = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.0625f + 0.1875f;
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = s;
     p->pose.scale[3] = 1.0f;
     return 1;

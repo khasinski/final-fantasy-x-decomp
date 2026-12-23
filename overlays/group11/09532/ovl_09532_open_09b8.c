@@ -36,18 +36,18 @@ void luca_water_spawn_bubble(void *a0, void *a1, float *a2)
         return;
     }
     p->remaining = 0x10;
-    p->pos[0] = a2[0] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[1] = a2[1] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[2] = a2[2] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f;
+    p->pos[0] = a2[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[1] = a2[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[2] = a2[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
 }
 
 int luca_water_saha_bubble_init(void)
 {
     func_01B01380(D_01B01F80);
     D_01B008F0 = op_oef2_a_get(D_01B00508, 4, 0);
-    func_002EF0D0(&D_01B00900, 0, 0x30);
+    memset(&D_01B00900, 0, 0x30);
     D_01B00900.draw.color.word = 0x80808080;
     D_01B00900.draw.flags = 0x80;
     anim_particle_pool_init(&D_01B00940, D_01B00930, 1000);

@@ -12,6 +12,6 @@ void anim_particle_spawn(AnimatedParticle *p, ShapeAnimation *a)
 
 void anim_particle_reset(AnimatedParticle *p)
 {
-    func_002EF0D0(p, 0, sizeof(*p));
+    memset(p, 0, sizeof(*p));
     p->active = 0;
 }

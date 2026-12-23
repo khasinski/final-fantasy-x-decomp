@@ -663,7 +663,7 @@ void MsBattleSpecial(void)
         SP->f848 += 0.04;
         {
             Blk662D28 *q = SP;
-            q->f844 = (func_002E89C0(q->f848) + 1.0) * 3.0;
+            q->f844 = (sinf(q->f848) + 1.0) * 3.0;
         }
         {
             Blk662D28 *q = SP;
@@ -671,7 +671,7 @@ void MsBattleSpecial(void)
                 double tmp;
                 q->f85C--;
                 tmp = q->f844;
-                q->f844 = tmp + (func_002E8648(SP->f84C) + 1.0) * SP->f85C / SP->f860 * 0.0625;
+                q->f844 = tmp + (cosf(SP->f84C) + 1.0) * SP->f85C / SP->f860 * 0.0625;
             }
         }
         f21 = f22 / 100.0f;
@@ -708,7 +708,7 @@ void MsBattleSpecial(void)
         tr[3] = 1.0f;
         Yn_SeaSetPos(tr);
         Yn_SeaSetAng(&SP->f800);
-        Yn_SeaSetUvSpd(-func_002E89C0(SP->f804) * f23, -func_002E8648(SP->f804) * f23);
+        Yn_SeaSetUvSpd(-sinf(SP->f804) * f23, -cosf(SP->f804) * f23);
         SP->f864 = (float)(SP->f864 - f23 * 0.03);
         rot[0] = MsNearRag(0.0f, SP->f864);
         rot[1] = 0.0f;

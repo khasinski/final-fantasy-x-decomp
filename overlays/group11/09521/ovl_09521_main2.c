@@ -106,7 +106,7 @@ int besaid_splash_effect_init(int a0)
         func_01B1A378(D_01B1B0F8);
     }
     D_01B009C0 = op_oef2_a_get(D_01B00508, 4, 0);
-    func_002EF0D0(&D_01B009D0, 0, 0x30);
+    memset(&D_01B009D0, 0, 0x30);
     D_01B009D0.u.s.h02 = 0x80;
     D_01B009D0.u.s.w04 = 0x80808080;
     for (i = 0; i < 2; i++) {

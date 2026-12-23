@@ -72,12 +72,12 @@ void besaid_splash_spawn_droplet(void *a0, void *a1, float *a2)
     p->w34 = 0x19;
     p->w30 = 0x19;
     p->w38 = 2;
-    p->pos[0] = a2[0] + ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
-    p->pos[1] = a2[1] + ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
-    p->pos[2] = a2[2] + ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
-    p->vel[1] = (float)(func_002EFD78() & 0x7FFF) / 32767.0f;
-    p->f74 = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->f70 = (float)((double)((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.02);
+    p->pos[0] = a2[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
+    p->pos[1] = a2[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
+    p->pos[2] = a2[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 7.0f;
+    p->vel[1] = (float)(rand() & 0x7FFF) / 32767.0f;
+    p->f74 = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->f70 = (float)((double)((float)(rand() & 0x7FFF) / 32767.0f) * 0.02);
 }
 
 void besaid_splash_spawn_ball_spray(void *a0, void *a1, float *a2)
@@ -90,20 +90,20 @@ void besaid_splash_spawn_ball_spray(void *a0, void *a1, float *a2)
         return;
     }
     p->w34 = 3;
-    r = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.5f + 2.0f;
-    v[0] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    v[1] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    v[2] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    r = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.5f + 2.0f;
+    v[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    v[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    v[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
     v[3] = 1.0f;
     sceVu0Normalize(v, v);
     p->pos[0] = a2[0] + v[0] * r;
     p->pos[1] = a2[1] + v[1] * r;
     p->pos[2] = a2[2] + v[2] * r;
-    p->vel[0] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
-    p->vel[1] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
-    p->vel[2] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
-    p->f74 = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->f70 = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f + 0.3f) * (1.0f / 150.0f);
+    p->vel[0] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
+    p->vel[1] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
+    p->vel[2] = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.01f;
+    p->f74 = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->f70 = ((float)(rand() & 0x7FFF) / 32767.0f + 0.3f) * (1.0f / 150.0f);
     p->f84 = 1.0f / 3.0f;
 }
 

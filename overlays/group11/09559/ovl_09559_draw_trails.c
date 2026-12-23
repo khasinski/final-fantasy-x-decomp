@@ -15,7 +15,7 @@ typedef struct {
 
 extern Trail_09559 D_01B10B90[512];
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
-extern int func_002EC198(double, double);
+extern int dpcmp(double, double);
 extern void *op_shape_draw(void *, ShapeDraw *);
 
 /* Interpolate the xyz coordinates of two trail endpoints. */
@@ -59,7 +59,7 @@ void scene_line_trail_pool_draw(void)
                 depth[3][3] = projected[3][3];
                 op_shape_draw(trail->shape, &draw);
                 t += step;
-                if (func_002EC198(t, 1.0) > 0) t -= 1.0;
+                if (dpcmp(t, 1.0) > 0) t -= 1.0;
             }
         }
     }

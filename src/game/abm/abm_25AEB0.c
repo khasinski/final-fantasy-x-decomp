@@ -96,7 +96,7 @@ AbmMenuEntry *addMenuPrim(int slot, AbmRowLabel label, int arg)
     AbmMenuEntry *e;
 
     if (w->entryCount >= ABM_MENU_CAPACITY) {
-        func_002EF240(g_AbmapMenuPrimOverErrMsg, 64);
+        printf(g_AbmapMenuPrimOverErrMsg, 64);
         func_002EA328(0);
     } else {
         e = &w->entries[w->entryCount++];
@@ -975,7 +975,7 @@ void AbmapDrawNodeHalos(void)
     tbl = ((GlobalWork *)base)->visibleCells;
     rec = ((GlobalWork *)base)->ents;
     n = *(s16 *)(base + 2);
-    if (func_002EC198(func_002ED038(*(float *)(hi + 0x1340)), 0.5) >= 0) {
+    if (dpcmp(fptodp(*(float *)(hi + 0x1340)), 0.5) >= 0) {
         alpha = 0x80;
     } else if (*(float *)(hi + 0x1340) <= 0.375f) {
         alpha = 0;

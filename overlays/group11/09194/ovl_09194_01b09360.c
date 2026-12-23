@@ -7,16 +7,16 @@ extern void *D_01B00048;
 extern u8 D_01B00980[];
 extern u8 D_01B00A00[];
 extern TrailHeader D_01B17B90;
-extern u32 func_002ECF38(float);
+extern u32 fptoui(float);
 extern void EgoRing_get_spans(TrailQuery *);
 
 static inline u32 stripColor(float *base, float *delta, float sample, float opacity)
 {
-  u32 ra = func_002ECF38(base[0] + delta[0] * sample);
+  u32 ra = fptoui(base[0] + delta[0] * sample);
   u32 bg;
-  ra |= func_002ECF38(base[3] + (delta[3] * sample) * opacity) << 24;
-  bg = func_002ECF38(base[2] + delta[2] * sample) << 16;
-  bg |= func_002ECF38(base[1] + delta[1] * sample) << 8;
+  ra |= fptoui(base[3] + (delta[3] * sample) * opacity) << 24;
+  bg = fptoui(base[2] + delta[2] * sample) << 16;
+  bg |= fptoui(base[1] + delta[1] * sample) << 8;
   return ra | bg;
 }
 

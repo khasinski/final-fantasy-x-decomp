@@ -10,7 +10,7 @@ void effect_camera_track_step_table(CameraTrack *, float *);
 void effect_camera_track_step_table_eased(CameraTrack *, float *);
 void effect_camera_track_step_orbit(CameraTrack *, float *);
 void effect_camera_track_step_orbit_eased(CameraTrack *, float *);
-int func_002EF240(const char *, ...);
+int printf(const char *, ...);
 void effect_debug_error_screen(int, const char *, int);
 
 CameraTrack *effect_camera_get_track(SceneCamera *a0, int a1) {
@@ -40,7 +40,7 @@ void effect_camera_track_step_checked(CameraTrack *a0, float *a1) {
             effect_camera_track_step_orbit_eased(a0, a1);
             break;
         default:
-            func_002EF240(D_01B0B678, a0->mode);
+            printf(D_01B0B678, a0->mode);
             effect_debug_error_screen(14, D_01B0B4D0, 0x59C);
             break;
     }

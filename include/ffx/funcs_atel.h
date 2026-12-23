@@ -430,6 +430,6 @@ int SndGetStreamState(void);
 void SndMusicRead(u32 id);
 void SndMusicReplayPointSet(void);
 void SndMusicReplayPointClear(u32 id);
-long long func_002EAC30(long long a, long long b);
+long long __muldi3(long long a, long long b);
 
 #endif /* FFX_FUNCS_ATEL_H */

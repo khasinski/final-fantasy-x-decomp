@@ -64,7 +64,7 @@ R0Pkt *Ch_TextureUploadPktWrite(R0Pkt *pkt, ChrTextureUpload *t)
 
 void Sg_GsloadInitPacket(V0GsLoadPk *p, int dbw, int dpsm, int dsax, int dsay, int rrw, int rrh)
 {
-    func_002EF0D0(p, 0, sizeof(V0GsLoadPk));
+    memset(p, 0, sizeof(V0GsLoadPk));
     p->vif1 = 0x51000005;
     p->giftag.NLOOP = 4;
     p->giftag.EOP = 1;
@@ -350,7 +350,7 @@ void Ch_TextureSetup(Chr *chr)
     if ((parameters != 0) && ((u16) parameters->version >= 0x1029U))
     {
         work = user_malloc((parameters->linkCount * sizeof(ChrTextureInfo)) + (parameters->paletteCount * sizeof(ChrTextureUpload)) + (parameters->imageCount * sizeof(ChrTextureUpload)), 6, g_ChrTextureSrcFileName, 0x170);
-        func_002EF0D0(work, 0, Sg_MemGetSize(work));
+        memset(work, 0, Sg_MemGetSize(work));
         Sg_MemSetStr(work, g_ChrTextureMemLabel, -1);
         chr->work6E8 = work;
         Ch_TextureReMapping(chr);
@@ -412,7 +412,7 @@ void Ch_ClutMapping(Chr *chr, s32 copy)
             tbl[i].source = src;
             tbl[i].count = CHR_TEX_PALETTES(sub)[i].count;
             if (copy != 0) {
-                func_002EEF1C(tbl[i].copy - 0x20, src - 0x20, tbl[i].size);
+                memcpy(tbl[i].copy - 0x20, src - 0x20, tbl[i].size);
             }
             off = dataOff + tbl[i].size;
         }
@@ -442,7 +442,7 @@ void Ch_ClutCreate(Chr *chr)
         }
         Sg_MemSetAlign(0x40);
         chr->cluts = user_malloc(off, 6, g_ChrTextureSrcFileName, 0x1CA);
-        func_002F0008(name, g_ChrClutMemLabelFmt, chr->w04);
+        sprintf(name, g_ChrClutMemLabelFmt, chr->w04);
         Sg_MemSetStr(chr->cluts, (u8 *)name, -1);
         Ch_ClutMapping(chr, 1);
         Ch_ClutEnable(chr, 1);

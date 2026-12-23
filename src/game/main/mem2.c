@@ -35,7 +35,7 @@ void *SgRealloc(void *a, s32 b)
 
 char *Sg_StrDupD(const char *s)
 {
-    return func_002F072C(SgMallocD(func_002F0840(s) + 1), s);
+    return strcpy(SgMallocD(strlen(s) + 1), s);
 }
 
 void Sg_MemSetRtAddr(s32 a);
@@ -54,7 +54,7 @@ void Sg_MemFreeTmp(void *a)
 
 char *Sg_StrDup(const char *s)
 {
-    return func_002F072C(user_malloc(func_002F0840(s) + 1, 0xD, g_SgMemSrcPath, 0x99), s);
+    return strcpy(user_malloc(strlen(s) + 1, 0xD, g_SgMemSrcPath, 0x99), s);
 }
 
 sptr Sg_MemReallocTmp(sptr a, s32 b)

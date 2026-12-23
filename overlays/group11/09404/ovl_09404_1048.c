@@ -30,8 +30,8 @@ void mortar_smoke_puff_anime_task(W3Task *t)
     float rz;
     float sc;
 
-    rz = (float)func_002EFD78() * (1.0f / 2147483648.0f) * 360.0f;
-    sc = (float)func_002EFD78() * (1.0f / 2147483648.0f) * 0.2f + 0.2f;
+    rz = (float)rand() * (1.0f / 2147483648.0f) * 360.0f;
+    sc = (float)rand() * (1.0f / 2147483648.0f) * 0.2f + 0.2f;
     VU0_COPY_VEC_VF31(pos, D_01B01370->pos);
     o->pos[0] = pos[0];
     o->pos[1] = pos[1];

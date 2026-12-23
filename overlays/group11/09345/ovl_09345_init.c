@@ -8,7 +8,7 @@ extern int D_01B019B0[2];
 void rcefGetChrElemOff(int chr, int bone, float *out);
 float rcVec3fLength(Vec4 *v);
 void rcefGetChrMatrixOpt(int chr, int idx, float *out_mat);
-int func_002EFD78(void);
+int rand(void);
 
 void all_attack_ready_seq(W3Task *t);
 
@@ -18,7 +18,7 @@ void all_attack_ready_seq(W3Task *t);
     __asm__ volatile("lqc2 $vf31, 0(%1)\n\tqmtc2 %2, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
                      : : "r"(d), "r"(s), "r"(bits) : "memory")
 
-#define RAND_SCALE() ((float)func_002EFD78() * 4.6566128730773926e-10f * 0.4f + 1.0f)
+#define RAND_SCALE() ((float)rand() * 4.6566128730773926e-10f * 0.4f + 1.0f)
 
 void all_attack_init_targets_seq(W3Task *t)
 {

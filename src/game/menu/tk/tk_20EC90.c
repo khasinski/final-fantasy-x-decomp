@@ -300,7 +300,7 @@ float MenuScene_KeyEase(u16 mode, int elapsed, int duration)
             if (t < 0.0f) {
                 t = 0.0f;
             }
-            t = func_002E8648(t) + 1.0f;
+            t = cosf(t) + 1.0f;
             t *= 0.5f;
             break;
         }
@@ -598,7 +598,7 @@ int TkMenuGetSceneHandle(int a, const char *name)
         p = (s32 *)((u8 *)p + (uptr)root);
         for (n = *p++; n != 0; n--, p += sizeof(MenuScene) / sizeof(*p)) {
             MenuScene *scene = (MenuScene *)p;
-            if (func_002F05E8((u8 *)root + scene->nameOffset, name) == 0) {
+            if (strcmp((u8 *)root + scene->nameOffset, name) == 0) {
                 return (u8 *)scene - (u8 *)root;
             }
         }
@@ -665,7 +665,7 @@ int TkMenuGetParamHandle(int a, const char *name)
         p = (u32 *)((u8 *)p + (uptr)root);
         for (n = *p++; n != 0; n--) {
             w = ((MenuParameter *)p)->nameAndCount;
-            if (func_002F05E8((u8 *)root + (w & 0xFFFFFF), name) == 0) {
+            if (strcmp((u8 *)root + (w & 0xFFFFFF), name) == 0) {
                 return (u8 *)p - (u8 *)root;
             }
             step = (w >> 24) + 1;

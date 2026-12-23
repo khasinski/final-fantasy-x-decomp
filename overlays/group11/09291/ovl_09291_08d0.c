@@ -83,7 +83,7 @@ s32 hundred_thorns_scene_init(void)
             sub = &D_01B06450[i][j];
             effect_sound_seq_init(sub, D_01B0BEC0, D_01B00468);
             ctx->attachment = sub;
-            delay += 8 + (func_002EFD78() % 4);
+            delay += 8 + (rand() % 4);
         }
     }
 

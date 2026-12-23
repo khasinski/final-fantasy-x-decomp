@@ -184,11 +184,11 @@ void scene_camera_debug_print_edit(void)
         c->screenDepth -= 10.0f;
     }
     if (pad1_t & 0x80) {
-        func_002EF240(D_01B0AEB8, c->frame);
-        func_002EF240(D_01B0AEC8, (double)c->pitch, (double)c->yaw, (double)c->roll);
-        func_002EF240(D_01B0AEE0, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
-        func_002EF240(D_01B0AEF8, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
-        func_002EF240(D_01B0AF10, (double)c->dist, (double)c->screenDepth);
+        printf(D_01B0AEB8, c->frame);
+        printf(D_01B0AEC8, (double)c->pitch, (double)c->yaw, (double)c->roll);
+        printf(D_01B0AEE0, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
+        printf(D_01B0AEF8, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
+        printf(D_01B0AF10, (double)c->dist, (double)c->screenDepth);
     } else if (pad1_t & 0x8) {
         if (D_01B0C0E0 >= 0) {
             D_01B0C0E0--;
@@ -203,7 +203,7 @@ void scene_camera_debug_print_edit(void)
     }
     sceVu0SubVector(delta, c->ref, c->eye);
     fptodp(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
-    c->dist = (float)func_002E9290((double)(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]));
+    c->dist = (float)sqrt((double)(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]));
     op_num(D_01B0AF28, (double)c->pitch, (double)c->yaw, (double)c->roll);
     op_num(D_01B0AF38, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
     op_num(D_01B0AF48, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);

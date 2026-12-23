@@ -43,7 +43,7 @@ void pppFpPointLight(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
         if (size == 0.0f) {
             size = 2.0f;
         }
-        EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, func_002ED038(size));
+        EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
     }
     g_pppFpPointLightMask |= 1 << k->b8;
     g_pppFpPointLightNext++;
@@ -96,7 +96,7 @@ void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
             pz = pt->z + z;
             if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
                 Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
-                EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, func_002ED038(size));
+                EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
             }
             g_pppFpPointLightNext++;
         }
@@ -152,7 +152,7 @@ void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
             pz = pt->z * scl[2] + z;
             if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
                 Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
-                EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, func_002ED038(size));
+                EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
             }
             g_pppFpPointLightNext++;
         }
@@ -211,7 +211,7 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             pz = pt->z + z;
             if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
                 Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
-                EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, func_002ED038(size));
+                EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
             }
             g_pppFpPointLightNext++;
         }
@@ -271,7 +271,7 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             pz = pt->z * scl[2] + z;
             if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
                 Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
-                EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, func_002ED038(size));
+                EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
             }
             g_pppFpPointLightNext++;
         }

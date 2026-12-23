@@ -87,7 +87,7 @@ void hellbiter_bite_strike_task(Task09393 *t)
         func_01B01CA0(tgt, (u8 *)w->unk19E0 + slot4, 3);
 
         vec[1] = 0.0f;
-        flip = func_002EFD78() & 1;
+        flip = rand() & 1;
         if (flip == 0) {
             float a = vec[1] + 3.1415927f;
             if (a > 3.1415927f) {

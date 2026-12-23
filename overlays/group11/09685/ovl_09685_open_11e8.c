@@ -68,15 +68,15 @@ void jecht_shot_trail_spawn_particle(void *a0, void *a1, float *pos)
     p->w34 = 0x10;
     p->w30 = 0x10;
     p->w38 = 0xC;
-    p->x = pos[0] + ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->y = pos[1] + ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->z = pos[2] + ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->vx = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->vy = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->vz = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->f74 = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->f70 = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f;
-    f = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f;
+    p->x = pos[0] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->y = pos[1] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->z = pos[2] + ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->vx = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->vy = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->vz = ((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
+    p->f74 = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->f70 = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
+    f = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
     p->c90 = 0x62;
     p->c94 = 0x74;
     p->c98 = 0xBA;
@@ -97,7 +97,7 @@ int jecht_shot_trail_init(void)
         func_01B02940(D_01B043C0);
     }
     D_01B00DB0 = op_oef2_a_get(D_01B00470, 4, 0);
-    func_002EF0D0(&D_01B00DC0, 0, 0x30);
+    memset(&D_01B00DC0, 0, 0x30);
     D_01B00DC0.h02 = 0x80;
     D_01B00DC0.w04 = 0x80808080;
     anim_particle_pool_init(D_01B00E00, D_01B00DF0, 0x64);

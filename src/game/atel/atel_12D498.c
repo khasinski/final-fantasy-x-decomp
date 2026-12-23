@@ -160,7 +160,7 @@ int Native_00f8_DebugVarMemset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     void *o = AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx));
 
     if (TkIsDebug()) {
-        func_002EF0D0(o, c, n);
+        memset(o, c, n);
     }
     return n;
 }

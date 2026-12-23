@@ -27,7 +27,7 @@ extern void sceVu0ApplyMatrix(float *, float *, float *), sceVu0MulMatrix(float 
 extern int *GET_RESOURCE(void *, int);
 extern void GET_ANGLES(float *, float *, float *);
 extern float op_random(float), op_random_p(float);
-extern int func_002EFD78(void);
+extern int rand(void);
 extern void INIT_RENDER(void *, int, float *);
 extern void UPDATE_SPLINES(void), QUEUE_UPDATE(u8 *);
 extern u8 *CREATE_UPDATE(void (*)(void));
@@ -137,7 +137,7 @@ void INIT_SPLINES(void) {
 
 #ifndef SPLINE_HEIGHT_JITTER
 #endif
-        frames = func_002EFD78() % 6 + 20;
+        frames = rand() % 6 + 20;
         body->duration = frames;
         body->remaining = frames;
         INIT_RENDER(s->body.render, resource, start);

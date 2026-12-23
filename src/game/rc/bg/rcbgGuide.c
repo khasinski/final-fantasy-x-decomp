@@ -298,7 +298,7 @@ void rcbgGuideDelete(void *p) {
 void rcbgGuideInit(void *p) {
     GuideMap *o = p;
 
-    func_002EF0D0(o, 0, sizeof(*o));
+    memset(o, 0, sizeof(*o));
     o->f6C = 350.0f;
     g_GuideFlags |= 0x100;
     Guide_FadeOff();

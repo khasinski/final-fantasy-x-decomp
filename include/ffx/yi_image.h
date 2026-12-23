@@ -92,7 +92,7 @@ extern char *g_rcbgChunkTags[]; /* NULL-terminated chunk tag table */
 extern char g_RcbgMainSrcFileName[]; /* "rcbgMain.c" */
 extern char g_RcbgMainErrorFmt[]; /* "Error in %s, line %d: " */
 extern char g_RcbgBinHeaderErrorMsg[]; /* "Bin Data: Header Error" */
-int func_002F0A58(const char *a, const char *b, unsigned n); /* newlib strncmp (as called by _findenv_r) */
+int strncmp(const char *a, const char *b, unsigned n); /* newlib strncmp (as called by _findenv_r) */
 int rcbgChkId(char *tag);
 void rcdtParseSet(W3Reader *cs, W3Pair *p);
 W3Pair *rcdtChunkNew(void);
@@ -176,7 +176,7 @@ int strcasecmp(const char *a, const char *b); /* newlib strcasecmp (tolower comp
 void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file);
 void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file);
 int rcdtChunkLoadFromFile(W3Pair *p, char *file);
-char *func_002F0DD0(char *s, int c); /* newlib strrchr */
+char *strrchr(char *s, int c); /* newlib strrchr */
 void yiStrToLower(char *s);
 void rcdtRsdLoad_LoadPly(RsdData *d, char *file);
 void rcdtRsdLoad_LoadMat(RsdData *d, char *file);
@@ -307,9 +307,9 @@ extern char g_RcDumpTex0TextureFmt[], g_RcDumpTex0ClutFmt[], g_RcdtRsdDumpBeginM
 extern char g_RcbgOmdDumpHeaderMsg[], g_RcbgOmdDumpFlagFmt[], g_RcbgOmdDumpAddrsFmt[], g_RcbgOmdDumpCountsFmt[], g_RcbgOmdDumpAlphaFmt[], g_RcbgOmdDumpReservedFmt[], g_RcbgOmdDumpVnaFmt[], g_RcbgOmdDumpPrimHeaderMsg[];
 extern char g_RcbgOmdDumpPrimTypeFmt[], g_RcbgOmdDumpPrimCountFmt[], g_RcbgOmdDumpPrimTexFmt[], g_RcbgOmdDumpPrimTex0Fmt[], g_RcbgOmdDumpEndMsg[], g_RcFopenModeWriteText[];
 extern W11File *g_RcBBoxDumpFile;
-W11File *func_002ED670(const char *file, const char *mode); /* fopen */
+W11File *fopen(const char *file, const char *mode); /* fopen */
 struct W11File;
-int func_002ED128(struct W11File *fp);
+int fclose(struct W11File *fp);
 /* GIF packet helpers of c_1921B8 (R2Pkt = DMA packet being built) */
 typedef struct R2DbgWork { u8 pad0[0x174]; char dir[1]; } R2DbgWork; /* DEBT(NAME): only the members used so far */
 void rcPacketDataInit(R2Pkt *pkt);

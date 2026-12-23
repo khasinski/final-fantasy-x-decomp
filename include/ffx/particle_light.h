@@ -363,7 +363,7 @@ void KeVu0SubVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
 void KeVu0AddVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
 void sceVu0ScaleVector(void *dst, void *v, float s);
 /* ---- KeBornPtAtan2 ---- */
-double func_002E76D0(double x); /* newlib libm atan (s_atan.c) */
+double atan(double x); /* newlib libm atan (s_atan.c) */
 
 /* ---- pppKeLnsLpDraw ---- */
 typedef struct ParticleLensMessage {

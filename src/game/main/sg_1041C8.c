@@ -25,8 +25,8 @@ s32 Sg_RegSetValue(int i, int v)
 
 void Sg_RegSetString(int idx, char *str)
 {
-    if ((u32)func_002F0840(str) < g_SgRegTable[idx].kind) {
-        func_002F072C((char *)g_SgRegBytes + g_SgRegTable[idx].off, str);
+    if ((u32)strlen(str) < g_SgRegTable[idx].kind) {
+        strcpy((char *)g_SgRegBytes + g_SgRegTable[idx].off, str);
         g_SgRegDirty = 1;
     }
 }
@@ -53,7 +53,7 @@ int Sg_RegGetValue(int i, int def)
 void Sg_RegUploadVram(void) {
     GsLoadImage sp;
     if ((g_SgRegBytes[0] != 0x29) || (g_SgRegBytes[1] != 0xFF)) {
-        CALL_func_002ED0E0_INT(g_SgRegBytes, 0x400);
+        CALL_bzero_INT(g_SgRegBytes, 0x400);
         g_SgRegBytes[0] = 0x29;
         g_SgRegBytes[1] = 0xFFU;
     }

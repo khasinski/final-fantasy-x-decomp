@@ -1513,7 +1513,7 @@ void TkMenuStart(int a)
         return;
     }
     TkMn2InitWork();
-    func_002EF0D0((void *)0x1B00000, 0, 0x500000);
+    memset((void *)0x1B00000, 0, 0x500000);
     TkMn2GetMainPos();
     TkMenuDrawShadeRatioDiff(0);
     TkMenuSetDrawShadeRatioStep(0);

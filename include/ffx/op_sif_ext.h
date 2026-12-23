@@ -49,7 +49,7 @@ void FFXSetVideoMode(int a);
 u32 sceDmaPause(volatile u32 *p);
 
 /* ---- #98 c_2E9828 ---- */
-double func_002EA450(s64 u);
+double __floatdidf(s64 u);
 
 /* ---- #99 c_2F8FC8 ---- */
 extern u8 g_Deci2OpenWork[];

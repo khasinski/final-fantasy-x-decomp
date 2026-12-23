@@ -35,22 +35,22 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale)
             D_01B005C6 = 0;
         }
         if (D_01B005C6 == 0) {
-            func_002EF240(D_01B02390);
+            printf(D_01B02390);
         } else if (D_01B005C6 == 1) {
-            func_002EF240(D_01B023A0);
+            printf(D_01B023A0);
         } else if (D_01B005C6 == 2) {
-            func_002EF240(D_01B023B0);
+            printf(D_01B023B0);
         }
     }
     if (D_01B005C4 & 0x10) {
         if (pos != 0) {
-            func_002EF240(D_01B023C0, pos[0], pos[1], pos[2], pos[3]);
+            printf(D_01B023C0, pos[0], pos[1], pos[2], pos[3]);
         }
         if (rot != 0) {
-            func_002EF240(D_01B023D8, rot[0], rot[1], rot[2], rot[3]);
+            printf(D_01B023D8, rot[0], rot[1], rot[2], rot[3]);
         }
         if (scale != 0) {
-            func_002EF240(D_01B023F0, scale[0], scale[1], scale[2], scale[3]);
+            printf(D_01B023F0, scale[0], scale[1], scale[2], scale[3]);
         }
     }
     if (D_01B005C0 & 0x8) {

@@ -105,7 +105,7 @@ s32 Ch_DataRead(s32 id)
         return -1;
     }
     mem = user_mallocTail(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x60);
-    func_002F0008(buf, g_ChrDataMemLabelFmt, ch_create_section(id), ch_create_name(id));
+    sprintf(buf, g_ChrDataMemLabelFmt, ch_create_section(id), ch_create_name(id));
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     req.kind = 1;
     req.key = id;
@@ -153,7 +153,7 @@ s32 Ch_MgrpRead(int id, int grp)
         return -1;
     }
     mem = user_mallocTail(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x8B);
-    func_002F0008(buf, g_ChrMgrpMemLabelFmt, ch_create_chrname(id), grp);
+    sprintf(buf, g_ChrMgrpMemLabelFmt, ch_create_chrname(id), grp);
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     Sg_MemSetType(mem, 3);
     req.kind = 2;
@@ -192,7 +192,7 @@ void *Ch_RomReadEventMGRP(int file, int x)
     }
     Sg_MemSetAlign(0x40);
     mem = user_malloc(size, 6, g_ChrRomReadSrcFileName, 0xB0);
-    func_002F0008(buf, g_ChrEventMgrpMemLabelFmt, x);
+    sprintf(buf, g_ChrEventMgrpMemLabelFmt, x);
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     Sg_MemSetType(mem, 3);
     req.key = x;

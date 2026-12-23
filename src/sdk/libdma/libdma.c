@@ -36,7 +36,7 @@ static inline void dmaStopOnTimeout(DmaChannel *channel)
     DmaControl updated;
     DmaControl current;
 
-    func_002EF240(g_SceDmaSyncTimeoutMsg);
+    printf(g_SceDmaSyncTimeoutMsg);
     current.word = channel->chcr.word;
     if (dmaActive(&current)) {
         do {

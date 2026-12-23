@@ -708,7 +708,7 @@ void TkMn2DrawKickPacketBody(int a)
     if ((uptr)g_TkMn2DrawCursor < 0x2000000) {
         TkMn2SendDmaVif1(g_TkMn2DrawBase);
     } else {
-        func_002EF240(g_TkMn2PacketOverMsg);
+        printf(g_TkMn2PacketOverMsg);
     }
     TkMn2DrawInitPacket();
 }

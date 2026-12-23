@@ -266,13 +266,13 @@ void TkParseStartMapText(u8 *s)
                 *p = '\0';
                 switch (col) {
                 case 0:
-                    func_002F072C(name, tok);
+                    strcpy(name, tok);
                     break;
                 case 1:
-                    val1 = func_002ED098(tok);
+                    val1 = atoi(tok);
                     break;
                 case 2:
-                    val2 = func_002ED098(tok);
+                    val2 = atoi(tok);
                     break;
                 }
                 col++;
@@ -281,7 +281,7 @@ void TkParseStartMapText(u8 *s)
             tok[0] = '\0';
             if (c == '\r' || c == '\n' || c == 0x1A || c == '\0') {
                 if (active) {
-                    if (func_002F05E8(name, Sg_GetUserName()) == 0) {
+                    if (strcmp(name, Sg_GetUserName()) == 0) {
                         if (val1 >= 0) {
                             TkSetLocalStartMapIndex(val1, val2);
                         }
@@ -319,7 +319,7 @@ void TkLoadStartMapFile(void)
         int capacity = size + 4;
         u8 *buffer = TkMalloc(capacity);
 
-        func_002EF0D0(buffer, 0, capacity);
+        memset(buffer, 0, capacity);
         func_20585B8(handle, buffer, size);
         func_2058698(handle);
         TkParseStartMapText(buffer);
@@ -735,9 +735,9 @@ void TkInitStartMap(void)
         DiscInfo125638 info = g_TkDemoDiscInfo;
 
         if (g_FFXPcFlag == 0) {
-            func_002EF240(g_TkDiscInfoDebugFmt0, info.a[0]);
-            func_002EF240(g_TkDiscInfoDebugFmt1, info.a[1]);
-            func_002EF240(g_TkDiscInfoDebugFmt2, info.a[2]);
+            printf(g_TkDiscInfoDebugFmt0, info.a[0]);
+            printf(g_TkDiscInfoDebugFmt1, info.a[1]);
+            printf(g_TkDiscInfoDebugFmt2, info.a[2]);
             file_offset_get(info.a);
         }
     }
@@ -1046,7 +1046,7 @@ void TkInit(void)
     TkOpenControler(1, 0);
     TkInitMc();
     TkSyncV(2);
-    func_002EF0D0(TkGetFFXCofingAdrs(), 0, 0x40);
+    memset(TkGetFFXCofingAdrs(), 0, 0x40);
     {
         u8 *c = TkGetFFXCofingAdrs();
         u8 hdd = D_005661F4;

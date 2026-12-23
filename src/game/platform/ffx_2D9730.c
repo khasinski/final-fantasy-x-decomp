@@ -71,7 +71,7 @@ void FFXSetVideoMode(int a)
         SndSetCycleMode(1);
         break;
     }
-    func_002EF240(g_FfxVideoModeFmt, (s8)D_00567EB1);
+    printf(g_FfxVideoModeFmt, (s8)D_00567EB1);
 }
 
 int FFXGetVideoMode(void)

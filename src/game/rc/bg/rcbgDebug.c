@@ -91,7 +91,7 @@ void rcbgFpLoadSub(void) {
     W3Pair *temp_4;
 
     rcPrint(g_RcbgFpLoadStartMsg);
-    func_002F0008(sp, g_RcbgFpDataPathFmt, AtelGetNowEventJumpMapNo());
+    sprintf(sp, g_RcbgFpDataPathFmt, AtelGetNowEventJumpMapNo());
     temp_4 = g_pMainWork->buf10;
     if (temp_4 != 0) {
         rcdtChunkDelete(temp_4);
@@ -171,7 +171,7 @@ void rcReloadMapObjects(void)
     W3Pair *chunk;
 
     if (func_2025BF0(AtelGetNowEventJumpMapNo(), buf) != 0) {
-        func_002F0008(sp, g_RcbgMapObjDataPathFmt, buf[0], buf[1], buf[2], buf[3], buf);
+        sprintf(sp, g_RcbgMapObjDataPathFmt, buf[0], buf[1], buf[2], buf[3], buf);
         if (g_pMainWork->buf14 != 0) {
             rcPrint(g_RcbgDebugAssertFmt, g_RcbgAssertChunkGuideNull, g_RcbgDebugSrcFileName, 0x93);
         }
@@ -279,7 +279,7 @@ void rcbgGuideMarker(R2Pkt *pkt, void *item)
     Ch_GetRootGlobalMatrix(item, mtx);
     rcbgScaleMatrix100((float *)mtx);
     r = Ch_GetThicknessBtl(item) * 10.0f;
-    func_002EF0D0(verts, 0, sizeof(verts));
+    memset(verts, 0, sizeof(verts));
     {
         u32 *ap = angs.a;
         DbgVec4 *v = verts;
@@ -716,7 +716,7 @@ float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, flo
             flag = pool->i104;
         }
     }
-    t = func_002E8AB0(fov * 0.5f * (3.14159265f / 180.0f));
+    t = tanf(fov * 0.5f * (3.14159265f / 180.0f));
     d = 512.0f / ((scr->f1C + scr->f1C) * t);
     dy = d * (7.0f / 6.0f);
     if (flag != 0) {
@@ -888,7 +888,7 @@ struct GuideSrc *rcbgIDLoad(void)
     struct GuideSrc *ptr;
 
     ptr = 0;
-    func_002F0008(path, g_RcbgMapIdPathFmt, R2_DBGWORK_FULL->dir);
+    sprintf(path, g_RcbgMapIdPathFmt, R2_DBGWORK_FULL->dir);
     fd = sceOpen(path, 1);
     if (fd >= 0) {
         size = sceLseek(fd, 0, 2);
@@ -904,7 +904,7 @@ struct GuideSrc *rcbgIDLoad(void)
 
 void rcbgLayerInit(W3Voice *v)
 {
-    func_002EF0D0(v, 0, 0xC0);
+    memset(v, 0, 0xC0);
     rcbgAnimeInit(&v->sub90);
     rcbgPalInit(&v->palette);
     v->i2C = v->i30 = 0x100;
@@ -964,7 +964,7 @@ void rcbgLayerMoveProc(W3Voice *v)
     }
 }
 
-u64 func_002EA358(float x);
+u64 __fixunssfdi(float x);
 
 void rcbgLayerDrawUpload(W3Voice *v, W3Pool *pool, float *rect);
 void rcbgLayerDrawResident(W3Voice *v, W3Pool *pool, float *rect);
@@ -1080,11 +1080,11 @@ void rcbgLayerDrawUpload(W3Voice *v, W3Pool *pool, float *rect)
     clamp = (u64)minu << 4;
     {
         float h = rect[7];
-        clamp |= func_002EA358(rect[5] + h - 1.0f) << 34;
+        clamp |= __fixunssfdi(rect[5] + h - 1.0f) << 34;
     }
     {
         float w = rect[6];
-        u64 t = func_002EA358(rect[4] + w - 1.0f);
+        u64 t = __fixunssfdi(rect[4] + w - 1.0f);
         u64 ten = 0xA;
         t = (t << 14) | ten;
         clamp |= t;
@@ -1162,21 +1162,21 @@ void rcbgLayerDrawResident(W3Voice *v, W3Pool *pool, float *rect)
     q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
     q->d.hi = 1;
     q++;
-    clamp = func_002EA358(rect[4]) << 4;
+    clamp = __fixunssfdi(rect[4]) << 4;
     {
         float h = rect[3];
-        clamp |= func_002EA358(rect[5] + h - 1.0f) << 34;
+        clamp |= __fixunssfdi(rect[5] + h - 1.0f) << 34;
     }
     {
         float w = rect[2];
-        u64 t = func_002EA358(rect[4] + w - 1.0f) << 14;
+        u64 t = __fixunssfdi(rect[4] + w - 1.0f) << 14;
         u64 ten = 0xA;
         float v5;
         v5 = rect[5];
         __asm__("" :  : "f"(v5));
         t |= ten;
         clamp |= t;
-        clamp |= func_002EA358(v5) << 24;
+        clamp |= __fixunssfdi(v5) << 24;
     }
     q->d.lo = clamp;
     q->d.hi = 8;
@@ -1227,8 +1227,8 @@ R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, fl
     fv[2] = fv[3] = 0.0f;
     iv[3] = 0;
     iv[2] = 0;
-    c = func_002E8648(ang);
-    s = func_002E89C0(ang);
+    c = cosf(ang);
+    s = sinf(ang);
     {
         float r2 = sx / sy;
         float r1 = sy / sx;
@@ -1369,8 +1369,8 @@ R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, fl
     fv[2] = fv[3] = 0.0f;
     iv[3] = 0;
     iv[2] = 0;
-    c = func_002E8648(ang);
-    s = func_002E89C0(ang);
+    c = cosf(ang);
+    s = sinf(ang);
     {
         float r2 = sx / sy;
         float r1 = sy / sx;

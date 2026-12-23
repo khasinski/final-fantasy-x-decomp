@@ -17,7 +17,7 @@ void Ch_Check(const char *file, s32 line)
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && p->hdr->h06 == 0) {
-            func_002F0008(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->w04, file, line);
+            sprintf(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->w04, file, line);
         }
     }
 }
@@ -64,8 +64,8 @@ void Ch_InitCircleTable(void)
 
     for (i = 0; i < 13; i++) {
         a = (float)i * (3.141592f * 2.0f) / 12.0f;
-        g_ChrCircleCos[i] = func_002E8648(a);
-        g_ChrCircleSin[i] = func_002E89C0(a);
+        g_ChrCircleCos[i] = cosf(a);
+        g_ChrCircleSin[i] = sinf(a);
     }
 }
 
@@ -185,7 +185,7 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
 }
 
 extern float g_ChrWorldToScreen[4][4];
-double func_002EBC70(double, double);
+double dpmul(double, double);
 
 void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
 {
@@ -205,7 +205,7 @@ void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
     frame.matrix[3][1] = chr->f178;
     frame.matrix[3][2] = chr->v6A0.value.z;
     sceVu0MulMatrix(matrix, g_ChrWorldToScreen, frame.matrix);
-    radius = func_002EC440(func_002EBC70(func_002ED038(chr->f4F0), 1.3));
+    radius = dptofp(dpmul(fptodp(chr->f4F0), 1.3));
     if (chr->h00 == 7 || chr->h00 == 0x6B) {
         radius = 3.9f;
     }
@@ -1115,7 +1115,7 @@ int Sg_ClothStep(Chr *chr);
 void Ch_PLightCalc(Chr *chr);
 void *Ch_DrawBuildSetupPacket(void *p);
 void *Ch_TextureSendSpecular(void *p);
-void func_002EF340(void *base, s32 nmemb, s32 size, s32 (*compar)(Chr **, Chr **));
+void qsort(void *base, s32 nmemb, s32 size, s32 (*compar)(Chr **, Chr **));
 
 void Ch_DrawMain(void)
 {
@@ -1231,7 +1231,7 @@ void Ch_DrawMain(void)
         goto end; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
 
-    func_002EF340(list, count, 4, Ch_CompareDrawOrder);
+    qsort(list, count, 4, Ch_CompareDrawOrder);
     for (i = 0; i < count - 1; i++) {
         ((Chr *)list[i])->drawNext = list[i + 1];
     }

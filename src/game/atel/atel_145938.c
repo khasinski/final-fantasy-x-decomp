@@ -228,7 +228,7 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
         {
             if (actor->flags38.raw & 0x1000)
             {
-                func_002EF240(g_AtelForceDisableHideFmt, actor->id);
+                printf(g_AtelForceDisableHideFmt, actor->id);
                 Ch_SetHideEvent(actor->character, 0);
                 Atel_SetElemsHideEventShadowOff(actor, 0);
             }
@@ -441,7 +441,7 @@ void AtelEventRemoveForBattle(int v)
     Yn_BattleBegin();
     Yn_GuideMapSetDispProg(0);
     g_AtelBattleDrawMask = yiGetDrawMask();
-    func_002EF0D0(&g_AtelBattleFieldParticles, 0, sizeof(g_AtelBattleFieldParticles));
+    memset(&g_AtelBattleFieldParticles, 0, sizeof(g_AtelBattleFieldParticles));
     pppFpSaveStat(&g_AtelBattleFieldParticles);
     Atel_SaveLights();
     g_AtelBattleGuideMapNo = Yn_GuideMapGetMapNo();

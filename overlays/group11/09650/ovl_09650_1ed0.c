@@ -93,7 +93,7 @@ void diamond_dust_ice_shards_init(void)
                 *(float *)(s0 + 0x4) = 0.0f;
                 *(float *)(s0 + 0x8) = (float)v->z;
                 *(float *)(s0 + 0xC) = 1.0f;
-                *(s32 *)(s0 + 0xAC) = (s32)(((*(float *)(s0 + 0x8) - min_z) / span_z) * 10.0f) + (func_002EFD78() % 3);
+                *(s32 *)(s0 + 0xAC) = (s32)(((*(float *)(s0 + 0x8) - min_z) / span_z) * 10.0f) + (rand() % 3);
                 sceVu0ApplyMatrix((float *)s0, mtx0, (float *)s0);
                 vec3_dir_to_pitch_yaw(vecA0, vec90, (float *)s0);
                 sceVu0UnitMatrix(mtx40);
@@ -117,9 +117,9 @@ void diamond_dust_ice_shards_init(void)
                 *(float *)(s0 + 0x94) = op_random_p(1.0f) + 1.0f;
                 *(float *)(s0 + 0x98) = op_random(0.01f);
                 *(float *)(s0 + 0x9C) = op_random(0.01f);
-                *(s32 *)(s0 + 0xB8) = (func_002EFD78() % 17) + 0x40;
-                *(s32 *)(s0 + 0xBC) = (func_002EFD78() % 17) + 0x20;
-                *(s32 *)(s0 + 0xC0) = func_002EFD78() % 3;
+                *(s32 *)(s0 + 0xB8) = (rand() % 17) + 0x40;
+                *(s32 *)(s0 + 0xBC) = (rand() % 17) + 0x20;
+                *(s32 *)(s0 + 0xC0) = rand() % 3;
                 switch (*(s32 *)(s0 + 0xC0)) {
                 case 0:
                     *(float *)(s0 + 0x80) = (op_random(0.5f) + 1.0f) * 0.02f * 1.5f;
@@ -142,10 +142,10 @@ void diamond_dust_ice_shards_init(void)
                 *(float *)(s0 + 0x44) = op_random_p(0.1f) * 1.5f + 0.01f;
                 *(float *)(s0 + 0x48) = 0.0f;
                 *(float *)(s0 + 0x4C) = 0.0f;
-                if ((func_002EFD78() & 1) == 0) {
+                if ((rand() & 1) == 0) {
                     *(float *)(s0 + 0x40) = -*(float *)(s0 + 0x40);
                 }
-                if ((func_002EFD78() & 1) == 0) {
+                if ((rand() & 1) == 0) {
                     *(float *)(s0 + 0x44) = -*(float *)(s0 + 0x44);
                 }
                 *(float *)(s0 + 0x50) = *(float *)(s0 + 0x40) * -0.005f * 1.5f;
@@ -160,9 +160,9 @@ void diamond_dust_ice_shards_init(void)
                 *(float *)(s0 + 0x34) = *(float *)(s0 + 0x24) * -0.012f * 1.5f;
                 *(float *)(s0 + 0x38) = *(float *)(s0 + 0x28) * -0.006f * 1.5f;
                 *(float *)(s0 + 0x3C) = 1.0f;
-                *(s32 *)(s0 + 0xC4) = func_002EFD78() % 17;
-                *(s32 *)(s0 + 0xA8) = (func_002EFD78() % 21) + 45;
-                r = (func_002EFD78() % 11) + 20;
+                *(s32 *)(s0 + 0xC4) = rand() % 17;
+                *(s32 *)(s0 + 0xA8) = (rand() % 21) + 45;
+                r = (rand() % 11) + 20;
                 {
                     s32 sum = *(s32 *)(s0 + 0xA8) + r;
                     *(s32 *)(s0 + 0xA0) = r;

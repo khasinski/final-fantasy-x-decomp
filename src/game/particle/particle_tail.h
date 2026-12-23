@@ -143,7 +143,7 @@ static inline void tailReset(TailStorage *w, int randomize)
     w->trail.unk1F4 = 0;
     w->trail.time = 0;
     if (randomize) {
-        w->trail.seed = func_002EFD78();
+        w->trail.seed = rand();
     }
     tailClearColors(w);
 }

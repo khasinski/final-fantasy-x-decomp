@@ -581,7 +581,7 @@ char *SgMallocD(s32 size);
 void *_Sg_PcRead(const char *filename, s32 mode);
 s32 yiGetRenderStatus(void);
 void sceVu0CopyMatrix(void *src, void *dst);
-char *func_002F072C(char *dst, const char *src);
-int func_002F0840(const char *s);
+char *strcpy(char *dst, const char *src);
+int strlen(const char *s);
 
 #endif /* FFX_FUNCS_CHR_H */

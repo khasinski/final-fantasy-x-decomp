@@ -69,7 +69,7 @@ void kozuka_impact_start(void) {
             effect_sound_seq_init(attachment, &D_01B0FCB0, D_01B004F0);
             actor->attachment = attachment;
         }
-        delay = func_002EFD78() % 5;
+        delay = rand() % 5;
     }
 
     effect_apply_damage(-5, 0);

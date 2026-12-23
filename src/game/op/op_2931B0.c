@@ -80,7 +80,7 @@ void op_init_ffx(void)
         g_OpRuntimeState.mirror = 0;
     }
     op_vram_clear(0x3400, 0xC00);
-    func_002EFD68(0x3F4CF27B);
+    srand(0x3F4CF27B);
     {
         u32 seed = 0xBFBFBFBFU;
         VU0_RAND_SEED(seed);
@@ -153,11 +153,11 @@ void ops_init_work(void)
     } else {
         primary = 0;
     }
-    func_002EF0D0(&g_OpRuntimeState, 0, sizeof(g_OpRuntimeState));
+    memset(&g_OpRuntimeState, 0, sizeof(g_OpRuntimeState));
     g_OpRuntimeState.primary = primary;
     g_OpRuntimeState.mode15 = 1;
     ops_init_spr();
-    func_002EF0D0(&g_OpusHandlePool, 0, sizeof(g_OpusHandlePool));
+    memset(&g_OpusHandlePool, 0, sizeof(g_OpusHandlePool));
     p = &g_OpusHandlePool.flags[3];
     for (i = 3; i >= 0; i--, p--) {
         *p = 0xFF;
@@ -165,7 +165,7 @@ void ops_init_work(void)
     op_et_eff_init_all();
     opus_chr_handles_clear();
     op_et_chr_reset_all();
-    func_002EF0D0(&D_00703FF0, 0, 0x40);
+    memset(&D_00703FF0, 0, 0x40);
     D_00703FF0.b[3] = 1;
     D_00703FF0.b[6] = 1;
     D_00703FF0.b[4] = 1;
@@ -299,31 +299,31 @@ void op_loop_end_ffx(void)
     if (D_00703FF0.b[0xA] != 0 && TODebugGetPadPrintFlag() != 0) {
         char *p;
 
-        p = buf + func_002F0008(buf, g_OpLoopEndOverlayMsg);
+        p = buf + sprintf(buf, g_OpLoopEndOverlayMsg);
         cue = op_oef2_sound_cue_check(0xFFFF);
         if (cue != 0) {
-            p += func_002F0008(p, g_OpLoopEndSoundWaitMsg);
-            p += func_002F0008(p, g_OpLoopEndSepCountFmt, D_006EA790.count);
-            p += func_002F0008(p, g_OpLoopEndSepTransFmt, D_006EA790.phase);
+            p += sprintf(p, g_OpLoopEndSoundWaitMsg);
+            p += sprintf(p, g_OpLoopEndSepCountFmt, D_006EA790.count);
+            p += sprintf(p, g_OpLoopEndSepTransFmt, D_006EA790.phase);
             if (cue & 0x1000) {
                 if (cue & 1) {
-                    p += func_002F0008(p, g_OpLoopEndStreamCue1Msg);
+                    p += sprintf(p, g_OpLoopEndStreamCue1Msg);
                 } else {
-                    p += func_002F0008(p, g_OpLoopEndStreamCue0Msg);
+                    p += sprintf(p, g_OpLoopEndStreamCue0Msg);
                 }
             } else if (cue & 0x2000) {
                 if (cue & 1) {
-                    p += func_002F0008(p, g_OpLoopEndStreamTrans1Msg);
+                    p += sprintf(p, g_OpLoopEndStreamTrans1Msg);
                 } else {
-                    p += func_002F0008(p, g_OpLoopEndStreamTrans0Msg);
+                    p += sprintf(p, g_OpLoopEndStreamTrans0Msg);
                 }
             }
         }
         if (op_oef2_tex_clut_cue_check(0xFFFF) != 0) {
-            p += func_002F0008(p, g_OpLoopEndTextureWaitMsg);
+            p += sprintf(p, g_OpLoopEndTextureWaitMsg);
         }
         if (D_00703FF0.b[1] != 0) {
-            func_002F0008(p, g_OpLoopEndPrayEffectWaitMsg);
+            sprintf(p, g_OpLoopEndPrayEffectWaitMsg);
         }
         TODapsSetPos(0x10, 0x28);
         TODapsString(buf);
@@ -592,7 +592,7 @@ void op_dvd_debug_print(int a)
 {
     char buf[1024];
 
-    func_002F0008(buf, g_OpDvdDebugPrintFmt, a);
+    sprintf(buf, g_OpDvdDebugPrintFmt, a);
     AtelPs2DebugString(buf);
 }
 
@@ -600,7 +600,7 @@ void op_dvd_debug_print2(int a)
 {
     char buf[1024];
 
-    func_002F0008(buf, g_OpDvdDebugPrintFmt, a);
+    sprintf(buf, g_OpDvdDebugPrintFmt, a);
     AtelPs2DebugString2(buf);
 }
 

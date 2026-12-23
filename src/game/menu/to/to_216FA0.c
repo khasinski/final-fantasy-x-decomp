@@ -296,7 +296,7 @@ void TOBtlDrawDamageGlyphs(void)
     u8 str[4];
     s16 i;
 
-    func_002EF0D0(str, 0, 4);
+    memset(str, 0, 4);
     TOMkpPlainDrawRegs();
     for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
         BattleDamageGlyph *e = &g_TOBtlDamageGlyphs[i];

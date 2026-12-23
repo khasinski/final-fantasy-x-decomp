@@ -179,12 +179,12 @@ void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter
         p = (i & 1) == 0 ? (StripQword *)0x70000000 : (StripQword *)0x70002000;
         packet = p;
         p += 2;
-        row = func_002EFD78() % 417;
-        rawHeight = func_002EFD78() % maxHeight;
+        row = rand() % 417;
+        rawHeight = rand() % maxHeight;
         height = rawHeight + 1;
-        left = ((0x700 - (func_002EFD78() % horizontalJitter)) << 4) - 8;
-        right = ((0x900 + (func_002EFD78() % horizontalJitter)) << 4) - 8;
-        spread = func_002EFD78() % verticalJitter;
+        left = ((0x700 - (rand() % horizontalJitter)) << 4) - 8;
+        right = ((0x900 + (rand() % horizontalJitter)) << 4) - 8;
+        spread = rand() % verticalJitter;
         v0 = row << 4;
         v2 = (row + height) << 4;
         lowerBase = rawHeight + 0x731;

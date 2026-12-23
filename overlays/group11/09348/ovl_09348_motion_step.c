@@ -43,9 +43,9 @@ void debris_ballistic_spin_step(Motion_09348 *motion, Model_09348 *model, int ro
         motion->acceleration[1] = 4.0f;
         motion->acceleration[2] = vec[0] * -0.01f;
         motion->acceleration[3] = 0.0f;
-        motion->spin[0] = func_002EFD78() % 2049 - 1024;
-        motion->spin[1] = func_002EFD78() % 2049 - 1024;
-        motion->spin[2] = func_002EFD78() % 2049 - 1024;
+        motion->spin[0] = rand() % 2049 - 1024;
+        motion->spin[1] = rand() % 2049 - 1024;
+        motion->spin[2] = rand() % 2049 - 1024;
         motion->initialized = 1;
     }
     ADD_ACCELERATION(motion->velocity, motion->acceleration);

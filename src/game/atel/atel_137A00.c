@@ -128,7 +128,7 @@ int Native_c055_MemFree(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_c057_CopyToSaveRam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     SaveFile *src = (SaveFile *)AtelPopStackInteger(a, ctx);
 
-    func_002EF240(g_AtelMsgCopyToSaveRam);
+    printf(g_AtelMsgCopyToSaveRam);
     __builtin_memcpy(&g_SaveData, &src->body, sizeof(src->body));
     func_002560C0();
     return 1;
@@ -139,7 +139,7 @@ int Native_c056_CdRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_002EF240(g_AtelCdReadDebugFmt, z, y, x);
+    printf(g_AtelCdReadDebugFmt, z, y, x);
     TkCdRead(z, y, (void *)x);
     return 1;
 }
@@ -175,7 +175,7 @@ int Native_c05b_DebugPs2String(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     char buf[32];
     int v = AtelPopStackInteger(a, ctx);
 
-    func_002F0008(buf, g_AtelDebugPs2DecFmt, a->id, v);
+    sprintf(buf, g_AtelDebugPs2DecFmt, a->id, v);
     AtelPs2DebugString2(buf);
     return v;
 }
@@ -184,7 +184,7 @@ int Native_c05c_DebugPs2String(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     char buf[32];
     int v = AtelPopStackInteger(a, ctx);
 
-    func_002F0008(buf, g_AtelDebugPs2HexFmt, a->id, v);
+    sprintf(buf, g_AtelDebugPs2HexFmt, a->id, v);
     AtelPs2DebugString2(buf);
     return v;
 }

@@ -8,11 +8,11 @@ int Native_c025_SetChrName(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     const char *s = Msg_Text(AtelPopStackInteger(a, ctx));
     int room = MsGetSaveChrNameSize(0);
 
-    if ((u32)func_002F0840(s) < (u32)room) {
+    if ((u32)strlen(s) < (u32)room) {
         char *r = MsGetSaveChrName(0);
 
         if (r != 0) {
-            func_002F072C(r, s);
+            strcpy(r, s);
             ok = 1;
         }
     }

@@ -475,19 +475,19 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     v3 = g_OpMdEtcLightVec3;
     m = g_OpMdEtcLightPositions;
 
-    v0[0] = func_002E8278(B7590_RAD(g_OpMdEtcLightAngle0)) * 40.0;
+    v0[0] = sin(B7590_RAD(g_OpMdEtcLightAngle0)) * 40.0;
     v0[1] = 0.0f;
-    v0[2] = func_002E7B28(B7590_RAD(g_OpMdEtcLightAngle0)) * 40.0;
+    v0[2] = cos(B7590_RAD(g_OpMdEtcLightAngle0)) * 40.0;
     v1[0] = 0.0f;
-    v1[1] = func_002E8278(B7590_RAD(g_OpMdEtcLightAngle1)) * 40.0;
-    v1[2] = func_002E7B28(B7590_RAD(g_OpMdEtcLightAngle1)) * 40.0;
-    v2[0] = func_002E8278(B7590_RAD(g_OpMdEtcLightAngle2)) * 0.0;
-    v2[1] = func_002E8278(B7590_RAD(g_OpMdEtcLightAngle2)) * 40.0;
-    r = func_002E7B28(B7590_RAD(g_OpMdEtcLightAngle2)) * 40.0;
+    v1[1] = sin(B7590_RAD(g_OpMdEtcLightAngle1)) * 40.0;
+    v1[2] = cos(B7590_RAD(g_OpMdEtcLightAngle1)) * 40.0;
+    v2[0] = sin(B7590_RAD(g_OpMdEtcLightAngle2)) * 0.0;
+    v2[1] = sin(B7590_RAD(g_OpMdEtcLightAngle2)) * 40.0;
+    r = cos(B7590_RAD(g_OpMdEtcLightAngle2)) * 40.0;
     v2[2] = r;
-    v3[0] = func_002E8278(B7590_RAD(g_OpMdEtcLightAngle3)) * 50.0;
-    v3[1] = func_002E7B28(B7590_RAD(g_OpMdEtcLightAngle3)) * 80.0;
-    r = func_002E7B28(B7590_RAD(g_OpMdEtcLightAngle3)) * 80.0;
+    v3[0] = sin(B7590_RAD(g_OpMdEtcLightAngle3)) * 50.0;
+    v3[1] = cos(B7590_RAD(g_OpMdEtcLightAngle3)) * 80.0;
+    r = cos(B7590_RAD(g_OpMdEtcLightAngle3)) * 80.0;
     v3[2] = r;
 
     m[0] = -v0[0];

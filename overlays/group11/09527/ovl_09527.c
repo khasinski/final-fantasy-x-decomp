@@ -6,7 +6,7 @@
 #include "oef_overlay.h"
 #include "vu0_overlay.h"
 
-int func_002EF240(const char *format, ...); /* printf */
+int printf(const char *format, ...); /* printf */
 
 /* DEBT(REG): keep the double constant in a1 for the following conversion.
  * DEBT(FAKE): reproduce the assembler load macro with an explicit $at pair. */
@@ -59,9 +59,9 @@ int oblitzerator_dust_init(int eff_id)
 {
     D_01B01230 = eff_id;
     func_00266F40();
-    func_002EF240(D_01B011D8);
+    printf(D_01B011D8);
     D_01B01570 = AtelGetCharHandleFromBindPC2(20);
-    func_002EF240(D_01B011F0, D_01B01570);
+    printf(D_01B011F0, D_01B01570);
     oef2_cue_tex_and_sound_100(D_01B06490);
     D_01B0156C = D_01B01574 = D_01B01578 = D_01B0157C = D_01B01580 = D_01B01584 = D_01B01588 = 0;
     return 0;

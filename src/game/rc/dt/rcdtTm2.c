@@ -19,7 +19,7 @@ void rcdtTm2Delete(Tim2Img *p) {
 }
 
 void rcdtTm2Init(Tim2Img *p) {
-    func_002EF0D0(p, 0, sizeof(*p));
+    memset(p, 0, sizeof(*p));
 }
 
 void rcdtTm2Fini(Tim2Img *o) {
@@ -132,7 +132,7 @@ void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h) {
     int i;
 
     for (i = 0; i < h; i++) {
-        func_002EEF1C(dst, src, w);
+        memcpy(dst, src, w);
         dst += bw8;
         src += pic->width;
     }
@@ -153,7 +153,7 @@ void rcdtTm2SendClut(Tim2Img *t, int bp) {
         sceGsExecLoadImage(li, t->clut);
         func_002DA610(0, 0);
     } else if (pic->clutColors == 0x10) {
-        func_002EF0D0(buf, 0, 0x400);
+        memset(buf, 0, 0x400);
         *(Tim2Clut8 *)&buf[0] = ((Tim2Clut8 *)t->clut)[0];
         *(Tim2Clut8 *)&buf[0x40] = ((Tim2Clut8 *)t->clut)[1];
         sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, 0x10);
@@ -177,7 +177,7 @@ void rcdtTm2KeyBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
     int miny;
     int maxy;
 
-    func_002EF0D0(tbl, 0, sizeof(tbl));
+    memset(tbl, 0, sizeof(tbl));
     for (y = 0; y < 256; y++) {
         if ((clut[y] & 0x00FFFFFF) == 0) {
             tbl[y] = 1;
@@ -236,7 +236,7 @@ void rcdtTm2OpaqueBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
     int sw;
     int sh;
 
-    func_002EF0D0(tbl, 0, sizeof(tbl));
+    memset(tbl, 0, sizeof(tbl));
     for (y = 0; y < 256; y++) {
         if (clut[y] & 0xFF000000) {
             tbl[y] = 1;
