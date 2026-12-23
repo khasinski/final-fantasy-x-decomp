@@ -348,7 +348,7 @@ again:
     case 0:
         *st = 2;
         s = 2;
-        goto again; /* DEBT(GOTO): re-enter switch on state 0 -> 2 */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 1:
         SET_ANGLE_I(-0x155);
         *st = 2;
@@ -822,13 +822,13 @@ again:
                 SndSepPlaySimple(0x80000001);
                 TkMenuSummonCloseWindow();
                 s = 0xE;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             case 1:
                 if (chr < 0xE) {
                     SndSepPlaySimple(0x80000001);
                     TkMenuSummonCloseWindow();
                     s = 0x10;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
                 SndSepPlaySimple(0x80000003);
                 break;
@@ -836,7 +836,7 @@ again:
                 SndSepPlaySimple(0x80000001);
                 TkMenuSummonCloseWindow();
                 s = 0x18;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
@@ -849,7 +849,7 @@ again:
             MenuSummon_CloseStatusWindow();
             *st = 9;
             s = 9;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 16:
@@ -866,12 +866,12 @@ again:
                 TkMn2CloseSummonGrowWindow();
                 *st = 9;
                 s = 9;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (g_TkMenuSummonGrowWindow->selectionStep != 0) {
                 TkMn2InitStatusBG();
                 s = 0x13;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
@@ -940,7 +940,7 @@ again:
                         SndSepPlaySimple(0x80000066);
                         TkMn2RefreshList(3);
                         s = 0x16;
-                        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                     }
                 case 1:
                     MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), st, 0x11);
@@ -976,7 +976,7 @@ again:
             TkMenuSummonCloseWindow2();
             *st = 9;
             s = 9;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (g_TkMenuSummonWindow2->selectionStep != 0) {
             *st = 0x1B;

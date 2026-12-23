@@ -569,7 +569,6 @@ void MenuWShop_BuyConfirmCtrl(Task *o)
     TOMenuGetControlPadTrg();
     q = MsGetGIL() / n;
     st = o->state;
-    /* DEBT(GOTO): state machine re-dispatches with goto (no loop alignment in the original) */
 again:
     {
         switch (st) {
@@ -577,7 +576,7 @@ again:
             *state = 1;
         case 1:
             st = 2;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 2:
             a = TkMenuMainMes(0x1B);
             b = TkMenuMainMes(0x1C);
@@ -594,7 +593,7 @@ again:
             if (cur->selectionStep < 0) {
                 TOMenuCloseYesNoWindow();
                 st = 6;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (cur->selectionStep == 0) {
                 return;
@@ -606,7 +605,7 @@ again:
                 SndSepPlaySimple(0x80000001);
                 st = 6;
             }
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 4:
             SndSepPlaySimple(0x8000000E);
             g_TkMenuWShopBoughtSlot = MsAddEquipment((SaveEquipment *)MENU_SHOP(o)->item);
