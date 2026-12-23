@@ -1,9 +1,10 @@
 /* PAL 0x01B09828, container 09217. Antigravity effect dispatcher. */
-#include "common.h"
-
+struct Oef2Hdr;
+#include "ego_init.h"
 #include "ovl_resident.h"
+
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     float f1C;
     float f20;
@@ -13,20 +14,10 @@ typedef struct {
 } OvlObj9828;
 
 typedef struct {
-    void *w00;
-    OvlObj9828 *obj;
-} OvlCtx9828;
-
-typedef struct {
     u8 pad00[0x20];
     u8 items[8][0xA0];
     s32 count;
 } List7B20;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20, f24, f28, f2C;
-} VecObj9828;
 
 typedef struct {
     u8 pad00[0x30];
@@ -42,40 +33,35 @@ typedef struct {
     float f24;
 } Data6A0;
 
-extern void *D_01B00690;
+extern struct Oef2Hdr *D_01B00690;
 extern u32 D_01B006F4;
 extern u32 D_01B006F8;
-extern u8 D_01B008B0[];
-extern u8 D_01B00AD8[];
-extern u8 D_01B00AF8[];
+extern EgoIVec D_01B00880;
+extern EgoStdMat D_01B008B0;
+extern EgoNode D_01B00AD8;
+extern EgoNode D_01B00AF8;
 extern u8 D_01B07910[];
 extern List7B20 D_01B07B20;
 extern u8 D_01B08060[];
 extern u8 D_01B080A0[];
 extern u8 D_01B08190[];
-extern u8 D_01B081E0[];
+extern EgoVec D_01B081E0;
 extern u8 D_01B08240[];
-extern u8 D_01B082D0[];
+extern EgoStdMat D_01B082D0;
 extern u8 D_01B086C0[];
-extern u8 D_01B08AB0[];
-extern u8 D_01B090B0[];
-extern u8 D_01B15B78[];
-extern void *D_01B15BA4;
+extern EgoNdPart D_01B08AB0;
+extern EgoSe D_01B090B0[2];
+extern struct HeapMgr D_01B15B78;
+extern EgoPartRes *D_01B15BA4;
 
-
+extern Chr *MsGetChrHandle(int arg);
 extern void EgoThTgt_init_with_aux(void *);
 extern void EgoThCst_get_flag_800(void *);
 extern void EgoThCst_init(void *);
 extern void EgoTgts_init(void *);
-extern void func_01B0EC58(void *);
 extern void func_01B0F128(void *);
 extern void EgoBonePos_init(void *);
 extern void EgoChrAng_init(void *);
-extern void func_01B11668(void *);
-extern void func_01B12F20(void *);
-extern void func_01B12F58(void *);
-extern void func_01B137C8(void *);
-extern void EgoListItm_unlink(void *);
 
 typedef union {
     void *p;
@@ -92,15 +78,73 @@ typedef struct {
     u8 b16;
 } InitMsg9828;
 
-static __inline__ void call_14820(void *p) { void *m = p; EgoListItm_unlink(&m); }
+static __inline__ void *call_stdmat_at(void *m_ptr, EgoStdMat *mat, EgoNode *parent, EgoStdMat *parentMat,
+                                       EgoVec *position, EgoIVec *rotation, EgoVec *scale)
+{
+    EgoStdMatInit *m = (EgoStdMatInit *)m_ptr;
+    m->obj = mat;
+    m->ringParent = parent;
+    m->parent = parentMat;
+    m->n0 = position;
+    m->n1 = rotation;
+    m->n2 = scale;
+    EgoStdMat_init(m);
+    return m;
+}
 
-void ego_breath_scene_task(OvlCtx9828 *ctx)
+static __inline__ void *call_part_at(void *m_ptr, EgoNdPart *part, EgoNode *parent, EgoStdMat *transform,
+                                     EgoPartRes *res, struct HeapMgr *heap, int index)
+{
+    EgoPartArg *m = (EgoPartArg *)m_ptr;
+    m->obj = part;
+    m->parent = parent;
+    m->transform = transform;
+    m->res = res;
+    m->heap = heap;
+    m->idx = index;
+    EgoNdPart_init(m);
+    return m;
+}
+
+static __inline__ void *call_vec_at(void *m_ptr, EgoVec *vec, EgoNode *parent)
+{
+    struct { EgoVec *vec; EgoNode *parent; } *m = m_ptr;
+    m->vec = vec;
+    m->parent = parent;
+    EgoVec_init(m);
+    return m;
+}
+
+static __inline__ void *call_se_at(void *m_ptr, EgoSe *se, EgoNode *parent, EgoStdMat *frame,
+                                   EgoVec *position, struct Oef2Hdr *res, int index)
+{
+    struct { EgoSe *se; EgoNode *parent; EgoStdMat *frame; EgoVec *position; struct Oef2Hdr *res; int index; } *m = m_ptr;
+    m->se = se;
+    m->parent = parent;
+    m->frame = frame;
+    m->position = position;
+    m->res = res;
+    m->index = index;
+    EgoSe_init(m);
+    return m;
+}
+
+static __inline__ void *call_se_start_at(void *m_ptr, EgoSe *se, int delay)
+{
+    struct { EgoSe *se; int delay; } *m = m_ptr;
+    m->se = se;
+    m->delay = delay;
+    EgoSe_start(m);
+    return m;
+}
+
+void ego_breath_scene_task(EgoTaskCall *ctx)
 {
     register Slot9828 ha0 __asm__("$4"); /* DEBT(REG): keep $a0 for split base/loop-bound/flag temps across case 20/21 */
     register Slot9828 ha1 __asm__("$5"); /* DEBT(REG): keep $a1 for split base/flag temps across case 20/21 */
     register Slot9828 hv1_a __asm__("$3"); /* DEBT(REG): keep $v1 for split 0x01B00000 bases across case 20/21 */
     register Slot9828 k160 __asm__("$2"); /* DEBT(REG): keep $v0 for stride 0xA0 and split bases in case 20/21 */
-    OvlObj9828 *obj = ctx->obj;
+    OvlObj9828 *obj = ctx->context;
     union {
         Slot9828 w[16];
         InitMsg9828 init;
@@ -115,7 +159,7 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
     switch (obj->state) {
     case 0:
         msg.init.w0 = &D_01B07B20;
-        msg.init.w1 = D_01B00AD8;
+        msg.init.w1 = &D_01B00AD8;
         msg.init.w2 = D_01B006F4;
         msg.init.w3 = 0;
         msg.init.b16 = 1;
@@ -130,68 +174,45 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
         /* fall through */
 
     case 11: {
-        u8 *p82d0;
-        u8 *p81e0;
-        u8 *p8ab0;
+        EgoStdMat *p82d0;
+        EgoVec *p81e0;
+        EgoNdPart *p8ab0;
         u8 *p8190;
         u8 *p8060;
         if (obj->timer < 5) {
             break;
         }
-        p82d0 = D_01B082D0;
-        p81e0 = D_01B081E0;
-        p8ab0 = D_01B08AB0;
+        p82d0 = &D_01B082D0;
+        p81e0 = &D_01B081E0;
+        p8ab0 = &D_01B08AB0;
         p8190 = D_01B08190;
         p8060 = D_01B08060;
         msg.w[2].p = MsGetChrHandle(D_01B006F8);
         msg.w[3].u = 0x16;
         msg.w[0].p = p8190;
-        msg.w[1].p = D_01B00AD8;
+        msg.w[1].p = &D_01B00AD8;
         EgoBonePos_init(&msg);
 
         *(float *)(p8190 + 0x38) = -1.0f;
         msg.w[0].p = p8060;
-        msg.w[1].p = D_01B00AD8;
+        msg.w[1].p = &D_01B00AD8;
         EgoChrAng_init(&msg);
 
         p8060[0x34] = *(u8 *)&D_01B006F8;
-        msg.w[0].p = p81e0;
-        msg.w[1].p = D_01B00AD8;
-        func_01B0EC58(&msg);
+        call_vec_at(&msg, p81e0, &D_01B00AD8);
 
-        ((VecObj9828 *)p81e0)->f20 = 1.0f;
-        ((VecObj9828 *)p81e0)->f24 = 1.0f;
-        ((VecObj9828 *)p81e0)->f28 = 1.0f;
-        ((VecObj9828 *)p81e0)->f2C = 0.3f;
+        p81e0->v.x = 1.0f;
+        p81e0->v.y = 1.0f;
+        p81e0->v.z = 1.0f;
+        p81e0->v.w = 0.3f;
 
-        msg.w[0].p = p82d0;
-        msg.w[1].p = D_01B00AD8;
-        msg.w[2].p = D_01B008B0;
-        msg.w[3].p = p8190;
-        msg.w[4].p = p8060;
-        msg.w[5].p = p81e0;
-        func_01B11668(&msg);
+        call_stdmat_at(&msg, p82d0, &D_01B00AD8, &D_01B008B0, (EgoVec *)p8190, (EgoIVec *)p8060, p81e0);
 
-        p82d0[0x14C] = 1;
-        msg.w[0].p = p8ab0;
-        msg.w[1].p = D_01B00AF8;
-        msg.w[2].p = p82d0;
-        msg.w[3].p = D_01B15BA4;
-        msg.w[4].p = D_01B15B78;
-        msg.w[5].u = 0;
-        func_01B137C8(&msg);
+        p82d0->order = 1;
+        call_part_at(&msg, p8ab0, &D_01B00AF8, p82d0, D_01B15BA4, &D_01B15B78, 0);
 
-        msg.w[0].p = D_01B090B0;
-        msg.w[1].p = D_01B00AD8;
-        msg.w[2].p = D_01B008B0;
-        msg.w[3].p = p8190;
-        msg.w[4].p = D_01B00690;
-        msg.w[5].u = 0;
-        func_01B12F58(&msg);
-
-        msg.w[0].p = D_01B090B0;
-        msg.w[1].u = 0;
-        func_01B12F20(&msg);
+        call_se_at(&msg, &D_01B090B0[0], &D_01B00AD8, &D_01B008B0, (EgoVec *)p8190, D_01B00690, 0);
+        call_se_start_at(&msg, &D_01B090B0[0], 0);
 
         obj->timer = 0;
         obj->state = 20;
@@ -236,7 +257,7 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
                         v0m = ((List7B20 *)((u8 *)list + v1m))->items[0];
                         j++;
                         msg.w[0].p = p80a0;
-                        msg.w[1].p = D_01B00AD8;
+                        msg.w[1].p = &D_01B00AD8;
                         msg.w[2].p = v0m;
                         func_01B0F128(&msg);
                     }
@@ -244,7 +265,7 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
                     msg.w[0].p = p7a30;
                     p80a0[0x44] = 3;
                     msg.w[2].p = p80a0;
-                    msg.w[1].p = D_01B00AD8;
+                    msg.w[1].p = &D_01B00AD8;
                     p80a0 += 0x50;
                     msg.w[3].u = 0;
                     EgoThTgt_init_with_aux(&msg);
@@ -274,7 +295,7 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
                         msg.w[0].p = p7910;
                         __asm__ volatile("" : "+f"(f0), "+f"(f1)); /* DEBT(ORDER): keep f0/f1 ref counts above f2 so f2 allocates $f2 */
                         msg.w[2].p = p7a30;
-                        msg.w[1].p = D_01B00AD8;
+                        msg.w[1].p = &D_01B00AD8;
                         p7a30 += 0x50;
                         msg.w[4].p = p0b20;
                         __asm__(""); /* DEBT(ORDER): keep sw s6,16(sp) before sw v1,20(sp) and delay-slot sw v0,24(sp) */
@@ -305,14 +326,14 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
                 ha0.b = (u8 *)0x01B10000;
                 __asm__("" : "+r"(ha0.b)); /* DEBT(ORDER): keep lui a0,0x1b1 before lw a2,1680(v1) */
                 d690 = *(void **)(hv1_a.b + 0x0690);
-                ad8 = D_01B00AD8;
+                ad8 = &D_01B00AD8;
                 p90e8 = ha0.b - 0x6F18;
                 msg.w[1].p = ad8;
                 {
                     u32 hv0_2 = 0x01B10000;
                     u32 v0_8190;
                     void *a0p;
-                    hv1_a.p = D_01B008B0;
+                    hv1_a.p = &D_01B008B0;
                     ha1.u = 1;
                     __asm__ volatile("" : "+r"(hv0_2)); /* DEBT(ORDER): keep lui v0,0x1b1 before addiu v1/li a1 and addiu v0,-32368 after */
                     v0_8190 = hv0_2 - 0x7E70;
@@ -323,12 +344,12 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
                     __asm__("" : "+r"(ha1.u)); /* DEBT(ORDER): keep sw a1,20(sp) after sw a2,16(sp) */
                     msg.w[5].u = ha1.u;
                     msg.w[0].p = p90e8;
-                    func_01B12F58(a0p);
+                    EgoSe_init(a0p);
                 }
 
                 msg.w[0].p = p90e8;
                 msg.w[1].u = 0;
-                func_01B12F20(&msg);
+                EgoSe_start(&msg);
             }
         }
 
@@ -358,99 +379,35 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
         if (cnt > 0) {
             float f20;
             u8 *p8db0;
-            Slot9828 *p1;
-            register void **p2 __asm__("$21"); /* DEBT(REG): keep msg.s.m2 in $s5 over s3/s4/s6 */
             ha1.b = (u8 *)0x01B10000;
             f20 = 1.0f;
             __asm__("" : "+r"(ha1.b)); /* DEBT(ORDER): keep lui a1,0x1b1 before 1.0f mtc1 and addiu s8,-29264 after */
             p8db0 = ha1.b - 0x7250;
             __asm__("" :  : "r"(j)); /* DEBT(ORDER): keep move s4,zero in blez delay slot before p1/p2 setup */
-            p1 = msg.s.m1;
-            p2 = msg.s.m2;
             do {
                 if (*p6f0 == 0) {
                     msg.w[0].p = D_01B07910 + j * 0x60;
                     EgoThCst_get_flag_800(&msg);
                     if (msg.w[1].u != 0) {
-                        u8 *s1_tmp;
-                        u8 *s0 = D_01B08240 + j * 0x30;
-                        u8 *s1 = s1_tmp = D_01B086C0 + j * 0x150;
+                        EgoVec *s0 = (EgoVec *)(D_01B08240 + j * 0x30);
+                        EgoStdMat *s1 = (EgoStdMat *)(D_01B086C0 + j * 0x150);
                         u8 *s2 = D_01B080A0 + j * 0x50;
-                        {
-                            void *tmp = D_01B00AD8;
-                            p1[1].p = tmp;
-                        }
-                        msg.s.m1[0].p = s0;
-                        func_01B0EC58(p1);
+                        call_vec_at(&msg.s.m1, s0, &D_01B00AD8);
 
-                        {
-                            float f0 = 1.3f;
-                            u8 *hv0;
-                            void *a0p;
-                            hv1_a.b = (u8 *)0x01B00000;
-                            __asm__("" : "+f"(f0), "+r"(hv1_a.b)); /* DEBT(ORDER): keep lui v1 after 1.3f mtc1 and before sw s1,32(sp) */
-                            msg.s.m2[0] = s1;
-                            hv1_a.b = hv1_a.b + 0x0AD8;
-                            __asm__(""); /* DEBT(ORDER): keep addiu v1,2776 before swc1 f0,44(s0) */
-                            ((VecObj9828 *)s0)->f2C = f0;
-                            hv0 = (u8 *)0x01B00000;
-                            __asm__ volatile("" : "+r"(hv0)); /* DEBT(ORDER): keep lui v0 before sw s0,52(sp) and addiu v0,2224 after */
-                            msg.s.m2[5] = s0;
-                            k160.b = hv0 + 0x08B0;
-                            p2[1] = hv1_a.b;
-                            a0p = p2;
-                            ((VecObj9828 *)s0)->f20 = f20;
-                            hv1_a.b = (u8 *)0x01B00000;
-                            ((VecObj9828 *)s0)->f24 = f20;
-                            __asm__ volatile("" : "+r"(a0p), "+r"(hv1_a.b)); /* DEBT(ORDER): keep lui v1 before swc1 f20,36(s0) and addiu 2176 after */
-                            hv1_a.b = hv1_a.b + 0x0880;
-                            ((VecObj9828 *)s0)->f28 = f20;
-                            p2[2] = k160.b;
-                            __asm__("" :  : "m"(s1[0x14C])); /* DEBT(ORDER): keep swc1 f20,40(s0) and sw v0,8(s5) before sw s2,44(sp) */
-                            msg.s.m2[3] = s2;
-                            p2[4] = hv1_a.b;
-                            func_01B11668(a0p);
-                        }
+                        s0->v.x = f20;
+                        s0->v.y = f20;
+                        s0->v.z = f20;
+                        s0->v.w = 1.3f;
+                        call_stdmat_at(&msg.s.m2, s1, &D_01B00AD8, &D_01B008B0, (EgoVec *)s2, &D_01B00880, s0);
 
-                        {
-                            void *d5ba4 = D_01B15BA4;
-                            void *a0p;
-                            void *v1_5b78;
-                            u32 k1_b;
-                            hv1_a.u = 1;
-                            a0p = p1;
-                            s1[0x14C] = (u8)hv1_a.u;
-                            __asm__("" : "+r"(a0p) : "r"(d5ba4), "m"(s1[0x14C])); /* DEBT(ORDER): keep lw a1,D_01B15BA4 and sb v1,332(s1) before msg stores */
-                            msg.s.m1[2].p = s1;
-                            k160.p = D_01B00AF8;
-                            __asm__(""); /* DEBT(ORDER): keep lui/addiu D_01B00AF8 before sw a1,28(sp) */
-                            msg.s.m1[3].p = d5ba4;
-                            msg.s.m1[0].p = p8db0;
-                            v1_5b78 = D_01B15B78;
-                            p1[1].p = k160.p;
-                            k1_b = 1;
-                            __asm__("" : "+r"(v1_5b78), "+r"(k1_b) : "m"(p1[1])); /* DEBT(ORDER): keep sw v0,4(s3) before li v0,1 and delay-slot sw v0,20(s3) */
-                            p1[4].p = v1_5b78;
-                            p1[5].u = k1_b;
-                            func_01B137C8(a0p);
-                        }
+                        s1->order = 1;
+                        call_part_at(&msg.s.m1, (EgoNdPart *)p8db0, &D_01B00AF8, s1, D_01B15BA4, &D_01B15B78, 1);
 
                         MsSetDamage(D_01B006F4, *(u32 *)(*(u8 **)(s2 + 0x3C) + 0x54), 0);
-                        {
-                            List7B20 *l1;
-                            ha0.u = 1;
-                            k160.b = (u8 *)0x01B00000;
-                            __asm__("" : "+r"(k160.b)); /* DEBT(ORDER): keep lui v0,0x1b0 before sb a0,0(s6) and avoid extern lo_sum temp reg */
-                            *p6f0 = (u8)ha0.u;
-                            l1 = (List7B20 *)(k160.b + 0x7B20);
-                            cnt = l1->count;
-                        }
+                        *p6f0 = 1;
+                        cnt = D_01B07B20.count;
                     } else {
-                        List7B20 *l2;
-                        hv1_a.b = (u8 *)0x01B00000;
-                        __asm__("" : "+r"(hv1_a.b)); /* DEBT(ORDER): avoid extern lo_sum temp reg and prevent tail-merge with if-branch */
-                        l2 = (List7B20 *)(hv1_a.b + 0x7B20);
-                        cnt = l2->count;
+                        cnt = D_01B07B20.count;
                     }
                 }
                 p6f0++;
@@ -510,7 +467,7 @@ void ego_breath_scene_task(OvlCtx9828 *ctx)
     case 10000:
         if (MsEffectCheckMotion(D_01B006F8) != 0) {
             MsEffectEndMotion(D_01B006F8, 0);
-            call_14820(ctx->w00);
+            ego_task_unlink(ctx->task);
         }
         break;
     }
