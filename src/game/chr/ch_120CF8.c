@@ -186,7 +186,7 @@ again:
     case 0x38: case 0x39: case 0x3A: case 0x3B:
     case 0x3C: case 0x3D: case 0x3E: case 0x3F:
         v = g_ChrIdMapTable[v - 0x30];
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     default:
         return 0;
     }

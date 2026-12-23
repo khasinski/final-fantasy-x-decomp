@@ -1,7 +1,7 @@
 {
   "game/chr/chr": {"address": 5752448, "size": 60},
   "game/main/sg_106440": {"address": 5752508, "size": 80},
-  "game/chr/ch_1074A8": {"address": 5752620, "size": 88},
+  "game/chr/ch_1074A8": {"address": 5752588, "size": 280},
   "game/chr/ch_neck": {"address": 5752868, "size": 76},
   "game/chr/ch_10AD70": {"address": 5752944, "size": 8},
   "game/chr/ch_110158": {"address": 5752952, "size": 20},

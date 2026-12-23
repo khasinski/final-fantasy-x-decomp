@@ -1623,11 +1623,7 @@ SECTIONS
         . = 0x57c6bc - 0x57c680;
         build/src/game/main/sg_106440.c.o(.lit4)
         . = 0x57c70c - 0x57c680;
-        build/build/lit4_gap_57c70c.s.o(.data)
-        . = 0x57c72c - 0x57c680;
         build/src/game/chr/ch_1074A8.c.o(.lit4)
-        . = 0x57c784 - 0x57c680;
-        build/build/lit4_gap_57c784.s.o(.data)
         . = 0x57c824 - 0x57c680;
         build/src/game/chr/ch_neck.c.o(.lit4)
         . = 0x57c870 - 0x57c680;
