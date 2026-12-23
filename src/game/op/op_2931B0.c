@@ -565,7 +565,7 @@ void op_et_tex_load_triger(int on)
 {
     OpCharacterStatus *e;
     int i;
-    u8 unused[0x340]; /* DEBT(PADDING): the original frame has an unused 0x340-byte local */
+    int unused[208]; /* DEBT(PADDING): unused local of 0x340 bytes, one word for each of the 208 status entries */
 
     g_OpEtTexLoadTrigger = on;
     e = owu_chr_status;
