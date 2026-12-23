@@ -115,7 +115,7 @@ void scene_curve_pool_init(void);
 void scene_slot64_pool_clear(void);
 void func_01B069D0(void *arg0, void *arg1);
 
-int func_01B06A08(int eff_id)
+int delta_attack_init(int eff_id)
 {
     int btl_cnt;
     u8 *tgt_list;

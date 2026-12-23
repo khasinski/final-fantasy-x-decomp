@@ -34,7 +34,7 @@ extern void func_01B19D70(void *);
 extern void func_01B19500(void *);
 extern void func_01B194C8(void *);
 
-void func_01B0A908(MsgA908 *a0)
+void ixion_thors_hammer_hits_task(MsgA908 *a0)
 {
     union {
         void *m0[6];

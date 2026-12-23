@@ -18,7 +18,7 @@ extern void func_01B115E0(void *);
 extern void func_01B116C0(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B0A628(MsgA628 *a0)
+void ixion_thors_hammer_caster_task(MsgA628 *a0)
 {
     ObjA628 *s0 = a0->obj;
     void *m0[4];

@@ -27,7 +27,7 @@
 #define SCENE_SET_MOTION scene_actor_set_motion
 #define SCENE_RESET_SPRITES scene_curve_pool_init
 #define SCENE_CIRCLE_PARTY scene_actors_place_in_circle
-#define SCENE_START_SCRIPT func_01B06918
+#define SCENE_START_SCRIPT scene_camera_start_script
 #define SCENE_START_SPRITE scene_curve_init
 #define SCENE_START_EFFECT scene_ppp_start_part
 #define SCENE_FORMATION_ORIGIN D_01B0D210
@@ -80,7 +80,7 @@
 #define SCENE_FINALE_FRAME D_01B0D1FC
 #define SCENE_FADE_FRAME D_01B0D1FE
 #define SCENE_FINALE_SOUND D_01B0C7E4
-#define SCENE_TARGET_CIRCLE func_01B05550
+#define SCENE_TARGET_CIRCLE delta_attack_place_targets
 #define SCENE_BURST_STARTED D_01B0D1CC
 #define SCENE_BURST_FRAME D_01B0D1F8
 #define SCENE_BURST_SHOTS D_01B0D200

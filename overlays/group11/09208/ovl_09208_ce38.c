@@ -88,7 +88,7 @@ typedef struct {
 } Table7240;
 
 extern int MsGetChrModelID(int);
-extern void func_01B0C710(void *, void *);
+extern void ego_task_start_with_arg(void *, void *);
 extern void EgoTgts_init_special_center(void *);
 extern void EgoCam_set_eye_src(void *);
 extern void EgoCam_set_target_src(void *);
@@ -320,7 +320,7 @@ void thors_hammer_camera_task(EffectUpdate *update)
         int i, j, n;
 
         p6_13d38(p8ea0, D_01B00D10, D_01B00904, 0);
-        func_01B0C710(D_01B0B9D8, p8ea0);
+        ego_task_start_with_arg(D_01B0B9D8, p8ea0);
         p6_17790_a1(p9140, D_01B00D10);
         {
             register u8 *p9160 __asm__("$2") = (u8 *)p9230 - 0xD0; /* DEBT(REG): Keep p9230-0xD0 in $v0 instead of $v1 to match addiu v0, s6, -208. */

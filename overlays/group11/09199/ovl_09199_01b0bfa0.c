@@ -2,7 +2,7 @@
 #include "externs.h"
 
 
-void func_01B0BFA0(u8 *a0)
+void thors_hammer_camera_start(u8 *a0)
 {
     void *m[4];
 

@@ -48,7 +48,7 @@ extern void EgoTask_init(void *);
 extern void EgoListItm_unlink(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B0AE08(MsgAE08 *a0)
+void thors_hammer_arcs_task(MsgAE08 *a0)
 {
     ObjAE08 *s0 = a0->obj;
     SubA_AE08 *a3 = s0->p1C;
@@ -109,12 +109,12 @@ top:
     s0->f3C++;
 }
 
-void func_01B0AFE8(ObjAE08 *a0, SubB_AE08 *a1, SubB_AE08 *a2, SubA_AE08 *a3, SubA_AE08 *t0, SubC_AE08 *t1)
+void thors_hammer_arcs_start(ObjAE08 *a0, SubB_AE08 *a1, SubB_AE08 *a2, SubA_AE08 *a3, SubA_AE08 *t0, SubC_AE08 *t1)
 {
     Arg3AE08 m;
 
     m.a = a0;
-    m.b = func_01B0AE08;
+    m.b = thors_hammer_arcs_task;
     m.c = a0;
     EgoTask_init(&m);
 

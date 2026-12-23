@@ -80,7 +80,7 @@ extern void *D_01B1C15C;
 struct AtelRumbleBank;
 extern s32 MsGetSummonerNum(s32);
 
-extern void func_01B0AFE8(void *, void *, void *, void *, void *, void *);
+extern void thors_hammer_arcs_start(void *, void *, void *, void *, void *, void *);
 extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0DCA0(void *);
 extern void EgoThLine_detach(void *);
@@ -179,7 +179,7 @@ static inline void setup_animation(Msg50 *msg, Msg50 *m, AnimationNode *node,
     m->animation.index = selected;
 }
 
-void func_01B0C000(ArgC000 *arg)
+void ixion_thors_hammer_scene_task(ArgC000 *arg)
 {
     /* DEBT(TYPE): unpinned int/ptr locals change regalloc on pinned $3/$5 */
     typedef union { void *p; int i; } RegS;
@@ -374,7 +374,7 @@ retry:
         m50.tracker.node = p52c0;
         m50.tracker.particle = p5120;
         EgoThLine_init(&m->tracker);
-        func_01B0AFE8(&D_01B09DF8, p5120, p5180, p51e0, p5230, p5280);
+        thors_hammer_arcs_start(&D_01B09DF8, p5120, p5180, p51e0, p5230, p5280);
         {
             struct Oef2Hdr *res = D_01B00848;
             void *src = &D_01B00AB0;

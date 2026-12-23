@@ -157,7 +157,7 @@ typedef union {
     } m80;
 } Msg70;
 
-void func_01B0B098(ArgB098 *s0)
+void ixion_thors_hammer_camera_task(ArgB098 *s0)
 {
     register float *r_5_1 __asm__("$5");
     register float rf3 __asm__("$f3");

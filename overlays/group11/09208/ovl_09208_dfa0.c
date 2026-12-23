@@ -61,7 +61,7 @@ extern void KeThResHd_Init(struct Pool *, u8, u8);
 extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void sceVu0AddVector(void *, void *, void *);
 extern void sceVu0CopyVector(void *, void *);
-extern void func_01B0CD88(SceneEffectGroup *object, void *firstEffect, void *secondEffect,
+extern void thors_hammer_arcs_start(SceneEffectGroup *object, void *firstEffect, void *secondEffect,
                           void *firstNode, void *secondNode, void *controller);
 extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0FD48(void *);
@@ -477,7 +477,7 @@ dispatch:
         command.tracker.node = &positionEffect1->tracker;
         command.tracker.particle = particle0;
         EgoThLine_init(&message->tracker);
-        func_01B0CD88(&D_01B0BC08, particle0, particle1,
+        thors_hammer_arcs_start(&D_01B0BC08, particle0, particle1,
                       linked0, linked1, positionEffect0);
         {
             /* DEBT(REG): Keep the header in a1 while preparing the target and argument. */

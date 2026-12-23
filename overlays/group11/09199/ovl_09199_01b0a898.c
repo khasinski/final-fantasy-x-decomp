@@ -2,7 +2,7 @@
 #include "externs.h"
 
 
-void func_01B0A898(u8 *a0, int a1)
+void ego_task_start_with_arg(u8 *a0, int a1)
 {
     void *m[4];
 

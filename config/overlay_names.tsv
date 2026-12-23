@@ -4991,3 +4991,17 @@ overlays/group11/09196/ovl_09196_be38.c	func_01B0BE38	anima_summon_battle_effect
 overlays/group11/09577/ovl_09577_b708.c	func_01B0B708	dark_anima_summon_battle_effect_init	Calls init_battle_effect(command, 1) for Dark Anima Summon.
 overlays/group11/09196/ovl_09196_01b12a48.c	func_01B12A48	EgoNode_attach_with_ptrs	Attaches EgoNode to parent and assigns payload pointers p30 and p34.
 overlays/group11/09577/ovl_09577_12320.c	func_01B12320	EgoNode_attach_with_ptrs	Attaches EgoNode to parent and assigns payload pointers p30 and p34.
+overlays/group11/09199/ovl_09199_01b0a628.c	func_01B0A628	ixion_thors_hammer_caster_task	Drives Ixion Thor's Hammer (09199) caster motion states 10..62 and 10000.
+overlays/group11/09199/ovl_09199_01b0a898.c	func_01B0A898	ego_task_start_with_arg	Shared Ego task starter linking callback g_fn_cb with integer argument a1 (n=4).
+overlays/group11/09199/ovl_09199_01b0a908.c	func_01B0A908	ixion_thors_hammer_hits_task	Drives Ixion Thor's Hammer (09199) target hits, falls, and TkSetVibrateStream.
+overlays/group11/09199/ovl_09199_01b0ae08.c	func_01B0AE08	thors_hammer_arcs_task	Steps dual thunder arc nodes and expands ring radius for Thor's Hammer (09199/09208).
+overlays/group11/09199/ovl_09199_01b0ae08.c	func_01B0AFE8	thors_hammer_arcs_start	Links thors_hammer_arcs_task storing arc sub-node pointers (09199/09208).
+overlays/group11/09199/ovl_09199_b098.c	func_01B0B098	ixion_thors_hammer_camera_task	Ixion Thor's Hammer (09199) camera state machine.
+overlays/group11/09199/ovl_09199_01b0bfa0.c	func_01B0BFA0	thors_hammer_camera_start	Links Thor's Hammer camera task starting at state 0x64 (09199/09208).
+overlays/group11/09199/ovl_09199_c000.c	func_01B0C000	ixion_thors_hammer_scene_task	Main Ixion Thor's Hammer (09199) scene director.
+overlays/group11/09199/ovl_09199_01b0d980.c	func_01B0D980	ixion_thors_hammer_cleanup	Detaches main actor and restores draw mask bit 4 on Thor's Hammer exit.
+overlays/group11/09559/ovl_09559_01b05550.c	func_01B05550	delta_attack_place_targets	Places Delta Attack targets scaled relative to leader or in circle via scene_actors_place_in_circle.
+overlays/group11/09559/ovl_09559_more500_6918.c	func_01B06918	scene_camera_start_script	Selects camera script index, resets frame/counters, and applies initial keyframe (same as 09711/09712).
+overlays/group11/09559/ovl_09559_more500_69d0.c	func_01B069D0	scene_after_ot3d_draw_pools	After-OT3D callback stepping PPP part and drawing curve/line-trail pools (same as 09711/09712).
+overlays/group11/09559/ovl_09559_01b06a08.c	func_01B06A08	delta_attack_init	Delta Attack overlay init checking special battle IDs, setting up actor slots, camera, and pools.
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B02D98	mat4_copy_row2	Copies third row (offset +8 floats) of a 4x4 matrix via sceVu0CopyVector.

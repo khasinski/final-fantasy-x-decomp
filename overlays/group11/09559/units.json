@@ -4393,7 +4393,7 @@
       "scene_actor_set_draw_situation": "0x01B051A8",
       "scene_targets_set_draw_situation": "0x01B051B0",
       "scene_actors_place_in_circle": "0x01B05460",
-      "func_01B05550": "0x01B05550",
+      "delta_attack_place_targets": "0x01B05550",
       "scene_curve_pool_init": "0x01B05638",
       "scene_curve_pool_tick": "0x01B05670",
       "scene_curve_pool_alloc": "0x01B056A8",
@@ -4405,7 +4405,7 @@
       "scene_slot80_pool_alloc": "0x01B062B0",
       "scene_sprite_pool_spawn_on_bones": "0x01B062E8",
       "scene_camera_set_yaw_pos": "0x01B06408",
-      "func_01B06918": "0x01B06918",
+      "scene_camera_start_script": "0x01B06918",
       "scene_camera_seq_step": "0x01B06968",
       "dptoli": "0x002EC2A0"
     }
