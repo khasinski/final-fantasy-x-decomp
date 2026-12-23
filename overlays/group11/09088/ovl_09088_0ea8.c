@@ -4,7 +4,7 @@ extern float Ch_GetScaleX(struct Chr *);
 extern float Ch_GetScaleY(struct Chr *);
 extern float Ch_GetScaleZ(struct Chr *);
 
-void func_01B00EA8(int a0, float *out)
+void effect_target_get_scale(int a0, float *out)
 {
     struct Chr *chr = effect_target_get_handle(a0);
     out[0] = Ch_GetScaleX(chr) * 0.01f;

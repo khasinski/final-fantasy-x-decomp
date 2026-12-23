@@ -4447,3 +4447,29 @@ overlays/group11/09064/ovl_09064_01b0d930.c	ovl_09064_01b0d930	scan_dma_blend_fb
 overlays/group11/09064/ovl_09064_01b0dde0.c	ovl_09064_01b0dde0	scan_dma_draw_tint_rect	Builds and immediately sends via GIF DMA a solid RGBA alpha-blended screen tint rectangle.
 overlays/group11/09064/ovl_09064_01b0e250.c	ovl_09064_01b0e250	scan_dma_capture_fb_half	Builds and immediately sends via GIF DMA a half-resolution capture of the framebuffer into scratch buffer 0x00D0.
 overlays/group11/09064/ovl_09064_01b0e490.c	ovl_09064_01b0e490	scan_dma_blend_half_to_fb	Builds and immediately sends via GIF DMA an alpha-blended quad from half-res scratch buffer 0x1A00 to framebuffer.
+overlays/group11/09088/ovl_09088_next_scene0.c	func_01B00730	effect_simple_ovl_init	Initializes battle targets, screen color, pools, VRAM, and OEF2 texture/sound cues for simple effect overlay.
+overlays/group11/09088/ovl_09088_next_scene0.c	func_01B007B8	effect_simple_ovl_fini	Restores screen color and map color mod on simple effect overlay teardown.
+overlays/group11/09088/ovl_09088_07f0.c	func_01B007F0	effect_simple_ovl_ready_poll	Waits for cue/ready/motion level, starts the particle effect, and installs update/draw callbacks.
+overlays/group11/09088/ovl_09088_next_scene1.c	func_01B00890	effect_run_update_tasks	Runs effect task group 1 (canonical effect_run_update_tasks).
+overlays/group11/09088/ovl_09088_next_scene1.c	func_01B008B0	effect_run_camera_tasks	Runs effect task groups 0 and 2 (canonical effect_run_camera_tasks).
+overlays/group11/09088/ovl_09088_0958.c	func_01B00958	effect_simple_single_particle_start	Initializes particle manager, starts part 0 at target 0 center position, and queues termination polling task.
+overlays/group11/09088/ovl_09088_0a30.c	func_01B00A30	effect_targets_init_battle	Populates SceneTargets with caster, target IDs, character handles, and per-target damage/hit counts.
+overlays/group11/09088/ovl_09088_next_scene2.c	func_01B00BA8	effect_targets_sort_list	Sorts the target list via MsGetTargetSortList (canonical effect_targets_sort_list).
+overlays/group11/09088/ovl_09088_0cf0.c	func_01B00CF0	effect_target_get_pos	Retrieves target position with mode 0=root, 1=opt6, 2=center, 3=ground (canonical effect_target_get_pos).
+overlays/group11/09088/ovl_09088_0cf0.c	func_01B00DD8	effect_target_set_pos	Sets target position via MsSetChrPos or Ch_SetPos/Ch_SetPos3 (canonical effect_target_set_pos).
+overlays/group11/09088/ovl_09088_0ea8.c	func_01B00EA8	effect_target_get_scale	Reads target XYZ scale divided by 100 (canonical effect_target_get_scale).
+overlays/group11/09088/ovl_09088_next_scene3.c	func_01B00F20	effect_target_get_height	Returns Ch_GetFixHeight for the target handle (canonical effect_target_get_height).
+overlays/group11/09088/ovl_09088_next_scene3.c	func_01B00F48	effect_target_get_thickness	Returns Ch_GetThicknessBtl for the target handle (canonical effect_target_get_thickness).
+overlays/group11/09088/ovl_09088_1088.c	func_01B01088	mtx_scale_3x3_100	Scales the 3x3 basis rows of a 4x4 matrix by 100.0f.
+overlays/group11/09088/ovl_09088_next_scene4.c	func_01B011D0	effect_target_is_flying	Returns MsGetChrFly for the target character ID (canonical effect_target_is_flying).
+overlays/group11/09088/ovl_09088_next_scene5.c	func_01B01228	effect_target_set_visible	Sets visibility of a target character via MsSetChrVisible (canonical effect_target_set_visible).
+overlays/group11/09088/ovl_09088_next_scene5.c	func_01B01258	effect_target_set_visible_slot1	Sets visibility of fixed character ID 1 via MsSetChrVisible.
+overlays/group11/09088/ovl_09088_12c8.c	func_01B012C8	effect_target_set_transparent	Sets transparency alpha and duration on target character (canonical effect_target_set_transparent).
+overlays/group11/09088/ovl_09088_12c8.c	func_01B01308	effect_target_set_org_mtx	Saves or clears target character origin matrix via Ch_SetOrgMatrix (canonical effect_target_set_org_mtx).
+overlays/group11/09088/ovl_09088_12c8.c	func_01B013A0	effect_target_face_target	Turns the caster to face the specified target via MsSetChrDirTarget.
+overlays/group11/09088/ovl_09088_1418.c	ovl_09088_1418	effect_targets_shuffle_hit_order	Generates a randomized per-hit target index sequence weighted by each target's hit count.
+overlays/group11/09088/ovl_09088_15b8.c	func_01B015B8	effect_load_tex_clut_counts	Loads n1 textures and n2 CLUTs starting from index 0 via op_oef2_texture_load/clut_load.
+overlays/group11/09088/ovl_09088_15b8.c	func_01B01668	effect_load_tex_clut_offset	Loads n1 textures and n2 CLUTs starting from index base via op_oef2_texture_load/clut_load.
+overlays/group11/09088/ovl_09088_15b8.c	func_01B01720	effect_load_tex_clut_lists	Loads textures and CLUTs from -1-terminated index lists via op_oef2_texture_load/clut_load.
+overlays/group11/09088/ovl_09088_1820.c	func_01B01820	mtx_make_unit_scale_001	Initializes a 4x4 matrix to an identity matrix uniformly scaled by 0.01f.
+overlays/group11/09088/ovl_09088_1820.c	func_01B01860	effect_motion_seq_init	Initializes a MotionSequence for a target character ID and command list (canonical effect_motion_seq_init).
