@@ -1,78 +1,80 @@
-/* Shared 09427-cluster script ops 6540..674c (524 B span / 500 B code, 10 funcs). */
+#include "effect_script_commands.h"
 
-#include "effect_script.h"
+void effect_target_bindeff_off(int target);
+void effect_set_other_allies_visible(int visible);
+EffectCamera *effect_camera_get_slot(int id);
+void effect_camera_track_set_table_eased(EffectCamera *camera, int vector, float *keys, float *curve, int count,
+                                         int framesPerKey);
+void effect_camera_track_set_orbit_eased(EffectCamera *camera, int vector, float *keys, float *curve, int count,
+                                         int framesPerKey);
+void effect_set_map_render(int on);
+void effect_vibrate_stream_play(void *resource, int entry, int vibration);
+void effect_set_party_visible(int visible);
+void effect_hide_opponents_if_allowed(void);
 
-extern void effect_target_bindeff_off(int);
-extern void effect_set_other_allies_visible(int);
-extern void *effect_camera_get_slot(int);
-extern void effect_camera_track_set_table_eased(void *, int, int, int, int, int);
-extern void effect_camera_track_set_orbit_eased(void *, int, int, int, int, int);
-extern void effect_set_map_render(int);
-extern void effect_vibrate_stream_play(int, int, int);
-extern void effect_set_party_visible(int);
-extern void effect_hide_opponents_if_allowed(void);
-
-EffectScriptWord *effect_script_op_target_bindeff_off(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_target_bindeff_off(EffectScript *vm, EffectScriptTarget *cmd)
 {
-    effect_target_bindeff_off(pc->signedHalf[1]);
-    return pc + 1;
+    effect_target_bindeff_off(cmd->target);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_other_allies_visible(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_other_allies_visible(EffectScript *vm, EffectScriptIndexValue *cmd)
 {
-    effect_set_other_allies_visible(pc[1].number);
-    return pc + 2;
+    effect_set_other_allies_visible(cmd->value);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_camera_track_table_eased(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_camera_track_table_eased(EffectScript *vm, EffectScriptCameraTrackEased *cmd)
 {
-    effect_camera_track_set_table_eased(effect_camera_get_slot(pc->cmd.arg), pc[1].number, pc[2].number, pc[3].number, pc[4].number, pc[5].number);
-    return pc + 6;
+    effect_camera_track_set_table_eased(effect_camera_get_slot(cmd->camera), cmd->vector, cmd->keys, cmd->curve,
+                                        cmd->count, cmd->framesPerKey);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_camera_track_orbit_eased(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_camera_track_orbit_eased(EffectScript *vm, EffectScriptCameraTrackEased *cmd)
 {
-    effect_camera_track_set_orbit_eased(effect_camera_get_slot(pc->cmd.arg), pc[1].number, pc[2].number, pc[3].number, pc[4].number, pc[5].number);
-    return pc + 6;
+    effect_camera_track_set_orbit_eased(effect_camera_get_slot(cmd->camera), cmd->vector, cmd->keys, cmd->curve,
+                                        cmd->count, cmd->framesPerKey);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_map_render(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_map_render(EffectScript *vm, EffectScriptIndexValue *cmd)
 {
-    effect_set_map_render(pc[1].number);
-    return pc + 2;
+    effect_set_map_render(cmd->value);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_goto_if_native(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_goto_if_native(EffectScript *vm, EffectScriptBranch *cmd)
 {
-    if (pc[1].predicate() == 1) {
-        return pc[2].address;
+    if (cmd->condition() == 1) {
+        return cmd->address;
     }
-    return pc + 3;
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_vibrate(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_vibrate(EffectScript *vm, EffectScriptVibration *cmd)
 {
-    effect_vibrate_stream_play(pc[1].number, pc->signedHalf[1], pc[2].number);
-    return pc + 3;
+    effect_vibrate_stream_play(cmd->resource, cmd->entry, cmd->vibration);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_party_visible(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_party_visible(EffectScript *vm, EffectScriptIndexValue *cmd)
 {
-    effect_set_party_visible(pc[1].number);
-    return pc + 2;
+    effect_set_party_visible(cmd->value);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_hide_opponents_if_allowed(EffectScript *ctx, EffectScriptWord *pc)
+void *effect_script_op_hide_opponents_if_allowed(EffectScript *vm, EffectScriptShort *cmd)
 {
     effect_hide_opponents_if_allowed();
-    return pc + 1;
+    return cmd + 1;
 }
 
-void effect_script_start(EffectScript *ctx, EffectScriptWord *pc)
+void effect_script_start(EffectScript *vm, EffectScriptWord *script)
 {
-    ctx->pc = pc;
-    ctx->onTick = 0;
-    ctx->loop_sp = 0;
-    ctx->call_sp = 0;
-    ctx->state = EFFECT_SCRIPT_RUNNING;
+    vm->pc = script;
+    vm->onTick = 0;
+    vm->loop_sp = 0;
+    vm->call_sp = 0;
+    vm->state = EFFECT_SCRIPT_RUNNING;
 }

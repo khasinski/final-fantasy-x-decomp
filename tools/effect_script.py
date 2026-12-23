@@ -47,18 +47,18 @@ OPS = [
     ("TEX_CUE", "-", "ph"),             # 15
     ("TEX_POLL", "-", ""),
     ("PARTICLE_FREE", "-", "pp"),
-    ("PARTICLE_FLAG0", "u", "p"),
+    ("PARTICLE_PAUSE", "u", "p"),
     ("TARGET_VISIBLE", "s", "s"),
     ("TARGET_HIDE_MODEL", "s", "s"),      # 20
     ("TARGETS_VISIBLE", "-", "s"),
-    ("ALL_VISIBLE", "-", "s"),
+    ("OPPONENTS_VISIBLE", "-", "s"),
     ("CAMERA_SELECT", "u", ""),
     ("CAMERA_DEPTH", "u", "p"),
-    ("CAMERA_REF1", "u", "p"),            # 25
-    ("CAMERA_REF0", "u", "p"),
+    ("CAMERA_POSITION", "u", "p"),            # 25
+    ("CAMERA_TARGET", "u", "p"),
     ("CAMERA_ROLL", "u", "p"),
-    ("CAMERA_TRACK3", "u", "spss"),
-    ("CAMERA_TRACK5", "u", "spss"),
+    ("CAMERA_TRACK", "u", "spss"),
+    ("CAMERA_ORBIT", "u", "spss"),
     ("CAMERA_ROLL_KEYS", "u", "pss"),     # 30
     ("CAMERA_DEPTH_KEYS", "u", "pss"),
     ("TARGET_SHADE", "s", "qqqs"),
@@ -74,14 +74,14 @@ OPS = [
     ("SCREEN_FOCUS", "u", "x"),
     ("TARGET_BIND_EFFECT", "s", ""),
     ("TARGET_UNBIND_EFFECT", "s", ""),
-    ("OTHERS_VISIBLE", "-", "s"),         # 45
-    ("CAMERA_TRACK4", "u", "sppss"),
-    ("CAMERA_TRACK6", "u", "sppss"),
+    ("OTHER_ALLIES_VISIBLE", "-", "s"),         # 45
+    ("CAMERA_TRACK_EASED", "u", "sppss"),
+    ("CAMERA_ORBIT_EASED", "u", "sppss"),
     ("RENDER_ENABLE", "-", "s"),
     ("GOTO_IF_NATIVE", "-", "pc"),
     ("VIBRATE", "s", "px"),      # 50
-    ("LIST9_VISIBLE", "-", "s"),
-    ("HIDE_ALL_UNLESS_LISTED", "-", ""),
+    ("PARTY_VISIBLE", "-", "s"),
+    ("HIDE_OPPONENTS_IF_ALLOWED", "-", ""),
 ]
 NAMES = {name: op for op, (name, _, _) in enumerate(OPS)}
 LENGTHS = [1 + len(words) for _, _, words in OPS]

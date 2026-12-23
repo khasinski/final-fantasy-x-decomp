@@ -1,59 +1,63 @@
-#include "effect_script.h"
-#include "effect_camera.h"
+#include "effect_script_commands.h"
 
 void effect_camera_set_active(u32 id);
 EffectCamera *effect_camera_get_slot(int id);
-void effect_camera_track_set_table(EffectCamera *slot, int sel, float *src, int count, int n);
+void effect_camera_track_set_table(EffectCamera *camera, int vector, float *keys, int count, int framesPerKey);
 
-EffectScriptWord *effect_script_op_camera_select(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_camera_select(EffectScript *vm, EffectScriptShort *cmd)
 {
-    effect_camera_set_active(pc->cmd.arg);
-    return pc + 1;
+    effect_camera_set_active(cmd->value);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_camera_depth(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_camera_depth(EffectScript *vm, EffectScriptCameraValue *cmd)
 {
-    EffectCamera *s = effect_camera_get_slot(pc->cmd.arg);
-    s->screenDepth = *pc[1].values;
-    return pc + 2;
+    EffectCamera *camera = effect_camera_get_slot(cmd->camera);
+
+    camera->screenDepth = *cmd->value;
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_camera_ref1(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_camera_position(EffectScript *vm, EffectScriptCameraValue *cmd)
 {
-    EffectCamera *s = effect_camera_get_slot(pc->cmd.arg);
-    float *v = pc[1].values;
-    float x = v[0];
-    float y = v[1];
-    float z = v[2];
-    s->ref1.x = x;
-    s->ref1.y = y;
-    s->ref1.z = z;
-    return pc + 2;
+    EffectCamera *camera = effect_camera_get_slot(cmd->camera);
+    float *value = cmd->value;
+    float x = value[0];
+    float y = value[1];
+    float z = value[2];
+
+    camera->position.x = x;
+    camera->position.y = y;
+    camera->position.z = z;
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_camera_ref0(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_camera_target(EffectScript *vm, EffectScriptCameraValue *cmd)
 {
-    EffectCamera *s = effect_camera_get_slot(pc->cmd.arg);
-    float *v = pc[1].values;
-    float x = v[0];
-    float y = v[1];
-    float z = v[2];
-    s->ref0.x = x;
-    s->ref0.y = y;
-    s->ref0.z = z;
-    return pc + 2;
+    EffectCamera *camera = effect_camera_get_slot(cmd->camera);
+    float *value = cmd->value;
+    float x = value[0];
+    float y = value[1];
+    float z = value[2];
+
+    camera->target.x = x;
+    camera->target.y = y;
+    camera->target.z = z;
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_camera_roll(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_camera_roll(EffectScript *vm, EffectScriptCameraValue *cmd)
 {
-    EffectCamera *s = effect_camera_get_slot(pc->cmd.arg);
-    s->roll = *pc[1].values;
-    return pc + 2;
+    EffectCamera *camera = effect_camera_get_slot(cmd->camera);
+
+    camera->roll = *cmd->value;
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_camera_track_table(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_camera_track_table(EffectScript *vm, EffectScriptCameraTrack *cmd)
 {
-    EffectCamera *s = effect_camera_get_slot(pc->cmd.arg);
-    effect_camera_track_set_table(s, pc[1].value, pc[2].values, pc[3].value, pc[4].value);
-    return pc + 5;
+    EffectCamera *camera = effect_camera_get_slot(cmd->camera);
+
+    effect_camera_track_set_table(camera, cmd->vector, cmd->keys, cmd->count, cmd->framesPerKey);
+    return cmd + 1;
 }

@@ -72,12 +72,12 @@ int sink_death_scene_init(void)
     effect_camera_set_active(0);
 
     cam = effect_camera_get_slot(-1);
-    cam->ref1.x = -376.0f;
-    cam->ref1.y = 65.0f;
-    cam->ref1.z = 199.0f;
-    cam->ref0.x = -199.0f;
-    cam->ref0.y = -5.0f;
-    cam->ref0.z = 64.0f;
+    cam->position.x = -376.0f;
+    cam->position.y = 65.0f;
+    cam->position.z = 199.0f;
+    cam->target.x = -199.0f;
+    cam->target.y = -5.0f;
+    cam->target.z = 64.0f;
 
     effect_script_start(&g_7530, g_568);
     effect_task_enqueue(effect_task_alloc(sink_death_main_task));
@@ -165,12 +165,12 @@ void sink_death_cam_snap(void)
 {
     EffectCamera *cam = effect_camera_get_slot(-1);
 
-    cam->ref1.x = 128.0f;
-    cam->ref1.y = -16.0f;
-    cam->ref1.z = 62.0f;
-    cam->ref0.x = -270.0f;
-    cam->ref0.y = -13.0f;
-    cam->ref0.z = 62.0f;
+    cam->position.x = 128.0f;
+    cam->position.y = -16.0f;
+    cam->position.z = 62.0f;
+    cam->target.x = -270.0f;
+    cam->target.y = -13.0f;
+    cam->target.z = 62.0f;
 }
 
 void sink_death_cam_track_start(void)

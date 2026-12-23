@@ -13,7 +13,7 @@ s32 effect_script_run_gated(EffectScript *arg0) {
 
     p = arg0->pc;
     while (arg0->state == EFFECT_SCRIPT_RUNNING) {
-        p = D_01B00F50[p->cmd.opcode](arg0, p);
+        p = D_01B00F50[p->opcode](arg0, p);
     }
     arg0->pc = p;
 
@@ -21,7 +21,7 @@ s32 effect_script_run_gated(EffectScript *arg0) {
         case EFFECT_SCRIPT_STOPPED:
             return 1;
         case EFFECT_SCRIPT_WAIT_FRAMES:
-            if (arg0->wait != 0xFFFF) {
+            if (arg0->wait != EFFECT_SCRIPT_FOREVER) {
                 arg0->wait--;
                 if (arg0->wait == 0) {
                     arg0->state = EFFECT_SCRIPT_RUNNING;

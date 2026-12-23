@@ -1,18 +1,9 @@
-/* Shared 09427-cluster script op 5e58 (52 B, 1 func). */
+#include "effect_script_commands.h"
 
-#include "common.h"
+void effect_motion_seq_init_sys(int target, void *sequence, void *commands);
 
-typedef struct {
-    s16 op;
-    s16 a;
-    int b;
-    int c;
-} Cmd3_09427_5e58;
-
-extern void effect_motion_seq_init_sys(int, int, int);
-
-void *effect_script_op_motion_start_model(void *ctx, Cmd3_09427_5e58 *cmd)
+void *effect_script_op_motion_start_model(EffectScript *vm, EffectScriptMotion *cmd)
 {
-    effect_motion_seq_init_sys(cmd->a, cmd->b, cmd->c);
+    effect_motion_seq_init_sys(cmd->target, cmd->sequence, cmd->commands);
     return cmd + 1;
 }

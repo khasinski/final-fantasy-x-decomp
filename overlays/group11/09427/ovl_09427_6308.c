@@ -1,77 +1,44 @@
-/* Shared 09427-cluster script ops 6308..6430 (296 B span / 288 B code, 6 funcs). */
-
-#include "common.h"
+#include "effect_script_commands.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    s16 op;
-    s16 a;
-} Cmd1;
+void effect_target_set_draw_en_effect(int target, int on);
+void effect_se_play(void *resource, int sound, int pan, int volumeScale);
+void effect_sound_stream_cue(void *resource, int sound, int stream);
+void effect_sound_cue_poll(void);
+void effect_target_set_shadow(int target, int on);
 
-typedef struct {
-    u16 op;
-    u16 a;
-} Cmd1U;
-
-typedef struct {
-    s16 op;
-    s16 a;
-    int b;
-} Cmd2_09427_6308;
-
-typedef struct {
-    s16 op;
-    s16 a;
-    int b;
-    int c;
-} Cmd3_09427_6308;
-
-typedef struct {
-    s16 op;
-    s16 a;
-    int b;
-    s16 c;
-    s16 d;
-} Cmd3H;
-
-extern void effect_target_set_draw_en_effect(int, int);
-extern void effect_se_play(int, int, int, int);
-extern void effect_sound_stream_cue(int, int, int);
-extern void effect_sound_cue_poll(void);
-extern void effect_target_set_shadow(int, int);
-
-void *effect_script_op_target_en_effect(void *ctx, Cmd2_09427_6308 *cmd)
+void *effect_script_op_target_en_effect(EffectScript *vm, EffectScriptTargetValue *cmd)
 {
-    effect_target_set_draw_en_effect(cmd->a, cmd->b);
+    effect_target_set_draw_en_effect(cmd->target, cmd->value);
     return cmd + 1;
 }
 
-void *effect_script_op_se_on(void *ctx, Cmd3H *cmd)
+void *effect_script_op_se_on(EffectScript *vm, EffectScriptSound *cmd)
 {
-    effect_se_play(cmd->b, cmd->a, cmd->c, cmd->d);
+    effect_se_play(cmd->resource, cmd->sound, cmd->pan, cmd->volumeScale);
     return cmd + 1;
 }
 
-void *effect_script_op_se_stream_cue(void *ctx, Cmd3_09427_6308 *cmd)
+void *effect_script_op_se_stream_cue(EffectScript *vm, EffectScriptSoundStream *cmd)
 {
-    effect_sound_stream_cue(cmd->b, cmd->a, cmd->c);
+    effect_sound_stream_cue(cmd->resource, cmd->sound, cmd->stream);
     return cmd + 1;
 }
 
-void *effect_script_op_se_poll(void *ctx, Cmd1 *cmd)
+void *effect_script_op_se_poll(EffectScript *vm, EffectScriptShort *cmd)
 {
     effect_sound_cue_poll();
     return cmd + 1;
 }
 
-void *effect_script_op_screen_blur(void *ctx, Cmd1U *cmd)
+void *effect_script_op_screen_blur(EffectScript *vm, EffectScriptShort *cmd)
 {
-    Sg_Blur(cmd->a);
+    Sg_Blur(cmd->value);
     return cmd + 1;
 }
 
-void *effect_script_op_target_shadow(void *ctx, Cmd2_09427_6308 *cmd)
+void *effect_script_op_target_shadow(EffectScript *vm, EffectScriptTargetValue *cmd)
 {
-    effect_target_set_shadow(cmd->a, cmd->b);
+    effect_target_set_shadow(cmd->target, cmd->value);
     return cmd + 1;
 }

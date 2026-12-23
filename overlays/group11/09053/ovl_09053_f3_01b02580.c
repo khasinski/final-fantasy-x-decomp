@@ -5,7 +5,7 @@
 
 void func_01B024B0(int idx, int val);
 
-void effect_targets_apply_int(int visible)
+void effect_targets_set_visible(int visible)
 {
     int i;
 

@@ -43,7 +43,7 @@ typedef struct EffectCamera {
     } transform;
     float unk40, unk44, roll;
     u32 pad4C;
-    EffectVec ref1, ref0;         /* 0x50, 0x60 */
+    EffectVec position, target;   /* 0x50, 0x60: where the camera is and what it looks at */
     EffectTrack track[2];         /* 0x70 */
     EffectRamp ramp[2];           /* 0xF0 */
     EffectCameraShake shake;      /* 0x128 */

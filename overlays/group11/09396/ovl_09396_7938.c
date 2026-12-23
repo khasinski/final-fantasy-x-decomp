@@ -37,9 +37,9 @@ void effect_project_target_to_screen(ScreenProjection *a0)
     case 4: {
         EffectCamera *p = effect_camera_get_slot(a0->target);
         if (p->useTransform == 0) {
-            MMI_COPY_VEC_A3(pos, &p->ref0);
+            MMI_COPY_VEC_A3(pos, &p->target);
         } else {
-            sceVu0ApplyMatrix(pos, p, &p->ref0);
+            sceVu0ApplyMatrix(pos, p, &p->target);
         }
         flag = 1;
         break;

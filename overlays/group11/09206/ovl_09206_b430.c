@@ -7,7 +7,7 @@ s32 effect_script_run(EffectScript *vm)
     EffectScriptWord *pc = vm->pc;
 
     while (vm->state == EFFECT_SCRIPT_RUNNING) {
-        pc = D_01B00FB0[pc->cmd.opcode](vm, pc);
+        pc = D_01B00FB0[pc->opcode](vm, pc);
     }
     vm->pc = pc;
 
@@ -15,7 +15,7 @@ s32 effect_script_run(EffectScript *vm)
     case EFFECT_SCRIPT_STOPPED:
         return 1;
     case EFFECT_SCRIPT_WAIT_FRAMES:
-        if (vm->wait != 0xFFFF) {
+        if (vm->wait != EFFECT_SCRIPT_FOREVER) {
             if (--vm->wait == 0) {
                 vm->state = EFFECT_SCRIPT_RUNNING;
             }

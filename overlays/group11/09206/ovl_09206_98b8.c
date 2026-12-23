@@ -37,18 +37,18 @@ void effect_camera_init(s32 a0)
         s->unk145 = 0;
         s->useTransform = 0;
         s->active = 0;
-        s->ref1.w = 1.0f;
-        s->ref0.w = 1.0f;
+        s->position.w = 1.0f;
+        s->target.w = 1.0f;
         effect_camera_stop_tracks(s);
         s->unk40 = 0;
         s->unk44 = 0;
         s->roll = 0;
-        s->ref1.x = 0;
-        s->ref1.y = 0;
-        s->ref1.z = 0;
-        s->ref0.x = 0;
-        s->ref0.y = 0;
-        s->ref0.z = 0;
+        s->position.x = 0;
+        s->position.y = 0;
+        s->position.z = 0;
+        s->target.x = 0;
+        s->target.y = 0;
+        s->target.z = 0;
         s->screenDepth = 1024.0f;
     }
 

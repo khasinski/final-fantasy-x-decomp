@@ -9,7 +9,10 @@
 typedef union EffectScriptWord EffectScriptWord;
 typedef struct EffectScript EffectScript;
 typedef void (*EffectScriptCallback)(EffectScript *);
-typedef EffectScriptWord *(*EffectScriptOpcode)(EffectScript *, EffectScriptWord *);
+/* Takes the instruction as one of the records of effect_script_commands.h and returns the next instruction */
+typedef void *(*EffectScriptOpcode)(EffectScript *, void *);
+
+#define EFFECT_SCRIPT_FOREVER 0xFFFF /* wait or loop count that never runs down */
 
 enum {
     EFFECT_SCRIPT_STOPPED = 0,
@@ -18,28 +21,17 @@ enum {
     EFFECT_SCRIPT_WAIT_CALLBACK = 3
 };
 
+/* One word of a script, or a register */
 union EffectScriptWord {
-    struct {
-        u16 opcode;
-        u16 arg;
-    } cmd;
-    u16 half[2];
-    s16 signedHalf[2];
-    u32 value;
-    s32 fixed;
+    u16 opcode;
     s32 number;
-    float *values;
-    EffectScriptWord *address;
-    void (*callback)(void);
-    int (*predicate)(void);
-    EffectScriptCallback vmCallback;
-    struct P8PObj *particle;
+    void *address;
 };
 
 struct EffectScript {
     EffectScriptWord *pc;
-    EffectScriptWord *loop_pc[4];
-    EffectScriptWord *call_pc[4];
+    void *loop_pc[4];
+    void *call_pc[4];
     EffectScriptCallback onWait;  /* 0x24, state 3 only */
     EffectScriptCallback onTick;  /* 0x28, after either wait, even on the resume tick */
     EffectScriptWord reg[8];

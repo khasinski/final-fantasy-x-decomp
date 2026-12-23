@@ -1,24 +1,17 @@
-#include "effect_script.h"
+#include "effect_script_commands.h"
 
-void effect_target_set_shade_color(s32 a, float x, float y, float z, u32 b);
-void effect_target_set_transparent(s32 a, float x, u32 b);
+void effect_target_set_shade_color(int target, float red, float green, float blue, int frames);
+void effect_target_set_transparent(int target, float alpha, int frames);
 
-EffectScriptWord *effect_script_op_target_shade(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_target_shade(EffectScript *vm, EffectScriptShade *cmd)
 {
-    effect_target_set_shade_color(
-        pc->signedHalf[1],
-        (float)(pc[1].fixed) * (1.0f / 4096.0f),
-        (float)(pc[2].fixed) * (1.0f / 4096.0f),
-        (float)(pc[3].fixed) * (1.0f / 4096.0f),
-        pc[4].value);
-    return pc + 5;
+    effect_target_set_shade_color(cmd->target, EFFECT_SCRIPT_FIXED(cmd->red), EFFECT_SCRIPT_FIXED(cmd->green),
+                                  EFFECT_SCRIPT_FIXED(cmd->blue), cmd->frames);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_target_alpha(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_target_alpha(EffectScript *vm, EffectScriptAlpha *cmd)
 {
-    effect_target_set_transparent(
-        pc->signedHalf[1],
-        (float)(pc[1].fixed) * (1.0f / 4096.0f),
-        pc[2].value);
-    return pc + 3;
+    effect_target_set_transparent(cmd->target, EFFECT_SCRIPT_FIXED(cmd->alpha), cmd->frames);
+    return cmd + 1;
 }

@@ -35,9 +35,9 @@ void effect_camera_track_set_orbit(EffectCamera *obj, int sel, float *src, int c
     EffectTrack *t = effect_camera_get_track(obj, sel);
 
     if (sel == 0) {
-        t->ref = &obj->ref0;
+        t->ref = &obj->target;
     } else {
-        t->ref = &obj->ref1;
+        t->ref = &obj->position;
     }
     t->src = src;
     t->count = count;
@@ -52,9 +52,9 @@ void effect_camera_track_set_orbit_eased(EffectCamera *obj, int sel, float *src,
     EffectTrack *t = effect_camera_get_track(obj, sel);
 
     if (sel == 0) {
-        t->ref = &obj->ref0;
+        t->ref = &obj->target;
     } else {
-        t->ref = &obj->ref1;
+        t->ref = &obj->position;
     }
     t->src = src;
     t->arg = arg;

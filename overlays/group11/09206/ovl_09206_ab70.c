@@ -1,41 +1,40 @@
-#include "effect_script.h"
-#include "p8_types.h"
+#include "effect_script_commands.h"
 
-void effect_tex_clut_cue_range(u32 a, u32 b, u32 c);
+void effect_tex_clut_cue_range(void *resource, u32 first, u32 last);
 void effect_tex_clut_cue_poll(void);
-void particle_mgr_free(u32 a, u32 b);
-void effect_target_set_visible(s32 a, u32 b);
+void particle_mgr_free(void *manager, P8PObj *particle);
+void effect_target_set_visible(int target, int visible);
 
-EffectScriptWord *effect_script_op_tex_cue(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_tex_cue(EffectScript *vm, EffectScriptTextures *cmd)
 {
-    effect_tex_clut_cue_range(pc[1].value, pc[2].half[0], pc[2].half[1]);
-    return pc + 3;
+    effect_tex_clut_cue_range(cmd->resource, cmd->first, cmd->last);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_tex_poll(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_tex_poll(EffectScript *vm, EffectScriptShort *cmd)
 {
     effect_tex_clut_cue_poll();
-    return pc + 1;
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_particle_free(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_particle_free(EffectScript *vm, EffectScriptParticleFree *cmd)
 {
-    particle_mgr_free(pc[1].value, pc[2].value);
-    return pc + 3;
+    particle_mgr_free(cmd->manager, cmd->particle);
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_particle_flag0(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_particle_pause(EffectScript *vm, EffectScriptParticlePause *cmd)
 {
-    if (pc->cmd.arg == 1) {
-        pc[1].particle->flags |= 1;
+    if (cmd->paused == 1) {
+        cmd->particle->flags |= 1;
     } else {
-        pc[1].particle->flags &= ~1;
+        cmd->particle->flags &= ~1;
     }
-    return pc + 2;
+    return cmd + 1;
 }
 
-EffectScriptWord *effect_script_op_target_visible(EffectScript *vm, EffectScriptWord *pc)
+void *effect_script_op_target_visible(EffectScript *vm, EffectScriptTargetValue *cmd)
 {
-    effect_target_set_visible(pc->signedHalf[1], pc[1].value);
-    return pc + 2;
+    effect_target_set_visible(cmd->target, cmd->value);
+    return cmd + 1;
 }

@@ -190,7 +190,7 @@ overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02480	effect_target_set_m
 overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B024B0	effect_target_set_visible	Sets target visibility via MsSetChrVisible in battle or Ch_SetHideEffect(idx, !visible) otherwise.
 overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02520	effect_target_set_hide_effect	Sets hide-effect flag on target handle via Ch_SetHideEffect.
 overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02550	effect_target_set_visible_appear	Sets target appear visibility via MsSetChrVisibleAppear.
-overlays/group11/09053/ovl_09053_f3_01b02580.c	func_01B02580	effect_targets_apply_int	Loops over all targets 0..count-1 invoking a per-target (idx, int) helper (effect_target_set_visible in 223 containers, effect_target_set_weight in 9435/9492).
+overlays/group11/09053/ovl_09053_f3_01b02580.c	func_01B02580	effect_targets_set_visible	Loops over all targets 0..count-1 invoking a per-target (idx, int) helper (effect_target_set_visible in 223 containers, effect_target_set_weight in 9435/9492).
 overlays/group11/09053/ovl_09053_f3_01b02968.c	func_01B02968	effect_target_set_shade_color	Sets target character shade RGB color via Ch_SetShadeCol.
 overlays/group11/09053/ovl_09053_f3_01b029c8.c	func_01B029C8	effect_target_set_transparent	Sets target transparency via MsSetChrTransparent in battle or Ch_SetTransparent otherwise.
 overlays/group11/09053/ovl_09053_f3_01b029c8.c	func_01B02A58	effect_target_set_org_mtx	Copies root global matrix (or refreshes battle pos when m==0) and binds Ch_SetOrgMatrix(h, m).
@@ -674,8 +674,8 @@ overlays/group11/09206/ovl_09206_ramp.c	func_01B0A670	effect_camera_roll_step_le
 overlays/group11/09206/ovl_09206_ramp.c	func_01B0A728	effect_camera_roll_step_table	Steps roll EffectRamp mode 2 by sampling an angle table with angle_table_sample_smooth.
 overlays/group11/09206/ovl_09206_ptstep.c	func_01B0A7A8	effect_camera_depth_step	Dispatches screen-depth EffectRamp mode 1 to effect_camera_depth_step_table.
 overlays/group11/09427/ovl_09427_5af0.c	ovl_09427_5af0	effect_camera_depth_step_table	Steps screen-depth EffectRamp mode 1 by sampling a float table with float_table_sample_smooth.
-overlays/group11/09206/ovl_09206_a850.c	func_01B0A850	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera ref1 and ref0 (via effect_camera_shake.inc.c).
-overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e5c0	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera ref1 and ref0 (same effect_camera_shake.inc.c body).
+overlays/group11/09206/ovl_09206_a850.c	func_01B0A850	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera position and target (via effect_camera_shake.inc.c).
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e5c0	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera position and target (same effect_camera_shake.inc.c body).
 overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6730	effect_script_start	Initializes EffectScript VM (pc, onTick=0, loop_sp=0, call_sp=0, state=EFFECT_SCRIPT_RUNNING).
 overlays/group11/09206/ovl_09206_b430.c	func_01B0B430	effect_script_run	Plain EffectScript VM tick loop: dispatches opcodes while RUNNING, ticks wait/onWait, calls onTick, returns 1 when STOPPED.
 overlays/group11/09490/ovl_09490_a9c0.c	func_01B0A9C0	effect_script_run_gated	Gated EffectScript VM tick loop: returns 0 immediately while Sg_GetCurExecFrames()==0, otherwise executes effect_script_run logic.
@@ -704,18 +704,18 @@ overlays/group11/09427/ovl_09427_5e58.c	ovl_09427_5e58	effect_script_op_motion_s
 overlays/group11/09206/ovl_09206_ab70.c	func_01B0AB70	effect_script_op_tex_cue	EffectScript opcode 15 (TEX_CUE): calls effect_tex_clut_cue_range(oef2, first, last).
 overlays/group11/09206/ovl_09206_ab70.c	func_01B0ABA8	effect_script_op_tex_poll	EffectScript opcode 16 (TEX_POLL): calls effect_tex_clut_cue_poll().
 overlays/group11/09206/ovl_09206_ab70.c	func_01B0ABD0	effect_script_op_particle_free	EffectScript opcode 17 (PARTICLE_FREE): calls particle_mgr_free(mgr, obj).
-overlays/group11/09206/ovl_09206_ab70.c	func_01B0AC00	effect_script_op_particle_flag0	EffectScript opcode 18 (PARTICLE_FLAG0): sets or clears bit 0 of pc[1].particle->flags based on pc->cmd.arg.
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0AC00	effect_script_op_particle_pause	EffectScript opcode 18 (PARTICLE_PAUSE): sets or clears bit 0 of pc[1].particle->flags based on pc->cmd.arg.
 overlays/group11/09206/ovl_09206_ab70.c	func_01B0AC30	effect_script_op_target_visible	EffectScript opcode 19 (TARGET_VISIBLE): calls effect_target_set_visible(target, visible).
 overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5f80	effect_script_op_target_hide_model	EffectScript opcode 20 (TARGET_HIDE_MODEL): calls effect_target_set_hide_effect(target, hidden).
 overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5fb0	effect_script_op_targets_visible	EffectScript opcode 21 (TARGETS_VISIBLE): toggles visibility for every effect target.
-overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5fe0	effect_script_op_opponents_visible	EffectScript opcode 22 (ALL_VISIBLE): calls effect_set_opponents_visible(cmd->b).
+overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5fe0	effect_script_op_opponents_visible	EffectScript opcode 22 (OPPONENTS_VISIBLE): calls effect_set_opponents_visible(cmd->b).
 overlays/group11/09206/ovl_09206_acf0.c	func_01B0ACF0	effect_script_op_camera_select	EffectScript opcode 23 (CAMERA_SELECT): calls effect_camera_set_active(pc->cmd.arg).
 overlays/group11/09206/ovl_09206_acf0.c	func_01B0AD20	effect_script_op_camera_depth	EffectScript opcode 24 (CAMERA_DEPTH): sets slot->screenDepth = *pc[1].values.
-overlays/group11/09206/ovl_09206_acf0.c	func_01B0AD58	effect_script_op_camera_ref1	EffectScript opcode 25 (CAMERA_REF1): copies float[3] from pc[1].values into slot->ref1.
-overlays/group11/09206/ovl_09206_acf0.c	func_01B0ADA8	effect_script_op_camera_ref0	EffectScript opcode 26 (CAMERA_REF0): copies float[3] from pc[1].values into slot->ref0.
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0AD58	effect_script_op_camera_position	EffectScript opcode 25 (CAMERA_POSITION): copies float[3] from pc[1].values into slot->position.
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0ADA8	effect_script_op_camera_target	EffectScript opcode 26 (CAMERA_TARGET): copies float[3] from pc[1].values into slot->target.
 overlays/group11/09206/ovl_09206_acf0.c	func_01B0ADF8	effect_script_op_camera_roll	EffectScript opcode 27 (CAMERA_ROLL): sets slot->roll = *pc[1].values.
-overlays/group11/09206/ovl_09206_acf0.c	func_01B0AE30	effect_script_op_camera_track_table	EffectScript opcode 28 (CAMERA_TRACK3): calls effect_camera_track_set_table on selected camera slot.
-overlays/group11/09427/ovl_09427_6198.c	ovl_09427_6198	effect_script_op_camera_track_orbit	EffectScript opcode 29 (CAMERA_TRACK5): calls effect_camera_track_set_orbit on selected camera slot.
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0AE30	effect_script_op_camera_track_table	EffectScript opcode 28 (CAMERA_TRACK): calls effect_camera_track_set_table on selected camera slot.
+overlays/group11/09427/ovl_09427_6198.c	ovl_09427_6198	effect_script_op_camera_track_orbit	EffectScript opcode 29 (CAMERA_ORBIT): calls effect_camera_track_set_orbit on selected camera slot.
 overlays/group11/09427/ovl_09427_6198.c	ovl_09427_61e0	effect_script_op_camera_roll_table	EffectScript opcode 30 (CAMERA_ROLL_KEYS): calls effect_camera_roll_set_table on selected camera slot.
 overlays/group11/09427/ovl_09427_6198.c	ovl_09427_6220	effect_script_op_camera_depth_table	EffectScript opcode 31 (CAMERA_DEPTH_KEYS): calls effect_camera_depth_set_table on selected camera slot.
 overlays/group11/09206/ovl_09206_af40.c	func_01B0AF40	effect_script_op_target_shade	EffectScript opcode 32 (TARGET_SHADE): calls effect_target_set_shade_color with fixed-point RGB/4096.
@@ -731,14 +731,14 @@ overlays/group11/09206/ovl_09206_b110.c	func_01B0B188	effect_script_op_camera_sh
 overlays/group11/09206/ovl_09206_b110.c	func_01B0B1C0	effect_script_op_screen_focus	EffectScript opcode 42 (SCREEN_FOCUS): calls Sg_SetFocus(pc->cmd.arg, pc[1].value).
 overlays/group11/09206/ovl_09206_b110.c	func_01B0B1F0	effect_script_op_target_bindeff_on	EffectScript opcode 43 (TARGET_BIND_EFFECT): calls effect_target_bindeff_on(target).
 overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6540	effect_script_op_target_bindeff_off	EffectScript opcode 44 (TARGET_UNBIND_EFFECT): calls effect_target_bindeff_off(target).
-overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6570	effect_script_op_other_allies_visible	EffectScript opcode 45 (OTHERS_VISIBLE): calls effect_set_other_allies_visible(visible).
-overlays/group11/09427/ovl_09427_6540.c	ovl_09427_65a0	effect_script_op_camera_track_table_eased	EffectScript opcode 46 (CAMERA_TRACK4): calls effect_camera_track_set_table_eased on selected camera slot.
-overlays/group11/09427/ovl_09427_6540.c	ovl_09427_65e8	effect_script_op_camera_track_orbit_eased	EffectScript opcode 47 (CAMERA_TRACK6): calls effect_camera_track_set_orbit_eased on selected camera slot.
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6570	effect_script_op_other_allies_visible	EffectScript opcode 45 (OTHER_ALLIES_VISIBLE): calls effect_set_other_allies_visible(visible).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_65a0	effect_script_op_camera_track_table_eased	EffectScript opcode 46 (CAMERA_TRACK_EASED): calls effect_camera_track_set_table_eased on selected camera slot.
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_65e8	effect_script_op_camera_track_orbit_eased	EffectScript opcode 47 (CAMERA_ORBIT_EASED): calls effect_camera_track_set_orbit_eased on selected camera slot.
 overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6630	effect_script_op_map_render	EffectScript opcode 48 (RENDER_ENABLE): calls effect_set_map_render(enable).
 overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6660	effect_script_op_goto_if_native	EffectScript opcode 49 (GOTO_IF_NATIVE): jumps to pc[2].address when pc[1].predicate() == 1.
 overlays/group11/09427/ovl_09427_6540.c	ovl_09427_66a0	effect_script_op_vibrate	EffectScript opcode 50 (VIBRATE): calls effect_vibrate_stream_play(oef2, entry, arg).
-overlays/group11/09427/ovl_09427_6540.c	ovl_09427_66d8	effect_script_op_party_visible	EffectScript opcode 51 (LIST9_VISIBLE): calls effect_set_party_visible(visible).
-overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6708	effect_script_op_hide_opponents_if_allowed	EffectScript opcode 52 (HIDE_ALL_UNLESS_LISTED): calls effect_hide_opponents_if_allowed().
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_66d8	effect_script_op_party_visible	EffectScript opcode 51 (PARTY_VISIBLE): calls effect_set_party_visible(visible).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6708	effect_script_op_hide_opponents_if_allowed	EffectScript opcode 52 (HIDE_OPPONENTS_IF_ALLOWED): calls effect_hide_opponents_if_allowed().
 overlays/group11/09176/ovl_09176_5668.c	ovl_09176_5668	animated_trail_init	Initializes AnimatedTrail (shape_player_init, colors, scales) and fills all 32 ring-buffer positions from src.
 overlays/group11/09109/ovl_09109_4698.c	ovl_09286_51d8	animated_trail_draw	Advances AnimatedTrail ring buffer, ticks ShapePlayer, and draws interpolated trail stamps via op_shape_draw.
 overlays/group11/09286/ovl_09286_51d8.c	ovl_09286_51d8	animated_trail_draw	Identical body to ovl_09109_4698.c via shared/ovl_09286_51d8_09109.inc.c.
@@ -5207,7 +5207,7 @@ overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_0b68	sink_death_scene_init	Dea
 overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_0cf8	sink_death_main_task	Death (601D) main task running script and particles, then hiding target, freeing camera, and terminating.
 overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_0d98	sink_death_start_emitters	Death (601D) script callback starting particle emitters around target and fixed death coordinates.
 overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_0f98	sink_death_sink_path_start	Death (601D) script callback setting up 50-frame vertical sink path (+300 Y) and disabling target gravity/map ID.
-overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_1078	sink_death_cam_snap	Death (601D) script callback snapping camera ref0/ref1 to fixed death viewpoint.
+overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_1078	sink_death_cam_snap	Death (601D) script callback snapping camera target/position to fixed death viewpoint.
 overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_10d8	sink_death_cam_track_start	Death (601D) script callback starting 40-frame camera track interpolation on tracks 0 and 1.
 overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_1138	sink_death_shake_start	Death (601D) script callback starting vertical screen shake curve over 0x30 frames.
 overlays/group11/09249/ovl_09249_0a30.c	ovl_09249_0a30	rising_actor_load_start	Starts async load of spawned character resource via effect_chr_load_start.
