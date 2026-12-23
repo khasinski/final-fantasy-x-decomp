@@ -382,6 +382,11 @@ void MenuNameEntry_DeleteKey(void)
     }
 }
 
+static __inline__ int MenuPadHit(int pad, int mask)
+{
+    return pad & mask;
+}
+
 void MenuNameEntry_WindowCtrl(Task *t)
 {
     u32 rep;
@@ -417,11 +422,7 @@ void MenuNameEntry_WindowCtrl(Task *t)
         *state = 4;
     case 4:
         if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0 && g_TkMenuNameEntryChrId < 0) {
-            if (trg & 4) {
-                goto dec_tab; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            if (trg & 1) {
-            dec_tab:
+            if (MenuPadHit(trg, 4) || MenuPadHit(trg, 1)) {
                 PLAY_SE(0x80000004);
                 g_TkMenuNameEntryPage--;
                 if (g_TkMenuNameEntryPage < 0) {
