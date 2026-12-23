@@ -51,7 +51,7 @@ extern EgoClass g_vtbl_8540; /* EgoLookAng */
 extern void fn_001a7840(void *, s32, void *);
 extern void fn_002dce08(void *, void *, void *);
 
-void ovl_09194_01b08540(Ctx8540 *a0) {
+void EgoCamera_visit(Ctx8540 *a0) {
     Ctx8540 sub;
     Node8540 *s2 = a0->node;
 
@@ -88,7 +88,7 @@ void ovl_09194_01b08540(Ctx8540 *a0) {
     }
 }
 
-void ovl_09194_01b08698(Arg8540 *a0) {
+void EgoCamera_push_front(Arg8540 *a0) {
     Node8540 *v0 = a0->obj;
     Node8540 *a1 = a0->parent;
     a1->prev = v0;
@@ -99,7 +99,7 @@ void ovl_09194_01b08698(Arg8540 *a0) {
     a1->parent = v0;
 }
 
-void ovl_09194_01b086d0(Arg8540 *a0) {
+void EgoCamera_detach(Arg8540 *a0) {
     Node8540 *n = a0->obj;
     Node8540 *p = n->parent;
     if (p != 0) {
@@ -120,7 +120,7 @@ void ovl_09194_01b086d0(Arg8540 *a0) {
     }
 }
 
-void ovl_09194_01b08738(Arg8540 *a0) {
+void EgoLookAng_init(Arg8540 *a0) {
     Node8540 *n = a0->obj;
     Node8540 *p = a0->parent;
     n->flag_1a = 0xFF;

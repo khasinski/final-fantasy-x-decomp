@@ -51,7 +51,7 @@ extern void fn_001d9f08(s32);
 extern void *fn_001cea70(s32, s32, s32);
 extern void fn_001a9db8(void *, s32);
 
-void ovl_09194_01b08390(Arg8390 *a0) {
+void EgoCamera_init(Arg8390 *a0) {
     void *m0[4];
     void *m1[6];
     EgoCamera *n = a0->obj;

@@ -34,7 +34,7 @@ extern u8 g_sym_12e0[];
 extern void fn_01b063b8(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
-extern void fn_01b08028(void *);
+extern void EgoLookAng_init(void *);
 extern void fn_01b0c1e0(void *);
 
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
@@ -43,7 +43,7 @@ extern void fn_01b0c1e0(void *);
 
 DEF_CALL3(EgoTask_init)
 DEF_CALL2(EgoTaskTag_push_back)
-DEF_CALL4(fn_01b08028)
+DEF_CALL4(EgoLookAng_init)
 
 static __inline__ void call_fn_01b0c1e0(void *a, void *b, s32 c, u8 d) {
     MsgC1E0 m;
@@ -76,7 +76,7 @@ void ovl_09647_01b066e0(Obj66E0 *s0) {
     msg.p[1] = g_sym_0b30;
     msg.p[2] = g_sym_0cb0;
     msg.p[3] = g_sym_0b00;
-    fn_01b08028(&msg);
+    EgoLookAng_init(&msg);
 
     p12e0 = g_sym_12e0;
     p0a78 = g_sym_0a78;

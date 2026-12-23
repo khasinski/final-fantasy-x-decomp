@@ -104,7 +104,7 @@ extern float MsGetChrGround(s32);
 extern int MsGetChrMotionLevel(int);
 
 extern void EgoNode_detach(void *);
-extern void func_01B08390(void *);
+extern void EgoCamera_init(void *);
 extern void func_01B08538(void *);
 extern void func_01B0BF88(void *);
 extern void func_01B0C420(void *);
@@ -143,7 +143,7 @@ retry:
     case 0:
         u00.m[0] = &D_01B00D10;
         u00.m[1] = D_01B00A98;
-        func_01B08390(u00.m);
+        EgoCamera_init(u00.m);
         MsCameraSetScrDpt(D_01B00D10.id260, 600.0f);
         Ch_SetOrgMatrix(D_01B00FF0, D_01B00B80);
         MsEffectSetMotion(D_01B00680, 0xB9);

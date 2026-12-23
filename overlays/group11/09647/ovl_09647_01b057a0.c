@@ -69,7 +69,7 @@ extern float g_f_159c;
 extern float g_f_15a0;
 extern Vec4 g_vec_15b0;
 
-extern void func_01B07C80(void *msg);
+extern void EgoCamera_init(void *msg);
 struct Chr;
 extern void Ch_SetOrgMatrix(struct Chr *chr, float *matrix);
 extern void func_01B0FC38(void *msg);
@@ -105,7 +105,7 @@ retry:
         case 0:
             u0.msg[0] = &g_cam_0d10;
             u0.msg[1] = g_sym_0a98;
-            func_01B07C80(u0.msg);
+            EgoCamera_init(u0.msg);
             MsCameraSetScrDpt(g_cam_0d10.id260, 600.0f);
             Ch_SetOrgMatrix(g_val_0ff0, g_sym_0b80);
             g_step = 4;

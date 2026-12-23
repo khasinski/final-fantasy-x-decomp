@@ -26,7 +26,7 @@ extern u8 D_01B08230[];
 extern u8 D_01B092B0[];
 extern u8 D_01B1C130[];
 
-extern void func_01B0E068(void *);
+extern void EgoTgts_start_fall(void *);
 extern void func_01B11998(void *);
 extern float MsGetChrWidth(int);
 extern void func_01B16D98(void *);
@@ -138,7 +138,7 @@ case_20:
     u.m0[0] = base;
     u.m0[1] = 0;
     *(float *)&u.m0[2] = 0.5f;
-    func_01B0E068(u.m0);
+    EgoTgts_start_fall(u.m0);
     fp->f34 = 7;
     fp->state++;
 case_21:

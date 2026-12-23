@@ -3,7 +3,7 @@
 
 extern EgoClass g_vt_fef8; /* EgoAncBld */
 
-void func_01B0FEF8(EgoAncBldDirectionalInit *init)
+void EgoAncBld_init_directional(EgoAncBldDirectionalInit *init)
 {
     EgoClass *klass = &g_vt_fef8;
     EgoAncBldDirectional *emitter = init->object;

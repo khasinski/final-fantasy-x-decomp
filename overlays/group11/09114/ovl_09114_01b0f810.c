@@ -32,7 +32,7 @@ typedef struct SNodeCtxF810 {
 
 extern EgoClass g_vt_f810; /* EgoChrDraw */
 
-void func_01B0F810(ArgF810 *a)
+void EgoChrDraw_init_simple(ArgF810 *a)
 {
     EgoChrDraw *n = a->node;
     EgoChrDraw *p = a->parent;
@@ -61,7 +61,7 @@ void func_01B0F878(void)
 {
 }
 
-void func_01B0F880(SNodeCtxF810 *ctx)
+void EgoChrDraw_visit_simple(SNodeCtxF810 *ctx)
 {
     EgoChrDraw *self = ctx->node;
     if (self->b1A == ctx->b05) {

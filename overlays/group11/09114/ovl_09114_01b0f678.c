@@ -23,7 +23,7 @@ typedef struct {
     u8 pad06[10];
 } MsgF678;
 
-int func_01B0F678(void)
+int ego_effect_wait_motion_and_step(void)
 {
     MsgF678 m0;
     void *m1[4];

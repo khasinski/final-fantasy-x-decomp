@@ -17,7 +17,7 @@ extern u8 D_01B012E0[];
 extern u8 D_01B01490[];
 
 extern void func_01B054A0(void *, void *);
-extern void func_01B08028(void *);
+extern void EgoLookAng_init(void *);
 extern void func_01B0C280(void *);
 extern void func_01B0C388(void *);
 extern void func_01B0FC38(void *);
@@ -122,7 +122,7 @@ void func_01B063B8(TaskArg63B8 *s2) {
         args[1] = p110;
         args[2] = D_01B00CB0;
         args[3] = D_01B01000;
-        func_01B08028(args);
+        EgoLookAng_init(args);
 
         *(float *)(s4 + 0xC4) = 1.0f;
         *(float *)(s4 + 0xC8) = 1.0f;

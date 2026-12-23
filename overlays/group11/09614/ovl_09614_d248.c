@@ -85,10 +85,10 @@ extern s32 MsEffectCheckMotion(s32);
 extern void op_et_bindeff(struct Chr *);
 extern int op_oef2_tex_clut_cue_check(s32);
 
-extern void func_01B0F038(EffectInitMessage_09614 *);
+extern void EgoChrDraw_init_simple(EffectInitMessage_09614 *);
 extern void func_01B0F0A0(void *);
-extern void func_01B0F188(void *);
-extern void func_01B0F720(EgoAncBldDirectionalInit *);
+extern void EgoChrDraw_detach(void *);
+extern void EgoAncBld_init_directional(EgoAncBldDirectionalInit *);
 extern void func_01B111B8(void *);
 extern void EgdBlur2_init(void *);
 extern void func_01B11260(void *);
@@ -703,7 +703,7 @@ retry:
             ((volatile EffectInitMessage_09614 *)&command->init)->object = p44f0;
             (&command->init)->value = 0xFF;
             (&command->init)->parent = D_01B00FB0;
-            func_01B0F038(&command->init);
+            EgoChrDraw_init_simple(&command->init);
             {
                 SceneVectorNode *pos = &D_01B04DC0[6];
                 AnimationNode *trail = &D_01B061D0[3];
@@ -1028,7 +1028,7 @@ retry:
             m60.h.emitter.object = &D_01B06AD0;
             ((volatile EgoAncBldDirectionalInit *)&m60.h.emitter)->origin = r_3.p;
             m60.h.emitter.velocity = r_5.p;
-            func_01B0F720(&m60.h.emitter);
+            EgoAncBld_init_directional(&m60.h.emitter);
             D_01B06AD0.anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
             D_01B06AD0.anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
             {
@@ -1354,7 +1354,7 @@ retry:
         mB4 = &D_01B061D0[0];
         func_01B1B258(&mB4);
         mB8 = p44f0;
-        func_01B0F188(&mB8);
+        EgoChrDraw_detach(&mB8);
         mBC = p44f0;
         func_01B0F0A0(&mBC);
         mC0 = &D_01B042B0;

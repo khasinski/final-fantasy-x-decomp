@@ -72,7 +72,7 @@ static inline void call_1ab0(void *a, void *b) {
     fn_01b11ab0(m);
 }
 
-void ovl_09199_01b0e6b8(CtxE6B8 *a0) {
+void EgoTgts_visit_fall(CtxE6B8 *a0) {
     float pos[4];
     EgoTgtsView *s2 = a0->node;
 
@@ -144,7 +144,7 @@ void ovl_09199_01b0e6b8(CtxE6B8 *a0) {
     }
 }
 
-void ovl_09199_01b0e968(ArgE968 *a0) {
+void EgoTgts_push_front(ArgE968 *a0) {
     EgoTgtsView *v0 = a0->obj;
     EgoTgtsView *a1 = a0->parent;
     a1->prev = v0;

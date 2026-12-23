@@ -35,7 +35,7 @@ extern u8 g_sym_1380[];
 extern void fn_01b06888(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
-extern void fn_01b08738(void *);
+extern void EgoLookAng_init(void *);
 extern void fn_01b0c8f0(void *);
 
 typedef union {
@@ -63,7 +63,7 @@ void ovl_09194_01b06db8(Obj6DB8 *s0) {
     msg.p[1] = g_sym_0b30;
     msg.p[2] = g_sym_0cb0;
     msg.p[3] = g_sym_0b00;
-    fn_01b08738(&msg);
+    EgoLookAng_init(&msg);
 
     {
         float fm3 = -3.0f;

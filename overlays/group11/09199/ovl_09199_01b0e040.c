@@ -7,7 +7,7 @@ typedef struct {
 } ArgE040;
 
 
-void func_01B0E040(ArgE040 *a)
+void EgoTgts_get_center(ArgE040 *a)
 {
     u8 pad[0x30];
     (void)pad;

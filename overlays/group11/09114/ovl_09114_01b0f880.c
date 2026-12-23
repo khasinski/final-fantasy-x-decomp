@@ -5,7 +5,7 @@
 extern EgoClass g_vtbl_f880; /* EgoTbl */
 extern void fn_00103788(u32);
 
-void ovl_09114_01b0f880(EgoShortVisit *visit)
+void EgoChrDraw_visit_simple(EgoShortVisit *visit)
 {
     EgoVisitShortChildren(visit);
     if (visit->done & 1) {
@@ -15,17 +15,17 @@ void ovl_09114_01b0f880(EgoShortVisit *visit)
     }
 }
 
-void ovl_09114_01b0f928(EgoAppendChildArg *arg)
+void EgoChrDraw_append_child(EgoAppendChildArg *arg)
 {
     EgoAppendChild(arg);
 }
 
-void ovl_09114_01b0f960(EgoNode **node)
+void EgoChrDraw_detach(EgoNode **node)
 {
     EgoDetachChild(*node);
 }
 
-void ovl_09114_01b0f9c8(EgoTblInit *arg)
+void EgoTbl_init(EgoTblInit *arg)
 {
     EgoAttachBuffer(arg, &g_vtbl_f880);
 }

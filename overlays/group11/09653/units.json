@@ -64,7 +64,7 @@
     "discovered_code_bytes": 936,
     "functions": 1,
     "syms": {
-      "func_01B0D5F8": "0x01B0D5F8",
+      "EgoTgts_start_fall": "0x01B0D5F8",
       "D_01B07460": "0x01B07460",
       "D_01B07760": "0x01B07760",
       "D_01B00D00": "0x01B00D00",

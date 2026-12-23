@@ -1492,3 +1492,28 @@ overlays/group11/09381/ovl_09381.c	func_01B005F0	rcef_seq_restore_color_wait	Cal
 overlays/group11/09381/ovl_09381.c	func_01B00630	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances immediately to rcef_seq_task_finish
 overlays/group11/09381/ovl_09381.c	func_01B00660	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
 overlays/group11/09381/ovl_09381.c	func_01B00670	rcef_par_target_opt6_scale008	Plays SE 0, attaches RcefObj to targets[0] opt 6 at y=-2.0f and scale 0.08f, kicks particle 0, and waits for particle end
+overlays/group11/09114/ovl_09114_01b0f678.c	func_01B0F678	ego_effect_wait_motion_and_step	Polls OEF2 cue/tex/sound ready -> MsEffectReady(id, 1) -> MsEffectMotionLevel > 0, then advances tick, runs EgoTaskTag_run_tasks, and visits two EgoCtrl trees
+overlays/group11/09114/ovl_09114_01b0f810.c	func_01B0F810	EgoChrDraw_init_simple	Initializes EgoChrDraw node with g_vt_f810 (EgoChrDraw) and situation p1C without teardown flags
+overlays/group11/09114/ovl_09114_01b0f810.c	func_01B0F880	EgoChrDraw_visit_simple	EgoChrDraw::visit (docs/ego-methods.tsv): visits children and calls Ch_DrawMainSituation(p1C) without teardown check
+overlays/group11/09114/ovl_09114_01b0f880.c	ovl_09114_01b0f880	EgoChrDraw_visit_simple	Same address and body as ovl_09114_01b0f810.c:EgoChrDraw_visit_simple
+overlays/group11/09114/ovl_09114_01b0f880.c	ovl_09114_01b0f928	EgoChrDraw_append_child	Appends child node to EgoChrDraw via EgoAppendChild
+overlays/group11/09114/ovl_09114_01b0f880.c	ovl_09114_01b0f960	EgoChrDraw_detach	Detaches EgoChrDraw node from parent via EgoDetachChild
+overlays/group11/09114/ovl_09114_01b0f880.c	ovl_09114_01b0f9c8	EgoTbl_init	Same address and body as ovl_09114_01b0f9c8.c:EgoTbl_init
+overlays/group11/09114/ovl_09114_01b0f9c8.c	func_01B0F9C8	EgoTbl_init	Initializes EgoTbl node with g_vt_f9c8 (EgoTbl) via EgoAttachBuffer
+overlays/group11/09114/ovl_09114_01b0fa50.c	ovl_09114_01b0fa50	EgoTbl_visit_children	EgoTbl short child visitor calling EgoVisitShortChildren
+overlays/group11/09114/ovl_09114_01b0fa50.c	ovl_09114_01b0fae0	EgoTbl_append_child	Appends child node to EgoTbl via EgoAppendChild
+overlays/group11/09114/ovl_09114_01b0fa50.c	ovl_09114_01b0fb18	EgoTbl_detach	Detaches EgoTbl node from parent via EgoDetachChild
+overlays/group11/09114/ovl_09114_01b0fa50.c	ovl_09114_01b0fb80	EgoRing_init	Same address and body as ovl_09114_01b0fb80.c:EgoRing_init
+overlays/group11/09114/ovl_09114_01b0fb80.c	func_01B0FB80	EgoRing_init	Initializes EgoRing node with g_vt_fb80 (EgoRing) via EgoAttachRing
+overlays/group11/09114/ovl_09114_01b0fef8.c	func_01B0FEF8	EgoAncBld_init_directional	Initializes EgoAncBld directional sprite emitter ring with g_vt_fef8 (EgoAncBld), particle buffer, velocity, and origin
+overlays/group11/09194/ovl_09194_01b08390.c	ovl_09194_01b08390	EgoCamera_init	Initializes EgoCamera node with g_vtbl_8390 (EgoCamera), sub-vec/rot/stdmat nodes, pauses battle special camera, and acquires effect camera
+overlays/group11/09194/ovl_09194_01b08540.c	ovl_09194_01b08540	EgoCamera_visit	EgoCamera::visit: visits children and target node f240, transforms eye/ref positions, and submits them to battle effect camera
+overlays/group11/09194/ovl_09194_01b08540.c	ovl_09194_01b08698	EgoCamera_push_front	Inserts child EgoNode at head of EgoCamera child list
+overlays/group11/09194/ovl_09194_01b08540.c	ovl_09194_01b086d0	EgoCamera_detach	Detaches EgoCamera node from parent child list
+overlays/group11/09194/ovl_09194_01b08540.c	ovl_09194_01b08738	EgoLookAng_init	Initializes EgoLookAng node with g_vtbl_8540 (EgoLookAng), links into parent, stores src0/src1, and zeroes offsets/rates
+overlays/group11/09199/ovl_09199_01b0e040.c	func_01B0E040	EgoTgts_get_center	Copies EgoTgts center vector (obj + 0x16A0) to a->dst via sceVu0CopyVector
+overlays/group11/09199/ovl_09199_01b0e068.c	func_01B0E068	EgoTgts_start_fall	Starts EgoTgts target-fall physics: lifts targets 100..400 units up, flips upside down, sets random spin, initial fall speed, and gravity
+overlays/group11/09199/ovl_09199_01b0e600.c	func_01B0E600	EgoTgts_cleanup	EgoTgts class-specific teardown (docs/ego-methods.tsv): detaches and cleans up each target EgoChr and sub-node
+overlays/group11/09199/ovl_09199_01b0e6b8.c	ovl_09199_01b0e6b8	EgoTgts_visit_fall	EgoTgts::visit (docs/ego-methods.tsv): updates falling target physics, bounces at -0.22f on ground impact, and calls MsSetDamage on first bounce
+overlays/group11/09199/ovl_09199_01b0e6b8.c	ovl_09199_01b0e968	EgoTgts_push_front	Inserts child EgoNode at head of EgoTgts child list
+overlays/group11/09199/ovl_09199_01b0e9a0.c	func_01B0E9A0	EgoTgts_detach_children	Detaches each target EgoChr and sub-node in EgoTgts without running cleanup

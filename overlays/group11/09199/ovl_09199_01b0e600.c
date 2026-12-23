@@ -7,7 +7,7 @@ typedef struct {
 
 extern void g_fn_6de8(void *);
 
-void func_01B0E600(ArgE600 *a)
+void EgoTgts_cleanup(ArgE600 *a)
 {
     void *m[4];
     u8 *obj = a->obj;

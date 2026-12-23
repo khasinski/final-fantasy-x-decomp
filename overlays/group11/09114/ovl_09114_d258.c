@@ -219,10 +219,10 @@ extern s32 MsEffectCheckMotion(s32);
 extern void op_et_bindeff(struct Chr *);
 extern int op_oef2_tex_clut_cue_check(s32);
 
-extern void func_01B0F810(void *);
+extern void EgoChrDraw_init_simple(void *);
 extern void func_01B0F878(void *);
-extern void func_01B0F960(void *);
-extern void func_01B0FEF8(EgoAncBldDirectionalInit *);
+extern void EgoChrDraw_detach(void *);
+extern void EgoAncBld_init_directional(EgoAncBldDirectionalInit *);
 extern void func_01B119D8(void *);
 extern void func_01B11A98(void *);
 extern void func_01B11C78(void *);
@@ -965,7 +965,7 @@ retry:
                 m->w.w8 = 0xFF;
                 m->p.p4 = parent;
             }
-            func_01B0F810(m);
+            EgoChrDraw_init_simple(m);
             {
                 EgoVec *trailPosition = position;
                 m60.p.p0 = trailPosition;
@@ -1359,7 +1359,7 @@ retry:
             m60.emitter.storage = 0;
             m60.emitter.capacity = 0;
             m60.emitter.stride = 0;
-            func_01B0FEF8(&command->emitter);
+            EgoAncBld_init_directional(&command->emitter);
             emitter->anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
             *(ShapeAnimation *volatile *)&emitter->anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
             {
@@ -1682,7 +1682,7 @@ retry:
         mCC = &D_01B061D0[0];
         func_01B1C7E0(&mCC);
         mD0 = p44f0;
-        func_01B0F960(&mD0);
+        EgoChrDraw_detach(&mD0);
         mD4 = p44f0;
         func_01B0F878(&mD4);
         mD8 = &D_01B042B0;

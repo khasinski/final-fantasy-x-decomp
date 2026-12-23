@@ -20,7 +20,7 @@ extern u8 D_01B17B58[];
 
 extern void MsEffectEndMotion(s32, s32);
 extern void func_01B055F0(void *, void *);
-extern void func_01B08738(void *);
+extern void EgoLookAng_init(void *);
 extern void func_01B0C990(void *);
 extern void func_01B0CA98(void *);
 extern void func_01B10EB0(void *);
@@ -182,7 +182,7 @@ void func_01B06888(TaskArg6888 *s2)
         packet.slots[1] = p110;
         packet.slots[2] = D_01B00CB0;
         packet.slots[3] = D_01B01000;
-        func_01B08738(packet.slots);
+        EgoLookAng_init(packet.slots);
 
         {
             void **p = packet.slots;

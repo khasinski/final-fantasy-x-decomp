@@ -4,22 +4,22 @@
 
 extern EgoClass g_vtbl_fa50; /* EgoRing */
 
-void ovl_09114_01b0fa50(EgoShortVisit *visit)
+void EgoTbl_visit_children(EgoShortVisit *visit)
 {
     EgoVisitShortChildren(visit);
 }
 
-void ovl_09114_01b0fae0(EgoAppendChildArg *arg)
+void EgoTbl_append_child(EgoAppendChildArg *arg)
 {
     EgoAppendChild(arg);
 }
 
-void ovl_09114_01b0fb18(EgoNode **node)
+void EgoTbl_detach(EgoNode **node)
 {
     EgoDetachChild(*node);
 }
 
-void ovl_09114_01b0fb80(EgoRingInit *arg)
+void EgoRing_init(EgoRingInit *arg)
 {
     EgoAttachRing(arg, &g_vtbl_fa50);
 }

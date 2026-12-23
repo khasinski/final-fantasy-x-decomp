@@ -38,7 +38,7 @@ typedef struct {
 extern u8 g_sym_0ab0[];
 extern void g_fn_18f0(void *);
 
-void func_01B0E068(ArgE068 *a0)
+void EgoTgts_start_fall(ArgE068 *a0)
 {
     ObjE068 *s2 = a0->obj;
     ItemE068 *it;
