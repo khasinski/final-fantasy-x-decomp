@@ -2792,3 +2792,23 @@ overlays/group11/09713/ovl_09713_next500_b_pool2.c	func_01B02F30	anim_particle_p
 overlays/group11/09713/ovl_09713_next500_b_pool2.c	func_01B02F90	anim_particle_pool_draw	animated_particle_pool.inc.c: updates positions and draws all active AnimatedParticle entries
 overlays/group11/09713/ovl_09713_next500_b_pool2.c	func_01B03068	anim_particle_pool_set_forces	animated_particle_pool.inc.c: configures gravity, drag, and transform matrix on AnimatedParticlePool
 overlays/group11/09713/ovl_09713_next500_b_pool2.c	func_01B030D0	anim_particle_pool_count_active	animated_particle_pool.inc.c: counts active AnimatedParticle entries in pool
+overlays/group11/09685/ovl_09685_open_11e8.c	func_01B011E8	jecht_shot_trail_spawn_particle	Allocates an AnimatedParticle for blitzball trail with randomized blue tint and velocity (logs per_overflow on fail)
+overlays/group11/09685/ovl_09685_open_11e8.c	func_01B01460	jecht_shot_trail_init	Logs s2_trail_init, binds blitzball char 0x14 (ball_hd), loads OEF2 shape 4, and initializes 100-slot particle pool
+overlays/group11/09685/ovl_09685_open_11e8.c	func_01B01530	jecht_shot_trail_update	Reads blitzball bone 0 pos, spawns 2 trail particles, updates and draws the AnimatedParticlePool
+overlays/group11/09685/ovl_09685_open_11e8.c	func_01B01600	jecht_shot_trail_close	Logs s2_trail_close and returns 1
+overlays/group11/09685/ovl_09685_open_11e8.c	func_01B01628	jecht_shot_window_before_wot_cb	Before-WOT hook checking Atel flag 9, clearing Z-buffer, updating 9 prompt window states, and stepping window TtRing
+overlays/group11/09685/ovl_09685_open_11e8.c	func_01B016A0	jecht_shot_window_flags_clear	Snapshots previous 9 window flags into D_01B00EA8 and clears current flags D_01B00E80
+overlays/group11/09685/ovl_09685_open_11e8.c	func_01B016E0	jecht_shot_window_flags_poll	Snapshots previous 9 window flags and polls AtelGetEffectFlag(0..8) into D_01B00E80
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01778	jecht_shot_windows_state_update	Advances open, fade-out, and winclose-burst timers for all 9 Jecht Shot prompt windows
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B019A8	jecht_shot_winclose_part_start	Starts PPP part 0 (winclose burst) with identity pose on Slot80
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01A30	jecht_shot_winclose_part_draw	Places winclose burst slot idx in front of inverted camera matrix and steps _pppRunPart
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01B90	jecht_shot_winclose_init	Initializes all 9 winclose burst slots via jecht_shot_winclose_part_start
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01BD0	jecht_shot_winclose_update	Restarts on timer 0x17 and draws all active winclose burst slots
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01C90	jecht_shot_winclose_close	Logs s1_winclose_close and frees all 9 winclose PObjects
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01D10	jecht_shot_window_part_start	Starts PPP part 1 (prompt window) with identity pose on Slot80
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01D98	jecht_shot_window_part_draw	Places prompt window slot idx in front of camera with per-window X scale and alpha and steps _pppRunPart
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01F40	jecht_shot_window_init	Initializes all 9 prompt window slots via jecht_shot_window_part_start
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B01F80	jecht_shot_window_update	Draws all active prompt window slots using per-window fade alpha D_01B00F20
+overlays/group11/09685/ovl_09685_open_1778.c	func_01B02000	jecht_shot_window_close	Logs s1_window_close and frees all 9 prompt window PObjects
+overlays/group11/09685/ovl_09685_open_2080.c	func_01B02080	jecht_shot_effect_init	Logs op_effect_init, partitions buffers, cues OEF2 resources, inits PPP and both TtRings, registers before-WOT hook
+overlays/group11/09685/ovl_09685_open_2260.c	func_01B02318	jecht_shot_effect_update	Main frame loop handling minigame fail flag 0xD, trail ring flag 0xB, and normal termination flag 0xC

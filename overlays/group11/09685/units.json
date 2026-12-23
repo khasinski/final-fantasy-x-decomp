@@ -91,7 +91,7 @@
       "func_002DA610": "0x002DA610",
       "func_002EF0D0": "0x002EF0D0",
       "func_002EFD78": "0x002EFD78",
-      "func_01B01778": "0x01B01778",
+      "jecht_shot_windows_state_update": "0x01B01778",
       "func_01B02910": "0x01B02910",
       "func_01B02940": "0x01B02940",
       "anim_particle_pool_init": "0x01B02EB8",
@@ -190,7 +190,7 @@
       "func_002B2E30": "0x002B2E30",
       "func_002B4980": "0x002B4980",
       "func_002D02E8": "0x002D02E8",
-      "func_01B01628": "0x01B01628",
+      "jecht_shot_window_before_wot_cb": "0x01B01628",
       "func_01B02910": "0x01B02910",
       "timed_effect_ring_init": "0x01B03248"
     }

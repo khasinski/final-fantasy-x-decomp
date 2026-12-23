@@ -38,7 +38,7 @@ extern int timed_effect_ring_end(void *);
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B02318(void)
+int jecht_shot_effect_update(void)
 {
     if (D_01B00454 == 0) {
         return 0;

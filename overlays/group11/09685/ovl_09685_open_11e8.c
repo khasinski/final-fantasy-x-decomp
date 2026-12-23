@@ -38,9 +38,9 @@ extern char D_01B043C0[];
 extern char D_01B043C8[];
 extern char D_01B043E8[];
 
-extern void func_01B016A0(void);
-extern void func_01B016E0(void);
-extern void func_01B01778(int);
+extern void jecht_shot_window_flags_clear(void);
+extern void jecht_shot_window_flags_poll(void);
+extern void jecht_shot_windows_state_update(int);
 extern void func_01B02910(const char *);
 extern void func_01B02940(const char *);
 extern void anim_particle_pool_init(void *, void *, int);
@@ -55,7 +55,7 @@ struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-void func_01B011E8(void *a0, void *a1, float *pos)
+void jecht_shot_trail_spawn_particle(void *a0, void *a1, float *pos)
 {
     PObj9685 *p;
     float f;
@@ -89,7 +89,7 @@ void func_01B011E8(void *a0, void *a1, float *pos)
     p->fb4 = f * 4.0f;
 }
 
-int func_01B01460(void)
+int jecht_shot_trail_init(void)
 {
     func_01B02910(D_01B043B0);
     D_01B00E78 = AtelGetCharHandleFromBindPC2(0x14);
@@ -105,13 +105,13 @@ int func_01B01460(void)
     return 1;
 }
 
-int func_01B01530(void)
+int jecht_shot_trail_update(void)
 {
     float pos[4];
 
     Ch_ElemGetPos(D_01B00E78, 0, 0, (struct Vec4 *)pos);
-    func_01B011E8(D_01B00E00, D_01B00DB0, pos);
-    func_01B011E8(D_01B00E00, D_01B00DB0, pos);
+    jecht_shot_trail_spawn_particle(D_01B00E00, D_01B00DB0, pos);
+    jecht_shot_trail_spawn_particle(D_01B00E00, D_01B00DB0, pos);
     anim_particle_pool_update(D_01B00E00);
     D_01B00464 = anim_particle_pool_draw(D_01B00E00, &D_01B00DC0, D_01B00464, 0.0f);
     if (D_01B00464 >= D_01B00460 + 0x80000) {
@@ -121,29 +121,29 @@ int func_01B01530(void)
     return 1;
 }
 
-int func_01B01600(void)
+int jecht_shot_trail_close(void)
 {
     func_01B02910(D_01B043E8);
     return 1;
 }
 
-void func_01B01628(void *arg0, void *arg1)
+void jecht_shot_window_before_wot_cb(void *arg0, void *arg1)
 {
     if (AtelGetEffectFlag(9) == 0) {
         return;
     }
     op_zbuf_fill(0);
     if (AtelGetEffectFlag(10) != 0) {
-        func_01B016A0();
-        func_01B01778(0);
+        jecht_shot_window_flags_clear();
+        jecht_shot_windows_state_update(0);
     } else {
-        func_01B016E0();
-        func_01B01778(1);
+        jecht_shot_window_flags_poll();
+        jecht_shot_windows_state_update(1);
     }
     timed_effect_ring_update(D_01B00F98);
 }
 
-void func_01B016A0(void)
+void jecht_shot_window_flags_clear(void)
 {
     int i;
 
@@ -153,7 +153,7 @@ void func_01B016A0(void)
     }
 }
 
-void func_01B016E0(void)
+void jecht_shot_window_flags_poll(void)
 {
     int i;
 
