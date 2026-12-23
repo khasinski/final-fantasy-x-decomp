@@ -2,7 +2,7 @@
 
 extern FrameParticle D_01D01EE0[128];
 
-void ovl_09229_0b30(void)
+void earthquake_debris_clear(void)
 {
     s32 i;
     for (i = 0; i < 128; i++) {

@@ -3,14 +3,14 @@
 
 extern int MsEffectSetMotionAlias(s32, s32);
 extern s32 MsTestCheckMotion(s32);
-extern void func_01B04910(void *);
+extern void seed_burst_volley_start(void *);
 extern void MsEffectEndMotion(s32, s32);
 
 extern u16 D_01B03D58;
 extern float D_01B03D5C;
 extern u8 D_01B00E50[];
 
-void func_01B04AE0(void **a0) {
+void seed_burst_scene_task(void **a0) {
     u16 next;
 
     switch (D_01B03D58) {
@@ -25,7 +25,7 @@ void func_01B04AE0(void **a0) {
             if (D_01B03D5C < 0.75f) {
                 break;
             }
-            func_01B04910(D_01B00E50);
+            seed_burst_volley_start(D_01B00E50);
             D_01B03D58 = 2;
         case 2:
             if (MsTestCheckMotion(D_01B004EC) != 0) {

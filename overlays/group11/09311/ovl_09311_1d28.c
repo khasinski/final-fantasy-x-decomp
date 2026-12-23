@@ -11,7 +11,7 @@ extern void effect_sound_seq_update(void *);
 extern void effect_vec_copy(void *, void *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09311_1d28(P8Task *task)
+void orb_death_main_task(P8Task *task)
 {
     float pos[4];
     int a;

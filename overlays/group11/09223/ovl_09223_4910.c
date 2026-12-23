@@ -3,7 +3,7 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void func_01B04768(void *);
+extern void seed_burst_volley_task(void *);
 extern void func_01B0A5A0(void *);
 extern void func_01B0A568(void *);
 
@@ -31,7 +31,7 @@ typedef struct {
     float unk9E4;
 } Sub4910;
 
-void func_01B04910(Sub4910 *a0) {
+void seed_burst_volley_start(Sub4910 *a0) {
     float vec[4];
     union {
         Args6 p;
@@ -44,7 +44,7 @@ void func_01B04910(Sub4910 *a0) {
     register u8 *s1 __asm__("$17") = a0->unk830; /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *s4 = a0->unk860;
 
-    p->b = (void *)func_01B04768;
+    p->b = (void *)seed_burst_volley_task;
     arg.p.a = a0;
     arg.p.c = a0;
     EgoTask_init(p);

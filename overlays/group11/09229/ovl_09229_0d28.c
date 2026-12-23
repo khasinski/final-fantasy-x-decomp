@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-void ovl_09229_0d28(float *out, s32 angle)
+void earthquake_yaw_to_dir(float *out, s32 angle)
 {
     float mat[16];
 

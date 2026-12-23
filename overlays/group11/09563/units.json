@@ -302,7 +302,7 @@
     "discovered_code_bytes": 468,
     "syms": {
       "D_01B05F60": "0x01B05F60",
-      "func_01B04108": "0x01B04108"
+      "earthquake_restore_gs_env": "0x01B04108"
     }
   },
   {

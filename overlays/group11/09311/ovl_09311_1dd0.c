@@ -42,7 +42,7 @@ static __inline__ void wrap_angle(float *p, float d)
     *p = v;
 }
 
-void ovl_09311_1dd0(void)
+void orb_death_spin_scale_task(void)
 {
     sceVu0FMATRIX m;
     Ovl65C0_09311_1dd0 *s1 = &D_01B065C0;

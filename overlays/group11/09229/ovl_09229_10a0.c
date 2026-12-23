@@ -18,7 +18,7 @@
     } \
 }
 
-s32 func_01B010A0(void) {
+s32 earthquake_update(void) {
     /* DEBT(FAKE): Reserve the original unused 16-byte stack slot. */
     u8 pad[16];
     s32 t0;
@@ -131,9 +131,9 @@ s32 func_01B010A0(void) {
         }
         if (t2 >= 0) {
             if (t2 < 20) {
-                func_01B00568(0x60);
+                earthquake_draw_screen_blur(0x60);
             } else if (t2 < 50) {
-                func_01B00568((50 - t2) * 0x60 / 30);
+                earthquake_draw_screen_blur((50 - t2) * 0x60 / 30);
             }
         }
     }

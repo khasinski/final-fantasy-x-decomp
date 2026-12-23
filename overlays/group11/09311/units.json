@@ -30,8 +30,8 @@
       "D_01B0BD20": "0x01B0BD20",
       "D_01B9D100": "0x01B9D100",
       "func_01B01D20": "0x01B01D20",
-      "func_01B01D28": "0x01B01D28",
-      "func_01B020A0": "0x01B020A0",
+      "orb_death_main_task": "0x01B01D28",
+      "orb_death_mesh_draw_cb": "0x01B020A0",
       "effect_targets_init_field": "0x01B02420",
       "effect_target_get_yaw": "0x01B02648",
       "effect_target_get_pos": "0x01B02770",
@@ -102,8 +102,8 @@
       "D_01B06718": "0x01B06718",
       "D_01B0671C": "0x01B0671C",
       "D_01B0BD20": "0x01B0BD20",
-      "func_01B00C48": "0x01B00C48",
-      "func_01B02308": "0x01B02308",
+      "mesh_draw_lit_dual_mode": "0x01B00C48",
+      "effect_gs_restore_test_zbuf": "0x01B02308",
       "effect_copy_screen_camera_mtx": "0x01B03E40"
     }
   },
@@ -151,7 +151,7 @@
     "functions": 1,
     "discovered_code_bytes": 3580,
     "syms": {
-      "func_01B00BE0": "0x01B00BE0",
+      "vu0_project_points_both": "0x01B00BE0",
       "effect_copy_screen_camera_mtx": "0x01B03E40",
       "bezier_eval_quad": "0x01B05B78",
       "dpcmp": "0x002EC198"
@@ -162,7 +162,7 @@
         "text_start": "0x01B00C48",
         "text_end": "0x01B01A44",
         "syms": {
-          "func_01B00BE0": "0x01B00BE0",
+          "vu0_project_points_both": "0x01B00BE0",
           "effect_copy_screen_camera_mtx": "0x01B03E40",
           "bezier_eval_quad": "0x01B05B78",
           "dpcmp": "0x002EC198"

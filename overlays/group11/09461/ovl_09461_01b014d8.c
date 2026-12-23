@@ -10,7 +10,7 @@ extern ScaledImpactParticle *D_01B06D68;
 void effect_copy_screen_camera_mtx(float *, float *);
 void *op_shape_draw(void *, ShapeDrawParams *);
 
-void ovl_09461_01b014d8(P8Task *task) {
+void stone_breath_particles_draw_task(P8Task *task) {
     float mat00[16];
     float mat40[16];
     float mat80[16];

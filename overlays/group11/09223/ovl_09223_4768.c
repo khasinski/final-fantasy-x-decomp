@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern void func_01B04628(void *, void *, void *, s32);
+extern void seed_burst_seed_start(void *, void *, void *, s32);
 
 
 typedef struct {
@@ -33,7 +33,7 @@ typedef struct {
     s32 f;
 } Args6_09223;
 
-void func_01B04768(Arg4768 *a0) {
+void seed_burst_volley_task(Arg4768 *a0) {
     float vec[4];
     Args6_09223 p;
     void *p2;
@@ -59,7 +59,7 @@ void func_01B04768(Arg4768 *a0) {
         vec[0] += (frnd() - 1.0f) * 4.0f - 2.0f;
         vec[1] += (frnd() - 1.0f) * 4.0f - 2.0f;
         vec[2] += (frnd() - 1.0f) * 4.0f - 2.0f;
-        func_01B04628(s0->arr9F0[s0->unk20], s0->unk850, vec, s0->unk20 >= 7);
+        seed_burst_seed_start(s0->arr9F0[s0->unk20], s0->unk850, vec, s0->unk20 >= 7);
         if (++s0->unk20 >= 8) {
             p2 = a0->unk00;
             EgoListItm_unlink(&p2);

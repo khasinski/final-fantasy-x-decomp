@@ -36,7 +36,7 @@ extern u64 g_GsEnvInitPacket[];
 
 extern void *sceDmaGetChan(s32);
 extern void sceDmaSend(void *, void *);
-extern void func_01B00BE0(float *, float *, int, float *, float *);
+extern void vu0_project_points_both(float *, float *, int, float *, float *);
 extern void effect_copy_screen_camera_mtx(float *, float *);
 extern float bezier_eval_quad(float, float, float, float);
 extern double fabs(double);
@@ -68,7 +68,7 @@ static inline void copy_qword(void *dst, void *src)
         OVL_PUT_XYZ(vf, p + 2);                                                             \
     }
 
-void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mode)
+void mesh_draw_lit_dual_mode(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mode)
 {
     float m00[16];
     float m40[16];
@@ -279,7 +279,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
                 pv[3] = 1.0f;
                 pv += 4;
             }
-            func_01B00BE0(vert_buf[0], proj_buf[0], mesh->nverts, view_buf[0], mC0);
+            vu0_project_points_both(vert_buf[0], proj_buf[0], mesh->nverts, view_buf[0], mC0);
             nrm[3] = 1.0f;
             dst = norm_buf[0];
             for (i = 0; i < mesh->nnorms; i++) {

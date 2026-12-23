@@ -1,6 +1,6 @@
 #include "scene.h"
 
-s32 ovl_09229_0f70(void)
+s32 earthquake_ready_and_motion_step(void)
 {
     /* DEBT(FAKE): The two unused locals preserve the stack offset of pos. */
     Mat4 mat;
@@ -32,7 +32,7 @@ s32 ovl_09229_0f70(void)
     }
     if ((u32)(D_01D01C00 - 0x28) < 0x23) {
         Ch_ElemGetPos(D_01D01C08, 0x11, 0, (struct Vec4 *)pos);
-        func_01B00D80(pos);
+        earthquake_debris_emit(pos);
     }
     (void)mat;
     (void)v0;

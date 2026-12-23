@@ -5173,3 +5173,32 @@ overlays/group11/09230/ovl_09230_01b03ba8.c	func_01B03BA8	EgoFixMat_copy_from	Se
 overlays/group11/09230/ovl_09230_4148.c	func_01B04148	EgoOvrMat_start_lerp	Starts scalar interpolation on an EgoOvrMat node by computing delta from current value and setting duration.
 overlays/group11/09230/ovl_09230_4178.c	func_01B04178	EgoOvrMat_init	EgoOvrMat constructor attaching node to parent and initializing matrix/vector override channels.
 overlays/group11/09230/ovl_09230_4ae0.c	func_01B04AE0	EgoGoTgt_init	EgoGoTgt constructor attaching target-seeking node to parent and configuring motion parameters.
+overlays/group11/09229/ovl_09229_04f8.c	func_01B004F8	earthquake_restore_gs_env	Copies g_GsEnvInitPacket and appends it to OT after ppp to restore GS state.
+overlays/group11/09229/ovl_09229_0568.c	ovl_09229_0568	earthquake_draw_screen_blur	Builds and submits fullscreen framebuffer feedback sprite packet with given alpha, then restores GS env.
+overlays/group11/09229/ovl_09229_01b00740.c	ovl_09229_01b00740	earthquake_init	Earthquake overlay init capturing caster/targets, starting 3 particle parts, and clearing debris pool.
+overlays/group11/09229/ovl_09229_0b30.c	ovl_09229_0b30	earthquake_debris_clear	Clears all 128 Earthquake debris particle slots by setting frame to -1.
+overlays/group11/09229/ovl_09229_0d28.c	ovl_09229_0d28	earthquake_yaw_to_dir	Rotates unit X vector by negated yaw angle via pppGetRotMatrixY to produce horizontal direction vector.
+overlays/group11/09229/ovl_09229_0d80.c	func_01B00D80	earthquake_debris_emit	Allocates and spawns 4 randomized Earthquake debris particles behind caster direction.
+overlays/group11/09229/ovl_09229_0f70.c	ovl_09229_0f70	earthquake_ready_and_motion_step	Waits for cue completion, marks effect ready, triggers caster motions, and emits debris from bone 0x11.
+overlays/group11/09229/ovl_09229_10a0.c	func_01B010A0	earthquake_update	Earthquake per-frame update playing SE, stepping particles and screen blur fade, and terminating at frame 0xDE.
+overlays/group11/09223/ovl_09223_43d8.c	func_01B043D8	seed_burst_seed_task	Seed Burst individual projectile Ego task stepping flight timer, damping velocity on impact, and unlinking.
+overlays/group11/09223/ovl_09223_4628.c	func_01B04628	seed_burst_seed_start	Initializes EgoTask for seed_burst_seed_task, configures projectile visuals, and starts EgoVecThrow trajectory.
+overlays/group11/09223/ovl_09223_4768.c	func_01B04768	seed_burst_volley_task	Seed Burst volley Ego task spawning 8 randomized seed projectiles at 0.2s intervals and unlinking.
+overlays/group11/09223/ovl_09223_4910.c	func_01B04910	seed_burst_volley_start	Initializes EgoTask for seed_burst_volley_task and sets up caster muzzle anchor nodes.
+overlays/group11/09223/ovl_09223_4ae0.c	func_01B04AE0	seed_burst_scene_task	Seed Burst main scene Ego task driving caster motion alias 0xBA, launching volley, and ending motion.
+overlays/group11/09223/ovl_09223_4ca8.c	func_01B04CA8	seed_burst_init	Seed Burst overlay init setting up battle targets, Ego task tag, particle environment, and damage check.
+overlays/group11/09223/ovl_09223_6fe0.c	func_01B06FE0	EgoVecThrow_init	EgoVecThrow constructor attaching node, solving parabolic intercept via ego_solve_arc_intercept, and setting initial throw velocity and gravity.
+overlays/group11/09223/ovl_09223_71d8.c	func_01B071D8	EgoVecThrow_visit	EgoVecThrow::visit integrating throw velocity into parent position and applying vertical gravity acceleration.
+overlays/group11/09461/ovl_09461_0950.c	func_01B00950	stone_breath_scene_init	Stone Breath scene init setting up particle heap, scaled impact particle pool, and enqueueing main task.
+overlays/group11/09461/ovl_09461_0d78.c	ovl_09461_0d78	stone_breath_main_task	Stone Breath main task stepping cloud emission, particle mgr, motion seq, and terminating after delay.
+overlays/group11/09461/ovl_09461_0e18.c	ovl_09461_0e18	stone_breath_emit_cloud_step	Stone Breath per-frame emitter spawning randomized petrifying breath particles along cone.
+overlays/group11/09461/ovl_09461_01b014d8.c	ovl_09461_01b014d8	stone_breath_particles_draw_task	Stone Breath task updating and drawing active ScaledImpactParticle sprites via op_shape_draw.
+overlays/group11/09461/ovl_09461_1928.c	ovl_09461_1928	stone_breath_attach_bone11_cb	Stone Breath particle callback tracking target bone 11 position into particle translation.
+overlays/group11/09461/ovl_09461_1928.c	ovl_09461_1940	stone_breath_vibrate_cb	Stone Breath particle callback triggering vibration stream 2 and clearing callback pointer.
+overlays/group11/09311/ovl_09311_project_secondary.c	func_01B00BE0	vu0_project_points_both	Projects vertex positions to both primary and secondary output buffers via OVL_PROJECT_POINTS_BOTH.
+overlays/group11/09311/ovl_09311_mesh_draw.c	func_01B00C48	mesh_draw_lit_dual_mode	Transforms, lights, and submits indexed mesh strips via scratchpad GIF DMA in solid or translucent pass mode.
+overlays/group11/09311/ovl_09311_1a48.c	func_01B01A48	orb_death_scene_init	Death (6014) scene init setting up particles, org matrix spin/shrink work, white flash, OT3D mesh draw hook, and tasks.
+overlays/group11/09311/ovl_09311_1d28.c	ovl_09311_1d28	orb_death_main_task	Death (6014) main task updating sound seq, motion seq, particle mgr, and scheduling termination.
+overlays/group11/09311/ovl_09311_1dd0.c	ovl_09311_1dd0	orb_death_spin_scale_task	Death (6014) task spinning and shrinking target org matrix after countdown and turning off bindeff.
+overlays/group11/09311/ovl_09311_20a0.c	ovl_09311_20a0	orb_death_mesh_draw_cb	Death (6014) post-OT3D callback rendering glowing death orb mesh in two passes and restoring GS test/zbuf.
+overlays/group11/09311/ovl_09311_01b02308.c	ovl_09311_01b02308	effect_gs_restore_test_zbuf	Submits scratchpad DMA2 GIF packet restoring GS TEST_1 (0x47) and ZBUF_1 (0x4E) from g_GsEnvInitPacket.

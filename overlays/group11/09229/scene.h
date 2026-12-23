@@ -80,9 +80,9 @@ void sceVu0AddVector(SceneVector, SceneVector, SceneVector);
 void sceVu0ScaleVector(SceneVector, SceneVector, float);
 void sceVu0CopyMatrix(void *, void *);
 void opus_cue_oef2_tex_sound_shapes(void *);
-void func_01B00568(s32);
-void func_01B00B30(void);
+void earthquake_draw_screen_blur(s32);
+void earthquake_debris_clear(void);
 void func_01B00BA8(void);
-void func_01B00D80(float *);
+void earthquake_debris_emit(float *);
 
 #endif
