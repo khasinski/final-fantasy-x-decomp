@@ -1992,3 +1992,21 @@ overlays/group11/09237/ovl_09237_0e10.c	func_01B00E10	bad_breath_cloud_puff_wave
 overlays/group11/09237/ovl_09237_10f0.c	func_01B010F0	bad_breath_target_hit_par_task	shared/func_01B010F0_09237.inc.c: identical to 09460 bad_breath_target_hit_par_task
 overlays/group11/09237/ovl_09237_10f0.c	func_01B011A0	bad_breath_caster_motion_7a_wait	Sets caster motion 0x7A and waits via rcefTaskWaitMotionSeq before calling MsEffectEndMotion
 overlays/group11/09237/ovl_09237_10f0.c	func_01B01210	rcef_seq_end_caster_motion0_finish	Calls MsEffectEndMotion(caster, 0) and immediately marks task done
+overlays/group11/09356/ovl_09356.c	func_01B005F8	thrust_kick_seq_init_stream1_wait_cue	Zeroes launch physics vectors, saves target scale, plays stream (1, 0), and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09356/ovl_09356.c	func_01B006C8	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09356/ovl_09356.c	func_01B00710	thrust_kick_seq_approach_kick_motion	Plays SE 0, spawns eject or stagger task based on MsGetDamageStatus bit 8, moves caster, plays motion 176
+overlays/group11/09356/ovl_09356.c	func_01B00828	thrust_kick_seq_impact_burst_delay24	Spawns caster opt 7 and target opt 6 burst/dust particle tasks, sets motion 177, and waits 24 frames
+overlays/group11/09356/ovl_09356.c	func_01B008B8	thrust_kick_seq_wait_kick_motion	Waits for caster kick motion to finish via rcefTaskWaitMotionSeq
+overlays/group11/09356/ovl_09356.c	func_01B00918	thrust_kick_seq_retreat_motion_178	Moves caster back with motion 178 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09356/ovl_09356.c	func_01B009C0	thrust_kick_seq_land_motion_179	Plays caster landing motion 179 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09356/ovl_09356.c	func_01B00A30	rcef_seq_reset_caster_wait_sound	Calls rcefResetCasterMotion() and waits via rcefTaskWaitSoundCueSeq
+overlays/group11/09356/ovl_09356.c	func_01B00A70	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09356/ovl_09356.c	func_01B00A80	thrust_kick_caster_opt7_par_task	Attaches kick shockwave particle 0 to caster opt 7 at y=5.0f, rotY=180, scale 0.1f
+overlays/group11/09356/ovl_09356.c	func_01B00B50	thrust_kick_target_opt6_par_task	Attaches hit particle 1 to targets[0] opt 6 at scale 0.1f
+overlays/group11/09356/ovl_09356.c	func_01B00BD8	thrust_kick_target_dust_delay23	Attaches dust particle 2 to targets[0] opt 6 at y=-7.0f, scale 0.1f, and waits 23 frames
+overlays/group11/09356/ovl_09356.c	func_01B00C60	thrust_kick_kick_par2_wait	Kicks particle 2 and waits via rcefTaskWaitParEndSeq
+overlays/group11/09356/ovl_09356.c	func_01B00CB8	thrust_kick_eject_setup_delay18	Initializes upward launch velocity/gravity proportional to target Y scale and waits 18 frames
+overlays/group11/09356/ovl_09356.c	func_01B00D30	thrust_kick_eject_spin_phase1	shared/func_01B00D30_09356.inc.c: phase 1 of target eject tumble physics
+overlays/group11/09356/ovl_09356.c	func_01B00F60	thrust_kick_eject_spin_phase2	Continues target eject spin/fall for 31 frames, triggers white flash at frame 5, then applies damage and resets base matrix
+overlays/group11/09356/ovl_09356.c	func_01B01100	thrust_kick_stagger_setup_delay18	Zeroes target launch velocity/gravity for non-eject hit and waits 18 frames
+overlays/group11/09356/ovl_09356.c	func_01B01148	thrust_kick_stagger_step_task	Triggers MsDamageSetMotion(tgt, 5, 1), updates base matrix for 21 frames, then applies damage and resets matrix
