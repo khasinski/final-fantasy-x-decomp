@@ -7,7 +7,7 @@ double func_002E9290(double);
 float func_002EC440(double);
 extern char D_01B015C0[];
 extern char D_01B015D0[];
-#define SHARED_FN func_01B010D0
+#define SHARED_FN vec3_normalize_len
 #include "shared/func_01B00F60_09528.inc.c"
 #undef SHARED_FN
 

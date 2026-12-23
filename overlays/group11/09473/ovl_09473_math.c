@@ -31,7 +31,7 @@ void func_01B00E68(float *dst, float *src)
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B00E80(float *v)
+void vec3_random_unit(float *v)
 {
     OVL_VEC3_RANDOM_UNIT_BODY(v);
 }
@@ -44,7 +44,7 @@ void mtx_make_scale_uniform(float *m, float scale)
     m[0] = scale;
 }
 
-void func_01B00FA0(float *a, float *b)
+void vec4_swap(float *a, float *b)
 {
     float tmp[4];
 

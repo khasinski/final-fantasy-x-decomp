@@ -2603,3 +2603,91 @@ overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02440	mtx_copy_z_
 overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02518	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
 overlays/group11/09755/ovl_09755_helpers.c	func_01B00D88	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
 overlays/group11/09755/ovl_09755_helpers.c	func_01B00E68	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01C68	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01D78	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01FE0	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B02530	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B02650	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09250/ovl_09250_more_math0.c	func_01B01A10	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09250/ovl_09250_more_math0.c	func_01B01B20	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09299/ovl_09299_helpers.c	func_01B012A0	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09299/ovl_09299_helpers.c	func_01B013B0	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09299/ovl_09299_helpers.c	func_01B01618	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09336/ovl_09336.c	func_01B00D30	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09337/ovl_09337.c	func_01B00A90	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B037D8	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B038F8	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09412/ovl_09412.c	func_01B00A38	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09416/ovl_09416.c	func_01B00D28	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09473/ovl_09473_math.c	func_01B00E80	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09473/ovl_09473_math.c	func_01B00FA0	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04D58	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04E78	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09528/ovl_09528_tail.c	func_01B00F60	vec3_normalize_len	shared/func_01B00F60_09528.inc.c: normalizes 3D vector in place if non-zero and returns original length
+overlays/group11/09530/ovl_09530_normalize.c	func_01B015E0	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09531/ovl_09531_next_b_helpers.c	func_01B010D0	vec3_normalize_len	shared/func_01B00F60_09528.inc.c: normalizes 3D vector in place if non-zero and returns original length
+overlays/group11/09534/ovl_09534.c	func_01B00A28	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09540/ovl_09540_helpers.c	func_01B02F20	vec3_normalize_len	shared/func_01B00F60_09528.inc.c: normalizes 3D vector in place if non-zero and returns original length
+overlays/group11/09541/ovl_09541_helpers.c	func_01B00C80	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09541/ovl_09541_helpers.c	func_01B00D90	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09541/ovl_09541_helpers.c	func_01B00FF8	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09542/ovl_09542.c	func_01B00F00	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09542/ovl_09542.c	func_01B01010	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09542/ovl_09542.c	func_01B01278	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09549/ovl_09549_helpers.c	func_01B05FB8	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09549/ovl_09549_helpers.c	func_01B060C8	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09549/ovl_09549_helpers.c	func_01B06330	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09567/ovl_09567b.c	func_01B018E0	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09571/ovl_09571_helpers.c	func_01B00D60	vec3_normalize_len	shared/func_01B00F60_09528.inc.c: normalizes 3D vector in place if non-zero and returns original length
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B016E0	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B01800	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09575/ovl_09575_more_math.c	func_01B01680	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09575/ovl_09575_more_math.c	func_01B017A0	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01138	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01248	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B014B0	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09581/ovl_09581_tail.c	func_01B00EC8	vec3_normalize_len	shared/func_01B00F60_09528.inc.c: normalizes 3D vector in place if non-zero and returns original length
+overlays/group11/09583/ovl_09583_tail.c	func_01B016F8	vec3_normalize_len	shared/func_01B00F60_09528.inc.c: normalizes 3D vector in place if non-zero and returns original length
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B01FB8	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B020C8	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B02330	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09605/ovl_09605_helpers.c	func_01B00C40	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09605/ovl_09605_helpers.c	func_01B00D50	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09605/ovl_09605_helpers.c	func_01B00FB8	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09660/ovl_09660.c	func_01B00BB0	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09660/ovl_09660.c	func_01B00CC0	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09660/ovl_09660.c	func_01B00F28	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09661/ovl_09661_helpers.c	func_01B00D88	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09661/ovl_09661_helpers.c	func_01B00E98	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09661/ovl_09661_helpers.c	func_01B01100	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B024D8	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B025E8	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B02850	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09702/ovl_09702_math.c	func_01B00CD8	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09702/ovl_09702_math.c	func_01B00DE8	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09702/ovl_09702_math.c	func_01B01050	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09705/ovl_09705_helpers.c	func_01B03310	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09705/ovl_09705_helpers.c	func_01B03420	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09705/ovl_09705_helpers.c	func_01B03688	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09706/ovl_09706_math.c	func_01B00E70	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09706/ovl_09706_math.c	func_01B00F90	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09708/ovl_09708_helpers.c	func_01B01FF8	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09708/ovl_09708_helpers.c	func_01B02108	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09708/ovl_09708_helpers.c	func_01B02370	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09709/ovl_09709_helpers.c	func_01B01D38	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09709/ovl_09709_helpers.c	func_01B01E48	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09709/ovl_09709_helpers.c	func_01B020B0	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03538	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03648	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B038B0	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B023A0	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B024B0	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B02718	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04C50	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04D70	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02448	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02558	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B027C0	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09755/ovl_09755_helpers.c	func_01B00D98	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09755/ovl_09755_helpers.c	func_01B00EA8	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09755/ovl_09755_helpers.c	func_01B01110	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY

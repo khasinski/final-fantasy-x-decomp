@@ -176,7 +176,7 @@ int func_01B018D8(void)
     return 1;
 }
 
-float func_01B018E0(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }

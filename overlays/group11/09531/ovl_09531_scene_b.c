@@ -35,7 +35,7 @@ extern u8 D_01B39EE0[];
 
 void *AtelGetCharHandleFromBindPC2(int a);
 
-float func_01B010D0(float *v);
+float vec3_normalize_len(float *v);
 int func_01B01190(char *fmt, ...);
 void func_01B011C0(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
@@ -58,7 +58,7 @@ int func_01B00A40(void)
     D_01B00870[1] = -6.149711f;
     D_01B00870[2] = -87.749146f;
     D_01B00870[3] = 0.0f;
-    func_01B010D0(D_01B00430);
+    vec3_normalize_len(D_01B00430);
     D_01B00880 = 5.0f;
     return 1;
 }

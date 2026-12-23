@@ -9,7 +9,7 @@ double func_002ED038(float f);
 double func_002E9290(double d);
 float func_002EC440(double d);
 
-#define SHARED_FN func_01B00D60
+#define SHARED_FN vec3_normalize_len
 #include "shared/func_01B00F60_09528.inc.c"
 #undef SHARED_FN
 

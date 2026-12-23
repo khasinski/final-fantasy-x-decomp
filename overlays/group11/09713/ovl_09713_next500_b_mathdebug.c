@@ -22,7 +22,7 @@ void mtx_copy_z_axis(float *dst, float *src)
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B023A0(float *v)
+void vec3_random_unit(float *v)
 {
     OVL_VEC3_RANDOM_UNIT_BODY(v);
 }
@@ -35,7 +35,7 @@ void mtx_make_scale_uniform(float *m, float scale)
     m[0] = scale;
 }
 
-void func_01B024B0(float *a, float *b)
+void vec4_swap(float *a, float *b)
 {
     float tmp[4];
 
@@ -56,7 +56,7 @@ void func_01B024B0(float *a, float *b)
 #undef SHARED_FN
 #undef SHARED_S1
 
-float func_01B02718(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }

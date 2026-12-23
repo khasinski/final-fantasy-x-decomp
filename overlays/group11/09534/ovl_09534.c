@@ -183,7 +183,7 @@ int func_01B00A20(void)
     return 1;
 }
 
-float func_01B00A28(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }

@@ -19,7 +19,7 @@ int func_01B00F58(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00F60
+#define SHARED_FN vec3_normalize_len
 #include "shared/func_01B00F60_09528.inc.c"
 #undef SHARED_FN
 

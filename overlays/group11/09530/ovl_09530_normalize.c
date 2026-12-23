@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 /* Scalar vector normalization in battle effect overlay 9530. */
 
-float func_01B015E0(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
