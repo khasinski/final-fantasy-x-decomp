@@ -104,6 +104,11 @@ typedef struct {
 } OpDbg;
 #define DBG (*(OpDbg *)&g_OpRuntimeState)
 
+static inline u32 opuPadTrigger(u32 *pad, u32 mask)
+{
+    return pad[3] & mask;
+}
+
 void opu_debug_check(void)
 {
     HwRegs2008250 *hw = &D_2008250;
@@ -337,14 +342,15 @@ do_reload:
                         if (pad[0] & 0x0008) g_OpuDebugCamAngle += astep;
                     }
                     if (pad[0] & 0x80) {
-                        if (pad[3] & 0x2) {
-                            DBG.b3E += 1;
-                            goto do_tgt; /* DEBT(GOTO): preserve ee-gcc CFG */
-                        }
-                        if (pad[3] & 0x1) {
+                        if (opuPadTrigger(pad, 0x2) || opuPadTrigger(pad, 0x1)) {
                             float dx, dz;
-                            DBG.b3E += 1;
-do_tgt:
+
+                            /* both buttons select the next target, in the original too */
+                            if (opuPadTrigger(pad, 0x2)) {
+                                DBG.b3E += 1;
+                            } else {
+                                DBG.b3E += 1;
+                            }
                             i = opus_chr_handle_count();
                             if (DBG.b3E < 0) {
                                 DBG.b3E = i - 1;
