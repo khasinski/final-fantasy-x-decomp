@@ -505,27 +505,23 @@ void MovieStopMemMovie(void)
 
 int Native_b002_DebugPrint(void)
 {
-    int result;
-
     switch (g_MovieMode) {
     case 1:
-        if (g_MovieWorkBase && g_MovieReady) {
-            return g_MovieWork->w505C0;
-        }
-        goto inactive; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 2:
-        if (!g_MovieMemWorkAlloc || !g_MovieMemDataAlloc) {
-        inactive:
+        if (g_MovieWorkBase == 0 || g_MovieReady == 0) {
             return 0;
         }
-        result = g_MovieMemWork->flags;
-        break;
+        return g_MovieWork->w505C0;
+    case 2:
+        if (g_MovieMemWorkAlloc == 0) {
+            return 0;
+        }
+        if (g_MovieMemDataAlloc == 0) {
+            return 0;
+        }
+        return g_MovieMemWork->flags;
     default:
-        result = 0;
-        break;
+        return 0;
     }
-    __asm__("");
-    return result;
 }
 
 int Native_b003_MovieGetFrame(void)
@@ -996,8 +992,8 @@ int MovieStr_InitCdSource(int a, int b, int c, int d, MovieStrWork *e, int f);
 
 void MovieStartById(int a0, int a1)
 {
-    char buf0[0x40];
-    char buf1[0x40];
+    u8 buf0[0x40];
+    u8 buf1[0x40];
     int v80;
     int v84;
     sptr s0;
@@ -1024,7 +1020,7 @@ void MovieStartById(int a0, int a1)
     cd->f10(v80);
     D_0058FE68 = 0;
     D_0058FE6C = 0;
-    if (cd->mode == 0 && *(s8 *)&D_005661F4 == 0) {
+    if (cd->mode == 0 && D_005661F4 == 0) {
         u8 *str = (u8 *)cd->fileName.pc(v84);
         int i = 0;
         while (1) {
@@ -1035,17 +1031,13 @@ void MovieStartById(int a0, int a1)
             }
             i++;
         }
-        i--;
-        if ((u8)buf1[i] != '.') {
-            do {
-                i--;
-            } while (((u8 *)buf1)[i] != '.');
+        for (i--; buf1[i] != '.'; i--) {
         }
         buf1[i + 1] = 'd';
         buf1[i + 2] = 'a';
         buf1[i + 3] = 't';
         buf1[i + 4] = '\0';
-        MovieStr_InitFileSource(buf1, buf0, g_MovieWork, g_MovieDispMode);
+        MovieStr_InitFileSource((char *)buf1, (char *)buf0, g_MovieWork, g_MovieDispMode);
     } else {
         int id1 = v84 + 1;
         int p0 = cd->f04(id1);
@@ -1071,10 +1063,7 @@ void MovieStartById(int a0, int a1)
         g_MovieWork->b5076C = 1;
     }
     g_MovieWork->b5076E = (a1 >> 11) & 1;
-    {
-        SaTaskStart fn = g_MovieTaskGroup->call.start;
-        fn(MovieViewer_PlayLoopTask, 1, 0);
-    }
+    g_MovieTaskGroup->call.start(MovieViewer_PlayLoopTask, 1, 0);
     MovieSetFlags(0x100);
     g_MovieMode = 1;
     g_MovieReady = 1;
