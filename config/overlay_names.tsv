@@ -5005,3 +5005,26 @@ overlays/group11/09559/ovl_09559_more500_6918.c	func_01B06918	scene_camera_start
 overlays/group11/09559/ovl_09559_more500_69d0.c	func_01B069D0	scene_after_ot3d_draw_pools	After-OT3D callback stepping PPP part and drawing curve/line-trail pools (same as 09711/09712).
 overlays/group11/09559/ovl_09559_01b06a08.c	func_01B06A08	delta_attack_init	Delta Attack overlay init checking special battle IDs, setting up actor slots, camera, and pools.
 overlays/group11/09142/ovl_09142_next500_math.c	func_01B02D98	mat4_copy_row2	Copies third row (offset +8 floats) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09581/ovl_09581_scene_a.c	func_01B007B8	home_pyreflies_lerp_origin	Interpolates Al Bhed Home pyrefly origin 20% toward second anchor point.
+overlays/group11/09581/ovl_09581_scene_a.c	func_01B008C0	home_pyreflies_part_start	Starts part 0 pyrefly emitter with randomized scale in [0.07, 0.1].
+overlays/group11/09581/ovl_09581_scene_a.c	func_01B00998	home_pyreflies_slot_start	Starts indexed pyrefly slot and copies scaled world position.
+overlays/group11/09581/ovl_09581_scene_a.c	func_01B00A60	home_pyreflies_part_update	Steps looping part 0 pyrefly particle emitter.
+overlays/group11/09581/ovl_09581_scene_a.c	func_01B00B28	home_pyreflies_slot_update	Updates indexed pyrefly slot particle emitter.
+overlays/group11/09581/ovl_09581_scene_a.c	func_01B00B68	home_pyreflies_slot_end	Frees indexed pyrefly slot particle objects.
+overlays/group11/09581/ovl_09581_scene.c	func_01B00BD8	home_pyreflies_init	Al Bhed Home Pyreflies overlay init: initializes OEF2, PPP env, and timed ring.
+overlays/group11/09581/ovl_09581_scene.c	func_01B00DB8	home_pyreflies_update	Main frame update stepping timed ring on flag 0 and terminating on flag 1.
+overlays/group11/09531/ovl_09531_scene_a.c	func_01B00890	besaid_swim_part1_start	Starts Event Besaid Swimming Trail part 1 splash emitter at fixed world position.
+overlays/group11/09531/ovl_09531_next_b_particle.c	func_01B00968	besaid_swim_part1_update	Steps Besaid Swimming Trail part 1 emitter.
+overlays/group11/09531/ovl_09531_next_b_particle.c	func_01B009F0	besaid_swim_part1_end	Frees Besaid Swimming Trail part 1 particle objects.
+overlays/group11/09531/ovl_09531_scene_b.c	func_01B00A40	besaid_swim_wake_start	Starts accelerating Besaid Swimming Trail part 0 wake emitter.
+overlays/group11/09531/ovl_09531_scene_b.c	func_01B00B48	besaid_swim_wake_update	Advances wake emitter position/speed/scale and loops part 0.
+overlays/group11/09531/ovl_09531_scene_b.c	func_01B00CC0	besaid_swim_wake_end	Frees Besaid Swimming Trail wake particle objects.
+overlays/group11/09531/ovl_09531_scene_b.c	func_01B00D10	besaid_swim_init	Event Besaid Swimming Trail overlay init: initializes OEF2, PPP, two rings, and PC2 0/0x15.
+overlays/group11/09531/ovl_09531_exec.c	func_01B00F40	besaid_swim_update	Main frame update recording position history, stepping rings, and terminating on flag 2.
+overlays/group11/09583/ovl_09583_main.c	func_01B00FB8	evrae_pyreflies_part0_start	Starts Via Purifico Evrae pyrefly stream part 0 emitter.
+overlays/group11/09583/ovl_09583_main.c	func_01B01088	evrae_pyreflies_part0_update	Steps Evrae pyrefly stream part 0 until completion or frame 0x1F.
+overlays/group11/09583/ovl_09583_main.c	func_01B01120	evrae_pyreflies_part0_end	Frees Evrae pyrefly stream part 0 particle objects.
+overlays/group11/09583/ovl_09583_main.c	func_01B01170	evrae_pyreflies_part1_start	Switches to secondary OEF2 bank and starts Evrae pyrefly part 1 emitter.
+overlays/group11/09583/ovl_09583_main.c	func_01B012D8	evrae_pyreflies_part1_update	Steps Evrae pyrefly part 1 particle emitter.
+overlays/group11/09583/ovl_09583_main.c	func_01B01368	evrae_pyreflies_part1_end	Frees Evrae pyrefly part 1 particle objects.
+overlays/group11/09583/ovl_09583_scene.c	func_01B013B0	evrae_pyreflies_init	Event Via Purifico Evrae Pyrefly Stream overlay init.

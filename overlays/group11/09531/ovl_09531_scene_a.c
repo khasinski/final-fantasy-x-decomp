@@ -10,7 +10,7 @@ extern char D_01B01500[];
 
 int func_01B01190(char *fmt, ...);
 
-void func_01B00890(Slot80 *p)
+void besaid_swim_part1_start(Slot80 *p)
 {
     func_01B01190(D_01B01500, D_01B00458);
     g_PppCurrentHeapMgr = &D_01B00470;

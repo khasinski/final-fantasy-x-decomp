@@ -27,7 +27,7 @@ void func_01B01228(int a, int b);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B00F40(void)
+int besaid_swim_update(void)
 {
     int i;
     if (D_01B00448 == 0) {

@@ -33,7 +33,7 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 extern TtRing D_01B00E98;
 extern TtEnt D_01B00B88[];
 
-int func_01B013B0(int a)
+int evrae_pyreflies_init(int a)
 {
     u8 *base;
     HeapCfg *c;

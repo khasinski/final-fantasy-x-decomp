@@ -23,14 +23,14 @@ int func_01B007B0(void)
     return 1;
 }
 
-void func_01B007B8(void)
+void home_pyreflies_lerp_origin(void)
 {
     D_01B00500[0][0] = (float)((double)D_01B00500[0][0] + (double)(D_01B00500[1][0] - D_01B00500[0][0]) * 0.2);
     D_01B00500[0][1] = (float)((double)D_01B00500[0][1] + (double)(D_01B00500[1][1] - D_01B00500[0][1]) * 0.2);
     D_01B00500[0][2] = (float)((double)D_01B00500[0][2] + (double)(D_01B00500[1][2] - D_01B00500[0][2]) * 0.2);
 }
 
-void func_01B008C0(Slot80 *p)
+void home_pyreflies_part_start(Slot80 *p)
 {
     float s;
     g_PppCurrentHeapMgr = &D_01B00540;
@@ -50,7 +50,7 @@ void func_01B008C0(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B00998(int *arg)
+int home_pyreflies_slot_start(int *arg)
 {
     /* DEBT(PADDING): unused local matching original 0x80 stack frame. */
     float pad[16];
@@ -58,7 +58,7 @@ int func_01B00998(int *arg)
     (void)pad;
     func_01B00F88(D_01B01300);
     idx = arg - D_01B004C8;
-    func_01B008C0(&D_01B00570[idx]);
+    home_pyreflies_part_start(&D_01B00570[idx]);
     D_01B00500[idx][0] *= 10.0f;
     D_01B00500[idx][1] *= -10.0f;
     D_01B00500[idx][2] *= -10.0f;
@@ -66,7 +66,7 @@ int func_01B00998(int *arg)
     return 1;
 }
 
-int func_01B00A60(Slot80 *p)
+int home_pyreflies_part_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -81,14 +81,14 @@ int func_01B00A60(Slot80 *p)
     return 1;
 }
 
-int func_01B00B28(int *arg)
+int home_pyreflies_slot_update(int *arg)
 {
     int idx = arg - D_01B004C8;
-    func_01B00A60(&D_01B00570[idx]);
+    home_pyreflies_part_update(&D_01B00570[idx]);
     return 1;
 }
 
-int func_01B00B68(int *arg)
+int home_pyreflies_slot_end(int *arg)
 {
     int idx;
     func_01B00F88(D_01B01310, D_01B00694);

@@ -31,7 +31,7 @@ int func_01B00FB0(void)
     return 1;
 }
 
-void func_01B00FB8(Slot80 *o)
+void evrae_pyreflies_part0_start(Slot80 *o)
 {
     func_01B017B8(D_01B01B28, D_01B00D84);
     g_PppCurrentHeapMgr = &D_01B00BC8;
@@ -50,7 +50,7 @@ void func_01B00FB8(Slot80 *o)
     o->pose.scale[3] = 1.0f;
 }
 
-int func_01B01088(Slot80 *o)
+int evrae_pyreflies_part0_update(Slot80 *o)
 {
     pppSetMatrix(o);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -62,7 +62,7 @@ int func_01B01088(Slot80 *o)
     return D_01B00E98 != 0x1F;
 }
 
-int func_01B01120(Slot80 *o)
+int evrae_pyreflies_part0_end(Slot80 *o)
 {
     func_01B017B8(D_01B01B40, D_01B00D84);
     g_PppCurrentHeapMgr = &D_01B00BC8;
@@ -70,7 +70,7 @@ int func_01B01120(Slot80 *o)
     return 1;
 }
 
-void func_01B01170(void)
+void evrae_pyreflies_part1_start(void)
 {
     HeapCfg *c;
 
@@ -100,7 +100,7 @@ void func_01B01170(void)
     D_01B00D00.pose.scale[3] = 1.0f;
 }
 
-int func_01B012D8(void)
+int evrae_pyreflies_part1_update(void)
 {
     pppSetMatrix(&D_01B00D00);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -109,7 +109,7 @@ int func_01B012D8(void)
     return _pppRunPart(&D_01B00D00, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B01368(void)
+int evrae_pyreflies_part1_end(void)
 {
     func_01B017B8(D_01B01B70, D_01B00D84);
     g_PppCurrentHeapMgr = &D_01B00BC8;

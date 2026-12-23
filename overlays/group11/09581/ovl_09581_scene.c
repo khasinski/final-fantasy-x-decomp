@@ -30,14 +30,14 @@ extern void *g_pppPacketPtr;
 int func_01B00F88(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
-void func_01B007B8(void);
+void home_pyreflies_lerp_origin(void);
 
-int func_01B00BD8(int a)
+int home_pyreflies_init(int a)
 {
     u8 *base;
     HeapCfg *c;
 
-    func_01B007B8();
+    home_pyreflies_lerp_origin();
     func_01B00F88(D_01B01328);
     base = D_01B2D720;
     D_01B0052C = base;
@@ -86,7 +86,7 @@ void func_01B01020(int, int);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B00DB8(void)
+int home_pyreflies_update(void)
 {
     /* DEBT(PADDING): unused local matching original 0x30 stack frame. */
     int pad[4];
