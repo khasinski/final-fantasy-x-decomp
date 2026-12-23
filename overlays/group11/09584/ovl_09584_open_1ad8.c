@@ -40,7 +40,7 @@ extern char D_01B02908[];
 extern u8 D_01B02970[];
 extern u8 D_01B8F220[];
 
-void func_01B01190(void *arg0, void *arg1);
+void seymour_pyrefly_before_ot_cb(void *arg0, void *arg1);
 int func_01B023F0(char *, ...);
 void func_01B02420(char *);
 void timed_effect_ring_init(void *, void *, int);
@@ -48,7 +48,7 @@ void timed_effect_ring_update(void *);
 int timed_effect_ring_end(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
-int func_01B01AD8(int a0)
+int seymour_pyrefly_effect_init(int a0)
 {
     u8 *mem;
 
@@ -111,7 +111,7 @@ int func_01B01D28(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B01DE8(void)
+int seymour_pyrefly_effect_update(void)
 {
     if (D_01B00908 == 0) {
         return 0;
@@ -122,7 +122,7 @@ int func_01B01DE8(void)
     g_pppPacketPtr = D_01B00910;
     if (AtelGetEffectFlag(3) != 0) {
         if (D_01B007C0 == 0) {
-            D_01B00918 = op_func_before_ot_set(func_01B01190, 0, 0, 0);
+            D_01B00918 = op_func_before_ot_set(seymour_pyrefly_before_ot_cb, 0, 0, 0);
             D_01B007C0++;
         }
     }

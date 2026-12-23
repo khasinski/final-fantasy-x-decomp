@@ -2812,3 +2812,21 @@ overlays/group11/09685/ovl_09685_open_1778.c	func_01B01F80	jecht_shot_window_upd
 overlays/group11/09685/ovl_09685_open_1778.c	func_01B02000	jecht_shot_window_close	Logs s1_window_close and frees all 9 prompt window PObjects
 overlays/group11/09685/ovl_09685_open_2080.c	func_01B02080	jecht_shot_effect_init	Logs op_effect_init, partitions buffers, cues OEF2 resources, inits PPP and both TtRings, registers before-WOT hook
 overlays/group11/09685/ovl_09685_open_2260.c	func_01B02318	jecht_shot_effect_update	Main frame loop handling minigame fail flag 0xD, trail ring flag 0xB, and normal termination flag 0xC
+overlays/group11/09584/ovl_09584_open_10d8.c	func_01B010D8	seymour_pyrefly_chr_fadeout_init	Logs s1_chrfadeout_init and fades character transparent over 20 frames via Ch_SetTransparent
+overlays/group11/09584/ovl_09584_open_10d8.c	func_01B01118	seymour_pyrefly_bghide_init	Disables map layer rendering via yiRenderDisable(1) paired with s1_bghide_close
+overlays/group11/09584/ovl_09584_open_10d8.c	func_01B01158	seymour_pyrefly_bghide_close	Logs s1_bghide_close and re-enables map layer rendering via yiRenderEnable(1)
+overlays/group11/09584/ovl_09584_open_10d8.c	func_01B01190	seymour_pyrefly_before_ot_cb	Before-OT callback setting g_pppPacketPtr and stepping TtRing D_01B00DA0
+overlays/group11/09584/ovl_09584_open_10d8.c	func_01B011B0	seymour_pyrefly_dark_init	Logs s1_dark_init, starts PPP part 6, and sets Ch_DrawSetSituation(1) on all 9 bound characters
+overlays/group11/09584/ovl_09584_open_10d8.c	func_01B012C0	seymour_pyrefly_dark_update	Clears Z-buffer, steps dark backdrop PPP part 6, and invokes Ch_DrawMainSituation(1)
+overlays/group11/09584/ovl_09584_open_10d8.c	func_01B01380	seymour_pyrefly_dark_close	Logs s1_dark_close, clears Ch_DrawSetSituation(0) on all 9 characters, and frees dark PObject
+overlays/group11/09584/ovl_09584_open_10d8.c	func_01B01410	seymour_pyrefly_seymour_init	Logs s1_seymour_init and starts PPP part 3 (slot 0) or part 4 (other slots) around Seymour
+overlays/group11/09584/ovl_09584_next300_b_particle1.c	func_01B01558	seymour_pyrefly_seymour_update	Steps Seymour aura PPP slot paired with s1_seymour_init and s1_seymour_close
+overlays/group11/09584/ovl_09584_next300_b_particle1.c	func_01B015E0	seymour_pyrefly_seymour_close	Logs s1_seymour_close and frees Seymour aura PObject
+overlays/group11/09584/ovl_09584_open_1630.c	func_01B01630	seymour_pyrefly_swarm_init	Logs s1_genko_init and starts pyrefly swarm PPP parts 0 (slots 0..2) and 1 (slot 3)
+overlays/group11/09584/ovl_09584_next300_b_particle2.c	func_01B01850	seymour_pyrefly_swarm_update	Steps pyrefly swarm PPP slot paired with s1_genko_init and s1_genko_close
+overlays/group11/09584/ovl_09584_next300_b_particle2.c	func_01B018D8	seymour_pyrefly_swarm_close	Logs s1_genko_close and frees pyrefly swarm PObject
+overlays/group11/09584/ovl_09584_open_1928.c	func_01B01928	seymour_pyrefly_charge_init	Logs s1_tame_init and starts charge-up PPP part 5
+overlays/group11/09584/ovl_09584_next300_b_particle3.c	func_01B01A00	seymour_pyrefly_charge_update	Steps charge-up PPP part 5 paired with s1_tame_init and s1_tame_close
+overlays/group11/09584/ovl_09584_next300_b_particle3.c	func_01B01A88	seymour_pyrefly_charge_close	Logs s1_tame_close and frees charge-up PObject
+overlays/group11/09584/ovl_09584_open_1ad8.c	func_01B01AD8	seymour_pyrefly_effect_init	Logs op_effect_init, initializes PPP and 3 TtRings, and binds Kimahri, Seymour, and 7 monster handles
+overlays/group11/09584/ovl_09584_open_1ad8.c	func_01B01DE8	seymour_pyrefly_effect_update	Main frame loop registering before-OT callback and driving TtRings under Atel flags 3, 2, and 1
