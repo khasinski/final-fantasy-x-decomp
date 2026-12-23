@@ -507,7 +507,6 @@ int TOCheckBtlCommandUse(int owner, int item)
 s32 TOCheckBtlCommandTarget(s32 a, s32 b) {
     s32 temp_3;
 
-    __asm__("" : : : "memory"); /* DEBT(ORDER): keep setup calls after the entry barrier */
     TOBtlInitTargetWork(a, b);
     TOBtlMakeTargetListBit();
     TOBtlMakeTargetGroupBit();

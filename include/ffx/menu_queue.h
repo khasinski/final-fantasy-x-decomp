@@ -150,9 +150,9 @@ extern s32 g_TOMenuHelpExtArg;
 
 extern s32 g_BtlGetDataGil;
 
-extern sptr g_TkMn2DrawEndMax;
+extern CmdRec *g_TkMn2DrawEndMax;
 
-extern s32 g_TkMn2DrawUsedMax;
+extern u32 g_TkMn2DrawUsedMax;
 
 extern s32 g_TkMn2ListMax;
 

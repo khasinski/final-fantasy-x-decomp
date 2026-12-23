@@ -10,12 +10,12 @@
 #include "ffx/particle_tables.h"
 #include "ffx/menu_draw.h"
 
-sptr TkMn2GetDrawEndMax(void)
+void *TkMn2GetDrawEndMax(void)
 {
     return g_TkMn2DrawEndMax;
 }
 
-s32 TkMn2GetDrawUsedMax(void)
+u32 TkMn2GetDrawUsedMax(void)
 {
     return g_TkMn2DrawUsedMax;
 }
@@ -685,15 +685,13 @@ void TkVU1SyncPath_thunk(void) { TkVU1SyncPath(); }
 
 void TkMn2DrawKickPacketBody(int a)
 {
-    u32 used = (uptr)g_TkMn2DrawCursor - (uptr)g_TkMn2DrawBase; /* DEBT(TYPE): high-water marks kept as addresses */
-    uptr cur;
+    u32 used = (u8 *)g_TkMn2DrawCursor - (u8 *)g_TkMn2DrawBase;
 
-    if ((u32)g_TkMn2DrawUsedMax < used) {
+    if (g_TkMn2DrawUsedMax < used) {
         g_TkMn2DrawUsedMax = used;
     }
-    cur = (uptr)g_TkMn2DrawCursor;
-    if ((uptr)g_TkMn2DrawEndMax < cur) {
-        g_TkMn2DrawEndMax = cur;
+    if (g_TkMn2DrawEndMax < g_TkMn2DrawCursor) {
+        g_TkMn2DrawEndMax = g_TkMn2DrawCursor;
     }
     if (a != 0) {
         TkMn2DrawScissorClear();

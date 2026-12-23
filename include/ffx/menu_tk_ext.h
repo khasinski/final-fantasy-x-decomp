@@ -50,7 +50,7 @@ SaveEquipment *TkFindLegendWeapon(int id);
 int TkCdReadSync(int v);
 void TkCdReadNB(int group, int file, void *dest);
 void TOMenuAtelStart(void);
-void TkMenuRefreshSubCmdHelp(void);
+int TkMenuRefreshSubCmdHelp(void); /* no return value */
 int TOMenuGetFirstReadEndFlag(void);
 int TkMenuGetSummonListMax(void);
 void TkMenuSetPrevSummon(void);

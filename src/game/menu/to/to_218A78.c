@@ -596,8 +596,7 @@ void _TOBtlDrawLibraRight(s32 a, s32 b)
     text = MsGetMenuChrInfo((s32) g_TOBtlLibraChr, 2);
     _TOGetMessageWH(0, text, &dimensions[0], &dimensions[1], 0, 0);
     widthDiff = g_TOBtlLibraRightRectW - dimensions[0];
-    /* DEBT(CAST): unsigned halfword read followed by signed height conversion. */
-    heightDiff = g_TOBtlLibraRightRectH - (s16) (u16) dimensions[1];
+    heightDiff = g_TOBtlLibraRightRectH - dimensions[1];
     TOMkpBaseMesFontPlain(text, a + g_TOBtlLibraRightRectX + widthDiff / 2, b + g_TOBtlLibraRightRectY + heightDiff / 2);
 }
 

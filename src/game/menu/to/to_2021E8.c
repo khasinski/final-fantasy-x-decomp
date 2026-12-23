@@ -300,32 +300,20 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
     }
 }
 
-/* DEBT(ORDER): the handlers go through temporaries so all loads come before the stores */
 void TOInitMessageCallBack(TOMsgWindow *m)
 {
-    MessageHandler f0 = g_TOMessageCallbackTable[m->type].fn[0];
-    MessageHandler f1 = g_TOMessageCallbackTable[m->type].fn[1];
-    MessageHandler f2 = g_TOMessageCallbackTable[m->type].fn[2];
-    MessageHandler f3 = g_TOMessageCallbackTable[m->type].fn[3];
-    MessageHandler f4 = g_TOMessageCallbackTable[m->type].fn[4];
-
-    m->fn[0] = f0;
-    m->fn[1] = f1;
-    m->fn[2] = f2;
-    m->fn[3] = f3;
-    m->fn[4] = f4;
+    m->fn[0] = g_TOMessageCallbackTable[m->type].fn[0];
+    m->fn[1] = g_TOMessageCallbackTable[m->type].fn[1];
+    m->fn[2] = g_TOMessageCallbackTable[m->type].fn[2];
+    m->fn[3] = g_TOMessageCallbackTable[m->type].fn[3];
+    m->fn[4] = g_TOMessageCallbackTable[m->type].fn[4];
     if (TOGetMessageWindowMode() == 1) {
         m->draw = _TODrawMovieMessageWaitNamesp;
     } else {
         m->draw = g_TOMessageCallbackTable[m->type].draw;
     }
-    {
-        MessageHandler f5 = g_TOMessageCallbackTable[m->type].initText;
-        MessageHandler f6 = g_TOMessageCallbackTable[m->type].initWindow;
-
-        m->initWindow = f6;
-        m->initText = f5;
-    }
+    m->initText = g_TOMessageCallbackTable[m->type].initText;
+    m->initWindow = g_TOMessageCallbackTable[m->type].initWindow;
 }
 
 int _TONopMessage(TOMsgWindow *window)

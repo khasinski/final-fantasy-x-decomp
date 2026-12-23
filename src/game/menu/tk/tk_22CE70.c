@@ -1136,7 +1136,7 @@ void MenuSummon_CmdWindowCtrl(Task *o)
     Menu_CursorEase(1, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
     switch (o->state) {
     case 0:
-        EE_PROTO(int (*)(void), TkMenuRefreshSubCmdHelp)(); /* DEBT(TYPE): int view of a void function */
+        TkMenuRefreshSubCmdHelp();
         o->openStep = 0x155;
         *state = 1;
     case 1:

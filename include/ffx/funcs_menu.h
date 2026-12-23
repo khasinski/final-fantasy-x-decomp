@@ -15,7 +15,7 @@ void TOSetPolyG4A_RGBA(struct R4Quad *q, u32 i, u8 r, u8 g, u8 b, u8 a);
 void TODrawPolyG4A(struct R4Quad *q);
 void TOMkpSetEnvScreenScissor(void);
 void TOMkpValueFontLClutRightType(int a, int b, int c, int d, int e);
-void TOMkpBaseMesFontPlain(void *a, int b, int c);
+int TOMkpBaseMesFontPlain(void *a, int b, int c); /* no return value */
 void TOMkpBaseMesFont(void *a, int b, int c, int d);
 void TOMkpBaseMesFontLClutTypeRGBA(int a, void *b, int c, int d, int e, int f, int g, int h, int i, int j);
 void TOMkpShapeByKind(int a, int b, int sel);
@@ -424,7 +424,7 @@ void MenuWorldMap_SleepNop(void);
 void MenuWorldMap_RemoveNop(void);
 void MenuWorldMap_WindowInitNop(Task *window);
 void Menu_FadeStep(Task *o);
-sptr TkMn2GetDrawEndMax(void);
+void *TkMn2GetDrawEndMax(void);
 int Menu_RowSlideOffset(int a0, int a1);
 int Menu_Scale32(int a0, int a1);
 void TkMn2RefreshList(int a0);
