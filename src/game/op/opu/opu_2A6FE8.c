@@ -2144,11 +2144,10 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
                 float s0;
                 float c1;
                 float s1;
-                s32 ringStride = ENC_RING_POINTS; /* DEBT(FAKE): set early and used late so the loop pass still hoists the constant */
                 /* DEBT(ORDER): empty asm statements keep the statement order of the original */
                 po = i << 10;
                 t = a8 + 0x400;
-                n = i * ringStride;
+                n = i * ENC_RING_POINTS;
                 __asm__ volatile("" : "+r"(t) : "r"(n));
                 a4 = t & 0xFFF;
                 ib = a8 + 0x100;

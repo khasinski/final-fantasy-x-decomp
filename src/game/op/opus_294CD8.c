@@ -194,9 +194,7 @@ vu:
                 OpusUpdateHandler *entry;
                 /* DEBT(ORDER): materializes the table address here */
                 __asm__("");
-                i *= sizeof(*tab);
-                /* DEBT(CAST): direct indexing reverses the address operands and changes the call register. */
-                entry = (OpusUpdateHandler *)(i + (uptr)tab);
+                entry = tab + i;
                 /* DEBT(ORDER): Scale the index after forming the table address. */
                 __asm__("");
                 {
@@ -417,10 +415,9 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
     case 0x1000: {
         hi = raw >> 24;
         source = OPUS_FLOAT_AT(tgt, hi);
-        op1 = (sptr)OPUS_FLOAT_AT(tgt, op1 & 0xFF);
-        v = *source;
         pc += 2;
-        goto storeValue; /* DEBT(GOTO): preserve ee-gcc CFG */
+        *OPUS_FLOAT_AT(tgt, op1 & 0xFF) = *source;
+        break;
     }
     case 0x2000: {
         float *p1;
