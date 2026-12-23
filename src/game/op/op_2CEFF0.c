@@ -715,25 +715,22 @@ int op_oef2_tex_cue(Oef2Texture *p, int mask)
         return -1;
     }
     tbp = p->header.word & 0x3FFF;
-    if (tbp < 0x3800 || tbp >= 0x3C00) {
-        if (g_OpTexVdispLoadTrigger != 0) {
-            if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_TEXTURE) >= 0) {
-                goto ok; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
+    if ((tbp < 0x3800 || tbp >= 0x3C00) && g_OpTexVdispLoadTrigger != 0) {
+        if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_TEXTURE) < 0) {
             return -1;
         }
+    } else {
+        q = &g_OpOef2CueRing;
+        cnt = q->count;
+        if (cnt >= OEF2_QUEUE_CAPACITY) {
+            return -1;
+        }
+        q->count = cnt + 1;
+        idx = (q->head + cnt) & (OEF2_QUEUE_CAPACITY - 1);
+        q->textures[idx] = p;
+        q->palettes[idx] = 0;
+        q->masks[idx] = mask;
     }
-    q = &g_OpOef2CueRing;
-    cnt = q->count;
-    if (cnt >= OEF2_QUEUE_CAPACITY) {
-        return -1;
-    }
-    q->count = cnt + 1;
-    idx = (q->head + cnt) & (OEF2_QUEUE_CAPACITY - 1);
-    q->textures[idx] = p;
-    q->palettes[idx] = 0;
-    q->masks[idx] = mask;
-ok:
     return 0;
 }
 
@@ -749,25 +746,22 @@ int op_oef2_clut_cue(Oef2Clut *p, int mask)
     if (p->data == 0) {
         return -1;
     }
-    if ((u16)(p->address - 0x3800) >= 0x400) {
-        if (g_OpTexVdispLoadTrigger != 0) {
-            if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_CLUT) >= 0) {
-                goto ok; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
+    if ((u16)(p->address - 0x3800) >= 0x400 && g_OpTexVdispLoadTrigger != 0) {
+        if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_CLUT) < 0) {
             return -1;
         }
+    } else {
+        q = &g_OpOef2CueRing;
+        cnt = q->count;
+        if (cnt >= OEF2_QUEUE_CAPACITY) {
+            return -1;
+        }
+        q->count = cnt + 1;
+        idx = (q->head + cnt) & (OEF2_QUEUE_CAPACITY - 1);
+        q->textures[idx] = 0;
+        q->palettes[idx] = p;
+        q->masks[idx] = mask;
     }
-    q = &g_OpOef2CueRing;
-    cnt = q->count;
-    if (cnt >= OEF2_QUEUE_CAPACITY) {
-        return -1;
-    }
-    q->count = cnt + 1;
-    idx = (q->head + cnt) & (OEF2_QUEUE_CAPACITY - 1);
-    q->textures[idx] = 0;
-    q->palettes[idx] = p;
-    q->masks[idx] = mask;
-ok:
     return 0;
 }
 

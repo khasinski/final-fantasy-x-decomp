@@ -168,29 +168,36 @@ void opus_mdc_free(Oef2Hdr *res, Chr *chr, void *heap)
     }
 }
 
-void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
+static inline MdcTransferCue *opFindTransferCue(Chr *chr)
 {
     MdcTransferCue *s;
     int i;
 
-    if ((sptr)model > 0x1EFFFFF) {
-        return;
-    }
     s = D_006F37E0;
     for (i = 0; i < MDC_TRANSFER_COUNT; i++, s++) {
         if (s->chr == chr) {
-            goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
+            return s;
         }
     }
     s = D_006F37E0;
     for (i = 0; i < MDC_TRANSFER_COUNT; i++, s++) {
         if (s->chr == 0) {
-            goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
+            return s;
         }
     }
     DebugPrintf(g_OpMdcMakeCueOverMsg);
     func_002EA328(1);
-found:
+    return s;
+}
+
+void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
+{
+    MdcTransferCue *s;
+
+    if ((sptr)model > 0x1EFFFFF) {
+        return;
+    }
+    s = opFindTransferCue(chr);
     s->chr = chr;
     s->model = model;
 }

@@ -222,7 +222,8 @@ void op_md_tex0_reset(void *p, u64 v)
 
 void op_md_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4)
 {
-    register u32 word __asm__("$2"); /* DEBT(REG): reuse v0 for both TEX0 loads and masked stores */
+    u32 word;
+    u32 base;
     u32 type;
     OmdPrimH *group;
     u32 s2 = arg2 << 5;
@@ -236,11 +237,13 @@ void op_md_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4)
         type = (u8)group->ptype & 7;
         if (type & 2) {
             word = group->tex0.words[0];
-            if ((word & 0x3FFF) == arg1) {
+            base = word & 0x3FFF;
+            if (base == arg1) {
                 group->tex0.words[0] = (word & 0xFFFFC000) | arg3;
             }
             word = group->tex0.words[1];
-            if ((word & 0x7FFE0) == s2) {
+            base = word & 0x7FFE0;
+            if (base == s2) {
                 group->tex0.words[1] = (word & 0xFFF8001F) | s4;
             }
         }
