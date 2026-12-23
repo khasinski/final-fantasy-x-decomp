@@ -154,7 +154,7 @@
       "D_01B00578": "0x01B00578",
       "D_01B0057C": "0x01B0057C",
       "func_01B01900": "0x01B01900",
-      "func_01B01908": "0x01B01908"
+      "timed_effect_ready_poll": "0x01B01908"
     },
     "text_end": "0x01B019BC",
     "text_start": "0x01B01900"

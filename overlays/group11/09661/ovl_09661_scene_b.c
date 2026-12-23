@@ -32,7 +32,7 @@ int func_01B00BC0(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00BC8
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B005B0
 #define SHARED_S2 D_01B005B4
 #define SHARED_S3 D_01B005C4
@@ -44,7 +44,7 @@ int func_01B00BC0(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-#define SHARED_FN func_01B00C80
+#define SHARED_FN timed_effect_atel_main_update
 #define SHARED_S1 D_01B005B8
 #define SHARED_S2 D_01B005D0
 #define SHARED_S3 D_01B005C0

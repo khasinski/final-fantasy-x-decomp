@@ -96,7 +96,7 @@
       "func_01B00CA0": "0x01B00CA0",
       "func_01B00CF0": "0x01B00CF0",
       "func_01B00CF8": "0x01B00CF8",
-      "func_01B00D00": "0x01B00D00",
+      "timed_effect_ready_poll": "0x01B00D00",
       "func_01B00DF8": "0x01B00DF8",
       "func_01B00F88": "0x01B00F88",
       "func_01B00FE0": "0x01B00FE0",

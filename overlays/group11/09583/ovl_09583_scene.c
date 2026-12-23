@@ -66,7 +66,7 @@ int func_01B014E8(void)
     return 1;
 }
 
-#define SHARED_FN func_01B014F0
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00BA0
 #define SHARED_S2 D_01B00BA4
 #define SHARED_S3 D_01B00BB4

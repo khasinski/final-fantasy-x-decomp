@@ -23,7 +23,7 @@ extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 extern void op_oef2_tex_clut_cue_trans(int);
 
-#define SHARED_FN func_01B05D48
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00498
 #define SHARED_S2 D_01B0049C
 #define SHARED_S3 D_01B004B4

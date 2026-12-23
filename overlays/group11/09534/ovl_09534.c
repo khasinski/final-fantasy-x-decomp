@@ -143,7 +143,7 @@ int func_01B00878(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-#define SHARED_FN func_01B00928
+#define SHARED_FN timed_effect_atel_main_update
 #define SHARED_S1 D_01B003A8
 #define SHARED_S2 D_01B003C0
 #define SHARED_S3 D_01B003B0

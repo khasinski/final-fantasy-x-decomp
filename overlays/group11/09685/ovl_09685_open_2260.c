@@ -25,7 +25,7 @@ extern char D_01B04530[];
 extern int func_01B02910(const char *, ...);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
-#define SHARED_FN func_01B02260
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B0044C
 #define SHARED_S2 D_01B00450
 #define SHARED_S3 D_01B0046C

@@ -25,7 +25,7 @@ extern void func_01B01418(int, int);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
 
-#define SHARED_FN func_01B01100
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B004E0
 #define SHARED_S2 D_01B004E4
 #define SHARED_S3 D_01B004EC

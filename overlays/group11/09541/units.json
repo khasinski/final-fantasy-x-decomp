@@ -39,7 +39,7 @@
       "D_01B00490": "0x01B00490",
       "D_01B02300": "0x01B02300",
       "func_01B00AE0": "0x01B00AE0",
-      "func_01B00AE8": "0x01B00AE8",
+      "timed_effect_ready_poll": "0x01B00AE8",
       "func_01B010B8": "0x01B010B8"
     },
     "text_end": "0x01B00B9C",
@@ -58,7 +58,7 @@
           "D_01B00490": "0x01B00490",
           "D_01B02300": "0x01B02300",
           "func_01B00AE0": "0x01B00AE0",
-          "func_01B00AE8": "0x01B00AE8",
+          "timed_effect_ready_poll": "0x01B00AE8",
           "func_01B010B8": "0x01B010B8"
         }
       },

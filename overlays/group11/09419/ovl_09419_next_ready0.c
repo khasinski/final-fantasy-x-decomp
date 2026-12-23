@@ -5,7 +5,7 @@ extern int D_01B007BC;
 extern int D_01B007C0;
 extern int D_01B007D8;
 
-#define SHARED_FN func_01B030B0
+#define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B007B8
 #define SHARED_S2 D_01B007BC
 #define SHARED_S3 D_01B007D8
