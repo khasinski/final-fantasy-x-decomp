@@ -4204,3 +4204,18 @@ overlays/group11/09557/ovl_09557_01b04430.c	func_01B0B860	EgoShake_visit	Shared 
 overlays/group11/09621/ovl_09621_b860.c	func_01B0B860	EgoShake_visit	Shared [09557, 09621] EgoShake visit method driving randomized damped MsScreenOffset camera shake.
 overlays/group11/09557/ovl_09557_01b0a710.c	func_01B0A710	EgoVecGdHit_init	Attaches EgoVecGdHit ground-collision physics node and clears ground height f38.
 overlays/group11/09557/ovl_09557_01b0a780.c	func_01B0A780	EgoVecGdHit_visit	EgoVecGdHit visit method integrating parent position with velocity and bouncing/damping off ground plane f38.
+overlays/group11/09556/ovl_09556_01b03e58.c	ovl_09556_01b03e58	razzia_sandy_anim_task	Advances Sandy's Razzia motion sequence (0xB8->0xB9->0xBA), plays finish sound, and unlinks on completion.
+overlays/group11/09556/ovl_09556_4068.c	func_01B03E30	razzia_sandy_anim_start	Initializes and enqueues razzia_sandy_anim_task on EgoTaskTag.
+overlays/group11/09556/ovl_09556_01b040d0.c	ovl_09556_01b040d0	razzia_lance_aura_task	Spawns P8 aura emitter (mode 0) on Sandy's lance after 12 frames, fades it out, and cleans up Ego nodes.
+overlays/group11/09556/ovl_09556_01b04300.c	ovl_09556_01b04300	razzia_lance_aura_start	Builds left/right lance transform and enqueues razzia_lance_aura_task.
+overlays/group11/09556/ovl_09556_01b04470.c	func_01B04470	razzia_lance_trail_task	Samples 16-point lance tip position history and renders 64 fading/rotated shape sprites along the Razzia trail.
+overlays/group11/09556/ovl_09556_01b04be0.c	ovl_09556_01b04be0	razzia_lance_trail_start	Initializes Razzia lance sprite trail transform and shape animation and enqueues razzia_lance_trail_task.
+overlays/group11/09556/ovl_09556_01b04d68.c	ovl_09556_01b04d68	razzia_slash_ring_task	After 8-frame delay spawns Razzia slash ring P8 emitter (mode 5) and unlinks once finished.
+overlays/group11/09556/ovl_09556_01b04e70.c	ovl_09556_01b04e70	razzia_slash_ring_start	Builds slash ring transform offset (0, -15, 0) from Sandy and enqueues razzia_slash_ring_task.
+overlays/group11/09556/ovl_09556_01b04fb0.c	ovl_09556_01b04fb0	razzia_slash_arc_task	Spawns ground (mode 3) or flying (modes 4 & 6 with height fade) Razzia slash arc P8 emitters and unlinks after duration.
+overlays/group11/09556/ovl_09556_01b05200.c	ovl_09556_01b05200	razzia_slash_arc_start	Configures two EgoMovMat sweeping trajectories for left/right Razzia slash arcs and enqueues razzia_slash_arc_task.
+overlays/group11/09556/ovl_09556_01b05478.c	ovl_09556_01b05478	razzia_target_hit_task	After 35-frame delay plays impact sound, spawns ground (mode 1) or flying (modes 2 & 7) hit bursts, and calls MsSetDamage.
+overlays/group11/09556/ovl_09556_01b05708.c	ovl_09556_01b05708	razzia_target_hit_start	Builds target ground/air impact transforms and enqueues razzia_target_hit_task.
+overlays/group11/09556/ovl_09556_01b05990.c	ovl_09556_01b05990	razzia_scene_task	Main Razzia Ego scene task binding Sandy bone 0x58/0x8C matrices, background fade, lance auras/trails, slash arcs, and target hit.
+overlays/group11/09556/ovl_09556_5fd8.c	func_01B05FD8	razzia_scene_start	Initializes Razzia scene work and enqueues razzia_scene_task on EgoTaskTag.
+overlays/group11/09556/ovl_09556_01b06338.c	ovl_09556_01b06338	EgoMovMat_init	Initializes EgoMovMat node (class g_sym_37c0), linking to parent and initializing identity basis and motion fields.

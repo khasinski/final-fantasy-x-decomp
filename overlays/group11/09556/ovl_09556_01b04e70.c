@@ -16,7 +16,7 @@ typedef struct {
     s32 w1F8;           /* 0x1F8 */
 } Obj4E70;
 
-extern u8 g_fn_4d68[];
+extern u8 razzia_slash_ring_task[];
 
 extern void EgoTask_init(void *msg);
 extern void EgoTaskTag_push_back(void *msg);
@@ -24,10 +24,10 @@ extern void func_01B0B7B0(void *msg);
 extern void func_01B0BC80(void *msg);
 extern void func_01B0C938(void *msg);
 
-void ovl_09556_01b04e70(Obj4E70 *o, void *a1)
+void razzia_slash_ring_start(Obj4E70 *o, void *a1)
 {
     void *m[10];        /* sp+0x00, sp+0x10 */
-    register void *fn __asm__("$2") = g_fn_4d68; /* DEBT(REG): pin to match ee-gcc register allocation */
+    register void *fn __asm__("$2") = razzia_slash_ring_task; /* DEBT(REG): pin to match ee-gcc register allocation */
 
     m[0] = o;
     m[1] = fn;

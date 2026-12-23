@@ -106,15 +106,15 @@ extern s32 ego_chr_is_flying(s32 a0);
 extern float MsGetChrWidth(s32 a0);
 extern void func_01B0AAF8(void *m);
 extern void EgoBgVal_start_fade(void *m);
-extern void func_01B04068(void *a0, void *a1);
-extern void func_01B04300(void *a0, void *a1, s32 a2);
-extern void func_01B04BE0(void *a0, void *a1, s32 a2);
-extern void func_01B04E70(void *a0, void *a1);
-extern void func_01B05200(void *a0, void *a1, void *a2, s32 a3, s32 t0);
-extern void func_01B05708(void *a0, void *a1, void *a2, s32 a3);
+extern void razzia_sandy_anim_start(void *a0, void *a1);
+extern void razzia_lance_aura_start(void *a0, void *a1, s32 a2);
+extern void razzia_lance_trail_start(void *a0, void *a1, s32 a2);
+extern void razzia_slash_ring_start(void *a0, void *a1);
+extern void razzia_slash_arc_start(void *a0, void *a1, void *a2, s32 a3, s32 t0);
+extern void razzia_target_hit_start(void *a0, void *a1, void *a2, s32 a3);
 extern void EgoBgVal_start_fade_with_threshold(void *m);
 
-void ovl_09556_01b05990(Arg5990 *arg)
+void razzia_scene_task(Arg5990 *arg)
 {
     Obj5990 *o = arg->obj;
     float vec[4]; /* sp+0x00 */
@@ -349,14 +349,14 @@ retry:
             func_01B0F068(p1);
         }
 
-        func_01B04068(o->subCD0, sub5a0);
+        razzia_sandy_anim_start(o->subCD0, sub5a0);
         o->state = 10;
         goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
 
     case 10:
-        func_01B04300(o->subD70, o->sub9D0, 0);
-        func_01B04300(o->sub1080, o->subB30, 1);
+        razzia_lance_aura_start(o->subD70, o->sub9D0, 0);
+        razzia_lance_aura_start(o->sub1080, o->subB30, 1);
         o->timer = 0x2D;
         o->wCE8 = 0;
         o->state++;
@@ -371,12 +371,12 @@ retry:
     case 30: {
         void *sub6a0 = o->sub6A0;
         s2_val = ego_chr_is_flying(o->wD4);
-        func_01B04BE0(o->sub1390, o->sub9D0, 0);
-        func_01B04BE0(o->sub16B0, o->subB30, 1);
-        func_01B04E70(o->sub19D0, o->sub730);
-        func_01B05200(o->sub1CD0, o->sub730, sub6a0, 0, s2_val);
-        func_01B05200(o->sub2250, o->sub730, sub6a0, 1, s2_val);
-        func_01B05708(o->sub27D0, o->sub80, o->sub5A0, s2_val);
+        razzia_lance_trail_start(o->sub1390, o->sub9D0, 0);
+        razzia_lance_trail_start(o->sub16B0, o->subB30, 1);
+        razzia_slash_ring_start(o->sub19D0, o->sub730);
+        razzia_slash_arc_start(o->sub1CD0, o->sub730, sub6a0, 0, s2_val);
+        razzia_slash_arc_start(o->sub2250, o->sub730, sub6a0, 1, s2_val);
+        razzia_target_hit_start(o->sub27D0, o->sub80, o->sub5A0, s2_val);
         o->wCE8 = 10000;
         o->timer = 0x3C;
         o->state++;

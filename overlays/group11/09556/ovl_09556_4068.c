@@ -15,16 +15,16 @@ typedef struct {
 } Msg3E30_09556_4068;
 
 extern u8 D_01B00B80[];
-extern void func_01B03D08(void *);
+extern void razzia_sandy_anim_task(void *);
 extern void EgoTask_init(Msg3E30_09556_4068 *);
 extern void EgoTaskTag_push_back(Msg3E30_09556_4068 *);
 
-void func_01B03E30(Obj3E30 *a0, void *a1)
+void razzia_sandy_anim_start(Obj3E30 *a0, void *a1)
 {
     Msg3E30_09556_4068 m;
 
     m.a0 = a0;
-    m.a1 = func_01B03D08;
+    m.a1 = razzia_sandy_anim_task;
     m.a2 = a0;
     EgoTask_init(&m);
 

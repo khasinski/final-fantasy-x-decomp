@@ -37,12 +37,12 @@ typedef struct
   u8 sub350[0x20];
   float v370[4];
 } Obj5200;
-extern u8 D_01B04FB0[];
+extern u8 razzia_slash_arc_task[];
 extern void EgoTask_init(void *m);
 extern void EgoTaskTag_push_back(void *m);
 extern void func_01B0B7B0(void *m);
-extern void func_01B06338(void *m);
-void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
+extern void EgoMovMat_init(void *m);
+void razzia_slash_arc_start(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
 {
   float tmp[4];
   void *(*new_var)[10];
@@ -52,7 +52,7 @@ void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
   float f20;
   p0 = *(new_var = &msg);
   p370 = s0->v370;
-  p0[1] = D_01B04FB0;
+  p0[1] = razzia_slash_arc_task;
   msg[0] = s0;
   msg[2] = s0;
   f20 = 1.0f;
@@ -128,7 +128,7 @@ void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
     msg[9] = 0;
     __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     s0->v340[0] = f20;
-    func_01B06338(a0p);
+    EgoMovMat_init(a0p);
   }
   p0[1] = D_01B008E8;
   msg[0] = s0->sub190;
@@ -136,7 +136,7 @@ void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
   msg[3] = s0->sub320;
   msg[4] = s7;
   p0[5] = (void *) 1;
-  func_01B06338(p0);
+  EgoMovMat_init(p0);
   s0->state = 0;
   s0->w1C = t0;
   s0->w24 = (1 - s6) * 10;

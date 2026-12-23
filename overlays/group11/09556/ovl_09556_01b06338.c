@@ -49,7 +49,7 @@ extern u8 g_sym_0690[];
 extern u8 g_sym_06c0[];
 extern EgoClass g_sym_37c0; /* EgoMovMat */
 
-void ovl_09556_01b06338(Msg6338 *msg)
+void EgoMovMat_init(Msg6338 *msg)
 {
     EgoMovMat *n = msg->p0;
     EgoMovMat *parent = msg->p4;
