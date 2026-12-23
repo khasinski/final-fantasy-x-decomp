@@ -91,30 +91,30 @@ static __inline__ float *normalize_vec(float *dst, void *src)
     return dst;
 }
 
+static inline void ego_th_cst_add_bp(EgoThCst *node, u8 *position, float *direction)
+{
+    MsgF8C0 msg;
+    msg.f00 = node;
+    msg.f04 = position;
+    msg.f08 = direction;
+    EgoThCst_add_bp(&msg);
+}
+
 void EgoThCst_visit(CtxF8C0 *a0)
 {
     u8 unused[0x40];
     Vec4F vec = D_01B1C180;
     KeThCpArg arg;
     Vec2F_09199_01b0f8c0 scale = D_01B1C190;
-    MsgF8C0 msg;
     (void)unused;
 
     iter_children(a0);
 
     if (a0->f04 & 1) {
         EgoThCst *s0 = a0->obj;
-        {
-            MsgF8C0 *p = &msg;
-            if (s0->f54 & 1) {
-                u8 *p44 = s0->f44;
-                msg.f00 = s0;
-                __asm__("" : "+r"(p44)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                msg.f04 = p44 + 0x20;
-                p->f08 = vec.v;
-                EgoThCst_add_bp(p);
-                s0->f54 &= 0xFE;
-            }
+        if (s0->f54 & 1) {
+            ego_th_cst_add_bp(s0, s0->f44 + 0x20, vec.v);
+            s0->f54 &= 0xFE;
         }
         normalize_vec(vec.v, s0->f48 + 0xB0);
         vec.v[3] = 1.0f;

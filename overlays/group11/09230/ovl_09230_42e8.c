@@ -42,11 +42,22 @@ extern void Ch_ModelSetAlpha(struct Chr *chr, s32 i, float v);
 extern void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
 extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 i, void *v);
 
-static __inline__ float tenth(void)
+static __inline__ void *scale_tenth(void *dst, void *src)
 {
-    float scale = 0.1f;
-    __asm__("" : "+f"(scale)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    return scale;
+    sceVu0ScaleVector(dst, src, 0.1f);
+    return dst;
+}
+
+static __inline__ void *mul_mtx_ret(void *dst, void *a, void *b)
+{
+    sceVu0MulMatrix(dst, a, b);
+    return dst;
+}
+
+static __inline__ void *norm_ret(void *dst, void *src)
+{
+    sceVu0Normalize(dst, src);
+    return src;
 }
 void EgoOvrMat_visit(Update_09230_42e8 *ctx)
 {
@@ -93,9 +104,9 @@ void EgoOvrMat_visit(Update_09230_42e8 *ctx)
         sceVu0CopyVector(m->scale, m->scaling->pos);
         if (m->relative) {
             sceVu0CopyVector(m->local[3], m->origin);
-            sceVu0ScaleVector(mats[0], m->local[0], tenth());
-            sceVu0ScaleVector(mats[1], m->local[1], tenth());
-            sceVu0ScaleVector(mats[2], m->local[2], tenth());
+            scale_tenth(mats[0], m->local[0]);
+            scale_tenth(mats[1], m->local[1]);
+            scale_tenth(mats[2], m->local[2]);
             sceVu0CopyVector(mats[3], m->local[3]);
             sceVu0ApplyMatrix(m->local[3], mats, m->position->pos);
         } else {
@@ -103,17 +114,9 @@ void EgoOvrMat_visit(Update_09230_42e8 *ctx)
             m->local[3][1] = m->position->pos[1];
             m->local[3][2] = m->position->pos[2];
         }
-        {
-            void *q = mats[4];
-            sceVu0MulMatrix(q, m->local, m->orientation);
-            __asm__("" : "=r"(q)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        }
+        mul_mtx_ret(mats[4], m->local, m->orientation);
         sceVu0ScaleVector(scale, m->scaling->pos, m->scaling->pos[3]);
-        {
-            void *q = mats[4];
-            sceVu0Normalize(m->unit[0], q);
-            __asm__("" : "=r"(q)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        }
+        norm_ret(m->unit[0], mats[4]);
         sceVu0ScaleVector(m->transform[0], m->unit[0], scale[0]);
         sceVu0Normalize(m->unit[1], mats[5]);
         sceVu0ScaleVector(m->transform[1], m->unit[1], scale[1]);

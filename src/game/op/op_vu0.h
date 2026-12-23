@@ -30,17 +30,18 @@
      DMA_GIF_CHANNEL->chcr.word = 0x105)
 #endif
 
-/* One step of filling four parallel tables with the quadword q: stores it at all four pointers and advances a and b;
- * OP_FILL4_NEXT advances the other two. */
+/* One step of filling four parallel tables with the quadword q: stores it at all four pointers and advances
+ * them. One statement: the two nops before the branch of the original loops are the compiler's padding of a short loop, which
+ * counts a statement as one instruction. */
 #if VU0_ASM
-#define OP_FILL4_STORE(q, a, b, c, d) \
-    __asm__ volatile("sq %2, 0(%3)\n\tsq %2, 0(%4)\n\tsq %2, 0(%5)\n\tsq %2, 0(%6)\n\taddi %0, %0, 0x10\n\taddi %1, %1, 0x10" \
-                     : "+r"(a), "+r"(b) : "r"(q), "r"(a), "r"(b), "r"(c), "r"(d) : "memory")
-#define OP_FILL4_NEXT(c, d) __asm__ volatile("addi %0, %0, 0x10\n\taddi %1, %1, 0x10" : "+r"(c), "+r"(d))
+#define OP_FILL4(q, a, b, c, d) \
+    __asm__ volatile("sq %4, 0(%0)\n\tsq %4, 0(%1)\n\tsq %4, 0(%2)\n\tsq %4, 0(%3)\n\t" \
+                     "addi %0, %0, 0x10\n\taddi %1, %1, 0x10\n\taddi %2, %2, 0x10\n\taddi %3, %3, 0x10" \
+                     : "+r"(a), "+r"(b), "+r"(c), "+r"(d) : "r"(q) : "memory")
 #else
-#define OP_FILL4_STORE(q, a, b, c, d) \
-    (*(u_long128 *)(a) = *(u_long128 *)(b) = *(u_long128 *)(c) = *(u_long128 *)(d) = (q), (a) += 0x10, (b) += 0x10)
-#define OP_FILL4_NEXT(c, d) ((c) += 0x10, (d) += 0x10)
+#define OP_FILL4(q, a, b, c, d) \
+    (*(u_long128 *)(a) = *(u_long128 *)(b) = *(u_long128 *)(c) = *(u_long128 *)(d) = (q), \
+     (a) += 0x10, (b) += 0x10, (c) += 0x10, (d) += 0x10)
 #endif
 
 /* ---- colours ---- */

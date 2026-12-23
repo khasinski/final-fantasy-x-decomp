@@ -1,6 +1,5 @@
 /* Group 11 effect 09641 (Aerospark under water): the target, the hits of the sparks, their light and sound. */
-#include "../../ego_camera.h"
-#include "../../ego_objects.h"
+#include "../../ego_scene_calls.h"
 #include "ovl_resident.h"
 
 typedef struct SceneWork {
@@ -47,34 +46,6 @@ extern EgoPartRes *D_01B1A06C;
 
 extern void op_et_bindeff(Chr *);
 extern void Ch_MotionSetHokan(Chr *, int);
-extern void EgoChr_set_pos(void *);
-extern void EgoChr_set_hide(void *);
-extern void EgoChr_set_draw_en_effect(void *);
-extern void EgoChr_play_motion(void *);
-
-static __inline__ void ego_chr_set_pos(EgoChr *chr, EgoFloat4 *position)
-{
-    struct { EgoChr *chr; EgoFloat4 *position; } m;
-    m.chr = chr;
-    m.position = position;
-    EgoChr_set_pos(&m);
-}
-
-static __inline__ void ego_chr_set_draw_en_effect(EgoChr *chr, int off)
-{
-    struct { EgoChr *chr; int off; } m;     /* the library passes off == 0 to Ch_DrawEnEffect */
-    m.chr = chr;
-    m.off = off;
-    EgoChr_set_draw_en_effect(&m);
-}
-
-static __inline__ void ego_chr_play_motion(EgoChr *chr, int motion)
-{
-    struct { EgoChr *chr; int motion; } m;
-    m.chr = chr;
-    m.motion = motion;
-    EgoChr_play_motion(&m);
-}
 
 void aerospark_uw_scene_task(EgoTaskCall *call)
 {

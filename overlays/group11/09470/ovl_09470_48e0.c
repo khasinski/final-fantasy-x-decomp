@@ -1,65 +1,49 @@
+#include "chr_ovr.h"
 #include "ovl_resident.h"
 #include "ffx/model_work.h"
-#include "common.h"
-
-#include "../../types/OvlSub.h"
-
-#include "../../types/Ovl09341Obj_28b0.h"
 
 typedef struct {
-    Ovl09341Obj_28b0 *obj;
-    void *w04;
-    s32 w08;
-    u32 w0C;
-    u32 w10;
-    u32 w14;
-    u32 w18;
-    u32 w1C;
-} Arg48E0;
+    EgoChrOvr *ovr;
+    s32 mode;
+    u32 *tex0;
+} EgoChrOvrTexMode;
 
-typedef struct {
-    Ovl09341Obj_28b0 *obj;
-    s32 w04;
-    u32 *p08;
-} Arg49A8;
-
-struct Chr;
-
-void EgoChrOvr_build_mdc(Arg48E0 *s0)
+/* Copies the model of the character to the buffer and moves its textures to their own place in video memory. */
+void EgoChrOvr_build_mdc(EgoChrOvrBuild *arg)
 {
-    Ovl09341Obj_28b0 *s2 = s0->obj;
-    void *s1 = s2->p88->p58;
-    s32 v1 = op_mdc_size_get(s1, s0->w14, s0->w1C);
+    EgoChrOvr *ovr = arg->ovr;
+    Chr *chr = ovr->source->chr;
+    s32 size = op_mdc_size_get(chr, arg->mode, arg->deleteHidden);
 
-    if (s0->w08 < v1) {
+    if (arg->size < size) {
         return;
     }
-    s2->w90 = s0->w04;
-    s0->w08 = v1;
-    Ch_TextureSetImageBase(s1, -1, s0->w0C >> 6);
-    Ch_TextureSetClutBase(s1, -1, s0->w10 >> 6);
-    if (s0->w1C != 0) {
-        op_mdc_all_make_delhide(s0->w04, s1, s0->w14, 0);
+    ovr->model = arg->buffer;
+    arg->size = size;
+    Ch_TextureSetImageBase(chr, -1, arg->imageBase >> 6);
+    Ch_TextureSetClutBase(chr, -1, arg->clutBase >> 6);
+    if (arg->deleteHidden != 0) {
+        op_mdc_all_make_delhide(arg->buffer, chr, arg->mode, 0);
     } else {
-        op_mdc_all_make(s0->w04, s1, s0->w14, 0);
+        op_mdc_all_make(arg->buffer, chr, arg->mode, 0);
     }
 }
 
-void EgoChrOvr_set_tex_mode(Arg49A8 *a)
+void EgoChrOvr_set_tex_mode(EgoChrOvrTexMode *arg)
 {
-    Ovl09341Obj_28b0 *a1 = a->obj;
+    EgoChrOvr *ovr = arg->ovr;
 
-    a1->hB4 &= ~2;
-    switch (a->w04) {
+    ovr->flags &= ~CHR_OVR_LOAD_TEXTURE;
+    switch (arg->mode) {
     case 0:
-        a1->hB4 |= 2;
+        ovr->flags |= CHR_OVR_LOAD_TEXTURE;
         break;
     case 2:
-        a1->hB4 |= 2;
+        ovr->flags |= CHR_OVR_LOAD_TEXTURE;
     case 1:
-        a1->w80 = a->p08[0];
-        a1->w84 = a->p08[1];
+        ovr->tex0[0] = arg->tex0[0];
+        ovr->tex0[1] = arg->tex0[1];
         break;
     }
-    a1->hB6 = a->w04;
+    ovr->mode = arg->mode;
 }

@@ -16,10 +16,12 @@
  *   OPU_VELOCITY_FROM_POINT(sub, p, k)    sub->velocity[1].xyz = (sub->pos - p) * k, k holds the bits of a float
  *   OPU_LENGTH_XYZ(th)                    result vector 1 .x = length of result vector 0 .xyz; y, z, w hold no useful value
  *   OPU_NORMALIZE_BASIS(m)                the xyz of rows 0-2 of m are divided by their length; their w is left over
- * The next ones store 12 bytes by way of v (u64) and w (u32), two variables of the caller:
- *   OPU_LERP_POS(dst, a, b, t, h, k, v, w)  dst.xyz = a + (b - a) * t * k, dst.y += h. t, h, k hold the bits of floats
- *   OPU_COPY_XYZ(dst, th, v, w)           dst.xyz = result vector 0 of th
- *   OPU_ADD_PARAM_XYZ(sub, th, v, w)      sub->params[1].xyz += result vector 0 of th */
+ * The next ones store 12 bytes by way of w (u32) and v (u64), variables of the caller:
+ *   OPU_LERP_POS(dst, a, b, t, h, k, v, w)  dst.xyz = a + (b - a) * t * k, dst.y += h. t, h, k hold the bits of floats.
+ *                                         t and h have statements of their own: they end before the block, which is why retail
+ *                                         has them in $3 and $4 in this order (one block: $4 and $3)
+ *   OPU_COPY_RESULT_TO_POS(sub, th, w)    sub->pos.xyz = result vector 0 of th
+ *   OPU_ADD_PARAM_XYZ(sub, th, w)         sub->params[1].xyz += result vector 0 of th */
 #if VU0_ASM
 #define OPU_POS_DELTA(dst, a, b) \
     __asm__ volatile("lqc2     $vf31, 0x90(%0)\n" \
@@ -99,37 +101,40 @@
 #define OPU_LERP_POS(dst, a, b, t, h, k, v, w) \
     __asm__ volatile("qmtc2.ni %0, $vf20" : : "r"(t)); \
     __asm__ volatile("qmtc2.ni %0, $vf21" : : "r"(h)); \
-    __asm__ volatile("lqc2 $vf22, 0(%0)" : : "r"(a) : "memory"); \
-    __asm__ volatile("lqc2 $vf23, 0(%0)" : : "r"(b) : "memory"); \
-    __asm__ volatile("qmtc2.ni %0, $vf31" : : "r"(k)); \
-    __asm__ volatile("vsub.xyz $vf30, $vf23, $vf22"); \
-    __asm__ volatile("vmulx.xyz $vf30, $vf30, $vf20x"); \
-    __asm__ volatile("vmulx.xyz $vf30, $vf30, $vf31x"); \
-    __asm__ volatile("vadd.xyz $vf30, $vf30, $vf22"); \
-    __asm__ volatile("vaddx.y $vf30, $vf30, $vf21x"); \
-    __asm__ volatile("qmfc2.ni %0, $vf30" : "=r"(v)); \
+    __asm__ volatile("lqc2      $vf22, 0(%1)\n\t" \
+                     "lqc2      $vf23, 0(%2)\n\t" \
+                     "qmtc2.ni  %3, $vf31\n\t" \
+                     "vsub.xyz  $vf30, $vf23, $vf22\n\t" \
+                     "vmulx.xyz $vf30, $vf30, $vf20x\n\t" \
+                     "vmulx.xyz $vf30, $vf30, $vf31x\n\t" \
+                     "vadd.xyz  $vf30, $vf30, $vf22\n\t" \
+                     "vaddx.y   $vf30, $vf30, $vf21x\n\t" \
+                     "qmfc2.ni  %0, $vf30" \
+                     : "=r"(v) \
+                     : "r"(a), "r"(b), "r"(k) \
+                     : "memory"); \
     *(u64 *)(dst) = v; \
     __asm__ volatile("pextuw %0, $0, %1" : "=r"(w) : "r"(v)); \
     *(u32 *)&(dst)[2] = w
-#define OPU_COPY_XYZ(dst, th, v, w) \
-    __asm__ volatile("lqc2     $vf31, 0(%1)\n" \
-                     "qmfc2.ni %0, $vf31" \
-                     : "=r"(v) \
-                     : "r"(th) \
-                     : "memory"); \
-    *(u64 *)(dst) = v; \
-    __asm__ volatile("pexew %0, %1" : "=r"(w) : "r"(v) : "memory"); \
-    *(u32 *)&(dst)[2] = w
-#define OPU_ADD_PARAM_XYZ(sub, th, v, w) \
-    __asm__ volatile("lqc2     $vf31, 0x40(%1)\n" \
-                     "lqc2     $vf30, 0(%2)\n" \
-                     "vadd.xyz $vf31, $vf30, $vf31\n" \
-                     "qmfc2.ni %0, $vf31" \
-                     : "=r"(v) \
+#define OPU_COPY_RESULT_TO_POS(sub, th, w) \
+    __asm__ volatile("lqc2     $vf31, 0(%2)\n\t" \
+                     "qmfc2.ni %0, $vf31\n\t" \
+                     "sd       %0, 0x90(%1)\n\t" \
+                     "pexew    %0, %0" \
+                     : "=&r"(w) \
                      : "r"(sub), "r"(th) \
                      : "memory"); \
-    *(u64 *)&(sub)->params[1] = v; \
-    __asm__ volatile("pexew %0, %1" : "=r"(w) : "r"(v)); \
+    *(u32 *)&(sub)->pos[2] = w
+#define OPU_ADD_PARAM_XYZ(sub, th, w) \
+    __asm__ volatile("lqc2     $vf31, 0x40(%1)\n\t" \
+                     "lqc2     $vf30, 0(%2)\n\t" \
+                     "vadd.xyz $vf31, $vf30, $vf31\n\t" \
+                     "qmfc2.ni %0, $vf31\n\t" \
+                     "sd       %0, 0x40(%1)\n\t" \
+                     "pexew    %0, %0" \
+                     : "=&r"(w) \
+                     : "r"(sub), "r"(th) \
+                     : "memory"); \
     *(u32 *)&(sub)->params[1].xyz[2] = w
 #else
 static inline void vu0m_lerp_scaled(void *dst, const void *a, const void *b, float t, float k)
@@ -163,15 +168,16 @@ static inline void vu0m_normalize_basis(void *m)
 #define OPU_LENGTH_XYZ(th) ((th)->result.vectors[1].x = vu0m_len3v(vu0m_load(&(th)->result)))
 #define OPU_NORMALIZE_BASIS(m) vu0m_normalize_basis(m)
 #define OPU_LERP_POS(dst, a, b, t, h, k, v, w) vu0m_lerp_pos(dst, a, b, VU0M_RAW(t), VU0M_RAW(h), VU0M_RAW(k))
-#define OPU_COPY_XYZ(dst, th, v, w) vu0m_store3(dst, vu0m_load(&(th)->result))
-#define OPU_ADD_PARAM_XYZ(sub, th, v, w) \
+#define OPU_COPY_RESULT_TO_POS(sub, th, w) vu0m_store3((sub)->pos, vu0m_load(&(th)->result))
+#define OPU_ADD_PARAM_XYZ(sub, th, w) \
     vu0m_store3((sub)->params[1].xyz, vu0m_addv(vu0m_load(&(th)->result), vu0m_load(&(sub)->params[1]), 3))
 #endif
 
 /* ---- plain copies ---- */
 
 /*   OPU_LOAD_TEX0(value, p)               value = the u64 at p, which is only aligned to 2 bytes
- *                                         (value is written first; the in/out operand "+r" is only what gives retail's register)
+ *                                         DEBT(REG): value is an in/out operand ("+r") although it is written first; this false
+ *                                         dependence gives retail's register
  *   OPU_ZERO_PARAMS(sub)                  both parameter vectors of sub = 0
  *   OPU_ZERO_MOTION(sub)                  both velocities and both accelerations of sub = 0
  *   OPU_COPY_PARAM_TO_PART(part, sub, q)  part->pos = sub->params[0], q is a 128-bit variable
@@ -264,29 +270,34 @@ static inline void vu0m_fill_4w(void *p, u32 v)
 /* ---- colours: four floats, 128 or 255 at full brightness, in $vf31 between the steps ---- */
 
 /*   OPU_COLOR_LOAD_PARAM(sub, n)          $vf31 = sub->params[n]
- *   OPU_COLOR_LOAD_SHADED(sub)            $vf31.xyz = sub->params[1].xyz * sub->params[1].w / 128
- *   OPU_COLOR_LOAD_ALPHA(th)              $vf31.w = result vector 0 .w of th
+ *   OPU_COLOR_LOAD_SHADED(sub, th)        $vf31.xyz = sub->params[1].xyz * sub->params[1].w / 128, $vf31.w = 128 (also left in
+ *                                         result vector 0 .w of th). _k comes in with the bits of 1/128 and is then reused for 128
  *   OPU_COLOR_LOAD_RESULT(th)             $vf31 = result vector 0 of th
  *   OPU_COLOR_LOAD_WORDS(th)              $vf31 = the four result words of th as floats
  *   OPU_COLOR_PACK(rgba)                  rgba = $vf31 limited to 0..255 as four bytes
  *   OPU_COLOR_PACK_IN_PLACE(v)            the same in two statements, v comes in with the bits of 255.0f
  *   OPU_COLOR_STORE_UNIT(th)              result vector 0 of th = $vf31 / 128 limited to 0..1
  *   OPU_PACK_COLOR(rgba, sub)             rgba = sub->params[1] limited to 0..255 as four bytes, in single statements.
- *                                         rgba is written first; the in/out operand "+r" is only what gives retail's register */
+ *                                         DEBT(REG): rgba is an in/out operand ("+r") although it is written first; this false
+ *                                         dependence gives retail's register */
 #if VU0_ASM
 #define OPU_COLOR_LOAD_PARAM(sub, n) \
     __asm__ volatile("lqc2 $vf31, 0x30 + 0x10 * " #n "(%0)" : : "r"(sub) : "memory")
-#define OPU_COLOR_LOAD_SHADED(sub) \
-    __asm__ volatile("ctc2.ni %0, $vi21" : : "r"(0x3C000000)); \
-    __asm__ volatile("lqc2 $vf31, 0x40(%0)" : : "r"(sub) : "memory"); \
-    __asm__ volatile("vmulw.xyz $vf31, $vf31, $vf31w"); \
-    __asm__ volatile("vmuli.xyz $vf31, $vf31, I")
-#define OPU_COLOR_LOAD_ALPHA(th) \
-    __asm__ volatile("lqc2     $vf30, 0(%0)\n" \
-                     "vmove.w  $vf31, $vf30" \
-                     : \
-                     : "r"(th) \
-                     : "memory")
+#define OPU_COLOR_LOAD_SHADED(sub, th) \
+    { \
+        u32 _k; \
+        __asm__ volatile("ctc2.ni   %0, $vi21\n\t" \
+                         "lqc2      $vf31, 0x40(%1)\n\t" \
+                         "vmulw.xyz $vf31, $vf31, $vf31w\n\t" \
+                         "vmuli.xyz $vf31, $vf31, I\n\t" \
+                         "lui       %0, 0x4300\n\t" \
+                         "sw        %0, 0xC(%2)\n\t" \
+                         "lqc2      $vf30, 0(%2)\n\t" \
+                         "vmove.w   $vf31, $vf30" \
+                         : "=&r"(_k) \
+                         : "r"(sub), "r"(th), "0"(0x3C000000) \
+                         : "memory"); \
+    }
 #define OPU_COLOR_LOAD_RESULT(th) __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(th) : "memory")
 #define OPU_COLOR_LOAD_WORDS(th) \
     __asm__ volatile("lqc2     $vf31, 0(%0)\n" \
@@ -351,8 +362,8 @@ static inline void vu0m_color_shade(const void *color)
     vu0_regs.vf[31] = v;
 }
 #define OPU_COLOR_LOAD_PARAM(sub, n) (vu0_regs.vf[31] = vu0m_load(&(sub)->params[n]))
-#define OPU_COLOR_LOAD_SHADED(sub) vu0m_color_shade(&(sub)->params[1])
-#define OPU_COLOR_LOAD_ALPHA(th) (vu0_regs.vf[31].f[3] = vu0m_load(th).f[3])
+#define OPU_COLOR_LOAD_SHADED(sub, th) \
+    (vu0m_color_shade(&(sub)->params[1]), (th)->result.vectors[0].w = 128.0f, vu0_regs.vf[31].f[3] = 128.0f)
 #define OPU_COLOR_LOAD_RESULT(th) (vu0_regs.vf[31] = vu0m_load(th))
 #define OPU_COLOR_LOAD_WORDS(th) (vu0_regs.vf[31] = vu0m_itofv(vu0m_load(th), 0, 4))
 #define OPU_COLOR_PACK(rgba) ((rgba) = vu0m_pack_color(vu0_regs.vf[31]))
