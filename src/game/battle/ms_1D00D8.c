@@ -1005,15 +1005,13 @@ void MsSortCommand(BtlPlyWin *window) {
 
 void MsSortCommandList(u16 *src, u16 *dst, int n) {
     int i;
-    int k;
     int v;
-    u16 t;
+    int t;
 
     for (i = 0; i < n; i++) {
-        k = src[i];
-        t = k; /* DEBT(FAKE): u16 copy only steers register allocation of the sort loop */
+        int k = src[i];
         v = 0x100;
-        if (t != 0xFF && (k >> 12) == 3) {
+        if (k != 0xFF && (k >> 12) == 3) {
             v = MsGetRomPlyCommand(k, 0)->commandOrder;
         }
         dst[i] = v;

@@ -1788,6 +1788,12 @@ extern void AbmapPadCtrl(void);
 extern void AbmapPulseCursor(void);
 extern void AbmapSpreadPlyTags(void);
 
+static inline int AbmapTryChangePlayerAndCheckHoming(void)
+{
+    AbmapTryChangePlayer();
+    return lpamng->active.update == AbmapState_HomeOnNode;
+}
+
 void eiAbmCalc(void) __attribute__((register_precision(s3, 128)));
 void eiAbmCalc(void)
 {
@@ -1839,16 +1845,12 @@ void eiAbmCalc(void)
         if (g_AbmapMenuState->activeSlot < 0) {
             AbmapCallActiveUpdate();
         } else {
-            if (g_AbmapMenuState->activeSlot == 7) {
-                AbmapTryChangePlayer();
-                if (lpamng->active.update == AbmapState_HomeOnNode) {
-                    lpamng->active.update();
-                    goto after_25B160; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
+            if (g_AbmapMenuState->activeSlot == 7 && AbmapTryChangePlayerAndCheckHoming()) {
+                lpamng->active.update();
+            } else {
+                AbmapPadCtrl();
             }
-            AbmapPadCtrl();
         }
-after_25B160:
         abmap_menu_update_windows();
     }
     AbmapPulseCursor();
@@ -2053,9 +2055,8 @@ void eiAbmLoad(void) {
     w1 = D_0078E498.f14(0x12);
     h1 = D_0078E498.f14(0x11);
     h = h0 < h1 ? h1 : h0;
-    /* DEBT(CAST): a word temporary keeps both table addresses live across allocation. */
-    g_AbmapSphereParams = (void *)(sptr)Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
-    g_AbmapExcelTable = (void *)(sptr)Sg_MemGetTmp(h);
+    g_AbmapSphereParams = Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
+    g_AbmapExcelTable = Sg_MemGetTmp(h);
     eiAbmSetLang();
 }
 
