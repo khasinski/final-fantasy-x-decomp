@@ -28,7 +28,7 @@ typedef struct {
 } Arg4908_09629_4908;
 
 
-void func_01B04908(Arg4908_09629_4908 *a)
+void EgoChrOvr_set_blend_params(Arg4908_09629_4908 *a)
 {
     Src4908_09629_4908 *s = a->src;
     Obj4908_09629_4908 *d = a->dst;

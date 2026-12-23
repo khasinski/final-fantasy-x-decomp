@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern s32 D_01B00B84;
 
-int func_01B0F630(void)
+int ixion_summon_cleanup(void)
 {
     Ch_DrawSetSituation(MsGetChrHandle(D_01B00B84), 0);
     op_wot_triger(0);

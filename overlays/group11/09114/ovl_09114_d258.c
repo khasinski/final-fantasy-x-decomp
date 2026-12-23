@@ -209,7 +209,7 @@ extern AnimationNode D_01B061D0[9];
 extern EgoAncBldDirectional D_01B06AD0;
 extern ResourceNode D_01B0AB50[6];
 
-extern SceneControllerState D_01B0ACA8; /* Updated by func_01B0B778. */
+extern SceneControllerState D_01B0ACA8; /* Updated by ixion_summon_camera_task. */
 extern AnimationPrograms *D_01B1EB7C;
 extern AnimationPrograms *D_01B1EB7C_c62b __asm__("D_01B1EB7C");
 
@@ -276,7 +276,7 @@ extern EgoIVec D_01B05150_c52b __asm__("D_01B05150");
 extern u8 D_01B00CA0_c93[] __asm__("D_01B00CA0");
 
 #define p5210 (&D_01B05210[0])
-void ovl_09114_d258(ArgD258 *update)
+void ixion_summon_scene_task(ArgD258 *update)
 {
     register ResourceNode *r_17_1 __asm__("$17");
     register void *r_18_p __asm__("$18");

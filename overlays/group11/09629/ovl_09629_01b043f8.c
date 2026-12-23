@@ -21,7 +21,7 @@ extern void ego_effect_start_task_clear_frame(void *);
 static __inline__ void call_d3a0(void *a) { void *m[1]; m[0] = a; EgoTaskTag_init(m); }
 static __inline__ void call_51e8(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; func_01B051E8(m); }
 
-int func_01B043F8(void)
+int draws_sword_init(void)
 {
     HeapCfg *v0;
 

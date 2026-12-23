@@ -281,7 +281,7 @@ static inline void setGrayscaleTransition(ColorTransition *transition, float cur
     transition->target.a = alpha;
 }
 
-void ovl_09614_d248(EffectControllerArg *arg)
+void dark_ixion_summon_scene_task(EffectControllerArg *arg)
 {
     /* DEBT(TYPE): unpinned int locals alter regalloc/order on pinned $2-$6 */
     typedef union { void *p; u32 u; } RegU;

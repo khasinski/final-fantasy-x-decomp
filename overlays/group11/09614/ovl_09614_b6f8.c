@@ -40,7 +40,7 @@ extern void MsGetMapCenter(void *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
 
-extern void func_01B10060(void *);
+extern void EgdBlur_init_zero_flag(void *);
 extern void func_01B104A8(void *);
 extern void EgoCam_set_eye_src(CameraTarget *);
 extern void EgoCam_set_target_src(CameraTarget *);
@@ -166,7 +166,7 @@ typedef union {
     } withVector;
 } SceneWork_09614;
 
-void ovl_09614_b6f8(ArgB6F8 *arg)
+void dark_ixion_summon_camera_task(ArgB6F8 *arg)
 {
     /* DEBT(PADDING): The retail frame places its first working vector at sp + 0x40. */
     u8 reserved00[0x40];
@@ -352,7 +352,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             GlowInit *glow = &work.withVector.command.glow;
             glow->object = p4280;
             glow->parent = D_01B00FB0;
-            func_01B10060(glow);
+            EgdBlur_init_zero_flag(glow);
         }
         p4280->w24 = 0;
         p4280->f20 = 1.0f;

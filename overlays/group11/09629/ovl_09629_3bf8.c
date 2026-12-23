@@ -107,11 +107,11 @@ extern s32 Ch_SetCalcNorm(struct Chr *chr, s32 v);
 extern s32 MsSetChrVisible(s32 a0, s32 a1);
 extern u8 *MsGetBattleList(s32 a0, s32 *a1);
 
-extern void func_01B03020(void *a0, void *a1);
-extern void func_01B031B8(void *a0, s32 a1);
-extern void func_01B032E8(void *a0);
-extern void func_01B035A8(void *a0, void *a1, void *a2, void *a3, s32 a4);
-extern void func_01B03A28(void *a0, void *a1, void *a2);
+extern void draws_sword_blade_trail_start(void *a0, void *a1);
+extern void draws_sword_fp_enable_start(void *a0, s32 a1);
+extern void draws_sword_aura_fp_start(void *a0);
+extern void draws_sword_chr_glow_start(void *a0, void *a1, void *a2, void *a3, s32 a4);
+extern void draws_sword_light_pulse_start(void *a0, void *a1, void *a2);
 extern void func_01B05720(void *msg);
 extern void func_01B05C60(void *msg);
 extern void func_01B05FA8(void *msg);
@@ -238,7 +238,7 @@ static __inline__ void call_d0f8(void *p0)
     EgoListItm_unlink(m);
 }
 
-void func_01B03BF8(Arg3BF8 *a0)
+void draws_sword_scene_task(Arg3BF8 *a0)
 {
     register void *r_3_1 __asm__("$3");
     register void *r_5_1 __asm__("$5");
@@ -397,14 +397,14 @@ retry:
     }
 
     case 40:
-        func_01B031B8(&fp->sub1660[0], 0);
+        draws_sword_fp_enable_start(&fp->sub1660[0], 0);
         fp->cnt = 30;
         fp->state++;
         break;
 
     case 41:
         if (fp->cnt <= 0) {
-            func_01B031B8(&fp->sub1660[1], 1);
+            draws_sword_fp_enable_start(&fp->sub1660[1], 1);
             fp->cnt = 30;
             fp->state++;
         }
@@ -412,7 +412,7 @@ retry:
 
     case 42:
         if (fp->cnt <= 0) {
-            func_01B031B8(&fp->sub1660[2], 2);
+            draws_sword_fp_enable_start(&fp->sub1660[2], 2);
             fp->cnt = 30;
             fp->state++;
         }
@@ -420,7 +420,7 @@ retry:
 
     case 43:
         if (fp->cnt <= 0) {
-            func_01B031B8(&fp->sub1660[3], 3);
+            draws_sword_fp_enable_start(&fp->sub1660[3], 3);
             fp->cnt = 30;
             fp->state++;
         }
@@ -428,7 +428,7 @@ retry:
 
     case 44:
         if (fp->cnt <= 0) {
-            func_01B031B8(&fp->sub1660[4], 4);
+            draws_sword_fp_enable_start(&fp->sub1660[4], 4);
             fp->cnt = 30;
             fp->state++;
         }
@@ -436,7 +436,7 @@ retry:
 
     case 45:
         if (fp->cnt <= 0) {
-            func_01B031B8(&fp->sub1660[5], 5);
+            draws_sword_fp_enable_start(&fp->sub1660[5], 5);
             fp->cnt = 30;
             fp->state++;
         }
@@ -444,7 +444,7 @@ retry:
 
     case 46:
         if (fp->cnt <= 0) {
-            func_01B031B8(&fp->sub1660[6], 6);
+            draws_sword_fp_enable_start(&fp->sub1660[6], 6);
             fp->cnt = 30;
             fp->state++;
         }
@@ -452,7 +452,7 @@ retry:
 
     case 47:
         if (fp->cnt <= 0) {
-            func_01B031B8(&fp->sub1660[7], 7);
+            draws_sword_fp_enable_start(&fp->sub1660[7], 7);
             fp->cnt = 50;
             fp->state++;
         }
@@ -460,7 +460,7 @@ retry:
 
     case 48:
         if (fp->cnt <= 0) {
-            func_01B032E8(fp->sub1880);
+            draws_sword_aura_fp_start(fp->sub1880);
             fp->cnt = 70;
             fp->state = 10;
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -472,8 +472,8 @@ retry:
             u8 *p;
             s32 i;
 
-            func_01B035A8(fp->sub1480, fp->sub030, fp->sub1F0, D_01B0E4A0, 0x60000);
-            func_01B03A28(fp->sub1580, fp->sub030, fp->sub1F0);
+            draws_sword_chr_glow_start(fp->sub1480, fp->sub030, fp->sub1F0, D_01B0E4A0, 0x60000);
+            draws_sword_light_pulse_start(fp->sub1580, fp->sub030, fp->sub1F0);
             p = MsGetBattleList(9, &cnt10);
             for (i = 0; i < cnt10; i++) {
                 MsSetChrVisible(*p++, 0);
@@ -518,7 +518,7 @@ retry:
                 func_01B0C0A0(s0);
             }
 
-            func_01B03020(fp->sub600, fp->sub030);
+            draws_sword_blade_trail_start(fp->sub600, fp->sub030);
             fp->cnt = 120;
             fp->state++;
         }

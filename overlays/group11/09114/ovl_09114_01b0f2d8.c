@@ -24,7 +24,7 @@ extern void ego_sync_camera_and_pause(void);
 extern void EgoTaskTag_run_tasks(void *);
 extern void EgoCtrl_visit(void *);
 extern void MsEffectTerminate(int);
-void func_01B0F2D8(void *arg0, void *arg1)
+void ixion_summon_update(void *arg0, void *arg1)
 {
     CtxTick ctx;
     void *m[4];

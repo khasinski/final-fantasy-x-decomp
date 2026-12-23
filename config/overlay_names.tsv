@@ -4879,3 +4879,33 @@ overlays/group11/09517/ovl_09517_1e40.c	func_01B01E40	giga_graviton_start_shell_
 overlays/group11/09517/ovl_09517_1e40.c	func_01B01FB0	giga_graviton_white_flash	Triggers 20-frame additive white screen flash.
 overlays/group11/09517/ovl_09517_1e40.c	func_01B02000	giga_graviton_fade_out_white	Triggers 100-frame white screen fade-out via Sg_FadeOutW(100).
 overlays/group11/09517/ovl_09517_1e40.c	func_01B02008	giga_graviton_apply_damage_and_clear	Applies Giga-Graviton damage (-5) and frees all active particles.
+overlays/group11/09629/ovl_09629_4890.c	func_01B05D38	EgoChrOvr_set_tex_mode	Sets EgoChrOvr texture mode and pair floats (identical to 09341/09622).
+overlays/group11/09629/ovl_09629_4908.c	func_01B04908	EgoChrOvr_set_blend_params	Copies EgoChrOvr blend parameter struct fields (identical to 09341/09622).
+overlays/group11/09629/ovl_09629_4978.c	func_01B05E20	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1 (identical to 09341/09622).
+overlays/group11/09629/ovl_09629_joint_trail.c	func_01B02A78	draws_sword_blade_trail_task	Samples bone 250 matrix and draws trailing sword blade sprites.
+overlays/group11/09629/ovl_09629_01b03020.c	ovl_09629_01b03020	draws_sword_blade_trail_start	Initializes bone 250 position, OEF2 part 9, and links draws_sword_blade_trail_task.
+overlays/group11/09629/ovl_09629_01b03100.c	ovl_09629_01b03100	draws_sword_fp_enable_task	Waits 119 frames then enables table fp particle ID via pppFpIDon.
+overlays/group11/09629/ovl_09629_01b031b8.c	func_01B031B8	draws_sword_fp_enable_start	Enables initial fp particle ID and links draws_sword_fp_enable_task.
+overlays/group11/09629/ovl_09629_01b03238.c	ovl_09629_01b03238	draws_sword_aura_fp_task	Waits 20 frames then enables sword aura fp particle IDs 21 and 22.
+overlays/group11/09629/ovl_09629_01b032e8.c	ovl_09629_01b032e8	draws_sword_aura_fp_start	Enables fp ID 50, initializes model/particle node, and links aura fp task.
+overlays/group11/09629/ovl_09629_01b033b8.c	ovl_09629_01b033b8	draws_sword_chr_glow_task	Scrolls and fades EgoChrOvr character glow during Draws Sword.
+overlays/group11/09629/ovl_09629_01b035a8.c	ovl_09629_01b035a8	draws_sword_chr_glow_start	Initializes EgoChrOvr purple-blue glow (0x40,0x20,0x8C) and links glow task.
+overlays/group11/09629/ovl_09629_01b036e0.c	ovl_09629_01b036e0	draws_sword_light_pulse_task	Pulses and interpolates scene light colors 0..3 and light 2 direction.
+overlays/group11/09629/ovl_09629_01b03a28.c	ovl_09629_01b03a28	draws_sword_light_pulse_start	Captures baseline scene lights and links draws_sword_light_pulse_task.
+overlays/group11/09629/ovl_09629_3bf8.c	func_01B03BF8	draws_sword_scene_task	Master Draws Sword scene director orchestrating aura, blade trail, lights, and cleanup.
+overlays/group11/09629/ovl_09629_01b043f8.c	func_01B043F8	draws_sword_init	Draws Sword overlay init: sets up Ego roots, PPP env, disables fp IDs 21-22/31-38, starts scene.
+overlays/group11/09114/ovl_09114_b778.c	ovl_09114_b778	ixion_summon_camera_task	Ixion Summon camera state machine managing CameraTargetState and transitions.
+overlays/group11/09114/ovl_09114_01b0d1f8.c	func_01B0D1F8	ixion_summon_camera_start	Initializes and links Ixion / Dark Ixion Summon camera task at state 0x96.
+overlays/group11/09114/ovl_09114_d258.c	ovl_09114_d258	ixion_summon_scene_task	Master Ixion Summon scene director managing summon actor, resources, and effects.
+overlays/group11/09114/ovl_09114_01b0f278.c	func_01B0F278	ixion_summon_scene_start	Initializes and links ixion_summon_scene_task.
+overlays/group11/09114/ovl_09114_01b0f2d8.c	func_01B0F2D8	ixion_summon_update	Before-WOT main update callback stepping Ixion Summon tasks and controllers.
+overlays/group11/09114/ovl_09114_01b0f3d0.c	func_01B0F3D0	ixion_summon_init	Ixion Summon overlay init: configures WOT trigger, Ego roots, cues, and tasks.
+overlays/group11/09114/ovl_09114_01b0f630.c	func_01B0F630	ixion_summon_cleanup	Resets summon character draw situation and clears WOT trigger on exit.
+overlays/group11/09114/ovl_09114_01b10110.c	func_01B10110	EgoRing_pop_front	Removes req entries from front of EgoRing two-span circular buffer.
+overlays/group11/09114/ovl_09114_10198.c	func_01B10198	ixion_summon_spawn_particles_step	Updates spawned summon particles from update_spawn_particles.inc.c.
+overlays/group11/09614/ovl_09614_f9c0.c	func_01B0F9C0	ixion_summon_spawn_particles_step	Updates spawned summon particles from update_spawn_particles.inc.c.
+overlays/group11/09614/ovl_09614_b6f8.c	ovl_09614_b6f8	dark_ixion_summon_camera_task	Dark Ixion Summon camera state machine.
+overlays/group11/09614/ovl_09614_d248.c	ovl_09614_d248	dark_ixion_summon_scene_task	Master Dark Ixion Summon scene director.
+overlays/group11/09614/ovl_09614_01b0eb50.c	func_01B0EB50	dark_ixion_summon_init	Dark Ixion Summon overlay init (without WOT trigger).
+overlays/group11/09614/ovl_09614_01b0ed78.c	func_01B0ED78	dark_ixion_summon_cleanup	Resets Dark Ixion summon character draw situation without op_wot_triger.
+overlays/group11/09614/ovl_09614_01b10060.c	func_01B10060	EgdBlur_init_zero_flag	EgdBlur constructor setting flag f24 = 0 (same as Batch 145).

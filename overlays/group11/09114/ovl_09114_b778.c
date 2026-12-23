@@ -178,7 +178,7 @@ extern void func_01B197B8(ComponentTransformInit *);
 
 typedef struct { void *obj; } PtrMsg_09114_b778;
 
-void ovl_09114_b778(ArgB778 *update)
+void ixion_summon_camera_task(ArgB778 *update)
 {
     /* DEBT(PADDING): The retail frame leaves 64 bytes before its first live vector. */
     u8 reserved00[0x40];

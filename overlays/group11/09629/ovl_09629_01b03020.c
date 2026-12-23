@@ -11,18 +11,18 @@ typedef struct Obj3020 {
     void *pE78;               /* 0xE78 (3704) */
 } Obj3020;
 
-extern u8 g_sym_2a78[];
+extern u8 draws_sword_blade_trail_task[];
 
 extern void func_01B05E20(void *msg);
 
-void ovl_09629_01b03020(Obj3020 *a0, void *a1)
+void draws_sword_blade_trail_start(Obj3020 *a0, void *a1)
 {
     float mtx[16];            /* sp+0x00 */
     float vec[4];             /* sp+0x40 */
     void *msg[3];             /* sp+0x50 */
     void **p = msg;
 
-    p[1] = g_sym_2a78;
+    p[1] = draws_sword_blade_trail_task;
     msg[0] = a0->subE54;
     msg[2] = a0;
     EgoTask_init(p);

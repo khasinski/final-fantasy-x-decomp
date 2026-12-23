@@ -34,7 +34,7 @@ static __inline__ void clear_frame(SpriteFrameCursor *frame)
     frame->timer = 0;
 }
 
-void func_01B02A78(Update_09629 *arg)
+void draws_sword_blade_trail_task(Update_09629 *arg)
 {
     float mat[4][4], mtx[4][4], current[4], offset[4], sc[4];
     SpriteDraw spr;

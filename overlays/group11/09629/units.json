@@ -89,10 +89,10 @@
     "syms": {
       "D_01B00620": "0x01B00620",
       "D_01B00A20": "0x01B00A20",
-      "D_01B03100": "0x01B03100",
+      "draws_sword_fp_enable_task": "0x01B03100",
       "EgoTask_init": "0x01B0D050",
       "EgoTaskTag_push_back": "0x01B0D458",
-      "func_01B031B8": "0x01B031B8"
+      "draws_sword_fp_enable_start": "0x01B031B8"
     }
   },
   {
@@ -120,7 +120,7 @@
       "EgoTaskTag_init": "0x01B0D3A0",
       "func_01B051E8": "0x01B051E8",
       "ego_effect_start_task_clear_frame": "0x01B04398",
-      "func_01B043F8": "0x01B043F8"
+      "draws_sword_init": "0x01B043F8"
     }
   },
   {
@@ -160,7 +160,7 @@
     "functions": 1,
     "discovered_code_bytes": 460,
     "syms": {
-      "g_fn_36e0": "0x01B036E0",
+      "draws_sword_light_pulse_task": "0x01B036E0",
       "g_sym_0a20": "0x01B00A20",
       "EgoTask_init": "0x01B0D050",
       "EgoTaskTag_push_back": "0x01B0D458"
@@ -178,7 +178,7 @@
     "syms": {
       "g_ptr_0618": "0x01B00618",
       "g_sym_0a20": "0x01B00A20",
-      "g_sym_2a78": "0x01B02A78",
+      "draws_sword_blade_trail_task": "0x01B02A78",
       "EgoTask_init": "0x01B0D050",
       "EgoTaskTag_push_back": "0x01B0D458",
       "func_01B05E20": "0x01B05E20"
@@ -199,7 +199,7 @@
       "g_sym_0810": "0x01B00810",
       "g_sym_0a20": "0x01B00A20",
       "g_sym_0a38": "0x01B00A38",
-      "g_sym_3238": "0x01B03238",
+      "draws_sword_aura_fp_task": "0x01B03238",
       "EgoTask_init": "0x01B0D050",
       "EgoTaskTag_push_back": "0x01B0D458",
       "func_01B0B830": "0x01B0B830",
@@ -263,7 +263,7 @@
       "g_ptr_0618": "0x01B00618",
       "g_sym_0a20": "0x01B00A20",
       "g_sym_0a58": "0x01B00A58",
-      "g_sym_33b8": "0x01B033B8",
+      "draws_sword_chr_glow_task": "0x01B033B8",
       "EgoChrOvr_build_mdc": "0x01B04798",
       "EgoChrOvr_init": "0x01B04990",
       "EgoTask_init": "0x01B0D050",
@@ -289,11 +289,11 @@
       "D_01B0E470": "0x01B0E470",
       "D_01B0E49C": "0x01B0E49C",
       "D_01B0E4A0": "0x01B0E4A0",
-      "func_01B03020": "0x01B03020",
-      "func_01B031B8": "0x01B031B8",
-      "func_01B032E8": "0x01B032E8",
-      "func_01B035A8": "0x01B035A8",
-      "func_01B03A28": "0x01B03A28",
+      "draws_sword_blade_trail_start": "0x01B03020",
+      "draws_sword_fp_enable_start": "0x01B031B8",
+      "draws_sword_aura_fp_start": "0x01B032E8",
+      "draws_sword_chr_glow_start": "0x01B035A8",
+      "draws_sword_light_pulse_start": "0x01B03A28",
       "func_01B05720": "0x01B05720",
       "func_01B05C60": "0x01B05C60",
       "func_01B05FA8": "0x01B05FA8",
