@@ -51,9 +51,9 @@ extern int particle_mgr_update(void *, void *);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 
-void func_01B01DE8(void);
+void blitz_ace_uw_cleanup(void);
 
-void func_01B01C18(void *a0)
+void blitz_ace_script_task(void *a0)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
     int r;
@@ -69,13 +69,13 @@ void func_01B01C18(void *a0)
             copy_vec(&w->v1BE0, &w->v1C00);
         } else {
             w->w1F2C = 1;
-            func_01B01DE8();
+            blitz_ace_uw_cleanup();
             effect_task_free(a0);
         }
     }
 }
 
-void func_01B01D00(void)
+void blitz_ace_uw_particle_task(void)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
     int r;
@@ -91,7 +91,7 @@ void func_01B01D00(void)
     }
 }
 
-void func_01B01D80(void)
+void blitz_ace_uw_init_state(void)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
 
@@ -105,7 +105,7 @@ void func_01B01D80(void)
     effect_overdrive_slot_reset();
 }
 
-void func_01B01DE8(void)
+void blitz_ace_uw_cleanup(void)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
 
@@ -116,7 +116,7 @@ void func_01B01DE8(void)
     }
 }
 
-void func_01B01E50(void)
+void blitz_ace_load_extra_chrs(void)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
 

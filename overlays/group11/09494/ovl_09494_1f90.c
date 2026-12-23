@@ -22,20 +22,20 @@ extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B01F90(void)
+void blitz_ace_afterimage_start(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
     w->w1F14 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
-void func_01B01FE0(void)
+void blitz_ace_afterimage_fade(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
     op_et_weapon_afterimage_fade(w->w1F14);
     w->w1F14 = -1;
 }
 
-void func_01B02018(void)
+void blitz_ace_uw_dash_start(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
     Sub260 *s = &w->s260;
@@ -55,7 +55,7 @@ void func_01B02018(void)
     effect_screen_fade_gray_start(w->f1DD0, 30, 0, 1.0f, 0.5f);
 }
 
-void func_01B02120(void)
+void blitz_ace_uw_approach_target(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
     Vec4 rot;

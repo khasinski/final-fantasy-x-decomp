@@ -53,14 +53,14 @@ extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 extern float float_table_sample_smooth(void *, s32, s32, float);
 extern float angle_table_sample_smooth(void *, s32, s32, float);
 
-void func_01B03188(void) {
+void blitz_ace_uw_landing_start(void) {
     Ovl09494Work_09494_3188 *w = D_01B0A310;
 
     copy_vec(&w->v1BA0, &w->v1C10);
     effect_screen_fade_gray_start(w->f1E10, 30, 60, 0.5f, 1.0f);
 }
 
-void func_01B031C0(void) {
+void blitz_ace_uw_return_start(void) {
     Ovl09494Work_09494_3188 *w = D_01B0A310;
 
     copy_vec(&w->v1C30, &w->v1BA0);
@@ -69,7 +69,7 @@ void func_01B031C0(void) {
     w->w1F28 = 60;
 }
 
-void func_01B03260(void) {
+void blitz_ace_uw_return_update(void) {
     Ovl09494Work_09494_3188 *w = D_01B0A310;
 
     if (w->w1F28 > 0) {

@@ -17,7 +17,7 @@ typedef struct {
 extern ObjA310_09494_2658 *D_01B0A310;
 extern void effect_target_make_scale_rot_mtx(int, void *, float *);
 
-void func_01B02658(void)
+void blitz_ace_ball_toss_update(void)
 {
     ObjA310_09494_2658 *t0 = D_01B0A310;
     float f1;

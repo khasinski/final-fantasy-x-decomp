@@ -22,7 +22,7 @@ extern Ovl09494Work_09494_2320 *D_01B0A310;
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-void func_01B02320(void)
+void blitz_ace_uw_ascend_start(void)
 {
     Vec4 off;
     Ovl09494Work_09494_2320 *w = D_01B0A310;

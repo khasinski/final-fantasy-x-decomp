@@ -3670,3 +3670,34 @@ overlays/group11/09437/ovl_09437_3210.c	func_01B03210	blitz_ace_ball_shot_update
 overlays/group11/09437/ovl_09437_33e0.c	func_01B033E0	blitz_ace_landing_start	Restores Tidus to start pos, starts landing dust part 9, and fades screen gray 0.5 to 1.0.
 overlays/group11/09437/ovl_09437_33e0.c	func_01B03488	blitz_ace_backflip_return_start	Flips Tidus X rotation by pi and initializes 20-frame return descent from above start pos.
 overlays/group11/09437/ovl_09437_3528.c	func_01B03528	blitz_ace_backflip_return_update	Interpolates Tidus down to start pos over 20 frames while rotating back upright.
+overlays/group11/09494/ovl_09494_1ae0.c	func_01B01AE0	blitz_ace_scene_start	Carves underwater Blitz Ace work arena, initializes P8 mgr, pools, EffectScript, and tasks.
+overlays/group11/09494/ovl_09494_1c18.c	func_01B01C18	blitz_ace_script_task	Steps EffectScript and Tidus/partner motion sequences, syncs transform positions, and cleans up on finish.
+overlays/group11/09494/ovl_09494_1c18.c	func_01B01D00	blitz_ace_uw_particle_task	Steps particle_mgr_update, clears caster org mtx, and calls MsEffectTerminate when done.
+overlays/group11/09494/ovl_09494_1c18.c	func_01B01D80	blitz_ace_uw_init_state	Records Tidus start pos/yaw and resets underwater Blitz Ace state without ground partner voice.
+overlays/group11/09494/ovl_09494_1c18.c	func_01B01DE8	blitz_ace_uw_cleanup	Clears pause and disposes blitzball chr 1 and optional partner chr 2.
+overlays/group11/09494/ovl_09494_1c18.c	func_01B01E50	blitz_ace_load_extra_chrs	Starts loading blitzball model 0x4029 and optional partner model.
+overlays/group11/09494/ovl_09494_1f90.c	func_01B01F90	blitz_ace_afterimage_start	Starts weapon afterimage trail on caster via op_et_weapon_afterimage.
+overlays/group11/09494/ovl_09494_1f90.c	func_01B01FE0	blitz_ace_afterimage_fade	Fades active weapon afterimage via op_et_weapon_afterimage_fade and clears handle.
+overlays/group11/09494/ovl_09494_1f90.c	func_01B02018	blitz_ace_uw_dash_start	Starts underwater dash aura part 2 at Tidus start pos, sets org matrix, and fades screen gray.
+overlays/group11/09494/ovl_09494_1f90.c	func_01B02120	blitz_ace_uw_approach_target	Positions Tidus width+35 units in front of target underwater without ground dust.
+overlays/group11/09494/ovl_09494_21b0.c	func_01B021B0	blitz_ace_combo_slashes_start	Spawns 8 staggered random-oriented slash hit particles calling effect_apply_damage_all.
+overlays/group11/09494/ovl_09494_2320.c	func_01B02320	blitz_ace_uw_ascend_start	Tilts Tidus backward and sets 30-frame underwater ascent target 50 units up.
+overlays/group11/09494/ovl_09494_23c0.c	func_01B023C0	blitz_ace_uw_ascend_update	Interpolates Tidus upward along 30-frame underwater ascent trajectory.
+overlays/group11/09494/ovl_09494_23c0.c	func_01B02470	blitz_ace_uw_reset_pose	Resets Tidus pitch to 0, rebuilds scale/rot matrix, and restores start position.
+overlays/group11/09494/ovl_09494_24b8.c	func_01B024B8	blitz_ace_ball_toss_init	Computes 45-frame blitzball toss trajectory from offset to overhead catch point.
+overlays/group11/09494/ovl_09494_2658.c	func_01B02658	blitz_ace_ball_toss_update	Interpolates blitzball along 45-frame toss arc and spins its X rotation.
+overlays/group11/09494/ovl_09494_2790.c	func_01B02790	blitz_ace_ball_clear_mtx	Clears blitzball chr 1 override matrix via effect_target_set_org_mtx(1, 0).
+overlays/group11/09494/ovl_09494_2790.c	func_01B027A0	blitz_ace_place_partner	Places partner chr 2 at start pos and faces Tidus via Ch_SetDirF.
+overlays/group11/09494/ovl_09494_2790.c	func_01B028B8	blitz_ace_speedlines_update	Locks speedlines particle 5 units in front of camera, scales by depth, and fades out.
+overlays/group11/09494/ovl_09494_2790.c	func_01B029B0	blitz_ace_uw_kick_pose_start	Binds blitzball to Tidus bone 0x12 and starts camera speedlines part 7 underwater.
+overlays/group11/09494/ovl_09494_2790.c	func_01B02A78	blitz_ace_is_kick_timed_miss	Returns nonzero if the Blitz Ace overdrive timing gauge flag is 0.
+overlays/group11/09494/ovl_09494_2790.c	func_01B02A88	blitz_ace_track_ball_opt6_once	Snaps kick flash particle to blitzball chr 1 optpos 6 and clears update callback.
+overlays/group11/09494/ovl_09494_2790.c	func_01B02AC0	blitz_ace_kick_flash_start	Starts kick impact flash part 5 at blitzball optpos 6.
+overlays/group11/09494/ovl_09494_2790.c	func_01B02B40	blitz_ace_ball_unbind	Detaches blitzball chr 1 from Tidus bone via Ch_BindToElem(h, 0, 0).
+overlays/group11/09494/ovl_09494_2790.c	func_01B02B68	blitz_ace_speedlines_stop	Frees camera-front speedlines particle s850.
+overlays/group11/09494/ovl_09494_2ba0.c	func_01B02BA0	blitz_ace_ball_shot_init	Sets up 12-frame blitzball shot trajectory toward target with tracking trail particle.
+overlays/group11/09494/ovl_09494_2d40.c	func_01B02D40	blitz_ace_ball_shot_sparks_emit	Emits particle objects and animated trail sparks/bubbles along the blitzball shot path.
+overlays/group11/09494/ovl_09494_2fd8.c	func_01B02FD8	blitz_ace_ball_shot_update	Interpolates blitzball to target over 12 frames then triggers explosion, flash, and effect_apply_damage_all.
+overlays/group11/09494/ovl_09494_3188.c	func_01B03188	blitz_ace_uw_landing_start	Restores Tidus to start pos and fades screen gray 0.5 to 1.0.
+overlays/group11/09494/ovl_09494_3188.c	func_01B031C0	blitz_ace_uw_return_start	Flips Tidus X rotation by pi and sets 60-frame underwater return descent from 80 units up.
+overlays/group11/09494/ovl_09494_3188.c	func_01B03260	blitz_ace_uw_return_update	Smooth-samples position and angle tables over 60 frames to return Tidus underwater.

@@ -73,15 +73,15 @@ extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
 extern float effect_camera_get_depth_scale(void);
 
-void func_01B028B8(SubObj_09494_2790 *o);
-void func_01B02A88(SubObj_09494_2790 *o);
+void blitz_ace_speedlines_update(SubObj_09494_2790 *o);
+void blitz_ace_track_ball_opt6_once(SubObj_09494_2790 *o);
 
-void func_01B02790(void)
+void blitz_ace_ball_clear_mtx(void)
 {
     effect_target_set_org_mtx(1, 0);
 }
 
-void func_01B027A0(void)
+void blitz_ace_place_partner(void)
 {
     Ovl09494Work_09494_2790 *w = D_01B0A310;
     float a;
@@ -105,7 +105,7 @@ void func_01B027A0(void)
     Ch_SetDirF(h, b);
 }
 
-void func_01B028B8(SubObj_09494_2790 *o)
+void blitz_ace_speedlines_update(SubObj_09494_2790 *o)
 {
     float m0[16];
     float m1[16];
@@ -138,7 +138,7 @@ void func_01B028B8(SubObj_09494_2790 *o)
     }
 }
 
-void func_01B029B0(void)
+void blitz_ace_uw_kick_pose_start(void)
 {
     Ovl09494Work_09494_2790 *w = D_01B0A310;
     SubObj_09494_2790 *s;
@@ -152,39 +152,39 @@ void func_01B029B0(void)
     s = &w->s850;
     Ch_BindToElem(h, effect_target_get_handle(-1), 0x12);
     particle_mgr_start(D_01B0A228, s, 7, 0, 0, 0, 0.00100000005f);
-    s->p104 = (void *)func_01B028B8;
+    s->p104 = (void *)blitz_ace_speedlines_update;
     s->b126 = 2;
     s->w120 = 6;
 }
 
-int func_01B02A78(void)
+int blitz_ace_is_kick_timed_miss(void)
 {
     return D_01B0A328 == 0;
 }
 
-void func_01B02A88(SubObj_09494_2790 *o)
+void blitz_ace_track_ball_opt6_once(SubObj_09494_2790 *o)
 {
     effect_target_get_opt_pos(1, 6, &o->vD0);
     o->p104 = 0;
 }
 
-void func_01B02AC0(void)
+void blitz_ace_kick_flash_start(void)
 {
     Ovl09494Work_09494_2790 *w = D_01B0A310;
     SubObj_09494_2790 *s = &w->s5F0;
 
     particle_mgr_start(D_01B0A228, s, 5, 12, 0, 0, 0.00700000022f);
     s->fC0 = 0.785398185f;
-    s->p104 = (void *)func_01B02A88;
+    s->p104 = (void *)blitz_ace_track_ball_opt6_once;
     s->fC4 = w->f1F10;
 }
 
-void func_01B02B40(void)
+void blitz_ace_ball_unbind(void)
 {
     Ch_BindToElem(effect_target_get_handle(1), 0, 0);
 }
 
-void func_01B02B68(void)
+void blitz_ace_speedlines_stop(void)
 {
     particle_mgr_free(D_01B0A228, &D_01B0A310->s850);
 }

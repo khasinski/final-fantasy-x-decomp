@@ -47,7 +47,7 @@ static inline void copy_vec(float *dst, float *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B02BA0(void)
+void blitz_ace_ball_shot_init(void)
 {
     float v00[4];
     float v10[4];

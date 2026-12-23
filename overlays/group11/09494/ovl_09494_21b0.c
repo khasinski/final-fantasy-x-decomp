@@ -16,7 +16,7 @@ static inline void copy_vec(float *dst, float *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-#define SHARED_FN func_01B021B0
+#define SHARED_FN blitz_ace_combo_slashes_start
 #define SHARED_S1 effect_target_get_pos
 #define SHARED_S2 particle_mgr_start
 #include "shared/func_01B02380_09437.inc.c"

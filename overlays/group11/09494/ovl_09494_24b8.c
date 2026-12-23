@@ -29,7 +29,7 @@ extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void effect_target_make_scale_rot_mtx(int, void *, float *);
 extern void effect_target_set_org_mtx(int, void *);
 
-void func_01B024B8(void)
+void blitz_ace_ball_toss_init(void)
 {
     float v0[4];
     float v1[4];
