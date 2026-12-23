@@ -4,33 +4,33 @@
 #include "p6_character_group.h"
 #include "ovl_resident.h"
 
-extern void *D_01B00528;
-extern int D_01B0052C;
-extern int D_01B00530;
-extern u8 D_01B00650[];
-extern EgoIVec D_01B006B0;
-extern EgoStdMat D_01B006E0;
-extern EgoNode D_01B00908;
-extern EgoNode D_01B00928;
-extern EgoTgts D_01B00950;
-extern EgoGroupNodes D_01B00E90;
-extern EgoStdMat D_01B01190[8];
-extern EgoNdPart D_01B01C10[8];
-extern EgoMotionSlot D_01B02410[8];
-extern EgoFadeObj D_01B025D0;
-extern struct HeapMgr D_01B0DB70;
-extern void *D_01B0DB9C;
+extern void *g_effect_oef2;
+extern int g_effect_id;
+extern int g_caster_id;
+extern u8 g_root_pos[];
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern EgoTgts g_target_group;
+extern EgoGroupNodes g_target_part_vecs;
+extern EgoStdMat g_target_part_mats[8];
+extern EgoNdPart g_target_parts[8];
+extern EgoMotionSlot g_target_ses[8];
+extern EgoFadeObj g_bg_light;
+extern struct HeapMgr g_particle_heap_mgr;
+extern void *g_particle_cfg;
 
 extern void EgoTgts_init(EgoTgtsInit *);
-extern void func_01B047C0(void *);
-extern void func_01B07838(void *);
+extern void EgoChr_get_optpos17_thunk(void *);
+extern void EgoBgVal_init(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void func_01B084F0(void *);
-extern void func_01B09678(EgoStdMatInit *);
-extern void func_01B0AF30(void *);
-extern void func_01B0AF68(EgoGroupMotion *);
-extern void func_01B0B7D8(EgoPartArg *);
+extern void EgoVec_init(void *);
+extern void EgoStdMat_init(EgoStdMatInit *);
+extern void EgoSe_start_thunk(void *);
+extern void EgoSe_init(EgoGroupMotion *);
+extern void EgoNdPart_init(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
 void nul_all_scene_task(EgoGroupCallback *arg)
@@ -44,7 +44,7 @@ void nul_all_scene_task(EgoGroupCallback *arg)
         EgoGroupMotion mot;
     } msg;
     EgoGroupEffect *eff = arg->effect;
-    EgoFadeObj *fade = &D_01B025D0;
+    EgoFadeObj *fade = &g_bg_light;
 
     eff->elapsed += 1.0f / 30.0f;
     eff->elapsed20 += 1.0f / 30.0f;
@@ -52,16 +52,16 @@ void nul_all_scene_task(EgoGroupCallback *arg)
 
     switch (eff->state) {
     case 0:
-        msg.grp.group = &D_01B00950;
-        msg.grp.parent = &D_01B00908;
-        msg.grp.sourceId = D_01B0052C;
+        msg.grp.group = &g_target_group;
+        msg.grp.parent = &g_scene_root;
+        msg.grp.sourceId = g_effect_id;
         msg.grp.context = 0;
         msg.grp.flags = 0;
         EgoTgts_init(&msg.grp);
 
         msg.p[0] = fade;
-        msg.p[1] = &D_01B00928;
-        func_01B07838(&msg);
+        msg.p[1] = &g_effect_root;
+        EgoBgVal_init(&msg);
         fade->f6C = 0.5f;
         fade->f68 = 0.5f;
         fade->f64 = 0.5f;
@@ -84,57 +84,57 @@ void nul_all_scene_task(EgoGroupCallback *arg)
     case 11:
         if (eff->frame > 25) {
             int i = eff->index;
-            EgoTgts *grp = &D_01B00950;
-            EgoVec *pos = &D_01B00E90.pos[i];
-            EgoVec *scl = &D_01B00E90.scl[i];
-            EgoStdMat *xf = &D_01B01190[i];
-            EgoNdPart *ppp = &D_01B01C10[i];
+            EgoTgts *grp = &g_target_group;
+            EgoVec *pos = &g_target_part_vecs.pos[i];
+            EgoVec *scl = &g_target_part_vecs.scl[i];
+            EgoStdMat *xf = &g_target_part_mats[i];
+            EgoNdPart *ppp = &g_target_parts[i];
 
             msg.p[0] = pos;
-            msg.p[1] = &D_01B00908;
-            func_01B084F0(&msg);
+            msg.p[1] = &g_scene_root;
+            EgoVec_init(&msg);
 
             msg.p[0] = P6_GROUP_SLOT(grp, eff->index);
             msg.p[1] = &pos->v;
-            func_01B047C0(&msg);
+            EgoChr_get_optpos17_thunk(&msg);
             pos->v.w = 1.0f;
 
             msg.p[0] = scl;
-            msg.p[1] = &D_01B00908;
-            func_01B084F0(&msg);
+            msg.p[1] = &g_scene_root;
+            EgoVec_init(&msg);
             scl->v.x = 1.0f;
             scl->v.y = 1.0f;
             scl->v.z = 1.0f;
             scl->v.w = 0.17f;
 
             msg.link.obj = xf;
-            msg.link.ringParent = &D_01B00908;
-            msg.link.parent = &D_01B006E0;
+            msg.link.ringParent = &g_scene_root;
+            msg.link.parent = &g_root_mat;
             msg.link.n0 = pos;
-            msg.link.n1 = &D_01B006B0;
+            msg.link.n1 = &g_root_rot;
             msg.link.n2 = scl;
-            func_01B09678(&msg.link);
+            EgoStdMat_init(&msg.link);
             xf->order = 1;
 
             msg.part.obj = ppp;
-            msg.part.parent = &D_01B00928;
+            msg.part.parent = &g_effect_root;
             msg.part.transform = xf;
-            msg.part.res = D_01B0DB9C;
-            msg.part.heap = &D_01B0DB70;
+            msg.part.res = g_particle_cfg;
+            msg.part.heap = &g_particle_heap_mgr;
             msg.part.idx = 0;
-            func_01B0B7D8(&msg.part);
+            EgoNdPart_init(&msg.part);
 
-            msg.mot.obj = &D_01B02410[eff->index];
-            msg.mot.parent = &D_01B00908;
+            msg.mot.obj = &g_target_ses[eff->index];
+            msg.mot.parent = &g_scene_root;
             msg.mot.transform = xf;
-            msg.mot.data = D_01B00650;
-            msg.mot.resource = D_01B00528;
+            msg.mot.data = g_root_pos;
+            msg.mot.resource = g_effect_oef2;
             msg.mot.mode = 0;
-            func_01B0AF68(&msg.mot);
+            EgoSe_init(&msg.mot);
 
-            msg.p[0] = &D_01B02410[eff->index];
+            msg.p[0] = &g_target_ses[eff->index];
             msg.p[1] = 0;
-            func_01B0AF30(&msg);
+            EgoSe_start_thunk(&msg);
 
             eff->state++;
             eff->frame = 0;
@@ -142,8 +142,8 @@ void nul_all_scene_task(EgoGroupCallback *arg)
         break;
     case 12:
         if (eff->frame > 20) {
-            EgoTgts *grp = &D_01B00950;
-            MsSetDamage(D_01B00530, P6_GROUP_SLOT(grp, eff->index)->character.id, 0);
+            EgoTgts *grp = &g_target_group;
+            MsSetDamage(g_caster_id, P6_GROUP_SLOT(grp, eff->index)->character.id, 0);
             eff->index++;
             if (eff->index >= grp->count) {
                 eff->state++;

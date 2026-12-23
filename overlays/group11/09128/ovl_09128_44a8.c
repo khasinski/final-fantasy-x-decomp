@@ -9,12 +9,12 @@ typedef struct {
 
 extern OvlRotVec g_rot_vec;
 extern int g_pkt_base;
-extern int g_pkt_cur;
+extern int g_env_tri_packet_ptr;
 
 void vu0_env_tri_set_pkt_buf(int pkt)
 {
     g_pkt_base = pkt;
-    g_pkt_cur = pkt;
+    g_env_tri_packet_ptr = pkt;
 }
 
 void vu0_env_tri_set_rot(float x, float y)

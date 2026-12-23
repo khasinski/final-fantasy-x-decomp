@@ -32,6 +32,6 @@ void opus_ovl_run_after(void)
 }
 
 /* 0x01B00758 */
-void func_01B00758(void)
+void opus_ovl_callback3c_stub(void)
 {
 }

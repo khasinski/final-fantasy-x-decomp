@@ -12,7 +12,7 @@ typedef struct ChrEnt {
     u8 pad50[0x80];
 } ChrEnt;
 
-extern int D_01B0D294;
+extern int g_is_battle_395_70;
 void scene_actors_place_in_circle(ChrEnt *, int, float *, u16, u16);
 
 void delta_attack_place_targets(ChrEnt *arr, int count, float *base, u16 a3, u16 dir)
@@ -20,7 +20,7 @@ void delta_attack_place_targets(ChrEnt *arr, int count, float *base, u16 a3, u16
     int i;
     ChrEnt *p;
 
-    if (D_01B0D294 != 0) {
+    if (g_is_battle_395_70 != 0) {
         p = arr;
         for (i = 0; i < count; i++, p++) {
             if (i == 0) {

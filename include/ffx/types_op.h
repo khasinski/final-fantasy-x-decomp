@@ -211,6 +211,8 @@ struct OpusPool;
 struct ScriptThread;
 typedef void OpusDraw(struct ScriptThread *, struct OpusPool *);
 typedef OpusDraw *OpusDrawHandler;
+/* Like the particle operations of a pool, its draw callbacks are dispatched as int. No caller reads the result. */
+typedef int (*OpusPoolDrawHandler)(struct ScriptThread *, struct OpusPool *);
 typedef u16 *OpusCommand(struct ScriptThread *, u16 *);
 typedef OpusCommand *OpusCommandHandler;
 /* DEBT(TYPE): Dispatch as void to match the callers. Most motion callbacks
@@ -249,7 +251,7 @@ typedef struct OpusCallbacks {
     } callback64;
     u32 reserved68[3];
     OpTimedHandler timed;
-    OpusDrawHandler *draw;         /* slot draw selector has bit 7 set */
+    OpusPoolDrawHandler *draw;     /* slot draw selector has bit 7 set */
     OpusCommandHandler *commands;  /* opcode has bit 8 set */
 } OpusCallbacks;
 

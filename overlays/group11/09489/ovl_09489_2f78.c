@@ -1,13 +1,13 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern int D_01B00724;
-extern void func_01B09520(void *);
-extern void func_01B09428(void *);
-extern void func_01B0A658(void *);
-extern void func_01B0A5B0(void *);
-extern void func_01B0BFA8(void *);
-extern void func_01B0BEA0(void *);
+extern int g_caster_id;
+extern void EgoVec_detach_thunk(void *);
+extern void EgoVec_free(void *);
+extern void EgoStdMat_detach_thunk(void *);
+extern void EgoStdMat_free_thunk(void *);
+extern void EgoSe_detach_thunk(void *);
+extern void EgoSe_free_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
 typedef struct {
@@ -48,28 +48,28 @@ void ultima_fury_blast_task(Arg2F78 *a)
             break;
         }
         for (i = 0; i < *(int *)(w->p2E0 + 0x520); i++) {
-            MsSetDamage(D_01B00724, *(int *)(w->p2E0 + i * 0xA0 + 0x74), 0x20);
+            MsSetDamage(g_caster_id, *(int *)(w->p2E0 + i * 0xA0 + 0x74), 0x20);
         }
         w->state2DC++;
         break;
     case 1:
         if (w->flags108 & 4) {
             m0 = w->sub120;
-            func_01B09520(&m0);
+            EgoVec_detach_thunk(&m0);
             m1 = w->sub120;
-            func_01B09428(&m1);
+            EgoVec_free(&m1);
             m2 = w->sub150;
-            func_01B09520(&m2);
+            EgoVec_detach_thunk(&m2);
             m3 = w->sub150;
-            func_01B09428(&m3);
+            EgoVec_free(&m3);
             m4 = w->sub180;
-            func_01B0A658(&m4);
+            EgoStdMat_detach_thunk(&m4);
             m5 = w->sub180;
-            func_01B0A5B0(&m5);
+            EgoStdMat_free_thunk(&m5);
             m6 = w->sub2E4;
-            func_01B0BFA8(&m6);
+            EgoSe_detach_thunk(&m6);
             m7 = w->sub2E4;
-            func_01B0BEA0(&m7);
+            EgoSe_free_thunk(&m7);
             m8 = a->owner;
             EgoListItm_unlink(&m8);
             w->state2DC = 0xFF;

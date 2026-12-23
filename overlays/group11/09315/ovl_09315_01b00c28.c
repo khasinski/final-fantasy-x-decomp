@@ -5,9 +5,9 @@
 typedef float Vec4[4] __attribute__((aligned(16)));
 
 extern void karma_trail_update_task(P8Task *);
-extern P8PObj D_01B06490;
+extern P8PObj g_hit_particle;
 extern void effect_apply_damage_all(P8PObj *);
-extern u8 D_01B004C8[];
+extern u8 g_hit_sound_cmds[];
 
 void seeded_trail_init(SeededTrail *, ShapeAnimation *);
 void effect_target_get_pos(s32, Vec4, s32);
@@ -20,7 +20,7 @@ void karma_spawn_trails_task(P8Task *arg0) {
     float mat[16];
     Vec4 sp40;
     Vec4 sp50;
-    HazeScene *w = D_01B06318;
+    HazeScene *w = g_scene_work;
     HazeParticle *e;
     ShapeAnimation *tex;
     float ang;
@@ -32,7 +32,7 @@ void karma_spawn_trails_task(P8Task *arg0) {
     }
 
     w->pending--;
-    tex = op_oef2_a_get(&D_01B0BCC0, 9, 1);
+    tex = op_oef2_a_get(&g_effect_oef2_data, 9, 1);
     e = &w->particles[w->pending];
     {
         SeededTrail *sub = &e->trail;
@@ -104,10 +104,10 @@ void karma_spawn_trails_task(P8Task *arg0) {
 
     w->spawnDelay = (rand() % 6) + 1;
     if (w->pending <= 0) {
-        P8PObj *s0 = &D_01B06490;
+        P8PObj *s0 = &g_hit_particle;
         u8 *b1f00;
         float *v;
-        particle_mgr_start(&D_01B06320, s0, 1, 0x23, 0, effect_apply_damage_all, 0.18f);
+        particle_mgr_start(&g_particle_mgr, s0, 1, 0x23, 0, effect_apply_damage_all, 0.18f);
         b1f00 = w->attachment;
         v = w->fades[1].start;
         {
@@ -117,7 +117,7 @@ void karma_spawn_trails_task(P8Task *arg0) {
         }
         s0->trans.f[1] -= 3.0f;
         s0->rot.v.y = w->yaw;
-        effect_sound_seq_init(b1f00, &D_01B0BCC0, D_01B004C8);
+        effect_sound_seq_init(b1f00, &g_effect_oef2_data, g_hit_sound_cmds);
         {
             float f05 = 0.5f;
             float f10;

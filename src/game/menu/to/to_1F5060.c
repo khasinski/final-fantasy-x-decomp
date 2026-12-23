@@ -92,10 +92,11 @@ void TOMkpMenuIconCommandName(int a, int b, int c, int d)
     TOCtrlPkt();
 }
 
-void TOMkpMenuIconItemName(int a, int b, int c, int d)
+int TOMkpMenuIconItemName(int a, int b, int c, int d)
 {
     g_TOPktCursor = TOAdpMenuIconItemAbmap(g_TOPktCursor, a, b, c, d);
     TOCtrlPkt();
+    NO_RESULT;
 }
 
 void TOMkpMenuIconWeaponName(int a, int b, int c, int d)
@@ -244,9 +245,10 @@ void TOMkpValueFontM(int a, int b, int c, int d)
     g_TOPktCursor = TOAdpValueFontM(g_TOPktCursor, a, b, c, d);
 }
 
-void TOMkpValueFontMClutRight(int a, int b, int c, int d)
+int TOMkpValueFontMClutRight(int a, int b, int c, int d)
 {
     g_TOPktCursor = TOAdpValueFontMClutRight(g_TOPktCursor, a, b, c, d);
+    NO_RESULT;
 }
 
 void *TOAdpValueFontM(void *list, int n, int x, int y, int d)

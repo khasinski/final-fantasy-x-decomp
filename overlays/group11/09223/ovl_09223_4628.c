@@ -4,7 +4,7 @@
 #include "externs.h"
 extern void seed_burst_seed_task(void *);
 extern void *sceVu0CopyVector(void *, void *);
-extern void func_01B06EB0(void *);
+extern void EgoVecThrow_init(void *);
 
 
 typedef struct {
@@ -31,7 +31,7 @@ void seed_burst_seed_start(u8 *a0, void *a1, void *a2, s32 a3) {
     arg.p.c = a0;
     EgoTask_init(&arg.p);
 
-    arg.p.a = D_01B008B0;
+    arg.p.a = g_task_tag;
     arg.p.b = a0;
     EgoTaskTag_push_back(&arg.p);
 
@@ -40,7 +40,7 @@ void seed_burst_seed_start(u8 *a0, void *a1, void *a2, s32 a3) {
     sceVu0CopyVector(a0 + 0x210, a2);
 
     arg.p.a = s2;
-    arg.p.b = D_01B008C8;
+    arg.p.b = g_scene_root;
     func_01B05C60(&arg.p);
 
     sceVu0CopyVector(a0 + 0x70, a1);
@@ -50,10 +50,10 @@ void seed_burst_seed_start(u8 *a0, void *a1, void *a2, s32 a3) {
         Args6 *q = &arg.u.q;
         arg.u.q.a = a0 + 0x80;
         arg.u.q.d = s2;
-        q->b = D_01B008C8;
-        q->c = D_01B006A0;
-        q->e = D_01B00D80;
-        q->f = D_01B00D50;
+        q->b = g_scene_root;
+        q->c = g_root_mat;
+        q->e = g_seed_rot;
+        q->f = g_seed_scale;
         func_01B08CB0(q);
     }
 
@@ -63,7 +63,7 @@ void seed_burst_seed_start(u8 *a0, void *a1, void *a2, s32 a3) {
     arg.p.d = 15.0f;
     arg.p.e = 0.05f;
     arg.p.f = 0;
-    func_01B06EB0(&arg.p);
+    EgoVecThrow_init(&arg.p);
 
     *(s16 *)(a0 + 0x1E) = a3;
 }

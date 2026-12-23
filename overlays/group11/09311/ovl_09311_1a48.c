@@ -20,21 +20,21 @@ typedef struct {
     int w6C;
 } OvlWork65C0;
 
-extern u8 D_01B9D100[];
-extern u8 D_01B00040[];
-extern u8 D_01B00770[];
-extern const P8MotCmd D_01B007A0[];
-extern Work7F0 D_01B007F0;
-extern int D_01B06590;
-extern P8Motion D_01B06598;
-extern OvlWork65C0 D_01B065C0;
-extern ColorTrack D_01B06630;
-extern int D_01B06714;
-extern int D_01B06718;
-extern s32 D_01B06720;
-extern P8PppMgr D_01B06728;
-extern P8PObj D_01B06770[];
-extern void *D_01B069D0;
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern u8 g_caster_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern Work7F0 g_targets;
+extern int g_effect_id;
+extern P8Motion g_caster_motion_seq;
+extern OvlWork65C0 g_caster_shrink;
+extern ColorTrack g_screen_flash;
+extern int g_orb_normal_rot_x;
+extern int g_orb_normal_rot_y;
+extern s32 g_orb_draw_hook_id;
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_caster_particles[];
+extern void *g_particle_heap_buf;
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -45,14 +45,14 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B01D20(P8Task *);
+extern void orb_death_spin_scale_task_thunk(P8Task *);
 extern void orb_death_main_task(P8Task *);
 extern void orb_death_mesh_draw_cb(void *arg0, void *arg1);
 
 int orb_death_scene_init(void)
 {
     u_long128 vec;
-    u8 *p = D_01B9D100;
+    u8 *p = g_work_mem;
     struct Oef2Hdr *res;
     P8PppMgr *mgr;
     P8PObj *ctx;
@@ -61,18 +61,18 @@ int orb_death_scene_init(void)
     OvlWork65C0 *w;
     P8Task *t;
 
-    D_01B069D0 = p;
-    D_01B069D4 = p + 0x40000;
-    D_01B007F0.w00 = 0x14;
-    D_01B007F0.w04 = 0;
-    effect_targets_init_field(D_01B06590);
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_targets.w00 = 0x14;
+    g_targets.w04 = 0;
+    effect_targets_init_field(g_effect_id);
 
-    res = &D_01B0BD20;
-    mgr = &D_01B06728;
+    res = &g_effect_oef2_data;
+    mgr = &g_particle_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B069D0, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    ctx = D_01B06770;
+    ctx = g_caster_particles;
     trans = &ctx->trans.f;
     particle_mgr_start(mgr, ctx, 0, 0.55f, 0, 0, 0);
     d0 = *trans;
@@ -91,7 +91,7 @@ int orb_death_scene_init(void)
     ctx->rot.v.y = effect_target_get_yaw(-1);
     MMI_COPY_VEC_A3(d0, &vec);
 
-    w = &D_01B065C0;
+    w = &g_caster_shrink;
     effect_target_set_org_mtx(-1, w);
     w->f40[0] = 0.0f;
     w->f40[1] = ctx->rot.v.y;
@@ -109,33 +109,33 @@ int orb_death_scene_init(void)
         w->f64 = f64;
         w->w6C = w6c;
         w->f68 = -1.0f / 90.0f;
-        D_01B06630.start[2] = 0xFF;
-        D_01B06630.start[1] = 0xFF;
-        D_01B06630.start[0] = 0xFF;
+        g_screen_flash.start[2] = 0xFF;
+        g_screen_flash.start[1] = 0xFF;
+        g_screen_flash.start[0] = 0xFF;
         c80 = 0x80;
-        D_01B06630.start[3] = c80;
-        D_01B06630.end[3] = 0;
-        D_01B06630.end[2] = 0;
-        D_01B06630.end[1] = 0;
-        D_01B06630.end[0] = 0;
+        g_screen_flash.start[3] = c80;
+        g_screen_flash.end[3] = 0;
+        g_screen_flash.end[2] = 0;
+        g_screen_flash.end[1] = 0;
+        g_screen_flash.end[0] = 0;
         c48 = 0x48;
-        D_01B06630.blend = c48;
+        g_screen_flash.blend = c48;
         w->w60 = 0;
         cf0 = 0xF0;
-        D_01B06630.delay = cf0;
-        D_01B06630.fix = 0;
+        g_screen_flash.delay = cf0;
+        g_screen_flash.fix = 0;
     }
-    effect_color_flash_start(&D_01B06630, 0x40);
+    effect_color_flash_start(&g_screen_flash, 0x40);
 
-    D_01B06710 = 0.085f;
-    D_01B06714 = 0;
-    D_01B06718 = 0;
-    D_01B0671C = 0;
-    D_01B06720 = op_func_after_ot3d_set(orb_death_mesh_draw_cb, 0, 0, 0);
-    effect_sound_seq_init(D_01B066D0, res, D_01B00770);
-    effect_motion_seq_init(-1, &D_01B06598, D_01B007A0);
+    g_orb_scale = 0.085f;
+    g_orb_normal_rot_x = 0;
+    g_orb_normal_rot_y = 0;
+    g_orb_alpha = 0;
+    g_orb_draw_hook_id = op_func_after_ot3d_set(orb_death_mesh_draw_cb, 0, 0, 0);
+    effect_sound_seq_init(g_caster_sound_seq, res, g_caster_sound_cmds);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
 
-    t = effect_task_alloc(func_01B01D20);
+    t = effect_task_alloc(orb_death_spin_scale_task_thunk);
     t->group = 1;
     effect_task_enqueue(t);
 

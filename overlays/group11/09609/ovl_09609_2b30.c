@@ -12,8 +12,8 @@ typedef struct {
     float v;
 } SymTex;
 
-extern SymTex D_01B00A58[];
-extern Oef2Hdr D_01C03DD0;
+extern SymTex g_reel_symbol_texs[];
+extern Oef2Hdr g_tex_se_oef2_data;
 
 
 void reels_slot_draw_symbol(s32 sym, s32 x, s32 y16, s32 w, s32 h, s32 rgb, s32 alpha) {
@@ -27,7 +27,7 @@ void reels_slot_draw_symbol(s32 sym, s32 x, s32 y16, s32 w, s32 h, s32 rgb, s32 
     func_002DA610(0, 0);
     ch = sceDmaGetChan(2);
 
-    t = &D_01B00A58[sym];
+    t = &g_reel_symbol_texs[sym];
     u0 = t->u;
     v0 = t->v;
     u1 = u0 + 0.5f;
@@ -57,7 +57,7 @@ void reels_slot_draw_symbol(s32 sym, s32 x, s32 y16, s32 w, s32 h, s32 rgb, s32 
     p->d[1] = 0x0005125125125126ULL;
     p++;
 
-    tex = (u64 *)op_oef2_a_get(&D_01C03DD0, 2, t->tex_idx);
+    tex = (u64 *)op_oef2_a_get(&g_tex_se_oef2_data, 2, t->tex_idx);
     p->d[0] = *tex;
     p++;
 

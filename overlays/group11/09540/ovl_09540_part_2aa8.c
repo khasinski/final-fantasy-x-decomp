@@ -2,25 +2,25 @@
 #include "ffx/particle_step.h"
 #include "ovl_globals.h"
 /* Overlay 09540: particle update and cleanup callbacks. */
-extern HeapMgr D_01B00AF8;
-extern int D_01B01EB4;
-extern char D_01B03428[];
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern char g_msg_s1_smk_vib_close[];
 void sceVu0MulMatrix(void *, void *, void *);
-int func_01B02FE0(char *, ...);
+int effect_debug_log(char *, ...);
 
 int kilika_port_smoke_vib_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00AF8;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int kilika_port_smoke_vib_close(Slot80 *p)
 {
-    func_01B02FE0(D_01B03428, D_01B01EB4);
-    g_PppCurrentHeapMgr = &D_01B00AF8;
+    effect_debug_log(g_msg_s1_smk_vib_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }

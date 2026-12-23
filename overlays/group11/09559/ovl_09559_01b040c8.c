@@ -1,8 +1,8 @@
 /* Overlay 09559: rank 505 CameraRoll dispatcher (0x01B040C8..0x01B04150). */
 #include "scene_camera.h"
 
-extern char D_01B0B4D0[];
-extern char D_01B0B6C8[];
+extern char g_kacam_file_name[];
+extern char g_msg_illegal_rot_camera_sts[];
 
 void effect_camera_roll_step_lerp(CameraRoll *, float *);
 void effect_camera_roll_step_table(CameraRoll *, float *);
@@ -20,8 +20,8 @@ void effect_camera_roll_step_checked(CameraRoll *a0, float *a1) {
             effect_camera_roll_step_table(a0, a1);
             break;
         default:
-            printf(D_01B0B6C8, a0->mode);
-            effect_debug_error_screen(14, D_01B0B4D0, 0x6BA);
+            printf(g_msg_illegal_rot_camera_sts, a0->mode);
+            effect_debug_error_screen(14, g_kacam_file_name, 0x6BA);
             break;
     }
 }

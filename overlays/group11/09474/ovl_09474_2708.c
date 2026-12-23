@@ -1,8 +1,8 @@
 #include "vu0.h"
 #include "common.h"
 
-extern u8 D_01B0A2F8[];
-extern u8 *D_01B0A480;
+extern u8 g_particle_mgr[];
+extern u8 *g_scene;
 
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
@@ -12,11 +12,11 @@ void yojimbo_summon_staff_burst_start(void)
 {
     float v0[4];
     float v1[4];
-    u8 *s0 = D_01B0A480;
+    u8 *s0 = g_scene;
     u8 *s2 = s0 + 0x720;
     u8 *s1;
 
-    particle_mgr_start(D_01B0A2F8, s2, 6, 0, 0, 0, 0.0075f);
+    particle_mgr_start(g_particle_mgr, s2, 6, 0, 0, 0, 0.0075f);
     s1 = s0 + 0x7F0;
     {
         u8 *src = s0 + 0xCD0;

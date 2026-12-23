@@ -35,8 +35,8 @@ typedef struct {
     float f08;       /* 0x08 */
 } ArgE068;
 
-extern u8 g_sym_0ab0[];
-extern void g_fn_18f0(void *);
+extern u8 g_root_mat[];
+extern void EgoChr_get_btl_pos_thunk(void *);
 
 void EgoTgts_start_fall(ArgE068 *a0)
 {
@@ -53,12 +53,12 @@ void EgoTgts_start_fall(ArgE068 *a0)
 
         m[0] = it;
         m[1] = &it->f240;
-        g_fn_18f0(m);
+        EgoChr_get_btl_pos_thunk(m);
         it->f24C = 1.0f;
         f = frnd();
         it->f244 -= (f - 0.99f) * 300.0f + 100.0f;
         it->w218 += 0x8000;
-        it->p1CC = g_sym_0ab0;
+        it->p1CC = g_root_mat;
         it->w288 = (1 - (r & 2)) * (r & 0xFFF);
         it->h284 = 0;
         it->f280 = a0->f04;

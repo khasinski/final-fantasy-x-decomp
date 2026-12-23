@@ -3,7 +3,7 @@
 
 typedef struct P7Node {
     struct P7Node *prev;
-    /* DEBT(TYPE): union keeps alias set 0 so q->next store stays before D_01B07B18. */
+    /* DEBT(TYPE): union keeps alias set 0 so q->next store stays before g_task_free_ring. */
     union {
         struct P7Node *p;
         int i;
@@ -11,12 +11,12 @@ typedef struct P7Node {
     int data[5];
 } P7Node;
 
-extern P7Node D_01B05F10[256];
-extern int D_01B07B10;
-extern int D_01B07B14;
-extern P7Node *D_01B07B18;
-extern int D_01B07B1C;
-extern u16 D_01B07B20;
+extern P7Node g_task_pool[256];
+extern int g_task_list_head;
+extern int g_task_list_tail;
+extern P7Node *g_task_free_ring;
+extern int g_task_run_cursor;
+extern u16 g_task_free_count;
 
 void effect_task_pool_init(void)
 {
@@ -25,7 +25,7 @@ void effect_task_pool_init(void)
     int i;
     int n;
 
-    p = D_01B05F10;
+    p = g_task_pool;
     p->prev = p + 255;
     for (i = 0; i < 255; i++) {
         q = p + 1;
@@ -34,15 +34,15 @@ void effect_task_pool_init(void)
         p = q;
     }
     n = 256;
-    D_01B07B20 = n;
-    q->next.p = D_01B05F10;
-    D_01B07B18 = D_01B05F10;
-    D_01B07B10 = 0;
-    D_01B07B14 = 0;
-    D_01B07B1C = 0;
+    g_task_free_count = n;
+    q->next.p = g_task_pool;
+    g_task_free_ring = g_task_pool;
+    g_task_list_head = 0;
+    g_task_list_tail = 0;
+    g_task_run_cursor = 0;
 }
 
 u16 effect_task_pool_free_count(void)
 {
-    return D_01B07B20;
+    return g_task_free_count;
 }

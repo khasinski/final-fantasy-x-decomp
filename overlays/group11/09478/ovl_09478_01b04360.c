@@ -14,7 +14,7 @@ typedef Vec Matrix[4];
 extern void *sceDmaGetChan(int);
 extern void sceDmaSend(void *, void *);
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B167A0;
+extern struct Oef2Hdr g_effect_oef2_data;
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void vu0_project_points(Vec *, Vec *, int);
 
@@ -80,7 +80,7 @@ void zanmato_draw_blade_reflection(int unused, Entry *entry, Matrix normalMatrix
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(alpha << 7) / (int)color[2];
-    tex = *(u64 *)op_oef2_a_get(&D_01B167A0, 2, 5);
+    tex = *(u64 *)op_oef2_a_get(&g_effect_oef2_data, 2, 5);
 
     /* Prefill both scratchpad banks with 20 two-pass triangle packets. */
     for (; bank < 2; bank = next) {

@@ -19,26 +19,26 @@ typedef struct {
     u32 flags;
 } B40Struct;
 
-extern int D_01B00044;
-extern u32 D_01B00048;
-extern u32 D_01B0004C;
-extern u8 D_01B0F4D0[];
+extern int g_start_state;
+extern u32 g_ego_packet_ptr;
+extern u32 g_packet_buf_start;
+extern u8 g_particle_heap_mgr[];
 extern void *g_PppCurrentHeapMgr;
-extern B40Struct D_01B00B40;
-extern u8 D_01B00B54;
-extern u8 D_01B00930[];
-extern u8 D_01B00B58[];
-extern u8 D_01B00B78[];
-extern u32 D_01B005C8;
-extern int D_01B005CC;
-extern int D_01B005D0;
-extern Entry4790 *D_01B005D4;
-extern u8 D_01B0F4C0[];
-extern u32 D_01B00780;
+extern B40Struct g_task_tag;
+extern u8 g_ego_visit_mark;
+extern u8 g_root_mat[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
+extern u32 g_debug_edit_enabled;
+extern int g_debug_edit_part_count;
+extern int g_debug_edit_part_index;
+extern Entry4790 *g_debug_edit_parts;
+extern u8 g_debug_cursor_pos[];
+extern u32 g_effect_id;
 
 void ego_sync_camera_and_pause(void);
 void EgoTaskTag_run_tasks(void *);
-void func_01B0A738(void *);
+void EgoStdMat_visit_thunk(void *);
 void EgoCtrl_visit(void *);
 int effect_debug_pad_transform_ctrl(void *, void *, void *);
 void debug_draw_axis_cross(void);
@@ -53,49 +53,49 @@ int geosgano_collapse_update(void)
         void *p10;
     } arg;
 
-    if (D_01B00044 >= 4) {
-        g_PppCurrentHeapMgr = D_01B0F4D0;
-        D_01B00048 = D_01B0004C;
+    if (g_start_state >= 4) {
+        g_PppCurrentHeapMgr = g_particle_heap_mgr;
+        g_ego_packet_ptr = g_packet_buf_start;
         ego_sync_camera_and_pause();
-        D_01B00B54++;
-        arg.p10 = &D_01B00B40;
+        g_ego_visit_mark++;
+        arg.p10 = &g_task_tag;
         EgoTaskTag_run_tasks(&arg.p10);
-        arg.a = D_01B00930;
-        arg.b5 = D_01B00B54;
-        func_01B0A738(&arg);
-        arg.a = D_01B00B58;
-        arg.b5 = D_01B00B54;
+        arg.a = g_root_mat;
+        arg.b5 = g_ego_visit_mark;
+        EgoStdMat_visit_thunk(&arg);
+        arg.a = g_scene_root;
+        arg.b5 = g_ego_visit_mark;
         EgoCtrl_visit(&arg);
-        if (D_01B005C8 != 0) {
-            Node4790 *n = D_01B005D4[D_01B005D0].p50;
+        if (g_debug_edit_enabled != 0) {
+            Node4790 *n = g_debug_edit_parts[g_debug_edit_part_index].p50;
             int s2 = effect_debug_pad_transform_ctrl(n->p140 + 0x20, n->p148 + 0x20, n->p144 + 0x20);
-            arg.a = D_01B005D4[D_01B005D0].p50;
-            arg.b5 = D_01B00B54;
-            func_01B0A738(&arg);
-            *(u_long128 *)D_01B0F4C0 = *(u_long128 *)(D_01B005D4[D_01B005D0].p50->p140 + 0x20);
+            arg.a = g_debug_edit_parts[g_debug_edit_part_index].p50;
+            arg.b5 = g_ego_visit_mark;
+            EgoStdMat_visit_thunk(&arg);
+            *(u_long128 *)g_debug_cursor_pos = *(u_long128 *)(g_debug_edit_parts[g_debug_edit_part_index].p50->p140 + 0x20);
             debug_draw_axis_cross();
             if (s2 & 2) {
-                D_01B005D0++;
-                if (D_01B005D0 >= D_01B005CC) {
-                    D_01B005D0 = 0;
+                g_debug_edit_part_index++;
+                if (g_debug_edit_part_index >= g_debug_edit_part_count) {
+                    g_debug_edit_part_index = 0;
                 }
             } else if (s2 & 1) {
-                D_01B005D0--;
-                if (D_01B005D0 < 0) {
-                    D_01B005D0 = D_01B005CC - 1;
+                g_debug_edit_part_index--;
+                if (g_debug_edit_part_index < 0) {
+                    g_debug_edit_part_index = g_debug_edit_part_count - 1;
                 }
             }
         }
-        arg.a = D_01B00B78;
-        arg.b5 = D_01B00B54;
+        arg.a = g_effect_root;
+        arg.b5 = g_ego_visit_mark;
         EgoCtrl_visit(&arg);
-        if ((D_01B00B40.flags & 1) == 0) {
+        if ((g_task_tag.flags & 1) == 0) {
             return 0;
         }
-        if (*(u16 *)(D_01B00B78 + 0x18) != 0) {
+        if (*(u16 *)(g_effect_root + 0x18) != 0) {
             return 0;
         }
-        MsEffectTerminate(D_01B00780);
+        MsEffectTerminate(g_effect_id);
     }
     return 0;
 }

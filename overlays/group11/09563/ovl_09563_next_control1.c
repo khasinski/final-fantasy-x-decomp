@@ -1,17 +1,17 @@
 #include "scene_camera.h"
 
-extern int D_01B07018;
-extern SceneCamera D_01B07020[];
+extern int g_active_camera_index;
+extern SceneCamera g_scene_cameras[];
 
 int effect_camera_get_active_index(void)
 {
-    return D_01B07018;
+    return g_active_camera_index;
 }
 
 SceneCamera *scene_camera_get_slot(int i)
 {
     if (i == -1) {
-        i = D_01B07018;
+        i = g_active_camera_index;
     }
-    return &D_01B07020[i];
+    return &g_scene_cameras[i];
 }

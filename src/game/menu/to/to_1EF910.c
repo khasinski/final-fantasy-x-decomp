@@ -14,11 +14,9 @@ void TOInitScreen(void)
     g_TODmaChannel = sceDmaGetChan(1);
 }
 
-extern u32 *_to_pkt_buf __asm__("g_TOPktBuf");
-
 void TOOpenPktbuff(void)
 {
-    g_TOPktCursor = _to_pkt_buf;
+    g_TOPktCursor = g_TOPktBuf;
     GIF_CUR()->ul128 = 0;
     GIF_CUR()->ui32[0] = 0x70000000;
     GIF_NEXT();
@@ -28,7 +26,7 @@ void TOOpenPktbuff(void)
 
 void TOClosePktbuff(void)
 {
-    u32 *buf = _to_pkt_buf;
+    u32 *buf = g_TOPktBuf;
     int n = ((char *)g_TOPktCursor - (char *)buf) >> 4;
 
     buf[0] |= n - 1;
@@ -37,10 +35,10 @@ void TOClosePktbuff(void)
 
 void TODrawKick(void)
 {
-    if ((((char *)g_TOPktCursor - (char *)_to_pkt_buf) >> 4) >= 3) {
+    if ((((char *)g_TOPktCursor - (char *)g_TOPktBuf) >> 4) >= 3) {
         FlushCache(0);
         func_002DA610(0, 0);
-        sceDmaSend(g_TODmaChannel, _to_pkt_buf);
+        sceDmaSend(g_TODmaChannel, g_TOPktBuf);
         func_002DA610(0, 0);
     }
 }
@@ -68,7 +66,7 @@ void *TOGetFreeBuffAdrs(void)
 
 void TOSetPktBuffAdrs(sptr base, s32 off1, s32 off2)
 {
-    g_TOPktBuf = base;
+    g_TOPktBuf = (u32 *)base;
     g_TOPktBufEnd = base + off1;
     g_TOPktBuffKickLimit = base + off2;
 }

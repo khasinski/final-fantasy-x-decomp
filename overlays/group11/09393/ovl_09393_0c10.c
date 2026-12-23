@@ -14,16 +14,16 @@ typedef struct Cfg09393_09393_0c10 {
     void *chrs[3];
 } Cfg09393_09393_0c10;
 
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00678[];
-extern Cfg09393_09393_0c10 D_01B00740;
-extern P8PppMgr D_01B07AE8;
-extern int D_01B07B28;
-extern void *D_01B07B2C;
-extern EffectScript D_01B07B30;
-extern void *D_01B07C10;
-extern Oef2Hdr D_01B0DB50;
-extern u8 D_01B93700[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern Cfg09393_09393_0c10 g_targets;
+extern P8PppMgr g_particle_mgr;
+extern int g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern void *g_scene_work;
+extern Oef2Hdr g_effect_oef2_data;
+extern u8 g_work_mem[];
 
 
 void hellbiter_script_task(void *a0);
@@ -49,24 +49,24 @@ int hellbiter_load_head_chr_poll(void)
 
 int hellbiter_scene_init(void)
 {
-    Cfg09393_09393_0c10 *p = &D_01B00740;
-    u8 *buf = D_01B93700;
+    Cfg09393_09393_0c10 *p = &g_targets;
+    u8 *buf = g_work_mem;
     P8PppMgr *mgr;
     int i;
     u8 *t;
 
-    D_01B07B28 = 0;
-    D_01B07B2C = buf + 0x40000;
-    D_01B07C10 = buf + 0x140000;
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = buf + 0x40000;
+    g_scene_work = buf + 0x140000;
     for (i = p->count - 1; i >= 0; i--) {
         p->ids[i + 3] = p->ids[i];
     }
     p->count += 3;
-    mgr = &D_01B07AE8;
-    mgr->cfg = op_oef2_a_get(&D_01B0DB50, 8, 0);
-    particle_mgr_init(mgr, D_01B00040, buf, 0x40000);
+    mgr = &g_particle_mgr;
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, buf, 0x40000);
     hellbiter_work_init();
-    effect_script_start(&D_01B07B30, D_01B00678);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(hellbiter_script_task);
     t[0x18] = 1;

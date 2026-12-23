@@ -17,11 +17,11 @@ typedef struct EgoFlash {
     u16 f5c;             /* 92 */
     u16 f5e;             /* 94 */
 } EgoFlash;
-extern EgoClass g_ovl_vtbl; /* EgoFlash */
+extern EgoClass g_ego_flash_class; /* EgoFlash */
 void EgoFlash_init(EgoFlash **arg) {
     EgoFlash *a0 = arg[0];
     EgoFlash *a1 = arg[1];
-    a0->klass = &g_ovl_vtbl;
+    a0->klass = &g_ego_flash_class;
     a0->f1a = 255;
     a0->last = a0;
     a0->first = a0;

@@ -1,9 +1,9 @@
-    switch (D_01B0A988->emitter.phase) {
+    switch (g_scene_work->emitter.phase) {
     case 0:
-        func_01B02200();
+        hellfire_slab_emitter_hold_step();
         break;
     case 1:
-        func_01B02758();
+        hellfire_slab_emitter_throw_step();
         break;
     case 2:
         hellfire_debris_particle_step();

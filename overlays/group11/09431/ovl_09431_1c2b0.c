@@ -17,7 +17,7 @@ again:
         if (w->wait > 0) {
             break;
         }
-        ego_se_init(&w->se, &D_01B00B08, &D_01B008E0, &D_01B00850, D_01B00640, 1);
+        ego_se_init(&w->se, &g_scene_root, &g_root_mat, &g_root_pos, g_effect_oef2, 1);
         w->se.flags |= 6;
         ego_se_start(&w->se, 0);
         w->state = 10;

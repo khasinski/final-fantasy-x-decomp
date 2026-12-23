@@ -124,7 +124,7 @@ extern char g_TOBtlGilInputFmt[];
 int MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
 void TkMn2MainStatusPlayerStatus(int a, int b, int c, int d);
 s16 TkMn2GetStatusBG(void);
-void TkMn2DrawStatusBG(int a, int b);
+int TkMn2DrawStatusBG(int a, int b);
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int a, int b, int c, int d);
 void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1);
 extern s16 g_TOMesBoxW;

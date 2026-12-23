@@ -5,8 +5,8 @@
 #include "ovl_resident.h"
 typedef unsigned long u64;
 
-extern s32 D_01B09068;
-extern s32 D_01B09074;
+extern s32 g_limit_fade_timer;
+extern s32 g_framebuffer_captured;
 extern Qword g_GsEnvTestEntry;
 
 extern void effect_framebuffer_capture(void);
@@ -19,10 +19,10 @@ void effect_limit_overlay_draw(void) {
     s32 a;
     s32 x0, x1, y0;
 
-    if (D_01B09074 == 0) {
+    if (g_framebuffer_captured == 0) {
         effect_framebuffer_capture();
         Sg_SetPause(1);
-        D_01B09074 = 1;
+        g_framebuffer_captured = 1;
     }
 
     effect_framebuffer_restore();
@@ -52,7 +52,7 @@ void effect_limit_overlay_draw(void) {
 
     {
         s32 d = 10;
-        a = ((d - D_01B09068) * 64) / d;
+        a = ((d - g_limit_fade_timer) * 64) / d;
     }
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -94,7 +94,7 @@ void effect_limit_overlay_draw(void) {
 
     {
         s32 d = 10;
-        a = ((d - D_01B09068) * 128) / d;
+        a = ((d - g_limit_fade_timer) * 128) / d;
     }
     p = (Qword *)0x70000000;
     p->q = 0;

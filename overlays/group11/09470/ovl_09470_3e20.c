@@ -1,68 +1,57 @@
-#include "common.h"
+#include "ego_init.h"
+#include "p6_short_visit.h"
 
 #include "ovl_resident.h"
-#include "externs.h"
-typedef struct {
-    void *p00;
-    u8 pad04;
-    u8 b05;
-} CallArg0;
 
-typedef struct {
-    void *p00;
-} CallArg1;
-
-typedef struct {
-    u8 pad00[0x10];
-    u32 w10;
-} Obj880;
-
-typedef struct {
-    u8 pad00[0x18];
-    u16 h18;
-} Obj8B8;
+struct HeapMgr;
 
 extern void ego_sync_camera_and_pause(void);
-extern void EgoTaskTag_run_tasks(CallArg1 *);
-extern void func_1B0BD20(CallArg0 *);
-extern void EgoCtrl_visit(CallArg0 *);
+extern void EgoTaskTag_run_tasks(EgoTaskTag **);
+extern void EgoCtrl_visit(EgoShortVisit *);
 
-extern s32 D_01B00044;
-extern u32 D_01B00048;
-extern u32 D_01B0004C;
-extern void *g_PppCurrentHeapMgr;
-extern u8 D_01B101A0;
-extern Obj880 D_01B00880;
-extern u8 D_01B00894;
-extern Obj8B8 D_01B008B8;
-extern u32 D_01B004B4;
+extern s32 g_start_state;
+extern u32 g_ego_packet_ptr;
+extern u32 g_packet_buf_start;
+extern u32 g_effect_id;                      /* key of the effect */
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern u8 g_ego_visit_mark;                       /* mark of the current visit */
+extern EgoNode g_scene_root;                  /* transforms */
+extern EgoNode g_effect_root;                  /* what is drawn */
+extern struct HeapMgr g_particle_heap_mgr;
+extern struct HeapMgr *g_PppCurrentHeapMgr;
 
+static __inline__ void ego_task_tag_run_tasks(EgoTaskTag *tag)
+{
+    EgoTaskTag *m = tag;
+    EgoTaskTag_run_tasks(&m);
+}
+
+static __inline__ void ego_ctrl_visit(EgoNode *node, u8 mark)
+{
+    EgoShortVisit m;
+    m.cur = node;
+    m.mark = mark;
+    EgoCtrl_visit(&m);
+}
+
+/* One frame of the effect; it ends when no task and no drawn object is left. */
 s32 vitality_update(void)
 {
-    CallArg0 c0;
-    CallArg1 c1;
-
     func_002B37A0();
-    if (D_01B00044 < 4) {
+    if (g_start_state < 4) {
         return 0;
     }
-    g_PppCurrentHeapMgr = &D_01B101A0;
-    D_01B00048 = D_01B0004C;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    g_ego_packet_ptr = g_packet_buf_start;
     ego_sync_camera_and_pause();
-    D_01B00894++;
-    c1.p00 = &D_01B00880;
-    EgoTaskTag_run_tasks(&c1);
-    c0.p00 = &D_01B00670;
-    c0.b05 = D_01B00894;
-    func_1B0BD20(&c0);
-    c0.p00 = &D_01B00898;
-    c0.b05 = D_01B00894;
-    EgoCtrl_visit(&c0);
-    c0.p00 = &D_01B008B8;
-    c0.b05 = D_01B00894;
-    EgoCtrl_visit(&c0);
-    if ((D_01B00880.w10 & 1) && D_01B008B8.h18 == 0) {
-        MsEffectTerminate(D_01B004B4);
+    g_ego_visit_mark++;
+    ego_task_tag_run_tasks(&g_task_tag);
+    ego_std_mat_visit(&g_root_mat, g_ego_visit_mark);
+    ego_ctrl_visit(&g_scene_root, g_ego_visit_mark);
+    ego_ctrl_visit(&g_effect_root, g_ego_visit_mark);
+    if ((g_task_tag.flags & 1) && g_effect_root.count == 0) {
+        MsEffectTerminate(g_effect_id);
     }
     return 0;
 }

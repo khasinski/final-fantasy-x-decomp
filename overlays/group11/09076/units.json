@@ -236,10 +236,10 @@
     "syms": {
       "effect_task_pop_child": "0x01B03648",
       "g_cnt": "0x01B060A0",
-      "g_ovl_cur_609c": "0x01B0609C",
-      "g_ovl_free_6098": "0x01B06098",
-      "g_ovl_head_6090": "0x01B06090",
-      "g_ovl_tail_6094": "0x01B06094"
+      "g_task_run_cursor": "0x01B0609C",
+      "g_task_free_ring": "0x01B06098",
+      "g_task_list_head": "0x01B06090",
+      "g_task_list_tail": "0x01B06094"
     },
     "cflags": [
       "-O2"
@@ -252,10 +252,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03FF0",
           "g_cnt": "0x01B07B20",
-          "g_ovl_cur_609c": "0x01B07B1C",
-          "g_ovl_free_6098": "0x01B07B18",
-          "g_ovl_head_6090": "0x01B07B10",
-          "g_ovl_tail_6094": "0x01B07B14"
+          "g_task_run_cursor": "0x01B07B1C",
+          "g_task_free_ring": "0x01B07B18",
+          "g_task_list_head": "0x01B07B10",
+          "g_task_list_tail": "0x01B07B14"
         }
       },
       {
@@ -265,10 +265,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03598",
           "g_cnt": "0x01B06840",
-          "g_ovl_cur_609c": "0x01B0683C",
-          "g_ovl_free_6098": "0x01B06838",
-          "g_ovl_head_6090": "0x01B06830",
-          "g_ovl_tail_6094": "0x01B06834"
+          "g_task_run_cursor": "0x01B0683C",
+          "g_task_free_ring": "0x01B06838",
+          "g_task_list_head": "0x01B06830",
+          "g_task_list_tail": "0x01B06834"
         }
       },
       {
@@ -278,10 +278,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03700",
           "g_cnt": "0x01B069B0",
-          "g_ovl_cur_609c": "0x01B069AC",
-          "g_ovl_free_6098": "0x01B069A8",
-          "g_ovl_head_6090": "0x01B069A0",
-          "g_ovl_tail_6094": "0x01B069A4"
+          "g_task_run_cursor": "0x01B069AC",
+          "g_task_free_ring": "0x01B069A8",
+          "g_task_list_head": "0x01B069A0",
+          "g_task_list_tail": "0x01B069A4"
         }
       },
       {
@@ -291,10 +291,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04288",
           "g_cnt": "0x01B08250",
-          "g_ovl_cur_609c": "0x01B0824C",
-          "g_ovl_free_6098": "0x01B08248",
-          "g_ovl_head_6090": "0x01B08240",
-          "g_ovl_tail_6094": "0x01B08244"
+          "g_task_run_cursor": "0x01B0824C",
+          "g_task_free_ring": "0x01B08248",
+          "g_task_list_head": "0x01B08240",
+          "g_task_list_tail": "0x01B08244"
         }
       },
       {
@@ -304,10 +304,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04150",
           "g_cnt": "0x01B08130",
-          "g_ovl_cur_609c": "0x01B0812C",
-          "g_ovl_free_6098": "0x01B08128",
-          "g_ovl_head_6090": "0x01B08120",
-          "g_ovl_tail_6094": "0x01B08124"
+          "g_task_run_cursor": "0x01B0812C",
+          "g_task_free_ring": "0x01B08128",
+          "g_task_list_head": "0x01B08120",
+          "g_task_list_tail": "0x01B08124"
         }
       },
       {
@@ -317,10 +317,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03648",
           "g_cnt": "0x01B060A0",
-          "g_ovl_cur_609c": "0x01B0609C",
-          "g_ovl_free_6098": "0x01B06098",
-          "g_ovl_head_6090": "0x01B06090",
-          "g_ovl_tail_6094": "0x01B06094"
+          "g_task_run_cursor": "0x01B0609C",
+          "g_task_free_ring": "0x01B06098",
+          "g_task_list_head": "0x01B06090",
+          "g_task_list_tail": "0x01B06094"
         }
       },
       {
@@ -330,10 +330,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035F8",
           "g_cnt": "0x01B06050",
-          "g_ovl_cur_609c": "0x01B0604C",
-          "g_ovl_free_6098": "0x01B06048",
-          "g_ovl_head_6090": "0x01B06040",
-          "g_ovl_tail_6094": "0x01B06044"
+          "g_task_run_cursor": "0x01B0604C",
+          "g_task_free_ring": "0x01B06048",
+          "g_task_list_head": "0x01B06040",
+          "g_task_list_tail": "0x01B06044"
         }
       },
       {
@@ -343,10 +343,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B01FA0",
           "g_cnt": "0x01B049F0",
-          "g_ovl_cur_609c": "0x01B049EC",
-          "g_ovl_free_6098": "0x01B049E8",
-          "g_ovl_head_6090": "0x01B049E0",
-          "g_ovl_tail_6094": "0x01B049E4"
+          "g_task_run_cursor": "0x01B049EC",
+          "g_task_free_ring": "0x01B049E8",
+          "g_task_list_head": "0x01B049E0",
+          "g_task_list_tail": "0x01B049E4"
         }
       },
       {
@@ -356,10 +356,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035F8",
           "g_cnt": "0x01B06050",
-          "g_ovl_cur_609c": "0x01B0604C",
-          "g_ovl_free_6098": "0x01B06048",
-          "g_ovl_head_6090": "0x01B06040",
-          "g_ovl_tail_6094": "0x01B06044"
+          "g_task_run_cursor": "0x01B0604C",
+          "g_task_free_ring": "0x01B06048",
+          "g_task_list_head": "0x01B06040",
+          "g_task_list_tail": "0x01B06044"
         }
       },
       {
@@ -369,10 +369,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035F8",
           "g_cnt": "0x01B06050",
-          "g_ovl_cur_609c": "0x01B0604C",
-          "g_ovl_free_6098": "0x01B06048",
-          "g_ovl_head_6090": "0x01B06040",
-          "g_ovl_tail_6094": "0x01B06044"
+          "g_task_run_cursor": "0x01B0604C",
+          "g_task_free_ring": "0x01B06048",
+          "g_task_list_head": "0x01B06040",
+          "g_task_list_tail": "0x01B06044"
         }
       },
       {
@@ -382,10 +382,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035F8",
           "g_cnt": "0x01B06050",
-          "g_ovl_cur_609c": "0x01B0604C",
-          "g_ovl_free_6098": "0x01B06048",
-          "g_ovl_head_6090": "0x01B06040",
-          "g_ovl_tail_6094": "0x01B06044"
+          "g_task_run_cursor": "0x01B0604C",
+          "g_task_free_ring": "0x01B06048",
+          "g_task_list_head": "0x01B06040",
+          "g_task_list_tail": "0x01B06044"
         }
       },
       {
@@ -395,10 +395,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04560",
           "g_cnt": "0x01B07220",
-          "g_ovl_cur_609c": "0x01B0721C",
-          "g_ovl_free_6098": "0x01B07218",
-          "g_ovl_head_6090": "0x01B07210",
-          "g_ovl_tail_6094": "0x01B07214"
+          "g_task_run_cursor": "0x01B0721C",
+          "g_task_free_ring": "0x01B07218",
+          "g_task_list_head": "0x01B07210",
+          "g_task_list_tail": "0x01B07214"
         }
       },
       {
@@ -408,10 +408,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03738",
           "g_cnt": "0x01B07190",
-          "g_ovl_cur_609c": "0x01B0718C",
-          "g_ovl_free_6098": "0x01B07188",
-          "g_ovl_head_6090": "0x01B07180",
-          "g_ovl_tail_6094": "0x01B07184"
+          "g_task_run_cursor": "0x01B0718C",
+          "g_task_free_ring": "0x01B07188",
+          "g_task_list_head": "0x01B07180",
+          "g_task_list_tail": "0x01B07184"
         }
       },
       {
@@ -421,10 +421,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03860",
           "g_cnt": "0x01B063F0",
-          "g_ovl_cur_609c": "0x01B063EC",
-          "g_ovl_free_6098": "0x01B063E8",
-          "g_ovl_head_6090": "0x01B063E0",
-          "g_ovl_tail_6094": "0x01B063E4"
+          "g_task_run_cursor": "0x01B063EC",
+          "g_task_free_ring": "0x01B063E8",
+          "g_task_list_head": "0x01B063E0",
+          "g_task_list_tail": "0x01B063E4"
         }
       },
       {
@@ -434,10 +434,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03DB8",
           "g_cnt": "0x01B079C0",
-          "g_ovl_cur_609c": "0x01B079BC",
-          "g_ovl_free_6098": "0x01B079B8",
-          "g_ovl_head_6090": "0x01B079B0",
-          "g_ovl_tail_6094": "0x01B079B4"
+          "g_task_run_cursor": "0x01B079BC",
+          "g_task_free_ring": "0x01B079B8",
+          "g_task_list_head": "0x01B079B0",
+          "g_task_list_tail": "0x01B079B4"
         }
       },
       {
@@ -447,10 +447,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B044A0",
           "g_cnt": "0x01B07150",
-          "g_ovl_cur_609c": "0x01B0714C",
-          "g_ovl_free_6098": "0x01B07148",
-          "g_ovl_head_6090": "0x01B07140",
-          "g_ovl_tail_6094": "0x01B07144"
+          "g_task_run_cursor": "0x01B0714C",
+          "g_task_free_ring": "0x01B07148",
+          "g_task_list_head": "0x01B07140",
+          "g_task_list_tail": "0x01B07144"
         }
       },
       {
@@ -460,10 +460,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03620",
           "g_cnt": "0x01B07060",
-          "g_ovl_cur_609c": "0x01B0705C",
-          "g_ovl_free_6098": "0x01B07058",
-          "g_ovl_head_6090": "0x01B07050",
-          "g_ovl_tail_6094": "0x01B07054"
+          "g_task_run_cursor": "0x01B0705C",
+          "g_task_free_ring": "0x01B07058",
+          "g_task_list_head": "0x01B07050",
+          "g_task_list_tail": "0x01B07054"
         }
       },
       {
@@ -473,10 +473,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03C88",
           "g_cnt": "0x01B07890",
-          "g_ovl_cur_609c": "0x01B0788C",
-          "g_ovl_free_6098": "0x01B07888",
-          "g_ovl_head_6090": "0x01B07880",
-          "g_ovl_tail_6094": "0x01B07884"
+          "g_task_run_cursor": "0x01B0788C",
+          "g_task_free_ring": "0x01B07888",
+          "g_task_list_head": "0x01B07880",
+          "g_task_list_tail": "0x01B07884"
         }
       },
       {
@@ -486,10 +486,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04500",
           "g_cnt": "0x01B08CB0",
-          "g_ovl_cur_609c": "0x01B08CAC",
-          "g_ovl_free_6098": "0x01B08CA8",
-          "g_ovl_head_6090": "0x01B08CA0",
-          "g_ovl_tail_6094": "0x01B08CA4"
+          "g_task_run_cursor": "0x01B08CAC",
+          "g_task_free_ring": "0x01B08CA8",
+          "g_task_list_head": "0x01B08CA0",
+          "g_task_list_tail": "0x01B08CA4"
         }
       },
       {
@@ -499,10 +499,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035A0",
           "g_cnt": "0x01B06850",
-          "g_ovl_cur_609c": "0x01B0684C",
-          "g_ovl_free_6098": "0x01B06848",
-          "g_ovl_head_6090": "0x01B06840",
-          "g_ovl_tail_6094": "0x01B06844"
+          "g_task_run_cursor": "0x01B0684C",
+          "g_task_free_ring": "0x01B06848",
+          "g_task_list_head": "0x01B06840",
+          "g_task_list_tail": "0x01B06844"
         }
       },
       {
@@ -512,10 +512,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B038A8",
           "g_cnt": "0x01B07110",
-          "g_ovl_cur_609c": "0x01B0710C",
-          "g_ovl_free_6098": "0x01B07108",
-          "g_ovl_head_6090": "0x01B07100",
-          "g_ovl_tail_6094": "0x01B07104"
+          "g_task_run_cursor": "0x01B0710C",
+          "g_task_free_ring": "0x01B07108",
+          "g_task_list_head": "0x01B07100",
+          "g_task_list_tail": "0x01B07104"
         }
       },
       {
@@ -525,10 +525,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03768",
           "g_cnt": "0x01B06D70",
-          "g_ovl_cur_609c": "0x01B06D6C",
-          "g_ovl_free_6098": "0x01B06D68",
-          "g_ovl_head_6090": "0x01B06D60",
-          "g_ovl_tail_6094": "0x01B06D64"
+          "g_task_run_cursor": "0x01B06D6C",
+          "g_task_free_ring": "0x01B06D68",
+          "g_task_list_head": "0x01B06D60",
+          "g_task_list_tail": "0x01B06D64"
         }
       },
       {
@@ -538,10 +538,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A30",
           "g_cnt": "0x01B072A0",
-          "g_ovl_cur_609c": "0x01B0729C",
-          "g_ovl_free_6098": "0x01B07298",
-          "g_ovl_head_6090": "0x01B07290",
-          "g_ovl_tail_6094": "0x01B07294"
+          "g_task_run_cursor": "0x01B0729C",
+          "g_task_free_ring": "0x01B07298",
+          "g_task_list_head": "0x01B07290",
+          "g_task_list_tail": "0x01B07294"
         }
       },
       {
@@ -551,10 +551,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03838",
           "g_cnt": "0x01B06E40",
-          "g_ovl_cur_609c": "0x01B06E3C",
-          "g_ovl_free_6098": "0x01B06E38",
-          "g_ovl_head_6090": "0x01B06E30",
-          "g_ovl_tail_6094": "0x01B06E34"
+          "g_task_run_cursor": "0x01B06E3C",
+          "g_task_free_ring": "0x01B06E38",
+          "g_task_list_head": "0x01B06E30",
+          "g_task_list_tail": "0x01B06E34"
         }
       },
       {
@@ -564,10 +564,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03728",
           "g_cnt": "0x01B06720",
-          "g_ovl_cur_609c": "0x01B0671C",
-          "g_ovl_free_6098": "0x01B06718",
-          "g_ovl_head_6090": "0x01B06710",
-          "g_ovl_tail_6094": "0x01B06714"
+          "g_task_run_cursor": "0x01B0671C",
+          "g_task_free_ring": "0x01B06718",
+          "g_task_list_head": "0x01B06710",
+          "g_task_list_tail": "0x01B06714"
         }
       },
       {
@@ -577,10 +577,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03638",
           "g_cnt": "0x01B06500",
-          "g_ovl_cur_609c": "0x01B064FC",
-          "g_ovl_free_6098": "0x01B064F8",
-          "g_ovl_head_6090": "0x01B064F0",
-          "g_ovl_tail_6094": "0x01B064F4"
+          "g_task_run_cursor": "0x01B064FC",
+          "g_task_free_ring": "0x01B064F8",
+          "g_task_list_head": "0x01B064F0",
+          "g_task_list_tail": "0x01B064F4"
         }
       },
       {
@@ -590,10 +590,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A58",
           "g_cnt": "0x01B068E0",
-          "g_ovl_cur_609c": "0x01B068DC",
-          "g_ovl_free_6098": "0x01B068D8",
-          "g_ovl_head_6090": "0x01B068D0",
-          "g_ovl_tail_6094": "0x01B068D4"
+          "g_task_run_cursor": "0x01B068DC",
+          "g_task_free_ring": "0x01B068D8",
+          "g_task_list_head": "0x01B068D0",
+          "g_task_list_tail": "0x01B068D4"
         }
       },
       {
@@ -603,10 +603,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03900",
           "g_cnt": "0x01B06790",
-          "g_ovl_cur_609c": "0x01B0678C",
-          "g_ovl_free_6098": "0x01B06788",
-          "g_ovl_head_6090": "0x01B06780",
-          "g_ovl_tail_6094": "0x01B06784"
+          "g_task_run_cursor": "0x01B0678C",
+          "g_task_free_ring": "0x01B06788",
+          "g_task_list_head": "0x01B06780",
+          "g_task_list_tail": "0x01B06784"
         }
       },
       {
@@ -616,10 +616,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03890",
           "g_cnt": "0x01B065F0",
-          "g_ovl_cur_609c": "0x01B065EC",
-          "g_ovl_free_6098": "0x01B065E8",
-          "g_ovl_head_6090": "0x01B065E0",
-          "g_ovl_tail_6094": "0x01B065E4"
+          "g_task_run_cursor": "0x01B065EC",
+          "g_task_free_ring": "0x01B065E8",
+          "g_task_list_head": "0x01B065E0",
+          "g_task_list_tail": "0x01B065E4"
         }
       },
       {
@@ -629,10 +629,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03800",
           "g_cnt": "0x01B06560",
-          "g_ovl_cur_609c": "0x01B0655C",
-          "g_ovl_free_6098": "0x01B06558",
-          "g_ovl_head_6090": "0x01B06550",
-          "g_ovl_tail_6094": "0x01B06554"
+          "g_task_run_cursor": "0x01B0655C",
+          "g_task_free_ring": "0x01B06558",
+          "g_task_list_head": "0x01B06550",
+          "g_task_list_tail": "0x01B06554"
         }
       },
       {
@@ -642,10 +642,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035B8",
           "g_cnt": "0x01B06860",
-          "g_ovl_cur_609c": "0x01B0685C",
-          "g_ovl_free_6098": "0x01B06858",
-          "g_ovl_head_6090": "0x01B06850",
-          "g_ovl_tail_6094": "0x01B06854"
+          "g_task_run_cursor": "0x01B0685C",
+          "g_task_free_ring": "0x01B06858",
+          "g_task_list_head": "0x01B06850",
+          "g_task_list_tail": "0x01B06854"
         }
       },
       {
@@ -655,10 +655,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03650",
           "g_cnt": "0x01B06C00",
-          "g_ovl_cur_609c": "0x01B06BFC",
-          "g_ovl_free_6098": "0x01B06BF8",
-          "g_ovl_head_6090": "0x01B06BF0",
-          "g_ovl_tail_6094": "0x01B06BF4"
+          "g_task_run_cursor": "0x01B06BFC",
+          "g_task_free_ring": "0x01B06BF8",
+          "g_task_list_head": "0x01B06BF0",
+          "g_task_list_tail": "0x01B06BF4"
         }
       },
       {
@@ -668,10 +668,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03718",
           "g_cnt": "0x01B06CC0",
-          "g_ovl_cur_609c": "0x01B06CBC",
-          "g_ovl_free_6098": "0x01B06CB8",
-          "g_ovl_head_6090": "0x01B06CB0",
-          "g_ovl_tail_6094": "0x01B06CB4"
+          "g_task_run_cursor": "0x01B06CBC",
+          "g_task_free_ring": "0x01B06CB8",
+          "g_task_list_head": "0x01B06CB0",
+          "g_task_list_tail": "0x01B06CB4"
         }
       },
       {
@@ -681,10 +681,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03768",
           "g_cnt": "0x01B07390",
-          "g_ovl_cur_609c": "0x01B0738C",
-          "g_ovl_free_6098": "0x01B07388",
-          "g_ovl_head_6090": "0x01B07380",
-          "g_ovl_tail_6094": "0x01B07384"
+          "g_task_run_cursor": "0x01B0738C",
+          "g_task_free_ring": "0x01B07388",
+          "g_task_list_head": "0x01B07380",
+          "g_task_list_tail": "0x01B07384"
         }
       },
       {
@@ -694,10 +694,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03768",
           "g_cnt": "0x01B07390",
-          "g_ovl_cur_609c": "0x01B0738C",
-          "g_ovl_free_6098": "0x01B07388",
-          "g_ovl_head_6090": "0x01B07380",
-          "g_ovl_tail_6094": "0x01B07384"
+          "g_task_run_cursor": "0x01B0738C",
+          "g_task_free_ring": "0x01B07388",
+          "g_task_list_head": "0x01B07380",
+          "g_task_list_tail": "0x01B07384"
         }
       },
       {
@@ -707,10 +707,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B038B0",
           "g_cnt": "0x01B077E0",
-          "g_ovl_cur_609c": "0x01B077DC",
-          "g_ovl_free_6098": "0x01B077D8",
-          "g_ovl_head_6090": "0x01B077D0",
-          "g_ovl_tail_6094": "0x01B077D4"
+          "g_task_run_cursor": "0x01B077DC",
+          "g_task_free_ring": "0x01B077D8",
+          "g_task_list_head": "0x01B077D0",
+          "g_task_list_tail": "0x01B077D4"
         }
       },
       {
@@ -720,10 +720,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03888",
           "g_cnt": "0x01B077B0",
-          "g_ovl_cur_609c": "0x01B077AC",
-          "g_ovl_free_6098": "0x01B077A8",
-          "g_ovl_head_6090": "0x01B077A0",
-          "g_ovl_tail_6094": "0x01B077A4"
+          "g_task_run_cursor": "0x01B077AC",
+          "g_task_free_ring": "0x01B077A8",
+          "g_task_list_head": "0x01B077A0",
+          "g_task_list_tail": "0x01B077A4"
         }
       },
       {
@@ -733,10 +733,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03820",
           "g_cnt": "0x01B06DD0",
-          "g_ovl_cur_609c": "0x01B06DCC",
-          "g_ovl_free_6098": "0x01B06DC8",
-          "g_ovl_head_6090": "0x01B06DC0",
-          "g_ovl_tail_6094": "0x01B06DC4"
+          "g_task_run_cursor": "0x01B06DCC",
+          "g_task_free_ring": "0x01B06DC8",
+          "g_task_list_head": "0x01B06DC0",
+          "g_task_list_tail": "0x01B06DC4"
         }
       },
       {
@@ -746,10 +746,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B037E0",
           "g_cnt": "0x01B06D90",
-          "g_ovl_cur_609c": "0x01B06D8C",
-          "g_ovl_free_6098": "0x01B06D88",
-          "g_ovl_head_6090": "0x01B06D80",
-          "g_ovl_tail_6094": "0x01B06D84"
+          "g_task_run_cursor": "0x01B06D8C",
+          "g_task_free_ring": "0x01B06D88",
+          "g_task_list_head": "0x01B06D80",
+          "g_task_list_tail": "0x01B06D84"
         }
       },
       {
@@ -759,10 +759,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03850",
           "g_cnt": "0x01B06E00",
-          "g_ovl_cur_609c": "0x01B06DFC",
-          "g_ovl_free_6098": "0x01B06DF8",
-          "g_ovl_head_6090": "0x01B06DF0",
-          "g_ovl_tail_6094": "0x01B06DF4"
+          "g_task_run_cursor": "0x01B06DFC",
+          "g_task_free_ring": "0x01B06DF8",
+          "g_task_list_head": "0x01B06DF0",
+          "g_task_list_tail": "0x01B06DF4"
         }
       },
       {
@@ -772,10 +772,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03670",
           "g_cnt": "0x01B06C20",
-          "g_ovl_cur_609c": "0x01B06C1C",
-          "g_ovl_free_6098": "0x01B06C18",
-          "g_ovl_head_6090": "0x01B06C10",
-          "g_ovl_tail_6094": "0x01B06C14"
+          "g_task_run_cursor": "0x01B06C1C",
+          "g_task_free_ring": "0x01B06C18",
+          "g_task_list_head": "0x01B06C10",
+          "g_task_list_tail": "0x01B06C14"
         }
       },
       {
@@ -785,10 +785,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B036E0",
           "g_cnt": "0x01B06C90",
-          "g_ovl_cur_609c": "0x01B06C8C",
-          "g_ovl_free_6098": "0x01B06C88",
-          "g_ovl_head_6090": "0x01B06C80",
-          "g_ovl_tail_6094": "0x01B06C84"
+          "g_task_run_cursor": "0x01B06C8C",
+          "g_task_free_ring": "0x01B06C88",
+          "g_task_list_head": "0x01B06C80",
+          "g_task_list_tail": "0x01B06C84"
         }
       },
       {
@@ -798,10 +798,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03FA8",
           "g_cnt": "0x01B080E0",
-          "g_ovl_cur_609c": "0x01B080DC",
-          "g_ovl_free_6098": "0x01B080D8",
-          "g_ovl_head_6090": "0x01B080D0",
-          "g_ovl_tail_6094": "0x01B080D4"
+          "g_task_run_cursor": "0x01B080DC",
+          "g_task_free_ring": "0x01B080D8",
+          "g_task_list_head": "0x01B080D0",
+          "g_task_list_tail": "0x01B080D4"
         }
       },
       {
@@ -811,10 +811,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03FC8",
           "g_cnt": "0x01B08100",
-          "g_ovl_cur_609c": "0x01B080FC",
-          "g_ovl_free_6098": "0x01B080F8",
-          "g_ovl_head_6090": "0x01B080F0",
-          "g_ovl_tail_6094": "0x01B080F4"
+          "g_task_run_cursor": "0x01B080FC",
+          "g_task_free_ring": "0x01B080F8",
+          "g_task_list_head": "0x01B080F0",
+          "g_task_list_tail": "0x01B080F4"
         }
       },
       {
@@ -824,10 +824,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04028",
           "g_cnt": "0x01B08160",
-          "g_ovl_cur_609c": "0x01B0815C",
-          "g_ovl_free_6098": "0x01B08158",
-          "g_ovl_head_6090": "0x01B08150",
-          "g_ovl_tail_6094": "0x01B08154"
+          "g_task_run_cursor": "0x01B0815C",
+          "g_task_free_ring": "0x01B08158",
+          "g_task_list_head": "0x01B08150",
+          "g_task_list_tail": "0x01B08154"
         }
       },
       {
@@ -837,10 +837,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04068",
           "g_cnt": "0x01B081A0",
-          "g_ovl_cur_609c": "0x01B0819C",
-          "g_ovl_free_6098": "0x01B08198",
-          "g_ovl_head_6090": "0x01B08190",
-          "g_ovl_tail_6094": "0x01B08194"
+          "g_task_run_cursor": "0x01B0819C",
+          "g_task_free_ring": "0x01B08198",
+          "g_task_list_head": "0x01B08190",
+          "g_task_list_tail": "0x01B08194"
         }
       },
       {
@@ -850,10 +850,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A38",
           "g_cnt": "0x01B07640",
-          "g_ovl_cur_609c": "0x01B0763C",
-          "g_ovl_free_6098": "0x01B07638",
-          "g_ovl_head_6090": "0x01B07630",
-          "g_ovl_tail_6094": "0x01B07634"
+          "g_task_run_cursor": "0x01B0763C",
+          "g_task_free_ring": "0x01B07638",
+          "g_task_list_head": "0x01B07630",
+          "g_task_list_tail": "0x01B07634"
         }
       },
       {
@@ -863,10 +863,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07D68",
           "g_cnt": "0x01B0E5A0",
-          "g_ovl_cur_609c": "0x01B0E59C",
-          "g_ovl_free_6098": "0x01B0E598",
-          "g_ovl_head_6090": "0x01B0E590",
-          "g_ovl_tail_6094": "0x01B0E594"
+          "g_task_run_cursor": "0x01B0E59C",
+          "g_task_free_ring": "0x01B0E598",
+          "g_task_list_head": "0x01B0E590",
+          "g_task_list_tail": "0x01B0E594"
         }
       },
       {
@@ -876,10 +876,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03AE0",
           "g_cnt": "0x01B07FD0",
-          "g_ovl_cur_609c": "0x01B07FCC",
-          "g_ovl_free_6098": "0x01B07FC8",
-          "g_ovl_head_6090": "0x01B07FC0",
-          "g_ovl_tail_6094": "0x01B07FC4"
+          "g_task_run_cursor": "0x01B07FCC",
+          "g_task_free_ring": "0x01B07FC8",
+          "g_task_list_head": "0x01B07FC0",
+          "g_task_list_tail": "0x01B07FC4"
         }
       },
       {
@@ -889,10 +889,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07530",
           "g_cnt": "0x01B0DA70",
-          "g_ovl_cur_609c": "0x01B0DA6C",
-          "g_ovl_free_6098": "0x01B0DA68",
-          "g_ovl_head_6090": "0x01B0DA60",
-          "g_ovl_tail_6094": "0x01B0DA64"
+          "g_task_run_cursor": "0x01B0DA6C",
+          "g_task_free_ring": "0x01B0DA68",
+          "g_task_list_head": "0x01B0DA60",
+          "g_task_list_tail": "0x01B0DA64"
         }
       },
       {
@@ -902,10 +902,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B036B0",
           "g_cnt": "0x01B06130",
-          "g_ovl_cur_609c": "0x01B0612C",
-          "g_ovl_free_6098": "0x01B06128",
-          "g_ovl_head_6090": "0x01B06120",
-          "g_ovl_tail_6094": "0x01B06124"
+          "g_task_run_cursor": "0x01B0612C",
+          "g_task_free_ring": "0x01B06128",
+          "g_task_list_head": "0x01B06120",
+          "g_task_list_tail": "0x01B06124"
         }
       },
       {
@@ -915,10 +915,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B063A0",
           "g_cnt": "0x01B0C600",
-          "g_ovl_cur_609c": "0x01B0C5FC",
-          "g_ovl_free_6098": "0x01B0C5F8",
-          "g_ovl_head_6090": "0x01B0C5F0",
-          "g_ovl_tail_6094": "0x01B0C5F4"
+          "g_task_run_cursor": "0x01B0C5FC",
+          "g_task_free_ring": "0x01B0C5F8",
+          "g_task_list_head": "0x01B0C5F0",
+          "g_task_list_tail": "0x01B0C5F4"
         }
       },
       {
@@ -928,10 +928,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03E30",
           "g_cnt": "0x01B0B050",
-          "g_ovl_cur_609c": "0x01B0B04C",
-          "g_ovl_free_6098": "0x01B0B048",
-          "g_ovl_head_6090": "0x01B0B040",
-          "g_ovl_tail_6094": "0x01B0B044"
+          "g_task_run_cursor": "0x01B0B04C",
+          "g_task_free_ring": "0x01B0B048",
+          "g_task_list_head": "0x01B0B040",
+          "g_task_list_tail": "0x01B0B044"
         }
       },
       {
@@ -941,10 +941,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A28",
           "g_cnt": "0x01B070D0",
-          "g_ovl_cur_609c": "0x01B070CC",
-          "g_ovl_free_6098": "0x01B070C8",
-          "g_ovl_head_6090": "0x01B070C0",
-          "g_ovl_tail_6094": "0x01B070C4"
+          "g_task_run_cursor": "0x01B070CC",
+          "g_task_free_ring": "0x01B070C8",
+          "g_task_list_head": "0x01B070C0",
+          "g_task_list_tail": "0x01B070C4"
         }
       },
       {
@@ -954,10 +954,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03CE8",
           "g_cnt": "0x01B074C0",
-          "g_ovl_cur_609c": "0x01B074BC",
-          "g_ovl_free_6098": "0x01B074B8",
-          "g_ovl_head_6090": "0x01B074B0",
-          "g_ovl_tail_6094": "0x01B074B4"
+          "g_task_run_cursor": "0x01B074BC",
+          "g_task_free_ring": "0x01B074B8",
+          "g_task_list_head": "0x01B074B0",
+          "g_task_list_tail": "0x01B074B4"
         }
       },
       {
@@ -967,10 +967,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03988",
           "g_cnt": "0x01B06DD0",
-          "g_ovl_cur_609c": "0x01B06DCC",
-          "g_ovl_free_6098": "0x01B06DC8",
-          "g_ovl_head_6090": "0x01B06DC0",
-          "g_ovl_tail_6094": "0x01B06DC4"
+          "g_task_run_cursor": "0x01B06DCC",
+          "g_task_free_ring": "0x01B06DC8",
+          "g_task_list_head": "0x01B06DC0",
+          "g_task_list_tail": "0x01B06DC4"
         }
       },
       {
@@ -980,10 +980,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03850",
           "g_cnt": "0x01B080D0",
-          "g_ovl_cur_609c": "0x01B080CC",
-          "g_ovl_free_6098": "0x01B080C8",
-          "g_ovl_head_6090": "0x01B080C0",
-          "g_ovl_tail_6094": "0x01B080C4"
+          "g_task_run_cursor": "0x01B080CC",
+          "g_task_free_ring": "0x01B080C8",
+          "g_task_list_head": "0x01B080C0",
+          "g_task_list_tail": "0x01B080C4"
         }
       },
       {
@@ -993,10 +993,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A68",
           "g_cnt": "0x01B07FF0",
-          "g_ovl_cur_609c": "0x01B07FEC",
-          "g_ovl_free_6098": "0x01B07FE8",
-          "g_ovl_head_6090": "0x01B07FE0",
-          "g_ovl_tail_6094": "0x01B07FE4"
+          "g_task_run_cursor": "0x01B07FEC",
+          "g_task_free_ring": "0x01B07FE8",
+          "g_task_list_head": "0x01B07FE0",
+          "g_task_list_tail": "0x01B07FE4"
         }
       },
       {
@@ -1006,10 +1006,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B037A8",
           "g_cnt": "0x01B06AC0",
-          "g_ovl_cur_609c": "0x01B06ABC",
-          "g_ovl_free_6098": "0x01B06AB8",
-          "g_ovl_head_6090": "0x01B06AB0",
-          "g_ovl_tail_6094": "0x01B06AB4"
+          "g_task_run_cursor": "0x01B06ABC",
+          "g_task_free_ring": "0x01B06AB8",
+          "g_task_list_head": "0x01B06AB0",
+          "g_task_list_tail": "0x01B06AB4"
         }
       },
       {
@@ -1019,10 +1019,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03700",
           "g_cnt": "0x01B074D0",
-          "g_ovl_cur_609c": "0x01B074CC",
-          "g_ovl_free_6098": "0x01B074C8",
-          "g_ovl_head_6090": "0x01B074C0",
-          "g_ovl_tail_6094": "0x01B074C4"
+          "g_task_run_cursor": "0x01B074CC",
+          "g_task_free_ring": "0x01B074C8",
+          "g_task_list_head": "0x01B074C0",
+          "g_task_list_tail": "0x01B074C4"
         }
       },
       {
@@ -1032,10 +1032,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03508",
           "g_cnt": "0x01B05F60",
-          "g_ovl_cur_609c": "0x01B05F5C",
-          "g_ovl_free_6098": "0x01B05F58",
-          "g_ovl_head_6090": "0x01B05F50",
-          "g_ovl_tail_6094": "0x01B05F54"
+          "g_task_run_cursor": "0x01B05F5C",
+          "g_task_free_ring": "0x01B05F58",
+          "g_task_list_head": "0x01B05F50",
+          "g_task_list_tail": "0x01B05F54"
         }
       },
       {
@@ -1045,10 +1045,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03828",
           "g_cnt": "0x01B07410",
-          "g_ovl_cur_609c": "0x01B0740C",
-          "g_ovl_free_6098": "0x01B07408",
-          "g_ovl_head_6090": "0x01B07400",
-          "g_ovl_tail_6094": "0x01B07404"
+          "g_task_run_cursor": "0x01B0740C",
+          "g_task_free_ring": "0x01B07408",
+          "g_task_list_head": "0x01B07400",
+          "g_task_list_tail": "0x01B07404"
         }
       },
       {
@@ -1058,10 +1058,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B037E8",
           "g_cnt": "0x01B07500",
-          "g_ovl_cur_609c": "0x01B074FC",
-          "g_ovl_free_6098": "0x01B074F8",
-          "g_ovl_head_6090": "0x01B074F0",
-          "g_ovl_tail_6094": "0x01B074F4"
+          "g_task_run_cursor": "0x01B074FC",
+          "g_task_free_ring": "0x01B074F8",
+          "g_task_list_head": "0x01B074F0",
+          "g_task_list_tail": "0x01B074F4"
         }
       },
       {
@@ -1071,10 +1071,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03F00",
           "g_cnt": "0x01B07FD0",
-          "g_ovl_cur_609c": "0x01B07FCC",
-          "g_ovl_free_6098": "0x01B07FC8",
-          "g_ovl_head_6090": "0x01B07FC0",
-          "g_ovl_tail_6094": "0x01B07FC4"
+          "g_task_run_cursor": "0x01B07FCC",
+          "g_task_free_ring": "0x01B07FC8",
+          "g_task_list_head": "0x01B07FC0",
+          "g_task_list_tail": "0x01B07FC4"
         }
       },
       {
@@ -1084,10 +1084,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03558",
           "g_cnt": "0x01B05FB0",
-          "g_ovl_cur_609c": "0x01B05FAC",
-          "g_ovl_free_6098": "0x01B05FA8",
-          "g_ovl_head_6090": "0x01B05FA0",
-          "g_ovl_tail_6094": "0x01B05FA4"
+          "g_task_run_cursor": "0x01B05FAC",
+          "g_task_free_ring": "0x01B05FA8",
+          "g_task_list_head": "0x01B05FA0",
+          "g_task_list_tail": "0x01B05FA4"
         }
       },
       {
@@ -1097,10 +1097,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035A8",
           "g_cnt": "0x01B06000",
-          "g_ovl_cur_609c": "0x01B05FFC",
-          "g_ovl_free_6098": "0x01B05FF8",
-          "g_ovl_head_6090": "0x01B05FF0",
-          "g_ovl_tail_6094": "0x01B05FF4"
+          "g_task_run_cursor": "0x01B05FFC",
+          "g_task_free_ring": "0x01B05FF8",
+          "g_task_list_head": "0x01B05FF0",
+          "g_task_list_tail": "0x01B05FF4"
         }
       },
       {
@@ -1110,10 +1110,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03728",
           "g_cnt": "0x01B069D0",
-          "g_ovl_cur_609c": "0x01B069CC",
-          "g_ovl_free_6098": "0x01B069C8",
-          "g_ovl_head_6090": "0x01B069C0",
-          "g_ovl_tail_6094": "0x01B069C4"
+          "g_task_run_cursor": "0x01B069CC",
+          "g_task_free_ring": "0x01B069C8",
+          "g_task_list_head": "0x01B069C0",
+          "g_task_list_tail": "0x01B069C4"
         }
       },
       {
@@ -1123,10 +1123,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035E8",
           "g_cnt": "0x01B06890",
-          "g_ovl_cur_609c": "0x01B0688C",
-          "g_ovl_free_6098": "0x01B06888",
-          "g_ovl_head_6090": "0x01B06880",
-          "g_ovl_tail_6094": "0x01B06884"
+          "g_task_run_cursor": "0x01B0688C",
+          "g_task_free_ring": "0x01B06888",
+          "g_task_list_head": "0x01B06880",
+          "g_task_list_tail": "0x01B06884"
         }
       },
       {
@@ -1136,10 +1136,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03630",
           "g_cnt": "0x01B06090",
-          "g_ovl_cur_609c": "0x01B0608C",
-          "g_ovl_free_6098": "0x01B06088",
-          "g_ovl_head_6090": "0x01B06080",
-          "g_ovl_tail_6094": "0x01B06084"
+          "g_task_run_cursor": "0x01B0608C",
+          "g_task_free_ring": "0x01B06088",
+          "g_task_list_head": "0x01B06080",
+          "g_task_list_tail": "0x01B06084"
         }
       },
       {
@@ -1149,10 +1149,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B036B8",
           "g_cnt": "0x01B06960",
-          "g_ovl_cur_609c": "0x01B0695C",
-          "g_ovl_free_6098": "0x01B06958",
-          "g_ovl_head_6090": "0x01B06950",
-          "g_ovl_tail_6094": "0x01B06954"
+          "g_task_run_cursor": "0x01B0695C",
+          "g_task_free_ring": "0x01B06958",
+          "g_task_list_head": "0x01B06950",
+          "g_task_list_tail": "0x01B06954"
         }
       },
       {
@@ -1162,10 +1162,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03988",
           "g_cnt": "0x01B06E00",
-          "g_ovl_cur_609c": "0x01B06DFC",
-          "g_ovl_free_6098": "0x01B06DF8",
-          "g_ovl_head_6090": "0x01B06DF0",
-          "g_ovl_tail_6094": "0x01B06DF4"
+          "g_task_run_cursor": "0x01B06DFC",
+          "g_task_free_ring": "0x01B06DF8",
+          "g_task_list_head": "0x01B06DF0",
+          "g_task_list_tail": "0x01B06DF4"
         }
       },
       {
@@ -1175,10 +1175,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A98",
           "g_cnt": "0x01B07A30",
-          "g_ovl_cur_609c": "0x01B07A2C",
-          "g_ovl_free_6098": "0x01B07A28",
-          "g_ovl_head_6090": "0x01B07A20",
-          "g_ovl_tail_6094": "0x01B07A24"
+          "g_task_run_cursor": "0x01B07A2C",
+          "g_task_free_ring": "0x01B07A28",
+          "g_task_list_head": "0x01B07A20",
+          "g_task_list_tail": "0x01B07A24"
         }
       },
       {
@@ -1188,10 +1188,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03EC8",
           "g_cnt": "0x01B08AA0",
-          "g_ovl_cur_609c": "0x01B08A9C",
-          "g_ovl_free_6098": "0x01B08A98",
-          "g_ovl_head_6090": "0x01B08A90",
-          "g_ovl_tail_6094": "0x01B08A94"
+          "g_task_run_cursor": "0x01B08A9C",
+          "g_task_free_ring": "0x01B08A98",
+          "g_task_list_head": "0x01B08A90",
+          "g_task_list_tail": "0x01B08A94"
         }
       },
       {
@@ -1201,10 +1201,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A78",
           "g_cnt": "0x01B06640",
-          "g_ovl_cur_609c": "0x01B0663C",
-          "g_ovl_free_6098": "0x01B06638",
-          "g_ovl_head_6090": "0x01B06630",
-          "g_ovl_tail_6094": "0x01B06634"
+          "g_task_run_cursor": "0x01B0663C",
+          "g_task_free_ring": "0x01B06638",
+          "g_task_list_head": "0x01B06630",
+          "g_task_list_tail": "0x01B06634"
         }
       },
       {
@@ -1214,10 +1214,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B037B0",
           "g_cnt": "0x01B06CB0",
-          "g_ovl_cur_609c": "0x01B06CAC",
-          "g_ovl_free_6098": "0x01B06CA8",
-          "g_ovl_head_6090": "0x01B06CA0",
-          "g_ovl_tail_6094": "0x01B06CA4"
+          "g_task_run_cursor": "0x01B06CAC",
+          "g_task_free_ring": "0x01B06CA8",
+          "g_task_list_head": "0x01B06CA0",
+          "g_task_list_tail": "0x01B06CA4"
         }
       },
       {
@@ -1227,10 +1227,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03C30",
           "g_cnt": "0x01B08170",
-          "g_ovl_cur_609c": "0x01B0816C",
-          "g_ovl_free_6098": "0x01B08168",
-          "g_ovl_head_6090": "0x01B08160",
-          "g_ovl_tail_6094": "0x01B08164"
+          "g_task_run_cursor": "0x01B0816C",
+          "g_task_free_ring": "0x01B08168",
+          "g_task_list_head": "0x01B08160",
+          "g_task_list_tail": "0x01B08164"
         }
       },
       {
@@ -1240,10 +1240,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03858",
           "g_cnt": "0x01B085E0",
-          "g_ovl_cur_609c": "0x01B085DC",
-          "g_ovl_free_6098": "0x01B085D8",
-          "g_ovl_head_6090": "0x01B085D0",
-          "g_ovl_tail_6094": "0x01B085D4"
+          "g_task_run_cursor": "0x01B085DC",
+          "g_task_free_ring": "0x01B085D8",
+          "g_task_list_head": "0x01B085D0",
+          "g_task_list_tail": "0x01B085D4"
         }
       },
       {
@@ -1253,10 +1253,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03610",
           "g_cnt": "0x01B06E20",
-          "g_ovl_cur_609c": "0x01B06E1C",
-          "g_ovl_free_6098": "0x01B06E18",
-          "g_ovl_head_6090": "0x01B06E10",
-          "g_ovl_tail_6094": "0x01B06E14"
+          "g_task_run_cursor": "0x01B06E1C",
+          "g_task_free_ring": "0x01B06E18",
+          "g_task_list_head": "0x01B06E10",
+          "g_task_list_tail": "0x01B06E14"
         }
       },
       {
@@ -1266,10 +1266,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04FC8",
           "g_cnt": "0x01B09EA0",
-          "g_ovl_cur_609c": "0x01B09E9C",
-          "g_ovl_free_6098": "0x01B09E98",
-          "g_ovl_head_6090": "0x01B09E90",
-          "g_ovl_tail_6094": "0x01B09E94"
+          "g_task_run_cursor": "0x01B09E9C",
+          "g_task_free_ring": "0x01B09E98",
+          "g_task_list_head": "0x01B09E90",
+          "g_task_list_tail": "0x01B09E94"
         }
       },
       {
@@ -1279,10 +1279,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03FE0",
           "g_cnt": "0x01B09C50",
-          "g_ovl_cur_609c": "0x01B09C4C",
-          "g_ovl_free_6098": "0x01B09C48",
-          "g_ovl_head_6090": "0x01B09C40",
-          "g_ovl_tail_6094": "0x01B09C44"
+          "g_task_run_cursor": "0x01B09C4C",
+          "g_task_free_ring": "0x01B09C48",
+          "g_task_list_head": "0x01B09C40",
+          "g_task_list_tail": "0x01B09C44"
         }
       },
       {
@@ -1292,10 +1292,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B041C8",
           "g_cnt": "0x01B0A580",
-          "g_ovl_cur_609c": "0x01B0A57C",
-          "g_ovl_free_6098": "0x01B0A578",
-          "g_ovl_head_6090": "0x01B0A570",
-          "g_ovl_tail_6094": "0x01B0A574"
+          "g_task_run_cursor": "0x01B0A57C",
+          "g_task_free_ring": "0x01B0A578",
+          "g_task_list_head": "0x01B0A570",
+          "g_task_list_tail": "0x01B0A574"
         }
       },
       {
@@ -1305,10 +1305,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03720",
           "g_cnt": "0x01B061A0",
-          "g_ovl_cur_609c": "0x01B0619C",
-          "g_ovl_free_6098": "0x01B06198",
-          "g_ovl_head_6090": "0x01B06190",
-          "g_ovl_tail_6094": "0x01B06194"
+          "g_task_run_cursor": "0x01B0619C",
+          "g_task_free_ring": "0x01B06198",
+          "g_task_list_head": "0x01B06190",
+          "g_task_list_tail": "0x01B06194"
         }
       },
       {
@@ -1318,10 +1318,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03D50",
           "g_cnt": "0x01B099E0",
-          "g_ovl_cur_609c": "0x01B099DC",
-          "g_ovl_free_6098": "0x01B099D8",
-          "g_ovl_head_6090": "0x01B099D0",
-          "g_ovl_tail_6094": "0x01B099D4"
+          "g_task_run_cursor": "0x01B099DC",
+          "g_task_free_ring": "0x01B099D8",
+          "g_task_list_head": "0x01B099D0",
+          "g_task_list_tail": "0x01B099D4"
         }
       },
       {
@@ -1331,10 +1331,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03B58",
           "g_cnt": "0x01B09300",
-          "g_ovl_cur_609c": "0x01B092FC",
-          "g_ovl_free_6098": "0x01B092F8",
-          "g_ovl_head_6090": "0x01B092F0",
-          "g_ovl_tail_6094": "0x01B092F4"
+          "g_task_run_cursor": "0x01B092FC",
+          "g_task_free_ring": "0x01B092F8",
+          "g_task_list_head": "0x01B092F0",
+          "g_task_list_tail": "0x01B092F4"
         }
       },
       {
@@ -1344,10 +1344,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04B80",
           "g_cnt": "0x01B08FB0",
-          "g_ovl_cur_609c": "0x01B08FAC",
-          "g_ovl_free_6098": "0x01B08FA8",
-          "g_ovl_head_6090": "0x01B08FA0",
-          "g_ovl_tail_6094": "0x01B08FA4"
+          "g_task_run_cursor": "0x01B08FAC",
+          "g_task_free_ring": "0x01B08FA8",
+          "g_task_list_head": "0x01B08FA0",
+          "g_task_list_tail": "0x01B08FA4"
         }
       },
       {
@@ -1357,10 +1357,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04F78",
           "g_cnt": "0x01B086A0",
-          "g_ovl_cur_609c": "0x01B0869C",
-          "g_ovl_free_6098": "0x01B08698",
-          "g_ovl_head_6090": "0x01B08690",
-          "g_ovl_tail_6094": "0x01B08694"
+          "g_task_run_cursor": "0x01B0869C",
+          "g_task_free_ring": "0x01B08698",
+          "g_task_list_head": "0x01B08690",
+          "g_task_list_tail": "0x01B08694"
         }
       },
       {
@@ -1370,10 +1370,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04318",
           "g_cnt": "0x01B08040",
-          "g_ovl_cur_609c": "0x01B0803C",
-          "g_ovl_free_6098": "0x01B08038",
-          "g_ovl_head_6090": "0x01B08030",
-          "g_ovl_tail_6094": "0x01B08034"
+          "g_task_run_cursor": "0x01B0803C",
+          "g_task_free_ring": "0x01B08038",
+          "g_task_list_head": "0x01B08030",
+          "g_task_list_tail": "0x01B08034"
         }
       },
       {
@@ -1383,10 +1383,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B043E0",
           "g_cnt": "0x01B0A6C0",
-          "g_ovl_cur_609c": "0x01B0A6BC",
-          "g_ovl_free_6098": "0x01B0A6B8",
-          "g_ovl_head_6090": "0x01B0A6B0",
-          "g_ovl_tail_6094": "0x01B0A6B4"
+          "g_task_run_cursor": "0x01B0A6BC",
+          "g_task_free_ring": "0x01B0A6B8",
+          "g_task_list_head": "0x01B0A6B0",
+          "g_task_list_tail": "0x01B0A6B4"
         }
       },
       {
@@ -1396,10 +1396,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04518",
           "g_cnt": "0x01B083C0",
-          "g_ovl_cur_609c": "0x01B083BC",
-          "g_ovl_free_6098": "0x01B083B8",
-          "g_ovl_head_6090": "0x01B083B0",
-          "g_ovl_tail_6094": "0x01B083B4"
+          "g_task_run_cursor": "0x01B083BC",
+          "g_task_free_ring": "0x01B083B8",
+          "g_task_list_head": "0x01B083B0",
+          "g_task_list_tail": "0x01B083B4"
         }
       },
       {
@@ -1409,10 +1409,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B039C0",
           "g_cnt": "0x01B06780",
-          "g_ovl_cur_609c": "0x01B0677C",
-          "g_ovl_free_6098": "0x01B06778",
-          "g_ovl_head_6090": "0x01B06770",
-          "g_ovl_tail_6094": "0x01B06774"
+          "g_task_run_cursor": "0x01B0677C",
+          "g_task_free_ring": "0x01B06778",
+          "g_task_list_head": "0x01B06770",
+          "g_task_list_tail": "0x01B06774"
         }
       },
       {
@@ -1422,10 +1422,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B040B8",
           "g_cnt": "0x01B078D0",
-          "g_ovl_cur_609c": "0x01B078CC",
-          "g_ovl_free_6098": "0x01B078C8",
-          "g_ovl_head_6090": "0x01B078C0",
-          "g_ovl_tail_6094": "0x01B078C4"
+          "g_task_run_cursor": "0x01B078CC",
+          "g_task_free_ring": "0x01B078C8",
+          "g_task_list_head": "0x01B078C0",
+          "g_task_list_tail": "0x01B078C4"
         }
       },
       {
@@ -1435,10 +1435,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04208",
           "g_cnt": "0x01B07FE0",
-          "g_ovl_cur_609c": "0x01B07FDC",
-          "g_ovl_free_6098": "0x01B07FD8",
-          "g_ovl_head_6090": "0x01B07FD0",
-          "g_ovl_tail_6094": "0x01B07FD4"
+          "g_task_run_cursor": "0x01B07FDC",
+          "g_task_free_ring": "0x01B07FD8",
+          "g_task_list_head": "0x01B07FD0",
+          "g_task_list_tail": "0x01B07FD4"
         }
       },
       {
@@ -1448,10 +1448,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03F78",
           "g_cnt": "0x01B08230",
-          "g_ovl_cur_609c": "0x01B0822C",
-          "g_ovl_free_6098": "0x01B08228",
-          "g_ovl_head_6090": "0x01B08220",
-          "g_ovl_tail_6094": "0x01B08224"
+          "g_task_run_cursor": "0x01B0822C",
+          "g_task_free_ring": "0x01B08228",
+          "g_task_list_head": "0x01B08220",
+          "g_task_list_tail": "0x01B08224"
         }
       },
       {
@@ -1461,10 +1461,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03E70",
           "g_cnt": "0x01B09060",
-          "g_ovl_cur_609c": "0x01B0905C",
-          "g_ovl_free_6098": "0x01B09058",
-          "g_ovl_head_6090": "0x01B09050",
-          "g_ovl_tail_6094": "0x01B09054"
+          "g_task_run_cursor": "0x01B0905C",
+          "g_task_free_ring": "0x01B09058",
+          "g_task_list_head": "0x01B09050",
+          "g_task_list_tail": "0x01B09054"
         }
       },
       {
@@ -1474,10 +1474,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03DF0",
           "g_cnt": "0x01B08FE0",
-          "g_ovl_cur_609c": "0x01B08FDC",
-          "g_ovl_free_6098": "0x01B08FD8",
-          "g_ovl_head_6090": "0x01B08FD0",
-          "g_ovl_tail_6094": "0x01B08FD4"
+          "g_task_run_cursor": "0x01B08FDC",
+          "g_task_free_ring": "0x01B08FD8",
+          "g_task_list_head": "0x01B08FD0",
+          "g_task_list_tail": "0x01B08FD4"
         }
       },
       {
@@ -1487,10 +1487,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03E20",
           "g_cnt": "0x01B09010",
-          "g_ovl_cur_609c": "0x01B0900C",
-          "g_ovl_free_6098": "0x01B09008",
-          "g_ovl_head_6090": "0x01B09000",
-          "g_ovl_tail_6094": "0x01B09004"
+          "g_task_run_cursor": "0x01B0900C",
+          "g_task_free_ring": "0x01B09008",
+          "g_task_list_head": "0x01B09000",
+          "g_task_list_tail": "0x01B09004"
         }
       },
       {
@@ -1500,10 +1500,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B037C8",
           "g_cnt": "0x01B063F0",
-          "g_ovl_cur_609c": "0x01B063EC",
-          "g_ovl_free_6098": "0x01B063E8",
-          "g_ovl_head_6090": "0x01B063E0",
-          "g_ovl_tail_6094": "0x01B063E4"
+          "g_task_run_cursor": "0x01B063EC",
+          "g_task_free_ring": "0x01B063E8",
+          "g_task_list_head": "0x01B063E0",
+          "g_task_list_tail": "0x01B063E4"
         }
       },
       {
@@ -1513,10 +1513,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03DA8",
           "g_cnt": "0x01B077B0",
-          "g_ovl_cur_609c": "0x01B077AC",
-          "g_ovl_free_6098": "0x01B077A8",
-          "g_ovl_head_6090": "0x01B077A0",
-          "g_ovl_tail_6094": "0x01B077A4"
+          "g_task_run_cursor": "0x01B077AC",
+          "g_task_free_ring": "0x01B077A8",
+          "g_task_list_head": "0x01B077A0",
+          "g_task_list_tail": "0x01B077A4"
         }
       },
       {
@@ -1526,10 +1526,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03968",
           "g_cnt": "0x01B07D40",
-          "g_ovl_cur_609c": "0x01B07D3C",
-          "g_ovl_free_6098": "0x01B07D38",
-          "g_ovl_head_6090": "0x01B07D30",
-          "g_ovl_tail_6094": "0x01B07D34"
+          "g_task_run_cursor": "0x01B07D3C",
+          "g_task_free_ring": "0x01B07D38",
+          "g_task_list_head": "0x01B07D30",
+          "g_task_list_tail": "0x01B07D34"
         }
       },
       {
@@ -1539,10 +1539,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03E78",
           "g_cnt": "0x01B09E20",
-          "g_ovl_cur_609c": "0x01B09E1C",
-          "g_ovl_free_6098": "0x01B09E18",
-          "g_ovl_head_6090": "0x01B09E10",
-          "g_ovl_tail_6094": "0x01B09E14"
+          "g_task_run_cursor": "0x01B09E1C",
+          "g_task_free_ring": "0x01B09E18",
+          "g_task_list_head": "0x01B09E10",
+          "g_task_list_tail": "0x01B09E14"
         }
       },
       {
@@ -1552,10 +1552,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B06198",
           "g_cnt": "0x01B0C890",
-          "g_ovl_cur_609c": "0x01B0C88C",
-          "g_ovl_free_6098": "0x01B0C888",
-          "g_ovl_head_6090": "0x01B0C880",
-          "g_ovl_tail_6094": "0x01B0C884"
+          "g_task_run_cursor": "0x01B0C88C",
+          "g_task_free_ring": "0x01B0C888",
+          "g_task_list_head": "0x01B0C880",
+          "g_task_list_tail": "0x01B0C884"
         }
       },
       {
@@ -1565,10 +1565,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03EF8",
           "g_cnt": "0x01B08CE0",
-          "g_ovl_cur_609c": "0x01B08CDC",
-          "g_ovl_free_6098": "0x01B08CD8",
-          "g_ovl_head_6090": "0x01B08CD0",
-          "g_ovl_tail_6094": "0x01B08CD4"
+          "g_task_run_cursor": "0x01B08CDC",
+          "g_task_free_ring": "0x01B08CD8",
+          "g_task_list_head": "0x01B08CD0",
+          "g_task_list_tail": "0x01B08CD4"
         }
       },
       {
@@ -1578,10 +1578,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B08A00",
           "g_cnt": "0x01B10540",
-          "g_ovl_cur_609c": "0x01B1053C",
-          "g_ovl_free_6098": "0x01B10538",
-          "g_ovl_head_6090": "0x01B10530",
-          "g_ovl_tail_6094": "0x01B10534"
+          "g_task_run_cursor": "0x01B1053C",
+          "g_task_free_ring": "0x01B10538",
+          "g_task_list_head": "0x01B10530",
+          "g_task_list_tail": "0x01B10534"
         }
       },
       {
@@ -1591,10 +1591,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B036D8",
           "g_cnt": "0x01B06150",
-          "g_ovl_cur_609c": "0x01B0614C",
-          "g_ovl_free_6098": "0x01B06148",
-          "g_ovl_head_6090": "0x01B06140",
-          "g_ovl_tail_6094": "0x01B06144"
+          "g_task_run_cursor": "0x01B0614C",
+          "g_task_free_ring": "0x01B06148",
+          "g_task_list_head": "0x01B06140",
+          "g_task_list_tail": "0x01B06144"
         }
       },
       {
@@ -1604,10 +1604,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03850",
           "g_cnt": "0x01B07450",
-          "g_ovl_cur_609c": "0x01B0744C",
-          "g_ovl_free_6098": "0x01B07448",
-          "g_ovl_head_6090": "0x01B07440",
-          "g_ovl_tail_6094": "0x01B07444"
+          "g_task_run_cursor": "0x01B0744C",
+          "g_task_free_ring": "0x01B07448",
+          "g_task_list_head": "0x01B07440",
+          "g_task_list_tail": "0x01B07444"
         }
       },
       {
@@ -1617,10 +1617,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B039E8",
           "g_cnt": "0x01B06DE0",
-          "g_ovl_cur_609c": "0x01B06DDC",
-          "g_ovl_free_6098": "0x01B06DD8",
-          "g_ovl_head_6090": "0x01B06DD0",
-          "g_ovl_tail_6094": "0x01B06DD4"
+          "g_task_run_cursor": "0x01B06DDC",
+          "g_task_free_ring": "0x01B06DD8",
+          "g_task_list_head": "0x01B06DD0",
+          "g_task_list_tail": "0x01B06DD4"
         }
       },
       {
@@ -1630,10 +1630,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B041B0",
           "g_cnt": "0x01B0A330",
-          "g_ovl_cur_609c": "0x01B0A32C",
-          "g_ovl_free_6098": "0x01B0A328",
-          "g_ovl_head_6090": "0x01B0A320",
-          "g_ovl_tail_6094": "0x01B0A324"
+          "g_task_run_cursor": "0x01B0A32C",
+          "g_task_free_ring": "0x01B0A328",
+          "g_task_list_head": "0x01B0A320",
+          "g_task_list_tail": "0x01B0A324"
         }
       },
       {
@@ -1643,10 +1643,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03798",
           "g_cnt": "0x01B06DA0",
-          "g_ovl_cur_609c": "0x01B06D9C",
-          "g_ovl_free_6098": "0x01B06D98",
-          "g_ovl_head_6090": "0x01B06D90",
-          "g_ovl_tail_6094": "0x01B06D94"
+          "g_task_run_cursor": "0x01B06D9C",
+          "g_task_free_ring": "0x01B06D98",
+          "g_task_list_head": "0x01B06D90",
+          "g_task_list_tail": "0x01B06D94"
         }
       },
       {
@@ -1656,10 +1656,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03C20",
           "g_cnt": "0x01B07FA0",
-          "g_ovl_cur_609c": "0x01B07F9C",
-          "g_ovl_free_6098": "0x01B07F98",
-          "g_ovl_head_6090": "0x01B07F90",
-          "g_ovl_tail_6094": "0x01B07F94"
+          "g_task_run_cursor": "0x01B07F9C",
+          "g_task_free_ring": "0x01B07F98",
+          "g_task_list_head": "0x01B07F90",
+          "g_task_list_tail": "0x01B07F94"
         }
       },
       {
@@ -1669,10 +1669,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03930",
           "g_cnt": "0x01B066C0",
-          "g_ovl_cur_609c": "0x01B066BC",
-          "g_ovl_free_6098": "0x01B066B8",
-          "g_ovl_head_6090": "0x01B066B0",
-          "g_ovl_tail_6094": "0x01B066B4"
+          "g_task_run_cursor": "0x01B066BC",
+          "g_task_free_ring": "0x01B066B8",
+          "g_task_list_head": "0x01B066B0",
+          "g_task_list_tail": "0x01B066B4"
         }
       },
       {
@@ -1682,10 +1682,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B040B8",
           "g_cnt": "0x01B081F0",
-          "g_ovl_cur_609c": "0x01B081EC",
-          "g_ovl_free_6098": "0x01B081E8",
-          "g_ovl_head_6090": "0x01B081E0",
-          "g_ovl_tail_6094": "0x01B081E4"
+          "g_task_run_cursor": "0x01B081EC",
+          "g_task_free_ring": "0x01B081E8",
+          "g_task_list_head": "0x01B081E0",
+          "g_task_list_tail": "0x01B081E4"
         }
       },
       {
@@ -1695,10 +1695,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05AC0",
           "g_cnt": "0x01B0B600",
-          "g_ovl_cur_609c": "0x01B0B5FC",
-          "g_ovl_free_6098": "0x01B0B5F8",
-          "g_ovl_head_6090": "0x01B0B5F0",
-          "g_ovl_tail_6094": "0x01B0B5F4"
+          "g_task_run_cursor": "0x01B0B5FC",
+          "g_task_free_ring": "0x01B0B5F8",
+          "g_task_list_head": "0x01B0B5F0",
+          "g_task_list_tail": "0x01B0B5F4"
         }
       },
       {
@@ -1708,10 +1708,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B044A8",
           "g_cnt": "0x01B09900",
-          "g_ovl_cur_609c": "0x01B098FC",
-          "g_ovl_free_6098": "0x01B098F8",
-          "g_ovl_head_6090": "0x01B098F0",
-          "g_ovl_tail_6094": "0x01B098F4"
+          "g_task_run_cursor": "0x01B098FC",
+          "g_task_free_ring": "0x01B098F8",
+          "g_task_list_head": "0x01B098F0",
+          "g_task_list_tail": "0x01B098F4"
         }
       },
       {
@@ -1721,10 +1721,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04E80",
           "g_cnt": "0x01B0B4A0",
-          "g_ovl_cur_609c": "0x01B0B49C",
-          "g_ovl_free_6098": "0x01B0B498",
-          "g_ovl_head_6090": "0x01B0B490",
-          "g_ovl_tail_6094": "0x01B0B494"
+          "g_task_run_cursor": "0x01B0B49C",
+          "g_task_free_ring": "0x01B0B498",
+          "g_task_list_head": "0x01B0B490",
+          "g_task_list_tail": "0x01B0B494"
         }
       },
       {
@@ -1734,10 +1734,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04370",
           "g_cnt": "0x01B09870",
-          "g_ovl_cur_609c": "0x01B0986C",
-          "g_ovl_free_6098": "0x01B09868",
-          "g_ovl_head_6090": "0x01B09860",
-          "g_ovl_tail_6094": "0x01B09864"
+          "g_task_run_cursor": "0x01B0986C",
+          "g_task_free_ring": "0x01B09868",
+          "g_task_list_head": "0x01B09860",
+          "g_task_list_tail": "0x01B09864"
         }
       },
       {
@@ -1747,10 +1747,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05ED8",
           "g_cnt": "0x01B0BAF0",
-          "g_ovl_cur_609c": "0x01B0BAEC",
-          "g_ovl_free_6098": "0x01B0BAE8",
-          "g_ovl_head_6090": "0x01B0BAE0",
-          "g_ovl_tail_6094": "0x01B0BAE4"
+          "g_task_run_cursor": "0x01B0BAEC",
+          "g_task_free_ring": "0x01B0BAE8",
+          "g_task_list_head": "0x01B0BAE0",
+          "g_task_list_tail": "0x01B0BAE4"
         }
       },
       {
@@ -1760,10 +1760,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03DB0",
           "g_cnt": "0x01B08530",
-          "g_ovl_cur_609c": "0x01B0852C",
-          "g_ovl_free_6098": "0x01B08528",
-          "g_ovl_head_6090": "0x01B08520",
-          "g_ovl_tail_6094": "0x01B08524"
+          "g_task_run_cursor": "0x01B0852C",
+          "g_task_free_ring": "0x01B08528",
+          "g_task_list_head": "0x01B08520",
+          "g_task_list_tail": "0x01B08524"
         }
       },
       {
@@ -1773,10 +1773,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B036B8",
           "g_cnt": "0x01B06110",
-          "g_ovl_cur_609c": "0x01B0610C",
-          "g_ovl_free_6098": "0x01B06108",
-          "g_ovl_head_6090": "0x01B06100",
-          "g_ovl_tail_6094": "0x01B06104"
+          "g_task_run_cursor": "0x01B0610C",
+          "g_task_free_ring": "0x01B06108",
+          "g_task_list_head": "0x01B06100",
+          "g_task_list_tail": "0x01B06104"
         }
       },
       {
@@ -1786,10 +1786,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03DF0",
           "g_cnt": "0x01B09C80",
-          "g_ovl_cur_609c": "0x01B09C7C",
-          "g_ovl_free_6098": "0x01B09C78",
-          "g_ovl_head_6090": "0x01B09C70",
-          "g_ovl_tail_6094": "0x01B09C74"
+          "g_task_run_cursor": "0x01B09C7C",
+          "g_task_free_ring": "0x01B09C78",
+          "g_task_list_head": "0x01B09C70",
+          "g_task_list_tail": "0x01B09C74"
         }
       },
       {
@@ -1799,10 +1799,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03628",
           "g_cnt": "0x01B08620",
-          "g_ovl_cur_609c": "0x01B0861C",
-          "g_ovl_free_6098": "0x01B08618",
-          "g_ovl_head_6090": "0x01B08610",
-          "g_ovl_tail_6094": "0x01B08614"
+          "g_task_run_cursor": "0x01B0861C",
+          "g_task_free_ring": "0x01B08618",
+          "g_task_list_head": "0x01B08610",
+          "g_task_list_tail": "0x01B08614"
         }
       },
       {
@@ -1812,10 +1812,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03D20",
           "g_cnt": "0x01B07FA0",
-          "g_ovl_cur_609c": "0x01B07F9C",
-          "g_ovl_free_6098": "0x01B07F98",
-          "g_ovl_head_6090": "0x01B07F90",
-          "g_ovl_tail_6094": "0x01B07F94"
+          "g_task_run_cursor": "0x01B07F9C",
+          "g_task_free_ring": "0x01B07F98",
+          "g_task_list_head": "0x01B07F90",
+          "g_task_list_tail": "0x01B07F94"
         }
       },
       {
@@ -1825,10 +1825,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03FD0",
           "g_cnt": "0x01B0A4D0",
-          "g_ovl_cur_609c": "0x01B0A4CC",
-          "g_ovl_free_6098": "0x01B0A4C8",
-          "g_ovl_head_6090": "0x01B0A4C0",
-          "g_ovl_tail_6094": "0x01B0A4C4"
+          "g_task_run_cursor": "0x01B0A4CC",
+          "g_task_free_ring": "0x01B0A4C8",
+          "g_task_list_head": "0x01B0A4C0",
+          "g_task_list_tail": "0x01B0A4C4"
         }
       },
       {
@@ -1838,10 +1838,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03998",
           "g_cnt": "0x01B06860",
-          "g_ovl_cur_609c": "0x01B0685C",
-          "g_ovl_free_6098": "0x01B06858",
-          "g_ovl_head_6090": "0x01B06850",
-          "g_ovl_tail_6094": "0x01B06854"
+          "g_task_run_cursor": "0x01B0685C",
+          "g_task_free_ring": "0x01B06858",
+          "g_task_list_head": "0x01B06850",
+          "g_task_list_tail": "0x01B06854"
         }
       },
       {
@@ -1851,10 +1851,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03738",
           "g_cnt": "0x01B08730",
-          "g_ovl_cur_609c": "0x01B0872C",
-          "g_ovl_free_6098": "0x01B08728",
-          "g_ovl_head_6090": "0x01B08720",
-          "g_ovl_tail_6094": "0x01B08724"
+          "g_task_run_cursor": "0x01B0872C",
+          "g_task_free_ring": "0x01B08728",
+          "g_task_list_head": "0x01B08720",
+          "g_task_list_tail": "0x01B08724"
         }
       },
       {
@@ -1864,10 +1864,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04058",
           "g_cnt": "0x01B085F0",
-          "g_ovl_cur_609c": "0x01B085EC",
-          "g_ovl_free_6098": "0x01B085E8",
-          "g_ovl_head_6090": "0x01B085E0",
-          "g_ovl_tail_6094": "0x01B085E4"
+          "g_task_run_cursor": "0x01B085EC",
+          "g_task_free_ring": "0x01B085E8",
+          "g_task_list_head": "0x01B085E0",
+          "g_task_list_tail": "0x01B085E4"
         }
       },
       {
@@ -1877,10 +1877,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B040C0",
           "g_cnt": "0x01B094F0",
-          "g_ovl_cur_609c": "0x01B094EC",
-          "g_ovl_free_6098": "0x01B094E8",
-          "g_ovl_head_6090": "0x01B094E0",
-          "g_ovl_tail_6094": "0x01B094E4"
+          "g_task_run_cursor": "0x01B094EC",
+          "g_task_free_ring": "0x01B094E8",
+          "g_task_list_head": "0x01B094E0",
+          "g_task_list_tail": "0x01B094E4"
         }
       },
       {
@@ -1890,10 +1890,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B053E0",
           "g_cnt": "0x01B0AF30",
-          "g_ovl_cur_609c": "0x01B0AF2C",
-          "g_ovl_free_6098": "0x01B0AF28",
-          "g_ovl_head_6090": "0x01B0AF20",
-          "g_ovl_tail_6094": "0x01B0AF24"
+          "g_task_run_cursor": "0x01B0AF2C",
+          "g_task_free_ring": "0x01B0AF28",
+          "g_task_list_head": "0x01B0AF20",
+          "g_task_list_tail": "0x01B0AF24"
         }
       },
       {
@@ -1903,10 +1903,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05430",
           "g_cnt": "0x01B0B040",
-          "g_ovl_cur_609c": "0x01B0B03C",
-          "g_ovl_free_6098": "0x01B0B038",
-          "g_ovl_head_6090": "0x01B0B030",
-          "g_ovl_tail_6094": "0x01B0B034"
+          "g_task_run_cursor": "0x01B0B03C",
+          "g_task_free_ring": "0x01B0B038",
+          "g_task_list_head": "0x01B0B030",
+          "g_task_list_tail": "0x01B0B034"
         }
       },
       {
@@ -1916,10 +1916,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B062D0",
           "g_cnt": "0x01B0C2F0",
-          "g_ovl_cur_609c": "0x01B0C2EC",
-          "g_ovl_free_6098": "0x01B0C2E8",
-          "g_ovl_head_6090": "0x01B0C2E0",
-          "g_ovl_tail_6094": "0x01B0C2E4"
+          "g_task_run_cursor": "0x01B0C2EC",
+          "g_task_free_ring": "0x01B0C2E8",
+          "g_task_list_head": "0x01B0C2E0",
+          "g_task_list_tail": "0x01B0C2E4"
         }
       },
       {
@@ -1929,10 +1929,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04F50",
           "g_cnt": "0x01B0AD60",
-          "g_ovl_cur_609c": "0x01B0AD5C",
-          "g_ovl_free_6098": "0x01B0AD58",
-          "g_ovl_head_6090": "0x01B0AD50",
-          "g_ovl_tail_6094": "0x01B0AD54"
+          "g_task_run_cursor": "0x01B0AD5C",
+          "g_task_free_ring": "0x01B0AD58",
+          "g_task_list_head": "0x01B0AD50",
+          "g_task_list_tail": "0x01B0AD54"
         }
       },
       {
@@ -1942,10 +1942,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04928",
           "g_cnt": "0x01B09EA0",
-          "g_ovl_cur_609c": "0x01B09E9C",
-          "g_ovl_free_6098": "0x01B09E98",
-          "g_ovl_head_6090": "0x01B09E90",
-          "g_ovl_tail_6094": "0x01B09E94"
+          "g_task_run_cursor": "0x01B09E9C",
+          "g_task_free_ring": "0x01B09E98",
+          "g_task_list_head": "0x01B09E90",
+          "g_task_list_tail": "0x01B09E94"
         }
       },
       {
@@ -1955,10 +1955,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B06098",
           "g_cnt": "0x01B0BFC0",
-          "g_ovl_cur_609c": "0x01B0BFBC",
-          "g_ovl_free_6098": "0x01B0BFB8",
-          "g_ovl_head_6090": "0x01B0BFB0",
-          "g_ovl_tail_6094": "0x01B0BFB4"
+          "g_task_run_cursor": "0x01B0BFBC",
+          "g_task_free_ring": "0x01B0BFB8",
+          "g_task_list_head": "0x01B0BFB0",
+          "g_task_list_tail": "0x01B0BFB4"
         }
       },
       {
@@ -1968,10 +1968,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05B30",
           "g_cnt": "0x01B0B0B0",
-          "g_ovl_cur_609c": "0x01B0B0AC",
-          "g_ovl_free_6098": "0x01B0B0A8",
-          "g_ovl_head_6090": "0x01B0B0A0",
-          "g_ovl_tail_6094": "0x01B0B0A4"
+          "g_task_run_cursor": "0x01B0B0AC",
+          "g_task_free_ring": "0x01B0B0A8",
+          "g_task_list_head": "0x01B0B0A0",
+          "g_task_list_tail": "0x01B0B0A4"
         }
       },
       {
@@ -1981,10 +1981,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03978",
           "g_cnt": "0x01B08170",
-          "g_ovl_cur_609c": "0x01B0816C",
-          "g_ovl_free_6098": "0x01B08168",
-          "g_ovl_head_6090": "0x01B08160",
-          "g_ovl_tail_6094": "0x01B08164"
+          "g_task_run_cursor": "0x01B0816C",
+          "g_task_free_ring": "0x01B08168",
+          "g_task_list_head": "0x01B08160",
+          "g_task_list_tail": "0x01B08164"
         }
       },
       {
@@ -1994,10 +1994,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04540",
           "g_cnt": "0x01B08CF0",
-          "g_ovl_cur_609c": "0x01B08CEC",
-          "g_ovl_free_6098": "0x01B08CE8",
-          "g_ovl_head_6090": "0x01B08CE0",
-          "g_ovl_tail_6094": "0x01B08CE4"
+          "g_task_run_cursor": "0x01B08CEC",
+          "g_task_free_ring": "0x01B08CE8",
+          "g_task_list_head": "0x01B08CE0",
+          "g_task_list_tail": "0x01B08CE4"
         }
       },
       {
@@ -2007,10 +2007,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03C38",
           "g_cnt": "0x01B08480",
-          "g_ovl_cur_609c": "0x01B0847C",
-          "g_ovl_free_6098": "0x01B08478",
-          "g_ovl_head_6090": "0x01B08470",
-          "g_ovl_tail_6094": "0x01B08474"
+          "g_task_run_cursor": "0x01B0847C",
+          "g_task_free_ring": "0x01B08478",
+          "g_task_list_head": "0x01B08470",
+          "g_task_list_tail": "0x01B08474"
         }
       },
       {
@@ -2020,10 +2020,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05FB8",
           "g_cnt": "0x01B0C170",
-          "g_ovl_cur_609c": "0x01B0C16C",
-          "g_ovl_free_6098": "0x01B0C168",
-          "g_ovl_head_6090": "0x01B0C160",
-          "g_ovl_tail_6094": "0x01B0C164"
+          "g_task_run_cursor": "0x01B0C16C",
+          "g_task_free_ring": "0x01B0C168",
+          "g_task_list_head": "0x01B0C160",
+          "g_task_list_tail": "0x01B0C164"
         }
       },
       {
@@ -2033,10 +2033,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B061B0",
           "g_cnt": "0x01B0BD60",
-          "g_ovl_cur_609c": "0x01B0BD5C",
-          "g_ovl_free_6098": "0x01B0BD58",
-          "g_ovl_head_6090": "0x01B0BD50",
-          "g_ovl_tail_6094": "0x01B0BD54"
+          "g_task_run_cursor": "0x01B0BD5C",
+          "g_task_free_ring": "0x01B0BD58",
+          "g_task_list_head": "0x01B0BD50",
+          "g_task_list_tail": "0x01B0BD54"
         }
       },
       {
@@ -2046,10 +2046,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04678",
           "g_cnt": "0x01B0A550",
-          "g_ovl_cur_609c": "0x01B0A54C",
-          "g_ovl_free_6098": "0x01B0A548",
-          "g_ovl_head_6090": "0x01B0A540",
-          "g_ovl_tail_6094": "0x01B0A544"
+          "g_task_run_cursor": "0x01B0A54C",
+          "g_task_free_ring": "0x01B0A548",
+          "g_task_list_head": "0x01B0A540",
+          "g_task_list_tail": "0x01B0A544"
         }
       },
       {
@@ -2059,10 +2059,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B0B578",
           "g_cnt": "0x01B12010",
-          "g_ovl_cur_609c": "0x01B1200C",
-          "g_ovl_free_6098": "0x01B12008",
-          "g_ovl_head_6090": "0x01B12000",
-          "g_ovl_tail_6094": "0x01B12004"
+          "g_task_run_cursor": "0x01B1200C",
+          "g_task_free_ring": "0x01B12008",
+          "g_task_list_head": "0x01B12000",
+          "g_task_list_tail": "0x01B12004"
         }
       },
       {
@@ -2072,10 +2072,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03AD8",
           "g_cnt": "0x01B06E60",
-          "g_ovl_cur_609c": "0x01B06E5C",
-          "g_ovl_free_6098": "0x01B06E58",
-          "g_ovl_head_6090": "0x01B06E50",
-          "g_ovl_tail_6094": "0x01B06E54"
+          "g_task_run_cursor": "0x01B06E5C",
+          "g_task_free_ring": "0x01B06E58",
+          "g_task_list_head": "0x01B06E50",
+          "g_task_list_tail": "0x01B06E54"
         }
       },
       {
@@ -2085,10 +2085,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03BB0",
           "g_cnt": "0x01B096B0",
-          "g_ovl_cur_609c": "0x01B096AC",
-          "g_ovl_free_6098": "0x01B096A8",
-          "g_ovl_head_6090": "0x01B096A0",
-          "g_ovl_tail_6094": "0x01B096A4"
+          "g_task_run_cursor": "0x01B096AC",
+          "g_task_free_ring": "0x01B096A8",
+          "g_task_list_head": "0x01B096A0",
+          "g_task_list_tail": "0x01B096A4"
         }
       },
       {
@@ -2098,10 +2098,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03AC8",
           "g_cnt": "0x01B08D10",
-          "g_ovl_cur_609c": "0x01B08D0C",
-          "g_ovl_free_6098": "0x01B08D08",
-          "g_ovl_head_6090": "0x01B08D00",
-          "g_ovl_tail_6094": "0x01B08D04"
+          "g_task_run_cursor": "0x01B08D0C",
+          "g_task_free_ring": "0x01B08D08",
+          "g_task_list_head": "0x01B08D00",
+          "g_task_list_tail": "0x01B08D04"
         }
       },
       {
@@ -2111,10 +2111,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03978",
           "g_cnt": "0x01B078C0",
-          "g_ovl_cur_609c": "0x01B078BC",
-          "g_ovl_free_6098": "0x01B078B8",
-          "g_ovl_head_6090": "0x01B078B0",
-          "g_ovl_tail_6094": "0x01B078B4"
+          "g_task_run_cursor": "0x01B078BC",
+          "g_task_free_ring": "0x01B078B8",
+          "g_task_list_head": "0x01B078B0",
+          "g_task_list_tail": "0x01B078B4"
         }
       },
       {
@@ -2124,10 +2124,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2137,10 +2137,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03E50",
           "g_cnt": "0x01B09280",
-          "g_ovl_cur_609c": "0x01B0927C",
-          "g_ovl_free_6098": "0x01B09278",
-          "g_ovl_head_6090": "0x01B09270",
-          "g_ovl_tail_6094": "0x01B09274"
+          "g_task_run_cursor": "0x01B0927C",
+          "g_task_free_ring": "0x01B09278",
+          "g_task_list_head": "0x01B09270",
+          "g_task_list_tail": "0x01B09274"
         }
       },
       {
@@ -2150,10 +2150,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05238",
           "g_cnt": "0x01B0AD80",
-          "g_ovl_cur_609c": "0x01B0AD7C",
-          "g_ovl_free_6098": "0x01B0AD78",
-          "g_ovl_head_6090": "0x01B0AD70",
-          "g_ovl_tail_6094": "0x01B0AD74"
+          "g_task_run_cursor": "0x01B0AD7C",
+          "g_task_free_ring": "0x01B0AD78",
+          "g_task_list_head": "0x01B0AD70",
+          "g_task_list_tail": "0x01B0AD74"
         }
       },
       {
@@ -2163,10 +2163,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04F00",
           "g_cnt": "0x01B0AB10",
-          "g_ovl_cur_609c": "0x01B0AB0C",
-          "g_ovl_free_6098": "0x01B0AB08",
-          "g_ovl_head_6090": "0x01B0AB00",
-          "g_ovl_tail_6094": "0x01B0AB04"
+          "g_task_run_cursor": "0x01B0AB0C",
+          "g_task_free_ring": "0x01B0AB08",
+          "g_task_list_head": "0x01B0AB00",
+          "g_task_list_tail": "0x01B0AB04"
         }
       },
       {
@@ -2176,10 +2176,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05FF0",
           "g_cnt": "0x01B0C010",
-          "g_ovl_cur_609c": "0x01B0C00C",
-          "g_ovl_free_6098": "0x01B0C008",
-          "g_ovl_head_6090": "0x01B0C000",
-          "g_ovl_tail_6094": "0x01B0C004"
+          "g_task_run_cursor": "0x01B0C00C",
+          "g_task_free_ring": "0x01B0C008",
+          "g_task_list_head": "0x01B0C000",
+          "g_task_list_tail": "0x01B0C004"
         }
       },
       {
@@ -2189,10 +2189,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03858",
           "g_cnt": "0x01B06400",
-          "g_ovl_cur_609c": "0x01B063FC",
-          "g_ovl_free_6098": "0x01B063F8",
-          "g_ovl_head_6090": "0x01B063F0",
-          "g_ovl_tail_6094": "0x01B063F4"
+          "g_task_run_cursor": "0x01B063FC",
+          "g_task_free_ring": "0x01B063F8",
+          "g_task_list_head": "0x01B063F0",
+          "g_task_list_tail": "0x01B063F4"
         }
       },
       {
@@ -2202,10 +2202,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03808",
           "g_cnt": "0x01B06390",
-          "g_ovl_cur_609c": "0x01B0638C",
-          "g_ovl_free_6098": "0x01B06388",
-          "g_ovl_head_6090": "0x01B06380",
-          "g_ovl_tail_6094": "0x01B06384"
+          "g_task_run_cursor": "0x01B0638C",
+          "g_task_free_ring": "0x01B06388",
+          "g_task_list_head": "0x01B06380",
+          "g_task_list_tail": "0x01B06384"
         }
       },
       {
@@ -2215,10 +2215,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035B0",
           "g_cnt": "0x01B06BC0",
-          "g_ovl_cur_609c": "0x01B06BBC",
-          "g_ovl_free_6098": "0x01B06BB8",
-          "g_ovl_head_6090": "0x01B06BB0",
-          "g_ovl_tail_6094": "0x01B06BB4"
+          "g_task_run_cursor": "0x01B06BBC",
+          "g_task_free_ring": "0x01B06BB8",
+          "g_task_list_head": "0x01B06BB0",
+          "g_task_list_tail": "0x01B06BB4"
         }
       },
       {
@@ -2228,10 +2228,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04BF8",
           "g_cnt": "0x01B0A4A0",
-          "g_ovl_cur_609c": "0x01B0A49C",
-          "g_ovl_free_6098": "0x01B0A498",
-          "g_ovl_head_6090": "0x01B0A490",
-          "g_ovl_tail_6094": "0x01B0A494"
+          "g_task_run_cursor": "0x01B0A49C",
+          "g_task_free_ring": "0x01B0A498",
+          "g_task_list_head": "0x01B0A490",
+          "g_task_list_tail": "0x01B0A494"
         }
       },
       {
@@ -2241,10 +2241,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03908",
           "g_cnt": "0x01B069C0",
-          "g_ovl_cur_609c": "0x01B069BC",
-          "g_ovl_free_6098": "0x01B069B8",
-          "g_ovl_head_6090": "0x01B069B0",
-          "g_ovl_tail_6094": "0x01B069B4"
+          "g_task_run_cursor": "0x01B069BC",
+          "g_task_free_ring": "0x01B069B8",
+          "g_task_list_head": "0x01B069B0",
+          "g_task_list_tail": "0x01B069B4"
         }
       },
       {
@@ -2254,10 +2254,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03808",
           "g_cnt": "0x01B06FE0",
-          "g_ovl_cur_609c": "0x01B06FDC",
-          "g_ovl_free_6098": "0x01B06FD8",
-          "g_ovl_head_6090": "0x01B06FD0",
-          "g_ovl_tail_6094": "0x01B06FD4"
+          "g_task_run_cursor": "0x01B06FDC",
+          "g_task_free_ring": "0x01B06FD8",
+          "g_task_list_head": "0x01B06FD0",
+          "g_task_list_tail": "0x01B06FD4"
         }
       },
       {
@@ -2267,10 +2267,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03C18",
           "g_cnt": "0x01B06D30",
-          "g_ovl_cur_609c": "0x01B06D2C",
-          "g_ovl_free_6098": "0x01B06D28",
-          "g_ovl_head_6090": "0x01B06D20",
-          "g_ovl_tail_6094": "0x01B06D24"
+          "g_task_run_cursor": "0x01B06D2C",
+          "g_task_free_ring": "0x01B06D28",
+          "g_task_list_head": "0x01B06D20",
+          "g_task_list_tail": "0x01B06D24"
         }
       },
       {
@@ -2280,10 +2280,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03848",
           "g_cnt": "0x01B08BD0",
-          "g_ovl_cur_609c": "0x01B08BCC",
-          "g_ovl_free_6098": "0x01B08BC8",
-          "g_ovl_head_6090": "0x01B08BC0",
-          "g_ovl_tail_6094": "0x01B08BC4"
+          "g_task_run_cursor": "0x01B08BCC",
+          "g_task_free_ring": "0x01B08BC8",
+          "g_task_list_head": "0x01B08BC0",
+          "g_task_list_tail": "0x01B08BC4"
         }
       },
       {
@@ -2293,10 +2293,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03878",
           "g_cnt": "0x01B09570",
-          "g_ovl_cur_609c": "0x01B0956C",
-          "g_ovl_free_6098": "0x01B09568",
-          "g_ovl_head_6090": "0x01B09560",
-          "g_ovl_tail_6094": "0x01B09564"
+          "g_task_run_cursor": "0x01B0956C",
+          "g_task_free_ring": "0x01B09568",
+          "g_task_list_head": "0x01B09560",
+          "g_task_list_tail": "0x01B09564"
         }
       },
       {
@@ -2306,10 +2306,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04128",
           "g_cnt": "0x01B08260",
-          "g_ovl_cur_609c": "0x01B0825C",
-          "g_ovl_free_6098": "0x01B08258",
-          "g_ovl_head_6090": "0x01B08250",
-          "g_ovl_tail_6094": "0x01B08254"
+          "g_task_run_cursor": "0x01B0825C",
+          "g_task_free_ring": "0x01B08258",
+          "g_task_list_head": "0x01B08250",
+          "g_task_list_tail": "0x01B08254"
         }
       },
       {
@@ -2319,10 +2319,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03848",
           "g_cnt": "0x01B078D0",
-          "g_ovl_cur_609c": "0x01B078CC",
-          "g_ovl_free_6098": "0x01B078C8",
-          "g_ovl_head_6090": "0x01B078C0",
-          "g_ovl_tail_6094": "0x01B078C4"
+          "g_task_run_cursor": "0x01B078CC",
+          "g_task_free_ring": "0x01B078C8",
+          "g_task_list_head": "0x01B078C0",
+          "g_task_list_tail": "0x01B078C4"
         }
       },
       {
@@ -2332,10 +2332,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B035E0",
           "g_cnt": "0x01B07230",
-          "g_ovl_cur_609c": "0x01B0722C",
-          "g_ovl_free_6098": "0x01B07228",
-          "g_ovl_head_6090": "0x01B07220",
-          "g_ovl_tail_6094": "0x01B07224"
+          "g_task_run_cursor": "0x01B0722C",
+          "g_task_free_ring": "0x01B07228",
+          "g_task_list_head": "0x01B07220",
+          "g_task_list_tail": "0x01B07224"
         }
       },
       {
@@ -2345,10 +2345,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03C80",
           "g_cnt": "0x01B07E80",
-          "g_ovl_cur_609c": "0x01B07E7C",
-          "g_ovl_free_6098": "0x01B07E78",
-          "g_ovl_head_6090": "0x01B07E70",
-          "g_ovl_tail_6094": "0x01B07E74"
+          "g_task_run_cursor": "0x01B07E7C",
+          "g_task_free_ring": "0x01B07E78",
+          "g_task_list_head": "0x01B07E70",
+          "g_task_list_tail": "0x01B07E74"
         }
       },
       {
@@ -2358,10 +2358,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B06468",
           "g_cnt": "0x01B0C8F0",
-          "g_ovl_cur_609c": "0x01B0C8EC",
-          "g_ovl_free_6098": "0x01B0C8E8",
-          "g_ovl_head_6090": "0x01B0C8E0",
-          "g_ovl_tail_6094": "0x01B0C8E4"
+          "g_task_run_cursor": "0x01B0C8EC",
+          "g_task_free_ring": "0x01B0C8E8",
+          "g_task_list_head": "0x01B0C8E0",
+          "g_task_list_tail": "0x01B0C8E4"
         }
       },
       {
@@ -2371,10 +2371,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2384,10 +2384,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2397,10 +2397,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2410,10 +2410,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2423,10 +2423,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03858",
           "g_cnt": "0x01B06400",
-          "g_ovl_cur_609c": "0x01B063FC",
-          "g_ovl_free_6098": "0x01B063F8",
-          "g_ovl_head_6090": "0x01B063F0",
-          "g_ovl_tail_6094": "0x01B063F4"
+          "g_task_run_cursor": "0x01B063FC",
+          "g_task_free_ring": "0x01B063F8",
+          "g_task_list_head": "0x01B063F0",
+          "g_task_list_tail": "0x01B063F4"
         }
       },
       {
@@ -2436,10 +2436,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03808",
           "g_cnt": "0x01B06390",
-          "g_ovl_cur_609c": "0x01B0638C",
-          "g_ovl_free_6098": "0x01B06388",
-          "g_ovl_head_6090": "0x01B06380",
-          "g_ovl_tail_6094": "0x01B06384"
+          "g_task_run_cursor": "0x01B0638C",
+          "g_task_free_ring": "0x01B06388",
+          "g_task_list_head": "0x01B06380",
+          "g_task_list_tail": "0x01B06384"
         }
       },
       {
@@ -2449,10 +2449,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2462,10 +2462,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2475,10 +2475,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2488,10 +2488,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2501,10 +2501,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B07248",
           "g_cnt": "0x01B0D070",
-          "g_ovl_cur_609c": "0x01B0D06C",
-          "g_ovl_free_6098": "0x01B0D068",
-          "g_ovl_head_6090": "0x01B0D060",
-          "g_ovl_tail_6094": "0x01B0D064"
+          "g_task_run_cursor": "0x01B0D06C",
+          "g_task_free_ring": "0x01B0D068",
+          "g_task_list_head": "0x01B0D060",
+          "g_task_list_tail": "0x01B0D064"
         }
       },
       {
@@ -2514,10 +2514,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04FB0",
           "g_cnt": "0x01B09E80",
-          "g_ovl_cur_609c": "0x01B09E7C",
-          "g_ovl_free_6098": "0x01B09E78",
-          "g_ovl_head_6090": "0x01B09E70",
-          "g_ovl_tail_6094": "0x01B09E74"
+          "g_task_run_cursor": "0x01B09E7C",
+          "g_task_free_ring": "0x01B09E78",
+          "g_task_list_head": "0x01B09E70",
+          "g_task_list_tail": "0x01B09E74"
         }
       },
       {
@@ -2527,10 +2527,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B071D8",
           "g_cnt": "0x01B0D9B0",
-          "g_ovl_cur_609c": "0x01B0D9AC",
-          "g_ovl_free_6098": "0x01B0D9A8",
-          "g_ovl_head_6090": "0x01B0D9A0",
-          "g_ovl_tail_6094": "0x01B0D9A4"
+          "g_task_run_cursor": "0x01B0D9AC",
+          "g_task_free_ring": "0x01B0D9A8",
+          "g_task_list_head": "0x01B0D9A0",
+          "g_task_list_tail": "0x01B0D9A4"
         }
       },
       {
@@ -2540,10 +2540,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03958",
           "g_cnt": "0x01B067B0",
-          "g_ovl_cur_609c": "0x01B067AC",
-          "g_ovl_free_6098": "0x01B067A8",
-          "g_ovl_head_6090": "0x01B067A0",
-          "g_ovl_tail_6094": "0x01B067A4"
+          "g_task_run_cursor": "0x01B067AC",
+          "g_task_free_ring": "0x01B067A8",
+          "g_task_list_head": "0x01B067A0",
+          "g_task_list_tail": "0x01B067A4"
         }
       },
       {
@@ -2553,10 +2553,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09E00",
           "g_cnt": "0x01B0FE90",
-          "g_ovl_cur_609c": "0x01B0FE8C",
-          "g_ovl_free_6098": "0x01B0FE88",
-          "g_ovl_head_6090": "0x01B0FE80",
-          "g_ovl_tail_6094": "0x01B0FE84"
+          "g_task_run_cursor": "0x01B0FE8C",
+          "g_task_free_ring": "0x01B0FE88",
+          "g_task_list_head": "0x01B0FE80",
+          "g_task_list_tail": "0x01B0FE84"
         }
       },
       {
@@ -2566,10 +2566,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05B98",
           "g_cnt": "0x01B0C270",
-          "g_ovl_cur_609c": "0x01B0C26C",
-          "g_ovl_free_6098": "0x01B0C268",
-          "g_ovl_head_6090": "0x01B0C260",
-          "g_ovl_tail_6094": "0x01B0C264"
+          "g_task_run_cursor": "0x01B0C26C",
+          "g_task_free_ring": "0x01B0C268",
+          "g_task_list_head": "0x01B0C260",
+          "g_task_list_tail": "0x01B0C264"
         }
       },
       {
@@ -2579,10 +2579,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03748",
           "g_cnt": "0x01B069F0",
-          "g_ovl_cur_609c": "0x01B069EC",
-          "g_ovl_free_6098": "0x01B069E8",
-          "g_ovl_head_6090": "0x01B069E0",
-          "g_ovl_tail_6094": "0x01B069E4"
+          "g_task_run_cursor": "0x01B069EC",
+          "g_task_free_ring": "0x01B069E8",
+          "g_task_list_head": "0x01B069E0",
+          "g_task_list_tail": "0x01B069E4"
         }
       },
       {
@@ -2592,10 +2592,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03790",
           "g_cnt": "0x01B06A40",
-          "g_ovl_cur_609c": "0x01B06A3C",
-          "g_ovl_free_6098": "0x01B06A38",
-          "g_ovl_head_6090": "0x01B06A30",
-          "g_ovl_tail_6094": "0x01B06A34"
+          "g_task_run_cursor": "0x01B06A3C",
+          "g_task_free_ring": "0x01B06A38",
+          "g_task_list_head": "0x01B06A30",
+          "g_task_list_tail": "0x01B06A34"
         }
       },
       {
@@ -2605,10 +2605,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B075B0",
           "g_cnt": "0x01B0DDC0",
-          "g_ovl_cur_609c": "0x01B0DDBC",
-          "g_ovl_free_6098": "0x01B0DDB8",
-          "g_ovl_head_6090": "0x01B0DDB0",
-          "g_ovl_tail_6094": "0x01B0DDB4"
+          "g_task_run_cursor": "0x01B0DDBC",
+          "g_task_free_ring": "0x01B0DDB8",
+          "g_task_list_head": "0x01B0DDB0",
+          "g_task_list_tail": "0x01B0DDB4"
         }
       },
       {
@@ -2618,10 +2618,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B06150",
           "g_cnt": "0x01B0BED0",
-          "g_ovl_cur_609c": "0x01B0BECC",
-          "g_ovl_free_6098": "0x01B0BEC8",
-          "g_ovl_head_6090": "0x01B0BEC0",
-          "g_ovl_tail_6094": "0x01B0BEC4"
+          "g_task_run_cursor": "0x01B0BECC",
+          "g_task_free_ring": "0x01B0BEC8",
+          "g_task_list_head": "0x01B0BEC0",
+          "g_task_list_tail": "0x01B0BEC4"
         }
       },
       {
@@ -2631,10 +2631,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05218",
           "g_cnt": "0x01B0B390",
-          "g_ovl_cur_609c": "0x01B0B38C",
-          "g_ovl_free_6098": "0x01B0B388",
-          "g_ovl_head_6090": "0x01B0B380",
-          "g_ovl_tail_6094": "0x01B0B384"
+          "g_task_run_cursor": "0x01B0B38C",
+          "g_task_free_ring": "0x01B0B388",
+          "g_task_list_head": "0x01B0B380",
+          "g_task_list_tail": "0x01B0B384"
         }
       },
       {
@@ -2644,10 +2644,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05AF0",
           "g_cnt": "0x01B0BF80",
-          "g_ovl_cur_609c": "0x01B0BF7C",
-          "g_ovl_free_6098": "0x01B0BF78",
-          "g_ovl_head_6090": "0x01B0BF70",
-          "g_ovl_tail_6094": "0x01B0BF74"
+          "g_task_run_cursor": "0x01B0BF7C",
+          "g_task_free_ring": "0x01B0BF78",
+          "g_task_list_head": "0x01B0BF70",
+          "g_task_list_tail": "0x01B0BF74"
         }
       },
       {
@@ -2657,10 +2657,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03800",
           "g_cnt": "0x01B06390",
-          "g_ovl_cur_609c": "0x01B0638C",
-          "g_ovl_free_6098": "0x01B06388",
-          "g_ovl_head_6090": "0x01B06380",
-          "g_ovl_tail_6094": "0x01B06384"
+          "g_task_run_cursor": "0x01B0638C",
+          "g_task_free_ring": "0x01B06388",
+          "g_task_list_head": "0x01B06380",
+          "g_task_list_tail": "0x01B06384"
         }
       },
       {
@@ -2670,10 +2670,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04160",
           "g_cnt": "0x01B09320",
-          "g_ovl_cur_609c": "0x01B0931C",
-          "g_ovl_free_6098": "0x01B09318",
-          "g_ovl_head_6090": "0x01B09310",
-          "g_ovl_tail_6094": "0x01B09314"
+          "g_task_run_cursor": "0x01B0931C",
+          "g_task_free_ring": "0x01B09318",
+          "g_task_list_head": "0x01B09310",
+          "g_task_list_tail": "0x01B09314"
         }
       },
       {
@@ -2683,10 +2683,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03FD0",
           "g_cnt": "0x01B0A650",
-          "g_ovl_cur_609c": "0x01B0A64C",
-          "g_ovl_free_6098": "0x01B0A648",
-          "g_ovl_head_6090": "0x01B0A640",
-          "g_ovl_tail_6094": "0x01B0A644"
+          "g_task_run_cursor": "0x01B0A64C",
+          "g_task_free_ring": "0x01B0A648",
+          "g_task_list_head": "0x01B0A640",
+          "g_task_list_tail": "0x01B0A644"
         }
       },
       {
@@ -2696,10 +2696,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B048E0",
           "g_cnt": "0x01B0AE50",
-          "g_ovl_cur_609c": "0x01B0AE4C",
-          "g_ovl_free_6098": "0x01B0AE48",
-          "g_ovl_head_6090": "0x01B0AE40",
-          "g_ovl_tail_6094": "0x01B0AE44"
+          "g_task_run_cursor": "0x01B0AE4C",
+          "g_task_free_ring": "0x01B0AE48",
+          "g_task_list_head": "0x01B0AE40",
+          "g_task_list_tail": "0x01B0AE44"
         }
       },
       {
@@ -2709,10 +2709,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B053F8",
           "g_cnt": "0x01B0B1A0",
-          "g_ovl_cur_609c": "0x01B0B19C",
-          "g_ovl_free_6098": "0x01B0B198",
-          "g_ovl_head_6090": "0x01B0B190",
-          "g_ovl_tail_6094": "0x01B0B194"
+          "g_task_run_cursor": "0x01B0B19C",
+          "g_task_free_ring": "0x01B0B198",
+          "g_task_list_head": "0x01B0B190",
+          "g_task_list_tail": "0x01B0B194"
         }
       },
       {
@@ -2722,10 +2722,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04608",
           "g_cnt": "0x01B0A780",
-          "g_ovl_cur_609c": "0x01B0A77C",
-          "g_ovl_free_6098": "0x01B0A778",
-          "g_ovl_head_6090": "0x01B0A770",
-          "g_ovl_tail_6094": "0x01B0A774"
+          "g_task_run_cursor": "0x01B0A77C",
+          "g_task_free_ring": "0x01B0A778",
+          "g_task_list_head": "0x01B0A770",
+          "g_task_list_tail": "0x01B0A774"
         }
       },
       {
@@ -2735,10 +2735,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05120",
           "g_cnt": "0x01B0B5B0",
-          "g_ovl_cur_609c": "0x01B0B5AC",
-          "g_ovl_free_6098": "0x01B0B5A8",
-          "g_ovl_head_6090": "0x01B0B5A0",
-          "g_ovl_tail_6094": "0x01B0B5A4"
+          "g_task_run_cursor": "0x01B0B5AC",
+          "g_task_free_ring": "0x01B0B5A8",
+          "g_task_list_head": "0x01B0B5A0",
+          "g_task_list_tail": "0x01B0B5A4"
         }
       },
       {
@@ -2748,10 +2748,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B068A0",
           "g_cnt": "0x01B0CF10",
-          "g_ovl_cur_609c": "0x01B0CF0C",
-          "g_ovl_free_6098": "0x01B0CF08",
-          "g_ovl_head_6090": "0x01B0CF00",
-          "g_ovl_tail_6094": "0x01B0CF04"
+          "g_task_run_cursor": "0x01B0CF0C",
+          "g_task_free_ring": "0x01B0CF08",
+          "g_task_list_head": "0x01B0CF00",
+          "g_task_list_tail": "0x01B0CF04"
         }
       },
       {
@@ -2761,10 +2761,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B060E8",
           "g_cnt": "0x01B0C170",
-          "g_ovl_cur_609c": "0x01B0C16C",
-          "g_ovl_free_6098": "0x01B0C168",
-          "g_ovl_head_6090": "0x01B0C160",
-          "g_ovl_tail_6094": "0x01B0C164"
+          "g_task_run_cursor": "0x01B0C16C",
+          "g_task_free_ring": "0x01B0C168",
+          "g_task_list_head": "0x01B0C160",
+          "g_task_list_tail": "0x01B0C164"
         }
       },
       {
@@ -2774,10 +2774,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B08DA8",
           "g_cnt": "0x01B0F830",
-          "g_ovl_cur_609c": "0x01B0F82C",
-          "g_ovl_free_6098": "0x01B0F828",
-          "g_ovl_head_6090": "0x01B0F820",
-          "g_ovl_tail_6094": "0x01B0F824"
+          "g_task_run_cursor": "0x01B0F82C",
+          "g_task_free_ring": "0x01B0F828",
+          "g_task_list_head": "0x01B0F820",
+          "g_task_list_tail": "0x01B0F824"
         }
       },
       {
@@ -2787,10 +2787,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05FD0",
           "g_cnt": "0x01B0C6A0",
-          "g_ovl_cur_609c": "0x01B0C69C",
-          "g_ovl_free_6098": "0x01B0C698",
-          "g_ovl_head_6090": "0x01B0C690",
-          "g_ovl_tail_6094": "0x01B0C694"
+          "g_task_run_cursor": "0x01B0C69C",
+          "g_task_free_ring": "0x01B0C698",
+          "g_task_list_head": "0x01B0C690",
+          "g_task_list_tail": "0x01B0C694"
         }
       },
       {
@@ -2800,10 +2800,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B037F0",
           "g_cnt": "0x01B07FD0",
-          "g_ovl_cur_609c": "0x01B07FCC",
-          "g_ovl_free_6098": "0x01B07FC8",
-          "g_ovl_head_6090": "0x01B07FC0",
-          "g_ovl_tail_6094": "0x01B07FC4"
+          "g_task_run_cursor": "0x01B07FCC",
+          "g_task_free_ring": "0x01B07FC8",
+          "g_task_list_head": "0x01B07FC0",
+          "g_task_list_tail": "0x01B07FC4"
         }
       },
       {
@@ -2813,10 +2813,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03838",
           "g_cnt": "0x01B086F0",
-          "g_ovl_cur_609c": "0x01B086EC",
-          "g_ovl_free_6098": "0x01B086E8",
-          "g_ovl_head_6090": "0x01B086E0",
-          "g_ovl_tail_6094": "0x01B086E4"
+          "g_task_run_cursor": "0x01B086EC",
+          "g_task_free_ring": "0x01B086E8",
+          "g_task_list_head": "0x01B086E0",
+          "g_task_list_tail": "0x01B086E4"
         }
       },
       {
@@ -2826,10 +2826,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09B30",
           "g_cnt": "0x01B0FBC0",
-          "g_ovl_cur_609c": "0x01B0FBBC",
-          "g_ovl_free_6098": "0x01B0FBB8",
-          "g_ovl_head_6090": "0x01B0FBB0",
-          "g_ovl_tail_6094": "0x01B0FBB4"
+          "g_task_run_cursor": "0x01B0FBBC",
+          "g_task_free_ring": "0x01B0FBB8",
+          "g_task_list_head": "0x01B0FBB0",
+          "g_task_list_tail": "0x01B0FBB4"
         }
       },
       {
@@ -2839,10 +2839,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03988",
           "g_cnt": "0x01B06E00",
-          "g_ovl_cur_609c": "0x01B06DFC",
-          "g_ovl_free_6098": "0x01B06DF8",
-          "g_ovl_head_6090": "0x01B06DF0",
-          "g_ovl_tail_6094": "0x01B06DF4"
+          "g_task_run_cursor": "0x01B06DFC",
+          "g_task_free_ring": "0x01B06DF8",
+          "g_task_list_head": "0x01B06DF0",
+          "g_task_list_tail": "0x01B06DF4"
         }
       },
       {
@@ -2852,10 +2852,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A98",
           "g_cnt": "0x01B07A30",
-          "g_ovl_cur_609c": "0x01B07A2C",
-          "g_ovl_free_6098": "0x01B07A28",
-          "g_ovl_head_6090": "0x01B07A20",
-          "g_ovl_tail_6094": "0x01B07A24"
+          "g_task_run_cursor": "0x01B07A2C",
+          "g_task_free_ring": "0x01B07A28",
+          "g_task_list_head": "0x01B07A20",
+          "g_task_list_tail": "0x01B07A24"
         }
       },
       {
@@ -2865,10 +2865,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03988",
           "g_cnt": "0x01B06E00",
-          "g_ovl_cur_609c": "0x01B06DFC",
-          "g_ovl_free_6098": "0x01B06DF8",
-          "g_ovl_head_6090": "0x01B06DF0",
-          "g_ovl_tail_6094": "0x01B06DF4"
+          "g_task_run_cursor": "0x01B06DFC",
+          "g_task_free_ring": "0x01B06DF8",
+          "g_task_list_head": "0x01B06DF0",
+          "g_task_list_tail": "0x01B06DF4"
         }
       },
       {
@@ -2878,10 +2878,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03988",
           "g_cnt": "0x01B06E00",
-          "g_ovl_cur_609c": "0x01B06DFC",
-          "g_ovl_free_6098": "0x01B06DF8",
-          "g_ovl_head_6090": "0x01B06DF0",
-          "g_ovl_tail_6094": "0x01B06DF4"
+          "g_task_run_cursor": "0x01B06DFC",
+          "g_task_free_ring": "0x01B06DF8",
+          "g_task_list_head": "0x01B06DF0",
+          "g_task_list_tail": "0x01B06DF4"
         }
       },
       {
@@ -2891,10 +2891,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A98",
           "g_cnt": "0x01B07A30",
-          "g_ovl_cur_609c": "0x01B07A2C",
-          "g_ovl_free_6098": "0x01B07A28",
-          "g_ovl_head_6090": "0x01B07A20",
-          "g_ovl_tail_6094": "0x01B07A24"
+          "g_task_run_cursor": "0x01B07A2C",
+          "g_task_free_ring": "0x01B07A28",
+          "g_task_list_head": "0x01B07A20",
+          "g_task_list_tail": "0x01B07A24"
         }
       },
       {
@@ -2904,10 +2904,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A98",
           "g_cnt": "0x01B07A30",
-          "g_ovl_cur_609c": "0x01B07A2C",
-          "g_ovl_free_6098": "0x01B07A28",
-          "g_ovl_head_6090": "0x01B07A20",
-          "g_ovl_tail_6094": "0x01B07A24"
+          "g_task_run_cursor": "0x01B07A2C",
+          "g_task_free_ring": "0x01B07A28",
+          "g_task_list_head": "0x01B07A20",
+          "g_task_list_tail": "0x01B07A24"
         }
       },
       {
@@ -2917,10 +2917,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03988",
           "g_cnt": "0x01B06E00",
-          "g_ovl_cur_609c": "0x01B06DFC",
-          "g_ovl_free_6098": "0x01B06DF8",
-          "g_ovl_head_6090": "0x01B06DF0",
-          "g_ovl_tail_6094": "0x01B06DF4"
+          "g_task_run_cursor": "0x01B06DFC",
+          "g_task_free_ring": "0x01B06DF8",
+          "g_task_list_head": "0x01B06DF0",
+          "g_task_list_tail": "0x01B06DF4"
         }
       },
       {
@@ -2930,10 +2930,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A98",
           "g_cnt": "0x01B07A30",
-          "g_ovl_cur_609c": "0x01B07A2C",
-          "g_ovl_free_6098": "0x01B07A28",
-          "g_ovl_head_6090": "0x01B07A20",
-          "g_ovl_tail_6094": "0x01B07A24"
+          "g_task_run_cursor": "0x01B07A2C",
+          "g_task_free_ring": "0x01B07A28",
+          "g_task_list_head": "0x01B07A20",
+          "g_task_list_tail": "0x01B07A24"
         }
       },
       {
@@ -2943,10 +2943,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03858",
           "g_cnt": "0x01B085E0",
-          "g_ovl_cur_609c": "0x01B085DC",
-          "g_ovl_free_6098": "0x01B085D8",
-          "g_ovl_head_6090": "0x01B085D0",
-          "g_ovl_tail_6094": "0x01B085D4"
+          "g_task_run_cursor": "0x01B085DC",
+          "g_task_free_ring": "0x01B085D8",
+          "g_task_list_head": "0x01B085D0",
+          "g_task_list_tail": "0x01B085D4"
         }
       },
       {
@@ -2956,10 +2956,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03610",
           "g_cnt": "0x01B06E20",
-          "g_ovl_cur_609c": "0x01B06E1C",
-          "g_ovl_free_6098": "0x01B06E18",
-          "g_ovl_head_6090": "0x01B06E10",
-          "g_ovl_tail_6094": "0x01B06E14"
+          "g_task_run_cursor": "0x01B06E1C",
+          "g_task_free_ring": "0x01B06E18",
+          "g_task_list_head": "0x01B06E10",
+          "g_task_list_tail": "0x01B06E14"
         }
       },
       {
@@ -2969,10 +2969,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03890",
           "g_cnt": "0x01B08880",
-          "g_ovl_cur_609c": "0x01B0887C",
-          "g_ovl_free_6098": "0x01B08878",
-          "g_ovl_head_6090": "0x01B08870",
-          "g_ovl_tail_6094": "0x01B08874"
+          "g_task_run_cursor": "0x01B0887C",
+          "g_task_free_ring": "0x01B08878",
+          "g_task_list_head": "0x01B08870",
+          "g_task_list_tail": "0x01B08874"
         }
       },
       {
@@ -2982,10 +2982,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B04A98",
           "g_cnt": "0x01B09BC0",
-          "g_ovl_cur_609c": "0x01B09BBC",
-          "g_ovl_free_6098": "0x01B09BB8",
-          "g_ovl_head_6090": "0x01B09BB0",
-          "g_ovl_tail_6094": "0x01B09BB4"
+          "g_task_run_cursor": "0x01B09BBC",
+          "g_task_free_ring": "0x01B09BB8",
+          "g_task_list_head": "0x01B09BB0",
+          "g_task_list_tail": "0x01B09BB4"
         }
       },
       {
@@ -2995,10 +2995,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B05170",
           "g_cnt": "0x01B0B6A0",
-          "g_ovl_cur_609c": "0x01B0B69C",
-          "g_ovl_free_6098": "0x01B0B698",
-          "g_ovl_head_6090": "0x01B0B690",
-          "g_ovl_tail_6094": "0x01B0B694"
+          "g_task_run_cursor": "0x01B0B69C",
+          "g_task_free_ring": "0x01B0B698",
+          "g_task_list_head": "0x01B0B690",
+          "g_task_list_tail": "0x01B0B694"
         }
       },
       {
@@ -3008,10 +3008,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03918",
           "g_cnt": "0x01B080F0",
-          "g_ovl_cur_609c": "0x01B080EC",
-          "g_ovl_free_6098": "0x01B080E8",
-          "g_ovl_head_6090": "0x01B080E0",
-          "g_ovl_tail_6094": "0x01B080E4"
+          "g_task_run_cursor": "0x01B080EC",
+          "g_task_free_ring": "0x01B080E8",
+          "g_task_list_head": "0x01B080E0",
+          "g_task_list_tail": "0x01B080E4"
         }
       },
       {
@@ -3021,10 +3021,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03B58",
           "g_cnt": "0x01B09630",
-          "g_ovl_cur_609c": "0x01B0962C",
-          "g_ovl_free_6098": "0x01B09628",
-          "g_ovl_head_6090": "0x01B09620",
-          "g_ovl_tail_6094": "0x01B09624"
+          "g_task_run_cursor": "0x01B0962C",
+          "g_task_free_ring": "0x01B09628",
+          "g_task_list_head": "0x01B09620",
+          "g_task_list_tail": "0x01B09624"
         }
       },
       {
@@ -3034,10 +3034,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B038D0",
           "g_cnt": "0x01B080B0",
-          "g_ovl_cur_609c": "0x01B080AC",
-          "g_ovl_free_6098": "0x01B080A8",
-          "g_ovl_head_6090": "0x01B080A0",
-          "g_ovl_tail_6094": "0x01B080A4"
+          "g_task_run_cursor": "0x01B080AC",
+          "g_task_free_ring": "0x01B080A8",
+          "g_task_list_head": "0x01B080A0",
+          "g_task_list_tail": "0x01B080A4"
         }
       },
       {
@@ -3047,10 +3047,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03AA8",
           "g_cnt": "0x01B095B0",
-          "g_ovl_cur_609c": "0x01B095AC",
-          "g_ovl_free_6098": "0x01B095A8",
-          "g_ovl_head_6090": "0x01B095A0",
-          "g_ovl_tail_6094": "0x01B095A4"
+          "g_task_run_cursor": "0x01B095AC",
+          "g_task_free_ring": "0x01B095A8",
+          "g_task_list_head": "0x01B095A0",
+          "g_task_list_tail": "0x01B095A4"
         }
       },
       {
@@ -3060,10 +3060,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03A70",
           "g_cnt": "0x01B08920",
-          "g_ovl_cur_609c": "0x01B0891C",
-          "g_ovl_free_6098": "0x01B08918",
-          "g_ovl_head_6090": "0x01B08910",
-          "g_ovl_tail_6094": "0x01B08914"
+          "g_task_run_cursor": "0x01B0891C",
+          "g_task_free_ring": "0x01B08918",
+          "g_task_list_head": "0x01B08910",
+          "g_task_list_tail": "0x01B08914"
         }
       },
       {
@@ -3073,10 +3073,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09E00",
           "g_cnt": "0x01B0FE90",
-          "g_ovl_cur_609c": "0x01B0FE8C",
-          "g_ovl_free_6098": "0x01B0FE88",
-          "g_ovl_head_6090": "0x01B0FE80",
-          "g_ovl_tail_6094": "0x01B0FE84"
+          "g_task_run_cursor": "0x01B0FE8C",
+          "g_task_free_ring": "0x01B0FE88",
+          "g_task_list_head": "0x01B0FE80",
+          "g_task_list_tail": "0x01B0FE84"
         }
       },
       {
@@ -3086,10 +3086,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09B30",
           "g_cnt": "0x01B0FBC0",
-          "g_ovl_cur_609c": "0x01B0FBBC",
-          "g_ovl_free_6098": "0x01B0FBB8",
-          "g_ovl_head_6090": "0x01B0FBB0",
-          "g_ovl_tail_6094": "0x01B0FBB4"
+          "g_task_run_cursor": "0x01B0FBBC",
+          "g_task_free_ring": "0x01B0FBB8",
+          "g_task_list_head": "0x01B0FBB0",
+          "g_task_list_tail": "0x01B0FBB4"
         }
       },
       {
@@ -3099,10 +3099,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09E00",
           "g_cnt": "0x01B0FE90",
-          "g_ovl_cur_609c": "0x01B0FE8C",
-          "g_ovl_free_6098": "0x01B0FE88",
-          "g_ovl_head_6090": "0x01B0FE80",
-          "g_ovl_tail_6094": "0x01B0FE84"
+          "g_task_run_cursor": "0x01B0FE8C",
+          "g_task_free_ring": "0x01B0FE88",
+          "g_task_list_head": "0x01B0FE80",
+          "g_task_list_tail": "0x01B0FE84"
         }
       },
       {
@@ -3112,10 +3112,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09B30",
           "g_cnt": "0x01B0FBC0",
-          "g_ovl_cur_609c": "0x01B0FBBC",
-          "g_ovl_free_6098": "0x01B0FBB8",
-          "g_ovl_head_6090": "0x01B0FBB0",
-          "g_ovl_tail_6094": "0x01B0FBB4"
+          "g_task_run_cursor": "0x01B0FBBC",
+          "g_task_free_ring": "0x01B0FBB8",
+          "g_task_list_head": "0x01B0FBB0",
+          "g_task_list_tail": "0x01B0FBB4"
         }
       },
       {
@@ -3125,10 +3125,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09E00",
           "g_cnt": "0x01B0FE90",
-          "g_ovl_cur_609c": "0x01B0FE8C",
-          "g_ovl_free_6098": "0x01B0FE88",
-          "g_ovl_head_6090": "0x01B0FE80",
-          "g_ovl_tail_6094": "0x01B0FE84"
+          "g_task_run_cursor": "0x01B0FE8C",
+          "g_task_free_ring": "0x01B0FE88",
+          "g_task_list_head": "0x01B0FE80",
+          "g_task_list_tail": "0x01B0FE84"
         }
       },
       {
@@ -3138,10 +3138,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09B30",
           "g_cnt": "0x01B0FBC0",
-          "g_ovl_cur_609c": "0x01B0FBBC",
-          "g_ovl_free_6098": "0x01B0FBB8",
-          "g_ovl_head_6090": "0x01B0FBB0",
-          "g_ovl_tail_6094": "0x01B0FBB4"
+          "g_task_run_cursor": "0x01B0FBBC",
+          "g_task_free_ring": "0x01B0FBB8",
+          "g_task_list_head": "0x01B0FBB0",
+          "g_task_list_tail": "0x01B0FBB4"
         }
       },
       {
@@ -3151,10 +3151,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09E00",
           "g_cnt": "0x01B0FE90",
-          "g_ovl_cur_609c": "0x01B0FE8C",
-          "g_ovl_free_6098": "0x01B0FE88",
-          "g_ovl_head_6090": "0x01B0FE80",
-          "g_ovl_tail_6094": "0x01B0FE84"
+          "g_task_run_cursor": "0x01B0FE8C",
+          "g_task_free_ring": "0x01B0FE88",
+          "g_task_list_head": "0x01B0FE80",
+          "g_task_list_tail": "0x01B0FE84"
         }
       },
       {
@@ -3164,10 +3164,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B09B30",
           "g_cnt": "0x01B0FBC0",
-          "g_ovl_cur_609c": "0x01B0FBBC",
-          "g_ovl_free_6098": "0x01B0FBB8",
-          "g_ovl_head_6090": "0x01B0FBB0",
-          "g_ovl_tail_6094": "0x01B0FBB4"
+          "g_task_run_cursor": "0x01B0FBBC",
+          "g_task_free_ring": "0x01B0FBB8",
+          "g_task_list_head": "0x01B0FBB0",
+          "g_task_list_tail": "0x01B0FBB4"
         }
       },
       {
@@ -3177,10 +3177,10 @@
         "syms": {
           "effect_task_pop_child": "0x01B03890",
           "g_cnt": "0x01B08880",
-          "g_ovl_cur_609c": "0x01B0887C",
-          "g_ovl_free_6098": "0x01B08878",
-          "g_ovl_head_6090": "0x01B08870",
-          "g_ovl_tail_6094": "0x01B08874"
+          "g_task_run_cursor": "0x01B0887C",
+          "g_task_free_ring": "0x01B08878",
+          "g_task_list_head": "0x01B08870",
+          "g_task_list_tail": "0x01B08874"
         }
       }
     ]
@@ -3206,13 +3206,13 @@
       "particle_mgr_init": "0x01B03688",
       "particle_mgr_start": "0x01B03760",
       "g_ovl_buf": "0x01B89500",
-      "g_ovl_ctx": "0x01B042A0",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_04c8": "0x01B004C8",
+      "g_hit_particle": "0x01B042A0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_sound_cmds": "0x01B004C8",
       "effect_apply_damage_all": "0x01B03D00",
       "g_ovl_mgr": "0x01B04258",
-      "g_ovl_ptr_43d0": "0x01B043D0",
-      "g_ovl_ptr_43d4": "0x01B043D4",
+      "g_particle_heap_buf": "0x01B043D0",
+      "g_ppp_packet_buf": "0x01B043D4",
       "g_ovl_res": "0x01B09FD0"
     },
     "cflags": [
@@ -3232,13 +3232,13 @@
           "particle_mgr_init": "0x01B03688",
           "particle_mgr_start": "0x01B03760",
           "g_ovl_buf": "0x01B89500",
-          "g_ovl_ctx": "0x01B042A0",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_04c8": "0x01B004C8",
+          "g_hit_particle": "0x01B042A0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_sound_cmds": "0x01B004C8",
           "effect_apply_damage_all": "0x01B03D00",
           "g_ovl_mgr": "0x01B04258",
-          "g_ovl_ptr_43d0": "0x01B043D0",
-          "g_ovl_ptr_43d4": "0x01B043D4",
+          "g_particle_heap_buf": "0x01B043D0",
+          "g_ppp_packet_buf": "0x01B043D4",
           "g_ovl_res": "0x01B09FD0"
         }
       },
@@ -3255,13 +3255,13 @@
           "particle_mgr_init": "0x01B03638",
           "particle_mgr_start": "0x01B03710",
           "g_ovl_buf": "0x01B83800",
-          "g_ovl_ctx": "0x01B04250",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_04c8": "0x01B00478",
+          "g_hit_particle": "0x01B04250",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_sound_cmds": "0x01B00478",
           "effect_apply_damage_all": "0x01B03CB0",
           "g_ovl_mgr": "0x01B04208",
-          "g_ovl_ptr_43d0": "0x01B04380",
-          "g_ovl_ptr_43d4": "0x01B04384",
+          "g_particle_heap_buf": "0x01B04380",
+          "g_ppp_packet_buf": "0x01B04384",
           "g_ovl_res": "0x01B09F90"
         }
       },
@@ -3278,13 +3278,13 @@
           "particle_mgr_init": "0x01B03638",
           "particle_mgr_start": "0x01B03710",
           "g_ovl_buf": "0x01B82A00",
-          "g_ovl_ctx": "0x01B04250",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_04c8": "0x01B00478",
+          "g_hit_particle": "0x01B04250",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_sound_cmds": "0x01B00478",
           "effect_apply_damage_all": "0x01B03CB0",
           "g_ovl_mgr": "0x01B04208",
-          "g_ovl_ptr_43d0": "0x01B04380",
-          "g_ovl_ptr_43d4": "0x01B04384",
+          "g_particle_heap_buf": "0x01B04380",
+          "g_ppp_packet_buf": "0x01B04384",
           "g_ovl_res": "0x01B09F90"
         }
       },
@@ -3301,13 +3301,13 @@
           "particle_mgr_init": "0x01B03638",
           "particle_mgr_start": "0x01B03710",
           "g_ovl_buf": "0x01B85DC0",
-          "g_ovl_ctx": "0x01B04250",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_04c8": "0x01B00478",
+          "g_hit_particle": "0x01B04250",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_sound_cmds": "0x01B00478",
           "effect_apply_damage_all": "0x01B03CB0",
           "g_ovl_mgr": "0x01B04208",
-          "g_ovl_ptr_43d0": "0x01B04380",
-          "g_ovl_ptr_43d4": "0x01B04384",
+          "g_particle_heap_buf": "0x01B04380",
+          "g_ppp_packet_buf": "0x01B04384",
           "g_ovl_res": "0x01B09F90"
         }
       }

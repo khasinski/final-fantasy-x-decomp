@@ -14,7 +14,7 @@ void reels_status_ball_flight_task_underwater(P8Task *a0)
 {
     float v00[4];
     SceneMotion *ent = a0->arg.work;
-    DirectGroup *subB = &D_01B0DCA8->subB;
+    DirectGroup *subB = &g_scene->subB;
     float t;
     float omt;
     s32 i;
@@ -33,7 +33,7 @@ void reels_status_ball_flight_task_underwater(P8Task *a0)
     if (ent->remaining <= 0) {
         s32 cnt;
         reels_status_hit_start_with_se(ent, ent->rotation, subB->mode);
-        particle_mgr_free(&D_01B0DBE0, &ent->object);
+        particle_mgr_free(&g_particle_mgr, &ent->object);
         cnt = subB->completed;
         subB->completed = cnt + 1;
         effect_task_free(a0);

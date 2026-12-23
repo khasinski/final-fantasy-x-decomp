@@ -20,14 +20,14 @@ typedef struct {
 extern void fire_burst_task(void);
 extern void EgoTask_init(void *msg);
 extern void EgoTaskTag_push_back(void *msg);
-extern void fn_ovl_34e0(void *msg);
-extern void fn_ovl_3240(void *msg);
-extern void fn_ovl_8cf8(void *msg);
-extern void fn_ovl_8cc0(void *msg);
+extern void EgoChr_init(void *msg);
+extern void EgoChr_get_optpos17_grounded_thunk(void *msg);
+extern void EgoSe_init(void *msg);
+extern void EgoSe_start_thunk(void *msg);
 
-extern u8 g_ovl_b398;
-extern u8 g_ovl_dat_0820[];
-extern u8 g_ovl_dat_07a8[];
+extern u8 g_target_ids;
+extern u8 g_target_ego_chr[];
+extern u8 g_burst_ses[];
 
 void fire_burst_start(Ovl9120Eff_09120 *eff) {
     void *m0[10];
@@ -43,17 +43,17 @@ void fire_burst_start(Ovl9120Eff_09120 *eff) {
     m0[2] = eff;
     EgoTask_init(m0);
 
-    m0[0] = g_ovl_dat_0750;
+    m0[0] = g_task_tag;
     m0[1] = eff;
     EgoTaskTag_push_back(m0);
 
-    p820 = g_ovl_dat_0820;
-    p768 = g_ovl_dat_0768;
+    p820 = g_target_ego_chr;
+    p768 = g_scene_root;
     ((Msg34e0 *)m0)->a = p820;
     ((Msg34e0 *)m0)->b = p768;
-    ((Msg34e0 *)m0)->c = g_ovl_b398;
+    ((Msg34e0 *)m0)->c = g_target_ids;
     ((Msg34e0 *)m0)->d = 0;
-    fn_ovl_34e0(m0);
+    EgoChr_init(m0);
 
     m0[0] = p1248;
     m0[1] = p768;
@@ -62,13 +62,13 @@ void fire_burst_start(Ovl9120Eff_09120 *eff) {
     m0[0] = p820;
     m0[1] = eff->b500;
     m0[2] = 0;
-    fn_ovl_3240(m0);
+    EgoChr_get_optpos17_grounded_thunk(m0);
 
     {
-        void *p370 = g_ovl_p370;
+        void *p370 = g_effect_oef2;
         void **v0;
-        p7a8 = g_ovl_dat_07a8;
-        p540 = g_ovl_dat_0540;
+        p7a8 = g_burst_ses;
+        p540 = g_root_mat;
         v0 = m0 + 4;
         m0[4] = p7a8;
         m0[8] = p370;
@@ -77,24 +77,24 @@ void fire_burst_start(Ovl9120Eff_09120 *eff) {
         v0[2] = p540;
         m0[7] = p1248;
         m0[9] = 0;
-        fn_ovl_8cf8(v0);
+        EgoSe_init(v0);
     }
 
     m0[0] = p7a8;
     m0[1] = 0;
-    fn_ovl_8cc0(m0);
+    EgoSe_start_thunk(m0);
 
     m0[0] = p7a8_2;
     m0[1] = p768;
     m0[2] = p540;
     m0[3] = p1248;
-    m0[4] = g_ovl_p370;
+    m0[4] = g_effect_oef2;
     m0[5] = (void *)1;
-    fn_ovl_8cf8(m0);
+    EgoSe_init(m0);
 
     m0[0] = p7a8_2;
     m0[1] = 0;
-    fn_ovl_8cc0(m0);
+    EgoSe_start_thunk(m0);
 
     eff->wB10 = 0;
     eff->wB14 = 0;

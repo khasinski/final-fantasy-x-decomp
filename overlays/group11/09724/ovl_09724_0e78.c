@@ -42,7 +42,7 @@ void effect_env_tri_draw_shape1_rot094(OvlCbObj *a0)
     OvlGfx *gfx;
     long *p;
 
-    vu0_env_tri_set_rot(0.94f, g_ovl_ang);
+    vu0_env_tri_set_rot(0.94f, g_env_tri_rot_y);
     p50 = a0->s50;
     sub = &a0->sub110;
     gfx = g_PppCurrentHeapMgr->p20;
@@ -57,7 +57,7 @@ void effect_env_tri_draw_shape8_rot0(OvlCbObj *a0)
     OvlGfx *gfx;
     long *p;
 
-    vu0_env_tri_set_rot(0.0f, g_ovl_ang);
+    vu0_env_tri_set_rot(0.0f, g_env_tri_rot_y);
     p50 = a0->s50;
     sub = &a0->sub130;
     gfx = g_PppCurrentHeapMgr->p20;

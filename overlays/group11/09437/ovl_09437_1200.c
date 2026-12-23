@@ -10,7 +10,7 @@ typedef struct {
     u8 pad0[0x60];
 } GsLoadImage_09437;
 
-extern void *D_01B0A5F4;
+extern void *g_framebuffer_save_buf;
 
 extern int sceGsSetDefLoadImage(GsLoadImage_09437 *, short, short, short, short, short, short, short);
 extern int sceGsExecLoadImage(GsLoadImage_09437 *, void *);
@@ -23,7 +23,7 @@ void effect_framebuffer_restore(void) {
     func_002DA610(0, 0);
     sceGsSetDefLoadImage(&img, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
-    sceGsExecLoadImage(&img, D_01B0A5F4);
+    sceGsExecLoadImage(&img, g_framebuffer_save_buf);
     func_002DA610(0, 0);
 
     ch = sceDmaGetChan(2);

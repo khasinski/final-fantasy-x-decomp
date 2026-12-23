@@ -23,7 +23,7 @@ typedef struct {
     u8 buffer1[0x2430];
 } PairedEffect;
 
-extern PairPalette D_01B004F0[];
+extern PairPalette g_beam_path_cfgs[];
 void power_wave_dual_beam_task(EgoTaskCall *);
 void power_wave_dual_beam_start(PairedEffect *, EgoPairActor *, EgoPairActor *, s32, EgoVec *);
 

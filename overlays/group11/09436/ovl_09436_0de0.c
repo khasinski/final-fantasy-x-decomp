@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern s32 D_01B00748[];
+extern s32 g_low_backflip_scenes[];
 
 extern void effect_target_get_pos(s32, void *, s32);
 extern void energy_rain_find_closest_target(void);
@@ -11,7 +11,7 @@ extern void energy_rain_plan_vault(void);
 extern void energy_rain_plan_backflip(void);
 
 void energy_rain_precompute_cam_buf(void) {
-    u8 *base = D_01BD9FC0;
+    u8 *base = g_work_mem;
     u8 *s;
     s32 id;
     s32 *p;
@@ -19,11 +19,11 @@ void energy_rain_precompute_cam_buf(void) {
     s32 idx;
 
     s = base + 0x1C0000;
-    D_01B09358 = s;
+    g_scene_work = s;
     effect_target_get_pos(-1, s + 0xF70, 0);
     id = MsGetBattleScene();
     res = -1;
-    p = D_01B00748;
+    p = g_low_backflip_scenes;
     idx = 0;
     while (*p != -1) {
         if (*p == id) {

@@ -13,7 +13,7 @@ typedef struct {
     OvlState_09526_2068 *p04;
 } OvlTask_09526_2068;
 
-extern int g_ovl_6c0;
+extern int g_caster_id;
 
 extern int MsGetMotionNum(int);
 extern void EgoListItm_unlink(void *);
@@ -36,15 +36,15 @@ retry:
         }
         break;
     case 10:
-        if (MsGetMotionNum(g_ovl_6c0) == 0x79) {
-            MsEffectSetMotion(g_ovl_6c0, 0x7A);
+        if (MsGetMotionNum(g_caster_id) == 0x79) {
+            MsEffectSetMotion(g_caster_id, 0x7A);
         } else {
-            MsEffectSetMotion(g_ovl_6c0, 0x8A);
+            MsEffectSetMotion(g_caster_id, 0x8A);
         }
         st->state++;
         break;
     case 11:
-        if (MsEffectCheckMotion(g_ovl_6c0)) {
+        if (MsEffectCheckMotion(g_caster_id)) {
             x = task->w00;
             EgoListItm_unlink(&x);
             st->state = 20000;

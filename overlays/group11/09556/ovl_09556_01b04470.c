@@ -52,26 +52,26 @@ typedef struct {
     u8 pad20[16];
 } Draw_09556;
 
-extern u8 D_01B008E4;
-extern Vector D_01B00760[4], D_01B00810[4], D_01B00850[4];
-extern void *D_01B00048;
+extern u8 g_ego_visit_mark;
+extern Vector g_root_world_mtx[4], g_ego_camera_mtx[4], g_ego_screen_mtx[4];
+extern void *g_ego_packet_ptr;
 extern float eff_sin_t[4096];
 extern void sceVu0SubVector(void *, void *, void *), sceVu0DivVector(void *, void *, float);
 extern float KeVu0VecLen(void *);
 extern void *op_shape_draw(void *, void *);
-extern void func_01B0B8F8(void *), func_01B0B800(void *), func_01B0BD78(void *),
-    func_01B0BCD0(void *), func_01B0CA30(void *), func_01B0C988(void *),
-    EgoListItm_unlink(void *), func_01B10940(void *);
+extern void EgoVec_detach_thunk(void *), EgoVec_free(void *), EgoIVec_detach_thunk(void *),
+    EgoIVec_free_thunk(void *), EgoStdMat_detach_thunk(void *), EgoStdMat_free_thunk(void *),
+    EgoListItm_unlink(void *), EgoTask_free(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
-DEF_CALL1(func_01B0B8F8)
-DEF_CALL1(func_01B0B800)
-DEF_CALL1(func_01B0BD78)
-DEF_CALL1(func_01B0BCD0)
-DEF_CALL1(func_01B0CA30)
-DEF_CALL1(func_01B0C988)
+DEF_CALL1(EgoVec_detach_thunk)
+DEF_CALL1(EgoVec_free)
+DEF_CALL1(EgoIVec_detach_thunk)
+DEF_CALL1(EgoIVec_free_thunk)
+DEF_CALL1(EgoStdMat_detach_thunk)
+DEF_CALL1(EgoStdMat_free_thunk)
 DEF_CALL1(EgoListItm_unlink)
-DEF_CALL1(func_01B10940)
+DEF_CALL1(EgoTask_free)
 
 /* Tier 1.5: rotate the first two matrix rows by the sine (x) and cosine (y) in rotation. */
 #define ROTATE_TRAIL_BASIS(matrix, rotation) \
@@ -96,7 +96,7 @@ void razzia_lance_trail_task(Task_09556 *task)
     float opacity, scale, spacing, remaining, distance, length;
 
     work.visit.source = trail->source;
-    work.visit.mark = D_01B008E4;
+    work.visit.mark = g_ego_visit_mark;
     work.visit.source->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&work.visit);
 retry:
     switch (trail->state) {
@@ -152,7 +152,7 @@ retry:
             work.draw.field0e = work.draw.field0c = 0;
             work.draw.field1c = 0;
             shape = trail->animation;
-            sceVu0CopyMatrix(work.basis, D_01B00760);
+            sceVu0CopyMatrix(work.basis, g_root_world_mtx);
             work.basis[0][0] *= 0.2f;
             work.basis[1][1] *= 0.2f;
             work.basis[2][2] *= 0.2f;
@@ -180,13 +180,13 @@ retry:
                 VU0_KE_FTOI0_SB4(work.draw.color, work.color);
                 VU0_KE_SCALE_XYZ(work.matrix[0], work.basis[0], scale);
                 VU0_KE_SCALE_XYZ(work.matrix[1], work.basis[1], scale);
-                VU0_KE_APPLY_MATRIX(work.matrix[3], D_01B00810, work.current);
+                VU0_KE_APPLY_MATRIX(work.matrix[3], g_ego_camera_mtx, work.current);
                 work.rotation[0] = eff_sin_t[seed >> 4];
                 work.rotation[1] = eff_sin_t[((seed + 0x4000) >> 4) & 0xfff];
                 ROTATE_TRAIL_BASIS(work.matrix, work.rotation);
-                VU0_MUL_MATRIX(work.matrix, D_01B00850, work.matrix);
-                work.draw.packet = D_01B00048;
-                D_01B00048 = op_shape_draw(image, &work.draw);
+                VU0_MUL_MATRIX(work.matrix, g_ego_screen_mtx, work.matrix);
+                work.draw.packet = g_ego_packet_ptr;
+                g_ego_packet_ptr = op_shape_draw(image, &work.draw);
                 if (--copies == 0)
                     goto endTrail; /* DEBT(GOTO): preserve ee-gcc CFG */
                 VU0_KE_SUB_XYZW(work.color, work.color, work.colorStep);
@@ -223,16 +223,16 @@ retry:
         trail->ticks += 512;
         break;
     case 0x1000:
-        call_func_01B0B8F8(trail->first);
-        call_func_01B0B800(trail->first);
-        call_func_01B0B8F8(trail->second);
-        call_func_01B0B800(trail->second);
-        call_func_01B0BD78(trail->rotation);
-        call_func_01B0BCD0(trail->rotation);
-        call_func_01B0CA30(trail->emitter);
-        call_func_01B0C988(trail->emitter);
+        call_EgoVec_detach_thunk(trail->first);
+        call_EgoVec_free(trail->first);
+        call_EgoVec_detach_thunk(trail->second);
+        call_EgoVec_free(trail->second);
+        call_EgoIVec_detach_thunk(trail->rotation);
+        call_EgoIVec_free_thunk(trail->rotation);
+        call_EgoStdMat_detach_thunk(trail->emitter);
+        call_EgoStdMat_free_thunk(trail->emitter);
         call_EgoListItm_unlink(task->handle);
-        call_func_01B10940(task->handle);
+        call_EgoTask_free(task->handle);
         trail->state = 0x2000;
         break;
     }

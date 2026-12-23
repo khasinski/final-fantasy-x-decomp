@@ -19,10 +19,10 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     s32 a;
     s32 x0, x1, y0;
 
-    if (D_01B0E1A4 == 0) {
+    if (g_framebuffer_captured == 0) {
         effect_framebuffer_capture();
         Sg_SetPause(1);
-        D_01B0E1A4 = 1;
+        g_framebuffer_captured = 1;
     }
 
     effect_framebuffer_restore();
@@ -52,7 +52,7 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
 
     {
         s32 d = 10;
-        a = ((d - D_01B0E19C) * 64) / d;
+        a = ((d - g_limit_fade_timer) * 64) / d;
     }
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -94,7 +94,7 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
 
     {
         s32 d = 10;
-        a = ((d - D_01B0E19C) * 128) / d;
+        a = ((d - g_limit_fade_timer) * 128) / d;
     }
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -228,7 +228,7 @@ void reels_limit_window_draw(void *arg0, void *arg1) {
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
-    if (D_01B0E1A8 == 1) {
+    if (g_limit_window_visible == 1) {
         TOBtlDrawWakkaLimitWindow();
         func_002DA610(0, 0);
     }

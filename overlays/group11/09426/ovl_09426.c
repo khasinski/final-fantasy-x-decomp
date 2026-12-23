@@ -5,18 +5,18 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-extern int D_01B00720[];
-extern u8 D_01B00728[];
-extern RcefObj *D_01B01740;
-extern RcefObj *D_01B01744;
-extern int D_01B01748;
-extern int D_01B0174C;
-extern int D_01B01750;
-extern float D_01B01760[3];
-extern float D_01B01770[4];
-extern float D_01B01780[4];
-extern float D_01B01790[4];
-extern u8 D_01B017A0[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[];
+extern RcefObj *g_orb_obj;
+extern RcefObj *g_shadow_obj;
+extern int g_orb_charge_frame;
+extern int g_ember_frames_left;
+extern int g_orb_flight_frames;
+extern float g_orb_start_pos[3];
+extern float g_target_pos[4];
+extern float g_orb_bone_offset[4];
+extern float g_orb_velocity[4];
+extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
@@ -55,9 +55,9 @@ void megiddo_flame_shadow_track_seq(W3Task *t);
 
 void megiddo_flame_init_seq(W3Task *t)
 {
-    RcefObj **p = &D_01B01740;
+    RcefObj **p = &g_orb_obj;
 
-    D_01B01744 = 0;
+    g_shadow_obj = 0;
     *p = 0;
     rcefTaskSetSeq(t, megiddo_flame_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
@@ -101,8 +101,8 @@ void megiddo_flame_orb_start_seq(W3Task *t)
 
 void megiddo_flame_orb_delay_seq(W3Task *t)
 {
-    D_01B01748 = 0;
-    D_01B0174C = D_01B01750;
+    g_orb_charge_frame = 0;
+    g_ember_frames_left = g_orb_flight_frames;
     rcefTaskSetSeq(t, megiddo_flame_orb_spawn_seq);
     rcefTaskWait(t, 8);
 }
@@ -111,7 +111,7 @@ void megiddo_flame_orb_spawn_seq(W3Task *t)
 {
     RcefObj *r = rcefMainCreateTask(&D_00313CB0, megiddo_flame_orb_charge_seq);
 
-    D_01B01740 = r;
+    g_orb_obj = r;
     rcefTaskSetSeq(t, megiddo_flame_recover_motion_seq);
     rcefTaskWait(t, 20);
 }
@@ -160,21 +160,21 @@ void megiddo_flame_orb_charge_seq(W3Task *t)
     int tgt;
     int n;
     float fs;
-    float *v = D_01B01780;
+    float *v = g_orb_bone_offset;
     int c;
 
     c = D_00313CB0.caster;
-    D_01B01780[0] = 2.5f;
+    g_orb_bone_offset[0] = 2.5f;
     v[1] = 2.5f;
     tgt = D_00313CB0.targets[0];
     v[2] = 0;
     v[3] = 0;
-    rcefGetChrElemPos(c, 41, v, D_01B01760);
+    rcefGetChrElemPos(c, 41, v, g_orb_start_pos);
     fs = 0.03f;
-    if (D_01B01748 == 0) {
+    if (g_orb_charge_frame == 0) {
         rcefMainKickPar_k(&D_00313CB0, o, 0, 2);
     }
-    n = ++D_01B01748;
+    n = ++g_orb_charge_frame;
     if (n < 50) {
         if (n < 25) {
             fs = (float)n * fs / 25.0f;
@@ -184,19 +184,19 @@ void megiddo_flame_orb_charge_seq(W3Task *t)
         int len;
         RcefObj *r;
 
-        rcefGetChrPosOpt(tgt, 2, D_01B01770);
-        VEC3_SUB(D_01B01790, D_01B01770, D_01B01760);
-        len = (int)(rcVec3fLength((Vec4 *)D_01B01790) * 0.125f);
-        D_01B01750 = len;
-        D_01B0174C = len;
-        VEC3_SCALE(D_01B01790, D_01B01790, 1.0f / (float)len);
+        rcefGetChrPosOpt(tgt, 2, g_target_pos);
+        VEC3_SUB(g_orb_velocity, g_target_pos, g_orb_start_pos);
+        len = (int)(rcVec3fLength((Vec4 *)g_orb_velocity) * 0.125f);
+        g_orb_flight_frames = len;
+        g_ember_frames_left = len;
+        VEC3_SCALE(g_orb_velocity, g_orb_velocity, 1.0f / (float)len);
         r = rcefMainCreateTask(&D_00313CB0, megiddo_flame_shadow_init_seq);
-        D_01B01744 = r;
+        g_shadow_obj = r;
         rcefTaskSetSeqCont(t, megiddo_flame_orb_launch_seq);
     }
-    o->pos[0] = D_01B01760[0];
-    o->pos[1] = D_01B01760[1];
-    o->pos[2] = D_01B01760[2];
+    o->pos[0] = g_orb_start_pos[0];
+    o->pos[1] = g_orb_start_pos[1];
+    o->pos[2] = g_orb_start_pos[2];
     o->scale[2] = o->scale[1] = o->scale[0] = fs;
     o->pos[3] = 0.0f;
     o->scale[3] = 0;
@@ -213,7 +213,7 @@ void megiddo_flame_orb_launch_seq(W3Task *t)
     float c1;
     float c2;
 
-    VEC3_COPY(a, D_01B01790);
+    VEC3_COPY(a, g_orb_velocity);
     rcVec3fNormalize((Vec4 *)a);
     b[1] = -1.0f;
     b[0] = 0;
@@ -224,17 +224,17 @@ void megiddo_flame_orb_launch_seq(W3Task *t)
     c0 = c[0];
     c1 = c[1];
     c2 = c[2];
-    m = (float)(D_01B01750 / 2 + 1);
-    D_01B01790[0] += -c0 * m;
-    D_01B01790[1] += -c1 * m;
-    D_01B01790[2] += -c2 * m;
-    o->pos[0] = D_01B01760[0];
-    o->pos[1] = D_01B01760[1];
-    o->pos[2] = D_01B01760[2];
+    m = (float)(g_orb_flight_frames / 2 + 1);
+    g_orb_velocity[0] += -c0 * m;
+    g_orb_velocity[1] += -c1 * m;
+    g_orb_velocity[2] += -c2 * m;
+    o->pos[0] = g_orb_start_pos[0];
+    o->pos[1] = g_orb_start_pos[1];
+    o->pos[2] = g_orb_start_pos[2];
     o->pos[3] = 0.0f;
-    o->vel[0] = D_01B01790[0];
-    o->vel[1] = D_01B01790[1];
-    o->vel[2] = D_01B01790[2];
+    o->vel[0] = g_orb_velocity[0];
+    o->vel[1] = g_orb_velocity[1];
+    o->vel[2] = g_orb_velocity[2];
     o->vel[3] = 0;
     o->acc[3] = 0.0f;
     o->scale[3] = 0;
@@ -243,12 +243,12 @@ void megiddo_flame_orb_launch_seq(W3Task *t)
     o->acc[2] = c2;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.03f;
     rcefMainCreateTask(&D_00313CB0, megiddo_flame_ember_emitter_seq);
-    D_01B01744->pos[0] = D_01B01760[0];
-    D_01B01744->pos[1] = -0.1f;
-    D_01B01744->pos[2] = D_01B01760[2];
-    D_01B01744->pos[3] = 0.0f;
+    g_shadow_obj->pos[0] = g_orb_start_pos[0];
+    g_shadow_obj->pos[1] = -0.1f;
+    g_shadow_obj->pos[2] = g_orb_start_pos[2];
+    g_shadow_obj->pos[3] = 0.0f;
     rcefTaskSetSeq(t, megiddo_flame_orb_impact_seq);
-    rcefTaskWait(t, D_01B01750);
+    rcefTaskWait(t, g_orb_flight_frames);
 }
 
 void megiddo_flame_orb_impact_seq(W3Task *t)
@@ -265,21 +265,21 @@ void megiddo_flame_follow_orb_pos_seq(W3Task *t)
 
     c++;
 
-    if (c >= D_01B01750) {
+    if (c >= g_orb_flight_frames) {
         t->flags |= 4;
     } else {
         VEC3_COPY(p, o->pos);
-        D_01B01744->pos[0] = p[0];
+        g_shadow_obj->pos[0] = p[0];
         t->frame[t->sp].count = c;
-        D_01B01744->pos[1] = p[1];
-        D_01B01744->pos[2] = p[2];
-        D_01B01744->pos[3] = 0.0f;
+        g_shadow_obj->pos[1] = p[1];
+        g_shadow_obj->pos[2] = p[2];
+        g_shadow_obj->pos[3] = 0.0f;
     }
 }
 
 void megiddo_flame_ember_emitter_seq(W3Task *t)
 {
-    if (--D_01B0174C >= 0) {
+    if (--g_ember_frames_left >= 0) {
         int i;
 
         for (i = 0; i < 6; i++) {
@@ -316,7 +316,7 @@ void megiddo_flame_orb_flare_seq(W3Task *t)
     fs = (float)rand() * 4.656613e-10f * 360.0f;
     sc = (float)rand() * 4.656613e-10f * 0.1f + 0.1f;
     o->flagsBC |= 0x4000;
-    VEC3_COPY(q, D_01B01740->pos);
+    VEC3_COPY(q, g_orb_obj->pos);
     o->rot[2] = fs;
     o->pos[3] = 0;
     o->rot[0] = 0;
@@ -350,12 +350,12 @@ void megiddo_flame_orb_ember_seq(W3Task *t)
     c12 = 1.2f;
     c06 = 0.6f;
     o->flagsBC |= 0x4000;
-    VEC3_COPY(p, D_01B01740->pos);
+    VEC3_COPY(p, g_orb_obj->pos);
     o->pos[0] = p[0];
     o->pos[1] = p[1];
     o->pos[2] = p[2];
     o->pos[3] = 0;
-    VEC3_COPY(q, D_01B01740->vel);
+    VEC3_COPY(q, g_orb_obj->vel);
     {
 
         OVL_VEC3_SCALE_INPLACE_NR(q, -0.2f);
@@ -424,10 +424,10 @@ void megiddo_flame_shadow_track_seq(W3Task *t)
 
     c++;
 
-    if (c >= D_01B01750) {
+    if (c >= g_orb_flight_frames) {
         t->flags |= 4;
     } else {
-        VEC3_COPY(p, D_01B01740->pos);
+        VEC3_COPY(p, g_orb_obj->pos);
         t->frame[t->sp].count = c;
         o->pos[0] = p[0];
         o->pos[1] = -0.1f;
@@ -438,7 +438,7 @@ void megiddo_flame_shadow_track_seq(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B017A0, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00720, (struct HeapMgr *)D_01B00728);
+    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0, megiddo_flame_init_seq);
     return 0;
 }
@@ -467,7 +467,7 @@ int rcef_ovl_run_after(void)
     return 0;
 }
 
-int func_01B01718(void) { return 0; }
-int func_01B01720(void) { return 0; }
-int func_01B01728(void) { return 0; }
-int func_01B01730(void) { return 0; }
+int rcef_ovl_callback14_stub(void) { return 0; }
+int rcef_ovl_callback18_stub(void) { return 0; }
+int rcef_ovl_callback3c_stub(void) { return 0; }
+int rcef_ovl_callback20_stub(void) { return 0; }

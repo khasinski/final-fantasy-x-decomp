@@ -9,13 +9,13 @@ typedef struct {
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
+extern u8 g_particle_prop_ops[];
 extern u8 effect_apply_damage_all[];
-extern u8 g_ovl_dat_04c8[];
-extern void *g_ovl_ptr_43d0;
-extern void *g_ovl_ptr_43d4;
+extern u8 g_sound_cmds[];
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern OvlCtx g_ovl_ctx;
+extern OvlCtx g_hit_particle;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
@@ -30,20 +30,20 @@ int OVL_9076_FUNC(void)
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;
 
-    g_ovl_ptr_43d0 = p;
+    g_particle_heap_buf = p;
     {
         u8 *q;
         q = p + 0x40000;
-        g_ovl_ptr_43d4 = q;
+        g_ppp_packet_buf = q;
     mgr = &g_ovl_mgr;
     }
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_43d0, 0x40000);
-    particle_mgr_start(mgr, &g_ovl_ctx, 0, 0, OVL_9076_ARG4, effect_apply_damage_all, OVL_9076_ARG6);
-    effect_target_get_pos(0, g_ovl_ctx.bD0, 5);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particle_mgr_start(mgr, &g_hit_particle, 0, 0, OVL_9076_ARG4, effect_apply_damage_all, OVL_9076_ARG6);
+    effect_target_get_pos(0, g_hit_particle.bD0, 5);
     p += 0x140000;
-    effect_sound_seq_init(p, g_ovl_res, g_ovl_dat_04c8);
-    g_ovl_ctx.w110 = p;
+    effect_sound_seq_init(p, g_ovl_res, g_sound_cmds);
+    g_hit_particle.w110 = p;
     effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

@@ -1,8 +1,8 @@
 #include "model_particle_scene.h"
 #include "vu0.h"
 
-extern s32 D_01B0BC8C;
-extern ParticleScene9607 *D_01B0BC98;
+extern s32 g_caster_motion_seq_done;
+extern ParticleScene9607 *g_scene_work;
 
 extern void effect_target_get_pos(s32, void *, s32);
 extern s32 effect_targets_get_focus_pos(void *);
@@ -12,13 +12,13 @@ extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void hellfire_build_arena_bounds(void);
-extern void func_01B01968(void);
+extern void hellfire_slab_centroids_init(void);
 
 void dark_hellfire_init_arena_layout(void) {
     float sp0[4];
     float sp10[4];
     float sp20[4];
-    ParticleScene9607 *scene = D_01B0BC98;
+    ParticleScene9607 *scene = g_scene_work;
     float *start = scene->start;
     float *ground;
 
@@ -43,7 +43,7 @@ void dark_hellfire_init_arena_layout(void) {
 
     scene->updateTask = 0;
     scene->finished = 0;
-    D_01B0BC8C = 1;
+    g_caster_motion_seq_done = 1;
     hellfire_build_arena_bounds();
-    func_01B01968();
+    hellfire_slab_centroids_init();
 }

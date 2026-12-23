@@ -6,8 +6,8 @@
 #define GET_MATERIAL particle_mgr_get_shape_anim
 #define INIT_MATERIAL shape_player_init
 #define ALLOC_PARTICLE animated_particle_pool_alloc
-#define SHARD_WORK D_01B0A478
-#define SHARD_RESOURCES D_01B0FB90
-#define PARTICLE_MATERIALS D_01B0A350
+#define SHARD_WORK g_scene_work
+#define SHARD_RESOURCES g_effect_oef2_data
+#define PARTICLE_MATERIALS g_particle_mgr
 #define SHARD_COUNTDOWN_OFFSET 0x6284
 #include "../../update_shards.inc.c"

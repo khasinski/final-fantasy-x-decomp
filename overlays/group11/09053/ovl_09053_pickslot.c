@@ -1,6 +1,6 @@
 #include "p8_overlay.h"
 
-extern P8Dmg D_01B006A4[]; /* == D_01B005A0.dmg */
+extern P8Dmg g_target_damage[]; /* == g_targets.dmg */
 
 int MsRnd(void);
 
@@ -10,13 +10,13 @@ int effect_targets_pick_weighted_hits(s8 *out)
 {
     int weight[8];
     s8 pool[256];
-    int total = D_01B005A0.total;
-    int count = D_01B005A0.count;
+    int total = g_targets.total;
+    int count = g_targets.count;
     int i, j, k, n, slot;
 
     if (count >= 2) {
         for (i = 0; i < count; i++) {
-            P8Dmg *d = &D_01B006A4[i];
+            P8Dmg *d = &g_target_damage[i];
             weight[i] = d->amount;
         }
         for (i = 0; i < total; i++) {

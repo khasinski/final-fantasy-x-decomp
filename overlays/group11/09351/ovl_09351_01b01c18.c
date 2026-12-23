@@ -2,9 +2,8 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
-extern ParticleScene9351 *D_01B0E828;
-extern struct YiMesh1854D8 *D_01B0E82C;
+extern ParticleScene9351 *g_scene_work;
+extern struct YiMesh1854D8 *g_ground_slab_mesh;
 extern void vec3_add_rotated_offset(float *, float *, float *);
 
 void hellfire_init_ground_slab_bounds(void)
@@ -18,13 +17,12 @@ void hellfire_init_ground_slab_bounds(void)
     float pmax[4];
     ParticleScene9351 *s3;
     float a;
-    s32 bits;
 
     off[0] = 23.4334011f;
     off[1] = 0.0f;
     off[2] = -7.58119392f;
     off[3] = 1.0f;
-    s3 = D_01B0E828;
+    s3 = g_scene_work;
 
     rot[0] = 0.0f;
     a = s3->facing[1] - 1.22173059f;
@@ -55,8 +53,7 @@ void hellfire_init_ground_slab_bounds(void)
         float *dst;
         float sc = 0.100000001f;
         dst = m0[3];
-        /* DEBT(ORDER): Materialize the translation address before moving the scale into the VU. */
-        OVL_SCALE_XYZ_F(dst, v0, sc, bits);
+        VU0_SCALE_XYZ_VF1(dst, v0, sc);
     }
 
     sceVu0InversMatrix(&m1[0][0], &m0[0][0]);
@@ -69,7 +66,7 @@ void hellfire_init_ground_slab_bounds(void)
     pmax[1] = 0.0f;
     pmax[2] = 4.80000019f;
     pmax[3] = 1.0f;
-    yiRectToOMD(D_01B0E82C, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
+    yiRectToOMD(g_ground_slab_mesh, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
 
     {
         float *pcc0 = s3->bounds.min;

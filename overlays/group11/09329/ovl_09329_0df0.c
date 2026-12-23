@@ -26,7 +26,7 @@ typedef struct {
     u8 pad29A[0x6];
 } Work2A0_09329;
 
-extern Obj130_09329 D_01B062E0[];
+extern Obj130_09329 g_ground_impact_particles[];
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
@@ -43,8 +43,8 @@ void shape_projectile_ground_impact_cb(Work2A0_09329 *s2)
         }
         s2->pos.y = 0.0f;
         MMI_COPY_VEC_A3(&s2->pos260, &s2->pos);
-        obj = &D_01B062E0[s2->idx294];
-        particle_mgr_start(D_01B07358, obj, 2, 0, 0, 0, 0.1f);
+        obj = &g_ground_impact_particles[s2->idx294];
+        particle_mgr_start(g_particle_mgr, obj, 2, 0, 0, 0, 0.1f);
         MMI_COPY_VEC_A3(&obj->vecD0, &s2->pos260);
         s2->cb280 = 0;
         shape_projectile_spawn_bounce_debris(s2);

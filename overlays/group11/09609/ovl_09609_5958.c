@@ -22,7 +22,7 @@ void reels_attack_throw_step_selected(EffectScript *arg0) {
     P8Task *task;
     s32 idx;
 
-    s = D_01B0DF78;
+    s = g_scene;
     sub = &s->bounce;
 
     if (sub->delay > 0) {

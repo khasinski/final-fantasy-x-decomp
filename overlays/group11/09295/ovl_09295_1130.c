@@ -52,7 +52,7 @@ void thwack_launch_debris_cb(P8CharacterPath *arg)
         v20[2] = op_random(5.0f);
         copy_vec(v10, v00);
         vec3_add_rotated_offset(v30, v10, v20);
-        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
         p->position[0] = v10[0];
         p->position[1] = v00[1] - 4.0f;
         p->position[2] = v10[2];
@@ -79,7 +79,7 @@ void thwack_launch_debris_cb(P8CharacterPath *arg)
         v20[2] = op_random(5.0f) - 10.0f;
         copy_vec(v10, v00);
         vec3_add_rotated_offset(v30, v10, v20);
-        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 1));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 1));
         p->pos.x = v10[0];
         p->update = 0;
         p->pos.y = v00[1] - 4.0f;
@@ -114,7 +114,7 @@ void thwack_launch_debris_cb(P8CharacterPath *arg)
         v20[2] = op_random(5.0f) - 10.0f;
         copy_vec(v10, v00);
         vec3_add_rotated_offset(v30, v10, v20);
-        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 2));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 2));
         p->position[0] = v10[0];
         p->position[1] = v00[1] - 4.0f;
         p->position[2] = v10[2];

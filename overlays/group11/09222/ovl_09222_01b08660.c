@@ -25,13 +25,13 @@ typedef struct {
     u8 flags;
 } Msg8660;
 
-extern void func_01B08BD8(Msg8660 *);
+extern void EgoVec_visit(Msg8660 *);
 extern void ego_vec3_scale(void *, void *, float);
 extern void vu0_vec3_sub(void *, void *, void *);
 
 void EgoTrwGdHit_visit(register Msg8660 *s0)
 {
-    func_01B08BD8(s0);
+    EgoVec_visit(s0);
     if (!(s0->flags & 1)) {
         return;
     }

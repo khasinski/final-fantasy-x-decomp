@@ -4,7 +4,7 @@
 #include "externs.h"
 typedef __typeof__(((P8Vec *)0)->v) VecF;
 
-extern Scene9642 *D_01B09148;
+extern Scene9642 *g_scene_work;
 
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
@@ -12,7 +12,7 @@ void shiva_summon_short_yuna_reposition_fade_out(void)
 {
     VecF v0;
     VecF v1;
-    Scene9642 *w = D_01B09148;
+    Scene9642 *w = g_scene_work;
     float *py;
     float a;
 

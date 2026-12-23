@@ -2,8 +2,8 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
-extern unsigned char *D_01B00048;
-extern float D_01B00A40[][4], D_01B00A80[][4], FAN_OFFSET_Y;
+extern unsigned char *g_ego_packet_ptr;
+extern float g_ego_camera_mtx[][4], g_ego_screen_mtx[][4], FAN_OFFSET_Y;
 extern void *Sg_GetDBuffDC(int *);
 extern void op_packet_add_ot_model(void *, int, int, int);
 
@@ -85,7 +85,7 @@ void DRAW_FAN(EgoIter *it)
     p.color.x = 160.0f;
     p.color.z = p.color.y = 126.0f;
     p.color.w = 128.0f;
-    p.view = p.projection = D_01B00A80;
+    p.view = p.projection = g_ego_screen_mtx;
     p.center[2] = p.center[3] = (float)node->radius;
     p.center[0] = 1791.5f;
     p.center[1] = 1839.5f;
@@ -106,11 +106,11 @@ void DRAW_FAN(EgoIter *it)
             int flags;
             int z;
             int *dp;
-            sceVu0ApplyMatrix(local[3], D_01B00A40, point);
+            sceVu0ApplyMatrix(local[3], g_ego_camera_mtx, point);
             sceVu0CopyVector(&p.position, local[3]);
             local[0][0] = local[1][1] = local[2][2] = 1.0f;
-            sceVu0MulMatrix(projection, D_01B00A80, local);
-            base = D_01B00048;
+            sceVu0MulMatrix(projection, g_ego_screen_mtx, local);
+            base = g_ego_packet_ptr;
             OVL_FAN_SETUP(p.view, p.projection, &p);
             fan = base + 112;
             p.packet = fan;
@@ -142,12 +142,12 @@ void DRAW_FAN(EgoIter *it)
                 flags = 0;
             }
             if (flags) {
-                unsigned long *start = (unsigned long *)D_01B00048;
+                unsigned long *start = (unsigned long *)g_ego_packet_ptr;
                 unsigned long *tag;
                 u8 *end = p.packet;
                 start[2] = 0x1000000000008005UL;
                 tag = start + 2;
-                D_01B00048 = end;
+                g_ego_packet_ptr = end;
                 p.packet = (u8 *)tag;
                 tag[1] = 14;
                 tag[2] = p.texture;

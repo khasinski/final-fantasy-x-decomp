@@ -43,7 +43,7 @@ typedef struct {
     void *c;
 } Arg3AE08;
 
-extern u8 D_01B00CD8[];
+extern u8 g_task_tag[];
 extern void EgoTask_init(void *);
 extern void EgoListItm_unlink(void *);
 extern void EgoTaskTag_push_back(void *);
@@ -118,7 +118,7 @@ void thors_hammer_arcs_start(ObjAE08 *a0, SubB_AE08 *a1, SubB_AE08 *a2, SubA_AE0
     m.c = a0;
     EgoTask_init(&m);
 
-    m.a = D_01B00CD8;
+    m.a = g_task_tag;
     m.b = a0;
     EgoTaskTag_push_back(&m);
 

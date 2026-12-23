@@ -28,7 +28,7 @@ typedef struct VisitCtx10518 {
     u8 visit_id;              /* 0x05 */
 } VisitCtx10518;
 
-extern void *g_ptr_0048;
+extern void *g_ego_packet_ptr;
 extern void *op_flash_ot(void *a0, u32 a1, unsigned char a2, unsigned char a3);
 extern void EgoNode_detach(void *msg);
 
@@ -71,8 +71,8 @@ void EgoFlash_visit_clamp(VisitCtx10518 *ctx)
                 n->w58--;
             }
 
-            g_ptr_0048 = op_flash_ot(
-                g_ptr_0048,
+            g_ego_packet_ptr = op_flash_ot(
+                g_ego_packet_ptr,
                 (u32)(col[0] | (col[1] << 8) | (col[2] << 16) | (col[3] << 24)),
                 n->b5E,
                 0x80

@@ -1,238 +1,111 @@
-#include "common.h"
-#include "ovl_resident.h"
-#include "externs.h"
+#include "collapse_scene.h"
 
-typedef struct {
-    u8 pad00[0x20];
-    float x;
-    float y;
-    float z;
-    float w;
-} Mat30;
+/* Position that follows a character. */
+typedef struct ChrFollowPos {
+    EgoVec position;
+    u8 pad30[0x14];
+    u8 b44;
+    u8 pad45[0x0B];
+} ChrFollowPos;
 
-typedef struct {
-    u8 pad00[0x20];
-    u8 f20[0xA0];
-    u8 fC0[0x20];
-    float fE0[4];
-    u8 padF0[0x14];
-    u8 b104;
-    u8 pad105[0xB];
-    u32 state;
-    u32 cnt;
-} Obj3C58;
+typedef struct CollapseDebris {
+    EgoTask task;
+    u8 pad18[8];
+    EgoChr chr;                 /* 0x20 */
+    ChrFollowPos chrPos;        /* 0xC0 */
+    u32 state;                  /* 0x110 */
+    u32 frames;                 /* 0x114 */
+} CollapseDebris;
 
-typedef struct {
-    void *p00;
-    Obj3C58 *p04;
-} TaskArg3C58;
+extern EgoNdPart g_tidus_fall_part;
+extern EgoNdPart g_water_entry_parts[2];
+extern EgoIVec g_water_surface_rot_vec_data;
+extern EgoStdMat g_tidus_fall_mat;
+extern EgoStdMat g_water_entry_mats[2];
 
-typedef struct {
-    u8 pad00[0x20];
-    int w20;
-    int w24;
-    int w28;
-} Obj15A0;
+extern void EgoChrPos2_init(void *);
 
-
-typedef struct {
-    void *p00;
-    void *p04;
-    void *p08;
-    u8 b0C;
-} Arg4_09418_3c58;
-
-typedef struct {
-    void *p00;
-    void *p04;
-    void *p08;
-    void *p0C;
-    void *p10;
-    void *p14;
-} Arg6P_09418_3c58;
-
-typedef struct {
-    void *p00;
-    void *p04;
-    void *p08;
-    void *p0C;
-    void *p10;
-    int p14;
-} Arg6I_09418_3c58;
-
-extern u8 (*D_01B005E4)[0x100];
-extern u8 D_01B00B58[];
-extern u8 D_01B00B78[];
-extern u8 D_01B00CA0[];
-extern u8 D_01B00DA0[2][0x100];
-extern Obj15A0 D_01B015A0;
-extern Mat30 D_01B016F0[6];
-extern u8 D_01B01BD0[];
-extern u8 D_01B01D20[2][0x150];
-extern void *D_01B0F4FC;
-
-extern void func_01B05D18(void *);
-extern void func_01B08F88(void *);
-
-void geosgano_collapse_debris_task(TaskArg3C58 *a0)
+static __inline__ void chr_follow_pos_init(ChrFollowPos *position, EgoNode *parent, EgoChr *chr)
 {
-    Obj3C58 *fp = a0->p04;
-    union {
-        struct {
-            Arg4_09418_3c58 a0;
-            Arg6P_09418_3c58 a1;
-        } s;
-        Arg6I_09418_3c58 c;
-        Arg6P_09418_3c58 p;
-    } u;
-    void *tmp30;
-    void *tmp34;
-    void *tmp38;
-    void *tmp3C;
-    void *tmp40;
+    struct { ChrFollowPos *position; EgoNode *parent; EgoChr *chr; } m;
+    m.position = position;
+    m.parent = parent;
+    m.chr = chr;
+    EgoChrPos2_init(&m);
+}
 
-    switch (fp->state) {
-    case 0: {
-        void *f20 = fp->f20;
-        void *b58 = D_01B00B58;
-        u8 one = 1;
-        void *a0_sp;
-        u.s.a0.b0C = one;
-        a0_sp = &u.s.a0;
-        u.s.a0.p00 = f20;
-        u.s.a0.p04 = b58;
-        u.s.a0.p08 = 0;
-        func_01B05D18(a0_sp);
+void geosgano_collapse_debris_task(EgoTaskCall *call)
+{
+    CollapseDebris *debris = call->context;
+    int i;
 
-        u.s.a0.p00 = fp->fC0;
-        u.s.a0.p04 = b58;
-        u.s.a0.p08 = f20;
-        func_01B08F88(&u.s.a0);
-
-        fp->b104 = 1;
-        fp->state = 10;
-        fp->cnt = 0;
+    switch (debris->state) {
+    case 0:
+        ego_chr_init(&debris->chr, &g_scene_root, 0, 1);
+        chr_follow_pos_init(&debris->chrPos, &g_scene_root, &debris->chr);
+        debris->chrPos.b44 = 1;
+        debris->state = 10;
+        debris->frames = 0;
         break;
-    }
     case 10:
-        if (fp->cnt < 4) {
+        if (debris->frames < 4) {
             break;
         }
-        fp->state = 11;
-    case 11: {
-        void *b58;
-        void *bd0;
-        if (fp->cnt < 80) {
+        debris->state = 11;
+    case 11:
+        if (debris->frames < 80) {
             break;
         }
-        u.s.a0.p00 = &D_01B016F0[1];
-        b58 = D_01B00B58;
-        u.s.a0.p04 = b58;
-        func_01B08AB8(&u.s.a0);
-        D_01B016F0[1].x = 1.0f;
-        D_01B016F0[1].y = 1.0f;
-        D_01B016F0[1].z = 1.0f;
-        D_01B016F0[1].w = 0.06000000238f;
+        ego_vec_init(&g_part_transform_vecs[1], &g_scene_root);
+        g_part_transform_vecs[1].v.x = 1.0f;
+        g_part_transform_vecs[1].v.y = 1.0f;
+        g_part_transform_vecs[1].v.z = 1.0f;
+        g_part_transform_vecs[1].v.w = 0.06000000238f;
 
-        u.s.a0.p00 = &D_01B016F0[2];
-        u.s.a0.p04 = b58;
-        func_01B08AB8(&u.s.a0);
-        sceVu0CopyVector(&D_01B016F0[2].x, fp->fE0);
-        {
-            float y = Sg_GetSuimen() - 20.1f;
-            Arg6P_09418_3c58 *p;
-            bd0 = D_01B01BD0;
-            u.s.a1.p00 = bd0;
-            p = &u.s.a1;
-            D_01B016F0[2].y = y;
-            p->p04 = b58;
-            p->p08 = D_01B00930;
-            p->p0C = &D_01B016F0[2];
-            p->p10 = D_01B00900;
-            p->p14 = &D_01B016F0[1];
-            func_01B0A6B0(p);
-        }
+        ego_vec_init(&g_part_transform_vecs[2], &g_scene_root);
+        sceVu0CopyVector(&g_part_transform_vecs[2].v, &debris->chrPos.position.v);
+        g_part_transform_vecs[2].v.y = Sg_GetSuimen() - 20.1f;
+        ego_std_mat_init(&g_tidus_fall_mat, &g_scene_root, &g_root_mat, &g_part_transform_vecs[2], &g_root_rot, &g_part_transform_vecs[1]);
+        ego_part_init(&g_tidus_fall_part, &g_effect_root, &g_tidus_fall_mat, g_particle_cfg, &g_particle_heap_mgr, 2);
 
-        u.c.p00 = D_01B00CA0;
-        u.c.p04 = D_01B00B78;
-        u.c.p08 = bd0;
-        u.c.p0C = D_01B0F4FC;
-        u.c.p10 = D_01B0F4D0;
-        u.c.p14 = 2;
-        func_01B0C048(&u.c);
-
-        fp->state++;
+        debris->state++;
         break;
-    }
     case 12:
-        if (fp->fE0[1] < Sg_GetSuimen()) {
+        if (debris->chrPos.position.v.y < Sg_GetSuimen()) {
             break;
         }
-        {
-            int i;
-            tmp30 = D_01B00CA0;
-            EgoNdPart_free(&tmp30);
-            tmp34 = D_01B00CA0;
-            func_01B0C098(&tmp34);
-            for (i = 0; i < 7; i++) {
-                /* DEBT(ORDER): D_01B005E4[i] flips addu $2,$16,$2 to addu $2,$2,$16. */
-                tmp38 = (void *)((i << 8) + (uptr)D_01B005E4);
-                EgoNdPart_free(&tmp38);
-                tmp3C = (void *)((i << 8) + (uptr)D_01B005E4);
-                func_01B0C098(&tmp3C);
-            }
+        ego_part_free(&g_tidus_fall_part);
+        ego_part_release(&g_tidus_fall_part);
+        for (i = 0; i < 7; i++) {
+            ego_part_free(&g_water_surface_parts[i]);
+            ego_part_release(&g_water_surface_parts[i]);
         }
-        u.s.a0.p00 = &D_01B016F0[3];
-        u.s.a0.p04 = D_01B00B58;
-        func_01B08AB8(&u.s.a0);
-        D_01B016F0[3].x = 1.0f;
-        D_01B016F0[3].y = 1.0f;
-        D_01B016F0[3].z = 1.0f;
-        D_01B016F0[3].w = 0.1f;
 
-        u.s.a0.p00 = &D_01B016F0[4];
-        u.s.a0.p04 = D_01B00B58;
-        func_01B08AB8(&u.s.a0);
-        sceVu0CopyVector(&D_01B016F0[4].x, fp->fE0);
-        D_01B016F0[4].y += D_01B016F0[3].y * 30.0f;
+        ego_vec_init(&g_part_transform_vecs[3], &g_scene_root);
+        g_part_transform_vecs[3].v.x = 1.0f;
+        g_part_transform_vecs[3].v.y = 1.0f;
+        g_part_transform_vecs[3].v.z = 1.0f;
+        g_part_transform_vecs[3].v.w = 0.1f;
 
-        u.p.p00 = D_01B01D20[0];
-        u.p.p04 = D_01B00B58;
-        u.p.p08 = D_01B00930;
-        u.p.p0C = &D_01B016F0[4];
-        u.p.p10 = D_01B00900;
-        u.p.p14 = &D_01B016F0[3];
-        func_01B0A6B0(&u.p);
+        ego_vec_init(&g_part_transform_vecs[4], &g_scene_root);
+        sceVu0CopyVector(&g_part_transform_vecs[4].v, &debris->chrPos.position.v);
+        g_part_transform_vecs[4].v.y += g_part_transform_vecs[3].v.y * 30.0f;
+        ego_std_mat_init(&g_water_entry_mats[0], &g_scene_root, &g_root_mat, &g_part_transform_vecs[4], &g_root_rot, &g_part_transform_vecs[3]);
+        ego_part_init(&g_water_entry_parts[0], &g_effect_root, &g_water_entry_mats[0], g_particle_cfg, &g_particle_heap_mgr, 0);
 
-        u.c.p00 = D_01B00DA0[0];
-        u.c.p04 = D_01B00B78;
-        u.c.p08 = D_01B01D20[0];
-        u.c.p0C = D_01B0F4FC;
-        u.c.p10 = D_01B0F4D0;
-        u.c.p14 = 0;
-        func_01B0C048(&u.c);
+        g_part_transform_vecs[5].v.x = -101.5192413f;
+        g_part_transform_vecs[5].v.y = -140.0f;
+        g_part_transform_vecs[5].v.z = 119.7922821f;
+        g_water_surface_rot_vec_data.v.x = 0;
+        g_water_surface_rot_vec_data.v.y = -33280;
+        g_water_surface_rot_vec_data.v.z = 0;
+        ego_part_init(&g_water_entry_parts[1], &g_effect_root, &g_water_entry_mats[1], g_particle_cfg, &g_particle_heap_mgr, 9);
 
-        D_01B016F0[5].x = -101.5192413f;
-        D_01B016F0[5].y = -140.0f;
-        D_01B016F0[5].z = 119.7922821f;
-        D_01B015A0.w20 = 0;
-        D_01B015A0.w24 = -33280;
-        D_01B015A0.w28 = 0;
-
-        u.c.p00 = D_01B00DA0[1];
-        u.c.p04 = D_01B00B78;
-        u.c.p08 = D_01B01D20[1];
-        u.c.p0C = D_01B0F4FC;
-        u.c.p10 = D_01B0F4D0;
-        u.c.p14 = 9;
-        func_01B0C048(&u.c);
-
-        fp->state = 10000;
+        debris->state = 10000;
         break;
     case 10000:
-        tmp40 = a0->p00;
-        EgoListItm_unlink(&tmp40);
+        ego_task_unlink(call->task);
         break;
     }
-    fp->cnt++;
+    debris->frames++;
 }

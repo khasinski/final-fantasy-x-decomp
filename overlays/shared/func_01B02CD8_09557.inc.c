@@ -14,7 +14,7 @@ retry:
         {
             struct { u8 pad[0x10]; void *t; } s;
             s.t = a->p0;
-            func_01B0F1F0(&s.t);
+            EgoListItm_unlink(&s.t);
             o->state = 20000;
         }
         break;

@@ -1,119 +1,41 @@
-#include "common.h"
+#include "../09726/multi_hit_burst.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    u8 pad00[0x20];
-    u8 b20[0x200];
-    u8 b220[0x20];
-    float f240;
-    float f244;
-    float f248;
-    u8 pad24C[0x34];
-    u8 b280[0x20];
-    float f2A0;
-    float f2A4;
-    float f2A8;
-    float f2AC;
-    u8 pad2B0[0x30];
-    u8 b2E0[0x2A0];
-    float f580;
-    float f584;
-    s32 w588;
-    s32 w58C;
-    void *p590;
-    u8 b594[0x10];
-} Ovl9727Eff_09727;
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoIVec g_root_rot;      /* default rotation */
+extern EgoStdMat g_root_mat;    /* world */
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;      /* parent of the transforms */
+extern EgoNode g_effect_root;      /* parent of the drawn objects */
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
-extern void *D_01B007F8;
-extern u8 D_01B00990[];
-extern u8 D_01B009C0[];
-extern u8 D_01B00BD0[];
-extern u8 D_01B00BE8[];
-extern u8 D_01B00C08[];
-extern u8 D_01B0EFA0[];
-extern void *D_01B0EFCC;
+extern void rolling_thunder_uw_burst_task(EgoTaskCall *);
 
-extern void rolling_thunder_uw_burst_task(void *);
-extern void func_01B05C28(void *);
-extern void func_01B09920(void *);
-extern void func_01B0AAA8(void *);
-extern void func_01B0C360(void *);
-extern void func_01B0C398(void *);
-extern void func_01B0CC08(void *);
-extern void EgoTask_init(void *);
-extern void EgoTaskTag_push_back(void *);
+void rolling_thunder_uw_burst_start(MultiHitBurst *burst, EgoChr *target, float size)
+{
+    ego_task_init(&burst->task, rolling_thunder_uw_burst_task, burst);
+    ego_task_push_back(&g_task_tag, &burst->task);
 
-void rolling_thunder_uw_burst_start(Ovl9727Eff_09727 *eff, void *arg1, float arg2) {
-    void *m0[10];
-    float scale;
+    ego_vec_init(&burst->strikePosition, &g_scene_root);
+    ego_vec_init(&burst->strikeScale, &g_scene_root);
+    burst->strikeScale.v.z = burst->strikeScale.v.y = burst->strikeScale.v.x = 1.0f;
+    ego_std_mat_init(&burst->strikeTransform, &g_scene_root, &g_root_mat, &burst->strikePosition, &g_root_rot,
+                     &burst->strikeScale);
 
-    m0[0] = eff;
-    m0[1] = rolling_thunder_uw_burst_task;
-    m0[2] = eff;
-    EgoTask_init(m0);
+    ego_chr_get_optpos17_grounded(target, &burst->strikePosition.v, 0);
+    burst->strikePosition.v.y += (frnd() - 0.99f) * 20.0f + -10.0f;
+    burst->strikeScale.v.w = size * 1.2f * 0.9f;
+    ego_part_init(&burst->strike, &g_effect_root, &burst->strikeTransform, g_particle_cfg, &g_particle_heap_mgr, 2);
 
-    m0[0] = D_01B00BD0;
-    m0[1] = eff;
-    EgoTaskTag_push_back(m0);
+    ego_se_init(&burst->se, &g_scene_root, &g_root_mat, &burst->strikePosition, g_effect_oef2, 0);
+    ego_se_start(&burst->se, 0);
 
-    m0[0] = eff->b220;
-    m0[1] = D_01B00BE8;
-    func_01B09920(m0);
-
-    m0[0] = eff->b280;
-    m0[1] = D_01B00BE8;
-    func_01B09920(m0);
-
-    {
-        void **m1 = m0 + 4;
-        float one = 1.0f;
-        m0[4] = eff->b2E0;
-        *(volatile float *)&eff->f2A8 = one;
-        m1[4] = D_01B00990;
-        *(void *volatile *)&m0[9] = eff->b280;
-        *(volatile float *)&eff->f2A0 = one;
-        *(volatile float *)&eff->f2A4 = one;
-        m1[1] = D_01B00BE8;
-        *(void *volatile *)&m1[2] = D_01B009C0;
-        m0[7] = eff->b220;
-        func_01B0AAA8(m1);
-    }
-
-    m0[0] = arg1;
-    m0[1] = &eff->f240;
-    m0[2] = 0;
-    func_01B05C28(m0);
-
-    eff->f244 += (frnd() - 0.99f) * 20.0f + -10.0f;
-    scale = arg2 * 1.2f * 0.9f;
-    eff->f2AC = scale;
-
-    m0[0] = eff->b20;
-    m0[1] = D_01B00C08;
-    m0[2] = eff->b2E0;
-    m0[3] = D_01B0EFCC;
-    m0[4] = D_01B0EFA0;
-    m0[5] = (void *)2;
-    func_01B0CC08(m0);
-
-    m0[0] = eff->b594;
-    m0[1] = D_01B00BE8;
-    m0[2] = D_01B009C0;
-    m0[3] = eff->b220;
-    m0[4] = D_01B007F8;
-    m0[5] = 0;
-    func_01B0C398(m0);
-
-    m0[0] = eff->b594;
-    m0[1] = 0;
-    func_01B0C360(m0);
-
-    eff->f240 += (frnd() - 0.99f) * 20.0f + -10.0f;
-    eff->f248 += (frnd() - 0.99f) * 20.0f + -10.0f;
-
-    eff->f584 = arg2;
-    eff->p590 = arg1;
-    eff->f580 = 0.0f;
-    eff->w588 = 0;
-    eff->w58C = 0;
+    burst->strikePosition.v.x += (frnd() - 0.99f) * 20.0f + -10.0f;
+    burst->strikePosition.v.z += (frnd() - 0.99f) * 20.0f + -10.0f;
+    burst->size = size;
+    burst->target = target;
+    burst->time = 0.0f;
+    burst->w588 = 0;
+    burst->state = 0;
 }

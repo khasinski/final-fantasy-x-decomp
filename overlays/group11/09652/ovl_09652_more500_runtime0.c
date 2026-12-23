@@ -1,12 +1,12 @@
 #define V6_RT0_VT50 D_01B00000
-#define V6_RT0_PART_PTRS D_01B00880
+#define V6_RT0_PART_PTRS g_part_pointers
 #define V6_RT0_ERR_MEM D_01B0A770
 #define V6_RT0_ERR_SLOT D_01B0A7A0
-#define V6_RT0_CFGS D_01B0A7B0
+#define V6_RT0_CFGS g_particle_cfgs
 #define V6_RT0_SAVED_CFGS D_01B0A8B0
 #define V6_RT0_KEYS D_01B0A9B0
 #define V6_RT0_SLOTS D_01B0AAB0
-#define V6_RT0_HEAP D_01B0CAB0
+#define V6_RT0_HEAP g_particle_heap_mgr
 
 #define V6_RT0_FN_INIT opus_ovl_init
 #define V6_RT0_FN_SHUTDOWN opus_ovl_shutdown

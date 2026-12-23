@@ -114,7 +114,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
                 arc->fade_in--;
         } else {
             if (!arc->lifetime)
-                goto next; /* DEBT(GOTO): plain continue in structured loop */
+                continue;
             if (arc->lifetime < 16)
                 buf->alpha = arc->lifetime * 8;
             else
@@ -162,7 +162,6 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
             vertex_count = 0;
         }
 #endif
-    next: ;
     }
     if (vertex_count) {
 #ifdef ARC_MARKERS

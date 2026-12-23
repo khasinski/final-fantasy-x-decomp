@@ -20,27 +20,27 @@ void ronso_seed_cannon_shot_task(EgoTaskCall *call)
         }
         /* fallthrough */
     case 1:
-        ego_vec_init(&w->hitPosition, &D_01B007F8);
-        *(u_long128 *)&w->hitPosition.v = *(u_long128 *)&D_01B00A60.v;
-        ego_ivec_init(&w->hitRotation, &D_01B007F8);
-        w->hitRotation.v.x = D_01B00880.base.v.x;
-        w->hitRotation.v.y = D_01B00880.base.v.y + 0x8000;
-        w->hitRotation.v.z = D_01B00880.base.v.z;
-        ego_std_mat_init(&w->hitTransform, &D_01B007F8, &D_01B005D0, &w->hitPosition, &w->hitRotation, &D_01B00C70);
-        ego_part_init(&w->hitEffect, &D_01B00818, &w->hitTransform, D_01B0F7A4, &D_01B0F778, 0);
-        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00410, 5, 0));
+        ego_vec_init(&w->hitPosition, &g_scene_root);
+        *(u_long128 *)&w->hitPosition.v = *(u_long128 *)&g_target_pos.v;
+        ego_ivec_init(&w->hitRotation, &g_scene_root);
+        w->hitRotation.v.x = g_caster_ang.base.v.x;
+        w->hitRotation.v.y = g_caster_ang.base.v.y + 0x8000;
+        w->hitRotation.v.z = g_caster_ang.base.v.z;
+        ego_std_mat_init(&w->hitTransform, &g_scene_root, &g_root_mat, &w->hitPosition, &w->hitRotation, &g_hit_effect_scale);
+        ego_part_init(&w->hitEffect, &g_effect_root, &w->hitTransform, g_particle_cfg, &g_particle_heap_mgr, 0);
+        TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
         motion->velocity.x *= -0.2f;
         motion->velocity.z *= -0.2f;
-        ego_se_init(&D_01B00DE0[2], &D_01B007F8, &D_01B00B20, &D_01B00540, D_01B00410, 1);
-        ego_se_start(&D_01B00DE0[2], 0);
-        MsSetDamage(D_01B00418, -5, 0);
+        ego_se_init(&g_shot_ses[2], &g_scene_root, &g_target_mat, &g_root_pos, g_effect_oef2, 1);
+        ego_se_start(&g_shot_ses[2], 0);
+        MsSetDamage(g_caster_id, -5, 0);
         w->phase = 2;
         break;
     case 2:
         if (w->motion.finished != 0) {
             w->mesh.alpha -= 0x10;
             if (w->mesh.alpha == 0) {
-                ego_omd_detach(&w->mesh);
+                ego_omd_detach_thunk(&w->mesh);
                 ego_task_unlink(call->task);
             }
         }
