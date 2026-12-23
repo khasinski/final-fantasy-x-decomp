@@ -1,7 +1,7 @@
 /*
  * DEBT(REG): Uses register-pinned locals, empty __asm__ barriers,
  * stores, strict-aliasing casts, and symbol aliases to match ee-gcc
- * 2.9 register allocation and scheduling for func_01B089B8 (4264 B).
+ * 2.9 register allocation and scheduling for jecht_shot_scene_task (4264 B).
  */
 #include "common.h"
 #include "effect_resource_nodes.h"
@@ -167,19 +167,19 @@ extern Vec D_01B00900, D_01B00D10;
 
 extern void op_et_tex_load_triger(int);
 extern int op_oef2_tex_clut_cue_check(int);
-extern void func_01B06C08(void *, void *, void *);
-extern void func_01B06F40(void *, void *);
-extern void func_01B07438(void *, void *, void *);
-extern void func_01B08700(void *, void *, void *, void *);
+extern void jecht_shot_impact_burst_start(void *, void *, void *);
+extern void jecht_shot_target_hit_start(void *, void *);
+extern void jecht_shot_caster_motion_start(void *, void *, void *);
+extern void jecht_shot_meteor_start(void *, void *, void *, void *);
 extern void func_01B0A090(void *);
 extern void func_01B0A660(void *);
 extern void EgoFlash_init(void *);
 extern void EgoFlash_start_fade(void *);
 extern void EgoFlash_start_fade_and_detach(void *);
-extern void func_01B0AA80(void *);
-extern void func_01B0ABA0(void *);
-extern void func_01B0B1A0(void *);
-extern void func_01B0B220(void *);
+extern void EgoBgValL_start_color_fade(void *);
+extern void EgoBgValL_init(void *);
+extern void EgoBgValL_start_fade(void *);
+extern void EgoBgValL_start_fade_with_threshold(void *);
 extern void EgoShake_start(void *);
 extern void EgoTgts_init(void *);
 extern void EgoTgts_cleanup(void *);
@@ -215,7 +215,7 @@ typedef union {
     u32 u;
 } Reg89B8; /* DEBT(TYPE): splitting pinned $2/$4/$5/$6/$19 into separate locals causes GCSE hoisting and $20-$23 swaps */
 
-void func_01B089B8(Task_09621_89b8 *task)
+void jecht_shot_scene_task(Task_09621_89b8 *task)
 {
     register void *r2_7_1 __asm__("$7");
     register Reg89B8 a2_reg __asm__("$6");
@@ -334,7 +334,7 @@ again:
             p->init.parent = pBF0;
             EgoFlash_init(p);
         }
-        func_01B07438(&w->follower, w->actor, s4_reg);
+        jecht_shot_caster_motion_start(&w->follower, w->actor, s4_reg);
         {
             struct Oef2Hdr *res = D_01B0070C;
             r2_4_1.u = 10;
@@ -650,7 +650,7 @@ again:
             }
             a.init.object = r[SLOT_BLUR];
             p->init.parent = pBF0;
-            func_01B0ABA0(p);
+            EgoBgValL_init(p);
             {
                 float f8 = 8.0f;
                 float f2;
@@ -698,7 +698,7 @@ again:
             w->position.value[1] = -30.0f;
             w->position.value[2] = -3.0f;
             w->position.value[3] = 1.0f;
-            func_01B06C08(w->burst, &w->bodyTransform, &w->position);
+            jecht_shot_impact_burst_start(w->burst, &w->bodyTransform, &w->position);
             w->stage = 30;
             goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
@@ -766,7 +766,7 @@ again:
             a.blur.mode = 0;
             p->blur.object = ACD_V(Blur_09621_89b8 *, r[SLOT_BLUR]);
             p->blur.rate = 1.0f;
-            func_01B0B1A0(p);
+            EgoBgValL_start_fade(p);
             *(volatile float *)&w->scale.value[2] = 1.0f;
             *(volatile float *)&w->scale.value[3] = 0.36f;
             w->effectTransform.componentData = D_01B00970;
@@ -811,7 +811,7 @@ again:
                 p->effect.index = (sptr)r2_3_1;
                 func_01B15AE8(r2_4_1.p);
             }
-            func_01B08700(&w->spawner, &w->rightLink, &w->bodyTransform, w->pulseTarget);
+            jecht_shot_meteor_start(&w->spawner, &w->rightLink, &w->bodyTransform, w->pulseTarget);
             w->stage = 50;
             goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
@@ -1009,10 +1009,10 @@ again:
                 p->tint.rate = f02;
                 a.tint.color = v;
                 a.tint.mode = 0;
-                func_01B0AA80(r2_4_1.p);
+                EgoBgValL_start_color_fade(r2_4_1.p);
             }
             if (0 < w->beamCount) for (; i < w->beamCount; i++)
-                func_01B06F40(&w->sparks[i], w->beams[i]);
+                jecht_shot_target_hit_start(&w->sparks[i], w->beams[i]);
             w->delay = 90;
             w->stage++;
         }
@@ -1031,7 +1031,7 @@ again:
                     p->tint.mode = (sptr)r2_3_1;
                     a.tint.color = v;
                     p->tint.rate = f1;
-                    func_01B0AA80(p);
+                    EgoBgValL_start_color_fade(p);
                     w->leftTransform.position = &w->position;
                     w->glowScale.value[2] = f1;
                     *(volatile float *)&w->glowScale.value[3] = 0.07f;
@@ -1168,7 +1168,7 @@ again:
         p->blur.rate = 0.05f;
         p->blur.scale = 1.0f;
         a.blur.mode = 0;
-        func_01B0B220(p);
+        EgoBgValL_start_fade_with_threshold(p);
         w->stage++;
         break;
     }

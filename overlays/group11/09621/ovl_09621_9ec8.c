@@ -16,7 +16,7 @@ typedef struct {
     u8 b;
 } Args2B_09621_9ec8;
 
-s32 func_01B09EC8(void) {
+s32 jecht_shot_update(void) {
     Args2B_09621_9ec8 arg;
     void *p;
 

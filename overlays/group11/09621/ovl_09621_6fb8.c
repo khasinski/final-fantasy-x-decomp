@@ -15,7 +15,7 @@ typedef struct {
     void *b;
 } Args2_09621_6fb8;
 
-void func_01B06FB8(Ctx6FB8 *a0) {
+void jecht_shot_caster_motion_task(Ctx6FB8 *a0) {
     float vec[4];
     Args2_09621_6fb8 arg;
     void *tmp0;

@@ -88,8 +88,8 @@ extern NodeObj D_01B05B40;
 
 extern void MsGetMapCenter(float *);
 
-extern void func_01B0D2D8(void *);
-extern void func_01B0D370(void *);
+extern void EgoCam_set_target_src(void *);
+extern void EgoCam_set_target_damp(void *);
 extern void EgoCam_set_roll(void *);
 extern void EgoCam_start_screen_offset(void *);
 extern void EgoCam_start_eye_ramp(void *);
@@ -121,8 +121,8 @@ extern void func_01B14D30(void *);
 #define DEF_PIFF(fn) static inline void call_##fn(void *a0, s32 a1, float a2, float a3) { struct { void *a0; s32 a1; float a2; float a3; } m; m.a0 = a0; m.a2 = a2; m.a3 = a3; m.a1 = a1; fn(&m); }
 #define DEF_PPPPPP(fn) static inline void call_##fn(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) { struct { void *a0; void *a1; void *a2; void *a3; void *a4; void *a5; } m; m.a3 = a3; m.a4 = a4; m.a5 = a5; m.a0 = a0; m.a1 = a1; m.a2 = a2; fn(&m); }
 
-DEF_PP(func_01B0D2D8)
-DEF_PI(func_01B0D370)
+DEF_PP(EgoCam_set_target_src)
+DEF_PI(EgoCam_set_target_damp)
 DEF_PI(EgoCam_set_roll)
 DEF_PPPI(EgoCam_start_screen_offset)
 DEF_PPF(EgoCam_start_eye_ramp)
@@ -130,7 +130,7 @@ DEF_PFII(EgoCam_start_depth_ramp)
 DEF_PPF_021(EgoCam_init)
 DEF_P1(func_01B0D848)
 DEF_P1(EgoNode_detach)
-DEF_PIFF(func_01B0E640)
+DEF_PIFF(ego_color_scalar_fade_start)
 DEF_P1(func_01B0F0C8)
 typedef struct { void *a0; void *a1; } MsgPP;
 static inline void call_f138_p(void *a0, void *a1) {
@@ -499,8 +499,8 @@ void func_01B0B828(ArgB828 *arg)
             p4D70->z = 130.0f;
             p4D70->w = one900;
 
-            call_pi(func_01B0D370, p43B0, 0);
-            call_pp(func_01B0D2D8, p43B0, p4D70);
+            call_pi(EgoCam_set_target_damp, p43B0, 0);
+            call_pp(EgoCam_set_target_src, p43B0, p4D70);
 
             vec1[0] = 0.0f;
             vec1[1] = 0.0f;
@@ -596,7 +596,7 @@ void func_01B0B828(ArgB828 *arg)
             call_ppf(EgoCam_start_eye_ramp, p43B0, vec1, 0.4f);
 
             p4330->w3C = 0;
-            call_piff(func_01B0E640, p4330, 0, 0.05f, 1.0f);
+            call_piff(ego_color_scalar_fade_start, p4330, 0, 0.05f, 1.0f);
 
             w->state++;
         }

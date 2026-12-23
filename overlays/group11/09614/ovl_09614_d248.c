@@ -93,7 +93,7 @@ extern void func_01B111B8(void *);
 extern void EgdBlur2_init(void *);
 extern void func_01B11260(void *);
 extern void func_01B11830(void *);
-extern void func_01B11898(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void EgoFlash_start_fade(ColorTransitionMessage *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 extern void func_01B12730(EffectFlagMessage *);
@@ -638,7 +638,7 @@ retry:
             (&m60.h.f1)->p4 = NULL;
             (&command->f1)->f8 = 0.05f;
             (&command->f1)->fC = 0.05f;
-            func_01B11898(&m60.h);
+            ego_color_scalar_fade_start(&m60.h);
             s->state = 60;
         }
         break;

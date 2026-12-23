@@ -88,7 +88,7 @@ extern void func_01B0F608(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
-extern void func_01B10410(ColorAndScalarFade *);
+extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 typedef struct {
     void *object;
     float *position;
@@ -406,7 +406,7 @@ next_chr:
             /* DEBT(ORDER): Write the mode after the target zoom and before the color rate. */
             *(s32 volatile *)&m70.fade.mode = 0;
             m->fade.colorRate = f29;
-            func_01B10410(&a0->fade);
+            ego_color_scalar_fade_start(&a0->fade);
             {
                 float z;
                 s32 k1000;

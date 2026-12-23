@@ -1,4 +1,4 @@
-/* Overlay 09621 func_01B05808 (0x01B05808..0x01B06960, 4440 bytes).
+/* Overlay 09621 jecht_shot_camera_task (0x01B05808..0x01B06960, 4440 bytes).
  * DEBT(ORDER): uses empty __asm__ barriers, explicit register
  * pins, and casts to match ee-gcc 2.9-991111 scheduling and reload1.c spill slots.
  */
@@ -129,14 +129,14 @@ extern Vec D_01B00900, D_01B00CF0, D_01B00D10;
 
 extern void Sg_EnFocus(int);
 extern void op_et_tex_load_triger(int);
-extern void func_01B0A6C8(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void EgoShake_start(PulseArgs_09621_5808 *);
-extern void func_01B0BD80(void *);
-extern void func_01B0BDA0(void *);
-extern void func_01B0BE20(void *);
-extern void func_01B0BE38(void *);
+extern void EgoCam_set_eye_src(void *);
+extern void EgoCam_set_target_src(void *);
+extern void EgoCam_set_target_damp(void *);
+extern void EgoCam_set_eye_damp(void *);
 extern void EgoCam_set_roll(void *);
-extern void func_01B0C1C0(void *);
+extern void EgoCam_start_depth_ramp_apply(void *);
 extern void EgoCam_init_no_pause(void *);
 extern void func_01B0C378(void *);
 extern void EgoNode_detach(void *);
@@ -180,7 +180,7 @@ typedef union {
     u32 u;
 } Reg5808; /* DEBT(TYPE): splitting $2/$3 into separate locals shifts spill slots and $2/$3 reg allocation */
 
-void func_01B05808(Task_09621_5808 *task)
+void jecht_shot_camera_task(Task_09621_5808 *task)
 {
     register Reg5808 r_2_i __asm__("$2");
     register Reg5808 p100 __asm__("$3");
@@ -260,16 +260,16 @@ again:
         a.word.object = &w->camera;
         D_01B17EB8 = &w->camera;
         a.word.value = 0;
-        func_01B0BE20(p);
+        EgoCam_set_target_damp(p);
         a.word.object = &w->camera;
         a.word.value = 0;
-        func_01B0BE38(p);
+        EgoCam_set_eye_damp(p);
         a.pair.object = &w->camera;
         a.pair.value = &w->eye;
-        func_01B0BD80(p);
+        EgoCam_set_eye_src(p);
         a.pair.object = &w->camera;
         a.pair.value = &w->target;
-        func_01B0BDA0(p);
+        EgoCam_set_target_src(p);
         w->stage = 100;
         goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     }
@@ -343,7 +343,7 @@ again:
             *(volatile float *)&p100.a->fade.scalarRate = f10;
             b->alpha = 0.0f;
             a.fade.mode = 0;
-            func_01B0A6C8(a0p);
+            ego_color_scalar_fade_start(a0p);
         }
         w->delay = 29;
         w->stage++;
@@ -369,7 +369,7 @@ again:
         __asm__("" : "=m"(*(u8 *)&a.fade.mode) : : "memory");
         a.fade.mode = 0;
         p->fade.colorRate = 1.0f;
-        func_01B0A6C8(p);
+        ego_color_scalar_fade_start(p);
         w->cameraRotation.angles[2] = 0;
         w->target.offset[0] = 0.0f;
         w->target.offset[1] = 0.0f;
@@ -447,7 +447,7 @@ again:
         a.depth.object = &w->camera;
         a.depth.rate = 0.0f;
         a.depth.mode = 0;
-        func_01B0C1C0(p);
+        EgoCam_start_depth_ramp_apply(p);
         {
             float f60;
             f60 = 60.0f;
@@ -460,7 +460,7 @@ again:
             *(volatile float *)&r_2_i.blur->targetScalar = 1.0f;
             p->fade.colorRate = 1.0f;
             p->fade.scalarRate = 1.0f;
-            func_01B0A6C8(p);
+            ego_color_scalar_fade_start(p);
         }
         sceVu0CopyVector(w->focus.value, D_01B00CF0);
         {
@@ -596,7 +596,7 @@ again:
         a.depth.object = &w->camera;
         a.depth.rate = 0.0f;
         a.depth.mode = 0;
-        func_01B0C1C0(p);
+        EgoCam_start_depth_ramp_apply(p);
         {
             struct Oef2Hdr *res;
             u8 *par;
@@ -676,7 +676,7 @@ again:
             p100.a->depth.depth = r_f1_1;
             p100.a->depth.rate = f95;
             a.depth.mode = 0;
-            func_01B0C1C0(p100.a);
+            EgoCam_start_depth_ramp_apply(p100.a);
             w->delay = 40;
             w->stage++;
             w->speedX = 0;
@@ -796,7 +796,7 @@ again:
         __asm__("" : "=m"(*(u8 *)&a.fade.mode) : : "memory");
         a.fade.mode = 0;
         p->fade.colorRate = 1.0f;
-        func_01B0A6C8(p);
+        ego_color_scalar_fade_start(p);
         {
             s32 a1v;
             float fm80;

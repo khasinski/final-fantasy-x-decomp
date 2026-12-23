@@ -103,7 +103,7 @@ extern void func_01B11820(void *);
 extern void EgdBlur2_init(void *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
-extern void func_01B12628(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void func_01B138D8(void *);
 extern void func_01B13CC8(void *);
 extern void func_01B13D38(void *);
@@ -226,7 +226,7 @@ static __inline__ void p6_11f68(void *a0, void *a1, void *a2, void *a3) {
 static __inline__ void p6_12628(void *a0, void *a1, float a2, float a3) {
     struct { void *a0; void *a1; float a2; float a3; } m;
     m.a0 = a0; m.a1 = a1; m.a2 = a2; m.a3 = a3;
-    func_01B12628(&m);
+    ego_color_scalar_fade_start(&m);
 }
 static __inline__ void p6_10f30(void *a0, void *a1) {
     struct { void *a0; void *a1; } m;

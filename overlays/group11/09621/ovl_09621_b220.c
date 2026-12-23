@@ -13,12 +13,12 @@ typedef struct {
     float f0C;
 } ArgB220;
 
-extern void func_01B0B1A0(ArgB220 *);
+extern void EgoBgValL_start_fade(ArgB220 *);
 
-void func_01B0B220(ArgB220 *a)
+void EgoBgValL_start_fade_with_threshold(ArgB220 *a)
 {
     ObjB220 *o;
-    func_01B0B1A0(a);
+    EgoBgValL_start_fade(a);
     o = a->obj;
     o->fD8 = a->f0C;
     o->flags |= 4;

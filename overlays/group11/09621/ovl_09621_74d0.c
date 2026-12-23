@@ -15,7 +15,7 @@ typedef struct {
     u8 *p04;
 } Ctx74D0;
 
-void func_01B074D0(Ctx74D0 *a0) {
+void jecht_shot_debris_piece_task(Ctx74D0 *a0) {
     float vec[4];
     float mat[16];
     void *tmp;

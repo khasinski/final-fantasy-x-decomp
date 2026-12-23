@@ -4,7 +4,7 @@
 
 #include "../../types/Arg0CE8.h"
 
-void func_01B10CE8(Arg0CE8 *a)
+void EgoCam_set_eye_src(Arg0CE8 *a)
 {
     void *v = a->arg.val;
     a = a->arg.obj;
@@ -15,7 +15,7 @@ void func_01B10CE8(Arg0CE8 *a)
     }
 }
 
-void func_01B10D08(Arg0CE8 *a)
+void EgoCam_set_target_src(Arg0CE8 *a)
 {
     void *v = a->arg.val;
     a = a->arg.obj;

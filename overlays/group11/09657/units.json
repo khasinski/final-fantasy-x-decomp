@@ -202,7 +202,7 @@
       "EgdBlur2_init": "0x01B0F020",
       "func_01B0F0A8": "0x01B0F0A8",
       "func_01B0F678": "0x01B0F678",
-      "func_01B0F6E0": "0x01B0F6E0",
+      "ego_color_scalar_fade_start": "0x01B0F6E0",
       "EgoFlash_init": "0x01B0F768",
       "EgoFlash_start_fade_and_detach": "0x01B0F9B0",
       "func_01B108E8": "0x01B108E8",

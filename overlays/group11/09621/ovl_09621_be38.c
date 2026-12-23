@@ -5,7 +5,7 @@ typedef struct {
     float val;
 } Arg0D88_09621_be38;
 
-void func_01B10D88(Arg0D88_09621_be38 *a)
+void EgoCam_set_eye_damp(Arg0D88_09621_be38 *a)
 {
     u8 *p = a->obj;
     p[0x13A] = 0;

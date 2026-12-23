@@ -12,7 +12,7 @@ extern unsigned char D_01B00F90[];
 extern unsigned char D_01B00FB0[];
 extern unsigned char D_01B00FD0[];
 extern void Ch_MotionSetHokan(void *, int);
-extern void func_01B0E640(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void func_01B0F138(void *);
 extern void func_01B0F330(void *);
 extern void func_01B0F560(void *);

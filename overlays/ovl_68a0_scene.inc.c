@@ -142,7 +142,7 @@ extern void fn_01b0a638(void *);
 extern void EgdBlur2_init(void *);
 extern void fn_01b0a748(void *);
 extern void fn_01b0acd0(void *);
-extern void fn_01b0ad38(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void fn_01b0be38(void *);
 extern void fn_01b0ceb0(void *);
 extern void fn_01b0d070(void *);
@@ -620,7 +620,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
-            fn_01b0ad38(&msg);
+            ego_color_scalar_fade_start(&msg);
             s7->f384 -= 0.5f;
             g_sym_0b2c++;
         case 64:
@@ -665,7 +665,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
-            fn_01b0ad38(&msg);
+            ego_color_scalar_fade_start(&msg);
             g_sym_0b2c++;
             break;
 
@@ -720,7 +720,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.1f;
             msg.mf.f0C = 0.1f;
-            fn_01b0ad38(&msg);
+            ego_color_scalar_fade_start(&msg);
             s7->f20 = 0;
             g_sym_0b2c++;
         case 112:
@@ -731,7 +731,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
                 msg.mf.f04 = 1;
                 msg.mf.f08 = (1.0f / 15.0f);
                 msg.mf.f0C = (1.0f / 15.0f);
-                fn_01b0ad38(&msg);
+                ego_color_scalar_fade_start(&msg);
                 s7->f20 = 0;
                 g_sym_0b2c++;
             }

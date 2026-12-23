@@ -146,7 +146,7 @@
       "EgdBlur2_init": "0x01B08670",
       "fn_01b086f8": "0x01B086F8",
       "fn_01b08c80": "0x01B08C80",
-      "fn_01b08ce8": "0x01B08CE8",
+      "ego_color_scalar_fade_start": "0x01B08CE8",
       "fn_01b08d70": "0x01B08D70",
       "fn_01b09fb0": "0x01B09FB0",
       "fn_01b0a058": "0x01B0A058",

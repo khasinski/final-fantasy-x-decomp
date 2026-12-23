@@ -94,7 +94,7 @@ extern void EgoThTgt_detach(LinkedEffectNode **);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
-extern void func_01B10410(ColorAndScalarFade *);
+extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 extern void EgoFlash_init(void *);
 extern void EgoFlash_start_fade(ColorTransitionMessage *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
@@ -895,7 +895,7 @@ retry:
             m->blur.transform = &D_01B00AB0;
             m->blur.object = p6e30;
             EgdBlur2_init(&m->blur);
-            START_BLUR_FADE_29(m50, m, colorFade, p6e30, func_01B10410);
+            START_BLUR_FADE_29(m50, m, colorFade, p6e30, ego_color_scalar_fade_start);
             s7->w2C = 0;
             s7->state++;
         }

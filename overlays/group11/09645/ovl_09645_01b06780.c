@@ -117,7 +117,7 @@ extern void fn_01b085e8(void *);
 extern void EgdBlur2_init(void *);
 extern void fn_01b086f8(void *);
 extern void fn_01b08c80(void *);
-extern void fn_01b08ce8(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void fn_01b08d70(void *);
 extern void fn_01b09fb0(void *);
 extern void fn_01b0a058(void *);
@@ -306,7 +306,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
-            fn_01b08ce8(&msg);
+            ego_color_scalar_fade_start(&msg);
             fp->f384 -= 0.5f;
             g_sym_0b2c++;
 
@@ -348,7 +348,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
-            fn_01b08ce8(&msg);
+            ego_color_scalar_fade_start(&msg);
             g_sym_0b2c++;
             break;
 
@@ -403,7 +403,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.1f;
             msg.mf.f0C = 0.1f;
-            fn_01b08ce8(&msg);
+            ego_color_scalar_fade_start(&msg);
             fp->f20 = 0;
             g_sym_0b2c++;
 
@@ -415,7 +415,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
                 msg.mf.f04 = 1;
                 msg.mf.f08 = (1.0f / 15.0f);
                 msg.mf.f0C = (1.0f / 15.0f);
-                fn_01b08ce8(&msg);
+                ego_color_scalar_fade_start(&msg);
                 fp->f20 = 0;
                 g_sym_0b2c++;
             }

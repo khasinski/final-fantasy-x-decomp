@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern void func_01B03310(void *);
-extern void func_01B046B8(void *);
+extern void EgoMovMat_init_scaled(void *);
 extern void func_01B05D48(void *);
 
 
@@ -55,7 +55,7 @@ void func_01B03740(u8 *a0, void *a1, void *a2, void *a3) {
             arg.u.q.e = a0 + 0x60;
             arg.u.q.a = a0 + 0x120;
             arg.u.q.f = a1;
-            func_01B046B8(q);
+            EgoMovMat_init_scaled(q);
         }
     }
 

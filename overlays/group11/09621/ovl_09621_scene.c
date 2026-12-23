@@ -152,7 +152,7 @@ static __inline__ void start_effect(SceneAnimationInit *f, SceneAnimationInit *e
     __asm__("" : "=m"((message).scale) : "f"(factor)); \
 }
 
-void func_01B07890(Task_09621_scene *task)
+void jecht_shot_meteor_task(Task_09621_scene *task)
 {
     Vec v;
     Args a;
@@ -583,7 +583,7 @@ again:
         sceVu0InversMatrix(w->matrix, w->matrix);
         p = &a;
         for (i = 0; i < 20; i++)
-            func_01B07730(&w->children[i], &w->actor, i, w->tracking.position, w->matrix);
+            jecht_shot_debris_piece_start(&w->children[i], &w->actor, i, w->tracking.position, w->matrix);
         {
             float initialX = 2.0f;
             float finalX = 5.0f;

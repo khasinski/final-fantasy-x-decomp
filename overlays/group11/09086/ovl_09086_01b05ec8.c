@@ -102,7 +102,7 @@ extern EffObj5EC8 g_sym_2768;
 extern void fn_01b08980(void *);
 extern void fn_01b089e8(void *);
 extern void fn_01b09018(void *);
-extern void fn_01b09080(void *);
+extern void ego_color_scalar_fade_start(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void fn_01b118c8(void *);
@@ -371,7 +371,7 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.05f;
             msg.mf.f0C = 0.05f;
-            fn_01b09080(&msg);
+            ego_color_scalar_fade_start(&msg);
             g_sym_0b18++;
             break;
 

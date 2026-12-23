@@ -231,7 +231,7 @@ extern void EgoMoveVec_init(void *);
 extern void func_01B121B0(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B12258(void *);
-extern void func_01B12890(ColorAndScalarFade *);
+extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 extern void EgoFlash_start_fade(ColorTransitionMessage *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 extern void func_01B136B8(void *);
@@ -636,7 +636,7 @@ retry:
             __asm__("" : "+r"(command));
             m60.blur.object = &D_01B042B0;
             EgdBlur2_init(&m60.blur);
-            START_BLUR_FADE(m60, command, colorFade, &D_01B042B0, func_01B12890, 0.05f);
+            START_BLUR_FADE(m60, command, colorFade, &D_01B042B0, ego_color_scalar_fade_start, 0.05f);
             s8->state = 60;
         }
         break;

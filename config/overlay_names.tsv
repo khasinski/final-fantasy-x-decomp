@@ -4724,3 +4724,33 @@ overlays/group11/09341/ovl_09341_29b8.c	ovl_09341_29b8	EgoChrOvr_set_blend_param
 overlays/group11/09341/ovl_09341_29b8.c	ovl_09341_29e8	EgoChrOvr_start_alpha_fade	Starts EgoChrOvr alpha fade transition.
 overlays/group11/09341/ovl_09341_29b8.c	ovl_09341_2a28	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1.
 overlays/group11/09341/ovl_09341_2a40.c	ovl_09341_2a40	EgoChrOvr_init	Constructor for EgoChrOvr class node (same method as 09622).
+overlays/group11/09621/ovl_09621_5808.c	func_01B05808	jecht_shot_camera_task	Drives Ultimate Jecht Shot camera, focus depth, glow, and screen shakes.
+overlays/group11/09621/ovl_09621_01b06960.c	func_01B06960	jecht_shot_camera_start	Initializes and links jecht_shot_camera_task onto Ego task tag.
+overlays/group11/09621/ovl_09621_69d8.c	func_01B069D8	jecht_shot_impact_burst_task	Waits for meteor impact, halves radius, cues OEF2 textures, and spawns impact burst.
+overlays/group11/09621/ovl_09621_6c08.c	func_01B06C08	jecht_shot_impact_burst_start	Initializes impact burst task, spawns effect 5, and starts color/scalar fade.
+overlays/group11/09621/ovl_09621_01b06da8.c	func_01B06DA8	jecht_shot_target_hit_task	Drives target hit reaction motions (64/24/25) and applies MsSetDamage/MsDamageSetMotion.
+overlays/group11/09621/ovl_09621_01b06da8.c	func_01B06F40	jecht_shot_target_hit_start	Starts target hit motion 64 and links jecht_shot_target_hit_task.
+overlays/group11/09621/ovl_09621_6fb8.c	func_01B06FB8	jecht_shot_caster_motion_task	Drives Ultimate Jecht Shot caster kick motion sequence (0xE2) and cleanup.
+overlays/group11/09621/ovl_09621_01b07438.c	func_01B07438	jecht_shot_caster_motion_start	Initializes and links jecht_shot_caster_motion_task.
+overlays/group11/09621/ovl_09621_74d0.c	func_01B074D0	jecht_shot_debris_piece_task	Updates tumbling meteor debris piece transform and fades model alpha out.
+overlays/group11/09621/ovl_09621_01b07730.c	func_01B07730	jecht_shot_debris_piece_start	Launches meteor debris piece radially with random angular velocity.
+overlays/group11/09621/ovl_09621_scene.c	func_01B07890	jecht_shot_meteor_task	Drives 0x301E meteor descent, impact shatter into debris pieces, and disposal.
+overlays/group11/09621/ovl_09621_8700.c	func_01B08700	jecht_shot_meteor_start	Allocates 0x301E meteor actor, computes flight endpoints, and starts meteor task.
+overlays/group11/09621/ovl_09621_89b8.c	func_01B089B8	jecht_shot_scene_task	Master Ultimate Jecht Shot scene director orchestrating caster, meteor, hits, and flashes.
+overlays/group11/09621/ovl_09621_9a60.c	func_01B09A60	jecht_shot_scene_start	Initializes and links master jecht_shot_scene_task.
+overlays/group11/09621/ovl_09621_9ae0.c	func_01B09AE0	jecht_shot_init	Ultimate Jecht Shot overlay init: sets up Ego roots, PPP env, OEF2 cues, 0x301E data, and tasks.
+overlays/group11/09621/ovl_09621_9d38.c	func_01B09D38	jecht_shot_cleanup	Ultimate Jecht Shot overlay cleanup: detaches Ego roots and disposes 0x301E data/MGRP.
+overlays/group11/09621/ovl_09621_9db8.c	func_01B09DB8	jecht_shot_pre_update	Polls OEF2 cues, signals MsEffectReady, and steps pre-update Ego tasks and controller.
+overlays/group11/09621/ovl_09621_9ec8.c	func_01B09EC8	jecht_shot_update	Main Ultimate Jecht Shot frame tick: syncs camera, runs tasks/controllers, terminates when done.
+overlays/group11/09621/ovl_09621_a6c8.c	func_01B0A6C8	ego_color_scalar_fade_start	Starts color and scalar fade interpolation on an Ego fade target node.
+overlays/group11/09621/ovl_09621_aa80.c	func_01B0AA80	EgoBgValL_start_color_fade	Starts background color interpolation or restore on EgoBgValL.
+overlays/group11/09621/ovl_09621_aba0.c	func_01B0ABA0	EgoBgValL_init	Constructor for EgoBgValL node: links to parent, reads back/fog colors, sets color scale.
+overlays/group11/09621/ovl_09621_b1a0.c	func_01B0B1A0	EgoBgValL_start_fade	Starts dual-vector transition on EgoBgValL.
+overlays/group11/09621/ovl_09621_b220.c	func_01B0B220	EgoBgValL_start_fade_with_threshold	Calls EgoBgValL_start_fade and sets threshold float plus flag bit 4.
+overlays/group11/09621/ovl_09621_b280.c	func_01B0B280	EgoMovMat_init_scaled	EgoMovMat constructor variant that initializes extra identity matrix (0x160) and unit scale (0x1B0).
+overlays/group11/09621/ovl_09621_bd80.c	func_01B10CE8	EgoCam_set_eye_src	Sets EgoCam eye source vector node pointer at offset 0x128 (identical to 09114).
+overlays/group11/09621/ovl_09621_bd80.c	func_01B10D08	EgoCam_set_target_src	Sets EgoCam target source vector node pointer at offset 0x12C (identical to 09114).
+overlays/group11/09621/ovl_09621_be20.c	func_01B10DA0	EgoCam_set_target_damp	Clears target damping mode flag and sets float at 0x64 (identical to 09114).
+overlays/group11/09621/ovl_09621_be38.c	func_01B10D88	EgoCam_set_eye_damp	Clears eye damping mode flag and sets float at 0x60 (identical to 09114).
+overlays/group11/09621/ovl_09621_c1c0.c	func_01B0C1C0	EgoCam_start_depth_ramp_apply	Starts EgoCam depth ramp and immediately calls MsCameraSetScrDpt.
+overlays/group11/09621/ovl_09621_c228.c	func_01B0C228	EgoCam_set_flag	Sets or clears bit (1 << shift) in EgoCam flags at offset 0x130 (identical to 09114).

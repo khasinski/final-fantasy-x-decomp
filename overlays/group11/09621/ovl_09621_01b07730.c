@@ -23,7 +23,7 @@ typedef struct S7730Obj {
     s32 sE8;
 } S7730Obj;
 
-extern void func_01B074D0(void);
+extern void jecht_shot_debris_piece_task(void);
 extern void EgoTask_init(void *a0);
 extern void EgoTaskTag_push_back(void *a0);
 extern void func_01B0DBC0(void *a0);
@@ -31,13 +31,13 @@ extern void func_01B0DBC0(void *a0);
 extern u8 D_01B00B80[];
 extern void *D_01B00718[];
 
-void func_01B07730(S7730Obj *a0, void *a1, s32 a2, void *a3, void *a4)
+void jecht_shot_debris_piece_start(S7730Obj *a0, void *a1, s32 a2, void *a3, void *a4)
 {
     float v[4];
     void *m[4];
     void **s1 = m;
 
-    s1[1] = func_01B074D0;
+    s1[1] = jecht_shot_debris_piece_task;
     m[0] = a0;
     m[2] = a0;
     EgoTask_init(s1);

@@ -9,8 +9,8 @@ extern void func_01B0CF88(void *);
 extern void func_01B0DDB8(void *);
 extern void EgoShake_init(void *);
 extern void EgdBlur2_init(void *);
-extern void func_01B06960(void *, void *, void *);
-extern void func_01B09A60(void *, void *, void *);
+extern void jecht_shot_camera_start(void *, void *, void *);
+extern void jecht_shot_scene_start(void *, void *, void *);
 
 extern void *D_01B0004C;
 extern T6_PrOps D_01B00050;
@@ -47,7 +47,7 @@ typedef struct {
     u8 d;
 } Args4B_09621_9ae0;
 
-s32 func_01B09AE0(void) {
+s32 jecht_shot_init(void) {
     union {
         Args4 p;
         Args4B_09621_9ae0 pb;
@@ -115,7 +115,7 @@ s32 func_01B09AE0(void) {
     op_oef2_sound_cue_multi(D_01B0070C, 0, 1000, 2);
     ChN_ReadSystemMGRPstart(0x301E, 1);
     Ch_DataRead(0x301E);
-    func_01B06960(D_01B00D20, D_01B015B0, D_01B00C10);
-    func_01B09A60(D_01B01650, D_01B015B0, D_01B00C10);
+    jecht_shot_camera_start(D_01B00D20, D_01B015B0, D_01B00C10);
+    jecht_shot_scene_start(D_01B01650, D_01B015B0, D_01B00C10);
     return 0;
 }

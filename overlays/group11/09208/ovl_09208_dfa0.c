@@ -76,7 +76,7 @@ extern void EgoThTgt_detach(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
-extern void func_01B12628(ColorAndScalarFade *);
+extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
 extern void EgoFlash_init(ColorTransitionInit *);
 extern void EgoFlash_start_fade(ColorTransitionMessage *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
@@ -1047,7 +1047,7 @@ dispatch:
             message->blurInit.transform = (ComponentTransformNode *)&D_01B00AB0;
             command.blurInit.object = blur;
             EgdBlur2_init(&message->blurInit);
-            START_BLUR_FADE_29(command, message, colorAndScalar, blur, func_01B12628);
+            START_BLUR_FADE_29(command, message, colorAndScalar, blur, ego_color_scalar_fade_start);
             frame = 0;
             object->stateFrames = 0;
             object->state = (u32)(object->state + 1);

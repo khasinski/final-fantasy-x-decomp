@@ -166,7 +166,7 @@ extern void EgoNdPart_free(void *);
 
 DEF_PPPP(EgdBlur2_init)
 DEF_P1(EgoNode_detach)
-DEF_PIFF(func_01B0E640)
+DEF_PIFF(ego_color_scalar_fade_start)
 DEF_PP_R(func_01B0F138)
 DEF_PI(func_01B0F1A8)
 DEF_PI(func_01B0F288)
@@ -691,7 +691,7 @@ static inline void do_case(int which, FadeObj_09641_c300 *p4330) {
     *(volatile float *)&p4330->f64 = f20;
     u.m60f.a1 = 0;
     ((Msg4F *)s0)->a2 = f20;
-    func_01B0E640(s0);
+    ego_color_scalar_fade_start(s0);
     }
 }
 
@@ -814,7 +814,7 @@ loop:
             p4330->f60 = 1.0f;
             p4330->f64 = 0.95f;
             p4330->p70 = &D_01B04CD0;
-            call_func_01B0E640(p4330, 0, 1.0f / 45.0f, 1.0f);
+            call_ego_color_scalar_fade_start(p4330, 0, 1.0f / 45.0f, 1.0f);
             w->state++;
         }
         break;

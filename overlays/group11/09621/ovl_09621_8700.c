@@ -70,17 +70,17 @@ typedef struct Obj9621 {
 
 extern u8 D_01B00CF0[];
 extern u8 D_01B00D00[];
-extern u8 D_01B07890[];
+extern u8 jecht_shot_meteor_task[];
 
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B0DE08(void *);
 extern void func_01B0D5A0(void *);
 extern void func_01B11C78(void *);
-extern void func_01B0B280(void *);
+extern void EgoMovMat_init_scaled(void *);
 extern void *Ch_Allocate(int);
 
-void func_01B08700(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
+void jecht_shot_meteor_start(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
     Vec4 v0;
     Vec4 v1;
     Msg10 m1;
@@ -89,7 +89,7 @@ void func_01B08700(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
     void *part;
 
     m1.p00 = s0->b90;
-    p1->p04 = D_01B07890;
+    p1->p04 = jecht_shot_meteor_task;
     m1.p08 = s0;
     EgoTask_init(p1);
 
@@ -145,7 +145,7 @@ void func_01B08700(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
         m2.p0C = s0->b2C0;
         m2.p10 = s0->b1A0;
         m2.p14 = s0->bB0;
-        func_01B0B280(p2);
+        EgoMovMat_init_scaled(p2);
     }
 
     s0->b49C = 4;
