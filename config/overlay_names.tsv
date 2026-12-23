@@ -5314,3 +5314,31 @@ overlays/group11/09222/ovl_09222_2188.c	func_01B02188	seed_cannon_shot_start	Set
 overlays/group11/09222/ovl_09222_2588.c	ovl_09222_2588	seed_cannon_scene_task	Seed Cannon main scene Ego task playing caster motion 0xB2, launching shot at 0.85s, and ending motion.
 overlays/group11/09222/ovl_09222_26f0.c	ovl_09222_26f0	seed_cannon_init	Seed Cannon overlay init configuring battle targets, Ego task tag, particle env, cues, and starting scene task.
 overlays/group11/09222/ovl_09222_2a58.c	ovl_09222_2a58	seed_cannon_cleanup	Shared [9222, 9464] Seed Cannon cleanup releasing both Ego character/effect nodes.
+overlays/group11/09543/ovl_09543.c	func_01B005F8	luca_machina_load_resources	Calls op_oef2_set2 and cues OEF2 textures/CLUTs for Luca dock 2 machina event.
+overlays/group11/09543/ovl_09543.c	func_01B00630	luca_machina_group_init	Binds Atel character handle by PC2 ID and clears all 5 particle slot indices in OefChrPartGroup.
+overlays/group11/09543/ovl_09543.c	func_01B00688	luca_machina_group_update	Updates active bone-attached particle slots (matrix-oriented 0..2, position-tracked 3..4) for a machina group.
+overlays/group11/09543/ovl_09543.c	func_01B00850	luca_machina_init	Luca dock 2 machina event init binding two machina groups (IDs 20, 21) and cueing OEF2 resources.
+overlays/group11/09543/ovl_09543.c	func_01B008D0	luca_machina_ready_and_trigger_step	Waits for cue readiness, triggers particle slots on both machina groups, and terminates at counter 100.
+overlays/group11/09543/ovl_09543.c	func_01B00B98	luca_machina_update	Luca dock 2 machina per-frame update copying matrices and stepping both machina particle groups.
+overlays/group11/09682/ovl_09682_0a10.c	ovl_09682_0a10	znkd_shatter_scene_init	Znkd0801 Explosion/Shatter scene init configuring particle mgr, script, and enqueueing script and particle tasks.
+overlays/group11/09682/ovl_09682_0a10.c	ovl_09682_0af8	znkd_shatter_script_task	Znkd0801 Explosion/Shatter script task running effect script and marking done on completion.
+overlays/group11/09682/ovl_09682_0a10.c	ovl_09682_0b60	znkd_shatter_particles_task	Znkd0801 Explosion/Shatter particle task updating particle mgr and terminating when done.
+overlays/group11/09682/ovl_09682_0a10.c	ovl_09682_0bc8	znkd_shatter_work_init	Clears work done flag for Znkd0801 Explosion/Shatter.
+overlays/group11/09682/ovl_09682_0be0.c	ovl_09682_0be0	znkd_shatter_start_entry	Starts indexed shatter particle from spawn table at entry position and yaw.
+overlays/group11/09682/ovl_09682_0be0.c	ovl_09682_0c68	znkd_shatter_start_cb	Script callback forwarding arg->idx to znkd_shatter_start_entry.
+overlays/group11/09706/ovl_09706_0658.c	func_01B00658	title_vram_swap_draw_cb	Saves two 256x256 VRAM regions, cues title textures after frame 302, draws, and restores VRAM.
+overlays/group11/09706/ovl_09706_0848.c	func_01B00848	title_part0_start	Starts Title Screen particle part 0 at fixed pose (-16, -13, 259) with scale 0.091646.
+overlays/group11/09706/ovl_09706_0900.c	func_01B00900	title_part0_update	Builds billboard world matrix from inverse camera matrix and steps/restarts Title Screen particle part 0.
+overlays/group11/09706/ovl_09706_0a90.c	func_01B00A90	title_init	Title Screen overlay init setting up particle heap, binding resources, and initializing timed effect ring.
+overlays/group11/09706/ovl_09706_0c98.c	func_01B00C98	title_update	Title Screen per-frame update hooking before-WOT VRAM swap on flag 0 and tearing down on flag 1.
+overlays/group11/09706/ovl_09706_math.c	func_01B00E58	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09336/ovl_09336.c	func_01B007D8	cage_part0_start	Starts Cage event particle part 0 at fixed world coordinates with scale 0.262.
+overlays/group11/09336/ovl_09336.c	func_01B00940	cage_part0_update	Updates particle matrices and steps/loops Cage event particle part 0.
+overlays/group11/09336/ovl_09336.c	func_01B00A10	cage_part0_end	Frees particle objects for Cage event particle part 0.
+overlays/group11/09336/ovl_09336.c	func_01B00A60	cage_init	Cage event overlay init setting up particle env, binding resources, and initializing timed effect ring.
+overlays/group11/09336/ovl_09336.c	func_01B00C38	cage_update	Cage event per-frame update stepping timed effect ring on flag 0 and terminating on flag 1.
+overlays/group11/09111/ovl_09111_0958.c	ovl_09111_0958	bribe_uw_scene_init	Underwater Bribe scene init computing caster-to-target swim path, motion seq, and enqueueing main task.
+overlays/group11/09111/ovl_09111_0b20.c	ovl_09111_0b20	bribe_main_task	Shared [9111, 9099] Bribe main task triggering caster throw particle, sound seq, motion updates, and termination.
+overlays/group11/09111/ovl_09111_0d68.c	ovl_09111_0d68	bribe_attach_caster_bone_cb	Shared [9111, 9099] Bribe particle callback sampling caster bone position into particle posd0 and clearing callback.
+overlays/group11/09111/ovl_09111_0da0.c	ovl_09111_0da0	bribe_uw_flee_start	Builds curved 6-point underwater flee path for bribed target and enqueues bribe_uw_flee_task.
+overlays/group11/09111/ovl_09111_0da0.c	ovl_09111_0f40	bribe_uw_flee_task	Task steering bribed target along smooth spline path, fading target transparent, and applying completion.

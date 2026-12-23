@@ -3,12 +3,12 @@
 #include "ovl_resident.h"
 extern int D_01B00400, D_01B003D8, D_01B00648, D_01B00424, D_01B00420, D_01B004E0, D_01B00530;
 extern void *D_01B00408, *g_PppCurrentHeapMgr, *g_pppPacketPtr;
-extern void D_01B00658(void *arg0, void *arg1);
+extern void title_vram_swap_draw_cb(void *arg0, void *arg1);
 extern u8 D_01B00430[], g_pppScreenMatrix[], g_pppCameraMatrix[], D_01B00538[];
 extern int TkGetControlerHist(int, int, int);
 extern int timed_effect_ring_end_quiet(void *);
 
-int func_01B00C98(void) {
+int title_update(void) {
     if (D_01B00400 == 0) {
         return 0;
     }
@@ -19,7 +19,7 @@ int func_01B00C98(void) {
     g_pppPacketPtr = D_01B00408;
     if (AtelGetEffectFlag(0) && D_01B003D8 == 0) {
         D_01B00648 = 0;
-        D_01B00424 = op_func_before_wot_set(D_01B00658, 0, 0, 0);
+        D_01B00424 = op_func_before_wot_set(title_vram_swap_draw_cb, 0, 0, 0);
         op_wot_triger(1);
         D_01B003D8++;
     }

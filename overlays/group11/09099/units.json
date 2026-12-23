@@ -33,7 +33,7 @@
       "effect_motion_seq_init": "0x01B02F98",
       "effect_task_alloc": "0x01B03B70",
       "effect_task_enqueue": "0x01B03D38",
-      "ovl_0b88": "0x01B00B88"
+      "bribe_main_task": "0x01B00B88"
     },
     "cflags": [
       "-O2"

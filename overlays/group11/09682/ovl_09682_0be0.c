@@ -26,7 +26,7 @@ extern u8 g_ovl_mgr[];
 
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 
-P8PObj *ovl_09682_0be0(int idx)
+P8PObj *znkd_shatter_start_entry(int idx)
 {
     SpawnTbl_09682_0be0 *e = &g_ovl_tbl[idx];
     P8PObj *ctx = &g_ovl_work[idx];
@@ -39,7 +39,7 @@ P8PObj *ovl_09682_0be0(int idx)
     return ctx;
 }
 
-void ovl_09682_0c68(OvlArg_09682_0be0 *arg)
+void znkd_shatter_start_cb(OvlArg_09682_0be0 *arg)
 {
-    ovl_09682_0be0(arg->idx);
+    znkd_shatter_start_entry(arg->idx);
 }

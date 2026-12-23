@@ -61,13 +61,13 @@ void particle_slot_update_active(Slot80 *o)
     }
 }
 
-void func_01B005F8(void *res)
+void luca_machina_load_resources(void *res)
 {
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
 }
 
-void func_01B00630(OefChrPartGroup *grp, int chr_id)
+void luca_machina_group_init(OefChrPartGroup *grp, int chr_id)
 {
     int i;
 
@@ -77,7 +77,7 @@ void func_01B00630(OefChrPartGroup *grp, int chr_id)
     }
 }
 
-void func_01B00688(OefChrPartGroup *grp)
+void luca_machina_group_update(OefChrPartGroup *grp)
 {
     float m0[4][4];
     float m1[4][4];
@@ -114,13 +114,13 @@ void func_01B00688(OefChrPartGroup *grp)
     }
 }
 
-int func_01B00850(int eff_id)
+int luca_machina_init(int eff_id)
 {
     D_01B00C60 = eff_id;
     func_00266F40();
-    func_01B00630(&D_01B00CA0[0], 20);
-    func_01B00630(&D_01B00CA0[1], 21);
-    func_01B005F8(D_01B03660);
+    luca_machina_group_init(&D_01B00CA0[0], 20);
+    luca_machina_group_init(&D_01B00CA0[1], 21);
+    luca_machina_load_resources(D_01B03660);
     D_01B011C0 = D_01B011C4 = D_01B011C8 = 0;
     return 0;
 }
@@ -135,7 +135,7 @@ int func_01B008C8(void)
     return 0;
 }
 
-int func_01B008D0(void)
+int luca_machina_ready_and_trigger_step(void)
 {
     float unused[20];
     OefChrPartGroup *grp;
@@ -190,7 +190,7 @@ int func_01B008D0(void)
     return 0;
 }
 
-int func_01B00B98(void)
+int luca_machina_update(void)
 {
     if (D_01B00444 == 0) {
         return 0;
@@ -203,8 +203,8 @@ int func_01B00B98(void)
     MsCopyScreenMatrix(g_pppScreenMatrix);
     ((int (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
     g_pppPacketPtr = D_01B83A50;
-    func_01B00688(&D_01B00CA0[0]);
-    func_01B00688(&D_01B00CA0[1]);
+    luca_machina_group_update(&D_01B00CA0[0]);
+    luca_machina_group_update(&D_01B00CA0[1]);
     if (g_pppUpdatePaused == 0) {
         D_01B011C0++;
     }

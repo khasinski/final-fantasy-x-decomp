@@ -8,7 +8,7 @@ extern HeapMgr D_01B00430;
 extern HeapCfg *D_01B0042C;
 extern void mtx_make_scale_uniform(float *, float);
 
-int func_01B00900(Slot80 *p) {
+int title_part0_update(Slot80 *p) {
     float m0[16], m1[16], m2[16], m3[16];
     float v[4];
     MsCopyCameraMatrix(m0);

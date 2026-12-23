@@ -52,7 +52,7 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B007D8(void)
+int cage_part0_start(void)
 {
     float matrix[16];
     Slot80 *p;
@@ -74,7 +74,7 @@ int func_01B007D8(void)
     return 1;
 }
 
-int func_01B00940(void)
+int cage_part0_update(void)
 {
     float matrix[16];
     pppSetMatrix(&D_01B00630);
@@ -90,7 +90,7 @@ int func_01B00940(void)
     return 1;
 }
 
-int func_01B00A10(void)
+int cage_part0_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B005F8;
     _pppAllFreePObject(&D_01B00630);
@@ -100,7 +100,7 @@ int func_01B00A10(void)
 
 int func_01B00A58(void) { return 1; }
 
-int func_01B00A60(int a)
+int cage_init(int a)
 {
     u8 *base;
     HeapCfg *c;
@@ -144,7 +144,7 @@ int func_01B00B78(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00C38(void)
+int cage_update(void)
 {
     if (D_01B005D8 == 0) {
         return 0;

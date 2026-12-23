@@ -32,7 +32,7 @@ static __inline__ void init_resources(int id, void **block0, int *id_slot)
     *id_slot = id;
 }
 
-int func_01B00A90(int a0) {
+int title_init(int a0) {
     init_resources(a0, &D_01B00404, &D_01B00420);
     op_oef2_set2(D_01B01820);
     D_01B0042C = P8ParticleConfig(D_01B0041C, 0);
