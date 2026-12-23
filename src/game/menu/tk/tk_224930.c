@@ -39,7 +39,6 @@ int TkMn2IsLastAbilitySlotFree(SaveEquipment *equipment)
     u16 value = equipment->abilities[equipment->slots - 1];
     int result = 0;
 
-    /* DEBT(ORDER): accumulate the zero-entry flag before the 0xFF sentinel check. */
     if (value == 0) {
         result |= 1;
     }

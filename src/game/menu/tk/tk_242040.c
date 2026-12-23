@@ -1223,7 +1223,7 @@ void TkMenuSwapDBuffDc(SgDBuffDc *env, int i)
     GS_DISPFB1 = e->dispfb.value;
     GS_DISPFB2 = e->dispfb.value;
     GS_DISPLAY2 = disp;
-    disp -= 0x1000; /* DEBT(ORDER): in-place update keeps the register allocation */
+    disp -= 0x1000;
     GS_DISPLAY1 = disp;
     func_002DA610(0, 0);
 }

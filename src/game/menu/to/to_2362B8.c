@@ -632,7 +632,7 @@ Task *TkMenuOpenSubCmdWindowBeside(MenuSelectionCheck a, u8 **b, u8 **c, int d, 
 
     if (g_TkMenuSubCmdWindow0 != 0) {
         y = g_TkMenuSubCmdWindow0->width;
-        y = y - 0x18; /* DEBT(ORDER): split found by the permuter */
+        y -= 0x18;
         y -= CHOICE_WIDTH(g_TkMenuSubCmdWindow0, g_TkMenuSubCmdWindow0->selection);
     }
     g_TkMenuSubCmdWindow1 = TkMenuOpenSubCmdWindowMain(a, b, c, d, y, e);
