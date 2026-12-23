@@ -113,11 +113,11 @@ extern void animated_trail_draw(void *, void *, void *);
 extern void effect_camera_free(void);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void func_01B01FD0(void);
-void func_01B02298(s32 a0, s32 a1, s32 a2);
-void func_01B02AE0(float *a0);
-void func_01B02B18(Sub130_09555_1d08 *a0);
-void func_01B02B90(void);
+void magus_summon_clear_zbuf_cb(void);
+void magus_summon_set_back_color(s32 a0, s32 a1, s32 a2);
+void magus_summon_get_staff_tip_pos(float *a0);
+void magus_summon_follow_staff_tip_cb(Sub130_09555_1d08 *a0);
+void magus_summon_staff_trail_task(void);
 
 void magus_summon_cleanup(void)
 {
@@ -195,30 +195,30 @@ void magus_summon_spawn_sisters_hidden(void)
     effect_target_set_org_mtx_scale(5, 0.0001f);
 }
 
-void func_01B01FA0(void)
+void magus_summon_brighten_screen(void)
 {
     effect_screen_fade_gray_start(D_01B0ABE8->b1C10, 0x1E, 0, 1.0f, 1.2f);
 }
 
-void func_01B01FD0(void)
+void magus_summon_clear_zbuf_cb(void)
 {
     op_zbuf_fill(0);
 }
 
-void func_01B01FD8(void)
+void magus_summon_start_dome_particle(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[12];
 
     particle_mgr_start(D_01B0AA60, s, 0xC, 0, 0, 0, 0.0055f);
     copy_vec(s->pos, w->v1A60);
-    s->cb104 = (void *)func_01B01FD0;
+    s->cb104 = (void *)magus_summon_clear_zbuf_cb;
     w->w22F4 = 0x28;
     s->fC4 = w->f22F0;
     s->pos[1] -= 10.0f;
 }
 
-void func_01B02078(void)
+void magus_summon_grow_dome_particle(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s;
@@ -237,7 +237,7 @@ void func_01B02078(void)
     s->scale[0] = sc;
 }
 
-void func_01B020F8(void)
+void magus_summon_flash_white_long(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     ColorTrack *a = &w->objA[0];
@@ -271,7 +271,7 @@ void func_01B020F8(void)
     effect_color_flash_start(a, 0x3C);
 }
 
-void func_01B021C8(void)
+void magus_summon_flash_white_short(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     ColorTrack *a = &w->objA[0];
@@ -305,7 +305,7 @@ void func_01B021C8(void)
     effect_color_flash_start(a, 0x1E);
 }
 
-void func_01B02298(s32 a0, s32 a1, s32 a2)
+void magus_summon_set_back_color(s32 a0, s32 a1, s32 a2)
 {
     s32 col[4];
     col[0] = a0;
@@ -315,7 +315,7 @@ void func_01B02298(s32 a0, s32 a1, s32 a2)
     yiSetBackColor(col);
 }
 
-void func_01B022C8(void)
+void magus_summon_prepare_sky_backdrop(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[11];
@@ -326,16 +326,16 @@ void func_01B022C8(void)
     s->fC4 = w->f22F0;
 }
 
-void func_01B02358(void)
+void magus_summon_show_sky_backdrop(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
 
     w->sub[12].cb104 = 0;
     copy_vec(w->sub[11].pos, w->v1A60);
-    func_01B02298(0x40, 0x50, 0x80);
+    magus_summon_set_back_color(0x40, 0x50, 0x80);
 }
 
-void func_01B02388(void)
+void magus_summon_restore_battle_backdrop(void)
 {
     s32 col[4];
     Work9555_09555_1d08 *w = D_01B0ABE8;
@@ -347,11 +347,11 @@ void func_01B02388(void)
     s->pos[1] -= 100.0f;
     s->fC4 = w->f22F0;
     effect_get_saved_back_color(col);
-    func_01B02298(col[0], col[1], col[2]);
+    magus_summon_set_back_color(col[0], col[1], col[2]);
     effect_screen_fade_gray_start(w->b1C50, 0x1E, 0, 0.0f, 0.34f);
 }
 
-void func_01B02460(void)
+void magus_summon_start_magic_circle(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[9];
@@ -371,7 +371,7 @@ void func_01B02460(void)
     s->pos[1] -= 0.5f;
 }
 
-void func_01B02568(void)
+void magus_summon_start_sister_pillars(void)
 {
     float v00[4];
     float v10[4];
@@ -429,7 +429,7 @@ void func_01B02568(void)
     s->pos[1] -= 0.5f;
 }
 
-void func_01B02858(TimerTask *task)
+void magus_summon_scale_in_sisters_task(TimerTask *task)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     float t;
@@ -453,7 +453,7 @@ void func_01B02858(TimerTask *task)
     effect_target_set_org_mtx_scale(5, u * 2.0f + t * 0.0001f);
 }
 
-void func_01B029A8(void)
+void magus_summon_start_sister_auras(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s;
@@ -477,27 +477,27 @@ void func_01B029A8(void)
     s->pos[1] -= 0.5f;
 }
 
-void func_01B02AE0(float *a0)
+void magus_summon_get_staff_tip_pos(float *a0)
 {
     Ch_OptposGet(effect_target_get_weapon_handle(0, 0), 0xE, a0);
 }
 
-void func_01B02B18(Sub130_09555_1d08 *a0)
+void magus_summon_follow_staff_tip_cb(Sub130_09555_1d08 *a0)
 {
-    func_01B02AE0(a0->pos);
+    magus_summon_get_staff_tip_pos(a0->pos);
 }
 
-void func_01B02B20(void)
+void magus_summon_start_staff_glow(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[5];
 
     particle_mgr_start(D_01B0AA60, s, 5, 0, 0, 0, 0.007f);
     s->fC4 = w->f22F0;
-    s->cb104 = (void *)func_01B02B18;
+    s->cb104 = (void *)magus_summon_follow_staff_tip_cb;
 }
 
-void func_01B02B90(void)
+void magus_summon_staff_trail_task(void)
 {
     float mat[4][4];
     float pos[4];
@@ -520,7 +520,7 @@ void func_01B02B90(void)
     mat[2][2] = 0.04f;
     mat[1][1] = 0.04f;
     mat[0][0] = 0.04f;
-    func_01B02AE0(pos);
+    magus_summon_get_staff_tip_pos(pos);
     animated_trail_draw(&w->trail, mat, pos);
     if (w->w22FC > 0) {
         w->w22FC--;

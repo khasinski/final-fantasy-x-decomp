@@ -262,8 +262,8 @@
     "syms": {
       "D_01B0AA60": "0x01B0AA60",
       "D_01B0ABE8": "0x01B0ABE8",
-      "func_01B02AE0": "0x01B02AE0",
-      "func_01B02B90": "0x01B02B90",
+      "magus_summon_get_staff_tip_pos": "0x01B02AE0",
+      "magus_summon_staff_trail_task": "0x01B02B90",
       "effect_task_alloc": "0x01B06220",
       "effect_task_enqueue": "0x01B063E8",
       "particle_mgr_get_shape_anim": "0x01B06B10",

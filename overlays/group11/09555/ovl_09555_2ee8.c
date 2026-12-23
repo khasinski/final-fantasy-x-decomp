@@ -25,13 +25,13 @@ extern u8 D_01B0AA60[];
 extern Work9555_09555 *D_01B0ABE8;
 
 extern void **particle_mgr_get_shape_anim(void *, s32);
-extern void func_01B02AE0(float *);
+extern void magus_summon_get_staff_tip_pos(float *);
 extern void animated_trail_init(void *, void *, float *);
-extern void func_01B02B90(P8Task *);
+extern void magus_summon_staff_trail_task(P8Task *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B02EE8(void)
+void magus_summon_start_staff_trail(void)
 {
     Work9555_09555 *w = D_01B0ABE8;
     Obj20C0 *o = &w->obj;
@@ -39,7 +39,7 @@ void func_01B02EE8(void)
     float vec[4];
 
     p = *particle_mgr_get_shape_anim(D_01B0AA60, 10);
-    func_01B02AE0(vec);
+    magus_summon_get_staff_tip_pos(vec);
     animated_trail_init(o, p, vec);
 
     o->w228 = 0x140;
@@ -52,5 +52,5 @@ void func_01B02EE8(void)
     w->w22F8 = 0x28;
     w->w22FC = 0x4B;
 
-    effect_task_enqueue(effect_task_alloc(func_01B02B90));
+    effect_task_enqueue(effect_task_alloc(magus_summon_staff_trail_task));
 }
