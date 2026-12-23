@@ -246,7 +246,7 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
 void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
 {
     Vec4 mat[4];
-    register s32 slot0 __asm__("$2") = PROPERTY_SLOTS(ctx)[0]; /* DEBT(REG): form the work address from v0 before the VU0 transform */
+    s32 slot0 = PROPERTY_SLOTS(ctx)[0];
     u8 *p20 = param + 0x20;
     u8 *mng = (u8 *)ppvMng;
     u8 *b10;

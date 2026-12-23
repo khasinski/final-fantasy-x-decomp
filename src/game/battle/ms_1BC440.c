@@ -662,20 +662,13 @@ void MsSetSavePlyJoin(int id, int join)
             int not_in;
             p = MsGetSaveInParty(0);
             not_in = 1;
-            {
-                c = p[0];
-                i = 0;
-                goto chk_in; /* DEBT(GOTO): preserve ee-gcc CFG */
-                do {
-                    if (++i >= 0x14) {
-                        goto not_found; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                    c = p[i];
-chk_in:;
-                } while (c != id);
+            for (i = 0; i < 0x14; i++) {
+                c = p[i];
+                if (c == id) {
+                    not_in = 0;
+                    break;
+                }
             }
-            not_in = 0;
-not_found:;
             if (not_in != 0) {
                 int cnt;
                 p = MsGetSaveOutParty(&cnt);

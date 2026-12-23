@@ -1354,19 +1354,21 @@ int SqsInitIop(int a)
 {
     int i;
     int *p;
-    SifClientData *cd = g_SqsIopRpcClient;
 
-retry:
-    if (sceSifBindRpc(cd, 0x1000, 0) < 0) {
-        return 0;
-    }
-    if (sceSifBindRpc(cd + 1, 0x1001, 0) < 0) {
-        return 0;
-    }
-    if (!(cd[0].serve != 0 && cd[1].serve != 0)) {
-        for (i = 0x10000; i != -1; i--) {
+
+    while (1) {
+        if (sceSifBindRpc(&g_SqsIopRpcClient[0], 0x1000, 0) < 0) {
+            return 0;
         }
-        goto retry; /* DEBT(GOTO): structured if/loop likely original */
+        if (sceSifBindRpc(&g_SqsIopRpcClient[1], 0x1001, 0) < 0) {
+            return 0;
+        }
+        if (g_SqsIopRpcClient[0].serve != 0 && g_SqsIopRpcClient[1].serve != 0) {
+            break;
+        }
+        i = 0x10000;
+        while (i--) {
+        }
     }
     FlushCache(0);
     g_SqsBattleWaveSendFlags = g_SqsBattleWaveSendBlockedFlags = 0;

@@ -921,7 +921,6 @@ int Native_70ff_btlSetDeltaTarget(Actor *a) {
 }
 
 /* DEBT(CAST): explicit width views follow the existing shared interfaces. */
-/* DEBT(ORDER): store the scalar before clearing the flag to retain the original schedule. */
 s32 Native_7109_btlSetAppear(Actor *actor, AtelOpState *unused, ScriptCtx *script)
 {
     BtlChr *chr;

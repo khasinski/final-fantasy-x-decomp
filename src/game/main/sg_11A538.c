@@ -514,32 +514,22 @@ s32 Sg_MenuGetResult(void)
     return g_SgMenuResult;
 }
 
-/* DEBT(ORDER): independent counter/result updates retain the original schedule. */
 s32 Sg_MainCheckMenu(void)
 {
-    s32 saved_count;
-    s32 status;
-    s32 next_count;
-    s32 result;
+    s32 result = 0;
 
-    result = 0;
-    if (g_SgMenuPendingId != -1)
-    {
-        saved_count = g_SgVCount;
-        status = TOMenuOpen(g_SgMenuPendingId);
-        g_SgMenuResult = status;
-        if (status == 0)
-        {
-            next_count = saved_count + 1;
+    if (g_SgMenuPendingId != -1) {
+        s32 count = g_SgVCount;
+
+        g_SgMenuResult = TOMenuOpen(g_SgMenuPendingId);
+        if (g_SgMenuResult == 0) {
+            g_SgMainPrevCount = g_SgVCount = count + 1;
             result = 1;
-            g_SgVCount = next_count;
-            g_SgMainPrevCount = next_count;
         }
         g_SgMenuPendingId = -1;
     }
-    if (g_SgPadPressed & 0x10)
-    {
-        Sg_MenuSetReserve(0U);
+    if (g_SgPadPressed & 0x10) {
+        Sg_MenuSetReserve(0);
     }
     return result;
 }

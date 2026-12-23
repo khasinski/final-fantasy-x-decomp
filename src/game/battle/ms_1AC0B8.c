@@ -395,7 +395,6 @@ void MsRandMize(s32 arg0)
     remaining = 0x43;
     seed = Rng_ClockSeed();
     seed *= arg0 + 1;
-    /* DEBT(ORDER): independent seed updates retain original scheduling. */
     g_MsRndSeed = (seed * 0x420C56D7) + 0x2E0A;
     g_MsRndSeedClock = (seed * 0x599E67E6) + 0x301D;
     MsRnd();

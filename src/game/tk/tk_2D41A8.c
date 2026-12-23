@@ -393,7 +393,6 @@ void Math_PolarToVector(float *out, float a, float b, float c)
 
     angleB = b;
     angleC = Math_WrapAngle(c);
-    /* DEBT(ORDER): independent angle updates retain original float scheduling. */
     if (angleC > 1.5707964f)
     {
         angleB += 3.1415927f;
