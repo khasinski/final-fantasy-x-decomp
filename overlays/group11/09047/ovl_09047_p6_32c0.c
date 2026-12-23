@@ -28,9 +28,8 @@ void EgoTgts_init(EgoTgtsInit *arg)
         parent->last = &group->node;
         parent->count++;
     }
-    /* DEBT(ORDER): Store the context before loading the source ID. */
-    *(void * volatile *)&group->context = arg->context;
-    group->sourceId = *(volatile int *)&arg->sourceId;
+    group->context = arg->context;
+    group->sourceId = arg->sourceId;
     group->flags = arg->flags;
     /* DEBT(ORDER): Both paths call the same helper. Folding the branch changes scheduling. */
     if (group->flags & 1) {

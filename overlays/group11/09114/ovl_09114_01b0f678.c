@@ -28,32 +28,34 @@ int ego_effect_wait_motion_and_step(void)
     MsgF678 m0;
     void *m1[4];
 
-loop:
-    switch (g_state_0044) {
-    case 0:
-        if (op_et_cue_busy_check(2) == 0) {
-            g_state_0044++;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        return 0;
-    case 1:
-        if (op_oef2_tex_clut_cue_check(2) == 0) {
-            g_state_0044++;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        return 0;
-    case 2:
-        if (op_oef2_sound_cue_check(2) != 0) {
+    for (;;) {
+        switch (g_state_0044) {
+        case 0:
+            if (op_et_cue_busy_check(2) == 0) {
+                g_state_0044++;
+                continue;
+            }
             return 0;
-        }
-        MsEffectReady(g_sym_0b80, 1);
-        g_state_0044++;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 3:
-        if (MsEffectMotionLevel(g_sym_0b80) <= 0) {
+        case 1:
+            if (op_oef2_tex_clut_cue_check(2) == 0) {
+                g_state_0044++;
+                continue;
+            }
             return 0;
+        case 2:
+            if (op_oef2_sound_cue_check(2) != 0) {
+                return 0;
+            }
+            MsEffectReady(g_sym_0b80, 1);
+            g_state_0044++;
+            continue;
+        case 3:
+            if (MsEffectMotionLevel(g_sym_0b80) <= 0) {
+                return 0;
+            }
+            g_state_0044++;
+            break;
         }
-        g_state_0044++;
         break;
     }
 

@@ -65,9 +65,9 @@ typedef struct SifServeData {
 typedef struct SifQueueData {
     s32 key;                    /* 0x00 thread id */
     s32 active;                 /* 0x04 */
-    SifServeData *link;         /* 0x08 registered servers */
-    SifServeData *start;        /* 0x0C pending requests */
-    SifServeData *end;          /* 0x10 */
+    struct SifServeData *link;         /* 0x08 registered servers */
+    struct SifServeData *start;        /* 0x0C pending requests */
+    struct SifServeData *end;          /* 0x10 */
     struct SifQueueData *next;  /* 0x14 */
 } SifQueueData;
 

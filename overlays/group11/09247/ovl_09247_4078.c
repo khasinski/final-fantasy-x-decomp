@@ -48,8 +48,6 @@ void func_01B04120(void) {
 void EgoNdPartL_init(Arg4128 *arg) {
     EffectNode *node = arg->node;
     EffectNode *parent = arg->parent;
-    /* DEBT(ORDER): keep alpha and the callback fields ahead of the RGB stores. */
-    volatile EffectNode *ordered = node;
 
     node->klass = &D_01B01FC0;
     node->tick = 0xFF;
@@ -86,13 +84,13 @@ void EgoNdPartL_init(Arg4128 *arg) {
         ParticleNodeConfig *cfg = arg->cfg;
         sceVu0CopyVector(arg->node->pos20, cfg->vecs[idx]);
     }
-    ordered->color[3] = 4096.0f;
-    ordered->modulator = arg->modulator;
-    ordered->parameter = 0;
-    ordered->partCallbacks = 0;
-    ordered->color[0] = 4096.0f;
-    ordered->color[1] = 4096.0f;
-    ordered->color[2] = 4096.0f;
+    node->modulator = arg->modulator;
+    node->parameter = 0;
+    node->partCallbacks = 0;
+    node->color[0] = 4096.0f;
+    node->color[1] = 4096.0f;
+    node->color[2] = 4096.0f;
+    node->color[3] = 4096.0f;
 }
 
 void EgoNdPartL_cleanup(Arg4240 *arg) {
