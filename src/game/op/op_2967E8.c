@@ -288,7 +288,6 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     EE_PROTO(s32 (*)(ScriptSub *), opus_osu_init)(sub);
     {
         u16 *w;
-        u8 *base;
         u32 ff;
         OpEffectStatus *st;
         u32 b;
@@ -299,9 +298,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         sub->tasks.pc[0] = w;
         i = opus_get_eff_status_index(effectKey, idx & 0xFF, 1);
         sub->effectIndex = i;
-        base = (u8 *)owu_eff_status;
-        st = (OpEffectStatus *)(i * sizeof(*st));
-        st = (OpEffectStatus *)((uptr)st + (uptr)base);
+        st = &owu_eff_status[i];
         ff = 0xFF;
         b = st->targets[0];
         st->sub = sub;
