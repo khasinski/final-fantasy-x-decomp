@@ -5,7 +5,7 @@
 
 extern PlayerCommandData g_MsPlayerCommandData;
 void MsSetDamageMotion(int id, int v, int z);
-int MsSetChrEffect8();
+int MsSetChrEffect8(int a, int b, int c, int unused);
 void MsEffectSignalHit(int id, BtlChr *c);
 void MsEffectSignalDamage(int id, BtlChr *c, int a);
 void MsEffectSignalMotion(int id, BtlChr *c, int a);
@@ -21,7 +21,5 @@ extern BattleExcelFile g_BtlMenuTextEntry16;
 extern BattleExcelFile g_BtlMenuTextEntry14;
 extern BattleExcelFile g_BtlMenuTextEntry15;
 int MsResetChrPos(int id, BtlChr *c);
-int MsEffectResetMotionDisable(BtlChr *c);
-s32 msResetHeadTarget(BtlChr *c);
 
 #endif

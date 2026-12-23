@@ -53,17 +53,17 @@ void MovieGetCdFileInfo(int a, int *b, int *c);
 s32 TkCdSize(int a, int b);
 int sa_task_buff_size_get(int a);
 s32 MovieCalcMemWorkSize(const MovieHeader *header);
-int yiFieldTexReadNB();
+int yiFieldTexReadNB(int a);
 
-int yiFieldObjReadNB();
+int yiFieldObjReadNB(int a, int b);
 
-int yiPopRenderState();
+void yiPopRenderState();
 
-int Yn_GuideMapSetMapNo();
+void Yn_GuideMapSetMapNo(s32 v);
 
 void AtelRecoverPreBgPage(void);
 
-int AtelSetGuideMapFlag();
+void AtelSetGuideMapFlag(void);
 
 extern s32 g_AtelBattleGuideMapNo;
 

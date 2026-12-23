@@ -27,18 +27,18 @@ void TkMn2DrawSummonPlateCheckHP(int x, int y, int id);
 int TkMenuGetCurrentPlayer(void);
 int TkMenuMainGetCmdSlide(void);
 int abs(int x);
-void MenuWShop_DrawSellList();
+void MenuWShop_DrawSellList(Task *t);
 void MenuWShop_InitCursor(Task *t);
 s32 TkMn2GetListCount(void);
 s32 TkMn2GetListMax(void);
-void MenuIShop_DrawSellWindow();
+void MenuIShop_DrawSellWindow(Task *t);
 void MenuSummon_StatusWindowDraw();
-void MenuSummon_GrowWindowDraw();
-void MenuSummon_GrowWindowCtrl();
-void MenuItem_DrawGearList();
+void MenuSummon_GrowWindowDraw(Task *t);
+void MenuSummon_GrowWindowCtrl(Task *t);
+void MenuItem_DrawGearList(Task *o);
 SaveEquipment *MenuWShop_GetRecord(int a);
 void MenuKaizou_BuildItemList(int a0);
-void DrawGearCustomizationMenu();
+void DrawGearCustomizationMenu(Task *t);
 void TkMn2DrawSheetCellPlate(int x, int y, int k);
 void TkMn2DrawValueMR(int a, int b, int c, int d);
 int MenuShop_SellPrice(int a);
@@ -64,10 +64,10 @@ void TkMenuDrawSp3(int a, int b, int c);
 extern struct S6Pt g_TkMn2MainPlatePos; /* s16 x, y (S6Pt, s6.h) */
 extern int g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1;
 extern s16 g_TkMn2MainPlateHeight;
-void TOMenuDrawYesNoWindow();
+void TOMenuDrawYesNoWindow(Task *t);
 void MenuSelList_DrawRow(Task *a, int x, int y, int n, int b);
 void MenuItem_DrawRow(Task *t, int x, int y, int n, int b);
-void MenuSubCmd_DrawItems();
+void MenuSubCmd_DrawItems(Task *o);
 void TOMenuCtrlYesNoWindow(Task *o);
 void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int z);
 extern s16 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpTextOfsX, g_TOHelpTextOfsY; /* DEBT(NAME): two frame records {x, y, w, c0, c1} and an offset */
@@ -113,9 +113,9 @@ typedef struct V5Proc {
 extern V5Proc g_TkMenuWShopProcs, g_TkMenuIShopProcs;
 
 /* call a void(void) function through an int-returning type (caller compiled against an int prototype) */
-#define V5_INT0(f) ((int (*)(void))(f)) /* DEBT(TYPE) */
-#define V5_TkMn2SeqGetNum_int(n) (((int (*)(const void *))TkMn2SeqGetNum)(n)) /* DEBT(TYPE): defined returning s16, these callers were compiled against int */
-#define V5_TkMn2DrawInitPacket_void() (((void (*)(void))TkMn2DrawInitPacket)()) /* DEBT(TYPE): funcs.h declares int, this caller uses it as void */
+#define V5_INT0(f) EE_PROTO(int (*)(void), f) /* DEBT(TYPE) */
+#define V5_TkMn2SeqGetNum_int(n) (EE_PROTO(int (*)(const void *), TkMn2SeqGetNum)(n)) /* DEBT(TYPE): defined returning s16, these callers were compiled against int */
+#define V5_TkMn2DrawInitPacket_void() (EE_PROTO(void (*)(void), TkMn2DrawInitPacket)()) /* DEBT(TYPE): funcs.h declares int, this caller uses it as void */
 
 /* resource tables filled by the loaders (TkMn2GetStatusPos, TkMn2GetWShopPos, TkMn2GetIShopPos, ...) */
 extern char g_TkMn2WShopSeqRectWshplt[], g_TkMn2WShopSeqRectWshscrol[], g_TkMn2WShopSeqRectWgokei[], g_TkMn2WShopSeqRectWgokeiw[], g_TkMn2WShopSeqRectGomojiplt2[], g_TkMn2WShopSeqRectWmojiplt1[], g_TkMn2WShopSeqRectWmojiplt2[], g_TkMn2WShopSeqPosWshnmplt[], g_TkMn2WShopSeqPosWshnm[], g_TkMn2WShopSeqPosWsobipplt[], g_TkMn2WShopSeqPosWabplt[], g_TkMn2WShopSeqPosWshabplt[], g_TkMn2WShopSeqPosWgokeiw[], g_TkMn2WShopSeqPosWsobiplt[], g_TkMn2WShopSeqPosGomojiplt2[], g_TkMn2WShopSeqPosWgilshape1[], g_TkMn2WShopSeqPosWgilshape2[], g_TkMn2WShopSeqPosWgil1[], g_TkMn2WShopSeqPosWgil2[], g_TkMn2WShopSeqColWgokeiw[], g_TkMn2WShopSeqColWgilshape1[], g_TkMn2WShopSeqColWgilshape2[], g_TkMn2WShopSeqColWshplt1[], g_TkMn2WShopSeqColWshplt2[], g_TkMn2WShopSeqColMssgwind0[], g_TkMn2WShopSeqColMssgwind1[];

@@ -77,4 +77,24 @@ typedef unsigned int u_long128 __attribute__((mode(TI)));
 #define ASM_SET_MIPS3_NOP_BC1TL() ((void)0)
 #endif
 
+/* Calls that only fit the EE calling convention. The original calls some functions through another prototype than their
+ * definition, or without one. That shows in its code: a result register that is reserved but not used, an argument too many
+ * or too few, a float passed as double.
+ *   EE_PROTO(type, f)  f seen through the function pointer type `type`; other compilers use the real prototype
+ *   EE_ONLY(x)         text for the EE only, such as an argument that the function does not read
+ *   HOST_ONLY(x)       text for the others only: an argument that the original leaves out, or a `return` for a value that
+ *                      the original only happens to leave in $v0
+ *   NO_RESULT          end of a function that is compiled as int but returns nothing that a caller uses */
+#if defined(_R5900) || defined(__R5900__)
+#define EE_PROTO(type, f) ((type)f)
+#define EE_ONLY(x...) x
+#define HOST_ONLY(x...)
+#define NO_RESULT return
+#else
+#define EE_PROTO(type, f) (f)
+#define EE_ONLY(x...)
+#define HOST_ONLY(x...) x
+#define NO_RESULT return 0
+#endif
+
 #endif /* COMMON_H */

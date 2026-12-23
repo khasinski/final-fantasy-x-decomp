@@ -23,6 +23,10 @@ typedef struct V1Record1753 {
 struct Sys597F00;
 struct S58FE54;
 
+/* The movie code passes a second argument that the function does not have. */
+#define SET_DISP_MODE(mode) EE_PROTO(void (*)(int, int), Sg_SetDispMode)(mode EE_ONLY(, 0))
+
+
 /* ---- sa_task.c (task groups, c_170BC4/c_171C98); ELF strings "sa_task.c", "i!=TASK_GRUPE_MAX" ---- */
 extern char g_SaTaskSrcFileName[]; /* "sa_task.c" */
 
@@ -147,7 +151,7 @@ extern int D_0058FE68;
 extern int D_0058FE6C;
 extern int g_HddHeadCount;
 int hdd_rmode_get(int i);
-int TOMovieMessageEnd(void);
+void TOMovieMessageEnd(void);
 extern SaTaskGroup *g_MovieTaskGroup;
 extern char g_HddFormatCheckInMsg[];
 extern char g_HddFormatCheckOutMsg[];

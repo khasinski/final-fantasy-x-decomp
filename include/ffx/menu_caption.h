@@ -125,7 +125,6 @@ void *TOAddPktMesFontLKeyStyleAlpha(void *list, int a, u8 *b, int c, int d, int 
 void *TOAddPktBaseMesFontLClutRGBA(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 void *TOAddPktBaseMesFontLClutRGBA_copy(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 int _TOOpenMessageNoWaitNormal(MenuCmd *m);
-int TOGetTableKind(int a);
 void TODapsString(char *s);
 void TOBtlSetLimitTimerDuration(float f);
 
@@ -133,7 +132,6 @@ float TOEaseOutSquare(int a, int b);
 void TOSetMessageArea(int i, int x, int y, int w, int h);
 void TOSetWindowRect(int i, int x, int y, int w, int h);
 int TOGetInternationalBaseDicType(void);
-void TOSetEnvMovieMessage(void);
 u16 *MenuScene_TrackJump(u16 *pc, MenuTrack *a, u8 *root, int pos, s32 *ofs, int flag);
 void TOBtlSetTargetCallback(BattleMenuWindow *o);
 int TOWaitBtlWinStart(BattleMenuWindow *o);
@@ -176,7 +174,6 @@ extern int g_TODrawFbp;
 
 u8 *TOSkipCode(u8 *s);
 int TOGetGroup(u8 c);
-int TOOpenPktbuff(void);
 void TONumberQueuePush(int a, int b, int c);
 MenuScene *TkMenuIsStartScene(int a, int idx);
 MenuScene *TkMenuIsTermScene(int a, int idx);
@@ -184,7 +181,6 @@ u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *a, int op, int flag);
 int Native_710e_btlGetWakkaLimitSkill(void);
 void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
 void TOMkpMenuIconCommandName(int a, int b, int c, int d);
-void TOMkpMenuIconItemName(int a, int b, int c, int d);
 int TOControlWindow(int i);
 extern u8 g_TkMenuSceneOpLengthTable[];
 
@@ -227,7 +223,6 @@ int MsComBufAdd(int a, int b, int c);
 int MsMagicEffectStart(int id, int v);
 int MsCheckStartEffect(int id, int v);
 extern char g_AtelTestPrintMsg[];
-int func_002EF240(char *fmt, ...);
 float MsGetChrCamWidth(int id);
 extern const WindowCallbacks g_TOWindowCallbacks[13];
 extern u8 g_TOBtlLuluLimitThresholdTbl[];

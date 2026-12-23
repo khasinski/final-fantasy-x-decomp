@@ -58,11 +58,9 @@ u32 yiImage_AllocVram(u32 size, int psm);
 int yiIsPow2(int mask);
 int yiPow2Ceil(int a);
 int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img);
-int yiImage_dumpall(Sys597F00 *s);
 /* names of the pixel storage modes, terminated by a NULL name */
 typedef struct YiPsmName { char *name; u32 psm; } YiPsmName;
 extern YiPsmName g_YiPsmNameTable[];
-int func_002EF240(char *fmt, ...); /* newlib printf (vfprintf on _REENT->_stdout) */
 extern char g_YiImageDumpModeFmt[]; /* "mode : '%s' BP:%04x" */
 extern char g_YiImageDumpNameFmt[]; /* "    name : '%s'" */
 extern char g_YiImageDumpRectFmt[]; /* "        (bx,by,w,h)(%03d,%03d,%03d,%03d)" */
@@ -96,7 +94,6 @@ extern char g_RcbgMainErrorFmt[]; /* "Error in %s, line %d: " */
 extern char g_RcbgBinHeaderErrorMsg[]; /* "Bin Data: Header Error" */
 int func_002F0A58(const char *a, const char *b, unsigned n); /* newlib strncmp (as called by _findenv_r) */
 int rcbgChkId(char *tag);
-void rcdtParseInit(W3Reader *cs);
 void rcdtParseSet(W3Reader *cs, W3Pair *p);
 W3Pair *rcdtChunkNew(void);
 W3Reader *rcdtParseNew(void);
@@ -227,7 +224,6 @@ extern char g_RcdtTm2ImageTypeErrorMsg[]; /* "Image Type Error" */
 void rcdtTm2ClutAlphaToPs2(void *clut);
 int rcdtTm2LoadEx(Tim2Img *o, char *file, int swizzle);
 void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h);
-int sceGsExecLoadImage(void *packet, void *src); /* same as r0.h; sceGsExecLoadImage-like */
 typedef struct Tim2Clut16 { u32 c[16]; } Tim2Clut16; /* a 16 colour CLUT */
 /* polygon written into the model by rcbgGuideMakeModelFromId */
 typedef struct GuidePoly { u8 col[3][4]; u16 v[3]; u16 h12; } GuidePoly;
@@ -265,7 +261,6 @@ extern char g_MsAtelCamWorkErrMsg[]; /* "cam" */
 #include "ffx/yi_scene_ext.h"
 #include "ffx/field_particle.h"
 /* Event-script operation table g_AtelNativeTableId8. */
-int func_002EF240(char *fmt, ...);
 extern char g_YiFpBindPosDebugFmt[]; /* "**** mpfpbindpos id:%d pos:%f,%f,%f" */
 void AtelBindFp(Actor *a, int b, int c);
 void AtelBindFpPos(Actor *a, int id, float x, float y, float z);
@@ -345,7 +340,6 @@ extern char g_RcbgLoadSrcFileName[];
 
 /* ---- fork D ---- */
 float sqrtf(float x);
-float func_002E8370(float x); /* atanf (newlib s_atan.c) */
 int MsVectorGetSide(float nx, float nz, float dx, float dz);
 
 typedef struct R2MoveOut {

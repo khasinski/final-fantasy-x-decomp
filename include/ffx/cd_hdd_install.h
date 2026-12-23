@@ -44,7 +44,6 @@ extern int g_CdSearchFileInfo[4];
 extern s8 g_HddPassNameF[8];
 extern s8 g_HddPassNameR[8];
 
-int sceWrite(int fd, void *buf, int size);
 struct CdFileInfo;
 int sceCdSearchFile(struct CdFileInfo *fp, const u8 *name);
 
@@ -80,7 +79,6 @@ void Vibrate_UpdateVolume(void);
 void TkGetVibrateVolume(int *a, int *b);
 void AtelApplyPendingPage(void);
 void AtelFreeActorBuffer(int i);
-void Atel_NameFromLang1(u8 *src, u8 *dst);
 void Atel_CheckPause(void);
 void AtelExecSoftWareReset(void);
 void AtelExecVibrate(int a);
@@ -94,15 +92,12 @@ extern MonsterCaptureEntry g_AtelMonsterCaptureGroups[CAPTURE_GROUP_ENTRY_COUNT]
 
 /* ---- c_14F628 / c_150630: script opcode handlers ---- */
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
-void Ch_ElemGetPos(Chr *chr, int bone, Vec4 *in, Vec4 *out); /* same as q7.h */
 void Ch_BindToElemDirect(Chr *chr, Chr *target, int v);
 void Ch_BindToElemDirectOfs(Chr *chr, Chr *target, int v, float x, float y, float z);
-void Ch_OptposGet(Chr *chr, int index, void *dst);
 s32 Ch_MotionSetLow2(Chr *chr, int a, int b, int c, int d, int e);
 s32 Chr_PlayMotionInclEnd(Chr *chr, int a, int b, int c, int d, int e);
 s32 Chr_PlayMotionMarks(Chr *chr, int a, int b, int c, int d, int e);
 void Ch_SetRotX(Chr *chr, float angle, float v);
-int Ch_DataReadSync(int h);
 
 /* ---- c_153730: effect handles of the script effect opcodes ---- */
 extern int g_MsAtelCameraIdKind1[3]; /* kind 1 */

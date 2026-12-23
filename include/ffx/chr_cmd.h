@@ -59,7 +59,6 @@ s32 Math_AngleTo15Bits(float v);
 s32 Math_AngleTo12Bits(float v);
 float Math_AngleFrom15Bits(int a);
 float Math_AngleFrom12Bits(int a);
-float func_002E8370(float x);
 Pair32 *AtelSetVarSlotFromStack(Actor *a, void *op, ScriptCtx *ctx); /* v0: was (void) */
 void Ch_ClothReset2(void *a);
 void Sg_FilterAdd(int a, int b, int c, int d);
@@ -77,7 +76,6 @@ extern s32 g_SgCaptureGuiHide;
 extern u8 g_SgIdEffectTables[];
 extern s32 g_SgIdDrawMode;
 void TkSetEventJump(s32 a, s32 b);
-void Sg_SetFocus(s32 a, s32 b);
 s32 Ch_MemMove(void);
 void Ch_DisposeAll(void);
 void Ch_BlkDisposeAll(void);
@@ -97,7 +95,6 @@ void Atel_ClearSprite(s32 v);
 void TkMsImportantClear(int i);
 void SndMusicPlayFast(s32 v);
 void AtelBindElemOff(Actor *a, s32 v);
-void SndStandbyStream(s32 v);
 typedef struct { u8 b0, b1, b2, b3; u16 h4, h6; } Cmd8; /* DEBT(NAME): 8-byte command record */
 extern Cmd8 g_SgFlashCmd;
 typedef struct { u8 b[0x40]; } Rec64; /* DEBT(NAME) */
@@ -132,8 +129,6 @@ s32 Native_0162_SndKinuOn(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 s32 Native_0164_SndKinuOff(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 extern float g_SgCameraPos[];
-u32 yiGetDrawMask(void);
-void yiSetDrawMask(u32 mask);
 void Sg_MemSetStr(void *h, u8 *s, s32 v);
 void *Sg_MemGet(s32 a, s32 b, s32 c, s32 d, void *buf);
 extern u8 g_ChrEmptyString[];

@@ -114,7 +114,6 @@ int Ch_ModelPurgePacket(Chr *c, int a);
 /* c_1C7090, c_1D1DF8 */
 int MsOrderKey(int id);
 int MsCheckChrTouch(int id, BtlChr *c);
-void MsSetEternalRelife(BtlChr *c);
 void msSetChrWeight(Chr **p, float v);
 
 /* c_1E4E08 */
@@ -136,6 +135,5 @@ u16 *MsSaveItemTypeBuffer(int *n);
 int MsGetCursorTarget(int id, int kind, BattleActionData *t, int k, int arg);
 int MsGetRandomGroupTarget(int r);
 
-void MsEffectEndMotion(int id, int value);
 
 #endif

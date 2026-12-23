@@ -133,7 +133,6 @@ R2AnimFrame *rcbgLayerAnimStep(R2Anim *a);
 #endif
 void rcbgLayerMoveProc(W3Voice *v);
 
-void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void sceVu0FTOI4Vector(void *out, void *in);
 
 void rcbgTrxSetRegsAlloc(void *o, short a, short b, short c, short d, short e, short f, short g, int x);
@@ -240,7 +239,7 @@ void MsWeaponNameFree(void);
 void MsMemCheckFree(void);
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_yiCopyVec4_INT ((int (*)(void *, void *))yiCopyVec4)
+#define CALL_yiCopyVec4_INT EE_PROTO(int (*)(void *, void *), yiCopyVec4)
 
 /* DEBT(NAME): paired state/save layouts inferred from yiObjLoad and yiObjSaveChunk. */
 typedef struct V2State17AE {

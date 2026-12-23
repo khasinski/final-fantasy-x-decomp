@@ -28,11 +28,9 @@ void TkMenuSetNextPlayer(void);
 int MenuAbility_RefreshList(int idx);
 int MenuAbility_GetRows(void);
 void MenuItem_RefreshHelp(Task *t);
-int MenuAbility_CommandTargetMask();
+int MenuAbility_CommandTargetMask(int id);
 void TkMenuMainFreeWindowGroup(int a0);
 void MenuItem_OpenTargetWindow(int a, int b, int c);
-u8 TkMenuGetPlayerFromIndex(int i);
-u8 TkMenuGetSummonFromIndex(int i);
 void MenuAbility_ApplyHeal(int a, int idx);
 void TkMenuItemCloseWindow2(void);
 void TkMenuItemCloseWindow(void);
@@ -111,7 +109,6 @@ float op_random_p(float range);
 /* ---- prcPrintTex0 ---- */
 extern char g_PrcTex0TextureFmt[]; /* "TBP0:%04xh TBW:%d PSM:%xh TW:%d TH:%d TCC:%d TFX:%d\n" */
 extern char g_PrcTex0ClutFmt[]; /* "CBP:%04xh CPSM:%xh CSM:%d CSA:%d CLD:%d\n" */
-int func_002EF240(char *fmt, ...);
 
 /* ---- pppDrawShapeFieldAlloc ---- */
 /* DEBT(NAME): particle emitter views (0x27A078 family) */
@@ -364,7 +361,6 @@ ScriptWork *pppCreatePObject(T6_ColMgr *mgr, T6_PrCls *cls);
 void KeVu0CopyVecXYZ(void *dst, void *src);
 void KeVu0SubVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
 void KeVu0AddVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
-void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void sceVu0ScaleVector(void *dst, void *v, float s);
 /* ---- KeBornPtAtan2 ---- */
 double func_002E76D0(double x); /* newlib libm atan (s_atan.c) */
@@ -500,10 +496,8 @@ int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg);
 
 /* ---- op_oef2_sound_cue_check ---- */
 /* DEBT(CAST): SndDataSendSync is void but this caller tests the value left in v0 (SqsDataSendingCompleted's result) */
-#define T6_D85A8(a) (((int (*)(int))SndDataSendSync)(a))
 
 /* ---- op_oef2_se_3d_on ---- */
-int op_3d_vol_pan_get(const float *position, int volumeScale, int *outVolume);
 void DebugPrintf(char *fmt, ...); /* DEBT(NAME): debug print */
 extern Oef2SoundCue *g_OpOef2StreamCueRefs[2]; /* DEBT(NAME): the two entries currently on the streaming channels */
 extern char g_OpStreamFalseFmt[];
@@ -530,7 +524,7 @@ int op_irandom_p(int n);
 float MsGetChrHeight(int id); /* same as q4.h */
 float MsGetChrWidth(int id);
 /* DEBT(CAST): the original called these two without a prototype and converted the int left in v0 */
-#define T6_INTCALL(f, a) (((int (*)(Chr *))(f))(a))
+#define T6_INTCALL(f, a) (EE_PROTO(int (*)(Chr *), f)(a))
 
 /* ---- opu_damage ---- */
 extern char g_OpuDamageSetMotionCancelFmt[];
@@ -547,7 +541,6 @@ float opus_normaldeg_to_ffxdeg(float angle);
 void opus_get_chr_dirf(int id, float *out);
 float op_random_min_ratio(float range, float minimum);
 void op_rot_m_y_apply(void *dst, void *src, float angle);
-float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 
 /* ---- opu_ground ---- */
 float MsGetChrGround(int id);
@@ -566,7 +559,6 @@ int MsSetChrPos(int id, float *pos);
 
 /* ---- opus_osu_set ---- */
 int opus_prog_on(OpusPool *pool, int key);
-void opus_osu_init(ScriptSub *sub);
 void opus_osu_copy(OpusPool *pool, ScriptSub *sub, ScriptSub *parent);
 ScriptSub *opus_osu_set(OpusPool *pool, ScriptSub *parent, u16 *pc, int key);
 
@@ -587,7 +579,7 @@ extern int g_SqsIopWaveInfoBuf;
 
 /* ---- PcReadFunc_set ---- */
 #define T6_VT (&D_0078E498)
-int CDfileSize_PC();
+s32 CDfileSize_PC(s32 id);
 void sa_HddExFileRead(void);
 
 /* ---- abmap_send_line ---- */
@@ -651,11 +643,7 @@ extern int g_OpGs1DBuffIndex;
 extern SgDBuff g_OpGs1DBuff;
 void op_loop_ffx_before(void);
 void op_loop_ffx_after(void);
-void op_oef2_tex_clut_cue_loop(void);
-void op_oef2_tex_clut_ovl_trans(u32 mask);
 void eiAbmDrawImmediate(void);
-void op_ot_draw(void);
-void op_loop_end_ffx(void);
 
 /* ---- Sqs_CallRpc ---- */
 extern SifClientData g_SqsIopRpcClient[2];
@@ -690,7 +678,7 @@ extern char g_BtlFatIndexFileName[], g_BtlGroupOffsetsFileName[], g_BtlFileNames
 extern char g_CdIdxFatFileName[], g_CdIdxGroupOffsetsFileName[], g_CdIdxSizeTblFileName[], g_CdIdxModuleSizeFileName[];
 extern s8 D_005661F4;
 /* DEBT(TYPE): the helper returns int; its shared declaration is still void. */
-#define CALL_MsSetCountryName_INT ((int (*)(void *))MsSetCountryName)
+#define CALL_MsSetCountryName_INT EE_PROTO(int (*)(void *), MsSetCountryName)
 
 /* DEBT(NAME)/DEBT(TYPE): payload attribute views inferred from KeThAttr_Step. */
 typedef struct T6AttributeDelta {

@@ -5,8 +5,7 @@
 #include "ffx/text.h"
 
 extern s32 g_TkMenuMainCursorPlayer;
-/* DEBT(TYPE): TkMenuMainOpenOption calls it without setting $a0, so the caller sees no prototype */
-int TkMenuMainGetOptionMenu();
+int TkMenuMainGetOptionMenu(int i);
 extern s32 g_TkMenuMainOptionCursor;
 
 extern u8 g_TkMenuSaveSlotStates[99];
@@ -84,7 +83,7 @@ extern s16 g_TOChrPlateSLvValueDX;
 extern s16 g_TOChrPlateSLvValueDY;
 extern char g_TkBtlEndMaxSLvApStr[];
 u16 Math_ExpEaseLookup(int a);
-void TODrawMenuPlateXYWC2_Rfix(int a, int b, int c, int d, int e, int f, int g);
+void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 void TOMkpShapeXY(int a, int b, int c);
 int BtlEnd_GetApLeft(int a);
 void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
@@ -112,7 +111,7 @@ void TkMenuSetNextPlayer(void);
 void TkMenuMainFreeWindowGroup(int a);
 
 /* DEBT(TYPE): same situation as PLAY_SE for TMn2SetStatusBGDiff, which is defined void in c_228AD8.c */
-#define SET_ANGLE_I(v) ((int (*)(int))TMn2SetStatusBGDiff)(v)
+#define SET_ANGLE_I(v) EE_PROTO(int (*)(int), TMn2SetStatusBGDiff)(v)
 
 /* DEBT(TYPE): prototypes inferred from the call sites of TkMn2ArmsRefreshArms only */
 int AtelGetTotalActorNumber2(void);
@@ -128,6 +127,6 @@ int ChN_DataDispose(int, int);
 int Ch_DataRead(int);
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_TODrawMenuPlateXYWC2_Rfix_INT ((int (*)(int, int, int, int, int, int, int))TODrawMenuPlateXYWC2_Rfix)
+#define CALL_TODrawMenuPlateXYWC2_Rfix_INT EE_PROTO(int (*)(int, int, int, int, int, int, int), TODrawMenuPlateXYWC2_Rfix)
 
 #endif

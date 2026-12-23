@@ -191,7 +191,8 @@ struct R2Obj1A44;
 void rcfxParticleInit(struct R2Obj1A44 *o);
 
 
-void rcbgLoadBin(); /* DEBT(TYPE): asm reads a0 */
+struct YnChunk;
+void rcbgLoadBin(struct YnChunk *c);
 
 void rcbgPreSetSceneNo(int a);
 
@@ -210,9 +211,9 @@ int yiMapReadMaster(int a, int b, int c, int d, int e);
 struct YiMesh1854D8;
 int yiPacketConvToOMD_DRAWACC(void *ctx, struct YiMesh1854D8 *mesh, float *min, float *max, int height, u64 frame, u64 scissor, float scale);
 
-int yiAnimDetachAll(void *p, int a, int b);
+void yiAnimDetachAll(void *p, int a, int b);
 
-int yiAnimDetach(void *p, int a, int b);
+void yiAnimDetach(void *p, int a, int b);
 
 int sceIoctl(int fd, int cmd, void *arg);
 

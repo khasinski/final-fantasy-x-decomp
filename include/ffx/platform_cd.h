@@ -35,7 +35,6 @@ void func_002E9B10(void);
 void func_001000B8(int a);
 
 extern u8 g_LibcCtypeByChar[]; /* ctype table (bit0 upper, bit1 lower) */
-void op_oef2_tex_clut_cue_trans(int a);
 
 double _strtod_r(W11Reent *r, const char *s, char **end);
 char *_setlocale_r(W11Reent *r, int category, const char *locale);
@@ -119,7 +118,6 @@ typedef struct R7Thr {
 void op_rt_m(void *a, void *b, void *c, void *d);
 void op_rt_m_xyz(void *a, void *b, void *c, void *d);
 void op_rt_m_xzy(void *a, void *b, void *c, void *d);
-void op_rt_m_yxz(void *a, void *b, void *c, void *d);
 void op_rt_m_yzx(void *a, void *b, void *c, void *d);
 void op_rt_m_zxy(void *a, void *b, void *c, void *d);
 
@@ -156,9 +154,9 @@ extern float g_LibmAtanfLo[]; /* atanlo[4] */
 extern float g_LibmAtanfCoef[]; /* aT[11] */
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_EIntr_INT ((int (*)(void))EIntr)
+#define CALL_EIntr_INT EE_PROTO(int (*)(void), EIntr)
 
 /* DEBT(TYPE): soft-double libcall takes raw double bits in general-purpose argument registers. */
-#define CALL_func_002EC198_BITS ((int (*)(s64, s64))func_002EC198)
+#define CALL_func_002EC198_BITS EE_PROTO(int (*)(s64, s64), func_002EC198)
 
 #endif

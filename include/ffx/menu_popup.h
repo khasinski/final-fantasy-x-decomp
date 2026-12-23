@@ -22,12 +22,12 @@ extern U3Box g_TkMn2LimitPageSummonGaugePlate;
 void BtlEnd_BuildList(void);
 
 /* DEBT(TYPE): funcs.h declares func_002DA610 void; TODrawKick was compiled against an int-returning prototype */
-#define func_002DA610_int(a, b) (((int (*)(int, int))func_002DA610)(a, b))
+#define func_002DA610_int(a, b) (EE_PROTO(int (*)(int, int), func_002DA610)(a, b))
 
 void TOMkpWindowPlain(int x, int y, int w, int h);
 
 /* DEBT(TYPE): MsSetSaveConfigEnglish returns int, but the callers in c_20B6A8 were compiled against a void prototype */
-#define MsSetSaveConfigEnglish_void(a) (((void (*)(int))MsSetSaveConfigEnglish)(a))
+#define MsSetSaveConfigEnglish_void(a) (EE_PROTO(void (*)(int), MsSetSaveConfigEnglish)(a))
 
 void TkMenuCloseSubCmdWindow(void);
 void TkMenuSummonCloseWindow(void);
@@ -48,8 +48,8 @@ extern char g_MsRandCheckDebugFmt[];
 void TOMakePktShapeCursor(int kind, int x, int y);
 
 /* DEBT(TYPE): defined with a u8 id in c_1DF4E8.c, but the script callers in c_1ED130 pass the id unmasked */
-#define MsChrSePlayUnhasted_i(id, b) (((int (*)(int, int))MsChrSePlayUnhasted)(id, b))
-#define MsRegSEplay3_i(id, b) (((int (*)(int, int))MsRegSEplay3)(id, b))
+#define MsChrSePlayUnhasted_i(id, b) (EE_PROTO(int (*)(int, int), MsChrSePlayUnhasted)(id, b))
+#define MsRegSEplay3_i(id, b) (EE_PROTO(int (*)(int, int), MsRegSEplay3)(id, b))
 
 void TOMoveEntry(int i, int x, int y, int v);
 void TOMoveWindowEntry(int i, int x, int y, int v);
@@ -71,7 +71,7 @@ extern U3Sel g_TOBtlChangeWinSel;
 extern CmdRec *g_TkMn2DrawBase;
 
 /* DEBT(TYPE): funcs.h gives these u8 id parameters; TOBtlElementLampFlags passes the id unmasked (int prototype) */
-#define U3_ID_CALL(f, id) (((u8 (*)(int))(f))(id))
+#define U3_ID_CALL(f, id) (EE_PROTO(u8 (*)(int), f)(id))
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
 void TOMkpEasyMesFontLCenter(void *a, int b, int c);
@@ -91,7 +91,7 @@ void MenuSummon_DrawGrowItemRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
 /* DEBT(TYPE): TkMn2DrawKickSyncPacket2 is void (c_225920.c); the list drawers call it through an int prototype */
-#define TkMn2DrawKickSyncPacket2_int() (((int (*)(void))TkMn2DrawKickSyncPacket2)())
+#define TkMn2DrawKickSyncPacket2_int() (EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)())
 
 u8 *TOGetChangeMacroAddress(int a, u8 *b);
 int TOGetChangeMacroWordCount(int a, u8 *b);
@@ -159,7 +159,7 @@ void TkMn2DrawEndTag(void);
 extern char g_TkMn2PacketOverMsg[];
 
 /* DEBT(TYPE): TkMn2DrawInitPacket returns int, but MenuStatus_DrawMainWindow was compiled against a void prototype */
-#define TkMn2DrawInitPacket_void() (((void (*)(void))TkMn2DrawInitPacket)())
+#define TkMn2DrawInitPacket_void() (EE_PROTO(void (*)(void), TkMn2DrawInitPacket)())
 
 int TkMenuGetFrameCount(void);
 CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p, int a, int b, int c);
@@ -213,7 +213,7 @@ typedef struct U3NumFmt {
 } U3NumFmt;
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_MenuStatus_DrawPage_INT ((int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *, int))MenuStatus_DrawPage)
+#define CALL_MenuStatus_DrawPage_INT EE_PROTO(int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *, int), MenuStatus_DrawPage)
 
 /* Menu entry points with no other declaration (to_214650.c, to_21F9A8.c, to_212EA8.c, to_21D048.c, tk_224930.c). */
 void TOBtlInit(void);

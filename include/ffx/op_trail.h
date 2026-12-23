@@ -59,8 +59,6 @@ void ops_init_spr(void);
 
 float Ch_GetRot(Chr *chr);
 void yiSetColorScale(float *v);
-void Ch_OptposGet(Chr *chr, int index, void *dst);
-void Ch_ElemGetPos(Chr *chr, int bone, Vec4 *in, Vec4 *out); /* in may be 0 */
 void op_m_copy(void *dst, void *src);
 
 void func_2067600(void);
@@ -95,14 +93,12 @@ typedef struct SndReq { /* DEBT(NAME): request block built on the stack, 0x70 by
 
 extern int g_TkMcLastPort; /* DEBT(NAME): copy of g_TkMcExecPort/g_TkMcPortSel made before each sound command */
 int sceMcFormat(int a, int b);
-int TkMcGetInfo(int port, u32 *type, u32 *free, u32 *format);
 
 float Math_AngleStep(float a, float b, float c);
 void Atel_GetVoiceStreamParams(u32 a, int *b, int *c);
 void SndStandbyStreamMain(u32 a, int b, int c);
 int sceMcInit(void);
 void TkMcResetPorts(void);
-int func_002EF240(char *fmt, ...);
 extern char g_TkInitMcDoneMsg[];
 
 extern char g_TkHddEnableFmt[];
@@ -159,7 +155,6 @@ extern u32 *g_McInfoTypePtr;
 extern u32 *g_McInfoFreePtr;
 extern u32 *g_McInfoFormatPtr;
 extern CdCallback g_CdCallback;
-int sceCdSync(int a);
 int DIntr(void); /* DEBT(TYPE): DI wrapper, returns the old status */
 void EIntr(void);
 
@@ -167,7 +162,6 @@ void AtelSetEffectFlag(int a);
 void sceVu0ViewScreenMatrix(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
 float floorf(float x);
 float Math_MinAbs(float a, float b);
-void op_md_tex0_reset(void *p, u64 v);
 /* Points have a four-float stride. The following table has four contiguous
  * arrays of count floats: normalized distances and X/Y/Z coefficients. */
 typedef struct OpuSplinePoint {
@@ -251,7 +245,7 @@ typedef struct OpPointFifo {
 
 void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 parameter);
 void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity);
-int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
+void op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
 
 /* String tables selected by scePadStateIntToStr / scePadReqIntToStr. */
 extern char *g_ScePadStateStrTable[8];
@@ -265,6 +259,6 @@ typedef struct W10MultiplierCount { u8 pad0[0x14]; s16 count; } W10MultiplierCou
 typedef struct W10MultiplierTable { u8 pad0[0x390]; Vec4 *values; } W10MultiplierTable;
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_TkSyncV_INT ((int (*)(s32))TkSyncV)
+#define CALL_TkSyncV_INT EE_PROTO(int (*)(s32), TkSyncV)
 
 #endif

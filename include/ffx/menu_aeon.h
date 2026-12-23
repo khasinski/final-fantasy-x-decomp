@@ -45,7 +45,7 @@ typedef struct Flag4 { u8 on; u8 b1; u8 b2; u8 pad3; } Flag4; /* g_TkMenuNameEnt
 extern Flag4 g_TkMenuNameEntryChars[];
 extern Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck check, u8 **labels, u8 **help, s32 count, s32 width, s32 mode);
 /* DEBT(TYPE): the shop sign-extends the result of this call. The definition returns int. */
-long NkzGetItemSellPrice(int shop, int price);
+int NkzGetItemSellPrice(int a, int b);
 
 extern Task g_TkMenuMainWindows[32];
 extern char g_TkMenuDebugStateFmt[];
@@ -63,8 +63,7 @@ extern s16 g_TkMn2StatusBGDiff;
 extern s16 g_TkMn2StatusBGValue;
 extern s16 g_TkMenuMainFade;
 int MenuShop_WeaponPrice(SaveEquipment *w);
-extern int TODapsPrintf();
-void TODapsSetPos(int x, int y);
+void TODapsPrintf(char *fmt, ...);
 s32 Get_g_AtelShopRatio(void);
 
 /* DEBT(NAME): two floats, the second one is an angle kept in [-pi, pi] */
@@ -133,18 +132,18 @@ extern s32 g_BtlEndSpoilWeaponSide;
 extern s32 g_BtlEndEquipSlot;
 extern s32 g_BtlEndSpoilWeaponTop;
 extern u16 *g_BtlEndSaveWeaponList;
-extern void MenuSummon_CmdWindowCtrl();
-extern void MenuSummon_WindowDraw();
+void MenuSummon_CmdWindowCtrl(Task *o);
+void MenuSummon_WindowDraw(Task *t);
 extern int MenuSummon_CmdSelectionCheck(Task *window, int index, int action);
-extern void TOMenuDrawWorldMapWindow();
-extern void MenuStatus_DrawMainWindow();
-extern void UpdateGearCustomizationMenuState();
-extern void MenuKaizou_Draw();
+void TOMenuDrawWorldMapWindow(Task *t);
+void MenuStatus_DrawMainWindow(Task *t);
+void UpdateGearCustomizationMenuState(Task *t);
+void MenuKaizou_Draw(Task *t);
 extern void MenuKaizou_ResetState(Task *window);
-extern void MenuWShop_StockWindowCtrl();
-extern void MenuWShop_DrawBuyList();
-extern void MenuIShop_BuyWindowCtrl();
-extern void MenuIShop_BuyListDraw();
+void MenuWShop_StockWindowCtrl(Task *t);
+void MenuWShop_DrawBuyList(Task *t);
+void MenuIShop_BuyWindowCtrl(Task *t);
+void MenuIShop_BuyListDraw(Task *t);
 extern void MenuIShop_DrawGil(Task *window);
 extern void TkMenuHelpWindowUpdate(Task *window);
 extern void TkMenuHelpWindowDraw(Task *window);
@@ -161,7 +160,7 @@ extern Task *g_TOMenuMainWindowTask;
 
 void TkMenuEquip_DrawCursor(void);
 /* DEBT(TYPE): this caller retains the legacy implicit-int declaration view. */
-#define CALL_TkMenuEquip_DrawCursor_INT ((int (*)(void))TkMenuEquip_DrawCursor)
+#define CALL_TkMenuEquip_DrawCursor_INT EE_PROTO(int (*)(void), TkMenuEquip_DrawCursor)
 
 
 /* Active-character cursor vertices and colors. */

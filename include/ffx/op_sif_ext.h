@@ -7,7 +7,6 @@
 #include "ffx/funcs.h"
 
 /* ---- #82 c_257810 ---- */
-int abmap_chr_node(int ch);
 
 /* ---- #83 c_25A8D0 ---- */
 u8 *TOAdpShapeCursorId8Id9(void *a, int b, int c, int d);
@@ -37,7 +36,7 @@ int TkGetControlerBindAnalogIndex(int a, int b, int c);
 
 /* ---- #93, #94, #95 c_2D6260 ---- */
 s32 *SndGetFootSepWork(s32 a, s32 b, s32 c);
-s32 SndReportStandbyStatus(int unused);
+s32 SndReportStandbyStatus(int wait);
 void SndSetFootSep(s32 a, s32 b, s32 c, s32 d);
 
 /* ---- #96 c_2D9398 ---- */
@@ -47,7 +46,7 @@ void FFXSetVideoMode(int a);
 /* ---- #97 c_2DB640 ---- */
 #define G4_DMAC_ENABLER (*(volatile u32 *)0x1000F520) /* volatile: DMA D_ENABLER (HW MMIO) */
 #define G4_DMAC_ENABLEW (*(volatile u32 *)0x1000F590) /* volatile: DMA D_ENABLEW (HW MMIO) */
-void sceDmaPause(volatile u32 *p);
+u32 sceDmaPause(volatile u32 *p);
 
 /* ---- #98 c_2E9828 ---- */
 double func_002EA450(s64 u);
@@ -65,7 +64,6 @@ int sceDeci2Open(u16 a, int b, int c);
 /* ---- #100 c_2FE618 ---- */
 extern u8 g_SifRpcVersionString[4];
 extern void *g_SceLoadFileVersionString;
-int func_002EEE88(); /* DEBT(TYPE): unprototyped for K&R argument evaluation order */
 int _lf_version(void);
 
 #endif

@@ -73,7 +73,7 @@ extern Pt16 g_TkMenuNameEntryCursorTableJp[];
 extern Pt16 g_TkMenuNameEntryCursorTableNoCharJp[];
 extern Pt16 g_TkMenuNameEntryCursorTableNoCharIntl[];
 
-int op_et_eff_send_andsignal(int key, int b);
+void op_et_eff_send_andsignal(int key, int b);
 
 extern int D_0036F204;
 extern char g_pppMemAllocErrFmt[];
@@ -99,15 +99,11 @@ extern SaveData *g_MenuTutoSaveBackupPtr; /* backup copy of the save block taken
 extern s16 g_TkMenuWeaponAbilityIconOfs[2];
 void TkMn2DrawShapeByKind(int x, int y, int a);
 void TkMn2DrawShapeXY(int x, int y, int a);
-void TkMn2DrawMesL(int x, int y, u8 *text, int style);
-void TkMn2DrawMesExtL(int x, int y, u8 *text, int style);
 
 void eiAbmStart(void);
 void eiAbmCalc(void);
 
 /* also declared in s0.h / r0.h / q5.h (headers these chunks do not include) */
-int sceGsSetDefLoadImage(void *ctx, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f, s16 g);
-int sceGsExecLoadImage(void *packet, void *src);
 void *TOAdpWindowFrameSheet3E00(void *list, int a, int b, int c, int d);
 
 extern s16 g_TkMn2IShopChoPlateWidth;
@@ -130,7 +126,6 @@ typedef struct ShopPrice {
 extern char g_OpOvlEffectFreeMsg[];
 void opus_check_forced_draw(void);
 void opus_map_rgba_free(void);
-void TkStopVibrate(int v);
 typedef struct YanagiFieldKey {
     u32 frame;
     float radius;
@@ -211,7 +206,7 @@ void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopSt
 void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused);
 
 extern struct Pt16s g_TkMn2WShopOwnerFacePos;
-int TkMn2DrawChrSmallPlate(int x, int y, int n);
+void TkMn2DrawChrSmallPlate(int x, int y, int n);
 void MenuWShop_DrawCompare(Task *t, int a);
 Task *TkMenuOpenNameEntryWindow(int a0, int a1);
 

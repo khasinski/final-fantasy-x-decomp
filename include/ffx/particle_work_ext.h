@@ -56,7 +56,7 @@ typedef struct V6Seg {
 
 void SndStandbyBattleStream(sptr a, sptr b);
 /* DEBT(CAST): callers in c_293C08 treat SndStandbyBattleStream as returning int (v0 stays reserved after the call) */
-#define V6_D76F0(a, b) (((int (*)(sptr, sptr))SndStandbyBattleStream)(a, b))
+#define V6_D76F0(a, b) (EE_PROTO(int (*)(sptr, sptr), SndStandbyBattleStream)(a, b))
 
 extern char g_OpEtEffOffSignalFmt[]; /* "(op)\tet_eff_off_signal:id(%x)\n" */
 extern char g_OpEtEffSendCommonSignalFmt[]; /* "(op)\tet_eff_send_common_signal:id(0x%x),signal(0x%x)\n" */

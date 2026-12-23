@@ -118,6 +118,9 @@ void SqsPrintMusicInfo(void);
 void SqsPrintSePlayInfo(void);
 void SqsSetCycleMode(int a);
 void SqsSetStraightStreamAreaSize(int a);
+int SqsInitIop(int a);
+float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *ox, float *oy, float *oz, int flag);
+float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, int flag);
 int sa_meth00dec(u8 *p, void *dst, int *out);
 int sa_decode(void *dst, u8 *p);
 void read_chgname_init(void);
@@ -154,13 +157,16 @@ u8 *abmap_get_status_mes(int a);
 void abmap_draw_item_icon_name(int a, int b, int c, int d);
 void abmap_draw_command_icon_name(int a, int b, int c, int d);
 int abmap_check_getpanel(int ch, int i);
+int abmap_check_getpanel_other(int skip, int i);
 void abmap_cheng_panel_thunk(int parameterId, int nodeIndex);
 void abmap_get_panel(int a, int b);
 void abmap_lost_panel(int ch, int i);
 void abmap_set_chr_pos(int player, int nodeIndex);
+int abmap_chr_node(int ch);
 void abmap_snd_chg_panel0(void);
 void abmap_snd_chg_panel1(void);
 AbmSphereParam *abmap_get_item_sphere_param(int a, u8 **out);
+int AbmapItemApplyAt(int ch, int idx, int id, u8 mask);
 void abmap_mask_link_flags(u8 mask);
 void abmap_set_link_flags(u8 mask);
 void AbmapMaskNodeFlags(u8 mask);
@@ -275,7 +281,7 @@ void sa_read_callback(CdReadRequest *rec);
 int CDfileReadSector_CD(int sector, u8 *dst, int size, CdCompletion callback, const CdReadArgs *args);
 void Thunk_hdd_ReadModuleFiles(void);
 void rcbgPSimClearOMD(void *a);
-int MsSetCountryName(void *a);
+int MsSetCountryName(char *s);
 void MsInitChrAbilityMap(void);
 void *TOAddPktCommandIconName(void *list, int id, int x, int y, int d); /* DEBT(TYPE): was u8 *, returns the display-list cursor */
 void *TOAdpMenuIconItemAbmap(void *list, int id, int x, int y, int d); /* DEBT(TYPE): was u8 *, returns the display-list cursor */
@@ -351,7 +357,7 @@ void op_heap_display_set(int a);
 void op_et_tex_load_triger(int a);
 void sceVu0DivVector(void *dst, const void *src, float divisor);
 void op_packet_add_wot(OpChain10 *packet, int qwc, int priority, int unused);
-void op_packet_add_ot_after_ppp(); /* DEBT(TYPE): asm reads (void *a, int b, int c); C callers c_2567F0.c:72,c_2567F0.c:81 pass 0 */
+void op_packet_add_ot_after_ppp(OpChain10 *pkt, int qwc, int prio, int unused);
 void *op_spr_alloc(int a);
 void sceVu0MulMatrix(void *a, const void *b, const void *c);
 

@@ -45,7 +45,6 @@ void MsScreenResetShake(int a);
 extern char g_MsEtEffectIdErrMsg[];
 void MsBattleError(char *name);
 
-int func_002EF240(char *fmt, ...);
 extern char g_MsResetWeaponFmt[];
 void MsSetRamChrParam(int id);
 int MsSetWeaponEffectAttribute(int id, BtlChr *c);
@@ -77,7 +76,6 @@ int MsInsertBtlCommand(BattleCommand *e, int a, int b, int c);
 extern s8 g_BtlKeepFps;
 void MsEffectCameraEnd(int flag);
 
-int MsEffectResetMotionDisable(BtlChr *c);
 int MsGetFileSize(int a, int b, int c);
 extern char g_MsImportantTextMemLabel[];
 extern u8 g_BtlShoutStreams[8][8];

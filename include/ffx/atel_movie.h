@@ -16,7 +16,6 @@ typedef struct Ctx171 {
 
 void Ch_MotionCancel(Chr *c);
 void Chr_LoadMotionGroup(int v);
-void ChN_ReadSystemMGRP(int a, int b);
 int Ch_ReadEventMgrp(int v);
 
 /* DEBT(TYPE): the originals pass the full int to these narrow-parameter setters (no sign/zero extension at the call),

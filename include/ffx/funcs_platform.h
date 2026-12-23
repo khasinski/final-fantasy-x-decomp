@@ -6,6 +6,7 @@
 /* ---- functions of the w11 chunks, 0x2D76C0-0x2FFDB8 ---- */
 char *func_002F032C(char *dst, const char *src);
 /* Prototypes below match the C definitions in src/ where those exist; the few INCLUDE_ASM ones are libm/syscall stubs annotated per line. */
+void SndStandbyStream(s32 v);
 int SndStraightStreamNextHalf(void);
 void SndStartBattleStream(int a, int b, int c);
 void SndStopStream(void);
@@ -19,6 +20,7 @@ void SndSepVolumeTranslate(int handle, int a, int b);
 void SndSepVolumeFadeOut2(int handle, int a);
 void SndSepPanTranslate(int handle, int a, int b);
 void SndSepStop(int handle);
+void SndSepClearAll(void);
 void func_002D7C28(int unused);
 void SndSepClear(int handle);
 int SndSyncTrans(int a);
@@ -26,11 +28,13 @@ int SndSyncWaveTrans(int a);
 void SndSepTrans(void *a, int b);
 void SndSepTransNonblock(void *a, int b);
 void SndSepTransSepOnly(void *a, int b);
+void SndStandbySepWave(void);
 void SndSortCommonWave(void *p);
 void SndSortCommonWaveWithSet(void *p);
 int SndGetWaveSize(SqsBankHdr *bank);
 int SndGetSepNumber(SepHeader *sep);
 int SndGetSepSize(SepHeader *sep);
+void SndInitWork(void);
 void SqsBattleWaveDataSend(SqsBankHdr *bank, int unusedSize);
 void SndStandbyBattleWave(SqsBankHdr *bank, int size);
 void SndMusicStandby(SqsMusicHeader *music, int size);
@@ -41,11 +45,12 @@ void SndMusicPhraseStart(u32 id, int a);
 void SndMusicMultiStart(u32 id);
 void SndMusicVolumeFadeOut(u32 id, int b);
 void SndSepVolumeFadeOut(int handle, int a);
+void SndMusicCrossStart(u32 id, int a);
 void SndVagStreamVolumeDirect(int a);
 void SndVagStreamVolumeTranslate(int a, int b);
 void SndMusicStop(u32 id);
 void SndMusicClear(u32 id);
-void SndDataSendSync(int a);
+int SndDataSendSync(int a);
 void SndMusicVolumeTranslate(u32 id, int b, int c);
 void SndMusicVolumeDirect(u32 id, int a);
 int SndIsSepPlay(int handle);
@@ -55,12 +60,14 @@ void SndSpuMemorySortSwitch(int a);
 u8 SndGetSpuMemorySortSwitch(void);
 int SndSqsIopSoundSystemStatus(void);
 int SndSqsReportIopSoundStatus(int i);
+void func_002D8870(int a, int b);
 int SndGetBattleWaveSendFlags(void);
 int SndGetBattleWaveSendBlockedFlags(void);
 void TkMcSetDebugLock(int v);
 int TkMcGetDebugLock(void);
 void TkMcSetLoadFilePos(int i, int v);
 int TkMcGetLoadFilePos(int i);
+int MenuSave_McSync(int mode, int *command, int *result);
 int TkMcSeek(int a, int b, int c);
 int MenuSave_McWrite(int fd, void *buffer, int size);
 int TkMcRead(int fd, void *buffer, int size);
@@ -74,6 +81,7 @@ int TkMcFlush(int a);
 int TkMcClose(int a);
 void TkMcSetExecPort(int v);
 int TkMcGetExecPort(void);
+int TkMcGetInfo(int port, u32 *type, u32 *free, u32 *format);
 void TkMcResetPorts(void);
 void func_002D9188(void);
 void TkDebugTagPrintNop(char *unusedFmt, char *unusedName, int unusedLen);
@@ -91,14 +99,27 @@ int FFXGetLang(void);
 int FFXGetVideoMode(void);
 u8 FFXGetAsiaMode(void);
 void FFXSetAsiaMode(int v);
+int FFXGetDefaultEventMode(void);
 GsGParam *sceGsGetGParam(void);
 int sceGsSwapDBuff(SgDBuff *base, int side);
 int sceGsSwapDBuffDc(SgDBuffDc *base, int side);
 void memclr(u8 *p, int n);
+int sceDevVu0CheckBusy(void *buf);
+int sceVuCheckBusy(void);
+void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src);
+void sceVu0InversMatrix(void *dst, const void *src);
+void sceVu0TransMatrix(Blk64 *dst, Blk64 *src, float *offset);
+void sceVu0RotMatrix(void *m, void *src, float *v);
+void sceVu0NormalLightMatrix(float *m, void *r0, void *r1, void *r2);
+void sceVu0LightColorMatrix(Vec4 *m, void *r0, void *r1, void *r2, void *r3);
+void sceVu0RotTransPers(void *a, void *b, void *c, int flag);
+double func_002E7B28(double x); /* newlib libm sin (s_sin.c) */
 double func_002E7C30(double x); /* newlib libm fabs (s_fabs.c) */
 int func_002E7C68(double x); /* newlib libm finite (s_finite.c) */
 int func_002E7E60(double x); /* newlib libm isnan (s_isnan.c) */
 float copysignf(float x, float y); /* newlib libm copysignf (sf_copysign.c) */
+double func_002E8278(double x); /* newlib libm cos (s_cos.c) */
+float func_002E8370(float x); /* newlib libm atanf (sf_atan.c) */
 float func_002E8730(float x); /* newlib libm fabsf (sf_fabs.c) */
 int isnanf(float x); /* newlib libm isnanf (sf_isnan.c) */
 double func_002EB7A0(fp_number_type *src); /* libgcc fp-bit.c pack_d */
@@ -234,5 +255,38 @@ int _sceCallCode(const char *a, int b);
 int _sceSifLoadModuleBuffer(int a, int b, int c, int *d);
 int _sceSifLoadModule(const char *path, int arglen, const char *args, int *res, int rpc);
 int _sceSifLoadElfPart(const char *a, const char *b, int c, int d);
+
+/* Development code at 0x02000000 and above; it is not on the disc. */
+void func_20591E8(void);
+void func_20592B0(void);
+void func_206DC28(void);
+void func_20318C8(void *dma, void *packet);
+void func_202A528(void);
+void func_202CF08(char *command, ...);
+
+/* SDK and C library */
+void *memcpy(void *dst, const void *src, __SIZE_TYPE__ size);
+int func_002EEE88(const void *a, const void *b, int size); /* memcmp */
+int func_002F05E8(const void *a, const void *b); /* strcmp */
+int func_002EF240(const char *format, ...); /* printf */
+s32 sceOpen(const char *name, s32 flags, ...);
+s32 sceRead(s32 fd, void *buf, s32 size);
+s32 sceWrite(s32 fd, void *buf, s32 size);
+int sceDevctl(char *dev, int cmd, void *arg, int arglen, void *buf, int buflen);
+s32 CreateThread(ThreadParam *param);
+void StartThread(s32 thread, void *arg);
+int sceCdSync(int mode);
+s32 sceCdStandby(void);
+int sceCdGetDiskType(void);
+int sceCdSeek(int lsn);
+int sceCdReadClock(void *clock);
+void *sceCdPOffCallback(void (*callback)(int), int arg);
+u32 sceIpuSync(int mode, int timeout); /* the function does not read the timeout */
+int sceMcSync(int mode, int *command, int *result);
+int scePadInfoComb(int port, int slot, int actuator, int element);
+int scePadPortClose(int port, int slot);
+int sceGsSyncV(int mode); /* the function does not read the mode */
+int sceGsSetDefLoadImage(void *image, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h);
+int sceGsExecLoadImage(void *image, void *src);
 
 #endif /* FFX_FUNCS_PLATFORM_H */

@@ -13,7 +13,7 @@ extern char g_ChrDbNameSum[];
 extern char g_ChrDbNameWep[];
 extern char g_ChrDbNameObj[];
 
-s32 Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y);
+int Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y);
 
 /* c_126830 */
 extern char g_AtelChNDataDisposeFmt[];
@@ -27,7 +27,7 @@ void MsBindOffCamera(Actor *a);
 void Atel_CheckLineTouch(Actor *a, ActorBind *op, Actor *t);
 void Atel_CheckLineCrosses(Actor *a, ActorBind *op);
 void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *t);
-int Atel_CheckBoxTouch(Actor *a, ActorBind *op);
+void Atel_CheckBoxTouch(Actor *a, ActorBind *op);
 void Atel_MoveUpdate(Actor *a, ActorBind *op);
 void Atel_TurnUpdate(Actor *a, void *op);
 void AtelApplyMoveToChr(Actor *a, ActorBind *op);

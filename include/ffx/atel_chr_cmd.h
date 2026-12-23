@@ -12,7 +12,6 @@ void Sg_MFIFOReset(void);
 void Ch_DrawMain(void);
 void Sg_DbReport(void);
 void op_gs1_transfer_flush(void);
-int sceGsExecLoadImage(void *packet, void *src);
 void sceVu0MulMatrix(void *a, const void *b, const void *c);
 
 
@@ -20,8 +19,6 @@ typedef struct R0Ent12 { sptr w0; s16 h4; s16 h6; s32 w8; } R0Ent12; /* DEBT(NAM
 extern R0Ent12 D_0057E2B0[50];
 
 extern V128 g_SgLightDir1, g_SgLightDir2, g_SgLightColor0, g_SgLightColor1, g_SgLightColor2, g_SgLightAmbientColor;
-void sceVu0LightColorMatrix(void *a, void *b, void *c, void *d, void *e);
-void sceVu0NormalLightMatrix(void *a, void *b, void *c, void *d);
 
 void *Ch_RomReadEventMGRP(int a, int b);
 int Ch_RomReadEventMGRPsync(int a);
@@ -35,10 +32,9 @@ void func_2031678(int a);
 extern s32 D_003038E8;
 extern char g_SgMemCheckMcbAssertName[], g_SgMemMcbBrokenFmt[];
 void yiAssert(int a, char *b, char *c, ...); /* DEBT(TYPE): some callers pass a 4th argument, some do not */
-void AtelSetEffectState(int v);
 typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by Ch_EffectPacketAddRefTag */
 
-int SG_AddMotionGroup(sptr a, int b, int c, int d);
+void SG_AddMotionGroup(sptr a, int b, int c, int d);
 void Cache_Entry_NotYet(int a, int b, int c);
 void Cache_SweepBGAll(void);
 int Sg_GetFocus(int a);
@@ -92,7 +88,7 @@ typedef struct R0Sort { u8 pad00[4]; s32 w04; u8 pad08[4]; u8 b0C; } R0Sort; /* 
 void func_002E9C18(void);
 void Sg_MemSetup(void);
 void Sg_InitViewerArgs(int argc, char **argv);
-s32 Sg_MainInit(void);
+void Sg_MainInit(void);
 void Sg_MainLoop(void);
 /* the original caller passes a second argument that func_0011CB08 ignores */
 void func_0011CB08(R0Blk *block, s32 index);
@@ -108,9 +104,9 @@ void TkChangeOwnPriority(int a);
 
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_func_002ED0E0_INT ((int (*)(void *, u32))func_002ED0E0)
+#define CALL_func_002ED0E0_INT EE_PROTO(int (*)(void *, u32), func_002ED0E0)
 
 /* DEBT(TYPE): Sg_MainInit uses an int-returning view of the PAL check. */
-#define CALL_FFXGetVideoMode_INT ((s32 (*)(void))FFXGetVideoMode)
+#define CALL_FFXGetVideoMode_INT EE_PROTO(s32 (*)(void), FFXGetVideoMode)
 
 #endif /* FFX_R0_H */

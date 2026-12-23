@@ -23,7 +23,6 @@ extern char g_AtelBattleMusicQueName[];
 extern char g_AtelStrEffect[];
 int Atel_BattleMusicStep(s32 *st);
 int Sg_IdFindTriangle(float *v);
-int func_002EF240(const char *fmt, ...);
 #include "ffx/varargs.h"
 #ifndef va_start /* as in va-mips.h of the period compiler */
 #define va_start(ap, last) VA_START_SLOTS(ap, last, __builtin_args_info(0) >= 8 ? 0 : 8 - __builtin_args_info(0))
@@ -101,7 +100,6 @@ extern char g_TkMsgBattleMusic1[];
 extern char g_TkMsgBattleMusic2[];
 char *get_hdd_name(int a);
 void Atel_ClearBindMask(int id);
-int MovieIsActive(void);
 u32 AtelGetBindMaskStatus(void);
 void AtelSetPos(Actor *a, int flag, float x, float z);
 void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int v);

@@ -150,17 +150,18 @@ extern FlagRec g_TkMn2IShopBuySellPlate;
 
 extern u8 g_TkMenuDummyAnalogLeft[4];
 extern u8 g_TkMenuDummyAnalogRight[4];
-void TkMenuInitSaveChoice();
+void TkMenuInitSaveChoice(Task *o);
 void TkMenuDrawSaveChoice(Task *window);
-void MenuSave_DrawMesBox();
+void MenuSave_DrawMesBox(Task *o);
 
 extern u8 g_TkMenuPlayerList[];
 extern int g_TkMenuPartyBits;
 
 extern u8 *g_TkMenuPacketPtr;
-u8 *TOAdpCursorFlip();
-u8 *TOAdpBlackBarXYWDefault();
-u8 *MenuDraw_CurvedBox();
+void *TOAdpCursorFlip(void *list, int a, int b, int c);
+void *TOAdpBlackBarXYWDefault(void *list, int a, int b, int c);
+struct TkBoxParam;
+u8 *MenuDraw_CurvedBox(u8 *p_in, int flags, struct TkBoxParam *s);
 
 extern u8 g_MenuItemSeqScene9[];
 extern u8 g_MenuItemSeqScene19[];

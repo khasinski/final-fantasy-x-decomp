@@ -111,8 +111,6 @@ extern s32 g_MsRandState[];
 extern u16 g_BrndXorTable[];
 extern s32 g_MsDebugFillColor;
 float MsCalcChrDir(int id, BtlChr *c);
-int MsBattleReadDataNB(int i);
-void Sg_MemRelinkHeap0(void);
 void Sg_DebugFill(int a);
 
 float Ch_GetRot(Chr *chr);
@@ -123,7 +121,6 @@ void rcfxParticleClearForces(struct R2Obj1A44 *o);
 void MsGetTransChrPos(BtlChr *c, float *v);
 void MsSaveAddHP(int i, int v);
 void MsSaveAddMP(int i, int v);
-s32 MsGetChrBtlPos(int id, float *v);
 void Ch_SetPos3(Chr *chr, float x, float y, float z);
 int MsCameraIDcheck(u32 a);
 int MsSetCheckChange(int a, int b, int c, int d);
@@ -136,12 +133,9 @@ int AtelGetRequestLevel(int id);
 void MsMotionProcess(void);
 void MsBattleSpecial(void);
 
-int MsLimitStatusProcess(int a, BtlChr *c, int b);
 
 void MsVectorNormal2(float *dst, float *src, float *origin, float scale);
 
-void Ch_BindToElem(Chr *a, Chr *b, int c);
-void Ch_OptposGet(Chr *chr, int index, void *dst);
 
 /* ---- batch 12 ---- */
 typedef struct R2Cpy20 { int w0, w4, w8, wC, w10, w14; u8 pad18[8]; u64 q20; } R2Cpy20; /* DEBT(NAME): guess */

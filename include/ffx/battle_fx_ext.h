@@ -48,9 +48,7 @@ int MsBattleLabelExe(int a, int b, int c);
 
 int MsGetChrEventFlag(int a, int b);
 int MsGetChrCommandFlag(int id, int n);
-void MsDebugFullItem(void);
 int MsSetSaveCommandUse(int id, int cmd, int on);
-int MsGetSaveCommandUse(int id, int cmd);
 int MsEffectFileNumber(int a, int b);
 int MsEffectMotionLevel(int arg);
 void MsEffectForceFree(int a);

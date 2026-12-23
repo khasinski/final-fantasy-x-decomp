@@ -118,7 +118,6 @@ typedef struct FioCallback {
 } FioCallback;
 extern FioCallback g_FioCallbacks;
 int sceFsInit(void);
-int func_002EEE88(const void *a, const void *b, int n); /* memcmp; also in t4.h, which needs r4.h */
 void _sceFsIobSemaMK(void);
 
 /* ---- memory card client (Sony libmc, c_2DE7C0) ---- */
@@ -194,15 +193,13 @@ extern s32 g_CdCallerThreadId;
 extern ThreadParam g_CdCallerThreadParam;
 extern ThreadParam g_CdCallbackThreadParam;
 extern char g_GpValue[];       /* _gp */
-s32 CreateThread(ThreadParam *p);          /* CreateThread */
-void StartThread(s32 tid, void *arg);     /* StartThread */
 void ChangeThreadPriority(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
 
 /* ---- event resource slots (c_298D80) ---- */
 void DebugPrintf(char *fmt, ...); /* debug print, also in t6.h */
 void opu_et_unit_free_by_id(int id);
 int yiGetLoadedMapIndex(void);
-int op_et_eff_send_common_signal(int id, int v);
+void op_et_eff_send_common_signal(int id, int v);
 extern int g_OpMapIndexCheckList[0x12];
 extern char g_OpEtBindOffFmt[];
 extern char g_OpEtBindOffSignalFmt[];
@@ -243,7 +240,6 @@ void sceResetttyinit(void);
 /* ---- memory card wrappers (c_2D8340) ---- */
 extern int g_SndIopErrorMask;          /* card change mask seen last time */
 int TkMcSync(int mode, int *command, int *result);
-int MenuSave_McSync(int mode, int *command, int *result);
 int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format);
 int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McTblGetDir *table);
 int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u32 flags);

@@ -27,8 +27,6 @@ extern s16 g_TOBtlInfoWinMesScissorX2;
 extern s16 g_TOBtlInfoWinMesScissorY2;
 void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
-int MsGetCommandMP(int owner, BattleActionData *ent); /* as in t4.h */
-void TOMkpValueFontLClutRightType(int a, int text, int x, int y, int c);
 
 struct MenuCmd;
 s32 _TOWaitMessageWaitNormal(struct MenuCmd *m);
