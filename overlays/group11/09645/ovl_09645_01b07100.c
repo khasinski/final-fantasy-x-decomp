@@ -98,7 +98,7 @@ again:
     switch (scene->state) {
     case 0:
         scene->state = 0x36;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x36:
         ChN_ReadSystemMGRP(0x300F, 1);

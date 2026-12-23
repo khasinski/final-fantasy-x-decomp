@@ -88,13 +88,13 @@ retry:
 
         scene->state = 20;
         scene->timer = 30;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
         if (scene->timer <= 0) {
             scene->timer = 135;
             scene->state = 10;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -146,7 +146,7 @@ retry:
             ego_part_init(&scene->smoke, &D_01B00B88, &scene->smokeTransform, D_01B0FA7C, &D_01B0FA50, 1);
 
             scene->state = 30;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -169,7 +169,7 @@ retry:
             scene->state = 10000;
             scene->glowTransform.n0 = &scene->blastPosition;
             scene->smokeTransform.n0 = &scene->blastPosition;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
