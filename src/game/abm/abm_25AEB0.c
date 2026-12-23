@@ -802,7 +802,7 @@ void AbmapDrawNodesEamap(void)
     u8 *vis;
     AbmNodeIcon *tbl;
     AbmNodeIcon *e;
-    register int col __asm__("$23"); /* DEBT(REG): Keep col in s7 so loop invariants take s3..s6. */
+    int col;
     int n;
     int cnt;
     int sel;
@@ -818,13 +818,10 @@ void AbmapDrawNodesEamap(void)
     vis = ((AbmWork *)base)->visibleCells;
     ent = ((AbmWork *)base)->nodes;
     tbl = ((AbmWork *)base)->icons;
-    {
-        int col0 = (eff_sin_t[((ang - 0x4000) & 0xFFFF) >> 4] + 1.0f) * 24.0f + 128.0f;
-        n = *(s16 *)(base + 2);
-        if (cnt < 16) {
-            col0 = col0 * cnt / 16;
-        }
-        col = col0;
+    col = (eff_sin_t[((ang - 0x4000) & 0xFFFF) >> 4] + 1.0f) * 24.0f + 128.0f;
+    n = *(s16 *)(base + 2);
+    if (cnt < 16) {
+        col = col * cnt / 16;
     }
     c = g_AbmapPlayerLinkPalettes[sel].core;
     /* col = (rgba of c) * col >> 7, per byte */
@@ -1522,7 +1519,7 @@ void AbmapDrawLinks(void)
     AbmLink *ent;
     int mask;
     int n;
-    AbmWeight4 fac;
+    u_long128 fac;
     int t;
     u32 v;
     float f;
@@ -1533,12 +1530,8 @@ void AbmapDrawLinks(void)
     mask = (1 << base->currentPlayer) & 0xFF;
     n = base->linkCount;
     ent = base->links;
-    MMI_ABM_SPLAT_V(fac, fac, t);
-    {
-        register int k __asm__("$3") = 0x3000; /* DEBT(REG) */
-
-        w->lit.outerZ = k;
-    }
+    MMI_ABM_SPLAT_V(fac, t);
+    w->lit.outerZ = 0x3000;
     abmap_send_gs_reg(0x31000108, 0x4E);
     abmap_send_gs_reg(0x30000, 0x47);
     abmap_send_gs_reg(0x8000000044, 0x42);

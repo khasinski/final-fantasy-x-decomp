@@ -327,31 +327,22 @@ static inline u32 vu0m_range_xy(const void *p, u64 high)
 
 /* ---- colours: a weight is a number 0..128, repeated in the four words of a 128-bit value ---- */
 
-/* An int on the EE, where it lives in a 128-bit register */
-#if VU0_ASM
-typedef int AbmWeight4;
-#else
-typedef u_long128 AbmWeight4;
-#endif
-
-/*   MMI_ABM_SPLAT(w4, tmp, v), _V          w4 = v in four words, by way of tmp; _V keeps its place
- *   MMI_ABM_COLOR_SCALE_BY(k, c)           k = the four bytes of the word c, each (byte * k) >> 7; k comes in as the weight
- *                                          and leaves as the colour, c is overwritten */
+/*   MMI_ABM_SPLAT(w4, tmp, v)          w4 = v in four words, by way of tmp
+ *   MMI_ABM_SPLAT_V(w4, v)             the same in one block, which keeps its place
+ *   MMI_ABM_COLOR_SCALE_BY(k, c)       k = the four bytes of the word c, each (byte * k) >> 7; k comes in as the weight
+ *                                      and leaves as the colour. The block unpacks c in its own register, although it
+ *                                      declares c as an input only: do not use c after it */
 #if VU0_ASM
 #define MMI_ABM_SPLAT(w4, tmp, v) \
     __asm__("pextlw %0, %1, %2" : "=r"(tmp) : "r"(v), "r"(v)); \
     __asm__("pextlw %0, %1, %2" : "=r"(w4) : "r"(tmp), "r"(tmp))
-#define MMI_ABM_SPLAT_V(w4, tmp, v) \
-    __asm__ volatile("pextlw %0, %1, %2" : "=r"(tmp) : "r"(v), "r"(v)); \
-    __asm__ volatile("pextlw %0, %1, %2" : "=r"(w4) : "r"(tmp), "r"(tmp))
+#define MMI_ABM_SPLAT_V(w4, v) \
+    __asm__ volatile("pextlw %0, %1, %1\n\tpextlw %0, %0, %0" : "=r"(w4) : "r"(v))
 #define MMI_ABM_COLOR_SCALE_BY(k, c) \
-    MMI_ABM_SPLAT_V(k, k, k); \
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__("pmulth %0, %1, %2" : "=r"(k) : "r"(c), "r"(k)); \
-    __asm__("psrlw %0, %1, 7" : "=r"(k) : "r"(k)); \
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(k) : "r"(k)); \
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(k) : "r"(k))
+    __asm__ volatile( \
+        "pextlw %0, %0, %0\n\tpextlw %0, %0, %0\n\tpextlb %1, $0, %1\n\tpextlb %1, $0, %1\n\t" \
+        "pmulth %0, %1, %0\n\tpsrlw %0, %0, 7\n\tppacb %0, $0, %0\n\tppacb %0, $0, %0" \
+        : "+r"(k) : "r"(c))
 #else
 static inline Vu0Vec vu0m_splat_word(u32 v)
 {
@@ -371,7 +362,7 @@ static inline u32 vu0m_scale_u8x4(u32 bytes, s16 k)
     return vu0m_pack_u8x4(v);
 }
 #define MMI_ABM_SPLAT(w4, tmp, v) VU0M_SET_VEC(w4, vu0m_splat_word(v))
-#define MMI_ABM_SPLAT_V(w4, tmp, v) MMI_ABM_SPLAT(w4, tmp, v)
+#define MMI_ABM_SPLAT_V(w4, v) VU0M_SET_VEC(w4, vu0m_splat_word(v))
 #define MMI_ABM_COLOR_SCALE_BY(k, c) ((k) = vu0m_scale_u8x4(c, (s16)(k)))
 #endif
 
