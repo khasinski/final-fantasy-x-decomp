@@ -19,7 +19,7 @@ extern u8 D_01B29170;
 extern void *g_pppPacketPtr;
 
 extern int func_01B063F0(char *, ...);
-extern void func_01B06DD8(void *);
+extern void timed_effect_ring_update(void *);
 extern int func_01B06F30(void *);
 extern void op_oef2_tex_clut_cue_trans(int);
 
@@ -43,10 +43,10 @@ int func_01B05E00(void)
     g_pppPacketPtr = D_01B004A8;
     D_01B004B0 = D_01B004AC;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B06DD8(&D_01B051A8);
+        timed_effect_ring_update(&D_01B051A8);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B06DD8(&D_01B052B8);
+        timed_effect_ring_update(&D_01B052B8);
     }
     if (AtelGetEffectFlag(2) != 0) {
         func_01B06F30(&D_01B051A8);

@@ -24,7 +24,7 @@ void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out)
 int func_01B01190(char *fmt, ...);
 int func_01B011E8(char *fmt, ...);
 void func_01B01228(int a, int b);
-int func_01B012E0(TtRing *r);
+int timed_effect_ring_update(TtRing *r);
 int func_01B01438(TtRing *r);
 
 int func_01B00F40(void)
@@ -46,12 +46,12 @@ int func_01B00F40(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B01228(0x20, 0x1A);
         func_01B011E8(D_01B01588, D_01B00750.frame);
-        func_01B012E0(&D_01B00750);
+        timed_effect_ring_update(&D_01B00750);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B01228(0x20, 0x1B);
         func_01B011E8(D_01B01598, D_01B00640.frame);
-        func_01B012E0(&D_01B00640);
+        timed_effect_ring_update(&D_01B00640);
     }
     if (AtelGetEffectFlag(2) != 0) {
         func_01B01438(&D_01B00750);

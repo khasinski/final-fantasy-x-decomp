@@ -48,7 +48,7 @@ extern void func_01B02F30(void *);
 extern PObj9685 *func_01B03068(void *, void *);
 extern u8 *func_01B030C8(void *, void *, void *, float);
 extern void func_01B031A0(void *, int, float, float);
-extern void func_01B032F8(void *);
+extern void timed_effect_ring_update(void *);
 
 struct Chr;
 struct Vec4;
@@ -140,7 +140,7 @@ void func_01B01628(void *arg0, void *arg1)
         func_01B016E0();
         func_01B01778(1);
     }
-    func_01B032F8(D_01B00F98);
+    timed_effect_ring_update(D_01B00F98);
 }
 
 void func_01B016A0(void)

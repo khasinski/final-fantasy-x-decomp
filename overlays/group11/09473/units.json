@@ -2481,7 +2481,7 @@
       "D_01B00768": "0x01B00768",
       "D_01B00770": "0x01B00770",
       "func_01B013B0": "0x01B013B0",
-      "func_01B01450": "0x01B01450",
+      "timed_effect_ring_update": "0x01B01450",
       "func_01B015B0": "0x01B015B0"
     },
     "container_layouts": [
@@ -2501,7 +2501,7 @@
           "D_01B00768": "0x01B00768",
           "D_01B00770": "0x01B00770",
           "func_01B013B0": "0x01B013B0",
-          "func_01B01450": "0x01B01450",
+          "timed_effect_ring_update": "0x01B01450",
           "func_01B015B0": "0x01B015B0"
         }
       }

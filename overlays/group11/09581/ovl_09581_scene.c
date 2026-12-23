@@ -83,7 +83,7 @@ extern char D_01B01338[];
 extern char D_01B01340[];
 int func_01B00FE0(char *fmt, ...);
 void func_01B01020(int, int);
-int func_01B010D8(TtRing *r);
+int timed_effect_ring_update(TtRing *r);
 int func_01B01230(TtRing *r);
 
 int func_01B00DB8(void)
@@ -101,7 +101,7 @@ int func_01B00DB8(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B01020(0x820, 0x80E);
         func_01B00FE0(D_01B01338, D_01B00698.frame);
-        func_01B010D8(&D_01B00698);
+        timed_effect_ring_update(&D_01B00698);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B01230(&D_01B00698);

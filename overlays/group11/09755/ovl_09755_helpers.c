@@ -109,7 +109,7 @@ void func_01B01288(TtRing *r, TtEnt *tbl, int n)
     }
 }
 
-int func_01B01308(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }

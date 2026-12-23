@@ -14,7 +14,7 @@ extern s32 D_01B00AB4;
 extern s32 D_01B00C48[];
 extern s32 D_01B00D58[];
 
-extern s32 func_01B03380(void *);
+extern s32 timed_effect_ring_update(void *);
 extern void func_01B034E0(void *);
 s32 func_01B02B90(void) {
     s32 ret;
@@ -34,9 +34,9 @@ s32 func_01B02B90(void) {
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = D_01B00850;
     if (D_01B00AB4 != 0) {
-        ret = func_01B03380(D_01B00C48);
+        ret = timed_effect_ring_update(D_01B00C48);
     } else {
-        ret = func_01B03380(D_01B00D58);
+        ret = timed_effect_ring_update(D_01B00D58);
     }
     if (ret == 0) {
         if (D_01B00AB4 != 0) {

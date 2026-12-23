@@ -19,7 +19,7 @@ extern char D_01B1B108[];
 int func_01B1A348(char *, ...);
 void func_01B1A950(void *);
 void *func_01B1AAE8(void *, void *, void *, float);
-int func_01B1AD18(void *);
+int timed_effect_ring_update(void *);
 int func_01B1AE70(void *);
 
 void func_01B1A008(void)
@@ -48,19 +48,19 @@ int func_01B1A0D8(void)
     g_pppPacketPtr = D_01B004F8;
     D_01B00500 = D_01B004FC;
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B1AD18(D_01B181F0);
+        timed_effect_ring_update(D_01B181F0);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B1AD18(D_01B18300);
+        timed_effect_ring_update(D_01B18300);
     }
     if (AtelGetEffectFlag(3) != 0) {
-        func_01B1AD18(D_01B18410);
+        timed_effect_ring_update(D_01B18410);
     }
     if (AtelGetEffectFlag(4) != 0) {
-        func_01B1AD18(D_01B18520);
+        timed_effect_ring_update(D_01B18520);
     }
     if (AtelGetEffectFlag(5) != 0) {
-        if (func_01B1AD18(D_01B18630) == 0) {
+        if (timed_effect_ring_update(D_01B18630) == 0) {
             func_01B1A348(D_01B1B108, D_01B181E8);
             MsEffectTerminate(D_01B00504);
             return 1;

@@ -13,7 +13,7 @@ extern u8 D_01B009D8[];
 extern s32 D_01B00F50;
 extern u8 D_01B011F8[];
 
-extern s32 func_01B04688(void *);
+extern s32 timed_effect_ring_update(void *);
 s32 func_01B03660(void) {
     if (D_01B0099C == 0) {
         return 0;
@@ -27,7 +27,7 @@ s32 func_01B03660(void) {
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = D_01B009A4;
     D_01B009B4 = D_01B009B0;
-    if (func_01B04688(D_01B011F8) == 0) {
+    if (timed_effect_ring_update(D_01B011F8) == 0) {
         MsEffectTerminate(D_01B009BC);
         return 1;
     }

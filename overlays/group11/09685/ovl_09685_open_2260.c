@@ -23,7 +23,7 @@ extern char D_01B04508[];
 extern char D_01B04530[];
 
 extern int func_01B02910(const char *, ...);
-extern int func_01B032F8(void *);
+extern int timed_effect_ring_update(void *);
 extern int func_01B03450(void *);
 #define SHARED_FN func_01B02260
 #define SHARED_S1 D_01B0044C
@@ -58,7 +58,7 @@ int func_01B02318(void)
         return 1;
     }
     if (AtelGetEffectFlag(0xB) != 0) {
-        func_01B032F8(D_01B010A8);
+        timed_effect_ring_update(D_01B010A8);
     }
     if (AtelGetEffectFlag(0xC) != 0) {
         func_01B03450(D_01B00F98);

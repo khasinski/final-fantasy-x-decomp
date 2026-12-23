@@ -17,7 +17,7 @@ extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
 extern int func_01B01E48(char *, ...);
-extern void func_01B02820(void *);
+extern void timed_effect_ring_update(void *);
 extern int func_01B02978(void *);
 #define SHARED_FN func_01B01868
 #define SHARED_S1 D_01B00534
@@ -43,7 +43,7 @@ int func_01B01920(void)
     g_pppPacketPtr = D_01B00544;
     D_01B0054C = D_01B00548;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B02820(&D_01B00878);
+        timed_effect_ring_update(&D_01B00878);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B02978(&D_01B00878);

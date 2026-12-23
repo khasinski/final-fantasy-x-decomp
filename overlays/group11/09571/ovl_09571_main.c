@@ -38,7 +38,7 @@ extern u8 D_01B3C510[];
 extern int func_01B00E20(char *, ...);
 extern int func_01B00E50(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
-extern void func_01B00F70(void *);
+extern void timed_effect_ring_update(void *);
 extern void func_01B010C8(void *);
 
 struct Chr;
@@ -144,7 +144,7 @@ int func_01B00CA8(void)
     }
     g_pppPacketPtr = D_01B00604;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B00F70(D_01B006C8);
+        timed_effect_ring_update(D_01B006C8);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B010C8(D_01B006C8);

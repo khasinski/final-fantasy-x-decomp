@@ -27,7 +27,7 @@ extern int g_pppPacketPtr;
 extern int func_01B03408(char *, ...);
 extern void func_01B03460(char *, ...);
 extern void func_01B034A0(int, int);
-extern int func_01B03DD8(void *);
+extern int timed_effect_ring_update(void *);
 extern int func_01B03F30(void *);
 
 int func_01B03168(void)
@@ -43,22 +43,22 @@ int func_01B03168(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B034A0(0x20, 0x1A);
         func_01B03460(D_01B04248, D_01B01060.frame);
-        func_01B03DD8(&D_01B01060);
+        timed_effect_ring_update(&D_01B01060);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B034A0(0x20, 0x1B);
         func_01B03460(D_01B04258, D_01B01170.frame);
-        func_01B03DD8(&D_01B01170);
+        timed_effect_ring_update(&D_01B01170);
     }
     if (AtelGetEffectFlag(2) != 0) {
         func_01B034A0(0x20, 0x1C);
         func_01B03460(D_01B04268, D_01B01280.frame);
-        func_01B03DD8(&D_01B01280);
+        timed_effect_ring_update(&D_01B01280);
     }
     if (AtelGetEffectFlag(3) != 0) {
         func_01B034A0(0x20, 0x1D);
         func_01B03460(D_01B04278, D_01B01390.frame);
-        func_01B03DD8(&D_01B01390);
+        timed_effect_ring_update(&D_01B01390);
     }
     if (AtelGetEffectFlag(4) != 0) {
         func_01B03F30(&D_01B01060);

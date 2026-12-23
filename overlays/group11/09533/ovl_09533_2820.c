@@ -36,7 +36,7 @@ extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec
 extern int func_01B02BC0(void *, ...);
 extern int func_01B02C18(void *, ...);
 extern void func_01B02C58(s32, s32);
-extern void func_01B03590(void *);
+extern void timed_effect_ring_update(void *);
 extern void func_01B036E8(void *);
 
 int func_01B02820(void)
@@ -56,7 +56,7 @@ int func_01B02820(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B02C58(0x20, 0x1A);
         func_01B02C18(D_01B03908, D_01B00E68.w00);
-        func_01B03590(&D_01B00E68);
+        timed_effect_ring_update(&D_01B00E68);
     }
 
     if (AtelGetEffectFlag(1) != 0) {
@@ -75,26 +75,26 @@ int func_01B02820(void)
                 D_01B00DC0[j + 1][2] = D_01B00DC0[j][2];
             }
             Ch_ElemGetPos(D_01B00DA4, 0, 0, (struct Vec4 *)D_01B00DC0[0]);
-            func_01B03590(&D_01B00F78);
+            timed_effect_ring_update(&D_01B00F78);
         }
     }
 
     if (AtelGetEffectFlag(2) != 0) {
         func_01B02C58(0x20, 0x1C);
         func_01B02C18(D_01B03928, D_01B01088.w00);
-        func_01B03590(&D_01B01088);
+        timed_effect_ring_update(&D_01B01088);
     }
 
     if (AtelGetEffectFlag(3) != 0) {
         func_01B02C58(0x20, 0x1D);
         func_01B02C18(D_01B03938, D_01B01198.w00);
-        func_01B03590(&D_01B01198);
+        timed_effect_ring_update(&D_01B01198);
     }
 
     if (AtelGetEffectFlag(4) != 0) {
         func_01B02C58(0x20, 0x1E);
         func_01B02C18(D_01B03948, D_01B012A8.w00);
-        func_01B03590(&D_01B012A8);
+        timed_effect_ring_update(&D_01B012A8);
     }
 
     if (AtelGetEffectFlag(5) != 0) {

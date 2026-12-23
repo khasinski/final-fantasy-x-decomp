@@ -11,7 +11,7 @@ extern int D_01B008A0;
 extern void *g_pppPacketPtr;
 
 extern void func_01B01BB0(int, int);
-extern int func_01B01C50(void *);
+extern int timed_effect_ring_update(void *);
 extern void func_01B01DB0(void *);
 
 int func_01B014D8(void)
@@ -27,9 +27,9 @@ int func_01B014D8(void)
     g_pppPacketPtr = D_01B0074C;
     func_01B01BB0(0x20, 0x1A);
     if (D_01B008B4 == 0) {
-        r = func_01B01C50(D_01B008D0);
+        r = timed_effect_ring_update(D_01B008D0);
     } else {
-        r = func_01B01C50(D_01B009E0);
+        r = timed_effect_ring_update(D_01B009E0);
     }
     if (r == 0) {
         if (D_01B008B4 == 0) {

@@ -18,7 +18,7 @@ extern void *g_pppPacketPtr;
 extern int func_01B01EB0(char *, ...);
 extern void func_01B01F08(char *, ...);
 extern void func_01B01F48(int, int);
-extern void func_01B02880(void *);
+extern void timed_effect_ring_update(void *);
 extern int func_01B029D8(void *);
 
 int func_01B01B68(void)
@@ -31,17 +31,17 @@ int func_01B01B68(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B01F48(0x20, 0x1A);
         func_01B01F08(D_01B02BC0, D_01B00730);
-        func_01B02880(&D_01B00730);
+        timed_effect_ring_update(&D_01B00730);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B01F48(0x20, 0x1B);
         func_01B01F08(D_01B02BD0, D_01B00840);
-        func_01B02880(&D_01B00840);
+        timed_effect_ring_update(&D_01B00840);
     }
     if (AtelGetEffectFlag(2) != 0) {
         func_01B01F48(0x20, 0x1C);
         func_01B01F08(D_01B02BE0, D_01B00950);
-        func_01B02880(&D_01B00950);
+        timed_effect_ring_update(&D_01B00950);
     }
     if (AtelGetEffectFlag(3) != 0) {
         func_01B029D8(&D_01B00730);

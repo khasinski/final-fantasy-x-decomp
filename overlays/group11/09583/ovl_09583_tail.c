@@ -59,7 +59,7 @@ void func_01B01850(int a, int b)
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B01908(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }

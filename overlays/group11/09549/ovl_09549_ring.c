@@ -5,7 +5,7 @@
 #define TT_RING_LOG_END 1
 
 #define TT_RING_FN_INIT timed_effect_ring_init
-#define TT_RING_FN_UPDATE func_01B06DD8
+#define TT_RING_FN_UPDATE timed_effect_ring_update
 #define TT_RING_FN_END func_01B06F30
 
 #include "../../timed_effect_ring.inc.c"

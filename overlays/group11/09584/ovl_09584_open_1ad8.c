@@ -44,7 +44,7 @@ void func_01B01190(void *arg0, void *arg1);
 int func_01B023F0(char *, ...);
 void func_01B02420(char *);
 void timed_effect_ring_init(void *, void *, int);
-void func_01B02558(void *);
+void timed_effect_ring_update(void *);
 int func_01B026B0(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
@@ -127,10 +127,10 @@ int func_01B01DE8(void)
         }
     }
     if (AtelGetEffectFlag(3) != 0) {
-        func_01B02558(D_01B00EB0);
+        timed_effect_ring_update(D_01B00EB0);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B02558(D_01B00FC0);
+        timed_effect_ring_update(D_01B00FC0);
     }
     if (AtelGetEffectFlag(1) != 0) {
         op_func_before_ot_free(D_01B00918);

@@ -42,7 +42,7 @@ extern u8 D_01BB9DC0[];
 
 extern void func_01B00E68(float *, float);
 extern void func_01B01288(void *, void *, int);
-extern void func_01B01308(void *);
+extern void timed_effect_ring_update(void *);
 extern int func_01B01460(void *);
 
 extern void op_oef2_tex_clut_cue_trans(int);
@@ -67,7 +67,7 @@ void func_01B00630(void *arg0, void *arg1)
     op_oef2_tex_clut_ovl_clear(0x2000);
     op_zbuf_fill(0);
     g_pppPacketPtr = D_01B003E0;
-    func_01B01308(&D_01B00518);
+    timed_effect_ring_update(&D_01B00518);
     sceGsSetDefLoadImage(D_01B016D0, 0x2E00, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
     sceGsExecLoadImage(D_01B016D0, D_01B003E4);

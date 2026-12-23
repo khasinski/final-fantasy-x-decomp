@@ -34,7 +34,7 @@
       "func_01B01D00": "0x01B01D00",
       "func_01B01D40": "0x01B01D40",
       "timed_effect_ring_init": "0x01B025C8",
-      "func_01B02678": "0x01B02678",
+      "timed_effect_ring_update": "0x01B02678",
       "func_01B027D0": "0x01B027D0"
     },
     "text_end": "0x01B0288C",
@@ -290,7 +290,7 @@
       "func_01B01CA8": "0x01B01CA8",
       "func_01B01D00": "0x01B01D00",
       "func_01B01D40": "0x01B01D40",
-      "func_01B02678": "0x01B02678",
+      "timed_effect_ring_update": "0x01B02678",
       "func_01B027D0": "0x01B027D0"
     }
   }

@@ -50,7 +50,7 @@ void func_01B01018(char *fmt, ...);
 int func_01B01040(char *fmt, ...);
 void func_01B01080(int a, int b);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
-int func_01B01140(TtRing *r);
+int timed_effect_ring_update(TtRing *r);
 int func_01B01298(TtRing *r);
 
 int func_01B00700(Slot80 *p)
@@ -151,7 +151,7 @@ int func_01B00AA0(void)
     if (AtelGetEffectFlag(1) != 0) {
         func_01B01080(0x20, 0x1A);
         func_01B01040(D_01B013B8, D_01B005E8.frame);
-        running = func_01B01140(&D_01B005E8);
+        running = timed_effect_ring_update(&D_01B005E8);
     }
     if (running == 0) {
         func_01B01298(&D_01B005E8);
@@ -259,7 +259,7 @@ void func_01B01088(void)
 #undef SHARED_S2
 #undef SHARED_S3
 
-int func_01B01140(TtRing *r)
+int timed_effect_ring_update(TtRing *r)
 {
 #include "timed_effect_update.inc"
 }

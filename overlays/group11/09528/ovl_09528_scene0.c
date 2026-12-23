@@ -37,7 +37,7 @@ void func_01B01050(char *fmt, ...);
 int func_01B01078(char *fmt, ...);
 void func_01B010B8(int a, int b);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
-int func_01B01170(TtRing *r);
+int timed_effect_ring_update(TtRing *r);
 int func_01B012C8(TtRing *r);
 
 extern int D_01B00488;
@@ -220,7 +220,7 @@ int func_01B00E30(void)
     if (AtelGetEffectFlag(0) != 0) {
         func_01B010B8(0x20, 0x1A);
         func_01B01078(D_01B01418, D_01B005E8.frame);
-        func_01B01170(&D_01B005E8);
+        timed_effect_ring_update(&D_01B005E8);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B010B8(0x20, 0x1A);

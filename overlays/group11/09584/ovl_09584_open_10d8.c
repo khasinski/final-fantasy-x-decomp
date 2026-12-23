@@ -17,7 +17,7 @@ extern char D_01B027C8[];
 extern char D_01B027E0[];
 
 int func_01B023F0(char *, ...);
-void func_01B02558(void *);
+void timed_effect_ring_update(void *);
 
 void func_01B010D8(struct Chr **p)
 {
@@ -47,7 +47,7 @@ int func_01B01158(void)
 void func_01B01190(void *arg0, void *arg1)
 {
     g_pppPacketPtr = D_01B00910;
-    func_01B02558(D_01B00DA0);
+    timed_effect_ring_update(D_01B00DA0);
 }
 
 int func_01B011B0(Slot80 *p)

@@ -45,7 +45,7 @@ extern u8 D_01B3C7A0[];
 int func_01B016A0(char *, ...);
 void func_01B016D0(char *);
 void timed_effect_ring_init(void *, void *, int);
-void func_01B017F0(void *);
+void timed_effect_ring_update(void *);
 int func_01B01948(void *);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -264,10 +264,10 @@ int func_01B014E8(void)
     g_pppPacketPtr = D_01B00480;
     D_01B00488 = D_01B00484;
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B017F0(D_01B00958);
+        timed_effect_ring_update(D_01B00958);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B017F0(D_01B00A68);
+        timed_effect_ring_update(D_01B00A68);
     }
     if (AtelGetEffectFlag(3) != 0) {
         func_01B01948(D_01B00958);

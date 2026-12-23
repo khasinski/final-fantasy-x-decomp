@@ -24,7 +24,7 @@ extern void *g_pppPacketPtr;
 int func_01B01078(char *fmt, ...);
 int func_01B010D0(char *fmt, ...);
 void func_01B01110(int a, int b);
-int func_01B011D0(TtRing *r);
+int timed_effect_ring_update(TtRing *r);
 int func_01B01328(TtRing *r);
 
 int func_01B00A78(void)
@@ -52,7 +52,7 @@ int func_01B00A78(void)
 #define SHARED_S5 func_01B010D0
 #define SHARED_S6 D_01B01448
 #define SHARED_S7 D_01B005D8
-#define SHARED_S8 func_01B011D0
+#define SHARED_S8 timed_effect_ring_update
 #define SHARED_S9 func_01B01328
 #define SHARED_S10 func_01B01078
 #define SHARED_S11 D_01B01458

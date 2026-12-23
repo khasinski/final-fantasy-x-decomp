@@ -4,7 +4,7 @@
 #define TT_RING_FN_ERR func_01B03888
 
 #define TT_RING_FN_INIT timed_effect_ring_init
-#define TT_RING_FN_UPDATE func_01B04228
+#define TT_RING_FN_UPDATE timed_effect_ring_update
 #define TT_RING_FN_END func_01B04380
 
 #include "../../timed_effect_ring.inc.c"

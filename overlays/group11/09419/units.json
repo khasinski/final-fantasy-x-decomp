@@ -600,7 +600,7 @@
       "func_01B03408": "0x01B03408",
       "func_01B03460": "0x01B03460",
       "func_01B034A0": "0x01B034A0",
-      "func_01B03DD8": "0x01B03DD8",
+      "timed_effect_ring_update": "0x01B03DD8",
       "func_01B03F30": "0x01B03F30"
     }
   },

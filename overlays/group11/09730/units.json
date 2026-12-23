@@ -219,7 +219,7 @@
       "D_01B009F0": "0x01B009F0",
       "D_01B00A00": "0x01B00A00",
       "D_01B032C8": "0x01B032C8",
-      "func_01B05220": "0x01B05220"
+      "timed_effect_ring_update": "0x01B05220"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

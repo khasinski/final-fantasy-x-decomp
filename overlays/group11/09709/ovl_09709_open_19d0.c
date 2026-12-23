@@ -30,7 +30,7 @@ extern u8 D_01B57840[];
 int func_01B02170(char *, ...);
 void func_01B021A0(char *);
 void timed_effect_ring_init(void *, void *, int);
-void func_01B022D8(void *);
+void timed_effect_ring_update(void *);
 int func_01B02430(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
@@ -95,7 +95,7 @@ int func_01B01BF0(void)
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = D_01B00648;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B022D8(D_01B00AA0);
+        timed_effect_ring_update(D_01B00AA0);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B02430(D_01B00AA0);

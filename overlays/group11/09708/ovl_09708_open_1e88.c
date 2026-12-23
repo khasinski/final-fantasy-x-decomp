@@ -12,7 +12,7 @@ extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
 extern int func_01B02430(char *, ...);
-extern void func_01B02598(void *);
+extern void timed_effect_ring_update(void *);
 extern int func_01B026F0(void *);
 int func_01B01E88(void)
 {
@@ -24,10 +24,10 @@ int func_01B01E88(void)
     MsCopyCameraMatrix(&g_pppCameraMatrix);
     g_pppPacketPtr = D_01B00664;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B02598(&D_01B00C40);
+        timed_effect_ring_update(&D_01B00C40);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B02598(&D_01B00D50);
+        timed_effect_ring_update(&D_01B00D50);
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B026F0(&D_01B00C40);
