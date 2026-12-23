@@ -77,17 +77,17 @@ void effect_task_free(P8Task *a0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 P8PObj *particle_obj_pool_alloc(void);
 
-void func_01B00988(void);
-void func_01B00A28(P8Task *task);
-void func_01B00A40(P8Task *a0);
-void func_01B00CF8(P8Task *a0);
-void func_01B00DD0(void *a0, u8 a1);
+void gatling_gun_shell_draw_init(void);
+void gatling_gun_packet_reset_task(P8Task *task);
+void gatling_gun_fire_start_task(P8Task *a0);
+void gatling_gun_wait_end_task(P8Task *a0);
+void gatling_gun_shell_draw(void *a0, u8 a1);
 Particle9313 *func_01B00E98(void);
-void func_01B00ED0(P8Task *a0);
-void func_01B01140(P8Task *task);
-void func_01B015D0(P8Task *a0);
+void gatling_gun_shell_spawn_task(P8Task *a0);
+void gatling_gun_shell_update_task(P8Task *task);
+void gatling_gun_hit_spawner_task(P8Task *a0);
 
-int func_01B007A8(void)
+int gatling_gun_scene_init(void)
 {
     u8 *base = D_01B88B40;
     P8PppMgr *s0 = &D_01B06338;
@@ -103,7 +103,7 @@ int func_01B007A8(void)
     effect_screen_fade_gray_start(D_01B06240, 1.0f, 0.75f, 0x10, 0);
     effect_screen_fade_gray_start(D_01B06240 + 0x40, 0.75f, 1.0f, 0x10, 0xBD);
     effect_set_map_color_mod(1);
-    func_01B00988();
+    gatling_gun_shell_draw_init();
     for (i = 0x7F; i >= 0; i--) {
         D_01B06328[i].active = 0;
     }
@@ -111,17 +111,17 @@ int func_01B007A8(void)
     effect_sound_follower_start(D_01B062C0, &D_01B0B6E0, D_01B00338, 1);
     *(int *)(D_01B062C0 + 0x54) = -1;
     effect_motion_seq_init(-1, &D_01B05C88, D_01B00350);
-    t = effect_task_alloc(func_01B00A28);
+    t = effect_task_alloc(gatling_gun_packet_reset_task);
     t->group = 1;
     effect_task_enqueue(t);
-    t = effect_task_alloc(func_01B00A40);
+    t = effect_task_alloc(gatling_gun_fire_start_task);
     t->arg.value = 0x55;
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void func_01B00988(void)
+void gatling_gun_shell_draw_init(void)
 {
     OverlayDraw *p = &D_01B061D0;
 
@@ -152,12 +152,12 @@ void func_01B00988(void)
     mdcRequest(p)->x48 = 0;
 }
 
-void func_01B00A28(P8Task *task)
+void gatling_gun_packet_reset_task(P8Task *task)
 {
     D_01B06330 = D_01B0632C;
 }
 
-void func_01B00A40(P8Task *a0)
+void gatling_gun_fire_start_task(P8Task *a0)
 {
     P8PppMgr *s0;
     float ang;
@@ -205,21 +205,21 @@ void func_01B00A40(P8Task *a0)
     D_01B06170.wait = func_002EFD78() % 7;
     D_01B06170.count = 8;
 
-    t = effect_task_alloc(func_01B015D0);
+    t = effect_task_alloc(gatling_gun_hit_spawner_task);
     t->arg.work = &D_01B06170;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(func_01B00ED0);
+    t = effect_task_alloc(gatling_gun_shell_spawn_task);
     t->arg.value = 0x68;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(func_01B01140);
+    t = effect_task_alloc(gatling_gun_shell_update_task);
     effect_task_enqueue(t);
 
-    a0->top->fn = func_01B00CF8;
+    a0->top->fn = gatling_gun_wait_end_task;
 }
 
-void func_01B00CF8(P8Task *a0)
+void gatling_gun_wait_end_task(P8Task *a0)
 {
     int r0 = effect_motion_seq_update(&D_01B05C88);
     int r1 = particle_mgr_update(&D_01B06338, D_01B0637C);
@@ -234,7 +234,7 @@ void func_01B00CF8(P8Task *a0)
     }
 }
 
-void func_01B00DD0(void *a0, u8 a1)
+void gatling_gun_shell_draw(void *a0, u8 a1)
 {
     float m0[16];
     float m1[16];
@@ -266,7 +266,7 @@ Particle9313 *func_01B00E98(void)
     return 0;
 }
 
-void func_01B00ED0(P8Task *a0)
+void gatling_gun_shell_spawn_task(P8Task *a0)
 {
     float m[16];
     float v[4];
@@ -343,7 +343,7 @@ static inline void wrap_angle(float *dst, float delta)
     *dst = r;
 }
 
-void func_01B01140(P8Task *task)
+void gatling_gun_shell_update_task(P8Task *task)
 {
     float base[16];
     float mat[16];
@@ -427,11 +427,11 @@ void func_01B01140(P8Task *task)
         sceVu0RotMatrixY(mat, mat, p->rot[1]);
         sceVu0RotMatrixZ(mat, mat, p->rot[2]);
         OVL_COPY_VEC_A3_IN3(mat3, p->pos, mat);
-        func_01B00DD0(mat, alpha);
+        gatling_gun_shell_draw(mat, alpha);
     }
 }
 
-void func_01B015D0(P8Task *a0)
+void gatling_gun_hit_spawner_task(P8Task *a0)
 {
     Spawner9313 *sp = a0->arg.work;
     s8 id;

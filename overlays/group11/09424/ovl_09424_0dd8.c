@@ -36,7 +36,7 @@ typedef struct {
     Work4E0 *p14;
 } TaskDD8;
 
-extern u8 D_01B012E8[];
+extern u8 desperado_blur_shake_reset[];
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern float vec3_distance(void *, void *);
@@ -44,7 +44,7 @@ extern float effect_target_get_ground_y(s32);
 extern void particle_projectile_start(void *, s32, float);
 extern void effect_task_free(void *);
 
-void ovl_09424_0dd8(TaskDD8 *a0)
+void desperado_shot_task(TaskDD8 *a0)
 {
     Vec4 v00;
     Vec4 v10;
@@ -66,7 +66,7 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     s4 = s5;
     particle_mgr_start(s2, s4, 1, 0, 0, 0, 0.1f);
     pD0 = &s4->vecD0;
-    func_01B01350(pD0);
+    desperado_get_muzzle_pos(pD0);
     {
         Vec4 *p10 = &v10;
         MMI_COPY_VEC_A3(p10, pD0);
@@ -95,7 +95,7 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     s0 = (s32)(vec3_distance(pD0, p360) / 6.0f);
     {
         float rate = (op_random_p(0.25f) + 0.75f) * 0.1f;
-        particle_mgr_start(s2, s4, 3, s0, 0, D_01B012E8, rate);
+        particle_mgr_start(s2, s4, 3, s0, 0, desperado_blur_shake_reset, rate);
     }
     MMI_COPY_VEC_A3(&s4->vecD0, &s5->vec360);
 

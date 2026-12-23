@@ -8,7 +8,7 @@
 
 extern ShapeParticle *simple_particle_pool_alloc(void);
 
-void ovl_09314_1578(P8Task *a0)
+void mana_beam_charge_sparks_task(P8Task *a0)
 {
     Vec4 v00;
     Vec4 v10;

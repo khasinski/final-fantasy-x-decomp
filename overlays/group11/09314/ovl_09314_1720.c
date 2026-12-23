@@ -26,8 +26,8 @@ typedef struct {
     s32 w04;
 } Pair8_09314_1720;
 
-extern u8 D_01B01578[];
-extern u8 D_01B01368[];
+extern u8 mana_beam_charge_sparks_task[];
+extern u8 mana_beam_hit_sparks_task[];
 extern Pair8_09314_1720 D_01B085B0[];
 
 extern Node14 *effect_task_alloc(void *);
@@ -35,19 +35,19 @@ extern void effect_task_enqueue(void *);
 extern s32 effect_target_get_chr_id(s32);
 extern s32 effect_apply_damage(s32, s32);
 
-void ovl_09314_1720(ObjC4 *s0)
+void mana_beam_sync_caster_yaw(ObjC4 *s0)
 {
     s0->fC4 = effect_target_get_yaw(-1);
 }
 
-void ovl_09314_1750(Arg2C *s0)
+void mana_beam_start_charge_sparks(Arg2C *s0)
 {
-    Node14 *n = effect_task_alloc(D_01B01578);
+    Node14 *n = effect_task_alloc(mana_beam_charge_sparks_task);
     n->p14.i = s0->w2C;
     effect_task_enqueue(n);
 }
 
-void ovl_09314_1788(Arg2C *s2)
+void mana_beam_apply_hit(Arg2C *s2)
 {
     s32 s1 = s2->w2C;
     Pair8_09314_1720 *s0;
@@ -60,12 +60,12 @@ void ovl_09314_1788(Arg2C *s2)
     }
     s0->w00 = s1;
     s0->w04 = s2->w30;
-    n = effect_task_alloc(D_01B01368);
+    n = effect_task_alloc(mana_beam_hit_sparks_task);
     n->p14.p = s0;
     effect_task_enqueue(n);
 }
 
-void ovl_09314_1800(Arg2C *a0)
+void mana_beam_face_target(Arg2C *a0)
 {
     effect_caster_face_target(a0->w2C, a0->w30, a0->w34);
 }

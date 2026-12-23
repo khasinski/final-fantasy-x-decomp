@@ -19,12 +19,12 @@ extern Item81F0 D_01B081F0[];
 
 extern s32 effect_target_get_chr_id(s32);
 extern void effect_apply_damage(s32, s32);
-extern void func_01B01398(void *);
+extern void desperado_get_muzzle_mtx(void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 
-s32 ovl_09424_11a0(s32 a0);
+s32 desperado_is_target_in_arc(s32 a0);
 
-void ovl_09424_10d0(void)
+void desperado_hit_scan_task(void)
 {
     Item81F0 *s1 = D_01B081F0;
     s32 i;
@@ -33,7 +33,7 @@ void ovl_09424_10d0(void)
         if (s1->w00 > 0) {
             s1->w00--;
         } else if (s1->w08 == 0) {
-            if (ovl_09424_11a0(i) == 1) {
+            if (desperado_is_target_in_arc(i) == 1) {
                 s1->w08 = 1;
             }
         } else if (s1->w04 > 0) {
@@ -45,7 +45,7 @@ void ovl_09424_10d0(void)
     }
 }
 
-s32 ovl_09424_11a0(s32 a0)
+s32 desperado_is_target_in_arc(s32 a0)
 {
     float m00[16];
     Vec4 v40;
@@ -54,13 +54,13 @@ s32 ovl_09424_11a0(s32 a0)
     Vec4 v70;
     double d;
 
-    func_01B01398(m00);
+    desperado_get_muzzle_mtx(m00);
     v50.x = 0.0f;
     v50.y = 0.0f;
     v50.z = -1000.0f;
     v50.w = 1.0f;
     sceVu0ApplyMatrix(&v50, m00, &v50);
-    func_01B01350(&v40);
+    desperado_get_muzzle_pos(&v40);
     vec3_dir_to_pitch_yaw(&v60, &v40, &v50);
     effect_target_get_pos(a0, &v50, 0);
     vec3_dir_to_pitch_yaw(&v70, &v40, &v50);

@@ -5041,3 +5041,30 @@ overlays/group11/09528/ovl_09528_scene0.c	func_01B00AE8	salvage_light_part1_upda
 overlays/group11/09528/ovl_09528_scene0.c	func_01B00BD8	salvage_light_part1_end	Disposes point light and frees Salvage Ship Bright Light part 1 objects.
 overlays/group11/09528/ovl_09528_scene0.c	func_01B00C30	salvage_light_init	Event Salvage Ship Bright Light overlay init (OEF2, PPP, ring, PC2 5).
 overlays/group11/09702/ovl_09702_scene.c	func_01B00B90	sins0300_pyreflies_update	Main frame update for Event Sins0300 Pyreflies (func_01B01158_09299.inc.c).
+overlays/group11/09424/ovl_09424_0a50.c	ovl_09424_0a50	desperado_scene_init	Desperado (605E) scene init setting up particle mgr, motion seqs, blur/shake, and tasks.
+overlays/group11/09424/ovl_09424_0d10.c	ovl_09424_0d10	desperado_main_task	Steps Desperado motion sequences and particles, clearing blur/shake on completion.
+overlays/group11/09424/ovl_09424_0dd8.c	ovl_09424_0dd8	desperado_shot_task	Fires timed Desperado gun burst particle aimed from muzzle toward target.
+overlays/group11/09424/ovl_09424_10d0.c	ovl_09424_10d0	desperado_hit_scan_task	Polls targets against muzzle sweep arc and applies delayed damage.
+overlays/group11/09424/ovl_09424_10d0.c	ovl_09424_11a0	desperado_is_target_in_arc	Checks whether target yaw lies within 0.628 rad of caster muzzle bone aim vector.
+overlays/group11/09424/ovl_09424_12b0.c	ovl_09424_12b0	desperado_muzzle_attach_cb	Copies caster muzzle bone matrix and world position into particle emitter.
+overlays/group11/09424/ovl_09424_12b0.c	ovl_09424_12e8	desperado_blur_shake_reset	Initializes Desperado screen blur and camera shake track parameters.
+overlays/group11/09424/ovl_09424_12b0.c	ovl_09424_1350	desperado_get_muzzle_pos	Computes world position at offset (500, 0, 0) from caster bone 6.
+overlays/group11/09424/ovl_09424_12b0.c	ovl_09424_1398	desperado_get_muzzle_mtx	Builds caster bone 6 unscaled matrix rotated -pi/2 around Y.
+overlays/group11/09313/ovl_09313.c	func_01B007A8	gatling_gun_scene_init	Gatling Gun (6022) scene init: initializes particle mgr, fades, motion seq, and tasks.
+overlays/group11/09313/ovl_09313.c	func_01B00988	gatling_gun_shell_draw_init	Initializes OverlayDraw request template for ejected Gatling Gun shell casings.
+overlays/group11/09313/ovl_09313.c	func_01B00A28	gatling_gun_packet_reset_task	Resets per-frame shell casing draw packet cursor.
+overlays/group11/09313/ovl_09313.c	func_01B00A40	gatling_gun_fire_start_task	Waits windup countdown then starts muzzle flashes, shell spawner, and hit spawner.
+overlays/group11/09313/ovl_09313.c	func_01B00CF8	gatling_gun_wait_end_task	Waits for motion and particles to finish, ends target motions, and terminates.
+overlays/group11/09313/ovl_09313.c	func_01B00DD0	gatling_gun_shell_draw	Renders single Gatling Gun shell casing OMD model with given transform and alpha.
+overlays/group11/09313/ovl_09313.c	func_01B00ED0	gatling_gun_shell_spawn_task	Spawns tumbling ballistic shell casing particles with random velocity and spin.
+overlays/group11/09313/ovl_09313.c	func_01B01140	gatling_gun_shell_update_task	Integrates shell casing physics/bounces and draws active casings.
+overlays/group11/09313/ovl_09313.c	func_01B015D0	gatling_gun_hit_spawner_task	Sequentially spawns Gatling Gun impact sparks and applies damage on targets.
+overlays/group11/09314/ovl_09314_0dd8.c	ovl_09314_0dd8	mana_beam_scene_init	Mana Beam (6021) scene init: sorts targets, initializes particle mgr/pool, script, and tasks.
+overlays/group11/09314/ovl_09314_1140.c	ovl_09314_1140	mana_beam_select_script	Selects Mana Beam effect script variant based on target count and angular spread.
+overlays/group11/09314/ovl_09314_12c8.c	ovl_09314_12c8	mana_beam_main_task	Steps Mana Beam motion, script, and particles, then schedules delayed termination.
+overlays/group11/09314/ovl_09314_1368.c	ovl_09314_1368	mana_beam_hit_sparks_task	Emits directional impact spark particles behind hit target.
+overlays/group11/09314/ovl_09314_1578.c	ovl_09314_1578	mana_beam_charge_sparks_task	Emits 6 charge-up shape particles per frame around caster.
+overlays/group11/09314/ovl_09314_1720.c	ovl_09314_1720	mana_beam_sync_caster_yaw	Copies caster yaw into Mana Beam emitter orientation.
+overlays/group11/09314/ovl_09314_1720.c	ovl_09314_1750	mana_beam_start_charge_sparks	Enqueues mana_beam_charge_sparks_task with script-specified duration.
+overlays/group11/09314/ovl_09314_1720.c	ovl_09314_1788	mana_beam_apply_hit	Applies Mana Beam damage to target and spawns directional hit sparks task.
+overlays/group11/09314/ovl_09314_1720.c	ovl_09314_1800	mana_beam_face_target	Script callback forwarding to effect_caster_face_target.

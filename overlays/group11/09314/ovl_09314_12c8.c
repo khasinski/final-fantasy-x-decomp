@@ -12,7 +12,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern s32 effect_script_run(EffectScript *);
 extern s32 particle_mgr_update(void *, void *);
 
-void ovl_09314_12c8(P8Task *s2)
+void mana_beam_main_task(P8Task *s2)
 {
     s32 s0 = effect_motion_seq_update(&D_01B08468);
     s32 s1 = effect_script_run(&D_01B08408);

@@ -27,7 +27,7 @@ typedef struct {
 
 extern Part7C40 *simple_particle_pool_alloc(void);
 
-void ovl_09314_1368(Task1368 *a0)
+void mana_beam_hit_sparks_task(Task1368 *a0)
 {
     Vec4 v00;
     Vec4 v10;

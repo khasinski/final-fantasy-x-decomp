@@ -25,17 +25,17 @@ extern Obj8270 D_01B08270;
 extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern void effect_target_get_bone_mtx_unscaled(s32, s32, void *);
 
-void ovl_09424_1350(void *a0);
-void ovl_09424_1398(void *a0);
+void desperado_get_muzzle_pos(void *a0);
+void desperado_get_muzzle_mtx(void *a0);
 
-void ovl_09424_12b0(u8 *a0)
+void desperado_muzzle_attach_cb(u8 *a0)
 {
-    ovl_09424_1398(a0 + 0x80);
-    ovl_09424_1350(a0 + 0xD0);
+    desperado_get_muzzle_mtx(a0 + 0x80);
+    desperado_get_muzzle_pos(a0 + 0xD0);
     a0[0x126] = 2;
 }
 
-void ovl_09424_12e8(void)
+void desperado_blur_shake_reset(void)
 {
     Obj8250 *o1 = &D_01B08250;
     s32 c16 = 16;
@@ -63,7 +63,7 @@ void *ovl_09424_1330(void)
     return MsGetChrHandle(20);
 }
 
-void ovl_09424_1350(void *a0)
+void desperado_get_muzzle_pos(void *a0)
 {
     Vec4 v;
 
@@ -74,7 +74,7 @@ void ovl_09424_1350(void *a0)
     effect_target_get_bone_pos(-1, 6, &v, a0);
 }
 
-void ovl_09424_1398(void *a0)
+void desperado_get_muzzle_mtx(void *a0)
 {
     float m0[16];
     float m1[16];
