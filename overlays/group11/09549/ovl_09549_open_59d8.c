@@ -24,10 +24,10 @@ extern u8 D_01B48760;
 extern void func_01B05400(void *, void *, void *);
 extern int func_01B063F0(char *, ...);
 extern void func_01B06420(char *, ...);
-extern void func_01B06998(void *, void *, int);
-extern void func_01B06A10(void *);
-extern void *func_01B06BA8(void *, void *, void *, float);
-extern void func_01B06C80(void *, int, float, float);
+extern void anim_particle_pool_init(void *, void *, int);
+extern void anim_particle_pool_update(void *);
+extern void *anim_particle_pool_draw(void *, void *, void *, float);
+extern void anim_particle_pool_set_forces(void *, int, float, float);
 extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 struct Vec4;
@@ -41,8 +41,8 @@ void func_01B059D8(void)
     func_002EF0D0(&D_01B00600, 0, 0x30);
     D_01B00600.draw.flags = 0x80;
     D_01B00600.draw.color.word = 0x80808080;
-    func_01B06998(&D_01B05130, &D_01B00630, 100);
-    func_01B06C80(&D_01B05130, 0, 0.100000001f, 0.0f);
+    anim_particle_pool_init(&D_01B05130, &D_01B00630, 100);
+    anim_particle_pool_set_forces(&D_01B05130, 0, 0.100000001f, 0.0f);
 }
 
 void func_01B05A88(void)
@@ -56,8 +56,8 @@ void func_01B05A88(void)
     func_01B05400(&D_01B05130, D_01B005F0, pos);
     func_01B05400(&D_01B05130, D_01B005F0, pos);
     func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B06A10(&D_01B05130);
-    D_01B004B0 = func_01B06BA8(&D_01B05130, &D_01B00600, D_01B004B0, 0.0f);
+    anim_particle_pool_update(&D_01B05130);
+    D_01B004B0 = anim_particle_pool_draw(&D_01B05130, &D_01B00600, D_01B004B0, 0.0f);
 }
 
 int func_01B05B60(void *a0)
@@ -84,7 +84,7 @@ int func_01B05B60(void *a0)
     func_002EF0D0(&D_01B00600, 0, 0x30);
     D_01B00600.draw.flags = 0x80;
     D_01B00600.draw.color.word = 0x80808080;
-    func_01B06998(&D_01B05130, &D_01B00630, 100);
-    func_01B06C80(&D_01B05130, 0, 0.100000001f, 0.0f);
+    anim_particle_pool_init(&D_01B05130, &D_01B00630, 100);
+    anim_particle_pool_set_forces(&D_01B05130, 0, 0.100000001f, 0.0f);
     return 1;
 }

@@ -53,7 +53,7 @@ extern char D_01B1B018[];
 extern char D_01B1B030[];
 extern char D_01B1B048[];
 
-SpawnParticle_09521 *func_01B1AA88(void *, void *);
+SpawnParticle_09521 *anim_particle_pool_alloc(void *, void *);
 int func_01B1A348(char *, ...);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct SceneVector_09521_main0 *in, struct SceneVector_09521_main0 *out);
@@ -65,7 +65,7 @@ int func_01B187B8(void)
 
 void func_01B187C0(void *a0, void *a1, float *a2)
 {
-    SpawnParticle_09521 *p = func_01B1AA88(a0, a1);
+    SpawnParticle_09521 *p = anim_particle_pool_alloc(a0, a1);
 
     if (p == 0) {
         return;
@@ -84,7 +84,7 @@ void func_01B187C0(void *a0, void *a1, float *a2)
 void func_01B18968(void *a0, void *a1, float *a2)
 {
     float v[4];
-    SpawnParticle_09521 *p = func_01B1AA88(a0, a1);
+    SpawnParticle_09521 *p = anim_particle_pool_alloc(a0, a1);
     float r;
 
     if (p == 0) {

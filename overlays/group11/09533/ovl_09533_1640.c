@@ -15,7 +15,7 @@ int func_01B01640(void)
 {
     func_01B02BC0(D_01B037C8);
     D_01B00CB0 = op_oef2_a_get(D_01B006C4, 4, 0);
-    func_01B03150(&D_01B00CC0, D_01B00CB8, 100);
-    func_01B03438(&D_01B00CC0, 0, 0.0f, 0.0f);
+    anim_particle_pool_init(&D_01B00CC0, D_01B00CB8, 100);
+    anim_particle_pool_set_forces(&D_01B00CC0, 0, 0.0f, 0.0f);
     return 1;
 }

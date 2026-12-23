@@ -51,10 +51,10 @@ int func_01B016C0(PtPool_09533_16c0 *pool)
             obj->f84 = D_01B00660[16 - obj->w34];
         }
     }
-    func_01B031C8(pool);
+    anim_particle_pool_update(pool);
     {
         int prev = D_01B006B8;
-        D_01B006B8 = func_01B03360(pool, &D_01B00C80, prev, 0.0f);
+        D_01B006B8 = anim_particle_pool_draw(pool, &D_01B00C80, prev, 0.0f);
     }
     return 1;
 }

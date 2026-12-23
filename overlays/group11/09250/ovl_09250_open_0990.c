@@ -28,12 +28,12 @@ extern char D_01B02AB0[];
 
 extern int func_01B01E48(char *, ...);
 extern void func_01B01E78(char *, ...);
-extern void func_01B023E0(void *, void *, int);
-extern void func_01B02458(void *);
-extern AnimatedParticle *func_01B02590(void *, void *);
-extern void *func_01B025F0(void *, void *, void *, float);
-extern void func_01B026C8(void *, int, float, float);
-extern int func_01B02730(void *);
+extern void anim_particle_pool_init(void *, void *, int);
+extern void anim_particle_pool_update(void *);
+extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
+extern void *anim_particle_pool_draw(void *, void *, void *, float);
+extern void anim_particle_pool_set_forces(void *, int, float, float);
+extern int anim_particle_pool_count_active(void *);
 struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -42,7 +42,7 @@ void func_01B00990(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
-    p = func_01B02590(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         func_01B01E48(D_01B02A50);
         return;
@@ -67,7 +67,7 @@ void func_01B00C20(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
-    p = func_01B02590(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         func_01B01E48(D_01B02A50);
         return;
@@ -92,8 +92,8 @@ int func_01B00E98(void)
     func_002EF0D0(&D_01B007A0, 0, 0x30);
     D_01B007A0.draw.color.word = 0x80808080;
     D_01B007A0.draw.flags = 0x80;
-    func_01B023E0(&D_01B007E0, D_01B007D0, 500);
-    func_01B026C8(&D_01B007E0, 0, 0.0f, 0.0f);
+    anim_particle_pool_init(&D_01B007E0, D_01B007D0, 500);
+    anim_particle_pool_set_forces(&D_01B007E0, 0, 0.0f, 0.0f);
     return 1;
 }
 
@@ -117,14 +117,14 @@ int func_01B00F60(void)
             func_01B00990(&D_01B007E0, D_01B00790, pos);
         }
     }
-    func_01B02458(&D_01B007E0);
-    D_01B00870 = func_01B02730(&D_01B007E0);
-    D_01B0054C = func_01B025F0(&D_01B007E0, &D_01B007A0, D_01B0054C, 0.0f);
+    anim_particle_pool_update(&D_01B007E0);
+    D_01B00870 = anim_particle_pool_count_active(&D_01B007E0);
+    D_01B0054C = anim_particle_pool_draw(&D_01B007E0, &D_01B007A0, D_01B0054C, 0.0f);
     if ((u8 *)D_01B0054C >= (u8 *)D_01B00548 + 0x80000) {
         func_01B01E78(D_01B02A78);
     }
     func_002DA610(0, 0);
-    return func_01B02730(&D_01B007E0) != 0;
+    return anim_particle_pool_count_active(&D_01B007E0) != 0;
 }
 
 int func_01B010C8(void)

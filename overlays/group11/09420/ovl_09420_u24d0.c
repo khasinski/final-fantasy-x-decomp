@@ -49,17 +49,17 @@ extern char D_01B045C8[];
 
 int func_01B03858(char *, ...);
 void func_01B03888(char *, ...);
-void func_01B03DE8(void *, void *, int);
-void func_01B03E60(void *);
-SpawnParticle_09420_u24d0 *func_01B03F98(void *, void *);
-void *func_01B03FF8(void *, void *, void *, float);
-void func_01B040D0(void *, int, float, float);
+void anim_particle_pool_init(void *, void *, int);
+void anim_particle_pool_update(void *);
+SpawnParticle_09420_u24d0 *anim_particle_pool_alloc(void *, void *);
+void *anim_particle_pool_draw(void *, void *, void *, float);
+void anim_particle_pool_set_forces(void *, int, float, float);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 SpawnParticle_09420_u24d0 *func_01B024D0(void *a0, void *a1, float *a2)
 {
-    SpawnParticle_09420_u24d0 *p = func_01B03F98(a0, a1);
+    SpawnParticle_09420_u24d0 *p = anim_particle_pool_alloc(a0, a1);
 
     if (p == 0) {
         func_01B03858(D_01B04580);
@@ -83,8 +83,8 @@ int func_01B026D8(void)
 {
     func_01B03858(D_01B04590);
     D_01B01164 = (u8 *)op_oef2_a_get(D_01B00874, 4, 0);
-    func_01B03DE8(&D_01B011E0, D_01B0116C, 100);
-    func_01B040D0(&D_01B011E0, 0, 0.0f, 0.0f);
+    anim_particle_pool_init(&D_01B011E0, D_01B0116C, 100);
+    anim_particle_pool_set_forces(&D_01B011E0, 0, 0.0f, 0.0f);
     return 1;
 }
 
@@ -114,10 +114,10 @@ int func_01B02758(PPool_09420 *pool)
             p->f84 = (float)((double)D_01B007D0[0x20 - p->w34] * 0.0390625);
         }
     }
-    func_01B03E60(pool);
+    anim_particle_pool_update(pool);
     {
         void *tmp = D_01B00868;
-        D_01B00868 = func_01B03FF8(pool, D_01B01130, tmp, 0.0f);
+        D_01B00868 = anim_particle_pool_draw(pool, D_01B01130, tmp, 0.0f);
     }
     return 1;
 }
@@ -126,8 +126,8 @@ int func_01B02978(void)
 {
     func_01B03858(D_01B045B0);
     D_01B01164 = (u8 *)op_oef2_a_get(D_01B00874, 4, 0);
-    func_01B03DE8(&D_01B01170, D_01B01168, 100);
-    func_01B040D0(&D_01B01170, 0, 0.0f, 0.0f);
+    anim_particle_pool_init(&D_01B01170, D_01B01168, 100);
+    anim_particle_pool_set_forces(&D_01B01170, 0, 0.0f, 0.0f);
     return 1;
 }
 
@@ -153,10 +153,10 @@ int func_01B029F8(PPool_09420 *pool)
             }
         }
     }
-    func_01B03E60(pool);
+    anim_particle_pool_update(pool);
     {
         void *tmp = D_01B00868;
-        D_01B00868 = func_01B03FF8(pool, D_01B01130, tmp, 100.0f);
+        D_01B00868 = anim_particle_pool_draw(pool, D_01B01130, tmp, 100.0f);
     }
     return 1;
 }

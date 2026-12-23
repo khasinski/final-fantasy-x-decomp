@@ -17,8 +17,8 @@ extern PPool_09521_main3 D_01B18100[2];
 extern char D_01B1B108[];
 
 int func_01B1A348(char *, ...);
-void func_01B1A950(void *);
-void *func_01B1AAE8(void *, void *, void *, float);
+void anim_particle_pool_update(void *);
+void *anim_particle_pool_draw(void *, void *, void *, float);
 int timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
 
@@ -73,8 +73,8 @@ int func_01B1A0D8(void)
         return 1;
     }
     for (i = 0; i < 2; i++) {
-        func_01B1A950(&D_01B18100[i]);
-        D_01B00500 = func_01B1AAE8(&D_01B18100[i], D_01B009D0, D_01B00500, 0.0f);
+        anim_particle_pool_update(&D_01B18100[i]);
+        D_01B00500 = anim_particle_pool_draw(&D_01B18100[i], D_01B009D0, D_01B00500, 0.0f);
     }
     D_01B181E8++;
     return 1;

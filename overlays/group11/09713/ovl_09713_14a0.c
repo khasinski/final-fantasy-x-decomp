@@ -20,13 +20,13 @@ extern float D_528;
 extern float D_530;
 extern char D_STR[];
 extern int func_DBG(char *, ...);
-extern PartItem_09713_14a0 *func_ALLOC(void *, void *);
+extern PartItem_09713_14a0 *anim_particle_pool_alloc(void *, void *);
 
 void func_01B014A0(void *a0, void *a1, float *a2)
 {
     PartItem_09713_14a0 *p;
 
-    p = func_ALLOC(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         func_DBG(D_STR);
         return;

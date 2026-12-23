@@ -15,11 +15,11 @@ extern char D_01B028E0[];
 extern char D_01B028F8[];
 
 extern int func_01B01CA8(char *, ...);
-extern void func_01B02238(void *, void *, int);
-extern void func_01B022B0(void *);
-extern AnimatedParticle *func_01B023E8(void *, void *);
-extern void *func_01B02448(void *, void *, void *, float);
-extern void func_01B02520(void *, int, float, float);
+extern void anim_particle_pool_init(void *, void *, int);
+extern void anim_particle_pool_update(void *);
+extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
+extern void *anim_particle_pool_draw(void *, void *, void *, float);
+extern void anim_particle_pool_set_forces(void *, int, float, float);
 struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -28,7 +28,7 @@ void func_01B00E68(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
-    p = func_01B023E8(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         func_01B01CA8(D_01B028C8);
         return;
@@ -60,8 +60,8 @@ int func_01B01110(void)
 {
     func_01B01CA8(D_01B028E0, D_01B00594);
     D_01B00C00 = op_oef2_a_get(D_01B00598, 4, 0);
-    func_01B02238(&D_01B00C50, D_01B00C40, 1000);
-    func_01B02520(&D_01B00C50, 0, 0.0250000004f, 0.0f);
+    anim_particle_pool_init(&D_01B00C50, D_01B00C40, 1000);
+    anim_particle_pool_set_forces(&D_01B00C50, 0, 0.0250000004f, 0.0f);
     return 1;
 }
 
@@ -76,9 +76,9 @@ int func_01B01198(void)
             item->anim.alpha = D_01B004F0[0x20 - item->remaining] * 0.5f;
         }
     }
-    func_01B022B0(&D_01B00C50);
+    anim_particle_pool_update(&D_01B00C50);
     tmp = D_01B005A8;
-    D_01B005A8 = func_01B02448(&D_01B00C50, &D_01B00C10, tmp, 0.0f);
+    D_01B005A8 = anim_particle_pool_draw(&D_01B00C50, &D_01B00C10, tmp, 0.0f);
     return 1;
 }
 

@@ -20,17 +20,17 @@ extern char D_01B01FB0[];
 
 
 extern int func_01B01380(char *, ...);
-extern void func_01B01910(void *, void *, int);
-extern void func_01B01988(void *);
-extern AnimatedParticle *func_01B01AC0(void *, void *);
-extern void *func_01B01B20(void *, void *, void *, float);
-extern void func_01B01BF8(void *, int, float, float);
+extern void anim_particle_pool_init(void *, void *, int);
+extern void anim_particle_pool_update(void *);
+extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
+extern void *anim_particle_pool_draw(void *, void *, void *, float);
+extern void anim_particle_pool_set_forces(void *, int, float, float);
 
 void func_01B009B8(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
-    p = func_01B01AC0(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         func_01B01380(D_01B01F70);
         return;
@@ -50,8 +50,8 @@ int func_01B00B48(void)
     func_002EF0D0(&D_01B00900, 0, 0x30);
     D_01B00900.draw.color.word = 0x80808080;
     D_01B00900.draw.flags = 0x80;
-    func_01B01910(&D_01B00940, D_01B00930, 1000);
-    func_01B01BF8(&D_01B00940, 0, 0.0f, 0.0f);
+    anim_particle_pool_init(&D_01B00940, D_01B00930, 1000);
+    anim_particle_pool_set_forces(&D_01B00940, 0, 0.0f, 0.0f);
     return 1;
 }
 
@@ -74,8 +74,8 @@ int func_01B00BF8(void)
             item->anim.alpha = D_01B004A0[0x10 - item->remaining];
         }
     }
-    func_01B01988(&D_01B00940);
-    D_01B00518 = func_01B01B20(&D_01B00940, &D_01B00900, D_01B00518, 0.0f);
+    anim_particle_pool_update(&D_01B00940);
+    D_01B00518 = anim_particle_pool_draw(&D_01B00940, &D_01B00900, D_01B00518, 0.0f);
     return 1;
 }
 

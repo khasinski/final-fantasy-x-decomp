@@ -21,13 +21,13 @@ extern float D_01B00848;
 extern char D_01B049E8[];
 
 extern int func_01B027D8(char *, ...);
-extern PartItem_09713_1218 *func_01B02F30(void *, void *);
+extern PartItem_09713_1218 *anim_particle_pool_alloc(void *, void *);
 
 void func_01B01218(void *a0, void *a1, float *a2)
 {
     PartItem_09713_1218 *p;
 
-    p = func_01B02F30(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         func_01B027D8(D_01B049E8);
         return;

@@ -26,11 +26,11 @@ extern char D_01B02B08[];
 
 
 extern int func_01B01EB0(char *, ...);
-extern void func_01B02440(void *, void *, int);
-extern void func_01B024B8(void *);
-extern AnimatedParticle *func_01B025F0(void *, void *);
-extern void *func_01B02650(void *, void *, void *, float);
-extern void func_01B02728(void *, float, float, int);
+extern void anim_particle_pool_init(void *, void *, int);
+extern void anim_particle_pool_update(void *);
+extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
+extern void *anim_particle_pool_draw(void *, void *, void *, float);
+extern void anim_particle_pool_set_forces(void *, float, float, int);
 struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -39,7 +39,7 @@ void func_01B00E00(void *a0, void *a1, float *a2, int a3)
 {
     AnimatedParticle *p;
 
-    p = func_01B025F0(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         func_01B01EB0(D_01B02AC8);
         return;
@@ -86,8 +86,8 @@ void func_01B00FC8(void)
         sp->draw.flags = 0x80;
     }
     for (i = 0; i < 2; i++) {
-        func_01B02440(&D_01B00AE0[i], D_01B00AD0[i], 500);
-        func_01B02728(&D_01B00AE0[i], 0.0f, 0.0f, 0);
+        anim_particle_pool_init(&D_01B00AE0[i], D_01B00AD0[i], 500);
+        anim_particle_pool_set_forces(&D_01B00AE0[i], 0.0f, 0.0f, 0);
     }
 }
 
@@ -108,8 +108,8 @@ int func_01B01100(void)
         }
     }
     for (i = 0; i < 2; i++) {
-        func_01B024B8(&D_01B00AE0[i]);
-        D_01B0046C = func_01B02650(&D_01B00AE0[i], &D_01B00A70[i], D_01B0046C, 0.0f);
+        anim_particle_pool_update(&D_01B00AE0[i]);
+        D_01B0046C = anim_particle_pool_draw(&D_01B00AE0[i], &D_01B00A70[i], D_01B0046C, 0.0f);
     }
     return 1;
 }

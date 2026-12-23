@@ -3,12 +3,12 @@
 #define ANIM_PART_POOL_EXT_RESET_ONE anim_particle_reset
 #define ANIM_PART_POOL_EXT_STEP_ONE particle_anim_step
 
-#define ANIM_PART_POOL_FN_SET_ALPHA func_01B1A8D0
-#define ANIM_PART_POOL_FN_INIT func_01B1A8D8
-#define ANIM_PART_POOL_FN_UPDATE func_01B1A950
-#define ANIM_PART_POOL_FN_ALLOC func_01B1AA88
-#define ANIM_PART_POOL_FN_DRAW func_01B1AAE8
-#define ANIM_PART_POOL_FN_SET_FORCES func_01B1ABC0
-#define ANIM_PART_POOL_FN_COUNT_ACTIVE func_01B1AC28
+#define ANIM_PART_POOL_FN_SET_ALPHA anim_particle_set_alpha
+#define ANIM_PART_POOL_FN_INIT anim_particle_pool_init
+#define ANIM_PART_POOL_FN_UPDATE anim_particle_pool_update
+#define ANIM_PART_POOL_FN_ALLOC anim_particle_pool_alloc
+#define ANIM_PART_POOL_FN_DRAW anim_particle_pool_draw
+#define ANIM_PART_POOL_FN_SET_FORCES anim_particle_pool_set_forces
+#define ANIM_PART_POOL_FN_COUNT_ACTIVE anim_particle_pool_count_active
 
 #include "../../animated_particle_pool.inc.c"

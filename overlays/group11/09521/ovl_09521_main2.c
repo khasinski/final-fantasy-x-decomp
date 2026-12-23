@@ -56,8 +56,8 @@ extern u8 D_01B5E7D0[];
 void func_01B18968(void *, void *, float *);
 int func_01B1A348(char *, ...);
 void func_01B1A378(char *);
-void func_01B1A8D8(void *, void *, int);
-void func_01B1ABC0(void *, int, float, float);
+void anim_particle_pool_init(void *, void *, int);
+void anim_particle_pool_set_forces(void *, int, float, float);
 void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -110,9 +110,9 @@ int func_01B19CD0(int a0)
     D_01B009D0.u.s.h02 = 0x80;
     D_01B009D0.u.s.w04 = 0x80808080;
     for (i = 0; i < 2; i++) {
-        func_01B1A8D8(&D_01B18100[i], &D_01B00A00[i], 0xFA);
-        func_01B1ABC0(&D_01B18100[i], 0, 0.1f, 0.0f);
+        anim_particle_pool_init(&D_01B18100[i], &D_01B00A00[i], 0xFA);
+        anim_particle_pool_set_forces(&D_01B18100[i], 0, 0.1f, 0.0f);
     }
-    func_01B1ABC0(&D_01B18100[1], 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(&D_01B18100[1], 0, 0.0f, 0.0f);
     return 1;
 }

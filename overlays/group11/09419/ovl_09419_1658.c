@@ -19,11 +19,11 @@ typedef struct {
 extern char D_01B04028[];
 
 extern int func_01B03408(char *, ...);
-extern PtObj_09419 *func_01B03B48(void *, void *);
+extern PtObj_09419 *anim_particle_pool_alloc(void *, void *);
 
 PtObj_09419 *func_01B01658(void *pool, void *tex, float *pos)
 {
-    PtObj_09419 *p = func_01B03B48(pool, tex);
+    PtObj_09419 *p = anim_particle_pool_alloc(pool, tex);
     if (p == 0) {
         func_01B03408(D_01B04028);
         return 0;
@@ -47,7 +47,7 @@ PtObj_09419 *func_01B01658(void *pool, void *tex, float *pos)
 
 PtObj_09419 *func_01B018D0(void *pool, void *tex, float *pos)
 {
-    PtObj_09419 *p = func_01B03B48(pool, tex);
+    PtObj_09419 *p = anim_particle_pool_alloc(pool, tex);
     if (p == 0) {
         func_01B03408(D_01B04028);
         return 0;

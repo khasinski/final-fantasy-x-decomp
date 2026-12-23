@@ -27,8 +27,8 @@ extern char D_01B04078[];
 
 extern void func_01B01658(void *, void *, float *);
 extern void func_01B018D0(void *, void *, float *);
-extern void func_01B03A10(void *);
-extern int func_01B03BA8(void *, void *, int, float);
+extern void anim_particle_pool_update(void *);
+extern int anim_particle_pool_draw(void *, void *, int, float);
 struct Chr;
 struct Vec4;
 
@@ -61,10 +61,10 @@ int func_01B01C68(PtPool_09419_1c68 *pool)
             }
         }
     }
-    func_01B03A10(pool);
+    anim_particle_pool_update(pool);
     {
         int prev = D_01B007D0;
-        D_01B007D0 = func_01B03BA8(pool, &D_01B00FA0, prev, 50.0f);
+        D_01B007D0 = anim_particle_pool_draw(pool, &D_01B00FA0, prev, 50.0f);
     }
     return AtelGetEffectFlag(2) == 0;
 }

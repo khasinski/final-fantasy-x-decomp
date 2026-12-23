@@ -94,11 +94,11 @@
       "func_01B01778": "0x01B01778",
       "func_01B02910": "0x01B02910",
       "func_01B02940": "0x01B02940",
-      "func_01B02EB8": "0x01B02EB8",
-      "func_01B02F30": "0x01B02F30",
-      "func_01B03068": "0x01B03068",
-      "func_01B030C8": "0x01B030C8",
-      "func_01B031A0": "0x01B031A0",
+      "anim_particle_pool_init": "0x01B02EB8",
+      "anim_particle_pool_update": "0x01B02F30",
+      "anim_particle_pool_alloc": "0x01B03068",
+      "anim_particle_pool_draw": "0x01B030C8",
+      "anim_particle_pool_set_forces": "0x01B031A0",
       "timed_effect_ring_update": "0x01B032F8"
     }
   },

@@ -17,7 +17,7 @@ extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
 extern int func_01B063F0(char *, ...);
-extern AnimatedParticle *func_01B06B48(void *, void *);
+extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 
 int func_01B053F8(void)
 {
@@ -28,7 +28,7 @@ void func_01B05400(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
-    p = func_01B06B48(a0, a1);
+    p = anim_particle_pool_alloc(a0, a1);
     if (p == 0) {
         return;
     }
