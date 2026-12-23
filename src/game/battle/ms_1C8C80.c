@@ -17,7 +17,6 @@ int MsInsertCommandCue(int id, BattleCommand *e, int n, int a, int b, int c, int
 int MsGetChrCursorFlag(int id);
 int MsGetChrDist(int id);
 
-extern const s8 _d_00576479 __asm__("g_FFXPcFlag");
 extern void MsBtlReadManage(void);
 extern int MsSEP3Dprocess(void);
 extern int MsResetNormalCalc(void);
@@ -50,7 +49,7 @@ void MsBattleProcess(void)
     int dbg;
 
     MsBtlReadManage();
-    dbg = _d_00576479;
+    dbg = g_FFXPcFlag;
     if (dbg == 1) {
         MsDebugCameraSleep((s8)D_003172F0.debugCameraSleepOn);
     }
@@ -114,7 +113,7 @@ void MsBattleProcess(void)
         if (TkCheckSoftWareReset() != 0 && MsCheckSoftResetOk() != 0) {
             D_003172F0.battleResult = 6;
         }
-        if (_d_00576479 == 1) {
+        if (g_FFXPcFlag == 1) {
             if ((pad & 0x800) && MsCheckSoftResetOk() != 0) {
                 D_003172F0.battlePhase = 1;
                 D_003172F0.battleResult = 5;

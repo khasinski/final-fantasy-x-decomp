@@ -801,7 +801,7 @@ void MsSetSaveParty(void) {
 
 void MsSetSaveOutParty(void) {
     SaveData *s = &g_SaveData;
-    u8 *d = s->party.reserve;
+    u8 *d = &s->party.members[3];
     int i;
 
     for (i = 0; i < 17; i++) {
@@ -1312,42 +1312,30 @@ int MsGetSaveCommand(int id, int cmd) {
     return r;
 }
 
-typedef struct {
-    u8 pad0[0x50];
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    s32 f5C;
-    u8 pad60[0x34];
-} PartySlotInfo;
-
-typedef struct {
-    u8 pad0[0x55CC];
-    PartySlotInfo slot[18];
-} SaveDataInfoView;
-
-extern SaveDataInfoView _sd_info_view __asm__("g_SaveData");
-
 int MsSaveAddInfoData(int id, int kind) {
-    register int ret __asm__("$4") = 0; /* DEBT(REG): the original keeps the result in a0 and moves id to a2 */
+    int ret = 0;
 
     if (id < 0x12 && (u8)g_BtlBattleType != 2) {
         switch (kind) {
         case 0:
-            ret = MsCheckRange(_sd_info_view.slot[id].f50 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f50 = ret;
+            ret = g_SaveData.slot[id].battles;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].battles = ret;
             break;
         case 1:
-            ret = MsCheckRange(_sd_info_view.slot[id].f54 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f54 = ret;
+            ret = g_SaveData.slot[id].kills;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].kills = ret;
             break;
         case 2:
-            ret = MsCheckRange(_sd_info_view.slot[id].f58 + 1, 0, 999999999);
-            _sd_info_view.slot[id].f58 = ret;
+            ret = g_SaveData.slot[id].knockouts;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].knockouts = ret;
             break;
         case 3:
-            ret = MsCheckRange(_sd_info_view.slot[id].f5C + 1, 0, 999999999);
-            _sd_info_view.slot[id].f5C = ret;
+            ret = g_SaveData.slot[id].overdriveFills;
+            ret = MsCheckRange(ret + 1, 0, 999999999);
+            g_SaveData.slot[id].overdriveFills = ret;
             break;
         }
     }

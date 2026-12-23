@@ -4,7 +4,6 @@
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
-#include "vu0.h"
 
 int MsMusicSync(int a)
 {
@@ -290,9 +289,6 @@ void MsInitBallSpline(s32 id) {
     MsGetChrInfo(0xD, c->targets, 0x10, g_BtlBallTargetOfs);
 }
 
-extern double D_0056F7E8;
-extern double D_0056F7F0;
-double fptodp(float);
 void MsMoveSplineSet(int v);
 void MsAddPoint(float *dst, float *a, float *b);
 void MsVectorNormal2(float *dst, float *a, float *b, float f);
@@ -300,7 +296,6 @@ void MsMiddlePoint(float *dst, float *a, float *b, float f1, float f2);
 struct Chr;
 
 void MsSetBallSpline(int id) {
-    register double _x __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */
     float pos[4];
     float tmp[4];
     float opt[4];
@@ -355,21 +350,12 @@ void MsSetBallSpline(int id) {
         MsMoveSplineRegist(2, 0, 0, chr->moveStartPos);
         t = 0.0f;
         dt = 1.3f;
-        for (i = 0; i < 7; ) {
-            int n;
-
+        for (i = 0; i < 7; i++) {
             t += dt;
             MsMiddlePoint(tmp, chr->moveStartPos, pos, t, 10.0f - t);
-            n = 7 - i;
-            i++;
-            tmp[1] += (chr->moveStartPos[1] - tmp[1]) * n * 0.03125f;
+            tmp[1] += (chr->moveStartPos[1] - tmp[1]) * (7 - i) * 0.03125f;
             MsMoveSplineRegist(2, 0, 0, tmp);
-            {
-                double _d;
-                _x = fptodp(dt);
-                MIPS_LD_CONST_AFTER(_d, D_0056F7E8, _x, 0.001);
-                dt = dptofp(dpsub(_x, _d));
-            }
+            dt -= 0.001;
         }
         MsMoveSplineRegist(2, 0, 0, pos);
         MsMoveSplineRegist(2, 0, 0, pos);
@@ -389,20 +375,14 @@ void MsSetBallSpline(int id) {
             y_off = 0.0f;
             vy = (float)(-(int)((u32)chr->moveFrames / 3) - 1);
             ay = -vy * 0.25f;
-            for (i = 0; i < 7; ) {
+            for (i = 0; i < 7; i++) {
                 t += dt;
                 y_off += vy;
-                i++;
                 MsMiddlePoint(tmp, chr->moveStartPos, opt, t, 10.0f - t);
                 vy += ay;
                 tmp[1] += y_off;
                 MsMoveSplineRegist(2, 0, 0, tmp);
-                {
-                    double _d;
-                    _x = fptodp(dt);
-                    MIPS_LD_CONST_AFTER(_d, D_0056F7F0, _x, 0.001);
-                    dt = dptofp(dpsub(_x, _d));
-                }
+                dt -= 0.001;
             }
             MsMoveSplineRegist(2, 0, 0, opt);
             MsMoveSplineRegist(2, 0, 0, opt);

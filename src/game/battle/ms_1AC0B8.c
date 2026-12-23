@@ -85,44 +85,33 @@ void MsMiddlePoint(float *dst, float *a, float *b, float weightA, float weightB)
     VU0_WEIGHTED_BLEND_XYZ(dst, a, b, weightA, weightB);
 }
 
-/* vf4 holds the displacement. Planar distances omit the Y component. */
-static __inline__ float vectorLength(int includeY)
-{
-    float result;
-    volatile float saved; /* DEBT(FAKE): Both reads of the stacked VU result occur in the original. */
-
-    if (includeY) {
-        result = ms_length_xyz();
-    } else {
-        result = ms_length_xz();
-    }
-    saved = result;
-    saved;
-    return saved;
-}
+/* Length of the displacement in vf4. Planar distances omit the Y component.
+   The original stores the length on the stack, loads it twice and ignores the first copy. gcc keeps such a load only for a
+   volatile variable, and makes both loads for one that is the value of a statement expression. */
+#define VECTOR_LENGTH(length) ({ volatile float len = (length); len; })
 
 float MsVectorLen(float *v)
 {
     VU0_LQC2(4, 0, v);
-    return vectorLength(1);
+    return VECTOR_LENGTH(ms_length_xyz());
 }
 
 float MsVectorLen2D(float *v)
 {
     VU0_LQC2(4, 0, v);
-    return vectorLength(0);
+    return VECTOR_LENGTH(ms_length_xz());
 }
 
 float MsPointLen2D(float *a, float *b)
 {
     MS_LOAD_DELTA_XZ(a, b);
-    return vectorLength(0);
+    return VECTOR_LENGTH(ms_length_xz());
 }
 
 float MsPointLen(float *a, float *b)
 {
     MS_LOAD_DELTA_XYZ(a, b);
-    return vectorLength(1);
+    return VECTOR_LENGTH(ms_length_xyz());
 }
 
 void MsAddPoint(float *dst, float *a, float *b)
@@ -237,6 +226,7 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
     float v[4];
     float len[4];
     float *plen = len;
+    float ratio;
     u32 exp;
 
     VU0_LQC2(6, 0, src);
@@ -246,17 +236,16 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
     ms_store_vector_lengths(v, plen);
 
     if (yaw != 0) {
-        register float ratio __asm__("$f20") = v[2] / v[0]; /* DEBT(REG): without it ratio2 shares the register of ratio */
-        float ratio2;
-        u32 mask = 0x7F800000;
+        float yawRatio;
+
+        ratio = yawRatio = v[2] / v[0];
         {
             union { float f; u32 u; } _u;
             _u.f = ratio;
             exp = _u.u;
         }
-        exp &= mask;
-        ratio2 = ratio;
-        if (exp == mask) {
+        exp &= 0x7F800000;
+        if (exp == 0x7F800000) {
             if ((double)v[2] >= 0.0) {
                 *yaw = 1.5707963705062866f;
             } else {
@@ -270,20 +259,19 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             }
         }
         if (*yaw < -62.83185577392578f || *yaw > 62.83185577392578f) {
-            printf(g_MsPolarErrorFmt, (double)*yaw, (double)v[2], (double)v[0], (double)ratio2, exp);
+            printf(g_MsPolarErrorFmt, (double)*yaw, (double)v[2], (double)v[0], (double)yawRatio, exp);
         }
     }
 
     if (pitch != 0) {
-        float ratio = v[1] / len[1];
-        u32 mask = 0x7F800000;
+        ratio = v[1] / len[1];
         {
             union { float f; u32 u; } _u;
             _u.f = ratio;
             exp = _u.u;
         }
-        exp &= mask;
-        if (exp == mask) {
+        exp &= 0x7F800000;
+        if (exp == 0x7F800000) {
             if ((double)v[1] >= 0.0) {
                 *pitch = 1.5707963705062866f;
             } else {

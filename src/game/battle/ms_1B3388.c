@@ -86,7 +86,7 @@ int MsBtlListFieldNum(int id) {
 
 int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *out) {
     BattleFormation *p = g_MsBtlFormationTable;
-    register u8 *base __asm__("$12") = (u8 *)p; /* DEBT(REG): retain the table base in t4 across formation selection */
+    u8 *base = (u8 *)p;
     int ret = 0;
     float *vptr = 0;
     float *fptr = 0;
@@ -156,7 +156,8 @@ int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *
         break;
     case 11:
         if (idx >= 0 && idx < p->scalarCount) {
-            fptr = (float *)(base + ((BattleFormationFull *)p)->scalarOffset);
+            fptr = (float *)base;
+            fptr = (float *)((u8 *)fptr + ((BattleFormationFull *)p)->scalarOffset);
             fptr += idx;
         }
         break;

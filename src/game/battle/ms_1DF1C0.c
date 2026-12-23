@@ -180,13 +180,32 @@ void MsSEPbattleClear(void)
     D_003172F0.commonSoundReady = 0;
 }
 
+/* Forget a sound of the character when another character uses it too. */
+static inline void MsSEPkeepShared(BtlChr *c, int i, int id, s32 sep)
+{
+    int j;
+    int k;
+
+    for (j = 0; j < 31; j++) {
+        BtlChr *d;
+
+        if (j == id) {
+            continue;
+        }
+        d = MsGetChr(j);
+        for (k = 0; k < 32; k++) {
+            if (sep == d->sepIds[k]) {
+                c->sepIds[i] = 0;
+                return;
+            }
+        }
+    }
+}
+
 void MsSEPchrClear(BtlChr *c, int clr) {
     int me;
     int i;
-    int j;
-    int k;
     s32 h;
-    BtlChr *d;
 
     if (clr) {
         me = c->id;
@@ -195,20 +214,7 @@ void MsSEPchrClear(BtlChr *c, int clr) {
             if (h == 0) {
                 continue;
             }
-            for (j = 0; j < 31; j++) {
-                if (j == me) {
-                    continue;
-                }
-                d = MsGetChr(j);
-                for (k = 0; k < 32; k++) {
-                    if (h == d->sepIds[k]) {
-                        goto found; /* DEBT(GOTO): leaves both search loops */
-                    }
-                }
-            }
-            continue;
-        found:
-            c->sepIds[i] = 0;
+            MsSEPkeepShared(c, i, me, h);
         }
     }
     for (i = 0; i < 32; i++) {

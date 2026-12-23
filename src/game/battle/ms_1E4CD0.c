@@ -1150,21 +1150,15 @@ int Native_70a4_btlMotionDispose(void) {
     return 0;
 }
 
-typedef struct {
-    float f0[4];
-    u8 pad10[0x212D - 0x10];
-    u8 f212D;
-} GameState7510;
-extern GameState7510 _gs_7510 __asm__("D_003172F0");
 extern char g_MsSetMapCenterFmt[];
 
 int Native_70a5_btlSetMapCenter(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
-    _gs_7510.f0[3] = 1.0f;
-    _gs_7510.f0[2] = AtelPopStackFloat(a, ctx);
-    _gs_7510.f0[1] = AtelPopStackFloat(a, ctx);
-    _gs_7510.f0[0] = AtelPopStackFloat(a, ctx);
-    _gs_7510.f212D = 1;
-    printf(g_MsSetMapCenterFmt, _gs_7510.f0[0], _gs_7510.f0[1], _gs_7510.f0[2]);
+    D_003172F0.mapCenter[3] = 1.0f;
+    D_003172F0.mapCenter[2] = AtelPopStackFloat(a, ctx);
+    D_003172F0.mapCenter[1] = AtelPopStackFloat(a, ctx);
+    D_003172F0.mapCenter[0] = AtelPopStackFloat(a, ctx);
+    D_003172F0.mapCenterOn = 1;
+    printf(g_MsSetMapCenterFmt, D_003172F0.mapCenter[0], D_003172F0.mapCenter[1], D_003172F0.mapCenter[2]);
     return 0;
 }
 

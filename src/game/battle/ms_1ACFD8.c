@@ -619,7 +619,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     D_003172F0.ending.bytes.waitForEffects = 0;
     D_003172F0.ending.bytes.gameOver = 0;
     D_003172F0.cursorType = 0;
-    D_003172F0.f212D = 0;
+    D_003172F0.mapCenterOn = 0;
     D_003172F0.f58 = 0;
     D_003172F0.weaponReadIndex = 0;
     D_003172F0.f5B = 0;

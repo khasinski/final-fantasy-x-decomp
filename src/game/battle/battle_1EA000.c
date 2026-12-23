@@ -1339,11 +1339,14 @@ int Native_7067_btlGetVoiceStatus(void)
 }
 
 s32 Native_7068_btlVoiceSync_Poll(void) {
-    if (MsVoiceStatus() == 0) {
-        __asm__("");
-        return 1;
+    int status = MsVoiceStatus();
+
+    if (status == 0) {
+        status = 1;
+    } else {
+        status = 0;
     }
-    return 0;
+    return status;
 }
 
 int Native_706c_btlSoundEffectNormal(Actor *a, AtelOpState *op, ScriptCtx *ctx)

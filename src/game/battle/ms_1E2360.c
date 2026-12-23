@@ -6,7 +6,6 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_ui_ext.h"
-#include "vu0.h"
 
 
 int MsCountChrActing(void) {
@@ -140,13 +139,9 @@ int MsLimitUp(int a, BtlChr *c, int b) {
         }
         b <<= (c->params.statusFlags2 >> BTL_ST2_BOOST) & 1;
         if ((c->params.abilityFlags[1] >> BTL_AB1_OVERDRIVE_TO_AP) & 1) {
-            double v;
-            double k;
             MsApUp(a, c, (int)((MsGetNextAP(a) * b / c->params.maxOverdrive) * c->params.apMultiplier), 0);
             b = 0;
-            v = c->params.apMultiplier;
-            MIPS_LD_CONST_VALUE(k, D_0056F8D8, 0.9);
-            c->params.apMultiplier = v * k;
+            c->params.apMultiplier *= 0.9;
         }
         old = c->params.overdrive;
         val = MsCheckRange(old + b, 0, c->params.maxOverdrive);

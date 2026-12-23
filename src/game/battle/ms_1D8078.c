@@ -56,21 +56,6 @@ float MsRotTransPers(void *screen, void *matrix, void *vertex, int mode);
 int MsGetChrOrgCenterPos(int id, void *pos);
 struct Chr;
 
-static inline void _ms_clamp_min(int lo, int *p)
-{
-    if (*p < lo) {
-        *p = lo;
-    }
-}
-
-static inline void _ms_clamp_max(int hi, int *p)
-{
-    register int v __asm__("$4") = hi; /* DEBT(REG): keep the upper bound in a0 and the projected coordinate in a1. */
-    if (*p > v) {
-        *p = v;
-    }
-}
-
 void MsCalcCursorPos(void)
 {
     float mat[16];
@@ -79,6 +64,7 @@ void MsCalcCursorPos(void)
     s32 out60[4];
     int x;
     int y;
+    int limit;
     int i;
     void *scr;
     void *cam;
@@ -129,10 +115,22 @@ void MsCalcCursorPos(void)
         }
         c->numberPos.x = x;
         c->numberPos.y = y;
-        _ms_clamp_min(0x24, &x);
-        _ms_clamp_max(0x1DC, &x);
-        _ms_clamp_min(0x22, &y);
-        _ms_clamp_max(0x188, &y);
+        limit = 0x24;
+        if (x < limit) {
+            x = limit;
+        }
+        limit = 0x1DC;
+        if (x > limit) {
+            x = limit;
+        }
+        limit = 0x22;
+        if (y < limit) {
+            y = limit;
+        }
+        limit = 0x188;
+        if (y > limit) {
+            y = limit;
+        }
         c->clampedNumberPos.x = x;
         c->clampedNumberPos.y = y;
     }
