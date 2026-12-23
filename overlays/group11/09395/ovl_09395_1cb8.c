@@ -8,7 +8,7 @@ extern u8 D_01B01010[];
 extern int D_01B011F0;
 
 
-int func_01B01CB8(Slot80 *a0)
+int mega_death_flash_part4_init(Slot80 *a0)
 {
     HeapCfg *cfg = D_01B009D0;
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);

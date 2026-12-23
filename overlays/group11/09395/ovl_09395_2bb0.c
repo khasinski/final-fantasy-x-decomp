@@ -12,7 +12,7 @@ extern float D_01B00F70[4];
 
 extern void mtx_make_scale_uniform(void *, float);
 
-s32 func_01B02BB0(Slot80 *s3) {
+s32 mega_death_aura_part0_update(Slot80 *s3) {
     float m0[16];
     float m1[16];
     float v[4];

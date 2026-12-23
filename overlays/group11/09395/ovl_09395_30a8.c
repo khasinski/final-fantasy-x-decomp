@@ -4,7 +4,7 @@
 
 
 
-s32 func_01B030A8(s32 a0) {
+s32 mega_death_target_hit_motion(s32 a0) {
     if (a0 > D_01B00F58 - 1) {
         return 1;
     }

@@ -17,7 +17,7 @@ extern s32 D_01B011F0;
 extern int op_oef2_se_on(void *, s32, s32);
 extern void Sg_FilterAdd(s32, s32, s32, s32);
 
-s32 func_01B01D58(Slot80 *s1) {
+s32 mega_death_flash_part4_update(Slot80 *s1) {
     s32 i;
     float f;
 

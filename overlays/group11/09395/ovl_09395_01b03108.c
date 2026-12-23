@@ -8,7 +8,7 @@ extern int D_01B00F60[];
 extern u8 *D_01B00F54;
 extern int D_01B009BC;
 
-int func_01B03108(void)
+int mega_death_apply_all_damage(void)
 {
     int i;
 

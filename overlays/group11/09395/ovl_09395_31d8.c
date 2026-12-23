@@ -58,7 +58,7 @@ static __inline__ void apply_resources(int first, void **slot, void **second, vo
     *slot = arena;
 }
 
-int func_01B031D8(int effect)
+int mega_death_effect_setup(int effect)
 {
     int i;
     u32 hit;

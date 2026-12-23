@@ -1,6 +1,6 @@
 #include "animated_particle.h"
 
-int func_01B045C8(AnimatedParticlePool *p)
+int anim_particle_pool_count_active(AnimatedParticlePool *p)
 {
     int i;
     int n = 0;

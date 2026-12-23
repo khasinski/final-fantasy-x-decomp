@@ -8,7 +8,7 @@ extern HeapMgr D_01B009D8;
 
 extern int op_oef2_se_on(void *, s32, s32);
 
-s32 func_01B02B18(Slot80 *s0) {
+s32 mega_death_aura_part0_init(Slot80 *s0) {
     float f;
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), D_01B009D0->parts);
 

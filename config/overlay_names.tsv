@@ -3436,3 +3436,41 @@ overlays/group11/09232/ovl_09232_2030.c	func_01B02030	doom_effect_setup	Sets up 
 overlays/group11/09232/ovl_09232_01b023c8.c	func_01B023C8	timed_effect_pause_ring_update	Pauses particle updates on 0 exec frames, updates screen/camera matrices and timed_effect_ring, and terminates on 0.
 overlays/group11/09232/ovl_09232_2d18.c	func_01B02D18	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.
 overlays/group11/09232/ovl_09232_3858.c	func_01B03858	effect_debug_spline_editor	Uses effect_debug_pad_transform_ctrl and op_spline_draw_path3 to interactively edit debug spline waypoints.
+overlays/group11/09395/ovl_09395_01b01410.c	func_01B01410	mega_death_draw_glow_model	Draws Mega Death Grim Reaper crimson-tinted delhide MDC overlay via op1_mdc_ref_nolight using texture (2,5).
+overlays/group11/09395/ovl_09395_01b015a0.c	func_01B015A0	reaper_reset_calc_norm	Disables character normal recalculation via Ch_SetCalcNorm(chr, 0) and clears active flag.
+overlays/group11/09395/ovl_09395_15d0.c	func_01B015D0	mega_death_build_jittered_path	Interpolates waypoints from start to end with random lateral and vertical jitter on interior points.
+overlays/group11/09395/ovl_09395_01b017c8.c	func_01B017C8	mega_death_wisp_spawn	Allocates an animated particle at target position with random velocity, 16-frame life, scale 0.1875, and dark red RGB(24,7,6).
+overlays/group11/09395/ovl_09395_1948.c	func_01B01948	reaper_fade_init	Calls effect_chr_build_mdc_delhide and sets Grim Reaper fade alpha to 1.0.
+overlays/group11/09395/ovl_09395_1948.c	func_01B01978	mega_death_fade_update	Waits until flash frame >= 61 or miss frame >= 186, fades alpha via Ch_SetTransparent and mega_death_draw_glow_model.
+overlays/group11/09395/ovl_09395_1ac0.c	func_01B01AC0	mega_death_wisp_pool_init	Fetches OEF2 texture (4,0) and initializes a 1000-slot animated particle pool with zero forces.
+overlays/group11/09395/ovl_09395_1b50.c	func_01B01B50	mega_death_wisp_pool_update	Spawns wisp particles every 5 frames per hit target, updates alpha curve, steps pool, and draws particles.
+overlays/group11/09395/ovl_09395_1cb8.c	func_01B01CB8	mega_death_flash_part4_init	Starts particle part 4 at Grim Reaper anchor position and initializes white flash alpha to 0x80.
+overlays/group11/09395/ovl_09395_1d58.c	func_01B01D58	mega_death_flash_part4_update	Waits for all hit soul splines to reach t >= 0.9, plays SE, fades Sg_FilterAdd after frame 41, and steps part 4.
+overlays/group11/09395/ovl_09395_next500_callbacks_1f20.c	func_01B01F20	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09395/ovl_09395_1f50.c	func_01B01F50	mega_death_soul_spline_init	Starts particle part 3 for each hit target, builds jittered spline path from target optpos 16 to anchor, and plays 3D SE.
+overlays/group11/09395/ovl_09395_2148.c	func_01B02148	mega_death_soul_spline_update	Advances target soul along op_spline_xyz, moves 3D SE, and steps part 3 particle.
+overlays/group11/09395/ovl_09395_2420.c	func_01B02420	mega_death_soul_spline_close	Frees target soul slot PObject when target index is valid and hit.
+overlays/group11/09395/ovl_09395_2488.c	func_01B02488	mega_death_target_part2_init	Applies MsSetDamage immediately on miss, or starts particle part 2 at hit target bone 16 optpos.
+overlays/group11/09395/ovl_09395_25a8.c	func_01B025A8	mega_death_target_part2_update	Steps target particle part 2 for valid hit targets.
+overlays/group11/09395/ovl_09395_2688.c	func_01B02688	mega_death_target_part2_close	Frees target part 2 PObject when target index is valid and hit.
+overlays/group11/09395/ovl_09395_2688.c	func_01B026F0	mega_death_chr_init	Allocates character 0x3015 (Grim Reaper), initializes motion sequence, and configures initial scale/rotation.
+overlays/group11/09395/ovl_09395_01b02808.c	func_01B02808	mega_death_chr_update	Fetches anchor pos/rot, builds Grim Reaper world matrix with Y rotation and 0.001 scale, and updates motion sequence.
+overlays/group11/09395/ovl_09395_2990.c	func_01B02990	mega_death_portal_part1_init	Starts particle part 1 at anchor + Y=1 with scale factor 0.057.
+overlays/group11/09395/ovl_09395_next500_callbacks_2ae8.c	func_01B02AE8	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09395/ovl_09395_2b18.c	func_01B02B18	mega_death_aura_part0_init	Starts particle part 0 with uniform scale and plays SE via op_oef2_se_on.
+overlays/group11/09395/ovl_09395_2bb0.c	func_01B02BB0	mega_death_aura_part0_update	Builds scaled translation matrix above anchor and steps part 0 PObject.
+overlays/group11/09395/ovl_09395_next500_callbacks_2cc8.c	func_01B02CC8	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09395/ovl_09395_01b02cf8.c	func_01B02E00	reaper_plight_update	Updates point lights 0 and 3 at Grim Reaper anchor + light offset until fade completion.
+overlays/group11/09395/ovl_09395_2f08.c	func_01B02F08	mega_death_screen_tint_update	Tints screen slightly red/dark via yiSetColorScale and yiSetColorOffset, restoring to 1.0 after flash or frame 221.
+overlays/group11/09395/ovl_09395_30a8.c	func_01B030A8	mega_death_target_hit_motion	Triggers MsDamageSetMotion(target, 5, 1) for a valid hit target index.
+overlays/group11/09395/ovl_09395_01b03108.c	func_01B03108	mega_death_apply_all_damage	Applies MsSetDamage to all hit targets once flash frame reaches 40.
+overlays/group11/09395/ovl_09395_31d8.c	func_01B031D8	mega_death_effect_setup	Sets up Mega Death arenas, OEF2 textures/SEs, P8 particle env, character 0x3015 data, sorted target list, and timed ring.
+overlays/group11/09395/ovl_09395_3660.c	func_01B03660	mega_death_main_update	Pauses on 0 exec frames, updates matrices, resets wisp packet ptr, updates timed_effect_ring, and terminates on 0.
+overlays/group11/09395/ovl_09395_01b04030.c	func_01B04030	particle_anim_step	Decrements animated particle lifetime, updates alpha/RGB/scale interpolation flags, and integrates velocity.
+overlays/group11/09395/ovl_09395_4230.c	func_01B04230	anim_particle_set_alpha	Sets the alpha field on an AnimatedParticle.
+overlays/group11/09395/ovl_09395_4230.c	func_01B04238	anim_particle_pool_init	Initializes AnimatedParticlePool items array, count, and resets every particle slot.
+overlays/group11/09395/ovl_09395_4230.c	func_01B042B8	anim_particle_pool_update	Steps all active AnimatedParticles via particle_anim_step and applies pool gravity/drag forces.
+overlays/group11/09395/ovl_09395_4230.c	func_01B04400	anim_particle_pool_alloc	Finds first inactive AnimatedParticle in pool and spawns it via anim_particle_spawn.
+overlays/group11/09395/ovl_09395_4230.c	func_01B04460	anim_particle_pool_draw	Draws all active AnimatedParticles in pool via particle_anim_draw_zbias.
+overlays/group11/09395/ovl_09395_4540.c	func_01B04540	anim_particle_pool_set_forces	Configures gravity, drag, and optional transform matrix on an AnimatedParticlePool.
+overlays/group11/09395/ovl_09395_45c8.c	func_01B045C8	anim_particle_pool_count_active	Counts active AnimatedParticles in an AnimatedParticlePool.

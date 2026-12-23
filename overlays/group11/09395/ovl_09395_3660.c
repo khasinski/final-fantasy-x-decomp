@@ -14,7 +14,7 @@ extern s32 D_01B00F50;
 extern u8 D_01B011F8[];
 
 extern s32 timed_effect_ring_update(void *);
-s32 func_01B03660(void) {
+s32 mega_death_main_update(void) {
     if (D_01B0099C == 0) {
         return 0;
     }
