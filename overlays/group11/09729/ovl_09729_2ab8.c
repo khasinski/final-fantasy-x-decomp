@@ -42,7 +42,7 @@ extern void fn_ovl_b7e8(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void ovl_09729_2ab8(Ovl9729Eff *eff, void *tgt, float scale) {
+void flash_flood_uw_burst_start(Ovl9729Eff *eff, void *tgt, float scale) {
     ComponentCommandBuffer message;
     u8 *p288 = eff->b120;
     u8 *p336 = eff->b150;

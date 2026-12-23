@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 1208,
     "syms": {
-      "func_01B03CC8": "0x01B03CC8",
+      "heat_blaster_burst_start": "0x01B03CC8",
       "EgoTgts_init": "0x01B04860",
       "func_01B08BB0": "0x01B08BB0",
       "EgoBgVal_start_fade": "0x01B08CE0",

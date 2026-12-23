@@ -109,7 +109,7 @@ void salvage_sin_debris_clear(void)
     }
 }
 
-Part30_09525_2770 *func_01B02D80(void)
+Part30_09525_2770 *salvage_sin_particle_alloc(void)
 {
     Part30_09525_2770 *p = D_01B00660;
     int i;

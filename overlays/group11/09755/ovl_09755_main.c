@@ -177,7 +177,7 @@ int func_01B00B30(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00BF0(void)
+int billboard_event_update(void)
 {
     if (D_01B003D8 == 0) {
         return 0;

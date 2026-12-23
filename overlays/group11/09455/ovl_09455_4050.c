@@ -75,7 +75,7 @@ extern void EgoTgts_init(void *);
 extern void func_01B08BB0(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void func_01B03CC8(void *, void *, float);
+extern void heat_blaster_burst_start(void *, void *, float);
 extern void MsEffectEndMotion(int, int);
 extern void EgoListItm_unlink(void *);
 
@@ -146,7 +146,7 @@ void fira_fury_scene_task(OvlTask_09455_4050 *task)
                 for (tmp = 0; tmp < g9d0->count - 1 && !(rnd < st->farr1C[tmp]); tmp++) {
                     rnd -= st->farr1C[tmp];
                 }
-                func_01B03CC8(&st->slots[i], &g9d0->items[tmp], (frnd() - 0.99f) * 0.4f + 0.8f);
+                heat_blaster_burst_start(&st->slots[i], &g9d0->items[tmp], (frnd() - 0.99f) * 0.4f + 0.8f);
                 if (--st->w44 == 0) {
                     MsEffectSetMotion(g_4f4, 0x6A);
                     st->w40 = 0;

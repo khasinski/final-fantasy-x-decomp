@@ -26,7 +26,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
 extern void boss_attach_bone153_cb(P8PObj *);
 
-int ovl_09595_0a38(void)
+int boss_gravija_alt_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     u8 *res = g_ovl_res;

@@ -5733,3 +5733,27 @@ overlays/group11/09487/ovl_09487_next500_math.c	func_01B04D40	mat4_copy_row2	Dup
 overlays/group11/09488/ovl_09488_0a00.c	ovl_09488_0a00	flare_fury_scene_init	Flare Fury scene init configuring particle mgr, red-tinted screen fade, and motion-particle wait task.
 overlays/group11/09503/ovl_09503_open_2d68.c	func_01B02D68	panacea_uw_scene_task	Underwater Panacea/Ultra Cure main scene Ego group-effect task.
 overlays/group11/09514/ovl_09514_0a00.c	ovl_09514_0a00	boss_negation_scene_init	Negation (6091) scene init configuring particle mgr, sound seq, map color mod, and particle poll.
+overlays/group11/09516/ovl_09516_07b8.c	ovl_09516_07b8	enter_shell_scene_init	Enters shell (609A) scene init configuring particle mgr, motion level 0, motion seq, and poll.
+overlays/group11/09518/ovl_09518_09f0.c	ovl_09518_09f0	boss_gaze_scene_init	Boss Gaze (609D) scene init configuring particle mgr, motion-level indexed motion seq, and wait task.
+overlays/group11/09519/ovl_09519_0a20.c	ovl_09519_0a20	sin_gravija_scene_init	Gravija (6083) scene init configuring particle mgr, sound follower, screen fade, motion seq, and wait task.
+overlays/group11/09525/ovl_09525_2770.c	func_01B02D80	salvage_sin_particle_alloc	Allocates an inactive Part30 slot from the 128-entry Salvage Deck Sin Attack particle pool.
+overlays/group11/09528/ovl_09528_scene0.c	func_01B00E30	salvage_light_update	Event Salvage Ship Bright Light per-frame update stepping timed effect ring and terminating on flag 1.
+overlays/group11/09532/ovl_09532_open_1100.c	func_01B011B8	luca_water_lines_update	shared/func_01B019C0_09415.inc.c: steps Luca Water Lines timed ring on flag 0 and terminates on flag 1.
+overlays/group11/09535/ovl_09535_0d40.c	ovl_09535_0d40	osmose_beam_get_damage_tier	Reads next caster MP damage value and classifies Osmose return orb tier (0/1/2).
+overlays/group11/09538/ovl_09538_07c0.c	ovl_09538_07c0	blizzard_fury_scene_init	Blizzard Fury scene init configuring particle mgr, staggered targets, motion seq, and particle poll.
+overlays/group11/09541/ovl_09541_open_0ba0.c	func_01B00BA0	bevelle_transform_update	Event Bevelle Tower of Light Yuna Transform per-frame update stepping timed ring and terminating on flag 1.
+overlays/group11/09571/ovl_09571_main.c	func_01B00CA8	celestial_sphere_update	Event Macalania Celestial Sphere per-frame update stepping timed ring on flag 0 and terminating on flag 1.
+overlays/group11/09583/ovl_09583_scene.c	func_01B015A8	evrae_pyreflies_update	Event Via Purifico Evrae Pyrefly Stream per-frame update stepping timed ring and terminating on flag 1.
+overlays/group11/09595/ovl_09595_0a38.c	ovl_09595_0a38	boss_gravija_alt_scene_init	Gravija (60B6) scene init configuring particle mgr, sound seq, motion seq, and particle poll.
+overlays/group11/09598/ovl_09598_0a00.c	ovl_09598_0a00	boss_negation_variant_scene_init	Negation (60B7) scene init configuring particle mgr, sound seq, map color mod, and particle poll.
+overlays/group11/09606/ovl_09606_01b018a0.c	func_01B018A0	dissolve_death_alt_scene_init	Death (602A) scene init configuring particle mgr, simple particle pool, and death_effect_update_task.
+overlays/group11/09615/ovl_09615_0968.c	ovl_09615_0968	enemy_mighty_guard_scene_init	Mighty Guard (405B) scene init configuring particle mgr, per-target sound seqs, and particle poll.
+overlays/group11/09663/ovl_09663_08d0.c	ovl_09663_08d0	snow_flurry_uw_scene_init	Underwater Snow Flurry/Black Ice scene init configuring particle mgr, screen fade, and env-tri task.
+overlays/group11/09718/ovl_09718_3cc8.c	ovl_09718_3cc8	heat_blaster_burst_start	Shared [9718, 9455] initializes Heat Blaster/Fira Fury per-target burst Ego task with randomized offset.
+overlays/group11/09719/ovl_09719_0910.c	ovl_09719_0910	snow_flurry_scene_init	Snow Flurry/Black Ice scene init configuring particle mgr, screen fade, and env-tri particle task.
+overlays/group11/09725/ovl_09725_0990.c	ovl_09725_0990	icefall_uw_scene_init	Underwater Icefall/Winter Storm/Krysta scene init configuring particle mgr, blue fade, and env-tri task.
+overlays/group11/09729/ovl_09729_2ab8.c	ovl_09729_2ab8	flash_flood_uw_burst_start	Underwater Flash Flood/Tidal Wave/Dark Rain per-target burst starter with randomized XZ offset.
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04C38	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09732/ovl_09732_0c90.c	ovl_09732_0c90	overpass_expl1_start_entry	Starts indexed Zanarkand Overpass Explosion (1) particle from spawn table at entry position and yaw.
+overlays/group11/09733/ovl_09733_0d80.c	ovl_09733_0d80	overpass_expl2_start_entry	Starts indexed Zanarkand Overpass Explosion (2) particle from spawn table at entry position and yaw.
+overlays/group11/09755/ovl_09755_main.c	func_01B00BF0	billboard_event_update	Event billboard overlay per-frame update hooking VRAM swap on flag 0 and tearing down on flag 1.

@@ -87,7 +87,7 @@ void func_01B01850(int, int);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B015A8(void)
+int evrae_pyreflies_update(void)
 {
     if (D_01B00BA8 == 0) {
         return 0;
