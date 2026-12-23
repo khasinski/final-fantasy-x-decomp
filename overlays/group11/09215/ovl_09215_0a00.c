@@ -14,14 +14,14 @@ extern void *g_ovl_ptr_938c;
 
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void fn_ovl_0b58(P8Task *);
-extern void fn_ovl_0fa0(P8Task *);
+extern void burst_breath_main_task(P8Task *);
 extern void effect_targets_sort_list(int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void simple_particle_pool_init(void *, int);
 
-int ovl_09215_0a00(void)
+int burst_breath_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;
@@ -44,7 +44,7 @@ int ovl_09215_0a00(void)
     effect_task_enqueue(t);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0b58));
     simple_particle_pool_init(p + 0x160000, 256);
-    t = effect_task_alloc(fn_ovl_0fa0);
+    t = effect_task_alloc(burst_breath_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

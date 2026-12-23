@@ -10,9 +10,9 @@
     "discovered_code_bytes": 1312,
     "syms": {
       "shape_draw_work_reset_packet": "0x01B01070",
-      "fn_10a0": "0x01B010A0",
-      "fn_1188": "0x01B01188",
-      "fn_11a0": "0x01B011A0",
+      "meteor_strike_main_task": "0x01B010A0",
+      "meteor_strike_attach_bone92_cb": "0x01B01188",
+      "meteor_strike_emit_sparks_cb": "0x01B011A0",
       "effect_target_get_pos": "0x01B016F0",
       "effect_target_get_ground_y": "0x01B01B40",
       "effect_motion_seq_init": "0x01B030D8",

@@ -26,7 +26,7 @@ extern float D_01D00DB0[4];
 extern HeapCfg D_01D00DD0;
 extern Oef2Hdr D_01D089F0;
 
-void func_01B00508(Oef2Hdr *res)
+void self_destruct_load_resources(Oef2Hdr *res)
 {
     int i;
 
@@ -41,7 +41,7 @@ void func_01B00508(Oef2Hdr *res)
     D_01B00CC0 = op_oef2_a_get(res, 6, 0);
 }
 
-int func_01B005F0(int eff_id)
+int self_destruct_init(int eff_id)
 {
     float dir[4];
     float ofs[4];
@@ -63,7 +63,7 @@ int func_01B005F0(int eff_id)
     D_01D00DB0[1] += ofs[1] + MsGetChrHeight(D_01D00D88) * 0.5f;
     D_01D00DB0[2] += ofs[2];
     D_01D00D80 = 16;
-    func_01B00508(&D_01D089F0);
+    self_destruct_load_resources(&D_01D089F0);
     _pppInitData(&D_01D00DD0, D_01B00040);
     pppInitEnv(&D_01B00D50, &D_01D00DD0, D_01B00D80, 0x100000);
     g_PppCurrentHeapMgr = &D_01B00D50;
@@ -89,7 +89,7 @@ int func_01B007D8(void)
     return 0;
 }
 
-void func_01B007E0(int frame, int in_frames, int out_frames, u32 color, u32 max_alpha)
+void self_destruct_draw_flash(int frame, int in_frames, int out_frames, u32 color, u32 max_alpha)
 {
     u32 alpha;
 
@@ -105,7 +105,7 @@ void func_01B007E0(int frame, int in_frames, int out_frames, u32 color, u32 max_
     g_pppPacketPtr = op_flash_ot(g_pppPacketPtr, color | (alpha << 24), 72, 0);
 }
 
-int func_01B00870(void)
+int self_destruct_ready_and_motion_step(void)
 {
     float pos[4];
     int t;
@@ -158,7 +158,7 @@ int func_01B00870(void)
     return 0;
 }
 
-int func_01B00AD0(void)
+int self_destruct_update(void)
 {
     int t = D_01D00D80 - 83;
 
@@ -183,7 +183,7 @@ int func_01B00AD0(void)
             MsEffectEndMotion(D_01D00D84, 1);
             MsEffectTerminate(D_01B00CC4);
         }
-        func_01B007E0(t, 5, 10, 0x808080, 128);
+        self_destruct_draw_flash(t, 5, 10, 0x808080, 128);
     }
     if (g_pppUpdatePaused == 0) {
         D_01D00D80++;

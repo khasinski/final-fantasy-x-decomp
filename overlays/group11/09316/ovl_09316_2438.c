@@ -9,7 +9,7 @@ typedef struct {
 
 extern void EgoListItm_unlink(EgoListItm **);
 
-void ovl_09316_2438(EgoTaskCall *arg)
+void leaping_swing_delay_task(EgoTaskCall *arg)
 {
     Ovl9316Ctx *ctx = (Ovl9316Ctx *)arg->context;
     EgoListItm *m_end;

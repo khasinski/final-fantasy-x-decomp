@@ -59,7 +59,7 @@ extern void EgoListItm_unlink(void *msg);
 #define EFF_OFF256(eff, idx) ((Ovl9120Eff *)(((idx) << 8) + (sptr)(eff)))
 #define EFF_OFF336(eff, idx) ((Ovl9120Eff *)((u8 *)(eff) + (idx) * 336))
 
-void ovl_09120_19f8(Ovl9120Task *task) {
+void fire_burst_task(Ovl9120Task *task) {
     void *m0[10];
     void *m_end;
     Ovl9120Eff *eff = task->eff;

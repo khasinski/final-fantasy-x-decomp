@@ -1,7 +1,7 @@
 #include "transform_node_init.h"
 #include "externs.h"
 
-extern void fn_ovl_1668(void);
+extern void firaga_uw_task(void);
 extern void EgoTask_init(void *msg);
 extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_3140(void *msg);
@@ -51,7 +51,7 @@ typedef struct {
     u16 h2D4;
 } Ovl9135Eff;
 
-void ovl_09135_1778(Ovl9135Eff *eff) {
+void firaga_uw_start(Ovl9135Eff *eff) {
     ComponentCommandBuffer message;
     ComponentTransformInit *transform;
     u8 *p288 = eff->b120;
@@ -65,7 +65,7 @@ void ovl_09135_1778(Ovl9135Eff *eff) {
     u8 *plight;
 
     message.words[0] = eff;
-    message.words[1] = (void *)fn_ovl_1668;
+    message.words[1] = (void *)firaga_uw_task;
     message.words[2] = eff;
     EgoTask_init(message.words);
 

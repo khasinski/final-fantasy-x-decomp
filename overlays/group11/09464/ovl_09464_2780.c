@@ -51,7 +51,7 @@ extern void func_01B0AB38(void *);
 extern void EgoTaskTag_init(void *);
 extern float ego_vec_angle_xz(float *);
 
-int ovl_09464_2780(void)
+int ronso_seed_cannon_init(void)
 {
     /* DEBT(REG): keep the overlay base in s7 across resource lookups. */
     register ParticleScene410 *scene __asm__("$23") = (ParticleScene410 *)0x01B00000;

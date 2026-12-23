@@ -40,7 +40,7 @@ extern void func_01B05278(void *);
 extern void func_01B05660(void *);
 extern void func_01B05768(void *);
 
-void func_01B027F8(Task_09307_01b027f8 *task)
+void ego_regurgitate_spit_task(Task_09307_01b027f8 *task)
 {
     union {
         void *word[10];

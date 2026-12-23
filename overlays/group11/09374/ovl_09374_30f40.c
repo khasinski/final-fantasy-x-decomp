@@ -1,7 +1,7 @@
 #include "externs.h"
 typedef unsigned char u8;
 
-extern void fn_ovl_30c58(void);
+extern void boss_fire_burst_task(void);
 extern void EgoTask_init(void *msg);
 extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_32858(void *msg);
@@ -59,12 +59,12 @@ static __inline__ void call_38310(void *a, void *b) {
     fn_ovl_38310(m);
 }
 
-void ovl_09374_30f40(u8 *ctx, int idx) {
+void boss_fire_burst_start(u8 *ctx, int idx) {
     u8 *p5a0 = ctx + 1440;
     u8 *p768;
     u8 *p2ff0;
 
-    call_39b68(ctx, (void *)fn_ovl_30c58, ctx);
+    call_39b68(ctx, (void *)boss_fire_burst_task, ctx);
     call_39f70(g_ovl_dat_750, ctx);
 
     p768 = g_ovl_dat_768;

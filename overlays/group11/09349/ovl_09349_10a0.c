@@ -21,7 +21,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void effect_vibrate_stream_play(void *, int, int);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09349_10a0(P8Task *task)
+void meteor_strike_main_task(P8Task *task)
 {
     int r;
 
@@ -44,7 +44,7 @@ void ovl_09349_10a0(P8Task *task)
     }
 }
 
-void ovl_09349_1188(Ovl09349Obj_10a0 *obj)
+void meteor_strike_attach_bone92_cb(Ovl09349Obj_10a0 *obj)
 {
     effect_target_get_bone_pos(-1, 92, 0, obj->sD0);
 }

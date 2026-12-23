@@ -30,7 +30,7 @@ extern unsigned char *g_ovl_ptr_62d0;
 extern unsigned char *g_ovl_ptr_62d4;
 extern unsigned char g_ovl_res[];
 
-extern void fn_ovl_0d18(void);
+extern void boss_flash_death_burst_task(void);
 extern void effect_targets_init_field(int);
 extern void effect_set_map_color_mod(int);
 extern Ovl09369Task *effect_task_alloc(void (*)(void));
@@ -38,7 +38,7 @@ extern void effect_task_enqueue(Ovl09369Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void effect_screen_fade_gray_start(Ovl09369Fade *, float, float, int, int);
 
-int ovl_09369_0b80(void) {
+int boss_flash_death_scene_init(void) {
     unsigned char *p;
     P8PppMgr *mgr;
     Ovl09369Fade *f;
@@ -80,7 +80,7 @@ int ovl_09369_0b80(void) {
     f->w34 = 1;
 
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(fn_ovl_0d18);
+    t = effect_task_alloc(boss_flash_death_burst_task);
     t->w14 = 64;
     t->b18 = 2;
     effect_task_enqueue(t);

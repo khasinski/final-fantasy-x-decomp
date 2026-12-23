@@ -32,7 +32,7 @@ extern void ego_effect_start_task(void *);
 extern void func_01B03C08(Arg8_09316_2da0 *);
 extern void EgoTaskTag_init(Arg4 *);
 
-int ovl_09316_2da0(void)
+int leaping_swing_init(void)
 {
     Arg8_09316_2da0 a0;
     Arg4 a1;

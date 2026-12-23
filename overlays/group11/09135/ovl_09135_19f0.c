@@ -10,7 +10,7 @@ extern void fn_ovl_7068(void *);
 extern void EgoChrAng_init(void *);
 extern void fn_ovl_7710(void *);
 extern void fn_ovl_9308(void *);
-extern void fn_ovl_1778(void *);
+extern void firaga_uw_start(void *);
 
 extern void *g_ovl_p4c;
 extern T6_PrOps g_ovl_dat_0050;
@@ -25,7 +25,7 @@ extern HeapCfg *g_ovl_res;
 extern u8 g_ovl_buf_ba[];
 extern u8 g_ovl_buf_ca[];
 
-int ovl_09135_19f0(void) {
+int firaga_uw_init(void) {
     void *m0[10];
     void *m1;
     void **m16;
@@ -77,6 +77,6 @@ int ovl_09135_19f0(void) {
     op_oef2_tex_clut_cue_multi(g_ovl_p4d8, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_ovl_p4d8, 0, 1000, 2);
     op_oef2_stream_cue(op_oef2_a_get(g_ovl_p4d8, 6, 1), 0, 2);
-    fn_ovl_1778(g_ovl_dat_0cf0);
+    firaga_uw_start(g_ovl_dat_0cf0);
     return 0;
 }

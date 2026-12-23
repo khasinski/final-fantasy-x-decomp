@@ -22,7 +22,7 @@ extern u8 D_01B00E50[];
 
 extern void func_01B0C4E8(void *);
 
-void ovl_09464_1f00(EffectContext *ctx)
+void ronso_seed_cannon_shot_task(EffectContext *ctx)
 {
     u32 pad00[12];
     union {

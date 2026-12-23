@@ -53,15 +53,15 @@ extern void effect_color_flash_start(void *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-void ovl_09552_0f30(P8Task *a0);
-void ovl_09552_1078(P8PObj *a0);
+void jump_main_task(P8Task *a0);
+void jump_snap_target_y_cb(P8PObj *a0);
 
 static inline void copy_vec(P8Point *dst, P8Point *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-int ovl_09552_0a58(void)
+int jump_scene_init(void)
 {
     u8 *p = D_01BADF00;
     u8 *res;
@@ -126,7 +126,7 @@ int ovl_09552_0a58(void)
         effect_target_get_pos(0, &ctx->trans.v, 4);
         delay = 80;
         ctx->rot.v.y = v10.y;
-        ctx->on_tick = ovl_09552_1078;
+        ctx->on_tick = jump_snap_target_y_cb;
         ctx->trans.v.x = v00.x;
         ctx->trans.v.z = v00.z;
         ctx->offset.v.z = -35.0f;
@@ -177,13 +177,13 @@ int ovl_09552_0a58(void)
         }
     }
     effect_motion_seq_init(-1, &D_01B059C8, D_01B005F8);
-    t = effect_task_alloc(ovl_09552_0f30);
+    t = effect_task_alloc(jump_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void ovl_09552_0f30(P8Task *a0)
+void jump_main_task(P8Task *a0)
 {
     P8Point v00;
     int r;
@@ -208,7 +208,7 @@ void ovl_09552_0f30(P8Task *a0)
     }
 }
 
-void ovl_09552_1078(P8PObj *a0)
+void jump_snap_target_y_cb(P8PObj *a0)
 {
     P8Point v00;
     effect_target_get_pos(0, &v00, 4);

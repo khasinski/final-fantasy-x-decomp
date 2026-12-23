@@ -17,7 +17,7 @@ extern ShapeParticle *simple_particle_pool_alloc(void);
 extern BounceParticle *bounce_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void ovl_09295_1130(P8CharacterPath *arg)
+void thwack_launch_debris_cb(P8CharacterPath *arg)
 {
     float v00[4];
     float v10[4];

@@ -14,7 +14,7 @@
       "D_01B00E90": "0x01B00E90",
       "D_01B016D8": "0x01B016D8",
       "D_01B016DC": "0x01B016DC",
-      "func_01B021B0": "0x01B021B0",
+      "ronso_seed_cannon_shot_start": "0x01B021B0",
       "EgoListItm_unlink": "0x01B0E418"
     }
   },
@@ -125,7 +125,7 @@
       "D_01B00B20": "0x01B00B20",
       "D_01B00CA0": "0x01B00CA0",
       "D_01B00E18": "0x01B00E18",
-      "D_01B01F00": "0x01B01F00",
+      "ronso_seed_cannon_shot_task": "0x01B01F00",
       "D_01B0F778": "0x01B0F778",
       "D_01B0F7A4": "0x01B0F7A4",
       "func_01B03B70": "0x01B03B70",

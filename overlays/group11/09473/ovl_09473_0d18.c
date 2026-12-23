@@ -9,7 +9,7 @@ extern void *g_pppPacketPtr;
 extern void func_01B013B0(int, int);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
-int ovl_09473_0d18(void) {
+int instant_death_update(void) {
     if (D_01B00690 == 0) {
         return 0;
     }

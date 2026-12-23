@@ -14,7 +14,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void ovl_09398_0f08(P8CharacterPath *path)
+void bulldoze_path_dust_cb(P8CharacterPath *path)
 {
     Vec4 v0;
     AnimatedParticleSlot *p;

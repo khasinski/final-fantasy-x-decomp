@@ -19,9 +19,9 @@ extern u8 D_01B0C420[];
 extern u8 D_01B6A180[];
 
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void func_01B00D58(P8Task *);
-extern void func_01B00E20(P8Task *);
-extern void func_01B01038(P8PObj *);
+extern void bomb_self_destruct_main_task(P8Task *);
+extern void bomb_self_destruct_emit_embers_task(P8Task *);
+extern void bomb_self_destruct_vibrate_cb(P8PObj *);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_width(s32);
@@ -41,7 +41,7 @@ extern void effect_color_flash_start(void *, s32, s32);
 extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern void animated_particle_pool_init(void *, s32);
 
-s32 func_01B00980(void) {
+s32 bomb_self_destruct_scene_init(void) {
     float vec0[4];
     float vec1[4];
     float vec2[4];
@@ -79,7 +79,7 @@ s32 func_01B00980(void) {
         effect_target_get_pos(-1, &D_01B06680.trans.v.x, 3);
         D_01B06680.rot.v.y = effect_target_get_yaw(-1);
         D_01B06680.trans.v.y -= 20.0f;
-        D_01B06680.on_tick = func_01B01038;
+        D_01B06680.on_tick = bomb_self_destruct_vibrate_cb;
 
         p = base + 0x188000;
         effect_sound_seq_init(p, D_01B0C420, D_01B004F0);
@@ -138,10 +138,10 @@ s32 func_01B00980(void) {
     task->group = 1;
     effect_task_enqueue(task);
 
-    effect_task_enqueue(effect_task_alloc(func_01B00E20));
+    effect_task_enqueue(effect_task_alloc(bomb_self_destruct_emit_embers_task));
     animated_particle_pool_init(base + 0x180000, 0x100);
 
-    task = effect_task_alloc(func_01B00D58);
+    task = effect_task_alloc(bomb_self_destruct_main_task);
     task->group = 2;
     effect_task_enqueue(task);
 

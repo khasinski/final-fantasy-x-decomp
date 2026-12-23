@@ -21,7 +21,7 @@ extern Light9524_09524_0ba0 g_75d0;
 extern void effect_light_mgr_set_dir(Light9524_09524_0ba0 *, int, float *, int);
 extern void effect_light_mgr_set_color(Light9524_09524_0ba0 *, int, float *, int);
 
-void ovl_09524_0ba0(void)
+void baaj_spark_multi_light_cb(void)
 {
     Vec4 v0;
     Vec4 v1;

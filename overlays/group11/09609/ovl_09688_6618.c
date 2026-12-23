@@ -2,7 +2,7 @@
 
 extern s32 D_01B0DC9C;
 
-extern void func_01B02070(void);
+extern void overdrive_reel_reset(void);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 
@@ -17,5 +17,5 @@ void reels_overdrive_state_reset(void) {
     work->slot_idx = 0;
     work->heading = f;
     D_01B0DC9C = 1;
-    func_01B02070();
+    overdrive_reel_reset();
 }

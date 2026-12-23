@@ -28,7 +28,7 @@
 #define SCENE_SET_MOTION scene_actor_set_motion
 #define SCENE_RESET_SPRITES scene_curve_pool_init
 #define SCENE_CIRCLE_PARTY scene_actors_place_in_circle
-#define SCENE_START_SCRIPT func_01B06918
+#define SCENE_START_SCRIPT scene_camera_start_script
 #define SCENE_START_SPRITE scene_curve_init
 #define SCENE_START_EFFECT scene_ppp_start_part
 #define SCENE_FORMATION_ORIGIN D_01B0D0F0

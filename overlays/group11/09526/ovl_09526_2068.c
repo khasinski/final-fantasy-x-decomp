@@ -18,7 +18,7 @@ extern int g_ovl_6c0;
 extern int MsGetMotionNum(int);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09526_2068(OvlTask_09526_2068 *task)
+void jecht_beam_motion_task(OvlTask_09526_2068 *task)
 {
     int x;
     OvlState_09526_2068 *st;

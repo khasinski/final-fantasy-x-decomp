@@ -14,7 +14,7 @@ extern int MsVoiceStatus(void);
 extern void effect_target_set_motion_speed(int, int);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09097_07d8(P8Task *t)
+void provoke_main_task(P8Task *t)
 {
     int done1;
     int done2;

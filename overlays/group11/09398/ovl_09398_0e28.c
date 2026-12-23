@@ -16,7 +16,7 @@ extern void effect_caster_face_target(int, int, int);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09398_0e28(P8Task *t)
+void bulldoze_main_task(P8Task *t)
 {
     int r;
 

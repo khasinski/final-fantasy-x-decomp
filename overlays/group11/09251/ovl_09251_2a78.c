@@ -136,7 +136,7 @@ static __inline__ void call_f2f0(void *p)
 /* DEBT(FAKE): Some overlay addresses in cases 20-22 are split into 0x01B00000/0x01B10000
  * bases plus offsets to prevent ee-gcc CSE/GCSE from hoisting repeated addresses into
  * callee-saved registers across calls. */
-void func_01B02A78(GravityTask *a0)
+void electrocute_scene_task(GravityTask *a0)
 {
     register u8 *r_16_1 __asm__("$16");   /* DEBT(REG): pin $s0 for D_01B01290 base in case 22 so addiu s0 schedules after swc1 $f0,100(v0) */
     register union { void *p; s32 i; } r_2_1 __asm__("$2"); /* DEBT(TYPE): unpinned int/ptr causes GCSE hoist (-8B) on pinned $v0 */

@@ -73,7 +73,7 @@ extern void func_01B0AF40(void *);
 extern void func_01B0B7B0(void *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B035D8(Task09386 *a0) {
+void elemental_shift_scene_task(Task09386 *a0) {
     union {
         Args24 a24;
         Args0D a0d;

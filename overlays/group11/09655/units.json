@@ -648,7 +648,7 @@
       "scene_slot80_pool_alloc": "0x01B062B0",
       "scene_sprite_pool_spawn_on_bones": "0x01B062E8",
       "scene_camera_set_yaw_pos": "0x01B06408",
-      "func_01B06918": "0x01B06918",
+      "scene_camera_start_script": "0x01B06918",
       "scene_camera_seq_stop": "0x01B06958",
       "scene_camera_seq_step": "0x01B06968",
       "dptoli": "0x002EC2A0"

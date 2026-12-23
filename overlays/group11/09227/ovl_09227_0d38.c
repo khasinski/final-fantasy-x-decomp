@@ -29,7 +29,7 @@ void pppGetRotMatrixZ(void *m, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void func_01B00938(float *p, float scale);
 
-int func_01B00D38(void)
+int swallow_update(void)
 {
     float a[4];
     float b[4];

@@ -21,7 +21,7 @@ extern void EgoTaskTag_push_back(void *);
 
 /* DEBT(FAKE): This C reconstruction reproduces the original high/low address
  * sequences and overlapping argument blocks with explicit scheduling hints. */
-void func_01B021B0(Work09464 *work)
+void ronso_seed_cannon_shot_start(Work09464 *work)
 {
     register u8 *r_2 __asm__("$2");
     register u8 *r_4 __asm__("$4");

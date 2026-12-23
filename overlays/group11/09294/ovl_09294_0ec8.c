@@ -21,7 +21,7 @@ extern BounceParticle *bounce_particle_pool_alloc(void);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void ovl_09294_0ec8(P8CharacterPath *arg)
+void thwack_path_debris_cb(P8CharacterPath *arg)
 {
     float v00[4];
     float v10[4];

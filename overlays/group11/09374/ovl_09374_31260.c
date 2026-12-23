@@ -24,7 +24,7 @@ static __inline__ void call_39eb8(void *a0) {
     EgoTaskTag_init(m);
 }
 
-int ovl_09374_31260(void) {
+int boss_fire_init(void) {
     void *m0[2];
     void *p;
 

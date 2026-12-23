@@ -18,7 +18,7 @@ extern void **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(void *, void *);
 extern ShapeParticle *simple_particle_pool_alloc(void);
 
-void ovl_09215_1038(Ovl09215Obj *obj)
+void burst_breath_emit_sparks_cb(Ovl09215Obj *obj)
 {
     int i;
 

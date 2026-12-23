@@ -23,7 +23,7 @@ static __inline__ void addPosition(float *out, float *left, float *right)
     OVL_ADD_XYZ_SPLIT_PAIR(out, left, right);
 }
 
-void func_01B00F30(void *task)
+void lancet_beam_draw_task(void *task)
 {
     Matrix object, view, projection, rotation, scale, basis;
     float center[4], position[4], offset[4], direction[4];

@@ -115,13 +115,13 @@ extern void func_01B07E80(void *);
 extern void func_01B04150(void *);
 extern void func_01B0AF58(void *);
 extern void func_01B08350(void *);
-extern void func_01B02A90(void *);
+extern void EgoMovMat_init(void *);
 extern void func_01B0C678(void *);
 extern void func_01B071C8(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void func_01B0BE08(void *);
 extern void func_01B0BDD0(void *);
-extern void func_01B02168(void *, void *);
+extern void jecht_beam_motion_start(void *, void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B02F88(void *);
@@ -194,7 +194,7 @@ static inline void call_2a90(void *p0, void *p4, void *p8, void *pC, void *p10)
     a.p0 = p0;
     *(volatile void **)&a.p4 = p4;
     a.p8 = p8;
-    func_01B02A90(&a);
+    EgoMovMat_init(&a);
 }
 
 static inline void call_c678(void *p0, void *p4, void *p8, void *pC, void *p10, int w14)
@@ -286,7 +286,7 @@ static inline void set_ae0(Ovl9526ObjAE0 *o, float z, float p1, float one)
     o->f30 = one;
 }
 
-void func_01B021D8(Ovl09526Task *task)
+void jecht_beam_scene_task(Ovl09526Task *task)
 {
     u32 pad[4];
     void *d0;
@@ -339,7 +339,7 @@ top:
         call_72f8(&D_01B00AE0, 0, 0.025f);
         call_be08(s->sD60, D_01B00A98, D_01B00870, s->s6A0, D_01B006B8, 0);
         call_bdd0(s->sD60, 0);
-        func_01B02168(s->sDD0, s->s570);
+        jecht_beam_motion_start(s->sDD0, s->s570);
         s->state = 10;
         goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 10:

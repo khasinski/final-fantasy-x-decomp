@@ -33,6 +33,6 @@ P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 void effect_task_free(P8Task *);
 void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
-void func_01B01250(HazeParticle *);
+void karma_trail_anchor_bone24_cb(HazeParticle *);
 
 #endif

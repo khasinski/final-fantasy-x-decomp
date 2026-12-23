@@ -88,7 +88,7 @@ extern struct Chr *MsGetChrHandle(int arg);
 extern s32 MsEffectCheckMotion(s32);
 extern void MsEffectEndMotion(s32, s32);
 
-extern void func_01B02470(void *);
+extern void ego_swallow_pull_start(void *);
 extern void func_01B041E0(void *);
 extern void func_01B04250(void *);
 extern void func_01B042C0(void *);
@@ -154,7 +154,7 @@ typedef union {
     s32 i;
 } Reg2500;
 
-void func_01B02500(Arg2500 *a0)
+void ego_swallow_scene_task(Arg2500 *a0)
 {
     register Reg2500 r6 __asm__("$6"); /* DEBT(REG): keeps arg/temp in a2 for func_01B042C0 delay-slot store and D_01B0FE1C load */
     register void *r5 __asm__("$5"); /* DEBT(REG): keeps D_01B00A44/D_01B0FDF0 temps in a1 across case 10/11 */
@@ -229,7 +229,7 @@ void func_01B02500(Arg2500 *a0)
         s0fb0->w30 = 0x1555;
         s0fb0->w34 = 0;
         s0fb0->w38 = 0;
-        func_01B02470(D_01B017B0);
+        ego_swallow_pull_start(D_01B017B0);
         fp->state = 10;
     }
     /* fallthrough */

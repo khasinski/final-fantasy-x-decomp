@@ -26,10 +26,10 @@ extern int effect_motion_seq_update(P8Motion *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int effect_get_caster_chr_id(void);
-extern void fn_1250(P8Task *);
-extern void fn_0978(P8Task *);
+extern void spare_change_bounce_coins_task(P8Task *);
+extern void spare_change_throw_coins_task(P8Task *);
 
-int ovl_09062_0830(void)
+int spare_change_scene_init(void)
 {
     u8 *p;
     P8PppMgr *mgr;
@@ -52,9 +52,9 @@ int ovl_09062_0830(void)
     }
     effect_motion_seq_init(-1, &g_ovl_6108, g_data_03b8);
     effect_motion_seq_update(&g_ovl_6108);
-    effect_task_enqueue(effect_task_alloc(fn_1250));
+    effect_task_enqueue(effect_task_alloc(spare_change_bounce_coins_task));
     idx = effect_get_caster_chr_id();
-    t = effect_task_alloc(fn_0978);
+    t = effect_task_alloc(spare_change_throw_coins_task);
     t->arg.value = g_tbl_2e8[idx];
     t->group = 2;
     effect_task_enqueue(t);

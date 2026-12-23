@@ -2,7 +2,7 @@
 typedef unsigned char u8;
 
 extern void EgoTgts64_init_random(void *msg);
-extern void fn_ovl_30f40(void *a0, int a1);
+extern void boss_fire_burst_start(void *a0, int a1);
 
 extern void *g_ovl_ptr_388;
 extern u8 g_ovl_dat_3df0[];
@@ -18,7 +18,7 @@ typedef struct {
 } Msg31580;
 
 
-void ovl_09374_31080(void **arg) {
+void boss_fire_scene_task(void **arg) {
     u8 *ctx = (u8 *)arg[1];
     void *m0[6];
     void *m_end;
@@ -45,7 +45,7 @@ void ovl_09374_31080(void **arg) {
         if (*(int *)(ctx + 40) < 26) {
             break;
         }
-        fn_ovl_30f40(g_ovl_dat_3df0 + *(int *)(ctx + 44) * 2848, *(int *)(ctx + 44));
+        boss_fire_burst_start(g_ovl_dat_3df0 + *(int *)(ctx + 44) * 2848, *(int *)(ctx + 44));
         *(int *)(ctx + 44) += 1;
         *(int *)(ctx + 36) += 1;
         if (*(int *)(ctx + 36) >= g_ovl_cnt_2fd0) {

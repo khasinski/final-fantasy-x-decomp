@@ -50,7 +50,7 @@ extern void fn_ovl_6e90(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void fn_ovl_a5c0(void *);
 extern void fn_ovl_a588(void *);
-extern void fn_ovl_2270(void *, void *);
+extern void jecht_bomber_hit_start(void *, void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoNode_detach(void *);
 extern void fn_ovl_2c50(void *);
@@ -70,7 +70,7 @@ typedef struct {
     u32 w2;
 } Msg23F0C;
 
-void ovl_09522_23f0(OvlCtx2 *a0)
+void jecht_bomber_scene_task(OvlCtx2 *a0)
 {
     OvlObj2 *s4 = a0->obj;
     u32 pad00[4];
@@ -222,7 +222,7 @@ void ovl_09522_23f0(OvlCtx2 *a0)
         a10.f.w1 = 0;
         fn_ovl_a588(p);
 
-        fn_ovl_2270(s4->suba80, s4->sub50);
+        jecht_bomber_hit_start(s4->suba80, s4->sub50);
         s4->state = 20;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }

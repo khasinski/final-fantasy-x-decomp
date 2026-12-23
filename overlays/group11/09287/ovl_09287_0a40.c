@@ -45,13 +45,13 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void simple_particle_pool_init(void *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void func_01B00D70(P8Task *);
-extern void func_01B00DF0(P8Task *);
-extern void func_01B011D0(void);
-extern void func_01B012A8(void);
+extern void bash_charge_main_task(P8Task *);
+extern void bash_charge_emit_dust_task(P8Task *);
+extern void bash_charge_orient_targets_cb(void);
+extern void bash_charge_attach_bone6_cb(void);
 extern void particle_apply_damage(void);
 
-s32 ovl_09287_0a40(void)
+s32 bash_charge_scene_init(void)
 {
     u8 *p = D_01B938C0;
     P8PppMgr *mgr;
@@ -67,9 +67,9 @@ s32 ovl_09287_0a40(void)
     mgr->cfg = P8ParticleConfig(D_01B0C120, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B06DD0, 0x100000);
     e = &D_01B06CA0;
-    particle_mgr_start(mgr, e, 2, 0x30, 0xA, (void *)func_01B011D0, 0.4f);
+    particle_mgr_start(mgr, e, 2, 0x30, 0xA, (void *)bash_charge_orient_targets_cb, 0.4f);
     effect_target_get_pos(0, e->subD0, 0);
-    e->p104 = (void *)func_01B012A8;
+    e->p104 = (void *)bash_charge_attach_bone6_cb;
 
     e = D_01B06010;
     for (i = 0; i < D_01B00618[1]; i++, e++) {
@@ -103,12 +103,12 @@ s32 ovl_09287_0a40(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(func_01B00DF0);
+    t = effect_task_alloc(bash_charge_emit_dust_task);
     effect_task_enqueue(t);
 
     simple_particle_pool_init(p + 0x220000, 0x200);
 
-    t = effect_task_alloc(func_01B00D70);
+    t = effect_task_alloc(bash_charge_main_task);
     t->group = 2;
     effect_task_enqueue(t);
 

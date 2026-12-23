@@ -10,7 +10,7 @@ extern u8 *D_01B064A4;
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09290_0cb8(P8Task *a0)
+void toxic_spray_main_task(P8Task *a0)
 {
     int r = effect_motion_seq_update(&D_01B050E8);
     if (particle_mgr_update(D_01B05FA0, D_01B064A4) == 1 && r == 1 && D_01B05F9C == 1) {

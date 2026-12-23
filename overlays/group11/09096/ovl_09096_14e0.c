@@ -13,7 +13,7 @@ extern int MsVoiceStatus(void);
 extern void threaten_target_restore_tex(void);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09096_14e0(P8Task *t)
+void threaten_main_task(P8Task *t)
 {
     int done = effect_motion_seq_update(&D_01B054A8);
 

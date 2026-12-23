@@ -11,7 +11,7 @@ void mtx_rot_zxy(void *a0, void *a1);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
 void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 
-void func_01B00D40(float *a0, void *a1, void *a2)
+void lancet_beam_init(float *a0, void *a1, void *a2)
 {
     Beam *beam = D_01B05B58;
     BeamSegment *segment;

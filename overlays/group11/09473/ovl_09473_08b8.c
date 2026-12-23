@@ -11,7 +11,7 @@ extern void Ch_OptposGet(struct Chr *, int, void *);
 extern void *Ch_GetRootGlobalMatrix(struct Chr *, void *);
 extern void sceVu0CopyVector(float *, float *);
 
-int ovl_09473_08b8(Slot80 *a0) {
+int instant_death_part3_start(Slot80 *a0) {
     float mat[4][4];
     float vec[4];
     int diff;

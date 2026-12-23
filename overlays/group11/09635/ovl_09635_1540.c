@@ -7,7 +7,7 @@ extern u8 *D_01B07630;
 
 void effect_screen_fade_gray_start(void *a0, int a1, int a2, float f0, float f1);
 
-void func_01B01540(void)
+void hellbiter_fade_restore_cb(void)
 {
     u8 *p = D_01B07630 + 0x1A60;
 

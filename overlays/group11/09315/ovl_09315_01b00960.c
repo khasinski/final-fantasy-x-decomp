@@ -13,7 +13,7 @@ extern u8 *D_01B066F4;
 
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
-extern void func_01B00C28(P8Task *);
+extern void karma_spawn_trails_task(P8Task *);
 extern void func_01B01248(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
@@ -24,7 +24,7 @@ extern void effect_set_map_color_mod(int);
 extern void effect_se_play(void *, int, int, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
-int func_01B00960(void)
+int karma_scene_init(void)
 {
     float v0[4];
     float v1[4];
@@ -71,7 +71,7 @@ int func_01B00960(void)
     proc->group = 1;
     effect_task_enqueue(proc);
 
-    proc = effect_task_alloc(func_01B00C28);
+    proc = effect_task_alloc(karma_spawn_trails_task);
     effect_task_enqueue(proc);
 
     proc = effect_task_alloc(effect_script_particles_poll);

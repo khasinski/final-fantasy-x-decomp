@@ -11,7 +11,7 @@
     "syms": {
       "shape_draw_work_reset_packet": "0x01B00B28",
       "fn_ovl_0b58": "0x01B00B58",
-      "fn_ovl_0fa0": "0x01B00FA0",
+      "burst_breath_main_task": "0x01B00FA0",
       "effect_targets_sort_list": "0x01B01390",
       "effect_task_alloc": "0x01B03BE8",
       "effect_task_enqueue": "0x01B03DB0",
@@ -53,7 +53,7 @@
       "D_01B09348": "0x01B09348",
       "D_01B0EBC0": "0x01B0EBC0",
       "func_002DD038": "0x002DD038",
-      "func_01B01038": "0x01B01038",
+      "burst_breath_emit_sparks_cb": "0x01B01038",
       "effect_target_get_chr_id": "0x01B013D8",
       "effect_target_get_yaw": "0x01B01500",
       "effect_target_get_pos": "0x01B01628",

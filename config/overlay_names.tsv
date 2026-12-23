@@ -5342,3 +5342,233 @@ overlays/group11/09111/ovl_09111_0b20.c	ovl_09111_0b20	bribe_main_task	Shared [9
 overlays/group11/09111/ovl_09111_0d68.c	ovl_09111_0d68	bribe_attach_caster_bone_cb	Shared [9111, 9099] Bribe particle callback sampling caster bone position into particle posd0 and clearing callback.
 overlays/group11/09111/ovl_09111_0da0.c	ovl_09111_0da0	bribe_uw_flee_start	Builds curved 6-point underwater flee path for bribed target and enqueues bribe_uw_flee_task.
 overlays/group11/09111/ovl_09111_0da0.c	ovl_09111_0f40	bribe_uw_flee_task	Task steering bribed target along smooth spline path, fading target transparent, and applying completion.
+overlays/group11/09150/ovl_09150_1e68.c	func_01B01E68	ultima_scene_task	Ultima main scene Ego state-machine task driving sound, ambient light restore, and teardown.
+overlays/group11/09150/ovl_09150_27e0.c	ovl_09150_27e0	ultima_init	Ultima overlay init setting up battle targets, Ego task tag, particle env, cues, and starting scene task.
+overlays/group11/09150/ovl_09150_2920.c	func_01B02920	ultima_cleanup	Ultima overlay cleanup callback invoking func_0029A890 to restore state set by ultima_init.
+overlays/group11/09150/ovl_09150_8478.c	func_01B08478	EgoOfsVec_init	EgoOfsVec constructor attaching node, binding reference child pointer, and initializing scale factor to 1.0f.
+overlays/group11/09150/ovl_09150_8500.c	func_01B08500	EgoOfsVec_visit	EgoOfsVec::visit visiting referenced child node and setting output vector to child position plus offset.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0970	shade_breath_scene_init	Breath (401E) scene init configuring particle mgr, per-target distances, motion seq, and main task.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0c00	shade_breath_main_task	Breath (401E) main task stepping target shade hits, particles, motion seq, restoring shade colors, and terminating.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0ce8	shade_breath_update_targets	Checks breath wave arrival against each target, dims target shade color to 0.5, and restores after 40 frames.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0f28	shade_breath_attach_mouth_cb	Particle callback orienting breath stream along caster bone 21 matrix for first 80 frames.
+overlays/group11/09218/ovl_09218_0970.c	ovl_09218_0fd0	shade_breath_attach_ground_cb	Particle callback aligning ground breath projection to caster bone 21 yaw and ground height.
+overlays/group11/09242/ovl_09242.c	func_01B00508	self_destruct_load_resources	Loads all OEF2 textures and CLUTs, cues sounds, and fetches blast SE entry for Self-Destruct.
+overlays/group11/09242/ovl_09242.c	func_01B005F0	self_destruct_init	Self-Destruct overlay init capturing caster/target positions and starting explosion particle part 0.
+overlays/group11/09242/ovl_09242.c	func_01B007E0	self_destruct_draw_flash	Computes triangular ramp alpha and submits fullscreen flash packet via op_flash_ot.
+overlays/group11/09242/ovl_09242.c	func_01B00870	self_destruct_ready_and_motion_step	Waits for cues, tints caster red at peak, plays blast SE, hides caster, and applies damage at frame 85.
+overlays/group11/09242/ovl_09242.c	func_01B00AD0	self_destruct_update	Self-Destruct per-frame update stepping blast particles and flash overlay and terminating after detonation.
+overlays/group11/09287/ovl_09287_0a40.c	ovl_09287_0a40	bash_charge_scene_init	Bash/Nautilus Charge scene init configuring particle mgr, simple particle pool, and main and dust tasks.
+overlays/group11/09287/ovl_09287_0d70.c	ovl_09287_0d70	bash_charge_main_task	Bash/Nautilus Charge main task updating particle mgr and motion seq and terminating after delay.
+overlays/group11/09287/ovl_09287_0df0.c	ovl_09287_0df0	bash_charge_emit_dust_task	Spawns two randomized dust/spray simple particles per frame near caster bone 6 during charge.
+overlays/group11/09287/ovl_09287_11d0.c	ovl_09287_11d0	bash_charge_orient_targets_cb	Sets each target hit particle yaw opposite caster facing angle.
+overlays/group11/09287/ovl_09287_11d0.c	ovl_09287_12a8	bash_charge_attach_bone6_cb	Snaps initial charge particle position and yaw to caster bone 6 on tick 0.
+overlays/group11/09290/ovl_09290_0a50.c	ovl_09290_0a50	toxic_spray_scene_init	Toxic Spray/Venom scene init configuring particle mgr, parabolic arc state, motion seq, and tasks.
+overlays/group11/09290/ovl_09290_0cb8.c	ovl_09290_0cb8	toxic_spray_main_task	Toxic Spray/Venom main task updating motion seq and particles and scheduling termination once arc completes.
+overlays/group11/09290/ovl_09290_0d48.c	ovl_09290_0d48	toxic_spray_arc_task	Task advancing venom projectile along quadratic Bezier arc and spawning spray emitter on launch.
+overlays/group11/09290/ovl_09290_0d48.c	ovl_09290_0ee8	toxic_spray_droplet_hit_cb	Transforms droplet to world space and spawns ground puddle particle via toxic_spray_puddle_alloc on floor hit.
+overlays/group11/09290/ovl_09290_1020.c	ovl_09290_1020	toxic_spray_puddle_alloc	Allocates next free slot from 12-entry Toxic Spray ground puddle pool.
+overlays/group11/09294/ovl_09294_0900.c	ovl_09294_0900	thwack_scene_init	Thwack (6010) scene init configuring particle mgr, simple/bounce particle pools, character paths, and main task.
+overlays/group11/09294/ovl_09294_0c78.c	ovl_09294_0c78	thwack_main_task	Thwack (6010) main task polling all character paths, motion seq, and particle mgr before terminating.
+overlays/group11/09294/ovl_09294_0c78.c	ovl_09294_0da0	thwack_path_dust_cb	Character-path callback spawning rising dust sprite every other frame along path.
+overlays/group11/09294/ovl_09294_0ec8.c	ovl_09294_0ec8	thwack_path_debris_cb	Character-path callback emitting randomized impact debris sprites while remaining < 19.
+overlays/group11/09294/ovl_09294_13a8.c	ovl_09294_13a8	thwack_return_path_cb	Character-path completion callback returning caster to battle home position over 12 frames.
+overlays/group11/09316/ovl_09316_2438.c	ovl_09316_2438	leaping_swing_delay_task	Leaping Swing/Shinryudan timer Ego task waiting 0x5A frames before unlinking.
+overlays/group11/09316/ovl_09316_24c0.c	func_01B024C0	ego_build_ground_omd_256	Shared [9316, 9317] builds textured ground rectangle OMD (size 0x100) via yiRectToOMD and yiRectToOMD_maketex.
+overlays/group11/09316/ovl_09316_26a0.c	ovl_09316_26a0	leaping_swing_scene_task	Leaping Swing/Shinryudan main scene Ego state-machine task ending caster motion and EgoChrDraw on completion.
+overlays/group11/09316/ovl_09316_2da0.c	ovl_09316_2da0	leaping_swing_init	Leaping Swing/Shinryudan overlay init configuring battle targets, Ego task tag, particle env, cues, and scene task.
+overlays/group11/09320/ovl_09320_0930.c	func_01B00930	sonic_tail_scene_init	Sonic Tail/Space-Time Vorpal scene init configuring particle mgr, strip fade state, motion seq, and tasks.
+overlays/group11/09320/ovl_09320_0b70.c	ovl_09320_0b70	effect_motion_particles_done_task	Shared [9320, 9224] main task updating motion seq and particle mgr and terminating once done flag is set.
+overlays/group11/09320/ovl_09320_0c00.c	ovl_09320_0c00	sonic_tail_attach_bone77_cb	Sonic Tail particle callback tracking caster bone 0x77 position into particle translation.
+overlays/group11/09320/ovl_09320_0c18.c	ovl_09320_0c18	sonic_tail_strip_fade_task	Sonic Tail task stepping 3-phase RGBA ramp and rendering jittered horizontal screen strip distortion.
+overlays/group11/09320/ovl_09320_strip_fade.c	func_01B00E58	effect_draw_jittered_screen_strips	Submits scratchpad GIF DMA packet rendering horizontally/vertically jittered framebuffer strips with RGBA tint.
+overlays/group11/09489/ovl_09489_2f78.c	func_01B02F78	ultima_fury_blast_task	Ultima Fury per-blast Ego task applying target damage at frame 90 and tearing down blast nodes.
+overlays/group11/09489/ovl_09489_30f0.c	func_01B030F0	ultima_fury_blast_start	Initializes EgoTask for ultima_fury_blast_task, configures randomized blast offset, and binds target list.
+overlays/group11/09489/ovl_09489_3370.c	func_01B03370	ultima_fury_scene_task	Ultima Fury main scene Ego state-machine task spawning blasts, restoring ambient light, and unlinking.
+overlays/group11/09489/ovl_09489_3d48.c	func_01B03D48	ultima_fury_init	Ultima Fury overlay init setting up targets, particle env, cues, camera buffer from hit count, and scene task.
+overlays/group11/09489/ovl_09489_3ea0.c	func_01B03EA0	ego_effect_cleanup_clear_flag	Shared [9489, 9190] overlay cleanup invoking func_0029A890 to clear bit 1 of D_00703FF0.bE.
+overlays/group11/09526/ovl_09526_2068.c	ovl_09526_2068	jecht_beam_motion_task	Jecht Beam caster motion Ego task switching to motion 0x7A/0x8A after delay and unlinking when finished.
+overlays/group11/09526/ovl_09526_2168.c	func_01B02168	jecht_beam_motion_start	Initializes EgoTask for jecht_beam_motion_task and pushes onto Ego task tag.
+overlays/group11/09526/ovl_09526_21d8.c	func_01B021D8	jecht_beam_scene_task	Jecht Beam main scene Ego state-machine task driving beam nodes and teardown.
+overlays/group11/09526/ovl_09526_2a90.c	ovl_09526_2a90	EgoMovMat_init	EgoMovMat constructor attaching node to parent, initializing identity matrices and default vector, and setting vtable.
+overlays/group11/09635/ovl_09635_09c0.c	func_01B009C0	hellbiter_ready_poll	Waits for cues and head character load, marks effect ready, runs hellbiter_scene_init, and installs update hooks.
+overlays/group11/09635/ovl_09635_1020.c	func_01B01020	hellbiter_fade_dim_cb	Starts 30-frame gray screen dim fade from 1.0 to 0.5 during Hellbiter.
+overlays/group11/09635/ovl_09635_1540.c	func_01B01540	hellbiter_fade_restore_cb	Starts 30-frame gray screen restore fade from 0.5 back to 1.0 during Hellbiter.
+overlays/group11/09635/ovl_09635_18e8.c	func_01B018E8	hellbiter_set_target_yaw	Wraps angle 3*pi/2 - a0 into [-pi, pi] and applies via effect_target_set_rot.
+overlays/group11/09635/ovl_09635_18e8.c	func_01B01958	hellbiter_target_get_pos	Reads target character world/optpos/ground position according to mode selector a2.
+overlays/group11/09655/ovl_09655_more500_23d8.c	func_01B023D8	scene_pad_get_held	Returns current held controller button bitmask for pad index i.
+overlays/group11/09655/ovl_09655_more500_23f0.c	func_01B023F0	scene_pad_get_released	Returns newly released controller button bitmask for pad index i.
+overlays/group11/09655/ovl_09655_more500_2408.c	func_01B02408	scene_pad_get_trigger	Returns newly pressed (trigger) controller button bitmask for pad index i.
+overlays/group11/09655/ovl_09655_more500_6918.c	func_01B06918	scene_camera_start_script	Selects camera script index, resets frame/counters, and applies initial keyframe.
+overlays/group11/09655/ovl_09655_more500_69d0.c	func_01B069D0	scene_after_ot3d_draw_pools	After-OT3D callback stepping PPP part and drawing curve and line-trail pools.
+overlays/group11/09062/ovl_09062_0830.c	ovl_09062_0830	spare_change_scene_init	Spare Change scene init configuring particle mgr, coin pool, motion seq, and coin bounce and throw tasks.
+overlays/group11/09062/ovl_09062_0978.c	ovl_09062_0978	spare_change_throw_coins_task	Task waiting caster delay, spawning coin projectiles scaled to gil amount, and switching to particle poll.
+overlays/group11/09062/ovl_09062_0fe0.c	ovl_09062_0fe0	spare_change_coin_hit_cb	Coin impact callback spawning hit particle (with damage on index 0) and initializing coin ground-bounce state.
+overlays/group11/09062/ovl_09062_1250.c	ovl_09062_1250	spare_change_bounce_coins_task	Steps physics, ground bounce damping, and fade-out free for up to 24 Spare Change coins.
+overlays/group11/09063/ovl_09063_0830.c	ovl_09063_0830	spare_change_uw_scene_init	Underwater Spare Change scene init configuring particle mgr, coin pool, motion seq, and float and throw tasks.
+overlays/group11/09063/ovl_09063_0978.c	ovl_09063_0978	spare_change_uw_throw_coins_task	Underwater task spawning coin projectiles scaled to gil amount and switching to particle poll.
+overlays/group11/09063/ovl_09063_0fe8.c	ovl_09063_0fe8	spare_change_uw_coin_hit_cb	Underwater coin impact callback spawning hit particle and initializing underwater coin drift state.
+overlays/group11/09063/ovl_09063_0fe8.c	ovl_09063_1268	spare_change_uw_drift_coins_task	Steps underwater drag, spin damping, and fade-out free for up to 24 Spare Change coins.
+overlays/group11/09097/ovl_09097_0590.c	ovl_09097_0590	provoke_voice_ready_poll	Polls MsVoiceStandby when caster is Tidus (chr 0) before starting Provoke scene.
+overlays/group11/09097/ovl_09097_05d0.c	ovl_09097_05d0	provoke_scene_init	Provoke scene init configuring animated particle pool, optional opt1 burst task, and main task.
+overlays/group11/09097/ovl_09097_07d8.c	ovl_09097_07d8	provoke_main_task	Provoke main task waiting for motion seq, particles, and voice completion before terminating.
+overlays/group11/09097/ovl_09097_08b8.c	ovl_09097_08b8	voice_start_task	Shared [9097, 9096] task triggering MsVoiceStart, marking voice started flag, and freeing itself.
+overlays/group11/09216/ovl_09216_0970.c	ovl_09216_0970	stream_breath_scene_init	Breath (401C) scene init configuring particle mgr, per-target distances, motion seq, and main task.
+overlays/group11/09216/ovl_09216_0970.c	ovl_09216_0b98	stream_breath_main_task	Breath (401C) main task updating target hits, particle mgr, and motion seq before terminating.
+overlays/group11/09216/ovl_09216_0970.c	ovl_09216_0c18	stream_breath_update_targets	Checks breath stream arrival against each target and spawns hit impact particle with damage.
+overlays/group11/09216/ovl_09216_0970.c	ovl_09216_0db8	stream_breath_attach_mouth_cb	Particle callback orienting breath stream along caster bone 21 matrix for first 80 frames.
+overlays/group11/09227/ovl_09227_06d8.c	func_01B006D8	swallow_init	Swallow (4005) overlay init capturing caster/target/weapon handles and starting 2 particle parts.
+overlays/group11/09227/ovl_09227_position.c	func_01B00938	swallow_eval_pull_pos	Evaluates scaled pull vector offset from target anchor with vertical bias for Swallow.
+overlays/group11/09227/ovl_09227_09a8.c	ovl_09227_09a8	swallow_ready_and_pull_step	Waits for cues, spins and pulls target toward caster via Ch_SetOrgMatrix, and disables shadow.
+overlays/group11/09227/ovl_09227_0d38.c	func_01B00D38	swallow_update	Swallow (4005) per-frame update stepping suction particles and restoring org matrix/shadow at frame 0x183.
+overlays/group11/09295/ovl_09295_0940.c	ovl_09295_0940	thwack_launch_scene_init	Thwack (6011) scene init setting up particle mgr, motion paths, screen blur, and main task.
+overlays/group11/09295/ovl_09295_0e50.c	ovl_09295_0e50	thwack_launch_main_task	Thwack (6011) main task polling target launch paths and particles, hiding targets, and terminating.
+overlays/group11/09295/ovl_09295_0e50.c	ovl_09295_0f88	thwack_launch_path_task	Task advancing target along cubic Bezier knockback path and orienting along tangent.
+overlays/group11/09295/ovl_09295_1130.c	ovl_09295_1130	thwack_launch_debris_cb	Path callback emitting randomized dust/debris sprites while remaining < 19.
+overlays/group11/09306/ovl_09306_1f48.c	func_01B01F48	ego_swallow_pull_task	Swallow (602E) Ego target-pull state-machine task binding target to caster element and detaching EgoTgts.
+overlays/group11/09306/ovl_09306_2470.c	func_01B02470	ego_swallow_pull_start	Initializes EgoTask for ego_swallow_pull_task and sets up EgoTgts node.
+overlays/group11/09306/ovl_09306_2500.c	func_01B02500	ego_swallow_scene_task	Swallow (602E) main scene Ego state-machine task driving caster swallow sequence and unlinking.
+overlays/group11/09306/ovl_09306_3470.c	func_01B03470	EgoTgts_detach_all	Detaches all child target items in an EgoTgts container and unlinks the container node from its parent.
+overlays/group11/09315/ovl_09315_01b00960.c	func_01B00960	karma_scene_init	Karma scene init setting up particle mgr, haze scene work, spawner task, and particle poll task.
+overlays/group11/09315/ovl_09315_01b00c28.c	ovl_09315_01b00c28	karma_spawn_trails_task	Karma task spawning seeded haze trail tasks and triggering screen gray fade on completion.
+overlays/group11/09315/ovl_09315_01b01090.c	func_01B01090	karma_trail_update_task	Karma per-trail task advancing seeded trail progress and drawing haze via seeded_trail_draw_haze.
+overlays/group11/09315/ovl_09315_01b01250.c	func_01B01250	karma_trail_anchor_bone24_cb	Sets Karma haze trail start control point from caster bone 0x18 offset.
+overlays/group11/09328/ovl_09328_08a0.c	ovl_09328_08a0	blitzball_rush_scene_init	Blitzball Rush scene init setting up particle mgr, projectile flights, bounce particle pool, and main task.
+overlays/group11/09328/ovl_09328_0e18.c	ovl_09328_0e18	blitzball_rush_main_task	Blitzball Rush main task updating motion seq, sound seq, and particle mgr before terminating.
+overlays/group11/09328/ovl_09328_0e18.c	ovl_09328_0ed8	blitzball_rush_ground_hit_cb	Projectile callback detecting court floor impact, clamping to y=0, and spawning bounce debris.
+overlays/group11/09328/ovl_09328_0e18.c	ovl_09328_1040	blitzball_rush_target_hit_cb	Projectile impact callback spawning damage hit particle at target position and bounce debris.
+overlays/group11/09349/ovl_09349_0b50.c	ovl_09349_0b50	meteor_strike_scene_init	Meteor Strike scene init configuring particle mgr, animated particle pool, motion seq, and main task.
+overlays/group11/09349/ovl_09349_10a0.c	ovl_09349_10a0	meteor_strike_main_task	Meteor Strike main task triggering timed vibration streams, updating motion/particles, and terminating.
+overlays/group11/09349/ovl_09349_10a0.c	ovl_09349_1188	meteor_strike_attach_bone92_cb	Meteor Strike particle callback tracking caster bone 92 position into particle translation.
+overlays/group11/09349/ovl_09349_11a0.c	ovl_09349_11a0	meteor_strike_emit_sparks_cb	Meteor Strike callback spawning 4 shrinking animated spark particles around meteor position.
+overlays/group11/09374/ovl_09374_30c58.c	ovl_09374_30c58	boss_fire_burst_task	Boss Fire (6039) per-target burst Ego task stepping 4 timed fire bursts and unlinking.
+overlays/group11/09374/ovl_09374_30f40.c	ovl_09374_30f40	boss_fire_burst_start	Initializes EgoTask for boss_fire_burst_task and attaches target position and sound nodes.
+overlays/group11/09374/ovl_09374_31080.c	ovl_09374_31080	boss_fire_scene_task	Boss Fire (6039) main scene Ego task dispatching fire bursts across targets and unlinking.
+overlays/group11/09374/ovl_09374_31260.c	ovl_09374_31260	boss_fire_init	Shared [9374, 9537] Boss Fire overlay init configuring battle targets, particle env, cues, and scene task.
+overlays/group11/09385/ovl_09385.c	func_01B00888	gagazet_seymour_init	Gagazet Prominence Seymour event init binding PC2 handles 7 and 20 and cueing OEF2 textures/sounds.
+overlays/group11/09385/ovl_09385.c	func_01B00920	gagazet_seymour_ready_poll	Polls cue completion, marks effect ready, and waits for motion level > 0.
+overlays/group11/09385/ovl_09385.c	func_01B009C8	gagazet_seymour_midpoint_cb	Script callback computing midpoint of bones 19 and 35 on handle 20 and transforming by D_01B015C0.
+overlays/group11/09385/ovl_09385.c	func_01B00A80	gagazet_seymour_update	Gagazet Prominence Seymour per-frame update stepping active particle slot and terminating at counter 50.
+overlays/group11/09421/ovl_09421_0950.c	ovl_09421_0950	pollen_scene_init	Pollen/Goodnight scene init configuring particle mgr, animated particle pool, motion seq, and main task.
+overlays/group11/09421/ovl_09421_0c68.c	ovl_09421_0c68	pollen_main_task	Pollen/Goodnight main task waiting for motion seq, particle mgr, and animated particles before terminating.
+overlays/group11/09421/ovl_09421_0d00.c	ovl_09421_0d00	pollen_emit_spores_cb	Particle callback emitting 4 tinted fading spore sprites per tick for first 26 frames.
+overlays/group11/09421/ovl_09421_0f00.c	ovl_09421_0f00	pollen_emit_cloud_task	Task emitting colored fading spore sprites around target position after delay until timer expires.
+overlays/group11/09433/ovl_09433_3458.c	func_01B03458	spherimorph_spawn_scene_task	Macalania Spring Spherimorph Spawn main scene Ego state-machine task.
+overlays/group11/09433/ovl_09433_3f58.c	func_01B03F58	EgoRing_pop_segments	Consumes n entries from circular ring buffer, advancing read offset across wrap boundary.
+overlays/group11/09433/ovl_09433_4110.c	func_01B04110	EgoAncBld_init_source	EgoAncBld constructor attaching node, configuring 0x80x0x40 ring storage, and binding source pointer.
+overlays/group11/09463/ovl_09463_0980.c	func_01B00980	bomb_self_destruct_scene_init	Self-Destruct (306B) scene init setting up particle mgr, animated particle pool, ember task, and main task.
+overlays/group11/09463/ovl_09463_0d58.c	ovl_09463_0d58	bomb_self_destruct_main_task	Self-Destruct (306B) main task hiding caster at detonation timer, polling path/particles, and terminating.
+overlays/group11/09463/ovl_09463_0e20.c	ovl_09463_0e20	bomb_self_destruct_emit_embers_task	Task emitting 2 orange fading animated ember sprites per frame until detonation countdown finishes.
+overlays/group11/09463/ovl_09463_1038.c	ovl_09463_1038	bomb_self_destruct_vibrate_cb	Particle callback playing vibration stream 1 and clearing callback pointer.
+overlays/group11/09464/ovl_09464_1f00.c	ovl_09464_1f00	ronso_seed_cannon_shot_task	Seed Cannon (306A) projectile Ego task tracking flight, fading sprite alpha, and unlinking.
+overlays/group11/09464/ovl_09464_21b0.c	func_01B021B0	ronso_seed_cannon_shot_start	Sets up Ego projectile nodes and launches Seed Cannon (306A) shot.
+overlays/group11/09464/ovl_09464_25c8.c	ovl_09464_25c8	ronso_seed_cannon_scene_task	Seed Cannon (306A) main scene Ego task playing caster motions 0xB8/0xB9, firing shot, and ending motion.
+overlays/group11/09464/ovl_09464_2780.c	ovl_09464_2780	ronso_seed_cannon_init	Seed Cannon (306A) overlay init setting up targets, particle env, cues, and starting scene task.
+overlays/group11/09473/ovl_09473_08b8.c	ovl_09473_08b8	instant_death_part3_start	Starts Death (3120) particle part 3 at target optpos 16 with root-height scale and plays 3D SE.
+overlays/group11/09473/ovl_09473_0ad0.c	func_01B00AD0	instant_death_init	Death (3120) overlay init binding particle resources, timed effect ring, and target handle.
+overlays/group11/09473/ovl_09473_0d18.c	ovl_09473_0d18	instant_death_update	Death (3120) per-frame update stepping timed effect ring and terminating when inactive.
+overlays/group11/09473/ovl_09473_math.c	func_01B00E68	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09479/ovl_09479_0a68.c	ovl_09479_0a68	target_flee_scene_init	Target flee/eject scene init binding weapon handle, particle mgr, flee spline path, motion seq, and main task.
+overlays/group11/09479/ovl_09479_0a68.c	ovl_09479_0be0	target_flee_main_task	Target flee/eject main task hiding caster at timer 50, updating motions/particles, and terminating.
+overlays/group11/09479/ovl_09479_0a68.c	ovl_09479_0cb8	target_flee_path_start	Builds 4-point smooth flee spline from target position/yaw and enqueues target_flee_path_task.
+overlays/group11/09479/ovl_09479_0a68.c	ovl_09479_0e10	target_flee_path_task	Task moving target along smooth flee spline over 40 frames and fading transparent in final 10 frames.
+overlays/group11/09524/ovl_09524_0908.c	ovl_09524_0908	baaj_spark_scene_init	Event Baaj Spark scene init setting up field targets, particle mgr, effect script, light mgr, and main task.
+overlays/group11/09524/ovl_09524_0908.c	ovl_09524_09d8	baaj_spark_main_task	Event Baaj Spark main task running script and particles, restoring lights, and terminating.
+overlays/group11/09524/ovl_09524_0908.c	ovl_09524_0a60	baaj_spark_flash_cb	Script callback spawning spark particle at target and pulsing directional light 2.
+overlays/group11/09524/ovl_09524_0ba0.c	ovl_09524_0ba0	baaj_spark_multi_light_cb	Script callback setting directions and pulsing colors on lights 1, 2, and 3.
+overlays/group11/09527/ovl_09527.c	func_01B00640	oblitzerator_dust_init	Event Oblitzerator Appearance Dust init binding PC2 handle 20 and cueing OEF2 textures/sounds.
+overlays/group11/09527/ovl_09527.c	func_01B006E8	oblitzerator_dust_ready_poll	Polls cue completion, marks effect ready, and waits for motion level > 0.
+overlays/group11/09527/ovl_09527.c	func_01B00790	oblitzerator_dust_slot_update	Positions active dust particle slot at handle 20 bone with horizontal offset dx and steps _pppRunPart.
+overlays/group11/09527/ovl_09527.c	func_01B008A8	oblitzerator_dust_update	Event Oblitzerator Appearance Dust per-frame update stepping dust slots and terminating at counter 140.
+overlays/group11/09549/ovl_09549_open_53f8.c	func_01B05660	blitzoff_spinball_update	shared/func_01B05660_09549.inc.c: updates spinball particle slot position and steps _pppRunPart.
+overlays/group11/09549/ovl_09549_open_57b0.c	func_01B05888	blitzoff_ballup_update	shared/func_01B05660_09549.inc.c: updates ballup particle slot position and steps _pppRunPart.
+overlays/group11/09574/ovl_09574_0d28.c	func_01B00D28	blaster_beam_part_start	Starts Blaster (4070) particle at target optpos 0x10 and plays 3D SE when hit flag is set.
+overlays/group11/09574/ovl_09574_0df0.c	func_01B00DF0	blaster_beam_part_update	Tracks target root global matrix scaled by 1000 and steps Blaster (4070) particle part.
+overlays/group11/09574/ovl_09574_1208.c	func_01B01208	blaster_beam_init	Blaster (4070) overlay init loading SEs, binding target handle, checking motion 0xB1/0xB9, and damage status.
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B016C8	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09053/ovl_09053_01b009d8.c	func_01B009D8	lancet_scene_init	Lancet/Soul Spring scene init configuring particle mgr, beam state, beam draw task, and particle poll.
+overlays/group11/09053/ovl_09053_01b00d40.c	func_01B00D40	lancet_beam_init	Initializes 4 Lancet beam trail segments and start/end distance between caster and target.
+overlays/group11/09053/ovl_09053_01b00f30.c	func_01B00F30	lancet_beam_draw_task	Steps 4 spiraling Lancet beam segments and renders them via animated_trail_draw.
+overlays/group11/09096/ovl_09096_1390.c	ovl_09096_1390	threaten_voice_ready_poll	Polls MsVoiceStandby == 0 before starting Threaten scene.
+overlays/group11/09096/ovl_09096_13b0.c	ovl_09096_13b0	threaten_scene_init	Threaten scene init reading success flag, starting motion seq, voice task, and main task.
+overlays/group11/09096/ovl_09096_14e0.c	ovl_09096_14e0	threaten_main_task	Threaten main task freezing and shaking target on success, restoring texture, and terminating.
+overlays/group11/09099/ovl_09099_09b8.c	ovl_09099_09b8	bribe_scene_init	Bribe scene init computing caster approach path, motion seq, and enqueueing bribe_main_task.
+overlays/group11/09099/ovl_09099_0e08.c	ovl_09099_0e08	bribe_flee_start	Builds 6-point curved flee spline for bribed target and enqueues bribe_flee_task.
+overlays/group11/09099/ovl_09099_0e08.c	ovl_09099_1060	bribe_flee_task	Steers bribed target along flee spline over 60 frames, fades transparent, and applies damage/completion.
+overlays/group11/09108/ovl_09108_1328.c	ovl_09108_1328	threaten_set_camera_buf	Shared [9108, 9096] sets camera buffers 0 (success flag) and 1 (caster delay) for Threaten.
+overlays/group11/09108/ovl_09108_1378.c	ovl_09108_1378	threaten_uw_scene_init	Underwater Threaten scene init reading success flag, starting sound follower, motion seq, and main task.
+overlays/group11/09108/ovl_09108_1488.c	ovl_09108_1488	threaten_uw_main_task	Underwater Threaten main task shaking target, restoring texture, and terminating.
+overlays/group11/09109/ovl_09109_0528.c	ovl_09109_0528	provoke_set_camera_buf	Shared [9109, 9097] sets camera buffers 0 (success flag) and 1 (caster delay) for Provoke.
+overlays/group11/09109/ovl_09109_0578.c	ovl_09109_0578	provoke_uw_scene_init	Underwater Provoke scene init setting up animated particle pool, optional opt1 burst, and main task.
+overlays/group11/09109/ovl_09109_0738.c	ovl_09109_0738	provoke_uw_main_task	Underwater Provoke main task waiting for motion seq and animated particles before terminating.
+overlays/group11/09120/ovl_09120_19f8.c	ovl_09120_19f8	fire_burst_task	Shared [9120, 9121] Fire Ego task stepping 4 timed fire bursts, applying damage, and unlinking.
+overlays/group11/09120/ovl_09120_1cc8.c	ovl_09120_1cc8	fire_burst_start	Shared [9120, 9121] initializes EgoTask for fire_burst_task and sets up target flame/sound nodes.
+overlays/group11/09120/ovl_09120_1e38.c	ovl_09120_1e38	fire_init	Fire overlay init configuring battle targets, Ego task tag, particle env, cues, and starting fire_burst_start.
+overlays/group11/09126/ovl_09126_1918.c	ovl_09126_1918	fira_single_task	Fira single-target Ego task applying damage at 0.25s, restoring ambient light, and unlinking.
+overlays/group11/09126/ovl_09126_1a20.c	ovl_09126_1a20	fira_multi_task	Fira multi-target Ego task triggering bursts, restoring ambient light, and unlinking.
+overlays/group11/09126/ovl_09126_1c38.c	ovl_09126_1c38	fira_start	Sets up Fira Ego task (single or multi), ambient light dim fade, and fire emitters.
+overlays/group11/09134/ovl_09134_1498.c	ovl_09134_1498	firaga_task	Firaga Ego task stepping blast sequence, restoring ambient light, and unlinking.
+overlays/group11/09134/ovl_09134_1608.c	ovl_09134_1608	firaga_start	Sets up Firaga Ego task, transform/particle nodes, and ambient light dim fade.
+overlays/group11/09134/ovl_09134_1870.c	ovl_09134_1870	firaga_init	Firaga overlay init configuring battle targets, Ego task tag, particle env, cues, and calling firaga_start.
+overlays/group11/09135/ovl_09135_1668.c	func_01B01668	firaga_uw_task	Underwater Firaga Ego task applying damage at 0.8s, restoring ambient light at 2.0s, and unlinking.
+overlays/group11/09135/ovl_09135_1778.c	ovl_09135_1778	firaga_uw_start	Sets up underwater Firaga Ego task, transform/particle nodes, and ambient light dim fade.
+overlays/group11/09135/ovl_09135_19f0.c	ovl_09135_19f0	firaga_uw_init	Underwater Firaga overlay init configuring battle targets, Ego task tag, particle env, cues, and calling firaga_uw_start.
+overlays/group11/09136/ovl_09136_0a10.c	ovl_09136_0a10	blizzaga_scene_init	Blizzaga scene init configuring particle mgr, blue screen gray fade, and enqueueing env-tri particle task.
+overlays/group11/09136/ovl_09136_0d78.c	ovl_09136_0d78	blizzaga_draw_ice_outer_cb	Particle callback drawing Blizzaga outer ice OMD shape (res[2]) via vu0_env_tri_draw.
+overlays/group11/09136/ovl_09136_0d78.c	ovl_09136_0df0	blizzaga_draw_ice_inner_cb	Particle callback drawing Blizzaga inner ice OMD shape (res[17]) via vu0_env_tri_draw.
+overlays/group11/09207/ovl_09207_09e0.c	ovl_09207_09e0	heavenly_strike_scene_init	Heavenly Strike scene init setting up particle mgr, flash, sound follower, and main task.
+overlays/group11/09207/ovl_09207_09e0.c	ovl_09207_0e30	heavenly_strike_main_task	Heavenly Strike main task triggering vibration countdown, updating particles, and terminating.
+overlays/group11/09207/ovl_09207_09e0.c	ovl_09207_0eb0	heavenly_strike_fall_cb	Particle callback descending falling ice block over 18 frames then clearing on_tick.
+overlays/group11/09215/ovl_09215_0a00.c	ovl_09215_0a00	burst_breath_scene_init	Breath (401B) scene init sorting targets, configuring particle mgr, simple particle pool, and main task.
+overlays/group11/09215/ovl_09215_0fa0.c	ovl_09215_0fa0	burst_breath_main_task	Breath (401B) main task updating motion seq and particle mgr and terminating when done.
+overlays/group11/09215/ovl_09215_1038.c	ovl_09215_1038	burst_breath_emit_sparks_cb	Particle callback emitting 6 randomized fading simple particles at breath hit position.
+overlays/group11/09224/ovl_09224_08b0.c	ovl_09224_08b0	water_spurt_scene_init	Water Spurt scene init configuring particle mgr, projectile flight, simple particle pool, and main task.
+overlays/group11/09224/ovl_09224_0c48.c	ovl_09224_0c48	water_spurt_trail_cb	Projectile callback emitting 4 randomized fading water droplet particles along flight.
+overlays/group11/09224/ovl_09224_0c48.c	ovl_09224_0da0	water_spurt_impact_cb	Projectile impact callback spawning splash hit particle with damage and sound seq at target.
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B02518	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09251/ovl_09251_2a78.c	func_01B02A78	electrocute_scene_task	Electrocute main scene Ego state-machine task playing caster motions and unlinking at state 10000.
+overlays/group11/09251/ovl_09251_3da8.c	func_01B03DA8	ego_mtx_mul	Shared [9251, 9433] computes 4x4 matrix product in VU0 bracketed by DIntr/EIntr.
+overlays/group11/09296/ovl_09296_0970.c	ovl_09296_0970	fade_death_scene_init	Death (601C) scene init configuring particle mgr, sound seq, motion seq, and death_hide_and_terminate_task.
+overlays/group11/09296/ovl_09296_0aa8.c	ovl_09296_0aa8	death_hide_and_terminate_task	Shared [9296, 9362] death main task hiding target once motion and particles finish and terminating.
+overlays/group11/09296/ovl_09296_0b30.c	ovl_09296_0b30	fade_death_dissolve_cb	Death (601C) callback fading target transparent over 40 frames and turning off bindeff.
+overlays/group11/09307/ovl_09307_01b027f8.c	func_01B027F8	ego_regurgitate_spit_task	Regurgitate (602F) Ego target-spit state-machine task launching target and detaching nodes.
+overlays/group11/09307/ovl_09307_01b02e58.c	func_01B02E58	ego_regurgitate_spit_start	Initializes EgoTask for ego_regurgitate_spit_task and looks up swallowed target entry.
+overlays/group11/09307/ovl_09307_01b02f58.c	func_01B02F58	ego_regurgitate_scene_task	Regurgitate (602F) main scene Ego state-machine task driving caster motion and unlinking.
+overlays/group11/09337/ovl_09337.c	func_01B00618	landing_part0_start	Starts Landing event particle part 0 at fixed world coordinates with scale 0.265.
+overlays/group11/09337/ovl_09337.c	func_01B006D8	landing_part0_update	Updates particle matrices and steps Landing event particle part 0.
+overlays/group11/09337/ovl_09337.c	func_01B00768	landing_part0_end	Frees particle objects for Landing event particle part 0.
+overlays/group11/09369/ovl_09369_0b80.c	ovl_09369_0b80	boss_flash_death_scene_init	Death (602C) scene init configuring field targets, particle mgr, color fade, and delayed burst task.
+overlays/group11/09369/ovl_09369_0d18.c	ovl_09369_0d18	boss_flash_death_burst_task	Death (602C) task waiting 64 frames, starting particles/flash/sound/motion, and switching to main task.
+overlays/group11/09369/ovl_09369_0fb0.c	ovl_09369_0fb0	boss_flash_death_main_task	Death (602C) main task hiding target at timer 180 and terminating once motion and particles finish.
+overlays/group11/09386/ovl_09386_35d8.c	func_01B035D8	elemental_shift_scene_task	Elemental Shift main scene Ego state-machine task driving shift visual and unlinking.
+overlays/group11/09386/ovl_09386_3d08.c	ovl_09386_3d08	elemental_shift_update	Elemental Shift per-frame update syncing camera, stepping Ego tasks/controllers, and terminating.
+overlays/group11/09386/ovl_09386_3fb0.c	ovl_09386_3fb0	EgoNode_prepend_child	Prepends an EgoNode to the head of a parent EgoNode's doubly-linked child list and increments count.
+overlays/group11/09398/ovl_09398_0a90.c	ovl_09398_0a90	bulldoze_scene_init	Bulldoze scene init configuring particle mgr, animated particle pool, character path, and main task.
+overlays/group11/09398/ovl_09398_0e28.c	ovl_09398_0e28	bulldoze_main_task	Bulldoze main task triggering follow-up motion and caster facing after timer, then terminating.
+overlays/group11/09398/ovl_09398_0f08.c	ovl_09398_0f08	bulldoze_path_dust_cb	Character-path callback spawning animated dust particle at caster position.
+overlays/group11/09412/ovl_09412.c	func_01B005C8	extractor_bubbles_part0_start	Starts Extractor intro bubble stream particle part 0 at fixed pose with scale 0.2805.
+overlays/group11/09412/ovl_09412.c	func_01B00680	extractor_bubbles_part0_update	Updates particle matrices and steps Extractor intro bubble stream particle part 0.
+overlays/group11/09412/ovl_09412.c	func_01B00710	extractor_bubbles_part0_end	Frees particle objects for Extractor intro bubble stream particle part 0.
+overlays/group11/09423/ovl_09423_1e38.c	ovl_09423_1e38	banish_scene_task	Banish main scene Ego state-machine task driving banish sequence and unlinking at state 10000.
+overlays/group11/09423/ovl_09423_2438.c	ovl_09423_2438	banish_init	Banish overlay init setting up battle targets, Ego task tag, particle env, cues, and scene task.
+overlays/group11/09423/ovl_09423_8d78.c	ovl_09423_8d78	EgoMulVec_init	EgoMulVec constructor attaching node, binding reference pointer p40, and setting multipliers to 1.0f.
+overlays/group11/09425/ovl_09425_0aa0.c	ovl_09425_0aa0	dual_fade_death_scene_init	Death Anim (09425) scene init configuring particle mgr, dual caster/target motion seqs, and main task.
+overlays/group11/09425/ovl_09425_0ce8.c	ovl_09425_0ce8	dual_fade_death_main_task	Death Anim (09425) main task updating both motion seqs and particle mgr before terminating.
+overlays/group11/09425/ovl_09425_0d88.c	ovl_09425_0d88	dual_fade_death_dissolve_cb	Callback fading both caster (-1) and target (0) transparent over 45 frames and turning off bindeff.
+overlays/group11/09520/ovl_09520_0bf8.c	ovl_09520_0bf8	sin_death_scene_init	Fighting Sin Death scene init configuring particle mgr, HSV fade task, motion seq, and main task.
+overlays/group11/09520/ovl_09520_0bf8.c	ovl_09520_0ed8	sin_death_main_task	Fighting Sin Death main task updating motion/particles, disposing CLUT, and terminating.
+overlays/group11/09520/ovl_09520_0f68.c	ovl_09520_0f68	sin_death_hsv_fade_task	Task ramping Sin character HSV shift over 120 frames via op_chara_hsv then freeing itself.
+overlays/group11/09522/ovl_09522_1f48.c	ovl_09522_1f48	jecht_bomber_hit_task	Jecht Bomber target-hit Ego state-machine task bouncing target height and applying damage.
+overlays/group11/09522/ovl_09522_2270.c	ovl_09522_2270	jecht_bomber_hit_start	Initializes EgoTask for jecht_bomber_hit_task and binds target height and effect nodes.
+overlays/group11/09522/ovl_09522_23f0.c	ovl_09522_23f0	jecht_bomber_scene_task	Jecht Bomber main scene Ego state-machine task orchestrating bomber attack and cleanup.
+overlays/group11/09523/ovl_09523_0aa8.c	ovl_09523_0aa8	baaj_door_expl_scene_init	Event Baaj Door Explosion scene init configuring particle mgr, script, and particle poll task.
+overlays/group11/09523/ovl_09523_0bd0.c	ovl_09523_0bd0	baaj_door_expl_start_cb	Script callback starting indexed door explosion particle at fixed door coordinates (0, 0, -190).
+overlays/group11/09523/ovl_09523_0bd0.c	ovl_09523_0c58	baaj_door_expl_stop_cb	Script callback freeing indexed door explosion particle via particle_mgr_free.
+overlays/group11/09537/ovl_09537_57d8.c	ovl_09537_57d8	fire_fury_burst_task	Fire Fury per-target burst Ego task applying damage on burst 2 and tearing down nodes.
+overlays/group11/09537/ovl_09537_5c58.c	ovl_09537_5c58	fire_fury_burst_start	Initializes EgoTask for fire_fury_burst_task and sets up target fire/sound nodes.
+overlays/group11/09537/ovl_09537_5c58.c	ovl_09537_5d78	fire_fury_scene_task	Fire Fury main scene Ego task dispatching bursts across targets and ending caster motion.
+overlays/group11/09552/ovl_09552_0a58.c	ovl_09552_0a58	jump_scene_init	Jump scene init setting up particle mgr, optional vibration, motion seq, and main task.
+overlays/group11/09552/ovl_09552_0a58.c	ovl_09552_0f30	jump_main_task	Jump main task launching caster return path after timer, polling motion/particles, and terminating.
+overlays/group11/09552/ovl_09552_0a58.c	ovl_09552_1078	jump_snap_target_y_cb	Particle callback snapping particle Y coordinate to target height mode 4 and clearing on_tick.
+overlays/group11/09609/ovl_09609_1ee8.c	func_01B020B0	overdrive_reel_reset	Shared [9609, 9688, 9735..9742] resets active reel state D_01B0E194 = -1 and calls effect_overdrive_slot_reset.
+overlays/group11/09609/ovl_09609_d8b0.c	ovl_09609_d8b0	animated_particle_pool_init	Clears AnimatedParticleSlot pool entries, resets cursor/count, and enqueues animated_particle_pool_update.
+overlays/group11/09609/ovl_09609_d9e8.c	ovl_09609_d9e8	animated_particle_pool_get_active_count	Returns g_pool_cnt, active AnimatedParticleSlot count updated by animated_particle_pool_update.

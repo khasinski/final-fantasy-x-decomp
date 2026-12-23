@@ -96,7 +96,7 @@ void oef2_cue_tex_and_sound_100(void *res)
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
 }
 
-int func_01B00888(int eff_id)
+int gagazet_seymour_init(int eff_id)
 {
     D_01B01230 = eff_id;
     func_00266F40();
@@ -117,7 +117,7 @@ int func_01B00918(void)
     return 0;
 }
 
-int func_01B00920(void)
+int gagazet_seymour_ready_poll(void)
 {
     u8 pad[0x50];
 
@@ -140,7 +140,7 @@ int func_01B00920(void)
     return 0;
 }
 
-void func_01B009C8(struct ScriptWork *obj, void *context)
+void gagazet_seymour_midpoint_cb(struct ScriptWork *obj, void *context)
 {
     float a[4];
     float b[4];
@@ -155,7 +155,7 @@ void func_01B009C8(struct ScriptWork *obj, void *context)
     sceVu0ApplyMatrix(out, D_01B015C0, a);
 }
 
-int func_01B00A80(void)
+int gagazet_seymour_update(void)
 {
     if (D_01B00644 == 0) {
         return 0;
@@ -192,7 +192,7 @@ int func_01B00A80(void)
     } else if (AtelGetEffectFlag(3)) {
         if (D_01B01580 == 0 && D_01B01590 == 0) {
             particle_slot_start_transform(&D_01B01440, 5, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.45f, 0.45f, 0.45f);
-            D_01B00630[2] = func_01B009C8;
+            D_01B00630[2] = gagazet_seymour_midpoint_cb;
             D_01B01590 = 1;
         }
         func_00107428_i(D_01B01570, 35, 0, &D_01B01340.pose.position);

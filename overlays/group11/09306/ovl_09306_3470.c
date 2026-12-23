@@ -13,7 +13,7 @@ typedef struct {
 
 extern void func_01B04A50(void **);
 
-void func_01B03470(Arg3470 *a)
+void EgoTgts_detach_all(Arg3470 *a)
 {
     Obj3470 *o = a->obj;
     int i;

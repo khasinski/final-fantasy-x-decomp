@@ -79,7 +79,7 @@ static inline void call_d3b8(void *p) { void *a = p; func_01B0D3B8(&a); }
 static inline void call_d2b0(void *p) { void *a = p; func_01B0D2B0(&a); }
 static inline void call_eb28(int x) { int a = x; EgoListItm_unlink(&a); }
 
-void ovl_09537_57d8(OvlTask_09537_57d8 *task)
+void fire_fury_burst_task(OvlTask_09537_57d8 *task)
 {
     void *args[10];
     OvlSlot_09537_57d8 *st = (OvlSlot_09537_57d8 *)task->p04;

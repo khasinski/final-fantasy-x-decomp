@@ -28,7 +28,7 @@
       "func_00117A68": "0x00117A68",
       "func_002A3BD8": "0x002A3BD8",
       "func_002A3CA0": "0x002A3CA0",
-      "func_01B00F68": "0x01B00F68",
+      "sin_death_hsv_fade_task": "0x01B00F68",
       "effect_targets_init_field": "0x01B010C0",
       "effect_target_get_handle": "0x01B01258",
       "effect_target_get_yaw": "0x01B012E8",

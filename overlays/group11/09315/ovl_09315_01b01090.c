@@ -5,7 +5,7 @@ extern float bezier_eval_cubic(float, float, float, float, float);
 extern void sceVu0UnitMatrix(float (*)[4]);
 extern void seeded_trail_draw_haze(SeededTrail *, float (*)[4], float *);
 
-void func_01B01090(P8Task *task)
+void karma_trail_update_task(P8Task *task)
 {
     float mtx[4][4];
     float pos[4];

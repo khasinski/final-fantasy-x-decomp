@@ -73,7 +73,7 @@ extern int g_388;
 extern u8 g_750[];
 extern OvlG7B0 g_7b0;
 
-extern void fn_57d8(void);
+extern void fire_fury_burst_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B07770(void *);
@@ -82,13 +82,13 @@ extern void func_01B0D228(void *);
 extern void EgoTgts_init(void *);
 extern void MsEffectEndMotion(int, int);
 
-void ovl_09537_5c58(OvlSlot_09537_5c58 *st, OvlItem_09537_5c58 *item, float scale)
+void fire_fury_burst_start(OvlSlot_09537_5c58 *st, OvlItem_09537_5c58 *item, float scale)
 {
     OvlArgs16 args;
     OvlArgs10 args10;
 
     args.p00 = st;
-    args.p04 = fn_57d8;
+    args.p04 = fire_fury_burst_task;
     args.p08 = st;
     EgoTask_init(&args);
 
@@ -128,7 +128,7 @@ void ovl_09537_5c58(OvlSlot_09537_5c58 *st, OvlItem_09537_5c58 *item, float scal
     st->state = 0;
 }
 
-void ovl_09537_5d78(OvlTask_09537_5c58 *task)
+void fire_fury_scene_task(OvlTask_09537_5c58 *task)
 {
     OvlArgs5d78 args;
     int tmp;
@@ -177,7 +177,7 @@ void ovl_09537_5d78(OvlTask_09537_5c58 *task)
                 for (tmp = 0; tmp < g7b0->count - 1 && !(rnd < st->farr1C[tmp]); tmp++) {
                     rnd -= st->farr1C[tmp];
                 }
-                ovl_09537_5c58(&st->slots[i], &g7b0->items[tmp], (frnd() - 0.99f) * 0.4f + 0.8f);
+                fire_fury_burst_start(&st->slots[i], &g7b0->items[tmp], (frnd() - 0.99f) * 0.4f + 0.8f);
                 if (--st->w40 == 0) {
                     MsEffectSetMotion(g_38c, 0x6A);
                     st->state = 10000;

@@ -75,7 +75,7 @@ void reels_limit_window_free(void) {
     D_01B0E198 = -1;
 }
 
-void func_01B020B0(void) {
+void overdrive_reel_reset(void) {
     D_01B0E194 = -1;
     effect_overdrive_slot_reset();
 }

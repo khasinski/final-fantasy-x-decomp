@@ -4,7 +4,7 @@ extern int D_01B1DA80, D_01B1DA84, D_01B1DA88;
 void scene_camera_frame_reset(void);
 void scene_camera_apply_keyframe(int);
 
-void func_01B06918(int a)
+void scene_camera_start_script(int a)
 {
     D_01B1DA80 = a;
     scene_camera_frame_reset();

@@ -31,8 +31,8 @@ extern int g_ovl_54bc;
 extern int g_ovl_54c0;
 
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void fn_ovl_07d8(P8Task *);
-extern void fn_ovl_08b8(P8Task *);
+extern void provoke_main_task(P8Task *);
+extern void voice_start_task(P8Task *);
 extern void effect_timed_opt1_particle_burst_task(P8Task *);
 extern int effect_get_caster_chr_id(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -42,7 +42,7 @@ extern void *animated_particle_pool_init(void *, int);
 extern void effect_target_shade_pulse_start(OvlParam_09097_05d0 *);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
 
-int ovl_09097_05d0(void)
+int provoke_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     int a0;
@@ -85,7 +85,7 @@ int ovl_09097_05d0(void)
     t->group = 1;
     effect_task_enqueue(t);
     if (idx == 0) {
-        t = effect_task_alloc(fn_ovl_08b8);
+        t = effect_task_alloc(voice_start_task);
         t->group = 1;
         effect_task_enqueue(t);
     }
@@ -95,7 +95,7 @@ int ovl_09097_05d0(void)
         effect_task_enqueue(effect_task_alloc(effect_timed_opt1_particle_burst_task));
         break;
     }
-    t = effect_task_alloc(fn_ovl_07d8);
+    t = effect_task_alloc(provoke_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

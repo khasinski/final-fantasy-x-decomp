@@ -87,17 +87,17 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern PartObj_09218_0970 *particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09218_0c00(P8Task *a0);
-int ovl_09218_0ce8(void);
-void ovl_09218_0f28(OvlCtxSmall *a0);
-void ovl_09218_0fd0(OvlCtxSmall *a0);
+void shade_breath_main_task(P8Task *a0);
+int shade_breath_update_targets(void);
+void shade_breath_attach_mouth_cb(OvlCtxSmall *a0);
+void shade_breath_attach_ground_cb(OvlCtxSmall *a0);
 
 static inline void copy_vec(Vec4 *dst, Vec4 *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-int ovl_09218_0970(void)
+int shade_breath_scene_init(void)
 {
     u8 *p = D_01B87EC0;
     u8 *res = D_01B0AE00;
@@ -117,7 +117,7 @@ int ovl_09218_0970(void)
     obj = particle_mgr_start(mgr, ctx, 0.04f, 0, 16, 0, 0);
     effect_target_get_pos(-1, &ctx->pos, 1);
     obj->f68 *= 1.9f;
-    ctx->p104 = (void *)ovl_09218_0f28;
+    ctx->p104 = (void *)shade_breath_attach_mouth_cb;
     p += 0x140000;
     effect_sound_seq_init(p, res, D_01B00518);
     ctx->p110 = p;
@@ -126,7 +126,7 @@ int ovl_09218_0970(void)
     obj = particle_mgr_start(mgr, ctx, 0.09f, 2, 16, 0, 0);
     effect_target_get_pos(-1, &ctx->pos, 3);
     obj->f68 *= 1.2f;
-    ctx->p104 = (void *)ovl_09218_0fd0;
+    ctx->p104 = (void *)shade_breath_attach_ground_cb;
 
     effect_target_get_pos(-1, &vec10, 3);
     {
@@ -141,16 +141,16 @@ int ovl_09218_0970(void)
     }
 
     effect_motion_seq_init(-1, &D_01B048F8, D_01B00530);
-    effect_task_enqueue(effect_task_alloc(ovl_09218_0c00));
+    effect_task_enqueue(effect_task_alloc(shade_breath_main_task));
     return 0;
 }
 
-void ovl_09218_0c00(P8Task *a0)
+void shade_breath_main_task(P8Task *a0)
 {
     int r = particle_mgr_update(&D_01B05420, D_01B057F4);
     int i;
 
-    ovl_09218_0ce8();
+    shade_breath_update_targets();
     if (effect_motion_seq_update(&D_01B048F8) == 1 && r == 1) {
         for (i = 0; i < D_01B00578.w04; i++) {
             effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 1);
@@ -160,7 +160,7 @@ void ovl_09218_0c00(P8Task *a0)
     }
 }
 
-int ovl_09218_0ce8(void)
+int shade_breath_update_targets(void)
 {
     Vec4 tmp;
     Vec4 diff;
@@ -212,7 +212,7 @@ int ovl_09218_0ce8(void)
     return ret;
 }
 
-void ovl_09218_0f28(OvlCtxSmall *a0)
+void shade_breath_attach_mouth_cb(OvlCtxSmall *a0)
 {
     float mat[4][4];
 
@@ -234,7 +234,7 @@ void ovl_09218_0f28(OvlCtxSmall *a0)
     }
 }
 
-void ovl_09218_0fd0(OvlCtxSmall *a0)
+void shade_breath_attach_ground_cb(OvlCtxSmall *a0)
 {
     float mat[4][4];
     Vec4 in;

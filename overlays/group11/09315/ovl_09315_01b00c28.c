@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 typedef float Vec4[4] __attribute__((aligned(16)));
 
-extern void D_01B01090(P8Task *);
+extern void karma_trail_update_task(P8Task *);
 extern P8PObj D_01B06490;
 extern void effect_apply_damage_all(P8PObj *);
 extern u8 D_01B004C8[];
@@ -16,7 +16,7 @@ void vec3_dir_to_pitch_yaw(Vec4, Vec4, Vec4);
 void sceVu0InterVectorXYZ(Vec4, Vec4, Vec4, float);
 void effect_sound_seq_init(void *, void *, void *);
 
-void ovl_09315_01b00c28(P8Task *arg0) {
+void karma_spawn_trails_task(P8Task *arg0) {
     float mat[16];
     Vec4 sp40;
     Vec4 sp50;
@@ -41,7 +41,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
         sub->spacing = 1.5f;
         sub->endScale = 0.7f;
     }
-    func_01B01250(e);
+    karma_trail_anchor_bone24_cb(e);
 
     effect_target_get_pos(0, e->control[3].f, 1);
     e->control[3].f[1] += op_random(5.0f);
@@ -97,7 +97,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     e->remaining = 30;
     e->unk3C4 = 0;
     {
-        P8Task *t = effect_task_alloc(D_01B01090);
+        P8Task *t = effect_task_alloc(karma_trail_update_task);
         t->arg.value = w->pending;
         effect_task_enqueue(t);
     }

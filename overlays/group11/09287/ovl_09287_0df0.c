@@ -12,7 +12,7 @@ extern ShapeParticle *simple_particle_pool_alloc(void);
 extern void **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(void *, void *);
 
-void ovl_09287_0df0(void)
+void bash_charge_emit_dust_task(void)
 {
     Vec4 v00;
     Vec4 v10;

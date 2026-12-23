@@ -77,7 +77,7 @@ extern void EgoMoveVec_rebind(void *msg);
 extern void EgoMoveVec_init(void *msg);
 extern void EgoSpinAng_init(void *msg);
 extern void EgoTgts_cleanup_simple(void *msg);
-extern void func_01B03470(void *msg);
+extern void EgoTgts_detach_all(void *msg);
 extern void func_01B041A8(void *msg);
 extern void func_01B04410(void *msg);
 extern void func_01B04480(void *msg);
@@ -97,7 +97,7 @@ static __inline__ void init_particle_msg(void *data, void **q, float one, void *
 typedef union { void *p; u32 u; } Reg1F48_3;
 typedef union { u8 *p; s32 i; } Reg1F48_18;
 
-void func_01B01F48(Arg1F48 *a0)
+void ego_swallow_pull_task(Arg1F48 *a0)
 {
     register Reg1F48_3 r_3_1 __asm__("$3"); /* DEBT(REG): keeps switch root constant 12 and D_01B009F0 temps in v1 */
     register Reg1F48_18 r18 __asm__("$18"); /* DEBT(REG): keeps D_01B00988 and shifted random value in s2 across case 11/20 */
@@ -404,7 +404,7 @@ case_10000:
         b = *src;
         MsSetBindToElem(a, b, c);
         msg34 = s0;
-        func_01B03470(&msg34);
+        EgoTgts_detach_all(&msg34);
         msg38 = s0;
         EgoTgts_cleanup_simple(&msg38);
         msg3C = a0->p00;

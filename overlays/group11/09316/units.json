@@ -258,7 +258,7 @@
       "D_01B018E0": "0x01B018E0",
       "D_01B0E130": "0x01B0E130",
       "D_01B0E15C": "0x01B0E15C",
-      "func_01B024C0": "0x01B024C0",
+      "ego_build_ground_omd_256": "0x01B024C0",
       "EgoChrs_init": "0x01B03200",
       "EgoChrDraw_mark_done": "0x01B034B0",
       "EgoChrDraw_init": "0x01B034C8",

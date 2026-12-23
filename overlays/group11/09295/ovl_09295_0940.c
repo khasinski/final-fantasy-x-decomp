@@ -46,12 +46,12 @@ extern void simple_particle_pool_init(void *, s32);
 extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void func_01B00E50(P8Task *);
-extern void func_01B00F88(P8Task *);
-extern void func_01B01130(P8CharacterPath *);
+extern void thwack_launch_main_task(P8Task *);
+extern void thwack_launch_path_task(P8Task *);
+extern void thwack_launch_debris_cb(P8CharacterPath *);
 extern void effect_apply_damage_all_no_motion(void);
 
-s32 ovl_09295_0940(void)
+s32 thwack_launch_scene_init(void)
 {
     float v00[4];
     u8 *p = D_01B90BC0;
@@ -84,7 +84,7 @@ s32 ovl_09295_0940(void)
         effect_chr_path_start(o, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
         effect_motion_seq_init(-1, &o->motion, D_01B004A0);
         o->delay = 0xE;
-        o->onStep = func_01B01130;
+        o->onStep = thwack_launch_debris_cb;
         o->flags |= P8_PATH_RUN_SEQUENCE_DURING_DELAY;
     }
 
@@ -124,7 +124,7 @@ s32 ovl_09295_0940(void)
         s3->target = i;
         s3->done = 0;
         effect_motion_seq_init(i, &s3->motion, D_01B00490);
-        t = effect_task_alloc(func_01B00F88);
+        t = effect_task_alloc(thwack_launch_path_task);
         t->arg.work = s3;
         t->group = 1;
         effect_task_enqueue(t);
@@ -152,7 +152,7 @@ s32 ovl_09295_0940(void)
         effect_screen_blur_start(o, 0x3C);
     }
 
-    t = effect_task_alloc(func_01B00E50);
+    t = effect_task_alloc(thwack_launch_main_task);
     t->group = 2;
     effect_task_enqueue(t);
 

@@ -27,8 +27,8 @@ extern P8PObj g_ovl_5fe0[];
 extern void *g_ovl_ptr_64a0;
 extern void *g_ovl_ptr_64a4;
 
-extern void fn_ovl_0cb8(P8Task *);
-extern void fn_ovl_0d48(P8Task *);
+extern void toxic_spray_main_task(P8Task *);
+extern void toxic_spray_arc_task(P8Task *);
 extern float effect_target_get_yaw(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -42,7 +42,7 @@ static inline void copy_vec(float *dst, float *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-int ovl_09290_0a50(void)
+int toxic_spray_scene_init(void)
 {
     float rot[4];
     float off[4];
@@ -100,8 +100,8 @@ int ovl_09290_0a50(void)
     ctx->attachment = p;
 
     effect_motion_seq_init(-1, &g_ovl_50e8, g_ovl_dat_0600);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0d48));
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0cb8));
+    effect_task_enqueue(effect_task_alloc(toxic_spray_arc_task));
+    effect_task_enqueue(effect_task_alloc(toxic_spray_main_task));
     g_ovl_5f9c = 0;
     return 0;
 }

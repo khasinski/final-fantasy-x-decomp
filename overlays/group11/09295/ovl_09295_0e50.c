@@ -18,7 +18,7 @@ extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 
-void ovl_09295_0e50(P8Task *task)
+void thwack_launch_main_task(P8Task *task)
 {
     int n;
     int ok;
@@ -44,7 +44,7 @@ void ovl_09295_0e50(P8Task *task)
     }
 }
 
-void ovl_09295_0f88(P8Task *task)
+void thwack_launch_path_task(P8Task *task)
 {
     float pos[4];
     MotionPath9295 *e;

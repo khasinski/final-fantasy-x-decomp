@@ -17,7 +17,7 @@ typedef struct {
     int wB14;
 } Ovl9120Eff_09120;
 
-extern void fn_ovl_19f8(void);
+extern void fire_burst_task(void);
 extern void EgoTask_init(void *msg);
 extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_34e0(void *msg);
@@ -29,7 +29,7 @@ extern u8 g_ovl_b398;
 extern u8 g_ovl_dat_0820[];
 extern u8 g_ovl_dat_07a8[];
 
-void ovl_09120_1cc8(Ovl9120Eff_09120 *eff) {
+void fire_burst_start(Ovl9120Eff_09120 *eff) {
     void *m0[10];
     u8 *p1248 = eff->b4E0;
     u8 *p768;
@@ -39,7 +39,7 @@ void ovl_09120_1cc8(Ovl9120Eff_09120 *eff) {
     u8 *p540;
 
     m0[0] = eff;
-    m0[1] = (void *)fn_ovl_19f8;
+    m0[1] = (void *)fire_burst_task;
     m0[2] = eff;
     EgoTask_init(m0);
 

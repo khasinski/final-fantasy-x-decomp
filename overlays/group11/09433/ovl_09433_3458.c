@@ -105,7 +105,7 @@ extern void func_1B09A18(void *);
 extern void func_1B05E38(void *);
 extern void func_1B0ABA0(void *);
 extern void func_1B0C538(void *);
-extern void func_1B04110(void *);
+extern void EgoAncBld_init_source(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_1B05A80(void *);
 extern void func_1B06060(void *);
@@ -216,7 +216,7 @@ static inline void call_4110(void *a0, void *a5, void *a2, u16 a3, u16 a4, void 
     c.a3 = a3;
     c.a4 = a4;
     c.a5 = r5;
-    func_1B04110(&c);
+    EgoAncBld_init_source(&c);
 }
 
 static inline void call_8f70(void *a0, void *a1, float a2, float a3)
@@ -249,7 +249,7 @@ static inline void call_d590(void *a0)
     EgoListItm_unlink(&p);
 }
 
-void func_01B03458(Arg3458 *arg)
+void spherimorph_spawn_scene_task(Arg3458 *arg)
 {
     State3458 *s = arg->state;
 

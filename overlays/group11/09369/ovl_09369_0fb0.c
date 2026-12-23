@@ -12,7 +12,7 @@ extern void effect_target_set_visible(int, int);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09369_0fb0(P8Task *t) {
+void boss_flash_death_main_task(P8Task *t) {
     int r0;
     int r1;
 

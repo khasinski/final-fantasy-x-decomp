@@ -33,7 +33,7 @@ static __inline__ void init_resources(u8 **work, int id, u8 **end, u8 *arena, in
     *id_slot = id;
 }
 
-int func_01B00AD0(int a0)
+int instant_death_init(int a0)
 {
     int target_count;
     u8 *targets;

@@ -65,7 +65,7 @@ void blitzoff_spinball_init(void)
     D_01B053D0[3] = 1.0f;
 }
 
-#define SHARED_FN func_01B05660
+#define SHARED_FN blitzoff_spinball_update
 #define SHARED_S1 D_01B004F0
 #define SHARED_S2 D_01B053D0
 #include "shared/func_01B05660_09549.inc.c"

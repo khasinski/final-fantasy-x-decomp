@@ -11,7 +11,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern int animated_particle_pool_get_active_count(void);
 
-void ovl_09421_0c68(P8Task *task)
+void pollen_main_task(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_ovl_5578);
 

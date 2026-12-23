@@ -56,10 +56,10 @@ extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
-extern void func_01B00F68(P8Task *);
-void ovl_09520_0ed8(P8Task *a0);
+extern void sin_death_hsv_fade_task(P8Task *);
+void sin_death_main_task(P8Task *a0);
 
-int ovl_09520_0bf8(void)
+int sin_death_scene_init(void)
 {
     u8 *p = D_01B8F400;
     u8 *res;
@@ -116,12 +116,12 @@ int ovl_09520_0bf8(void)
     effect_target_bindeff_off(-1);
     effect_se_play(res, 0, 64, 256);
     effect_motion_seq_init(-1, &D_01B04AA8, D_01B007C0);
-    effect_task_enqueue(effect_task_alloc(func_01B00F68));
-    effect_task_enqueue(effect_task_alloc(ovl_09520_0ed8));
+    effect_task_enqueue(effect_task_alloc(sin_death_hsv_fade_task));
+    effect_task_enqueue(effect_task_alloc(sin_death_main_task));
     return 0;
 }
 
-void ovl_09520_0ed8(P8Task *a0)
+void sin_death_main_task(P8Task *a0)
 {
     int r = effect_motion_seq_update(&D_01B04AA8);
     if (particle_mgr_update(&D_01B04B58, D_01B05064) == 1 && r == 1) {

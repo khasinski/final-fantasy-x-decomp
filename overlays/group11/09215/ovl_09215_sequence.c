@@ -47,7 +47,7 @@ extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern void func_01B01038(Burst_09215 *);
+extern void burst_breath_emit_sparks_cb(Burst_09215 *);
 extern void particle_apply_damage(Effect_09215 *);
 extern void **particle_mgr_get_shape_anim(void *, int);
 extern void animated_trail_init(void *, void *, float *);
@@ -111,7 +111,7 @@ void ovl_09215_sequence(void)
         delta[1] = 0.0f;
         vec3_add_rotated_offset(&burst->effect.angle, burst->effect.pos, delta);
         burst->effect.pos[1] += 11.0f;
-        burst->callback = func_01B01038;
+        burst->callback = burst_breath_emit_sparks_cb;
         burst->w394 = -1;
         burst->h39C = 1;
         burst->rate = 0.11f;

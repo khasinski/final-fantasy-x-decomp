@@ -11,7 +11,7 @@ extern int particle_mgr_update(void *, int);
 extern void fn_ovl_1c80(int, int);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09296_0aa8(P8Task *t)
+void death_hide_and_terminate_task(P8Task *t)
 {
     int a = effect_motion_seq_update(&g_ovl_dat_a);
     int b = particle_mgr_update(g_ovl_dat_b, g_ovl_cnt);

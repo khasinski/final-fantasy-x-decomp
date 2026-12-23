@@ -17,10 +17,10 @@ extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B01668(P8Task *);
-extern void func_01B014E0(P8Task *);
+extern void voice_start_task(P8Task *);
+extern void threaten_main_task(P8Task *);
 
-int ovl_09096_13b0(void)
+int threaten_scene_init(void)
 {
     int flag;
     int idx;
@@ -46,9 +46,9 @@ int ovl_09096_13b0(void)
     }
     D_01B0554C = 0;
     effect_motion_seq_init(-1, &D_01B054A8, D_01B00088);
-    t = effect_task_alloc(func_01B01668);
+    t = effect_task_alloc(voice_start_task);
     t->group = 1;
     effect_task_enqueue(t);
-    effect_task_enqueue(effect_task_alloc(func_01B014E0));
+    effect_task_enqueue(effect_task_alloc(threaten_main_task));
     return 0;
 }

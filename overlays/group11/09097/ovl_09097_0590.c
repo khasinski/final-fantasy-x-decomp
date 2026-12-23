@@ -5,7 +5,7 @@
 extern int effect_get_caster_chr_id(void);
 extern int MsVoiceStandby(void);
 
-int ovl_09097_0590(void)
+int provoke_voice_ready_poll(void)
 {
     if (effect_get_caster_chr_id() == 0) {
         if (MsVoiceStandby() != 0) {

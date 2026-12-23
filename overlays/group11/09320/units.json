@@ -78,7 +78,7 @@
     "functions": 1,
     "discovered_code_bytes": 572,
     "syms": {
-      "func_01B00E58": "0x01B00E58",
+      "effect_draw_jittered_screen_strips": "0x01B00E58",
       "g_fade_6060": "0x01B06060",
       "g_fade_done_606c": "0x01B0606C"
     },
@@ -120,9 +120,9 @@
       "effect_motion_seq_init": "0x01B033E8",
       "effect_task_alloc": "0x01B03FC0",
       "effect_task_enqueue": "0x01B04188",
-      "func_01B00B70": "0x01B00B70",
-      "func_01B00C00": "0x01B00C00",
-      "func_01B00C18": "0x01B00C18"
+      "effect_motion_particles_done_task": "0x01B00B70",
+      "sonic_tail_attach_bone77_cb": "0x01B00C00",
+      "sonic_tail_strip_fade_task": "0x01B00C18"
     },
     "cflags": [
       "-O2"
