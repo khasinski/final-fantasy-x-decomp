@@ -54,7 +54,7 @@ static inline float face_z(Vec normal, Triangle *tri, Vec *projected)
 static inline void copy_qword(void *dst, void *src)
 {
     /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps scratchpad base 0x700001cc in t0 and loop index s4+1 in t1 (merging swaps t0/t1). */
-    MMI_COPY_LQ_A3(dst, src);
+    MMI_COPY_LQ_A3(src);
     MMI_COPY_SQ_A3(dst);
 }
 

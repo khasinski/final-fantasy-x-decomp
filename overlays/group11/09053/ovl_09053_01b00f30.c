@@ -83,7 +83,7 @@ void lancet_beam_draw_task(void *task)
             point = active->position;
             /* DEBT(ORDER): Materialize the destination address before copying the transformed position. */
             __asm__("" : "+r"(point));
-            MMI_COPY_LQ_A3(active->position, position);
+            MMI_COPY_LQ_A3_IN2(active->position, position); /* DEBT(ORDER) */
             MMI_COPY_SQ_A3(point);
             D_01B007A0.draw.color.word = active->color.packed;
             sceVu0UnitMatrix(object);

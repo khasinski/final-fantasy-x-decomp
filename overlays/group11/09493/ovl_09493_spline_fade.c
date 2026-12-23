@@ -5,7 +5,7 @@
 #include "vu0_overlay.h"
 static inline void copy_vec(void *dst, void *src) {
     /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps spill slots at 92(sp)/88(sp)/84(sp) (merging rotates them to 88/84/92). */
-    MMI_COPY_LQ_A3(dst, src);
+    MMI_COPY_LQ_A3(src);
     MMI_COPY_SQ_A3(dst);
 }
 

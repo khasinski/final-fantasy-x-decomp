@@ -82,14 +82,16 @@
 #else
 #define MIPS_STORE_RA(p) (*(s32 *)(p) = (s32)(uptr)__builtin_return_address(0)) /* the full address does not fit */
 #endif
-/* Split lq/sq halves via $a3 ($7): only for DEBT(ORDER) sites where merging into MMI_COPY_VEC_A3 changes ee-gcc scheduling/regalloc. */
+/* A 128-bit copy through $a3 ($7) as two statements, for the places where one block (MMI_COPY_VEC_A3) gives other registers than the
+ * original: each statement prepares only its own pointer.
+ * DEBT(ORDER): MMI_COPY_LQ_A3_IN2 also lists the destination, which its text does not use (only ovl_09053_01b00f30.c needs it). */
 #if VU0_ASM
-#define MMI_COPY_LQ_A3(dst, src) __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory")
-#define MMI_COPY_LQ_A3_SRC(src) __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory")
+#define MMI_COPY_LQ_A3(src) __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory")
+#define MMI_COPY_LQ_A3_IN2(dst, src) __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory")
 #define MMI_COPY_SQ_A3(dst) __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory")
 #else
-#define MMI_COPY_LQ_A3(dst, src) (vu0_regs.gpr[7] = vu0m_load(src))
-#define MMI_COPY_LQ_A3_SRC(src) (vu0_regs.gpr[7] = vu0m_load(src))
+#define MMI_COPY_LQ_A3(src) (vu0_regs.gpr[7] = vu0m_load(src))
+#define MMI_COPY_LQ_A3_IN2(dst, src) MMI_COPY_LQ_A3(src)
 #define MMI_COPY_SQ_A3(dst) vu0m_store(dst, vu0_regs.gpr[7])
 #endif
 #if VU0_ASM
@@ -139,8 +141,6 @@
 #define VU0_SET_GUARD_BAND(reg) ((void)(vu0_regs.vf[reg] = vu0m_vec(4096.0f, 4096.0f, 0.0f, 0.0f)))
 #endif
 
-/* DEBT(ORDER): prepare the other addresses of an inline VU operation together. */
-#define VU0_LQC2_INPUTS(vf, p, p1, p2) __asm__ volatile("lqc2 $vf" #vf ", 0(%0)" : : "r"(p), "r"(p1), "r"(p2) : "memory")
 /* MMI shift by immediate: MMI_OPI("psrlw", d, a, 7) is `psrlw d, a, 7` */
 #define MMI_OPI(name, d, a, n) __asm__("" name " %0, %1, " #n : "=r"(d) : "r"(a))
 
@@ -150,10 +150,8 @@
 /* DEBT(ORDER): lqc2 that also names the other operand of the inline VU operation it starts, so both are prepared together */
 #if VU0_ASM
 #define VU0_LQC2_IN1(vf, p, p1) __asm__ volatile("lqc2 $vf" #vf ", 0(%0)" : : "r"(p), "r"(p1) : "memory")
-#define VU0_SQC2_IN1(vf, p, p1) __asm__ volatile("sqc2 $vf" #vf ", 0(%0)" : : "r"(p), "r"(p1) : "memory")
 #else
 #define VU0_LQC2_IN1(reg, p, p1) VU0_LQC2(reg, 0, p)
-#define VU0_SQC2_IN1(reg, p, p1) VU0_SQC2(reg, 0, p)
 #endif
 
 /* GPR -> FPU raw bit move (mtc1) */
@@ -163,13 +161,6 @@
 #define MIPS_MTC1(f, v) VU0M_SET_RAW(f, v)
 #endif
 
-/* DEBT(ORDER): the original code is one multi-instruction asm block whose input operands are all prepared before its
- * first instruction.  VU0_LQC2_IN5(vf, n, a, b, c, d, e) is the single `lqc2 $vf, 0(<operand n>)`; the other operands
- * are only listed so that they are evaluated (in this order) before it. */
-#define VU0_LQC2_IN5(vf, n, a, b, c, d, e) \
-    __asm__ volatile("lqc2 $vf" #vf ", 0(%" #n ")" : : "r"(a), "r"(b), "r"(c), "r"(d), "r"(e) : "memory")
-#define VU0_LQC2_IN3(vf, n, a, b, c) \
-    __asm__ volatile("lqc2 $vf" #vf ", 0(%" #n ")" : : "r"(a), "r"(b), "r"(c) : "memory")
 /* explicit `nop` written inside an original VU0 asm sequence (one instruction) */
 #if VU0_ASM
 #define MIPS_NOP() __asm__ volatile("nop")
@@ -184,10 +175,6 @@
 #define MIPS_ASM_DSLL(v, sa) __asm__ volatile("dsll %0, %0, " #sa : "+r"(v))
 /* dsll d, s, sa as an instruction of its own (a C shift would be moved into the delay slot of the branch before it) */
 #define MIPS_ASM_DSLL_TO(d, s, sa) __asm__ volatile("dsll %0, %1, " #sa : "=r"(d) : "r"(s))
-/* DEBT(FAKE): the two halves of a symbol address as separate instructions (`lui d, %hi(sym)` / `addiu d, s, %lo(sym)`),
- * for places where the original keeps the high part in another register than the compiler would choose.
- * Not volatile: the scheduler may place other instructions between them, as in the original. */
-#define MIPS_LUI_HI(d, sym) __asm__("lui %0, %%hi(" #sym ")" : "=r"(d))
 /* DEBT(REG): 128-bit copy instructions of an original asm block that names its scratch registers ($2..$5).
  * One instruction each: MMI_ASM_LQ(2, 0x10, p) is `lq $2, 0x10(p)`, MMI_ASM_SQ(2, 0x10, p) is `sq $2, 0x10(p)`.
  * MMI_ASM_LQ_IN2(r, off, n, a, b) is the lq from operand n (0 = a, 1 = b) with both pointers prepared before it. */
@@ -215,9 +202,6 @@
  * written: the compiler keeps treating loads around the copy as loop invariants (op_2point_shadow). */
 #define MMI_ASM_LQ_NM(r, off, p) __asm__("lq $" #r ", " #off "(%0)" : : "r"(p) : "$" #r)
 #define MMI_ASM_SQ_NM(r, off, p) __asm__("sq $" #r ", " #off "(%0)" : : "r"(p))
-/* VU0_LQC2_IN3 with a displacement: `lqc2 $vf, off(<operand n>)`, the other operands only prepared before it */
-#define VU0_LQC2_OFF_IN3(vf, off, n, a, b, c) \
-    __asm__ volatile("lqc2 $vf" #vf ", " #off "(%" #n ")" : : "r"(a), "r"(b), "r"(c) : "memory")
 /* DEBT(REG): float -> int conversion as one explicit instruction, where the original uses another scratch FPU register
  * than the compiler would pick: MIPS_CVT_W_S(d, s) is `cvt.w.s d, s` (both FPU registers) */
 #if VU0_ASM

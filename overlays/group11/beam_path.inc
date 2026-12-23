@@ -2,7 +2,7 @@
 #include "model_particle_scene.h"
 #include "vu0.h"
 
-#define COPY_VEC(dst, src) { MMI_COPY_LQ_A3(dst, src); MMI_COPY_SQ_A3(dst); }
+#define COPY_VEC(dst, src) { MMI_COPY_LQ_A3(src); MMI_COPY_SQ_A3(dst); }
 
 extern u8 BEAM_MODEL_TABLE[];
 
