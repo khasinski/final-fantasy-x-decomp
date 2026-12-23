@@ -9,7 +9,7 @@ top:
     case 0:
         s->draw.baseLevel -= 2;
         if (s->draw.baseLevel == 0x60) {
-            s->timer = 0x1A;
+            s->timer = 26;
             s->state++;
         }
         break;
@@ -17,20 +17,21 @@ top:
         if (s->timer > 0) {
             break;
         }
-        s->state = 0x1E;
+        s->state = 30;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0x1E:
-        s->timer = 0x28;
+    case 30:
+        s->timer = 40;
         s->state++;
-    case 0x1F:
+        /* fallthrough */
+    case 31:
         if (s->timer > 0) {
             break;
         }
-        s->pulses = 0x10;
+        s->pulses = 16;
         s->timer = 0;
         s->state++;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0x20:
+    case 32:
         if (s->draw.lightLevel != 0) {
             s->draw.lightLevel -= 0x20;
         }
@@ -44,23 +45,24 @@ top:
             s->state++;
         }
         break;
-    case 0x21:
+    case 33:
         s->draw.lightLevel -= 0x20;
         if (s->draw.lightLevel != 0) {
             break;
         }
-        s->state = 0xA;
+        s->state = 10;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0xA:
-        s->timer = 0x14;
+    case 10:
+        s->timer = 20;
         s->state++;
-    case 0xB:
+        /* fallthrough */
+    case 11:
         if (s->timer > 0) {
             break;
         }
         s->state++;
         break;
-    case 0xC:
+    case 12:
         s->draw.baseLevel += 2;
         if (s->draw.baseLevel == 0x80) {
             ego_chr_ovr_restore_chr(&s->draw);
@@ -68,12 +70,12 @@ top:
             s->state++;
         }
         break;
-    case 0xD:
+    case 13:
         if (s->timer > 0) {
             break;
         }
         ego_task_unlink(call->task);
-        s->state = 0x4E20;
+        s->state = 20000;
         break;
     }
     s->timer--;

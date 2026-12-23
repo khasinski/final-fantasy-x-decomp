@@ -57,6 +57,8 @@ typedef struct EffectBatch {
     SecondaryEffect secondary[5];
 } EffectBatch;
 
+enum { EMITTER_VOLLEYS = 1 };
+
 typedef struct {
     EgoTask task;
     u32 state;
@@ -65,7 +67,7 @@ typedef struct {
     EgoChr *targetChr;
     EgoIVec *rotation;
     u8 pad34[12];
-    EffectBatch batch[1];
+    EffectBatch batch[EMITTER_VOLLEYS];
 } Emitter;
 
 typedef struct {

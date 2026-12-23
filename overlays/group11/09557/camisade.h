@@ -1,6 +1,7 @@
 #ifndef FFX_09557_CAMISADE_H
 #define FFX_09557_CAMISADE_H
 
+#include "ffx/oef2.h"
 #include "ego_tgts.h"
 #include "ego_objects.h"
 #include "ego_screen_shake.h"
@@ -24,6 +25,11 @@ typedef struct {
     float ground;               /* 0x38 height of the ground */
     u8 pad3C[4];
 } EgoVecGdHit;
+
+typedef struct {
+    EgoVecGdHit *vec;
+    EgoVec *target;
+} EgoVecGdHitInit;
 
 /* Matrix with its components, and the particles that follow it. */
 typedef struct {
@@ -87,7 +93,7 @@ typedef struct {
 typedef char CamisadeLayout[sizeof(Burst) == 0x300 && offsetof(SceneController, chargeBurst) == 0x14A0 ? 1 : -1];
 #endif
 
-extern struct Oef2Hdr *D_01B00640;
+extern Oef2Hdr *D_01B00640;
 extern int D_01B00648;
 extern u8 D_01B00658;
 extern EgoVec D_01B00770;
@@ -103,7 +109,7 @@ extern EgoPartRes *D_01B1055C;
 
 extern void EgoVec_visit(void *);
 extern void EgoIVec_visit(void *);
-extern void EgoVecGdHit_init(void *);
+extern void EgoVecGdHit_init(EgoVecGdHitInit *);
 extern void EgoAddVec_init(void *);
 extern void EgoChrPos2_init(void *);
 
@@ -127,7 +133,7 @@ static __inline__ void ego_ivec_visit(EgoIVec *vec, u8 mark)
 /* The vector is added to `target` in every frame. */
 static __inline__ void ego_vec_gd_hit_init(EgoVecGdHit *vec, EgoVec *target)
 {
-    struct { EgoVecGdHit *vec; EgoVec *target; } m;
+    EgoVecGdHitInit m;
     m.vec = vec;
     m.target = target;
     EgoVecGdHit_init(&m);

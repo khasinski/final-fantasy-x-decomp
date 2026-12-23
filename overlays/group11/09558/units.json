@@ -183,7 +183,7 @@
     "discovered_code_bytes": 120,
     "functions": 2,
     "syms": {
-      "func_01B06FE0": "0x01B06FE0"
+      "EgoChr_set_draw_en_effect": "0x01B06FE0"
     }
   },
   {
@@ -499,7 +499,7 @@
     "functions": 1,
     "syms": {
       "D_01B03670": "0x01B03670",
-      "func_01B06FE0": "0x01B06FE0"
+      "EgoChr_set_draw_en_effect": "0x01B06FE0"
     }
   },
   {

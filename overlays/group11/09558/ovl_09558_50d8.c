@@ -11,7 +11,7 @@ void passado_scene_task(EgoTaskCall *call)
 {
     EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
     EffectScene *w = call->context;
-    u32 finished, all;
+    s32 finished;
 
 loop:
     switch (w->state) {
@@ -96,11 +96,12 @@ loop:
 
     case 10000:
         /* Every part of the effect sets this value when it has finished. */
-        finished = w->animation.state & 20000;
-        all = finished & w->attached.state;
-        all &= w->emitter.state;
-        finished = all & w->model.state;
-        if (finished) {
+        finished = 20000;
+        finished &= w->animation.state & 20000;
+        finished &= w->attached.state & 20000;
+        finished &= w->emitter.state & 20000;
+        finished &= w->model.state & 20000;
+        if (finished != 0) {
             ego_tgts_detach(&w->targets);
             ego_tgts_free(&w->targets);
             ego_chr_detach(&w->character);

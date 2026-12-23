@@ -15,9 +15,9 @@ top:
         if (s->timer > 0) {
             break;
         }
-        s->state = 0x2710;
+        s->state = 10000;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0x2710:
+    case 10000:
         if ((s->part.flags & 4) != 0) {
             ego_std_mat_detach(&s->transform);
             ego_std_mat_free(&s->transform);
@@ -26,7 +26,7 @@ top:
             ego_vec_detach(&s->scale);
             ego_vec_free(&s->scale);
             ego_task_unlink(call->task);
-            s->state = 0x4E20;
+            s->state = 20000;
         }
         break;
     }

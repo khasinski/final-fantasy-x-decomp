@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 
-extern float MsGetChrWidth(u32);
+extern float MsGetChrWidth(int);
 
 /* `last` marks the last needle; it is not used. */
 void passado_needle_hit_start(SecondaryEffect *s, EgoStdMat *target, EgoChr *targetChr, EgoIVec *rotation, s32 last)
