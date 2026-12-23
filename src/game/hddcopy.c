@@ -1550,85 +1550,84 @@ int hdd_ReadModuleFiles(void)
             g_HddVerifyResults[i].failed = 1;
             g_HddVerifyResults[i].sizeMismatch = 1;
         }
-        while (1) {
-            s32 r;
-            register s32 lba_cur __asm__("$19"); /* DEBT(REG): keep the full chunk sector in s3 across the comparison */
+        for (;;) {
+            int r;
+
             err = 0;
             if (rem <= 0x100000) {
-                s32 chunk = (s32)rem;
+                int chunk = rem;
+                int sector;
+
                 r = sceRead(fd, buf_hdd, chunk);
-                if (r == 0 || ({  r < 0; })) {
-                    if (r == 0) {
-                        break;
-                    }
-                    goto read_err; /* DEBT(GOTO): preserve ee-gcc CFG */
+                if (r == 0) {
+                    goto done; /* DEBT(GOTO): a break here makes the compiler turn the loop round at this test */
                 }
-                {
-                    register s32 lba_cur_s __asm__("$18") = (s32)lba; /* DEBT(REG): keep the final sector in s2 until the mismatch report */
-                    {
-                        D_0078E498.readSectors(lba_cur_s, buf_dvd, chunk, 0, 0);
-                    }
-                    while (D_0078E498.f8(1) != 0) {
-                        task_wait(1);
-                    }
-                    FlushCache(0);
-                    if (memcmp(buf_dvd, buf_hdd, chunk) != 0) {
-                        g_HddVerifyResults[i].failed = 1;
-                        g_HddVerifyResults[i].mismatch = 1;
-                        g_HddVerifyResults[i].mismatchLba = lba_cur_s;
-                        err = 1;
-                        g_HddVerifyMarks[pos] = 'c';
+                if (r < 0) {
+                    g_HddVerifyResults[i].failed = 1;
+                    g_HddVerifyResults[i].readError = 1;
+                    g_HddVerifyResults[i].readErrorLba = lba;
+                    break;
+                }
+                sector = lba;
+                D_0078E498.readSectors(sector, buf_dvd, chunk, 0, 0);
+                while (D_0078E498.f8(1) != 0) {
+                    task_wait(1);
+                }
+                FlushCache(0);
+                if (memcmp(buf_dvd, buf_hdd, chunk) != 0) {
+                    g_HddVerifyResults[i].failed = 1;
+                    g_HddVerifyResults[i].mismatch = 1;
+                    g_HddVerifyResults[i].mismatchLba = sector;
+                    err = 1;
+                    g_HddVerifyMarks[pos] = 'c';
+                    g_HddVerifyMarks[pos + 1] = 0;
+                    pos++;
+                    col++;
+                    if (col >= 41) {
+                        col = 0;
+                        g_HddVerifyMarks[pos] = 0;
                         g_HddVerifyMarks[pos + 1] = 0;
                         pos++;
-                        col++;
-                        if (col >= 41) {
-                            col = 0;
-                            g_HddVerifyMarks[pos] = 0;
-                            g_HddVerifyMarks[pos + 1] = 0;
-                            pos++;
-                            g_HddVerifyMarkLine++;
-                        }
+                        g_HddVerifyMarkLine++;
                     }
-                    if (err == 0) {
-                        g_HddVerifyMarks[pos] = 'o';
+                }
+                if (err == 0) {
+                    g_HddVerifyMarks[pos] = 'o';
+                    g_HddVerifyMarks[pos + 1] = 0;
+                    pos++;
+                    col++;
+                    if (col >= 41) {
+                        col = 0;
+                        g_HddVerifyMarks[pos] = 0;
                         g_HddVerifyMarks[pos + 1] = 0;
                         pos++;
-                        col++;
-                        if (col >= 41) {
-                            g_HddVerifyMarks[pos] = 0;
-                            g_HddVerifyMarks[pos + 1] = 0;
-                            g_HddVerifyMarkLine++;
-                        }
+                        g_HddVerifyMarkLine++;
                     }
                 }
                 break;
             } else {
+                int sector;
+
                 r = sceRead(fd, buf_hdd, 0x100000);
                 if (r == 0) {
                     break;
                 }
                 if (r < 0) {
-                    goto read_err; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    g_HddVerifyResults[i].failed = 1;
+                    g_HddVerifyResults[i].readError = 1;
+                    g_HddVerifyResults[i].readErrorLba = lba;
+                    break;
                 }
-                lba_cur = (s32)lba;
-                {
-                    SysVt *ops1 = &D_0078E498;
-                    int dummy_ret = ops1->readSectors(lba_cur, buf_dvd, 0x100000, 0, 0);
-                    __asm__("" :  : "r"(lba)); /* DEBT(ORDER): advance the sector after submitting the DVD read */
-                }
-                lba += 0x200;
-                while (({
-                    SysVt *ops2 = &D_0078E498;
-                    __asm__ volatile("" : "+r"(ops2)); /* DEBT(ORDER): materialize the callback table on each busy poll */
-                    ops2->f8(1);
-                }) != 0) {
+                sector = lba;
+                D_0078E498.readSectors(sector, buf_dvd, 0x100000, 0, 0);
+                while (D_0078E498.f8(1) != 0) {
                     task_wait(1);
                 }
                 FlushCache(0);
                 if (memcmp(buf_dvd, buf_hdd, 0x100000) != 0) {
                     g_HddVerifyResults[i].failed = 1;
                     g_HddVerifyResults[i].mismatch = 1;
-                    g_HddVerifyResults[i].mismatchLba = lba_cur;
+                    g_HddVerifyResults[i].mismatchLba = sector;
                     err = 1;
                     g_HddVerifyMarks[pos] = 'c';
                     g_HddVerifyMarks[pos + 1] = 0;
@@ -1656,17 +1655,10 @@ int hdd_ReadModuleFiles(void)
                         g_HddVerifyMarkLine++;
                     }
                 }
+                lba += 0x200;
             }
         }
-        if (0) {
-        read_err:
-            {
-                s32 lba32 = (s32)lba;
-                g_HddVerifyResults[i].failed = 1;
-                g_HddVerifyResults[i].readError = 1;
-                g_HddVerifyResults[i].readErrorLba = lba32;
-            }
-        }
+    done:
         sceClose(fd);
         g_HddVerifyResults[i].complete = 1;
         task_wait(1);
