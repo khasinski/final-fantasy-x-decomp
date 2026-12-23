@@ -301,7 +301,8 @@ void sa_HddExFileRead(void)
                 int total;
                 int sectors;
                 int remainder;
-                if (req->compressed != 0 && (u32)req->size < (u32)req->stored_size) {
+                total = req->stored_size;
+                if (req->compressed != 0 && (u32)req->size < (u32)total) {
                     total = req->size + 5;
                     sectors = total / 0x800;
                     if (sectors != 0 && total > 0) {
@@ -322,10 +323,9 @@ void sa_HddExFileRead(void)
                         goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 } else {
-                    total = req->stored_size;
                     sectors = total / 0x800;
                     if (sectors != 0) {
-                        Sa_CdRead_task(req->lsn, *(volatile int *)&req->stored_size, req->buffer.dst, /* DEBT(FAKE): forces a second read of stored_size */
+                        Sa_CdRead_task(req->lsn, req->stored_size, req->buffer.dst,
                                        read_mode, req->file_type);
                         remainder = total & 0x7FF;
                         if (remainder != 0) {

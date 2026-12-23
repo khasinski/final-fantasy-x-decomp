@@ -121,7 +121,6 @@ extern char g_TkIopImageFileName[];
 extern char g_TkIopIrxHostPathFmt[];
 extern char g_TkIopIrxHostProjPathFmt[];
 extern char g_TkIopIrxCdPathFmt[];
-extern const s8 _const_g_FFXPcFlag __asm__("g_FFXPcFlag"); /* DEBT(TYPE): const for loop hoisting */
 extern s8 g_TkIopRebootFlag;
 extern s8 g_TkIopModHostRootFlag;
 extern s8 g_TkIopModFromHostFlag;
@@ -165,7 +164,7 @@ void TkSg_IOPInit(void)
     sceCdInit(0);
     sprintf(buf, g_TkIopImagePathFmt, dir, g_TkIopImageFileName);
 
-    if (_const_g_FFXPcFlag == 0) {
+    if (g_FFXPcFlag == 0) {
         if (g_TkIopRebootFlag != 0) {
             while (sceSifRebootIop(buf) == 0) {
             }
@@ -204,7 +203,7 @@ void TkSg_IOPInit(void)
         if (m->b4 > 0 && hdd_ok == 0) {
             continue;
         }
-        if ((m->b3 != 0 && g_TkIopModFromHostFlag != 0) || _const_g_FFXPcFlag != 0) {
+        if ((m->b3 != 0 && g_TkIopModFromHostFlag != 0) || g_FFXPcFlag != 0) {
                 if (m->b2 != 0 && g_TkIopModHostRootFlag != 0) {
                     sprintf(buf, g_TkIopIrxHostPathFmt, m->name);
                 } else {

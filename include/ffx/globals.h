@@ -203,7 +203,7 @@ extern struct _reent *_impure_ptr;
 extern int g_SceFsSema; /* kernel semaphore id stored from CreateSema and passed to WaitSema/SignalSema */
 extern s32 g_TkBuildDateStringA;
 extern s32 g_TkBuildDateStringB;
-extern s8 g_FFXPcFlag;
+extern const s8 g_FFXPcFlag; /* never written by the program */
 extern s32 g_ChrAllocateErr;
 extern s32 g_ChrHandleCursor;
 extern s8 g_ChrMemMoveTrigger;

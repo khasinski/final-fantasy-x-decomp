@@ -326,7 +326,7 @@ void SqsSetReverb(int a, int b, int c, int d, int e)
 void SqsSetReverbDepth(int a, int b)
 {
     if (b > 0) {
-        /* DEBT(ORDER): separate steps keep gcc from folding this to (b << 8) | 0xFF */
+        /* in one expression gcc folds this to (b << 8) | 0xFF */
         b++;
         b <<= 8;
         b--;
@@ -946,11 +946,11 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
     if (g_SqsStraightStreamActive == 0 && g_SqsStraightHalfReadyMask == 3) {
         int *p3180 = g_SqsAdpcmStateLeft;
         __asm__("" : "+r"(p3180)); /* DEBT(ORDER): keep the reset cursor separate from the direct global store. */
-        *(volatile int *)(p3180 + 1) = 0;
+        p3180[1] = 0;
         g_SqsAdpcmStateLeft[0] = 0;
         g_SqsStraightWriteCount = 0;
-        *(volatile int *)(p3180 + 3) = 0;
-        *(volatile int *)(p3180 + 2) = 0;
+        p3180[2] = 0;
+        p3180[3] = 0;
         g_SqsStraightStreamSendFlags = 0;
         __asm__("" : "+r"(half)); /* DEBT(ORDER): copy the initial half to mode after resetting stream flags. */
         mode = half;
@@ -993,9 +993,7 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
             s16 *blk_end = p + 0x100;
 
             do {
-                int avg = (u32)(p[0] + p[0x100]) >> 1;
-                *(volatile s16 *)&p[0] = avg;
-                *(volatile s16 *)&p[0x100] = avg;
+                p[0] = p[0x100] = (u32)(p[0] + p[0x100]) >> 1;
                 p++;
             } while (p < blk_end);
             p = next;
@@ -1280,20 +1278,18 @@ int func_00253C60(int a)
 int SqsReportIopSoundLoad(void)
 {
     int result = 0;
-    int total;
-    long prod;
-    register long a __asm__("$2"); /* DEBT(REG): load the dividend into v0 and reuse it for the remainder. */
-    register int *p __asm__("$3"); /* DEBT(REG): keep the IOP reply pointer in v1 across both word loads. */
+    long a;
+    int *p;
+
     Sqs_CallRpc(30, 1);
     p = g_SqsRpcRecvBuf;
-    total = p[0];
-    if (total != 0) {
-        a = (long)p[1];
-        prod = a * 100;
-        result = (int)__divdi3(prod, total);
-        a = prod - result * total;
+    if (p[0] != 0) {
+        a = p[1];
+        a *= 100;
+        result = a / p[0];
+        a -= result * p[0];
         result *= 1000;
-        result |= (int)__divdi3(a * 1000, total);
+        result |= (int)(a * 1000 / p[0]);
     }
     return result;
 }
