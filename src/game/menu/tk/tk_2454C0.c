@@ -1201,7 +1201,7 @@ GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *q, int x, int y, int id, int w, int
 {
     TkSprPart *p;
     GsAdPacket *cur;
-    register TkSpr *src __asm__("$19") = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable); /* DEBT(REG): keep the sprite in s3 and the packet cursor in s2. */
+    TkSpr *src = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable);
 
     TkMenuGetTableEntry(id + 1, &g_TkMenuSpriteTable);
     switch (flag) {

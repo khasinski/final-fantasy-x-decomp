@@ -212,9 +212,13 @@ again:
         if (g_TkMn2ArmsRefreshIndex < total) {
             Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
             int id = AtelGetBoundPcId(w);
-            register int ok __asm__("$5") = 0; /* DEBT(REG): keep the eligibility flag in a1 and actor ID in a0. */
+            int ok = 0;
+
             if (w->bindingType == ATEL_BIND_CHARACTER && w->character != 0) {
-                ok = (u32)id < 7;
+                ok = 1;
+                if ((u32)id >= 7) {
+                    ok = 0;
+                }
             }
             if (ok) {
                 *stp = 2;
