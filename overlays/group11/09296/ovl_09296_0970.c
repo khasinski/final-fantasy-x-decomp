@@ -5,7 +5,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_0b30[];
+extern u8 fade_death_dissolve_cb[];
 extern u8 g_ovl_dat_0518[];
 extern const P8MotCmd g_ovl_dat_0530[];
 extern P8Motion g_ovl_dat_4338;
@@ -22,9 +22,9 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0aa8(P8Task *);
+extern void death_hide_and_terminate_task(P8Task *);
 
-int ovl_09296_0970(void)
+int fade_death_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     u8 *res = g_ovl_res;
@@ -36,7 +36,7 @@ int ovl_09296_0970(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_44d0, 0x40000);
     ctx = g_ovl_ctx;
-    particle_mgr_start(mgr, ctx, 0, 30, 0.25f, 0, g_ovl_dat_0b30);
+    particle_mgr_start(mgr, ctx, 0, 30, 0.25f, 0, fade_death_dissolve_cb);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->offset.v.z = -5.0f;
@@ -44,6 +44,6 @@ int ovl_09296_0970(void)
     effect_sound_seq_init(p, res, g_ovl_dat_0518);
     ctx->attachment = p;
     effect_motion_seq_init(-1, &g_ovl_dat_4338, g_ovl_dat_0530);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0aa8));
+    effect_task_enqueue(effect_task_alloc(death_hide_and_terminate_task));
     return 0;
 }

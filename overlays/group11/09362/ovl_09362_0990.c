@@ -28,7 +28,7 @@ extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0b20(P8Task *);
+extern void death_hide_and_terminate_task(P8Task *);
 
 int ovl_09362_0990(void)
 {
@@ -58,6 +58,6 @@ int ovl_09362_0990(void)
     effect_sound_follower_start(obj, res, g_ovl_dat_0540, 1);
     obj->target = -1;
     effect_motion_seq_init(-1, &g_ovl_dat_4da8, g_ovl_dat_0558);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0b20));
+    effect_task_enqueue(effect_task_alloc(death_hide_and_terminate_task));
     return 0;
 }

@@ -40,15 +40,15 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-void ovl_09207_0e30(P8Task *a0);
-void ovl_09207_0eb0(P8PObj *a0);
+void heavenly_strike_main_task(P8Task *a0);
+void heavenly_strike_fall_cb(P8PObj *a0);
 
 static inline void copy_vec(P8Vec *dst, P8Vec *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-int ovl_09207_09e0(void)
+int heavenly_strike_scene_init(void)
 {
     u8 *p = D_01BC9940;
     P8PppMgr *mgr = &D_01B05CC8;
@@ -78,7 +78,7 @@ int ovl_09207_09e0(void)
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
     D_01B05CC0 = ctx->trans.v.y;
-    ctx->on_tick = ovl_09207_0eb0;
+    ctx->on_tick = heavenly_strike_fall_cb;
     pos1p = &pos1;
     ctx->trans.v.y -= 150.0f;
     MMI_COPY_VEC_A3(pos1p, &ctx->trans);
@@ -149,13 +149,13 @@ int ovl_09207_09e0(void)
 
     effect_sound_follower_start(&D_01B058D0, D_01B0C030, D_01B00568, 1);
     D_01B058D0.target = 0;
-    t = effect_task_alloc(ovl_09207_0e30);
+    t = effect_task_alloc(heavenly_strike_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void ovl_09207_0e30(P8Task *a0)
+void heavenly_strike_main_task(P8Task *a0)
 {
     if (D_01B05CC4 > 0) {
         if (--D_01B05CC4 == 0) {
@@ -168,7 +168,7 @@ void ovl_09207_0e30(P8Task *a0)
     }
 }
 
-void ovl_09207_0eb0(P8PObj *a0)
+void heavenly_strike_fall_cb(P8PObj *a0)
 {
     if (a0->frame < 16) {
         a0->trans.v.y += 9.375f;

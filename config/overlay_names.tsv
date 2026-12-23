@@ -5515,3 +5515,30 @@ overlays/group11/09135/ovl_09135_19f0.c	ovl_09135_19f0	firaga_uw_init	Underwater
 overlays/group11/09136/ovl_09136_0a10.c	ovl_09136_0a10	blizzaga_scene_init	Blizzaga scene init configuring particle mgr, blue screen gray fade, and enqueueing env-tri particle task.
 overlays/group11/09136/ovl_09136_0d78.c	ovl_09136_0d78	blizzaga_draw_ice_outer_cb	Particle callback drawing Blizzaga outer ice OMD shape (res[2]) via vu0_env_tri_draw.
 overlays/group11/09136/ovl_09136_0d78.c	ovl_09136_0df0	blizzaga_draw_ice_inner_cb	Particle callback drawing Blizzaga inner ice OMD shape (res[17]) via vu0_env_tri_draw.
+overlays/group11/09207/ovl_09207_09e0.c	ovl_09207_09e0	heavenly_strike_scene_init	Heavenly Strike scene init setting up particle mgr, flash, sound follower, and main task.
+overlays/group11/09207/ovl_09207_09e0.c	ovl_09207_0e30	heavenly_strike_main_task	Heavenly Strike main task triggering vibration countdown, updating particles, and terminating.
+overlays/group11/09207/ovl_09207_09e0.c	ovl_09207_0eb0	heavenly_strike_fall_cb	Particle callback descending falling ice block over 18 frames then clearing on_tick.
+overlays/group11/09215/ovl_09215_0a00.c	ovl_09215_0a00	burst_breath_scene_init	Breath (401B) scene init sorting targets, configuring particle mgr, simple particle pool, and main task.
+overlays/group11/09215/ovl_09215_0fa0.c	ovl_09215_0fa0	burst_breath_main_task	Breath (401B) main task updating motion seq and particle mgr and terminating when done.
+overlays/group11/09215/ovl_09215_1038.c	ovl_09215_1038	burst_breath_emit_sparks_cb	Particle callback emitting 6 randomized fading simple particles at breath hit position.
+overlays/group11/09224/ovl_09224_08b0.c	ovl_09224_08b0	water_spurt_scene_init	Water Spurt scene init configuring particle mgr, projectile flight, simple particle pool, and main task.
+overlays/group11/09224/ovl_09224_0c48.c	ovl_09224_0c48	water_spurt_trail_cb	Projectile callback emitting 4 randomized fading water droplet particles along flight.
+overlays/group11/09224/ovl_09224_0c48.c	ovl_09224_0da0	water_spurt_impact_cb	Projectile impact callback spawning splash hit particle with damage and sound seq at target.
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B02518	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09251/ovl_09251_2a78.c	func_01B02A78	electrocute_scene_task	Electrocute main scene Ego state-machine task playing caster motions and unlinking at state 10000.
+overlays/group11/09251/ovl_09251_3da8.c	func_01B03DA8	ego_mtx_mul	Shared [9251, 9433] computes 4x4 matrix product in VU0 bracketed by DIntr/EIntr.
+overlays/group11/09296/ovl_09296_0970.c	ovl_09296_0970	fade_death_scene_init	Death (601C) scene init configuring particle mgr, sound seq, motion seq, and death_hide_and_terminate_task.
+overlays/group11/09296/ovl_09296_0aa8.c	ovl_09296_0aa8	death_hide_and_terminate_task	Shared [9296, 9362] death main task hiding target once motion and particles finish and terminating.
+overlays/group11/09296/ovl_09296_0b30.c	ovl_09296_0b30	fade_death_dissolve_cb	Death (601C) callback fading target transparent over 40 frames and turning off bindeff.
+overlays/group11/09307/ovl_09307_01b027f8.c	func_01B027F8	ego_regurgitate_spit_task	Regurgitate (602F) Ego target-spit state-machine task launching target and detaching nodes.
+overlays/group11/09307/ovl_09307_01b02e58.c	func_01B02E58	ego_regurgitate_spit_start	Initializes EgoTask for ego_regurgitate_spit_task and looks up swallowed target entry.
+overlays/group11/09307/ovl_09307_01b02f58.c	func_01B02F58	ego_regurgitate_scene_task	Regurgitate (602F) main scene Ego state-machine task driving caster motion and unlinking.
+overlays/group11/09337/ovl_09337.c	func_01B00618	landing_part0_start	Starts Landing event particle part 0 at fixed world coordinates with scale 0.265.
+overlays/group11/09337/ovl_09337.c	func_01B006D8	landing_part0_update	Updates particle matrices and steps Landing event particle part 0.
+overlays/group11/09337/ovl_09337.c	func_01B00768	landing_part0_end	Frees particle objects for Landing event particle part 0.
+overlays/group11/09369/ovl_09369_0b80.c	ovl_09369_0b80	boss_flash_death_scene_init	Death (602C) scene init configuring field targets, particle mgr, color fade, and delayed burst task.
+overlays/group11/09369/ovl_09369_0d18.c	ovl_09369_0d18	boss_flash_death_burst_task	Death (602C) task waiting 64 frames, starting particles/flash/sound/motion, and switching to main task.
+overlays/group11/09369/ovl_09369_0fb0.c	ovl_09369_0fb0	boss_flash_death_main_task	Death (602C) main task hiding target at timer 180 and terminating once motion and particles finish.
+overlays/group11/09386/ovl_09386_35d8.c	func_01B035D8	elemental_shift_scene_task	Elemental Shift main scene Ego state-machine task driving shift visual and unlinking.
+overlays/group11/09386/ovl_09386_3d08.c	ovl_09386_3d08	elemental_shift_update	Elemental Shift per-frame update syncing camera, stepping Ego tasks/controllers, and terminating.
+overlays/group11/09386/ovl_09386_3fb0.c	ovl_09386_3fb0	EgoNode_prepend_child	Prepends an EgoNode to the head of a parent EgoNode's doubly-linked child list and increments count.

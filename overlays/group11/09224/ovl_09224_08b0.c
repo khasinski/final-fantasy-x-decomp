@@ -12,8 +12,8 @@ extern u8 D_01B00040[];
 extern u8 D_01B05FF0[];
 extern u8 D_01B003D8[];
 extern Flight D_01B05D50;
-extern void D_01B00C48(Flight *);
-extern void D_01B00DA0(Flight *);
+extern void water_spurt_trail_cb(Flight *);
+extern void water_spurt_impact_cb(Flight *);
 extern P8Motion D_01B05D28;
 extern const P8MotCmd D_01B00418[];
 extern void shape_draw_work_reset_packet(P8Task *);
@@ -28,7 +28,7 @@ extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void simple_particle_pool_init(FlightParticle *, s32);
 
-s32 ovl_09224_08b0(void)
+s32 water_spurt_scene_init(void)
 {
     EffectVec v00;
     EffectVec v10;
@@ -71,8 +71,8 @@ s32 ovl_09224_08b0(void)
         MMI_COPY_VEC_A3(pos, &s0->trans.f);
         MMI_COPY_VEC_A3(&w->target, &v10);
         w->flags = 1;
-        w->cbMove = D_01B00C48;
-        w->cbHit = D_01B00DA0;
+        w->cbMove = water_spurt_trail_cb;
+        w->cbHit = water_spurt_impact_cb;
         w->delay = 28;
         w->index = 0;
         tex = *particle_mgr_get_shape_anim(s4, 0);

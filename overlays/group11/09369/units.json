@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 404,
     "syms": {
-      "fn_ovl_0d18": "0x01B00D18",
+      "boss_flash_death_burst_task": "0x01B00D18",
       "effect_targets_init_field": "0x01B010C8",
       "effect_set_map_color_mod": "0x01B03248",
       "effect_task_alloc": "0x01B039D8",
@@ -35,7 +35,7 @@
         "text_start": "0x01B00B80",
         "text_end": "0x01B00D14",
         "syms": {
-          "fn_ovl_0d18": "0x01B00D18",
+          "boss_flash_death_burst_task": "0x01B00D18",
           "effect_targets_init_field": "0x01B010C8",
           "effect_set_map_color_mod": "0x01B03248",
           "effect_task_alloc": "0x01B039D8",
@@ -65,7 +65,7 @@
     "functions": 1,
     "discovered_code_bytes": 664,
     "syms": {
-      "fn_ovl_0fb0": "0x01B00FB0",
+      "boss_flash_death_main_task": "0x01B00FB0",
       "effect_target_get_yaw": "0x01B012F0",
       "effect_target_get_pos": "0x01B01418",
       "effect_motion_seq_init": "0x01B02E00",
@@ -98,7 +98,7 @@
         "text_start": "0x01B00D18",
         "text_end": "0x01B00FB0",
         "syms": {
-          "fn_ovl_0fb0": "0x01B00FB0",
+          "boss_flash_death_main_task": "0x01B00FB0",
           "effect_target_get_yaw": "0x01B012F0",
           "effect_target_get_pos": "0x01B01418",
           "effect_motion_seq_init": "0x01B02E00",

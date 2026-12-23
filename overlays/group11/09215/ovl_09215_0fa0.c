@@ -10,7 +10,7 @@ extern void effect_task_terminate_after_delay(P8Task *);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09215_0fa0(P8Task *task)
+void burst_breath_main_task(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_ovl_6108.motion);
 

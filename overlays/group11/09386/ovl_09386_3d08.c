@@ -21,7 +21,7 @@ static __inline__ void call_cc08(void *a) { void *pad[4]; Msg1_09386 m; m.a = a;
 static __inline__ void call_96d8(void *a, u8 b5) { MsgStep m; m.a = a; m.b05 = b5; fn_ovl_96d8(&m); }
 static __inline__ void call_43c0(void *a, u8 b5) { MsgStep m; m.a = a; m.b05 = b5; EgoCtrl_visit(&m); }
 
-int ovl_09386_3d08(void) {
+int elemental_shift_update(void) {
     if (g_ovl_state_44 < 4) {
         return 0;
     }

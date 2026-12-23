@@ -14,7 +14,7 @@ typedef struct {
     Ovl9386Node *node;
 } Ovl9386Msg;
 
-void ovl_09386_3fb0(Ovl9386Msg *msg) {
+void EgoNode_prepend_child(Ovl9386Msg *msg) {
     Ovl9386Node *list = msg->list;
     Ovl9386Node *node = msg->node;
     node->prev = list;

@@ -7,7 +7,7 @@ extern u8 D_01B00400[];
 
 extern FlightParticle *simple_particle_pool_alloc(void);
 
-void ovl_09224_0c48(Flight *flight)
+void water_spurt_trail_cb(Flight *flight)
 {
     s32 i = 0;
 
@@ -36,7 +36,7 @@ void ovl_09224_0c48(Flight *flight)
     } while (i < 4);
 }
 
-void ovl_09224_0da0(Flight *flight)
+void water_spurt_impact_cb(Flight *flight)
 {
     P8PObj *s1 = &D_01B060C0[1];
     float ang;

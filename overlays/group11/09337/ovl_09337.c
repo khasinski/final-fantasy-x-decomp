@@ -53,7 +53,7 @@ int func_01B00610(void)
     return 1;
 }
 
-int func_01B00618(void)
+int landing_part0_start(void)
 {
     Slot80 *p = &D_01B00470;
 
@@ -73,7 +73,7 @@ int func_01B00618(void)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B006D8(void)
+int landing_part0_update(void)
 {
     pppSetMatrix(&D_01B00470);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -82,7 +82,7 @@ int func_01B006D8(void)
     return _pppRunPart(&D_01B00470, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00768(void)
+int landing_part0_end(void)
 {
     func_01B00B50(D_01B00EC0, D_01B004F4);
     g_PppCurrentHeapMgr = &D_01B00438;

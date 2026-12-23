@@ -15,7 +15,7 @@
       "D_01B00A60": "0x01B00A60",
       "D_01B00A78": "0x01B00A78",
       "D_01B00AC0": "0x01B00AC0",
-      "func_01B027F8": "0x01B027F8",
+      "ego_regurgitate_spit_task": "0x01B027F8",
       "EgoTgts_init": "0x01B04010",
       "EgoTask_init": "0x01B0F188",
       "EgoTaskTag_push_back": "0x01B0F590"
@@ -110,7 +110,7 @@
       "D_01B02080": "0x01B02080",
       "D_01B10570": "0x01B10570",
       "D_01B1059C": "0x01B1059C",
-      "func_01B02E58": "0x01B02E58",
+      "ego_regurgitate_spit_start": "0x01B02E58",
       "effect_calc_target_group_center": "0x01B03EE0",
       "func_01B04F68": "0x01B04F68",
       "func_01B05010": "0x01B05010",

@@ -25,7 +25,7 @@ extern u8 D_01B00A78[];
 extern Ovl09307Table D_01B00AC0;
 
 unsigned char MsGetChrEffectVariable(s32);
-void func_01B027F8(void *);
+void ego_regurgitate_spit_task(void *);
 void EgoTgts_init(void *);
 void EgoTask_init(void *);
 void EgoTaskTag_push_back(void *);
@@ -67,14 +67,14 @@ static __inline__ void call_01B04010(void *a, void *b, s32 c, s32 d, u8 e)
     EgoTgts_init(&m);
 }
 
-void func_01B02E58(Ovl09307Work *a0)
+void ego_regurgitate_spit_start(Ovl09307Work *a0)
 {
     Ovl09307Table *tbl = &D_01B00AC0;
     s32 key;
     s32 n;
     s32 i;
 
-    call_01B0F188(a0, func_01B027F8, a0);
+    call_01B0F188(a0, ego_regurgitate_spit_task, a0);
     call_01B0F590(D_01B00A60, a0);
     call_01B04010(tbl, D_01B00A78, D_01B00698, 0, 1);
 

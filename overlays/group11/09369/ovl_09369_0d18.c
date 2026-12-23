@@ -52,7 +52,7 @@ extern OvlObj_09369_0d18 g_ovl_obj0;
 extern OvlObj_09369_0d18 g_ovl_obj2;
 extern unsigned char g_ovl_res[];
 
-extern void fn_ovl_0fb0(P8Task *);
+extern void boss_flash_death_main_task(P8Task *);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, OvlVec3_09369_0d18 *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -60,7 +60,7 @@ extern void particle_mgr_start(void *, OvlObj_09369_0d18 *, int, float, int, int
 extern void effect_color_flash_start(OvlColor *, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-void ovl_09369_0d18(P8Task *t) {
+void boss_flash_death_burst_task(P8Task *t) {
     unsigned char *mgr;
     OvlObj_09369_0d18 *obj;
     OvlColor *c;
@@ -117,5 +117,5 @@ void ovl_09369_0d18(P8Task *t) {
     effect_sound_follower_start(cam, g_ovl_res, g_ovl_dat_0720, 1);
     cam->target = -1;
     effect_motion_seq_init(-1, &g_ovl_dat_5628, g_ovl_dat_0738);
-    t->top->fn = fn_ovl_0fb0;
+    t->top->fn = boss_flash_death_main_task;
 }
