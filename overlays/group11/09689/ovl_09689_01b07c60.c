@@ -35,8 +35,6 @@ typedef struct {
     void *p10A0;
 } OvlSubA;
 
-extern u8 D_01B009E0;
-
 extern void ego_death_sprite_batch_task(void *);
 
 void ego_death_sprite_batch_start(OvlEmitter *a0, void *a1) {
