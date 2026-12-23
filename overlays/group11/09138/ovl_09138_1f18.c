@@ -53,7 +53,7 @@ extern int ego_chr_is_flying(u32);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09138_1f18(Task9138 *a0)
+void thundaga_task(Task9138 *a0)
 {
     Work9138_09138_1f18 *w = a0->work;
     float t;

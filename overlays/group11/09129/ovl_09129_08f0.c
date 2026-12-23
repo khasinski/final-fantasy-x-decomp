@@ -14,7 +14,7 @@ extern ScriptSlotCallback g_tbl_428[];
 extern u8 g_tbl_480[];
 extern P8Fade g_fade_4ea0[];
 extern void effect_env_tri_particles_task(P8Task *);
-extern void fn_ovl_0b28(struct ScriptWork *, int);
+extern void blizzara_uw_draw_ice_cb(struct ScriptWork *, int);
 extern void effect_apply_damage_all(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
@@ -28,7 +28,7 @@ extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-int ovl_09129_08f0(void)
+int blizzara_uw_scene_init(void)
 {
     u8 *s2 = g_heap_base;
     P8PppMgr *s1;
@@ -55,7 +55,7 @@ int ovl_09129_08f0(void)
     {
         ScriptSlotCallback *tbl = g_tbl_428;
         s0->attachment = s2;
-        tbl[15] = fn_ovl_0b28;
+        tbl[15] = blizzara_uw_draw_ice_cb;
         s0->slotCallbacks = tbl;
         vu0_env_tri_set_rot(0.0f, 0.0f);
     }

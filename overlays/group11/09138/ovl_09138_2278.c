@@ -38,7 +38,7 @@ extern u8 D_01B00EE0[];
 extern ObjF80_09138_2278 D_01B00F80;
 extern void *D_01B0E3FC;
 
-extern void func_01B01F18(void);
+extern void thundaga_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B03D08(void *);
@@ -49,7 +49,7 @@ extern void func_01B03A68(void *);
 extern void func_01B06AA8(void *);
 extern void EgoBgVal_start_fade(void *);
 
-void ovl_09138_2278(Work9138_09138_2278 *w)
+void thundaga_start(Work9138_09138_2278 *w)
 {
     union {
         void *p[10];
@@ -76,7 +76,7 @@ void ovl_09138_2278(Work9138_09138_2278 *w)
     float f1 = 1.0f;
 
     u.p[0] = w;
-    u.p[1] = (void *)func_01B01F18;
+    u.p[1] = (void *)thundaga_task;
     u.p[2] = w;
     EgoTask_init(u.p);
 

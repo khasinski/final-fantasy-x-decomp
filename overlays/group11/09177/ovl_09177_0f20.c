@@ -10,7 +10,7 @@ typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 
 extern int drain_beam_get_damage_tier(void);
 
-void ovl_09177_0f20(BeamWork *work)
+void drain_beam_uw_emit_return_orbs(BeamWork *work)
 {
     sceVu0FVECTOR vec;
     int type;

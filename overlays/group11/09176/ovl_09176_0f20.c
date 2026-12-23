@@ -10,7 +10,7 @@ typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 
 extern int fn_ovl_0bd0(void);
 
-void ovl_09176_0f20(BeamWork *work)
+void drain_beam_emit_return_orbs(BeamWork *work)
 {
     sceVu0FVECTOR vec;
     int type;

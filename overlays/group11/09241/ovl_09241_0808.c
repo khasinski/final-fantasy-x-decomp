@@ -8,7 +8,7 @@ typedef struct Cfg3C0 {
 extern u8 D_01B00040[];
 extern Cfg3C0 D_01B003C0;
 extern void effect_poll_particles_and_terminate(P8Task *);
-extern u8 D_01B00930[];
+extern u8 reappear_show_caster_cb[];
 extern s32 D_01B04110;
 extern P8PppMgr D_01B04118;
 extern P8PObj D_01B04160;
@@ -26,7 +26,7 @@ void effect_target_set_visible(s32 a0, s32 a1);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 
-s32 func_01B00808(void)
+s32 reappear_scene_init(void)
 {
     u8 *p = D_01B81A40;
     P8PppMgr *mgr;
@@ -42,7 +42,7 @@ s32 func_01B00808(void)
     mgr->cfg = P8ParticleConfig(D_01B09510, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B04290, 0x40000);
     ctx = &D_01B04160;
-    particle_mgr_start(mgr, ctx, 0, 0, 0.04f, 0x96, D_01B00930);
+    particle_mgr_start(mgr, ctx, 0, 0, 0.04f, 0x96, reappear_show_caster_cb);
     effect_target_get_pos(-1, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.f[1] -= 0.5f;

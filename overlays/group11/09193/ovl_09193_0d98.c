@@ -12,7 +12,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void effect_vibrate_stream_play(void *, int, int);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09193_0d98(P8Task *t) {
+void sonic_wings_main_task(P8Task *t) {
     int r0;
     int r1;
 

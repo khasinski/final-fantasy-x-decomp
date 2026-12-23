@@ -19,7 +19,7 @@ extern unsigned char *g_ovl_ptr_5974;
 extern unsigned char g_ovl_res[];
 
 extern void sceVu0InterVectorXYZ(P8Vec *, P8Vec *, P8Vec *, float);
-extern void fn_ovl_0d98(P8Task *);
+extern void sonic_wings_main_task(P8Task *);
 extern void effect_target_get_pos(int, P8Vec *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -30,7 +30,7 @@ extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void 
 extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-int ovl_09193_09e8(void) {
+int sonic_wings_scene_init(void) {
     P8Vec ang;
     P8Vec pos2;
     unsigned char *p;
@@ -101,6 +101,6 @@ int ovl_09193_09e8(void) {
     g_ovl_t0 = 25;
     g_ovl_t1 = 48;
     effect_motion_seq_init(-1, &g_ovl_dat_5048, g_ovl_dat_05a8);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0d98));
+    effect_task_enqueue(effect_task_alloc(sonic_wings_main_task));
     return 0;
 }

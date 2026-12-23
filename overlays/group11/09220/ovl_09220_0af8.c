@@ -24,9 +24,9 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
-extern void fn_ovl_0da8(P8PObj *);
+extern void gaze_attach_bone52_cb(P8PObj *);
 
-int ovl_09220_0af8(void)
+int gaze_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     u8 *res = g_ovl_res;
@@ -46,7 +46,7 @@ int ovl_09220_0af8(void)
     particle_mgr_start(mgr, ctx, 0, 0, 0.4f, 0, 0);
     effect_target_get_pos(-1, pos0, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
-    ctx->on_tick = fn_ovl_0da8;
+    ctx->on_tick = gaze_attach_bone52_cb;
     p += 0x140000;
     effect_sound_seq_init(p, res, g_ovl_dat_0680);
     ctx->attachment = p;

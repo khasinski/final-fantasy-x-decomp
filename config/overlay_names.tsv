@@ -5572,3 +5572,29 @@ overlays/group11/09552/ovl_09552_0a58.c	ovl_09552_1078	jump_snap_target_y_cb	Par
 overlays/group11/09609/ovl_09609_1ee8.c	func_01B020B0	overdrive_reel_reset	Shared [9609, 9688, 9735..9742] resets active reel state D_01B0E194 = -1 and calls effect_overdrive_slot_reset.
 overlays/group11/09609/ovl_09609_d8b0.c	ovl_09609_d8b0	animated_particle_pool_init	Clears AnimatedParticleSlot pool entries, resets cursor/count, and enqueues animated_particle_pool_update.
 overlays/group11/09609/ovl_09609_d9e8.c	ovl_09609_d9e8	animated_particle_pool_get_active_count	Returns g_pool_cnt, active AnimatedParticleSlot count updated by animated_particle_pool_update.
+overlays/group11/09127/ovl_09127_1668.c	func_01B01668	fira_uw_task	Underwater Fira Ego task applying damage at 0.25s, restoring ambient light, and unlinking.
+overlays/group11/09127/ovl_09127_1770.c	func_01B01770	fira_uw_start	Sets up underwater Fira Ego task, transform/particle nodes, and ambient light dim fade.
+overlays/group11/09129/ovl_09129_08f0.c	ovl_09129_08f0	blizzara_uw_scene_init	Underwater Blizzara scene init configuring particle mgr and env-tri particle update.
+overlays/group11/09129/ovl_09129_0b28.c	ovl_09129_0b28	blizzara_uw_draw_ice_cb	Shared [9129, 9663] particle callback drawing ice OMD shape (res[7]) with tex 3 via vu0_env_tri_draw.
+overlays/group11/09137/ovl_09137_09b0.c	ovl_09137_09b0	blizzaga_uw_scene_init	Underwater Blizzaga scene init configuring particle mgr, blue screen gray fade, and env-tri task.
+overlays/group11/09137/ovl_09137_0bf8.c	ovl_09137_0bf8	blizzaga_uw_draw_ice_cb	Shared [9137, 9725] particle callback drawing ice OMD shape (res[10]) via vu0_env_tri_draw.
+overlays/group11/09138/ovl_09138_1f18.c	ovl_09138_1f18	thundaga_task	Thundaga Ego task stepping bolt timer, restoring ambient light, and unlinking.
+overlays/group11/09138/ovl_09138_2278.c	ovl_09138_2278	thundaga_start	Sets up Thundaga Ego task, bolt nodes, and ambient light dim fade.
+overlays/group11/09139/ovl_09139_1ec8.c	ovl_09139_1ec8	thundaga_uw_task	Underwater Thundaga Ego task stepping bolt at 1.35s, restoring ambient light, and unlinking.
+overlays/group11/09139/ovl_09139_1ec8.c	ovl_09139_2230	thundaga_uw_start	Sets up underwater Thundaga Ego task, bolt nodes, and ambient light dim fade.
+overlays/group11/09144/ovl_09144_08a0.c	ovl_09144_08a0	bio_scene_init	Bio scene init configuring particle mgr, green-tinted screen gray fade, and main task.
+overlays/group11/09144/ovl_09144_0ae8.c	ovl_09144_0ae8	bio_main_task	Bio main task polling particle mgr, counter, and color fade completion before terminating.
+overlays/group11/09145/ovl_09145_0828.c	ovl_09145_0828	bio_uw_scene_init	Underwater Bio scene init configuring particle mgr, green-tinted screen fade, and main task.
+overlays/group11/09145/ovl_09145_0a08.c	ovl_09145_0a08	bio_uw_main_task	Underwater Bio main task polling particle mgr and color fade completion before terminating.
+overlays/group11/09176/ovl_09176_0c30.c	ovl_09176_0c30	drain_beam_trail_init	Shared [9176, 9391] initializes Drain beam particle and 128-step trail from target to caster.
+overlays/group11/09176/ovl_09176_0f20.c	ovl_09176_0f20	drain_beam_emit_return_orbs	Shared [9176, 9391] spawns returning Drain orbs (type 1) scaled to damage tier.
+overlays/group11/09177/ovl_09177_0c30.c	ovl_09177_0c30	drain_beam_uw_trail_init	Initializes underwater Drain beam particle and 128-step trail from target to caster.
+overlays/group11/09177/ovl_09177_0f20.c	ovl_09177_0f20	drain_beam_uw_emit_return_orbs	Spawns returning underwater Drain orbs (type 2) scaled to drain_beam_get_damage_tier.
+overlays/group11/09193/ovl_09193_09e8.c	ovl_09193_09e8	sonic_wings_scene_init	Sonic Wings scene init configuring particle mgr, vibration timers, motion seq, and main task.
+overlays/group11/09193/ovl_09193_0d98.c	ovl_09193_0d98	sonic_wings_main_task	Sonic Wings main task firing vibration streams, updating motion/particles, and terminating.
+overlays/group11/09220/ovl_09220_0af8.c	ovl_09220_0af8	gaze_scene_init	Gaze/Black Stare scene init configuring particle mgr, motion seq, and particle poll task.
+overlays/group11/09220/ovl_09220_0da8.c	ovl_09220_0da8	gaze_attach_bone52_cb	Gaze particle callback tracking caster bone 52 position into particle translation.
+overlays/group11/09241/ovl_09241_0808.c	func_01B00808	reappear_scene_init	Scene init hiding caster, starting appear particle at caster pose, and enqueueing particle poll.
+overlays/group11/09241/ovl_09241_0930.c	ovl_09241_0930	reappear_show_caster_cb	Particle callback restoring caster visibility via effect_target_set_visible(-1, 1).
+overlays/group11/09243/ovl_09243_0900.c	ovl_09243_0900	gnaw_scene_init	GNAW scene init configuring particle mgr, sound follower, motion seq, and main task.
+overlays/group11/09243/ovl_09243_0900.c	ovl_09243_0bd0	gnaw_main_task	GNAW main task polling character path, motion seq, and particle mgr before terminating.

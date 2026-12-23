@@ -43,7 +43,7 @@ extern Ovl9127ObjC30 D_01B00C30;
 extern u8 D_01B0D800[];
 extern void *D_01B0D82C;
 
-extern void func_01B01668(void *);
+extern void fira_uw_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B03138(void *);
@@ -56,14 +56,14 @@ extern void func_01B0ABB8(void *);
 extern void func_01B05ED8(void *);
 extern void EgoBgVal_start_fade(void *);
 
-void func_01B01770(Ovl9127Eff *eff)
+void fira_uw_start(Ovl9127Eff *eff)
 {
     /* DEBT(PADDING): P6 message buffer with overlapping 16(sp) sub-message for 9300 */
     ComponentCommandBuffer message;
     ComponentTransformInit *command;
 
     message.words[0] = eff;
-    message.words[1] = (void *)func_01B01668;
+    message.words[1] = (void *)fira_uw_task;
     message.words[2] = eff;
     EgoTask_init(message.words);
 

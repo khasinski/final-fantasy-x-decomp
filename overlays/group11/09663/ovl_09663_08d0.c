@@ -15,7 +15,7 @@ extern ScriptSlotCallback g_tbl_428[];
 extern P8SeqCmd g_tbl_480[];
 extern P8Targets g_tbl_4d0;
 extern P8Fade g_fade_4f30[2];
-extern void fn_ovl_0bb0(struct ScriptWork *, int);
+extern void blizzara_uw_draw_ice_cb(struct ScriptWork *, int);
 extern void effect_env_tri_particles_task(P8Task *);
 extern void particle_apply_damage(P8PObj *);
 
@@ -51,7 +51,7 @@ int ovl_09663_08d0(void)
     effect_targets_pick_weighted_hits(order);
     obj = g_obj_5000;
     heading = effect_target_get_yaw(-1);
-    g_tbl_428[15] = fn_ovl_0bb0;
+    g_tbl_428[15] = blizzara_uw_draw_ice_cb;
 
     for (i = 0; i < g_tbl_4d0.total; i++) {
         int slot = order[i];

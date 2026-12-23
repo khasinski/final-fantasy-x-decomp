@@ -80,7 +80,7 @@ extern void EgoTask_init(void *);
 extern void EgoListItm_unlink(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void ovl_09139_1ec8(Task9139 *a0)
+void thundaga_uw_task(Task9139 *a0)
 {
     Work9139 *w = a0->work;
     float t;
@@ -208,12 +208,12 @@ void ovl_09139_1ec8(Task9139 *a0)
     }
 }
 
-void ovl_09139_2230(Work9139 *w)
+void thundaga_uw_start(Work9139 *w)
 {
     void *p[10];
 
     p[0] = w;
-    p[1] = (void *)ovl_09139_1ec8;
+    p[1] = (void *)thundaga_uw_task;
     p[2] = w;
     EgoTask_init(p);
 
