@@ -65,7 +65,7 @@ static inline void fadeTrail(TrailQuery *query)
     }
 }
 
-void func_01B0AE80(EgoIter *visit)
+void EgoLzrMv_visit(EgoIter *visit)
 {
     TrailUpdateFrame frame;
 

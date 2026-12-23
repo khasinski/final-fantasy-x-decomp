@@ -84,7 +84,7 @@ extern void EgoChrs_init(void *), func_01B06670(void *), func_01B0A0C8(void *), 
     func_01B06600(void *), EgoShake_init(void *), func_01B0CB40(void *), func_01B0CB08(void *),
     func_01B09410(void *), EgoBgVal_start_fade(void *), func_01B0B250(void *), func_01B0D3B0(void *),
     func_01B05E90(void *), func_01B04DC8(void *), func_01B06280(void *), EgoShake_start(void *),
-    func_01B04128(void *), EgoFlash_init(void *), EgoFlash_start_fade(void *), EgoFlash_start_fade_and_detach(void *),
+    EgoNdPartL_init(void *), EgoFlash_init(void *), EgoFlash_start_fade(void *), EgoFlash_start_fade_and_detach(void *),
     EgoBgVal_start_fade_with_threshold(void *), func_01B04DB0(void *), EgoListItm_unlink(void *);
 extern void func_01B02970(void *, Actor *);
 extern void func_01B02CB8(Child_09247_summon_scene *, float *, int, Actor **, int);
@@ -185,7 +185,7 @@ static __inline__ void start_lit_particles(void *node, void *parent, void *trans
     m[4].p = data;
     m[5].i = index;
     m[6].p = light;
-    func_01B04128(m);
+    EgoNdPartL_init(m);
 }
 
 static __inline__ void fade_light(Light *light, int mode, float rate)

@@ -111,7 +111,7 @@
       "D_01B00840": "0x01B00840",
       "D_01B701D0": "0x01B701D0",
       "func_01B03F40": "0x01B03F40",
-      "func_01B04B68": "0x01B04B68",
+      "EgoChrOvr_cleanup": "0x01B04B68",
       "EgoNode_detach": "0x01B04EC8"
     }
   },

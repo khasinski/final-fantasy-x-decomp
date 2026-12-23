@@ -4,7 +4,7 @@
 extern void EgoRing_reserve_full_wrap(EgoReservation *);
 void sceVu0CopyVector(void *, void *);
 
-void func_01B0B550(EgoShortVisit *m)
+void EgoVecStk_visit(EgoShortVisit *m)
 {
     EgoVisitShortChildren(m);
     if (m->done & 1) {

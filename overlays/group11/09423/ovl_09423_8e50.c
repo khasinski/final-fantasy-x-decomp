@@ -20,7 +20,7 @@ typedef struct {
 } Ovl9423Call;
 extern void fn_ovl_9120(Ovl9423Msg_09423 *msg);
 extern void fn_sys_2dd050(void *, void *, void *);
-void ovl_09423_8e50(Ovl9423Msg_09423 *msg) {
+void EgoMulVec_visit(Ovl9423Msg_09423 *msg) {
     EgoMulVec *obj;
     Ovl9423Call call;
     fn_ovl_9120(msg);

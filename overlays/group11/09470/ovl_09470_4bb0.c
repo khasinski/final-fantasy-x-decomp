@@ -71,7 +71,7 @@ extern void Sg_LightGetColor(s32, float *);
 extern float Ch_GetDataScale(P1Chr *);
 
 extern void func_01B03F40(DrawCtx_09470_4bb0 *);
-extern void func_01B04B68(EgoChrOvr **);
+extern void EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoNode_detach(EgoChrOvr **);
 
 typedef struct {
@@ -231,6 +231,6 @@ void func_01B04BB0(Visitor_09470_4bb0 *visitor)
         frame.arg1 = node;
         EgoNode_detach(&frame.arg1);
         frame.arg2 = node;
-        func_01B04B68(&frame.arg2);
+        EgoChrOvr_cleanup(&frame.arg2);
     }
 }

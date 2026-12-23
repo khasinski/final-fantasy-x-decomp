@@ -15,7 +15,7 @@ extern int D_01B00048;
 
 extern void EgoNode_detach(void *);
 
-void func_01B04280(Update *ctx)
+void EgoNdPartL_visit(Update *ctx)
 {
     EffectNode *o = ctx->node;
     float scale[4];

@@ -12,7 +12,7 @@ extern float eff_sin_t[4096];
 extern void EgoAncBld_reserve(EgoReservation *arg);
 extern void EgoNode_detach(EgoAncBldAnchor **arg);
 
-void func_01B0AAE0(EgoIter *arg)
+void EgoAncBld_visit(EgoIter *arg)
 {
     float mat[4][4];
     float mtx[4][4];

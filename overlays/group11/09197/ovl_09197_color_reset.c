@@ -16,7 +16,7 @@ static int *packedColorDestination;
 /* A file-scope register has to come before the first function. */
 #include "vu0_overlay.h"
 
-void func_01B0C3D8(void **command)
+void EgoBgAmb_cleanup(void **command)
 {
     int packed[4] __attribute__((aligned(16)));
 

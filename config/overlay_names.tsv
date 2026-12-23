@@ -2028,3 +2028,26 @@ overlays/group11/09554/ovl_09554.c	func_01B00D80	thrust_kick_eject_spin_phase1	s
 overlays/group11/09554/ovl_09554.c	func_01B00FB0	thrust_kick_eject_spin_phase2	Identical body to 09356 thrust_kick_eject_spin_phase2
 overlays/group11/09554/ovl_09554.c	func_01B01150	thrust_kick_stagger_setup_delay18	Identical body to 09356 thrust_kick_stagger_setup_delay18
 overlays/group11/09554/ovl_09554.c	func_01B01198	thrust_kick_stagger_step_task	Identical body to 09356 thrust_kick_stagger_step_task
+overlays/group11/09194/ovl_09194_01b0ae80.c	func_01B0AE80	EgoLzrMv_visit	EgoLzrMv::visit (docs/ego-methods.tsv [09194,09647]): traces moving laser trail samples in ring buffer and fades trail
+overlays/group11/09341/ovl_09341_2ae0.c	ovl_09341_2ae0	EgoChrOvr_cleanup	EgoChrOvr class-specific teardown (docs/ego-methods.tsv [09341,09470]): resets Ch_TextureSetImageBase/ClutBase to -1
+overlays/group11/09114/ovl_09114_01b11aa0.c	func_01B11AA0	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv [09114]): advances particle path state
+overlays/group11/09115/ovl_09115_72d0.c	func_01B072D0	EgoAncBld_visit	EgoAncBld::visit (docs/ego-methods.tsv [09115]): updates and emits anchored billboard particles
+overlays/group11/09115/ovl_09115_8030.c	func_01B08030	EgoCirPos_visit	EgoCirPos::visit (docs/ego-methods.tsv [09115]): computes circular orbit position
+overlays/group11/09196/ovl_09196_01b0b550.c	func_01B0B550	EgoVecStk_visit	EgoVecStk::visit (docs/ego-methods.tsv [09196]): records source vector sample into ring buffer
+overlays/group11/09197/ovl_09197_01b0aae0.c	func_01B0AAE0	EgoAncBld_visit	EgoAncBld::visit (docs/ego-methods.tsv [09197]): updates and emits anchored billboard particles
+overlays/group11/09197/ovl_09197_color_reset.c	func_01B0C3D8	EgoBgAmb_cleanup	EgoBgAmb class-specific teardown (docs/ego-methods.tsv [09197]): resets yiSetColorOffset to 128 and calls yiRenderDisable(4)
+overlays/group11/09197/ovl_09197_color_update.c	func_01B0C458	EgoBgAmb_visit	EgoBgAmb::visit (docs/ego-methods.tsv [09197]): interpolates ambient color offset and applies via yiSetColorOffset
+overlays/group11/09230/ovl_09230_01b042b8.c	func_01B042B8	EgoOvrMat_cleanup	EgoOvrMat class-specific teardown (docs/ego-methods.tsv [09230]): restores Ch_ModelSetAlpha to 1.0f
+overlays/group11/09230/ovl_09230_3610.c	func_01B03610	EgoSpinVec_visit	EgoSpinVec::visit (docs/ego-methods.tsv [09230]): integrates integer angular acceleration into velocity and position
+overlays/group11/09230/ovl_09230_42e8.c	func_01B042E8	EgoOvrMat_visit	EgoOvrMat::visit (docs/ego-methods.tsv [09230]): updates override matrix node transform and alpha
+overlays/group11/09230/ovl_09230_target_motion.c	func_01B04B98	EgoGoTgt_visit	EgoGoTgt::visit (docs/ego-methods.tsv [09230]): steps target-seeking motion node
+overlays/group11/09247/ovl_09247_4078.c	func_01B04078	EgoNdPartL_start_scale_lerp	Starts scale interpolation on EgoNdPartL from current particle.scale/4096 toward arg->vec over arg->frames
+overlays/group11/09247/ovl_09247_4078.c	func_01B04128	EgoNdPartL_init	Initializes EgoNdPartL node with D_01B01FC0 (EgoNdPartL), links into parent, and starts PPP part via _pppStartPart
+overlays/group11/09247/ovl_09247_4078.c	func_01B04240	EgoNdPartL_cleanup	EgoNdPartL class-specific teardown (docs/ego-methods.tsv [09247]): frees PPP object via _pppAllFreePObject if active
+overlays/group11/09247/ovl_09247_4e40.c	func_01B04E48	EgoChrDraw_visit	EgoChrDraw::visit (docs/ego-methods.tsv [09247]): draws character situation via Ch_DrawMainSituation and detaches when flags & 1
+overlays/group11/09247/ovl_09247_particle_update.c	func_01B04280	EgoNdPartL_visit	EgoNdPartL::visit (docs/ego-methods.tsv [09247]): ticks PPP particle node with scale/color interpolation
+overlays/group11/09306/ovl_09306_3348.c	func_01B03348	EgoTgts_cleanup_simple	EgoTgts class-specific teardown (docs/ego-methods.tsv [09306]): runs cleanup on each target EgoChr in items[0..count-1]
+overlays/group11/09317/ovl_09317_4eb8.c	func_01B04EB8	EgdBlur_visit	EgdBlur::visit (docs/ego-methods.tsv [09317]): builds and submits radial zoom-blur GS packet
+overlays/group11/09341/ovl_09341_2610.c	ovl_09341_2610	EgoChrMat2_visit	EgoChrMat2::visit (docs/ego-methods.tsv [09341]): updates secondary character matrix node
+overlays/group11/09341/ovl_09341_2b28.c	func_01B02B28	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09341]): renders character overlay node
+overlays/group11/09423/ovl_09423_8e50.c	ovl_09423_8e50	EgoMulVec_visit	EgoMulVec::visit (docs/ego-methods.tsv [09423]): visits source vector p40 and multiplies elementwise with b30 into b20

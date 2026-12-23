@@ -76,7 +76,7 @@ extern void MsEffectSetSpeed(s32 a0, s32 a1);
 extern void EgoMoveVec_rebind(void *msg);
 extern void EgoMoveVec_init(void *msg);
 extern void EgoSpinAng_init(void *msg);
-extern void func_01B03348(void *msg);
+extern void EgoTgts_cleanup_simple(void *msg);
 extern void func_01B03470(void *msg);
 extern void func_01B041A8(void *msg);
 extern void func_01B04410(void *msg);
@@ -406,7 +406,7 @@ case_10000:
         msg34 = s0;
         func_01B03470(&msg34);
         msg38 = s0;
-        func_01B03348(&msg38);
+        EgoTgts_cleanup_simple(&msg38);
         msg3C = a0->p00;
         EgoListItm_unlink(&msg3C);
     }

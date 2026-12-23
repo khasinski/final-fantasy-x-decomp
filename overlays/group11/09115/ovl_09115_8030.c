@@ -3,7 +3,7 @@
 
 extern void EgoNode_visit(EgoShortVisit *);
 
-void func_01B08030(EgoShortVisit *arg)
+void EgoCirPos_visit(EgoShortVisit *arg)
 {
     EgoVisitShortChildren(arg);
     if (arg->done & 1) {

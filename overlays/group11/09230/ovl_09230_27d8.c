@@ -115,7 +115,7 @@ extern void func_01B03580(Pkt27D8 *);
 extern void func_01B03AE0(Pkt27D8 *);
 extern void func_01B03BA8(Pkt27D8 *);
 extern void func_01B04178(Pkt27D8 *);
-extern void func_01B042B8(void **);
+extern void EgoOvrMat_cleanup(void **);
 extern void EgoNode_detach(void **);
 extern void EgoLookAng_init(Pkt27D8 *);
 extern void func_01B04AE0(Pkt27D8 *);
@@ -568,7 +568,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       d4 = p_1a30;
       EgoNode_detach(&d4);
       d5 = p_1a30;
-      func_01B042B8(&d5);
+      EgoOvrMat_cleanup(&d5);
       MsEffectEndMotion(D_01B005F8, 0);
       st->timer = 0;
       st->state++;
@@ -673,7 +673,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         d7 = p_1a30;
         EgoNode_detach(&d7);
         d8 = p_1a30;
-        func_01B042B8(&d8);
+        EgoOvrMat_cleanup(&d8);
         p.w[0].p = D_01B00A88;
         p.w[1].p = p_9d8;
         p.w[2].p = r_s5;

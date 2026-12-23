@@ -15,7 +15,7 @@ typedef struct {
     MotionVector_09230_3610 acceleration;
 } EgoSpinVec;
 
-void func_01B03610(EgoShortVisit *arg)
+void EgoSpinVec_visit(EgoShortVisit *arg)
 {
     EgoVisitShortChildren(arg);
     if (arg->done & 1) {

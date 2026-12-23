@@ -31,7 +31,7 @@ extern void yiSetColorOffset(int *);
 #define ADVANCE_COLOR(current, delta, step, packed) \
     OVL_STEP_FTOI0(current, delta, step, packed)
 
-void func_01B0C458(ColorCommand *command)
+void EgoBgAmb_visit(ColorCommand *command)
 {
     int packed[4] __attribute__((aligned(16)));
     ColorEffect_09197 *effect;

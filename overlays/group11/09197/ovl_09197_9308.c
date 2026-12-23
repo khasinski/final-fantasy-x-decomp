@@ -137,7 +137,7 @@ extern void func_01B0B290(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B0B8B8(void *);
 extern void func_01B0C320(void *);
-extern void func_01B0C3D8(void *);
+extern void EgoBgAmb_cleanup(void *);
 extern void func_01B0C648(void *);
 extern void func_01B0C680(void *);
 extern void func_01B0CA78(void *);
@@ -482,7 +482,7 @@ void func_01B09308(Arg9308 *arg)
         p40 = &D_01B03350;
         func_01B0C648(&p40);
         p44 = &D_01B03350;
-        func_01B0C3D8(&p44);
+        EgoBgAmb_cleanup(&p44);
         p48 = arg->p00;
         EgoListItm_unlink(&p48);
         break;

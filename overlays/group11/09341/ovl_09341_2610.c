@@ -49,7 +49,7 @@ extern void func_1B04C68(Call2_09341_2610 *);
 extern RotFn D_01B01688[];
 extern u8 D_01B00750;
 
-void ovl_09341_2610(TravArg *s1)
+void EgoChrMat2_visit(TravArg *s1)
 {
     EgoChrMat2 *s4 = s1->node;
 
