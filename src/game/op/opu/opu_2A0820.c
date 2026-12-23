@@ -215,20 +215,17 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
     OpusPool *pool = &th->pool;
     ScriptSub *sub = th->sub;
     s16 flags = th->flags;
+    ScriptSub *p;
     int s;
-    register void *v1_ptr __asm__("$3");
 
     switch (flags & 0xF000) {
     case 0: {
         OpuSlotCommand *cmd = (OpuSlotCommand *)pc;
         int id = cmd->serial;
-        ScriptSub *p;
 
         s = cmd->operand.jump;
         p = opus_no_get(pool, sub, id);
-        v1_ptr = pool->slots.subs;
-
-        if (p == (ScriptSub *)v1_ptr) {
+        if (p == pool->slots.subs) {
             if (id != 0) {
                 pc += 3;
             } else if (sub == p) {
@@ -276,8 +273,8 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
     }
     case 0x2000: {
         OpuSlotCommand *cmd = (OpuSlotCommand *)pc;
-        ScriptSub *p = opus_no_get(pool, sub, cmd->serial);
 
+        p = opus_no_get(pool, sub, cmd->serial);
         s = cmd->operand.fieldOffset;
         *OPUS_HALFWORDS_AT(p, s) = (u16)th->slotIndex;
         pc += 3;
@@ -289,27 +286,14 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
         s = redirect->slotOffset;
         s = (s16)*OPUS_HALFWORDS_AT(sub, s);
         if (s != 0) {
-            register int sh __asm__("$5") = s * (int)sizeof(ScriptSub); /* DEBT(REG): Scale the slot number in a1 before adding the pool base. */
-            int task = redirect->task;
-            register ScriptSub *first __asm__("$4") = pool->slots.subs; /* DEBT(REG): Load the first slot in a0 before reusing it for the old task. */
-            u32 mask = 0x80000000;
-            int off = redirect->jump;
-            register ScriptSub *base __asm__("$2") = (ScriptSub *)((u8 *)first + sh); /* DEBT(REG): Keep the target slot base in v0 for both task fields. */
-            register u8 *bp __asm__("$6"); /* DEBT(REG): Keep the per-task byte address in a2 until the final store. */
-            uptr old;
-            int one;
-            uptr nv;
-            s = task & (OPUS_TASK_COUNT - 1);
-            v1_ptr = &base->tasks.tagged[s];
-            __asm__(""); /* DEBT(ORDER): Compute the command address before the counter address. */
-            bp = (u8 *)base + s;
-            __asm__ volatile("" : "+r"(v1_ptr) : "r"(bp)); /* DEBT(ORDER): Keep both task addresses and the branch operands live before the load. */
-            old = *(sptr *)v1_ptr;
-            one = 1;
-            nv = old & mask;
-            nv = (uptr)pc + nv + off;
-            *(sptr *)v1_ptr = nv;
-            bp[offsetof(ScriptSub, waitTicks)] = one;
+            uptr next;
+
+            p = pool->slots.subs + s;
+            s = redirect->task & (OPUS_TASK_COUNT - 1);
+            next = p->tasks.tagged[s] & OPUS_PC_SECOND_PASS;
+            next = (uptr)pc + next + redirect->jump;
+            p->tasks.tagged[s] = next;
+            p->waitTicks[s] = 1;
         }
         pc += 4;
         break;
@@ -752,6 +736,8 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
                 u16 max;
                 u32 next_cur;
                 u32 idx;
+                uptr v;
+                u_long128 q;
 
                 list = sub->a8.animations;
                 cur = list->writeCursor;
@@ -762,31 +748,26 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
                 list->writeCursor = next_cur;
                 entry = &list->entries[idx];
                 OPU_CLEAR_ANIM_HEAD(entry);
+                v = (s16)pc[1];
+                entry->control.state.commandDelay = 1;
+                entry->animation = 0;
+                entry->pc = (u8 *)pc + v;
+                OPU_CLEAR_ANIM_TAIL(entry);
                 {
-                    s32 v = (s16)pc[1];
-                    entry->control.state.commandDelay = 1;
-                    entry->animation = 0;
-                    entry->pc = (u8 *)pc + v;
-                    OPU_CLEAR_ANIM_TAIL(entry);
-                    {
-                        register u32 d __asm__("$3") = ((uptr)orig_sub - (uptr)th->pool.slots.subs) / sizeof(ScriptSub); /* DEBT(REG): Compute the source slot in v1 before storing its low half. */
-                        entry->subIndex = d;
-                    }
-                    __asm__(""); /* DEBT(ORDER): Commit the slot index before loading the motion vectors. */
-                    {
-                        u_long128 q;
-                        q = OPUS_PARAM_QUAD(orig_sub->velocity[1]);
-                        entry->velocity.quad = q;
-                        q = OPUS_PARAM_QUAD(orig_sub->acceleration[1]);
-                        entry->acceleration.quad = q;
-                    }
-                    v = (s16)th->flags;
-                    v &= 0x8000;
-                    if (v) {
-                        op_xyz_scale(entry->position.parts.xyz, orig_sub->pos, 16.0f);
-                    } else {
-                        entry->position.quad = OPUS_PARAM_QUAD(orig_sub->params[1]);
-                    }
+                    register u32 d __asm__("$3") = ((uptr)orig_sub - (uptr)th->pool.slots.subs) / sizeof(ScriptSub); /* DEBT(REG): Compute the source slot in v1 before storing its low half. */
+                    entry->subIndex = d;
+                }
+                /* the unions keep these copies behind the store of subIndex */
+                q = ((OppAnimVelocity *)&orig_sub->velocity[1])->quad;
+                entry->velocity.quad = q;
+                q = ((OppAnimAcceleration *)&orig_sub->acceleration[1])->quad;
+                entry->acceleration.quad = q;
+                v = (s16)th->flags;
+                v &= 0x8000;
+                if (v) {
+                    op_xyz_scale(entry->position.parts.xyz, orig_sub->pos, 16.0f);
+                } else {
+                    entry->position.quad = OPUS_PARAM_QUAD(orig_sub->params[1]);
                 }
             }
             /* DEBT(FAKE): Preserve the original unconditional store. If the target

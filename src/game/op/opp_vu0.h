@@ -214,6 +214,17 @@ static inline u8 vu0m_clamp_byte(float f)
 #define OPP_FTOI0_INPLACE(n) ((n) = vu0m_ftoi(VU0M_RAW(n)))
 #endif
 
+/* OPP_LOAD_FTOI0(i, sub, field): i = (int)sub->field, a float field of a ScriptSub. One block of the original: the word is loaded
+ * into the output register and converted there through $vf31. The compiler does not know that the block reads memory (the original
+ * moves it between stores to a packet), so use it only where the function has not stored to the field before. */
+#if VU0_ASM
+#define OPP_LOAD_FTOI0(i, sub, field) \
+    __asm__("lw %0, %2(%1)\n\tqmtc2.ni %0, $vf31\n\tvftoi0.xyzw $vf31, $vf31\n\tqmfc2.ni %0, $vf31" \
+            : "=r"(i) : "r"(sub), "i"(offsetof(ScriptSub, field)))
+#else
+#define OPP_LOAD_FTOI0(i, sub, field) ((i) = vu0m_ftoi((sub)->field))
+#endif
+
 /* ---- lights: a light is a slot, its colour a packed word and its strength in params ---- */
 
 /* Directional light: pos.xyz = (light->pos - source->pos), pos.w = light->params[0].w / 256 * light->params[1].w / distance

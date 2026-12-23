@@ -357,11 +357,9 @@ void op_vector_m(float *a, void *b, float *c)
 {
     float m[4][4];
     float t[4];
-    /* DEBT(REG): Count the nonzero test in a3 and keep a and b in s2/s3. */
+    /* DEBT(REG): Count the nonzero test in a3. */
     register int nz __asm__("$7");
     int x0, x2;
-    float *pa = a;
-    void *pb = b;
 
     x0 = ((int *)c)[0];
     x2 = ((int *)c)[2];
@@ -384,7 +382,7 @@ void op_vector_m(float *a, void *b, float *c)
     sceVu0Normalize(m[0], t);
     sceVu0Normalize(m[2], c);
     sceVu0OuterProduct(m[1], m[2], m[0]);
-    sceVu0TransMatrix(pa, m, pb);
+    sceVu0TransMatrix(a, m, b);
 }
 
 void op_vector_m_to(float *a, void *b, void *c)
@@ -466,14 +464,10 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
     float dist0;
     float dist1;
     float dist2;
-    float sy1 = y1;
-    float sy0 = y0;
-    register float sx0 __asm__("$f21") = x0;
-    register float sx1 __asm__("$f20") = x1;
     int n;
     register Vec4 *pp0 __asm__("$4"); /* DEBT(REG): keep &p0 in $a0 across sq/lq */
 
-    n = op_circle_cross(rx, ry, cx, cy, r, sx0, sy0, sx1, sy1);
+    n = op_circle_cross(rx, ry, cx, cy, r, x0, y0, x1, y1);
     pp0 = &p0;
     MMI_SQ_ZERO(0, pp0);
     __asm__("" : "+r"(pp0)); /* DEBT(ORDER): keep pp0 ($a0) for lq 0($a0) */
@@ -494,12 +488,9 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
         float deg1;
         float deg2;
 
-        {
-            float a2 = sx1;
-            deg0 = OP_DEG_GET(sx0, sy0, a2, sy1, &dist0);
-        }
-        deg1 = OP_DEG_GET(sx0, sy0, p0.x, p0.z, &dist1);
-        deg2 = OP_DEG_GET(sx0, sy0, p1.x, p1.z, &dist2);
+        deg0 = OP_DEG_GET(x0, y0, x1, y1, &dist0);
+        deg1 = OP_DEG_GET(x0, y0, p0.x, p0.z, &dist1);
+        deg2 = OP_DEG_GET(x0, y0, p1.x, p1.z, &dist2);
         if (dist2 < dist1) {
             u_long128 tmpP = *(u_long128 *)&p0;
             float tmpD = deg1;
@@ -522,11 +513,8 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
             }
             return 0;
         } else {
-            register float c __asm__("$f0") = 128.0f; /* DEBT(REG): hold 128.0f in $f0 */
-            float hi = deg0 + c;
-            sx1 = deg0 - c;
-            if (op_deg_in_check(deg1, sx1, hi)) {
-                if (op_deg_in_check(deg2, sx1, hi)) {
+            if (op_deg_in_check(deg1, deg0 - 128.0f, deg0 + 128.0f)) {
+                if (op_deg_in_check(deg2, deg0 - 128.0f, deg0 + 128.0f)) {
                     out0->x = p0.x;
                     out0->z = p0.z;
                     out1->x = p1.x;
@@ -537,7 +525,7 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
                 out0->z = p0.z;
                 return 1;
             }
-            if (op_deg_in_check(deg2, sx1, hi)) {
+            if (op_deg_in_check(deg2, deg0 - 128.0f, deg0 + 128.0f)) {
                 out0->x = p1.x;
                 out0->z = p1.z;
                 return 1;
