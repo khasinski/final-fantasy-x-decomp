@@ -1820,3 +1820,23 @@ overlays/group11/09570/ovl_09570.c	func_01B00970	slime_spit_muzzle_par_task	Atta
 overlays/group11/09570/ovl_09570.c	func_01B00A20	slime_projectile_par_task	Plays SE 0, spawns delayed splash task, and fires slime projectile particle 2 from bone 49 to target opt 6 over 8 frames
 overlays/group11/09570/ovl_09570.c	func_01B00B90	slime_splash_delay_task	Attaches splash object to target opt 6 at scale 0.15f and waits 8 frames for projectile arrival
 overlays/group11/09570/ovl_09570.c	func_01B00C20	slime_splash_hit_and_damage	Applies rcefSetDamage(target, 0), kicks splash particle 1, and waits for particle end
+overlays/group11/09551/ovl_09551.c	func_01B00530	rcef_seq_wait_cue_idle	RCEF initial sequence waiting via rcefTaskWaitCueIdleSeq
+overlays/group11/09551/ovl_09551.c	func_01B00568	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09551/ovl_09551.c	func_01B005B0	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09551/ovl_09551.c	func_01B005E0	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09573/ovl_09573.c	func_01B006C0	boss_death_seq_init_wait_cue	Initializes caster submodel visibility (show 0/2, hide 1), resets counters, and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09573/ovl_09573.c	func_01B00760	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09573/ovl_09573.c	func_01B007A8	boss_death_seq_start_dissolve	Plays SE 0, disables caster bindeff/effect level, and spawns death motion and dissolve tasks
+overlays/group11/09573/ovl_09573.c	func_01B00828	rcef_seq_wait_only_task	Waits for child tasks to finish via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09573/ovl_09573.c	func_01B00860	rcef_seq_restore_color_wait	Calls rcefColorSwap() and waits via rcefTaskWaitColorSeq
+overlays/group11/09573/ovl_09573.c	func_01B008A0	boss_death_seq_hide_and_end_motion	Calls MsSetChrVisibleAppear(caster, 0) and MsEffectEndMotion(caster, 1) before task finish
+overlays/group11/09573/ovl_09573.c	func_01B008F8	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09573/ovl_09573.c	func_01B00908	boss_death_ground_burst_par_task	Attaches ground burst particle 2 to caster opt 0 at y=-0.1f, scale 0.2f, and waits for particle end
+overlays/group11/09573/ovl_09573.c	func_01B009B0	boss_death_outward_spark_par_task	Spawns randomly directed outward spark particle 1 on caster opt 0
+overlays/group11/09573/ovl_09573.c	func_01B00BF0	boss_death_aura_par_task	Attaches aura particle 0 to caster opt 0 at y=-10.0f, scale 0.3f, and waits for particle end
+overlays/group11/09573/ovl_09573.c	func_01B00C90	boss_death_motion_74_wait	Sets caster death motion 74 and waits via rcefTaskWaitMotionSeq before motion 75
+overlays/group11/09573/ovl_09573.c	func_01B00D00	boss_death_motion_75_finish	Sets caster death motion 75 and marks task done
+overlays/group11/09573/ovl_09573.c	func_01B00D40	boss_death_chr_dissolve_init	Allocates rcefChr dissolve handle for caster, darkens screen manually via rcefColorSet(0,0,0,64,15), and begins dissolve loop
+overlays/group11/09573/ovl_09573.c	func_01B00DB0	boss_death_chr_dissolve_sparks	Emits outward sparks for 150 frames while drawing rcefChr, then kicks ground burst particle 2
+overlays/group11/09573/ovl_09573.c	func_01B00E78	boss_death_chr_dissolve_pause	Waits 5 frames drawing rcefChr, clears flag 8 on D_01B0113C, and enters alpha fade-out
+overlays/group11/09573/ovl_09573.c	func_01B00EF0	boss_death_chr_dissolve_fade_out	Fades rcefChr alpha over 130 frames, applies rcefSetDamage(caster, 10), hides caster, deletes rcefChr, and restores color mode
