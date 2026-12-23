@@ -3,10 +3,17 @@
 extern float eff_sin_t[];
 extern void ego_mtx_mul(void *, void *, void *);
 
+static __inline__ void *ego_mtx_mul_ret(void *dst, void *a, void *b)
+{
+    ego_mtx_mul(dst, a, b);
+    return dst;
+}
+
 void ego_mtx_rot_xyz(register void *dst, register s32 *rot)
 {
     float m0[4][4];
     float m1[4][4];
+    void *p1;
     float s;
     float c;
 
@@ -50,11 +57,7 @@ void ego_mtx_rot_xyz(register void *dst, register s32 *rot)
     m1[3][2] = 0.0f;
     m1[3][3] = 1.0f;
 
-    {
-        void *p1 = m1;
-        ego_mtx_mul(p1, p1, m0);
-        __asm__("" : "+r"(p1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    }
+    p1 = ego_mtx_mul_ret(m1, m1, m0);
 
     s = eff_sin_t[(s32)(rot[0] & 0xFFFF) >> 4];
     c = eff_sin_t[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
@@ -72,13 +75,14 @@ void ego_mtx_rot_xyz(register void *dst, register s32 *rot)
     m0[2][2] = c;
     m0[2][3] = 0.0f;
 
-    ego_mtx_mul(dst, m0, m1);
+    ego_mtx_mul(dst, m0, p1);
 }
 
 void ego_mtx_rot_zyx(register void *dst, register s32 *rot)
 {
     float m0[4][4];
     float m1[4][4];
+    void *p1;
     float s;
     float c;
 
@@ -122,11 +126,7 @@ void ego_mtx_rot_zyx(register void *dst, register s32 *rot)
     m1[3][2] = 0.0f;
     m1[3][3] = 1.0f;
 
-    {
-        void *p1 = m1;
-        ego_mtx_mul(p1, p1, m0);
-        __asm__("" : "+r"(p1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    }
+    p1 = ego_mtx_mul_ret(m1, m1, m0);
 
     s = eff_sin_t[(s32)(rot[2] & 0xFFFF) >> 4];
     c = eff_sin_t[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
@@ -144,5 +144,5 @@ void ego_mtx_rot_zyx(register void *dst, register s32 *rot)
     m0[2][2] = 1.0f;
     m0[2][3] = 0.0f;
 
-    ego_mtx_mul(dst, m0, m1);
+    ego_mtx_mul(dst, m0, p1);
 }
