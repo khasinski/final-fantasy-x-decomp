@@ -1,90 +1,70 @@
-#include "common.h"
+#include "triumphant_grasp.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
-
 extern s32 D_01B00710[][5];
 
-typedef struct {
-    void *p00;
-    u8 *p04;
-} Ctx2EE0;
-
-void triumphant_grasp_caster_motion_task(Ctx2EE0 *a0) {
-    u8 pad[0x10];
-    void *tmp0;
-    void *tmp1;
-    u8 *s = a0->p04;
-    (void)pad;
+void triumphant_grasp_caster_motion_task(EgoTaskCall *call) {
+    EgoFloat4 unused; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
+    GraspCasterMotion *o = call->context;
 
 retry:
-    switch (*(u32 *)(s + 0x18)) {
+    switch (o->state) {
         case 0:
-            MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), D_01B00710[*(s32 *)(s + 0x24)][0]);
-            {
-                u32 st = *(u32 *)(s + 0x18);
-                *(u32 *)(s + 0x18) = st + 1;
-            }
+            MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][0]);
+            o->state++;
             break;
         case 1:
-            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
-                MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), D_01B00710[*(s32 *)(s + 0x24)][1]);
-                *(s32 *)(s + 0x1C) = 69;
-                (*(u32 *)(s + 0x18))++;
+            if (MsEffectCheckMotion(o->caster->id) != 0) {
+                MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][1]);
+                o->timer = 69;
+                o->state++;
             }
             break;
         case 2:
-            if (*(s32 *)(s + 0x1C) <= 0) {
-                *(u32 *)(s + 0x18) = 10;
+            if (o->timer <= 0) {
+                o->state = 10;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             break;
         case 10:
-            MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), D_01B00710[*(s32 *)(s + 0x24)][2]);
-            {
-                u32 st = *(u32 *)(s + 0x18);
-                *(u32 *)(s + 0x18) = st + 1;
-            }
+            MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][2]);
+            o->state++;
             break;
         case 11:
-            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
-                MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), D_01B00710[*(s32 *)(s + 0x24)][3]);
-                *(s32 *)(s + 0x1C) = 30;
-                (*(u32 *)(s + 0x18))++;
+            if (MsEffectCheckMotion(o->caster->id) != 0) {
+                MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][3]);
+                o->timer = 30;
+                o->state++;
             }
             break;
         case 12:
-            if (*(s32 *)(s + 0x1C) <= 0) {
-                *(u32 *)(s + 0x18) = 10000;
+            if (o->timer <= 0) {
+                o->state = 10000;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             break;
         case 10000:
-            MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), D_01B00710[*(s32 *)(s + 0x24)][4]);
-            {
-                u32 st = *(u32 *)(s + 0x18);
-                *(u32 *)(s + 0x18) = st + 1;
-            }
+            MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][4]);
+            o->state++;
             break;
         case 10001:
-            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
-                tmp0 = *(void **)(s + 0x2C);
-                func_01B05A70(&tmp0);
-                MsEffectEndMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), 0);
-                tmp1 = a0->p00;
-                EgoListItm_unlink(&tmp1);
-                *(u32 *)(s + 0x18) = 20000;
+            if (MsEffectCheckMotion(o->caster->id) != 0) {
+                ego_chr_clear_org_mtx(o->caster);
+                MsEffectEndMotion(o->caster->id, 0);
+                ego_task_unlink(call->task);
+                o->state = 20000;
             }
             break;
     }
 
-    if ((*(s32 *)(s + 0x20))++ >= 40) {
-        if (*(float *)(s + 0x1A4) > *(float *)(s + 0x28)) {
-            *(float *)(s + 0x1A4) -= 0.15f;
-            if (*(float *)(s + 0x1A4) <= *(float *)(s + 0x28)) {
-                *(float *)(s + 0x1A4) = *(float *)(s + 0x28);
+    if (o->frame++ >= 40) {
+        if (o->position.v.y > o->ground) {
+            o->position.v.y -= 0.15f;
+            if (o->position.v.y <= o->ground) {
+                o->position.v.y = o->ground;
             }
         }
     }
-    (*(s32 *)(s + 0x1C))--;
+    o->timer--;
 }

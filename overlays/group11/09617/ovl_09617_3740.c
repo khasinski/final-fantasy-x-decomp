@@ -1,84 +1,56 @@
-#include "common.h"
-
-#include "ovl_msg_types.h"
+#include "triumphant_grasp.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void triumphant_grasp_grab_task(void *);
+
+extern void triumphant_grasp_grab_task(EgoTaskCall *);
 extern void EgoMovMat_init_scaled(void *);
-extern void func_01B05D48(void *);
 
+static __inline__ void call_EgoMovMat_init_scaled(GraspMovingMatrix *obj, EgoNode *ringParent, EgoStdMat *parent,
+                                                  EgoIVec *rotation, EgoVec *scale, EgoChr *character) {
+    struct {
+        GraspMovingMatrix *obj;
+        EgoNode *ringParent;
+        EgoStdMat *parent;
+        EgoIVec *rotation;
+        EgoVec *scale;
+        EgoChr *character;
+    } m;
+    m.obj = obj;
+    m.ringParent = ringParent;
+    m.parent = parent;
+    m.rotation = rotation;
+    m.scale = scale;
+    m.character = character;
+    EgoMovMat_init_scaled(&m);
+}
 
-void triumphant_grasp_grab_start(u8 *a0, void *a1, void *a2, void *a3) {
-    float mat[16];
-    float vec[4];
-    union {
-        Args6 p;
-        struct {
-            u8 pad[0x10];
-            Args6 q;
-        } u;
-    } arg;
-    Args6 *p = &arg.p;
+void triumphant_grasp_grab_start(GraspGrab *o, EgoChr *target, EgoChr *caster, EgoBoneMat *hand) {
+    EgoFloat4 matrix[4];
+    EgoFloat4 offset;
 
-    p->b = (void *)triumphant_grasp_grab_task;
-    arg.p.a = a0;
-    arg.p.c = a0;
-    EgoTask_init(p);
+    ego_task_init(&o->task, triumphant_grasp_grab_task, o);
+    ego_task_push_back(&D_01B00B00, &o->task);
 
-    arg.p.a = D_01B00B00;
-    arg.p.b = a0;
-    EgoTaskTag_push_back(p);
+    ego_vec_init(&o->targetScale, &D_01B00B18);
+    ego_chr_get_scale(target, &o->targetScale.v);
+    ego_ivec_init(&o->rotation, &D_01B00B18);
+    ego_chr_get_yaw16(target, &o->rotation.v);
+    call_EgoMovMat_init_scaled(&o->matrix, &D_01B00B18, &D_01B008F0, &o->rotation, &o->targetScale, target);
+    o->matrix.base.order = 1;
 
-    {
-        register u8 *b18 __asm__("$18") = D_01B00B18; /* DEBT(REG): pin to match ee-gcc register allocation */
-        arg.p.a = a0 + 0x60;
-        p->b = b18;
-        func_01B08CA8(p);
+    ego_chr_get_root_mtx(caster, matrix);
+    offset.x = 500.0f;
+    offset.y = -2000.0f;
+    offset.z = -16200.001f;
+    offset.w = 1.0f;
+    sceVu0ApplyMatrix(&o->matrix.position, matrix, &offset);
+    o->matrix.position.y += 25.0f;
+    ego_chr_set_org_mtx(target, &o->matrix.base);
 
-        arg.p.a = a1;
-        arg.p.b = a0 + 0x80;
-        func_01B05610(p);
-
-        arg.p.a = a0 + 0xF0;
-        p->b = b18;
-        func_01B09DA0(p);
-
-        arg.p.a = a1;
-        arg.p.b = a0 + 0x110;
-        func_01B05E98(p);
-
-        {
-            Args6 *q = &arg.u.q;
-            q->b = b18;
-            q->c = D_01B008F0;
-            arg.u.q.d = a0 + 0xF0;
-            arg.u.q.e = a0 + 0x60;
-            arg.u.q.a = a0 + 0x120;
-            arg.u.q.f = a1;
-            EgoMovMat_init_scaled(q);
-        }
-    }
-
-    arg.p.a = a2;
-    *(u8 *)(a0 + 0x26C) = 1;
-    arg.p.b = mat;
-    func_01B05D48(p);
-
-    vec[0] = 500.0f;
-    vec[1] = -2000.0f;
-    vec[2] = -16200.001f;
-    vec[3] = 1.0f;
-    sceVu0ApplyMatrix(a0 + 0x2C0, mat, vec);
-
-    *(float *)(a0 + 0x2C4) += 25.0f;
-    arg.p.b = a0 + 0x120;
-    arg.p.a = a1;
-    func_01B05808(p);
-
-    *(void **)(a0 + 0x38) = a3;
-    *(void **)(a0 + 0x34) = a2;
-    *(void **)(a0 + 0x30) = a1;
-    *(s32 *)(a0 + 0x28) = 0;
-    *(s32 *)(a0 + 0x1C) = 0;
-    *(s32 *)(a0 + 0x18) = 0;
+    o->hand = hand;
+    o->caster = caster;
+    o->target = target;
+    o->w28 = 0;
+    o->frame = 0;
+    o->state = 0;
 }

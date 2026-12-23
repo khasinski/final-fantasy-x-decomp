@@ -1,104 +1,55 @@
-#include "common.h"
+#include "death_scene.h"
 
-#include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void ego_death_cluster_task(void *);
-extern void func_01B0DB38(void *);
-extern void func_01B0A858(void *);
-extern void func_01B0E878(void *);
-extern void ego_death_subpart_start(void *, void *, void *);
 
-extern u8 D_01B009E0[];
-extern u8 D_01B00770[];
-extern u8 D_01B009F4;
+extern void ego_death_cluster_task(EgoTaskCall *);
+extern void EgoStdMat_visit(void *);
+extern void ego_death_subpart_start(DeathSubpart *, EgoChr *, EgoStdMat *);
 
-typedef struct {
-    void *a;
-    u8 pad04;
-    u8 b;
-} Args2B_09689_8250;
+extern EgoVec D_01B00770;       /* unit scale */
+extern u8 D_01B009F4;           /* visit mark of this frame */
 
-void ego_death_cluster_start(u8 *a0, u8 *a1) {
-    float v0[4];
-    float v1[4];
-    union {
-        Args6 p;
-        Args2B_09689_8250 pb;
-        struct {
-            u8 pad[0x10];
-            Args6 q;
-        } u;
-    } arg;
-    Args6 *p = &arg.p;
+static __inline__ void ego_std_mat_visit(EgoStdMat *mat, u8 mark)
+{
+    EgoIter m;
+    m.cur = &mat->node;
+    m.mark = mark;
+    EgoStdMat_visit(&m);
+}
 
-    p->b = (void *)ego_death_cluster_task;
-    arg.p.a = a0;
-    arg.p.c = a0;
-    EgoTask_init(p);
+void ego_death_cluster_start(DeathCluster *cluster, EgoChr *character) {
+    EgoFloat4 sum;
+    EgoFloat4 position;
 
-    arg.p.a = D_01B009E0;
-    arg.p.b = a0;
-    EgoTaskTag_push_back(p);
+    ego_task_init(&cluster->task, ego_death_cluster_task, cluster);
+    ego_task_push_back(&D_01B009E0, &cluster->task);
 
-    arg.p.a = a0 + 0x30;
-    p->b = D_01B009F8;
-    func_01B0D668(p);
+    /* Start in the middle of the four parts. */
+    ego_vec_init(&cluster->position, &D_01B009F8);
+    ego_chr_get_pos(character, &sum);
+    ego_chr_get_pos(character + 1, &position);
+    sceVu0AddVector(&sum, &sum, &position);
+    ego_chr_get_pos(character + 2, &position);
+    sceVu0AddVector(&sum, &sum, &position);
+    ego_chr_get_pos(character + 3, &position);
+    sceVu0AddVector(&sum, &sum, &position);
+    sceVu0ScaleVector(&cluster->position.v, &sum, 0.25f);
+    cluster->position.v.w = 1.0f;
 
-    arg.p.a = a1;
-    arg.p.b = v0;
-    func_01B0A510(p);
+    ego_ivec_init(&cluster->rotation, &D_01B009F8);
+    ego_chr_get_yaw16(character, &cluster->rotation.v);
 
-    arg.p.a = a1 + 0xA0;
-    p->b = v1;
-    func_01B0A510(p);
-    sceVu0AddVector(v0, v0, v1);
+    ego_std_mat_init(&cluster->transform, &D_01B009F8, &D_01B007D0, &cluster->position, &cluster->rotation, &D_01B00770);
+    ego_std_mat_visit(&cluster->transform, D_01B009F4);
 
-    arg.p.a = a1 + 0x140;
-    p->b = v1;
-    func_01B0A510(p);
-    sceVu0AddVector(v0, v0, v1);
+    ego_death_subpart_start(&cluster->parts[0], character, &cluster->transform);
+    ego_death_subpart_start(&cluster->parts[1], character + 1, &cluster->transform);
+    ego_death_subpart_start(&cluster->parts[2], character + 2, &cluster->transform);
+    ego_death_subpart_start(&cluster->parts[3], character + 3, &cluster->transform);
 
-    arg.p.a = a1 + 0x1E0;
-    p->b = v1;
-    func_01B0A510(p);
-    sceVu0AddVector(v0, v0, v1);
-
-    sceVu0ScaleVector(a0 + 0x50, v0, 0.25f);
-    *(float *)(a0 + 0x5C) = 1.0f;
-
-    arg.p.a = a0 + 0x60;
-    p->b = D_01B009F8;
-    func_01B0DB38(p);
-
-    arg.p.a = a1;
-    arg.p.b = a0 + 0x80;
-    func_01B0A858(p);
-
-    {
-        void *c = D_01B007D0;
-        register void *f __asm__("$5") = D_01B00770; /* DEBT(REG): pin to match ee-gcc register allocation */
-        Args6 *q = &arg.u.q;
-        arg.u.q.d = a0 + 0x30;
-        arg.u.q.a = a0 + 0x90;
-        q->b = D_01B009F8;
-        q->c = c;
-        arg.u.q.e = a0 + 0x60;
-        q->f = f;
-        func_01B0E7F0(q);
-    }
-
-    arg.pb.a = a0 + 0x90;
-    arg.pb.b = D_01B009F4;
-    func_01B0E878(p);
-
-    ego_death_subpart_start(a0 + 0x1080, a1, a0 + 0x90);
-    ego_death_subpart_start(a0 + 0x2130, a1 + 0xA0, a0 + 0x90);
-    ego_death_subpart_start(a0 + 0x31E0, a1 + 0x140, a0 + 0x90);
-    ego_death_subpart_start(a0 + 0x4290, a1 + 0x1E0, a0 + 0x90);
-
-    *(void **)(a0 + 0x1070) = a1;
-    *(float *)(a0 + 0x28) = *(float *)(a0 + 0x50);
-    *(float *)(a0 + 0x2C) = *(float *)(a0 + 0x58);
-    *(s32 *)(a0 + 0x18) = 0;
+    cluster->source = character;
+    cluster->originX = cluster->position.v.x;
+    cluster->originZ = cluster->position.v.z;
+    cluster->state = 0;
 }
