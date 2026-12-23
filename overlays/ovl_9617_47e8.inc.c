@@ -1,5 +1,5 @@
 #include "p6_node.h"
-#include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef struct EgoMovMat EgoMovMat;
 typedef struct Msg Msg;
@@ -61,6 +61,13 @@ extern void sceVu0CopyVector(float *, float *);
 #ifdef OVL_9617_TAIL_FN
 extern void OVL_9617_TAIL_FN(void **);
 #endif
+
+/* dst = a * b; returns dst. */
+static inline float *mul_matrix(float *dst, float *a, float *b)
+{
+    sceVu0MulMatrix(dst, a, b);
+    return dst;
+}
 
 void OVL_9617_FUNC(Msg *msg)
 {
@@ -124,45 +131,25 @@ void OVL_9617_FUNC(Msg *msg)
     sceVu0MulMatrix(&node->mA0[0][0], &parent->mA0[0][0], &node->m20[0][0]);
     sceVu0ApplyMatrix(node->mA0[3], &parent->mE0[0][0], node->m20[3]);
 
-    {
-        float *p1 = parent->mA0[3];
-        VU0_LQC2(1, 0, node->mA0[3]);
-        VU0_LQC2(2, 0, p1);
-        VU0_LQC2(3, 0, node->mA0[3]);
-        VU0_OP("vadd.xyz $vf3, $vf1, $vf2");
-        VU0_SQC2(3, 0, node->mA0[3]);
-    }
+    OVL_VEC3_ADD(node->mA0[3], node->mA0[3], parent->mA0[3]);
 
-    {
-        register u32 re __asm__("$3") = node->reattach; /* DEBT(REG): pin to match ee-gcc allocation */
-        if (re != 0) {
-            node->f1B4 = node->f1B8;
-            m3.node = node->newParent;
-            m3.tick = msg->tick;
-            m3.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m3);
+    if (node->reattach != 0) {
+        node->f1B4 = node->f1B8;
+        m3.node = node->newParent;
+        m3.tick = msg->tick;
+        m3.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m3);
 
-            sceVu0InversMatrix(&mat0[0][0], &node->newParent->mA0[0][0]);
-            {
-                register float *a1 __asm__("$5") = &parent->mE0[0][0]; /* DEBT(REG): pin to match ee-gcc allocation */
-                float *p;
-                p = &mat1[0][0];
-                __asm__ volatile("" : "+r"(p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                sceVu0MulMatrix(p, a1, &node->m160[0][0]);
-            }
-            {
-                float *p = &mat1[0][0];
-                __asm__("" : "+r"(p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                sceVu0MulMatrix(p, p, &mat0[0][0]);
-            }
-            sceVu0Normalize(node->m160[0], mat1[0]);
-            sceVu0Normalize(node->m160[1], mat1[1]);
-            sceVu0Normalize(node->m160[2], mat1[2]);
-            sceVu0ApplyMatrix(node->v1A0, &mat0[0][0], node->mA0[3]);
-            sceVu0ScaleVector(node->v1A0, node->v1A0, node->f1B4);
-            node->v1A0[3] = 1.0f;
-            node->parent = node->newParent;
-            node->reattach = 0;
-        }
+        sceVu0InversMatrix(&mat0[0][0], &node->newParent->mA0[0][0]);
+        mul_matrix(&mat1[0][0], &parent->mE0[0][0], &node->m160[0][0]);
+        mul_matrix(&mat1[0][0], &mat1[0][0], &mat0[0][0]);
+        sceVu0Normalize(node->m160[0], mat1[0]);
+        sceVu0Normalize(node->m160[1], mat1[1]);
+        sceVu0Normalize(node->m160[2], mat1[2]);
+        sceVu0ApplyMatrix(node->v1A0, &mat0[0][0], node->mA0[3]);
+        sceVu0ScaleVector(node->v1A0, node->v1A0, node->f1B4);
+        node->v1A0[3] = 1.0f;
+        node->parent = node->newParent;
+        node->reattach = 0;
     }
 
 #ifdef OVL_9617_TAIL_FN

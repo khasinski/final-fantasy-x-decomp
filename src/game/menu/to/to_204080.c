@@ -1158,7 +1158,7 @@ sptr TOGetMacroCommandValue(int r, int c)
     return D_0066AB00[r][c]->value;
 }
 
-void MacroDic_Load(void)
+int MacroDic_Load(void)
 {
     int i;
 
@@ -1183,6 +1183,7 @@ void MacroDic_Load(void)
             }
         }
     }
+    NO_RESULT;
 }
 
 extern u8 g_TOMacroFallbackText[];
@@ -1246,7 +1247,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                     return g_TOMacroFallbackText;
                 }
                 if (b->gil > 0) {
-                    EE_PROTO(s32 (*)(int, u8 *, int, int), TOIntToMes)(b->gil, g_TOMacroTextBuf, 0, 0);
+                    TOIntToMes(b->gil, g_TOMacroTextBuf, 0, 0);
                     ret = g_TOMacroTextBuf;
                     break;
                 }
@@ -1272,7 +1273,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                 ret = TOGetChangeMacroAddress(id, tmp);
             }
             if ((u8)D_0066AB00[id][idx]->type >= 0x2B && (u8)D_0066AB00[id][idx]->type <= 0x32) {
-                EE_PROTO(s32 (*)(int, u8 *, int, int), TOIntToMes)(D_0066AB00[id][idx]->value, g_TOMacroTextBuf, D_0066AB00[id][idx]->type - 0x2A, 0);
+                TOIntToMes(D_0066AB00[id][idx]->value, g_TOMacroTextBuf, D_0066AB00[id][idx]->type - 0x2A, 0);
                 ret = g_TOMacroTextBuf;
             }
         } else {
