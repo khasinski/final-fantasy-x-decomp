@@ -697,10 +697,10 @@ static inline const u8 *opMdDrawClipped(const void *prim, s32 count, void *spr, 
 #define OP_MD_DRAW_FOG_QUAD_UNTEX(prim, count, spr, vtx, fog) OP_MD_DIRECT(prim, count, spr, vtx, fog, MD_FOG | MD_QUAD)
 #define OP_MD_DRAW_FOG_QUAD_TEX(prim, count, spr, vtx, fog) OP_MD_DIRECT(prim, count, spr, vtx, fog, MD_FOG | MD_QUAD | MD_TEX)
 
-#define OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr, vtx, rows) OP_MD_SORTED(prim, count, spr, vtx, rows, 0)
-#define OP_MD_DRAW_OT_TRI_TEX(prim, count, spr, vtx, rows) OP_MD_SORTED(prim, count, spr, vtx, rows, MD_TEX)
-#define OP_MD_DRAW_OT_QUAD_UNTEX(prim, count, spr, vtx, rows) OP_MD_SORTED(prim, count, spr, vtx, rows, MD_QUAD)
-#define OP_MD_DRAW_OT_QUAD_TEX(prim, count, spr, vtx, rows) OP_MD_SORTED(prim, count, spr, vtx, rows, MD_QUAD | MD_TEX)
+#define OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr, vtx) OP_MD_SORTED(prim, count, spr, vtx, 0, 0)
+#define OP_MD_DRAW_OT_TRI_TEX(prim, count, spr, vtx) OP_MD_SORTED(prim, count, spr, vtx, 0, MD_TEX)
+#define OP_MD_DRAW_OT_QUAD_UNTEX(prim, count, spr, vtx) OP_MD_SORTED(prim, count, spr, vtx, 0, MD_QUAD)
+#define OP_MD_DRAW_OT_QUAD_TEX(prim, count, spr, vtx) OP_MD_SORTED(prim, count, spr, vtx, 0, MD_QUAD | MD_TEX)
 #define OP_MD_DRAW_OT_TRI_UNTEX_LIT(prim, count, spr, vtx, rows) OP_MD_SORTED(prim, count, spr, vtx, rows, MD_LIT)
 #define OP_MD_DRAW_OT_TRI_TEX_LIT(prim, count, spr, vtx, rows) OP_MD_SORTED(prim, count, spr, vtx, rows, MD_LIT | MD_TEX)
 #define OP_MD_DRAW_OT_QUAD_UNTEX_LIT(prim, count, spr, vtx, rows) OP_MD_SORTED(prim, count, spr, vtx, rows, MD_LIT | MD_QUAD)
@@ -767,6 +767,8 @@ static inline void OP_MD_FLUSH_ONE8_OT(void *spr)
 #define OP_MD_STORE_COLOR(spr) vu0m_store(&((ModelRenderScratch *)(spr))->state.shading.color, vu0_regs.vf[31])
 #define OP_MD_UNPACK_SPECULAR(word, spr) \
     vu0m_store(&((ModelRenderScratch *)(spr))->state.shading.specular, opMdBytes(*(const u32 *)(word)))
+#define OP_MD_UNPACK_COLOR_SPECULAR(req, rgba, spr) \
+    (OP_MD_UNPACK_COLOR(rgba), OP_MD_STORE_COLOR(spr), OP_MD_UNPACK_SPECULAR(&(req)->specular, spr))
 #define OP_MD_UNPACK_PRIM_COLOR(prim, spr) \
     vu0m_store(&((ModelRenderScratch *)(spr))->adTag, opMdBytes(((const u32 *)(prim))[1]))
 

@@ -754,12 +754,7 @@ static inline u32 modelPacketWord(const u8 *scratch)
 #define OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2) \
     { \
         register u32 col __asm__("$6") = (reqBuf)->color.packed; /* DEBT(REG): feed the VU0 color unpack from the original register. */ \
-        OP_MD_UNPACK_COLOR(col); \
-    } \
-    OP_MD_STORE_COLOR(spr2); \
-    { \
-        register u32 *specPtr __asm__("$7") = &(reqBuf)->specular; /* DEBT(REG): unpack the specular word through the original argument register. */ \
-        OP_MD_UNPACK_SPECULAR(specPtr, spr2); \
+        OP_MD_UNPACK_COLOR_SPECULAR(reqBuf, col, spr2); \
     }
 
 #define OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, texTab, reqBuf) \
@@ -841,7 +836,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
     {
         s32 vc = omd->vc;
         u8 *vb = reqBuf->workBuffer;
-        register u8 *nb __asm__("$4") = vb + (vc << 4);
+        u8 *nb = vb + (vc << 4);
         u32 flags;
         u8 *nbOut;
         u8 *vbOut;
@@ -852,13 +847,10 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
         __asm__(""); /* DEBT(ORDER): store 0x394/0x390 before loading flags */
         flags = reqBuf->flags;
         if (!(flags & 0x40)) {
-            {
-                u32 omd0 = omd->flag;
-                if ((flags | omd0) & 0x400) {
-                    OP_MD_TRANSFORM_VERTS_DUAL(omd, reqPtr, spr2);
-                } else {
-                    OP_MD_TRANSFORM_VERTS_ONE8(omd, reqPtr, spr2);
-                }
+            if ((flags | omd->flag) & 0x400) {
+                OP_MD_TRANSFORM_VERTS_DUAL(omd, reqPtr, spr2);
+            } else {
+                OP_MD_TRANSFORM_VERTS_ONE8(omd, reqPtr, spr2);
             }
             if (omd->nc != 0 && !(flags & 0x20)) {
                 u8 *nbDst = MODEL_RENDER(spr)->normals;
@@ -928,13 +920,9 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             } else {
                 MODEL_FULL(spr)->clamp.data = 5ULL;
             }
-            {
-                u64 c8 = 8ULL;
-                ModelClipData *clipTab = &g_OpClipBounds;
-                MODEL_FULL(spr)->clamp.reg = c8;
-                OP_MD_LOAD_CLIP_BOUNDS(clipTab);
-                MODEL_RENDER(spr)->orderingTable = g_OpModelOrderingTable;
-            }
+            MODEL_FULL(spr)->clamp.reg = 8ULL;
+            OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
+            MODEL_RENDER(spr)->orderingTable = g_OpModelOrderingTable;
         }
     }
 
@@ -957,7 +945,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                         goto lit_tri_untex; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 }
-                OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
+                OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr2, vtxBuf);
                 __asm__("" : : "m"(g_OpScratchStackIdx)); /* DEBT(ORDER): Weight the scratch index over the draw counters so its address stays in fp. */
                 ptByte = (u8)prim->ptype;
                 goto tail_0; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -985,7 +973,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                     goto lit_tri_tex; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             }
-            OP_MD_DRAW_OT_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
+            OP_MD_DRAW_OT_TRI_TEX(prim, count, spr2, vtxBuf);
             ptByte = (u8)prim->ptype;
             goto tail_2; /* DEBT(GOTO): preserve ee-gcc CFG */
 
@@ -1003,7 +991,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                     goto lit_quad_untex; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             }
-            OP_MD_DRAW_OT_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
+            OP_MD_DRAW_OT_QUAD_UNTEX(prim, count, spr2, vtxBuf);
             ptByte = (u8)prim->ptype;
             goto tail_4; /* DEBT(GOTO): preserve ee-gcc CFG */
 
@@ -1038,7 +1026,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                     goto lit_quad_tex; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             }
-            OP_MD_DRAW_OT_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
+            OP_MD_DRAW_OT_QUAD_TEX(prim, count, spr2, vtxBuf);
             ptByte = (u8)prim->ptype;
             goto tail_6; /* DEBT(GOTO): preserve ee-gcc CFG */
 

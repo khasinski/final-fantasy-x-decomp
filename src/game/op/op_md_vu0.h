@@ -959,6 +959,35 @@ typedef char OmdDrawRecordCheck[
             "i"(offsetof(ModelRenderScratch, state.shading.specular)) \
         : "$2", "memory")
 
+/* INLINE_ASM: Unpack the colour (scaled by 1/128) and the specular colour of a draw request into the shading slots.
+ * Evidence: COP2 macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions. In retail the whole block
+ * is adjacent, the addiu for the specular address included; the load of the colour in front of it is C. As one
+ * statement, the block explains why no variable after it is in $3 and why the address is in $7. */
+#define OP_MD_UNPACK_COLOR_SPECULAR(req, rgba, spr) \
+    __asm__ volatile( \
+        "daddu $2, %1, $0\n\t" \
+        "pextlb $2, $0, $2\n\t" \
+        "pextlh $2, $0, $2\n\t" \
+        "qmtc2.ni $2, $vf31\n\t" \
+        "lui $3, 0x3c00\n\t" \
+        "pextlw $3, $3, $3\n\t" \
+        "pextlw $3, $3, $3\n\t" \
+        "qmtc2.ni $3, $vf30\n\t" \
+        "vitof0.xyzw $vf31, $vf31\n\t" \
+        "vmul.xyzw $vf31, $vf31, $vf30\n\t" \
+        "sqc2 $vf31, %4(%2)\n\t" \
+        "addiu $7, %0, %3\n\t" \
+        "lw $2, 0x0($7)\n\t" \
+        "pextlb $2, $0, $2\n\t" \
+        "pextlh $2, $0, $2\n\t" \
+        "qmtc2.ni $2, $vf31\n\t" \
+        "vitof0.xyzw $vf31, $vf31\n\t" \
+        "sqc2 $vf31, %5(%2)\n\t" \
+        : : "r"(req), "r"(rgba), "r"(spr), "i"(offsetof(OpMdDrawReq, specular)), \
+            "i"(offsetof(ModelRenderScratch, state.shading.color)), \
+            "i"(offsetof(ModelRenderScratch, state.shading.specular)) \
+        : "$2", "$3", "$7", "memory")
+
 /* INLINE_ASM: Transform the model vertices through two VU0 matrices into the scratchpad buffers. Evidence: vnop
  * padding for VU0 pipeline hazards; COP2 macro-mode instructions, which ee-gcc never emits; .set noreorder with
  * hand-filled delay slots; trapping add/addi arithmetic. */
@@ -9852,7 +9881,7 @@ typedef char OmdDrawRecordCheck[
         "99:\n\t" \
         ".set reorder\n\t" \
         : : "r"(req), "r"(omd), "r"(vert_cnt), "r"(norm_buf), "r"(vtx_buf) \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$19", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$12", "$13", "$19", "memory")
 
 /* INLINE_ASM: VU0 direct untextured triangle rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
@@ -14902,7 +14931,7 @@ typedef char OmdDrawRecordCheck[
 
 /* INLINE_ASM: op_md_prim_ot untextured triangle OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
-#define OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr, vtx_buf, norm_buf) \
+#define OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr, vtx_buf) \
     { \
         __asm__ volatile(OP_MD_SAVE_S012_ASM(%0, %1) : : "r"(spr), "i"(offsetof(ModelRenderScratch, savedS2)) : "memory"); \
         __asm__ volatile( \
@@ -15006,7 +15035,7 @@ typedef char OmdDrawRecordCheck[
         "qmtc2.ni $2, $vf4\n\t" \
         "qmtc2.ni $3, $vf5\n\t" \
         "qmtc2.ni $4, $vf6\n\t" \
-        OP_MD_LOAD_SHADING_ASM(%6) \
+        OP_MD_LOAD_SHADING_ASM(%5) \
         "vitof0.xyzw $vf4, $vf4\n\t" \
         "vitof0.xyzw $vf5, $vf5\n\t" \
         "vitof0.xyzw $vf6, $vf6\n\t" \
@@ -15074,7 +15103,7 @@ typedef char OmdDrawRecordCheck[
         "sw $2, 0x240($5)\n\t" \
         "lw $3, 0x8($2)\n\t" \
         "mflo $6\n\t" \
-        "lw $7, %7(%2)\n\t" \
+        "lw $7, %6(%2)\n\t" \
         "add $7, $7, $6\n\t" \
         "sw $15, 0x8($2)\n\t" \
         "addiu $2, $2, 0x10\n\t" \
@@ -15101,7 +15130,7 @@ typedef char OmdDrawRecordCheck[
         "daddu $2, $14, $0\n\t" \
         "lhu $3, " OP_MD_SPR(packetBytes) "(%2)\n\t" \
         "addi $7, %2, 0x240\n\t" \
-        "lw $5, %7(%2)\n\t" \
+        "lw $5, %6(%2)\n\t" \
         "8:\n\t" \
         "addi $2, $2, -0x1\n\t" \
         "lw $6, 0x0($7)\n\t" \
@@ -15123,13 +15152,13 @@ typedef char OmdDrawRecordCheck[
         "lhu $6, " OP_MD_SPR(packetQwords) "(%2)\n\t" \
         "multu $6, $14\n\t" \
         "sw $4, 0x80($2)\n\t" \
-        "lw $5, %7(%2)\n\t" \
+        "lw $5, %6(%2)\n\t" \
         "sw $5, 0x10($2)\n\t" \
         "mflo $6\n\t" \
         "sw $6, 0x20($2)\n\t" \
         "sll $6, $6, 4\n\t" \
         "add $6, $6, $5\n\t" \
-        "sw $6, %7(%2)\n\t" \
+        "sw $6, %6(%2)\n\t" \
         "addiu $4, $0, 0x100\n\t" \
         "sw $4, 0x0($2)\n\t" \
         "lui $2, 0x1000\n\t" \
@@ -15147,13 +15176,13 @@ typedef char OmdDrawRecordCheck[
         "addi $13, $13, 0x1\n\t" \
         "99:\n\t" \
         ".set reorder\n\t" \
-        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
+        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), OP_MD_DRAW_OFFSETS \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
 /* INLINE_ASM: op_md_prim_ot textured triangle OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
-#define OP_MD_DRAW_OT_TRI_TEX(prim, count, spr, vtx_buf, norm_buf) \
+#define OP_MD_DRAW_OT_TRI_TEX(prim, count, spr, vtx_buf) \
     { \
         __asm__ volatile(OP_MD_SAVE_S012_ASM(%0, %1) : : "r"(spr), "i"(offsetof(ModelRenderScratch, savedS2)) : "memory"); \
         __asm__ volatile( \
@@ -15257,7 +15286,7 @@ typedef char OmdDrawRecordCheck[
         "qmtc2.ni $2, $vf4\n\t" \
         "qmtc2.ni $3, $vf5\n\t" \
         "qmtc2.ni $4, $vf6\n\t" \
-        OP_MD_LOAD_SHADING_ASM(%6) \
+        OP_MD_LOAD_SHADING_ASM(%5) \
         "vitof0.xyzw $vf4, $vf4\n\t" \
         "vitof0.xyzw $vf5, $vf5\n\t" \
         "vitof0.xyzw $vf6, $vf6\n\t" \
@@ -15279,7 +15308,7 @@ typedef char OmdDrawRecordCheck[
         "sqc2 $vf1, 0x60($15)\n\t" \
         "sqc2 $vf2, 0x90($15)\n\t" \
         "sqc2 $vf3, 0xC0($15)\n\t" \
-        "lq $6, %6+16(%2)\n\t" \
+        "lq $6, %5+16(%2)\n\t" \
         OP_MD_LOAD_TRI_UV \
         "and $2, $2, $10\n\t" \
         "and $3, $3, $10\n\t" \
@@ -15359,7 +15388,7 @@ typedef char OmdDrawRecordCheck[
         "sw $2, 0x240($5)\n\t" \
         "lw $3, 0x8($2)\n\t" \
         "mflo $6\n\t" \
-        "lw $7, %7(%2)\n\t" \
+        "lw $7, %6(%2)\n\t" \
         "add $7, $7, $6\n\t" \
         "sw $15, 0x8($2)\n\t" \
         "addiu $2, $2, 0x10\n\t" \
@@ -15386,7 +15415,7 @@ typedef char OmdDrawRecordCheck[
         "daddu $2, $14, $0\n\t" \
         "lhu $3, " OP_MD_SPR(packetBytes) "(%2)\n\t" \
         "addi $7, %2, 0x240\n\t" \
-        "lw $5, %7(%2)\n\t" \
+        "lw $5, %6(%2)\n\t" \
         "8:\n\t" \
         "addi $2, $2, -0x1\n\t" \
         "lw $6, 0x0($7)\n\t" \
@@ -15408,13 +15437,13 @@ typedef char OmdDrawRecordCheck[
         "lhu $6, " OP_MD_SPR(packetQwords) "(%2)\n\t" \
         "multu $6, $14\n\t" \
         "sw $4, 0x80($2)\n\t" \
-        "lw $5, %7(%2)\n\t" \
+        "lw $5, %6(%2)\n\t" \
         "sw $5, 0x10($2)\n\t" \
         "mflo $6\n\t" \
         "sw $6, 0x20($2)\n\t" \
         "sll $6, $6, 4\n\t" \
         "add $6, $6, $5\n\t" \
-        "sw $6, %7(%2)\n\t" \
+        "sw $6, %6(%2)\n\t" \
         "addiu $4, $0, 0x100\n\t" \
         "sw $4, 0x0($2)\n\t" \
         "lui $2, 0x1000\n\t" \
@@ -15432,13 +15461,13 @@ typedef char OmdDrawRecordCheck[
         "addi $13, $13, 0x1\n\t" \
         "99:\n\t" \
         ".set reorder\n\t" \
-        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
+        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), OP_MD_DRAW_OFFSETS \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
 /* INLINE_ASM: op_md_prim_ot untextured quad OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
-#define OP_MD_DRAW_OT_QUAD_UNTEX(prim, count, spr, vtx_buf, norm_buf) \
+#define OP_MD_DRAW_OT_QUAD_UNTEX(prim, count, spr, vtx_buf) \
     { \
         __asm__ volatile(OP_MD_SAVE_S012_ASM(%0, %1) : : "r"(spr), "i"(offsetof(ModelRenderScratch, savedS2)) : "memory"); \
         __asm__ volatile( \
@@ -15550,7 +15579,7 @@ typedef char OmdDrawRecordCheck[
         "qmtc2.ni $3, $vf6\n\t" \
         "qmtc2.ni $4, $vf7\n\t" \
         "qmtc2.ni $5, $vf8\n\t" \
-        OP_MD_LOAD_SHADING_ASM(%6) \
+        OP_MD_LOAD_SHADING_ASM(%5) \
         "vitof0.xyzw $vf5, $vf5\n\t" \
         "vitof0.xyzw $vf6, $vf6\n\t" \
         "vitof0.xyzw $vf7, $vf7\n\t" \
@@ -15633,7 +15662,7 @@ typedef char OmdDrawRecordCheck[
         "sw $2, 0x240($5)\n\t" \
         "lw $3, 0x8($2)\n\t" \
         "mflo $6\n\t" \
-        "lw $7, %7(%2)\n\t" \
+        "lw $7, %6(%2)\n\t" \
         "add $7, $7, $6\n\t" \
         "sw $15, 0x8($2)\n\t" \
         "addiu $2, $2, 0x10\n\t" \
@@ -15660,7 +15689,7 @@ typedef char OmdDrawRecordCheck[
         "daddu $2, $14, $0\n\t" \
         "lhu $3, " OP_MD_SPR(packetBytes) "(%2)\n\t" \
         "addi $7, %2, 0x240\n\t" \
-        "lw $5, %7(%2)\n\t" \
+        "lw $5, %6(%2)\n\t" \
         "8:\n\t" \
         "addi $2, $2, -0x1\n\t" \
         "lw $6, 0x0($7)\n\t" \
@@ -15682,13 +15711,13 @@ typedef char OmdDrawRecordCheck[
         "lhu $6, " OP_MD_SPR(packetQwords) "(%2)\n\t" \
         "multu $6, $14\n\t" \
         "sw $4, 0x80($2)\n\t" \
-        "lw $5, %7(%2)\n\t" \
+        "lw $5, %6(%2)\n\t" \
         "sw $5, 0x10($2)\n\t" \
         "mflo $6\n\t" \
         "sw $6, 0x20($2)\n\t" \
         "sll $6, $6, 4\n\t" \
         "add $6, $6, $5\n\t" \
-        "sw $6, %7(%2)\n\t" \
+        "sw $6, %6(%2)\n\t" \
         "addiu $4, $0, 0x100\n\t" \
         "sw $4, 0x0($2)\n\t" \
         "lui $2, 0x1000\n\t" \
@@ -15706,13 +15735,13 @@ typedef char OmdDrawRecordCheck[
         "addi $13, $13, 0x1\n\t" \
         "99:\n\t" \
         ".set reorder\n\t" \
-        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
+        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), OP_MD_DRAW_OFFSETS \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
 /* INLINE_ASM: op_md_prim_ot textured quad OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
-#define OP_MD_DRAW_OT_QUAD_TEX(prim, count, spr, vtx_buf, norm_buf) \
+#define OP_MD_DRAW_OT_QUAD_TEX(prim, count, spr, vtx_buf) \
     { \
         __asm__ volatile(OP_MD_SAVE_S012_ASM(%0, %1) : : "r"(spr), "i"(offsetof(ModelRenderScratch, savedS2)) : "memory"); \
         __asm__ volatile( \
@@ -15824,7 +15853,7 @@ typedef char OmdDrawRecordCheck[
         "qmtc2.ni $3, $vf6\n\t" \
         "qmtc2.ni $4, $vf7\n\t" \
         "qmtc2.ni $5, $vf8\n\t" \
-        OP_MD_LOAD_SHADING_ASM(%6) \
+        OP_MD_LOAD_SHADING_ASM(%5) \
         "vitof0.xyzw $vf5, $vf5\n\t" \
         "vitof0.xyzw $vf6, $vf6\n\t" \
         "vitof0.xyzw $vf7, $vf7\n\t" \
@@ -15853,7 +15882,7 @@ typedef char OmdDrawRecordCheck[
         "sqc2 $vf2, 0x90($15)\n\t" \
         "sqc2 $vf3, 0xC0($15)\n\t" \
         "sqc2 $vf4, 0xF0($15)\n\t" \
-        "lq $6, %6+16(%2)\n\t" \
+        "lq $6, %5+16(%2)\n\t" \
         OP_MD_LOAD_QUAD_UV \
         "and $2, $2, $10\n\t" \
         "and $3, $3, $10\n\t" \
@@ -15951,7 +15980,7 @@ typedef char OmdDrawRecordCheck[
         "sw $2, 0x240($5)\n\t" \
         "lw $3, 0x8($2)\n\t" \
         "mflo $6\n\t" \
-        "lw $7, %7(%2)\n\t" \
+        "lw $7, %6(%2)\n\t" \
         "add $7, $7, $6\n\t" \
         "sw $15, 0x8($2)\n\t" \
         "addiu $2, $2, 0x10\n\t" \
@@ -15978,7 +16007,7 @@ typedef char OmdDrawRecordCheck[
         "daddu $2, $14, $0\n\t" \
         "lhu $3, " OP_MD_SPR(packetBytes) "(%2)\n\t" \
         "addi $7, %2, 0x240\n\t" \
-        "lw $5, %7(%2)\n\t" \
+        "lw $5, %6(%2)\n\t" \
         "8:\n\t" \
         "addi $2, $2, -0x1\n\t" \
         "lw $6, 0x0($7)\n\t" \
@@ -16000,13 +16029,13 @@ typedef char OmdDrawRecordCheck[
         "lhu $6, " OP_MD_SPR(packetQwords) "(%2)\n\t" \
         "multu $6, $14\n\t" \
         "sw $4, 0x80($2)\n\t" \
-        "lw $5, %7(%2)\n\t" \
+        "lw $5, %6(%2)\n\t" \
         "sw $5, 0x10($2)\n\t" \
         "mflo $6\n\t" \
         "sw $6, 0x20($2)\n\t" \
         "sll $6, $6, 4\n\t" \
         "add $6, $6, $5\n\t" \
-        "sw $6, %7(%2)\n\t" \
+        "sw $6, %6(%2)\n\t" \
         "addiu $4, $0, 0x100\n\t" \
         "sw $4, 0x0($2)\n\t" \
         "lui $2, 0x1000\n\t" \
@@ -16024,7 +16053,7 @@ typedef char OmdDrawRecordCheck[
         "addi $13, $13, 0x1\n\t" \
         "99:\n\t" \
         ".set reorder\n\t" \
-        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
+        : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), OP_MD_DRAW_OFFSETS \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
@@ -16287,7 +16316,7 @@ typedef char OmdDrawRecordCheck[
         "99:\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
 /* INLINE_ASM: op_md_prim_ot lit textured triangle OT-linked loop.
@@ -16583,7 +16612,7 @@ typedef char OmdDrawRecordCheck[
         "99:\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
 /* INLINE_ASM: op_md_prim_ot lit untextured quad OT-linked loop.
@@ -16872,7 +16901,7 @@ typedef char OmdDrawRecordCheck[
         "99:\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
 /* INLINE_ASM: op_md_prim_ot lit textured quad OT-linked loop.
@@ -17205,7 +17234,7 @@ typedef char OmdDrawRecordCheck[
         "99:\n\t" \
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) : "r"(spr), "r"(vtx_buf), "r"(norm_buf), OP_MD_DRAW_OFFSETS \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
 /* --- op_md_path3 (direct-GIF lit/unlit/env model renderer) --- */
