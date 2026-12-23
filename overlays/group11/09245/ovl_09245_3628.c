@@ -585,7 +585,7 @@ retry:
         func_01B05A08(&st.s10.u10.m22);
         if (st.s10.u10.m22.ret != 0) {
             ctx->state = 30;
-            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -624,7 +624,7 @@ retry:
         func_01B05A08(&st.s20.u40.m32);
         if (st.s20.u40.m32.ret != 0) {
             ctx->state = 10000;
-            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

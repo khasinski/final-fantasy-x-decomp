@@ -102,7 +102,7 @@ loop_1:
         func_01B06508((Args *)&frame[0]);
         if (frame[1].i != 0) {
             state->state = 0xA;
-            goto loop_1; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto loop_1; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0xA: {
@@ -133,7 +133,7 @@ loop_1:
         func_01B06508((Args *)&frame[4]);
         if (frame[5].i != 0) {
             state->state = 0x14;
-            goto loop_1; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto loop_1; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x14:
@@ -388,7 +388,7 @@ loop_1:
         func_01B06508((Args *)&frame[8]);
         if (frame[9].i != 0) {
             state->state = 0x1E;
-            goto loop_1; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto loop_1; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x1E: {
@@ -429,7 +429,7 @@ loop_1:
         func_01B06508((Args *)&frame[20]);
         if (frame[21].i != 0) {
             state->state = 0x2710;
-            goto loop_1; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto loop_1; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x2710:

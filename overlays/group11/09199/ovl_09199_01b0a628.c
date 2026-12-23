@@ -42,7 +42,7 @@ loop:
         func_01B115E0(m0);
         if (m0[1] != 0) {
             s0->state = 20;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20:
@@ -70,7 +70,7 @@ loop:
         func_01B115E0(m1);
         if (m1[1] != 0) {
             s0->state = 40;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 40:

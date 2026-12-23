@@ -412,7 +412,7 @@ again:
                 f->multiplier = 1.17f;
             }
             work->state = 50;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 50: /* Final flash/impact burst and tear-down of all eight orbit part objects. */
@@ -522,7 +522,7 @@ again:
                 p6_117e8(p42f0);
             }
             work->state = 10000;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

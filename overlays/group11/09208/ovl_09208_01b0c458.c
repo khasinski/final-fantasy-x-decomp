@@ -46,7 +46,7 @@ retry:
             func_01B137F8(&m0);
             if (m0.val != 0) {
                 o->state = 20;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 20: {
@@ -72,7 +72,7 @@ retry:
             func_01B137F8(&m1);
             if (m1.val != 0) {
                 o->state = 40;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 40: {

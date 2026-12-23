@@ -106,7 +106,7 @@ loop:
                 }
             }
             *(s32 *)(s + 0x4AC) = 10000;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

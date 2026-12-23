@@ -65,7 +65,7 @@ again:
         ego_se_init(&D_01B02C60, &D_01B00758, &D_01B00530, &D_01B00840, D_01B00370, 0);
         ego_se_start(&D_01B02C60, 0);
         st->state = 30;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 30:
         set_chr_color(&D_01B007A0, 1.0f, 0.4f, 0.4f, 15);
         st->timer = 0;

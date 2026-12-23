@@ -503,7 +503,7 @@ top:
     case 15:
         if (call_4890(D_01B00F90) != 0) {
             ctx->state = 10000;
-            goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

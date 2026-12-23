@@ -500,7 +500,7 @@ dispatch:
         D_01B0B9D8.state = 0xA;
         object->state = 0xAU;
         object->stateFrames = 0;
-        goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 0xA:
         frame = object->stateFrames;
@@ -653,7 +653,7 @@ dispatch:
             }
             func_01B1BF88(&message->particle);
             object->state = 0x14U;
-            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x14:
@@ -712,7 +712,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x49) {
             object->state = 0x1EU;
-            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x1E:
@@ -814,7 +814,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0xF) {
             object->state = 0x28U;
-            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x28: {
@@ -881,7 +881,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x78) {
             object->state = 0x32U;
-            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x32:
@@ -992,7 +992,7 @@ dispatch:
             m88 = particleTransform4;
             func_01B19000(&m88);
             object->state = 0x3CU;
-            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         frame = object->stateFrames;
         break;
@@ -1076,7 +1076,7 @@ dispatch:
                 sceVu0CopyVector(source7240->position, saved);
             }
             object->state = 0x46U;
-            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x46:
@@ -1163,7 +1163,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x32) {
             object->state = 0x2710U;
-            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x2710:

@@ -394,7 +394,7 @@ retry:
         D_01B09DC0.state = 10;
         s7->state = 10;
         s7->w2C = 0;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 10:
         if (s7->w2C >= 15) {
@@ -517,7 +517,7 @@ retry:
             }
             func_01B19D70(&m->animation);
             s7->state = 20;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20:
@@ -564,7 +564,7 @@ retry:
     case 24:
         if (s7->w2C >= 73) {
             s7->state = 30;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 30:
@@ -664,7 +664,7 @@ retry:
     case 33:
         if (s7->w2C >= 15) {
             s7->state = 40;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 40: {
@@ -715,7 +715,7 @@ retry:
     case 44:
         if (s7->w2C >= 120) {
             s7->state = 50;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 50:
@@ -834,7 +834,7 @@ retry:
             m98 = p7cf0;
             func_01B16DE8(&m98);
             s7->state = 60;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 60:
@@ -916,7 +916,7 @@ retry:
     case 64:
         if (s7->w2C >= 58) {
             s7->state = 70;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 70:
@@ -982,7 +982,7 @@ retry:
     case 73:
         if (s7->w2C >= 90) {
             s7->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000: {

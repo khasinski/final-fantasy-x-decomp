@@ -240,7 +240,7 @@ again:
     switch (w->state) {
     case 0:
         w->state = 100;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 100:
         call_func_01B14778(D_01B026C0, D_01B00B20, D_01B00DE0, &D_01B00860, D_01B00734, 0);
@@ -273,7 +273,7 @@ again:
         }
         w->time = 0.0f;
         w->state = 90;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 90:
         call_func_01B0F5A0(&w->nF30, D_01B00B20);

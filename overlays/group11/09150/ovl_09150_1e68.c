@@ -220,7 +220,7 @@ again:
         /* fall through */
     case 10:
         s->state = 40;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 40:
         start_particles(&D_01B01460[0], D_01B00B08, &D_01B008C0, D_01B0DBFC, D_01B0DBD0, 2);
         s->frame = 0;
@@ -262,7 +262,7 @@ again:
                 MsSetChrVisible(s->hidden[k], 0);
         }
         s->state = 20;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 20: {
         VectorNode_09150_1e68 *scale = &D_01B012B0[1];
         PositionNode_09150_1e68 *position = &D_01B01270;
@@ -286,7 +286,7 @@ again:
     case 21:
         if (s->frame >= 122) {
             s->state = 30;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 30:
@@ -307,7 +307,7 @@ again:
         if (s->frame >= 90) {
             MsSetDamage(D_01B00710, -5, 0);
             s->state = 50;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 50:
@@ -332,7 +332,7 @@ again:
                 D_01B011B0.targetAmbient[3] = 1;
         restore_light(&D_01B011B0, 0, 0.05f, 1);
         s->state = 10000;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:
         call_EgoListItm_unlink(u->node);
         break;
