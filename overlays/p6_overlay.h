@@ -72,7 +72,7 @@ typedef struct EgoStdMat {
 typedef struct EgoStdMatInit {
     EgoStdMat *obj;
     EgoNode *ringParent;
-    struct EgoStdMat *parent;
+    EgoStdMat *parent;
     EgoVec *n0;
     EgoIVec *n1;
     EgoVec *n2;

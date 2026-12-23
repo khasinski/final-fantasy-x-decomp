@@ -185,9 +185,7 @@ void pppKeOfsMatXYZ(ScriptWork *base, PropertyEvent *event, T6_PrEnt *ctx)
     Vec4 transformed;
     Vec4 *matrix = base->m10;
     s32 *slots = PROPERTY_SLOTS(ctx);
-    s32 scaleOffset = slots[2] + sizeof(ScriptWork);
-    s32 workOffset = slots[0] + sizeof(ScriptWork);
-    s32 angleOffset = slots[1] + sizeof(ScriptWork);
+    s32 *angle;
     Vec4 *scale;
     KeOfsPtWork *work;
     Vec4 *row;
@@ -197,10 +195,10 @@ void pppKeOfsMatXYZ(ScriptWork *base, PropertyEvent *event, T6_PrEnt *ctx)
     Vec4 *sum;
     Vec4 *center;
 
-    scale = (Vec4 *)((char *)base + scaleOffset);
-    work = (KeOfsPtWork *)((char *)base + workOffset);
-    __asm__("" : "+r"(angleOffset) : "r"(scale), "r"(work)); /* DEBT(ORDER): finish resolving the pivot first. */
-    pppGetRotMatrixXYZ(matrix, (s32 *)((char *)base + angleOffset));
+    work = (KeOfsPtWork *)((char *)(base + 1) + slots[0]);
+    angle = (s32 *)((char *)(base + 1) + slots[1]);
+    scale = (Vec4 *)((char *)(base + 1) + slots[2]);
+    pppGetRotMatrixXYZ(matrix, angle);
     VU0_SCALE_XYZ_BITS_INPLACE(matrix, scale->x);
 
     row = &matrix[1];

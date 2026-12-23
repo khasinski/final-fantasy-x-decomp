@@ -80,6 +80,7 @@ def strip(text):
 
 DECL = re.compile(r"^([| `-]*)(TypedefDecl|FunctionDecl|CompoundStmt|BlockExpr) 0x[0-9a-f]+ (?:(?:parent|prev) 0x[0-9a-f]+ )*<([^>]*(?:<[^>]*>[^>]*)*)> ?(.*)$")
 SPOT = re.compile(r"([^\s:<>,]+\.(?:c|h|inc)):(\d+):\d+|\bline:(\d+):\d+")
+NEWLIB = ["-I" + os.path.join("src/sdk/newlib", d) for d in ("compiler", "libc/include", "libm/common")] + ["-D__IEEE_LITTLE_ENDIAN"]
 KINDS = {"[-Wimplicit-function-declaration": "implicit", "[-Wreturn-type": "result", "[-Wreturn-mismatch": "result",
          "[-Wuninitialized": "unset", "[-Wsometimes-uninitialized": "unset"}
 CLASS = {"void": "void", "float": "float", "double": "double", "...": "..."}
@@ -151,7 +152,7 @@ def check_calls(units, paths, cwd, listed):
              "-Xclang", "-ast-dump"] + [w.replace("[", "", 1) for w in KINDS]
 
     def run(unit):
-        p = subprocess.run(flags + [unit], capture_output=True, text=True, errors="replace", cwd=cwd)
+        p = subprocess.run(flags + (NEWLIB if unit.startswith("src/sdk/newlib/") else []) + [unit], capture_output=True, text=True, errors="replace", cwd=cwd)
         return (p.stderr,) + declarations(p.stdout)
 
     found, functions, typedefs = {}, set(), {}
@@ -231,7 +232,7 @@ def main():
         def check(job):
             unit, triple = job
             cmd = ["clang", "--target=" + triple, "-fsyntax-only", "-std=gnu89", "-fsigned-char", "-ffreestanding",
-                   "-ferror-limit=0", "-Wno-everything", "-Iinclude", "-Ioverlays", unit]
+                   "-ferror-limit=0", "-Wno-everything", "-Iinclude", "-Ioverlays", unit] + (NEWLIB if unit.startswith("src/sdk/newlib/") else [])
             err = subprocess.run(cmd, capture_output=True, text=True, cwd=tmp).stderr
             return re.findall(r"^([^\s:]+:\d+):\d+: (?:fatal )?error: (.*)$", err, re.M)
 

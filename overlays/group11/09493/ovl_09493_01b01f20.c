@@ -79,7 +79,7 @@ struct Chr;
 extern float effect_target_get_height(s32);
 extern float effect_target_get_width(s32);
 extern void effect_target_get_root_mtx(s32, float *);
-extern s32 effect_target_can_move(s32, s32);
+extern s32 effect_target_can_move(s32);
 extern void effect_target_set_org_mtx(s32, float *);
 extern u8 *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(u8 *);
@@ -152,15 +152,11 @@ void energy_rain_explosion_start(void) {
 
     item = work->items;
     for (i = 0; i < D_01B00880.count; i++, item++) {
-        /* DEBT(REG): Keep duration in a1 for the frame counters. */
-        register s32 dur __asm__("$5");
         effect_target_get_root_mtx(i, item->mat40);
         MMI_COPY_VEC_A3(item->vA0, item->v70);
         effect_target_set_org_mtx(i, item->mat40);
-        dur = func_002EFD78() % 6 + 45;
-        item->unkD0 = dur;
-        item->unkD4 = dur;
-        item->unkDC = effect_target_can_move(i, dur);
+        item->unkD0 = item->unkD4 = func_002EFD78() % 6 + 45;
+        item->unkDC = effect_target_can_move(i);
         if (item->unkDC == 1) {
             float a, b;
             vec3_dir_to_pitch_yaw(ang90, item->vA0, work->vecFC0);

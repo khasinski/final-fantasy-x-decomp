@@ -662,20 +662,13 @@ void MsSetSavePlyJoin(int id, int join)
             int not_in;
             p = MsGetSaveInParty(0);
             not_in = 1;
-            {
-                c = p[0];
-                i = 0;
-                goto chk_in; /* DEBT(GOTO): preserve ee-gcc CFG */
-                do {
-                    if (++i >= 0x14) {
-                        goto not_found; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                    c = p[i];
-chk_in:;
-                } while (c != id);
+            for (i = 0; i < 0x14; i++) {
+                c = p[i];
+                if (c == id) {
+                    not_in = 0;
+                    break;
+                }
             }
-            not_in = 0;
-not_found:;
             if (not_in != 0) {
                 int cnt;
                 p = MsGetSaveOutParty(&cnt);
@@ -1396,32 +1389,36 @@ int MsGetSaveCommandMenuPanel(int cmd) {
 int MsSetSaveCommandMenuPanel(int cmd, int enabled)
 {
     int result = 0;
+
     if ((cmd >> 12) == 3) {
         SaveCommandPanel *p = MsGetSaveMenuPanel();
-        int i, clear;
+        int i;
         int mask;
+        int clear;
+
         if (cmd < 0x3060) {
             cmd &= 0xfff;
             i = cmd / 16;
             cmd &= 15;
             mask = 1 << cmd;
             clear = mask ^ 0xffff;
-            result = 0;
-            if (enabled) result = mask;
+            if (enabled) {
+                result = mask;
+            }
             p->characterBits[i] = (p->characterBits[i] & clear) | result;
         } else {
-            register int m2 __asm__("$4"); /* DEBT(REG): keep the shared command mask in a0 while result may be cleared. */
             cmd -= 0x3060;
             cmd &= 0xfff;
             i = cmd / 16;
             cmd &= 15;
-            m2 = 1 << cmd;
-            result = m2;
-            /* DEBT(FAKE): empty asm barrier prevents folding the conditional zero into movn. */
-            __asm__("" : "+r"(result));
-            if (!enabled) result = 0;
-            clear = m2 ^ 0xffff;
-            if (i < 10) p->sharedBits[i] = (p->sharedBits[i] & clear) | result;
+            mask = 1 << cmd;
+            clear = mask ^ 0xffff;
+            if (enabled) {
+                result = mask;
+            }
+            if (i < 10) {
+                p->sharedBits[i] = (p->sharedBits[i] & clear) | result;
+            }
         }
     }
     return result;

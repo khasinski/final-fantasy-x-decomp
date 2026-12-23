@@ -9,10 +9,10 @@
     "functions": 1,
     "discovered_code_bytes": 104,
     "syms": {
-      "D_01B00B80": "0x01B008D0",
       "razzia_sandy_anim_task": "0x01B03E58",
       "EgoTask_init": "0x01B108C0",
-      "EgoTaskTag_push_back": "0x01B10CC8"
+      "EgoTaskTag_push_back": "0x01B10CC8",
+      "D_01B008D0": "0x01B008D0"
     }
   },
   {
@@ -42,15 +42,15 @@
     "discovered_code_bytes": 392,
     "syms": {
       "razzia_lance_trail_task": "0x01B04470",
-      "g_sym_06c0": "0x01B006C0",
-      "g_sym_08d0": "0x01B008D0",
-      "g_sym_08e8": "0x01B008E8",
-      "g_val_0500": "0x01B00500",
       "EgoTask_init": "0x01B108C0",
       "EgoTaskTag_push_back": "0x01B10CC8",
-      "func_01B0B7B0": "0x01B0B7B0",
-      "func_01B0BC80": "0x01B0BC80",
-      "func_01B0C938": "0x01B0C938"
+      "D_01B00500": "0x01B00500",
+      "D_01B006C0": "0x01B006C0",
+      "D_01B008D0": "0x01B008D0",
+      "D_01B008E8": "0x01B008E8",
+      "EgoVec_init": "0x01B0B7B0",
+      "EgoIVec_init": "0x01B0BC80",
+      "EgoStdMat_init": "0x01B0C938"
     }
   },
   {
@@ -79,20 +79,20 @@
     "discovered_code_bytes": 560,
     "functions": 1,
     "syms": {
-      "g_sym_0908": "0x01B00908",
-      "g_sym_1cb0": "0x01B11CB0",
-      "g_ptr_1cdc": "0x01B11CDC",
-      "func_01B0F910": "0x01B0F910",
-      "func_01B0F8A0": "0x01B0F8A0",
       "EgoNdPart_free": "0x01B0FA68",
-      "func_01B0F960": "0x01B0F960",
-      "func_01B0CA30": "0x01B0CA30",
-      "func_01B0C988": "0x01B0C988",
-      "func_01B0B8F8": "0x01B0B8F8",
-      "func_01B0B800": "0x01B0B800",
-      "func_01B0BD78": "0x01B0BD78",
-      "func_01B0BCD0": "0x01B0BCD0",
-      "EgoListItm_unlink": "0x01B10968"
+      "EgoListItm_unlink": "0x01B10968",
+      "D_01B00908": "0x01B00908",
+      "D_01B11CB0": "0x01B11CB0",
+      "D_01B11CDC": "0x01B11CDC",
+      "EgoNdPart_init": "0x01B0F910",
+      "EgoNdPart_start_color_fade": "0x01B0F8A0",
+      "EgoNdPart_stop": "0x01B0F960",
+      "EgoStdMat_detach": "0x01B0CA30",
+      "EgoStdMat_free": "0x01B0C988",
+      "EgoVec_detach": "0x01B0B8F8",
+      "EgoVec_free": "0x01B0B800",
+      "EgoIVec_detach": "0x01B0BD78",
+      "EgoIVec_free": "0x01B0BCD0"
     }
   },
   {
@@ -105,9 +105,11 @@
     "discovered_code_bytes": 264,
     "functions": 1,
     "syms": {
-      "g_ptr_1cdc": "0x01B11CDC",
-      "func_01B0F910": "0x01B0F910",
-      "EgoListItm_unlink": "0x01B10968"
+      "EgoListItm_unlink": "0x01B10968",
+      "D_01B00908": "0x01B00908",
+      "D_01B11CB0": "0x01B11CB0",
+      "D_01B11CDC": "0x01B11CDC",
+      "EgoNdPart_init": "0x01B0F910"
     }
   },
   {
@@ -120,12 +122,12 @@
     "discovered_code_bytes": 592,
     "functions": 1,
     "syms": {
-      "g_sym_0908": "0x01B00908",
-      "g_sym_1cb0": "0x01B11CB0",
-      "g_ptr_1cdc": "0x01B11CDC",
-      "func_01B0F910": "0x01B0F910",
-      "func_01B0F830": "0x01B0F830",
-      "EgoListItm_unlink": "0x01B10968"
+      "EgoListItm_unlink": "0x01B10968",
+      "D_01B00908": "0x01B00908",
+      "D_01B11CB0": "0x01B11CB0",
+      "D_01B11CDC": "0x01B11CDC",
+      "EgoNdPart_init": "0x01B0F910",
+      "EgoNdPart_set_delay": "0x01B0F830"
     }
   },
   {
@@ -138,18 +140,18 @@
     "discovered_code_bytes": 652,
     "functions": 1,
     "syms": {
-      "g_ptr_0500": "0x01B00500",
-      "g_ptr_0508": "0x01B00508",
-      "g_byte_0518": "0x01B00518",
-      "g_sym_06c0": "0x01B006C0",
-      "g_sym_08e8": "0x01B008E8",
-      "g_sym_0908": "0x01B00908",
-      "g_sym_1cb0": "0x01B11CB0",
-      "g_ptr_1cdc": "0x01B11CDC",
-      "func_01B0F0A0": "0x01B0F0A0",
-      "func_01B0F068": "0x01B0F068",
-      "func_01B0F910": "0x01B0F910",
-      "EgoListItm_unlink": "0x01B10968"
+      "EgoListItm_unlink": "0x01B10968",
+      "D_01B00500": "0x01B00500",
+      "D_01B00508": "0x01B00508",
+      "D_01B00518": "0x01B00518",
+      "D_01B006C0": "0x01B006C0",
+      "D_01B008E8": "0x01B008E8",
+      "D_01B00908": "0x01B00908",
+      "D_01B11CB0": "0x01B11CB0",
+      "D_01B11CDC": "0x01B11CDC",
+      "EgoSe_init": "0x01B0F0A0",
+      "EgoSe_start": "0x01B0F068",
+      "EgoNdPart_init": "0x01B0F910"
     }
   },
   {
@@ -162,13 +164,14 @@
     "discovered_code_bytes": 524,
     "functions": 1,
     "syms": {
-      "g_sym_08e8": "0x01B008E8",
-      "g_ptr_0500": "0x01B00500",
-      "func_01B0B7B0": "0x01B0B7B0",
-      "func_01B079A0": "0x01B079A0",
-      "func_01B0F0A0": "0x01B0F0A0",
-      "func_01B0F068": "0x01B0F068",
-      "EgoListItm_unlink": "0x01B10968"
+      "EgoListItm_unlink": "0x01B10968",
+      "D_01B00500": "0x01B00500",
+      "D_01B006C0": "0x01B006C0",
+      "D_01B008E8": "0x01B008E8",
+      "EgoVec_init": "0x01B0B7B0",
+      "EgoSe_init": "0x01B0F0A0",
+      "EgoSe_start": "0x01B0F068",
+      "EgoChr_get_pos": "0x01B079A0"
     }
   },
   {
@@ -183,12 +186,12 @@
     "syms": {
       "razzia_slash_ring_task": "0x01B04D68",
       "EgoTask_init": "0x01B108C0",
-      "g_sym_08d0": "0x01B008D0",
       "EgoTaskTag_push_back": "0x01B10CC8",
-      "g_sym_08e8": "0x01B008E8",
-      "func_01B0B7B0": "0x01B0B7B0",
-      "func_01B0BC80": "0x01B0BC80",
-      "func_01B0C938": "0x01B0C938"
+      "D_01B008D0": "0x01B008D0",
+      "D_01B008E8": "0x01B008E8",
+      "EgoVec_init": "0x01B0B7B0",
+      "EgoIVec_init": "0x01B0BC80",
+      "EgoStdMat_init": "0x01B0C938"
     }
   },
   {
@@ -203,16 +206,16 @@
     "syms": {
       "razzia_target_hit_task": "0x01B05478",
       "EgoTask_init": "0x01B108C0",
-      "g_sym_08d0": "0x01B008D0",
       "EgoTaskTag_push_back": "0x01B10CC8",
-      "g_sym_08e8": "0x01B008E8",
-      "func_01B0B7B0": "0x01B0B7B0",
-      "func_01B07AB8": "0x01B07AB8",
-      "func_01B0BC80": "0x01B0BC80",
-      "func_01B07CE8": "0x01B07CE8",
-      "func_01B07498": "0x01B07498",
-      "g_sym_06c0": "0x01B006C0",
-      "func_01B0C938": "0x01B0C938"
+      "D_01B006C0": "0x01B006C0",
+      "D_01B008D0": "0x01B008D0",
+      "D_01B008E8": "0x01B008E8",
+      "EgoVec_init": "0x01B0B7B0",
+      "EgoIVec_init": "0x01B0BC80",
+      "EgoStdMat_init": "0x01B0C938",
+      "EgoChr_get_optpos17_grounded": "0x01B07AB8",
+      "EgoChr_get_clamped_width": "0x01B07498",
+      "EgoChr_get_yaw16": "0x01B07CE8"
     }
   },
   {
@@ -227,12 +230,12 @@
     "syms": {
       "razzia_lance_aura_task": "0x01B040D0",
       "EgoTask_init": "0x01B108C0",
-      "g_sym_08d0": "0x01B008D0",
       "EgoTaskTag_push_back": "0x01B10CC8",
-      "g_sym_08e8": "0x01B008E8",
-      "func_01B0B7B0": "0x01B0B7B0",
-      "func_01B0BC80": "0x01B0BC80",
-      "func_01B0C938": "0x01B0C938"
+      "D_01B008D0": "0x01B008D0",
+      "D_01B008E8": "0x01B008E8",
+      "EgoVec_init": "0x01B0B7B0",
+      "EgoIVec_init": "0x01B0BC80",
+      "EgoStdMat_init": "0x01B0C938"
     }
   },
   {
@@ -262,21 +265,21 @@
       "razzia_slash_arc_start": "0x01B05200",
       "razzia_target_hit_start": "0x01B05708",
       "EgoTgts_init": "0x01B067A8",
-      "func_01B07460": "0x01B07460",
-      "func_01B079A0": "0x01B079A0",
-      "func_01B07AB8": "0x01B07AB8",
-      "func_01B07CE8": "0x01B07CE8",
-      "func_01B07D58": "0x01B07D58",
-      "func_01B0AAF8": "0x01B0AAF8",
       "EgoBgVal_start_fade": "0x01B0AC28",
       "EgoBgVal_start_fade_with_threshold": "0x01B0AD08",
-      "func_01B0B7B0": "0x01B0B7B0",
-      "func_01B0BC80": "0x01B0BC80",
-      "func_01B0C938": "0x01B0C938",
-      "func_01B0E1F0": "0x01B0E1F0",
-      "func_01B0F068": "0x01B0F068",
-      "func_01B0F0A0": "0x01B0F0A0",
-      "EgoListItm_unlink": "0x01B10968"
+      "EgoListItm_unlink": "0x01B10968",
+      "EgoVec_init": "0x01B0B7B0",
+      "EgoIVec_init": "0x01B0BC80",
+      "EgoStdMat_init": "0x01B0C938",
+      "EgoSe_init": "0x01B0F0A0",
+      "EgoSe_start": "0x01B0F068",
+      "EgoChr_get_pos": "0x01B079A0",
+      "EgoChr_get_optpos17_grounded": "0x01B07AB8",
+      "EgoChr_get_scale": "0x01B07460",
+      "EgoBoneMat_init": "0x01B0E1F0",
+      "EgoChr_get_yaw16": "0x01B07CE8",
+      "EgoChr_init": "0x01B07D58",
+      "EgoBgVal_init": "0x01B0AAF8"
     }
   },
   {
@@ -293,9 +296,9 @@
       "D_01B008E8": "0x01B008E8",
       "razzia_slash_arc_task": "0x01B04FB0",
       "EgoMovMat_init": "0x01B06338",
-      "func_01B0B7B0": "0x01B0B7B0",
       "EgoTask_init": "0x01B108C0",
-      "EgoTaskTag_push_back": "0x01B10CC8"
+      "EgoTaskTag_push_back": "0x01B10CC8",
+      "EgoVec_init": "0x01B0B7B0"
     }
   },
   {
@@ -305,9 +308,9 @@
     "discovered_code_bytes": 668,
     "functions": 1,
     "src": "ovl_09556_update_basis.c",
-    "syms": {},
     "text_end": "0x01B06704",
-    "text_start": "0x01B06468"
+    "text_start": "0x01B06468",
+    "syms": {}
   },
   {
     "src": "ovl_09556_01b04470.c",

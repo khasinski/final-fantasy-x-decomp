@@ -57,21 +57,15 @@ void Sg_PLightSetPos(s32 idx, s32 mask, float x, float y, float z)
     }
 }
 
-void Sg_PLightSetColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void Sg_PLightSetColor(s32 idx, s32 r, s32 g, s32 b)
 {
-    SgPointLight *entry;
-    s32 outside;
+    SgPointLight *e = &g_SgPLightList[idx];
 
-    /* DEBT(ORDER): resolve entry before reading the independent limit. */
-    entry = &g_SgPLightList[arg0];
-    outside = g_SgPLightCount < arg0;
-    if (outside == 0)
-    {
-        entry->color[0] = (float) ((float) arg1 / 255.0f);
-        entry->color[1] = (float) ((float) arg2 / 255.0f);
-        entry->color[2] = (float) ((float) arg3 / 255.0f);
+    if (g_SgPLightCount >= idx) {
+        e->color[0] = r / 255.0f;
+        e->color[1] = g / 255.0f;
+        e->color[2] = b / 255.0f;
     }
-    return;
 }
 
 void Sg_PLightGetPos(s32 idx, float *x, float *y, float *z)

@@ -53,16 +53,27 @@ The link order of the resident executable (`SCES_504.90`) is defined in `config/
 
 | Directory | Units | Description |
 |---|---:|---|
-| `libgraph/` | 1 | `sceGs*` |
+| `libgraph/` | 2 | `sceGs*`; `sceGsSetDefTexEnv` is linked apart, between newlib and libgcc |
 | `libdma/` | 1 | `sceDma*` |
 | `libpad/` | 1 | `scePad*` |
 | `libmc/` | 1 | `sceMc*` |
 | `libcdvd/` | 1 | `sceCd*` |
 | `libipu/` | 1 | `sceIpu*` |
-| `newlib/libm/` | 4 | `fdlibm` single/double precision math routines |
-| `libgcc/` | 2 | `fp_bit.c` (`fp-bit`/`dp-bit` soft-float) and `libgcc_2E9828.c` (64-bit integer/float helpers) |
-| `newlib/libc/` | 9 | Standard C library (`vfprintf.c`, `_dtoa_r`, `malloc`, string and stdio routines) |
+| `newlib/libm/` | 51 | Original newlib source: `fdlibm` single and double precision |
+| `libgcc/` | 2 | `fp_bit.c` (`fp-bit`/`dp-bit` soft-float) and `libgcc2.c` (constructors, 64-bit integer/float helpers) |
+| `newlib/libc/` | 75 | Original newlib source: stdio, stdlib, reent, ctype, locale, string, and the R5900 assembly |
 | `libkernl/` | 6 | EE kernel syscall stubs, SIF/RPC, file I/O, `tty.c`, `iopreset.c` |
+
+### newlib
+
+[src/sdk/newlib](../src/sdk/newlib/README.md) holds the newlib source of the compiler release, unchanged, under its own
+licences ([COPYING.NEWLIB](../src/sdk/newlib/COPYING.NEWLIB)). Every object of the library is one file, in the order of the original
+archive. All of them, C and assembly, match with one set of flags: `-O2 -G0 -fno-builtin -DMALLOC_ALIGNMENT=16`. The last
+comes from newlib's `configure.host`. `-fno-builtin` follows from the code: `atan2` and others call `fabs` instead of using `abs.d`.
+
+These objects are linked whole, with their own `.rodata` and `.data`. `config/newlib_sections.tsv` lists where these sections go,
+and `configure.py` cuts the same ranges out of the data that splat extracts (`build/cut/`). Five objects have only data:
+`ctype_`, `impure`, `environ`, `s_infconst` and `s_lib_ver` have an empty address range in `config/units.txt`.
 
 ## Unit Naming Conventions
 

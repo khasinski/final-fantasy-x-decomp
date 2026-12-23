@@ -21,6 +21,13 @@ if os.path.exists("config/handwritten.txt"):
     for l in open("config/handwritten.txt"):
         if l.strip() and not l.startswith("#"):
             HANDWRITTEN.add(l.split()[0])
+# a handwritten function also goes to the folder of its present unit: asm/ may have been split with older units
+UNIT_OF = {}
+if HANDWRITTEN and os.path.exists("config/funcs.txt"):
+    units = [(int(f[1], 16), int(f[2], 16), f[0]) for f in (l.split("\t") for l in open("config/units.txt")) if len(f) > 3 and f[0][0] != "#"]
+    for name, address, _ in (l.split() for l in open("config/funcs.txt")):
+        if name in HANDWRITTEN:
+            UNIT_OF[name] = next((u for lo, hi, u in units if lo <= int(address, 16) < hi), None)
 rx = re.compile(r"\$(" + "|".join(R) + r")\b")
 src, dst = sys.argv[1:3]
 if "--prune" in sys.argv and os.path.isdir(dst):
@@ -49,7 +56,8 @@ for root, _, files in os.walk(src):
             open(o, "w").write(text)
         # handwritten functions are also emitted to build/ee_hasm/<unit>/ for INCLUDE_HASM
         if f[:-2] in HANDWRITTEN and os.path.basename(os.path.normpath(dst)) == "ee_asm":
-            h = os.path.join(os.path.dirname(os.path.normpath(dst)), "ee_hasm", rel)
-            os.makedirs(os.path.dirname(h), exist_ok=True)
-            if not os.path.exists(h) or open(h).read() != text:
-                open(h, "w").write(text)
+            for folder in {unit, UNIT_OF.get(f[:-2])} - {None}:
+                h = os.path.join(os.path.dirname(os.path.normpath(dst)), "ee_hasm", folder, f)
+                os.makedirs(os.path.dirname(h), exist_ok=True)
+                if not os.path.exists(h) or open(h).read() != text:
+                    open(h, "w").write(text)

@@ -334,16 +334,13 @@ void AtelDecodeSignal(int id, int level)
     if (!(a->flags34.w & 2)) {
         return;
     }
-    if (a->flags34.w & 4) {
-        goto check_b3; /* DEBT(GOTO): preserve ee-gcc CFG */
+    if (!(a->flags34.w & 4)) {
+        if (!(a->flags34.w & 0x400000)) {
+            if (MsBattleCheck_thunk() != 0) {
+                return;
+            }
+        }
     }
-    if (a->flags34.w & 0x400000) {
-        goto check_b3; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-    if (MsBattleCheck_thunk() != 0) {
-        return;
-    }
-check_b3:
     if (!(a->flags34.w & 8)) {
         return;
     }

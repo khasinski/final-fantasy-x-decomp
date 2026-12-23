@@ -140,7 +140,7 @@ void pppGetRotMatrixZYX(void *dst, s32 *angles)
 /* Script slots 0, 1 and 2 hold translation, Euler angles and scale. */
 #define RESOLVE_TRANSFORM(o, slots, position, angles, scale) { \
     int scaleOffset = (slots)[2] + (int)sizeof(*(o)); \
-    register int positionOffset __asm__("$16") = (slots)[0] + (int)sizeof(*(o)); \
+    int positionOffset = (slots)[0] + (int)sizeof(*(o)); \
     (angles) = (slots)[1] + (int)sizeof(*(o)); \
     (scale) = (Vec4 *)((char *)(o) + scaleOffset); \
     (position) = (ScriptTranslation *)((char *)(o) + positionOffset); \
@@ -152,7 +152,7 @@ static inline void applyScriptTransform(ScriptWork *o, T6_PrEnt *ctx, void (*rot
 {
     ScriptTranslation *position;
     Vec4 *scale;
-    register Vec4 *basis __asm__("$19");
+    Vec4 *basis;
     int *slots;
     int angles;
 

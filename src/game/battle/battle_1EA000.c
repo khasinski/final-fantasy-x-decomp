@@ -309,22 +309,19 @@ int Native_SetActorProperty(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     return MsSetChrStatInfo(id, b, -0xD, a);
 }
 
-void Native_70a7_btlGetMotionData(Actor *ctx, void *unused, ScriptCtx *arg)
+float Native_70a7_btlGetMotionData(Actor *ctx, void *unused, ScriptCtx *arg)
 {
     int a = AtelPopStackInteger(ctx, arg);
     int b = AtelPopStackInteger(ctx, arg);
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    /* DEBT(FAKE): see Native_70ac_ChrGetMotionInfo */
-    if (MsGetChrMotionInfo(Battle_FirstSelectedActor(id, b, 0, 1), a) != 0.0f) {
-    }
+    return MsGetChrMotionInfo(Battle_FirstSelectedActor(id, b, 0, 1), a);
 }
 
-void Native_70ac_ChrGetMotionInfo(Actor *a, int unused, ScriptCtx *ctx) {
+float Native_70ac_ChrGetMotionInfo(Actor *a, int unused, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
-    /* DEBT(FAKE): empty test keeps the call from becoming a tail call; result (float in $f0) is unused */
-    if (MsGetChrMotionInfo(*AtelGetBattleIdAdrs2(a), v) != 0.0f) {
-    }
+
+    return MsGetChrMotionInfo(*AtelGetBattleIdAdrs2(a), v);
 }
 
 s32 Native_70a8_ChrSetMotionInfo(Actor *arg0, AtelOpState *unused1, ScriptCtx *arg2)
@@ -924,7 +921,6 @@ int Native_70ff_btlSetDeltaTarget(Actor *a) {
 }
 
 /* DEBT(CAST): explicit width views follow the existing shared interfaces. */
-/* DEBT(ORDER): store the scalar before clearing the flag to retain the original schedule. */
 s32 Native_7109_btlSetAppear(Actor *actor, AtelOpState *unused, ScriptCtx *script)
 {
     BtlChr *chr;

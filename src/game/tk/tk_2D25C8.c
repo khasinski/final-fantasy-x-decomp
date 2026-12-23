@@ -130,7 +130,6 @@ void TkClearControlerHist(int a, int b, int c)
 {
     W10PadEnt *sample = Pad_GetFrame(a, b, c);
 
-    /* DEBT(ORDER): source order reproduces the original store scheduling. */
     sample->w4 = 0;
     sample->w6 = 0;
     sample->wA = 0;

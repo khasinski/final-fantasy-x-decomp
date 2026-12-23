@@ -220,18 +220,19 @@ int Ch_IsShadowHidden(u8 *chr)
 {
     u8 *p;
     void *ptr;
-    s8 c;
 
     p = (u8 *)TkGetSaveEventAddress();
     ptr = p + 0xD2;
     g_ChrShadowHideFlagPtr = ptr;
     *(void **)0x00100000 = ptr;
-    if (MsBattleCheck() == 0 || (c = (s8)chr[0x192]) == 2) {
-zero:
+    if (MsBattleCheck() == 0) {
         return 0;
     }
-    if (c == 3) {
-        goto zero; /* DEBT(GOTO): preserve ee-gcc CFG */
+    if ((s8)chr[0x192] == 2) {
+        return 0;
+    }
+    if ((s8)chr[0x192] == 3) {
+        return 0;
     }
     return p[0xD2];
 }

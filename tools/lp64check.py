@@ -17,12 +17,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CMD = ["clang", "--target=mips64el-linux-gnuabi64", "-fsyntax-only", "-std=gnu89", "-fsigned-char", "-ferror-limit=0",
        "-Wno-everything", "-Wpointer-to-int-cast", "-Wint-to-pointer-cast", "-Wint-conversion",
        "-Iinclude", "-Ioverlays"]
+NEWLIB = ["-I" + os.path.join("src/sdk/newlib", d) for d in ("compiler", "libc/include", "libm/common")] + ["-D__IEEE_LITTLE_ENDIAN"]
 KIND = (("ptr2int", "-Wpointer-to-int-cast"), ("ptr2int", "-Wvoid-pointer-to-int-cast"),
         ("int2ptr", "-Wint-to-pointer-cast"), ("int2ptr", "-Wint-to-void-pointer-cast"), ("implicit", "-Wint-conversion"))
 
 
 def check(f):
-    p = subprocess.run(CMD + [f], capture_output=True, text=True, cwd=ROOT)
+    p = subprocess.run(CMD + (NEWLIB if f.startswith("src/sdk/newlib/") else []) + [f], capture_output=True, text=True, cwd=ROOT)
     return [m.groups() for m in re.finditer(r"^([^\s:]+):(\d+):(\d+): (?:warning|error|fatal error): (.*)$", p.stderr, re.M)]
 
 

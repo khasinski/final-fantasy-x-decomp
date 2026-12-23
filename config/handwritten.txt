@@ -197,3 +197,15 @@ op_rt_m_yxz cop2,mmi
 opp_anmm_v cop2,mmi
 opp_anmm_vr cop2,mmi
 opu_v_256 cop2,mmi
+func_002EEDA8 sdk newlib memchr.S (src/sdk/newlib/libc/machine/r5900)
+func_002EEE88 sdk newlib memcmp.S (src/sdk/newlib/libc/machine/r5900)
+func_002EEF1C sdk newlib memcpy.S (src/sdk/newlib/libc/machine/r5900)
+func_002EEFCC sdk newlib memmove.S (src/sdk/newlib/libc/machine/r5900)
+func_002EF0D0 sdk newlib memset.S (src/sdk/newlib/libc/machine/r5900)
+func_002F032C sdk newlib strcat.S (src/sdk/newlib/libc/machine/r5900)
+func_002F0458 sdk newlib strchr.S (src/sdk/newlib/libc/machine/r5900)
+func_002F05E8 sdk newlib strcmp.S (src/sdk/newlib/libc/machine/r5900)
+func_002F072C sdk newlib strcpy.S (src/sdk/newlib/libc/machine/r5900)
+func_002F0840 sdk newlib strlen.S (src/sdk/newlib/libc/machine/r5900)
+func_002F0A58 sdk newlib strncmp.S (src/sdk/newlib/libc/machine/r5900)
+func_002F0C10 sdk newlib strncpy.S (src/sdk/newlib/libc/machine/r5900)

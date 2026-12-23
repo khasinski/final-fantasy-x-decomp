@@ -539,9 +539,6 @@ dispatch:
             }
             prepareParticleProgram(&command.particle, &message->particle, particleObject0, particleTransform0, 5);
             func_01B1BF88(&message->particle);
-            /* DEBT(FAKE): The index is dead after the call. A dummy output prevents
-               GCC from merging the program 5 and program 8 call sequences. */
-            __asm__("" : "+m"(command.particle.idx));
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }

@@ -784,7 +784,6 @@ void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, void *v)
 
 void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float f, void *v)
 {
-    /* DEBT(ORDER): sw before swc1 in source, scheduler swaps them */
     chr->slots[i].wD4 = v;
     chr->slots[i].fE8 = f;
 }

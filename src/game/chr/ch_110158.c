@@ -132,7 +132,7 @@ s32 Ch_EnRotHokan(Chr *chr, s32 v)
 void Ch_ResetMotion(Chr *chr)
 {
     chr->vm.h1C = 0;
-    chr->vm.b2A = 0; /* DEBT(ORDER): scheduler needs this order to emit the original sequence */
+    chr->vm.b2A = 0;
     chr->vm.w24 = 1;
 }
 

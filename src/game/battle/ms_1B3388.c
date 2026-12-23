@@ -52,33 +52,24 @@ BattleEncounterGroup *MsBtlListGroup(int a, int n) {
 }
 
 int MsBtlListCDpos(int id, int *group, int *member) {
-    register int base __asm__("$17"); /* DEBT(REG): the running group offset stays in s1 */
     BattleFieldEntry *field = MsBtlListField(id);
     BattleEncounterTable *enc = MsBtlListEncount(id);
     BattleEncounterGroup *grp;
-    int g = *group;
-    int m;
+    int base;
     int i;
 
-    if (g < 0 || g >= enc->groupCount) {
+    if (*group < 0 || *group >= enc->groupCount) {
         *group = 0;
-        g = 0;
     }
-    i = 0;
     base = 0;
-    if (g > 0) {
-        do {
-            base += MsBtlListGroup(id, i)->memberCount;
-            i++;
-        } while (i < *group);
+    for (i = 0; i < *group; i++) {
+        base += MsBtlListGroup(id, i)->memberCount;
     }
     grp = MsBtlListGroup(id, *group);
-    m = *member;
-    if (m < 0 || m >= grp->memberCount) {
+    if (*member < 0 || *member >= grp->memberCount) {
         *member = 0;
-        m = 0;
     }
-    return field->memberBase + base + m;
+    return field->memberBase + base + *member;
 }
 
 int MsBtlListFieldNum(int id) {

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "p6_overlay.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -11,49 +11,38 @@ typedef struct {
     float unk1C;
     u16 unk20;
     u8 pad22[0x0E];
-    u8 arr30[8][0x100];
+    EgoNdPart arr30[8];
     u8 pad830[0x20];
     u8 unk850[0x40];
-    u8 unk890[0x150];
+    EgoStdMat unk890;
     u8 unk9E0[0x10];
     u8 arr9F0[8][0x4A0];
 } Sub4768;
 
 typedef struct {
-    void *unk00;
+    EgoListItm *unk00;
     Sub4768 *unk04;
 } Arg4768;
 
-typedef struct {
-    void *a;
-    void *b;
-    void *c;
-    void *d;
-    void *e;
-    s32 f;
-} Args6_09223;
+static __inline__ void start_particle(EgoNdPart *obj, EgoNode *parent, EgoStdMat *transform, EgoPartRes *res, struct HeapMgr *heap, int idx) {
+    EgoPartArg p;
+    p.obj = obj;
+    p.parent = parent;
+    p.transform = transform;
+    p.res = res;
+    p.heap = heap;
+    p.idx = idx;
+    func_01B0AE10(&p);
+}
 
 void seed_burst_volley_task(Arg4768 *a0) {
     float vec[4];
-    Args6_09223 p;
-    void *p2;
+    EgoListItm *p2;
     Sub4768 *s0 = a0->unk04;
 
     s0->unk18 += 1.0f / 30.0f;
     if (s0->unk18 >= s0->unk1C) {
-        register u32 idx __asm__("$3") = s0->unk20; /* DEBT(REG): pin to match ee-gcc register allocation */
-        void *d = D_01B0D1F4;
-        Args6_09223 *q = &p;
-        void *c = s0->unk890;
-        register void *e __asm__("$5") = D_01B0D1C8; /* DEBT(REG): pin to match ee-gcc register allocation */
-        register s32 f __asm__("$7") = 1; /* DEBT(REG): pin to match ee-gcc register allocation */
-        p.a = (void *)(((idx << 8) + (uptr)s0) + 0x30);
-        q->b = D_01B008E8;
-        p.c = c;
-        p.d = d;
-        q->e = e;
-        q->f = f;
-        func_01B0AE10(q);
+        start_particle(&s0->arr30[s0->unk20], (EgoNode *)D_01B008E8, &s0->unk890, (EgoPartRes *)D_01B0D1F4, (struct HeapMgr *)D_01B0D1C8, 1);
 
         sceVu0CopyVector(vec, s0->unk9E0);
         vec[0] += (frnd() - 1.0f) * 4.0f - 2.0f;

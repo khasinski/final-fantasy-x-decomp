@@ -374,7 +374,7 @@ again:
             g_TkMenuEquipAbilityGear = TkMenuGetWeapon(TkMenuGetCurrentPlayer());
         }
         st = 1;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 1:
         if (g_TkMenuEquipFade < 0x1000) {
             break;
@@ -387,7 +387,7 @@ again:
         }
         *stp = 3;
         st = 3;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 4:
         TkMenuRestartSubCmdWindow2();
         *stp = 5;
@@ -536,7 +536,7 @@ again:
             break;
         default:
             st = 23;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         MsEquipSaveWeapon(chr, type, g_TkMenuEquipOldGear);
         TkMsSetSaveParam(chr);
@@ -544,7 +544,7 @@ again:
         TkMenuSetMP(chr, g_TkMenuEquipKeptMP[chr]);
         TkMenuOpenSubCmdWindow(s_msg, s_yes, s_no);
         st = 21;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 21:
         *stp = 22;
@@ -555,7 +555,7 @@ again:
             if (w->selectionStep < 0) {
                 TOMenuCloseYesNoWindow();
                 st = 16;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (w->selectionStep != 0) {
                 int sel = w->results[0];
@@ -563,10 +563,10 @@ again:
                 switch (sel) {
                 case 0:
                     st = 23;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 case 1:
                     st = 16;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
             break;
@@ -586,7 +586,7 @@ again:
         g_TkMenuEquipKeptHP[chr] = TkMenuGetHP(chr);
         g_TkMenuEquipKeptMP[chr] = TkMenuGetMP(chr);
         st = 24;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 24:
         SndSepPlaySimple(0x80000038);
