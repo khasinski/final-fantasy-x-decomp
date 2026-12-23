@@ -3,18 +3,6 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-static __inline__ void copy_first_position(float *dest, float *src)
-{
-    /* DEBT(REG): Keep the first position destination in s7. */
-    MMI_COPY_VEC_A3(dest, src);
-}
-
-static __inline__ void copy_middle_position(float *dest, float *src)
-{
-    /* DEBT(REG): Carry the middle position source in fp. */
-    MMI_COPY_VEC_A3(dest, src);
-}
-
 static __inline__ void copy_last_position(P8PObj *part, float *src)
 {
     float *rs = src;
@@ -70,7 +58,7 @@ void ifrit_summon_eruption_intro_start(void)
     if (found != -1) base_y = y - 0.2f; else base_y = y;
 
     particle_mgr_start(D_01B0A9C0, &s->parts.objects[0], 0, 0, 0, 0, 0.035f);
-    copy_first_position(s->parts.objects[0].trans.f, s->vec1580);
+    MMI_COPY_VEC_A3(s->parts.objects[0].trans.f, s->vec1580);
     s->parts.objects[0].trans.f[1] -= 12.0f;
     s->parts.objects[0].rot.v.y = s->f1840;
     s->parts.objects[0].offset.v.x = -0.5f;
@@ -84,7 +72,7 @@ void ifrit_summon_eruption_intro_start(void)
 
     sub1 = &s->parts.objects[1];
     particle_mgr_start(D_01B0A9C0, sub1, 1, 0x66, 0, 0, 0.035f);
-    copy_middle_position(sub1->trans.f, s->vec1580);
+    MMI_COPY_VEC_A3(sub1->trans.f, s->vec1580);
 
     effect_sound_seq_init(s->buf1800, D_01C00590, D_01B01028);
     half = 0.5f;
