@@ -2290,7 +2290,6 @@ void op_et_astatus_effect_off(Chr *key)
         DebugPrintf(&g_OpEtAstatusChangeOffFmt, temp_17->key, key);
         opu_et_unit_free_by_id(temp_2 + 0x60004000);
         temp_16 = MsBattleChrStart() != 0;
-        /* DEBT(ORDER): independent packed color writes retain original scheduling. */
         temp_17->primaryRgba = 0x80808080;
         temp_17->secondaryRgba = 0x80808080;
         opus_chara_rgba_set(key, 0x80808080, temp_16);

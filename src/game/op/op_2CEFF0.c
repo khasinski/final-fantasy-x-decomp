@@ -359,15 +359,11 @@ u16 op_oef2_clut_change(Oef2Clut *clut, s32 value)
 
 s32 op_oef2_clut_change_monster(Oef2Clut *clut, s32 arg1)
 {
-    s32 result;
-    u16 address;
+    u16 address = (arg1 & 0x3FFF) + (clut->address & 0x3C);
 
-    /* DEBT(ORDER): Keep the flag store ahead of the header halfword update. */
-    address = (arg1 & 0x3FFF) + (clut->address & 0x3C);
     clut->address = address;
-    result = address;
     clut->relocated = 1;
-    return result;
+    return address;
 }
 
 #if VU0_ASM

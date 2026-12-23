@@ -656,7 +656,6 @@ void op_oef2_sound_init(void)
     q->streams[1] = 0;
     q->streams[0] = 0;
     q->phase = CUE_IDLE;
-    /* DEBT(ORDER): minVolume/f10 stores placed early to match the original store schedule */
     s->f00 = 32.0f;
     s->minVolume = 96.0f;
     s->f10 = 64.0f;
@@ -702,15 +701,17 @@ int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags)
     if (op_oef2_sep_is_loaded(o) == 0) {
         p = DISC_PTR(SepHeader, o->data.address);
         e = g_OpOef2SepRefTable;
-        for (i = 0; i < OEF2_CUE_CAPACITY; i++, e++) {
+        i = 0;
+        do {
             if (e->id == 0) {
                 e->id = p->id;
                 e->flags |= flags;
                 SndSepTransSepOnly(p, p->size);
-                goto done; /* DEBT(GOTO): break gives a different loop layout */
+                break;
             }
-        }
-    done:
+            i++;
+            e++;
+        } while (i < OEF2_CUE_CAPACITY);
     }
     bankRef = o->bankRef.encoded;
     if (bankRef <= 0) {
