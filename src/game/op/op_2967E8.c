@@ -859,111 +859,99 @@ int op_is_not_cur_oef2(struct Oef2Hdr *);
 int opus_monster_index(struct Oef2Hdr *);
 int opus_weapon_index(struct Oef2Hdr *);
 
-int op_et_eff(struct Oef2Hdr *a0, int a1, int a2, int a3)
+int op_et_eff(struct Oef2Hdr *effect, int table, int entry, int effectKey)
 {
-    register struct Oef2Hdr *a0_s __asm__("$19") = a0; /* DEBT(REG): preserve the original resource in s3 while selecting an override. */
-    struct Oef2Hdr *h = a0_s;
+    struct Oef2Hdr *selected = effect;
     HwRegs2008250 *hw = &D_2008250;
 
     if (g_OpDebugMode != 0) {
-        __asm__("" : "+r"(h)); /* DEBT(ORDER): keep the selected resource separate from the original argument. */
-        if (h == 0) {
-            goto type1; /* goto: shared resource-type tail */
+        if (selected == 0) {
+            goto monster; /* goto: shared resource-type tail */
         }
-        if (op_is_not_cur_oef2(h) >= 0) {
-            goto type0; /* goto: shared resource-type tail */
+        if (op_is_not_cur_oef2(selected) >= 0) {
+            goto battle; /* goto: shared resource-type tail */
         }
-        if (opus_monster_index(h) >= 0) {
-            goto type1; /* goto: shared resource-type tail */
+        if (opus_monster_index(selected) >= 0) {
+            goto monster; /* goto: shared resource-type tail */
         }
-        if (opus_weapon_index(h) >= 0) {
-            goto type2; /* goto: shared resource-type tail */
+        if (opus_weapon_index(selected) >= 0) {
+            goto weapon; /* goto: shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_BATTLE) {
-            h = hw->battle.header;
-            goto do_bit1; /* goto: shared resource-type tail */
+            goto battle; /* goto: shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_MONSTER) {
-            h = hw->monster.header;
-            goto do_bit2; /* goto: shared resource-type tail */
+            goto monster; /* goto: shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_WEAPON) {
-            h = hw->weapon.header;
-            goto do_bit4; /* goto: shared resource-type tail */
+            goto weapon; /* goto: shared resource-type tail */
         }
         DebugPrintf(g_OpEtEffNoEffectModeMsg);
         return -1;
     }
-    {
-        register char *fmt __asm__("$4") = g_OpEtEffOef2Fmt; /* DEBT(REG): keep the format in a0 to schedule the resource argument before the low address half. */
-        __asm__("" : "+r"(h)); /* DEBT(ORDER): keep the selected resource separate from the original argument. */
-        DebugPrintf(fmt, h, a2, a3);
-    }
-    opu_et_unit(h, a1, a2, a3);
-    g_OpEtEffLastKey = a3;
+    DebugPrintf(g_OpEtEffOef2Fmt, selected, entry, effectKey);
+    opu_et_unit(selected, table, entry, effectKey);
+    g_OpEtEffLastKey = effectKey;
     return 1;
 
-type0:
+battle:
     if (hw->h40 & OP_TEST_BATTLE) {
-        h = hw->battle.header;
-    do_bit1:
-        if (h == 0) {
+        selected = hw->battle.header;
+        if (selected == 0) {
             return -1;
         }
-        g_OpEtEffLastKey = a3;
+        g_OpEtEffLastKey = effectKey;
         if (hw->battleIndex != 0) {
-            a2 = hw->battleIndex;
+            entry = hw->battleIndex;
         }
-        DebugPrintf(g_OpEtEffEtDebugFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffEtDebugFmt, selected, entry, effectKey);
     } else {
-        DebugPrintf(g_OpEtEffEtFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffEtFmt, selected, entry, effectKey);
     }
-    opu_et_unit(h, a1, a2, a3);
+    opu_et_unit(selected, table, entry, effectKey);
     return 1;
 
-type1:
+monster:
     if (hw->h40 & OP_TEST_MONSTER) {
-        h = hw->monster.header;
-    do_bit2:
-        if (h == 0) {
+        selected = hw->monster.header;
+        if (selected == 0) {
             return -1;
         }
-        g_OpEtEffLastKey = a3;
-        if ((u32)(a2 - 4) >= 4) {
+        g_OpEtEffLastKey = effectKey;
+        if ((u32)(entry - 4) >= 4) {
             if (hw->monsterIndex != 0) {
-                a2 = hw->monsterIndex;
+                entry = hw->monsterIndex;
             }
         }
-        if (opus_get_monster_index(h) < 0) {
-            op_et_monster_init((Chr *)h, -1);
+        if (opus_get_monster_index(selected) < 0) {
+            op_et_monster_init((Chr *)selected, -1);
         }
-        DebugPrintf(g_OpEtEffMonsterDebugFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffMonsterDebugFmt, selected, entry, effectKey);
     } else {
-        if (a0_s == 0) {
+        if (effect == 0) {
             DebugPrintf(g_OpEtEffMonsterNoEffectMsg);
             return -1;
         }
-        DebugPrintf(g_OpEtEffMonsterFmt, a0_s, a2, a3);
+        DebugPrintf(g_OpEtEffMonsterFmt, effect, entry, effectKey);
     }
-    opu_et_unit(h, a1, a2, a3);
+    opu_et_unit(selected, table, entry, effectKey);
     return 1;
 
-type2:
+weapon:
     if (hw->h40 & OP_TEST_WEAPON) {
-        h = hw->weapon.header;
-    do_bit4:
-        if (h == 0) {
+        selected = hw->weapon.header;
+        if (selected == 0) {
             return -1;
         }
-        g_OpEtEffLastKey = a3;
+        g_OpEtEffLastKey = effectKey;
         if (hw->weaponIndex != 0) {
-            a2 = hw->weaponIndex;
+            entry = hw->weaponIndex;
         }
-        DebugPrintf(g_OpEtEffWeaponDebugFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffWeaponDebugFmt, selected, entry, effectKey);
     } else {
-        DebugPrintf(g_OpEtEffWeaponFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffWeaponFmt, selected, entry, effectKey);
     }
-    opu_et_unit(h, a1, a2, a3);
+    opu_et_unit(selected, table, entry, effectKey);
     return 1;
 }
 
