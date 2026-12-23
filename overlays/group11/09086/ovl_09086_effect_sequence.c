@@ -143,8 +143,8 @@ extern s32 op_oef2_sound_cue_check(s32);
 struct Oef2Hdr;
 
 extern void func_01B099B8(void *);
-extern void func_01B09640(void *);
-extern void func_01B09A20(void *);
+extern void EgoVecStk_init(void *);
+extern void EgoDttTail_init(void *);
 extern void func_01B0A118(void *);
 extern void func_01B0B448(void *);
 extern void func_01B0B6E8(void *);
@@ -196,7 +196,7 @@ static __inline__ void call_func_01B0BB48(void *a, void *b, s32 c, u8 d)
     func_01B0BB48(&m);
 }
 
-static __inline__ void call_func_01B09640(void *a, void *b, void *c, s16 d, s16 e, void *f)
+static __inline__ void call_EgoVecStk_init(void *a, void *b, void *c, s16 d, s16 e, void *f)
 {
     Msg9640 m;
     m.a = a;
@@ -205,16 +205,16 @@ static __inline__ void call_func_01B09640(void *a, void *b, void *c, s16 d, s16 
     m.b = b;
     m.d = d;
     m.e = e;
-    func_01B09640(&m);
+    EgoVecStk_init(&m);
 }
 
-static __inline__ void call_func_01B09A20(void *a, void *b, void *c)
+static __inline__ void call_EgoDttTail_init(void *a, void *b, void *c)
 {
     void *m[3];
     m[0] = a;
     m[2] = c;
     m[1] = b;
-    func_01B09A20(m);
+    EgoDttTail_init(m);
 }
 
 /* Tier 1.5: dst.xyz = src.xyz through vf1/vf2, dst.w kept. */
@@ -320,8 +320,8 @@ again:
                 D_01B01CA0[i].v20.f[3] = 1.0f;
                 call_func_01B10588(D_01B01BF0[i], D_01B00B20, &D_01B01CA0[i], D_01B01EF0);
                 call_func_01B10C48(D_01B01E50[i], D_01B00B20, &D_01B01CA0[i], D_01B01FC0);
-                call_func_01B09640(D_01B01B70[i], D_01B00B20, D_01B01370[i], 64, 16, D_01B01E50[i]);
-                call_func_01B09A20(D_01B01320[i], D_01B00B40, D_01B01B70[i]);
+                call_EgoVecStk_init(D_01B01B70[i], D_01B00B20, D_01B01370[i], 64, 16, D_01B01E50[i]);
+                call_EgoDttTail_init(D_01B01320[i], D_01B00B40, D_01B01B70[i]);
                 *(s16 *)(D_01B01320[i] + 32) = i * 3 + 4;
             }
             D_01B01CA0[0].v20.f[0] = -6000.0f;

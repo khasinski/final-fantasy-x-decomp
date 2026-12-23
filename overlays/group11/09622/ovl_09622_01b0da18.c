@@ -9,7 +9,7 @@ typedef struct {
 
 extern EgoClass g_vtable_da18; /* EgoThLine */
 
-void ovl_09622_da18(InitArgsDA18 *args)
+void EgoThLine_init(InitArgsDA18 *args)
 {
     InitArgsDA18 *a = args;
     EgoLinkChild(args->node, args->parent);

@@ -4,7 +4,7 @@
 void EgoRing_reserve_full_wrap(EgoReservation *);
 void sceVu0CopyVector(void *, void *);
 
-void func_01B0AD98(EgoConsume *arg)
+void EgoVecStk_consume(EgoConsume *arg)
 {
     ConsumeRingSegments(arg);
 }
@@ -13,7 +13,7 @@ void func_01B0AE18(void)
 {
 }
 
-void func_01B0AE20(EgoShortVisit *m)
+void EgoVecStk_visit(EgoShortVisit *m)
 {
     EgoVisitShortChildren(m);
     if (m->done & 1) {

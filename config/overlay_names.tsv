@@ -1603,3 +1603,21 @@ overlays/group11/09715/ovl_09715_0920.c	ovl_09715_0920	screen_overlay_draw_white
 overlays/group11/09715/ovl_09715_0b20.c	ovl_09715_0b20	screen_overlay_sync_cam_cb	Camera-sync particle callback placing overlay sprite at (0,0,5) in camera space scaled by depth_scale * 0.003f
 overlays/group11/09715/ovl_09715_0b20.c	ovl_09715_0bd0	screen_overlay_start_flash_cb	Calls Sg_FadeInW(1), starts camera-locked overlay particle 0, and registers screen_overlay_draw_white_flash_cb
 overlays/group11/09715/ovl_09715_0b20.c	ovl_09715_0c60	screen_overlay_wait_end_cb	Waits until g_ovl_w6a18 == 1, then frees all particles, unregisters after-OT3D callback, and resumes EffectScript
+overlays/group11/09577/ovl_09577_9ac0.c	func_01B09AC0	EgdBlur_init_zero_flag	Initializes EgdBlur node with D_01B05A40 (EgdBlur), links into parent, and zeroes w24
+overlays/group11/09577/ovl_09577_abc8.c	func_01B0ABC8	EgoVecStk_init	Initializes EgoVecStk ring node with D_01B05AC0 (EgoVecStk), buffer, capacity, stride, and source node
+overlays/group11/09577/ovl_09577_ad98.c	func_01B0AD98	EgoVecStk_consume	Consumes ring buffer segments from EgoVecStk via ConsumeRingSegments
+overlays/group11/09577/ovl_09577_ad98.c	func_01B0AE20	EgoVecStk_visit	EgoVecStk::visit (docs/ego-methods.tsv): visits source node, reserves one ring slot via EgoRing_reserve_full_wrap, and copies source vector
+overlays/group11/09577/ovl_09577_afa8.c	func_01B0AFA8	EgoDttTail_init	Initializes EgoDttTail node with D_01B05AE0 (EgoDttTail) via EgoAttachNode and stores source p1C
+overlays/group11/09222/ovl_09222_01b01db8.c	ovl_09222_01b01db8	ballistic_solve_time_vu0	Solves 0.5*a*t^2 + b*t - c = 0 for positive flight time using inline VU0 sqrt (OVL_SQRT_Y_BEGIN)
+overlays/group11/09222/ovl_09222_01b07fd8.c	func_01B07FD8	ballistic_solve_time	Solves 0.5*g*t^2 + vy*t - y = 0 for positive flight time using ego_sqrtf
+overlays/group11/09222/ovl_09222_01b08458.c	func_01B08458	EgoTrwGdHit_init	Initializes EgoTrwGdHit parabolic throw-and-ground-bounce node (docs/ego-methods.tsv [09222,09464]) solving initial velocity via ballistic_solve_time
+overlays/group11/09222/ovl_09222_01b08660.c	func_01B08660	EgoTrwGdHit_visit	EgoTrwGdHit::visit (docs/ego-methods.tsv [09222,09464]): integrates velocity/gravity, bounces off ground plane f3C with restitution/damping, and tracks flight duration
+overlays/group11/09622/ovl_09622_01b0d3f8.c	ovl_09622_d3f8	EgoThTgt_init	Initializes EgoThTgt node with g_vtable_d3f8 (EgoThTgt), links into parent, and stores p40/p44
+overlays/group11/09622/ovl_09622_01b0d668.c	ovl_09622_d668	EgoThCst_sample_pos	Identical body to EgoThCst_sample_pos: samples particle path position at sampleTime/samplePeriod clamped to lastSample
+overlays/group11/09622/ovl_09622_01b0d6f8.c	ovl_09622_d6f8	EgoThCst_init	Initializes EgoThCst node with g_vtable_d6f8 (EgoThCst), sets scale to 1.0f, and calls KeThCp_Init
+overlays/group11/09622/ovl_09622_01b0d7c0.c	func_01B0D7C0	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv [09431,09622]): advances particle path state
+overlays/group11/09622/ovl_09622_01b0da18.c	ovl_09622_da18	EgoThLine_init	Initializes EgoThLine node with g_vtable_da18 (EgoThLine), links into parent, and binds ParticleNode
+overlays/group11/09647/ovl_09647_01b072f0.c	func_01B072F0	EgdBlur_init	Initializes EgdBlur node with g_vt_72f0 (EgdBlur) and links into parent
+overlays/group11/09647/ovl_09647_01b07360.c	func_01B07360	EgdBlur_visit	EgdBlur::visit (docs/ego-methods.tsv [09194,09647]): builds radial zoom-blur GS packet and submits via op_packet_add_ot_after_ppp
+overlays/group11/09647/ovl_09647_01b08028.c	func_01B08028	EgoLookAng_init	Identical body to 09194 EgoLookAng_init: initializes EgoLookAng node with g_vt_8028 (EgoLookAng), links into parent, stores src0/src1, and zeroes offsets
+overlays/group11/09653/ovl_09653_01b0cf58.c	func_01B0CF58	ego_effect_wait_ready_and_step	Polls op_et_cue_busy_check -> tex_clut_cue_check -> sound_cue_check -> MsEffectReady(id, 0), then steps EgoTaskTag and two EgoCtrl trees

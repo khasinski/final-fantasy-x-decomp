@@ -12,7 +12,7 @@ extern int g_word_157c;
 
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
-extern void g_fn_072f0(void *);
+extern void EgdBlur_init(void *);
 extern void g_fn_0ef80(void *);
 extern void EgoBgVal_start_fade(void *);
 
@@ -32,7 +32,7 @@ void func_01B062B8(void)
     msg[0] = g_sym_1550;
     msg[1] = g_sym_0ab8;
     g_word_1574 = 0;
-    g_fn_072f0(msg);
+    EgdBlur_init(msg);
 
     g_sym_1550[0x1C] = 1;
     g_word_157c = 1;

@@ -37,7 +37,7 @@ extern void EgoTaskTag_push_back(void *);
 extern void fn_01b11310(void *);
 extern void fn_01b0f5a0(void *);
 extern void fn_01b0a180(void *);
-extern void fn_01b08538(void *);
+extern void EgdBlur_init_zero_flag(void *);
 extern void fn_01b08a08(void *);
 extern void fn_01b0e8e8(void *);
 
@@ -53,7 +53,7 @@ DEF_CALL2(EgoTaskTag_push_back)
 DEF_CALL2(fn_01b11310)
 DEF_CALL2(fn_01b0f5a0)
 DEF_CALL10(fn_01b0a180)
-DEF_CALL2(fn_01b08538)
+DEF_CALL2(EgdBlur_init_zero_flag)
 DEF_CALL4(fn_01b08a08)
 DEF_CALL2(fn_01b0e8e8)
 
@@ -102,7 +102,7 @@ void ovl_09086_01b06a10(Obj6A10 *s0) {
     call_fn_01b0a180(g_sym_0b70, g_sym_0b20, g_sym_08f0, 0, 0, 0, s0->f360, g_sym_1fc0, s0->f330, g_sym_08f0);
     *(float *)(g_sym_0b70 + 0x170) = 1.0f;
 
-    call_fn_01b08538(s0->f390, g_sym_0b40);
+    call_EgdBlur_init_zero_flag(s0->f390, g_sym_0b40);
     s0->f3AC = 1;
 
     call_fn_01b08a08(g_sym_2640, g_sym_0b40, g_sym_22f0, g_sym_08f0);

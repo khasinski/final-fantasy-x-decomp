@@ -23,7 +23,7 @@ typedef struct {
     u8 pad06[10];
 } MsgCF58;
 
-int func_01B0CF58(void)
+int ego_effect_wait_ready_and_step(void)
 {
     MsgCF58 m0;
     void *m1[4];

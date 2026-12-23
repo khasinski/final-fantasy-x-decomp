@@ -6,8 +6,8 @@
 extern s32 D_01B00590[];
 extern u8 D_01B006F0[];
 
-extern void func_01B0D3F8(void *);
-extern void func_01B0D6F8(void *);
+extern void EgoThTgt_init(void *);
+extern void EgoThCst_init(void *);
 extern void func_01B12200(void *);
 extern void func_01B14E08(void *);
 
@@ -180,7 +180,7 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
     args[1] = s1;
     args[2] = t0;
     args[3] = 0;
-    func_01B0D3F8(args);
+    EgoThTgt_init(args);
 
     s0->shared.offset.y = 1.0f;
     s0->shared.offset.x = 100.0f;
@@ -196,7 +196,7 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
         p[4] = firstBuffer;
         p[5] = &D_01B004F0[fp];
         p[6] = firstTransform;
-        func_01B0D6F8(p);
+        EgoThCst_init(p);
     }
 
     s0->emitter[0].flags34 |= 0x18;
@@ -215,7 +215,7 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
         p[4] = secondBuffer;
         p[5] = &D_01B004F0[idx];
         p[6] = secondTransform;
-        func_01B0D6F8(p);
+        EgoThCst_init(p);
     }
 
     s0->emitter[1].flags34 |= 0x18;

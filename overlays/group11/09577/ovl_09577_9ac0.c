@@ -13,7 +13,7 @@ typedef struct {
     EgoNode *parent;
 } Arg9AC0;
 
-void func_01B09AC0(Arg9AC0 *a)
+void EgdBlur_init_zero_flag(Arg9AC0 *a)
 {
     EgoNode *n = &a->obj->node;
     EgoNode *p = a->parent;

@@ -218,7 +218,7 @@
       "g_word_157c": "0x01B0157C",
       "EgoTask_init": "0x01B15FB8",
       "EgoTaskTag_push_back": "0x01B163C0",
-      "g_fn_072f0": "0x01B072F0",
+      "EgdBlur_init": "0x01B072F0",
       "g_fn_0ef80": "0x01B0EF80",
       "EgoBgVal_start_fade": "0x01B0F0B0"
     }

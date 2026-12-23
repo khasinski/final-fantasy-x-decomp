@@ -3,7 +3,7 @@
 extern EgoClass g_vtable_d6f8; /* EgoThCst */
 extern void KeThCp_Init(void *);
 
-void ovl_09622_d6f8(ParticleNodeInit *args)
+void EgoThCst_init(ParticleNodeInit *args)
 {
     ParticleNodeInit *ap = args;
     ParticleNode *node = ap->node;

@@ -69,13 +69,13 @@ extern int MsGetSummonerNum(int);
 
 extern void func_01B0A910(void *, void *, void *, void *, void *, void *);
 
-extern void func_01B0CD80(ParticleTrackerInit *);
+extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0CE00(ParticleTracker **);
 extern void EgoThLine_detach(ParticleTracker **);
-extern void func_01B0EAC8(ParticleNodeInit *);
+extern void EgoThCst_init(ParticleNodeInit *);
 extern void func_01B0EB88(ParticleNode **);
 extern void func_01B0ED70(ParticleNode **);
-extern void func_01B0EDD8(LinkedEffectInit *);
+extern void EgoThTgt_init(LinkedEffectInit *);
 extern void func_01B0EE48(LinkedEffectNode **);
 extern void EgoThTgt_detach(LinkedEffectNode **);
 extern void func_01B0F020(BlurNodeInit *);
@@ -331,13 +331,13 @@ retry:
                 m50.linkedInit.source = p6e10;
                 p7150->translation[2] = -0.1f;
                 m50.linkedInit.link = 0;
-                func_01B0EDD8(message);
+                EgoThTgt_init(message);
             }
             m->linkedInit.parent = D_01B00D00;
             m->linkedInit.node = p5240;
             m50.linkedInit.source = p71a0;
             m50.linkedInit.link = p51f0;
-            func_01B0EDD8(&m->linkedInit);
+            EgoThTgt_init(&m->linkedInit);
             KeThResHd_Init(p0d80, 1, 96);
             KeThResHd_Init(p1fe0, 4, 64);
 
@@ -348,7 +348,7 @@ retry:
             m50.particle.pool = p0d80;
             m50.particle.p40 = p0860;
             m50.particle.p48 = p6bf0;
-            func_01B0EAC8(&m->particle);
+            EgoThCst_init(&m->particle);
 
             m->particle.parent = &D_01B00D40;
             m50.particle.node = p5190;
@@ -358,16 +358,16 @@ retry:
             m50.particle.p40 = p08b0;
             m50.particle.p48 = p6bf0;
 
-            func_01B0EAC8(&m->particle);
+            EgoThCst_init(&m->particle);
             m->trackerInit.parent = &D_01B00D40;
             m->trackerInit.node = p5290;
             m50.trackerInit.particle = p5130;
-            func_01B0CD80(&m->trackerInit);
+            EgoThLine_init(&m->trackerInit);
             m->trackerInit.parent = &D_01B00D40;
             m->trackerInit.node = p52d0;
             m50.trackerInit.particle = p5130;
 
-            func_01B0CD80(&m->trackerInit);
+            EgoThLine_init(&m->trackerInit);
             func_01B0A910(D_01B09C20, p5130, p5190, p51f0, p5240, p5290);
             s4->stateFrames = 0;
             s4->state++;

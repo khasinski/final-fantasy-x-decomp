@@ -38,9 +38,9 @@ extern void EgoNode_attach(Msg8458 *);
 extern void vu0_vec3_sub(float *, void *, u8 *);
 extern float vu0_vec3_length_xz(float *);
 extern float ego_vec_angle_xz(float *);
-extern int func_01B07FD8(void *, float, float, float, float *);
+extern int ballistic_solve_time(void *, float, float, float, float *);
 
-void func_01B08458(register Msg8458 *s0)
+void EgoTrwGdHit_init(register Msg8458 *s0)
 {
     Node8458 *n = s0->node;
     u8 *p = s0->parent;
@@ -60,7 +60,7 @@ void func_01B08458(register Msg8458 *s0)
     st.f00 = 5.0f;
 
     for (i = 0; i < 32; i++) {
-        if (func_01B07FD8(s0->p14, v70[1], s0->f10, st.f00, &st.f08) != 0) {
+        if (ballistic_solve_time(s0->p14, v70[1], s0->f10, st.f00, &st.f08) != 0) {
             if (st.f08 > s0->f18) {
                 break;
             }

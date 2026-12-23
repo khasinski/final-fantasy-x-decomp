@@ -2,7 +2,7 @@
 
 extern float ego_sqrtf(float);
 
-int func_01B07FD8(int mode, float y, float g, float vy, float *out)
+int ballistic_solve_time(int mode, float y, float g, float vy, float *out)
 {
     float tmp;
     float d;
