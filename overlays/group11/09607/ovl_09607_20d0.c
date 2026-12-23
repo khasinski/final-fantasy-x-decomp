@@ -8,14 +8,14 @@ extern ParticleScene9607 *D_01B0BC98;
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B020D0(void)
+void hellfire_darken_focus_start(void)
 {
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
     effect_screen_fade_gray_start(D_01B0BC98->effect, 0x1E, 0, 1.0f, 0.5f);
 }
 
-void func_01B02120(void)
+void hellfire_ifrit_leap_init(void)
 {
     ParticleScene9607 *w = D_01B0BC98;
     w->sourceVelocity[0] = 0.0f;
@@ -28,14 +28,14 @@ void func_01B02120(void)
     w->sourceAcceleration[3] = 0.0f;
 }
 
-void func_01B02160(void)
+void hellfire_ifrit_leap_update(void)
 {
     ParticleScene9607 *w = D_01B0BC98;
     w->sourceVelocity[1] += w->sourceAcceleration[1];
     w->source[1] += w->sourceVelocity[1];
 }
 
-void func_01B02188(void)
+void hellfire_ifrit_dive_init(void)
 {
     ParticleScene9607 *w = D_01B0BC98;
     w->source[1] = w->start[1] - 60.0f;
@@ -49,7 +49,7 @@ void func_01B02188(void)
     w->sourceVelocity[0] = 0.0f;
 }
 
-void func_01B021E0(void)
+void hellfire_front_flame_start(void)
 {
     ParticleScene9607 *w = D_01B0BC98;
     particle_mgr_start(D_01B0BB70, &w->startModel, 0, 0, 0, 0, 0.12f);

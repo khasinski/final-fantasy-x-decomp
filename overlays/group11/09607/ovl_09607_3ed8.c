@@ -4,14 +4,14 @@ extern ParticleScene9607 *D_01B0BC98;
 extern struct YiMesh1854D8 *D_01B0BC9C;
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03E58(P8Task *);
+extern void hellfire_slab_emitter_task(P8Task *);
 extern void func_01B03168(P8Task *);
 
-#define SHARED_FN func_01B03ED8
+#define SHARED_FN hellfire_slab_emitter_start
 #define SHARED_S1 D_01B0BC98
 #define SHARED_S2 D_01B0BC9C
 #define SHARED_S3 effect_task_alloc
-#define SHARED_S4 func_01B03E58
+#define SHARED_S4 hellfire_slab_emitter_task
 #define SHARED_S5 effect_task_enqueue
 #define SHARED_S6 func_01B03168
 #include "shared/func_01B03ED8_09607.inc.c"

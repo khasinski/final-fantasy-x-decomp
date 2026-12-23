@@ -187,7 +187,7 @@
     "functions": 1,
     "syms": {
       "D_01B0A988": "0x01B0A988",
-      "func_01B01C30": "0x01B01C30",
+      "hellfire_draw_slab_particles": "0x01B01C30",
       "func_01B02200": "0x01B02200",
       "func_01B02758": "0x01B02758",
       "func_01B02B00": "0x01B02B00"

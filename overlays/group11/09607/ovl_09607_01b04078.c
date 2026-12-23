@@ -6,7 +6,7 @@ extern ParticleScene9607 *D_01B0BC98;
 void effect_task_free(P8Task *a0);
 void particle_mgr_free(void *a0, void *a1);
 
-void func_01B04078(void)
+void dark_hellfire_slab_emitter_stop(void)
 {
     ParticleScene9607 *s1 = D_01B0BC98;
 

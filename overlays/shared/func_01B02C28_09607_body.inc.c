@@ -9,4 +9,4 @@
         func_01B02B00();
         break;
     }
-    func_01B01C30();
+    hellfire_draw_slab_particles();

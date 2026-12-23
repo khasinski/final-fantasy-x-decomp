@@ -2,7 +2,7 @@
 #include "animated_particle_slot.h"
 #include "vu0.h"
 
-extern void D_01B02260(ParticleModel *);
+extern void particle_model_track_caster_bone(ParticleModel *);
 extern u8 D_01B0BB70[];
 extern ParticleScene9607 *D_01B0BC98;
 
@@ -21,7 +21,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B02278(void)
+void hellfire_hand_flames_start(void)
 {
     ParticleScene9607 *w = D_01B0BC98;
     ParticleModel *s;
@@ -29,14 +29,14 @@ void func_01B02278(void)
     s = &w->pair[0];
     particle_mgr_start(D_01B0BB70, s, 1, 0, 0, 0, 0.05f);
     s->arg.value = 0x11;
-    s->update = D_01B02260;
+    s->update = particle_model_track_caster_bone;
 
     s = &w->pair[1];
     particle_mgr_start(D_01B0BB70, s, 1, 0, 0, 0, 0.05f);
-    BindSecondBeamModel(s, D_01B02260);
+    BindSecondBeamModel(s, particle_model_track_caster_bone);
 }
 
-void func_01B02338(P8Task *task)
+void hellfire_bezier_beams_task(P8Task *task)
 {
     float v[4];
     ParticleScene9607 *w = D_01B0BC98;

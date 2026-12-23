@@ -14,7 +14,7 @@ extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B01718(void);
 extern void func_01B01968(void);
 
-void func_01B015F8(void) {
+void dark_hellfire_init_arena_layout(void) {
     float sp0[4];
     float sp10[4];
     float sp20[4];

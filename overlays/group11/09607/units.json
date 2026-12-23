@@ -9,7 +9,7 @@
     "discovered_code_bytes": 828,
     "functions": 2,
     "syms": {
-      "D_01B02260": "0x01B02260",
+      "particle_model_track_caster_bone": "0x01B02260",
       "D_01B0BB70": "0x01B0BB70",
       "D_01B0BC98": "0x01B0BC98",
       "effect_task_free": "0x01B07010",
@@ -26,7 +26,7 @@
         "text_start": "0x01B02278",
         "text_end": "0x01B025B4",
         "syms": {
-          "D_01B02260": "0x01B02260",
+          "particle_model_track_caster_bone": "0x01B02260",
           "D_01B0BB70": "0x01B0BB70",
           "D_01B0BC98": "0x01B0BC98",
           "effect_task_free": "0x01B07010",
@@ -51,7 +51,7 @@
     "functions": 1,
     "syms": {
       "D_01B0BC98": "0x01B0BC98",
-      "func_01B02338": "0x01B02338",
+      "hellfire_bezier_beams_task": "0x01B02338",
       "func_01B025B8": "0x01B025B8",
       "effect_target_get_bone_pos": "0x01B04E70",
       "effect_task_alloc": "0x01B06F90",
@@ -65,7 +65,7 @@
         "text_end": "0x01B0289C",
         "syms": {
           "D_01B0BC98": "0x01B0BC98",
-          "func_01B02338": "0x01B02338",
+          "hellfire_bezier_beams_task": "0x01B02338",
           "func_01B025B8": "0x01B025B8",
           "effect_target_get_bone_pos": "0x01B04E70",
           "effect_task_alloc": "0x01B06F90",
@@ -235,7 +235,7 @@
     "functions": 1,
     "syms": {
       "D_01B0A988": "0x01B0BC98",
-      "func_01B01C30": "0x01B01F70",
+      "hellfire_draw_slab_particles": "0x01B01F70",
       "func_01B02200": "0x01B03428",
       "func_01B02758": "0x01B03988",
       "func_01B02B00": "0x01B03D30",
@@ -303,7 +303,7 @@
       "D_01B0BC98": "0x01B0BC98",
       "effect_task_free": "0x01B07010",
       "particle_mgr_free": "0x01B07760",
-      "func_01B04078": "0x01B04078"
+      "dark_hellfire_slab_emitter_stop": "0x01B04078"
     }
   },
   {
@@ -318,7 +318,7 @@
     "syms": {
       "D_01B0BC98": "0x01B0BC98",
       "effect_camera_get_slot": "0x01B09058",
-      "func_01B044F8": "0x01B044F8"
+      "dark_hellfire_ground_cam_local": "0x01B044F8"
     }
   },
   {
@@ -333,9 +333,9 @@
     "syms": {
       "D_01B00B3C": "0x01B00B3C",
       "D_01B00B58": "0x01B00B58",
-      "func_01B044F8": "0x01B044F8",
-      "func_01B04590": "0x01B04590",
-      "func_01B045D0": "0x01B045D0"
+      "dark_hellfire_ground_cam_local": "0x01B044F8",
+      "dark_hellfire_cam_target_y50": "0x01B04590",
+      "dark_hellfire_cam_target_y10": "0x01B045D0"
     }
   },
   {
@@ -349,8 +349,8 @@
     "functions": 2,
     "syms": {
       "D_01B0BC98": "0x01B0BC98",
-      "func_01B040D8": "0x01B040D8",
-      "func_01B040F0": "0x01B040F0"
+      "dark_hellfire_source_model_hide": "0x01B040D8",
+      "dark_hellfire_source_model_show": "0x01B040F0"
     }
   },
   {
@@ -364,8 +364,8 @@
     "functions": 1,
     "syms": {
       "D_01B009F4": "0x01B009F4",
-      "func_01B044F8": "0x01B044F8",
-      "func_01B04550": "0x01B04550"
+      "dark_hellfire_ground_cam_local": "0x01B044F8",
+      "dark_hellfire_cam_target_y28": "0x01B04550"
     }
   },
   {
@@ -390,7 +390,7 @@
       "effect_motion_seq_end": "0x01B06710",
       "particle_mgr_start": "0x01B072F0",
       "particle_apply_damage": "0x01B078B0",
-      "func_01B04108": "0x01B04108"
+      "dark_hellfire_targets_hit_start": "0x01B04108"
     }
   },
   {
@@ -415,7 +415,7 @@
       "effect_camera_update_all": "0x01B08EA0",
       "func_01B020C8": "0x01B020C8",
       "effect_task_free": "0x01B07010",
-      "func_01B014E0": "0x01B014E0"
+      "dark_hellfire_script_task": "0x01B014E0"
     }
   },
   {
@@ -451,7 +451,7 @@
       "D_01B0BC98": "0x01B0BC98",
       "D_01B0BC9C": "0x01B0BC9C",
       "func_01B03168": "0x01B03168",
-      "func_01B03E58": "0x01B03E58",
+      "hellfire_slab_emitter_task": "0x01B03E58",
       "effect_task_alloc": "0x01B06F90",
       "effect_task_enqueue": "0x01B07158"
     }
@@ -491,7 +491,7 @@
     "syms": {
       "D_01B0BB70": "0x01B0BB70",
       "D_01B0BC98": "0x01B0BC98",
-      "func_01B02CE0": "0x01B02CE0",
+      "hellfire_foot_sparks_task": "0x01B02CE0",
       "effect_target_make_scale_rot_mtx": "0x01B061C0",
       "effect_task_alloc": "0x01B06F90",
       "effect_task_enqueue": "0x01B07158",
@@ -726,7 +726,7 @@
       "func_002DD128": "0x002DD128",
       "func_002DD270": "0x002DD270",
       "func_002DD998": "0x002DD998",
-      "func_01B03940": "0x01B03940",
+      "particle_model_inv_cam_mtx": "0x01B03940",
       "effect_target_set_damage_motion": "0x01B05D60",
       "particle_mgr_start": "0x01B072F0",
       "effect_color_flash_start": "0x01B0A9A0",
