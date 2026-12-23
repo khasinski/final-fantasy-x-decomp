@@ -1315,6 +1315,22 @@ int op_et_chr_count_same_no(Chr *key)
     return n;
 }
 
+static inline int opFindCharacterIndex(const OpCharacterStatus *e)
+{
+    int j;
+
+    j = 0;
+    do {
+        if (e->chr == owu_chr_hd[j]) {
+            return j;
+        }
+        j++;
+    } while (j < OP_CHARACTER_COUNT);
+    DebugPrintf(g_OpusCheckChrStatusEnNoChrMsg);
+    func_002EA328(1);
+    return j;
+}
+
 int opus_check_chr_status_en(OpCharacterRemap *remap)
 {
     u16 *map = remap->newIndex;
@@ -1329,16 +1345,7 @@ int opus_check_chr_status_en(OpCharacterRemap *remap)
     e = owu_chr_status;
     for (i = 0; i < OP_CHARACTER_COUNT; i++, e++) {
         if (e->chr != 0) {
-            j = 0;
-            do {
-                if (e->chr == owu_chr_hd[j]) {
-                    goto found; /* goto: search hit: skip the not-found error report */
-                }
-                j++;
-            } while (j < OP_CHARACTER_COUNT);
-            DebugPrintf(g_OpusCheckChrStatusEnNoChrMsg);
-            func_002EA328(1);
-found:
+            j = opFindCharacterIndex(e);
             if (e->characterIndex != j) {
                 changed++;
             }

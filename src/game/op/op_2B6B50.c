@@ -2633,7 +2633,6 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *reqArg)
         st3 = (OpDrawStats *)(spr + 0x2800);
         spr2 = spr;
         reqBuf = &MODEL_RENDER(spr)->state.request;
-        __asm__("" : "+r"(spr2), "+r"(reqBuf)); /* DEBT(ORDER): move $t9 before addiu $s6 */
         spTab[spIdx] = (u8 *)st3;
     }
 
