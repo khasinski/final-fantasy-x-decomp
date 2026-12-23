@@ -37,11 +37,11 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void func_01B00E18(P8Task *);
-extern void func_01B00ED8(Flight *);
-extern void func_01B01040(Flight *);
+extern void blitzball_rush_main_task(P8Task *);
+extern void blitzball_rush_ground_hit_cb(Flight *);
+extern void blitzball_rush_target_hit_cb(Flight *);
 
-s32 ovl_09328_08a0(void)
+s32 blitzball_rush_scene_init(void)
 {
     float m00[16];
     float m40[16];
@@ -121,7 +121,7 @@ s32 ovl_09328_08a0(void)
         s1->delay = s3;
         s1->index = s2;
         s1->cbHit = 0;
-        s1->cbMove = func_01B00ED8;
+        s1->cbMove = blitzball_rush_ground_hit_cb;
         shape_projectile_launch_trail(s1);
         s3 += 3;
         s1++;
@@ -144,7 +144,7 @@ s32 ovl_09328_08a0(void)
         s1->delay = s3;
         s1->index = id;
         s1->cbMove = 0;
-        s1->cbHit = func_01B01040;
+        s1->cbHit = blitzball_rush_target_hit_cb;
         shape_projectile_launch_trail(s1);
         s1++;
         s3 += 2 + func_002EFD78() % 3;
@@ -156,7 +156,7 @@ s32 ovl_09328_08a0(void)
     t->group = 1;
     effect_task_enqueue(t);
     bounce_particle_pool_init((BounceParticle *)(p + 0x160000), 0x18);
-    t = effect_task_alloc(func_01B00E18);
+    t = effect_task_alloc(blitzball_rush_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

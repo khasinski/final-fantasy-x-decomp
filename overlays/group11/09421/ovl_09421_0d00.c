@@ -19,7 +19,7 @@ extern void **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void ovl_09421_0d00(Ovl09421Obj *obj)
+void pollen_emit_spores_cb(Ovl09421Obj *obj)
 {
     u8 *pos;
     int i;

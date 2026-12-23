@@ -55,9 +55,9 @@ extern u8 g_data_06a8[];
 extern u8 g_data_06c0[];
 extern const P8MotCmd g_data_06d8[];
 extern u8 shape_draw_work_reset_packet[];
-extern u8 fn_10a0[];
-extern u8 fn_1188[];
-extern u8 fn_11a0[];
+extern u8 meteor_strike_main_task[];
+extern u8 meteor_strike_attach_bone92_cb[];
+extern u8 meteor_strike_emit_sparks_cb[];
 extern u8 effect_apply_damage_all[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -83,7 +83,7 @@ static inline void copy_vec(void *dst, void *src)
 
 #define COPY_VEC(dst_ptr, src_ptr) copy_vec((dst_ptr), (src_ptr))
 
-int ovl_09349_0b50(void)
+int meteor_strike_scene_init(void)
 {
     float v00[4];
     float v10[4];
@@ -126,7 +126,7 @@ int ovl_09349_0b50(void)
     particle_mgr_start(mgr, obj, 2, 0.03f, 0, 0, 0);
     effect_target_get_pos(-1, obj->pos, 0);
     obj->fC4 = v00[1];
-    obj->p104 = fn_1188;
+    obj->p104 = meteor_strike_attach_bone92_cb;
 
     obj = (Ovl09349Obj *)&g_proj_65b0;
     particle_mgr_start(mgr, obj, 4, 0.1f, 24, 0, 0);
@@ -136,7 +136,7 @@ int ovl_09349_0b50(void)
     ((OvlProj *)obj)->p110 = heap + 0x168000;
     COPY_VEC(((OvlProj *)obj)->pos2, p20);
     ((OvlProj *)obj)->mgr = mgr;
-    ((OvlProj *)obj)->cb1 = fn_11a0;
+    ((OvlProj *)obj)->cb1 = meteor_strike_emit_sparks_cb;
     ((OvlProj *)obj)->cb2 = 0;
     ((OvlProj *)obj)->w394 = 45;
     ((OvlProj *)obj)->h39C = 0;
@@ -186,7 +186,7 @@ int ovl_09349_0b50(void)
     p[0x18] = 1;
     effect_task_enqueue(p);
     animated_particle_pool_init(heap + 0x160000, 256);
-    p = effect_task_alloc(fn_10a0);
+    p = effect_task_alloc(meteor_strike_main_task);
     p[0x18] = 2;
     effect_task_enqueue(p);
     return 0;

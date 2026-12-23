@@ -22,7 +22,7 @@ typedef struct {
     EgoNode *source; /* 0x10 */
 } Arg4110;
 
-void func_01B04110(Arg4110 *a)
+void EgoAncBld_init_source(Arg4110 *a)
 {
     Obj4110 *o = a->obj;
     EgoNode *p = a->parent;

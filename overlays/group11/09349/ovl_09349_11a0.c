@@ -15,7 +15,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void ovl_09349_11a0(Ovl09349Obj_11a0 *obj)
+void meteor_strike_emit_sparks_cb(Ovl09349Obj_11a0 *obj)
 {
     u8 *pos = obj->pos;
     int i;

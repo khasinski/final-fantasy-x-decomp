@@ -11,7 +11,7 @@ extern float g_ovl_times_378[];
 extern void *g_ovl_ptr_38c;
 extern u8 g_ovl_dat_510[];
 
-void ovl_09374_30c58(void **arg) {
+void boss_fire_burst_task(void **arg) {
     u8 *ctx = (u8 *)arg[1];
     void *words[10];
     void *m_end;

@@ -104,7 +104,7 @@
     "functions": 1,
     "discovered_code_bytes": 376,
     "syms": {
-      "fn_ovl_30f40": "0x01B30F40",
+      "boss_fire_burst_start": "0x01B30F40",
       "EgoTgts64_init_random": "0x01B31580",
       "EgoListItm_unlink": "0x01B39C10",
       "g_ovl_cnt_2fd0": "0x01B02FD0",
@@ -122,7 +122,7 @@
         "text_start": "0x01B31080",
         "text_end": "0x01B311F8",
         "syms": {
-          "fn_ovl_30f40": "0x01B30F40",
+          "boss_fire_burst_start": "0x01B30F40",
           "EgoTgts64_init_random": "0x01B31580",
           "EgoListItm_unlink": "0x01B39C10",
           "g_ovl_cnt_2fd0": "0x01B02FD0",
@@ -144,7 +144,7 @@
     "functions": 1,
     "discovered_code_bytes": 316,
     "syms": {
-      "fn_ovl_30c58": "0x01B30C58",
+      "boss_fire_burst_task": "0x01B30C58",
       "fn_ovl_32858": "0x01B32858",
       "fn_ovl_358d0": "0x01B358D0",
       "fn_ovl_38310": "0x01B38310",
@@ -167,7 +167,7 @@
         "text_start": "0x01B30F40",
         "text_end": "0x01B3107C",
         "syms": {
-          "fn_ovl_30c58": "0x01B30C58",
+          "boss_fire_burst_task": "0x01B30C58",
           "fn_ovl_32858": "0x01B32858",
           "fn_ovl_358d0": "0x01B358D0",
           "fn_ovl_38310": "0x01B38310",

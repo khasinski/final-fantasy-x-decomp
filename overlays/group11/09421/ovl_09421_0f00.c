@@ -27,7 +27,7 @@ extern OvlTex *particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void ovl_09421_0f00(Ovl09421TaskObj *task)
+void pollen_emit_cloud_task(Ovl09421TaskObj *task)
 {
     Ovl09421Ctx_0f00 *ctx = task->w14;
     float *pos2;

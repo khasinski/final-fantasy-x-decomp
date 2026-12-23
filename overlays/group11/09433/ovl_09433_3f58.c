@@ -15,7 +15,7 @@ typedef struct {
     u16 n;
 } Arg3F58;
 
-void func_01B03F58(Arg3F58 *a)
+void EgoRing_pop_segments(Arg3F58 *a)
 {
     Obj3F58 *o = a->obj;
     int n = a->n;
