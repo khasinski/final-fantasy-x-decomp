@@ -254,7 +254,7 @@ again:
             MsEffectSetMotion(D_01B006A8, 0x58);
             work->state = 20;
             work->ticks = 0;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20:
@@ -339,7 +339,7 @@ again:
             scratch.words[5].i = 0;
             EgoBgVal_start_fade_with_threshold(p);
             work->state++;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 21:

@@ -339,7 +339,7 @@ again:
             setResource(7, 0, getResource(indexValue, 5, 0));
         }
         w->state = 100;
-        goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 100:
         {
@@ -359,7 +359,7 @@ again:
         }
         w->elapsed = 0.0f;
         w->state = 90;
-        goto again; /* DEBT(GOTO): state-machine redispatch; structured loop likely original */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 90:
         call_startChild(ch, (void *)1);

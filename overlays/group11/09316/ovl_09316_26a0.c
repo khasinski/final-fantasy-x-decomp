@@ -192,7 +192,7 @@ again:
             __asm__("" :  : "r"(st->sub40), "r"(st->sub40), "r"(&args.p10));
         }
         st->state = 10;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
 
     case 10:
@@ -250,7 +250,7 @@ again:
     case 12:
         if (MsEffectCheckMotion(D_01B00530) != 0) {
             st->state = 20;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -301,7 +301,7 @@ again:
     case 22:
         if (MsEffectCheckMotion(D_01B00530) != 0) {
             st->state = 30;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -325,7 +325,7 @@ again:
         if (MsEffectCheckMotion(D_01B00530) != 0) {
             MsEffectEndMotion(D_01B00530, 0);
             st->state = 10000;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

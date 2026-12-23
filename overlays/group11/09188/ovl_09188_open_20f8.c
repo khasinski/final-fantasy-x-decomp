@@ -165,7 +165,7 @@ retry:
         case 11:
             if (eff->frame > 19) {
                 eff->state = 20;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 20:
@@ -217,7 +217,7 @@ retry:
         case 21:
             if (eff->frame > 24) {
                 eff->state = 30;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 30:
@@ -269,7 +269,7 @@ retry:
         case 31:
             if (eff->frame > 29) {
                 eff->state = 40;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 40:
@@ -320,13 +320,13 @@ retry:
                 msg.fade.value = 1.0f;
                 EgoBgVal_start_fade_with_threshold(&msg);
                 eff->state = 10000;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 42:
             if (eff->frame > 64) {
                 eff->state = 10000;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 10000:

@@ -544,7 +544,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
       if (MsEffectCheckMotion(D_01B005F8))
     {
       st->state = 30;
-      goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+      goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
       break;
 
@@ -685,7 +685,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         p.w[1].i = 0;
         func_01B0DA60(&p);
         st->state = 10000;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
       }
       p_1160->v[0] -= 0.005f;
       break;

@@ -86,7 +86,7 @@ top:
     case 13:
         if (s0->f40 >= 5) {
             s0->state = 20;
-            goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20:

@@ -405,7 +405,7 @@ again:
         func_01B06508(poll);
         if (poll[1]) {
             w->state = 20;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }
@@ -445,7 +445,7 @@ again:
     }
     case 22:
         w->state = 30;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 30: {
         float pos[4];
         call_func_01B06818(D_01B010A0, pos);
@@ -470,7 +470,7 @@ again:
         if (!poll[1])
             break;
         w->state = 10000;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 10000:
         call_func_01B06BF0(D_01B010A0);

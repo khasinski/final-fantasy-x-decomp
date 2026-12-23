@@ -1,78 +1,51 @@
 /* PAL 0x01B01B78, container 09341. Effect state dispatcher. */
-#include "common.h"
+struct Oef2Hdr;
+#include "ego_init.h"
 #include "ovl_resident.h"
-#include "externs.h"
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state; /* 0x18 */
     u8 pad1C[0x0C];
     s32 timer; /* 0x28 */
 } OvlObj1B78;
 
 typedef struct {
-    void *w00;
-    OvlObj1B78 *obj;
-} OvlCtx1B78;
+    EgoNode node;
+    u8 pad1C[4];
+    EgoFloat4 color0; /* 0x20 */
+    EgoFloat4 color1; /* 0x30 */
+} EgoFlash;
 
 typedef struct {
-    u8 pad00[0x20];
-    float f20, f24, f28, f2C;
-    float f30, f34, f38, f3C;
-} ColorObj1B78;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20, f24, f28, f2C;
-} VecObj1B78;
-
-typedef struct {
-    u8 pad00[0x70];
-    s32 w70;
-} SubA60;
-
-typedef struct {
-    u8 pad00[0x44];
+    EgoVec base;
+    u8 pad30[0x14];
     u8 b44;
-} SubB00;
+    u8 pad45[0x0B];
+} EgoChrVec;
 
-typedef struct { u8 dummy; } ObjCT;
-typedef struct { u8 dummy; } ObjET;
-typedef struct { u8 dummy; } ObjPT;
+typedef struct { u8 pad[0xC0]; } EgoChrOvr;
+typedef struct { u8 pad[0x20]; } EgoChrMat2;
 
-typedef struct {
-    ObjET *obj;
-    void *p9d8;
-    ObjCT *node;
-    ObjPT *deec;
-    void *dec0;
-    s32 flag;
-} MsgBB18;
-
-typedef union {
-    void *p;
-    u8 *b;
-    u32 u;
-    float f;
-} Slot1B78;
-
-typedef struct {
-    void *w0;
-    void *w1;
-    u32 w2;
-    u8 b12;
-} InitMsg1B78;
-
-extern void *D_01B00578_b;
-extern void *D_01B00578_c;
-extern u8 D_01B00730[];
-extern u32 D_01B009F4;
-extern ColorObj1B78 D_01B00A00;
-extern SubA60 D_01B00A60;
-extern u8 D_01B00BE0[3][0x150];
-extern u8 D_01B010D0[];
-extern u8 D_01B01240[];
-extern ObjPT *D_01B0DEEC;
+extern struct Oef2Hdr *D_01B00578;
+extern EgoVec D_01B00730;
+extern EgoIVec D_01B00760;
+extern EgoStdMat D_01B00790;
+extern EgoNode D_01B009B8;
+extern EgoNode D_01B009D8;
+extern void *D_01B009F4;
+extern EgoFlash D_01B00A00;
+extern EgoChr D_01B00A60;
+extern EgoChrVec D_01B00B00;
+extern EgoVec D_01B00B50[3];
+extern EgoStdMat D_01B00BE0[3];
+extern EgoNdPart D_01B00FD0[2];
+extern EgoSe D_01B011D0;
+extern EgoIVec D_01B01210;
+extern EgoChrOvr D_01B01240;
+extern EgoChrMat2 D_01B01300;
+extern struct HeapMgr D_01B0DEC0;
+extern EgoPartRes *D_01B0DEEC;
 
 extern void EgoChrMat2_init(void *);
 extern void EgoChrOvr_set_fade_range(void *);
@@ -87,431 +60,276 @@ extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B04798(void *);
 extern void func_01B04AE0(void *);
 extern void func_01B04BC0(void *);
-extern void func_01B04FB0(void *);
-extern void func_01B05020(void *);
 extern void func_01B050C0(void *);
-extern void func_01B07DC0(void *);
 extern void func_01B08290(void *);
-extern void func_01B08D00(void *);
-extern void func_01B099B8(void *);
-extern void func_01B0B270(void *);
-extern void func_01B0B2A8(void *);
-extern void func_01B0BB18(void *);
-extern void EgoListItm_unlink(void *);
 
-static __inline__ void call_2a28(void *p) { void *m = p; EgoChrOvr_enable(&m); }
-static __inline__ void call_50c0(void *p) { void *m = p; func_01B050C0(&m); }
-static __inline__ void call_cb70(void *p) { void *m = p; EgoListItm_unlink(&m); }
-
-void ego_chr_ovr_death_scene_task(OvlCtx1B78 *ctx)
+static __inline__ void call_4798(EgoChr *chr, s32 v)
 {
-    register u8 *r_3_1 __asm__("$3"); /* DEBT(REG): keep $v1 for D_01B00578 base and D_01B00730 in case 0/20 */
-    register u8 *r_2_1 __asm__("$2"); /* DEBT(REG): keep $v0 for D_01B00790 / D_01B009D8 across overlapping stores */
-    union {
-        Slot1B78 w[12];
-        InitMsg1B78 init;
-        struct {
-            Slot1B78 pad0[4];
-            Slot1B78 w1[7];
-        } s1;
-        struct {
-            Slot1B78 pad0[8];
-            Slot1B78 w2[2];
-        } s2;
-    } msg;
-    OvlObj1B78 *obj = ctx->obj;
+    struct { EgoChr *chr; s32 v; } m;
+    m.chr = chr;
+    m.v = v;
+    func_01B04798(&m);
+}
+
+static __inline__ void call_4bc0(EgoChr *chr, u32 motion)
+{
+    struct { EgoChr *chr; u32 motion; } m;
+    m.chr = chr;
+    m.motion = motion;
+    func_01B04BC0(&m);
+}
+
+static __inline__ void call_50c0(EgoChr *chr)
+{
+    EgoChr *m = chr;
+    func_01B050C0(&m);
+}
+
+static __inline__ void call_8290(EgoChrVec *vec, EgoNode *parent, EgoChr *chr)
+{
+    struct { EgoChrVec *vec; EgoNode *parent; EgoChr *chr; } m;
+    m.vec = vec;
+    m.parent = parent;
+    m.chr = chr;
+    func_01B08290(&m);
+}
+
+static __inline__ void call_chr_mat2_init(EgoChrMat2 *obj, EgoNode *parent, EgoChr *chr)
+{
+    struct { EgoChrMat2 *obj; EgoNode *parent; EgoChr *chr; } m;
+    m.obj = obj;
+    m.parent = parent;
+    m.chr = chr;
+    EgoChrMat2_init(&m);
+}
+
+static __inline__ void call_chr_ovr_init(EgoChrOvr *obj, EgoNode *parent, EgoChr *chr, EgoChrMat2 *mat)
+{
+    struct { EgoChrOvr *obj; EgoNode *parent; EgoChr *chr; EgoChrMat2 *mat; } m;
+    m.obj = obj;
+    m.parent = parent;
+    m.chr = chr;
+    m.mat = mat;
+    EgoChrOvr_init(&m);
+}
+
+static __inline__ s32 call_chr_ovr_build_mdc(EgoChrOvr *obj, void *buf, u32 texBase, u32 clutBase, s32 mode, void *work,
+                                              s32 flags)
+{
+    struct {
+        EgoChrOvr *obj;
+        void *buf;
+        u32 texBase;
+        u32 clutBase;
+        s32 mode;
+        void *work;
+        s32 flags;
+        s32 ret;
+    } m;
+    m.obj = obj;
+    m.buf = buf;
+    m.texBase = texBase;
+    m.clutBase = clutBase;
+    m.mode = mode;
+    m.work = work;
+    m.flags = flags;
+    EgoChrOvr_build_mdc(&m);
+    return m.ret;
+}
+
+static __inline__ void call_chr_ovr_set_tex_mode(EgoChrOvr *obj, s32 mode, void *tex)
+{
+    struct { EgoChrOvr *obj; s32 mode; void *tex; } m;
+    m.obj = obj;
+    m.mode = mode;
+    m.tex = tex;
+    EgoChrOvr_set_tex_mode(&m);
+}
+
+static __inline__ void call_chr_ovr_set_blend_params(EgoChrOvr *obj, void *params)
+{
+    struct { EgoChrOvr *obj; void *params; } m;
+    m.obj = obj;
+    m.params = params;
+    EgoChrOvr_set_blend_params(&m);
+}
+
+static __inline__ void call_chr_ovr_enable(EgoChrOvr *obj)
+{
+    EgoChrOvr *m = obj;
+    EgoChrOvr_enable(&m);
+}
+
+static __inline__ void call_chr_ovr_set_fade_range(EgoChrOvr *obj, float f04, float f08, float f0C, float f10)
+{
+    struct { EgoChrOvr *obj; float f04, f08, f0C, f10; } m;
+    m.obj = obj;
+    m.f04 = f04;
+    m.f08 = f08;
+    m.f0C = f0C;
+    m.f10 = f10;
+    EgoChrOvr_set_fade_range(&m);
+}
+
+static __inline__ void call_chr_ovr_start_alpha_fade(EgoChrOvr *obj, s32 frames, s32 h08)
+{
+    struct { EgoChrOvr *obj; s32 frames; s32 h08; } m;
+    m.obj = obj;
+    m.frames = frames;
+    m.h08 = h08;
+    EgoChrOvr_start_alpha_fade(&m);
+}
+
+static __inline__ void call_flash_init(EgoFlash *obj, EgoNode *parent)
+{
+    struct { EgoFlash *obj; EgoNode *parent; } m;
+    m.obj = obj;
+    m.parent = parent;
+    EgoFlash_init(&m);
+}
+
+static __inline__ void call_flash_start_fade(EgoFlash *obj, float speed, u32 flags)
+{
+    struct { EgoFlash *obj; float speed; u32 flags; } m;
+    m.obj = obj;
+    m.speed = speed;
+    m.flags = flags;
+    EgoFlash_start_fade_and_detach(&m);
+}
+
+void ego_chr_ovr_death_scene_task(EgoTaskCall *ctx)
+{
+    OvlObj1B78 *obj = ctx->context;
 
 again:
     switch (obj->state) {
     case 0: {
-        Slot1B78 *p1;
-        SubA60 *pA60 = &D_01B00A60;
-        u8 *p9b8 = D_01B009B8;
-        register SubB00 *pB00 __asm__("$22"); /* DEBT(REG): keep D_01B00B00 in $s6 across case 0 setup */
-        u8 *p1240;
-        u8 *p1300;
-        void *a0p;
-        s32 one = 1;
-        pB00 = (SubB00 *)0x01B00000;
-        p1240 = (u8 *)0x01B00000;
-        __asm__ volatile("" : "+r"(pB00), "+r"(p1240)); /* DEBT(ORDER): keep lui s6/s1 before lui s0 */
-        p1300 = (u8 *)0x01B00000;
-        p1240 += 0x1240;
-        pB00 = (SubB00 *)((u8 *)pB00 + 0xB00);
-        __asm__ volatile("" : "+r"(p1300), "+r"(pB00) : "r"(p1240)); /* DEBT(ORDER): keep addiu s1/s6 before addiu s0 */
-        p1300 += 0x1300;
-        msg.init.w2 = 0x14;
-        msg.init.w0 = pA60;
-        a0p = &msg;
-        __asm__ volatile("" : "+r"(a0p) :  : "$23"); /* DEBT(ORDER): keep move a0,sp before sw s5,4(sp) and prevent s7 reuse */
-        msg.init.w1 = p9b8;
-        msg.init.b12 = one;
-        func_01B05020(a0p);
+        EgoChr *pA60 = &D_01B00A60;
+        EgoNode *p9b8 = &D_01B009B8;
+        EgoChrVec *pB00 = &D_01B00B00;
+        EgoChrOvr *p1240 = &D_01B01240;
+        EgoChrMat2 *p1300 = &D_01B01300;
 
-        pA60->w70 = one;
-        msg.w[0].p = pA60;
-        msg.w[1].u = 0;
-        func_01B04798(&msg);
+        ego_chr_init(pA60, p9b8, 0x14, 1);
+        pA60->i70 = 1;
+        call_4798(pA60, 0);
+        call_chr_mat2_init(p1300, p9b8, pA60);
+        call_chr_ovr_init(p1240, &D_01B009D8, pA60, p1300);
+        call_chr_ovr_build_mdc(p1240, D_01B009F4, 0x000F0000, 0x000BB800, 1, 0, 1);
+        call_chr_ovr_set_tex_mode(p1240, 2, op_oef2_a_get(D_01B00578, 2, 6));
+        call_chr_ovr_set_blend_params(p1240, op_oef2_a_get(D_01B00578, 3, 6));
+        call_chr_ovr_enable(p1240);
 
-        msg.w[0].p = p1300;
-        msg.w[1].p = p9b8;
-        msg.w[2].p = pA60;
-        EgoChrMat2_init(&msg);
+        call_flash_init(&D_01B00A00, &D_01B009D8);
+        call_8290(pB00, p9b8, pA60);
 
-        msg.w[0].p = p1240;
-        msg.w[1].p = D_01B009D8;
-        msg.w[2].p = pA60;
-        msg.w[3].p = p1300;
-        EgoChrOvr_init(&msg);
-
-        p1 = msg.s1.w1;
-        msg.s1.w1[1].u = D_01B009F4;
-        p1[2].u = 0x000F0000;
-        p1[3].u = 0x000BB800;
-        p1[6].u = one;
-        msg.s1.w1[0].p = p1240;
-        p1[4].u = one;
-        msg.s1.w1[5].u = 0;
-        EgoChrOvr_build_mdc(p1);
-
-        {
-            s32 a1 = 2;
-            void *ret;
-            s32 k2;
-            r_3_1 = (u8 *)0x01B00000;
-            __asm__ volatile("" : "+r"(a1)); /* DEBT(ORDER): schedule li a1,2 between lui v1 and lw a0,1400(v1) */
-            ret = op_oef2_a_get(*(void **)(r_3_1 + 0x578), a1, 6);
-            k2 = 2;
-            a0p = &msg;
-            __asm__("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp before sw v1,4(sp) */
-            msg.w[1].u = k2;
-            msg.w[2].p = ret;
-            msg.w[0].p = p1240;
-            EgoChrOvr_set_tex_mode(a0p);
-        }
-
-        msg.w[1].p = op_oef2_a_get(D_01B00578_b, 3, 6);
-        msg.w[0].p = p1240;
-        EgoChrOvr_set_blend_params(&msg);
-
-        call_2a28(p1240);
-
-        msg.w[0].p = &D_01B00A00;
-        msg.w[1].p = D_01B009D8;
-        EgoFlash_init(&msg);
-
-        msg.w[0].p = pB00;
-        msg.w[1].p = p9b8;
-        msg.w[2].p = pA60;
-        func_01B08290(&msg);
-
-        {
-            void *d578;
-            u8 *h11d0;
-            msg.w[1].p = p9b8;
-            d578 = D_01B00578_c;
-            __asm__(""); /* DEBT(ORDER): keep lw v1,1400(v0) before lui s0/v0 */
-            h11d0 = (u8 *)0x01B00000;
-            r_2_1 = (u8 *)0x01B00000;
-            msg.w[3].p = pB00;
-            __asm__ volatile("" : "+r"(h11d0), "+r"(r_2_1)); /* DEBT(ORDER): keep lui s0/v0 before addiu 1936/4560 */
-            r_2_1 += 0x790;
-            msg.w[4].p = d578;
-            msg.w[2].p = r_2_1;
-            h11d0 += 0x11D0;
-            pB00->b44 = 0;
-            a0p = &msg;
-            msg.w[0].p = h11d0;
-            msg.w[5].u = 0;
-            func_01B0B2A8(a0p);
-
-            msg.w[0].p = h11d0;
-            msg.w[1].u = 0;
-            func_01B0B270(&msg);
-        }
+        pB00->b44 = 0;
+        ego_se_init(&D_01B011D0, p9b8, &D_01B00790, &pB00->base, D_01B00578, 0);
+        ego_se_start(&D_01B011D0, 0);
 
         obj->state = 10;
-        goto again; /* DEBT(GOTO): tail-retry switch without loop.c invariant hoisting */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
 
     case 10: {
-        msg.w[0].p = &D_01B00A60;
-        msg.w[1].u = 0x10751051;
-        func_01B04BC0(&msg);
-
+        call_4bc0(&D_01B00A60, 0x10751051);
         {
             float f255 = 255.0f;
-            ColorObj1B78 *pa00 = &D_01B00A00;
+            EgoFlash *pa00 = &D_01B00A00;
             float fz = 0.0f;
             float f128 = 128.0f;
-            pa00->f28 = f255;
-            pa00->f24 = f255;
-            pa00->f20 = f255;
-            pa00->f2C = f128;
-            pa00->f38 = fz;
-            pa00->f34 = fz;
-            pa00->f30 = fz;
-            pa00->f3C = f128;
-            msg.w[0].p = pa00;
-            msg.w[1].f = 0.05f;
-            msg.w[2].u = 1;
-            EgoFlash_start_fade_and_detach(&msg);
+            pa00->color0.z = f255;
+            pa00->color0.y = f255;
+            pa00->color0.x = f255;
+            pa00->color0.w = f128;
+            pa00->color1.z = fz;
+            pa00->color1.y = fz;
+            pa00->color1.x = fz;
+            pa00->color1.w = f128;
+            call_flash_start_fade(pa00, 0.05f, 1);
         }
-
         obj->state++;
         break;
     }
 
-    case 11:
-        msg.w[0].p = &D_01B00A60;
-        func_01B04AE0(&msg);
-        if (msg.w[1].u != 0) {
-            u32 v0 = 0x10750000;
-            Slot1B78 *a0p;
-            a0p = msg.s1.w1;
-            v0 |= 0x1053;
-            msg.s1.w1[0].p = &D_01B00A60;
-            __asm__(""); /* DEBT(ORDER): keep sw s0,16(sp) before jal delay-slot sw v0,4(a0) */
-            a0p[1].u = v0;
-            func_01B04BC0(a0p);
+    case 11: {
+        struct { EgoChr *chr; u32 ret; } m;
+        m.chr = &D_01B00A60;
+        func_01B04AE0(&m);
+        if (m.ret != 0) {
+            call_4bc0(&D_01B00A60, 0x10751053);
             obj->state = 20;
             obj->timer = 0;
-            goto again; /* DEBT(GOTO): tail-retry switch without loop.c invariant hoisting */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
+    }
 
     case 20: {
-        Slot1B78 *p1;
-        VecObj1B78 *p1210;
-        register u8 *pS2 __asm__("$18"); /* DEBT(REG): keep D_01B00A60 / pBB0-2 in $s2 across case 20 */
-        register VecObj1B78 *pBB0 __asm__("$17"); /* DEBT(REG): keep D_01B00BB0 in $s1 across case 20 */
-        register u8 *p9b8 __asm__("$19"); /* DEBT(REG): keep D_01B009B8 in $s3 across case 20 */
-        u8 *pBE0;
-        u8 *pE80;
-        SubB00 *pB00;
-        float f1;
-        register void *a0p __asm__("$4"); /* DEBT(REG): pin $a0 for msg ptr tie-break across case 20 calls */
-        if (obj->timer < 20) {
-            break;
+        if (obj->timer >= 20) {
+            EgoIVec *p1210 = &D_01B01210;
+            EgoChr *pA60 = &D_01B00A60;
+            EgoVec *pBB0 = &D_01B00B50[2];
+            EgoStdMat *pBE0 = &D_01B00BE0[0];
+            EgoChrVec *pB00 = &D_01B00B00;
+            EgoStdMat *pE80 = &D_01B00BE0[2];
+            EgoVec *pB50 = &D_01B00B50[0];
+            EgoNdPart *pFD0 = &D_01B00FD0[0];
+
+            ego_ivec_init(p1210, &D_01B009B8);
+            ego_chr_get_yaw16(pA60, &p1210->v);
+            ego_std_mat_init(pE80, &D_01B009B8, &D_01B00790, &pB00->base, p1210, &D_01B00730);
+
+            ego_vec_init(pBB0, &D_01B009B8);
+            pBB0->v.x = 0.0f;
+            pBB0->v.y = -10.0f;
+            pBB0->v.z = -10.0f;
+            pBB0->v.w = 1.0f;
+
+            ego_vec_init(pB50, &D_01B009B8);
+            pB50->v.x = 1.0f;
+            pB50->v.y = 1.0f;
+            pB50->v.z = 1.0f;
+            pB50->v.w = 2.0f;
+
+            ego_std_mat_init(pBE0, &D_01B009B8, pE80, pBB0, &D_01B00760, pB50);
+            ego_part_init(pFD0, &D_01B009D8, pBE0, D_01B0DEEC, &D_01B0DEC0, 0);
+            call_chr_ovr_set_fade_range(&D_01B01240, 100.0f, 200.0f, -2000.0f, -4.0f);
+
+            obj->timer = 0;
+            obj->state++;
         }
-        p1210 = (VecObj1B78 *)0x01B00000;
-        p9b8 = (u8 *)0x01B00000;
-        __asm__ volatile("" : "+r"(p1210), "+r"(p9b8)); /* DEBT(ORDER): keep lui s5/s3 before addiu s5/s0/s3 */
-        p1210 = (VecObj1B78 *)((u8 *)p1210 + 0x1210);
-        p1 = msg.s1.w1;
-        p9b8 += 0x9B8;
-        msg.s1.w1[0].p = p1210;
-        pS2 = (u8 *)0x01B00000;
-        pBB0 = (VecObj1B78 *)0x01B00000;
-        pBE0 = (u8 *)0x01B00000;
-        __asm__ volatile("" : "+r"(pS2), "+r"(pBB0), "+r"(pBE0)); /* DEBT(ORDER): keep lui s2/s1/s6 before lui s4 and addius */
-        pB00 = (SubB00 *)0x01B00000;
-        pBB0 = (VecObj1B78 *)((u8 *)pBB0 + 0xBB0);
-        __asm__("" : "+r"(pB00), "+r"(p1), "+r"(pBB0)); /* DEBT(ORDER): keep addiu s1/s6 before addiu s2/s4 and p1 in s0 */
-        pBE0 += 0xBE0;
-        pS2 += 0xA60;
-        pB00 = (SubB00 *)((u8 *)pB00 + 0xB00);
-        __asm__(""); /* DEBT(ORDER): keep addiu s4 before sw s3,4(s0) */
-        p1[1].p = p9b8;
-        func_01B08D00(p1);
-        __asm__(""); /* DEBT(ORDER): prevent addiu s7,s6,672 from hoisting before jal 8D00 */
-
-        pE80 = pBE0 + 0x2A0;
-        {
-            float *pf20 = &p1210->f20;
-            msg.s1.w1[0].p = pS2;
-            __asm__(""); /* DEBT(ORDER): keep sw s2,16(sp) before sw v0,20(sp) */
-            msg.s1.w1[1].p = pf20;
-            func_01B04FB0(p1);
-        }
-
-        f1 = 1.0f;
-        {
-            u8 *h790 = (u8 *)0x01B00000;
-            __asm__("" : "+r"(h790)); /* DEBT(ORDER): schedule lui v0 before sw s4/s7 and addiu v0,1936 after */
-            msg.s1.w1[3].p = pB00;
-            msg.s1.w1[0].p = pE80;
-            h790 += 0x790;
-            p1[2].p = h790;
-            __asm__("" : : "m"(p1[2])); /* DEBT(ORDER): keep sw v0,8(s0) before sw s5,32(sp) and preserve p1 n_refs */
-            msg.s1.w1[4].p = p1210;
-            r_3_1 = D_01B00730;
-            a0p = p1;
-            p1[5].p = r_3_1;
-            __asm__("" : : "m"(p1[5])); /* DEBT(ORDER): keep sw v1,20(s0) before sw s3,4(s0) and preserve p1 n_refs */
-            p1[1].p = p9b8;
-            func_01B099B8(a0p);
-        }
-
-        pS2 = (u8 *)(pBB0 - 2);
-        __asm__ volatile("" : "+r"(pS2)); /* DEBT(ORDER): place addiu s2,s1,-96 in jal 99B8 delay slot */
-        msg.s1.w1[0].p = pBB0;
-        p1[1].p = p9b8;
-        func_01B07DC0(p1);
-        pBB0->f20 = 0.0f;
-        pBB0->f24 = -10.0f;
-        pBB0->f28 = -10.0f;
-        pBB0->f2C = f1;
-
-        msg.s1.w1[0].p = pS2;
-        p1[1].p = p9b8;
-        func_01B07DC0(p1);
-        {
-            float f2 = 2.0f;
-            u8 *h760;
-            h760 = (u8 *)0x01B00000;
-            ((VecObj1B78 *)pS2)->f28 = f1;
-            __asm__ volatile("" : "+r"(h760)); /* DEBT(ORDER): schedule lui v0 before swc1 f20,40(s2) and addiu v0,1888 after */
-            h760 += 0x760;
-            ((VecObj1B78 *)pS2)->f2C = f2;
-            a0p = p1;
-            ((void **)p1)[1] = p9b8;
-            __asm__("" : : "m"(((void **)p1)[1])); /* DEBT(ORDER): keep sw s3,4(s0) before sw s7,24(sp) and preserve p1 n_refs */
-            ((void **)msg.s1.w1)[2] = pE80;
-            ((void **)msg.s1.w1)[3] = pBB0;
-            ((void **)p1)[4] = h760;
-            msg.s1.w1[5].p = pS2;
-            ((VecObj1B78 *)pS2)->f24 = f1;
-            ((VecObj1B78 *)pS2)->f20 = f1;
-            msg.s1.w1[0].p = pBE0;
-            func_01B099B8(a0p);
-        }
-
-        {
-            ObjPT *deec;
-            u8 *h3;
-            u8 *h4;
-            deec = D_01B0DEEC;
-            r_2_1 = D_01B009D8;
-            h3 = (u8 *)0x01B00000;
-            h4 = (u8 *)0x01B10000;
-            __asm__ volatile("" : "+r"(h3), "+r"(h4)); /* DEBT(ORDER): keep lui v1/a1 before addiu 4048/-8512 */
-            h3 += 0xFD0;
-            h4 -= 0x2140;
-            msg.s1.w1[0].p = h3;
-            a0p = p1;
-            p1[1].p = r_2_1;
-            msg.s1.w1[2].p = pBE0;
-            msg.s1.w1[3].p = deec;
-            p1[4].p = h4;
-            msg.s1.w1[5].u = 0;
-            func_01B0BB18(a0p);
-        }
-
-        {
-            u8 *h1240 = (u8 *)0x01B00000;
-            float f100;
-            float f200;
-            float fm2000;
-            float fm4;
-            __asm__("" : "+r"(h1240)); /* DEBT(ORDER): schedule lui v0 before f100/f200 loads and addiu 4672 after */
-            f100 = 100.0f;
-            f200 = 200.0f;
-            h1240 += 0x1240;
-            fm2000 = -2000.0f;
-            a0p = p1;
-            fm4 = -4.0f;
-            __asm__ volatile("" : "+r"(a0p) : "f"(fm4)); /* DEBT(ORDER): keep f2/f3/f1/f0 materialization order before stores */
-            msg.s1.w1[0].p = h1240;
-            p1[1].f = f100;
-            __asm__("" : : "m"(p1[1].f)); /* DEBT(ORDER): keep swc1 f2,4(s0) before swc1 f3,8(s0) and preserve p1 n_refs */
-            p1[2].f = f200;
-            p1[3].f = fm2000;
-            __asm__("" : : "m"(p1[3].f)); /* DEBT(ORDER): keep swc1 f1,12(s0) before delay-slot swc1 f0,16(s0) */
-            p1[4].f = fm4;
-            EgoChrOvr_set_fade_range(a0p);
-        }
-
-        obj->timer = 0;
-        obj->state++;
         break;
     }
 
     case 21: {
-        Slot1B78 *p1;
-        VecObj1B78 *pBB0;
-        VecObj1B78 *pB80;
-        u8 *p9b8;
-        u8 *pD30;
-        u8 *pE80;
-        u8 *p10D0;
-        void *a0p;
-        if (obj->timer < 125) {
-            break;
-        }
-        pBB0 = (VecObj1B78 *)0x01B00000;
-        __asm__("" : "+r"(pBB0)); /* DEBT(ORDER): keep lui s3 before lui s2 */
-        p9b8 = (u8 *)0x01B00000;
-        __asm__("" : "+r"(p9b8)); /* DEBT(ORDER): keep lui s2 before addiu s3/s0/s1/s2 */
-        pBB0 = (VecObj1B78 *)((u8 *)pBB0 + 0xBB0);
-        p1 = msg.s1.w1;
-        pB80 = pBB0 - 1;
-        p9b8 += 0x9B8;
-        msg.s1.w1[0].p = pB80;
-        __asm__(""); /* DEBT(ORDER): keep sw s1,16(sp) before lui s4/s5 */
-        pD30 = D_01B00BE0[1];
-        p10D0 = D_01B010D0;
-        a0p = p1;
-        __asm__ volatile("" : "+r"(p1)); /* DEBT(ORDER): keep p1 in s0 over pB80 (s1) and move a0,s0 before sw s2,4(s0) */
-        p1[1].p = p9b8;
-        pE80 = pD30 + 0x150;
-        func_01B07DC0(a0p);
-        {
-            float f1_21 = 1.0f;
-            u8 *h760;
-            float f325;
-            h760 = (u8 *)0x01B00000;
-            __asm__("" : "+r"(h760)); /* DEBT(ORDER): schedule lui v0 before f325 materialization and addiu 1888 after */
-            f325 = 0.325f;
-            h760 += 0x760;
-            pB80->f28 = f1_21;
-            a0p = p1;
-            __asm__ volatile("" : "+r"(a0p) : "m"(pB80->f2C)); /* DEBT(ORDER): keep swc1 f0,40(s1) and move a0,s0 before swc1 f1,44(s1) */
-            pB80->f2C = f325;
-            p1[1].p = p9b8;
-            msg.s1.w1[2].p = pE80;
-            msg.s1.w1[3].p = pBB0;
-            p1[4].p = h760;
-            msg.s1.w1[5].p = pB80;
-            pB80->f24 = f1_21;
-            pB80->f20 = f1_21;
-            msg.s1.w1[0].p = pD30;
-            func_01B099B8(a0p);
-        }
+        if (obj->timer >= 125) {
+            EgoVec *pBB0 = &D_01B00B50[2];
+            EgoVec *pB80 = &D_01B00B50[1];
+            EgoStdMat *pD30 = &D_01B00BE0[1];
+            EgoNdPart *p10D0 = &D_01B00FD0[1];
+            EgoStdMat *pE80 = &D_01B00BE0[2];
 
-        {
-            MsgBB18 *m = (MsgBB18 *)p1;
-            ((MsgBB18 *)msg.s1.w1)->obj = (ObjET *)p10D0;
-            m->p9d8 = D_01B009D8;
-            ((MsgBB18 *)msg.s1.w1)->node = (ObjCT *)pD30;
-            ((MsgBB18 *)msg.s1.w1)->deec = D_01B0DEEC;
-            m->dec0 = D_01B0DEC0;
-            m->flag = 1;
-            func_01B0BB18(m);
+            ego_vec_init(pB80, &D_01B009B8);
+            pB80->v.x = 1.0f;
+            pB80->v.y = 1.0f;
+            pB80->v.z = 1.0f;
+            pB80->v.w = 0.325f;
+
+            ego_std_mat_init(pD30, &D_01B009B8, pE80, pBB0, &D_01B00760, pB80);
+            ego_part_init(p10D0, &D_01B009D8, pD30, D_01B0DEEC, &D_01B0DEC0, 1);
+            call_chr_ovr_start_alpha_fade(&D_01B01240, 0x78, 0x10);
+            obj->state++;
         }
-
-        msg.s1.w1[0].p = D_01B01240;
-        p1[1].u = 0x78;
-        p1[2].u = 0x10;
-        EgoChrOvr_start_alpha_fade(p1);
-
-        obj->state++;
         break;
     }
 
     case 22: {
-        Slot1B78 *p1 = msg.s1.w1;
-        msg.s1.w1[0].p = &D_01B00A60;
-        func_01B04AE0(p1);
-        if (msg.s1.w1[1].u != 0) {
-            u32 v0 = 0x10750000;
-            Slot1B78 *a0p;
-            a0p = msg.s2.w2;
-            v0 |= 0x1054;
-            msg.s2.w2[0].p = &D_01B00A60;
-            __asm__(""); /* DEBT(ORDER): keep sw s0,32(sp) before jal delay-slot sw v0,4(a0) */
-            a0p[1].u = v0;
-            func_01B04BC0(a0p);
+        struct { EgoChr *chr; u32 ret; } m;
+        m.chr = &D_01B00A60;
+        func_01B04AE0(&m);
+        if (m.ret != 0) {
+            call_4bc0(&D_01B00A60, 0x10751054);
             obj->state++;
         }
         break;
@@ -520,13 +338,13 @@ again:
     case 23:
         if (obj->timer >= 210) {
             obj->state = 10000;
-            goto again; /* DEBT(GOTO): tail-retry switch without loop.c invariant hoisting */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
     case 10000:
         call_50c0(&D_01B00A60);
-        call_cb70(ctx->w00);
+        ego_task_unlink(ctx->task);
         break;
     }
 

@@ -171,7 +171,7 @@ retry:
             next_item:;
             }
             st->state = 20;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
     case 20:
         st->frame = 0;
@@ -209,7 +209,7 @@ retry:
             func_01B0BEC8(&sk.args);
 
             st->state = 40;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 40:
@@ -295,7 +295,7 @@ retry:
     case 43:
         if (st->frame >= 50) {
             st->state = 30;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 30:
@@ -334,7 +334,7 @@ retry:
         ego_effect_start_task(D_01B0E2B0 + st->w30 * 0x1020);
         if (++st->w30 >= 8) {
             st->state = 50;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         st->w28 = (MsRnd() & 3) + 2;
         break;
@@ -364,7 +364,7 @@ retry:
             EgoBgVal_start_fade_with_threshold(&sk.args);
 
             st->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:
