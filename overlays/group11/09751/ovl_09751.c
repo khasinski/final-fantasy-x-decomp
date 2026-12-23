@@ -61,7 +61,7 @@ int Sg_GetCurExecFrames(void);
 void Ch_ModelSetHide(void *h, int a, int b);
 float frnd(void);
 
-P51Part *func_01B00698(P51Part *p, int n)
+P51Part *particle_slot_pool_alloc(P51Part *p, int n)
 {
     do {
         if (p->enabled == 0) {
@@ -72,12 +72,12 @@ P51Part *func_01B00698(P51Part *p, int n)
     return 0;
 }
 
-void func_01B006C0(float *out, float len, int angle)
+void vec3_from_yaw_len(float *out, float len, int angle)
 {
 #include "shared/vec_polar_09559_body.inc.c"
 }
 
-void func_01B00728(void *res)
+void separation_cue_resources(void *res)
 {
     void **p0 = &D_01B00F44;
 
@@ -87,7 +87,7 @@ void func_01B00728(void *res)
     *p0 = op_oef2_a_get(res, 6, 0);
 }
 
-void func_01B00798(P51Ent *e, int chr)
+void penance_actor_init(P51Ent *e, int chr)
 {
     int v;
     int pad[4];
@@ -101,7 +101,7 @@ void func_01B00798(P51Ent *e, int chr)
     }
 }
 
-void func_01B00810(P51Ent *e, int state)
+void penance_actor_set_motion(P51Ent *e, int state)
 {
     if (e->chr != 255) {
         e->cnt = 0;
@@ -110,7 +110,7 @@ void func_01B00810(P51Ent *e, int state)
     }
 }
 
-void func_01B00850(P51Part *o, int id,
+void particle_slot_start_transform(P51Part *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -131,7 +131,7 @@ void func_01B00850(P51Part *o, int id,
     o->scale[3] = 1.0f;
 }
 
-void func_01B00960(P51Part *o)
+void particle_slot_update_active(P51Part *o)
 {
     if (o->enabled != 0) {
         pppSetMatrix((Slot80 *)o);
@@ -144,13 +144,13 @@ void func_01B00960(P51Part *o)
     }
 }
 
-int func_01B009F8(int eff_id)
+int separation_init(int eff_id)
 {
     D_01B00F40 = eff_id;
     D_01D01784 = MsGetEff2Chr(eff_id);
-    func_01B00798(&D_01D01788, D_01D01784);
+    penance_actor_init(&D_01D01788, D_01D01784);
     D_01D01780 = 0;
-    func_01B00728(D_01D12B90);
+    separation_cue_resources(D_01D12B90);
     _pppInitData(&D_01D017B0, D_01B00040);
     pppInitEnv(&D_01B00F48, &D_01D017B0, D_01B00F80, 0x100000);
     return 0;
@@ -166,7 +166,7 @@ int func_01B00A90(void)
     return 0;
 }
 
-int func_01B00A98(void)
+int separation_update(void)
 {
     unsigned n;
     P51Part *p;
@@ -205,19 +205,19 @@ int func_01B00A98(void)
         return g_pppUpdatePaused;
     }
     if (D_01D01780 == 0) {
-        func_01B00810(&D_01D01788, 200);
+        penance_actor_set_motion(&D_01D01788, 200);
         Ch_ModelSetHide(D_01D01788.hnd, 0, 0);
         Ch_ModelSetHide(D_01D01788.hnd, 3, 0);
     }
     switch (D_01D01788.state) {
     case 200:
         if (D_01D01788.cnt == D_01D01788.dur) {
-            func_01B00810(&D_01D01788, 201);
+            penance_actor_set_motion(&D_01D01788, 201);
         }
         break;
     case 201:
         if (D_01D01788.cnt == 90) {
-            func_01B00810(&D_01D01788, 202);
+            penance_actor_set_motion(&D_01D01788, 202);
         }
         break;
     case 202:
@@ -225,18 +225,18 @@ int func_01B00A98(void)
     }
     n = D_01D01780 - 5;
     if (n < 300 && (n & 7) == 0) {
-        p = func_01B00698(D_01D00F80, 16);
+        p = particle_slot_pool_alloc(D_01D00F80, 16);
         if (p != 0) {
             a = frnd() - 1.0f;
             a = a * 1000.0f + 5000.0f;
             s = frnd() - 1.0f;
             s = s * 65536.0f;
-            func_01B006C0(v, a, (int)s);
+            vec3_from_yaw_len(v, a, (int)s);
             v[1] = v[0];
             a = frnd() - 1.0f;
             v[0] = a * 25000.0f;
             b = frnd() - 1.0f; b = 0.15f + b * 0.075f;
-            func_01B00850(p, 0, v[0], v[1], v[2], 0.0f, s, 0.0f, b, b, b);
+            particle_slot_start_transform(p, 0, v[0], v[1], v[2], 0.0f, s, 0.0f, b, b, b);
         }
         if (n == 0) {
             op_oef2_se_on(D_01B00F44, 64, 256);
@@ -248,7 +248,7 @@ int func_01B00A98(void)
     return 0;
 }
 
-int func_01B00D80(void)
+int separation_draw(void)
 {
     float m[16];
     union { float f[4]; u_long128 q; } t;
@@ -271,7 +271,7 @@ int func_01B00D80(void)
         if (p->enabled != 0) {
             t.q = p->position_09751.q;
             sceVu0ApplyMatrix(&p->position_09751, m, &t);
-            func_01B00960(p);
+            particle_slot_update_active(p);
             p->position_09751.q = t.q;
         }
     }

@@ -4561,3 +4561,31 @@ overlays/group11/09749/ovl_09749.c	func_01B00E70	obliteration_init	Initializes c
 overlays/group11/09749/ovl_09749.c	func_01B010B8	obliteration_get_muzzle_pos	Computes midpoint between bones 0x11 and 0x14 offset forward along yaw by len for Obliteration beam origin.
 overlays/group11/09749/ovl_09749.c	func_01B01198	obliteration_update	Drives Obliteration motions 0xC0-0xC4, spawns 12 bone-attached orbs, beam, 16 ground impacts, and applies damage.
 overlays/group11/09749/ovl_09749.c	func_01B01770	obliteration_draw	Updates color scale, flashes, beam, 16 impacts, 12 bone-6 orbs, framebuffer fade, and terminates when all finish.
+overlays/group11/09751/ovl_09751.c	func_01B00698	particle_slot_pool_alloc	Scans an array of n particle slots and returns the first disabled slot (or NULL).
+overlays/group11/09751/ovl_09751.c	func_01B006C0	vec3_from_yaw_len	Rotates (len, 0, 0) around Y by -angle via pppGetRotMatrixY (canonical vec3_from_yaw_len).
+overlays/group11/09751/ovl_09751.c	func_01B00728	separation_cue_resources	Binds OEF2 resource, cues textures/sounds, and caches SE 0 for Penance Separation.
+overlays/group11/09751/ovl_09751.c	func_01B00798	penance_actor_init	Stores actor character ID, handle, and battle yaw in a Penance actor entry.
+overlays/group11/09751/ovl_09751.c	func_01B00810	penance_actor_set_motion	Starts a battle motion on a Penance actor entry and resets its frame counter and duration.
+overlays/group11/09751/ovl_09751.c	func_01B00850	particle_slot_start_transform	Starts a PPP particle part in a slot with position, rotation, and scale (canonical particle_slot_start_transform).
+overlays/group11/09751/ovl_09751.c	func_01B00960	particle_slot_update_active	Builds world/view/screen matrices and advances an active PPP particle slot (canonical particle_slot_update_active).
+overlays/group11/09751/ovl_09751.c	func_01B009F8	separation_init	Initializes Penance actor entry, OEF2 resources, and PPP heap for Penance shell Separation.
+overlays/group11/09751/ovl_09751.c	func_01B00A98	separation_update	Plays motions 200-202, reveals shell model parts 0 and 3, and spawns 16 random debris particles around Penance.
+overlays/group11/09751/ovl_09751.c	func_01B00D80	separation_draw	Transforms and updates 16 bone-6-attached debris slots, hides shell part 0 on completion, and terminates.
+overlays/group11/09752/ovl_09752.c	func_01B00698	effect_path3_flash_trapezoid	Computes fade-in/hold/fade-out alpha and emits a fullscreen flash via op_flash_path3.
+overlays/group11/09752/ovl_09752.c	func_01B00720	scene_screen_flash_draw	Draws a timed fade-in/fade-out fullscreen colored flash quad (canonical scene_screen_flash_draw).
+overlays/group11/09752/ovl_09752.c	func_01B00830	particle_slot_pool_alloc	Scans an array of n particle slots and returns the first disabled slot (or NULL).
+overlays/group11/09752/ovl_09752.c	func_01B00858	vec3_from_yaw_len	Rotates (len, 0, 0) around Y by -angle via pppGetRotMatrixY (canonical vec3_from_yaw_len).
+overlays/group11/09752/ovl_09752.c	func_01B008C0	penance_death_cue_resources	Binds OEF2 resource, cues textures/sounds, and caches 2 SE handles for Penance Death.
+overlays/group11/09752/ovl_09752.c	func_01B00950	penance_actor_set_visible	Sets visibility on a Penance actor entry if its character ID is valid (!= 255).
+overlays/group11/09752/ovl_09752.c	func_01B00970	penance_death_actor_init	Captures Penance handle, root global matrix, yaw, position, quarter-height center, width, and initial alpha.
+overlays/group11/09752/ovl_09752.c	func_01B00A58	penance_actor_set_motion	Starts a battle motion on a Penance actor entry and resets its frame counter and duration.
+overlays/group11/09752/ovl_09752.c	func_01B00A98	penance_death_apply_org_pos	Copies the animated root translation vector v60 into the origin matrix translation row v50.
+overlays/group11/09752/ovl_09752.c	func_01B00AA8	penance_death_hsv_fade_step	Applies HSV desaturation/brightening and fades model alpha bAC across a frame range.
+overlays/group11/09752/ovl_09752.c	func_01B00B40	penance_death_morph_vertices	Transforms all MDC submesh vertices into world space and morphs them radially toward a sphere around ref.
+overlays/group11/09752/ovl_09752.c	func_01B00D78	penance_death_draw_morphed_mdc	Draws all submeshes of the copied MDC model using the morphed vertex array via op_md_chara_path3.
+overlays/group11/09752/ovl_09752.c	func_01B00E30	mdc_count_total_vertices	Sums vertex counts across all submeshes in an MDC model.
+overlays/group11/09752/ovl_09752.c	func_01B00E78	particle_slot_start_transform	Starts a PPP particle part in a slot with position, rotation, and scale (canonical particle_slot_start_transform).
+overlays/group11/09752/ovl_09752.c	func_01B00F88	particle_slot_update_active	Builds world/view/screen matrices and advances an active PPP particle slot (canonical particle_slot_update_active).
+overlays/group11/09752/ovl_09752.c	func_01B01020	penance_death_init	Initializes Penance Death actor entry, OEF2 resources, and 2MB PPP heap.
+overlays/group11/09752/ovl_09752.c	func_01B010C8	penance_death_update	Hides arms, builds MDC copy and HSV buffer, rises and morphs Penance into a collapsing sphere, spawns sparks and final explosion.
+overlays/group11/09752/ovl_09752.c	func_01B01650	penance_death_draw	Draws morphed Penance MDC, environment reflection pass, strobe flashes, particles, and restores character state on finish.
