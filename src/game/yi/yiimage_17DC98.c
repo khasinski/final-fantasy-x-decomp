@@ -79,14 +79,10 @@ u32 yiImage_AllocVram(u32 bytes, s32 fmt)
 }
 
 s32 yiVramIsRegion1PartlyUsed(void) {
-    /* DEBT(REG): Keep the default and conditional return values in v0. */
-    register s32 var_2 __asm__("$2");
-
-    var_2 = 0;
-    if (g_YiVramRegion1Next != g_YiVramRegion1Limit) {
-        var_2 = g_YiVramRegion1Next != 0xF0000;
+    if (g_YiVramRegion1Next != g_YiVramRegion1Limit && g_YiVramRegion1Next != 0xF0000) {
+        return 1;
     }
-    return var_2;
+    return 0;
 }
 
 void yiVramSetLimit(s32 arg0) {
