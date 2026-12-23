@@ -319,7 +319,7 @@ int Native_400e_EnableCalcMap(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_400f_EnableDrawMap(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_4010_DropArgs(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_4014_EnFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-void Native_4015_SetFocus(Actor *a, void *op, ScriptCtx *ctx);
+int Native_4015_SetFocus(Actor *a, void *op, ScriptCtx *ctx);
 int Native_4016_PlayerSetSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_4017_IdSetMapTable(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_4018_IdGetMapTable(Actor *a, AtelOpState *op, ScriptCtx *ctx);

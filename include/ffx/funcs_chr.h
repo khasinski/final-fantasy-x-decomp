@@ -368,7 +368,7 @@ void Sg_FadeReset(void);
 s16 Sg_FadeGetCounter(void);
 s32 Sg_EnFocus(s32 v);
 s32 Sg_GetFocusEnable(void);
-void Sg_SetFocus(s32 i, s32 v);
+int Sg_SetFocus(s32 i, s32 v);
 void Sg_DrawFilter(void);
 void Sg_AccRequestCurrent(int unused);
 void Sg_AccSetDrawMap(int v);

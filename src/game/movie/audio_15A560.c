@@ -334,7 +334,7 @@ typedef struct {
     u8 b[0x700];
 } Ac3NullBlk;
 
-/* A PCM sample. The original reads the length again after each store, so the store is one that may overlap everything. */
+/* DEBT(FAKE): plain s16 samples. The union only makes the store in null_ac3_data_ten alias everything, so that the length is read again after it. */
 typedef union PcmSample {
     s16 value;
     u8 byte[2];

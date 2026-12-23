@@ -75,20 +75,17 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
     R0Blk *hdr = (R0Blk *)p - 1;
     u8 *rname = name;
     s32 idx = 0;
-    char (*table)[0x20] = (char (*)[0x20])0x05FB0000;
+    int i; /* separator behind the file name, then the slot */
+    char (*table)[0x20] = MEM_DEBUG_NAME_TABLE;
 
     if (ffx_debugmode == 0 || p == 0) {
         return;
     }
     if (rname != 0) {
-        register int sep __asm__("$18") = ' '; /* DEBT(REG): Keep the name separator in s2 across line formatting. */
-        int col = ':';
-
-        __asm__("" : "+r"(table) : "r"(sep)); /* DEBT(ORDER): Materialize the default space before testing the line number. */
+        i = ' ';
         if (line >= 1) {
-            sep = col;
+            i = ':';
         }
-
         if (line > 0) {
             sprintf(linebuf, g_SgMemLineNumFmt, line);
         } else {
@@ -100,7 +97,7 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
             if (off < 0) {
                 off = 0;
             }
-            sprintf(buf, g_SgMemNameLineFmt, rname + off, sep, linebuf);
+            sprintf(buf, g_SgMemNameLineFmt, rname + off, i, linebuf);
             if (off != 0) {
                 buf[0] = '*';
             }
@@ -109,36 +106,24 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
         }
         if ((hdr->info & 0x07FF0000) != 0) {
             memset((void *)((((u32)hdr->info >> 11) & 0xFFE0) | (uptr)table), 0, 0x20);
-            strncpy((void *)((uptr)table | (((MemBlk *)hdr)->name_idx << 5)), buf, 0x1F);
+            strncpy(table[((MemBlk *)hdr)->name_idx], buf, 0x1F);
             table[((MemBlk *)hdr)->name_idx][0x1F] = 0;
             idx = ((u32)hdr->info >> 16) & 0x7FF;
         } else {
-            char *slot;
-            int i;
-            char *cur;
-
-            slot = (char *)table + 0x20;
             i = 1;
-            cur = slot;
             do {
-                if (*cur == 0) {
-                    memset(slot, 0, 0x20);
+                if (table[i][0] == 0) {
+                    memset(table[i], 0, 0x20);
                     idx = i;
-                    strncpy(slot, buf, 0x1F);
-                    slot[0x1F] = 0;
+                    strncpy(table[i], buf, 0x1F);
+                    table[i][0x1F] = 0;
                     break;
                 }
-                {
-                    register char *t3 __asm__("$3") = slot; /* DEBT(REG): Advance the name slot via v1. */
-                    __asm__("" : "+r"(slot), "+r"(cur) : "r"(i)); /* DEBT(ORDER): Initialize the slot cursor before scanning names. */
-                    i++;
-                    slot = t3 + 0x20;
-                }
-                cur += 0x20;
+                i++;
             } while (i < 0x800);
         }
     }
-    hdr->info = (hdr->info & 0xF800FFFF) | ((idx & 0x7FF) << 16);
+    ((MemBlk *)hdr)->name_idx = idx;
 }
 
 void Sg_MemSetCurrentAddr(void *a)
@@ -380,16 +365,14 @@ void Sg_MemSetAlign(int a)
 
 void *Sg_MemGet(s32 from_tail, s32 heap_id, s32 kind, s32 size, void *name)
 {
-    register u32 align __asm__("$4");
-    s32 r_3_1;
     R0Heap *h;
     MemBlk *blk;
     MemBlk *new_blk;
+    s32 free_sz;
     u32 aligned_sz;
     s32 rem;
     int min_rem;
 
-retry:
     h = &g_SgMemHeaps[heap_id];
     min_rem = 0x10;
     if (name == 0) {
@@ -408,11 +391,8 @@ retry:
                     goto not_found; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             }
-            {
-                s32 diff = (u8 *)blk->end - (u8 *)blk;
-                r_3_1 = diff - 0x10;
-                rem = r_3_1 - aligned_sz;
-            }
+            free_sz = (u8 *)blk->end - (u8 *)blk - 0x10;
+            rem = free_sz - aligned_sz;
             if (rem == min_rem) {
                 goto alloc_found; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -431,11 +411,9 @@ retry:
             blk = blk->next;
         }
     } else {
-        u32 total_sz = aligned_sz + 0x10;
         blk = h->free_min;
         for (;;) {
             MemBlk *end;
-            s32 free_sz;
             u32 pad;
 
             while (blk->kind != 0) {
@@ -445,55 +423,37 @@ retry:
                 }
             }
             end = blk->end;
-            {
-                align = g_SgMemAlignMask;
-                pad = 0;
-                free_sz = (u8 *)end - (u8 *)blk - 0x10;
-                if (align != 0) {
-                    u32 mis = ((uptr)blk + 0x10) & align;
-                    if (mis != 0) {
-                        mis--;
-                        pad = align - mis;
-                    }
+            pad = 0;
+            free_sz = (u8 *)end - (u8 *)blk - 0x10;
+            if (g_SgMemAlignMask != 0) {
+                u32 mis = ((uptr)blk + 0x10) & g_SgMemAlignMask;
+                if (mis != 0) {
+                    pad = g_SgMemAlignMask + 1 - mis;
                 }
             }
             rem = free_sz - (aligned_sz + pad);
             if (rem >= 0x10) {
                 if (pad != 0) {
-                    new_blk = (MemBlk *)((u8 *)blk + pad);
-                    {
-                        int sz = 0x10;
-                        int z = 0;
-                        memset(new_blk, z, sz);
-                    }
-                    blk->end->next = new_blk;
-                    new_blk->end = blk->end;
-                    new_blk->next = blk;
-                    blk->end = new_blk;
-                    blk = new_blk;
+                    MemBlk *b = (MemBlk *)((u8 *)blk + pad);
+                    memset(b, 0, 0x10);
+                    blk->end->next = b;
+                    b->end = blk->end;
+                    b->next = blk;
+                    blk->end = b;
+                    blk = b;
                 }
                 if (rem != min_rem) {
-                    new_blk = (MemBlk *)((u8 *)blk + total_sz);
-                    memset(new_blk, 0, 0x10);
+                    MemBlk *b = (MemBlk *)((u8 *)blk + (aligned_sz + 0x10));
+                    memset(b, 0, 0x10);
                     if (blk == h->free_min) {
-                        h->free_min = new_blk;
+                        h->free_min = b;
                     }
-                    {
-                        MemBlk *e = blk->end;
-                        u32 mask;
-                        s32 kmask;
-                        __asm__(""); /* DEBT(ORDER): Read the following block before preparing masks. */
-                        mask = 0xE7FFFFFFU;
-                        __asm__ volatile("" : "+r"(mask)); /* DEBT(ORDER): Prepare the heap ID mask before the kind mask. */
-                        kmask = -16;
-                        __asm__("" :  : "r"(kmask)); /* DEBT(ORDER): Finish both masks before relinking the split block. */
-                        e->next = new_blk;
-                        new_blk->end = blk->end;
-                        new_blk->next = blk;
-                        blk->end = new_blk;
-                        __asm__("" : "+r"(new_blk)); /* DEBT(ORDER): Publish the new link before setting the block flags. */
-                        ((R0Blk *)new_blk)->flags = ((((R0Blk *)new_blk)->flags & mask) | ((heap_id & 3) << 27)) & kmask;
-                    }
+                    blk->end->next = b;
+                    b->end = blk->end;
+                    b->next = blk;
+                    blk->end = b;
+                    b->heap_id = heap_id;
+                    b->kind = 0;
                 }
                 goto alloc_found; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -518,49 +478,16 @@ not_found:
         );
         BREAK();
     }
-    goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+    return Sg_MemGet(from_tail, heap_id, kind, size, name);
 
 alloc_found:
-    {
-        u32 hid = heap_id & 3;
-        register s32 f __asm__("$5") = (s32)((R0Blk *)blk)->flags; /* DEBT(REG): Build allocation flags in a1 while preparing the PC. */
-        u32 pc;
-        u32 k;
-        u32 v1;
-        r_3_1 = -16;
-        f &= r_3_1;
-        pc = g_SgMemRtAddr;
-        __asm__(""); /* DEBT(ORDER): Load the saved PC before inserting the allocation kind. */
-        k = kind & 0xF;
-        pc &= 0x3FFFFFU;
-        f |= k;
-        pc <<= 4;
-        {
-            register u32 mpc __asm__("$3") = 0xFC00000FU; /* DEBT(REG): Reuse v1 for the PC mask after clearing the kind. */
-            v1 = (f & mpc) | pc;
-        }
-        {
-            register u32 hs __asm__("$6"); /* DEBT(REG): Shift the heap ID into a2 before combining flags. */
-            v1 &= 0xE7FFFFFFU;
-            hs = hid << 27;
-            align = 0xFBFF0000U;
-            __asm__("" :  : "r"(align)); /* DEBT(ORDER): Load the upper checksum mask before inserting the heap ID. */
-            v1 |= hs;
-            align |= 0xFFFFU;
-            g_SgMemAlignMask = 0;
-            __asm__(""); /* DEBT(ORDER): Clear the alignment request before committing flags. */
-            v1 &= align;
-            ((R0Blk *)blk)->flags = v1;
-        }
-    }
-    {
-        void *ret;
-        __asm__(""); /* DEBT(ORDER): Store the header before computing the payload address. */
-        ret = blk + 1;
-        __asm__("" :  : "r"(ret)); /* DEBT(ORDER): Compute the payload before clearing the retry flag. */
-        g_SgMemErrorIgnore = 0;
-        return ret;
-    }
+    g_SgMemAlignMask = 0;
+    blk->kind = kind;
+    blk->pc = g_SgMemRtAddr;
+    blk->heap_id = heap_id;
+    blk->chk = 0;
+    g_SgMemErrorIgnore = 0;
+    return blk + 1;
 }
 
 void *Sg_MemRealloc(s32 a, s32 b, void *c, s32 d) {

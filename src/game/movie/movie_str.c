@@ -799,25 +799,32 @@ int MovieViewer_IntraDecode(void *arg)
 void IpuLoadMacroblock(int idx, int mvx, int mvy);
 void MovieViewer_BlockStep(int idx, int mvx, int mvy, int type);
 
+/* Decodes one motion code from the IPU input (command VDEC with the motion code table) and returns the result register,
+ * whose low 16 bits are the signed code. */
+static inline int mov_ipu_motion_code(void)
+{
+    IPU_CMD = 0x38000000;
+    while (IPU_BUSY)
+        ;
+    return IPU_CMD;
+}
+
 int MovieViewer_PredictedDecode(void *arg)
 {
     MovieFrameHeader *hdr = (MovieFrameHeader *)D_0030DDF0->p5059C;
-    int quant;
+    u32 ctrl;
+    u32 quant;  /* quantiser step of the intra blocks */
+    u32 quantP; /* quantiser step of the blocks with motion */
     int sz;
+    /* fields of IPU_CTRL: intra DC precision, quantiser scale type, and (controlE) alternate scan */
     u32 idp;
     u32 qst;
-    u32 ctrl;
-    int quantP;
-    int first = 1;
     u32 v;
-    u32 q;
-    int t;
-    int mvx;
-    int mvy;
-    int mb;
     int idx;
-    u32 val;
-    int type;
+    int first; /* reset the DC prediction */
+    int type; /* 1 motion and difference, 2 intra, 3 motion only, 4 end of the frame */
+    s16 mvx;
+    s16 mvy;
 
     sz = hdr->payloadSize;
     quant = hdr->command9;
@@ -826,6 +833,7 @@ int MovieViewer_PredictedDecode(void *arg)
     qst = hdr->controlF & 1;
     ctrl = hdr->controlE << 20;
     ctrl += (qst << 22) + (idp << 16);
+    first = 1;
     IPU_CTRL = ctrl + 0x01200000;
     v = IPU_CTRL | 0x40000000;
     IPU_CTRL = v + ctrl;
@@ -835,55 +843,38 @@ int MovieViewer_PredictedDecode(void *arg)
     TexAnim_LoadImage101((sptr)D_0030DDF0->p5059C, sz);
     mvx = 0;
     mvy = 0;
+    idx = -1;
     while (1) {
-        mb = 0;
-    again: /* DEBT(GOTO): the loop is entered at more than one place */
         IPU_CMD = 0x30000000;
-        idx = mb;
+        idx++;
         while (IPU_BUSY)
             ;
-        val = IPU_CMD;
-        type = val & 0xFFFF;
+        type = IPU_CMD & 0xFFFF;
         if (type == 4) {
             break;
         }
-        mb++;
         do {
             IPU_CMD = 0x30000000;
             while (IPU_BUSY)
                 ;
         } while ((IPU_CMD & 0xFFFF) == 0x23);
-        if (val & 1) {
-            IPU_CMD = 0x38000000;
-            while (IPU_BUSY)
-                ;
-            mvx = (s32)(IPU_CMD << 20) >> 16;
-            IPU_CMD = 0x38000000;
-            {
-                register volatile s32 *port __asm__("$6") = (volatile s32 *)&IPU_CTRL; /* DEBT(REG): keep the IPU polling address in a2 */
-                while (*port < 0)
-                    ;
-            }
-            mvy = (s32)(IPU_CMD << 20) >> 16;
-            IPU_CMD = 0x38000000;
-            {
-                register volatile s32 *port __asm__("$6") = (volatile s32 *)&IPU_CTRL; /* DEBT(REG): keep the IPU polling address in a2 */
-                while (*port < 0)
-                    ;
-            }
-            t = IPU_CMD;
-            mvx = (s16)(mvx + t);
-            IPU_CMD = 0x38000000;
-            while (IPU_BUSY)
-                ;
-            t = IPU_CMD;
-            mvy = (s16)(mvy + t);
+        if (type & 1) {
+            /* each part of the vector is a coarse code in units of 16 and a fine one */
+            int code;
+
+            code = mov_ipu_motion_code();
+            mvx = code << 4;
+            code = mov_ipu_motion_code();
+            mvy = code << 4;
+            code = mov_ipu_motion_code();
+            mvx += code;
+            mvy += mov_ipu_motion_code();
         }
         switch (type) {
         case 1:
             loadImage(g_MovieDecodeWork->decoded, 0x300);
             IPU_CTRL = ctrl + 0x01000000;
-            IPU_CMD = (quantP << 16) | 0x20000000;
+            IPU_CMD = 0x20000000 | (quantP << 16); /* BDEC, not intra */
             IpuLoadMacroblock(idx, mvx, mvy);
             while (IPU_BUSY)
                 ;
@@ -899,8 +890,7 @@ int MovieViewer_PredictedDecode(void *arg)
         case 2:
             loadImage(g_MovieDecodeWork->decoded, 0x300);
             IPU_CTRL = ctrl + 0x01200000;
-            q = (quant << 16) | 0x28000000;
-            IPU_CMD = (first << 26) | q;
+            IPU_CMD = 0x28000000 | (first << 26) | (quant << 16); /* BDEC, intra */
             first = 0;
             while (IPU_BUSY)
                 ;
@@ -922,7 +912,6 @@ int MovieViewer_PredictedDecode(void *arg)
                 ;
             break;
         }
-        goto again;
     }
     D4_CHCR = 0;
     v = IPU_CTRL | 0x40000000;
