@@ -882,7 +882,7 @@ int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     char buf0[0x40];
     char buf1[0x40];
     register SysVt *cd __asm__("$18"); /* DEBT(REG): retain the CD interface in s2 across task setup. */
-    sptr s0;
+    sptr base;
     u8 *str;
     int flags;
     register AtelOpState *p __asm__("$19") = op; /* DEBT(REG): keep the flags base in s3 across CD setup. */
@@ -905,14 +905,14 @@ int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     g_MovieMessageActive = 1;
     g_MovieFrameNo = 0;
     g_MovieFrameOutFlag = 0;
-    s0 = sa_task_buff_size_get(1);
+    base = sa_task_buff_size_get(1);
     {
-        SaTaskGroup *t = sa_task_init2(1, (void *)0x1B00000, 0);
-        s0 += 0x1B00000;
-        *(SaTaskGroup**)&g_MovieTaskGroup = t;
+        SaTaskGroup *group = sa_task_init2(1, (void *)0x1B00000, 0);
+        base += 0x1B00000;
+        g_MovieTaskGroup = group;
     }
-    *(uptr *)&g_MovieWorkBase = s0;
-    g_MovieWork = (MovieStrWork *)s0;
+    *(uptr *)&g_MovieWorkBase = base;
+    g_MovieWork = (MovieStrWork *)base;
     str = op->movie.path;
     flags = p->movie.flags;
     if (str == 0) {
@@ -1205,45 +1205,40 @@ void MovieGetCdFileInfo(int c, int *a, int *b)
 
 int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptCtx *a2)
 {
-    register MovieWork *r_3_1 __asm__("$3");
-    int v0;
-    int v4;
+    register MovieWork *work __asm__("$3");
+    int group;
+    int source;
     int flags;
     int id;
     SysVt *cd;
     int size;
     SaTask *task;
     MovieWork *p;
-    int one;
 
     flags = AtelPopStackInteger(a0, a2);
     id = AtelPopStackInteger(a0, a2);
     if (_mov_g_MovieMemInUse != 0) {
         movie_err(g_MovieAssertPictureFlgZero, g_MovieSrcFileName, 0x773);
     }
-    one = 1;
-    _mov_g_MovieMemInUse = one;
+    _mov_g_MovieMemInUse = 1;
     cd = GetCD();
-    MovieGetCdFileInfo(id, &v0, &v4);
-    cd->f10(v0);
-    size = cd->f14(v4);
+    MovieGetCdFileInfo(id, &group, &source);
+    cd->f10(group);
+    size = cd->f14(source);
     g_MovieTaskGroup = sa_task_init(1);
     g_MovieMemWorkAlloc = (sptr)user_malloc(sizeof(MovieWork) + 0x3F, 10, g_MovieSrcFileName, 0x781);
     g_MovieMemDataAlloc = (sptr)user_malloc(size + 0x3F, 10, g_MovieSrcFileName, 0x782);
     {
         sptr buf = g_MovieMemDataAlloc;
-        r_3_1 = (MovieWork *)((g_MovieMemWorkAlloc + 0x3F) & ~(uptr)0x3F);
-        g_MovieMemWork = r_3_1;
-        r_3_1->stop = 0;
-        r_3_1->bytes = size;
-        r_3_1->buffer = (MovieHeader *)((buf + 0x3F) & ~(uptr)0x3F);
+        work = (MovieWork *)((g_MovieMemWorkAlloc + 0x3F) & ~(uptr)0x3F);
+        g_MovieMemWork = work;
+        work->stop = 0;
+        work->bytes = size;
+        work->buffer = (MovieHeader *)((buf + 0x3F) & ~(uptr)0x3F);
     }
-    {
-        int keep5;
-        r_3_1 = g_MovieMemWork;
-        r_3_1->ownsBuffers = one;
-        g_MovieMemWork->group = v0;
-    }
+    work = g_MovieMemWork;
+    work->ownsBuffers = 1;
+    g_MovieMemWork->group = group;
     task = g_MovieTaskGroup->call.movie(MovieMemReadAndDecodeTask, 0, 0);
     p = g_MovieMemWork;
     task->args.movie = p;
@@ -1256,12 +1251,12 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
     }
     {
         MovieWork *p3 = g_MovieMemWork;
-        int tmp4;
-        *(s32 *)&p3->frameReady = 0;
-        tmp4 = v4;
-        *(u32 *)&p3->flags = flags & 0x480;
-        *(s32 *)&p3->source = tmp4;
-        *(s32 *)&p3->frame = 0;
+        int file;
+        p3->frameReady = 0;
+        file = source;
+        p3->flags = flags & 0x480;
+        p3->source = file;
+        p3->frame = 0;
         p3->dither = 0;
         if (flags & 0x800) {
             p3->output16 = 1;

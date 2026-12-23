@@ -1905,13 +1905,9 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
                 if (arg->stop != 0) {
                     goto exit; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
-                {
-                    s32 cnt = arg->frame;
-                    s32 b = buf_idx;
-                    arg->frameReady = 1;
-                    arg->frame = cnt + 1;
-                    buf_idx = b ^ 1;
-                }
+                arg->frameReady = 1;
+                arg->frame++;
+                buf_idx ^= 1;
                 {
                     r2_2_1 = (frame < p->frames);
                     if (!r2_2_1) {
@@ -1985,11 +1981,8 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
                 frame++;
                 loadImage(arg, size);
                 task_wait(1);
-                {
-                    u32 cond2 = (frame < p->frames);
-                    if (cond2) {
-                        *(volatile u32 *)0x10002000 = 0x40000020; /* volatile: IPU_CMD (HW MMIO) */
-                    }
+                if (frame < p->frames) {
+                    *(volatile u32 *)0x10002000 = 0x40000020; /* volatile: IPU_CMD (HW MMIO) */
                 }
                 func_002DA610(0, 0);
                 GsGifDmaStartChain((sptr)arg->state.displayTags);
@@ -1999,18 +1992,9 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
                     arg->state.stop = 0;
                     return;
                 }
-                {
-                    s32 cnt = arg->state.frame;
-                    arg->state.frameReady = 1;
-                    arg->state.frame = cnt + 1;
-                }
-                {
-                    u32 cond = (frame < p->frames);
-                    if (!cond) {
-                        break;
-                    }
-                }
-            } while (1);
+                arg->state.frameReady = 1;
+                arg->state.frame++;
+            } while (frame < p->frames);
         }
         p = (MovieChunk *)(data + p->bytes);
     }

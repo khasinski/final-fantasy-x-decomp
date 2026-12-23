@@ -171,16 +171,8 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     s->start = start;
     s->pkt = (KeQw *)start;
     s->stride = sizeof(KeThVtx);
-    {
-        void *cam = a->camMtx;
-        u32 *col = a->color;
-        u32 *scl = a->scale;
-        void *tex = a->texData;
-        /* DEBT(FAKE): the tag table is an operand of the original block that the block does not use */
-        void *tags = g_KeThGifTagTable;
-
-        KE_STRIP_SETUP(cam, col, scl, tex, tags);
-    }
+    /* DEBT(FAKE): the tag table is an operand of the original block that the block does not use */
+    KE_STRIP_SETUP(a->camMtx, a->color, a->scale, a->texData, g_KeThGifTagTable);
     bp = a->bp;
     if (!(bp->flags & 0x1000)) {
         KE_STRIP_AGE_COLORS(bp);
