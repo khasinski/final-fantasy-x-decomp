@@ -1379,28 +1379,26 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
     s16 mode = pc[1];
     Oef2Hdr *res = th->pool.resources[sub->resourceIndex].effect;
     u8 stack_pad[0x20];
+    EncGrid *grid;
 
     switch (mode) {
     case 0: {
-        Oef2Hdr *a0;
-        EncGrid *p0 = op_malloc(th->pool.heap, sizeof(EncGrid));
-        EncGrid *p = p0;
-        int c12 = ENC_GRID_SIDE;
-        int a1;
-        __asm__ volatile("" : "+r"(p0)); /* DEBT(ORDER): keep the allocation and grid size live before publishing the pointer */
-        sub->work.grid = p0;
-        a0 = res;
-        a1 = 4;
-        p->width = c12;
-        p->height = c12;
-        p->depth = c12;
-        p->model = op_oef2_a_get(a0, a1, pc[2]);
+        EncGrid *created = op_malloc(th->pool.heap, sizeof(EncGrid));
+        EncGrid **slot = &sub->work.grid; /* typed pointer: a store through the union would order all later accesses behind it */
+
+        *slot = created;
+        grid = created;
+        grid->width = ENC_GRID_SIDE;
+        grid->height = ENC_GRID_SIDE;
+        grid->depth = ENC_GRID_SIDE;
+        grid->model = op_oef2_a_get(res, 4, pc[2]);
         pc += 3;
-        opus_encount0_init(p);
+        opus_encount0_init(grid);
         break;
     }
     case 1:
-        opus_encount0_draw(th, sub, sub->work.grid);
+        grid = sub->work.grid;
+        opus_encount0_draw(th, sub, grid);
         pc += 2;
         break;
     case 2: {
@@ -1435,14 +1433,13 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         }
         break;
     case 8: {
-        EncModels *p = op_malloc(th->pool.heap, opus_encount4_size_get(res, pc[2], pc[3]));
-        EncModelInitCommand *old_pc = (EncModelInitCommand *)pc;
-        OpusPool *p324;
-        __asm__(""); /* DEBT(ORDER): preserve the command start before advancing past the operands */
-        p324 = th->pool.slots.owner;
-        sub->work.models = p;
+        EncModels *models = op_malloc(th->pool.heap, opus_encount4_size_get(res, pc[2], pc[3]));
+        EncModelInitCommand *command = (EncModelInitCommand *)pc;
+        EncModels **slot = &sub->work.models;
+
+        *slot = models;
         pc += 5;
-        opus_encount4_init(p, res, p324, sub, old_pc);
+        opus_encount4_init(models, res, th->pool.slots.owner, sub, command);
         break;
     }
     case 9: {
