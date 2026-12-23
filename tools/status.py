@@ -14,13 +14,17 @@ from pathlib import Path
 root = sys.argv[sys.argv.index("--root") + 1] if "--root" in sys.argv else "."
 json_output = "--json" in sys.argv
 DATA = {0x17A600, 0x186C00}          # font bitmaps stored inside .text (by address: names may be real names)
-funcs = {}
+funcs, address = {}, {}
 for l in open(f"{root}/config/funcs.txt"):
     n, a, s = l.split()
     if int(a, 16) not in DATA and int(a, 16) >= 0x1008D8:      # earlier code (crt0, syscall stubs) is not in a C chunk
         funcs[n] = int(s, 16)
+        address[n] = int(a, 16)
 total = sum(funcs.values())
 src_files = sorted(glob.glob(f"{root}/src/**/*.c", recursive=True))
+# newlib's portable C versions of its R5900 assembly are not part of the program (configure.py)
+r5900 = {os.path.basename(p)[:-2] for p in glob.glob(f"{root}/src/sdk/newlib/libc/machine/r5900/*.S")}
+src_files = [p for p in src_files if not (p.endswith(".c") and "/newlib/libc/string/" in p and os.path.basename(p)[:-2] in r5900)]
 aliases = {}         # symbol -> C name of a body defined under an __asm__ alias
 defined = set()      # functions with a C body in src/ (a name may be merged into its neighbour's INCLUDE_ASM otherwise)
 for p in src_files:
@@ -49,6 +53,11 @@ for p in src_files:
             names.add(symbol)
             aliases[symbol] = alias
     defined.update(names)
+# newlib is complete, in its own source style (_DEFUN, old-style definitions under #ifdef): take its functions by address
+for l in open(f"{root}/config/units.txt") if os.path.exists(f"{root}/config/units.txt") else []:
+    f = l.split("\t")
+    if l.startswith("sdk/newlib/") and os.path.exists(f"{root}/src/{f[0]}.c"):
+        defined.update(n for n, a in address.items() if int(f[1], 16) <= a < int(f[2], 16))
 # functions ee-gcc cannot produce from C (docs/ASM_POLICY.md): kept as asm, reported on their own
 hand = {}
 if os.path.exists(f"{root}/config/handwritten.txt"):

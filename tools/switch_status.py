@@ -18,7 +18,8 @@ todo = "--todo" in sys.argv
 opt = "--unit" if "--unit" in sys.argv else "--chunk"
 only = sys.argv[sys.argv.index(opt) + 1] if opt in sys.argv else None
 lay = [l.split() for l in open("config/rodata_layout.txt")]
-tbls = [(f[1], f[2], int(f[3], 16)) for f in lay if f and f[0] == "jtbl"]
+# newlib is original source, linked whole: its tables need no check
+tbls = [(f[1], f[2], int(f[3], 16)) for f in lay if f and f[0] == "jtbl" and not f[2].startswith("sdk/newlib/")]
 users = {}
 # function files: any name (splat func_XXXXXXXX or a real name, config/names_applied.tsv); not rodata/
 files = [p for p in glob.glob("asm/nonmatchings/**/*.s", recursive=True) if "/rodata/" not in p]

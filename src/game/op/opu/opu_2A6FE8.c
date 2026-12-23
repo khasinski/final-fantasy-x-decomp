@@ -168,29 +168,36 @@ void opus_mdc_free(Oef2Hdr *res, Chr *chr, void *heap)
     }
 }
 
-void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
+static inline MdcTransferCue *opFindTransferCue(Chr *chr)
 {
     MdcTransferCue *s;
     int i;
 
-    if ((sptr)model > 0x1EFFFFF) {
-        return;
-    }
     s = D_006F37E0;
     for (i = 0; i < MDC_TRANSFER_COUNT; i++, s++) {
         if (s->chr == chr) {
-            goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
+            return s;
         }
     }
     s = D_006F37E0;
     for (i = 0; i < MDC_TRANSFER_COUNT; i++, s++) {
         if (s->chr == 0) {
-            goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
+            return s;
         }
     }
     DebugPrintf(g_OpMdcMakeCueOverMsg);
     func_002EA328(1);
-found:
+    return s;
+}
+
+void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
+{
+    MdcTransferCue *s;
+
+    if ((sptr)model > 0x1EFFFFF) {
+        return;
+    }
+    s = opFindTransferCue(chr);
     s->chr = chr;
     s->model = model;
 }
@@ -2026,22 +2033,10 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         s32 cur;
         register s32 off __asm__("$18"); /* DEBT(REG): retain the row offset across the angle call. */
         q = (Vec4 *)((u8 *)out + vertexOffset);
-        {
-            /* DEBT(ORDER): argument loading in the order of the original */
-            void *z = 0;
-            float a15;
-            a15 = q[1].z;
-            i = 0;
-            {
-                float a12 = q->x;
-                float a13;
-                a13 = q->z;
-                deg = op_deg_get(z, a12, a13, q[1].x, a15);
-            }
-        }
+        deg = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
         prev = (s32)deg;
         prev = (prev - 0x400) & 0xFFF;
-        for (; i < ENC_RING_POINTS; i++) {
+        for (i = 0; i < ENC_RING_POINTS; i++) {
             s32 sum;
             /* DEBT(FAKE): one extra (code-free) statement keeps this loop above the loop pass's size threshold, so
              * the constant 0x18 stays inside the loop as in the original */

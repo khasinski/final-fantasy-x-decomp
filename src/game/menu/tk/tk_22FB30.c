@@ -163,7 +163,7 @@ loop:
             SndSepPlaySimple(0x80000001);
             func_002429E0(0);
             state = 6;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if ((s4 & 2) && s5 == 2 && row < maxrow - 1) {
             int lim = maxrow - t->extent;
@@ -181,7 +181,7 @@ loop:
             SndSepPlaySimple(0x80000001);
             func_002429E0(0);
             state = 10;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if ((s4 & 0x1000) && row > 0) {
             row--;
@@ -193,7 +193,7 @@ loop:
             }
             func_002429E0(0);
             state = 4;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if ((s4 & 0x4000) && row < maxrow - 1) {
             SndSepPlaySimple(0x80000001);
@@ -210,7 +210,7 @@ loop:
             }
             func_002429E0(0);
             state = 8;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }
@@ -230,7 +230,7 @@ loop:
             EE_PROTO(int (*)(int), func_002429E0)(1);
             *statep = 3;
             state = 3;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 6:
@@ -247,7 +247,7 @@ loop:
             EE_PROTO(int (*)(int), func_002429E0)(1);
             *statep = 3;
             state = 3;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 8:
@@ -269,7 +269,7 @@ loop:
             EE_PROTO(int (*)(int), func_002429E0)(1);
             *statep = 3;
             state = 3;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:
@@ -289,7 +289,7 @@ loop:
             EE_PROTO(int (*)(int), func_002429E0)(1);
             *statep = 3;
             state = 3;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 12:

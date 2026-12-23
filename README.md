@@ -105,6 +105,8 @@ and [overlay guide](overlays/README.md). Join the project [Discord](https://disc
 ## License
 
 Project-authored source is released under the [MIT License](LICENSE).
+[src/sdk/newlib](src/sdk/newlib/README.md) is the original newlib source, under the permissive licences in
+[COPYING.NEWLIB](src/sdk/newlib/COPYING.NEWLIB) and in the files.
 
 This repository contains no game data, proprietary SDK files or compiler binaries.
 Final Fantasy X and related trademarks and copyrights belong to Square Enix.

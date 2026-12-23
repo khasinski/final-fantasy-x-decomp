@@ -167,7 +167,6 @@ int SndGetWaveSize(SqsBankHdr *bank)
     return size + 0x20;
 }
 
-/* DEBT(ORDER): independent event-word clears retain the original schedule. */
 void SndInitWork(void)
 {
     SndInitFootSepWork();

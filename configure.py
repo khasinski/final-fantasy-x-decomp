@@ -9,15 +9,6 @@ import glob, os, re, json
 import ninja_syntax
 
 CC = "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
-EE_GCC_296 = "tools/cc/ee-gcc2.96/bin/ee-gcc"
-UNIT_COMPILERS = {
-    "sdk/newlib/libc/libc_2EEF1C": EE_GCC_296,
-    "sdk/newlib/libc/memset": EE_GCC_296,
-    "sdk/newlib/libc/strlen": EE_GCC_296,
-    "sdk/newlib/libc/strcat": EE_GCC_296,
-    "sdk/newlib/libc/strncpy": EE_GCC_296,
-    "sdk/newlib/libc/strncmp": EE_GCC_296,
-}
 CROSS = "mipsel-linux-gnu-"
 CFLAGS = "-O2 -G0 -g0 -Iinclude -DINCLUDE_ASM_USE_MACRO_INC=0"
 ASFLAGS = "-EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -I include"
@@ -25,16 +16,23 @@ ASFLAGS = "-EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -I include"
 # link script: .text lists the units (translation units and assembler objects, config/units.txt,
 # src/game/... and src/sdk/..., docs/LAYOUT.md) in address order; every src/**/*.c must be one of them
 chunks = [l.split("\t")[0] for l in open("config/units.txt") if l.strip() and not l.startswith("#")]
-_srcs = {os.path.relpath(c, "src")[:-2] for c in glob.glob("src/**/*.c", recursive=True)}
+# src/sdk/newlib/libc/string has newlib's portable C versions of the routines in machine/r5900/*.S. The program does not
+# link them: they are for other platforms.
+R5900 = "sdk/newlib/libc/machine/r5900/"
+PORTABLE = {c for c in (f"src/sdk/newlib/libc/string/{os.path.basename(f)[:-2]}.c" for f in glob.glob(f"src/{R5900}*.S"))
+            if os.path.exists(c)}
+SOURCES = [c for c in sorted(glob.glob("src/**/*.[cS]", recursive=True)) if c not in PORTABLE]
+SOURCE = {os.path.relpath(c, "src")[:-2]: c for c in SOURCES}
+_srcs = set(SOURCE)
 if _srcs != set(chunks):
     raise SystemExit(f"configure.py: src/ and config/units.txt disagree: only in src {sorted(_srcs - set(chunks))[:5]}, "
                      f"only in units {sorted(set(chunks) - _srcs)[:5]}")
 text_inputs = ["        build/asm/text.s.o(.text)"]
 for chunk in chunks:
-    if chunk == "sdk/libgcc/libgcc_2E9828":
+    if chunk == "sdk/libgraph/libgraph_2E9828":
         # The original archive leaves 12 zero bytes after sqrtf (ends at 0x2e981c).
         text_inputs.append("        . = 0x2e9828 - 0x100000;")
-    text_inputs.append(f"        build/src/{chunk}.c.o(.text)")
+    text_inputs.append(f"        build/{SOURCE[chunk]}.o(.text)")
 text_objs = "\n".join(text_inputs)
 
 # Explicit ownership of compiler-emitted literal blocks, verified by ccwrap.
@@ -78,13 +76,85 @@ def lit4_objs():
     return "\n".join(out)
 
 
+# Newlib objects are linked whole: config/newlib_sections.tsv has the place of their .rodata and .data.
+NEWLIB = [(f[0], f[1], int(f[2], 16), int(f[3], 16)) for f in
+          (l.split() for l in open("config/newlib_sections.tsv") if l.strip() and not l.startswith("#"))]
+CUT = {}    # splat file that newlib sections overlap -> the files with the rest of it
+ADDR = re.compile(r"/\* [0-9A-F]+ ([0-9A-F]{8})")
+
+
+def cut(path, base, ranges):
+    """Write the parts of a splat data file that lie in the address ranges to build/cut/. Returns [(address, file)]."""
+    out = [(lo, f"build/cut/{os.path.basename(path)[:-2]}_{lo:08X}.s") for lo, hi in ranges]
+    CUT[path] = [f for _, f in out]
+    newest = max(os.path.getmtime(f) for f in (path, "config/newlib_sections.tsv", "configure.py"))
+    if all(os.path.exists(f) and os.path.getmtime(f) > newest for _, f in out):
+        return out
+    lines = open(path).read().split("\n")
+    first = next(i for i, l in enumerate(lines) if l.startswith((".org", "nonmatching")))
+    os.makedirs("build/cut", exist_ok=True)
+    for (lo, hi), (_, name) in zip(ranges, out):
+        res, label, open_labels = lines[:first], [], set()
+        for l in lines[first:]:
+            m = ADDR.search(l)
+            if m:
+                if lo <= int(m[1], 16) < hi:
+                    res += label + [l]
+                    open_labels.update(x.split()[1] for x in label if x.startswith("dlabel"))
+                label = []
+            elif l.startswith((".align", "nonmatching", "dlabel")):
+                label.append(l)
+            elif l.startswith("enddlabel"):
+                if l.split()[1] in open_labels:
+                    res.append(l)
+            elif l.startswith(".org"):
+                offset = int(l.split()[1], 16) + base - lo
+                if 0 <= offset < hi - lo:
+                    res.append(f".org {offset:#x}")
+        open(name, "w").write("\n".join(res) + "\n")
+    return out
+
+
+def around(section, lo, hi):
+    """[(start, end)] of lo..hi without the newlib objects, and the units whose section starts there"""
+    rest, inside, start = [], [], lo
+    for unit, name, address, size in NEWLIB:
+        if name == section and lo < address + size and address < hi:
+            if address >= start:
+                inside.append((address, unit))
+            if address - lo >= 8:       # less than that is padding
+                rest.append((lo, address))
+            lo = address + size
+    if lo == start or hi - lo >= 8:
+        rest.append((lo if lo == start else (lo + 7) & ~7, hi))
+    return rest, inside
+
+
+DATA_START, DATA_END = 0x300500, 0x568F00
+
+
+def data_objs():
+    rest, inside = around(".data", DATA_START, DATA_END)
+    parts = [(a, f"build/{f}.o") for a, f in cut("asm/data/data.data.s", DATA_START, rest)]
+    parts += [(a, f"build/{SOURCE[u]}.o") for a, u in inside]
+    return "\n".join(f"        . = {a:#x} - {DATA_START:#x};\n        {o}(.data)" for a, o in sorted(parts))
+
+
 def rodata_objs():
     """.rodata in original order: blob pieces, and each jump table either from its INCLUDE_RODATA
     section (function still asm) or from the chunk's own .rodata (function is C: gcc emitted it)."""
-    src = {c: open(f"src/{c}.c").read() for c in chunks}
+    src = {c: open(SOURCE[c]).read() for c in chunks}
     out, nown = [], {}
-    for l in open("config/rodata_layout.txt"):
-        f = l.split()
+    layout = [l.split() for l in open("config/rodata_layout.txt")]
+    ends = [int(f[-1], 16) for f in layout[1:]] + [0x578E00]
+    for f, end in zip(layout, ends):
+        rest, inside = around(".rodata", int(f[-1], 16), end)
+        if inside or rest != [(int(f[-1], 16), end)]:
+            parts = [(a, f"build/{SOURCE[u]}.o") for a, u in inside]
+            if f[0] == "piece":
+                parts += [(a, f"build/{c}.o") for a, c in cut(f"asm/data/rodata/{f[1]}.s", int(f[2], 16), rest)]
+            out += [f"        . = {a:#x} - 0x568f00;\n        {o}(.rodata)" for a, o in sorted(parts)]
+            continue
         if f[0] == "piece":
             if f[1] in C_SKIP_PIECES:
                 continue
@@ -111,22 +181,31 @@ APPLIED = {c[1]: c[2] for c in (l.rstrip("\n").split("\t") for l in open("config
 open("config/SCES_504.90.link.ld", "w").write(
     open("config/SCES_504.90.link.ld.in").read().replace("@TEXT_OBJS@", text_objs)
     .replace("@RODATA_OBJS@", rodata_objs())
+    .replace("@DATA_OBJS@", data_objs())
     .replace("@LIT4_OBJS@", lit4_objs()) + "\n" + "\n".join(
         f"{APPLIED.get(symbol, symbol)} = {literal['address'] + offset:#x};"
         for literal in C_RODATA.values() for symbol, offset in literal["symbols"].items()))
 
-# per-file compiler flag overrides: "<unit> <flags...>" (a few objects were built with other options)
+# compiler flags of a unit or, with a slash at the end, of a directory: "<unit> <flags...>" (a few objects were built with
+# other options)
 EXTRA = {}
 if os.path.exists("config/cflags.txt"):
     for l in open("config/cflags.txt"):
         if l.strip() and not l.startswith("#"):
             k, _, v = l.strip().partition(" "); EXTRA[k] = v
 
+
+def extra(unit):
+    return " ".join(v for k, v in EXTRA.items() if k == unit or k.endswith("/") and unit.startswith(k))
+
+
 n = ninja_syntax.Writer(open("build.ninja", "w"))
 n.variable("ld_script", "config/SCES_504.90.link.ld")
 n.rule("as", command=f"{CROSS}as {ASFLAGS} $in -o $out", description="as $in")
 # the period as writes a symtab modern ld rejects; objcopy rewrites it
 n.rule("cc", command=f"python3 tools/ccwrap.py $cc $in $out {CFLAGS} $extra && {CROSS}objcopy $out $out", description="cc $in")
+# Newlib objects, C or assembly: the compiler driver alone, as in newlib's own makefile
+n.rule("newlib", command=f"{CC} -c $in -o $out -O2 -G0 $extra && {CROSS}objcopy $out $out", description="newlib $in")
 n.rule("ld", command=f"{CROSS}ld -EL -T $ld_script -Map $map --no-check-sections -o $out",
        description="ld $out")
 # gas rounds the last .data object up to 16 bytes (lit4 is 0x48c long), so cut the
@@ -145,23 +224,31 @@ for s in sorted(glob.glob("asm/**/*.s", recursive=True)):
         continue  # replaced by c_lit4.json slices + gap blobs
     if s.startswith("asm/nonmatchings/"):
         continue  # pulled into src/*.c through INCLUDE_ASM
+    if s in CUT:
+        continue  # overlaps newlib objects: the rest of it is in build/cut
+    o = f"build/{s}.o"; n.build(o, "as", s); objs.append(o)
+for s in sorted(f for fs in CUT.values() for f in fs):
     o = f"build/{s}.o"; n.build(o, "as", s); objs.append(o)
 for gap_s in LIT4_GAPS:
     o = f"build/{gap_s}.o"; n.build(o, "as", gap_s, implicit=["baserom/SCES_504.90"]); objs.append(o)
-for c in sorted(glob.glob("src/**/*.c", recursive=True)):
+NEWLIB_DEPS = sorted(glob.glob("src/sdk/newlib/**/*.h", recursive=True)) + ["src/sdk/newlib/libc/stdlib/mallocr.c"]
+for stem, c in sorted(SOURCE.items()):
     o = f"build/{c}.o"
-    stem = os.path.relpath(c, "src")[:-2]          # unit name, the key of config/cflags.txt
+    if stem.startswith("sdk/newlib/"):
+        n.build(o, "newlib", c, implicit=[d for d in NEWLIB_DEPS if d != c] + ["config/cflags.txt"], variables={"extra": extra(stem)})
+        objs.append(o)
+        continue
     deps = ["include/ee_labels.inc"] + glob.glob("include/*.h") + glob.glob("include/ffx/*.h")
     deps += glob.glob(os.path.join(os.path.dirname(c), "*.h"))
     # A split chunk may retain INCLUDE_ASM bodies in its original folder.
     folders = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("([^\"]+)"', open(c).read()))
     for folder in folders:
         deps += glob.glob(f"{folder}/**/*.s", recursive=True)
-    if "-Btools/cc/ee-as-delay/" in EXTRA.get(stem, ""):
+    if "-Btools/cc/ee-as-delay/" in extra(stem):
         deps.append("tools/cc/ee-as-delay/as")
-    if "-Btools/cc/ee-as-delay-r5900/" in EXTRA.get(stem, ""):
+    if "-Btools/cc/ee-as-delay-r5900/" in extra(stem):
         deps.append("tools/cc/ee-as-delay-r5900/as")
-    n.build(o, "cc", c, implicit=deps + ["config/cflags.txt", "tools/ccwrap.py"] + (["config/c_rodata.json"] if C_RODATA else []), variables={"extra": EXTRA.get(stem, ""), "cc": UNIT_COMPILERS.get(stem, CC)}); objs.append(o)
+    n.build(o, "cc", c, implicit=deps + ["config/cflags.txt", "tools/ccwrap.py"] + (["config/c_rodata.json"] if C_RODATA else []), variables={"extra": extra(stem), "cc": CC}); objs.append(o)
 VU1_SRCS = ["vu/vu1_prog1.vsm", "vu/vu1_prog2.vsm"]
 HAS_VU1_SRC = all(os.path.exists(p) for p in VU1_SRCS)
 if HAS_VU1_SRC:

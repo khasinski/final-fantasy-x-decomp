@@ -10,6 +10,18 @@ void deci2Putchar(int c);
 #include "ffx/platform_cd.h"
 #include "ffx/op_sif_ext.h"
 
+void RFU000_FullReset(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU000_FullReset);
+
+void ResetEE(void);
+INCLUDE_HASM("sdk/libkernl/tty", ResetEE);
+
+void SetGsCrt(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetGsCrt);
+
+void RFU003(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU003);
+
 void func_002F8000(int a);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8000);
 

@@ -10,8 +10,6 @@ typedef struct {
     void *p20;
 } OvlSmall;
 
-extern u8 D_01B009E0;
-
 extern void func_01B0A388(void *);
 extern void func_01B0A468(void *);
 

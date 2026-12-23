@@ -311,37 +311,37 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     AtelClearStack(&a->stack);
     {
         ActorHdr *h = a->hdr;
-        int t;
+
         for (i = ATEL_INT_REGS - 1; i >= 0; i--) {
             a->intRegs[i] = 0;
         }
         for (i = ATEL_FLOAT_REGS - 1; i >= 0; i--) {
             a->floatRegs[i] = 0;
         }
-        t = h->type;
-        if (t < 7) {
-            if (t >= 5) {
-                for (j = 0; j < ATEL_COMPACT_SLOTS; j++) {
-                    ActorBind *b = AtelGetSlotBind(a, j);
-                    b->controller = p2;
-                    b->bin = p3;
-                    b->index = p4;
-                    AtelResetLevel(a, j);
+        switch (h->type) {
+        case 5:
+        case 6:
+            for (j = 0; j < ATEL_COMPACT_SLOTS; j++) {
+                ActorBind *b = AtelGetSlotBind(a, j);
+                b->controller = p2;
+                b->bin = p3;
+                b->index = p4;
+                AtelResetLevel(a, j);
+            }
+            break;
+        default:
+            for (j = 0; j < ATEL_ACTOR_SLOTS; j++) {
+                bind = AtelGetSlotBind(a, j);
+                bind->controller = p2;
+                bind->bin = p3;
+                bind->index = p4;
+                AtelResetLevel(a, j);
+                if (a->hdr->type == 1) {
+                    AtelInitLevelMoveParams(a, bind, j);
                 }
-                goto after_bind; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
+            break;
         }
-        for (j = 0; j < ATEL_ACTOR_SLOTS; j++) {
-            bind = AtelGetSlotBind(a, j);
-            bind->controller = p2;
-            bind->bin = p3;
-            bind->index = p4;
-            AtelResetLevel(a, j);
-            if (a->hdr->type == 1) {
-                AtelInitLevelMoveParams(a, bind, j);
-            }
-        }
-    after_bind:;
     }
     AtelSetActorSpeed(id, 1.0f);
     a->flags34.bits.b1 = 1;
