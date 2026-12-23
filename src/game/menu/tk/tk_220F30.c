@@ -396,7 +396,7 @@ again:
     case 0:
         *state = 9;
         st = 9;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 1:
         if (AtelGetKeepPlayStatusFanfare() != 0) {
             *state = 2;
@@ -432,7 +432,7 @@ again:
         TOSeqStartScene(1, g_TkBtlEndSeqScene4);
         if (g_TkBtlEndHasAp == 0) {
             st = 0x10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         *state = 0xA;
     case 10:
@@ -544,7 +544,7 @@ again:
         if (BtlEnd_StepGil() == 0) {
             *state = 0x19;
             st = 0x19;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (rep & 0x20) {
             SndSepPlaySimple(0x80000001);
@@ -610,12 +610,12 @@ again:
                 SndSepPlaySimple(0x80000001);
                 *state = 0x2A;
                 st = 0x2A;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SndSepPlaySimple(0x80000003);
             *state = 0x22;
             st = 0x22;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (trg & 0x20) {
             if (BtlEnd_SelectedWeapon()->equippedBy != 0xFF) {
@@ -641,7 +641,7 @@ again:
                         SndSepPlaySimple(0x80000001);
                         *state = 0x21;
                         st = 0x21;
-                        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                     }
                 }
             } else {
@@ -667,7 +667,7 @@ again:
                         SndSepPlaySimple(0x80000001);
                         *state = 0x21;
                         st = 0x21;
-                        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                     }
                 }
             } else {
@@ -700,7 +700,7 @@ again:
                     g_BtlEndSpoilWeaponSpeed = 0x111;
                     *state = 0x21;
                     st = 0x21;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
             if (rep & 2) {
@@ -723,7 +723,7 @@ again:
                     g_BtlEndSpoilWeaponScroll = 0x1000;
                     *state = 0x21;
                     st = 0x21;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
         }
@@ -736,7 +736,7 @@ again:
                 g_BtlEndSpoilWeaponTop = g_BtlEndSpoilWeaponTarget;
                 *state = 0x20;
                 st = 0x20;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         } else {
             g_BtlEndSpoilWeaponScroll += g_BtlEndSpoilWeaponSpeed;
@@ -745,7 +745,7 @@ again:
                 g_BtlEndSpoilWeaponTop = g_BtlEndSpoilWeaponTarget;
                 *state = 0x20;
                 st = 0x20;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
@@ -769,17 +769,17 @@ again:
                 SndSepPlaySimple(0x80000001);
                 *state = 0x2A;
                 st = 0x2A;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SndSepPlaySimple(0x80000003);
             *state = 0x28;
             st = 0x28;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (trg & 0x40) {
             SndSepPlaySimple(0x80000004);
             st = 0x27;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (trg & 0x20) {
             SaveEquipment *w = MsGetSaveWeapon(g_BtlEndSaveWeaponList[g_BtlEndSpoilWeaponTop + g_TkBtlEndSpoilWeaponCursor[0]], &buf);
@@ -787,7 +787,7 @@ again:
                 SndSepPlaySimple(0x80000001);
                 MsExchangeSaveWeapon();
                 st = 0x27;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SndSepPlaySimple(0x80000003);
         } else if (rep & 0x1000) {
@@ -805,7 +805,7 @@ again:
                         g_BtlEndSpoilWeaponSpeed = 0x333;
                         *state = 0x26;
                         st = 0x26;
-                        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                     }
                 }
             } else {
@@ -831,7 +831,7 @@ again:
                         SndSepPlaySimple(0x80000001);
                         *state = 0x26;
                         st = 0x26;
-                        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                     }
                 }
             } else {
@@ -854,7 +854,7 @@ again:
                     g_BtlEndSpoilWeaponSpeed = 0x111;
                     *state = 0x26;
                     st = 0x26;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
             if ((rep & 2) && g_BtlEndSpoilWeaponSide != 0) {
@@ -871,7 +871,7 @@ again:
                     g_BtlEndSpoilWeaponScroll = 0x1000;
                     *state = 0x26;
                     st = 0x26;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
         }
@@ -884,7 +884,7 @@ again:
                 g_BtlEndSpoilWeaponTop = g_BtlEndSpoilWeaponTarget;
                 *state = 0x25;
                 st = 0x25;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         } else {
             g_BtlEndSpoilWeaponScroll += g_BtlEndSpoilWeaponSpeed;
@@ -893,7 +893,7 @@ again:
                 g_BtlEndSpoilWeaponTop = g_BtlEndSpoilWeaponTarget;
                 *state = 0x25;
                 st = 0x25;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
