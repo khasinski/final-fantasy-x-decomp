@@ -263,7 +263,6 @@ void pppKeShpTailPht(ScriptWork *base, TailHazeKey *arg, T6_PrEnt *ctx)
 }
 
 
-void sceVu0ApplyMatrix(void *, void *, void *);
 void op_packet_add_ot_model(void *, u32, int, int);
 
 static inline void hazeSelectFrame(KeHazeArg *haze, SgDBuffDc *dbuf, s32 index)

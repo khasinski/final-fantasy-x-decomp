@@ -351,7 +351,6 @@ void pppDrawMdlCameraLoopCon2(ScriptWork *base, T6_PrEnt *ctx) {
 void pppDrawMdlCameraLoopDes(void) {
 }
 
-extern void sceVu0InversMatrix(void *, void *);
 
 void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_PrEnt *ctx)
 {

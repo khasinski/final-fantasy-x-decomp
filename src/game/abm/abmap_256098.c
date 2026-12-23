@@ -12,13 +12,14 @@
 #include "ffx/particle_vector.h"
 #include "ffx/op_sif_ext.h"
 
-float spline_get_near_point(); /* DEBT(TYPE): this stub also calls the search without setting arguments. */
-float spline_get_near_point_init(); /* DEBT(TYPE): This stub forwards incoming registers without setting arguments. */
 
+/* No caller found. The original passes no arguments, so both functions use what is in the registers.
+ * The second one is a tail call: ee-gcc makes it only from a direct call. */
+EE_ONLY(void _tail_spline_get_near_point(void) __asm__("spline_get_near_point");)
 void func_00256098(void)
 {
-    spline_get_near_point_init();
-    spline_get_near_point();
+    EE_ONLY(EE_PROTO(float (*)(void), spline_get_near_point_init)();)
+    EE_ONLY(_tail_spline_get_near_point();)
 }
 
 void func_002560B8(void) {

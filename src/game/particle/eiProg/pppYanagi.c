@@ -13,7 +13,6 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 
-extern void sceVu0InversMatrix(void *dst, void *src);
 
 extern u8 g_PrcAssertFailedFmt[];
 extern u8 g_PrcAssertPacketSizeInRange[];
@@ -812,11 +811,11 @@ int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
     g_pppDrawMdlInfActive = w;
     id = k->model;
     if (id == 0xFFFF) {
-        return;
+        NO_RESULT;
     }
     mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[id].shape);
     if (mdl == 0) {
-        return;
+        NO_RESULT;
     }
     sceVu0UnitMatrix(w->matrix);
     VU0_STORE_UNIT_W(&w->translation);
@@ -943,7 +942,6 @@ void pppDrawMdlInfDes(ScriptWork *base, T6_PrEnt *ctx)
     g_pppDrawMdlInfActive = 0;
 }
 
-extern void op_rt_m_yxz(void *, void *, void *, void *);
 
 void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
 {
@@ -1271,11 +1269,11 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     s32 *drawFlags;
 
     if (id == 0xFFFF) {
-        return;
+        NO_RESULT;
     }
     mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[id].shape);
     if (mdl == 0) {
-        return;
+        NO_RESULT;
     }
     sim = rcbgPSimNew();
     w->simulation = sim;

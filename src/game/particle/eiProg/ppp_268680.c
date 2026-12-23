@@ -321,7 +321,6 @@ void pppFpSetDrawMatrix(s32 arg0) {
 extern char g_pppFpInfCamPosFmt[];
 extern char g_pppFpInfPlyPosFmt[];
 extern char g_pppFpInfDistFmt[];
-void sceVu0InversMatrix(void *, void *);
 void sceVu0CopyVector(void *, void *);
 void op_num_xy_set(s32, s32);
 void op_num(const char *fmt, ...);
@@ -369,7 +368,7 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
             float v;
 
             sceVu0CopyMatrix(gm, attachment->mtx);
-            ((s32 (*)(void *, void *, void *))sceVu0MulMatrix)(gm, m, gm);
+            EE_PROTO(s32 (*)(void *, void *, void *), sceVu0MulMatrix)(gm, m, gm);
             out = tmp;
             vu0_length_xyz_to(out, gm);
             v = tmp[0];
@@ -384,7 +383,7 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
         } else {
             u8 *gm = (u8 *)g_pppWorldMatrix;
             sceVu0MulMatrix(gm, attachment->mtx, gm);
-            ((s32 (*)(void *, void *, void *))sceVu0MulMatrix)(gm, m, gm);
+            sceVu0MulMatrix(gm, m, gm);
         }
     } else if (attachment->flags & FP_USE_MATRIX) {
         sceVu0CopyMatrix(g_pppWorldMatrix, attachment->mtx);
@@ -415,7 +414,7 @@ void pppFpInfPrint(void)
     } else {
         ply_pos.x = ply_pos.y = ply_pos.z = ply_pos.w = 0.0f;
     }
-    ((s32 (*)(void *, void *, void *))sceVu0SubVector)(&diff, &ply_pos, &cam_pos);
+    EE_PROTO(s32 (*)(void *, void *, void *), sceVu0SubVector)(&diff, &ply_pos, &cam_pos);
     {
         Vec4 *out = &len_vec;
         vu0_length_xyz_to(out, &diff);
@@ -452,7 +451,7 @@ void pppFpLoop(void)
         return;
     }
     MsCopyScreenMatrix(g_pppScreenMatrix);
-    ((s32 (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
+    EE_PROTO(s32 (*)(void *), MsCopyCameraMatrix)(g_pppCameraMatrix);
     if (g_pppFpPdtActiveFlag != 0) {
         pppFpSetWoodMatrix();
     }
@@ -1105,16 +1104,16 @@ void pppFpPointLightProc(void)
                 buf[i].rad = Sg_PLightGetRadius(i);
                 Sg_PLightGetColor(i, &buf[i].r, &buf[i].g, &buf[i].b);
                 buf[i].light = Sg_PLightGetLight(i);
-                buf[i].atten = (float)((s32 (*)(s32))Sg_PLightGetAttenuation)(i);
+                buf[i].atten = (float)EE_PROTO(s32 (*)(s32), Sg_PLightGetAttenuation)(i);
             }
             Sg_PLightDispose();
         }
         Sg_PLightAllocate(g_pppFpPointLightNext);
         g_pppFpPointLightMax = g_pppFpPointLightNext;
         for (i = 0; i < cur; i++) {
-            ((void (*)(int, float, float, float, float, int, int, int, int))Sg_PLightDefine)(
+            Sg_PLightDefine(
                 i, buf[i].x, buf[i].y, buf[i].z, buf[i].rad, buf[i].r, buf[i].g, buf[i].b, buf[i].light);
-            ((void (*)(s32, double))Sg_PLightSetAttenuation)(i, (double)buf[i].atten);
+            EE_PROTO(void (*)(s32, double), Sg_PLightSetAttenuation)(i, (double)buf[i].atten);
         }
         for (; i < g_pppFpPointLightNext; i++) {
             Sg_PLightSetEnable(i, 0);

@@ -46,9 +46,9 @@ void pppMemFree(HHead *heap, HHead *sub, void *p)
 
     if (p != 0) {
         if (blk <= heap->last) {
-            ((int (*)(HHead *, void *))pppFree)(heap, p);
+            EE_PROTO(int (*)(HHead *, void *), pppFree)(heap, p);
         } else {
-            ((int (*)(HHead *, void *))pppFree)(sub, p);
+            EE_PROTO(int (*)(HHead *, void *), pppFree)(sub, p);
         }
     }
 }

@@ -55,7 +55,6 @@ void KeLnsShpPlay_Draw(ParticleShapePlayer *p)
 extern float g_pppWorldViewTranslationZ;
 extern void sceVu0ScaleVector(void *, void *, float);
 extern float sceVu0InnerProduct(void *, void *);
-extern void sceVu0ApplyMatrix(void *, void *, void *);
 
 void KeLnsLp_Update(ParticleLensUpdate *arg)
 {

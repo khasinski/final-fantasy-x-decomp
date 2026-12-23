@@ -1,5 +1,4 @@
 /* tu_283 0x25aeb0-0x260a70: low; unk_25AEB0 (config/tu_map.tsv) */
-#define AbmapDrawScrollBar _hdr_AbmapDrawScrollBar
 #include "common.h"
 #include "ffx/menu_sound.h"
 #include "ffx/dma_channel.h"
@@ -14,7 +13,6 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
-#undef AbmapDrawScrollBar
 
 void abmap_menu_init(AbmMenuState *menus)
 {

@@ -133,7 +133,6 @@ void pppShapeCameraDisPosInitParticle(Particle *p, PtEmitterB *k, T6_PSysB *s)
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
-void sceVu0InversMatrix(void *, void *);
 
 void pppShapeCameraDisPosEmit(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt *ctx)
 {

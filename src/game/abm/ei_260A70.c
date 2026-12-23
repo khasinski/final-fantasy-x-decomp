@@ -1,8 +1,4 @@
 /* tu_284 0x260a70-0x265f78: low; ~ei (config/tu_map.tsv) */
-#define AbmapEnterItemMenu _hdr_AbmapEnterItemMenu
-#define sceVu0InterVectorXYZ _hdr_sceVu0InterVectorXYZ
-#define MsGetSaveSP _hdr_MsGetSaveSP
-#define op_loop_end_ffx _hdr_op_loop_end_ffx
 #include "common.h"
 #include "ffx/menu_sound.h"
 #include "ffx/particle_slot.h"
@@ -14,10 +10,6 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/particle_vector.h"
-#undef MsGetSaveSP
-#undef sceVu0InterVectorXYZ
-#undef AbmapEnterItemMenu
-#undef op_loop_end_ffx
 
 
 AbmGridPoint *AbmapSetChrMarker(int i);
@@ -1956,7 +1948,7 @@ void eiAbmDraw(void)
         op_flash_path3(0x01000000, 0x88, 0);
         eiAbmDrawImmediate();
         op_ot_draw();
-        op_loop_end_ffx();
+        EE_PROTO(int (*)(void), op_loop_end_ffx)();
         lpamng->f1156B = 0;
     }
 }
