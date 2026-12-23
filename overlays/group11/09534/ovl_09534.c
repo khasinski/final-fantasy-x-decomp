@@ -57,7 +57,7 @@ int func_01B00590(void)
     return 1;
 }
 
-int func_01B00598(void)
+int ss_liki_splash_part0_start(void)
 {
     Slot80 *p = &D_01B003F0;
 
@@ -78,7 +78,7 @@ int func_01B00598(void)
     return 1;
 }
 
-int func_01B00660(void)
+int ss_liki_splash_part0_update(void)
 {
     pppSetMatrix(&D_01B003F0);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -87,7 +87,7 @@ int func_01B00660(void)
     return _pppRunPart(&D_01B003F0, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B006F0(void)
+int ss_liki_splash_part0_end(void)
 {
     func_01B00AE8(D_01B00E58, D_01B00474);
     g_PppCurrentHeapMgr = &D_01B003C0;
@@ -95,7 +95,7 @@ int func_01B006F0(void)
     return 1;
 }
 
-int func_01B00738(int a)
+int ss_liki_splash_init(int a)
 {
     u8 *base;
     HeapCfg *c;
@@ -131,7 +131,7 @@ int func_01B00878(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00880
+#define SHARED_FN ss_liki_splash_ready_check
 #define SHARED_S1 D_01B003A0
 #define SHARED_S2 D_01B003A4
 #define SHARED_S3 D_01B003B4

@@ -5028,3 +5028,16 @@ overlays/group11/09583/ovl_09583_main.c	func_01B01170	evrae_pyreflies_part1_star
 overlays/group11/09583/ovl_09583_main.c	func_01B012D8	evrae_pyreflies_part1_update	Steps Evrae pyrefly part 1 particle emitter.
 overlays/group11/09583/ovl_09583_main.c	func_01B01368	evrae_pyreflies_part1_end	Frees Evrae pyrefly part 1 particle objects.
 overlays/group11/09583/ovl_09583_scene.c	func_01B013B0	evrae_pyreflies_init	Event Via Purifico Evrae Pyrefly Stream overlay init.
+overlays/group11/09534/ovl_09534.c	func_01B00598	ss_liki_splash_part0_start	Starts Event SS Liki Splash part 0 particle emitter.
+overlays/group11/09534/ovl_09534.c	func_01B00660	ss_liki_splash_part0_update	Steps Event SS Liki Splash part 0 particle emitter.
+overlays/group11/09534/ovl_09534.c	func_01B006F0	ss_liki_splash_part0_end	Frees Event SS Liki Splash part 0 particle objects.
+overlays/group11/09534/ovl_09534.c	func_01B00738	ss_liki_splash_init	Event SS Liki Splash overlay init: initializes OEF2, PPP, timed ring, and PC2 4.
+overlays/group11/09534/ovl_09534.c	func_01B00880	ss_liki_splash_ready_check	Polls cue, signals MsEffectReady, and waits for motion trigger (func_01B03510_09420.inc.c).
+overlays/group11/09528/ovl_09528_scene0.c	func_01B00720	salvage_light_part0_start	Starts Event Salvage Ship Bright Light part 0 emitter and allocates point light 0.
+overlays/group11/09528/ovl_09528_scene0.c	func_01B00810	salvage_light_part0_update	Tracks bone 0x5D and ramps point light 0 intensity up to 10.0.
+overlays/group11/09528/ovl_09528_scene0.c	func_01B009E0	salvage_light_part0_end	Disposes point light and frees Salvage Ship Bright Light part 0 objects.
+overlays/group11/09528/ovl_09528_scene0.c	func_01B00A38	salvage_light_part1_start	Starts Salvage Ship Bright Light part 1 flash emitter.
+overlays/group11/09528/ovl_09528_scene0.c	func_01B00AE8	salvage_light_part1_update	Steps looping part 1 emitter and decays additive white screen filter.
+overlays/group11/09528/ovl_09528_scene0.c	func_01B00BD8	salvage_light_part1_end	Disposes point light and frees Salvage Ship Bright Light part 1 objects.
+overlays/group11/09528/ovl_09528_scene0.c	func_01B00C30	salvage_light_init	Event Salvage Ship Bright Light overlay init (OEF2, PPP, ring, PC2 5).
+overlays/group11/09702/ovl_09702_scene.c	func_01B00B90	sins0300_pyreflies_update	Main frame update for Event Sins0300 Pyreflies (func_01B01158_09299.inc.c).

@@ -126,7 +126,7 @@ int func_01B00AD0(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-#define SHARED_FN func_01B00B90
+#define SHARED_FN sins0300_pyreflies_update
 #define SHARED_S1 D_01B00628
 #define SHARED_S2 D_01B00640
 #define SHARED_S3 D_01B00630

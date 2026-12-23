@@ -55,7 +55,7 @@ int func_01B00718(void)
     return 1;
 }
 
-void func_01B00720(Slot80 *p)
+void salvage_light_part0_start(Slot80 *p)
 {
     func_01B01020(D_01B01390, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B004B0;
@@ -77,7 +77,7 @@ void func_01B00720(Slot80 *p)
     Ch_PLightSetEnable(D_01B005E0, 4);
 }
 
-int func_01B00810(Slot80 *p)
+int salvage_light_part0_update(Slot80 *p)
 {
     if (D_01B005E8.frame < 0x9C) {
         float pos[4];
@@ -110,7 +110,7 @@ int func_01B00810(Slot80 *p)
     return 1;
 }
 
-int func_01B009E0(Slot80 *p)
+int salvage_light_part0_end(Slot80 *p)
 {
     func_01B01020(D_01B013B8, D_01B005E4);
     Sg_PLightDispose();
@@ -119,7 +119,7 @@ int func_01B009E0(Slot80 *p)
     return 1;
 }
 
-int func_01B00A38(Slot80 *p)
+int salvage_light_part1_start(Slot80 *p)
 {
     func_01B01020(D_01B013D0, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B004B0;
@@ -135,7 +135,7 @@ int func_01B00A38(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B00AE8(Slot80 *p)
+int salvage_light_part1_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -153,7 +153,7 @@ int func_01B00AE8(Slot80 *p)
     return 1;
 }
 
-int func_01B00BD8(Slot80 *p)
+int salvage_light_part1_end(Slot80 *p)
 {
     func_01B01020(D_01B013E8, D_01B005E4);
     Sg_PLightDispose();
@@ -162,7 +162,7 @@ int func_01B00BD8(Slot80 *p)
     return 1;
 }
 
-int func_01B00C30(int a)
+int salvage_light_init(int a)
 {
     u8 *base;
     HeapCfg *c;
