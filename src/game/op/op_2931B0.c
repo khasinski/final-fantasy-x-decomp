@@ -531,8 +531,8 @@ void op_fog_param_init(void)
     V6Env *e = &g_OpFogParam;
     int unused[4]; /* DEBT(PADDING): the original reserves a 16-byte frame */
 
-    e->v20[1] = 0.0f; /* DEBT(ORDER): first store moved to reproduce the schedule */
     e->v20[0] = 8.0f;
+    e->v20[1] = 0.0f;
     e->v20[2] = -32.0f;
     e->v20[3] = 128.0f;
     e->v30[0] = 0.0f;
@@ -641,10 +641,8 @@ void op_oef2_sound_init(void)
     int i;
 
     for (i = 0; i < OEF2_CUE_CAPACITY; i++) {
-        e0->flags = 0;
-        e0->id = 0;
-        e1->flags = 0;
-        e1->id = 0;
+        e0->id = e0->flags = 0;
+        e1->id = e1->flags = 0;
         e0++;
         e1++;
         q->pending[i] = 0;
@@ -653,18 +651,17 @@ void op_oef2_sound_init(void)
     s = &g_Op3dSoundParam;
     q->head = 0;
     q->count = 0;
-    q->streams[1] = 0;
-    q->streams[0] = 0;
+    q->streams[0] = q->streams[1] = 0;
     q->phase = CUE_IDLE;
-    /* DEBT(ORDER): minVolume/f10 stores placed early to match the original store schedule */
     s->f00 = 32.0f;
-    s->minVolume = 96.0f;
-    s->f10 = 64.0f;
     s->f04 = 512.0f;
     s->maxVolume = 127.0f;
+    s->minVolume = 96.0f;
+    s->f10 = 64.0f;
     s->f14 = 768.0f;
     s->maxPan = 96.0f;
     s->minPan = 32.0f;
+    /* DEBT(ORDER): set f28 before the volume coefficients to preserve the floating-point load order. */
     s->f28 = 64.0f;
     s->volumeSlope = -0.06458333134651184f;
     s->volumeIntercept = 129.06666564941406f;
@@ -702,15 +699,17 @@ int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags)
     if (op_oef2_sep_is_loaded(o) == 0) {
         p = DISC_PTR(SepHeader, o->data.address);
         e = g_OpOef2SepRefTable;
-        for (i = 0; i < OEF2_CUE_CAPACITY; i++, e++) {
+        i = 0;
+        do {
             if (e->id == 0) {
                 e->id = p->id;
                 e->flags |= flags;
                 SndSepTransSepOnly(p, p->size);
-                goto done; /* DEBT(GOTO): break gives a different loop layout */
+                break;
             }
-        }
-    done:
+            i++;
+            e++;
+        } while (i < OEF2_CUE_CAPACITY);
     }
     bankRef = o->bankRef.encoded;
     if (bankRef <= 0) {

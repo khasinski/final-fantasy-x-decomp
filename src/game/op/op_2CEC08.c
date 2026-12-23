@@ -138,8 +138,8 @@ void op_shape_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
     ShapeAnimation *table = arg0;
     ShapeFrame *entry;
     s32 count;
-    /* DEBT(REG): reuse v0 when patching the two halves of the texture tag. */
-    register u32 word __asm__("$2");
+    u32 word;
+    u32 base;
     OpShapePacket *packet;
     u32 s2 = arg2 << 5;
     u32 s4 = arg4 << 5;
@@ -149,11 +149,13 @@ void op_shape_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
     for (; count > 0; count--, entry++) {
         packet = shapePacketAt(arg0, entry->offset);
         word = packet->tex0.words[0];
-        if ((word & 0x3FFF) == arg1) {
+        base = word & 0x3FFF;
+        if (base == arg1) {
             packet->tex0.words[0] = (word & 0xFFFFFC00) | arg3;
         }
         word = packet->tex0.words[1];
-        if ((word & 0x7FFE0) == s2) {
+        base = word & 0x7FFE0;
+        if (base == s2) {
             packet->tex0.words[1] = (word & 0xFFF8001F) | s4;
         }
     }

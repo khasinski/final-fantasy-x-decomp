@@ -885,37 +885,40 @@ void opus_draw_on(IdList *o, s16 id)
 {
     u16 n = o->count - 1;
     s16 *list = o->draw_list;
-    int i;
+    int i = 0;
 
-    for (i = 0; i < n; i++) {
-        if (list[i] < 0) {
-            goto done; /* DEBT(GOTO): break gives a different loop layout */
-        }
-        if (list[i] == id) {
-            return;
-        }
+    if (i < n) {
+        do {
+            if (list[i] < 0) {
+                break;
+            }
+            if (list[i] == id) {
+                return;
+            }
+            i++;
+        } while (i < n);
     }
-done:
     list[i] = id;
 }
 
-void opus_draw_off(IdList *o, s16 id) {
+void opus_draw_off(IdList *o, s16 id)
+{
     s16 *p = o->draw_list;
     int value;
+
     while ((value = *p) >= 0) {
-        if (value == id) {
-            /* DEBT(GOTO): preserve the original search/removal block layout. */
-            goto found;
+        if (value != id) {
+            p++;
+            continue;
         }
-        p++;
-    }
-    return;
-found:
-    while ((value = p[1]) >= 0) {
+        while ((value = p[1]) >= 0) {
+            *p = value;
+            p++;
+        }
+        value = -1;
         *p = value;
-        p++;
+        return;
     }
-    *p = -1;
 }
 
 ScriptSub *opus_no_get(OpusPool *o, ScriptSub *sub, s16 id)
