@@ -325,8 +325,7 @@ int MsCheckMegas(int x);
 int MsCommandKindMode(int a, BattleActionData *p);
 int MsCheckTargetsNear(int id, BtlChr *c, int mask);
 int MsGetMagicEffNum(int id, int cmd, BattleActionData *p);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
-void Ch_ModelCreatePacket(void *);
+void Ch_ModelCreatePacket(void *); /* DEBT(TYPE): only assembly, the parameter comes from the callers */
 void Sg_Blur(int);
 void Sg_MemSetAlign(int alignment);
 void user_free(void *payload, int heap);
@@ -612,7 +611,6 @@ int Native_702d_btlResetMove(Actor *ctx);
 int Native_7030_btlGetMoveFlag(Actor *ctx);
 int Native_7095_btlGetMoveFrameRest(Actor *ctx);
 int MsBattleStatusMenuless(void);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
 void Native_7064_btlVoiceStandby(Actor *ctx, int *out, ScriptCtx *arg);
 int Native_7084_btlResetAfterImage(Actor *ctx);
 int Native_7051_btlWaitNormalEffect(Actor *ctx);

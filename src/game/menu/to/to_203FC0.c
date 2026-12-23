@@ -5,7 +5,7 @@
 
 extern float TkGetMessageSpeed(int speed);
 
-void TOTextScrollTick(MenuCmd *m)
+void TOTextScrollTick(TOMsgWindow *m)
 {
     if (m->xA4 == 0) {
         m->xA0 = (int)((float)m->xA0 + (float)m->x9C * TkGetMessageSpeed(MsGetSaveConfigEnglish()));

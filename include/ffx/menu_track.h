@@ -122,8 +122,8 @@ typedef struct R4Frame {
 extern R4Frame g_TOMessageWindowFrameTable[];
 s32 TOGetMessageWindowMode(void);
 
-/* DEBT(NAME): clamp used by the window placement code of c_20A6A8 */
-#define R4_CLAMP(v, lo, hi) ((v) > (hi) ? (hi) : (v) < (lo) ? (lo) : (v))
+/* Limit of a window position; the upper bound is tested first. */
+#define MENU_CLAMP(v, lo, hi) ((v) > (hi) ? (hi) : (v) < (lo) ? (lo) : (v))
 
 /* task handlers installed by TOBtlSetCallback */
 int MsCheckLeftWindow(int id);

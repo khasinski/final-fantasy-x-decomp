@@ -286,7 +286,7 @@ void Ch_SetHitHeight(Chr *chr, float v);
 void Ch_SetChocobo(Chr *chr, s32 v);
 void Ch_ClothSetEnable(Chr *chr, s32 v);
 void Ch_Vu1SetClipmode(Chr *chr, s32 v);
-void Cache_DumpEntryStub(Handle *h);
+void Cache_DumpEntryStub(CacheEntry *h);
 void Cache_Dump(const char *title);
 void func_00110D28(s32 v);
 s32 Cache_OverFlow(void);
@@ -545,7 +545,7 @@ s32 *TkGetBuildDateStringA(void);
 s32 *TkGetBuildDateStringB(void);
 u8 Native_000a_GetBindingType(Actor *a);
 u16 Native_000b_GetBindingId(Actor *a);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
+/* As in the C definitions. Widths stay `int`: narrow parameters change the code of the callers. */
 char *sg_getdbname(int a);
 s32 Sg_RegSetValue(int a, int b);
 void Sg_RegStoreResource9(int a);

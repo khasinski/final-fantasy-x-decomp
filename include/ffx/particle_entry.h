@@ -6,7 +6,7 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-#define SYS_TBL ((SysEntry *)0x1D57300)
+#define SYS_TBL ((MenuListRow *)0x1D57300)
 
 extern int g_MenuKaizouState;
 extern Task *g_TkMenuAskYesNoWindow;
@@ -22,7 +22,7 @@ extern u8 g_TkMenuScreenX2Flag;
 extern int g_TkMenuMainMode;
 extern int g_TkMenuDrawShadeRatio;
 extern int g_TkMenuDrawShadeRatioStep;
-extern SysIf *g_TkMenuMainSaTask;
+extern struct SaTaskGroup *g_TkMenuMainSaTask;
 extern int g_TkMenuMainIgnoreJoinFlag;
 extern u8 g_TkMenuFrameCount;
 extern int g_TkMenuPlayerListMask;

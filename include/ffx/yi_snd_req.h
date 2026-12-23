@@ -5,8 +5,8 @@
 #include "ffx/rcef_obj.h"
 #include "ffx/types.h"
 
-/* ======== 0x197xxx: helper object behind W3Owner.sub ======== */
-struct W3Sub {
+/* ======== 0x197xxx: helper object behind RcbgMainWork.guide ======== */
+struct RcbgGuide {
     struct S2Vt *borrowedModel;
     struct GuideSrc *src;
     struct S2Vt *model;  /* owned geometry generated from src */
@@ -20,7 +20,7 @@ struct W3Sub {
     u8 pad78[8];
 };
 
-struct S2Vt *Guide_MeshObject(struct W3Sub *sub);
+struct S2Vt *Guide_MeshObject(struct RcbgGuide *sub);
 int rcbgGuideGetFlags(void);
 int rcbgGuideGetTarget(void);
 
@@ -39,7 +39,7 @@ typedef struct YiTexFlushPacket {
 /* ======== 0x19Axxx-0x19Bxxx ======== */
 void rcbgFPmRestart(int id, Chr *chr, int bone);
 typedef struct RcbgFPm173 { /* scripted sequence object stepped by rcbgFPm173Proc */
-    W3Item item;
+    RcbgObject item;
     Chr *chr;    /* 0x10: character handle */
     Chr *chr2;   /* 0x14 */
     int state;   /* 0x18: selects the step function */
@@ -78,7 +78,7 @@ extern float g_RcbgClipWorldMatrix[16];
 #endif
 
 /* ======== 0x19D8xx ======== */
-int rcdtParseIsEmpty(W3Reader *r);
+int rcdtParseIsEmpty(RcdtParse *r);
 void *yiMallocD(int size);
 
 /* ======== 0x1807xx: host file access ======== */
@@ -97,35 +97,35 @@ void rcbgPalShift(RcPaletteAnimation *n);
 #define V2_POOL(c, p) \
     if (g_pMainWork->core) { \
         c = g_pMainWork->core; \
-        p = c ? c->pool : (W3Pool *)c; \
+        p = c ? c->pool : (RcbgScene *)c; \
     } else { \
         c = g_pMainWork->core; \
-        p = c ? c->pool : (W3Pool *)c; \
+        p = c ? c->pool : (RcbgScene *)c; \
     }
 
-void rcbgSceneDraw(W3Pool *p);
-void rcbgSceneDrawLayerChadist(W3Pool *p);
+void rcbgSceneDraw(RcbgScene *p);
+void rcbgSceneDrawLayerChadist(RcbgScene *p);
 
-void rcbgSceneFini(W3Pool *p);
+void rcbgSceneFini(RcbgScene *p);
 #ifndef FFX_V1_H
 void MsSetCameraMatrix(float f, int a, void *b, void *c, void *d, void *e);
 #endif
 
-void rcbgSceneAddObject(W3Pool *p, W3Item *o);
+void rcbgSceneAddObject(RcbgScene *p, RcbgObject *o);
 
-void rcbgLayerFini(W3Voice *v);
+void rcbgLayerFini(RcbgLayer *v);
 
 #ifdef FFX_T2_H
 R2AnimFrame *rcbgLayerAnimStep(R2Anim *a);
 #endif
-void rcbgLayerMoveProc(W3Voice *v);
+void rcbgLayerMoveProc(RcbgLayer *v);
 
 void sceVu0FTOI4Vector(void *out, void *in);
 
 void rcbgTrxSetRegsAlloc(void *o, short a, short b, short c, short d, short e, short f, short g, int x);
 void rcbgPalAlloc(RcPaletteAnimation *b, int n);
 
-u8 *rcbgLayerGetPalData(W3Voice *v);
+u8 *rcbgLayerGetPalData(RcbgLayer *v);
 
 void rcbgFPm173Proc(RcbgFPm173 *o);
 void rcbgFPm173ProcJect(RcbgFPm173 *o);

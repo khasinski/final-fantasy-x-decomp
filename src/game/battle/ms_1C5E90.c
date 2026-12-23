@@ -494,7 +494,7 @@ int MsDamageCheckDeath(int a, int b, int c, int d) {
             cb->captureResult = cb->captureOnDeath;
             D_003172F0.defeatedMonsters++;
             MsSaveAddInfoData(a, 1);
-            if (cb->overkillRemaining <= 0 && D_003172F0.f44 == 0) {
+            if (cb->overkillRemaining <= 0 && D_003172F0.noOverkill == 0) {
                 cb->overkillAchieved = 1;
                 MsNumberRegist(b, 5, -1, -1, 0, 0, 0x81);
             }
@@ -1144,7 +1144,7 @@ int MsCalcMotionSpeed(BtlChr *c) {
 }
 
 int MsCalcEscape(int id, BtlChr *unusedChr) {
-    s8 k = D_003172F0.f212F;
+    s8 k = D_003172F0.escapeRule;
     int v = (u8)brnd(MsGetRndChr(id, 0));
     if (k != 1 && D_003172F0.f4F == 0 && (v < 0xBF || k == 2)) return 1;
     return 0;

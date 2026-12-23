@@ -266,7 +266,7 @@ int op_et_cue_busy_check(int a);
 void opus_get_chr_pos(int id, float *out);
 void opus_set_chr_dirf(int id, float v);
 void func_002A08D0(void);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
+/* DEBT(TYPE): the func_20xxxxx functions are outside the image, their prototypes come from the callers. */
 void MsDamageSetMotion(int a, int b, int c);
 void pppCallbackListAdd(ObjTable *tbl, ListNode *node, ListCallback cb, void *context);
 void pppCallbackListRemove(ObjTable *t, ListNode *n);
@@ -563,7 +563,7 @@ u32 SndSep_HandleIndex(u32 v);
 void SndPlay(s32 a, s32 b, s32 c, s32 d);
 void SndSeStop(int a, int b);
 void SndPlayClick(u32 a);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
+/* DEBT(TYPE): the func_20xxxxx functions are outside the image, their prototypes come from the callers. */
 void Ch_ClutEnable(Chr *chr, int v);
 void Ch_ClutMapping(Chr *chr, s32 copy);
 void Ch_ClutCreate(Chr *chr);
@@ -592,8 +592,8 @@ void *op_shape_draw(OpShapePacket *shape, ShapeDrawParams *draw);
 void op_shape_tex0_set_range(ShapeAnimation *address, s64 value, int first, int last);
 void op_shape_tex0_set_uv_range(ShapeAnimation *a, s32 b, s32 c, s32 d, s32 e);
 void TkSetVsyncHandler(void (*fn)(void));
-void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info);
-void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info);
+void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf);
+void Pad_ScanPort(s32 port, s32 slot, u8 *buf);
 void Pad_InitWork(s32 a, s32 b);
 void VsyncHandler(void);
 s32 TkSetSyncVActive(s32 a);

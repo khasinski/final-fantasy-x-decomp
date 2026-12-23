@@ -580,7 +580,7 @@ void MsAtelBlur(void) {
 }
 
 int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int *h) {
-    if (D_003172F0.f2E != 0 || (g == 0 && (D_003172F0.f14 == 2 || D_003172F0.f2107 != 0))) {
+    if (D_003172F0.f2E != 0 || (g == 0 && (D_003172F0.cameraState == 2 || D_003172F0.f2107 != 0))) {
         return -1;
     }
     if (e != 0) {
@@ -615,7 +615,7 @@ int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Ac
     int type;
     int base;
 
-    if (D_003172F0.f2E != 0 || (h == 0 && (D_003172F0.f14 == 2 || D_003172F0.f2107 != 0))) {
+    if (D_003172F0.f2E != 0 || (h == 0 && (D_003172F0.cameraState == 2 || D_003172F0.f2107 != 0))) {
         return -1;
     }
     if (f != 0) {
@@ -679,7 +679,7 @@ int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Ac
 
 s32 MsGetVoiceEventFlag(void) {
     if (D_003172F0.sceneBanks[1].scene->flags != 0) {
-        if (D_003172F0.f20FE == 0) {
+        if (D_003172F0.underwater == 0) {
             return 1;
         }
     }

@@ -94,9 +94,9 @@ s8 Native_70db_btlGetAnimaChainOff(void) {
 int Native_70d9_btlExeAnimaChainOff(void) {
     BtlChr *c = MsGetChr(0xD);
     if (c->chr != 0) {
-        Ch_ModelSetHide(c->chr, 1, D_003172F0.f2136);
+        Ch_ModelSetHide(c->chr, 1, D_003172F0.animaChainOff);
     }
-    return D_003172F0.f2136;
+    return D_003172F0.animaChainOff;
 }
 
 int Native_7102_btlFaseTarget(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
@@ -129,8 +129,8 @@ int Native_7103_btlFaseTargetXYZ(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
 }
 
 s8 Native_710a_btlSetSummonTiming(void) {
-    s8 r = D_003172F0.f2140;
-    D_003172F0.f2140 = 1;
+    s8 r = D_003172F0.chrMotionOutStarted;
+    D_003172F0.chrMotionOutStarted = 1;
     return r;
 }
 
@@ -1361,7 +1361,7 @@ int Native_706c_btlSoundEffectNormal(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         c = MsGetChr(owner);
         if (c->soundReady != 0 && slot >= 0 && slot < 0x20) {
             h = c->sepIds[slot];
-            if (D_003172F0.f3B != 0) {
+            if (D_003172F0.debugTrace != 0) {
                 func_002EF240(g_MsSePlayDebugFmt, h, target, owner);
             }
             if (h != 0 && D_003172F0.f2010 != h) {
@@ -1570,8 +1570,8 @@ int Native_707d_btlSetDebug(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         g_BtlDebugNoDamageParty = f;
         break;
     case 2:
-        D_003172F0.f29 = f;
-        D_003172F0.f28 = f;
+        D_003172F0.debugNoDamageParty = f;
+        D_003172F0.debugNoDamageMonster = f;
         break;
     case 3:
         g_BtlAutoOff = f;
@@ -1664,8 +1664,8 @@ int Native_707e_btlGetDebug(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         r = g_BtlDebugNoDamageParty;
         break;
     case 2:
-        if (D_003172F0.f29 != 0) {
-            r = D_003172F0.f28 != 0;
+        if (D_003172F0.debugNoDamageParty != 0) {
+            r = D_003172F0.debugNoDamageMonster != 0;
         }
         break;
     case 3:

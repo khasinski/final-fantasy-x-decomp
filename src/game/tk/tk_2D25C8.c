@@ -375,7 +375,7 @@ static inline W10PadEnt *_tk_pad_ring(W10Pad *p, u8 idx)
     return &p->ring[idx & 3];
 }
 
-void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info)
+void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf)
 {
     W10Pad *p = &g_TkControlerPads[port][slot];
     u8 old_head = p->head;
@@ -581,9 +581,8 @@ int Pad_ActuatorIds(int, int);
 int scePadSetActAlign(int, int, void *);
 int scePadSetActDirect(int, int, void *);
 
-void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
+void Pad_ScanPort(s32 port, s32 slot, u8 *buf)
 {
-    u8 *buf = (u8 *)info;
     W10Pad *p = &g_TkControlerPads[port][slot];
     s32 ret = 0;
     s32 st;
@@ -716,7 +715,7 @@ void TkUpdateScanControler(void) {
         mask = g_TkControlerOpenMask[i];
         for (j = 0; j < 1; j++) {
             if ((mask >> j) & 1) {
-                Pad_ScanPort(i, j, &g_TkPadInfo[i][j]);
+                Pad_ScanPort(i, j, g_TkPadInfo[i][j]);
             }
         }
     }
@@ -730,7 +729,7 @@ void TkScanControler(void) {
         mask = g_TkControlerOpenMask[i];
         for (j = 0; j < 1; j++) {
             if ((mask >> j) & 1) {
-                Pad_UpdateFrame(i, j, &g_TkPadInfo[i][j]);
+                Pad_UpdateFrame(i, j, g_TkPadInfo[i][j]);
             }
         }
     }

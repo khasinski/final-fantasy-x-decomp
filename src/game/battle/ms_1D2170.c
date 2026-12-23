@@ -97,7 +97,7 @@ int MsCheckChrTouch(int id, BtlChr *c) {
     int r = -1;
     int check = 1;
 
-    if (c->fAB0 != 0 || ((D_003172F0.f2004 >> id) & 1) || (D_003172F0.f14 != 0 && D_003172F0.commandQueue.count == 0) || D_003172F0.battlePhase == 0x1B) {
+    if (c->fAB0 != 0 || ((D_003172F0.f2004 >> id) & 1) || (D_003172F0.cameraState != 0 && D_003172F0.commandQueue.count == 0) || D_003172F0.battlePhase == 0x1B) {
         check = 0;
     }
     if (check != 0) {

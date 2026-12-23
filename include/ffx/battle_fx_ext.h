@@ -8,21 +8,21 @@
 
 /* Declarations for Gemini batch slice 2 (#44..#61). */
 
-static inline W3Core *G2_GetCore(void) {
+static inline RcbgPre *G2_GetCore(void) {
     return g_pMainWork != 0 ? g_pMainWork->core : 0;
 }
 
-static inline W3Pool *G2_GetPool(void) {
-    W3Core *c;
-    W3Pool *p;
+static inline RcbgScene *G2_GetPool(void) {
+    RcbgPre *c;
+    RcbgScene *p;
 
     if (g_pMainWork != 0) {
         if (g_pMainWork->core) {
             c = g_pMainWork->core;
-            p = c ? c->pool : (W3Pool *)c;
+            p = c ? c->pool : (RcbgScene *)c;
         } else {
             c = g_pMainWork->core;
-            p = c ? c->pool : (W3Pool *)c;
+            p = c ? c->pool : (RcbgScene *)c;
         }
     } else {
         p = 0;

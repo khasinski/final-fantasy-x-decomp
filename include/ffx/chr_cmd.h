@@ -95,9 +95,9 @@ void TkMsImportantClear(int i);
 void SndMusicPlayFast(s32 v);
 void AtelBindElemOff(Actor *a, s32 v);
 extern struct FxSlot g_SgFlashCmd; /* g_SgFxSlots[2] */
-typedef struct { u8 b[0x40]; } Rec64; /* DEBT(NAME) */
-extern Rec64 g_SgMapNames[];
-extern Rec64 g_SgMapDirNames[];
+typedef struct { u8 text[0x40]; } SgMapName; /* path parts entered in the map selection (Sg_MapGetName) */
+extern SgMapName g_SgMapNames[];
+extern SgMapName g_SgMapDirNames[];
 extern s32 D_00580E70;
 u8 AtelGetVoicePan(void);
 u8 AtelGetVagStreamVolume(void);

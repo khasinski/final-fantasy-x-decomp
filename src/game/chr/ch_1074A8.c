@@ -112,28 +112,28 @@ void Ch_MoveMotion(Chr *chr)
         float step;
         float from, to;
 
-        if (chr->f160 > chr->f17C) {
+        if (chr->speed > chr->runSpeed) {
             step = 30.0f * 3.141592f / 180.0f;
-        } else if (chr->f160 != 0.0f) {
+        } else if (chr->speed != 0.0f) {
             step = 20.0f * 3.141592f / 180.0f;
         } else {
             step = 18.0f * 3.141592f / 180.0f;
         }
 
-        from = wrap_angle(chr->f164);
-        to = wrap_angle(chr->f174);
-        chr->f164 = Sg_AngleApproach(from, to, step);
+        from = wrap_angle(chr->rot);
+        to = wrap_angle(chr->dir);
+        chr->rot = Sg_AngleApproach(from, to, step);
     }
     if (chr->vm.b2A) {
         chr->flags.raw &= (s32)0xF7FFFFFF;
         return;
     }
-    if (chr->f160 > chr->f17C) {
-        SET_MOTION_OR_SEQUENCE(chr, 0, chr->w768[2]);
+    if (chr->speed > chr->runSpeed) {
+        SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[2]);
         chr->vm.b2A = 0;
         chr->flags.raw |= 0x8000000;
-    } else if (chr->f160 != 0.0f) {
-        SET_MOTION_OR_SEQUENCE(chr, 0, chr->w768[1]);
+    } else if (chr->speed != 0.0f) {
+        SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[1]);
         chr->vm.b2A = 0;
         chr->flags.raw |= 0x8000000;
     } else {
@@ -141,7 +141,7 @@ void Ch_MoveMotion(Chr *chr)
             Ch_Sound(chr, 5);
         }
         chr->flags.raw &= (s32)0xF7FFFFFF;
-        SET_MOTION_OR_SEQUENCE(chr, 0, chr->w768[0]);
+        SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[0]);
         chr->vm.b2A = 0;
         chr->flags.raw |= 0x4000000;
     }
@@ -166,7 +166,7 @@ void Sg_SetWaterLimit(float v)
 
 void Ch_AutoMotion(Chr *chr)
 {
-    float speed = chr->f160;
+    float speed = chr->speed;
     register float held __asm__("$f2");
 
     held = speed;
@@ -174,30 +174,30 @@ void Ch_AutoMotion(Chr *chr)
         float step;
         float from, to;
 
-        if (speed > chr->f17C) {
+        if (speed > chr->runSpeed) {
             step = (30.0f * 3.141592f / 180.0f);
         } else if (held != 0.0f) {
             step = (20.0f * 3.141592f / 180.0f);
         } else {
             step = (18.0f * 3.141592f / 180.0f);
         }
-        from = wrap_angle(chr->f164);
-        to = wrap_angle(chr->f174);
-        chr->f164 = Sg_AngleApproach(from, to, step);
+        from = wrap_angle(chr->rot);
+        to = wrap_angle(chr->dir);
+        chr->rot = Sg_AngleApproach(from, to, step);
     }
     if (chr->vm.b2A == 0) {
-        if (chr->f160 != 0.0f) {
+        if (chr->speed != 0.0f) {
             if (chr->position.value.y < g_SgWaterSurfaceY + 1.0f) {
-                SET_MOTION_OR_SEQUENCE(chr, 2, chr->w768[18]);
+                SET_MOTION_OR_SEQUENCE(chr, 2, chr->moves[18]);
             } else {
-                SET_MOTION_OR_SEQUENCE(chr, 2, chr->w768[19]);
+                SET_MOTION_OR_SEQUENCE(chr, 2, chr->moves[19]);
             }
             chr->vm.b2A = 0;
-            if (func_002EC198(func_002ED038(chr->f510), 1.0) < 0) {
-                chr->f510 = func_002EC440(func_002EBBB0(func_002ED038(chr->f510), 0.15));
+            if (func_002EC198(func_002ED038(chr->grav), 1.0) < 0) {
+                chr->grav = func_002EC440(func_002EBBB0(func_002ED038(chr->grav), 0.15));
             }
         } else {
-            SET_MOTION_OR_SEQUENCE(chr, 2, chr->w768[16]);
+            SET_MOTION_OR_SEQUENCE(chr, 2, chr->moves[16]);
             chr->vm.b2A = 0;
         }
     }
@@ -207,7 +207,7 @@ void Ch_AutoMotion(Chr *chr)
 
 s8 Ch_GetMotionType(Chr *chr)
 {
-    return chr->b192;
+    return chr->motionType;
 }
 
 void FloatTween_Step(FloatTween *t)
@@ -412,8 +412,8 @@ void Ch_SetRotX(Chr *chr, float a, float b)
         }
         GP_BARRIER_VOLATILE();
         c = GP_FLOAT(0x7EDC, 3.141592f);
-        chr->f16C = a;
-        chr->f170 = b * c / 180.0f;
+        chr->rotXTarget = a;
+        chr->rotXStep = b * c / 180.0f;
     } else {
         __asm__("");
         c = GP_FLOAT(0x7ED8, 3.141592f);
@@ -429,9 +429,9 @@ void Ch_SetRotX(Chr *chr, float a, float b)
                 a += GP_FLOAT(0x7ECC, 6.283184f);
             } while (a < c);
         }
-        chr->f16C = a;
-        chr->f168 = a;
-        chr->f170 = 0.0f;
+        chr->rotXTarget = a;
+        chr->rotX = a;
+        chr->rotXStep = 0.0f;
     }
 }
 
@@ -463,23 +463,23 @@ void Ch_CalcElement(Chr *chr)
     sceVu0UnitMatrix(slot->u90);
     sceVu0UnitMatrix(slot->matrix10);
     sceVu0UnitMatrix(slot->matrix50);
-    if (chr->p1A8 != 0) {
+    if (chr->bindTarget != 0) {
         Chr *parent;
         ChrParam *p;
         float sc;
 
         sceVu0UnitMatrix(SPAD_MAT);
-        parent = chr->p1A8;
+        parent = chr->bindTarget;
         {
             one = 1.0f;
-            sc = chr->f1C0 * (one / parent->param->f30);
+            sc = chr->bindScale * (one / parent->param->f30);
         }
         SPAD_MAT[2][2] = sc;
         SPAD_MAT[1][1] = sc;
         SPAD_MAT[0][0] = sc;
-        sceVu0MulMatrix(m0, parent->slots[chr->w1AC].u90, SPAD_MAT);
-        v80 = *(Vec4CE *)chr->v1B0;
-        p = chr->p1A8->param;
+        sceVu0MulMatrix(m0, parent->slots[chr->bindElement].u90, SPAD_MAT);
+        v80 = *(Vec4CE *)chr->bindOffset;
+        p = chr->bindTarget->param;
         v80.v.x *= p->f30;
         v80.v.y *= p->f30;
         v80.v.z *= p->f30;
@@ -487,7 +487,7 @@ void Ch_CalcElement(Chr *chr)
         m0[3][0] = v80.v.x;
         m0[3][1] = v80.v.y;
         m0[3][2] = v80.v.z;
-        sceVu0MulMatrix(slot->matrix10, chr->p1A8->rootBone.matrix10, m0);
+        sceVu0MulMatrix(slot->matrix10, chr->bindTarget->rootBone.matrix10, m0);
     } else if (chr->orgMatrix != 0) {
         sceVu0CopyMatrix(slot->matrix10, chr->orgMatrix);
     } else {
@@ -502,16 +502,16 @@ void Ch_CalcElement(Chr *chr)
             one = chr->param->f38;
             one = f30 / one * GP_FLOAT(0x7EC8, 0.01f);
         }
-        SPAD_MAT[0][0] = chr->f60 * one;
-        SPAD_MAT[1][1] = chr->f64 * one;
-        SPAD_MAT[2][2] = chr->f68 * one;
-        if (chr->f16C != 0.0f) {
-            chr->f168 = Sg_AngleApproach(chr->f168, chr->f16C, chr->f170);
-            sceVu0RotMatrixX(SPAD_MAT, SPAD_MAT, chr->f168);
+        SPAD_MAT[0][0] = chr->scaleX * one;
+        SPAD_MAT[1][1] = chr->scaleY * one;
+        SPAD_MAT[2][2] = chr->scaleZ * one;
+        if (chr->rotXTarget != 0.0f) {
+            chr->rotX = Sg_AngleApproach(chr->rotX, chr->rotXTarget, chr->rotXStep);
+            sceVu0RotMatrixX(SPAD_MAT, SPAD_MAT, chr->rotX);
         }
         {
             register float c7ec4 __asm__("$f1") = GP_FLOAT(0x7EC4, 1.570796f);
-            f0 = chr->f164;
+            f0 = chr->rot;
             ry = -f0 - c7ec4;
         }
         ry2 = ry;
@@ -529,18 +529,18 @@ void Ch_CalcElement(Chr *chr)
             ry += GP_FLOAT(0x7EAC, 6.283184f);
         }
         sceVu0RotMatrixY(SPAD_MAT, SPAD_MAT, ry);
-        SPAD_MAT[3][0] = chr->position.value.x + chr->f70;
-        SPAD_MAT[3][1] = chr->position.value.y + chr->f74;
-        SPAD_MAT[3][2] = chr->position.value.z + chr->f78;
+        SPAD_MAT[3][0] = chr->position.value.x + chr->offsetX;
+        SPAD_MAT[3][1] = chr->position.value.y + chr->offsetY;
+        SPAD_MAT[3][2] = chr->position.value.z + chr->offsetZ;
         sceVu0CopyMatrix(slot->matrix10, SPAD_MAT);
     }
     sceVu0UnitMatrix(m40);
     {
-        float f114 = chr->f114;
+        float f114 = chr->orgMatrixScale;
         float f3C = chr->param->f3C;
-        m40[0][0] = f3C / (chr->f60 * f114);
-        m40[1][1] = f3C / (chr->f64 * f114);
-        m40[2][2] = f3C / (chr->f68 * f114);
+        m40[0][0] = f3C / (chr->scaleX * f114);
+        m40[1][1] = f3C / (chr->scaleY * f114);
+        m40[2][2] = f3C / (chr->scaleZ * f114);
     }
     sceVu0MulMatrix(slot->matrix50, slot->matrix10, m40);
     slot = chr->slots;
@@ -667,7 +667,7 @@ void Ch_OptposGet(Chr *a, int i, void *b)
 
 void Ch_OptposGetCameraRef(Chr *chr, V128 *dst)
 {
-    *dst = chr->v6C0.packed;
+    *dst = chr->cameraRef.packed;
 }
 
 void Ch_OptposGetBase(Chr *a, void *b)
@@ -693,12 +693,12 @@ void Ch_OptposGetMatrix(Chr *a, s32 b, sptr c, void *d)
 
 void Ch_OptposGetBottom(Chr *chr, V128 *dst)
 {
-    *dst = chr->v6A0.packed;
+    *dst = chr->bottom.packed;
 }
 
 void Ch_OptposGetTop(Chr *chr, V128 *dst)
 {
-    *dst = chr->v6B0.packed;
+    *dst = chr->top.packed;
 }
 
 
@@ -750,30 +750,30 @@ void Ch_OptposCalc(Chr *chr)
         chr->optPositions[idx].value.w = 1.0f;
     }
     Ch_OptposGet(chr, 0, &v2);
-    chr->v6C0 = v2;
-    chr->v6C0.value.y -= chr->f500;
+    chr->cameraRef = v2;
+    chr->cameraRef.value.y -= chr->camHeight;
     Ch_OptposGet(chr, 7, &v2);
     Ch_OptposGet(chr, 8, &v3);
     v2.value.x = (v2.value.x + v3.value.x) * 0.5f;
     v2.value.z = (v2.value.z + v3.value.z) * 0.5f;
     v2.value.y = (v2.value.y > v3.value.y) ? v2.value.y : v3.value.y;
     Ch_OptposGet(chr, 1, &v3);
-    chr->previous6A0 = chr->v6A0;
+    chr->previousBottom = chr->bottom;
     v2.value.x = v3.value.x = (v3.value.x + v2.value.x) * 0.5f;
     v2.value.z = v3.value.z = (v3.value.z + v2.value.z) * 0.5f;
-    chr->v6A0 = v2;
-    chr->v6B0 = v3;
-    dy1 = chr->v6B0.value.y - chr->v6A0.value.y;
+    chr->bottom = v2;
+    chr->top = v3;
+    dy1 = chr->top.value.y - chr->bottom.value.y;
     if (dy1 < 0.0f) {
         dy1 = -dy1;
     }
     chr->optHeight = dy1;
-    dy2 = chr->position.value.y - chr->v6A0.value.y;
+    dy2 = chr->position.value.y - chr->bottom.value.y;
     if (dy2 < 0.0f) {
         dy2 = -dy2;
     }
     v2.value.y -= dy1 * GP_FLOAT(0x7EA0, 0.8f);
-    chr->f520 = dy2;
+    chr->bottomDistance = dy2;
     chr->v6D0 = v2;
 }
 
@@ -876,7 +876,7 @@ void Ch_MotEvent(Chr *chr)
     if (chr->events == 0) {
         return;
     }
-    cur = chr->w750 >> 8;
+    cur = chr->appliedFrame >> 8;
     prev = chr->previousEventFrame;
     if (prev < cur) {
         for (i = 0, ev = chr->events; i < chr->eventCount; i++) {
@@ -884,7 +884,7 @@ void Ch_MotEvent(Chr *chr)
             if (prev < ev->endFrame && cur >= ev->startFrame) {
                 switch (ev->kind) {
                 case 5:
-                    MsEffectSignal(chr->w198, ev->value, 0);
+                    MsEffectSignal(chr->battleChrNum, ev->value, 0);
                     break;
                 case 1:
                     Ch_Sound(chr, ev->value);
@@ -958,7 +958,7 @@ void Ch_ClothResetRelation(Chr *chr)
     Chr *p;
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
-        if (p->active && !FLAGS_BIT(p, 23) && p != chr && p->p1A8 == chr) {
+        if (p->active && !FLAGS_BIT(p, 23) && p != chr && p->bindTarget == chr) {
             Ch_ClothReset(p);
         }
     }
@@ -1030,12 +1030,12 @@ void Ch_CalcMain(void)
         if (!p->active) {
             continue;
         }
-        p->b18C &= 0x13;
-        if (p->b18C != 0 && p->b18D == 0) {
+        p->hideFlags &= 0x13;
+        if (p->hideFlags != 0 && p->hideCalc == 0) {
             continue;
         }
         if (!FLAGS_BIT(p, 6)) {
-            switch (p->b192) {
+            switch (p->motionType) {
             case 0:
                 Ch_MoveMotion(p);
                 break;
@@ -1045,17 +1045,17 @@ void Ch_CalcMain(void)
             }
         }
         {
-            s32 gt = (p->f160 > p->f17C);
+            s32 gt = (p->speed > p->runSpeed);
             FLAGS_SET(p, 17, gt);
         }
-        if (p->f160 != 0.0f) {
+        if (p->speed != 0.0f) {
             float spd;
 
-            tmp = p->f174;
+            tmp = p->dir;
             if (Sg_GetKeepFps() == 2 && FLAGS_BIT(p, 20)) {
-                spd = p->f160 * GP_FLOAT(0x7E9C, 0.05f) * g_SgFrameStepScale;
+                spd = p->speed * GP_FLOAT(0x7E9C, 0.05f) * g_SgFrameStepScale;
             } else {
-                spd = p->f160 * GP_FLOAT(0x7E98, 0.05f);
+                spd = p->speed * GP_FLOAT(0x7E98, 0.05f);
             }
             p->displacement[0] = func_002E8648(tmp) * spd;
             p->displacement[2] = func_002E89C0(tmp) * spd;
@@ -1074,7 +1074,7 @@ void Ch_CalcMain(void)
         if (!p->active) {
             continue;
         }
-        if (p->b18C != 0 && p->b18D == 0) {
+        if (p->hideFlags != 0 && p->hideCalc == 0) {
             continue;
         }
         {
@@ -1085,16 +1085,16 @@ void Ch_CalcMain(void)
         }
         switch (p->gravityMode) {
         case 0:
-            p->f510 = 0.0f;
+            p->grav = 0.0f;
             if (!FLAGS_BIT(p, 7)) {
-                if (p->f178 < p->position.value.y) {
-                    p->position.value.y = p->f178;
+                if (p->groundY < p->position.value.y) {
+                    p->position.value.y = p->groundY;
                 }
             }
             break;
         case 1:
-            p->f510 = 0.0f;
-            p->position.value.y = p->f178;
+            p->grav = 0.0f;
+            p->position.value.y = p->groundY;
             break;
         case 2: {
             float damp;
@@ -1109,27 +1109,27 @@ void Ch_CalcMain(void)
             }
             if (tmp != 0.0f) {
                 damp = 0.5f;
-                p->f510 -= g * 0.5f;
+                p->grav -= g * 0.5f;
                 if (p->position.value.y < g_SgWaterLimitY) {
                     p->position.value.y += (g_SgWaterLimitY - p->position.value.y) / 10.0f;
-                    if (p->f510 < 0.0f) {
-                        p->f510 = 0.0f;
+                    if (p->grav < 0.0f) {
+                        p->grav = 0.0f;
                     }
                 }
             } else {
                 damp = 1.0f;
-                p->f510 += g;
+                p->grav += g;
             }
-            if (p->f510 < tmp * -2.0f) {
-                p->f510 = tmp * -2.0f;
+            if (p->grav < tmp * -2.0f) {
+                p->grav = tmp * -2.0f;
             }
-            target = (p->f520 < p->f4F0) ? p->f4F0 : p->f520;
+            target = (p->bottomDistance < p->thickness) ? p->thickness : p->bottomDistance;
             p->f508 += (target - p->f508) / 30.0f;
-            if (p->f178 < p->position.value.y + p->f510 + p->f508) {
-                p->f510 = 0.0f;
-                p->position.value.y = p->f178 - p->f508;
+            if (p->groundY < p->position.value.y + p->grav + p->f508) {
+                p->grav = 0.0f;
+                p->position.value.y = p->groundY - p->f508;
             }
-            p->position.value.y += p->f510 * damp;
+            p->position.value.y += p->grav * damp;
             break;
         }
         }
@@ -1139,7 +1139,7 @@ void Ch_CalcMain(void)
         if (!p->active) {
             continue;
         }
-        if (p->b18C != 0 && p->b18D == 0) {
+        if (p->hideFlags != 0 && p->hideCalc == 0) {
             continue;
         }
         p->flags.raw |= (1ULL << 24);
@@ -1159,12 +1159,12 @@ void func_00109B80(void) {
 
 void Ch_MouthSetAutoTalk(Chr *chr, int v)
 {
-    chr->b4E0 = v;
+    chr->mouthAutoTalk = v;
 }
 
 s8 Ch_MouthGetAutoTalk(Chr *chr)
 {
-    return chr->b4E0;
+    return chr->mouthAutoTalk;
 }
 
 void Ch_GuiSetMouthTh(s32 v)
@@ -1207,7 +1207,7 @@ typedef struct {
 } MouthWork;
 
 void Ch_MouthInit(Chr *chr) {
-    ((MouthWork *)&chr->b4E0)->f04 = GP_FLOAT(0x7E90, 1234.0f);
+    ((MouthWork *)&chr->mouthAutoTalk)->f04 = GP_FLOAT(0x7E90, 1234.0f);
 }
 
 extern u8 g_ChrMouthTalkTable[];
@@ -1216,7 +1216,7 @@ void Ch_Mouth(Chr *chr)
 {
     register float prod __asm__("$f0");
     float a;
-    MouthWork *m = (MouthWork *)&chr->b4E0;
+    MouthWork *m = (MouthWork *)&chr->mouthAutoTalk;
     s32 elem_idx;
 
     switch (g_ChrGuiTalkA) {

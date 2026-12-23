@@ -442,7 +442,7 @@ void Ch_ClutCreate(Chr *chr)
         }
         Sg_MemSetAlign(0x40);
         chr->cluts = user_malloc(off, 6, g_ChrTextureSrcFileName, 0x1CA);
-        func_002F0008(name, g_ChrClutMemLabelFmt, chr->w04);
+        func_002F0008(name, g_ChrClutMemLabelFmt, chr->name);
         Sg_MemSetStr(chr->cluts, (u8 *)name, -1);
         Ch_ClutMapping(chr, 1);
         Ch_ClutEnable(chr, 1);

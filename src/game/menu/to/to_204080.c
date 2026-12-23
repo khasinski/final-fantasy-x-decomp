@@ -55,8 +55,8 @@ void TOInitMessage(int i)
     }
 }
 
-extern MenuCmd g_TOMsgWindowBufA[];
-extern MenuCmd g_TOMsgWindowBufB[];
+extern TOMsgWindow g_TOMsgWindowBufA[];
+extern TOMsgWindow g_TOMsgWindowBufB[];
 extern MessageInput g_TOMsgSelectBufA[8];
 extern MessageInput g_TOMsgSelectBufB[8];
 extern MenuMacroArg g_TOMacroCmdBufA[][32];
@@ -100,7 +100,7 @@ void TOInitMacroCmd(int r)
     }
 }
 
-MenuCmd *_TOGetMessageStructAdrs(s32 idx)
+TOMsgWindow *_TOGetMessageStructAdrs(s32 idx)
 {
     return D_00668740[idx];
 }
@@ -121,7 +121,7 @@ void TOOpenMessage(int i)
 
 int TOControlMessage(int i)
 {
-    MenuCmd *c = D_00668740[i];
+    TOMsgWindow *c = D_00668740[i];
 
     if (c->w00 != 1) {
         return 0;
@@ -134,7 +134,7 @@ int TOControlMessage(int i)
 
 void TOCloseMessage(int i)
 {
-    MenuCmd *m = D_00668740[i];
+    TOMsgWindow *m = D_00668740[i];
 
     if (m->w00 != 0) {
         m->state = 3;
@@ -200,7 +200,7 @@ void TODrawSelectCursor(int i)
     }
 }
 
-void TOInitMessageCallBack(MenuCmd *m);
+void TOInitMessageCallBack(TOMsgWindow *m);
 
 int TOSetMessageType(int i, int v)
 {
@@ -245,7 +245,7 @@ int TOSetMessageType(int i, int v)
 
 void TOSetMessageFunc(s32 i, s32 k)
 {
-    MenuCmd *m = D_00668740[i];
+    TOMsgWindow *m = D_00668740[i];
 
     if (m->w00 != 0) {
         if (m->fn[k] != 0) {
@@ -310,7 +310,7 @@ u8 *TOGetPageEndAddress(u8 *s)
 
 void TOSetNewPageMessage(int i)
 {
-    MenuCmd *m = D_00668740[i];
+    TOMsgWindow *m = D_00668740[i];
 
     if (*m->text != 0) {
         m->initWindow(m);
@@ -546,11 +546,11 @@ int TOCountLineBreaks(u8 *s)
 }
 
 s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
-    MenuCmd **temp_20;
-    MenuCmd *temp_2_3;
-    MenuCmd *temp_3;
-    MenuCmd *temp_3_2;
-    MenuCmd *temp_4;
+    TOMsgWindow **temp_20;
+    TOMsgWindow *temp_2_3;
+    TOMsgWindow *temp_3;
+    TOMsgWindow *temp_3_2;
+    TOMsgWindow *temp_4;
     s32 temp_2;
     s32 temp_2_2;
     u8 *var_17;
@@ -590,7 +590,7 @@ int TOGetMessageWindowMode(void);
 int TOGetChangeMacroWidth(int a, u8 *s, int b);
 u8 *TOGetChangeMacroAddress(int a, u8 *s);
 
-int TOSwapRenewMessage(MenuCmd *m)
+int TOSwapRenewMessage(TOMsgWindow *m)
 {
     s16 w = 0;
     s16 h = 0;
@@ -671,7 +671,7 @@ void TOSetMessageText(int i, u8 *text)
 
 void TOSetMessageArea(int i, int x, int y, int w, int h)
 {
-    MenuCmd *m = D_00668740[i];
+    TOMsgWindow *m = D_00668740[i];
 
     m->w = w;
     m->h = h;
@@ -788,7 +788,7 @@ void TOGetPadStatus(void)
 
 void TOGetControlPadStatus(int i)
 {
-    MenuCmd *m = D_00668740[i];
+    TOMsgWindow *m = D_00668740[i];
 
     if (m->state == 2) {
         m->handlePad(i);
@@ -1407,7 +1407,7 @@ int TODrawChangeMacroLimit(int id, u8 *s, TextItem *item, int count, int limit)
     return count;
 }
 
-void TODrawChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
+void TODrawChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item)
 {
     func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
     s = TOGetChangeMacroAddress(m->id, s);
@@ -1435,7 +1435,7 @@ void TODrawChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
     }
 }
 
-void TODrawMovieChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
+void TODrawMovieChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item)
 {
     func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
     s = TOGetChangeMacroAddress(m->id, s);

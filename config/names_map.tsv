@@ -3750,7 +3750,7 @@ func_00199B48	rcbgSceneWaveDCProc	ffxsym	agent-pc	high	pc@0x920580 sin wave into
 func_00199C50	rcbgSceneWaveDCStop	ffxsym	agent-pc	high	pc@0x920650 zeros +ac and mode
 func_00199C60	rcbgSceneSetPal	ffxsym	agent-pc	high	pc@0x9210a0 SetNo(0) on every voice palette
 func_00199CC0	rcbgSceneSetMatrix	switch	xport	high	sw@7100546b50 via steam callgraph(high); steam@920c00 callgraph agrees
-func_00199ED8	rcbgTrxNew	ffxsym	agent-pc	high	pc@0x92d580 alloc W3Img then init
+func_00199ED8	rcbgTrxNew	ffxsym	agent-pc	high	pc@0x92d580 alloc RcbgTrx then init
 func_00199F18	rcbgTrxDelete	ffxsym	agent-pc	high	pc@0x92d450 dtor: Fini then free
 func_00199F40	rcbgTrxInit	ffxsym	agent-pc	high	pc@0x92d510 sets kind 0x20002, vtable, zeroes fields
 func_00199F90	rcbgTrxFini	ffxsym	agent-pc	high	pc@0x92d490 frees owned buffer
@@ -10857,7 +10857,7 @@ func_00175148	yiApplyPaletteMulAdd	ps2	agent-review	high	yiPalette_ApplyMulAddAl
 func_00178608	yiTexSwap_copyClut	ps2	agent-review	high	yiRender_draw calls it for the current frame of a changed tex-swap group; copies 16 or 256 colour CLUT
 func_001786F8	yiSendTexPacket	ps2	agent-review	high	GIF DMA of the texture image upload packet built by yiRender_initpacket, then flush; pair yiSendClutPacket
 func_001787E8	yiSetGsPrintDbuff	ps2	agent-review	high	stores arg 0 in g_YiGsPrintDbuff; second global D_0030E9E4 is never read
-func_0017AAE8	yiPacketNodeInit	ps2	agent-review	high	clears node fields right before yiPacketNodeLoad on the same Obj17A110
+func_0017AAE8	yiPacketNodeInit	ps2	agent-review	high	clears node fields right before yiPacketNodeLoad on the same YiPacketNode
 func_0017B178	yiTexHeaderSave	ps2	agent-review	high	yiArc_GSmemwriteV110 copies ctx->tex[i] into the 0x40-byte file record it then writes
 func_0017B1B8	yiTexHeaderLoad	ps2	agent-review	high	yiMapFileRead chunk type 2 copies the 0x40-byte file record into ctx->tex[texCnt]
 func_0017CD50	yiArc_ClearFileHeader	ps2	agent-review	high	zeroes 0x40 bytes; yiArc_GSmemwriteV110 calls it on hdr before filling magic/version
@@ -11018,7 +11018,7 @@ func_00202B38	_TOClearMessageWaitNormal	ps2	agent-review	high	clear slot fn[4]: 
 func_002037F0	_TOCloseMessageWaitNamesp	ps2	agent-review	high	close slot fn[3] of the Namesp types: state = 4 and text alpha -= 0x10
 func_002040E8	TOMessageGetBuildDateString	ps2	agent-review	high	returns g_TOMessageBuildDateString
 func_00204C60	TOSetNewPageMessage	ps2	agent-review	high	if text is not at its end calls the initWindow slot, filled with _TOSetNewPageMessageNormal/Namesp
-func_00205D98	TOSetMessageStatus	ps2	agent-review	high	writes MenuCmd.sub of window i; pair of TOGetMessageStatus
+func_00205D98	TOSetMessageStatus	ps2	agent-review	high	writes TOMsgWindow.sub of window i; pair of TOGetMessageStatus
 func_00205DE0	TOGetMessageSizePackedStub	ps2	agent-review	high	ignores text, returns 100x100 in the (h << 16) or w format of TOGetMessageSizePacked; Native_007b returns it
 func_00205E40	TOGetMessageSizePackedFont	ps2	agent-review	high	TOGetMessageSizePacked with a font argument; used by TkMenuDraw1612WidthHeight
 func_00205F18	TOGetMessageSizePackedFont2	ps2	agent-review	high	second identical copy of func_00205E40; suffix as AtelGetCharHandleFromBindPC2

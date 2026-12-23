@@ -499,7 +499,7 @@ int Ch_OptposGet_(Actor *actor, void *op, ScriptCtx *sc, int mode)
         Ch_OptposGet(c, 0, &pos);
         break;
     case 2:
-        pos.packed = c->v6C0.packed;
+        pos.packed = c->cameraRef.packed;
         break;
     }
     if (x.real != 0) {

@@ -124,12 +124,12 @@ void Sg_MapInitAll(void)
 
 void Sg_MapSaveNamesToReg(void)
 {
-    Sg_RegSetString(5, g_SgMapDirNames[0].b);
-    Sg_RegSetString(7, g_SgMapDirNames[1].b);
-    Sg_RegSetString(6, g_SgMapNames[0].b);
-    Sg_RegSetString(8, g_SgMapNames[1].b);
-    Sg_RegSetString(0xC, g_SgMapDirNames[2].b);
-    Sg_RegSetString(0xD, g_SgMapNames[2].b);
+    Sg_RegSetString(5, g_SgMapDirNames[0].text);
+    Sg_RegSetString(7, g_SgMapDirNames[1].text);
+    Sg_RegSetString(6, g_SgMapNames[0].text);
+    Sg_RegSetString(8, g_SgMapNames[1].text);
+    Sg_RegSetString(0xC, g_SgMapDirNames[2].text);
+    Sg_RegSetString(0xD, g_SgMapNames[2].text);
 }
 
 void Sg_MapSetDirSelect(s32 a)
@@ -143,7 +143,7 @@ s32 Sg_MapGetDirSelect(void)
     return g_SgMapDirSelect;
 }
 
-Rec64 *Sg_MapGetName(s32 which)
+SgMapName *Sg_MapGetName(s32 which)
 {
     if (which != 0) {
         return &g_SgMapNames[g_SgMapDirSelect];
@@ -154,9 +154,9 @@ Rec64 *Sg_MapGetName(s32 which)
 void Sg_MapSetName(const char *s, int on)
 {
     if (on) {
-        func_002F072C(g_SgMapNames[g_SgMapDirSelect].b, s);
+        func_002F072C(g_SgMapNames[g_SgMapDirSelect].text, s);
     } else {
-        func_002F072C(g_SgMapDirNames[g_SgMapDirSelect].b, s);
+        func_002F072C(g_SgMapDirNames[g_SgMapDirSelect].text, s);
     }
     Sg_MapSaveNamesToReg();
 }
@@ -193,8 +193,8 @@ void Sg_MapInit(void)
     func_00122D50();
     yiReset();
     g_SgStringWorkBuf[0] = 0;
-    g_SgMapCurDirName = (char *)g_SgMapDirNames[g_SgMapDirSelect].b;
-    g_SgMapCurName = (char *)g_SgMapNames[g_SgMapDirSelect].b;
+    g_SgMapCurDirName = (char *)g_SgMapDirNames[g_SgMapDirSelect].text;
+    g_SgMapCurName = (char *)g_SgMapNames[g_SgMapDirSelect].text;
     switch (Sg_MapGetDirSelect()) {
     case 1:
         if (g_SgMapEnableShade != 0) {
@@ -274,7 +274,7 @@ typedef union {
 } PktQ;
 
 extern s32 g_SgIdPacketIndex;
-extern Cmd16 *g_SgIdPacket;
+extern GsAdEntry *g_SgIdPacket;
 
 typedef struct {
     u64 NLOOP : 15;
@@ -282,29 +282,29 @@ typedef struct {
     u64 regs;
 } IdGifTag;
 
-void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4)
+void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], GsAdEntry *a3, DmaChannel *a4)
 {
     float v[3][4];
     s32 rgba[4];
-    Cmd16 *giftag;
+    GsAdEntry *giftag;
     GuideTri *tri;
     s32 i;
     s32 count;
-    Cmd16 *pkt = a3;
+    GsAdEntry *pkt = a3;
 
     g_SgIdPacket = pkt;
     g_SgIdPacketIndex = 1;
     *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
-    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x1000000000000001ULL;
-    g_SgIdPacket[g_SgIdPacketIndex].id.d = 0x0000000000EEEEEEULL;
+    g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x1000000000000001ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].reg.d = 0x0000000000EEEEEEULL;
     g_SgIdPacketIndex++;
     *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
-    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x00000000000707FAULL;
-    g_SgIdPacket[g_SgIdPacketIndex].id.d = 0x0000000000000047ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x00000000000707FAULL;
+    g_SgIdPacket[g_SgIdPacketIndex].reg.d = 0x0000000000000047ULL;
     g_SgIdPacketIndex++;
     giftag = &g_SgIdPacket[g_SgIdPacketIndex];
-    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x6005C00000008000ULL;
-    giftag->id.d = 0x0000000000414141ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x6005C00000008000ULL;
+    giftag->reg.d = 0x0000000000414141ULL;
     g_SgIdPacketIndex++;
     tri = DISC_PTR(GuideTri, a1->tri);
     rgba[3] = 0x80;
@@ -370,15 +370,15 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
     ((PktQ *)g_SgIdPacket)[0].w[0] = (g_SgIdPacketIndex - 1) | 0x70000000;
 }
 
-void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4)
+void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], GsAdEntry *a3, DmaChannel *a4)
 {
     float v[3][4];
     s32 rgba[4];
-    Cmd16 *giftag;
+    GsAdEntry *giftag;
     GuideTri *tri;
     s32 i;
     s32 count;
-    Cmd16 *pkt = a3;
+    GsAdEntry *pkt = a3;
 
     g_SgIdColorBySurface = 0;
     switch (g_SgIdDrawMode) {
@@ -397,16 +397,16 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
     g_SgIdPacketIndex = 1;
     g_SgIdPacket = pkt;
     *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
-    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x1000000000000001ULL;
-    g_SgIdPacket[g_SgIdPacketIndex].id.d = 0x0000000000EEEEEEULL;
+    g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x1000000000000001ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].reg.d = 0x0000000000EEEEEEULL;
     g_SgIdPacketIndex++;
     *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
-    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x00000000000707FAULL;
-    g_SgIdPacket[g_SgIdPacketIndex].id.d = 0x0000000000000047ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x00000000000707FAULL;
+    g_SgIdPacket[g_SgIdPacketIndex].reg.d = 0x0000000000000047ULL;
     g_SgIdPacketIndex++;
     giftag = &g_SgIdPacket[g_SgIdPacketIndex];
-    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x4001C00000008000ULL;
-    giftag->id.d = 0x0000000000004441ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].data.raw = 0x4001C00000008000ULL;
+    giftag->reg.d = 0x0000000000004441ULL;
     g_SgIdPacketIndex++;
     tri = DISC_PTR(GuideTri, a1->tri);
     rgba[3] = 0x80;
@@ -467,11 +467,11 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
     ((PktQ *)g_SgIdPacket)[0].w[0] = (g_SgIdPacketIndex - 1) | 0x70000000;
 }
 
-void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4);
+void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], GsAdEntry *a3, DmaChannel *a4);
 
 void Sg_IdDrawMain(void)
 {
-    Cmd16 *pkt = Sg_PacketGetPtr();
+    GsAdEntry *pkt = Sg_PacketGetPtr();
     GuideSrc *m = Sg_IdGetPtr();
     s32 i;
     Blk64 *b2;

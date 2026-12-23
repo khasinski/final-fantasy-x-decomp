@@ -179,7 +179,7 @@ void MsStatusEffect(int id, BtlChr *c, BattleStatusEffect *e, int on, s32 *w) {
                 u8 b;
                 eff = MsGetEffID(c->statusEffectSerial, 3, id);
                 c->statusEffectSerial++;
-                if (D_003172F0.f20FE != 0) {
+                if (D_003172F0.underwater != 0) {
                     b = e->alternateId;
                 } else {
                     b = e->effectId;
@@ -528,7 +528,7 @@ s32 MsMagicEffectStart(s32 id, s32 v) {
             var_2 = -1;
             if (temp_2->fACF != 0) {
                 if (v == 0) {
-                    if ((D_003172F0.f20FE != 0) || (temp_2->flying != 0)) {
+                    if ((D_003172F0.underwater != 0) || (temp_2->flying != 0)) {
                         var_18 = 0x35;
                         if (temp_2->params.usingOverdrive == 0) {
                             var_18 = temp_2->magicEffectWater;
@@ -540,7 +540,7 @@ s32 MsMagicEffectStart(s32 id, s32 v) {
                         }
                     }
                 } else {
-                    if ((D_003172F0.f20FE != 0) || (temp_2->flying != 0)) {
+                    if ((D_003172F0.underwater != 0) || (temp_2->flying != 0)) {
                         var_18 = 0x21;
                     } else {
                         var_18 = 0x20;
@@ -559,7 +559,7 @@ s32 MsMagicEffectStart(s32 id, s32 v) {
                     case 0x20:
                     case 0x21:
                         var_17 = 0x1A;
-                        var_20 = MsGetChr((s32) (&D_003172F0)->f2118);
+                        var_20 = MsGetChr((s32) (&D_003172F0)->summoner);
                         break;
                     case 0x1E:
                         var_17 = 0x19;

@@ -17,7 +17,7 @@ void Ch_Check(const char *file, s32 line)
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && p->hdr->h06 == 0) {
-            func_002F0008(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->w04, file, line);
+            func_002F0008(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->name, file, line);
         }
     }
 }
@@ -71,7 +71,7 @@ void Ch_InitCircleTable(void)
 
 void Ch_ShadowSetHeight(Chr *chr, float v)
 {
-    chr->f188 = v;
+    chr->shadowHeight = v;
 }
 
 extern void *g_ChrShadowPacketHead;
@@ -201,15 +201,15 @@ void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
     frame.matrix[0][1] = chr->normal[0];
     frame.matrix[1][1] = chr->normal[1];
     frame.matrix[2][1] = chr->normal[2];
-    frame.matrix[3][0] = chr->v6A0.value.x;
-    frame.matrix[3][1] = chr->f178;
-    frame.matrix[3][2] = chr->v6A0.value.z;
+    frame.matrix[3][0] = chr->bottom.value.x;
+    frame.matrix[3][1] = chr->groundY;
+    frame.matrix[3][2] = chr->bottom.value.z;
     sceVu0MulMatrix(matrix, g_ChrWorldToScreen, frame.matrix);
-    radius = func_002EC440(func_002EBC70(func_002ED038(chr->f4F0), 1.3));
-    if (chr->h00 == 7 || chr->h00 == 0x6B) {
+    radius = func_002EC440(func_002EBC70(func_002ED038(chr->thickness), 1.3));
+    if (chr->id == 7 || chr->id == 0x6B) {
         radius = 3.9f;
     }
-    return Ch_ShadowBuildCirclePacket(matrix, pkt, radius, chr->tweens[CHR_TWEEN_ALPHA].cur, chr->f188);
+    return Ch_ShadowBuildCirclePacket(matrix, pkt, radius, chr->tweens[CHR_TWEEN_ALPHA].cur, chr->shadowHeight);
 }
 
 void Ch_SetDrawIcon(s32 v)
@@ -276,8 +276,8 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m)
         dy = dx;
     }
     d = dy;
-    chr->w6E0 = min_z;
-    chr->f524 = (float)d;
+    chr->drawOrderZ = min_z;
+    chr->screenSize = (float)d;
 
     vis = 0;
     if (max_x <= 0x918F && min_x >= 0x6E71 && max_y <= 0x8E3F && min_y >= 0x71C1) {
@@ -312,28 +312,28 @@ s32 Ch_CullByDistance(Chr *chr)
     float d;
     s32 r;
 
-    chr->b18C &= 0xD7;
+    chr->hideFlags &= 0xD7;
     chr->flags.raw &= ~0x10000000L;
-    v = chr->v6A0.value;
+    v = chr->bottom.value;
     MsCameraGetPosNow(1, &cam.x);
     v.x -= cam.x;
     v.y -= cam.y;
     v.z -= cam.z;
     d = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
     chr->cameraDistance = d;
-    if (chr->b18C != 0) {
+    if (chr->hideFlags != 0) {
         return 1;
     }
     r = Ch_CalcScreenBounds(chr, g_ChrWorldToScreen);
-    sceVu0RotTransPers(out, g_ChrWorldToScreen, &chr->v6A0, 0);
-    chr->w6E0 = out[2];
+    sceVu0RotTransPers(out, g_ChrWorldToScreen, &chr->bottom, 0);
+    chr->drawOrderZ = out[2];
     if (FLAGS_BIT(chr, 11)) {
         if (r != 0) {
-            chr->b18C |= 0x8;
+            chr->hideFlags |= 0x8;
             return 1;
         }
-        if (chr->f180 < d) {
-            chr->b18C |= 0x20;
+        if (chr->clipZ < d) {
+            chr->hideFlags |= 0x20;
             return 1;
         }
     }
@@ -700,7 +700,7 @@ void Ch_CalcHeight(Chr *chr)
         }
     }
     max_y /= 1000.0f;
-    chr->f74 = -max_y;
+    chr->offsetY = -max_y;
 }
 
 void Ch_DrawSetCull(Chr *chr, s32 v)
@@ -809,12 +809,12 @@ void Ch_DrawGetShadowDir(s32 *a, s32 *b)
 
 void Ch_SetShadowDirH(Chr *chr, s32 v)
 {
-    chr->w6E4 = v;
+    chr->shadowDirH = v;
 }
 
 s32 Ch_GetShadowDirH(Chr *chr)
 {
-    return chr->w6E4;
+    return chr->shadowDirH;
 }
 
 void Ch_DrawCalcShade(Chr *chr, float *x, float *y, float *z)
@@ -826,9 +826,9 @@ void Ch_DrawCalcShade(Chr *chr, float *x, float *y, float *z)
     } else {
         s = chr->tweens[CHR_TWEEN_SHADE_SCALE].cur;
     }
-    *x = chr->tweens[CHR_TWEEN_SHADE_R].cur * s * chr->fC0;
-    *y = chr->tweens[CHR_TWEEN_SHADE_G].cur * s * chr->fC4;
-    *z = chr->tweens[CHR_TWEEN_SHADE_B].cur * s * chr->fC8;
+    *x = chr->tweens[CHR_TWEEN_SHADE_R].cur * s * chr->shadeEffectR;
+    *y = chr->tweens[CHR_TWEEN_SHADE_G].cur * s * chr->shadeEffectG;
+    *z = chr->tweens[CHR_TWEEN_SHADE_B].cur * s * chr->shadeEffectB;
 }
 
 float Ch_DrawGetModelAlpha(Chr *chr, s32 i)
@@ -883,7 +883,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
     if (g_ChrShadowMode != 0) {
         mode = g_ChrShadowMode - 1;
     } else {
-        mode = chr->b18F;
+        mode = chr->shadowMode;
     }
     if (Ch_IsShadowHidden(chr) != 0) {
         mode = 3;
@@ -931,7 +931,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
             vec1C0[1] = -1.0f;
             vec1C0[0] = z;
         } else {
-            Sg_CreateVectorFromHV(vec1C0, (float)(chr->w6E4 != 0 ? chr->w6E4 : g_ChrShadowDirAngle), (float)g_ChrShadowDirElev);
+            Sg_CreateVectorFromHV(vec1C0, (float)(chr->shadowDirH != 0 ? chr->shadowDirH : g_ChrShadowDirAngle), (float)g_ChrShadowDirElev);
         }
         vec1C0[3] = 1.0f;
         sceVu0DropShadowMatrix((float *)mat80, vec1C0, 0.0f, -3.0f, 0.0f, 0);
@@ -967,12 +967,12 @@ void Ch_DrawIcons(Chr *c)
     if (g_ChrDrawIcon != 0) {
         Sg_DbColor8(4);
         Sg_DbLine();
-        Sg_DbVertex(&c->v6B0);
-        Sg_DbVertex(&c->v6A0);
+        Sg_DbVertex(&c->top);
+        Sg_DbVertex(&c->bottom);
         Sg_DbColor8(6);
-        Sg_DbCircle(&c->v6B0, c->collisionRadius);
-        tmp = c->v6A0.value;
-        tmp.y = c->f178;
+        Sg_DbCircle(&c->top, c->collisionRadius);
+        tmp = c->bottom.value;
+        tmp.y = c->groundY;
         Sg_DbCircle(&tmp, c->collisionRadius);
     }
 }
@@ -986,7 +986,7 @@ void Ch_DrawInitAll(void)
 
 s32 Ch_CompareDrawOrder(Chr **a, Chr **b)
 {
-    return (*a)->w6E0 - (*b)->w6E0;
+    return (*a)->drawOrderZ - (*b)->drawOrderZ;
 }
 
 void Ch_SysDrawSetSituation(int v)
@@ -996,7 +996,7 @@ void Ch_SysDrawSetSituation(int v)
 
 void Ch_DrawSetSituation(Chr *chr, s8 v)
 {
-    chr->b193 = v;
+    chr->drawSituation = v;
 }
 
 typedef union {
@@ -1047,7 +1047,7 @@ void Ch_DrawShadow(s32 use_spad)
             continue;
         }
         {
-            s32 v = p->b192;
+            s32 v = p->motionType;
             if (v == 2) {
                 continue;
             }
@@ -1057,7 +1057,7 @@ void Ch_DrawShadow(s32 use_spad)
                 if (g_ChrShadowMode != 0) {
                     mode = g_ChrShadowMode - 1;
                 } else {
-                    mode = p->b18F;
+                    mode = p->shadowMode;
                 }
                 if (mode == 3) {
                     continue;
@@ -1158,7 +1158,7 @@ void Ch_DrawMain(void)
         if (!p->active) {
             continue;
         }
-        if (p->b18C != 0) {
+        if (p->hideFlags != 0) {
             continue;
         }
         if (FLAGS_BIT(p, 12)) {
@@ -1185,7 +1185,7 @@ void Ch_DrawMain(void)
         if (!p->active) {
             continue;
         }
-        if (p->b18C != 0) {
+        if (p->hideFlags != 0) {
             continue;
         }
         Ch_DrawIcons(p);
@@ -1199,7 +1199,7 @@ void Ch_DrawMain(void)
         if (!p->active) {
             continue;
         }
-        if (p->b18C != 0) {
+        if (p->hideFlags != 0) {
             continue;
         }
         if ((s32)((u64)p->flags.raw >> 37) & 1) {
@@ -1211,7 +1211,7 @@ void Ch_DrawMain(void)
         if (p->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
             continue;
         }
-        if (p->b193 != g_ChrDrawSituation) {
+        if (p->drawSituation != g_ChrDrawSituation) {
             continue;
         }
         ((void * *)list)[count++] = p;

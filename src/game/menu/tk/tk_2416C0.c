@@ -212,7 +212,7 @@ void TkMenuSetDrawShadeRatioStep(int v) {
     g_TkMenuDrawShadeRatioStep = v;
 }
 
-SysIf * MenuMain_GetTask(void) {
+SaTaskGroup *MenuMain_GetTask(void) {
     return g_TkMenuMainSaTask;
 }
 

@@ -52,7 +52,7 @@ int MsEffectChrGetLoveLoveMax(void) {
     for (i = 0; i < 7; i++) {
         if (MsGetRamChrFemale(i) != 0 && MsGetSavePlyJoin(i) != 0 &&
             MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 &&
-            (D_003172F0.f20FE == 0 || i == 6)) {
+            (D_003172F0.underwater == 0 || i == 6)) {
             int val = g_SaveData.loveParams[i];
             if (best_val < val) {
                 best_val = val;
@@ -814,14 +814,14 @@ u8 Native_7035_btlGetCompInfo(void)
 int Native_703c_btlOff(Actor *a, int *out, ScriptCtx *ctx) {
     int v = 0;
     int x = AtelPopStackInteger(a, ctx);
-    if (D_003172F0.f14 == 0) {
-        D_003172F0.f14 = 2;
+    if (D_003172F0.cameraState == 0) {
+        D_003172F0.cameraState = 2;
         if (MsAtelRequestSystem(x, 2, a, &v) < 0) {
-            D_003172F0.f14 = 0;
+            D_003172F0.cameraState = 0;
         }
     }
     *out = v;
-    return func_002EF240(g_MsBtlOffInitFmt, v, D_003172F0.f14);
+    return func_002EF240(g_MsBtlOffInitFmt, v, D_003172F0.cameraState);
 }
 
 int Native_703c_btlOff_Poll(int a, int *b) {
@@ -831,14 +831,14 @@ int Native_703c_btlOff_Poll(int a, int *b) {
 int Native_7097_btlOff2(Actor *a, int *out, ScriptCtx *ctx) {
     int v = 0;
     int x = AtelPopStackInteger(a, ctx);
-    if (D_003172F0.f14 == 0) {
-        D_003172F0.f14 = 1;
+    if (D_003172F0.cameraState == 0) {
+        D_003172F0.cameraState = 1;
         if (MsAtelRequestSystem(x, 2, a, &v) < 0) {
-            D_003172F0.f14 = 0;
+            D_003172F0.cameraState = 0;
         }
     }
     *out = v;
-    return func_002EF240(g_MsBtlOff2InitFmt, v, D_003172F0.f14);
+    return func_002EF240(g_MsBtlOff2InitFmt, v, D_003172F0.cameraState);
 }
 
 int Native_7097_btlOff2_Poll(int a, int *b) {
@@ -859,15 +859,15 @@ int Native_703e_btlWait_Poll(void) {
     int ret = 5;
     int i;
 
-    if (D_003172F0.f14 != 0 && D_003172F0.f15 == 1) {
-        D_003172F0.f15 = 0;
+    if (D_003172F0.cameraState != 0 && D_003172F0.systemRequestIsVoice == 1) {
+        D_003172F0.systemRequestIsVoice = 0;
     }
-    if (D_003172F0.f2114 >= 0 || D_003172F0.f2100 != 0 || D_003172F0.f2108 != 0 || D_003172F0.commandQueue.count != 0 || D_003172F0.messages.count != 0) {
+    if (D_003172F0.turnEndActor >= 0 || D_003172F0.pauseCount != 0 || D_003172F0.effectOverlayBusy != 0 || D_003172F0.commandQueue.count != 0 || D_003172F0.messages.count != 0) {
         D_003172F0.effects.bytes.actorId = -1;
         ret = 0;
         D_003172F0.effects.bytes.effectId = 0xDE;
-        if (D_003172F0.f3B != 0) {
-            func_002EF240(g_MsWaitIdleCountsFmt, D_003172F0.f2114, D_003172F0.f2100, D_003172F0.f2108, D_003172F0.commandQueue.count);
+        if (D_003172F0.debugTrace != 0) {
+            func_002EF240(g_MsWaitIdleCountsFmt, D_003172F0.turnEndActor, D_003172F0.pauseCount, D_003172F0.effectOverlayBusy, D_003172F0.commandQueue.count);
         }
     } else {
         for (i = 0; i < 0x1F; i++) {
@@ -877,14 +877,14 @@ int Native_703e_btlWait_Poll(void) {
             if (c->participation.bytes.active != 0 && (c->adjustPos != 0 || c->fF2 != 0 || c->effectState != 0)) {
                 D_003172F0.effects.bytes.effectId = 0xDF;
                 D_003172F0.effects.bytes.actorId = i;
-                if (D_003172F0.f3B != 0) {
+                if (D_003172F0.debugTrace != 0) {
                     func_002EF240(g_MsWaitIdleChrMotionFmt, i, c->adjustPos, c->fF2, c->effectState);
                 }
                 hit = 1;
             } else if (c->f10 != 0 && (c->fF6 != 0 || c->fAB0 != 0)) {
                 D_003172F0.effects.bytes.effectId = 0xDD;
                 D_003172F0.effects.bytes.actorId = i;
-                if (D_003172F0.f3B != 0) {
+                if (D_003172F0.debugTrace != 0) {
                     func_002EF240(g_MsWaitIdleChrDeathFmt, i, c->fF6, c->fAB0);
                 }
                 hit = 1;
@@ -950,7 +950,7 @@ s32 Native_7042_btlMes(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     temp_18 = AtelPopStackInteger(arg0, arg2);
     temp_17 = Clamp0To6(AtelPopStackInteger(arg0, arg2));
     temp_16 = D_003172F0.sceneBanks[1].messages;
-    D_003172F0.f1980 = temp_18;
+    D_003172F0.lastMessage = temp_18;
     if (temp_16 != 0) {
         TODrawAMES(temp_17, (u8 *)temp_16 + temp_16[temp_18 * 2 + MsGetSaveConfigHiragana()].offset, temp_19, temp_20, temp_21);
     }
@@ -971,7 +971,7 @@ s32 Native_711f_BtlMsgDrawAmes(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) 
     temp_18 = AtelPopStackInteger(arg0, arg2);
     temp_17 = Clamp0To6(AtelPopStackInteger(arg0, arg2));
     temp_16 = D_003172F0.sceneBanks[0].messages;
-    D_003172F0.f1980 = temp_18;
+    D_003172F0.lastMessage = temp_18;
     if (temp_16 != 0) {
         if (MsGetBattleMessageFlag() != 0) {
             TODrawAMES(temp_17, (u8 *)temp_16 + temp_16[temp_18 * 2 + MsGetSaveConfigHiragana()].offset, temp_19, temp_20, temp_21);
@@ -988,7 +988,7 @@ int Native_7072_btlmes2(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     GameState *g = &D_003172F0;
     BattleTextOffset *p;
 
-    g->f1980 = x;
+    g->lastMessage = x;
     p = g->sceneBanks[1].messages;
     if (p != 0) {
         TODrawAMES_EVJIMAKU(y, (u8 *)p + p[x * 2 + MsGetSaveConfigHiragana()].offset);
@@ -1013,7 +1013,7 @@ int Native_70b7_btlmesa(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     GameState *g = &D_003172F0;
     BattleTextOffset *p;
 
-    g->f1980 = x;
+    g->lastMessage = x;
     p = g->sceneBanks[1].messages;
     if (p != 0) {
         TODrawAMES_EVJIMAKU_ALBHED(y, (u8 *)p + p[x * 2 + MsGetSaveConfigHiragana()].offset);
@@ -1026,7 +1026,7 @@ int Native_7121_BtlMsgDrawAlbhed(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
     int y = Clamp0To6(AtelPopStackInteger(a, ctx));
     GameState *g = &D_003172F0;
     BattleTextOffset *p;
-    g->f1980 = x;
+    g->lastMessage = x;
     p = g->sceneBanks[0].messages;
     if (p != 0 && MsGetBattleMessageFlag() != 0) {
         TODrawAMES_EVJIMAKU_ALBHED(y, (u8 *)p + p[x * 2 + MsGetSaveConfigHiragana()].offset);
@@ -1133,8 +1133,8 @@ void Native_7099_btlSetCursorType(Actor *ctx, void *unused, ScriptCtx *arg)
 }
 
 int Native_70a0_btlSetUpVectorFlag(Actor *a, AtelOpState *u, ScriptCtx *c) {
-    s8 old = D_003172F0.f212C;
-    D_003172F0.f212C = AtelPopStackInteger(a, c) & 1;
+    s8 old = D_003172F0.summonCameraOn;
+    D_003172F0.summonCameraOn = AtelPopStackInteger(a, c) & 1;
     return old;
 }
 

@@ -31,7 +31,7 @@ void MsLimitTypeProcess(void) {
     u16 *h;
     u16 cmd;
 
-    if (g->f14 == 0 && g->f1752 == 1 && g->pendingOverdriveUnlocks != 0 && MsCountChrActing() == 0) {
+    if (g->cameraState == 0 && g->mainPhaseStarted == 1 && g->pendingOverdriveUnlocks != 0 && MsCountChrActing() == 0) {
         flag = 0;
         for (i = 0; i < 7; i++) {
             id = g_BtlParty[i];
@@ -72,7 +72,7 @@ int MsLimitTidusLearn(int id) {
     int r = 0;
     int i;
 
-    if (id == 0 && D_003172F0.f2115 != 2) {
+    if (id == 0 && D_003172F0.battleType != 2) {
         MsGetChr(0);
         g_SaveData.party.tidusOverdriveUses++;
         for (i = 0; i < 4; i++) {
@@ -95,7 +95,7 @@ int MsLimitTypeExpGet(int i, int k, int force) {
     PartySlot *p;
     s32 m;
 
-    if (g->f2115 == 0 && i >= 0 && i < 7 && (u32)k < 17) {
+    if (g->battleType == 0 && i >= 0 && i < 7 && (u32)k < 17) {
         c = MsGetChr(i);
         if ((c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) || force) {
             bits = c->params.creditedModeMask;
@@ -410,7 +410,7 @@ int MsLimitCommandProcess(int id, BtlChr *chr, BattleCommand *ent, int idx) {
         chr->params.useOverdriveAll = 0;
         chr->params.useOverdrive = chr->params.maxOverdrive;
     }
-    D_003172F0.f2133 = flag;
+    D_003172F0.summonLimit = flag;
     return 0;
 }
 

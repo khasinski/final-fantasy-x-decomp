@@ -124,7 +124,7 @@ void *TOAddPktMesFontLKeyStyle(void *list, int a, u8 *b, int c, int d, int e);
 void *TOAddPktMesFontLKeyStyleAlpha(void *list, int a, u8 *b, int c, int d, int e, int f);
 void *TOAddPktBaseMesFontLClutRGBA(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 void *TOAddPktBaseMesFontLClutRGBA_copy(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
-int _TOOpenMessageNoWaitNormal(MenuCmd *m);
+int _TOOpenMessageNoWaitNormal(TOMsgWindow *m);
 void TODapsString(char *s);
 void TOBtlSetLimitTimerDuration(float f);
 
@@ -330,7 +330,7 @@ extern s32 g_TOSwapEnvMenuDone;
 
 void TOMkpShapeXY(int a, int b, int c);
 int TOGetFFXVideoMode(void);
-s32 _TOInitMessageWaitNormal(MenuCmd *win);
+s32 _TOInitMessageWaitNormal(TOMsgWindow *win);
 
 extern s32 D_003249B4;
 extern s32 g_TOBtlPadScrollStart;

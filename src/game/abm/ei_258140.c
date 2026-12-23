@@ -1160,14 +1160,14 @@ void AbmapStoreSave(void)
 void AbmapSetKindSizes(struct Oef2Hdr *oef)
 {
     unsigned int i;
-    S6Hdr *src;
+    Oef2Texture *src;
     s16 *dst;
 
     for (i = 0; i < 8; i++) {
         dst = lpamng->ptsF808[i];
-        src = (S6Hdr *)op_oef2_a_get(oef, 2, g_AbmapKindSizeIndexTable[i]);
-        dst[0] = src->x;
-        dst[1] = src->y;
+        src = op_oef2_a_get(oef, 2, g_AbmapKindSizeIndexTable[i]);
+        dst[0] = src->width;
+        dst[1] = src->height;
     }
 }
 

@@ -13,8 +13,8 @@ void Mon_LoadAll(void);
 void MsBtlReadCueDone(void);
 
 s8 func_001AF9E8(int flag) {
-    s8 old = D_003172F0.f30;
-    D_003172F0.f30 = flag & 1;
+    s8 old = D_003172F0.noEffectLoad;
+    D_003172F0.noEffectLoad = flag & 1;
     return old;
 }
 
@@ -97,7 +97,7 @@ void MsBtlReadManage(void)
         if (MsBtlReadSetScene() != 10) {
         case 8:
             D_003172F0.battlePhase = 9;
-            D_003172F0.f210A = 1;
+            D_003172F0.placeChrsOnRead = 1;
             {
                 int fld = (u16)D_003172F0.f1984 & 0x3FF;
                 if ((u16)D_003172F0.f1984 & 0x400) {
@@ -117,17 +117,17 @@ void MsBtlReadManage(void)
             D_003172F0.battlePhase = 10;
         case 10:
         }
-        D_003172F0.f20FC = 1;
+        D_003172F0.startReady = 1;
         MsCalcChrDirAll();
         D_003172F0.firstAttackMode = MsGetFirstAttack(0x20);
         MsAtelRegist(0, D_003172F0.encounterName, D_003172F0.sceneBanks[0].script);
         MsAtelRegist(0, D_003172F0.encounterName, s->script);
         MsAtelSetUp(0);
-        if (D_003172F0.f53 != 0xFF) {
-            D_003172F0.firstAttackMode = D_003172F0.f53;
+        if (D_003172F0.firstAttackSet != 0xFF) {
+            D_003172F0.firstAttackMode = D_003172F0.firstAttackSet;
         }
         SndSetReverbPlaySwitch(D_003172F0.sceneBanks[1].scene->b1 == 1);
-        if ((u32)g_SaveData.menu.battleCount < 0xFFFFFFFU && D_003172F0.f2115 != 2) {
+        if ((u32)g_SaveData.menu.battleCount < 0xFFFFFFFU && D_003172F0.battleType != 2) {
             g_SaveData.menu.battleCount++;
         }
         MsAtelRequestCamera(0, 0xFF, 0x18, 0xFFFF, 0, 1, 0, 0);
@@ -141,7 +141,7 @@ void MsBtlReadManage(void)
                 MsSetMotion(i, 0x3F, 0, 0, 1, 0, 0);
             }
         }
-        if (D_003172F0.f210A != 0) {
+        if (D_003172F0.placeChrsOnRead != 0) {
             MsPlaceMonsters();
         }
         D_003172F0.battlePhase = 11;
@@ -235,7 +235,7 @@ void MsBtlReadManage(void)
         }
         EE_PROTO(int (*)(void), func_0010AE48)();
         D_003172F0.battlePhase = 1;
-        D_003172F0.f1752 = 1;
+        D_003172F0.mainPhaseStarted = 1;
         MsAtelRequestSystemCheckExe(5, 1, 0, 0);
         MsAtelRequestCamera(0, 0xFF, 0x7C, 0xFFFF, 0, 1, 0, 0);
         break;
@@ -284,7 +284,7 @@ int MsBtlReadSetScene(void) {
         }
     }
     s->actorCount = s->requests->actorCount;
-    D_003172F0.f20FE = s->scene->mode;
+    D_003172F0.underwater = s->scene->mode;
     if (flag == 0 && FFXIsDebug() != 0) {
         func_20471E0();
     }
@@ -403,7 +403,7 @@ void Mon_LoadAll(void) {
         i++;
     } while (i < 8);
     if (n > 0) {
-        D_003172F0.f210B = 1;
+        D_003172F0.chrScriptsReady = 1;
         MsAtelSetUp(1);
     }
     MsMonShuffleVariants();

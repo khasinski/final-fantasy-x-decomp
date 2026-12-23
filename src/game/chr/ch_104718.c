@@ -11,34 +11,34 @@ ChrVmRec *Ch_SeqGetFastMotion(Chr *chr);
 
 void Ch_SeqLink(void)
 {
-    HdlRec *prev = 0;
-    HdlRec *rec;
-    HdlRec *cur;
-    HdlRec *q;
+    ChrSequence *prev = 0;
+    ChrSequence *rec;
+    ChrSequence *cur;
+    ChrSequence *q;
     s32 i, j;
 
     g_ChrSequenceHead = 0;
     for (i = 0; i < 100; i++) {
-        g_ChrSequences[i].h6 = 0;
+        g_ChrSequences[i].linked = 0;
         g_ChrSequences[i].next = 0;
     }
     for (i = 0; i < 100; i++) {
         rec = &g_ChrSequences[i];
-        if (rec->w0 != 0 && rec->h6 == 0) {
+        if (rec->res != 0 && rec->linked == 0) {
             if (g_ChrSequenceHead == 0) {
                 g_ChrSequenceHead = rec;
             }
-            rec->link = 0;
+            rec->nextId = 0;
             if (prev != 0) {
-                prev->link = rec;
+                prev->nextId = rec;
             }
             prev = rec;
             cur = rec;
             for (j = 0; j < 100; j++) {
                 q = &g_ChrSequences[j];
-                if (q->w0 != 0 && q->h6 == 0 && rec != q && rec->h4 == q->h4) {
+                if (q->res != 0 && q->linked == 0 && rec != q && rec->id == q->id) {
                     cur->next = q;
-                    q->h6 = 1;
+                    q->linked = 1;
                     cur = q;
                     q->next = 0;
                 }
@@ -49,15 +49,15 @@ void Ch_SeqLink(void)
 
 void SG_AddSequence(ChrVmRes *src, sptr arg)
 {
-    HdlRec *slot = 0;
+    ChrSequence *slot = 0;
     s32 i;
 
     for (i = 0; i < 100; i++) {
-        if (g_ChrSequences[i].w0 == 0) {
+        if (g_ChrSequences[i].res == 0) {
             slot = &g_ChrSequences[i];
-            slot->h4 = src->h4;
-            slot->w0 = src;
-            slot->w10 = arg;
+            slot->id = src->h4;
+            slot->res = src;
+            slot->group = arg;
             break;
         }
     }
@@ -69,17 +69,17 @@ void SG_AddSequence(ChrVmRes *src, sptr arg)
 
 void SG_RemoveSequence(ChrVmRes *src)
 {
-    HdlRec *slot = 0;
+    ChrSequence *slot = 0;
     s32 i;
 
     for (i = 0; i < 100; i++) {
-        if (g_ChrSequences[i].w0 == src) {
+        if (g_ChrSequences[i].res == src) {
             slot = &g_ChrSequences[i];
             break;
         }
     }
     if (slot != 0) {
-        slot->w0 = 0;
+        slot->res = 0;
         Ch_SeqLink();
     }
 }
@@ -179,7 +179,7 @@ void SG_DisposeMotionGroup(int mode, int b, int c)
             break;
         }
         for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
-            if (chr->active != 0 && chr->w7F4 == (sptr)p) {
+            if (chr->active != 0 && chr->motionGroup == (sptr)p) {
                 Ch_MotionSetNull(chr);
             }
         }
@@ -437,7 +437,7 @@ void Ch_MotionTablesClear(void)
         D_0057E2B0[i].data = 0;
     }
     for (i = 99; i >= 0; i--) {
-        g_ChrSequences[i].w0 = 0;
+        g_ChrSequences[i].res = 0;
     }
     p = g_ChrMotionNameCache;
     for (i = 49; i >= 0; i--) {
@@ -837,7 +837,7 @@ void Ch_MotionSetNull(Chr *chr)
 {
     chr->vm.pc = 0;
     chr->vm.sequence = 0;
-    chr->w7F4 = 0;
+    chr->motionGroup = 0;
 }
 
 int Ch_MotionIsEnd(Chr *chr)
@@ -857,12 +857,12 @@ int Ch_SetSequence(Chr *chr, u32 seq)
     char buf[0x80]; /* DEBT(PADDING): unused 0x80-byte frame slot in the original */
     ChrVm *vm = &chr->vm;
     u32 grp = seq >> 16;
-    HdlRec *hdl;
+    ChrSequence *hdl;
     ChrParam *m;
 
     chr->boneRemap = 0;
     m = chr->param;
-    if (chr->h00 != grp) {
+    if (chr->id != grp) {
         if (m->identity.flagsWord & 1) {
             u32 *arr = m->p114;
             if (arr != 0) {
@@ -919,7 +919,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
     }
     chr->u828.flags2 |= 0x200000000ULL;
     vm->w24 = 0;
-    if ((chr->h00 & 0xF000) == 0 && (vm->sequence & 0xFFFF0000) != (seq & 0xFFFF0000)) {
+    if ((chr->id & 0xF000) == 0 && (vm->sequence & 0xFFFF0000) != (seq & 0xFFFF0000)) {
         vm->h30 = 1;
     }
     vm->sequence = seq;
@@ -927,8 +927,8 @@ int Ch_SetSequence(Chr *chr, u32 seq)
     seq &= 0xFFFF;
     {
         hdl = g_ChrSequenceHead;
-        for (; hdl != 0; hdl = hdl->link) {
-            if (hdl->h4 == (s32)grp) {
+        for (; hdl != 0; hdl = hdl->nextId) {
+            if (hdl->id == (s32)grp) {
                 break;
             }
         }
@@ -939,7 +939,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
         s32 c_m1a = -1;
         s32 c_m1b = -1;
         for (; hdl != 0; hdl = hdl->next) {
-            ChrVmRes *obj = hdl->w0;
+            ChrVmRes *obj = hdl->res;
             s32 i;
             for (i = 0; i < obj->h8; i++) {
                 ChrVmHdr *ent = DISC_PTR(ChrVmHdr, (i << 4) + obj->entries);
@@ -963,9 +963,9 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                         vm->h2E = 4;
                     }
                     d1a0 = chr->flags.raw | 0x1000000;
-                    w10 = hdl->w10;
+                    w10 = hdl->group;
                     chr->w7F0 = c_neg1;
-                    chr->w7F4 = w10;
+                    chr->motionGroup = w10;
                     chr->flags.raw = d1a0;
                     chr->b7F9 = 0;
                     chr->b7FA = 0;
@@ -983,9 +983,9 @@ int Ch_SetSequence(Chr *chr, u32 seq)
 
 void Ch_MoveMgrp(Chr *chr, sptr d)
 {
-    ChrUpdateLink *p;
+    ChrFcurve *p;
 
-    chr->w7F4 += d;
+    chr->motionGroup += d;
     chr->vm.hdr = (ChrVmHdr *)((uptr)chr->vm.hdr + d);
     chr->vm.res = (ChrVmRes *)((uptr)chr->vm.res + d);
     if (chr->vm.pc != 0 && chr->vm.b2C == 0) {
@@ -994,9 +994,9 @@ void Ch_MoveMgrp(Chr *chr, sptr d)
     if (chr->events != 0) {
         chr->events = (ChrMotionEvent *)((u8 *)chr->events + d);
     }
-    for (p = chr->p758; p != 0; p = p->next) {
-        p->value08 = (s8 *)((uptr)p->value08 + d);
-        p->previous0C = (s8 *)((uptr)p->previous0C + d);
+    for (p = chr->activeChannels; p != 0; p = p->next) {
+        p->data = (s8 *)((uptr)p->data + d);
+        p->cursor = (s8 *)((uptr)p->cursor + d);
     }
 }
 
@@ -1014,14 +1014,14 @@ void Ch_MgrpMove(sptr a, sptr b)
         }
     }
     for (i = 0; i < 100; i++) {
-        if (g_ChrSequences[i].w0 != 0 && g_ChrSequences[i].w10 == b) {
-            g_ChrSequences[i].w10 += diff;
-            g_ChrSequences[i].w0 = (ChrVmRes *)((sptr)g_ChrSequences[i].w0 + diff);
+        if (g_ChrSequences[i].res != 0 && g_ChrSequences[i].group == b) {
+            g_ChrSequences[i].group += diff;
+            g_ChrSequences[i].res = (ChrVmRes *)((sptr)g_ChrSequences[i].res + diff);
         }
     }
     if (g_ChrPool != 0) {
         for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
-            if (chr->active != 0 && chr->w7F4 == b) {
+            if (chr->active != 0 && chr->motionGroup == b) {
                 Ch_MoveMgrp(chr, diff);
             }
         }

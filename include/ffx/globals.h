@@ -49,8 +49,8 @@ extern s32 g_SgMapDirSelect;
 extern u8 g_TkFirstCallFlag;
 extern void (*g_HddMenuEnterFunc)(void);
 extern void (*g_HddMenuFunc)(void);
-extern ChrRec1D8 *g_KernelSlotRecords;
-extern W3Owner *g_pMainWork; /* single global instance pointer; DEBT(NAME): the type name W3Owner is a guess */
+extern KernelSlotRecord *g_KernelSlotRecords;
+extern RcbgMainWork *g_pMainWork; /* the original name, from an assert string */
 extern RcefTaskCtrl g_RcefTaskSched;
 extern int g_RcefMainColorActive;
 extern int g_RcefMainShakeActive;
@@ -261,8 +261,8 @@ extern float g_ChrEffectColorR;
 extern float g_ChrEffectColorG;
 extern float g_ChrEffectColorB;
 extern s32 g_ChrEffectPacket;
-extern Handle g_CacheHandles[100];
-extern Handle *g_CacheHandleList[100];
+extern CacheEntry g_CacheHandles[100];
+extern CacheEntry *g_CacheHandleList[100];
 extern s32 D_0057F5E0;
 extern sptr g_EffectPacketWritePtr;
 extern s32 g_EffectPacketSize;
@@ -294,7 +294,7 @@ extern s32 g_SgVramAddrDisp;
 extern s16 g_SgAccAlpha;
 extern s16 g_SgBlurAmount;
 extern u16 g_SgFlashCounter; /* g_SgFlashCmd.h4 (u16 counter written by Sg_Flash), declared separately */
-extern u16 g_SgFilterCounter; /* h4 of the filter FxSlot at g_SgFilterCmd (written by Sg_FilterAdd), declared separately */
+extern u16 g_SgFilterCounter; /* counter of the filter FxSlot at g_SgFilterCmd (written by Sg_FilterAdd), declared separately */
 extern s16 g_SgFadeCounter;
 extern s32 g_SgFocusEnable;
 extern s8 g_SgAccDrawMapEnable;
@@ -442,7 +442,7 @@ extern void (*g_TkThreadFuncs[3])(void); /* handlers installed by TkSetSyncVCall
 extern s32 g_TkBusyWaitCounter;
 extern s32 g_TkControlerOpenMask[2]; /* per-port bit mask of connected slots */
 extern W10Pad g_TkControlerPads[2][1]; /* [port][slot] */
-extern W10PadInfo g_TkPadInfo[2][1]; /* [port][slot] */
+extern u8 g_TkPadInfo[2][1][32]; /* [port][slot] data of scePadRead */
 extern PadBuffer g_TkPadBuffers[2][1]; /* [port][slot] DMA buffers */
 extern u8 g_TkPadButtonMap[2][1][16]; /* [port][slot] button-bit remap tables */
 /* volatile: shared with the vblank interrupt handler VsyncHandler (sync ... ei, registered via
@@ -467,10 +467,10 @@ extern s32 g_SndStandbyVoiceFlag;
 extern s32 g_SndDataSendingFlag;
 extern u32 D_0078BA1C;
 extern s32 g_SndStreamDVDSectorCount;
-extern W10Evt g_SndFoot3dMask; /* bit flag sets: cur / pend, set bitwise by index */
-extern W10Evt g_SndFootMask;
-extern W10Evt g_SndKinuMask;
-extern W10Evt g_SndEventMask;
+extern SndFootStatus g_SndFoot3dMask;
+extern SndFootStatus g_SndFootMask;
+extern SndFootStatus g_SndKinuMask;
+extern SndFootStatus g_SndEventMask;
 extern s32 g_SndFootKickStay;
 extern AtelSoundRecord *g_SndFoot3dCtrl;
 extern u32 *g_SndEventSoundTable; /* table: word 0 = entry count, entries follow (SndKickFootEvent) */
@@ -479,9 +479,9 @@ extern s32 g_SndPcToActorFoot[16];
 extern s32 g_SndNowPlayMusic[1]; /* single handle slot, -1 = none (c_2D6260.c loops run i < 1) */
 extern SndClearQueEntry g_SndClearQueue[17];
 extern s32 g_SndClearQueueCount; /* number of queued commands */
-extern W10Evt g_SndStandbyState;
-extern W10Evt g_SndShoutStreamState;
-extern W10Evt g_SndVagStreamState;
+extern SndStreamState g_SndStandbyState;
+extern SndStreamState g_SndShoutStreamState;
+extern SndStreamState g_SndVagStreamState;
 extern u8 g_SndMusicMute;
 extern u8 g_SndSepLockFlag;
 extern u8 g_SndSoundMode;

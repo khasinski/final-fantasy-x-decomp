@@ -49,15 +49,15 @@ typedef struct MenuCharacterName {
 } MenuCharacterName;
 extern MenuCharacterName g_TOSaveChrNames[20];
 
-/* 0x18-byte selection block g_TOBtlChangeWinSel (cleared by TOInitBtlWinChange). DEBT(NAME) */
-typedef struct U3Sel {
-    s16 h0;
-    s16 h2;
+/* Block of the change window, TOInitBtlWinChange clears and fills it. */
+typedef struct BtlChangeWinSel {
+    s16 h0; /* DEBT(NAME): 3, never read */
+    s16 owner;
     u8 pad04[8];
-    s32 wC;
+    s32 count; /* rows, from TOGetSaveWindow */
     u8 pad10[8];
-} U3Sel;
-extern U3Sel g_TOBtlChangeWinSel;
+} BtlChangeWinSel;
+extern BtlChangeWinSel g_TOBtlChangeWinSel;
 extern CmdRec *g_TkMn2DrawBase;
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
@@ -114,19 +114,19 @@ extern s16 g_TOBtlSummonPrimH;
 extern s16 g_TOBtlSummonPrimNameOfsY;
 extern s16 g_TOBtlSummonPrimPlateOfsX;
 extern s16 g_TOBtlSummonPrimPlateOfsY;
-/* 0x1C-byte number entry block g_TOBtlGilInputBox. DEBT(NAME) */
-typedef struct U3NumBox {
+/* Number entry of the gil window, TOInitGilInput clears and fills it. h0 and w18 are not used, h6 is only cleared. */
+typedef struct BtlGilInputBox {
     s16 h0;
-    s16 h2;
-    s16 h4;
+    s16 lastDigit; /* index of the highest digit of maxGil */
+    s16 digit; /* digit under the cursor, 0 is the lowest */
     s16 h6;
-    s32 w8;
-    s32 wC;
-    s32 w10;
-    s32 w14;
+    s32 ownedGil;
+    s32 maxGil;
+    s32 inputGil;
+    s32 remainingGil;
     s32 w18;
-} U3NumBox;
-extern U3NumBox g_TOBtlGilInputBox;
+} BtlGilInputBox;
+extern BtlGilInputBox g_TOBtlGilInputBox;
 extern char g_TOBtlGilInputFmt[];
 
 void MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
@@ -158,7 +158,7 @@ extern s16 g_TkMenuSelListScrollBarRect[];
 extern s16 g_TkMenuLimitFrameRect[];
 int MsGetSameTarget(int a, int b, int c, int d);
 struct MenuSlot *TOGetWindowStructAdrs(s32 idx);
-struct MenuCmd *_TOGetMessageStructAdrs(s32 idx);
+struct TOMsgWindow *_TOGetMessageStructAdrs(s32 idx);
 struct MessageInput *_TOGetSelectStructAdrs(s32 idx);
 
 void TOInitMessage(int i);

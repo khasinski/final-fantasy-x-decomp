@@ -5,16 +5,18 @@
 
 /* Globals and prototypes for chunks c_2A1778 .. c_2D6260 (worker 10). */
 
-/* ---- c_2D6260: small slot/flag manager (module name unknown) ---- */
-typedef struct W10Evt {     /* DEBT(NAME): guessed; pairs of (current, pending) flag words */
+/* bit per character, set by SndSetFootStatus and its siblings; SndPushFootStatus saves it */
+typedef struct SndFootStatus {
+    u32 cur;
+    u32 saved;
+} SndFootStatus;
+
+/* play state of a stream: the flags of this frame are collected in pend and become cur in the next one */
+typedef struct SndStreamState {
     u32 cur;
     u32 pend;
-    u32 w8;
-} W10Evt;
-
-typedef struct W10PadInfo {     /* DEBT(NAME): unknown 0x20-byte per-slot record */
-    u8 data[0x20];
-} W10PadInfo;
+    u32 w8;     /* only cleared, by SndInitWork */
+} SndStreamState;
 
 /* DEBT(NAME): pad structs (name and member names are guesses from usage; sizes 0x20 / 0xC0 are certain) */
 typedef struct W10PadEnt {      /* one ring-buffer sample */
@@ -362,22 +364,22 @@ typedef struct {
     } id;
 } GsFramePkt;
 
-/* DMA lists use aligned quadwords. Cmd16 also occurs in objects with 8-byte alignment. */
+/* DMA lists use aligned quadwords. */
 typedef union {
     Qword data;
-    Cmd16 cmd;
+    GsAdEntry cmd;
     GifTag15 tag;
     GsFramePkt frame;
 } GsDmaPkt;
 
-/* Menu command object, one per slot of D_00668740 (state machine driven through the
+/* Message window, one per slot of D_00668740 (state machine driven through the
    handlers in fn[]). DEBT(NAME): member names are guesses from use. */
-struct MenuCmd;
-typedef s32 (*MessageHandler)(struct MenuCmd *window);
+struct TOMsgWindow;
+typedef s32 (*MessageHandler)(struct TOMsgWindow *window);
 typedef void (*MessagePadHandler)(int id);
 enum { MESSAGE_INPUT_CHOICE = 1, MESSAGE_INPUT_NUMBER = 2 };
 
-typedef struct MenuCmd {
+typedef struct TOMsgWindow {
     /* 0x00 */ s16 w00;
     /* 0x02 */ s16 h02;
     /* 0x04 */ s16 id;
@@ -439,7 +441,7 @@ typedef struct MenuCmd {
     /* 0xE0 */ MessageHandler fn[10];
     /* 0x108 */ MessageHandler f108;
     /* 0x10C */ MessageHandler draw;
-} MenuCmd;
+} TOMsgWindow;
 
 typedef struct MessageInputEntry {
     s16 flag;
@@ -479,7 +481,7 @@ typedef struct R4Ptrs {
     s16 hC;
     u8 pad0E[2];
     MenuSlot *p10;
-    MenuCmd *p14;
+    TOMsgWindow *p14;
     MessageInput *input;
 } R4Ptrs;
 

@@ -110,7 +110,7 @@ int MsCalcCommand(BattleCommand *a0, int a1) {
                                 slot->gilPending = 0;
                                 slot->stolenGil = 0;
                             }
-                            if (((cmd->flags >> 18) & 1) && ((caster->params.abilityFlags[2] >> BTL_AB2_CAPTURE) & 1) && D_003172F0.f2115 == 0) {
+                            if (((cmd->flags >> 18) & 1) && ((caster->params.abilityFlags[2] >> BTL_AB2_CAPTURE) & 1) && D_003172F0.battleType == 0) {
                                 tgt->captureOnDeath = 1;
                             } else {
                                 tgt->captureOnDeath = 0;
@@ -507,11 +507,11 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                 if (hit_flags & 1) {
                     dmg = 0;
                     DmgCalc_QueueRemoveStatusOnHit(a2, target, cmd, &applied.counts, &removed.counts, res);
-                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 1, var_dc - D_003172F0.f38, &t4_val, &t0_val, dmg);
+                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 1, var_dc - D_003172F0.debugNoVariance, &t4_val, &t0_val, dmg);
                     dmg = DmgCalc_ShieldBoost(target, &hit_flags, dmg);
                     dmg = DmgCalc_Shell(cmd, &hit_flags, &mode_flag, res, dmg);
                     dmg = DmgCalc_Protect(cmd, &hit_flags, &mode_flag, res, dmg);
-                    if (D_003172F0.f39 == 0) {
+                    if (D_003172F0.debugNoCrit == 0) {
                         dmg = DmgCalc_Crit(caster, target, cmd, &hit_flags, dmg);
                     }
                     dmg = DmgCalc_Berserk(caster, dmg);
@@ -530,7 +530,7 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                 }
                 if (hit_flags & 2) {
                     dmg = 0;
-                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 2, 1 - D_003172F0.f38, 0, 0, 0);
+                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 2, 1 - D_003172F0.debugNoVariance, 0, 0, 0);
                     DmgCalc_MagicBooster(caster, cmd, a5, &dmg);
                     dmg = DmgCalc_Alchemy(caster, cmd, a5, param_cc, dmg);
                     if (dmg > 0 && dmg > target->params.mpBeforeDamage) {
@@ -542,7 +542,7 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                 if (hit_flags & 4) {
                     eff_flags &= ~4U;
                     dmg = 0;
-                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 4, 1 - D_003172F0.f38, 0, 0, 0);
+                    dmg = MsCalcDamageCommand(caster, target, cmd, param_cc, param_d0, res->statusFlags, 4, 1 - D_003172F0.debugNoVariance, 0, 0, 0);
                     dmg = DmgCalc_ApplyZombieDrainInteraction(caster, cmd, res, dmg);
                     dmg_arr[2] = dmg;
                 }
@@ -1748,7 +1748,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                     ((u8 *)res)[offsetof(BtlDamageEntry, statusTurns) + k] = 0;
                                 }
                                 res->statusFlags2 &= 0x813F;
-                                if (MsGetRamChrMonster(target->f0C) != 0 || D_003172F0.f20FE != 0) {
+                                if (MsGetRamChrMonster(target->f0C) != 0 || D_003172F0.underwater != 0) {
                                     res->statusFlags2 |= 0x100;
                                     res->statusFlags |= 1;
                                 }
@@ -2115,7 +2115,7 @@ int Battle_Steal(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int
 int Battle_StealGil(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int a4) {
     if (a2 != 0) {
         a3->gilPending = 1;
-        if (a2->gilStealBase == 0 || D_003172F0.f2115 == 2) {
+        if (a2->gilStealBase == 0 || D_003172F0.battleType == 2) {
             a3->stolenGil = -1;
         } else {
             s16 r = a1->params.gilStealRate;

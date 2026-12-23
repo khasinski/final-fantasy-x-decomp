@@ -173,6 +173,6 @@ int Native_5011_ChrDisposeSystemMgrp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    ChN_DisposeSystemMGRP(c->h00, v);
+    ChN_DisposeSystemMGRP(c->id, v);
     return 0;
 }

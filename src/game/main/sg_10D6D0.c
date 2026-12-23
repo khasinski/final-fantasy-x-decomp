@@ -176,17 +176,17 @@ void Sg_PLightDefine(s32 idx, float x, float y, float z, float w, s32 a, s32 b, 
 
 void Ch_PLightSetEnable(Chr *chr, int v)
 {
-    chr->b194 = v;
+    chr->pointLightEnable = v;
 }
 
 s8 Ch_PLightGetEnable(Chr *chr)
 {
-    return chr->b194;
+    return chr->pointLightEnable;
 }
 
 void Ch_PLightSetEnableMask(Chr *chr, s32 val, s32 mask)
 {
-    chr->b194 = ((u8)chr->b194 & ~mask) | val;
+    chr->pointLightEnable = ((u8)chr->pointLightEnable & ~mask) | val;
 }
 
 float sqrtf(float);

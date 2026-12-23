@@ -61,7 +61,7 @@ s32 sceClose(s32 fd);
 
 int sceLseek(int a, int b, int c);
 
-u8 *rcbgTrxGetEntryData(W3Img *o, int n);
+u8 *rcbgTrxGetEntryData(RcbgTrx *o, int n);
 
 void MovieClearFlagBit16(void);
 
@@ -139,7 +139,7 @@ void printf_hook_set(void (*fn)(void));
 
 s32 sceGetstat(u8 *a, void *buf);
 
-W3ImgPair *rcbgTrxTexNew(void);
+RcbgTrxTex *rcbgTrxTexNew(void);
 
 void yiClearLoadedObjTexIds(int a);
 
@@ -185,7 +185,7 @@ void rcbgModelInit(void *p);
 
 void rcbgGuideInit(void *p);
 
-void rcbgTrxInit(W3Img *o);
+void rcbgTrxInit(RcbgTrx *o);
 
 struct R2Obj1A44;
 void rcfxParticleInit(struct R2Obj1A44 *o);

@@ -73,8 +73,8 @@ extern float MsPointLen2D(float *a, float *b);
 extern void MsAtelRegistInit(void);extern char g_YiReadMapFileFmt[], g_RcbgPreBgHiResoMsg[];
 extern int Yi_FileGetSize(int h);
 extern int Yi_ReadFileChunked(int h, char *buf, int size);
-void rcbgSceneChkLayer(W3Pool *t);
-void rcbgSceneChkSortLayer(W3Pool *t);
+void rcbgSceneChkLayer(RcbgScene *t);
+void rcbgSceneChkSortLayer(RcbgScene *t);
 extern void rcPrint(char *fmt, ...);extern void rcbgPreDummyInit(void);
 extern void rcbgFpSaveSub(void);
 extern void rcbgPreAddFp(int a);
@@ -85,7 +85,7 @@ extern void rcefTaskCtrlAdd(W3Task *t, W3Task *n);
 extern void MsBtlReadCueManage(void);typedef struct S2RecTail { u8 pad0[0x5B0]; struct { u8 b0; u8 pad1[0x23]; } e[3]; } S2RecTail;
 extern void MsAtelCameraPriority(int a, int b, int c, int d);extern char g_RcbgLoadSrcFileName[], g_RcbgPreSrcFileName[];
 extern float eff_sin_t[];
-extern void rcbgSceneInit(W3Pool *p);
+extern void rcbgSceneInit(RcbgScene *p);
 extern float D_00313910[16];
 
 extern void rcefObjCalcLocalMatrix(RcefObj *o);
@@ -182,7 +182,7 @@ typedef struct S2Vt {
         RcDrawSetup setup;
         u8 bytes[0x70];       /* complete block read by rcbgModelLoad */
     } drawState;
-    W3Obj20 v90;
+    RcBBox v90;
     float fB0, fB4, fB8, fBC;
     float matC0[16];
     float mat100[16];
@@ -205,13 +205,13 @@ extern char D_00319438[], g_MsCdromCdFndPathFmt[], g_MsCdromLcFndPathFmt[];
 #define S2_PcFileTblSet(s, n) (EE_PROTO(void (*)(char *, int), PcFileTblSet)((s) EE_ONLY(, (n)))) /* the callee reads only the string */
 extern void rcfxParticleFiniForces(void *o);
 extern char g_RcbgTrxTexSrcFileName[], g_RcfxSpringSrcName[], g_RcfxNailSrcName[];
-extern void rcbgTrxTexDelete(W3ImgPair *p);
-extern void rcbgTrxTexInit(W3ImgPair *p);
-extern void rcbgTrxTexFini(W3ImgPair *p);
+extern void rcbgTrxTexDelete(RcbgTrxTex *p);
+extern void rcbgTrxTexInit(RcbgTrxTex *p);
+extern void rcbgTrxTexFini(RcbgTrxTex *p);
 extern char g_RcbgFPSrcFileName[], g_RcdtSrcFileName[];
-extern void rcbgFPm097Init(W3Item *p);
-extern void rcbgFPm173Init(W3Item *p);
-extern void rcbgFPm565Init(W3Item *p);
+extern void rcbgFPm097Init(RcbgObject *p);
+extern void rcbgFPm173Init(RcbgObject *p);
+extern void rcbgFPm565Init(RcbgObject *p);
 extern void rcbgFPm097Delete(void *p);
 extern void rcbgFPm173Delete(void *p);
 extern void rcbgFPm565Delete(void *p);

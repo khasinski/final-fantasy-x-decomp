@@ -61,7 +61,7 @@ void TkMenuDrawSp3StretchD(TkSpr *a, int b, int c, int d);
 void TkMenuDrawSp3StretchRD(TkSpr *a, int b, int c, int d, int e);
 TkSpr *TkMenuGetTableEntry(u32 i, TkSpriteTable *tbl);
 void TkMenuDrawSp3(int a, int b, int c);
-extern struct S6Pt g_TkMn2MainPlatePos; /* s16 x, y (S6Pt, s6.h) */
+extern MenuPos g_TkMn2MainPlatePos;
 extern int g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1;
 extern s16 g_TkMn2MainPlateHeight;
 void TOMenuDrawYesNoWindow(Task *t);

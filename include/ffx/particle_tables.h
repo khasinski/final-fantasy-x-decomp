@@ -170,7 +170,7 @@ typedef struct U4WrapPos {
 
 void MenuNameEntry_DrawTargetFace(Task *window);
 extern u16 g_TkMenuItemGearCounts[7][2]; /* sizes of the two halves of 7 blocks */
-void MenuItem_SortGear(SysEntry *tbl, int ofs, int size);
+void MenuItem_SortGear(MenuListRow *tbl, int ofs, int size);
 
 /* script work area that follows a vector source (pppCopyVecFromRef) */
 typedef struct U4VecSrc {

@@ -7,12 +7,12 @@
 
 s32 Chr_SetHideFlags(Chr *chr, int on, int mask)
 {
-    s32 old = (chr->b18C & mask) != 0;
+    s32 old = (chr->hideFlags & mask) != 0;
 
     if (on) {
-        chr->b18C |= mask;
+        chr->hideFlags |= mask;
     } else {
-        chr->b18C &= ~mask;
+        chr->hideFlags &= ~mask;
         chr->u828.flags2 |= 1L << 34;
     }
     return old;
@@ -35,64 +35,64 @@ s32 Ch_SetHideBattle(Chr *a, s32 b)
 
 s8 Ch_GetHide(Chr *chr)
 {
-    return chr->b18C;
+    return chr->hideFlags;
 }
 
 s32 Ch_GetHideEvent(Chr *chr)
 {
-    return (u8)chr->b18C & 1;
+    return (u8)chr->hideFlags & 1;
 }
 
 void Ch_SetScaleAll(Chr *chr, float v)
 {
-    chr->f60 = chr->f64 = chr->f68 = v;
+    chr->scaleX = chr->scaleY = chr->scaleZ = v;
 }
 
 void Ch_SetScale(Chr *chr, s32 mask, float x, float y, float z)
 {
     if (mask & 1) {
-        chr->f60 = x;
+        chr->scaleX = x;
     }
     if (mask & 2) {
-        chr->f64 = y;
+        chr->scaleY = y;
     }
     if (mask & 4) {
-        chr->f68 = z;
+        chr->scaleZ = z;
     }
 }
 
 void Ch_SetOffset(Chr *chr, float x, float y, float z)
 {
-    chr->f70 = x;
-    chr->f74 = y;
-    chr->f78 = z;
+    chr->offsetX = x;
+    chr->offsetY = y;
+    chr->offsetZ = z;
 }
 
 float Ch_GetScaleX(Chr *chr)
 {
-    return chr->f60;
+    return chr->scaleX;
 }
 
 float Ch_GetScaleY(Chr *chr)
 {
-    return chr->f64;
+    return chr->scaleY;
 }
 
 float Ch_GetScaleZ(Chr *chr)
 {
-    return chr->f68;
+    return chr->scaleZ;
 }
 
 void Ch_GetScale(Chr *chr, float *x, float *y, float *z)
 {
     if (x) {
-        *x = chr->f60;
+        *x = chr->scaleX;
     }
     if (y) {
-        *y = chr->f64;
+        *y = chr->scaleY;
     }
     if (z) {
-        *z = chr->f68;
+        *z = chr->scaleZ;
     }
 }
 
@@ -108,12 +108,12 @@ s8 Ch_GetGravMode(Chr *chr)
 
 void Ch_SetMotionSpeed(Chr *chr, int v)
 {
-    chr->h75C = v;
+    chr->motionSpeed = v;
 }
 
 s16 Ch_GetMotionSpeed(Chr *chr)
 {
-    return chr->h75C;
+    return chr->motionSpeed;
 }
 
 void Ch_SetOrgMatrix(Chr *chr, float *matrix)
@@ -123,7 +123,7 @@ void Ch_SetOrgMatrix(Chr *chr, float *matrix)
 
 void Ch_SetOrgMatrixScale(Chr *chr, float v)
 {
-    chr->f114 = v;
+    chr->orgMatrixScale = v;
 }
 
 float *Ch_GetOrgMatrix(Chr *chr)
@@ -133,60 +133,60 @@ float *Ch_GetOrgMatrix(Chr *chr)
 
 void Ch_SetHiju(Chr *chr, float v)
 {
-    chr->f504 = v;
+    chr->hiju = v;
 }
 
 void Ch_MotionSetMoves(Chr *chr, s32 i, s32 v)
 {
     if (v == -1) {
-        chr->w768[i] = g_ChrDefaultMoves[i];
+        chr->moves[i] = g_ChrDefaultMoves[i];
     } else {
-        chr->w768[i] = v;
+        chr->moves[i] = v;
     }
 }
 
 float Ch_MoveSetChgRun(Chr *chr, float v)
 {
-    float old = chr->f17C;
+    float old = chr->runSpeed;
 
     if (0.0f < v) {
-        chr->f17C = v;
+        chr->runSpeed = v;
     } else {
-        chr->f17C = 18.0f;
+        chr->runSpeed = 18.0f;
     }
     return old;
 }
 
 s8 Ch_SetShadowMode(Chr *chr, int v)
 {
-    s8 old = chr->b18F;
+    s8 old = chr->shadowMode;
 
-    chr->b18F = v;
+    chr->shadowMode = v;
     return old;
 }
 
 float Ch_SetWeight(Chr *chr, float v)
 {
-    float old = chr->f50C;
+    float old = chr->weight;
 
-    chr->f50C = v;
+    chr->weight = v;
     return old;
 }
 
 float Ch_SetClipZ(Chr *chr, float v)
 {
-    float old = chr->f180 / 10.0f;
+    float old = chr->clipZ / 10.0f;
 
-    chr->f180 = v * 10.0f;
+    chr->clipZ = v * 10.0f;
     return old;
 }
 
 s8 Ch_GetResHide(Chr *chr)
 {
-    return chr->b18C;
+    return chr->hideFlags;
 }
 
 void Ch_SetResHide(Chr *chr, s8 v)
 {
-    chr->b18C = v;
+    chr->hideFlags = v;
 }

@@ -633,7 +633,7 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, pos);
         break;
     case 18:
-        MsGetSummonerPos(MsGetChr(D_003172F0.f2118), D_003172F0.f2118, 3, pos);
+        MsGetSummonerPos(MsGetChr(D_003172F0.summoner), D_003172F0.summoner, 3, pos);
         break;
     case 5:
         c = MsGetChr(g_BtlSummoner);

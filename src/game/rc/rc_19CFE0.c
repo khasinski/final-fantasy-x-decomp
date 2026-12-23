@@ -6,19 +6,19 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-W3ImgPair *Yn_FpTrxTexGet(int a) {
-    return (W3ImgPair *)Yn_SceneFindObject(0x20006, a);
+RcbgTrxTex *Yn_FpTrxTexGet(int a) {
+    return (RcbgTrxTex *)Yn_SceneFindObject(0x20006, a);
 }
 
-void rcbgTrxPairSetNo_thunk(W3ImgPair *p, int v) {
+void rcbgTrxPairSetNo_thunk(RcbgTrxTex *p, int v) {
     rcbgTrxPairSetNo(p, v);
 }
 
-int Yn_FpTrxTexGetCnt(W3ImgPair *o) {
+int Yn_FpTrxTexGetCnt(RcbgTrxTex *o) {
     return rcbgTrxPairGetCnt(o);
 }
 
-void Yn_FpTrxTexSetAddr(W3ImgPair *o, V2Tex0 tex) {
+void Yn_FpTrxTexSetAddr(RcbgTrxTex *o, V2Tex0 tex) {
     rcbgTrxTexSetAddr(o, tex);
 }
 

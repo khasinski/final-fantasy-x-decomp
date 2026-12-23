@@ -332,7 +332,7 @@ int MsGetCheckEnglish(void) {
 }
 
 void MsChangeBattleMessageFlag(void) {
-    D_003172F0.f2147 = (D_003172F0.f2147 + 1) & 1;
+    D_003172F0.messageOff = (D_003172F0.messageOff + 1) & 1;
 }
 
 int MsGetBattleMessageFlag(void) {
@@ -1171,13 +1171,13 @@ SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out) {
 
 u8 MsSaveEncountCheck(void) {
     int i;
-    D_003172F0.f107 = 1;
+    D_003172F0.encountOn = 1;
     for (i = 0; i < 0x12; i++) {
         if (MsGetSavePlyJoin(i) != 0 && ((g_SavePartySlots[i].abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1)) {
-            D_003172F0.f107 = 0;
+            D_003172F0.encountOn = 0;
         }
     }
-    return D_003172F0.f107;
+    return D_003172F0.encountOn;
 }
 
 void MsInitParamData(void) {

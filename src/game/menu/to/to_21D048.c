@@ -93,8 +93,8 @@ void TOBtlInitEnemyLimit(void)
             int max = MsGetChrLimitGaugeMax(g_TOBtlEnemyIds[i]);
             int val = (cur * g_TOBtlGaugeFillW) / max;
 
-            g_TOBtlEnemyLimitBars[i].w0 = val;
-            g_TOBtlEnemyLimitBars[i].w4 = val;
+            g_TOBtlEnemyLimitBars[i].targetWidth = val;
+            g_TOBtlEnemyLimitBars[i].width = val;
         }
     }
 }
@@ -109,15 +109,15 @@ void TOBtlCtrlEnemyLimit(void)
                 int cur = MsGetChrLimitGauge(g_TOBtlEnemyIds[i]);
                 int max = MsGetChrLimitGaugeMax(g_TOBtlEnemyIds[i]);
 
-                g_TOBtlEnemyLimitBars[i].w0 = (cur * g_TOBtlGaugeFillW) / max;
+                g_TOBtlEnemyLimitBars[i].targetWidth = (cur * g_TOBtlGaugeFillW) / max;
             } else {
-                g_TOBtlEnemyLimitBars[i].w0 = 0;
+                g_TOBtlEnemyLimitBars[i].targetWidth = 0;
             }
-            if (g_TOBtlEnemyLimitBars[i].w4 < g_TOBtlEnemyLimitBars[i].w0) {
-                g_TOBtlEnemyLimitBars[i].w4 += 6;
+            if (g_TOBtlEnemyLimitBars[i].width < g_TOBtlEnemyLimitBars[i].targetWidth) {
+                g_TOBtlEnemyLimitBars[i].width += 6;
             }
-            if (g_TOBtlEnemyLimitBars[i].w4 > g_TOBtlEnemyLimitBars[i].w0) {
-                g_TOBtlEnemyLimitBars[i].w4 = g_TOBtlEnemyLimitBars[i].w0;
+            if (g_TOBtlEnemyLimitBars[i].width > g_TOBtlEnemyLimitBars[i].targetWidth) {
+                g_TOBtlEnemyLimitBars[i].width = g_TOBtlEnemyLimitBars[i].targetWidth;
             }
         }
     }
@@ -133,7 +133,7 @@ void TOBtlDrawEnemyLimit(void)
     for (i = 0; i < g_TOBtlEnemyCount; i++) {
         if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
             MsGetChrGroundPos(g_TOBtlEnemyIds[i], &x, &y);
-            TOBtlDrawStatusLimitGauge(g_TOBtlEnemyLimitBars[i].w4, x - g_TOBtlGaugeFillW / 2, y);
+            TOBtlDrawStatusLimitGauge(g_TOBtlEnemyLimitBars[i].width, x - g_TOBtlGaugeFillW / 2, y);
         }
     }
 }

@@ -45,7 +45,7 @@ int KernelSaveCommand_311c(int chr) {
     return MsGetSaveCommand(chr, 0x311C);
 }
 
-/* Character-record accessors: ChrRec1D8 byte getters and text-name getters (Kernel_GetAbilityName(ChrRec1D8.hB2[k])). */
+/* Slot record accessors: KernelSlotRecord byte getters and text-name getters (Kernel_GetAbilityName(KernelSlotRecord.abilityIds[k])). */
 
 int KernelSaveCommand_311d(int chr) {
     return MsGetSaveCommand(chr, 0x311D);
@@ -56,7 +56,7 @@ int KernelSaveCommand_311e(int chr) {
 }
 
 u8 *KernelGetSlotMonsterName(int i) {
-    return g_KernelSlotRecords[i].pad_198;
+    return g_KernelSlotRecords[i].name;
 }
 
 s32 KernelGetSlotWord20(int i) {

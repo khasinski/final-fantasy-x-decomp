@@ -549,7 +549,7 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
 {
     u8 pad[0x20]; /* DEBT(PADDING): preserve the wave initializer stack frame. */
     OmdH *shape;
-    W3ImgPair *anim;
+    RcbgTrxTex *anim;
     void *p;
     int i;
     T6_LtPt *src;
@@ -704,7 +704,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
         if (k->interval != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->interval) {
-                W3ImgPair *anim = Yn_FpTrxTexGet(k->texture);
+                RcbgTrxTex *anim = Yn_FpTrxTexGet(k->texture);
                 if (anim != 0) {
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
                 }
@@ -804,7 +804,7 @@ int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
     T6_LtPt *vtx = 0;
     OmdH *mdl;
     int i;
-    W3ImgPair *anim;
+    RcbgTrxTex *anim;
 
     u32 id;
 
@@ -1085,7 +1085,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
         if (k->interval != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->interval) {
-                W3ImgPair *anim = Yn_FpTrxTexGet(k->texture);
+                RcbgTrxTex *anim = Yn_FpTrxTexGet(k->texture);
                 if (anim != 0) {
                     w->animation.elapsed = 0;
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
@@ -1751,7 +1751,7 @@ typedef struct YanagiMotion {
 
 void pppDrawMdlCameraTex(YanagiMotionKey *k, YanagiMotion *w) {
     OmdH *shape;
-    W3ImgPair *anim;
+    RcbgTrxTex *anim;
     float f0;
     u32 delay;
 
@@ -1853,7 +1853,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         if (k->frameDelay != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->frameDelay) {
-                W3ImgPair *anim = Yn_FpTrxTexGet(k->animId);
+                RcbgTrxTex *anim = Yn_FpTrxTexGet(k->animId);
                 if (anim != 0) {
                     w->animation.elapsed = 0;
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);

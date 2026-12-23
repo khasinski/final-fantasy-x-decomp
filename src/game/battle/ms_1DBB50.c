@@ -341,7 +341,7 @@ int MsCheckLeftWindow(int id)
             BattleActionData *com = MsGetComData(cmd, 0);
             if (MsGetCommandUse(id, cmd) == 0) {
                 if (com->overdriveCost != 0) {
-                    if (c->params.overdrive >= c->params.maxOverdrive || D_003172F0.f3C != 0) {
+                    if (c->params.overdrive >= c->params.maxOverdrive || D_003172F0.debugNoCost != 0) {
                         ret |= 2;
                     }
                 } else {
@@ -417,9 +417,9 @@ int MsMenuGetChrSkipCommand(int id)
 {
     int r = 0;
 
-    if (D_003172F0.f52 != 0) {
+    if (D_003172F0.menuSkipAll != 0) {
         r = 0xFF;
-    } else if (D_003172F0.f2130 != 0) {
+    } else if (D_003172F0.menuSkipOn != 0) {
         r = MsGetChr(id)->params.skipCommand;
     }
     return r;

@@ -113,8 +113,8 @@ void Sg_DebugFill(int a);
 
 float Ch_GetRot(Chr *chr);
 
-void rcdtParseGetBin(W3Reader *r, void *dst, int n);
-void rcbgTrxInitImageTags(W3Img *o);
+void rcdtParseGetBin(RcdtParse *r, void *dst, int n);
+void rcbgTrxInitImageTags(RcbgTrx *o);
 void rcfxParticleClearForces(struct R2Obj1A44 *o);
 void MsGetTransChrPos(BtlChr *c, float *v);
 void MsSaveAddHP(int i, int v);
@@ -235,8 +235,8 @@ extern u32 g_YiLastAreaEnd;
 extern int g_GuideSize;
 extern int g_GuidePosX;
 extern int g_GuidePosY;
-void rcbgGuideSetFlag8(struct W3Sub *sub, int a);
-int Guide_HasMeshObject(struct W3Sub *sub);
+void rcbgGuideSetFlag8(struct RcbgGuide *sub, int a);
+int Guide_HasMeshObject(struct RcbgGuide *sub);
 
 R2Obj1A44 *rcfxParticleNew(void);
 void rcfxParticleSetCnt(R2Obj1A44 *o, int n);

@@ -16,12 +16,12 @@ void TkMenuExecHddCopyTask(void)
 
 void MenuHdd_Close(void)
 {
-    SysIf *sys;
+    SaTaskGroup *group;
 
     g_TkMenuHddCopyTaskActive = 0;
-    sys = MenuMain_GetTask();
-    if (sys != 0) {
-        sys->fn(TkMenuExecHddCopyTask, 0, 0);
+    group = MenuMain_GetTask();
+    if (group != 0) {
+        group->call.start(TkMenuExecHddCopyTask, 0, 0);
     }
 }
 

@@ -189,7 +189,7 @@ int MsGetChrOrgCenterPos(int id, float *pos) {
             if (D_003172F0.f210D != 0 && c->condition.bytes.death == 2) {
                 pos[1] = c->deathPositionY;
             }
-            if (c->flying != 0 || D_003172F0.f20FE != 0) {
+            if (c->flying != 0 || D_003172F0.underwater != 0) {
                 pos[1] += MsGetChrHeight(id) * 0.5f;
             }
         }

@@ -512,9 +512,9 @@ int TOInitBtlWinChange(BattleMenuWindow *o)
 {
     func_002EF0D0(&g_TOBtlChangeWinSel, 0, 0x18);
     g_TOBtlChangeWinSel.h0 = 3;
-    g_TOBtlChangeWinSel.h2 = o->owner;
+    g_TOBtlChangeWinSel.owner = o->owner;
     o->cursor = 0;
-    o->items = TOGetSaveWindow(o->owner, 10, &g_TOBtlChangeWinSel.wC);
+    o->items = TOGetSaveWindow(o->owner, 10, &g_TOBtlChangeWinSel.count);
     TOSeqInitScene(2);
     TOSeqStartScene(2, g_TOBtlWinSeqBclose);
     return 0;
@@ -555,7 +555,7 @@ int TODrawWaitBtlWinChange(BattleMenuWindow *o)
 
     TOMakePktBoxXYWHRGBA(0, g_TOBtlChangeListY + o->cursor * g_TOBtlSummonListRowPitch, g_TOBtlSummonListX + g_TOBtlSummonPrimW + 16, g_TOBtlSummonPrimH, 0x80, 0x80, 0x80, 0x80);
     TOMkpShapeXY(0x1AC, g_TOBtlSummonListX + 36, g_TOBtlChangeListY);
-    for (; i < g_TOBtlChangeWinSel.wC; i++) {
+    for (; i < g_TOBtlChangeWinSel.count; i++) {
         TOBtlDrawChangePrim(((s16 *)o->items)[i], g_TOBtlSummonListX, g_TOBtlChangeListY + i * g_TOBtlSummonListRowPitch);
     }
     return 0;
@@ -582,11 +582,11 @@ void _TOBtlGetChangePad(BattleMenuWindow *o)
             }
         }
     }
-    if (o->cursor >= g_TOBtlChangeWinSel.wC) {
+    if (o->cursor >= g_TOBtlChangeWinSel.count) {
         o->cursor = 0;
     }
     if (o->cursor < 0) {
-        o->cursor = g_TOBtlChangeWinSel.wC - 1;
+        o->cursor = g_TOBtlChangeWinSel.count - 1;
     }
     o->selectedItems[o->selectionIndex] = o->items[o->cursor];
     o->selectedRows[o->selectionIndex] = o->cursor;

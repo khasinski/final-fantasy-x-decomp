@@ -318,18 +318,18 @@ u16 *opu_ffxlight(ScriptThread *o, u16 *instruction)
 }
 
 void opus_ffxfocus_free(void) {
-    if (D_00703FF0.flag8) {
-        Sg_EnFocus(D_00703FF0.val9);
-        D_00703FF0.flag8 = 0;
+    if (D_00703FF0.hasSavedFocus) {
+        Sg_EnFocus(D_00703FF0.savedFocus);
+        D_00703FF0.hasSavedFocus = 0;
     }
 }
 
 void opus_ffxfocus_off(void) {
     s32 v = Sg_EnFocus(0);
 
-    if (!D_00703FF0.flag8) {
-        D_00703FF0.val9 = v;
-        D_00703FF0.flag8 = 1;
+    if (!D_00703FF0.hasSavedFocus) {
+        D_00703FF0.savedFocus = v;
+        D_00703FF0.hasSavedFocus = 1;
     }
 }
 

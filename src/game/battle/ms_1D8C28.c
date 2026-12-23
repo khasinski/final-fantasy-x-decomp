@@ -409,7 +409,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
                     MsCheckStatusAfterAction(id, chr);
                     MsUseChrMpLimit(id);
                     if (a2 != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->fAB8 == 0) {
-                        D_003172F0.f2114 = id;
+                        D_003172F0.turnEndActor = id;
                     }
                 }
                 deleted++;
@@ -484,8 +484,8 @@ void MsCheckInputCuePos(int id) {
 }
 
 s8 MsBattleSpecialCameraKind(void) {
-    if (D_003172F0.f1752 == 1 && (s8)D_003172F0.f17 == 0) {
-        return D_003172F0.f16;
+    if (D_003172F0.mainPhaseStarted == 1 && (s8)D_003172F0.f17 == 0) {
+        return D_003172F0.specialKind;
     }
     return 0;
 }
@@ -559,11 +559,11 @@ void MsBattleSpecialInit(int mode)
         mode = 0;
         break;
     }
-    D_003172F0.f16 = mode;
+    D_003172F0.specialKind = mode;
 }
 
 void MsBattleSpecialFree(void) {
-    switch (D_003172F0.f16) {
+    switch (D_003172F0.specialKind) {
     case 1:
         MsScreenResetShake(0);
         MsSetNormalUpVector(g_BtlSpecialMem->up);
@@ -583,7 +583,7 @@ void MsBattleSpecialFree(void) {
         g_BtlSpecialMem = 0;
         break;
     }
-    D_003172F0.f16 = 0;
+    D_003172F0.specialKind = 0;
 }
 
 #define SP g_BtlSpecialMem
@@ -1061,7 +1061,7 @@ void MsPoisonProcess(int id, BtlChr *c) {
     int v;
 
     c->fAB8 = 0;
-    if (id == D_003172F0.f2114) {
+    if (id == D_003172F0.turnEndActor) {
         c->captureOnDeath = 0;
         MsResetDirMove(c);
         c->directionChangeFlag = 1;
@@ -1075,7 +1075,7 @@ void MsPoisonProcess(int id, BtlChr *c) {
             MsDamageSetMotion(id, 8, 1);
         }
     }
-    D_003172F0.f2114 = -1;
+    D_003172F0.turnEndActor = -1;
 }
 
 void MsVectorNormal2(float *dst, float *a, float *b, float t);

@@ -152,7 +152,7 @@ void MsSetRamChrData(void)
         c->f11 = 1;
         c->modelOn = 1;
         c->f37 = 1;
-        if (D_003172F0.f20FE != 0) {
+        if (D_003172F0.underwater != 0) {
             a = (i <= 0x11) ? 3 : 1;
             b = 0;
         } else {
@@ -238,7 +238,7 @@ void MsSetRamChrData(void)
         c->f1F4 = 0;
         c->f1CC = 1;
         c->params.guardedId = 0xFF;
-        if (D_003172F0.f20FE != 0) {
+        if (D_003172F0.underwater != 0) {
             c->f34 = 0;
         } else {
             c->f34 = 1;
@@ -579,7 +579,7 @@ void MsSetRamChr(int unused, int id)
         MsSetChrImageDamageAttack(c);
         MsSetRamChrAbility(id, c);
         MsBuildGearList(id);
-        if (D_003172F0.f20FE != 0 || D_003172F0.f2115 == 2) {
+        if (D_003172F0.underwater != 0 || D_003172F0.battleType == 2) {
             MsSetCommandUse(id, 0x3002, 1);
         }
         if (D_003172F0.forcePartyHpOne != 0) {

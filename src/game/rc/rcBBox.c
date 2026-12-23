@@ -92,32 +92,27 @@ void rcBBoxDelete(void *p) {
     _rcFree(p);
 }
 
-void rcBBoxInit(W3Obj20 *o) {
+void rcBBoxInit(RcBBox *o) {
     float a = g_RcBBoxMinInit;
     float b = g_RcBBoxMaxInit;
-    float *v = o->v;
 
-    v[0] = a;
-    v[1] = a;
-    v[2] = a;
-    v[3] = 1.0f;
-    v[4] = b;
-    v[5] = b;
-    v[6] = b;
-    v[7] = 1.0f;
+    o->min[0] = a;
+    o->min[1] = a;
+    o->min[2] = a;
+    o->min[3] = 1.0f;
+    o->max[0] = b;
+    o->max[1] = b;
+    o->max[2] = b;
+    o->max[3] = 1.0f;
 }
 
-void rcBBoxSet(W3Obj20 *obj, Vec4 *points, int n)
+void rcBBoxSet(RcBBox *box, Vec4 *points, int n)
 {
-    struct {
-        float min[4];
-        float max[4];
-    } *box = (void *)obj;
     float (*v)[4] = (float (*)[4])points;
     int i;
     int j;
 
-    rcBBoxInit(obj);
+    rcBBoxInit(box);
     for (i = 0; i < n; i++) {
         for (j = 0; j < 3; j++) {
             if (box->min[j] > v[i][j]) {
@@ -143,7 +138,7 @@ static __inline__ double rcbbox_fabs(double x) {
     return x < 0.0 ? -x : x;
 }
 
-float rcBBoxGetShortConvertScale(W3Obj20 *box) {
+float rcBBoxGetShortConvertScale(RcBBox *box) {
     float *minp = (float *)box;
     float *maxp = minp + 4;
     float maxv = 0.0f;

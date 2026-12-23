@@ -7,7 +7,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
 
-void rcbgTrxTexLoad(W3ImgPair *o, W3Reader *r) {
+void rcbgTrxTexLoad(RcbgTrxTex *o, RcdtParse *r) {
     rcdtParseGetBin(r, &o->width, 2);
     rcdtParseGetBin(r, &o->height, 2);
     rcdtParseAdvance(r, 12);
@@ -20,7 +20,7 @@ void rcbgInit(void) {
         rcbgFini();
     }
     g_pMainWork = _rcCalloc(1, 0x1C, g_RcbgMainSrcFileName, 46);
-    g_pMainWork->sub = rcbgGuideNew();
+    g_pMainWork->guide = rcbgGuideNew();
     sceVu0UnitMatrix(g_RcbgWorldMatrix);
     sceVu0UnitMatrix(g_RcbgScreenWorldMatrix);
     sceVu0UnitMatrix(D_00313910);
@@ -38,17 +38,17 @@ void rcbgFini(void) {
         if (FFXIsDebug() && FFXIsPC()) {
             rcbgDebugFiniStub();
         }
-        if (g_pMainWork->sub != 0) {
-            rcbgGuideDelete(g_pMainWork->sub);
-            g_pMainWork->sub = 0;
+        if (g_pMainWork->guide != 0) {
+            rcbgGuideDelete(g_pMainWork->guide);
+            g_pMainWork->guide = 0;
         }
-        if (g_pMainWork->buf10 != 0) {
-            rcdtChunkDelete(g_pMainWork->buf10);
-            g_pMainWork->buf10 = 0;
+        if (g_pMainWork->chunkFp != 0) {
+            rcdtChunkDelete(g_pMainWork->chunkFp);
+            g_pMainWork->chunkFp = 0;
         }
-        if (g_pMainWork->buf14 != 0) {
-            rcdtChunkDelete(g_pMainWork->buf14);
-            g_pMainWork->buf14 = 0;
+        if (g_pMainWork->chunkGuide != 0) {
+            rcdtChunkDelete(g_pMainWork->chunkGuide);
+            g_pMainWork->chunkGuide = 0;
         }
         if (g_pMainWork->buf18 != 0) {
             rcdtChunkDelete(g_pMainWork->buf18);
@@ -65,7 +65,7 @@ void rcbgProc(void) {
     if (FFXIsDebug() && FFXIsPC()) {
         Yn_BattleCaptureNum();
     }
-    if (g_pMainWork->w08 == 0) {
+    if (g_pMainWork->fpAdded == 0) {
         rcbgPreAddFpObjects();
     }
     if (g_pMainWork != 0 && g_pMainWork->core != 0) {
@@ -91,11 +91,11 @@ void rcbgDrawLayerChadist(void) {
 void Yn_BattleCaptureNum(void) {
     int v;
 
-    if (g_pMainWork->w0C == 0) {
+    if (g_pMainWork->battleNum == 0) {
         v = MsBattleGetNum();
         if (v != 0) {
-            g_pMainWork->w0C = v;
-            g_pMainWork->w08 = 0;
+            g_pMainWork->battleNum = v;
+            g_pMainWork->fpAdded = 0;
         }
     }
 }
@@ -104,11 +104,11 @@ void rcbgPreAddFpObjects(void) {
     if (g_pMainWork == 0 || g_pMainWork->core == 0) {
         rcbgPreDummyInit();
     }
-    if (FFXIsDebug() && FFXIsPC() && g_pMainWork->w08 == 0) {
+    if (FFXIsDebug() && FFXIsPC() && g_pMainWork->fpAdded == 0) {
         rcbgFpSaveSub();
     }
     rcbgPreAddFp(rcbgPreGetMapNo());
-    g_pMainWork->w08 = 1;
+    g_pMainWork->fpAdded = 1;
 }
 
 int rcbgPreGetMapNo(void) {
@@ -157,12 +157,12 @@ void rcbgPreAddObject(void *a) {
     rcbgSceneAddObject(G2_GetPool(), a);
 }
 
-extern int rcbgSceneCountObjects(W3Pool *p, int a);
+extern int rcbgSceneCountObjects(RcbgScene *p, int a);
 
 int Yn_SceneCountObjects(int a) {
-    W3Core *c;
+    RcbgPre *c;
     int ret;
-    W3Pool *p;
+    RcbgScene *p;
 
     c = W3_CORE();
     ret = 0;
@@ -176,9 +176,9 @@ int Yn_SceneCountObjects(int a) {
 }
 
 void *Yn_SceneGetObject(int a, int b) {
-    W3Core *c;
+    RcbgPre *c;
     void *ret;
-    W3Pool *p;
+    RcbgScene *p;
 
     c = W3_CORE();
     ret = 0;
@@ -191,10 +191,10 @@ void *Yn_SceneGetObject(int a, int b) {
     return ret;
 }
 
-W3Item *Yn_SceneFindObject(int a, int b) {
-    W3Core *c;
-    W3Item *ret;
-    W3Pool *p;
+RcbgObject *Yn_SceneFindObject(int a, int b) {
+    RcbgPre *c;
+    RcbgObject *ret;
+    RcbgScene *p;
     int i;
 
     c = W3_CORE();
@@ -227,11 +227,11 @@ void rcbgDelObjects(int id) {
 }
 
 void rcbgLoadBin(YnChunk *c) {
-    W3Pair blk;
-    W3Reader rd;
-    W3Pool *pool;
-    W3Pool *p;
-    W3Core *core;
+    RcdtChunk blk;
+    RcdtParse rd;
+    RcbgScene *pool;
+    RcbgScene *p;
+    RcbgPre *core;
     YnChunk *h;
     void *o;
     int npool;

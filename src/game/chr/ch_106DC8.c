@@ -9,7 +9,7 @@
 void Ch_SoundSetId(Chr *chr, int vArg)
 {
     s8 v = vArg;
-    chr->b190 = v;
+    chr->soundId = v;
 }
 
 struct Chr;
@@ -114,46 +114,46 @@ void Ch_BindToElemDirect(Chr *chr, Chr *other, s32 v)
 {
     float *p;
 
-    chr->p1A8 = other;
+    chr->bindTarget = other;
     if (other) {
-        chr->w1C4 = other->w19C;
+        chr->bindTargetId = other->eventCharId;
     } else {
-        chr->w1C4 = -1;
+        chr->bindTargetId = -1;
     }
-    chr->w1AC = v;
-    p = chr->v1B0;
+    chr->bindElement = v;
+    p = chr->bindOffset;
     p[0] = p[1] = p[2] = 0.0f;
-    chr->v1B0[3] = 1.0f;
+    chr->bindOffset[3] = 1.0f;
 }
 
 void Ch_BindToElemDirectOfs(Chr *chr, Chr *other, s32 v, float x, float y, float z)
 {
-    chr->p1A8 = other;
+    chr->bindTarget = other;
     if (other) {
-        chr->w1C4 = other->w19C;
+        chr->bindTargetId = other->eventCharId;
     } else {
-        chr->w1C4 = -1;
+        chr->bindTargetId = -1;
     }
-    chr->w1AC = v;
-    chr->v1B0[0] = x * 100.0f * chr->param->f38;
-    chr->v1B0[1] = y * 100.0f * chr->param->f38;
-    chr->v1B0[2] = z * 100.0f * chr->param->f38;
-    chr->v1B0[3] = 1.0f;
+    chr->bindElement = v;
+    chr->bindOffset[0] = x * 100.0f * chr->param->f38;
+    chr->bindOffset[1] = y * 100.0f * chr->param->f38;
+    chr->bindOffset[2] = z * 100.0f * chr->param->f38;
+    chr->bindOffset[3] = 1.0f;
 }
 
 void Ch_BindSetScale(Chr *chr, float v)
 {
-    chr->f1C0 = v;
+    chr->bindScale = v;
 }
 
 void Ch_BindToElem(Chr *chr, Chr *target, s32 v)
 {
-    chr->p1A8 = target;
+    chr->bindTarget = target;
     if (target) {
-        chr->w1C4 = target->w19C;
-        Ch_ElemGetAttr(target, v, &chr->w1AC, chr->v1B0);
+        chr->bindTargetId = target->eventCharId;
+        Ch_ElemGetAttr(target, v, &chr->bindElement, chr->bindOffset);
     } else {
-        chr->w1C4 = -1;
+        chr->bindTargetId = -1;
     }
 }
 

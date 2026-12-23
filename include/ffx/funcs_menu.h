@@ -107,14 +107,14 @@ void TODrawScrollBar(int x, int y, int w, int h, int pos, int page, int total);
 void TOMoveEntry(int i, int x, int y, int v);
 void TOClearEntry(int i);
 void TOMkpWindowEntryBar(int i);
-int _TONopMessage(MenuCmd *window);
-int _TOShiftUpMessageRestart(MenuCmd *win);
-int _TOClearMessageWaitNormal(MenuCmd *win);
-int TOFirstInitMessageNormal(MenuCmd *win);
+int _TONopMessage(TOMsgWindow *window);
+int _TOShiftUpMessageRestart(TOMsgWindow *win);
+int _TOClearMessageWaitNormal(TOMsgWindow *win);
+int TOFirstInitMessageNormal(TOMsgWindow *win);
 int _TODrawMessageNoWaitNormal(void);
-void TOAlignMessageCenter(MenuCmd *win, u8 *text, TextItem *out);
-void TOAlignMessageLeft(MenuCmd *win, int unused, TextItem *out);
-void TOAlignMessageRight(MenuCmd *win, u8 *text, TextItem *out);
+void TOAlignMessageCenter(TOMsgWindow *win, u8 *text, TextItem *out);
+void TOAlignMessageLeft(TOMsgWindow *win, int unused, TextItem *out);
+void TOAlignMessageRight(TOMsgWindow *win, u8 *text, TextItem *out);
 u8 *TOSkipWords(u8 *s, int n);
 void TOInitMacroCmd(int r);
 u8 *TOGetPageEndAddress(u8 *s);
@@ -133,8 +133,8 @@ int TOGetMessageSizePackedFont2(int font, u8 *text);
 int TOGetEasyMesWHFontL(u8 *text, int *w, int *h);
 void _TOScanSelecterWH(int id, u8 *s, int a2, int a3);
 void MacroDic_Load(void);
-void TODrawChangeMacro2(MenuCmd *m, u8 *s, TextItem *item);
-void TODrawMovieChangeMacro2(MenuCmd *m, u8 *s, TextItem *item);
+void TODrawChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item);
+void TODrawMovieChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item);
 int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg);
 int TOGetLineFeedHeight(void);
 u8 *TOStdGetItemName(int id);
@@ -338,7 +338,7 @@ u8 *TOMenuGetNameHelp(int id);
 u8 *TOMenuGetStatusHelp(int id);
 u8 *TOMenuGetSummonHelp(int id);
 u8 *TOMenuGetArmsHelp(int id);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
+/* As in the C definitions. Widths stay `int`: narrow parameters change the code of the callers. */
 EvGameState *AtelSetCurrentCtrl(EvGameState *ctrl);
 EvGameState *AtelChangeCurrentCtrl(int a);
 int AtelRegistSignalWithoutSameTag(int a, int b, int c, int d, int e);
@@ -776,7 +776,7 @@ void TkMenuAbmInit(void);
 void TOMenuTermAbilityMap2(void);
 int MenuItem_CompareEntries(u32 *base, int i, int j);
 void MenuItem_SwapEntries(u32 *base, int i, int j);
-int Menu_FindFlagged(SysEntry *tbl, int i, int end);
+int Menu_FindFlagged(MenuListRow *tbl, int i, int end);
 int Menu_FindByte(u8 *buf, int ch, int start, int end);
 void MenuItem_GearWindowCtrl(Task *o);
 int MenuItem_GearWindowCanClose(Task *window);
@@ -790,7 +790,7 @@ int Cmd_HealAmount(int id, int idx);
 void TkMenuAddHPCapped(int a0, int a1);
 void MenuItem_AddMP(int a0, int a1);
 void MenuItem_TargetWindowRegisterNop(Task *window);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
+/* As in the C definitions. Widths stay `int`: narrow parameters change the code of the callers. */
 void TkMsImportantSet(int a);
 SaveData *TkGetSaveEventAddress(void);
 void TkVU1SyncPath(void);
@@ -852,7 +852,7 @@ void MenuMain_LoadVramBlock(void *a, int b, int c);
 BattleItemData *TkMsGetRomItem(int id, u8 **out);
 int TkMenuGetPlayerFromIndex2(int a);
 int TkMenuGetCurrentPlayerPos(void);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
+/* As in the C definitions. Widths stay `int`: narrow parameters change the code of the callers. */
 int MenuPlayer_DamageClass(int id);
 void TOPlayerListInit(int a);
 void TOSummonListInit(int mode);

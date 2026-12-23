@@ -656,7 +656,7 @@ void MsCommandReturnChrStatusAll(s32 reset)
                 MsSetChrSpecular(id, chr->f44, 0x1E);
                 msSetChrVisibleReq(id, 2, 1);
             }
-            if ((chr->condition.bytes.stone != 0) && (chr->condition.bytes.fA8F == 0) && (D_003172F0.f2117 == 0) && (MsCheckBtlPos(id, chr, chr->f34) != 0))
+            if ((chr->condition.bytes.stone != 0) && (chr->condition.bytes.fA8F == 0) && (D_003172F0.summonExchanged == 0) && (MsCheckBtlPos(id, chr, chr->f34) != 0))
             {
                 MsStoneMove(id, chr);
             }

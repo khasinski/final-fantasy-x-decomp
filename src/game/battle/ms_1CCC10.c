@@ -84,7 +84,7 @@ int MsEffectRead(int chr_id, int eff_id)
     chr = MsGetChr(chr_id);
     if (D_00662618 == 0 && chr->effectState == 0) {
         D_003172F0.f201C = eff_id;
-        D_003172F0.f2018 = eff_id;
+        D_003172F0.lastMagic2 = eff_id;
         if (MsStoneEffectCheck() != 0) {
             chr->effectState = 0xE;
         } else {
@@ -102,11 +102,11 @@ int MsEffectRead(int chr_id, int eff_id)
             chr->effectState = 1;
             idx = MsEffectFileNumber(eff_id, -1);
             sz = GetCD()->f14(idx);
-            if (D_003172F0.f30 != 0 || sz <= 0) {
+            if (D_003172F0.noEffectLoad != 0 || sz <= 0) {
                 chr->readPending = 0;
                 chr->effectOverlay = 0;
             } else {
-                D_003172F0.f2108 = 1;
+                D_003172F0.effectOverlayBusy = 1;
                 *(BattleEffectOverlay *volatile *)&chr->effectOverlay = (BattleEffectOverlay *)0x01B00000; /* DEBT(ORDER): keep sw before sb */
                 *(volatile s8 *)&chr->readPending = 1;
                 req.key = chr_id;
@@ -209,10 +209,10 @@ void MsEffectStart(void)
         }
         case 3:
             if (c->readPending == 0) {
-                if (MsCheckStartEffect(i, c->fA80) == 0 && D_003172F0.f2106 == 0
+                if (MsCheckStartEffect(i, c->fA80) == 0 && D_003172F0.effectWait == 0
                     && SndIsReadStatus() == 0 && SndGetStreamState() == 0 && MsSystemMessageCheck() == 0
                     && D_003172F0.f4C == 0) {
-                    if (D_003172F0.f14 != 0 && D_003172F0.f15 == 1) {
+                    if (D_003172F0.cameraState != 0 && D_003172F0.systemRequestIsVoice == 1) {
                         break;
                     }
                     c->effectState = MsEffectLimitCheck(i, c);
@@ -231,8 +231,8 @@ void MsEffectStart(void)
                 BattleEffectOverlay *fx;
                 c->effectState = 4;
                 D_003172F0.f2111 = i;
-                D_003172F0.f2D = D_003172F0.f2C;
-                D_003172F0.f2C = 0;
+                D_003172F0.f2D = D_003172F0.debugCameraSleepOn;
+                D_003172F0.debugCameraSleepOn = 0;
                 fx = c->effectOverlay;
                 eff_id = MsGetEffID(c->magicEffectSerial, 2, i);
                 c->magicEffectSerial++;
@@ -401,7 +401,7 @@ void MsEffectFree(int id) {
                 g_MsDebugEffectScript = 0;
             }
             if (c->effectOverlay != 0) {
-                g->f2C = g->f2D;
+                g->debugCameraSleepOn = g->f2D;
                 FlushCache(0);
                 {
                     BattleEffectOverlay *fx = c->effectOverlay;
@@ -866,7 +866,7 @@ void MsEventEffectReadDone(CdReadRequest *req) {
 
 int MsEventEffectRead(int a) {
     if (D_00662618 == 0) {
-        D_003172F0.f2018 = a;
+        D_003172F0.lastMagic2 = a;
         if (D_003172F0.f33 != 0) {
             a = 0;
         }

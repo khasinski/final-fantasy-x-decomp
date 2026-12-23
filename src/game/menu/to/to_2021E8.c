@@ -11,7 +11,7 @@
 extern u8 g_TOGlyphInfo[];
 
 int TOGetChangeMacroWidth(int a, u8 *b, int c);
-int _TODrawMovieMessageWaitNamesp(MenuCmd *win);
+int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win);
 
 void *TOGetFFXToAlbhedTblAdrs(void)
 {
@@ -197,7 +197,7 @@ u8 *TOSkipCode(u8 *s)
     return s;
 }
 
-void TOScanDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
+void TOScanDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
 {
     s16 size[2];
 
@@ -234,7 +234,7 @@ void TOScanDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
     }
 }
 
-void TOSetDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
+void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
 {
     s16 size[2];
 
@@ -311,7 +311,7 @@ void TOSetDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
 }
 
 /* DEBT(ORDER): the handlers go through temporaries so all loads come before the stores */
-void TOInitMessageCallBack(MenuCmd *m)
+void TOInitMessageCallBack(TOMsgWindow *m)
 {
     MessageHandler f0 = g_TOMessageCallbackTable[m->x08].fn[0];
     MessageHandler f1 = g_TOMessageCallbackTable[m->x08].fn[1];
@@ -338,12 +338,12 @@ void TOInitMessageCallBack(MenuCmd *m)
     }
 }
 
-int _TONopMessage(MenuCmd *window)
+int _TONopMessage(TOMsgWindow *window)
 {
     return 0;
 }
 
-int _TOShiftUpMessageRestart(MenuCmd *win)
+int _TOShiftUpMessageRestart(TOMsgWindow *win)
 {
     win->box.y0 -= 12;
     win->state = 1;
@@ -351,7 +351,7 @@ int _TOShiftUpMessageRestart(MenuCmd *win)
     return 0;
 }
 
-int _TOInitMessageWaitNormal(MenuCmd *win)
+int _TOInitMessageWaitNormal(TOMsgWindow *win)
 {
     win->x90 = 0;
     win->xA4 = 0;
@@ -391,7 +391,7 @@ static inline s32 clamp_0(s32 x, s32 hi) {
     return x;
 }
 
-s32 TOTextScrollStepLang(MenuCmd *arg0) {
+s32 TOTextScrollStepLang(TOMsgWindow *arg0) {
     arg0->x90 = clamp_0(arg0->x90, arg0->x98);
     if (arg0->x90 >= arg0->x98) {
         arg0->sub = arg0->state = 2;
@@ -406,7 +406,7 @@ s32 TOTextScrollStepLang(MenuCmd *arg0) {
     return 0;
 }
 
-s32 _TOWaitMessageWaitNormal(MenuCmd *m)
+s32 _TOWaitMessageWaitNormal(TOMsgWindow *m)
 {
     m->fn[8] = _TOWaitMessageWaitNormal;
     if (m->w12 == 1) {
@@ -415,14 +415,14 @@ s32 _TOWaitMessageWaitNormal(MenuCmd *m)
     return 0;
 }
 
-s32 _TOCloseMessageWaitNormal(MenuCmd *m)
+s32 _TOCloseMessageWaitNormal(TOMsgWindow *m)
 {
     m->state = 4;
     m->fn[9] = _TOCloseMessageWaitNormal;
     return 0;
 }
 
-int _TOClearMessageWaitNormal(MenuCmd *win)
+int _TOClearMessageWaitNormal(TOMsgWindow *win)
 {
     win->w00 = 0;
     win->state = 0;
@@ -430,7 +430,7 @@ int _TOClearMessageWaitNormal(MenuCmd *win)
     return 0;
 }
 
-int _TODrawMessageWaitNormal(MenuCmd *win)
+int _TODrawMessageWaitNormal(TOMsgWindow *win)
 {
     u8 font_buf[0x20];
     TextItem item;
@@ -510,13 +510,13 @@ int _TODrawMessageWaitNormal(MenuCmd *win)
     return 0;
 }
 
-int TOFirstInitMessageNormal(MenuCmd *win)
+int TOFirstInitMessageNormal(TOMsgWindow *win)
 {
     _TOGetMessageWH(win->id, win->messageStart, &win->w, &win->h, win->h1A, 0x100);
     return 0;
 }
 
-int _TOSetNewPageMessageNormal(MenuCmd *win)
+int _TOSetNewPageMessageNormal(TOMsgWindow *win)
 {
     s16 x;
     s16 y;
@@ -558,7 +558,7 @@ int _TOSetNewPageMessageNormal(MenuCmd *win)
     return 0;
 }
 
-s32 _TOInitMessageNoWaitNormal(MenuCmd *m)
+s32 _TOInitMessageNoWaitNormal(TOMsgWindow *m)
 {
     m->x90 = 0;
     if (TOGetFFXVideoMode()) {
@@ -571,7 +571,7 @@ s32 _TOInitMessageNoWaitNormal(MenuCmd *m)
     return 0;
 }
 
-int _TOOpenMessageNoWaitNormal(MenuCmd *m)
+int _TOOpenMessageNoWaitNormal(TOMsgWindow *m)
 {
     m->state = 2;
     m->x90 = m->x98;
@@ -580,7 +580,7 @@ int _TOOpenMessageNoWaitNormal(MenuCmd *m)
     return 0;
 }
 
-s32 _TOWaitMessageNoWaitNormal(MenuCmd *m)
+s32 _TOWaitMessageNoWaitNormal(TOMsgWindow *m)
 {
     m->sub = 2;
     if (*m->text == 0) {
@@ -590,14 +590,14 @@ s32 _TOWaitMessageNoWaitNormal(MenuCmd *m)
     return 0;
 }
 
-s32 _TOCloseMessageNoWaitNormal(MenuCmd *m)
+s32 _TOCloseMessageNoWaitNormal(TOMsgWindow *m)
 {
     m->state = 4;
     m->fn[9] = _TOCloseMessageNoWaitNormal;
     return 0;
 }
 
-s32 _TOClearMessageNoWaitNormal(MenuCmd *m)
+s32 _TOClearMessageNoWaitNormal(TOMsgWindow *m)
 {
     m->w00 = 0;
     m->state = 0;
@@ -609,7 +609,7 @@ int _TODrawMessageNoWaitNormal(void)
     return 0;
 }
 
-int _TOFirstInitMessageNamesp(MenuCmd *win)
+int _TOFirstInitMessageNamesp(TOMsgWindow *win)
 {
     s16 w = 0;
     s16 h = 0;
@@ -644,7 +644,7 @@ int _TOFirstInitMessageNamesp(MenuCmd *win)
     return 0;
 }
 
-int _TOInitMessageWaitNamesp(MenuCmd *o)
+int _TOInitMessageWaitNamesp(TOMsgWindow *o)
 {
     o->x90 = 0;
     o->xA0 = 0;
@@ -663,7 +663,7 @@ int _TOInitMessageWaitNamesp(MenuCmd *o)
     return 0;
 }
 
-s32 TOTextScrollStep(MenuCmd *m)
+s32 TOTextScrollStep(TOMsgWindow *m)
 {
     m->x90 = (m->x90 > m->x98) ? m->x98 : (m->x90 < 0) ? 0 : m->x90;
     if (m->x90 >= m->x98 && m->xA4 == 0) {
@@ -681,7 +681,7 @@ s32 TOTextScrollStep(MenuCmd *m)
 
 extern TextItem g_TOTextItem;
 
-int _TODrawMessageWaitNamesp(MenuCmd *win)
+int _TODrawMessageWaitNamesp(TOMsgWindow *win)
 {
     u8 pad[0x40];
     u8 albhed_buf[0x10];
@@ -785,7 +785,7 @@ int _TODrawMessageWaitNamesp(MenuCmd *win)
     return 0;
 }
 
-s32 _TOCloseMessageWaitNamesp(MenuCmd *m)
+s32 _TOCloseMessageWaitNamesp(TOMsgWindow *m)
 {
     m->fn[9] = _TOCloseMessageWaitNormal;
     m->color.c[3] -= 0x10;
@@ -793,7 +793,7 @@ s32 _TOCloseMessageWaitNamesp(MenuCmd *m)
     return 0;
 }
 
-int _TODrawMovieMessageWaitNamesp(MenuCmd *win)
+int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
 {
     u8 font_buf[0x20];
     TextItem item;
@@ -897,7 +897,7 @@ int _TODrawMovieMessageWaitNamesp(MenuCmd *win)
     return 0;
 }
 
-int _TOSetNewPageMessageNamesp(MenuCmd *win)
+int _TOSetNewPageMessageNamesp(TOMsgWindow *win)
 {
     s16 w = 0;
     s16 h = 0;
@@ -972,7 +972,7 @@ int _TOSetNewPageMessageNamesp(MenuCmd *win)
     return 0;
 }
 
-void TOAlignMessageCenter(MenuCmd *win, u8 *text, TextItem *out)
+void TOAlignMessageCenter(TOMsgWindow *win, u8 *text, TextItem *out)
 {
     s16 size[2];
 
@@ -980,12 +980,12 @@ void TOAlignMessageCenter(MenuCmd *win, u8 *text, TextItem *out)
     out->box.x0 = win->box.x0 + (win->box.x1 - win->box.x0 - size[0]) / 2;
 }
 
-void TOAlignMessageLeft(MenuCmd *win, int unused, TextItem *out)
+void TOAlignMessageLeft(TOMsgWindow *win, int unused, TextItem *out)
 {
     out->box.x0 = win->box.x0;
 }
 
-void TOAlignMessageRight(MenuCmd *win, u8 *text, TextItem *out)
+void TOAlignMessageRight(TOMsgWindow *win, u8 *text, TextItem *out)
 {
     s16 size[2];
 

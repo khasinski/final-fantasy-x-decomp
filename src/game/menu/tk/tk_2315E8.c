@@ -160,11 +160,11 @@ loop:
             break;
         }
         if (g_MenuKaizouItemWindow->selectionStep != 0) {
-            SysEntry *slot = SYS_TBL;
+            MenuListRow *slot = SYS_TBL;
             u8 *mes;
 
             slot += g_MenuKaizouItemWindow->selection;
-            EE_PROTO(int (*)(int, int, int), TkMn2SetMacroParam)(1, 0x35, slot->h0);
+            EE_PROTO(int (*)(int, int, int), TkMn2SetMacroParam)(1, 0x35, slot->id);
             switch (slot->b2) {
             case 0xB:
                 PLAY_SE(0x80000001);
@@ -248,7 +248,7 @@ loop:
         break;
     }
     case 0xD: {
-        SysEntry *slot = SYS_TBL;
+        MenuListRow *slot = SYS_TBL;
         BattleUpgrade *tbl;
         SaveEquipment *w;
         u8 *mes;
@@ -257,7 +257,7 @@ loop:
         tbl = &TkMn2GetKaizou()[slot->b3];
         w = MsGetSaveWeapon(g_MenuKaizouWeaponList[g_MenuKaizouWeaponWindow->selection], &name);
         func_002F072C(g_TkMenuKaizouNameBufA, (char *)name);
-        MenuKaizou_AddAbility(w, slot->h0);
+        MenuKaizou_AddAbility(w, slot->id);
         MsSetWeaponName(w);
         MsSaveItemUse(tbl->materialId, -tbl->amount);
         func_002EF240(g_TkMenuKaizouSndMsg);
@@ -457,7 +457,7 @@ void MenuKaizou_ListWindowCtrl(Task *o) {
 
 int MenuKaizou_ItemUsable(Task *window, int idx, int action)
 {
-    SysEntry *e = SYS_TBL;
+    MenuListRow *e = SYS_TBL;
 
     e += idx;
     return e->b3 != 0xFF;
@@ -478,7 +478,7 @@ void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page)
         y -= task->transition / 128;
     }
     if (index >= 0 && index < (u16)task->itemCount) {
-        SysEntry *entry = SYS_TBL;
+        MenuListRow *entry = SYS_TBL;
 
         entry += index;
         TkMn2DrawShapeByKind(x, y, 0x10);
@@ -495,7 +495,7 @@ void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page)
                     __asm__("");
                 }
             }
-            TkMenuDrawMenuAbility(entry->h0, x, y, mode);
+            TkMenuDrawMenuAbility(entry->id, x, y, mode);
         }
     }
 }

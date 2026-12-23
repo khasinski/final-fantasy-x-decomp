@@ -962,7 +962,7 @@ void TkMenuDrawAll(void)
         entry++;
     } while (index < 0x19);
     if (g_TkMenuMainSaTask != 0) {
-        (*(void (**)(void))g_TkMenuMainSaTask)();
+        g_TkMenuMainSaTask->enter.fn();
     }
     TkMenuDrawLayer(1);
     TkMenuDrawLayer(2);
@@ -1491,13 +1491,8 @@ extern void TkMn2GetMainPos(void);
 extern int TkCalcImportantListMax(void);
 extern void TkMenuMainLoop(int);
 extern int sa_task_buff_size_get(int);
-extern void *sa_task_init2(int, void *, int);
+extern SaTaskGroup *sa_task_init2(int, SaTaskGroup *, int);
 void yiAssert(int cont, char *file, char *fmt, ...);
-
-typedef struct {
-    void (*enter)(void);
-    void (*leave)(void);
-} TkSaTask;
 
 extern int _tk_g_TkMenuDBuffFrameCount __asm__("D_0069bbf8");
 
@@ -1521,7 +1516,7 @@ void TkMenuStart(int a)
     if (sa_task_buff_size_get(2) > 0x7FFF) {
         yiAssert(1, g_TkMenuSaTaskOverflowMsg, g_TkMenuStartAssertEmptyMsg);
     }
-    g_TkMenuMainSaTask = (SysIf *)sa_task_init2(2, (void *)0x1D46B00, 0);
+    g_TkMenuMainSaTask = sa_task_init2(2, (SaTaskGroup *)0x1D46B00, 0);
     TOPlayerListInit(mode);
     TOSummonListInit(mode);
     Sg_GetDBuffDC(&sp);
@@ -1538,7 +1533,7 @@ void TkMenuStart(int a)
     Sg_SetTkAntiXYB(2, 1, 0x80);
     Sg_SetTkAntiEnable(1);
     if (g_TkMenuMainSaTask != 0) {
-        ((TkSaTask *)g_TkMenuMainSaTask)->leave();
+        g_TkMenuMainSaTask->leave.fn();
     }
     g_TkMenuMainSaTask = 0;
 }

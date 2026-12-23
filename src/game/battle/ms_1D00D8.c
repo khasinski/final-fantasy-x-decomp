@@ -595,7 +595,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
                 ca->participation.bytes.fA8B = 1;
                 ca->f1A = 1;
                 MsSetBtlChrWeight(a, -1);
-                D_003172F0.f2118 = b;
+                D_003172F0.summoner = b;
                 D_003172F0.f2119 = a;
                 ca->battlePosition.formation = cb->battlePosition.formation;
                 ca->battlePosition.kind = 12;
@@ -743,12 +743,12 @@ s32 MsInsertScriptCommand(int id, int a, int h) {
     MsStructClear(&e, 0x48);
     e.actionCount = 1;
     e.actions[0].commandIds[0] = h;
-    e.actions[0].targets = D_003172F0.f2000;
+    e.actions[0].targets = D_003172F0.scriptTargets;
     e.actionIndex = 0;
     e.actions[0].commandIds[1] = 0;
     MsInsertInputCue(id, 0, 0, 0, a, 1);
     MsInsertCommandCue(id, &e, 8, 0, 0, 0, a);
-    return D_003172F0.f2000;
+    return D_003172F0.scriptTargets;
 }
 
 int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
@@ -873,7 +873,7 @@ void MsReturnSummon(s32 reset)
     s32 index;
     u8 id;
 
-    if (D_003172F0.f2118 != 0)
+    if (D_003172F0.summoner != 0)
     {
         for (index = 0; index < 7; index++)
         {
@@ -890,18 +890,18 @@ void MsReturnSummon(s32 reset)
             }
         }
         MsReturnParty();
-        MsExchangePlayer(D_003172F0.f2118);
+        MsExchangePlayer(D_003172F0.summoner);
         MsChangeMonsterDir();
         D_003172F0.ending.bytes.checkPartyPosition = 1;
-        D_003172F0.f2118 = 0;
+        D_003172F0.summoner = 0;
         D_003172F0.f2119 = -1;
     }
 }
 
 void MsReturnParty(void) {
     int i;
-    if (D_003172F0.f2117 != 0) {
-        D_003172F0.f2117 = 0;
+    if (D_003172F0.summonExchanged != 0) {
+        D_003172F0.summonExchanged = 0;
         for (i = 0; i < 7; i++) {
             u8 id = D_003172F0.savedParty[i];
             D_003172F0.activeParty[i] = id;
@@ -953,8 +953,8 @@ void MsFreePlayer(int id) {
     BtlChr *c = MsGetChr(id);
     c->participation.bytes.active = 0;
     MsCleanInputCue(id, 0);
-    if (D_003172F0.f2114 == id) {
-        D_003172F0.f2114 = -1;
+    if (D_003172F0.turnEndActor == id) {
+        D_003172F0.turnEndActor = -1;
     }
     if (c->chr != 0) {
         MsBtlChrFree(id, 7);

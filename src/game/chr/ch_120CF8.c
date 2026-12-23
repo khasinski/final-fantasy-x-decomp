@@ -35,7 +35,7 @@ void Sg_IdSetPtr(GuideSrc *map) {
     }
     for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
         if (chr->active != 0) {
-            chr->u828.s.h82E = -1;
+            chr->u828.s.triangleIndex = -1;
         }
     }
 }
@@ -267,7 +267,7 @@ s32 Sg_IdWalk(Chr *chr, float *pos, s32 idx)
         chr->triangle[2][0] = (float)v[2]->x;
         chr->triangle[2][1] = (float)v[2]->y;
         chr->triangle[2][2] = (float)v[2]->z;
-        chr->u828.s.h82E = idx;
+        chr->u828.s.triangleIndex = idx;
         return 0;
     }
 check_next:
@@ -462,7 +462,7 @@ void Sg_IdSetEffectTable(s32 i, int vArg)
 
 int Ch_IdGetEffectTable(Chr *chr)
 {
-    if (chr->b192 == 2) {
+    if (chr->motionType == 2) {
         return (((int)(chr->flags.raw >> 29) & 1) == 0) ? 9 : 8;
     }
     return g_SgIdEffectTables[Ch_IdGetEffect(chr) + g_SgIdEffectTableIndex * 4];
@@ -497,7 +497,7 @@ void Sg_IdChrMove(Chr *chr)
         chr->normal[0] = 0.0f;
         chr->normal[1] = -1.0f;
         chr->normal[2] = 0.0f;
-        chr->f178 = 0.0f;
+        chr->groundY = 0.0f;
         return;
     }
     scale = g_SgIdScale;
@@ -517,12 +517,12 @@ void Sg_IdChrMove(Chr *chr)
     }
     if (Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0) {
         flag = 1;
-        chr->u828.s.h82E = -1;
+        chr->u828.s.triangleIndex = -1;
     }
-    if (chr->u828.s.h82E == -1) {
-        chr->u828.s.h82E = Sg_IdFindTriangle(pos);
+    if (chr->u828.s.triangleIndex == -1) {
+        chr->u828.s.triangleIndex = Sg_IdFindTriangle(pos);
     }
-    saved_idx = chr->u828.s.h82E;
+    saved_idx = chr->u828.s.triangleIndex;
     pos[0] += chr->displacement[0] * scale;
     pos[1] = 0.0f;
     pos[2] += chr->displacement[2] * scale;
@@ -542,26 +542,26 @@ void Sg_IdChrMove(Chr *chr)
                 return;
             }
             g_SgIdWalkDepth = 0;
-            if (Sg_IdWalk(chr, pos, chr->u828.s.h82E) == 0) {
+            if (Sg_IdWalk(chr, pos, chr->u828.s.triangleIndex) == 0) {
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             if (Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0) {
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            if (chr->u828.s.h82E != -1) {
+            if (chr->u828.s.triangleIndex != -1) {
                 Sg_IdSlideEdge(chr->mapPosition, pos);
             }
-            chr->u828.s.h82E = saved_idx;
+            chr->u828.s.triangleIndex = saved_idx;
         }
     }
 done:
-    if (chr->u828.s.h82E != -1 && g_SgIdTriangles != 0) {
-        chr->surface = g_SgIdTriangles[chr->u828.s.h82E].surface;
+    if (chr->u828.s.triangleIndex != -1 && g_SgIdTriangles != 0) {
+        chr->surface = g_SgIdTriangles[chr->u828.s.triangleIndex].surface;
     } else {
         chr->surface = 0xFFFE0000;
     }
-    Sg_IdGetNormal(chr->normal, chr->u828.s.h82E);
-    chr->f178 = Sg_IdGetHeight(pos, chr->u828.s.h82E) / scale;
+    Sg_IdGetNormal(chr->normal, chr->u828.s.triangleIndex);
+    chr->groundY = Sg_IdGetHeight(pos, chr->u828.s.triangleIndex) / scale;
     chr->position.value.x = pos[0] / scale;
     chr->position.value.z = pos[2] / scale;
 }
@@ -584,9 +584,9 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
     float diff[4];
     register float p1 __asm__("$f12"); /* DEBT(REG): normalize both collision weights against the maximum in f12 */
 
-    if (b->f50C < 0.0f) {
+    if (b->weight < 0.0f) {
         w0 = 0.0f;
-        if (a->f50C < 0.0f) {
+        if (a->weight < 0.0f) {
             w0 = Sg_VectorGetLengthXZ(&a->previousPosition.value.x, &a->position.value.x);
             mode = 1;
             w1 = Sg_VectorGetLengthXZ(&b->previousPosition.value.x, &b->position.value.x);
@@ -598,11 +598,11 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
             w1 /= p1;
         }
     } else {
-        if (a->f50C < 0.0f) {
+        if (a->weight < 0.0f) {
             w1 = 0.0f;
         } else {
-            w0 = a->f50C;
-            w1 = b->f50C;
+            w0 = a->weight;
+            w1 = b->weight;
             if (w0 == 0.0f && w1 == 0.0f) {
                 w1 = 1.0f;
                 w0 = 1.0f;
@@ -693,7 +693,7 @@ void Sg_ChrMovePushApart(void)
     s32 j;
 
     for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
-        if (c->active != 0 && (c->b18C == 0 || c->b18D != 0)) {
+        if (c->active != 0 && (c->hideFlags == 0 || c->hideCalc != 0)) {
             c->flags.raw &= ~0x4000ULL;
         }
     }
@@ -701,7 +701,7 @@ void Sg_ChrMovePushApart(void)
     do {
         g_SgPushChrCount = 0;
         for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
-            if (c->active != 0 && (c->b18C == 0 || c->b18D != 0)) {
+            if (c->active != 0 && (c->hideFlags == 0 || c->hideCalc != 0)) {
                 if (c->flags.collision.b8 == 0) {
                     g_SgPushChrs[g_SgPushChrCount++] = c;
                 }
@@ -717,11 +717,11 @@ void Sg_ChrMovePushApart(void)
                     float *v = c->displacement;
                     v[0] = v[1] = v[2] = 0.0f;
                 }
-                c->collisionRadius = c->f4F0 * ((c->f60 + c->f68) * 0.5f);
-                if (c->f528 != 0.0f) {
-                    c->collisionTop = c->position.value.y - c->f528;
+                c->collisionRadius = c->thickness * ((c->scaleX + c->scaleZ) * 0.5f);
+                if (c->hitHeight != 0.0f) {
+                    c->collisionTop = c->position.value.y - c->hitHeight;
                 } else {
-                    c->collisionTop = c->v6B0.value.y;
+                    c->collisionTop = c->top.value.y;
                 }
             }
         }
@@ -740,7 +740,7 @@ void Sg_ChrMovePushApart(void)
                     continue;
                 }
                 if (c->flags.collision.b30 != 0 && b->flags.collision.b30 != 0) {
-                    if (c->collisionTop > b->v6A0.value.y || c->v6A0.value.y < b->collisionTop) {
+                    if (c->collisionTop > b->bottom.value.y || c->bottom.value.y < b->collisionTop) {
                         continue;
                     }
                 }
@@ -750,10 +750,10 @@ void Sg_ChrMovePushApart(void)
                     continue;
                 }
                 moved += Sg_ChrPushApart(c, b, rsum, dist);
-                if (c->flags.collision.b9 != 0 && c->f160 != 0.0f) {
+                if (c->flags.collision.b9 != 0 && c->speed != 0.0f) {
                     b->flags.raw |= 0x4000;
                 }
-                if (b->flags.collision.b9 != 0 && b->f160 != 0.0f) {
+                if (b->flags.collision.b9 != 0 && b->speed != 0.0f) {
                     c->flags.raw |= 0x4000;
                 }
             }
@@ -761,7 +761,7 @@ void Sg_ChrMovePushApart(void)
         iter++;
     } while (moved != 0 && iter < 2);
     for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
-        if (c->active != 0 && (c->b18C == 0 || c->b18D != 0)) {
+        if (c->active != 0 && (c->hideFlags == 0 || c->hideCalc != 0)) {
             if ((c->flags.raw & 0xC000) == 0x4000) {
                 AtelEventSystemRequestByChar(c, 2);
             }

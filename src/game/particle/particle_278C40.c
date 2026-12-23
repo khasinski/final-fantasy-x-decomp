@@ -314,7 +314,7 @@ typedef struct TextureMotionWork {
 void pppDrawMdlCameraLoopInit(const TextureMotionKey *s, TextureMotionWork *d)
 {
     OmdH *shape;
-    W3ImgPair *h;
+    RcbgTrxTex *h;
 
     shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[s->motion.resIdx].shape);
     d->uv.u = s->motion.delta.u;
@@ -381,7 +381,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
         if (k->animate != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->frameDelay) {
-                W3ImgPair *anim = Yn_FpTrxTexGet(k->animId);
+                RcbgTrxTex *anim = Yn_FpTrxTexGet(k->animId);
                 if (anim != 0) {
                     w->animation.elapsed = 0;
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);

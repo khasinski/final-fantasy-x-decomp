@@ -178,11 +178,11 @@ void rcbgFPm097Delete(void *p) {
     _rcFree(p);
 }
 
-void rcbgFPm097Proc000(W3Item *arg0);
-void rcbgFPm097Init(W3Item *o) {
+void rcbgFPm097Proc000(RcbgObject *arg0);
+void rcbgFPm097Init(RcbgObject *o) {
     func_002EF0D0(o, 0, 0x40);
     o->id = 0x20008;
-    o->dtor = (void (*)(W3Item *))rcbgFPm097Delete;
+    o->dtor = (void (*)(RcbgObject *))rcbgFPm097Delete;
     o->update = rcbgFPm097Proc000;
     o->draw = 0;
 }
@@ -194,9 +194,9 @@ void rcbgFPm097Fini(void *p)
 extern FieldParticleEntry g_RcbgFPm097List[9];
 struct FPm097;
 void rcbgFPm097Proc001(struct FPm097 *o);
-void rcbgFPm097Proc000(W3Item *arg0) {
+void rcbgFPm097Proc000(RcbgObject *arg0) {
     if (rcbgFPmStartList(g_RcbgFPm097List, 9) != 0) {
-        arg0->update = (void (*)(W3Item *))rcbgFPm097Proc001;
+        arg0->update = (void (*)(RcbgObject *))rcbgFPm097Proc001;
     }
 }
 
@@ -406,11 +406,11 @@ void rcbgFPmRestart(int id, Chr *chr, int bone)
     }
 }
 
-void rcbgFPm173Init(W3Item *o) {
+void rcbgFPm173Init(RcbgObject *o) {
     func_002EF0D0(o, 0, 0x28);
     o->id = 0x20008;
-    o->dtor = (void (*)(W3Item *))rcbgFPm173Delete;
-    o->update = (void (*)(W3Item *))rcbgFPm173Proc;
+    o->dtor = (void (*)(RcbgObject *))rcbgFPm173Delete;
+    o->update = (void (*)(RcbgObject *))rcbgFPm173Proc;
     o->draw = 0;
 }
 
@@ -537,11 +537,11 @@ void rcbgFPm565Delete(void *p) {
     _rcFree(p);
 }
 
-void rcbgFPm565Proc000(W3Item *arg0);
-void rcbgFPm565Init(W3Item *o) {
+void rcbgFPm565Proc000(RcbgObject *arg0);
+void rcbgFPm565Init(RcbgObject *o) {
     func_002EF0D0(o, 0, 0x10);
     o->id = 0x20008;
-    o->dtor = (void (*)(W3Item *))rcbgFPm565Delete;
+    o->dtor = (void (*)(RcbgObject *))rcbgFPm565Delete;
     o->update = rcbgFPm565Proc000;
     o->draw = 0;
 }
@@ -552,9 +552,9 @@ void rcbgFPm565Fini(void *p)
 
 extern FieldParticleEntry g_RcbgFPm565List[3];
 void rcbgFPm565Proc001(void);
-void rcbgFPm565Proc000(W3Item *arg0) {
+void rcbgFPm565Proc000(RcbgObject *arg0) {
     if (rcbgFPmStartList(g_RcbgFPm565List, 3) != 0) {
-        arg0->update = (void (*)(W3Item *))rcbgFPm565Proc001;
+        arg0->update = (void (*)(RcbgObject *))rcbgFPm565Proc001;
     }
 }
 

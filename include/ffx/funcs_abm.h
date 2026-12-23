@@ -273,7 +273,6 @@ void pppDrawSpriteCon(ScriptWork *base, T6_PrEnt *ctx);
 void pppDrawSpriteDes(void);
 void pppDrawMdlCameraCon(ScriptWork *base, T6_PrEnt *ctx);
 void pppDrawMdlCameraDes(void);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
 SysVt *GetCD(void);
 int cd_file_sector(int index);
 void cd_decode_data(CdReadRequest *rec);
@@ -285,7 +284,7 @@ int MsSetCountryName(char *s);
 void MsInitChrAbilityMap(void);
 void *TOAddPktCommandIconName(void *list, int id, int x, int y, int d); /* returns the display-list cursor */
 void *TOAdpMenuIconItemAbmap(void *list, int id, int x, int y, int d); /* returns the display-list cursor */
-SysIf *MenuMain_GetTask(void);
+struct SaTaskGroup *MenuMain_GetTask(void);
 int TkMenuGetImportantCounter(void);
 int Sqs_CallRpc(int a, int b);
 int sceSifSetDma(SifDmaTransfer *dma, int count);

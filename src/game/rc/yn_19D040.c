@@ -8,7 +8,7 @@
 
 sptr Yn_PSimGetHandle_Inner(int a)
 {
-    W3Obj *obj = rcbgFpGetWork(a + 0x5B, 6, 2);
+    YnSeaWork *obj = rcbgFpGetWork(a + 0x5B, 6, 2);
 
     return obj->w00;
 }
@@ -36,14 +36,14 @@ void func_0019D0B0(void) {
 void func_0019D0B8(void) {
 }
 
-W3Obj *Yn_SeaGetWork(void)
+YnSeaWork *Yn_SeaGetWork(void)
 {
     return rcbgFpGetWork(0x5A, 6, 2);
 }
 
 void Yn_SeaSetAng(float *a)
 {
-    W3Obj *obj;
+    YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
@@ -53,7 +53,7 @@ void Yn_SeaSetAng(float *a)
 
 float *Yn_SeaGetAng(void)
 {
-    W3Obj *obj;
+    YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
@@ -64,7 +64,7 @@ float *Yn_SeaGetAng(void)
 
 void Yn_SeaSetPos(float *a)
 {
-    W3Obj *obj;
+    YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
@@ -74,7 +74,7 @@ void Yn_SeaSetPos(float *a)
 
 float *Yn_SeaGetPos(void)
 {
-    W3Obj *obj;
+    YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
@@ -100,7 +100,7 @@ struct W3Whole *Yn_SeaGetMatrix(void)
 
 void Yn_SeaSetUvSpd(float x, float y)
 {
-    W3Obj *obj;
+    YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
@@ -112,7 +112,7 @@ void Yn_SeaSetUvSpd(float x, float y)
 
 float *Yn_SeaGetUvSpd(void)
 {
-    W3Obj *obj;
+    YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
@@ -123,7 +123,7 @@ float *Yn_SeaGetUvSpd(void)
 
 void func_0019D258(void)
 {
-    W3Obj *obj;
+    YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
@@ -133,7 +133,7 @@ void func_0019D258(void)
 
 void func_0019D288(void)
 {
-    W3Obj *obj;
+    YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
@@ -180,13 +180,13 @@ void Yn_FPm173End(void)
 void Yn_BattleBegin(void)
 {
     if (g_pMainWork != 0) {
-        rcbgGuideBattleBegin(g_pMainWork->sub);
+        rcbgGuideBattleBegin(g_pMainWork->guide);
     }
 }
 
 void Yn_Dummy(void)
 {
     if (g_pMainWork != 0) {
-        rcbgGuideBattleEnd(g_pMainWork->sub);
+        rcbgGuideBattleEnd(g_pMainWork->guide);
     }
 }

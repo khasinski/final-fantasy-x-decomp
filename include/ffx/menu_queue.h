@@ -50,7 +50,7 @@ typedef struct ReqQueue {
 extern ReqQueue D_00692C00;
 extern ReqQueue D_00692C20;
 
-extern MenuCmd *D_00668740[];
+extern TOMsgWindow *D_00668740[];
 extern MenuSlot *g_TOWindows[];
 
 extern s8 g_BtlDoublecastActions;
@@ -200,8 +200,8 @@ extern sptr g_TOPktBuffKickLimit;
 
 s32 TOGetWordCount(s32 id, u8 *text);
 int TOGetWordCountLimit(int id, u8 *text, int limit);
-s32 TOTextScrollStepLang(MenuCmd *win);
-s32 _TOCloseMessageWaitNormal(MenuCmd *m);
+s32 TOTextScrollStepLang(TOMsgWindow *win);
+s32 _TOCloseMessageWaitNormal(TOMsgWindow *m);
 
 void *TOAdpSetEnvScreenScissor(void *list);
 

@@ -77,14 +77,14 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
         y -= t->transition / 128;
     }
     if (i >= 0 && i < (u16)t->itemCount) {
-        SysEntry *e = SYS_TBL;
+        MenuListRow *e = SYS_TBL;
 
         e += i;
         TkMn2DrawShapeByKind(x, y, 0);
         TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
-        if (e->h0 != 0) {
-            MsGetSaveWeapon(e->h0, &buf);
-            TkMn2DrawMenuWeapon(e->h0, x, y, 0);
+        if (e->id != 0) {
+            MsGetSaveWeapon(e->id, &buf);
+            TkMn2DrawMenuWeapon(e->id, x, y, 0);
         }
     }
 }
@@ -178,11 +178,11 @@ s32 MenuEquip_IsArmorMode(void)
 
 void MenuEquip_PickItem(void)
 {
-    SysEntry *e = SYS_TBL;
+    MenuListRow *e = SYS_TBL;
 
     e += g_TkMenuEquipWeaponWindow->selection;
-    if (e->h0 != 0) {
-        g_TkMenuEquipAbilityGear = e->h0;
+    if (e->id != 0) {
+        g_TkMenuEquipAbilityGear = e->id;
     } else {
         g_TkMenuEquipAbilityGear = 0xFF;
     }
@@ -496,7 +496,7 @@ again:
         u8 *s_yes;
         u8 *s_no;
         u8 *s_msg;
-        SysEntry *e;
+        MenuListRow *e;
 
         switch (g_TkMenuEquipIsArmor) {
         case 0:
@@ -509,7 +509,7 @@ again:
         type = MenuEquip_IsArmorMode();
         e = SYS_TBL;
         e += g_TkMenuEquipWeaponWindow->results[0];
-        item = (e->h0 != 0) ? e->h0 : 0xFF;
+        item = (e->id != 0) ? e->id : 0xFF;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
         func_002EF240(g_TkMenuEquipKeepHpFmt, g_TkMenuEquipKeptHP[chr]);
@@ -577,10 +577,10 @@ again:
     case 23: {
         int chr = TkMenuGetCurrentPlayer();
         int type = MenuEquip_IsArmorMode();
-        SysEntry *e = SYS_TBL;
+        MenuListRow *e = SYS_TBL;
         int item;
         e += g_TkMenuEquipWeaponWindow->results[0];
-        item = (e->h0 != 0) ? e->h0 : 0xFF;
+        item = (e->id != 0) ? e->id : 0xFF;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
         g_TkMenuEquipKeptHP[chr] = TkMenuGetHP(chr);

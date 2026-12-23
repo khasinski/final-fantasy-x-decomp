@@ -378,12 +378,6 @@ typedef struct GlobalWork {
     u8 visibleCells[ABM_GRID_ROWS * ABM_GRID_COLS];
 } GlobalWork;
 
-/* DEBT(NAME): guess, system interface table returned by MenuMain_GetTask */
-typedef struct SysIf {
-    u8 pad[8];
-    void (*fn)(void (*cb)(void), int a, int b);
-} SysIf;
-
 /* Each class definition ends in n property descriptors. Each live object
  * stores its current event pointers at the byte offset specified by eventTableOffset. */
 typedef struct T6_PrCls T6_PrCls;

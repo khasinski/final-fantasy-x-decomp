@@ -443,7 +443,6 @@ typedef struct Task {
 #define MENU_RAW(window) (&(window)->data.raw)
 #define MENU_CHILD(window) (&(window)->data.child)
 
-/* DEBT(TYPE): record whose word at 0x08 is a flag (MenuConfig_SetEnglish/MenuConfig_GetEnglish); probably the same family as Task */
 /* Eleven configuration records at 0x325D60, spaced 0x30 bytes apart. */
 typedef struct MenuConfigItem {
     s32 x00;
@@ -469,8 +468,18 @@ typedef struct FlagRec {
     s32 x14;
 } FlagRec;
 
-/* 4-byte table entry (DEBT(NAME): name guessed) */
-typedef struct SysEntry { u16 h0; u8 b2; u8 b3; } SysEntry;
+/* Position read by TkMn2SeqGetPos. */
+typedef struct MenuPos {
+    s16 x;
+    s16 y;
+} MenuPos;
+
+/* One row of the list that TkMn2BuildItemList and the menus fill at 0x1D57300, g_TkMn2ListMax rows are in use. */
+typedef struct MenuListRow {
+    u16 id; /* item, command, equipment or ability */
+    u8 b2;  /* DEBT(NAME): state of the row, but the number of items in the item list */
+    u8 b3;  /* DEBT(NAME): 1 if the row can be chosen, but the index in the upgrade table (0xFF none) in the upgrade lists */
+} MenuListRow;
 
 /* The live and saved timer records each span 0x38 bytes. */
 typedef struct SgTimer {

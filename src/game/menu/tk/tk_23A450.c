@@ -375,7 +375,7 @@ int MenuShop_SellWindowCanClose(Task *window) { return 1; }
 
 Task *MenuShop_OpenSellWindow(Task *src)
 {
-    SysEntry *e = SYS_TBL;
+    MenuListRow *e = SYS_TBL;
     Task *t;
 
     e = &e[src->selection];
@@ -388,9 +388,9 @@ Task *MenuShop_OpenSellWindow(Task *src)
     t->update = MenuShop_SellWindowCtrl;
     t->draw = MenuShop_DrawSellPanel;
     t->canClose = MenuShop_SellWindowCanClose;
-    MENU_SHOP(t)->item = e->h0;
-    MENU_SHOP(t)->price = MenuShop_SellPrice(e->h0);
-    MENU_SHOP(t)->owned = MsGetSaveItemNum(e->h0);
+    MENU_SHOP(t)->item = e->id;
+    MENU_SHOP(t)->price = MenuShop_SellPrice(e->id);
+    MENU_SHOP(t)->owned = MsGetSaveItemNum(e->id);
     MENU_SHOP(t)->gil = MsGetGIL();
     t->selection = 1;
     g_TkMenuIShopSellWindow = t;
@@ -576,7 +576,7 @@ void MenuIShop_SellWindowCtrl(Task *a)
 void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
 {
     U3Box box; /* DEBT(PADDING): preserve the unused plate slot in the shop row stack frame. */
-    SysEntry *e = SYS_TBL;
+    MenuListRow *e = SYS_TBL;
 
     if (b == 0) {
         y -= t->transition / 128;
@@ -586,8 +586,8 @@ void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
         TkMn2DrawShapeByKind(x, y, 10);
         TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (e->b3 != 0) {
-            TkMn2DrawValueMR(x + 0xD3, y + 6, MsGetSaveItemNum(e->h0), 0);
-            TkMn2DrawMenuItem(e->h0, x, y, 0);
+            TkMn2DrawValueMR(x + 0xD3, y + 6, MsGetSaveItemNum(e->id), 0);
+            TkMn2DrawMenuItem(e->id, x, y, 0);
         }
         TkMn2DrawKickSyncPacket2();
     }
@@ -657,7 +657,7 @@ int MenuIShop_SellWindowCanClose(Task *window) { return 1; }
 
 int MenuIShop_UsableByte(Task *window, int idx, int action)
 {
-    SysEntry *e = SYS_TBL;
+    MenuListRow *e = SYS_TBL;
 
     e += idx;
     return e->b3;

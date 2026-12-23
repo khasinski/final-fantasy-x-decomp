@@ -52,7 +52,7 @@ void MsBattleProcess(void)
     MsBtlReadManage();
     dbg = _d_00576479;
     if (dbg == 1) {
-        MsDebugCameraSleep((s8)D_003172F0.f2C);
+        MsDebugCameraSleep((s8)D_003172F0.debugCameraSleepOn);
     }
     if (MsBattleGetStatus() != 0) {
         if (TODebugGetPadPrintFlag() != 0) {
@@ -61,12 +61,12 @@ void MsBattleProcess(void)
         pad = TkGetControlerHist(0, 0, 0);
         D_003172F0.padButtons = pad;
         D_003172F0.f2131 = MsSEP3Dprocess();
-        D_003172F0.f2030++;
+        D_003172F0.framesSinceAction++;
         D_003172F0.hasPreviewCommand = 0;
         D_003172F0.f2010 = 0;
         D_003172F0.w2014 = 0;
-        if (D_003172F0.f2100 != 0) {
-            D_003172F0.f2100--;
+        if (D_003172F0.pauseCount != 0) {
+            D_003172F0.pauseCount--;
         }
         if (D_003172F0.f2101 > 0) {
             D_003172F0.f2101--;
@@ -146,8 +146,8 @@ void MsBattleProcess(void)
                 MsSetSaveData();
             }
             MsBattleFree();
-            AtelBattleEndCallback(D_003172F0.f104, ((D_003172F0.currentField->id) << 16) | D_003172F0.currentMember->sceneId, D_003172F0.f1984, D_003172F0.battleResult);
-            D_003172F0.f104 = 0;
+            AtelBattleEndCallback(D_003172F0.startedByScript, ((D_003172F0.currentField->id) << 16) | D_003172F0.currentMember->sceneId, D_003172F0.f1984, D_003172F0.battleResult);
+            D_003172F0.startedByScript = 0;
         }
         D_003172F0.previousPadButtons = D_003172F0.padButtons;
     } else {
@@ -155,7 +155,7 @@ void MsBattleProcess(void)
             TOAllClearMessageWindow();
             MsBattleLabelExe(func_204B198(), 0, 0);
         }
-        if (D_003172F0.f12 != 0) {
+        if (D_003172F0.encountRequest != 0) {
             MsBattleExe(0, (s16)D_003172F0.h1986, D_003172F0.f1988, D_003172F0.f1989);
         }
     }
@@ -163,7 +163,7 @@ void MsBattleProcess(void)
 }
 
 s32 MsBattleCanProgress(void) {
-    if ((D_003172F0.f2100 != 0) || (D_003172F0.f211A != 0) || (D_003172F0.f2114 >= 0) || (D_003172F0.messages.count != 0) || (D_003172F0.f14 != 0)) {
+    if ((D_003172F0.pauseCount != 0) || (D_003172F0.f211A != 0) || (D_003172F0.turnEndActor >= 0) || (D_003172F0.messages.count != 0) || (D_003172F0.cameraState != 0)) {
         return 0;
     }
     if (D_003172F0.pendingOverdriveUnlocks != 0) {
@@ -174,7 +174,7 @@ s32 MsBattleCanProgress(void) {
 
 int MsCheckSoftResetOk(void) {
     int r = 0;
-    if (MsBtlReadCueLevel() == 0 && MsSEPtransAmount() == 0 && msVoiceCheckStanby(1) == 0 && D_003172F0.battlePhase == 1 && MsEffectCheck() == 0 && D_003172F0.f1754 == 0 && D_003172F0.f2106 == 0) {
+    if (MsBtlReadCueLevel() == 0 && MsSEPtransAmount() == 0 && msVoiceCheckStanby(1) == 0 && D_003172F0.battlePhase == 1 && MsEffectCheck() == 0 && D_003172F0.f1754 == 0 && D_003172F0.effectWait == 0) {
         if (MsStoneEffectCheck() == 0) {
             r = -1;
         }
@@ -235,7 +235,7 @@ void MsSetBtlTarget(int a, int b) {
     GameState *g = &D_003172F0;
     g->f1FF8 = b;
     if (g->f1FFC != b) {
-        if (g->commandQueue.count == 0 || g->f210E != 0) {
+        if (g->commandQueue.count == 0 || g->retargetDuringCommand != 0) {
             MsSetTargetDir(a, b);
             MsSetHeadTarget(a, b);
             MsAtelRequestCamera(0, a, 0x19, 0xFFFF, 1, 1, 0, 0);
@@ -371,8 +371,8 @@ void MsBattleProcess_Status(void)
     case 2:
         if (D_003172F0.commandQueue.count == 0 && D_003172F0.f2105 == 0) {
             int st2 = MsGetEndBattleStatus(0);
-            int f2118 = D_003172F0.f2118;
-            if (f2118 != 0 && D_003172F0.f2141 == 0 && (st2 == 1 || st2 == 3)) {
+            int f2118 = D_003172F0.summoner;
+            if (f2118 != 0 && D_003172F0.noSummonReturn == 0 && (st2 == 1 || st2 == 3)) {
                 BtlChr *c;
                 st = MsCheckMegas(f2118);
                 c = MsGetChr(st);
@@ -408,7 +408,7 @@ void MsBattleProcess_Status(void)
         MsAtelRequestSystemCheckExe(4, 1, 0, 0);
     case 0x18: {
         GameState *g = &D_003172F0;
-        if (g->f14 != 0 || SndIsReadStatus() != 0 || SndGetStreamState() != 0 || SndIsReadShoutVoiceStatus() != 0 || MsSystemMessageCheck() != 0) {
+        if (g->cameraState != 0 || SndIsReadStatus() != 0 || SndGetStreamState() != 0 || SndIsReadShoutVoiceStatus() != 0 || MsSystemMessageCheck() != 0) {
             break;
         }
         TOAllCloseMessageWindow();
@@ -548,7 +548,7 @@ void MsBattleProcess_Status(void)
         MsLimitTypeWinCheck();
         {
             int f24 = D_003172F0.ending.bytes.gameOver;
-            if (f24 != 0 && D_003172F0.f30 == 0) {
+            if (f24 != 0 && D_003172F0.noEffectLoad == 0) {
                 D_003172F0.gameOverPhase = 1;
                 *(s32 *)&D_003172F0.previousPadButtons = -1;
             }
@@ -580,13 +580,13 @@ void MsBattleProcess_Status(void)
             }
         }
         if (D_003172F0.endDelay == 0) {
-            D_003172F0.f2132 = 1;
+            D_003172F0.sep3dOff = 1;
             MsSEP3DfadeOutAll(0xA);
         }
         if (D_003172F0.gameOverPhase != 0) {
             switch (MsEventEffectGetStat()) {
             case 0:
-                if (D_003172F0.f14 == 0 && SndGetStreamState() == 0 && MsStoneEffectCheck() == 0 && MsSystemMessageCheck() == 0) {
+                if (D_003172F0.cameraState == 0 && SndGetStreamState() == 0 && MsStoneEffectCheck() == 0 && MsSystemMessageCheck() == 0) {
                     int id = D_003172F0.gameOverEffect;
                     if (D_003172F0.forceEffectZero != 0) {
                         id = 0;
@@ -613,7 +613,7 @@ void MsBattleProcess_Status(void)
             }
             }
         }
-        if (D_003172F0.endDelay != 0 || D_003172F0.gameOverPhase > 0 || D_003172F0.ending.bytes.waitForEffects != 0 || D_003172F0.f14 != 0 || D_003172F0.pendingOverdriveUnlocks != 0 ||
+        if (D_003172F0.endDelay != 0 || D_003172F0.gameOverPhase > 0 || D_003172F0.ending.bytes.waitForEffects != 0 || D_003172F0.cameraState != 0 || D_003172F0.pendingOverdriveUnlocks != 0 ||
             SndGetStreamState() != 0 || MsSystemMessageCheck() != 0 || MsStoneEffectCheck() != 0) {
             break;
         }
@@ -752,7 +752,7 @@ void MsBattleProcess_ChrDamage(void)
                     }
                     D_003172F0.f2144 = 0;
                 }
-                if (i == D_003172F0.f2114 && ((c->fA80 >> i) & 1) && D_003172F0.f2103 != 0) {
+                if (i == D_003172F0.turnEndActor && ((c->fA80 >> i) & 1) && D_003172F0.f2103 != 0) {
                     continue;
                 }
                 while (MsSetDamage(i, -5, 0x400) != 0) {
@@ -788,9 +788,9 @@ void MsBattleProcess_ChrDamage(void)
         }
         switch ((s8)(c->fAAA - 1)) {
         case 0:
-            D_003172F0.f2140 = 0;
-            MsSetChrPosAfterSummon(D_003172F0.f2119, D_003172F0.f2118, 1);
-            MsSetVoiceCheck(D_003172F0.f2118, 0xC, 1, 0, 0);
+            D_003172F0.chrMotionOutStarted = 0;
+            MsSetChrPosAfterSummon(D_003172F0.f2119, D_003172F0.summoner, 1);
+            MsSetVoiceCheck(D_003172F0.summoner, 0xC, 1, 0, 0);
             break;
         case 1:
             ret_sum = 1;
@@ -819,12 +819,12 @@ void MsBattleProcess_ChrDamage(void)
         D_003172F0.f200C = 0xFF;
         D_003172F0.f2004 = 0;
         D_003172F0.effects.bytes.f213F = 0;
-        D_003172F0.f212A = 0;
-        D_003172F0.f210E = 0;
+        D_003172F0.reflected = 0;
+        D_003172F0.retargetDuringCommand = 0;
         D_003172F0.suppressInputCue = 0;
         D_003172F0.effects.bytes.stoneEnabled = 1;
-        D_003172F0.f197C = 0;
-        D_003172F0.f1980 = 0;
+        D_003172F0.streamStandbyId = 0;
+        D_003172F0.lastMessage = 0;
         MsMagicEffectEnd(i);
         MsCommandReturnChrStatusAll(-1);
         MsBattleSpecialCameraFree();
@@ -851,17 +851,17 @@ void MsBattleProcess_ChrDamage(void)
         EE_PROTO(int (*)(int), Sg_Blur)(0);
         {
             int f1753 = D_003172F0.f1753;
-            if (f1753 != 0 && (MsGetEndBattleStatus(0) == 0 || D_003172F0.commandQueue.inputCount != 0 || ret_sum != 0 || D_003172F0.f2143 != 0)) {
-                D_003172F0.f2030 = 0;
+            if (f1753 != 0 && (MsGetEndBattleStatus(0) == 0 || D_003172F0.commandQueue.inputCount != 0 || ret_sum != 0 || D_003172F0.forceActionEndCamera != 0)) {
+                D_003172F0.framesSinceAction = 0;
                 D_003172F0.f1753 = 0;
-                if (D_003172F0.commandQueue.count == 0 || D_003172F0.f2143 != 0) {
+                if (D_003172F0.commandQueue.count == 0 || D_003172F0.forceActionEndCamera != 0) {
                     MsAtelRequestCamera(0, i, 0x1C, 0xFFFF, 1, 1, 0, 0);
                 } else {
                     D_003172F0.pendingCameraRequest = 1;
                 }
             }
         }
-        D_003172F0.f2143 = 0;
+        D_003172F0.forceActionEndCamera = 0;
     }
 }
 
@@ -922,10 +922,10 @@ void MsBattleProcess_InputCue(void)
             }
             if (c->condition.bytes.death == 0 && MsGetEndBattleStatus(0) == 0) {
                 D_003172F0.commandGil = 0;
-                D_003172F0.f2020 = 0;
+                D_003172F0.voiceStreamId = 0;
                 D_003172F0.f1FFC = 0;
                 D_003172F0.f210F = id;
-                D_003172F0.h2078 = 0;
+                D_003172F0.pendingUseItem = 0;
                 if (D_003172F0.commandQueue.count == 0) {
                     MsAtelRequestCamera(0, id, 0x3E, 0xFFFF, 0, 1, 0, 0);
                 }
@@ -936,7 +936,7 @@ void MsBattleProcess_InputCue(void)
                         MsActionRequest(id, 0xFF, 0xC, 1, 2, 0);
                     }
                 }
-                if (D_003172F0.f14 != 0) {
+                if (D_003172F0.cameraState != 0) {
                     break;
                 }
                 cue->f3 = 1;
@@ -962,7 +962,7 @@ void MsBattleProcess_InputCue(void)
                     need_menu = 0;
                 }
                 if (need_menu != 0) {
-                    if (MsCheckAutoInput(id, c) == 0 || D_003172F0.f2A != 0) {
+                    if (MsCheckAutoInput(id, c) == 0 || D_003172F0.autoOff != 0) {
                         TOSetBtlActiveChr(id);
                     } else {
                         ent.id = id;
@@ -1098,8 +1098,8 @@ int MsCommandCueProcess(void)
                         D_003172F0.effects.bytes.f213F = ret;
                         D_003172F0.f1753 = ret;
                         D_003172F0.f210F = id;
-                        D_003172F0.f2110 = id;
-                        D_003172F0.f2112 = id;
+                        D_003172F0.commandActor = id;
+                        D_003172F0.turnActor = id;
                         D_003172F0.effects.bytes.stoneEnabled = 0;
                         far_cnt = 0;
                         msResetHeadTarget(c);
@@ -1355,25 +1355,25 @@ void MsBattleProcess_DebugStatus(void)
     func_002F0008(buf, g_MsDebugStatusSoundFmt, SndSqsIopSoundSystemStatus(), SndSqsIopSoundErrorStatus(), D_003172F0.f2131);
     TODapsSetPos(0xEC, line++ * 13 + 8);
     TODapsString(buf);
-    func_002F0008(buf, g_MsDebugStatusVsFmt, D_003172F0.f197C, D_003172F0.f1980);
+    func_002F0008(buf, g_MsDebugStatusVsFmt, D_003172F0.streamStandbyId, D_003172F0.lastMessage);
     TODapsSetPos(0x140, line++ * 13 + 8);
     TODapsString(buf);
-    if (D_003172F0.f2117 != 0) {
+    if (D_003172F0.summonExchanged != 0) {
         func_002F0008(buf, g_MsDebugStatusYoujinbouFmt, MsGetYoujinbouCom(), MsGetSummonEnergy(0xF), MsGetSummonEnergy(0x10), MsGetSummonEnergy(0x11));
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }
     if (D_003172F0.f200C != 0xFF) {
-        u8 c = D_003172F0.f2110;
+        u8 c = D_003172F0.commandActor;
         func_002F0008(buf, g_MsDebugStatusMotionFmt, c, D_003172F0.f200C, MsGetMotionNum(c));
         TODapsSetPos(0xC8, line * 13 + 8);
         TODapsString(buf);
     }
-    func_002F0008(buf, g_MsDebugStatusEventFmt, D_003172F0.f14, D_003172F0.f15, D_003172F0.effects.bytes.actorId, D_003172F0.effects.bytes.effectId);
+    func_002F0008(buf, g_MsDebugStatusEventFmt, D_003172F0.cameraState, D_003172F0.systemRequestIsVoice, D_003172F0.effects.bytes.actorId, D_003172F0.effects.bytes.effectId);
     TODapsSetPos(0x164, line++ * 13 + 8);
     TODapsString(buf);
     if (D_003172F0.f201C >= 0) {
-        BtlChr *c = MsGetChr(D_003172F0.f2110);
+        BtlChr *c = MsGetChr(D_003172F0.commandActor);
         int y;
 
         func_002F0008(buf, g_MsDebugStatusEffectStateFmt, c->effectState, D_003172F0.f201C);
@@ -1383,13 +1383,13 @@ void MsBattleProcess_DebugStatus(void)
         func_002F0008(buf, g_MsDebugStatusChrFlagsFmt, MsCheckChrMotionAll(0), c->adjustPos, c->fF6, c->fF2, c->moveFlag);
         TODapsSetPos(0x158, y);
         TODapsString(buf);
-        func_002F0008(buf, g_MsDebugStatusReadFmt, c->readPending, MsCheckStartEffect(c->f0C, c->fA80), D_003172F0.f2106, SndIsReadStatus(), SndGetStreamState());
+        func_002F0008(buf, g_MsDebugStatusReadFmt, c->readPending, MsCheckStartEffect(c->f0C, c->fA80), D_003172F0.effectWait, SndIsReadStatus(), SndGetStreamState());
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }
-    if (D_003172F0.f202C >= 0) {
-        D_003172F0.f202C++;
-        func_002F0008(buf, g_MsDebugStatusCounterFmt, D_003172F0.f202C);
+    if (D_003172F0.debugFrameCounter >= 0) {
+        D_003172F0.debugFrameCounter++;
+        func_002F0008(buf, g_MsDebugStatusCounterFmt, D_003172F0.debugFrameCounter);
         TODapsSetPos(0x1C4, line * 13 + 8);
         TODapsString(buf);
     }

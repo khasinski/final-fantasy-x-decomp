@@ -774,14 +774,14 @@ void TOSetMessageWindowPosition(int i, int align, int x, int y)
         break;
     }
 
-    w = R4_CLAMP(w, 0, 0x1FF);
-    x = R4_CLAMP(x, 0, 0x1FF - w);
+    w = MENU_CLAMP(w, 0, 0x1FF);
+    x = MENU_CLAMP(x, 0, 0x1FF - w);
     if (TOGetMessageWindowMode() == 1) {
-        h = R4_CLAMP(h, 4, 0x7F);
-        y = R4_CLAMP(y, 4, 0x7B - h);
+        h = MENU_CLAMP(h, 4, 0x7F);
+        y = MENU_CLAMP(y, 4, 0x7B - h);
     } else {
-        h = R4_CLAMP(h, 4, 0x19F);
-        y = R4_CLAMP(y, 4, 0x19B - h);
+        h = MENU_CLAMP(h, 4, 0x19F);
+        y = MENU_CLAMP(y, 4, 0x19B - h);
     }
     TOPlaceMessageWindow(i, x, y, w, h);
 }
@@ -805,10 +805,10 @@ void TOSetMessageWindowPositionRect(int i, int align, int x, int y, int w, int h
         y -= h;
         break;
     }
-    w = R4_CLAMP(w, 0, 0x1FF);
-    h = R4_CLAMP(h, 4, 0x19B);
-    x = R4_CLAMP(x, 0, 0x1FF - w);
-    y = R4_CLAMP(y, 4, 0x19B - h);
+    w = MENU_CLAMP(w, 0, 0x1FF);
+    h = MENU_CLAMP(h, 4, 0x19B);
+    x = MENU_CLAMP(x, 0, 0x1FF - w);
+    y = MENU_CLAMP(y, 4, 0x19B - h);
     TOPlaceMessageWindow(i, x, y, w, h);
 }
 

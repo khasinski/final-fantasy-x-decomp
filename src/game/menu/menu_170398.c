@@ -6,119 +6,119 @@
 #include "ffx/tex_anim.h"
 
 char *KernelSlotAbilityName_158(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[83]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[83]);
 }
 
 char *KernelSlotAbilityName_15a(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[84]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[84]);
 }
 
 char *KernelSlotAbilityName_15c(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[85]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[85]);
 }
 
 char *KernelSlotAbilityName_15e(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[86]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[86]);
 }
 
 char *KernelSlotAbilityName_160(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[87]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[87]);
 }
 
 char *KernelSlotAbilityName_162(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[88]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[88]);
 }
 
 char *KernelSlotAbilityName_164(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[89]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[89]);
 }
 
 char *KernelSlotAbilityName_166(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[90]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[90]);
 }
 
 char *KernelSlotAbilityName_168(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[91]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[91]);
 }
 
 char *KernelSlotAbilityName_16a(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[92]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[92]);
 }
 
 char *KernelSlotAbilityName_16c(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[93]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[93]);
 }
 
 char *KernelSlotAbilityName_16e(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[94]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[94]);
 }
 
 char *KernelSlotAbilityName_170(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[95]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[95]);
 }
 
 char *KernelSlotAbilityName_172(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[96]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[96]);
 }
 
 char *KernelSlotAbilityName_174(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[97]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[97]);
 }
 
 char *KernelSlotAbilityName_176(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[98]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[98]);
 }
 
 char *KernelSlotAbilityName_178(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[99]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[99]);
 }
 
 char *KernelSlotAbilityName_17a(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[100]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[100]);
 }
 
 char *KernelSlotAbilityName_17c(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[101]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[101]);
 }
 
 char *KernelSlotAbilityName_17e(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[102]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[102]);
 }
 
 char *KernelSlotAbilityName_180(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[103]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[103]);
 }
 
 char *KernelSlotAbilityName_182(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[104]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[104]);
 }
 
 char *KernelSlotAbilityName_184(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[105]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[105]);
 }
 
 char *KernelSlotAbilityName_186(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[106]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[106]);
 }
 
 char *KernelSlotAbilityName_188(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[107]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[107]);
 }
 
 char *KernelSlotAbilityName_18a(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[108]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[108]);
 }
 
 char *KernelSlotAbilityName_18c(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[109]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[109]);
 }
 
 char *KernelSlotAbilityName_18e(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[110]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[110]);
 }
 
 char *KernelSlotAbilityName_190(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[111]);
+    return Kernel_GetAbilityName(g_KernelSlotRecords[i].abilityIds[111]);
 }
 
 s64 Thunk_hdd_head_sectors(s32 i) {

@@ -1724,7 +1724,7 @@ void sa_menu_start(u32 arg0)
     _bce0_B8 = (void *)HelpMem_Get(1, 0x4000);
     func_002EF0D0(_bce0_B8, 0, 0x4000);
 
-    g_KernelSlotRecords = (ChrRec1D8 *)0;
+    g_KernelSlotRecords = (KernelSlotRecord *)0;
     _bce0_D0 = 0;
     _bce0_D8 = 0;
     _bce0_D4 = 0;
@@ -1759,7 +1759,7 @@ void sa_menu_start(u32 arg0)
         dvd_hdd_copy_system_cnf_buff[g_HddSystemCnfSize] = 0;
         D_0078E498.f10(_to_g_HddMenuEnterFunc.w1C);
     } else {
-        g_KernelSlotRecords = (ChrRec1D8 *)HelpMem_Get(1, D_0078E498.f14(0));
+        g_KernelSlotRecords = (KernelSlotRecord *)HelpMem_Get(1, D_0078E498.f14(0));
         D_0078E498.readFile(0, g_KernelSlotRecords, 0, 0);
         D_0078E498.f8(0);
     }
@@ -2049,7 +2049,7 @@ int KernelPlayerKills(int id) {
     return MsGetSavePlayerPtr_thunk(id)->kills;
 }
 
-/* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (g_KernelSlotRecords[i]). */
+/* Slot record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and KernelSlotRecord field getters (g_KernelSlotRecords[i]). */
 
 int MsGetSaveItemNum_thunk(int a) {
     return MsGetSaveItemNum(a);

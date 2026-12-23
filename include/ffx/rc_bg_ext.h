@@ -8,10 +8,10 @@
 #include "ffx/funcs.h"
 
 /* Pool of the global owner, or 0. DEBT(NAME): guess. */
-static inline W3Pool *W3_GetPool(void)
+static inline RcbgScene *W3_GetPool(void)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgPre *core;
+    RcbgScene *pool;
 
     pool = 0;
     if (g_pMainWork != 0) {
