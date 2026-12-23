@@ -478,7 +478,7 @@
       "D_01B04DD0": "0x01B04DD0",
       "dpcmp": "0x002EC198",
       "func_01B02830": "0x01B02830",
-      "func_01B03490": "0x01B03490"
+      "effect_debug_emit_line_xyz": "0x01B03490"
     },
     "rodata_start": "0x01B04BA0"
   }

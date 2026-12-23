@@ -2,7 +2,7 @@
 
 extern signed char *MsGetBattleList(int, int *);
 
-int func_01B00F48(int a0)
+int effect_chr_get_team_side(int a0)
 {
     int n0;
     int n1;

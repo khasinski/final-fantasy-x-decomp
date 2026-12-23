@@ -24,16 +24,16 @@ extern u_long128 D_01B06340;
 
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 extern int func_002EF240(const char *, ...);
-extern void func_01B02000(void *, int, int);
+extern void effect_debug_pad_transform_ctrl(void *, int, int);
 extern void effect_debug_line_pkt_alloc(void);
 extern void effect_debug_line_pkt_free(void);
-extern void func_01B025D0(u32, u32, u32, u32, u64);
+extern void effect_debug_emit_line_xy(u32, u32, u32, u32, u64);
 extern void vu0_ftoi4_xy(s32 *, float *);
 
 #define SHARED_FN func_01B02770
 #define SHARED_S1 effect_debug_line_pkt_alloc
 #define SHARED_S2 vu0_ftoi4_xy
-#define SHARED_S3 func_01B025D0
+#define SHARED_S3 effect_debug_emit_line_xy
 #define SHARED_S4 effect_debug_line_pkt_free
 #include "shared/func_01B03680_09418.inc.c"
 #undef SHARED_FN
@@ -79,7 +79,7 @@ void func_01B02B08(float *a0, float (*pts)[4], int n,
 #define SHARED_FN func_01B02B90
 #define SHARED_S1 D_01B00574
 #define SHARED_S2 D_01B06340
-#define SHARED_S3 func_01B02000
+#define SHARED_S3 effect_debug_pad_transform_ctrl
 #define SHARED_S4 D_01B00568
 #define SHARED_S5 D_01B0056C
 #define SHARED_S6 func_01B02A40

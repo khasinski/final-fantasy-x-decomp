@@ -7,7 +7,7 @@ extern HeapMgr D_01B00800;
 extern u8 D_01B009C0[];
 
 
-int func_01B01AA0(Slot80 *a0)
+int candle_portal_part2_init(Slot80 *a0)
 {
     HeapCfg *cfg = D_01B007FC;
     DISC_WORD(PppPdt) *parts;

@@ -3,7 +3,7 @@
 
 struct Chr;
 
-float func_01B00E10(int a0)
+float doom_get_target_thickness(int a0)
 {
     int id = MsGetChrModelID(a0);
     struct Chr *h = MsGetChrHandle(a0);

@@ -9,7 +9,7 @@ extern void *g_SgPacketPtr;
 
 struct Chr;
 
-void func_01B00C08(void) {
+void doom_mdc_delhide_init(void) {
     op_mdc_size_get(D_01B006A8, 2, 1);
     if (D_01B007B8 == 0) {
         D_01B007B8 = D_01B007EC;

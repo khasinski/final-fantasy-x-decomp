@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 
-void func_01B03608(float *a0, float (*pts)[4], int n,
+void spline_init_linear_segment(float *a0, float (*pts)[4], int n,
                    float x0, float y0, float z0,
                    float x1, float y1, float z1)
 {

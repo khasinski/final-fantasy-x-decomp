@@ -12,7 +12,7 @@ extern unsigned char D_01B0F4D0[];
 extern float Sg_GetSuimen(void);
 extern void effect_debug_line_pkt_alloc(void);
 extern void effect_debug_line_pkt_free(void);
-extern void func_01B034E0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned long);
+extern void effect_debug_emit_line_xy(unsigned int, unsigned int, unsigned int, unsigned int, unsigned long);
 extern void func_01B08AB8(void *);
 extern void func_01B0A6B0(void *);
 extern void func_01B0C048(void *);

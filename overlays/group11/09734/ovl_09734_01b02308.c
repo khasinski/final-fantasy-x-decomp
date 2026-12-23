@@ -15,7 +15,7 @@ extern int D_01B009B0;
 
 extern int timed_effect_ring_update(void *);
 
-#define SHARED_FN func_01B02308
+#define SHARED_FN timed_effect_pause_ring_update
 #define SHARED_S1 D_01B00800
 #define SHARED_S2 timed_effect_ring_update
 #define SHARED_S3 D_01B00AA8

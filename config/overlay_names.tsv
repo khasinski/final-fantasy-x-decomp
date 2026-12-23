@@ -3474,3 +3474,40 @@ overlays/group11/09395/ovl_09395_4230.c	func_01B04400	anim_particle_pool_alloc	F
 overlays/group11/09395/ovl_09395_4230.c	func_01B04460	anim_particle_pool_draw	Draws all active AnimatedParticles in pool via particle_anim_draw_zbias.
 overlays/group11/09395/ovl_09395_4540.c	func_01B04540	anim_particle_pool_set_forces	Configures gravity, drag, and optional transform matrix on an AnimatedParticlePool.
 overlays/group11/09395/ovl_09395_45c8.c	func_01B045C8	anim_particle_pool_count_active	Counts active AnimatedParticles in an AnimatedParticlePool.
+overlays/group11/09734/ovl_09734_0c08.c	func_01B00C08	doom_mdc_delhide_init	Builds delhide MDC buffer for Candle of Life Grim Reaper character and initializes UV scroll offsets.
+overlays/group11/09734/ovl_09734_0c98.c	ovl_09734_0c98	doom_draw_glow_model	Draws Candle of Life Grim Reaper crimson-tinted delhide MDC overlay via op1_mdc_ref_nolight.
+overlays/group11/09734/ovl_09734_01b00e10.c	func_01B00E10	doom_get_target_thickness	Returns Ch_GetThicknessBtl with per-model-ID adjustments for Doom/Candle of Life.
+overlays/group11/09734/ovl_09734_01b00f48.c	func_01B00F48	effect_chr_get_team_side	Checks MsGetBattleList(9) party vs MsGetBattleList(11) enemy and returns 1, 0, or -1.
+overlays/group11/09734/ovl_09734_0ff0.c	func_01B00FF0	doom_compute_anchor_pos	Computes Doom/Candle Grim Reaper anchor position relative to target/caster team side and writes camera buffer floats.
+overlays/group11/09734/ovl_09734_0ff0.c	func_01B011D8	doom_build_reaper_mtx	Builds Grim Reaper world matrix facing target or team direction with 0.001 scale.
+overlays/group11/09734/ovl_09734_1400.c	func_01B01400	doom_fade_init	Calls doom_mdc_delhide_init and sets Grim Reaper fade alpha to 1.0.
+overlays/group11/09734/ovl_09734_1400.c	func_01B01430	doom_fade_update	Waits until frame 153 on hit, decrements alpha, calls Ch_SetTransparent and doom_draw_glow_model, and marks done at 0.
+overlays/group11/09734/ovl_09734_1548.c	func_01B01548	doom_target_curse_part1_init	Starts particle part 1 at target bone 0x10 optpos with uniform scale.
+overlays/group11/09734/ovl_09734_01b015e0.c	func_01B015E0	doom_target_curse_part1_update	Updates scale and steps target curse part 1 while hit flag is nonzero.
+overlays/group11/09734/ovl_09734_16d0.c	ovl_09734_16d0	doom_finger_beam_part0_init	Starts particle part 0 at scaled Y offset above anchor and plays 3D SE.
+overlays/group11/09734/ovl_09734_01b017a8.c	func_01B017A8	doom_finger_beam_part0_update	Orients part 0 along flat direction from anchor to target via mtx_look_dir and steps PObject.
+overlays/group11/09734/ovl_09734_18e8.c	ovl_09473_0aa0	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09734/ovl_09734_1918.c	func_01B01918	reaper_render_enable_init	Calls yiRenderEnable(4) and initializes screen color fade scale to 1.0.
+overlays/group11/09734/ovl_09734_1918.c	func_01B01948	doom_screen_darken_update	Darkens screen via yiSetColorScale down to 0.3 then restores to 1.0 after frame 176.
+overlays/group11/09734/ovl_09734_1aa0.c	func_01B01AA0	candle_portal_part2_init	Starts particle part 2 at anchor + Y=1 with scale factor 0.057 (without controller vibration).
+overlays/group11/09734/ovl_09734_1b68.c	func_01B011C8	particle_step_pobject_alive	Updates world-view/screen matrices, selects particle heap, and steps PObject returning nonzero while alive.
+overlays/group11/09734/ovl_09734_1bf0.c	ovl_09473_0aa0	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09734/ovl_09734_1c20.c	func_01B01C20	doom_chr_init	Allocates character 0x3015 (Grim Reaper), initializes motion sequence, and queries target bone 0x10 optpos.
+overlays/group11/09734/ovl_09734_1c20.c	func_01B01D00	doom_chr_update	Rebuilds Grim Reaper world matrix, sets Ch_SetOrgMatrix, and updates motion sequence until fade done.
+overlays/group11/09734/ovl_09734_01b01db8.c	func_01B01DB8	effect_plight_init_4	Allocates 4 point lights (light 0 white, 1-3 dim), enables all 4 on character, and enables Ch_SetCalcNorm.
+overlays/group11/09734/ovl_09734_01b01eb8.c	func_01B01EB8	reaper_plight_update	Updates point lights 0 and 3 at Grim Reaper anchor + light offset until fade completion.
+overlays/group11/09734/ovl_09734_1f98.c	func_01B01F98	candle_effect_setup	Sets up Candle of Life arenas, OEF2 textures/SE, P8 particle env, character 0x3015 data, anchor pos, and timed ring.
+overlays/group11/09734/ovl_09734_01b02210.c	func_01B02210	reaper_chr_dispose	Disposes Grim Reaper character handle via Ch_Dispose and frees system MGRP 0x3015.
+overlays/group11/09734/ovl_09734_2250.c	func_01B02250	timed_effect_ready_poll_motion	Polls op_et_cue_busy_check(0x2000), signals MsEffectReady, and waits for MsEffectMotionLevel > 0.
+overlays/group11/09734/ovl_09734_01b02308.c	func_01B02308	timed_effect_pause_ring_update	Pauses particle updates on 0 exec frames, updates screen/camera matrices and timed_effect_ring, and terminates on 0.
+overlays/group11/09734/ovl_09734_2bc8.c	func_01B02BC8	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.
+overlays/group11/09734/ovl_09734_3048.c	func_01B03048	effect_debug_emit_line_xyz	Emits a 3D debug line GIF packet via scratchpad DMA.
+overlays/group11/09734/ovl_09734_3158.c	func_01B03158	effect_debug_emit_line_xy	Emits a 2D debug line GIF packet at Z=0xFFFF00 via scratchpad DMA.
+overlays/group11/09734/ovl_09734_32f8.c	func_01B032F8	effect_debug_draw_line_3d	Subdivides, projects, screen-clips, and draws a 3D debug line segment.
+overlays/group11/09734/ovl_09734_3608.c	func_01B03608	spline_init_linear_segment	Fills n control points linearly between two 3D endpoints and initializes spline via op_spline_xyz_table.
+overlays/group11/09734/ovl_09734_3690.c	ovl_09734_3690	effect_debug_spline_editor	Uses effect_debug_pad_transform_ctrl and op_spline_draw_path3 to interactively edit debug spline waypoints.
+overlays/group11/09734/ovl_09734_01b03808.c	func_01B03808	effect_sys_motion_seq_init	Clears 16-byte system motion sequence controller and binds motion table and character handle.
+overlays/group11/09734/ovl_09734_01b03858.c	func_01B03858	effect_sys_motion_seq_update	Advances character system motion table via Ch_SetSysMotion, Ch_MotionGetFrame, and per-entry callbacks.
+overlays/group11/09418/ovl_09418_01b02f08.c	func_01B02F08	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.
+overlays/group11/09525/ovl_09525_01b02000.c	func_01B02000	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.
+overlays/group11/09574/ovl_09574_01b01ec8.c	func_01B01EC8	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.

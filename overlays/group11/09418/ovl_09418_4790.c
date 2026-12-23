@@ -40,7 +40,7 @@ void ego_sync_camera_and_pause(void);
 void EgoTaskTag_run_tasks(void *);
 void func_01B0A738(void *);
 void EgoCtrl_visit(void *);
-int func_01B02F08(void *, void *, void *);
+int effect_debug_pad_transform_ctrl(void *, void *, void *);
 void func_01B03830(void);
 extern void MsEffectTerminate(int);
 int func_01B04790(void)
@@ -68,7 +68,7 @@ int func_01B04790(void)
         EgoCtrl_visit(&arg);
         if (D_01B005C8 != 0) {
             Node4790 *n = D_01B005D4[D_01B005D0].p50;
-            int s2 = func_01B02F08(n->p140 + 0x20, n->p148 + 0x20, n->p144 + 0x20);
+            int s2 = effect_debug_pad_transform_ctrl(n->p140 + 0x20, n->p148 + 0x20, n->p144 + 0x20);
             arg.a = D_01B005D4[D_01B005D0].p50;
             arg.b5 = D_01B00B54;
             func_01B0A738(&arg);

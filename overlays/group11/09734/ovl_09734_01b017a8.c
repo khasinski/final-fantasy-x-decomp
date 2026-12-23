@@ -12,7 +12,7 @@ extern void mtx_look_dir(void *, void *);
 struct PppMngFull;
 extern int _pppRunPart(struct PppMngFull *, int);
 
-int func_01B017A8(struct PppMngFull *a0)
+int doom_finger_beam_part0_update(struct PppMngFull *a0)
 {
     float m0[4][4];
     float m1[4][4];

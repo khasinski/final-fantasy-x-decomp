@@ -6,7 +6,7 @@
 extern int D_01B007D4;
 extern int D_01B007D8;
 
-int func_01B02250(void)
+int timed_effect_ready_poll_motion(void)
 {
     if (Sg_GetCurExecFrames() == 0) {
         return 0;
