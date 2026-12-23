@@ -377,31 +377,26 @@ u8 *opp_anmm_gw_wscale(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
 }
 
 /* The sprite writers share the payload. Only the standalone path supplies the DMA tag. */
-typedef union {
-    u32 bits[4];
-    float f[4];
-} OppStq;
-
 typedef struct {
     s32 x, y;
     u32 z, f;
 } OppXyzf;
 
 typedef struct {
-    /* 0x00 */ union { Qword tag; OpChain10 chain; } dma;
-    /* 0x10 */ Qword setupTag;
+    /* 0x00 */ union { u64 tag; OpChain10 chain; } dma;
+    /* 0x10 */ struct { u64 ul64[2]; } setupTag;
     /* 0x20 */ GsAdPacket test;
     /* 0x30 */ GsAdPacket texa;
     /* 0x40 */ GsAdPacket clamp;
     /* 0x50 */ GsAdPacket tex0;
-    /* 0x60 */ Qword alpha;
-    /* 0x70 */ Qword spriteTag;
-    /* 0x80 */ OppStq st0;
-    /* 0x90 */ Qword rgbaq;
+    /* 0x60 */ struct { u32 abcd, fix, reg, pad; } alpha;
+    /* 0x70 */ struct { u64 ul64[2]; } spriteTag;
+    /* 0x80 */ struct { float s, t, q, pad; } st0;
+    /* 0x90 */ struct { u_long128 ul128; } rgbaq;
     /* 0xA0 */ OppXyzf xyz0;
-    /* 0xB0 */ OppStq st1;
+    /* 0xB0 */ struct { float s, t, q, pad; } st1;
     /* 0xC0 */ OppXyzf xyz1;
-    /* 0xD0 */ Qword restore;
+    /* 0xD0 */ struct { u_long128 ul128; } restore;
 } OppSpritePacket;
 
 void op_packet_add_ot_after_ppp(OpChain10 *, int, int, int);
@@ -495,20 +490,20 @@ void opp_blur(ScriptThread *o, OpusPool *b)
         a1 = 6;
         f2 = 16.0f;
         w <<= 4;
-        p->alpha.ui32[0] = w0;
+        p->alpha.abcd = w0;
         t2 = 0xF;
         t0 = 0x602B400000008001ULL;
         t1 = 0xE42412;
         w0 = t->data.draw.mode.alpha.high;
-        p->st1.f[1] = f1;
-        p->st1.f[2] = f0;
-        p->st0.f[2] = f0;
+        p->st1.t = f1;
+        p->st1.q = f0;
+        p->st0.q = f0;
         OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0xB0. */
-        p->st1.f[0] = f0;
-        p->st0.bits[0] = 0;
-        p->st0.bits[1] = 0;
+        p->st1.s = f0;
+        p->st0.s = 0.0f;
+        p->st0.t = 0.0f;
         OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0x64. */
-        p->alpha.ui32[1] = w0;
+        p->alpha.fix = w0;
         OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing f0. */
         {
             float px = t->pos[0];
@@ -516,7 +511,7 @@ void opp_blur(ScriptThread *o, OpusPool *b)
             px = px * f2;
             p->tex0.data = v1;
             py = py * f2;
-            p->alpha.ui32[2] = k42;
+            p->alpha.reg = k42;
             p->tex0.reg = a1;
             x = (s32)px;
             p->spriteTag.ul64[0] = t0;
@@ -567,149 +562,65 @@ void *op_spr_alloc(int n);
 int func_002DA610(int a, int b);
 void op_spr_free(int n);
 
-void opus_blur_path3(ScriptSub *a)
+void opus_blur_path3(ScriptSub *t)
 {
-    ScriptSub *t = a;
     OppSpritePacket *p = (OppSpritePacket *)op_spr_alloc(sizeof(OppSpritePacket));
-    GsEnvPacket *g;
-    u64 fl;
-    u64 v0;
-    register u64 v1 __asm__("$3"); /* DEBT(REG): Keep v1 in $3 for the store to p->setupTag.ul64[1]. */
-    register u64 a0 __asm__("$4"); /* DEBT(REG): Keep a0 in $4 for the store to p->clamp.data. */
-    register u64 a1 __asm__("$5"); /* DEBT(REG): Keep a1 in $5 for the store to p->clamp.reg. */
-    u64 a2;
-    s32 a3;
-    register u64 t0 __asm__("$8"); /* DEBT(REG): Keep t0 in $8 for the store to p->test.reg. */
-    register u64 t1 __asm__("$9"); /* DEBT(REG): Keep t1 in $9 for the store to p->texa.reg. */
-    u32 t2;
-    s32 k13;
-    u32 w0;
-    u32 k42;
-    u32 t3;
-    float f0;
-    float f1;
-    register float f2 __asm__("$f2"); /* DEBT(REG): f2 in $f2 holds the floating-point intermediate used to derive the packet field. */
+    GsEnvPacket *g = &g_GsEnvInitPacket;
+    u16 fba = g->frame.ad.data & 0x1FF;
+    int x, y, w, h;
+    int xr, yb;
+    u32 rgba;
 
-    MIPS_HI(v1, g_GsEnvInitPacket); /* DEBT(FAKE) */
-    MIPS_LO(g, v1, g_GsEnvInitPacket);
-    v0 = g->frame.ad.data & 0x1FF;
-    OPP_KEEP(v0); /* DEBT(ORDER): Materialize v0 before extracting the GS mode field. */
-    fl = v0 & 0xFFFF;
-    if (fl != 0) {
-        fl = 0;
+    if (fba != 0) {
+        fba = 0;
     } else {
-        fl = 0xD00;
+        fba = 0xD00;
     }
-    v0 = 0x5000000000000001ULL;
-    v1 = 0xEEEEEEEEEEULL;
-    p->setupTag.ul64[0] = v0;
-    a0 = 5;
-    a1 = 8;
-    a2 = 0x3000D;
-    t0 = 0x47;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0x18. */
-    p->setupTag.ul64[1] = v1;
-    p->clamp.data = a0;
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing k13. */
-    k13 = 0xD;
-    p->clamp.reg = a1;
-    a3 = *(s32 *)&t->params[0].xyz[1];
-    VU0_FTOI0_INPLACE(a3);
-    p->test.data = a2;
-    a3 = a3 * k13;
-    p->test.reg = t0;
-    t1 = 0x3B;
-    f0 = 1.0f;
-    v1 = 0x264120000ULL;
-    v0 = t->data.draw.color.channel[3];
-    OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing v1. */
-    v1 = fl | v1;
-    p->texa.reg = t1;
-    k42 = 0x42;
-    OPP_KEEP(k42); /* DEBT(ORDER): Materialize k42 before writing packet offset 0x30. */
-    p->texa.data = v0;
-    t3 = 0x8000;
-    f1 = 0.8125f;
-    a1 = 6;
-    {
-        u8 alphaLow = t->data.draw.mode.alpha.low;
-        w0 = alphaLow;
-    }
-    {
-        register s32 w __asm__("$6"); /* DEBT(REG): w in $6 holds the scalar bits transferred into the packet's VU calculation. */
-        s32 x;
-        s32 y;
-        s32 xr;
-        s32 yb;
-        u32 c;
-        u_long128 q;
-        u_long128 e;
-
-        w = *(s32 *)&t->params[0].xyz[0];
-        VU0_FTOI0_INPLACE(w);
-        f2 = 16.0f;
-        w <<= 4;
-        p->alpha.ui32[0] = w0;
-        t2 = 0xF;
-        t0 = 0x602B400000008001ULL;
-        t1 = 0xE42412;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing w0. */
-        w0 = t->data.draw.mode.alpha.high;
-        p->st1.f[1] = f1;
-        p->st1.f[2] = f0;
-        p->st0.f[2] = f0;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0xB0. */
-        p->st1.f[0] = f0;
-        p->st0.bits[0] = 0;
-        p->st0.bits[1] = 0;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0x64. */
-        p->alpha.ui32[1] = w0;
-        {
-            float px = t->pos[0];
-            float py = t->pos[1];
-            OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing px. */
-            px = px * f2;
-            p->tex0.data = v1;
-            py = py * f2;
-            p->alpha.ui32[2] = k42;
-            p->tex0.reg = a1;
-            x = (s32)px;
-            p->spriteTag.ul64[0] = t0;
-            OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing y. */
-            y = (s32)py;
-            p->spriteTag.ul64[1] = t1;
-        }
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of writing packet offset 0xC8. */
-        p->xyz1.z = t2;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing x. */
-        x += t3;
-        p->xyz0.z = t2;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing y. */
-        y += t3;
-        xr = x + w;
-        yb = y + a3;
-        x -= w;
-        y -= a3;
-        p->xyz0.x = x;
-        p->xyz0.y = y;
-        p->xyz1.x = xr;
-        p->xyz1.y = yb;
-        p->xyz0.f = 0;
-        p->xyz1.f = 0;
-        c = t->data.draw.color.word;
-        MMI_EXPAND_U8X4(q, c);
-        p->rgbaq.ul128 = q;
-        e = g->test.quad;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing p. */
-        p->dma.tag.ul64[0] = 0x7000000D;
-        OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing z. */
-        {
-            int z = 0;
-            OPP_KEEP(z); /* DEBT(ORDER): Materialize z before writing packet offset 0xD0. */
-            p->restore.ul128 = e;
-            func_002DA610(z, 0);
-        }
-    }
+    p->setupTag.ul64[0] = 0x5000000000000001ULL;
+    p->setupTag.ul64[1] = 0xEEEEEEEEEEULL;
+    p->clamp.data = 5;
+    p->clamp.reg = 8;
+    p->test.data = 0x3000D;
+    p->test.reg = 0x47;
+    p->texa.data = t->data.draw.color.channel[3];
+    p->texa.reg = 0x3B;
+    p->alpha.abcd = t->data.draw.mode.alpha.low;
+    p->alpha.fix = t->data.draw.mode.alpha.high;
+    p->alpha.reg = 0x42;
+    p->st0.s = 0.0f;
+    p->st0.t = 0.0f;
+    p->st0.q = 1.0f;
+    p->st1.s = 1.0f;
+    p->st1.t = 0.8125f;
+    p->st1.q = 1.0f;
+    p->tex0.data = 0x264120000ULL | fba;
+    p->tex0.reg = 6;
+    p->spriteTag.ul64[0] = 0x602B400000008001ULL;
+    p->spriteTag.ul64[1] = 0xE42412;
+    x = (int)(t->pos[0] * 16.0f) + 0x8000;
+    y = (int)(t->pos[1] * 16.0f) + 0x8000;
+    OPP_LOAD_FTOI0(w, t, params[0].xyz[0]);
+    w <<= 4;
+    OPP_LOAD_FTOI0(h, t, params[0].xyz[1]);
+    h *= 13;
+    p->xyz0.z = 0xF;
+    p->xyz1.z = 0xF;
+    xr = x + w;
+    yb = y + h;
+    x -= w;
+    y -= h;
+    p->xyz0.x = x;
+    p->xyz0.y = y;
+    p->xyz1.x = xr;
+    p->xyz1.y = yb;
+    p->xyz0.f = 0;
+    p->xyz1.f = 0;
+    rgba = t->data.draw.color.word;
+    /* the base is derived from the field, so that the offset is also right with 64-bit pointers */
+    MMI_EXPAND_U8X4_SQ((u8 *)&p->rgbaq - 0x90, 0x90, rgba);
+    p->restore.ul128 = g->test.quad;
+    p->dma.tag = 0x7000000D;
+    func_002DA610(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
     op_spr_free(sizeof(*p));
