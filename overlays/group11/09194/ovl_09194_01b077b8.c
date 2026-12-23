@@ -26,26 +26,28 @@ int ego_effect_wait_ready_and_step(void)
     Msg77B8 m0;
     void *m1[4];
 
-loop:
-    switch (g_state_0044) {
-    case 0:
-        if (op_et_cue_busy_check(2) == 0) {
+    for (;;) {
+        switch (g_state_0044) {
+        case 0:
+            if (op_et_cue_busy_check(2) == 0) {
+                g_state_0044++;
+                continue;
+            }
+            return 0;
+        case 1:
+            if (op_oef2_tex_clut_cue_check(2) != 0) {
+                return 0;
+            }
             g_state_0044++;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            continue;
+        case 2:
+            if (op_oef2_sound_cue_check(2) != 0) {
+                return 0;
+            }
+            MsEffectReady(g_sym_067c, 0);
+            g_state_0044 = 4;
+            break;
         }
-        return 0;
-    case 1:
-        if (op_oef2_tex_clut_cue_check(2) != 0) {
-            return 0;
-        }
-        g_state_0044++;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 2:
-        if (op_oef2_sound_cue_check(2) != 0) {
-            return 0;
-        }
-        MsEffectReady(g_sym_067c, 0);
-        g_state_0044 = 4;
         break;
     }
 
