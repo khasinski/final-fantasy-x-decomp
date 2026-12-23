@@ -804,18 +804,14 @@ extern char g_MovieAssertCdReadModePc[];
 
 void MovieStartByName(char *a0, char *a1, int arg2)
 {
-    int a2 = arg2;
-    int new_var2;
-    sptr s0;
+    sptr buf;
+    SysVt *cd;
 
-    {
-        register sptr d50 __asm__("$2") = g_MovieWorkBase; /* DEBT(REG): test the existing playback allocation in v0 before initialization. */
-        if (d50 != 0) {
-            movie_err(g_MovieAssertBuffOrgNull, g_MovieSrcFileName, 0x564);
-        }
+    if (g_MovieWorkBase != 0) {
+        movie_err(g_MovieAssertBuffOrgNull, g_MovieSrcFileName, 0x564);
     }
-    new_var2 = 0x15;
-    if (D_0078E498.mode != 0) {
+    cd = &D_0078E498;
+    if (cd->mode != 0) {
         movie_err(g_MovieAssertCdReadModePc, g_MovieSrcFileName, 0x565);
     }
     if (_mov_g_MovieMemInUse != 0) {
@@ -825,43 +821,22 @@ void MovieStartByName(char *a0, char *a1, int arg2)
     g_MovieCloseStep = 0;
     g_MovieMessageActive = 1;
     g_MovieFrameOutFlag = 0;
-    s0 = sa_task_buff_size_get(1);
-    {
-        SaTaskGroup *t = sa_task_init2(1, (void *)0x1B00000, 0);
-        s16 (*f10)(int) = D_0078E498.f10;
-        u8 *p68;
-        register u8 *p6c __asm__("$3"); /* DEBT(REG): retain a separate v1 base for the second playback counter. */
-        u8 *p50;
-        __asm__("" : "+r"(f10) : "r"(a2)); /* DEBT(ORDER): load the group selector before writing the task group. */
-        s0 += 0x1B00000;
-        *(SaTaskGroup *volatile *)&g_MovieTaskGroup = t;
-        __asm__("" : "+r"(s0) : "r"(f10)); /* DEBT(ORDER): keep the work address calculation after the callback load. */
-        p68 = (u8 *)0x590000;
-        p6c = (u8 *)0x590000;
-        __asm__("" : "+r"(p68), "+r"(p6c) : "r"(s0)); /* DEBT(ORDER): materialize separate bases for both playback counters. */
-        p50 = (u8 *)0x590000;
-        __asm__("" : "+r"(p50) : "r"(p6c)); /* DEBT(ORDER): load the allocation base after the second counter base. */
-        *(void *volatile *)&g_MovieWork = (void *)s0;
-        *(volatile sptr *)(p50 - 0x1B0) = s0;
-        *(s32 *)(p68 - 0x198) = 0;
-        *(s32 *)(p6c - 0x194) = 0;
-        f10(new_var2);
-    }
+    buf = sa_task_buff_size_get(1);
+    g_MovieTaskGroup = sa_task_init2(1, (void *)0x1B00000, 0);
+    g_MovieWorkBase = buf + 0x1B00000;
+    g_MovieWork = (MovieStrWork *)(buf + 0x1B00000);
+    D_0058FE68 = 0;
+    D_0058FE6C = 0;
+    cd->f10(0x15);
     g_MovieWork->b50764 = 0x15;
-    {
-        int d400 = *(volatile s32 *)&g_MovieDispMode; /* DEBT(FAKE): keeps the load before the call setup */
-        MovieStr_InitFileSource(a1, a0, g_MovieWork, d400);
-    }
-    {
-        int m = a2 & 0x12000;
-        g_MovieWork->w505C0 |= m;
-    }
+    MovieStr_InitFileSource(a1, a0, g_MovieWork, g_MovieDispMode);
+    g_MovieWork->w505C0 |= arg2 & 0x12000;
     g_MovieWork->b5075F = g_MovieDispMode;
     g_MovieWork->b50760 = -1;
     g_MovieWork->b50761 = 0;
     g_MovieWork->b5076C = 1;
-    g_MovieWork->b5076E = (a2 >> 11) & 1;
-    g_MovieTaskGroup->call.streamWithGroup(MovieViewer_PlayLoopTask, 1, 0, g_MovieTaskGroup);
+    g_MovieWork->b5076E = (arg2 >> 11) & 1;
+    g_MovieTaskGroup->call.start(MovieViewer_PlayLoopTask, 1, 0);
     MovieSetFlags(0x100);
     g_MovieReady = 1;
     g_MovieMode = 1;
