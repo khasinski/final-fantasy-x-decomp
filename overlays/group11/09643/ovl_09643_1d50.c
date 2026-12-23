@@ -12,7 +12,7 @@ extern u8 D_01B09360[];
 extern int D_01B00838[];
 
 void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
-void func_01B01908(void *a0, void *a1, void *a2);
+void model_trail_draw(void *a0, void *a1, void *a2);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
 void func_0029A878(void);
@@ -48,7 +48,7 @@ void func_01B01D50(P8Task *task)
                 trail->startColor.rgba[3] = 0;
             }
         }
-        func_01B01908(trail, m, pos);
+        model_trail_draw(trail, m, pos);
         trail++;
     }
 }

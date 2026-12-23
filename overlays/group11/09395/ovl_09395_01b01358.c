@@ -11,7 +11,7 @@ extern void *D_01B009AC;
 extern void *g_SgPacketPtr;
 extern s32 Ch_SetCalcNorm(struct Chr *, s32);
 
-void func_01B01358(void)
+void effect_chr_build_mdc_delhide(void)
 {
     Ch_SetCalcNorm(D_01B00788, 1);
     op_mdc_size_get(D_01B00788, 2, 1);

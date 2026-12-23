@@ -6,9 +6,9 @@ extern float D_01B01AA4;
 
 extern void func_01B00B68(RcefObj *, float, int, int);
 extern void func_01B014D8(W3Task *);
-extern void func_01B01630(W3Task *);
+extern void rcef_spark_child_spawn_task(W3Task *);
 
-void func_01B011F8(W3Task *t)
+void rcef_dual_ring_emitter_task(W3Task *t)
 {
     int i;
     int n = 20;
@@ -31,7 +31,7 @@ void func_01B011F8(W3Task *t)
     }
 }
 
-void func_01B01300(W3Task *t)
+void rcef_spark_trail_parent_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float alpha;
@@ -40,7 +40,7 @@ void func_01B01300(W3Task *t)
     alpha = D_01B01AC0 * 0.4f;
     cnt = t->frame[t->sp].count;
     if ((func_002EFD78() & 0xF) == 0) {
-        W3Task *c = RcefStartTask(&D_00313CB0, func_01B01630);
+        W3Task *c = RcefStartTask(&D_00313CB0, rcef_spark_child_spawn_task);
         c->frame[c->sp].count = (sptr)t;
     }
     cnt++;

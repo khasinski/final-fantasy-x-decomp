@@ -37,7 +37,7 @@ void effect_task_free(void);
 void *effect_target_get_handle(s32);
 void effect_target_get_root_mtx(s32, Mat4);
 void func_01B00B78(void);
-void func_01B00C48(void);
+void effect_gs_restore_test_zbuf(void);
 
 void ovl_09517_01b01920(void) {
     Mat4 m10;
@@ -162,5 +162,5 @@ void ovl_09517_01b01920(void) {
     sceVu0RotMatrixY(m90, m90, -1.57079637f);
     func_01B00B78();
     func_01B00D40(s3, D_01B087B4, m10, m50, m90, t1, t2, &col1, &col2, work->f650, 0.0f, work->f654, 0.0f);
-    func_01B00C48();
+    effect_gs_restore_test_zbuf();
 }

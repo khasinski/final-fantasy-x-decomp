@@ -361,7 +361,7 @@
     "functions": 1,
     "discovered_code_bytes": 604,
     "syms": {
-      "fn_ovl_38b8": "0x01B038B8",
+      "ego_multi_hit_strike_damage_task_025s": "0x01B038B8",
       "fn_ovl_5a38": "0x01B05A38",
       "fn_ovl_9730": "0x01B09730",
       "fn_ovl_a8b8": "0x01B0A8B8",

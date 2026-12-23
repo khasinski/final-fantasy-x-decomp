@@ -14,7 +14,7 @@ typedef Vec Matrix[4];
 #include "../../textured_mesh_geometry.h"
 
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
-extern void func_01B00CF0(Vec *, Vec *, int);
+extern void vu0_project_points_pipelined(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
 
@@ -147,7 +147,7 @@ void func_01B00D40(void *unused, MdcHdr *mesh, Matrix model, Matrix texture, Mat
         multiply_matrix(transform, screen, transform);
         VU0_LOAD_MATRIX_ROWS(transform);
         projected = Sg_PacketGetPtr();
-        func_01B00CF0(vertices, projected, sub->points);
+        vu0_project_points_pipelined(vertices, projected, sub->points);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {

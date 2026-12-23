@@ -21,7 +21,7 @@ extern void sceVu0MulMatrix(float (*)[4], float (*)[4], float (*)[4]);
 extern void sceVu0UnitMatrix(float (*)[4]);
 extern void sceVu0RotMatrixY(float (*)[4], float (*)[4], float);
 extern void func_01B00B28(void);
-extern void func_01B00C00(void);
+extern void effect_gs_restore_test_zbuf(void);
 extern void func_01B00CE8(struct Chr *, MdcHdr *, Matrix, float (*)[4], u64, s32);
 extern void func_01B017C8(void);
 extern void func_01B022E0(void);
@@ -65,7 +65,7 @@ void func_01B02850(SceneTask *task) {
     }
     sceVu0RotMatrixY(mat, mat, ang);
     func_01B00CE8(p, D_01B0A074, work->model, mat, val, 0x80);
-    func_01B00C00();
+    effect_gs_restore_test_zbuf();
 }
 
 void func_01B029D0(void) {

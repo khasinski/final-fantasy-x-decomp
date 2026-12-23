@@ -10,12 +10,12 @@ extern s32 D_01B01004;
 extern s32 D_01B011EC;
 extern s32 D_01B011F8;
 
-extern void func_01B01358(void);
+extern void effect_chr_build_mdc_delhide(void);
 extern void func_01B01410(float);
 
 int func_01B01948(void)
 {
-    func_01B01358();
+    effect_chr_build_mdc_delhide();
     D_01B01000 = 1.0f;
     return 1;
 }

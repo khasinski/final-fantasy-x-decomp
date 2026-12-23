@@ -22,8 +22,8 @@ typedef struct {
 } Work9718;
 
 extern s32 ego_chr_is_flying(s32);
-extern void fn_ovl_38b8(void);
-extern void fn_ovl_3a00(void);
+extern void ego_multi_hit_strike_damage_task_025s(void);
+extern void ego_multi_hit_strike_burst_damage_task_025s(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void fn_ovl_9730(void *);
@@ -58,7 +58,7 @@ void ovl_09718_3cc8(Work9718 *w, EgoChr *target, float scale)
 
     if (ego_chr_is_flying(target->id) != 0) {
         p[0] = w;
-        p[1] = (void *)fn_ovl_38b8;
+        p[1] = (void *)ego_multi_hit_strike_damage_task_025s;
         p[2] = w;
         EgoTask_init(p);
 
@@ -123,7 +123,7 @@ void ovl_09718_3cc8(Work9718 *w, EgoChr *target, float scale)
         fn_ovl_ca18(p);
     } else {
         p[0] = w;
-        p[1] = (void *)fn_ovl_3a00;
+        p[1] = (void *)ego_multi_hit_strike_burst_damage_task_025s;
         p[2] = w;
         EgoTask_init(p);
 

@@ -98,7 +98,7 @@
     "functions": 1,
     "discovered_code_bytes": 736,
     "syms": {
-      "fn_ovl_0cf0": "0x01B00CF0",
+      "effect_env_tri_particles_task_slow": "0x01B00CF0",
       "fn_ovl_0d78": "0x01B00D78",
       "fn_ovl_0df0": "0x01B00DF0",
       "effect_target_get_yaw": "0x01B01100",

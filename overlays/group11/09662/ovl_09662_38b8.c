@@ -25,7 +25,7 @@ extern void fn_c300(void *);
 extern void fn_c1f8(void *);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09662_38b8(void **arg)
+void ego_multi_hit_strike_damage_task_025s(void **arg)
 {
     void *end[9];
     Ovl09662Obj *o = (Ovl09662Obj *)arg[1];

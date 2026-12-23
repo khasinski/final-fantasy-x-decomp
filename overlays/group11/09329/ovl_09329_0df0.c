@@ -30,7 +30,7 @@ extern Obj130_09329 D_01B062E0[];
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
-void ovl_09329_0df0(Work2A0_09329 *s2)
+void shape_projectile_ground_impact_cb(Work2A0_09329 *s2)
 {
     if (s2->pos.x > -55.0f && s2->pos.x < 55.0f && s2->pos.z > -91.0f && s2->pos.y >= 0.0f) {
         Obj130_09329 *obj;

@@ -45,7 +45,7 @@ extern void fn_ovl_c1f8(void *);
 extern void fn_ovl_c300(void *);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09662_3a00(Task9662 *a0)
+void ego_multi_hit_strike_burst_damage_task_025s(Task9662 *a0)
 {
     void *p[27];
     Work9662_09662_3a00 *w = a0->work;

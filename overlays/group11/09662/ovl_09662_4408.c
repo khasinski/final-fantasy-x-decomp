@@ -24,7 +24,7 @@ extern void EgoTaskTag_init(PtrArg *);
 extern void fn_4ea8(Arg2i *);
 extern void ego_effect_start_task(void *);
 
-int ovl_09662_4408(void)
+int ego_effect_init_cfg3_1m(void)
 {
     Arg2i a2;
     PtrArg a1;

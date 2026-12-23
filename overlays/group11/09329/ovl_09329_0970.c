@@ -51,7 +51,7 @@ extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void shape_projectile_launch_trail(void *);
 extern void func_01B00F60(void *);
-extern void func_01B00DF0(void *);
+extern void shape_projectile_ground_impact_cb(void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -132,7 +132,7 @@ s32 ovl_09329_0970(void)
             v20.z = 5.0f - op_random_p(40.0f);
             vec3_add_rotated_offset(&v10, &s1->pos260, &v20);
             {
-                void (*fn)(void *) = func_01B00DF0;
+                void (*fn)(void *) = shape_projectile_ground_impact_cb;
                 s1->w290 = s5;
                 s1->w294 = i;
                 s1->cb280 = (void *)fn;

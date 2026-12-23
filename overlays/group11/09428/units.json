@@ -163,7 +163,7 @@
       "func_01B00A88": "0x01B00A88",
       "func_01B01460": "0x01B01460",
       "func_01B01538": "0x01B01538",
-      "func_01B01540": "0x01B01540"
+      "rcef_kick_par_fade_in_task": "0x01B01540"
     },
     "text_end": "0x01B01254",
     "text_start": "0x01B00B98"
@@ -179,7 +179,7 @@
       "D_01B01B28": "0x01B01B28",
       "D_01B01B30": "0x01B01B30",
       "D_01B01C30": "0x01B01C30",
-      "func_01B01360": "0x01B01360"
+      "rcef_spark_trail_parent_task": "0x01B01360"
     },
     "text_end": "0x01B01538",
     "text_start": "0x01B01460"

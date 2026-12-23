@@ -1,9 +1,9 @@
 #include "p9_overlay.h"
 
-void func_01B05DC0(float (*pts)[4], float *t, float *z, float *h, float *d, int axis, int n);
-float func_01B05F80(float u, float (*pts)[4], float *t, float *z, int axis, int n);
+void cubic_spline_1d_solve(float (*pts)[4], float *t, float *z, float *h, float *d, int axis, int n);
+float cubic_spline_1d_eval(float u, float (*pts)[4], float *t, float *z, int axis, int n);
 
-void func_01B05B18(float *work, float (*pts)[4], float *t, float *bx, float *by, float *bz, int n)
+void cubic_spline_3d_init(float *work, float (*pts)[4], float *t, float *bx, float *by, float *bz, int n)
 {
     int i;
 
@@ -21,20 +21,20 @@ void func_01B05B18(float *work, float (*pts)[4], float *t, float *bx, float *by,
             t[i] /= total;
         }
     }
-    func_01B05DC0(pts, t, bx, work, work + n, 0, n);
-    func_01B05DC0(pts, t, by, work, work + n, 1, n);
-    func_01B05DC0(pts, t, bz, work, work + n, 2, n);
+    cubic_spline_1d_solve(pts, t, bx, work, work + n, 0, n);
+    cubic_spline_1d_solve(pts, t, by, work, work + n, 1, n);
+    cubic_spline_1d_solve(pts, t, bz, work, work + n, 2, n);
 }
 
-void func_01B05CF0(EffectVec *out, EffectVec *pts, float *t, float *bx, float *by, float *bz, int n, float u)
+void cubic_spline_3d_eval(EffectVec *out, EffectVec *pts, float *t, float *bx, float *by, float *bz, int n, float u)
 {
-    out->x = func_01B05F80(u, (float (*)[4])pts, t, bx, 0, n);
-    out->y = func_01B05F80(u, (float (*)[4])pts, t, by, 1, n);
-    out->z = func_01B05F80(u, (float (*)[4])pts, t, bz, 2, n);
+    out->x = cubic_spline_1d_eval(u, (float (*)[4])pts, t, bx, 0, n);
+    out->y = cubic_spline_1d_eval(u, (float (*)[4])pts, t, by, 1, n);
+    out->z = cubic_spline_1d_eval(u, (float (*)[4])pts, t, bz, 2, n);
     out->w = 1.0f;
 }
 
-void func_01B05DC0(float (*pts)[4], float *t, float *z, float *h, float *d, int axis, int n)
+void cubic_spline_1d_solve(float (*pts)[4], float *t, float *z, float *h, float *d, int axis, int n)
 {
     int i;
     int m = n - 1;
@@ -58,7 +58,7 @@ void func_01B05DC0(float (*pts)[4], float *t, float *z, float *h, float *d, int 
     }
 }
 
-float func_01B05F80(float u, float (*pts)[4], float *t, float *z, int axis, int n)
+float cubic_spline_1d_eval(float u, float (*pts)[4], float *t, float *z, int axis, int n)
 {
     int i;
     int j;

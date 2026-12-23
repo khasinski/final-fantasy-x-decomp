@@ -23,8 +23,8 @@ extern void *g_ovl_ptr_64a0;
 extern void *g_ovl_ptr_64a4;
 
 extern void effect_task_terminate_after_delay(P8Task *);
-extern void fn_ovl_0cc0(struct ScriptWork *, int);
-extern void fn_ovl_0d38(struct ScriptWork *, int);
+extern void effect_env_tri_draw_shape1(struct ScriptWork *, int);
+extern void effect_env_tri_draw_shape8(struct ScriptWork *, int);
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
@@ -65,8 +65,8 @@ int ovl_09457_0920(void)
     effect_targets_pick_weighted_hits(order);
     ctx = g_ovl_ctx;
     f21 = effect_target_get_yaw(-1);
-    g_ovl_dat_0428[10] = fn_ovl_0cc0;
-    g_ovl_dat_0470[13] = fn_ovl_0d38;
+    g_ovl_dat_0428[10] = effect_env_tri_draw_shape1;
+    g_ovl_dat_0470[13] = effect_env_tri_draw_shape8;
 
     delay = 0;
     for (i = 0; i < g_ovl_dat_0528.total; i++, ctx++) {

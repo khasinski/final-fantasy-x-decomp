@@ -356,7 +356,7 @@
       "D_01B01004": "0x01B01004",
       "D_01B011EC": "0x01B011EC",
       "D_01B011F8": "0x01B011F8",
-      "func_01B01358": "0x01B01358",
+      "effect_chr_build_mdc_delhide": "0x01B01358",
       "func_01B01410": "0x01B01410"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

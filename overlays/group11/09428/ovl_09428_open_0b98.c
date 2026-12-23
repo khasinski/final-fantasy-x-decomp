@@ -6,7 +6,7 @@
 #define OPEN_RING_START_FN func_01B00A88
 #define OPEN_RING_NEXT_FN func_01B01460
 #define OPEN_RING_PARTICLE_FN func_01B01538
-#define OPEN_RING_TRAIL_FN func_01B01540
+#define OPEN_RING_TRAIL_FN rcef_kick_par_fade_in_task
 #define OPEN_RING_SPAWN_FN func_01B00B98
 #define OPEN_RING_V0_X -4.0f
 #define OPEN_RING_BONE 0x4A
@@ -32,7 +32,7 @@ void func_01B00EE0(W3Task *t)
     if ((D_01B01B14 & 0xF) == 0) {
         VEC3_COPY(pos, o->pos);
         VEC3_COPY(vel, o->vel);
-        o = rcefMainCreateTask(&D_00313CB0, func_01B01540);
+        o = rcefMainCreateTask(&D_00313CB0, rcef_kick_par_fade_in_task);
         o->pos[0] = pos[0];
         o->pos[1] = pos[1];
         o->pos[2] = pos[2];
@@ -72,7 +72,7 @@ void func_01B010A8(W3Task *t)
     if ((D_01B01B14 & 0xF) == 0) {
         VEC3_COPY(pos, o->pos);
         VEC3_COPY(vel, o->vel);
-        o = rcefMainCreateTask(&D_00313CB0, func_01B01540);
+        o = rcefMainCreateTask(&D_00313CB0, rcef_kick_par_fade_in_task);
         o->pos[0] = pos[0];
         o->pos[1] = pos[1];
         o->pos[2] = pos[2];

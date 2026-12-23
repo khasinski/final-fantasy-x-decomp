@@ -32,7 +32,7 @@ extern u8 g_ovl_dat_09b8[];
 extern u8 g_ovl_mgr[];
 extern void *g_ovl_res;
 
-extern void fn_ovl_2968(void);
+extern void ego_multi_hit_strike_damage_task_09s(void);
 extern void fn_ovl_4808(void *);
 extern void fn_ovl_8500(void *);
 extern void fn_ovl_9688(ComponentTransformInit *msg);
@@ -52,7 +52,7 @@ void ovl_09729_2ab8(Ovl9729Eff *eff, void *tgt, float scale) {
     register u8 *p998 __asm__("$17");
 
     message.words[0] = eff;
-    message.words[1] = (void *)fn_ovl_2968;
+    message.words[1] = (void *)ego_multi_hit_strike_damage_task_09s;
     message.words[2] = eff;
     EgoTask_init(message.words);
 

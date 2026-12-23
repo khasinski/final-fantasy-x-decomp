@@ -23,7 +23,7 @@ typedef struct {
     u8 sub594[0x40];
 } Work9662_09662;
 
-extern void fn_ovl_38b8(void);
+extern void ego_multi_hit_strike_damage_task_025s(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void fn_ovl_c1a8(void *);
@@ -47,7 +47,7 @@ void ovl_09662_3cc8(Work9662_09662 *w, void *target, float scale)
     float cm5;
 
     {
-        register void *v0_ __asm__("$2") = (void *)fn_ovl_38b8; /* DEBT(REG): pin to match ee-gcc register allocation */
+        register void *v0_ __asm__("$2") = (void *)ego_multi_hit_strike_damage_task_025s; /* DEBT(REG): pin to match ee-gcc register allocation */
         p[0] = w;
         p[2] = w;
         p[1] = v0_;

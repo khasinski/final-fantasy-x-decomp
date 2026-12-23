@@ -56,7 +56,7 @@
       "func_01B01598": "0x01B01598",
       "func_01B016D0": "0x01B016D0",
       "func_01B01898": "0x01B01898",
-      "func_01B01908": "0x01B01908",
+      "model_trail_draw": "0x01B01908",
       "effect_target_get_bone_pos": "0x01B03090",
       "effect_target_make_scale_rot_mtx": "0x01B043E0",
       "effect_task_alloc": "0x01B051B0",

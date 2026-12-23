@@ -9,7 +9,7 @@
 extern void func_01B00B68(RcefObj *, float, int, int);
 extern void func_01B01400(W3Task *);
 extern void func_01B014D8(W3Task *);
-extern void func_01B014E0(W3Task *);
+extern void rcef_kick_par_fade_in_task(W3Task *);
 
 extern float rcefLerp(int, float, float, float);
 
@@ -27,7 +27,7 @@ void func_01B01070(W3Task *t)
     if ((D_01B01AB4 & 0xF) == 0) {
         VEC3_COPY(pos, o->pos);
         VEC3_COPY(vel, o->vel);
-        o = rcefMainCreateTask(&D_00313CB0, func_01B014E0);
+        o = rcefMainCreateTask(&D_00313CB0, rcef_kick_par_fade_in_task);
         o->pos[0] = pos[0];
         o->pos[1] = pos[1];
         o->pos[2] = pos[2];

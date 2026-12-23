@@ -15,7 +15,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 
-void ovl_09178_0cb0(BeamWork *work)
+void drain_beam_launch_setup(BeamWork *work)
 {
     sceVu0FMATRIX mat;
     sceVu0FVECTOR p0;

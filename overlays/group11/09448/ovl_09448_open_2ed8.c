@@ -31,7 +31,7 @@ extern void func_01B0B0C0(EgoGroupMotion *);
 extern void func_01B0B930(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B02ED8(EgoGroupCallback *arg)
+void ego_group_staggered_burst_task(EgoGroupCallback *arg)
 {
     union {
         void *p[6];

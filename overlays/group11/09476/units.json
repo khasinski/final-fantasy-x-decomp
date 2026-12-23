@@ -271,8 +271,8 @@
     "functions": 1,
     "syms": {
       "effect_copy_screen_camera_mtx": "0x01B03540",
-      "func_01B05B18": "0x01B05B18",
-      "func_01B05CF0": "0x01B05CF0"
+      "cubic_spline_3d_init": "0x01B05B18",
+      "cubic_spline_3d_eval": "0x01B05CF0"
     },
     "container_layouts": [
       {
@@ -281,8 +281,8 @@
         "text_end": "0x01B01448",
         "syms": {
           "effect_copy_screen_camera_mtx": "0x01B03540",
-          "func_01B05B18": "0x01B05B18",
-          "func_01B05CF0": "0x01B05CF0"
+          "cubic_spline_3d_init": "0x01B05B18",
+          "cubic_spline_3d_eval": "0x01B05CF0"
         }
       },
       {
@@ -291,8 +291,8 @@
         "text_end": "0x01B067D0",
         "syms": {
           "effect_copy_screen_camera_mtx": "0x01B0A440",
-          "func_01B05B18": "0x01B0CA18",
-          "func_01B05CF0": "0x01B0CBF0"
+          "cubic_spline_3d_init": "0x01B0CA18",
+          "cubic_spline_3d_eval": "0x01B0CBF0"
         }
       },
       {
@@ -301,8 +301,8 @@
         "text_end": "0x01B04A18",
         "syms": {
           "effect_copy_screen_camera_mtx": "0x01B07C70",
-          "func_01B05B18": "0x01B0A248",
-          "func_01B05CF0": "0x01B0A420"
+          "cubic_spline_3d_init": "0x01B0A248",
+          "cubic_spline_3d_eval": "0x01B0A420"
         }
       }
     ]

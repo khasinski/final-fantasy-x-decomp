@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 564,
     "syms": {
-      "fn_ovl_2968": "0x01B02968",
+      "ego_multi_hit_strike_damage_task_09s": "0x01B02968",
       "fn_ovl_4808": "0x01B04808",
       "fn_ovl_8500": "0x01B08500",
       "fn_ovl_9688": "0x01B09688",
@@ -36,7 +36,7 @@
         "text_start": "0x01B02AB8",
         "text_end": "0x01B02CEC",
         "syms": {
-          "fn_ovl_2968": "0x01B02968",
+          "ego_multi_hit_strike_damage_task_09s": "0x01B02968",
           "fn_ovl_4808": "0x01B04808",
           "fn_ovl_8500": "0x01B08500",
           "fn_ovl_9688": "0x01B09688",

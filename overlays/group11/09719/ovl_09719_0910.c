@@ -16,8 +16,8 @@ extern ScriptSlotCallback g_tbl_470[];
 extern P8SeqCmd g_tbl_4c0[];
 extern P8Targets g_tbl_510;
 extern P8Fade g_fade_5050[2];
-extern void fn_ovl_0c60(struct ScriptWork *, int);
-extern void fn_ovl_0cd8(struct ScriptWork *, int);
+extern void effect_env_tri_draw_shape1(struct ScriptWork *, int);
+extern void effect_env_tri_draw_shape8(struct ScriptWork *, int);
 extern void effect_env_tri_particles_task(P8Task *);
 extern void particle_apply_damage(P8PObj *);
 
@@ -54,8 +54,8 @@ int ovl_09719_0910(void)
     effect_targets_pick_weighted_hits(order);
     obj = g_obj_5120;
     heading = effect_target_get_yaw(-1);
-    g_tbl_428[10] = fn_ovl_0c60;
-    g_tbl_470[13] = fn_ovl_0cd8;
+    g_tbl_428[10] = effect_env_tri_draw_shape1;
+    g_tbl_470[13] = effect_env_tri_draw_shape8;
 
     for (i = 0; i < g_tbl_510.total; i++) {
         int slot = order[i];

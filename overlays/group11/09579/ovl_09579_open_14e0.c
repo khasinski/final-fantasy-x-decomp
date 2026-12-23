@@ -4,10 +4,10 @@
 
 
 extern void func_01B00A68(W3Task *);
-extern void func_01B015B0(W3Task *);
+extern void rcef_kick_par_fade_out_task(W3Task *);
 extern void rcefMainKickPar(RcefMainCtx *, RcefObj *, int, int);
 
-void func_01B014E0(W3Task *t)
+void rcef_kick_par_fade_in_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -21,11 +21,11 @@ void func_01B014E0(W3Task *t)
     o->rgba[3] = 0.0f;
     o->rgba_vel[3] = 1.0f / (float)(D_01B01AB8 / 4);
     rcefMainKickPar(&D_00313CB0, o, 0, 3);
-    rcefTaskSetSeq(t, func_01B015B0);
+    rcefTaskSetSeq(t, rcef_kick_par_fade_out_task);
     rcefTaskWait(t, D_01B01AB8 / 4);
 }
 
-void func_01B015B0(W3Task *t)
+void rcef_kick_par_fade_out_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     int dur = D_01B01AB8 - (D_01B01AB8 / 4);
@@ -35,7 +35,7 @@ void func_01B015B0(W3Task *t)
     rcefTaskWait(t, dur);
 }
 
-void func_01B01630(W3Task *t)
+void rcef_spark_child_spawn_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float pos[4];

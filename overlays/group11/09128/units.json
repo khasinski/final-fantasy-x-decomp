@@ -663,8 +663,8 @@
     "discovered_code_bytes": 568,
     "syms": {
       "effect_env_tri_particles_task": "0x01B00B68",
-      "fn_ovl_0bf0": "0x01B00BF0",
-      "fn_ovl_0c68": "0x01B00C68",
+      "effect_env_tri_draw_shape1": "0x01B00BF0",
+      "effect_env_tri_draw_shape8": "0x01B00C68",
       "effect_target_get_yaw": "0x01B00F78",
       "effect_target_get_pos": "0x01B010A0",
       "effect_target_is_flying": "0x01B019E0",

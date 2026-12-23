@@ -119,7 +119,7 @@
     "syms": {
       "D_01B007B8": "0x01B007B8",
       "D_01B00AA0": "0x01B00AA0",
-      "func_01B03410": "0x01B03410"
+      "effect_chr_build_mdc_delhide": "0x01B03410"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

@@ -216,7 +216,7 @@
     "functions": 1,
     "discovered_code_bytes": 2092,
     "syms": {
-      "func_01B00E40": "0x01B00E40",
+      "vu0_project_points_pipelined": "0x01B00E40",
       "effect_copy_screen_camera_mtx": "0x01B04DA0"
     }
   },

@@ -13,7 +13,7 @@ extern ShapeDrawParams D_01B012F0;
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
-void func_01B01E38(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
+void model_trail_draw(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
 {
     TrailPoint4 mat0[4];
     TrailPoint4 mat1[4];

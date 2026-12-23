@@ -174,7 +174,7 @@
     "functions": 1,
     "discovered_code_bytes": 2084,
     "syms": {
-      "func_01B00C60": "0x01B00C60",
+      "vu0_project_points_pipelined": "0x01B00C60",
       "effect_copy_screen_camera_mtx": "0x01B03960"
     },
     "container_layouts": [
@@ -183,7 +183,7 @@
         "text_start": "0x01B00CB0",
         "text_end": "0x01B014D4",
         "syms": {
-          "func_01B00C60": "0x01B00C60",
+          "vu0_project_points_pipelined": "0x01B00C60",
           "effect_copy_screen_camera_mtx": "0x01B03960"
         }
       }

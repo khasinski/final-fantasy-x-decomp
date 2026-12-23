@@ -428,7 +428,7 @@
     "discovered_code_bytes": 48,
     "syms": {
       "D_01B00AC0": "0x01B00AC0",
-      "func_01B03440": "0x01B03440"
+      "effect_chr_build_mdc_delhide": "0x01B03440"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
