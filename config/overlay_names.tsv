@@ -4261,3 +4261,39 @@ overlays/group11/09612/ovl_09612_2c38.c	func_01B02C38	ifrit_summon_debris_explod
 overlays/group11/09612/ovl_09612_01b02e00.c	func_01B02E00	dark_ifrit_summon_drop_prepare	Positions Dark Ifrit 120 units above the arena before the drop.
 overlays/group11/09612/ovl_09612_01b02e00.c	func_01B02E20	dark_ifrit_summon_drop_step	Advances Dark Ifrit's rapid downward drop toward the arena floor.
 overlays/group11/09612/ovl_09612_01b02e00.c	func_01B02E40	dark_ifrit_summon_landing_impact_start	Snaps Dark Ifrit to ground, starts landing shockwave emitter 7, blur, shake, gray fade, and zoom blur.
+overlays/group11/09212/ovl_09212_1af8.c	func_01B01AF8	bahamut_summon_back_color_lerp_step	Interpolates background RGB toward target color each frame and applies via yiSetBackColor.
+overlays/group11/09212/ovl_09212_1af8.c	func_01B01B90	bahamut_summon_build_mdc_model	Builds the offscreen MDC model copy of Bahamut using temporary texture base 0x3C00/0x2EE0.
+overlays/group11/09212/ovl_09212_1af8.c	func_01B01C00	bahamut_summon_draw_fading_model	Draws Bahamut's MDC model with fading base/light levels driven by scene->set.fadeFrames.
+overlays/group11/09212/ovl_09212_1af8.c	func_01B01DC8	model_trail_init	Initializes a ModelTrail instance with its shape resource, default colors/scales, and clears all 128 valid flags.
+overlays/group11/09212/ovl_09212_2280.c	func_01B02280	bahamut_summon_pause_chr_effects	Disables character texture load trigger and pauses all character effects for Bahamut summon.
+overlays/group11/09212/ovl_09212_22a8.c	func_01B022A8	bahamut_summon_intro_flash_zoom_start	Sets focus depth and starts the dual white screen flashes and zoom blur for Bahamut summon intro.
+overlays/group11/09212/ovl_09212_23f0.c	func_01B023F0	bahamut_summon_set_back_color_from_script	Reads RGB and duration from the effect script register block and starts a background color lerp.
+overlays/group11/09212/ovl_09212_23f0.c	func_01B02438	bahamut_summon_wing_trails_task	Draws four wing bone ModelTrails each frame and fades their alpha out once trails are disabled.
+overlays/group11/09212/ovl_09212_start_trails.c	func_01B02510	bahamut_summon_start_wing_trails	Starts Bahamut's distant approach emitter, sets approach velocity/pitch, initializes 4 wing trails, and queues the trail draw task.
+overlays/group11/09212/ovl_09212_28b0.c	func_01B028B0	bahamut_summon_approach_spin_step	Advances Bahamut's horizontal approach with jitter and yaw spin while fading emitter 5.
+overlays/group11/09212/ovl_09212_28b0.c	func_01B02A20	bahamut_summon_start_emblem_burst	Starts emitter 4 at the summon origin aligned to Bahamut's yaw.
+overlays/group11/09212/ovl_09212_28b0.c	func_01B02A98	bahamut_summon_start_ascent_burst	Frees approach emitter 5, starts ascent emitter 3, resets 4 wing trails, restores shade color, and starts screen blur.
+overlays/group11/09212/ovl_09212_28b0.c	func_01B02C30	bahamut_summon_rise_step	Raises Bahamut vertically by 15 units per frame.
+overlays/group11/09212/ovl_09212_28b0.c	func_01B02C50	bahamut_summon_decel_rise_step	Applies decelerating upward rise to Bahamut's vertical position.
+overlays/group11/09212/ovl_09212_2c78.c	func_01B02C78	bahamut_summon_fade_wing_trails	Clears the wing-trail enabled flag so active wing trails fade out.
+overlays/group11/09212/ovl_09212_2c88.c	func_01B02C88	bahamut_summon_fade_ascent_emitters_step	Fades emitters 3 and 4 over 10 frames via script reg[0] countdown, then frees both and resumes script.
+overlays/group11/09212/ovl_09212_2c88.c	func_01B02D38	bahamut_summon_start_descent	Starts sky emitter 1 overhead, sets Bahamut transparent at -260 height with initial spin, and enables trails.
+overlays/group11/09212/ovl_09212_2c88.c	func_01B02E80	bahamut_summon_fade_in_opaque	Fades Bahamut to opaque over 10 frames via effect_target_set_transparent.
+overlays/group11/09212/ovl_09212_2c88.c	func_01B02E98	bahamut_summon_descent_spin_step	Spins Bahamut's yaw while descending 15 units per frame and ramping wing trail alpha up to 24.
+overlays/group11/09212/ovl_09212_01b02f80.c	func_01B02F80	bahamut_summon_fading_model_task	Decrements fadeFrames counter and draws Bahamut's fading MDC model each frame.
+overlays/group11/09212/ovl_09212_2fa0.c	func_01B02FA0	bahamut_summon_start_lit_descent	Reinitializes wing trails, starts descent emitters 6 and 7, initializes trail lighting, and queues the fading model draw task.
+overlays/group11/09212/ovl_09212_01b032d0.c	func_01B032D0	bahamut_summon_lit_descent_step	Advances Bahamut's lit descent with rotating point-light flicker, bezier light intensity, and Sg_SetFocus jitter.
+overlays/group11/09212/ovl_09212_35e0.c	func_01B035E0	bahamut_summon_landing_impact_start	Frees descent emitters, offsets Yuna, snaps Bahamut to ground, and starts landing emitters, blur, and screen shake.
+overlays/group11/09643/ovl_09643_0ee0.c	func_01B00EE0	bahamut_summon_short_init	Initializes battle targets, pools, VRAM, textures (0..2), sounds, and audio stream for short Bahamut summon.
+overlays/group11/09643/ovl_09643_15c8.c	func_01B015C8	bahamut_summon_back_color_lerp_step	Interpolates background RGB toward target color each frame and applies via yiSetBackColor.
+overlays/group11/09643/ovl_09643_15c8.c	func_01B01660	bahamut_summon_build_mdc_model	Builds the offscreen MDC model copy of Bahamut using temporary texture base 0x3C00/0x2EE0.
+overlays/group11/09643/ovl_09643_15c8.c	func_01B016D0	bahamut_summon_draw_fading_model	Draws Bahamut's MDC model with fading base/light levels driven by scene->set.fadeFrames.
+overlays/group11/09643/ovl_09643_15c8.c	func_01B01898	model_trail_init	Initializes a ModelTrail instance with its shape resource, default colors/scales, and clears all 128 valid flags.
+overlays/group11/09643/ovl_09643_1d50.c	func_01B01D50	bahamut_summon_wing_trails_task	Draws four wing bone ModelTrails each frame and fades their alpha out once trails are disabled.
+overlays/group11/09643/ovl_09643_1d50.c	func_01B01E28	bahamut_summon_pause_chr_effects	Disables character texture load trigger and pauses all character effects for Bahamut summon.
+overlays/group11/09643/ovl_09643_1d50.c	func_01B01E50	bahamut_summon_short_intro_trails_start	Sets focus depth, triggers a single white flash fade-out, initializes 4 wing trails, and queues the trail draw task.
+overlays/group11/09643/ovl_09643_1d50.c	func_01B01F80	bahamut_summon_set_back_color_from_script	Reads RGB and duration from the effect script register block and starts a background color lerp.
+overlays/group11/09643/ovl_09643_1d50.c	func_01B01FC8	bahamut_summon_fade_wing_trails	Clears the wing-trail enabled flag so active wing trails fade out.
+overlays/group11/09643/ovl_09643_1d50.c	func_01B01FD8	bahamut_summon_fading_model_task	Decrements fadeFrames counter and draws Bahamut's fading MDC model each frame.
+overlays/group11/09643/ovl_09643_1d50.c	func_01B01FF8	bahamut_summon_start_lit_descent	Reinitializes wing trails, starts descent emitters 6 and 7, initializes trail lighting, and queues the fading model draw task.
+overlays/group11/09643/ovl_09643_2638.c	func_01B02638	bahamut_summon_landing_impact_start	Frees descent emitters, offsets Yuna, snaps Bahamut to ground, and starts landing emitters, blur, and screen shake.

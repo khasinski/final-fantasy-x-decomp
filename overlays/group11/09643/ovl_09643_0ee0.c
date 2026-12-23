@@ -17,7 +17,7 @@ void effect_tex_clut_cue_range(void *a0, int a1, int a2);
 void effect_sound_cue_range(void *a0, int a1, int a2);
 void effect_sound_stream_cue(void *a0, int a1, int a2);
 
-int func_01B00EE0(int a0)
+int bahamut_summon_short_init(int a0)
 {
     D_01B09358 = a0;
     effect_targets_init_battle();

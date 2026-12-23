@@ -77,8 +77,8 @@ void op_et_tex_load_triger(s32);
 int MsPauseChrEffectAll(s32);
 void func_0029A890(void);
 
-void func_01B01AF8(void *);
-void func_01B01B90(void);
+void bahamut_summon_back_color_lerp_step(void *);
+void bahamut_summon_build_mdc_model(void);
 float effect_target_get_yaw(s32);
 void effect_target_get_pos(s32, void *, s32);
 void effect_target_bindeff_on(s32);
@@ -129,7 +129,7 @@ s32 bahamut_summon_scene_init(void)
     mgr->cfg = P8ParticleConfig(D_01B0FE70, 0);
     particle_mgr_init(mgr, D_01B00040, base, 0x40000);
     bahamut_summon_work_init();
-    func_01B01B90();
+    bahamut_summon_build_mdc_model();
     bahamut_summon_camera_init();
     effect_script_start(&D_01B0A7E8, D_01B00848);
     effect_script_start(&D_01B0A848, D_01B00CF0);
@@ -157,7 +157,7 @@ void bahamut_summon_script_task(P8Task *a0)
         copy_q(&w->q9F0, &w->qAB0);
         effect_motion_seq_update(&D_01B0A8A8);
         effect_motion_seq_update(&D_01B0A8C8);
-        func_01B01AF8(&w->vEC0);
+        bahamut_summon_back_color_lerp_step(&w->vEC0);
         effect_camera_update_all();
     } else {
         w->w31D8 = 1;

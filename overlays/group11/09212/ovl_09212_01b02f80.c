@@ -6,14 +6,14 @@ typedef struct Ovl09212Work_09212 {
 } Ovl09212Work_09212;
 
 extern Ovl09212Work_09212 *D_01B0A8E8;
-void func_01B01C00(void);
+void bahamut_summon_draw_fading_model(void);
 
-void func_01B02F80(void)
+void bahamut_summon_fading_model_task(void)
 {
     Ovl09212Work_09212 *w = D_01B0A8E8;
 
     if (w->w31D0 > 0) {
         w->w31D0--;
     }
-    func_01B01C00();
+    bahamut_summon_draw_fading_model();
 }

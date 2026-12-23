@@ -7,7 +7,7 @@ void Sg_SetFocus(int a0, int a1);
 void effect_color_flash_start(void *a0, int a1);
 void effect_zoom_blur_start(void *a0, int a1, int a2);
 
-void func_01B022A8(void)
+void bahamut_summon_intro_flash_zoom_start(void)
 {
     u8 *s0;
     u8 *a2;

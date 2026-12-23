@@ -18,7 +18,7 @@ void effect_screen_blur_start(BlurTrack *a0, int a1);
 void effect_screen_shake_start(ParticleShake *a0, int a1);
 void effect_set_map_draw_group2(int a0);
 
-#define SHARED_FN func_01B02638
+#define SHARED_FN bahamut_summon_landing_impact_start
 #define SHARED_S1 D_01B094A8
 #define SHARED_S2 particle_mgr_free
 #define SHARED_S3 D_01B09360

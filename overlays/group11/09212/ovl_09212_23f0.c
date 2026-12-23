@@ -8,7 +8,7 @@ void sceVu0UnitMatrix(void *a0);
 void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void model_trail_draw(void *a0, void *a1, void *a2);
 
-void func_01B023F0(u8 *a0)
+void bahamut_summon_set_back_color_from_script(u8 *a0)
 {
     int c[4];
 
@@ -19,7 +19,7 @@ void func_01B023F0(u8 *a0)
     bahamut_summon_back_color_lerp_start(c, *(int *)(a0 + 0x38));
 }
 
-void func_01B02438(void)
+void bahamut_summon_wing_trails_task(void)
 {
     float m[4][4];
     float pos[4];

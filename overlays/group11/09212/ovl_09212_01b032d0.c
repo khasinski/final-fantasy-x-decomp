@@ -32,7 +32,7 @@ extern Ovl09212Work_09212_01b032d0 *D_01B0A8E8;
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
 float bezier_eval_quad(float, float, float, float);
 
-void func_01B032D0(void)
+void bahamut_summon_lit_descent_step(void)
 {
     Ovl09212Work_09212_01b032d0 *w = D_01B0A8E8;
     float mtx[4][4];

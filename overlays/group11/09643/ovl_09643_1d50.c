@@ -18,16 +18,16 @@ int MsPauseChrEffectAll(int a0);
 void func_0029A878(void);
 void effect_color_flash_start(void *a0, int a1);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
-void func_01B01898(ModelTrail *trail, TrailRes *resource);
+void model_trail_init(ModelTrail *trail, TrailRes *resource);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 void bahamut_summon_back_color_lerp_start(void *a0, int a1);
-void func_01B016D0(void);
+void bahamut_summon_draw_fading_model(void);
 void particle_mgr_free(void *a0, void *a1);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
-void func_01B01D50(P8Task *task)
+void bahamut_summon_wing_trails_task(P8Task *task)
 {
     float m[4][4];
     float pos[4];
@@ -53,14 +53,14 @@ void func_01B01D50(P8Task *task)
     }
 }
 
-void func_01B01E28(void)
+void bahamut_summon_pause_chr_effects(void)
 {
     op_et_tex_load_triger(0);
     MsPauseChrEffectAll(0);
     func_0029A878();
 }
 
-void func_01B01E50(void)
+void bahamut_summon_short_intro_trails_start(void)
 {
     u8 *s3;
     u8 *v0;
@@ -87,7 +87,7 @@ void func_01B01E50(void)
     s1 = *particle_mgr_get_shape_anim(D_01B09360, 8);
     trail = ((FadeScene *)s3)->set.trails;
     for (i = 0; i < 4; i++) {
-        func_01B01898(trail, s1);
+        model_trail_init(trail, s1);
         trail->steps = 0x96;
         trail->spacing = 4.0f;
         trail->startColor.rgba[3] = 0x18;
@@ -95,13 +95,13 @@ void func_01B01E50(void)
     }
     ((FadeScene *)s3)->set.enabled = 1;
     if (((FadeScene *)s3)->set.updateTask == 0) {
-        P8Task *t = effect_task_alloc(func_01B01D50);
+        P8Task *t = effect_task_alloc(bahamut_summon_wing_trails_task);
         effect_task_enqueue(t);
         ((FadeScene *)s3)->set.updateTask = t;
     }
 }
 
-void func_01B01F80(u8 *a0)
+void bahamut_summon_set_back_color_from_script(u8 *a0)
 {
     int c[4];
 
@@ -112,12 +112,12 @@ void func_01B01F80(u8 *a0)
     bahamut_summon_back_color_lerp_start(c, *(int *)(a0 + 0x38));
 }
 
-void func_01B01FC8(void)
+void bahamut_summon_fade_wing_trails(void)
 {
     ((FadeScene *)D_01B094A8)->set.enabled = 0;
 }
 
-void func_01B01FD8(P8Task *task)
+void bahamut_summon_fading_model_task(P8Task *task)
 {
     u8 *w = D_01B094A8;
     FadeScene *scene = (FadeScene *)w;
@@ -125,19 +125,19 @@ void func_01B01FD8(P8Task *task)
     if (scene->set.fadeFrames > 0) {
         (scene->set.fadeFrames)--;
     }
-    func_01B016D0();
+    bahamut_summon_draw_fading_model();
 }
 
-#define SHARED_FN func_01B01FF8
+#define SHARED_FN bahamut_summon_start_lit_descent
 #define SHARED_S1 D_01B094A8
 #define SHARED_S2 particle_mgr_get_shape_anim
 #define SHARED_S3 D_01B09360
-#define SHARED_S4 func_01B01898
+#define SHARED_S4 model_trail_init
 #define SHARED_S5 particle_mgr_free
 #define SHARED_S6 particle_mgr_start
 #define SHARED_S7 effect_target_make_scale_rot_mtx
 #define SHARED_S8 effect_task_alloc
-#define SHARED_S9 func_01B01FD8
+#define SHARED_S9 bahamut_summon_fading_model_task
 #define SHARED_S10 effect_task_enqueue
 #include "shared/func_01B02FA0_09212.inc.c"
 #undef SHARED_FN
