@@ -9,17 +9,17 @@ void rcefObjAttachChr(RcefObj *o, int chr, int bone);
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 float rcefGetChrDir(int chr);
 
-void func_01B01008(W3Task *t);
-void func_01B011D0(W3Task *t);
-void func_01B01288(W3Task *t);
-void func_01B01468(W3Task *t);
-void func_01B01590(W3Task *t);
-void func_01B01608(W3Task *t);
-void func_01B01650(W3Task *t);
+void all_attack_task_end_seq(W3Task *t);
+void all_attack_upper_muzzle_burst_seq(W3Task *t);
+void all_attack_lower_muzzle_burst_seq(W3Task *t);
+void all_attack_projectile_impact_seq(W3Task *t);
+void all_attack_impact_blast_se_seq(W3Task *t);
+void all_attack_impact_se_wait_seq(W3Task *t);
+void all_attack_impact_blast_seq(W3Task *t);
 
 #define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
-void func_01B01018(W3Task *t)
+void all_attack_upper_muzzle_glow_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     RcefMainCtx *c = &D_00313CB0;
@@ -38,11 +38,11 @@ void func_01B01018(W3Task *t)
     o->scale[2] = 0.1f;
     o->scale[3] = 0;
     rcefMainKickPar(c, o, 0, 3);
-    rcefTaskSetSeq(t, func_01B01008);
+    rcefTaskSetSeq(t, all_attack_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B010D0(W3Task *t)
+void all_attack_lower_muzzle_glow_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     RcefMainCtx *c = &D_00313CB0;
@@ -57,20 +57,20 @@ void func_01B010D0(W3Task *t)
     o->scale[2] = 0.1f;
     o->scale[3] = 0;
     rcefMainKickPar(c, o, 0, 3);
-    rcefTaskSetSeq(t, func_01B01008);
+    rcefTaskSetSeq(t, all_attack_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B01170(W3Task *t)
+void all_attack_spawn_muzzle_pair_seq(W3Task *t)
 {
     RcefMainCtx *c = &D_00313CB0;
 
-    rcefMainCreateTask(c, func_01B011D0);
-    rcefMainCreateTask(c, func_01B01288);
+    rcefMainCreateTask(c, all_attack_upper_muzzle_burst_seq);
+    rcefMainCreateTask(c, all_attack_lower_muzzle_burst_seq);
     t->flags |= 4;
 }
 
-void func_01B011D0(W3Task *t)
+void all_attack_upper_muzzle_burst_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     RcefMainCtx *c = &D_00313CB0;
@@ -89,11 +89,11 @@ void func_01B011D0(W3Task *t)
     o->scale[2] = 0.02f;
     o->scale[3] = 0;
     rcefMainKickPar(c, o, 0, 4);
-    rcefTaskSetSeq(t, func_01B01008);
+    rcefTaskSetSeq(t, all_attack_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B01288(W3Task *t)
+void all_attack_lower_muzzle_burst_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     RcefMainCtx *c = &D_00313CB0;
@@ -108,11 +108,11 @@ void func_01B01288(W3Task *t)
     o->scale[2] = 0.02f;
     o->scale[3] = 0;
     rcefMainKickPar(c, o, 0, 4);
-    rcefTaskSetSeq(t, func_01B01008);
+    rcefTaskSetSeq(t, all_attack_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B01328(W3Task *t)
+void all_attack_projectile_launch_seq(W3Task *t)
 {
     float p0[4];
     float p1[4];
@@ -146,11 +146,11 @@ void func_01B01328(W3Task *t)
     o->scale[2] = 0.06f;
     o->scale[3] = z;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
-    rcefTaskSetSeq(t, func_01B01468);
+    rcefTaskSetSeq(t, all_attack_projectile_impact_seq);
     rcefTaskWait(t, 20);
 }
 
-void func_01B01468(W3Task *t)
+void all_attack_projectile_impact_seq(W3Task *t)
 {
     int idx = t->frame[t->sp].count;
     RcefObj *o;
@@ -158,9 +158,9 @@ void func_01B01468(W3Task *t)
     float *p;
 
     if (idx & 1) {
-        o = rcefMainCreateTask(&D_00313CB0, func_01B01650);
+        o = rcefMainCreateTask(&D_00313CB0, all_attack_impact_blast_seq);
     } else {
-        o = rcefMainCreateTask(&D_00313CB0, func_01B01590);
+        o = rcefMainCreateTask(&D_00313CB0, all_attack_impact_blast_se_seq);
     }
     ang = rcefGetChrDir(D_01B019B0[idx / 2]);
     p = D_01B01970[idx];
@@ -172,11 +172,11 @@ void func_01B01468(W3Task *t)
     o->rot[1] = (-ang - 1.5707964f) * 57.29578f;
     o->rot[2] = 0.0f;
     o->rot[3] = 0;
-    rcefTaskSetSeq(t, func_01B01008);
+    rcefTaskSetSeq(t, all_attack_task_end_seq);
     rcefTaskWait(t, 10);
 }
 
-void func_01B01590(W3Task *t)
+void all_attack_impact_blast_se_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -186,6 +186,6 @@ void func_01B01590(W3Task *t)
     o->scale[2] = 0.05f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
-    rcefTaskSetSeq(t, func_01B01608);
+    rcefTaskSetSeq(t, all_attack_impact_se_wait_seq);
     rcefTaskWait(t, 9);
 }

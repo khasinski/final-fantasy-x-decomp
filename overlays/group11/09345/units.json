@@ -13,7 +13,7 @@
       "D_01B019C0": "0x01B019C0",
       "D_01B00610": "0x01B00610",
       "D_00313CB0": "0x00313CB0",
-      "func_01B00648": "0x01B00648"
+      "all_attack_init_targets_seq": "0x01B00648"
     }
   },
   {
@@ -26,10 +26,10 @@
     "functions": 5,
     "discovered_code_bytes": 376,
     "syms": {
-      "func_01B01170": "0x01B01170",
+      "all_attack_spawn_muzzle_pair_seq": "0x01B01170",
       "D_00313E48": "0x00313E48",
       "D_00313CB0": "0x00313CB0",
-      "func_01B00BA8": "0x01B00BA8"
+      "all_attack_first_volley_fire_seq": "0x01B00BA8"
     }
   },
   {
@@ -42,8 +42,8 @@
     "functions": 2,
     "discovered_code_bytes": 200,
     "syms": {
-      "func_01B00DF8": "0x01B00DF8",
-      "func_01B01170": "0x01B01170",
+      "all_attack_second_volley_fire_seq": "0x01B00DF8",
+      "all_attack_spawn_muzzle_pair_seq": "0x01B01170",
       "D_00313CB0": "0x00313CB0"
     }
   },
@@ -70,7 +70,7 @@
     "functions": 5,
     "discovered_code_bytes": 544,
     "syms": {
-      "func_01B01008": "0x01B01008",
+      "all_attack_task_end_seq": "0x01B01008",
       "D_00313CB0": "0x00313CB0"
     }
   },
@@ -91,7 +91,7 @@
     "syms": {
       "D_01B01970": "0x01B01970",
       "D_01B019B0": "0x01B019B0",
-      "func_01B00A20": "0x01B00A20",
+      "all_attack_ready_seq": "0x01B00A20",
       "D_00313CB0": "0x00313CB0"
     }
   },
@@ -105,9 +105,9 @@
     "functions": 1,
     "discovered_code_bytes": 380,
     "syms": {
-      "func_01B00D28": "0x01B00D28",
-      "func_01B01328": "0x01B01328",
-      "func_01B016C8": "0x01B016C8",
+      "all_attack_second_volley_motion_seq": "0x01B00D28",
+      "all_attack_projectile_launch_seq": "0x01B01328",
+      "all_attack_damage_delay_seq": "0x01B016C8",
       "D_00313CB0": "0x00313CB0"
     }
   },
@@ -121,8 +121,8 @@
     "functions": 1,
     "discovered_code_bytes": 348,
     "syms": {
-      "func_01B00F58": "0x01B00F58",
-      "func_01B01328": "0x01B01328",
+      "all_attack_recover_motion_seq": "0x01B00F58",
+      "all_attack_projectile_launch_seq": "0x01B01328",
       "D_00313CB0": "0x00313CB0"
     }
   },
@@ -138,9 +138,9 @@
     "syms": {
       "D_01B01970": "0x01B01970",
       "D_01B019B0": "0x01B019B0",
-      "func_01B01008": "0x01B01008",
-      "func_01B01608": "0x01B01608",
-      "func_01B01650": "0x01B01650",
+      "all_attack_task_end_seq": "0x01B01008",
+      "all_attack_impact_se_wait_seq": "0x01B01608",
+      "all_attack_impact_blast_seq": "0x01B01650",
       "D_00313CB0": "0x00313CB0"
     }
   }

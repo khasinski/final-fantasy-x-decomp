@@ -10,7 +10,7 @@ float rcVec3fLength(Vec4 *v);
 void rcefGetChrMatrixOpt(int chr, int idx, float *out_mat);
 int func_002EFD78(void);
 
-void func_01B00A20(W3Task *t);
+void all_attack_ready_seq(W3Task *t);
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
@@ -20,7 +20,7 @@ void func_01B00A20(W3Task *t);
 
 #define RAND_SCALE() ((float)func_002EFD78() * 4.6566128730773926e-10f * 0.4f + 1.0f)
 
-void func_01B00648(W3Task *t)
+void all_attack_init_targets_seq(W3Task *t)
 {
     float p0[4];
     float p1[4];
@@ -74,6 +74,6 @@ void func_01B00648(W3Task *t)
     VEC3_ADD(D_01B01970[3], vx2, vz2);
     VEC3_ADD(D_01B01970[3], D_01B01970[3], mat[3]);
 
-    rcefTaskSetSeq(t, func_01B00A20);
+    rcefTaskSetSeq(t, all_attack_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

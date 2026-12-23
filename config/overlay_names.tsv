@@ -2114,3 +2114,29 @@ overlays/group11/09426/ovl_09426.c	func_01B01228	megiddo_flame_orb_ember_seq	Spa
 overlays/group11/09426/ovl_09426.c	func_01B01428	megiddo_flame_charge_aura_seq	Attaches scale-0.04 charge aura particle (0, 3) to caster bone 41 and waits for particle end
 overlays/group11/09426/ovl_09426.c	func_01B014D8	megiddo_flame_shadow_init_seq	Initializes ground shadow mesh (scale 3.0, rotX 90, alpha 0.4) via rcefObjSetupDraw(2)
 overlays/group11/09426/ovl_09426.c	func_01B01578	megiddo_flame_shadow_track_seq	Updates ground shadow XZ position under orb at y=-0.1f until flight finishes
+overlays/group11/09345/ovl_09345_init.c	func_01B00648	all_attack_init_targets_seq	Computes 4 randomized projectile landing points around first and last targets in 09345 All
+overlays/group11/09345/ovl_09345_next_b_tasks_a.c	func_01B00A20	all_attack_ready_seq	Calls rcefEffectReady(0) and waits for motion level in 09345 All
+overlays/group11/09345/ovl_09345_next_b_tasks_a.c	func_01B00A68	all_attack_prep_motion_seq	Sets caster motion 0x79 and waits 30 frames before facing target
+overlays/group11/09345/ovl_09345_next_b_tasks_a.c	func_01B00AB0	all_attack_face_first_target_seq	Rotates caster toward targets[0] and waits 6 frames
+overlays/group11/09345/ovl_09345_next_b_tasks_a.c	func_01B00B08	all_attack_first_volley_delay_seq	Waits 20 frames before starting first volley motion
+overlays/group11/09345/ovl_09345_next_b_tasks_a.c	func_01B00B40	all_attack_first_volley_motion_seq	Sets caster motion 0xB0, spawns muzzle burst pair, and waits 3 frames
+overlays/group11/09345/ovl_09345_open_a.c	func_01B00BA8	all_attack_first_volley_fire_seq	Plays SE 0, fires projectiles 0 and 1 from caster bones 0x18/0x25, spawns damage scheduler, waits motion
+overlays/group11/09345/ovl_09345_next_b_tasks_b.c	func_01B00D28	all_attack_second_volley_motion_seq	Faces last target, sets caster motion 0xB1, and waits 12 frames
+overlays/group11/09345/ovl_09345_next_b_tasks_b.c	func_01B00DA8	all_attack_second_volley_flash_seq	Spawns muzzle burst pair and waits 3 frames before firing second volley
+overlays/group11/09345/ovl_09345_open_b.c	func_01B00DF8	all_attack_second_volley_fire_seq	Plays SE 0, fires projectiles 2 and 3 from caster bones 0x18/0x25, and waits 5 frames
+overlays/group11/09345/ovl_09345_next_b_tasks_c.c	func_01B00F58	all_attack_recover_motion_seq	Sets caster recovery motion 0xB2 and waits for motion completion
+overlays/group11/09345/ovl_09345_next_b_tasks_c.c	func_01B00FC8	all_attack_finish_seq	Resets caster motion and waits until only root task remains
+overlays/group11/09345/ovl_09345_next_b_tasks_c.c	func_01B01008	all_attack_task_end_seq	Sets W3Task finish flag 4 to end a 09345 All subtask
+overlays/group11/09345/ovl_09345_open_c.c	func_01B01018	all_attack_upper_muzzle_glow_seq	Attaches scale-0.1 muzzle glow par (0, 3) to caster bone 0x18 at y=+23
+overlays/group11/09345/ovl_09345_open_c.c	func_01B010D0	all_attack_lower_muzzle_glow_seq	Attaches scale-0.1 muzzle glow par (0, 3) to caster bone 0x25 at y=-23
+overlays/group11/09345/ovl_09345_open_c.c	func_01B01170	all_attack_spawn_muzzle_pair_seq	Spawns upper and lower muzzle burst tasks and ends
+overlays/group11/09345/ovl_09345_open_c.c	func_01B011D0	all_attack_upper_muzzle_burst_seq	Attaches scale-0.02 muzzle burst par (0, 4) to caster bone 0x18 at y=+23
+overlays/group11/09345/ovl_09345_open_c.c	func_01B01288	all_attack_lower_muzzle_burst_seq	Attaches scale-0.02 muzzle burst par (0, 4) to caster bone 0x25 at y=-23
+overlays/group11/09345/ovl_09345_open_c.c	func_01B01328	all_attack_projectile_launch_seq	Launches parabolic projectile par (0, 0) from o->pos toward D_01B01970[idx] with gravity 0.6
+overlays/group11/09345/ovl_09345_open_c.c	func_01B01468	all_attack_projectile_impact_seq	Spawns oriented ground impact blast task (with SE on even idx, silent on odd) at landing point
+overlays/group11/09345/ovl_09345_open_c.c	func_01B01590	all_attack_impact_blast_se_seq	Kicks ground impact blast par (0, 2) and waits 9 frames before triggering SE 1
+overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B01608	all_attack_impact_se_wait_seq	Plays SE 1 and waits for impact particle completion
+overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B01650	all_attack_impact_blast_seq	Kicks silent ground impact blast par (0, 2) and waits for particle completion
+overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B016C8	all_attack_damage_delay_seq	Waits 30 frames before applying first all-target damage hit
+overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B01700	all_attack_first_damage_seq	Applies rcefSetDamage(target, 8) to every target and waits 23 frames
+overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B017A8	all_attack_final_damage_seq	Applies rcefSetDamage(target, 0) to every target and ends the damage scheduler task
