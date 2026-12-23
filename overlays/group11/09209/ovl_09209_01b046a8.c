@@ -6,15 +6,15 @@ typedef struct {
 
 extern Vec3_46A8 g_sym_09a0[2];
 
-extern void func_01B04610(Vec3_46A8 *out);
+extern void diamond_dust_focus_to_cam_local(Vec3_46A8 *out);
 
-void ovl_09209_01b046a8(void)
+void diamond_dust_set_cam_track_mid(void)
 {
     Vec3_46A8 v;
     Vec3_46A8 *p;
     float x, y;
 
-    func_01B04610(&v);
+    diamond_dust_focus_to_cam_local(&v);
     p = g_sym_09a0;
     x = v.x - 0.3558f;
     y = v.y - 20.0f;

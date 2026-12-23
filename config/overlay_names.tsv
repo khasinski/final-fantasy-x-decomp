@@ -3895,3 +3895,33 @@ overlays/group11/09209/ovl_09209_01b03780.c	func_01B039C8	diamond_dust_ice_layer
 overlays/group11/09209/ovl_09209_01b03780.c	func_01B03A00	diamond_dust_ice_layers_show	Clears hide flag bit 0 on ice block and ice mist P8 objects.
 overlays/group11/09209/ovl_09209_01b03a38.c	func_01B03A38	diamond_dust_ice_layers_free_blur	Frees ice block, pillar, and mist P8 emitters and starts 20-frame zoom blur.
 overlays/group11/09209/ovl_09209_01b03af8.c	func_01B03AF8	diamond_dust_snap_spark_start	Starts finger-snap spark P8 emitter (slot 6) at Shiva's hand bone 0x8A oriented at yaw + pi/4.
+overlays/group11/09209/ovl_09209_update_shards.c	func_01B03BE8	diamond_dust_shards_update_task	Per-frame shattered ice shard update/draw task via update_shards.inc.c.
+overlays/group11/09209/ovl_09209_01b04520.c	ovl_09209_01b04520	diamond_dust_shatter_start	Triggers white flash and screen blur, sets 12-frame damage countdown, and enqueues diamond_dust_shards_update_task.
+overlays/group11/09209/ovl_09209_01b045d0.c	func_01B045D0	diamond_dust_shatter_stop	Frees active diamond_dust_shards_update_task.
+overlays/group11/09209/ovl_09209_01b045d0.c	func_01B04610	diamond_dust_focus_to_cam_local	Transforms target focus position vec9F0 into camera slot 0 local space via inverse matrix.
+overlays/group11/09209/ovl_09209_01b04668.c	func_01B04668	diamond_dust_set_cam_ref_low	Writes camera-local focus XZ with Y=-4.0 into Diamond Dust camera reference vector.
+overlays/group11/09209/ovl_09209_01b046a8.c	ovl_09209_01b046a8	diamond_dust_set_cam_track_mid	Updates two Diamond Dust camera track waypoints relative to camera-local focus position.
+overlays/group11/09209/ovl_09209_01b04730.c	func_01B04730	diamond_dust_set_cam_track_close	Updates close-up Diamond Dust camera waypoint relative to camera-local focus position.
+overlays/group11/09209/ovl_09209_01b04798.c	ovl_09209_01b04798	diamond_dust_set_cam_shatter_view	Positions Diamond Dust shatter camera eye/target pair relative to focus, adjusting Z for battle scene 0x01590000.
+overlays/group11/09209/ovl_09209_01b04860.c	ovl_09209_01b04860	diamond_dust_pillar_rescale_target	Rescales ice pillar P8 object (slot 3) to 0.26 and moves it to target focus position.
+overlays/group11/09209/ovl_09209_01b048c0.c	ovl_09209_01b048c0	diamond_dust_pillar_reset_zoom_blur	Resets ice pillar P8 object scale to 0.13 at Shiva origin and starts 117-frame zoom blur.
+overlays/group11/09650/ovl_09650_0c70.c	func_01B00C70	diamond_dust_short_effect_init	Initializes short Diamond Dust overlay, clears VRAM, cues OEF2 textures/sounds and single sound stream.
+overlays/group11/09650/ovl_09650_0e80.c	func_01B00E80	effect_gs_setup_shards_fog	Sends scratchpad GIF A+D packet setting TEST_1, TEX1_1, ZBUF_1 (ZMSK=1), CLAMP_1, and FOGCOL before shard rendering.
+overlays/group11/09650/ovl_09650_draw_shards.c	func_01B010C0	diamond_dust_draw_shard_3pass	Draws a single shattered ice shard in three passes via draw_shards_three_pass.inc.c.
+overlays/group11/09650/ovl_09650_1a60.c	func_01B01A60	diamond_dust_short_scene_start	Carves short Diamond Dust arena, initializes P8 mgr, starts dual EffectScripts and script/particle tasks without MDC capture.
+overlays/group11/09650/ovl_09650_1b98.c	func_01B01B98	diamond_dust_script_task	Runs Diamond Dust dual EffectScripts, motion sequence, and camera updates; runs cleanup and frees task when finished.
+overlays/group11/09650/ovl_09650_1b98.c	func_01B01C48	diamond_dust_particle_task	Updates Diamond Dust P8 particle manager and calls MsEffectTerminate once script finishes.
+overlays/group11/09650/ovl_09650_1cb0.c	func_01B01CB0	diamond_dust_short_init_state	Initializes short Diamond Dust attacker/target focus positions, hides allies, and initializes shattered ice shards.
+overlays/group11/09650/ovl_09650_1ed0.c	ovl_09650_1ed0	diamond_dust_ice_shards_init	Shared [9650, 9209] initializer generating shattered ice shard transforms, velocities, spins, and lifetimes from OEF2 mesh vertices.
+overlays/group11/09650/ovl_09650_26b0.c	func_01B026B0	diamond_dust_short_gray_fade_in	Sets camera focus depths and starts 20-frame desaturation fade-in for short Diamond Dust.
+overlays/group11/09650/ovl_09650_26b0.c	func_01B02708	diamond_dust_get_hand_pos	Queries Shiva's hand bone 0x8A world position via effect_target_get_bone_pos.
+overlays/group11/09650/ovl_09650_26b0.c	func_01B02720	diamond_dust_targets_tint_ice_fast	Immediately tints all targets icy blue (0.7, 0.7, 1.4) in 1 frame for short Diamond Dust.
+overlays/group11/09650/ovl_09650_26b0.c	func_01B027A8	diamond_dust_targets_thaw_fade_out	Restores target tint to neutral white over 60 frames and fades screen desaturation back out.
+overlays/group11/09650/ovl_09650_26b0.c	func_01B02858	diamond_dust_targets_freeze_stop	Immediately freezes all targets by setting motion speed to 0.
+overlays/group11/09650/ovl_09650_26b0.c	func_01B028B8	diamond_dust_targets_resume_motion	Restores default motion speed (-1) on all targets after Diamond Dust shatter.
+overlays/group11/09650/ovl_09650_26b0.c	func_01B02918	diamond_dust_snap_spark_start	Starts finger-snap spark P8 emitter (slot 6) at Shiva's hand bone 0x8A oriented at yaw + pi/4.
+overlays/group11/09650/ovl_09650_update_shards.c	func_01B02A08	diamond_dust_shards_update_task	Per-frame shattered ice shard update/draw task via update_shards.inc.c.
+overlays/group11/09650/ovl_09650_3340.c	func_01B03340	diamond_dust_shatter_start	Triggers white flash and screen blur, sets 12-frame damage countdown, and enqueues diamond_dust_shards_update_task.
+overlays/group11/09650/ovl_09650_33f0.c	func_01B033F0	diamond_dust_shatter_stop	Frees active diamond_dust_shards_update_task.
+overlays/group11/09650/ovl_09650_33f0.c	func_01B03430	diamond_dust_focus_to_cam_local	Transforms target focus position vec9F0 into camera slot 0 local space via inverse matrix.
+overlays/group11/09650/ovl_09650_3488.c	func_01B03488	diamond_dust_short_set_cam_shatter_view	Positions short Diamond Dust shatter camera eye/target pair relative to camera-local focus position.

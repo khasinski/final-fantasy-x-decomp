@@ -9,7 +9,7 @@ static inline void copy_vec128(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09209_01b048c0(void)
+void diamond_dust_pillar_reset_zoom_blur(void)
 {
     u8 *base = D_01B0BD58;
     u8 *a = base + 0x390;

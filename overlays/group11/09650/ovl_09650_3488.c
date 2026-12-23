@@ -3,13 +3,13 @@
 extern float D_01B007FC[3];
 extern float D_01B00814[3];
 
-extern void func_01B03430(float *);
+extern void diamond_dust_focus_to_cam_local(float *);
 
-void func_01B03488(void) {
+void diamond_dust_short_set_cam_shatter_view(void) {
     float v[4];
     float *p;
 
-    func_01B03430(v);
+    diamond_dust_focus_to_cam_local(v);
     p = D_01B007FC;
     p[0] = v[0] + 15.0f;
     p[1] = v[1] - 14.0f;

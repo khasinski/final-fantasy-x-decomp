@@ -13,7 +13,7 @@ extern void effect_sound_stream_cue(void *, int, int);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 
-int func_01B00C70(int a0)
+int diamond_dust_short_effect_init(int a0)
 {
     D_01B0A348 = a0;
     effect_targets_init_battle();

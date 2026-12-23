@@ -7,7 +7,7 @@ typedef unsigned long u64;
 
 extern void effect_get_fog_params(s32 *, s32 *);
 
-void func_01B00E80(void) {
+void effect_gs_setup_shards_fog(void) {
     s32 a[4];
     s32 b[4];
     DmaChannel *ch;

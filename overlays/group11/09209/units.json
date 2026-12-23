@@ -290,7 +290,7 @@
     "functions": 1,
     "syms": {
       "D_01B009F0": "0x01B009F0",
-      "func_01B04610": "0x01B04610"
+      "diamond_dust_focus_to_cam_local": "0x01B04610"
     }
   },
   {
@@ -335,8 +335,8 @@
     "functions": 1,
     "syms": {
       "D_01B008C8": "0x01B008C8",
-      "func_01B04610": "0x01B04610",
-      "func_01B04668": "0x01B04668"
+      "diamond_dust_focus_to_cam_local": "0x01B04610",
+      "diamond_dust_set_cam_ref_low": "0x01B04668"
     }
   },
   {
@@ -375,7 +375,7 @@
     "functions": 1,
     "syms": {
       "g_sym_09a0": "0x01B009A0",
-      "func_01B04610": "0x01B04610"
+      "diamond_dust_focus_to_cam_local": "0x01B04610"
     }
   },
   {
@@ -390,7 +390,7 @@
     "syms": {
       "g_sym_0a5c": "0x01B00A5C",
       "g_sym_0a74": "0x01B00A74",
-      "func_01B04610": "0x01B04610",
+      "diamond_dust_focus_to_cam_local": "0x01B04610",
       "func_001AF358": "0x001AF358"
     }
   },
@@ -455,7 +455,7 @@
       "D_01B00E48": "0x01B00E48",
       "D_01B0BD38": "0x01B0BD38",
       "D_01B0BD58": "0x01B0BD58",
-      "func_01B024C0": "0x01B024C0",
+      "diamond_dust_ice_shards_init": "0x01B024C0",
       "effect_target_get_yaw": "0x01B04C00",
       "effect_target_get_pos": "0x01B04D28",
       "effect_target_get_ground_y": "0x01B05178",
@@ -513,7 +513,7 @@
     "discovered_code_bytes": 176,
     "syms": {
       "D_01B0BD58": "0x01B0BD58",
-      "func_01B03BE8": "0x01B03BE8",
+      "diamond_dust_shards_update_task": "0x01B03BE8",
       "effect_task_alloc": "0x01B072E8",
       "effect_task_enqueue": "0x01B074B0",
       "effect_color_flash_start": "0x01B0ACF8",

@@ -9,7 +9,7 @@ typedef struct {
 
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
-void ovl_09650_1ed0(void)
+void diamond_dust_ice_shards_init(void)
 {
     float mtx0[16];
     float mtx40[16];

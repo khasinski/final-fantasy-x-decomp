@@ -17,9 +17,9 @@ extern void effect_target_set_effect_level(s32, s32);
 extern void *effect_targets_get_focus_pos(void *);
 extern float effect_target_get_ground_y(void *);
 extern void effect_set_other_allies_visible(s32);
-extern void func_01B01ED0(void);
+extern void diamond_dust_ice_shards_init(void);
 
-void func_01B01CB0(void) {
+void diamond_dust_short_init_state(void) {
     float v0[4];
     float v1[4];
     u8 *s = D_01B0A478;
@@ -47,7 +47,7 @@ void func_01B01CB0(void) {
     }
     *(float *)(s + 0x6278) = v1[1];
     effect_set_other_allies_visible(0);
-    func_01B01ED0();
+    diamond_dust_ice_shards_init();
     *(s32 *)(s + 0x6270) = 0;
     *(s32 *)(s + 0x6274) = 0;
     *(s32 *)(s + 0x628C) = 0;

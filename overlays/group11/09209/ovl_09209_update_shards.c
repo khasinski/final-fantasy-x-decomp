@@ -1,4 +1,4 @@
-#define UPDATE_SHARDS func_01B03BE8
+#define UPDATE_SHARDS diamond_dust_shards_update_task
 #define BEGIN_SHARDS effect_gs_setup_shards_fog
 #define END_SHARDS effect_gs_restore_test_zbuf
 #define DRAW_SHARD diamond_dust_draw_shard_3pass

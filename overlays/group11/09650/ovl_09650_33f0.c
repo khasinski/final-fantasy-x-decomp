@@ -13,7 +13,7 @@ extern OvlState_09650_33f0 *D_01B0A478;
 extern void effect_task_free(void *);
 extern void *effect_camera_get_slot(int);
 
-void func_01B033F0(void)
+void diamond_dust_shatter_stop(void)
 {
     OvlState_09650_33f0 *s = D_01B0A478;
 
@@ -23,7 +23,7 @@ void func_01B033F0(void)
     }
 }
 
-void func_01B03430(float *out)
+void diamond_dust_focus_to_cam_local(float *out)
 {
     float mtx[16];
     OvlState_09650_33f0 *s = D_01B0A478;

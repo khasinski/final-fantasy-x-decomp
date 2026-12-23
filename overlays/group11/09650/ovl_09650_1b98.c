@@ -36,7 +36,7 @@ extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern int effect_script_run(EffectScript *);
 
-void func_01B01B98(void *a0)
+void diamond_dust_script_task(void *a0)
 {
     Ovl09650State *s = D_01B0A478;
     int r;
@@ -56,7 +56,7 @@ void func_01B01B98(void *a0)
     }
 }
 
-void func_01B01C48(void)
+void diamond_dust_particle_task(void)
 {
     Ovl09650State *s = D_01B0A478;
 

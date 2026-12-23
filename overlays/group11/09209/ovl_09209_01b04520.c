@@ -3,13 +3,13 @@
 #include "common.h"
 
 extern u8 *D_01B0BD58;
-extern void func_01B03BE8(void);
+extern void diamond_dust_shards_update_task(void);
 extern void effect_color_flash_start(ColorTrack *, s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern s32 effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(s32);
 
-void ovl_09209_01b04520(void)
+void diamond_dust_shatter_start(void)
 {
     u8 *base = D_01B0BD58;
     s32 r;
@@ -39,7 +39,7 @@ void ovl_09209_01b04520(void)
     }
 
     *(s32 *)(base + 0x62A4) = 0xC;
-    r = effect_task_alloc(func_01B03BE8);
+    r = effect_task_alloc(diamond_dust_shards_update_task);
     *(s32 *)(base + 0x6270) = r;
     effect_task_enqueue(r);
 }
