@@ -80,8 +80,6 @@ int TkMenuGetFrameCount(void);
 
 void TkMenuDrawScrollBar(int x, int y, int h, int top, int page, int total)
 {
-    int rx = x;
-    register int ry __asm__("$18") = y; /* DEBT(REG): retain the scrollbar origin in s2 across sprite calls. */
     TkSpr *spr = TkMenuGetTableEntry(0x2C, &g_TkMenuSpriteTable);
     int bar_h = h - 0x18;
     int alpha = TkMenuGetFrameCount() << 3;
@@ -90,20 +88,19 @@ void TkMenuDrawScrollBar(int x, int y, int h, int top, int page, int total)
     alpha = (alpha > 0x7F) ? 0 : 0x80;
     if (page < total) {
         if (top != 0) {
-            TkMenuDrawSp3AUR(rx, ry - 7, 0x2E, alpha);
+            TkMenuDrawSp3AUR(x, y - 7, 0x2E, alpha);
         }
         if (top + page < total) {
-            TkMenuDrawSp3A(rx, ry + h - 9, 0x2E, alpha);
+            TkMenuDrawSp3A(x, y + h - 9, 0x2E, alpha);
         }
-        TkMenuDrawSp3(rx + 3, ry + 9, 0x2C);
-        __asm__("" : "+r"(ry)); /* DEBT(ORDER): form the bottom edge after drawing the top edge. */
-        TkMenuDrawSp3(rx + 3, h + ry - 0xD, 0x2D);
-        TkMenuDrawSp3StretchD(spr, rx + 3, ry + 0x11, h - 0x20);
+        TkMenuDrawSp3(x + 3, y + 9, 0x2C);
+        TkMenuDrawSp3(x + 3, y + 9 + h - 0x16, 0x2D);
+        TkMenuDrawSp3StretchD(spr, x + 3, y + 0x11, h - 0x20);
         {
-            register int y0 __asm__("$2") = ry + 0xD; /* DEBT(REG): keep the thumb origin in v0 during scaling. */
+            int y0 = y + 0xD;
             int ty = (bar_h * top) / total;
             int th = (bar_h * page) / total - 1;
-            TkMenuDrawRect(rx + 5, y0 + ty, 5, th, 0x80DFA6AD, 0x80DFA6AD);
+            TkMenuDrawRect(x + 5, y0 + ty, 5, th, 0x80DFA6AD, 0x80DFA6AD);
         }
     }
 }

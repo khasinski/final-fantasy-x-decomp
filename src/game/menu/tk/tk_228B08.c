@@ -975,39 +975,47 @@ int TkMenuGetDispCommand(int a0, int a1, int a2, int chr, int *out)
                 }
             }
         }
-    } else if (a1 < 0x48) {
-        if (a1 < 0x40) {
-            goto other_cmd; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        MsGetSavePlayerPtr(chr);
-        for (i = 0; i < n; i++) {
-            u16 id = (tbl + i)[off].id;
-            if (MsGetSaveCommand(chr, id)) {
-                *out++ = id;
-                count++;
-            } else if (chr < 8) {
-                if (!MsGetSaveCommandMenuPanel(id)) {
-                    ret--;
-                } else {
-                    out++;
-                }
-            }
-        }
     } else {
-    other_cmd:
-        TOGetSaveGilAddress();
-        for (i = 0; i < n; i++) {
-            u16 id = (tbl + i)[off].id;
-            if (MsGetSaveCommand(chr, id)) {
-                *out++ = id;
-                count++;
-            } else if (chr < 8) {
-                if (!MsGetSaveCommandMenuPanel(id)) {
-                    ret--;
-                } else {
-                    out++;
+        switch (a1) {
+        case 0x40:
+        case 0x41:
+        case 0x42:
+        case 0x43:
+        case 0x44:
+        case 0x45:
+        case 0x46:
+        case 0x47:
+            MsGetSavePlayerPtr(chr);
+            for (i = 0; i < n; i++) {
+                u16 id = (tbl + i)[off].id;
+                if (MsGetSaveCommand(chr, id)) {
+                    *out++ = id;
+                    count++;
+                } else if (chr < 8) {
+                    if (!MsGetSaveCommandMenuPanel(id)) {
+                        ret--;
+                    } else {
+                        out++;
+                    }
                 }
             }
+            break;
+        default:
+            TOGetSaveGilAddress();
+            for (i = 0; i < n; i++) {
+                u16 id = (tbl + i)[off].id;
+                if (MsGetSaveCommand(chr, id)) {
+                    *out++ = id;
+                    count++;
+                } else if (chr < 8) {
+                    if (!MsGetSaveCommandMenuPanel(id)) {
+                        ret--;
+                    } else {
+                        out++;
+                    }
+                }
+            }
+            break;
         }
     }
     return chr < 8 ? ret : count;

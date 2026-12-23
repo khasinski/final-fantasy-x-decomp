@@ -222,9 +222,6 @@ void TkMn2BuildItemList(int mode, sptr arg1)
         int ofs;
 
         switch (chr) {
-        case 0:
-            flag = 1;
-            break;
         case 1: {
             int mask = TkMenuSummonEnableMask();
 
@@ -236,32 +233,31 @@ void TkMn2BuildItemList(int mode, sptr arg1)
                     p++;
                 }
             }
-            goto done_p; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        case 2:
-            flag = 1;
             break;
+        }
+        case 0:
+        case 2:
         case 4:
             flag = 1;
+        default:
+            TOGetSaveGilAddress();
+            max = TkMenuGetCommandMax(statusTbl, 5, chr, 0);
+            ofs = TkMenuGetCommandOffset(statusTbl, 5, chr, 0);
+            for (i = 0; i < max; i++, p++) {
+                u16 cmd = (statusTbl + ofs)[i].id;
+
+                if (MsGetSaveCommand(chr, cmd) != 0) {
+                    p->h0 = cmd;
+                    p->b2 = 1;
+                    p->b3 = 1;
+                } else if (flag != 0) {
+                    p--;
+                } else if (MsGetSaveCommandMenuPanel(cmd) == 0) {
+                    p--;
+                }
+            }
             break;
         }
-        TOGetSaveGilAddress();
-        max = TkMenuGetCommandMax(statusTbl, 5, chr, 0);
-        ofs = TkMenuGetCommandOffset(statusTbl, 5, chr, 0);
-        for (i = 0; i < max; i++, p++) {
-            u16 cmd = (statusTbl + ofs)[i].id;
-
-            if (MsGetSaveCommand(chr, cmd) != 0) {
-                p->h0 = cmd;
-                p->b2 = 1;
-                p->b3 = 1;
-            } else if (flag != 0) {
-                p--;
-            } else if (MsGetSaveCommandMenuPanel(cmd) == 0) {
-                p--;
-            }
-        }
-    done_p:
         end = p;
         break;
     }

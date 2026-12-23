@@ -1737,7 +1737,9 @@ loop:
         break;
     case 0x29:
         *state = 0x2A;
-        goto L_2A; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 0x2A:
+        *state = 0x24;
+        break;
     case 0x2B:
         *state = 0x2C;
     case 0x2C:
@@ -1849,7 +1851,9 @@ loop:
         break;
     case 0x35:
         *state = 0x36;
-        goto L_2A; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 0x36:
+        *state = 0x24;
+        break;
     case 0x37:
         *state = 0x38;
     case 0x38:
@@ -2358,9 +2362,6 @@ loop:
         *state = 0x5D;
     case 0x5D:
         MenuSaveLoad_MarkSlots(g_TkMenuMcFreeKB, g_TkMenuSaveRequiredKB);
-    case 0x2A:
-    case 0x36:
-    L_2A:
         *state = 0x24;
         break;
     case 0x5E:
