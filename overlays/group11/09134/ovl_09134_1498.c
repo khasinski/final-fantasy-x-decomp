@@ -10,7 +10,7 @@ extern u8 g_ovl_dat_aa0[];
 
 typedef struct { void *a; void *b; float c; float d; } Msg5ef0;
 
-void ovl_09134_1498(void **arg) {
+void firaga_task(void **arg) {
     u8 *ctx = (u8 *)arg[1];
     Msg5ef0 m;
     void *m_end;

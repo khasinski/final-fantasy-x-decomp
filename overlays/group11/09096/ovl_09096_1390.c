@@ -2,7 +2,7 @@
 
 extern int MsVoiceStandby(void);
 
-int ovl_09096_1390(void)
+int threaten_voice_ready_poll(void)
 {
     return MsVoiceStandby() == 0;
 }

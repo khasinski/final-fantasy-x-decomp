@@ -10,7 +10,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern int animated_particle_pool_get_active_count(void);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09109_0738(P8Task *t)
+void provoke_uw_main_task(P8Task *t)
 {
     int done;
 

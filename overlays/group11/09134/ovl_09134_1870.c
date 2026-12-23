@@ -10,7 +10,7 @@ extern void fn_sys_267a68(void *, void *, void *, int);
 extern void fn_sys_2d02e8(void *, int, int, int);
 extern void fn_sys_2944b0(void *, int, int, int);
 extern void fn_sys_294468(void *, int, int);
-extern void fn_ovl_1608(void *);
+extern void firaga_start(void *);
 
 extern void *g_ovl_ptr_4c;
 extern u8 g_ovl_dat_50[];
@@ -26,7 +26,7 @@ extern void *g_ovl_ptr_c8ac;
 extern u8 g_ovl_dat_1b975e0[];
 extern u8 g_ovl_dat_1c975e0[];
 
-int ovl_09134_1870(void) {
+int firaga_init(void) {
     void *m0[2];
     void *m1;
     ego_targets_init_battle();
@@ -51,6 +51,6 @@ int ovl_09134_1870(void) {
     fn_sys_2d02e8(g_ovl_ptr_528, 0, 1000, 2);
     fn_sys_2944b0(g_ovl_ptr_528, 0, 1000, 2);
     fn_sys_294468(fn_sys_2b49a0(g_ovl_ptr_528, 6, 1), 0, 2);
-    fn_ovl_1608(g_ovl_dat_b60);
+    firaga_start(g_ovl_dat_b60);
     return 0;
 }

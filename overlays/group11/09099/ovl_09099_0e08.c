@@ -41,9 +41,9 @@ extern int effect_target_get_chr_id(int);
 extern void MsSetChrDirF(int, float);
 extern void effect_target_set_pos(int, void *);
 
-void ovl_09099_1060(void *task);
+void bribe_flee_task(void *task);
 
-void ovl_09099_0e08(void)
+void bribe_flee_start(void)
 {
     float mat[16];
     float v40[4];
@@ -98,12 +98,12 @@ void ovl_09099_0e08(void)
     effect_sound_follower_start(&g_58a0, g_res_data, g_550, 1);
     g_58a0.f54 = 0;
 
-    t = effect_task_alloc(ovl_09099_1060);
+    t = effect_task_alloc(bribe_flee_task);
     t->prio = 1;
     effect_task_enqueue(t);
 }
 
-void ovl_09099_1060(void *task)
+void bribe_flee_task(void *task)
 {
     float pos[4];
     float t;

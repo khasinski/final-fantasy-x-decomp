@@ -32,7 +32,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void bribe_main_task(P8Task *);
 
-int ovl_09099_09b8(void)
+int bribe_scene_init(void)
 {
     float v0[4];
     float v1[4];

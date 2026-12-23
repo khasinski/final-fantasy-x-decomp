@@ -78,7 +78,7 @@
     "functions": 1,
     "discovered_code_bytes": 368,
     "syms": {
-      "fn_ovl_19f8": "0x01B019F8",
+      "fire_burst_task": "0x01B019F8",
       "fn_ovl_3240": "0x01B03240",
       "fn_ovl_34e0": "0x01B034E0",
       "fn_ovl_6280": "0x01B06280",
@@ -103,7 +103,7 @@
         "text_start": "0x01B01CC8",
         "text_end": "0x01B01E38",
         "syms": {
-          "fn_ovl_19f8": "0x01B019F8",
+          "fire_burst_task": "0x01B019F8",
           "fn_ovl_3240": "0x01B03240",
           "fn_ovl_34e0": "0x01B034E0",
           "fn_ovl_6280": "0x01B06280",
@@ -125,7 +125,7 @@
         "text_start": "0x01B01CE8",
         "text_end": "0x01B01E58",
         "syms": {
-          "fn_ovl_19f8": "0x01B01A18",
+          "fire_burst_task": "0x01B01A18",
           "fn_ovl_3240": "0x01B03260",
           "fn_ovl_34e0": "0x01B03500",
           "fn_ovl_6280": "0x01B062A0",
@@ -155,7 +155,7 @@
     "discovered_code_bytes": 308,
     "syms": {
       "ego_targets_init_battle": "0x01B01870",
-      "fn_ovl_1cc8": "0x01B01CC8",
+      "fire_burst_start": "0x01B01CC8",
       "fn_ovl_26b0": "0x01B026B0",
       "EgoTaskTag_init": "0x01B0A868",
       "func_002678E0": "0x002678E0",
@@ -184,7 +184,7 @@
         "text_end": "0x01B01F6C",
         "syms": {
           "ego_targets_init_battle": "0x01B01870",
-          "fn_ovl_1cc8": "0x01B01CC8",
+          "fire_burst_start": "0x01B01CC8",
           "fn_ovl_26b0": "0x01B026B0",
           "EgoTaskTag_init": "0x01B0A868",
           "func_002678E0": "0x002678E0",

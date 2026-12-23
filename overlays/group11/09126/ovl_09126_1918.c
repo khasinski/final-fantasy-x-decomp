@@ -42,7 +42,7 @@ extern ObjC30_09126_1918 D_01B00C30;
 
 
 
-void ovl_09126_1918(Task9126_09126_1918 *a0)
+void fira_single_task(Task9126_09126_1918 *a0)
 {
     ObjC30_09126_1918 *o = &D_01B00C30;
     Work9126_09126_1918 *w = a0->work;

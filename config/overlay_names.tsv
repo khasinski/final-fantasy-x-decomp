@@ -5485,3 +5485,33 @@ overlays/group11/09574/ovl_09574_0d28.c	func_01B00D28	blaster_beam_part_start	St
 overlays/group11/09574/ovl_09574_0df0.c	func_01B00DF0	blaster_beam_part_update	Tracks target root global matrix scaled by 1000 and steps Blaster (4070) particle part.
 overlays/group11/09574/ovl_09574_1208.c	func_01B01208	blaster_beam_init	Blaster (4070) overlay init loading SEs, binding target handle, checking motion 0xB1/0xB9, and damage status.
 overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B016C8	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09053/ovl_09053_01b009d8.c	func_01B009D8	lancet_scene_init	Lancet/Soul Spring scene init configuring particle mgr, beam state, beam draw task, and particle poll.
+overlays/group11/09053/ovl_09053_01b00d40.c	func_01B00D40	lancet_beam_init	Initializes 4 Lancet beam trail segments and start/end distance between caster and target.
+overlays/group11/09053/ovl_09053_01b00f30.c	func_01B00F30	lancet_beam_draw_task	Steps 4 spiraling Lancet beam segments and renders them via animated_trail_draw.
+overlays/group11/09096/ovl_09096_1390.c	ovl_09096_1390	threaten_voice_ready_poll	Polls MsVoiceStandby == 0 before starting Threaten scene.
+overlays/group11/09096/ovl_09096_13b0.c	ovl_09096_13b0	threaten_scene_init	Threaten scene init reading success flag, starting motion seq, voice task, and main task.
+overlays/group11/09096/ovl_09096_14e0.c	ovl_09096_14e0	threaten_main_task	Threaten main task freezing and shaking target on success, restoring texture, and terminating.
+overlays/group11/09099/ovl_09099_09b8.c	ovl_09099_09b8	bribe_scene_init	Bribe scene init computing caster approach path, motion seq, and enqueueing bribe_main_task.
+overlays/group11/09099/ovl_09099_0e08.c	ovl_09099_0e08	bribe_flee_start	Builds 6-point curved flee spline for bribed target and enqueues bribe_flee_task.
+overlays/group11/09099/ovl_09099_0e08.c	ovl_09099_1060	bribe_flee_task	Steers bribed target along flee spline over 60 frames, fades transparent, and applies damage/completion.
+overlays/group11/09108/ovl_09108_1328.c	ovl_09108_1328	threaten_set_camera_buf	Shared [9108, 9096] sets camera buffers 0 (success flag) and 1 (caster delay) for Threaten.
+overlays/group11/09108/ovl_09108_1378.c	ovl_09108_1378	threaten_uw_scene_init	Underwater Threaten scene init reading success flag, starting sound follower, motion seq, and main task.
+overlays/group11/09108/ovl_09108_1488.c	ovl_09108_1488	threaten_uw_main_task	Underwater Threaten main task shaking target, restoring texture, and terminating.
+overlays/group11/09109/ovl_09109_0528.c	ovl_09109_0528	provoke_set_camera_buf	Shared [9109, 9097] sets camera buffers 0 (success flag) and 1 (caster delay) for Provoke.
+overlays/group11/09109/ovl_09109_0578.c	ovl_09109_0578	provoke_uw_scene_init	Underwater Provoke scene init setting up animated particle pool, optional opt1 burst, and main task.
+overlays/group11/09109/ovl_09109_0738.c	ovl_09109_0738	provoke_uw_main_task	Underwater Provoke main task waiting for motion seq and animated particles before terminating.
+overlays/group11/09120/ovl_09120_19f8.c	ovl_09120_19f8	fire_burst_task	Shared [9120, 9121] Fire Ego task stepping 4 timed fire bursts, applying damage, and unlinking.
+overlays/group11/09120/ovl_09120_1cc8.c	ovl_09120_1cc8	fire_burst_start	Shared [9120, 9121] initializes EgoTask for fire_burst_task and sets up target flame/sound nodes.
+overlays/group11/09120/ovl_09120_1e38.c	ovl_09120_1e38	fire_init	Fire overlay init configuring battle targets, Ego task tag, particle env, cues, and starting fire_burst_start.
+overlays/group11/09126/ovl_09126_1918.c	ovl_09126_1918	fira_single_task	Fira single-target Ego task applying damage at 0.25s, restoring ambient light, and unlinking.
+overlays/group11/09126/ovl_09126_1a20.c	ovl_09126_1a20	fira_multi_task	Fira multi-target Ego task triggering bursts, restoring ambient light, and unlinking.
+overlays/group11/09126/ovl_09126_1c38.c	ovl_09126_1c38	fira_start	Sets up Fira Ego task (single or multi), ambient light dim fade, and fire emitters.
+overlays/group11/09134/ovl_09134_1498.c	ovl_09134_1498	firaga_task	Firaga Ego task stepping blast sequence, restoring ambient light, and unlinking.
+overlays/group11/09134/ovl_09134_1608.c	ovl_09134_1608	firaga_start	Sets up Firaga Ego task, transform/particle nodes, and ambient light dim fade.
+overlays/group11/09134/ovl_09134_1870.c	ovl_09134_1870	firaga_init	Firaga overlay init configuring battle targets, Ego task tag, particle env, cues, and calling firaga_start.
+overlays/group11/09135/ovl_09135_1668.c	func_01B01668	firaga_uw_task	Underwater Firaga Ego task applying damage at 0.8s, restoring ambient light at 2.0s, and unlinking.
+overlays/group11/09135/ovl_09135_1778.c	ovl_09135_1778	firaga_uw_start	Sets up underwater Firaga Ego task, transform/particle nodes, and ambient light dim fade.
+overlays/group11/09135/ovl_09135_19f0.c	ovl_09135_19f0	firaga_uw_init	Underwater Firaga overlay init configuring battle targets, Ego task tag, particle env, cues, and calling firaga_uw_start.
+overlays/group11/09136/ovl_09136_0a10.c	ovl_09136_0a10	blizzaga_scene_init	Blizzaga scene init configuring particle mgr, blue screen gray fade, and enqueueing env-tri particle task.
+overlays/group11/09136/ovl_09136_0d78.c	ovl_09136_0d78	blizzaga_draw_ice_outer_cb	Particle callback drawing Blizzaga outer ice OMD shape (res[2]) via vu0_env_tri_draw.
+overlays/group11/09136/ovl_09136_0d78.c	ovl_09136_0df0	blizzaga_draw_ice_inner_cb	Particle callback drawing Blizzaga inner ice OMD shape (res[17]) via vu0_env_tri_draw.

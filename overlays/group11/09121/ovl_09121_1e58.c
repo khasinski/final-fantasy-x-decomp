@@ -5,7 +5,7 @@
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *msg);
 extern void fn_ovl_26b0(void *msg);
-extern void fn_ovl_1ce8(void *);
+extern void fire_burst_start(void *);
 
 extern void *g_ovl_ptr_004c;
 extern u8 g_ovl_buf_end[];
@@ -47,6 +47,6 @@ int ovl_09121_1e58(void) {
     op_oef2_tex_clut_cue_multi(g_ovl_p370, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_ovl_p370, 0, 1000, 2);
     op_oef2_stream_cue(op_oef2_a_get(g_ovl_p370, 6, 1), 0, 2);
-    fn_ovl_1ce8(g_ovl_eff);
+    fire_burst_start(g_ovl_eff);
     return 0;
 }

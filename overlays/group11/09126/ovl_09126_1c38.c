@@ -49,8 +49,8 @@ extern u8 D_01B009D0[];
 extern u8 D_01B00B20[];
 extern ObjC30_09126_1c38 D_01B00C30;
 
-extern void ovl_09126_1918(void);
-extern void ovl_09126_1a20(void);
+extern void fira_single_task(void);
+extern void fira_multi_task(void);
 extern int ego_chr_is_flying(u32);
 extern void func_01B03730(void *);
 extern void func_01B064D0(void *);
@@ -60,7 +60,7 @@ extern void func_01B0B1E8(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void ovl_09126_1c38(Work9126_09126_1c38 *w)
+void fira_start(Work9126_09126_1c38 *w)
 {
     union {
         void *m0[10];
@@ -82,7 +82,7 @@ void ovl_09126_1c38(Work9126_09126_1c38 *w)
 
     if (ego_chr_is_flying(D_01B004F0) != 0) {
         a.c3p.a = w;
-        a.c3p.b = (void *)ovl_09126_1918;
+        a.c3p.b = (void *)fira_single_task;
         a.c3p.c = w;
         EgoTask_init(&a.c3p);
 
@@ -135,7 +135,7 @@ void ovl_09126_1c38(Work9126_09126_1c38 *w)
         func_01B0BA58(&a.cba58);
     } else {
         a.c3p.a = w;
-        a.c3p.b = (void *)ovl_09126_1a20;
+        a.c3p.b = (void *)fira_multi_task;
         a.c3p.c = w;
         EgoTask_init(&a.c3p);
 

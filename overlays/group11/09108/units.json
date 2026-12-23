@@ -71,7 +71,7 @@
       "effect_motion_seq_init": "0x01B03680",
       "effect_task_alloc": "0x01B04258",
       "effect_task_enqueue": "0x01B04420",
-      "func_01B01488": "0x01B01488"
+      "threaten_uw_main_task": "0x01B01488"
     },
     "cflags": [
       "-O2"
