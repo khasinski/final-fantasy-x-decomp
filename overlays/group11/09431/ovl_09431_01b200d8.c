@@ -12,7 +12,7 @@ extern void EgoLzrMv_visit(EgoIter *);
 extern void trail_draw_three_vertex_ribbon(EgoLzr *, int);
 extern void EgoRing_get_spans(PointSpans *);
 
-/* The sprites fly off along the beam and fade it on their way. */
+/* In every frame a sprite moves along the beam, and the point of the beam below it loses some of its w. */
 static __inline__ void draw_beam(EgoIter *visit)
 {
     PointSpans spans;

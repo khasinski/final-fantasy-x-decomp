@@ -138,7 +138,8 @@ typedef struct {
 } Laser;
 
 /* Entry of a target group, seen from the start of the group: the EgoChr begins at 0x20.
- * DEBT(TYPE): in most places the original adds the offset of the index before that of the EgoNode. */
+ * DEBT(TYPE): targets->chrs[i].id gives the original code when the vectors of EgoChr are aligned to 16 bytes (P5Vec of
+ * effect_character.h is not). Without that the compiler adds the offset of the member before that of the index. */
 typedef struct {
     u8 pad00[0x20];
     EgoChr chr;

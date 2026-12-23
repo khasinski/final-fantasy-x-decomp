@@ -3,7 +3,7 @@
 
 extern EgoClass D_01B19A00; /* EgoLzr */
 
-void func_01B20038(EgoLzrInit *msg)
+void EgoLzr_init(EgoLzrInit *msg)
 {
     EgoLzr *beam = msg->beam;
 
