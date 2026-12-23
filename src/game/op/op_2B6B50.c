@@ -1120,7 +1120,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
 
 u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 {
-    volatile u32 savedPacket; /* volatile: 0x0($sp) slot read/written directly by OP_MD_DRAW_OT_FOG_QUAD_TEX asm */
+    volatile u32 savedPacket; /* volatile: the packet word is stored but never read back */
     u8 *reqPtr = (u8 *)reqArg;
     register u8 *spr2 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *spr;
@@ -1130,11 +1130,6 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
     s32 count;
     OmdPrimH *prim;
     int spIdx;
-    u8 *vbTmp;
-    u8 *fbTmp;
-    register sptr ptShift __asm__("$2"); /* DEBT(REG): hold aligned packet / submitted count in $2. */
-    register sptr r3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register void *r5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
 
     if (op_md_packet_size_check(omd, reqArg->packet, 1) != 0) {
         return reqArg->packet;
@@ -1143,85 +1138,66 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 
     spIdx = g_OpScratchStackIdx;
     {
-        r5 = g_OpScratchStack.cursor;
-        spr = ((u8 **)r5)[spIdx];
+        u8 **spTab = g_OpScratchStack.cursor;
+        u8 *nextSpr;
+        spr = spTab[spIdx];
         spIdx++;
         g_OpScratchStackIdx = spIdx;
-        r3 = (sptr)(spr + 0x2800);
+        nextSpr = spr + 0x2800;
         spr2 = spr;
         reqBuf = &MODEL_RENDER(spr)->state.request;
-        __asm__("" : "+r"(spr2) : "r"(reqBuf)); /* DEBT(ORDER): addiu $v1 before move $s3, keep $a1 live */
-        ((u8 **)r5)[spIdx] = (u8 *)r3;
+        spTab[spIdx] = nextSpr;
     }
 
     opMdCopyRequest(reqBuf, reqPtr);
     reqPtr = (u8 *)reqBuf;
-    __asm__("" : "+r"(reqBuf)); /* DEBT(ORDER): keep reqBuf in $s6 for 0x34/0x38 accesses */
     MMI_SQ_ZERO(0x1E0, spr2);
-    {
-        uptr mask = EE_ADDRESS_MASK & ~(uptr)0x3F;
-        void *points = reqBuf->geometry.tables.points;
-        ptShift = (sptr)reqBuf->packet;
-        ptShift = ((uptr)ptShift + 0x3F) & mask;
-        reqBuf->packet = (u8 *)ptShift;
-        OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, points);
-    }
+    reqBuf->packet = (u8 *)(((uptr)reqBuf->packet + 0x3F) & (EE_ADDRESS_MASK & ~(uptr)0x3F));
+    OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.tables.points);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
     {
-        register u8 *vb __asm__("$13") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
-        u8 *fogTab = g_OpFogParam;
-        s32 vc;
-        register u8 *fb __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        MODEL_RENDER(spr)->vertices = vb;
-        vc = omd->vc;
-        fb = vb + (vc << 4);
-        MODEL_RENDER(spr)->fog = fb;
-        vbTmp = vb;
-        fbTmp = fb;
-        OP_MD_TRANSFORM_VERTS_S16_FOG(omd, reqPtr, spr2, fogTab);
+        register u8 *vertices __asm__("$13") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *fog __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
+
+        MODEL_RENDER(spr)->vertices = vertices;
+        fog = vertices + (omd->vc << 4);
+        MODEL_RENDER(spr)->fog = fog;
+        OP_MD_TRANSFORM_VERTS_S16_FOG(omd, reqPtr, spr2, g_OpFogParam);
+        vtxBuf = vertices;
+        fogBuf = fog;
     }
 
     {
-        GsEnvPacket *env0 = &g_GsEnvInitPacket;
-        GsEnvPacket *env1 = &g_OpMdGsEnvPacket;
+        GsEnvPacket *initEnv;
+        GsEnvPacket *packetEnv;
 
         MODEL_DRAW(spr)->gif[0] = 0x5000000000008001ULL;
         MODEL_DRAW(spr)->gif[1] = 0xEEEEEULL;
         MODEL_DRAW(spr)->tex0.reg = 6ULL;
-        {
-            s32 primOfs = omd->pa;
-            prim = (OmdPrimH *)((u8 *)omd + primOfs);
-            vtxBuf = vbTmp;
-            fogBuf = fbTmp;
-            if ((s16)reqBuf->drawId != 0) {
-                MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
-                MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
-            } else {
-                MODEL_DRAW(spr)->blend.alpha = omd->blend.bytes.alpha;
-                MODEL_DRAW(spr)->blend.fix = omd->blend.bytes.alphafix;
-            }
+        initEnv = &g_GsEnvInitPacket;
+        packetEnv = &g_OpMdGsEnvPacket;
+        prim = omdPrimitives(omd);
+        if ((s16)reqBuf->drawId != 0) {
+            MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
+            MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
+        } else {
+            MODEL_DRAW(spr)->blend.alpha = omd->blend.bytes.alpha;
+            MODEL_DRAW(spr)->blend.fix = omd->blend.bytes.alphafix;
         }
         MODEL_DRAW(spr)->blend.reg = 0x42ULL;
-        MODEL_FULL(spr)->test = gsEnvQuad(&env1->test);
-        MODEL_FULL(spr)->zbuf = gsEnvQuad(&env0->zbuf);
+        MODEL_FULL(spr)->test = gsEnvQuad(&packetEnv->test);
+        MODEL_FULL(spr)->zbuf = gsEnvQuad(&initEnv->zbuf);
         if (omd->flag & 4) {
             MODEL_FULL(spr)->clamp.data = 0ULL;
         } else {
             MODEL_FULL(spr)->clamp.data = 5ULL;
         }
-        {
-            u64 c8 = 8ULL;
-            MODEL_FULL(spr)->clamp.reg = c8;
-        }
+        MODEL_FULL(spr)->clamp.reg = 8ULL;
+        OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
+        MODEL_RENDER(spr)->orderingTable = g_OpModelOrderingTable;
     }
-
-    {
-        ModelClipData *clipTab = &g_OpClipBounds;
-        OP_MD_LOAD_CLIP_BOUNDS(clipTab);
-    }
-    MODEL_RENDER(spr)->orderingTable = g_OpModelOrderingTable;
     {
         u32 ptByte = (u8)prim->ptype;
         OP_MD_WAIT_SPR_DMA(ptByte);
@@ -1232,11 +1208,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_RENDER(spr)->primitiveTag.control = 0x8035C00000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x414141EEULL;
             count = prim->pc;
-            {
-                r5 = &g_OpDrawStats;
-                ptShift = ((OpDrawStats *)r5)->submittedTriangles;
-                ((OpDrawStats *)r5)->submittedTriangles = ptShift + count;
-            }
+            g_OpDrawStats.submittedTriangles += count;
             prim++;
             OP_MD_DRAW_OT_FOG_TRI_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
             ptByte = (u8)prim->ptype;
@@ -1256,11 +1228,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
                 OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
             }
             count = prim->pc;
-            {
-                OpDrawStats *st = &g_OpDrawStats;
-                ptShift = st->submittedTriangles;
-                st->submittedTriangles = ptShift + count;
-            }
+            g_OpDrawStats.submittedTriangles += count;
             prim++;
             OP_MD_DRAW_OT_FOG_TRI_TEX(prim, count, spr2, vtxBuf, fogBuf);
             ptByte = (u8)prim->ptype;
@@ -1271,9 +1239,8 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_RENDER(spr)->primitiveTag.control = 0xA036400000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x41414141EEULL;
             count = prim->pc;
-            ptShift = g_OpDrawStats.submittedQuads;
+            g_OpDrawStats.submittedQuads += count;
             prim++;
-            g_OpDrawStats.submittedQuads = ptShift + count;
             OP_MD_DRAW_OT_FOG_QUAD_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
             ptByte = (u8)prim->ptype;
             goto tail_4; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
@@ -1293,14 +1260,12 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             }
             count = prim->pc;
             {
-                r3 = g_OpDrawStats.submittedQuads;
-                g_OpDrawStats.submittedQuads = r3 + count;
+                register s32 submitted __asm__("$3") = g_OpDrawStats.submittedQuads; /* DEBT(REG): the packet word below takes $2 */
+
+                g_OpDrawStats.submittedQuads = submitted + count;
             }
-            {
-                u32 packetWord = modelPacketWord(spr2);
-                savedPacket = packetWord;
-                __asm__(""); /* DEBT(ORDER): sw $v0, 0($sp) before addiu prim */
-            }
+            savedPacket = modelPacketWord(spr2);
+            __asm__(""); /* DEBT(ORDER): sw $v0, 0($sp) before addiu prim */
             prim++;
             OP_MD_DRAW_OT_FOG_QUAD_TEX(prim, count, spr2, vtxBuf, fogBuf);
             ptByte = (u8)prim->ptype;
@@ -1338,14 +1303,12 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             break;
         }
     }
-    {
-        s32 s1e0 = MODEL_RENDER(spr)->triangles;
-        g_OpDrawStats.drawnTriangles += s1e0;
-    }
+    g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
     g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
     {
-        s32 idx = g_OpScratchStackIdx;
-        g_OpScratchStackIdx = idx - 1;
+        int depth = g_OpScratchStackIdx;
+
+        g_OpScratchStackIdx = depth - 1;
     }
     return MODEL_RENDER(spr)->state.request.packet + 0x40;
 }
