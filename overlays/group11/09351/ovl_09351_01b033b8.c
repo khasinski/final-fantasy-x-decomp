@@ -130,7 +130,7 @@ void hellfire_ifrit_charge_pose(void)
     Sg_Blur(0x28);
 }
 
-void func_01B03778(float *a0)
+void hellfire_get_mouth_fireball_pos(float *a0)
 {
     float v00[4];
     ParticleScene9351 *g = D_01B0E828;
@@ -142,10 +142,10 @@ void func_01B03778(float *a0)
     vec3_add_rotated_offset(g->facing, a0, v00);
 }
 
-void func_01B037E0(ParticleModel *a0)
+void hellfire_mouth_charge_update(ParticleModel *a0)
 {
     if (a0->frame < 0x3B) {
-        func_01B03778(a0->position);
+        hellfire_get_mouth_fireball_pos(a0->position);
     } else {
         a0->update = 0;
     }

@@ -3536,3 +3536,27 @@ overlays/group11/09351/ovl_09351_01b02da8.c	func_01B02DA8	hellfire_ground_burst_
 overlays/group11/09351/ovl_09351_01b02f58.c	func_01B02F58	hellfire_targets_lift_task	Steps lifted target trajectories, rotation, and motion sequences during Hellfire eruption.
 overlays/group11/09351/ovl_09351_01b033b8.c	func_01B033B8	hellfire_targets_lift_start	Computes radial/vertical launch parameters for all targets and enqueues hellfire_targets_lift_task.
 overlays/group11/09351/ovl_09351_01b033b8.c	func_01B03640	hellfire_ifrit_charge_pose	Orients Ifrit from offsetPoint toward origin and computes meteor launchPoint.
+overlays/group11/09351/ovl_09351_01b033b8.c	func_01B03778	hellfire_get_mouth_fireball_pos	Gets caster bone 0x5C position and adds rotated (0,-2,-2) offset.
+overlays/group11/09351/ovl_09351_01b033b8.c	func_01B037E0	hellfire_mouth_charge_update	Tracks mouth fireball position for 59 frames then clears model update callback.
+overlays/group11/09351/ovl_09351_model_motion.c	func_01B03800	hellfire_fireball_launch_update	Scales charging fireball over 43 frames then multiplies acceleration by 10 with screen blur.
+overlays/group11/09351/ovl_09351_01b03930.c	func_01B03930	hellfire_fireball_charge_start	Starts mouth charge part 8 and fireball part 9 with initial motion acceleration and blur.
+overlays/group11/09351/ovl_09351_01b03a78.c	func_01B03A78	hellfire_explosion_sparks_update	Spawns up to 8 radial animated spark particles per frame for 21 frames.
+overlays/group11/09351/ovl_09351_01b03e70.c	func_01B03E70	hellfire_blast_wave_grow_update	Uniformly grows blast wave model scale by 0.000675 per frame for 80 frames.
+overlays/group11/09351/ovl_09351_01b03ea8.c	func_01B03EA8	hellfire_meteor_impact_cb	Triggers white-to-red flash, impact blur, shake, spark emitter, and expanding blast wave on meteor hit.
+overlays/group11/09351/ovl_09351_01b040a8.c	func_01B040A8	hellfire_meteor_launch_start	Launches part 9 impact projectile from launchPoint to origin via particle_projectile_start.
+overlays/group11/09351/ovl_09351_01b040a8.c	func_01B041B0	hellfire_slab_ring_hide	Sets hide flag bit 1 on ground slab ring model D_01B0DA90[0].
+overlays/group11/09351/ovl_09351_01b040a8.c	func_01B041C8	hellfire_slab_ring_show	Sets scale 0.18 and clears hide flag bit 1 on ground slab ring model D_01B0DA90[0].
+overlays/group11/09351/ovl_09351_01b040a8.c	func_01B04200	hellfire_slab_ring_explode	Frees ground slab ring model 0 and starts explosion model part 4 at its position.
+overlays/group11/09351/ovl_09351_01b040a8.c	func_01B042A0	hellfire_foot_sparks_task	Checks Ifrit limb bones against ground floor and spawns animated dust/spark particles.
+overlays/group11/09351/ovl_09351_01b044e8.c	func_01B044E8	hellfire_rear_stance_start	Repositions Ifrit to rear anchor, starts part 2 aura, screen shake, zoom blur, and foot sparks task.
+overlays/group11/09351/ovl_09351_01b04ed8.c	func_01B04ED8	particle_model_inv_cam_mtx	Copies screen/camera matrices and stores inverted camera matrix into model->matrix.
+overlays/group11/09351/ovl_09351_emit_particles.c	func_01B04F20	hellfire_slab_phase1_update	Integrates lifted ground slab velocity/rotation and triggers flash and zoom blur in emitter phase 1.
+overlays/group11/09351/ovl_09351_01b053e8.c	func_01B053E8	hellfire_slab_emitter_task	Dispatches rock slab emitter phases 0/1/2 and calls hellfire_draw_slab_particles.
+overlays/group11/09351/ovl_09351_01b05468.c	ovl_09351_01b05468	hellfire_slab_emitter_start	Captures ground texture via yiRectToOMD_maketex, inits slab emitter, and enqueues emitter and ember tasks.
+overlays/group11/09351/ovl_09351_01b05608.c	func_01B05608	hellfire_slab_emitter_stop	Frees slab emitter update task and releases D_01B0D700 particle model.
+overlays/group11/09351/ovl_09351_01b05658.c	func_01B05658	hellfire_target_impact_cb	Applies damage, clears org matrix, triggers damage motion 6 and 3D SE, and marks target finished.
+overlays/group11/09351/ovl_09351_01b056f0.c	ovl_09351_01b056f0	hellfire_targets_fall_start	Starts staggered landing impact models for all targets and ends caster motion sequence.
+overlays/group11/09351/ovl_09351_01b056f0.c	ovl_09351_01b05948	hellfire_rising_embers_update	Spawns up to 3 rising animated ember particles around the target center each frame.
+overlays/group11/09351/ovl_09351_01b05d80.c	func_01B05D80	hellfire_restore_gray_fade	Fades screen gray transition back from 0.5 to 1.0 over 30 frames.
+overlays/group11/09351/ovl_09351_01b05da8.c	func_01B05DA8	hellfire_targets_center_cam_local	Transforms target center position into camera slot 0 local space via inverse matrix.
+overlays/group11/09351/ovl_09351_01b05e00.c	func_01B05E00	hellfire_update_cam_target_xz	Writes camera-local target center X and Z into camera script parameter table.

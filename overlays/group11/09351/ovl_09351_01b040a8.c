@@ -8,7 +8,7 @@
 
 extern ParticleScene9351 *D_01B0E828;
 extern ParticleModel D_01B0DA90[];
-extern void D_01B03EA8(ParticleImpactModel *);
+extern void hellfire_meteor_impact_cb(ParticleImpactModel *);
 
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern void particle_projectile_start(ParticleImpactModel *a0, s32 a1, float f0);
@@ -19,7 +19,7 @@ extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void func_01B040A8(void)
+void hellfire_meteor_launch_start(void)
 {
     ParticleScene9351 *g = D_01B0E828;
     ParticleImpactModel *big = &g->impactModel;
@@ -37,7 +37,7 @@ void func_01B040A8(void)
     big->field394 = 0;
     big->field398 = 0;
     big->flags = 0;
-    big->callback = D_01B03EA8;
+    big->callback = hellfire_meteor_impact_cb;
     particle_projectile_start(big, 1, 12.0f);
 
     n = D_01B011F4;
@@ -49,12 +49,12 @@ void func_01B040A8(void)
     }
 }
 
-void func_01B041B0(void)
+void hellfire_slab_ring_hide(void)
 {
     D_01B0DA90[0].flags |= 1;
 }
 
-void func_01B041C8(void)
+void hellfire_slab_ring_show(void)
 {
     D_01B0DA90[0].modelScale[3] = 0.18f;
     D_01B0DA90[0].modelScale[2] = 0.18f;
@@ -63,7 +63,7 @@ void func_01B041C8(void)
     D_01B0DA90[0].flags &= ~1;
 }
 
-void func_01B04200(void)
+void hellfire_slab_ring_explode(void)
 {
     ParticleScene9351 *g = D_01B0E828;
     ParticleModel *it0 = &D_01B0DA90[0];
@@ -81,7 +81,7 @@ void func_01B04200(void)
     it1->heading = g->heading;
 }
 
-void func_01B042A0(P8Task *a0)
+void hellfire_foot_sparks_task(P8Task *a0)
 {
     float pts[4][4];
     float (*pt)[4];
