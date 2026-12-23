@@ -1,8 +1,6 @@
 #include "scene.h"
 #include "animated_particle_slot.h"
-#include "vu0.h"
 #include "ovl_resident.h"
-#include "externs.h"
 
 extern void MsSetAllBodyHit(int);
 extern void MsSetChrMoveFlagAll(int);
@@ -16,33 +14,33 @@ extern float vec3_distance(float *, float *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-int slice_dice_near_waypoint_3d(TargetMotion_09492 *sub)
+int slice_dice_near_waypoint_3d(TargetMotion_09492 *motion)
 {
     float pos[4];
 
     effect_target_get_pos(-1, pos, 0);
-    return vec3_distance(pos, sub->waypoint) < 30.0f;
+    return vec3_distance(pos, motion->waypoint) < 30.0f;
 }
 
-int slice_dice_near_dest_3d(TargetMotion_09492 *sub)
+int slice_dice_near_dest_3d(TargetMotion_09492 *motion)
 {
     float pos[4];
 
     effect_target_get_pos(-1, pos, 0);
-    return vec3_distance(pos, sub->destination) < 30.0f;
+    return vec3_distance(pos, motion->destination) < 30.0f;
 }
 
 void slice_dice_combo_init(void)
 {
-    TargetScene *w = D_01B09098;
-    TargetMotion_09492 *sub = &w->motion;
+    TargetScene *scene = D_01B09098;
+    TargetMotion_09492 *motion = &scene->motion;
 
-    sub->count = effect_targets_pick_weighted_hits(sub->targets);
-    sub->next = 0;
-    sub->phase = 0;
-    sub->unk97C = 0;
-    if (sub->preset != -1) {
-        sub->phase = 3;
+    motion->count = effect_targets_pick_weighted_hits(motion->targets);
+    motion->next = 0;
+    motion->phase = 0;
+    motion->unk97C = 0;
+    if (motion->preset != -1) {
+        motion->phase = 3;
     } else {
         MsSetAllBodyHit(1);
     }
@@ -52,9 +50,9 @@ void slice_dice_combo_init(void)
 
 void slice_dice_set_pos_clamped(float *pos)
 {
-    TargetScene *w = D_01B09098;
+    TargetScene *scene = D_01B09098;
 
-    if (w->motion.limitRadius == 1) {
+    if (scene->motion.limitRadius == 1) {
         float center[4];
         effect_get_map_center(center);
         if (vec3_distance_xz(center, pos) >= 98.0f) {
@@ -64,17 +62,17 @@ void slice_dice_set_pos_clamped(float *pos)
     effect_target_set_pos(-1, pos);
 }
 
-int slice_dice_uw_dash_step_3d(TargetMotion_09492 *sub)
+int slice_dice_uw_dash_step_3d(TargetMotion_09492 *motion)
 {
     float pos[4];
     float rot[4];
     float ofs[4];
 
-    if (sub->duration == 0 || sub->remaining <= 0) {
+    if (motion->duration == 0 || motion->remaining <= 0) {
         return 1;
     }
     effect_target_get_pos(-1, pos, 0);
-    vec3_dir_to_pitch_yaw(rot, pos, sub->pivot);
+    vec3_dir_to_pitch_yaw(rot, pos, motion->pivot);
     rot[2] = 0.0f;
     ofs[0] = 0.0f;
     ofs[1] = 0.0f;
@@ -82,8 +80,8 @@ int slice_dice_uw_dash_step_3d(TargetMotion_09492 *sub)
     ofs[3] = 1.0f;
     vec3_add_rotated_offset(rot, pos, ofs);
     slice_dice_set_pos_clamped(pos);
-    sub->remaining--;
-    return sub->remaining <= 0;
+    motion->remaining--;
+    return motion->remaining <= 0;
 }
 
 void slice_dice_uw_emit_bubbles(void)
@@ -119,23 +117,23 @@ void slice_dice_uw_emit_bubbles(void)
     }
 }
 
-int slice_dice_decel_step(TargetMotion_09492 *sub)
+int slice_dice_decel_step(TargetMotion_09492 *motion)
 {
     float pos[4];
     float t;
     int i;
 
-    if (sub->remaining > 0) {
-        sub->remaining--;
+    if (motion->remaining > 0) {
+        motion->remaining--;
     }
-    t = (float)sub->remaining / (float)sub->duration;
+    t = (float)motion->remaining / (float)motion->duration;
     for (i = 0; i < 3; i++) {
-        float d = sub->end[i] - sub->start[i];
-        pos[i] = sub->start[i] + curve_blend_5pt(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
+        float d = motion->end[i] - motion->start[i];
+        pos[i] = motion->start[i] + curve_blend_5pt(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
     }
     slice_dice_set_pos_clamped(pos);
-    if (sub->remaining < 20) {
+    if (motion->remaining < 20) {
         slice_dice_uw_emit_bubbles();
     }
-    return sub->remaining <= 0;
+    return motion->remaining <= 0;
 }

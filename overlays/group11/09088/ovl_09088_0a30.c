@@ -26,22 +26,16 @@ void effect_targets_init_battle(int a0_in)
     ctx->casterObj = effect_chr_get_handle(ctx->caster);
     p = MsGetTargetList(a0, &ctx->count);
     if (ctx->count > zero) {
-        /* DEBT(ORDER): EE GCC keeps one pointer per damage output. A single
-         * record cursor changes the saved registers and loop schedule. */
-        int *pc = &ctx->damage[zero].c;
-        int *pb = &ctx->damage[0].b;
-        int *pa = &ctx->damage[0].a;
         do {
+            TargetDamage *damage = &ctx->damage[i];
             u8 id = p[i];
             int n;
+
             ctx->ids[i] = id;
             ctx->byId.objects[id] = effect_chr_get_handle(id);
-            n = MsGetDamageInfo(a0, id, pa, pb, pc);
-            pc[1] = n; /* hits follows the third damage output. */
+            n = MsGetDamageInfo(a0, id, &damage->a, &damage->b, &damage->c);
+            damage->hits = n;
             sum += n;
-            pb += 4;
-            pa += 4;
-            pc += 4;
             i++;
         } while (i < ctx->count);
     }

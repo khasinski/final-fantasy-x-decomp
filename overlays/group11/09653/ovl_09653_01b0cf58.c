@@ -28,44 +28,44 @@ int ego_effect_wait_ready_and_step(void)
     MsgCF58 m0;
     void *m1[4];
 
-loop:
-    switch (g_state_0044) {
-    case 0:
-        if (op_et_cue_busy_check(2) == 0) {
-            g_state_0044++;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        return 0;
-    case 1:
-        if (op_oef2_tex_clut_cue_check(2) != 0) {
+    for (;;) {
+        switch (g_state_0044) {
+        case 0:
+            if (op_et_cue_busy_check(2) == 0) {
+                g_state_0044++;
+                continue;
+            }
+            return 0;
+        case 1:
+            if (op_oef2_tex_clut_cue_check(2) == 0) {
+                g_state_0044++;
+                continue;
+            }
+            return 0;
+        case 2:
+            if (op_oef2_sound_cue_check(2) == 0) {
+                MsEffectReady(g_sym_0908, 0);
+                g_state_0044 = 4;
+                break;
+            }
             return 0;
         }
-        g_state_0044++;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 2:
-        if (op_oef2_sound_cue_check(2) != 0) {
-            return 0;
-        }
-        MsEffectReady(g_sym_0908, 0);
-        g_state_0044 = 4;
         break;
     }
 
-    if (g_state_0044 < 4) {
-        return 0;
+    if (g_state_0044 >= 4) {
+        func_002B37A0();
+        g_PppCurrentHeapMgr = g_sym_b6f0;
+        g_sym_0048 = g_sym_004c;
+        g_tick_0cfc++;
+        m1[0] = g_sym_0cd0;
+        EgoTaskTag_run_tasks(m1);
+        m0.node = g_sym_0d20;
+        m0.tag = g_tick_0cfc;
+        EgoCtrl_visit(&m0);
+        m0.node = g_sym_0d60;
+        m0.tag = g_tick_0cfc;
+        EgoCtrl_visit(&m0);
     }
-
-    func_002B37A0();
-    g_PppCurrentHeapMgr = g_sym_b6f0;
-    g_sym_0048 = g_sym_004c;
-    g_tick_0cfc++;
-    m1[0] = g_sym_0cd0;
-    EgoTaskTag_run_tasks(m1);
-    m0.node = g_sym_0d20;
-    m0.tag = g_tick_0cfc;
-    EgoCtrl_visit(&m0);
-    m0.node = g_sym_0d60;
-    m0.tag = g_tick_0cfc;
-    EgoCtrl_visit(&m0);
     return 0;
 }

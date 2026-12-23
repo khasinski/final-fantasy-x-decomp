@@ -40,7 +40,7 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
     u16 w;
     int i;
     const OpImageTransfer *strip;
-    u32 lines;
+    u16 lines;
 
     strip = v; /* DEBT(FAKE): a second pointer keeps the size check's loads out of the strip loop */
     if (v->width * v->height <= 0x3FFFF) {
@@ -57,7 +57,7 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
     lines = 0x100;
     for (i = 0; i < strip->height; i += 0x100) {
         sceGsSetDefLoadImage(&g_OpGsLoadImage, (s16)dbp, strip->bufferWidth, strip->format, strip->x, 0, strip->width,
-                      (lines << 16) >> 16); /* DEBT(FAKE): the two shifts reproduce the hoisted lui/srl pair */
+                      (s16)lines);
         FlushCache(0);
         func_002DA610(0, 0);
         sceGsExecLoadImage(&g_OpGsLoadImage, src);
@@ -169,13 +169,11 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
     Qword *buf;
     OpClutTransfer *p;
     u32 k;
+    int i;
 
     if (n < 0x11) {
         buf = op_spr_alloc(0x800);
-        {
-            int a1 = (s16)tbp;
-            sceGsSetDefLoadImage(buf, a1, 1, 0, 0, 0, 0x10, 0x10);
-        }
+        sceGsSetDefLoadImage(buf, (s16)tbp, 1, 0, 0, 0, 0x10, 0x10);
         p = (OpClutTransfer *)&buf[16];
         /* DEBT(ORDER): Keep p live here to preserve the original instruction order. */
         __asm__("" : "+r"(p));
@@ -188,37 +186,30 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
         /* DEBT(ORDER): Keep p live here to preserve the original instruction order. */
         __asm__("");
         func_002DA610(0, 0);
-        {
-            int i;
-            if (n > 0) {
-                i = n;
-                do {
-                    u_long128 q;
-                    MMI_SQ_ZERO(0, p);
-                    k = 0x10000003;
-                    p->count.tag = k;
-                    q = buf[1].ul128;
-                    p->gif.tag = 0x1000000000008001ULL;
-                    p->buffer.quad = q;
-                    p->gif.registers = 0xE;
-                    p->buffer.bitblt.destination = tbp;
-                    q = buf[5].ul128;
-                    p->image.ul128 = q;
-                    MMI_SQ_ZERO(0x40, p);
-                    k = 0x30000040;
-                    p->reference.tag = k;
-                    ORD(p);
-                    p->reference.next = addr;
-                    ORD(p);
-                    tbp += 4;
-                    addr += 0x400;
-                    p++;
-                } while (--i != 0);
-            }
+        for (i = 0; i < n; i++) {
+            u_long128 q;
+
+            MMI_SQ_ZERO(0, p);
+            k = 0x10000003;
+            p->count.tag = k;
+            q = buf[1].ul128;
+            p->gif.tag = 0x1000000000008001ULL;
+            p->buffer.quad = q;
+            p->gif.registers = 0xE;
+            p->buffer.bitblt.destination = tbp;
+            p->image.ul128 = buf[5].ul128;
+            MMI_SQ_ZERO(0x40, p);
+            k = 0x30000040;
+            p->reference.tag = k;
+            ORD(p);
+            p->reference.next = addr;
+            ORD(p);
+            tbp += 4;
+            addr += 0x400;
+            p++;
         }
         MMI_SQ_ZERO(0, p);
-        k = 0x70000000;
-        p->count.tag = k;
+        p->count.tag = 0x70000000;
         {
             volatile u32 *r; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
             u32 v;
@@ -366,6 +357,9 @@ s32 op_oef2_clut_change_monster(Oef2Clut *clut, s32 arg1)
     return address;
 }
 
+/* Texel (a, b) of the texture as the texture coordinates (s, t, 1, 0). TW and TH in tex0 are the logarithms of the size. */
+u_long128 op_tex0_texel_to_stq(u64 tex0, int a, int b);
+
 #if VU0_ASM
 INCLUDE_HASM("game/op/op_2CEFF0", op_tex0_texel_to_stq);
 #else
@@ -379,152 +373,115 @@ static inline float opTexelRatio(int value, s32 size)
     return (float)((rest >> 4) / size) / 4096.0f;
 }
 
-/* Texel (a, b) of the texture as the pair of floats s, t. TW and TH in tex0 are the logarithms of the size. The EE
- * version also leaves (1, 0) in the upper half of $v0. */
-u64 op_tex0_texel_to_stq(u64 tex0, int a, int b)
+u_long128 op_tex0_texel_to_stq(u64 tex0, int a, int b)
 {
-    float st[2];
-    u64 packed;
+    float st[4];
+    u_long128 packed;
 
     st[0] = opTexelRatio(a, (s32)g_OpTexSizeTable[tex0 >> 26 & 0xF]);
     st[1] = opTexelRatio(b, (s32)g_OpTexSizeTable[tex0 >> 30 & 0xF]);
+    st[2] = 1.0f;
+    st[3] = 0.0f;
     __builtin_memcpy(&packed, st, sizeof(packed));
     return packed;
 }
 #endif
 
-/* DEBT(ORDER): empty asm statement that keeps a pinned register value where it is written (no code) */
-#define OPQ(x) __asm__ volatile("" : "+r"(x))
-u64 op_tex0_texel_to_stq(u64 tex0, int a, int b);
+/* Draws a texture into another frame buffer, then restores the frame settings of g_GsEnvInitPacket. */
+typedef struct OpTexDrawPacket {
+    OpChain10 dma;
+    struct { u64 tag, registers; } gif;
+    GsAdPacket frame;
+    GsAdPacket scissor;
+    GsAdPacket test;
+    GsAdPacket tex1;
+    GsAdPacket clamp;
+    struct {
+        u8 low;
+        u8 pad1[3];
+        u8 high;
+        u8 pad5[3];
+        u64 reg;
+    } alpha;
+    GsAdPacket tex0;
+    u_long128 st0;
+    u_long128 rgba;
+    struct { s32 x, y; u64 z; } xyz0;
+    u_long128 st1;
+    struct { s32 x, y; u64 z; } xyz1;
+    struct { u64 tag, registers; } restoreGif;
+    u_long128 restore[4];
+} OpTexDrawPacket;
 
-u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int col, int s0_, int s1_)
+/* base is the destination in GS blocks, (texelX, texelY) the first texel. Returns the end of the packet. */
+u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, int prio, int texelX, int texelY, int color,
+                                u8 alphaLow, u8 alphaHigh)
 {
+    OpTexDrawPacket *p = (OpTexDrawPacket *)pkt;
     GsEnvPacket *env = &g_GsEnvInitPacket;
-    int x;
-    int y;
     /* DEBT(REG): preserve the width across GS packet setup. */
-    register u32 bw __asm__("$21");
+    register u32 bw __asm__("$21") = tex->bufferWidth;
     /* DEBT(REG): Preserve the height across GS packet setup. */
-    register u32 bh __asm__("$22");
-    u64 km;
-    int w;
-    int h;
-    u64 r;
-    /* DEBT(REG): Keep the quadword in a0 through packet setup. */
-    register u_long128 q __asm__("$4");
+    register u32 bh __asm__("$22") = tex->b0B;
+    int w = bw << 4;
+    int h = bh << 4;
+    int x = env->xyoffset.words[0];
+    int y = env->xyoffset.words[1];
+    u_long128 texel;
+    u_long128 stq;
 
-    uv = (u16)uv;
-    s0_ = (u8)s0_;
-    s1_ = (u8)s1_;
-    bw = tex[0xA];
-    bh = tex[0xB];
-    w = bw << 4;
-    h = bh << 4;
-    x = env->xyoffset.words[0];
-    y = env->xyoffset.words[1];
-    r = op_tex0_texel_to_stq(*(u64 *)tex, a5, a6);
+    test = (u16)test;
+    texel = op_tex0_texel_to_stq(tex->header.tex0, texelX, texelY);
+    p->gif.tag = 0xC02B400000000001;
+    p->gif.registers = 0x42412EEEEEEE;
+    stq = texel;
+    p->frame.data = (u64)(base / 32) | ((u64)(w / 64) << 16);
+    p->frame.reg = 0x4C;
+    p->scissor.data = ((u64)(w - 1) << 16) | ((u64)(h - 1) << 48);
+    p->scissor.reg = 0x40;
+    p->test.data = test;
+    p->test.reg = 0x47;
+    p->tex1.data = 1;
+    p->tex1.reg = 0x14;
+    p->clamp.data = 0;
+    p->clamp.reg = 8;
+    p->alpha.low = alphaLow;
+    p->alpha.high = alphaHigh;
+    p->alpha.reg = 0x42;
+    p->st0 = stq;
     {
-        u64 r20 = (u64)(v / 32) | ((u64)(w / 64) << 16);
-        u64 r30 = ((u64)(w - 1) << 16) | ((u64)(h - 1) << 48);
-        u64 k10;
-        register u64 k18 __asm__("$6");
-        u64 k28;
-        u64 k38;
-        u64 k48;
-        u64 k50;
-        u64 k58;
-        u64 k68;
-        u64 k78;
-        u64 k88;
-        k10 = 0xC02B400000000001;
-        k18 = 0x42412EEEEEEE;
-        k28 = 0x4C;
-        k38 = 0x40;
-        k48 = 0x47;
-        k50 = 1;
-        k58 = 0x14;
-        k68 = 8;
-        k78 = 0x42;
-        __asm__("" : : "r"(k10), "r"(k18), "r"(k28), "r"(k38), "r"(k48), "r"(k50), "r"(k58), "r"(k68), "r"(k78));
-        *(u64 *)(pkt + 0x10) = k10;
-        *(u64 *)(pkt + 0x18) = k18;
-        OP_STQ_RESULT(q, r);
-        *(u64 *)(pkt + 0x20) = r20;
-        k88 = 6;
-        *(u64 *)(pkt + 0x28) = k28;
-        *(u64 *)(pkt + 0x30) = r30;
-        *(u64 *)(pkt + 0x38) = k38;
-        *(u64 *)(pkt + 0x48) = k48;
-        *(u64 *)(pkt + 0x50) = k50;
-        *(u64 *)(pkt + 0x58) = k58;
-        *(u64 *)(pkt + 0x68) = k68;
-        *(u64 *)(pkt + 0x78) = k78;
-        *(u64 *)(pkt + 0x40) = (int)uv;
-        pkt[0x70] = s0_;
-        *(u64 *)(pkt + 0x60) = 0;
-        pkt[0x74] = s1_;
-        MMI_SQV(q, 0x90, pkt);
-        {
-            register u64 tex0 __asm__("$2") = *(u64 *)tex;
-            *(u64 *)(pkt + 0x88) = k88;
-            *(u64 *)(pkt + 0x80) = tex0;
-        }
+        /* DEBT(REG): Read TEX0 through v0. A plain u64, not the union member: that load would conflict with the quadword stores. */
+        register u64 tex0 __asm__("$2") = *(u64 *)tex;
+
+        p->tex0.reg = 6;
+        p->tex0.data = tex0;
     }
     {
-        u_long128 cc;
+        u_long128 rgba;
         /* DEBT(REG): Expand the color in v0 before packing it. */
         register int ci __asm__("$2");
-        ci = col;
-        MMI_EXPAND_U8X4(cc, ci);
-        *(u_long128 *)(pkt + 0xA0) = cc;
+
+        ci = color;
+        MMI_EXPAND_U8X4(rgba, ci);
+        p->rgba = rgba;
     }
+    /* DEBT(ORDER): Store the color before the coordinates. */
     __asm__("");
-    km = 0xFFFFFFFE;
-    *(u64 *)(pkt + 0xB8) = km;
-    *(int *)(pkt + 0xB0) = x;
-    *(int *)(pkt + 0xB4) = y;
-    /* DEBT(ORDER): Write the coordinates before expanding the vector constant. */
-    __asm__("");
-    OP_STORE_ST_PLUS_ONE(pkt, q);
-    {
-        u_long128 t = env->frame.quad;
-        bw <<= 8;
-        bh <<= 8;
-        x += bw;
-        *(u_long128 *)(pkt + 0xF0) = t;
-        y += bh;
-    }
-    {
-        u64 ke0 = 0x4000000000008001;
-        u64 ke8 = 0xEEEE;
-        u8 *a0;
-        int a1;
-        register int a2 __asm__("$6");
-        int a3;
-        {
-            u_long128 c = env->scissor.quad;
-            a0 = pkt; OPQ(a0);
-            a2 = prio;
-            a1 = 0x13; OPQ(a1);
-            *(u_long128 *)(pkt + 0x100) = c;
-        }
-        a3 = 0;
-        *(int *)(pkt + 0xD0) = x;
-        {
-            u_long128 c = env->test.quad;
-            *(int *)(pkt + 0xD4) = y;
-            *(u_long128 *)(pkt + 0x110) = c;
-        }
-        *(u64 *)(pkt + 0xD8) = km;
-        {
-            u_long128 c = env->tex1.quad;
-            *(u64 *)(pkt + 0xE0) = ke0;
-            *(u64 *)(pkt + 0xE8) = ke8;
-            *(u_long128 *)(pkt + 0x120) = c;
-        }
-        op_packet_add_wot((OpChain10 *)a0, a1, a2, a3);
-    }
-    return pkt + 0x130;
+    p->xyz0.x = x;
+    p->xyz0.y = y;
+    p->xyz0.z = 0xFFFFFFFE;
+    OP_STORE_ST_PLUS_ONE((u8 *)p, stq);
+    p->xyz1.x = x + (bw << 8);
+    p->xyz1.y = y + (bh << 8);
+    p->xyz1.z = 0xFFFFFFFE;
+    p->restoreGif.tag = 0x4000000000008001;
+    p->restoreGif.registers = 0xEEEE;
+    p->restore[0] = gsEnvQuad(&env->frame);
+    p->restore[1] = gsEnvQuad(&env->scissor);
+    p->restore[2] = gsEnvQuad(&env->test);
+    p->restore[3] = gsEnvQuad(&env->tex1);
+    op_packet_add_wot(&p->dma, 0x13, prio, 0);
+    return (u8 *)(p + 1);
 }
 
 

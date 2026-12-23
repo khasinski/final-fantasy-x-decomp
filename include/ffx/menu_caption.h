@@ -360,16 +360,6 @@ u8 *TOFontGlyphSprite(u8 *s, TOGlyphInfo *out);
 
 extern CtbSlideSteps g_TOBtlCtbAnimInSteps, g_TOBtlCtbAnimOutStepsX;
 
-typedef struct R4Fx {
-    s32 on;
-    s16 x4;
-    s16 x6;
-    s32 w8;
-    s32 wC;
-    float f10;
-    float f14;
-    float f18;
-} R4Fx;
 extern char g_TOBtlLimitTimerSeqDum201[];
 
 /* Both damage renderers consume this queue. Writers cap the count at 63. */
