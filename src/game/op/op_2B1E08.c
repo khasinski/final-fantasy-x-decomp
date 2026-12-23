@@ -193,6 +193,12 @@ int op_log2_ceil(int n)
     return i;
 }
 
+/* One quadword of an image load packet. half[2] of BITBLTBUF is the destination base address. */
+typedef union OpImageQuad {
+    u_long128 quad;
+    u16 half[8];
+} OpImageQuad;
+
 void op_vram_clear(s32 x0, s32 n)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
@@ -202,12 +208,9 @@ void op_vram_clear(s32 x0, s32 n)
     u8 *p;
     register u32 k0 __asm__("$4");
     u8 *tex;
-    register u8 *qb __asm__("$20"); /* DEBT(REG) */
     u8 *c;
     s32 k;
     s32 i;
-    s32 lim;
-    s32 next;
 
     buf = (u8 *)op_spr_alloc(0xC00);
     x = xr;
@@ -232,34 +235,23 @@ void op_vram_clear(s32 x0, s32 n)
         *(u_long128 *)c = 0;
         c -= 0x10;
     }
-    if (n / 32 > 0) {
-        i = 0;
-        qb = buf + 0x110;
-        /* DEBT(FAKE): do-while with the bound recomputed by hand at the bottom (see below) */
-        do {
-        register s32 j __asm__("$3"); /* DEBT(REG) */
-        register u64 tag __asm__("$8"); /* DEBT(REG): constants rebuilt on every pass, not hoisted */
-        u64 regs;
+    for (i = 0; i < n / 32; i++) {
+        s32 j;
         func_002DA610(0, 0);
-        next = i + 1;
-        tag = 0x2000000000000001ULL;
-        regs = 0xEEEE;
-        __asm__ volatile("" : "+r"(regs));
-        p = qb;
-        for (j = 7; j >= 0; j--) {
+        p = buf + 0x110;
+        for (j = 0; j < 8; j++) {
             /* DEBT(REG): the tag words are rebuilt in $4 on every iteration (not hoisted) */
             MMI_SQ_ZERO(0, p);
             k0 = 0x10000004;
             *(u32 *)p = k0;
             __asm__(""); /* DEBT(ORDER) */
-            *(u_long128 *)(p + 0x20) = *(u_long128 *)(buf + 0x10);
-            *(u64 *)(p + 0x10) = tag;
-            *(u64 *)(p + 0x18) = regs;
-            *(u_long128 *)(p + 0x30) = *(u_long128 *)(buf + 0x40);
+            ((OpImageQuad *)(p + 0x20))->quad = ((OpImageQuad *)(buf + 0x10))->quad;
+            *(u64 *)(p + 0x10) = 0x2000000000000001ULL;
+            *(u64 *)(p + 0x18) = 0xEEEE;
+            ((OpImageQuad *)(p + 0x30))->quad = ((OpImageQuad *)(buf + 0x40))->quad;
             __asm__(""); /* DEBT(ORDER) */
-            *(u16 *)(p + 0x24) = x;
-            __asm__(""); /* DEBT(ORDER) */
-            *(u_long128 *)(p + 0x40) = *(u_long128 *)(buf + 0x50);
+            ((OpImageQuad *)(p + 0x20))->half[2] = x;
+            ((OpImageQuad *)(p + 0x40))->quad = ((OpImageQuad *)(buf + 0x50))->quad;
             MMI_SQ_ZERO(0x50, p);
             k0 = 0x30000040;
             __asm__("");
@@ -270,44 +262,9 @@ void op_vram_clear(s32 x0, s32 n)
             p += 0x60;
         }
         MMI_SQ_ZERO(0, p);
-        {
-            /* DEBT(ORDER): DMA channel kick of the original asm block: order preserved,
-             * including its unused `li $3, 4` */
-            u32 addr;
-            volatile u32 *d; /* volatile: DMA D0_CHCR (VIF0) (HW MMIO) */
-            u32 chcr;
-            k0 = 0x70000000;
-            *(u32 *)p = k0;
-            __asm__("");
-            addr = 0x80000100;
-            addr = (u32)(uptr)buf + addr;
-            __asm__ volatile("" : "+r"(addr));
-            d = (volatile u32 *)0x10008000; /* volatile: DMA D0_CHCR (VIF0) (HW MMIO) */
-            __asm__ volatile("" : "+r"(d));
-            j = 4;
-            __asm__ volatile("" : "+r"(j));
-            chcr = 0x105;
-            __asm__ volatile("" : "+r"(chcr));
-            d[0x2020 / 4] = 0;
-            d[0x2030 / 4] = addr;
-            d[0x2000 / 4] = chcr;
-            {
-                /* DEBT(REG): n / 32 spelled out, with its -1 in $6 as in the original */
-                register s32 ge __asm__("$6");
-                s32 l;
-                __asm__("");
-                ge = -1;
-                l = n + 31;
-                __asm__ volatile("" : "+r"(l));
-                ge = ge < n;
-                i = next;
-                if (ge) {
-                    l = n;
-                }
-                lim = l >> 5;
-            }
-        }
-        } while (i < lim);
+        k0 = 0x70000000;
+        *(u32 *)p = k0;
+        OP_GIF_DMA_KICK(buf);
     }
     func_002DA610(0, 0);
     op_spr_free(0xC00);
@@ -323,8 +280,6 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
     sptr end;
     s8 r, g, b;
     s32 i;
-    s32 lim;
-    s32 next;
 
     sceGsSetDefLoadImage(buf, (s16)x, 1, (s16)y, 0, 0, 0x10, 0x10);
     {
@@ -360,33 +315,24 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
         ((u8 *)c)[2] = b;
         c += 9;
     } while (c < end);
-    if (n / 32 > 0) {
-        i = 0;
-        /* DEBT(FAKE): do-while with the bound recomputed by hand at the bottom (see below) */
-        do {
+    for (i = 0; i < n / 32; i++) {
         u8 *q;
         register s32 j __asm__("$3"); /* DEBT(REG) */
-        u64 tag;
-        u64 regs;
         u32 k;
         func_002DA610(0, 0);
-        next = i + 1;
-        tag = 0x2000000000000001ULL;
-        regs = 0xEEEE;
         q = buf + 0x110;
         for (j = 7; j >= 0; j--) {
             MMI_SQ_ZERO(0, q);
             k = 0x10000004;
             *(u32 *)q = k;
-            __asm__ volatile("" : "+r"(tag), "+r"(regs) :  : "memory"); /* DEBT(ORDER) */
-            *(u_long128 *)(q + 0x20) = *(u_long128 *)(buf + 0x10);
-            *(u64 *)(q + 0x10) = tag;
-            *(u64 *)(q + 0x18) = regs;
-            *(u_long128 *)(q + 0x30) = *(u_long128 *)(buf + 0x40);
             __asm__(""); /* DEBT(ORDER) */
-            *(u16 *)(q + 0x24) = x;
+            ((OpImageQuad *)(q + 0x20))->quad = ((OpImageQuad *)(buf + 0x10))->quad;
+            *(u64 *)(q + 0x10) = 0x2000000000000001ULL;
+            *(u64 *)(q + 0x18) = 0xEEEE;
+            ((OpImageQuad *)(q + 0x30))->quad = ((OpImageQuad *)(buf + 0x40))->quad;
             __asm__(""); /* DEBT(ORDER) */
-            *(u_long128 *)(q + 0x40) = *(u_long128 *)(buf + 0x50);
+            ((OpImageQuad *)(q + 0x20))->half[2] = x;
+            ((OpImageQuad *)(q + 0x40))->quad = ((OpImageQuad *)(buf + 0x50))->quad;
             MMI_SQ_ZERO(0x50, q);
             k = 0x30000030;
             *(u32 *)(q + 0x50) = k;
@@ -396,26 +342,9 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
             q += 0x60;
         }
         MMI_SQ_ZERO(0, q);
-        {
-            k = 0x70000000;
-            *(u32 *)q = k;
-            OP_GIF_DMA_KICK(buf);
-            {
-                /* DEBT(REG): n / 32 spelled out, with its -1 in $6 as in the original */
-                register s32 ge __asm__("$6");
-                s32 l;
-                ge = -1;
-                l = n + 31;
-                __asm__ volatile("" : "+r"(l));
-                ge = ge < n;
-                i = next;
-                if (ge) {
-                    l = n;
-                }
-                lim = l >> 5;
-            }
-        }
-        } while (i < lim);
+        k = 0x70000000;
+        *(u32 *)q = k;
+        OP_GIF_DMA_KICK(buf);
     }
     func_002DA610(0, 0);
     op_spr_free(0xC00);
@@ -721,18 +650,16 @@ s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 ban
         p++;
     } while ((sptr)p < (sptr)end);
     return -1;
-found:
-    e->fn = fn;
-    e->arg0 = arg0;
-    e->arg1 = arg1;
-    e->count = count;
-    *p = id;
-    return id;
 search:
     e = &g_OpTimedCallbacks[bank];
     for (id = 0; id < OP_TIMED_BANK_SIZE; id++, e++) {
         if (e->fn == 0) {
-            goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
+            e->fn = fn;
+            e->arg0 = arg0;
+            e->arg1 = arg1;
+            e->count = count;
+            *p = id;
+            return id;
         }
     }
     return -1;
