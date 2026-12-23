@@ -61,6 +61,12 @@ typedef struct {
     float v[4];
 } __attribute__((aligned(16))) Vec4A16;
 
+static __inline__ float *apply_matrix_inplace(float *v, float (*mtx)[4])
+{
+    sceVu0ApplyMatrix(v, mtx, v);
+    return v;
+}
+
 void OVL_9190_FUNC(UpdateCtx *ctx)
 {
     float mat[4][4];
@@ -104,11 +110,7 @@ void OVL_9190_FUNC(UpdateCtx *ctx)
 
 #define OVL_9190_DO_ROT() \
         OVL_9190_ROT_FN(mat, n->p48->f20); \
-        { \
-            register u8 *mptr __asm__("$29") = (u8 *)mat; /* DEBT(REG): pin to match ee-gcc allocation */ \
-            __asm__("" : "+r"(mptr)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */ \
-            sceVu0ApplyMatrix(mptr + 0x40, mptr, mptr + 0x40); \
-        }
+        apply_matrix_inplace(dir.v, mat);
 
 #ifndef OVL_9190_ROT_AFTER_HELPER
         OVL_9190_DO_ROT();

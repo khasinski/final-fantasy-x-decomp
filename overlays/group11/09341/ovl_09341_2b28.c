@@ -110,36 +110,36 @@ extern void FlushCache(s32);
 extern void EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoNode_detach(EgoChrOvr **);
 
-/* Keep repeated stack addresses local to each vector-library call. */
-static __inline__ DrawFrame *draw_frame(DrawFrame *frame)
+static __inline__ float *light_get_color(s32 index, float *dst)
 {
-    register DrawFrame *base __asm__("$29") = frame; /* DEBT(REG): pin to $sp to block cross-call CSE */
-    __asm__ volatile("" : "+r"(base)); /* DEBT(ORDER): keep stack address local to each call */
-    return base;
+    Sg_LightGetColor(index, dst);
+    return dst;
 }
 
-#define NORMALIZE_ROW(stack, index)                                                                \
-    {                                                                                              \
-        float *row = draw_frame(stack)->mtx[index];                                                \
-        sceVu0Normalize(row, row);                                                                   \
-    }
+static __inline__ float *light_get_dir(s32 index, float *dst)
+{
+    Sg_LightGetDir(index, dst);
+    dst[3] = 0.0f;
+    return dst;
+}
 
-#define NEGATE_ROW(stack, index)                                                                   \
-    {                                                                                              \
-        float *row = draw_frame(stack)->mtx[index];                                                \
-        {                                                                                          \
-            float factor = -1.0f;                                                                  \
-            __asm__ volatile("" : "+f"(factor)); /* DEBT(ORDER): keep -1.0f local to each call */  \
-            sceVu0ScaleVector(row, row, factor);                                                       \
-        }                                                                                          \
-    }
+static __inline__ float *normalize_row(float *row)
+{
+    sceVu0Normalize(row, row);
+    return row;
+}
 
-#define TRANSFORM_LIGHT(stack, index)                                                              \
-    {                                                                                              \
-        float *row = draw_frame(stack)->light_dir[index];                                          \
-        DrawFrame *fm = (stack);                                                                   \
-        sceVu0ApplyMatrix(row, fm->mtx, row);                                                          \
-    }
+static __inline__ float *negate_row(float *row)
+{
+    sceVu0ScaleVector(row, row, -1.0f);
+    return row;
+}
+
+static __inline__ float *transform_light(float *row, float (*mtx)[4])
+{
+    sceVu0ApplyMatrix(row, mtx, row);
+    return row;
+}
 
 typedef union {
     u8 *p;
@@ -260,34 +260,27 @@ void EgoChrOvr_visit(Visitor *visitor)
         }
     }
 
-    {
-        int index = 0;
-        register DrawFrame *fm __asm__("$29") = &frame; /* DEBT(REG): pin to match ee-gcc allocation */
-        Sg_LightGetColor(index, fm->light_col[0]);
-    }
-    Sg_LightGetColor(1, draw_frame(&frame)->light_col[1]);
-    Sg_LightGetColor(2, draw_frame(&frame)->light_col[2]);
-    Sg_LightGetColor(3, draw_frame(&frame)->light_col[3]);
+    light_get_color(0, frame.light_col[0]);
+    light_get_color(1, frame.light_col[1]);
+    light_get_color(2, frame.light_col[2]);
+    light_get_color(3, frame.light_col[3]);
 
-    Sg_LightGetDir(0, draw_frame(&frame)->light_dir[0]);
-    draw_frame(&frame)->light_dir[0][3] = 0.0f;
-    Sg_LightGetDir(1, draw_frame(&frame)->light_dir[1]);
-    draw_frame(&frame)->light_dir[1][3] = 0.0f;
-    Sg_LightGetDir(2, draw_frame(&frame)->light_dir[2]);
-    draw_frame(&frame)->light_dir[2][3] = 0.0f;
+    light_get_dir(0, frame.light_dir[0]);
+    light_get_dir(1, frame.light_dir[1]);
+    light_get_dir(2, frame.light_dir[2]);
 
     sceVu0InversMatrix(frame.mtx, node->transform->matrix);
 
-    NORMALIZE_ROW(&frame, 0);
-    NEGATE_ROW(&frame, 0);
-    NORMALIZE_ROW(&frame, 1);
-    NEGATE_ROW(&frame, 1);
-    NORMALIZE_ROW(&frame, 2);
-    NEGATE_ROW(&frame, 2);
+    normalize_row(frame.mtx[0]);
+    negate_row(frame.mtx[0]);
+    normalize_row(frame.mtx[1]);
+    negate_row(frame.mtx[1]);
+    normalize_row(frame.mtx[2]);
+    negate_row(frame.mtx[2]);
 
-    TRANSFORM_LIGHT(&frame, 0);
-    TRANSFORM_LIGHT(&frame, 1);
-    TRANSFORM_LIGHT(&frame, 2);
+    transform_light(frame.light_dir[0], frame.mtx);
+    transform_light(frame.light_dir[1], frame.mtx);
+    transform_light(frame.light_dir[2], frame.mtx);
 
     sceVu0MulMatrix(frame.mtx, D_01B00960, node->transform->matrix);
 

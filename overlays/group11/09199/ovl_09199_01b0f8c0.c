@@ -85,6 +85,12 @@ static inline void iter_children(CtxF8C0 *a0)
     a0->f04 = 1;
 }
 
+static __inline__ float *normalize_vec(float *dst, void *src)
+{
+    sceVu0Normalize(dst, src);
+    return dst;
+}
+
 void EgoThCst_visit(CtxF8C0 *a0)
 {
     u8 unused[0x40];
@@ -110,10 +116,7 @@ void EgoThCst_visit(CtxF8C0 *a0)
                 s0->f54 &= 0xFE;
             }
         }
-        {
-            register u8 *sp_p __asm__("$29"); /* DEBT(REG): pin to match ee-gcc allocation */
-            sceVu0Normalize((float *)(sp_p + 0x40), s0->f48 + 0xB0);
-        }
+        normalize_vec(vec.v, s0->f48 + 0xB0);
         vec.v[3] = 1.0f;
         arg.f04 = (float *)(s0->f4C + 0x20);
         arg.f0C = s0->f50;
