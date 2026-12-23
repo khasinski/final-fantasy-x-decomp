@@ -10,7 +10,7 @@ extern int D_01B1D4A4;
 extern int D_01B1D4A8;
 
 int func_01B060D0(void);
-int func_01B064B0(StepEnt *);
+int scene_camera_apply_keyframe(StepEnt *);
 
 int func_01B065A0(void)
 {
@@ -23,7 +23,7 @@ int func_01B065A0(void)
             D_01B1D4A0++;
             D_01B1D4A4 = 0;
             D_01B1D4A8++;
-            return func_01B064B0(D_01B1D4A0);
+            return scene_camera_apply_keyframe(D_01B1D4A0);
         }
     }
 }

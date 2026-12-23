@@ -1,6 +1,6 @@
 #include "scene_objects.h"
 
-SceneActor *func_01B05230(SceneActor *p, int n, int id)
+SceneActor *scene_actor_find_by_id(SceneActor *p, int n, int id)
 {
     while (n--) {
         if (p->id == id) {

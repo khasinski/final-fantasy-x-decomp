@@ -5,7 +5,7 @@
 extern u8 D_01D189F0[];
 extern u8 D_01CCF360[];
 
-void func_01B045B0(void) {
+void scene_cue_dual_oef2_textures(void) {
     u8 *p;
     p = D_01D189F0;
     op_oef2_set2(p);

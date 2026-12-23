@@ -1,6 +1,6 @@
 #include "scene_camera.h"
 
-void func_01B02D10(SceneCamera *p)
+void effect_camera_reset_tracks(SceneCamera *p)
 {
     p->eyeTrack.mode = 0;
     p->refTrack.mode = 0;

@@ -10,7 +10,7 @@ extern int D_01B1DBA4;
 extern int D_01B1DBA8;
 
 int func_01B06498(void);
-void func_01B06878(CamSeq *);
+void scene_camera_apply_keyframe(CamSeq *);
 
 void func_01B06968(void)
 {
@@ -23,7 +23,7 @@ void func_01B06968(void)
             D_01B1DBA0 = p + 1;
             D_01B1DBA4 = 0;
             D_01B1DBA8++;
-            func_01B06878(p + 1);
+            scene_camera_apply_keyframe(p + 1);
             __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         }
     }

@@ -1302,3 +1302,32 @@ overlays/group11/09688/ovl_09688_01b061e8.c	func_01B061E8	reels_overdrive_script
 overlays/group11/09688/ovl_09688_01b063a0.c	func_01B063A0	reels_overdrive_particles_task	Identical body to 09609 reels_overdrive_particles_task: group-2 task running particle_mgr_update and restoring weapon + calling MsEffectTerminate when done
 overlays/group11/09688/ovl_09688_01b063a0.c	func_01B06418	reels_overdrive_build_target_slots	Identical body to 09609 reels_overdrive_build_target_slots: queries MsGetTargetListWakka across 4 reel slots and maps character IDs into target slot indices
 overlays/group11/09688/ovl_09688_01b06cd8.c	func_01B06CD8	blitz_weapon_draw_mdc_underwater	Underwater variant of blitz_weapon_draw_mdc setting draw.flags = 0x21C (instead of 0x1C) before calling ChN_MDC_Draw
+overlays/group11/09559/ovl_09559_more500_2800.c	func_01B02800	effect_camera_get_active_index	Returns D_01B0BB00, the active SceneCamera slot index used by func_01B02810(-1)
+overlays/group11/09559/ovl_09559_more500_2d10.c	func_01B02D10	effect_camera_reset_tracks	Clears mode=0 on SceneCamera eyeTrack, refTrack, rollTrack, and depthTrack
+overlays/group11/09559/ovl_09559_more500_2d28.c	func_01B02D28	effect_camera_shake_start	Configures SceneCamera shake eye/ref amplitudes and sample counts and enables p->mode = 1
+overlays/group11/09559/ovl_09559_more500_2d48.c	func_01B02D48	effect_camera_shake_stop	Disables SceneCamera shake by clearing p->mode = 0
+overlays/group11/09559/ovl_09559_01b06878.c	func_01B06878	scene_camera_apply_keyframe	Applies eye, ref, depth (plain or eased via unk10 curve), and roll camera tracks from a Keyframe struct
+overlays/group11/09559/ovl_09559_more500_6958.c	func_01B06958	scene_camera_seq_stop	Clears active camera keyframe sequence pointer D_01B1DBA0 = 0
+overlays/group11/09559/ovl_09559_01b045b0.c	func_01B045B0	scene_cue_dual_oef2_textures	Calls op_oef2_set2 and op_oef2_tex_clut_cue_multi(p, 0, 10, 256) on both OEF2 texture banks D_01D189F0 and D_01CCF360
+overlays/group11/09559/ovl_09559_01b049b8.c	func_01B049B8	mtx_scale_3x3	Scales rows 0, 1, and 2 of a 4x4 matrix by a float factor via sceVu0ScaleVector
+overlays/group11/09559/ovl_09559_more500_4a10.c	func_01B04A10	ratio_clamped_inv	Returns 1.0f if a<=0, 0.0f if a>=b, else (float)(b - a) / (float)b
+overlays/group11/09559/ovl_09559_more500_4a60.c	func_01B04A60	ratio_clamped	Returns 0.0f if a<=0, 1.0f if a>=b, else (float)a / (float)b
+overlays/group11/09559/ovl_09559_01b04ab0.c	func_01B04AB0	vec3_from_yaw_len	Builds Y-rotation matrix for -angle via pppGetRotMatrixY and transforms (len, 0, 0, 1) with sceVu0ApplyMatrix
+overlays/group11/09559/ovl_09559_01b04b18.c	func_01B04B18	scene_actors_bindeff_draw_off	Loops a1 times calling op_et_bindeff_draw_off(a0->handle) when a0->id != 0xFF
+overlays/group11/09559/ovl_09559_01b04b18.c	func_01B04B80	scene_actors_bindeff_draw_on	Loops a1 times calling op_et_bindeff_draw_on(a0->handle) when a0->id != 0xFF
+overlays/group11/09559/ovl_09559_01b04b18.c	func_01B04BE8	scene_targets_set_visible	Calls MsSetChrVisible(D_01B0D510[i].id, a0) for all valid target actors in D_01B0D510[0..D_01B0D260]
+overlays/group11/09559/ovl_09559_01b04b18.c	func_01B04C78	scene_actors_hide_shadows	Disables character shadows via MsSetChrShadow(id, 0) for all target actors D_01B0D510 and 3 casters D_01B0D2A0[0..2]
+overlays/group11/09559/ovl_09559_01b04b18.c	func_01B04D18	scene_actors_restore_shadows	Restores character shadows via MsSetChrShadow(id, -1) for all target actors D_01B0D510 and 3 casters D_01B0D2A0[0..2]
+overlays/group11/09559/ovl_09559_01b04b18.c	func_01B04DB8	atan2_to_u16_angle	Converts atan2f(y, x) radians to 16-bit binary angle via (u16)(func_002E94A0(y, x) * 32768.0f / PI)
+overlays/group11/09559/ovl_09559_more500_4ef0.c	func_01B04EF0	scene_actor_set_visible	If p->id != 255, tail-calls MsSetChrVisible(p->id, visible); used as SCENE_SHOW_ACTOR in update_formation_scene.inc.c
+overlays/group11/09559/ovl_09559_01b04f10.c	func_01B04F10	scene_actors_set_visible	Iterates a1 SceneActors calling MsSetChrVisible(a0->id, a2) when a0->id != 0xFF; used as SCENE_SHOW_ACTORS
+overlays/group11/09559/ovl_09559_more500_4f88.c	func_01B04F88	scene_actor_set_motion	Sets p->motion, resets p->counter=0, and calls MsEffectSetMotion(p->id, a) when p->id != 255
+overlays/group11/09559/ovl_09559_01b04fc8.c	func_01B04FC8	scene_actor_build_matrix	Builds Y-rotation matrix for -a0->rotY-0x4000, scales 3x3 by a0->scale, and sets row 3 to a0->position.quad
+overlays/group11/09559/ovl_09559_01b04fc8.c	func_01B05018	scene_actors_build_matrices	Calls scene_actor_build_matrix across an array of a1 SceneActors
+overlays/group11/09559/ovl_09559_01b04fc8.c	func_01B05070	scene_actors_apply_org_matrices	Builds matrix and submits Ch_SetOrgMatrix(a0->handle, a0->mat) for each valid SceneActor in array of a1
+overlays/group11/09559/ovl_09559_more500_50e8.c	func_01B050E8	scene_actor_set_pos	Sets SceneActor position.pos to (x, y, z, 1.0f)
+overlays/group11/09559/ovl_09559_01b05108.c	func_01B05108	scene_actors_restore_battle_pos	Restores original battle position and yaw via MsSetChrPos and MsSetChrDirF for a1 SceneActors
+overlays/group11/09559/ovl_09559_more500_51a8.c	func_01B051A8	scene_actor_set_draw_situation	Tail-calls Ch_DrawSetSituation(p->handle, a) for a SceneActor
+overlays/group11/09559/ovl_09559_01b051b0.c	func_01B051B0	scene_targets_set_draw_situation	Calls scene_actor_set_draw_situation across all target actors D_01B0D510[0..D_01B0D260]
+overlays/group11/09559/ovl_09559_more500_5230.c	func_01B05230	scene_actor_find_by_id	Linearly searches SceneActor[n] for matching p->id == id and returns pointer or NULL
+overlays/group11/09559/ovl_09559_01b05460.c	func_01B05460	scene_actors_place_in_circle	Places a1 SceneActors evenly around center a2 at radius f12 from start angle a3 with facing offset a4

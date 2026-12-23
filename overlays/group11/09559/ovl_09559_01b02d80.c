@@ -29,7 +29,7 @@ extern int D_01B0C7C0;
 
 int func_01B023D8(int);
 int func_01B02408(int);
-int func_01B02800(void);
+int effect_camera_get_active_index(void);
 void func_01B02780(int);
 SceneCamera *func_01B02810(int);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
@@ -59,7 +59,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S2 func_01B02408
 #define SHARED_S3 D_01B0B520
 #define SHARED_S4 D_01B0B548
-#define SHARED_S5 func_01B02800
+#define SHARED_S5 effect_camera_get_active_index
 #define SHARED_S6 func_01B02780
 #define SHARED_S7 D_01B000E0
 #define SHARED_S8 func_01B02810

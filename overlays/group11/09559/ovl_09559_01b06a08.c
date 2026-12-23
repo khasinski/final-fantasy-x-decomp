@@ -106,8 +106,8 @@ u8 *MsGetBattleList(int, int *);
 int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
 
 void func_01B05268(ChrInfo_09559 *);
-int func_01B05230(ChrInfo_09559 *, int, int);
-void func_01B045B0(void);
+int scene_actor_find_by_id(ChrInfo_09559 *, int, int);
+void scene_cue_dual_oef2_textures(void);
 void effect_camera_init_prio8(int);
 void func_01B02780(int);
 void func_01B06278(void);
@@ -198,16 +198,16 @@ int func_01B06A08(int eff_id)
     D_01B0D264 = 0;
     for (i = 0; i < btl_cnt; i++) {
         int c = btl_list[i];
-        if (func_01B05230(D_01B0D2A0, 3, c) == 0 &&
-            func_01B05230(D_01B0D510, D_01B0D260, c) == 0 &&
-            func_01B05230(&D_01B0F4C0, 1, c) == 0) {
+        if (scene_actor_find_by_id(D_01B0D2A0, 3, c) == 0 &&
+            scene_actor_find_by_id(D_01B0D510, D_01B0D260, c) == 0 &&
+            scene_actor_find_by_id(&D_01B0F4C0, 1, c) == 0) {
             ChrInfo_09559 *p = &D_01B0DB90[D_01B0D264++];
             p->chr = c;
             func_01B05268(p);
         }
     }
 
-    func_01B045B0();
+    scene_cue_dual_oef2_textures();
     D_01B0C7F4 = D_01C07E60;
     op_oef2_set2(D_01C07E60);
     D_01B0C7F8 = D_01BE9E20;
