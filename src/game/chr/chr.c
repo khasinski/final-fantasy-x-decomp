@@ -457,104 +457,96 @@ s32 Cache_CheckYet(s32 a, s32 id);
 
 ChrParam *Ch_BlkGetHandle(s32 id)
 {
-    char buf0[0x100];
-    char buf1[0x40];
+    char path[0x100];
+    char dir[0x40];
     ChrParam *r;
-    void *p;
+    void *data;
     ChrParamSub *tex;
     char *name;
-    char *sec;
+    char *section;
     char *tag;
+    s32 num;
+    ChrDbEnt *ent;
 
     r = Ch_BlkGetHandleFast(id);
     if (r != 0) {
         return r;
     }
-    {
-        ChrDbEnt *found = 0;
-        s32 idx;
-        if ((id & 0xF000) == 0xF000) {
-        register char *fmt __asm__("$5"); /* DEBT(REG): Select the format in a1 before the shared formatting call. */
-        register char *arg2 __asm__("$6"); /* DEBT(REG): Keep the first path component in a2 at the branch join. */
-        register char *arg3 __asm__("$7"); /* DEBT(REG): Keep the second path component in a3 at the branch join. */
-        idx = id & 0xFFF;
-        name = g_ChrNameTable[idx * CHR_NAME_STRIDE];
-        sec = g_ChrNameTable[idx * CHR_NAME_STRIDE + CHR_SECTION];
-        sprintf(buf1, g_ChrPathFmtProt, sec, name);
+    ent = 0;
+    if ((id & 0xF000) == 0xF000) {
+        num = id & 0xFFF;
+        name = g_ChrNameTable[num * CHR_NAME_STRIDE + CHR_NAME];
+        section = g_ChrNameTable[num * CHR_NAME_STRIDE + CHR_SECTION];
+        sprintf(dir, g_ChrPathFmtProt, section, name);
         tag = g_ChrViewerName;
-        sprintf(buf0, g_ChrFmtMdlChrFile, buf1, name);
-        p = Sg_PcRead(buf0);
-        if (p != 0) {
-            r = Ch_BlkAllocate(id, p);
+        sprintf(path, g_ChrFmtMdlChrFile, dir, name);
+        data = Sg_PcRead(path);
+        if (data != 0) {
+            r = Ch_BlkAllocate(id, data);
             r->tag = tag;
             r->identity.flagsWord |= 2;
-            sprintf(buf0, g_ChrFmtTexFile, buf1, name);
-            Sg_MemSetAlign(0x80);
-            tex = Sg_PcRead(buf0);
+            sprintf(path, g_ChrFmtTexFile, dir, name);
+            Sg_MemSetAlign(128);
+            tex = Sg_PcRead(path);
             if (tex != 0) {
-                register s32 f __asm__("$3"); /* DEBT(REG): Load the flag word in v1 before assigning the texture pointer. */
-                Sg_MemSetStr(tex, buf0, -1);
-                Ch_TexDataMapping(tex);
-                f = r->identity.flagsWord;
+                Sg_MemSetStr(tex, path, -1);
+                /* DEBT(CAST): called unprototyped in the original: the code after it needs an int result, the definition can only be void */
+                EE_PROTO(int (*)(ChrParamSub *), Ch_TexDataMapping)(tex);
                 r->textures = tex;
-                r->identity.flagsWord = f | 4;
+                r->identity.flagsWord |= 4;
             }
-            strcpy((char *)r->motionName, buf1);
+            strcpy(r->motionName, dir);
             strcpy(r->identity.text.name, name);
-            strcpy(r->identity.text.section, sec);
-            fmt = g_ChrFmtViewChrData;
-            arg2 = r->identity.text.section;
-            arg3 = r->identity.text.name;
+            strcpy(r->identity.text.section, section);
+            sprintf(path, g_ChrFmtViewChrData, r->identity.text.section, r->identity.text.name);
+            Sg_MemSetStr(data, path, -1);
         } else {
-            sprintf(buf0, g_ChrFmtMdlMdlFile, buf1, name);
-            p = Sg_PcRead(buf0);
-            if (p == 0) {
+            sprintf(path, g_ChrFmtMdlMdlFile, dir, name);
+            data = Sg_PcRead(path);
+            if (data == 0) {
                 return 0;
             }
-            Sg_MemSetStr(p, buf0, -1);
-            sprintf(buf0, g_ChrFmtTexFile, buf1, name);
-            Sg_MemSetAlign(0x80);
-            tex = Sg_PcRead(buf0);
-            Sg_MemSetStr(tex, buf0, -1);
+            Sg_MemSetStr(data, path, -1);
+            sprintf(path, g_ChrFmtTexFile, dir, name);
+            Sg_MemSetAlign(128);
+            tex = Sg_PcRead(path);
+            Sg_MemSetStr(tex, path, -1);
             Ch_TexDataMapping(tex);
-            r = Ch_BlkNew(id, p, tex);
+            r = Ch_BlkNew(id, data, tex);
             r->tag = tag;
-            strcpy((char *)r->motionName, buf1);
+            strcpy(r->motionName, dir);
             strcpy(r->identity.text.name, name);
-            strcpy(r->identity.text.section, sec);
+            strcpy(r->identity.text.section, section);
             Chb_AttachMotionTBL_OLD(r);
-            fmt = g_ChrFmtMdlData;
-            arg2 = sec;
-            arg3 = name;
+            sprintf(path, g_ChrFmtMdlData, section, name);
+            Sg_MemSetStr(data, path, -1);
         }
-        sprintf(buf0, fmt, arg2, arg3);
-        Sg_MemSetStr(p, buf0, -1);
-        return r;
     } else {
-        if (ffx_debugmode != 0) {
-            s32 grp = id >> 12;
+        if (ffx_debugmode) {
             s32 i;
-            idx = id & 0xFFF;
-            for (i = 0; i < g_ChrDbCounts[grp]; i++) {
-                if (g_ChrDbTables[grp][i].id == idx) {
-                    found = &g_ChrDbTables[grp][i];
+            s32 type = id >> 12;
+
+            num = id & 0xFFF;
+            for (i = 0; i < g_ChrDbCounts[type]; i++) {
+                if (g_ChrDbTables[type][i].id == num) {
+                    ent = &g_ChrDbTables[type][i];
                 }
             }
-            if (found == 0) {
+            if (ent == 0) {
                 return 0;
             }
-            tag = found->s30;
+            tag = ent->s30;
         } else {
             tag = g_ChrEmptyString;
         }
         name = ch_create_name(id);
-        sec = ch_create_section(id);
-        p = Cache_Exist3(1, id);
-        if (p == 0) {
+        section = ch_create_section(id);
+        data = Cache_Exist3(1, id);
+        if (data == 0) {
             Ch_DataRead(id);
             Ch_ReadSync(0);
-            p = Cache_Exist3(1, id);
-            if (p == 0) {
+            data = Cache_Exist3(1, id);
+            if (data == 0) {
                 return 0;
             }
         }
@@ -562,19 +554,18 @@ ChrParam *Ch_BlkGetHandle(s32 id)
             Ch_ReadSync(0);
         }
         Cache_Use(1, id);
-        r = Ch_BlkAllocate(id, p);
+        r = Ch_BlkAllocate(id, data);
         r->tag = tag;
-        if (ffx_debugmode != 0) {
-            sprintf(buf1, g_ChrPathFmtData, sec, name);
-            strcpy((char *)r->motionName, buf1);
+        if (ffx_debugmode) {
+            sprintf(dir, g_ChrPathFmtData, section, name);
+            strcpy(r->motionName, dir);
         } else {
             r->motionName[0] = g_ChrEmptyString[0];
         }
         strcpy(r->identity.text.name, ch_create_name(id));
         strcpy(r->identity.text.section, ch_create_section(id));
-        return r;
     }
-    }
+    return r;
 }
 
 u8 *Ch_GetBlkDirName(Chr *chr)
