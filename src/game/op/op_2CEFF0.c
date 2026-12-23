@@ -40,7 +40,7 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
     u16 w;
     int i;
     const OpImageTransfer *strip;
-    u32 lines;
+    u16 lines;
 
     strip = v; /* DEBT(FAKE): a second pointer keeps the size check's loads out of the strip loop */
     if (v->width * v->height <= 0x3FFFF) {
@@ -57,7 +57,7 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
     lines = 0x100;
     for (i = 0; i < strip->height; i += 0x100) {
         sceGsSetDefLoadImage(&g_OpGsLoadImage, (s16)dbp, strip->bufferWidth, strip->format, strip->x, 0, strip->width,
-                      (lines << 16) >> 16); /* DEBT(FAKE): the two shifts reproduce the hoisted lui/srl pair */
+                      (s16)lines);
         FlushCache(0);
         func_002DA610(0, 0);
         sceGsExecLoadImage(&g_OpGsLoadImage, src);
