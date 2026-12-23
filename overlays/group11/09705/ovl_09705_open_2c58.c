@@ -8,18 +8,18 @@ extern HeapMgr D_01B01068;
 extern char D_01B03BE0[];
 
 void sceVu0CopyVector(float *, float *);
-int func_01B02240(void);
+int celestial_mirror_find_active_slot(void);
 int func_01B03748(char *, ...);
 void func_01B03778(char *);
 
-int func_01B02C58(Slot80 *p)
+int celestial_mirror_flash_init(Slot80 *p)
 {
     int slot;
 
     func_01B03748(D_01B03BE0, D_01B012A0);
     g_PppCurrentHeapMgr = &D_01B01068;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B01064->parts, 1), 1);
-    slot = func_01B02240();
+    slot = celestial_mirror_find_active_slot();
     if (slot == -1) {
         func_01B03778(D_01B03B28);
     }

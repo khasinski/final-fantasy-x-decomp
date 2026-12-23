@@ -157,7 +157,7 @@
       "D_01B012A0": "0x01B012A0",
       "D_01B03B28": "0x01B03B28",
       "D_01B03B50": "0x01B03B50",
-      "func_01B02240": "0x01B02240",
+      "celestial_mirror_find_active_slot": "0x01B02240",
       "func_01B03748": "0x01B03748",
       "func_01B03778": "0x01B03778"
     }
@@ -178,7 +178,7 @@
       "D_01B012A0": "0x01B012A0",
       "D_01B03B28": "0x01B03B28",
       "D_01B03B80": "0x01B03B80",
-      "func_01B02240": "0x01B02240",
+      "celestial_mirror_find_active_slot": "0x01B02240",
       "func_01B03748": "0x01B03748",
       "func_01B03778": "0x01B03778"
     }
@@ -201,7 +201,7 @@
       "D_01B012A0": "0x01B012A0",
       "D_01B03B28": "0x01B03B28",
       "D_01B03BB0": "0x01B03BB0",
-      "func_01B02240": "0x01B02240",
+      "celestial_mirror_find_active_slot": "0x01B02240",
       "func_01B03748": "0x01B03748",
       "func_01B03778": "0x01B03778"
     }
@@ -222,7 +222,7 @@
       "D_01B012A0": "0x01B012A0",
       "D_01B03B28": "0x01B03B28",
       "D_01B03BE0": "0x01B03BE0",
-      "func_01B02240": "0x01B02240",
+      "celestial_mirror_find_active_slot": "0x01B02240",
       "func_01B03748": "0x01B03748",
       "func_01B03778": "0x01B03778"
     }
@@ -243,7 +243,7 @@
       "D_01B012A0": "0x01B012A0",
       "D_01B03B28": "0x01B03B28",
       "D_01B03C10": "0x01B03C10",
-      "func_01B02240": "0x01B02240",
+      "celestial_mirror_find_active_slot": "0x01B02240",
       "func_01B03748": "0x01B03748",
       "func_01B03778": "0x01B03778"
     }
@@ -276,7 +276,7 @@
       "D_01B03C50": "0x01B03C50",
       "D_01B03CB0": "0x01B03CB0",
       "D_01B2FE50": "0x01B2FE50",
-      "func_01B02288": "0x01B02288",
+      "celestial_mirror_update_weapon_rings": "0x01B02288",
       "func_01B03748": "0x01B03748",
       "timed_effect_ring_init": "0x01B03800"
     }

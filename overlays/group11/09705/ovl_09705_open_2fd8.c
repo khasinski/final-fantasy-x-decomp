@@ -28,10 +28,10 @@ extern char D_01B03C50[];
 extern u8 D_01B03CB0[];
 extern u8 D_01B2FE50[];
 
-void func_01B02288(void);
+void celestial_mirror_update_weapon_rings(void);
 int func_01B03748(char *, ...);
 void timed_effect_ring_init(void *, void *, int);
-int func_01B02FD8(int a0)
+int celestial_mirror_effect_init(int a0)
 {
     int arg0 = a0;
     u8 *mem;
@@ -78,7 +78,7 @@ int func_01B03128(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B031E8(void)
+int celestial_mirror_effect_update(void)
 {
     if (D_01B01050 == 0) {
         return 0;
@@ -87,7 +87,7 @@ int func_01B031E8(void)
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = D_01B01058;
-    func_01B02288();
+    celestial_mirror_update_weapon_rings();
     if (AtelGetEffectFlag(0x1C) != 0) {
         func_01B03748(D_01B03C50, D_01B012A0);
         MsEffectTerminate(D_01B0105C);

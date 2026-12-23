@@ -8,7 +8,7 @@ extern char D_01B03C28[];
 void sceVu0MulMatrix(void *, void *, void *);
 int func_01B03748(char *, ...);
 
-int func_01B02F00(Slot80 *p)
+int celestial_mirror_light_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -17,7 +17,7 @@ int func_01B02F00(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B02F88(Slot80 *p)
+int celestial_mirror_light_close(Slot80 *p)
 {
     func_01B03748(D_01B03C28, D_01B012A0);
     g_PppCurrentHeapMgr = &D_01B01068;

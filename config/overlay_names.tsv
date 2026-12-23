@@ -3036,3 +3036,28 @@ overlays/group11/09420/ovl_09420_more200_b_particle_3238.c	func_01B03238	geosgan
 overlays/group11/09420/ovl_09420_more200_b_particle_3238.c	func_01B032C0	geosgano_crash_close	Logs s0_crash_close and frees stage-0 crash PObject
 overlays/group11/09420/ovl_09420_u3310.c	func_01B03310	geosgano_effect_init	Logs op_effect_init, initializes PPP, TtRings, and binds tida_hd and mon_hd for 09420 Geosgano
 overlays/group11/09420/ovl_09420_u35b8.c	func_01B035B8	geosgano_effect_update	Main frame loop stepping 09420 Geosgano TtRings under Atel flags and terminating on finish
+overlays/group11/09705/ovl_09705_open_2240.c	func_01B02240	celestial_mirror_find_active_slot	Finds first active weapon upgrade slot (0..13) with start flag set and end flag clear
+overlays/group11/09705/ovl_09705_open_2240.c	func_01B02288	celestial_mirror_update_weapon_rings	Polls Atel flags 0..27, steps active weapon TtRings, ends finished ones, and updates active slot
+overlays/group11/09705/ovl_09705_open_2240.c	func_01B023B0	celestial_mirror_fill_flash_init	Logs s1_fill_flash_init, sets flash alpha 0x80, and triggers cyan Sg_Flash(0x2C,0xDC,0xF2,0xFF)
+overlays/group11/09705/ovl_09705_open_2240.c	func_01B02400	celestial_mirror_fill_flash_update	Decrements fill flash alpha D_01B01350 by 2 each frame, clamping to [0, 0x80]
+overlays/group11/09705/ovl_09705_open_2240.c	func_01B02440	celestial_mirror_fill_flash_close	Logs s1_fill_flash_close and returns 1
+overlays/group11/09705/ovl_09705_open_2240.c	func_01B02470	celestial_mirror_sparkle2_init	Logs s1_kirakira2_init and starts secondary sparkle PPP part at active weapon slot position
+overlays/group11/09705/ovl_09705_part_25b8.c	func_01B025B8	celestial_mirror_sparkle2_update	Steps secondary sparkle PPP slot paired with s1_kirakira2_close
+overlays/group11/09705/ovl_09705_part_25b8.c	func_01B02640	celestial_mirror_sparkle2_close	Logs s1_kirakira2_close and frees secondary sparkle PObject
+overlays/group11/09705/ovl_09705_open_2690.c	func_01B02690	celestial_mirror_flash2_init	Logs s1_flash2_init and starts secondary flash PPP part at active weapon slot position
+overlays/group11/09705/ovl_09705_part_2778.c	func_01B02778	celestial_mirror_flash2_update	Steps secondary flash PPP slot paired with s1_flash2_close
+overlays/group11/09705/ovl_09705_part_2778.c	func_01B02800	celestial_mirror_flash2_close	Logs s1_flash2_close and frees secondary flash PObject
+overlays/group11/09705/ovl_09705_open_2850.c	func_01B02850	celestial_mirror_light2_init	Logs s1_hikari2_init and starts secondary light beam PPP part at active weapon slot position
+overlays/group11/09705/ovl_09705_part_2938.c	func_01B02938	celestial_mirror_light2_update	Steps secondary light beam PPP slot paired with s1_hikari2_close
+overlays/group11/09705/ovl_09705_part_2938.c	func_01B029C0	celestial_mirror_light2_close	Logs s1_hikari2_close and frees secondary light beam PObject
+overlays/group11/09705/ovl_09705_open_2a10.c	func_01B02A10	celestial_mirror_sparkle_init	Logs s1_kirakira_init and starts primary sparkle PPP part at active weapon slot position
+overlays/group11/09705/ovl_09705_part_2b80.c	func_01B02B80	celestial_mirror_sparkle_update	Steps primary sparkle PPP slot paired with s1_kirakira_close
+overlays/group11/09705/ovl_09705_part_2b80.c	func_01B02C08	celestial_mirror_sparkle_close	Logs s1_kirakira_close and frees primary sparkle PObject
+overlays/group11/09705/ovl_09705_open_2c58.c	func_01B02C58	celestial_mirror_flash_init	Logs s1_flash_init and starts primary flash PPP part at active weapon slot position
+overlays/group11/09705/ovl_09705_part_2d40.c	func_01B02D40	celestial_mirror_flash_update	Steps primary flash PPP slot paired with s1_flash_close
+overlays/group11/09705/ovl_09705_part_2d40.c	func_01B02DC8	celestial_mirror_flash_close	Logs s1_flash_close and frees primary flash PObject
+overlays/group11/09705/ovl_09705_open_2e18.c	func_01B02E18	celestial_mirror_light_init	Logs s1_hikari_init and starts primary light beam PPP part at active weapon slot position
+overlays/group11/09705/ovl_09705_part_2f00.c	func_01B02F00	celestial_mirror_light_update	Steps primary light beam PPP slot paired with s1_hikari_close
+overlays/group11/09705/ovl_09705_part_2f00.c	func_01B02F88	celestial_mirror_light_close	Logs s1_hikari_close and frees primary light beam PObject
+overlays/group11/09705/ovl_09705_open_2fd8.c	func_01B02FD8	celestial_mirror_effect_init	Logs op_effect_init, initializes PPP and all 14 weapon upgrade TtRings in 09705
+overlays/group11/09705/ovl_09705_open_2fd8.c	func_01B031E8	celestial_mirror_effect_update	Main frame loop calling celestial_mirror_update_weapon_rings and terminating on Atel flag
