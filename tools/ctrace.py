@@ -15,11 +15,22 @@ Without --try: compiles the committed file (the matching code) and the one in th
 assembly, and then the trace of the working-tree version. It needs a cc1 with tracing in build/ctrace/cc1
 (docs/COMPILER_TRACE.md). A quick experiment, not a proof of a match: verify the unit afterwards.
 """
-import argparse, difflib, os, pathlib, re, subprocess, sys
+import argparse, difflib, hashlib, os, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CC = "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
 FLAGS = "-O2 -G0 -g0 -Iinclude -Ioverlays -DINCLUDE_ASM_USE_MACRO_INC=0"
+
+
+def unit_flags(path):
+    """The flags of config/cflags.txt that change the compiler output of a source file (not those for the assembler)."""
+    unit = str(path).split("src/", 1)[-1].removesuffix(".c")
+    flags = []
+    for line in (ROOT / "config/cflags.txt").read_text().splitlines():
+        name, _, extra = line.partition(" ")
+        if name and (unit == name or name.endswith("/") and unit.startswith(name)):
+            flags += [f for f in extra.split() if not f.startswith(("-B", "-Wa,"))]
+    return " ".join(flags)
 
 
 def function(asm, name):
@@ -45,10 +56,29 @@ def definition(text, name):
     sys.exit(f"{name}: definition not found")
 
 
-def compile_all(sources, folder):
-    """Compile (path, output) pairs, at most three at a time."""
-    jobs = "\n".join(f"EE_TRACE=build/ctrace/{o}.txt {CC} -S -Bbuild/ctrace/ {FLAGS} -I{folder} {f} -o build/ctrace/{o}.s 2>build/ctrace/{o}.err"
-                     for f, o in sources)
+def old_headers(rev):
+    """-I options for the shared headers of the revision with the matching code, so that headers can change too."""
+    names = subprocess.run(["git", "ls-tree", "--name-only", rev, "include", "overlays/"], cwd=ROOT, capture_output=True, text=True,
+                           check=True).stdout.split()
+    names = [n for n in names if n in ("include", "overlays/types") or n.endswith((".h", ".inc.c"))]
+    tree = subprocess.run(["git", "ls-tree", rev, *names], cwd=ROOT, capture_output=True, check=True).stdout
+    ref = f"build/ctrace/ref-{hashlib.sha1(tree).hexdigest()[:12]}"
+    if not (ROOT / ref).exists():
+        part = ROOT / f"{ref}.{os.getpid()}"
+        part.mkdir()
+        tar = subprocess.run(["git", "archive", rev, *names], cwd=ROOT, capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", part], input=tar, check=True)
+        try:
+            part.rename(ROOT / ref)
+        except OSError:                 # another run was faster
+            shutil.rmtree(part)
+    return f"-I{ref}/include -I{ref}/overlays "
+
+
+def compile_all(sources, src, old):
+    """Compile (path, output) pairs, variants of src, at most three at a time. The first one uses the headers in the options `old`."""
+    jobs = "\n".join(f"EE_TRACE=build/ctrace/{o}.txt {CC} -S -Bbuild/ctrace/ {'' if i else old}{FLAGS} {unit_flags(src)} -I{src.parent} {f} -o build/ctrace/{o}.s 2>build/ctrace/{o}.err"
+                     for i, (f, o) in enumerate(sources))
     subprocess.run(["docker", "run", "-i", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c",
                     "xargs -P3 -d '\\n' -n1 sh -c"], input=jobs, capture_output=True, text=True)
 
@@ -63,7 +93,7 @@ def try_variants(a, src, old, work):
     try:
         for (f, _), body in zip(files, [None] + [b for _, b in tries]):
             (ROOT / f).write_text(old if body is None else text[:begin] + body.strip("\n") + "\n" + text[end:])
-        compile_all(files, src.parent)
+        compile_all(files, src, old_headers(a.rev))
         asm = []
         for (_, o) in files:
             s = work / f"{o}.s"
@@ -115,8 +145,8 @@ def main():
         (ROOT / ref).write_text(old)
         if new != src:
             (ROOT / new).write_text((ROOT / src).read_text())
-        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {FLAGS} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
-                        for n, f in zip(names, (ref, new)))
+        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {h}{FLAGS} {unit_flags(src)} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
+                        for n, f, h in zip(names, (ref, new), (old_headers(a.rev), "")))
         r = subprocess.run(["docker", "run", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c", cmd],
                            capture_output=True, text=True)
         try:
@@ -140,6 +170,8 @@ def main():
                 (work / f"{n}.{ext}").unlink(missing_ok=True)
     if asm[0] == asm[1]:
         print(f"{a.function}: same assembly, {len(asm[0])} lines")
+        if not a.all and not a.dump:
+            return
     else:
         print("\n".join(difflib.unified_diff(*asm, "matching", "working tree", lineterm="", n=2)))
     for (i, name), text in dumps.items():

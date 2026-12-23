@@ -57,22 +57,24 @@ void AtelLinkSigWorkPrev(AtelSignalLink *p, AtelSignalLink *n) {
     n->next = p;
 }
 
-void AtelLinkSigWorkButtom(AtelSignalLink *tail, AtelSignalLink *node)
+static inline void AtelInsertSignalAfter(AtelSignalLink *prev, AtelSignalLink *node)
 {
-    AtelSignalLink *next;
+    AtelSignalLink *next = prev->next;
 
-    while ((next = tail->next) != 0)
-    {
-        tail = next;
-    }
-    if (next != 0)
-    {
+    if (next != 0) {
         next->prev = node;
     }
-    tail->next = node;
-    /* DEBT(ORDER): keep these link writes in the original scheduling order. */
-    node->prev = tail;
+    prev->next = node;
+    node->prev = prev;
     node->next = next;
+}
+
+void AtelLinkSigWorkButtom(AtelSignalLink *tail, AtelSignalLink *node)
+{
+    while (tail->next != 0) {
+        tail = tail->next;
+    }
+    AtelInsertSignalAfter(tail, node);
 }
 
 void AtelUnlinkSignal(AtelSignalLink *n) {
@@ -89,19 +91,10 @@ void AtelUnlinkSignal(AtelSignalLink *n) {
 
 void AtelReleaseSignalNode(Actor *a, void *p) {
     AtelSignalLink *n = p;
-    AtelSignalLink *head;
-    AtelSignalLink *next;
 
     if (n) {
         AtelUnlinkSignal(n);
-        head = a->freeSignals.next;
-        next = head->next;
-        if (next) {
-            next->prev = n;
-        }
-        head->next = n;
-        n->prev = head;
-        n->next = next;
+        AtelInsertSignalAfter(a->freeSignals.next, n);
     }
 }
 
@@ -378,41 +371,37 @@ void AtelDecodeSignal(int id, int level)
 }
 
 void AtelFlushSignalsFromLevel(Actor *a, int b, int c) {
-    AtelSignal *n = a->signals.first;
+    AtelSignal *n;
     AtelSignal *next;
     int kind;
 
     b++;
-    while (n != 0) {
+    for (n = a->signals.first; n != 0; n = next) {
         next = n->next;
-        if (n->meta.bits.level >= b) {
-            kind = (n->meta.raw >> 20) & 7;
-            if (c != 2 || (n->meta.raw & 0x800000) == 0) {
-                switch (kind) {
-                case 1:
-                    AtelReplyToReqSw(a, (AtelSignal *)n);
-                    /* fallthrough */
-                case 2:
-                    if (c == 1) {
-                        goto check_kind; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                    AtelReplyToReqEw(a, (AtelSignal *)n);
-                    break;
-                }
-                if (c == 1) {
-                check_kind:
-                    if (kind == 2) {
-                        goto next_node; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                }
-                AtelReleaseSignalNode(a, n);
-                if (a->activeSignal == n) {
-                    a->activeSignal = 0;
-                }
-            }
+        if (n->meta.bits.level < b) {
+            continue;
         }
-    next_node:
-        n = next;
+        kind = (n->meta.raw >> 20) & 7;
+        if (c == 2 && (n->meta.raw & 0x800000)) {
+            continue;
+        }
+        switch (kind) {
+        case 1:
+            AtelReplyToReqSw(a, n);
+            /* fallthrough */
+        case 2:
+            if (c != 1) {
+                AtelReplyToReqEw(a, n);
+            }
+            break;
+        }
+        if (c == 1 && kind == 2) {
+            continue;
+        }
+        AtelReleaseSignalNode(a, n);
+        if (a->activeSignal == n) {
+            a->activeSignal = 0;
+        }
     }
 }
 

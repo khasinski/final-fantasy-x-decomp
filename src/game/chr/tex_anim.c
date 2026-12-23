@@ -266,14 +266,12 @@ void chr_texanim_set_new(int idx, Chr *owner, ChrParamSub *sub)
             case 2:
                 TexAnim_StartNew(idx, i, 3);
                 TexAnim_ResetPos(idx, i, 0);
-                {
-                    register int mv __asm__("$8") = w->map.b[i]; /* DEBT(REG): test the reloaded map entry in t0 after channel setup. */
-                    if (mv != -1) {
-                        TaDataEntNew *d = &((TaDataEntNew *)((u8 *)hdr + hdr->w08))[i];
-                        TexAnimChannel *e = &w->ent[i];
-                        e->stepX = d->f00;
-                        e->stepY = d->f04;
-                    }
+                j = w->map.b[i];
+                if (j != -1) {
+                    TaDataEntNew *d = &((TaDataEntNew *)((u8 *)hdr + hdr->w08))[i];
+                    TexAnimChannel *e = &w->ent[i];
+                    e->stepX = d->f00;
+                    e->stepY = d->f04;
                 }
                 break;
             }
@@ -317,6 +315,7 @@ void chr_texanim_main_sub_new(int idx)
     s8 speed;
     int k;
     int i;
+    int y;
     int cnt;
     TexAnimKey *keys;
     TexAnimKey *key;
@@ -379,8 +378,8 @@ void chr_texanim_main_sub_new(int idx)
                 tex_tbl = (TexAnimTexture *)((u8 *)hdr + hdr->texturesOffset);
                 for (i = 0; i < w->count; i++) {
                     {
-                        register int mv __asm__("$16") = w->map.b[i]; /* DEBT(REG): preserve the channel mapping in s0 across frame updates. */
-                        if (mv != -1) {
+                        y = w->map.b[i];
+                        if (y != -1) {
                             TexAnimChannel *ent = &w->ent[i];
                             u32 data_ofs = (u32)hdr->dataOffset;
                             u8 *dat_p;
@@ -390,7 +389,7 @@ void chr_texanim_main_sub_new(int idx)
                                 w->status = 3;
                                 return;
                             }
-                            __asm__("" : : "r"(mv)); /* DEBT(ORDER): keep the channel mapping live through the offset check. */
+
                             dat_p = (u8 *)hdr + data_ofs;
                             if (DISC_ADDR(dat_p) > 0x1FFFFFFU) {
                                 w->status = 4;
@@ -521,7 +520,6 @@ void chr_texanim_main_sub_new(int idx)
                                     u8 *dst = DISC_PTR(u8, w->images[dat->textureIndex]);
                                     int pitch = (s16)w->widths[dat->textureIndex];
                                     int y0 = (int)ent->offsetY;
-                                    int y;
 
                                     dst += (s16)x;
                                     for (y = 0; y < tex->h; y++) {
