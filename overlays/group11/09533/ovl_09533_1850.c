@@ -22,7 +22,7 @@ extern char D_01B037B0[];
 extern int func_01B02BC0(char *, ...);
 extern PtObj2 *anim_particle_pool_alloc(void *, void *);
 
-void func_01B01850(void *pool, void *tex, float *pos, float *dir)
+void ss_liki_spawn_smoke_particle(void *pool, void *tex, float *pos, float *dir)
 {
     float v[4];
     float s;

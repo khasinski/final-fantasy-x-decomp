@@ -21,7 +21,7 @@ extern char D_01B037B0[];
 extern int func_01B02BC0(char *, ...);
 extern PtObj_09533 *anim_particle_pool_alloc(void *, void *);
 
-void func_01B013C8(void *pool, void *tex, float *pos, float *dir)
+void ss_liki_spawn_bubble_particle(void *pool, void *tex, float *pos, float *dir)
 {
     float v[4];
     PtObj_09533 *p = anim_particle_pool_alloc(pool, tex);

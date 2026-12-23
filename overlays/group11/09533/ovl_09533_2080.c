@@ -13,7 +13,7 @@ extern char D_01B03838[];
 extern int func_01B02BC0(char *, ...);
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int func_01B02080(Slot80 *p)
+int ss_liki_hit_init(Slot80 *p)
 {
     func_01B02BC0(D_01B03838, D_01B00E60);
     g_PppCurrentHeapMgr = &D_01B006D0;

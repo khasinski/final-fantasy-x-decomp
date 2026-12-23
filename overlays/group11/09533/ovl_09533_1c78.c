@@ -18,7 +18,7 @@ extern char D_01B03800[];
 extern int func_01B02BC0(char *, ...);
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int func_01B01C78(Slot80 *p)
+int ss_liki_dolphin_init(Slot80 *p)
 {
     func_01B02BC0(D_01B037E8, D_01B00E60);
     g_PppCurrentHeapMgr = &D_01B006D0;
@@ -36,7 +36,7 @@ int func_01B01C78(Slot80 *p)
     return 1;
 }
 
-int func_01B01D28(Slot80 *p)
+int ss_liki_dolphin_update(Slot80 *p)
 {
     if (g_pppUpdatePaused == 0) {
         if (p - D_01B00A80 == 0) {
@@ -52,7 +52,7 @@ int func_01B01D28(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B01E08(Slot80 *p)
+int ss_liki_dolphin_close(Slot80 *p)
 {
     func_01B02BC0(D_01B03800, D_01B00E60);
     g_PppCurrentHeapMgr = &D_01B006D0;

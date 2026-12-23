@@ -68,7 +68,7 @@ extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, s32);
 extern void *AtelGetCharHandleFromBindPC2(s32);
 
-int func_01B024C8(s32 a0)
+int ss_liki_effect_init(s32 a0)
 {
     u8 *p0;
     u8 *p1;

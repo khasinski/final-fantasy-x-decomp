@@ -12,7 +12,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int func_01B01E58(Slot80 *p)
+int ss_liki_sin_init(Slot80 *p)
 {
     float s;
 

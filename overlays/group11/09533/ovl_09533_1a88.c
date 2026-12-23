@@ -11,7 +11,7 @@ extern char D_01B037D8[];
 
 extern int func_01B02BC0(char *, ...);
 
-int func_01B01A88(void)
+int ss_liki_smoke_init(void)
 {
     func_01B02BC0(D_01B037D8);
     D_01B00CB4 = op_oef2_a_get(D_01B006C4, 4, 1);

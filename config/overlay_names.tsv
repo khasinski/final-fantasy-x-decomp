@@ -3163,3 +3163,24 @@ overlays/group11/09540/ovl_09540_part_2aa8.c	func_01B02B30	kilika_port_smoke_vib
 overlays/group11/09540/ovl_09540_open_2b80.c	func_01B02B80	kilika_port_effect_init	Logs op_effect_init, initializes PPP and TtRings for 09540 Kilika Port Smoke
 overlays/group11/09540/ovl_09540_open_2b80.c	func_01B02CF8	timed_effect_ready_poll_ungated	Polls op_et_cue_busy_check(0x2000), MsEffectReady, and MsEffectMotionLevel without Sg_GetCurExecFrames gate
 overlays/group11/09540/ovl_09540_open_2b80.c	func_01B02DA0	kilika_port_effect_update	Main frame loop stepping 09540 Kilika Port Smoke TtRings under Atel flags
+overlays/group11/09533/ovl_09533_13c8.c	func_01B013C8	ss_liki_spawn_bubble_particle	Allocates water bubble AnimatedParticle around Sin/ship (logs per_overflow on fail)
+overlays/group11/09533/ovl_09533_1640.c	func_01B01640	ss_liki_bubble_init	Logs s1_bubble_init, loads OEF2 shape 4, and initializes bubble particle pool
+overlays/group11/09533/ovl_09533_16c0.c	func_01B016C0	ss_liki_bubble_update	Emits bubbles, applies alpha curve, and updates/draws bubble particle pool
+overlays/group11/09533/ovl_09533_1850.c	func_01B01850	ss_liki_spawn_smoke_particle	Allocates smoke/spray AnimatedParticle (logs per_overflow on fail)
+overlays/group11/09533/ovl_09533_1a88.c	func_01B01A88	ss_liki_smoke_init	Logs s1_smoke_init, loads OEF2 shape 4, and initializes smoke particle pool
+overlays/group11/09533/ovl_09533_1b08.c	func_01B01B08	ss_liki_smoke_update	Emits smoke around character bone 0 and updates/draws smoke particle pool
+overlays/group11/09533/ovl_09533_1c78.c	func_01B01C78	ss_liki_dolphin_init	Logs s3_dolphin_init and starts dolphin/fin wake PPP part
+overlays/group11/09533/ovl_09533_1c78.c	func_01B01D28	ss_liki_dolphin_update	Tracks character bone and steps dolphin/fin wake PPP slot
+overlays/group11/09533/ovl_09533_1c78.c	func_01B01E08	ss_liki_dolphin_close	Logs s3_dolphin_close and frees dolphin/fin wake PObject
+overlays/group11/09533/ovl_09533_1e58.c	func_01B01E58	ss_liki_sin_init	Logs s4_sin_init and starts Sin emergence PPP part
+overlays/group11/09533/ovl_09533_next300_b_particle1.c	func_01B01FA8	ss_liki_sin_update	Steps Sin emergence PPP slot paired with s4_sin_close
+overlays/group11/09533/ovl_09533_next300_b_particle1.c	func_01B02030	ss_liki_sin_close	Logs s4_sin_close and frees Sin emergence PObject
+overlays/group11/09533/ovl_09533_2080.c	func_01B02080	ss_liki_hit_init	Logs s2_hit_init and starts harpoon/ship hit PPP part
+overlays/group11/09533/ovl_09533_next300_b_particle2.c	func_01B02178	ss_liki_hit_update	Steps ship hit PPP slot paired with s2_hit_close
+overlays/group11/09533/ovl_09533_next300_b_particle2.c	func_01B02200	ss_liki_hit_close	Logs s2_hit_close and frees ship hit PObject
+overlays/group11/09533/ovl_09533_2250.c	func_01B02250	ss_liki_splash_init	Logs s0_splash_init and starts ocean splash PPP part
+overlays/group11/09533/ovl_09533_next300_b_particle3.c	func_01B023F0	ss_liki_splash_update	Steps ocean splash PPP slot paired with s0_splash_close
+overlays/group11/09533/ovl_09533_next300_b_particle3.c	func_01B02478	ss_liki_splash_close	Logs s0_splash_close and frees ocean splash PObject
+overlays/group11/09533/ovl_09533_24c8.c	func_01B024C8	ss_liki_effect_init	Logs op_effect_init, initializes PPP and TtRings for 09533 S.S. Liki Battle Start
+overlays/group11/09533/ovl_09533_2778.c	func_01B02778	timed_effect_ready_poll_ungated	Polls op_et_cue_busy_check(0x2000), MsEffectReady, and MsEffectMotionLevel without Sg_GetCurExecFrames gate
+overlays/group11/09533/ovl_09533_2820.c	func_01B02820	ss_liki_effect_update	Main frame loop stepping 09533 S.S. Liki TtRings under Atel flags

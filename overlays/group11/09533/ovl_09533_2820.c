@@ -39,7 +39,7 @@ extern void func_01B02C58(s32, s32);
 extern void timed_effect_ring_update(void *);
 extern void timed_effect_ring_end_quiet(void *);
 
-int func_01B02820(void)
+int ss_liki_effect_update(void)
 {
     s32 i;
 
