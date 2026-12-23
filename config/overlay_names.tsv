@@ -2010,3 +2010,21 @@ overlays/group11/09356/ovl_09356.c	func_01B00D30	thrust_kick_eject_spin_phase1	s
 overlays/group11/09356/ovl_09356.c	func_01B00F60	thrust_kick_eject_spin_phase2	Continues target eject spin/fall for 31 frames, triggers white flash at frame 5, then applies damage and resets base matrix
 overlays/group11/09356/ovl_09356.c	func_01B01100	thrust_kick_stagger_setup_delay18	Zeroes target launch velocity/gravity for non-eject hit and waits 18 frames
 overlays/group11/09356/ovl_09356.c	func_01B01148	thrust_kick_stagger_step_task	Triggers MsDamageSetMotion(tgt, 5, 1), updates base matrix for 21 frames, then applies damage and resets matrix
+overlays/group11/09554/ovl_09554.c	func_01B005F8	thrust_kick_kimahri_seq_init_wait_cue	Queries MsGetDamageStatus bit 8, sets camera buf, checks battle scene 0x02050000, plays stream (1, 0), waits cue idle
+overlays/group11/09554/ovl_09554.c	func_01B00738	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09554/ovl_09554.c	func_01B00780	thrust_kick_kimahri_seq_approach_kick	Plays SE 0 + vibration, spawns eject or stagger task, optionally moves caster, sets motion 200, waits 19 frames
+overlays/group11/09554/ovl_09554.c	func_01B00868	thrust_kick_kimahri_seq_impact_burst	Triggers vibration, spawns 3 caster opt-0 shockwave/burst particle tasks, and waits 24 frames
+overlays/group11/09554/ovl_09554.c	func_01B008F0	thrust_kick_seq_wait_kick_motion	Waits for caster kick motion to finish via rcefTaskWaitMotionSeq
+overlays/group11/09554/ovl_09554.c	func_01B00950	thrust_kick_kimahri_seq_retreat_201	Optionally moves caster back, sets motion 201, and waits via rcefTaskWaitMotionSeq
+overlays/group11/09554/ovl_09554.c	func_01B00A08	thrust_kick_kimahri_seq_land_202	Sets caster landing motion 202 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09554/ovl_09554.c	func_01B00A78	rcef_seq_reset_caster_wait_sound	Calls rcefResetCasterMotion() and waits via rcefTaskWaitSoundCueSeq
+overlays/group11/09554/ovl_09554.c	func_01B00AB8	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09554/ovl_09554.c	func_01B00AC8	thrust_kick_kimahri_par0_task	Attaches shockwave particle 0 to caster opt 0 at z=-30.0f, rotY=180, scale 0.1f
+overlays/group11/09554/ovl_09554.c	func_01B00B80	thrust_kick_kimahri_par1_task	Attaches burst particle 1 to caster opt 0 at (0,-10,-30), scale 0.1f
+overlays/group11/09554/ovl_09554.c	func_01B00C28	thrust_kick_kimahri_par2_delay23	Attaches dust particle 2 to caster opt 0 at (0,-12,-30), scale 0.1f, and waits 23 frames
+overlays/group11/09554/ovl_09554.c	func_01B00CB0	thrust_kick_kick_par2_wait	Kicks particle 2 and waits via rcefTaskWaitParEndSeq
+overlays/group11/09554/ovl_09554.c	func_01B00D08	thrust_kick_eject_setup_delay18	Identical body to 09356 thrust_kick_eject_setup_delay18
+overlays/group11/09554/ovl_09554.c	func_01B00D80	thrust_kick_eject_spin_phase1	shared/func_01B00D30_09356.inc.c: identical to 09356 thrust_kick_eject_spin_phase1
+overlays/group11/09554/ovl_09554.c	func_01B00FB0	thrust_kick_eject_spin_phase2	Identical body to 09356 thrust_kick_eject_spin_phase2
+overlays/group11/09554/ovl_09554.c	func_01B01150	thrust_kick_stagger_setup_delay18	Identical body to 09356 thrust_kick_stagger_setup_delay18
+overlays/group11/09554/ovl_09554.c	func_01B01198	thrust_kick_stagger_step_task	Identical body to 09356 thrust_kick_stagger_step_task
