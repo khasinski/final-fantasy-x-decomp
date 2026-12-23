@@ -10,11 +10,11 @@ typedef struct {
 } Obj1A90;
 
 extern Obj1A90 *D_01B07ED0;
-extern void func_01B01920(P8Task *);
+extern void boss_hsv_death_uv_shell_task(P8Task *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B01A90(void)
+void boss_hsv_death_uv_shell_start(void)
 {
     Obj1A90 *v0 = D_01B07ED0;
     v0->w5B4 = 0;
@@ -22,5 +22,5 @@ void func_01B01A90(void)
     v0->w5BC = 60;
     v0->w5C0 = 500;
     v0->w5C4 = 500;
-    effect_task_enqueue(effect_task_alloc(func_01B01920));
+    effect_task_enqueue(effect_task_alloc(boss_hsv_death_uv_shell_task));
 }

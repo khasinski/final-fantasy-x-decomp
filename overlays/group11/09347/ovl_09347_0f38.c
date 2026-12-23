@@ -43,7 +43,7 @@ extern CamObj_09347 *effect_camera_get_slot(s32);
 extern void effect_camera_track_set_table(void *, s32, void *, s32, s32);
 extern void effect_camera_track_set_vel(void *, s32, void *, void *, s32);
 
-void ovl_09347_0f38(P8Task *s3)
+void float_death_main_task(P8Task *s3)
 {
     s32 a = effect_motion_seq_update(&D_01B07DD8);
     s32 b = effect_script_run(&D_01B07D18);
@@ -58,13 +58,13 @@ void ovl_09347_0f38(P8Task *s3)
     }
 }
 
-void ovl_09347_1008(P8PObj *obj)
+void float_death_fade_out_cb(P8PObj *obj)
 {
     effect_target_set_transparent(-1, 16, 0.0f);
     effect_target_bindeff_off(-1);
 }
 
-void ovl_09347_1030(void)
+void float_death_blur_ramp_start(void)
 {
     D_01B07DF8.onFinish = 0;
     D_01B07DF8.start = 0;
@@ -73,12 +73,12 @@ void ovl_09347_1030(void)
     effect_screen_blur_start(&D_01B07DF8, 80);
 }
 
-void ovl_09347_1058(void)
+void float_death_set_blur_40(void)
 {
     Sg_Blur(40);
 }
 
-void ovl_09347_1060(void)
+void float_death_rise_step(void)
 {
     float v[4];
 
@@ -87,7 +87,7 @@ void ovl_09347_1060(void)
     effect_target_set_pos(-1, v);
 }
 
-void ovl_09347_10a8(void)
+void float_death_sink_accel_step(void)
 {
     float v[4];
 
@@ -97,28 +97,28 @@ void ovl_09347_10a8(void)
     effect_target_set_pos(-1, v);
 }
 
-void ovl_09347_1100(void)
+void float_death_burst_start(void)
 {
     P8PObj *s0 = &D_01B07ED0;
 
-    particle_mgr_start(&D_01B07E88, s0, 0, 0, 8, ovl_09347_1008, 0.4f);
+    particle_mgr_start(&D_01B07E88, s0, 0, 0, 8, float_death_fade_out_cb, 0.4f);
     effect_target_get_pos(-1, s0->trans.f, 1);
     s0->trans.f[1] += 5.0f;
 }
 
-void ovl_09347_1178(void)
+void float_death_cam_track1_start(void)
 {
     CamObj_09347 *cam = effect_camera_get_slot(0);
     effect_camera_track_set_table(cam, 0, D_01B006B0, 5, 24);
 }
 
-void ovl_09347_11b0(void)
+void float_death_cam_track2_start(void)
 {
     CamObj_09347 *cam = effect_camera_get_slot(0);
     effect_camera_track_set_table(cam, 0, D_01B006F0, 4, 30);
 }
 
-void ovl_09347_11e8(void)
+void float_death_cam_snap_behind(void)
 {
     CamObj_09347 *cam = effect_camera_get_slot(0);
 
@@ -129,7 +129,7 @@ void ovl_09347_11e8(void)
     cam->wAC = 0;
 }
 
-void ovl_09347_1248(void)
+void float_death_cam_ref_rise_start(void)
 {
     float a[4];
     float b[4];

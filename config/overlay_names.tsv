@@ -4675,3 +4675,29 @@ overlays/group11/09357/ovl_09357_main.c	func_01B00DD8	flamethrower_hit1_seq	Spaw
 overlays/group11/09357/ovl_09357_main.c	func_01B00E40	flamethrower_hit2_seq	Spawns target hit sequence on second target slot after delay.
 overlays/group11/09357/ovl_09357_main.c	func_01B00EA8	flamethrower_hit3_seq	Spawns target hit sequence on third target slot and finishes sequencer.
 overlays/group11/09357/ovl_09357_main.c	func_01B00F10	flamethrower_target_hit_seq	Attaches to target opt 6, applies damage, and kicks part 0 hit flames.
+overlays/group11/09716/ovl_09716_14d8.c	func_01B014D8	boss_hsv_death_scene_init	Initializes boss HSV/UV-shell death scene, MDC copy, CLUT HSV work, and tasks.
+overlays/group11/09716/ovl_09716_1630.c	func_01B01630	boss_hsv_death_script_task	Runs death effect script and calls cleanup once script finishes.
+overlays/group11/09716/ovl_09716_1630.c	func_01B016A8	boss_hsv_death_particles_task	Advances death particle manager until script terminates.
+overlays/group11/09716/ovl_09716_1630.c	func_01B01718	boss_hsv_death_work_init	Zero-initializes boss HSV death overlay work state and target handle.
+overlays/group11/09716/ovl_09716_1778.c	func_01B01778	boss_hsv_death_cleanup	Copies modified CLUT back to texture, disposes CLUT/MDC resources, and ends effect.
+overlays/group11/09716/ovl_09716_1778.c	func_01B01858	boss_hsv_death_build_mdc	Builds target MDC geometry buffer for the animated UV shell overlay.
+overlays/group11/09716/ovl_09716_18e0.c	func_01B018E0	boss_hsv_death_init_hsv	Initializes CLUT HSV manipulation state on the target character.
+overlays/group11/09716/ovl_09716_01b01920.c	ovl_09716_01b01920	boss_hsv_death_uv_shell_task	Scrolls texture 7 UV shell across target MDC mesh with additive blend.
+overlays/group11/09716/ovl_09716_1a90.c	func_01B01A90	boss_hsv_death_uv_shell_start	Spawns the scrolling UV shell draw task for boss HSV death.
+overlays/group11/09716/ovl_09716_1ad8.c	func_01B01AD8	boss_hsv_death_spawn_sparks1_step	Spawns randomized rising part 1 spark particles around target.
+overlays/group11/09716/ovl_09716_1ad8.c	func_01B01C00	boss_hsv_death_spawn_sparks0_step	Spawns randomized rising part 0 spark particles around target.
+overlays/group11/09716/ovl_09716_1ad8.c	func_01B01D28	boss_hsv_death_hsv_shift_task	Interpolates target CLUT hue/saturation/value over 80 frames.
+overlays/group11/09716/ovl_09716_1ad8.c	func_01B01E18	boss_hsv_death_flash_stop_tex_anim	Triggers white flash and halts character texture animation timer.
+overlays/group11/09716/ovl_09716_1e90.c	func_01B01E90	boss_hsv_death_hsv_shift_start	Spawns the 80-frame CLUT HSV shift task.
+overlays/group11/09347/ovl_09347_0ce0.c	ovl_09347_0ce0	float_death_scene_init	Initializes floating target death scene with motion sequence, two scripts, camera, and particle pool.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_0f38	float_death_main_task	Steps motion, scripts, and particles, then frees camera and hides target.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1008	float_death_fade_out_cb	Fades target transparent over 16 frames and disables bind effects.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1030	float_death_blur_ramp_start	Starts 80-frame screen blur ramp from 0 to 80.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1058	float_death_set_blur_40	Sets screen blur intensity directly to 40.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1060	float_death_rise_step	Lifts target position upward by 0.09 units per frame.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_10a8	float_death_sink_accel_step	Accelerates target downward by +0.005 velocity per frame.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1100	float_death_burst_start	Starts emitter 0 burst above target with fade-out completion callback.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1178	float_death_cam_track1_start	Starts 5-point camera spline track 1 over 24 frames.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_11b0	float_death_cam_track2_start	Starts 4-point camera spline track 2 over 30 frames.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_11e8	float_death_cam_snap_behind	Snaps camera eye to rear vantage point and raises target reference Y.
+overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1248	float_death_cam_ref_rise_start	Starts decelerating upward camera reference pan over 120 frames.

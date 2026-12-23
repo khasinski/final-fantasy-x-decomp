@@ -22,11 +22,11 @@
       "D_01B07ED8": "0x01B07ED8",
       "D_01B0D630": "0x01B0D630",
       "D_01B72840": "0x01B72840",
-      "func_01B01630": "0x01B01630",
-      "func_01B016A8": "0x01B016A8",
-      "func_01B01718": "0x01B01718",
-      "func_01B01858": "0x01B01858",
-      "func_01B018E0": "0x01B018E0",
+      "boss_hsv_death_script_task": "0x01B01630",
+      "boss_hsv_death_particles_task": "0x01B016A8",
+      "boss_hsv_death_work_init": "0x01B01718",
+      "boss_hsv_death_build_mdc": "0x01B01858",
+      "boss_hsv_death_init_hsv": "0x01B018E0",
       "effect_targets_init_field": "0x01B01F40",
       "effect_set_map_color_mod": "0x01B040C0",
       "effect_task_alloc": "0x01B04850",
@@ -53,7 +53,7 @@
       "D_01B07EB0": "0x01B07EB0",
       "D_01B07EC4": "0x01B07EC4",
       "D_01B07ED0": "0x01B07ED0",
-      "func_01B01778": "0x01B01778",
+      "boss_hsv_death_cleanup": "0x01B01778",
       "effect_target_get_yaw": "0x01B02168",
       "effect_target_get_pos": "0x01B02290",
       "effect_motion_seq_update": "0x01B03D30",
@@ -87,7 +87,7 @@
     "discovered_code_bytes": 72,
     "syms": {
       "D_01B07ED0": "0x01B07ED0",
-      "func_01B01920": "0x01B01920",
+      "boss_hsv_death_uv_shell_task": "0x01B01920",
       "effect_task_alloc": "0x01B04850",
       "effect_task_enqueue": "0x01B04A18"
     }
@@ -103,7 +103,7 @@
     "discovered_code_bytes": 60,
     "syms": {
       "D_01B07ED0": "0x01B07ED0",
-      "func_01B01D28": "0x01B01D28",
+      "boss_hsv_death_hsv_shift_task": "0x01B01D28",
       "effect_task_alloc": "0x01B04850",
       "effect_task_enqueue": "0x01B04A18"
     }

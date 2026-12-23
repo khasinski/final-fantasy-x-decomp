@@ -16,7 +16,7 @@
       "D_01B00790": "0x01B00790",
       "D_01B007E8": "0x01B007E8",
       "shape_draw_work_reset_packet": "0x01B00F08",
-      "D_01B00F38": "0x01B00F38",
+      "float_death_main_task": "0x01B00F38",
       "D_01B07D10": "0x01B07D10",
       "D_01B07D18": "0x01B07D18",
       "D_01B07D78": "0x01B07D78",
