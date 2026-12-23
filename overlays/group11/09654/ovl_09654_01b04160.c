@@ -16,7 +16,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09654_01b04160(void)
+void zanmato_init_state(void)
 {
     float v0[4];
     float v1[4];

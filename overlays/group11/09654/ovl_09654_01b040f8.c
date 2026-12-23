@@ -7,7 +7,7 @@ extern int g_sym_d9d0;
 
 extern u32 particle_mgr_update(void *, u32);
 extern void MsEffectTerminate(int);
-void func_01B040F8(void)
+void zanmato_particle_task(void)
 {
     Scene9654 *st = g_state_db20;
     u32 r = particle_mgr_update(g_sym_d9d8, g_sym_da1c);

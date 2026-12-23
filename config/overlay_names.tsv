@@ -4130,3 +4130,20 @@ overlays/group11/09478/ovl_09478_01b07348.c	func_01B07348	zanmato_blade_draw_sto
 overlays/group11/09478/ovl_09478_01b07cd8.c	func_01B07CD8	zanmato_sliced_targets_task	Shared [9478, 9654] task animating sliced enemy upper/lower MDC halves separating, spinning, sparking, and applying damage.
 overlays/group11/09478/ovl_09478_01b08828.c	func_01B08828	zanmato_is_unslicable_mode	Returns 1 when Zanmato cannot slice all targets (mode == 0).
 overlays/group11/09478/ovl_09478_01b08840.c	func_01B08840	zanmato_finish_camera_restore	Frees sliced-targets task, restores Yojimbo/allies/opponents visibility and camera, and marks cleanedUp.
+overlays/group11/09654/ovl_09654_01b00fa8.c	ovl_09654_01b00fa8	zanmato_slice_target_mesh	Shared [9478, 9654] 3D mesh slicer clipping target MDC triangles across a diagonal plane into upper and lower halves.
+overlays/group11/09654/ovl_09654_light_model.c	func_01B02F90	mesh_light_project_bounds	Transforms and lights MDC model vertices into world space while computing min/max bounds via light_model.inc.c.
+overlays/group11/09654/ovl_09654_draw_lit_mesh.c	func_01B036B0	mesh_draw_lit	Renders a vertex-lit sliced MDC mesh half via draw_lit_mesh.inc.c.
+overlays/group11/09654/ovl_09654_01b03d50.c	ovl_09654_01b03d50	zanmato_short_load_props_check_slice	Starts loading blade prop 0x3018, tests zanmato_target_can_slice on all targets, and configures camera buffer.
+overlays/group11/09654/ovl_09654_01b03df8.c	ovl_09654_01b03df8	zanmato_short_poll_prop	Polls async load completion for short Zanmato blade prop 0x3018.
+overlays/group11/09654/ovl_09654_01b03e20.c	ovl_09654_01b03e20	zanmato_short_scene_start	Carves short Zanmato work/MDC arenas, reserves target slot 0, initializes P8/pools/camera/scripts and tasks.
+overlays/group11/09654/ovl_09654_01b04028.c	func_01B04028	zanmato_script_task	Per-frame Zanmato paired script/motion/camera update task via paired_scene_step.inc.c.
+overlays/group11/09654/ovl_09654_01b040f8.c	func_01B040F8	zanmato_particle_task	Updates Zanmato P8 particle manager and calls MsEffectTerminate once finished.
+overlays/group11/09654/ovl_09654_01b04160.c	ovl_09654_01b04160	zanmato_init_state	Initializes Yojimbo transform and heading, hides allies, and resets Zanmato scene/task state.
+overlays/group11/09654/ovl_09654_01b042c0.c	func_01B042C0	zanmato_scene_cleanup	Shared [9478, 9654] cleanup disposing blade prop 0x3018, restoring target draw flags, visibility, and camera.
+overlays/group11/09654/ovl_09654_01b04398.c	func_01B04398	zanmato_short_ribbon_init	Initializes short Zanmato blade trail DelayedRibbon colors and 30-frame fadeDelay.
+overlays/group11/09654/ovl_09654_01b04a48.c	func_01B04A48	zanmato_short_alloc_blade_prop	Allocates blade prop 0x3018 into target slot 0, binds transform, and hides default model without MDC capture.
+overlays/group11/09654/ovl_09654_01b04a48.c	func_01B04AE8	zanmato_short_fade_in	Sets camera focus depths and starts 20-frame gray fade from 1.0 to 0.5.
+overlays/group11/09654/ovl_09654_01b05968.c	func_01B05968	zanmato_slice_targets_start	Freezes targets, slices each target MDC mesh in half via zanmato_slice_target_mesh, and enqueues zanmato_sliced_targets_task (container 9478).
+overlays/group11/09654/ovl_09654_01b05968_9654.c	func_01B05968	zanmato_slice_targets_start	Freezes targets, slices each target MDC mesh in half via zanmato_slice_target_mesh, and enqueues zanmato_sliced_targets_task (container 9654).
+overlays/group11/09654/ovl_09654_01b06058.c	func_01B06058	zanmato_is_unslicable_mode	Returns 1 when Zanmato cannot slice all targets (mode == 0).
+overlays/group11/09654/ovl_09654_01b06058.c	func_01B06070	zanmato_finish_camera_restore	Frees sliced-targets task, restores Yojimbo/allies/opponents visibility and camera, and marks cleanedUp.

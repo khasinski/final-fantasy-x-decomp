@@ -9,7 +9,7 @@ extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_target_set_hide_effect(int, int);
 
-void func_01B04A48(void)
+void zanmato_short_alloc_blade_prop(void)
 {
     u8 *st = g_state_db20;
     u8 *sym = g_sym_0aa8;
@@ -35,7 +35,7 @@ void func_01B04A48(void)
     effect_target_set_hide_effect(0, 1);
 }
 
-void func_01B04AE8(void)
+void zanmato_short_fade_in(void)
 {
     u8 *st = g_state_db20;
 

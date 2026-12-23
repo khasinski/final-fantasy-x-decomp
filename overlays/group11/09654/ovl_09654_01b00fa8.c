@@ -152,7 +152,7 @@ static inline s32 intersect_edge(float *p1, float *p2, float *q1, float *q2, flo
     return 0;
 }
 
-void *ovl_09654_01b00fa8(
+void *zanmato_slice_target_mesh(
     void *a0,
     void *a1,
     void *a2,
