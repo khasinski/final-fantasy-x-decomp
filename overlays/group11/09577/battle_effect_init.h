@@ -130,16 +130,7 @@ static __inline__ void init_battle_effect(ArgB708 *a0, int prepare)
     m[1] = s4;
     EgoNode_append_child(m);
 
-    {
-        void *p200 = s0->x200;
-        /* DEBT(REG): Keep p1D0 in $3 for the assignment from s0->x1D0. */
-        register void *p1D0 __asm__("$3");
-        /* DEBT(REG): Keep p1A0 in $2 for the assignment from s0->x1A0. */
-        register void *p1A0 __asm__("$2");
-        p1D0 = s0->x1D0;
-        p1A0 = s0->x1A0;
-        OVL_STORE_UNIT_W_ONE_SPLIT(p200, p1D0, p1A0);
-    }
+    OVL_STORE_UNIT_W_ONE(s0->x200, s0->x1D0, s0->x1A0);
 
     s0->b17C = 0;
     {

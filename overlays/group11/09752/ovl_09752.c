@@ -203,7 +203,7 @@ P52Part *particle_slot_pool_alloc(P52Part *p, int n)
     return 0;
 }
 
-void vec3_from_yaw_len(float *out, float len, int angle)
+void vec3_from_yaw_len(float *out, int angle, float len)
 {
     float m[16];
     float z;
@@ -477,7 +477,7 @@ int penance_death_update(void)
     n = D_01E023C0;
     if (n < 370) {
         t = (float)n / (t = 370.0f);
-        vec3_from_yaw_len(v, t * 200.0f, D_01E023E0.a16 + 0x8000);
+        vec3_from_yaw_len(v, D_01E023E0.a16 + 0x8000, t * 200.0f);
         t = t * 100.0f;
         D_01E023E0.v60.f[0] = D_01E023E0.v90[0] = D_01E023E0.pos[0] + v[0];
         D_01E023E0.v60.f[2] = D_01E023E0.v90[2] = D_01E023E0.pos[2] + v[2];

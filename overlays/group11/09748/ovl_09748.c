@@ -53,7 +53,7 @@ void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
 void Ch_ModelSetHide(void *h, int a, int b);
 
-void vec3_from_yaw_len(float *out, float len, int angle)
+void vec3_from_yaw_len(float *out, int angle, float len)
 {
     float m[16];
     float z;
@@ -219,9 +219,7 @@ int immolation_update(void)
                 particle_slot_start_transform(&D_01B01290, 0, 0.0f, 0.0f, 0.0f, 0.0f,
                     (float)(-e->a16 - 0x4000), 0.0f, 0.15f, 0.15f, 0.15f);
                 Ch_ElemGetPos(D_01D013F0[0].hnd, 38, 0, &D_01B01290.runtime.pose.position);
-                /* DEBT(REG): stage the angle in a1 for the vector helper. */
-                { register int ang __asm__("$5") = D_01D013F0[0].a16;
-                vec3_from_yaw_len(v, 10.0f, ang); }
+                vec3_from_yaw_len(v, D_01D013F0[0].a16, 10.0f);
                 D_01B01290.effect.position[0] += v[0];
                 D_01B01290.effect.position[1] -= 20.0f;
                 D_01B01290.effect.position[2] += v[2];

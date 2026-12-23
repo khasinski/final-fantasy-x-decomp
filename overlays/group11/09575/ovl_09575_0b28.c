@@ -1,14 +1,15 @@
+#include "common.h"
+
 extern float D_01B00738;
 extern int D_01B008B8;
 
 extern void Sg_FilterAdd(int, int, int, int);
 
-/* DEBT(TYPE): The ring dispatcher passes the entry argument to on_start
- * and discards the result. The retail setter leaves v0 untouched. An int
- * definition with no return reproduces its scratch-register allocation. */
+/* Compiled as int, but there is no result: the ring dispatcher does not use it. */
 int effect_filter_fade_out_start(int entry_arg)
 {
     D_01B008B8 = 128;
+    NO_RESULT;
 }
 
 int effect_filter_fade_out_step(void)

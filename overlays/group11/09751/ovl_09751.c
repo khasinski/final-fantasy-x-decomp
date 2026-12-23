@@ -72,7 +72,7 @@ P51Part *particle_slot_pool_alloc(P51Part *p, int n)
     return 0;
 }
 
-void vec3_from_yaw_len(float *out, float len, int angle)
+void vec3_from_yaw_len(float *out, int angle, float len)
 {
 #include "shared/vec_polar_09559_body.inc.c"
 }
@@ -230,7 +230,7 @@ int separation_update(void)
             a = a * 1000.0f + 5000.0f;
             s = frnd() - 1.0f;
             s = s * 65536.0f;
-            vec3_from_yaw_len(v, a, (int)s);
+            vec3_from_yaw_len(v, (int)s, a);
             v[1] = v[0];
             a = frnd() - 1.0f;
             v[0] = a * 25000.0f;
