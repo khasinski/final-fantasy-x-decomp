@@ -215,7 +215,7 @@ void Sg_GsClear(int fbp, int fbw, int h, int rgba)
 }
 
 extern void *g_ChrShadowHideFlagPtr;
-/* DEBT(CAST) */ /* DEBT(GOTO) */
+/* DEBT(CAST) */
 int Ch_IsShadowHidden(u8 *chr)
 {
     u8 *p;
