@@ -22,7 +22,7 @@ void *anim_particle_pool_draw(void *, void *, void *, float);
 int timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
 
-void func_01B1A008(void)
+void besaid_splash_busy_wait_delay(void)
 {
     int i;
 
@@ -38,7 +38,7 @@ void func_01B1A008(void)
     do { i--; MIPS_NOP(); } while (i != 0);
 }
 
-int func_01B1A0D8(void)
+int besaid_splash_effect_update(void)
 {
     int i;
 

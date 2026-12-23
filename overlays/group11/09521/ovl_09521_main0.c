@@ -63,7 +63,7 @@ int func_01B187B8(void)
     return 1;
 }
 
-void func_01B187C0(void *a0, void *a1, float *a2)
+void besaid_splash_spawn_droplet(void *a0, void *a1, float *a2)
 {
     SpawnParticle_09521 *p = anim_particle_pool_alloc(a0, a1);
 
@@ -81,7 +81,7 @@ void func_01B187C0(void *a0, void *a1, float *a2)
     p->f70 = (float)((double)((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.02);
 }
 
-void func_01B18968(void *a0, void *a1, float *a2)
+void besaid_splash_spawn_ball_spray(void *a0, void *a1, float *a2)
 {
     float v[4];
     SpawnParticle_09521 *p = anim_particle_pool_alloc(a0, a1);
@@ -108,7 +108,7 @@ void func_01B18968(void *a0, void *a1, float *a2)
     p->f84 = 1.0f / 3.0f;
 }
 
-#define SHARED_FN func_01B18BE0
+#define SHARED_FN besaid_splash_bubble_init
 #define SHARED_S1 func_01B1A348
 #define SHARED_S2 D_01B1AF48
 #define SHARED_S3 D_01B00510
@@ -124,7 +124,7 @@ void func_01B18968(void *a0, void *a1, float *a2)
 #undef SHARED_S4
 #undef SHARED_S5
 
-int func_01B18C90(void)
+int besaid_splash_bubble_update(void)
 {
     Ch_ElemGetPos(D_01B181E0, 0x66, 0, (struct SceneVector_09521_main0 *)D_01B18740);
     D_01B18740[1] -= 0.2f;
@@ -142,7 +142,7 @@ int func_01B18C90(void)
     return 1;
 }
 
-int func_01B18DB0(void)
+int besaid_splash_bubble_close(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
     _pppAllFreePObject(&D_01B00540);
@@ -150,7 +150,7 @@ int func_01B18DB0(void)
     return 1;
 }
 
-int func_01B18DF8(void)
+int besaid_splash_small_init(void)
 {
     func_01B1A348(D_01B1AF70, D_01B181E8);
     g_PppCurrentHeapMgr = &D_01B00510;
@@ -169,7 +169,7 @@ int func_01B18DF8(void)
     return 1;
 }
 
-int func_01B18EC0(void)
+int besaid_splash_small_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -190,7 +190,7 @@ int func_01B18EC0(void)
     return 1;
 }
 
-int func_01B18FF0(void)
+int besaid_splash_medium_init(void)
 {
     func_01B1A348(D_01B1AFA0);
     g_PppCurrentHeapMgr = &D_01B00510;
@@ -209,7 +209,7 @@ int func_01B18FF0(void)
     return 1;
 }
 
-int func_01B190B0(void)
+int besaid_splash_medium_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -230,7 +230,7 @@ int func_01B190B0(void)
     return 1;
 }
 
-int func_01B191E8(void)
+int besaid_splash_small2_init(void)
 {
     float v0[4];
     float v1[4];
@@ -257,7 +257,7 @@ int func_01B191E8(void)
     return 1;
 }
 
-int func_01B19308(void)
+int besaid_splash_small2_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -278,7 +278,7 @@ int func_01B19308(void)
     return 1;
 }
 
-int func_01B19420(void)
+int besaid_splash_head_init(void)
 {
     func_01B1A348(D_01B1B000);
     g_PppCurrentHeapMgr = &D_01B00510;
@@ -298,7 +298,7 @@ int func_01B19420(void)
     return 1;
 }
 
-int func_01B19500(void)
+int besaid_splash_head_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -319,7 +319,7 @@ int func_01B19500(void)
     return 1;
 }
 
-int func_01B19608(void)
+int besaid_splash_jump_init(void)
 {
     func_01B1A348(D_01B1B030);
     g_PppCurrentHeapMgr = &D_01B00510;
@@ -339,7 +339,7 @@ int func_01B19608(void)
     return 1;
 }
 
-int func_01B196E8(void)
+int besaid_splash_jump_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
     MsCopyScreenMatrix(g_pppScreenMatrix);

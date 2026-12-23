@@ -53,7 +53,7 @@ extern char D_01B1B0F8[];
 extern u8 D_01B1B260[];
 extern u8 D_01B5E7D0[];
 
-void func_01B18968(void *, void *, float *);
+void besaid_splash_spawn_ball_spray(void *, void *, float *);
 int func_01B1A348(char *, ...);
 void func_01B1A378(char *);
 void anim_particle_pool_init(void *, void *, int);
@@ -63,19 +63,19 @@ struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B19C58(void)
+int besaid_splash_emit_ball_spray(void)
 {
     float v[4];
     int i;
 
     Ch_ElemGetPos(D_01B181E4, 0, 0, (struct Vec4 *)v);
     for (i = 0; i < 83; i++) {
-        func_01B18968(&D_01B18100[1], D_01B009C0, v);
+        besaid_splash_spawn_ball_spray(&D_01B18100[1], D_01B009C0, v);
     }
     return 1;
 }
 
-int func_01B19CD0(int a0)
+int besaid_splash_effect_init(int a0)
 {
     u8 *mem = D_01B5E7D0;
     int i;

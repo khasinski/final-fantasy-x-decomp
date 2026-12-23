@@ -2830,3 +2830,30 @@ overlays/group11/09584/ovl_09584_next300_b_particle3.c	func_01B01A00	seymour_pyr
 overlays/group11/09584/ovl_09584_next300_b_particle3.c	func_01B01A88	seymour_pyrefly_charge_close	Logs s1_tame_close and frees charge-up PObject
 overlays/group11/09584/ovl_09584_open_1ad8.c	func_01B01AD8	seymour_pyrefly_effect_init	Logs op_effect_init, initializes PPP and 3 TtRings, and binds Kimahri, Seymour, and 7 monster handles
 overlays/group11/09584/ovl_09584_open_1ad8.c	func_01B01DE8	seymour_pyrefly_effect_update	Main frame loop registering before-OT callback and driving TtRings under Atel flags 3, 2, and 1
+overlays/group11/09521/ovl_09521_main0.c	func_01B187C0	besaid_splash_spawn_droplet	Allocates rising water droplet AnimatedParticle around position a2 with +-7 random spread
+overlays/group11/09521/ovl_09521_main0.c	func_01B18968	besaid_splash_spawn_ball_spray	Allocates spherical water spray AnimatedParticle at radius 2..2.5 around blitzball
+overlays/group11/09521/ovl_09521_main0.c	func_01B18BE0	besaid_splash_bubble_init	Logs s1_bubble_init and starts PPP part 0 at scale 0.0125 via shared/func_01B18BE0_09521.inc.c
+overlays/group11/09521/ovl_09521_main0.c	func_01B18C90	besaid_splash_bubble_update	Tracks Tidus bone 0x66 and steps bubble PPP part 0
+overlays/group11/09521/ovl_09521_main0.c	func_01B18DB0	besaid_splash_bubble_close	Frees bubble PObject and logs s1_bubble_close
+overlays/group11/09521/ovl_09521_main0.c	func_01B18DF8	besaid_splash_small_init	Logs s2_smallsplash_init, starts PPP part 6 at scale 0.03125, captures Tidus opt 6 pos
+overlays/group11/09521/ovl_09521_main0.c	func_01B18EC0	besaid_splash_small_update	Steps small splash PPP part 6 and frees with s2_smallsplash_close when finished
+overlays/group11/09521/ovl_09521_main0.c	func_01B18FF0	besaid_splash_medium_init	Logs s2_splash_init, starts PPP part 4 at scale 0.0234375, captures Tidus opt 6 pos
+overlays/group11/09521/ovl_09521_main0.c	func_01B190B0	besaid_splash_medium_update	Steps splash PPP part 4 and frees with s2_splash_close when finished
+overlays/group11/09521/ovl_09521_main0.c	func_01B191E8	besaid_splash_small2_init	Logs s2_smallsplash2_init, starts PPP part 7 at scale 0.038, sets splash anchor from D_01B1AFC0
+overlays/group11/09521/ovl_09521_main0.c	func_01B19308	besaid_splash_small2_update	Steps smallsplash2 PPP part 7 and frees with s2_smallsplash2_close when finished
+overlays/group11/09521/ovl_09521_main0.c	func_01B19420	besaid_splash_head_init	Logs s3_headsplash_init, starts PPP part 1 at Tidus opt 1 pos + 1.0f
+overlays/group11/09521/ovl_09521_main0.c	func_01B19500	besaid_splash_head_update	Steps head splash PPP part 1 and frees with s3_headsplash_close when finished
+overlays/group11/09521/ovl_09521_main0.c	func_01B19608	besaid_splash_jump_init	Logs s4_jumpsplash_init, starts PPP part 2 at Tidus opt 1 pos - 5.0f
+overlays/group11/09521/ovl_09521_main0.c	func_01B196E8	besaid_splash_jump_update	Steps jump splash PPP part 2 and frees with s4_jumpsplash_close when finished
+overlays/group11/09521/ovl_09521_main1.c	func_01B197F8	besaid_splash_emit_tidus_droplets	Emits 5 rising water droplets around Tidus opt 6 position
+overlays/group11/09521/ovl_09521_main1.c	func_01B19868	besaid_splash_kick_init	Logs s5_kicksplash_init, starts PPP part 3 at Tidus bone 0x55
+overlays/group11/09521/ovl_09521_main1.c	func_01B19930	besaid_splash_kick_update	Steps kick splash PPP part 3
+overlays/group11/09521/ovl_09521_main1.c	func_01B19A18	besaid_splash_kick_close	Frees kick splash PObject and logs s5_kicksplash_close
+overlays/group11/09521/ovl_09521_main1.c	func_01B19A58	besaid_splash_land_init	Logs s5_landsplash_init and starts landing splash PPP part 2 at scale 0.05
+overlays/group11/09521/ovl_09521_main1.c	func_01B19B08	besaid_splash_land_update	Positions landing splash at D_01B1B0B0 + (0,5,0) and steps PPP part 2
+overlays/group11/09521/ovl_09521_main1.c	func_01B19C10	besaid_splash_land_close	Frees landing splash PObject and logs s5_landsplash_close
+overlays/group11/09521/ovl_09521_main2.c	func_01B19C58	besaid_splash_emit_ball_spray	Emits 83 spherical water spray particles around blitzball bone 0
+overlays/group11/09521/ovl_09521_main2.c	func_01B19CD0	besaid_splash_effect_init	Logs op_effect_init, initializes PPP, 5 TtRings, PC_Tidus and MC_monster1 handles, and 2 AnimatedParticlePools
+overlays/group11/09521/ovl_09521_small2.c	func_01B19F60	timed_effect_ready_poll_ungated	shared/func_01B03510_09420.inc.c: polls op_et_cue_busy_check, MsEffectReady, and MsEffectMotionLevel without Sg_GetCurExecFrames gate
+overlays/group11/09521/ovl_09521_main3.c	func_01B1A008	besaid_splash_busy_wait_delay	Runs five 1,000,000-iteration MIPS_NOP busy-wait delay loops
+overlays/group11/09521/ovl_09521_main3.c	func_01B1A0D8	besaid_splash_effect_update	Main frame loop stepping 5 TtRings under Atel flags 1..6 and updating/drawing both water particle pools
