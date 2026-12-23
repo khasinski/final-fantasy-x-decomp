@@ -6,7 +6,6 @@
 
 typedef struct {
     EgoChr character;
-    u8 pad9C[4];
 } EgoChrSlot;
 
 typedef struct {
