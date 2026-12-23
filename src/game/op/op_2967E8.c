@@ -1146,7 +1146,7 @@ void op_et_chr_reset(s32 i) {
     if (i <= OP_CHARACTER_COUNT) {
         status = &owu_chr_status[i];
         chr = status->chr;
-        MMI_ZERO_32(status);
+        OP_CHR_STATUS_CLEAR(status);
         status->statusFlags = 0;
         status->mdcSlot[0] = 0xFF;
         status->previousFieldMode = 0;
@@ -2127,12 +2127,11 @@ void opus_chr_handles_clear(void) {
 u16 *opu_end_all(ScriptThread *h, u16 *pc)
 {
     ScriptSub *u;
-    u_long128 z = 0;
 
     h->listCursor = 0;
     u = h->sub;
     h->slotIndex = 0;
-    *(u_long128 *)u->tasks = z;
+    opusClearTasks(u);
     h->yieldTicks = 1;
     opus_end_all_sub(u->effectIndex);
     return 0;
@@ -2242,13 +2241,13 @@ void op_et_astatus_effect_change(Chr *key, int v)
         p = op_oef2_obj_a_get(g_OpusHandlePool.cur, 0, 0x40);
         if (!(bits & 8)) {
             if (!(sub->flags.events & 0xF)) {
-                MMI_ZERO_20(sub);
+                OPUS_RESET_TASKS(sub);
                 sub->tasks[0] = (u16 *)((char *)p + *p);
             }
         } else {
             if (!(sub->flags.events & 8)) {
                 p++;
-                MMI_ZERO_20(sub);
+                OPUS_RESET_TASKS(sub);
                 sub->tasks[0] = (u16 *)((char *)p + *p);
             }
         }

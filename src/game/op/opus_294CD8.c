@@ -16,26 +16,14 @@
 extern float g_OpCameraMatrix[];
 extern float g_OpScreenMatrix[];
 
-/* 4x4 matrix copy and copy of a whole pool. Each is one asm block with the scratch registers $2..$5: the original keeps
- * all addresses out of these registers, and the two pool pointers get the priority of one use per block. */
+/* 4x4 matrix copy with the scratch registers $2..$5: the original keeps both addresses out of them. */
 #if VU0_ASM
 #define O4_M_COPY(d, s) \
     __asm__ volatile("lq $2, 0x00(%1)\n\tlq $3, 0x10(%1)\n\tlq $4, 0x20(%1)\n\tlq $5, 0x30(%1)\n\t" \
                      "sq $2, 0x00(%0)\n\tsq $3, 0x10(%0)\n\tsq $4, 0x20(%0)\n\tsq $5, 0x30(%0)" \
                      : : "r"(d), "r"(s) : "$2", "$3", "$4", "$5", "memory")
-#define OPUS_POOL_COPY(d, s) \
-    __asm__ volatile("lq $2, 0x00(%1)\n\tlq $3, 0x10(%1)\n\tlq $4, 0x20(%1)\n\tlq $5, 0x30(%1)\n\t" \
-                     "sq $2, 0x00(%0)\n\tsq $3, 0x10(%0)\n\tsq $4, 0x20(%0)\n\tsq $5, 0x30(%0)\n\t" \
-                     "lq $2, 0x40(%1)\n\tlq $3, 0x50(%1)\n\tlq $4, 0x60(%1)\n\tlq $5, 0x70(%1)\n\t" \
-                     "sq $2, 0x40(%0)\n\tsq $3, 0x50(%0)\n\tsq $4, 0x60(%0)\n\tsq $5, 0x70(%0)\n\t" \
-                     "lq $2, 0x80(%1)\n\tlq $3, 0x90(%1)\n\tlq $4, 0xA0(%1)\n\tlq $5, 0xB0(%1)\n\t" \
-                     "sq $2, 0x80(%0)\n\tsq $3, 0x90(%0)\n\tsq $4, 0xA0(%0)\n\tsq $5, 0xB0(%0)\n\t" \
-                     "lq $2, 0xC0(%1)\n\tlq $3, 0xD0(%1)\n\tlq $4, 0xE0(%1)\n\tlq $5, 0xF0(%1)\n\t" \
-                     "sq $2, 0xC0(%0)\n\tsq $3, 0xD0(%0)\n\tsq $4, 0xE0(%0)\n\tsq $5, 0xF0(%0)" \
-                     : : "r"(d), "r"(s) : "$2", "$3", "$4", "$5", "memory")
 #else
 #define O4_M_COPY(d, s) memcpy(d, s, 0x40)
-#define OPUS_POOL_COPY(d, s) memcpy(d, s, 0x100)
 #endif
 
 /* Runs one slot list of a pool for one tick, on a copy of the pool in the scratchpad. The list is walked twice: first the
@@ -46,7 +34,7 @@ void opu_main_host(int id_, int chr_)
 {
     u16 id = id_;
     u8 chr = chr_;
-    ScriptThread *th = op_spr_alloc(0x400);
+    ScriptThread *th = op_spr_alloc(OPUS_THREAD_SIZE);
     OpusPool *res;
     OpusPool *pool;
     ScriptSub *sub;
@@ -183,7 +171,7 @@ run:
 done:
     OPUS_POOL_COPY(res, pool);
     D_0054D5E0 = 0;
-    op_spr_free(0x400);
+    op_spr_free(OPUS_THREAD_SIZE);
 }
 
 u16 *opu_end(ScriptThread *th, u16 *pc)
@@ -192,8 +180,7 @@ u16 *opu_end(ScriptThread *th, u16 *pc)
     OpEffectStatus *e;
 
     if (th->taskIndex == 0) {
-        u_long128 *tasks = (u_long128 *)sub->tasks;
-        *tasks = 0;
+        opusClearTasks(sub);
         e = &owu_eff_status[sub->effectIndex];
         if (e->sub == sub && (e->key & 0xF0000000) == 0x40000000) {
             th->yieldTicks = 0x78;
@@ -439,7 +426,7 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *instruction)
 {
     u8 *pc = (u8 *)instruction;
     u8 *p = pc;
-    u16 flags = th->flags;
+    int flags = th->flags;
     u8 *orig_pc = p;
     ScriptSub *sub;
     s32 step;
@@ -510,10 +497,10 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *instruction)
         break;
     }
     {
-        register u32 f400 __asm__("$3") = flags & 0x400;
+        int back = flags & 0x400;
         if (flags & 0x200) {
             th->yieldTicks = 1;
-            if (f400) {
+            if (back) {
                 return (u16 *)(p - 2);
             }
             return (u16 *)p;
@@ -602,7 +589,7 @@ void opus_osu_init_group(u16 i, u16 n) {
 
 /* DEBT(ORDER): direct sq stores avoid materializing a zero quadword in v0. */
 void opus_osu_init(ScriptSub *b) {
-    MMI_ZERO_256(b);
+    OPUS_SLOT_CLEAR(b);
     b->data.draw.color.word = 0x80808080;
 }
 
@@ -749,10 +736,7 @@ found:
         }
         *p = -1;
         sub = &o->slots.subs[id];
-        {
-            u_long128 *tasks = (u_long128 *)sub->tasks;
-            *tasks = 0;
-        }
+        opusClearTasks(sub);
         if (slotWorkPointer(sub) != 0) {
             if (sub->drawSelector != 3) {
                 op_free(o->heap, sub->work.ptr);

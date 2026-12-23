@@ -308,6 +308,8 @@ typedef struct OpusPool {
     void *heap;
     int heapSize;
     int packetSize;
+    u8 padB4[4];
+    u16 debugMagicNum;          /* if set, replaces the last used magic in script tests (debug mode) */
 } OpusPool;
 
 /* opu_init clears a full header before the four variable-length ID lists.
@@ -372,10 +374,23 @@ typedef struct ScriptThread {
     u8 pad228[0x58];
     float localMatrix[4][4];
     float m2C0[4][4];
-    OpusPool pool;
-    u8 pad3B4[4];
-    u16 h3B8;
+    OpusPool pool;              /* copied in and out as a whole OpusPoolHeader */
 } ScriptThread;
+
+/* Scratchpad bytes of a thread, a multiple of 16 on every host. 0x400 on the EE. */
+#define OPUS_THREAD_SIZE ((offsetof(ScriptThread, pool) + sizeof(OpusPoolHeader) + 15) & ~15)
+
+/* Stops all four tasks of a slot. The original clears them as one quadword. */
+static inline void opusClearTasks(ScriptSub *sub)
+{
+#if defined(_R5900) || defined(__R5900__)
+    u_long128 *tasks = (u_long128 *)sub->tasks;
+
+    *tasks = 0;
+#else
+    __builtin_memset(sub->tasks, 0, sizeof(sub->tasks));
+#endif
+}
 
 /* Each tick adds step to value. Animation setup writes both halves at once. */
 typedef union {

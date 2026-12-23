@@ -199,6 +199,35 @@ static inline void op_light_blend_color(void *light, const void *base, u32 limit
 #endif
 }
 
+/* ---- whole structs of the effect runtime ----
+ * The block has the size of the struct on the EE. With 64-bit pointers the structs are larger, so the C versions take the
+ * size from the type of the argument.
+ *   OPUS_POOL_COPY(d, s)        *d = *s, two OpusPool *. The EE copies the whole 0x100-byte header. $2..$5 are scratch, the
+ *                               original keeps all addresses out of them
+ *   OPUS_SLOT_CLEAR(sub)        clears a ScriptSub
+ *   OPUS_RESET_TASKS(sub)       clears the tasks and waitTicks of a ScriptSub
+ *   OP_CHR_STATUS_CLEAR(status) clears an OpCharacterStatus */
+#if VU0_ASM
+#define OPUS_POOL_COPY(d, s) \
+    __asm__ volatile("lq $2, 0x00(%1)\n\tlq $3, 0x10(%1)\n\tlq $4, 0x20(%1)\n\tlq $5, 0x30(%1)\n\t" \
+                     "sq $2, 0x00(%0)\n\tsq $3, 0x10(%0)\n\tsq $4, 0x20(%0)\n\tsq $5, 0x30(%0)\n\t" \
+                     "lq $2, 0x40(%1)\n\tlq $3, 0x50(%1)\n\tlq $4, 0x60(%1)\n\tlq $5, 0x70(%1)\n\t" \
+                     "sq $2, 0x40(%0)\n\tsq $3, 0x50(%0)\n\tsq $4, 0x60(%0)\n\tsq $5, 0x70(%0)\n\t" \
+                     "lq $2, 0x80(%1)\n\tlq $3, 0x90(%1)\n\tlq $4, 0xA0(%1)\n\tlq $5, 0xB0(%1)\n\t" \
+                     "sq $2, 0x80(%0)\n\tsq $3, 0x90(%0)\n\tsq $4, 0xA0(%0)\n\tsq $5, 0xB0(%0)\n\t" \
+                     "lq $2, 0xC0(%1)\n\tlq $3, 0xD0(%1)\n\tlq $4, 0xE0(%1)\n\tlq $5, 0xF0(%1)\n\t" \
+                     "sq $2, 0xC0(%0)\n\tsq $3, 0xD0(%0)\n\tsq $4, 0xE0(%0)\n\tsq $5, 0xF0(%0)" \
+                     : : "r"(d), "r"(s) : "$2", "$3", "$4", "$5", "memory")
+#define OPUS_SLOT_CLEAR(sub) MMI_ZERO_256(sub)
+#define OPUS_RESET_TASKS(sub) MMI_ZERO_20(sub)
+#define OP_CHR_STATUS_CLEAR(status) MMI_ZERO_32(status)
+#else
+#define OPUS_POOL_COPY(d, s) __builtin_memcpy(d, s, sizeof(*(d)))
+#define OPUS_SLOT_CLEAR(sub) vu0m_zero(sub, sizeof(*(sub)))
+#define OPUS_RESET_TASKS(sub) (vu0m_zero((sub)->tasks, sizeof((sub)->tasks)), vu0m_zero((sub)->waitTicks, sizeof((sub)->waitTicks)))
+#define OP_CHR_STATUS_CLEAR(status) vu0m_zero(status, sizeof(*(status)))
+#endif
+
 /* ---- command slots (opus_294CD8.c) ----
  * p points at six vectors: position[2], velocity[2], acceleration[2] of a ScriptSub, followed by its pos.
  * $vf20/$vf21 = position, $vf22/$vf23 = velocity, $vf26x = scale of the final position.

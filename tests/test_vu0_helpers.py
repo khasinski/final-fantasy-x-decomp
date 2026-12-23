@@ -322,6 +322,11 @@ CASES.update({
     "OP_CLAMP_RGBA": ("Ip", "u32 k; OP_CLAMP_RGBA(a0, a1, 0, k);"),
     "op_rgba_to_shade": ("pb", "int v; LOAD_WORD(v, 4, a1); op_rgba_to_shade(a0, v);"),
     "op_light_blend": ("ppf", "op_light_blend_direction(a0, a1, a2, 0x3C23D70A); op_light_blend_color(a0, a1, 0x41200000);"),
+    # whole structs: the C versions take the size from the type, here types of the size on the EE
+    "OPUS_POOL_COPY": ("pp", "T_SEL(OPUS_POOL_COPY(a0, a1), OPUS_POOL_COPY((struct { u8 b[0x100]; } *)a0, a1));"),
+    "OPUS_SLOT_CLEAR": ("p", "T_SEL(OPUS_SLOT_CLEAR(a0), OPUS_SLOT_CLEAR((struct { u8 b[0x100]; } *)a0));"),
+    "OPUS_RESET_TASKS": ("p", "T_SEL(OPUS_RESET_TASKS(a0), OPUS_RESET_TASKS((struct { u32 tasks[4]; u8 waitTicks[4]; } *)a0));"),
+    "OP_CHR_STATUS_CLEAR": ("p", "T_SEL(OP_CHR_STATUS_CLEAR(a0), OP_CHR_STATUS_CLEAR((struct { u8 b[32]; } *)a0));"),
     "OPUS_MOTION": ("p", "OPUS_MOTION_LOAD_POSITION(a0); OPUS_MOTION_SET_SCALE(0x3F400000); OPUS_MOTION_LOAD_VELOCITY(a0); "
                     "OPUS_MOTION_INTEGRATE(a0); OPUS_MOTION_STORE_POS(a0);"),
     "OP_RAND_FLOAT": ("FFib", "u32 k; int v; LOAD_WORD(v, 4, a3); VU0_RAND_SEED(v); OP_RAND_FLOAT(a0, k, 40.0f); "
