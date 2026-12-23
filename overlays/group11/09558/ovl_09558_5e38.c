@@ -20,7 +20,7 @@ void EgoChrOvr_init(CharacterInit *arg)
         u8 baseLevel;
         float f84;
         u16 flags;
-        CharacterNode *source;
+        EgoChr *source;
         u16 delay;
         CharacterMessage *request;
         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -53,5 +53,5 @@ void EgoChrOvr_init(CharacterInit *arg)
         func_01B06FE0(request);
     }
 
-    Ch_SetCalcNorm(draw->source->character, 1);
+    Ch_SetCalcNorm(draw->source->chr, 1);
 }

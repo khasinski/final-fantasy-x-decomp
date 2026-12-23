@@ -7,14 +7,17 @@ extern u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
 extern void Ch_TextureLoadClut(struct Chr *, s32);
 extern void EgoNode_detach(void *);
 
-typedef struct {
-    float matrix[16];
-    float colors[4][4];
-    float positions[20];
-} DrawFrame_09558;
+/* Returns the vector that was written, like the other vector helpers. */
+static __inline__ EgoFloat4 *vec_copy(EgoFloat4 *out, EgoFloat4 *in)
+{
+    sceVu0CopyVector(out, in);
+    return out;
+}
 
 void EgoChrOvr_visit(EgoIter *visit) {
-    DrawFrame_09558 frame;
+    float matrix[4][4];
+    float colors[4][4];
+    EgoFloat4 positions[5];
     NodeDrawRequest pkt;
     EgoIter transformVisit;
     EgoIter lightVisit;
@@ -34,20 +37,14 @@ void EgoChrOvr_visit(EgoIter *visit) {
                 lightVisit.mark = visit->mark;
                 EgoVisitNode(&lightVisit);
 
-                Ch_TextureLoadImage(draw->source->character, -1);
-                {
-                    /* DEBT(REG): Address the light buffer through sp without an extra saved register. */
-                    register DrawFrame_09558 *base __asm__("$29") = &frame;
-                    /* DEBT(FAKE): Keep the stack base live across the character call so the positions address is recomputed. */
-                    __asm__("" : "+r"(base));
-                    Ch_TextureLoadClut(draw->source->character, -1);
+                Ch_TextureLoadImage(draw->source->chr, -1);
+                Ch_TextureLoadClut(draw->source->chr, -1);
 
-                    frame.colors[0][0] = 255.0f;
-                    frame.colors[0][1] = 192.0f;
-                    frame.colors[0][2] = 128.0f;
-                    frame.colors[0][3] = 1.0f;
-                    sceVu0CopyVector(base->positions, &draw->light->v);
-                }
+                colors[0][0] = 255.0f;
+                colors[0][1] = 192.0f;
+                colors[0][2] = 128.0f;
+                colors[0][3] = 1.0f;
+                vec_copy(&positions[0], &draw->light->v);
 
                 pkt.x1C = 0;
                 pkt.flags = 0x5C;
@@ -55,31 +52,31 @@ void EgoChrOvr_visit(EgoIter *visit) {
                 pkt.u = 0;
                 pkt.v = 0;
                 pkt.drawId = 0x44;
-                frame.positions[3] = 0.035f;
+                positions[0].w = 0.035f;
                 pkt.packetStart = g_SgPacketPtr;
                 pkt.color = draw->color;
-                frame.colors[1][3] = 0.0f;
-                frame.colors[1][2] = 0.0f;
-                frame.colors[1][1] = 0.0f;
-                frame.colors[1][0] = 0.0f;
-                frame.colors[2][3] = 0.0f;
-                frame.colors[2][2] = 0.0f;
-                frame.colors[2][1] = 0.0f;
-                frame.colors[2][0] = 0.0f;
-                frame.colors[3][3] = 0.0f;
-                frame.colors[3][2] = 0.0f;
-                frame.colors[3][1] = 0.0f;
-                frame.colors[3][0] = 0.0f;
+                colors[1][3] = 0.0f;
+                colors[1][2] = 0.0f;
+                colors[1][1] = 0.0f;
+                colors[1][0] = 0.0f;
+                colors[2][3] = 0.0f;
+                colors[2][2] = 0.0f;
+                colors[2][1] = 0.0f;
+                colors[2][0] = 0.0f;
+                colors[3][3] = 0.0f;
+                colors[3][2] = 0.0f;
+                colors[3][1] = 0.0f;
+                colors[3][0] = 0.0f;
                 pkt.points = 0;
                 pkt.x3C = 0;
                 pkt.x40 = 0;
-                sceVu0MulMatrix(frame.matrix, D_01B00B40, draw->transform->mA0);
+                sceVu0MulMatrix(matrix, D_01B00B40, draw->transform->mA0);
 
-                pkt.lightColors = frame.colors;
-                pkt.lightPositions = frame.positions;
-                pkt.matrix = frame.matrix;
+                pkt.lightColors = colors;
+                pkt.lightPositions = positions;
+                pkt.matrix = matrix;
                 pkt.x44 = 0;
-                pkt.localMatrix = frame.matrix;
+                pkt.localMatrix = matrix;
                 {
                     u8 *packet = D_01B00048;
                     pkt.baseLevel = draw->baseLevel;

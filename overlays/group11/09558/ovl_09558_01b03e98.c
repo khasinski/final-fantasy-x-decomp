@@ -1,10 +1,8 @@
-#include "model_node.h"
+#include "scene.h"
 
-void EgoListItm_unlink(void *a0);
-
-void passado_chr_glow_task(CharacterTask *task)
+void passado_chr_glow_task(EgoTaskCall *call)
 {
-    CharacterEffect *s = task->work;
+    CharacterEffect *s = call->context;
 
 top:
     switch (s->state) {
@@ -65,8 +63,7 @@ top:
     case 0xC:
         s->draw.baseLevel += 2;
         if (s->draw.baseLevel == 0x80) {
-            CharacterDraw *arg = &s->draw;
-            EgoChrOvr_restore_chr(&arg);
+            ego_chr_ovr_restore_chr(&s->draw);
             s->timer = 2;
             s->state++;
         }
@@ -75,10 +72,7 @@ top:
         if (s->timer > 0) {
             break;
         }
-        {
-            void *arg = task->task;
-            EgoListItm_unlink(&arg);
-        }
+        ego_task_unlink(call->task);
         s->state = 0x4E20;
         break;
     }
