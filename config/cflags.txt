@@ -1,7 +1,5 @@
 # Preserve the original shared splice exit in the actor-node list helpers.
 game/atel/atel_141FF0 -fno-thread-jumps
-# Preserve alias-sensitive packed script-state updates.
-game/op/opu/opu_2A43D8 -fno-strict-aliasing
 # Period assembler with corrected INSN_SYNC delay-slot scheduling test.
 game/menu/to/to_1F5060 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/ffx_2DC580 -Btools/cc/ee-as-delay/ -Wa,-mips4
