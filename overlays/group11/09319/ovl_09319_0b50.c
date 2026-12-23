@@ -60,6 +60,16 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, ObjEff *, int, float, int, int, void *);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
+static inline float wrap_angle(float a)
+{
+    if (a > 3.1415927f) {
+        a -= 6.2831855f;
+    } else if (a < -3.1415927f) {
+        a += 6.2831855f;
+    }
+    return a;
+}
+
 int voodoo_scene_init(void)
 {
     float mat[16];
@@ -69,8 +79,7 @@ int voodoo_scene_init(void)
     Work09319_09319_0b50 *w;
     ObjEff *eff;
     P8Task *t;
-    /* DEBT(REG): Keep ang in $f20 to avoid an extra move. */
-    register float ang __asm__("$f20");
+    float ang;
 
     D_01B05C00 = heap;
     D_01B05C04 = heap + 0x40000;
@@ -95,25 +104,13 @@ int voodoo_scene_init(void)
     sceVu0ApplyMatrix(&v40, mat, &v40);
     VEC_COPY(&w->v10, &eff->vD0);
     VU0_ADD_XYZ_INPLACE(&w->v10, &v40);
-    {
-        float y;
-        ang += 3.1415927f;
-        y = eff->vD0.y - 1.0f;
-        eff->vD0.y = y;
-        w->w00 = 0.0f;
-    }
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
+    eff->vD0.y -= 1.0f;
+    w->w00 = 0.0f;
+    w->f04 = wrap_angle(ang + 3.1415927f);
     w->w08 = 0;
     w->w0C = 0;
     w->w108 = 0;
     w->w110 = 0;
-    /* DEBT(ORDER): Keep ang live through the access to w->w108. */
-    __asm__("" : "+f"(ang) : "m"(w->w08), "m"(w->w0C), "m"(w->w108));
-    w->f04 = ang;
     w->w10C = 50;
     voodoo_spawn_clone();
     voodoo_set_clone_scale();

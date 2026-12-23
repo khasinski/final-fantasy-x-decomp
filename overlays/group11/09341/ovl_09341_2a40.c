@@ -1,5 +1,6 @@
 #include "ego.h"
 
+typedef struct EgoChrOvrSub EgoChrOvrSub;
 typedef struct EgoChrOvr EgoChrOvr;
 struct EgoChrOvr {
     EgoClass *klass;
@@ -12,7 +13,7 @@ struct EgoChrOvr {
     u8 b1A;
     u8 b1B;
     u8 pad1C[0x6C];
-    void *p88;
+    EgoChrOvrSub *p88;
     u32 p8C;
     void *w90;
     float f94;
@@ -27,7 +28,7 @@ struct EgoChrOvr {
 typedef struct {
     EgoChrOvr *obj;
     EgoChrOvr *parent;
-    void *p08;
+    EgoChrOvrSub *p08;
     u32 p0C;
 } Arg2A40;
 
@@ -56,17 +57,15 @@ void EgoChrOvr_init(Arg2A40 *a)
         a1->h18++;
     }
     {
-        void *p08 = a->p08;
+        EgoChrOvrSub *p08 = a->p08;
         u32 p0C = a->p0C;
         a2->hB4 = 2;
         a2->p88 = p08;
         a2->p8C = p0C;
         a2->hBA = 1800;
         a2->f94 = 20000.0f;
-        a2->hB6 = 0;
         a2->w90 = 0;
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         a2->w98 = 0;
-        a2->w90 = 0;
+        a2->hB6 = 0;
     }
 }
