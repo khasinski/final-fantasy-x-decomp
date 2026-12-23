@@ -2,7 +2,7 @@
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
-extern int D_01B00960;
+extern int g_camera_marker_enabled;
 extern char D_01B05C68[];
 extern char D_01B05CA8[];
 extern char D_01B05CD0[];
@@ -20,12 +20,12 @@ extern char D_01B05DA0[];
 extern char D_01B05DB8[];
 extern char D_01B05DC8[];
 extern char D_01B05DD8[];
-extern int D_01B07014;
+extern int g_effect_camera_id;
 extern Vec3 D_01B074D0[];
 extern Vec3 D_01B077D0[];
 extern float D_01B07AD0[];
 extern float D_01B07BD0[];
-extern int D_01B07CD0;
+extern int g_camera_edit_last_key;
 
 int scene_pad_get_held(int);
 int scene_pad_get_trigger(int);
@@ -61,7 +61,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S4 D_01B05CD0
 #define SHARED_S5 effect_camera_get_active_index
 #define SHARED_S6 effect_camera_set_active
-#define SHARED_S7 D_01B00960
+#define SHARED_S7 g_camera_marker_enabled
 #define SHARED_S8 scene_camera_get_slot
 #define SHARED_S9 D_01B05CE0
 #define SHARED_S10 D_01B05CF0
@@ -71,7 +71,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S14 D_01B05D28
 #define SHARED_S15 D_01B05D40
 #define SHARED_S16 D_01B05D58
-#define SHARED_S17 D_01B07CD0
+#define SHARED_S17 g_camera_edit_last_key
 #define SHARED_S18 effect_camera_track_set_table
 #define SHARED_S19 D_01B074D0
 #define SHARED_S20 D_01B077D0
@@ -84,7 +84,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S27 D_01B05D90
 #define SHARED_S28 D_01B05DA0
 #define SHARED_S29 effect_get_map_center
-#define SHARED_S30 D_01B07014
+#define SHARED_S30 g_effect_camera_id
 #define SHARED_S31 D_01B05C68
 #define SHARED_S32 vec3_distance
 #define SHARED_S33 D_01B05DB8

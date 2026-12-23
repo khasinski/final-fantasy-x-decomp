@@ -51,26 +51,26 @@ typedef struct Ovl09212Work_09212_01b01608 {
     s32 w31D8;
 } Ovl09212Work_09212_01b01608;
 
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00848[];
-extern EffectScriptWord D_01B00CF0[];
-extern void *D_01B01304;
-extern s32 D_01B0A798;
-extern P8PppMgr D_01B0A7A0;
-extern s32 D_01B0A7E0;
-extern void *D_01B0A7E4;
-extern EffectScript D_01B0A7E8;
-extern EffectScript D_01B0A848;
-extern P8Motion D_01B0A8A8;
-extern s32 D_01B0A8BC;
-extern P8Motion D_01B0A8C8;
-extern s32 D_01B0A8DC;
-extern Ovl09212Work_09212_01b01608 *D_01B0A8E8;
-extern void *D_01B0A8EC;
-extern void *D_01B0A8F0;
-extern u8 D_01B0FE70[];
-extern u8 D_01BEC690[];
-extern u8 D_01CD60C0[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScriptWord g_camera_script_code[];
+extern void *g_shape_packet_ptr;
+extern s32 g_effect_id;
+extern P8PppMgr g_particle_mgr;
+extern s32 g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern P8Motion g_summoner_motion_seq;
+extern s32 g_summoner_motion_seq_done;
+extern P8Motion g_caster_motion_seq;
+extern s32 g_caster_motion_seq_done;
+extern Ovl09212Work_09212_01b01608 *g_scene_work;
+extern void *g_bahamut_mdc;
+extern void *g_shape_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern u8 g_stream_oef2_data[];
+extern u8 g_work_mem[];
 
 void *memcpy(void *, const void *, u32);
 void op_et_tex_load_triger(s32);
@@ -118,21 +118,21 @@ s32 bahamut_summon_scene_init(void)
     P8PppMgr *mgr;
     P8Task *t;
 
-    op_oef2_set2(D_01BEC690);
-    base = D_01CD60C0;
-    D_01B0A7E0 = 0;
-    D_01B0A7E4 = base + 0x40000;
-    D_01B0A8F0 = base + 0x140000;
-    D_01B0A8EC = base + 0x180000;
-    D_01B0A8E8 = (Ovl09212Work_09212_01b01608 *)(base + 0x1C0000);
-    mgr = &D_01B0A7A0;
-    mgr->cfg = P8ParticleConfig(D_01B0FE70, 0);
-    particle_mgr_init(mgr, D_01B00040, base, 0x40000);
+    op_oef2_set2(g_stream_oef2_data);
+    base = g_work_mem;
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = base + 0x40000;
+    g_shape_packet_buf = base + 0x140000;
+    g_bahamut_mdc = base + 0x180000;
+    g_scene_work = (Ovl09212Work_09212_01b01608 *)(base + 0x1C0000);
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);
     bahamut_summon_work_init();
     bahamut_summon_build_mdc_model();
     bahamut_summon_camera_init();
-    effect_script_start(&D_01B0A7E8, D_01B00848);
-    effect_script_start(&D_01B0A848, D_01B00CF0);
+    effect_script_start(&g_scene_script, g_scene_script_code);
+    effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(bahamut_summon_script_task);
     t->group = 1;
@@ -145,18 +145,18 @@ s32 bahamut_summon_scene_init(void)
 
 void bahamut_summon_script_task(P8Task *a0)
 {
-    Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
+    Ovl09212Work_09212_01b01608 *w = g_scene_work;
     s32 ret;
 
     shape_draw_work_reset();
-    D_01B01304 = D_01B0A8F0;
-    ret = effect_script_run(&D_01B0A7E8);
-    effect_script_run(&D_01B0A848);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    ret = effect_script_run(&g_scene_script);
+    effect_script_run(&g_camera_script);
     if (ret == 0) {
         copy_q(&w->q9B0, &w->qA90);
         copy_q(&w->q9F0, &w->qAB0);
-        effect_motion_seq_update(&D_01B0A8A8);
-        effect_motion_seq_update(&D_01B0A8C8);
+        effect_motion_seq_update(&g_summoner_motion_seq);
+        effect_motion_seq_update(&g_caster_motion_seq);
         bahamut_summon_back_color_lerp_step(&w->vEC0);
         effect_camera_update_all();
     } else {
@@ -168,16 +168,16 @@ void bahamut_summon_script_task(P8Task *a0)
 
 void bahamut_summon_particles_task(P8Task *task)
 {
-    Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
+    Ovl09212Work_09212_01b01608 *w = g_scene_work;
 
-    if (particle_mgr_update(&D_01B0A7A0, D_01B0A7E4) == 1 && w->w31D8 == 1) {
-        MsEffectTerminate(D_01B0A798);
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && w->w31D8 == 1) {
+        MsEffectTerminate(g_effect_id);
     }
 }
 
 void bahamut_summon_work_init(void)
 {
-    Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
+    Ovl09212Work_09212_01b01608 *w = g_scene_work;
     float pos[4];
     float rot[4];
 
@@ -211,13 +211,13 @@ void bahamut_summon_work_init(void)
     w->w31C0 = 0;
     w->w31C4 = 0;
     w->w31D8 = 0;
-    D_01B0A8BC = 1;
-    D_01B0A8DC = 1;
+    g_summoner_motion_seq_done = 1;
+    g_caster_motion_seq_done = 1;
 }
 
 void bahamut_summon_camera_init(void)
 {
-    Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
+    Ovl09212Work_09212_01b01608 *w = g_scene_work;
     EffectCamera *obj;
 
     effect_camera_init(0);
@@ -243,7 +243,7 @@ void bahamut_summon_scene_cleanup(void)
 
 void bahamut_summon_back_color_lerp_start(void *a0, s32 a1)
 {
-    Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
+    Ovl09212Work_09212_01b01608 *w = g_scene_work;
     s32 *f = &w->vEC0.s.w0;
 
     copy_q2(&w->qED0, f);

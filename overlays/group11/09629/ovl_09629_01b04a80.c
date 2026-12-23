@@ -55,11 +55,11 @@ typedef struct DrawParam4A80 {
 } DrawParam4A80;
 
 extern s32 g_SgPacketPtr;
-extern s32 D_01B00048;
-extern u8 D_01B009E0[];
+extern s32 g_ego_packet_ptr;
+extern u8 g_ego_world_screen_mtx[];
 
 int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
-extern void func_01B04A78(void *msg);
+extern void EgoChrOvr_free(void *msg);
 extern void EgoNode_detach(void *msg);
 
 void EgoChrOvr_visit(Ctx4A80 *a0)
@@ -109,19 +109,19 @@ void EgoChrOvr_visit(Ctx4A80 *a0)
             param.w18 = s1->w78;
             param.w3C = 0;
             param.w40 = 0;
-            sceVu0MulMatrix(mat, D_01B009E0, s1->p6C + 0xA0);
+            sceVu0MulMatrix(mat, g_ego_world_screen_mtx, s1->p6C + 0xA0);
 
             p = s1->p6C + 0xA0;
             {
                 void *a0_arg = s1->p74;
                 void *t1_arg = s1->p70;
-                param.w34 = D_01B00048;
+                param.w34 = g_ego_packet_ptr;
                 param.p20 = mat;
                 param.w44 = 0;
                 param.p24 = mat;
                 param.p28 = mat;
                 param.p2C = mat;
-                D_01B00048 = op1_mdc_ref_nolight(a0_arg, &param, p, 0, 0, t1_arg, 0.0f, p);
+                g_ego_packet_ptr = op1_mdc_ref_nolight(a0_arg, &param, p, 0, 0, t1_arg, 0.0f, p);
             }
         }
 
@@ -129,7 +129,7 @@ void EgoChrOvr_visit(Ctx4A80 *a0)
             msg1 = s1;
             EgoNode_detach(&msg1);
             msg2 = s1;
-            func_01B04A78(&msg2);
+            EgoChrOvr_free(&msg2);
         }
     }
 }

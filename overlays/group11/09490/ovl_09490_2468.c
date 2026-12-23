@@ -2,8 +2,8 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 
-extern s32 D_01B00A40[];
-extern float D_01B00A50[];
+extern s32 g_status_hit_particle_ids[];
+extern float g_status_hit_scales[];
 extern void particle_apply_damage(P8PObj *);
 
 
@@ -14,7 +14,7 @@ static inline void copy_vec(void *dst, void *src) {
 void reels_status_hit_start(TrailFlight *item, float *rot, s32 idx) {
     P8PObj *sub = &item->impact;
 
-    particle_mgr_start(&D_01B0B2D0, sub, D_01B00A40[idx], 0, 0, &particle_apply_damage, D_01B00A50[idx]);
+    particle_mgr_start(&g_particle_mgr, sub, g_status_hit_particle_ids[idx], 0, 0, &particle_apply_damage, g_status_hit_scales[idx]);
     copy_vec(item->impact.trans.f, item->end);
     *sub->rot.f = rot[0];
     *(sub->rot.f + 1) = rot[1];
@@ -24,7 +24,7 @@ void reels_status_hit_start(TrailFlight *item, float *rot, s32 idx) {
 void reels_status_ball_flight_task(P8Task *arg0) {
     float pos[4];
     TrailFlight *item = arg0->arg.work;
-    TrailVolley *blk = &D_01B0B398->volley;
+    TrailVolley *blk = &g_scene->volley;
     float t;
     s32 i;
 
@@ -45,7 +45,7 @@ void reels_status_ball_flight_task(P8Task *arg0) {
 
     if (item->remaining <= 0) {
         reels_status_hit_start(item, item->angles, blk->mode);
-        particle_mgr_free(&D_01B0B2D0, &item->moving);
+        particle_mgr_free(&g_particle_mgr, &item->moving);
         blk->completed++;
         effect_task_free(arg0);
     }

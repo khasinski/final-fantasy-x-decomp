@@ -3,7 +3,7 @@
  */
 #include "rcef_overlay.h"
 
-extern int D_01B01D14;
+extern int g_use_long_approach_dist;
 
 extern void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f0, float f1, float f2, float f3, float f4);
 extern void munch_swallow_motion_seq(W3Task *t);
@@ -20,7 +20,7 @@ void munch_approach_target_seq(W3Task *t)
     } else {
         dist = 0.0f;
     }
-    switch (D_01B01D14) {
+    switch (g_use_long_approach_dist) {
     case 0:
         rcefSetMove(caster, 2, 0, 30, 32, 32, 0.0f, dist + 5.0f, 0.0f, 0.0f, 0.0f);
         break;

@@ -671,7 +671,7 @@ void rcbgSetViewMatrix(void *out, float *eye, float *tgt, void *up, float ang)
     int s;
 
     pool = RCBG_SCENE();
-    s = *(int *)&pool->fFC; /* DEBT(CAST): the scale is moved as raw bits */
+    __builtin_memcpy(&s, &pool->fFC, sizeof(s));
     VU0_SCALE_XYZ_VF31(e, eye, s);
     tp = t;
     VU0_SCALE_XYZ_VF31(tp, tgt, s);

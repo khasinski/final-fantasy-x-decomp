@@ -1,15 +1,15 @@
 #include "particle_runtime.h"
 /* Overlay 09709: particle update and cleanup callbacks. */
-extern HeapMgr D_01B00658;
-extern int D_01B00A90;
-extern char D_01B02580[];
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern char g_msg_s1_hamonlight_close[];
 void sceVu0MulMatrix(void *, void *, void *);
-int func_01B02170(char *, ...);
+int effect_debug_log(char *, ...);
 
 int macalania_spring2_ripple_light_close(Slot80 *p)
 {
-    func_01B02170(D_01B02580, D_01B00A90);
-    g_PppCurrentHeapMgr = &D_01B00658;
+    effect_debug_log(g_msg_s1_hamonlight_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }

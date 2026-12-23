@@ -9,7 +9,7 @@ static inline void copy_vec(void *dst, void *src) {
 void reels_elem_charge_trail_task_gated(P8Task *arg0) {
     EffectVec mat[4];
     float pos[4];
-    TrailGroup *blk = &D_01B0B398->group;
+    TrailGroup *blk = &g_scene->group;
     SeededTrail *trail;
 
     if (blk->remaining > 0) {
@@ -48,7 +48,7 @@ void reels_elem_charge_trail_task_gated(P8Task *arg0) {
 }
 
 void reels_elem_fire_trail_init(SeededTrail *arg0) {
-    seeded_trail_init(arg0, *particle_mgr_get_shape_anim(&D_01B0B2D0, 9));
+    seeded_trail_init(arg0, *particle_mgr_get_shape_anim(&g_particle_mgr, 9));
     arg0->steps = 0x10;
     arg0->spacing = 1.0f;
     arg0->endScale = 0.5f;

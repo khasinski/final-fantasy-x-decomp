@@ -9,7 +9,7 @@
 #include "externs.h"
 typedef unsigned long u64;
 
-extern u64 g_GsEnvTestEntry;
+extern u64 g_GsEnvTestEntry[];
 
 void effect_framebuffer_capture(void);
 void effect_framebuffer_restore(void);
@@ -23,10 +23,10 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
     int a;
     u32 y;
 
-    if (D_01B081B8 == 0) {
+    if (g_framebuffer_captured == 0) {
         effect_framebuffer_capture();
         Sg_SetPause(1);
-        D_01B081B8 = 1;
+        g_framebuffer_captured = 1;
     }
 
     effect_framebuffer_restore();
@@ -51,7 +51,7 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
-    a = ((n - D_01B081AC) << 6) / n;
+    a = ((n - g_limit_fade_timer) << 6) / n;
     p = (Qword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000004;
@@ -72,15 +72,15 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
     p++;
     {
         yc = 0x8CF8;
-        p->w[1] = yc;
         p->w[0] = 0x8FF8;
+        p->w[1] = yc;
         p->w[2] = 0;
         p->w[3] = 0;
     }
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
-    a = ((10 - D_01B081AC) << 7) / 10;
+    a = ((10 - g_limit_fade_timer) << 7) / 10;
     p = (Qword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000011;
@@ -106,26 +106,26 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
         p++;
         p->w[0] = 0; p->w[1] = 0; p->w[2] = 0; p->w[3] = 0;
         p++;
-        p->w[0] = 0x8FF8; p->w[1] = yc; p->w[3] = 0;
+        p->w[0] = 0x8FF8; p->w[1] = yc; p->w[2] = 0;
         yc = 0x8CF8;
-        __asm__("" : "+r"(yc) : "m"(p->w[3]));
-        p->w[2] = 0;
+
+        p->w[3] = 0;
         p++;
-        p->w[0] = 0;  p->w[1] = 0;  p->w[3] = 0;  p->w[2] = 0;
+        p->w[0] = 0;  p->w[1] = 0;  p->w[2] = 0;  p->w[3] = 0;
         p++;
         p->w[0] = 0x6FF8;  p->w[1] = y; p->w[2] = 0; p->w[3] = 0;
         p++;
-        p->w[0] = 0;  p->w[1] = 0;  p->w[3] = 0;  p->w[2] = 0;
+        p->w[0] = 0;  p->w[1] = 0;  p->w[2] = 0;  p->w[3] = 0;
         p++;
-        p->w[1] = y;  p->w[0] = 0x8FF8; p->w[2] = 0; p->w[3] = 0;
+        p->w[0] = 0x8FF8;  p->w[1] = y; p->w[2] = 0; p->w[3] = 0;
         p++;
-        p->w[0] = 0;  p->w[1] = 0;  p->w[3] = a;  p->w[2] = 0;
+        p->w[0] = 0;  p->w[1] = 0;  p->w[2] = 0;  p->w[3] = a;
         p++;
-        p->w[0] = 0x6FF8; p->w[1] = yc; p->w[3] = 0;  p->w[2] = 0;
+        p->w[0] = 0x6FF8; p->w[1] = yc; p->w[2] = 0;  p->w[3] = 0;
         p++;
-        p->w[0] = 0;  p->w[1] = 0; __asm__("" : "+m"(*p)); p->w[3] = a;  p->w[2] = 0; /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+        p->w[0] = 0;  p->w[1] = 0;  p->w[2] = 0;  p->w[3] = a;
         p++;
-        p->w[0] = 0x8FF8; p->w[1] = yc; p->w[3] = 0; p->w[2] = 0;
+        p->w[0] = 0x8FF8; p->w[1] = yc; p->w[2] = 0; p->w[3] = 0;
     }
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
@@ -135,11 +135,10 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
     p->w[0] = 0x70000002;
     p++;
     p->q = 0;
-    ((u64 *)p)[1] = 0xEULL;
-    __asm__("" : "+m"(*p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    ((u64 *)p)[0] = 0x1000000000008001ULL;
+    p->d[0] = 0x1000000000008001ULL;
+    p->d[1] = 0xEULL;
     p++;
-    p->d[0] = g_GsEnvTestEntry;
+    p->d[0] = g_GsEnvTestEntry[0];
     p->d[1] = 0x47ULL;
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);

@@ -3,7 +3,7 @@
 
 #include "particle_bindings.h"
 
-extern PartPointers D_01B00520;
+extern PartPointers g_part_pointers;
 void opus_ovl_part_bind_data(struct ScriptWork *work, void *context);
 
 #endif

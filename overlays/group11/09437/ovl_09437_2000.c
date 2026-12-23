@@ -10,19 +10,19 @@ typedef struct {
 
 #include "../../types/Ovl09494Work_09437.h"
 
-extern Ovl09494Work_09437 *D_01B0A310;
+extern Ovl09494Work_09437 *g_scene_work;
 
 extern void *effect_target_get_handle(int);
 
 void blitz_ace_afterimage_start(void)
 {
-    Ovl09494Work_09437 *w = D_01B0A310;
+    Ovl09494Work_09437 *w = g_scene_work;
     w->w1F14 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void blitz_ace_afterimage_fade(void)
 {
-    Ovl09494Work_09437 *w = D_01B0A310;
+    Ovl09494Work_09437 *w = g_scene_work;
     op_et_weapon_afterimage_fade(w->w1F14);
     w->w1F14 = -1;
 }

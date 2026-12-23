@@ -6,7 +6,7 @@ void power_wave_caster_motion_task(EgoTaskCall *);
 void power_wave_caster_motion_start(EgoPair9622 *w, EgoPairActor *actor, int side, EgoVec *origin)
 {
     ego_task_init((EgoTask *)w, power_wave_caster_motion_task, w);
-    ego_task_push_back(&D_01B00960, (EgoTask *)w);
+    ego_task_push_back(&g_task_tag, (EgoTask *)w);
 
     w->common.secondOrigin = origin;
     w->common.side = side;

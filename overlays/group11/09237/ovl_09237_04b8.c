@@ -3,7 +3,7 @@
  */
 #include "rcef_overlay.h"
 
-extern int D_01B01390;
+extern int g_emit_frame;
 
 void rcefPlayStream(int a0, int a1);
 
@@ -14,7 +14,7 @@ void bad_breath_caster_motion_7a_wait(W3Task *t);
 
 void bad_breath_seq_init_stream2_wait_cue(W3Task *t)
 {
-    D_01B01390 = 0;
+    g_emit_frame = 0;
     rcefPlayStream(2, 0);
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);

@@ -1,19 +1,19 @@
 #include "particle_runtime.h"
 #include "externs.h"
 
-extern HeapCfg *D_01B00800;
-extern HeapMgr D_01B00808;
-extern Slot80 D_01B00FC0[];
-extern u8 D_01B04D30[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_yuna_hand_parts[];
+extern u8 g_msg_s2_yuna_hand_init[];
 
 
 int macalania_spring3_yuna_hand_init(Slot80 *p)
 {
-    func_01B03970(D_01B04D30, D_01B012C0);
-    g_PppCurrentHeapMgr = &D_01B00808;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 11), 1);
+    effect_debug_log(g_msg_s2_yuna_hand_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 11), 1);
 
-    if (p - D_01B00FC0 == 0) {
+    if (p - g_yuna_hand_parts == 0) {
         p->pose.position.x = -17.399959564208984f;
         p->pose.position.y = -0.01f;
         p->pose.position.z = -21.139982223510742f;

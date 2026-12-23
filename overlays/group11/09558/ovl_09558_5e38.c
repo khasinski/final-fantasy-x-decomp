@@ -1,13 +1,13 @@
 #include "model_node.h"
 #include "ovl_resident.h"
 
-extern EgoClass D_01B03670; /* EgoChrOvr */
+extern EgoClass g_ego_chr_ovr_class; /* EgoChrOvr */
 
 void EgoChrOvr_init(CharacterInit *arg)
 {
     CharacterDraw *draw = arg->draw;
 
-    EgoAttachNode(&draw->node, arg->parent, &D_01B03670);
+    EgoAttachNode(&draw->node, arg->parent, &g_ego_chr_ovr_class);
     sceVu0UnitMatrix(draw->matrix);
     draw->source = arg->source;
     draw->texture = arg->texture;

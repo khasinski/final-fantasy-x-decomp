@@ -3,7 +3,7 @@
 extern Oef2Hdr *D_00703E24;
 
 /* 0x01B00DD8 */
-void func_01B00DD8(void)
+void opus_ovl_optional_callbacks_stub(void)
 {
 }
 

@@ -1,5 +1,5 @@
 #include "common.h"
 
-void ovl_09476_0dc0(void)
+void wakizashi_cleanup_stub(void)
 {
 }

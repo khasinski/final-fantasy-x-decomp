@@ -11,16 +11,16 @@
     "syms": {
       "heat_blaster_burst_start": "0x01B03CC8",
       "EgoTgts_init": "0x01B04860",
-      "func_01B08BB0": "0x01B08BB0",
+      "EgoBgVal_init": "0x01B08BB0",
       "EgoBgVal_start_fade": "0x01B08CE0",
       "EgoBgVal_start_fade_with_threshold": "0x01B08DC0",
       "EgoListItm_unlink": "0x01B0DBA8",
-      "g_4f0": "0x01B004F0",
-      "g_4f4": "0x01B004F4",
-      "g_8c8": "0x01B008C8",
-      "g_8e8": "0x01B008E8",
-      "g_910": "0x01B00910",
-      "g_9d0": "0x01B009D0"
+      "g_effect_id": "0x01B004F0",
+      "g_caster_id": "0x01B004F4",
+      "g_scene_root": "0x01B008C8",
+      "g_effect_root": "0x01B008E8",
+      "g_bg_light": "0x01B00910",
+      "g_target_group": "0x01B009D0"
     }
   }
 ]

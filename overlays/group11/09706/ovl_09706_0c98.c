@@ -1,35 +1,35 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 #include "ovl_resident.h"
-extern int D_01B00400, D_01B003D8, D_01B00648, D_01B00424, D_01B00420, D_01B004E0, D_01B00530;
-extern void *D_01B00408, *g_PppCurrentHeapMgr, *g_pppPacketPtr;
+extern int g_motion_ready, g_flag0_started, g_title_draw_frame, g_draw_hook_id, g_effect_id, g_effect_frame, g_pad_held;
+extern void *g_ppp_packet_buf, *g_PppCurrentHeapMgr, *g_pppPacketPtr;
 extern void title_vram_swap_draw_cb(void *arg0, void *arg1);
-extern u8 D_01B00430[], g_pppScreenMatrix[], g_pppCameraMatrix[], D_01B00538[];
+extern u8 g_particle_heap_mgr[], g_pppScreenMatrix[], g_pppCameraMatrix[], g_tt_scene[];
 extern int TkGetControlerHist(int, int, int);
 extern int timed_effect_ring_end_quiet(void *);
 
 int title_update(void) {
-    if (D_01B00400 == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
-    { int *p530 = &D_01B00530; *p530 = TkGetControlerHist(0, 0, 0); }
-    g_PppCurrentHeapMgr = D_01B00430;
+    { int *p530 = &g_pad_held; *p530 = TkGetControlerHist(0, 0, 0); }
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B00408;
-    if (AtelGetEffectFlag(0) && D_01B003D8 == 0) {
-        D_01B00648 = 0;
-        D_01B00424 = op_func_before_wot_set(title_vram_swap_draw_cb, 0, 0, 0);
+    g_pppPacketPtr = g_ppp_packet_buf;
+    if (AtelGetEffectFlag(0) && g_flag0_started == 0) {
+        g_title_draw_frame = 0;
+        g_draw_hook_id = op_func_before_wot_set(title_vram_swap_draw_cb, 0, 0, 0);
         op_wot_triger(1);
-        D_01B003D8++;
+        g_flag0_started++;
     }
     if (AtelGetEffectFlag(1)) {
-        op_func_before_wot_free(D_01B00424);
+        op_func_before_wot_free(g_draw_hook_id);
         op_wot_triger(0);
-        timed_effect_ring_end_quiet(D_01B00538);
-        MsEffectTerminate(D_01B00420);
+        timed_effect_ring_end_quiet(g_tt_scene);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B004E0++;
+    g_effect_frame++;
     return 1;
 }

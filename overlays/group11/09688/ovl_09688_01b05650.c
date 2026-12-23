@@ -19,7 +19,7 @@ void reels_attack_throw_step_selected(EffectScript *a0)
     float v00[4];
     float v10[4];
     float v20[4];
-    Scene9688 *g = D_01B0DCA8;
+    Scene9688 *g = g_scene;
     BurstGroup *subC = &g->subC;
     SceneMotion *ent;
     s32 target;
@@ -85,7 +85,7 @@ void reels_attack_throw_step_selected(EffectScript *a0)
 
 void reels_attack_wait_done(EffectScript *a0)
 {
-    BurstGroup *subC = &D_01B0DCA8->subC;
+    BurstGroup *subC = &g_scene->subC;
     if (subC->count == subC->completed) {
         subC->done = 1;
         a0->state = EFFECT_SCRIPT_RUNNING;

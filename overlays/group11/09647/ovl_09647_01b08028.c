@@ -1,6 +1,6 @@
 #include "p6_overlay.h"
 
-extern EgoClass g_vt_8028; /* EgoLookAng */
+extern EgoClass g_ego_look_ang_class; /* EgoLookAng */
 
 typedef struct {
     EgoNode node;
@@ -52,5 +52,5 @@ void EgoLookAng_init(Arg8028 *a)
     o->b50 = 0;
     o->b51 = 0;
     o->w38 = 0;
-    a->obj->node.klass = &g_vt_8028;
+    a->obj->node.klass = &g_ego_look_ang_class;
 }

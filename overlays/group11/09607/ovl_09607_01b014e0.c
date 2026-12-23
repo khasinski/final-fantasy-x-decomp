@@ -3,35 +3,35 @@
 #include "model_particle_scene.h"
 #include "vu0.h"
 
-extern ParticleScene9607 *D_01B0BC98;
-extern u32 D_01B0BCA0;
-extern u32 D_01B010A4;
-extern EffectScript D_01B0BBB8;
-extern EffectScript D_01B0BC18;
-extern P8Motion D_01B0BC78;
+extern ParticleScene9607 *g_scene_work;
+extern u32 g_shape_packet_buf;
+extern u32 g_shape_packet_ptr;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern P8Motion g_caster_motion_seq;
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
-extern void func_01B020C8(void);
+extern void effect_camera_free_thunk(void);
 extern void effect_task_free(P8Task *);
 
 void dark_hellfire_script_task(P8Task *a0)
 {
-    ParticleScene9607 *s1 = D_01B0BC98;
+    ParticleScene9607 *s1 = g_scene_work;
     int s0;
 
     shape_draw_work_reset();
-    D_01B010A4 = D_01B0BCA0;
-    s0 = effect_script_run(&D_01B0BBB8);
-    effect_script_run(&D_01B0BC18);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    s0 = effect_script_run(&g_scene_script);
+    effect_script_run(&g_camera_script);
     if (s0 == 0) {
         RestoreParticleSource(s1);
-        effect_motion_seq_update(&D_01B0BC78);
+        effect_motion_seq_update(&g_caster_motion_seq);
         effect_camera_update_all();
     } else {
         s1->finished = 1;
-        func_01B020C8();
+        effect_camera_free_thunk();
         effect_task_free(a0);
     }
 }

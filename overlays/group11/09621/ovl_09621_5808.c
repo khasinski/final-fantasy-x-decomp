@@ -2,8 +2,8 @@
 #include "vector_ops.h"
 #include "vu0.h"
 
-extern float D_01B17E80;
-extern EgoCam *D_01B17EB8;
+extern float g_neg_zero;
+extern EgoCam *g_ego_cam;
 
 extern void op_et_tex_load_triger(int);
 extern void MsCameraSetScrDpt(int, float);
@@ -21,23 +21,23 @@ again:
     switch (w->state) {
     case 0:
         op_et_tex_load_triger(0);
-        ego_vec_init(&w->body, &D_01B00BD0);
+        ego_vec_init(&w->body, &g_precam_scene_root);
         ego_chr_get_pos(w->actor, &w->body.v);
         w->body.v.w = 1.0f;
-        ego_ivec_init(&w->bodyRotation, &D_01B00BD0);
+        ego_ivec_init(&w->bodyRotation, &g_precam_scene_root);
         w->bodyRotation.v.x = 0;
         w->bodyRotation.v.y = 0x10000;
         w->bodyRotation.v.z = 0;
-        ego_std_mat_init(&w->bodyFrame, &D_01B00BD0, &D_01B00970, &w->body, &w->bodyRotation, &D_01B00910);
-        ego_vec_init(&w->focus, &D_01B00BD0);
+        ego_std_mat_init(&w->bodyFrame, &g_precam_scene_root, &g_root_mat, &w->body, &w->bodyRotation, &D_01B00910);
+        ego_vec_init(&w->focus, &g_precam_scene_root);
         w->focus.v.w = 1.0f;
-        ego_ivec_init(&w->rotation, &D_01B00BD0);
-        ego_std_mat_init(&w->frame, &D_01B00BD0, &w->bodyFrame, &w->focus, &w->rotation, &D_01B00910);
+        ego_ivec_init(&w->rotation, &g_precam_scene_root);
+        ego_std_mat_init(&w->frame, &g_precam_scene_root, &w->bodyFrame, &w->focus, &w->rotation, &D_01B00910);
         w->frame.order = 4;
-        ego_rt_pos2_init(&w->eye, &D_01B00BD0, &w->bodyFrame);
-        ego_rt_pos2_init(&w->target, &D_01B00BD0, &w->frame);
-        ego_cam_init_no_pause(&w->camera, &D_01B00BD0, 600.0f);
-        D_01B17EB8 = &w->camera;
+        ego_rt_pos2_init(&w->eye, &g_precam_scene_root, &w->bodyFrame);
+        ego_rt_pos2_init(&w->target, &g_precam_scene_root, &w->frame);
+        ego_cam_init_no_pause(&w->camera, &g_precam_scene_root, 600.0f);
+        g_ego_cam = &w->camera;
         ego_cam_set_target_damp(&w->camera, 0.0f);
         ego_cam_set_eye_damp(&w->camera, 0.0f);
         ego_cam_set_eye_src(&w->camera, &w->eye.node);
@@ -45,7 +45,7 @@ again:
         w->state = 100;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 100:
-        w->focus.v.x = D_01B17E80;
+        w->focus.v.x = g_neg_zero;
         w->focus.v.y = -25.0f;
         w->focus.v.z = -12.0f;
         w->eye.translation[0] = w->focus.v.x;
@@ -60,12 +60,12 @@ again:
         w->target.translation[0] = 0.0f;
         w->target.translation[1] = 0.0f;
         w->target.translation[2] = w->base;
-        D_01B00C60.fade.currentColor[3] = 0.0f;
-        D_01B00C60.fade.targetColor[3] = 70.0f;
-        D_01B00C60.fade.currentScalar = 0.8f;
-        D_01B00C60.fade.targetScalar = 0.9f;
-        D_01B00C60.position = &w->eye.node;
-        ego_blur_start_fade(&D_01B00C60, 0, 0.1f, 1.0f);
+        g_screen_blur.fade.currentColor[3] = 0.0f;
+        g_screen_blur.fade.targetColor[3] = 70.0f;
+        g_screen_blur.fade.currentScalar = 0.8f;
+        g_screen_blur.fade.targetScalar = 0.9f;
+        g_screen_blur.position = &w->eye.node;
+        ego_blur_start_fade(&g_screen_blur, 0, 0.1f, 1.0f);
         w->timer = 29;
         w->state++;
         /* fallthrough */
@@ -80,9 +80,9 @@ again:
         }
         break;
     case 150:
-        D_01B00C60.fade.currentColor[3] = 0.0f;
-        D_01B00C60.fade.targetColor[3] = 0.0f;
-        ego_blur_start_fade(&D_01B00C60, 0, 1.0f, 1.0f);
+        g_screen_blur.fade.currentColor[3] = 0.0f;
+        g_screen_blur.fade.targetColor[3] = 0.0f;
+        ego_blur_start_fade(&g_screen_blur, 0, 1.0f, 1.0f);
         w->focus.v.x = -15.0f;
         w->focus.v.y = 25.7f;
         w->focus.v.z = -57.0f;
@@ -149,11 +149,11 @@ again:
     case 170:
         MsCameraSetScrDpt(w->camera.id, 300.0f);
         ego_cam_start_depth_ramp_apply(&w->camera, 300.0f, 0.0f, 0);
-        D_01B00C60.fade.currentColor[3] = 60.0f;
-        D_01B00C60.fade.targetColor[3] = 0.0f;
-        D_01B00C60.fade.currentScalar = 1.0f;
-        D_01B00C60.fade.targetScalar = 1.0f;
-        ego_blur_start_fade(&D_01B00C60, 0, 1.0f, 1.0f);
+        g_screen_blur.fade.currentColor[3] = 60.0f;
+        g_screen_blur.fade.targetColor[3] = 0.0f;
+        g_screen_blur.fade.currentScalar = 1.0f;
+        g_screen_blur.fade.targetScalar = 1.0f;
+        ego_blur_start_fade(&g_screen_blur, 0, 1.0f, 1.0f);
         sceVu0CopyVector(&w->focus.v, &D_01B00CF0);
         w->rotation.v.x = -0x2400;
         w->rotation.v.y = 0;
@@ -161,20 +161,20 @@ again:
         w->target.translation[0] = 50.0f;
         w->target.translation[1] = -50.0f;
         w->target.translation[2] = 500.0f;
-        ego_vec_init(&w->flarePosition, &D_01B00BD0);
-        ego_rt_pos2_visit(&w->target, D_01B00CE0 + 1);
+        ego_vec_init(&w->flarePosition, &g_precam_scene_root);
+        ego_rt_pos2_visit(&w->target, g_ego_visit_mark + 1);
         sceVu0CopyVector(&w->flarePosition.v, &w->target.node.v);
         w->flareScale.v.x = 1.0f;
         w->flareScale.v.y = 1.0f;
         w->flareScale.v.z = 1.0f;
         w->flareScale.v.w = 0.28f;
-        ego_vec_init(&w->flareScale, &D_01B00BD0);
+        ego_vec_init(&w->flareScale, &g_precam_scene_root);
         w->flareScale.v.x = 1.0f;
         w->flareScale.v.y = 1.0f;
         w->flareScale.v.z = 1.0f;
         w->flareScale.v.w = 0.28f;
-        ego_std_mat_init(&w->flareFrame, &D_01B00BD0, &D_01B00970, &w->flarePosition, &D_01B00940, &w->flareScale);
-        ego_part_init(&w->flare, &D_01B00BF0, &w->flareFrame, D_01B17EB4, &D_01B17E88, 3);
+        ego_std_mat_init(&w->flareFrame, &g_precam_scene_root, &g_root_mat, &w->flarePosition, &D_01B00940, &w->flareScale);
+        ego_part_init(&w->flare, &g_effect_root, &w->flareFrame, g_particle_cfg, &g_particle_heap_mgr, 3);
         w->timer = 50;
         w->state++;
         /* fallthrough */
@@ -228,7 +228,7 @@ again:
         w->speed = -3.0f;
         w->timer = 40;
         w->state++;
-        ego_se_init(&w->sound, &D_01B00BB0, &D_01B00970, &D_01B008E0, D_01B0070C, 2);
+        ego_se_init(&w->sound, &g_scene_root, &g_root_mat, &g_root_pos, g_tex_se_oef2, 2);
         w->sound.flags |= 6;
         ego_se_start(&w->sound, 0);
         /* fallthrough */
@@ -360,9 +360,9 @@ again:
         }
         break;
     case 600:
-        D_01B00C60.fade.currentColor[3] = 0.0f;
-        D_01B00C60.fade.targetColor[3] = 0.0f;
-        ego_blur_start_fade(&D_01B00C60, 0, 1.0f, 1.0f);
+        g_screen_blur.fade.currentColor[3] = 0.0f;
+        g_screen_blur.fade.targetColor[3] = 0.0f;
+        ego_blur_start_fade(&g_screen_blur, 0, 1.0f, 1.0f);
         w->focus.v.x = 0.0f;
         w->focus.v.y = -80.0f;
         w->focus.v.z = 0.0f;

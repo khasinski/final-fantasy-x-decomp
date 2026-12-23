@@ -6,6 +6,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
+#include "chr_packet.h"
 /* DEBT(TYPE): this caller reserves v0 for an unused result after setting the GS base. */
 
 
@@ -95,11 +96,6 @@ typedef struct {
     float x, y, z, w;
 } ShadowVec4;
 
-typedef struct {
-    u64 q0;
-    u64 q8;
-} ShadowTagA;
-
 ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float alpha, float y)
 {
     float center[4];
@@ -118,10 +114,10 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
         vp->z = g_ChrCircleSin[i] * r;
         vp->w = 1.0f;
     }
-    ((volatile u64 *)pkt)[0] = 0; /* DEBT(FAKE): keeps the overwritten packet store */
-    *(void *volatile *)&g_ChrShadowPacketHead = pkt;
-    ((volatile u64 *)pkt)[1] = 0x4444444444444E4EULL; /* DEBT(FAKE): keeps the packet store order */
-    ((volatile u64 *)pkt)[0] = 0x0126C00000008001ULL; /* DEBT(FAKE): keeps the overwritten packet store */
+    pkt->q.q0 = 0; /* DEBT(FAKE): the original clears the tag before publishing the packet. */
+    g_ChrShadowPacketHead = pkt;
+    pkt->q.q0 = 0x0126C00000008001ULL;
+    pkt->q.q8 = 0x4444444444444E4EULL;
     pkt++;
     pkt->w.w8 = 0;
     pkt->rgba.b = 0;
@@ -187,7 +183,7 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
 extern float g_ChrWorldToScreen[4][4];
 double dpmul(double, double);
 
-void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
+ShadowPkt *Ch_DrawSingleShadow(Chr *chr, void *unused, ShadowPkt *pkt)
 {
     struct {
         u8 pad00[0x10];
@@ -484,15 +480,6 @@ typedef struct {
     u32 gif;
 } TexDataHdr;
 
-typedef union {
-    struct {
-        u32 w0;
-        u32 w4;
-        u64 q8;
-    } s;
-    s16 h[8];
-} Pkt16;
-
 extern s32 g_ChrTexDynCursor;
 extern s32 g_ChrTexDynLimit;
 extern s32 g_ChrTexDynBase;
@@ -503,11 +490,8 @@ extern s32 g_ChrClutVramLimit;
 extern s32 g_ChrClutVramBase;
 extern s32 g_ChrClutPrevStart;
 extern s32 g_ChrClutPrevEnd;
-Pkt16 *Ch_PacketAppendFlush(Pkt16 *pkt);
-Pkt16 *Ch_TextureUploadPktWrite(Pkt16 *pkt, ChrTextureUpload *t);
-Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt);
 
-Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
+QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
 {
     ChrTextureUpload *t;
     s32 i;
@@ -561,9 +545,9 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
                 {
                     TexDataHdr *h = DISC_PTR(TexDataHdr, t->data - 0x8000);
                     h->vif1 = (u16)h->vif1 | 0x51000000;
-                    pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
-                    pkt->s.w4 = t->data - 0x20;
-                    pkt->s.q8 = 0;
+                    pkt->dma.tag = ((h->gif & 0x7FFF) + 2) | 0x30000000;
+                    pkt->dma.address = t->data - 0x20;
+                    pkt->dma.vif = 0;
                     pkt++;
                 }
             }
@@ -622,9 +606,9 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
                     {
                         TexDataHdr *h = DISC_PTR(TexDataHdr, t->data - 0x8000);
                         h->vif1 = (u16)h->vif1 | 0x51000000;
-                        pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
-                        pkt->s.w4 = t->data - 0x20;
-                        pkt->s.q8 = 0;
+                        pkt->dma.tag = ((h->gif & 0x7FFF) + 2) | 0x30000000;
+                        pkt->dma.address = t->data - 0x20;
+                        pkt->dma.vif = 0;
                         pkt++;
                     }
                 }
@@ -645,7 +629,7 @@ s8 Ch_TextureGetFixedUploaded(void)
     return g_ChrTexFixedUploaded;
 }
 
-Pkt16 *Ch_TextureUploadFixed(Chr *chr, Pkt16 *pkt)
+QwPkt *Ch_TextureUploadFixed(Chr *chr, QwPkt *pkt)
 {
     ChrTextureUpload *t;
     s32 i;
@@ -666,15 +650,15 @@ Pkt16 *Ch_TextureUploadFixed(Chr *chr, Pkt16 *pkt)
                 if (t->data != 0) {
                     TexDataHdr *h;
 
-                    pkt->s.w0 = 0x30000006;
-                    pkt->s.w4 = (u32)(uptr)t;
-                    pkt->s.q8 = 0;
+                    pkt->dma.tag = 0x30000006;
+                    pkt->dma.address = DISC_ADDR(t);
+                    pkt->dma.vif = 0;
                     pkt++;
                     h = DISC_PTR(TexDataHdr, t->data - 0x8000);
                     h->vif1 = (u16)h->vif1 | 0x51000000;
-                    pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
-                    pkt->s.w4 = t->data - 0x20;
-                    pkt->s.q8 = 0;
+                    pkt->dma.tag = ((h->gif & 0x7FFF) + 2) | 0x30000000;
+                    pkt->dma.address = t->data - 0x20;
+                    pkt->dma.vif = 0;
                     pkt++;
                 }
             }
@@ -858,8 +842,6 @@ s32 Ch_IsShadowHidden(Chr *);
 void Ch_TextureSetTex0(Chr *);
 void Sg_CreateVectorFromHV(float *, float, float);
 void sceVu0DropShadowMatrix(float *out, float *p, float x, float y, float z, int flag);
-struct QwPkt;
-struct QwPkt *Ch_CreateVu1Packet(ChrEnt *arg);
 
 void Ch_DrawSetPacketParams(Chr *chr)
 {
@@ -999,33 +981,12 @@ void Ch_DrawSetSituation(Chr *chr, s8 v)
     chr->drawSituation = v;
 }
 
-typedef union {
-    struct {
-        u64 nloop : 15;
-        u64 eop : 1;
-        u64 pad16 : 16;
-        u64 id : 14;
-        u64 pre : 1;
-        u64 prim : 11;
-        u64 flg : 2;
-        u64 nreg : 4;
-        u64 regs : 64;
-    } tag;
-    struct {
-        u64 q0;
-        u64 q8;
-    } q;
-    struct {
-        u32 w0, w4, w8, wC;
-    } w;
-} DmaQword;
-
 s32 Ch_IsShadowHidden(Chr *chr);
 
 void Ch_DrawShadow(s32 use_spad)
 {
-    DmaQword *base;
-    DmaQword *pkt;
+    ShadowPkt *base;
+    ShadowPkt *pkt;
     Chr *p;
     s32 qwc;
 
@@ -1063,7 +1024,7 @@ void Ch_DrawShadow(s32 use_spad)
                     continue;
                 }
                 if (mode == 1) {
-                    pkt = (DmaQword *)Ch_DrawSingleShadow(p, p->matrix120, pkt);
+                    pkt = Ch_DrawSingleShadow(p, p->matrix120, pkt);
                 }
             }
         }
@@ -1114,7 +1075,6 @@ void Apply_Envelope(Chr *chr);
 int Sg_ClothStep(Chr *chr);
 void Ch_PLightCalc(Chr *chr);
 void *Ch_DrawBuildSetupPacket(void *p);
-void *Ch_TextureSendSpecular(void *p);
 void qsort(void *base, s32 nmemb, s32 size, s32 (*compar)(Chr **, Chr **));
 
 void Ch_DrawMain(void)
@@ -1253,9 +1213,9 @@ void Ch_DrawMain(void)
 
             for (; p != 0; p = p->drawNext) {
                 pkt = Ch_EffectPacketAddRefTag(p, Sg_GetSpadPtr());
-                pkt = Ch_TextureUploadDynamic(p, (Pkt16 *)pkt);
+                pkt = Ch_TextureUploadDynamic(p, pkt);
                 if ((s32)((u64)p->flags.raw >> 39) & 1) {
-                    pkt = Ch_TextureUploadFixed(p, (Pkt16 *)pkt);
+                    pkt = Ch_TextureUploadFixed(p, pkt);
                 }
                 pkt = SendSpadToMFIFO(pkt);
                 func_0010F9E0(0);

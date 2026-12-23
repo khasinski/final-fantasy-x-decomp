@@ -11,13 +11,13 @@ typedef struct {
     Oef2Texture *texture;
 } ChrOvrInit;
 
-extern EgoClass D_01B0A770; /* EgoChrOvr */
+extern EgoClass g_ego_chr_ovr_class; /* EgoChrOvr */
 
 void EgoChrOvr_init(ChrOvrInit *arg)
 {
     EgoChrOvr *overlay = arg->overlay;
 
-    EgoAttachNode(&overlay->node, arg->parent, &D_01B0A770);
+    EgoAttachNode(&overlay->node, arg->parent, &g_ego_chr_ovr_class);
     sceVu0UnitMatrix(overlay->matrix);
     overlay->texture = arg->texture;
     overlay->flags = 2;

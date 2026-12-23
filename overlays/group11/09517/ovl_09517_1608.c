@@ -18,19 +18,19 @@ typedef struct {
     int w664;
 } Obj9517;
 
-extern u8 D_01B83780[];
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00608[];
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
 extern void effect_task_terminate_after_delay(P8Task *);
-extern P8PppMgr D_01B086E8;
-extern u8 *D_01B08728;
-extern u8 *D_01B0872C;
-extern EffectScript D_01B08730;
-extern P8Motion D_01B08790;
-extern int D_01B087A4;
-extern Obj9517 *D_01B087B0;
-extern u8 *D_01B087B4;
-extern u8 D_01B0DF20[];
+extern P8PppMgr g_particle_mgr;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern P8Motion g_caster_motion_seq;
+extern int g_caster_motion_seq_done;
+extern Obj9517 *g_scene_work;
+extern u8 *g_caster_mdc;
+extern u8 g_effect_oef2_data[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
@@ -53,19 +53,19 @@ void giga_graviton_cleanup(void);
 
 int giga_graviton_scene_init(void)
 {
-    u8 *base = D_01B83780;
+    u8 *base = g_work_mem;
     P8PppMgr *s0;
     P8Task *task;
 
-    D_01B08728 = base;
-    D_01B0872C = base + 0x40000;
-    D_01B087B4 = base + 0x140000;
-    D_01B087B0 = (Obj9517 *)(base + 0x1A0000);
-    s0 = &D_01B086E8;
-    s0->cfg = P8ParticleConfig(D_01B0DF20, 0);
-    particle_mgr_init(s0, D_01B00040, D_01B08728, 0x40000);
+    g_particle_heap_buf = base;
+    g_ppp_packet_buf = base + 0x40000;
+    g_caster_mdc = base + 0x140000;
+    g_scene_work = (Obj9517 *)(base + 0x1A0000);
+    s0 = &g_particle_mgr;
+    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(s0, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     giga_graviton_work_init();
-    effect_script_start(&D_01B08730, D_01B00608);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_build_target_mdc_vram_3c00();
     effect_set_map_color_mod(1);
 
@@ -73,7 +73,7 @@ int giga_graviton_scene_init(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    effect_light_mgr_init(D_01B087B0->sub390);
+    effect_light_mgr_init(g_scene_work->sub390);
 
     task = effect_task_alloc(giga_graviton_particles_task);
     task->group = 2;
@@ -84,9 +84,9 @@ int giga_graviton_scene_init(void)
 
 void giga_graviton_script_task(P8Task *a0)
 {
-    Obj9517 *s1 = D_01B087B0;
-    int s0 = effect_script_run(&D_01B08730);
-    int v1 = effect_motion_seq_update(&D_01B08790);
+    Obj9517 *s1 = g_scene_work;
+    int s0 = effect_script_run(&g_scene_script);
+    int v1 = effect_motion_seq_update(&g_caster_motion_seq);
 
     if (s0 == 1 && v1 == 1) {
         s1->w664 = 1;
@@ -97,9 +97,9 @@ void giga_graviton_script_task(P8Task *a0)
 
 void giga_graviton_particles_task(P8Task *a0)
 {
-    Obj9517 *s0 = D_01B087B0;
+    Obj9517 *s0 = g_scene_work;
 
-    if (particle_mgr_update(&D_01B086E8, D_01B0872C) == 1 && s0->w664 == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->w664 == 1) {
         a0->arg.value = 3;
         a0->top->fn = effect_task_terminate_after_delay;
     }
@@ -107,7 +107,7 @@ void giga_graviton_particles_task(P8Task *a0)
 
 void giga_graviton_work_init(void)
 {
-    Obj9517 *v0 = D_01B087B0;
+    Obj9517 *v0 = g_scene_work;
 
     v0->w658 = 200;
     v0->w664 = 0;
@@ -115,15 +115,15 @@ void giga_graviton_work_init(void)
     v0->w65C = 60;
     v0->w600 = 0;
     v0->w628 = 0;
-    D_01B087A4 = 1;
+    g_caster_motion_seq_done = 1;
     v0->w654 = 0;
     v0->w650 = 0;
 }
 
 void giga_graviton_cleanup(void)
 {
-    Obj9517 *s0 = D_01B087B0;
+    Obj9517 *s0 = g_scene_work;
 
-    effect_motion_seq_end(&D_01B08790, 0);
+    effect_motion_seq_end(&g_caster_motion_seq, 0);
     effect_light_mgr_restore(s0->sub390);
 }

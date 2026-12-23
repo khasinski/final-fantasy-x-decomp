@@ -17,7 +17,7 @@ extern void effect_caster_weapon_hide(void);
 void reels_elem_throw_selected_targets(void *a0)
 {
     float v00[4];
-    Scene9688 *g = D_01B0DCA8;
+    Scene9688 *g = g_scene;
     TrailGroup *subA = &g->subA;
     SceneMotion *ent = subA->entries;
     s32 count = g->cur_slot->count;
@@ -58,7 +58,7 @@ void reels_elem_throw_selected_targets(void *a0)
 
 void reels_elem_wait_done(EffectScript *a0)
 {
-    TrailGroup *subA = &D_01B0DCA8->subA;
+    TrailGroup *subA = &g_scene->subA;
     if (subA->count == subA->completed) {
         subA->done = 1;
         a0->state = EFFECT_SCRIPT_RUNNING;
@@ -67,9 +67,9 @@ void reels_elem_wait_done(EffectScript *a0)
 
 void reels_status_aura_start(void)
 {
-    Scene9688 *g = D_01B0DCA8;
+    Scene9688 *g = g_scene;
     P8PObj *it = &g->items[16];
-    particle_mgr_start(&D_01B0DBE0, it, 16, 0, 0, 0, 0.1f);
+    particle_mgr_start(&g_particle_mgr, it, 16, 0, 0, 0, 0.1f);
     copy_vec(g->items[16].trans.f, g->origin);
     it->rot.v.y = g->heading;
 }

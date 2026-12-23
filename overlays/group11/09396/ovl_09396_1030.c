@@ -8,8 +8,8 @@ typedef unsigned long u64;
 
 #include "../../types/SprQword.h"
 
-extern u8 *D_01B07B68;
-extern u8 *D_01B07B6C;
+extern u8 *g_scene_work;
+extern u8 *g_screen_capture_buf;
 extern u64 g_GsEnvInitPacket[];
 
 void mind_blast_calc_camera_front_pose(void *a0, float *a1);
@@ -29,7 +29,7 @@ void mind_blast_upload_capture_cb(u8 *a0)
     func_002DA610(0, 0);
     sceGsSetDefLoadImage(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
-    sceGsExecLoadImage(buf, D_01B07B6C);
+    sceGsExecLoadImage(buf, g_screen_capture_buf);
     func_002DA610(0, 0);
     ch = sceDmaGetChan(2);
 
@@ -49,7 +49,7 @@ void mind_blast_upload_capture_cb(u8 *a0)
 
 void mind_blast_white_fade_task(void *a0)
 {
-    u8 *w = D_01B07B68;
+    u8 *w = g_scene_work;
     DmaChannel *ch;
     SprQword *p;
     int a;

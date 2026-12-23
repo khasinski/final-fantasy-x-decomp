@@ -1,24 +1,24 @@
 #include "particle_runtime.h"
 
-extern HeapCfg *D_01B00800;
-extern HeapMgr D_01B00808;
-extern Slot80 D_01B00DC0[];
-extern int D_01B012C0;
-extern char D_01B04CD0[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_hand_splash_parts[];
+extern int g_effect_frame;
+extern char g_msg_s2_hand_splash_init[];
 
-extern int func_01B03970(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 int macalania_spring3_hand_splash_init(Slot80 *p)
 {
-    func_01B03970(D_01B04CD0, D_01B012C0);
-    if (p - D_01B00DC0 == 0) {
-        g_PppCurrentHeapMgr = &D_01B00808;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 8), 1);
+    effect_debug_log(g_msg_s2_hand_splash_init, g_effect_frame);
+    if (p - g_hand_splash_parts == 0) {
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 8), 1);
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.004638500046f;
         p->pose.scale[3] = 1.0f;
     } else {
-        g_PppCurrentHeapMgr = &D_01B00808;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 9), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 9), 1);
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.009277000092f;
         p->pose.scale[3] = 1.0f;
     }

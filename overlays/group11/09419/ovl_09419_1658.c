@@ -16,16 +16,16 @@ typedef struct {
     u8 pad84[0x3C];
 } PtObj_09419;
 
-extern char D_01B04028[];
+extern char g_msg_per_overflow[];
 
-extern int func_01B03408(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern PtObj_09419 *anim_particle_pool_alloc(void *, void *);
 
 PtObj_09419 *geosgano_escape_spawn_tidus_bubble(void *pool, void *tex, float *pos)
 {
     PtObj_09419 *p = anim_particle_pool_alloc(pool, tex);
     if (p == 0) {
-        func_01B03408(D_01B04028);
+        effect_debug_log(g_msg_per_overflow);
         return 0;
     }
     p->w34 = 32;
@@ -49,7 +49,7 @@ PtObj_09419 *geosgano_escape_spawn_tidus_burst_bubble(void *pool, void *tex, flo
 {
     PtObj_09419 *p = anim_particle_pool_alloc(pool, tex);
     if (p == 0) {
-        func_01B03408(D_01B04028);
+        effect_debug_log(g_msg_per_overflow);
         return 0;
     }
     p->w34 = 32;

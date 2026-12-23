@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 56,
     "syms": {
-      "D_01D01EE0": "0x01D01EE0"
+      "g_debris_particles": "0x01D01EE0"
     }
   },
   {
@@ -23,7 +23,7 @@
     "functions": 1,
     "discovered_code_bytes": 108,
     "syms": {
-      "D_01B01880": "0x01B01880"
+      "g_gs_env_restore_packet": "0x01B01880"
     },
     "container_layouts": [
       {
@@ -31,7 +31,7 @@
         "text_start": "0x01B004F8",
         "text_end": "0x01B00564",
         "syms": {
-          "D_01B01880": "0x01B01880"
+          "g_gs_env_restore_packet": "0x01B01880"
         }
       },
       {
@@ -39,7 +39,7 @@
         "text_start": "0x01B04108",
         "text_end": "0x01B04174",
         "syms": {
-          "D_01B01880": "0x01B05EB0"
+          "g_gs_env_restore_packet": "0x01B05EB0"
         }
       }
     ]
@@ -54,7 +54,7 @@
     "functions": 1,
     "discovered_code_bytes": 468,
     "syms": {
-      "D_01B01930": "0x01B01930",
+      "g_screen_blur_packet": "0x01B01930",
       "earthquake_restore_gs_env": "0x01B004F8"
     }
   },
@@ -68,7 +68,7 @@
     "functions": 1,
     "discovered_code_bytes": 60,
     "syms": {
-      "D_01D01EE0": "0x01D01EE0"
+      "g_debris_particles": "0x01D01EE0"
     }
   },
   {
@@ -92,13 +92,13 @@
     "functions": 1,
     "discovered_code_bytes": 304,
     "syms": {
-      "D_01B00450": "0x01B00450",
-      "D_01B00454": "0x01B00454",
-      "D_01B00458": "0x01B00458",
-      "D_01B01A30": "0x01B01A30",
-      "D_01D01C00": "0x01D01C00",
-      "D_01D01C04": "0x01D01C04",
-      "D_01D01C08": "0x01D01C08",
+      "g_cue_done": "0x01B00450",
+      "g_ready_sent": "0x01B00454",
+      "g_motion_ready": "0x01B00458",
+      "g_effect_id": "0x01B01A30",
+      "g_effect_frame": "0x01D01C00",
+      "g_caster_id": "0x01D01C04",
+      "g_caster_chr": "0x01D01C08",
       "earthquake_debris_emit": "0x01B00D80"
     }
   },
@@ -112,25 +112,25 @@
     "functions": 1,
     "discovered_code_bytes": 1960,
     "syms": {
-      "D_01B00458": "0x01B00458",
-      "D_01B01A30": "0x01B01A30",
-      "D_01B01A34": "0x01B01A34",
-      "D_01B01A38": "0x01B01A38",
-      "D_01B01A40": "0x01B01A40",
-      "D_01B01AC0": "0x01B01AC0",
-      "D_01B01B40": "0x01B01B40",
-      "D_01B01BC0": "0x01B01BC0",
-      "D_01C01C00": "0x01C01C00",
-      "D_01D01C00": "0x01D01C00",
-      "D_01D01C04": "0x01D01C04",
-      "D_01D01C0C": "0x01D01C0C",
-      "D_01D01C10": "0x01D01C10",
-      "D_01D01E10": "0x01D01E10",
-      "D_01D01E50": "0x01D01E50",
-      "D_01D01E90": "0x01D01E90",
-      "D_01D02EF0": "0x01D02EF0",
+      "g_motion_ready": "0x01B00458",
+      "g_effect_id": "0x01B01A30",
+      "g_sound_cue_0": "0x01B01A34",
+      "g_sound_cue_1": "0x01B01A38",
+      "g_center_part": "0x01B01A40",
+      "g_pos_x_part": "0x01B01AC0",
+      "g_neg_x_part": "0x01B01B40",
+      "g_particle_heap_mgr": "0x01B01BC0",
+      "g_ppp_packet_mem": "0x01C01C00",
+      "g_effect_frame": "0x01D01C00",
+      "g_caster_id": "0x01D01C04",
+      "g_target_count": "0x01D01C0C",
+      "g_targets": "0x01D01C10",
+      "g_caster_part_mtx": "0x01D01E10",
+      "g_pos_x_part_mtx": "0x01D01E50",
+      "g_neg_x_part_mtx": "0x01D01E90",
+      "g_particle_cfg_data": "0x01D02EF0",
       "earthquake_draw_screen_blur": "0x01B00568",
-      "func_01B00BA8": "0x01B00BA8"
+      "earthquake_debris_draw": "0x01B00BA8"
     }
   },
   {
@@ -143,7 +143,7 @@
     "functions": 1,
     "discovered_code_bytes": 384,
     "syms": {
-      "D_01D01EE0": "0x01D01EE0",
+      "g_debris_particles": "0x01D01EE0",
       "D_01D0E180": "0x01D0E180",
       "D_006A39B0": "0x006A39B0",
       "D_006A3A70": "0x006A3A70",
@@ -165,7 +165,7 @@
     "functions": 1,
     "discovered_code_bytes": 492,
     "syms": {
-      "D_01D01ED0": "0x01D01ED0",
+      "g_caster_yaw16": "0x01D01ED0",
       "D_01D01EE0": "0x01D01EE0",
       "earthquake_debris_alloc": "0x01B00B70",
       "earthquake_yaw_to_dir": "0x01B00D28"
@@ -181,26 +181,26 @@
     "discovered_code_bytes": 992,
     "functions": 1,
     "syms": {
-      "D_01B00040": "0x01B00040",
-      "D_01B01A30": "0x01B01A30",
-      "D_01B01A40": "0x01B01A40",
-      "D_01B01AC0": "0x01B01AC0",
-      "D_01B01B40": "0x01B01B40",
-      "D_01B01BC0": "0x01B01BC0",
-      "D_01B01BF0": "0x01B01BF0",
-      "D_01D01C00": "0x01D01C00",
-      "D_01D01C04": "0x01D01C04",
-      "D_01D01C08": "0x01D01C08",
-      "D_01D01C0C": "0x01D01C0C",
-      "D_01D01C10": "0x01D01C10",
-      "D_01D01DC0": "0x01D01DC0",
-      "D_01D01DD0": "0x01D01DD0",
-      "D_01D01E10": "0x01D01E10",
-      "D_01D01E50": "0x01D01E50",
-      "D_01D01E90": "0x01D01E90",
-      "D_01D01ED0": "0x01D01ED0",
-      "D_01D02EF0": "0x01D02EF0",
-      "D_01D0E790": "0x01D0E790",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_effect_id": "0x01B01A30",
+      "g_center_part": "0x01B01A40",
+      "g_pos_x_part": "0x01B01AC0",
+      "g_neg_x_part": "0x01B01B40",
+      "g_particle_heap_mgr": "0x01B01BC0",
+      "g_particle_heap_mem": "0x01B01BF0",
+      "g_effect_frame": "0x01D01C00",
+      "g_caster_id": "0x01D01C04",
+      "g_caster_chr": "0x01D01C08",
+      "g_target_count": "0x01D01C0C",
+      "g_targets": "0x01D01C10",
+      "g_caster_root_pos": "0x01D01DC0",
+      "g_caster_rot_mtx": "0x01D01DD0",
+      "g_caster_part_mtx": "0x01D01E10",
+      "g_pos_x_part_mtx": "0x01D01E50",
+      "g_neg_x_part_mtx": "0x01D01E90",
+      "g_caster_yaw16": "0x01D01ED0",
+      "g_particle_cfg_data": "0x01D02EF0",
+      "g_effect_oef2_data": "0x01D0E790",
       "opus_cue_oef2_tex_sound_shapes": "0x01B00468",
       "earthquake_debris_clear": "0x01B00B30"
     }

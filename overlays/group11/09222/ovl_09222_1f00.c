@@ -30,13 +30,13 @@ typedef struct {
     Work09222 *p04;
 } Arg8_09222_1f00;
 
-extern struct Oef2Hdr *D_01B00410;
-extern EgoIVec D_01B00880;
-extern u_long128 D_01B00A80;
-extern EgoVec D_01B00C70;
-extern EgoSe D_01B00E50;
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoIVec g_caster_ang;
+extern u_long128 g_target_pos_vec;
+extern EgoVec g_hit_effect_scale;
+extern EgoSe g_hit_se;
 
-extern void func_01B0C458(void *);
+extern void EgoOmd_detach_thunk(void *);
 
 static __inline__ void copy_vec(void *dst, u_long128 *src) {
     *(u_long128 *)dst = *src;
@@ -62,24 +62,24 @@ void seed_cannon_shot_task(Arg8_09222_1f00 *ctx)
         }
         /* fallthrough */
     case 1:
-        ego_vec_init(&w->u670, (EgoNode *)D_01B007F8);
-        copy_vec(&w->u670.v, &D_01B00A80);
+        ego_vec_init(&w->u670, (EgoNode *)g_scene_root);
+        copy_vec(&w->u670.v, &g_target_pos_vec);
 
-        ego_ivec_init(&w->u6A0, (EgoNode *)D_01B007F8);
-        w->u6A0.v.x = D_01B00880.v.x;
-        w->u6A0.v.y = D_01B00880.v.y + 0x8000;
-        w->u6A0.v.z = D_01B00880.v.z;
+        ego_ivec_init(&w->u6A0, (EgoNode *)g_scene_root);
+        w->u6A0.v.x = g_caster_ang.v.x;
+        w->u6A0.v.y = g_caster_ang.v.y + 0x8000;
+        w->u6A0.v.z = g_caster_ang.v.z;
 
-        ego_std_mat_init(&w->u6D0, (EgoNode *)D_01B007F8, (EgoStdMat *)D_01B005D0, &w->u670, &w->u6A0, &D_01B00C70);
-        ego_part_init(&w->u570, (EgoNode *)D_01B00818, &w->u6D0, (EgoPartRes *)D_01B0F6FC, (struct HeapMgr *)D_01B0F6D0, 0);
+        ego_std_mat_init(&w->u6D0, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &w->u670, &w->u6A0, &g_hit_effect_scale);
+        ego_part_init(&w->u570, (EgoNode *)g_effect_root, &w->u6D0, (EgoPartRes *)g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 0);
 
         sub[8] *= -0.2f;
         sub[10] *= -0.2f;
 
-        ego_se_init(&D_01B00E50, (EgoNode *)D_01B007F8, (EgoStdMat *)D_01B00B20, (EgoVec *)D_01B00540, D_01B00410, 1);
-        ego_se_start(&D_01B00E50, 0);
+        ego_se_init(&g_hit_se, (EgoNode *)g_scene_root, (EgoStdMat *)g_target_mat, (EgoVec *)g_root_pos, g_effect_oef2, 1);
+        ego_se_start(&g_hit_se, 0);
 
-        MsSetDamage(D_01B00418, -5, 0);
+        MsSetDamage(g_caster_id, -5, 0);
         w->s560 = 2;
         break;
     case 2:
@@ -87,7 +87,7 @@ void seed_cannon_shot_task(Arg8_09222_1f00 *ctx)
             w->u2EF -= 0x10;
             if (w->u2EF == 0) {
                 m60 = w->u2C8;
-                func_01B0C458(&m60);
+                EgoOmd_detach_thunk(&m60);
                 m64 = ctx->p00;
                 EgoListItm_unlink(&m64);
             }

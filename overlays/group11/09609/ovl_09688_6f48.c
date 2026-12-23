@@ -2,5 +2,5 @@
 
 
 void reels_attack_set_single_mode(void) {
-    D_01B0DCA8->subC.mode = 1;
+    g_scene->subC.mode = 1;
 }

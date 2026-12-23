@@ -1,16 +1,16 @@
 #include "p8_particle_setup.h"
 
 extern unsigned char g_ovl_buf[];
-extern unsigned char *g_ovl_ptr_49f0;
-extern unsigned char *g_ovl_ptr_49f4;
-extern unsigned char g_ovl_dat_0040[];
-extern PartCallback g_ovl_cb_cfg[];
-extern unsigned char g_ovl_dat_0578[];
+extern unsigned char *g_particle_heap_buf;
+extern unsigned char *g_ppp_packet_buf;
+extern unsigned char g_particle_prop_ops[];
+extern PartCallback g_droplet_part_callbacks[];
+extern unsigned char g_sound_cmds[];
 extern unsigned char effect_apply_damage_all[];
-extern float g_ovl_floor_y;
+extern float g_target_ground_y;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_objs[];
-extern unsigned char g_ovl_dat_9fc0[];
+extern P8PObj g_particles[];
+extern unsigned char g_effect_oef2_data[];
 
 extern void effect_poll_particles_and_terminate(P8Task *);
 extern void curse_droplet_floor_hit_cb(struct ScriptWork *, void *);
@@ -32,19 +32,19 @@ int curse_scene_init(void) {
     P8Task *t;
 
     p = g_ovl_buf;
-    g_ovl_ptr_49f0 = p;
-    g_ovl_ptr_49f4 = p + 0x40000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
     mgr = &g_ovl_mgr;
-    mgr->cfg = P8ParticleConfig(g_ovl_dat_9fc0, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_49f0, 0x40000);
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    obj = &g_ovl_objs[1];
+    obj = &g_particles[1];
     particle_mgr_start(mgr, obj, 1, 0, 40, effect_apply_damage_all, 0.07f);
     effect_target_get_pos(0, &obj->trans, 2);
     *(obj->rot.f + 1) = effect_target_get_yaw(0);
     obj->trans.f[1] += 6.0f;
     slot = p + 0x102800;
-    effect_sound_seq_init(slot, g_ovl_dat_9fc0, g_ovl_dat_0578);
+    effect_sound_seq_init(slot, g_effect_oef2_data, g_sound_cmds);
     obj->attachment = slot;
 
     obj--;
@@ -52,10 +52,10 @@ int curse_scene_init(void) {
     effect_target_get_pos(0, &obj->trans, 2);
     *(obj->rot.f + 1) = effect_target_get_yaw(0);
     obj->trans.f[1] += 6.0f;
-    g_ovl_cb_cfg[2] = curse_droplet_floor_hit_cb;
-    obj->partCallbacks = g_ovl_cb_cfg;
+    g_droplet_part_callbacks[2] = curse_droplet_floor_hit_cb;
+    obj->partCallbacks = g_droplet_part_callbacks;
 
-    g_ovl_floor_y = effect_target_get_ground_y(0);
+    g_target_ground_y = effect_target_get_ground_y(0);
     particle_obj_pool_init(p + 0x100000, 32);
     t = effect_task_alloc(effect_poll_particles_and_terminate);
     effect_task_enqueue(t);

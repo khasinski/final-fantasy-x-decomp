@@ -1,15 +1,15 @@
 #include "common.h"
 
-extern int D_01B0A7B4;
-extern int D_01B00350;
+extern int g_libra_window_state;
+extern int g_libra_window_closed;
 extern short TOBtlLibraGetState(void);
 
 int scan_poll_libra_window_close(void)
 {
     int r = TOBtlLibraGetState();
-    D_01B0A7B4 = r;
+    g_libra_window_state = r;
     if (r == 5) {
-        D_01B00350 = 1;
+        g_libra_window_closed = 1;
         return 0;
     }
     return 1;

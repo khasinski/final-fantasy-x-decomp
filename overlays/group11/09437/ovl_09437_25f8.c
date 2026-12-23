@@ -14,12 +14,12 @@ typedef struct {
     int w1F1C;
 } Work25F8;
 
-extern Work25F8 *D_01B0A5F0;
+extern Work25F8 *g_scene_work;
 extern void func_0029A848(Vec4 *);
 
 void blitz_ace_jump_back_pos(void)
 {
-    Work25F8 *w = D_01B0A5F0;
+    Work25F8 *w = g_scene_work;
     copy_vec(&w->v1BA0, &w->v1C10);
     w->v1BA0.y -= 40.0f;
     func_0029A848(&w->v1BA0);
@@ -27,5 +27,5 @@ void blitz_ace_jump_back_pos(void)
 
 int blitz_ace_has_no_partner(void)
 {
-    return D_01B0A5F0->w1F1C == -1;
+    return g_scene_work->w1F1C == -1;
 }

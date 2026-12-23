@@ -4,7 +4,7 @@
 #include "ffx/types.h"
 
 #include "ovl_resident.h"
-extern ShapeDrawParams D_01B00730;
+extern ShapeDrawParams g_shape_draw_work;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
@@ -73,7 +73,7 @@ void seeded_trail_draw_haze(SeededTrail *tr, EffectVec *basis, EffectVec *curPos
     haze.scissor = g_GsEnvInitPacket[10];
     haze.xyoffset = g_GsEnvInitPacket[8];
     haze.size.draw.flags = 0;
-    draw = &D_01B00730;
+    draw = &g_shape_draw_work;
     draw->matrix = mat0;
     draw->secondMatrix = 0;
 

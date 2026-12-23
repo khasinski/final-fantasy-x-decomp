@@ -299,8 +299,7 @@ void MenuConfig_CursorPrev(void)
     do {
         g_TkMenuConfigCursor--;
         if ((s8)g_TkMenuConfigCursor < 0) {
-            /* DEBT(CAST): this routine reads only the low byte of the word count. */
-            g_TkMenuConfigCursor = *(u8 *)&g_TkMenuConfigRows - 1;
+            g_TkMenuConfigCursor = g_TkMenuConfigRows - 1;
         }
     } while (g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor]->enabled != 1);
 }

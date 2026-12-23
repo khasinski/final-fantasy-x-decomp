@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
-extern void fn_ovl_9c40(void *);
+extern void EgoSe_start_thunk(void *);
 extern int fn_sys_1c5e90(void *, int, int);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoListItm_unlink(void *);
-extern u8 g_ovl_dat_990[];
-extern void *g_ovl_ptr_530;
-extern u8 g_ovl_dat_aa0[];
+extern u8 g_scene_ses[];
+extern void *g_caster_id;
+extern u8 g_bg_light[];
 
 typedef struct { void *a; void *b; float c; float d; } Msg5ef0;
 
@@ -18,21 +18,21 @@ void firaga_task(void **arg) {
     switch (*(u16 *)(ctx + 724)) {
     case 0:
         if (*(float *)(ctx + 720) >= 0.1f) {
-            m.a = g_ovl_dat_990;
+            m.a = g_scene_ses;
             m.b = 0;
-            fn_ovl_9c40(&m);
+            EgoSe_start_thunk(&m);
             *(u16 *)(ctx + 724) += 1;
         }
         break;
     case 1:
         if (*(float *)(ctx + 720) >= 0.8f) {
-            fn_sys_1c5e90(g_ovl_ptr_530, -5, 0);
+            fn_sys_1c5e90(g_caster_id, -5, 0);
             *(u16 *)(ctx + 724) += 1;
         }
         break;
     case 2:
         if (*(float *)(ctx + 720) >= 2.0f) {
-            u8 *p = g_ovl_dat_aa0;
+            u8 *p = g_bg_light;
             *(float *)(p + 108) = 1.0f;
             *(float *)(p + 104) = 1.0f;
             *(float *)(p + 100) = 1.0f;

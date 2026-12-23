@@ -12,72 +12,75 @@ typedef struct EgoNodeArg {
     int flag;
 } EgoNodeArg;
 
-extern int D_01B004E0;
-extern int D_01B004E4;
-extern float D_01B004E8;
-extern u8 D_01B004F0[];
-extern float D_01B00500[][4];
-extern EgoVec D_01B00600;
-extern EgoVec D_01B00630;
-extern EgoIVec D_01B00660;
-extern EgoStdMat D_01B00690;
-extern u8 D_01B007E0[];
-extern u8 D_01B00820[];
-extern u8 D_01B00860[];
+extern int g_caster_id;
+extern int g_target_count;
+extern float g_caster_ground_y;
+extern u8 g_target_ids[];
+extern float g_target_btl_pos[][4];
+extern EgoVec g_root_pos;
+extern EgoVec g_ego_unit_scale;
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern u8 g_ego_camera_mtx[];
+extern u8 g_ego_screen_mtx[];
+extern u8 g_ego_world_screen_mtx[];
 
-void func_01B07610(EgoNodeArg *arg);
-void func_01B07AE0(EgoNodeArg *arg);
-void func_01B08798(EgoStdMatInit *arg);
+void EgoVec_init(EgoNodeArg *arg);
+void EgoIVec_init(EgoNodeArg *arg);
+void EgoStdMat_init(EgoStdMatInit *arg);
 
 void ego_targets_update_btl_pos(void)
 {
     int i;
-    float *pos = D_01B00500[0];
+    float *pos = g_target_btl_pos[0];
 
-    for (i = 0; i < D_01B004E4; i++) {
-        MsGetChrBtlPos(D_01B004F0[i], pos);
+    for (i = 0; i < g_target_count; i++) {
+        MsGetChrBtlPos(g_target_ids[i], pos);
         pos[3] = 1.0f;
         pos += 4;
     }
 }
 
+static inline void init_root_transform(EgoStdMat *obj, EgoVec *pos, EgoIVec *rot, EgoVec *scale)
+{
+    EgoStdMatInit link;
+    link.obj = obj;
+    link.ringParent = 0;
+    link.parent = 0;
+    link.n0 = pos;
+    link.n1 = rot;
+    link.n2 = scale;
+    EgoStdMat_init(&link);
+}
+
 void ego_root_mat_init(void)
 {
     EgoNodeArg arg;
-    EgoStdMatInit link;
-    EgoStdMatInit *lp; /* DEBT(FAKE): fields 0x0C..0x14 are stored through a separate pointer register */
 
-    arg.node = &D_01B00600;
+    arg.node = &g_root_pos;
     arg.flag = 0;
-    func_01B07610(&arg);
-    D_01B00600.v.x = 0.0f;
-    D_01B00600.v.w = 1.0f;
-    D_01B00600.v.y = 0.0f;
-    D_01B00600.v.z = 0.0f;
+    EgoVec_init(&arg);
+    g_root_pos.v.x = 0.0f;
+    g_root_pos.v.w = 1.0f;
+    g_root_pos.v.y = 0.0f;
+    g_root_pos.v.z = 0.0f;
 
-    arg.node = &D_01B00660;
+    arg.node = &g_root_rot;
     arg.flag = 0;
-    func_01B07AE0(&arg);
-    D_01B00660.v.x = 0;
-    D_01B00660.v.y = 0;
-    D_01B00660.v.z = 0;
+    EgoIVec_init(&arg);
+    g_root_rot.v.x = 0;
+    g_root_rot.v.y = 0;
+    g_root_rot.v.z = 0;
 
-    arg.node = &D_01B00630;
+    arg.node = &g_ego_unit_scale;
     arg.flag = 0;
-    func_01B07610(&arg);
-    D_01B00630.v.x = 1.0f;
-    D_01B00630.v.y = 1.0f;
-    D_01B00630.v.z = 1.0f;
-    D_01B00630.v.w = 1.0f;
+    EgoVec_init(&arg);
+    g_ego_unit_scale.v.x = 1.0f;
+    g_ego_unit_scale.v.y = 1.0f;
+    g_ego_unit_scale.v.z = 1.0f;
+    g_ego_unit_scale.v.w = 1.0f;
 
-    lp = &link;
-    link.obj = &D_01B00690;
-    lp->n0 = &D_01B00600;
-    lp->n1 = &D_01B00660;
-    lp->n2 = &D_01B00630;
-    link.ringParent = 0;
-    link.parent = 0;
-    func_01B08798(lp);
+    init_root_transform(&g_root_mat, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
 }
 
 void ego_targets_init_battle(int id)
@@ -86,36 +89,36 @@ void ego_targets_init_battle(int id)
     u8 *list;
     int i;
 
-    D_01B004DC = id;
-    D_01B004E0 = MsGetEff2Chr(id);
-    list = MsGetTargetList(D_01B004DC, &D_01B004E4);
-    for (i = 0; i < D_01B004E4; i++) {
-        D_01B004F0[i] = list[i];
+    g_effect_id = id;
+    g_caster_id = MsGetEff2Chr(id);
+    list = MsGetTargetList(g_effect_id, &g_target_count);
+    for (i = 0; i < g_target_count; i++) {
+        g_target_ids[i] = list[i];
     }
     ego_targets_update_btl_pos();
-    MsGetChrBtlPos(D_01B004E0, pos);
-    D_01B004E8 = MsGetChrGround(D_01B004E0);
+    MsGetChrBtlPos(g_caster_id, pos);
+    g_caster_ground_y = MsGetChrGround(g_caster_id);
     ego_root_mat_init();
 }
 
 void ego_targets_init_simple(int id)
 {
-    D_01B004DC = id;
+    g_effect_id = id;
     ego_root_mat_init();
 }
 
 void ego_sync_camera_and_pause(void)
 {
-    MsCopyScreenMatrix(D_01B00820);
-    MsCopyCameraMatrix(D_01B007E0);
-    sceVu0MulMatrix(D_01B00860, D_01B00820, D_01B007E0);
-    sceVu0CopyMatrix(g_pppScreenMatrix, D_01B00820);
-    sceVu0CopyMatrix(g_pppCameraMatrix, D_01B007E0);
+    MsCopyScreenMatrix(g_ego_screen_mtx);
+    MsCopyCameraMatrix(g_ego_camera_mtx);
+    sceVu0MulMatrix(g_ego_world_screen_mtx, g_ego_screen_mtx, g_ego_camera_mtx);
+    sceVu0CopyMatrix(g_pppScreenMatrix, g_ego_screen_mtx);
+    sceVu0CopyMatrix(g_pppCameraMatrix, g_ego_camera_mtx);
     if (Sg_GetCurExecFrames() == 0) {
         g_pppUpdatePaused = 1;
-        D_01B00040 = 1;
+        g_update_paused = 1;
     } else {
         g_pppUpdatePaused = 0;
-        D_01B00040 = 0;
+        g_update_paused = 0;
     }
 }

@@ -2,18 +2,18 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern u32 D_01B00850[];
-extern u8 D_01B01300[];
+extern u32 g_damage_motion_kinds[];
+extern u8 g_screen_shake[];
 
 extern void EgoNdPart_free(void *);
-extern void func_01B0D400(void *);
+extern void EgoNdPart_stop_thunk(void *);
 extern void EgoShake_start(void *);
-extern void func_01B0A210(void *);
-extern void func_01B0A118(void *);
-extern void func_01B0A690(void *);
-extern void func_01B0A5E8(void *);
-extern void func_01B0B348(void *);
-extern void func_01B0B2A0(void *);
+extern void EgoVec_detach_thunk(void *);
+extern void EgoVec_free(void *);
+extern void EgoIVec_detach_thunk(void *);
+extern void EgoIVec_free_thunk(void *);
+extern void EgoStdMat_detach_thunk(void *);
+extern void EgoStdMat_free_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
 typedef struct {
@@ -77,18 +77,18 @@ loop:
             sp20 = s + 0x380;
             EgoNdPart_free(&sp20);
             sp24 = s + 0x380;
-            func_01B0D400(&sp24);
+            EgoNdPart_stop_thunk(&sp24);
 
             u.p6.f0 = s + 0x380;
-            u.p6.f4 = D_01B00C58;
+            u.p6.f4 = g_effect_root;
             u.p6.f8 = s + 0xE0;
-            u.p6.fC = D_01B0F77C;
-            u.p6.f10 = D_01B0F750;
+            u.p6.fC = g_particle_cfg;
+            u.p6.f10 = g_particle_heap_mgr;
             u.p6.f14 = (void *)3;
             func_01B0D3B0(&u.p6);
 
             f = *(float *)(s + 0x488);
-            u.p7.f0 = D_01B01300;
+            u.p7.f0 = g_screen_shake;
             u.p7.f4 = 1.0f;
             u.p7.f8 = f * 4.0f + 2.0f;
             u.p7.fC = 0.2f;
@@ -102,7 +102,7 @@ loop:
                 if ((rnd >> i) & 1) {
                     u8 *tgt = (*(u8 ***)(s + 0x480))[i];
                     s32 r2 = MsRnd();
-                    MsDamageSetMotion(*(s32 *)(tgt + 0x54), D_01B00850[r2 & 1], 1);
+                    MsDamageSetMotion(*(s32 *)(tgt + 0x54), g_damage_motion_kinds[r2 & 1], 1);
                 }
             }
             *(s32 *)(s + 0x4AC) = 10000;
@@ -112,34 +112,34 @@ loop:
     case 10000:
         if (*(u32 *)(s + 0x468) & 4) {
             sp28 = s + 0x20;
-            func_01B0A210(&sp28);
+            EgoVec_detach_thunk(&sp28);
             sp2C = s + 0x20;
-            func_01B0A118(&sp2C);
+            EgoVec_free(&sp2C);
 
             sp30 = s + 0x50;
-            func_01B0A210(&sp30);
+            EgoVec_detach_thunk(&sp30);
             sp34 = s + 0x50;
-            func_01B0A118(&sp34);
+            EgoVec_free(&sp34);
 
             sp38 = s + 0xB0;
-            func_01B0A690(&sp38);
+            EgoIVec_detach_thunk(&sp38);
             sp3C = s + 0xB0;
-            func_01B0A5E8(&sp3C);
+            EgoIVec_free_thunk(&sp3C);
 
             sp40 = s + 0x80;
-            func_01B0A210(&sp40);
+            EgoVec_detach_thunk(&sp40);
             sp44 = s + 0x80;
-            func_01B0A118(&sp44);
+            EgoVec_free(&sp44);
 
             sp48 = s + 0xE0;
-            func_01B0B348(&sp48);
+            EgoStdMat_detach_thunk(&sp48);
             sp4C = s + 0xE0;
-            func_01B0B2A0(&sp4C);
+            EgoStdMat_free_thunk(&sp4C);
 
             sp50 = s + 0x230;
-            func_01B0B348(&sp50);
+            EgoStdMat_detach_thunk(&sp50);
             sp54 = s + 0x230;
-            func_01B0B2A0(&sp54);
+            EgoStdMat_free_thunk(&sp54);
 
             *(s32 *)(s + 0x4AC) = 20000;
             sp58 = arg->f0;

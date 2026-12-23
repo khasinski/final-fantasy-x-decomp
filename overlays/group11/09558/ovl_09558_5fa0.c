@@ -86,7 +86,7 @@ void EgoChrOvr_visit(EgoIter *visit)
                 pkt.positions = 0;
                 pkt.normals = 0;
                 pkt.x40 = 0;
-                sceVu0MulMatrix(matrix, D_01B00B40, draw->transform->mA0);
+                sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, draw->transform->mA0);
 
                 pkt.lightColors = colors;
                 pkt.lightPositions = positions;
@@ -95,8 +95,8 @@ void EgoChrOvr_visit(EgoIter *visit)
                 pkt.localMatrix = matrix;
                 pkt.baseLevel = draw->baseLevel;
                 pkt.lightLevel = draw->lightLevel;
-                pkt.packet = D_01B00048;
-                D_01B00048 = op1_mdc_draw(draw->model, (OpMdDrawReq *)&pkt, draw->transform->mA0, 0, 0);
+                pkt.packet = g_ego_packet_ptr;
+                g_ego_packet_ptr = op1_mdc_draw(draw->model, (OpMdDrawReq *)&pkt, draw->transform->mA0, 0, 0);
             }
             if (draw->flags & RESTORE_CHARACTER) {
                 ego_node_detach(&draw->node);

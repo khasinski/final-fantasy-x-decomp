@@ -19,16 +19,16 @@ void rcef_kick_par_fade_in_task(W3Task *t)
     o->rgba[0] = 1.0f;
     o->rgba[1] = 1.0f;
     o->rgba[3] = 0.0f;
-    o->rgba_vel[3] = 1.0f / (float)(D_01B01AB8 / 4);
+    o->rgba_vel[3] = 1.0f / (float)(g_breath_travel_frames / 4);
     rcefMainKickPar(&D_00313CB0, o, 0, 3);
     rcefTaskSetSeq(t, rcef_kick_par_fade_out_task);
-    rcefTaskWait(t, D_01B01AB8 / 4);
+    rcefTaskWait(t, g_breath_travel_frames / 4);
 }
 
 void rcef_kick_par_fade_out_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    int dur = D_01B01AB8 - (D_01B01AB8 / 4);
+    int dur = g_breath_travel_frames - (g_breath_travel_frames / 4);
 
     o->rgba_vel[3] = -1.0f / (float)dur;
     rcefTaskSetSeq(t, aqua_breath_task_end_seq);
@@ -68,7 +68,7 @@ void rcef_spark_child_spawn_task(W3Task *t)
     o->scale[1] = sc;
     o->scale[2] = sc;
     o->scale[3] = 0.0f;
-    o->rgba[3] = D_01B01AC0;
+    o->rgba[3] = g_breath_alpha;
     o->rgba_vel[0] = 0.0f;
     o->rgba_vel[1] = 0.0f;
     o->rgba_vel[2] = 0.0f;

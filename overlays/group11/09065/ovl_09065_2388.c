@@ -4,7 +4,7 @@
 #include "p4_overlay.h"
 #include "particle_bindings.h"
 
-extern PartPointers D_01B006A0;
+extern PartPointers g_part_pointers;
 
 /* Slots filled by func_01B01118 for this effect. */
 enum {
@@ -34,7 +34,7 @@ u16 *opus_cmd_bound_part(P4Thread *th, u16 *pc)
     p1 = (float *)((u8 *)prm + o1);
     p2 = (float *)((u8 *)prm + o2);
     p3 = (float *)((u8 *)prm + o3);
-    owner = D_01B006A0.owner;
+    owner = g_part_pointers.owner;
 
     switch (th->h21A & 0xF000) {
     case 0x0000:
@@ -50,7 +50,7 @@ u16 *opus_cmd_bound_part(P4Thread *th, u16 *pc)
         op_unit_m_scale2(th->mtx, owner->pose.scale);
         pc += 1;
         op_rt_m_zxy(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
-        pos = D_01B006A0.data[SHARD_POSITION];
+        pos = g_part_pointers.data[SHARD_POSITION];
         th->pos[0] = pos[0];
         th->pos[1] = pos[1];
         th->pos[2] = pos[2];
@@ -64,7 +64,7 @@ u16 *opus_cmd_bound_part(P4Thread *th, u16 *pc)
         register const s32 *tex __asm__("$2");
         op_unit_m(th->mtx);
         op_rt_m_zxy(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
-        tex = D_01B006A0.data[SHARD_PACKED_COMPONENTS];
+        tex = g_part_pointers.data[SHARD_PACKED_COMPONENTS];
         if (o1 != 0) {
             *p1 = (float)((tex[0] >> 4) & 0xFFF);
         }
@@ -79,7 +79,7 @@ u16 *opus_cmd_bound_part(P4Thread *th, u16 *pc)
     }
     case 0x3000:
     {
-        const float *scale = D_01B006A0.data[SHARD_SCALE];
+        const float *scale = g_part_pointers.data[SHARD_SCALE];
         pc += 2;
         *p1 = owner->pose.scale[0] * (*scale) * 2097152.0f;
         break;

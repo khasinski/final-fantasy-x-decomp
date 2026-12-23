@@ -1,13 +1,13 @@
 #include "effect_script.h"
 
-extern EffectScriptOpcode D_01B00FB0[];
+extern EffectScriptOpcode g_effect_script_opcode_handlers[];
 
 s32 effect_script_run(EffectScript *vm)
 {
     EffectScriptWord *pc = vm->pc;
 
     while (vm->state == EFFECT_SCRIPT_RUNNING) {
-        pc = D_01B00FB0[pc->opcode](vm, pc);
+        pc = g_effect_script_opcode_handlers[pc->opcode](vm, pc);
     }
     vm->pc = pc;
 

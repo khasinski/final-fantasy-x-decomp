@@ -1,13 +1,13 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern u8 *D_01B102F0;
+extern u8 *g_scene;
 
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void zanmato_fade_in(void)
 {
-    u8 *s0 = D_01B102F0;
+    u8 *s0 = g_scene;
 
     Sg_SetFocus(0, 0x8000);
     Sg_SetFocus(1, 0x10000);

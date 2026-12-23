@@ -12,12 +12,12 @@ typedef struct Part30_09525_2770 {
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
-extern u16 D_01B00568;
-extern u16 D_01B0056C;
-extern u8 D_01B0056E;
+extern u16 g_debug_pad_held;
+extern u16 g_debug_pad_trig;
+extern u8 g_debug_move_mode;
 extern int D_01B00574;
-extern Part30_09525_2770 D_01B00660[128];
-extern char D_01B046E0[];
+extern Part30_09525_2770 g_debris_particles[128];
+extern char g_msg_vec4_entry[];
 extern char D_01B04708[];
 extern char D_01B04720[];
 extern u_long128 D_01B06340;
@@ -55,7 +55,7 @@ void debug_print_vec4_array(float (*m)[4], int n)
     int i;
 
     for (i = 0; i < n; i++, m++) {
-        printf(D_01B046E0, (*m)[0], (*m)[1], (*m)[2], (*m)[3], i);
+        printf(g_msg_vec4_entry, (*m)[0], (*m)[1], (*m)[2], (*m)[3], i);
     }
 }
 
@@ -80,10 +80,10 @@ void debug_spline_init_linear(float *a0, float (*pts)[4], int n,
 #define SHARED_S1 D_01B00574
 #define SHARED_S2 D_01B06340
 #define SHARED_S3 effect_debug_pad_transform_ctrl
-#define SHARED_S4 D_01B00568
-#define SHARED_S5 D_01B0056C
+#define SHARED_S4 g_debug_pad_held
+#define SHARED_S5 g_debug_pad_trig
 #define SHARED_S6 debug_print_vec4_array
-#define SHARED_S7 D_01B0056E
+#define SHARED_S7 g_debug_move_mode
 #define SHARED_S8 D_01B04708
 #define SHARED_S9 debug_draw_axis_cross
 #define SHARED_S10 D_01B04720
@@ -105,13 +105,13 @@ void salvage_sin_debris_clear(void)
     int i;
 
     for (i = 127; i >= 0; i--) {
-        D_01B00660[i].h28 = 0;
+        g_debris_particles[i].h28 = 0;
     }
 }
 
 Part30_09525_2770 *salvage_sin_particle_alloc(void)
 {
-    Part30_09525_2770 *p = D_01B00660;
+    Part30_09525_2770 *p = g_debris_particles;
     int i;
 
     for (i = 127; i != -1; i--, p++) {

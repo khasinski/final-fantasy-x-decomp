@@ -14,10 +14,10 @@ typedef struct {
     void *pC8;
 } StateB48_09630_3890;
 
-extern StateB48_09630_3890 D_01B00B48;
-extern P8PppMgr D_01B0BF48;
-extern u8 D_01B0C050[];
-extern MeshEffect09630 *D_01B0C0B0;
+extern StateB48_09630_3890 g_targets;
+extern P8PppMgr g_particle_mgr;
+extern u8 g_caster_motion_seq[];
+extern MeshEffect09630 *g_scene_work;
 
 
 extern void shiva_summon_capture_prop_mdc(void);
@@ -41,7 +41,7 @@ extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void shiva_summon_camera_init(void)
 {
-    MeshEffect09630 *w = D_01B0C0B0;
+    MeshEffect09630 *w = g_scene_work;
     EffectCamera *o;
 
     effect_camera_init(0);
@@ -59,7 +59,7 @@ void dark_shiva_summon_scene_cleanup(void)
     effect_chr_dispose_with_mgrp(0x3011);
     effect_chr_dispose_with_mgrp(0x3013);
     effect_target_set_org_mtx(-1, 0);
-    effect_motion_seq_end(D_01B0C050, 0);
+    effect_motion_seq_end(g_caster_motion_seq, 0);
     effect_target_set_visible(-1, 1);
     effect_target_set_calc_norm(-1, 0);
     effect_target_set_effect_level(-1, 1);
@@ -68,7 +68,7 @@ void dark_shiva_summon_scene_cleanup(void)
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     Sg_Blur(0);
-    particle_mgr_free_all(&D_01B0BF48);
+    particle_mgr_free_all(&g_particle_mgr);
     effect_camera_free();
     MsEffectCameraEnd(0);
 }
@@ -81,7 +81,7 @@ void shiva_summon_load_props(void)
 
 void shiva_summon_alloc_props(void)
 {
-    StateB48_09630_3890 *s = &D_01B00B48;
+    StateB48_09630_3890 *s = &g_targets;
     void *h;
 
     h = effect_chr_alloc_with_mgrp(0x3011);
@@ -100,7 +100,7 @@ void shiva_summon_alloc_props(void)
 
 void shiva_summon_fade_blur_in(void)
 {
-    MeshEffect09630 *w = D_01B0C0B0;
+    MeshEffect09630 *w = g_scene_work;
     BlurTrack *p;
 
     effect_screen_fade_gray_start(&w->fades[0], 0x1E, 0, 1.0f, 0.5f);

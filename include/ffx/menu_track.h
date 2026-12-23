@@ -188,7 +188,7 @@ void TOSetMessageWindowMode(s32 v);
 
 extern char g_TONumberQueueFmt[];
 
-void TOMkpPlainDrawRegs(void);
+int TOMkpPlainDrawRegs(void); /* no return value */
 
 void MsGetChrTargetPos(int id, s32 *x, s32 *y);
 void TOMkpSetEnvWindowSheet(void);

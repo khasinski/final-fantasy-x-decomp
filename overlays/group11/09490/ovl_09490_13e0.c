@@ -4,7 +4,7 @@
 
 #include "ovl_resident.h"
 extern u32 D_00307F2C;
-extern Oef2Hdr D_01B10AB0;
+extern Oef2Hdr g_effect_oef2_data;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
@@ -18,7 +18,7 @@ void reels_elem_spawn_fire_particles(float *pos) {
         return;
     }
 
-    tex = op_oef2_a_get(&D_01B10AB0, 9, 0);
+    tex = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
     shape_player_init(&p->animation, tex);
     p->pos[0] = pos[0] + op_random(2.0f);
     p->pos[1] = pos[1];
@@ -40,7 +40,7 @@ void reels_elem_spawn_fire_particles(float *pos) {
     if ((D_00307F2C & 3) == 0) {
         p = animated_particle_pool_alloc();
         if (p != 0) {
-            tex = *particle_mgr_get_shape_anim(&D_01B0B2D0, 8);
+            tex = *particle_mgr_get_shape_anim(&g_particle_mgr, 8);
             shape_player_init(&p->animation, tex);
             p->pos[0] = pos[0] + op_random(2.0f);
             p->pos[1] = pos[1];

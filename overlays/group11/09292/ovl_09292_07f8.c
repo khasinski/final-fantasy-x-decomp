@@ -2,16 +2,16 @@
 #include "p8_particle_setup.h"
 
 extern u8 g_ovl_buf[];
-extern u8 *g_ovl_ptr_5150;
-extern u8 *g_ovl_ptr_5154;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_items[3];
-extern P8PObj g_ovl_item3;
-extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_a5f0[];
-extern u8 g_ovl_dat_0388[];
-extern P8Motion g_ovl_dat_4c28;
-extern const P8MotCmd g_ovl_dat_03b0[];
+extern P8PObj g_caster_particles[3];
+extern P8PObj g_final_particle;
+extern u8 g_particle_prop_ops[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_caster_sound_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern const P8MotCmd g_caster_motion_cmds[];
 extern void effect_script_particles_poll(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -30,14 +30,14 @@ int transform_scene_init(void) {
     int *p2;
     P8PppMgr *mgr = &g_ovl_mgr;
 
-    g_ovl_ptr_5154 = base + 0x40000;
-    g_ovl_ptr_5150 = base;
-    mgr->cfg = P8ParticleConfig(g_ovl_dat_a5f0, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5150, 0x40000);
+    g_ppp_packet_buf = base + 0x40000;
+    g_particle_heap_buf = base;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     delay = 10;
     {
-        P8PObj *it0 = g_ovl_items;
+        P8PObj *it0 = g_caster_particles;
         /* DEBT(CAST): Advance the translation pointer so EE GCC uses a -12 displacement for yaw. */
         u8 *pd0 = (u8 *)&it0->trans;
         for (i = 0; i < 3; i++) {
@@ -53,15 +53,15 @@ int transform_scene_init(void) {
         }
     }
 
-    particle_mgr_start(mgr, &g_ovl_item3, 1, 95, 0, 0, 0.5f);
-    effect_target_get_pos(-1, g_ovl_item3.trans.f, 0);
-    g_ovl_item3.rot.v.y = effect_target_get_yaw(-1);
+    particle_mgr_start(mgr, &g_final_particle, 1, 95, 0, 0, 0.5f);
+    effect_target_get_pos(-1, g_final_particle.trans.f, 0);
+    g_final_particle.rot.v.y = effect_target_get_yaw(-1);
 
     p2 = (int *)(base + 0x140000);
-    effect_sound_follower_start(p2, g_ovl_dat_a5f0, g_ovl_dat_0388, 1);
+    effect_sound_follower_start(p2, g_effect_oef2_data, g_caster_sound_cmds, 1);
     p2[21] = -1;
 
-    effect_motion_seq_init(-1, &g_ovl_dat_4c28, g_ovl_dat_03b0);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

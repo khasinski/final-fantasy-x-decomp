@@ -20,9 +20,9 @@ typedef struct {
 } SceneWork_09439;
 typedef SceneWork_09439 SceneWork;
 
-extern SceneWork_09439 *D_01B081A0;
-extern P8PppMgr D_01B080D8;
-extern u8 *D_01B0811C;
+extern SceneWork_09439 *g_scene_work;
+extern P8PppMgr g_particle_mgr;
+extern u8 *g_ppp_packet_buf;
 
 void dragon_fang_script_task(P8Task *);
 void dragon_fang_particle_task(P8Task *);

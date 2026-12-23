@@ -15,14 +15,29 @@ static __inline__ void copyPathPoint(Vec dst, const Vec src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-/* Subtract the start point from the endpoint using VU0 XYZ lanes. */
-#define VECTOR_DELTA(out, start, end) \
-    OVL_SUB_XYZ(out, end, start)
-
-static __inline__ void addStart(float *out, float *start)
+static __inline__ void vec_sub(float *out, float *a, float *b)
 {
-    VU0_ADD_XYZ_INPLACE(out, start);
+    OVL_SUB_XYZ(out, a, b);
 }
+
+static __inline__ void vec_scale(float *v, float scale)
+{
+    OVL_SCALE_XYZ_INPLACE(v, scale);
+}
+
+static __inline__ void vec_add(float *out, float *a, float *b)
+{
+    VU0_ADD_XYZ(out, a, b);
+}
+
+/* out = start + (end - start) * t. A macro, because an inline function would copy each address into
+ * a variable of its own. The names of the four helpers are guessed. */
+#define path_lerp(out, start, end, t) \
+    { \
+        vec_sub(out, end, start); \
+        vec_scale(out, t); \
+        vec_add(out, out, start); \
+    }
 
 typedef struct {
     Vec control[5];
@@ -57,19 +72,20 @@ typedef struct {
     int ready;
 } EffectWork;
 
-typedef union { Vec f; u32 w[4]; } ScratchVector;
-
-typedef struct { ScratchVector point, offset, rotation; } PathFrame;
-
 typedef struct {
     u8 pad00[0x14];
     CurvedPath *work;
 } PathTask;
 
-extern EffectWork *D_01B0A2C0;
-extern P8PppMgr D_01B0A1F8;
+extern EffectWork *g_scene_work;
+extern P8PppMgr g_particle_mgr;
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_screen_fade_gray_start(P8EffectTrack *, float, float, int, int);
 void banishing_blade_path_task(PathTask *);
+extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
+extern void vec3_add_rotated_offset(void *, void *, void *), effect_target_get_pos(int, void *, int);
+extern void animated_trail_init(void *, void *, void *);
+extern PathTask *effect_task_alloc(void (*)(PathTask *));
+extern void effect_task_enqueue(PathTask *);
 
 #endif

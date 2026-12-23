@@ -58,8 +58,8 @@ typedef struct Ovl09194Call {
 } Ovl09194Call;
 
 void *memcpy(void *, const void *, u32);
-extern void (*D_01B04AF0[])(void *, void *);
-void func_01B12198(Ovl09194Arg *);
+extern void (*g_ego_rot_mtx_funcs[])(void *, void *);
+void EgoMat_visit(Ovl09194Arg *);
 void ego_vec3_add(void *, void *, void *);
 void sceVu0MulVector(void *, void *, void *);
 
@@ -69,7 +69,7 @@ void EgoChrMat_visit(register Ovl09194Arg *arg)
     Ovl09194Node *parent = node->v120.s.parent;
     float vec[4] __attribute__((aligned(16)));
 
-    func_01B12198(arg);
+    EgoMat_visit(arg);
     if ((u8)(arg->b4 & 1) == 0) {
         return;
     }
@@ -97,7 +97,7 @@ void EgoChrMat_visit(register Ovl09194Arg *arg)
         c.b5 = arg->b5;
         c.obj->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c);
     }
-        D_01B04AF0[node->b14C](node->f60, &node->f148->v20);
+        g_ego_rot_mtx_funcs[node->b14C](node->f60, &node->f148->v20);
         sceVu0ScaleVector(vec, &node->f144->v20, node->f144->v20.s.w * 0.001f);
         sceVu0ScaleVector(node->f20, node->f60, vec[0]);
         sceVu0ScaleVector(node->f30, node->f70, vec[1]);

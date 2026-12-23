@@ -3,30 +3,30 @@
  */
 #include "particle_runtime.h"
 
-extern int D_01B005F8;
-extern HeapCfg *D_01B00608;
-extern HeapMgr D_01B00610;
-extern Slot80 D_01B00640;
-extern char D_01B01190[];
+extern int g_effect_frame;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_elec_part;
+extern char g_msg_s1_elec_init[];
 
-extern int func_01B00E20(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 int celestial_sphere_part0_start(void)
 {
-    func_01B00E20(D_01B01190, D_01B005F8);
-    g_PppCurrentHeapMgr = &D_01B00610;
-    _pppStartPart(&D_01B00640, 0x1000, PARTICLE_PART(D_01B00608->parts, 0), 1);
-    D_01B00640.pose.position.x = 0.0f;
-    D_01B00640.pose.position.y = 0.0f;
-    D_01B00640.pose.position.z = 0.0f;
-    D_01B00640.pose.position.w = 1.0f;
-    D_01B00640.pose.angles[0] = 0;
-    D_01B00640.pose.angles[1] = 0;
-    D_01B00640.pose.angles[2] = 0;
-    D_01B00640.pose.angles[3] = 1;
-    D_01B00640.pose.scale[0] = 0.14f;
-    D_01B00640.pose.scale[1] = 0.14f;
-    D_01B00640.pose.scale[2] = 0.14f;
-    D_01B00640.pose.scale[3] = 1.0f;
+    effect_debug_log(g_msg_s1_elec_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_elec_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
+    g_elec_part.pose.position.x = 0.0f;
+    g_elec_part.pose.position.y = 0.0f;
+    g_elec_part.pose.position.z = 0.0f;
+    g_elec_part.pose.position.w = 1.0f;
+    g_elec_part.pose.angles[0] = 0;
+    g_elec_part.pose.angles[1] = 0;
+    g_elec_part.pose.angles[2] = 0;
+    g_elec_part.pose.angles[3] = 1;
+    g_elec_part.pose.scale[0] = 0.14f;
+    g_elec_part.pose.scale[1] = 0.14f;
+    g_elec_part.pose.scale[2] = 0.14f;
+    g_elec_part.pose.scale[3] = 1.0f;
     return 1;
 }

@@ -6,11 +6,11 @@
 #include "ovl_resident.h"
 extern int D_01B005D8;
 extern int D_01B005DC;
-extern int D_01B005E0;
-extern int D_01B005EC;
+extern int g_motion_ready;
+extern int g_effect_id;
 
 
-int func_01B01A00(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
@@ -18,8 +18,8 @@ int func_01B01A00(void)
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B005D8
 #define SHARED_S2 D_01B005DC
-#define SHARED_S3 D_01B005EC
-#define SHARED_S4 D_01B005E0
+#define SHARED_S3 g_effect_id
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B01A08_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

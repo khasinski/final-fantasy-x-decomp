@@ -14,8 +14,8 @@
     "discovered_code_bytes": 44,
     "syms": {
       "shape_draw_work_reset": "0x01B04F38",
-      "g_ovl_ptr_0744": "0x01B00744",
-      "g_ovl_ptr_5ab0": "0x01B05AB0"
+      "g_shape_packet_ptr": "0x01B00744",
+      "g_shape_packet_buf": "0x01B05AB0"
     },
     "cflags": [
       "-O2"
@@ -42,9 +42,9 @@
       "bezier_eval_quad": "0x01B04698",
       "shape_player_init": "0x01B04F78",
       "simple_particle_pool_alloc": "0x01B05680",
-      "g_ovl_ctx": "0x01B05B00",
+      "g_particles": "0x01B05B00",
       "g_ovl_mgr": "0x01B05AB8",
-      "g_ovl_state": "0x01B05A80"
+      "g_thrown_item_arc": "0x01B05A80"
     },
     "cflags": [
       "-O2"
@@ -145,9 +145,9 @@
       "effect_task_alloc": "0x01B03850",
       "effect_task_enqueue": "0x01B03A18",
       "simple_particle_pool_update": "0x01B05718",
-      "g_part_buf": "0x01B0AA30",
-      "g_part_cur": "0x01B0AA34",
-      "g_part_max": "0x01B0AA38",
+      "g_simple_particle_pool": "0x01B0AA30",
+      "g_simple_particle_next_index": "0x01B0AA34",
+      "g_simple_particle_pool_size": "0x01B0AA38",
       "g_part_unk": "0x01B0AA3C"
     },
     "cflags": [
@@ -170,18 +170,18 @@
     "syms": {
       "g_ovl_buf": "0x01B9BFC0",
       "g_ovl_res": "0x01B0B3A0",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_tab_0478": "0x01B00478",
-      "g_ovl_dat_0498": "0x01B00498",
-      "g_ovl_dat_04b0": "0x01B004B0",
-      "g_ovl_dat_04e8": "0x01B004E8",
-      "g_ovl_5a58": "0x01B05A58",
-      "g_ovl_state": "0x01B05A80",
-      "g_ovl_5ab0": "0x01B05AB0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_throw_delay_frames": "0x01B00478",
+      "g_hit_sound_cmds": "0x01B00498",
+      "g_thrown_item_sound_cmds": "0x01B004B0",
+      "g_caster_motion_cmds": "0x01B004E8",
+      "g_caster_motion_seq": "0x01B05A58",
+      "g_thrown_item_arc": "0x01B05A80",
+      "g_shape_packet_buf": "0x01B05AB0",
       "g_ovl_mgr": "0x01B05AB8",
-      "g_ovl_ctx": "0x01B05B00",
-      "g_ovl_5d60": "0x01B05D60",
-      "g_ovl_5d64": "0x01B05D64",
+      "g_particles": "0x01B05B00",
+      "g_particle_heap_buf": "0x01B05D60",
+      "g_ppp_packet_buf": "0x01B05D64",
       "shape_draw_work_reset_packet": "0x01B00BC8",
       "effect_script_particles_poll": "0x01B00BF8",
       "thrown_item_arc_spark_task": "0x01B00C78",

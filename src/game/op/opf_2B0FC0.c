@@ -22,149 +22,75 @@ void op_rt_m(void *dst, void *m, void *rot, void *pos);
 void op_apply_m_w1(void *dst, void *m, void *src);
 void op_xyz_scale(float *dst, float *src, float s);
 
-static inline u32 opfAngleBits(const ScriptSub *sub)
-{
-    union { float angle; u32 bits; } value;
-    value.angle = sub->params[1].xyz[2];
-    return value.bits;
-}
-
-static inline u16 *opfOrbit(ScriptThread *th, u16 *pc, int relativeHeight)
-{
-    ScriptSub *sub = th->sub;
-    register ScriptSub *origin __asm__("$2") = opus_no_get(&th->pool, sub, sub->motion.id[0]); /* DEBT(REG): Keep the resolved origin in v0 until the sine lookup. */
-    u32 ang;
-    float *sineTable;
-    register float radius __asm__("$f1"); /* DEBT(REG): Multiply the cosine by the radius in f1. */
-    float height;
-    float scale;
-    float originX;
-    float wave;
-    float component;
-    ScriptSub *center;
-    u32 quarterTurn;
-
-    ang = opfAngleBits(sub);
-    VU0_FTOI0_INPLACE(ang);
-    sineTable = eff_sin_t;
-    ang &= 0xFFF;
-    {
-        float *sample = &sineTable[ang];
-        radius = sub->params[1].xyz[0];
-        scale = 0.0625f;
-        __asm__("" :  : "r"(sample)); /* DEBT(ORDER): Materialize the scale before loading the sine. */
-        wave = *sample;
-    }
-    __asm__("" : "+r"(origin)); /* DEBT(ORDER): Keep the origin live through the sine load. */
-    center = origin;
-    originX = center->pos[0];
-    __asm__(""); /* DEBT(ORDER): Fetch the origin X before advancing the angle. */
-    quarterTurn = ang + 0x400;
-    component = wave * radius;
-    ang = quarterTurn & 0xFFF;
-    {
-        u32 off = ang << 2;
-        float *sample;
-        __asm__(""); /* DEBT(ORDER): Compute the cosine offset before loading the height. */
-        height = sub->params[1].xyz[1];
-        __asm__(""); /* DEBT(ORDER): Load height before forming the cosine address. */
-        sample = (float *)((u8 *)sineTable + off);
-        origin = (ScriptSub *)pc;
-        __asm__ volatile("" : "+r"(origin)); /* DEBT(ORDER): Set the return register before the first position store. */
-        sub->pos[0] = component * scale + originX;
-        wave = *sample;
-        if (relativeHeight) {
-            sub->pos[2] = wave * radius * scale + center->pos[2];
-            sub->pos[1] = center->pos[1] + height * scale;
-        } else {
-            height *= scale;
-            component = center->pos[2];
-            radius = wave * radius;
-            sub->pos[1] = height;
-            sub->pos[2] = radius * scale + component;
-        }
-        return (u16 *)origin;
-    }
-}
-
+/* Position on a horizontal circle around another slot: params[1] = radius, height, angle */
 u16 *opf_cir(ScriptThread *th, u16 *pc)
 {
-    return opfOrbit(th, pc, 1);
+    ScriptSub *sub = th->sub;
+    ScriptSub *origin = opus_no_get(&th->pool, sub, sub->motion.id[0]);
+    float radius;
+    float t;
+    u32 ang;
+
+    OPF_LOAD_FTOI0(ang, sub->params[1].xyz[2]);
+    ang &= 0xFFF;
+    radius = sub->params[1].xyz[0];
+    t = eff_sin_t[ang];
+    sub->pos[0] = t * radius * 0.0625f + origin->pos[0];
+    ang = (ang + 0x400) & 0xFFF;
+    t = eff_sin_t[ang];
+    sub->pos[2] = t * radius * 0.0625f + origin->pos[2];
+    sub->pos[1] = origin->pos[1] + sub->params[1].xyz[1] * 0.0625f;
+    return pc;
 }
 
+/* The same with an absolute height */
 u16 *opf_cir_y(ScriptThread *th, u16 *pc)
 {
-    return opfOrbit(th, pc, 0);
+    ScriptSub *sub = th->sub;
+    ScriptSub *origin = opus_no_get(&th->pool, sub, sub->motion.id[0]);
+    float radius;
+    float t;
+    u32 ang;
+
+    OPF_LOAD_FTOI0(ang, sub->params[1].xyz[2]);
+    ang &= 0xFFF;
+    radius = sub->params[1].xyz[0];
+    t = eff_sin_t[ang];
+    sub->pos[0] = t * radius * 0.0625f + origin->pos[0];
+    ang = (ang + 0x400) & 0xFFF;
+    t = eff_sin_t[ang];
+    sub->pos[2] = t * radius * 0.0625f + origin->pos[2];
+    sub->pos[1] = sub->params[1].xyz[1] * 0.0625f;
+    return pc;
 }
 
+/* As opf_cir, and the flag 0x2000 while the radius is at least the horizontal distance between the two slots plus params[0].x */
 u16 *opf_cir2(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    ScriptSub *s1;
-    ScriptSub *s2;
+    ScriptSub *origin = opus_no_get(&th->pool, sub, sub->motion.id[0]);
+    ScriptSub *other = opus_no_get(&th->pool, sub, sub->motion.id[1]);
+    float radius;
+    float distance;
+    float dx;
+    float dz;
+    float t;
     u32 ang;
-    float *sin_tbl;
-    float *p3;
-    register u32 off __asm__("$3"); /* DEBT(REG): Reuse v1 for both sine table offsets. */
-    register float f0 __asm__("$f0"); /* DEBT(REG): Accumulate the position and squared distance in f0. */
-    float f1;
-    float f2;
-    register float f3 __asm__("$f3"); /* DEBT(REG): Retain the first Z coordinate in f3 until subtraction. */
-    register float sc __asm__("$f4"); /* DEBT(REG): Keep the scale in f4 through the distance check. */
-    register float r __asm__("$f5"); /* DEBT(REG): Preserve the radius in f5 for the final comparison. */
-    u32 bits;
-    register float d __asm__("$f20"); /* DEBT(REG): Transfer the VU distance to the saved f20 register. */
 
-    s1 = opus_no_get(&th->pool, sub, sub->motion.id[0]);
-    s2 = opus_no_get(&th->pool, sub, sub->motion.id[1]);
-    ang = opfAngleBits(sub);
-    VU0_FTOI0(ang, ang);
-    sin_tbl = eff_sin_t;
+    OPF_LOAD_FTOI0(ang, sub->params[1].xyz[2]);
     ang &= 0xFFF;
-    off = ang << 2;
-    r = sub->params[1].xyz[0];
-    __asm__(""); /* DEBT(ORDER): Load the radius before computing the sine address. */
-    p3 = (float *)((u8 *)sin_tbl + off);
-    sc = 0.0625f;
-    f0 = *p3;
-    ang += 0x400;
-    f1 = s1->pos[0];
-    ang &= 0xFFF;
-    f0 *= r;
-    off = ang << 2;
-    p3 = (float *)((u8 *)sin_tbl + off);
-    f2 = sub->params[1].xyz[1];
-    f0 *= sc;
-    f2 *= sc;
-    f0 += f1;
-    sub->pos[0] = f0;
-    f0 = *p3;
-    f1 = s1->pos[2];
-    f0 *= r;
-    f0 *= sc;
-    f0 += f1;
-    sub->pos[2] = f0;
-    f1 = s1->pos[1];
-    f1 += f2;
-    sub->pos[1] = f1;
-    f2 = s2->pos[2];
-    f3 = s1->pos[2];
-    __asm__(""); /* DEBT(ORDER): Read both Z coordinates before either X coordinate. */
-    f0 = s2->pos[0];
-    f1 = s1->pos[0];
-    __asm__(""); /* DEBT(ORDER): Finish all loads before subtracting the coordinates. */
-    f2 -= f3;
-    f0 -= f1;
-    f2 *= f2;
-    f0 *= f0;
-    f0 += f2;
-    VU0_SQRT(bits, f0);
-    MIPS_MTC1(d, bits);
-    f1 = sub->params[0].xyz[0];
-    r *= sc;
-    f1 *= sc;
-    f0 = d + f1;
-    if (r < f0) {
+    radius = sub->params[1].xyz[0];
+    t = eff_sin_t[ang];
+    sub->pos[0] = t * radius * 0.0625f + origin->pos[0];
+    ang = (ang + 0x400) & 0xFFF;
+    t = eff_sin_t[ang];
+    sub->pos[2] = t * radius * 0.0625f + origin->pos[2];
+    sub->pos[1] = origin->pos[1] + sub->params[1].xyz[1] * 0.0625f;
+    dx = other->pos[0] - origin->pos[0];
+    dz = other->pos[2] - origin->pos[2];
+    OPF_SQRT(distance, dx * dx + dz * dz);
+    t = distance + sub->params[0].xyz[0] * 0.0625f;
+    if (radius * 0.0625f < t) {
         sub->flags.events &= 0xDFFF;
     } else {
         sub->flags.events |= 0x2000;

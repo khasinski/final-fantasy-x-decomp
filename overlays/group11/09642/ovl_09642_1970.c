@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 typedef __typeof__(((P8Vec *)0)->v) VecF;
 
-extern P8PppMgr D_01B08FE0;
-extern Scene9642 *D_01B09148;
+extern P8PppMgr g_particle_mgr;
+extern Scene9642 *g_scene_work;
 
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
@@ -18,7 +18,7 @@ void shiva_summon_short_cloak_sparkle_step(void)
     VecF v0;
     VecF v1;
     VecF v2;
-    Scene9642 *w = D_01B09148;
+    Scene9642 *w = g_scene_work;
 
     v0.x = 0.0f;
     v0.y = w->heading;
@@ -36,7 +36,7 @@ void shiva_summon_short_cloak_sparkle_step(void)
         int i;
 
         w->emissionFrames--;
-        ptr = particle_mgr_get_shape_anim(&D_01B08FE0, 3);
+        ptr = particle_mgr_get_shape_anim(&g_particle_mgr, 3);
         tex = *ptr;
         for (i = 0; i < 2; i++) {
             AnimatedParticleSlot *p = animated_particle_pool_alloc();

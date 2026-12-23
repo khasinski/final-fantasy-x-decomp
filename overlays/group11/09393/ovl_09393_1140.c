@@ -31,10 +31,10 @@ typedef struct Work09393_09393_1140 {
     Sub1A60 unk1A60;     /* 0x1A60 */
 } Work09393_09393_1140;
 
-extern Vec4 D_01B00590[5];
-extern int D_01B005E0[5];
-extern u8 D_01B07AE8[];
-extern Work09393_09393_1140 *D_01B07C10;
+extern Vec4 g_impact_particle_offsets[5];
+extern int g_impact_particle_delay_frames[5];
+extern u8 g_particle_mgr[];
+extern Work09393_09393_1140 *g_scene_work;
 
 float op_random_p(float);
 void particle_mgr_start(void *, void *, int, int, float, int, void *);
@@ -43,7 +43,7 @@ void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void hellbiter_boss_impact_cb(void)
 {
-    Work09393_09393_1140 *w = D_01B07C10;
+    Work09393_09393_1140 *w = g_scene_work;
     Ovl09393Ctx *ctx = w->ctx;
     Vec4 *vpos = &w->unk1A20;
     ParticleShake *sub = &w->unk1A30;
@@ -51,7 +51,7 @@ void hellbiter_boss_impact_cb(void)
     int i;
 
     for (i = 0; i < 5; i++) {
-        particle_mgr_start(D_01B07AE8, ctx, 2, D_01B005E0[i],
+        particle_mgr_start(g_particle_mgr, ctx, 2, g_impact_particle_delay_frames[i],
                       (op_random_p(0.5f) + 1.0f) * 0.15f, 0, 0);
         ctx->fC4 = w->unk1A14;
         {
@@ -60,7 +60,7 @@ void hellbiter_boss_impact_cb(void)
         }
         {
             Vec4 *ve = &ctx->vecE0;
-            Vec4 *vs = &D_01B00590[i];
+            Vec4 *vs = &g_impact_particle_offsets[i];
             MMI_COPY_VEC_A3(ve, vs);
         }
         ctx++;

@@ -58,9 +58,9 @@ typedef struct {
     int w1F20;      /* 0x1F20 */
 } Ovl09494Work_09494_2790;
 
-extern u8 D_01B0A228[];
-extern Ovl09494Work_09494_2790 *D_01B0A310;
-extern int D_01B0A328;
+extern u8 g_particle_mgr[];
+extern Ovl09494Work_09494_2790 *g_scene_work;
+extern int g_limit_mode;
 
 extern void Ch_SetDirF(void *, float);
 
@@ -83,7 +83,7 @@ void blitz_ace_ball_clear_mtx(void)
 
 void blitz_ace_place_partner(void)
 {
-    Ovl09494Work_09494_2790 *w = D_01B0A310;
+    Ovl09494Work_09494_2790 *w = g_scene_work;
     float a;
     float b;
     void *h;
@@ -140,7 +140,7 @@ void blitz_ace_speedlines_update(SubObj_09494_2790 *o)
 
 void blitz_ace_uw_kick_pose_start(void)
 {
-    Ovl09494Work_09494_2790 *w = D_01B0A310;
+    Ovl09494Work_09494_2790 *w = g_scene_work;
     SubObj_09494_2790 *s;
     void *h;
 
@@ -151,7 +151,7 @@ void blitz_ace_uw_kick_pose_start(void)
     }
     s = &w->s850;
     Ch_BindToElem(h, effect_target_get_handle(-1), 0x12);
-    particle_mgr_start(D_01B0A228, s, 7, 0, 0, 0, 0.00100000005f);
+    particle_mgr_start(g_particle_mgr, s, 7, 0, 0, 0, 0.00100000005f);
     s->p104 = (void *)blitz_ace_speedlines_update;
     s->b126 = 2;
     s->w120 = 6;
@@ -159,7 +159,7 @@ void blitz_ace_uw_kick_pose_start(void)
 
 int blitz_ace_is_kick_timed_miss(void)
 {
-    return D_01B0A328 == 0;
+    return g_limit_mode == 0;
 }
 
 void blitz_ace_track_ball_opt6_once(SubObj_09494_2790 *o)
@@ -170,10 +170,10 @@ void blitz_ace_track_ball_opt6_once(SubObj_09494_2790 *o)
 
 void blitz_ace_kick_flash_start(void)
 {
-    Ovl09494Work_09494_2790 *w = D_01B0A310;
+    Ovl09494Work_09494_2790 *w = g_scene_work;
     SubObj_09494_2790 *s = &w->s5F0;
 
-    particle_mgr_start(D_01B0A228, s, 5, 12, 0, 0, 0.00700000022f);
+    particle_mgr_start(g_particle_mgr, s, 5, 12, 0, 0, 0.00700000022f);
     s->fC0 = 0.785398185f;
     s->p104 = (void *)blitz_ace_track_ball_opt6_once;
     s->fC4 = w->f1F10;
@@ -186,5 +186,5 @@ void blitz_ace_ball_unbind(void)
 
 void blitz_ace_speedlines_stop(void)
 {
-    particle_mgr_free(D_01B0A228, &D_01B0A310->s850);
+    particle_mgr_free(g_particle_mgr, &g_scene_work->s850);
 }

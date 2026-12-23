@@ -4,11 +4,11 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 
-extern int D_01B00450[];
-extern u8 D_01B00458[0x38];
-extern void *D_01B00C78;
-extern int D_01B00C7C;
-extern u8 D_01B00C80[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern void *g_target_rcef_chr;
+extern int g_target_rcef_chr_frame;
+extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
 void rcefGetChrPosOpt(int chr_id, int idx, float *out);
@@ -29,8 +29,8 @@ void gastric_juice_chr_overlay_draw(W3Task *t);
 
 void gastric_juice_seq_wait_cue_idle(W3Task *t)
 {
-    D_01B00C78 = 0;
-    D_01B00C7C = 0;
+    g_target_rcef_chr = 0;
+    g_target_rcef_chr_frame = 0;
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
@@ -175,16 +175,16 @@ void gastric_juice_impact_par_task(W3Task *t)
 
 void gastric_juice_chr_overlay_init(W3Task *t)
 {
-    D_01B00C78 = rcefChrAlloc();
-    rcefChrNew(D_01B00C78, D_00313E50, 1, 1);
+    g_target_rcef_chr = rcefChrAlloc();
+    rcefChrNew(g_target_rcef_chr, D_00313E50, 1, 1);
     rcefTaskSetSeq(t, gastric_juice_chr_overlay_draw);
 }
 
 void gastric_juice_chr_overlay_draw(W3Task *t)
 {
-    rcefChrDraw(D_01B00C78);
-    if (++D_01B00C7C >= 60) {
-        rcefChrDelete(D_01B00C78);
+    rcefChrDraw(g_target_rcef_chr);
+    if (++g_target_rcef_chr_frame >= 60) {
+        rcefChrDelete(g_target_rcef_chr);
         rcefTaskSetSeq(t, rcef_seq_task_finish);
     }
 }
@@ -196,7 +196,7 @@ void gastric_juice_chr_overlay_finish(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00C80, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00450, (struct HeapMgr *)D_01B00458);
+    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0, gastric_juice_seq_wait_cue_idle);
     return 0;
 }
@@ -225,22 +225,22 @@ int rcef_ovl_run_after(void)
     return 0;
 }
 
-int func_01B00C50(void)
+int rcef_ovl_callback14_stub(void)
 {
     return 0;
 }
 
-int func_01B00C58(void)
+int rcef_ovl_callback18_stub(void)
 {
     return 0;
 }
 
-int func_01B00C60(void)
+int rcef_ovl_callback3c_stub(void)
 {
     return 0;
 }
 
-int func_01B00C68(void)
+int rcef_ovl_callback20_stub(void)
 {
     return 0;
 }
