@@ -39,7 +39,7 @@ void blitzoff_ballup_init(void)
     D_01B053E0[3] = 1.0f;
 }
 
-#define SHARED_FN func_01B05888
+#define SHARED_FN blitzoff_ballup_update
 #define SHARED_S1 D_01B00570
 #define SHARED_S2 D_01B053E0
 #include "shared/func_01B05660_09549.inc.c"

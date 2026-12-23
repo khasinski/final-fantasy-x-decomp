@@ -5455,3 +5455,33 @@ overlays/group11/09421/ovl_09421_0f00.c	ovl_09421_0f00	pollen_emit_cloud_task	Ta
 overlays/group11/09433/ovl_09433_3458.c	func_01B03458	spherimorph_spawn_scene_task	Macalania Spring Spherimorph Spawn main scene Ego state-machine task.
 overlays/group11/09433/ovl_09433_3f58.c	func_01B03F58	EgoRing_pop_segments	Consumes n entries from circular ring buffer, advancing read offset across wrap boundary.
 overlays/group11/09433/ovl_09433_4110.c	func_01B04110	EgoAncBld_init_source	EgoAncBld constructor attaching node, configuring 0x80x0x40 ring storage, and binding source pointer.
+overlays/group11/09463/ovl_09463_0980.c	func_01B00980	bomb_self_destruct_scene_init	Self-Destruct (306B) scene init setting up particle mgr, animated particle pool, ember task, and main task.
+overlays/group11/09463/ovl_09463_0d58.c	ovl_09463_0d58	bomb_self_destruct_main_task	Self-Destruct (306B) main task hiding caster at detonation timer, polling path/particles, and terminating.
+overlays/group11/09463/ovl_09463_0e20.c	ovl_09463_0e20	bomb_self_destruct_emit_embers_task	Task emitting 2 orange fading animated ember sprites per frame until detonation countdown finishes.
+overlays/group11/09463/ovl_09463_1038.c	ovl_09463_1038	bomb_self_destruct_vibrate_cb	Particle callback playing vibration stream 1 and clearing callback pointer.
+overlays/group11/09464/ovl_09464_1f00.c	ovl_09464_1f00	ronso_seed_cannon_shot_task	Seed Cannon (306A) projectile Ego task tracking flight, fading sprite alpha, and unlinking.
+overlays/group11/09464/ovl_09464_21b0.c	func_01B021B0	ronso_seed_cannon_shot_start	Sets up Ego projectile nodes and launches Seed Cannon (306A) shot.
+overlays/group11/09464/ovl_09464_25c8.c	ovl_09464_25c8	ronso_seed_cannon_scene_task	Seed Cannon (306A) main scene Ego task playing caster motions 0xB8/0xB9, firing shot, and ending motion.
+overlays/group11/09464/ovl_09464_2780.c	ovl_09464_2780	ronso_seed_cannon_init	Seed Cannon (306A) overlay init setting up targets, particle env, cues, and starting scene task.
+overlays/group11/09473/ovl_09473_08b8.c	ovl_09473_08b8	instant_death_part3_start	Starts Death (3120) particle part 3 at target optpos 16 with root-height scale and plays 3D SE.
+overlays/group11/09473/ovl_09473_0ad0.c	func_01B00AD0	instant_death_init	Death (3120) overlay init binding particle resources, timed effect ring, and target handle.
+overlays/group11/09473/ovl_09473_0d18.c	ovl_09473_0d18	instant_death_update	Death (3120) per-frame update stepping timed effect ring and terminating when inactive.
+overlays/group11/09473/ovl_09473_math.c	func_01B00E68	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09479/ovl_09479_0a68.c	ovl_09479_0a68	target_flee_scene_init	Target flee/eject scene init binding weapon handle, particle mgr, flee spline path, motion seq, and main task.
+overlays/group11/09479/ovl_09479_0a68.c	ovl_09479_0be0	target_flee_main_task	Target flee/eject main task hiding caster at timer 50, updating motions/particles, and terminating.
+overlays/group11/09479/ovl_09479_0a68.c	ovl_09479_0cb8	target_flee_path_start	Builds 4-point smooth flee spline from target position/yaw and enqueues target_flee_path_task.
+overlays/group11/09479/ovl_09479_0a68.c	ovl_09479_0e10	target_flee_path_task	Task moving target along smooth flee spline over 40 frames and fading transparent in final 10 frames.
+overlays/group11/09524/ovl_09524_0908.c	ovl_09524_0908	baaj_spark_scene_init	Event Baaj Spark scene init setting up field targets, particle mgr, effect script, light mgr, and main task.
+overlays/group11/09524/ovl_09524_0908.c	ovl_09524_09d8	baaj_spark_main_task	Event Baaj Spark main task running script and particles, restoring lights, and terminating.
+overlays/group11/09524/ovl_09524_0908.c	ovl_09524_0a60	baaj_spark_flash_cb	Script callback spawning spark particle at target and pulsing directional light 2.
+overlays/group11/09524/ovl_09524_0ba0.c	ovl_09524_0ba0	baaj_spark_multi_light_cb	Script callback setting directions and pulsing colors on lights 1, 2, and 3.
+overlays/group11/09527/ovl_09527.c	func_01B00640	oblitzerator_dust_init	Event Oblitzerator Appearance Dust init binding PC2 handle 20 and cueing OEF2 textures/sounds.
+overlays/group11/09527/ovl_09527.c	func_01B006E8	oblitzerator_dust_ready_poll	Polls cue completion, marks effect ready, and waits for motion level > 0.
+overlays/group11/09527/ovl_09527.c	func_01B00790	oblitzerator_dust_slot_update	Positions active dust particle slot at handle 20 bone with horizontal offset dx and steps _pppRunPart.
+overlays/group11/09527/ovl_09527.c	func_01B008A8	oblitzerator_dust_update	Event Oblitzerator Appearance Dust per-frame update stepping dust slots and terminating at counter 140.
+overlays/group11/09549/ovl_09549_open_53f8.c	func_01B05660	blitzoff_spinball_update	shared/func_01B05660_09549.inc.c: updates spinball particle slot position and steps _pppRunPart.
+overlays/group11/09549/ovl_09549_open_57b0.c	func_01B05888	blitzoff_ballup_update	shared/func_01B05660_09549.inc.c: updates ballup particle slot position and steps _pppRunPart.
+overlays/group11/09574/ovl_09574_0d28.c	func_01B00D28	blaster_beam_part_start	Starts Blaster (4070) particle at target optpos 0x10 and plays 3D SE when hit flag is set.
+overlays/group11/09574/ovl_09574_0df0.c	func_01B00DF0	blaster_beam_part_update	Tracks target root global matrix scaled by 1000 and steps Blaster (4070) particle part.
+overlays/group11/09574/ovl_09574_1208.c	func_01B01208	blaster_beam_init	Blaster (4070) overlay init loading SEs, binding target handle, checking motion 0xB1/0xB9, and damage status.
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B016C8	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.

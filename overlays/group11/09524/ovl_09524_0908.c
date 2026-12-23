@@ -67,9 +67,9 @@ extern float effect_target_get_yaw(int);
 extern void effect_light_mgr_set_dir(void *, int, void *, int);
 extern void effect_light_mgr_set_color(void *, int, void *, int);
 
-void ovl_09524_09d8(P8Task *task);
+void baaj_spark_main_task(P8Task *task);
 
-int ovl_09524_0908(void)
+int baaj_spark_scene_init(void)
 {
     u8 *p = g_heap_buf;
     P8PppMgr *mgr;
@@ -84,11 +84,11 @@ int ovl_09524_0908(void)
     particle_mgr_init(mgr, g_hdr_40, g_7880, 0x40000);
     effect_script_start(&g_7570, g_3b0);
     effect_light_mgr_init(&g_75d0);
-    effect_task_enqueue(effect_task_alloc(ovl_09524_09d8));
+    effect_task_enqueue(effect_task_alloc(baaj_spark_main_task));
     return 0;
 }
 
-void ovl_09524_09d8(P8Task *task)
+void baaj_spark_main_task(P8Task *task)
 {
     int a = effect_script_run(&g_7570);
     int b = particle_mgr_update(&g_7840, g_7884);
@@ -102,7 +102,7 @@ void ovl_09524_09d8(P8Task *task)
     }
 }
 
-void ovl_09524_0a60(SeqArg9524 *arg)
+void baaj_spark_flash_cb(SeqArg9524 *arg)
 {
     float v0[4];
     float v1[4];

@@ -18,7 +18,7 @@ static __inline__ void start_part(HeapMgr *env, Slot80 *p, HeapMgr **envslot)
     _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
 }
 
-int func_01B00D28(Slot80 *p)
+int blaster_beam_part_start(Slot80 *p)
 {
     float s;
     s32 flag;

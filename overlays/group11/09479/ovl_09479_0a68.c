@@ -63,11 +63,11 @@ extern float float_table_sample_smooth(float, float *, int, int);
 extern void vec3_dir_to_pitch_yaw(Vec4 *, Vec4 *, Vec4 *);
 extern float angle_table_sample_smooth(float, float *, int, int);
 
-void ovl_09479_0be0(P8Task *a0);
-void ovl_09479_0cb8(void);
-void ovl_09479_0e10(P8Task *a0);
+void target_flee_main_task(P8Task *a0);
+void target_flee_path_start(void);
+void target_flee_path_task(P8Task *a0);
 
-int ovl_09479_0a68(void)
+int target_flee_scene_init(void)
 {
     u8 *p = D_01B48380;
     Obj670 *obj = &D_01B00670;
@@ -90,12 +90,12 @@ int ovl_09479_0a68(void)
     effect_target_get_pos(-1, &ctx->pos, 0);
     ctx->pos.y -= 0.5f;
     ctx->fC4 = effect_target_get_yaw(-1);
-    ovl_09479_0cb8();
+    target_flee_path_start();
     D_01B05018 = 50;
     D_01B0501C = 0;
     effect_se_play(res, 0, 64, 256);
     effect_motion_seq_init(-1, &D_01B04F88, D_01B00620);
-    effect_task_enqueue(effect_task_alloc(ovl_09479_0be0));
+    effect_task_enqueue(effect_task_alloc(target_flee_main_task));
     return 0;
 }
 
@@ -104,7 +104,7 @@ static inline void copy_vec(Vec4 *dst, Vec4 *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09479_0be0(P8Task *a0)
+void target_flee_main_task(P8Task *a0)
 {
     if (D_01B05018 > 0) {
         if (--D_01B05018 <= 0) {
@@ -121,7 +121,7 @@ void ovl_09479_0be0(P8Task *a0)
     }
 }
 
-void ovl_09479_0cb8(void)
+void target_flee_path_start(void)
 {
     float mat[4][4];
     Vec4 v40;
@@ -155,12 +155,12 @@ void ovl_09479_0cb8(void)
     D_01B05014 = 40;
     *(s32 *)&D_01B05010 = 0;
     effect_motion_seq_init_sys(0, &D_01B04FA8, D_01B00628);
-    t = effect_task_alloc(ovl_09479_0e10);
+    t = effect_task_alloc(target_flee_path_task);
     t->group = 1;
     effect_task_enqueue(t);
 }
 
-void ovl_09479_0e10(P8Task *a0)
+void target_flee_path_task(P8Task *a0)
 {
     float pos[4];
     float t;

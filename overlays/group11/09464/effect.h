@@ -60,6 +60,6 @@ typedef struct {
 extern VectorNode D_01B00A60;
 extern VectorNode D_01B00C70;
 extern Work09464 D_01B00E90;
-void func_01B021B0(Work09464 *);
+void ronso_seed_cannon_shot_start(Work09464 *);
 
 #endif

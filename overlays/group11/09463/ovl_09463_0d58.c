@@ -16,7 +16,7 @@ extern void effect_target_set_shade_color(int, int, float, float, float);
 extern void effect_motion_seq_end(void *, int);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09463_0d58(P8Task *t)
+void bomb_self_destruct_main_task(P8Task *t)
 {
     if (g_timer_6630 > 0) {
         g_timer_6630--;

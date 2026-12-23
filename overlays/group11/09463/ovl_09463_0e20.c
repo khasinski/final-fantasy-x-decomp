@@ -10,7 +10,7 @@ extern void effect_task_free(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void ovl_09463_0e20(void)
+void bomb_self_destruct_emit_embers_task(void)
 {
     int i;
     /* DEBT(REG): Keep v0 in $2 to preserve the EE register allocation. */

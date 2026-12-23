@@ -59,7 +59,7 @@ static __inline__ void finish_setup(int input)
     }
 }
 
-int func_01B01208(int a0)
+int blaster_beam_init(int a0)
 {
     int sp00;
     int sp04;
