@@ -601,7 +601,7 @@
       "func_01B03460": "0x01B03460",
       "func_01B034A0": "0x01B034A0",
       "timed_effect_ring_update": "0x01B03DD8",
-      "func_01B03F30": "0x01B03F30"
+      "timed_effect_ring_end_quiet": "0x01B03F30"
     }
   },
   {

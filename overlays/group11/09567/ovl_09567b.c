@@ -54,7 +54,7 @@ int func_01B019F8(char *fmt, ...);
 void func_01B01A38(int a, int b);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
-int func_01B01C48(TtRing *r);
+int timed_effect_ring_end_quiet(TtRing *r);
 
 int func_01B013D0(Slot80 *p)
 {
@@ -145,7 +145,7 @@ int func_01B01720(void)
 #define SHARED_S6 D_01B01D78
 #define SHARED_S7 D_01B00DF0
 #define SHARED_S8 timed_effect_ring_update
-#define SHARED_S9 func_01B01C48
+#define SHARED_S9 timed_effect_ring_end_quiet
 #define SHARED_S10 func_01B019A0
 #define SHARED_S11 D_01B01D80
 #define SHARED_S12 D_01B00DE8
@@ -222,7 +222,7 @@ int timed_effect_ring_update(TtRing *r)
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01C48
+#define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 func_01B019D0
 #define SHARED_S2 D_01B01DB0
 #include "shared/func_01B01098_09336.inc.c"

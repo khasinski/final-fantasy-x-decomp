@@ -51,7 +51,7 @@ int func_01B01040(char *fmt, ...);
 void func_01B01080(int a, int b);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
-int func_01B01298(TtRing *r);
+int timed_effect_ring_end(TtRing *r);
 
 int func_01B00700(Slot80 *p)
 {
@@ -154,7 +154,7 @@ int func_01B00AA0(void)
         running = timed_effect_ring_update(&D_01B005E8);
     }
     if (running == 0) {
-        func_01B01298(&D_01B005E8);
+        timed_effect_ring_end(&D_01B005E8);
         func_01B00FE8(D_01B013C8, D_01B005E4);
         MsEffectTerminate(D_01B0051C);
         return 1;
@@ -264,7 +264,7 @@ int timed_effect_ring_update(TtRing *r)
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01298
+#define SHARED_FN timed_effect_ring_end
 #define SHARED_S1 func_01B00FE8
 #define SHARED_S2 D_01B01410
 #define SHARED_S3 func_01B01018

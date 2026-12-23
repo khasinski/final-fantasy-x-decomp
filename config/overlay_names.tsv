@@ -2371,3 +2371,44 @@ overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03AD8	timed_effect_ri
 overlays/group11/09713/ovl_09713_next500_b_ring.c	func_01B031C0	timed_effect_ring_update	timed_effect_ring.inc.c per-frame TtRing scheduler stepping active timed-effect entries
 overlays/group11/09734/ovl_09734_next500_b_ring.c	func_01B029B8	timed_effect_ring_update	timed_effect_ring.inc.c per-frame TtRing scheduler stepping active timed-effect entries
 overlays/group11/09755/ovl_09755_helpers.c	func_01B01308	timed_effect_ring_update	timed_effect_update.inc per-frame TtRing scheduler stepping active timed-effect entries
+overlays/group11/09089/ovl_09089_helpers.c	func_01B02360	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09142/ovl_09142_next500_ring.c	func_01B034E0	timed_effect_ring_end_quiet	timed_effect_ring.inc.c shutdown (no entry debug log) invoking on_end callbacks for active TtRing slots
+overlays/group11/09250/ovl_09250_more_helpers1.c	func_01B02978	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09299/ovl_09299_helpers.c	func_01B01998	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09336/ovl_09336.c	func_01B01098	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09337/ovl_09337.c	func_01B00DF8	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09395/ovl_09395_next500_ring.c	func_01B047E8	timed_effect_ring_end_quiet	timed_effect_ring.inc.c shutdown (no entry debug log) invoking on_end callbacks for active TtRing slots
+overlays/group11/09412/ovl_09412.c	func_01B00DA0	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09414/ovl_09414_helpers1.c	func_01B029D8	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09415/ovl_09415_helpers1.c	func_01B027D0	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09416/ovl_09416.c	func_01B01090	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09419/ovl_09419_more200_b_ring.c	func_01B03F30	timed_effect_ring_end_quiet	timed_effect_ring.inc.c shutdown (no entry debug log) invoking on_end callbacks for active TtRing slots
+overlays/group11/09420/ovl_09420_more200_b_ring.c	func_01B04380	timed_effect_ring_end_quiet	timed_effect_ring.inc.c shutdown (no entry debug log) invoking on_end callbacks for active TtRing slots
+overlays/group11/09521/ovl_09521_helpers1.c	func_01B1AE70	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09528/ovl_09528_tail.c	func_01B012C8	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09530/ovl_09530_more200_ring.c	func_01B01948	timed_effect_ring_end_quiet	timed_effect_ring.inc.c shutdown (no entry debug log) invoking on_end callbacks for active TtRing slots
+overlays/group11/09531/ovl_09531_next_b_helpers.c	func_01B01438	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09532/ovl_09532_next300_b_ring.c	func_01B01EA8	timed_effect_ring_end_quiet	timed_effect_ring.inc.c shutdown (no entry debug log) invoking on_end callbacks for active TtRing slots
+overlays/group11/09533/ovl_09533_next300_b_ring.c	func_01B036E8	timed_effect_ring_end_quiet	timed_effect_ring.inc.c shutdown (no entry debug log) invoking on_end callbacks for active TtRing slots
+overlays/group11/09534/ovl_09534.c	func_01B00D90	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09540/ovl_09540_helpers.c	func_01B03288	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09541/ovl_09541_helpers.c	func_01B01368	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09542/ovl_09542.c	func_01B015E8	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09549/ovl_09549_ring.c	func_01B06F30	timed_effect_ring_end	timed_effect_ring.inc.c shutdown with debug log invoking on_end callbacks for active TtRing slots
+overlays/group11/09567/ovl_09567b.c	func_01B01C48	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09571/ovl_09571_helpers.c	func_01B010C8	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01820	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09581/ovl_09581_tail.c	func_01B01230	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09583/ovl_09583_tail.c	func_01B01A60	timed_effect_ring_end_quiet	shared/func_01B01098_09336.inc.c: invokes on_end for all enabled TtRing slots without entry log
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B026B0	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09605/ovl_09605_helpers.c	func_01B01328	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09660/ovl_09660.c	func_01B01298	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09661/ovl_09661_helpers.c	func_01B01470	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09685/ovl_09685_next500_b_ring.c	func_01B03450	timed_effect_ring_end	timed_effect_ring.inc.c shutdown with debug log invoking on_end callbacks for active TtRing slots
+overlays/group11/09702/ovl_09702_ring.c	func_01B013D0	timed_effect_ring_end	timed_effect_ring.inc.c shutdown with debug log invoking on_end callbacks for active TtRing slots
+overlays/group11/09705/ovl_09705_helpers.c	func_01B03A08	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09708/ovl_09708_helpers.c	func_01B026F0	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09709/ovl_09709_helpers.c	func_01B02430	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03C30	timed_effect_ring_end	shared/func_01B02360_09089.inc.c: logs end, invokes on_end for all enabled TtRing slots
+overlays/group11/09713/ovl_09713_next500_b_ring.c	func_01B03318	timed_effect_ring_end	timed_effect_ring.inc.c shutdown with debug log invoking on_end callbacks for active TtRing slots
+overlays/group11/09734/ovl_09734_next500_b_ring.c	func_01B02B10	timed_effect_ring_end_quiet	timed_effect_ring.inc.c shutdown (no entry debug log) invoking on_end callbacks for active TtRing slots

@@ -30,7 +30,7 @@ void Sg_Flash(int, int, int, int);
 int func_01B03748(char *, ...);
 void func_01B03778(char *);
 void timed_effect_ring_update(void *);
-int func_01B03A08(void *);
+int timed_effect_ring_end(void *);
 
 int func_01B02240(void)
 {
@@ -57,7 +57,7 @@ void func_01B02288(void)
     }
     for (i = 0, k = 0; i < 14; i++, k += 2) {
         if (D_01B012A8[k + 1] != 0 && D_01B01318[i] == 0) {
-            func_01B03A08(&D_01B01358[i]);
+            timed_effect_ring_end(&D_01B01358[i]);
             D_01B01318[i]++;
         }
     }

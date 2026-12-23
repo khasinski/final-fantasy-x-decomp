@@ -15,7 +15,7 @@ extern s32 D_01B00C48[];
 extern s32 D_01B00D58[];
 
 extern s32 timed_effect_ring_update(void *);
-extern void func_01B034E0(void *);
+extern void timed_effect_ring_end_quiet(void *);
 s32 func_01B02B90(void) {
     s32 ret;
 
@@ -40,9 +40,9 @@ s32 func_01B02B90(void) {
     }
     if (ret == 0) {
         if (D_01B00AB4 != 0) {
-            func_01B034E0(D_01B00C48);
+            timed_effect_ring_end_quiet(D_01B00C48);
         } else {
-            func_01B034E0(D_01B00D58);
+            timed_effect_ring_end_quiet(D_01B00D58);
         }
         MsEffectTerminate(D_01B0085C);
         return 1;

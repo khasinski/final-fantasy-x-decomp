@@ -704,7 +704,7 @@
       "D_01B04DE0": "0x01B04DE0",
       "func_01B03970": "0x01B03970",
       "timed_effect_ring_update": "0x01B03AD8",
-      "func_01B03C30": "0x01B03C30"
+      "timed_effect_ring_end": "0x01B03C30"
     }
   },
   {

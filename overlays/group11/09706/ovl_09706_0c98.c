@@ -6,7 +6,7 @@ extern void *D_01B00408, *g_PppCurrentHeapMgr, *g_pppPacketPtr;
 extern void D_01B00658(void *arg0, void *arg1);
 extern u8 D_01B00430[], g_pppScreenMatrix[], g_pppCameraMatrix[], D_01B00538[];
 extern int TkGetControlerHist(int, int, int);
-extern int func_01B015A0(void *);
+extern int timed_effect_ring_end_quiet(void *);
 
 int func_01B00C98(void) {
     if (D_01B00400 == 0) {
@@ -26,7 +26,7 @@ int func_01B00C98(void) {
     if (AtelGetEffectFlag(1)) {
         op_func_before_wot_free(D_01B00424);
         op_wot_triger(0);
-        func_01B015A0(D_01B00538);
+        timed_effect_ring_end_quiet(D_01B00538);
         MsEffectTerminate(D_01B00420);
         return 1;
     }

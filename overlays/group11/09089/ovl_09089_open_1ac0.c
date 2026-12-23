@@ -12,7 +12,7 @@ extern char D_01B02C30[];
 
 extern int func_01B020A0(const char *, int);
 extern int timed_effect_ring_update(void *);
-extern int func_01B02360(void *);
+extern int timed_effect_ring_end(void *);
 int func_01B01AC0(void)
 {
     if (D_01B005E0 == 0) {
@@ -30,14 +30,14 @@ int func_01B01AC0(void)
         timed_effect_ring_update(D_01B00908);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B02360(D_01B00A18);
+        timed_effect_ring_end(D_01B00A18);
     }
     if (AtelGetEffectFlag(2) != 0) {
         timed_effect_ring_update(D_01B00B28);
     }
     if (AtelGetEffectFlag(3) != 0) {
-        func_01B02360(D_01B00B28);
-        func_01B02360(D_01B00C38);
+        timed_effect_ring_end(D_01B00B28);
+        timed_effect_ring_end(D_01B00C38);
         func_01B020A0(D_01B02C30, D_01B008B0);
         MsEffectTerminate(D_01B005EC);
         return 1;

@@ -17,7 +17,7 @@ extern void *g_pppPacketPtr;
 
 int func_01B01570(char *fmt, ...);
 int timed_effect_ring_update(TtRing *r);
-int func_01B01820(TtRing *r);
+int timed_effect_ring_end(TtRing *r);
 
 int func_01B00F98(void)
 {
@@ -50,7 +50,7 @@ int func_01B01058(void)
         timed_effect_ring_update(&D_01B008F8);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B01820(&D_01B008F8);
+        timed_effect_ring_end(&D_01B008F8);
         func_01B01570(D_01B01978, D_01B008F4);
         MsEffectTerminate(D_01B005AC);
         return 1;

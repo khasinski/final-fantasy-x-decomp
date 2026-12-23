@@ -50,7 +50,7 @@ int func_01B00E48(char *fmt, ...);
 void func_01B00E88(int a, int b);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
-int func_01B01098(TtRing *r);
+int timed_effect_ring_end_quiet(TtRing *r);
 
 int func_01B007D8(void)
 {
@@ -160,7 +160,7 @@ int func_01B00C38(void)
     }
     if (AtelGetEffectFlag(1) != 0) {
         func_01B00DF0(D_01B011A8);
-        func_01B01098(&D_01B006B0);
+        timed_effect_ring_end_quiet(&D_01B006B0);
         MsEffectTerminate(D_01B005DC);
         return 1;
     }
@@ -224,7 +224,7 @@ int timed_effect_ring_update(TtRing *r)
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01098
+#define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 func_01B00E20
 #define SHARED_S2 D_01B011D0
 #include "shared/func_01B01098_09336.inc.c"

@@ -39,7 +39,7 @@ extern int func_01B00E20(char *, ...);
 extern int func_01B00E50(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void timed_effect_ring_update(void *);
-extern void func_01B010C8(void *);
+extern void timed_effect_ring_end_quiet(void *);
 
 struct Chr;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -147,7 +147,7 @@ int func_01B00CA8(void)
         timed_effect_ring_update(D_01B006C8);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B010C8(D_01B006C8);
+        timed_effect_ring_end_quiet(D_01B006C8);
         func_01B00E20(D_01B011D8);
         MsEffectTerminate(D_01B005F4);
         return 1;

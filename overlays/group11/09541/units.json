@@ -302,7 +302,7 @@
       "func_001AACA0": "0x001AACA0",
       "func_01B010B8": "0x01B010B8",
       "timed_effect_ring_update": "0x01B01210",
-      "func_01B01368": "0x01B01368"
+      "timed_effect_ring_end": "0x01B01368"
     }
   },
   {

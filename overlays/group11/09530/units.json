@@ -75,7 +75,7 @@
       "func_01B016D0": "0x01B016D0",
       "timed_effect_ring_init": "0x01B01740",
       "timed_effect_ring_update": "0x01B017F0",
-      "func_01B01948": "0x01B01948"
+      "timed_effect_ring_end_quiet": "0x01B01948"
     }
   }
 ]

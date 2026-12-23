@@ -19,7 +19,7 @@ extern int g_pppPacketPtr;
 
 extern int func_01B03970(char *, ...);
 extern int timed_effect_ring_update(void *);
-extern int func_01B03C30(void *);
+extern int timed_effect_ring_end(void *);
 
 int func_01B03378(void)
 {
@@ -36,19 +36,19 @@ int func_01B03378(void)
     if (AtelGetEffectFlag(1) != 0) {
         if (D_01B00540 == 0) {
             D_01B00540 = 1;
-            func_01B03C30(&D_01B012D0);
+            timed_effect_ring_end(&D_01B012D0);
         }
         timed_effect_ring_update(&D_01B013E0);
     }
     if (AtelGetEffectFlag(2) != 0) {
         if (D_01B00544 == 0) {
             D_01B00544 = 1;
-            func_01B03C30(&D_01B013E0);
+            timed_effect_ring_end(&D_01B013E0);
         }
         timed_effect_ring_update(&D_01B014F0);
     }
     if (AtelGetEffectFlag(3) != 0) {
-        func_01B03C30(&D_01B014F0);
+        timed_effect_ring_end(&D_01B014F0);
         func_01B03970(D_01B04DE0, D_01B012C0);
         MsEffectTerminate(D_01B007F8);
         return 1;

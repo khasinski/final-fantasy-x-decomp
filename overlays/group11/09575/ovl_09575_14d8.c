@@ -12,7 +12,7 @@ extern void *g_pppPacketPtr;
 
 extern void func_01B01BB0(int, int);
 extern int timed_effect_ring_update(void *);
-extern void func_01B01DB0(void *);
+extern void timed_effect_ring_end_quiet(void *);
 
 int func_01B014D8(void)
 {
@@ -33,9 +33,9 @@ int func_01B014D8(void)
     }
     if (r == 0) {
         if (D_01B008B4 == 0) {
-            func_01B01DB0(D_01B008D0);
+            timed_effect_ring_end_quiet(D_01B008D0);
         } else {
-            func_01B01DB0(D_01B009E0);
+            timed_effect_ring_end_quiet(D_01B009E0);
         }
         MsEffectTerminate(D_01B00750);
         return 1;

@@ -52,7 +52,7 @@ int timed_effect_ring_update(TtRing *r)
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01438
+#define SHARED_FN timed_effect_ring_end_quiet
 #define SHARED_S1 func_01B011C0
 #define SHARED_S2 D_01B015D0
 #include "shared/func_01B01098_09336.inc.c"

@@ -234,7 +234,7 @@
       "D_STR": "0x01B04B50",
       "func_DBG": "0x01B027D8",
       "timed_effect_ring_update": "0x01B031C0",
-      "func_2978": "0x01B03318"
+      "timed_effect_ring_end": "0x01B03318"
     }
   },
   {

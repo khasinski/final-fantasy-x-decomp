@@ -23,7 +23,7 @@ extern int func_01B01380(char *, ...);
 extern void func_01B013D8(char *, ...);
 extern void func_01B01418(int, int);
 extern void timed_effect_ring_update(void *);
-extern int func_01B01EA8(void *);
+extern int timed_effect_ring_end_quiet(void *);
 
 #define SHARED_FN func_01B01100
 #define SHARED_S1 D_01B004E0
@@ -48,7 +48,7 @@ extern int func_01B01EA8(void *);
 #define SHARED_S8 D_01B01FE8
 #define SHARED_S9 D_01B007E0
 #define SHARED_S10 timed_effect_ring_update
-#define SHARED_S11 func_01B01EA8
+#define SHARED_S11 timed_effect_ring_end_quiet
 #define SHARED_S12 func_01B01380
 #define SHARED_S13 D_01B01FF8
 #define SHARED_S14 D_01B004EC

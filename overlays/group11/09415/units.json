@@ -35,7 +35,7 @@
       "func_01B01D40": "0x01B01D40",
       "timed_effect_ring_init": "0x01B025C8",
       "timed_effect_ring_update": "0x01B02678",
-      "func_01B027D0": "0x01B027D0"
+      "timed_effect_ring_end_quiet": "0x01B027D0"
     },
     "text_end": "0x01B0288C",
     "text_start": "0x01B025C8"
@@ -291,7 +291,7 @@
       "func_01B01D00": "0x01B01D00",
       "func_01B01D40": "0x01B01D40",
       "timed_effect_ring_update": "0x01B02678",
-      "func_01B027D0": "0x01B027D0"
+      "timed_effect_ring_end_quiet": "0x01B027D0"
     }
   }
 ]

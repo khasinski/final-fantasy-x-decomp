@@ -14,7 +14,7 @@
       "D_01B070F0": "0x01B070F0",
       "timed_effect_ring_init": "0x01B06D28",
       "timed_effect_ring_update": "0x01B06DD8",
-      "func_01B06F30": "0x01B06F30"
+      "timed_effect_ring_end": "0x01B06F30"
     }
   },
   {
@@ -252,7 +252,7 @@
       "D_01B29170": "0x01B29170",
       "func_01B063F0": "0x01B063F0",
       "timed_effect_ring_update": "0x01B06DD8",
-      "func_01B06F30": "0x01B06F30"
+      "timed_effect_ring_end": "0x01B06F30"
     }
   }
 ]

@@ -148,7 +148,7 @@
       "func_01B013D8": "0x01B013D8",
       "func_01B01418": "0x01B01418",
       "timed_effect_ring_update": "0x01B01D50",
-      "func_01B01EA8": "0x01B01EA8"
+      "timed_effect_ring_end_quiet": "0x01B01EA8"
     }
   },
   {

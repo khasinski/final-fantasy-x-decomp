@@ -16,7 +16,7 @@ extern u8 D_01B0A9E0[];
 extern float g_pppCameraMatrix[4][4];
 extern float g_pppScreenMatrix[4][4];
 
-extern s32 func_01B0CBB8(void *);
+extern s32 timed_effect_ring_end_quiet(void *);
 extern void func_01B0ACA0(s32);
 extern int op_oef2_se_on(void *, s32, s32);
 
@@ -39,10 +39,10 @@ s32 ovl_09064_01b0bcf0(void)
 
     if (D_01B0A7B8 != 0) {
         s32 i;
-        func_01B0CBB8(D_01B0A7C0);
-        func_01B0CBB8(D_01B0A8D0);
-        func_01B0CBB8(D_01B0A9E0);
-        func_01B0CBB8(D_01B0AAF0);
+        timed_effect_ring_end_quiet(D_01B0A7C0);
+        timed_effect_ring_end_quiet(D_01B0A8D0);
+        timed_effect_ring_end_quiet(D_01B0A9E0);
+        timed_effect_ring_end_quiet(D_01B0AAF0);
         op_func_before_wot_free(D_01B00460);
         op_wot_triger(0);
 

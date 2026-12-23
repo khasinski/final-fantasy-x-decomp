@@ -25,7 +25,7 @@ int func_01B01190(char *fmt, ...);
 int func_01B011E8(char *fmt, ...);
 void func_01B01228(int a, int b);
 int timed_effect_ring_update(TtRing *r);
-int func_01B01438(TtRing *r);
+int timed_effect_ring_end_quiet(TtRing *r);
 
 int func_01B00F40(void)
 {
@@ -54,8 +54,8 @@ int func_01B00F40(void)
         timed_effect_ring_update(&D_01B00640);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B01438(&D_01B00750);
-        func_01B01438(&D_01B00640);
+        timed_effect_ring_end_quiet(&D_01B00750);
+        timed_effect_ring_end_quiet(&D_01B00640);
         func_01B01190(D_01B015A8);
         MsEffectTerminate(D_01B0044C);
         return 1;

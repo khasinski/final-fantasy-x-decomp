@@ -1409,7 +1409,7 @@
       "D_01B00C48": "0x01B00C48",
       "D_01B00D58": "0x01B00D58",
       "timed_effect_ring_update": "0x01B03380",
-      "func_01B034E0": "0x01B034E0"
+      "timed_effect_ring_end_quiet": "0x01B034E0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

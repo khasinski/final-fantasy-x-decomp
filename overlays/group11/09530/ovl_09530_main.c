@@ -46,7 +46,7 @@ int func_01B016A0(char *, ...);
 void func_01B016D0(char *);
 void timed_effect_ring_init(void *, void *, int);
 void timed_effect_ring_update(void *);
-int func_01B01948(void *);
+int timed_effect_ring_end_quiet(void *);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr *AtelGetCharHandleFromBindPC(int id);
@@ -270,8 +270,8 @@ int func_01B014E8(void)
         timed_effect_ring_update(D_01B00A68);
     }
     if (AtelGetEffectFlag(3) != 0) {
-        func_01B01948(D_01B00958);
-        func_01B01948(D_01B00A68);
+        timed_effect_ring_end_quiet(D_01B00958);
+        timed_effect_ring_end_quiet(D_01B00A68);
         func_01B016A0(D_01B01AA8, D_01B00954);
         MsEffectTerminate(D_01B0048C);
         return 1;

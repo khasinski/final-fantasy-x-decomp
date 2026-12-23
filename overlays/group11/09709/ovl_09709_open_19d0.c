@@ -31,7 +31,7 @@ int func_01B02170(char *, ...);
 void func_01B021A0(char *);
 void timed_effect_ring_init(void *, void *, int);
 void timed_effect_ring_update(void *);
-int func_01B02430(void *);
+int timed_effect_ring_end(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
 int func_01B019D0(int a0)
@@ -98,7 +98,7 @@ int func_01B01BF0(void)
         timed_effect_ring_update(D_01B00AA0);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B02430(D_01B00AA0);
+        timed_effect_ring_end(D_01B00AA0);
         func_01B02170(D_01B02678, D_01B00A90);
         MsEffectTerminate(D_01B0064C);
         return 1;

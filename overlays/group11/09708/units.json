@@ -355,7 +355,7 @@
       "D_01B028F8": "0x01B028F8",
       "func_01B02430": "0x01B02430",
       "timed_effect_ring_update": "0x01B02598",
-      "func_01B026F0": "0x01B026F0"
+      "timed_effect_ring_end": "0x01B026F0"
     }
   }
 ]

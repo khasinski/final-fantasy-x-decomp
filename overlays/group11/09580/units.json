@@ -65,7 +65,7 @@
     "functions": 5,
     "discovered_code_bytes": 404,
     "syms": {
-      "func_01B01820": "0x01B01820",
+      "timed_effect_ring_end": "0x01B01820",
       "func_01B01570": "0x01B01570",
       "D_01B0059C": "0x01B0059C",
       "D_01B00598": "0x01B00598",

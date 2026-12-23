@@ -18,7 +18,7 @@ extern void *g_pppPacketPtr;
 
 extern int func_01B01E48(char *, ...);
 extern void timed_effect_ring_update(void *);
-extern int func_01B02978(void *);
+extern int timed_effect_ring_end(void *);
 #define SHARED_FN func_01B01868
 #define SHARED_S1 D_01B00534
 #define SHARED_S2 D_01B00538
@@ -46,7 +46,7 @@ int func_01B01920(void)
         timed_effect_ring_update(&D_01B00878);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B02978(&D_01B00878);
+        timed_effect_ring_end(&D_01B00878);
         func_01B01E48(D_01B02BA8, D_01B00850);
         MsEffectTerminate(D_01B00554);
         return 1;

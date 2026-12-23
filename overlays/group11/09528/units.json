@@ -62,7 +62,7 @@
       "func_01B010B8": "0x01B010B8",
       "timed_effect_ring_init": "0x01B010C0",
       "timed_effect_ring_update": "0x01B01170",
-      "func_01B012C8": "0x01B012C8"
+      "timed_effect_ring_end_quiet": "0x01B012C8"
     },
     "text_end": "0x01B00F50",
     "text_start": "0x01B00718"
