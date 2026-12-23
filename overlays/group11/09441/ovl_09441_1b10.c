@@ -5,7 +5,7 @@ float angle_unwrap_signed(float a0, float a1);
 void effect_target_set_yaw(int a0, float a1);
 void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 
-void func_01B01B10(void)
+void tornado_turn_step(void)
 {
     SceneWork_09441 *s0 = D_01B093A8;
     float f0;
@@ -26,7 +26,7 @@ void func_01B01B10(void)
     effect_target_set_yaw(-1, ang);
 }
 
-void func_01B01BE0(P8PObj *a0)
+void tornado_vortex_follow_tick(P8PObj *a0)
 {
     float v0[4];
     float v1[4];
@@ -50,7 +50,7 @@ void func_01B01BE0(P8PObj *a0)
     }
 }
 
-void func_01B01C80(void)
+void tornado_vortex_start(void)
 {
     SceneWork_09441 *s0 = D_01B093A8;
 
@@ -60,7 +60,7 @@ void func_01B01C80(void)
         float *src = s0->origin;
         MMI_COPY_VEC_A3(dst, src);
     }
-    s0->objects[0].on_tick = func_01B01BE0;
+    s0->objects[0].on_tick = tornado_vortex_follow_tick;
     s0->objects[0].rot.v.y = s0->targetYaw;
     s0->objects[0].trans.v.y -= 0.5f;
     effect_screen_fade_gray_start(&s0->effects[0], 0x28, 0, 1.0f, 0.5f);

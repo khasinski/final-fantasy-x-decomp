@@ -7,7 +7,7 @@ extern float effect_target_get_yaw(s32);
 extern void effect_get_enemies_center_pos(void *);
 extern void effect_overdrive_slot_reset(P8Motion *);
 
-void func_01B01958(void) {
+void tornado_init_state(void) {
     float v[4];
     SceneWork_09441 *s = D_01B093A8;
     s32 id;

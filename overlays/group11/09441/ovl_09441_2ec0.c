@@ -5,7 +5,7 @@
 extern s32 effect_target_get_chr_id(s32);
 extern s32 MsEffectChrMotionSync(unsigned char);
 
-void func_01B02EC0(EffectScript *command) {
+void effect_allies_motion_sync_wait(EffectScript *command) {
     s32 n;
     u8 *list;
     u8 self;

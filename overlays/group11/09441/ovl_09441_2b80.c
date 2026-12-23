@@ -7,7 +7,7 @@ static inline void copy_vec(void *dst, void *src) {
 
 extern void effect_apply_damage_all(P8PObj *);
 
-void func_01B02B80(void) {
+void tornado_burst_impact_start(void) {
     SceneWork_09441 *s = D_01B093A8;
     P8PObj *obj;
     ColorTrack *p;

@@ -6,7 +6,7 @@ extern void *D_01B09324;
 
 int particle_mgr_update(void *a0, void *a1);
 
-void func_01B018E8(P8Task *task)
+void tornado_particle_task(P8Task *task)
 {
     SceneWork_09441 *s0 = D_01B093A8;
     int v1;

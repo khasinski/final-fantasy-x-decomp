@@ -6,7 +6,7 @@
 extern float effect_target_get_ground_y(s32);
 extern float vec3_distance(float *, void *);
 
-void func_01B02240(void) {
+void tornado_targets_lift_start(void) {
     float v0[4];
     float v1[4];
     SceneWork_09441 *base = D_01B093A8;
@@ -57,7 +57,7 @@ void func_01B02240(void) {
         }
     }
 
-    t = effect_task_alloc(func_01B01F40);
+    t = effect_task_alloc(tornado_targets_lift_task);
     t->group = 1;
     effect_task_enqueue(t);
     base->motionTask = t;

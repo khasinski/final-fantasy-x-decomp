@@ -9,7 +9,7 @@ extern s32 D_01B093BC;
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_screen_shake_start(TargetTrack *, s32);
 
-void func_01B02780(void) {
+void tornado_targets_drop_start(void) {
     float v[4];
     SceneWork_09441 *base = D_01B093A8;
     TargetTrack *track = base->tracks;
@@ -59,7 +59,7 @@ void func_01B02780(void) {
             s32 flag;
             object = &base->impacts[i];
 
-            particle_mgr_start(&D_01B092E0, object, 0.3f, 2, rnd + 48, 0, func_01B02750);
+            particle_mgr_start(&D_01B092E0, object, 0.3f, 2, rnd + 48, 0, tornado_target_hit_cb);
             {
                 float *d = object->trans.f;
                 MMI_COPY_VEC_A3(d, v);
@@ -79,7 +79,7 @@ void func_01B02780(void) {
                 particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 20, 0, 0);
                 yaw = base->targetYaw;
                 object->param.chr = i;
-                object->on_tick = func_01B02738;
+                object->on_tick = tornado_target_track_pos;
                 object->rot.v.y = yaw;
             }
 
@@ -97,9 +97,9 @@ void func_01B02780(void) {
         } else {
             object = &base->followers[i];
             if (D_01B093BC != 0) {
-                particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 0, 20, func_01B02750);
+                particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 0, 20, tornado_target_hit_cb);
             } else {
-                particle_mgr_start(&D_01B092E0, object, 0.0f, 4, 0, 20, func_01B02750);
+                particle_mgr_start(&D_01B092E0, object, 0.0f, 4, 0, 20, tornado_target_hit_cb);
             }
             effect_target_get_pos(i, object->trans.f, 4);
             object->rot.v.y = base->targetYaw;
@@ -107,7 +107,7 @@ void func_01B02780(void) {
         }
     }
 
-    t = effect_task_alloc(func_01B02460);
+    t = effect_task_alloc(tornado_targets_drop_task);
     t->group = 1;
     effect_task_enqueue(t);
     base->motionTask = t;

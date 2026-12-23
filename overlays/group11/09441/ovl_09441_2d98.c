@@ -7,17 +7,17 @@ int effect_target_get_chr_id(int a0);
 void MsEffectChrMotionOut(int a0);
 void MsEffectChrMotionIn(int a0);
 
-void func_01B02D98(void)
+void tornado_burst_free(void)
 {
     particle_mgr_free(&D_01B092E0, &D_01B093A8->objects[3]);
 }
 
-int func_01B02DB0(void)
+int tornado_is_overdrive_miss(void)
 {
     return D_01B093BC == 0;
 }
 
-void func_01B02DC0(void)
+void effect_allies_motion_out(void)
 {
     int count;
     u8 *list;
@@ -34,7 +34,7 @@ void func_01B02DC0(void)
     }
 }
 
-void func_01B02E40(void)
+void effect_allies_motion_in(void)
 {
     int count;
     u8 *list;

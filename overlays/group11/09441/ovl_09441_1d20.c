@@ -12,7 +12,7 @@ static inline void copy_vec(void *dst, void *src) {
 
 extern void effect_target_set_pos(s32, float *);
 
-void func_01B01D20(void) {
+void tornado_reposition_start(void) {
     float v0[4];
     float v1[4];
     float v2[4];

@@ -38,12 +38,12 @@ extern P8Targets D_01B007C0;
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 void effect_task_free(P8Task *);
-void func_01B01850(P8Task *);
-void func_01B018E8(P8Task *);
-void func_01B01F40(P8Task *);
-void func_01B02460(P8Task *);
-void func_01B02738(P8PObj *);
-void func_01B02750(P8PObj *);
+void tornado_script_task(P8Task *);
+void tornado_particle_task(P8Task *);
+void tornado_targets_lift_task(P8Task *);
+void tornado_targets_drop_task(P8Task *);
+void tornado_target_track_pos(P8PObj *);
+void tornado_target_hit_cb(P8PObj *);
 s32 particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
 void particle_mgr_free(P8PppMgr *, P8PObj *);
 

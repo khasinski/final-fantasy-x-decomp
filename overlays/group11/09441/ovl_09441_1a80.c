@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 
-void func_01B01A80(void)
+void effect_clear_pause(void)
 {
     Sg_SetPause(0);
 }

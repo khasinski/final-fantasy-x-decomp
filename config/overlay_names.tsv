@@ -3840,3 +3840,28 @@ overlays/group11/09440/ovl_09440_1868.c	func_01B01FF0	banishing_blade_path_task	
 overlays/group11/09440/ovl_09440_four_paths.c	func_01B02280	banishing_blade_four_paths_start	Constructs and launches the four crisscross Banishing Blade slash-trail paths on overdrive success.
 overlays/group11/09440/ovl_09440_three_paths.c	func_01B02D18	banishing_blade_three_paths_start	Constructs and launches the three Banishing Blade slash-trail paths on overdrive miss.
 overlays/group11/09440/ovl_09440_3450.c	func_01B03450	banishing_blade_paths_dispatch	Dispatches either banishing_blade_four_paths_start or banishing_blade_three_paths_start based on overdrive success flag.
+overlays/group11/09441/ovl_09441_1750.c	func_01B01750	effect_script_work_scene_init	Shared scene init carving P8 particle/work arena including SceneWork at +0x1A8000, initializing P8 mgr, EffectScript, and enqueuing script/particle tasks.
+overlays/group11/09441/ovl_09441_1850.c	func_01B01850	tornado_script_task	Per-frame script and motion sequence update task for Tornado; clears pause and frees task on completion.
+overlays/group11/09441/ovl_09441_18e8.c	func_01B018E8	tornado_particle_task	Updates Tornado P8 particle manager while unpaused and calls MsEffectTerminate once ready.
+overlays/group11/09441/ovl_09441_1958.c	func_01B01958	tornado_init_state	Initializes Tornado attacker origin, yaw, target center, lift/drop slots, and resets overdrive slots.
+overlays/group11/09441/ovl_09441_1a80.c	func_01B01A80	effect_clear_pause	Calls Sg_SetPause(0) to clear battle pause state.
+overlays/group11/09441/ovl_09441_1a88.c	func_01B01A88	tornado_afterimage_start	Starts Auron weapon afterimage via op_et_weapon_afterimage and stores handle in work->characterKey.
+overlays/group11/09441/ovl_09441_1a88.c	func_01B01AD8	tornado_afterimage_fade	Fades active Tornado weapon afterimage via op_et_weapon_afterimage_fade and clears characterKey.
+overlays/group11/09441/ovl_09441_1b10.c	func_01B01B10	tornado_turn_step	Rotates Auron facing yaw incrementally toward target center before Tornado vortex launch.
+overlays/group11/09441/ovl_09441_1b10.c	func_01B01BE0	tornado_vortex_follow_tick	Updates Tornado vortex particle position and scale each frame to follow the advancing vortex center.
+overlays/group11/09441/ovl_09441_1b10.c	func_01B01C80	tornado_vortex_start	Spawns Tornado vortex P8 particle object at attacker front and binds tornado_vortex_follow_tick.
+overlays/group11/09441/ovl_09441_1d20.c	func_01B01D20	tornado_reposition_start	Repositions Auron to Tornado vortex launch point and computes advance vector toward targets.
+overlays/group11/09441/ovl_09441_1e20.c	func_01B01E20	tornado_vortex_advance_step	Advances Tornado vortex center along travel vector toward target group each frame.
+overlays/group11/09441/ovl_09441_1f40.c	func_01B01F40	tornado_targets_lift_task	Swirls and lifts affected targets upward along helical paths inside the Tornado vortex.
+overlays/group11/09441/ovl_09441_2240.c	func_01B02240	tornado_targets_lift_start	Initializes per-target spiral lift trajectories and enqueues tornado_targets_lift_task.
+overlays/group11/09441/ovl_09441_2460.c	func_01B02460	tornado_targets_drop_task	Drops lifted targets back to ground, triggers per-target hit callbacks, and finishes Tornado drop phase.
+overlays/group11/09441/ovl_09441_2738.c	func_01B02738	tornado_target_track_pos	Copies target world coordinates into Tornado impact burst particle object.
+overlays/group11/09441/ovl_09441_2738.c	func_01B02750	tornado_target_hit_cb	Applies Tornado hit damage and plays target hit reaction on landing.
+overlays/group11/09441/ovl_09441_2780.c	func_01B02780	tornado_targets_drop_start	Configures per-target drop velocities, hit particles, and enqueues tornado_targets_drop_task.
+overlays/group11/09441/ovl_09441_2b80.c	func_01B02B80	tornado_burst_impact_start	Spawns final Tornado vortex burst particles and applies group hit effects.
+overlays/group11/09441/ovl_09441_2cc8.c	func_01B02CC8	tornado_double_flash_start	Triggers double screen color flash and burst SFX for Tornado climax.
+overlays/group11/09441/ovl_09441_2d98.c	func_01B02D98	tornado_burst_free	Frees Tornado vortex burst particle object via particle_mgr_free.
+overlays/group11/09441/ovl_09441_2d98.c	func_01B02DB0	tornado_is_overdrive_miss	Returns 1 if Tornado overdrive input failed (D_01B093C0 == 0), else 0.
+overlays/group11/09441/ovl_09441_2d98.c	func_01B02DC0	effect_allies_motion_out	Starts off-screen retreat motion on non-acting party allies for overdrive cutscene.
+overlays/group11/09441/ovl_09441_2d98.c	func_01B02E40	effect_allies_motion_in	Starts return-to-battle motion on non-acting party allies after overdrive cutscene.
+overlays/group11/09441/ovl_09441_2ec0.c	func_01B02EC0	effect_allies_motion_sync_wait	Polls party allies' motion completion and returns 1 once all allies finish retreating or returning.
