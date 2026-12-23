@@ -1903,3 +1903,25 @@ overlays/group11/09578/ovl_09578.c	func_01B00DA8	fire_breath_fade_out_12f	Identi
 overlays/group11/09578/ovl_09578.c	func_01B00DF8	fire_breath_ember_puff_anime_task	shared/func_01B00D98_09459.inc.c: identical to fire_breath_ember_puff_anime_task
 overlays/group11/09578/ovl_09578.c	func_01B00FA0	fire_breath_fade_out_6f	Identical body to fire_breath_fade_out_6f: sets rgba_vel[3] = -0.16f and waits 6 frames
 overlays/group11/09578/ovl_09578.c	func_01B00FF0	fire_breath_target_impact_par_task	Applies rcefSetDamage(tgt, 0) and attaches impact particle 2 to target opt 6 at z=-4.0f, scale 0.3f
+overlays/group11/09569/ovl_09569.c	func_01B00580	megaton_seq_init_status_wait_cue	Queries MsGetDamageStatus for targets[0] into D_01B00EC0 and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09569/ovl_09569.c	func_01B005F0	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09569/ovl_09569.c	func_01B00638	megaton_seq_approach_start	Starts caster move (mode 11, y=20.0f) and caster motion chain task, waits 13 frames
+overlays/group11/09569/ovl_09569.c	func_01B006C8	megaton_seq_play_se0_wait70	Plays SE 0 and waits 70 frames
+overlays/group11/09569/ovl_09569.c	func_01B00708	megaton_seq_impact_delay10	Waits 10 frames before triggering Megaton impact and retreat
+overlays/group11/09569/ovl_09569.c	func_01B00740	megaton_seq_impact_and_retreat	Moves caster back, spawns target hit particle task and target stagger motion chain when D_01B00EC0 == 0
+overlays/group11/09569/ovl_09569.c	func_01B007E8	megaton_seq_delay13_to_wait	Waits 13 frames before transitioning to rcef_seq_wait_only_task
+overlays/group11/09569/ovl_09569.c	func_01B00820	rcef_seq_wait_only_task	Waits for child tasks to complete via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09569/ovl_09569.c	func_01B00858	rcef_seq_advance_finish	Advances task sequence directly to rcef_seq_task_finish
+overlays/group11/09569/ovl_09569.c	func_01B00868	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09569/ovl_09569.c	func_01B00878	megaton_target_hit_par_task	Applies rcefSetDamage(chr, status ? 0 : 2) and attaches impact particle 0 to target opt 0 at scale 0.05f
+overlays/group11/09569/ovl_09569.c	func_01B00948	megaton_caster_motion_176_wait	Sets caster motion 176 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09569/ovl_09569.c	func_01B009B8	megaton_caster_motion_177_delay	Sets caster motion 177 and waits 38 frames
+overlays/group11/09569/ovl_09569.c	func_01B00A00	megaton_caster_motion_178_wait	Sets caster motion 178 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09569/ovl_09569.c	func_01B00A70	megaton_caster_motion_179_wait	Sets caster motion 179 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09569/ovl_09569.c	func_01B00AE0	megaton_caster_motion_180_wait	Sets caster motion 180 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09569/ovl_09569.c	func_01B00B50	rcef_seq_reset_caster_and_finish	Calls rcefResetCasterMotion() and immediately marks task done
+overlays/group11/09569/ovl_09569.c	func_01B00B80	megaton_target_motion_72_wait	Sets targets[0] motion 72 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09569/ovl_09569.c	func_01B00BF0	megaton_target_motion_73_delay	Sets targets[0] motion 73 and waits 15 frames
+overlays/group11/09569/ovl_09569.c	func_01B00C38	megaton_target_motion_74_branch	Sets targets[0] motion 74 and branches on MsGetChrStatWeak(target) < 2 to recovery motion or reset
+overlays/group11/09569/ovl_09569.c	func_01B00CC8	megaton_target_recovery_motion_wait	Sets targets[0] recovery motion 35 (normal) or 36 (weak) and waits via rcefTaskWaitMotionSeq
+overlays/group11/09569/ovl_09569.c	func_01B00D50	rcef_seq_reset_target0_and_finish	Calls rcefResetMotion(targets[0]) and immediately marks task done
