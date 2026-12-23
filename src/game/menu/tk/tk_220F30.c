@@ -126,23 +126,21 @@ s32 BtlEnd_GetDataGil(void)
 
 void BtlEnd_AddAP(s32 id, s32 pos, s32 c)
 {
-    register s32 sum1 __asm__("$3");
-    register s32 cmp __asm__("$2");
     s32 cur = BtlEnd_GetSaveNextAP(id);
     s32 next = BtlEnd_GetNextAP(id);
+    s32 ap;
 
-    sum1 = cur + pos;
-    cmp = sum1 < next;
-    if (!cmp) {
-        s32 r = BtlEnd_GetSP(id);
-        s32 diff = next - cur;
-        __asm__("");
-        if (r == 0x62) {
-            pos = diff;
+    ap = cur + pos;
+    if (ap >= next) {
+        s32 sp = BtlEnd_GetSP(id);
+
+        ap = next - cur;
+        __asm__(""); /* DEBT(ORDER): keep the remainder before the test */
+        if (sp == 0x62) {
+            pos = ap;
         }
-        sum1 = cur + pos;
-        cmp = sum1 < next;
-        if (!cmp) {
+        ap = cur + pos;
+        if (ap >= next) {
             TOBtlEndSetFlagMark(id, c);
         }
     }
