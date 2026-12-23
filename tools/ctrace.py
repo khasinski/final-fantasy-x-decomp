@@ -22,6 +22,12 @@ CC = "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
 FLAGS = "-O2 -G0 -g0 -Iinclude -Ioverlays -DINCLUDE_ASM_USE_MACRO_INC=0"
 
 
+def newlib(path):
+    """The extra flags of config/cflags.txt for the files of newlib."""
+    line = re.search(r"^sdk/newlib/ (.*)$", (ROOT / "config/cflags.txt").read_text(), re.M)
+    return line[1] if "src/sdk/newlib/" in f"{path}/" else ""
+
+
 def function(asm, name):
     """The instructions of one function, with labels numbered from the start of the function."""
     m = re.search(rf"^{re.escape(name)}:\n(.*?)^\s*\.end\s+{re.escape(name)}\b", asm, re.M | re.S)
@@ -65,7 +71,7 @@ def old_headers(rev):
 
 def compile_all(sources, folder, old):
     """Compile (path, output) pairs, at most three at a time. The first one uses the headers in the options `old`."""
-    jobs = "\n".join(f"EE_TRACE=build/ctrace/{o}.txt {CC} -S -Bbuild/ctrace/ {'' if i else old}{FLAGS} -I{folder} {f} -o build/ctrace/{o}.s 2>build/ctrace/{o}.err"
+    jobs = "\n".join(f"EE_TRACE=build/ctrace/{o}.txt {CC} -S -Bbuild/ctrace/ {'' if i else old}{FLAGS} {newlib(folder)} -I{folder} {f} -o build/ctrace/{o}.s 2>build/ctrace/{o}.err"
                      for i, (f, o) in enumerate(sources))
     subprocess.run(["docker", "run", "-i", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c",
                     "xargs -P3 -d '\\n' -n1 sh -c"], input=jobs, capture_output=True, text=True)
@@ -133,7 +139,7 @@ def main():
         (ROOT / ref).write_text(old)
         if new != src:
             (ROOT / new).write_text((ROOT / src).read_text())
-        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {h}{FLAGS} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
+        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {h}{FLAGS} {newlib(src)} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
                         for n, f, h in zip(names, (ref, new), (old_headers(a.rev), "")))
         r = subprocess.run(["docker", "run", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c", cmd],
                            capture_output=True, text=True)

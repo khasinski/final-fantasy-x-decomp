@@ -2,8 +2,6 @@
    interleaves text/data/rodata/vutext/lit4 at fixed addresses. */
 INCLUDE config/undefined_syms_auto.txt
 INCLUDE config/undefined_funcs_auto.txt
-/* func_002EF0D0 is libc memset: gcc emits calls to it by name for mostly-zero aggregate initializers (yiAssert). */
-memset = 0x002EF0D0;
 /* DEBT(FAKE): alias names used by src/game/menu/tk/tk_242040.c to force per-access lui/addiu pairs */
 D_0069bbc0 = 0x0069BBC0;
 D_0069bba8 = 0x0069BBA8;
@@ -33,6 +31,59 @@ D_0057CB88 = 0x0057cb88;
 D_0057CB8C = 0x0057cb8c;
 /* data inside .text that splat folds into padding: absolute aliases */
 func_0017A540 = 0x17A540;
+/* newlib: names that code outside of it still uses */
+func_002E76D0 = atan;
+func_002E7B28 = cos;
+func_002E8278 = sin;
+func_002E8370 = atanf;
+func_002E8648 = cosf;
+func_002E89C0 = sinf;
+func_002E8AB0 = tanf;
+func_002E8B38 = acos;
+func_002E8C28 = atan2;
+func_002E8D40 = fmod;
+func_002E8E60 = pow;
+func_002E9290 = sqrt;
+func_002E94A0 = atan2f;
+func_002ED098 = atoi;
+func_002ED0C0 = atol;
+func_002ED0E0 = bzero;
+func_002ED118 = __errno;
+func_002ED128 = fclose;
+func_002ED4F0 = _cleanup;
+func_002ED670 = fopen;
+func_002ED6A0 = fprintf;
+func_002EEE88 = memcmp;
+func_002EEF1C = memcpy;
+func_002EEFCC = memmove;
+func_002EF0D0 = memset;
+func_002EF240 = printf;
+func_002EF340 = qsort;
+func_002EFD68 = srand;
+func_002EFD78 = rand;
+func_002F0008 = sprintf;
+func_002F032C = strcat;
+func_002F0458 = strchr;
+func_002F05E8 = strcmp;
+func_002F072C = strcpy;
+func_002F0840 = strlen;
+func_002F0978 = strncasecmp;
+func_002F0A58 = strncmp;
+func_002F0C10 = strncpy;
+func_002F0DD0 = strrchr;
+func_002F2110 = tolower;
+func_002F2130 = toupper;
+func_002F46B0 = vsprintf;
+g_LibcImpurePtr = _impure_ptr;
+/* the system calls that newlib expects */
+_open = func_002F89F8;
+_close = func_002F8A20;
+_read = func_002F8980;
+_write = func_002F8900;
+_lseek = func_002F8A30;
+_fstat = fstat;
+_sbrk = func_002F8A38;
+errno = 0x0057CBC0;
 /* ee-gcc soft-float libcall names (what the compiler emits for double arithmetic/conversions) */
 dpadd = func_002EBBB0;
 dpsub = func_002EBC08;
@@ -44,7 +95,6 @@ dptoul = func_002EC338;
 dptofp = func_002EC440;
 fptoui = 0x2ECF38;
 fptodp = func_002ED038;
-sqrtf = 0x2E9708;
 __fixdfdi = 0x300350;
 __fixunssfdi = func_002EA358;
 __udivdi3 = func_002EAC90;
@@ -57,7 +107,9 @@ SECTIONS
 @TEXT_OBJS@
     }
     . = 0x300500;
-    .data : { build/asm/data/data.data.s.o(.data) }
+    .data : SUBALIGN(1) {
+@DATA_OBJS@
+    }
     . = 0x568f00;
     .rodata : SUBALIGN(1) {   /* every piece/table is placed by an explicit `. = ADDR` */
 @RODATA_OBJS@

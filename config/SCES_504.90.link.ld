@@ -2,8 +2,6 @@
    interleaves text/data/rodata/vutext/lit4 at fixed addresses. */
 INCLUDE config/undefined_syms_auto.txt
 INCLUDE config/undefined_funcs_auto.txt
-/* func_002EF0D0 is libc memset: gcc emits calls to it by name for mostly-zero aggregate initializers (yiAssert). */
-memset = 0x002EF0D0;
 /* DEBT(FAKE): alias names used by src/game/menu/tk/tk_242040.c to force per-access lui/addiu pairs */
 D_0069bbc0 = 0x0069BBC0;
 D_0069bba8 = 0x0069BBA8;
@@ -33,6 +31,59 @@ D_0057CB88 = 0x0057cb88;
 D_0057CB8C = 0x0057cb8c;
 /* data inside .text that splat folds into padding: absolute aliases */
 func_0017A540 = 0x17A540;
+/* newlib: names that code outside of it still uses */
+func_002E76D0 = atan;
+func_002E7B28 = cos;
+func_002E8278 = sin;
+func_002E8370 = atanf;
+func_002E8648 = cosf;
+func_002E89C0 = sinf;
+func_002E8AB0 = tanf;
+func_002E8B38 = acos;
+func_002E8C28 = atan2;
+func_002E8D40 = fmod;
+func_002E8E60 = pow;
+func_002E9290 = sqrt;
+func_002E94A0 = atan2f;
+func_002ED098 = atoi;
+func_002ED0C0 = atol;
+func_002ED0E0 = bzero;
+func_002ED118 = __errno;
+func_002ED128 = fclose;
+func_002ED4F0 = _cleanup;
+func_002ED670 = fopen;
+func_002ED6A0 = fprintf;
+func_002EEE88 = memcmp;
+func_002EEF1C = memcpy;
+func_002EEFCC = memmove;
+func_002EF0D0 = memset;
+func_002EF240 = printf;
+func_002EF340 = qsort;
+func_002EFD68 = srand;
+func_002EFD78 = rand;
+func_002F0008 = sprintf;
+func_002F032C = strcat;
+func_002F0458 = strchr;
+func_002F05E8 = strcmp;
+func_002F072C = strcpy;
+func_002F0840 = strlen;
+func_002F0978 = strncasecmp;
+func_002F0A58 = strncmp;
+func_002F0C10 = strncpy;
+func_002F0DD0 = strrchr;
+func_002F2110 = tolower;
+func_002F2130 = toupper;
+func_002F46B0 = vsprintf;
+g_LibcImpurePtr = _impure_ptr;
+/* the system calls that newlib expects */
+_open = func_002F89F8;
+_close = func_002F8A20;
+_read = func_002F8980;
+_write = func_002F8900;
+_lseek = func_002F8A30;
+_fstat = fstat;
+_sbrk = func_002F8A38;
+errno = 0x0057CBC0;
 /* ee-gcc soft-float libcall names (what the compiler emits for double arithmetic/conversions) */
 dpadd = func_002EBBB0;
 dpsub = func_002EBC08;
@@ -44,7 +95,6 @@ dptoul = func_002EC338;
 dptofp = func_002EC440;
 fptoui = 0x2ECF38;
 fptodp = func_002ED038;
-sqrtf = 0x2E9708;
 __fixdfdi = 0x300350;
 __fixunssfdi = func_002EA358;
 __udivdi3 = func_002EAC90;
@@ -436,31 +486,136 @@ SECTIONS
         build/src/sdk/libmc/libmc.c.o(.text)
         build/src/sdk/libcdvd/libcdvd.c.o(.text)
         build/src/sdk/libipu/libipu_2E2220.c.o(.text)
-        build/src/sdk/newlib/libm/libm_2E2830.c.o(.text)
-        build/src/sdk/newlib/libm/libm_2E4250.c.o(.text)
-        build/src/sdk/newlib/libm/libm_2E7C68.c.o(.text)
-        build/src/sdk/newlib/libm/libm_2E7E60.c.o(.text)
+        build/src/sdk/newlib/libm/math/e_acos.c.o(.text)
+        build/src/sdk/newlib/libm/math/e_atan2.c.o(.text)
+        build/src/sdk/newlib/libm/math/e_fmod.c.o(.text)
+        build/src/sdk/newlib/libm/math/e_pow.c.o(.text)
+        build/src/sdk/newlib/libm/math/e_rem_pio2.c.o(.text)
+        build/src/sdk/newlib/libm/math/e_sqrt.c.o(.text)
+        build/src/sdk/newlib/libm/math/ef_acos.c.o(.text)
+        build/src/sdk/newlib/libm/math/ef_atan2.c.o(.text)
+        build/src/sdk/newlib/libm/math/ef_fmod.c.o(.text)
+        build/src/sdk/newlib/libm/math/ef_rem_pio2.c.o(.text)
+        build/src/sdk/newlib/libm/math/ef_sqrt.c.o(.text)
+        build/src/sdk/newlib/libm/math/k_cos.c.o(.text)
+        build/src/sdk/newlib/libm/math/k_rem_pio2.c.o(.text)
+        build/src/sdk/newlib/libm/math/k_sin.c.o(.text)
+        build/src/sdk/newlib/libm/math/kf_cos.c.o(.text)
+        build/src/sdk/newlib/libm/math/kf_rem_pio2.c.o(.text)
+        build/src/sdk/newlib/libm/math/kf_sin.c.o(.text)
+        build/src/sdk/newlib/libm/math/kf_tan.c.o(.text)
+        build/src/sdk/newlib/libm/math/s_atan.c.o(.text)
+        build/src/sdk/newlib/libm/common/s_copysign.c.o(.text)
+        build/src/sdk/newlib/libm/math/s_cos.c.o(.text)
+        build/src/sdk/newlib/libm/math/s_fabs.c.o(.text)
+        build/src/sdk/newlib/libm/common/s_finite.c.o(.text)
+        build/src/sdk/newlib/libm/math/s_floor.c.o(.text)
+        build/src/sdk/newlib/libm/math/s_infconst.c.o(.text)
+        build/src/sdk/newlib/libm/math/s_isnan.c.o(.text)
+        build/src/sdk/newlib/libm/common/s_lib_ver.c.o(.text)
+        build/src/sdk/newlib/libm/common/s_matherr.c.o(.text)
+        build/src/sdk/newlib/libm/common/s_rint.c.o(.text)
+        build/src/sdk/newlib/libm/common/s_scalbn.c.o(.text)
+        build/src/sdk/newlib/libm/math/s_sin.c.o(.text)
+        build/src/sdk/newlib/libm/math/sf_atan.c.o(.text)
+        build/src/sdk/newlib/libm/common/sf_copysign.c.o(.text)
+        build/src/sdk/newlib/libm/math/sf_cos.c.o(.text)
+        build/src/sdk/newlib/libm/math/sf_fabs.c.o(.text)
+        build/src/sdk/newlib/libm/math/sf_floor.c.o(.text)
+        build/src/sdk/newlib/libm/math/sf_isnan.c.o(.text)
+        build/src/sdk/newlib/libm/common/sf_scalbn.c.o(.text)
+        build/src/sdk/newlib/libm/math/sf_sin.c.o(.text)
+        build/src/sdk/newlib/libm/math/sf_tan.c.o(.text)
+        build/src/sdk/newlib/libm/math/w_acos.c.o(.text)
+        build/src/sdk/newlib/libm/math/w_atan2.c.o(.text)
+        build/src/sdk/newlib/libm/math/w_fmod.c.o(.text)
+        build/src/sdk/newlib/libm/math/w_pow.c.o(.text)
+        build/src/sdk/newlib/libm/math/w_sqrt.c.o(.text)
+        build/src/sdk/newlib/libm/math/wf_acos.c.o(.text)
+        build/src/sdk/newlib/libm/math/wf_atan2.c.o(.text)
+        build/src/sdk/newlib/libm/math/wf_fmod.c.o(.text)
+        build/src/sdk/newlib/libm/math/wf_sqrt.c.o(.text)
         . = 0x2e9828 - 0x100000;
-        build/src/sdk/libgcc/libgcc_2E9828.c.o(.text)
+        build/src/sdk/libgraph/libgraph_2E9828.c.o(.text)
+        build/src/sdk/newlib/libm/common/s_modf.c.o(.text)
+        build/src/sdk/libgcc/libgcc2.c.o(.text)
         build/src/sdk/libgcc/fp_bit.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2ED078.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2ED128.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2ED128_2EEDA8.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2EEF1C.c.o(.text)
-        build/src/sdk/newlib/libc/memset.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2EF0D0.c.o(.text)
-        build/src/sdk/newlib/libc/strcat.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2F032C.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2F032C_2F05E8.c.o(.text)
-        build/src/sdk/newlib/libc/strlen.c.o(.text)
-        build/src/sdk/newlib/libc/strncasecmp.c.o(.text)
-        build/src/sdk/newlib/libc/strncmp.c.o(.text)
-        build/src/sdk/newlib/libc/strncpy.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2F0840.c.o(.text)
-        build/src/sdk/newlib/libc/vfprintf.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2F3A70.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2F3A70_2F5CB8.c.o(.text)
-        build/src/sdk/newlib/libc/libc_2F7A50.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/atof.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/atoi.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/atol.c.o(.text)
+        build/src/sdk/newlib/libc/string/bzero.c.o(.text)
+        build/src/sdk/newlib/libc/ctype/ctype_.c.o(.text)
+        build/src/sdk/newlib/libc/errno/errno.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/fclose.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/fflush.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/findfp.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/fopen.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/fprintf.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/freer.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/fseek.c.o(.text)
+        build/src/sdk/newlib/libc/reent/fstatr.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/fwalk.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/getenv.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/getenv_r.c.o(.text)
+        build/src/sdk/newlib/libc/reent/impure.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/makebuf.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/mallocr.c.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/memchr.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/memcmp.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/memcpy.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/memmove.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/memset.S.o(.text)
+        build/src/sdk/newlib/libc/stdlib/mlock.c.o(.text)
+        build/src/sdk/newlib/libc/reent/openr.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/printf.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/puts.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/qsort.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/rand.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/refill.c.o(.text)
+        build/src/sdk/newlib/libc/reent/sbrkr.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/sprintf.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/sscanf.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/stdio.c.o(.text)
+        build/src/sdk/newlib/libc/string/strcasecmp.c.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/strcat.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/strchr.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/strcmp.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/strcpy.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/strlen.S.o(.text)
+        build/src/sdk/newlib/libc/string/strncasecmp.c.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/strncmp.S.o(.text)
+        build/src/sdk/newlib/libc/machine/r5900/strncpy.S.o(.text)
+        build/src/sdk/newlib/libc/string/strrchr.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/strtod.c.o(.text)
+        build/src/sdk/newlib/libc/string/strtok.c.o(.text)
+        build/src/sdk/newlib/libc/string/strtok_r.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/strtol.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/system.c.o(.text)
+        build/src/sdk/newlib/libc/ctype/tolower.c.o(.text)
+        build/src/sdk/newlib/libc/ctype/toupper.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/vfprintf.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/vfscanf.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/vprintf.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/vsprintf.c.o(.text)
+        build/src/sdk/newlib/libc/reent/writer.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/wsetup.c.o(.text)
+        build/src/sdk/newlib/libc/reent/closer.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/dtoa.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/environ.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/envlock.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/flags.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/fread.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/fvwrite.c.o(.text)
+        build/src/sdk/newlib/libc/locale/locale.c.o(.text)
+        build/src/sdk/newlib/libc/reent/lseekr.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/mbtowc_r.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/mprec.c.o(.text)
+        build/src/sdk/newlib/libc/reent/readr.c.o(.text)
+        build/src/sdk/newlib/libm/math/s_isinf.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/strtoul.c.o(.text)
+        build/src/sdk/newlib/libc/stdio/ungetc.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/callocr.c.o(.text)
+        build/src/sdk/newlib/libc/stdlib/reallocr.c.o(.text)
         build/src/sdk/libkernl/tty.c.o(.text)
         build/src/sdk/libkernl/tty_2F9090.c.o(.text)
         build/src/sdk/libkernl/tty_2F9168.c.o(.text)
@@ -472,7 +627,20 @@ SECTIONS
         build/src/sdk/libkernl/iopreset.c.o(.text)
     }
     . = 0x300500;
-    .data : { build/asm/data/data.data.s.o(.data) }
+    .data : SUBALIGN(1) {
+        . = 0x300500 - 0x300500;
+        build/build/cut/data.data_00300500.s.o(.data)
+        . = 0x567eb8 - 0x300500;
+        build/src/sdk/newlib/libc/reent/impure.c.o(.data)
+        . = 0x5681a8 - 0x300500;
+        build/src/sdk/newlib/libc/stdlib/mallocr.c.o(.data)
+        . = 0x568600 - 0x300500;
+        build/src/sdk/newlib/libc/stdlib/environ.c.o(.data)
+        . = 0x568608 - 0x300500;
+        build/src/sdk/newlib/libc/locale/locale.c.o(.data)
+        . = 0x568620 - 0x300500;
+        build/build/cut/data.data_00568620.s.o(.data)
+    }
     . = 0x568f00;
     .rodata : SUBALIGN(1) {   /* every piece/table is placed by an explicit `. = ADDR` */
         . = 0x568f00 - 0x568f00;
@@ -1338,39 +1506,105 @@ SECTIONS
         . = 0x5769f0 - 0x568f00;
         build/src/game/platform/ffx_2DC650.c.o(.rodata.cjt0)
         . = 0x576a08 - 0x568f00;
-        build/asm/data/rodata/piece_00576A08.s.o(.rodata)
-        . = 0x576e60 - 0x568f00;
-        build/src/sdk/newlib/libm/libm_2E2830.c.o(.rodata)
-        . = 0x5773f0 - 0x568f00;
-        build/src/sdk/newlib/libm/libm_2E4250.c.o(.rodata)
-        . = 0x577c70 - 0x568f00;
-        build/src/sdk/newlib/libm/libm_2E7E60.c.o(.rodata)
+        build/build/cut/piece_00576A08_00576A08.s.o(.rodata)
+        . = 0x576df0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/e_acos.c.o(.rodata)
+        . = 0x576f80 - 0x568f00;
+        build/src/sdk/newlib/libm/math/e_atan2.c.o(.rodata)
+        . = 0x577030 - 0x568f00;
+        build/src/sdk/newlib/libm/math/e_fmod.c.o(.rodata)
+        . = 0x577048 - 0x568f00;
+        build/src/sdk/newlib/libm/math/e_pow.c.o(.rodata)
+        . = 0x577218 - 0x568f00;
+        build/src/sdk/newlib/libm/math/e_rem_pio2.c.o(.rodata)
+        . = 0x577468 - 0x568f00;
+        build/src/sdk/newlib/libm/math/e_sqrt.c.o(.rodata)
+        . = 0x577478 - 0x568f00;
+        build/src/sdk/newlib/libm/math/ef_acos.c.o(.rodata)
+        . = 0x5774b0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/ef_atan2.c.o(.rodata)
+        . = 0x5774d0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/ef_fmod.c.o(.rodata)
+        . = 0x5774e0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/ef_rem_pio2.c.o(.rodata)
+        . = 0x5778a0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/ef_sqrt.c.o(.rodata)
+        . = 0x5778a8 - 0x568f00;
+        build/src/sdk/newlib/libm/math/k_cos.c.o(.rodata)
+        . = 0x577910 - 0x568f00;
+        build/src/sdk/newlib/libm/math/k_rem_pio2.c.o(.rodata)
+        . = 0x577980 - 0x568f00;
+        build/src/sdk/newlib/libm/math/k_sin.c.o(.rodata)
+        . = 0x5779f0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/kf_cos.c.o(.rodata)
+        . = 0x577a10 - 0x568f00;
+        build/src/sdk/newlib/libm/math/kf_rem_pio2.c.o(.rodata)
+        . = 0x577a5c - 0x568f00;
+        build/src/sdk/newlib/libm/math/kf_sin.c.o(.rodata)
+        . = 0x577a78 - 0x568f00;
+        build/src/sdk/newlib/libm/math/kf_tan.c.o(.rodata)
+        . = 0x577ac0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/s_atan.c.o(.rodata)
+        . = 0x577b70 - 0x568f00;
+        build/src/sdk/newlib/libm/math/s_floor.c.o(.rodata)
+        . = 0x577b80 - 0x568f00;
+        build/src/sdk/newlib/libm/math/s_infconst.c.o(.rodata)
+        . = 0x577b88 - 0x568f00;
+        build/src/sdk/newlib/libm/common/s_lib_ver.c.o(.rodata)
+        . = 0x577b90 - 0x568f00;
+        build/src/sdk/newlib/libm/common/s_rint.c.o(.rodata)
+        . = 0x577ba0 - 0x568f00;
+        build/src/sdk/newlib/libm/common/s_scalbn.c.o(.rodata)
+        . = 0x577bd0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/sf_atan.c.o(.rodata)
+        . = 0x577c24 - 0x568f00;
+        build/src/sdk/newlib/libm/math/sf_cos.c.o(.rodata)
+        . = 0x577c28 - 0x568f00;
+        build/src/sdk/newlib/libm/math/sf_floor.c.o(.rodata)
+        . = 0x577c2c - 0x568f00;
+        build/src/sdk/newlib/libm/common/sf_scalbn.c.o(.rodata)
+        . = 0x577c40 - 0x568f00;
+        build/src/sdk/newlib/libm/math/w_acos.c.o(.rodata)
+        . = 0x577c48 - 0x568f00;
+        build/src/sdk/newlib/libm/math/w_atan2.c.o(.rodata)
+        . = 0x577c50 - 0x568f00;
+        build/src/sdk/newlib/libm/math/w_fmod.c.o(.rodata)
+        . = 0x577c60 - 0x568f00;
+        build/src/sdk/newlib/libm/math/w_pow.c.o(.rodata)
         . = 0x577c80 - 0x568f00;
-        build/asm/data/rodata/piece_00577C80.s.o(.rodata)
+        build/src/sdk/newlib/libm/math/w_sqrt.c.o(.rodata)
+        . = 0x577c90 - 0x568f00;
+        build/src/sdk/newlib/libm/math/wf_acos.c.o(.rodata)
+        . = 0x577c98 - 0x568f00;
+        build/src/sdk/newlib/libm/math/wf_atan2.c.o(.rodata)
+        . = 0x577ca0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/wf_fmod.c.o(.rodata)
+        . = 0x577cb0 - 0x568f00;
+        build/src/sdk/newlib/libm/math/wf_sqrt.c.o(.rodata)
+        . = 0x577cc0 - 0x568f00;
+        build/src/sdk/newlib/libm/common/s_modf.c.o(.rodata)
+        . = 0x577cc8 - 0x568f00;
+        build/build/cut/piece_00577C80_00577CC8.s.o(.rodata)
+        . = 0x5780c8 - 0x568f00;
+        build/src/sdk/newlib/libc/ctype/ctype_.c.o(.rodata)
+        . = 0x5781d0 - 0x568f00;
+        build/src/sdk/newlib/libc/reent/impure.c.o(.rodata)
+        . = 0x5781d8 - 0x568f00;
+        build/src/sdk/newlib/libc/stdio/puts.c.o(.rodata)
         . = 0x5781e0 - 0x568f00;
-        build/src/sdk/newlib/libc/libc_2F0840.c.o(.rodata.cjt0)
-        . = 0x578298 - 0x568f00;
-        build/src/sdk/newlib/libc/libc_2F0840.c.o(.rodata)
+        build/src/sdk/newlib/libc/stdlib/strtod.c.o(.rodata)
         . = 0x5782b0 - 0x568f00;
-        build/asm/data/rodata/piece_005782B0.s.o(.rodata)
-        . = 0x578350 - 0x568f00;
-        build/src/sdk/newlib/libc/vfprintf.c.o(.rodata.cjt0)
+        build/src/sdk/newlib/libc/stdio/vfprintf.c.o(.rodata)
         . = 0x5784c0 - 0x568f00;
-        build/asm/data/rodata/piece_005784C0.s.o(.rodata)
-        . = 0x5784f0 - 0x568f00;
-        build/src/sdk/newlib/libc/libc_2F3A70.c.o(.rodata.cjt0)
-        . = 0x5786e0 - 0x568f00;
-        build/src/sdk/newlib/libc/libc_2F3A70.c.o(.rodata.cjt1)
-        . = 0x578700 - 0x568f00;
-        build/src/sdk/newlib/libc/libc_2F3A70.c.o(.rodata.cjt2)
-        . = 0x578840 - 0x568f00;
-        build/src/sdk/newlib/libc/libc_2F3A70.c.o(.rodata.cjt3)
+        build/src/sdk/newlib/libc/stdio/vfscanf.c.o(.rodata)
         . = 0x578930 - 0x568f00;
-        build/src/sdk/newlib/libc/libc_2F3A70.c.o(.rodata)
-        . = 0x578970 - 0x568f00;
-        build/src/sdk/newlib/libc/libc_2F3A70.c.o(.rodata.cjt4)
+        build/src/sdk/newlib/libc/stdlib/dtoa.c.o(.rodata)
         . = 0x578988 - 0x568f00;
-        build/asm/data/rodata/piece_00578988.s.o(.rodata)
+        build/src/sdk/newlib/libc/locale/locale.c.o(.rodata)
+        . = 0x5789d0 - 0x568f00;
+        build/src/sdk/newlib/libc/stdlib/mprec.c.o(.rodata)
+        . = 0x578af8 - 0x568f00;
+        build/build/cut/piece_00578988_00578AF8.s.o(.rodata)
         . = 0x578ba8 - 0x568f00;
         build/src/sdk/libkernl/tty_2F9318.c.o(.rodata)
         . = 0x578bc0 - 0x568f00;
@@ -1452,54 +1686,6 @@ D_0056F6E8 = 0x56f6e8;
 D_0056F6F0 = 0x56f6f0;
 D_0056F6F8 = 0x56f6f8;
 D_0056F700 = 0x56f700;
-g_LibmTwoOverPi = 0x577218;
-g_LibmNpio2Hw = 0x577320;
-D_00577468 = 0x577468;
-D_005774C8 = 0x5774c8;
-g_LibmFmodfZero = 0x5774d8;
-g_LibmTwoOverPiF = 0x5774e0;
-g_LibmNpio2Hwf = 0x5777f8;
-g_LibmKernelCosC6 = 0x5778e0;
-g_LibmKernelCosC5 = 0x5778e8;
-g_LibmKernelCosC4 = 0x5778f0;
-g_LibmKernelCosC3 = 0x5778f8;
-g_LibmKernelCosC2 = 0x577900;
-g_LibmKernelCosC1 = 0x577908;
-g_LibmRemPio2InitJk = 0x577910;
-g_LibmRemPio2PIo2 = 0x577920;
-D_005779B8 = 0x5779b8;
-D_005779C0 = 0x5779c0;
-D_005779C8 = 0x5779c8;
-D_005779D0 = 0x5779d0;
-D_005779D8 = 0x5779d8;
-D_005779E0 = 0x5779e0;
-D_005779E8 = 0x5779e8;
-g_LibmRemPio2fInitJk = 0x577a10;
-g_LibmRemPio2fPIo2 = 0x577a20;
-g_LibmKernelTanfT = 0x577a88;
-g_LibmAtanHi = 0x577ac0;
-D_00577AD8 = 0x577ad8;
-g_LibmAtanLo = 0x577ae0;
-D_00577AF8 = 0x577af8;
-g_LibmAtanCoef = 0x577b00;
-g_LibmAtanHuge = 0x577b68;
-g_LibmFloorHuge = 0x577b78;
-g_LibmInfinity = 0x577b80;
-g_LibmLibVersion = 0x577b88;
-g_LibmRintTwo52 = 0x577b90;
-g_LibmScalbnTiny = 0x577bc0;
-g_LibmScalbnHuge = 0x577bc8;
-g_LibmAtanfHi = 0x577bd0;
-D_00577BDC = 0x577bdc;
-g_LibmAtanfLo = 0x577be0;
-D_00577BEC = 0x577bec;
-g_LibmAtanfCoef = 0x577bf0;
-g_LibmExcNameAcos = 0x577c40;
-g_LibmExcNameAtan2 = 0x577c48;
-g_LibmExcNameFmod = 0x577c50;
-D_00577C58 = 0x577c58;
-g_LibmExcNamePow = 0x577c60;
-D_00577C68 = 0x577c68;
 D_00569FC8 = 0x569fc8;
 D_0056EA98 = 0x56ea98;
 D_0056D100 = 0x56d100;
