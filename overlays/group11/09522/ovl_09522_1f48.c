@@ -52,7 +52,7 @@ void jecht_bomber_hit_task(Ovl09522Ctx *a0)
             break;
         }
         s0->state = 20;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
         s0->timer = 25;
@@ -64,7 +64,7 @@ void jecht_bomber_hit_task(Ovl09522Ctx *a0)
         s0->f3c -= 0.02f;
         if (s0->f3c <= 0.0f) {
             s0->state = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         s0->f30 -= s0->f3c;
         break;
@@ -85,7 +85,7 @@ void jecht_bomber_hit_task(Ovl09522Ctx *a0)
             break;
         }
         s0->state = 30;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 30:
         s0->substate = 10;
@@ -97,7 +97,7 @@ void jecht_bomber_hit_task(Ovl09522Ctx *a0)
         if (s0->f30 >= 1.0f) {
             s0->f30 = 1.0f;
             s0->state = 10000;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
