@@ -1,5 +1,5 @@
 #include "model_particle_scene.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_resident.h"
 extern ParticleScene9607 *D_01B0BC98;
@@ -14,11 +14,6 @@ extern void *effect_target_get_chr_id(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_motion_seq_end(void *, int);
 extern void effect_set_other_allies_visible(int);
-
-static inline void copy_vec(void *dst, void *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void dark_hellfire_targets_hit_start(void)
 {
