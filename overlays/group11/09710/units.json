@@ -414,7 +414,7 @@
     "discovered_code_bytes": 160,
     "syms": {
       "chr_get_elem_mtx_normalized": "0x01B03508",
-      "func_01B03608": "0x01B03608",
+      "mtx_make_scale_uniform": "0x01B03608",
       "mtx_look_dir": "0x01B03698"
     }
   },
@@ -514,7 +514,7 @@
       "D_01B012C8": "0x01B012C8",
       "D_01B04C40": "0x01B04C40",
       "chr_get_elem_mtx_normalized": "0x01B03508",
-      "func_01B03608": "0x01B03608",
+      "mtx_make_scale_uniform": "0x01B03608",
       "mtx_look_dir": "0x01B03698",
       "func_01B03970": "0x01B03970",
       "func_01B04860": "0x01B04860"
@@ -538,7 +538,7 @@
       "D_01B012C8": "0x01B012C8",
       "D_01B04C70": "0x01B04C70",
       "chr_get_elem_mtx_normalized": "0x01B03508",
-      "func_01B03608": "0x01B03608",
+      "mtx_make_scale_uniform": "0x01B03608",
       "mtx_look_dir": "0x01B03698",
       "func_01B03970": "0x01B03970",
       "func_01B04860": "0x01B04860"
@@ -640,7 +640,7 @@
       "D_01B012C8": "0x01B012C8",
       "D_01B04D90": "0x01B04D90",
       "chr_get_elem_mtx_normalized": "0x01B03508",
-      "func_01B03608": "0x01B03608",
+      "mtx_make_scale_uniform": "0x01B03608",
       "mtx_look_dir": "0x01B03698",
       "func_01B03970": "0x01B03970",
       "func_01B04860": "0x01B04860"

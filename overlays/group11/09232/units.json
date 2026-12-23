@@ -520,7 +520,7 @@
       "D_01B00808": "0x01B00808",
       "D_01B009D0": "0x01B009D0",
       "D_01B00A50": "0x01B00A50",
-      "func_01B02610": "0x01B02610",
+      "mtx_make_scale_uniform": "0x01B02610",
       "mtx_look_dir": "0x01B026A0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

@@ -9,7 +9,7 @@ extern char D_01B02508[];
 
 void chr_get_elem_mtx_normalized(void *, int, float (*)[4]);
 void mtx_look_dir(float (*)[4], float *);
-void func_01B01E08(float (*)[4], float);
+void mtx_make_scale_uniform(float (*)[4], float);
 int func_01B02170(char *, ...);
 
 void func_01B00BB8(float (*out)[4], void *chr, int bone, float y, float s)
@@ -25,7 +25,7 @@ void func_01B00BB8(float (*out)[4], void *chr, int bone, float y, float s)
     mtx_look_dir(m0, v);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = y;
-    func_01B01E08(m2, s);
+    mtx_make_scale_uniform(m2, s);
     sceVu0MulMatrix(out, m0, m2);
 }
 

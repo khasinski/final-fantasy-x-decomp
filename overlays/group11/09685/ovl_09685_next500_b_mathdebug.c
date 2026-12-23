@@ -17,7 +17,7 @@ void chr_get_elem_mtx_normalized(void *a, int b, float *m)
     Ch_ElemGetMatrix(a, b, m);
     mtx_normalize_3x3(m);
 }
-void func_01B024D0(float *dst, float *src)
+void mtx_copy_z_axis(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }
@@ -27,7 +27,7 @@ void func_01B024D8(float *v)
     OVL_VEC3_RANDOM_UNIT_BODY(v);
 }
 
-void func_01B025A8(float *m, float scale)
+void mtx_make_scale_uniform(float *m, float scale)
 {
     sceVu0UnitMatrix(m);
     m[10] = scale;

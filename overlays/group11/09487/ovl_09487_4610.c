@@ -14,7 +14,7 @@ int func_01B04610(void)
     float mat[4][4];
 
     func_01B03700(&D_01B00A50, D_01B00A94);
-    func_01B04E38(mat, D_01B00760 * 0.00100000005f);
+    mtx_make_scale_uniform(mat, D_01B00760 * 0.00100000005f);
     sceVu0MulMatrix(&D_01B05C90, &D_01B00A50, mat);
     Ch_SetOrgMatrix(D_01B00658, &D_01B05C90);
     effect_sys_motion_seq_update(&D_01B03408);

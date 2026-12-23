@@ -58,7 +58,7 @@ int func_01B016B8(Slot80 *p)
     mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = D_01B00634;
-    func_01B020C8(m2, p->pose.scale[0]);
+    mtx_make_scale_uniform(m2, p->pose.scale[0]);
     sceVu0MulMatrix(m0, m0, m2);
     sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);

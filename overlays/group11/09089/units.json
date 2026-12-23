@@ -132,7 +132,7 @@
       "func_002DD0B0": "0x002DD0B0",
       "func_002DD0C0": "0x002DD0C0",
       "chr_get_elem_mtx_normalized": "0x01B01C38",
-      "func_01B01D38": "0x01B01D38",
+      "mtx_make_scale_uniform": "0x01B01D38",
       "func_01B020A0": "0x01B020A0",
       "func_01B02430": "0x01B02430"
     }
@@ -172,7 +172,7 @@
       "func_002DD128": "0x002DD128",
       "func_002DD270": "0x002DD270",
       "chr_get_elem_mtx_normalized": "0x01B01C38",
-      "func_01B01D38": "0x01B01D38",
+      "mtx_make_scale_uniform": "0x01B01D38",
       "func_01B020A0": "0x01B020A0",
       "func_01B02430": "0x01B02430"
     }
@@ -263,7 +263,7 @@
       "func_002DCE38": "0x002DCE38",
       "func_002DD0B0": "0x002DD0B0",
       "chr_get_elem_mtx_normalized": "0x01B01C38",
-      "func_01B01D38": "0x01B01D38",
+      "mtx_make_scale_uniform": "0x01B01D38",
       "mtx_look_dir": "0x01B01DC8"
     }
   },

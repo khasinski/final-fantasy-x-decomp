@@ -40,7 +40,7 @@ extern u8 D_01B016D0[];
 extern u8 D_01B01870[];
 extern u8 D_01BB9DC0[];
 
-extern void func_01B00E68(float *, float);
+extern void mtx_make_scale_uniform(float *, float);
 extern void func_01B01288(void *, void *, int);
 extern void timed_effect_ring_update(void *);
 extern int func_01B01460(void *);
@@ -108,7 +108,7 @@ int func_01B00870(Slot80 *o)
     sceVu0CopyMatrix(D_01B004D0, m1);
     sceVu0ApplyMatrix(v, m1, &o->pose.position.x);
     sceVu0CopyVector(&D_01B004D0[12], v);
-    func_01B00E68(m3, o->pose.scale[0]);
+    mtx_make_scale_uniform(m3, o->pose.scale[0]);
     sceVu0MulMatrix(D_01B004D0, D_01B004D0, m3);
     sceVu0CopyMatrix(g_pppWorldMatrix, D_01B004D0);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);

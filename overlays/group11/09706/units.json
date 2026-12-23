@@ -103,7 +103,7 @@
       "func_002DD0C0": "0x002DD0C0",
       "func_002DCE08": "0x002DCE08",
       "func_002DD0B0": "0x002DD0B0",
-      "func_01B00F50": "0x01B00F50",
+      "mtx_make_scale_uniform": "0x01B00F50",
       "func_002DCE38": "0x002DCE38",
       "func_00267658": "0x00267658"
     },

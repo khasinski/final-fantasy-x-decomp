@@ -53,7 +53,7 @@
       "D_01B016D0": "0x01B016D0",
       "D_01B01870": "0x01B01870",
       "D_01BB9DC0": "0x01BB9DC0",
-      "func_01B00E68": "0x01B00E68",
+      "mtx_make_scale_uniform": "0x01B00E68",
       "func_01B01288": "0x01B01288",
       "timed_effect_ring_update": "0x01B01308",
       "func_01B01460": "0x01B01460",

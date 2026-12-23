@@ -2546,3 +2546,60 @@ overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B023D8	mtx_normali
 overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02418	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
 overlays/group11/09755/ovl_09755_main.c	func_01B00D20	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
 overlays/group11/09755/ovl_09755_main.c	func_01B00D60	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01C60	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01D38	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B02D80	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B02500	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B02610	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09250/ovl_09250_more_math0.c	func_01B01A08	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09250/ovl_09250_more_math0.c	func_01B01AE0	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09299/ovl_09299_helpers.c	func_01B01298	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09299/ovl_09299_helpers.c	func_01B01370	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B037A8	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B038B8	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09473/ovl_09473_math.c	func_01B00E50	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09473/ovl_09473_math.c	func_01B00F60	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04D28	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04E38	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09541/ovl_09541_helpers.c	func_01B00C78	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09541/ovl_09541_helpers.c	func_01B00D50	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09542/ovl_09542.c	func_01B00EF8	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09542/ovl_09542.c	func_01B00FD0	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09549/ovl_09549_helpers.c	func_01B05FB0	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09549/ovl_09549_helpers.c	func_01B06088	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B016B0	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B017C0	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09575/ovl_09575_more_math.c	func_01B01650	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09575/ovl_09575_more_math.c	func_01B01760	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01130	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01208	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B01FB0	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B02088	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09605/ovl_09605_helpers.c	func_01B00C38	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09605/ovl_09605_helpers.c	func_01B00D10	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09660/ovl_09660.c	func_01B00BA8	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09660/ovl_09660.c	func_01B00C80	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09661/ovl_09661_helpers.c	func_01B00D80	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09661/ovl_09661_helpers.c	func_01B00E58	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B024D0	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B025A8	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09702/ovl_09702_math.c	func_01B00CD0	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09702/ovl_09702_math.c	func_01B00DA8	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09705/ovl_09705_helpers.c	func_01B03308	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09705/ovl_09705_helpers.c	func_01B033E0	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09706/ovl_09706_math.c	func_01B00E40	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09706/ovl_09706_math.c	func_01B00F50	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09708/ovl_09708_helpers.c	func_01B01FF0	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09708/ovl_09708_helpers.c	func_01B020C8	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09709/ovl_09709_helpers.c	func_01B01D30	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09709/ovl_09709_helpers.c	func_01B01E08	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03530	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03608	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B02398	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B02470	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04C20	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04D30	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02440	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02518	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09755/ovl_09755_helpers.c	func_01B00D88	mtx_copy_z_axis	Copies row 2 (Z-axis vector, src + 8) of a 4x4 matrix via sceVu0CopyVector
+overlays/group11/09755/ovl_09755_helpers.c	func_01B00E68	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale

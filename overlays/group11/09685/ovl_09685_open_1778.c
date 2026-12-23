@@ -27,7 +27,7 @@ extern char D_01B04458[];
 extern char D_01B04470[];
 extern char D_01B04488[];
 
-extern void func_01B025A8(float *, float);
+extern void mtx_make_scale_uniform(float *, float);
 extern int func_01B02910(const char *, int);
 extern void func_01B04080(void *, float);
 
@@ -119,7 +119,7 @@ void func_01B01A30(int idx, Slot80 *o)
     D_01B00390[idx][2] = D_01B00380;
     sceVu0ApplyMatrix(v1, m3[0], D_01B00390[idx]);
     sceVu0AddVector(m3[3], m3[3], v1);
-    func_01B025A8(m2, D_01B00384);
+    mtx_make_scale_uniform(m2, D_01B00384);
     sceVu0MulMatrix(m3, m3, m2);
     sceVu0CopyMatrix(g_pppWorldMatrix, m3);
     func_01B04080(g_pppWorldMatrix, 50.0f);
@@ -201,7 +201,7 @@ void func_01B01D98(int idx, Slot80 *o, float alpha)
     D_01B00390[idx][2] = D_01B00380;
     sceVu0ApplyMatrix(v1, m3[0], D_01B00390[idx]);
     sceVu0AddVector(m3[3], m3[3], v1);
-    func_01B025A8(m2, D_01B00420);
+    mtx_make_scale_uniform(m2, D_01B00420);
     m2[0] = D_01B00428[idx];
     sceVu0MulMatrix(m3, m3, m2);
     sceVu0CopyMatrix(g_pppWorldMatrix, m3);

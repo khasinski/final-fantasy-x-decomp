@@ -8,7 +8,7 @@
 #include "../../types/TtVec.h"
 extern float D_01B01510[4];
 
-void func_01B00CD0(float *dst, float *src)
+void mtx_copy_z_axis(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }
@@ -18,7 +18,7 @@ void func_01B00CD8(float *v)
     OVL_VEC3_RANDOM_UNIT_BODY(v);
 }
 
-void func_01B00DA8(float *m, float scale)
+void mtx_make_scale_uniform(float *m, float scale)
 {
     sceVu0UnitMatrix(m);
     m[10] = scale;

@@ -14,7 +14,7 @@ int SHARED_FN(Slot80 *p)
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = SHARED_S1;
     func_01B04860(m0, 20.0f);
-    func_01B03608(m2, p->pose.scale[0]);
+    mtx_make_scale_uniform(m2, p->pose.scale[0]);
     sceVu0MulMatrix(m0, m0, m2);
     sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);

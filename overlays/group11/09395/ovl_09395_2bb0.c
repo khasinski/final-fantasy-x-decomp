@@ -10,7 +10,7 @@ extern float D_01B0096C;
 extern HeapMgr D_01B009D8;
 extern float D_01B00F70[4];
 
-extern void func_01B038B8(void *, float);
+extern void mtx_make_scale_uniform(void *, float);
 
 s32 func_01B02BB0(Slot80 *s3) {
     float m0[16];
@@ -20,7 +20,7 @@ s32 func_01B02BB0(Slot80 *s3) {
     sceVu0CopyVector(v, D_01B00F70);
     v[1] = D_01B00F70[1] + D_01B0096C * D_01B00950;
     sceVu0UnitMatrix(m0);
-    func_01B038B8(m1, D_01B00968 * D_01B00950);
+    mtx_make_scale_uniform(m1, D_01B00968 * D_01B00950);
     sceVu0TransMatrix(m0, m0, v);
     sceVu0MulMatrix(g_pppWorldMatrix, m0, m1);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);

@@ -17,7 +17,7 @@ extern float D_01B008C0[];
 extern char D_01B02BF0[];
 
 extern void chr_get_elem_mtx_normalized(void *, int, float *);
-extern void func_01B01D38(float *, float);
+extern void mtx_make_scale_uniform(float *, float);
 extern void func_01B020A0(const char *, int);
 extern void func_01B02430(float *, int, float *, int, float, float);
 
@@ -64,7 +64,7 @@ int func_01B01650(Slot80 *o)
     sceVu0MulMatrix(D_01B008C0, m0, m3);
     sceVu0ApplyMatrix(v, m0, D_01B00540);
     sceVu0CopyVector(&D_01B008C0[12], v);
-    func_01B01D38(m2, o->pose.scale[0]);
+    mtx_make_scale_uniform(m2, o->pose.scale[0]);
     sceVu0MulMatrix(m1, D_01B008C0, m2);
     sceVu0CopyMatrix(g_pppWorldMatrix, m1);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);

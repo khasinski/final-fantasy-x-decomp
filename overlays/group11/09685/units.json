@@ -147,7 +147,7 @@
       "func_002DCF48": "0x002DCF48",
       "func_002DD020": "0x002DD020",
       "func_002DD0C0": "0x002DD0C0",
-      "func_01B025A8": "0x01B025A8",
+      "mtx_make_scale_uniform": "0x01B025A8",
       "func_01B02910": "0x01B02910",
       "func_01B04080": "0x01B04080"
     }

@@ -15,7 +15,7 @@ extern u8 g_pppWorldViewMatrix;
 extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
-extern void func_01B03608(void *, float);
+extern void mtx_make_scale_uniform(void *, float);
 extern int func_01B03970(char *, ...);
 extern void func_01B04860(void *, float);
 

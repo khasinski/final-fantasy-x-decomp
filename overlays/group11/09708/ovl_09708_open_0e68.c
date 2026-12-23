@@ -28,7 +28,7 @@ void func_01B00E68(void *out, struct Chr *a1, float f0, float f1)
     mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = f0;
-    func_01B020C8(m2, f1);
+    mtx_make_scale_uniform(m2, f1);
     sceVu0MulMatrix(out, m0, m2);
 }
 

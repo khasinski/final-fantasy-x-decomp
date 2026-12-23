@@ -14,7 +14,7 @@ extern u8 D_01B05B80;
 
 extern void *g_PppCurrentHeapMgr;
 
-extern void func_01B04D30(void *, float);
+extern void mtx_make_scale_uniform(void *, float);
 extern void effect_sys_motion_seq_init(void *, void *, int);
 extern void effect_sys_motion_seq_update(void *);
 struct Chr;
@@ -48,7 +48,7 @@ int func_01B04528(void)
 {
     float mat[4][4];
 
-    func_01B04D30(mat, D_01B00748 * 0.00100000005f);
+    mtx_make_scale_uniform(mat, D_01B00748 * 0.00100000005f);
     sceVu0MulMatrix(&D_01B05B80, &D_01B00A30, mat);
     Ch_SetOrgMatrix(D_01B00658, &D_01B05B80);
     effect_sys_motion_seq_update(&D_01B033D8);
