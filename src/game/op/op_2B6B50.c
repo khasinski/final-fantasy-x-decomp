@@ -1858,12 +1858,8 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
         mtx[5] = one;
         mtx[11] = one;
         mtx[15] = 0.0f;
-        {
-            float f1 = 1.000030517578125f;
-            float f0 = -2.000030517578125f;
-            mtx[10] = f1;
-            mtx[14] = f0;
-        }
+        mtx[10] = 1.000030517578125f;
+        mtx[14] = -2.000030517578125f;
         op_mul_m(mtx, mtx, reqBuf->viewMatrix);
     }
 
@@ -2084,11 +2080,8 @@ next_prim:
         }
         OP_MD_KICK_STATE(spr2);
         count = prim->pc;
-        {
-            s32 c = g_OpDrawStats.submittedQuads;
-            prim++;
-            g_OpDrawStats.submittedQuads = c + count;
-        }
+        g_OpDrawStats.submittedQuads += count;
+        prim++;
         OP_MD_DRAW_CLIP_QUAD_UNTEX(prim, count, spr2, rawVtxBuf);
         goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
@@ -2106,11 +2099,8 @@ next_prim:
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         }
         count = prim->pc;
-        {
-            s32 c = g_OpDrawStats.submittedQuads;
-            prim++;
-            g_OpDrawStats.submittedQuads = c + count;
-        }
+        g_OpDrawStats.submittedQuads += count;
+        prim++;
         OP_MD_DRAW_CLIP_QUAD_TEX(prim, count, spr2, rawVtxBuf);
         goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
@@ -2169,11 +2159,10 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     {
-        uptr pkt = (uptr)reqBuf->packet + 0x3F;
         void *table = reqBuf->geometry.tables.points;
         void *points;
         void *normals;
-        reqBuf->packet = (u8 *)(pkt & (EE_ADDRESS_MASK & ~(uptr)0x3F));
+        reqBuf->packet = (u8 *)(((uptr)reqBuf->packet + 0x3F) & (EE_ADDRESS_MASK & ~(uptr)0x3F));
         if (table == 0) {
             index = omd->va;
             points = (u8 *)omd + index;
@@ -2211,9 +2200,11 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
                 op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                 OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                 {
-                    register s32 ncnt __asm__("$24") = omd->nc; /* DEBT(REG): pin to match ee-gcc register allocation */
-                    u8 *nsrc = reqBuf->geometry.tables.normals;
-                    if (ncnt > 0) {
+                    u8 *nsrc;
+
+                    count = omd->nc;
+                    nsrc = reqBuf->geometry.tables.normals;
+                    if (count > 0) {
                         vbOut = MODEL_RENDER(spr)->vertices;
                         vb = MODEL_RENDER(spr)->normals;
                         primOfs = omd->pa;
@@ -2222,8 +2213,8 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
                             OP_MD_LIGHT_NORMAL_S16(nsrc, nbDst);
                             nbDst += 0x10;
                             nsrc += 6;
-                            ncnt--;
-                        } while (ncnt > 0);
+                            count--;
+                        } while (count > 0);
                         goto gs_setup; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                     }
                 }
@@ -2328,10 +2319,7 @@ next_prim:
             OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
         }
         count = prim->pc;
-        {
-            OpDrawStats *st = &g_OpDrawStats;
-            st->submittedTriangles += count;
-        }
+        g_OpDrawStats.submittedTriangles += count;
         if (prim->ptype == OMD_GT3L) {
             prim++;
             goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
@@ -2766,12 +2754,9 @@ void op_md_ref_nolight(OmdH *omd, OpMdDrawReq *reqBuf, const Oef2Texture *envTex
     OP_MD_TRANSFORM_VERTS_DUAL(omd, reqBuf, spr);
     op_md_ref_uv_make(omd, reqBuf, spr, envBuf, (int)param, envTex->bufferWidth << 4, envTex->b0B << 4);
 
-    {
-        OmdPrimH *p = (OmdPrimH *)((u8 *)omd + omd->pa);
-        vtxBuf = MODEL_RENDER(spr)->vertices;
-        normBuf = MODEL_RENDER(spr)->normals;
-        prim = p;
-    }
+    prim = omdPrimitives(omd);
+    vtxBuf = MODEL_RENDER(spr)->vertices;
+    normBuf = MODEL_RENDER(spr)->normals;
     OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 
 next_prim:
@@ -2801,10 +2786,7 @@ next_prim:
         ((ModelPackedTex *)spr)->tex0.data = tex0;
         OP_MD_ENV_UV_SCROLL_AND_KICK(spr, texTab, count, scrollV);
         count = prim->pc;
-        {
-            s32 c = g_OpDrawStats.submittedQuads;
-            g_OpDrawStats.submittedQuads = c + count;
-        }
+        g_OpDrawStats.submittedQuads += count;
         prim++;
         OP_MD_DRAW_ENV_QUAD_VCOL(prim, count, spr, vtxBuf, normBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
