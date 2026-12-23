@@ -3380,3 +3380,32 @@ overlays/group11/09730/ovl_09730_49f8.c	func_01B04AB8	reaper_main_update	Updates
 overlays/group11/09232/ovl_09232_1e50.c	func_01B01E50	effect_plight_init_4	Allocates 4 point lights (light 0 white, 1-3 dim), enables all 4 on character, and enables Ch_SetCalcNorm.
 overlays/group11/09395/ovl_09395_01b02cf8.c	func_01B02CF8	effect_plight_init_4	Allocates 4 point lights (light 0 white, 1-3 dim), enables all 4 on character, and enables Ch_SetCalcNorm.
 overlays/group11/09142/ovl_09142_01b02ad0.c	func_01B02AD0	timed_effect_ready_poll_motion	Polls op_et_cue_busy_check(0x2000), signals MsEffectReady, and waits for MsEffectMotionLevel > 0.
+overlays/group11/09142/ovl_09142_0f38.c	func_01B00F38	death_get_target_thickness	Returns Ch_GetThicknessBtl with per-model-ID adjustments (0x1015/+20, 0x1077/-40, 0x1127/+20).
+overlays/group11/09142/ovl_09142_0fe8.c	func_01B00FE8	mtx_flatten_yaw_copy_pos	Copies Z-axis with Y=0 to build yaw-only look matrix via mtx_look_dir and preserves translation.
+overlays/group11/09142/ovl_09142_01b01040.c	func_01B01040	death_compute_cardinal_offsets	Transforms four +/-Z and +/-X offset points by flattened target matrix and computes pitch angle in degrees.
+overlays/group11/09142/ovl_09142_01b01040.c	func_01B01280	death_compute_target_front_pos	Computes Grim Reaper spawn position in front of target optpos 16 offset by thickness with minimum Y clamp.
+overlays/group11/09142/ovl_09142_01b01040.c	func_01B013F8	death_compute_caster_to_target_pos	Computes Grim Reaper spawn position along target-to-caster direction offset by thickness + pad with minimum Y clamp.
+overlays/group11/09142/ovl_09142_15a0.c	func_01B015A0	death_build_reaper_mtx	Builds Grim Reaper world matrix looking from spawn anchor toward target position with scale.
+overlays/group11/09142/ovl_09142_1658.c	func_01B01658	death_mdc_delhide_init	Builds delhide MDC buffer for Grim Reaper character and initializes glow draw struct and scroll offsets.
+overlays/group11/09142/ovl_09142_1700.c	func_01B01700	death_draw_glow_model	Draws Grim Reaper crimson-tinted delhide MDC overlay via op1_mdc_ref_nolight with alpha and UV scroll.
+overlays/group11/09142/ovl_09142_01b018a0.c	func_01B018A0	reaper_render_enable_init	Calls yiRenderEnable(4) and initializes screen color fade scale to 1.0.
+overlays/group11/09142/ovl_09142_18d0.c	func_01B018D0	death_screen_darken_update	Darkens screen via yiSetColorScale down to 0.3 then restores to 1.0 after frame 176 (hit) or 81 (miss).
+overlays/group11/09142/ovl_09142_01b01a40.c	func_01B01A40	effect_render_disable_4	Calls yiRenderDisable(4) to end post-process color scaling and returns 1.
+overlays/group11/09142/ovl_09142_01b01ac8.c	func_01B01AC8	death_fade_init	Calls death_mdc_delhide_init, sets fade alpha to 1.0, and enables Ch_DrawSetSituation(chr, 1).
+overlays/group11/09142/ovl_09142_1b08.c	func_01B01B08	death_fade_update	Decrements Grim Reaper alpha (hit/miss rate), calls Ch_SetTransparent, Ch_DrawMainSituation(1), and death_draw_glow_model.
+overlays/group11/09142/ovl_09142_01b01c00.c	func_01B01C00	death_fade_close	Disables Ch_DrawSetSituation(chr, 0) and sets fade-complete flag to 1.
+overlays/group11/09142/ovl_09142_1c38.c	func_01B01C38	death_chr_init	Allocates character 0x3015 (Grim Reaper) and initializes hit or miss system motion sequence.
+overlays/group11/09142/ovl_09142_01b01d28.c	func_01B01D28	death_chr_update	Sets Grim Reaper origin matrix and steps hit or miss motion sequence until fade completion.
+overlays/group11/09142/ovl_09142_1df0.c	func_01B01DF0	death_scythe_slash_init	Starts slash particle part 1, triggers target hit motion 5, builds bone-aligned slash matrix, and plays 3D SE.
+overlays/group11/09142/ovl_09142_1fe0.c	func_01B01FE0	death_scythe_slash_update	Copies slash world matrix to g_pppWorldMatrix and steps slash PObject until completion.
+overlays/group11/09142/ovl_09142_next500_callbacks_2098.c	func_01B02098	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09142/ovl_09142_20c8.c	func_01B020C8	death_impact_part_init	Starts particle part 2 (slot 0) or part 3 at bone 0x2A with flash alpha 0x80 (slot 1).
+overlays/group11/09142/ovl_09142_2210.c	func_01B02210	death_impact_part_update	Tracks bone 0x2A for slot 0, plays 3D SE and white Sg_FilterAdd fade for slot 1, and steps PObject.
+overlays/group11/09142/ovl_09142_next500_callbacks_2380.c	func_01B02380	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09142/ovl_09142_01b023b0.c	func_01B023B0	death_portal_part0_init	Starts particle part 0 at Grim Reaper anchor + Y=1 with fixed scale 0.057.
+overlays/group11/09142/ovl_09142_next500_callbacks_24e0.c	func_01B024E0	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09142/ovl_09142_25c8.c	func_01B025C8	death_effect_setup	Sets up Death/Farplane Shadow arenas, OEF2 textures/SEs, P8 particle env, character 0x3015 data, spawn pos, and timed ring.
+overlays/group11/09142/ovl_09142_01b02a90.c	func_01B02A90	reaper_chr_dispose	Disposes Grim Reaper character handle via Ch_Dispose and frees system MGRP 0x3015.
+overlays/group11/09142/ovl_09142_2b90.c	func_01B02B90	death_main_update	Updates hit or miss timed_effect_ring, plays 3D SE on frame 5, and calls MsEffectTerminate on completion.
+overlays/group11/09142/ovl_09142_line_xyz.c	func_01B03B88	effect_debug_emit_line_xyz	Emits a 3D debug line GIF packet via emitLine(x0,y0,z0,x1,y1,z1,rgba).
+overlays/group11/09142/ovl_09142_line_xy.c	func_01B03CB0	effect_debug_emit_line_xy	Emits a 2D debug line GIF packet at Z=0xFFFF00 via emitLine.

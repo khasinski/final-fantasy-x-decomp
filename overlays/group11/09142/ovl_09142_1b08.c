@@ -6,9 +6,9 @@ extern void *D_01B00658;
 extern s32 D_01B00AB4;
 extern float D_01B00BA0;
 
-extern void func_01B01700(float);
+extern void death_draw_glow_model(float);
 
-int func_01B01B08(void)
+int death_fade_update(void)
 {
     if (Sg_GetCurExecFrames()) {
         if (D_01B00AB4 != 0) {
@@ -25,7 +25,7 @@ int func_01B01B08(void)
         Ch_SetTransparent(p, v, 0);
     }
     Ch_DrawMainSituation(1);
-    func_01B01700(D_01B00BA0);
+    death_draw_glow_model(D_01B00BA0);
     if (D_01B00BA0 == 0.0f) {
         return 0;
     }

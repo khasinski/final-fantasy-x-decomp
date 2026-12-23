@@ -3,7 +3,7 @@
 
 extern void mtx_look_dir(void *, void *);
 
-void func_01B00FE8(u8 *dst, u8 *src) {
+void mtx_flatten_yaw_copy_pos(u8 *dst, u8 *src) {
     float v[4];
 
     sceVu0CopyVector(v, src + 32);

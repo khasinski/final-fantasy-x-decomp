@@ -5,7 +5,7 @@ extern u8 D_01B05D00[];
 
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 extern void sceVu0FTOI4Vector(int *, float *);
-extern void func_01B055D8(int, int, int, int, int, int, unsigned long);
+extern void effect_debug_emit_line_xyz(int, int, int, int, int, int, unsigned long);
 
 int effect_debug_line_draw_clip(float *a0, float *a1, unsigned long a2)
 {
@@ -74,6 +74,6 @@ int effect_debug_line_draw_clip(float *a0, float *a1, unsigned long a2)
     sceVu0DivVectorXYZ(s1, p1, p1[3]);
     sceVu0FTOI4Vector(i0, s0);
     sceVu0FTOI4Vector(i1, s1);
-    func_01B055D8(i1[0], i1[1], i1[2], i0[0], i0[1], i0[2], a2);
+    effect_debug_emit_line_xyz(i1[0], i1[1], i1[2], i0[0], i0[1], i0[2], a2);
     return 1;
 }

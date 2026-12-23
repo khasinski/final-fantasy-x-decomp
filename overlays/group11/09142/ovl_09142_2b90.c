@@ -16,7 +16,7 @@ extern s32 D_01B00D58[];
 
 extern s32 timed_effect_ring_update(void *);
 extern void timed_effect_ring_end_quiet(void *);
-s32 func_01B02B90(void) {
+s32 death_main_update(void) {
     s32 ret;
 
     if (D_01B00848 == 0) {

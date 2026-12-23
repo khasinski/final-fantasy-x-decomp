@@ -16,7 +16,7 @@ extern void Ch_SetFieldMode(s32, s32);
 extern void Ch_SetGravMode(s32, s32);
 extern void effect_sys_motion_seq_init(void *, void *, s32);
 
-s32 func_01B01C38(void)
+s32 death_chr_init(void)
 {
     D_01B00BA4 = 0;
     if (D_01B00658 == 0) {

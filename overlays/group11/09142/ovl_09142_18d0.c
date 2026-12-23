@@ -7,7 +7,7 @@ extern s32 D_01B00C48;
 extern s32 D_01B00D58;
 
 
-int func_01B018D0(void)
+int death_screen_darken_update(void)
 {
     float v[4];
     int c[4];

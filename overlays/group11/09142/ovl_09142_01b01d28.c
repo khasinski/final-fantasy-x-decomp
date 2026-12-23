@@ -10,7 +10,7 @@ struct Chr;
 extern void Ch_SetOrgMatrix(struct Chr *, float *);
 extern void effect_sys_motion_seq_update(void *);
 
-int func_01B01D28(void)
+int death_chr_update(void)
 {
     Ch_SetOrgMatrix(D_01B00658, D_01B00AF0);
     if (D_01B00AB4 != 0) {

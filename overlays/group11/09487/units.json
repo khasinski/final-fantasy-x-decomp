@@ -634,7 +634,7 @@
     "discovered_code_bytes": 840,
     "syms": {
       "D_01B05D00": "0x01B05D00",
-      "func_01B055D8": "0x01B055D8",
+      "effect_debug_emit_line_xyz": "0x01B055D8",
       "fptodp": "0x002ED038",
       "dpcmp": "0x002EC198",
       "dpsub": "0x002EBC08",

@@ -11,7 +11,7 @@ extern u8 D_01B00E90[];
 
 extern void *g_SgPacketPtr;
 
-void func_01B01658(void)
+void death_mdc_delhide_init(void)
 {
     op_mdc_size_get(D_01B00658, 2, 1);
     if (D_01B00828 == 0) {

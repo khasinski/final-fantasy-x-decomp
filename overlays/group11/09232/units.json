@@ -122,7 +122,7 @@
       "D_01B00C00": "0x01B00C00",
       "effect_debug_line_pkt_alloc": "0x01B03158",
       "effect_debug_line_pkt_free": "0x01B03198",
-      "func_01B031B8": "0x01B031B8",
+      "effect_debug_emit_line_xyz": "0x01B031B8",
       "vu0_ftoi4_xy": "0x01B03480"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -162,7 +162,7 @@
     "syms": {
       "effect_debug_line_pkt_alloc": "0x01B03158",
       "effect_debug_line_pkt_free": "0x01B03198",
-      "func_01B03CB0": "0x01B032E0"
+      "effect_debug_emit_line_xy": "0x01B032E0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
