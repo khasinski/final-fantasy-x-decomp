@@ -138,28 +138,20 @@ void pppGetRotMatrixZYX(void *dst, s32 *angles)
 }
 
 /* Script slots 0, 1 and 2 hold translation, Euler angles and scale. */
-#define RESOLVE_TRANSFORM(o, slots, position, angles, scale) { \
-    int scaleOffset = (slots)[2] + (int)sizeof(*(o)); \
-    int positionOffset = (slots)[0] + (int)sizeof(*(o)); \
-    (angles) = (slots)[1] + (int)sizeof(*(o)); \
-    (scale) = (Vec4 *)((char *)(o) + scaleOffset); \
-    (position) = (ScriptTranslation *)((char *)(o) + positionOffset); \
-    /* DEBT(ORDER): finish resolving the scale and position before the angle address. */ \
-    __asm__("" : "+r"(angles) : "r"(scale), "r"(position)); \
-}
-
 static inline void applyScriptTransform(ScriptWork *o, T6_PrEnt *ctx, void (*rotate)(void *, s32 *))
 {
     ScriptTranslation *position;
     Vec4 *scale;
     Vec4 *basis;
     int *slots;
-    int angles;
+    s32 *angles;
 
     basis = o->m10;
     slots = PROPERTY_SLOTS(ctx);
-    RESOLVE_TRANSFORM(o, slots, position, angles, scale);
-    rotate(basis, (s32 *)((char *)o + angles));
+    position = (ScriptTranslation *)((char *)(o + 1) + slots[0]);
+    angles = (s32 *)((char *)(o + 1) + slots[1]);
+    scale = (Vec4 *)((char *)(o + 1) + slots[2]);
+    rotate(basis, angles);
     VU0_SCALE_BASIS_VF9_INPLACE(basis, scale);
     {
         s64 xy = position->xy;
@@ -209,11 +201,13 @@ void pppMatrixFrontXYZ(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
     void *view;
     void *translation;
     void *projection;
-    int angles;
+    s32 *angles;
 
     slots = PROPERTY_SLOTS(ctx);
-    RESOLVE_TRANSFORM(o, slots, position, angles, scale);
-    pppGetRotMatrixXYZ(local, (s32 *)((char *)o + angles));
+    position = (ScriptTranslation *)((char *)(o + 1) + slots[0]);
+    angles = (s32 *)((char *)(o + 1) + slots[1]);
+    scale = (Vec4 *)((char *)(o + 1) + slots[2]);
+    pppGetRotMatrixXYZ(local, angles);
     VU0_SCALE_BASIS_VF9_INPLACE(local, scale);
     {
         s64 xy = position->xy;

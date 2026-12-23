@@ -204,13 +204,13 @@ typedef struct {
     s32 w505B0[2][2]; /* two decoder state words per channel, taken from the block header */
 } AudioDecCtx; /* DEBT(NAME): guess */
 
-void MovieViewer_AdpcmDecode(u8 *src, u8 *dst, s32 *state); /* DEBT(TYPE): still asm; types as passed here */
+void MovieViewer_AdpcmDecode(const u8 *src, s16 *out, s32 *state);
 
 void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, MovieStrWork *s0)
 {
     AudioDecCtx *s = (AudioDecCtx *)s0;
     s32 *hdr = (s32 *)a;
-    u8 *out = b;
+    s16 *out = (s16 *)b;
     int i;
 
     s->w505B0[0][0] = hdr[0];
@@ -219,21 +219,20 @@ void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, MovieStrWork *s0)
     s->w505B0[1][1] = hdr[3];
     a += 0x10;
     for (i = 0; i < 25; i++) {
-        MovieViewer_AdpcmDecode(a, b, s->w505B0[0]);
+        MovieViewer_AdpcmDecode(a, (s16 *)b, s->w505B0[0]);
         a += 0x90;
         b += 0x200;
-        MovieViewer_AdpcmDecode(a, b, s->w505B0[1]);
+        MovieViewer_AdpcmDecode(a, (s16 *)b, s->w505B0[1]);
         a += 0x90;
         b += 0x200;
     }
-    audioDma((s16 *)out, c, s0);
+    audioDma(out, c, s0);
 }
 
 extern s32 g_AdpcmFilterTable[][2];
 
-void MovieViewer_AdpcmDecode(u8 *src, u8 *dst, s32 *state)
+void MovieViewer_AdpcmDecode(const u8 *src, s16 *out, s32 *state)
 {
-    s16 *out = (s16 *)dst;
     s32 s1 = state[0];
     s32 s2 = state[1];
     int i;
