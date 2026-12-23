@@ -13,7 +13,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int func_01B01D18(Slot80 *p)
+int macalania_spring3_rise_splash_init(Slot80 *p)
 {
     func_01B03970(D_01B04C10, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;

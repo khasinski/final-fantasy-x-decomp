@@ -40,7 +40,7 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B018E8": "0x01B018E8",
+      "macalania_spring3_s1_ripple_close": "0x01B018E8",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B01938",
@@ -72,7 +72,7 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B01B18": "0x01B01B18",
+      "macalania_spring3_ripple_light_close": "0x01B01B18",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B01B68",
@@ -104,8 +104,8 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B01C40": "0x01B01C40",
-      "func_01B01CC8": "0x01B01CC8",
+      "macalania_spring3_dive_splash_update": "0x01B01C40",
+      "macalania_spring3_dive_splash_close": "0x01B01CC8",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B01D18",
@@ -137,8 +137,8 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B01DF0": "0x01B01DF0",
-      "func_01B01E78": "0x01B01E78",
+      "macalania_spring3_rise_splash_update": "0x01B01DF0",
+      "macalania_spring3_rise_splash_close": "0x01B01E78",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B01EC8",
@@ -170,7 +170,7 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B020A0": "0x01B020A0",
+      "macalania_spring3_swimmove_close": "0x01B020A0",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B020F0",
@@ -202,7 +202,7 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B023D0": "0x01B023D0",
+      "macalania_spring3_floatmove_close": "0x01B023D0",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B02420",
@@ -234,7 +234,7 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B02648": "0x01B02648",
+      "macalania_spring3_s2_ripple_close": "0x01B02648",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B02698",
@@ -266,8 +266,8 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B027C8": "0x01B027C8",
-      "func_01B02850": "0x01B02850",
+      "macalania_spring3_hand_splash_update": "0x01B027C8",
+      "macalania_spring3_hand_splash_close": "0x01B02850",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B028A0",
@@ -299,8 +299,8 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B029C0": "0x01B029C0",
-      "func_01B02A48": "0x01B02A48",
+      "macalania_spring3_hand_ripple_update": "0x01B029C0",
+      "macalania_spring3_hand_ripple_close": "0x01B02A48",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B02A98",
@@ -332,8 +332,8 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B02BF8": "0x01B02BF8",
-      "func_01B02C80": "0x01B02C80",
+      "macalania_spring3_yuna_hand_update": "0x01B02BF8",
+      "macalania_spring3_yuna_hand_close": "0x01B02C80",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B02CD0",
@@ -365,7 +365,7 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B02EB0": "0x01B02EB0",
+      "macalania_spring3_s3_ripple_close": "0x01B02EB0",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B02F00",
@@ -397,7 +397,7 @@
       "D_01B04D48": "0x01B04D48",
       "D_01B04D78": "0x01B04D78",
       "D_01B04DA0": "0x01B04DA0",
-      "func_01B030D8": "0x01B030D8",
+      "macalania_spring3_s3_move_close": "0x01B030D8",
       "func_01B03970": "0x01B03970"
     },
     "text_end": "0x01B03128",
@@ -435,7 +435,7 @@
       "D_01B00840": "0x01B00840",
       "D_01B012C4": "0x01B012C4",
       "D_01B012C8": "0x01B012C8",
-      "func_01B01628": "0x01B01628"
+      "lake_build_surface_mtx_bone3": "0x01B01628"
     }
   },
   {
@@ -457,7 +457,7 @@
       "D_01B012C4": "0x01B012C4",
       "D_01B012C8": "0x01B012C8",
       "D_01B04BB0": "0x01B04BB0",
-      "func_01B01628": "0x01B01628",
+      "lake_build_surface_mtx_bone3": "0x01B01628",
       "func_01B03970": "0x01B03970"
     }
   },
@@ -561,7 +561,7 @@
       "D_01B00CC0": "0x01B00CC0",
       "D_01B012C4": "0x01B012C4",
       "D_01B012C8": "0x01B012C8",
-      "func_01B01628": "0x01B01628"
+      "lake_build_surface_mtx_bone3": "0x01B01628"
     }
   },
   {
@@ -619,7 +619,7 @@
       "D_01B012C4": "0x01B012C4",
       "D_01B012C8": "0x01B012C8",
       "D_01B04D60": "0x01B04D60",
-      "func_01B01628": "0x01B01628",
+      "lake_build_surface_mtx_bone3": "0x01B01628",
       "func_01B03970": "0x01B03970"
     }
   },

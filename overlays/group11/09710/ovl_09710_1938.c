@@ -18,10 +18,10 @@ extern u8 g_pppWorldViewMatrix;
 extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
-extern void func_01B01628(void *, int, float, float);
+extern void lake_build_surface_mtx_bone3(void *, int, float, float);
 extern int func_01B03970(char *, ...);
 
-#define SHARED_FN func_01B01938
+#define SHARED_FN lake_ripple_light_init
 #define SHARED_S1 func_01B03970
 #define SHARED_S2 D_01B04BB0
 #define SHARED_S3 D_01B012C0
@@ -35,9 +35,9 @@ extern int func_01B03970(char *, ...);
 #undef SHARED_S4
 #undef SHARED_S5
 
-#define SHARED_FN func_01B019E8
+#define SHARED_FN lake_ripple_light_update
 #define SHARED_S1 D_01B00940
-#define SHARED_S2 func_01B01628
+#define SHARED_S2 lake_build_surface_mtx_bone3
 #define SHARED_S3 D_01B012C8
 #define SHARED_S4 D_01B007C0
 #define SHARED_S5 D_01B012C4

@@ -8,7 +8,7 @@ void sceVu0MulMatrix(void *a, void *b, void *c);
 int func_01B03970(char *fmt, ...);
 extern char D_01B04D18[];
 
-int func_01B029C0(Slot80 *p)
+int macalania_spring3_hand_ripple_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -17,7 +17,7 @@ int func_01B029C0(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B02A48(Slot80 *p)
+int macalania_spring3_hand_ripple_close(Slot80 *p)
 {
     func_01B03970(D_01B04D18, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;

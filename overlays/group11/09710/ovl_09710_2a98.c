@@ -7,7 +7,7 @@ extern Slot80 D_01B00FC0[];
 extern u8 D_01B04D30[];
 
 
-int func_01B02A98(Slot80 *p)
+int macalania_spring3_yuna_hand_init(Slot80 *p)
 {
     func_01B03970(D_01B04D30, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;

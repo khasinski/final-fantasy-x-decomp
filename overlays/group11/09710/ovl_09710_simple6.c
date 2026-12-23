@@ -5,7 +5,7 @@ extern int D_01B012C0;
 int func_01B03970(char *fmt, ...);
 extern char D_01B04CB8[];
 
-int func_01B02648(Slot80 *p)
+int macalania_spring3_s2_ripple_close(Slot80 *p)
 {
     func_01B03970(D_01B04CB8, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;

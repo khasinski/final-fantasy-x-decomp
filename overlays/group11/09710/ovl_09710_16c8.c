@@ -8,7 +8,7 @@ extern int D_01B012D0;
 extern u8 D_01B04B80[];
 
 
-int func_01B016C8(Slot80 *p)
+int macalania_spring3_s1_ripple_init(Slot80 *p)
 {
     int idx;
 

@@ -3106,3 +3106,42 @@ overlays/group11/09709/ovl_09709_open_17b0.c	func_01B01860	macalania_spring2_swi
 overlays/group11/09709/ovl_09709_free_1980.c	func_01B01980	macalania_spring2_swimmove_close	Logs s1_swimmove_close and frees swim-motion wake PObject
 overlays/group11/09709/ovl_09709_open_19d0.c	func_01B019D0	macalania_spring2_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Tidus and PC_Yuna for 09709
 overlays/group11/09709/ovl_09709_open_19d0.c	func_01B01BF0	macalania_spring2_effect_update	Main frame loop stepping 09709 Macalania Spring TtRings under Atel flags
+overlays/group11/09710/ovl_09710_1628.c	func_01B01628	lake_build_surface_mtx_bone3	shared/func_01B00D60_09089.inc.c: builds horizontal water-surface ripple matrix from character bone 3
+overlays/group11/09710/ovl_09710_16c8.c	func_01B016C8	macalania_spring3_s1_ripple_init	Logs s1_hamon_init and starts stage-1 water ripple PPP part 13
+overlays/group11/09710/ovl_09710_17b8.c	func_01B017B8	macalania_spring3_s1_ripple_update	Builds Tidus/Yuna stage-1 ripple matrix and steps PPP slot
+overlays/group11/09710/ovl_09710_simple0.c	func_01B018E8	macalania_spring3_s1_ripple_close	Logs s1_hamon_close and frees stage-1 water ripple PObject
+overlays/group11/09710/ovl_09710_1938.c	func_01B01938	lake_ripple_light_init	shared/func_01B01378_09708.inc.c: logs s1_hamon_light_init and starts ripple light PPP part 5
+overlays/group11/09710/ovl_09710_1938.c	func_01B019E8	lake_ripple_light_update	shared/func_01B01428_09708.inc.c: updates looping water ripple light PPP part 5 on lake surface
+overlays/group11/09710/ovl_09710_simple1.c	func_01B01B18	macalania_spring3_ripple_light_close	Logs s1_hamon_light_close and frees ripple light PObject
+overlays/group11/09710/ovl_09710_1b68.c	func_01B01B68	macalania_spring3_dive_splash_init	Logs s1_splash_dive_init and starts dive splash PPP part
+overlays/group11/09710/ovl_09710_simple2.c	func_01B01C40	macalania_spring3_dive_splash_update	Steps dive splash PPP slot paired with s1_splash_dive_close
+overlays/group11/09710/ovl_09710_simple2.c	func_01B01CC8	macalania_spring3_dive_splash_close	Logs s1_splash_dive_close and frees dive splash PObject
+overlays/group11/09710/ovl_09710_1d18.c	func_01B01D18	macalania_spring3_rise_splash_init	Logs s1_splash_rise_init and starts rise splash PPP part
+overlays/group11/09710/ovl_09710_simple3.c	func_01B01DF0	macalania_spring3_rise_splash_update	Steps rise splash PPP slot paired with s1_splash_rise_close
+overlays/group11/09710/ovl_09710_simple3.c	func_01B01E78	macalania_spring3_rise_splash_close	Logs s1_splash_rise_close and frees rise splash PObject
+overlays/group11/09710/ovl_09710_1ec8.c	func_01B01EC8	macalania_spring3_swimmove_init	Logs s1_swimmove_init and starts swim-motion wake PPP part
+overlays/group11/09710/ovl_09710_1ec8.c	func_01B01F78	macalania_spring3_swimmove_update	shared/func_01B01F78_09710.inc.c: updates bone-6 swim wake on water surface
+overlays/group11/09710/ovl_09710_simple4.c	func_01B020A0	macalania_spring3_swimmove_close	Logs s1_swimmove_close and frees swim-motion wake PObject
+overlays/group11/09710/ovl_09710_20f0.c	func_01B020F0	macalania_spring3_floatmove_init	Logs s2_floatmove_init and starts floating wake PPP part
+overlays/group11/09710/ovl_09710_20f0.c	func_01B021E8	macalania_spring3_floatmove_update	Builds floating wake matrix and steps PPP slot
+overlays/group11/09710/ovl_09710_simple5.c	func_01B023D0	macalania_spring3_floatmove_close	Logs s2_floatmove_close and frees floating wake PObject
+overlays/group11/09710/ovl_09710_2420.c	func_01B02420	macalania_spring3_s2_ripple_init	Logs s2_hamon_init and starts stage-2 water ripple PPP part
+overlays/group11/09710/ovl_09710_2518.c	func_01B02518	macalania_spring3_s2_ripple_update	shared/func_01B02518_09710.inc.c: updates looping stage-2 ripple PPP part 13
+overlays/group11/09710/ovl_09710_simple6.c	func_01B02648	macalania_spring3_s2_ripple_close	Logs s2_hamon_close and frees stage-2 water ripple PObject
+overlays/group11/09710/ovl_09710_2698.c	func_01B02698	macalania_spring3_hand_splash_init	Logs s2_hand_splash_init and starts stage-2 hand splash PPP part
+overlays/group11/09710/ovl_09710_simple7.c	func_01B027C8	macalania_spring3_hand_splash_update	Steps stage-2 hand splash PPP slot paired with s2_hand_splash_close
+overlays/group11/09710/ovl_09710_simple7.c	func_01B02850	macalania_spring3_hand_splash_close	Logs s2_hand_splash_close and frees stage-2 hand splash PObject
+overlays/group11/09710/ovl_09710_28a0.c	func_01B028A0	macalania_spring3_hand_ripple_init	Logs s2_handhamon_init and starts hand ripple PPP part
+overlays/group11/09710/ovl_09710_simple8.c	func_01B029C0	macalania_spring3_hand_ripple_update	Steps hand ripple PPP slot paired with s2_handhamon_close
+overlays/group11/09710/ovl_09710_simple8.c	func_01B02A48	macalania_spring3_hand_ripple_close	Logs s2_handhamon_close and frees hand ripple PObject
+overlays/group11/09710/ovl_09710_2a98.c	func_01B02A98	macalania_spring3_yuna_hand_init	Logs s2_yuna_hand_init and starts Yuna hand splash PPP part
+overlays/group11/09710/ovl_09710_simple9.c	func_01B02BF8	macalania_spring3_yuna_hand_update	Steps Yuna hand splash PPP slot paired with s2_yuna_hand_close
+overlays/group11/09710/ovl_09710_simple9.c	func_01B02C80	macalania_spring3_yuna_hand_close	Logs s2_yuna_hand_close and frees Yuna hand splash PObject
+overlays/group11/09710/ovl_09710_2cd0.c	func_01B02CD0	macalania_spring3_s3_ripple_init	Logs s3_hamon_init and starts stage-3 water ripple PPP part
+overlays/group11/09710/ovl_09710_2cd0.c	func_01B02D80	macalania_spring3_s3_ripple_update	shared/func_01B02518_09710.inc.c: updates looping stage-3 ripple PPP part 13
+overlays/group11/09710/ovl_09710_simple10.c	func_01B02EB0	macalania_spring3_s3_ripple_close	Logs s3_hamon_close and frees stage-3 water ripple PObject
+overlays/group11/09710/ovl_09710_2f00.c	func_01B02F00	macalania_spring3_s3_move_init	Logs s3_move_init and starts stage-3 motion wake PPP part
+overlays/group11/09710/ovl_09710_2f00.c	func_01B02FB0	macalania_spring3_s3_move_update	shared/func_01B01F78_09710.inc.c: updates bone-6 stage-3 wake on water surface
+overlays/group11/09710/ovl_09710_simple11.c	func_01B030D8	macalania_spring3_s3_move_close	Logs s3_move_close and frees stage-3 motion wake PObject
+overlays/group11/09710/ovl_09710_3128.c	func_01B03128	macalania_spring3_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Tidus and PC_Yuna for 09710
+overlays/group11/09710/ovl_09710_3378.c	func_01B03378	macalania_spring3_effect_update	Main frame loop stepping 09710 Macalania Spring TtRings under Atel flags

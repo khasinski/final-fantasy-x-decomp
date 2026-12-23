@@ -21,7 +21,7 @@ extern int func_01B03970(char *, ...);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 
-int func_01B03378(void)
+int macalania_spring3_effect_update(void)
 {
     if (D_01B007EC == 0) {
         return 0;

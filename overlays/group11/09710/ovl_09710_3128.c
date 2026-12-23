@@ -28,7 +28,7 @@ extern void func_01B039A0(char *);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int func_01B03128(int a0)
+int macalania_spring3_effect_init(int a0)
 {
     func_01B03970(D_01B04DB8);
     D_01B007F0 = &D_01B5B080;

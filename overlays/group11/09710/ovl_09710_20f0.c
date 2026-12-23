@@ -18,7 +18,7 @@ extern void mtx_look_dir(void *, void *);
 extern int func_01B03970(char *, ...);
 extern void func_01B04860(void *, float);
 
-int func_01B020F0(Slot80 *p)
+int macalania_spring3_floatmove_init(Slot80 *p)
 {
     func_01B03970(D_01B04C70, D_01B012C0);
     g_PppCurrentHeapMgr = &D_01B00808;
@@ -45,7 +45,7 @@ int func_01B020F0(Slot80 *p)
     return 1;
 }
 
-int func_01B021E8(Slot80 *p)
+int macalania_spring3_floatmove_update(Slot80 *p)
 {
     float m0[4][4];
     float m1[4][4];
