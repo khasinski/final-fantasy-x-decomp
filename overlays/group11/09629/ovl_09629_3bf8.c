@@ -393,7 +393,7 @@ retry:
         }
 
         fp->state = 40;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
 
     case 40:
@@ -463,7 +463,7 @@ retry:
             draws_sword_aura_fp_start(fp->sub1880);
             fp->cnt = 70;
             fp->state = 10;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -527,7 +527,7 @@ retry:
     case 12:
         if (fp->cnt <= 0) {
             fp->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

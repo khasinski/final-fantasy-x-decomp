@@ -86,30 +86,30 @@ static __inline__ float *normalize_vec(float *dst, void *src)
     return dst;
 }
 
+static __inline__ void call_add_bp(EgoThCst *node, u8 *pos, float *vec)
+{
+    Msg11AA0 m;
+    m.a = node;
+    m.b = pos;
+    m.c = vec;
+    EgoThCst_add_bp(&m);
+}
+
 void EgoThCst_visit(Visit11AA0 *ctx)
 {
     u8 unused[0x40];
     Vec4F vec = D_01B1FBE0;
     Params11AA0 params;
     Vec2F_09114_01b11aa0 scale = D_01B1FBF0;
-    Msg11AA0 msg;
     (void)unused;
 
     iter_children(ctx);
 
     if (ctx->visited & 1) {
         EgoThCst *n = ctx->node;
-        {
-            Msg11AA0 *hp = &msg;
-            if (n->flag54 & 1) {
-                u8 *p44 = n->p44;
-                msg.a = n;
-                __asm__("" : "+r"(p44)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                msg.b = p44 + 0x20;
-                hp->c = vec.v;
-                EgoThCst_add_bp(hp);
-                n->flag54 &= 0xFE;
-            }
+        if (n->flag54 & 1) {
+            call_add_bp(n, n->p44 + 0x20, vec.v);
+            n->flag54 &= 0xFE;
         }
         normalize_vec(vec.v, n->p48 + 0xA0);
         {

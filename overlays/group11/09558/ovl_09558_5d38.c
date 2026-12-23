@@ -4,9 +4,9 @@ typedef struct {
     CharacterDraw *obj;
     int mode;
     int *pair;
-} Arg5D38_09558;
+} ModeMessage;
 
-void EgoChrOvr_set_mode(Arg5D38_09558 *a0)
+void EgoChrOvr_set_mode(ModeMessage *a0)
 {
     CharacterDraw *o = a0->obj;
     int mode = a0->mode;

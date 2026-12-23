@@ -7,7 +7,9 @@
 
 typedef struct EgoCam {
     EgoNode node;
-    u8 pad1C[0x124];
+    u8 pad1C[0x118];
+    int id;                     /* 0x134 of the battle camera */
+    u8 pad138[8];
 } EgoCam;
 
 extern void EgoCam_init(void *);
@@ -18,6 +20,10 @@ extern void EgoCam_set_target_damp(void *);
 extern void EgoCam_set_roll(void *);
 extern void EgoCam_set_screen_offset(void *);
 extern void EgoCam_start_depth_ramp(void *);
+extern void EgoCam_start_depth_ramp_apply(void *);
+extern void EgoCam_init_no_pause(void *);
+extern void EgoCam_detach(void *);
+extern void EgoCam_free(void *);
 
 /* `depth` is the distance of the projection plane. */
 static __inline__ void ego_cam_init(EgoCam *cam, EgoNode *parent, float depth)
@@ -88,6 +94,40 @@ static __inline__ void ego_cam_start_depth_ramp(EgoCam *cam, float depth, float 
     m.rate = rate;
     m.mode = mode;
     EgoCam_start_depth_ramp(&m);
+}
+
+/* Version that also sets the depth at once. */
+static __inline__ void ego_cam_start_depth_ramp_apply(EgoCam *cam, float depth, float rate, u32 mode)
+{
+    struct { EgoCam *cam; float depth, rate; u32 mode; } m;
+    m.cam = cam;
+    m.depth = depth;
+    m.rate = rate;
+    m.mode = mode;
+    EgoCam_start_depth_ramp_apply(&m);
+}
+
+/* Camera that also moves while the effects are paused. */
+static __inline__ void ego_cam_init_no_pause(EgoCam *cam, EgoNode *parent, float depth)
+{
+    struct { EgoCam *cam; EgoNode *parent; float depth; } m;
+    m.cam = cam;
+    m.parent = parent;
+    m.depth = depth;
+    EgoCam_init_no_pause(&m);
+}
+
+static __inline__ void ego_cam_detach(EgoCam *cam)
+{
+    EgoCam *m = cam;
+    EgoCam_detach(&m);
+}
+
+static __inline__ void ego_cam_free(EgoCam *cam)
+{
+    struct { EgoCam *cam; } m;
+    m.cam = cam;
+    EgoCam_free(&m);
 }
 
 #endif

@@ -341,7 +341,7 @@ top:
         call_bdd0(s->sD60, 0);
         jecht_beam_motion_start(s->sDD0, s->s570);
         s->state = 10;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10:
         s->timer = 25;
         s->state = 11;
@@ -370,7 +370,7 @@ top:
         set_ae0(&D_01B00AE0, 0.0f, 0.1f, 1.0f);
         call_73d8(&D_01B00AE0, 0, 0.015f, 1.0f);
         s->state = 0x2710;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x2710:
         if (s->wDE8 == 0x4E20) {
             d0 = s->s30;

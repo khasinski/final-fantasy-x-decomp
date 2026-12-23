@@ -1,25 +1,20 @@
 #include "particle_tracker.h"
 #include "p6_attach.h"
 
+/* Arguments of EgoThLine_init, see ego_th_line_init. */
 typedef struct {
-    EgoNode *node;
+    ParticleTracker *tracker;
     EgoNode *parent;
     ParticleNode *particle;
-} InitArgsDA18;
+} ThLineInit;
 
 extern EgoClass g_vtable_da18; /* EgoThLine */
 
-void EgoThLine_init(InitArgsDA18 *args)
+void EgoThLine_init(ThLineInit *arg)
 {
-    InitArgsDA18 *a = args;
-    EgoLinkChild(args->node, args->parent);
-
-    {
-        ParticleTracker *n2 = (ParticleTracker *)a->node;
-        ParticleNode *particle = a->particle;
-        n2->node.klass = &g_vtable_da18;
-        n2->particle = particle;
-        n2->position[3] = 1.0f;
-        n2->flags = 0;
-    }
+    EgoLinkChild(&arg->tracker->node, arg->parent);
+    arg->tracker->node.klass = &g_vtable_da18;
+    arg->tracker->particle = arg->particle;
+    arg->tracker->position[3] = 1.0f;
+    arg->tracker->flags = 0;
 }

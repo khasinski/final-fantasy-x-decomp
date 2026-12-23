@@ -513,23 +513,24 @@ int MenuWShop_SubWindow1SelectionCheck(Task *window, int idx, int action)
     e += idx;
     return e->id != 0;
 }
-void MenuWShop_OpenSubWindow1(void)
+static __inline__ void TkMenuInitCheckedWindow(Task *t, MenuWindowCallback update, MenuWindowCallback draw, MenuWindowCloseCheck canClose, MenuSelectionCheck check, int layer)
 {
-    int three;
-    int one;
-    Task *t = TkMenuMainAllocWindow();
-
-    three = 3; /* DEBT(FAKE): early constant loads */
     t->selection = 0;
-    one = 1;
     t->firstRow = 0;
     t->targetRow = 0;
-    t->update = MenuWShop_SubWindow1Ctrl;
-    t->draw = MenuWShop_DrawSellList;
-    t->canClose = MenuWShop_SubWindow1CanClose;
-    t->control.check = MenuWShop_SubWindow1SelectionCheck;
-    t->layer = three;
-    t->requiredSelections = one;
+    t->update = update;
+    t->draw = draw;
+    t->canClose = canClose;
+    t->control.check = check;
+    t->layer = layer;
+}
+
+void MenuWShop_OpenSubWindow1(void)
+{
+    Task *t = TkMenuMainAllocWindow();
+
+    TkMenuInitCheckedWindow(t, MenuWShop_SubWindow1Ctrl, MenuWShop_DrawSellList, MenuWShop_SubWindow1CanClose, MenuWShop_SubWindow1SelectionCheck, 3);
+    t->requiredSelections = 1;
     t->itemCount = TkMn2GetListCount();
     t->playSound = 0;
     t->selectionStep = -1;
