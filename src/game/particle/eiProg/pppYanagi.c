@@ -1255,7 +1255,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     Vec4 v2 __attribute__((aligned(16)));
     s32 id = key->model;
     OmdH *mdl;
-    register R2ObjA8 *sim __asm__("$4"); /* DEBT(REG): retain the handle in a0 for model initialization */
+    R2ObjA8 *sim;
     s32 n;
     s32 i;
     s32 *drawFlags;
@@ -1269,10 +1269,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     }
     sim = rcbgPSimNew();
     w->simulation = sim;
-    {
-        register void *r0 __asm__("$3") = base->m10; /* DEBT(REG): feed the first basis vector to VU0 through v1 */
-        VU0_LENGTH_XYZ_TO(v0, r0);
-    }
+    VU0_LENGTH_XYZ_TO_V0(v0, base->m10);
     rcbgPSimCreateFromOMD(sim, (sptr)mdl, v0[0]);
     n = key->anchorCount;
     if (n >= 5) {
@@ -1795,7 +1792,6 @@ void pppDrawMdlCameraDes(void) {
 
 void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
 {
-    register Vec4 *b20 __asm__("$3"); /* DEBT(REG): stage the second and third basis rows in v1 */
     OpMdDrawReq draw;
     float rot[4] __attribute__((aligned(16)));
     float trans[4] __attribute__((aligned(16)));
@@ -1808,7 +1804,6 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     YanagiMotion *w;
     OmdH *mdl;
     Vec4 *b10;
-    register float *tmp_p __asm__("$4"); /* DEBT(REG): keep the VU length result address in a0 across all three stores */
     float len;
 
     w = SLOT_WORK(YanagiMotion, base, ctx, 2);
@@ -1859,24 +1854,14 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     rot[3] = 0.0f;
     VU0_STORE_UNIT_W(trans);
     b10 = base->m10;
-    tmp_p = tmp;
-    VU0_LENGTH_XYZ_TO(tmp_p, b10);
+    VU0_LENGTH_XYZ_TO_V0(tmp, &b10[0]);
     len = tmp[0];
-    {
-        b20 = &base->m10[1];
-        scale[0] = len;
-        VU0_LENGTH_XYZ_TO(tmp_p, b20);
-    }
+    scale[0] = len;
+    VU0_LENGTH_XYZ_TO_V0(tmp, &b10[1]);
     scale[1] = len;
-    {
-        b20 = &base->m10[2];
-        VU0_LENGTH_XYZ_TO(tmp_p, b20);
-    }
-    {
-        float one = 1.0f;
-        scale[2] = len;
-        scale[3] = one;
-    }
+    VU0_LENGTH_XYZ_TO_V0(tmp, &b10[2]);
+    scale[2] = len;
+    scale[3] = 1.0f;
     sceVu0UnitMatrix(matA);
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(s16, base, ctx, 0), ppvMng->scale);
     if (draw.color.channel[3] == 0) {
@@ -1909,12 +1894,9 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     } else {
         draw.drawId = k->drawId;
     }
-    draw.lightPositions = g_pppLightPositions.vectors;
-    {
-        register T6_LtPt *s90 __asm__("$5") = base->pts; /* DEBT(REG): stage the point table in a1 before setting up the draw call */
-        draw.geometry.tables.points = s90;
-    }
     draw.lightColors = g_pppLightColors.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
+    draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
     draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
     draw.x0A = 0;
