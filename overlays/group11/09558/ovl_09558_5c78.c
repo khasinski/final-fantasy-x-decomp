@@ -6,7 +6,7 @@
 void EgoChrOvr_build_mdc(ModelBuild *arg)
 {
     CharacterDraw *o = arg->draw;
-    struct Chr *character = o->source->character;
+    struct Chr *character = o->source->chr;
     int sz;
     int flag;
 

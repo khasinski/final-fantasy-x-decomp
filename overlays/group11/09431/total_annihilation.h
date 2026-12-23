@@ -3,6 +3,7 @@
 
 #include "ffx/oef2.h"
 #include "ego_objects.h"
+#include "ego_tgts.h"
 #include "position_trail.h"
 
 /* Objects of Total Annihilation. */
@@ -90,15 +91,6 @@ typedef struct {
     EgoChr chr;
 } LaserTarget;
 
-/* Target group (EgoTgts). */
-typedef struct {
-    EgoNode node;
-    u8 pad1C[4];
-    EgoChr chrs[8];             /* 0x20 */
-    int count;                  /* 0x520 */
-    u8 pad524[0x1C];
-} LaserTargets;
-
 #define LASER_TARGET(group, index) ((LaserTarget *)((u8 *)(group) + (index) * sizeof(EgoChr)))
 
 /* Bolt that strikes one target, or all of them. */
@@ -109,7 +101,7 @@ typedef struct {
     int timer;                  /* 0x20 */
     int direction;              /* 0x24 */
     EgoChr *target;             /* 0x28 */
-    LaserTargets *targets;      /* 0x2C */
+    EgoTgts *targets;      /* 0x2C */
     struct Pool pool;           /* 0x30 */
     u8 particles[0x650];
     EgoVec position;            /* 0x690 */
@@ -134,7 +126,7 @@ typedef struct {
     int sequence;               /* 0x24 */
     int finalPending;           /* 0x28 the bolt that strikes all targets is still to come */
     EgoChr *caster;             /* 0x2C */
-    LaserTargets *targets;      /* 0x30 */
+    EgoTgts *targets;      /* 0x30 */
     u8 pad34[0x0C];
     Bolt bolts[8];              /* 0x40 */
     EgoIVec sideRot[2];         /* 0x6440 */
@@ -188,7 +180,7 @@ typedef struct {
     int weights[3];             /* 0x2C pending for each target */
     float probs[3];             /* 0x38 */
     EgoChr *caster;             /* 0x44 */
-    LaserTargets *targets;      /* 0x48 */
+    EgoTgts *targets;      /* 0x48 */
     EgoShake *shake;            /* 0x4C */
     EgoFloat4 position;         /* 0x50 */
     Missile missiles[16];       /* 0x60 */
@@ -207,7 +199,7 @@ typedef struct {
     int pending;                /* 0x24 */
     int weights[3];             /* 0x28 pending for each target */
     float probs[3];             /* 0x34 */
-    LaserTargets *targets;      /* 0x40 */
+    EgoTgts *targets;      /* 0x40 */
 } DamageSequence;
 
 /* Both lasers and the three charges in front of the caster. */
@@ -217,7 +209,7 @@ typedef struct {
     int timer;                  /* 0x1C */
     int index;                  /* 0x20 charge that comes next */
     EgoShake *shake;            /* 0x24 */
-    LaserTargets *targets;      /* 0x28 */
+    EgoTgts *targets;      /* 0x28 */
     EgoVec position;            /* 0x30 */
     EgoVec chargePos[3];        /* 0x60 */
     EgoVec chargeScale[3];      /* 0xF0 */
@@ -329,7 +321,6 @@ static __inline__ void ego_lzr_mv_free(EgoLzrMv *emitter)
 }
 
 extern void EgoAddVec_init(void *);
-extern void EgoAddIVec_init(void *);
 extern void EgoMovMat_init(void *);
 extern void EgoAddVec_detach(void *);
 extern void EgoAddVec_free(void *);
@@ -345,14 +336,6 @@ static __inline__ void ego_add_vec_init(EgoVec *vec, EgoVec *target)
     m.vec = vec;
     m.target = target;
     EgoAddVec_init(&m);
-}
-
-static __inline__ void ego_add_ivec_init(EgoIVec *vec, EgoIVec *target)
-{
-    struct { EgoIVec *vec, *target; } m;
-    m.vec = vec;
-    m.target = target;
-    EgoAddIVec_init(&m);
 }
 
 static __inline__ void ego_mov_mat_init(EgoMovMat *mat, EgoNode *parent, EgoVec *position, EgoVec *velocity)
@@ -421,7 +404,7 @@ typedef struct {
     int frame;                  /* 0x1C */
     int timer;                  /* 0x20 */
     u8 pad24[0xC];
-    LaserTargets targets;       /* 0x30 */
+    EgoTgts targets;       /* 0x30 */
     EgoShake shake;             /* 0x570 */
     EgoSe se;                   /* 0x5A4 */
     EgoBonePos bonePos;         /* 0x5E0 */
@@ -432,39 +415,11 @@ typedef struct {
     DualLaser dualLaser;        /* 0x10030 */
 } SceneController;
 
-extern void EgoTgts_init(void *);
-extern void EgoTgts_restore(void *);
-extern void EgoTgts_detach(void *);
-
-/* All targets of the command `context`. */
-static __inline__ void ego_tgts_init(LaserTargets *targets, EgoNode *parent, int context, void *unk0C, u8 flags)
-{
-    struct { LaserTargets *targets; EgoNode *parent; int context; void *unk0C; u8 flags; } m;
-    m.targets = targets;
-    m.parent = parent;
-    m.context = context;
-    m.unk0C = unk0C;
-    m.flags = flags;
-    EgoTgts_init(&m);
-}
-
-static __inline__ void ego_tgts_restore(LaserTargets *targets)
-{
-    LaserTargets *m = targets;
-    EgoTgts_restore(&m);
-}
-
-static __inline__ void ego_tgts_detach(LaserTargets *targets)
-{
-    LaserTargets *m = targets;
-    EgoTgts_detach(&m);
-}
-
 extern void total_annihilation_caster_motion_start(CasterMotion *, EgoChr *);
-extern void total_annihilation_bolt_volley_start(BoltVolley *, EgoChr *, LaserTargets *, EgoVec *);
-extern void total_annihilation_barrage_start(Barrage *, EgoChr *, LaserTargets *, EgoShake *);
-extern void total_annihilation_damage_seq_start(DamageSequence *, LaserTargets *);
-extern void total_annihilation_dual_laser_start(DualLaser *, EgoChr *, EgoFloat4 *, EgoShake *, LaserTargets *);
+extern void total_annihilation_bolt_volley_start(BoltVolley *, EgoChr *, EgoTgts *, EgoVec *);
+extern void total_annihilation_barrage_start(Barrage *, EgoChr *, EgoTgts *, EgoShake *);
+extern void total_annihilation_damage_seq_start(DamageSequence *, EgoTgts *);
+extern void total_annihilation_dual_laser_start(DualLaser *, EgoChr *, EgoFloat4 *, EgoShake *, EgoTgts *);
 extern void total_annihilation_arc_task(EgoTaskCall *);
 extern void total_annihilation_laser_task(EgoTaskCall *);
 extern void total_annihilation_dual_laser_task(EgoTaskCall *);
@@ -479,6 +434,6 @@ extern void total_annihilation_orb_trail_start(PositionTrail *, EgoStdMat *);
 extern void total_annihilation_bolt_task(EgoTaskCall *);
 extern void total_annihilation_bolt_volley_task(EgoTaskCall *);
 extern void total_annihilation_bolt_start(Bolt *, float, EgoFloat4 *, LinkedEffectNode *, int, int, EgoChr *, int,
-                                          LaserTargets *);
+                                          EgoTgts *);
 
 #endif

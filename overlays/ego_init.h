@@ -353,6 +353,7 @@ static __inline__ void ego_se_start(EgoSe *se, int delay)
 /* --- characters --- */
 
 extern void EgoChr_init(void *);
+extern void EgoChr_init_from_handle(void *);
 extern void EgoChr_restore(void *);
 extern void EgoChr_detach(void *);
 extern void EgoChr_get_pos(void *);
@@ -365,6 +366,9 @@ extern void EgoChr_get_scale(void *);
 extern void EgoChr_get_clamped_width(void *);
 extern void EgoChr_get_yaw16(void *);
 extern void EgoChr_get_root_mtx(void *);
+extern void EgoChr_get_bone_mtx(void *);
+extern void EgoChr_set_hide(void *);
+extern void EgoChr_set_clip(void *);
 extern void EgoChr_set_org_mtx(void *);
 extern void EgoChr_clear_org_mtx(void *);
 extern void EgoChr_set_transparent(void *);
@@ -384,6 +388,17 @@ static __inline__ void ego_chr_init(EgoChr *chr, EgoNode *parent, int id, u8 fla
     m.id = id;
     m.flags = flags;
     EgoChr_init(&m);
+}
+
+/* The same for a model that is allocated already. */
+static __inline__ void ego_chr_init_from_handle(EgoChr *chr, EgoNode *parent, Chr *handle, u8 flags)
+{
+    struct { EgoChr *chr; EgoNode *parent; Chr *handle; u8 flags; } m;
+    m.chr = chr;
+    m.parent = parent;
+    m.handle = handle;
+    m.flags = flags;
+    EgoChr_init_from_handle(&m);
 }
 
 static __inline__ void ego_chr_restore(EgoChr *chr)
@@ -483,6 +498,31 @@ static __inline__ void ego_chr_get_root_mtx(EgoChr *chr, EgoFloat4 *matrix)
     m.chr = chr;
     m.out = matrix;
     EgoChr_get_root_mtx(&m);
+}
+
+static __inline__ void ego_chr_get_bone_mtx(EgoChr *chr, int bone, EgoFloat4 *matrix)
+{
+    struct { EgoChr *chr; int bone; EgoFloat4 *matrix; } m;
+    m.chr = chr;
+    m.bone = bone;
+    m.matrix = matrix;
+    EgoChr_get_bone_mtx(&m);
+}
+
+static __inline__ void ego_chr_set_hide(EgoChr *chr, int hide)
+{
+    struct { EgoChr *chr; int hide; } m;
+    m.chr = chr;
+    m.hide = hide;
+    EgoChr_set_hide(&m);
+}
+
+static __inline__ void ego_chr_set_clip(EgoChr *chr, int clip)
+{
+    struct { EgoChr *chr; int clip; } m;
+    m.chr = chr;
+    m.clip = clip;
+    EgoChr_set_clip(&m);
 }
 
 /* Lets the character follow a matrix. */

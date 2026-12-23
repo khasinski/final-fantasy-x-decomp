@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 void total_annihilation_dual_laser_start(DualLaser *w, EgoChr *caster, EgoFloat4 *position, EgoShake *shake,
-                                         LaserTargets *targets)
+                                         EgoTgts *targets)
 {
     ego_task_init(&w->task, total_annihilation_dual_laser_task, w);
     ego_task_push_back(&D_01B00AF0, &w->task);

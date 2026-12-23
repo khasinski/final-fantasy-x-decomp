@@ -15,7 +15,7 @@ retry:
     case 1:
         if (w->timer <= 0) {
             w->state = 10;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -38,7 +38,7 @@ retry:
             MsSetDamage(D_01B00730, w->targets->chrs[target].id, 6);
             if (--w->pending <= 0) {
                 w->state = 10000;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             w->weights[target]--;
             for (i = 0; i < w->targets->count; i++) {

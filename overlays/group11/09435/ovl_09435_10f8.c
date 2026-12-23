@@ -3,94 +3,73 @@
 extern void effect_get_map_center(float *);
 extern double sqrt(double);
 
-int slice_dice_intersect_arena_circle(float *out, float *p1, float *p2, float radius)
+/* Intersects the line from `start` to `end` with the circle of the arena, in the XZ plane. Gives the point
+ * that lies in the direction of `end`, and returns the number of points. */
+int slice_dice_intersect_arena_circle(float *out, float *start, float *end, float radius)
 {
     float center[4];
     float a, b, c;
-    float ab2;
+    float lengthSq;
     float ac, bc;
-    float disc1, disc2;
-    register float x1 __asm__("$f22"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register float z1 __asm__("$f21"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    float x2;
-    float z2;
-    double db, da;
+    float discX, discZ;
+    float x1, z1;
+    float x2, z2;
+    float dx, dz;
+    double absA, absB;
 
     effect_get_map_center(center);
-    a = p2[2] - p1[2];
-    b = p1[0] - p2[0];
-    c = p2[0] * p1[2] - p1[0] * p2[2];
+    a = end[2] - start[2];
+    b = start[0] - end[0];
+    c = end[0] * start[2] - start[0] * end[2];
     c += a * center[0] + b * center[2];
-    ab2 = a * a + b * b;
+    lengthSq = a * a + b * b;
     ac = a * c;
     bc = b * c;
-    disc1 = ac * ac - ab2 * (c * c - b * b * radius * radius);
-    disc2 = bc * bc - ab2 * (c * c - a * a * radius * radius);
-    if (disc1 < 0.0f || disc2 < 0.0f) {
+    discX = ac * ac - lengthSq * (c * c - b * b * radius * radius);
+    discZ = bc * bc - lengthSq * (c * c - a * a * radius * radius);
+    if (discX < 0.0f || discZ < 0.0f) {
         return 0;
     }
 
-    db = (double)b;
-    if (db < 0.0) {
-        db = -db;
+    absB = b;
+    if (absB < 0.0) {
+        absB = -absB;
     }
-    da = (double)a;
-    if (da < 0.0) {
-        da = -da;
+    absA = a;
+    if (absA < 0.0) {
+        absA = -absA;
     }
-
-    if (db >= da) {
-        float neg_ac = -ac;
-        float t;
-        x1 = (float)(((double)neg_ac + sqrt((double)disc1)) / (double)ab2);
-        t = -(a * x1 + c);
-        z1 = t / b;
-        x2 = (float)(((double)neg_ac - sqrt((double)disc1)) / (double)ab2);
-        t = -(a * x2 + c);
-        z2 = t / b;
+    if (absB >= absA) {
+        x1 = (-ac + sqrt(discX)) / lengthSq;
+        z1 = -(a * x1 + c) / b;
+        x2 = (-ac - sqrt(discX)) / lengthSq;
+        z2 = -(a * x2 + c) / b;
     } else {
-        float neg_bc = -bc;
-        float t;
-        z1 = (float)(((double)neg_bc + sqrt((double)disc2)) / (double)ab2);
-        t = -(b * z1 + c);
-        x1 = t / a;
-        z2 = (float)(((double)neg_bc - sqrt((double)disc2)) / (double)ab2);
-        t = -(b * z2 + c);
-        x2 = t / a;
+        z1 = (-bc + sqrt(discZ)) / lengthSq;
+        x1 = -(b * z1 + c) / a;
+        z2 = (-bc - sqrt(discZ)) / lengthSq;
+        x2 = -(b * z2 + c) / a;
     }
 
-    {
-        float cx = center[0]; /* DEBT(REG): pin to match ee-gcc register allocation */
-        float cz = center[2];
-        x1 += cx;
-        z2 += cz;
-        z1 += cz;
-        x2 += cx;
-    }
-
+    x1 += center[0];
+    x2 += center[0];
+    z1 += center[2];
+    z2 += center[2];
     out[0] = x1;
     out[1] = 0.0f;
     out[2] = z1;
     out[3] = 1.0f;
-
-    {
-        float dx = p2[0] - p1[0];
-        register float rx __asm__("$f3") = x1 - p1[0]; /* DEBT(REG): pin to match ee-gcc register allocation */
-        float dz = p2[2] - p1[2];
-        float t = dx * rx;
-        if (t >= 0.0f) {
-            t = z1 - p1[2];
-            if (dz * t >= 0.0f) {
-                goto done; /* DEBT(GOTO): plain if condition likely original */
-            }
-        }
-        *(volatile float *)&out[2] = z2;
-        *(volatile float *)&out[0] = x2;
-    done:
-        ;
+    dx = end[0] - start[0];
+    dz = end[2] - start[2];
+    if (dx * (x1 - start[0]) >= 0.0f && dz * (z1 - start[2]) >= 0.0f) {
+        out[0] = x1;
+        out[2] = z1;
+    } else {
+        out[0] = x2;
+        out[2] = z2;
     }
 
-    if (disc1 == 0.0f && disc2 == 0.0f) {
+    if (discX == 0.0f && discZ == 0.0f) {
         return 1;
     }
     return 2;

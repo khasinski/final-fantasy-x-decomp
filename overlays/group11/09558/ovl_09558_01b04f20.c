@@ -1,18 +1,9 @@
 #include "scene.h"
 
-typedef struct { void *p0; Emitter *work; } Ovl09558Task;
-
-extern u8 D_01B00B80[];
-
-void EgoTask_init(void *a0);
-void EgoListItm_unlink(void *a0);
-void EgoTaskTag_push_back(void *a0);
-
-void passado_emitter_task(Ovl09558Task *task)
+void passado_emitter_task(EgoTaskCall *call)
 {
-    /* DEBT(PADDING): Preserve the stack slot before the task teardown message. */
-    u32 pad[4];
-    Emitter *s = task->work;
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
+    Emitter *s = call->context;
 
     switch (s->state) {
     case 0:
@@ -24,7 +15,7 @@ void passado_emitter_task(Ovl09558Task *task)
             break;
         }
         if (s->batch[0].state == 0x4E20) {
-            passado_volley_start(&s->batch[0], s->source, s->target, s->context, s->rotation);
+            passado_volley_start(&s->batch[0], s->source, s->target, s->targetChr, s->rotation);
             s->timer = 0xA;
             s->count++;
         }
@@ -37,8 +28,7 @@ void passado_emitter_task(Ovl09558Task *task)
                 mask &= s->batch[i].state;
             }
             if (mask != 0) {
-                void *arg = task->p0;
-                EgoListItm_unlink(&arg);
+                ego_task_unlink(call->task);
                 s->state = 0x4E20;
             }
         }
@@ -47,27 +37,19 @@ void passado_emitter_task(Ovl09558Task *task)
     s->timer--;
 }
 
-void passado_emitter_start(Emitter *s, EgoStdMat *a1, EgoStdMat *a2, void *a3, EgoVec *a4)
+void passado_emitter_start(Emitter *s, EgoStdMat *source, EgoStdMat *target, EgoChr *targetChr, EgoIVec *rotation)
 {
-    void *args[3];
     int i;
 
-    args[0] = s;
-    args[1] = (void *)passado_emitter_task;
-    args[2] = s;
-    EgoTask_init(args);
-
-    args[0] = D_01B00B80;
-    args[1] = s;
-    EgoTaskTag_push_back(args);
+    ego_task_init(&s->task, passado_emitter_task, s);
+    ego_task_push_back(&D_01B00B80, &s->task);
 
     for (i = 0; i >= 0; i--) {
         s->batch[i].state = 0x4E20;
     }
-
-    s->rotation = a4;
-    s->context = a3;
-    s->target = a2;
-    s->source = a1;
+    s->rotation = rotation;
+    s->targetChr = targetChr;
+    s->target = target;
+    s->source = source;
     s->state = 0;
 }

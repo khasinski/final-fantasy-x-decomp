@@ -18,7 +18,7 @@ again:
             break;
         }
         w->state = 10;
-        goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         for (i = 0; i < w->targets->count; i++) {
@@ -65,7 +65,7 @@ again:
         w->sequence++;
         if (w->remaining <= 0) {
             w->state = 10000;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         w->wait = MsRnd() % 6 + 2;
         break;

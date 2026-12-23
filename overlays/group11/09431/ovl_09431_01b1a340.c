@@ -14,7 +14,7 @@ retry:
     switch (bolt->state) {
     case 0:
         bolt->state = 0x10;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x10:
         query.path = &bolt->path;
