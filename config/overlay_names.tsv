@@ -3244,3 +3244,27 @@ overlays/group11/09299/ovl_09299_scene_a.c	func_01B00DB0	event_death_blur_init	L
 overlays/group11/09299/ovl_09299_scene_a.c	func_01B00E68	event_death_blur_update	Tracks monster bone 0x20 and steps death blur PPP slot
 overlays/group11/09299/ovl_09299_scene_a.c	func_01B00F08	event_death_blur_close	Logs s1_blur_close and frees death blur PObject
 overlays/group11/09299/ovl_09299_scene.c	func_01B00F58	event_death_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds MC_monster4 in 09299
+overlays/group11/09416/ovl_09416.c	func_01B00700	besaid_wakka_ripple_init	Starts water ripple PPP part paired with s1_hamon_close in 09416
+overlays/group11/09416/ovl_09416.c	func_01B007B0	besaid_wakka_ripple_update	Steps water ripple PPP slot paired with s1_hamon_close in 09416
+overlays/group11/09416/ovl_09416.c	func_01B00838	besaid_wakka_ripple_close	Logs s1_hamon_close and frees water ripple PObject in 09416
+overlays/group11/09416/ovl_09416.c	func_01B00888	besaid_wakka_splash_init	Starts water splash PPP part paired with s1_splash_close in 09416
+overlays/group11/09416/ovl_09416.c	func_01B00940	besaid_wakka_splash_update	Steps water splash PPP slot paired with s1_splash_close in 09416
+overlays/group11/09416/ovl_09416.c	func_01B009C8	besaid_wakka_splash_close	Logs s1_splash_close and frees water splash PObject in 09416
+overlays/group11/09416/ovl_09416.c	func_01B00A18	besaid_wakka_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Wakka and PC_Tidus in 09416
+overlays/group11/09416/ovl_09416.c	func_01B00C38	besaid_wakka_effect_update	Main frame loop stepping 09416 Besaid Splash TtRings under Atel flags
+overlays/group11/09532/ovl_09532_open_09b8.c	func_01B009B8	luca_water_spawn_bubble	Allocates underwater bubble AnimatedParticle (logs per_overflow on fail) in 09532
+overlays/group11/09532/ovl_09532_open_09b8.c	func_01B00B48	luca_water_saha_bubble_init	Logs s1_saha_bubble_init and initializes Sahagin bubble particle pool in 09532
+overlays/group11/09532/ovl_09532_open_09b8.c	func_01B00BF8	luca_water_saha_bubble_update	Emits bubbles around Sahagin monsters and updates/draws bubble particle pool in 09532
+overlays/group11/09532/ovl_09532_open_09b8.c	func_01B00D28	luca_water_saha_bubble_close	Logs s1_saha_bubble_close and returns 1 in 09532
+overlays/group11/09532/ovl_09532_open_09b8.c	func_01B00D50	luca_water_saha_wake_init	Starts Sahagin water wake PPP part paired with s1_saha_close in 09532
+overlays/group11/09532/ovl_09532_open_09b8.c	func_01B00DE8	luca_water_saha_wake_draw	Multiplies wake matrix by character transform and steps _pppRunPart in 09532
+overlays/group11/09532/ovl_09532_open_09b8.c	func_01B00E90	luca_water_saha_wake_update	Fetches Sahagin root global matrix and invokes luca_water_saha_wake_draw in 09532
+overlays/group11/09532/ovl_09532_open_09b8.c	func_01B00F20	luca_water_saha_wake_close	Logs s1_saha_close and frees Sahagin wake PObject in 09532
+overlays/group11/09532/ovl_09532_open_0f78.c	func_01B00F78	luca_water_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds monster handles in 09532
+overlays/group11/09542/ovl_09542.c	func_01B008D0	bevelle_fayth_recoil_init	Logs s1_nokezori_init and starts Fayth recoil light PPP part in 09542
+overlays/group11/09542/ovl_09542.c	func_01B00998	bevelle_fayth_recoil_update	Steps Fayth recoil light PPP slot paired with s1_nokezori_close in 09542
+overlays/group11/09542/ovl_09542.c	func_01B00A20	bevelle_fayth_recoil_close	Logs s1_nokezori_close and frees Fayth recoil light PObject in 09542
+overlays/group11/09542/ovl_09542.c	func_01B00A70	bevelle_fayth_ripple_init	Logs s1_hamon_init and starts Fayth light ripple PPP part in 09542
+overlays/group11/09542/ovl_09542.c	func_01B00B40	bevelle_fayth_ripple_update	Steps Fayth light ripple PPP slot paired with s1_hamon_close in 09542
+overlays/group11/09542/ovl_09542.c	func_01B00BC8	bevelle_fayth_ripple_close	Logs s1_hamon_close and frees Fayth light ripple PObject in 09542
+overlays/group11/09542/ovl_09542.c	func_01B00C18	bevelle_fayth_effect_init	Logs op_effect_init, initializes PPP and TtRings for 09542 Bevelle Fayth Light

@@ -26,7 +26,7 @@ extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 extern void *anim_particle_pool_draw(void *, void *, void *, float);
 extern void anim_particle_pool_set_forces(void *, int, float, float);
 
-void func_01B009B8(void *a0, void *a1, float *a2)
+void luca_water_spawn_bubble(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
@@ -43,7 +43,7 @@ void func_01B009B8(void *a0, void *a1, float *a2)
     p->anim.scale = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f;
 }
 
-int func_01B00B48(void)
+int luca_water_saha_bubble_init(void)
 {
     func_01B01380(D_01B01F80);
     D_01B008F0 = op_oef2_a_get(D_01B00508, 4, 0);
@@ -55,7 +55,7 @@ int func_01B00B48(void)
     return 1;
 }
 
-int func_01B00BF8(void)
+int luca_water_saha_bubble_update(void)
 {
     float m[4][4];
     int i;
@@ -65,7 +65,7 @@ int func_01B00BF8(void)
     for (i = 0; i < 5; i++) {
         Ch_GetRootGlobalMatrix(D_01B004F0[i], m);
         for (j = 0; j < 10; j++) {
-            func_01B009B8(&D_01B00940, D_01B008F0, m[3]);
+            luca_water_spawn_bubble(&D_01B00940, D_01B008F0, m[3]);
         }
     }
     item = D_01B00940.items;
@@ -79,13 +79,13 @@ int func_01B00BF8(void)
     return 1;
 }
 
-int func_01B00D28(void)
+int luca_water_saha_bubble_close(void)
 {
     func_01B01380(D_01B01F98);
     return 1;
 }
 
-int func_01B00D50(Slot80 *p)
+int luca_water_saha_wake_init(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B00528;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00520->parts, 1), 1);
@@ -102,7 +102,7 @@ int func_01B00D50(Slot80 *p)
     return 1;
 }
 
-int func_01B00DE8(Slot80 *p, void *m)
+int luca_water_saha_wake_draw(Slot80 *p, void *m)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(&g_pppWorldMatrix, m, &g_pppWorldMatrix);
@@ -112,7 +112,7 @@ int func_01B00DE8(Slot80 *p, void *m)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00E90(Slot80 *p)
+int luca_water_saha_wake_update(Slot80 *p)
 {
     float m0[4][4];
     float m1[4][4];
@@ -121,10 +121,10 @@ int func_01B00E90(Slot80 *p)
     sceVu0UnitMatrix(m1);
     m1[0][0] = m1[1][1] = m1[2][2] = 100.0f;
     sceVu0MulMatrix(m0, m0, m1);
-    return func_01B00DE8(p, m0);
+    return luca_water_saha_wake_draw(p, m0);
 }
 
-int func_01B00F20(Slot80 *p)
+int luca_water_saha_wake_close(Slot80 *p)
 {
     func_01B01380(D_01B01FB0, D_01B00504);
     g_PppCurrentHeapMgr = &D_01B00528;

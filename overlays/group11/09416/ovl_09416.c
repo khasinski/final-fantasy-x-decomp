@@ -60,7 +60,7 @@ int func_01B006F8(void)
     return 1;
 }
 
-int func_01B00700(Slot80 *p)
+int besaid_wakka_ripple_init(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B004A0;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0049C->parts, 1), 1);
@@ -76,7 +76,7 @@ int func_01B00700(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B007B0(Slot80 *p)
+int besaid_wakka_ripple_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -85,7 +85,7 @@ int func_01B007B0(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00838(Slot80 *p)
+int besaid_wakka_ripple_close(Slot80 *p)
 {
     func_01B00DE8(D_01B01158, D_01B005D8);
     g_PppCurrentHeapMgr = &D_01B004A0;
@@ -93,7 +93,7 @@ int func_01B00838(Slot80 *p)
     return 1;
 }
 
-int func_01B00888(Slot80 *p)
+int besaid_wakka_splash_init(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B004A0;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0049C->parts, 0), 1);
@@ -111,7 +111,7 @@ int func_01B00888(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B00940(Slot80 *p)
+int besaid_wakka_splash_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -120,7 +120,7 @@ int func_01B00940(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B009C8(Slot80 *p)
+int besaid_wakka_splash_close(Slot80 *p)
 {
     func_01B00DE8(D_01B01170, D_01B005D8);
     g_PppCurrentHeapMgr = &D_01B004A0;
@@ -128,7 +128,7 @@ int func_01B009C8(Slot80 *p)
     return 1;
 }
 
-int func_01B00A18(int a)
+int besaid_wakka_effect_init(int a)
 {
     u8 *base;
     HeapCfg *c;
@@ -180,7 +180,7 @@ int func_01B00B78(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00C38(void)
+int besaid_wakka_effect_update(void)
 {
     if (D_01B00488 == 0) {
         return 0;

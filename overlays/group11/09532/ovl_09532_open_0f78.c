@@ -22,7 +22,7 @@ extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B00F78(int a0)
+int luca_water_effect_init(int a0)
 {
     int i;
 
