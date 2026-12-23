@@ -281,86 +281,87 @@ int Atel_BattleMusicStep(s32 *st)
     int ret = 0;
     int s = *st;
 
-again:
-    switch (s) {
-    case 0:
-        *st = 1;
-        break;
-    case 1:
-        {
-            SysVt *cd = GetCD();
-            if (SndIsReadStatus_thunk() != 0) {
-                break;
+    for (;;) {
+        switch (s) {
+        case 0:
+            *st = 1;
+            break;
+        case 1:
+            {
+                SysVt *cd = GetCD();
+                if (SndIsReadStatus_thunk() != 0) {
+                    break;
+                }
+                if (cd->f8(1) != 0) {
+                    break;
+                }
+                *st = 2;
             }
-            if (cd->f8(1) != 0) {
-                break;
+            break;
+        case 2:
+            AtelLoadEventSepsAllGroups(D_0058E3D8->script, 0);
+            *st = 3;
+            break;
+        case 3:
+            Atel_TranslateBGSeps(0xF, 0x3F, 1);
+            if (g_AtelBattleMusicSetUpFlag == 0) {
+                ret = 1;
+            } else {
+                *st = 4;
             }
-            *st = 2;
-        }
-        break;
-    case 2:
-        AtelLoadEventSepsAllGroups(D_0058E3D8->script, 0);
-        *st = 3;
-        break;
-    case 3:
-        Atel_TranslateBGSeps(0xF, 0x3F, 1);
-        if (g_AtelBattleMusicSetUpFlag == 0) {
+            break;
+        case 4:
+            if (SndGetNowPlayMusic() != 0x8A) {
+                SndMusicStop(0x8A);
+                SndMusicClear(0x8A);
+            }
+            if (AtelGetMusicNumber() >= 0 && !(g_AtelBattleEndStatus & 0x400) && AtelGetMusicNumber() != 0x10) {
+                SndMusicReplayPointSet();
+                SndMusicStop(AtelGetMusicNumber());
+                SndMusicClear(AtelGetMusicNumber());
+            }
+            *st = 5;
+            break;
+        case 5:
+            {
+                SysVt *cd = GetCD();
+                if (SndIsReadStatus_thunk() != 0) {
+                    break;
+                }
+                if (cd->f8(1) != 0) {
+                    break;
+                }
+                s = 6;
+                continue;
+            }
+            break;
+        case 6:
+            {
+                SqsMusicHeader *a = TkGetBattleMusicBuffer();
+                int b = TkGetBattleMusicSize();
+                SndMusicStandby(a, b);
+                *st = 7;
+            }
+            break;
+        case 7:
+            if (SndSyncMusicStandby(0) == 0) {
+                *st = 8;
+            }
+            break;
+        case 8:
+            if (SndGetNowPlayMusic() == 0x10) {
+                SndMusicStop(0x10);
+                SndMusicReplayPointClear(0x10);
+            }
+            SndMusicStart(0x10);
+            *st = 9;
+            break;
+        case 9:
             ret = 1;
-        } else {
-            *st = 4;
+            break;
         }
-        break;
-    case 4:
-        if (SndGetNowPlayMusic() != 0x8A) {
-            SndMusicStop(0x8A);
-            SndMusicClear(0x8A);
-        }
-        if (AtelGetMusicNumber() >= 0 && !(g_AtelBattleEndStatus & 0x400) && AtelGetMusicNumber() != 0x10) {
-            SndMusicReplayPointSet();
-            SndMusicStop(AtelGetMusicNumber());
-            SndMusicClear(AtelGetMusicNumber());
-        }
-        *st = 5;
-        break;
-    case 5:
-        {
-            SysVt *cd = GetCD();
-            if (SndIsReadStatus_thunk() != 0) {
-                break;
-            }
-            if (cd->f8(1) != 0) {
-                break;
-            }
-            s = 6;
-            goto again; /* DEBT(GOTO): re-enter switch on state 5 -> 6 */
-        }
-        break;
-    case 6:
-        {
-            SqsMusicHeader *a = TkGetBattleMusicBuffer();
-            int b = TkGetBattleMusicSize();
-            SndMusicStandby(a, b);
-            *st = 7;
-        }
-        break;
-    case 7:
-        if (SndSyncMusicStandby(0) == 0) {
-            *st = 8;
-        }
-        break;
-    case 8:
-        if (SndGetNowPlayMusic() == 0x10) {
-            SndMusicStop(0x10);
-            SndMusicReplayPointClear(0x10);
-        }
-        SndMusicStart(0x10);
-        *st = 9;
-        break;
-    case 9:
-        ret = 1;
-        break;
+        return ret;
     }
-    return ret;
 }
 
 void AtelEventSetUpForBattleMusic(void)
