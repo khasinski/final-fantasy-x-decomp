@@ -2,6 +2,7 @@
 """Report what keeps the C sources from compiling for the PC port targets. The sources are not changed.
 
 usage: python3 -P tools/portcheck.py [--list] [--target NAME ...] [PATH ...]     (default: src/game, every target)
+       python3 -P tools/portcheck.py --calls [--list] [PATH ...]
 
 A temporary copy is stripped of the matching aids that a port can drop without reading the code (register pins and
 asm statements with an empty template) and `long` becomes `long long`, because it has 64 bits on the PS2 and 32 on
@@ -10,6 +11,15 @@ Windows. Clang then checks the syntax of each unit. Units are counted as:
   asm     only assembly for the EE or VU0 is left: inline statements, or functions that are handwritten in assembly
   other   type or language errors
 --list shows the errors with the number of units that they stop: type errors first, then the assembly.
+
+--calls reports calls and results that only work because the EE passes them in registers, and exits with 1 if there are any:
+  implicit    a call without a prototype
+  mismatch    a declaration that disagrees with the definition in src/ about the result, the number of parameters, or
+              whether a parameter is a pointer, a float, a double, a 64-bit or a 32-bit integer
+  result      a function that leaves out the value it should return
+  unset       a variable that is read before it is set
+GNU nested functions, which clang does not know, are not counted as calls without a prototype.
+Use it for src only: overlays have different functions with the same name.
 """
 import argparse, collections, os, re, shutil, subprocess, tempfile
 from multiprocessing.pool import ThreadPool
@@ -68,19 +78,135 @@ def strip(text):
     return re.sub(r"\blong long\b|\blong\b", "long long", "".join(out) + text[pos:])
 
 
+DECL = re.compile(r"^([| `-]*)(TypedefDecl|FunctionDecl|CompoundStmt|BlockExpr) 0x[0-9a-f]+ (?:(?:parent|prev) 0x[0-9a-f]+ )*<([^>]*(?:<[^>]*>[^>]*)*)> ?(.*)$")
+SPOT = re.compile(r"([^\s:<>,]+\.(?:c|h|inc)):(\d+):\d+|\bline:(\d+):\d+")
+KINDS = {"[-Wimplicit-function-declaration": "implicit", "[-Wreturn-type": "result", "[-Wreturn-mismatch": "result",
+         "[-Wuninitialized": "unset", "[-Wsometimes-uninitialized": "unset"}
+CLASS = {"void": "void", "float": "float", "double": "double", "...": "..."}
+CLASS.update(dict.fromkeys(("int", "unsigned int", "short", "unsigned short", "char", "signed char", "unsigned char"), "int"))
+CLASS.update(dict.fromkeys(("long long", "unsigned long long", "long", "unsigned long"), "int64"))
+
+
+def declarations(dump):
+    """Function declarations [(name, type, file, line, is definition, is static)] and typedefs of a clang AST dump."""
+    functions, typedefs, last, depth = [], {}, None, 0
+    file, line = None, 0
+    for text in dump.splitlines():
+        # The dump leaves out what did not change since the last place it printed, so read the places of every line.
+        for m in SPOT.finditer(text.split("'", 1)[0]):
+            file, line = (os.path.normpath(m[1]), int(m[2])) if m[1] else (file, int(m[3]))
+        m = DECL.match(text)
+        if not m:
+            continue
+        indent, kind, tail = len(m[1]), m[2], m[4]
+        if kind == "TypedefDecl":
+            t = re.search(r"(\w+) '([^']*)'(?::'([^']*)')?", tail)
+            if t:
+                typedefs[t[1]] = t[3] or t[2]
+        elif kind == "FunctionDecl":
+            t = re.search(r"(\w+) '([^']*)'(?::'([^']*)')?(.*)$", tail)
+            last = [t[1], t[2] if "(" in t[2] else t[3] or "", file, line, False, " static" in t[4]] if t else None
+            depth = indent
+            if t and "(" in last[1] and " implicit " not in tail:
+                functions.append(last)
+        elif kind == "CompoundStmt" and last and indent == depth + 2:
+            last[4] = True
+    return functions, typedefs
+
+
+def signature(text, typedefs):
+    """(class of the result, [classes of the parameters] or None without a prototype)"""
+    def cls(t):
+        for _ in range(9):
+            t = re.sub(r"\b(const|volatile|register|restrict|__restrict)\b", "", t).strip()
+            if "*" in t or "[" in t or "(" in t:
+                return "pointer"
+            if t.startswith("enum") or typedefs.get(t, t) == t:
+                break
+            t = typedefs[t]
+        return "int" if t.startswith("enum") else CLASS.get(t, t)
+
+    text = re.sub(r"\s*__attribute__\(\(.*?\)\)", "", text)
+    depth, i = 0, len(text)
+    while True:
+        i -= 1
+        depth += (text[i] == ")") - (text[i] == "(")
+        if not depth and text[i] == "(":
+            break
+    params, depth = [""], 0
+    for c in text[i + 1:-1]:
+        depth += (c in "([") - (c in ")]")
+        if c == "," and not depth:
+            params.append("")
+        else:
+            params[-1] += c
+    params = [p.strip() for p in params]
+    return cls(text[:i].strip()), None if params == [""] else [] if params == ["void"] else [cls(p) for p in params]
+
+
+def check_calls(units, paths, cwd, listed):
+    """units: every unit of src/ and of the paths, because the definitions can be anywhere. Only the paths are reported."""
+    flags = ["clang", "--target=" + TARGETS["macos-arm64"], "-fsyntax-only", "-std=gnu89", "-fsigned-char", "-ffreestanding",
+             "-ferror-limit=0", "-Wno-everything", "-Iinclude", "-Ioverlays", "-fno-color-diagnostics",
+             "-Xclang", "-ast-dump"] + [w.replace("[", "", 1) for w in KINDS]
+
+    def run(unit):
+        p = subprocess.run(flags + [unit], capture_output=True, text=True, errors="replace", cwd=cwd)
+        return (p.stderr,) + declarations(p.stdout)
+
+    found, functions, typedefs = {}, set(), {}
+    with ThreadPool(6) as pool:
+        for unit, (messages, fs, ts) in zip(units, pool.imap(run, units)):
+            functions.update((*f, unit if f[5] else None) for f in fs)
+            typedefs.update(ts)
+            nested = set()
+            for m in re.finditer(r"^([^\s:]+):(\d+):(\d+): error: function definition is not allowed here", messages, re.M):
+                # The error is at the opening brace: the name is before the parameters in front of it.
+                lines = open(os.path.join(cwd, m[1]), errors="replace").read().split("\n")[:int(m[2])]
+                lines[-1] = lines[-1][:int(m[3]) - 1]
+                head = re.search(r"(\w+)\s*\([^()]*\)\s*$", "\n".join(lines[-5:]))
+                if head:
+                    nested.add(head[1])
+            for m in re.finditer(r"^([^\s:]+):(\d+):\d+: warning: (.*) (\[-W[\w-]+)", messages, re.M):
+                name = re.search(r"'(\w+)'", m[3])
+                if m[4] in KINDS and not (KINDS[m[4]] == "implicit" and name and name[1] in nested):
+                    found[os.path.normpath(m[1]), int(m[2]), KINDS[m[4]], m[3]] = 1
+    defined = {}
+    for name, text, file, line, body, static, unit in functions:
+        if body:
+            defined[name, unit] = (text, file, line)
+    for name, text, file, line, body, static, unit in functions:
+        d = defined.get((name, unit))
+        if body or not d:
+            continue
+        a, b = signature(text, typedefs), signature(d[0], typedefs)
+        if a[0] != b[0] or (a[1] or []) != (b[1] or []):
+            found[file, line, "mismatch", f"{name}: {text}, defined as {d[0]} in {d[1]}:{d[2]}"] = 1
+    paths = [os.path.normpath(p) for p in paths] + ["include"]
+    found = sorted(f for f in found if any(f[0] == p or f[0].startswith(p + os.sep) or p == "." for p in paths))
+    if listed:
+        for file, line, kind, text in found:
+            print(f"{file}:{line}: {kind}: {text}")
+    count = collections.Counter(f[2] for f in found)
+    print(f"{len(units)} units: " + ", ".join(f"{k}={count[k]}" for k in ("implicit", "mismatch", "result", "unset")))
+    return bool(found)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("paths", nargs="*", default=["src/game"])
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--calls", action="store_true")
     ap.add_argument("--target", action="append", choices=TARGETS)
     args = ap.parse_args()
     units = []
-    for p in args.paths:
+    for p in dict.fromkeys(args.paths + ["src"] * args.calls):
         p = os.path.relpath(os.path.join(ROOT, p), ROOT)
         if os.path.isfile(os.path.join(ROOT, p)):
             units.append(p)
         for d, _, names in os.walk(os.path.join(ROOT, p)):
             units += [os.path.relpath(os.path.join(d, n), ROOT) for n in names if n.endswith(".c") and not n.endswith(".inc.c")]
+    units = list(dict.fromkeys(units))
     handwritten = {}
     for u in units:
         for i, line in enumerate(open(os.path.join(ROOT, u), encoding="utf-8", errors="replace"), 1):
@@ -98,6 +224,9 @@ def main():
                     new = strip(old)
                     if new != old:
                         open(f, "w", encoding="utf-8", errors="surrogateescape").write(new)
+
+        if args.calls:
+            return check_calls(units, [os.path.relpath(os.path.join(ROOT, p), ROOT) for p in args.paths], tmp, args.list)
 
         def check(job):
             unit, triple = job
@@ -121,4 +250,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

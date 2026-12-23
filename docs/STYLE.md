@@ -6,6 +6,7 @@ Source code targets plain C89 compiled with `ee-gcc 2.9-991111-01 -O2 -G0`. Func
 
 - **Types and structs**: Define structs with meaningful member names when usage makes the layout clear. Use `u8 pad[N]` only for unused padding, and avoid raw byte-offset pointer arithmetic (`*(int *)((char *)p + 0x60)`) when a struct member can represent the access.
 - **Function and global names**: Use applied symbol names from `config/names_applied.tsv` (see [docs/NAMES.md](NAMES.md)). Do not rename applied symbols manually or via `#define` aliases. Unidentified symbols retain their address-based names (`func_XXXXXXXX`, `D_XXXXXXXX`).
+- **Prototypes**: Each function has one, in the header of its subsystem, that agrees with the definition. If the match needs another form, use `EE_PROTO`, `EE_ONLY`, `HOST_ONLY` or `NO_RESULT` (`include/common.h`). `python3 -P tools/portcheck.py --calls --list` reports what is missing.
 - **Control flow**: Prefer structured C (`if`/`else`, `for`, `while`, `switch`). Use `goto` only when structured control flow cannot reproduce the target control-flow graph.
 - **Headers**: Basic fixed-width and 128-bit types live in `include/common.h`. Subsystem declarations live in `include/ffx/`. Keep a single struct definition per type in `include/`.
 - **Comments**: Document only non-obvious hardware, ABI, or codegen constraints.

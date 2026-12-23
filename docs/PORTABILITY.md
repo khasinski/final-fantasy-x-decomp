@@ -8,11 +8,12 @@ This repository builds the original PS2 executable. The code also stays readable
 | Tool | What it shows |
 |---|---|
 | `tools/portcheck.py [--list] [--target T] [PATH]` | whether clang accepts each file for macOS arm64, Linux arm64 and x86-64, and Windows x86-64; `asm` counts files with EE assembly, inline or handwritten, `other` those with other errors; `--list` shows each place |
+| `tools/portcheck.py --calls [--list] [PATH]` | calls without a prototype, declarations that disagree with the definition, missing return values and variables that are read before they are set; must stay at 0 |
 | `tools/lp64check.py [--list] [PATH]` | conversions between pointers and 32-bit integers |
 | `tests/test_vu0_helpers.py` | the C versions of the VU0 helpers against the assembly |
 | `tests/test_handwritten.py` | the C versions of the handwritten functions against the original; needs `asm/` from `make split` |
 
-Both tools check syntax and types only. The sections below are about code that passes and still fails on a host.
+These tools check syntax and types only. The sections below are about code that passes and still fails on a host.
 
 ## Conventions
 
@@ -22,6 +23,8 @@ Both tools check syntax and types only. The sections below are about code that p
   the other macros of `include/ffx/disc_ptr.h`.
 - Variadic functions use `include/ffx/varargs.h`.
 - VU0 and MMI code belongs in named helpers with a C version, see [VU0.md](VU0.md).
+- `EE_PROTO`, `EE_ONLY`, `HOST_ONLY` and `NO_RESULT` (`include/common.h`) mark calls and results that only fit the EE, see below.
+- An `__asm__("" : "=r"(x) : "0"(y))` that copies y to x does nothing once a port drops the empty statements. Write `HOST_ONLY(x = y;)` before it.
 - `#if defined(_R5900) || defined(__R5900__)` selects the EE version.
 
 ## Data that is relocated in place
@@ -67,7 +70,15 @@ All battle overlays load at that address, and many define functions with the sam
 **Values that lose the upper half.** ATEL variables and registers (`intRegs`) are 32-bit, so a script that saves an address there cuts it.
 `Ch_ModelGet*Ptr` stores 32-bit distances in `OmdH.va` and `OmdH.na`.
 
-**Calls that only work with the EE calling convention.** `movie_157798.c` calls `MsSetCameraMatrix` with six integers, but the first parameter is a `float`.
+**Calls that only work with the EE calling convention.** The original calls many functions without a prototype or through a wrong one, and
+some functions leave their result in `$v0` by chance. Every function now has a prototype that agrees with its definition. Where the machine
+code needs the old form, the EE gets it from a macro and other compilers use the prototype:
+
+| Macro | Use |
+|---|---|
+| `EE_PROTO(type, f)(...)` | a call that reserves an unused result, passes a `float` as `double` or an integer in place of a `float`, or must not become a jump |
+| `EE_ONLY(...)`, `HOST_ONLY(...)` | an argument too many or too few in the original, and values that the original only has in a register |
+| `NO_RESULT` | the end of a function that is compiled as `int`, but returns nothing that a caller uses |
 
 **Handwritten assembly.** `INCLUDE_HASM` functions were assembly in the original. Those of `src/game` have a C version in the `#else` branch
 next to the include, or in a header `*_c.h` beside the file. `portcheck.py --list` shows a function without one as `asm function`.
@@ -107,8 +118,6 @@ The code keeps this behaviour because it matches the binary. A port can fix it.
 | Function | Problem |
 |---|---|
 | `op_spr_rev_alloc` | saves the old cursor, so the next call returns the same memory; no caller found |
-| `yiAssert` | uses `ap` before `va_start` |
-| `read_err_disp_check` | returns no value when `g_CdReadErrDisp` is 0 |
 | `SqsMusicDataSend` | its debug message reads from the wrong magic number as if it were an address |
 | `Sg_IdFixupAndSet` | stores the distance instead of the new address in `base`, so a second call would relocate the data wrongly |
 | `rcbgModelGetNormalsEnd` | returns the offset of the normals plus their size, without the address of the model |
@@ -119,4 +128,42 @@ The code keeps this behaviour because it matches the binary. A port can fix it.
 | `SaMovPackDecodedToU8` | packs twice the size of a macroblock; the rest overwrites the first reference block |
 | `task_create_asm` | stops in an endless loop if no slot is free. The C version traps |
 | overlay 09235 | passes the character number `g_RcefMainCaster` to `rcefBindEffDrawOff` and `rcefBindEffDrawOn`, which take a `Chr *` |
+| `MsGetScreenData` | never writes its fifth argument |
 | `MsScaleAboutPoint` | without a centre it uses a left-over VU register; the only caller passes a centre |
+
+In these the original uses a value that was never set or passed, so it depends on what is left in a register or on the stack. Hosts get the
+value in the last column.
+
+| Function | Problem | Hosts |
+|---|---|---|
+| `yiAssert` | uses `ap` before `va_start` | `va_start` first |
+| `read_err_disp_check` | returns no value when `g_CdReadErrDisp` is 0 | 0 |
+| `op1_mdc_draw`, `op1_mdc_ref_nolight` | restore `localMatrix` from a stack slot that was never written | the old matrix |
+| `TOGetChangeMacroAddress` | no text for the commands 0x14, 0x15 and 0x18 | null |
+| `TkMenuExchangePlayerPos` | reads its second argument through an unset variable, which works because `$a1` still holds it | the argument |
+| `opu_v_en_move`, command 0x9000 with flag 0x800 | the angle is not loaded | loaded as for 0x8000 |
+| `ope_anmm` | writes through an unset pointer if the target has no draw selector 9 | no write |
+| `opus_mdc_break_calc_draw`, paused | the number of living pieces is not counted, so the effect may count as finished | not finished |
+| `opus_prog_on_id` | returns a left-over register instead of the slot; the caller ignores it | the slot |
+| `yiImage_ReadTim1File` | the palette size is not set if the file has no palette | 0 |
+| `yiImage_GSmallocclut` | returns nothing after an overflow | the block |
+| `yiImageTakeLastPage` | returns no value, but the caller tests it | 1 |
+| `yiObjReadNB`, `yiTexReadNB`, `yiMapReadMaster`, `yiBattleObjReadNB` | return no value in some paths | 0 |
+| `yiAnimDetach`, `yiAnimDetachAll` | store an unset time in the entry that they remove | 0 |
+| `yiArc_readmem` | has no result, but a caller tests it | result of `yiMapFileRead`, or the format |
+| `Native_c00b_LoadBtlFieldParticle`, `Native_c00c_LoadFieldParticle` | return a left-over -1 | -1 |
+| `TOBtlDrawStatusWin` | draws the maximum HP and MP without the colour argument | the colour of the entry |
+| `opu_jump_etc2`, command 0x3000 | calls `opus_get_chr_status_index` without its last two arguments | 0, 0 |
+| `opu_v_en`, `opu_matrix_chara` | call `opus_chara_center_check` without its second argument | `inBattle`, 1 |
+| `Native_4038_MemDump`, `user_aligned_malloc` | call `Sg_MemDump` without an argument | heap 0 |
+| `Sg_MainLoop`, `TkMenuDrawMain` | call `Sg_MainDebug` and `TkMenuGetTime` without an argument | 0 |
+| `func_00256098` | calls two spline functions without arguments; no caller found | see `abmap_256098.c` |
+
+Arguments of the wrong type:
+
+| Caller | Problem |
+|---|---|
+| `yiPalette_Update`, mode 4 | passes doubles to the `int` parameters of `op_map_hsv`, which reads their low words |
+| `Sg_EventjumpInit` | passes the integer 1000000 to `Sg_SetSuimen(float)`, so the water level is what is left in `$f12` |
+| several callers of `Sg_SetSuimen`, `Ch_SetHiju`, `Sg_PLightSetAttenuation`, `opus_set_chr_dirf`, `TkMtCalcSpline*` | pass a `double` for a `float`. It works because `$f12` still holds the `float` that was converted |
+| `MovieEndMessageAndCamera` | calls `MsSetCameraMatrix` with six integers, but the first parameter is a `float` |
