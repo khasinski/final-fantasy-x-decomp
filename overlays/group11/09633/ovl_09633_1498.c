@@ -120,13 +120,13 @@ extern void effect_target_set_org_mtx_scale(s32, float);
 extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 extern void effect_color_flash_start(void *, s32);
 
-void ovl_09633_1638(P8Task *a0);
-void ovl_09633_1760(P8Task *);
-void ovl_09633_17c8(void);
-void ovl_09633_1980(void);
-void ovl_09633_19f0(void);
+void dark_magus_summon_script_task(P8Task *a0);
+void magus_summon_particles_task(P8Task *);
+void dark_magus_summon_work_init(void);
+void magus_summon_camera_init(void);
+void magus_summon_cleanup(void);
 
-s32 ovl_09633_1498(void)
+s32 dark_magus_summon_scene_init(void)
 {
     u8 *p;
     ObjF98 *f98;
@@ -152,25 +152,25 @@ s32 ovl_09633_1498(void)
     mgr = &D_01B0A0E8;
     mgr->cfg = P8ParticleConfig(D_01B0F9E0, 0);
     particle_mgr_init(mgr, D_01B00040, p, 0x40000);
-    ovl_09633_17c8();
-    ovl_09633_1980();
+    dark_magus_summon_work_init();
+    magus_summon_camera_init();
     effect_script_start(&D_01B0A130, D_01B007D0);
     effect_script_start(&D_01B0A190, D_01B00C20);
     effect_set_map_color_mod(1);
 
-    t = effect_task_alloc(ovl_09633_1638);
+    t = effect_task_alloc(dark_magus_summon_script_task);
     t->group = 1;
     effect_task_enqueue(t);
 
     animated_particle_pool_init(p + 0x180000, 0x400);
 
-    t = effect_task_alloc(ovl_09633_1760);
+    t = effect_task_alloc(magus_summon_particles_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void ovl_09633_1638(P8Task *a0)
+void dark_magus_summon_script_task(P8Task *a0)
 {
     Work9633 *w = D_01B0A270;
     s32 r;
@@ -193,12 +193,12 @@ void ovl_09633_1638(P8Task *a0)
         effect_camera_update_all();
     } else {
         w->w228C = 1;
-        ovl_09633_19f0();
+        magus_summon_cleanup();
         effect_task_free(a0);
     }
 }
 
-void ovl_09633_1760(P8Task *task)
+void magus_summon_particles_task(P8Task *task)
 {
     Work9633 *w = D_01B0A270;
     if (particle_mgr_update(&D_01B0A0E8, D_01B0A12C) == 1 && w->w228C == 1) {
@@ -206,7 +206,7 @@ void ovl_09633_1760(P8Task *task)
     }
 }
 
-void ovl_09633_17c8(void)
+void dark_magus_summon_work_init(void)
 {
     float v00[4];
     float v10[4];
@@ -257,7 +257,7 @@ void ovl_09633_17c8(void)
     D_01B0A264 = 1;
 }
 
-void ovl_09633_1980(void)
+void magus_summon_camera_init(void)
 {
     Work9633 *w = D_01B0A270;
     EffectCamera *m;
@@ -270,7 +270,7 @@ void ovl_09633_1980(void)
     copy_vec(m->transform.m[3], w->v1950);
 }
 
-void ovl_09633_19f0(void)
+void magus_summon_cleanup(void)
 {
     Ch_Dispose(effect_target_get_handle(3));
     Ch_Dispose(effect_target_get_handle(4));
@@ -282,14 +282,14 @@ void ovl_09633_19f0(void)
     effect_camera_free();
 }
 
-void ovl_09633_1a58(void)
+void magus_summon_load_sisters(void)
 {
     effect_chr_load_start(0x301A);
     effect_chr_load_start(0x301B);
     effect_chr_load_start(0x301C);
 }
 
-void ovl_09633_1a80(void)
+void magus_summon_spawn_sisters_hidden(void)
 {
     Work9633 *w = D_01B0A270;
     ObjF98 *f98 = &D_01B00F98;
@@ -340,7 +340,7 @@ void ovl_09633_1a80(void)
     effect_target_set_org_mtx_scale(5, 0.0001f);
 }
 
-void ovl_09633_1c88(void)
+void dark_magus_summon_brighten_flash(void)
 {
     Work9633 *w = D_01B0A270;
     ColorTrack *a;
@@ -361,7 +361,7 @@ void ovl_09633_1c88(void)
     effect_color_flash_start(a, 0x4B);
 }
 
-void ovl_09633_1d18(void)
+void magus_summon_flash_white_short(void)
 {
     Work9633 *w = D_01B0A270;
     ColorTrack *a = &w->objA[0];
@@ -395,7 +395,7 @@ void ovl_09633_1d18(void)
     effect_color_flash_start(a, 0x1E);
 }
 
-void ovl_09633_1de8(s32 a0, s32 a1, s32 a2)
+void magus_summon_set_back_color(s32 a0, s32 a1, s32 a2)
 {
     s32 buf[4];
     buf[0] = a0;

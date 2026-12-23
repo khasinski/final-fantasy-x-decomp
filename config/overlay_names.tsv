@@ -4328,3 +4328,28 @@ overlays/group11/09631/ovl_09631_30c0.c	func_01B030C0	bahamut_summon_lit_descent
 overlays/group11/09631/ovl_09631_30c0.c	func_01B03330	bahamut_summon_restore_bg_and_fade	Restores saved background color via lerp, starts 20-frame gray fade, and disables map draw group 2.
 overlays/group11/09631/ovl_09631_30c0.c	func_01B03390	bahamut_summon_stop_aux_task	Frees the auxiliary fading-model draw task if active.
 overlays/group11/09631/ovl_09631_33d0.c	func_01B033D0	dark_bahamut_summon_landing_impact_start	Frees descent emitters, snaps Dark Bahamut to ground, and starts landing emitters, blur, and screen shake.
+overlays/group11/09633/ovl_09633_12a0.c	ovl_09633_12a0	magus_summon_init	Initializes battle targets, pools, VRAM, textures, and sounds for Magus Sisters summon.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1498	dark_magus_summon_scene_init	Allocates work buffers, initializes particle manager and scripts, and spawns Dark Magus Sisters summon tasks.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1638	dark_magus_summon_script_task	Runs Dark Magus Sisters summon scripts, updates sister motion sequences, and updates camera.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1760	magus_summon_particles_task	Updates particle manager and terminates Magus Sisters summon once finished and script ends.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_17c8	dark_magus_summon_work_init	Captures Dark Magus Sisters formation origin and yaw and initializes summon work state.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1980	magus_summon_camera_init	Initializes camera slot 0 transform aligned to Magus Sisters summon yaw and origin.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_19f0	magus_summon_cleanup	Disposes temporary Magus Sisters character handles and model groups and restores battle state.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1a58	magus_summon_load_sisters	Starts async character model loads for the three Magus Sisters (0x301A, 0x301B, 0x301C).
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1a80	magus_summon_spawn_sisters_hidden	Allocates all three Magus Sisters character instances with mgrp, disables clipping, and hides them until reveal.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1c88	dark_magus_summon_brighten_flash	Applies 1-frame screen brightening and starts a 30-frame white fade-out flash for Dark Magus summon.
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1d18	magus_summon_flash_white_short	Starts the short two-stage white screen flash (20 frames in, 30 frames out).
+overlays/group11/09633/ovl_09633_1498.c	ovl_09633_1de8	magus_summon_set_back_color	Sets the GS background color to the given RGB with alpha 0x80 via yiSetBackColor.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B01E18	magus_summon_prepare_sky_backdrop	Starts sky backdrop emitter 11 positioned 5000 units above the summon origin.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B01EA8	magus_summon_show_sky_backdrop	Brings sky backdrop emitter 11 to the origin and sets sky blue background color (0x40, 0x50, 0x80).
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B01ED8	magus_summon_restore_battle_backdrop	Frees sky backdrop emitter 11, starts transition emitter 10, and restores saved battle background color.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B01FB0	magus_summon_start_magic_circle	Frees emitter 10 and starts the ground magic circle emitter 9.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B020B8	magus_summon_start_sister_pillars	Positions the three Magus Sisters and starts their summoning light pillars.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B023A8	magus_summon_scale_in_sisters_task	Scales the three Magus Sisters in over 20 frames via effect_target_make_scale_rot_mtx.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B024F8	magus_summon_start_sister_auras	Starts individual aura emitters on all three Magus Sisters.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02630	magus_summon_reveal_sister_center	Reveals the center Magus Sister with burst emitter, white flash, and zoom blur.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B027B8	magus_summon_reveal_sister_left	Reveals the left Magus Sister with burst emitter 2, white flash, and zoom blur.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02938	magus_summon_reveal_sister_right	Reveals the right Magus Sister with burst emitter 3, white flash, and zoom blur.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02AB8	magus_summon_start_trio_formation	Starts the trio formation emitter 0 and positions all three Magus Sisters together.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02C48	magus_summon_start_glide_in	Computes starting glide-in positions for all three Magus Sisters.
+overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02E40	magus_summon_update_glide_in	Interpolates all three Magus Sisters gliding into their final battle positions.

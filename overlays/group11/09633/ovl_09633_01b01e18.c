@@ -52,7 +52,7 @@ extern float D_01B007C0[];
 extern u8 D_01B0A0E8[];
 extern Ovl09633Work *D_01B0A270;
 
-void func_01B01DE8(int a0, int a1, int a2);
+void magus_summon_set_back_color(int a0, int a1, int a2);
 void effect_target_set_org_mtx_scale(int a0, float a1);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void effect_get_saved_back_color(int *a0);
@@ -69,7 +69,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B01E18(void)
+void magus_summon_prepare_sky_backdrop(void)
 {
     Ovl09633Work *w = D_01B0A270;
     Ovl09633Sub *s = &w->sub[11];
@@ -80,16 +80,16 @@ void func_01B01E18(void)
     s->fC4 = w->f2270;
 }
 
-void func_01B01EA8(void)
+void magus_summon_show_sky_backdrop(void)
 {
     Ovl09633Work *w = D_01B0A270;
 
     w->wF44 = 0;
     copy_vec(w->sub[11].pos, w->q1A00);
-    func_01B01DE8(0x40, 0x50, 0x80);
+    magus_summon_set_back_color(0x40, 0x50, 0x80);
 }
 
-void func_01B01ED8(void)
+void magus_summon_restore_battle_backdrop(void)
 {
     Ovl09633Work *w = D_01B0A270;
     Ovl09633Sub *s = &w->sub[10];
@@ -101,11 +101,11 @@ void func_01B01ED8(void)
     s->pos[1] -= 100.0f;
     s->fC4 = w->f2270;
     effect_get_saved_back_color(col);
-    func_01B01DE8(col[0], col[1], col[2]);
+    magus_summon_set_back_color(col[0], col[1], col[2]);
     effect_screen_fade_gray_start(w->b1BF0, 0x1E, 0, 0.0f, 0.34f);
 }
 
-void func_01B01FB0(void)
+void magus_summon_start_magic_circle(void)
 {
     Ovl09633Work *w = D_01B0A270;
     Ovl09633Sub *s = &w->sub[9];
@@ -125,7 +125,7 @@ void func_01B01FB0(void)
     s->pos[1] -= 0.5f;
 }
 
-void func_01B020B8(void)
+void magus_summon_start_sister_pillars(void)
 {
     float rot[4];
     float ofs[4];
@@ -183,7 +183,7 @@ void func_01B020B8(void)
     s->pos[1] -= 0.5f;
 }
 
-void func_01B023A8(Ovl09633Arg *a0)
+void magus_summon_scale_in_sisters_task(Ovl09633Arg *a0)
 {
     Ovl09633Work *w = D_01B0A270;
     float t;
@@ -205,7 +205,7 @@ void func_01B023A8(Ovl09633Arg *a0)
     effect_target_set_org_mtx_scale(5, u * 2.0f + t * 0.0001f);
 }
 
-void func_01B024F8(void)
+void magus_summon_start_sister_auras(void)
 {
     Ovl09633Work *w = D_01B0A270;
     Ovl09633Sub *s;
@@ -229,7 +229,7 @@ void func_01B024F8(void)
     s->pos[1] -= 0.5f;
 }
 
-void func_01B02630(void)
+void magus_summon_reveal_sister_center(void)
 {
     Ovl09633Work *w = D_01B0A270;
     Ovl09633Sub *s;
@@ -277,7 +277,7 @@ void func_01B02630(void)
     effect_screen_fade_gray_start(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
 }
 
-void func_01B027B8(void)
+void magus_summon_reveal_sister_left(void)
 {
     Ovl09633Work *w = D_01B0A270;
     Ovl09633Sub *s;
@@ -321,7 +321,7 @@ void func_01B027B8(void)
     effect_screen_fade_gray_start(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
 }
 
-void func_01B02938(void)
+void magus_summon_reveal_sister_right(void)
 {
     Ovl09633Work *w = D_01B0A270;
     Ovl09633Sub *s;
@@ -365,7 +365,7 @@ void func_01B02938(void)
     effect_screen_fade_gray_start(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
 }
 
-void func_01B02AB8(void)
+void magus_summon_start_trio_formation(void)
 {
     float rot[4];
     float ofs[4];
@@ -416,7 +416,7 @@ void func_01B02AB8(void)
     vec3_add_rotated_offset(rot, w->q1990, ofs);
 }
 
-void func_01B02C48(void)
+void magus_summon_start_glide_in(void)
 {
     float *d;
     float (*q1A40)[4];
@@ -475,7 +475,7 @@ void func_01B02C48(void)
     s->pos[1] -= 0.5f;
 }
 
-void func_01B02E40(void)
+void magus_summon_update_glide_in(void)
 {
     float v[3][4];
     Ovl09633Work *w = D_01B0A270;
