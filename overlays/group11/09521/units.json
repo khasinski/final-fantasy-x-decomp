@@ -50,8 +50,8 @@
     "syms": {
       "particle_anim_init": "0x01B1A3E8",
       "particle_anim_draw_zbias": "0x01B1A470",
-      "func_01B1A660": "0x01B1A660",
-      "func_01B1A6C0": "0x01B1A6C0",
+      "anim_particle_spawn": "0x01B1A660",
+      "anim_particle_reset": "0x01B1A6C0",
       "particle_anim_step": "0x01B1A6F0"
     },
     "text_end": "0x01B1A6F0",
@@ -67,8 +67,8 @@
     "syms": {
       "particle_anim_init": "0x01B1A3E8",
       "particle_anim_draw_zbias": "0x01B1A470",
-      "func_01B1A660": "0x01B1A660",
-      "func_01B1A6C0": "0x01B1A6C0",
+      "anim_particle_spawn": "0x01B1A660",
+      "anim_particle_reset": "0x01B1A6C0",
       "particle_anim_step": "0x01B1A6F0",
       "func_01B1A8D0": "0x01B1A8D0",
       "func_01B1A8D8": "0x01B1A8D8",

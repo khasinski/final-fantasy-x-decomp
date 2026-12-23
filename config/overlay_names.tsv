@@ -2691,3 +2691,27 @@ overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B027C0	vec3_normal
 overlays/group11/09755/ovl_09755_helpers.c	func_01B00D98	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
 overlays/group11/09755/ovl_09755_helpers.c	func_01B00EA8	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
 overlays/group11/09755/ovl_09755_helpers.c	func_01B01110	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length via OVL_VEC3_NORMALIZE_LEN_BODY
+overlays/group11/09250/ovl_09250_more_pool1.c	func_01B02168	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09250/ovl_09250_more_pool1.c	func_01B021C8	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09395/ovl_09395_3fa0.c	func_01B03FA0	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09395/ovl_09395_3fa0.c	func_01B04000	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09414/ovl_09414_pool1.c	func_01B021C8	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09414/ovl_09414_pool1.c	func_01B02228	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09415/ovl_09415_pool1.c	func_01B01FC0	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09415/ovl_09415_pool1.c	func_01B02020	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09419/ovl_09419_next_pool1.c	func_01B03720	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09419/ovl_09419_next_pool1.c	func_01B03780	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09420/ovl_09420_next_pool1.c	func_01B03B70	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09420/ovl_09420_next_pool1.c	func_01B03BD0	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09521/ovl_09521_pool1.c	func_01B1A660	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09521/ovl_09521_pool1.c	func_01B1A6C0	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09532/ovl_09532_next_pool1.c	func_01B01698	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09532/ovl_09532_next_pool1.c	func_01B016F8	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09533/ovl_09533_next_pool1.c	func_01B02ED8	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09533/ovl_09533_next_pool1.c	func_01B02F38	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09549/ovl_09549_next_pool1.c	func_01B06720	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09549/ovl_09549_next_pool1.c	func_01B06780	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09685/ovl_09685_next500_b_pool1.c	func_01B02C40	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09685/ovl_09685_next500_b_pool1.c	func_01B02CA0	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0
+overlays/group11/09713/ovl_09713_next500_b_pool1.c	func_01B02B08	anim_particle_spawn	Activates an AnimatedParticle with remaining=60, initializes its ShapeAnimation, and calls ResetParticleMotion
+overlays/group11/09713/ovl_09713_next500_b_pool1.c	func_01B02B68	anim_particle_reset	Zero-clears an AnimatedParticle struct and marks active = 0

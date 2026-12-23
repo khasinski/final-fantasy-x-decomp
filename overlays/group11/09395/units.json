@@ -311,8 +311,8 @@
     "functions": 5,
     "syms": {
       "particle_anim_draw_zbias": "0x01B03DB0",
-      "func_01B03FA0": "0x01B03FA0",
-      "func_01B04000": "0x01B04000",
+      "anim_particle_spawn": "0x01B03FA0",
+      "anim_particle_reset": "0x01B04000",
       "func_01B04030": "0x01B04030"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

@@ -74,8 +74,8 @@
     "syms": {
       "particle_anim_draw_zbias": "0x01B02918",
       "particle_anim_step": "0x01B02B98",
-      "func_01B02B08": "0x01B02B08",
-      "func_01B02B68": "0x01B02B68"
+      "anim_particle_spawn": "0x01B02B08",
+      "anim_particle_reset": "0x01B02B68"
     }
   },
   {

@@ -1,6 +1,6 @@
 #define ANIM_PART_POOL_EXT_DRAW_ANIM particle_anim_draw_zbias
-#define ANIM_PART_POOL_EXT_SPAWN_ONE func_01B03B70
-#define ANIM_PART_POOL_EXT_RESET_ONE func_01B03BD0
+#define ANIM_PART_POOL_EXT_SPAWN_ONE anim_particle_spawn
+#define ANIM_PART_POOL_EXT_RESET_ONE anim_particle_reset
 #define ANIM_PART_POOL_EXT_STEP_ONE particle_anim_step
 
 #define ANIM_PART_POOL_FN_SET_ALPHA func_01B03DE0

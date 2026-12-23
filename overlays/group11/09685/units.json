@@ -35,10 +35,10 @@
     "functions": 7,
     "discovered_code_bytes": 836,
     "syms": {
-      "func_01B02C40": "0x01B02C40",
+      "anim_particle_spawn": "0x01B02C40",
       "particle_anim_draw_zbias": "0x01B02A50",
       "particle_anim_step": "0x01B02CD0",
-      "func_01B02CA0": "0x01B02CA0"
+      "anim_particle_reset": "0x01B02CA0"
     }
   },
   {

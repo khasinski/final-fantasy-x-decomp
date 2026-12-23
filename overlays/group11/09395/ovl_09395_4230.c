@@ -1,8 +1,8 @@
 #include "animated_particle.h"
 
 void *particle_anim_draw_zbias(ParticleAnimation *, ShapeDrawParams *, void *, float);
-void func_01B03FA0(AnimatedParticle *, ShapeAnimation *);
-void func_01B04000(AnimatedParticle *);
+void anim_particle_spawn(AnimatedParticle *, ShapeAnimation *);
+void anim_particle_reset(AnimatedParticle *);
 int func_01B04030(AnimatedParticle *);
 
 void func_01B04230(AnimatedParticle *p, float alpha)
@@ -11,7 +11,7 @@ void func_01B04230(AnimatedParticle *p, float alpha)
 }
 
 #define SHARED_FN func_01B04238
-#define SHARED_S1 func_01B04000
+#define SHARED_S1 anim_particle_reset
 #include "shared/func_01B023E0_09250.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -24,7 +24,7 @@ void func_01B042B8(AnimatedParticlePool *p)
     for (i = 0; i < p->count; i++, q++) {
         if (q->active != 0) {
             if (func_01B04030(q) == 0) {
-                func_01B04000(q);
+                anim_particle_reset(q);
             } else {
                 ApplyParticleForces(p, q);
             }
@@ -33,7 +33,7 @@ void func_01B042B8(AnimatedParticlePool *p)
 }
 
 #define SHARED_FN func_01B04400
-#define SHARED_S1 func_01B03FA0
+#define SHARED_S1 anim_particle_spawn
 #include "shared/func_01B02590_09250.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
