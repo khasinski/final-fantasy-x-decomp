@@ -8,7 +8,7 @@ typedef struct {
 extern unsigned char g_ovl_res[];
 extern void effect_vibrate_stream_play(void *, int, int);
 
-void ovl_09616_0b90(Ovl09616Ctx *ctx)
+void mighty_guard_vibrate_cb(Ovl09616Ctx *ctx)
 {
     effect_vibrate_stream_play(g_ovl_res, 0, 0);
     ctx->w104 = 0;

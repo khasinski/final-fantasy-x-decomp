@@ -171,7 +171,7 @@
     "discovered_code_bytes": 828,
     "syms": {
       "ego_chr_is_flying": "0x01B03888",
-      "fn_ovl_3bd8": "0x01B03BD8",
+      "rolling_thunder_burst_task": "0x01B03BD8",
       "fn_ovl_5d10": "0x01B05D10",
       "fn_ovl_9a08": "0x01B09A08",
       "fn_ovl_ab90": "0x01B0AB90",
@@ -199,7 +199,7 @@
         "text_end": "0x01B041F4",
         "syms": {
           "ego_chr_is_flying": "0x01B03888",
-          "fn_ovl_3bd8": "0x01B03BD8",
+          "rolling_thunder_burst_task": "0x01B03BD8",
           "fn_ovl_5d10": "0x01B05D18",
           "fn_ovl_9a08": "0x01B09A10",
           "fn_ovl_ab90": "0x01B0AB98",
@@ -224,7 +224,7 @@
         "text_end": "0x01B041F4",
         "syms": {
           "ego_chr_is_flying": "0x01B03888",
-          "fn_ovl_3bd8": "0x01B03BD8",
+          "rolling_thunder_burst_task": "0x01B03BD8",
           "fn_ovl_5d10": "0x01B05D10",
           "fn_ovl_9a08": "0x01B09A08",
           "fn_ovl_ab90": "0x01B0AB90",

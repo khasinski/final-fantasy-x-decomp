@@ -18,7 +18,7 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_5360[];
 extern void *g_ovl_ptr_7960;
 
-extern void fn_ovl_0d88(P8Task *);
+extern void icefall_main_task(P8Task *);
 extern void effect_env_tri_draw_shape1_rot094(struct ScriptWork *, int);
 extern void effect_env_tri_draw_shape8_rot0(struct ScriptWork *, int);
 extern int effect_target_get_chr_id(int);
@@ -40,7 +40,7 @@ static inline void copy_vec(float *dst, float *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-int ovl_09724_09f0(void)
+int icefall_scene_init(void)
 {
     float pos[4];
     signed char ids[16];
@@ -113,6 +113,6 @@ int ovl_09724_09f0(void)
     fade->start[2] = 0.45f;
 
     effect_set_map_color_mod(1);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0d88));
+    effect_task_enqueue(effect_task_alloc(icefall_main_task));
     return 0;
 }

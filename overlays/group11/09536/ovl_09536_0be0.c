@@ -14,7 +14,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09536_0be0(P8Task *t)
+void bio_fury_main_task(P8Task *t)
 {
     int r0 = effect_motion_seq_update(&g_ovl_dat_4808);
     int r1 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_5c04);

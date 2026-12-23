@@ -23,9 +23,9 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_poll_particles_and_terminate(P8Task *);
-extern void fn_ovl_0b90(P8PObj *);
+extern void mighty_guard_vibrate_cb(P8PObj *);
 
-int ovl_09616_0968(void)
+int mighty_guard_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;
@@ -46,7 +46,7 @@ int ovl_09616_0968(void)
         ctx->trans.v.y -= 13.0f;
         ctx->param.chr = effect_target_get_chr_id(i);
         if (effect_target_is_party(-1) == 1) {
-            ctx->on_tick = fn_ovl_0b90;
+            ctx->on_tick = mighty_guard_vibrate_cb;
         }
         q = p + ((i << 6) + 0x140000);
         effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_0518);

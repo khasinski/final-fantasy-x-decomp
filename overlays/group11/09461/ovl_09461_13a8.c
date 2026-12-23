@@ -7,7 +7,7 @@ extern void stone_breath_particles_draw_task(P8Task *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-P8Task *ovl_09461_13a8(ScaledImpactParticle *a0, s32 a1)
+P8Task *scaled_impact_particle_pool_init(ScaledImpactParticle *a0, s32 a1)
 {
     s32 i;
     P8Task *s0;
@@ -25,7 +25,7 @@ P8Task *ovl_09461_13a8(ScaledImpactParticle *a0, s32 a1)
     return s0;
 }
 
-ScaledImpactParticle *ovl_09461_1440(void)
+ScaledImpactParticle *scaled_impact_particle_pool_alloc(void)
 {
     s32 i;
     s32 idx;

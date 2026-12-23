@@ -5624,3 +5624,35 @@ overlays/group11/09387/ovl_09387_20b8.c	func_01B020B8	ego_vanish_death_scene_tas
 overlays/group11/09387/ovl_09387_28d8.c	ovl_09387_28d8	ego_vanish_death_init	Death (6067) overlay init setting up battle targets, Ego task tag, particle env, cues, and scene task.
 overlays/group11/09391/ovl_09391_0960.c	ovl_09391_0960	drain_fury_scene_init	Shared [9391, 9535] Drain/Osmose Fury scene init configuring particle mgr, animated pool, and wait task.
 overlays/group11/09391/ovl_09391_0cd0.c	ovl_09391_0cd0	drain_beam_get_damage_tier	Reads next caster damage value and classifies Drain return orb tier (0: <100, 1: <500, 2: >=500).
+overlays/group11/09393/ovl_09393_1140.c	func_01B01140	hellbiter_boss_impact_cb	Starts 5 Hellbiter impact emitters, screen shake, and gray dim fade from 1.0 to 0.5.
+overlays/group11/09393/ovl_09393_17a0.c	func_01B017A0	hellbiter_boss_finish_cb	Starts 5 Hellbiter finishing emitters and gray restore fade from 0.5 back to 1.0.
+overlays/group11/09395/ovl_09395_01b01aa0.c	func_01B01590	reaper_end_reset_calc_norm	Timed-effect end callback invoking reaper_reset_calc_norm and returning 1.
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B037C0	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09413/ovl_09413_0898.c	ovl_09413_0898	field_aura_scene_init	Field effect scene init configuring field targets, particle mgr, effect script, and poll task.
+overlays/group11/09413/ovl_09413_09e0.c	ovl_09413_09e0	field_aura_start_cb	Script callback starting field aura particle 0 at caster position and yaw.
+overlays/group11/09427/ovl_09427_09d8.c	ovl_09427_09d8	ice_crack_scene_init	Lake Macalania Ice Cracking scene init configuring particle mgr, script, and poll task.
+overlays/group11/09427/ovl_09427_0b08.c	ovl_09427_0b08	ice_crack_start_cb	Script callback starting ice cracking particle 0 at world origin.
+overlays/group11/09457/ovl_09457_0920.c	ovl_09457_0920	blizzara_fury_scene_init	Blizzara Fury scene init configuring particle mgr, gray screen fades, and main task.
+overlays/group11/09457/ovl_09457_0920.c	ovl_09457_0c10	blizzara_fury_main_task	Blizzara Fury main task rotating env-tri ice, updating motion/particles, and terminating.
+overlays/group11/09461/ovl_09461_13a8.c	ovl_09461_13a8	scaled_impact_particle_pool_init	Clears ScaledImpactParticle pool slots, resets cursor/count, and enqueues stone_breath_particles_draw_task.
+overlays/group11/09461/ovl_09461_13a8.c	ovl_09461_1440	scaled_impact_particle_pool_alloc	Allocates next inactive ScaledImpactParticle slot with default 0x80808080 colors and endScale=1.0f.
+overlays/group11/09484/ovl_09484_0a00.c	ovl_09484_0a00	blizzaga_fury_scene_init	Blizzaga Fury scene init configuring particle mgr, blue screen gray fades, and main task.
+overlays/group11/09484/ovl_09484_0dc0.c	ovl_09484_0dc0	blizzaga_fury_main_task	Blizzaga Fury main task stepping env-tri ice rotation, updating motion/particles, and terminating.
+overlays/group11/09513/ovl_09513_0a38.c	ovl_09513_0a38	boss_gravija_scene_init	Gravija (6090) scene init configuring particle mgr, sound seq, motion seq, and particle poll.
+overlays/group11/09513/ovl_09513_0c78.c	ovl_09513_0c78	boss_attach_bone153_cb	Shared [9513, 9514, 9595, 9598] particle callback tracking boss caster bone 153 position.
+overlays/group11/09536/ovl_09536_08b0.c	ovl_09536_08b0	bio_fury_scene_init	Bio Fury scene init configuring particle mgr, green-tinted screen fades, and main task.
+overlays/group11/09536/ovl_09536_0be0.c	ovl_09536_0be0	bio_fury_main_task	Bio Fury main task polling motion seq, particle mgr, counter, and color fade before terminating.
+overlays/group11/09608/ovl_09608_08d8.c	func_01B008D8	party_withdraw_scene_init	Scene init setting up particle mgr and withdraw animations for up to 3 party members.
+overlays/group11/09608/ovl_09608_0c60.c	ovl_09608_0c60	party_withdraw_main_task	Main task hiding each of 3 party members on timer expiry and terminating once motions and particles finish.
+overlays/group11/09616/ovl_09616_0968.c	ovl_09616_0968	mighty_guard_scene_init	Mighty Guard (3072) scene init starting staggered barrier particles and sound seqs across targets.
+overlays/group11/09616/ovl_09616_0b90.c	ovl_09616_0b90	mighty_guard_vibrate_cb	Mighty Guard particle callback playing vibration stream 0 and clearing callback pointer.
+overlays/group11/09634/ovl_09634_0a00.c	ovl_09634_0a00	boss_negation_alt_scene_init	Negation (60BB) scene init configuring particle mgr, sound seq, map color mod, and particle poll.
+overlays/group11/09634/ovl_09634_0c20.c	ovl_09634_0c20	boss_attach_bone151_cb	Negation (60BB) particle callback tracking boss caster bone 151 position.
+overlays/group11/09662/ovl_09662_3cc8.c	ovl_09662_3cc8	heat_blaster_uw_burst_start	Initializes underwater Heat Blaster/Brimstone per-target burst Ego task with randomized offset.
+overlays/group11/09662/ovl_09662_3f28.c	ovl_09662_3f28	heat_blaster_scene_task	Shared [9662, 9718] Heat Blaster/Brimstone main scene Ego task dispatching bursts and restoring ambient light.
+overlays/group11/09724/ovl_09724_09f0.c	ovl_09724_09f0	icefall_scene_init	Icefall/Winter Storm/Krysta scene init configuring particle mgr, blue screen fades, and main task.
+overlays/group11/09724/ovl_09724_0d88.c	ovl_09724_0d88	icefall_main_task	Icefall/Winter Storm/Krysta main task rotating env-tri ice, updating particles, and terminating.
+overlays/group11/09726/ovl_09726_3bd8.c	ovl_09726_3bd8	rolling_thunder_burst_task	Shared [9483, 9726] per-target lightning burst Ego task tearing down bolt nodes at 1.0s.
+overlays/group11/09726/ovl_09726_3eb8.c	ovl_09726_3eb8	rolling_thunder_burst_start	Shared [9483, 9726] initializes EgoTask for rolling_thunder_burst_task with randomized XZ offset.
+overlays/group11/09727/ovl_09727_3bd8.c	ovl_09727_3bd8	rolling_thunder_uw_burst_task	Underwater Rolling Thunder per-target lightning burst Ego task tearing down bolt nodes at 1.0s.
+overlays/group11/09727/ovl_09727_3e98.c	func_01B03E98	rolling_thunder_uw_burst_start	Initializes underwater EgoTask for rolling_thunder_uw_burst_task with randomized XZ offset.

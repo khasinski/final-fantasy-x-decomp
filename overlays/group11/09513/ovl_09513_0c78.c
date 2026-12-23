@@ -4,7 +4,7 @@
 
 extern void effect_target_get_bone_pos(int, int, int, void *);
 
-void ovl_09513_0c78(Ovl09513Ctx *ctx)
+void boss_attach_bone153_cb(Ovl09513Ctx *ctx)
 {
     effect_target_get_bone_pos(-1, 153, 0, &ctx->fD0);
 }

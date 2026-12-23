@@ -44,9 +44,9 @@ extern void vu0_env_tri_set_rot(float, float);
 extern void vu0_env_tri_add_rot(float, float);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
-void ovl_09457_0c10(P8Task *task);
+void blizzara_fury_main_task(P8Task *task);
 
-int ovl_09457_0920(void)
+int blizzara_fury_scene_init(void)
 {
     signed char order[16];
     u8 *p = g_ovl_buf;
@@ -102,11 +102,11 @@ int ovl_09457_0920(void)
     effect_screen_fade_gray_start(g_ovl_50d0, 1.0f, 0.5f, 8, 0);
     effect_screen_fade_gray_start(&g_ovl_50d0[1], 0.5f, 1.0f, 16, delay + 20);
     effect_set_map_color_mod(1);
-    effect_task_enqueue(effect_task_alloc(ovl_09457_0c10));
+    effect_task_enqueue(effect_task_alloc(blizzara_fury_main_task));
     return 0;
 }
 
-void ovl_09457_0c10(P8Task *task)
+void blizzara_fury_main_task(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_ovl_50a8);
 

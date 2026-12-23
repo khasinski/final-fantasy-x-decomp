@@ -23,7 +23,7 @@ static inline void add_angle(float *p, float d)
     *p = ang;
 }
 
-void ovl_09484_0dc0(P8Task *task)
+void blizzaga_fury_main_task(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_ovl_52e8);
 

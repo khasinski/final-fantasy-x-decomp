@@ -43,7 +43,7 @@ extern void effect_set_map_color_mod(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern P8Task *func_01B013A8(ScaledImpactParticle *, int);
+extern P8Task *scaled_impact_particle_pool_init(ScaledImpactParticle *, int);
 extern void stone_breath_attach_bone11_cb(P8PObj *);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void stone_breath_main_task(P8Task *);
@@ -121,7 +121,7 @@ int stone_breath_scene_init(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    func_01B013A8((ScaledImpactParticle *)(heap + 0x1E0000), 0x200);
+    scaled_impact_particle_pool_init((ScaledImpactParticle *)(heap + 0x1E0000), 0x200);
 
     task = effect_task_alloc(stone_breath_main_task);
     task->group = 2;

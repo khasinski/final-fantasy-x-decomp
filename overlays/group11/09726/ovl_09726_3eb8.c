@@ -34,7 +34,7 @@ typedef struct {
 extern void *g_ovl_ptr_7f8;
 extern u8 g_ovl_dat_0bd0[];
 
-extern void fn_ovl_3bd8(void);
+extern void rolling_thunder_burst_task(void);
 extern void fn_ovl_5d10(void *);
 extern void fn_ovl_ab90(ComponentTransformInit *msg);
 extern void fn_ovl_c448(void *);
@@ -42,7 +42,7 @@ extern void fn_ovl_c480(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void ovl_09726_3eb8(Ovl9726Eff_09726_3eb8 *eff, OvlTarget_09726_3eb8 *tgt, float scale) {
+void rolling_thunder_burst_start(Ovl9726Eff_09726_3eb8 *eff, OvlTarget_09726_3eb8 *tgt, float scale) {
     ComponentCommandBuffer message;
     u8 *p544 = eff->b220;
     u8 *p736 = eff->b2E0;
@@ -51,7 +51,7 @@ void ovl_09726_3eb8(Ovl9726Eff_09726_3eb8 *eff, OvlTarget_09726_3eb8 *tgt, float
     u8 *p1428;
 
     message.words[0] = eff;
-    message.words[1] = (void *)fn_ovl_3bd8;
+    message.words[1] = (void *)rolling_thunder_burst_task;
     message.words[2] = eff;
     EgoTask_init(message.words);
 

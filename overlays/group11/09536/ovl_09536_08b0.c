@@ -52,7 +52,7 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_objs[];
 extern unsigned char g_ovl_dat_c870[];
 
-extern int fn_ovl_0be0(void);
+extern int bio_fury_main_task(void);
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
@@ -68,7 +68,7 @@ extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, floa
 extern void effect_screen_fade_gray_start(Ovl09536Fade *, float, float, int, int);
 extern void effect_target_shade_pulse_start(Ovl09536ColorFade *);
 
-int ovl_09536_08b0(void) {
+int bio_fury_scene_init(void) {
     signed char targets[16];
     int i;
     int delay;
@@ -141,7 +141,7 @@ int ovl_09536_08b0(void) {
     f[1].f04 = 0.7f;
 
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(fn_ovl_0be0);
+    t = effect_task_alloc(bio_fury_main_task);
     t->b18 = 2;
     effect_task_enqueue(t);
     return 0;

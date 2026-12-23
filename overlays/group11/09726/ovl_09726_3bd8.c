@@ -47,7 +47,7 @@ extern void fn_ovl_c4d0(void *);
 extern void fn_ovl_c5d8(void *);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09726_3bd8(void **arg) {
+void rolling_thunder_burst_task(void **arg) {
     ComponentCommandBuffer message;
     void *end[15];
     Ovl9726Eff_09726_3bd8 *eff = (Ovl9726Eff_09726_3bd8 *)arg[1];

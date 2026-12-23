@@ -33,7 +33,7 @@ extern u8 D_01B00C08[];
 extern u8 D_01B0EFA0[];
 extern void *D_01B0EFCC;
 
-extern void func_01B03BD8(void *);
+extern void rolling_thunder_uw_burst_task(void *);
 extern void func_01B05C28(void *);
 extern void func_01B09920(void *);
 extern void func_01B0AAA8(void *);
@@ -43,12 +43,12 @@ extern void func_01B0CC08(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B03E98(Ovl9727Eff_09727 *eff, void *arg1, float arg2) {
+void rolling_thunder_uw_burst_start(Ovl9727Eff_09727 *eff, void *arg1, float arg2) {
     void *m0[10];
     float scale;
 
     m0[0] = eff;
-    m0[1] = func_01B03BD8;
+    m0[1] = rolling_thunder_uw_burst_task;
     m0[2] = eff;
     EgoTask_init(m0);
 

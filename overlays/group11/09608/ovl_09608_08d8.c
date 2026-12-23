@@ -19,7 +19,7 @@ extern u8 g_data_0050[];
 extern u32 g_tbl_0488[];
 extern const P8MotCmd g_data_0498[];
 extern Obj04E0 g_obj_04e0;
-extern void g_data_0c60(P8Task *);
+extern void party_withdraw_main_task(P8Task *);
 extern P8Motion g_arr_4568[];
 extern u32 g_arr_45c8[];
 extern P8PppMgr g_mgr_45d8;
@@ -45,7 +45,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 
-int func_01B008D8(void)
+int party_withdraw_scene_init(void)
 {
     u8 *base;
     Obj04E0 *obj;
@@ -125,6 +125,6 @@ int func_01B008D8(void)
     /* DEBT(REG): Keep who live across the loop so it does not coalesce with s in s0. */
     __asm__("" : : "r"(who));
     effect_se_play(g_buf_a130, 0, 0x40, 0x100);
-    effect_task_enqueue(effect_task_alloc(g_data_0c60));
+    effect_task_enqueue(effect_task_alloc(party_withdraw_main_task));
     return 0;
 }

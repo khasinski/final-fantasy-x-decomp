@@ -54,7 +54,7 @@ extern void fn_ovl_c4f0(void *);
 extern void fn_ovl_cc08(void *);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09727_3bd8(void **arg)
+void rolling_thunder_uw_burst_task(void **arg)
 {
     void *m0[10];
     void *end[15];

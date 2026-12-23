@@ -400,7 +400,7 @@
     "functions": 1,
     "syms": {
       "reaper_reset_calc_norm": "0x01B015A0",
-      "func_01B01590": "0x01B01590"
+      "reaper_end_reset_calc_norm": "0x01B01590"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
