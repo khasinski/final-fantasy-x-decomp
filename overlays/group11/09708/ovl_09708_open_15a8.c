@@ -49,9 +49,9 @@ int func_01B016B8(Slot80 *p)
     float v0[4];
 
     if (p - D_01B00830 == 0) {
-        func_01B01FC8(D_01B00C34, 0xBA, m1);
+        chr_get_elem_mtx_normalized(D_01B00C34, 0xBA, m1);
     } else {
-        func_01B01FC8(D_01B00C34, 0xBE, m1);
+        chr_get_elem_mtx_normalized(D_01B00C34, 0xBE, m1);
     }
     sceVu0CopyVector(v0, m1[0]);
     v0[1] = 0.0f;

@@ -9,17 +9,17 @@ extern char D_01B04E20[];
 
 #include "../../types/TtVec.h"
 
-void func_01B034C8(float *m)
+void mtx_normalize_3x3(float *m)
 {
     sceVu0Normalize(m, m);
     sceVu0Normalize(m + 4, m + 4);
     sceVu0Normalize(m + 8, m + 8);
 }
 
-void func_01B03508(void *chr, int bone, float *m)
+void chr_get_elem_mtx_normalized(void *chr, int bone, float *m)
 {
     Ch_ElemGetMatrix(chr, bone, m);
-    func_01B034C8(m);
+    mtx_normalize_3x3(m);
 }
 void func_01B03530(float *dst, float *src)
 {

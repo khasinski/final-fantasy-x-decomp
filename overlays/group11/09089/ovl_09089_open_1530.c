@@ -16,7 +16,7 @@ extern void *D_01B008B4;
 extern float D_01B008C0[];
 extern char D_01B02BF0[];
 
-extern void func_01B01C38(void *, int, float *);
+extern void chr_get_elem_mtx_normalized(void *, int, float *);
 extern void func_01B01D38(float *, float);
 extern void func_01B020A0(const char *, int);
 extern void func_01B02430(float *, int, float *, int, float, float);
@@ -57,7 +57,7 @@ int func_01B01650(Slot80 *o)
     float m3[16];
 
     func_01B02430(D_01B00540, 0, &o->pose.scale[0], 1, 0.25f, 9.99999975e-06f);
-    func_01B01C38(D_01B008B4, (int)D_01B005C8, m0);
+    chr_get_elem_mtx_normalized(D_01B008B4, (int)D_01B005C8, m0);
     sceVu0CopyMatrix(D_01B008C0, m0);
     sceVu0UnitMatrix(m3);
     sceVu0RotMatrixX(m3, m3, D_01B005CC);

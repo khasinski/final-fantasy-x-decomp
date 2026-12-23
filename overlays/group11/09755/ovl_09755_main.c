@@ -218,15 +218,15 @@ int func_01B00D18(void)
     return 1;
 }
 
-void func_01B00D20(float *m)
+void mtx_normalize_3x3(float *m)
 {
     sceVu0Normalize(m, m);
     sceVu0Normalize(m + 4, m + 4);
     sceVu0Normalize(m + 8, m + 8);
 }
 
-void func_01B00D60(void *a, int b, float *m)
+void chr_get_elem_mtx_normalized(void *a, int b, float *m)
 {
     Ch_ElemGetMatrix(a, b, m);
-    func_01B00D20(m);
+    mtx_normalize_3x3(m);
 }

@@ -14,8 +14,8 @@
     "syms": {
       "D_01B02D60": "0x01B02D60",
       "D_01B02D70": "0x01B02D70",
-      "func_01B015E8": "0x01B015E8",
-      "func_01B01628": "0x01B01628",
+      "mtx_normalize_3x3": "0x01B015E8",
+      "chr_get_elem_mtx_normalized": "0x01B01628",
       "func_01B01650": "0x01B01650",
       "func_01B01668": "0x01B01668",
       "func_01B01680": "0x01B01680",

@@ -7,7 +7,7 @@ extern HeapMgr D_01B00658;
 extern int D_01B00A90;
 extern char D_01B02508[];
 
-void func_01B01D08(void *, int, float (*)[4]);
+void chr_get_elem_mtx_normalized(void *, int, float (*)[4]);
 void mtx_look_dir(float (*)[4], float *);
 void func_01B01E08(float (*)[4], float);
 int func_01B02170(char *, ...);
@@ -19,7 +19,7 @@ void func_01B00BB8(float (*out)[4], void *chr, int bone, float y, float s)
     float m2[4][4];
     float v[4];
 
-    func_01B01D08(chr, bone, m1);
+    chr_get_elem_mtx_normalized(chr, bone, m1);
     sceVu0CopyVector(v, m1[1]);
     v[1] = 0.0f;
     mtx_look_dir(m0, v);

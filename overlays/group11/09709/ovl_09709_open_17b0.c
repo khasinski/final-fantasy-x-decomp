@@ -11,7 +11,7 @@ extern HeapMgr D_01B00658;
 extern char D_01B02620[];
 
 int func_01B02170(char *, ...);
-void func_01B01D08(void *, int, float (*)[4]);
+void chr_get_elem_mtx_normalized(void *, int, float (*)[4]);
 void mtx_look_dir(float (*)[4], float *);
 void func_01B01E08(float (*)[4], float);
 
@@ -40,7 +40,7 @@ int func_01B01860(Slot80 *p)
     float m2[4][4];
     float v[4];
 
-    func_01B01D08(D_01B00A94, 7, m1);
+    chr_get_elem_mtx_normalized(D_01B00A94, 7, m1);
     sceVu0CopyVector(v, m1[0]);
     v[1] = 0.0f;
     sceVu0ScaleVectorXYZ(v, v, -1.0f);

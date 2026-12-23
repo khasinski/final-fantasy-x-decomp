@@ -10,7 +10,7 @@ extern struct Chr *D_01B00C34;
 extern struct Chr *D_01B00C38;
 extern unsigned char D_01B00D50;
 extern void func_01B00E68(void *, struct Chr *, float, float);
-extern void func_01B01FC8(struct Chr *, int, void *);
+extern void chr_get_elem_mtx_normalized(struct Chr *, int, void *);
 extern void func_01B020C8(void *, float);
 extern void mtx_look_dir(void *, void *);
 

@@ -7,17 +7,17 @@ extern float D_01B070D0[4];
 
 #include "../../types/TtVec.h"
 
-void func_01B05F48(float *m)
+void mtx_normalize_3x3(float *m)
 {
     sceVu0Normalize(m, m);
     sceVu0Normalize(m + 4, m + 4);
     sceVu0Normalize(m + 8, m + 8);
 }
 
-void func_01B05F88(void *chr, int bone, float *m)
+void chr_get_elem_mtx_normalized(void *chr, int bone, float *m)
 {
     Ch_ElemGetMatrix(chr, bone, m);
-    func_01B05F48(m);
+    mtx_normalize_3x3(m);
 }
 void func_01B05FB0(float *dst, float *src)
 {

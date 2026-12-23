@@ -2504,3 +2504,45 @@ overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B025A8	mtx_look_di
 overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B026A0	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
 overlays/group11/09755/ovl_09755_helpers.c	func_01B00EF8	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
 overlays/group11/09755/ovl_09755_helpers.c	func_01B00FF0	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01BF8	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01C38	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B02498	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B024D8	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09299/ovl_09299_helpers.c	func_01B01230	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09299/ovl_09299_helpers.c	func_01B01270	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B03740	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B03780	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09473/ovl_09473_math.c	func_01B00DE8	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09473/ovl_09473_math.c	func_01B00E28	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04CC0	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04D00	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09549/ovl_09549_helpers.c	func_01B05F48	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09549/ovl_09549_helpers.c	func_01B05F88	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B01648	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B01688	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09575/ovl_09575_more_math.c	func_01B015E8	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09575/ovl_09575_more_math.c	func_01B01628	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B01F48	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B01F88	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B02468	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B024A8	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09702/ovl_09702_scene.c	func_01B00C68	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09702/ovl_09702_scene.c	func_01B00CA8	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09705/ovl_09705_helpers.c	func_01B032A0	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09705/ovl_09705_helpers.c	func_01B032E0	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09706/ovl_09706_math.c	func_01B00DD8	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09706/ovl_09706_math.c	func_01B00E18	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09708/ovl_09708_helpers.c	func_01B01F88	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09708/ovl_09708_helpers.c	func_01B01FC8	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09709/ovl_09709_helpers.c	func_01B01CC8	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09709/ovl_09709_helpers.c	func_01B01D08	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B034C8	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03508	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B02330	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B02370	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04BB8	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04BF8	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B023D8	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B02418	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09755/ovl_09755_main.c	func_01B00D20	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09755/ovl_09755_main.c	func_01B00D60	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)

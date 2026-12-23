@@ -22,7 +22,7 @@ void func_01B00E68(void *out, struct Chr *a1, float f0, float f1)
     float m2[4][4];
     float v0[4];
 
-    func_01B01FC8(a1, 3, m1);
+    chr_get_elem_mtx_normalized(a1, 3, m1);
     sceVu0CopyVector(v0, m1[1]);
     v0[1] = 0.0f;
     mtx_look_dir(m0, v0);

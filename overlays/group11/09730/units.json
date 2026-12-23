@@ -34,7 +34,7 @@
       "D_01B00768": "0x01B00768",
       "D_01B00A00": "0x01B00A00",
       "func_01B036D0": "0x01B036D0",
-      "func_01B04BB8": "0x01B04BB8"
+      "mtx_normalize_3x3": "0x01B04BB8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

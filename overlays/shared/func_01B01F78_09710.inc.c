@@ -6,7 +6,7 @@ int SHARED_FN(Slot80 *p)
     float m2[4][4];
     float v0[4];
 
-    func_01B03508(D_01B012C8, 6, m1);
+    chr_get_elem_mtx_normalized(D_01B012C8, 6, m1);
     sceVu0CopyVector(v0, m1[1]);
     v0[1] = 0.0f;
     sceVu0ScaleVectorXYZ(v0, v0, 1.0f);

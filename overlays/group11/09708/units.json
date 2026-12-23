@@ -186,7 +186,7 @@
       "D_01B00C30": "0x01B00C30",
       "D_01B00C34": "0x01B00C34",
       "D_01B027C8": "0x01B027C8",
-      "func_01B01FC8": "0x01B01FC8",
+      "chr_get_elem_mtx_normalized": "0x01B01FC8",
       "func_01B020C8": "0x01B020C8",
       "mtx_look_dir": "0x01B02158",
       "func_01B02430": "0x01B02430"
@@ -256,7 +256,7 @@
       "D_01B00C30": "0x01B00C30",
       "D_01B00C34": "0x01B00C34",
       "D_01B02850": "0x01B02850",
-      "func_01B01FC8": "0x01B01FC8",
+      "chr_get_elem_mtx_normalized": "0x01B01FC8",
       "func_01B020C8": "0x01B020C8",
       "mtx_look_dir": "0x01B02158",
       "func_01B02430": "0x01B02430"

@@ -160,15 +160,15 @@ int func_01B00C60(void)
     return 1;
 }
 
-void func_01B00C68(float *m)
+void mtx_normalize_3x3(float *m)
 {
     sceVu0Normalize(m, m);
     sceVu0Normalize(m + 4, m + 4);
     sceVu0Normalize(m + 8, m + 8);
 }
 
-void func_01B00CA8(void *chr, int bone, float *m)
+void chr_get_elem_mtx_normalized(void *chr, int bone, float *m)
 {
     Ch_ElemGetMatrix(chr, bone, m);
-    func_01B00C68(m);
+    mtx_normalize_3x3(m);
 }
