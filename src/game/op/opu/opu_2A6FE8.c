@@ -642,29 +642,13 @@ void opus_mdc_rec_init(OpWeaponTrail *l, int history, int subdivisions, int segm
 }
 
 /* The quadword load needs a literal offset for each edge of the trail. */
-#define OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, et, i, offset, reg3) do { \
-    if (et > 0) { \
-        do { \
-            int sc; /* DEBT(REG): reuse a0 for the signed ring size and loop test. */ \
-            __asm__("" : "+r"(cnt)); /* DEBT(ORDER): narrow the history capacity inside each iteration. */ \
-            sc = (s16)cnt; \
-            { \
-                int t2 = (idx % sc) << 16; \
-                idx = t2 >> 16; \
-            } \
-            { \
-                u8 *src = (u8 *)&s->history[idx]; \
-                OPU_COPY_TRAIL_POINT(dst, src, offset); \
-                (reg3) = idx + 1; \
-                idx = (s16)(reg3); \
-            } \
-            i++; \
-            sc = i < sc; \
-            dst++; \
-            if (!sc) { \
-                break; \
-            } \
-        } while (1); \
+#define OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, i, offset, reg3) do { \
+    for (; i < (s16)cnt; i++, dst++) { \
+        __asm__("" : "+r"(cnt)); /* DEBT(ORDER): narrow the history capacity inside each iteration. */ \
+        idx = (s16)(idx % (s16)cnt); \
+        OPU_COPY_TRAIL_POINT(dst, &s->history[idx], offset); \
+        (reg3) = idx + 1; \
+        idx = (s16)(reg3); \
     } \
 } while (0)
 
@@ -726,25 +710,21 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
         {
             u32 cnt = u2;
             int tt;
-            int et;
             rem = ((s16)s->subdivisions);
             tt = u0 - cnt;
             r3 = -1;
             __asm__ volatile("" : "+r"(r3), "+r"(i)); /* DEBT(ORDER): set up the copy loop before publishing the first pair. */
             rem = k * rem;
             tt += 1;
-            tt <<= 16;
             dst = buf;
-            idx = tt >> 16;
-            et = cnt << 16;
+            idx = (s16)tt;
             r3 = r3 < idx;
             i = 0;
             s->firstPair = rem;
             if (!r3) {
                 idx = 0;
             }
-            /* DEBT(FAKE): for (i = 0; i < (s16)cnt; i++) with the entry test spelled out */
-            OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, et, i, 0, r3);
+            OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, i, 0, r3);
         }
         op_spline_xyz_table(tbl, (float *)buf, n);
         {
@@ -761,11 +741,10 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
             dt = 1.0f - t;
             base = (u8 *)s->pairs;
             w0 = s->sampleCount;
-            rem <<= 16;
+            rem = (u32)rem << 16;
             rem2 = rem >> 16;
             pr = rem2 * c4;
-            pr <<= 5;
-            out = base + pr;
+            out = base + pr * (int)sizeof(OpTrailPair);
             if (dt == 0.0f) {
                 dt = 1e-11f;
             }
@@ -789,20 +768,17 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
             register u32 cnt __asm__("$8") = s->historyCapacity; /* DEBT(REG): keep the second edge capacity in t0. */
             int pos;
             int tt;
-            int et;
             pos = -1;
             dst = buf;
             i = 0;
             tt = w0 - cnt;
-            et = cnt << 16;
             tt += 1;
-            tt <<= 16;
-            idx = tt >> 16;
+            idx = (s16)tt;
             pos = pos < idx;
             if (!pos) {
                 idx = 0;
             }
-            OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, et, i, 0x10, r3);
+            OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, i, 0x10, r3);
         }
         op_spline_xyz_table(tbl, (float *)buf, n);
         {
@@ -824,11 +800,10 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
             w0 = s->sampleCount;
             w6 = s->segmentCapacity;
             w4 = s->subdivisions;
-            rem <<= 16;
+            rem = (u32)rem << 16;
             rem2 = rem >> 16;
             pr = rem2 * c4;
-            pr <<= 5;
-            out = base + pr;
+            out = base + pr * (int)sizeof(OpTrailPair);
             out += 0x10;
             if (dt == 0.0f) {
                 dt = 1e-11f;
@@ -867,12 +842,7 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
                         __asm__(""); /* DEBT(ORDER): retain the branch when clamping to segment capacity. */
                     }
                 }
-                {
-                    pr = w4 << 16;
-                    pr >>= 16;
-                    pr = kk * pr;
-                    s->visiblePairs = pr;
-                }
+                s->visiblePairs = kk * (s16)w4;
             }
         }
         op_spr_free(size);
@@ -1816,7 +1786,9 @@ typedef struct EncSurface {
 } EncSurface;
 
 void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th);
-void op_zbuf_fill(s32);void op_ota_encount1_draw(void *arg0, void *slot)
+void op_zbuf_fill(s32);
+
+void op_ota_encount1_draw(void *arg0, void *slot)
 {
     EncWork *w = (EncWork *)arg0;
     Oef2TextureCopy buf;
@@ -2268,12 +2240,8 @@ void opus_encount4_init(EncModels *p_arg, Oef2Hdr *res, OpusPool *p324, ScriptSu
     w->mode = pc->mode;
     w->first = pc->firstModel;
     w->count = pc->count;
-    w->upper.z = -65536.0f;
-    w->upper.y = -65536.0f;
-    w->upper.x = -65536.0f;
-    w->lower.z = 65536.0f;
-    w->lower.y = 65536.0f;
-    w->lower.x = 65536.0f;
+    w->upper.x = w->upper.y = w->upper.z = -65536.0f;
+    w->lower.x = w->lower.y = w->lower.z = 65536.0f;
     w->pool = p324;
     w->sub = sub;
     w->maxRadius = 0.0f;
@@ -2286,189 +2254,189 @@ void opus_encount4_init(EncModels *p_arg, Oef2Hdr *res, OpusPool *p324, ScriptSu
         register s32 tmp __asm__("$5"); /* DEBT(REG): reuse a1 for vertex and normal coordinates */
         register float f0 __asm__("$f0"); /* DEBT(REG): reuse f0 for W and Z scaling */
         do {
-        OmdH *mdl;
-        u32 nv1_u;
-        T6_LtPt *vp;
-        register float sx __asm__("$f2"); /* DEBT(REG): accumulate X in f2 */
-        float sy;
-        register float sz __asm__("$f3"); /* DEBT(REG): accumulate Z in f3 */
-        float cx, cy, cz;
-        int j;
-        register int i_next __asm__("$23"); /* DEBT(REG): preserve the next index across random calls */
+            OmdH *mdl;
+            u32 nv1_u;
+            T6_LtPt *vp;
+            register float sx __asm__("$f2"); /* DEBT(REG): accumulate X in f2 */
+            float sy;
+            register float sz __asm__("$f3"); /* DEBT(REG): accumulate Z in f3 */
+            float cx, cy, cz;
+            int j;
+            register int i_next __asm__("$23"); /* DEBT(REG): preserve the next index across random calls */
 
-        p->active = 1;
-        p->flags = 0;
-        p->age = 0;
-        mdl = op_oef2_a_get(res, 4, idx);
+            p->active = 1;
+            p->flags = 0;
+            p->age = 0;
+            mdl = op_oef2_a_get(res, 4, idx);
 
-        {
-            u32 voff;
-            s32 nv1_sh;
-            sz = 0.0f;
-            nv1_u = (u16)mdl->vc;
-            j = 0;
-            sy = sz;
-            voff = mdl->va;
-            nv1_sh = (s32)nv1_u << 16;
-            p->model = mdl;
-            vp = (T6_LtPt *)((u8 *)mdl + voff);
-            sx = sz;
-            if (nv1_sh > 0) {
-                i_next = i + 1;
-                do {
-                    float fx0;
-                    register float f1 __asm__("$f1"); /* DEBT(REG): convert Y in f1 before accumulating it */
-                    s32 lim;
-                    s32 cond;
-                    tmp = vp->x;
-                    j++;
-                    lim = nv1_sh >> 16;
-                    __asm__("" : "+r"(tmp), "+r"(nv1_sh), "+r"(lim), "+r"(nv1_u) : "r"(j)); /* DEBT(ORDER): load X before incrementing the index */
-                    fx0 = (float)tmp;
-                    cond = (j < lim);
-                    tmp = vp->y;
-                    f1 = (float)tmp;
-                    tmp = vp->z;
-                    sx += fx0;
-                    vp++;
-                    fx0 = (float)tmp;
-                    sy += f1;
-                    sz += fx0;
-                    if (!cond) {
-                        break;
-                    }
-                } while (1);
-            } else {
-                i_next = i + 1;
-                __asm__("" : "+r"(nv1_u)); /* DEBT(ORDER): keep the raw count live on the empty path */
+            {
+                u32 voff;
+                s32 nv1_sh;
+                sz = 0.0f;
+                nv1_u = (u16)mdl->vc;
+                j = 0;
+                sy = sz;
+                voff = mdl->va;
+                nv1_sh = nv1_u << 16;
+                p->model = mdl;
+                vp = (T6_LtPt *)((u8 *)mdl + voff);
+                sx = sz;
+                if (nv1_sh > 0) {
+                    i_next = i + 1;
+                    do {
+                        float fx0;
+                        register float f1 __asm__("$f1"); /* DEBT(REG): convert Y in f1 before accumulating it */
+                        s32 lim;
+                        s32 cond;
+                        tmp = vp->x;
+                        j++;
+                        lim = nv1_sh >> 16;
+                        __asm__("" : "+r"(tmp), "+r"(nv1_sh), "+r"(lim), "+r"(nv1_u) : "r"(j)); /* DEBT(ORDER): load X before incrementing the index */
+                        fx0 = (float)tmp;
+                        cond = (j < lim);
+                        tmp = vp->y;
+                        f1 = (float)tmp;
+                        tmp = vp->z;
+                        sx += fx0;
+                        vp++;
+                        fx0 = (float)tmp;
+                        sy += f1;
+                        sz += fx0;
+                        if (!cond) {
+                            break;
+                        }
+                    } while (1);
+                } else {
+                    i_next = i + 1;
+                    __asm__("" : "+r"(nv1_u)); /* DEBT(ORDER): keep the raw count live on the empty path */
+                }
             }
-        }
-        {
-            r2 = (s16)nv1_u;
-            cx = sx / (float)r2;
-            cy = sy / (float)r2;
-            cz = sz / (float)r2;
-        }
-        p->position[0] = cx;
-        p->initialY = cy;
-        p->position[2] = cz;
-        p->position[1] = cy;
+            {
+                r2 = (s16)nv1_u;
+                cx = sx / (float)r2;
+                cy = sy / (float)r2;
+                cz = sz / (float)r2;
+            }
+            p->position[0] = cx;
+            p->initialY = cy;
+            p->position[2] = cz;
+            p->position[1] = cy;
 
-        /* The original compares all three components against the X bound. */
-        if (w->upper.x < cx) {
-            w->upper.x = cx;
-        }
-        if (w->upper.x < cy) {
-            w->upper.y = cy;
-        }
-        if (w->upper.x < cz) {
-            w->upper.z = cz;
-        }
-        if (w->lower.x > cx) {
-            w->lower.x = cx;
-        }
-        if (w->lower.x > cy) {
-            w->lower.y = cy;
-        }
-        if (w->lower.x > cz) {
-            w->lower.z = cz;
-        }
+            /* The original compares all three components against the X bound. */
+            if (w->upper.x < cx) {
+                w->upper.x = cx;
+            }
+            if (w->upper.x < cy) {
+                w->upper.y = cy;
+            }
+            if (w->upper.x < cz) {
+                w->upper.z = cz;
+            }
+            if (w->lower.x > cx) {
+                w->lower.x = cx;
+            }
+            if (w->lower.x > cy) {
+                w->lower.y = cy;
+            }
+            if (w->lower.x > cz) {
+                w->lower.z = cz;
+            }
 
-        p->angle = op_deg_get(&p->radius, 0.0f, 0.0f, cx, cz);
-        if (w->maxRadius < p->radius) {
-            w->maxRadius = p->radius;
-        }
-
-        {
-            u32 voff2 = mdl->va;
-            register s32 nv2_sh __asm__("$3") = (u16)mdl->vc; /* DEBT(REG): shift the second vertex count in v1 */
-            u32 noff;
-            register s32 nn_s __asm__("$4"); /* DEBT(REG): retain the normal count in a0 */
-            vp = (T6_LtPt *)((u8 *)mdl + voff2);
-            nv2_sh <<= 16;
-            j = 0;
-            p->vertices = vbuf;
-            if (nv2_sh > 0) {
-                noff = mdl->na;
-                nn_s = (u16)mdl->nc;
-                do {
-                    s32 tmp2;
-                    float fx;
-                    s32 lim;
-                    s32 cond;
-                    tmp2 = vp->x;
-                    j++;
-                    f0 = 1.0f;
-                    lim = nv2_sh >> 16;
-                    __asm__("" : "+f"(f0), "+r"(nv2_sh), "+r"(lim), "+r"(tmp2) : "r"(j)); /* DEBT(ORDER): increment before computing the vertex limit */
-                    fx = (float)tmp2;
-                    cond = (j < lim);
-                    tmp2 = vp->y;
-                    sy = (float)tmp2;
-                    tmp2 = vp->z;
-                    fx = fx - cx;
-                    vbuf->w = f0;
-                    vp++;
-                    sz = (float)tmp2;
-                    vbuf->x = fx;
-                    f0 = sz - cz;
-                    vbuf->y = (sy - cy);
-                    vbuf->z = f0;
-                    vbuf++;
-                    if (!cond) {
-                        break;
-                    }
-                } while (1);
-                __asm__("" : "+r"(nn_s)); /* DEBT(ORDER): retain the normal count after the vertex loop */
-            } else {
-                noff = mdl->na;
-                nn_s = (u16)mdl->nc;
+            p->angle = op_deg_get(&p->radius, 0.0f, 0.0f, cx, cz);
+            if (w->maxRadius < p->radius) {
+                w->maxRadius = p->radius;
             }
 
             {
-                Vec4 *dst;
-                r2 = (s32)((u32)nn_s << 16);
-                dst = vbuf;
-                nn_s = r2 >> 16;
-                p->normals = dst;
-                __asm__(""); /* DEBT(ORDER): finish the count before publishing the normal buffer */
-                if (nn_s > 0) {
-                    T6_LtPt *vp3 = (T6_LtPt *)((u8 *)mdl + noff);
-                    float scale = 1.0f / 4096.0f;
-                    float one;
-                    j = nn_s;
-                    __asm__("" : "+f"(scale), "+r"(nn_s), "+r"(j) : "r"(vp3)); /* DEBT(ORDER): prepare source and scale before the normal loop */
-                    one = 1.0f;
+                u32 voff2 = mdl->va;
+                register s32 nv2_sh __asm__("$3") = (u16)mdl->vc; /* DEBT(REG): shift the second vertex count in v1 */
+                u32 noff;
+                register s32 nn_s __asm__("$4"); /* DEBT(REG): retain the normal count in a0 */
+                vp = (T6_LtPt *)((u8 *)mdl + voff2);
+                nv2_sh = (u32)nv2_sh << 16;
+                j = 0;
+                p->vertices = vbuf;
+                if (nv2_sh > 0) {
+                    noff = mdl->na;
+                    nn_s = (u16)mdl->nc;
                     do {
-                        tmp = vp3->x;
-                        j--;
-                        sx = (float)tmp;
-                        tmp = vp3->y;
-                        sy = (float)tmp;
-                        tmp = vp3->z;
-                        sx = sx * scale;
-                        dst->w = one;
-                        vp3++;
-                        sz = (float)tmp;
-                        dst->x = sx;
-                        f0 = sz * scale;
-                        dst->y = (sy * scale);
-                        dst->z = f0;
-                        dst++;
-                    } while (j != 0);
+                        s32 tmp2;
+                        float fx;
+                        s32 lim;
+                        s32 cond;
+                        tmp2 = vp->x;
+                        j++;
+                        f0 = 1.0f;
+                        lim = nv2_sh >> 16;
+                        __asm__("" : "+f"(f0), "+r"(nv2_sh), "+r"(lim), "+r"(tmp2) : "r"(j)); /* DEBT(ORDER): increment before computing the vertex limit */
+                        fx = (float)tmp2;
+                        cond = (j < lim);
+                        tmp2 = vp->y;
+                        sy = (float)tmp2;
+                        tmp2 = vp->z;
+                        fx = fx - cx;
+                        vbuf->w = f0;
+                        vp++;
+                        sz = (float)tmp2;
+                        vbuf->x = fx;
+                        f0 = sz - cz;
+                        vbuf->y = (sy - cy);
+                        vbuf->z = f0;
+                        vbuf++;
+                        if (!cond) {
+                            break;
+                        }
+                    } while (1);
+                    __asm__("" : "+r"(nn_s)); /* DEBT(ORDER): retain the normal count after the vertex loop */
+                } else {
+                    noff = mdl->na;
+                    nn_s = (u16)mdl->nc;
                 }
-                vbuf = dst;
-            }
-        }
 
-        MMI_ZERO_3Q(&p->displacement, &p->velocity, &p->acceleration);
-        p->spin[0] = op_random_min_ratio(16.0f, 0.5f);
-        i = i_next;
-        p->spin[1] = op_random_min_ratio(16.0f, 0.5f);
-        p->spin[2] = op_random_min_ratio(16.0f, 0.5f);
-        p++;
-        idx++;
-        r2 = w->count;
+                {
+                    Vec4 *dst;
+                    r2 = (s32)((u32)nn_s << 16);
+                    dst = vbuf;
+                    nn_s = r2 >> 16;
+                    p->normals = dst;
+                    __asm__(""); /* DEBT(ORDER): finish the count before publishing the normal buffer */
+                    if (nn_s > 0) {
+                        T6_LtPt *vp3 = (T6_LtPt *)((u8 *)mdl + noff);
+                        float scale = 1.0f / 4096.0f;
+                        float one;
+                        j = nn_s;
+                        __asm__("" : "+f"(scale), "+r"(nn_s), "+r"(j) : "r"(vp3)); /* DEBT(ORDER): prepare source and scale before the normal loop */
+                        one = 1.0f;
+                        do {
+                            tmp = vp3->x;
+                            j--;
+                            sx = (float)tmp;
+                            tmp = vp3->y;
+                            sy = (float)tmp;
+                            tmp = vp3->z;
+                            sx = sx * scale;
+                            dst->w = one;
+                            vp3++;
+                            sz = (float)tmp;
+                            dst->x = sx;
+                            f0 = sz * scale;
+                            dst->y = (sy * scale);
+                            dst->z = f0;
+                            dst++;
+                        } while (j != 0);
+                    }
+                    vbuf = dst;
+                }
+            }
+
+            MMI_ZERO_3Q(&p->displacement, &p->velocity, &p->acceleration);
+            p->spin[0] = op_random_min_ratio(16.0f, 0.5f);
+            i = i_next;
+            p->spin[1] = op_random_min_ratio(16.0f, 0.5f);
+            p->spin[2] = op_random_min_ratio(16.0f, 0.5f);
+            p++;
+            idx++;
+            r2 = w->count;
         } while (i < r2);
     }
 }
