@@ -60,14 +60,6 @@ static __inline__ void ego_chr_set_pos(EgoChr *chr, EgoFloat4 *position)
     EgoChr_set_pos(&m);
 }
 
-static __inline__ void ego_chr_set_hide(EgoChr *chr, int hide)
-{
-    struct { EgoChr *chr; int hide; } m;
-    m.chr = chr;
-    m.hide = hide;
-    EgoChr_set_hide(&m);
-}
-
 static __inline__ void ego_chr_set_draw_en_effect(EgoChr *chr, int off)
 {
     struct { EgoChr *chr; int off; } m;     /* the library passes off == 0 to Ch_DrawEnEffect */

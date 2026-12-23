@@ -62,13 +62,6 @@ static __inline__ void ego_cam_start_screen_offset(EgoCam *cam, EgoFloat4 *offse
     EgoCam_start_screen_offset(&m);
 }
 
-static __inline__ void ego_cam_free(EgoCam *cam)
-{
-    struct { EgoCam *cam; } m;
-    m.cam = cam;
-    EgoCam_free(&m);
-}
-
 static __inline__ void ego_chr_set_pos(EgoChr *chr, EgoFloat4 *position)
 {
     struct { EgoChr *chr; EgoFloat4 *position; } m;

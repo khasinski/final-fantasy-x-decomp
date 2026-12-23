@@ -308,8 +308,8 @@ static __inline__ void ego_blur_start_fade(BlurNode *blur, int mode, float color
 
 static __inline__ void ego_blur_detach(BlurNode *blur)
 {
-    BlurNode *m = blur;
-
+    struct { BlurNode *blur; } m;
+    m.blur = blur;
     EgdBlur2_detach(&m);
 }
 

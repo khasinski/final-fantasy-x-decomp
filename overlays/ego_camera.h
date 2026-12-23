@@ -125,7 +125,8 @@ static __inline__ void ego_cam_detach(EgoCam *cam)
 
 static __inline__ void ego_cam_free(EgoCam *cam)
 {
-    EgoCam *m = cam;
+    struct { EgoCam *cam; } m;
+    m.cam = cam;
     EgoCam_free(&m);
 }
 
