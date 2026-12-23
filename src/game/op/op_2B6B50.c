@@ -1096,14 +1096,14 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             }
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         lit_tri_untex:
             OP_MD_DRAW_OT_TRI_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
             ptByte = (u8)prim->ptype;
             OP_MD_WAIT_SPR_DMA(ptByte);
             OP_MD_RESTORE_S012(spr2);
-            goto next_prim; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         tail_2:
             if (*(volatile u32 *)0x1000D000 & 0x100) { /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
@@ -1111,14 +1111,14 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             }
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         lit_tri_tex:
             OP_MD_DRAW_OT_TRI_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
             ptByte = (u8)prim->ptype;
             OP_MD_WAIT_SPR_DMA(ptByte);
             OP_MD_RESTORE_S012(spr2);
-            goto next_prim; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         tail_4:
             if (*(volatile u32 *)0x1000D000 & 0x100) { /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
@@ -1126,14 +1126,14 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             }
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         lit_quad_untex:
             OP_MD_DRAW_OT_QUAD_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
             ptByte = (u8)prim->ptype;
             OP_MD_WAIT_SPR_DMA(ptByte);
             OP_MD_RESTORE_S012(spr2);
-            goto next_prim; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         tail_6:
             if (*(volatile u32 *)0x1000D000 & 0x100) { /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
@@ -1141,14 +1141,14 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             }
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         lit_quad_tex:
             OP_MD_DRAW_OT_QUAD_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
             ptByte = (u8)prim->ptype;
             OP_MD_WAIT_SPR_DMA(ptByte);
             OP_MD_RESTORE_S012(spr2);
-            goto next_prim; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         default:
             break;
@@ -1376,28 +1376,28 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             } while (*(volatile u32 *)0x1000D000 & 0x100); /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         tail_2:
             do {
             } while (*(volatile u32 *)0x1000D000 & 0x100); /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         tail_4:
             do {
             } while (*(volatile u32 *)0x1000D000 & 0x100); /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         tail_6:
             do {
             } while (*(volatile u32 *)0x1000D000 & 0x100); /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
         default:
             break;
@@ -1568,7 +1568,7 @@ next_prim:
             }
         }
         OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT3:
     case OMD_GT3L:
@@ -1596,7 +1596,7 @@ next_prim:
             }
         }
         OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G4:
     case OMD_G4L:
@@ -1623,7 +1623,7 @@ next_prim:
             }
         }
         OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT4:
     case OMD_GT4L:
@@ -1651,14 +1651,14 @@ next_prim:
             }
         }
         OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x20:
         {
             register s32 cnt20 __asm__("$9") = prim->pc; /* DEBT(REG): carry the extended group count over the empty-group branch in $9. */
             if (cnt20 == 0) {
                 prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
-                goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+                goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             {
                 u64 tag0Local = 0x6025C00000008001ULL;
@@ -1676,12 +1676,12 @@ next_prim:
             }
         }
         OP_MD_DRAW_DIRECT_TRI_UNTEX_20(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x22:
         if (prim->pc == 0) {
             prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
-            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         {
             MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
@@ -1725,23 +1725,23 @@ next_prim:
             st->submittedTriangles = tmp2 + count;
         }
         OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr2, vtxBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     lit_tri_untex:
         OP_MD_DRAW_DIRECT_TRI_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     lit_tri_tex:
         OP_MD_DRAW_DIRECT_TRI_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     lit_quad_untex:
         OP_MD_DRAW_DIRECT_QUAD_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     lit_quad_tex:
         OP_MD_DRAW_DIRECT_QUAD_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     default:
         break;
@@ -1892,7 +1892,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_FOG_TRI_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT3:
         MODEL_RENDER(spr)->primitiveTag.control = 0x903DC00000008001ULL;
@@ -1905,7 +1905,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_FOG_TRI_TEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G4:
         {
@@ -1922,7 +1922,7 @@ next_prim:
             g_OpDrawStats.submittedQuads = c + count;
         }
         OP_MD_DRAW_FOG_QUAD_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT4:
         MODEL_RENDER(spr)->primitiveTag.control = 0xC03E400000008001ULL;
@@ -1938,7 +1938,7 @@ next_prim:
             g_OpDrawStats.submittedQuads = c + count;
         }
         OP_MD_DRAW_FOG_QUAD_TEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     default:
         break;
@@ -2480,7 +2480,7 @@ next_prim:
         prim++;
         OP_MD_DRAW_ONE8_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
         __asm__("" : : "m"(g_OpScratchStackIdx), "m"(g_OpScratchStackIdx)); /* DEBT(ORDER): Weight the scratch index over the draw counters so its address stays in fp. */
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT3:
     case OMD_GT3L:
@@ -2505,7 +2505,7 @@ next_prim:
         }
         prim++;
         OP_MD_DRAW_ONE8_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G4:
     case OMD_G4L:
@@ -2519,7 +2519,7 @@ next_prim:
         }
         prim++;
         OP_MD_DRAW_ONE8_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT4:
     case OMD_GT4L:
@@ -2541,7 +2541,7 @@ next_prim:
         }
         prim++;
         OP_MD_DRAW_ONE8_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     prim_err:
         DebugPrintf(g_OpMdOne8LightErrMsg);
@@ -2703,7 +2703,7 @@ next_prim:
             st3->submittedTriangles = tmp2 + count;
         }
         OP_MD_DRAW_ONE8_FOG_TRI_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT3:
         {
@@ -2728,7 +2728,7 @@ next_prim:
             st->submittedTriangles = tmp2 + count;
         }
         OP_MD_DRAW_ONE8_FOG_TRI_TEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G4:
         MODEL_RENDER(spr)->primitiveTag.control = 0x8036400000008001ULL;
@@ -2740,7 +2740,7 @@ next_prim:
             g_OpDrawStats.submittedQuads = c + count;
         }
         OP_MD_DRAW_ONE8_FOG_QUAD_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT4:
         {
@@ -2766,7 +2766,7 @@ next_prim:
             g_OpDrawStats.submittedQuads = c + count;
         }
         OP_MD_DRAW_ONE8_FOG_QUAD_TEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G3L:
     case OMD_GT3L:
@@ -2956,7 +2956,7 @@ next_prim:
         } else {
             OP_MD_DRAW_TRI_LIT(prim, count, spr2, vtxBuf, normBuf);
         }
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     default:
         break;
@@ -3029,7 +3029,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_ENV_TRI_VCOL(prim, count, spr, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT4L:
         MODEL_RENDER(spr)->primitiveTag.control = 0xC02E400000008001ULL;
@@ -3047,7 +3047,7 @@ next_prim:
         }
         prim++;
         OP_MD_DRAW_ENV_QUAD_VCOL(prim, count, spr, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x10:
         MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
@@ -3062,7 +3062,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
         OP_MD_DRAW_ENV_TRI_FLAT(prim, count, spr, vtxBuf, normBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     default:
         break;
@@ -3236,7 +3236,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_SHADOW_TRI_UNTEX(prim, count, spr2, vtxBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT3:
         MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
@@ -3249,7 +3249,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_SHADOW_TRI_TEX(prim, count, spr2, vtxBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G4:
         {
@@ -3267,7 +3267,7 @@ next_prim:
             __asm__("" : : "r"(r7)); /* DEBT(ORDER): reserve $7 so %hi(g_OpDrawStats) uses $8 */
         }
         OP_MD_DRAW_SHADOW_QUAD_UNTEX(prim, count, spr2, vtxBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT4:
         MODEL_RENDER(spr)->primitiveTag.control = 0xC02E400000008001ULL;
@@ -3284,7 +3284,7 @@ next_prim:
             __asm__("" : : "r"(r7), "r"(normBuf)); /* DEBT(ORDER): reserve $7 for %hi(g_OpDrawStats) and retain dead normBuf load in s7 */
         }
         OP_MD_DRAW_SHADOW_QUAD_TEX(prim, count, spr2, vtxBuf);
-        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G3L:
     case OMD_GT3L:
