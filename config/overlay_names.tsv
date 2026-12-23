@@ -1765,3 +1765,28 @@ overlays/group11/09565/ovl_09565.c	func_01B00748	bingo_caster_bone35_par_task	At
 overlays/group11/09565/ovl_09565.c	func_01B007F8	bingo_caster_opt0_par_task	Attaches particle 0 to caster opt 0 rotated 180 deg, mode 0x10, scale 0.13f, and waits for particle end
 overlays/group11/09565/ovl_09565.c	func_01B008A8	bingo_caster_motion_186_wait	Sets caster motion 186 and waits via rcefTaskWaitMotionSeq before transitioning to motion 187
 overlays/group11/09565/ovl_09565.c	func_01B00918	bingo_caster_motion_187_finish	Sets caster motion 187 and marks task done
+overlays/group11/09566/ovl_09566.c	func_01B005D0	self_destruct_seq_wait_cue_idle	Resets spark burst counter D_01B00EC8 = 0 and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09566/ovl_09566.c	func_01B00610	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09566/ovl_09566.c	func_01B00658	self_destruct_seq_start_motion	Plays SE 0, spawns caster motion 178->179 task, and waits 84 frames
+overlays/group11/09566/ovl_09566.c	func_01B006B0	self_destruct_seq_spawn_charge_par	Spawns caster charge-up particle 1 task and waits 2 frames
+overlays/group11/09566/ovl_09566.c	func_01B00700	self_destruct_seq_emit_sparks_loop	Spawns 6 radial spark tasks per frame for 10 frames before detonation
+overlays/group11/09566/ovl_09566.c	func_01B007B8	self_destruct_seq_detonate	Spawns blast explosion particle 0 task and waits 8 frames before hiding caster
+overlays/group11/09566/ovl_09566.c	func_01B00808	self_destruct_seq_hide_caster_wait	Hides caster via MsSetChrVisible(caster, 0) and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09566/ovl_09566.c	func_01B00858	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09566/ovl_09566.c	func_01B00888	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09566/ovl_09566.c	func_01B00898	self_destruct_charge_par_task	Attaches charge particle 1 to caster opt 0 at y=-12.0f, scale 0.15f, and waits for particle end
+overlays/group11/09566/ovl_09566.c	func_01B00948	self_destruct_blast_par_task	Attaches blast particle 0 to caster opt 0 at scale 0.8f and waits 10 frames before applying target damage
+overlays/group11/09566/ovl_09566.c	func_01B009D8	self_destruct_apply_all_damage	Applies rcefSetDamage(targets[i], 0) to all targets and waits for blast particle end
+overlays/group11/09566/ovl_09566.c	func_01B00A90	self_destruct_radial_spark_task	Spawns randomly directed expanding/fading spark anime from caster bones 15/26 lasting 20 frames
+overlays/group11/09566/ovl_09566.c	func_01B00CD8	self_destruct_motion_178_wait	Sets caster motion 178 and waits via rcefTaskWaitMotionSeq before motion 179
+overlays/group11/09566/ovl_09566.c	func_01B00D48	self_destruct_motion_179_delay	Sets caster motion 179 and waits 10 frames before finishing task
+overlays/group11/09572/ovl_09572.c	func_01B00580	broken_shell_seq_init_wait_cue	Shows caster shell submodel 1 at alpha 1.0f, resets tick counter D_01B00CC0, and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09572/ovl_09572.c	func_01B00608	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09572/ovl_09572.c	func_01B00650	broken_shell_seq_start_motion	Plays SE 0, spawns caster motion 194 task, and enters shell crack/fade tick loop
+overlays/group11/09572/ovl_09572.c	func_01B00698	broken_shell_seq_crack_and_fade	Emits accelerating shell sparks over 100 frames, spawns break burst at frame 100, fades shell submodel 1 alpha over 20 frames, then hides it
+overlays/group11/09572/ovl_09572.c	func_01B00838	rcef_seq_advance_finish	Advances task sequence directly to rcef_seq_task_finish
+overlays/group11/09572/ovl_09572.c	func_01B00848	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09572/ovl_09572.c	func_01B00858	broken_shell_spark_par_task	Spawns outward-moving crack spark particle 0 attached to caster bone 235 at scale 0.75f
+overlays/group11/09572/ovl_09572.c	func_01B00A20	broken_shell_shatter_par_task	Spawns shell shatter particle 2 attached to caster bone 235 at y=15.0f, rotX=-30 deg, scale 0.65f
+overlays/group11/09572/ovl_09572.c	func_01B00AE8	broken_shell_caster_motion_194_wait	Sets caster motion 194 and waits via rcefTaskWaitMotionSeq before resetting caster motion
+overlays/group11/09572/ovl_09572.c	func_01B00B58	rcef_seq_reset_caster_and_finish	Calls rcefResetCasterMotion() and immediately marks task done (flags |= 4)
