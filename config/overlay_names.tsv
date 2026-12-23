@@ -3747,3 +3747,20 @@ overlays/group11/09492/ovl_09492_2358.c	func_01B02358	slice_dice_return_start	St
 overlays/group11/09492/ovl_09492_23e8.c	func_01B023E8	slice_dice_combo_update	Drives the multi-phase underwater Slice & Dice dash, strike, turn, and return state machine.
 overlays/group11/09492/ovl_09492_2638.c	func_01B02638	slice_dice_afterimage_fade	Fades active weapon afterimage via op_et_weapon_afterimage_fade and clears handle.
 overlays/group11/09492/ovl_09492_37c8.c	func_01B037C8	slice_dice_set_targets_visible	Sets visibility on all battle targets via effect_target_set_visible.
+overlays/group11/09434/ovl_09434_0d38.c	ovl_09434_0d38	spiral_cut_script_task	Steps EffectScript and Tidus motion sequence, sets done flag, and frees task on completion.
+overlays/group11/09434/ovl_09434_0d38.c	ovl_09434_0dc0	spiral_cut_particle_task	Steps particle_mgr_update and calls MsEffectTerminate once done.
+overlays/group11/09434/ovl_09434_0d38.c	ovl_09434_0e28	spiral_cut_init_state	Initializes Spiral Cut start pos, yaw, sound follower, and damage limit.
+overlays/group11/09434/ovl_09434_0ed8.c	ovl_09434_0ed8	spiral_cut_afterimage_start	Starts Tidus weapon afterimage trail via op_et_weapon_afterimage.
+overlays/group11/09434/ovl_09434_0ed8.c	ovl_09434_0f28	spiral_cut_align_bone3_once	Aligns particle model to caster bone 3 position/matrix rotated 90 deg Z and clears update cb.
+overlays/group11/09434/ovl_09434_0ed8.c	ovl_09434_0fb0	spiral_cut_leap_start	Computes leap destination width+10 in front of target, starts 4 staggered dust trails, and sets 50-frame arc.
+overlays/group11/09434/ovl_09434_0ed8.c	ovl_09434_11c8	spiral_cut_leap_update	Blends Tidus horizontal pos via curve_blend_5pt and vertical arc via bezier_eval_quad over 50 frames.
+overlays/group11/09434/ovl_09434_0ed8.c	ovl_09434_1360	spiral_cut_impact_start	Spawns damage-limit-aware impact slash particle calling effect_apply_damage_all with SE and flash.
+overlays/group11/09434/ovl_09434_0ed8.c	ovl_09434_14c0	spiral_cut_afterimage_fade	Fades active weapon afterimage via op_et_weapon_afterimage_fade and clears handle.
+overlays/group11/09491/ovl_09491_0d38.c	ovl_09491_0d38	spiral_cut_script_task	Steps underwater Spiral Cut EffectScript and Tidus motion sequence, sets done flag, and frees task.
+overlays/group11/09491/ovl_09491_0d38.c	ovl_09491_0dc0	spiral_cut_particle_task	Steps particle_mgr_update and calls MsEffectTerminate once done.
+overlays/group11/09491/ovl_09491_0d38.c	ovl_09491_0e28	spiral_cut_init_state	Initializes underwater Spiral Cut start pos, yaw, sound follower, and damage limit.
+overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_0ed8	spiral_cut_uw_approach_start	Computes underwater approach destination width+3 in front of target and starts blend.
+overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_0fd0	spiral_cut_uw_move_update	Interpolates Tidus 3D position between pos610 and pos620 via curve_blend_5pt.
+overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_10e8	spiral_cut_uw_impact_start	Spawns underwater damage-limit-aware impact slash particle calling effect_apply_damage_all with SE and flash.
+overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_1218	spiral_cut_uw_return_start	Sets 30-frame underwater return segment from target pos back to start pos.
+overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_1250	spiral_cut_afterimage_fade	Fades active weapon afterimage via op_et_weapon_afterimage_fade and clears handle.

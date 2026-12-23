@@ -57,14 +57,14 @@ extern void effect_target_set_pos(int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_color_flash_start(void *, int);
 
-void ovl_09434_0ed8(void)
+void spiral_cut_afterimage_start(void)
 {
     Work9434_09434 *w = g_work;
 
     w->fc9c = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
-void ovl_09434_0f28(SubObj9434 *obj)
+void spiral_cut_align_bone3_once(SubObj9434 *obj)
 {
     float mat[16];
 
@@ -76,7 +76,7 @@ void ovl_09434_0f28(SubObj9434 *obj)
     obj->f104 = 0;
 }
 
-void ovl_09434_0fb0(void)
+void spiral_cut_leap_start(void)
 {
     float tmp[4];
     float v0[4];
@@ -101,7 +101,7 @@ void ovl_09434_0fb0(void)
         for (i = 0; i < 4; i++, obj++, k += 2) {
             float spd = (op_random(0.2f) + 1.0f) * 0.075f;
             particle_mgr_start(g_mgr, obj, 2, k, 0, 0, spd);
-            obj->f104 = (void *)ovl_09434_0f28;
+            obj->f104 = (void *)spiral_cut_align_bone3_once;
             obj->f126 = 2;
         }
     }
@@ -123,7 +123,7 @@ void ovl_09434_0fb0(void)
     effect_screen_fade_gray_start(w->subb70, 20, 0, 1.0f, 0.5f);
 }
 
-void ovl_09434_11c8(void)
+void spiral_cut_leap_update(void)
 {
     float pos[4];
     Work9434_09434 *w = g_work;
@@ -145,7 +145,7 @@ void ovl_09434_11c8(void)
     effect_target_set_pos(-1, pos);
 }
 
-void ovl_09434_1360(void)
+void spiral_cut_impact_start(void)
 {
     Work9434_09434 *w = g_work;
     int idx;
@@ -184,7 +184,7 @@ void ovl_09434_1360(void)
     effect_screen_fade_gray_start(w->subbb0, 30, 35, 0.5f, 1.0f);
 }
 
-void ovl_09434_14c0(void)
+void spiral_cut_afterimage_fade(void)
 {
     Work9434_09434 *w = g_work;
 

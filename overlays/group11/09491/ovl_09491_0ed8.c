@@ -48,7 +48,7 @@ extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_color_flash_start(void *, int);
 
-void ovl_09491_0ed8(void)
+void spiral_cut_uw_approach_start(void)
 {
     float v0[4];
     float v1[4];
@@ -77,7 +77,7 @@ void ovl_09491_0ed8(void)
     effect_screen_fade_gray_start(w->sub6d0, 20, 0, 1.0f, 0.5f);
 }
 
-void ovl_09491_0fd0(void)
+void spiral_cut_uw_move_update(void)
 {
     float pos[4];
     Work9491_09491 *w = g_work;
@@ -99,7 +99,7 @@ void ovl_09491_0fd0(void)
     effect_target_set_pos(-1, pos);
 }
 
-void ovl_09491_10e8(void)
+void spiral_cut_uw_impact_start(void)
 {
     Work9491_09491 *w = g_work;
     int idx;
@@ -132,7 +132,7 @@ void ovl_09491_10e8(void)
     effect_screen_fade_gray_start(w->sub710, 30, 35, 0.5f, 1.0f);
 }
 
-void ovl_09491_1218(void)
+void spiral_cut_uw_return_start(void)
 {
     Work9491_09491 *w = g_work;
 
@@ -152,7 +152,7 @@ void ovl_09491_1218(void)
     }
 }
 
-void ovl_09491_1250(void)
+void spiral_cut_afterimage_fade(void)
 {
     Work9491_09491 *w = g_work;
 

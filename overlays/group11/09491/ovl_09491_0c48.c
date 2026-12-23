@@ -17,13 +17,13 @@ extern EffectScript g_seq;
 extern EffectScriptWord g_seq_tbl[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void ovl_setup(void);
+extern void spiral_cut_init_state(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern Ovl09491Task *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(Ovl09491Task *);
-extern void ovl_task1(void);
-extern void ovl_task2(void);
+extern void spiral_cut_script_task(void);
+extern void spiral_cut_particle_task(void);
 
 int effect_script_scene_init(void)
 {
@@ -36,15 +36,15 @@ int effect_script_scene_init(void)
     g_flag0 = 0;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
     particle_mgr_init(mgr, g_hdr_40, heap, 0x40000);
-    ovl_setup();
+    spiral_cut_init_state();
     effect_script_start(&g_seq, g_seq_tbl);
     effect_set_map_color_mod(1);
 
-    t = effect_task_alloc(ovl_task1);
+    t = effect_task_alloc(spiral_cut_script_task);
     t->prio = 1;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(ovl_task2);
+    t = effect_task_alloc(spiral_cut_particle_task);
     t->prio = 2;
     effect_task_enqueue(t);
 
