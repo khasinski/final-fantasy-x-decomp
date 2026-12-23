@@ -24,7 +24,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void func_01B00E68(void *a0, void *a1, float *a2)
+void sahagin_dive_spawn_bubble(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
@@ -44,19 +44,19 @@ void func_01B00E68(void *a0, void *a1, float *a2)
     p->anim.scale = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.015;
 }
 
-int func_01B01090(int idx)
+int sahagin_dive_emit_bubbles(int idx)
 {
     float pos[4];
     int i;
 
     Ch_ElemGetPos(D_01B00588[idx], 0x39, 0, (struct Vec4 *)pos);
     for (i = 0; i < 5; i++) {
-        func_01B00E68(&D_01B00C50, D_01B00C00, pos);
+        sahagin_dive_spawn_bubble(&D_01B00C50, D_01B00C00, pos);
     }
     return 1;
 }
 
-int func_01B01110(void)
+int sahagin_dive_bubble_draw_init(void)
 {
     func_01B01CA8(D_01B028E0, D_01B00594);
     D_01B00C00 = op_oef2_a_get(D_01B00598, 4, 0);
@@ -65,7 +65,7 @@ int func_01B01110(void)
     return 1;
 }
 
-int func_01B01198(void)
+int sahagin_dive_bubble_draw_update(void)
 {
     int i;
     AnimatedParticle *item = D_01B00C50.items;
@@ -82,7 +82,7 @@ int func_01B01198(void)
     return 1;
 }
 
-int func_01B01270(Slot80 *p)
+int sahagin_dive_splash_init(Slot80 *p)
 {
     int idx = p - D_01B00770;
 

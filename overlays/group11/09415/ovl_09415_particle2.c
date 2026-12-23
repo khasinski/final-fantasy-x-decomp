@@ -7,7 +7,7 @@ extern int D_01B00594;
 int func_01B01CA8(char *,...);
 extern char D_01B02940[];
 
-int func_01B01638(Slot80 *p)
+int sahagin_dive_landsplash_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -16,7 +16,7 @@ int func_01B01638(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B016C0(Slot80 *p)
+int sahagin_dive_landsplash_close(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B005B8;
     _pppAllFreePObject(p);

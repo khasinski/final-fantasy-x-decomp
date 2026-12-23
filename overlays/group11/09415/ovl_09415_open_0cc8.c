@@ -7,7 +7,7 @@ extern char D_01B02898[];
 
 extern int func_01B01CA8(char *, ...);
 
-int func_01B00CC8(Slot80 *p)
+int sahagin_dive_tidus_splash_init(Slot80 *p)
 {
     func_01B01CA8(D_01B02898, D_01B00594);
     g_PppCurrentHeapMgr = &D_01B005B8;

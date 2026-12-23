@@ -3203,3 +3203,18 @@ overlays/group11/09414/ovl_09414_particle3.c	func_01B018A0	sahagin_eaten_sahagin
 overlays/group11/09414/ovl_09414_open_18f0.c	func_01B018F0	sahagin_eaten_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds MC_monster4/MC_monster1 for 09414
 overlays/group11/09414/ovl_09414_open_1b68.c	func_01B01B68	sahagin_eaten_effect_update	Main frame loop stepping 09414 Sahagin Being Eaten TtRings under Atel flags
 overlays/group11/09414/ovl_09414_open_1cd0.c	func_01B01CD0	mtx_look_at	Builds orthonormal look-at basis from (at - eye) direction and up vector D_01B02C10
+overlays/group11/09415/ovl_09415_open_0cc8.c	func_01B00CC8	sahagin_dive_tidus_splash_init	Logs s1_tidasplash_init and starts Tidus splash PPP part
+overlays/group11/09415/ovl_09415_particle0.c	func_01B00DA0	sahagin_dive_tidus_splash_update	Steps Tidus splash PPP slot paired with s1_tidasplash_close
+overlays/group11/09415/ovl_09415_particle0.c	func_01B00E28	sahagin_dive_tidus_splash_close	Frees Tidus splash PObject and logs s1_tidasplash_close
+overlays/group11/09415/ovl_09415_open_0e68.c	func_01B00E68	sahagin_dive_spawn_bubble	Allocates underwater bubble AnimatedParticle (logs per_overflow on fail)
+overlays/group11/09415/ovl_09415_open_0e68.c	func_01B01090	sahagin_dive_emit_bubbles	Emits 5 underwater bubbles around character idx bone 0x39
+overlays/group11/09415/ovl_09415_open_0e68.c	func_01B01110	sahagin_dive_bubble_draw_init	Logs s1_bubble_draw_init, loads OEF2 shape 4, and initializes 1000-slot bubble pool
+overlays/group11/09415/ovl_09415_open_0e68.c	func_01B01198	sahagin_dive_bubble_draw_update	Applies alpha fade curve and updates/draws underwater bubble pool
+overlays/group11/09415/ovl_09415_open_0e68.c	func_01B01270	sahagin_dive_splash_init	Logs s1_splash_init and starts dive splash PPP part 0
+overlays/group11/09415/ovl_09415_particle1.c	func_01B013F0	sahagin_dive_splash_update	Steps dive splash PPP slot paired with s1_splash_close
+overlays/group11/09415/ovl_09415_particle1.c	func_01B01478	sahagin_dive_splash_close	Frees dive splash PObject and logs s1_splash_close
+overlays/group11/09415/ovl_09415_open_14b8.c	func_01B014B8	sahagin_dive_landsplash_init	Logs s1_landsplash_init and starts landing splash PPP part
+overlays/group11/09415/ovl_09415_particle2.c	func_01B01638	sahagin_dive_landsplash_update	Steps landing splash PPP slot paired with s1_landsplash_close
+overlays/group11/09415/ovl_09415_particle2.c	func_01B016C0	sahagin_dive_landsplash_close	Frees landing splash PObject and logs s1_landsplash_close
+overlays/group11/09415/ovl_09415_open_1700.c	func_01B01700	sahagin_dive_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Tidus and MC_monster1 for 09415
+overlays/group11/09415/ovl_09415_open_1700.c	func_01B018D0	sahagin_dive_effect_close	Logs op_effect_close and returns 1

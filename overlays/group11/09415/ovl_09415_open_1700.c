@@ -29,7 +29,7 @@ extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B01700(void *a0)
+int sahagin_dive_effect_init(void *a0)
 {
     func_01B01CA8(D_01B02958, D_01B00594);
     D_01B0057C = a0;
@@ -67,7 +67,7 @@ int func_01B01700(void *a0)
     return 1;
 }
 
-int func_01B018D0(void)
+int sahagin_dive_effect_close(void)
 {
     func_01B01CA8(D_01B029B0, D_01B00594);
     return 1;

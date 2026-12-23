@@ -53,8 +53,8 @@
       "D_01B028B0": "0x01B028B0",
       "D_01B02910": "0x01B02910",
       "D_01B02940": "0x01B02940",
-      "func_01B00DA0": "0x01B00DA0",
-      "func_01B00E28": "0x01B00E28",
+      "sahagin_dive_tidus_splash_update": "0x01B00DA0",
+      "sahagin_dive_tidus_splash_close": "0x01B00E28",
       "func_01B01CA8": "0x01B01CA8"
     },
     "text_end": "0x01B00E68",
@@ -73,8 +73,8 @@
       "D_01B028B0": "0x01B028B0",
       "D_01B02910": "0x01B02910",
       "D_01B02940": "0x01B02940",
-      "func_01B013F0": "0x01B013F0",
-      "func_01B01478": "0x01B01478",
+      "sahagin_dive_splash_update": "0x01B013F0",
+      "sahagin_dive_splash_close": "0x01B01478",
       "func_01B01CA8": "0x01B01CA8"
     },
     "text_end": "0x01B014B8",
@@ -93,8 +93,8 @@
       "D_01B028B0": "0x01B028B0",
       "D_01B02910": "0x01B02910",
       "D_01B02940": "0x01B02940",
-      "func_01B01638": "0x01B01638",
-      "func_01B016C0": "0x01B016C0",
+      "sahagin_dive_landsplash_update": "0x01B01638",
+      "sahagin_dive_landsplash_close": "0x01B016C0",
       "func_01B01CA8": "0x01B01CA8"
     },
     "text_end": "0x01B01700",
