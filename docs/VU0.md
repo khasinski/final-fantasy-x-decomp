@@ -16,6 +16,7 @@ a C version for other compilers. A port then replaces a few headers instead of e
 | `include/ffx/yi_vu0.h` | yi map code: palette colour conversion, vertex list transforms |
 | `include/ffx/vu0_lib.h` | The bodies of the libvu0 functions (`sceVu0MulMatrix`, `sceVu0Normalize`, ...) |
 | `include/ffx/vu0_dev.h` | Control registers and data memory of the vector units, for `sceDevVu0*`, `sceDevVu1*` and `sceVu0Mem*` |
+| `overlays/vu0_overlay.h`, `chr_vu0.h`, `p1_md_vu0.h` | Battle overlays: vectors, packets and mesh drawers; characters with height fog; the p1 model renderers |
 | `src/game/particle/eiProg/ppp_bmp_vu0.h`, `ppp_refract_vu0.h` | Packet builders of two particle drawers |
 | `src/game/particle/ke_vu0.h` | The ribbon and the haze sprite of `ke_2803C0.c`, and the bodies of the `KeVu0*` functions |
 | `src/game/op/opp_vu0.h`, `opu/opu_vu0.h`, `src/game/abm/abm_vu0.h` | Trails, lights and script animations; script commands; sphere grid |
@@ -51,9 +52,9 @@ A third case has not come up in the random data: a clipped polygon with no corne
   it. The test interpreter assumes these delays; they are not measured on hardware.
 - `$vf0` is (0, 0, 0, 1), so `vaddw.w $vf, $vf0, $vf0w` is 2, not 1.
 
-## Inventory
+## Inventory before the conversion
 
-Statements with real instructions, before the pilot. Statements that only rename a symbol or pin a register are not counted.
+Statements with real instructions at the start of this work. Statements that only rename a symbol or pin a register are not counted.
 
 | Meaning | src/game | overlays |
 |---|---:|---:|
@@ -80,9 +81,6 @@ Statements with real instructions, before the pilot. Statements that only rename
 634 of the 1084 are single instructions. Most of these are pieces of a longer operation that was converted one instruction at a time,
 so the number of helpers needed is much smaller than the number of statements.
 
-Of the 977 statements left in `src/game` after the pilot, 164 are in macros, 46 in inline functions and 767 directly in function
-bodies (862 before). The last group is the remaining work. `overlays/` has 177, 81 and 351 of them.
-
 ### Helpers that do the same thing
 
 They differ only in registers, operand order or clobbers, and share one C version:
@@ -97,9 +95,7 @@ They differ only in registers, operand order or clobbers, and share one C versio
 The wrappers for one instruction (`VU0_OP`, `VU0_CFC2_NI`, `MMI_OP3`, ...) have no C version on purpose: a file that uses them still fails
 to compile for a port, which marks it as not converted. `VU0_LQC2` and `VU0_SQC2` have one, on `vu0_regs`.
 
-## Order for the remaining files
+## Status
 
-`src/game` is done: no function body holds an assembly statement with real instructions. `python3 -P tools/portcheck.py --list` checks this.
-What is left there are whole functions that are handwritten in assembly (`INCLUDE_HASM`).
-
-Next: `overlays/`: mostly the same operations as in `src/game`. Use the shared helpers, starting with the headers that several overlays include.
+`src/game` and `overlays/` are done: every inline statement with real instructions is in a named helper that has a C version.
+`python3 -P tools/portcheck.py --list src/game overlays` checks this. `src/sdk` is not converted, because a port replaces it.

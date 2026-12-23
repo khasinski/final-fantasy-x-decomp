@@ -57,6 +57,12 @@ buffer. A host renderer replaces these packets.
 - `opu_mdc_break` reads a pointer from `a8.w`.
 - `op_oef2_a_set` stores native pointers in tables that came from the disc.
 - VU0 assembly in the model drawers uses fixed offsets into `ModelRenderScratch`.
+- `P1MdSpr`, `P1MdSprTex`, `P1MdSprExt` (`overlays/p1_md_vu0.h`) and `ModelRenderScratch` describe the same scratchpad block. Their
+  layouts differ once pointers have 8 bytes, so the p1 model renderers need one common type.
+- Overlay code that steps through structures by a constant, such as `idx * 0x30`, `<< 8` or `* 0x150`, is wrong if the structure has pointers.
+
+**Overlay addresses.** `ovl_09246_24f8.c` and `ovl_09317_32e0.c` build addresses from `0x01B00000` plus an offset. A host needs symbols.
+All battle overlays load at that address, and many define functions with the same name, so each one needs its own scope.
 
 **Values that lose the upper half.** ATEL variables and registers (`intRegs`) are 32-bit, so a script that saves an address there cuts it.
 `Ch_ModelGet*Ptr` stores 32-bit distances in `OmdH.va` and `OmdH.na`.
@@ -112,3 +118,5 @@ The code keeps this behaviour because it matches the binary. A port can fix it.
 | `opu_v_256` | the factors of vectors 0 and 1 are 0x100000, but the multiplication reads only the low halfword, which is 0 |
 | `SaMovPackDecodedToU8` | packs twice the size of a macroblock; the rest overwrites the first reference block |
 | `task_create_asm` | stops in an endless loop if no slot is free. The C version traps |
+| overlay 09235 | passes the character number `g_RcefMainCaster` to `rcefBindEffDrawOff` and `rcefBindEffDrawOn`, which take a `Chr *` |
+| `MsScaleAboutPoint` | without a centre it uses a left-over VU register; the only caller passes a centre |
