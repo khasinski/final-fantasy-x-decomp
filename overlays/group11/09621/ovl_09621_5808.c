@@ -9,7 +9,7 @@ extern void op_et_tex_load_triger(int);
 extern void MsCameraSetScrDpt(int, float);
 extern signed char MsEffectGetTargetFlag(unsigned char);
 extern int Sg_EnFocus(int);
-extern int Sg_SetFocus(int, int); /* DEBT(TYPE): the function is void; with that type $2 and $3 are swapped after the calls */
+extern void Sg_SetFocus(int, int);
 
 /* Camera of Jecht Shot. */
 void jecht_shot_camera_task(EgoTaskCall *call)
@@ -93,8 +93,8 @@ again:
         w->target.translation[1] = 0.0f;
         w->target.translation[2] = -124.0f;
         Sg_EnFocus(1);
-        Sg_SetFocus(0, 0x5000);
-        Sg_SetFocus(1, 0x1D000);
+        EE_PROTO(int (*)(int, int), Sg_SetFocus)(0, 0x5000);
+        EE_PROTO(int (*)(int, int), Sg_SetFocus)(1, 0x1D000);
         ego_cam_set_roll(&w->camera, 0x600);
         w->timer = 140;
         w->state++;
