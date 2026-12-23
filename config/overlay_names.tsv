@@ -1840,3 +1840,31 @@ overlays/group11/09573/ovl_09573.c	func_01B00D40	boss_death_chr_dissolve_init	Al
 overlays/group11/09573/ovl_09573.c	func_01B00DB0	boss_death_chr_dissolve_sparks	Emits outward sparks for 150 frames while drawing rcefChr, then kicks ground burst particle 2
 overlays/group11/09573/ovl_09573.c	func_01B00E78	boss_death_chr_dissolve_pause	Waits 5 frames drawing rcefChr, clears flag 8 on D_01B0113C, and enters alpha fade-out
 overlays/group11/09573/ovl_09573.c	func_01B00EF0	boss_death_chr_dissolve_fade_out	Fades rcefChr alpha over 130 frames, applies rcefSetDamage(caster, 10), hides caster, deletes rcefChr, and restores color mode
+overlays/group11/09238/ovl_09238.c	func_01B00490	gastric_juice_seq_wait_cue_idle	Resets rcefChr handle/counter D_01B00C78/C7C and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09238/ovl_09238.c	func_01B004D8	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09238/ovl_09238.c	func_01B00520	gastric_juice_seq_windup_delay	Sets caster motion 98 and waits 43 frames before firing projectile
+overlays/group11/09238/ovl_09238.c	func_01B00568	gastric_juice_seq_fire_bolt	Plays SE 0/1, spawns muzzle and bolt projectile tasks, and waits 10 frames
+overlays/group11/09238/ovl_09238.c	func_01B005E0	gastric_juice_seq_spawn_impact	Spawns target impact burst particle 0 task and waits 2 frames
+overlays/group11/09238/ovl_09238.c	func_01B00630	gastric_juice_seq_damage_wait_motion	Applies rcefSetDamage(targets[0], 0) and waits for caster motion 98 via rcefTaskWaitMotionSeq
+overlays/group11/09238/ovl_09238.c	func_01B006A0	rcef_seq_reset_caster_wait_only	Calls rcefResetCasterMotion() and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09238/ovl_09238.c	func_01B006E0	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09238/ovl_09238.c	func_01B006F0	gastric_juice_muzzle_par_task	Attaches muzzle particle 1 to caster bone 140 at (-1.9,0,0), rotZ=90, scale 0.2f
+overlays/group11/09238/ovl_09238.c	func_01B007B0	gastric_juice_bolt_par_task	Fires tapered/fading projectile particle 2 from caster bone 140 to targets[0] opt 6 over 10 frames
+overlays/group11/09238/ovl_09238.c	func_01B009C8	gastric_juice_impact_par_task	Plays SE 2 and attaches impact particle 0 to targets[0] opt 6 at scale 0.2f
+overlays/group11/09238/ovl_09238.c	func_01B00A68	gastric_juice_chr_overlay_init	Allocates rcefChr overlay handle for targets[0] and enters 60-frame draw loop
+overlays/group11/09238/ovl_09238.c	func_01B00AB8	gastric_juice_chr_overlay_draw	Draws rcefChr overlay for 60 frames then deletes handle and finishes task
+overlays/group11/09239/ovl_09239.c	func_01B004D0	full_auto_seq_init_targets_wait_cue	Assigns 7 randomized shot destinations (targets opt 6 plus jittered ground points) and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09239/ovl_09239.c	func_01B006F8	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09239/ovl_09239.c	func_01B00740	full_auto_seq_start_salvo_wave	Spawns delayed SE 0 task, sets caster firing motion 114, and begins 7-shot salvo
+overlays/group11/09239/ovl_09239.c	func_01B00798	full_auto_seq_shot_delay	Waits per-shot delay D_01B00478[shot_idx] before firing next shot
+overlays/group11/09239/ovl_09239.c	func_01B007E8	full_auto_seq_fire_shot	Spawns muzzle flash and tracer bolt projectile tasks for current shot index
+overlays/group11/09239/ovl_09239.c	func_01B00848	full_auto_seq_next_shot_or_wave	Loops 7 shots per wave across 2 waves, waiting for caster motion between waves and on completion
+overlays/group11/09239/ovl_09239.c	func_01B00908	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09239/ovl_09239.c	func_01B00938	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09239/ovl_09239.c	func_01B00948	full_auto_muzzle_par_task	Attaches muzzle particle 0 to caster bone D_01B00458[shot_idx] at (-1.9,0,0), rotZ=90, scale 0.1f
+overlays/group11/09239/ovl_09239.c	func_01B00A20	full_auto_bolt_par_task	Fires tracer projectile particle 3 from caster bone to D_01B01070[shot_idx] over 10 frames
+overlays/group11/09239/ovl_09239.c	func_01B00C80	full_auto_spawn_impact_and_finish	Spawns impact task carrying shot/wave indices and marks projectile task done
+overlays/group11/09239/ovl_09239.c	func_01B00D00	full_auto_impact_par_task	Kicks hit/miss impact particle at D_01B01070[idx]; if target hit (st==1), delays 2 frames to apply damage
+overlays/group11/09239/ovl_09239.c	func_01B00E00	full_auto_impact_apply_damage	Plays SE 1, applies rcefSetDamage(target, wave==0 ? 8 : 0), and waits for impact particle end
+overlays/group11/09239/ovl_09239.c	func_01B00EB0	full_auto_se0_delay_32f	Waits 32 frames before playing salvo SE 0
+overlays/group11/09239/ovl_09239.c	func_01B00EE8	rcef_seq_play_se0_finish	Plays SE 0 via rcefPlaySe(0) and marks task done
