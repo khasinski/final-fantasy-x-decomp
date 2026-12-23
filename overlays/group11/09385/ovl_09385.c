@@ -9,6 +9,8 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
+void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src);
+
 typedef struct V3 { float x, y, z; } V3;
 extern T6_PrOps D_01B00040[];
 extern int D_01B0063C;

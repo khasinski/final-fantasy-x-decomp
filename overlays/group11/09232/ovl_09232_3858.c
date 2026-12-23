@@ -16,7 +16,6 @@ extern u8 D_01B03C10[];
 extern void func_01B02D18(void *, void *, void *);
 extern void func_01B03658(void);
 extern void func_01B03788(void *, int);
-extern void op_spline_draw_path3(void *, void *, int, void *, void *);
 
 void func_01B03858(float *a0, Vec4_09232_3858 *pts, int count)
 {

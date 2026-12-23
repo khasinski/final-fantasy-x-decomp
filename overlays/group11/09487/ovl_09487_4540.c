@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B00658;
+extern struct Chr *D_01B00658;
 extern u8 D_01B00720;
 extern float D_01B00760;
 extern float D_01B00A30[4];
@@ -9,7 +9,7 @@ extern float D_01B00A40[4];
 extern int D_01B00AC8;
 extern u8 D_01B03408;
 
-extern void effect_sys_motion_seq_init(void *, void *, int);
+extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 struct Chr;
 
 #define SHARED_FN func_01B04540

@@ -32,7 +32,6 @@ extern void *g_ovl_ptr_5ae4;
 
 extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
-extern void sceVu0RotMatrix(float *, float *, float *);
 
 extern void fn_ovl_0ed0(P8Task *);
 extern void fn_ovl_0fb0(P8Task *);

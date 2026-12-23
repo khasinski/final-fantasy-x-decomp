@@ -1,3 +1,4 @@
+#include "ovl_resident.h"
 #include "ffx/model_work.h"
 #include "common.h"
 
@@ -23,7 +24,6 @@ typedef struct {
 } Arg49A8;
 
 struct Chr;
-extern s32 op_mdc_size_get(void *chr, u32 mode, u32 flag);
 
 void ovl_09470_48e0(Arg48E0 *s0)
 {

@@ -4,6 +4,8 @@
 #include "vector_ops.h"
 #include "p7_overlay.h"
 
+void sceVu0CopyVector(void *dst, void *src);
+
 typedef struct {
     u8 pad00[0x18];
     u32 state;

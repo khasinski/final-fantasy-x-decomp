@@ -18,7 +18,6 @@ extern void sceVu0InterVector(float *, float *, float *, float);
 extern int MsSetChrVisible(int, int);
 struct Chr;
 extern s8 Ch_SetShadowMode(struct Chr *chr, int v);
-extern void Ch_SetOrgMatrix(struct Chr *, float (*)[4]);
 
 int ovl_09227_09a8(void)
 {

@@ -24,7 +24,6 @@ extern u8 *D_01B056F0;
 
 extern void *Sg_PacketGetPtr(void);
 extern void Ch_SetSysMotion(void *, int, int);
-extern void Ch_TextureLoadClut(void *, int);
 extern void Ch_SetMotionSpeed(void *, int);
 extern void Ch_MotionSetNextHokan(void *, int);
 extern void Ch_ModelSetHide(void *, int, int);

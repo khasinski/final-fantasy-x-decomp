@@ -45,7 +45,7 @@ extern void rcefSetChrBaseMatrix(int chr_id, void *m, void *a2);
 extern void rcefResetChrBaseMatrix(int chr_id);
 extern void rcefCalcChrElemRotBaseMatrix(int chr_id, int a1, float *m, float *rot);
 extern void rcefGetChrFrontVec(int chr_id, float *out);
-extern void op_rt_m_yxz(void *out, void *m, float *rot, float *pos);
+extern void op_rt_m_yxz(void *out, void *m, void *rot, void *pos);
 
 void func_01B00DC0(W3Task *t);
 void func_01B01118(W3Task *t);

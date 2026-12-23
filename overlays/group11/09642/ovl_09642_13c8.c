@@ -14,7 +14,7 @@ extern void effect_camera_free(void);
 
 void func_01B013C8(void)
 {
-    int p;
+    struct Chr *p;
 
     Ch_Dispose(effect_target_get_handle(1));
     effect_chr_dispose_with_mgrp(0x3013);

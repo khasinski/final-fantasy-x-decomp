@@ -95,7 +95,7 @@ void opus_rt_m_chara(P1Th *th, int chr, float scale, float *pos, float *rot, int
 void op_unit_m(void *m);
 void op_unit_m_scale2(void *m, void *scale);
 void op_trans_m(void *dst, void *src, void *rot);
-void op_mul_m(void *dst, void *a, void *b);   /* matrix multiply */
+void op_mul_m(void *dst, const void *a, const void *b);   /* matrix multiply */
 int Ch_TextureSetImageBase(P1Chr *chr, int v, int w);
 int Ch_TextureSetClutBase(P1Chr *chr, int v, int w);
 void Ch_TextureLoadImage(P1Chr *chr, int v);

@@ -162,7 +162,7 @@ void FlushCache(int a);
 int func_002DA610(int a, int b);
 void *op_malloc(void *heap, int size);
 P4Prm *opus_no_get(void *list, P4Prm *prm, s16 id);
-void op_unit_m(void *m);
+void op_unit_m(float *m);
 void op_unit_m_scale2(void *m, float *scale);
 void op_rt_m_zxy(void *dst, void *m, s32 *angles, Vec4 *position);
 void op_apply_m_w1(float *dst, void *m, float *v);

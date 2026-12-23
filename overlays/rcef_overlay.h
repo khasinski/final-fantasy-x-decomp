@@ -52,7 +52,7 @@ float rcefGetChrEyeHeight(int a);   /* (optpos0.y - optpos2.y) * 9.0f */
 float rcefGetChrWidth(int chr_id);  /* Ch_GetThickness(handle) * 9.0f */
 float Ch_GetThickness(Chr *chr);
 int func_002EFD78(void);          /* rng */
-void sceVu0ApplyMatrix(float out[4], const float m[16], const float v[4]);
+void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src);
 void sceVu0ScaleVectorXYZ(float out[4], const float v[4], float scale);
 void MsDamageSetMotion(int chr_id, int a1, int a2);
 void rcefObjAnimeStart(RcefMainCtx *ctx, RcefObj *o, int idx);

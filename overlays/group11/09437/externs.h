@@ -12,7 +12,7 @@ extern int D_01B0A5FC;
 extern unsigned char D_01B12470[];
 extern int MsEffectChrGetLoveLoveMax(void);
 extern void FlushCache(int);
-extern int effect_target_get_weapon_handle(int, int);
+extern struct Chr *effect_target_get_weapon_handle(int, int);
 extern int effect_target_is_flying(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);

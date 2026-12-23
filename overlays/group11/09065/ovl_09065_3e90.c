@@ -12,7 +12,6 @@ typedef struct {
 
 extern void *func_01B04048(const P2Wave *, const P2Ring *, const P2Texture *, P2Mesh *, const Vec4 *, const Vec4 *, const Vec4 *);
 extern void op_m_copy(void *dst, void *src);
-extern void op_mul_m(void *dst, void *a, void *b);
 
 void opus_ring_wave_draw(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const P2Texture *texture, const s16 *lights,
                    Vec4 *a5, Vec4 *a6, Vec4 *a7)

@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+extern void _pppAllFreePObject(void *);
 #include "externs.h"
 typedef struct {
     u8 raw[0x80];
@@ -14,10 +15,6 @@ extern s32 D_01B01004;
 extern float D_01B01010[4];
 extern struct Chr *D_01B011F4;
 
-extern void *Ch_Allocate(s32);
-extern void Ch_SetMotionType(void *, s32);
-extern void Ch_SetFieldMode(void *, s32);
-extern void Ch_SetGravMode(void *, s32);
 extern void effect_sys_motion_seq_init(void *, void *, void *);
 
 s32 func_01B02688(Slot2688 *a0) {

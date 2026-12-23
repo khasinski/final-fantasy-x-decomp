@@ -4,7 +4,6 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern int Ch_SetHideEffect(s32, s32);
 extern void func_01B02A60(void);
 extern void *effect_target_get_handle(s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);

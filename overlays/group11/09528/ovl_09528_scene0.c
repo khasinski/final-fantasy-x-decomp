@@ -47,7 +47,6 @@ extern float D_01B00700[4];
 extern char D_01B01390[], D_01B013A8[], D_01B013B8[], D_01B013D0[], D_01B013E8[], D_01B01418[], D_01B01428[], D_01B01438[];
 void Sg_PLightAllocate(int);
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
-void Ch_ElemGetPos(void *, int, void *, void *);
 int Sg_FilterAdd(int,int,int,int);
 
 int func_01B00718(void)

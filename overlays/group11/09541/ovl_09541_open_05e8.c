@@ -16,7 +16,6 @@ extern char D_01B022E8[];
 extern void func_01B010B8(const char *, int);
 extern void func_01B01438(float *, int, int);
 extern void func_01B01FA0(float *, float);
-extern int Ch_SetCalcNorm(void *, int);
 extern void Sg_PLightAllocate(int);
 extern void Sg_PLightDefine(int, int, int, int, int, float, float, float, float);
 

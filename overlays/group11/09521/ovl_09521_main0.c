@@ -56,7 +56,6 @@ extern char D_01B1B048[];
 SpawnParticle_09521 *func_01B1AA88(void *, void *);
 int func_01B1A348(char *, ...);
 struct Chr;
-void Ch_ElemGetPos(struct Chr *chr, int bone, struct SceneVector_09521_main0 *in, struct SceneVector_09521_main0 *out);
 
 int func_01B187B8(void)
 {

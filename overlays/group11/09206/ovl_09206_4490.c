@@ -3,13 +3,13 @@
 #include "ovl_resident.h"
 extern MeshEffect09206 *D_01B0C888;
 
-extern s32 effect_target_get_handle(s32);
+extern struct Chr *effect_target_get_handle(s32);
 extern void effect_task_free(P8Task *);
 
 void func_01B04490(void)
 {
     MeshEffect09206 *s0 = D_01B0C888;
-    s32 h;
+    struct Chr *h;
 
     if (s0->drawTask != 0) {
         effect_task_free(s0->drawTask);

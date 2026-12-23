@@ -26,7 +26,6 @@ extern char D_01B1B0C0[];
 void func_01B187C0(void *, void *, float *);
 int func_01B1A348(char *, ...);
 struct Chr;
-void Ch_ElemGetPos(struct Chr *chr, int bone, struct SceneVector_09521_main1 *in, struct SceneVector_09521_main1 *out);
 
 int func_01B197F8(void)
 {

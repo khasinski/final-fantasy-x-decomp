@@ -40,14 +40,12 @@ extern u8 D_01D07390;
 extern u8 D_01D87790;
 
 extern void yiGetBackColor(void *);
-extern void yiSetBackColor(void *);
 extern int MsEffectCameraGet(int, int, int);
 struct PppMngFull;
 extern void _pppAllFreePObject(struct PppMngFull *);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern void pppCreateHeap(void *, void *, int);
-extern void pppGetRotMatrixY(void *, int);
 
 extern void func_01B00A90(void *, int, float, float, float, float, float, float, float, float, float);
 extern void func_01B01B08(void);

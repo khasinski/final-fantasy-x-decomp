@@ -12,7 +12,6 @@ extern Slot80 D_01B00930[];
 extern float D_01B00AC0[4];
 extern s32 D_01B00B84;
 
-extern void Ch_ElemGetPos(void *, s32, void *, void *);
 extern void Sg_FilterAdd(s32, s32, s32, s32);
 
 s32 func_01B02210(Slot80 *s1) {

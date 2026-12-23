@@ -62,10 +62,8 @@ extern u8 D_01B150A0[];
 extern void *D_01B150CC;
 
 struct Chr;
-extern void *Ch_Allocate(s32 id);
 extern s8 Ch_SetShadowMode(struct Chr *chr, int v);
 extern void Ch_ResetMotion(void *);
-extern int Ch_SetHideEffect(void *, s32);
 extern void Ch_SetOrgMatrix(struct Chr *, float *);
 extern void Ch_SetSysMotion(void *, s32, s32);
 extern void Ch_MotionSetHokan(void *, s32);

@@ -34,9 +34,6 @@ extern void effect_color_flash_start(void *a0, s32 a1);
 extern void effect_screen_fade_gray_start(void *a0, s32 a1, s32 a2, float f12, float f13);
 
 extern void *effect_target_get_handle(s32 a0);
-extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
-extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
-extern void Ch_TextureLoadClut(void *a0, s32 a1);
 extern void func_01B04F78(void);
 extern void mtx_rot_zxy(float (*)[4], float *);
 extern void effect_get_light_color_mtx(void *);

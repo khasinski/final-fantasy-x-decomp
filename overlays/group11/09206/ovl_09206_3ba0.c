@@ -5,7 +5,7 @@
 extern u8 D_01B0C808[];
 extern u8 D_01B0C828[];
 
-extern s32 effect_target_get_weapon_handle(s32, s32);
+extern struct Chr *effect_target_get_weapon_handle(s32, s32);
 extern void effect_target_set_effect_level(s32, s32);
 extern void effect_target_set_visible(s32, s32);
 extern void effect_set_opponents_visible(s32);
@@ -16,7 +16,7 @@ extern void effect_camera_free(void);
 
 void func_01B03BA0(void)
 {
-    s32 v;
+    struct Chr *v;
 
     Ch_Dispose(effect_target_get_handle(1));
     Ch_Dispose(effect_target_get_handle(2));

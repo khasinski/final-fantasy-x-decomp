@@ -92,7 +92,6 @@ typedef struct {
 extern Obj1258 D_01B01258;
 extern Work9555_09555_1d08 *D_01B0ABE8;
 
-extern void yiSetBackColor(void *);
 
 extern void *effect_target_get_handle(s32);
 extern void *effect_target_get_weapon_handle(s32, s32);

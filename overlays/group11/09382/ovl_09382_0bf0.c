@@ -30,7 +30,6 @@ extern float g_ovl_floor_y;
 extern unsigned char g_ovl_mgr[];
 extern OvlObj_09382_0bf0 g_ovl_objs[];
 
-extern void sceVu0RotMatrix(float *, float *, OvlVec3_09382_0bf0 *);
 extern void sceVu0CopyVectorXYZ(float *, OvlVec3_09382_0bf0 *);
 extern OvlObj_09382_0bf0 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, OvlObj_09382_0bf0 *, int, int, int, void *, float);

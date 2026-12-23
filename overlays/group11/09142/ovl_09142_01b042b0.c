@@ -18,7 +18,6 @@ extern u8 D_01B047F0[];
 extern void effect_debug_pad_transform_ctrl(void *, void *, void *);
 extern void func_01B04028(void);
 extern void effect_debug_print_vec4_array(void *, int);
-extern void op_spline_draw_path3(u8 *spl, void *a, int n, void *mtx, u8 *pkt);
 
 void effect_debug_spline_editor(float *a0, Vec4_09142_01b042b0 *pts, int count)
 {

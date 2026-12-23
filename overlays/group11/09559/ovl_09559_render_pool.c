@@ -2,6 +2,7 @@
 #include "shape_draw.h"
 
 #include "ovl_resident.h"
+extern void *op_shape_draw(void *, ShapeDraw *);
 typedef struct Sprite Sprite;
 typedef struct {
     s16 offset;
@@ -30,7 +31,6 @@ extern int g_pppUpdatePaused;
 extern void *g_pppPacketPtr;
 extern void pppGetRotMatrixZ(void *, u32);
 extern void mtx_scale_3x3(void *, void *, float);
-extern void *op_shape_draw(void *, void *);
 
 void scene_sprite_pool_draw(void)
 {

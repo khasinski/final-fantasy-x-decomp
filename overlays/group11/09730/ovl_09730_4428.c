@@ -1,7 +1,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B00658;
+extern void _pppAllFreePObject(void *);
+extern struct Chr *D_01B00658;
 extern u8 D_01B00708;
 extern float D_01B00748;
 extern u8 D_01B007B8;
@@ -15,7 +16,7 @@ extern u8 D_01B05B80;
 extern void *g_PppCurrentHeapMgr;
 
 extern void func_01B04D30(void *, float);
-extern void effect_sys_motion_seq_init(void *, void *, int);
+extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 extern void effect_sys_motion_seq_update(void *);
 struct Chr;
 

@@ -19,9 +19,6 @@ extern void mtx_rot_zxy(float (*m)[4], void *a1);
 extern void effect_copy_screen_camera_mtx(float (*m1)[4], float (*m2)[4]);
 extern void effect_get_light_color_mtx(float (*m)[4]);
 extern void effect_get_light_dir_mtx(float (*m)[4]);
-extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
-extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
-extern void Ch_TextureLoadClut(void *a0, s32 a1);
 
 void blitz_weapon_draw_mdc_underwater(void *a0, float *a1, s32 a2)
 {

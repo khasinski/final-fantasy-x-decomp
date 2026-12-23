@@ -6,7 +6,6 @@
 extern ParticleScene9351 *D_01B0E828;
 extern struct YiMesh1854D8 *D_01B0E82C;
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern void sceVu0RotMatrix(float *, float *, float *);
 
 void ovl_09351_01b01c18(void)
 {

@@ -1,3 +1,4 @@
+#include "ovl_resident.h"
 #include "common.h"
 
 #include "../../types/Ovl09474Work_31e8.h"

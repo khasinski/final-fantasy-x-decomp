@@ -1,5 +1,6 @@
 #include "common.h"
 
+#include "ovl_resident.h"
 #include "../../types/Elem3900.h"
 
 extern int D_01B00A78;

@@ -73,8 +73,8 @@ extern float bezier_eval_quad(float, float, float, float);
 extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_root_light_mtx(int, void *);
 extern void effect_get_light_color_mtx(void *);
-extern int effect_target_get_handle(int);
-extern void func_01B01848(int, void *, void *, void *, void *, void *, int);
+extern struct Chr *effect_target_get_handle(int);
+extern void func_01B01848(struct Chr *, void *, void *, void *, void *, void *, int);
 extern void effect_task_free(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -165,7 +165,7 @@ void func_01B03030(P8Task *a0)
     float m2[4][4];
     Obj9397_D *s4 = D_01B09E00;
     int s3;
-    int s0;
+    struct Chr *s0;
 
     s3 = func_01B02EF0();
     effect_target_get_root_mtx(-1, m0);

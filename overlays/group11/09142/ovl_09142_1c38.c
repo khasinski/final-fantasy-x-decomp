@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern s32 D_01B00658;
+extern struct Chr *D_01B00658;
 extern const s32 D_01B00AB4;
 extern s32 D_01B00BA4;
 extern float D_01B00AD0[4];
@@ -11,17 +11,14 @@ extern u8 D_01B007B0[];
 extern u8 D_01B007F0[];
 
 struct Chr;
-extern void Ch_SetMotionType(s32, s32);
-extern void Ch_SetFieldMode(s32, s32);
-extern void Ch_SetGravMode(s32, s32);
-extern void effect_sys_motion_seq_init(void *, void *, s32);
+extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 
 s32 func_01B01C38(void)
 {
     D_01B00BA4 = 0;
     if (D_01B00658 == 0) {
         ChN_ReadSystemMGRP(0x3015, 1);
-        D_01B00658 = (int)Ch_Allocate(0x3015);
+        D_01B00658 = Ch_Allocate(0x3015);
         Ch_SetMotionType(D_01B00658, 1);
         Ch_SetFieldMode(D_01B00658, 1);
         Ch_SetGravMode(D_01B00658, 0);

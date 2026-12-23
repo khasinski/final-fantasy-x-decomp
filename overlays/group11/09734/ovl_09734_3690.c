@@ -10,7 +10,6 @@ extern u8 D_01B03A00[];
 void fn_01b02bc8(void *, s32, s32);
 void fn_01b035d8(void *, s32);
 void fn_01b034a8(void);
-void op_spline_draw_path3(void *, void *, s32, void *, void *);
 
 void ovl_09734_3690(float *s5, u_long128 *s3, s32 s2) {
     float mat[4][4] __attribute__((aligned(16)));

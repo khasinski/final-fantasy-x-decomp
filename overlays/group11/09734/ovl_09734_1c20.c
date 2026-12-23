@@ -10,14 +10,10 @@ extern u8 D_01B00A70[];
 extern s32 D_01B00AA4;
 extern u8 D_01B00BB8[];
 
-extern void Ch_SetMotionType(void *, s32);
-extern void Ch_SetFieldMode(void *, s32);
-extern void Ch_SetGravMode(void *, s32);
 extern void func_01B03808(void *, void *, void *);
 extern void func_01B011D8(void *);
 extern void func_01B03858(void *);
 extern void func_01B035D0(void *, float);
-extern void *Ch_Allocate(int);
 
 s32 func_01B01C20(void) {
     D_01B00AA4 = 0;

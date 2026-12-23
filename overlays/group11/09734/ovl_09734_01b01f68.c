@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B006A8;
+extern struct Chr *D_01B006A8;
 
 int func_01B01F68(void)
 {

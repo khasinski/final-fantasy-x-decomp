@@ -14,7 +14,6 @@ extern float g_pppChrScale[4];
 extern s32 g_pppUpdatePaused;
 extern u8 *g_pppPacketPtr;
 
-extern void sceVu0RotMatrix(float *, float *, float *);
 extern void sceVu0CopyVectorXYZ(float *, float *);
 extern void effect_copy_screen_camera_mtx(float *, float *);
 extern void effect_sound_seq_update_gated(P8SoundSequence *);

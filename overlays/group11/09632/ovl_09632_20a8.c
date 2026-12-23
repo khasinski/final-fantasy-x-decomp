@@ -43,10 +43,6 @@ typedef struct {
 
 extern Ovl09632State_20a8 *D_01B096A0;
 
-extern s32 Ch_TextureSetImageBase(void *, int, int);
-extern s32 Ch_TextureSetClutBase(void *, int, int);
-extern void Ch_TextureLoadClut(void *, int);
-extern void yiSetBackColor(void *);
 
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);

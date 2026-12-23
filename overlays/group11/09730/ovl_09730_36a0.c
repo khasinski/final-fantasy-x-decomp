@@ -1,13 +1,12 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B00658;
+extern struct Chr *D_01B00658;
 extern float D_01B0074C;
 extern float D_01B00750;
 extern int D_01B00768;
 extern float D_01B00A00[4];
 
-extern int Ch_SetCalcNorm(int, int);
 struct Chr;
 extern float Ch_GetThicknessBtl(struct Chr *chr);
 

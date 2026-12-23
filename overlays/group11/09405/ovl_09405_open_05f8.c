@@ -3,6 +3,9 @@
  */
 #include "rcef_overlay.h"
 
+int MsGetColorStatus(int id);
+int MsGetDamageStatus(int effect, int id, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *);
+
 extern int D_01B01CD0;
 extern int D_01B01D14;
 extern int D_01B01D18;

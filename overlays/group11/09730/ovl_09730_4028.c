@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ffx/chr_shade.h"
+#include "ovl_resident.h"
 
 extern void *D_01B00658;
 extern float D_01B00754;

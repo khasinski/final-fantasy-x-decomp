@@ -3,7 +3,7 @@ int SHARED_FN(void)
 {
     SHARED_S1 = 0;
     if (D_01B00658 == 0) {
-        D_01B00658 = (int)Ch_Allocate(0x3015);
+        D_01B00658 = Ch_Allocate(0x3015);
         ChN_ReadSystemMGRP(0x3015, 1);
         Ch_SetMotionType(D_01B00658, 1);
         Ch_SetFieldMode(D_01B00658, 1);

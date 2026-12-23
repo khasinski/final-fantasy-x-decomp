@@ -5,6 +5,8 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
+void rcefSetVibrate(int, int);
+
 extern int D_01B00450[];
 extern u8 D_01B00458[0x38];
 extern int D_01B011B0;

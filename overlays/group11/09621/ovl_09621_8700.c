@@ -78,7 +78,6 @@ extern void func_01B0DE08(void *);
 extern void func_01B0D5A0(void *);
 extern void func_01B11C78(void *);
 extern void func_01B0B280(void *);
-extern void *Ch_Allocate(int);
 
 void func_01B08700(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
     Vec4 v0;

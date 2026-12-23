@@ -18,6 +18,7 @@ extern Curve D_01B0F590[32];
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern void op_spline_xyz(void *, void *, void *, int, float);
 extern int func_002EC198(double, double);
+extern void *op_shape_draw(void *, ShapeDraw *);
 
 #define DRAW_POINT(limit)                                                                          \
     {                                                                                              \

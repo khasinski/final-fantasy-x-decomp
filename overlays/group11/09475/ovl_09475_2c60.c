@@ -3,9 +3,6 @@
 #include "ovl_resident.h"
 extern void effect_target_get_root_mtx(s32, float (*)[4]);
 extern void *effect_target_get_handle(s32);
-extern s32 Ch_TextureSetImageBase(void *, s32, s32);
-extern s32 Ch_TextureSetClutBase(void *, s32, s32);
-extern void Ch_TextureLoadClut(void *, s32);
 extern void func_01B01938(float *, float *, float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 

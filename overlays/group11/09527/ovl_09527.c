@@ -6,6 +6,8 @@
 #include "oef_overlay.h"
 #include "vu0_overlay.h"
 
+int func_002EF240(const char *format, ...); /* printf */
+
 /* DEBT(REG): keep the double constant in a1 for the following conversion.
  * DEBT(FAKE): reproduce the assembler load macro with an explicit $at pair. */
 #define DK(sym) ({ double _k; \

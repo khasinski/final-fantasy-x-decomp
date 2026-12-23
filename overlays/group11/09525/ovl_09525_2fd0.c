@@ -1,6 +1,8 @@
 #include "oef_overlay.h"
 #include "externs.h"
 
+void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src);
+
 typedef unsigned long u64;
 
 typedef struct Part30_09525 {

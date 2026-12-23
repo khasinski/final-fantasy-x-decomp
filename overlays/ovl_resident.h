@@ -142,4 +142,32 @@ extern void op_oef2_tex_clut_ovl_trans(int);
 extern void op_oef2_tex_clut_ovl_clear(int);
 extern int DIntr(void);
 extern void EIntr(void);
+
+/* Resident functions that overlays call and no other shared header declares */
+struct Vec4;
+extern struct Chr *Ch_Allocate(int);
+extern void Ch_ElemGetPos(struct Chr *, int, struct Vec4 *, struct Vec4 *);
+extern int Ch_SetCalcNorm(struct Chr *, int);
+extern void Ch_SetFieldMode(struct Chr *, int);
+extern void Ch_SetGravMode(struct Chr *, int);
+extern int Ch_SetHideEffect(struct Chr *, int);
+extern void Ch_SetMotionType(struct Chr *, int);
+extern void Ch_SetOrgMatrix(struct Chr *, float *);
+extern void Ch_TextureLoadClut(struct Chr *, int);
+extern int Ch_TextureSetClutBase(struct Chr *, int, int);
+extern int Ch_TextureSetImageBase(struct Chr *, int, int);
+extern void FlushCache(int);
+extern void MsEffectEndMotion(int, int);
+extern int MsGetColorStatus(int);
+extern void Sg_PLightAllocate(int);
+extern int func_002EF240(const char *, ...); /* printf */
+extern void op_mul_m(void *, const void *, const void *);
+extern void op_spline_draw_path3(float *, float *, int, void *, unsigned char *);
+extern void pppGetRotMatrixY(void *, unsigned int);
+extern int rcefGetChrElemNo(int, int);
+extern void rcefSetVibrate(int, int);
+extern void sceVu0RotMatrix(void *, void *, float *);
+extern void yiSetBackColor(const int *);
+extern void yiSetColorOffset(int *);
+extern void yiSetColorScale(void *);
 #endif /* OVL_RESIDENT_H */

@@ -42,7 +42,6 @@ extern u8 g_ovl_mgr[];
 extern OvlCtx_09290_0d48 g_ovl_6110;
 extern OvlCtx_09290_0d48 g_ovl_6240;
 
-extern void sceVu0RotMatrix(float *, float *, float *);
 extern void sceVu0CopyVectorXYZ(float *, float *);
 extern void sceVu0InterVectorXYZ(float *, float *, float *, float);
 

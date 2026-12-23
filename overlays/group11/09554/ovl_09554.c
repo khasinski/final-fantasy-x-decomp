@@ -5,6 +5,8 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
 
+extern int rcefGetChrElemNo(int, int);
+
 extern int D_01B005B8[];
 extern u8 D_01B005C0[0x38];
 extern int D_01B01420;

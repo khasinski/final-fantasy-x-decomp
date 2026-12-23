@@ -3,6 +3,7 @@
 #include "vu0_overlay.h"
 
 #include "ovl_resident.h"
+extern void *op_shape_draw(void *, void *);
 typedef unsigned long u_long64;
 
 typedef struct S0fb8SubA8 {
@@ -48,7 +49,7 @@ typedef struct S0fb8Obj {
     u32 u04;
     u_long64 u08;
     u8 *p10;
-    u32 p14;
+    void *p14;
     u32 u18;
     u8 *p1C;
     u8 pad20[0x20];
@@ -67,7 +68,7 @@ typedef struct S0fb8Ctx {
     u8 pad24[4];
     float (*p28)[4];
     u8 pad2C[0x28];
-    u32 p54;
+    void *p54;
     u8 pad58[8];
     void *p60[1];
 } S0fb8Ctx;
@@ -141,7 +142,7 @@ void opus_draw_spline_shapes(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
         S0fb8Obj *a0_tmp;
         S0fb8Node *a1_tmp;
         u32 uc8;
-        u32 p54;
+        void *p54;
         res_data = (u8 *)res + res->h10;
         obj_arg->h02 = 128;
         m40 = obj_arg->mat40;

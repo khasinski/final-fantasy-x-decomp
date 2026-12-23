@@ -14,7 +14,6 @@ typedef union {
 extern Qword *g_pkt_cur;
 extern float g_rot_vec[4];
 
-extern void sceVu0RotMatrix(float *dst, float *src, float *rot);
 extern u32 func_002ECF38(float z);
 extern void op_packet_add_ot_model(void *pkt, s32 qwc, u32 z, s32 flag);
 
