@@ -1909,23 +1909,23 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
     register OmdPrimH *prim __asm__("$24"); /* DEBT(REG): retain the advancing primitive cursor through the VU draw loop in $24. */
     u8 *rawVtxBuf;
     register u32 tmp15 __asm__("$15"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register s32 tmp2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    s32 index; /* table offset, later the scratch stack index */
     int spIdx;
 
     __asm__(""); /* DEBT(ORDER): keep prologue saves before body */
 
     spIdx = g_OpScratchStackIdx;
     {
+        u8 **stack = g_OpScratchStack.cursor;
         u8 *nextSpr;
-        r2_6_1 = g_OpScratchStack.cursor;
-        spr = ((u8 **)r2_6_1)[spIdx];
+        spr = stack[spIdx];
         spIdx++;
         g_OpScratchStackIdx = spIdx;
         spr2 = spr;
         nextSpr = spr + 0x1800;
         reqBuf = &MODEL_RENDER(spr)->state.request;
         __asm__("" : "+r"(reqBuf) : "r"(spr2), "r"(nextSpr)); /* DEBT(ORDER): move $s4, addiu $v1 before addiu $s6 */
-        ((u8 **)r2_6_1)[spIdx] = nextSpr;
+        stack[spIdx] = nextSpr;
     }
 
     {
@@ -1945,8 +1945,8 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
         u8 *vs = (void *)reqBuf->geometry.tables.points;
         vertSrc = vs;
         if (vs == 0) {
-            tmp2 = omd->va;
-            vertSrc = (u8 *)omd + tmp2;
+            index = omd->va;
+            vertSrc = (u8 *)omd + index;
         }
     }
     {
@@ -2240,10 +2240,8 @@ next_prim:
     g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
     OP_MD_WAIT_GIF_DMA();
     __asm__("" : : "r"(keepS7));
-    {
-        s32 idx = g_OpScratchStackIdx;
-        g_OpScratchStackIdx = idx - 1;
-    }
+    index = g_OpScratchStackIdx;
+    g_OpScratchStackIdx = index - 1;
     return MODEL_RENDER(spr)->state.request.packet;
 }
 
@@ -2259,6 +2257,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
     OpMdDrawReq *reqBuf;
     u8 *normBuf;
     s32 count;
+    s32 index; /* table offset, later the vertex count */
     OmdPrimH *prim;
     int spIdx;
 
@@ -2288,21 +2287,36 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
     MMI_SQ_ZERO(0x1E0, spr2);
     {
         uptr pkt = (uptr)reqBuf->packet + 0x3F;
-        void *points = reqBuf->geometry.tables.points;
+        void *table = reqBuf->geometry.tables.points;
+        void *points;
+        void *normals;
         reqBuf->packet = (u8 *)(pkt & (EE_ADDRESS_MASK & ~(uptr)0x3F));
-        OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, points);
+        if (table == 0) {
+            index = omd->va;
+            points = (u8 *)omd + index;
+        } else {
+            points = table;
+        }
+        normals = reqBuf->geometry.tables.normals;
+        if (normals == 0) {
+            normals = (u8 *)omd + omd->na;
+        }
+        reqBuf->geometry.tables.points = points;
+        reqBuf->geometry.tables.normals = normals;
     }
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
     {
-        register s32 vc __asm__("$2") = omd->vc; /* DEBT(REG): pin to match ee-gcc register allocation */
-        u8 *vb = reqBuf->workBuffer;
-        u8 *nb = vb + (vc << 4);
+        u8 *vb;
+        u8 *nb;
         u32 flags;
         register u8 *vbOut __asm__("$14"); /* DEBT(REG): pin to match ee-gcc register allocation */
         register s32 primOfs __asm__("$11"); /* DEBT(REG): keep the header offset live until the buffers are ready in $11. */
         u32 blendVal;
+        index = omd->vc;
+        vb = reqBuf->workBuffer;
+        nb = vb + (index << 4);
         MODEL_RENDER(spr)->vertices = vb;
         MODEL_RENDER(spr)->normals = nb;
         __asm__("" :  : "r"(nb)); /* DEBT(ORDER): store 0x394/0x390 before loading flags */
