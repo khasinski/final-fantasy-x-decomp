@@ -835,29 +835,29 @@ again:
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->bindingType == ATEL_BIND_CHARACTER) {
             s = 2;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         AtelRecoverFPFromBattle(a);
         s = 14;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 2: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->character != 0 && !(a->eventLinkFlags & ATEL_LINK_RELOAD_CHARACTER)) {
             s = 4;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         Ch_DataRead(a->bindingId);
         *st = 3;
         s = 3;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 3:
         if (Ch_DataReadSync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId) == 1) {
             break;
         }
         s = 4;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 4: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->flags38.raw & 0x200) {
@@ -866,19 +866,19 @@ again:
         }
         if (a->attachments.bindings.parts.characters[0] != 0 || !(a->attachmentMask & 1)) {
             s = 6;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         Ch_DataRead(a->attachments.modelIds[0]);
         *st = 5;
         s = 5;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 5:
         if (Ch_DataReadSync(AtelGetBasicWork(g_AtelChrRegIndex)->attachments.modelIds[0]) == 1) {
             break;
         }
         s = 6;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 6: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->flags38.raw & 0x400) {
@@ -889,44 +889,44 @@ again:
             Ch_DataRead(a->attachments.modelIds[1]);
             *st = 7;
             s = 7;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         s = 8;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 7:
         if (Ch_DataReadSync(AtelGetBasicWork(g_AtelChrRegIndex)->attachments.modelIds[1]) == 1) {
             break;
         }
         s = 8;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 8: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (!(a->flags34.b.savedMotionGroups & ATEL_SAVED_MGRP_0)) {
             s = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         ChN_ReadSystemMGRPstart(a->bindingId, 0);
         *st = 9;
         s = 9;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 9:
         if (ChN_ReadSystemMGRPsync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId, 0) == 1) {
             break;
         }
         s = 10;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (!(a->flags34.b.savedMotionGroups & ATEL_SAVED_MGRP_2)) {
             s = 12;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         ChN_ReadSystemMGRPstart(a->bindingId, 2);
         *st = 11;
         s = 11;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 11:
         if (ChN_ReadSystemMGRPsync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId, 2) == 1) {
@@ -982,11 +982,11 @@ again:
         if (g_AtelChrRegIndex >= g_AtelChrRegTotal) {
             *st = 15;
             s = 15;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         *st = 1;
         s = 1;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 15: {
         int i;
         for (i = 0; i < g_AtelChrRegTotal; i++) {
@@ -1066,7 +1066,7 @@ loop:
         if (GetCD()->f8(1) == 0 && SndIsReadStatus() == 0) {
             *state = 2;
             s = 2;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 2:
