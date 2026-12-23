@@ -24,11 +24,11 @@ typedef struct {
 
 extern u8 D_01B00B50;
 
-extern void func_01B045A8(void *);
+extern void ego_spark_shower_task(void *);
 extern void func_01B06A58(void *);
 extern void func_01B06B38(void *);
 
-void func_01B04D28(Ovl09432A *a0, void *a1) {
+void ego_spark_shower_start(Ovl09432A *a0, void *a1) {
     struct {
         void *p00;
         void *p04;
@@ -37,7 +37,7 @@ void func_01B04D28(Ovl09432A *a0, void *a1) {
     int i;
 
     arg.p00 = a0;
-    arg.p04 = func_01B045A8;
+    arg.p04 = ego_spark_shower_task;
     arg.p08 = a0;
     EgoTask_init(&arg);
 
@@ -54,7 +54,7 @@ void func_01B04D28(Ovl09432A *a0, void *a1) {
     a0->state18 = 0;
 }
 
-void func_01B04DC0(Ovl09432Ctx *a0) {
+void ego_actor_motion_wait_task(Ovl09432Ctx *a0) {
     struct {
         void *p00;
         int res;
@@ -97,7 +97,7 @@ void func_01B04DC0(Ovl09432Ctx *a0) {
     s->timer1C--;
 }
 
-void func_01B04EA0(Ovl09432B *a0, void *a1) {
+void ego_actor_motion_start(Ovl09432B *a0, void *a1) {
     struct {
         void *p00;
         void *p04;
@@ -105,7 +105,7 @@ void func_01B04EA0(Ovl09432B *a0, void *a1) {
     } arg;
 
     arg.p00 = a0;
-    arg.p04 = func_01B04DC0;
+    arg.p04 = ego_actor_motion_wait_task;
     arg.p08 = a0;
     EgoTask_init(&arg);
 

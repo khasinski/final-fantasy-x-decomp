@@ -5118,3 +5118,30 @@ overlays/group11/09468/ovl_09468_29e0.c	ovl_09468_29e0	EgoWotPart_set_visible	Cl
 overlays/group11/09468/ovl_09468_2a18.c	ovl_09468_2a18	EgoWotPart_start_scale_lerp	Captures current particle scale and starts timed scale lerp on EgoWotPart.
 overlays/group11/09468/ovl_09468_2ac8.c	ovl_09468_2ac8	EgoWotPart_init	Constructor for EgoWotPart registering before-WOT draw callback.
 overlays/group11/09468/ovl_09468_2ce0.c	ovl_09468_2ce0	EgoWotPart_cleanup	Frees before-WOT callback and detaches EgoWotPart node from parent.
+overlays/group11/09640/ovl_09640_0ba0.c	ovl_09640_0ba0	rock_swirl_init	Initializes rock-ring swirl overlay targets, task/list pools, VRAM, and OEF2 cues.
+overlays/group11/09640/ovl_09640_0db0.c	ovl_09640_0db0	rock_swirl_scene_init	Initializes particle mgr, two scripts, camera, animated particle pool, and tasks.
+overlays/group11/09640/ovl_09640_0db0.c	ovl_09640_0ee0	rock_swirl_script_task	Steps both effect scripts, motion sequences, and cameras until primary script completes.
+overlays/group11/09640/ovl_09640_0db0.c	ovl_09640_0fa0	rock_swirl_particles_task	Advances particle manager and terminates effect once script finishes.
+overlays/group11/09640/ovl_09640_0db0.c	ovl_09640_1008	rock_swirl_setup_anchors	Computes target-relative anchor positions and yaw for rock swirl effect.
+overlays/group11/09640/ovl_09640_0db0.c	ovl_09640_1180	rock_swirl_camera_init	Initializes camera slot 0 transform matrix from rock swirl anchor and yaw.
+overlays/group11/09640/ovl_09640_11f8.c	ovl_09640_11f8	rock_swirl_darken_and_focus	Sets focus planes and starts 20-frame screen darken fade.
+overlays/group11/09640/ovl_09640_11f8.c	ovl_09640_1250	rock_swirl_burst_and_zoom_blur	Starts part 2 swirl burst, zoom blur projection, and delayed screen brighten fade.
+overlays/group11/09640/ovl_09640_11f8.c	ovl_09640_13f0	rock_swirl_sync_anchor_y	Copies target Y coordinate into secondary rock swirl anchor vectors.
+overlays/group11/09432/ovl_09432_3ff8.c	func_01B03FF8	ego_rise_and_drift_task	Damps vertical rise on linked vector node then drifts diagonally before unlinking.
+overlays/group11/09432/ovl_09432_42e8.c	func_01B042E8	ego_rise_and_drift_start	Initializes and links ego_rise_and_drift_task.
+overlays/group11/09432/ovl_09432_01b04350.c	func_01B04350	ego_spark_cleanup_task	Waits for particle completion bit 4 then detaches transform/vector nodes and unlinks.
+overlays/group11/09432/ovl_09432_4428.c	ovl_09432_4428	ego_spark_spawn	Initializes spark transform and part 0 particle node and links ego_spark_cleanup_task.
+overlays/group11/09432/ovl_09432_45a8.c	func_01B045A8	ego_spark_shower_task	Periodically spawns up to 12 randomized sparks with random 1..8 frame intervals.
+overlays/group11/09432/ovl_09432_01b04d28.c	func_01B04D28	ego_spark_shower_start	Initializes 12 spark slots and links ego_spark_shower_task.
+overlays/group11/09432/ovl_09432_01b04d28.c	func_01B04DC0	ego_actor_motion_wait_task	Waits for actor motion completion then delays and unlinks.
+overlays/group11/09432/ovl_09432_01b04d28.c	func_01B04EA0	ego_actor_motion_start	Starts actor motion 0x108E101A and links ego_actor_motion_wait_task.
+overlays/group11/09432/ovl_09432_4f20.c	func_01B04F20	ego_spark_death_scene_task	Main Ego spark death scene director waiting for sub-tasks then detaching actor.
+overlays/group11/09360/ovl_09360_0cb0.c	func_01B00CB0	spark_death_scene_init	Initializes spark death overlay field targets, particle mgr/pool, script, motion, and tasks.
+overlays/group11/09360/ovl_09360_0cb0.c	func_01B01008	spark_death_script_task	Resets shape draw work and steps effect script and motion sequence.
+overlays/group11/09360/ovl_09360_0cb0.c	func_01B01068	spark_death_particles_task	Advances particle manager and schedules delayed termination once script and motion finish.
+overlays/group11/09360/ovl_09360_10f0.c	func_01B010F0	spark_death_ambient_sparks_task	Emits randomized animated shape sparks around target every 2 frames.
+overlays/group11/09360/ovl_09360_10f0.c	func_01B01250	spark_death_brighten_target	Ramps target shade color to bright white (2.0) over 16 frames.
+overlays/group11/09360/ovl_09360_10f0.c	func_01B01270	spark_death_fade_out_cb	Fades target transparent over 30 frames and schedules hide callback after 90 frames.
+overlays/group11/09360/ovl_09360_10f0.c	func_01B012B8	spark_death_hide_target_cb	Hides target character visibility after fade-out completes.
+overlays/group11/09360/ovl_09360_10f0.c	func_01B012C8	spark_death_flash_start	Triggers 16-frame additive gray-white screen flash.
+overlays/group11/09360/ovl_09360_01b01330.c	ovl_09360_01b01330	spark_death_burst_particles	Spawns radial burst of fading animated particles from offset in front of target.

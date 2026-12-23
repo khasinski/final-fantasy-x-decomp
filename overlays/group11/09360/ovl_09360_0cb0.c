@@ -49,14 +49,14 @@ extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
-extern void func_01B010F0(P8Task *);
-extern void func_01B01250(void);
-extern void func_01B01270(void);
+extern void spark_death_ambient_sparks_task(P8Task *);
+extern void spark_death_brighten_target(void);
+extern void spark_death_fade_out_cb(void);
 
-void func_01B01008(P8Task *);
-void func_01B01068(P8Task *a0);
+void spark_death_script_task(P8Task *);
+void spark_death_particles_task(P8Task *a0);
 
-int func_01B00CB0(void)
+int spark_death_scene_init(void)
 {
     u8 *s4 = D_01BB6840;
     P8PppMgr *s1;
@@ -80,7 +80,7 @@ int func_01B00CB0(void)
 
     fs0 = effect_target_get_yaw(-1);
     s3 = &D_01B083E0[1];
-    particle_mgr_start(s1, s3, 0.3f, 1, 0xB9, 0x78, func_01B01250);
+    particle_mgr_start(s1, s3, 0.3f, 1, 0xB9, 0x78, spark_death_brighten_target);
     effect_target_get_pos(-1, &s3->trans.v.x, 3);
     s3->trans.v.y -= 0.5f;
     s3->rot.v.y = fs0;
@@ -89,7 +89,7 @@ int func_01B00CB0(void)
     s3->attachment = p1;
 
     s3 = &D_01B083E0[0];
-    particle_mgr_start(s1, s3, 0.5f, 0, 0x131, 0x3C, func_01B01270);
+    particle_mgr_start(s1, s3, 0.5f, 0, 0x131, 0x3C, spark_death_fade_out_cb);
     effect_target_get_pos(-1, &s3->trans.v.x, 0);
     {
         float f2 = fs0 + 3.1415927410125732f;
@@ -115,24 +115,24 @@ int func_01B00CB0(void)
     effect_script_start(&D_01B08318, D_01B00698);
     effect_motion_seq_init(-1, &D_01B08378, D_01B00760);
 
-    task = effect_task_alloc(func_01B01008);
+    task = effect_task_alloc(spark_death_script_task);
     task->group = 1;
     effect_task_enqueue(task);
 
     animated_particle_pool_init(s4 + 0x170000, 0x200);
 
-    task = effect_task_alloc(func_01B010F0);
+    task = effect_task_alloc(spark_death_ambient_sparks_task);
     task->arg.value = 0xA0;
     effect_task_enqueue(task);
 
-    task = effect_task_alloc(func_01B01068);
+    task = effect_task_alloc(spark_death_particles_task);
     task->group = 2;
     effect_task_enqueue(task);
 
     return 0;
 }
 
-void func_01B01008(P8Task *task)
+void spark_death_script_task(P8Task *task)
 {
     Obj9360 *s0 = D_01B0839C;
 
@@ -142,7 +142,7 @@ void func_01B01008(P8Task *task)
     s0->w120 = effect_motion_seq_update(&D_01B08378);
 }
 
-void func_01B01068(P8Task *a0)
+void spark_death_particles_task(P8Task *a0)
 {
     Obj9360 *s0 = D_01B0839C;
 

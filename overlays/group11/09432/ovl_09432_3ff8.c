@@ -17,7 +17,7 @@ typedef struct {
 } Ctx3FF8;
 
 
-void func_01B03FF8(Ctx3FF8 *a0)
+void ego_rise_and_drift_task(Ctx3FF8 *a0)
 {
     State3FF8 *st = a0->st;
     u32 arg0;

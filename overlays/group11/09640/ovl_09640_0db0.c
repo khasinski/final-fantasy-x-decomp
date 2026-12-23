@@ -72,12 +72,12 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern int effect_script_run(EffectScript *);
 extern void animated_particle_pool_init(void *, int);
 
-void ovl_09640_0ee0(P8Task *a0);
-void ovl_09640_0fa0(P8Task *);
-void ovl_09640_1008(void);
-void ovl_09640_1180(void);
+void rock_swirl_script_task(P8Task *a0);
+void rock_swirl_particles_task(P8Task *);
+void rock_swirl_setup_anchors(void);
+void rock_swirl_camera_init(void);
 
-int ovl_09640_0db0(void)
+int rock_swirl_scene_init(void)
 {
     u8 *heap = D_01B89D80;
     P8PppMgr *mgr = &D_01B087F8;
@@ -89,22 +89,22 @@ int ovl_09640_0db0(void)
     D_01B08940 = (Work09640_09640_0db0 *)(heap + 0x1C0000);
     mgr->cfg = op_oef2_a_get(&D_01B0E0A0, 8, 0);
     particle_mgr_init(mgr, D_01B00040, heap + 0x60000, 0x20000);
-    ovl_09640_1008();
-    ovl_09640_1180();
+    rock_swirl_setup_anchors();
+    rock_swirl_camera_init();
     effect_script_start(&D_01B08840, D_01B005B8);
     effect_script_start(&D_01B088A0, D_01B00738);
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(ovl_09640_0ee0);
+    t = effect_task_alloc(rock_swirl_script_task);
     t->group = 1;
     effect_task_enqueue(t);
     animated_particle_pool_init(heap + 0x1A0000, 1024);
-    t = effect_task_alloc(ovl_09640_0fa0);
+    t = effect_task_alloc(rock_swirl_particles_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void ovl_09640_0ee0(P8Task *a0)
+void rock_swirl_script_task(P8Task *a0)
 {
     Work09640_09640_0db0 *s1 = D_01B08940;
     int s0;
@@ -125,7 +125,7 @@ void ovl_09640_0ee0(P8Task *a0)
     }
 }
 
-void ovl_09640_0fa0(P8Task *task)
+void rock_swirl_particles_task(P8Task *task)
 {
     Work09640_09640_0db0 *s0 = D_01B08940;
 
@@ -134,7 +134,7 @@ void ovl_09640_0fa0(P8Task *task)
     }
 }
 
-void ovl_09640_1008(void)
+void rock_swirl_setup_anchors(void)
 {
     Vec4 v0;
     Vec4 v1;
@@ -201,7 +201,7 @@ void ovl_09640_1008(void)
     D_01B08934 = 1;
 }
 
-void ovl_09640_1180(void)
+void rock_swirl_camera_init(void)
 {
     Work09640_09640_0db0 *s1 = D_01B08940;
     EffectCamera *s0;

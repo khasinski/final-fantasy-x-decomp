@@ -83,9 +83,9 @@ extern void *D_01B0FA7C;
 
 extern s32 Ch_EffectGetEffectLevel(struct Chr *chr);
 extern void Ch_EffectSetEffectLevel(struct Chr *, int);
-extern void func_01B042E8(void *, void *);
-extern void func_01B04D28(void *, void *);
-extern void func_01B04EA0(void *, void *);
+extern void ego_rise_and_drift_start(void *, void *);
+extern void ego_spark_shower_start(void *, void *);
+extern void ego_actor_motion_start(void *, void *);
 extern void func_01B066A0(void *);
 extern void func_01B06898(void *);
 extern void func_01B06A20(void *);
@@ -97,7 +97,7 @@ extern void func_01B07140(void *);
 extern void func_01B0A208(void *);
 extern void func_01B0A8A0(void *);
 
-void func_01B04F20(Ctx4F20 *a0)
+void ego_spark_death_scene_task(Ctx4F20 *a0)
 {
     State4F20 *st = a0->st;
     union {
@@ -203,9 +203,9 @@ retry:
             func_01B06898(&u00);
 
             Ch_EffectSetEffectLevel(st->w2368, Ch_EffectGetEffectLevel(st->w2368) & ~0x10);
-            func_01B04EA0(st->sub22B0, p2310);
-            func_01B04D28(st->sub20, p2310);
-            func_01B042E8(st->sub22D4, p2650);
+            ego_actor_motion_start(st->sub22B0, p2310);
+            ego_spark_shower_start(st->sub20, p2310);
+            ego_rise_and_drift_start(st->sub22D4, p2650);
 
             st->state18 = 20;
             st->timer1C = 30;
