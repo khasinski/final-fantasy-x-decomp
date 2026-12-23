@@ -68,19 +68,19 @@ void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
     float f2 = 1500.0f;
     float f1 = -1500.0f;
     float f0 = (float)(1 - (s6 << 1));
-    register float *a0p asm("$4"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register float *a0p __asm__("$4"); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *va1;
     float *a2p;
     float *a1p;
     a0p = p370;
     va1 = a1;
-    asm("" : "+r"(va1) : "r"(a0p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    __asm__("" : "+r"(va1) : "r"(a0p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     a2p = tmp;
     *(float *)&tmp[3] = f20;
     f0 = f0 * f2;
     *(float *)&tmp[1] = 0.0f;
     tmp[2] = f1;
-    asm("" : "+f"(f20), "+f"(f1) : "r"(va1), "m"(tmp[1]), "f"(f0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    __asm__("" : "+f"(f20), "+f"(f1) : "r"(va1), "m"(tmp[1]), "f"(f0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     a1p = (float *) (va1 + 0xA0);
     tmp[0] = f0;
     sceVu0ApplyMatrix(a0p, a1p, a2p);
@@ -96,23 +96,23 @@ void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
   p0[1] = D_01B008E8;
   func_01B0B7B0(p0);
   {
-    register float f0 asm("$f0") = (float) s6; /* DEBT(REG): pin to match ee-gcc register allocation */
+    register float f0 __asm__("$f0") = (float) s6; /* DEBT(REG): pin to match ee-gcc register allocation */
     float f1;
     float f2;
     float f3;
     void *v0;
-    register void **v1 asm("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register void **v1 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
     void **a0p;
     s0->v340[3] = f20;
     f1 = 0.4f;
-    asm("" :  : "f"(f1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    __asm__("" :  : "f"(f1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     v0 = s0->sub30;
     f2 = -0.5f;
-    asm(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     v1 = msg + 4;
     f0 = f0 + f0;
     f3 = 0.82f;
-    asm(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     s0->v340[1] = f1;
     a0p = v1;
     s0->v340[2] = f2;
@@ -121,12 +121,12 @@ void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
     __asm__("" : "+r"(a0p) :  : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     msg[4] = v0;
     v1[1] = D_01B008E8;
-    asm("" : : "m"(v1[1])); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    __asm__("" : : "m"(v1[1])); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     f20 = f20 * f3;
     msg[7] = s0->sub320;
     msg[8] = s7;
     msg[9] = 0;
-    asm(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     s0->v340[0] = f20;
     func_01B06338(a0p);
   }

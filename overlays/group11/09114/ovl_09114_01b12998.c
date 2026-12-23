@@ -1,6 +1,7 @@
 #include "p6_short_visit.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 
 typedef struct EgoFlash EgoFlash;
 struct EgoFlash {
@@ -67,19 +68,7 @@ void EgoFlash_visit(Visit12998 *ctx)
             float *t = n->t;
             u32 p0, p1;
 
-            __asm__ volatile("lqc2     $vf30, 0(%0)\n"
-                             "lqc2     $vf31, 0(%1)\n"
-                             "lqc2     $vf29, 0(%2)\n"
-                             "vmuly.xyzw $vf30xyzw, $vf30xyzw, $vf29y\n"
-                             "vadd.xyzw $vf31xyzw, $vf31xyzw, $vf30xyzw\n"
-                             "sqc2     $vf31, 0(%1)\n"
-                             "vftoi0.xyzw $vf31xyzw, $vf31xyzw\n"
-                             "sqc2     $vf31, 0(%3)\n"
-                             "vaddy.x  $vf29x, $vf29x, $vf29y\n"
-                             "sqc2     $vf29, 0(%2)"
-                             :
-                             : "r"(s), "r"(c), "r"(t), "r"(rgba)
-                             : "memory");
+            OVL_STEP_Y_FTOI0(c, s, t, rgba);
 
             p0 = rgba[0] | (rgba[3] << 24);
             p1 = (rgba[2] << 16) | (rgba[1] << 8);

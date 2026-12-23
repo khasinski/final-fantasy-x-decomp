@@ -40,13 +40,13 @@ static __inline__ void compute_target_center(CenterCommand *cmd)
     for (i = 0; i < group->count; i++) {
         Target *target = &group->targets[i];
         MsGetChrBtlPos(target->actor, position);
-        OVL_VEC3_OP("vsub", position, position, origin);
-        OVL_VEC3_OP("vadd", sum, sum, position);
+        OVL_VEC3_SUB(position, position, origin);
+        OVL_VEC3_ADD(sum, sum, position);
     }
     inverseCount = 1.0f / group->count;
     VU0_KE_SCALE_XYZ(position, sum, inverseCount);
     result = cmd->result;
-    OVL_VEC3_OP("vadd", result, origin, position);
+    OVL_VEC3_ADD(result, origin, position);
 #if !USE_GROUND_HEIGHT
     result[3] = 1.0f;
 #else

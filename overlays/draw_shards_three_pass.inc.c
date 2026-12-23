@@ -4,6 +4,7 @@
  * with the overlay mesh UVs shifted by (u, v), and a pass whose texture coordinates follow the view-space normals.
  * The including file defines DRAW_SHARD, GET_PROJECTION_MATRICES, GET_FOG_VECTORS and PROJECT_VERTICES. */
 #include "vu0.h"
+#include "vu0_overlay.h"
 #include "ffx/yi_image.h"
 
 typedef float ShardVec[4] __attribute__((aligned(16)));
@@ -31,81 +32,13 @@ extern void PROJECT_VERTICES(void *, void *, void *, int);
 
 #include "textured_mesh_matrix.h"
 
-/* Tier 1.5: load the three projected corners into vf22..vf24 and store their face normal. */
-#define FACE_NORMAL(dst, a, b, c)                                                                  \
-    __asm__ volatile("lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)\n\t"             \
-                     "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\t"            \
-                     "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
-                     "sqc2 $vf30, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b), "r"(c)                                            \
-                     : "memory")
-
-/* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
-#define CLIP_FLAGS(flags)                                                                          \
-    VU0_OP("vnop");                                                                                \
-    VU0_OP("ctc2 $0, $vi16");                                                                      \
-    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");                                                        \
-    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t"                                             \
-                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
-                     "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
-                     "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" \
-                     : "=r"(flags)                                                                 \
-                     :                                                                             \
-                     : "$7")
-
-/* Tier 1.5: STQ of one corner from its 4.12 fixed-point mesh UV (first pass). */
-/* DEBT(REG): retail unpacks the UV through a3, t0 and t1. */
-#define CORNER_UV(vf, uv)                                                                          \
-    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\t"                             \
-                     "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\t"             \
-                     "qmtc2 $7, $vf31\n\tvitof12.xyzw $vf31, $vf31\n\t"                            \
-                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)"                    \
-                     :                                                                             \
-                     : "r"(p), "r"(uv)                                                             \
-                     : "$7", "$8", "$9", "memory")
-
-/* Tier 1.5: STQ of one corner from the overlay UV shifted by vf19 (second pass, eleven quadwords on). */
-/* DEBT(REG): retail unpacks the UV through a3, t0 and t1. */
-#define CORNER_SHIFTED_UV(vf, uv)                                                                  \
-    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\t"                             \
-                     "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\t"             \
-                     "qmtc2 $7, $vf31\n\tvitof12.xyzw $vf31, $vf31\n\t"                            \
-                     "vadd.xy $vf31, $vf31, $vf19\n\t"                                             \
-                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0xb0(%0)"                 \
-                     :                                                                             \
-                     : "r"(p), "r"(uv)                                                             \
-                     : "$7", "$8", "$9", "memory")
-
-/* Tier 1.5: STQ of one corner from its view-space normal (third pass, 22 quadwords on). */
-/* DEBT(REG): retail unpacks the normal through a3, t0, t1 and t2. */
-#define CORNER_NORMAL_STQ(vf, normal)                                                              \
-    __asm__ volatile("li $10, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\tlh $9, 4(%1)\n\t"            \
-                     "pextlw $7, $9, $7\n\tpextlw $9, $10, $8\n\tpextlw $7, $9, $7\n\t"            \
-                     "qmtc2 $7, $vf18\n\tvitof12.xyzw $vf18, $vf18\n\t"                            \
-                     "vmulax.xyzw ACC, $vf5, $vf18x\n\tvmadday.xyzw ACC, $vf6, $vf18y\n\t"         \
-                     "vmaddaz.xyzw ACC, $vf7, $vf18z\n\tvmaddw.xyzw $vf31, $vf8, $vf18w\n\t"       \
-                     "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf12\n\t"            \
-                     "vadd.z $vf31, $vf0, $vf25\n\t"                                               \
-                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0x160(%0)"                \
-                     :                                                                             \
-                     : "r"(p), "r"(normal)                                                         \
-                     : "$7", "$8", "$9", "$10", "memory")
-
-/* Tier 1.5: XYZF2 of one corner into all three passes. The auxiliary depth word is read but unused. */
-#define CORNER_XYZ(vf, depth)                                                                      \
-    __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\t"                                           \
-                     "sqc2 $vf31, 0(%0)\n\tsqc2 $vf31, 0xb0(%0)\n\tsqc2 $vf31, 0x160(%0)"          \
-                     :                                                                             \
-                     : "r"(p), "r"(depth)                                                          \
-                     : "memory")
-
-#define WRITE_VERTEX(vf, k)                                                                        \
-    CORNER_UV(vf, tri->uv[k]);                                                                     \
-    CORNER_SHIFTED_UV(vf, overlay->uv[k]);                                                         \
-    CORNER_NORMAL_STQ(vf, normals[tri->normal[k]]);                                                \
-    p += 2;                                                                                        \
-    CORNER_XYZ(vf, depth[tri->vertex[k]])
+/* One corner of all three passes: STQ from the mesh UV, from the shifted overlay UV and from the normal, then XYZF. */
+#define WRITE_VERTEX(vf, k) \
+    OVL_PUT_STQ_S16(vf, p, tri->uv[k]); \
+    OVL_PUT_STQ_S16_SHIFTED(vf, p, overlay->uv[k]); \
+    OVL_PUT_STQ_NORMAL_S16(vf, p, normals[tri->normal[k]]); \
+    p += 2; \
+    OVL_PUT_XYZF_3(vf, p, depth[tri->vertex[k]])
 
 /* DEBT(REG): retail copies every colour quadword through a3. */
 static inline void copy_qword(void *dst, void *src)
@@ -205,16 +138,10 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     shift[2] = 0.0f;
     shift[3] = 0.0f;
     VU0_SET_I_255();
-    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0\n\tlqc2 $vf25, 0(%0)\n\tlqc2 $vf12, 0(%1)\n\tlqc2 $vf19, 0(%2)"
-                     :
-                     : "r"(bias), "r"(scale), "r"(shift)
-                     : "memory");
-    __asm__ volatile("lqc2 $vf17, 0(%0)" : : "r"(fogParameters) : "memory");
+    OVL_ZERO_VF21_LOAD_3(25, bias, 12, scale, 19, shift);
+    VU0_LQC2(17, 0, fogParameters);
     VU0_SET_GUARD_BAND(20);
-    __asm__ volatile("lqc2 $vf5, 0(%0)\n\tlqc2 $vf6, 16(%0)\n\tlqc2 $vf7, 32(%0)\n\tlqc2 $vf8, 48(%0)"
-                     :
-                     : "r"(normalMatrix)
-                     : "memory");
+    OVL_LOAD_ROWS4(5, 6, 7, 8, normalMatrix);
 
     pkt = (ShardQword *)0x70000000;
     p = (ShardQword *)0x70000010;
@@ -237,12 +164,12 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
                 u32 clipped;
 
                 /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
-                FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected, tri->vertex[1] * 16 + (uptr)projected,
+                OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected, tri->vertex[1] * 16 + (uptr)projected,
                             tri->vertex[2] * 16 + (uptr)projected);
                 if (normal[2] < 0.0f) {
                     continue;
                 }
-                CLIP_FLAGS(clipped);
+                OVL_OFF_SCREEN(clipped);
                 if (clipped != 0) {
                     continue;
                 }

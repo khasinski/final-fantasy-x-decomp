@@ -84,18 +84,7 @@ done_anim:
             while (1) {
                 MMI_COPY_VEC_A3(&p0, trailPosition(tr, idx));
                 sceVu0SubVector(&diff, &tr->pos[prev], &p0);
-                __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                                 "vmul.xyz $vf1, $vf1, $vf1\n"
-                                 "vaddy.x  $vf1, $vf1, $vf1\n"
-                                 "vaddz.x  $vf1, $vf1, $vf1\n"
-                                 "vsqrt    Q, $vf1x\n"
-                                 "vwaitq\n"
-                                 "vaddq.x  $vf1, $vf0, Q\n"
-                                 "qmfc2.ni $7, $vf1\n"
-                                 "mtc1     $7, %0"
-                                 : "=f"(segLen)
-                                 : "r"(&diff)
-                                 : "$7", "memory");
+                VU0_LENGTH_XYZ_A3(segLen, &diff);
                 idx--;
                 if (idx < 0) {
                     idx = 127;

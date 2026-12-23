@@ -2,6 +2,7 @@
 /* Lit textured mesh renderer for one model part: loads the character's textures, back-face and guard-band culls
  * each triangle on VU0 and streams 20-triangle GIF packets from two alternating scratchpad banks. */
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef unsigned long u64;
 typedef float Vec[4];
@@ -19,80 +20,16 @@ extern void vu0_project_points(Vec *, Vec *, int);
 
 #include "ovl_qword.h"
 #include "ovl_resident.h"
-/* Tier 1.5: four matrix rows into consecutive VU0 registers. */
-#define LOAD_ROWS(a, b, c, d, m)                                                                   \
-    __asm__ volatile("lqc2 $vf" #a ", 0(%0)\n\tlqc2 $vf" #b ", 16(%0)\n\t"                         \
-                     "lqc2 $vf" #c ", 32(%0)\n\tlqc2 $vf" #d ", 48(%0)"                             \
-                     :                                                                             \
-                     : "r"(m)                                                                      \
-                     : "memory")
 
-/* Tier 1.5: three matrix rows into consecutive VU0 registers. */
-#define LOAD_ROWS3(a, b, c, m)                                                                     \
-    __asm__ volatile("lqc2 $vf" #a ", 0(%0)\n\tlqc2 $vf" #b ", 16(%0)\n\tlqc2 $vf" #c ", 32(%0)"   \
-                     :                                                                             \
-                     : "r"(m)                                                                      \
-                     : "memory")
-
-/* Tier 1.5: load the three projected corners into vf22..vf24 and store their face normal. */
-#define FACE_NORMAL(dst, a, b, c)                                                                  \
-    __asm__ volatile("lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)\n\t"             \
-                     "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\t"            \
-                     "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
-                     "sqc2 $vf30, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b), "r"(c)                                            \
-                     : "memory")
-
-/* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
-#define CLIP_FLAGS(flags)                                                                          \
-    VU0_OP("vnop");                                                                                \
-    VU0_OP("ctc2 $0, $vi16");                                                                      \
-    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");                                                        \
-    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t"                                             \
-                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
-                     "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
-                     "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" \
-                     : "=r"(flags)                                                                 \
-                     :                                                                             \
-                     : "$7")
-
-/* Tier 1.5: STQ of one corner, its texture coordinates divided by the clip w. */
-#define CORNER_STQ(vf)                                                                             \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)" \
-                     :                                                                             \
-                     : "r"(p), "r"(st)                                                             \
-                     : "memory")
-
-/* Tier 1.5: RGBA of one corner lit by its normal. */
-#define CORNER_LIGHT(normal)                                                                       \
-    __asm__ volatile("lqc2 $vf18, 0(%1)\n\t"                                                       \
-                     "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"        \
-                     "vmaddz.xyzw $vf30, $vf11, $vf18z\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\t"       \
-                     "vmulax.xyzw ACC, $vf13, $vf30x\n\tvmadday.xyzw ACC, $vf14, $vf30y\n\t"       \
-                     "vmaddaz.xyzw ACC, $vf15, $vf30z\n\tvmaddw.xyzw $vf30, $vf16, $vf0w\n\t"      \
-                     "vmul.xyzw $vf30, $vf30, $vf19\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\t"          \
-                     "vminii.xyz $vf30, $vf30, I\n\tvftoi0.xyzw $vf30, $vf30\n\tsqc2 $vf30, 0(%0)" \
-                     :                                                                             \
-                     : "r"(p), "r"(normal)                                                         \
-                     : "memory")
-
-/* Tier 1.5: XYZF2 of one corner. */
-#define CORNER_XYZ(vf)                                                                             \
-    __asm__ volatile("vftoi4.xy $vf31, $vf" #vf "\n\tvftoi0.zw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)" \
-                     :                                                                             \
-                     : "r"(p)                                                                      \
-                     : "memory")
-
-#define WRITE_VERTEX(vf, k)                                                                        \
-    st[0] = tri->uv[k][0] * scale;                                                      \
-    st[1] = tri->uv[k][1] * scale;                                                      \
-    CORNER_STQ(vf);                                                                                \
-    p++;                                                                                           \
-    CORNER_LIGHT(normals[tri->normal[k]]);                                                         \
-    p->w[3] = opacity;                                                                             \
-    p++;                                                                                           \
-    CORNER_XYZ(vf);                                                                                \
+#define WRITE_VERTEX(vf, k) \
+    st[0] = tri->uv[k][0] * scale; \
+    st[1] = tri->uv[k][1] * scale; \
+    OVL_PUT_STQ(vf, p, st); \
+    p++; \
+    OVL_PUT_LIT_COLOR_NORMAL(p, normals[tri->normal[k]]); \
+    p->w[3] = opacity; \
+    p++; \
+    OVL_PUT_XYZ(vf, p); \
     p++
 
 void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, Matrix light, int alpha)
@@ -155,13 +92,13 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     st[3] = 0.0f;
     VU0_SET_I_255();
     VU0_SET_GUARD_BAND(20);
-    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0");
-    LOAD_ROWS(13, 14, 15, 16, light);
+    OVL_ZERO_VF21();
+    OVL_LOAD_ROWS4(13, 14, 15, 16, light);
     color[0] = 128.0f;
     color[1] = 128.0f;
     color[2] = 128.0f;
     color[3] = 128.0f;
-    __asm__ volatile("lqc2 $vf19, 0(%0)" : : "r"(color) : "memory");
+    VU0_LQC2(19, 0, color);
 
     pkt = (Qword *)0x70000100;
     p = (Qword *)0x70000110;
@@ -177,7 +114,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     vu0_project_points(vertices, projected, sub->points);
     multiply_matrix(transform, normalMatrix, *entry->matrix);
     multiply_matrix(transform, lighting, transform);
-    LOAD_ROWS3(9, 10, 11, transform);
+    OVL_LOAD_ROWS3(9, 10, 11, transform);
     for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
         {
             Qword *q = (Qword *)0x70000020;
@@ -193,7 +130,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
                 /* DEBT(ORDER): pointer indexing (&projected[tri->vertex[k]]) flips addu operand order with sll. */
-                FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected,
+                OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected,
                             tri->vertex[1] * 16 + (uptr)projected, tri->vertex[2] * 16 + (uptr)projected);
                 if (normal[2] > 0.0f) {
                     continue;
@@ -201,7 +138,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
                 {
                     u32 clipped;
 
-                    CLIP_FLAGS(clipped);
+                    OVL_OFF_SCREEN(clipped);
                     if (clipped != 0) {
                         continue;
                     }

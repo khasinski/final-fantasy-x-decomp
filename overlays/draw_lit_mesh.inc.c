@@ -1,5 +1,6 @@
 #include "ffx/dma_channel.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];
@@ -22,26 +23,7 @@ extern void DEPTH_PARAMS(float *, void *);
 #define PROJECT_VERTEX(reg, index) { \
     stq[0] = tri->uv[index][0] * uv_scale; \
     stq[1] = tri->uv[index][1] * uv_scale; \
-    __asm__ volatile( \
-        "lqc2 $vf31, 0(%0)\n\t" \
-        "lqc2 $vf30, 0(%1)\n\t" \
-        "vmulax.xyzw ACC, $vf1, $vf31x\n\t" \
-        "vmadday.xyzw ACC, $vf2, $vf31y\n\t" \
-        "vmaddaz.xyzw ACC, $vf3, $vf31z\n\t" \
-        "vmaddw.xyzw $vf" #reg ", $vf4, $vf31w\n\t" \
-        "vdiv Q, $vf0w, $vf" #reg "w\n\t" \
-        "vmulx.w $vf29, $vf" #reg ", $vf17x\n\t" \
-        "vaddi.w $vf29, $vf29, I\n\t" \
-        "vminii.w $vf29, $vf29, I\n\t" \
-        "vmaxy.w $vf29, $vf29, $vf17y\n\t" \
-        "vwaitq\n\t" \
-        "vmulq.xyz $vf30, $vf30, Q\n\t" \
-        "sqc2 $vf30, 0(%2)\n\t" \
-        "vmulq.xyz $vf" #reg ", $vf" #reg ", Q\n\t" \
-        "vftoi4.xyz $vf29, $vf" #reg "\n\t" \
-        "vftoi4.w $vf29, $vf29\n\t" \
-        "sqc2 $vf29, 32(%2)" \
-        : : "r"(&vertices[tri->vertex[index]]), "r"(stq), "r"(out) : "memory"); \
+    OVL_PROJECT_CORNER(reg, &vertices[tri->vertex[index]], stq, out); \
     out++; \
     out[0].w[0] = tri->colors[index][0]; \
     out[0].w[1] = tri->colors[index][1]; \
@@ -105,18 +87,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
     sceVu0MulMatrix(&transform, &projection, &transform);
     stq[2] = 1.0f;
     stq[3] = 0.0f;
-    __asm__ volatile(
-        "lui      $7, 0x437f\n\t"
-        "ctc2     $7, $vi21\n\t"
-        "dli      $7, 0x4580000045800000\n\t"
-        "qmtc2    $7, $vf20\n\t"
-        "vsub.xyzw $vf21, $vf0, $vf0\n\t"
-        "lqc2     $vf17, 0(%0)\n\t"
-        "lqc2     $vf1, 0(%1)\n\t"
-        "lqc2     $vf2, 16(%1)\n\t"
-        "lqc2     $vf3, 32(%1)\n\t"
-        "lqc2     $vf4, 48(%1)"
-        : : "r"(fog_params), "r"(&transform) : "$7", "memory");
+    OVL_LIT_MESH_SETUP(fog_params, &transform);
 
     out = (Word *)0x70000100;
     out->q = 0;
@@ -163,33 +134,11 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                         PROJECT_VERTEX(22, 0);
                         PROJECT_VERTEX(23, 1);
                         PROJECT_VERTEX(24, 2);
-                        __asm__ volatile(
-                            "vnop\n\t"
-                            "ctc2.ni  $0, $vi16\n\t"
-                            "vsub.xyw $vf30, $vf22, $vf21\n\t"
-                            "vsub.xy  $vf30, $vf20, $vf22\n\t"
-                            "vsub.xyw $vf30, $vf23, $vf21\n\t"
-                            "vsub.xy  $vf30, $vf20, $vf23\n\t"
-                            "vsub.xyw $vf30, $vf24, $vf21\n\t"
-                            "vsub.xy  $vf30, $vf20, $vf24\n\t"
-                            "vnop\n\t"
-                            "vnop\n\t"
-                            "vnop\n\t"
-                            "vnop\n\t"
-                            "vnop\n\t"
-                            "cfc2     $7, $vi16\n\t"
-                            "andi     %0, $7, 0xc0"
-                            : "=r"(clipped) : : "$7");
+                        OVL_OFF_SCREEN_BLOCK(clipped);
                         if (clipped) {
                             out -= 10;
                         } else {
-                            __asm__ volatile(
-                                "vsub.xyz $vf31, $vf23, $vf22\n\t"
-                                "vsub.xyz $vf30, $vf24, $vf22\n\t"
-                                "vopmula.xyz ACC, $vf31, $vf30\n\t"
-                                "vopmsub.xyz $vf30, $vf30, $vf31\n\t"
-                                "sqc2     $vf30, 0(%0)"
-                                : : "r"(normal_ptr) : "memory");
+                            OVL_FACE_NORMAL_LOADED(normal_ptr);
                             if (normal[2] > 0.0f) {
                                 Word *p;
                                 p = out - 8;

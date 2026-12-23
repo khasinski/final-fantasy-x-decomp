@@ -335,7 +335,7 @@ void func_01B02B28(Visitor *visitor)
                 mtx = frame.ctx.matrix;
                 col = frame.ctx.vector30;
                 scl = frame.ctx.vector4C;
-                CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scl, col);
+                CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scl, col, frame.ctx);
             }
 
             {

@@ -2,6 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct EgoMovMat EgoMovMat;
 typedef struct Update_09556_update_basis Update_09556_update_basis;
 struct EgoMovMat {
@@ -43,17 +44,7 @@ static inline void update_child(EgoMovMat *child, Update_09556_update_basis *ctx
 static inline float horizontal_length(float *v)
 {
     float len;
-    __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                     "vmul.xz  $vf31, $vf31, $vf31\n"
-                     "vaddz.x  $vf31, $vf31, $vf31\n"
-                     "vsqrt    Q, $vf31x\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf31, $vf0, Q\n"
-                     "qmfc2    $2, $vf31\n"
-                     "mtc1     $2, %0"
-                     : "=f"(len)
-                     : "r"(v)
-                     : "$2", "memory");
+    OVL_LENGTH_XZ(len, v);
     return len;
 }
 

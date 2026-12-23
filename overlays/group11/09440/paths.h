@@ -3,6 +3,7 @@
 
 #include "vu0.h"
 #include "p8_types.h"
+#include "vu0_overlay.h"
 
 typedef float Vec[4];
 
@@ -11,27 +12,16 @@ typedef float Vec[4];
  * change address scheduling at the control points. */
 static __inline__ void copyPathPoint(Vec dst, const Vec src)
 {
-    __asm__ volatile ("lq $7, 0(%1)\n\tsq $7, 0(%0)"
-                      : : "r"(dst), "r"(src) : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 /* Subtract the start point from the endpoint using VU0 XYZ lanes. */
 #define VECTOR_DELTA(out, start, end) \
-    __asm__ volatile ("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\t" \
-    "vsub.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
-    : : "r"(out), "r"(end), "r"(start) : "memory")
-
-/* Scale XYZ by the low lane of the interpolation factor. */
-#define SCALE_VECTOR(out, t, clobbers...) \
-    __asm__ volatile ("lqc2 $vf1, 0(%0)\n\tqmtc2.ni %1, $vf2\n\t" \
-    "vmulx.xyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" \
-    : : "r"(out), "r"(t) : clobbers)
+    OVL_SUB_XYZ(out, end, start)
 
 static __inline__ void addStart(float *out, float *start)
 {
-    __asm__ volatile ("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\t"
-                      "vadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
-                      : : "r"(out), "r"(start) : "memory");
+    VU0_ADD_XYZ_INPLACE(out, start);
 }
 
 typedef struct {

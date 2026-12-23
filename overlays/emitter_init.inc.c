@@ -29,10 +29,7 @@ extern void SET_TIMER(BlurTrack *, int);
 
 /* Scale all four components of a basis vector in place. */
 #define SCALE_BASIS(p, factor) \
-    __asm__ volatile ("lqc2 $vf1, 0(%0)\n\t" \
-                      "qmtc2 %1, $vf2\n\t" \
-                      "vmulx.xyzw $vf1, $vf1, $vf2x\n\t" \
-                      "sqc2 $vf1, 0(%0)" : : "r"(p), "r"(factor) : "memory")
+    VU0_SCALE_XYZW_VF1_INPLACE(p, factor)
 
 void INIT_EMITTER(void)
 {

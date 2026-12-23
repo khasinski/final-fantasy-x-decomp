@@ -1,4 +1,5 @@
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     char pad00[0xF80];
@@ -35,23 +36,10 @@ void ovl_09436_01b01368(void)
         n = 15;
     }
     a1 = s0->vFD0;
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vsub.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%2)"
-                     :
-                     : "r"(s1), "r"(s2), "r"(a1)
-                     : "memory");
+    OVL_SUB_XYZ_SRC_FIRST(a1, s1, s2);
 
     inv = 1.0f / (float)n;
-    __asm__ volatile("mfc1 $3, %2\n"
-                     "lqc2 $vf1, 0(%0)\n"
-                     "qmtc2 $3, $vf2\n"
-                     "vmulx.xyz $vf1, $vf1, $vf2x\n"
-                     "sqc2 $vf1, 0(%1)"
-                     :
-                     : "r"(a1), "r"(a1), "f"(inv)
-                     : "$3", "memory");
+    OVL_SCALE_XYZ_V1(a1, a1, inv);
 
     s0->i54B0 = n;
     s0->vFD0[3] = 0.0f;

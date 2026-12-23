@@ -2,6 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 extern void effect_apply_damage_all(P8PObj *);
 
 extern float effect_target_get_ground_y(s32);
@@ -79,13 +80,7 @@ void reels_aurochs_throw_triple(void) {
     for (i = 0; i < 3; i++, item++) {
         P8Task *task;
 
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)\n"
-                         "lq       $7, 0(%3)\n"
-                         "sq       $7, 0(%2)"
-                         :
-                         : "r"(item->start), "r"(v0), "r"(item->end), "r"(v1)
-                         : "$7", "memory");
+        OVL_COPY_VEC2_A3(item->start, v0, item->end, v1);
 
         switch (i) {
             case 0:

@@ -1,6 +1,7 @@
 /* Mesh_09206_mesh_bounds bounds, vertex centroid and face normals, shared by 9206 and 9630. */
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 
 extern void func_01B01A08(float *, float *, float *, float *);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
@@ -93,10 +94,7 @@ void func_01B01550(Mesh_09206_mesh_bounds *mesh, float *min, float *max, float *
                 center[2] += c[2];
 
                 func_01B01A08(face, a, b, c);
-                __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(normal) : "memory");
-                __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(face) : "memory");
-                __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
-                __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(normal) : "memory");
+                OVL_ADD_XYZ_SPLIT(normal, normal, face);
             }
         }
         count -= batch->face_count;

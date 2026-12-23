@@ -1,11 +1,11 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 #define VEC3_COPY(d, a) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)" : : "r"(d), "r"(a) : "memory")
+    RC_VEC4_COPY(d, a)
 #define VEC3_ADD(d, a, b) \
-    __asm__ volatile(".set noreorder\n\tlqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvadd.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)\n\t.set reorder" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
+    OVL_ADD_XYZ_NR(d, a, b)
 
 extern float OPEN_RING_ANG_TBL[3];
 extern float OPEN_RING_DIST;

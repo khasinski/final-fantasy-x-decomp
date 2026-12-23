@@ -1,4 +1,6 @@
 /* One function shared by containers 09351, 09607: the includer defines SHARED_FN and declares the types and externs. */
+#include "vu0_overlay.h"
+
 void SHARED_FN(void)
 {
     float mtx[4][4];

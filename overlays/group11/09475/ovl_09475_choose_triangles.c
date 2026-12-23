@@ -2,6 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
@@ -11,17 +12,11 @@ extern void effect_target_set_hide_effect(int, int);
 
 /* Tier 1.5: dst = a - b over xyzw. */
 #define VEC_SUB(dst, a, b)                                                                         \
-    __asm__ volatile("lqc2 $vf1,0(%1)\n\tlqc2 $vf2,0(%2)\n\tvsub.xyzw $vf1,$vf1,$vf2\n\tsqc2 $vf1,0(%0)" \
-                     :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b)                                                    \
-                     : "memory")
+    OVL_SUB_XYZW(dst, a, b)
 
 /* Tier 1.5: dst = src * s over xyzw, s passed as its IEEE bits in a GPR. */
 #define VEC_SCALE(dst, src, bits)                                                                  \
-    __asm__ volatile("lqc2 $vf1,0(%0)\n\tqmtc2 %2,$vf2\n\tvmulx.xyzw $vf1,$vf1,$vf2x\n\tsqc2 $vf1,0(%1)" \
-                     :                                                                             \
-                     : "r"(src), "r"(dst), "r"(bits)                                               \
-                     : "memory")
+    OVL_SCALE_XYZW_SRC_FIRST(dst, src, bits)
 
 static inline void copy_vec(void *dst, void *src)
 {

@@ -1,6 +1,7 @@
 #include "target_group.h"
 #include "character_node_init.h"
 #include "vector_ops.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     EgoChr *character;
@@ -216,11 +217,7 @@ void func_01B0E198(TargetGroupInit *args)
     for (i = 0; i < group->count; i++) {
         get_center(&group->targets[i].character, &position);
 #endif
-        __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(&sum) : "memory");
-        __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(&position) : "memory");
-        __asm__ volatile("lqc2 $vf3, 0(%0)" : : "r"(&sum) : "memory");
-        __asm__ volatile("vadd.xyz $vf3,$vf1,$vf2");
-        __asm__ volatile("sqc2 $vf3, 0(%0)" : : "r"(&sum) : "memory");
+        OVL_VEC3_ADD_SPLIT(&sum, &sum, &position);
     }
     {
         float invCount = 1.0f / group->count;

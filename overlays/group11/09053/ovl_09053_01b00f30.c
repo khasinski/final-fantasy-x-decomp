@@ -4,6 +4,7 @@
 #include "rotating_beam.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 extern ShapeDrawWork D_01B007A0;
 extern u8 D_01B05B60[];
 extern void sceVu0InterVectorXYZ(void *, const void *, const void *, float);
@@ -19,12 +20,7 @@ extern int effect_sound_seq_update(void *);
 
 static __inline__ void addPosition(float *out, float *left, float *right)
 {
-    __asm__ volatile (
-        "lqc2 $vf1, 0(%0)\n\t"
-        "lqc2 $vf2, 0(%1)"
-        : : "r"(left), "r"(right) : "memory");
-    __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
-    __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(out) : "memory");
+    OVL_ADD_XYZ_SPLIT_PAIR(out, left, right);
 }
 
 void func_01B00F30(void *task)

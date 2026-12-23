@@ -34,10 +34,6 @@ typedef struct {
 
 /* Add the xyz components in place while preserving w. */
 #define EMITTER_ADD_VECTOR(a, b)                                                                           \
-    __asm__ volatile(                                                                              \
-        "lqc2 $vf1,0(%0)\n\tlqc2 $vf2,0(%1)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1,0(%0)"         \
-        :                                                                                          \
-        : "r"(a), "r"(b)                                                                           \
-        : "memory")
+    VU0_ADD_XYZ_INPLACE(a, b)
 
 #endif

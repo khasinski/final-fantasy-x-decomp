@@ -2,6 +2,7 @@
 #include "p6_overlay.h"
 #include "vu0.h"
 #include "trail_effect.h"
+#include "vu0_overlay.h"
 
 typedef float Matrix[4][4];
 typedef struct {
@@ -45,10 +46,10 @@ static inline void build_strip(Strip *s) {
     Strip *sv = s;
     u8 *p;
     /* DEBT(REG): Keep the first colour destination in a1 through the scale calculation. */
-    register u32 *c0p asm("$5");
+    register u32 *c0p __asm__("$5");
     u32 *c1p;
     /* DEBT(REG): Hold the final colour destination in v1 across the VU conversions. */
-    register u32 *c2p asm("$3");
+    register u32 *c2p __asm__("$3");
     TrailHeader *header;
     EgoFloat4 *vertices;
     TrailPrim *primitive;
@@ -56,7 +57,7 @@ static inline void build_strip(Strip *s) {
     float t, step = 1.0f;
     int row, index;
     /* DEBT(REG): Load the 255.0f bit pattern in v0 for the transfer to vf31. */
-    register u32 scale asm("$2");
+    register u32 scale __asm__("$2");
     u32 c0, c1, c2;
 
     p = s->backing;
@@ -106,19 +107,10 @@ static inline void build_strip(Strip *s) {
     /* DEBT(ORDER): Finish the outer vector before using v0 for the colour scale. */
     __asm__("" : "+r"(c0p) : "m"(outer) : "$2");
     scale = 0x437f0000;
-    __asm__ volatile("qmtc2 %0, $vf31" : : "r"(scale));
-    __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(sv->colors[2]) : "memory");
-    __asm__ volatile("vmulx.xyzw $vf30, $vf30, $vf31x");
-    __asm__ volatile("vftoi0.xyzw $vf30, $vf30");
-    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(c0p) : "memory");
-    __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(sv->colors[1]) : "memory");
-    __asm__ volatile("vmulx.xyzw $vf30, $vf30, $vf31x");
-    __asm__ volatile("vftoi0.xyzw $vf30, $vf30");
-    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(c1p) : "memory");
-    __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(sv->colors[0]) : "memory");
-    __asm__ volatile("vmulx.xyzw $vf30, $vf30, $vf31x");
-    __asm__ volatile("vftoi0.xyzw $vf30, $vf30");
-    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(c2p) : "memory");
+    VU0_QMTC2(31, scale);
+    OVL_SCALE_FTOI0_VF31X_SPLIT(c0p, sv->colors[2]);
+    OVL_SCALE_FTOI0_VF31X_SPLIT(c1p, sv->colors[1]);
+    OVL_SCALE_FTOI0_VF31X_SPLIT(c2p, sv->colors[0]);
     t = 0.0f;
     sceVu0ScaleVector(&center, &delta, t);
     sceVu0AddVector(&center, &center, &start);

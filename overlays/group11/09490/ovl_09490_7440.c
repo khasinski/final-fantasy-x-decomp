@@ -3,6 +3,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 extern P8PppMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[4][4];
 extern float g_pppCameraMatrix[4][4];
@@ -72,8 +73,8 @@ s32 particle_mgr_update_gated(P8PppMgr *manager, u8 *packet) {
                     case 2:
                         MMI_COPY_VEC_A3(mat[0], cur->basis.matrix[0]);
                         /* DEBT(FAKE): hand-scheduled row copy uses the destination already in s2. */
-                        __asm__ volatile("lq $7, 0(%1)" : : "r"(mat[1]), "r"(cur->basis.matrix[1]), "g"(mat[1]) : "$7");
-                        __asm__ volatile("sq $7, 0($18)" : : : "memory");
+                        OVL_LQ_A3_IN3(mat[1], cur->basis.matrix[1]);
+                        OVL_SQ_A3_S2(mat[1]);
                         /* DEBT(ORDER): Keep lq/sq split on mat[2]/mat[3] so ee-gcc keeps mat[1] (sp+16) in v1 and mat[2] (sp+32) in s8 (merging swaps them). */
                         MMI_COPY_LQ_A3(mat[2], cur->basis.matrix[2]);
                         MMI_COPY_SQ_A3(mat[2]);

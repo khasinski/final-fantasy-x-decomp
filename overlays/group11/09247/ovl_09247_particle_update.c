@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "p6_overlay.h"
+#include "vu0_overlay.h"
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[16];
 extern float g_pppWorldViewMatrix[16];
@@ -58,21 +59,7 @@ void func_01B04280(Update *ctx)
             float *end = o->dst40;
             framePair[0] = frames;
             framePair[1] = o->duration;
-            __asm__ volatile("lqc2 $vf31, 0(%0)\n"
-                             "vitof0.xyzw $vf31xyzw, $vf31xyzw\n"
-                             "vdiv Q, $vf31x, $vf31y\n"
-                             "lqc2 $vf30, 0(%1)\n"
-                             "lqc2 $vf29, 0(%2)\n"
-                             "vsub.xyzw $vf30xyzw, $vf30xyzw, $vf29xyzw\n"
-                             "vwaitq\n"
-                             "vmulq.xyzw $vf30xyzw, $vf30xyzw, Q\n"
-                             "vadd.xyzw $vf29xyzw, $vf29xyzw, $vf30xyzw\n"
-                             "vftoi12.xyzw $vf29xyzw, $vf29xyzw\n"
-                             "vitof0.xyzw $vf29, $vf29\n"
-                             "sqc2 $vf29, 0(%0)"
-                             :
-                             : "r"(color), "r"(start), "r"(end)
-                             : "memory");
+            OVL_FADE_FIX12(color, start, end);
             if (frames == 0) {
                 o->flags &= ~1U;
             }
@@ -95,11 +82,7 @@ void func_01B04280(Update *ctx)
     {
         Transform *owner = o->owner;
         float f = owner->f13C;
-        __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(scale) : "memory");
-        __asm__ volatile("lqc2 $vf29, 0(%0)" : : "r"(scale) : "memory");
-        __asm__ volatile("qmtc2 %0, $vf30" : : "r"(f));
-        __asm__ volatile("vmulx.xyz $vf29xyz, $vf31xyz, $vf30x");
-        __asm__ volatile("sqc2 $vf29, 0(%0)" : : "r"(scale) : "memory");
+        OVL_VEC3_SCALE_SPLIT(scale, scale, f);
         sceVu0MulVector(scale, scale, owner->vec130);
     }
     scale[3] = 1.0f;

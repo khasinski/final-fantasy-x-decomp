@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 typedef struct Ovl09493Cfg {
     s32 unk00;
     s32 count;
@@ -172,16 +173,7 @@ void func_01B01F20(void) {
                 float *pC0 = item->vC0;
                 float neg_d = -(float)item->unkD0;
                 /* DEBT(REG): Transfer MFC1 bits through v1 to QMTC2. */
-                __asm__ volatile("mfc1     %0, %1\n"
-                                 "lqc2     $vf1, 0(%2)\n"
-                                 "qmtc2.ni %0, $vf2\n"
-                                 "vdiv     Q, $vf0w, $vf2x\n"
-                                 "vwaitq\n"
-                                 "vmulq.xyz $vf1, $vf1, Q\n"
-                                 "sqc2     $vf1, 0(%3)"
-                                 : "=&r"(raw)
-                                 : "f"(neg_d), "r"(item->vB0), "r"(pC0)
-                                 : "memory");
+                OVL_DIV_XYZ_F(pC0, item->vB0, neg_d, raw);
             }
             sceVu0CopyMatrix(item->mat00, item->mat40);
             item->v80[0] = 0;

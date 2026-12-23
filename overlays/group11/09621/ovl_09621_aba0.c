@@ -1,4 +1,5 @@
 #include "p6_overlay.h"
+#include "vu0_overlay.h"
 
 extern EgoClass D_01B050F0; /* EgoBgValL */
 extern void yiGetBackColor(void *);
@@ -38,21 +39,7 @@ void func_01B0ABA0(EgoAttachArg *arg) {
         {
             char *one30 = base + 0x30;
             char *zero40 = base + 0x40;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "vitof0.xyzw $vf30, $vf31\n"
-                             "sqc2     $vf30, 0(%1)\n"
-                             "vsub.xyzw $vf31, $vf0, $vf0\n"
-                             "sqc2     $vf31, 0(%2)\n"
-                             "sqc2     $vf31, 0(%3)\n"
-                             "vaddw.xyz $vf31, $vf0, $vf0w\n"
-                             "vmove.w  $vf31, $vf0\n"
-                             "sqc2     $vf31, 0(%4)\n"
-                             "sqc2     $vf31, 0(%5)\n"
-                             "sqc2     $vf31, 0(%6)\n"
-                             "sqc2     $vf31, 0(%7)"
-                             :
-                             : "r"(color), "r"(back), "r"(zero70), "r"(zero40), "r"(one50), "r"(one60), "r"(one20), "r"(one30)
-                             : "memory");
+            OVL_LIGHT_INIT(color, back, zero70, zero40, one50, one60, one20, one30);
             yiSetColorScale(one20);
         }
     }

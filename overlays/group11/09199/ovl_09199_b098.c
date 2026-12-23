@@ -6,6 +6,7 @@
 #include "target_group.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct {
     u8 pad00[0x18];
     u32 state;      /* 0x18 */
@@ -552,7 +553,7 @@ next_chr:
                 CameraAngle *angle;
                 /* DEBT(FAKE): Retail recomputes the message address from $sp here instead of reusing the
                  * register that already holds it. */
-                __asm__("addiu %0, $sp, 112" : "=r"(angle));
+                OVL_STACK_ADDRESS(angle, 112, &m70.cameraAngle);
                 EgoCam_set_roll(angle);
             }
         }

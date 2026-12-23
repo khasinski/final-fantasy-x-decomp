@@ -2,6 +2,7 @@
 #include "trail_effect.h"
 #include "sprite_animation.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef float Matrix[4][4];
 typedef struct {
@@ -183,17 +184,10 @@ static inline void draw_emitter(EgoIter *it)
         sceVu0MulMatrix(matrices.projected, D_01B009C0, matrices.local);
         step_sprite_animation(state, animation, &spriteDraw, 1);
         if (!D_01B00040) {
-            __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(p) : "memory");
-            __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(v) : "memory");
-            __asm__ volatile("lqc2 $vf3, 0(%0)" : : "r"(p) : "memory");
-            __asm__ volatile("vadd.xyz $vf3, $vf1, $vf2");
-            __asm__ volatile("sqc2 $vf3, 0(%0)" : : "r"(p) : "memory");
+            OVL_VEC3_ADD_SPLIT(p, p, v);
             if (e->projected) {
                 v->x = 0.85f;
-                __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(v) : "memory");
-                __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(v) : "memory");
-                __asm__ volatile("vmulx.xyz $vf2, $vf2, $vf1x");
-                __asm__ volatile("sqc2 $vf2, 0(%0)" : : "r"(v) : "memory");
+                OVL_VEC3_SCALE_BY_X_SPLIT(v, v, v);
             } else
                 v->y *= 0.85f;
             v->w *= 0.75f;

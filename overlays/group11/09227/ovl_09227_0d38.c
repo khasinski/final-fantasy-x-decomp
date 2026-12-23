@@ -6,6 +6,7 @@
 #include "oef_overlay.h"
 #include "vu0.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 
 extern Slot80 D_01B012D0;
 extern Slot80 D_01B01350;
@@ -76,7 +77,7 @@ int func_01B00D38(void)
         sceVu0ScaleVector(&w[0], &w[0], 100.0f);
         sceVu0ScaleVector(&w[4], &w[4], 100.0f);
         sceVu0ScaleVector(&w[8], &w[8], 100.0f);
-        __asm__("por %0,$0,$0" : "=r"(zz)); *(u_long128 *)&w[12] = zz;
+        OVL_ZERO_128(zz); *(u_long128 *)&w[12] = zz;
         w[15] = 1.0f;
         pppGetRotMatrixZ(r, 0x4000);
         sceVu0MulMatrix(m, w, r);
@@ -100,8 +101,7 @@ int func_01B00D38(void)
             dz = ta2 - tb2;
             q = dx * dx + dz * dz;
             D_01D01514 = q;
-            __asm__ volatile("mfc1 %1, %2\n\tqmtc2 %1, $vf2\n\t.word 0x4A0203BD\n\tvwaitq\n\tvaddq.x $vf2, $vf0, Q\n\tqmfc2 %1, $vf2\n\tmtc1 %1, %0"
-                             : "=f"(q), "=&r"(tmp) : "f"(q), "m"(D_01D01514));
+            OVL_SQRT_MEM(q, q, tmp, D_01D01514);
             D_01D01514 = q;
         }
         hm = &D_01B013D0;

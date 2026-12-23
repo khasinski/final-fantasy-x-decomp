@@ -3,6 +3,7 @@
  */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern int D_01B00450[];
 extern u8 D_01B00458[0x38];
@@ -12,8 +13,7 @@ extern u8 D_01B011C0[];
 #define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
 #define VEC3_SCALE_L(d, a, ki) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tqmtc2.ni %2, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%0)\n1:" \
-                     : : "r"(d), "r"(a), "r"(ki) : "memory")
+    OVL_VEC3_SCALE_L(d, a, ki)
 
 float rcVec3fLength(Vec4 *v);
 int MsGetBattleScene(void);

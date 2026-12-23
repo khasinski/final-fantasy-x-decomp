@@ -4,6 +4,7 @@
 #include "../../triangle_particle_mesh.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 void func_01B015A0(Mesh *mesh, Particle *p)
 {
     float xyz[4][4];
@@ -47,15 +48,7 @@ void func_01B015A0(Mesh *mesh, Particle *p)
             p->center[2] = xyz[0][2] + xyz[1][2] + xyz[2][2];
             p->center[3] = 1;
 
-            __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                             "qmtc2    %1, $vf2\n"
-                             "vdiv     Q, $vf0w, $vf2x\n"
-                             "vwaitq\n"
-                             "vmulq.xyz $vf1, $vf1, Q\n"
-                             "sqc2     $vf1, 0(%0)"
-                             :
-                             : "r"(p->center), "r"(3.0f)
-                             : "memory");
+            OVL_DIV_XYZ_INPLACE(p->center, 3.0f);
             p->offset[0] = 0;
             p->offset[1] = 0;
             p->offset[2] = 0;

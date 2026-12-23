@@ -9,6 +9,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct {
     EgoRing ring;
     u8 pad38[8];
@@ -247,16 +248,7 @@ draw:
                     mat[0][0] = scale;
                     work.sc[0] = eff_sin_t[(rot >> 4) & 0xFFF];
                     work.sc[1] = eff_sin_t[((rot + 0x4000) >> 4) & 0xFFF];
-                    __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(work.sc) : "memory");
-                    __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(mat) : "memory");
-                    __asm__ volatile("lqc2 $vf29, 0x10(%0)" : : "r"(mat) : "memory");
-                    __asm__ volatile("vmove.xyzw $vf28, $vf30");
-                    __asm__ volatile("vmulay.xyzw ACC, $vf30, $vf31y");
-                    __asm__ volatile("vmaddx.xyzw $vf30, $vf29, $vf31x");
-                    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(mat) : "memory");
-                    __asm__ volatile("vmulay.xyzw ACC, $vf29, $vf31y");
-                    __asm__ volatile("vmsubx.xyzw $vf29, $vf28, $vf31x");
-                    __asm__ volatile("sqc2 $vf29, 0x10(%0)" : : "r"(mat) : "memory");
+                    OVL_ROTATE_XY_SPLIT(mat, work.sc);
                     to_screen(mtx, mat);
                     if (p->growth < 0.7f) {
                         p->growth += 0.07f;

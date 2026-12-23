@@ -2,6 +2,7 @@
 #include "../../camera_commands.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 
 typedef struct EgoCam EgoCam;
 struct EgoCam {
@@ -95,17 +96,7 @@ int EgoCam_init(CameraInit *a)
     }
 
     v = n->vec20;
-    __asm__ volatile("sqc2     $vf0, 0x0(%0)\n"
-                     "sqc2     $vf0, 0x10(%0)\n"
-                     "sqc2     $vf0, 0x20(%0)\n"
-                     "sqc2     $vf0, 0x30(%0)\n"
-                     "sqc2     $vf0, 0x40(%0)\n"
-                     "sqc2     $vf0, 0x90(%0)\n"
-                     "sqc2     $vf0, 0xA0(%0)\n"
-                     "sqc2     $vf0, 0xC0(%0)"
-                     :
-                     : "r"(v)
-                     : "memory");
+    OVL_CAMERA_RESET(v);
 
     n->w12C = 0;
     n->w128 = 0;

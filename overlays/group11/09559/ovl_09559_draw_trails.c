@@ -3,6 +3,7 @@
 #include "transform_point.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct {
     float end[4], start[4];
     void *shape;
@@ -18,10 +19,7 @@ extern int func_002EC198(double, double);
 
 /* Interpolate the xyz coordinates of two trail endpoints. */
 #define LERP_POINT(dst, start, end, t) \
-    __asm__ volatile ("lqc2 $vf9, 0(%1)\n\tlqc2 $vf10, 0(%2)\n\t" \
-        "qmtc2 %3, $vf11\n\tvsub.xyz $vf10, $vf10, $vf9\n\t" \
-        "vmulx.xyz $vf10, $vf10, $vf11x\n\tvadd.xyz $vf10, $vf10, $vf9\n\t" \
-        "sqc2 $vf10, 0(%0)" : : "r"(dst), "r"(start), "r"(end), "r"(t) : "memory")
+    OVL_LERP_XYZ(dst, start, end, t)
 
 void func_01B05C68(void)
 {

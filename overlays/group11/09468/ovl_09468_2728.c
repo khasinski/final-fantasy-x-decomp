@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "p6_overlay.h"
+#include "vu0_overlay.h"
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[16];
 extern float g_pppWorldViewMatrix[16];
@@ -39,20 +40,7 @@ void ovl_09468_2728(void *node, void *unused)
         u16 t0 = (u16)o->framesLeft;
         tmp[1] = o->duration;
         tmp[0] = a2;
-        __asm__ volatile("lqc2 $vf31, 0(%0)\n"
-                         "vitof0.xyzw $vf31xyzw, $vf31xyzw\n"
-                         "vdiv Q, $vf31x, $vf31y\n"
-                         "lqc2 $vf30, 0(%1)\n"
-                         "lqc2 $vf29, 0(%2)\n"
-                         "vsub.xyzw $vf30xyzw, $vf30xyzw, $vf29xyzw\n"
-                         "vwaitq\n"
-                         "vmulq.xyzw $vf30xyzw, $vf30xyzw, Q\n"
-                         "vadd.xyzw $vf29xyzw, $vf29xyzw, $vf30xyzw\n"
-                         "vftoi12.xyzw $vf29xyzw, $vf29xyzw\n"
-                         "sqc2 $vf29, 0(%0)"
-                         :
-                         : "r"(tmp), "r"(o->col30), "r"(o->dst40)
-                         : "memory");
+        OVL_FADE_FTOI12(tmp, o->col30, o->dst40);
         o->particle.scale[0] = (u16)tmp[0];
         o->particle.scale[1] = (u16)tmp[1];
         o->particle.scale[2] = (u16)tmp[2];
@@ -76,15 +64,7 @@ void ovl_09468_2728(void *node, void *unused)
         Ovl9468Owner *w50 = o->owner;
         float f = w50->f13C;
         int bits;
-        __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                         "lqc2     $vf29, 0(%1)\n"
-                         "mfc1     %0, %2\n"
-                         "qmtc2    %0, $vf30\n"
-                         "vmulx.xyz $vf29xyz, $vf31xyz, $vf30x\n"
-                         "sqc2     $vf29, 0(%1)"
-                         : "=&r"(bits)
-                         : "r"(scale), "f"(f)
-                         : "memory");
+        OVL_VEC3_SCALE_INPLACE_F(scale, f, bits);
         sceVu0MulVector(scale, scale, w50->vec130);
     }
     scale[3] = 1.0f;

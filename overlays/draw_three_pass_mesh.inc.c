@@ -5,6 +5,7 @@
  * The including file defines DRAW_THREE_PASS_MESH, GET_VIEW, EFFECT, TEXTURES and MESH_EFFECT_TYPE. */
 #include "vu0.h"
 #include "three_pass_mesh_state.h"
+#include "vu0_overlay.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
@@ -51,23 +52,16 @@ extern unsigned long g_GsEnvInitPacket[];
 static inline void transform(Vec out, Matrix m, Vec in, int project)
 {
     if (project) {
-        __asm__ volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x10(%1)\n\tlqc2 $vf3, 0x20(%1)\n\tlqc2 $vf4, 0x30(%1)\n\t"
-                         "vmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf6,$vf4,$vf5w\n\t"
-                         "vdiv Q,$vf0w,$vf6w\n\tvwaitq\n\tvmulq.xyz $vf6,$vf6,Q\n\tsqc2 $vf6, 0(%0)"
-                         : : "r"(out), "r"(m), "r"(in) : "memory");
+        OVL_PROJECT_POINT(out, m, in);
     } else {
-        __asm__ volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x10(%1)\n\tlqc2 $vf3, 0x20(%1)\n\tlqc2 $vf4, 0x30(%1)\n\t"
-                         "vmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf6,$vf4,$vf5w\n\t"
-                         "sqc2 $vf6, 0(%0)"
-                         : : "r"(out), "r"(m), "r"(in) : "memory");
+        OVL_APPLY_MATRIX(out, m, in);
     }
 }
 
 /* STQ: the texture coordinates divided by the clip w; returns the next quadword. */
 static inline Qword *stq(Qword *out, Vec st, float w)
 {
-    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tqmtc2 %2, $vf2\n\tvdiv Q,$vf0w,$vf2x\n\tvwaitq\n\tvmulq.xyz $vf1,$vf1,Q\n\tsqc2 $vf1, 0(%0)"
-                     : : "r"(out), "r"(st), "r"(w) : "memory");
+    OVL_DIV_XYZ(out, st, w);
     return out + 1;
 }
 

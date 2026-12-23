@@ -1,4 +1,5 @@
 #include "model_particle_scene.h"
+#include "vu0_overlay.h"
 
 extern ParticleScene9607 *D_01B0A988;
 extern u32 D_01B0A97C;
@@ -14,7 +15,7 @@ extern void func_01B013D8(void);
 extern void func_01B01628(void);
 
 #define COPY_VEC(dst, src) \
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
+    MMI_COPY_VEC_A3(dst, src)
 
 void func_01B012B8(void) {
     float v0[4];

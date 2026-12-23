@@ -30,7 +30,7 @@ static inline void prepareProgram4(AnimationNodeInit *command, AnimationNodeInit
                                    AnimationPrograms *programs, void *table, ParticleNode *owner)
 {
     /* DEBT(REG): Keep the data address in v0 while a1 carries the program index. */
-    register void *data asm("$2") = table;
+    register void *data __asm__("$2") = table;
     command->object = object;
     message->parent = owner;
     command->transform = transform;
@@ -50,7 +50,7 @@ static inline void prepareRestart(AnimationNodeInit *command, AnimationNodeInit 
     /* DEBT(REG): Keep the data address in a1 through the transform store. */
     void *data = table;
     /* DEBT(REG): Use v1 for the parent while a0 holds the animation node. */
-    register ParticleNode *parent asm("$3") = owner;
+    register ParticleNode *parent __asm__("$3") = owner;
     command->object = object;
     message->parent = parent;
     command->transform = transform;

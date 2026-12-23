@@ -2,6 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 static inline void copy_vec(void *dst, void *src) {
     /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps spill slots at 92(sp)/88(sp)/84(sp) (merging rotates them to 88/84/92). */
     MMI_COPY_LQ_A3(dst, src);
@@ -10,19 +11,11 @@ static inline void copy_vec(void *dst, void *src) {
 
 /* Subtract the interpolated position from the spline endpoint. */
 #define ENDPOINT_DELTA(end, delta)                                                                 \
-    __asm__ volatile(                                                                              \
-        "lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%1)"    \
-        :                                                                                          \
-        : "r"(end), "r"(delta)                                                                     \
-        : "memory")
+    OVL_SUB_XYZ_FROM(delta, end)
 
 /* Advance the fading particle by its displacement vector. */
 #define ADVANCE_POSITION(pos, velocity)                                                            \
-    __asm__ volatile(                                                                              \
-        "lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"    \
-        :                                                                                          \
-        : "r"(pos), "r"(velocity)                                                                  \
-        : "memory")
+    VU0_ADD_XYZ_INPLACE(pos, velocity)
 
 extern u8 *D_01B08E28;
 extern u8 D_01B08D60[];

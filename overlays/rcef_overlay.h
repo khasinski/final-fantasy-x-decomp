@@ -5,6 +5,7 @@
 #include "ffx/rcef_obj.h"
 #include "ffx/oef2.h"
 #include "ffx/rc_bg_ext.h"
+#include "vu0_overlay.h"
 
 extern RcefMainCtx D_00313CB0;
 extern s32 D_00313E50;
@@ -66,10 +67,8 @@ s8 Ch_ModelSetHide(struct Chr *chr, s32 i, s32 v); /* 0x00110BC8 */
 /* One-block VU0 vector helpers (xyz only): all address operands are materialised before the block.
  * VEC3_SUB: d = a - b; VEC3_SCALE: d = a * (scalar bit pattern in an int register). */
 #define VEC3_SUB(d, a, b) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvsub.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
+    RC_VEC3_SUB(d, a, b)
 #define VEC3_SCALE(d, a, ki) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tqmtc2.ni %2, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(ki) : "memory")
+    RC_VEC3_SCALE(d, a, ki)
 
 #endif /* FFX_RCEF_OVERLAY_H */

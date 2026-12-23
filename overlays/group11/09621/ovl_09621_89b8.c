@@ -8,6 +8,7 @@
 #include "transform_node_init.h"
 #include "vector_ops.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));
 
@@ -901,9 +902,9 @@ again:
                         float *pv1;
                         MsGetChrBtlPos(*ptr, a.center.position);
                         pv0 = a.center.position;
-                        OVL_VEC3_OP("vsub", pv0, pv0, origin);
+                        OVL_VEC3_SUB(pv0, pv0, origin);
                         pv1 = pv0;
-                        OVL_VEC3_OP("vadd", sum, sum, pv1);
+                        OVL_VEC3_ADD(sum, sum, pv1);
                         n++;
                     }
                 }
@@ -933,22 +934,12 @@ again:
                 float *pos_v0;
                 float f25;
                 r2_4_1.p = a.center.position;
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "lqc2     $vf29, 0(%1)"
-                                 :
-                                 : "r"(sum), "r"(r2_4_1)
-                                 : "memory");
-                __asm__ volatile("qmtc2    %0, $vf30\n"
-                                 "vmulx.xyz $vf29, $vf31, $vf30x\n"
-                                 "sqc2     $vf29, 0(%1)"
-                                 :
-                                 : "r"(inverse), "r"(r2_4_1)
-                                 : "memory", "$5");
+                OVL_VEC3_SCALE_SPLIT_PAIR(r2_4_1.p, sum, inverse);
                 r_5_1.p = r[SLOT_RESULT];
                 pos_v0 = r2_4_1.p;
                 /* DEBT(ORDER): Keep pos_v0 live at this point. */
                 __asm__("" : "+r"(r_5_1), "+r"(pos_v0));
-                OVL_VEC3_OP("vadd", r_5_1.p, origin, pos_v0);
+                OVL_VEC3_ADD(r_5_1.p, origin, pos_v0);
                 f25 = 0.7f / 25.0f;
                 /* DEBT(ORDER): Keep memory accesses on their original side of register setup. */
                 __asm__("");

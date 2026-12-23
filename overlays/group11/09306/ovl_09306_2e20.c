@@ -2,6 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct Ctx2E20 Ctx2E20;
 typedef struct EgoMoveVec EgoMoveVec;
 
@@ -72,14 +73,7 @@ void func_01B02E20(Ctx2E20 *ctx) {
         sceVu0ScaleVector(tmp, tmp, n->unk44);
         {
             float *dst = n->unk20;
-            __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                             "lqc2     $vf2, 0(%1)\n"
-                             "lqc2     $vf3, 0(%2)\n"
-                             "vadd.xyz $vf3, $vf1, $vf2\n"
-                             "sqc2     $vf3, 0(%2)"
-                             :
-                             : "r"(n->unk30), "r"(tmp), "r"(dst)
-                             : "memory");
+            OVL_VEC3_ADD_SRC_FIRST(dst, n->unk30, tmp);
         }
     }
 }

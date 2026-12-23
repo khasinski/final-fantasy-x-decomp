@@ -1,5 +1,6 @@
 #include "animated_particle_slot.h"
 #include "model_particle_scene.h"
+#include "vu0_overlay.h"
 
 extern ParticleScene9607 *EFFECT;
 extern P8PppMgr RESOURCES[];
@@ -34,13 +35,7 @@ void EMIT_ORIGIN(void) {
         radial[2] = op_random(100.0f);
         sceVu0ApplyMatrix(offset, mat, radial);
 
-        __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                         "lqc2     $vf2, 0(%1)\n"
-                         "vadd.xyz $vf1, $vf1, $vf2\n"
-                         "sqc2     $vf1, 0(%2)"
-                         :
-                         : "r"(origin), "r"(offset), "r"(p->pos)
-                         : "memory");
+        VU0_ADD_XYZ_SRC_FIRST(p->pos, origin, offset);
 
         p->pos[1] += op_random(30.0f) + 10.0f;
         p->velocity[0] = op_random(0.1f);

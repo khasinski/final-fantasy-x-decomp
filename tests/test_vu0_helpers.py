@@ -65,6 +65,210 @@ CASES.update({
              "KE_BMP_TRI_NEXT(a0, a1, a2, KE_BMP_EMIT1, KE_BMP_LIGHT2, 2); a0 &= 0xC0; STOP_IF(a0); "
              "KE_BMP_TRI_FINISH(a0, a1, a2); a0 = 0;"),
 })
+# overlays/vu0_overlay.h
+CASES.update({
+    "OVL_SUB_XYZ": call("OVL_SUB_XYZ", "ppp"),
+    "OVL_SUB_XYZ_SRC_FIRST": call("OVL_SUB_XYZ_SRC_FIRST", "ppp"),
+    "OVL_SUB_XYZ_FROM": call("OVL_SUB_XYZ_FROM", "pp"),
+    "OVL_ADD_XYZ_DST_SECOND": call("OVL_ADD_XYZ_DST_SECOND", "ppp"),
+    "OVL_ADD_XYZ_NR": call("OVL_ADD_XYZ_NR", "ppp"),
+    "OVL_SUB_XYZW": call("OVL_SUB_XYZW", "ppp"),
+    "OVL_SUB_XYZW_DST_SECOND": call("OVL_SUB_XYZW_DST_SECOND", "ppp"),
+    "OVL_VEC3_ADD": call("OVL_VEC3_ADD", "ppp"),
+    "OVL_VEC3_ADD_SRC_FIRST": call("OVL_VEC3_ADD_SRC_FIRST", "ppp"),
+    "OVL_COPY_XYZ": call("OVL_COPY_XYZ", "pp"),
+    "OVL_SCALE_XYZ_INPLACE": call("OVL_SCALE_XYZ_INPLACE", "pf"),
+    "OVL_SCALE_XYZW_SRC_FIRST": call("OVL_SCALE_XYZW_SRC_FIRST", "ppf"),
+    "OVL_VEC4_SCALE": call("OVL_VEC4_SCALE", "ppf"),
+    "OVL_SCALE_XYZ_F": ("Xppf", "OVL_SCALE_XYZ_F(a1, a2, a3, a0);"),
+    "OVL_SCALE_XYZ_V1": call("OVL_SCALE_XYZ_V1", "ppf"),
+    "OVL_SCALE_XYZ_A3": call("OVL_SCALE_XYZ_A3", "ppf"),
+    "OVL_VEC3_SCALE_F": ("Xppf", "OVL_VEC3_SCALE_F(a1, a2, a3, a0);"),
+    "OVL_VEC3_SCALE_INPLACE_F": ("Xpf", "OVL_VEC3_SCALE_INPLACE_F(a1, a2, a0);"),
+    "OVL_VEC3_SCALE_INPLACE_NR": call("OVL_VEC3_SCALE_INPLACE_NR", "pf"),
+    "OVL_VEC3_SCALE_L": call("OVL_VEC3_SCALE_L", "ppf"),
+    "OVL_SCALE_XYZ_VF9": ("Xpf", "OVL_SCALE_XYZ_VF9(a1, a2, a0);"),
+    "OVL_SCALE_ROW": call("OVL_SCALE_ROW", "pf"),
+    "OVL_DIV_XYZ": call("OVL_DIV_XYZ", "ppf"),
+    "OVL_DIV_XYZ_INPLACE": call("OVL_DIV_XYZ_INPLACE", "pf"),
+    "OVL_DIV_XYZ_F": ("Xppf", "OVL_DIV_XYZ_F(a1, a2, a3, a0);"),
+    "OVL_VEC3_SUB": call("OVL_VEC3_SUB", "ppp"),
+    "OVL_ADD_XYZ_SPLIT": call("OVL_ADD_XYZ_SPLIT", "ppp"),
+    "OVL_SUB_XYZ_SPLIT": call("OVL_SUB_XYZ_SPLIT", "ppp"),
+    "OVL_ADD_XYZ_SPLIT_IN2": call("OVL_ADD_XYZ_SPLIT_IN2", "ppp"),
+    "OVL_ADD_XYZ_SPLIT_PAIR": call("OVL_ADD_XYZ_SPLIT_PAIR", "ppp"),
+    "OVL_ADD_XYZ_SPLIT_LOAD": call("OVL_ADD_XYZ_SPLIT_LOAD", "ppp"),
+    "OVL_DIV_XYZ_SPLIT": call("OVL_DIV_XYZ_SPLIT", "ppf"),
+    "OVL_VEC3_ADD_SPLIT": call("OVL_VEC3_ADD_SPLIT", "ppp"),
+    "OVL_VEC3_ADD_SPLIT_IN3": call("OVL_VEC3_ADD_SPLIT_IN3", "ppp"),
+    "OVL_VEC3_SCALE_BY_X_SPLIT": call("OVL_VEC3_SCALE_BY_X_SPLIT", "ppp"),
+    "OVL_VEC3_SCALE_SPLIT": call("OVL_VEC3_SCALE_SPLIT", "ppf"),
+    "OVL_VEC3_SCALE_SPLIT_PAIR": call("OVL_VEC3_SCALE_SPLIT_PAIR", "ppf"),
+    "OVL_SCALE_FTOI0_VF31X_SPLIT": ("ppf", "VU0_QMTC2(31, a2); OVL_SCALE_FTOI0_VF31X_SPLIT(a0, a1);"),
+    "OVL_LENGTH_XYZ_V0": call("OVL_LENGTH_XYZ_V0", "Fp"),
+    "OVL_LENGTH_XZ": call("OVL_LENGTH_XZ", "Fp"),
+    "OVL_SQRT_Y": call("OVL_SQRT_Y", "Fp"),
+    "OVL_SQRT_Y_BEGIN": ("Ip", "OVL_SQRT_Y_BEGIN(a1); OVL_GET_Q(a0);"),
+    "OVL_SQRT_MEM": ("FXfp", "OVL_SQRT_MEM(a0, a2, a1, *(int *)a3);"),
+    "OVL_SQRT_ORDERED": call("OVL_SQRT_ORDERED", "Ff"),
+    "OVL_NORMALIZE_XYZ": ("Xpp", "OVL_NORMALIZE_XYZ(a1, a0, a2);"),
+    "OVL_SCALE_XYZ_BITS_FIRST": call("OVL_SCALE_XYZ_BITS_FIRST", "ppf"),
+    "OVL_RANDOM_FLOAT": ("F", "OVL_RANDOM_FLOAT(a0);"),
+    "OVL_RANDOM_VELOCITY": call("OVL_RANDOM_VELOCITY", "ppp"),
+    "OVL_APPLY_MATRIX": call("OVL_APPLY_MATRIX", "ppp"),
+    "OVL_PROJECT_POINT": call("OVL_PROJECT_POINT", "ppp"),
+    "OVL_SCREEN_OFFSET": ("ppph", "OVL_SCREEN_OFFSET(a0, a1, a2, a3);"),
+    "OVL_SCREEN_OFFSET_SPLIT": ("ppph", "OVL_SCREEN_OFFSET_SPLIT(a0, a1, a2, a3);"),
+    "OVL_MUL_MATRIX": call("OVL_MUL_MATRIX", "ppp"),
+    "OVL_MUL_MATRIX_NR": call("OVL_MUL_MATRIX_NR", "ppp"),
+    "OVL_MUL_MATRIX_DST_LAST": call("OVL_MUL_MATRIX_DST_LAST", "ppp"),
+    "OVL_ROTATE_XY": call("OVL_ROTATE_XY", "pp"),
+    "OVL_ROTATE_XY_M_FIRST": call("OVL_ROTATE_XY_M_FIRST", "pp"),
+    "OVL_ROTATE_XY_SPLIT": call("OVL_ROTATE_XY_SPLIT", "pp"),
+    "OVL_LERP_XYZ": call("OVL_LERP_XYZ", "pppf"),
+    "OVL_PLANE_POINT": call("OVL_PLANE_POINT", "ppppp"),
+    "OVL_ORBIT_AXES": call("OVL_ORBIT_AXES", "pppppp"),
+    "OVL_POINT_AT_DISTANCE": call("OVL_POINT_AT_DISTANCE", "pppp"),
+    "OVL_TRAIL_SIDE": ("Xpppp", "OVL_TRAIL_SIDE(a1, a2, a3, a4, a0);"),
+    "OVL_CENTER_TRIANGLE": call("OVL_CENTER_TRIANGLE", "pppp"),
+    "OVL_FTOI4XY_NR": call("OVL_FTOI4XY_NR", "pp"),
+    "OVL_FTOI4XY": call("OVL_FTOI4XY", "pp"),
+    "OVL_APPROACH": call("OVL_APPROACH", "ppp"),
+    "OVL_APPROACH_FTOI0": call("OVL_APPROACH_FTOI0", "pppp"),
+    "OVL_APPROACH_2": call("OVL_APPROACH_2", "ppppp"),
+    "OVL_APPROACH_2_NR": call("OVL_APPROACH_2_NR", "ppppp"),
+    "OVL_STEP": call("OVL_STEP", "ppp"),
+    "OVL_STEP_FTOI0": call("OVL_STEP_FTOI0", "pppp"),
+    "OVL_STEP_2": call("OVL_STEP_2", "ppppp"),
+    "OVL_STEP_Y_FTOI0": call("OVL_STEP_Y_FTOI0", "pppp"),
+    "OVL_COPY_FTOI0": call("OVL_COPY_FTOI0", "ppp"),
+    "OVL_MUL_FTOI0": call("OVL_MUL_FTOI0", "ppp"),
+    "OVL_FADE_FTOI12": ("ipp", "OVL_FADE_FTOI12(a0, a1, a2);"),
+    "OVL_FADE_FIX12": ("ipp", "OVL_FADE_FIX12(a0, a1, a2);"),
+    "OVL_COPY_2": call("OVL_COPY_2", "pppp"),
+    "OVL_SUB_XYZW_2": call("OVL_SUB_XYZW_2", "pppppp"),
+    "OVL_SUB_XYZW_2_NR": call("OVL_SUB_XYZW_2_NR", "pppppp"),
+    "OVL_STORE_UNIT_W_ONE": call("OVL_STORE_UNIT_W_ONE", "ppp"),
+    "OVL_STORE_UNIT_W_ONE_SPLIT": call("OVL_STORE_UNIT_W_ONE_SPLIT", "ppp"),
+    "OVL_FILL_FTOI0": ("pf", "OVL_FILL_FTOI0(a0, a1);"),
+    "OVL_ONE_FTOI0": call("OVL_ONE_FTOI0", "ppp"),
+    "OVL_ONE_FTOI0_OUT_SECOND": call("OVL_ONE_FTOI0_OUT_SECOND", "ppp"),
+    "OVL_LIGHT_INIT": ("ippppppp", "OVL_LIGHT_INIT(a0, a1, a2, a3, a4, a5, a6, a7);"),
+    "OVL_LIGHT_INIT_ONE_FIRST": ("ippppppp", "OVL_LIGHT_INIT_ONE_FIRST(a0, a1, a2, a3, a4, a5, a6, a7);"),
+    "OVL_CAMERA_TRACK_X": call("OVL_CAMERA_TRACK_X", "p"),
+    "OVL_CAMERA_TRACK_Y": call("OVL_CAMERA_TRACK_Y", "p"),
+    "OVL_CAMERA_SHAKE": call("OVL_CAMERA_SHAKE", "p"),
+    "OVL_CAMERA_BACK": call("OVL_CAMERA_BACK", "pp"),
+    "OVL_CAMERA_RESET": call("OVL_CAMERA_RESET", "p"),
+    "OVL_LQ_A3_IN2": ("pp", "OVL_LQ_A3_IN2(a0, a1); OVL_SQ_A3_IN2(a0, a1);"),
+    "OVL_COPY_VEC_A3_IN3": call("OVL_COPY_VEC_A3_IN3", "ppp"),
+    "OVL_COPY_VEC2_A3": call("OVL_COPY_VEC2_A3", "pppp"),
+    "OVL_COPY_ROW": ("pp", "OVL_COPY_ROW(a0, 0x20, a1);"),
+    "OVL_COPY_ROW_2": ("pp", "OVL_COPY_ROW_2(a0, 0x20, 0x30, a1);"),
+    "OVL_LENGTH_XYZ_VF31": call("OVL_LENGTH_XYZ_VF31", "Fp"),
+    "OVL_DISTANCE_XYZ_VF31": call("OVL_DISTANCE_XYZ_VF31", "Fpp"),
+    "OVL_SCALE_VF29_BY_VF30X": ("ppf", "VU0_LQC2(31, 0, a1); VU0_LQC2(29, 0, a0); VU0_QMTC2(30, a2); OVL_SCALE_VF29_BY_VF30X(); VU0_SQC2(29, 0, a0);"),
+    "OVL_PROJECT_POINTS": ("ppp", "int n; VU0_LOAD_MATRIX_ROWS(a2); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS(a1, a0, n);"),
+    "OVL_PROJECT_POINTS_PIPELINED": ("ppp", "int n; VU0_LOAD_MATRIX_ROWS(a2); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_PIPELINED(a1, a0, n);"),
+    "OVL_PROJECT_POINTS_S16": ("php", "int n; VU0_LOAD_MATRIX_ROWS(a2); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_S16(a1, a0, n);"),
+    "OVL_PROJECT_POINTS_BOTH": ("ppppp", "int n; VU0_LOAD_MATRIX_ROWS(a2); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_BOTH(a1, a0, n, a3, a4);"),
+    "OVL_PROJECT_POINTS_DEPTH": ("ppppppp", "int n; VU0_LOAD_VF1_I(a6, a6); OVL_LOAD_MATRIX_PAIR(a2, a4); OVL_ZERO_VF21(); VU0_LQC2(7, 0, a6); MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_DEPTH(7, a1, a0, n, a3, a5);"),
+    "OVL_PROJECT_POINTS_KEEP_W": ("ppp", "int n; MIPS_ADDI0(n, 3); OVL_PROJECT_POINTS_KEEP_W(a2, a1, a0, n);"),
+    "OVL_TRANSFORM_POINTS": ("pp", "int n; MIPS_ADDI0(n, 3); OVL_TRANSFORM_POINTS(a1, a0, n);"),
+    "OVL_MUL_MATRIX_VF31": ("ppp", "OVL_MUL_MATRIX_VF31(a0, a1, a2);"),
+    "OVL_XFORM_POINT_VF1": ("ppp", "VU0_LOAD_MATRIX_ROWS(a2); OVL_XFORM_POINT_VF1(a0, a1);"),
+    "OVL_FACE_NORMAL": ("pppp", "OVL_FACE_NORMAL(a0, a1, a2, a3);"),
+    "OVL_FACE_NORMAL_DST2": ("pppp", "OVL_FACE_NORMAL_DST2(a0, a1, a2, a3);"),
+    "OVL_FACE_NORMAL_SPLIT": ("pppp", "OVL_FACE_NORMAL_SPLIT(a0, a1, a2, a3);"),
+    "OVL_FACE_NORMAL_LOADED": ("pppp", "OVL_LOAD_CORNERS(a1, a2, a3); OVL_FACE_NORMAL_LOADED(a0);"),
+    "OVL_FACE_NORMAL_LOADED_SPLIT": ("pppp", "OVL_LOAD_CORNERS(a1, a2, a3); OVL_FACE_NORMAL_LOADED_SPLIT(a0);"),
+    "OVL_OFF_SCREEN": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN(a0);"),
+    "OVL_OFF_SCREEN_BLOCK": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN_BLOCK(a0);"),
+    "OVL_OFF_SCREEN_BLOCK4": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN_BLOCK4(a0);"),
+    "OVL_OFF_SCREEN_SPLIT": ("Ipppp", "OVL_LOAD_CORNERS(a1, a2, a3); VU0_LQC2(20, 0, a4); OVL_ZERO_VF21(); OVL_OFF_SCREEN_SPLIT(a0);"),
+    "OVL_PUT_STQ": ("ppp", "VU0_LQC2(22, 0, a2); OVL_PUT_STQ(22, a0, a1);"),
+    "OVL_LOAD_STQ_VF31": ("ppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_STQ_VF31(22, a1); VU0_SQC2(31, 0, a0);"),
+    "OVL_PUT_STQ_S16": ("php", "VU0_LQC2(22, 0, a2); OVL_PUT_STQ_S16(22, a0, a1);"),
+    "OVL_PUT_STQ_S16_SHIFTED": ("php", "VU0_LQC2(22, 0, a2); VU0_LQC2(19, 16, a2); OVL_PUT_STQ_S16_SHIFTED(22, a0, a1);"),
+    "OVL_PUT_STQ_NORMAL": ("ppppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_PUT_STQ_NORMAL(22, a0, a1);"),
+    "OVL_PUT_STQ_NORMAL_S16": ("phppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_PUT_STQ_NORMAL_S16(22, a0, a1);"),
+    "OVL_PUT_STQ_NORMAL_TO": ("phpppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_PUT_STQ_NORMAL_TO(22, a5, a0, a1);"),
+    "OVL_PUT_STQ_SCROLL": ("ppppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_PUT_STQ_SCROLL(22, a0, a1);"),
+    "OVL_PUT_STQ_SCROLL_POSITION": ("pppppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); VU0_LQC2(16, 16, a5); OVL_PUT_STQ_SCROLL_POSITION(22, a0, a1, a5);"),
+    "OVL_PUT_STQ_SCROLL_POSITION_2": ("ppppppp", "VU0_LQC2(22, 0, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); VU0_LQC2(25, 0, a4); VU0_LQC2(12, 16, a4); VU0_LQC2(19, 32, a4); VU0_LQC2(17, 48, a4); OVL_LOAD_ROWS4(9, 10, 11, 12, a6); OVL_LOAD_2(16, a4, 15, a6); OVL_PUT_STQ_SCROLL_POSITION_2(22, a0, a1, a5);"),
+    "OVL_PUT_LIT_COLOR": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); VU0_LQC2(18, 0, a1); OVL_PUT_LIT_COLOR(a0);"),
+    "OVL_PUT_LIT_COLOR_NORMAL": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_PUT_LIT_COLOR_NORMAL(a0, a1);"),
+    "OVL_PUT_LIT_COLOR_VF31": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_PUT_LIT_COLOR_VF31(a0, a1);"),
+    "OVL_PUT_LIT_RGBA": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_PUT_LIT_RGBA(a0, a1, a2);"),
+    "OVL_PUT_LIT_RGBA_COLOR2": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_PUT_LIT_RGBA_COLOR2(a0, a1, a2);"),
+    "OVL_LIT_RGBA_VF31": ("pppppp", "VU0_SET_I_255(); OVL_LOAD_ROWS3(9, 10, 11, a3); OVL_LOAD_ROWS4(13, 14, 15, 16, a4); VU0_LQC2(19, 0, a5); OVL_LIT_RGBA_VF31(a0, a1, a2); VU0_SQC2(31, 0, a0);"),
+    "OVL_PUT_XYZ": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZ(22, a0);"),
+    "OVL_PUT_XYZF": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF(22, a0);"),
+    "OVL_PUT_XYZF_2": ("ppp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_2(22, a0, a2);"),
+    "OVL_PUT_XYZF_AND": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_AND(22, a0, 160);"),
+    "OVL_PUT_XYZF_3": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_3(22, a0, a1);"),
+    "OVL_PUT_XYZF_RAISED": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_RAISED(22, a0);"),
+    "OVL_PUT_XYZF_RAISED_2": ("pp", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_RAISED_2(22, a0);"),
+    "OVL_PUT_XYZF_FOG": ("ppf", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_PUT_XYZF_FOG(22, a0, a2);"),
+    "OVL_SET_CORNER_FOG": ("ppf", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_SET_CORNER_FOG(22, a2); VU0_SQC2(22, 0, a0);"),
+    "OVL_FOG_XYZF_VF31": ("ppf", "VU0_LQC2(22, 0, a1); VU0_LQC2(17, 16, a1); OVL_ZERO_VF21(); OVL_FOG_XYZF_VF31(22, a2); VU0_SQC2(31, 0, a0);"),
+    "OVL_LIT_MESH_SETUP": ("ppppp", "OVL_LIT_MESH_SETUP(a4, a3); OVL_PROJECT_CORNER(23, a1, a2, a0); VU0_SQC2(23, 48, a0); VU0_SQC2(21, 64, a0);"),
+    "OVL_XFORM_POINT_VF26": ("ppp", "OVL_XFORM_POINT_VF26(a0, a1, a2);"),
+    "OVL_XFORM_VF18": ("ppp", "OVL_LOAD_ROWS4_PAIRS(5, 6, 7, 8, a2); OVL_XFORM_VF18(a0, a1); VU0_SQC2(18, 16, a0);"),
+    "OVL_PROJECT_CORNER_S16": ("php", "VU0_LOAD_MATRIX_ROWS(a2); OVL_PROJECT_CORNER_S16(24, a0, a1); VU0_SQC2(24, 16, a0);"),
+    "OVL_PROJECT_VF31": ("phph", "OVL_LOAD_ROWS4_PAIRS(10, 11, 12, 13, a2); VU0_LQC2(19, 0, a2); OVL_LOAD_S16_VF31(a1); OVL_PROJECT_VF31(23); VU0_SQC2(23, 0, a0); OVL_LOAD_UV_VF31(a3); OVL_STQ_VF31(23); VU0_SQC2(31, 16, a0); OVL_XYZF_VF31(23); VU0_SQC2(31, 32, a0);"),
+    "OVL_BLEND_VF5_VF6": ("ppf", "OVL_LOAD_2(5, a1, 6, a0); OVL_BLEND_VF5_VF6(a0, a2);"),
+    "OVL_PROJECT_ORIGIN": ("pppp", "OVL_PROJECT_ORIGIN(a1, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); OVL_ENV_DIRECTION(a0, a2);"),
+    "OVL_NORMALIZE_VF29": ("p", "OVL_NORMALIZE_VF29(a0);"),
+    "OVL_PUT_ENV_CORNER": ("ppppppp", "VU0_SET_I_255(); VU0_LQC2(22, 0, a1); VU0_LQC2(18, 16, a1); OVL_ZERO_VF21_LOAD_3(25, a2, 16, a3, 26, a4); OVL_LOAD_ROWS3_AND(9, 10, 11, a5, 19, a6); OVL_LOAD_ROWS_0122(12, 13, 14, 15, a6); OVL_PUT_ENV_CORNER(22, a0, a3);"),
+    "OVL_COPY_VEC_NR": call("OVL_COPY_VEC_NR", "pp"),
+    "OVL_COPY_VEC_2_NR": call("OVL_COPY_VEC_2_NR", "pppp"),
+    "OVL_MUL_FTOI0_DST_FIRST": call("OVL_MUL_FTOI0_DST_FIRST", "ppp"),
+    "OVL_SCALE_XYZ_INPLACE_V0_A1": call("OVL_SCALE_XYZ_INPLACE_V0_A1", "pf"),
+    "OVL_FACE_NORMAL_VF6": call("OVL_FACE_NORMAL_VF6", "pppp"),
+    "OVL_SET_128": call("OVL_SET_128", "ppp"),
+    "OVL_SCALE_MATRIX": call("OVL_SCALE_MATRIX", "pf"),
+    "OVL_ZERO_2": ("p", "OVL_ZERO_2(a0, 0x20, 0x30);"),
+    "OVL_LOAD_MATRICES": ("pptp", "OVL_LOAD_MATRICES_LIMITS(a1, a2, a3, a2 + 0x1200); VU0_SQC2(20, 80, a0); OVL_LOAD_MATRICES(a1, a2, a3); VU0_SQC2(12, 0, a0); "
+                          "VU0_SQC2(15, 16, a0); VU0_SQC2(16, 32, a0); VU0_SQC2(19, 48, a0); VU0_SQC2(21, 64, a0);"),
+    "OVL_LOAD_ROWS4_2": ("pp", "OVL_LOAD_ROWS4_2(28, 29, 30, 31, 192, 24, 25, 26, 27, 128, a1, a1 + 192, a1 + 128); VU0_SQC2(29, 0, a0); VU0_SQC2(31, 16, a0); "
+                         "VU0_SQC2(24, 32, a0); VU0_SQC2(26, 48, a0); VU0_SQC2(27, 64, a0);"),
+    "OVL_REPEAT_2": ("p", "OVL_REPEAT_2(a0, 0x80, 0x90);"),
+    "OVL_LOAD_2_OFF": ("pp", "OVL_LOAD_2_OFF(8, 0x40, 9, 0x50, a1); VU0_SQC2(8, 0, a0); VU0_SQC2(9, 16, a0);"),
+    "ovl corner distances": ("tpptti", "VU0_LQC2(21, 0, a1); T_SEL(OVL_CORNER_DISTANCES_YZ(a1, a0), ovl_corner_distances_yz(a1 + 0x40, a0 + 0x1280));"),
+    "ovl faded triangle": ("tpptti", "int pkt; OVL_LOAD_ROWS4(16, 17, 18, 19, a2); T_SEL(OVL_PUT_FADED_TRIANGLE(pkt, a1, a0), "
+                           "(vu0m_copy(a3, a0 + 0x1100), ovl_put_faded_triangle(a3 + 16, a1, a0 + 0x1120), T_U(a0, 0x1048) = T_U(a0, 0x1044)));"),
+    "ovl orbit point": ("tpptti", "int pkt; OVL_LOAD_ROWS4(16, 17, 18, 19, a2); T_SEL(OVL_PUT_ORBIT_POINT(pkt, a1, a0, a4), "
+                        "(vu0m_copy(a3, a0 + 0x1100), ovl_put_orbit_point(a3 + 16, a1 + 0x20, T_F(a1, 0x10), T_F(a1, 8), T_H(a1, 0x1C), a1[2], a4), "
+                        "T_U(a0, 0x1048) = T_U(a0, 0x1044)));"),
+    "ovl transform mesh": ("ppph", "T_SEL(OVL_TRANSFORM_MESH(a1, a3, a2, a0), ovl_transform_mesh(a1, a2, a0, T_H(a3, 0x12)));"),
+    "ovl fade by height": ("tpptti", "T_SEL(OVL_FADE_BY_HEIGHT(a5, a1, a0), (ovl_fade_by_height(a2, a4, a3, T_H(a5, 0x12), T_F(a0, 0x414), T_F(a0, 0x420)), "
+                           "T_U(a1, 0x44) = T_U(a1, 0x20)));"),
+    "OVL_SPLIT_TRIANGLE_6": ("tppphpp", "OVL_LOAD_2_OFF(8, 0, 9, 16, a6); VU0_LQC2(10, 32, a6); VU0_LQC2(11, 48, a6); OVL_SPLIT_TRIANGLE_6(a1, a2, a3, a4, a0, a5);"),
+    "ovl arc": ("tpptti", "int n; n = T_SEL(0, 0); OVL_LOAD_ROWS4(16, 17, 18, 19, a2); T_SEL(OVL_PUT_ARC(a1, a0, a4, n), ovl_test_arc(a0, a1, a3, a4));"),
+    "OVL_FAN_SETUP": ("pppp", "T_SEL(OVL_FAN_SETUP(a2, a1, a0), ovl_fan_setup(a2, a1, a0 + 72, a0 + 48, a0 + 80)); "
+                      "T_SEL(OVL_FAN_PROJECT(a0), ovl_fan_project(a0)); T_SEL(OVL_PUT_FAN(a0, a3, a3 + 0x300), ovl_put_fan(a0 + 16, a3, a3 + 0x300));"),
+    "OVL_FAN_PROJECT": ("pppX", "T_SEL(OVL_FAN_SETUP(a2, a1, a0), ovl_fan_setup(a2, a1, a0 + 72, a0 + 48, a0 + 80)); "
+                        "T_SEL(OVL_FAN_PROJECT(a0), ovl_fan_project(a0)); OVL_GET_STATUS(a3); OVL_AND(a3, 0x80);"),
+    "ovl trace triangle": ("pppppp", "OVL_LOAD_RAY(a3 + 0x40, a3 + 0x50, a5); T_SEL(OVL_TRACE_TRIANGLE(a0, a1, a2, a3, a4), "
+                           "ovl_trace_triangle(a0, a1, a2, (float *)(a3 + 208), (s32 *)(a3 + 212), (s8)a3[219], a4));"),
+    "chr triangle": ("tppppppp", "T_SEL(CHR_VU0_INIT_STATE(a0, a1, a2, a3, a1 + 0x60, a1 + 0x70, 0), T_NONE); T_SEL(CHR_VU0_MUL_MTX(a0, a4), T_NONE); "
+                     "T_SEL(CHR_VU0_DRAW_TRI(a0, a5, a6), chr_test(a0, a1, a2, a3, a4, a5, a6, a7));"),
+    "p1 reflection": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4818(prim, a8, a2, a3, a0, \"4\"), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_ENV));"),
+    "p1 reflection unlit": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4FD0(prim, a8, a2, a0, \"5\"), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_ENV));"),
+    "p1 fade": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_2FE0(prim, a8, a2, a3, a0), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_FADE));"),
+    "p1 fade fog": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_3078(prim, a8, a2, a3, a0), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_LIT | P1_MD_FADE | P1_MD_PRIM_COLOR | P1_MD_FOG));"),
+    "p1 pieces": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_73A8(prim, a8, a2, a3, a0), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_PRIM_COLOR | 256));"),
+    "p1 pieces fog": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_7938(prim, a8, a2, a3, a0, \"b 5b\\n\\taddi $14, $14, 1\\n\\t\"), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_LIT | P1_MD_PRIM_COLOR | P1_MD_FOG | 256));"),
+    "p1 transform": ("ptppphtp", "T_SEL(P1_MD_TRANSFORM_VERTS_5E50(a5, a0, a1), p1_test_transform(a0, a1, a2, a3, a4, a5, a6, a7));"),
+})
+# overlays end
 # helpers of the rc, yi and platform files
 CASES.update({n: call(n, k) for k, names in {
     "p": "libvu0_unit_matrix",
@@ -295,8 +499,73 @@ KE_RIBBON = """static void t_ke_ribbon(u8 *state, u8 *end, KeQw *tags, u8 *point
     s.pkt = (KeQw *)end_packet; s.clip = T_U(end, 0x38); KE_STRIP_END(&s, tags);
 }"""
 
+OVL_ARC = """
+/* the triangle loops of the p1 model drawers, with the scratchpad block in its 32-bit layout at b */
+static void p1_test_draw(u8 *b, u8 *records, u8 *vertices, u8 *lights, u8 *table, u8 *index, u8 *pieces, u8 *clip, int count, int shift, int form)
+{
+    static union { ModelRenderScratch s; u8 bytes[0x1800]; u_long128 align; } area;
+    P1MdPieces list;
+
+    __builtin_memcpy(area.bytes + 0x800, b + 0x800, 0x1000);
+    __builtin_memcpy(&area.s.adTag, b + 0x2E0, 16);
+    __builtin_memcpy(&area.s.primitiveTag, b + 0x1F0, 16);
+    __builtin_memcpy(&area.s.state.shading.color, b + 0x350, 48);
+    area.s.state.request.flags = T_U(b, 0x300);
+    area.s.triangles = T_U(b, 0x1E0);
+    vu0_regs.vf[27] = vu0m_load(clip + 0x30), vu0_regs.vf[28] = vu0m_load(clip + 0x40), vu0_regs.vf[29] = vu0m_load(clip + 0x50);
+    list.index = (const s16 *)index, list.face = (s32 *)(b + 0x424), list.pieces = pieces;
+    p1MdDrawTriangles(records, count, vertices, shift, lights, &area, table, form & 256 ? &list : 0, form & 255);
+    __builtin_memcpy(b + 0x800, area.bytes + 0x800, 0x1000);
+    T_U(b, 0x1E0) = area.s.triangles;
+}
+static void p1_test_transform(u8 *req, u8 *b, u8 *matrix, u8 *local, u8 *points, u8 *omd, u8 *out, u8 *weights)
+{
+    OpMdDrawReq r;
+
+    r.matrix = matrix, r.localMatrix = local, r.geometry.tables.points = (void *)points;
+    p1MdTransformFaded((P1MdOmd *)omd, &r, out, (Vu0Vec *)weights, (u16 *)(b + 0x430), T_F(b, 0x414), T_F(b, 0x418), T_F(b, 0x424), T_F(b, 0x428), 0);
+    T_U(req, 0x44) = T_U(req, 0x20);
+}
+#define T_NONE ((void)0)
+/* the character triangle with the members of the 32-bit structs; the packets go to p */
+static void chr_test(u8 *b, u8 *c, u8 *tbl, u8 *projection, u8 *local, u8 *tri, u8 *normals, u8 *p)
+{
+    static ChrSpr spr;
+    ChrDrawCtx ctx;
+
+    __builtin_memcpy(&spr, b, 0x100);
+    __builtin_memcpy(&spr.fog_tex0, b + 0x110, 16);
+    __builtin_memcpy(spr.vu0_state, b + 0x120, sizeof(spr.vu0_state));
+    __builtin_memcpy(&ctx.f50, c + 0x50, 8);
+    ctx.q58 = *(u64 *)(c + 0x58);
+    ctx.light_colors = p + 0x200, ctx.light_directions = p + 0x280;
+    spr.cur = p;
+    CHR_VU0_INIT_STATE(&spr, &ctx, tbl, projection, c + 0x60, p + 0x2C0, ctx);
+    CHR_VU0_MUL_MTX(&spr, local);
+    CHR_VU0_DRAW_TRI(&spr, (ChrTri *)tri, normals);
+    __builtin_memcpy(b + 0x120, spr.vu0_state, sizeof(spr.vu0_state));
+    T_U(b, 0x10C) += spr.cur - p;
+}
+/* OVL_PUT_ARC with the members of the 32-bit structs; the packet at buf->cur is p */
+static void ovl_test_arc(u8 *b, u8 *a, u8 *p, const float *sine)
+{
+    static struct { struct { u8 *p; } cur, last; s32 alpha, alpha_step, angle_step, segments; Vu0Vec point_tag, strip_tag; } buf;
+    static struct { float vector[4]; s16 phase; u32 color; } arc;
+    int count = 0;
+
+    buf.cur.p = p;
+    buf.alpha = T_U(b, 0x1000), buf.alpha_step = T_U(b, 0x1004), buf.angle_step = T_U(b, 0x1010), buf.segments = T_U(b, 0x1014);
+    buf.point_tag = vu0m_load(b + 0x1100), buf.strip_tag = vu0m_load(b + 0x1110);
+    __builtin_memcpy(arc.vector, a, 16), arc.phase = T_H(a, 16), arc.color = T_U(a, 24);
+    OVL_PUT_ARC(&arc, &buf, sine, count);
+    T_U(b, 0x1000) = buf.alpha;
+    T_U(b, 0x1048) = T_U(b, 0x1044);
+    T_U(b, 0x1044) += buf.cur.p - p;
+}"""
+
 # (pointer argument, offset) of lanes that the asm fills from left-over or scratch registers and nobody reads
-IGNORE = {"tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}, "KE_LENGTH_XYZ_TO": {(0, 4), (0, 8), (0, 12)},
+IGNORE = {**{n: {(0, o) for o in (0x2C0, 0x434, *(b + 0x30 * i + 0xC for b in (0x820, 0x1020) for i in range(24)))} for n in ("p1 reflection", "p1 reflection unlit", "p1 fade", "p1 fade fog", "p1 pieces", "p1 pieces fog")},
+          "tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}, "KE_LENGTH_XYZ_TO": {(0, 4), (0, 8), (0, 12)},
           "OPU_LOAD_TEX0": {(0, 8), (0, 12)}, "OPU_LENGTH_XYZ": {(0, 0x14), (0, 0x18), (0, 0x1C)},
           **{"yi rgb to hs" + c: {(p, o) for p in (1, 2, 3) for o in (4, 8, 12)} for c in "vl"}}
 
@@ -320,6 +589,87 @@ def fix_view(m):
 def fixup(name, mem, rng):
     """Data for the helpers that only make sense with integers and matrices in the right places."""
     ints = lambda n, k: [rng.randint(-k, k) for _ in range(n)]
+    if name in ("ovl faded triangle", "ovl orbit point", "ovl arc", "ovl fade by height", "OVL_SPLIT_TRIANGLE_6"):
+        fix_projection(mem[-1 if name == "OVL_SPLIT_TRIANGLE_6" else 2])
+        if name == "OVL_SPLIT_TRIANGLE_6":
+            return
+        put(mem[0], 0x1044, "I", BASE * 4)
+        if name == "ovl orbit point":
+            put(mem[1], 0x1C, "h", rng.randint(-9000, 9000))
+        elif name == "ovl arc":
+            put(mem[1], 16, "h", rng.randint(-9000, 9000))
+            put(mem[0], 0x1000, "2i", rng.randint(0, 128), rng.randint(-40, 0))
+            put(mem[0], 0x1010, "2i", rng.randint(-300, 300), rng.choice((0, 1, 2, 5)))
+        elif name == "ovl fade by height":
+            fix_view(mem[2])
+            put(mem[0], 0x400, "2I", BASE * 4, BASE * 4)
+            put(mem[0], 0x394, "I", BASE)
+            put(mem[0], 0x414, "f", rng.uniform(-20, 20)), put(mem[0], 0x420, "f", rng.uniform(-.1, .1))
+            put(mem[1], 0x2C, "I", BASE * 3), put(mem[1], 0x38, "I", BASE * 5)
+            put(mem[5], 0x12, "h", rng.choice((0, 1, 7)))
+        return
+    if name == "p1 transform":
+        req, spr, matrix, local, points, omd, out, weights = mem
+        fix_projection(matrix), fix_view(local)
+        put(req, 0x20, "I", BASE * 3), put(req, 0x2C, "I", BASE * 4), put(req, 0x38, "I", BASE * 5)
+        put(spr, 0x394, "I", BASE * 7), put(spr, 0x400, "I", BASE * 8)
+        put(spr, 0x414, "2f", rng.uniform(-30, 30), rng.uniform(280, 320)), put(spr, 0x424, "2f", .05, .05)
+        put(omd, 0x12, "h", rng.choice((0, 1, 9)))
+        for i in range(9):
+            put(points, 16 * i + 8, "f", rng.uniform(-20, 90))
+        return
+    if name.startswith("p1 "):
+        spr, records, vertices, lights, table, pieces, index, clip = mem
+        put(spr, 0x1E0, "i", 0), put(spr, 0x1F0, "2Q", 0x903DC00000008001, 0x412412412), put(spr, 0x300, "I", rng.choice((0, 0x10)))
+        put(spr, 0x2E0, "4f", *[rng.uniform(0, 255) for _ in range(4)])
+        put(spr, 0x350, "4f4i4f", *[rng.uniform(0, 1) for _ in range(4)], 100, -200, 0, 0, *[rng.uniform(0, 90) for _ in range(4)])
+        put(spr, 0x400, "I", BASE * 5), put(spr, 0x420, "Ii", BASE * 7, rng.randrange(3)), put(spr, 0x430, "I", BASE * 6)
+        for i in range(16):
+            put(vertices, 32 * i, "8f", *[rng.uniform(1700, 2400), rng.uniform(1700, 2400), rng.uniform(100, 900), rng.uniform(.001, .01)] * 2)
+            put(lights, 16 * i, "4f", *[rng.uniform(0, 1.5) for _ in range(4)])
+            put(table, 16 * i, "4i" if "reflection" in name else "4f", *[rng.randint(-4096, 4096) if "reflection" in name else rng.uniform(0, 1.3) for _ in range(4)])
+        for i in range(64):
+            put(records, 28 * i, "4H3I4H", *[rng.randrange(16) for _ in range(4)], *[rng.randrange(1 << 32) for _ in range(3)], *[rng.randrange(16) for _ in range(4)])
+        for i in range(80):
+            put(index, 2 * i, "h", rng.choice((-1, -1, -2, 0, 3)))
+        put(clip, 0x30, "12f", 2048, 2048, 500, 600, 0, 0, 0, 200, 0, 0, 0, 340)
+        return
+    if name == "chr triangle":
+        spr, ctx, _, projection, local, tri, normals, out = mem
+        fix_projection(projection), fix_view(local)
+        for i, (x, y) in enumerate(((-60, -40), (0, 60), (60, -40)) if rng.random() < .8 else ((60, -40), (0, 60), (-60, -40))):
+            put(spr, 0x60 + 16 * i, "4f", x, y + rng.uniform(-20, 20), rng.uniform(-9, 9), 0)
+            put(spr, 0xD0 + 16 * i, "4i", *[rng.randint(0, 4096) for _ in range(4)])
+        put(spr, 0x10C, "I", BASE * 8)
+        put(ctx, 0x10, "2I", BASE * 8 + 0x200, BASE * 8 + 0x280), put(ctx, 0x30, "I", BASE * 8 + 0x2C0)
+        end = rng.choice((-900, -30, 30, 900))
+        put(ctx, 0x50, "2f", end + rng.uniform(5, 90), end)
+        put(ctx, 0x60, "4f", 1, 1.5, 1, 1)
+        put(tri, 0x14, "3H", *[rng.randrange(8) for _ in range(3)])
+        for i in range(32):
+            put(normals, 4 * i, "f", rng.uniform(-1, 1))
+        for i in range(48):
+            put(out, 0x200 + 4 * i, "f", rng.uniform(-.2, .8))
+        put(out, 0x2C0, "4f", 1, .8, .6, .9)
+        return
+    if name == "ovl transform mesh":
+        put(mem[3], 0x12, "h", rng.choice((0, 1, 7)))
+        return
+    if name in ("OVL_FAN_SETUP", "OVL_FAN_PROJECT"):
+        p, projection, view = mem[:3]
+        fix_projection(projection)
+        put(p, 0, "4f", rng.uniform(-900, 900), rng.uniform(-900, 900), rng.uniform(-100, 900), 1)
+        put(p, 16, "4f", *[rng.uniform(0, 255) for _ in range(4)])
+        put(p, 72, "6f", 512, 256, 1791.5, 1839.5, 90, 90)
+        put(view, 0, "8f", *[rng.uniform(1, 4) for _ in range(8)])
+        return
+    if name == "ovl trace triangle":
+        a, b, c, trace = mem[:4]
+        for v, xy in ((a, (-40, -40)), (b, (40, -40)), (c, (0, 50))):
+            put(v, 0, "4f", *xy, rng.uniform(-5, 5), 1)
+        put(trace, 0x40, "8f", 1, 2, 90, 0, rng.uniform(-30, 30), rng.uniform(-30, 30), 40, 1)
+        put(trace, 208, "fi3xb", rng.uniform(-1, 1), 0, rng.randrange(2))
+        return
     if name == "mdc break":
         packet, bounds = BASE * 5, mem[3]
         fix_projection_wide(mem[1], 0x40)
@@ -473,6 +823,9 @@ class Machine:
         return [mac for time, mac in self.history if time <= self.time - delay][-1]
 
     def at(self, addr, size):
+        if 0x10000000 <= addr < 0x10010000:     # DMA registers: the channel is always idle
+            self.mem.append(bytearray(16)), self.unknown.append(set())
+            return len(self.mem) - 1, 0
         n, off = divmod(addr, BASE)
         assert 0 < n <= len(self.mem) and off + size <= len(self.mem[n - 1]), hex(addr)
         return n - 1, off
@@ -517,6 +870,8 @@ class Machine:
             pc += 1
             if jump is not None:
                 pc, jump = jump, None
+            elif target == "skip":                  # a branch likely that is not taken drops its delay slot
+                pc += 1
             elif target:
                 places = labels[target[:-1]]
                 jump = min(p for p in places if p >= pc) if target[-1] == "f" else max(p for p in places if p < pc)
@@ -593,9 +948,13 @@ class Machine:
             self.store(addr(args[1]) & (~15 if op == "sq" else ~0), reg(args[0])[:{"sq": 4, "sd": 2, "sw": 1}[op]])
         elif op in ("sh", "sb"):
             self.store_bytes(addr(args[1]), split(reg(args[0]), 8)[:1 + (op == "sh")])
+        elif op in ("li", "dli"):
+            n = int(args[1], 0)
+            put_reg(args[0], [n & U32, n >> 32 & U32, None, None])
         elif op in ("addi", "addiu", "andi"):
             n = int(args[2], 0)
-            put_reg(args[0], word(val(args[1]) & n if op == "andi" else val(args[1]) + n))
+            x = val(args[1])
+            put_reg(args[0], [None] * 4 if x is None else word(x & n if op == "andi" else x + n))
         elif op in ("add", "and"):
             a, b = val(args[1]), val(args[2])
             put_reg(args[0], word(a & b if op == "and" else a + b))
@@ -659,14 +1018,45 @@ class Machine:
         elif op == "dsrl":
             put_reg(args[0], word(val(args[1]) >> int(args[2])))    # of small positive numbers
         elif op == "psraw":
-            put_reg(args[0], [lift(lambda x: s32(x) >> int(args[2]) & U32)(x) for x in reg(args[1])])
+            put_reg(args[0], [lift(lambda x: s32(x) >> int(args[2], 0) & U32)(x) for x in reg(args[1])])
+        elif op == "mtlo":
+            self.lo = val(args[0])
+        elif op == "maddu":
+            self.lo = self.lo + val(args[1]) * val(args[2]) & U32
+            put_reg(args[0], word(self.lo))
+        elif op == "multu":
+            self.lo = val(args[0]) * val(args[1]) & U32
+        elif op == "mult":
+            self.lo = val(args[1]) * val(args[2]) & U32
+            put_reg(args[0], word(self.lo))
+        elif op == "mflo":
+            put_reg(args[0], word(self.lo))
+        elif op in ("sll", "srl"):
+            put_reg(args[0], word(val(args[1]) << int(args[2]) if op == "sll" else val(args[1]) >> int(args[2])))
+        elif op == "lbu":
+            i, off = self.at(addr(args[1]), 1)
+            put_reg(args[0], word(self.mem[i][off]))
+        elif op == "bnel":
+            return args[2] if val(args[0]) != val(args[1]) else "skip"
+        elif op == "psllw":
+            put_reg(args[0], [lift(lambda x: x << int(args[2], 0) & U32)(x) for x in reg(args[1])])
+        elif op == "ppacw":
+            put_reg(args[0], reg(args[2])[::2] + reg(args[1])[::2])
+        elif op == "lhu":
+            put_reg(args[0], word(int.from_bytes(bytes(split(self.load(addr(args[1]) & ~3, 1), 8)), "little") >> 8 * (addr(args[1]) & 2) & 0xFFFF))
+        elif op == "beq":
+            return args[2] if val(args[0]) == val(args[1]) else None
+        elif op == "bgez":
+            return args[1] if s32(val(args[0])) >= 0 else None
+        elif op in ("add.s", "mul.s"):
+            put_reg(args[0], [(add if op == "add.s" else mul)(val(args[1]), val(args[2])), None, None, None])
         elif op in ("blez", "bgtz"):
             return args[1] if (s32(val(args[0])) > 0) == (op == "bgtz") else None
         elif op == "lb":
             i, off = self.at(addr(args[1]), 1)
             put_reg(args[0], word(struct.unpack_from("<b", self.mem[i], off)[0]))
         elif op == "dsll32":
-            put_reg(args[0], long(val(args[1]) << 32 + int(args[2])))
+            put_reg(args[0], long(val(args[1]) << 32 + int(args[2]))[:2] + reg(args[0])[2:])
         elif op == "dsra32":
             put_reg(args[0], long(s32(reg(args[1])[1]) >> int(args[2])))
         elif op == "dsrl32":
@@ -771,7 +1161,7 @@ class Machine:
             write("ACC", [mul(a[(k + 1) % 3], b[(k + 2) % 3]) for k in range(3)] + [None])
         elif op == "vopmsub":
             a, b = src(args[1]), src(args[2])
-            write(args[0], [sub(self.acc[k], mul(a[(k + 1) % 3], b[(k + 2) % 3])) for k in range(3)] + [None])
+            write(args[0], [sub(self.acc[k], mul(a[(k + 1) % 3], b[(k + 2) % 3])) for k in range(3)] + [None], True)
         elif op == "vclipw":
             w = abs(b2f(src(args[1])[0]))
             new = 0
@@ -1006,9 +1396,11 @@ class Vu0Helpers(unittest.TestCase):
         src = ['#include "common.h"', '#include "vu0.h"', '#include "ffx/particle_prog_ext.h"', '#include "ppp_bmp_vu0.h"',
                '#include "ppp_refract_vu0.h"', '#include "ffx/rc_vu0.h"', '#include "ffx/yi_vu0.h"', '#include "ffx/vu0_dev.h"',
                '#include "ffx/vu0_lib.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"',
-               '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', '#include "game/op/opu/opu_vu0.h"',
+               '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', "#if !VU0_ASM", "static DmaChannelRegs test_dma;",
+               "#undef DMA_GIF_CHANNEL", "#define DMA_GIF_CHANNEL (test_dma.chcr.word = 0, &test_dma) /* always idle */", "#endif", '#include "game/op/opu/opu_vu0.h"',
                '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"',
                '#include "game/op/opf_vu0.h"', '#include "game/battle/ms_vu0.h"', '#include "game/tk/tk_vu0.h"', '#include "game/atel/atel_vu0.h"',
+               '#include "vu0_overlay.h"', '#include "chr_vu0.h"', '#include "p1_md_vu0.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
@@ -1027,7 +1419,7 @@ class Vu0Helpers(unittest.TestCase):
                "#define T_LOAD(n, p) (vu0_regs.vf[n] = vu0m_load(p))", "#define T_STORE3(n, p) vu0m_store3(p, vu0_regs.vf[n])",
                "#define T_GET(d, p, o) ((d) = T_U(p, o))",
                "#define T_STOREQ(q, p) __builtin_memcpy(p, &(q), 16)",
-               "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", KE_RIBBON, "#endif"]
+               "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", OVL_ARC, KE_RIBBON, "#endif"]
         for n, (kinds, body) in enumerate(CASES.values()):
             params = ", ".join({"f": "float a%d", "F": "float *o%d", "I": "int *o%d", "X": "int *o%d", "u": "u32 a%d", "n": "int a%d", "c": "int a%d"}.get(k, "u8 *a%d") % i for i, k in enumerate(kinds))
             out = [(k, i) for i, k in enumerate(kinds) if k in "FIX"]
@@ -1038,7 +1430,7 @@ class Vu0Helpers(unittest.TestCase):
         c = os.path.join(cls.tmp, "t.c")
         open(c, "w").write("\n".join(src))
         flags = ["-std=gnu89", "-w", "-O1", "-ffp-contract=off", "-fsigned-char", "-I" + ROOT + "/include", "-I" + ROOT + "/src", "-I" + os.path.join(ROOT, PPP),
-                 "-I" + ROOT + "/src/game/op"]
+                 "-I" + ROOT + "/src/game/op", "-I" + ROOT + "/overlays"]
         lib = os.path.join(cls.tmp, "t.so")
         subprocess.run(["clang", *flags, "-shared", "-fPIC", c, "-o", lib], check=True)
         cls.lib = ctypes.CDLL(lib)
@@ -1095,7 +1487,7 @@ class Vu0Helpers(unittest.TestCase):
             got = struct.unpack("<I", bytes(got))[0]
             self.assertTrue(want[0] == got if kind == "X" else same(want[0], got), "%s seed %d: result %#x, asm %#x" % (name, seed, got, want[0]))
         known = 0
-        for j, m in enumerate(mem):
+        for j, m in enumerate(mem[:len(c_mem)]):
             for off in range(0, len(m), 4):
                 if (j, off) in IGNORE.get(name, ()) or any(o in machine.unknown[j] for o in range(off, off + 4)):
                     continue

@@ -3,6 +3,7 @@
  */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern int D_01B00720[];
 extern u8 D_01B00728[];
@@ -357,8 +358,7 @@ void func_01B01228(W3Task *t)
     VEC3_COPY(q, D_01B01740->vel);
     {
 
-        __asm__ volatile(".set push\n\t.set noreorder\n\tlqc2 $vf31, 0(%0)\n\tqmtc2.ni %1, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%0)\n\t.set pop"
-                         : : "r"(q), "r"(-0.2f) : "memory");
+        OVL_VEC3_SCALE_INPLACE_NR(q, -0.2f);
     }
     q[0] += (float)func_002EFD78() * k * c12 - c06;
     q[1] += (float)func_002EFD78() * k * c12 - c06;

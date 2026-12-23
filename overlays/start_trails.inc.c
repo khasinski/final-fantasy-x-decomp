@@ -1,5 +1,6 @@
 #include "model_trail.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern SCENE_TYPE *WORK;
 extern u8 MANAGER[];
@@ -66,13 +67,7 @@ void START_TRAILS(void)
     offset[2] = -1200.0f;
     offset[3] = 1.0f;
     sceVu0ApplyMatrix(state->velocity, matrix, offset);
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%2)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%1)"
-                     :
-                     : "r"(state->origin), "r"(state->position), "r"(state->velocity)
-                     : "memory");
+    OVL_ADD_XYZ_DST_SECOND(state->position, state->origin, state->velocity);
     state->target[0] = state->position[0];
     state->target[2] = state->position[2];
     offset[0] = 10.0f;

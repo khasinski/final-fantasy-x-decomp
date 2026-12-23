@@ -10,8 +10,8 @@ extern void effect_task_enqueue(PathTask *);
 static __inline__ void interpolate(float *out, float *start, float *end, float t)
 {
     VECTOR_DELTA(out, start, end);
-    /* DEBT(REG): SCALE_VECTOR selects $2 for register operand 1 at this call. */
-    SCALE_VECTOR(out, t, "memory", "$2", "$5");
+    /* DEBT(REG): The helper selects $2 for register operand 1 at this call. */
+    OVL_SCALE_XYZ_INPLACE_V0_A1(out, t);
     addStart(out, start);
 }
 
@@ -23,7 +23,7 @@ static __inline__ void name(float *out, float *start, float *end) \
     register float factor __asm__(reg); \
     VECTOR_DELTA(out, start, end); \
     factor = 0.75f; \
-    SCALE_VECTOR(out, factor, "memory"); \
+    OVL_SCALE_XYZ_INPLACE(out, factor); \
     addStart(out, start); \
 }
 
@@ -41,7 +41,7 @@ static __inline__ void name(float *out, float *start, float *end, float weight) 
     VECTOR_DELTA(out, start, end); \
     /* DEBT(FAKE): The empty template supplies factor through the constrained inputs weight. */ \
     __asm__("" : "=r"(factor) : "0"(weight)); \
-    SCALE_VECTOR(out, factor, "memory"); \
+    OVL_SCALE_XYZ_INPLACE(out, factor); \
     addStart(out, start); \
 }
 
@@ -54,7 +54,7 @@ static __inline__ void centerMiddle(float *out, float *start, float *end, float 
     unsigned int factor;
     VECTOR_DELTA(out, start, end);
     factor = 0x3f000000;
-    SCALE_VECTOR(out, factor, "memory");
+    OVL_SCALE_XYZ_INPLACE(out, factor);
     addStart(out, start);
 }
 

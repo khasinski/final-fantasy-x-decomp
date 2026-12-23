@@ -1,5 +1,6 @@
 #include "common.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 #include "ovl_resident.h"
 typedef unsigned long u_long64;
@@ -173,18 +174,7 @@ void opus_draw_spline_shapes(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
 
             {
                 float sc = node->f3C * (1.0f / 4096.0f);
-                __asm__ volatile("lui      $2, 0x3f80\n"
-                                 "sq       $0, 0x00(%0)\n"
-                                 "sq       $0, 0x10(%0)\n"
-                                 "sq       $0, 0x20(%0)\n"
-                                 "sq       $0, 0x30(%0)\n"
-                                 "sw       %1, 0x00(%0)\n"
-                                 "sw       %1, 0x14(%0)\n"
-                                 "sw       %1, 0x28(%0)\n"
-                                 "sw       $2, 0x3c(%0)"
-                                 :
-                                 : "r"(obj_arg->mat80), "r"(sc)
-                                 : "$2", "memory");
+                OVL_SCALE_MATRIX(obj_arg->mat80, sc);
                 VU0_ABM_APPLY_POINT(obj_arg->mat80[3], mtx_ret, pts);
                 VU0_ABM_MUL_MATRIX(obj_arg->mat40, obj_arg->mat2C0, obj_arg->mat80);
             }

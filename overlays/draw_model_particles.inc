@@ -8,23 +8,14 @@
         sceVu0ApplyMatrix(rotatedCenter, &mtx[0][0], particle->offset);
         sceVu0ApplyMatrix(mtx[3], scene->emitter.matrix[0], particle->offset);
 
-        __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
-        __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(rotatedCenter) : "memory");
-        __asm__ volatile("vsub.xyz $vf1, $vf1, $vf2");
-        __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
+        OVL_SUB_XYZ_SPLIT(mtx[3], mtx[3], rotatedCenter);
 
         sceVu0ScaleVectorXYZ(mtx[3], mtx[3], 0.045f);
 
-        __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
-        __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(scene->emitter.position) : "memory");
-        __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
-        __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
+        OVL_ADD_XYZ_SPLIT(mtx[3], mtx[3], scene->emitter.position);
 
         displacement = particle->position;
-        __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
-        __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(displacement) : "memory");
-        __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
-        __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
+        OVL_ADD_XYZ_SPLIT(mtx[3], mtx[3], displacement);
 
         MESH_SCALE(&mtx[0][0], 0.045f);
         MESH_DRAW(entry->model, &mtx[0][0]);

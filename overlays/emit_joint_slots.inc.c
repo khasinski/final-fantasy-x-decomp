@@ -1,6 +1,7 @@
 #include "model_particle_scene.h"
 #include "animated_particle_slot.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 #define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 
@@ -49,21 +50,9 @@ void EMIT_JOINT(void)
     GET_JOINT(-1, 0x11, 0, joint11);
     GET_JOINT(-1, 0x37, 0, joint37);
 
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vsub.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%2)"
-                     :
-                     : "r"(joint11), "r"(joint37), "r"(delta)
-                     : "memory");
+    OVL_SUB_XYZ_SRC_FIRST(delta, joint11, joint37);
 
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%2)"
-                     :
-                     : "r"(joint37), "r"(delta), "r"(emitter->position)
-                     : "memory");
+    VU0_ADD_XYZ_SRC_FIRST(emitter->position, joint37, delta);
 
     emitter->position[1] -= 3.0f;
     sceVu0UnitMatrix(emitter->matrix);
@@ -82,13 +71,7 @@ void EMIT_JOINT(void)
     offset[3] = 1.0f;
     sceVu0ApplyMatrix(offset, emitter->matrix, offset);
 
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(emitter->position), "r"(offset)
-                     : "memory");
+    VU0_ADD_XYZ_INPLACE(emitter->position, offset);
 
     animation = *GET_ANIMATION(RESOURCES, ANIMATION_ID);
     heightLimit = GET_HEIGHT(-1) - 1.0f;

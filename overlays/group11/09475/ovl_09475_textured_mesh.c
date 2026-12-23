@@ -4,6 +4,7 @@
  * shared overlays/draw_animated_uv_mesh.inc.c it has no UV scroll offset, keeps the UV scale in vf12 and packs
  * XYZ2 with separate fixed-point conversions for xy and zw. */
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef unsigned long u64;
 typedef float Vec[4];
@@ -18,59 +19,13 @@ extern void vu0_project_points(Vec *, Vec *, int);
 
 #include "ovl_qword.h"
 #include "ovl_resident.h"
-/* Tier 1.5: texture matrix rows into vf5..vf8. */
-#define LOAD_TEXTURE_ROWS(m)                                                                       \
-    __asm__ volatile("lqc2 $vf5, 0(%0)\n\tlqc2 $vf6, 16(%0)\n\tlqc2 $vf7, 32(%0)\n\tlqc2 $vf8, 48(%0)" \
-                     :                                                                             \
-                     : "r"(m)                                                                      \
-                     : "memory")
 
-/* Tier 1.5: load the three projected corners into vf22..vf24 and store their face normal. */
-#define FACE_NORMAL(dst, a, b, c)                                                                  \
-    __asm__ volatile("lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)\n\t"             \
-                     "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\t"            \
-                     "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
-                     "sqc2 $vf30, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b), "r"(c)                                            \
-                     : "memory")
-
-/* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
-#define CLIP_FLAGS(flags)                                                                          \
-    VU0_OP("vnop");                                                                                \
-    VU0_OP("ctc2 $0, $vi16");                                                                      \
-    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");                                                        \
-    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t"                                             \
-                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
-                     "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
-                     "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" \
-                     : "=r"(flags)                                                                 \
-                     :                                                                             \
-                     : "$7")
-
-/* Tier 1.5: STQ of one corner from its view-space normal. */
-#define CORNER_STQ(vf, normal)                                                                     \
-    __asm__ volatile("lqc2 $vf18, 0(%1)\n\t"                                                       \
-                     "vmulax.xyzw ACC, $vf5, $vf18x\n\tvmadday.xyzw ACC, $vf6, $vf18y\n\t"         \
-                     "vmaddaz.xyzw ACC, $vf7, $vf18z\n\tvmaddw.xyzw $vf31, $vf8, $vf18w\n\t"       \
-                     "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf12\n\t"            \
-                     "vadd.z $vf31, $vf0, $vf25\n\t"                                               \
-                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)"                    \
-                     :                                                                             \
-                     : "r"(p), "r"(normal)                                                         \
-                     : "memory")
-
-/* Tier 1.5: XYZ2 of one corner two quadwords after its STQ. */
-#define CORNER_XYZ(vf)                                                                             \
-    p += 2;                                                                                        \
-    __asm__ volatile("vftoi4.xy $vf31, $vf" #vf "\n\tvftoi0.zw $vf31, $vf" #vf "\n\t"              \
-                     "sqc2 $vf31, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(p)                                                                      \
-                     : "memory");                                                                  \
+/* One corner: the STQ by its view-space normal and, two quadwords on, the XYZ. */
+#define WRITE_VERTEX(vf, k) \
+    OVL_PUT_STQ_NORMAL(vf, p, normals[tri->normal[k]]); \
+    p += 2; \
+    OVL_PUT_XYZ(vf, p); \
     p++
-
-#define WRITE_VERTEX(vf, k) CORNER_STQ(vf, normals[tri->normal[k]]); CORNER_XYZ(vf)
 
 static inline void copy_qword(void *dst, void *src)
 {
@@ -154,18 +109,18 @@ void func_01B00CE8(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix textur
         register u32 unit __asm__("$7");
 
         /* DEBT(ORDER): keeps the lui after the vector stores. */
-        __asm__ volatile("lui %0, 0x437f" : "=r"(unit));
-        __asm__ volatile("ctc2 %0, $vi21" : : "r"(unit));
+        OVL_LUI_255(unit);
+        OVL_SET_I(unit);
     }
-    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0");
-    __asm__ volatile("lqc2 $vf25, 0(%0)" : : "r"(bias) : "memory");
-    __asm__ volatile("lqc2 $vf12, 0(%0)" : : "r"(scale) : "memory");
+    OVL_ZERO_VF21();
+    VU0_LQC2(25, 0, bias);
+    VU0_LQC2(12, 0, scale);
     {
         /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
         register u64 guard __asm__("$7") = 0x4580000045800000ULL;
-        __asm__ volatile("qmtc2 %0, $vf20" : : "r"(guard));
+        OVL_QMTC2_64(20, guard);
     }
-    LOAD_TEXTURE_ROWS(texture);
+    OVL_LOAD_ROWS4(5, 6, 7, 8, texture);
 
     pkt = (Qword *)0x70000000;
     p = (Qword *)0x70000010;
@@ -185,7 +140,7 @@ void func_01B00CE8(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix textur
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
                     /* DEBT(ORDER): pointer indexing (&projected[tri->vertex[k]]) flips addu operand order with sll. */
-                    FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected,
+                    OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected,
                                 tri->vertex[1] * 16 + (uptr)projected, tri->vertex[2] * 16 + (uptr)projected);
                     if (normal[2] > 0.0f) {
                         continue;
@@ -193,7 +148,7 @@ void func_01B00CE8(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix textur
                     {
                         u32 clipped;
 
-                        CLIP_FLAGS(clipped);
+                        OVL_OFF_SCREEN(clipped);
                         if (clipped != 0) {
                             continue;
                         }

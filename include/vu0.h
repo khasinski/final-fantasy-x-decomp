@@ -24,11 +24,18 @@
 #define VU0_LQC2(reg, off, p) (vu0_regs.vf[reg] = vu0m_load((const u8 *)(p) + (off)))
 #define VU0_SQC2(reg, off, p) vu0m_store((u8 *)(p) + (off), vu0_regs.vf[reg])
 #endif
-/* GPR <-> VU0 register: qmtc2 moves a GPR into the x field, qmfc2 reads the x field. */
+/* GPR <-> VU0 register: qmtc2 moves a GPR into the x field, qmfc2 reads the x field (a 128-bit value: all of the register). */
+#if VU0_ASM
 #define VU0_QMTC2(vf, v) __asm__ volatile("qmtc2 %0, $vf" #vf : : "r"(v))
 #define VU0_QMFC2(v, vf) __asm__ volatile("qmfc2 %0, $vf" #vf : "=r"(v))
 #define VU0_QMTC2_NI(vf, v) __asm__ volatile("qmtc2.ni %0, $vf" #vf : : "r"(v))
 #define VU0_QMFC2_NI(v, vf) __asm__ volatile("qmfc2.ni %0, $vf" #vf : "=r"(v))
+#else
+#define VU0_QMTC2(reg, v) do { __typeof__(v) _v = (v); __builtin_memcpy(&vu0_regs.vf[reg], &_v, sizeof(_v)); } while (0)
+#define VU0_QMFC2(v, reg) VU0M_SET_VEC(v, vu0_regs.vf[reg])
+#define VU0_QMTC2_NI(reg, v) VU0_QMTC2(reg, v)
+#define VU0_QMFC2_NI(v, reg) VU0M_SET_VEC(v, vu0_regs.vf[reg])
+#endif
 /* VU0 control registers (vi0..vi31, Q = vi22, ...) */
 #define VU0_CTC2(vi, v) __asm__ volatile("ctc2 %0, $vi" #vi : : "r"(v))
 #define VU0_CFC2(v, vi) __asm__ volatile("cfc2 %0, $vi" #vi : "=r"(v))
@@ -115,13 +122,22 @@
 #define VU0_SCALE_XYZ(dst, src, scale) vu0m_scale(dst, src, scale, 3)
 #endif
 /* Transfer a VU0 x-lane scalar to an FPU register through $a3 ($7), matching Square's VU0 helpers. */
+#if VU0_ASM
 #define VU0_QMFC2_TO_FLOAT_A3(f, vf) \
     __asm__ volatile("qmfc2 $7, $vf" #vf "\n\tmtc1 $7, %0" : "=f"(f) : : "$7")
+#else
+#define VU0_QMFC2_TO_FLOAT_A3(out, reg) ((out) = vu0_regs.vf[reg].f[0])
+#endif
 
 /* VU0 setup immediates built through $a3 ($7), as the inline asm blocks of the mesh renderers do:
  * the I register = 255.0f, and the 4096.0f, 4096.0f guard band in a vector register. */
+#if VU0_ASM
 #define VU0_SET_I_255() __asm__ volatile("lui $7, 0x437f\n\tctc2 $7, $vi21" : : : "$7")
 #define VU0_SET_GUARD_BAND(vf) __asm__ volatile("dli $7, 0x4580000045800000\n\tqmtc2 $7, $vf" #vf : : : "$7")
+#else
+#define VU0_SET_I_255() ((void)(vu0_regs.i = 255.0f))
+#define VU0_SET_GUARD_BAND(reg) ((void)(vu0_regs.vf[reg] = vu0m_vec(4096.0f, 4096.0f, 0.0f, 0.0f)))
+#endif
 
 /* DEBT(ORDER): prepare the other addresses of an inline VU operation together. */
 #define VU0_LQC2_INPUTS(vf, p, p1, p2) __asm__ volatile("lqc2 $vf" #vf ", 0(%0)" : : "r"(p), "r"(p1), "r"(p2) : "memory")
@@ -132,8 +148,13 @@
 #define MMI_OP3V(name, d, a, b) __asm__ volatile("" name " %0, %1, %2" : "=r"(d) : "r"(a), "r"(b))
 
 /* DEBT(ORDER): lqc2 that also names the other operand of the inline VU operation it starts, so both are prepared together */
+#if VU0_ASM
 #define VU0_LQC2_IN1(vf, p, p1) __asm__ volatile("lqc2 $vf" #vf ", 0(%0)" : : "r"(p), "r"(p1) : "memory")
 #define VU0_SQC2_IN1(vf, p, p1) __asm__ volatile("sqc2 $vf" #vf ", 0(%0)" : : "r"(p), "r"(p1) : "memory")
+#else
+#define VU0_LQC2_IN1(reg, p, p1) VU0_LQC2(reg, 0, p)
+#define VU0_SQC2_IN1(reg, p, p1) VU0_SQC2(reg, 0, p)
+#endif
 
 /* GPR -> FPU raw bit move (mtc1) */
 #if VU0_ASM
@@ -314,7 +335,7 @@
 #else
 #define RC_VEC3_SUB(d, a, b) vu0m_sub(d, a, b, 3)
 #define RC_VEC3_ADD(d, a, b) vu0m_add(d, a, b, 3)
-#define RC_VEC3_SCALE(d, a, f) vu0m_scale(d, a, f, 3)
+#define RC_VEC3_SCALE(d, a, f) vu0m_scale(d, a, VU0M_RAW(f), 3)
 #define RC_VEC4_SCALE_VF31(a, f) (vu0_regs.vf[31] = vu0m_scalev(vu0m_load(a), f, 4))
 #define RC_VEC4_COPY(d, a) vu0m_copy(d, a)
 #define RC_VEC4_FTOI4(d, a) vu0m_store_ftoi(d, a, 4)

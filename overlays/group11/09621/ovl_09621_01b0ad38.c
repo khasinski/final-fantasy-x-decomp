@@ -1,6 +1,7 @@
 #include "p6_short_visit.h"
 #include "vu0.h"
 #include "p7_overlay.h"
+#include "vu0_overlay.h"
 
 struct EgoBgValL;
 struct Ovl9621Ctx;
@@ -75,27 +76,7 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
             vD0 = n->vD0;
             v50 = n->v50;
             v60 = n->v60;
-            __asm__ volatile("lqc2 $vf31, 0x0(%0)\n"
-                             "lqc2 $vf30, 0x0(%1)\n"
-                             "lqc2 $vf29, 0x0(%2)\n"
-                             "vsub.xyzw $vf30, $vf30, $vf31\n"
-                             "vmulx.xyzw $vf30, $vf30, $vf29x\n"
-                             "vadd.xyzw $vf31, $vf31, $vf30\n"
-                             "sqc2 $vf31, 0x0(%0)\n"
-                             "lqc2 $vf31, 0x0(%3)\n"
-                             "lqc2 $vf30, 0x0(%4)\n"
-                             "vsub.xyzw $vf30, $vf30, $vf31\n"
-                             "vmulx.xyzw $vf30, $vf30, $vf29x\n"
-                             "vadd.xyzw $vf31, $vf31, $vf30\n"
-                             "sqc2 $vf31, 0x0(%3)\n"
-                             "vsuby.w $vf31, $vf0, $vf29y\n"
-                             "vmulw.x $vf31, $vf29, $vf31w\n"
-                             "vaddx.y $vf29, $vf29, $vf31x\n"
-                             "sqc2 $vf29, 0x0(%2)\n"
-                             "nop"
-                             :
-                             : "r"(v20), "r"(v30), "r"(vD0), "r"(v50), "r"(v60)
-                             : "memory");
+            OVL_APPROACH_2(v20, v30, vD0, v50, v60);
         } else {
             n->vD0[1] += n->vD0[0];
             if (n->vD0[1] >= 1.0f) {
@@ -106,14 +87,7 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
                 v30 = n->v30;
                 v50 = n->v50;
                 v60 = n->v60;
-                __asm__ volatile("lqc2 $vf31, 0x0(%0)\n"
-                                 "lqc2 $vf30, 0x0(%1)\n"
-                                 "sqc2 $vf31, 0x0(%2)\n"
-                                 "sqc2 $vf30, 0x0(%3)\n"
-                                 "nop"
-                                 :
-                                 : "r"(v30), "r"(v60), "r"(v20), "r"(v50)
-                                 : "memory");
+                OVL_COPY_2(v20, v30, v50, v60);
             } else {
                 float *v40;
                 float *vD0;
@@ -123,20 +97,7 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
                 vD0 = n->vD0;
                 v50 = n->v50;
                 v70 = n->v70;
-                __asm__ volatile("lqc2 $vf31, 0x0(%0)\n"
-                                 "lqc2 $vf30, 0x0(%1)\n"
-                                 "lqc2 $vf29, 0x0(%2)\n"
-                                 "vmulx.xyzw $vf30, $vf30, $vf29x\n"
-                                 "vadd.xyzw $vf31, $vf31, $vf30\n"
-                                 "sqc2 $vf31, 0x0(%0)\n"
-                                 "lqc2 $vf31, 0x0(%3)\n"
-                                 "lqc2 $vf30, 0x0(%4)\n"
-                                 "vmulx.xyzw $vf30, $vf30, $vf29x\n"
-                                 "vadd.xyzw $vf31, $vf31, $vf30\n"
-                                 "sqc2 $vf31, 0x0(%3)"
-                                 :
-                                 : "r"(v20), "r"(v40), "r"(vD0), "r"(v50), "r"(v70)
-                                 : "memory");
+                OVL_STEP_2(v20, v40, vD0, v50, v70);
             }
         }
 
@@ -148,14 +109,7 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
         tmp[3] = (int)((float)n->iC0[3] * n->v20[3]);
         yiSetBackColor(tmp);
 
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0x0(%1)\n"
-                         "vmul.xyzw $vf31, $vf31, $vf30\n"
-                         "vftoi0.xyzw $vf31, $vf31\n"
-                         "sqc2     $vf31, 0x0(%2)"
-                         :
-                         : "r"(v50), "r"(n->v80), "r"(tmp)
-                         : "memory");
+        OVL_MUL_FTOI0(tmp, v50, n->v80);
         yiSetFogColor(tmp);
 
         if (n->flags & 8) {

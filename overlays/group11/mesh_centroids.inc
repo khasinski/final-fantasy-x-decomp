@@ -41,8 +41,8 @@ MeshModelEntry *MESH_MODEL_ENTRY(void *a0, int a1);
 
 static inline void copy_vec(void *dst, void *src)
 {
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_LQ_A3(dst, src);
+    MMI_COPY_SQ_A3(dst);
 }
 
 void MESH_CENTROID_INIT(void)

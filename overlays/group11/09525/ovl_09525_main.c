@@ -1,6 +1,7 @@
 #include "oef_overlay.h"
 #include "vu0.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 
 extern u8 D_01B00040[];
 extern float D_01B00590[];
@@ -57,11 +58,7 @@ void mtx_look_dir(float (*dst)[4], float *dir);
 /* Tier 1.5: row.xyz *= s, one straight-line VU0 block (scales one matrix row in place). */
 static inline void scale_row(float *row, float s)
 {
-    __asm__ volatile("qmtc2 %1, $vf9\n\t"
-                     "lqc2 $vf10, 0(%0)\n\t"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n\t"
-                     "sqc2 $vf10, 0(%0)"
-                     : : "r"(row), "r"(s) : "memory");
+    OVL_SCALE_ROW(row, s);
 }
 
 int func_01B036B8(void)

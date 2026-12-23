@@ -3,6 +3,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 extern s32 D_01B06D14;
 extern s32 D_01B06D18;
 extern s32 D_01B06D1C;
@@ -87,10 +88,7 @@ void func_01B00DB8(void) {
     sceVu0ApplyMatrix(off, mat0, off);
 
     MMI_COPY_VEC_A3(pos, &mat1[12]);
-    __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(pos) : "memory");
-    __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(off) : "memory");
-    __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
-    __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(pos) : "memory");
+    OVL_ADD_XYZ_SPLIT(pos, pos, off);
 
     frame = D_01B06D14;
     for (i = 0; i < 2; i++) {

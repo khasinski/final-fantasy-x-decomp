@@ -146,8 +146,8 @@ static __inline__ void calc_center(float *dst)
     for (i = 0; i < D_01B0073C; i++) {
         if (MsEffectGetTargetFlag(D_01B00748[i])) {
             MsGetChrBtlPos(D_01B00748[i], pos);
-            OVL_VEC3_OP("vsub", pos, pos, origin);
-            OVL_VEC3_OP("vadd", sum, sum, pos);
+            OVL_VEC3_SUB(pos, pos, origin);
+            OVL_VEC3_ADD(sum, sum, pos);
             n++;
         }
     }
@@ -155,7 +155,7 @@ static __inline__ void calc_center(float *dst)
         float inv = 1.0f / n;
         VU0_KE_SCALE_XYZ(pos, sum, inv);
     }
-    OVL_VEC3_OP("vadd", dst, origin, pos);
+    OVL_VEC3_ADD(dst, origin, pos);
     dst[3] = 1.0f;
 }
 

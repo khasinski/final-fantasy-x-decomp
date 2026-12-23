@@ -2,9 +2,10 @@
 
 #include "vector_ops.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 static inline void copy_vec_sp(void *dst, void *src) {
     MMI_COPY_LQ_A3_SRC(src);
-    __asm__ volatile("sq $7, %0" : "=m"(*(u_long128 *)dst) : : "memory");
+    OVL_SQ_A3_M(dst);
 }
 
 typedef struct {

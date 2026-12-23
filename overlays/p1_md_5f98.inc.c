@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/model_draw.h"
 #include "p1_md_vu0.h"
 
 extern void *op_spr_alloc(s32 size);
@@ -8,8 +9,6 @@ extern s32 op_ffxambient_to_omdambient(void);
 extern void op_matrix_light4_vector(void *dst, void *a1, void *a2);
 extern void op_md_normal_light4_plus_ffx(void *omd, void *req, void *spr);
 
-extern u8 g_OpClipBounds[];
-extern s32 g_OpDrawStats[];
 
 u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
 {
@@ -83,7 +82,7 @@ u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);
     vtx_buf = spr->vtx_buf;
     nrm_buf = spr->nrm_buf;
-    P1_MD_LOAD_CLIP_BOUNDS(g_OpClipBounds);
+    P1_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 next_prim:
     switch (prim->type) {
     register u32 c_2_0 __asm__("$2");
@@ -118,7 +117,7 @@ next_prim:
         P1_MD_KICK_STATE_ZERO_UV(spr);
         {
             s32 count = prim->tri_cnt;
-            register s32 *st __asm__("$8") = g_OpDrawStats;
+            register s32 *st __asm__("$8") = &g_OpDrawStats.submittedQuads;
             prim++;
             c_2_0 = st[1];
             st[1] = c_2_0 + count;

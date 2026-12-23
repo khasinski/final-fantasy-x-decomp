@@ -1,5 +1,6 @@
 #include "common.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 #include "ovl_qword.h"
 #include "ovl_resident.h"
@@ -40,68 +41,6 @@ extern void effect_copy_screen_camera_mtx(float *, float *);
 extern float bezier_eval_quad(float, float, float, float);
 extern double fabs(double);
 
-/* Tier 1.5: dst = a * b (4x4), rows of a kept in vf31..vf28. */
-#define MUL_MATRIX(dst, a, b)                                                                      \
-    __asm__ volatile("lqc2 $vf31, 0x00(%1)\n\tlqc2 $vf30, 0x10(%1)\n\tlqc2 $vf29, 0x20(%1)\n\t"      \
-                     "lqc2 $vf28, 0x30(%1)\n\t"                                                    \
-                     "lqc2 $vf27, 0x00(%2)\n\tvmulax.xyzw ACC, $vf31, $vf27x\n\t"                  \
-                     "vmadday.xyzw ACC, $vf30, $vf27y\n\tvmaddaz.xyzw ACC, $vf29, $vf27z\n\t"      \
-                     "vmaddw.xyzw $vf26, $vf28, $vf27w\n\tsqc2 $vf26, 0x00(%0)\n\t"               \
-                     "lqc2 $vf27, 0x10(%2)\n\tvmulax.xyzw ACC, $vf31, $vf27x\n\t"                  \
-                     "vmadday.xyzw ACC, $vf30, $vf27y\n\tvmaddaz.xyzw ACC, $vf29, $vf27z\n\t"      \
-                     "vmaddw.xyzw $vf26, $vf28, $vf27w\n\tsqc2 $vf26, 0x10(%0)\n\t"               \
-                     "lqc2 $vf27, 0x20(%2)\n\tvmulax.xyzw ACC, $vf31, $vf27x\n\t"                  \
-                     "vmadday.xyzw ACC, $vf30, $vf27y\n\tvmaddaz.xyzw ACC, $vf29, $vf27z\n\t"      \
-                     "vmaddw.xyzw $vf26, $vf28, $vf27w\n\tsqc2 $vf26, 0x20(%0)\n\t"               \
-                     "lqc2 $vf27, 0x30(%2)\n\tvmulax.xyzw ACC, $vf31, $vf27x\n\t"                  \
-                     "vmadday.xyzw ACC, $vf30, $vf27y\n\tvmaddaz.xyzw ACC, $vf29, $vf27z\n\t"      \
-                     "vmaddw.xyzw $vf26, $vf28, $vf27w\n\tsqc2 $vf26, 0x30(%0)"                   \
-                     :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b)                                                    \
-                     : "memory")
-
-/* Tier 1.5: v = vf5..vf8 * v (normal into view space). */
-#define XFORM_NORMAL(dst, src)                                                                     \
-    __asm__ volatile("lqc2 $vf18, 0(%1)\n\tvmulax.xyzw ACC, $vf5, $vf18x\n\t"                       \
-                     "vmadday.xyzw ACC, $vf6, $vf18y\n\tvmaddaz.xyzw ACC, $vf7, $vf18z\n\t"        \
-                     "vmaddw.xyzw $vf18, $vf8, $vf18w\n\tsqc2 $vf18, 0(%0)"                       \
-                     :                                                                             \
-                     : "r"(dst), "r"(src)                                                          \
-                     : "memory")
-
-/* Tier 1.5: load the three projected corners into vf22..vf24 and store their face normal. */
-#define FACE_NORMAL(dst, a, b, c)                                                                  \
-    __asm__ volatile("lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)\n\t"             \
-                     "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\t"            \
-                     "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
-                     "sqc2 $vf30, 0(%0)"                                                           \
-                     :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b), "r"(c)                                            \
-                     : "memory")
-
-/* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
-/* DEBT(REG): retail reads the clip flags through a3 and masks them inside the block. */
-#define CLIP_FLAGS(flags)                                                                          \
-    __asm__ volatile("vnop\n\tctc2 $0, $vi16\n\t"                                                   \
-                     "vsub.xyw $vf30, $vf22, $vf21\n\tvsub.xy $vf30, $vf20, $vf22\n\t"             \
-                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
-                     "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
-                     "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0"      \
-                     : "=r"(flags)                                                                 \
-                     :                                                                             \
-                     : "$7")
-
-/* Tier 1.5: STQ and XYZ quadwords of one corner. */
-#define EMIT_VERTEX(vf, stq, st, xyz)                                                              \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)" \
-                     :                                                                             \
-                     : "r"(stq), "r"(st)                                                           \
-                     : "memory");                                                                  \
-    __asm__ volatile("vftoi4.xy $vf31, $vf" #vf "\n\tvftoi0.zw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)" \
-                     :                                                                             \
-                     : "r"(xyz)                                                                    \
-                     : "memory")
-
 static inline void copy_qword(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
@@ -125,7 +64,8 @@ static inline void copy_qword(void *dst, void *src)
         v = y / height;                                                                            \
         st[0] = s_min * (1.0f - u) + s_max * u;                                                    \
         st[1] = t_min * (1.0f - v) + t_max * v;                                                    \
-        EMIT_VERTEX(vf, p, st, p + 2);                                                             \
+        OVL_PUT_STQ(vf, p, st); \
+        OVL_PUT_XYZ(vf, p + 2);                                                             \
     }
 
 void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mode)
@@ -305,13 +245,13 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     st[3] = 0.0f;
     nrm[3] = 1.0f;
     /* DEBT(ORDER): retail builds I = 255.0f in a3 right before the ctc2. */
-    __asm__ volatile("lui $7, 0x437f\n\tctc2 $7, $vi21" : : : "$7");
-    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0");
+    VU0_SET_I_255();
+    OVL_ZERO_VF21();
     VU0_SET_GUARD_BAND(20);
-    __asm__ volatile("lqc2 $vf5, 0x00(%0)" : : "r"(light) : "memory");
-    __asm__ volatile("lqc2 $vf6, 0x10(%0)" : : "r"(light) : "memory");
-    __asm__ volatile("lqc2 $vf7, 0x20(%0)" : : "r"(light) : "memory");
-    __asm__ volatile("lqc2 $vf8, 0x30(%0)" : : "r"(light) : "memory");
+    VU0_LQC2(5, 0, light);
+    VU0_LQC2(6, 16, light);
+    VU0_LQC2(7, 32, light);
+    VU0_LQC2(8, 48, light);
     grp = (MeshGroup *)((u8 *)mesh + mesh->groups);
     src = (s16 *)((u8 *)mesh + mesh->verts);
     {
@@ -319,8 +259,8 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
 
         pkt = (Qword *)0x70000100;
         p = (Qword *)0x70000110;
-        MUL_MATRIX(mC0, m40, view);
-        MUL_MATRIX(m80, m00, mC0);
+        OVL_MUL_MATRIX_VF31(mC0, m40, view);
+        OVL_MUL_MATRIX_VF31(m80, m00, mC0);
         VU0_LOAD_MATRIX_ROWS(m80);
         mC0[12] = 0.0f;
         mC0[13] = 0.0f;
@@ -348,7 +288,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
                 nrm[0] = nv[0] * (1.0f / 4096.0f);
                 nrm[1] = nv[1] * (1.0f / 4096.0f);
                 nrm[2] = nv[2] * (1.0f / 4096.0f);
-                XFORM_NORMAL(dst, nrm);
+                OVL_XFORM_VF18(dst, nrm);
                 dst[0] = fabs(dst[0]);
                 dst[1] = fabs(dst[1]);
                 dst += 4;
@@ -417,14 +357,14 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
         if (grp->type == 1) {
             for (i = 0; i < grp->ntris; i++, tri++) {
                 /* DEBT(ORDER): pointer indexing (&proj_buf[tri->vi[k]]) flips addu operand order with sll. */
-                FACE_NORMAL(face, tri->vi[0] * 16 + (uptr)proj_buf, tri->vi[1] * 16 + (uptr)proj_buf, tri->vi[2] * 16 + (uptr)proj_buf);
+                OVL_FACE_NORMAL(face, tri->vi[0] * 16 + (uptr)proj_buf, tri->vi[1] * 16 + (uptr)proj_buf, tri->vi[2] * 16 + (uptr)proj_buf);
                 if (face[2] < 0.0f) {
                     continue;
                 }
                 {
                     u32 clipped;
 
-                    CLIP_FLAGS(clipped);
+                    OVL_OFF_SCREEN_BLOCK(clipped);
                     if (clipped != 0) {
                         continue;
                     }

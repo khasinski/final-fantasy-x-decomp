@@ -13,6 +13,9 @@ register int *packedColorDestination __asm__("$3");
 static int *packedColorDestination;
 #endif
 
+/* A file-scope register has to come before the first function. */
+#include "vu0_overlay.h"
+
 void func_01B0C3D8(void **command)
 {
     int packed[4] __attribute__((aligned(16)));
@@ -21,15 +24,9 @@ void func_01B0C3D8(void **command)
     packedColorDestination = packed;
     func_002B37A8();
     /* DEBT(FAKE): Handwritten template uses nop to control the emitted instructions. */
-    __asm__ volatile("nop");
+    MIPS_NOP();
     /* Broadcast 128.0f to all four channels before converting to integers. */
-    __asm__ volatile(
-        "qmtc2 %1, $vf28\n\t"
-        "vmr32.xyzw $vf28, $vf28\n\t"
-        "vaddw.xyz $vf28, $vf0, $vf28w\n\t"
-        "vftoi0.xyzw $vf28, $vf28\n\t"
-        "sqc2 $vf28, 0(%0)"
-        : : "r"(packedColorDestination), "r"(0x43000000) : "memory");
+    OVL_FILL_FTOI0(packedColorDestination, 0x43000000);
     yiSetColorOffset(packed);
     yiRenderDisable(4);
 }

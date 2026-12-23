@@ -603,7 +603,7 @@ retry:
                 effect = &D_01B0AB50[1];
                 m->resource.target = D_01B00CA0;
                 /* DEBT(ORDER): Finish setting the resource target before the remaining message fields. */
-                asm("" : "+m"(m->resource.target));
+                __asm__("" : "+m"(m->resource.target));
                 m60.resource.resource = res30;
                 m->resource.index = 1;
                 m60.resource.object = effect;
@@ -633,7 +633,7 @@ retry:
             command->blur.parent = r_2.p;
             command->blur.transform = r_5.p;
             /* DEBT(ORDER): Keep the fade pointer live while the object store fills the call delay slot. */
-            asm("" : "+r"(command));
+            __asm__("" : "+r"(command));
             m60.blur.object = &D_01B042B0;
             EgdBlur2_init(&m60.blur);
             START_BLUR_FADE(m60, command, colorFade, &D_01B042B0, func_01B12890, 0.05f);
@@ -654,7 +654,7 @@ retry:
                 r_f1_1 = 255.0f;
                 f128 = 128.0f;
                 /* DEBT(ORDER): Load both color constants before the transition stores. */
-                asm("" : "+f"(r_f1_1), "+f"(f128));
+                __asm__("" : "+f"(r_f1_1), "+f"(f128));
                 *(volatile float *)&p4a30->current.r = r_f0;
                 *(volatile float *)&p4a30->target.r = r_f1_1;
                 *(volatile float *)&p4a30->target.a = f128;
@@ -665,7 +665,7 @@ retry:
                 *(volatile float *)&p4a30->current.g = r_f0;
                 *(volatile float *)&p4a30->current.a = f128;
                 /* DEBT(ORDER): Finish the current alpha store before reusing the white channel. */
-                asm("" : "+f"(r_f1_1) : "m"(p4a30->current.a));
+                __asm__("" : "+f"(r_f1_1) : "m"(p4a30->current.a));
                 p4a30->target.g = r_f1_1;
                 p4a30->target.b = r_f1_1;
             }
@@ -692,8 +692,8 @@ retry:
                 m60.color.transition = p4a30;
                 black = 0.0f;
                 /* DEBT(ORDER): Keep black between the transition and step stores. */
-                asm("" : "+f"(black));
-                asm("" : "+f"(r_f0) : "f"(black));
+                __asm__("" : "+f"(black));
+                __asm__("" : "+f"(r_f0) : "f"(black));
                 ((volatile ColorTransitionMessage *)&m->color)->step = rate;
                 *(volatile s32 *)&D_01B0ACA8.state = 180;
             }
@@ -734,13 +734,13 @@ retry:
                 Msg60 *arg62 = m;
                 m60.component.scale = p50f0;
                 /* DEBT(ORDER): Keep transform 11 address formation in v0 after the scale store. */
-                asm volatile("" : "+r"(arg62));
+                __asm__ volatile("" : "+r"(arg62));
                 {
                     ComponentTransformNode *obj = &D_01B05210_c62[11];
                     /* DEBT(ORDER): Write X before finishing the transform 11 address, then Y. */
                     *(volatile float *)&p50f0->v.x = r_f20;
                     /* DEBT(ORDER): Finish the transform address between the X and Y stores. */
-                    asm("" : "+r"(obj));
+                    __asm__("" : "+r"(obj));
                     *(volatile float *)&p50f0->v.y = r_f20;
                     m60.component.object = obj;
                 }
@@ -749,7 +749,7 @@ retry:
             }
             {
                 /* DEBT(ORDER): Reserve v0 without emitting a load during particle setup. */
-                asm volatile("" : "=r"(r_2));
+                __asm__ volatile("" : "=r"(r_2));
                 r_3.p = D_01B1EB7C;
                 r_5.p = &D_01B05210[11];
                 r_6 = &D_01B069D0;
@@ -762,7 +762,7 @@ retry:
             {
                 r_4 = m;
                 /* DEBT(ORDER): Set the argument before the parent and data stores. */
-                asm("" : "+r"(r_4));
+                __asm__("" : "+r"(r_4));
                 m->particle.parent = &D_01B00FB0;
                 m->particle.data = D_01B1EB50;
                 func_01B1C790(&((Msg60 *)r_4)->particle);
@@ -828,7 +828,7 @@ retry:
             AnimationNode *particle;
             EgoNode *f70;
             /* DEBT(REG): Retain the second scale in s7 through the first transform setup. */
-            register EgoVec *scale2 asm("$23");
+            register EgoVec *scale2 __asm__("$23");
             ComponentTransformNode *d30;
             AnimationNode *trail;
             u8 *eb50;
@@ -855,22 +855,22 @@ retry:
             f70 = &D_01B00F70;
             m = &m60;
             /* DEBT(ORDER): Prepare unit scale and the parent before the vector command. */
-            asm("" : "+f"(f1), "+r"(f70));
+            __asm__("" : "+f"(f1), "+r"(f70));
             m60.p.p0 = r_19_p;
             f06 = 0.06f;
             {
                 Msg60 *arg7a = m;
                 /* DEBT(ORDER): Keep the parent live while forming the scale address. */
-                asm("" : "+r"(r_19_p));
+                __asm__("" : "+r"(r_19_p));
                 /* DEBT(ORDER): Prepare the vector argument after the scale factor. */
-                asm("" : "+r"(arg7a) : "f"(f06));
+                __asm__("" : "+r"(arg7a) : "f"(f06));
                 m->p.p4 = f70;
                 scale2 = (EgoVec *)r_18_p + 11;
                 func_01B17A08(arg7a);
             }
             *(float *)&((EgoVec *)r_19_p)->v.x = f1;
             /* DEBT(ORDER): Form the second scale address after storing the first X component. */
-            asm("" : "+r"(scale2));
+            __asm__("" : "+r"(scale2));
             *(float *)&((EgoVec *)r_19_p)->v.y = f1;
             *(float *)&((EgoVec *)r_19_p)->v.z = f1;
             *(float *)&((EgoVec *)r_19_p)->v.w = f06;
@@ -884,9 +884,9 @@ retry:
                 r_3.p = &D_01B05120_c52y;
                 r_4 = &D_01B05120_c52z;
                 /* DEBT(ORDER): Materialize the Y address before reading the rotation. */
-                asm("" : "+r"(r_3.p));
+                __asm__("" : "+r"(r_3.p));
                 /* DEBT(ORDER): Form the Z address before the Y load. */
-                asm("" : "+r"(r_4));
+                __asm__("" : "+r"(r_4));
                 y = *(volatile s32 *)&((EgoIVec *)r_3.p)->v.y;
                 z = ((EgoIVec *)r_4)->v.z;
                 r_4 = (void *)(sptr)*(volatile s32 *)&p5120->v.x;
@@ -938,7 +938,7 @@ retry:
                 r_4 = &D_01B065D0;
                 r_5.p = xf6;
                 /* DEBT(ORDER): Prepare the transform address before finishing the slot address. */
-                asm("" : "+r"(programs) : "r"(r_5.p));
+                __asm__("" : "+r"(programs) : "r"(r_5.p));
                 /* DEBT(ORDER): Write the object before the transform and program index. */
                 ((volatile AnimationNodeInit *)&m60.particle)->object = r_4;
                 m60.particle.resource = programs;
@@ -978,7 +978,7 @@ retry:
                 Msg60 *arg981;
                 r_3.p = position;
                 /* DEBT(ORDER): Keep the offset and position live while reserving v0 for rotation setup. */
-                asm("" : "+r"(r_3.p) : "f"(five) : "$2");
+                __asm__("" : "+r"(r_3.p) : "f"(five) : "$2");
                 *(volatile float *)&((EgoVec *)r_3.p)->v.x = 0.0f;
                 angle = &D_01B05150_c52;
                 *(volatile float *)&((EgoVec *)r_3.p)->v.z = five;
@@ -996,7 +996,7 @@ retry:
 
                 ((EgoIVec *)r_6)->v.x = r_2.i;
                 /* DEBT(ORDER): Block v1 before the Y zero store so v0 forms the scale address in place. */
-                asm("" : "+m"(((EgoIVec *)r_6)->v.y) : "r"(r_4) : "$3");
+                __asm__("" : "+m"(((EgoIVec *)r_6)->v.y) : "r"(r_4) : "$3");
                 *(volatile s32 *)&((EgoIVec *)r_6)->v.y = 0;
                 ((EgoIVec *)r_6)->v.z = 0;
                 r_2.p = &D_01B04DC0_c52[7];
@@ -1040,7 +1040,7 @@ retry:
             (&m60.w)->p0 = trail;
             (&m->w)->w4 = 0x21;
             func_01B1C6B0(m);
-            asm("" : "+m"(m60.w.p0) : "X"(p0ca0_93) : "$17", "$18");
+            __asm__("" : "+m"(m60.w.p0) : "X"(p0ca0_93) : "$17", "$18");
             {
                 JointAttachment *joint = &D_01B046B0[0];
                 PositionLink *link = D_01B04570;
@@ -1051,7 +1051,7 @@ retry:
                 u8 *scl52 = D_01B00CD0;
                 u8 *rot52 = D_01B00D00;
                 /* DEBT(ORDER): Prepare all three component addresses before writing the joint command. */
-                asm("" : "+r"(pos52), "+r"(scl52), "+r"(rot52) : : "$4");
+                __asm__("" : "+r"(pos52), "+r"(scl52), "+r"(rot52) : : "$4");
                 m->joint.position = pos52;
                 m->joint.rotation = rot52;
                 (&m->joint)->scale = scl52;
@@ -1074,7 +1074,7 @@ retry:
                     EgoNode *fb0_52 = &D_01B00FB0;
                     u8 *p4610_52 = pos4610;
                     /* DEBT(ORDER): Keep the parent and position ready while preparing the attachment. */
-                    asm("" : "+r"(fb0_52), "+r"(p4610_52) : : "$3", "$4", "$5");
+                    __asm__("" : "+r"(fb0_52), "+r"(p4610_52) : : "$3", "$4", "$5");
                     m->p.p4 = fb0_52;
                     m60.p.p8 = link;
                     m60.p.pC = p4610_52;
@@ -1103,10 +1103,10 @@ retry:
 
             m9C = particle;
             /* DEBT(ORDER): Materialize xf in s7 before the first release call and keep &m9C in its delay slot. */
-            asm("" : "+r"(xf), "+m"(m9C) : : "$4");
+            __asm__("" : "+r"(xf), "+m"(m9C) : : "$4");
             EgoNdPart_free(&m9C);
             /* DEBT(ORDER): Load 0.5f into f20 after the first release call without hoisting attachment or f70. */
-            asm volatile("" : "=f"(r_f20) : "0"(0.5f));
+            __asm__ volatile("" : "=f"(r_f20) : "0"(0.5f));
             mA0 = particle;
             func_01B1C7E0(&mA0);
             particle++;
@@ -1127,7 +1127,7 @@ retry:
             func_01B18468(&command->translation);
             *(float *)&p4cd0->translation[1] = 5.0f;
             /* DEBT(ORDER): Keep the joint pointer in s2 until the first translation call. */
-            asm("" : "+r"(r_18_p));
+            __asm__("" : "+r"(r_18_p));
             r_18_p = (JointAttachment *)r_18_p - 1;
             ((SceneTranslationInit *)&m60.translation)->source = &((JointAttachment *)r_18_p)->transform.node;
             *(float *)&p4cd0->translation[0] = r_f20;
@@ -1221,7 +1221,7 @@ retry:
             m60.p.p4 = 0;
             m60.p.p0 = p4b90;
             func_01B13808(initial);
-            asm("" : "+r"(initial));
+            __asm__("" : "+r"(initial));
             {
                 Msg60 *m = &m60;
                 m60.w.p0 = p4b90;
@@ -1246,7 +1246,7 @@ retry:
                     AnimationPrograms *programs;
                     AnimationNode *node = slot7;
                     /* DEBT(FAKE): Keep slot7 rematerialized in a0. */
-                    asm("" : : "r"(p5f30));
+                    __asm__("" : : "r"(p5f30));
                     programs = D_01B1EB7C;
                     p5f30->state = 1;
                     m60.particle.object = node;
@@ -1299,7 +1299,7 @@ retry:
             m60.p.p0 = p62d0;
             m60.p.p4 = 0;
             /* DEBT(ORDER): Keep &m60 in a0 after the p0 store instead of hoisting s0. */
-            asm("" : "+r"(c1) : "m"(m60.p.p0));
+            __asm__("" : "+r"(c1) : "m"(m60.p.p0));
             func_01B1C6E8(c1);
             {
                 m60.p.p4 = 0;
@@ -1370,7 +1370,7 @@ retry:
                 one = 1;
                 f128 = 128.0f;
                 /* DEBT(ORDER): Load the three channel values before writing the transition. */
-                asm("" : "+f"(r_f0), "+f"(black), "+f"(f128));
+                __asm__("" : "+f"(r_f0), "+f"(black), "+f"(f128));
                 *(volatile float *)&p4a30->current.r = r_f0;
                 *(volatile float *)&p4a30->target.r = black;
                 *(volatile float *)&p4a30->target.a = f128;
@@ -1381,7 +1381,7 @@ retry:
                 *(volatile float *)&p4a30->current.g = r_f0;
                 *(volatile float *)&p4a30->current.a = f128;
                 /* DEBT(ORDER): Finish the alpha store before reusing black. */
-                asm("" : "+f"(black) : "m"(p4a30->current.a));
+                __asm__("" : "+f"(black) : "m"(p4a30->current.a));
                 p4a30->target.g = black;
                 p4a30->target.b = black;
             }
@@ -1462,7 +1462,7 @@ retry:
         EgoNdPart_free(&mA4);
         mA8 = p62d0;
         /* DEBT(ORDER): Keep the particle pointer live across release argument setup. */
-        asm("" : : "r"(p62d0));
+        __asm__("" : : "r"(p62d0));
         func_01B1C7E0(&mA8);
         mAC = slot7;
         EgoNdPart_free(&mAC);
@@ -1568,9 +1568,9 @@ retry:
                 r_7.p = D_01B00960;
 
                 /* DEBT(ORDER): Prepare the message base before consuming the table pointer. */
-                asm("" : "+r"(r_7.p) : "r"(message));
+                __asm__("" : "+r"(r_7.p) : "r"(message));
                 /* DEBT(ORDER): Prepare parent and source together after the resource load. */
-                asm("" : "+r"(parent) : "r"(r_7.p), "r"(r_5.p));
+                __asm__("" : "+r"(parent) : "r"(r_7.p), "r"(r_5.p));
                 message->parent = parent;
                 m60.resource.source = r_5.p;
                 message->target = p0ca0_93;
@@ -1592,7 +1592,7 @@ retry:
             float height = 2.5f;
             AnimationNodeInit *message = &m60.particle;
             /* DEBT(REG): Hold the animation table in t0 through the object and parent stores. */
-            register AnimationPrograms *programs asm("$8") = D_01B1EB7C;
+            register AnimationPrograms *programs __asm__("$8") = D_01B1EB7C;
             r_7.i = 8;
             r_18_p = p5210;
             r_5.p = D_01B1EB50;
@@ -1609,7 +1609,7 @@ retry:
             message->data = r_5.p;
             message->index = r_7.i;
             /* DEBT(ORDER): Commit the program index before attaching the translated position. */
-            asm("" : "+m"(message->index));
+            __asm__("" : "+m"(message->index));
             /* DEBT(ORDER): Store the position before the X size in the animation setup. */
             ((volatile ComponentTransformNode *)r_18_p)->position = p4cd0;
             ((EgoVec *)r_2.p)->v.y = 1.0f;
@@ -1626,7 +1626,7 @@ retry:
                 message->target = D_01B00CA0;
                 m60.resource.resource = r_6;
                 /* DEBT(ORDER): Finish the header store before preparing the resource call. */
-                asm("" : "+m"(m60.resource.resource));
+                __asm__("" : "+m"(m60.resource.resource));
                 message->index = r_5.i;
                 m60.resource.object = r_17_1;
                 func_01B1BF20(message);

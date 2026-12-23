@@ -2,6 +2,7 @@
 #include "ffx/script_slot.h"
 /* Shared P6 -O0 helper (115 instances): P6 ppp effect update node. */
 #include "p6_overlay.h"
+#include "vu0_overlay.h"
 
 extern void *D_01B00048;
 extern EgoFloat4 g_pppWorldMatrix[4];
@@ -39,19 +40,7 @@ void EgoNdPart_visit(register EgoIter *it)
     if (g_pppUpdatePaused == 0 && (o->flags & 1) != 0) {
         col[0] = o->remaining;
         col[1] = o->duration;
-        __asm__ volatile(
-            "lqc2 $vf31, 0(%0)\n\t"
-            "vitof0.xyzw $vf31, $vf31\n\t"
-            "vdiv Q, $vf31x, $vf31y\n\t"
-            "lqc2 $vf30, 0(%1)\n\t"
-            "lqc2 $vf29, 0(%2)\n\t"
-            "vsub.xyzw $vf30, $vf30, $vf29\n\t"
-            "vwaitq\n\t"
-            "vmulq.xyzw $vf30, $vf30, Q\n\t"
-            "vadd.xyzw $vf29, $vf29, $vf30\n\t"
-            "vftoi12.xyzw $vf29, $vf29\n\t"
-            "sqc2 $vf29, 0(%0)"
-            : : "r"(col), "r"(&o->startColor), "r"(&o->targetColor) : "memory");
+        OVL_FADE_FTOI12(col, &o->startColor, &o->targetColor);
         o->particle.scale[0] = col[0];
         o->particle.scale[1] = col[1];
         o->particle.scale[2] = col[2];

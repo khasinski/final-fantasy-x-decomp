@@ -39,28 +39,28 @@ static inline void initBlurFade(BlurNode *node)
     START_BLUR_FADE(slot, ptr, field, blurNode, start, 1.0f / 29.0f)
 
 #define START_BLUR_FADE(slot, ptr, field, blurNode, start, fadeRate) { \
-    register __typeof__(ptr) fadeArg asm("$4") = (ptr); /* DEBT(REG): Set up the call argument between the first two constants. */ \
+    register __typeof__(ptr) fadeArg __asm__("$4") = (ptr); /* DEBT(REG): Set up the call argument between the first two constants. */ \
     float currentRGB = 64.0f; \
     float targetRGB = 128.0f; \
-    register float currentScalar asm("$f2") = 1.0f; /* DEBT(REG): Keep the initial scalar live across target setup. */ \
-    register float targetScalar asm("$f3"); /* DEBT(REG): Load the target scalar after the initial scalar. */ \
-    register float rate asm("$f4"); /* DEBT(REG): Use one rate for both channels. */ \
+    register float currentScalar __asm__("$f2") = 1.0f; /* DEBT(REG): Keep the initial scalar live across target setup. */ \
+    register float targetScalar __asm__("$f3"); /* DEBT(REG): Load the target scalar after the initial scalar. */ \
+    register float rate __asm__("$f4"); /* DEBT(REG): Use one rate for both channels. */ \
     /* DEBT(FAKE): Keep the call pointer separate from the store base. */ \
-    asm("" : "+r"(fadeArg)); \
+    __asm__("" : "+r"(fadeArg)); \
     /* DEBT(FAKE): Finish loading RGB and the initial scalar before the target. */ \
-    asm("" : "+f"(currentScalar) : "f"(targetRGB), "f"(currentRGB) : "$f3"); \
+    __asm__("" : "+f"(currentScalar) : "f"(targetRGB), "f"(currentRGB) : "$f3"); \
     targetScalar = 0.9f; \
     /* DEBT(ORDER): Load all four constants before the ordered volatile channel stores. */ \
-    asm("" : "+f"(targetRGB)); \
+    __asm__("" : "+f"(targetRGB)); \
     *(volatile float *)&(blurNode)->fade.targetColor[0] = targetRGB; \
     *(volatile float *)&(blurNode)->fade.targetColor[3] = currentRGB; \
     *(volatile float *)&(blurNode)->fade.currentScalar = currentScalar; \
     *(float *)&(blurNode)->fade.targetScalar = targetScalar; \
     /* DEBT(FAKE): Delay the rate until both scalar stores complete. */ \
-    asm("" : "+f"(currentRGB) :  : "$f4"); \
+    __asm__("" : "+f"(currentRGB) :  : "$f4"); \
     rate = (fadeRate); \
     /* DEBT(ORDER): Load the rate before the volatile message and RGB stores. */ \
-    asm("" : "+f"(rate) : : "memory"); \
+    __asm__("" : "+f"(rate) : : "memory"); \
     *(void *volatile *)&(slot).field.object = (blurNode); \
     *(volatile float *)&(ptr)->field.scalarRate = rate; \
     *(volatile float *)&(blurNode)->fade.currentColor[2] = currentRGB; \

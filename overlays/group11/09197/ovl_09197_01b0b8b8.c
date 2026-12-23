@@ -1,5 +1,6 @@
 #include "common.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     u8 pad00[0x20];
@@ -39,13 +40,7 @@ void ovl_09197_01b0b8b8(ArgsB8B8 *a)
         float *v40 = o->v40;
         float *v30 = o->v30;
         float *v20 = o->v20;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%2)\n"
-                         "vsub.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%1)"
-                         :
-                         : "r"(v30), "r"(v40), "r"(v20)
-                         : "memory");
+        OVL_SUB_XYZW_DST_SECOND(v40, v30, v20);
     }
 
     o->f54 = o->f5C = 0.0f;

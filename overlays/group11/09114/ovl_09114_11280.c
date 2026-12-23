@@ -3,6 +3,7 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
+#include "vu0_overlay.h"
 struct Ovl09114Ctx1280_09114_11280;
 
 typedef struct Ovl09114VecNode1280_09114_11280 {
@@ -195,16 +196,7 @@ void EgoCam_visit(Ovl09114Ctx1280_09114_11280 *ctx) {
         switch (node->unk13A) {
         case 0:
             base = node->vec20;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "lqc2     $vf30, 16(%0)\n"
-                             "lqc2     $vf29, 64(%0)\n"
-                             "vsub.xyz $vf31, $vf31, $vf30\n"
-                             "vmulx.xyz $vf31, $vf31, $vf29x\n"
-                             "vadd.xyz $vf30, $vf30, $vf31\n"
-                             "sqc2     $vf30, 0(%0)"
-                             :
-                             : "r"(base)
-                             : "memory");
+            OVL_CAMERA_TRACK_X(base);
             break;
         case 1:
             node->unk120 -= (1.0f / 30.0f);
@@ -222,31 +214,11 @@ void EgoCam_visit(Ovl09114Ctx1280_09114_11280 *ctx) {
         }
 
         if (node->unk139 == 0) {
-            __asm__ volatile("lqc2     $vf31, 32(%0)\n"
-                             "lqc2     $vf30, 48(%0)\n"
-                             "lqc2     $vf29, 64(%0)\n"
-                             "vsub.xyz $vf31, $vf31, $vf30\n"
-                             "vmuly.xyz $vf31, $vf31, $vf29y\n"
-                             "vadd.xyz $vf30, $vf30, $vf31\n"
-                             "sqc2     $vf30, 32(%0)"
-                             :
-                             : "r"(base)
-                             : "memory");
+            OVL_CAMERA_TRACK_Y(base);
         }
 
         if (node->unk13B == 0) {
-            __asm__ volatile("lqc2     $vf29, 192(%0)\n"
-                             "lqc2     $vf28, 208(%0)\n"
-                             "lqc2     $vf31, 160(%0)\n"
-                             "lqc2     $vf30, 176(%0)\n"
-                             "vmul.xyz $vf29, $vf29, $vf28\n"
-                             "vmul.xyz $vf28, $vf30, $vf29\n"
-                             "vadd.xyz $vf31, $vf31, $vf28\n"
-                             "sqc2     $vf29, 192(%0)\n"
-                             "sqc2     $vf31, 144(%0)"
-                             :
-                             : "r"(base)
-                             : "memory");
+            OVL_CAMERA_SHAKE(base);
         }
 
         if (node->unk9C == 0) {
@@ -293,19 +265,7 @@ void EgoCam_visit(Ovl09114Ctx1280_09114_11280 *ctx) {
 
         if ((node->unk130 & 8) != 0) {
             if ((node->unk130 & 1) != 0) {
-                __asm__ volatile("lqc2     $vf28, 128(%0)\n"
-                                 "lqc2     $vf27, 0(%0)\n"
-                                 "lqc2     $vf31, 0(%1)\n"
-                                 "lqc2     $vf30, 16(%1)\n"
-                                 "lqc2     $vf29, 32(%1)\n"
-                                 "vmulax.xyz ACC, $vf31, $vf28x\n"
-                                 "vmadday.xyz ACC, $vf30, $vf28y\n"
-                                 "vmaddz.xyz $vf28, $vf29, $vf28z\n"
-                                 "vsub.xyz $vf28, $vf27, $vf28\n"
-                                 "sqc2     $vf28, 48(%0)"
-                                 :
-                                 : "r"(base), "r"(m0)
-                                 : "memory");
+                OVL_CAMERA_BACK(base, m0);
             }
         }
 

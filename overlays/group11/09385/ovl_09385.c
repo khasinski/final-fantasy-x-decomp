@@ -7,6 +7,7 @@
  */
 #include "oef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef struct V3 { float x, y, z; } V3;
 extern T6_PrOps D_01B00040[];
@@ -50,8 +51,7 @@ int func_00107428_i(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out
 void Ch_GetPos(void *chr, float *x, float *y, float *z);
 void pppGetRotMatrixY(float *mtx, int angle);
 #define ROW_SCALE(row, f, ki) \
-    __asm__ volatile("mfc1 %0, %2\n\tqmtc2 %0, $vf9\n\tlqc2 $vf10, 0(%1)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%1)" \
-                     : "=&r"(ki) : "r"(row), "f"(f) : "memory")
+    OVL_SCALE_XYZ_VF9(row, f, ki)
 
 void func_01B00698(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,

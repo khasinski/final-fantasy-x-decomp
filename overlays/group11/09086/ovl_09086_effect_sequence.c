@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 typedef struct {
     float f[4];
 } VecF_09086_effect_sequence;
@@ -218,8 +219,7 @@ static __inline__ void call_func_01B09A20(void *a, void *b, void *c)
 
 /* Tier 1.5: dst.xyz = src.xyz through vf1/vf2, dst.w kept. */
 #define VU0_6C38_COPY_XYZ(dst, src) \
-    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvmove.xyz $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
-        : : "r"(dst), "r"(src) : "memory")
+    OVL_COPY_XYZ(dst, src)
 
 void func_01B06C38(Arg6C38 *arg)
 {

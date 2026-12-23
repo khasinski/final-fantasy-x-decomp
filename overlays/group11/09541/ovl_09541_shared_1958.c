@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "clip_vert.h"
+#include "vu0_overlay.h"
 typedef unsigned long u64;
 
 typedef struct DbgPkt_09541_shared_1958 {
@@ -131,16 +132,7 @@ void func_01B01C30(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
 
 void func_01B01CB0(s32 *dst, float *src)
 {
-    __asm__ volatile(
-        ".set noreorder\n\t"
-        "lqc2    $vf8, 0(%1)\n\t"
-        "vftoi4.xy $vf7, $vf8\n\t"
-        "vftoi0.zw $vf7, $vf8\n\t"
-        "sqc2    $vf7, 0(%0)\n\t"
-        ".set reorder\n\t"
-        :
-        : "r"(dst), "r"(src)
-        : "memory");
+    OVL_FTOI4XY_NR(dst, src);
 }
 
 void func_01B01CC8(void *mtx, float *p0, float *p1, u64 rgba)

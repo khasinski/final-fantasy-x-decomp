@@ -145,13 +145,7 @@ void ovl_09479_0cb8(void)
     for (i = 0; i < 3; i++) {
         sceVu0ApplyMatrix(&v70, mat, src);
         dst++;
-        __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                         "lqc2     $vf2, 0(%1)\n"
-                         "vadd.xyz $vf1xyz, $vf1xyz, $vf2xyz\n"
-                         "sqc2     $vf1, 0(%2)"
-                         :
-                         : "r"(&v40), "r"(&v70), "r"(dst)
-                         : "memory");
+        VU0_ADD_XYZ_SRC_FIRST(dst, &v40, &v70);
         vec3_dir_to_pitch_yaw(&v60, &v50, dst);
         dst->w = v60.y;
         copy_vec(&v50, dst);

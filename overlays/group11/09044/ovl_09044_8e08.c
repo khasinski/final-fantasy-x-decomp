@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef unsigned long u_long64;
 
@@ -144,26 +145,6 @@ wait:
     }
 }
 
-/* INLINE_ASM: Kick a scratchpad DMA chain on GIF channel (D2).
- * Evidence (docs/ASM_POLICY.md §6 rule 2): retains the unused `li $3, 4`
- * immediate alongside the D2_CHCR setup and uses fixed scratch registers
- * ($2-$5) so surrounding bank-index/vertex-count temporaries stay live in $6-$7.
- * Consumes: tag (scratchpad address of the DMA chain tag). */
-#define D2_KICK(tag) \
-    __asm__ volatile( \
-        "lui    $5, 0x8000\n\t" \
-        "subu   $5, %0, $5\n\t" \
-        "lui    $2, 0x1000\n\t" \
-        "ori    $2, $2, 0x8000\n\t" \
-        "li     $3, 4\n\t" \
-        "li     $4, 0x105\n\t" \
-        "sw     $0, 0x2020($2)\n\t" \
-        "sw     $5, 0x2030($2)\n\t" \
-        "sw     $4, 0x2000($2)" \
-        : \
-        : "r"(tag) \
-        : "$2", "$3", "$4", "$5")
-
 void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
 {
     F4bSub *sub = sub_arg;
@@ -208,19 +189,7 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
         *(u_long128 *)(p1100 + 0x20) = t_d90[3];
     }
     op_mul_m(buf, mtx2, mtx1);
-    __asm__ volatile("lqc2     $vf12, 0x00(%0)\n"
-                     "lqc2     $vf13, 0x10(%0)\n"
-                     "lqc2     $vf14, 0x20(%0)\n"
-                     "lqc2     $vf15, 0x30(%0)\n"
-                     "lqc2     $vf16, 0x00(%1)\n"
-                     "lqc2     $vf17, 0x10(%1)\n"
-                     "lqc2     $vf18, 0x20(%1)\n"
-                     "lqc2     $vf19, 0x30(%1)\n"
-                     "lqc2     $vf20, 0x1200(%1)\n"
-                     "lqc2     $vf21, 0x00(%2)"
-                     :
-                     : "r"(mtx0_arg), "r"(buf2), "r"(&node->v90)
-                     : "memory");
+    OVL_LOAD_MATRICES_LIMITS(mtx0_arg, buf2, &node->v90, &buf2->f1200);
 
     buf->f1200 = node->f30;
     {
@@ -237,11 +206,7 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
     }
     buf->v1210 = node->v90;
 
-    __asm__ volatile("sq       $0, 0x1020(%0)\n"
-                     "sq       $0, 0x1030(%0)"
-                     :
-                     : "r"(buf)
-                     : "memory");
+    OVL_ZERO_2(buf, 0x1020, 0x1030);
 
     {
         register u32 ir __asm__("$14"); /* DEBT(REG): pin to match ee-gcc loop allocation */
@@ -259,34 +224,7 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
                 register F4bTri *next_tr __asm__("$10"); /* DEBT(REG): pin to match ee-gcc allocation */
                 u32 tri_cnt;
 
-                __asm__ volatile("move     $4, $0\n"
-                             "lqc2     $vf24, 0x40(%0)\n"
-                             "vsub.xyz $vf24xyz, $vf24xyz, $vf21xyz\n"
-                             "vmul.xyz $vf24xyz, $vf24xyz, $vf24xyz\n"
-                             "vaddy.z  $vf24z, $vf24z, $vf24y\n"
-                             "vsqrt    Q, $vf24z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf24x, $vf0x, Q\n"
-                             "sqc2     $vf24, 0x1280(%1)\n"
-                             "lqc2     $vf25, 0x50(%0)\n"
-                             "vsub.xyz $vf25xyz, $vf25xyz, $vf21xyz\n"
-                             "vmul.xyz $vf25xyz, $vf25xyz, $vf25xyz\n"
-                             "vaddy.z  $vf25z, $vf25z, $vf25y\n"
-                             "vsqrt    Q, $vf25z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf25x, $vf0x, Q\n"
-                             "sqc2     $vf25, 0x1290(%1)\n"
-                             "lqc2     $vf26, 0x60(%0)\n"
-                             "vsub.xyz $vf26xyz, $vf26xyz, $vf21xyz\n"
-                             "vmul.xyz $vf26xyz, $vf26xyz, $vf26xyz\n"
-                             "vaddy.z  $vf26z, $vf26z, $vf26y\n"
-                             "vsqrt    Q, $vf26z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf26x, $vf0x, Q\n"
-                             "sqc2     $vf26, 0x12A0(%1)"
-                             :
-                             : "r"(tr), "r"(buf)
-                             : "$4", "memory");
+                OVL_CORNER_DISTANCES_YZ(tr, buf);
 
             {
                 register float r0 __asm__("$f0") = buf->f1200; /* DEBT(REG): pin to match ee-gcc FPU allocation */
@@ -335,78 +273,7 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
             }
 
             {
-                __asm__ volatile("lw       %0, 0x1044(%2)\n"
-                                 "sw       %0, 0x1048(%2)\n"
-                                 "lq       $2, 0x1100(%2)\n"
-                                 "sq       $2, 0(%0)\n"
-                                 "addiu    %0, %0, 0x10\n"
-                                 "lqc2     $vf24, 0x40(%1)\n"
-                                 "lqc2     $vf25, 0x50(%1)\n"
-                                 "lqc2     $vf26, 0x60(%1)\n"
-                                 "vmulax.xyzw ACC, $vf16, $vf24x\n"
-                                 "vmadday.xyzw ACC, $vf17, $vf24y\n"
-                                 "vmaddaz.xyzw ACC, $vf18, $vf24z\n"
-                                 "vmaddw.xyzw $vf24, $vf19, $vf0w\n"
-                                 "vdiv     Q, $vf0w, $vf24w\n"
-                                 "vwaitq\n"
-                                 "vmulq.xyz $vf24xyz, $vf24xyz, Q\n"
-                                 "vmulq.w  $vf24w, $vf0w, Q\n"
-                                 "vmulax.xyzw ACC, $vf16, $vf25x\n"
-                                 "vmadday.xyzw ACC, $vf17, $vf25y\n"
-                                 "vmaddaz.xyzw ACC, $vf18, $vf25z\n"
-                                 "vmaddw.xyzw $vf25, $vf19, $vf0w\n"
-                                 "vdiv     Q, $vf0w, $vf25w\n"
-                                 "vwaitq\n"
-                                 "vmulq.xyz $vf25xyz, $vf25xyz, Q\n"
-                                 "vmulq.w  $vf25w, $vf0w, Q\n"
-                                 "vmulax.xyzw ACC, $vf16, $vf26x\n"
-                                 "vmadday.xyzw ACC, $vf17, $vf26y\n"
-                                 "vmaddaz.xyzw ACC, $vf18, $vf26z\n"
-                                 "vmaddw.xyzw $vf26, $vf19, $vf0w\n"
-                                 "vdiv     Q, $vf0w, $vf26w\n"
-                                 "vwaitq\n"
-                                 "vmulq.xyz $vf26xyz, $vf26xyz, Q\n"
-                                 "vmulq.w  $vf26w, $vf0w, Q\n"
-                                 "vftoi4.xyz $vf24xyz, $vf24xyz\n"
-                                 "vftoi4.xyz $vf25xyz, $vf25xyz\n"
-                                 "vftoi4.xyz $vf26xyz, $vf26xyz\n"
-                                 "sqc2     $vf24, 0x40(%0)\n"
-                                 "sqc2     $vf25, 0x70(%0)\n"
-                                 "sqc2     $vf26, 0xA0(%0)\n"
-                                 "sw       $0, 0x4C(%0)\n"
-                                 "sw       $0, 0x7C(%0)\n"
-                                 "sw       $0, 0xAC(%0)\n"
-                                 "lqc2     $vf28, 0x10(%1)\n"
-                                 "lqc2     $vf29, 0x20(%1)\n"
-                                 "lqc2     $vf30, 0x30(%1)\n"
-                                 "vmulw.xyz $vf28xyz, $vf28xyz, $vf24w\n"
-                                 "vmulw.xyz $vf29xyz, $vf29xyz, $vf25w\n"
-                                 "vmulw.xyz $vf30xyz, $vf30xyz, $vf26w\n"
-                                 "sqc2     $vf28, 0x20(%0)\n"
-                                 "sqc2     $vf29, 0x50(%0)\n"
-                                 "sqc2     $vf30, 0x80(%0)\n"
-                                 "ld       $2, 0(%1)\n"
-                                 "sd       $2, 0(%0)\n"
-                                 "li       $2, 6\n"
-                                 "sd       $2, 8(%0)\n"
-                                 "lq       $3, 0x1120(%2)\n"
-                                 "sq       $3, 0x10(%0)\n"
-                                 "lui      $2, 0x8080\n"
-                                 "ori      $2, $2, 0x8080\n"
-                                 "pextlb   $2, $0, $2\n"
-                                 "pextlh   $2, $0, $2\n"
-                                 "sq       $2, 0x30(%0)\n"
-                                 "sq       $2, 0x60(%0)\n"
-                                 "sq       $2, 0x90(%0)\n"
-                                 "lb       $2, 0x1C(%1)\n"
-                                 "lb       $3, 0x2C(%1)\n"
-                                 "lb       $4, 0x3C(%1)\n"
-                                 "sb       $2, 0x3C(%0)\n"
-                                 "sb       $3, 0x6C(%0)\n"
-                                 "sb       $4, 0x9C(%0)"
-                                 : "=&r"(r9)
-                                 : "r"(tr), "r"(buf)
-                                 : "$2", "$3", "$4", "memory");
+                OVL_PUT_FADED_TRIANGLE(r9, tr, buf);
                 r9.p += 0xB0;
                 nvert_r++;
                 buf->pkt_cur.p = r9.p;
@@ -433,7 +300,7 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
                 tri_cnt = tris->count;
 
                 d2_wait();
-                D2_KICK(r8);
+                OVL_GIF_DMA_KICK(r8);
                 idx = (buf->buf_idx + 1) & 1;
                 buf->total_verts += nvert_r;
                 buf->buf_idx = idx;
@@ -467,7 +334,7 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
             r6 = (r6 / 16) + 0x70000000;
             *(u32 *)r8 = (u32)r6;
             d2_wait();
-            D2_KICK(r8);
+            OVL_GIF_DMA_KICK(r8);
             buf->total_verts += nvert_r;
         }
         g_OpDrawStats[1] += buf->total_verts;

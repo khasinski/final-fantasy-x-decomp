@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 #include "../../triangle_particle_mesh.h"
 #include "../../textured_mesh_matrix.h"
@@ -11,30 +12,8 @@ typedef float Matrix[4][4];
 static inline int clip_status(void) {
     /* DEBT(REG): retail reads the clip flags through a3 and masks them into v1 inside the block. */
     register int status __asm__("$3");
-    __asm__ volatile("vnop");
-    __asm__ volatile("ctc2 $0, $vi16");
-    __asm__ volatile("vsub.xyw $vf30, $vf22, $vf21");
-    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22");
-    __asm__ volatile("vsub.xyw $vf30, $vf23, $vf21");
-    __asm__ volatile("vsub.xy $vf30, $vf20, $vf23");
-    __asm__ volatile("vsub.xyw $vf30, $vf24, $vf21");
-    __asm__ volatile("vsub.xy $vf30, $vf20, $vf24");
-    __asm__ volatile("vnop");
-    __asm__ volatile("vnop");
-    __asm__ volatile("vnop");
-    __asm__ volatile("vnop");
-    __asm__ volatile("vnop");
-    __asm__ volatile("cfc2 $7, $vi16\n\tandi %0, $7, 0xc0" : "=r"(status) : : "$7");
+    OVL_OFF_SCREEN_SPLIT(status);
     return status;
-}
-
-/* DEBT(REG): retail packs the texture coordinates through a3..t1 in one block.
- * DEBT(FAKE): the v1 clobber forgets the zero clip flags, so CSE does not reuse v1 as a zero argument. */
-static inline void load_uv(const u16 uv[2]) {
-    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%0)\n\tlh $8, 2(%0)\n\t"
-                     "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\tqmtc2 $7, $vf31"
-                     : : "r"(uv) : "$3", "$7", "$8", "$9");
-    __asm__ volatile("vitof12.xyzw $vf31,$vf31");
 }
 
 /* DEBT(REG): retail copies the colour quadword through a3. */
@@ -54,45 +33,24 @@ static inline void add_angle(float *dst, float d) {
 }
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 static inline void add_xyz(float *d, float *a, float *b) {
-    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1, 0(%0)"
-                     : : "r"(d), "r"(a), "r"(b) : "memory");
+    VU0_ADD_XYZ(d, a, b);
 }
-/* DEBT(REG): retail packs the vertex through a3..t2 in one block. */
-static inline void load_vertex(Vertex *v) {
-    __asm__ volatile("li $10, 1\n\tlh $7, 0(%0)\n\tlh $8, 2(%0)\n\tlh $9, 4(%0)\n\t"
-                     "pextlw $7, $9, $7\n\tpextlw $9, $10, $8\n\tpextlw $7, $9, $7\n\tqmtc2 $7, $vf31"
-                     : : "r"(v) : "$7", "$8", "$9", "$10");
-    __asm__ volatile("vitof0.xyzw $vf31,$vf31");
-}
-#define PROJECT(v, vf)                                                                                       \
-    {                                                                                                        \
-        load_vertex(v);                                                                                      \
-        VU0_OP("vsub.xyz $vf31,$vf31,$vf19");                                                                \
-        VU0_OP("vmulax.xyzw ACC,$vf10,$vf31x");                                                              \
-        VU0_OP("vmadday.xyzw ACC,$vf11,$vf31y");                                                             \
-        VU0_OP("vmaddaz.xyzw ACC,$vf12,$vf31z");                                                             \
-        VU0_OP("vmaddw.xyzw $vf" #vf ",$vf13,$vf31w");                                                       \
-        VU0_OP("vdiv Q,$vf0w,$vf" #vf "w");                                                                  \
-        VU0_OP("vwaitq");                                                                                    \
-        VU0_OP("vmulq.xyz $vf" #vf ",$vf" #vf ",Q");                                                         \
-        VU0_OP("vmulq.w $vf" #vf ",$vf" #vf ",Q");                                                           \
+#define PROJECT(v, vf) \
+    { \
+        OVL_LOAD_S16_VF31(v); \
+        OVL_PROJECT_VF31(vf); \
     }
-#define EMIT(k, vf)                                                                                          \
-    {                                                                                                        \
-        load_uv(tri->uv[k]);                                                                                 \
-        VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #vf "w");                                                         \
-        VU0_SQC2(31, 0, p);                                                                                \
-        p++;                                                                                               \
-        copy_qword(p, col);                                                                                  \
-        p++;                                                                                               \
-        VU0_OP("vftoi4.xyzw $vf31,$vf" #vf);                                                                 \
-        VU0_SQC2(31, 0, p);                                                                                \
-        p++;                                                                                               \
-    }
-#define LOAD_PROJECTION(m)                                                                                   \
-    {                                                                                                        \
-        __asm__ volatile("lqc2 $vf10, 0(%0)\n\tlqc2 $vf11, 16(%0)" : : "r"(m) : "memory");                   \
-        __asm__ volatile("lqc2 $vf12, 32(%0)\n\tlqc2 $vf13, 48(%0)" : : "r"(m) : "memory");                  \
+#define EMIT(k, vf) \
+    { \
+        OVL_LOAD_UV_VF31(tri->uv[k]); \
+        OVL_STQ_VF31(vf); \
+        VU0_SQC2(31, 0, p); \
+        p++; \
+        copy_qword(p, col); \
+        p++; \
+        OVL_XYZF_VF31(vf); \
+        VU0_SQC2(31, 0, p); \
+        p++; \
     }
 /* Draw the live triangle particles of a mesh: each one moves, spins and fades, then its triangle is
  * projected and packed into the double-buffered scratchpad banks.  Returns the triangles drawn. */
@@ -154,7 +112,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     effect_copy_screen_camera_mtx(screen, view);
     sceVu0UnitMatrix(identity);
     VU0_SET_I_255();
-    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0");
+    OVL_ZERO_VF21();
     VU0_SET_GUARD_BAND(20);
     grp = (Group *)((u8 *)mesh + mesh->groups);
     vertices = (Vertex *)((u8 *)mesh + mesh->vertices);
@@ -163,7 +121,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     drawn = 0;
     multiply_matrix(combined, view, model);
     multiply_matrix(combined, screen, combined);
-    LOAD_PROJECTION(combined);
+    OVL_LOAD_ROWS4_PAIRS(10, 11, 12, 13, combined);
     for (left = mesh->count; left > 0; left -= grp->count, grp = (Group *)tri) {
         bank = (Qword *)0x70000100;
         tag = 0x700000C8;
@@ -193,8 +151,8 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 sceVu0RotMatrixX(local, local, part->angles[0]);
                 add_xyz(pos, part->center, part->offset);
                 multiply_matrix(local, combined, local);
-                LOAD_PROJECTION(local);
-                __asm__ volatile("lqc2 $vf19, 0(%0)" : : "r"(part->center) : "memory");
+                OVL_LOAD_ROWS4_PAIRS(10, 11, 12, 13, local);
+                VU0_LQC2(19, 0, part->center);
                 PROJECT(&vertices[tri->index[0]], 22);
                 idx = tri->index[1];
                 PROJECT(&vertices[idx], 23);

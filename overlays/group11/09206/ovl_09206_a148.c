@@ -1,5 +1,6 @@
 #include "effect_camera.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 #define COPY_VEC(dst, src) do { \
     MMI_COPY_VEC_A3(dst, src); \
@@ -20,13 +21,7 @@ void effect_camera_track_step_lerp(EffectTrack *s, float *dst)
 
 void effect_camera_track_step_vel(EffectTrack *s, float *dst)
 {
-    __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(&s->from), "r"(&s->to) : "memory");
-    __asm__ volatile("lqc2     $vf2, 0(%0)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%1)"
-                     :
-                     : "r"(&s->to), "r"(&s->from)
-                     : "memory");
+    OVL_ADD_XYZ_SPLIT_LOAD(&s->from, &s->from, &s->to);
 
     VU0_ADD_XYZ_INPLACE(dst, &s->from);
 

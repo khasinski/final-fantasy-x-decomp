@@ -1,6 +1,7 @@
 /* Shared 09128-family VU0 triangle/env-map renderer (1932 B, 10 containers). */
 #include "common.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 #include "ovl_resident.h"
 
 typedef unsigned long u_long64;
@@ -21,71 +22,6 @@ static inline s32 div_alpha(s32 x, s32 d)
 {
     return x / d;
 }
-
-#define LOAD_VTX_POS(ptr, vf_out, dst_out) \
-    __asm__ volatile( \
-        "addiu    $10, $0, 1\n" \
-        "lh       $7, 0(%1)\n" \
-        "lh       $8, 2(%1)\n" \
-        "lh       $9, 4(%1)\n" \
-        "pextlw   $7, $9, $7\n" \
-        "pextlw   $9, $10, $8\n" \
-        "pextlw   $7, $9, $7\n" \
-        "qmtc2.ni $7, $vf31\n" \
-        "vitof0.xyzw $vf31, $vf31\n" \
-        "vmulax.xyzw ACC, $vf1, $vf31x\n" \
-        "vmadday.xyzw ACC, $vf2, $vf31y\n" \
-        "vmaddaz.xyzw ACC, $vf3, $vf31z\n" \
-        "vmaddw.xyzw $vf30, $vf4, $vf31w\n" \
-        "vdiv     Q, $vf0w, $vf30w\n" \
-        "vwaitq\n" \
-        "vmulq.xyz $vf" #vf_out ", $vf30, Q\n" \
-        "vmulq.w  $vf" #vf_out ", $vf0, Q\n" \
-        "sqc2     $vf" #vf_out ", 0x0(%0)" \
-        : \
-        : "r"(dst_out), "r"(ptr) \
-        : "$7", "$8", "$9", "$10", "memory")
-
-#define LOAD_VTX_UV(ptr, vf_w, dst_pkt) \
-    __asm__ volatile( \
-        "addiu    $9, $0, 0x1000\n" \
-        "lh       $7, 0(%1)\n" \
-        "lh       $8, 2(%1)\n" \
-        "pextlw   $7, $9, $7\n" \
-        "pextlw   $9, $0, $8\n" \
-        "pextlw   $7, $9, $7\n" \
-        "qmtc2.ni $7, $vf31\n" \
-        "vitof12.xyzw $vf31, $vf31\n" \
-        "vmulw.xyz $vf31, $vf31, $vf" #vf_w "w\n" \
-        "sqc2     $vf31, 0x0(%0)" \
-        : \
-        : "r"(dst_pkt), "r"(ptr) \
-        : "$7", "$8", "$9", "memory")
-
-#define LOAD_VTX_NORM(ptr, vf_w, n_dst, t3_pkt) \
-    __asm__ volatile( \
-        "addiu    $10, $0, 0x1000\n" \
-        "lh       $7, 0(%2)\n" \
-        "lh       $8, 2(%2)\n" \
-        "lh       $9, 4(%2)\n" \
-        "pextlw   $7, $9, $7\n" \
-        "pextlw   $9, $10, $8\n" \
-        "pextlw   $7, $9, $7\n" \
-        "qmtc2.ni $7, $vf18\n" \
-        "vitof12.xyzw $vf18, $vf18\n" \
-        "vmulax.xyzw ACC, $vf5, $vf18x\n" \
-        "vmadday.xyzw ACC, $vf6, $vf18y\n" \
-        "vmaddaz.xyzw ACC, $vf7, $vf18z\n" \
-        "vmaddw.xyzw $vf31, $vf8, $vf18w\n" \
-        "sqc2     $vf31, 0x0(%0)\n" \
-        "vadd.xy  $vf31, $vf31, $vf25\n" \
-        "vmul.xy  $vf31, $vf31, $vf19\n" \
-        "vadd.z   $vf31, $vf0, $vf25\n" \
-        "vmulw.xyz $vf31, $vf31, $vf" #vf_w "w\n" \
-        "sqc2     $vf31, 0x0(%1)" \
-        : \
-        : "r"(n_dst), "r"(t3_pkt), "r"(ptr) \
-        : "$7", "$8", "$9", "$10", "memory")
 
 void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s32 arg4)
 {
@@ -122,32 +58,10 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
     vec_half[2] = 0.0f;
     vec_half[3] = 0.0f;
 
-    __asm__ volatile("lui      $7, 0x437F\n"
-                     "ctc2.ni  $7, $vi21"
-                     :
-                     :
-                     : "$7");
-    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0\n"
-                     "lqc2     $vf25, 0x0(%0)\n"
-                     "lqc2     $vf19, 0x0(%1)"
-                     :
-                     : "r"(vec_one), "r"(vec_half)
-                     : "memory");
-    __asm__ volatile("lui      $7, 0x4580\n"
-                     "dsll     $7, $7, 16\n"
-                     "ori      $7, $7, 0x4580\n"
-                     "dsll     $7, $7, 16\n"
-                     "qmtc2.ni $7, $vf20"
-                     :
-                     :
-                     : "$7");
-    __asm__ volatile("lqc2     $vf5, 0x00(%0)\n"
-                     "lqc2     $vf6, 0x10(%0)\n"
-                     "lqc2     $vf7, 0x20(%0)\n"
-                     "lqc2     $vf8, 0x30(%0)"
-                     :
-                     : "r"(rot_mtx)
-                     : "memory");
+    VU0_SET_I_255();
+    OVL_ZERO_VF21_LOAD_2(25, vec_one, 19, vec_half);
+    VU0_SET_GUARD_BAND(20);
+    OVL_LOAD_ROWS4(5, 6, 7, 8, rot_mtx);
     VU0_LOAD_MATRIX_ROWS(mtx);
 
     rem = *(s16 *)(model + 0x10);
@@ -187,10 +101,10 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
             t3++;
 
             /* Vertex 0 */
-            LOAD_VTX_POS(fp + *(u16 *)(s0 + 0x0C) * 6, 22, v_out[0]);
-            LOAD_VTX_UV(s0 + 0x14, 22, s2);
+            OVL_PROJECT_CORNER_S16(22, v_out[0], fp + *(u16 *)(s0 + 0x0C) * 6);
+            OVL_PUT_STQ_S16(22, s2, s0 + 0x14);
             s2++;
-            LOAD_VTX_NORM(s6 + *(u16 *)(s0 + 0x20) * 6, 22, n_out, t3);
+            OVL_PUT_STQ_NORMAL_TO(22, n_out, t3, s6 + *(u16 *)(s0 + 0x20) * 6);
             if (n_out[2] > 0.0f) {
                 s5 = 1;
             }
@@ -202,20 +116,16 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
             MMI_COPY_VEC_A3(t3, s2);
             t3++;
             s2++;
-            __asm__ volatile("vftoi4.xyzw $vf31, $vf22\n"
-                             "sqc2     $vf31, 0x0(%0)"
-                             :
-                             : "r"(s2)
-                             : "memory");
+            OVL_PUT_XYZF(22, s2);
             MMI_COPY_VEC_A3(t3, s2);
             t3++;
             s2++;
 
             /* Vertex 1 */
-            LOAD_VTX_POS(fp + *(u16 *)(s0 + 0x0E) * 6, 23, v_out[1]);
-            LOAD_VTX_UV(s0 + 0x18, 23, s2);
+            OVL_PROJECT_CORNER_S16(23, v_out[1], fp + *(u16 *)(s0 + 0x0E) * 6);
+            OVL_PUT_STQ_S16(23, s2, s0 + 0x18);
             s2++;
-            LOAD_VTX_NORM(s6 + *(u16 *)(s0 + 0x22) * 6, 23, n_out, t3);
+            OVL_PUT_STQ_NORMAL_TO(23, n_out, t3, s6 + *(u16 *)(s0 + 0x22) * 6);
             if (n_out[2] > 0.0f) {
                 s5 = 1;
             }
@@ -227,20 +137,16 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
             MMI_COPY_VEC_A3(t3, s2);
             t3++;
             s2++;
-            __asm__ volatile("vftoi4.xyzw $vf31, $vf23\n"
-                             "sqc2     $vf31, 0x0(%0)"
-                             :
-                             : "r"(s2)
-                             : "memory");
+            OVL_PUT_XYZF(23, s2);
             MMI_COPY_VEC_A3(t3, s2);
             t3++;
             s2++;
 
             /* Vertex 2 */
-            LOAD_VTX_POS(fp + *(u16 *)(s0 + 0x10) * 6, 24, v_out[2]);
-            LOAD_VTX_UV(s0 + 0x1C, 24, s2);
+            OVL_PROJECT_CORNER_S16(24, v_out[2], fp + *(u16 *)(s0 + 0x10) * 6);
+            OVL_PUT_STQ_S16(24, s2, s0 + 0x1C);
             s2++;
-            LOAD_VTX_NORM(s6 + *(u16 *)(s0 + 0x24) * 6, 24, n_out, t3);
+            OVL_PUT_STQ_NORMAL_TO(24, n_out, t3, s6 + *(u16 *)(s0 + 0x24) * 6);
             if (n_out[2] > 0.0f) {
                 s5 = 1;
             }
@@ -252,34 +158,13 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
             MMI_COPY_VEC_A3(t3, s2);
             t3++;
             s2++;
-            __asm__ volatile("vftoi4.xyzw $vf31, $vf24\n"
-                             "sqc2     $vf31, 0x0(%0)"
-                             :
-                             : "r"(s2)
-                             : "memory");
+            OVL_PUT_XYZF(24, s2);
             MMI_COPY_VEC_A3(t3, s2);
             s2++;
 
             {
                 s32 clip;
-                __asm__ volatile("vnop\n"
-                                 "ctc2.ni  $0, $vi16");
-                __asm__ volatile("vsub.xyw $vf30, $vf22, $vf21\n"
-                                 "vsub.xy  $vf30, $vf20, $vf22");
-                __asm__ volatile("vsub.xyw $vf30, $vf23, $vf21\n"
-                                 "vsub.xy  $vf30, $vf20, $vf23");
-                __asm__ volatile("vsub.xyw $vf30, $vf24, $vf21\n"
-                                 "vsub.xy  $vf30, $vf20, $vf24\n"
-                                 "vnop\n"
-                                 "vnop\n"
-                                 "vnop\n"
-                                 "vnop\n"
-                                 "vnop\n"
-                                 "cfc2.ni  $7, $vi16\n"
-                                 "andi     %0, $7, 0xC0"
-                                 : "=r"(clip)
-                                 :
-                                 : "$7");
+                OVL_OFF_SCREEN_BLOCK4(clip);
                 if (clip == 0) {
                     u32 z = func_002ECF38((v_out[0][2] + v_out[1][2] + v_out[2][2]) * (1.0f / 3.0f));
                     s32 qwc = 0x1A;
