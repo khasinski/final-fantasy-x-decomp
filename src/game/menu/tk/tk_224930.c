@@ -827,6 +827,7 @@ int TkMn2TransFaceTex(int a0) {
     } else {
         TOMenuTransFacePlyTex();
     }
+    NO_RESULT;
 }
 
 void *TOAdpScrollBar(void *pkt, int x, int y, int w, int h, int pos, int page, int total);
