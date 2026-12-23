@@ -5,7 +5,7 @@
 
 void effect_apply_damage(int, int);
 
-void func_01B04A28(void)
+void effect_apply_damage_all(void)
 {
     effect_apply_damage(-5, 0);
 }

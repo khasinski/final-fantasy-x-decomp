@@ -4619,3 +4619,18 @@ overlays/group11/09394/ovl_09394_1aa0.c	func_01B01D68	metamorphosis2_bone_motes_
 overlays/group11/09394/ovl_09394_01b01d80.c	ovl_09394_01b01d80	metamorphosis2_bone_motes_step	Spawns paired rising purple/white animated shape motes from 5 caster bones while timer > 0.
 overlays/group11/09394/ovl_09394_2110.c	func_01B02110	metamorphosis2_hand_flares_start	Starts emitter 5 on caster bones 0x17 and 0x1A aligned to boss yaw.
 overlays/group11/09394/ovl_09394_2110.c	func_01B021E0	metamorphosis2_restore_lights_start	Restores saved light directions/colors and fades screen gray back to 1.0 over 30 frames.
+overlays/group11/09396/ovl_09396_0b50.c	func_01B00B50	mind_blast_scene_init	Allocates work and framebuffer capture buffers, initializes particle manager, texture bases, script, and spawns Mind Blast tasks.
+overlays/group11/09396/ovl_09396_0c58.c	func_01B00C58	mind_blast_script_task	Runs Mind Blast script and motion sequence, flagging completion when both finish.
+overlays/group11/09396/ovl_09396_0c58.c	func_01B00CE8	mind_blast_particles_task	Updates Mind Blast particle manager and terminates the effect once finished and script ends.
+overlays/group11/09396/ovl_09396_0c58.c	func_01B00D50	mind_blast_work_init	Captures caster yaw and ground position and initializes Mind Blast work state.
+overlays/group11/09396/ovl_09396_0c58.c	func_01B00DB0	mind_blast_rebind_shatter_tex0	Rebinds TEX0 of particle model resources 3..53 to captured framebuffer base 0x1A00 via op_md_tex0_reset.
+overlays/group11/09396/ovl_09396_0c58.c	func_01B00E20	mind_blast_hand_emitters_start	Starts emitter 0 on caster bones 0x17 and 0x1A aligned to caster yaw.
+overlays/group11/09396/ovl_09396_0c58.c	func_01B00EF0	effect_camera_get_depth_scale	Returns 1024.0f / MsCameraGetScrDpt() (canonical effect_camera_get_depth_scale).
+overlays/group11/09396/ovl_09396_0c58.c	func_01B00F20	mind_blast_calc_camera_front_pose	Inverts the camera matrix and computes a world position 5 units in front of the camera.
+overlays/group11/09396/ovl_09396_0c58.c	func_01B00FB0	mind_blast_follow_camera_cb	Particle callback locking an emitter's matrix and position 5 units in front of the camera.
+overlays/group11/09396/ovl_09396_0fc0.c	func_01B00FC0	mind_blast_pre_shatter_lens_start	Starts camera-space distortion emitter 5 scaled by camera depth with follow-camera callback.
+overlays/group11/09396/ovl_09396_1030.c	func_01B01030	mind_blast_upload_capture_cb	Particle callback positioning emitter in front of camera and uploading captured framebuffer to GS VRAM 0x1A00.
+overlays/group11/09396/ovl_09396_1030.c	func_01B01110	mind_blast_white_fade_task	Draws a fading fullscreen white overlay via scratchpad GIF DMA after a 12-frame hold.
+overlays/group11/09396/ovl_09396_1378.c	func_01B01378	mind_blast_shatter_screen_start	Captures the current framebuffer to EE RAM, starts 4 screen-shatter emitters (1..4), white flash, zoom blur, and fade task.
+overlays/group11/09396/ovl_09396_4a28.c	func_01B04A28	effect_apply_damage_all	Applies battle damage to all targets via effect_apply_damage(-5, 0) (canonical effect_apply_damage_all).
+overlays/group11/09396/ovl_09396_5ff0.c	func_01B05FF0	effect_camera_get_depth_scale	Returns 1024.0f / MsCameraGetScrDpt() (canonical effect_camera_get_depth_scale).

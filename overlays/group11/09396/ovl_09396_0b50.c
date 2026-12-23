@@ -17,18 +17,18 @@ extern void *D_01B07B6C;
 extern Oef2Hdr D_01B0D5C0;
 extern u8 D_01B91540[];
 
-extern void func_01B00C58(void);
-extern void func_01B00CE8(void);
+extern void mind_blast_script_task(void);
+extern void mind_blast_particles_task(void);
 
 void particle_mgr_init(void *, void *, void *, int);
-void func_01B00D50(void);
-void func_01B00DB0(void);
+void mind_blast_work_init(void);
+void mind_blast_rebind_shatter_tex0(void);
 void effect_script_start(EffectScript *, EffectScriptWord *);
 void effect_set_map_color_mod(int);
 u8 *effect_task_alloc(void *);
 void effect_task_enqueue(void *);
 
-int func_01B00B50(void)
+int mind_blast_scene_init(void)
 {
     u8 *buf = D_01B91540;
     P8PppMgr *mgr = &D_01B07AA0;
@@ -40,14 +40,14 @@ int func_01B00B50(void)
     D_01B07B68 = buf + 0x148000;
     mgr->cfg = op_oef2_a_get(&D_01B0D5C0, 8, 0);
     particle_mgr_init(mgr, D_01B00040, buf, 0x40000);
-    func_01B00D50();
-    func_01B00DB0();
+    mind_blast_work_init();
+    mind_blast_rebind_shatter_tex0();
     effect_script_start(&D_01B07AE8, D_01B00608);
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(func_01B00C58);
+    t = effect_task_alloc(mind_blast_script_task);
     t[0x18] = 1;
     effect_task_enqueue(t);
-    t = effect_task_alloc(func_01B00CE8);
+    t = effect_task_alloc(mind_blast_particles_task);
     t[0x18] = 2;
     effect_task_enqueue(t);
     return 0;

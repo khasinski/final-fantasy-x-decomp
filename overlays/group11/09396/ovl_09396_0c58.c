@@ -30,9 +30,9 @@ float MsCameraGetScrDpt(void);
 void effect_copy_screen_camera_mtx(void *a0, void *a1);
 
 void func_01B00E18(void);
-void func_01B00F20(void *a0, float *a1);
+void mind_blast_calc_camera_front_pose(void *a0, float *a1);
 
-void func_01B00C58(void *a0)
+void mind_blast_script_task(void *a0)
 {
     u8 *w = D_01B07B68;
     int r0 = effect_script_run(&D_01B07AE8);
@@ -45,7 +45,7 @@ void func_01B00C58(void *a0)
     }
 }
 
-void func_01B00CE8(void)
+void mind_blast_particles_task(void)
 {
     u8 *w = D_01B07B68;
     int r = particle_mgr_update(D_01B07AA0, D_01B07AE4);
@@ -55,7 +55,7 @@ void func_01B00CE8(void)
     }
 }
 
-void func_01B00D50(void)
+void mind_blast_work_init(void)
 {
     u8 *w = D_01B07B68;
 
@@ -68,7 +68,7 @@ void func_01B00D50(void)
     D_01B07B5C = 1;
 }
 
-void func_01B00DB0(void)
+void mind_blast_rebind_shatter_tex0(void)
 {
     int i;
 
@@ -82,7 +82,7 @@ void func_01B00E18(void)
 {
 }
 
-void func_01B00E20(void)
+void mind_blast_hand_emitters_start(void)
 {
     u8 *w = D_01B07B68;
     u8 *s0 = D_01B07AA0;
@@ -98,12 +98,12 @@ void func_01B00E20(void)
     *(float *)(s2 + 0xC4) = *(float *)(w + 0x984);
 }
 
-float func_01B00EF0(void)
+float effect_camera_get_depth_scale(void)
 {
     return 1024.0f / MsCameraGetScrDpt();
 }
 
-void func_01B00F20(void *a0, float *a1)
+void mind_blast_calc_camera_front_pose(void *a0, float *a1)
 {
     float m0[16];
     float m1[16];
@@ -118,7 +118,7 @@ void func_01B00F20(void *a0, float *a1)
     a1[3] = 1.0f;
 }
 
-void func_01B00FB0(u8 *a0)
+void mind_blast_follow_camera_cb(u8 *a0)
 {
-    func_01B00F20(a0 + 0x80, (float *)(a0 + 0xD0));
+    mind_blast_calc_camera_front_pose(a0 + 0x80, (float *)(a0 + 0xD0));
 }

@@ -59,8 +59,8 @@ typedef struct Work09396 {
 extern Work09396 *D_01B07B68;
 extern void *D_01B07B6C;
 
-extern void func_01B01030(void);
-extern void func_01B01110(P8Task *);
+extern void mind_blast_upload_capture_cb(void);
+extern void mind_blast_white_fade_task(P8Task *);
 
 int func_002DA610(int, int);
 struct SgDBuffDc;
@@ -76,7 +76,7 @@ void effect_zoom_blur_start(void *, int);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 
-void func_01B01378(void)
+void mind_blast_shatter_screen_start(void)
 {
     u8 buf[0x70];
     int disp[4];
@@ -182,26 +182,26 @@ void func_01B01378(void)
     r = particle_mgr_start(mgr, ctx, 4, 0, sc, 0, 0);
     sc2 = sc * 0.9285714f;
     ctx->b126 = 2;
-    ctx->p104 = func_01B01030;
+    ctx->p104 = mind_blast_upload_capture_cb;
     r->f64 = sc2;
 
     ctx = &w->ctx3;
     r = particle_mgr_start(mgr, ctx, 3, 0, sc, 0, 0);
     ctx->b126 = 2;
     r->f64 = sc2;
-    ctx->p104 = func_01B00FB0;
+    ctx->p104 = mind_blast_follow_camera_cb;
 
     ctx = &w->ctx2;
     r = particle_mgr_start(mgr, ctx, 2, 0, sc, 0, 0);
     ctx->b126 = 2;
-    ctx->p104 = func_01B00FB0;
+    ctx->p104 = mind_blast_follow_camera_cb;
     r->f64 = sc2;
 
     ctx = &w->ctx1;
     r = particle_mgr_start(mgr, ctx, 1, 0, sc, 0, 0);
     ctx->b126 = 2;
     r->f64 = sc2;
-    ctx->p104 = func_01B00FB0;
+    ctx->p104 = mind_blast_follow_camera_cb;
 
     s9 = &w->sub9A0;
     s9->start[2] = 0xFF;
@@ -233,5 +233,5 @@ void func_01B01378(void)
 
     w->wC04 = 0xC;
     w->wC08 = 0x1E;
-    effect_task_enqueue(effect_task_alloc(func_01B01110));
+    effect_task_enqueue(effect_task_alloc(mind_blast_white_fade_task));
 }
