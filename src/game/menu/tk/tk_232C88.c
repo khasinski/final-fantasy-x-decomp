@@ -146,10 +146,10 @@ void MenuNameEntry_DrawTargetFace(Task *window)
     EE_PROTO(int (*)(int, int), TkMn2DrawStatusBG)(TkMn2GetStatusBG(), 4);
     if (g_TkMenuNameEntryChrId >= 0) {
         if (g_TkMenuNameEntryChrId < 8) {
-            EE_PROTO(int (*)(int), TkMn2TransFaceTex)(0);
+            TkMn2TransFaceTex(0);
             MenuPlayer_DrawFaceSlide(g_TkMenuNameEntryFacePos[0], g_TkMenuNameEntryFacePos[1], g_TkMenuFaceSlideRatio, g_TkMenuFaceSlideFromPos, g_TkMenuFaceSlideToPos);
         } else {
-            EE_PROTO(int (*)(int), TkMn2TransFaceTex)(1);
+            TkMn2TransFaceTex(1);
             MenuNameEntry_DrawSummonFaceSlide(g_TkMenuNameEntryFacePos[0], g_TkMenuNameEntryFacePos[1], g_TkMenuFaceSlideRatio, g_TkMenuFaceSlideFromPos, g_TkMenuFaceSlideToPos);
         }
     }

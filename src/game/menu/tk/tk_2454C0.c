@@ -1522,7 +1522,7 @@ void TkMenuDrawScrollListRows(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     }
 }
 
-void TkMenuSendDmaVif1(u8 *buf) /* DEBT(TYPE): argument unused, the global is reread */
+void TkMenuSendDmaVif1(u8 *buf) /* the argument is not used, the global is read again */
 {
     DmaChannel *h = sceDmaGetChan(1);
 

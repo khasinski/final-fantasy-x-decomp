@@ -82,17 +82,68 @@ void MenuKaizou_OpenListWindow(int a0);
 void MenuKaizou_RestartItemList(void);
 void TkMenuKaizouCloseWindow2(void);
 
+static inline int MenuKaizou_SelectWeapon(Task *t)
+{
+    u8 *mes;
+
+    if (MenuEquip_IsSelectable(g_MenuKaizouWeaponList[t->selection], 0) != 0) {
+        PLAY_SE(0x80000001);
+        return 5;
+    } else {
+        SaveEquipment *p;
+
+        PLAY_SE(0x80000003);
+        p = MsGetSaveWeapon(g_MenuKaizouWeaponList[t->selection], &mes);
+        if (((p->flags >> 2) & 1) || ((p->flags >> 3) & 1)) {
+            mes = TOMenuGetSummonMes(0x1A);
+        } else {
+            mes = TOMenuGetSummonMes(0x1B);
+        }
+        TkMenuOpenSubCmdWindow(mes, 0, 0);
+        TOMenuGetYesNoWindow()->layer = 4;
+        return 3;
+    }
+}
+
+static inline int MenuKaizou_SelectItem(void)
+{
+    MenuListRow *slot = SYS_TBL;
+    u8 *mes;
+
+    slot += g_MenuKaizouItemWindow->selection;
+    EE_PROTO(int (*)(int, int, int), TkMn2SetMacroParam)(1, 0x35, slot->id);
+    switch (slot->b2) {
+    case 0xB:
+        PLAY_SE(0x80000001);
+        return 0xB;
+    case 0xE:
+        mes = TOMenuGetSummonMes(6);
+        break;
+    case 0xF:
+        mes = TOMenuGetSummonMes(0x1D);
+        break;
+    case 0x10:
+        mes = TOMenuGetSummonMes(0x1B);
+        break;
+    case 0xC:
+    case 0xD:
+    default:
+        mes = TOMenuGetSummonMes(0x1C);
+        break;
+    }
+    PLAY_SE(0x80000003);
+    TkMenuOpenSubCmdWindow(mes, 0, 0);
+    TOMenuGetYesNoWindow()->layer = 4;
+    return 9;
+}
+
 void UpdateGearCustomizationMenuState(Task *t)
 {
-    union {
-        u8 *weaponBase;
-        u8 *prompt;
-    } scratch;
     u8 *name;
     s32 *state;
     int st;
 
-    EE_PROTO(int (*)(void), TkMn2CalcStatusBGRatio)();
+    TkMn2CalcStatusBGRatio();
     state = &g_MenuKaizouState;
     st = *state;
 loop:
@@ -111,25 +162,8 @@ loop:
     case 2:
         EE_PROTO(int (*)(Task *), TkMenuCtrlSelFileWindow)(t);
         if (t->selectionStep > 0) {
-            if (MenuEquip_IsSelectable(g_MenuKaizouWeaponList[t->selection], 0) != 0) {
-                PLAY_SE(0x80000001);
-                st = 5;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-            } else {
-                SaveEquipment *p;
-
-                PLAY_SE(0x80000003);
-                p = MsGetSaveWeapon(g_MenuKaizouWeaponList[t->selection], &scratch.weaponBase);
-                if (((p->flags >> 2) & 1) || ((p->flags >> 3) & 1)) {
-                    scratch.prompt = TOMenuGetSummonMes(0x1A);
-                } else {
-                    scratch.prompt = TOMenuGetSummonMes(0x1B);
-                }
-                TkMenuOpenSubCmdWindow(scratch.prompt, 0, 0);
-                TOMenuGetYesNoWindow()->layer = 4;
-                st = 3;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
+            st = MenuKaizou_SelectWeapon(t);
+            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
     case 3:
@@ -160,42 +194,14 @@ loop:
             break;
         }
         if (g_MenuKaizouItemWindow->selectionStep != 0) {
-            MenuListRow *slot = SYS_TBL;
-            u8 *mes;
-
-            slot += g_MenuKaizouItemWindow->selection;
-            EE_PROTO(int (*)(int, int, int), TkMn2SetMacroParam)(1, 0x35, slot->id);
-            switch (slot->b2) {
-            case 0xB:
-                PLAY_SE(0x80000001);
-                st = 0xB;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-            case 0xE:
-                mes = TOMenuGetSummonMes(6);
-                break;
-            case 0xF:
-                mes = TOMenuGetSummonMes(0x1D);
-                break;
-            case 0x10:
-                mes = TOMenuGetSummonMes(0x1B);
-                break;
-            case 0xC:
-            case 0xD:
-            default:
-                mes = TOMenuGetSummonMes(0x1C);
-                break;
-            }
-            PLAY_SE(0x80000003);
-            TkMenuOpenSubCmdWindow(mes, 0, 0);
-            TOMenuGetYesNoWindow()->layer = 4;
-            st = 9;
+            st = MenuKaizou_SelectItem();
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
     case 8:
         TkMn2SeqStopScene(g_TkMenuKaizouSeqScene23);
         TkMenuKaizouCloseWindow2();
-        EE_PROTO(int (*)(void), TkMn2InitStatusBG)();
+        TkMn2InitStatusBG();
         *state = 1;
         break;
     case 9:

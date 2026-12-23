@@ -75,7 +75,7 @@ int TkMenuSummonEnableMask(void) {
     return g_TkMenuSummonEnableMask;
 }
 
-s32 TkMenuGetTime(int idx) { return TkGetSaveEventAddress()->playSeconds; }
+u32 TkMenuGetTime(void) { return TkGetSaveEventAddress()->playSeconds; }
 
 int TkMenuGetWeapon(int idx) { return MsGetSavePlayerPtr(idx)->weapon; }
 
@@ -232,9 +232,10 @@ int TkMenuGetPlayerSwitchEnabled(void) {
     return g_TkMenuPlayerSwitchEnabled;
 }
 
-void func_002429E0(int unused) /* callers pass 0 or 1; the flag is always set */
+int func_002429E0(int unused) /* callers pass 0 or 1; the flag is always set */
 {
     g_TkMenuPlayerSwitchEnabled = 1;
+    NO_RESULT;
 }
 
 void TkMenuSetPrevPlayer(void)
@@ -325,12 +326,6 @@ int MenuPlayer_DamageClass(int id)
     return MsCalcWeakLevel(a, b) > 0 ? 2 : 0;
 }
 
-extern int _tk_g_TkMenuPlayerListMask __asm__("D_0069bbc0");
-extern int _tk_g_TkMenuPlayerListMax __asm__("D_0069bba8");
-extern int _tk_g_TkMenuInPartyCount __asm__("D_0069bbb0");
-extern int _tk_g_TkMenuInPartyCount_2 __asm__("D_0069Bbb0");
-extern int _tk_g_TkMenuPartyBits __asm__("D_0069bbb8");
-extern u8 _tk_g_TkMenuPlayerList[] __asm__("D_0069bba0");
 extern int g_TkMenuPlayerJoinedMask;
 extern u8 *MsGetSaveInParty(int *);
 extern u8 *MsGetSaveOutParty(int *);
@@ -345,34 +340,34 @@ void TOPlayerListInit(int a)
     int i;
     u8 *party;
 
-    _tk_g_TkMenuPlayerListMask = 0;
+    g_TkMenuPlayerListMask = 0;
     g_TkMenuPlayerJoinedMask = 0;
     party = MsGetSaveInParty(&sp0);
-    _tk_g_TkMenuPartyBits = 0;
+    g_TkMenuPartyBits = 0;
     for (i = 0; i < sp0; i++) {
         if (party[i] != 0xFF && party[i] != 7 && mode != 0x10000) {
-            _tk_g_TkMenuPlayerList[count] = party[i];
+            g_TkMenuPlayerList[count] = party[i];
             count++;
             mask |= 1 << party[i];
-            _tk_g_TkMenuPartyBits |= 1 << party[i];
+            g_TkMenuPartyBits |= 1 << party[i];
         }
     }
-    _tk_g_TkMenuInPartyCount = count;
+    g_TkMenuInPartyCount = count;
     party = MsGetSaveOutParty(&sp0);
     for (i = 0; i < sp0; i++) {
         if (party[i] != 0xFF && party[i] != 7 && mode != 0x10000) {
-            _tk_g_TkMenuPlayerList[count] = party[i];
+            g_TkMenuPlayerList[count] = party[i];
             count++;
             mask |= 1 << party[i];
         }
     }
-    _tk_g_TkMenuPlayerListMax = count;
-    _tk_g_TkMenuPlayerListMask = mask;
+    g_TkMenuPlayerListMax = count;
+    g_TkMenuPlayerListMask = mask;
     for (i = 0; i < 8; i++) {
         if (MsGetSavePlyJoined(i) && i != 7 && mode != 0x10000) {
             joined_mask |= 1 << i;
             if (!((mask >> i) & 1)) {
-                _tk_g_TkMenuPlayerList[count] = i;
+                g_TkMenuPlayerList[count] = i;
                 count++;
             }
         }
@@ -394,7 +389,7 @@ void TkMenuExchangePlayerPos(int first, int target)
     int other;
     int i;
     u8 *party;
-    if (second >= _tk_g_TkMenuInPartyCount_2) {
+    if (second >= g_TkMenuInPartyCount) {
         other = g_TkMenuPlayerList[second];
         position = -1;
         party = MsGetSaveOutParty(&count[0]);
@@ -1013,8 +1008,9 @@ int TkMenuMainGetMenuActiveMask(void) {
     return g_TkMenuMainActiveMask;
 }
 
-void TkMn2SetMainFrameRatioDiff(int v) {
+int TkMn2SetMainFrameRatioDiff(int v) {
     g_TkMn2MainFrameRatioDiff = v;
+    NO_RESULT;
 }
 
 int TkMn2GetMainFrameRatio(void) {
@@ -1491,7 +1487,6 @@ extern int sa_task_buff_size_get(int);
 extern SaTaskGroup *sa_task_init2(int, SaTaskGroup *, int);
 void yiAssert(int cont, char *file, char *fmt, ...);
 
-extern int _tk_g_TkMenuDBuffFrameCount __asm__("D_0069bbf8");
 
 void TkMenuStart(int a)
 {
@@ -1518,7 +1513,7 @@ void TkMenuStart(int a)
     TOSummonListInit(mode);
     Sg_GetDBuffDC(&sp);
     g_TkMenuFrameCount = (sp ^ 1) & 1;
-    _tk_g_TkMenuDBuffFrameCount = (sp ^ 1) & 1;
+    g_TkMenuDBuffFrameCount = (sp ^ 1) & 1;
     D_00326439 = 0;
     Sg_SetTkAntiXYB(0, 0, 0x80);
     Sg_SetTkAntiEnable(0);

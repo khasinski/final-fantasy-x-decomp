@@ -16,10 +16,11 @@ void TkMn2RestoreFontShade(void);
 void MenuDrawChrNameOrCommand(int id, int x, int y, int z);
 void TkMenuDrawMenuAbility(int id, int x, int y, int z);
 
-void TkMn2InitStatusBG(void)
+int TkMn2InitStatusBG(void)
 {
     g_TkMn2StatusBGDiff = 0;
     g_TkMn2StatusBGValue = 0;
+    NO_RESULT;
 }
 
 int TMn2SetStatusBGDiff(int vArg)
@@ -29,10 +30,11 @@ int TMn2SetStatusBGDiff(int vArg)
     NO_RESULT;
 }
 
-void TkMn2CalcStatusBGRatio(void)
+int TkMn2CalcStatusBGRatio(void)
 {
     g_TkMn2StatusBGValue += g_TkMn2StatusBGDiff;
     g_TkMn2StatusBGValue = g_TkMn2StatusBGValue < 0 ? 0 : (g_TkMn2StatusBGValue > 0x1000 ? 0x1000 : g_TkMn2StatusBGValue);
+    NO_RESULT;
 }
 
 s16 TkMn2GetStatusBG(void)
@@ -290,7 +292,7 @@ void TkMenuCtrlStatus(Task *t)
 extern s16 g_TkMn2FaceSlideOfsY;
 extern s16 g_TkMn2StatusBGY;
 
-void TkMn2DrawStatusBG(int a, int b)
+int TkMn2DrawStatusBG(int a, int b)
 {
     u32 alpha;
     int y;
@@ -319,6 +321,7 @@ void TkMn2DrawStatusBG(int a, int b)
         }
         TkMn2DrawRect(0, y, 0x200, 0x1A0 - y, c0, c1);
     }
+    NO_RESULT;
 }
 
 void TkMn2DrawOverDriveGauge(int x, int y, int cur, int max)
@@ -608,14 +611,14 @@ void MenuSummon_DrawCommandRows(int unused, int a)
     }
 }
 
-void MenuStatus_DrawSummonPlate(int a, int b, int c, int mode)
+void MenuStatus_DrawSummonPlate(int x, int y, int chr, int mode, s32 *slideRatio, s32 *slideFrom, s32 *slideTo, s32 *playerPos)
 {
     switch (mode) {
     case 0:
         break;
     case 1:
     case 3:
-        TkMn2DrawSummonPlateCheckHP(g_TkMn2SummonNamePlatePos[0], g_TkMn2SummonNamePlatePos[1], c);
+        TkMn2DrawSummonPlateCheckHP(g_TkMn2SummonNamePlatePos[0], g_TkMn2SummonNamePlatePos[1], chr);
         break;
     case 2:
         break;
@@ -632,7 +635,7 @@ int MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int *
     switch (mode) {
     case 0:
         chr = TkMenuGetCurrentPlayer();
-        EE_PROTO(int (*)(int), TkMn2TransFaceTex)(0); /* DEBT(TYPE): header declares void, compiled as returning int */
+        TkMn2TransFaceTex(0);
         MenuPlayer_DrawFaceSlide(x + g_TkMn2StatusFaceSlidePos[0], y + g_TkMn2StatusFaceSlidePos[1], *p4, *p5, *p6);
         break;
     case 3:
@@ -640,7 +643,7 @@ int MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int *
         break;
     case 1:
         chr = TkMenuGetCurrentSummon();
-        EE_PROTO(int (*)(int), TkMn2TransFaceTex)(1);
+        TkMn2TransFaceTex(1);
         MenuSummon_DrawFaceSlide(x + g_TkMn2FaceSlideOfs[0], y + g_TkMn2FaceSlideOfs[1], *p4, *p5, *p6);
         break;
     }

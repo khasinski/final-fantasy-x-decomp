@@ -510,7 +510,7 @@ void TkMenuDrawMain(void)
     TOSeqGetPoint(1, g_TkMenuMainSeqPosGilStr, &x1.low, &y1.low);
     TOMkpValueFont3d80(TkMenuGetGil(), x1.word, y1.word, 0x25);
     {
-        u32 t = EE_PROTO(u32 (*)(void), TkMenuGetTime)(HOST_ONLY(0));
+        u32 t = TkMenuGetTime();
         TOSeqGetPoint(1, g_TkMenuMainSeqPosTimeStr, &x2.low, &y2.low);
         TOMenuDrawTimer(t, x2.word, y2.word, 0x25, (t & 1) ? 0x25 : 1);
     }
