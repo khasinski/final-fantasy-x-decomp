@@ -115,34 +115,32 @@ void op_md_tex0_change_limit(OmdH *a, u64 tex0, s32 c, s32 e)
     tmin = 0x3FFF;
     while (1) {
         flag = (u8)p->ptype;
-        switch (p->ptype) {
-        case -1:
-            goto done1; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (flag & 2) {
-            d = p->tex0.halves[0] & 0x3FFF;
-            d -= tbp;
-            if (d < tmin) {
-                tmin = d;
+        if (p->ptype != -1) {
+            if (flag & 2) {
+                d = p->tex0.halves[0] & 0x3FFF;
+                d -= tbp;
+                if (d < tmin) {
+                    tmin = d;
+                }
+                d = (p->tex0.words[1] >> 5) & 0x3FFF;
+                d -= cbp;
+                if (d < cmin) {
+                    cmin = d;
+                }
             }
-            d = (p->tex0.words[1] >> 5) & 0x3FFF;
-            d -= cbp;
-            if (d < cmin) {
-                cmin = d;
-            }
+            k = D_004F4140[flag & 7];
+            n = p->pc;
+            p = (OmdPrimH *)(k * n + (u8 *)p);
+            p++;
+        } else {
+            break;
         }
-        k = D_004F4140[flag & 7];
-        n = p->pc;
-        p = (OmdPrimH *)(k * n + (u8 *)p);
-        p++;
     }
 
-done1:
     p = start;
     while (1) {
         flag2 = (u8)p->ptype;
-        switch (p->ptype) {
-        case -1:
+        if (p->ptype == -1) {
             return;
         }
         if (flag2 & 2) {
@@ -718,12 +716,8 @@ void op_md_list_bounds(MdcHdr *model, void *view, float *min, float *max)
     int n;
     MdcModelEntry *part;
 
-    min[2] = 16777216.0f;
-    min[1] = 16777216.0f;
-    min[0] = 16777216.0f;
-    max[2] = -16777216.0f;
-    max[1] = -16777216.0f;
-    max[0] = -16777216.0f;
+    min[0] = min[1] = min[2] = 16777216.0f;
+    max[0] = max[1] = max[2] = -16777216.0f;
     VU0_LQC2(16, 0, min);
     VU0_LQC2(17, 0, max);
     n = model->count;
@@ -2513,14 +2507,11 @@ next_prim:
         }
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
-        if (prim->ptype == OMD_GT4L) {
+        if (prim->ptype != OMD_GT4L) {
             prim++;
-            goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            OP_MD_DRAW_ONE8_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
+            goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
-        prim++;
-        OP_MD_DRAW_ONE8_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-
     prim_err:
         DebugPrintf(g_OpMdOne8LightErrMsg);
         func_002EA328(1);
