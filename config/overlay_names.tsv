@@ -1790,3 +1790,33 @@ overlays/group11/09572/ovl_09572.c	func_01B00858	broken_shell_spark_par_task	Spa
 overlays/group11/09572/ovl_09572.c	func_01B00A20	broken_shell_shatter_par_task	Spawns shell shatter particle 2 attached to caster bone 235 at y=15.0f, rotX=-30 deg, scale 0.65f
 overlays/group11/09572/ovl_09572.c	func_01B00AE8	broken_shell_caster_motion_194_wait	Sets caster motion 194 and waits via rcefTaskWaitMotionSeq before resetting caster motion
 overlays/group11/09572/ovl_09572.c	func_01B00B58	rcef_seq_reset_caster_and_finish	Calls rcefResetCasterMotion() and immediately marks task done (flags |= 4)
+overlays/group11/09403/ovl_09403.c	func_01B00530	body_splash_seq_wait_cue_idle	Initializes ring step counter D_01B00F30/F34 = 8 and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09403/ovl_09403.c	func_01B00580	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09403/ovl_09403.c	func_01B005C8	body_splash_seq_leap_start	Plays SE 0, starts caster move and leap motion 178, spawns ground mote emitter, waits 4 frames
+overlays/group11/09403/ovl_09403.c	func_01B00670	body_splash_seq_leap_sparks_wait	Spawns dual-bone ring spark emitter and waits for caster motion 178 via rcefTaskWaitMotionSeq
+overlays/group11/09403/ovl_09403.c	func_01B006E8	body_splash_seq_slam_impact	Plays slam motion 179, shockwave ring particle, screen shake, blur, applies damage (-5, 0), and waits motion
+overlays/group11/09403/ovl_09403.c	func_01B007B0	body_splash_seq_retreat_motion	Moves caster back with motion 180, resets ring step counter to 1, and waits motion
+overlays/group11/09403/ovl_09403.c	func_01B00860	body_splash_seq_land_motion	Plays landing motion 181, spawns 3-step landing dust emitter, and waits motion
+overlays/group11/09403/ovl_09403.c	func_01B00900	rcef_seq_reset_caster_wait_only	Calls rcefResetCasterMotion() and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09403/ovl_09403.c	func_01B00940	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09403/ovl_09403.c	func_01B00950	body_splash_shockwave_par_task	Plays SE 1 and kicks scale-0.9f shockwave particle 0 at caster opt 0
+overlays/group11/09403/ovl_09403.c	func_01B009F0	body_splash_dual_dust_emitter	Spawns bone-27 and bone-43 dust anime tasks each tick while D_01B00F30 > 0
+overlays/group11/09403/ovl_09403.c	func_01B00A70	body_splash_ground_mote_emitter	Spawns ground mote particle 1 task each tick while D_01B00F30 > 0
+overlays/group11/09403/ovl_09403.c	func_01B00AD0	body_splash_bone27_dust_anime_task	Plays fading dust anime at caster bone 27 (scale 0.55f, alpha frac) for 32 frames
+overlays/group11/09403/ovl_09403.c	func_01B00C10	body_splash_bone43_dust_anime_task	Plays fading dust anime at caster bone 43 (scale 0.55f, alpha frac) for 32 frames
+overlays/group11/09403/ovl_09403.c	func_01B00D50	body_splash_ground_mote_par_task	Attaches ground mote particle 1 to caster opt 0 at y=-1.0f, scale 0.5f, and waits for particle end
+overlays/group11/09570/ovl_09570.c	func_01B00580	slime_seq_wait_cue_idle	Resets target index D_01B00DE0 = 0 and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09570/ovl_09570.c	func_01B005C0	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09570/ovl_09570.c	func_01B00608	slime_seq_aim_first_target	Turns caster toward targets[0], starts motion 186, and waits 35 frames
+overlays/group11/09570/ovl_09570.c	func_01B00678	slime_seq_spit_muzzle_first	Spawns caster bone-49 spit muzzle particle 0 and advances to first projectile launch
+overlays/group11/09570/ovl_09570.c	func_01B006B8	slime_seq_launch_first_and_branch	Launches slime projectile toward target 0 and branches to multi-target loop or end motion
+overlays/group11/09570/ovl_09570.c	func_01B00768	slime_seq_aim_next_target	Turns caster toward targets[D_01B00DE0], starts motion 187, and waits 30 frames
+overlays/group11/09570/ovl_09570.c	func_01B007E8	slime_seq_spit_muzzle_next	Spawns caster bone-49 spit muzzle particle 0 for subsequent target
+overlays/group11/09570/ovl_09570.c	func_01B00828	slime_seq_launch_next_and_loop	Launches slime projectile toward targets[D_01B00DE0] and loops until all targets are hit
+overlays/group11/09570/ovl_09570.c	func_01B008C0	slime_seq_end_motion_wait	Sets caster end motion 188 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09570/ovl_09570.c	func_01B00930	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09570/ovl_09570.c	func_01B00960	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09570/ovl_09570.c	func_01B00970	slime_spit_muzzle_par_task	Attaches spit particle 0 to caster bone 49 at z=-5.0f, scale 0.2f, and waits for particle end
+overlays/group11/09570/ovl_09570.c	func_01B00A20	slime_projectile_par_task	Plays SE 0, spawns delayed splash task, and fires slime projectile particle 2 from bone 49 to target opt 6 over 8 frames
+overlays/group11/09570/ovl_09570.c	func_01B00B90	slime_splash_delay_task	Attaches splash object to target opt 6 at scale 0.15f and waits 8 frames for projectile arrival
+overlays/group11/09570/ovl_09570.c	func_01B00C20	slime_splash_hit_and_damage	Applies rcefSetDamage(target, 0), kicks splash particle 1, and waits for particle end
