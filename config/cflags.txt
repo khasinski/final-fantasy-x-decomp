@@ -1,5 +1,3 @@
-# newlib Bigint: retain alias-sensitive free-list load/store ordering.
-sdk/newlib/libc/libc_2F3A70_2F5CB8 -fno-strict-aliasing
 # Preserve the original shared splice exit in the actor-node list helpers.
 game/atel/atel_141FF0 -fno-thread-jumps
 # Preserve alias-sensitive packed script-state updates.
@@ -106,13 +104,9 @@ sdk/libkernl/iopreset -Btools/cc/ee-as-delay/
 # Packed normal runs align their inner loops to one instruction.
 game/chr/chr_124058 -malign-functions=2 -malign-loops=2
 game/op/opp_2AE320 -malign-loops=2
-# newlib memchr keeps its byte loop on a four-byte boundary.
-sdk/newlib/libc/libc_2ED128_2EEDA8 -malign-loops=2
-sdk/newlib/libc/strcat -falign-functions=4 -falign-loops=4 -falign-jumps=4 -fno-schedule-insns
-sdk/newlib/libc/libc_2F032C -malign-functions=2 -malign-loops=2 -Btools/cc/ee-as-delay/ -fno-schedule-insns -fno-schedule-insns2 -fno-gcse -fno-cse-follow-jumps
-sdk/newlib/libc/libc_2F032C_2F05E8 -malign-functions=2 -malign-loops=2
-sdk/newlib/libc/strncpy -falign-functions=4 -falign-loops=8 -falign-jumps=4 -fno-schedule-insns -fno-schedule-insns2
-sdk/newlib/libc/strncmp -falign-functions=4 -falign-loops=4 -falign-jumps=8 -fno-schedule-insns -fno-gcse
-sdk/newlib/libc/strlen -falign-functions=4 -falign-loops=4 -falign-jumps=4 -fno-schedule-insns
-sdk/newlib/libc/libc_2EEF1C -falign-functions=4 -falign-loops=4 -falign-jumps=4 -fno-strength-reduce -fno-schedule-insns -fno-schedule-insns2
-sdk/newlib/libc/memset -falign-functions=4 -falign-loops=4 -falign-jumps=4 -fno-strength-reduce -fno-schedule-insns -fno-schedule-insns2
+# newlib, as its configure.host and makefiles set them for the R5900. fabs, memcpy and the like are real calls.
+sdk/newlib/ -fno-builtin -DMALLOC_ALIGNMENT=16 -Isrc/sdk/newlib/compiler -Isrc/sdk/newlib/libc/include -Isrc/sdk/newlib/libm/common
+sdk/newlib/libc/stdlib/mallocr -DINTERNAL_NEWLIB -DDEFINE_MALLOC
+sdk/newlib/libc/stdlib/freer -DINTERNAL_NEWLIB
+sdk/newlib/libc/stdlib/callocr -DINTERNAL_NEWLIB
+sdk/newlib/libc/stdlib/reallocr -DINTERNAL_NEWLIB

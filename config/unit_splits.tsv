@@ -4,7 +4,6 @@
 0x266EB8	flag split: func_00266EB8 needs -fno-schedule-insns -fno-schedule-insns2 (config/cflags.txt), the functions before it do not
 0x2A0618	flag split: 0x2A0618-0x2A0718 needs -Btools/cc/ee-as-delay/ -Wa,-mips4 (config/cflags.txt), func_0029FD20 does not
 0x266EE8	flag split: func_00266EE8 does not build with the flags of func_00266EB8
-0x2F5CB8	flag split: 0x2F5CB8-0x2F6D58 (newlib Bigint helpers) needs -fno-strict-aliasing, func_002F3A70 and func_002F48D0 do not
 0x2D98A8	library split: 0x2D9730-0x2D98A8 is FFX platform glue (FFXIsPC, FFXGetLang, FFXSetVideoMode: Switch-port names), 0x2D98A8 is sceGsResetGraph (libgraph); tu_map's low boundary 0x2D9730 put both in one TU
 0x2E2830	library split: 0x2E2220-0x2E2830 is libipu (IPU registers, IPU DMA channels), 0x2E2830 starts the fdlibm double math (calls fp-bit, 0x7FF00000 masks)
 0x2dc638	flag split: native assembler for VU control helpers; surrounding functions retain delay-slot assembler
@@ -29,11 +28,4 @@
 0x1238b0	end of geometry table accessors
 0x161968	texture animation channel setters use the delay-slot assembler
 0x10a170	neck animation owns a separate run of small float literals
-0x2eeda8	flag split: newlib byte-search loops require four-byte alignment; earlier functions retain default alignment
-0x2f0978	flag split: newlib strncasecmp uses EE GCC 2.9
-0x2f0a58	flag split: newlib strncmp uses EE GCC 2.96 with eight-byte jump alignment
-0x2f0c10	flag split: newlib strncpy uses eight-byte loop alignment
 0x2f0dd0	flag split: the following libc routines use EE GCC 2.9
-0x2ef190	flag split: newlib memset matches EE GCC 2.96; the following libc routines use EE GCC 2.9
-0x2f0458	flag split: newlib strchr uses EE GCC 2.9
-0x2f05e8	flag split: newlib strchr requires the period delay-slot assembler and separate scheduling flags

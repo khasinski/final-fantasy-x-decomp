@@ -75,6 +75,20 @@ do not use the assembler `li.s` path (check this per unit: with `-Btools/cc/ee-a
 expands through `$at`), VU0/MMI instructions in branch delay slots, and code that jumps into the middle of another
 function.
 
+### Assembly with its original source: newlib
+
+Twelve string routines of newlib are assembly in the original: `memchr`, `memcmp`, `memcpy`, `memmove`, `memset`, `strcat`,
+`strchr`, `strcmp`, `strcpy`, `strlen`, `strncmp` and `strncpy`. They are in `src/sdk/newlib/libc/machine/r5900/*.S`, as written by
+Cygnus in 1999 (their notice allows copying). The evidence:
+
+- Each file assembled with the game's own toolchain gives the bytes of the program, with no change and no special flag.
+- They start on 4-byte boundaries (`.align 2`), while every compiled function around them starts on 8.
+- C for them only matched with register pins, empty barriers, another compiler version and different alignment
+  flags for each file.
+
+Assembly with a free original source is committed as a `.S` unit in this way. `INCLUDE_HASM` stays for the assembly without one.
+newlib's portable C versions are in `src/sdk/newlib/libc/string/` for other platforms; `configure.py` leaves them out of the program.
+
 ## 4. Hardware Intrinsics
 
 Single-instruction hardware primitives that appear inside ordinary C functions are provided as macros in `include/common.h`:

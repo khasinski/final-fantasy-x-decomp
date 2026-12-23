@@ -10,6 +10,7 @@ options:
   asm_path: asm
   asset_path: assets
   src_path: src
+  create_c_files: False
   build_path: build
   symbol_addrs_path: config/symbol_addrs.txt
   undefined_funcs_auto_path: config/undefined_funcs_auto.txt
