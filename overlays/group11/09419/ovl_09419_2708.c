@@ -47,9 +47,17 @@ void geosgano_escape_s2_splash_init(Slot80 *p)
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.03449700028f;
         p->pose.scale[3] = 1.0f;
     } else if (p - D_01B00AA0 == 3) {
-        goto case34; /* DEBT(GOTO): preserve ee-gcc CFG */
+        p->pose.position.x = 11.09999466f;
+        p->pose.position.y = -15.09998035f;
+        p->pose.position.z = 20.29986572f;
+        p->pose.position.w = 1.0f;
+        p->pose.angles[0] = 0;
+        p->pose.angles[1] = 0;
+        p->pose.angles[2] = 0;
+        p->pose.angles[3] = 1;
+        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.03749699891f;
+        p->pose.scale[3] = 1.0f;
     } else if (p - D_01B00AA0 == 4) {
-    case34:
         p->pose.position.x = 11.09999466f;
         p->pose.position.y = -15.09998035f;
         p->pose.position.z = 20.29986572f;
