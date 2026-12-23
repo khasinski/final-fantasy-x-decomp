@@ -1,22 +1,7 @@
 #include "common.h"
 #include "externs.h"
 
-typedef struct {
-    u8 pad0[0x1C];
-    u8 f1C;                 /* 0x1C */
-    u8 pad1D[3];
-    u8 f20[0x38];           /* 0x20 */
-    s32 f58;                /* 0x58 */
-    u8 pad5C[8];
-    s32 f64;                /* 0x64 */
-    s32 f68;                /* 0x68 */
-    s32 f6C;                /* 0x6C */
-    u8 pad70;
-    u8 f71;                 /* 0x71 */
-    u8 pad72[0x59E];
-    s32 f610;               /* 0x610 */
-    float f614;             /* 0x614 */
-} Obj6DB8;
+#include "energy_ray.h"
 
 typedef struct {
     void *f00;
@@ -26,40 +11,36 @@ typedef struct {
 } MsgC8F0;
 
 extern u8 g_sym_0690;
-extern u8 g_sym_0a60[];
+extern EgoTaskTag g_sym_0a60;
 extern u8 g_sym_0b00[];
 extern u8 g_sym_0b30[];
 extern u8 g_sym_12e0[];
 extern u8 g_sym_1380[];
 
-extern void energy_ray_scene_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoLookAng_init(void *);
 extern void fn_01b0c8f0(void *);
 
-typedef union {
-    u8 b[4];
-    float f;
-} AliasF6DB8;
-
-void energy_ray_scene_start(Obj6DB8 *s0) {
+void energy_ray_scene_start(EnergyRayScene *scene) {
     union {
         void *p[4];
+        EgoTaskInit init;
+        EgoTaskArg queue;
         MsgC8F0 c;
     } msg;
 
-    msg.p[0] = s0;
-    msg.p[1] = (void *)energy_ray_scene_task;
-    msg.p[2] = s0;
-    EgoTask_init(&msg);
+    msg.init.obj = &scene->task;
+    msg.init.func = energy_ray_scene_task;
+    msg.init.context = scene;
+    EgoTask_init(&msg.init);
 
-    msg.p[0] = g_sym_0a60;
-    msg.p[1] = s0;
-    EgoTaskTag_push_back(&msg);
+    msg.queue.task = &g_sym_0a60;
+    msg.queue.link = &scene->task.link;
+    EgoTaskTag_push_back(&msg.queue);
 
-    s0->f1C = 0;
-    msg.p[0] = s0->f20;
+    scene->state = 0;
+    msg.p[0] = &scene->look;
     msg.p[1] = g_sym_0b30;
     msg.p[2] = g_sym_0cb0;
     msg.p[3] = g_sym_0b00;
@@ -70,16 +51,16 @@ void energy_ray_scene_start(Obj6DB8 *s0) {
         s32 cm2000;
         u8 *p12e0;
         s32 arg680;
-        s0->f71 = 1;
-        s0->f610 = 0;
+        scene->look.enabled = 1;
+        scene->velocity.x = 0;
         cm2000 = -0x2000;
         arg680 = g_sym_0680;
         p12e0 = g_sym_12e0;
-        s0->f64 = 0;
-        s0->f68 = 0;
-        s0->f6C = 0;
-        s0->f614 = fm3;
-        s0->f58 = cm2000;
+        scene->look.f44 = 0;
+        scene->look.f48 = 0;
+        scene->look.f4C = 0;
+        scene->velocity.y = fm3;
+        scene->look.angle = cm2000;
 
         if (MsGetSummonerNum(arg680) == 0xFF) {
             s32 one = 1;

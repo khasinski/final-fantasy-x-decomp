@@ -20,7 +20,7 @@ static inline u32 stripColor(float *base, float *delta, float sample, float opac
   return ra | bg;
 }
 
-void EgoLzr_draw_strip(void *node, void *unused)
+void EgoLzr_draw_strip(TrailEffect *effect, void *unused)
 {
     /* DEBT(TYPE): unpinned typed locals alter regalloc/order on pinned $3-$6/$9 and r_v0 */
     typedef union { void *p; u32 u; } RegU;
@@ -63,7 +63,6 @@ void EgoLzr_draw_strip(void *node, void *unused)
   /* DEBT(REG): Keep the remaining segment count across calls. */
   register s32 n_s1 __asm__("$17");
   {
-    TrailEffect *effect = node;
     alpha = effect->stripOpacity;
     if (alpha <= 0.0f)
     {
@@ -321,7 +320,7 @@ void EgoLzr_draw_strip(void *node, void *unused)
     a3_48 = 0x48;
     ((TrailDraw *)&draw)->flags = n_a2.u;
     {
-      void *a0_pkt = header;
+      OmdH *a0_pkt = (OmdH *)header;
       /* DEBT(ORDER): Set the model argument before storing the draw color. */
       __asm__ volatile("" : "+r"(a0_pkt));
       ((TrailDraw *)&draw)->color = v1_c;
@@ -349,7 +348,7 @@ void EgoLzr_draw_strip(void *node, void *unused)
         draw.projection[2] = v1_m60;
         draw.projection[3] = v1_m60;
         draw.packet = packet;
-        D_01B00048 = op1_md_draw(a0_pkt, r2_5_1.p);
+        D_01B00048 = op1_md_draw(a0_pkt, (OpMdDrawReq *)r2_5_1.p);
       }
     }
   }

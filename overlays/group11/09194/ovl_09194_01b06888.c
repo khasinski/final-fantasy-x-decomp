@@ -3,37 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-typedef struct {
-    u8 pad00[0x44];
-    float f44;
-    float f48;
-    float f4C;
-    u8 pad50[0x10];
-} Ovl6888LookAng;
-
-typedef struct {
-    EgoTask task;           /* 0x000 */
-    float time;             /* 0x018 */
-    u8 state;               /* 0x01C */
-    u8 pad1D[0x47];
-    float f64;              /* 0x064 */
-    u8 pad68[0x18];
-    Ovl6888LookAng look80;  /* 0x080 */
-    EgoVec sclE0;           /* 0x0E0 */
-    EgoIVec rot110;         /* 0x110 */
-    EgoStdMat mat140;       /* 0x140 */
-    EgoNdPart part290;      /* 0x290 */
-    EgoVec scl390;          /* 0x390 */
-    EgoStdMat mat3C0;       /* 0x3C0 */
-    EgoNdPart part510;      /* 0x510 */
-    EgoFloat4 vel610;       /* 0x610 */
-    u8 beam620[4];          /* 0x620 */
-} Work6888;
-
-typedef struct {
-    EgoTask *task;
-    Work6888 *work;
-} TaskArg6888;
+#include "energy_ray.h"
 
 extern struct Oef2Hdr *D_01B00668;
 extern s32 D_01B00680;
@@ -47,18 +17,18 @@ extern EgoSe D_01B01490;
 extern struct HeapMgr D_01B17B58;
 
 extern void MsEffectEndMotion(s32, s32);
-extern void energy_ray_beam_start(void *, void *);
+extern void energy_ray_beam_start(EnergyRayBeam *, EgoStdMat *);
 extern void EgoLookAng_init(void *);
 
-static __inline__ void init_lookang(Ovl6888LookAng *obj, EgoIVec *rot, void *a2, EgoVec *pos) {
-    struct { Ovl6888LookAng *obj; EgoIVec *rot; void *a2; EgoVec *pos; } m;
+static __inline__ void init_lookang(EnergyRayLook *obj, EgoIVec *rot, void *a2, EgoVec *pos) {
+    struct { EnergyRayLook *obj; EgoIVec *rot; void *a2; EgoVec *pos; } m;
     m.obj = obj; m.rot = rot; m.a2 = a2; m.pos = pos;
     EgoLookAng_init(&m);
 }
 
-void energy_ray_scene_task(TaskArg6888 *s2)
+void energy_ray_scene_task(EgoTaskCall *s2)
 {
-    Work6888 *s5 = s2->work;
+    EnergyRayScene *s5 = s2->context;
 
     s5->time += 1.0f / 30.0f;
     switch (s5->state) {
@@ -97,13 +67,13 @@ void energy_ray_scene_task(TaskArg6888 *s2)
         }
         /* fall through */
     case 3:
-        sceVu0AddVector(D_01B00B20, D_01B00B20, &s5->vel610);
-        s5->vel610.y += 0.120000005f;
-        if (s5->vel610.y < 0.0f) {
+        sceVu0AddVector(D_01B00B20, D_01B00B20, &s5->velocity);
+        s5->velocity.y += 0.120000005f;
+        if (s5->velocity.y < 0.0f) {
             break;
         }
         s5->state = 4;
-        s5->f64 = 0.1f;
+        s5->look.f44 = 0.1f;
         /* fall through */
     case 4:
         if (s5->time < 1.75f) {
@@ -133,7 +103,7 @@ void energy_ray_scene_task(TaskArg6888 *s2)
         if (s5->time < 4.5f) {
             break;
         }
-        energy_ray_beam_start(s5->beam620, &s5->mat140);
+        energy_ray_beam_start(&s5->beam, &s5->mat140);
         ego_se_init(&D_01B01490, (EgoNode *)D_01B00A78, &s5->mat140, (EgoVec *)D_01B007A0, D_01B00668, 2);
         ego_se_start(&D_01B01490, 0);
         s5->state += 1;

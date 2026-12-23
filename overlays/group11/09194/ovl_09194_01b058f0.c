@@ -1,5 +1,5 @@
-/* WIP for PAL overlay 09194 at 0x01B058F0. */
-#include "common.h"
+#include "energy_ray.h"
+#include "model_light_fade.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -50,18 +50,6 @@ typedef struct {
 } PosObj58F0;
 
 typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} FogObj58F0;
-
-typedef struct {
     u8 pad00[0x1C];
     u8 b1C;
     u8 pad1D[3];
@@ -83,7 +71,7 @@ extern u8 D_01B00FD0[];
 extern u8 D_01B00FE0[];
 extern void *D_01B00FF0;
 extern float D_01B0121C;
-extern FogObj58F0 D_01B01220;
+extern ModelLight D_01B01220;
 extern FadeObj58F0 D_01B01550;
 extern s32 D_01B01574;
 extern s32 D_01B01578;
@@ -109,10 +97,10 @@ extern void func_01B08538(void *);
 extern void func_01B0BF88(void *);
 extern void func_01B0C420(void *);
 extern void func_01B0C6C0(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
+extern void EgoBgVal_start_fade(LightFadeSetup *);
+extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
 
-void energy_ray_camera_task(void **arg0)
+void energy_ray_camera_task(EgoTaskCall *call)
 {
     union {
         float v[4];
@@ -121,6 +109,7 @@ void energy_ray_camera_task(void **arg0)
     union {
         float v[4];
         Msg58F0 m;
+        LightFadeWithThreshold light;
     } u10;
     struct {
         Obj12E0 *p0;
@@ -195,22 +184,22 @@ retry:
     case 3: {
         float invScale;
         {
-            Msg58F0 *p = &u10.m;
+            LightFadeSetup *p = &u10.light.fade;
             float half = 0.5f;
-            register FogObj58F0 *fog __asm__("$2") = &D_01B01220; /* DEBT(REG): pin to match ee-gcc register allocation */
-            register float denom __asm__("$f1") = D_01B0121C; /* DEBT(REG): pin to match ee-gcc register allocation */
+            register ModelLight *fog __asm__("$2") = &D_01B01220; /* DEBT(REG): Keep the light base and the divisor live during the fade setup. */
+            register float denom __asm__("$f1") = D_01B0121C; /* DEBT(REG): Load the divisor into f1 before the fade rate. */
             float angle = 0.02f;
-            fog->f30 = half;
+            fog->color[0] = half;
             invScale = 1.0f / denom;
-            u10.m.p0 = fog;
-            p->f8 = angle;
-            fog->f68 = half;
-            fog->f64 = half;
-            fog->f60 = half;
-            fog->f38 = half;
-            fog->f34 = half;
-            fog->f6C = half;
-            u10.m.p4 = 0;
+            u10.light.fade.object = fog;
+            p->rate = angle;
+            fog->factors[2] = half;
+            fog->factors[1] = half;
+            fog->factors[0] = half;
+            fog->color[2] = half;
+            fog->color[1] = half;
+            fog->factors[3] = half;
+            u10.light.fade.mode = 0;
             EgoBgVal_start_fade(p);
         }
         {
@@ -314,18 +303,18 @@ retry:
         D_01B01590 *= 0.9f;
         if (D_01B01580 >= 6.3f) {
             if (D_01B0157C != 0) {
-                Msg58F0 *p = &u10.m;
-                u10.m.p0 = &D_01B01220;
-                p->f8 = 0.02f;
-                p->fC = 1.0f;
-                D_01B01220.f68 = 1.0f;
-                D_01B01220.f64 = 1.0f;
-                D_01B01220.f60 = 1.0f;
-                D_01B01220.f38 = 1.0f;
-                D_01B01220.f34 = 1.0f;
-                D_01B01220.f30 = 1.0f;
-                D_01B01220.f6C = 1.0f;
-                u10.m.p4 = 0;
+                LightFadeWithThreshold *p = &u10.light;
+                u10.light.fade.object = &D_01B01220;
+                p->fade.rate = 0.02f;
+                p->endThreshold = 1.0f;
+                D_01B01220.factors[2] = 1.0f;
+                D_01B01220.factors[1] = 1.0f;
+                D_01B01220.factors[0] = 1.0f;
+                D_01B01220.color[2] = 1.0f;
+                D_01B01220.color[1] = 1.0f;
+                D_01B01220.color[0] = 1.0f;
+                D_01B01220.factors[3] = 1.0f;
+                u10.light.fade.mode = 0;
                 EgoBgVal_start_fade_with_threshold(p);
                 D_01B0157C = 0;
             }
@@ -346,7 +335,7 @@ retry:
             func_01B08538(m34);
             m38[0] = &D_01B01550;
             EgoNode_detach(m38);
-            m3C[0] = arg0[0];
+            m3C[0] = call->task;
             EgoListItm_unlink(m3C);
         }
         break;
@@ -453,18 +442,18 @@ retry:
         sceVu0ScaleVector(D_01B015B0, D_01B015B0, 0.95f);
         if (D_01B01580 >= 6.3f) {
             if (D_01B0157C != 0) {
-                Msg58F0 *p = (Msg58F0 *)&m20;
-                D_01B01220.f6C = 1.0f;
-                D_01B01220.f68 = 1.0f;
-                D_01B01220.f64 = 1.0f;
-                D_01B01220.f60 = 1.0f;
-                D_01B01220.f38 = 1.0f;
-                D_01B01220.f34 = 1.0f;
-                D_01B01220.f30 = 1.0f;
-                m20.p0 = (Obj12E0 *)&D_01B01220;
-                p->f8 = 0.02f;
-                p->fC = 1.0f;
-                m20.p4 = (Msg58F0 *)0;
+                LightFadeWithThreshold *p = (LightFadeWithThreshold *)&m20;
+                D_01B01220.factors[3] = 1.0f;
+                D_01B01220.factors[2] = 1.0f;
+                D_01B01220.factors[1] = 1.0f;
+                D_01B01220.factors[0] = 1.0f;
+                D_01B01220.color[2] = 1.0f;
+                D_01B01220.color[1] = 1.0f;
+                D_01B01220.color[0] = 1.0f;
+                p->fade.object = &D_01B01220;
+                p->fade.rate = 0.02f;
+                p->endThreshold = 1.0f;
+                m20.p4 = 0;
                 EgoBgVal_start_fade_with_threshold(p);
                 D_01B0157C = 0;
             }
@@ -485,7 +474,7 @@ retry:
             func_01B08538(m40);
             m44[0] = &D_01B01550;
             EgoNode_detach(m44);
-            m48[0] = arg0[0];
+            m48[0] = call->task;
             EgoListItm_unlink(m48);
         }
         break;
