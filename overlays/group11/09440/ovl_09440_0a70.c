@@ -15,7 +15,7 @@ void effect_tex_clut_cue_range(void *a0, int a1, int a2);
 void effect_sound_cue_range(void *a0, int a1, int a2);
 void effect_sound_stream_cue(void *a0, int a1, int a2);
 
-int func_01B00A70(int a0)
+int banishing_blade_effect_init(int a0)
 {
     D_01B0A1F0 = a0;
     effect_targets_init_battle();

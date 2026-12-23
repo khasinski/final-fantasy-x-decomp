@@ -3821,3 +3821,22 @@ overlays/group11/09439/ovl_09439_16e8.c	func_01B018A0	dragon_fang_slam_start	Spa
 overlays/group11/09439/ovl_09439_16e8.c	func_01B01A40	dragon_fang_vibrate_play	Triggers controller vibration stream for Dragon Fang impact.
 overlays/group11/09439/ovl_09439_16e8.c	func_01B01A70	dragon_fang_target_bursts_start	Spawns Dragon Fang hit burst particles on every target and applies damage.
 overlays/group11/09439/ovl_09439_16e8.c	func_01B01D28	dragon_fang_afterimage_fade	Fades active Dragon Fang weapon afterimage via op_et_weapon_afterimage_fade and clears characterKey.
+overlays/group11/09440/ovl_09440_0a70.c	func_01B00A70	banishing_blade_effect_init	Entry point for Banishing Blade overlay: selects overdrive success flag and dispatches effect_script_anim_scene_init.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01868	banishing_blade_script_task	Per-frame script and motion sequence update task for Banishing Blade; clears pause and frees task on completion.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01910	banishing_blade_particle_task	Updates Banishing Blade P8 particle manager while unpaused and calls MsEffectTerminate once ready.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01980	banishing_blade_init_state	Records attacker origin and yaw, resets ready/afterimage flags, sets Banishing Blade state flag, and resets overdrive slots.
+overlays/group11/09440/ovl_09440_1868.c	func_01B019D8	effect_clear_pause	Calls Sg_SetPause(0) to clear battle pause state.
+overlays/group11/09440/ovl_09440_1868.c	func_01B019E0	banishing_blade_afterimage_start	Starts Auron weapon afterimage via op_et_weapon_afterimage and stores handle in work->characterKey.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01A30	banishing_blade_afterimage_fade	Fades active Banishing Blade weapon afterimage via op_et_weapon_afterimage_fade and clears characterKey.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01A68	banishing_blade_play_sake_se	Plays vibration stream and sake-spray SFX (bank 3 on success, bank 1 on miss) for Banishing Blade.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01AD0	banishing_blade_play_slash_se	Plays Banishing Blade slash SFX (bank 4 on overdrive success, bank 2 on miss).
+overlays/group11/09440/ovl_09440_1868.c	func_01B01AF8	banishing_blade_sake_spray_start	Starts sake spray particle emitter oriented along Auron facing yaw when Banishing Blade overdrive succeeds.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01C48	banishing_blade_track_sword_bone1	Copies Auron weapon bone 1 world transform onto Banishing Blade sword-glow particle object each frame.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01D30	banishing_blade_sword_fade_tick	Fades Banishing Blade sword glow alpha over 10 frames then frees the particle object.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01D78	banishing_blade_sword_fade_start	Schedules banishing_blade_sword_fade_tick on the sword glow particle object.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01D90	banishing_blade_sword_glow_start	Spawns Banishing Blade glowing sword aura particle attached to weapon bone 1.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01E60	banishing_blade_slash_wave_start	Spawns Banishing Blade energy wave particle and screen color flash aimed toward the target.
+overlays/group11/09440/ovl_09440_1868.c	func_01B01FF0	banishing_blade_path_task	Advances an animated trail along its Banishing Blade slash path, spawns hit particles, and frees task at end.
+overlays/group11/09440/ovl_09440_four_paths.c	func_01B02280	banishing_blade_four_paths_start	Constructs and launches the four crisscross Banishing Blade slash-trail paths on overdrive success.
+overlays/group11/09440/ovl_09440_three_paths.c	func_01B02D18	banishing_blade_three_paths_start	Constructs and launches the three Banishing Blade slash-trail paths on overdrive miss.
+overlays/group11/09440/ovl_09440_3450.c	func_01B03450	banishing_blade_paths_dispatch	Dispatches either banishing_blade_four_paths_start or banishing_blade_three_paths_start based on overdrive success flag.
