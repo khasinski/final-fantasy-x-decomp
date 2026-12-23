@@ -578,7 +578,7 @@ u16 *opu_unit_max(ScriptThread *th, u16 *pc) {
     ScriptSub *p = th->pool.slots.subs + th->pool.slots.count;
 
     for (; n > 0; n--, p++) {
-        u_long128 *tasks = &p->tasks.packed;
+        u_long128 *tasks = (u_long128 *)p->tasks;
         *tasks = 0;
     }
     pc += 2;

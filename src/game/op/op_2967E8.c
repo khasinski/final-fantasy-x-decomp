@@ -291,7 +291,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         w = obj->slots.entryPc;
         sub->serial = 0;
         sub->resourceIndex = idx;
-        sub->tasks.pc[0] = w;
+        sub->tasks[0] = w;
         i = opus_get_eff_status_index(effectKey, idx & 0xFF, 1);
         sub->effectIndex = i;
         st = &owu_eff_status[i];
@@ -335,7 +335,7 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
     g_OpuCurrentScriptSub = sub;
     sub->resourceIndex = idx;
     offsets = op_oef2_a_get(obj->resources[idx].effect, 1, table);
-    sub->tasks.pc[0] = oef2ObjectAt(offsets, entry);
+    sub->tasks[0] = oef2ObjectAt(offsets, entry);
     i = opus_get_eff_status_index(effectKey, idx, 1);
     sub->effectIndex = i;
     st = &owu_eff_status[i];
@@ -395,7 +395,7 @@ void opu_et_init(void)
     g_OpuEtInitBusy = 0;
     opus_prog_off(o, 0);
     o->cur_used = 0;
-    o->slots.subs[0].tasks.tagged[0] = 0;
+    o->slots.subs[0].tasks[0] = 0;
 }
 
 int opu_et_unit_ofs(u8 *a, int b, int c, int d)
@@ -2132,7 +2132,7 @@ u16 *opu_end_all(ScriptThread *h, u16 *pc)
     h->listCursor = 0;
     u = h->sub;
     h->slotIndex = 0;
-    u->tasks.packed = z;
+    *(u_long128 *)u->tasks = z;
     h->yieldTicks = 1;
     opus_end_all_sub(u->effectIndex);
     return 0;
@@ -2243,13 +2243,13 @@ void op_et_astatus_effect_change(Chr *key, int v)
         if (!(bits & 8)) {
             if (!(sub->flags.events & 0xF)) {
                 MMI_ZERO_20(sub);
-                sub->tasks.pc[0] = (u16 *)((char *)p + *p);
+                sub->tasks[0] = (u16 *)((char *)p + *p);
             }
         } else {
             if (!(sub->flags.events & 8)) {
                 p++;
                 MMI_ZERO_20(sub);
-                sub->tasks.pc[0] = (u16 *)((char *)p + *p);
+                sub->tasks[0] = (u16 *)((char *)p + *p);
             }
         }
         sub->flags.events = bits;

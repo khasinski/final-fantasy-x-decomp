@@ -47,13 +47,6 @@ enum {
     OPUS_POOL_DRAW = 0x80
 };
 
-/* The high address bit selects the second interpreter pass. */
-typedef union OpusTaskPCs {
-    u16 *pc[OPUS_TASK_COUNT];
-    sptr tagged[OPUS_TASK_COUNT];
-    u_long128 packed;
-} OpusTaskPCs;
-
 /* Commands attach one work buffer to a slot. Draw selector 3 releases
  * its particle slot through the pool callback instead of the script heap. */
 typedef union OpusSlotWork {
@@ -109,7 +102,8 @@ typedef union OpusMotionOperands {
 
 /* Each slot is allocated and cleared in 0x100-byte units. */
 typedef struct ScriptSub {
-    OpusTaskPCs tasks;
+    /* PC of each task. The high address bit selects the second interpreter pass. All four are cleared as one quadword. */
+    u16 *tasks[OPUS_TASK_COUNT] __attribute__((aligned(16)));
     u8 waitTicks[OPUS_TASK_COUNT];
     u16 effectIndex;            /* index into owu_eff_status */
     u8 pad16[2];
@@ -368,7 +362,7 @@ typedef struct ScriptThread {
     s16 listCursor;
     u16 flags;
     u8 listIndex;
-    u8 secondPass;
+    s8 secondPass;
     s8 inBattle;                /* MsBattleChrStart selects live character dimensions */
     s8 skipFirstPass;
     ScriptSub *sub;
