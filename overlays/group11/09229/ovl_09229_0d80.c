@@ -2,10 +2,6 @@
 #include "../particle_random.h"
 
 #include "ovl_resident.h"
-/* DEBT(FAKE): Keep soft-double calls explicit to extend 0.3f at runtime. */
-extern double dpadd(double, double);
-extern double dpmul(double, double);
-
 extern FrameParticle *earthquake_debris_alloc(void);
 extern int D_01D01ED0;
 extern void earthquake_yaw_to_dir(float *, int);
@@ -20,11 +16,11 @@ void earthquake_debris_emit(float *base)
     float len;
     int a;
     int odd;
-    double d;
+    float s = 0.3f;
 
     earthquake_yaw_to_dir(v, D_01D01ED0);
-    v[0] = v[0] * -40.0f;
-    v[2] = v[2] * -40.0f;
+    v[0] *= -40.0f;
+    v[2] *= -40.0f;
     do {
         p = earthquake_debris_alloc();
         if (p == 0) {
@@ -53,8 +49,7 @@ void earthquake_debris_emit(float *base)
         c--;
         /* DEBT(ORDER): Decrement before calculating the scale. */
         __asm__("");
-        d = dpadd(fptodp(r * 3.0f), 1.0);
-        p->scale = dptofp(dpmul(d, fptodp(0.3f)));
+        p->scale = (r * 3.0f + 1.0) * s;
         p->timer = 0;
         p->frame = 0;
     } while (c != -1);

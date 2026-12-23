@@ -35,38 +35,27 @@ extern int effect_motion_seq_update(P8Motion *);
 void hellbiter_dispose_head_chrs(void);
 void effect_task_free(void *a0);
 
+static __inline__ void copy_vec(void *dst, void *src)
+{
+    MMI_COPY_VEC_A3_SRC_FIRST(dst, src);
+}
+
 void hellbiter_script_task(void *a0)
 {
-    int r2;
     int r1;
+    int r2;
     Work09393 *w = D_01B07C10;
     int i;
 
     r1 = effect_script_run(&D_01B07B30);
     r2 = effect_motion_seq_update(&D_01B07B90);
-    {
-        P8Motion *p = D_01B07BB0;
-        /* DEBT(ORDER): Form the table base before entering the motion loop. */
-        __asm__("" : "+r"(p));
-        for (i = 0; i < 3; i++) {
-            effect_motion_seq_update(&p[i]);
-        }
+    for (i = 0; i < 3; i++) {
+        effect_motion_seq_update(&D_01B07BB0[i]);
     }
-    /* DEBT(ORDER): Reload the work fields after the motion calls. */
-    __asm__("" : "+r"(w) : : "memory");
-    {
-        Vec4_09393_0db8 *src = w->unk19E0;
-        u8 *dp = (u8 *)&w->unk18F0[0].pos;
-        for (i = 0; i < 3; ) {
-            MMI_COPY_VEC_A3(dp, src);
-            i++;
-            src++;
-            dp += 0x40;
-            /* DEBT(ORDER): Form both vector addresses before the quadword load. */
-            __asm__("" :  : "r"(i));
-        }
+    for (i = 0; i < 3; i++) {
+        copy_vec(&w->unk18F0[i].pos, &w->unk19E0[i]);
     }
-    if (1 == r1 && r2 == r1) {
+    if (r1 == 1 && r2 == 1) {
         w->unk1C60 = 1;
         hellbiter_dispose_head_chrs();
         effect_task_free(a0);
