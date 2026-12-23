@@ -90,8 +90,8 @@ int MsGetSummonerNum(int);
 u8 *MsGetBattleList(int, int *);
 int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
 void func_01B05010(BattleActorSlot *);
-int func_01B04FD8(BattleActorSlot *, int, int);
-void func_01B04358(void);
+int scene_actor_find_by_id(BattleActorSlot *, int, int);
+void scene_cue_dual_oef2_textures(void);
 void effect_camera_init_prio8(int);
 void func_01B02528(int);
 void func_01B05EB0(void);
@@ -144,15 +144,15 @@ int func_01B06640(int eff_id)
     D_01B0CB84 = 0;
     for (i = 0; i < cnt; i++) {
         u8 id = blist[i];
-        if (!func_01B04FD8(D_01B0CBA0, 3, id) &&
-            !func_01B04FD8(D_01B0CE10, D_01B0CB80, id) &&
-            !func_01B04FD8(&D_01B0EDC0, 1, id)) {
+        if (!scene_actor_find_by_id(D_01B0CBA0, 3, id) &&
+            !scene_actor_find_by_id(D_01B0CE10, D_01B0CB80, id) &&
+            !scene_actor_find_by_id(&D_01B0EDC0, 1, id)) {
             BattleActorSlot *q = &D_01B0D490[D_01B0CB84++];
             q->id = id;
             func_01B05010(q);
         }
     }
-    func_01B04358();
+    scene_cue_dual_oef2_textures();
     D_01B0C114 = D_01C07760;
     op_oef2_set2(D_01C07760);
     D_01B0C118 = D_01BE9720;

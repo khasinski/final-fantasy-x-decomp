@@ -2,7 +2,7 @@
 
 int MsEffectSetMotion(int, int);
 
-void func_01B04F88(SceneActor *p, int a)
+void scene_actor_set_motion(SceneActor *p, int a)
 {
     if (p->id != 255) {
         p->motion = a;

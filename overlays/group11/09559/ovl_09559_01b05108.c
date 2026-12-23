@@ -4,7 +4,7 @@
 int MsSetChrPos(int, float *);
 void MsSetChrDirF(int, float);
 
-void func_01B05108(SceneActor *a0, int a1) {
+void scene_actors_restore_battle_pos(SceneActor *a0, int a1) {
     while (a1-- != 0) {
         MsSetChrPos(a0->id, a0->battlePos);
         MsSetChrDirF(a0->id, (float)a0->battleYaw * 3.1415927f * 3.0517578125e-5f);

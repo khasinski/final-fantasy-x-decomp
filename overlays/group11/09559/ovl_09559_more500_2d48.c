@@ -1,6 +1,6 @@
 #include "scene_camera.h"
 
-void func_01B02D48(SceneCamera *p)
+void effect_camera_shake_stop(SceneCamera *p)
 {
     p->mode = 0;
 }

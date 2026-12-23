@@ -29,7 +29,7 @@ extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern int g_pppUpdatePaused;
 extern void *g_pppPacketPtr;
 extern void pppGetRotMatrixZ(void *, u32);
-extern void func_01B049B8(void *, void *, float);
+extern void mtx_scale_3x3(void *, void *, float);
 extern void *op_shape_draw(void *, void *);
 
 void func_01B06038(void)
@@ -51,7 +51,7 @@ void func_01B06038(void)
                 *(u_long128 *)model[3] = *(u_long128 *)sprite->position;
             } else {
                 pppGetRotMatrixZ(model, sprite->rotation);
-                func_01B049B8(model, model, sprite->scale);
+                mtx_scale_3x3(model, model, sprite->scale);
                 *(u_long128 *)model[3] = *(u_long128 *)sprite->position;
                 VU0_ABM_MUL_MATRIX(model, g_pppCameraMatrix, model);
             }

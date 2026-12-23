@@ -3,7 +3,7 @@
 
 int MsSetChrVisible(int, int);
 
-void func_01B04F10(SceneActor *a0, int a1, int a2) {
+void scene_actors_set_visible(SceneActor *a0, int a1, int a2) {
     while (a1-- != 0) {
         if (a0->id != 0xFF) {
             MsSetChrVisible(a0->id, a2);

@@ -2,7 +2,7 @@
 
 void Ch_DrawSetSituation(struct Chr *, int);
 
-void func_01B051A8(SceneActor *p, int a)
+void scene_actor_set_draw_situation(SceneActor *p, int a)
 {
     Ch_DrawSetSituation(p->handle, a);
 }

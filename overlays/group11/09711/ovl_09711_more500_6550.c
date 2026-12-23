@@ -2,7 +2,7 @@
 
 extern int D_01B1D4A0, D_01B1D4A4, D_01B1D4A8;
 void func_01B060B0(void);
-void func_01B064B0(int);
+void scene_camera_apply_keyframe(int);
 
 void func_01B06550(int a)
 {
@@ -10,5 +10,5 @@ void func_01B06550(int a)
     func_01B060B0();
     D_01B1D4A4 = 0;
     D_01B1D4A8 = 0;
-    func_01B064B0(D_01B1D4A0);
+    scene_camera_apply_keyframe(D_01B1D4A0);
 }
