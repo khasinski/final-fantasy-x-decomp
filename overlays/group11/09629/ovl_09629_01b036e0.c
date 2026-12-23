@@ -1,6 +1,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "../../ego.h"
+
 typedef struct Obj36E0 {
     float v00[4];             /* 0x00 */
     float pad10[4];           /* 0x10 */
@@ -22,7 +24,7 @@ typedef struct Obj36E0 {
 } Obj36E0;
 
 typedef struct Ctx36E0 {
-    void *p00;
+    EgoTask *task;
     Obj36E0 *obj;
 } Ctx36E0;
 
@@ -31,10 +33,17 @@ extern void Sg_LightSetColor(s32, float *);
 extern void sceVu0InterVector(float *, float *, float *, float);
 extern s32 Sg_LightSetDir(s32, float *);
 
+/* The runtime takes the address of a block that holds the task. */
+static __inline__ void unlink_task(EgoTask *task)
+{
+    struct { EgoTask *task; } m;
+    m.task = task;
+    EgoListItm_unlink(&m);
+}
+
 void draws_sword_light_pulse_task(Ctx36E0 *ctx)
 {
-    float tmp[4];             /* sp+0x00 */
-    void *msg;                /* sp+0x10 */
+    float tmp[4];
     Obj36E0 *o = ctx->obj;
 
 retry:
@@ -91,10 +100,8 @@ retry:
             o->fB4 -= d;
             o->fB0 -= d;
             if (o->fB4 <= 0.0f) {
-                *(volatile float *)&o->fB4 = 0.0f;
-                *(volatile float *)&o->fB0 = 0.0f;
-                msg = ctx->p00;
-                EgoListItm_unlink(&msg);
+                o->fB4 = o->fB0 = 0.0f;
+                unlink_task(ctx->task);
                 o->state = 20000;
             }
         }
