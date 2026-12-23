@@ -7,7 +7,7 @@ extern void *D_01B00048;
 extern u8 D_01B00A98[];
 
 extern int op_oef2_tex_clut_cue_check(int);
-int func_01B070B0(void)
+int energy_ray_short_pre_update(void)
 {
     CtxTick ctx;
     void *m[4];

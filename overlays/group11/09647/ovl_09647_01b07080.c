@@ -3,7 +3,7 @@
 
 extern void *g_sym_0ff0;
 
-int func_01B07080(void)
+int energy_ray_cleanup(void)
 {
     Ch_EnClip(g_sym_0ff0, 1);
     return 0;

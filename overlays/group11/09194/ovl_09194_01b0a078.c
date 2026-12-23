@@ -12,10 +12,10 @@ typedef struct {
 } ArgA078;
 
 extern EgoClass g_vtbl_a078; /* EgoLzr */
-extern void fn_01b09900(void *arg0, void *arg1);
-extern void fn_01b09360(void *arg0, void *arg1);
+extern void EgoLzr_draw_graded_strip(void *arg0, void *arg1);
+extern void EgoLzr_draw_strip(void *arg0, void *arg1);
 
-void ovl_09194_01b0a078(ArgA078 *a0) {
+void EgoLzr_init(ArgA078 *a0) {
     TrailEffect *n = a0->obj;
     EgoNode *p = a0->parent;
     EgoNode *node = &n->node;
@@ -39,7 +39,7 @@ void ovl_09194_01b0a078(ArgA078 *a0) {
 
     {
         void *root = a0->root;
-        OpTimedHandler fn0 = fn_01b09900;
+        OpTimedHandler fn0 = EgoLzr_draw_graded_strip;
         TrailAttachment *ring = a0->trail;
         void *a1;
         ShapeAnimation *t0;
@@ -67,7 +67,7 @@ void ovl_09194_01b0a078(ArgA078 *a0) {
         }
         n->gradedCallbackId = op_func_after_ot3d_set(fn0, a1, a2, a3);
     }
-    n->stripCallbackId = op_func_after_ot3d_set(fn_01b09360, n, 0, 0);
+    n->stripCallbackId = op_func_after_ot3d_set(EgoLzr_draw_strip, n, 0, 0);
     if ((n->projected = a0->projected) != 0) {
         n->center = 0x008080F0;
         n->edge = 0x00202020;

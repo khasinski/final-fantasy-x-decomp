@@ -18,7 +18,7 @@ extern u32 D_01B00A58;
 extern void ego_sync_camera_and_pause(void);
 extern void func_01B120B8(void *);
 
-int func_01B071E8(void)
+int energy_ray_short_update(void)
 {
     CtxTick ctx;
     void *m[4];

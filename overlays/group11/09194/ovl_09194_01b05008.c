@@ -51,6 +51,6 @@ extern void fn_01b14e70(void *);
 
 #include "../../types/AliasP5008.h"
 
-#define SHARED_FN ovl_09194_01b05008
+#define SHARED_FN energy_ray_beam_damage_task
 #include "shared/ovl_09194_01b05008_09194.inc.c"
 #undef SHARED_FN

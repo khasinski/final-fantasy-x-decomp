@@ -15,7 +15,7 @@ typedef struct {
     NodeB390 *parent;
 } ArgB390_09194_01b0b390;
 
-void ovl_09194_01b0b390(ArgB390_09194_01b0b390 *a0) {
+void EgoNode_push_front(ArgB390_09194_01b0b390 *a0) {
     NodeB390 *v0 = a0->obj;
     NodeB390 *a1 = a0->parent;
     a1->prev = v0;
@@ -26,7 +26,7 @@ void ovl_09194_01b0b390(ArgB390_09194_01b0b390 *a0) {
     a1->parent = v0;
 }
 
-void ovl_09194_01b0b3c8(ArgB390_09194_01b0b390 *a0) {
+void EgoNode_detach(ArgB390_09194_01b0b390 *a0) {
     NodeB390 *n = a0->obj;
     NodeB390 *p = n->parent;
     if (p != 0) {

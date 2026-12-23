@@ -81,7 +81,7 @@ extern void EgoNode_detach(void *msg);
 extern void EgoListItm_unlink(void *msg);
 extern int MsGetChrMotionLevel(int idx);
 
-void ovl_09647_01b057a0(void **arg0) {
+void energy_ray_short_camera_task(void **arg0) {
     union {
         void *msg[2];
         Vec4 vec;

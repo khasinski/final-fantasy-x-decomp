@@ -31,7 +31,7 @@ extern u8 g_sym_0b00[];
 extern u8 g_sym_0b30[];
 extern u8 g_sym_12e0[];
 
-extern void fn_01b063b8(void);
+extern void energy_ray_short_scene_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoLookAng_init(void *);
@@ -54,7 +54,7 @@ static __inline__ void call_fn_01b0c1e0(void *a, void *b, s32 c, u8 d) {
     fn_01b0c1e0(&m);
 }
 
-void ovl_09647_01b066e0(Obj66E0 *s0) {
+void energy_ray_short_scene_start(Obj66E0 *s0) {
     union {
         void *p[4];
         MsgC1E0 c;
@@ -63,7 +63,7 @@ void ovl_09647_01b066e0(Obj66E0 *s0) {
     u8 *p0a78;
 
     msg.p[0] = s0;
-    msg.p[1] = (void *)fn_01b063b8;
+    msg.p[1] = (void *)energy_ray_short_scene_task;
     msg.p[2] = s0;
     EgoTask_init(&msg);
 

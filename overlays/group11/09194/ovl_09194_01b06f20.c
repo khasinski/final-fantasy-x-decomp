@@ -109,8 +109,8 @@ void sceVu0SubVector(float *, float *, float *);
 void sceVu0CopyVector(float *, float *);
 
 void ego_targets_init_battle(void);
-void func_01B067D0(void);
-void func_01B06DB8(void *);
+void energy_ray_camera_start(void);
+void energy_ray_scene_start(void *);
 void func_01B0BAC0(void *);
 void func_01B10348(void *);
 void func_01B10818(void *);
@@ -147,7 +147,7 @@ static __inline__ void call_func_01B11AB0(void *node, u8 b)
 #include "shared/calc_center_09194.inc.c"
 #undef SHARED_FN
 
-s32 func_01B06F20(void)
+s32 energy_ray_init(void)
 {
     float dir[4];
     float ofs[4];
@@ -313,9 +313,9 @@ s32 func_01B06F20(void)
 
     op_oef2_stream_cue(op_oef2_a_get(D_01B00668, 6, 4), 0, 2);
 
-    func_01B06DB8(D_01B015C0);
+    energy_ray_scene_start(D_01B015C0);
 
-    func_01B067D0();
+    energy_ray_camera_start();
 
     Ch_EnClip(D_01B00FF0, 0);
     return 0;

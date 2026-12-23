@@ -19,7 +19,7 @@ extern u8 D_01B01490[];
 extern u8 D_01B17B58[];
 
 extern void MsEffectEndMotion(s32, s32);
-extern void func_01B055F0(void *, void *);
+extern void energy_ray_beam_start(void *, void *);
 extern void EgoLookAng_init(void *);
 extern void func_01B0C990(void *);
 extern void func_01B0CA98(void *);
@@ -29,7 +29,7 @@ extern void func_01B14E70(void *);
 extern void func_01B14EA8(void *);
 extern void func_01B15718(void *);
 
-void func_01B06888(TaskArg6888 *s2)
+void energy_ray_scene_task(TaskArg6888 *s2)
 {
     union {
         void *slots[10];
@@ -217,7 +217,7 @@ void func_01B06888(TaskArg6888 *s2)
             break;
         }
         p140 = s5 + 0x140;
-        func_01B055F0(s5 + 0x620, p140);
+        energy_ray_beam_start(s5 + 0x620, p140);
         {
             void **p = packet.slots;
             p[0] = D_01B01490;

@@ -4826,3 +4826,31 @@ overlays/group11/09693/ovl_09693_baa8.c	func_01B0BAA8	power_wave_side_beam_start
 overlays/group11/09693/ovl_09693_c098.c	func_01B0C098	power_wave_parented_scene_task	Main Power Wave (60D2) scene director driving parented actors and side beams.
 overlays/group11/09693/ovl_09693_d6a0.c	func_01B0F768	EgoThLine_sample_pos	Samples interpolated particle position from EgoThLine tracker buffer (used by EgoThLine_visit).
 overlays/group11/09693/ovl_09693_da50.c	func_01B0DC20	EgoThLine_init	Constructor for EgoThLine node (links child and sets EgoThLine vtable).
+overlays/group11/09194/ovl_09194_01b0b390.c	ovl_09194_01b0b390	EgoNode_push_front	Inserts child EgoNode at head of parent child list and increments child_count.
+overlays/group11/09194/ovl_09194_01b0b390.c	ovl_09194_01b0b3c8	EgoNode_detach	Unlinks EgoNode from parent doubly-linked list and resets parent to NULL.
+overlays/group11/09194/ovl_09194_01b0ad28.c	ovl_09194_01b0ad28	EgoLzrMv_init_with_mdc	EgoLzrMv constructor variant that builds MDC geometry for specific boss model IDs (0x1071/1088/1089/108C).
+overlays/group11/09194/ovl_09194_01b0a078.c	ovl_09194_01b0a078	EgoLzr_init	Constructor for EgoLzr node registering graded and strip after-OT3D draw callbacks.
+overlays/group11/09194/ovl_09194_01b09360.c	func_01B09360	EgoLzr_draw_strip	After-OT3D callback rendering EgoLzr beam strip geometry via op1_md_draw.
+overlays/group11/09194/ovl_09194_graded_strip.c	func_01B09900	EgoLzr_draw_graded_strip	After-OT3D callback from draw_graded_strip.inc.c rendering EgoLzr graded beam strip.
+overlays/group11/09647/ovl_09647_graded_strip.c	func_01B091F0	EgoLzr_draw_graded_strip	After-OT3D callback from draw_graded_strip.inc.c rendering EgoLzr graded beam strip.
+overlays/group11/09194/ovl_09194_gap_trail.c	func_01B08A78	EgoLzr_draw_gap_trail	Renders EgoLzr gap trail ribbon from draw_gap_trail.inc.c.
+overlays/group11/09647/ovl_09647_gap_trail.c	func_01B08368	EgoLzr_draw_gap_trail	Renders EgoLzr gap trail ribbon from draw_gap_trail.inc.c.
+overlays/group11/09194/ovl_09194_01b05008.c	ovl_09194_01b05008	energy_ray_beam_damage_task	Steps Energy Ray beam fade and triggers timed MsSetDamage bursts (shared 09194/09647).
+overlays/group11/09647/ovl_09647_01b04eb8.c	ovl_09647_01b04eb8	energy_ray_beam_damage_task	Steps Energy Ray beam fade and triggers timed MsSetDamage bursts (shared 09194/09647).
+overlays/group11/09194/ovl_09194_01b05460.c	func_01B05460	energy_ray_beam_motion_task	Rotates and advances Energy Ray (full) beam emitter along ray vector until fade/detach.
+overlays/group11/09647/ovl_09647_01b05310.c	func_01B05310	energy_ray_short_beam_motion_task	Rotates and advances Energy Ray (short/uw) beam emitter along ray vector (compact struct layout).
+overlays/group11/09194/ovl_09194_01b055f0.c	func_01B055F0	energy_ray_beam_start	Initializes Energy Ray (full) beam scene nodes and links beam tasks (scene_54a0.inc.c).
+overlays/group11/09647/ovl_09647_01b054a0.c	func_01B054A0	energy_ray_short_beam_start	Initializes Energy Ray (short/uw) beam scene nodes and links beam tasks (scene_54a0.inc.c).
+overlays/group11/09194/ovl_09194_01b058f0.c	func_01B058F0	energy_ray_camera_task	Drives Energy Ray (full) camera trajectory, depth, blur, and cleanup.
+overlays/group11/09194/ovl_09194_01b067d0.c	func_01B067D0	energy_ray_camera_start	Initializes EgdBlur and links energy_ray_camera_task.
+overlays/group11/09647/ovl_09647_01b057a0.c	ovl_09647_01b057a0	energy_ray_short_camera_task	Drives Energy Ray (short/uw) camera trajectory starting directly at state 4.
+overlays/group11/09647/ovl_09647_01b062b8.c	func_01B062B8	energy_ray_short_camera_start	Initializes EgdBlur, starts EgoBgVal fade, and links energy_ray_short_camera_task.
+overlays/group11/09194/ovl_09194_01b06888.c	func_01B06888	energy_ray_scene_task	Main Energy Ray (full) scene director handling vibration stream, beam launch, and motion end.
+overlays/group11/09194/ovl_09194_01b06db8.c	ovl_09194_01b06db8	energy_ray_scene_start	Initializes EgoLookAng and summoner/caster actors and links energy_ray_scene_task.
+overlays/group11/09647/ovl_09647_01b063b8.c	func_01B063B8	energy_ray_short_scene_task	Main Energy Ray (short/uw) scene director handling vibration stream and beam launch.
+overlays/group11/09647/ovl_09647_01b066e0.c	ovl_09647_01b066e0	energy_ray_short_scene_start	Initializes EgoLookAng and actors and links energy_ray_short_scene_task.
+overlays/group11/09194/ovl_09194_01b06f20.c	func_01B06F20	energy_ray_init	Energy Ray (full) overlay init: sets up Ego roots, PPP env, OEF2 cues, and starts scene/camera.
+overlays/group11/09647/ovl_09647_01b06808.c	func_01B06808	energy_ray_short_init	Energy Ray (short/uw) overlay init: sets up Ego roots, PPP env, OEF2 cues, and starts scene/camera.
+overlays/group11/09647/ovl_09647_01b07080.c	func_01B07080	energy_ray_cleanup	Re-enables character clipping (Ch_EnClip) on Energy Ray overlay cleanup (shared 09194/09647).
+overlays/group11/09647/ovl_09647_01b070b0.c	func_01B070B0	energy_ray_short_pre_update	Polls OEF2 cues, signals MsEffectReady, and runs pre-update Ego tasks/controllers.
+overlays/group11/09647/ovl_09647_01b071e8.c	func_01B071E8	energy_ray_short_update	Main Energy Ray (short/uw) frame tick running Ego tasks/controllers and terminating when done.
