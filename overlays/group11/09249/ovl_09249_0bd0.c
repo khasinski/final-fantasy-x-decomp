@@ -18,7 +18,7 @@ extern s32 D_01B062A4;
 
 extern s32 particle_mgr_update(void *, void *);
 
-void ovl_09249_0bd0(P8Task *s1)
+void rising_actor_particles_task(P8Task *s1)
 {
     Work62B0_09249_0bd0 *s0 = D_01B062B0;
     s32 r = particle_mgr_update(D_01B062C0, D_01B06304);
@@ -28,7 +28,7 @@ void ovl_09249_0bd0(P8Task *s1)
     }
 }
 
-void ovl_09249_0c58(void)
+void rising_actor_work_init(void)
 {
     Work62B0_09249_0bd0 *v0 = D_01B062B0;
 

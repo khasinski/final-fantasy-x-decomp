@@ -47,9 +47,9 @@ extern void Ch_EnMapID(int, int);
 extern void effect_camera_track_set_table(EffectCamera *, int, float *, int, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 
-void ovl_09297_0cf8(P8Task *task);
+void sink_death_main_task(P8Task *task);
 
-int ovl_09297_0b68(void)
+int sink_death_scene_init(void)
 {
     float pos[4];
     u8 *heap = g_heap_buf;
@@ -80,11 +80,11 @@ int ovl_09297_0b68(void)
     cam->ref0.z = 64.0f;
 
     effect_script_start(&g_7530, g_568);
-    effect_task_enqueue(effect_task_alloc(ovl_09297_0cf8));
+    effect_task_enqueue(effect_task_alloc(sink_death_main_task));
     return 0;
 }
 
-void ovl_09297_0cf8(P8Task *task)
+void sink_death_main_task(P8Task *task)
 {
     int a = effect_script_run(&g_7530);
     int b = particle_mgr_update(&g_7590, g_7cf4);
@@ -97,7 +97,7 @@ void ovl_09297_0cf8(P8Task *task)
     }
 }
 
-void ovl_09297_0d98(void)
+void sink_death_start_emitters(void)
 {
     P8PObj *obj;
 
@@ -134,7 +134,7 @@ void ovl_09297_0d98(void)
     obj->trans.f[2] = 60.0f;
 }
 
-void ovl_09297_0f98(void)
+void sink_death_sink_path_start(void)
 {
     float pos[4];
     P8CharacterPath *s = &g_7440;
@@ -161,7 +161,7 @@ void ovl_09297_0f98(void)
     Ch_EnMapID(effect_target_get_handle(-1), 0);
 }
 
-void ovl_09297_1078(void)
+void sink_death_cam_snap(void)
 {
     EffectCamera *cam = effect_camera_get_slot(-1);
 
@@ -173,7 +173,7 @@ void ovl_09297_1078(void)
     cam->ref0.z = 62.0f;
 }
 
-void ovl_09297_10d8(void)
+void sink_death_cam_track_start(void)
 {
     EffectCamera *cam = effect_camera_get_slot(-1);
 
@@ -181,7 +181,7 @@ void ovl_09297_10d8(void)
     effect_camera_track_set_table(cam, 1, g_648, 2, 40);
 }
 
-void ovl_09297_1138(void)
+void sink_death_shake_start(void)
 {
     ParticleShake *s = &g_7500;
 

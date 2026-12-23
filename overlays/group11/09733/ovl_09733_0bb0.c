@@ -27,11 +27,11 @@ extern void fn_ovl_0d78(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
-void ovl_09733_0c98(P8Task *task);
-void ovl_09733_0d00(P8Task *);
-void ovl_09733_0d68(void);
+void overpass_expl2_script_task(P8Task *task);
+void overpass_expl2_particles_task(P8Task *);
+void overpass_expl2_work_init(void);
 
-int ovl_09733_0bb0(void)
+int overpass_expl2_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;
@@ -42,18 +42,18 @@ int ovl_09733_0bb0(void)
     g_ovl_work = (Ovl09733Work *)(p + 0x140000);
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6bd8, 0x40000);
-    ovl_09733_0d68();
+    overpass_expl2_work_init();
     effect_script_start(&g_ovl_script, g_ovl_dat_06c0);
-    task = effect_task_alloc(ovl_09733_0c98);
+    task = effect_task_alloc(overpass_expl2_script_task);
     task->group = 1;
     effect_task_enqueue(task);
-    task = effect_task_alloc(ovl_09733_0d00);
+    task = effect_task_alloc(overpass_expl2_particles_task);
     task->group = 2;
     effect_task_enqueue(task);
     return 0;
 }
 
-void ovl_09733_0c98(P8Task *task)
+void overpass_expl2_script_task(P8Task *task)
 {
     Ovl09733Work *w = g_ovl_work;
 
@@ -64,7 +64,7 @@ void ovl_09733_0c98(P8Task *task)
     }
 }
 
-void ovl_09733_0d00(P8Task *task)
+void overpass_expl2_particles_task(P8Task *task)
 {
     Ovl09733Work *w = g_ovl_work;
 
@@ -73,7 +73,7 @@ void ovl_09733_0d00(P8Task *task)
     }
 }
 
-void ovl_09733_0d68(void)
+void overpass_expl2_work_init(void)
 {
     g_ovl_work->done = 0;
 }

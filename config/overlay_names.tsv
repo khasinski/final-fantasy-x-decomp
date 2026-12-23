@@ -5202,3 +5202,32 @@ overlays/group11/09311/ovl_09311_1d28.c	ovl_09311_1d28	orb_death_main_task	Death
 overlays/group11/09311/ovl_09311_1dd0.c	ovl_09311_1dd0	orb_death_spin_scale_task	Death (6014) task spinning and shrinking target org matrix after countdown and turning off bindeff.
 overlays/group11/09311/ovl_09311_20a0.c	ovl_09311_20a0	orb_death_mesh_draw_cb	Death (6014) post-OT3D callback rendering glowing death orb mesh in two passes and restoring GS test/zbuf.
 overlays/group11/09311/ovl_09311_01b02308.c	ovl_09311_01b02308	effect_gs_restore_test_zbuf	Submits scratchpad DMA2 GIF packet restoring GS TEST_1 (0x47) and ZBUF_1 (0x4E) from g_GsEnvInitPacket.
+overlays/group11/09297/ovl_09297_0970.c	ovl_09297_0970	sink_death_init	Death (601D) overlay init setting up battle targets, pools, VRAM clear, and cueing textures and sounds.
+overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_0b68	sink_death_scene_init	Death (601D) scene init configuring particle mgr, character path, camera, script, and enqueueing main task.
+overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_0cf8	sink_death_main_task	Death (601D) main task running script and particles, then hiding target, freeing camera, and terminating.
+overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_0d98	sink_death_start_emitters	Death (601D) script callback starting particle emitters around target and fixed death coordinates.
+overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_0f98	sink_death_sink_path_start	Death (601D) script callback setting up 50-frame vertical sink path (+300 Y) and disabling target gravity/map ID.
+overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_1078	sink_death_cam_snap	Death (601D) script callback snapping camera ref0/ref1 to fixed death viewpoint.
+overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_10d8	sink_death_cam_track_start	Death (601D) script callback starting 40-frame camera track interpolation on tracks 0 and 1.
+overlays/group11/09297/ovl_09297_0b68.c	ovl_09297_1138	sink_death_shake_start	Death (601D) script callback starting vertical screen shake curve over 0x30 frames.
+overlays/group11/09249/ovl_09249_0a30.c	ovl_09249_0a30	rising_actor_load_start	Starts async load of spawned character resource via effect_chr_load_start.
+overlays/group11/09249/ovl_09249_0a30.c	ovl_09249_0a38	rising_actor_load_poll	Polls async character resource load completion via effect_chr_load_poll.
+overlays/group11/09249/ovl_09249_0a30.c	ovl_09249_0a60	rising_actor_scene_init	Scene init setting up particle heap, work state, animated particle pool, and enqueueing main and particle tasks.
+overlays/group11/09249/ovl_09249_0bd0.c	ovl_09249_0bd0	rising_actor_particles_task	Particle task updating particle mgr and scheduling delayed termination once work done and active particles finish.
+overlays/group11/09249/ovl_09249_0bd0.c	ovl_09249_0c58	rising_actor_work_init	Resets work state counters and done flag for rising-actor effect.
+overlays/group11/09249/ovl_09249_0c80.c	ovl_09249_0c80	rising_actor_main_task	State-machine task spawning actor, dimming screen, raising actor along cubic bezier, emitting particles, fading out, and disposing.
+overlays/group11/09249/ovl_09249_1068.c	ovl_09249_1068	rising_actor_spawn	Allocates spawned character with MGRP, positions below target facing opposite yaw, sets org matrix, and starts motion sequence.
+overlays/group11/09249/ovl_09249_1068.c	ovl_09249_11b8	rising_actor_emit_particles	Allocates and initializes an animated rising particle around the spawned actor position.
+overlays/group11/09733/ovl_09733_0bb0.c	ovl_09733_0bb0	overpass_expl2_scene_init	Zanarkand Overpass Explosion (2) scene init setting up particle mgr, script, and enqueueing script and particle tasks.
+overlays/group11/09733/ovl_09733_0bb0.c	ovl_09733_0c98	overpass_expl2_script_task	Zanarkand Overpass Explosion (2) script task running effect script and marking done on completion.
+overlays/group11/09733/ovl_09733_0bb0.c	ovl_09733_0d00	overpass_expl2_particles_task	Zanarkand Overpass Explosion (2) particle task updating particle mgr and terminating when done.
+overlays/group11/09733/ovl_09733_0bb0.c	ovl_09733_0d68	overpass_expl2_work_init	Clears work done flag for Zanarkand Overpass Explosion (2).
+overlays/group11/09733/ovl_09733_0d80.c	ovl_09733_0e08	overpass_expl2_fade_cb	Particle callback counting down lifetime and fading RGBA scales linearly over final 64 frames before setting stop flag.
+overlays/group11/09733/ovl_09733_0d80.c	ovl_09733_0e60	overpass_expl2_start_fade	Starts indexed explosion particle with lifetime delay+164 and attaches overpass_expl2_fade_cb.
+overlays/group11/09733/ovl_09733_0d80.c	ovl_09733_0e98	overpass_expl2_start_default	Script callback starting default explosion particle index 0 with zero delay.
+overlays/group11/09732/ovl_09732_0a60.c	ovl_09732_0a60	overpass_expl1_scene_init	Zanarkand Overpass Explosion (1) scene init setting up field targets, particle mgr, animated particle pool, and tasks.
+overlays/group11/09732/ovl_09732_0a60.c	ovl_09732_0b90	overpass_expl1_script_task	Zanarkand Overpass Explosion (1) script task resetting shape draw work, running script, and marking done.
+overlays/group11/09732/ovl_09732_0a60.c	ovl_09732_0c10	overpass_expl1_particles_task	Zanarkand Overpass Explosion (1) particle task updating particle mgr and terminating when done.
+overlays/group11/09732/ovl_09732_0a60.c	ovl_09732_0c78	overpass_expl1_work_init	Clears work done flag for Zanarkand Overpass Explosion (1).
+overlays/group11/09732/ovl_09732_0c90.c	ovl_09732_0d18	overpass_expl1_start_cb	Script callback forwarding arg->idx to overpass explosion starter.
+overlays/group11/09732/ovl_09732_0c90.c	ovl_09732_0d20	overpass_expl1_emit_debris	Spawns animated explosion debris particle from random target bone with radial velocity and drag.

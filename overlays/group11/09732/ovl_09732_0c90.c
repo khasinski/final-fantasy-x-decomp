@@ -45,12 +45,12 @@ P8PObj *ovl_09732_0c90(int idx)
     return ctx;
 }
 
-void ovl_09732_0d18(OvlArg9732 *arg)
+void overpass_expl1_start_cb(OvlArg9732 *arg)
 {
     ovl_09732_0c90(arg->idx);
 }
 
-void ovl_09732_0d20(void)
+void overpass_expl1_emit_debris(void)
 {
     float tmp[4];
     AnimatedParticleSlot *p = animated_particle_pool_alloc();
