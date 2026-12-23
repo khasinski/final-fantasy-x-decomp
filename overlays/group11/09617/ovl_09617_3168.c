@@ -39,18 +39,18 @@ typedef struct {
     void *p1C;
 } Args20_09617_3168;
 
-extern void func_01B02EE0(void);
+extern void triumphant_grasp_caster_motion_task(void);
 
 extern void func_01B05B50(void *);
 extern int MsGetMotionNum(s32);
 
-void func_01B03168(Ovl09617Work *a0, EgoChr *a1) {
+void triumphant_grasp_caster_motion_start(Ovl09617Work *a0, EgoChr *a1) {
     u8 pad00[0x10];
     Args10 a10;
     Args20_09617_3168 a20;
     Args10 *s0 = &a10;
 
-    s0->p04 = func_01B02EE0;
+    s0->p04 = triumphant_grasp_caster_motion_task;
     a10.p00 = a0;
     a10.p08 = a0;
     EgoTask_init(s0);

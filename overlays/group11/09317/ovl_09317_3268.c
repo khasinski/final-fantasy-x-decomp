@@ -1,8 +1,8 @@
 #include "externs.h"
 
-extern void func_01B03150(EgoTaskCall *);
+extern void double_reaper_hit_burst_task(EgoTaskCall *);
 
-void func_01B03268(SceneTask09317 *a0, void *a1, s32 a2)
+void double_reaper_hit_burst_start(SceneTask09317 *a0, void *a1, s32 a2)
 {
     union {
         EgoTaskInit init;
@@ -10,7 +10,7 @@ void func_01B03268(SceneTask09317 *a0, void *a1, s32 a2)
     } args;
 
     args.init.obj = &a0->task;
-    args.init.func = func_01B03150;
+    args.init.func = double_reaper_hit_burst_task;
     args.init.context = a0;
     EgoTask_init(&args.init);
 

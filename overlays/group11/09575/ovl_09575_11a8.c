@@ -42,7 +42,7 @@ static __inline__ void init_resources(int id, Oef2Hdr **resource_slot, u8 **work
     *id_slot = id;
 }
 
-int func_01B011A8(int a0)
+int blaster_init(int a0)
 {
     int sp00;
     int sp04;

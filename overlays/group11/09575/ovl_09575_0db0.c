@@ -15,7 +15,7 @@ extern float D_01B008C0[4];
 extern void mtx_make_scale_uniform(void *, float);
 extern void func_01B02A18(void *, float);
 
-int func_01B00DB0(Slot80 *arg)
+int blaster_hit_part_update(Slot80 *arg)
 {
     sceVu0FMATRIX m0;
     sceVu0FMATRIX m1;

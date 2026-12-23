@@ -32,7 +32,7 @@ extern void ego_effect_start_task(void *);
 extern void func_01B05C18(Arg8_09317_4498 *);
 extern void EgoTaskTag_init(Arg4 *);
 
-int func_01B04498(void)
+int double_reaper_init(void)
 {
     Arg8_09317_4498 a0;
     Arg4 a1;

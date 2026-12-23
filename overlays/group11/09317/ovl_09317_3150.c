@@ -43,7 +43,7 @@ extern void func_01B0C260(void *);
 extern void func_01B0C228(void *);
 extern void EgoListItm_unlink(EgoListItm **);
 
-void func_01B03150(EgoTaskCall *call)
+void double_reaper_hit_burst_task(EgoTaskCall *call)
 {
     State3150 *st = call->context;
     union {

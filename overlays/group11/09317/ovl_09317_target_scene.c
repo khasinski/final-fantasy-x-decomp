@@ -45,13 +45,13 @@ extern u8 D_01B009A8[], D_01B009C8[], D_01B010A0[], D_01B00F78[], D_01B00F20[], 
     D_01B00FD0[], D_01B02238[], D_01B01D00[], D_01B01C00[], D_01B02200[], D_01B00780[], D_01B0EE70[];
 extern u8 *MsGetTargetList(int, int *);
 extern s8 MsEffectGetTargetFlag(unsigned char);
-extern void func_01B02F70(void *, void *, void *), func_01B039E0(void *, void *, int),
-    func_01B03268(void *, void *, int);
+extern void func_01B02F70(void *, void *, void *), double_reaper_slash_start(void *, void *, int),
+    double_reaper_hit_burst_start(void *, void *, int);
 extern void EgoChrs_init(void *), func_01B06268(void *), func_01B06A48(void *), EgoShake_init(void *),
-    EgoChrDraw_init(void *), func_01B04E48(void *), func_01B097E8(void *), func_01B09CB8(void *),
+    EgoChrDraw_init(void *), EgdBlur_init(void *), func_01B097E8(void *), func_01B09CB8(void *),
     func_01B069D8(void *), func_01B065E8(void *), func_01B06968(void *), func_01B06508(void *),
     func_01B068F8(void *), func_01B068C0(void *), func_01B0A970(void *), func_01B0CAD0(void *),
-    func_01B0C260(void *), func_01B0C228(void *), func_01B04DC8(void *), func_01B06658(void *),
+    func_01B0C260(void *), func_01B0C228(void *), EgdBlur_start_fade(void *), func_01B06658(void *),
     func_01B06310(void *), EgoShake_start(void *), func_01B06818(void *), func_01B06BF0(void *),
     func_01B06AE8(void *), EgoListItm_unlink(void *);
 
@@ -64,7 +64,7 @@ DEF_CALL1(func_01B06BF0)
 DEF_CALL1(func_01B06AE8)
 DEF_CALL1(EgoListItm_unlink)
 DEF_CALL2(EgoShake_init)
-DEF_CALL2(func_01B04E48)
+DEF_CALL2(EgdBlur_init)
 static __inline__ void init_transform(void *transform, void *parent)
 {
     struct { void *transform; u8 *parent; } m;
@@ -222,7 +222,7 @@ static __inline__ void flash(void *group, u8 alpha, float scale, u16 in, u16 hol
     m.hold = hold;
     m.out = out;
     m.mode = mode;
-    func_01B04DC8(&m);
+    EgdBlur_start_fade(&m);
 }
 
 static __inline__ void set_motion(void *actor, int first, int second)
@@ -311,7 +311,7 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
-void func_01B03A58(EgoTaskCall *call)
+void double_reaper_scene_task(EgoTaskCall *call)
 {
     Collection *c = &D_01B009F0;
     Scene_09317 *w = call->context;
@@ -348,7 +348,7 @@ again:
         start_camera(cameraInit, D_01B009A8, kind, 0);
         call_EgoShake_init(D_01B00F78, D_01B009A8);
         start_group(D_01B00F20, D_01B009C8, c, 255);
-        call_func_01B04E48(D_01B00F48, D_01B009C8);
+        call_EgdBlur_init(D_01B00F48, D_01B009C8);
         init_transform(pos, D_01B009A8);
         calc_center(center);
         pos->v[1] = D_01B005D8;
@@ -362,7 +362,7 @@ again:
         Transform_09317 *pos = &D_01B011E0[3];
         call_func_01B065E8(D_01B010A0, 184);
         call_func_01B06968(D_01B010A0, pos->v);
-        func_01B039E0(D_01B02238, w->selected, w->count);
+        double_reaper_slash_start(D_01B02238, w->selected, w->count);
         w->state++;
         break;
     }
@@ -437,7 +437,7 @@ again:
         for (i = 0; i < w->count; i++) {
             set_motion(w->selected[i], 72, 73);
             shake(w->selected[i], 20.f, .065f, .25f, 1, .4f);
-            func_01B03268(w->children[i], w->selected[i], w->count);
+            double_reaper_hit_burst_start(w->children[i], w->selected[i], w->count);
         }
         quake(D_01B00F78, 0, 1.f, .3f, 10.f, 20.f, 1);
         w->state++;

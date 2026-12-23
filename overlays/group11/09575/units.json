@@ -17,7 +17,7 @@
       "mtx_normalize_3x3": "0x01B015E8",
       "chr_get_elem_mtx_normalized": "0x01B01628",
       "mtx_copy_z_axis": "0x01B01650",
-      "func_01B01668": "0x01B01668",
+      "mat4_copy_row2": "0x01B01668",
       "vec3_random_unit": "0x01B01680",
       "mtx_make_scale_uniform": "0x01B01760",
       "vec4_swap": "0x01B017A0",

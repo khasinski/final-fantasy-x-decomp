@@ -106,7 +106,7 @@ extern AnimationPrograms *D_01B17EB4;
 extern struct Oef2Hdr *D_01B0070C;
 extern int D_01B007C0;
 extern Vec D_01B00900, D_01B00CF0;
-extern void func_01B0B260(void *);
+extern void EgoMovMat_set_target_scale(void *);
 extern void func_01B0B3A8(void *);
 extern void EgoMovMat_visit(void *);
 extern void EgoNode_detach(void *);
@@ -362,7 +362,7 @@ again:
             a.reparent.parent = parent;
             p->reparent.weight = 0.25f;
         }
-        func_01B0B260(p);
+        EgoMovMat_set_target_scale(p);
         a.attach.init.object = &w->endOffset;
         p->attach.init.parent = D_01B00BB0;
         func_01B10B58(p);
@@ -494,7 +494,7 @@ again:
         p->reparent.parent = D_01B00970;
         a.reparent.object = tracking;
         p->reparent.weight = 1.0f;
-        func_01B0B260(p);
+        EgoMovMat_set_target_scale(p);
         a.update.object = tracking;
         a.update.tick = D_01B00CE0;
         EgoMovMat_visit(p);

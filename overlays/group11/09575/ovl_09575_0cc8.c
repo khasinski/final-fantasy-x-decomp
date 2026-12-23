@@ -20,7 +20,7 @@ static __inline__ void start_part(HeapMgr *env, Slot80 *p, HeapMgr **envslot)
     _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, args[0]), 1);
 }
 
-int func_01B00CC8(Slot80 *p)
+int blaster_hit_part_start(Slot80 *p)
 {
     start_part(&D_01B00768, p, &g_PppCurrentHeapMgr);
     Ch_OptposGet((struct Chr *)D_01B008B0, 0x10, &p->pose.position.x);

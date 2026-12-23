@@ -6,7 +6,7 @@ typedef struct {
     float f08;
 } Arg4698_09617_4698;
 
-void func_01B04698(Arg4698_09617_4698 *a0)
+void EgoMovMat_set_target_scale(Arg4698_09617_4698 *a0)
 {
     u8 *v0 = a0->p00;
     u32 w = a0->w04;

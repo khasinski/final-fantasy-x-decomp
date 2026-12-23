@@ -10,7 +10,7 @@
     "functions": 1,
     "syms": {
       "D_01B00990": "0x01B00990",
-      "func_01B03150": "0x01B03150",
+      "double_reaper_hit_burst_task": "0x01B03150",
       "EgoTask_init": "0x01B0DA80",
       "EgoTaskTag_push_back": "0x01B0DE88"
     }
@@ -39,7 +39,7 @@
     "functions": 1,
     "syms": {
       "D_01B00990": "0x01B00990",
-      "func_01B032E0": "0x01B032E0",
+      "double_reaper_slash_task": "0x01B032E0",
       "EgoTask_init": "0x01B0DA80",
       "EgoTaskTag_push_back": "0x01B0DE88"
     }
@@ -200,13 +200,13 @@
       "D_01B0EE70": "0x01B0EE70",
       "D_01B0EE9C": "0x01B0EE9C",
       "func_01B02F70": "0x01B02F70",
-      "func_01B03268": "0x01B03268",
-      "func_01B039E0": "0x01B039E0",
+      "double_reaper_hit_burst_start": "0x01B03268",
+      "double_reaper_slash_start": "0x01B039E0",
       "ego_effect_start_task": "0x01B04440",
       "EgoChrDraw_init": "0x01B047C0",
       "EgoChrs_init": "0x01B04B18",
-      "func_01B04DC8": "0x01B04DC8",
-      "func_01B04E48": "0x01B04E48",
+      "EgdBlur_start_fade": "0x01B04DC8",
+      "EgdBlur_init": "0x01B04E48",
       "EgoShake_start": "0x01B053D0",
       "EgoShake_init": "0x01B05430",
       "func_01B06268": "0x01B06268",

@@ -2,7 +2,7 @@
 
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
-extern void func_01B04698(void *);
+extern void EgoMovMat_set_target_scale(void *);
 extern void EgoMovMat_visit(void *);
 extern void func_01B05CD8(void *);
 
@@ -22,7 +22,7 @@ typedef struct {
 #include "../../types/Args2B.h"
 #include "externs.h"
 
-void func_01B03310(Ctx3310 *a0) {
+void triumphant_grasp_grab_task(Ctx3310 *a0) {
     float vec[4];
     union {
         Args6 p;
@@ -58,7 +58,7 @@ retry:
             arg.pf.a = r2;
             arg.pf.b = b;
             pf->c = 0.25f;
-            func_01B04698(pf);
+            EgoMovMat_set_target_scale(pf);
 
             *(s32 *)(s + 0x110) -= 0x1800;
             *(s32 *)(s + 0x20) = 0x11A;
@@ -78,7 +78,7 @@ retry:
             s1 = s + 0x120;
             pf->c = 1.0f;
             arg.pf.a = s1;
-            func_01B04698(pf);
+            EgoMovMat_set_target_scale(pf);
 
             arg.pb.a = s1;
             arg.pb.b = D_01B00B14;

@@ -710,7 +710,7 @@
       "D_01B17E88": "0x01B17E88",
       "D_01B17EB4": "0x01B17EB4",
       "jecht_shot_debris_piece_start": "0x01B07730",
-      "func_01B0B260": "0x01B0B260",
+      "EgoMovMat_set_target_scale": "0x01B0B260",
       "func_01B0B3A8": "0x01B0B3A8",
       "EgoMovMat_visit": "0x01B0B3B0",
       "EgoNode_detach": "0x01B0B6F0",

@@ -5068,3 +5068,28 @@ overlays/group11/09314/ovl_09314_1720.c	ovl_09314_1720	mana_beam_sync_caster_yaw
 overlays/group11/09314/ovl_09314_1720.c	ovl_09314_1750	mana_beam_start_charge_sparks	Enqueues mana_beam_charge_sparks_task with script-specified duration.
 overlays/group11/09314/ovl_09314_1720.c	ovl_09314_1788	mana_beam_apply_hit	Applies Mana Beam damage to target and spawns directional hit sparks task.
 overlays/group11/09314/ovl_09314_1720.c	ovl_09314_1800	mana_beam_face_target	Script callback forwarding to effect_caster_face_target.
+overlays/group11/09317/ovl_09317_2ee8.c	func_01B02EE8	double_reaper_delay_unlink_task	Waits 90 frames then unlinks Double Reaper sub-task.
+overlays/group11/09317/ovl_09317_3150.c	func_01B03150	double_reaper_hit_burst_task	Waits for motion flag 0x400, computes split hit interval, and triggers burst.
+overlays/group11/09317/ovl_09317_3268.c	func_01B03268	double_reaper_hit_burst_start	Initializes and links double_reaper_hit_burst_task.
+overlays/group11/09317/ovl_09317_32e0.c	func_01B032E0	double_reaper_slash_task	Drives Double Reaper slash sequence and cleans up nodes on completion.
+overlays/group11/09317/ovl_09317_39e0.c	func_01B039E0	double_reaper_slash_start	Initializes and links double_reaper_slash_task.
+overlays/group11/09317/ovl_09317_target_scene.c	func_01B03A58	double_reaper_scene_task	Master Double Reaper scene director orchestrating collection, slashes, and cleanup.
+overlays/group11/09317/ovl_09317_4498.c	func_01B04498	double_reaper_init	Double Reaper (4058) overlay init: sets up Ego roots, PPP env, OEF2 cues, and starts scene.
+overlays/group11/09317/ovl_09317_4dc8.c	func_01B04DC8	EgdBlur_start_fade	Configures EgdBlur fade-in/hold/fade-out frame durations and sets active flag bit 1.
+overlays/group11/09317/ovl_09317_4dc8.c	func_01B04E48	EgdBlur_init	Constructor for EgdBlur node (links to parent and sets EgdBlur vtable).
+overlays/group11/09617/ovl_09617_01b02cd8.c	func_01B02CD8	triumphant_grasp_scale_task	Ramps scale parameter f24 by 0.008/frame to 1.0 until particle completes.
+overlays/group11/09617/ovl_09617_2db0.c	func_01B02DB0	triumphant_grasp_scale_start	Initializes scaling transform/particle node and links triumphant_grasp_scale_task.
+overlays/group11/09617/ovl_09617_2ee0.c	func_01B02EE0	triumphant_grasp_caster_motion_task	Steps Triumphant Grasp caster motions and lowers Y height by 0.15/frame.
+overlays/group11/09617/ovl_09617_3168.c	func_01B03168	triumphant_grasp_caster_motion_start	Selects motion table index (201 vs alt) and links caster motion task.
+overlays/group11/09617/ovl_09617_3310.c	func_01B03310	triumphant_grasp_grab_task	Drives Triumphant Grasp target grab/lift sequence and ends target motion.
+overlays/group11/09617/ovl_09617_3740.c	func_01B03740	triumphant_grasp_grab_start	Initializes grab target offset (+25 Y) and links triumphant_grasp_grab_task.
+overlays/group11/09617/ovl_09617_3900.c	func_01B03900	triumphant_grasp_scene_task	Master Triumphant Grasp (6085/60C9) scene director.
+overlays/group11/09617/ovl_09617_4698.c	func_01B04698	EgoMovMat_set_target_scale	Enables EgoMovMat scale mode flag (0x14D) and sets target word/float (0x150/0x1B8).
+overlays/group11/09575/ovl_09575_0c00.c	func_01B00C00	blaster_caster_motion_start	Advances Blaster/Hyper Blaster caster motion (177/178 or 185/186).
+overlays/group11/09575/ovl_09575_0c00.c	func_01B00C70	blaster_caster_motion_wait	Waits for caster motion completion and calls MsEffectEndMotion.
+overlays/group11/09575/ovl_09575_0cc8.c	func_01B00CC8	blaster_hit_part_start	Starts Blaster impact particle at target optpos 0x10 and triggers 3D hit SE.
+overlays/group11/09575/ovl_09575_0db0.c	func_01B00DB0	blaster_hit_part_update	Steps Blaster impact particle oriented by target root matrix.
+overlays/group11/09575/ovl_09575_0fe0.c	func_01B00FE0	blaster_beam_part_update	Steps Blaster/Hyper Blaster beam particle oriented from caster root matrix.
+overlays/group11/09575/ovl_09575_11a8.c	func_01B011A8	blaster_init	Blaster / Hyper Blaster (4071/40B9) overlay init selecting normal vs hyper ring and checking hit status.
+overlays/group11/09575/ovl_09575_14d8.c	func_01B014D8	blaster_update	Main frame update stepping Blaster or Hyper Blaster timed ring and terminating on completion.
+overlays/group11/09575/ovl_09575_more_math.c	func_01B01668	mat4_copy_row2	Copies third row (offset +8 floats) of a 4x4 matrix (identical to 09142).

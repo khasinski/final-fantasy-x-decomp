@@ -14,7 +14,7 @@ extern void func_01B01BB0(int, int);
 extern int timed_effect_ring_update(void *);
 extern void timed_effect_ring_end_quiet(void *);
 
-int func_01B014D8(void)
+int blaster_update(void)
 {
     int r;
 

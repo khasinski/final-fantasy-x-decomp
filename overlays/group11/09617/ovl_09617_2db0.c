@@ -2,10 +2,10 @@
 
 #include "ovl_msg_types.h"
 #include "externs.h"
-extern void func_01B02CD8(void *);
+extern void triumphant_grasp_scale_task(void *);
 
 
-void func_01B02DB0(u8 *a0, void *a1, void *a2) {
+void triumphant_grasp_scale_start(u8 *a0, void *a1, void *a2) {
     union {
         Args6 p;
         struct {
@@ -17,7 +17,7 @@ void func_01B02DB0(u8 *a0, void *a1, void *a2) {
     u8 *s3 = a0 + 0x60;
 
     arg.p.a = a0;
-    arg.p.b = (void *)func_01B02CD8;
+    arg.p.b = (void *)triumphant_grasp_scale_task;
     arg.p.c = a0;
     EgoTask_init(&arg.p);
 
