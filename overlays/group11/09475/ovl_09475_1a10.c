@@ -3,11 +3,8 @@
 
 extern void vu0_project_points_keep_w(float *matrix, float *src, float *dst, int n);
 
-static __inline__ void extendBounds(float *low, float *high, Vec *projected, u16 index)
+static __inline__ void extendBounds(float *low, float *high, float *v)
 {
-    /* DEBT(ORDER): Keep the scaled index on the left of the EE address addition. */
-    float *v = (float *)(index * sizeof(Vec) + (uptr)projected);
-
     if (low[0] > v[0]) low[0] = v[0];
     if (low[1] > v[1]) low[1] = v[1];
     if (low[2] > v[2]) low[2] = v[2];
@@ -48,9 +45,9 @@ s32 kozuka_project_target_bounds(MdcHdr *model, Matrix transform, Vec *projected
                 s32 n = prim->count;
                 s32 j;
                 for (j = 0; j < n; j++, tri++) {
-                    extendBounds(low, high, projected, tri->vertex[0]);
-                    extendBounds(low, high, projected, tri->vertex[1]);
-                    extendBounds(low, high, projected, tri->vertex[2]);
+                    extendBounds(low, high, projected[tri->vertex[0]]);
+                    extendBounds(low, high, projected[tri->vertex[1]]);
+                    extendBounds(low, high, projected[tri->vertex[2]]);
                 }
             }
             rem -= prim->count;
