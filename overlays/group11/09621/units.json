@@ -655,7 +655,7 @@
     "discovered_code_bytes": 968,
     "functions": 1,
     "syms": {
-      "func_01B0ACB0": "0x01B0ACB0"
+      "EgoBgValL_cleanup": "0x01B0ACB0"
     }
   },
   {
@@ -846,7 +846,7 @@
       "func_01B0B220": "0x01B0B220",
       "func_01B0B758": "0x01B0B758",
       "EgoTgts_init": "0x01B0BAC8",
-      "func_01B0BBD8": "0x01B0BBD8",
+      "EgoTgts_cleanup": "0x01B0BBD8",
       "func_01B0BD18": "0x01B0BD18",
       "func_01B0D4C0": "0x01B0D4C0",
       "func_01B0D6B8": "0x01B0D6B8",

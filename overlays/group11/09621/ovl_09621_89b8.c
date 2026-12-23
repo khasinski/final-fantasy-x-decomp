@@ -182,7 +182,7 @@ extern void func_01B0B1A0(void *);
 extern void func_01B0B220(void *);
 extern void func_01B0B758(void *);
 extern void EgoTgts_init(void *);
-extern void func_01B0BBD8(void *);
+extern void EgoTgts_cleanup(void *);
 extern void func_01B0BD18(void *);
 extern void func_01B0D4C0(void *);
 extern void func_01B0D6B8(void *);
@@ -1177,7 +1177,7 @@ again:
             r[8] = w->camera;
             func_01B0BD18(&r[8]);
             r[9] = w->camera;
-            func_01B0BBD8(&r[9]);
+            EgoTgts_cleanup(&r[9]);
             r2_4_1 = *(Reg89B8 *)&r[SLOT_TASK];
             r[10] = ((Task_09621_89b8 *)r2_4_1.p)->task;
             EgoListItm_unlink(&r[10]);

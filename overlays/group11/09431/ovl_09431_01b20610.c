@@ -58,7 +58,7 @@ static inline void link_node(EgoMovMat *n, EgoMovMat *parent)
     }
 }
 
-void ovl_09431_01b20610(InitMsg20610 *msg)
+void EgoMovMat_init(InitMsg20610 *msg)
 {
     EgoMovMat *n = msg->node;
 

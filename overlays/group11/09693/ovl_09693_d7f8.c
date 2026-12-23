@@ -43,7 +43,7 @@ typedef union {
     unsigned long d[2];
 } Vec4D7F8;
 
-void func_01B0D7F8(CtxD7F8 *s1) {
+void EgoThCst_visit(CtxD7F8 *s1) {
     u8 pad00[0x40];
     Vec4D7F8 vec40 = {{ 0.0f, 0.0f, -1.0f, 1.0f }};
     void *p50[6];

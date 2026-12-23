@@ -65,7 +65,7 @@ int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void
 extern void EgoNode_detach(void *);
 extern void func_01B0D1C0(void *);
 
-void func_01B0D1C8(CtxD1C8 *s1) {
+void EgoChrOvr_visit(CtxD1C8 *s1) {
     float mat[16];
     u8 pad40[0x10];
     PktD1C8 pkt;

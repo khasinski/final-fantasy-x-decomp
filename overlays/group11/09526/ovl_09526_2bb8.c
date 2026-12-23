@@ -41,7 +41,7 @@ static inline void call_dep(Ctx2BB8 *tmp, EgoMovMat *dep, u8 b05)
     dep->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)tmp);
 }
 
-void ovl_09526_2bb8(Ctx2BB8 *ctx)
+void EgoMovMat_visit(Ctx2BB8 *ctx)
 {
     float v00[4];
     EgoMovMat *n = ctx->node;

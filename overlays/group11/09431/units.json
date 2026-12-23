@@ -468,7 +468,7 @@
       "D_01B00B08": "0x01B00B08",
       "D_01B00B28": "0x01B00B28",
       "func_01B1BA30": "0x01B1BA30",
-      "func_01B20610": "0x01B20610",
+      "EgoMovMat_init": "0x01B20610",
       "func_01B20968": "0x01B20968",
       "func_01B261F0": "0x01B261F0",
       "func_01B26C70": "0x01B26C70",
@@ -629,7 +629,7 @@
       "D_01B00048": "0x01B00048",
       "D_01B00A30": "0x01B00A30",
       "D_01B00A70": "0x01B00A70",
-      "func_01B1F340": "0x01B1F340",
+      "EgoLzrMv_visit": "0x01B1F340",
       "func_01B1F7D8": "0x01B1F7D8",
       "EgoRing_get_spans": "0x01B1F758"
     }

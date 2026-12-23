@@ -3,7 +3,7 @@
 
 extern HeapMgr *g_PppCurrentHeapMgr;
 
-void ovl_09468_2bd8(MsgSet *m) {
+void EgoWotPart_cleanup(MsgSet *m) {
     Ovl9468Node *o = m->obj;
     if (!(o->flags & 4)) {
         g_PppCurrentHeapMgr = o->mgr;

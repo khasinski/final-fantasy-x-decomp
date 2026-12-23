@@ -145,7 +145,7 @@ void func_01B03E98(CharacterTask *);
 void func_01B05BF8(CharacterDraw **);
 void func_01B05C78(ModelBuild *);
 void func_01B05E38(CharacterInit *);
-s32 func_01B05F48(CharacterDraw **);
+s32 EgoChrOvr_cleanup_norm(CharacterDraw **);
 s32 Ch_TextureSetImageBase(struct Chr *, s32, s32);
 s32 Ch_TextureSetClutBase(struct Chr *, s32, s32);
 s32 Ch_SetCalcNorm(struct Chr *, s32);

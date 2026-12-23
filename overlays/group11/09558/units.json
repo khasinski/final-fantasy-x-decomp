@@ -421,7 +421,7 @@
     "syms": {
       "D_01B00048": "0x01B00048",
       "D_01B00B40": "0x01B00B40",
-      "func_01B05F48": "0x01B05F48",
+      "EgoChrOvr_cleanup_norm": "0x01B05F48",
       "EgoNode_detach": "0x01B06250"
     }
   },

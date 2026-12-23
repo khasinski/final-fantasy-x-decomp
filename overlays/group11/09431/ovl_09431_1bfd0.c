@@ -8,7 +8,7 @@ extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B261F0(void *);
 extern void func_01B26C70(void *);
-extern void func_01B20610(void *);
+extern void EgoMovMat_init(void *);
 extern void func_01B27870(void *);
 extern void func_01B27E28(void *);
 extern void func_01B28CC0(void *);
@@ -66,7 +66,7 @@ void ovl_09431_1bfd0(u8 *obj, void *position, void *orientation, int angle, int 
     ((u8 **)p)[1] = D_01B00B08;
     msg[2] = pos;
     msg[3] = acc;
-    func_01B20610(p);
+    EgoMovMat_init(p);
 
     rot = obj + 0x110;
     msg[0] = rot;

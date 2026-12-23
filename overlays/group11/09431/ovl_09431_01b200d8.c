@@ -46,7 +46,7 @@ typedef struct {
 extern float D_01B00A30[16];
 extern float D_01B00A70[16];
 
-extern void func_01B1F340(Visit_09431_01b200d8 *);
+extern void EgoLzrMv_visit(Visit_09431_01b200d8 *);
 extern void func_01B1F7D8(EgoLzr *, int);
 extern void EgoRing_get_spans(SampleRequest_09431_01b200d8 *);
 
@@ -88,7 +88,7 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
 
         visit.node = (EgoLzr *)node->source;
         visit.mark = ctx->mark;
-        func_01B1F340(&visit);
+        EgoLzrMv_visit(&visit);
         func_01B1F7D8(node, 0);
         req.node = node->source;
         EgoRing_get_spans(&req);
@@ -192,7 +192,7 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
     }
 }
 
-void ovl_09431_01b200d8(Visit_09431_01b200d8 *ctx)
+void EgoLzr_visit(Visit_09431_01b200d8 *ctx)
 {
     update_particles(ctx);
 }

@@ -36,7 +36,7 @@ typedef struct {
 extern void EgoRing_get_spans(void *);
 extern void g_fn_1f1c0(void *);
 
-void func_01B1F000(MsgF000 *a0)
+void EgoLinePos_visit(MsgF000 *a0)
 {
     EgoLinePos *node = a0->node;
 

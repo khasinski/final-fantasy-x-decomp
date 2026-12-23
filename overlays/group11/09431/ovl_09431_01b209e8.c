@@ -53,7 +53,7 @@ void ovl_09431_01b209e8(void)
 {
 }
 
-void ovl_09431_01b209f0(Visit209E8 *it)
+void EgoOmd_visit(Visit209E8 *it)
 {
     float mtx[4][4];
     DrawCtx209F0 dctx;

@@ -96,4 +96,4 @@ static __inline__ void update_ring_samples(Visit_09431 *ctx)
         }
     }
 }
-void ovl_09431_1f340(Visit_09431 *ctx) { update_ring_samples(ctx); }
+void EgoLzrMv_visit(Visit_09431 *ctx) { update_ring_samples(ctx); }

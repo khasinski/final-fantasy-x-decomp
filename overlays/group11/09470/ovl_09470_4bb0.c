@@ -119,7 +119,7 @@ static __inline__ DrawFrame_09470_4bb0 *draw_frame(DrawFrame_09470_4bb0 *frame)
         sceVu0ApplyMatrix(row, fm->mtx, row);                                                          \
     }
 
-void func_01B04BB0(Visitor_09470_4bb0 *visitor)
+void EgoChrOvr_visit(Visitor_09470_4bb0 *visitor)
 {
     DrawFrame_09470_4bb0 frame;
     EgoChrOvr *root = visitor->node;

@@ -111,7 +111,7 @@ static inline int to_screen(float out[4][4], float m[4][4])
     return 0;
 }
 
-void func_01B04380(EgoIter *arg)
+void EgoAncBld_visit(EgoIter *arg)
 {
     float mat[4][4];
     float mtx[4][4];

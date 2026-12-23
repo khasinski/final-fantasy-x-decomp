@@ -2051,3 +2051,25 @@ overlays/group11/09317/ovl_09317_4eb8.c	func_01B04EB8	EgdBlur_visit	EgdBlur::vis
 overlays/group11/09341/ovl_09341_2610.c	ovl_09341_2610	EgoChrMat2_visit	EgoChrMat2::visit (docs/ego-methods.tsv [09341]): updates secondary character matrix node
 overlays/group11/09341/ovl_09341_2b28.c	func_01B02B28	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09341]): renders character overlay node
 overlays/group11/09423/ovl_09423_8e50.c	ovl_09423_8e50	EgoMulVec_visit	EgoMulVec::visit (docs/ego-methods.tsv [09423]): visits source vector p40 and multiplies elementwise with b30 into b20
+overlays/group11/09431/ovl_09431_01b1ed48.c	func_01B1ED48	EgoShake_visit	EgoShake::visit (docs/ego-methods.tsv [09431]): updates screen/camera shake offset
+overlays/group11/09431/ovl_09431_01b1f000.c	func_01B1F000	EgoLinePos_visit	EgoLinePos::visit (docs/ego-methods.tsv [09431]): interpolates point along line segment
+overlays/group11/09431/ovl_09431_01b200d8.c	ovl_09431_01b200d8	EgoLzr_visit	EgoLzr::visit (docs/ego-methods.tsv [09431]): renders laser beam mesh
+overlays/group11/09431/ovl_09431_01b20610.c	ovl_09431_01b20610	EgoMovMat_init	Initializes EgoMovMat node with g_vtbl_9a20 (EgoMovMat), links into parent, and resets basis matrices
+overlays/group11/09431/ovl_09431_01b209e8.c	ovl_09431_01b209f0	EgoOmd_visit	EgoOmd::visit (docs/ego-methods.tsv [09431]): builds draw context and submits OMD model packet
+overlays/group11/09431/ovl_09431_1f340.c	ovl_09431_1f340	EgoLzrMv_visit	EgoLzrMv::visit (docs/ego-methods.tsv [09431]): updates moving laser trail ring buffer
+overlays/group11/09431/ovl_09431_20740.c	ovl_09431_20740	EgoMovMat_visit	EgoMovMat::visit (docs/ego-methods.tsv [09431]): updates moving transform basis matrix
+overlays/group11/09433/ovl_09433_attached_particles.c	func_01B04380	EgoAncBld_visit	EgoAncBld::visit (docs/ego-methods.tsv [09433]): updates and emits anchored billboard particles
+overlays/group11/09468/ovl_09468_2bd8.c	ovl_09468_2bd8	EgoWotPart_cleanup	EgoWotPart class-specific teardown (docs/ego-methods.tsv [09468]): frees PPP object via _pppAllFreePObject if active
+overlays/group11/09470/ovl_09470_4bb0.c	func_01B04BB0	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09470]): renders character overlay node
+overlays/group11/09526/ovl_09526_2bb8.c	ovl_09526_2bb8	EgoMovMat_visit	EgoMovMat::visit (docs/ego-methods.tsv [09526]): updates moving transform basis matrix
+overlays/group11/09556/ovl_09556_update_basis.c	func_01B06468	EgoMovMat_visit	EgoMovMat::visit (docs/ego-methods.tsv [09556]): updates moving transform basis matrix
+overlays/group11/09558/ovl_09558_5a20.c	func_01B05A20	EgoOmd_visit	EgoOmd::visit (docs/ego-methods.tsv [09558]): submits OMD model packet
+overlays/group11/09558/ovl_09558_5f48.c	func_01B05F48	EgoChrOvr_cleanup_norm	EgoChrOvr class-specific teardown (docs/ego-methods.tsv [09558]): resets texture/CLUT base to -1 and calls Ch_SetCalcNorm(h, 0)
+overlays/group11/09558/ovl_09558_5fa0.c	func_01B05FA0	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09558]): renders character overlay node
+overlays/group11/09621/ovl_09621_01b0acb0.c	ovl_09621_01b0acb0	EgoBgValL_cleanup	EgoBgValL class-specific teardown (docs/ego-methods.tsv [09621]): detaches node and restores back color, color scale, render flags, and fog color
+overlays/group11/09621/ovl_09621_01b0ad38.c	func_01B0AD38	EgoBgValL_visit	EgoBgValL::visit (docs/ego-methods.tsv [09621]): interpolates background color, scale, and fog color
+overlays/group11/09621/ovl_09621_bbd8.c	func_01B0BBD8	EgoTgts_cleanup	EgoTgts class-specific teardown (docs/ego-methods.tsv [09621]): detaches and cleans up each target EgoChr in items[0..count-1]
+overlays/group11/09622/ovl_09622_01b0d1c8.c	func_01B0D1C8	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09622]): renders character overlay node
+overlays/group11/09629/ovl_09629_01b04a80.c	ovl_09629_01b04a80	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09629]): renders character overlay node
+overlays/group11/09693/ovl_09693_d200.c	func_01B0D200	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09693]): renders character overlay node
+overlays/group11/09693/ovl_09693_d7f8.c	func_01B0D7F8	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv [09693]): advances particle path state

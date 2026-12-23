@@ -7,7 +7,7 @@ extern void yiRenderDisable(int);
 extern void yiRenderEnable(int);
 extern void yiSetFogColor(void *);
 
-void ovl_09621_01b0acb0(char **a0)
+void EgoBgValL_cleanup(char **a0)
 {
     int vec0[4];
     int vec1[4];
