@@ -213,8 +213,6 @@
     "functions": 1,
     "discovered_code_bytes": 1052,
     "syms": {
-      "dpcmp": "0x002EC198",
-      "dpdiv": "0x002EBF18",
       "effect_get_map_center": "0x01B03F98",
       "sqrt": "0x002E9290"
     }
@@ -257,7 +255,6 @@
     "functions": 1,
     "discovered_code_bytes": 1352,
     "syms": {
-      "dpcmp": "0x002EC198",
       "slice_dice_intersect_arena_circle": "0x01B010F8",
       "slice_dice_select_preset_waypoint": "0x01B01518",
       "effect_target_get_yaw": "0x01B02AB0",

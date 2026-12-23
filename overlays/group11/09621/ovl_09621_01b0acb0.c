@@ -1,30 +1,21 @@
-#include "vu0.h"
-
+#include "ego_bg_val_l.h"
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-extern void EgoNode_detach(void *);
-extern void yiRenderDisable(int);
-extern void yiRenderEnable(int);
+
 extern void yiSetFogColor(void *);
 
-void EgoBgValL_cleanup(char **a0)
+void EgoBgValL_cleanup(EgoBgValL **arg)
 {
-    int vec0[4];
-    int vec1[4];
-    void *arg[4];
-    char *p;
-    char *src;
-    int *v1;
+    EgoFloat4 one;
+    EgoInt4 fog;
+    EgoBgValL *light;
 
-    arg[0] = *a0;
-    EgoNode_detach(arg);
-    p = *a0;
-    v1 = vec1;
-    src = p + 0x80;
-    OVL_ONE_FTOI0(vec0, src, v1);
-    yiSetBackColor(p + 0xC0);
-    yiSetColorScale(vec0);
+    ego_node_detach(&(*arg)->node);
+    light = *arg;
+    OVL_ONE_FTOI0(&one, &light->fog, &fog);
+    yiSetBackColor(&light->mapColor.x);
+    yiSetColorScale(&one);
     yiRenderDisable(4);
     yiRenderEnable(1);
-    yiSetFogColor(v1);
+    yiSetFogColor(&fog);
 }

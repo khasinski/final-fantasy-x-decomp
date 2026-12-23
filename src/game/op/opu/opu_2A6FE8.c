@@ -892,7 +892,9 @@ u8 *weaponShadowDraw(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1
     s32 off;
     s32 count;
     s32 idx;
-    register s32 prev_ok __asm__("$20"); /* DEBT(REG): preserve the previous projection result across matrix calls. */
+    s32 capacity;
+    s32 prev_ok; /* the previous point was drawn, so this one continues the strip */
+    u32 x, y;
     u8 *cur;
 
     if (l->visiblePairs == 0) {
@@ -952,13 +954,10 @@ u8 *weaponShadowDraw(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1
     sceVu0MulMatrix(mat, g_OpScreenMatrix, mat);
 
     prev_ok = 0;
-    {
-        register s32 h4 __asm__("$3") = (s16)l->subdivisions; /* DEBT(REG): load subdivisions in v1 for the ring size product. */
-        register s32 h6 __asm__("$2") = (s16)l->segmentCapacity; /* DEBT(REG): load segment capacity in v0 for the ring size product. */
-        register s32 total2 __asm__("$22") = h4 * h6; /* DEBT(REG): preserve the pair capacity in s6 across projection calls. */
-        for (i = 0; i < count; i++, cur += 0x40, idx++) {
-            Shadow2PPair *pair = (Shadow2PPair *)cur;
-            u8 *vsrc = (u8 *)&l->pairs[idx % total2];
+    capacity = (s16)l->subdivisions * (s16)l->segmentCapacity;
+    for (i = 0; i < count; i++, cur += 0x40, idx++) {
+        Shadow2PPair *pair = (Shadow2PPair *)cur;
+        u8 *vsrc = (u8 *)&l->pairs[idx % capacity];
         u32 *xyz;
 
         pair->rgba0[0] = 0;
@@ -976,52 +975,33 @@ u8 *weaponShadowDraw(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1
         b -= db;
         a -= da;
 
+        op_rtp_w1(pair->xyz0, mat, vsrc);
         xyz = pair->xyz0;
-        op_rtp_w1(xyz, mat, vsrc);
-        {
-            register u32 *p0 __asm__("$4") = xyz; /* DEBT(REG): keep the projected position in a0 for clipping. */
-            __asm__("" : "+r"(p0)); /* DEBT(ORDER): use the projected position after matrix conversion. */
-            if ((s32)p0[3] >= 2) {
-                u32 x = pair->xyz0[0];
-                u32 y = p0[1];
-                if ((u32)(x - 0x5000) <= 0x6000 && (u32)(y - 0x5000) <= 0x6000) {
-                    if (prev_ok != 0) {
-                        p0[3] = 0;
-                    } else {
-                        p0[3] = 0x8000;
-                    }
-                    prev_ok = 1;
-                } else {
-                    prev_ok = 0;
-                    xyz[3] = 0x8000;
-                }
+        if ((s32)xyz[3] >= 2 && (x = xyz[0], y = xyz[1], x - 0x5000 <= 0x6000 && y - 0x5000 <= 0x6000)) {
+            if (prev_ok != 0) {
+                xyz[3] = 0;
             } else {
-                prev_ok = 0;
                 xyz[3] = 0x8000;
             }
-        }
-
-        xyz = pair->xyz1;
-        op_rtp_w1(xyz, mat, vsrc + 0x10);
-        if ((s32)xyz[3] >= 2) {
-            u32 x = xyz[0];
-            u32 y = xyz[1];
-            if ((u32)(x - 0x5000) <= 0x6000 && (u32)(y - 0x5000) <= 0x6000) {
-                if (prev_ok != 0) {
-                    xyz[3] = 0;
-                } else {
-                    xyz[3] = 0x8000;
-                }
-                prev_ok = 1;
-            } else {
-                prev_ok = 0;
-                xyz[3] = 0x8000;
-            }
+            prev_ok = 1;
         } else {
             prev_ok = 0;
             xyz[3] = 0x8000;
         }
-    }
+
+        op_rtp_w1(pair->xyz1, mat, vsrc + 0x10);
+        xyz = pair->xyz1;
+        if ((s32)xyz[3] >= 2 && (x = xyz[0], y = xyz[1], x - 0x5000 <= 0x6000 && y - 0x5000 <= 0x6000)) {
+            if (prev_ok != 0) {
+                xyz[3] = 0;
+            } else {
+                xyz[3] = 0x8000;
+            }
+            prev_ok = 1;
+        } else {
+            prev_ok = 0;
+            xyz[3] = 0x8000;
+        }
     }
 
     op_packet_add_ot_model(pkt, (cur - pkt) / 16, 0x3FF, 0);
@@ -1688,6 +1668,7 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
     float rz;
     s32 span;
     s32 halfSpan;
+    s32 x, r; /* wrapped coordinate, and its signed remainder */
     s32 i;
 
     {
@@ -1728,7 +1709,6 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
     span = grid->width << 6;
     halfSpan = (u32)span >> 1;
     for (i = 0; i < grid->width * grid->height * grid->depth; i++, p++) {
-        s32 t;
         if (th->updatesPaused == 0) {
             p->position[0] += dx;
             p->position[1] += dy;
@@ -1737,24 +1717,22 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
             p->rotation[1] += ry;
             p->rotation[2] += rz;
         }
-        {
-            register s32 x __asm__("$9") = (s32)p->position[0]; /* DEBT(REG): reuse t1 for wrapped coordinates */
-            register s32 r __asm__("$2") = x % span; /* DEBT(REG): collect remainders in v0 */
-            __asm__("" : "+r"(r)); /* DEBT(ORDER): finish X remainder before correcting its sign */
-            x = (r >= 0) ? r : r + span;
-            th->result.vectors[0].x = (float)(x - halfSpan);
-            x = (s32)p->position[1];
-            r = x % span;
-            __asm__("" : "+r"(r)); /* DEBT(ORDER): finish Y remainder before correcting its sign */
-            x = (r >= 0) ? r : r + span;
-            th->result.vectors[0].y = (float)(x - halfSpan);
-            x = (s32)p->position[2];
-            r = x % span;
-            __asm__("" : "+r"(r)); /* DEBT(ORDER): finish Z remainder before correcting its sign */
-            x = (r >= 0) ? r : r + span;
-            th->result.vectors[0].z = (float)(x - halfSpan);
-            th->result.vectors[0].w = 1.0f;
-        }
+        x = (s32)p->position[0];
+        r = x % span;
+        x = r >= 0 ? r : r + span;
+        x -= halfSpan;
+        th->result.vectors[0].x = (float)x;
+        x = (s32)p->position[1];
+        r = x % span;
+        x = r >= 0 ? r : r + span;
+        x -= halfSpan;
+        th->result.vectors[0].y = (float)x;
+        x = (s32)p->position[2];
+        r = x % span;
+        x = r >= 0 ? r : r + span;
+        x -= halfSpan;
+        th->result.vectors[0].z = (float)x;
+        th->result.vectors[0].w = 1.0f;
 
         op_rt_m(th->m80, m40, p->rotation, th);
         op_mul_m(th->m80, opus_local_get(th_arg, sub_arg), th->m80);
@@ -2451,35 +2429,27 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, Scr
     int i;
     int ret;
     int n;
-    register float f0 __asm__("$f0"); /* DEBT(REG): reuse f0 for thresholds and radial adjustment */
+    float dist; /* width of the group, then the distance of a model from the axis */
 
     (void)unused_mat;
     if ((sub->flags.events & 1) != 0 && th->updatesPaused == 0) {
-        float f21 = a0->lower.x * 1.2f;
-        float f20 = a0->upper.x * 1.2f;
-        register float diff __asm__("$f9") = f20 - f21; /* DEBT(REG): keep the X range in f9 across both modes */
+        float left = a0->lower.x * 1.2f;
+        float right = a0->upper.x * 1.2f;
         u32 mode = a0->mode;
 
+        dist = right - left;
         if (mode < 2) {
-            float c256 = 0.00390625f;
-            f0 = no->params[1].xyz[0];
-            f0 = diff * f0;
-            f0 = f0 * c256;
-            f20 = f21 + f0;
+            right = left + dist * no->params[1].xyz[0] * (1.0f / 256.0f);
         }
         if (mode - 2 < 2) {
-            float c256 = 0.00390625f;
-            f0 = no->params[1].xyz[0];
-            f0 = diff * f0;
-            f0 = f0 * c256;
-            f21 = f20 - f0;
+            left = right - dist * no->params[1].xyz[0] * (1.0f / 256.0f);
         }
         p = a0->entries;
         for (i = 0; i < a0->count; i++, p++) {
             if (p->active != 0) {
                 if ((p->flags & ENC_MODEL_MOVING) == 0) {
                     float x = p->position[0];
-                    if (x >= f21 && x <= f20) {
+                    if (x >= left && x <= right) {
                         switch (a0->mode) {
                         case 0:
                         case 2:
@@ -2518,36 +2488,16 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, Scr
     for (i = 0; i < a0->count; i++, p++) {
         int ang = (int)p->angle & 0x3FFF;
         float r = p->radius;
-        float radialX;
-        float sc = 0.000244140625f;
-        float f1 = p->displacement.y;
-        float f3 = p->initialY;
-        float x;
-        float f9;
 
-        {
-            float s0 = eff_sin_t[ang];
-            float c20000;
-            f3 += f1;
-            f9 = s0 * r;
-            c20000 = 20000.0f;
-            radialX = f9 * no->params[0].w * sc;
-            p->position[0] = radialX;
-            x = radialX + p->displacement.x;
-            {
-                float c1 = eff_sin_t[(ang + 0x400) & 0xFFF];
-                f0 = no->params[0].w;
-                f9 = c1 * r;
-                p->position[1] = f3;
-                p->position[0] = x;
-                f0 = f9 * f0;
-                f0 = f0 * sc;
-                f0 = f0 + p->displacement.z;
-                p->position[2] = f0;
-            }
-            if (x > c20000 || x < -20000.0f) {
-                p->active = 0;
-            }
+        dist = eff_sin_t[ang] * r;
+        p->position[0] = dist * no->params[0].w * (1.0f / 4096.0f);
+        dist = eff_sin_t[(ang + 0x400) & 0xFFF] * r;
+        p->position[2] = dist * no->params[0].w * (1.0f / 4096.0f);
+        p->position[1] = p->initialY + p->displacement.y;
+        p->position[0] += p->displacement.x;
+        p->position[2] += p->displacement.z;
+        if (p->position[0] > 20000.0f || p->position[0] < -20000.0f) {
+            p->active = 0;
         }
     }
     p = a0->entries;
@@ -2791,8 +2741,8 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
     float py = pos[1];
     s32 a0_alpha;
     s32 a1_alpha;
-    s32 i;
-    register s32 n __asm__("$3"); /* DEBT(REG): reuse v1 for edge Y coordinate and payload division */
+    s32 i; /* ray, then the number of quadwords and of rays in the packet */
+    s32 v; /* age of the ray, then the Y coordinate of its edge */
 
     pkt->setupTag = 0x5000000000000001ULL;
     pkt->setupRegs = 0xEEEEEULL;
@@ -2820,7 +2770,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
             p->edgePhase += p->edgeStep;
         }
         if (p->edgePhase >= 0.3f) {
-            s32 v = (s32)((p->edgePhase - 0.3f) / p->edgeStep);
+            v = (s32)((p->edgePhase - 0.3f) / p->edgeStep);
             if (v >= 0x10) {
                 p->edgePhase = 0.0f;
                 p->alpha = 0;
@@ -2828,7 +2778,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
                 p->alpha = 0x80 - v * 8;
             }
         } else {
-            s32 v = (s32)(p->edgePhase / p->edgeStep);
+            v = (s32)(p->edgePhase / p->edgeStep);
             if (v >= 0x10) {
                 p->alpha = 0x80;
             } else {
@@ -2852,8 +2802,9 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
         out->edge.stq[1] = p->edgeUV[1] - (p->edgeUV[1] - p->centerUV[1]) * p->edgePhase;
         out->edge.stq[2] = 1.0f;
         out->edge.x = (s32)p->edge[0] << 4;
-        n = (s32)p->edge[1];
-        out->edge.y = n << 4;
+        v = (s32)p->edge[1];
+        v <<= 4;
+        out->edge.y = v;
         out->edge.z = 0xFFFFFF;
         out->edge.adc = 0;
         out->edge.rgba[0] = (s8)s_sub->data.draw.color.channel[0];
@@ -2862,17 +2813,15 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
         out->edge.rgba[3] = (a1_alpha * (s32)p->alpha) / 128;
     }
 
-    {
-        register s32 qwc __asm__("$7") = (u8 *)out - (u8 *)pkt; /* DEBT(REG): reuse a3 for byte length and DMA quadword count */
-        qwc = (qwc >> 4) + 0x6FFFFFFF;
-        pkt->dmaTag = qwc;
-        qwc &= 0xFFFF;
-        qwc -= 7;
-        n = 6;
-        n = qwc / n;
-        pkt->drawTag = (u64)(n | 0x8000) | 0x602CC00000000000ULL;
-        pkt->drawRegs = 0x412412ULL;
-    }
+    i = (u8 *)out - (u8 *)pkt;
+    i >>= 4;
+    i += 0x6FFFFFFF;
+    pkt->dmaTag = i;
+    i &= 0xFFFF;
+    i -= 7;
+    i /= 6;
+    pkt->drawTag = (u64)(i | 0x8000) | 0x602CC00000000000ULL;
+    pkt->drawRegs = 0x412412ULL;
     func_002DA610(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, pkt);

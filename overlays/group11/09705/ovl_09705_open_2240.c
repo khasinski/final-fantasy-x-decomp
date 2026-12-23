@@ -74,10 +74,8 @@ int celestial_mirror_fill_flash_init(void)
 
 int celestial_mirror_fill_flash_update(void)
 {
-    u32 *p = (u32 *)&D_01B01350; /* DEBT(CAST): u32 alias forces reload of D_01B01350 */
-
     D_01B01350 -= 2;
-    *p = (D_01B01350 < 0) ? 0 : (D_01B01350 > 0x80) ? 0x80 : D_01B01350;
+    D_01B01350 = (D_01B01350 < 0) ? 0 : (D_01B01350 > 0x80) ? 0x80 : D_01B01350;
     return D_01B01350 != 0;
 }
 

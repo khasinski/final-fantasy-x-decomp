@@ -1,27 +1,28 @@
-#include "common.h"
+#include "ego_cam_state.h"
 
-#include "../../types/Obj0CE8.h"
+typedef struct {
+    EgoCam *cam;
+    EgoVec *source;
+} EgoCamSource;
 
-#include "../../types/Arg0CE8.h"
-
-void EgoCam_set_eye_src(Arg0CE8 *a)
+void EgoCam_set_eye_src(EgoCamSource *arg)
 {
-    void *v = a->arg.val;
-    a = a->arg.obj;
-    if (v != 0) {
-        a->obj.u128 = v;
+    EgoCam *cam = arg->cam;
+
+    if (arg->source != 0) {
+        cam->eyeSource = arg->source;
     } else {
-        a->obj.u128 = 0;
+        cam->eyeSource = 0;
     }
 }
 
-void EgoCam_set_target_src(Arg0CE8 *a)
+void EgoCam_set_target_src(EgoCamSource *arg)
 {
-    void *v = a->arg.val;
-    a = a->arg.obj;
-    if (v != 0) {
-        a->obj.u12C = v;
+    EgoCam *cam = arg->cam;
+
+    if (arg->source != 0) {
+        cam->targetSource = arg->source;
     } else {
-        a->obj.u12C = 0;
+        cam->targetSource = 0;
     }
 }

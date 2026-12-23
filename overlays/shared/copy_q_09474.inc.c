@@ -3,8 +3,5 @@
 
 static __inline__ void SHARED_FN(void *dst, void *src)
 {
-    /* DEBT(REG): Keep d in $3 to avoid an extra move. */
-    register void *d __asm__("$3") = dst;
-    MMI_COPY_LQ_A3_SRC(src);
-    MMI_COPY_SQ_A3(d);
+    MMI_COPY_VEC_A3(dst, src);
 }
