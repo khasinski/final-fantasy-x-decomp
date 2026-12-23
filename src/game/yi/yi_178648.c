@@ -28,15 +28,15 @@ void yiSendTexPacket(sptr a) {
     yiSendTexFlush(a);
 }
 
-void yiSendClutPacket(sptr a) {
-    u32 st = *(u32 *)(a + 0x67F38); /* DEBT(CAST): unknown object type */
+void yiSendClutPacket(YiRenderWork *ctx) {
+    u32 mode = ctx->mode;
 
-    if (st >= 2) {
-        if (st < 5) {
-            yiSendGifDma(a + 0x10, *(int *)(a + 0x13B10) - 1); /* DEBT(CAST) */
+    if (mode >= 2) {
+        if (mode < 5) {
+            yiSendGifDma((sptr)ctx->source, ctx->clutPacketQwc - 1);
         }
     }
-    yiSendTexFlush(a);
+    yiSendTexFlush((sptr)ctx);
 }
 
 void yiSendTexFlush(sptr a) {

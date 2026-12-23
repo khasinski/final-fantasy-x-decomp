@@ -410,32 +410,22 @@ void yiSaveMatrixChunk(YiRenderWork *a, YiVectorChunk *b) {
 }
 
 int yiMapFileRead(YiRenderWork *ctx, u8 *data);
-#if defined(_R5900) || defined(__R5900__)
-/* Two callers test the result, but the function is void: $v0 holds the result of
- * yiMapFileRead (a tail call, only made in a void function) or the 0x100 of the first test. */
-void _void_yiArc_readmem(void *a, YiArcHeader *b) __asm__("yiArc_readmem");
-void _void_yiArc_readmem(void *a, YiArcHeader *b) {
-    if (b->version != 0x100) {
-        /* DEBT(ORDER): separate the two format comparisons. */
-        __asm__ volatile("");
-        if (b->version == 0x110) {
-            yiMapFileRead(a, (u8 *)b);
-        } else {
-            BREAK();
-        }
-    }
-}
-#else
-int yiArc_readmem(void *a, YiArcHeader *b) {
-    if (b->version == 0x110) {
-        return yiMapFileRead(a, (u8 *)b);
-    }
-    if (b->version != 0x100) {
+/* Two callers test the result, but there is no return statement: they get the result of yiMapFileRead (0) or the
+ * version that is still in $v0. */
+int yiArc_readmem(void *a, YiArcHeader *b)
+{
+    switch (b->version) {
+    case 0x100:
+        break;
+    case 0x110:
+        yiMapFileRead(a, (u8 *)b);
+        break;
+    default:
         BREAK();
+        break;
     }
-    return b->version;
+    NO_RESULT;
 }
-#endif
 
 extern s32 g_YiFrameGifPacket[12]; /* DMA tag + VIF codes sent by yiSendFrameRegsPacket */
 void yiSendFrameRegsPacket(void) {

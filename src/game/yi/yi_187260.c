@@ -214,7 +214,6 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
 {
     YiRenderWork *s = arg0;
     int i;
-    int one; /* DEBT(FAKE): constant 1 held in a variable; it is not given a register, so the else branch reloads it as `li a0,1` */
     u32 t;
     int key;
 
@@ -232,17 +231,13 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
             return 0;
         }
     }
-    one = 1;
     if ((u32)id >= s->w687B8) {
         BREAK();
         return 0;
     }
     for (i = 0; i < 0x40; i++) {
-        if ((s->anim.entries[i].flags & one) == 0) {
-            /* DEBT(FAKE): no-op self-stores (emit no code); they keep s + 0x68000 and its constant live in v1/a0
-               from the id check up to here, which shapes the choice of the hoisted loop invariants */
-            s->ent[id].h86 = s->ent[id].h86;
-            s->ent[id].f98[0] = s->ent[id].f98[0];
+        if ((s->anim.entries[i].flags & 1) == 0) {
+            s->ent[id].h86 &= ~0x10000; /* bit 16 of a u16: no-op in the original too (see yiAnim_UpdateAll) */
             if (key) {
                 yiAnimDetach(s, id, 5);
                 s->anim.entries[i].flags = 1;
@@ -257,7 +252,7 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
                 s->anim.entries[i].interpKey = 0;
             } else {
                 yiAnimDetach(s, id, s->anim.headers[animIdx]->h8);
-                s->anim.entries[i].flags = one;
+                s->anim.entries[i].flags = 1;
                 s->anim.entries[i].loop = loop;
                 s->anim.entries[i].type = s->anim.headers[animIdx]->h8;
                 s->anim.entries[i].keyStart = t;
