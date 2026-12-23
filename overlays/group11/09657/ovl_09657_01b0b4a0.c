@@ -178,7 +178,7 @@ retry:
         leftPos->v.w = 1.0f;
         ego_std_mat_init(leftMat, &D_01B00D00, &D_01B00AC0, leftPos, casterRot, handScale);
         w->state = 20;
-        goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
         w->stateFrames = 0;
@@ -202,7 +202,7 @@ retry:
         /* fallthrough */
     case 24:
         w->state = 30;
-        goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 30:
         w->stateFrames = 0;
@@ -238,7 +238,7 @@ retry:
         /* fallthrough */
     case 33:
         w->state = 40;
-        goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 40:
         ego_vec_init(impactScale, &D_01B00D00);
@@ -265,7 +265,7 @@ retry:
         /* fallthrough */
     case 44:
         w->state = 50;
-        goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 50:
         w->state = 51;
@@ -309,7 +309,7 @@ retry:
             ego_std_mat_detach(rightMat);
             ego_std_mat_free(rightMat);
             w->state = 60;
-            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -356,7 +356,7 @@ retry:
             ego_part_free(burstPart);
             ego_part_stop(burstPart);
             w->state = 70;
-            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -406,7 +406,7 @@ retry:
     case 73:
         if (w->stateFrames >= 50) {
             w->state = 10000;
-            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

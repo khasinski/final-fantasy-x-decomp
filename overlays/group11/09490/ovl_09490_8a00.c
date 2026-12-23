@@ -1,5 +1,6 @@
 #include "trail_draw.h"
 #include "animated_trail.h"
+#include "shape_player_gated.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
@@ -20,39 +21,10 @@ void animated_trail_draw_gated(AnimatedTrail *tr, EffectVec *basis, EffectVec *c
     int idx;
     float acc;
     float segLen;
-    ShapeAnimation *res;
-    ShapeFrame *fr;
     ShapeFrame *cur;
 
     effect_copy_screen_camera_mtx(m1, m2);
-    res = tr->animation.data;
-    fr = &res->frames[tr->animation.frame];
-    if (Sg_GetCurExecFrames() == 0 && tr->animation.frame <= 0) {
-        cur = &res->frames[0];
-    } else if (Sg_GetCurExecFrames() == 0) {
-        cur = fr;
-    } else if (tr->animation.playing == 0) {
-        cur = fr;
-    } else {
-        tr->animation.timer -= 512;
-        if (tr->animation.timer <= 0) {
-            tr->animation.frame++;
-            if (tr->animation.frame >= res->packetCount) {
-                if (fr->flags & 0x80) {
-                    tr->animation.frame = 0;
-                } else {
-                    tr->animation.frame--;
-                    tr->animation.playing = 0;
-                    cur = fr;
-                    goto done_anim; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
-            fr = &res->frames[tr->animation.frame];
-            tr->animation.timer = fr->duration;
-        }
-        cur = fr;
-    }
-done_anim:
+    cur = ShapePlayerTickGated(&tr->animation);
     draw = &D_01B00F20;
     draw->matrix = mat0;
     draw->secondMatrix = 0;

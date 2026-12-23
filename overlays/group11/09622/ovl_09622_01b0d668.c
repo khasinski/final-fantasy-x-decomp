@@ -1,24 +1,25 @@
 #include "particle_tracker.h"
 
-void EgoThCst_sample_pos(ParticlePositionQuery *args)
+/* Position of the path at `sampleTime`. */
+void EgoThCst_sample_pos(ParticlePositionQuery *arg)
 {
-    ParticleNode *obj = args->particle;
-    int idx = (int)(args->sampleTime / obj->p40->samplePeriod);
-    ParticlePath *path = obj->pathState.path;
+    ParticleNode *particle = arg->particle;
+    int index = (int)(arg->sampleTime / particle->p40->samplePeriod);
+    ParticlePath *path = particle->pathState.path;
 
     if (path != 0) {
-        int maxIdx = (int)path->lastSample;
-        float *src;
+        int last = (int)path->lastSample;
+        float *sample;
 
-        if (idx >= maxIdx) {
-            args->atEnd = 1;
-            src = path->samples[maxIdx];
+        if (index >= last) {
+            arg->atEnd = 1;
+            sample = path->samples[last];
         } else {
-            args->atEnd = 0;
-            src = path->samples[idx];
+            arg->atEnd = 0;
+            sample = path->samples[index];
         }
-        args->position[0] = src[0];
-        args->position[1] = src[1];
-        args->position[2] = src[2];
+        arg->position[0] = sample[0];
+        arg->position[1] = sample[1];
+        arg->position[2] = sample[2];
     }
 }

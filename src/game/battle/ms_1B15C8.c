@@ -169,11 +169,9 @@ MsAtelTarget *MsAtelFindTarget(MsAtelRequestTable *p, int idx, int *out) {
         __asm__("" : "+r"(base), "+r"(tbl), "+r"(ent_p) : "r"(val)); /* DEBT(ORDER): read the requested entry before indexing the map. */
         ent_idx = *ent_p;
         {
-            u32 ff;
             register u32 cnt __asm__("$4"); /* DEBT(REG): load the count into a0 in the sentinel branch delay slot. */
-            ff = 0xFF;
             cnt = ((MsAtelRequestTable *)base)->count;
-            if (ent_idx != ff && idx < (int)cnt) {
+            if (ent_idx != 0xFF && idx < (int)cnt) {
                 register u8 *aligned __asm__("$2") = base + ((cnt + 1) & ~1); /* DEBT(REG): keep the even-aligned table base in v0. */
                 register int ent_off __asm__("$4") = ent_idx; /* DEBT(REG): reuse a0 for the scaled target index after checking the count. */
                 register u8 *ent_base __asm__("$5"); /* DEBT(REG): build the returned target pointer in a1. */
@@ -194,9 +192,8 @@ MsAtelTarget *MsAtelFindTarget(MsAtelRequestTable *p, int idx, int *out) {
                 n = list->count;
                 sub = list->entries;
                 if (val < n) {
-                    int ffff = 0xFFFF;
                     r = sub[val];
-                    if (r == ffff) {
+                    if (r == 0xFFFF) {
                         goto set_neg1; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
 store:

@@ -121,7 +121,7 @@ retry:
 
             if (g_state_11e0 == 1) {
                 g_step = 100;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             sceVu0Normalize(&u0.vec, &g_vec_0fc0);
             sceVu0Normalize(&g_vec_15b0, &g_vec_0fe0);

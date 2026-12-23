@@ -16,7 +16,7 @@ loop:
             d->f24 += 0.05f;
             if (d->f24 >= 0.7f) {
                 w->state = 10;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
@@ -28,7 +28,7 @@ loop:
         if (w->timer <= 0) {
             if (w->count == 0) {
                 w->state = 40;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             w->count--;
             w->timer = 15;
@@ -42,7 +42,7 @@ loop:
         if (w->timer <= 0) {
             w->fade = 1.0f;
             w->state++;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 42:
@@ -51,7 +51,7 @@ loop:
             ego_node_detach(&w->emitter.node);
             ego_node_free(&w->emitter.node);
             w->state = 20;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         } else {
             D_01B004F0[w->side].col[0] = (u8)((float)D_01B004F0[w->side].col[0] * w->fade);
             D_01B004F0[w->side].col[1] = (u8)((float)D_01B004F0[w->side].col[1] * w->fade);

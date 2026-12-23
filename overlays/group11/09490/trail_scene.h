@@ -6,9 +6,6 @@
 #include "animated_particle_slot.h"
 #include "vu0_overlay.h"
 
-/* DEBT(ORDER): keep the source address live until the paired store. */
-#define TRAIL_SQ_A3(dst, src) OVL_SQ_A3_IN2(dst, src)
-
 extern TrailScene *D_01B0B398;
 extern P8PppMgr D_01B0B2D0;
 

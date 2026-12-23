@@ -1,39 +1,17 @@
-#include "common.h"
+#include "jecht_shot.h"
 
-typedef struct S7438Obj {
-    u8 pad00[0x10];
-    u8 s10[0x18];
-    s32 s28;
-    u8 pad2C[4];
-    s32 s30;
-    u8 pad34[0x14];
-    void *p48;
-    void *p4C;
-} S7438Obj;
+extern EgoTaskTag D_01B00B80;
 
-extern void jecht_shot_caster_motion_task(void);
-extern void EgoTask_init(void *a0);
-extern void EgoTaskTag_push_back(void *a0);
-extern u8 D_01B00B80[];
+extern void jecht_shot_caster_motion_task(EgoTaskCall *);
 
-void jecht_shot_caster_motion_start(S7438Obj *a0, void *a1, void *a2)
+void jecht_shot_caster_motion_start(CasterMotion *w, EgoChr *actor, EgoStdMat *frame)
 {
-    u8 pad00[0x10];
-    void *m[4];
-    void **s1 = m;
+    EgoFloat4 unused; /* DEBT(PADDING): retail has 16 unused bytes of stack here */
 
-    (void)pad00;
-    s1[1] = jecht_shot_caster_motion_task;
-    m[0] = a0->s10;
-    m[2] = a0;
-    EgoTask_init(s1);
-
-    m[0] = D_01B00B80;
-    m[1] = a0->s10;
-    EgoTaskTag_push_back(s1);
-
-    a0->p4C = a2;
-    a0->p48 = a1;
-    a0->s30 = 0;
-    a0->s28 = 0;
+    ego_task_init(&w->task, jecht_shot_caster_motion_task, w);
+    ego_task_push_back(&D_01B00B80, &w->task);
+    w->frame = frame;
+    w->actor = actor;
+    w->angle = 0;
+    w->state = 0;
 }

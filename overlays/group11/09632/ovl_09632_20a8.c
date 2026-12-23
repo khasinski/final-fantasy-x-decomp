@@ -3,13 +3,6 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vu0.h"
-static inline void copy_vec(void *src, void *dst)
-{
-    /* DEBT(FAKE): Hand-scheduled quadword copy keeps the value in a3 until the paired sq. */
-    /* DEBT(ORDER): Keep lq/sq split so ee-gcc computes dst (a2/v1) before src (v0) (merging swaps v0/a2 and v0/v1). */
-    MMI_COPY_LQ_A3_SRC(src);
-    MMI_COPY_SQ_A3(dst);
-}
 
 typedef struct {
     u8 pad00[0x0C];
@@ -63,12 +56,12 @@ void dark_yojimbo_summon_petals_start(void)
     P8PObj *m1 = &s->sub130;
 
     particle_mgr_start(D_01B09558, m1, 1, 0, 0, 0, 0.01f);
-    copy_vec(s->vecC10, m1->trans.f);
+    MMI_COPY_VEC_A3(m1->trans.f, s->vecC10);
     m1->rot.v.y = s->fE08;
     m1->trans.f[1] -= 3000.0f;
 
     particle_mgr_start(D_01B09558, &s->sub000, 0, 0, 0, 0, 0.02f);
-    copy_vec(s->vecC10, s->sub000.trans.f);
+    MMI_COPY_VEC_A3(s->sub000.trans.f, s->vecC10);
     s->sub000.rot.v.y = s->fE08;
     s->sub000.trans.f[1] -= 3000.0f;
 }
@@ -104,7 +97,7 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
         return;
     }
     particle_mgr_start(D_01B09558, m, 1, 0, 0, 0, 0.01f);
-    copy_vec(s->vecC10, m->trans.f);
+    MMI_COPY_VEC_A3(m->trans.f, s->vecC10);
     m->rot.v.y = s->fE08;
 
     m = particle_obj_pool_alloc();
@@ -112,7 +105,7 @@ void yojimbo_summon_petals_loop_task(P8Task *task)
         return;
     }
     particle_mgr_start(D_01B09558, m, 0, 0, 0, 0, 0.02f);
-    copy_vec(s->vecC10, m->trans.f);
+    MMI_COPY_VEC_A3(m->trans.f, s->vecC10);
     m->rot.v.y = s->fE08;
 }
 
@@ -143,8 +136,8 @@ void dark_yojimbo_summon_gate_show_raised(void)
     Ovl09632State_20a8 *s = D_01B096A0;
 
     effect_target_set_org_mtx(1, s->subB10);
-    copy_vec(s->vecBD0, s->vecBF0);
-    copy_vec(s->vecBE0, s->vecC00);
+    MMI_COPY_VEC_A3(s->vecBF0, s->vecBD0);
+    MMI_COPY_VEC_A3(s->vecC00, s->vecBE0);
     effect_target_make_scale_rot_mtx(1, s->subB10, s->vecBF0);
     s->vecC00[1] -= 5.0f;
     effect_target_set_hide_effect(1, 0);

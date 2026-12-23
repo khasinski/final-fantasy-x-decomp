@@ -1,81 +1,50 @@
-#include "ego.h"
+#include "p6_attach.h"
 
+/* ScreenShake of ego_screen_shake.h, with the current strength at 0x34. */
 typedef struct {
-    u8 pad00[0x1C];
-    float f1C;
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    u8 pad34[0x04];
-    float f38;
-    float f3C;
-    u8 b40;
-} Target4328_09557_4328;
-
-typedef struct {
-    Target4328_09557_4328 *dst;
-    float f04;
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
-    float f18;
-    float f1C;
-    int w20;
-} Arg4328_09557_4328;
-
-typedef struct EgoShake {
-    EgoClass *klass;
-    struct EgoShake *prev;
-    struct EgoShake *next;
-    struct EgoShake *head;
-    struct EgoShake *tail;
-    struct EgoShake *parent;
-    u16 count;
-    u8 b1A;
-    u8 b1B;
-    u8 pad1C[0x18];
-    int w34;
-    u8 pad38[0x08];
-    u8 b40;
+    EgoNode node;
+    float x, xRange;            /* 0x1C */
+    float y, yRange;            /* 0x24 */
+    float timer, frames;        /* 0x2C */
+    float level;                /* 0x34 */
+    float strength, strengthRange; /* 0x38 */
+    u8 flags;                   /* 0x40 bit 0: runs, bit 1: detach at the end */
 } EgoShake;
 
 typedef struct {
-    EgoShake *n;
-    EgoShake *p;
-} Arg43A8_09557_4328;
+    EgoShake *shake;
+    float x, xEnd;
+    float y, yEnd;
+    float endStrength, strength;
+    float frames;
+    int detach;
+} EgoShakeStart;
 
 extern EgoClass D_01B02310; /* EgoShake */
 
-
-void EgoShake_start(Arg4328_09557_4328 *a)
+void EgoShake_start(EgoShakeStart *a)
 {
-    Target4328_09557_4328 *d = a->dst;
-    d->f1C = a->f04;
-    d->f20 = a->f08 - a->f04;
-    d->f24 = a->f0C;
-    d->f28 = a->f10 - a->f0C;
-    d->f30 = a->f1C;
-    d->f2C = a->f1C;
-    d->f38 = a->f18;
-    d->f3C = a->f18 - a->f14;
-    d->b40 |= 1;
-    if (a->w20 != 0) {
-        d->b40 |= 2;
+    EgoShake *shake = a->shake;
+
+    shake->x = a->x;
+    shake->xRange = a->xEnd - a->x;
+    shake->y = a->y;
+    shake->yRange = a->yEnd - a->y;
+    shake->frames = a->frames;
+    shake->timer = a->frames;
+    shake->strength = a->strength;
+    shake->strengthRange = a->strength - a->endStrength;
+    shake->flags |= 1;
+    if (a->detach != 0) {
+        shake->flags |= 2;
     }
 }
 
-static inline void init_node(EgoShake *n, EgoShake *p, EgoClass *klass)
+void EgoShake_init(EgoAttachArg *a)
 {
-#include "shared/init_node_09230_body.inc.c"
-}
+    EgoShake *shake = (EgoShake *)a->node;
 
-void EgoShake_init(Arg43A8_09557_4328 *a)
-{
-    EgoShake *n = a->n;
-    init_node(n, a->p, &D_01B02310);
-    n->b40 = 0;
-    n->w34 = 0;
+    EgoAttachNode(&shake->node, a->parent, &D_01B02310);
+    shake->flags = 0;
+    shake->level = 0.0f;
 }

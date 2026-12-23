@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 void total_annihilation_bolt_start(Bolt *bolt, float size, EgoFloat4 *position, LinkedEffectNode *end, int angle,
-                                   int direction, EgoChr *target, int hitAll, LaserTargets *targets)
+                                   int direction, EgoChr *target, int hitAll, EgoTgts *targets)
 {
     ego_task_init(&bolt->task, total_annihilation_bolt_task, bolt);
     ego_task_push_back(&D_01B00AF0, &bolt->task);

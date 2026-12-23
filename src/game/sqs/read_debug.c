@@ -346,27 +346,26 @@ void sa_HddExFileRead(void)
                     FlushCache(0);
                     memcpy(req->buffer.dst + total - remainder, scratch, remainder);
                 after_copy:
-                    if (req->compressed == 0) {
-                        goto sync_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                    if (*((s8 *)TkGetFFXCofingAdrs() + 0x10) != 0) {
-                        while (g_CdBGRequest != 0) {
-                            task_wait(1);
-                        }
-                        {
-                            g_CdBGRequest = 1;
-                            g_CdDecodeWork.request = req;
-                            EE_PROTO(int (*)(void), TkSignalSemaBGThread)();
-                            if (g_CdBGRequest) {
-                                do {
-                                    task_wait(1);
-                                } while (g_CdBGRequest);
-                                goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    if (req->compressed != 0) {
+                        if (*((s8 *)TkGetFFXCofingAdrs() + 0x10) != 0) {
+                            while (g_CdBGRequest != 0) {
+                                task_wait(1);
                             }
+                            {
+                                g_CdBGRequest = 1;
+                                g_CdDecodeWork.request = req;
+                                EE_PROTO(int (*)(void), TkSignalSemaBGThread)();
+                                if (g_CdBGRequest) {
+                                    do {
+                                        task_wait(1);
+                                    } while (g_CdBGRequest);
+                                    goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
+                                }
+                            }
+                        } else {
+                            cd_decode_data(req);
+                            __asm__("");
                         }
-                    } else {
-                        cd_decode_data(req);
-                        __asm__("");
                     }
                 }
             } else {
@@ -399,7 +398,6 @@ void sa_HddExFileRead(void)
                 }
             }
         }
-    sync_callback:
         /* DEBT(ORDER): reload the callback on paths that can complete through the background reader. */
         __asm__("");
     check_callback:
