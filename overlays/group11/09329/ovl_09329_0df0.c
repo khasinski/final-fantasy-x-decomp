@@ -47,6 +47,6 @@ void ovl_09329_0df0(Work2A0_09329 *s2)
         particle_mgr_start(D_01B07358, obj, 2, 0, 0, 0, 0.1f);
         MMI_COPY_VEC_A3(&obj->vecD0, &s2->pos260);
         s2->cb280 = 0;
-        func_01B010B8(s2);
+        shape_projectile_spawn_bounce_debris(s2);
     }
 }

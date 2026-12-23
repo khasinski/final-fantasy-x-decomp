@@ -38,7 +38,7 @@ int func_01B016C0(PtPool_09533_16c0 *pool)
     dir[0] = D_01B00DC0[0][0] - D_01B00DC0[1][0];
     dir[1] = D_01B00DC0[0][1] - D_01B00DC0[1][1];
     dir[2] = D_01B00DC0[0][2] - D_01B00DC0[1][2];
-    func_01B02B00(dir);
+    vec3_normalize_len(dir);
     sceVu0ScaleVectorXYZ(dir, dir, -1.0f);
     func_01B013C8(pool, D_01B00CB0, pos, dir);
     func_01B013C8(pool, D_01B00CB0, pos, dir);

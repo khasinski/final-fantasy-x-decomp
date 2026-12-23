@@ -60,7 +60,7 @@ s32 ovl_09229_01b00740(s32 arg0) {
     D_01D01E90[3][3] = 1.0f;
 
     D_01D01C00 = 0;
-    func_01B00468(D_01D0E790);
+    opus_cue_oef2_tex_sound_shapes(D_01D0E790);
     _pppInitData(&D_01D02EF0, D_01B00040);
     pppInitEnv(&D_01B01BC0, &D_01D02EF0, D_01B01BF0, 0x100000);
     SelectParticleHeap(&D_01B01BC0);

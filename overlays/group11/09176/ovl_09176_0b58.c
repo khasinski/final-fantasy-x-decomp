@@ -11,7 +11,7 @@ extern void effect_task_terminate_after_delay(P8Task *);
 extern int particle_mgr_update(void *, void *);
 extern int animated_particle_pool_get_active_count(void);
 
-void ovl_09176_0b58(P8Task *task)
+void drain_beam_particles_task(P8Task *task)
 {
     if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_641c) == 1 && g_ovl_63bc <= 0 && animated_particle_pool_get_active_count() == 0) {
         task->arg.value = 3;
@@ -19,7 +19,7 @@ void ovl_09176_0b58(P8Task *task)
     }
 }
 
-int ovl_09176_0bd0(void)
+int drain_beam_get_damage_tier(void)
 {
     int dmg = g_ovl_6328;
     int maxhp = g_ovl_06fc;

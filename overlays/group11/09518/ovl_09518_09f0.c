@@ -32,7 +32,7 @@ extern int effect_target_get_motion_level(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0cb0(P8Task *);
+extern void effect_motion_particles_wait_done_task(P8Task *);
 
 int ovl_09518_09f0(void)
 {
@@ -92,6 +92,6 @@ int ovl_09518_09f0(void)
         int idx = effect_target_get_motion_level(-1);
         effect_motion_seq_init(-1, &g_ovl_dat_4908, g_ovl_tab_0570[idx]);
     }
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0cb0));
+    effect_task_enqueue(effect_task_alloc(effect_motion_particles_wait_done_task));
     return 0;
 }

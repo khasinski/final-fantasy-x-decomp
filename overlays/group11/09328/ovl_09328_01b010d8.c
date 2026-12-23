@@ -11,9 +11,9 @@ void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 BounceParticle *bounce_particle_pool_alloc(void);
 void shape_projectile_start(Flight *, float);
 
-void func_01B01348(BounceParticle *p);
+void bounce_particle_cull_arena_bounds(BounceParticle *p);
 
-void func_01B010D8(Flight *s)
+void shape_projectile_launch_trail(Flight *s)
 {
     ShapeAnimation *res;
     AnimatedTrail *trail = &s->trail;
@@ -34,7 +34,7 @@ void func_01B010D8(Flight *s)
     shape_projectile_start(s, 10.0f);
 }
 
-void func_01B011C0(Flight *s)
+void shape_projectile_spawn_bounce_debris(Flight *s)
 {
     BounceParticle *p;
 
@@ -45,7 +45,7 @@ void func_01B011C0(Flight *s)
         if (p->pos.y >= -0.5f) {
             p->pos.y = -0.5f;
         }
-        p->update = func_01B01348;
+        p->update = bounce_particle_cull_arena_bounds;
         p->vx = s->vel.x * (op_random(0.02f) + 0.3f);
         p->vy = op_random(0.2f) + (-3.8f);
         p->vz = s->vel.z * (op_random(0.02f) + 0.3f);
@@ -65,7 +65,7 @@ void func_01B011C0(Flight *s)
     }
 }
 
-void func_01B01348(BounceParticle *p)
+void bounce_particle_cull_arena_bounds(BounceParticle *p)
 {
     if (p->pos.x <= -55.0f || p->pos.x >= 55.0f || p->pos.z <= -91.0f) {
         p->update = 0;

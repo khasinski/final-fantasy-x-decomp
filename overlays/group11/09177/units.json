@@ -47,7 +47,7 @@
       "g_ovl_mgr": "0x01B063F8",
       "func_001ACED8": "0x001ACED8",
       "func_002DCEC8": "0x002DCEC8",
-      "fn_ovl_0bd0": "0x01B00BD0",
+      "drain_beam_get_damage_tier": "0x01B00BD0",
       "effect_target_get_chr_id": "0x01B01570",
       "effect_target_get_yaw": "0x01B01698",
       "effect_target_get_pos": "0x01B017C0",

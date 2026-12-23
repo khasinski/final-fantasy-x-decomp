@@ -155,7 +155,7 @@
       "D_01B00DA4": "0x01B00DA4",
       "D_01B00DC0": "0x01B00DC0",
       "func_01B013C8": "0x01B013C8",
-      "func_01B02B00": "0x01B02B00",
+      "vec3_normalize_len": "0x01B02B00",
       "func_01B031C8": "0x01B031C8",
       "func_01B03360": "0x01B03360"
     }
@@ -191,7 +191,7 @@
       "D_01B00DA4": "0x01B00DA4",
       "D_01B00DC0": "0x01B00DC0",
       "func_01B01850": "0x01B01850",
-      "func_01B02B00": "0x01B02B00",
+      "vec3_normalize_len": "0x01B02B00",
       "func_01B031C8": "0x01B031C8",
       "func_01B03360": "0x01B03360"
     }

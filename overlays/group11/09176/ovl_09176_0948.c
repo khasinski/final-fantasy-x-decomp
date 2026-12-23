@@ -27,7 +27,7 @@ extern P8PppMgr g_ovl_mgr;
 extern void *g_ovl_ptr_6418;
 
 extern void shape_draw_work_reset_packet(void);
-extern void fn_ovl_0b58(void);
+extern void drain_beam_particles_task(void);
 extern void fn_ovl_1180(void);
 extern void effect_set_map_color_mod(int);
 extern OvlTaskObj_09176_0948 *effect_task_alloc(void *);
@@ -36,7 +36,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void animated_particle_pool_init(void *, int);
 
-int ovl_09176_0948(void)
+int drain_beam_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;
@@ -75,7 +75,7 @@ int ovl_09176_0948(void)
     t->b18 = 1;
     effect_task_enqueue(t);
     animated_particle_pool_init(p + 0x180000, 512);
-    t = effect_task_alloc((void *)fn_ovl_0b58);
+    t = effect_task_alloc((void *)drain_beam_particles_task);
     t->b18 = 2;
     effect_task_enqueue(t);
     return 0;

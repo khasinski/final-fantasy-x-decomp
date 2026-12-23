@@ -29,7 +29,7 @@ extern float effect_target_get_yaw(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern P8PObj *particle_obj_pool_alloc(void);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B010D8(Flight *);
+extern void shape_projectile_launch_trail(Flight *);
 extern int effect_targets_pick_weighted_hits(s8 *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -122,7 +122,7 @@ s32 ovl_09328_08a0(void)
         s1->index = s2;
         s1->cbHit = 0;
         s1->cbMove = func_01B00ED8;
-        func_01B010D8(s1);
+        shape_projectile_launch_trail(s1);
         s3 += 3;
         s1++;
         if (s4 >= 5) {
@@ -145,7 +145,7 @@ s32 ovl_09328_08a0(void)
         s1->index = id;
         s1->cbMove = 0;
         s1->cbHit = func_01B01040;
-        func_01B010D8(s1);
+        shape_projectile_launch_trail(s1);
         s1++;
         s3 += 2 + func_002EFD78() % 3;
     }

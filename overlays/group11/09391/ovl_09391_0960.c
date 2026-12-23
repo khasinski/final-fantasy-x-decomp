@@ -31,7 +31,7 @@ extern u8 *MsGetTargetRandomList2(int, int *);
 extern void shape_draw_work_reset_packet(void);
 extern void fn_ovl_0bc8(void);
 extern int effect_targets_find_chr_index(int);
-extern void fn_ovl_1290(void);
+extern void drain_beam_flight_task(void);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
 extern OvlTaskObj_09391_0960 *effect_task_alloc(void *);
@@ -66,7 +66,7 @@ int ovl_09391_0960(void)
         work->w51C = 12;
         work->w520 = delay;
         delay += 25;
-        t = effect_task_alloc((void *)fn_ovl_1290);
+        t = effect_task_alloc((void *)drain_beam_flight_task);
         t->w14 = work;
         effect_task_enqueue(t);
     }

@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-void ovl_09227_0648(void *a0)
+void opus_cue_oef2_tex_sound_shapes(void *a0)
 {
     void **p1 = &D_01B012C4;
     void **p2 = &D_01B012C8;

@@ -17,7 +17,7 @@ extern s32 effect_sound_seq_update(void *);
 extern s32 particle_mgr_update(void *, void *);
 extern P8PObj *particle_obj_pool_alloc(void);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B011C0(Flight *);
+extern void shape_projectile_spawn_bounce_debris(Flight *);
 extern s32 effect_target_get_chr_id(s32);
 
 void ovl_09328_0e18(P8Task *s2)
@@ -67,7 +67,7 @@ void ovl_09328_0ed8(Flight *s0)
             }
         }
         s0->cbMove = 0;
-        func_01B011C0(s0);
+        shape_projectile_spawn_bounce_debris(s0);
     }
 }
 
@@ -79,6 +79,6 @@ void ovl_09328_1040(Flight *s1)
         particle_mgr_start(&D_01B06528, s0, 0, 0, 0, particle_apply_damage, 0.12f);
         sceVu0CopyVector(&s0->trans, &s1->target);
         s0->param.chr = effect_target_get_chr_id(s1->index);
-        func_01B011C0(s1);
+        shape_projectile_spawn_bounce_debris(s1);
     }
 }

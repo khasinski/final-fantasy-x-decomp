@@ -3,6 +3,6 @@
 
 /* Shared extern declarations for overlay container 09329. */
 extern unsigned char D_01B07358[];
-extern void func_01B010B8(void *);
+extern void shape_projectile_spawn_bounce_debris(void *);
 
 #endif /* OVL_09329_EXTERNS_H */

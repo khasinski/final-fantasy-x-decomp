@@ -22,5 +22,5 @@ void ovl_09329_0f60(u8 *s1)
 
     particle_mgr_start(D_01B07358, s0, ARG_A2, 0, 0, effect_apply_damage_all, 0.1f);
     sceVu0CopyVector(s0->vecD0, s1 + 0x260);
-    func_01B010B8(s1);
+    shape_projectile_spawn_bounce_debris(s1);
 }

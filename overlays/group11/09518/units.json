@@ -1315,7 +1315,7 @@
     "functions": 1,
     "discovered_code_bytes": 704,
     "syms": {
-      "fn_ovl_0cb0": "0x01B00CB0",
+      "effect_motion_particles_wait_done_task": "0x01B00CB0",
       "effect_target_get_chr_id": "0x01B00EB0",
       "effect_target_get_yaw": "0x01B00FD8",
       "effect_target_get_pos": "0x01B01100",
@@ -1353,7 +1353,7 @@
         "text_start": "0x01B009F0",
         "text_end": "0x01B00CB0",
         "syms": {
-          "fn_ovl_0cb0": "0x01B00CB0",
+          "effect_motion_particles_wait_done_task": "0x01B00CB0",
           "effect_target_get_chr_id": "0x01B00EB0",
           "effect_target_get_yaw": "0x01B00FD8",
           "effect_target_get_pos": "0x01B01100",

@@ -35,7 +35,7 @@ void pppGetRotMatrixZ(void *m, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void func_01B00938(float *p, float scale);
 
-void func_01B00648(void *res);
+void opus_cue_oef2_tex_sound_shapes(void *res);
 
 int func_01B006D8(int eff_id)
 {
@@ -61,7 +61,7 @@ int func_01B006D8(int eff_id)
     sceVu0ScaleVector(&D_01D014D0[4], &D_01D014D0[4], 100.0f);
     sceVu0ScaleVector(&D_01D014D0[8], &D_01D014D0[8], 100.0f);
     D_01D01400 = 0x47;
-    func_01B00648(D_01D15500);
+    opus_cue_oef2_tex_sound_shapes(D_01D15500);
     _pppInitData(&D_01D01550, D_01B00040);
     pppInitEnv(&D_01B013D0, &D_01D01550, D_01B01400, 0x100000);
     g_PppCurrentHeapMgr = &D_01B013D0;

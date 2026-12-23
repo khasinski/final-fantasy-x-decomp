@@ -10,7 +10,7 @@ extern void fn_ovl_b030(void *msg);
 extern void fn_ovl_af28(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
-void ovl_09665_p6_2848(void **arg) {
+void ego_multi_hit_strike_damage_task_05s(void **arg) {
     u8 *ctx = (u8 *)arg[1];
     *(float *)(ctx + 720) += 1.0f / 30.0f;
     switch (*(int *)(ctx + 732)) {

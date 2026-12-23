@@ -26,7 +26,7 @@ extern void effect_set_map_color_mod(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0bb0(P8Task *);
+extern void effect_motion_particles_wait_done_task(P8Task *);
 
 int ovl_09519_0a20(void)
 {
@@ -53,6 +53,6 @@ int ovl_09519_0a20(void)
     effect_screen_fade_gray_start(&fade[1], 30, 220, 0.5f, 1.0f);
     effect_set_map_color_mod(1);
     effect_motion_seq_init(-1, &g_ovl_dat_5098, g_ovl_dat_05d0);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0bb0));
+    effect_task_enqueue(effect_task_alloc(effect_motion_particles_wait_done_task));
     return 0;
 }

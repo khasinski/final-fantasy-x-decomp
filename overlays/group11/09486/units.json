@@ -1617,7 +1617,7 @@
       "D_01B006C0": "0x01B006C0",
       "D_01B006D0": "0x01B006D0",
       "D_01B00824": "0x01B00824",
-      "D_01B00E70": "0x01B00E70",
+      "effect_motion_particles_wait_done_task": "0x01B00E70",
       "effect_apply_damage_all": "0x01B04180",
       "D_01B04958": "0x01B04958",
       "D_01B04980": "0x01B04980",

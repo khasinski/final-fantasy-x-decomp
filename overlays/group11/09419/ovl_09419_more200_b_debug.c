@@ -3,7 +3,7 @@
 
 #include "ovl_vec_helpers.h"
 #include "ovl_resident.h"
-float func_01B03348(float *v)
+float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }

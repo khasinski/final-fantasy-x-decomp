@@ -23,7 +23,7 @@
       "g_ovl_48f0": "0x01B048F0",
       "g_ovl_ptr_5bf0": "0x01B05BF0",
       "g_ovl_ptr_5bf4": "0x01B05BF4",
-      "fn_ovl_0d20": "0x01B00D20",
+      "effect_motion_particles_wait_done_task": "0x01B00D20",
       "effect_target_get_chr_id": "0x01B00F20",
       "effect_target_get_yaw": "0x01B01048",
       "effect_target_get_pos": "0x01B01170",

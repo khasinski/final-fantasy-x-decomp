@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 596,
     "syms": {
-      "fn_ovl_0b28": "0x01B00B28",
+      "effect_env_tri_particles_task": "0x01B00B28",
       "fn_ovl_0bb0": "0x01B00BB0",
       "effect_target_get_chr_id": "0x01B00D98",
       "effect_target_get_yaw": "0x01B00EC0",

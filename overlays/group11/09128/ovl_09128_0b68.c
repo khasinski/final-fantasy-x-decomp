@@ -11,7 +11,7 @@ extern void vu0_env_tri_add_rot(float, float);
 extern void vu0_env_tri_set_pkt_buf(int);
 extern int particle_mgr_update(void *, int);
 
-void ovl_09128_0b68(P8Task *a0)
+void effect_env_tri_particles_task(P8Task *a0)
 {
     vu0_env_tri_add_rot(0.0f, 0.31415927f);
     vu0_env_tri_set_pkt_buf(g_ovl_5060);

@@ -8,7 +8,7 @@ extern void fn_ovl_b128(void *msg);
 extern void fn_ovl_b020(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
-void ovl_09664_p6_29d8(void **arg) {
+void ego_multi_hit_strike_cleanup_task(void **arg) {
     u8 *ctx = (u8 *)arg[1];
     *(float *)(ctx + 720) += 1.0f / 30.0f;
     if (*(int *)(ctx + 732) != 0) {

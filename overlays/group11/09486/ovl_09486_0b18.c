@@ -23,7 +23,7 @@ extern Cfg824 D_01B00824;
 extern u8 effect_apply_damage_all[];
 extern P8Motion D_01B04958;
 extern P8Fade D_01B04980[];
-extern void D_01B00E70(P8Task *);
+extern void effect_motion_particles_wait_done_task(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_targets_get_center_pos(P8Vec *);
@@ -115,6 +115,6 @@ s32 ovl_09486_0b18(void)
     effect_screen_fade_gray_start(&fade[0], 1.0f, 1.5f, 8, 0);
     effect_screen_fade_gray_start(&fade[1], 1.5f, 1.0f, 16, delay + 5);
     effect_set_map_color_mod(1);
-    effect_task_enqueue(effect_task_alloc(D_01B00E70));
+    effect_task_enqueue(effect_task_alloc(effect_motion_particles_wait_done_task));
     return 0;
 }

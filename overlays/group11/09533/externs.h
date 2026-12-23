@@ -3,7 +3,7 @@
 
 /* Shared extern declarations for overlay container 09533. */
 extern unsigned char D_01B00C80;
-extern int func_01B02B00(float *);
+extern int vec3_normalize_len(float *);
 extern void func_01B03150(void *, void *, int);
 extern void func_01B031C8(void *);
 extern int func_01B03360(void *, void *, int, float);

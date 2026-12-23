@@ -17,7 +17,7 @@ extern u8 g_tbl_4c0[];
 extern P8Fade g_fade_4fe0[];
 extern void fn_ovl_0bf0(struct ScriptWork *, int);
 extern void fn_ovl_0c68(struct ScriptWork *, int);
-extern void fn_ovl_0b68(P8Task *);
+extern void effect_env_tri_particles_task(P8Task *);
 extern void effect_apply_damage_all(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
@@ -73,6 +73,6 @@ int ovl_09128_0930(void)
     effect_screen_fade_gray_start(g_fade_4fe0, 8, 0, 1.0f, 0.5f);
     effect_screen_fade_gray_start(&g_fade_4fe0[1], 0x10, 0x28, 0.5f, 1.0f);
     effect_set_map_color_mod(1);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0b68));
+    effect_task_enqueue(effect_task_alloc(effect_env_tri_particles_task));
     return 0;
 }

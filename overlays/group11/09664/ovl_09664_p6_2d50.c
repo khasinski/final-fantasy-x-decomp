@@ -50,7 +50,7 @@ static __inline__ void call_7ab0(void *a, void *b, float c, float d) {
     EgoBgVal_start_fade_with_threshold(&m);
 }
 
-void ovl_09664_p6_2d50(void **arg) {
+void ego_multi_hit_director_task(void **arg) {
     Ovl9664Ctx *ctx = (Ovl9664Ctx *)arg[1];
     Ovl9664B10 *b10 = (Ovl9664B10 *)g_ovl_dat_b10;
     u8 *a50 = g_ovl_dat_a50;
