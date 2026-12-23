@@ -1743,9 +1743,8 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                 int k;
                                 res->statusFlags = bit;
                                 did++;
-                                /* DEBT(CAST): address the timers from the hit base to avoid reloading the array pointer. */
                                 for (k = 0; k < 13; k++) {
-                                    ((u8 *)res)[offsetof(BtlDamageEntry, statusTurns) + k] = 0;
+                                    *(res->statusTurns + k) = 0;
                                 }
                                 res->statusFlags2 &= 0x813F;
                                 if (MsGetRamChrMonster(target->id) != 0 || D_003172F0.underwater != 0) {
