@@ -149,61 +149,61 @@ void MsBattleInit(void)
     MsMemCheckInit();
 
     GetCD()->f10(0xD);
-    D_003172F0.h102 = GetCD()->f14(0);
+    D_003172F0.btlSceneTableSize = GetCD()->f14(0);
     Sg_MemSetAlign(0x40);
-    D_003172F0.pF4 = user_malloc(D_003172F0.h102, 5, g_MsBtlSceneMemLabel, -1);
-    MsMemCheckRegist(D_003172F0.pF4, D_003172F0.h102);
-    GetCD()->readFile(0, D_003172F0.pF4, 0, 0);
+    D_003172F0.btlSceneTable = user_malloc(D_003172F0.btlSceneTableSize, 5, g_MsBtlSceneMemLabel, -1);
+    MsMemCheckRegist(D_003172F0.btlSceneTable, D_003172F0.btlSceneTableSize);
+    GetCD()->readFile(0, D_003172F0.btlSceneTable, 0, 0);
     GetCD()->f8(0);
 
-    D_003172F0.hA4 = GetCD()->f14(0xB);
+    D_003172F0.ctbBaseTableSize = GetCD()->f14(0xB);
     Sg_MemSetAlign(0x40);
-    D_003172F0.ctbBaseTable = user_malloc(D_003172F0.hA4, 5, g_MsCtbBaseMemLabel, -1);
-    MsMemCheckRegist(D_003172F0.ctbBaseTable, D_003172F0.hA4);
+    D_003172F0.ctbBaseTable = user_malloc(D_003172F0.ctbBaseTableSize, 5, g_MsCtbBaseMemLabel, -1);
+    MsMemCheckRegist(D_003172F0.ctbBaseTable, D_003172F0.ctbBaseTableSize);
     GetCD()->readFile(0xB, D_003172F0.ctbBaseTable, 0, 0);
     GetCD()->f8(0);
 
-    D_003172F0.hA2 = GetCD()->f14(0xE);
+    D_003172F0.aeonMinimumTableSize = GetCD()->f14(0xE);
     Sg_MemSetAlign(0x40);
-    D_003172F0.aeonMinimumTable = user_malloc(D_003172F0.hA2, 5, g_MsSumAssMemLabel, -1);
-    MsMemCheckRegist(D_003172F0.aeonMinimumTable, D_003172F0.hA2);
+    D_003172F0.aeonMinimumTable = user_malloc(D_003172F0.aeonMinimumTableSize, 5, g_MsSumAssMemLabel, -1);
+    MsMemCheckRegist(D_003172F0.aeonMinimumTable, D_003172F0.aeonMinimumTableSize);
     GetCD()->readFile(0xE, D_003172F0.aeonMinimumTable, 0, 0);
     GetCD()->f8(0);
 
-    D_003172F0.hA6 = GetCD()->f14(0x1C);
+    D_003172F0.effectFilesSize = GetCD()->f14(0x1C);
     Sg_MemSetAlign(0x40);
-    D_003172F0.effectFiles = user_malloc(D_003172F0.hA6, 5, g_MsMagicListMemLabel, -1);
-    MsMemCheckRegist(D_003172F0.effectFiles, D_003172F0.hA6);
+    D_003172F0.effectFiles = user_malloc(D_003172F0.effectFilesSize, 5, g_MsMagicListMemLabel, -1);
+    MsMemCheckRegist(D_003172F0.effectFiles, D_003172F0.effectFilesSize);
     GetCD()->readFile(0x1C, D_003172F0.effectFiles, 0, 0);
     GetCD()->f8(0);
 
-    D_003172F0.hA8 = GetCD()->f14(0x1D);
+    D_003172F0.statusTableSize = GetCD()->f14(0x1D);
     Sg_MemSetAlign(0x40);
-    D_003172F0.statusTable = user_malloc(D_003172F0.hA8, 5, g_MsStNumberMemLabel, -1);
-    MsMemCheckRegist(D_003172F0.statusTable, D_003172F0.hA8);
+    D_003172F0.statusTable = user_malloc(D_003172F0.statusTableSize, 5, g_MsStNumberMemLabel, -1);
+    MsMemCheckRegist(D_003172F0.statusTable, D_003172F0.statusTableSize);
     GetCD()->readFile(0x1D, D_003172F0.statusTable, 0, 0);
     GetCD()->f8(0);
 
-    D_003172F0.hAA = GetCD()->f14(0x1E);
+    D_003172F0.motionBinSize = GetCD()->f14(0x1E);
     Sg_MemSetAlign(0x40);
-    D_003172F0.motionBin = user_malloc(D_003172F0.hAA, 5, g_MsMotBinMemLabel, -1);
-    MsMemCheckRegist(D_003172F0.motionBin, D_003172F0.hAA);
+    D_003172F0.motionBin = user_malloc(D_003172F0.motionBinSize, 5, g_MsMotBinMemLabel, -1);
+    MsMemCheckRegist(D_003172F0.motionBin, D_003172F0.motionBinSize);
     GetCD()->readFile(0x1E, D_003172F0.motionBin, 0, 0);
     GetCD()->f8(0);
 
     GetCD()->f10(0x2F);
-    D_003172F0.hB0 = GetCD()->f14(5);
+    D_003172F0.kaizouTableSize = GetCD()->f14(5);
     Sg_MemSetAlign(0x40);
-    D_003172F0.p94 = user_malloc(D_003172F0.hB0, 5, g_MsKaizouMemLabel, -1);
-    MsMemCheckRegist(D_003172F0.p94, D_003172F0.hB0);
-    GetCD()->readFile(5, D_003172F0.p94, 0, 0);
+    D_003172F0.kaizouTable = user_malloc(D_003172F0.kaizouTableSize, 5, g_MsKaizouMemLabel, -1);
+    MsMemCheckRegist(D_003172F0.kaizouTable, D_003172F0.kaizouTableSize);
+    GetCD()->readFile(5, D_003172F0.kaizouTable, 0, 0);
     GetCD()->f8(0);
 
-    D_003172F0.hAE = GetCD()->f14(6);
+    D_003172F0.summonGrowTableSize = GetCD()->f14(6);
     Sg_MemSetAlign(0x40);
-    D_003172F0.p90 = user_malloc(D_003172F0.hAE, 5, g_MsSumGrowMemLabel, -1);
-    MsMemCheckRegist(D_003172F0.p90, D_003172F0.hAE);
-    GetCD()->readFile(6, D_003172F0.p90, 0, 0);
+    D_003172F0.summonGrowTable = user_malloc(D_003172F0.summonGrowTableSize, 5, g_MsSumGrowMemLabel, -1);
+    MsMemCheckRegist(D_003172F0.summonGrowTable, D_003172F0.summonGrowTableSize);
+    GetCD()->readFile(6, D_003172F0.summonGrowTable, 0, 0);
     GetCD()->f8(0);
 
     while (Kernel_LoadTables(i) != 0) {
@@ -250,7 +250,7 @@ void MsBattleInit(void)
     if (g_MsDebugBattleLabel != 0) {
         MsBattleLabelExe(g_MsDebugBattleLabel, 0, 0);
         if (FFXIsDebug() != 0) {
-            func_204B058(D_003172F0.h1986, D_003172F0.f1988, D_003172F0.f1989, (u32)g_MsDebugBattleLabel >> 16, g_MsDebugBattleLabel & 0xFFFF);
+            func_204B058(D_003172F0.fieldIndex, D_003172F0.groupIndex, D_003172F0.memberIndex, (u32)g_MsDebugBattleLabel >> 16, g_MsDebugBattleLabel & 0xFFFF);
         }
         D_003172F0.encountRequest = D_003172F0.f25;
     } else {
@@ -272,12 +272,12 @@ void MsEffectInit(void) {
 void ResetEncountExe(int a) {
     if (a != 0) {
         D_003172F0.startedByScript = 0;
-        D_003172F0.f105 = 0;
+        D_003172F0.encountKind = 0;
     }
     D_003172F0.encounterRemainder = 0;
     D_003172F0.encounterDistance = 0;
-    D_003172F0.f110 = 1.0f;
-    D_003172F0.f114 = 1.0f;
+    D_003172F0.noEncountChance = 1.0f;
+    D_003172F0.noEncountChanceScale = 1.0f;
 }
 
 s8 MsBattleWater(void) {
@@ -337,8 +337,8 @@ BattleEncounterMember *MsFldGetScene(u32 a, int *out_fld, int *out_i, int *out_j
 }
 
 void MsBattleInitAtEvent(int a) {
-    D_003172F0.f118 = 0;
-    D_003172F0.f11C = 3.0f;
+    D_003172F0.walkAbilityTime = 0;
+    D_003172F0.walkAbilityInterval = 3.0f;
     MsEventEffectInit();
     ResetEncountExe(1);
     Enc_ResetWeights(a, 0);
@@ -375,7 +375,7 @@ void MsBattleAllFree(void)
     MsFieldItemFree();
     MsWeaponNameFree();
     MsMemCheckFree();
-    user_free(D_003172F0.pF4, 5);
+    user_free(D_003172F0.btlSceneTable, 5);
     user_free(D_003172F0.commandTable, 5);
     user_free(D_003172F0.monsterCommand1Table, 5);
     user_free(D_003172F0.monsterCommand2Table, 5);
@@ -387,8 +387,8 @@ void MsBattleAllFree(void)
     user_free(D_003172F0.effectFiles, 5);
     user_free(D_003172F0.statusTable, 5);
     user_free(D_003172F0.motionBin, 5);
-    user_free(D_003172F0.p94, 5);
-    user_free(D_003172F0.p90, 5);
+    user_free(D_003172F0.kaizouTable, 5);
+    user_free(D_003172F0.summonGrowTable, 5);
 }
 
 void MsBattleFree(void) {
@@ -487,7 +487,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     }
     {
         BattleEncounterGroup *e = MsBtlListGroup(field, enc);
-        D_003172F0.f1984 = e->idLow + (e->idHigh << 8);
+        D_003172F0.battleMapNo = e->idLow + (e->idHigh << 8);
     }
     if (flag != 0) {
         buf = D_003172F0.sceneBanks[0].handle;
@@ -517,25 +517,25 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     ResetEncountExe(0);
     MsMessageCueInit();
     MsEffectCameraClearHandles();
-    MsCameraPriorityMask(D_003172F0.f54);
+    MsCameraPriorityMask(D_003172F0.cameraPriorityMask);
     MsInitMimic();
     MsComBufInit();
     MsStoneInit();
 
     D_003172F0.turnActor = -1;
     D_003172F0.dyingChr = -1;
-    D_003172F0.f210F = 0xFF;
+    D_003172F0.latestActor = 0xFF;
     D_003172F0.commandActor = 0xFF;
-    D_003172F0.f2111 = 0xFF;
+    D_003172F0.effectActor = 0xFF;
     D_003172F0.turnEndActor = -1;
-    D_003172F0.f1988 = enc;
-    D_003172F0.f1989 = grp;
-    D_003172F0.f1C = file;
+    D_003172F0.groupIndex = enc;
+    D_003172F0.memberIndex = grp;
+    D_003172F0.battleSceneFile = file;
     D_003172F0.mainPhaseStarted = 0;
     D_003172F0.pendingUseItem = 0;
     D_003172F0.effectMemory = 0;
     D_003172F0.effectMemorySize = 0;
-    D_003172F0.f1753 = 0;
+    D_003172F0.commandEndPending = 0;
     D_003172F0.pendingOverdriveUnlocks = 0;
     D_003172F0.startReady = 0;
     D_003172F0.f2109 = flag;
@@ -547,35 +547,35 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     D_003172F0.ending.bytes.result = 0;
     D_003172F0.cameraState = 0;
     D_003172F0.battleType = 0;
-    D_003172F0.f212B = 0;
+    D_003172F0.defenseState = 0;
     D_003172F0.chrScriptsReady = 0;
     D_003172F0.commandQueue.inputCount = 0;
     D_003172F0.commandQueue.count = 0;
-    D_003172F0.h1986 = field;
+    D_003172F0.fieldIndex = field;
     D_003172F0.specialKind = 0;
-    D_003172F0.f17 = 0;
+    D_003172F0.specialCameraPaused = 0;
     D_003172F0.centerScale = 0.5f;
-    D_003172F0.f200C = 0xFF;
+    D_003172F0.parsedCommandId = 0xFF;
     D_003172F0.pendingSystemMessage = -1;
     D_003172F0.debugFrameCounter = -1;
-    D_003172F0.f2119 = -1;
-    D_003172F0.f210D = 1;
+    D_003172F0.exchangedForSummonId = -1;
+    D_003172F0.useDeathPosition = 1;
     D_003172F0.menuSkipOn = 1;
-    D_003172F0.f18 = 0;
+    D_003172F0.specialCameraPauseSaved = 0;
     D_003172F0.selectedFormation = 0;
     D_003172F0.f151C = 0;
     D_003172F0.f151D = 0;
-    D_003172F0.f1FF8 = 0;
-    D_003172F0.f1FFC = 0;
+    D_003172F0.requestedTargets = 0;
+    D_003172F0.facedTargets = 0;
     D_003172F0.scriptTargets = 0;
-    D_003172F0.f2004 = 0;
+    D_003172F0.touchIgnoredChrs = 0;
     D_003172F0.effectTitle = 0;
     D_003172F0.voiceStreamId = 0;
-    D_003172F0.f2028 = 0;
+    D_003172F0.nextEffectCount = 0;
     D_003172F0.framesSinceAction = 0;
     D_003172F0.retargetDuringCommand = 0;
-    D_003172F0.f2E = 0;
-    D_003172F0.f49 = 0;
+    D_003172F0.cameraRequestsOff = 0;
+    D_003172F0.readDelay = 0;
     D_003172F0.sep3dOff = 0;
     D_003172F0.placeChrsOnRead = 0;
     D_003172F0.hasPreviewCommand = 0;
@@ -587,12 +587,12 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     D_003172F0.animaChainOff = 0;
     D_003172F0.effects.bytes.actorId = 0;
     D_003172F0.effects.bytes.effectId = 0;
-    D_003172F0.effects.bytes.f213F = 0;
+    D_003172F0.effects.bytes.cursorActive = 0;
     D_003172F0.counterOn = 1;
     D_003172F0.chrMotionOutStarted = 0;
     D_003172F0.noSummonReturn = 0;
     D_003172F0.forceActionEndCamera = 0;
-    D_003172F0.f2144 = 0;
+    D_003172F0.waitPartyDying = 0;
     D_003172F0.doublecastActions = 0;
     D_003172F0.pendingCameraRequest = 0;
     D_003172F0.limitCommand = 0;
@@ -601,35 +601,35 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     } else {
         D_003172F0.gameOverEffect = 0x29E;
     }
-    D_003172F0.f201C = -1;
+    D_003172F0.readEffectId = -1;
     D_003172F0.summonCameraOn = 1;
     D_003172F0.pauseCount = 0;
-    D_003172F0.f211A = 0;
+    D_003172F0.hitMotionActive = 0;
     D_003172F0.defeatedMonsters = 0;
     D_003172F0.phaseDelay = 0;
     D_003172F0.endDelay = 0;
     D_003172F0.gameOverPhase = 0;
     D_003172F0.ending.bytes.result = 0;
     D_003172F0.ending.bytes.checkPartyPosition = 0;
-    D_003172F0.f2107 = 0;
-    D_003172F0.f20 = 0;
+    D_003172F0.effectCameraOn = 0;
+    D_003172F0.effectCameraKey = 0;
     D_003172F0.ending.bytes.fanfare = 0;
-    D_003172F0.f2010 = 0;
-    D_003172F0.w2014 = 0;
+    D_003172F0.lastChrSound = 0;
+    D_003172F0.lastRegSound = 0;
     D_003172F0.lastMagic2 = 0;
     D_003172F0.ending.bytes.waitForEffects = 0;
     D_003172F0.ending.bytes.gameOver = 0;
     D_003172F0.cursorType = 0;
     D_003172F0.f212D = 0;
     D_003172F0.f58 = 0;
-    D_003172F0.f59 = 0;
+    D_003172F0.weaponReadIndex = 0;
     D_003172F0.f5B = 0;
     D_003172F0.ending.bytes.partyMoving = 0;
-    D_003172F0.f2101 = 0;
-    D_003172F0.f2102 = 0;
+    D_003172F0.titleWindowFrames = 0;
+    D_003172F0.titleWindowDuration = 0;
     D_003172F0.f2103 = 0;
     D_003172F0.f2104 = 0;
-    D_003172F0.f2105 = 0;
+    D_003172F0.numberCount = 0;
     D_003172F0.ending.bytes.f2127 = 0;
     D_003172F0.reflected = 0;
     D_003172F0.cameraVisibleChanged = 0;
@@ -660,11 +660,11 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         MsSetItemWindow();
         TOInitBtlWindow();
         MsEtEffectSet();
-        eff = MsBtlEncountEffect(D_003172F0.f105, &eff_arg);
+        eff = MsBtlEncountEffect(D_003172F0.encountKind, &eff_arg);
         if (eff >= 0) {
             MsEtEffectEncount(eff, eff_arg);
         }
-        AtelEventSetUpForBattle(D_003172F0.f1984);
+        AtelEventSetUpForBattle(D_003172F0.battleMapNo);
         D_003172F0.battlePhase = 4;
     }
     MsBtlReadManage();
@@ -722,7 +722,7 @@ int MsBtlEncountEffect(int a, int *out) {
 }
 
 int MsBattleStartReady(void) {
-    switch (D_003172F0.f105) {
+    switch (D_003172F0.encountKind) {
     case 1:
     case 2:
     case 3:
@@ -785,8 +785,8 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
         if (step > (rate >> 1)) {
             step -= (rate >> 1);
             step = (step << 8) / (rate * 4);
-            D_003172F0.f110 *= (float)(256 - step);
-            D_003172F0.f114 *= 256.0f;
+            D_003172F0.noEncountChance *= (float)(256 - step);
+            D_003172F0.noEncountChanceScale *= 256.0f;
             if ((brnd(0) & 0xFF) < step) {
                 int r = brnd(1) % p->totalWeight;
                 int sum = 0;
@@ -801,9 +801,9 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
                         } else {
                             D_003172F0.encountRequest = 1;
                         }
-                        D_003172F0.h1986 = fld;
-                        D_003172F0.f1988 = enc;
-                        D_003172F0.f1989 = i;
+                        D_003172F0.fieldIndex = fld;
+                        D_003172F0.groupIndex = enc;
+                        D_003172F0.memberIndex = i;
                         ResetEncountExe(1);
                         return -1;
                     }
@@ -818,9 +818,9 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
 void MsWalkAbilityProcess(float dt) {
     int i;
     PartySlot *s;
-    D_003172F0.f118 = D_003172F0.f118 + dt;
-    if (D_003172F0.f11C < D_003172F0.f118) {
-        D_003172F0.f118 = 0;
+    D_003172F0.walkAbilityTime = D_003172F0.walkAbilityTime + dt;
+    if (D_003172F0.walkAbilityInterval < D_003172F0.walkAbilityTime) {
+        D_003172F0.walkAbilityTime = 0;
         for (i = 0; i < 18; i++) {
             if (MsGetSavePlyJoin(i) != 0) {
                 s = MsGetSavePlayerPtr(i);
@@ -842,11 +842,11 @@ int MsBattleLabelExe(int a, int b, int c) {
 
     if (MsBattleGetStatus() == 0 && MsFldGetScene(a, &h, &b1, &b2) != 0) {
         D_003172F0.encountRequest = 2;
-        D_003172F0.h1986 = h;
-        D_003172F0.f1988 = b1;
-        D_003172F0.f1989 = b2;
+        D_003172F0.fieldIndex = h;
+        D_003172F0.groupIndex = b1;
+        D_003172F0.memberIndex = b2;
         D_003172F0.startedByScript = b;
-        D_003172F0.f105 = c;
+        D_003172F0.encountKind = c;
     }
     return -1;
 }
@@ -906,7 +906,7 @@ int MsBattleChrStart(void) {
 
 int MsBattleGetNum(void) {
     if (MsBattleGetStatus() != 0) {
-        return (D_003172F0.pF8[D_003172F0.h1986].id << 16) | D_003172F0.currentMember->sceneId;
+        return (D_003172F0.fields[D_003172F0.fieldIndex].id << 16) | D_003172F0.currentMember->sceneId;
     }
     return 0;
 }
@@ -951,7 +951,7 @@ void MsBtlBridgeEvent2Btl(void)
                     if (pc < 0x1C) {
                         BtlChr *c = MsGetChr(pc);
                         int cid = c->modelId;
-                        if (c->f10 != 0 && c->chr == 0 && cid == char_id) {
+                        if (c->inUse != 0 && c->chr == 0 && cid == char_id) {
                             chr_idx = pc;
                             found = c;
                         }
@@ -963,7 +963,7 @@ void MsBtlBridgeEvent2Btl(void)
                 for (j = 0; j < 0x1F; j++) {
                     BtlChr *c = MsGetChr(j);
                     int cid = c->modelId;
-                    if (c->f10 != 0 && c->chr == 0 && cid == char_id) {
+                    if (c->inUse != 0 && c->chr == 0 && cid == char_id) {
                         chr_idx = j;
                         found = c;
                         break;
@@ -982,7 +982,7 @@ void MsBtlBridgeEvent2Btl(void)
                         int st = AtelGetEventElemPosFromID(i, w);
                         if (wp->chr == 0) {
                             volatile BtlChr *target = wp; /* DEBT(FAKE): forces reloads of the target */
-                            target->fD = st;
+                            target->bindElement = st;
                             ok = 1;
                             target->chr = attachment.character;
                             target->modelId = wid;
@@ -1022,7 +1022,7 @@ void MsBtlBridgeBtl2Event(void) {
         register BtlChr *c __asm__("$3") = MsGetChr(i); /* DEBT(REG): move the returned battle record to v1 before loading its model. */
         __asm__("" : "+r"(c)); /* DEBT(ORDER): finish the record move before reading the model pointer. */
         handle = c->chr;
-        if (handle != 0 && c->f12 == 0) {
+        if (handle != 0 && c->isSpecialWeapon == 0) {
             Ch_SetThickness(handle, -1.0f);
             Ch_TextureSetAnimTimer(handle, 1);
             Ch_ClutEnable(handle, 0);
@@ -1085,7 +1085,7 @@ void MsBtlBridgeBtl2Event(void) {
                 if (keep != 0) {
                     char_id = 0;
                     for (j = 0; j < 3; j++) {
-                        if (D_003172F0.activeParty[j] == c->f0C) {
+                        if (D_003172F0.activeParty[j] == c->id) {
                             char_id = 1;
                             break;
                         }
@@ -1106,7 +1106,7 @@ void MsBtlBridgeBtl2Event(void) {
                         BtlChr *w = MsGetWeapon(chr_idx, k);
                         ActorAttachment attachment;
                         int wid = w->modelId;
-                        int pos = w->fD;
+                        int pos = w->bindElement;
                         attachment.character = w->chr;
                         if (attachment.character != 0 && wid != 0) {
                             AtelSetEventElemHandleFromID(i, k, attachment.value);
@@ -1288,38 +1288,38 @@ int Kernel_LoadTables(int which) {
 
     switch (which) {
     case 0:
-        D_003172F0.h98 = MsGetFileSize(13, 7, 2);
+        D_003172F0.commandTableSize = MsGetFileSize(13, 7, 2);
         if (D_003172F0.commandTable == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.commandTable = user_malloc(D_003172F0.h98, 5, g_MsCommandMemLabel, -1);
-            MsMemCheckRegist(D_003172F0.commandTable, D_003172F0.h98);
+            D_003172F0.commandTable = user_malloc(D_003172F0.commandTableSize, 5, g_MsCommandMemLabel, -1);
+            MsMemCheckRegist(D_003172F0.commandTable, D_003172F0.commandTableSize);
         }
         GetCD()->readFile(2, D_003172F0.commandTable, 0, 0);
         break;
     case 1:
-        D_003172F0.h9A = MsGetFileSize(13, 7, 8);
+        D_003172F0.playerTableSize = MsGetFileSize(13, 7, 8);
         if (D_003172F0.playerTable == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.playerTable = user_malloc(D_003172F0.h9A, 5, g_MsPlyRomMemLabel, -1);
-            MsMemCheckRegist(D_003172F0.playerTable, D_003172F0.h9A);
+            D_003172F0.playerTable = user_malloc(D_003172F0.playerTableSize, 5, g_MsPlyRomMemLabel, -1);
+            MsMemCheckRegist(D_003172F0.playerTable, D_003172F0.playerTableSize);
         }
         GetCD()->readFile(8, D_003172F0.playerTable, 0, 0);
         break;
     case 2:
-        D_003172F0.hA0 = MsGetFileSize(13, 7, 9);
+        D_003172F0.autoAbilityTableSize = MsGetFileSize(13, 7, 9);
         if (D_003172F0.autoAbilityTable == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.autoAbilityTable = user_malloc(D_003172F0.hA0, 5, g_MsAutoAbilityMemLabel, -1);
-            MsMemCheckRegist(D_003172F0.autoAbilityTable, D_003172F0.hA0);
+            D_003172F0.autoAbilityTable = user_malloc(D_003172F0.autoAbilityTableSize, 5, g_MsAutoAbilityMemLabel, -1);
+            MsMemCheckRegist(D_003172F0.autoAbilityTable, D_003172F0.autoAbilityTableSize);
         }
         GetCD()->readFile(9, D_003172F0.autoAbilityTable, 0, 0);
         break;
     case 3:
-        D_003172F0.h9E = MsGetFileSize(13, 7, 13);
+        D_003172F0.itemTableSize = MsGetFileSize(13, 7, 13);
         if (D_003172F0.itemTable == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.itemTable = user_malloc(D_003172F0.h9E, 5, g_MsItemMemLabel, -1);
-            MsMemCheckRegist(D_003172F0.itemTable, D_003172F0.h9E);
+            D_003172F0.itemTable = user_malloc(D_003172F0.itemTableSize, 5, g_MsItemMemLabel, -1);
+            MsMemCheckRegist(D_003172F0.itemTable, D_003172F0.itemTableSize);
         }
         GetCD()->readFile(13, D_003172F0.itemTable, 0, 0);
         break;

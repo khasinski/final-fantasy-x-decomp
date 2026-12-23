@@ -10,15 +10,7 @@ int MsVoiceStatus(void);
 extern u8 *g_BtlEndCaptionText;
 extern u8 g_TkMenuSummonCmdKinds[];
 
-/* 24-byte layout record copied by MenuStatus_OffsetRect (2-byte aligned: copied with ldl/ldr). DEBT(NAME): guessed */
-typedef struct U3Box {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-    u8 pad08[0x10];
-} U3Box;
-extern U3Box g_TkMn2LimitPageSummonGaugePlate;
+extern FlagRec g_TkMn2LimitPageSummonGaugePlate;
 void BtlEnd_BuildList(void);
 
 void TOMkpWindowPlain(int x, int y, int w, int h);
@@ -129,7 +121,7 @@ typedef struct BtlGilInputBox {
 extern BtlGilInputBox g_TOBtlGilInputBox;
 extern char g_TOBtlGilInputFmt[];
 
-void MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
+int MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
 void TkMn2MainStatusPlayerStatus(int a, int b, int c, int d);
 s16 TkMn2GetStatusBG(void);
 void TkMn2DrawStatusBG(int a, int b);
@@ -181,8 +173,6 @@ void MenuSummon_DrawList(int v, int a, int b);
 
 extern char g_TOMacroCmdValueFmt[];
 extern char g_TONumberFmtBuf[];
-/* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_MenuStatus_DrawPage_INT EE_PROTO(int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *, int), MenuStatus_DrawPage)
 
 /* Menu entry points with no other declaration (to_214650.c, to_21F9A8.c, to_212EA8.c, to_21D048.c, tk_224930.c). */
 void TOBtlInit(void);

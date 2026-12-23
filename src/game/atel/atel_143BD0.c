@@ -344,24 +344,24 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
         }
     }
     AtelSetActorSpeed(id, 1.0f);
-    a->flags34.bits.b1 = 1;
-    a->flags34.bits.b2 = 1;
-    a->flags34.bits.b3 = 1;
-    a->flags34.bits.b4 = 0;
-    a->flags34.bits.b5 = 0;
-    a->flags34.bits.b6 = 0;
-    a->flags34.bits.b7 = 0;
-    a->flags34.bits.b8 = 0;
-    a->flags34.bits.b0 = 0;
-    a->flags34.bits.b9 = 0;
-    a->flags34.bits.b19 = 0;
-    a->flags34.bits.b10_12 = 1;
-    a->flags34.bits.b13_14 = 0;
-    a->flags34.bits.b15 = 0;
-    a->flags34.bits.b16 = 0;
-    a->flags34.bits.b17_18 = 3;
-    a->flags34.bits.b20 = 0;
-    a->flags34.bits.b21 = 0;
+    a->flags34.b.enabled = 1;
+    a->flags34.b.battleResumed = 1;
+    a->flags34.b.acceptsSignals = 1;
+    a->flags34.b.initDone = 0;
+    a->flags34.b.userControlled = 0;
+    a->flags34.b.touching = 0;
+    a->flags34.b.triggerEnabled = 0;
+    a->flags34.b.insideBox = 0;
+    a->flags34.b.b0 = 0;
+    a->flags34.b.ucEnabled = 0;
+    a->flags34.b.ucCtrlCharEnabled = 0;
+    a->flags34.b.execState = 1;
+    a->flags34.b.triggerMode = 0;
+    a->flags34.b.b15 = 0;
+    a->flags34.b.triggerDirty = 0;
+    a->flags34.b.crossingSide = 3;
+    a->flags34.b.cameraAttached = 0;
+    a->flags34.b.b21 = 0;
     a->flags38.bits.b0 = 0;
     a->flags38.bits.b1 = 0;
     a->flags38.bits.b2 = 0;
@@ -384,16 +384,16 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     a->activeSignal = 0;
     a->guideMapFlagsOverride = 0;
     if (D_0058E3D8->controllerId < 2) {
-        a->flags34.bits.b22 = 0;
+        a->flags34.b.runInBattle = 0;
     } else {
-        a->flags34.bits.b22 = 1;
+        a->flags34.b.runInBattle = 1;
     }
-    a->flags34.bits.activeCycles = 0;
-    a->flags34.bits.queuedCycles = 0;
-    a->flags34.bits.b27 = 1;
-    a->flags34.bits.propagateCycle = 0;
-    a->flags34.bits.b29_30 = 0;
-    a->flags34.bits.b31 = 0;
+    a->flags34.b.activeCycles = 0;
+    a->flags34.b.queuedCycles = 0;
+    a->flags34.b.minimapVisible = 1;
+    a->flags34.b.propagateCycle = 0;
+    a->flags34.b.savedMotionGroups = 0;
+    a->flags34.b.runInBattleEnd = 0;
     a->config.bytes.soundId = 0xF;
     a->boundPcId = ATEL_PC_NONE;
     a->frameScale = 1.0f;
@@ -408,7 +408,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     pos = AtelGetPosWorkAdrs(a);
     switch (type) {
     case 4:
-        a->flags34.bits.b7 = 1;
+        a->flags34.b.triggerEnabled = 1;
         break;
     case 1:
         for (i = 0; i < 2; i++) {
@@ -420,7 +420,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
             a->attachments.clipFlags[i].rest = 0;
         }
         a->attachmentMask = 0;
-        a->flags34.bits.b7 = 1;
+        a->flags34.b.triggerEnabled = 1;
         for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
             a->particles[i].position.x = 0;
             a->particles[i].position.y = 0;
@@ -844,7 +844,7 @@ void AtelUcOff(void)
             ActorState *pos = AtelGetPosWorkAdrs(a);
             if (a->bindingType == type) {
                 if (a->flags34.w & 0x20) {
-                    a->flags34.b.b5 = 0;
+                    a->flags34.b.userControlled = 0;
                     pos->speed = 0.0f;
                     if (a->character) {
                         Ch_SetSp(a->character, 0.0f);
@@ -874,7 +874,7 @@ void AtelUcOn(void)
                     ok = (a->flags34.u >> 9) & 1;
                 }
                 if (a->bindingType == ATEL_BIND_CHARACTER && a->boundPcId != ATEL_PC_NONE && ok) {
-                    a->flags34.b.b5 = 1;
+                    a->flags34.b.userControlled = 1;
                     if (a->id == D_0058E3D8->controlledActorId && a->character) {
                         Sg_SetPlayer(a->character);
                         set = 1;
@@ -910,21 +910,21 @@ void Atel_UcRestore(void)
 int AtelSetActorUcEnable(Actor *a, int on)
 {
     if (on) {
-        a->flags34.bits.b9 = 1;
+        a->flags34.b.ucEnabled = 1;
     } else {
-        a->flags34.bits.b9 = 0;
+        a->flags34.b.ucEnabled = 0;
     }
-    return a->flags34.bits.b9;
+    return a->flags34.b.ucEnabled;
 }
 
 int AtelSetActorUcEnableCtrlChar(Actor *a, int on)
 {
     if (on) {
-        a->flags34.bits.b19 = 1;
+        a->flags34.b.ucCtrlCharEnabled = 1;
     } else {
-        a->flags34.bits.b19 = 0;
+        a->flags34.b.ucCtrlCharEnabled = 0;
     }
-    return a->flags34.bits.b19;
+    return a->flags34.b.ucCtrlCharEnabled;
 }
 
 int AtelGetNowCtrlTopId(void)

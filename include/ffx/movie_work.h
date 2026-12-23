@@ -20,8 +20,8 @@ typedef struct V1Record1753 {
     float scale;
 } V1Record1753;
 
-struct Sys597F00;
-struct S58FE54;
+struct YiRenderWork;
+struct MovieStrWork;
 
 /* The movie code passes a second argument that the function does not have. */
 #define SET_DISP_MODE(mode) EE_PROTO(void (*)(int, int), Sg_SetDispMode)(mode EE_ONLY(, 0))
@@ -36,18 +36,7 @@ void MovieDebug_PrintStub(s32 x, s32 y, char *str); /* debug text print, stubbed
 /* c_1402F8 */
 float AtelGetPolarMoveSpeedScale(void);
 void Math_PolarToVector(float *out, float a, float b, float c);
-/* DEBT(NAME): record written by the script opcode handler Script_OpReqSw */
-typedef struct OpRes1406 {
-    u8 pad0[0x1F];
-    u8 valid;
-    u8 pad20[0xC];
-    s16 v[3];
-} OpRes1406;
-
 /* c_173EA0 */
-extern Blk64 g_YiRenderMatrices[5]; /* DEBT(TYPE): five matrices, handed to sceVu0CopyMatrix / sceVu0MulMatrix */
-extern Blk64 g_YiCameraMatrix, g_YiCameraRotMatrix, g_YiCameraMatrixAlt, g_YiCameraMulMatrix; /* DEBT(CAST): g_YiRenderMatrices[1..4] as separate symbols, see yiSetCameraMatrix */
-extern float g_YiBattleCenter[4];
 extern char g_YiFieldParticleBinPathFmt[]; /* "host0:/ffx/proj/map/f_particle/m%03d.bin" */
 extern char g_YiFieldParticlePdtPathFmt[]; /* "host0:/ffx/proj/map/f_particle/m%03d.pdt" */
 extern char g_YiBattleFieldParticleBinPathFmt[]; /* "host0:/ffx/proj/map/f_particle/b%03d.bin" */
@@ -63,8 +52,8 @@ void yiRotMatrixSeq(Blk64 *m, float *v, int id);
 
 /* c_172DA0 */
 void yiRenderEnable(int v);
-void yiRender_init(struct Sys597F00 *s, int a, int b, int c);
-void yiRender_reset(struct Sys597F00 *s);
+void yiRender_init(struct YiRenderWork *s, int a, int b, int c);
+void yiRender_reset(struct YiRenderWork *s);
 void Yn_BgInit(void);
 void *yiMalloc(int size);
 int sa_task_buff_size_get(int n);
@@ -72,13 +61,10 @@ SaTaskGroup *sa_task_init(int n);
 SaTaskGroup *sa_task_init2(int n, SaTaskGroup *t, int owned);
 void *yiMalloc64(int size);
 void yiTexReadCallback(CdReadRequest *req);
-extern Blk64 g_YiLightInfo[2]; /* DEBT(TYPE): two matrices built by yiGetLightInfo */
-int yiOmd_BuildInBounds(struct Sys597F00 *s, void *buf, u32 size, void *aux, u32 flags, void *matrix, float *min, float *max, int debug);
+int yiOmd_BuildInBounds(struct YiRenderWork *s, void *buf, u32 size, void *aux, u32 flags, void *matrix, float *min, float *max, int debug);
 
 /* c_159A88 */
 extern s8 g_MovieIdCdTable[];
-/* DEBT(NAME): 0x68-byte record passed by value to the stub handlers Native_b009_MovieCameraWait_Result & co. */
-typedef struct Arg68 { u32 w[0x1A]; } Arg68;
 extern const u8 g_YiAsciiFont8x16[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
 void MovieClearFlags(int v);
 void SndSetStraightStreamVolumeDirect(int a);
@@ -87,25 +73,25 @@ void SndDataSendStraightStream(void *a, void *b, void *c, int d);
 /* c_15ACC0 */
 extern s8 g_MovieCdReadPending;
 int MovieCdGetReadStatus(void);
-void CdReadSectors(int a, int n, sptr buf, sceCdRMode *mode, struct S58FE54 *s);
-int hdd_MovieDiscWait(int a, struct S58FE54 *s);
-int func_206C650(int a, struct S58FE54 *s); /* DEBT(NAME): target outside the main image */
-int hdd_DiskChangedCached(struct S58FE54 *s);
-int hdd_StreamRead(int n, u8 *buf, int *out, struct S58FE54 *s);
-void audioDma(s16 *buf, void *sub, struct S58FE54 *s);
+void CdReadSectors(int a, int n, sptr buf, sceCdRMode *mode, struct MovieStrWork *s);
+int hdd_MovieDiscWait(int a, struct MovieStrWork *s);
+int func_206C650(int a, struct MovieStrWork *s); /* DEBT(NAME): target outside the main image */
+int hdd_DiskChangedCached(struct MovieStrWork *s);
+int hdd_StreamRead(int n, u8 *buf, int *out, struct MovieStrWork *s);
+void audioDma(s16 *buf, void *sub, struct MovieStrWork *s);
 int sceCdStatus(void);
 int sceCdDiskReady(int a);
 void read_err_disp_set(u8 v);
 void sa_read_flag_init(void);
 int movie_hdd_file_open(int i, u64 sector);
-void audioStop(struct S58FE54 *s);
+void audioStop(struct MovieStrWork *s);
 extern int g_MovieCdReadPos[2];
 extern int g_MovieCdSectorRemain;
 extern int g_MovieCdReqLsn;
 extern int g_MovieCdLastLsn;
 extern int g_MovieCdReqSectors;
 extern int g_MovieCdLastSectors;
-void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, struct S58FE54 *s);
+void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, struct MovieStrWork *s);
 /* IPU scratchpad layout initialized by IpuInitBlockPointers. */
 typedef struct MovWork {
     u8 *blk[4];
@@ -174,8 +160,5 @@ typedef struct DirEnt {
     char name[0x100];
     u32 unknown;
 } DirEnt;
-
-/* DEBT(TYPE): 20-float backing view; divisors occupy [0..3], output aliases g_YiBattleCenter at [16..19]. */
-extern float D_00600110[20];
 
 #endif

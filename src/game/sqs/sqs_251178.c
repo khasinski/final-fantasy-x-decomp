@@ -179,7 +179,7 @@ int SqsSifDmaState(int a, int wait)
 
 void SqsReportStandbyEndFunc(volatile void *unused) /* volatile: SIF RPC async completion callback */
 {
-    volatile s32 *cnt = T6_REQ_CNT; /* volatile: SIF RPC pending request counter updated in IRQ callback */
+    volatile s32 *cnt = g_SqsStandbyCounts;
 
     cnt[1] = *g_SqsStandbyRpcRecvBuf;
     if (g_SqsStandbyEndFunc != 0) {
@@ -213,18 +213,18 @@ int SqsReportStandbyStatus(int wait)
 {
     int i;
 
-    if (wait != 0 && T6_REQ_CNT[0] != T6_REQ_CNT[1]) {
+    if (wait != 0 && g_SqsStandbyCounts[0] != g_SqsStandbyCounts[1]) {
         if (g_SqsCmdPacketCursor > g_SqsCmdPacketBase) {
             SqsIopCommandSend();
         }
         if (g_SqsStandbyEndFunc == 0) {
-            while (T6_REQ_CNT[0] != T6_REQ_CNT[1]) {
+            while (g_SqsStandbyCounts[0] != g_SqsStandbyCounts[1]) {
                 for (i = 0x10000; i != -1; i--) {
                 }
             }
         }
     }
-    return T6_REQ_CNT[0] - T6_REQ_CNT[1];
+    return g_SqsStandbyCounts[0] - g_SqsStandbyCounts[1];
 }
 
 void SqsReportStandby(void)

@@ -19,19 +19,19 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
     if (chr != 0) {
         if (flags & 8) {
             Ch_ModelPurgePacket(chr, 1);
-            p->f3A = 1;
+            p->packetPending = 1;
         }
         if (flags & 1) {
             Ch_Dispose(chr);
             p->chr = 0;
         }
     }
-    if (p->motionGroupId != 0 && (flags & 4) && p->f3E == 0) {
-        ChN_DisposeSystemMGRP(p->motionGroupId, p->f20);
+    if (p->motionGroupId != 0 && (flags & 4) && p->noDispose == 0) {
+        ChN_DisposeSystemMGRP(p->motionGroupId, p->systemMotionType);
         p->motionGroupId = 0;
-        p->f38 = 0;
+        p->motionReady = 0;
     }
-    if (p->modelId != 0 && (flags & 2) && p->f3E == 0) {
+    if (p->modelId != 0 && (flags & 2) && p->noDispose == 0) {
         ChN_DataDispose(p->modelId, 0);
         p->modelId = 0;
     }
@@ -41,15 +41,15 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
         *(sptr *)&q->chr = *(sptr *)&p->chr; /* DEBT(CAST): preserve the load of chr before f04. */
         q->modelId = p->modelId;
         q->motionGroupId = p->motionGroupId;
-        q->f38 = p->f38;
+        q->motionReady = p->motionReady;
     }
 }
 
 void MsWeaponReadSet(BtlChr *c, int a, int b) {
     if (c->effectState == 0) {
         c->effectState = 8;
-        c->fC24 = a;
-        c->fC26 = b & 0xFFF;
+        c->weaponReadSlot = a;
+        c->weaponReadItem = b & 0xFFF;
     }
 }
 
@@ -228,11 +228,11 @@ int MsEffectSignal(int id, int a, int b) {
 
     if (MsBtlChrNumCheck(ch) != 0 && MsGetChrTop() != 0) {
         c = MsGetChr(ch);
-        if (c->f12 != 0) {
-            ch = c->f14;
+        if (c->isSpecialWeapon != 0) {
+            ch = c->ownerId;
             c = MsGetChr(ch);
         }
-        c->f5C |= 1 << a;
+        c->motionSignals |= 1 << a;
         switch (a) {
         case 3:
         case 4:
@@ -243,7 +243,7 @@ int MsEffectSignal(int id, int a, int b) {
             MsEffectSignalMotion(ch, c, a);
             break;
         case 0:
-            c->fE9++;
+            c->motionSignalCount++;
         case 9:
             MsEffectSignalDamage(ch, c, a);
             break;
@@ -288,7 +288,7 @@ void MsEffectSignalDamage(int id, BtlChr *c, int a) {
                 k = 1;
                 break;
             }
-            if (k != 0xFF && c->fAD9 != 0) {
+            if (k != 0xFF && c->hitSoundOn != 0) {
                 if (c->soundHitCount >= 0) {
                     k = c->soundHitCount;
                 }
@@ -296,7 +296,7 @@ void MsEffectSignalDamage(int id, BtlChr *c, int a) {
                     MsChrSePlay(id, k);
                 }
             }
-            if ((fl & 7) != 0 && c->fAD6 != 0) {
+            if ((fl & 7) != 0 && c->hitEffectOn != 0) {
                 s = c->effectHitCount;
                 if (s != 0) {
                     if (fl & 0x100) {
@@ -308,8 +308,8 @@ void MsEffectSignalDamage(int id, BtlChr *c, int a) {
         }
         if (a != 0) {
             if (a == 9) {
-                c->fAD9 = 0;
-                c->fAD6 = 0;
+                c->hitSoundOn = 0;
+                c->hitEffectOn = 0;
             }
         } else if (t == 1) {
             MsSetDamage(id, -5, 0);
@@ -342,7 +342,7 @@ void MsEffectSignalHit(int id, BtlChr *c) {
             MsSetDamage(id, -5, -3);
         }
         if (r) {
-            MsClearBodyHitBits(c->fA80);
+            MsClearBodyHitBits(c->targets);
         }
         break;
     case 2:
@@ -620,7 +620,7 @@ W5OffTbl *MsSetMotBinAddress(BtlChr *c, int idx)
     if (t != 0 && idx >= 0 && idx < t[0]) {
         p = (u8 *)t + t[1 + idx];
     }
-    c->f1B8 = p;
+    c->motionBinEntry = p;
     return (W5OffTbl *)t;
 }
 
@@ -630,7 +630,7 @@ void func_001E1C68(void) {
 int MsMotBinFrame(int arg0, BtlChr *chr, int key, int val)
 {
     int ret = 0;
-    register u8 *p0 __asm__("$2") = (u8 *)chr->f1B8;
+    register u8 *p0 __asm__("$2") = (u8 *)chr->motionBinEntry;
     if (p0 != 0) {
         u8 *base = p0;
         int lo = 0;

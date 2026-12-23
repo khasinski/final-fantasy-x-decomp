@@ -107,7 +107,8 @@ typedef struct TkDeci2Packet {
     char text[0x100];
 } TkDeci2Packet;
 extern TkDeci2Packet g_TkDeci2Packet;
-int func_2064278(TkDeci2Packet *packet, int a, int b, int c, int d); /* DEBT(TYPE): external entry's call signature inferred from argument registers. */
+/* Fills the DECI2 header. DEBT(TYPE): development code outside the image; the types come from the only call. */
+int func_2064278(TkDeci2Packet *packet, int size, int protocol, int source, int destination);
 
 extern char g_SceDmaSyncTimeoutMsg[];
 

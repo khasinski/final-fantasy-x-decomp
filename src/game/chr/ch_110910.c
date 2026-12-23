@@ -7,7 +7,7 @@
 
 float Ch_GetThickness(Chr *chr)
 {
-    return chr->param->f1C;
+    return chr->param->thickness;
 }
 
 float Ch_SetThickness(Chr *chr, float v)
@@ -15,7 +15,7 @@ float Ch_SetThickness(Chr *chr, float v)
     float old = chr->thickness;
 
     if (v <= 0.0f) {
-        chr->thickness = chr->param->f1C;
+        chr->thickness = chr->param->thickness;
     } else {
         chr->thickness = v;
     }
@@ -30,7 +30,7 @@ float Ch_GetThicknessBtlCam(Chr *chr)
 void Ch_SetThicknessBtlCam(Chr *chr, float v)
 {
     if (v < 0.0f) {
-        chr->thicknessBtlCam = chr->param->f24;
+        chr->thicknessBtlCam = chr->param->thicknessBtlCam;
     } else {
         chr->thicknessBtlCam = v;
     }
@@ -44,7 +44,7 @@ float Ch_GetCamHeight(Chr *chr)
 void Ch_SetCamHeight(Chr *chr, float v)
 {
     if (v < 0.0f) {
-        chr->camHeight = chr->param->f2C;
+        chr->camHeight = chr->param->camHeight;
     } else {
         chr->camHeight = v;
     }
@@ -58,7 +58,7 @@ float Ch_GetFixHeight(Chr *chr)
 void Ch_SetFixHeight(Chr *chr, float v)
 {
     if (v < 0.0f) {
-        chr->fixHeight = chr->param->f28;
+        chr->fixHeight = chr->param->fixHeight;
     } else {
         chr->fixHeight = v;
     }
@@ -66,7 +66,7 @@ void Ch_SetFixHeight(Chr *chr, float v)
 
 float Ch_GetThicknessBtl(Chr *chr)
 {
-    return chr->param->f20;
+    return chr->param->thicknessBtl;
 }
 
 void Ch_AllSetThicknessEvent(float fparg0) {
@@ -86,7 +86,7 @@ void Ch_AllSetThicknessEvent(float fparg0) {
 void Ch_MotionSetHokan(Chr *chr, int v)
 {
     chr->flags.raw &= ~0x10000;
-    chr->vm.h2E = v;
+    chr->vm.hokanFrames = v;
     if (v == 0) {
         chr->u828.flags2 |= 1L << 34;
     }
@@ -95,17 +95,17 @@ void Ch_MotionSetHokan(Chr *chr, int v)
 void Ch_MotionSetNextHokan(Chr *chr, s32 v)
 {
     if (v == -1) {
-        chr->vm.h30 = 0;
+        chr->vm.nextHokan = 0;
     } else if (v != 0) {
-        chr->vm.h30 = v;
+        chr->vm.nextHokan = v;
     } else {
-        chr->vm.h30 = 1;
+        chr->vm.nextHokan = 1;
     }
 }
 
 float Ch_GetDataScale(Chr *chr)
 {
-    return chr->param->f30;
+    return chr->param->dataScale;
 }
 
 void Ch_SetHideCalc(Chr *chr, int v)
@@ -165,14 +165,14 @@ void Ch_SetOverlapHit(Chr *chr, s32 v)
 
 s8 Ch_ModelSetHide(Chr *chr, s32 i, s32 v)
 {
-    s8 old = chr->ents[i].b18;
-    chr->ents[i].b18 = v & 1;
+    s8 old = chr->ents[i].hidden;
+    chr->ents[i].hidden = v & 1;
     return old;
 }
 
 s8 Ch_ModelGetHide(Chr *chr, s32 i)
 {
-    return chr->ents[i].b18;
+    return chr->ents[i].hidden;
 }
 
 sptr Ch_ModelGetNromPtr(Chr *chr, s32 i)
@@ -187,7 +187,7 @@ sptr Ch_ModelGetVtexPtr(Chr *chr, s32 i)
 
 void Ch_ModelSetAlpha(Chr *chr, s32 i, float v)
 {
-    chr->ents[i].f14 = v;
+    chr->ents[i].alpha = v;
 }
 
 void Ch_SetHitHeight(Chr *chr, float v)

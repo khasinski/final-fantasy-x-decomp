@@ -13,7 +13,7 @@ int MsCountChrActing(void) {
     int i;
     int n = 0;
     for (i = 0; i < 0x1F; i++) {
-        if (MsGetChr(i)->fAB0 != 0) {
+        if (MsGetChr(i)->actionState != 0) {
             n++;
         }
     }
@@ -437,7 +437,7 @@ int MsEffectLimitStart(int a, int b) { /* b: unused; callers pass 0 */
     BattleActionData *t;
     int k;
 
-    c->f9E4 = 1;
+    c->limitSetPending = 1;
     c->f9E5 = 0;
     k = c->currentCommandId;
     t = MsGetCommand(id, 0, -1, 0, &k);
@@ -463,7 +463,7 @@ int MsEffectLimitSync(u8 id)
 {
     int r = -1;
 
-    if (MsGetChr(id)->f9E4 == 0) {
+    if (MsGetChr(id)->limitSetPending == 0) {
         r = 0;
     }
     return r;
@@ -501,12 +501,12 @@ s32 MsMenuLimitSetRequest(s32 a, s32 b, float x, float y) {
     BtlChr *c = MsGetChr(id);
     s32 r = 0;
 
-    if (c->f9E4 != 0) {
-        c->f9F0 = y;
-        c->f9E4 = 0;
+    if (c->limitSetPending != 0) {
+        c->limitBonusBase = y;
+        c->limitSetPending = 0;
         c->f9E8 = b;
         r = 1;
-        c->f9EC = x;
+        c->limitBonusValue = x;
         MsMenuLimitSet(id, c, b, x);
         MsAtelRequestMagicCamera(0, id, 0, 0x88, 0xFFFF, 0, 1, 0, 0);
     }
@@ -566,7 +566,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
     }
 
     if (id == 0 || id == 2) {
-        chr->f9E6 = 1;
+        chr->limitBonusOn = 1;
     }
 
     diff = 0;
@@ -750,7 +750,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 sub_cmd_id = cmd_id;
                 break;
             }
-            r->b15 = mode;
+            r->limitMode = mode;
             if (sub_cmd_id != 0) {
                 r->first = 0;
                 cmd = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
@@ -759,11 +759,11 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
         }
     }
 
-    chr->fA80 = mask;
+    chr->targets = mask;
     if (sub < cc->actionCount) {
         cc->actions[sub].targets = mask;
     }
-    chr->f9E6 = 0;
+    chr->limitBonusOn = 0;
 
     if (drain_rec != 0 && cmd != 0) {
         u8 *rlist;
@@ -800,7 +800,7 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
         r = 1;
         msSetEndDir(c);
         arg.key = id;
-        e->f4 = 4;
+        e->cueState = 4;
         c->readPending = 1;
         c->params.usingOverdrive = 1;
         GetCD()->f10(0xD);
@@ -918,12 +918,12 @@ void MsSetLimitParty(int id, BtlChr *c) {
         u8 k = g_BtlParty[i];
         if (k != 0xFF && k != id) {
             BtlChr *t = MsGetChr(k);
-            t->fA80 = c->fA80;
+            t->targets = c->targets;
             t->magicLevel = c->magicLevel;
             t->params.usingOverdrive = c->params.usingOverdrive;
             t->params.useMp = c->params.useMp;
             t->params.useOverdrive = c->params.useOverdrive;
-            t->params.ctb = MsGetNextCTB(t, c->fAA8, t->params.statusTurns[BTL_HASTE], t->params.statusTurns[BTL_SLOW]);
+            t->params.ctb = MsGetNextCTB(t, c->commandCtbCost, t->params.statusTurns[BTL_HASTE], t->params.statusTurns[BTL_SLOW]);
         }
     }
 }
@@ -955,9 +955,9 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
     id = (u8)id;
     chr = MsGetChr(id);
     if (id == 4) {
-        chr->f9EC = f0;
-        chr->f9E6 = 1;
-        chr->f9F0 = f1;
+        chr->limitBonusValue = f0;
+        chr->limitBonusOn = 1;
+        chr->limitBonusBase = f1;
     }
     cmd_idx = MsGetChrCommand(id)->actionIndex;
     for (i = 0; i < 0x1F; i++) {
@@ -1027,7 +1027,7 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
         slot = ptrs[j];
         slot->first = 0;
     }
-    chr->f9E6 = 0;
+    chr->limitBonusOn = 0;
 }
 
 int MsRestartMagicCamera(int arg)
@@ -1217,11 +1217,11 @@ int MsSetHeadTarget(int id, int mask) {
                 }
             }
             if (r == 1) {
-                c->fF8 = t;
-                c->fF9 = 5;
+                c->headTargetId = t;
+                c->headTargetDelay = 5;
             } else {
-                c->fF8 = 0xFF;
-                c->fF9 = 5;
+                c->headTargetId = 0xFF;
+                c->headTargetDelay = 5;
             }
         }
     }
@@ -1231,19 +1231,19 @@ int MsSetHeadTarget(int id, int mask) {
 s32 msResetHeadTarget(BtlChr *c) {
     s32 r = 0;
 
-    if (c->fF8 != 0xFF) {
+    if (c->headTargetId != 0xFF) {
         r = 1;
-        c->fF8 = 0xFF;
+        c->headTargetId = 0xFF;
         if (c->condition.bytes.stone != 0) {
             Chr *chr = c->chr;
 
-            c->fF9 = 0;
+            c->headTargetDelay = 0;
             if (chr != 0) {
                 Ch_NeckSetRot(chr, 0, 0);
                 Ch_NeckSetEnable(chr, 0);
             }
         } else {
-            c->fF9 = 1;
+            c->headTargetDelay = 1;
         }
     }
     return r;

@@ -62,7 +62,7 @@ int MsCheckCommandCueExe(int id) {
     int n = g->commandQueue.count;
     BattleCommand *e = g->commandQueue.entries;
     for (i = 0; i < n; i++, e++) {
-        if (e->id == id && c->fAA5 != i && (e->f7 & 0xF0) != 0x40) {
+        if (e->id == id && c->commandCueIndex != i && (e->f7 & 0xF0) != 0x40) {
             return 1;
         }
     }
@@ -76,14 +76,14 @@ int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c)
     if (n < 0x3E) {
         BtlChr *ch = MsGetChr(id);
         BattleCommand *e = &D_003172F0.commandQueue.entries[n];
-        ch->fAA7++;
+        ch->commandCueCount++;
         *e = *p;
         e->f7 = b;
         e->sub = c;
-        e->f4 = 0;
+        e->cueState = 0;
         e->actionIndex = 0;
         e->reflectStep = 0;
-        e->f6 = a;
+        e->actionKind = a;
         e->id = id;
         MsUseItem(id, p, -1);
         D_003172F0.commandQueue.count = n + 1;
@@ -103,7 +103,7 @@ int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int
         BattleCommand *ent;
 
         if (MsBtlChrNumCheck(e) != 0) {
-            pos = MsGetChr(e)->fAA5;
+            pos = MsGetChr(e)->commandCueIndex;
             if (pos != 0xFF) {
                 ent = &D_003172F0.commandQueue.entries[pos];
                 if (ent->id == e) {
@@ -116,7 +116,7 @@ int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int
             ent = g_BtlCommandCue.entries;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
-                if (ent->f4 == 0) {
+                if (ent->cueState == 0) {
                     pos = i;
                     break;
                 }
@@ -141,15 +141,15 @@ int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int
             *dst = *src;
         }
         ch = MsGetChr(id);
-        ch->fAA7++;
+        ch->commandCueCount++;
         ent = &g_BtlCommandCue.entries[pos];
         *ent = *(BattleCommand *)p;
         ent->f7 = b;
         ent->sub = c;
-        ent->f4 = d;
+        ent->cueState = d;
         ent->actionIndex = 0;
         ent->reflectStep = 0;
-        ent->f6 = a;
+        ent->actionKind = a;
         ent->id = id;
         MsUseItem(id, (BattleCommand *)p, -1);
         D_003172F0.commandQueue.count = n + 1;
@@ -178,14 +178,14 @@ int MsDeleteCommandCue(int id, int idx, int flag)
     if (n > 0 && idx != 0xFF) {
         chr = MsGetChr(id);
         for (i = 0, dst = 0, deleted = 0; i < n; i++) {
-            if (i == idx && tbl->entries[i].id == id && (i != chr->fAA5 || flag == 0)) {
-                if (i == chr->fAA5) {
-                    chr->fAA5 = 0xFF;
+            if (i == idx && tbl->entries[i].id == id && (i != chr->commandCueIndex || flag == 0)) {
+                if (i == chr->commandCueIndex) {
+                    chr->commandCueIndex = 0xFF;
                 }
                 chr->params.mimicPending = 0;
                 deleted++;
                 chr->params.mixResolved = 0;
-                chr->fAA7--;
+                chr->commandCueCount--;
                 chr->commandType = 0;
             } else {
                 if (i != dst) {
@@ -216,18 +216,18 @@ BattleCommand *MsGetChrCommand(int id)
 {
     BtlChr *c = MsGetChr(id);
 
-    if (c->fAA5 != 0xFF) {
-        return &g_BtlCommandCue.entries[c->fAA5];
+    if (c->commandCueIndex != 0xFF) {
+        return &g_BtlCommandCue.entries[c->commandCueIndex];
     }
-    return &c->f3EC;
+    return &c->command;
 }
 
 BattleCommand *MsGetChrCommand2(int id)
 {
     BtlChr *c = MsGetChr(id);
 
-    if (c->fAA5 != 0xFF) {
-        return &g_BtlCommandCue.entries[c->fAA5];
+    if (c->commandCueIndex != 0xFF) {
+        return &g_BtlCommandCue.entries[c->commandCueIndex];
     }
     return 0;
 }
@@ -237,10 +237,10 @@ int MsExeComandCue(int id, int v) {
     int r = 0;
     if (t->count > 0) {
         BtlChr *c = MsGetChr(id);
-        if (c->fAA5 != 0xFF) {
-            BattleCommand *e = &t->entries[c->fAA5];
+        if (c->commandCueIndex != 0xFF) {
+            BattleCommand *e = &t->entries[c->commandCueIndex];
             if (e->id == id) {
-                e->f4 = v;
+                e->cueState = v;
                 r = 1;
             }
         }
@@ -299,7 +299,7 @@ int MsRegistInputCue(int id, int a, int b, int c) {
     if (n < 0x3E) {
         BtlChr *ch = MsGetChr(id);
         GsEnt8 *e = &D_003172F0.ent8[n];
-        ch->fAA6++;
+        ch->inputCueCount++;
         e->f4 = a;
         e->id = id;
         e->sub = c;
@@ -322,7 +322,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
         GsEnt8 *ent;
 
         if (MsBtlChrNumCheck(d) != 0) {
-            pos = MsGetChr(d)->fAA4;
+            pos = MsGetChr(d)->inputCueIndex;
             if (pos != 0xFF) {
                 ent = &D_003172F0.ent8[pos];
                 if (ent->id == d) {
@@ -358,7 +358,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
             ent[i] = ent[i - 1];
         }
         ch = MsGetChr(id);
-        ch->fAA6++;
+        ch->inputCueCount++;
         ent = &g_BtlInputCue.inputs[pos];
         ent->f4 = a;
         ent->id = id;
@@ -394,18 +394,18 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
         int deleted;
 
         for (i = 0, dst = 0, deleted = 0; i < n; i++) {
-            if (i == idx && tbl[i].id == id && (i != chr->fAA4 || flag == 0)) {
-                if (i == chr->fAA4) {
-                    chr->fAA4 = 0xFF;
+            if (i == idx && tbl[i].id == id && (i != chr->inputCueIndex || flag == 0)) {
+                if (i == chr->inputCueIndex) {
+                    chr->inputCueIndex = 0xFF;
                 }
                 act = 1;
                 D_003172F0.commandGil = 0;
-                chr->fAA6--;
+                chr->inputCueCount--;
                 MsDefenseEndProcess();
                 MsCheckStatusAfterInput();
                 MsCheckLimitUp(id, chr);
                 if (tbl[i].sub == 0) {
-                    chr->params.ctb += MsGetNextCTB(chr, chr->fAA8, chr->params.statusTurns[BTL_HASTE], chr->params.statusTurns[BTL_SLOW]);
+                    chr->params.ctb += MsGetNextCTB(chr, chr->commandCtbCost, chr->params.statusTurns[BTL_HASTE], chr->params.statusTurns[BTL_SLOW]);
                     MsCheckStatusAfterAction(id, chr);
                     MsUseChrMpLimit(id);
                     if (a2 != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->fAB8 == 0) {
@@ -445,8 +445,8 @@ int MsExeInputCue(int id, int v) {
     int r = 0;
     if (g_BtlInputCue.commands.inputCount > 0) {
         BtlChr *c = MsGetChr(id);
-        if (c->fAA4 != 0xFF) {
-            GsEnt8 *e = &g_BtlInputCue.inputs[c->fAA4];
+        if (c->inputCueIndex != 0xFF) {
+            GsEnt8 *e = &g_BtlInputCue.inputs[c->inputCueIndex];
             if (e->id == id) {
                 e->f3 = v;
                 r = 1;
@@ -460,8 +460,8 @@ int MsCheckTurnInputCue(int id) {
     int r = 0;
     if (g_BtlInputCue.commands.inputCount > 0) {
         BtlChr *c = MsGetChr(id);
-        if (c->fAA4 != 0xFF) {
-            GsEnt8 *e = &g_BtlInputCue.inputs[c->fAA4];
+        if (c->inputCueIndex != 0xFF) {
+            GsEnt8 *e = &g_BtlInputCue.inputs[c->inputCueIndex];
             if (e->id == id) {
                 r = e->f2 != 0;
             }
@@ -476,15 +476,15 @@ void MsCheckInputCuePos(int id) {
     if (g->commandQueue.inputCount > 0) {
         if (e->f3 != 0 && g->ent8[0].id == id) {
             BtlChr *c = MsGetChr(id);
-            if (c->fAA4 == 0xFF) {
-                c->fAA4 = 0;
+            if (c->inputCueIndex == 0xFF) {
+                c->inputCueIndex = 0;
             }
         }
     }
 }
 
 s8 MsBattleSpecialCameraKind(void) {
-    if (D_003172F0.mainPhaseStarted == 1 && (s8)D_003172F0.f17 == 0) {
+    if (D_003172F0.mainPhaseStarted == 1 && (s8)D_003172F0.specialCameraPaused == 0) {
         return D_003172F0.specialKind;
     }
     return 0;
@@ -492,18 +492,18 @@ s8 MsBattleSpecialCameraKind(void) {
 
 void MsBattleSpecialCameraPause(int v)
 {
-    if (D_003172F0.f18 == 0) {
-        D_003172F0.f18 = 1;
-        D_003172F0.f19 = D_003172F0.f17;
+    if (D_003172F0.specialCameraPauseSaved == 0) {
+        D_003172F0.specialCameraPauseSaved = 1;
+        D_003172F0.savedSpecialCameraPaused = D_003172F0.specialCameraPaused;
     }
-    D_003172F0.f17 = v;
+    D_003172F0.specialCameraPaused = v;
 }
 
 void MsBattleSpecialCameraFree(void)
 {
-    if (D_003172F0.f18 != 0) {
-        D_003172F0.f18 = 0;
-        D_003172F0.f17 = D_003172F0.f19;
+    if (D_003172F0.specialCameraPauseSaved != 0) {
+        D_003172F0.specialCameraPauseSaved = 0;
+        D_003172F0.specialCameraPaused = D_003172F0.savedSpecialCameraPaused;
     }
 }
 
@@ -789,7 +789,7 @@ void MsSpecialChrMatrix(float *rot, float unused)
             Chr *ch = c->chr;
             float *m;
 
-            if (ch == 0 || c->f32 != 0 || c->f12 != 0) {
+            if (ch == 0 || c->enMapId != 0 || c->isSpecialWeapon != 0) {
                 continue;
             }
             Ch_GetPos(ch, &pos[0], &pos[1], &pos[2]);
@@ -799,9 +799,9 @@ void MsSpecialChrMatrix(float *rot, float unused)
             MsRotMatrixX(tmp, tmp, rot[0]);
             MsApplyMatrix(pos, tmp, pos);
             sceVu0UnitMatrix(m);
-            m[0] = (float)(c->f60 * 0.01);
-            m[5] = (float)(c->f64 * 0.01);
-            m[10] = (float)(c->f68 * 0.01);
+            m[0] = (float)(c->scaleX * 0.01);
+            m[5] = (float)(c->scaleY * 0.01);
+            m[10] = (float)(c->scaleZ * 0.01);
             MsGetChrDir(i, &ang);
             ang += 1.5707964f;
             MsRotMatrixY(m, m, ang);
@@ -855,7 +855,7 @@ void MsSetSleepRecoverFlag(BtlChr *c)
 {
     if (c->params.statusTurns[BTL_SLEEP] != 0) {
         c->sleepRecoverFlag = 1;
-        c->f1CF = 1;
+        c->sleepRecoverNext = 1;
     }
 }
 
@@ -880,15 +880,15 @@ int MsCheckSetMotion(BtlChr *c, int mode) {
         u8 k;
         switch (mode) {
         case 1:
-            f = c->fF2; k = c->fB0;
+            f = c->motionPlaying; k = c->currentMotion;
             if (f == 0 || k == 0x28 || k == 0x29) r = 1;
             break;
         case 2:
-            f = c->fF2; k = c->fB0;
+            f = c->motionPlaying; k = c->currentMotion;
             if (f == 0 && k != 0x28 && k != 0x29) r = 1;
             break;
         default:
-            if (c->fF2 == 0) r = 1;
+            if (c->motionPlaying == 0) r = 1;
             break;
         }
     }
@@ -1018,7 +1018,7 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
             }
         }
         if (b0 != 0 && c->params.statusTurns[BTL_SLEEP] == 0) {
-            c->f1CF = 0;
+            c->sleepRecoverNext = 0;
             c->sleepRecoverFlag = 1;
             c->hitTerminateFlag = 1;
             MsSetMotion(id, 0x1B, 1, 0, 1, 0, 0);
@@ -1093,13 +1093,13 @@ void MsDefenseStartProcess(void)
             int s0 = c->params.guardedId;
             int s2 = c->params.guardAttackerId;
             if (s0 != 0xFF) {
-                c->fD1 = 1;
+                c->defensePosOn = 1;
                 MsGetChr(s0);
                 MsGetChrBtlPos(s2, pos2);
                 MsGetChrBtlPos(s0, pos0);
                 MsVectorNormal2(posMid, pos2, pos0, (MsGetChrWidth(i) + MsGetChrWidth(s0)) + 5.0);
                 MsAddPoint(c->positionOverride, pos0, posMid);
-                MsVectorRect2Polar(pos2, c->positionOverride, &c->f1D4[3], 0, 0);
+                MsVectorRect2Polar(pos2, c->positionOverride, &c->battleDirections[3], 0, 0);
                 MsSetDirThetaMode(c);
                 MsSetMotion(i, ((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) ? 0x3D : 0x3C, 0, 0, 1, 0, 0);
                 if (MsCheckSetMotion(MsGetChr(s2), 0)) {
@@ -1117,7 +1117,7 @@ int MsDefenseProcess(void) {
         BtlChr *c = MsGetChr(i);
         int t = c->params.guardedId;
         if (t != 0xFF && c->participation.bytes.active != 0) {
-            D_003172F0.f2004 |= (1 << i) | (1 << t);
+            D_003172F0.touchIgnoredChrs |= (1 << i) | (1 << t);
             if (c->adjustPos != 0) {
                 r = 0;
                 break;
@@ -1133,14 +1133,14 @@ int MsDefenseProcess(void) {
 
 void MsDefenseEndProcess(void) {
     int i;
-    if (D_003172F0.f212B != 0) {
+    if (D_003172F0.defenseState != 0) {
         for (i = 0; i < 0x1F; i++) {
             BtlChr *c = MsGetChr(i);
             if (c->params.guardedId != 0xFF) {
                 MsDefensePosOff(c);
             }
         }
-        D_003172F0.f212B = 0;
+        D_003172F0.defenseState = 0;
     }
 }
 

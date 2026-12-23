@@ -122,7 +122,7 @@ void yiClutAlloc_ReadbackAll(u8 *dst, int count, int mode)
     }
 }
 
-int yiClutAlloc_ReadbackAllToPacket(Sys597F00 *o, int count, int mode) /* DEBT(TYPE): falls off end (non-void keeps $v0 live for bnezl) */
+int yiClutAlloc_ReadbackAllToPacket(YiRenderWork *o, int count, int mode) /* DEBT(TYPE): falls off end (non-void keeps $v0 live for bnezl) */
 {
     GsStoreImage tag;
     int addr;
@@ -351,7 +351,7 @@ void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode)
     o->copyQwc = o->packetQwc;
 }
 
-void yiClutAlloc_copy256(Sys597F00 *o, R2Quad *src, int idx) {
+void yiClutAlloc_copy256(YiRenderWork *o, R2Quad *src, int idx) {
     R2Quad *d = (R2Quad *)o->source[idx].colors;
     int i;
 
@@ -363,7 +363,7 @@ void yiClutAlloc_copy256(Sys597F00 *o, R2Quad *src, int idx) {
     }
 }
 
-void yiClutAlloc_copy16(Sys597F00 *o, R2Quad *src, int idx, int sub) {
+void yiClutAlloc_copy16(YiRenderWork *o, R2Quad *src, int idx, int sub) {
     R2Quad *d = &((R2Quad *)o->source[idx].colors)[(sub / 2) * 8 + (sub % 2) * 2];
 
     d->a = src->a;

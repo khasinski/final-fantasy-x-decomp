@@ -98,7 +98,7 @@ GsAdPacket *TOAdpSetShapeSheetC(GsAdPacket *p);
 void *TOAddPktShapeXY(void *list, int b, int c, int d);
 void *TOAddPktShapeXYC2(void *list, int b, int c, int d, u32 e, u32 f);
 void TOMakePktShapeCursor(int mode, int x, int y);
-void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
+int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 void TOMenuTransSmallFacePlyTex(void);
 void TOMenuTransFacePlyTex(void);
 void TOMenuTransFaceSmnTex(void);

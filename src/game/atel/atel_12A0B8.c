@@ -335,7 +335,7 @@ int Native_007f_SetTriggerMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int type = a->hdr->type;
 
     if (type == 2 || type == 3 || type == 5 || type == 6) {
-        a->flags34.b.f13 = v;
+        a->flags34.b.triggerMode = v;
         return 1;
     }
     return 0;

@@ -123,7 +123,7 @@ void _sceFsIobSemaMK(void);
 /* ---- memory card client (Sony libmc, c_2DE7C0) ---- */
 typedef struct McDescParam {    /* 0x30-byte request for fd based calls */
     s32 fd;                     /* 0x00 */
-    s32 port;                   /* 0x04 DEBT(NAME): only rpc 0x15 uses it */
+    s32 port;                   /* 0x04 */
     s32 slot;                   /* 0x08 */
     s32 size;                   /* 0x0C */
     s32 offset;                 /* 0x10 */

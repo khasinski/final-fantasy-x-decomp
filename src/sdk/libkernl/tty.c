@@ -526,7 +526,7 @@ int isatty(int fd)
 
 int fstat(int fd, V7Stat *st)
 {
-    st->field48 = 0;
+    st->st_blksize = 0;
     st->st_mode = 0x2000;
     return 0;
 }

@@ -21,14 +21,14 @@ int Native_00a9_Random16(void) {
 int Native_00a7_WorkerDisable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
-    t->flags34.b.b1 = 0;
+    t->flags34.b.enabled = 0;
     return 0;
 }
 
 int Native_00a8_WorkerEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
-    t->flags34.b.b1 = 1;
+    t->flags34.b.enabled = 1;
     return 1;
 }
 

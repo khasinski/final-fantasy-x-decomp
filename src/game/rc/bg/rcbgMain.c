@@ -5,6 +5,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
+#include "ffx/rc_bg_ext.h"
 #include "ffx/battle_fx_ext.h"
 
 void rcbgTrxTexLoad(RcbgTrxTex *o, RcdtParse *r) {
@@ -151,10 +152,12 @@ void rcbgPreAddFp(int id) {
 }
 
 void rcbgPreAddObject(void *a) {
-    if (G2_GetCore() == 0) {
+    RcbgPre *core = RCBG_PRE();
+
+    if (core == 0) {
         rcbgPreDummyInit();
     }
-    rcbgSceneAddObject(G2_GetPool(), a);
+    rcbgSceneAddObject(RCBG_SCENE(), a);
 }
 
 extern int rcbgSceneCountObjects(RcbgScene *p, int a);
@@ -164,10 +167,10 @@ int Yn_SceneCountObjects(int a) {
     int ret;
     RcbgScene *p;
 
-    c = W3_CORE();
+    c = RCBG_PRE();
     ret = 0;
     if (c != 0) {
-        p = G2_GetPool();
+        p = RCBG_SCENE();
         if (p != 0) {
             ret = rcbgSceneCountObjects(p, a);
         }
@@ -180,10 +183,10 @@ void *Yn_SceneGetObject(int a, int b) {
     void *ret;
     RcbgScene *p;
 
-    c = W3_CORE();
+    c = RCBG_PRE();
     ret = 0;
     if (c != 0) {
-        p = G2_GetPool();
+        p = RCBG_SCENE();
         if (p != 0) {
             ret = rcbgSceneGetObject(p, a, b);
         }
@@ -197,10 +200,10 @@ RcbgObject *Yn_SceneFindObject(int a, int b) {
     RcbgScene *p;
     int i;
 
-    c = W3_CORE();
+    c = RCBG_PRE();
     ret = 0;
     if (c != 0) {
-        p = G2_GetPool();
+        p = RCBG_SCENE();
         if (p != 0) {
             ret = rcbgSceneGetObject(p, a, b);
             if (ret == 0) {
@@ -217,12 +220,19 @@ RcbgObject *Yn_SceneFindObject(int a, int b) {
 }
 
 void rcbgDelObject(void *a) {
-    rcbgSceneDelObject(G2_GetPool(), a);
+    rcbgSceneDelObject(RCBG_SCENE(), a);
 }
 
 void rcbgDelObjects(int id) {
-    if (G2_GetCore() != 0 && G2_GetPool() != 0) {
-        rcbgSceneDelObjects(G2_GetPool(), id);
+    RcbgPre *core;
+    RcbgScene *scene;
+
+    core = RCBG_PRE();
+    if (core != 0) {
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            rcbgSceneDelObjects(RCBG_SCENE(), id);
+        }
     }
 }
 
@@ -258,7 +268,7 @@ void rcbgLoadBin(YnChunk *c) {
             rcbgPreLoad(&rd);
             break;
         case 2:
-            pool = &W3_CORE()->pools[npool++];
+            pool = &RCBG_PRE()->pools[npool++];
             rcbgSceneLoad(pool, &rd);
             break;
         case 5:
@@ -278,10 +288,10 @@ void rcbgLoadBin(YnChunk *c) {
             rcbgPreAddObject(o);
             break;
         case 11:
-            core = W3_CORE();
+            core = RCBG_PRE();
             if (core == 0) {
                 rcbgPreDummyInit();
-                core = W3_CORE();
+                core = RCBG_PRE();
             }
             p = &core->pools[h->index];
             if (p->items[p->numItems] != 0) {

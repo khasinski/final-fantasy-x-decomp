@@ -206,7 +206,7 @@ void TOScanDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
         if ((u8)(text[1] + 0x20) < 0x10) {
             out->box.x0 += text[1] - 0xE0;
         } else {
-            _TOGetMessageWH(win->id, text + 2, &size[0], &size[1], win->h1A, 0x103);
+            _TOGetMessageWH(win->id, text + 2, &size[0], &size[1], win->fontMode, 0x103);
             if (text[1] == 0x31) {
                 out->box.x0 = win->box.x0 + (win->box.x1 - win->box.x0 - size[0]) / 2;
             }
@@ -243,7 +243,7 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
         if ((u8)(text[1] + 0x20) < 0x10) {
             out->box.x0 += text[1] - 0xE0;
         } else {
-            _TOGetMessageWH(win->id, text + 2, &size[0], &size[1], win->h1A, 0x103);
+            _TOGetMessageWH(win->id, text + 2, &size[0], &size[1], win->fontMode, 0x103);
             if (text[1] == 0x38 && win->prefixWords == 0) {
                 TOAlignMessageCenter(win, win->cursor + 2, out);
             }
@@ -260,15 +260,15 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
         break;
     case 9:
         if (text[1] == 0x30) {
-            win->x9C = 0;
+            win->speed = 0;
         }
         if (text[1] < 0xC0) {
             if (text[1] != 0x30) {
-                win->x9C = text[1] - 0x30;
+                win->speed = text[1] - 0x30;
             }
         }
         if (text[1] >= 0xC0) {
-            win->xA4 = text[1] - 0xC0;
+            win->wait = text[1] - 0xC0;
         }
         break;
     case 10:
@@ -281,9 +281,9 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
         break;
     case 11:
         TOMkpButtonIcon(text[1], out->box.x0, out->box.y0);
-        win->x8C++;
-        if (win->x9C == 0 && win->x90 < win->x98) {
-            win->x90++;
+        win->wordIndex++;
+        if (win->speed == 0 && win->shownWords < win->pageWords) {
+            win->shownWords++;
         }
         out->box.x0 += TOGetButtonIconWidth(text[1]);
         break;
@@ -313,11 +313,11 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
 /* DEBT(ORDER): the handlers go through temporaries so all loads come before the stores */
 void TOInitMessageCallBack(TOMsgWindow *m)
 {
-    MessageHandler f0 = g_TOMessageCallbackTable[m->x08].fn[0];
-    MessageHandler f1 = g_TOMessageCallbackTable[m->x08].fn[1];
-    MessageHandler f2 = g_TOMessageCallbackTable[m->x08].fn[2];
-    MessageHandler f3 = g_TOMessageCallbackTable[m->x08].fn[3];
-    MessageHandler f4 = g_TOMessageCallbackTable[m->x08].fn[4];
+    MessageHandler f0 = g_TOMessageCallbackTable[m->type].fn[0];
+    MessageHandler f1 = g_TOMessageCallbackTable[m->type].fn[1];
+    MessageHandler f2 = g_TOMessageCallbackTable[m->type].fn[2];
+    MessageHandler f3 = g_TOMessageCallbackTable[m->type].fn[3];
+    MessageHandler f4 = g_TOMessageCallbackTable[m->type].fn[4];
 
     m->fn[0] = f0;
     m->fn[1] = f1;
@@ -327,11 +327,11 @@ void TOInitMessageCallBack(TOMsgWindow *m)
     if (TOGetMessageWindowMode() == 1) {
         m->draw = _TODrawMovieMessageWaitNamesp;
     } else {
-        m->draw = g_TOMessageCallbackTable[m->x08].draw;
+        m->draw = g_TOMessageCallbackTable[m->type].draw;
     }
     {
-        MessageHandler f5 = g_TOMessageCallbackTable[m->x08].initText;
-        MessageHandler f6 = g_TOMessageCallbackTable[m->x08].initWindow;
+        MessageHandler f5 = g_TOMessageCallbackTable[m->type].initText;
+        MessageHandler f6 = g_TOMessageCallbackTable[m->type].initWindow;
 
         m->initWindow = f6;
         m->initText = f5;
@@ -353,31 +353,31 @@ int _TOShiftUpMessageRestart(TOMsgWindow *win)
 
 int _TOInitMessageWaitNormal(TOMsgWindow *win)
 {
-    win->x90 = 0;
-    win->xA4 = 0;
+    win->shownWords = 0;
+    win->wait = 0;
     switch (TOGetFFXLang()) {
     case 0:
     case 1:
     case 16:
     case 17:
     case 18:
-        win->x9C = 30;
+        win->speed = 30;
         break;
     case 2:
     case 3:
     case 4:
     case 5:
     case 6:
-        win->x9C = 25;
+        win->speed = 25;
         break;
     }
-    win->x98 = TOGetWordCount(win->id, win->pageStart);
+    win->pageWords = TOGetWordCount(win->id, win->pageStart);
     win->fn[6] = _TOInitMessageWaitNormal;
     win->color.c[0] = 0x80;
     win->color.c[1] = 0x80;
     win->color.c[2] = 0x80;
     win->color.c[3] = 0x80;
-    win->sub = 1;
+    win->status = 1;
     return 0;
 }
 
@@ -392,24 +392,24 @@ static inline s32 clamp_0(s32 x, s32 hi) {
 }
 
 s32 TOTextScrollStepLang(TOMsgWindow *arg0) {
-    arg0->x90 = clamp_0(arg0->x90, arg0->x98);
-    if (arg0->x90 >= arg0->x98) {
-        arg0->sub = arg0->state = 2;
+    arg0->shownWords = clamp_0(arg0->shownWords, arg0->pageWords);
+    if (arg0->shownWords >= arg0->pageWords) {
+        arg0->status = arg0->state = 2;
         if (*arg0->text == 0) {
-            arg0->sub = 3;
+            arg0->status = 3;
         }
         arg0->fn[5] = _TOWaitMessageWaitNormal;
         arg0->fn[7] = TOTextScrollStepLang;
     }
     TOTextScrollTick(arg0);
-    arg0->x90 = clamp_0(arg0->x90, arg0->x98);
+    arg0->shownWords = clamp_0(arg0->shownWords, arg0->pageWords);
     return 0;
 }
 
 s32 _TOWaitMessageWaitNormal(TOMsgWindow *m)
 {
     m->fn[8] = _TOWaitMessageWaitNormal;
-    if (m->w12 == 1) {
+    if (m->autoPage == 1) {
         TOSetNewPageMessage(m->id);
     }
     return 0;
@@ -424,9 +424,9 @@ s32 _TOCloseMessageWaitNormal(TOMsgWindow *m)
 
 int _TOClearMessageWaitNormal(TOMsgWindow *win)
 {
-    win->w00 = 0;
+    win->open = 0;
     win->state = 0;
-    win->sub = 0;
+    win->status = 0;
     return 0;
 }
 
@@ -440,16 +440,16 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
     item = win->pageItem;
     item.box = win->box;
     item.col = win->color;
-    item.f12 = win->h1A;
-    win->x8C = 0;
-    while (win->x8C < win->x90) {
+    item.f12 = win->fontMode;
+    win->wordIndex = 0;
+    while (win->wordIndex < win->shownWords) {
         switch (TOGetGroup(*win->cursor)) {
         case 4:
-            win->x8C++;
-            if (win->xA4 == 0 && win->x9C == 0 && win->x90 < win->x98) {
-                win->x90++;
+            win->wordIndex++;
+            if (win->wait == 0 && win->speed == 0 && win->shownWords < win->pageWords) {
+                win->shownWords++;
             }
-            if (win->h10 == 0x4000) {
+            if (win->albhed == 0x4000) {
                 switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
                     item.f13 = 0x60;
@@ -469,12 +469,12 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
             break;
         case 1:
             item.box.x0 = win->box.x0;
-            if (win->h1A == 1 || win->h1A == 3) {
+            if (win->fontMode == 1 || win->fontMode == 3) {
                 item.box.y0 += 0x16;
             } else {
                 item.box.y0 += 0x14;
             }
-            if (win->h0E == 1) {
+            if (win->centered == 1) {
                 TOAlignMessageCenter(win, win->cursor + 1, &item);
             }
             break;
@@ -483,13 +483,13 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
                 TODrawChangeMacro2(win, win->cursor, &item);
             } else if (win->cursor[0] == 9) {
                 if (win->cursor[1] >= 0xC0) {
-                    if (win->x90 != win->x94) {
-                        if (win->x8C + 1 == win->x90) {
+                    if (win->shownWords != win->drawnWords) {
+                        if (win->wordIndex + 1 == win->shownWords) {
                             TOSetDrawInfo(win->cursor, win, &item);
                         }
                     }
-                    win->x8C++;
-                } else if (win->x8C >= win->x94) {
+                    win->wordIndex++;
+                } else if (win->wordIndex >= win->drawnWords) {
                     TOSetDrawInfo(win->cursor, win, &item);
                 }
             } else {
@@ -497,7 +497,7 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
             }
             break;
         case 3:
-            if (win->h10 == 0x4000) {
+            if (win->albhed == 0x4000) {
                 item.f13 = 0x56;
             }
             TODrawChangeMacro2(win, win->cursor, &item);
@@ -505,14 +505,14 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
         }
         win->cursor = (u8 *)TOSkipCode(win->cursor);
     }
-    win->x94 = win->x90;
+    win->drawnWords = win->shownWords;
     win->nextItem = item;
     return 0;
 }
 
 int TOFirstInitMessageNormal(TOMsgWindow *win)
 {
-    _TOGetMessageWH(win->id, win->messageStart, &win->w, &win->h, win->h1A, 0x100);
+    _TOGetMessageWH(win->id, win->messageStart, &win->w, &win->h, win->fontMode, 0x100);
     return 0;
 }
 
@@ -533,26 +533,26 @@ int _TOSetNewPageMessageNormal(TOMsgWindow *win)
         win->alternatePage = win->alternateEnd + 1;
     }
     win->alternateEnd = (u8 *)TOGetPageEndAddress(win->alternatePage);
-    win->x90 = 0;
-    win->x94 = 0;
-    win->x98 = TOGetWordCount(win->id, win->pageStart);
-    if (win->x9C == 0) {
-        win->x90++;
+    win->shownWords = 0;
+    win->drawnWords = 0;
+    win->pageWords = TOGetWordCount(win->id, win->pageStart);
+    if (win->speed == 0) {
+        win->shownWords++;
     }
-    _TOGetMessageWH(win->id, win->pageStart, &win->h3C, &win->h3E, win->h1A, 1);
+    _TOGetMessageWH(win->id, win->pageStart, &win->textW, &win->textH, win->fontMode, 1);
     if (TOGetMessageWindowMode() == 1) {
-        x = win->x + (win->w - win->h3C) / 2;
+        x = win->x + (win->w - win->textW) / 2;
         y = 1;
     } else {
-        x = win->x + (win->w - win->h3C) / 2;
-        y = win->y + (win->h - win->h3E) / 2;
+        x = win->x + (win->w - win->textW) / 2;
+        y = win->y + (win->h - win->textH) / 2;
     }
-    TOSetRectDirect(&win->box.x0, x, y, win->h3C, win->h3E);
-    if (win->w1E == 1) {
-        _TOScanSelecterWH(win->id, win->pageStart, win->h1A, 1);
+    TOSetRectDirect(&win->box.x0, x, y, win->textW, win->textH);
+    if (win->hasInput == 1) {
+        _TOScanSelecterWH(win->id, win->pageStart, win->fontMode, 1);
     }
     win->state = 1;
-    win->sub = 1;
+    win->status = 1;
     win->fn[5] = win->fn[7];
     win->pageItem = win->nextItem;
     return 0;
@@ -560,13 +560,13 @@ int _TOSetNewPageMessageNormal(TOMsgWindow *win)
 
 s32 _TOInitMessageNoWaitNormal(TOMsgWindow *m)
 {
-    m->x90 = 0;
+    m->shownWords = 0;
     if (TOGetFFXVideoMode()) {
-        m->x9C = 0x19;
+        m->speed = 0x19;
     } else {
-        m->x9C = 0x1E;
+        m->speed = 0x1E;
     }
-    m->x98 = TOGetWordCount(m->id, m->pageStart);
+    m->pageWords = TOGetWordCount(m->id, m->pageStart);
     m->fn[6] = _TOInitMessageNoWaitNormal;
     return 0;
 }
@@ -574,7 +574,7 @@ s32 _TOInitMessageNoWaitNormal(TOMsgWindow *m)
 int _TOOpenMessageNoWaitNormal(TOMsgWindow *m)
 {
     m->state = 2;
-    m->x90 = m->x98;
+    m->shownWords = m->pageWords;
     m->fn[5] = _TONopMessage;
     m->fn[7] = TOTextScrollStepLang;
     return 0;
@@ -582,9 +582,9 @@ int _TOOpenMessageNoWaitNormal(TOMsgWindow *m)
 
 s32 _TOWaitMessageNoWaitNormal(TOMsgWindow *m)
 {
-    m->sub = 2;
+    m->status = 2;
     if (*m->text == 0) {
-        m->sub = 3;
+        m->status = 3;
     }
     m->fn[8] = _TOWaitMessageNoWaitNormal;
     return 0;
@@ -599,7 +599,7 @@ s32 _TOCloseMessageNoWaitNormal(TOMsgWindow *m)
 
 s32 _TOClearMessageNoWaitNormal(TOMsgWindow *m)
 {
-    m->w00 = 0;
+    m->open = 0;
     m->state = 0;
     return 0;
 }
@@ -618,14 +618,14 @@ int _TOFirstInitMessageNamesp(TOMsgWindow *win)
 
     win->w = 0;
     win->h = 0;
-    win->h3C = 0;
-    win->h3E = 0;
+    win->textW = 0;
+    win->textH = 0;
     p = win->messageStart;
     while (*p != 0) {
-        p = _TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
+        p = _TOGetMessageWH(win->id, p, &w, &h, win->fontMode, win->albhed | 3);
         if (win->creditName == 1) {
             if (w > 0) {
-                w += TOGetChangeMacroWidth(0, D_00323910, win->h1A);
+                w += TOGetChangeMacroWidth(0, D_00323910, win->fontMode);
             }
             w0 = w;
             h = 0;
@@ -633,7 +633,7 @@ int _TOFirstInitMessageNamesp(TOMsgWindow *win)
             h = 0;
             w0 = 0;
         }
-        p = _TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 1);
+        p = _TOGetMessageWH(win->id, p, &w, &h, win->fontMode, win->albhed | 1);
         if (win->w < w0 + w) {
             win->w = w0 + w;
         }
@@ -646,36 +646,36 @@ int _TOFirstInitMessageNamesp(TOMsgWindow *win)
 
 int _TOInitMessageWaitNamesp(TOMsgWindow *o)
 {
-    o->x90 = 0;
-    o->xA0 = 0;
-    o->xA4 = 0;
+    o->shownWords = 0;
+    o->revealTime = 0;
+    o->wait = 0;
     if (TOGetFFXVideoMode() != 0) {
-        o->x9C = 0x19;
+        o->speed = 0x19;
     } else {
-        o->x9C = 0x1E;
+        o->speed = 0x1E;
     }
     o->fn[6] = _TOInitMessageWaitNormal;
     o->color.c[0] = 0x80;
     o->color.c[1] = 0x80;
     o->color.c[2] = 0x80;
     o->color.c[3] = 0x80;
-    o->sub = 1;
+    o->status = 1;
     return 0;
 }
 
 s32 TOTextScrollStep(TOMsgWindow *m)
 {
-    m->x90 = (m->x90 > m->x98) ? m->x98 : (m->x90 < 0) ? 0 : m->x90;
-    if (m->x90 >= m->x98 && m->xA4 == 0) {
-        m->sub = m->state = 2;
+    m->shownWords = (m->shownWords > m->pageWords) ? m->pageWords : (m->shownWords < 0) ? 0 : m->shownWords;
+    if (m->shownWords >= m->pageWords && m->wait == 0) {
+        m->status = m->state = 2;
         if (*m->text == 0) {
-            m->sub = 3;
+            m->status = 3;
         }
         m->fn[5] = _TOWaitMessageWaitNormal;
         m->fn[7] = TOTextScrollStep;
     }
     TOTextScrollTick(m);
-    m->x90 = (m->x90 > m->x98) ? m->x98 : (m->x90 < 0) ? 0 : m->x90;
+    m->shownWords = (m->shownWords > m->pageWords) ? m->pageWords : (m->shownWords < 0) ? 0 : m->shownWords;
     return 0;
 }
 
@@ -694,25 +694,25 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
     g_TOTextItem = win->pageItem;
     p->box = win->box;
     g_TOTextItem.col = win->color;
-    p->f12 = win->h1A;
-    win->x8C = 0;
+    p->f12 = win->fontMode;
+    win->wordIndex = 0;
     start_x = win->box.x0;
-    while (win->x8C < win->x90) {
+    while (win->wordIndex < win->shownWords) {
         switch (TOGetGroup(*win->cursor)) {
         case 4:
-            win->x8C++;
-            if (win->xA4 == 0 && win->x9C == 0 && win->x90 < win->x98) {
-                win->x90++;
+            win->wordIndex++;
+            if (win->wait == 0 && win->speed == 0 && win->shownWords < win->pageWords) {
+                win->shownWords++;
             }
             if (line == 0) {
                 if (win->creditName != 1) {
                     break;
                 }
-                if (win->h10 == 0x4000) {
+                if (win->albhed == 0x4000) {
                     p->f13 = 0;
                 }
                 TOGetFontInfo(win->cursor, buf);
-            } else if (win->h10 == 0x4000) {
+            } else if (win->albhed == 0x4000) {
                 switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
                     p->f13 = 0x60;
@@ -740,27 +740,27 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
                 start_x = p->box.x0;
             } else {
                 p->box.x0 = start_x;
-                if (win->h1A == 1) {
+                if (win->fontMode == 1) {
                     p->box.y0 += 0x16;
                 } else {
                     p->box.y0 += 0x14;
                 }
             }
             line++;
-            if (win->h0E == 1) {
+            if (win->centered == 1) {
                 TOAlignMessageCenter(win, win->cursor + 1, p);
             }
             break;
         case 2:
             if (win->cursor[0] == 9) {
                 if (win->cursor[1] >= 0xC0) {
-                    if (win->x8C >= win->x94) {
+                    if (win->wordIndex >= win->drawnWords) {
                         TOSetDrawInfo(win->cursor, win, p);
-                        win->x90 = ++win->x8C;
+                        win->shownWords = ++win->wordIndex;
                     } else {
-                        win->x8C++;
+                        win->wordIndex++;
                     }
-                } else if (win->x8C >= win->x94) {
+                } else if (win->wordIndex >= win->drawnWords) {
                     TOSetDrawInfo(win->cursor, win, p);
                 }
             } else {
@@ -769,9 +769,9 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
             break;
         case 3:
             if (line == 0 && win->creditName == 0) {
-                win->x8C += TOGetChangeMacroWordCount(win->id, win->cursor);
+                win->wordIndex += TOGetChangeMacroWordCount(win->id, win->cursor);
             } else {
-                if (win->h10 == 0x4000 && line > 0) {
+                if (win->albhed == 0x4000 && line > 0) {
                     p->f13 = 0x56;
                 }
                 TODrawChangeMacro2(win, win->cursor, p);
@@ -780,7 +780,7 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
         }
         win->cursor = (u8 *)TOSkipCode(win->cursor);
     }
-    win->x94 = win->x90;
+    win->drawnWords = win->shownWords;
     win->nextItem = *p;
     return 0;
 }
@@ -808,25 +808,25 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
     item = win->pageItem;
     item.box = win->box;
     item.col = win->color;
-    p->f12 = win->h1A;
-    win->x8C = 0;
+    p->f12 = win->fontMode;
+    win->wordIndex = 0;
     start_x = win->box.x0;
-    while (win->x8C < win->x90) {
+    while (win->wordIndex < win->shownWords) {
         switch (TOGetGroup(*win->cursor)) {
         case 4:
-            win->x8C++;
-            if (win->xA4 == 0 && win->x9C == 0 && win->x90 < win->x98) {
-                win->x90++;
+            win->wordIndex++;
+            if (win->wait == 0 && win->speed == 0 && win->shownWords < win->pageWords) {
+                win->shownWords++;
             }
             if (line == 0) {
                 if (win->creditName != 1) {
                     break;
                 }
-                if (win->h10 == 0x4000) {
+                if (win->albhed == 0x4000) {
                     p->f13 = 0;
                 }
                 TOGetFontInfo(win->cursor, buf);
-            } else if (win->h10 == 0x4000) {
+            } else if (win->albhed == 0x4000) {
                 switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
                     p->f13 = 0x60;
@@ -852,27 +852,27 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
                 start_x = p->box.x0;
             } else {
                 p->box.x0 = start_x;
-                if (win->h1A == 1 || win->h1A == 3) {
+                if (win->fontMode == 1 || win->fontMode == 3) {
                     p->box.y0 += 0x16;
                 } else {
                     p->box.y0 += 0x16;
                 }
             }
             line++;
-            if (win->h0E == 1) {
+            if (win->centered == 1) {
                 TOAlignMessageCenter(win, win->cursor + 1, p);
             }
             break;
         case 2:
             if (win->cursor[0] == 9) {
                 if (win->cursor[1] >= 0xC0) {
-                    if (win->x8C >= win->x94) {
+                    if (win->wordIndex >= win->drawnWords) {
                         TOSetDrawInfo(win->cursor, win, p);
-                        win->x90 = ++win->x8C;
+                        win->shownWords = ++win->wordIndex;
                     } else {
-                        win->x8C++;
+                        win->wordIndex++;
                     }
-                } else if (win->x8C >= win->x94) {
+                } else if (win->wordIndex >= win->drawnWords) {
                     TOSetDrawInfo(win->cursor, win, p);
                 }
             } else {
@@ -881,9 +881,9 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
             break;
         case 3:
             if (line == 0 && win->creditName == 0) {
-                win->x8C += TOGetChangeMacroWordCount(win->id, win->cursor);
+                win->wordIndex += TOGetChangeMacroWordCount(win->id, win->cursor);
             } else {
-                if (win->h10 == 0x4000 && line > 0) {
+                if (win->albhed == 0x4000 && line > 0) {
                     p->f13 = 0x56;
                 }
                 TODrawMovieChangeMacro2(win, win->cursor, p);
@@ -892,7 +892,7 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
         }
         win->cursor = (u8 *)TOSkipCode(win->cursor);
     }
-    win->x94 = win->x90;
+    win->drawnWords = win->shownWords;
     win->nextItem = *p;
     return 0;
 }
@@ -924,27 +924,27 @@ int _TOSetNewPageMessageNamesp(TOMsgWindow *win)
         win->totalWords += TOGetWordCountLimit(win->id, D_00323910, 0);
     }
     if (win->creditName == 1) {
-        p = _TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
+        p = _TOGetMessageWH(win->id, p, &w, &h, win->fontMode, win->albhed | 3);
         if (w > 0) {
-            w += TOGetChangeMacroWidth(win->id, D_00323910, win->h1A);
+            w += TOGetChangeMacroWidth(win->id, D_00323910, win->fontMode);
         }
         win->prefixWidth = w;
-        _TOGetMessageWH(win->id, p, &win->h3C, &win->h3E, win->h1A, win->h10 | 1);
-        win->h3C += w;
-        win->x90 = win->totalWords;
+        _TOGetMessageWH(win->id, p, &win->textW, &win->textH, win->fontMode, win->albhed | 1);
+        win->textW += w;
+        win->shownWords = win->totalWords;
     } else {
-        p = _TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
-        _TOGetMessageWH(win->id, p, &win->h3C, &win->h3E, win->h1A, win->h10 | 1);
-        win->x90 = win->totalWords;
+        p = _TOGetMessageWH(win->id, p, &w, &h, win->fontMode, win->albhed | 3);
+        _TOGetMessageWH(win->id, p, &win->textW, &win->textH, win->fontMode, win->albhed | 1);
+        win->shownWords = win->totalWords;
     }
-    if (win->x9C == 0) {
-        win->x90++;
+    if (win->speed == 0) {
+        win->shownWords++;
     }
-    win->x94 = 0;
-    win->x98 = TOGetWordCount(win->id, win->pageStart);
+    win->drawnWords = 0;
+    win->pageWords = TOGetWordCount(win->id, win->pageStart);
     if (win->creditName == 1) {
         if (win->prefixWords > 0) {
-            win->x98 += TOGetWordCount(0, TOGetChangeMacroAddress(0, D_00323910));
+            win->pageWords += TOGetWordCount(0, TOGetChangeMacroAddress(0, D_00323910));
         }
     }
     if (win->prefixWords > 0) {
@@ -952,21 +952,21 @@ int _TOSetNewPageMessageNamesp(TOMsgWindow *win)
         if (win->creditName == 1) {
             cnt = win->totalWords;
         }
-        if (win->x98 == cnt) {
-            win->h02 = 1;
+        if (win->pageWords == cnt) {
+            win->hidden = 1;
         }
     }
-    x = win->x + (win->w - win->h3C) / 2;
-    y = win->y + (win->h - win->h3E) / 2;
-    TOSetRectDirect(&win->box.x0, x, y, win->h3C, win->h3E);
+    x = win->x + (win->w - win->textW) / 2;
+    y = win->y + (win->h - win->textH) / 2;
+    TOSetRectDirect(&win->box.x0, x, y, win->textW, win->textH);
     if (win->totalWords > 0) {
-        win->h0E = 0;
+        win->centered = 0;
     }
-    if (win->w1E == 1 && win->inputMode > 0) {
-        _TOScanSelecterWH(win->id, win->pageStart, win->h1A, 1);
+    if (win->hasInput == 1 && win->inputMode > 0) {
+        _TOScanSelecterWH(win->id, win->pageStart, win->fontMode, 1);
     }
     win->state = 1;
-    win->sub = 1;
+    win->status = 1;
     win->fn[5] = win->fn[7];
     win->pageItem = win->nextItem;
     return 0;
@@ -976,7 +976,7 @@ void TOAlignMessageCenter(TOMsgWindow *win, u8 *text, TextItem *out)
 {
     s16 size[2];
 
-    _TOGetMessageWH(win->id, text, &size[0], &size[1], win->h1A, 0x103);
+    _TOGetMessageWH(win->id, text, &size[0], &size[1], win->fontMode, 0x103);
     out->box.x0 = win->box.x0 + (win->box.x1 - win->box.x0 - size[0]) / 2;
 }
 
@@ -989,6 +989,6 @@ void TOAlignMessageRight(TOMsgWindow *win, u8 *text, TextItem *out)
 {
     s16 size[2];
 
-    _TOGetMessageWH(win->id, text, &size[0], &size[1], win->h1A, 3);
+    _TOGetMessageWH(win->id, text, &size[0], &size[1], win->fontMode, 3);
     out->box.x0 = win->box.x1 - size[0];
 }

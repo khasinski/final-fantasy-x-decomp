@@ -160,7 +160,7 @@ void Sg_MemSetCheck(u8 v)
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
-void Sg_MemSetFast(u8 v)
+void Sg_MemSetFast(int v)
 {
     g_SgMemFast = v;
 }

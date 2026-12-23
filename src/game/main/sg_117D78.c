@@ -457,17 +457,17 @@ void Sg_AccRequestCurrent(int unused)
     g_SgAccCurrentRequest = 0x1;
 }
 
-void Sg_AccSetDrawMap(s8 v)
+void Sg_AccSetDrawMap(int v)
 {
     g_SgAccDrawMapEnable = v;
 }
 
-void Sg_AccSetDrawChr(s8 v)
+void Sg_AccSetDrawChr(int v)
 {
     g_SgAccDrawChrEnable = v;
 }
 
-void Sg_AccEnableBG(s8 v)
+void Sg_AccEnableBG(int v)
 {
     g_SgAccBgEnable = v;
 }

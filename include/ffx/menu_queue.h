@@ -40,9 +40,10 @@ typedef struct PadBlock {
 } PadBlock;
 extern PadBlock D_003238D0;
 
-/* Four-entry request queue (c_2203B8): count, halfword args, word args. DEBT(NAME): guessed. */
+/* Queue of four entries, TOMenuQueuePushA and TOMenuQueuePushB.
+   DEBT(NAME): nothing calls the push functions or reads the entries, so the meaning of h and w is unknown. */
 typedef struct ReqQueue {
-    /* 0x00 */ s16 n;
+    /* 0x00 */ s16 count;
     /* 0x02 */ u8 pad02[2];
     /* 0x04 */ s16 h[4];
     /* 0x0C */ s32 w[4];

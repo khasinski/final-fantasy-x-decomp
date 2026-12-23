@@ -35,7 +35,7 @@ void MsDebugFill(int n) {
 
 void MsBtlReadInit(void) {
     g_BtlMonScriptBinCount = 0;
-    D_003172F0.f59 = D_003172F0.f5A = 0;
+    D_003172F0.weaponReadIndex = D_003172F0.monsterReadIndex = 0;
     g_MsBtlReadSoundBank = 0;
 }
 
@@ -73,8 +73,8 @@ void MsBtlReadManage(void)
     BtlChr *c;
     int id;
 
-    if (D_003172F0.f48 != 0 && (s8)D_003172F0.f49 != 0) {
-        D_003172F0.f49--;
+    if (D_003172F0.readDelayOn != 0 && (s8)D_003172F0.readDelay != 0) {
+        D_003172F0.readDelay--;
         return;
     }
     s = &D_003172F0.sceneBanks[1];
@@ -88,8 +88,8 @@ void MsBtlReadManage(void)
         {
             void *p = s->handle;
             D_003172F0.battlePhase = 6;
-            MsBattleExeSetIndex(D_003172F0.f2109, D_003172F0.f1C);
-            GetCD()->readFile(D_003172F0.f1C, p, MsBtlReadFileDone, 0);
+            MsBattleExeSetIndex(D_003172F0.f2109, D_003172F0.battleSceneFile);
+            GetCD()->readFile(D_003172F0.battleSceneFile, p, MsBtlReadFileDone, 0);
         }
         break;
     case 7:
@@ -99,8 +99,8 @@ void MsBtlReadManage(void)
             D_003172F0.battlePhase = 9;
             D_003172F0.placeChrsOnRead = 1;
             {
-                int fld = (u16)D_003172F0.f1984 & 0x3FF;
-                if ((u16)D_003172F0.f1984 & 0x400) {
+                int fld = (u16)D_003172F0.battleMapNo & 0x3FF;
+                if ((u16)D_003172F0.battleMapNo & 0x400) {
                     yiBattleMapReadNB(fld, 0);
                 } else {
                     yiFieldMapReadNB(fld, 0);
@@ -131,7 +131,7 @@ void MsBtlReadManage(void)
             g_SaveData.menu.battleCount++;
         }
         MsAtelRequestCamera(0, 0xFF, 0x18, 0xFFFF, 0, 1, 0, 0);
-        D_003172F0.f49 = 0x3C;
+        D_003172F0.readDelay = 0x3C;
         for (i = 0; i < 18; i++) {
             c = MsGetChr(i);
             MsSetChrVisibleEvent(i, 0);
@@ -148,7 +148,7 @@ void MsBtlReadManage(void)
     case 11:
         for (i = 0; i < 18; i++) {
             c = MsGetChr(i);
-            id = c->f0C;
+            id = c->id;
             if (c->participation.bytes.active != 0) {
                 btlgetdata.present[id] = 1;
                 MsBtlReadCueRegist(0, id, id, c->modelId, 1);
@@ -156,7 +156,7 @@ void MsBtlReadManage(void)
         }
         for (i = 0; i < 18; i++) {
             c = MsGetChr(i);
-            id = c->f0C;
+            id = c->id;
             if (c->participation.bytes.active != 0) {
                 MsBtlReadCueRegistChrWeapon(id, 3);
             }
@@ -167,7 +167,7 @@ void MsBtlReadManage(void)
             break;
         }
         MsAtelRequestCamera(0, 0xFF, 0x75, 0xFFFF, 0, 1, 0, 0);
-        D_003172F0.f49 = 0x3C;
+        D_003172F0.readDelay = 0x3C;
         MsBtlReadMonster();
         break;
     case 14:
@@ -177,7 +177,7 @@ void MsBtlReadManage(void)
         for (i = 0; i < 8; i++) {
             id = i + 20;
             c = MsGetChr(id);
-            if (c->fE != 0xFFFF && ((s8 *)c)[0x24] != 0) {
+            if (c->chrNum != 0xFFFF && ((s8 *)c)[0x24] != 0) {
                 s32 f04 = c->modelId;
                 s32 f08 = c->motionGroupId;
                 MsBtlReadCueRegist(0, id, id, f04, 0);
@@ -191,7 +191,7 @@ void MsBtlReadManage(void)
             break;
         }
         MsAtelRequestCamera(0, 0xFF, 0x76, 0xFFFF, 0, 1, 0, 0);
-        D_003172F0.f49 = 0x3C;
+        D_003172F0.readDelay = 0x3C;
         D_003172F0.battlePhase = 16;
     case 16:
         D_003172F0.battlePhase = 17;
@@ -200,7 +200,7 @@ void MsBtlReadManage(void)
     case 19:
         for (i = 0; i < 18; i++) {
             c = MsGetChr(i);
-            id = c->f0C;
+            id = c->id;
             if (c->participation.bytes.active != 0) {
                 MsBtlReadCueRegist(2, id, id, c->motionGroupId, 2);
             }
@@ -294,10 +294,10 @@ int MsBtlReadSetScene(void) {
         MsSetRamChrData();
         MsPushBtlPosAll();
         MsBtlBridgeEvent2Btl();
-        AtelEventRemoveForBattle(D_003172F0.f1984);
+        AtelEventRemoveForBattle(D_003172F0.battleMapNo);
         Sg_SetPlayer(0);
         Sg_IdSetEffectTableIndex(1);
-        if (AtelGetNowEventJumpMapNo() != D_003172F0.f1984) {
+        if (AtelGetNowEventJumpMapNo() != D_003172F0.battleMapNo) {
             next = 8;
         } else {
             next = 10;
@@ -308,13 +308,13 @@ int MsBtlReadSetScene(void) {
 }
 
 int MsBtlReadMonster(void) {
-    int i = (s8)D_003172F0.f5A;
+    int i = (s8)D_003172F0.monsterReadIndex;
     CdReadArgs sp0;
 
     D_003172F0.battlePhase = 0xD;
     for (; i < 8; i++) {
         BtlChr *m = MsGetMon(i);
-        if (m->fE != 0xFFFF) {
+        if (m->chrNum != 0xFFFF) {
             int id;
             int sz;
             GetCD()->f10(0x10);
@@ -326,9 +326,9 @@ int MsBtlReadMonster(void) {
                 for (j = 0; j < i; j++) {
                     BtlChr *m2 = MsGetMon(j);
                     void *sharedFile;
-                    if (m2->fE == m->fE && (sharedFile = m2->file.buffer) != 0) {
-                        m->f11 = 0;
-                        m->f14 = j + 20;
+                    if (m2->chrNum == m->chrNum && (sharedFile = m2->file.buffer) != 0) {
+                        m->ownsResources = 0;
+                        m->ownerId = j + 20;
                         buf = sharedFile;
                         break;
                     }
@@ -338,7 +338,7 @@ int MsBtlReadMonster(void) {
                     buf = user_malloc(sz, 5, g_MsMonDataMemLabel, -1);
                     sp0.key = i;
                     m->file.buffer = buf;
-                    D_003172F0.f5A = i + 1;
+                    D_003172F0.monsterReadIndex = i + 1;
                     GetCD()->readFile(id, buf, MsBtlReadMonsterDone, &sp0);
                     return -1;
                 } else {
@@ -361,7 +361,7 @@ void MsBtlReadMonsterDone(CdReadRequest *req) {
 void Mon_AttachData(int id) {
     BtlChr *c = MsGetMon(id);
     BattleMonsterFile *h = c->file.monsterFile;
-    s8 se = c->f11;
+    s8 se = c->ownsResources;
     int n = h->sectionCount;
 
     c->battleScript = (ScrBlobQ *)((u8 *)h + h->scriptOffset);
@@ -397,7 +397,7 @@ void Mon_LoadAll(void) {
 
         if (c->file.buffer != 0) {
             n++;
-            func_002F0008(name, g_MsMonsterNameFmt, c->fE & 0x3FF);
+            func_002F0008(name, g_MsMonsterNameFmt, c->chrNum & 0x3FF);
             MsAtelRegist(1, name, c->battleScript);
         }
         i++;
@@ -417,11 +417,11 @@ void MsMonShuffleVariants(void) {
 
     for (i = 20; i < 28; i++) {
         BtlChr *c = MsGetChr(i);
-        if (c->f10 != 0 && c->f11 != 0) {
+        if (c->inUse != 0 && c->ownsResources != 0) {
             int count = 1;
             int j;
             for (j = i + 1; j < 28; j++) {
-                if (i == MsGetChr(j)->f14) {
+                if (i == MsGetChr(j)->ownerId) {
                     count++;
                 }
             }
@@ -431,7 +431,7 @@ void MsMonShuffleVariants(void) {
                 }
                 for (j = i; j < 28; j++) {
                     BtlChr *t = MsGetChr(j);
-                    if (i == t->f14) {
+                    if (i == t->ownerId) {
                         int idx = brnd(MsGetRndChr(j, 0)) % count;
                         int k;
                         count--;
@@ -493,13 +493,13 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
 }
 
 int MsBtlReadWeapon(void) {
-    int i = (s8)D_003172F0.f59;
+    int i = (s8)D_003172F0.weaponReadIndex;
     D_003172F0.battlePhase = 0x12;
     for (; i < 0x12; i++) {
         BtlChr *c = MsGetChr(i);
         if (i < 0x12 && c->participation.bytes.active != 0) {
             if (MsCDreadWeapon(i, c, 0) == 0) {
-                D_003172F0.f59 = i + 1;
+                D_003172F0.weaponReadIndex = i + 1;
                 return -1;
             }
         }
@@ -511,7 +511,7 @@ int MsBtlReadWeapon(void) {
 void MsAttachWeaponData(int id) {
     BtlChr *c = MsGetChr(id);
     BattleSoundBank *p = c->file.soundBank;
-    s8 f11 = c->f11;
+    s8 f11 = c->ownsResources;
     int n = p->sectionCount;
 
     if (f11 != 0) {
@@ -577,9 +577,9 @@ void MsBtlReadPlayerProcess(int id, int mode) {
     int f04;
     Chr *chr;
 
-    c->f38 = 1;
+    c->motionReady = 1;
     c->specialWeaponMotionPending = 0;
-    c->f40 = 1.0f;
+    c->opacity = 1.0f;
     c->params.shownStatusColor = -1;
     MsEffectResetMotionDisable(c);
     f04 = c->modelId;
@@ -595,20 +595,20 @@ void MsBtlReadPlayerProcess(int id, int mode) {
     MsSetMotion(id, 0x27, 0, 0, 1, 0, 0);
     switch (mode) {
     case 10:
-        c->fB0 = 0xFF;
+        c->currentMotion = 0xFF;
         mot = 0x39;
         c->motionSpeedNormal = 0xFFFF;
         break;
     case 6:
         c->directionChangeFlag = 1;
-        c->fB0 = 0xFF;
+        c->currentMotion = 0xFF;
         c->motionSpeedNormal = 0xFFFF;
         mot = 0x32;
         MsGetChrEscapePos(id, pos);
         MsSetChrPosReset(id, pos);
         break;
     case 8:
-        c->fB0 = 0xFF;
+        c->currentMotion = 0xFF;
         mot = 0;
         msSetChrBodyHit(c, 2, 0);
         MsGetChrBtlPos(id, pos);
@@ -626,7 +626,7 @@ void MsBtlReadPlayerProcess(int id, int mode) {
             MsSetChrVisibleAppear(id, 0);
         }
     } else {
-        c->adjustPos = MsCheckBtlPos(id, c, c->f34);
+        c->adjustPos = MsCheckBtlPos(id, c, c->gravityMode);
         MsSetMotion(id, mot, 0, 0, 1, 0, 0);
     }
 }
@@ -634,9 +634,9 @@ void MsBtlReadPlayerProcess(int id, int mode) {
 void MsBtlReadMonsterProcess(int id, int mode) {
     BtlChr *c = MsGetChr(id);
     int f04 = c->modelId;
-    if (c->fE != 0xFFFF && c->modelOn != 0) {
+    if (c->chrNum != 0xFFFF && c->modelOn != 0) {
         int mot;
-        c->f38 = 1;
+        c->motionReady = 1;
         MsEffectResetMotionDisable(c);
         if (c->ctbListOn != 0) {
             switch (c->params.iconType) {
@@ -664,7 +664,7 @@ void MsBtlReadMonsterProcess(int id, int mode) {
         MsActionRequest(id, 0xFF, 5, 0, 2, 0);
         MsSetMotion(id, 0x27, 0, 0, 1, 0, 0);
         if (c->appearMotionFlag & 2) {
-            c->fB0 = 0xFF;
+            c->currentMotion = 0xFF;
             c->hitTerminateFlag = 1;
             mot = 0x31;
         } else {
@@ -704,7 +704,7 @@ int MsPlaceMonsters(void) {
             n++;
             Ch_SetHideEvent(chr, 0);
             Ch_SetPos3(chr, v[0], v[1], v[2]);
-            if (c->fC7 == 0) {
+            if (c->appearSet == 0) {
                 MsSetChrVisibleAppear(i, 0);
             }
         }
@@ -751,8 +751,8 @@ void MsBtlReadCueManage(void)
             case 1:
                 break;
             case 2:
-                if (c->f11 != 0 && q->fileId != 0) {
-                    ChN_ReadSystemMGRPstart(q->fileId, c->f20);
+                if (c->ownsResources != 0 && q->fileId != 0) {
+                    ChN_ReadSystemMGRPstart(q->fileId, c->systemMotionType);
                     q->state = 1;
                 } else {
                     q->state = 2;
@@ -781,7 +781,7 @@ void MsBtlReadCueManage(void)
                 cont = 0;
                 break;
             case 2:
-                if (ChN_ReadSystemMGRPsync(q->fileId, c->f20) != 0) {
+                if (ChN_ReadSystemMGRPsync(q->fileId, c->systemMotionType) != 0) {
                     cont = 0;
                 } else {
                     q->state = 2;
@@ -797,7 +797,7 @@ void MsBtlReadCueManage(void)
                 BtlChr *c2;
                 int mode;
                 if (q->type == 2 && q->fileId != 0) {
-                    ChN_ReadSystemMGRP(q->fileId, c->f20);
+                    ChN_ReadSystemMGRP(q->fileId, c->systemMotionType);
                 }
                 mode = q->action;
                 c2 = MsGetChr(q->ownerId);

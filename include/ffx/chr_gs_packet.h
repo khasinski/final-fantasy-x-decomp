@@ -94,7 +94,7 @@ typedef struct ChrTextureUpload {
     /* 0x66 */ u16 blocks;
     /* 0x68 */ s16 fixedBase;
     /* 0x6A */ u16 tbp;
-    /* 0x6C */ union { int i; u16 h; } n; /* DEBT(TYPE): written as int, read back as u16 */
+    /* 0x6C */ int clutBlocks; /* set by Ch_TextureSetClut only */
 } ChrTextureUpload;
 
 void Sg_GsloadSetBase(ChrTextureUpload *t);

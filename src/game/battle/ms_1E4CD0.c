@@ -11,10 +11,10 @@ void MsEffectChrMotionOut(u8 id)
 {
     BtlChr *c = MsGetChr(id);
 
-    if (c->fABF == 0) {
+    if (c->effectMotionOut == 0) {
         g_BtlChrMotionOutStarted = 1;
-        c->fABF = 1;
-        c->fF6 = 0;
+        c->effectMotionOut = 1;
+        c->dying = 0;
         c->battlePosition.kind += BTL_POS_ESCAPE_DELTA;
         c->movePosition.kind = c->battlePosition.kind;
         MsSetMotion(id, 0x12, 1, 0, 1, 0, 0);
@@ -26,11 +26,11 @@ void MsEffectChrMotionIn(u8 id)
     float pos[4];
     BtlChr *c = MsGetChr(id);
 
-    if (c->fABF != 0) {
-        c->fABF = 0;
+    if (c->effectMotionOut != 0) {
+        c->effectMotionOut = 0;
         c->battlePosition.kind -= BTL_POS_ESCAPE_DELTA;
         c->movePosition.kind = c->battlePosition.kind;
-        c->fB0 = 0xFF;
+        c->currentMotion = 0xFF;
         c->directionChangeFlag = 1;
         MsSetChrMoveFlag(id, 0);
         MsGetChrEscapePos(id, pos);
@@ -42,7 +42,7 @@ void MsEffectChrMotionIn(u8 id)
 }
 
 int MsEffectChrMotionSync(u8 id) {
-    return MsGetChr(id)->fF2 != 0;
+    return MsGetChr(id)->motionPlaying != 0;
 }
 
 int MsEffectChrGetLoveLoveMax(void) {
@@ -92,14 +92,14 @@ u8 *MsGetBattleList(int mode, int *out) {
     switch (mode) {
     case 5:
         for (i = 0; i < 0x12; i++) {
-            if (MsGetChr(i)->f10 != 0 && MsGetRamChrSummon(i) != 0) {
+            if (MsGetChr(i)->inUse != 0 && MsGetRamChrSummon(i) != 0) {
                 res[count++] = i;
             }
         }
         break;
     case 8:
         for (i = 0; i < 0x12; i++) {
-            if (MsGetChr(i)->f10 != 0) {
+            if (MsGetChr(i)->inUse != 0) {
                 res[count++] = i;
             }
         }
@@ -110,13 +110,13 @@ u8 *MsGetBattleList(int mode, int *out) {
             BtlChr *c;
             id = g_BtlParty[i];
             c = MsGetChr(id);
-            if (id != 0xFF && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (id != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 res[count++] = id;
             }
         }
         for (i = 0; i < 0x12; i++) {
             BtlChr *c = MsGetChr(i);
-            if ((c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) || D_003172F0.f2119 == i) {
+            if ((c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) || D_003172F0.exchangedForSummonId == i) {
                 int add = 1;
                 for (j = 0; j < count; j++) {
                     if (res[j] == i) {
@@ -135,7 +135,7 @@ u8 *MsGetBattleList(int mode, int *out) {
     case 11:
         for (i = 0; i < 8; i++) {
             BtlChr *c = MsGetMon(i);
-            if (c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 res[count++] = i + 0x14;
             }
         }
@@ -143,7 +143,7 @@ u8 *MsGetBattleList(int mode, int *out) {
     case 19:
         for (i = 0; i < 8; i++) {
             BtlChr *c = MsGetMon(i);
-            if (c->fE != 0xFFFF && c->cursorOn != 0) {
+            if (c->chrNum != 0xFFFF && c->cursorOn != 0) {
                 res[count++] = i + 0x14;
             }
         }
@@ -153,13 +153,13 @@ u8 *MsGetBattleList(int mode, int *out) {
             BtlChr *c;
             id = D_003172F0.reserves[i];
             c = MsGetChr(id);
-            if (id != 0xFF && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && D_003172F0.f2119 != i) {
+            if (id != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && D_003172F0.exchangedForSummonId != i) {
                 res[count++] = id;
             }
         }
         for (i = 0; i < 8; i++) {
             BtlChr *c = MsGetChr(i);
-            if (c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && D_003172F0.f2119 != i) {
+            if (c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && D_003172F0.exchangedForSummonId != i) {
                 int add = 1;
                 for (j = 0; j < count; j++) {
                     if (res[j] == i) {
@@ -200,7 +200,7 @@ u8 *MsGetTargetList(int characterId, int *out) {
         if (cmd != 0) {
             mask = cmd->actions[cmd->actionIndex].targets;
         } else {
-            mask = c->fA80;
+            mask = c->targets;
         }
         seen = 0;
         for (i = 0; i < 7; i++) {
@@ -232,15 +232,15 @@ u8 *MsGetTargetList(int characterId, int *out) {
 int MsGetChrLinkSet(int id, int mask) {
     if (!((mask >> id) & 1)) {
         BtlChr *c = MsGetChr(id);
-        int parent = c->fFF;
+        int parent = c->linkParent;
         mask |= 1 << id;
         if (parent != 0xFF) {
             mask = MsGetChrLinkSet(parent, mask);
         }
-        if (c->f100 != 0) {
+        if (c->linkCount != 0) {
             int i;
             for (i = 0; i < 31; i++) {
-                parent = MsGetChr(i)->fFF;
+                parent = MsGetChr(i)->linkParent;
                 if (parent == id) {
                     mask = MsGetChrLinkSet(i, mask);
                 }
@@ -655,7 +655,7 @@ int Native_7033_btlSetEnMapID(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != 0xFF) {
-        MsGetChr(id)->f32 = flag;
+        MsGetChr(id)->enMapId = flag;
     }
     return 0;
 }
@@ -688,8 +688,8 @@ int Native_700a_btlSetHeight(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         BtlChr *c = MsGetChr(id);
-        c->f1CC = v;
-        c->f1F8 = f;
+        c->heightMode = v;
+        c->battleHeightOffset = f;
         MsSetChrHeight(id);
     }
     return 0;
@@ -786,7 +786,7 @@ int Native_702f_btlOut(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
         if (chr != 0 && c->condition.bytes.stone == 0) {
             s8 s;
             Ch_ResetMotion(chr);
-            s = c->f20;
+            s = c->systemMotionType;
             Ch_SetSysMotion(chr, s, ms_motion_trans(c, 1));
         }
         MsSetChrVisibleAppear(id, 0);
@@ -874,18 +874,18 @@ int Native_703e_btlWait_Poll(void) {
             BtlChr *c = MsGetChr(i);
             int hit = 0;
 
-            if (c->participation.bytes.active != 0 && (c->adjustPos != 0 || c->fF2 != 0 || c->effectState != 0)) {
+            if (c->participation.bytes.active != 0 && (c->adjustPos != 0 || c->motionPlaying != 0 || c->effectState != 0)) {
                 D_003172F0.effects.bytes.effectId = 0xDF;
                 D_003172F0.effects.bytes.actorId = i;
                 if (D_003172F0.debugTrace != 0) {
-                    func_002EF240(g_MsWaitIdleChrMotionFmt, i, c->adjustPos, c->fF2, c->effectState);
+                    func_002EF240(g_MsWaitIdleChrMotionFmt, i, c->adjustPos, c->motionPlaying, c->effectState);
                 }
                 hit = 1;
-            } else if (c->f10 != 0 && (c->fF6 != 0 || c->fAB0 != 0)) {
+            } else if (c->inUse != 0 && (c->dying != 0 || c->actionState != 0)) {
                 D_003172F0.effects.bytes.effectId = 0xDD;
                 D_003172F0.effects.bytes.actorId = i;
                 if (D_003172F0.debugTrace != 0) {
-                    func_002EF240(g_MsWaitIdleChrDeathFmt, i, c->fF6, c->fAB0);
+                    func_002EF240(g_MsWaitIdleChrDeathFmt, i, c->dying, c->actionState);
                 }
                 hit = 1;
             }
@@ -1102,9 +1102,9 @@ int Native_70b4_btlFadeOutWeapon(Actor *ctx)
 
     if (id != 0xFF) {
         c = MsGetChr(id);
-        c->fC25 = 8;
+        c->weaponFadeFrames = 8;
         MsResetWeaponEffectAttribute(id, c);
-        MsWeaponSetTransparent(id, c->fC24, c->fC25);
+        MsWeaponSetTransparent(id, c->weaponReadSlot, c->weaponFadeFrames);
     }
     return 0;
 }
@@ -1283,9 +1283,9 @@ int Native_7126_btlSetChrNoDispose(Actor *ctx, AtelOpState *unused, ScriptCtx *a
     if (id < 0) {
         id = 0xFF;
     } else {
-        MsGetChr(id)->f3E = 1;
+        MsGetChr(id)->noDispose = 1;
         for (i = 0; i < 2; i++) {
-            MsGetWeapon(id, i)->f3E = 1;
+            MsGetWeapon(id, i)->noDispose = 1;
         }
     }
     return id;
@@ -1314,10 +1314,10 @@ int Native_7012_btlTerminateEffect(Actor *ctx)
             c->effectState = 3;
             break;
         case 9:
-            c->fF2 = 0;
+            c->motionPlaying = 0;
             break;
         default:
-            c->fF2 = 0;
+            c->motionPlaying = 0;
             break;
         }
     }
@@ -1330,11 +1330,11 @@ int Native_7016_btlTerminateMotion(Actor *a, void *op, ScriptCtx *ctx) {
     u32 id = *idp;
     BtlChr *c = MsGetChr(id);
 
-    if (id != 0xFF && c->fB3 == 0) {
+    if (id != 0xFF && c->motionDisabled == 0) {
         MsTerminateMotion(c);
-        c->fB2 = motion;
+        c->nextMotion = motion;
         if (g_BtlDebugTrace != 0) {
-            func_002EF240(g_MsMotionTerminateFmt, id, motion, c->fF2, c->hitTerminateFlag);
+            func_002EF240(g_MsMotionTerminateFmt, id, motion, c->motionPlaying, c->hitTerminateFlag);
         }
     }
     return 0;

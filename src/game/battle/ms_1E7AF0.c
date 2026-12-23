@@ -31,7 +31,7 @@ int Native_7031_btlStartMotion(Actor *a) {
     int id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c = MsGetChr(id);
     if (id != 0xFF) {
-        c->fF2 = 1;
+        c->motionPlaying = 1;
     }
     return 0;
 }
@@ -43,7 +43,7 @@ int ms_motion_trans(BtlChr *c, int v) {
 
     switch (v) {
     case 1:
-        r = c->fB1;
+        r = c->waitMotion;
         break;
     case 2:
         switch (sel) {
@@ -152,12 +152,12 @@ int Battle_ScriptPlayMotion(Actor *a, void *unused, ScriptCtx *ctx, int flag) {
         BtlChr *c = MsGetChr(id);
         Chr *w = c->chr;
         c->fF4 = 1;
-        if (w != 0 && c->f38 != 0) {
+        if (w != 0 && c->motionReady != 0) {
             int hi = mot & 0x8000;
             mot = ms_motion_trans(c, mot & ~0x8000);
-            if (c->fB3 == 0 && mot >= 0) {
+            if (c->motionDisabled == 0 && mot >= 0) {
                 Ch_ResetMotion(w);
-                Ch_SetSysMotion(w, c->f20, mot);
+                Ch_SetSysMotion(w, c->systemMotionType, mot);
                 if (hi != 0) {
                     Ch_MotionSetNextHokan(w, 0);
                     Ch_MotionSetHokan(w, 0);
@@ -165,22 +165,22 @@ int Battle_ScriptPlayMotion(Actor *a, void *unused, ScriptCtx *ctx, int flag) {
                     if ((c->flags & 0x80) == 0) {
                         Ch_MotionSetNextHokan(w, 0);
                     }
-                    Ch_MotionSetHokan(w, MsMotBinFrame(id, c, mot, c->fB0));
+                    Ch_MotionSetHokan(w, MsMotBinFrame(id, c, mot, c->currentMotion));
                 }
                 if (c->motionSpeedNormalStart != 0) {
                     c->motionSpeedNormalStart = 0;
                     msMoveReset(c);
                 }
-                c->fB0 = mot;
+                c->currentMotion = mot;
                 c->attackReturnFlag = flag;
                 MsCalcMotionSpeed(c);
                 r = Ch_GetSeqFrame(w);
                 if (r > 0) {
                     int div;
-                    if (c->fC4 == 1) {
-                        div = (u16)c->fC2;
+                    if (c->effectMotionSpeedOn == 1) {
+                        div = (u16)c->effectMotionSpeed;
                     } else {
-                        div = (c->fBC * c->scaleMultiplier) / 8;
+                        div = (c->motionSpeed * c->scaleMultiplier) / 8;
                     }
                     if (div != 0) {
                         r = (r << 8) / div;
@@ -205,12 +205,12 @@ int Native_706f_btlSetMotion2(Actor *a, AtelOpState *u, ScriptCtx *c) {
 
 int Native_70a3_btlSetMotionAbs(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     BtlChr *c = MsGetChr(*AtelGetBattleIdAdrs2(a));
-    s8 old = c->f38;
-    c->f38 = 1;
+    s8 old = c->motionReady;
+    c->motionReady = 1;
     Battle_ScriptPlayMotion(a, unused, ctx, 0);
-    c->f38 = old;
+    c->motionReady = old;
     if (c->fF4 != 0) {
-        c->fB3 = 1;
+        c->motionDisabled = 1;
     }
     return old;
 }
@@ -234,7 +234,7 @@ int Native_7008_btlWaitMotion(Actor *ctx)
     if (id != 0xFF) {
         c = MsGetChr(id);
         w = c->chr;
-        if (c->fB3 != 0) {
+        if (c->motionDisabled != 0) {
             r = 0;
         } else if (w != 0) {
             r = MsWaitMotionPick(w, c, 5);
@@ -377,9 +377,9 @@ int Native_7045_btlDistTargetFrame(Actor *a, AtelOpState *b, ScriptCtx *c) {
 }
 
 float MsCueMoveSpeed(BtlChr *c) {
-    float f = c->f194;
-    if (c->f0C == 0x1D) {
-        if (MsGetChr(c->f14)->fBB != 0) {
+    float f = c->cueMoveSpeed;
+    if (c->id == 0x1D) {
+        if (MsGetChr(c->ownerId)->doubleAttackDistance != 0) {
             f += f;
         }
     }
@@ -394,17 +394,17 @@ int Native_70b0_btlDistTargetFrame2(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
     int r = Battle_ChrMoveFlags(c);
     int count = c->attackMotionFrame;
 
-    if (c->fBC < c->motionSpeedNormal) {
-        count = (count * c->fBC) / c->motionSpeedNormal;
+    if (c->motionSpeed < c->motionSpeedNormal) {
+        count = (count * c->motionSpeed) / c->motionSpeedNormal;
     }
     if (r & 3) {
         float step;
         float max_step;
         float accel;
-        dist -= c->f17C;
-        step = c->f18C;
+        dist -= c->attackDistance;
+        step = c->cueMoveInitialSpeed;
         max_step = MsCueMoveSpeed(c);
-        accel = c->f190;
+        accel = c->cueMoveAccel;
         while ((double)dist > 0.0) {
             step += accel;
             if (max_step < step) {
@@ -510,7 +510,7 @@ int Native_701f_btlChgWaitMotion(Actor *ctx, AtelOpState *unused, ScriptCtx *arg
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != 0xFF) {
-        MsGetChr(id)->fB1 = v;
+        MsGetChr(id)->waitMotion = v;
     }
     return 0;
 }
@@ -549,7 +549,7 @@ int MsGetBasicDivide(int id, int div, int mode) {
     MsGetChrDir(id, sp0);
     a = MsNearRag(0.0f, sp0[0]);
     sp0[0] = a;
-    b = MsNearRag(a, chr->f1D4[chr->f1D1]);
+    b = MsNearRag(a, chr->battleDirections[chr->battleDirectionIndex]);
     diff = b - sp0[0];
     if (mode != 0) {
         k = (int)((diff * 180.0f / 3.1415927f + 360.0f) * (float)div / 360.0f);
@@ -600,7 +600,7 @@ int Native_7107_btlDirPosBasic2(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int n = AtelPopStackInteger(a, ctx);
     BtlChr *c = MsGetChr(*AtelGetBattleIdAdrs2(a));
 
-    return (MsDirTurn(c, c->f1D4[c->f1D1]) - c->f150[0]) / 3.1415927f * (float)n;
+    return (MsDirTurn(c, c->battleDirections[c->battleDirectionIndex]) - c->f150[0]) / 3.1415927f * (float)n;
 }
 
 int Native_7028_btlSetScale(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
@@ -610,9 +610,9 @@ int Native_7028_btlSetScale(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         BtlChr *c = MsGetChr(id);
-        c->f60 = z;
-        c->f64 = y;
-        c->f68 = x;
+        c->scaleX = z;
+        c->scaleY = y;
+        c->scaleZ = x;
         if (c->chr != 0) {
             Ch_SetScale(c->chr, 7, z, y, x);
         }
@@ -625,7 +625,7 @@ int Native_70bf_btlSetBindScale(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         BtlChr *c = MsGetChr(id);
-        c->f6C = f;
+        c->bindScale = f;
         if (c->chr != 0) {
             Ch_BindSetScale(c->chr, f);
         }
@@ -672,9 +672,9 @@ s32 Native_7032_btlSetChrBtlDir(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2)
     do {
         if ((mask >> var_18) & 1) {
             temp_2_2 = MsGetChr(var_18);
-            temp_2_2->f1D2 = 1;
-            temp_2_2->f1D4[0] = temp_f20;
-            temp_2_2->f1D4[1] = temp_f20;
+            temp_2_2->battleDirectionFixed = 1;
+            temp_2_2->battleDirections[0] = temp_f20;
+            temp_2_2->battleDirections[1] = temp_f20;
         }
         var_18 += 1;
     } while (var_18 < 0x1F);
@@ -714,7 +714,7 @@ int Native_703a_btlSetSpeed(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
     float v = AtelPopStackInteger(a, ctx);
     u8 id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
-        MsGetChr(id)->fBC = v;
+        MsGetChr(id)->motionSpeed = v;
     }
     return 0;
 }
@@ -732,7 +732,7 @@ int Native_704e_btlSetDeathPattern(Actor *ctx, AtelOpState *unused, ScriptCtx *a
     if (id != 0xFF) {
         c = MsGetChr(id);
         c->deathPattern = v;
-        c->fB6 = v;
+        c->defaultDeathPattern = v;
     }
     return 0;
 }
@@ -779,7 +779,7 @@ void Native_7075_btlReqWeaponMotion(Actor *a, int *out, ScriptCtx *ctx) {
         if ((mask >> i) & 1) {
             o = MsGetWeaponSpecial(i, 0);
             if (o != 0) {
-                MsSetMotion(o->f0C, y, x, 0, 1, a, &res);
+                MsSetMotion(o->id, y, x, 0, 1, a, &res);
                 if (res) {
                     r = 1;
                 }
@@ -800,7 +800,7 @@ int MsAnyChrMotion(int mask)
 
     for (i = 0; i < 31; i++) {
         if ((mask >> i) & 1) {
-            if (MsGetChr(i)->fF2 != 0) {
+            if (MsGetChr(i)->motionPlaying != 0) {
                 r = 1;
             }
         }
@@ -844,12 +844,12 @@ int Native_7052_btlChrLink(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     y = Battle_FirstSelectedActor(id, y, 0, 1);
     if (x >= 0 && y >= 0) {
         c = MsGetChr(x);
-        c->f101 = v;
-        c->fFF = y;
+        c->linkElement = v;
+        c->linkParent = y;
         msSetChrBodyHit(c, 0, 0);
         MsGetChrPosFromBtlChr(c, pos);
         MsSetChrPos(x, pos);
-        MsGetChr(y)->f100++;
+        MsGetChr(y)->linkCount++;
     }
     return 0;
 }
@@ -884,7 +884,7 @@ int Native_7058_btlCheckMotionNum(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     if (h >= 0) {
         c = MsGetChr(h);
         x = ms_motion_trans(c, x);
-        if (c->fB0 == x) return 0;
+        if (c->currentMotion == x) return 0;
     }
     return -1;
 }

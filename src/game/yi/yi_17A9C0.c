@@ -160,7 +160,7 @@ typedef struct YiFogChunk100 {
     YiRgba backColor[3];
 } YiFogChunk100;
 
-void yiFogLoadWithoutAngles(Sys597F00 *ctx, YiFogChunk100 *record) {
+void yiFogLoadWithoutAngles(YiRenderWork *ctx, YiFogChunk100 *record) {
     YiRgba *dst;
     YiRgba *src;
     s32 i;
@@ -310,7 +310,7 @@ typedef struct {
     float vector[4];
 } YiFogChunk;
 
-void yiFogLoad(Sys597F00 *ctx, YiFogChunk *record) {
+void yiFogLoad(YiRenderWork *ctx, YiFogChunk *record) {
     float *vector = record->vector;
     YiRgba *dst;
     YiRgba *src;
@@ -330,10 +330,10 @@ void yiFogLoad(Sys597F00 *ctx, YiFogChunk *record) {
         dst++;
         src++;
     } while (i >= 0);
-    yiCopyVec4(ctx->v68250, vector);
+    yiCopyVec4(ctx->battleCenter, vector);
 }
 
-void yiFogSave(YiFogChunk *record, Sys597F00 *ctx) {
+void yiFogSave(YiFogChunk *record, YiRenderWork *ctx) {
     float *vector = record->vector;
     YiRgba *dst;
     YiRgba *src;
@@ -353,7 +353,7 @@ void yiFogSave(YiFogChunk *record, Sys597F00 *ctx) {
         dst++;
         src++;
     } while (i >= 0);
-    yiCopyVec4(vector, ctx->v68250);
+    yiCopyVec4(vector, ctx->battleCenter);
 }
 
 void yiTexHeaderSave(YiTexHeaderChunk *d, Q3Res *s) {
@@ -376,18 +376,18 @@ void yiTexHeaderLoad(Q3Res *d, YiTexHeaderChunk *s) {
     d->h = s->h;
 }
 
-void yiCopyRecordFourVec4(R2Cpy10 *d, R2Cpy10 *s) {
-    d->h0 = s->h0;
-    d->w4 = s->w4;
-    d->h2 = s->h2;
-    d->w8 = s->w8;
-    yiCopyVec4(d->sub[0], s->sub[0]);
-    yiCopyVec4(d->sub[1], s->sub[1]);
-    yiCopyVec4(d->sub[2], s->sub[2]);
-    yiCopyVec4(d->sub[3], s->sub[3]);
+void yiCopyRecordFourVec4(YiAnimInterpKey *d, YiAnimInterpKey *s) {
+    d->h00 = s->h00;
+    d->w04 = s->w04;
+    d->h02 = s->h02;
+    d->w08 = s->w08;
+    yiCopyVec4(d->f10, s->f10);
+    yiCopyVec4(d->f20, s->f20);
+    yiCopyVec4(d->f30, s->f30);
+    yiCopyVec4(d->f40, s->f40);
 }
 
-void yiLoadMatrixChunk(Sys597F00 *a, YiVectorChunk *b) {
+void yiLoadMatrixChunk(YiRenderWork *a, YiVectorChunk *b) {
     int i;
     int j;
     a->w68260 = b->count;
@@ -398,7 +398,7 @@ void yiLoadMatrixChunk(Sys597F00 *a, YiVectorChunk *b) {
     }
 }
 
-void yiSaveMatrixChunk(Sys597F00 *a, YiVectorChunk *b) {
+void yiSaveMatrixChunk(YiRenderWork *a, YiVectorChunk *b) {
     int i;
     int j;
     b->count = a->w68260;
@@ -409,7 +409,7 @@ void yiSaveMatrixChunk(Sys597F00 *a, YiVectorChunk *b) {
     }
 }
 
-int yiMapFileRead(Sys597F00 *ctx, u8 *data);
+int yiMapFileRead(YiRenderWork *ctx, u8 *data);
 #if defined(_R5900) || defined(__R5900__)
 /* Two callers test the result, but the function is void: $v0 holds the result of
  * yiMapFileRead (a tail call, only made in a void function) or the 0x100 of the first test. */
@@ -468,12 +468,12 @@ void yiSendFrameRegsPacket(void) {
     func_002DA610(0, 0);
 }
 
-void yiLoadVramImage(Sys597F00 *ctx, void *tex, void *p);
+void yiLoadVramImage(YiRenderWork *ctx, void *tex, void *p);
 void sceVu0RotMatrixX(void *dst, void *src, float a);
 void sceVu0RotMatrixY(void *dst, void *src, float a);
 void Sg_MFIFOSync(void);
 
-int yiMapFileRead(Sys597F00 *ctx, u8 *data)
+int yiMapFileRead(YiRenderWork *ctx, u8 *data)
 {
     GsLoadImage gs_ctx;
     u32 info[5];
@@ -714,7 +714,7 @@ typedef struct {
 
 int yiSwizzleImage(int width, int height, u8 *src, u8 *dst);
 
-void yiLoadVramImage(Sys597F00 *ctx, void *texture, void *pixels)
+void yiLoadVramImage(YiRenderWork *ctx, void *texture, void *pixels)
 {
     register int nextBlock __asm__("$4");
     int block;
@@ -1224,7 +1224,7 @@ wait_finish:
     FlushCache(0);
 }
 
-void yiStoreVramToTextureData(Sys597F00 *ctx) {
+void yiStoreVramToTextureData(YiRenderWork *ctx) {
     GsStoreImage sp;
     sceGsSetDefStoreImage(&sp, 0x3C00, 1, 0, 0, 0, 0x40, 0x400);
     yiExecStoreImage(&sp, ctx->textureData);
@@ -1246,7 +1246,7 @@ typedef struct {
     u32 sub[8];
 } YiChunk40;
 
-int yiArc_GSmemwriteV110(Sys597F00 *ctx, const char *filename)
+int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
 {
     u32 hdr[16];
     u32 chunk[16];
@@ -1439,7 +1439,7 @@ typedef struct YiSub6 {
 
 void yiArc_packetwriteV110(void *ctx_p, const char *filename)
 {
-    Sys597F00 *ctx = (Sys597F00 *)ctx_p;
+    YiRenderWork *ctx = (YiRenderWork *)ctx_p;
     YiHdr3C8 hdr;
     u32 chunk[16];
     YiDObjChunk objChunk;

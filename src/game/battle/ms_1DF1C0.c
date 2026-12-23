@@ -11,10 +11,10 @@ void MsSEPtransInit(void) {
     g_SepTransCount = 0;
     D_00662EE8 = 0;
     for (i = 127; i >= 0; i--) {
-        D_003172F0.w175C[i] = 0;
+        D_003172F0.commonSepIds[i] = 0;
     }
-    D_003172F0.f1759 = 0;
-    D_003172F0.f175A = 0;
+    D_003172F0.commonSoundReady = 0;
+    D_003172F0.pendingCommonSoundTransfers = 0;
 }
 
 int MsSEPtransCheck(void) {
@@ -73,8 +73,8 @@ int MsSEPtransProcess(void)
                         c->soundReady = 1;
                     }
                 } else {
-                    if (--D_003172F0.f175A == 0) {
-                        D_003172F0.f1759 = 1;
+                    if (--D_003172F0.pendingCommonSoundTransfers == 0) {
+                        D_003172F0.commonSoundReady = 1;
                         MsBtlReadSceneFree();
                     }
                 }
@@ -120,7 +120,7 @@ int MsRegistSEdata(BtlChr *chr, u8 *data) {
                                 }
                             } else {
                                 if (j < 0x80) {
-                                    D_003172F0.w175C[j] = SndGetSepNumber(p);
+                                    D_003172F0.commonSepIds[j] = SndGetSepNumber(p);
                                 }
                             }
                         }
@@ -130,9 +130,9 @@ int MsRegistSEdata(BtlChr *chr, u8 *data) {
                         if (chr != 0) {
                             chr->soundTransferCount++;
                             chr->pendingSoundTransfers++;
-                            MsSEPtransRegist(chr->f0C, data + first, off - first, i);
+                            MsSEPtransRegist(chr->id, data + first, off - first, i);
                         } else {
-                            D_003172F0.f175A++;
+                            D_003172F0.pendingCommonSoundTransfers++;
                             MsSEPtransRegist(0xFF, data + first, off - first, i);
                         }
                     }
@@ -153,9 +153,9 @@ int MsRegistSEdata(BtlChr *chr, u8 *data) {
                         if (chr != 0) {
                             chr->soundTransferCount++;
                             chr->pendingSoundTransfers++;
-                            MsSEPtransRegist(chr->f0C, data + first, off - first, i);
+                            MsSEPtransRegist(chr->id, data + first, off - first, i);
                         } else {
-                            D_003172F0.f175A++;
+                            D_003172F0.pendingCommonSoundTransfers++;
                             MsSEPtransRegist(0xFF, data + first, off - first, i);
                         }
                     }
@@ -172,12 +172,12 @@ void MsSEPbattleClear(void)
     int i;
 
     for (i = 0; i < 128; i++) {
-        if (D_003172F0.w175C[i] != 0) {
-            SndSepClear(D_003172F0.w175C[i]);
-            D_003172F0.w175C[i] = 0;
+        if (D_003172F0.commonSepIds[i] != 0) {
+            SndSepClear(D_003172F0.commonSepIds[i]);
+            D_003172F0.commonSepIds[i] = 0;
         }
     }
-    D_003172F0.f1759 = 0;
+    D_003172F0.commonSoundReady = 0;
 }
 
 void MsSEPchrClear(BtlChr *c, int clr) {
@@ -189,7 +189,7 @@ void MsSEPchrClear(BtlChr *c, int clr) {
     BtlChr *d;
 
     if (clr) {
-        me = c->f0C;
+        me = c->id;
         for (i = 0; i < 32; i++) {
             h = c->sepIds[i];
             if (h == 0) {

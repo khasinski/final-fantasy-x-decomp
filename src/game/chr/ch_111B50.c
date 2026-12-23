@@ -40,7 +40,7 @@ void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
     base = arg1 + 8;
     {
         s32 sh3 = arg3 >> 8;
-        u32 h0a = chr->hdr->h0A;
+        u32 h0a = chr->hdr->boneCount;
         sh3 <<= 1;
         __asm__ volatile("" : "+r"(sh3), "+r"(base) : "r"(bones)); /* DEBT(ORDER): finish stride and base calculations before clamping the bone count */
         {
@@ -166,8 +166,8 @@ void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
     }
     }
     {
-        float scale = chr->param->f38;
-        for (i = 0; i < chr->hdr->h0A; i++) {
+        float scale = chr->param->motionScale;
+        for (i = 0; i < chr->hdr->boneCount; i++) {
             chr->slots[i].rotation[0] = wrapMotionAngle((float)chr->slots[i].raw120.rot.x * 3.141592f * (1.0f / 2048.0f));
             chr->slots[i].rotation[1] = wrapMotionAngle((float)chr->slots[i].raw120.rot.y * 3.141592f * (1.0f / 2048.0f));
             chr->slots[i].rotation[2] = wrapMotionAngle((float)chr->slots[i].raw120.rot.z * 3.141592f * (1.0f / 2048.0f));
@@ -252,7 +252,7 @@ void Ch_MotionRemappingFcurve(Chr *chr, int d)
     if (chr->activeChannels != 0) {
         chr->activeChannels = (ChrFcurve *)((uptr)chr->activeChannels + d);
         p = chr->channels;
-        for (i = 0; i < chr->hdr->h0A * 9; i++, p++) {
+        for (i = 0; i < chr->hdr->boneCount * 9; i++, p++) {
             if (p->next != 0) {
                 p->next = (ChrFcurve *)((uptr)p->next + d);
             }
@@ -304,8 +304,8 @@ void Ch_MotionSetupFcurve(Chr *chr, void *arg)
     } else {
         chr->events = 0;
     }
-    if (chr->hdr->h0A < bones) {
-        bones = chr->hdr->h0A;
+    if (chr->hdr->boneCount < bones) {
+        bones = chr->hdr->boneCount;
     }
     for (i = 0; i < bones * 9; i++, p++) {
         if (bits_left == 0) {
@@ -388,7 +388,7 @@ void Ch_MotionCalcHokan(Chr *chr, int n)
             p->changed = 1;
         }
     } else {
-        for (i = 0, p = chr->channels; i < chr->hdr->h0A; i++, p += 9) {
+        for (i = 0, p = chr->channels; i < chr->hdr->boneCount; i++, p += 9) {
             p[0].current = _ch_HokanAngle(p[0].current, p[0].target, n);
             p[1].current = _ch_HokanAngle(p[1].current, p[1].target, n);
             p[2].current = _ch_HokanAngle(p[2].current, p[2].target, n);
@@ -408,17 +408,17 @@ void Ch_MotionCalcHokan(Chr *chr, int n)
 
 void Ch_MotionSetLoop(Chr *chr, int v)
 {
-    chr->vm.h1A = v;
+    chr->vm.nextLoop = v;
 }
 
 s16 Ch_MotionGetLoop(Chr *chr)
 {
-    return chr->vm.h18;
+    return chr->vm.loopsLeft;
 }
 
 s8 Ch_GetWaitMotion(Chr *chr)
 {
-    return chr->vm.b2A;
+    return chr->vm.waitMotion;
 }
 
 s32 Ch_IncrementFrame(Chr *chr)
@@ -430,19 +430,19 @@ s32 Ch_IncrementFrame(Chr *chr)
     }
     end = chr->vm.frameEnd;
     if (((chr->motionFrame + chr->currentStep + 0x1FF) >> 8) > ((end + 1) >> 8)) {
-        if (chr->vm.h18 == 1) {
-            chr->vm.h1C = 0;
+        if (chr->vm.loopsLeft == 1) {
+            chr->vm.playing = 0;
             chr->motionFrame = end & 0xFFFFFF00U;
             return 1;
         }
     }
     while (chr->motionFrame > end) {
-        if (chr->vm.h18 != 0) {
-            if (--chr->vm.h18 != 0) {
+        if (chr->vm.loopsLeft != 0) {
+            if (--chr->vm.loopsLeft != 0) {
                 chr->motionFrame -= chr->vm.frameLength;
             } else {
                 chr->motionFrame = end & 0xFFFFFF00U;
-                chr->vm.h1C = 0;
+                chr->vm.playing = 0;
                 chr->frameStep = 0;
                 return 1;
             }
@@ -467,7 +467,7 @@ void Ch_MotionApply(Chr *chr)
 
     chr->appliedFrame = f74C;
     if (frame > end) {
-        if (chr->vm.h18 == 1) {
+        if (chr->vm.loopsLeft == 1) {
             frame = end;
         } else {
             frame -= chr->vm.frameLength >> 8;
@@ -530,26 +530,26 @@ int Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y)
     }
     vm->frameLength = y - x;
     vm->frameEnd = y - 1;
-    if (vm->h1A == -1) {
-        vm->h18 = id;
+    if (vm->nextLoop == -1) {
+        vm->loopsLeft = id;
     } else {
-        vm->h18 = vm->h1A;
+        vm->loopsLeft = vm->nextLoop;
     }
-    vm->h1A = -1;
+    vm->nextLoop = -1;
     chr->frameStep = 0x100;
     chr->motionFrame = vm->frameStart;
-    chr->hokanFrames = vm->h2E;
+    chr->hokanFrames = vm->hokanFrames;
     if (chr->hokanFrames == 0) {
         chr->hokanFrames = 1;
     }
     chr->flags.raw &= ~0x10000L;
-    vm->h1C = 1;
+    vm->playing = 1;
     NO_RESULT;
 }
 
 void Ch_AnimCopy2(Chr *chr)
 {
-    float scale = chr->param->f38;
+    float scale = chr->param->motionScale;
     s32 remap_cnt = 0;
     ChrFcurve *p;
     s32 i;
@@ -558,7 +558,7 @@ void Ch_AnimCopy2(Chr *chr)
     if (chr->boneRemap != 0) {
         remap_cnt = chr->boneRemap->count;
     }
-    for (i = 0; i < chr->hdr->h0A; i++, p += 9) {
+    for (i = 0; i < chr->hdr->boneCount; i++, p += 9) {
         ChrSlot *bone;
 
         if (chr->boneRemap != 0) {

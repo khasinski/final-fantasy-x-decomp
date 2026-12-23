@@ -496,10 +496,10 @@ void MenuMain_ResetWindow(Task *window) {
     window->group = 0;
     window->layer = 1;
     window->requiredSelections = 0;
-    window->b43 = 0;
+    window->listMode = 0;
     window->results[1] = -1;
     window->owner = 1;
-    window->b44 = 0;
+    window->switchMode = 0;
     window->active = 0;
     window->closeRequested = 0;
     window->selectionStep = 0;
@@ -690,8 +690,8 @@ void TkMenuHelpWindowDraw(Task *window)
     {
         TkVU1SyncPath();
         TOMenuOpenPktBuffTmp();
-        CALL_TODrawMenuPlateXYWC2_Rfix_INT(0x45, 0x46, (s32) g_TOHelpWinX, (s32) g_TOHelpWinY, (s32) g_TOHelpWinW, (u32) g_TOHelpWinColor0, (u32) g_TOHelpWinColor1);
-        CALL_TODrawMenuPlateXYWC2_Rfix_INT(6, 7, (s32) g_TOHelpPlateX, (s32) g_TOHelpPlateY, (s32) g_TOHelpPlateW, (u32) g_TOHelpPlateColor0, (u32) g_TOHelpPlateColor1);
+        TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+        TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpPlateColor0, g_TOHelpPlateColor1);
         TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, (s32) g_TOHelpWinY);
         if (TkMenuHelpMessage != 0)
         {

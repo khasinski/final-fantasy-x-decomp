@@ -181,7 +181,7 @@ void rcReloadMapObjects(void)
             rcPrint(g_RcbgDebugLoadPathFmt, sp);
             rcbgLoadBin(chunk->ptr);
             g_pMainWork->chunkGuide = chunk;
-            rcbgGuideSetModelFromIdMap(g_pMainWork->guide, W3_CORE()->pool->items[0]);
+            rcbgGuideSetModelFromIdMap(g_pMainWork->guide, RCBG_PRE()->pool->items[0]);
         } else if (chunk != 0) {
             rcdtChunkDelete(chunk);
         }
@@ -463,7 +463,7 @@ void rcbgDebugDrawLayerTex(int idx)
     }
     pool = 0;
     if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
+        pool = RCBG_SCENE();
     }
     v = &pool->layers[idx];
     rcCalcTex0Prm(v->i04, v->i08, &tw, &th, &tbw);
@@ -655,32 +655,22 @@ void func_001921D8(void) {
 }
 
 void rcbgSetUnitMatrix(float *m) {
-    RcbgPre *core;
     RcbgScene *pool;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     rcMat4fSetScale(m, pool->fFC, pool->fFC, pool->fFC);
 }
 
 
 void rcbgSetViewMatrix(void *out, float *eye, float *tgt, void *up, float ang)
 {
-    RcbgPre *core;
     RcbgScene *pool;
     float e[4];
     float t[4];
     float *tp;
     int s;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     s = *(int *)&pool->fFC; /* DEBT(CAST): the scale is moved as raw bits */
     VU0_SCALE_XYZ_VF31(e, eye, s);
     tp = t;
@@ -707,11 +697,7 @@ float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, flo
 
     core = (g_pMainWork != 0) ? g_pMainWork->core : 0;
     if (core != 0) {
-        if (g_pMainWork != 0) {
-            V2_POOL(core, pool);
-        } else {
-            pool = 0;
-        }
+        pool = RCBG_SCENE();
         if (pool != 0) {
             flag = pool->i104;
         }
@@ -735,15 +721,10 @@ float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, flo
 
 u32 Yn_DepthToScreen(float z)
 {
-    RcbgPre *core;
     RcbgScene *pool;
     float v[4];
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     if (pool != 0) {
         v[0] = 0;
         v[1] = 0;
@@ -761,16 +742,11 @@ u32 Yn_DepthToScreen(float z)
 
 int rcbgGetZ(float z)
 {
-    RcbgPre *core;
     RcbgScene *pool;
     float v[4];
     int out[4];
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     if (pool != 0) {
         v[0] = 0;
         v[1] = 0;

@@ -50,8 +50,8 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr);
 
 void yiRender_draw(void *p, int v);
 
-struct Sys597F00;
-void yiPalette_ApplyMulAddAll(struct Sys597F00 *sys, const float *mul, const float *add);
+struct YiRenderWork;
+void yiPalette_ApplyMulAddAll(struct YiRenderWork *sys, const float *mul, const float *add);
 
 void movie_err(void *a, void *b, int line);
 

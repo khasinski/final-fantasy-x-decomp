@@ -3280,7 +3280,7 @@ D_0058FE20	g_MsAtelCameraIdKind0	ps2	agent-descr	high	int[3] camera ids, kind 0
 D_0058FE30	g_MsAtelCameraIdKind2	ps2	agent-descr	high	int[3] camera ids, kind 2
 D_0058FE40	g_MsAtelCameraIdKind3	ps2	agent-descr	high	int[3] camera ids, kind 3
 D_0058FE50	g_MovieWorkBase	ps2	agent-descr	high	CD movie work base address, 0 when inactive
-D_0058FE54	g_MovieWork	ps2	agent-descr	high	pointer to CD movie work struct (S58FE54)
+D_0058FE54	g_MovieWork	ps2	agent-descr	high	pointer to CD movie work struct (MovieStrWork)
 D_0058FE58	g_MovieMemWorkAlloc	ps2	agent-descr	high	mode 2 raw work allocation
 D_0058FE5C	g_MovieMemDataAlloc	ps2	agent-descr	high	mode 2 raw data buffer allocation
 D_0058FE60	g_MovieMemWork	ps2	agent-descr	high	mode 2 aligned MovieWork pointer

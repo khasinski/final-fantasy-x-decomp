@@ -75,16 +75,10 @@ int MsGetChrLimitBarFlag(int id);
 void *TODVDFileReadAuto(int group, int id); /* as defined in c_20C700.c */
 extern void *g_TOMacroDicFile; /* last block returned by TODVDFileReadAuto */
 
-/* 4 x s16 rectangle and 4-byte colour views of MenuSlot members (copied whole by _TODrawWindowHelp) */
 typedef struct V4Rect4 {
     s16 v[4];
 } V4Rect4;
 
-typedef struct V4ColRect {
-    V4Rgba4 col;
-    s16 rc[4];
-    u8 pad0C[0x20 - 0x0C]; /* DEBT(PADDING): rest of the record unknown (frame size) */
-} V4ColRect;
 /* window layout constants (g_TOHelpWinX..) */
 extern s16 g_TOHelpWinX;
 extern s16 g_TOHelpWinY;

@@ -1424,7 +1424,7 @@ void TkBtlEndDrawLegendNotice(void)
 void BtlEnd_DrawFrame(void)
 {
     TOMenuOpenPktBuffTmp();
-    EE_PROTO(int (*)(), TODrawMenuPlateXYWC2_Rfix)(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1); /* DEBT(TYPE): called as returning int */
+    TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
     TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpPlateColor0, g_TOHelpPlateColor1);
     TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
     if (g_BtlEndMessage != 0) {

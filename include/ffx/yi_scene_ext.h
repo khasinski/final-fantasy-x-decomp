@@ -136,9 +136,7 @@ void MsVectorNormal2(float *dst, float *src, float *origin, float scale);
 
 
 /* ---- batch 12 ---- */
-typedef struct R2Cpy10 { u16 h0, h2; int w4, w8; u8 padC[4]; u8 sub[4][0x10]; } R2Cpy10; /* DEBT(NAME): guess */
 void yiCopyVec4(void *dst, void *src);
-void yiCopyRecordFourVec4(R2Cpy10 *d, R2Cpy10 *s);
 
 typedef struct RcfxEdge {
     s32 a, b;

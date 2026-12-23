@@ -9,40 +9,25 @@
 
 void rcbgPreProc(void)
 {
-    RcbgPre *core;
     RcbgScene *pool;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     rcbgSceneProc(pool);
 }
 
 void rcbgPreDraw(void)
 {
-    RcbgPre *core;
     RcbgScene *pool;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     rcbgSceneDraw(pool);
 }
 
 void rcbgPreDrawLayerChadist(void)
 {
-    RcbgPre *core;
     RcbgScene *pool;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     rcbgSceneDrawLayerChadist(pool);
 }
 
@@ -246,7 +231,7 @@ void rcbgSceneDrawLayerSorted(RcbgScene *p, int a1, int a2)
     RcbgVoice *v;
 
     if (a1 != 0 || a2 != 0) {
-        rcPacketDataSetAdr((sptr *)((u8 *)p + 0x110), (sptr)W3_CORE()->buf0C);
+        rcPacketDataSetAdr((sptr *)((u8 *)p + 0x110), (sptr)RCBG_PRE()->buf0C);
     }
     if (p->count == 0) {
         return;
@@ -311,7 +296,7 @@ void rcbgSceneDrawLayerSorted(RcbgScene *p, int a1, int a2)
     }
     rcbgRestoreReg();
     {
-        RcbgPre *core = W3_CORE();
+        RcbgPre *core = RCBG_PRE();
         s32 diff = (sptr)p->pktCur - (sptr)p->w110;
         if (core->w10 < diff) {
             core->w10 = diff;
@@ -340,7 +325,7 @@ void rcbgSceneSetChadist(RcbgScene *p)
     } else {
         p->f108 = 0.0f;
     }
-    core = W3_CORE();
+    core = RCBG_PRE();
     core->w10 = 0;
 }
 

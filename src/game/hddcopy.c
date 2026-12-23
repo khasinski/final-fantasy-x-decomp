@@ -1,6 +1,5 @@
 /* tu_109 0x165eb8-0x1691c8: medium; hddcopy (config/tu_map.tsv) */
 #define D_005661F4 _hdr_D_005661F4
-#define g_HelpPictureBuf _hdr_g_HelpPictureBuf
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
@@ -12,7 +11,6 @@
 #include "ffx/chr_menu_ext.h"
 #include "ffx/globals.h"
 #include "vu0.h"
-#undef g_HelpPictureBuf
 #undef D_005661F4
 
 extern s8 g_CdBGRequest; /* DEBT(TYPE): HDD polling uses a signed, nonvolatile view of the decode flag. */
@@ -22,7 +20,6 @@ extern s8 D_005661F4;
 extern s8 g_CdFatLoadedFromHdd;
 extern u8 *g_HddCopyBuf0;
 extern int g_HddFreeSpaceError;
-extern u8 *g_HelpPictureBuf;
 extern u8 *g_HddProgressPicData;
 extern s8 g_HddDvdReadCmd;
 extern int g_HddCopyLsn;

@@ -734,7 +734,7 @@ void MovieStopAndRelease(void)
     g_MovieMode = 0;
 }
 
-int Native_b004_MovieClose_Result(int a, int b, Arg68 r)
+int Native_b004_MovieClose_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)
 {
     return 0;
 }
@@ -803,7 +803,7 @@ extern char g_MovieAssertPictureFlgZero[];
 extern u8 g_MovieAssertBuffOrgNull[];
 void MovieMemDecodeTask(MovieWork *work);
 void MovieStartById(int id, int flags);
-int MovieStr_InitFileSource(char *a, char *b, S58FE54 *e, int f);
+int MovieStr_InitFileSource(char *a, char *b, MovieStrWork *e, int f);
 void MovieViewer_PlayLoopTask(void);
 
 extern char g_MovieAssertCdReadModePc[];
@@ -914,7 +914,7 @@ int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         *(SaTaskGroup**)&g_MovieTaskGroup = t;
     }
     *(uptr *)&g_MovieWorkBase = s0;
-    g_MovieWork = (S58FE54 *)s0;
+    g_MovieWork = (MovieStrWork *)s0;
     str = op->movie.path;
     flags = p->movie.flags;
     if (str == 0) {
@@ -994,7 +994,7 @@ void rcuiSceneInit(void)
 }
 
 void MovieGetCdFileInfo(int, int *, int *);
-int MovieStr_InitCdSource(int a, int b, int c, int d, S58FE54 *e, int f);
+int MovieStr_InitCdSource(int a, int b, int c, int d, MovieStrWork *e, int f);
 
 void MovieStartById(int a0, int a1)
 {
@@ -1020,7 +1020,7 @@ void MovieStartById(int a0, int a1)
     g_MovieTaskGroup = sa_task_init2(1, (void *)0x1B00000, 0);
     s0 += 0x1B00000;
     g_MovieWorkBase = s0;
-    g_MovieWork = (S58FE54 *)s0;
+    g_MovieWork = (MovieStrWork *)s0;
     cd = GetCD();
     MovieGetCdFileInfo(a0, &v80, &v84);
     cd->f10(v80);
@@ -1126,7 +1126,7 @@ int Native_b009_MovieCameraWait_Poll(void)
     return 0;
 }
 
-int Native_b009_MovieCameraWait_Result(int a, int b, Arg68 r)
+int Native_b009_MovieCameraWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)
 {
     return 0;
 }
@@ -1334,7 +1334,7 @@ int Native_b00b_MovieDestroyWait_Poll(void) {
     return (g_MovieWork->w505C0 & 0x1000) ? 5 : 0;
 }
 
-int Native_b00b_MovieDestroyWait_Result(int a, int b, Arg68 r)
+int Native_b00b_MovieDestroyWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)
 {
     return 0;
 }
@@ -1385,7 +1385,7 @@ int Native_b001_MovieWait_Poll(int a, int *p)
     return 5;
 }
 
-int Native_b001_MovieWait_Result(int a, int b, Arg68 r)
+int Native_b001_MovieWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)
 {
     return 0;
 }

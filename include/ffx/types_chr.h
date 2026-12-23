@@ -38,7 +38,8 @@ typedef struct ChrFcurve {
 } ChrFcurve;
 
 
-typedef struct { s64 lo, hi; } V128; /* DEBT(TYPE): 16-byte value copied as two doublewords (vector/quad) */
+/* Eight-byte alignment allows the EE to copy a vector in two doublewords. */
+typedef struct ChrVector { float x, y, z, w; } __attribute__((aligned(8))) ChrVector;
 
 typedef struct ChrHdr ChrHdr;
 
@@ -71,42 +72,42 @@ typedef struct GsAdEntry {
 typedef struct ChrParam ChrParam;
 
 typedef struct {
-    u16 h00;
-    s16 h02;
-    s16 h04;
-    s16 h06;
-    s16 h08;
-    s16 h0A;
-    s16 h0C;
-    s16 h0E;
-    s16 h10;
-    s16 h12;
+    u16 parent;
+    s16 rotX; /* 1/100 degree */
+    s16 rotY;
+    s16 rotZ;
+    s16 transX;
+    s16 transY;
+    s16 transZ;
+    s16 scaleX; /* 4096 = 1 */
+    s16 scaleY;
+    s16 scaleZ;
 } ChrBoneInit;
 
 typedef struct {
-    u16 h00;
-    u16 h02;
-    u16 h04;
-    s16 h06;
+    u16 bone;
+    u16 model;
+    u16 baseBone;
+    s16 weight16; /* 1: 16 bit weights, 0: 8 bit */
     u32 records; /* u16[] */
 } ChrNormEntry;
 
 /* Header of a model file. Its u32 address words are relocated in place, read them with DISC_PTR. */
 struct ChrHdr {
     u8 pad00[0x4];
-    u16 h04;
-    u16 h06;
-    u16 h08;
-    u16 h0A;
+    u16 version;
+    u16 modelCount;
+    u16 envelopeCount;
+    u16 boneCount;
     u8 pad0C[0x4];
-    u32 w10;      /* ChrSlotData[h06] */
-    u32 p14;      /* ChrNormEntry[h08], positions */
-    u32 w18;      /* addresses of the materials */
-    u32 boneInit; /* ChrBoneInit[h0A] */
+    u32 models;      /* ChrSlotData[modelCount] */
+    u32 positionEnvelopes;      /* ChrNormEntry[envelopeCount] */
+    u32 materials;      /* addresses of the materials */
+    u32 boneInit; /* ChrBoneInit[boneCount] */
     u8 pad20[4];
-    u32 p24;      /* ChrNormEntry[h08], normals */
+    u32 normalEnvelopes;      /* ChrNormEntry[envelopeCount] */
     u8 pad28[4];
-    u16 h2C;
+    u16 collisionCount;
 };
 
 typedef struct {
@@ -130,7 +131,7 @@ typedef struct ChrTextureInfo {
     u16 h4, h6;
     u16 width, height;         /* power-of-two dimensions for texture coordinates */
     u16 imageWidth, imageHeight;
-    u8 b10, b11, b12;
+    u8 b10, alphaMode, alphaFix; /* both halves of the GS ALPHA register */
     u8 pad13[5];
     union { ChrTex0Bits bits; u32 words[2]; u64 value; } tex0;
 } ChrTextureInfo;
@@ -192,7 +193,7 @@ typedef struct ChrParamSub {
 #define CHR_TEX_IMAGES(s) DISC_GET(ChrTextureImage, (s)->images)
 
 typedef struct ChrBoneRemap {
-    u16 h00, count;
+    u16 group, count;
     u8 pad04[4];
     u16 indices[1];
 } ChrBoneRemap;
@@ -213,37 +214,37 @@ typedef struct MotionTblOld2 MotionTblOld2;
 
 /* One of 40 model blocks. The archive and legacy motion paths share this layout. */
 struct ChrParam {
-    s32 w0;
+    s32 id;
     ChrHdr *hdr;
     u8 pad08[0xC];
-    ChrParamSub *sub14;
+    ChrParamSub *textures;
     u32 w18;
-    float f1C;
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    u8 b40;
+    float thickness;
+    float thicknessBtl;
+    float thicknessBtlCam;
+    float fixHeight;
+    float camHeight;
+    float dataScale;
+    float scale; /* start value for Ch_SetScaleAll */
+    float motionScale; /* unit of the translations in a motion */
+    float invDataScale; /* 1000 / dataScale */
+    u8 b40; /* not used */
     u8 b41;
-    u8 b42;
-    u8 b43;
-    float f44;
-    float f48;
-    float f4C;
-    float f50;
-    s32 w54;
-    float f58;
-    float f5C;
-    u8 b60;
-    u8 b61;
-    u8 b62;
-    u8 b63;
-    u8 b64;
-    u8 b65;
+    u8 mouthAxis; /* bone axis that Ch_Mouth turns */
+    u8 mouthReverse;
+    float mouthRotX;
+    float mouthRotY;
+    float mouthRotZ;
+    float f50; /* not used */
+    s32 version;
+    float specSize;
+    float specCoefficient;
+    u8 specR;
+    u8 specG;
+    u8 specB;
+    u8 specA;
+    u8 useSpecular; /* 1: needs the specular texture */
+    u8 shadowTexture;
     u8 pad66[2];
     void *work68;
     ParamTbl *tbl6C;
@@ -257,28 +258,20 @@ struct ChrParam {
     } identity;
     char *tag;
     u8 motionName[0x40];
-    s8 bF8;
+    s8 isFallback; /* the block of model 1 stands in for a model that is not loaded */
     u8 padF9[3];
     ChrViewerSlot viewer;
     MotionTblOld1 *p108;
     MotionTblOld2 *p10C;
-    s16 h110;
+    s16 boneRemapCount;
     u8 pad112[2];
-    u32 *p114; /* addresses of ChrBoneRemap */
+    u32 *boneRemaps; /* addresses of ChrBoneRemap */
     u8 pad118[4];
     void *work11C;
     u8 *effectSource;
     struct Oef2Hdr *residentEffect;
     s32 effectSize;
 };
-
-/* Eight-byte alignment allows the EE to copy a vector in two doublewords. */
-typedef struct U0Vec { float x, y, z, w; } __attribute__((aligned(8))) U0Vec;
-
-typedef union ChrVector {
-    V128 packed;
-    U0Vec value;
-} ChrVector;
 
 typedef union ChrFlagWord {
     s64 raw;
@@ -327,11 +320,11 @@ struct ChrSlot {
     u8 pad08[8];
     float matrix10[4][4];
     float matrix50[4][4];
-    u8 u90[0x30];
+    u8 baseMatrix[0x30];
     float pos[4];
-    void *wD0, *wD4; /* replacement matrices */
+    void *replaceMatrix, *quatMatrix; /* replacement matrices */
     u8 padD8[0x10];
-    float fE8;
+    float quatRatio;
     u8 padEC[4];
     float rotation[3], fFC;
     float translation[3], f10C;
@@ -351,7 +344,7 @@ typedef struct ChrVmRec { /* 16 bytes */
 } ChrVmRec;
 
 typedef struct ChrVmHdr {
-    u16 h0;
+    u16 id;
     u8 pad02[6];
     u32 ofs;  /* s16[] */
     u32 base; /* s8[] */
@@ -361,10 +354,10 @@ typedef struct ChrVmRes {
     s32 w0;
     u16 h4;
     u16 h6;
-    s16 h8;
-    s16 hA;
-    u32 entries; /* ChrVmHdr[h8] */
-    u32 recs;    /* ChrVmRec[hA] */
+    s16 sequenceCount;
+    s16 recCount;
+    u32 entries; /* ChrVmHdr[sequenceCount] */
+    u32 recs;    /* ChrVmRec[recCount] */
 } ChrVmRes;
 
 typedef struct ChrVm {
@@ -374,21 +367,21 @@ typedef struct ChrVm {
     s32 frameStart;
     s32 frameEnd;
     s32 frameLength;
-    s16 h18;
-    s16 h1A;
-    s16 h1C;
-    s16 h1E;
+    s16 loopsLeft; /* 0: endless */
+    s16 nextLoop; /* Ch_MotionSetLoop, replaces the loop count of the next motion, -1: none */
+    s16 playing; /* 0: the motion has ended */
+    s16 waitFrames; /* sequence code 3 */
     s32 sequence;
-    s32 w24;
-    u8 b28;
+    s32 restart; /* set by Ch_ResetMotion, the same sequence may start again */
+    u8 ended; /* sequence code 5, never read */
     u8 pad29;
-    s8 b2A;
-    s8 b2B;
-    s8 b2C;
+    s8 waitMotion; /* 1: a sequence is running, Ch_GetWaitMotion */
+    s8 seqLevel; /* Ch_MotionSetSeqLevel, sequence code 6 waits for it */
+    s8 fixedPc; /* 1: pc is g_ChrMotionEndCode, Ch_MoveMgrp must not move it */
     u8 pad2D;
-    s16 h2E;
-    s16 h30;
-    s8 b32;
+    s16 hokanFrames; /* frames of the blend into the next motion */
+    s16 nextHokan; /* hokanFrames for the next sequence, 0: the default 4 */
+    s8 noMotion; /* 1: the sequence has not started a motion yet */
     u8 pad33;
 } ChrVm;
 
@@ -606,7 +599,7 @@ typedef struct ChrSlotData {
     u8 pad08[8];
     u32 parts; /* ChrModelPart[partCount] */
     u8 pad14[2];
-    u16 h16;
+    u16 normalCount;
     u16 h18;
 } ChrSlotData;
 
@@ -616,8 +609,8 @@ struct ChrEnt { /* size 0x30 */
     Vec4 *positions;
     void *work0C;
     u8 pad10[4];
-    float f14;
-    s8 b18;
+    float alpha;
+    s8 hidden;
     u8 pad19[0x17];
 };
 

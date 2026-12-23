@@ -208,7 +208,6 @@ int sceSifLoadStartModuleBuffer(int a, int b, int c, int *d);
 int sceSifLoadModule(const char *path, int arglen, const char *args);
 int sceSifLoadStartModule(const char *path, int arglen, const char *args, int *res);
 int sceSifLoadElfPart(const char *a, const char *b, int c);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
 int TkCheckPlayVoice(void);
 SqsStreamStatus *SqsStraightStreamingRecord(void);
 int SqsMusicDataSend(SqsMusicHeader *music);
@@ -243,6 +242,8 @@ int func_002F2250(W11File *fp, const char *fmt, void *ap);
 int _close_r(void *a, int b);
 W11Bigint *_Balloc(W11Reent *r, int k);
 void func_002F8000(int a);
+/* DEBT(TYPE): kernel calls in assembly. They take the number of the cause or channel, which iEnableIntc and the other
+ * three pass on without naming it. */
 void _iEnableIntc(void);
 void _iDisableIntc(void);
 void _iEnableDmac(void);

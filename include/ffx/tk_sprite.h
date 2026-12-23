@@ -70,7 +70,7 @@ void MenuItem_DrawRow(Task *t, int x, int y, int n, int b);
 void MenuSubCmd_DrawItems(Task *o);
 void TOMenuCtrlYesNoWindow(Task *o);
 void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int z);
-extern s16 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpTextOfsX, g_TOHelpTextOfsY; /* DEBT(NAME): two frame records {x, y, w, c0, c1} and an offset */
+extern s16 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpTextOfsX, g_TOHelpTextOfsY; /* separate variables: TOSeqGetRect and TOSeqGetPoint fill them one by one */
 extern int g_TOHelpWinColor0, g_TOHelpWinColor1, g_TOHelpPlateColor0, g_TOHelpPlateColor1;
 void *TOMenuDrawChrStatusPlate(void *list, int k, int x, int y);
 void *TOMenuDrawChrSmallPlate(void *list, int k, int x, int y);

@@ -112,7 +112,7 @@ MessageInput *_TOGetSelectStructAdrs(s32 idx)
 
 void TOOpenMessage(int i)
 {
-    D_00668740[i]->w00 = 1;
+    D_00668740[i]->open = 1;
     D_00668740[i]->state = 0;
     D_00668740[i]->fn[0](D_00668740[i]);
     D_00668740[i]->fn[5] = D_00668740[i]->fn[1];
@@ -123,7 +123,7 @@ int TOControlMessage(int i)
 {
     TOMsgWindow *c = D_00668740[i];
 
-    if (c->w00 != 1) {
+    if (c->open != 1) {
         return 0;
     }
     if (c->fn[5] == 0) {
@@ -136,7 +136,7 @@ void TOCloseMessage(int i)
 {
     TOMsgWindow *m = D_00668740[i];
 
-    if (m->w00 != 0) {
+    if (m->open != 0) {
         m->state = 3;
         m->fn[5] = m->fn[3];
     }
@@ -145,14 +145,14 @@ void TOCloseMessage(int i)
 void TODrawSelectCursor(int);
 void TODrawMessage(int id)
 {
-    if (D_00668740[id]->w00 == 0) {
+    if (D_00668740[id]->open == 0) {
         return;
     }
-    if (D_00668740[id]->h02 == 1) {
+    if (D_00668740[id]->hidden == 1) {
         return;
     }
     {
-        if (D_00668740[id]->w1E == 1 && TOGetWindowStatus(id) == 2 && D_00668740[id]->inputMode == MESSAGE_INPUT_NUMBER) {
+        if (D_00668740[id]->hasInput == 1 && TOGetWindowStatus(id) == 2 && D_00668740[id]->inputMode == MESSAGE_INPUT_NUMBER) {
             TODrawSelectCursor(id);
         }
         if (TOGetMessageWindowMode() == 1) {
@@ -160,7 +160,7 @@ void TODrawMessage(int id)
         } else {
             D_00668740[id]->draw(D_00668740[id]);
         }
-        if (D_00668740[id]->w1E == 1 && TOGetWindowStatus(id) == 2 && D_00668740[id]->inputMode == MESSAGE_INPUT_CHOICE) {
+        if (D_00668740[id]->hasInput == 1 && TOGetWindowStatus(id) == 2 && D_00668740[id]->inputMode == MESSAGE_INPUT_CHOICE) {
             TODrawSelectCursor(id);
         }
     }
@@ -204,39 +204,39 @@ void TOInitMessageCallBack(TOMsgWindow *m);
 
 int TOSetMessageType(int i, int v)
 {
-    D_00668740[i]->x08 = v & 0xF;
+    D_00668740[i]->type = v & 0xF;
     if (v & 0x4000) {
-        D_00668740[i]->h10 = 0x4000;
+        D_00668740[i]->albhed = 0x4000;
     } else {
-        D_00668740[i]->h10 = 0;
+        D_00668740[i]->albhed = 0;
     }
     if (v & 0x2000) {
         if (v & 0x8000) {
-            D_00668740[i]->h1A = 3;
+            D_00668740[i]->fontMode = 3;
         } else {
-            D_00668740[i]->h1A = 1;
+            D_00668740[i]->fontMode = 1;
         }
     } else {
-        D_00668740[i]->h1A = 0;
+        D_00668740[i]->fontMode = 0;
     }
     if (v & 0x1000) {
-        D_00668740[i]->h0C = 1;
+        D_00668740[i]->alwaysDraw = 1;
     } else {
-        D_00668740[i]->h0C = 0;
+        D_00668740[i]->alwaysDraw = 0;
     }
     if (v & 0x400) {
-        D_00668740[i]->w12 = 1;
+        D_00668740[i]->autoPage = 1;
     } else {
-        D_00668740[i]->w12 = 0;
+        D_00668740[i]->autoPage = 0;
     }
     if (!((MsGetSaveMenu()->options.flags >> 8) & 1)) {
-        D_00668740[i]->h0C = 1;
+        D_00668740[i]->alwaysDraw = 1;
     }
-    if (D_00668740[i]->x08 == 3) {
+    if (D_00668740[i]->type == 3) {
         if (v & 0x8000) {
-            D_00668740[i]->h1A = 3;
+            D_00668740[i]->fontMode = 3;
         } else {
-            D_00668740[i]->h1A = 1;
+            D_00668740[i]->fontMode = 1;
         }
     }
     TOInitMessageCallBack(D_00668740[i]);
@@ -247,7 +247,7 @@ void TOSetMessageFunc(s32 i, s32 k)
 {
     TOMsgWindow *m = D_00668740[i];
 
-    if (m->w00 != 0) {
+    if (m->open != 0) {
         if (m->fn[k] != 0) {
             m->fn[5] = m->fn[k];
         }
@@ -576,7 +576,7 @@ s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
         temp_3_2->messageStart = temp_3_2->primaryText;
         temp_3_2->pageStart = temp_3_2->primaryPage;
     }
-    D_00668740[w]->h20 = 0;
+    D_00668740[w]->macroColumn = 0;
     if (MsGetSaveConfigCreditName() == 1) {
         D_00668740[w]->creditName = 1;
     } else {
@@ -598,26 +598,26 @@ int TOSwapRenewMessage(TOMsgWindow *m)
 
     m->initText(m);
     p = m->pageStart;
-    if (m->x08 == 0) {
+    if (m->type == 0) {
         int cnt;
         s16 gx, gy;
 
-        m->h02 = 0;
+        m->hidden = 0;
         cnt = TOGetWordCount(m->id, p);
-        m->x98 = cnt;
-        m->x90 = cnt;
-        m->x94 = cnt;
-        _TOGetMessageWH(m->id, p, &m->h3C, &m->h3E, m->h1A, 1);
+        m->pageWords = cnt;
+        m->shownWords = cnt;
+        m->drawnWords = cnt;
+        _TOGetMessageWH(m->id, p, &m->textW, &m->textH, m->fontMode, 1);
         if (TOGetMessageWindowMode() == 1) {
-            gx = m->x + (m->w - m->h3C) / 2;
+            gx = m->x + (m->w - m->textW) / 2;
             gy = 1;
         } else {
-            gx = m->x + (m->w - m->h3C) / 2;
-            gy = m->y + (m->h - m->h3E) / 2;
+            gx = m->x + (m->w - m->textW) / 2;
+            gy = m->y + (m->h - m->textH) / 2;
         }
-        TOSetRectDirect(&m->box.x0, gx, gy, m->h3C, m->h3E);
-        if (m->w1E == 1) {
-            _TOScanSelecterWH(m->id, m->pageStart, m->h1A, 1);
+        TOSetRectDirect(&m->box.x0, gx, gy, m->textW, m->textH);
+        if (m->hasInput == 1) {
+            _TOScanSelecterWH(m->id, m->pageStart, m->fontMode, 1);
         }
     } else {
         m->prefixWords = TOGetWordCountLimit(m->id, p, 3);
@@ -626,38 +626,38 @@ int TOSwapRenewMessage(TOMsgWindow *m)
             m->totalWords += TOGetWordCountLimit(m->id, D_00323910, 0);
         }
         if (m->creditName == 1) {
-            p = _TOGetMessageWH(m->id, p, &w, &h, m->h1A, m->h10 | 3);
+            p = _TOGetMessageWH(m->id, p, &w, &h, m->fontMode, m->albhed | 3);
             if (w > 0) {
-                w += TOGetChangeMacroWidth(m->id, D_00323910, m->h1A);
+                w += TOGetChangeMacroWidth(m->id, D_00323910, m->fontMode);
             }
             m->prefixWidth = w;
-            _TOGetMessageWH(m->id, p, &m->h3C, &m->h3E, m->h1A, m->h10 | 1);
-            m->h3C += w;
-            m->x90 = m->totalWords;
+            _TOGetMessageWH(m->id, p, &m->textW, &m->textH, m->fontMode, m->albhed | 1);
+            m->textW += w;
+            m->shownWords = m->totalWords;
         } else {
-            p = _TOGetMessageWH(m->id, p, &w, &h, m->h1A, m->h10 | 3);
-            _TOGetMessageWH(m->id, p, &m->h3C, &m->h3E, m->h1A, m->h10 | 1);
+            p = _TOGetMessageWH(m->id, p, &w, &h, m->fontMode, m->albhed | 3);
+            _TOGetMessageWH(m->id, p, &m->textW, &m->textH, m->fontMode, m->albhed | 1);
         }
-        TOSetRectDirect(&m->box.x0, (s16)(m->x + (m->w - m->h3C) / 2), (s16)(m->y + (m->h - m->h3E) / 2), m->h3C, m->h3E);
-        m->x98 = TOGetWordCount(m->id, m->pageStart);
+        TOSetRectDirect(&m->box.x0, (s16)(m->x + (m->w - m->textW) / 2), (s16)(m->y + (m->h - m->textH) / 2), m->textW, m->textH);
+        m->pageWords = TOGetWordCount(m->id, m->pageStart);
         if (m->creditName == 1 && m->prefixWords > 0) {
-            m->x98 += TOGetWordCount(0, TOGetChangeMacroAddress(0, D_00323910));
+            m->pageWords += TOGetWordCount(0, TOGetChangeMacroAddress(0, D_00323910));
         }
         if (m->prefixWords > 0) {
             if (m->creditName == 1) {
-                if (m->x98 == m->totalWords) {
-                    m->h02 = 1;
+                if (m->pageWords == m->totalWords) {
+                    m->hidden = 1;
                 }
             } else {
-                if (m->x98 == m->prefixWords) {
-                    m->h02 = 1;
+                if (m->pageWords == m->prefixWords) {
+                    m->hidden = 1;
                 }
             }
         }
-        m->x90 = m->x98;
-        m->x94 = m->x98;
-        if (m->w1E == 1) {
-            _TOScanSelecterWH(m->id, m->pageStart, m->h1A, 1);
+        m->shownWords = m->pageWords;
+        m->drawnWords = m->pageWords;
+        if (m->hasInput == 1) {
+            _TOScanSelecterWH(m->id, m->pageStart, m->fontMode, 1);
         }
     }
     return 0;
@@ -797,12 +797,12 @@ void TOGetControlPadStatus(int i)
 
 int TOGetMessageStatus(int i)
 {
-    return D_00668740[i]->sub;
+    return D_00668740[i]->status;
 }
 
 void TOSetMessageStatus(s32 i, s16 v)
 {
-    D_00668740[i]->sub = v;
+    D_00668740[i]->status = v;
 }
 
 int TOGetTableKind(int i)
@@ -906,7 +906,7 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
     do {
         switch (TOGetGroup(*s)) {
         case 4:
-            if (id >= 0 && D_00668740[id]->h10 == 0x4000) {
+            if (id >= 0 && D_00668740[id]->albhed == 0x4000) {
                 TOConvAlbhedWord(s, buf);
                 TOGetFontWidthInterMode(buf, a4, &charW);
             } else {
@@ -978,11 +978,11 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
                     if (s[1] >= 0x50 && s[1] < 0x60) {
                         TOIntToMes(g_TOMsgSelects[id]->value, numBuf, s[1] - 0x4F, 1);
                         _TOGetMessageWH(id, numBuf, &subW, &subH, a4, 0);
-                        D_00668740[id]->w1E = 1;
+                        D_00668740[id]->hasInput = 1;
                         curW += subW;
                     }
                     if (!(flagHi & 0x100) && s[1] != 0xFF) {
-                        D_00668740[id]->w1E = 1;
+                        D_00668740[id]->hasInput = 1;
                     }
                 }
             }
@@ -1025,7 +1025,7 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
     do {
         switch (TOGetGroup(*s)) {
         case 4:
-            if (D_00668740[id]->h10 == 0x4000) {
+            if (D_00668740[id]->albhed == 0x4000) {
                 TOConvAlbhedWord(s, buf);
                 TOGetFontWidthInterMode(buf, a2, &charW);
             } else {
@@ -1277,7 +1277,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
             }
         } else {
             tbl = g_TOChangeMacroTablePtr;
-            off = *(u16 *)(tbl + (s[1] - 0x50) * 4 + D_00668740[id]->h20 * 2);
+            off = *(u16 *)(tbl + (s[1] - 0x50) * 4 + D_00668740[id]->macroColumn * 2);
             ret = tbl + off;
         }
         break;
@@ -1305,7 +1305,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     case 0x21:
     case 0x22:
         tbl = DISC_PTR(u8, (g_TOMacroDic[MsGetSaveConfigEnglish()]->sections - 19)[s[0]]);
-        off = *(u16 *)(tbl + idx * 4 + D_00668740[id]->h20 * 2);
+        off = *(u16 *)(tbl + idx * 4 + D_00668740[id]->macroColumn * 2);
         ret = tbl + off;
         break;
     case 0x23:
@@ -1414,7 +1414,7 @@ void TODrawChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item)
     if (s == 0) {
         return;
     }
-    while (*s != 0 && m->x8C < m->x90) {
+    while (*s != 0 && m->wordIndex < m->shownWords) {
         if (*s == 7) {
             if (s[1] >= 0xE0 && s[1] < 0xF0) {
                 item->box.x0 += s[1] - 0xE0;
@@ -1427,9 +1427,9 @@ void TODrawChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item)
             TOGetFontInfo(s, g_TOGlyphInfo);
             TOMakePktFont1612(item, g_TOGlyphInfo);
             s = TOSkipCode(s);
-            m->x8C++;
-            if (m->xA4 == 0 && m->x9C == 0 && m->x90 < m->x98) {
-                m->x90++;
+            m->wordIndex++;
+            if (m->wait == 0 && m->speed == 0 && m->shownWords < m->pageWords) {
+                m->shownWords++;
             }
         }
     }
@@ -1442,7 +1442,7 @@ void TODrawMovieChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item)
     if (s == 0) {
         return;
     }
-    while (*s != 0 && m->x8C < m->x90) {
+    while (*s != 0 && m->wordIndex < m->shownWords) {
         if (*s == 7) {
             if (s[1] >= 0xE0 && s[1] < 0xF0) {
                 item->box.x0 += s[1] - 0xE0;
@@ -1455,9 +1455,9 @@ void TODrawMovieChangeMacro2(TOMsgWindow *m, u8 *s, TextItem *item)
             TOGetFontInfo(s, g_TOGlyphInfo);
             TOMakePktMovieFont1612(item, g_TOGlyphInfo);
             s = TOSkipCode(s);
-            m->x8C++;
-            if (m->xA4 == 0 && m->x9C == 0 && m->x90 < m->x98) {
-                m->x90++;
+            m->wordIndex++;
+            if (m->wait == 0 && m->speed == 0 && m->shownWords < m->pageWords) {
+                m->shownWords++;
             }
         }
     }
@@ -1487,7 +1487,7 @@ char *TOFuncMacroCmdValue(MenuMacroArg *arg)
 
 int TOGetMessageInputCursor(int i)
 {
-    if (D_00668740[i]->w1E == 1) {
+    if (D_00668740[i]->hasInput == 1) {
         MessageInput *z = g_TOMsgSelects[i];
 
         if (z->state > 0) {

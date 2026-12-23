@@ -575,7 +575,7 @@ void MenuIShop_SellWindowCtrl(Task *a)
 
 void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
 {
-    U3Box box; /* DEBT(PADDING): preserve the unused plate slot in the shop row stack frame. */
+    FlagRec box; /* DEBT(PADDING): preserve the unused plate slot in the shop row stack frame. */
     MenuListRow *e = SYS_TBL;
 
     if (b == 0) {

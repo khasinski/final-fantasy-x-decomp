@@ -145,7 +145,7 @@ u32 MsChrSeGet(u32 id, int idx)
 void MsChrSEfoot(int arg, int v)
 {
     u8 id = arg;
-    MsGetChr(id)->fCF = v;
+    MsGetChr(id)->footSoundOn = v;
 }
 
 int MsChrSePlay(int id, int b) {
@@ -153,9 +153,9 @@ int MsChrSePlay(int id, int b) {
     if (MsGetChrTop() != 0) {
         id &= 0xFF;
         r = MsChrSeGet(id, b);
-        if (r != 0 && D_003172F0.f2010 != r) {
+        if (r != 0 && D_003172F0.lastChrSound != r) {
             MsSEP3Dregist(3, id, r, 0, 0);
-            D_003172F0.f2010 = r;
+            D_003172F0.lastChrSound = r;
             return r;
         }
     }
@@ -193,7 +193,7 @@ int MsChrSEplayMotion(int id, int b) {
     if (MsGetChrTop() != 0) {
         id &= 0xFF;
         c = MsGetChr(id);
-        if (c->f15 != 0 && c->f40 != 0.0) {
+        if (c->shown != 0 && c->opacity != 0.0) {
             r = MsChrSePlay(id, b);
         }
     }
@@ -213,9 +213,9 @@ int MsRegSEplay(int id, u32 key) {
     if (key != 0) {
         key |= 0x80000000;
         id = (u8)id;
-        if (D_003172F0.w2014 != key) {
+        if (D_003172F0.lastRegSound != key) {
             MsSEP3Dregist(3, id, key, 0, 0);
-            D_003172F0.w2014 = key;
+            D_003172F0.lastRegSound = key;
             return key;
         }
     }
@@ -285,9 +285,9 @@ void MsInitBallSpline(s32 id) {
 
     MsGetChrPos(id, pos);
     for (i = 0; i < 3; i++) {
-        c->f50[i] = pos[i];
+        c->moveStartPos[i] = pos[i];
     }
-    MsGetChrInfo(0xD, c->fA80, 0x10, g_BtlBallTargetOfs);
+    MsGetChrInfo(0xD, c->targets, 0x10, g_BtlBallTargetOfs);
 }
 
 extern double D_0056F7E8;
@@ -316,11 +316,11 @@ void MsSetBallSpline(int id) {
 
     target = -1;
     chr = MsGetChr(id);
-    owner_id = chr->f14;
+    owner_id = chr->ownerId;
     owner = MsGetChr(owner_id);
     MsMoveSplineSet(2);
     for (i = 0; i < 31; i++) {
-        if ((owner->fA80 >> i) & 1) {
+        if ((owner->targets >> i) & 1) {
             target = i;
             break;
         }
@@ -344,25 +344,25 @@ void MsSetBallSpline(int id) {
             float d = MsGetMoveTargetPos(id, chr, 12, pos, 0);
             MsAddPoint(pos, pos, g_BtlBallTargetOfs);
             if (dmg == 1) {
-                MsVectorNormal2(tmp, chr->f50, pos, d);
+                MsVectorNormal2(tmp, chr->moveStartPos, pos, d);
                 MsAddPoint(pos, pos, tmp);
                 if (g_BtlUnderwater == 0) {
                     pos[1] = MsGetChrGround(target);
                 }
             }
         }
-        MsMoveSplineRegist(2, 0, 0, chr->f50);
-        MsMoveSplineRegist(2, 0, 0, chr->f50);
+        MsMoveSplineRegist(2, 0, 0, chr->moveStartPos);
+        MsMoveSplineRegist(2, 0, 0, chr->moveStartPos);
         t = 0.0f;
         dt = 1.3f;
         for (i = 0; i < 7; ) {
             int n;
 
             t += dt;
-            MsMiddlePoint(tmp, chr->f50, pos, t, 10.0f - t);
+            MsMiddlePoint(tmp, chr->moveStartPos, pos, t, 10.0f - t);
             n = 7 - i;
             i++;
-            tmp[1] += (chr->f50[1] - tmp[1]) * n * 0.03125f;
+            tmp[1] += (chr->moveStartPos[1] - tmp[1]) * n * 0.03125f;
             MsMoveSplineRegist(2, 0, 0, tmp);
             {
                 double _d;
@@ -381,19 +381,19 @@ void MsSetBallSpline(int id) {
             float vy;
             float ay;
 
-            MsMoveSplineRegist(2, 0, 0, chr->f50);
-            MsMoveSplineRegist(2, 0, 0, chr->f50);
+            MsMoveSplineRegist(2, 0, 0, chr->moveStartPos);
+            MsMoveSplineRegist(2, 0, 0, chr->moveStartPos);
             Ch_OptposGet(owner->chr, 11, opt);
             t = 0.0f;
             dt = 1.1f;
             y_off = 0.0f;
-            vy = (float)(-(int)((u32)chr->f11A / 3) - 1);
+            vy = (float)(-(int)((u32)chr->moveFrames / 3) - 1);
             ay = -vy * 0.25f;
             for (i = 0; i < 7; ) {
                 t += dt;
                 y_off += vy;
                 i++;
-                MsMiddlePoint(tmp, chr->f50, opt, t, 10.0f - t);
+                MsMiddlePoint(tmp, chr->moveStartPos, opt, t, 10.0f - t);
                 vy += ay;
                 tmp[1] += y_off;
                 MsMoveSplineRegist(2, 0, 0, tmp);
@@ -406,7 +406,7 @@ void MsSetBallSpline(int id) {
             }
             MsMoveSplineRegist(2, 0, 0, opt);
             MsMoveSplineRegist(2, 0, 0, opt);
-            if ((int)chr->f11A - (int)chr->f112 < 8) {
+            if ((int)chr->moveFrames - (int)chr->moveFrame < 8) {
                 chr->motionLevel = 3;
             }
         }

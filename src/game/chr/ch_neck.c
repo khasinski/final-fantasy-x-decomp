@@ -106,7 +106,7 @@ void Ch_NeckInit(Chr *chr)
         sceVu0RotMatrixX(rotation, rotation, slot->rotation[0]);
         sceVu0RotMatrixY(rotation, rotation, slot->rotation[1]);
         sceVu0RotMatrixZ(rotation, rotation, slot->rotation[2]);
-        sceVu0MulMatrix(neck->m20, slot->parent->u90, rotation);
+        sceVu0MulMatrix(neck->m20, slot->parent->baseMatrix, rotation);
         sceVu0CopyMatrix(neck->m60, neck->m20);
         Sg_MatrixToQuaternion(neck->m60, neck->qA0);
         neck->f10 = 3.141592f / 2.0f;

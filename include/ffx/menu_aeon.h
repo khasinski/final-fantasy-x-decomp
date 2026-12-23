@@ -153,9 +153,7 @@ extern ShopCount g_TkMenuWShopCount;
 extern ShopCount g_TkMenuIShopCount;
 extern Task *g_TOMenuMainWindowTask;
 
-void TkMenuEquip_DrawCursor(void);
-/* DEBT(TYPE): this caller retains the legacy implicit-int declaration view. */
-#define CALL_TkMenuEquip_DrawCursor_INT EE_PROTO(int (*)(void), TkMenuEquip_DrawCursor)
+int TkMenuEquip_DrawCursor(void);
 
 
 /* Active-character cursor vertices and colors. */

@@ -32,7 +32,8 @@ void *TOMenuDrawChrStatusPlate(void *list, int a, int b, int c)
         TOMkpValueFontMClutRight(TkMenuGetSP(a), b + g_TOChrPlateApBaseX + g_TOChrPlateSLvValueDX, c + g_TOChrPlateApBaseY + g_TOChrPlateSLvValueDY, 0);
         TOMkpValueFont3d80(MsGetNextAP(a) - MsGetSaveNextAP(a), b + g_TOChrPlateApBaseX + 0x8B, c + g_TOChrPlateApBaseY - 0xD, 0x25);
     } else {
-        TODrawMenuPlateXYWC2_Rfix(0xCC, 0xCD, b, c, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
+        /* DEBT(TYPE): this call was compiled with a void prototype */
+        EE_PROTO(void (*)(int, int, int, int, int, u32, u32), TODrawMenuPlateXYWC2_Rfix)(0xCC, 0xCD, b, c, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
         TOMkpShapeXY(0xE9, b + g_TOChrPlateHpIconX, c + g_TOChrPlateHpIconY);
         TOMkpShapeXY(0xEA, b + g_TOChrPlateMpIconX, c + g_TOChrPlateMpIconY);
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);
@@ -58,7 +59,8 @@ void *TOMenuDrawChrSmallPlate(void *list, int a, int b, int c)
         TOMkpFont3d80StringColour(buf, b + g_TOChrPlateMpX, c + g_TOChrPlateMpY, 0x25);
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);
     } else {
-        TODrawMenuPlateXYWC2_Rfix(0xCC, 0xCD, b, c, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
+        /* DEBT(TYPE): this call was compiled with a void prototype */
+        EE_PROTO(void (*)(int, int, int, int, int, u32, u32), TODrawMenuPlateXYWC2_Rfix)(0xCC, 0xCD, b, c, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
         TOMkpShapeXY(0xE9, b + g_TOChrPlateHpIconX, c + g_TOChrPlateHpIconY);
         TOMkpShapeXY(0xEA, b + g_TOChrPlateMpIconX, c + g_TOChrPlateMpIconY);
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);

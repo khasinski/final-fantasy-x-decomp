@@ -13,7 +13,7 @@ int Native_5004_ChrMotionActive(Actor *a)
     if (c == 0) {
         return 0;
     }
-    return c->vm.b2A != 0;
+    return c->vm.waitMotion != 0;
 }
 
 int Native_5005_ChrReleaseMotion(Actor *a)

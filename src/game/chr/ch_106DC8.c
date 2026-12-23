@@ -135,9 +135,9 @@ void Ch_BindToElemDirectOfs(Chr *chr, Chr *other, s32 v, float x, float y, float
         chr->bindTargetId = -1;
     }
     chr->bindElement = v;
-    chr->bindOffset[0] = x * 100.0f * chr->param->f38;
-    chr->bindOffset[1] = y * 100.0f * chr->param->f38;
-    chr->bindOffset[2] = z * 100.0f * chr->param->f38;
+    chr->bindOffset[0] = x * 100.0f * chr->param->motionScale;
+    chr->bindOffset[1] = y * 100.0f * chr->param->motionScale;
+    chr->bindOffset[2] = z * 100.0f * chr->param->motionScale;
     chr->bindOffset[3] = 1.0f;
 }
 
@@ -162,7 +162,7 @@ void Ch_ElemGetMatrix(Chr *chr, int i, void *dst)
     ChrSlot *s = &chr->slots[i];
 
     if (dst) {
-        sceVu0MulMatrix(dst, chr->rootBone.matrix10, s->u90);
+        sceVu0MulMatrix(dst, chr->rootBone.matrix10, s->baseMatrix);
     }
 }
 
@@ -172,10 +172,10 @@ void *Ch_ElemGetBaseMatrix(Chr *chr, s32 i, void *src)
     void *dst;
 
     if (src) {
-        dst = &slot->u90;
+        dst = &slot->baseMatrix;
         sceVu0CopyMatrix(src, dst);
     } else {
-        dst = &slot->u90;
+        dst = &slot->baseMatrix;
     }
     return dst;
 }
@@ -214,7 +214,7 @@ s32 Ch_ElemGetParent(Chr *chr, s32 i)
 void Ch_ElemGetPos(Chr *chr, int bone, Vec4 *in, Vec4 *out)
 {
     float matrix[4][4];
-    sceVu0MulMatrix(matrix, chr->rootBone.matrix10, chr->slots[bone].u90);
+    sceVu0MulMatrix(matrix, chr->rootBone.matrix10, chr->slots[bone].baseMatrix);
     if (in != 0) {
         sceVu0ApplyMatrix(out, matrix, in);
     } else {

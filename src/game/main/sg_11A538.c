@@ -56,7 +56,7 @@ void Sg_SetDispModeBef(s8 v)
     g_SgDispModeBef = v;
 }
 
-void Sg_SetMovieGomiAvoid(s8 v)
+void Sg_SetMovieGomiAvoid(int v)
 {
     g_SgMovieGomiAvoid = v;
 }
@@ -244,7 +244,7 @@ s8 Sg_GetMainScreenIndex(void)
     return g_SgMainScreenIndex;
 }
 
-void Sg_SetMapAlphaFast(s8 v)
+void Sg_SetMapAlphaFast(int v)
 {
     g_SgMapAlphaFast = v;
 }

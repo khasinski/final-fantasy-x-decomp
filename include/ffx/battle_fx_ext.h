@@ -8,28 +8,6 @@
 
 /* Declarations for Gemini batch slice 2 (#44..#61). */
 
-static inline RcbgPre *G2_GetCore(void) {
-    return g_pMainWork != 0 ? g_pMainWork->core : 0;
-}
-
-static inline RcbgScene *G2_GetPool(void) {
-    RcbgPre *c;
-    RcbgScene *p;
-
-    if (g_pMainWork != 0) {
-        if (g_pMainWork->core) {
-            c = g_pMainWork->core;
-            p = c ? c->pool : (RcbgScene *)c;
-        } else {
-            c = g_pMainWork->core;
-            p = c ? c->pool : (RcbgScene *)c;
-        }
-    } else {
-        p = 0;
-    }
-    return p;
-}
-
 void rcbgDelObjects(int id);
 
 typedef struct G2Sub90 {

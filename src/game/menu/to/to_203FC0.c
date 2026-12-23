@@ -7,20 +7,20 @@ extern float TkGetMessageSpeed(int speed);
 
 void TOTextScrollTick(TOMsgWindow *m)
 {
-    if (m->xA4 == 0) {
-        m->xA0 = (int)((float)m->xA0 + (float)m->x9C * TkGetMessageSpeed(MsGetSaveConfigEnglish()));
+    if (m->wait == 0) {
+        m->revealTime = (int)((float)m->revealTime + (float)m->speed * TkGetMessageSpeed(MsGetSaveConfigEnglish()));
         if (TOGetFFXVideoMode() == 0) {
-            if (m->xA0 >= 30) {
-                m->x90 += m->xA0 / 30;
-                m->xA0 %= 30;
+            if (m->revealTime >= 30) {
+                m->shownWords += m->revealTime / 30;
+                m->revealTime %= 30;
             }
         } else {
-            if (m->xA0 >= 25) {
-                m->x90 += m->xA0 / 25;
-                m->xA0 %= 25;
+            if (m->revealTime >= 25) {
+                m->shownWords += m->revealTime / 25;
+                m->revealTime %= 25;
             }
         }
     } else {
-        m->xA4--;
+        m->wait--;
     }
 }

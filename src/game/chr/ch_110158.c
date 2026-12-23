@@ -28,8 +28,8 @@ float Ch_GetJimen(Chr *chr)
 
 void Ch_SetPos(Chr *chr, float x, float z)
 {
-    chr->position.value.x = x;
-    chr->position.value.z = z;
+    chr->position.x = x;
+    chr->position.z = z;
     chr->previousPosition = chr->position;
     chr->u828.s.triangleIndex = -1;
     chr->flags.raw |= 0x2000000;
@@ -46,9 +46,9 @@ void Ch_SetPos3(Chr *chr, float x, float y, float z)
         D_00303860 = 0;
         return;
     }
-    chr->position.value.x = x;
-    chr->position.value.y = y;
-    chr->position.value.z = z;
+    chr->position.x = x;
+    chr->position.y = y;
+    chr->position.z = z;
     chr->previousPosition = chr->position;
     chr->u828.s.triangleIndex = -1;
     chr->flags.raw |= 0x2000000;
@@ -57,13 +57,13 @@ void Ch_SetPos3(Chr *chr, float x, float y, float z)
 void Ch_GetPos(Chr *chr, float *x, float *y, float *z)
 {
     if (x) {
-        *x = chr->position.value.x;
+        *x = chr->position.x;
     }
     if (y) {
-        *y = chr->position.value.y;
+        *y = chr->position.y;
     }
     if (z) {
-        *z = chr->position.value.z;
+        *z = chr->position.z;
     }
 }
 
@@ -74,7 +74,7 @@ void Ch_SetSp(Chr *chr, float v)
 
 void Ch_AddY(Chr *chr, float v)
 {
-    chr->position.value.y += v;
+    chr->position.y += v;
 }
 
 void Ch_SetVelY(Chr *chr, float v)
@@ -131,9 +131,9 @@ s32 Ch_EnRotHokan(Chr *chr, s32 v)
 
 void Ch_ResetMotion(Chr *chr)
 {
-    chr->vm.h1C = 0;
-    chr->vm.b2A = 0;
-    chr->vm.w24 = 1;
+    chr->vm.playing = 0;
+    chr->vm.waitMotion = 0;
+    chr->vm.restart = 1;
 }
 
 void Chr_FadeSet(FloatTween *t, float v, s32 frames)

@@ -59,7 +59,7 @@ void MenuEquip_DrawWeaponAbilities(void)
     }
 }
 
-void TkMenuEquip_DrawCursor(void)
+int TkMenuEquip_DrawCursor(void)
 {
     s16 v[2];
 
@@ -67,6 +67,7 @@ void TkMenuEquip_DrawCursor(void)
         TkMn2GetStatusWeaponMesPos(v, g_TkMenuEquipIsArmor);
         TkMn2DrawHandCursor(v[0], v[1], g_TkMenuEquipListOpen);
     }
+    NO_RESULT;
 }
 
 void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
@@ -626,10 +627,10 @@ void MenuEquip_Draw(void)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    CALL_MenuStatus_DrawPage_INT(0, 0, TkMenuGetCurrentPlayer(), 0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, g_TkMenuEquipFade);
+    MenuStatus_DrawPage(0, 0, TkMenuGetCurrentPlayer(), 0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, g_TkMenuEquipFade);
     TkMn2DrawSheetCellPlate(g_TkMenuEquipFrameRectA[0], g_TkMenuEquipFrameRectA[1], 6);
     TkMn2DrawSheetCellPlate(g_TkMenuEquipFrameRectB[0], g_TkMenuEquipFrameRectB[1], 7);
-    CALL_TkMenuEquip_DrawCursor_INT();
+    TkMenuEquip_DrawCursor();
     MenuEquip_DrawWeaponAbilities();
     TkMn2DrawKickSyncPacket();
 }

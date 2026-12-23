@@ -14,13 +14,13 @@ void Ch_RelObjRelocate(ChrVmRes *o, s32 d)
     if (o != 0) {
         DISC_MOVE(ChrVmHdr, o->entries, d);
         DISC_MOVE(ChrVmRec, o->recs, d);
-        for (i = 0; i < o->h8; i++) {
+        for (i = 0; i < o->sequenceCount; i++) {
             ChrVmHdr *ent = DISC_GET(ChrVmHdr, o->entries) + i;
 
             DISC_MOVE(s16, ent->ofs, d);
             DISC_MOVE(s8, ent->base, d);
         }
-        for (i = 0; i < o->hA; i++) {
+        for (i = 0; i < o->recCount; i++) {
             ChrVmRec *ent = DISC_GET(ChrVmRec, o->recs) + i;
 
             DISC_MOVE(s16, ent->tab, d);

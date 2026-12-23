@@ -491,8 +491,8 @@ void Sg_IdChrMove(Chr *chr)
     s32 i;
 
     if (g_SgIdTriangles == 0) {
-        chr->position.value.x += chr->displacement[0];
-        chr->position.value.z += chr->displacement[2];
+        chr->position.x += chr->displacement[0];
+        chr->position.z += chr->displacement[2];
         chr->surface = 0xFFFE0000;
         chr->normal[0] = 0.0f;
         chr->normal[1] = -1.0f;
@@ -503,11 +503,11 @@ void Sg_IdChrMove(Chr *chr)
     scale = g_SgIdScale;
     flag = 0;
     {
-        float x = chr->position.value.x * scale;
-        register float y __asm__("$f2") = chr->position.value.y * scale; /* DEBT(REG): keep scaled Y in f2 through the position stores */
+        float x = chr->position.x * scale;
+        register float y __asm__("$f2") = chr->position.y * scale; /* DEBT(REG): keep scaled Y in f2 through the position stores */
         pos[0] = x;
         pos[1] = y;
-        pos[2] = chr->position.value.z * scale;
+        pos[2] = chr->position.z * scale;
         g_SgIdStepHeight = g_SgIdMaxStepHeight * scale;
         chr->mapPosition[0] = x;
         chr->mapPosition[1] = y;
@@ -528,11 +528,11 @@ void Sg_IdChrMove(Chr *chr)
     pos[2] += chr->displacement[2] * scale;
     if (saved_idx == -1) {
         if (flag != 0) {
-            chr->position.value.x += chr->displacement[0];
-            chr->position.value.z += chr->displacement[2];
+            chr->position.x += chr->displacement[0];
+            chr->position.z += chr->displacement[2];
         } else {
-            chr->position.value.x += chr->displacement[0] * 10.0f;
-            chr->position.value.z += chr->displacement[2] * 10.0f;
+            chr->position.x += chr->displacement[0] * 10.0f;
+            chr->position.z += chr->displacement[2] * 10.0f;
         }
         return;
     }
@@ -562,8 +562,8 @@ done:
     }
     Sg_IdGetNormal(chr->normal, chr->u828.s.triangleIndex);
     chr->groundY = Sg_IdGetHeight(pos, chr->u828.s.triangleIndex) / scale;
-    chr->position.value.x = pos[0] / scale;
-    chr->position.value.z = pos[2] / scale;
+    chr->position.x = pos[0] / scale;
+    chr->position.z = pos[2] / scale;
 }
 
 float Sg_VectorGetLengthXZ(float *a, float *b)
@@ -587,9 +587,9 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
     if (b->weight < 0.0f) {
         w0 = 0.0f;
         if (a->weight < 0.0f) {
-            w0 = Sg_VectorGetLengthXZ(&a->previousPosition.value.x, &a->position.value.x);
+            w0 = Sg_VectorGetLengthXZ(&a->previousPosition.x, &a->position.x);
             mode = 1;
-            w1 = Sg_VectorGetLengthXZ(&b->previousPosition.value.x, &b->position.value.x);
+            w1 = Sg_VectorGetLengthXZ(&b->previousPosition.x, &b->position.x);
             if (w0 == w1) {
                 return 0;
             }
@@ -610,9 +610,9 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
         }
     }
     r -= d;
-    diff[0] = a->position.value.x - b->position.value.x;
+    diff[0] = a->position.x - b->position.x;
     diff[1] = 0.0f;
-    diff[2] = a->position.value.z - b->position.value.z;
+    diff[2] = a->position.z - b->position.z;
     sceVu0Normalize(diff, diff);
     d = (w0 * r) / (w0 + w1);
     if (d < 0.0f) {
@@ -663,7 +663,7 @@ void Sg_ChrSortByZ(s32 n)
     for (i = 0; i < n; i++) {
         k = i;
         for (j = i; j < n; j++) {
-            if (g_SgPushChrs[k]->position.value.z >= g_SgPushChrs[j]->position.value.z) {
+            if (g_SgPushChrs[k]->position.z >= g_SgPushChrs[j]->position.z) {
                 k = j;
             }
         }
@@ -706,12 +706,12 @@ void Sg_ChrMovePushApart(void)
                     g_SgPushChrs[g_SgPushChrCount++] = c;
                 }
                 if (c->flags.collision.b7 != 0) {
-                    c->position.value.x += c->displacement[0];
-                    c->position.value.y += c->displacement[1];
-                    c->position.value.z += c->displacement[2];
+                    c->position.x += c->displacement[0];
+                    c->position.y += c->displacement[1];
+                    c->position.z += c->displacement[2];
                 } else {
                     Sg_IdChrMove(c);
-                    c->position.value.y += c->displacement[1];
+                    c->position.y += c->displacement[1];
                 }
                 {
                     float *v = c->displacement;
@@ -719,9 +719,9 @@ void Sg_ChrMovePushApart(void)
                 }
                 c->collisionRadius = c->thickness * ((c->scaleX + c->scaleZ) * 0.5f);
                 if (c->hitHeight != 0.0f) {
-                    c->collisionTop = c->position.value.y - c->hitHeight;
+                    c->collisionTop = c->position.y - c->hitHeight;
                 } else {
-                    c->collisionTop = c->top.value.y;
+                    c->collisionTop = c->top.y;
                 }
             }
         }
@@ -730,22 +730,22 @@ void Sg_ChrMovePushApart(void)
         for (i = 0; i < g_SgPushChrCount; i++) {
             Chr *b;
             c = g_SgPushChrs[i];
-            for (j = i + 1; j < g_SgPushChrCount && (b = g_SgPushChrs[j], !(c->position.value.z + c->collisionRadius * 2.0f < b->position.value.z - b->collisionRadius * 2.0f)); j++) {
+            for (j = i + 1; j < g_SgPushChrCount && (b = g_SgPushChrs[j], !(c->position.z + c->collisionRadius * 2.0f < b->position.z - b->collisionRadius * 2.0f)); j++) {
                 float rsum;
                 float dist;
-                if (c->position.value.x + c->collisionRadius * 2.0f < b->position.value.x - b->collisionRadius * 2.0f) {
+                if (c->position.x + c->collisionRadius * 2.0f < b->position.x - b->collisionRadius * 2.0f) {
                     continue;
                 }
-                if (c->position.value.x - c->collisionRadius * 2.0f > b->position.value.x + b->collisionRadius * 2.0f) {
+                if (c->position.x - c->collisionRadius * 2.0f > b->position.x + b->collisionRadius * 2.0f) {
                     continue;
                 }
                 if (c->flags.collision.b30 != 0 && b->flags.collision.b30 != 0) {
-                    if (c->collisionTop > b->bottom.value.y || c->bottom.value.y < b->collisionTop) {
+                    if (c->collisionTop > b->bottom.y || c->bottom.y < b->collisionTop) {
                         continue;
                     }
                 }
                 rsum = c->collisionRadius + b->collisionRadius;
-                dist = Sg_VectorGetLengthXZ(&c->position.value.x, &b->position.value.x);
+                dist = Sg_VectorGetLengthXZ(&c->position.x, &b->position.x);
                 if (rsum <= dist) {
                     continue;
                 }

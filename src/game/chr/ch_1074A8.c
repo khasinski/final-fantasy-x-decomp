@@ -124,17 +124,17 @@ void Ch_MoveMotion(Chr *chr)
         to = wrap_angle(chr->dir);
         chr->rot = Sg_AngleApproach(from, to, step);
     }
-    if (chr->vm.b2A) {
+    if (chr->vm.waitMotion) {
         chr->flags.raw &= (s32)0xF7FFFFFF;
         return;
     }
     if (chr->speed > chr->runSpeed) {
         SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[2]);
-        chr->vm.b2A = 0;
+        chr->vm.waitMotion = 0;
         chr->flags.raw |= 0x8000000;
     } else if (chr->speed != 0.0f) {
         SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[1]);
-        chr->vm.b2A = 0;
+        chr->vm.waitMotion = 0;
         chr->flags.raw |= 0x8000000;
     } else {
         if ((s32)((s64)((u64)chr->flags.raw << 5) >> 32) & 1) {
@@ -142,7 +142,7 @@ void Ch_MoveMotion(Chr *chr)
         }
         chr->flags.raw &= (s32)0xF7FFFFFF;
         SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[0]);
-        chr->vm.b2A = 0;
+        chr->vm.waitMotion = 0;
         chr->flags.raw |= 0x4000000;
     }
     Ch_MotionSetLoop(chr, 0);
@@ -185,20 +185,20 @@ void Ch_AutoMotion(Chr *chr)
         to = wrap_angle(chr->dir);
         chr->rot = Sg_AngleApproach(from, to, step);
     }
-    if (chr->vm.b2A == 0) {
+    if (chr->vm.waitMotion == 0) {
         if (chr->speed != 0.0f) {
-            if (chr->position.value.y < g_SgWaterSurfaceY + 1.0f) {
+            if (chr->position.y < g_SgWaterSurfaceY + 1.0f) {
                 SET_MOTION_OR_SEQUENCE(chr, 2, chr->moves[18]);
             } else {
                 SET_MOTION_OR_SEQUENCE(chr, 2, chr->moves[19]);
             }
-            chr->vm.b2A = 0;
+            chr->vm.waitMotion = 0;
             if (func_002EC198(func_002ED038(chr->grav), 1.0) < 0) {
                 chr->grav = func_002EC440(func_002EBBB0(func_002ED038(chr->grav), 0.15));
             }
         } else {
             SET_MOTION_OR_SEQUENCE(chr, 2, chr->moves[16]);
-            chr->vm.b2A = 0;
+            chr->vm.waitMotion = 0;
         }
     }
 }
@@ -359,35 +359,35 @@ void Apply_Envelope(Chr *chr)
         }
     }
     prev = -1;
-    for (i = 0; i < chr->hdr->h08; i++) {
-        ChrNormEntry *e = &DISC_PTR(ChrNormEntry, chr->hdr->p14)[i];
+    for (i = 0; i < chr->hdr->envelopeCount; i++) {
+        ChrNormEntry *e = &DISC_PTR(ChrNormEntry, chr->hdr->positionEnvelopes)[i];
 
-        if (prev != e->h04) {
-            prev = e->h04;
-            sceVu0InversMatrix(m1, chr->slots[prev].u90);
+        if (prev != e->baseBone) {
+            prev = e->baseBone;
+            sceVu0InversMatrix(m1, chr->slots[prev].baseMatrix);
         }
-        sceVu0MulMatrix(m0, m1, chr->slots[e->h00].u90);
-        if (e->h06 != 0) {
-            Sg_EnvelopeVtexWeight16(DISC_PTR(u16, e->records), chr->ents[e->h02].positions, m0);
+        sceVu0MulMatrix(m0, m1, chr->slots[e->bone].baseMatrix);
+        if (e->weight16 != 0) {
+            Sg_EnvelopeVtexWeight16(DISC_PTR(u16, e->records), chr->ents[e->model].positions, m0);
         } else {
-            Sg_EnvelopeVtexWeight8(DISC_PTR(u16, e->records), chr->ents[e->h02].positions, m0);
+            Sg_EnvelopeVtexWeight8(DISC_PTR(u16, e->records), chr->ents[e->model].positions, m0);
         }
         if (do_norm != 0) {
-            e = &DISC_PTR(ChrNormEntry, chr->hdr->p24)[i];
+            e = &DISC_PTR(ChrNormEntry, chr->hdr->normalEnvelopes)[i];
             if (e->records != 0) {
-                if (e->h06 != 0) {
-                    Sg_EnvelopeNormWeight16(DISC_PTR(u16, e->records), chr->ents[e->h02].normals, m0);
+                if (e->weight16 != 0) {
+                    Sg_EnvelopeNormWeight16(DISC_PTR(u16, e->records), chr->ents[e->model].normals, m0);
                 } else {
-                    Sg_EnvelopeNormWeight8(DISC_PTR(u16, e->records), chr->ents[e->h02].normals, m0);
+                    Sg_EnvelopeNormWeight8(DISC_PTR(u16, e->records), chr->ents[e->model].normals, m0);
                 }
             }
         }
     }
     if (do_norm != 0) {
-        for (i = 0; i < chr->hdr->h06; i++) {
+        for (i = 0; i < chr->hdr->modelCount; i++) {
             ChrEnt *ent = &chr->ents[i];
 
-            sg_normalize(ent->normals, ent->data->h16);
+            sg_normalize(ent->normals, ent->data->normalCount);
         }
     }
 }
@@ -460,7 +460,7 @@ void Ch_CalcElement(Chr *chr)
     s32 i;
     ChrSlot *slot = &chr->rootBone;
 
-    sceVu0UnitMatrix(slot->u90);
+    sceVu0UnitMatrix(slot->baseMatrix);
     sceVu0UnitMatrix(slot->matrix10);
     sceVu0UnitMatrix(slot->matrix50);
     if (chr->bindTarget != 0) {
@@ -472,17 +472,17 @@ void Ch_CalcElement(Chr *chr)
         parent = chr->bindTarget;
         {
             one = 1.0f;
-            sc = chr->bindScale * (one / parent->param->f30);
+            sc = chr->bindScale * (one / parent->param->dataScale);
         }
         SPAD_MAT[2][2] = sc;
         SPAD_MAT[1][1] = sc;
         SPAD_MAT[0][0] = sc;
-        sceVu0MulMatrix(m0, parent->slots[chr->bindElement].u90, SPAD_MAT);
+        sceVu0MulMatrix(m0, parent->slots[chr->bindElement].baseMatrix, SPAD_MAT);
         v80 = *(Vec4CE *)chr->bindOffset;
         p = chr->bindTarget->param;
-        v80.v.x *= p->f30;
-        v80.v.y *= p->f30;
-        v80.v.z *= p->f30;
+        v80.v.x *= p->dataScale;
+        v80.v.y *= p->dataScale;
+        v80.v.z *= p->dataScale;
         sceVu0ApplyMatrix(&v80, m0, &v80);
         m0[3][0] = v80.v.x;
         m0[3][1] = v80.v.y;
@@ -498,8 +498,8 @@ void Ch_CalcElement(Chr *chr)
 
         sceVu0UnitMatrix(SPAD_MAT);
         {
-            float f30 = chr->param->f30;
-            one = chr->param->f38;
+            float f30 = chr->param->dataScale;
+            one = chr->param->motionScale;
             one = f30 / one * GP_FLOAT(0x7EC8, 0.01f);
         }
         SPAD_MAT[0][0] = chr->scaleX * one;
@@ -529,25 +529,25 @@ void Ch_CalcElement(Chr *chr)
             ry += GP_FLOAT(0x7EAC, 6.283184f);
         }
         sceVu0RotMatrixY(SPAD_MAT, SPAD_MAT, ry);
-        SPAD_MAT[3][0] = chr->position.value.x + chr->offsetX;
-        SPAD_MAT[3][1] = chr->position.value.y + chr->offsetY;
-        SPAD_MAT[3][2] = chr->position.value.z + chr->offsetZ;
+        SPAD_MAT[3][0] = chr->position.x + chr->offsetX;
+        SPAD_MAT[3][1] = chr->position.y + chr->offsetY;
+        SPAD_MAT[3][2] = chr->position.z + chr->offsetZ;
         sceVu0CopyMatrix(slot->matrix10, SPAD_MAT);
     }
     sceVu0UnitMatrix(m40);
     {
         float f114 = chr->orgMatrixScale;
-        float f3C = chr->param->f3C;
+        float f3C = chr->param->invDataScale;
         m40[0][0] = f3C / (chr->scaleX * f114);
         m40[1][1] = f3C / (chr->scaleY * f114);
         m40[2][2] = f3C / (chr->scaleZ * f114);
     }
     sceVu0MulMatrix(slot->matrix50, slot->matrix10, m40);
     slot = chr->slots;
-    for (i = 0; i < chr->hdr->h0A; i++, slot++) {
-        if (slot->wD0 != 0) {
-            sceVu0CopyMatrix(slot->u90, slot->wD0);
-            slot->wD0 = 0;
+    for (i = 0; i < chr->hdr->boneCount; i++, slot++) {
+        if (slot->replaceMatrix != 0) {
+            sceVu0CopyMatrix(slot->baseMatrix, slot->replaceMatrix);
+            slot->replaceMatrix = 0;
         } else {
             sceVu0UnitMatrix(SPAD_MAT);
             SPAD_MAT[0][0] = slot->scale[0];
@@ -559,8 +559,8 @@ void Ch_CalcElement(Chr *chr)
             SPAD_MAT[3][0] = slot->translation[0];
             SPAD_MAT[3][1] = slot->translation[1];
             SPAD_MAT[3][2] = slot->translation[2];
-            sceVu0MulMatrix(slot->u90, slot->parent->u90, SPAD_MAT);
-            if (slot->wD4 != 0) {
+            sceVu0MulMatrix(slot->baseMatrix, slot->parent->baseMatrix, SPAD_MAT);
+            if (slot->quatMatrix != 0) {
                 Ch_ElemCalcQuaternion(slot);
             }
         }
@@ -623,7 +623,7 @@ s32 Ch_ElemGetAttr(Chr *chr, s32 key, void *attr, void *vec)
                     float s;
 
                     MIPS_LWC1_GP(c, 0x7EA8, 10000.0f);
-                    s = c / p->f30 / p->f30 * p->f38;
+                    s = c / p->dataScale / p->dataScale * p->motionScale;
                     d->x = e->offset[0] * s;
                     d->y = e->offset[1] * s;
                     d->z = e->offset[2] * s;
@@ -643,7 +643,7 @@ s32 Ch_ElemGetAttr(Chr *chr, s32 key, void *attr, void *vec)
 
 s32 Ch_OptposGetExist(Chr *chr, s32 i)
 {
-    return chr->optPositions[i].value.w != 0;
+    return chr->optPositions[i].w != 0;
 }
 
 void Ch_OptposGet(Chr *a, int i, void *b)
@@ -651,23 +651,23 @@ void Ch_OptposGet(Chr *a, int i, void *b)
     Chr *chr = a;
     ChrVector *dst = b;
 
-    if (chr->optPositions[i].value.w == 0.0f) {
-        if (chr->optPositions[0].value.w == 0.0f) {
-            dst->value.x = chr->rootBone.matrix10[3][0];
-            dst->value.y = chr->rootBone.matrix10[3][1];
-            dst->value.z = chr->rootBone.matrix10[3][2];
-            dst->value.w = 1.0f;
+    if (chr->optPositions[i].w == 0.0f) {
+        if (chr->optPositions[0].w == 0.0f) {
+            dst->x = chr->rootBone.matrix10[3][0];
+            dst->y = chr->rootBone.matrix10[3][1];
+            dst->z = chr->rootBone.matrix10[3][2];
+            dst->w = 1.0f;
         } else {
-            dst->packed = chr->optPositions[0].packed;
+            *dst = chr->optPositions[0];
         }
     } else {
-        dst->packed = chr->optPositions[i].packed;
+        *dst = chr->optPositions[i];
     }
 }
 
-void Ch_OptposGetCameraRef(Chr *chr, V128 *dst)
+void Ch_OptposGetCameraRef(Chr *chr, ChrVector *dst)
 {
-    *dst = chr->cameraRef.packed;
+    *dst = chr->cameraRef;
 }
 
 void Ch_OptposGetBase(Chr *a, void *b)
@@ -691,20 +691,20 @@ void Ch_OptposGetMatrix(Chr *a, s32 b, sptr c, void *d)
     Ch_ElemGetMatrix(a, out, d);
 }
 
-void Ch_OptposGetBottom(Chr *chr, V128 *dst)
+void Ch_OptposGetBottom(Chr *chr, ChrVector *dst)
 {
-    *dst = chr->bottom.packed;
+    *dst = chr->bottom;
 }
 
-void Ch_OptposGetTop(Chr *chr, V128 *dst)
+void Ch_OptposGetTop(Chr *chr, ChrVector *dst)
 {
-    *dst = chr->top.packed;
+    *dst = chr->top;
 }
 
 
 void Ch_OptposCalc(Chr *chr)
 {
-    ChrParam *p = chr->param;
+    ChrParam *p;
     ParamTbl *t;
     ParamEntry *e;
     s32 i;
@@ -719,73 +719,74 @@ void Ch_OptposCalc(Chr *chr)
     float dy2;
 
     for (i = 21; i >= 0; i--) {
-        chr->optPositions[i].value.w = 0.0f;
+        chr->optPositions[i].w = 0.0f;
     }
+    p = chr->param;
     t = p->tbl6C;
     if (t == 0) {
         return;
     }
-    s = GP_FLOAT(0x7EA4, 10000.0f) / p->f30 / p->f30 * p->f38;
+    s = GP_FLOAT(0x7EA4, 10000.0f) / p->dataScale / p->dataScale * p->motionScale;
     n = t->entries[2].count;
     e = DISC_PTR(ParamEntry, t->entries[2].address);
     for (i = 0; i < n; i++, e++) {
         s32 idx = e->key & 0x3FFF;
 
-        sceVu0MulMatrix(m, chr->rootBone.matrix10, chr->slots[e->val].u90);
+        sceVu0MulMatrix(m, chr->rootBone.matrix10, chr->slots[e->val].baseMatrix);
         switch ((s16)e->key & 0xC000) {
         case 0:
         case 0x8000:
-            chr->optPositions[idx].value.x = m[3][0];
-            chr->optPositions[idx].value.y = m[3][1];
-            chr->optPositions[idx].value.z = m[3][2];
+            chr->optPositions[idx].x = m[3][0];
+            chr->optPositions[idx].y = m[3][1];
+            chr->optPositions[idx].z = m[3][2];
             break;
         case 0x4000:
-            v1.value.x = e->offset[0] * s;
-            v1.value.y = e->offset[1] * s;
-            v1.value.z = e->offset[2] * s;
-            v1.value.w = 1.0f;
+            v1.x = e->offset[0] * s;
+            v1.y = e->offset[1] * s;
+            v1.z = e->offset[2] * s;
+            v1.w = 1.0f;
             sceVu0ApplyMatrix(&chr->optPositions[idx], m, &v1);
             break;
         }
-        chr->optPositions[idx].value.w = 1.0f;
+        chr->optPositions[idx].w = 1.0f;
     }
     Ch_OptposGet(chr, 0, &v2);
     chr->cameraRef = v2;
-    chr->cameraRef.value.y -= chr->camHeight;
+    chr->cameraRef.y -= chr->camHeight;
     Ch_OptposGet(chr, 7, &v2);
     Ch_OptposGet(chr, 8, &v3);
-    v2.value.x = (v2.value.x + v3.value.x) * 0.5f;
-    v2.value.z = (v2.value.z + v3.value.z) * 0.5f;
-    v2.value.y = (v2.value.y > v3.value.y) ? v2.value.y : v3.value.y;
+    v2.x = (v2.x + v3.x) * 0.5f;
+    v2.z = (v2.z + v3.z) * 0.5f;
+    v2.y = (v2.y > v3.y) ? v2.y : v3.y;
     Ch_OptposGet(chr, 1, &v3);
     chr->previousBottom = chr->bottom;
-    v2.value.x = v3.value.x = (v3.value.x + v2.value.x) * 0.5f;
-    v2.value.z = v3.value.z = (v3.value.z + v2.value.z) * 0.5f;
+    v2.x = v3.x = (v3.x + v2.x) * 0.5f;
+    v2.z = v3.z = (v3.z + v2.z) * 0.5f;
     chr->bottom = v2;
     chr->top = v3;
-    dy1 = chr->top.value.y - chr->bottom.value.y;
+    dy1 = chr->top.y - chr->bottom.y;
     if (dy1 < 0.0f) {
         dy1 = -dy1;
     }
     chr->optHeight = dy1;
-    dy2 = chr->position.value.y - chr->bottom.value.y;
+    dy2 = chr->position.y - chr->bottom.y;
     if (dy2 < 0.0f) {
         dy2 = -dy2;
     }
-    v2.value.y -= dy1 * GP_FLOAT(0x7EA0, 0.8f);
+    v2.y -= dy1 * GP_FLOAT(0x7EA0, 0.8f);
     chr->bottomDistance = dy2;
     chr->v6D0 = v2;
 }
 
 void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, void *v)
 {
-    chr->slots[i].wD0 = v;
+    chr->slots[i].replaceMatrix = v;
 }
 
 void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float f, void *v)
 {
-    chr->slots[i].wD4 = v;
-    chr->slots[i].fE8 = f;
+    chr->slots[i].quatMatrix = v;
+    chr->slots[i].quatRatio = f;
 }
 
 float Sg_VectorGetLength2(float *a, float *b)
@@ -931,7 +932,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
     sptr diff;
 
     for (i = 0; i < 40; i++) {
-        if (chrblk[i].w0 != -1 && chrblk[i].tbl6C == b) {
+        if (chrblk[i].id != -1 && chrblk[i].tbl6C == b) {
             blk = &chrblk[i];
         }
     }
@@ -943,7 +944,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
                 Ch_CbMapping(chr, blk);
                 EE_PROTO(s32 (*)(Chr *), Ch_TextureReMapping)(chr);
                 if (chr->textureAnim != 0) {
-                    chr_texanim_memory_move(chr->param->sub14, chr->textureAnimSlot);
+                    chr_texanim_memory_move(chr->param->textures, chr->textureAnimSlot);
                 }
                 if (chr->boneRemap != 0) {
                     chr->boneRemap = (ChrBoneRemap *)((u8 *)chr->boneRemap + diff);
@@ -982,7 +983,7 @@ void MoveChrBlk_(void)
     s32 i;
 
     for (i = 0; i < 40; i++) {
-        if (chrblk[i].w0 != -1) {
+        if (chrblk[i].id != -1) {
             ParamTbl *old = chrblk[i].tbl6C;
             s32 size = Sg_MemGetSize((u8 *)old);
             ParamTbl *mem;
@@ -998,16 +999,16 @@ void MoveChrBlk_(void)
 
 void Ch_GetVel(Chr *chr, float *out)
 {
-    out[0] = chr->previousPosition.value.x - chr->position.value.x;
-    out[1] = chr->previousPosition.value.y - chr->position.value.y;
-    out[2] = chr->previousPosition.value.z - chr->position.value.z;
+    out[0] = chr->previousPosition.x - chr->position.x;
+    out[1] = chr->previousPosition.y - chr->position.y;
+    out[2] = chr->previousPosition.z - chr->position.z;
 }
 
 void Ch_GetVel2(Chr *chr, float *out)
 {
-    out[0] = chr->lastDrawPosition.value.x - chr->position.value.x;
-    out[1] = chr->lastDrawPosition.value.y - chr->position.value.y;
-    out[2] = chr->lastDrawPosition.value.z - chr->position.value.z;
+    out[0] = chr->lastDrawPosition.x - chr->position.x;
+    out[1] = chr->lastDrawPosition.y - chr->position.y;
+    out[2] = chr->lastDrawPosition.z - chr->position.z;
 }
 
 void Ch_MoveMotion(Chr *chr);
@@ -1078,7 +1079,7 @@ void Ch_CalcMain(void)
             continue;
         }
         {
-            s32 sub = (g_SgWaterSurfaceY < p->position.value.y - 8.5f);
+            s32 sub = (g_SgWaterSurfaceY < p->position.y - 8.5f);
             register s64 flg __asm__("$4") = p->flags.raw; /* DEBT(REG): update the movement flag in a0 before the next character */
             flg = (flg & ~(1LL << 29)) | ((s64)sub << 29);
             p->flags.raw = flg;
@@ -1087,14 +1088,14 @@ void Ch_CalcMain(void)
         case 0:
             p->grav = 0.0f;
             if (!FLAGS_BIT(p, 7)) {
-                if (p->groundY < p->position.value.y) {
-                    p->position.value.y = p->groundY;
+                if (p->groundY < p->position.y) {
+                    p->position.y = p->groundY;
                 }
             }
             break;
         case 1:
             p->grav = 0.0f;
-            p->position.value.y = p->groundY;
+            p->position.y = p->groundY;
             break;
         case 2: {
             float damp;
@@ -1102,16 +1103,16 @@ void Ch_CalcMain(void)
             float g = GP_FLOAT_VOLATILE(0x7E94, 0.32688832f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
 
             tmp = 0.0f;
-            if (g_SgWaterSurfaceY < p->position.value.y - 8.5f) {
+            if (g_SgWaterSurfaceY < p->position.y - 8.5f) {
                 tmp = 1.0f;
-            } else if (g_SgWaterSurfaceY < p->position.value.y) {
-                tmp = (p->position.value.y - g_SgWaterSurfaceY) / 8.5f;
+            } else if (g_SgWaterSurfaceY < p->position.y) {
+                tmp = (p->position.y - g_SgWaterSurfaceY) / 8.5f;
             }
             if (tmp != 0.0f) {
                 damp = 0.5f;
                 p->grav -= g * 0.5f;
-                if (p->position.value.y < g_SgWaterLimitY) {
-                    p->position.value.y += (g_SgWaterLimitY - p->position.value.y) / 10.0f;
+                if (p->position.y < g_SgWaterLimitY) {
+                    p->position.y += (g_SgWaterLimitY - p->position.y) / 10.0f;
                     if (p->grav < 0.0f) {
                         p->grav = 0.0f;
                     }
@@ -1125,11 +1126,11 @@ void Ch_CalcMain(void)
             }
             target = (p->bottomDistance < p->thickness) ? p->thickness : p->bottomDistance;
             p->f508 += (target - p->f508) / 30.0f;
-            if (p->groundY < p->position.value.y + p->grav + p->f508) {
+            if (p->groundY < p->position.y + p->grav + p->f508) {
                 p->grav = 0.0f;
-                p->position.value.y = p->groundY - p->f508;
+                p->position.y = p->groundY - p->f508;
             }
-            p->position.value.y += p->grav * damp;
+            p->position.y += p->grav * damp;
             break;
         }
         }
@@ -1289,7 +1290,7 @@ void Ch_Mouth(Chr *chr)
             register float deg __asm__("$f2");
             deg = (float)m->h08;
             deg /= 10.0f;
-            if ((s8)info->b43 != 0) {
+            if ((s8)info->mouthReverse != 0) {
                 deg = -deg;
             }
             pi = GP_FLOAT(0x7E8C, 3.141592f);
@@ -1311,14 +1312,14 @@ void Ch_Mouth(Chr *chr)
             ang = a;
         }
 
-        f44 = info->f44;
+        f44 = info->mouthRotX;
         ang2 = ang;
         elem->rotation[0] = f44;
-        f48 = info->f48;
+        f48 = info->mouthRotY;
         elem->rotation[1] = f48;
-        a = info->f4C;
+        a = info->mouthRotZ;
         elem->rotation[2] = a;
-        switch ((s8)info->b42) {
+        switch ((s8)info->mouthAxis) {
         case 0:
             {
                 float tmp;
@@ -1406,7 +1407,7 @@ void Sg_QuaternionToMatrix(float *q, float (*m)[4]);
 void Ch_ElemCalcQuaternion(ChrSlot *slot) {
     float q1[4];
     float q0[4];
-    float t = slot->fE8;
+    float t = slot->quatRatio;
     float x, y, z;
 
     if (t != 0.0f) {
@@ -1414,12 +1415,12 @@ void Ch_ElemCalcQuaternion(ChrSlot *slot) {
         y = slot->pos[1];
         z = slot->pos[2];
         if (t == 1.0f) {
-            sceVu0CopyMatrix(slot->u90, slot->wD4);
+            sceVu0CopyMatrix(slot->baseMatrix, slot->quatMatrix);
         } else if (t != 0.0f) {
-            Sg_MatrixToQuaternion((float (*)[4])slot->u90, q0);
-            Sg_MatrixToQuaternion((float (*)[4])slot->wD4, q1);
-            Sg_QuaternionSlerp(q0, q1, q1, slot->fE8);
-            Sg_QuaternionToMatrix(q1, (float (*)[4])slot->u90);
+            Sg_MatrixToQuaternion((float (*)[4])slot->baseMatrix, q0);
+            Sg_MatrixToQuaternion((float (*)[4])slot->quatMatrix, q1);
+            Sg_QuaternionSlerp(q0, q1, q1, slot->quatRatio);
+            Sg_QuaternionToMatrix(q1, (float (*)[4])slot->baseMatrix);
         }
         slot->pos[0] = x;
         slot->pos[1] = y;

@@ -109,8 +109,8 @@ int Native_7102_btlFaseTarget(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     if (x < 0) {
         x = 0xFF;
     }
-    c->fF9 = 1;
-    c->fF8 = x;
+    c->headTargetDelay = 1;
+    c->headTargetId = x;
     return x;
 }
 
@@ -148,7 +148,7 @@ int Native_710d_btlDefensePosOff(Actor *ctx)
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != 0xFF) {
-        MsGetChr(id)->fD1 = 0;
+        MsGetChr(id)->defensePosOn = 0;
     }
     return 0;
 }
@@ -456,7 +456,7 @@ int Native_7021_btlGetChrNum(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 
     i = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), i, 0, 1);
     if (i >= 0) {
-        return MsGetChr(i)->fE;
+        return MsGetChr(i)->chrNum;
     }
     return -1;
 }
@@ -469,7 +469,7 @@ int Native_70a1_btlGetChrNum2(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
         return 0xFF;
     }
     if (MsGetRamChrMonster(h) != 0) {
-        return MsGetChr(h)->f0C;
+        return MsGetChr(h)->id;
     }
     for (i = 0; i < 18; i++) {
         if (g_BtlParty[i] == h) {
@@ -586,7 +586,7 @@ int Native_706a_btlCheckTargetOwn(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     if (v >= 0) {
         c = MsGetChr(v);
         v = 1 << v;
-        if (v == c->fA80) return 0;
+        if (v == c->targets) return 0;
     }
     return -1;
 }
@@ -612,7 +612,7 @@ int Native_7091_btlChangeChrName(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
     for (i = 0; i < 0x28; i++) {
         dst->params.name[i] = src->params.name[i];
     }
-    dst->fA95 = src->fA95;
+    dst->nameConvertOn = src->nameConvertOn;
     return 0;
 }
 
@@ -645,7 +645,7 @@ int Native_70c5_btlCheckRetBtlPos(void) {
 int Native_70cc_btlSetOwnTarget(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int id = *AtelGetBattleIdAdrs2(a);
     int v = MsGetChrBit(id, AtelPopStackInteger(a, ctx), 0, 1);
-    MsGetChr(id)->fA80 = v;
+    MsGetChr(id)->targets = v;
     return v;
 }
 
@@ -653,7 +653,7 @@ int Native_70cd_btlAddOwnTarget(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int id = *AtelGetBattleIdAdrs2(a);
     int v = AtelPopStackInteger(a, ctx);
     int r = MsGetChrBit(id, v, 0, 1);
-    MsGetChr(id)->fA80 |= r;
+    MsGetChr(id)->targets |= r;
     return r;
 }
 
@@ -661,7 +661,7 @@ int Native_70ce_btlSubOwnTarget(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int id = *AtelGetBattleIdAdrs2(a);
     int v = AtelPopStackInteger(a, ctx);
     int r = MsGetChrBit(id, v, 0, 1);
-    MsGetChr(id)->fA80 &= ~r;
+    MsGetChr(id)->targets &= ~r;
     return r;
 }
 
@@ -723,7 +723,7 @@ void Native_70e7_btlSetRandomTarget(Actor *a, void *unused, ScriptCtx *ctx)
     s32 v = AtelPopStackInteger(a, ctx);
     BattleActionData *r = MsGetCommand(id, 0, -1, 0, &v);
 
-    c->fA80 = MsGetCommandTarget(id, v, ((r->targeting >> 1) & 1) ^ 1, 1);
+    c->targets = MsGetCommandTarget(id, v, ((r->targeting >> 1) & 1) ^ 1, 1);
 }
 
 int MsSetCommandScriptTarget(int id, int a, int b)
@@ -733,12 +733,12 @@ int MsSetCommandScriptTarget(int id, int a, int b)
     int mask = MsGetCommandTarget2(id, a, b, 1);
     int v;
 
-    c->fA80 = mask;
+    c->targets = mask;
     v = MsCheckUseCommand(id, MsGetComData(a, 0), 0);
     if (v < 0) {
         mask = 0;
     }
-    func_002EF240(g_MsCommandTargetDebugFmt, id, a, v, c->fA80, mask);
+    func_002EF240(g_MsCommandTargetDebugFmt, id, a, v, c->targets, mask);
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
             func_002EF240(g_MsCommandTargetIdFmt, i);
@@ -915,7 +915,7 @@ int Native_70fe_btlSetUpLimit2(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 }
 
 int Native_70ff_btlSetDeltaTarget(Actor *a) {
-    int v = MsGetChr(*AtelGetBattleIdAdrs2(a))->fA80;
+    int v = MsGetChr(*AtelGetBattleIdAdrs2(a))->targets;
     g_BtlScriptTargets = v;
     return v;
 }
@@ -946,14 +946,14 @@ s32 Native_7109_btlSetAppear(Actor *actor, AtelOpState *unused, ScriptCtx *scrip
             chr = MsGetChr(id);
             if (chr->chr != 0)
             {
-                chr->fC7 = 1;
+                chr->appearSet = 1;
                 if (kind != 0)
                 {
                     MsSetChrGravity(id, 0);
                     chr->flying = 1;
-                    chr->f1CC = 0;
+                    chr->heightMode = 0;
                 }
-                chr->f1F8 = value;
+                chr->battleHeightOffset = value;
                 chr->appearMotionFlag = 0;
             }
         }
@@ -993,7 +993,7 @@ int Native_700c_btlMove(Actor *a, AtelOpState *b, ScriptCtx *c) {
 int Native_7085_btlMoveAttack(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
     BtlChr *c = Atel_BtlMoveTargetDist(a, b, ctx, 0.0f);
     if (c != 0) {
-        c->fD8 = 1;
+        c->moveAttack = 1;
     }
     return 0;
 }
@@ -1036,15 +1036,15 @@ int Native_702c_btlSetHoming(Actor *a, AtelOpState *b, ScriptCtx *ctx)
         float ff2;
 
         chr->maxSpeed = f22;
-        chr->fD7 = 0;
+        chr->moveTargetPosSet = 0;
         chr->moveSpeed = f20;
         chr->moveAccel = f21;
         chr->targetOffset = 0.0f;
         chr->f150[2] = 0.0f;
-        chr->fD5 = mode | 0x80;
+        chr->moveMode = mode | 0x80;
         MsGetChrPos(id, pos0);
         t_off = MsGetMoveTargetPos(id, chr, mode, pos1, 0);
-        if (chr->f34 == 0) {
+        if (chr->gravityMode == 0) {
             dist = MsPointLen(pos0, pos1);
         } else {
             dist = MsPointLen2D(pos0, pos1);
@@ -1056,8 +1056,8 @@ int Native_702c_btlSetHoming(Actor *a, AtelOpState *b, ScriptCtx *ctx)
             float disc = f20 * f20 + (f21 + f21) * dist;
             frames = (int)((-f20 + sqrtf(disc)) / f21);
         }
-        chr->f112 = 0;
-        chr->f11A = frames;
+        chr->moveFrame = 0;
+        chr->moveFrames = frames;
         MsVectorRect2Polar(pos1, pos0, &polar0, &polar1, 0);
         MsGetChrDir(id, &dir);
         dir = MsNearRag(0.0f, dir);
@@ -1069,11 +1069,11 @@ int Native_702c_btlSetHoming(Actor *a, AtelOpState *b, ScriptCtx *ctx)
         }
         chr->f150[0] = dir;
         if (chr->directionFixFlag != 0) {
-            chr->f12C = 0.0f;
+            chr->homingRate = 0.0f;
             ff = (float)frames;
         } else {
             ff = (float)frames;
-            chr->f12C = (diff * f26) / ff;
+            chr->homingRate = (diff * f26) / ff;
         }
         diff = (polar0 - dir) * f25;
         polar0 -= diff;
@@ -1104,10 +1104,10 @@ int Native_70bb_btlMoveLeave(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
     BtlChr *c;
     if (id != 0xFF) {
         c = MsGetChr(id);
-        c->f11A = v;
-        c->fD5 = 0x10;
-        c->f112 = 0;
-        c->fD7 = 0;
+        c->moveFrames = v;
+        c->moveMode = 0x10;
+        c->moveFrame = 0;
+        c->moveTargetPosSet = 0;
     }
     return 0;
 }
@@ -1177,11 +1177,11 @@ s32 Native_7076_btlBallSplineMove(Actor *arg0, AtelOpState *unused1, ScriptCtx *
     frames = AtelPopStackInteger(arg0, arg2);
     MsInitBallSpline(id);
     chr = MsGetChr(id);
-    chr->f11A = frames;
-    chr->f112 = 0;
+    chr->moveFrames = frames;
+    chr->moveFrame = 0;
     MsSetBallSpline(id);
     MsMoveSpline(2, id, frames, speed, mode);
-    chr->f112 = 1;
+    chr->moveFrame = 1;
     return 0;
 }
 
@@ -1192,7 +1192,7 @@ int Native_704a_btlCheckMove(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int bits = MsGetChrBit(id, AtelPopStackInteger(a, ctx), 0, 1);
     for (i = 0; i < 31; i++) {
         if ((bits >> i) & 1) {
-            if (MsGetChr(i)->fD5 != 0) {
+            if (MsGetChr(i)->moveMode != 0) {
                 n++;
             }
         }
@@ -1222,13 +1222,13 @@ s8 Native_708e_btlCheckBtlPos2(Actor *arg0)
     chr = MsGetChr((s32) id);
     if ((chr->params.statusTurns[BTL_SLEEP] != 0) && (chr->flying != 0))
     {
-        saved_flag = chr->f34;
-        saved_value = chr->f1B0;
-        chr->f34 = 1;
-        chr->f1B0 = 10.0f;
+        saved_flag = chr->gravityMode;
+        saved_value = chr->battlePosTolerance;
+        chr->gravityMode = 1;
+        chr->battlePosTolerance = 10.0f;
         MsMotionPosCheck((s32) id, chr);
-        chr->f34 = saved_flag;
-        chr->f1B0 = saved_value;
+        chr->gravityMode = saved_flag;
+        chr->battlePosTolerance = saved_value;
     }
     else
     {
@@ -1357,16 +1357,16 @@ int Native_706c_btlSoundEffectNormal(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int h;
 
     if (target >= 0) {
-        owner = MsGetChr(target)->f14;
+        owner = MsGetChr(target)->ownerId;
         c = MsGetChr(owner);
         if (c->soundReady != 0 && slot >= 0 && slot < 0x20) {
             h = c->sepIds[slot];
             if (D_003172F0.debugTrace != 0) {
                 func_002EF240(g_MsSePlayDebugFmt, h, target, owner);
             }
-            if (h != 0 && D_003172F0.f2010 != h) {
+            if (h != 0 && D_003172F0.lastChrSound != h) {
                 MsSEP3Dregist(3, target, h, 0, 0);
-                D_003172F0.f2010 = h;
+                D_003172F0.lastChrSound = h;
             }
         }
     }
@@ -1429,8 +1429,8 @@ int Native_707c_btlWaitSound(Actor *a) {
     BtlChr *c;
     if (id != 0xFF) {
         c = MsGetChr(id);
-        if (c->f11 == 0) {
-            c = MsGetChr(c->f14);
+        if (c->ownsResources == 0) {
+            c = MsGetChr(c->ownerId);
         }
         if (c->soundReady == 0) {
             if (c->soundTransferCount != 0) {
@@ -1768,7 +1768,7 @@ float Native_705c_btlGetCamHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r >= 0) {
         c = MsGetChr(r);
         if (c->chr != 0) {
-            return Ch_GetCamHeight(c->chr) * c->f64;
+            return Ch_GetCamHeight(c->chr) * c->scaleY;
         }
     }
     return 0;

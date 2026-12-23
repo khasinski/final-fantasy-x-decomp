@@ -18,38 +18,41 @@ typedef struct SndStreamState {
     u32 w8;     /* only cleared, by SndInitWork */
 } SndStreamState;
 
-/* DEBT(NAME): pad structs (name and member names are guesses from usage; sizes 0x20 / 0xC0 are certain) */
-typedef struct W10PadEnt {      /* one ring-buffer sample */
-    u8 kind;        /* 0 */
-    u8 id1;         /* 1 */
-    u16 w2;
-    u16 w4;
-    u16 w6;
-    u16 w8;
-    u16 wA;
-    u8 axes[16];    /* C: 0x80 = neutral */
-    u16 w1C;
-    u16 w1E;
-} W10PadEnt;
+/* One sample of a controller, see TkGetControlerHist and its siblings. Button words are active high. */
+typedef struct TkControlerHist {
+    u8 id;          /* high nibble of the libpad mode byte, 0xFF: no controller */
+    u8 press;       /* 1: the pressure mode is on */
+    u16 buttons;    /* as read; TkClearControlerHist does not clear it, the next sample compares with it */
+    u16 held;       /* the same buttons, for TkGetControlerHist */
+    u16 trig;       /* newly pressed */
+    u16 trigR;      /* released */
+    u16 rept;       /* pressed or repeated */
+    u8 analog[16];  /* 0-3: sticks, 4-11: pressure, 12-13: direction keys as axes; neutral is 0x80, for the pressure 0 */
+    u16 rept2;      /* rept for buttonsStick */
+    u16 buttonsStick;
+} TkControlerHist;
 
-typedef struct W10Pad {
-    W10PadEnt ring[4];  /* 00 */
-    u8 stat[4];     /* 80 */
-    u8 axes[16];    /* 84 */
-    s16 repDelay;   /* 94: frames before a held button starts repeating */
-    s16 repRate;    /* 96: frames between repeats */
-    u16 buttons;    /* 98: pressed buttons (active high) */
-    u16 buttonsStick; /* 9A: buttons plus d-pad bits derived from the left stick */
-    u8 head;        /* 9C: index of newest ring entry */
-    u8 active;      /* 9D */
-    u8 pad9E;
-    u8 type;        /* 9F */
-    u16 repCnt[2][4]; /* A0: per-button repeat counters */
-    u8 out[6];      /* B0 */
-    u8 shift[2];    /* B6 */
-    u8 res[6];      /* B8 */
-    u8 val[2];      /* BE */
-} W10Pad;
+typedef struct TkControler {
+    TkControlerHist ring[4];
+    u8 id;
+    u8 result;      /* of Pad_ScanPort, 0: not ready, 1: new data, 2: keep the last sample */
+    u8 press;
+    u8 infoWait;    /* skips the first scan before scePadInfoMode is asked */
+    u8 analog[16];
+    s16 repDelay;   /* frames before a held button starts repeating */
+    s16 repRate;    /* frames between repeats */
+    u16 buttons;
+    u16 buttonsStick; /* buttons plus direction bits derived from the left stick */
+    u8 head;        /* index of newest ring entry */
+    u8 actuatorMode; /* 0: the actuators stay off */
+    u8 enabled;     /* 0: every sample is reset */
+    u8 state;       /* of the libpad set-up in Pad_ScanPort, 5: ready */
+    u16 repCnt[2][4]; /* per-button repeat counters, for buttons and buttonsStick */
+    u8 actAlign[6];  /* argument of scePadSetActAlign */
+    u8 actShift[2];  /* 8: the controller has no such actuator */
+    u8 actDirect[6]; /* argument of scePadSetActDirect */
+    u8 actuator[2];  /* requested strength */
+} TkControler;
 
 /* ---- c_2D5180: event flag sets / command queue (module name unknown) ---- */
 
@@ -373,44 +376,45 @@ typedef union {
 } GsDmaPkt;
 
 /* Message window, one per slot of D_00668740 (state machine driven through the
-   handlers in fn[]). DEBT(NAME): member names are guesses from use. */
+   handlers in fn[]: 0-4 are init, opening, scroll, close and clear of the message type, 5 is the one
+   that TOControlMessage calls, 6-9 the last init, scroll, wait and close that ran). */
 struct TOMsgWindow;
 typedef s32 (*MessageHandler)(struct TOMsgWindow *window);
 typedef void (*MessagePadHandler)(int id);
 enum { MESSAGE_INPUT_CHOICE = 1, MESSAGE_INPUT_NUMBER = 2 };
 
 typedef struct TOMsgWindow {
-    /* 0x00 */ s16 w00;
-    /* 0x02 */ s16 h02;
+    /* 0x00 */ s16 open; /* set by TOOpenMessage */
+    /* 0x02 */ s16 hidden; /* 1: the page has only the speaker name, nothing is drawn */
     /* 0x04 */ s16 id;
     /* 0x06 */ u8 pad06[0x08 - 0x06];
-    /* 0x08 */ s32 x08;
-    /* 0x0C */ s16 h0C;
-    /* 0x0E */ s16 h0E;
-    /* 0x10 */ u16 h10;
-    /* 0x12 */ s16 w12;
-    /* 0x14 */ s16 h14;
-    /* 0x16 */ s16 h16;
-    /* 0x18 */ s16 h18;
-    /* 0x1A */ s16 h1A;
+    /* 0x08 */ s32 type; /* row of g_TOMessageCallbackTable */
+    /* 0x0C */ s16 alwaysDraw; /* 1: drawn in any case, see TODrawMessageWindow */
+    /* 0x0E */ s16 centered; /* 1: a new line is centered */
+    /* 0x10 */ u16 albhed; /* 0x4000: letters go through TOConvAlbhedWord */
+    /* 0x12 */ s16 autoPage; /* 1: the next page comes without input */
+    /* 0x14 */ s16 posX; /* position and align as given to TOSetMessageWindowPosition */
+    /* 0x16 */ s16 posY;
+    /* 0x18 */ s16 align;
+    /* 0x1A */ s16 fontMode; /* mode of _TOGetMessageWH and TextItem.f12, 0, 1 or 3 */
     /* 0x1C */ s16 inputMode;
-    /* 0x1E */ s16 w1E;
-    /* 0x20 */ s16 h20;
+    /* 0x1E */ s16 hasInput; /* 1: the text has a selection or a number to enter */
+    /* 0x20 */ s16 macroColumn; /* which of the two offsets of a macro table entry is used, only set to 0 */
     /* 0x22 */ s16 creditName;
     /* 0x24 */ s16 prefixWords;
-    /* 0x26 */ s16 h26;
+    /* 0x26 */ s16 h26; /* not used */
     /* 0x28 */ s16 totalWords;
     /* 0x2A */ s16 prefixWidth;
     /* 0x2C */ s16 state;
-    /* 0x2E */ s16 sub;
+    /* 0x2E */ s16 status;
     /* 0x30 */ s16 x;
     /* 0x32 */ s16 y;
     /* 0x34 */ s16 x1;
     /* 0x36 */ s16 y1;
     /* 0x38 */ s16 w;
     /* 0x3A */ s16 h;
-    /* 0x3C */ s16 h3C;
-    /* 0x3E */ s16 h3E;
+    /* 0x3C */ s16 textW; /* size of the page */
+    /* 0x3E */ s16 textH;
     /* 0x40 */ U3Rect box;
     /* 0x48 */ V4Rgba4 color;
     /* 0x4C */ u8 *primaryText;
@@ -425,13 +429,13 @@ typedef struct TOMsgWindow {
     /* 0x80 */ u8 *messageStart;
     /* 0x84 */ u8 *pageStart;
     /* 0x88 */ u8 *text;
-    /* 0x8C */ s32 x8C;
-    /* 0x90 */ s32 x90;
-    /* 0x94 */ s32 x94;
-    /* 0x98 */ s32 x98;
-    /* 0x9C */ s32 x9C;
-    /* 0xA0 */ s32 xA0; /* accumulated message reveal time */
-    /* 0xA4 */ s32 xA4;
+    /* 0x8C */ s32 wordIndex; /* counts while the page is drawn */
+    /* 0x90 */ s32 shownWords; /* words revealed so far */
+    /* 0x94 */ s32 drawnWords; /* shownWords of the last draw, codes before it are not run again */
+    /* 0x98 */ s32 pageWords; /* words on the page */
+    /* 0x9C */ s32 speed; /* of the reveal, TOTextScrollTick; 0: the whole page at once */
+    /* 0xA0 */ s32 revealTime; /* accumulated message reveal time */
+    /* 0xA4 */ s32 wait; /* frames to wait, code 9 */
     /* 0xA8 */ TextItem pageItem;
     /* 0xBC */ TextItem nextItem;
     /* 0xD0 */ struct MessageInput *slot;
@@ -439,7 +443,7 @@ typedef struct TOMsgWindow {
     /* 0xD8 */ MessageHandler initWindow;
     /* 0xDC */ MessagePadHandler handlePad;
     /* 0xE0 */ MessageHandler fn[10];
-    /* 0x108 */ MessageHandler f108;
+    /* 0x108 */ MessageHandler f108; /* not used */
     /* 0x10C */ MessageHandler draw;
 } TOMsgWindow;
 

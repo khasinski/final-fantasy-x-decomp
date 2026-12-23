@@ -330,7 +330,7 @@ again:
                     return;
                 }
             }
-            if (o->b44 == 0) {
+            if (o->switchMode == 0) {
                 if (TkMenuGetPlayerListMax() < 2) {
                     return;
                 }
@@ -346,7 +346,7 @@ again:
                     TkMenuSetNextPlayer();
                     return;
                 }
-            } else if (o->b44 == 1) {
+            } else if (o->switchMode == 1) {
                 if (TkMenuGetSummonListMax() < 2) {
                     return;
                 }
@@ -547,7 +547,7 @@ Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck cb, u8 **labels, u8 **help, 
     o->transition = 0x1000;
     o->layer = 2;
     o->group = 3;
-    o->b44 = mode;
+    o->switchMode = mode;
     o->itemCount = cnt;
     o->selection = 0;
     o->requiredSelections = 1;

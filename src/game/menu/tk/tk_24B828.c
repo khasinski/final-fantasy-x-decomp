@@ -1365,7 +1365,7 @@ void MenuItem_RefreshHelp(Task *o)
     }
     idx = o->selection * 2 + MENU_GRID(o)->positions[cur];
     if (MENU_GRID(o)->count != 0) {
-        switch (o->b43) {
+        switch (o->listMode) {
         case 0:
             e = SYS_TBL;
             e += idx;
@@ -1733,7 +1733,7 @@ void MenuItem_DrawListRow(Task *t, int x, int y, int idx, int mode)
         idx += t->firstRow * 2;
         break;
     }
-    switch (t->b43) {
+    switch (t->listMode) {
     case 0:
         if (idx < 0 || idx >= TOAmapGetItemListMax()) {
             return;
@@ -1830,7 +1830,7 @@ void MenuItem_ListWindowDraw(Task *t) {
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    if (t->b43 == 2) {
+    if (t->listMode == 2) {
         baseY = 0x77;
         TkMn2DrawScissorRect(0, 0x72, 0x1FF, 0x120);
     } else {
@@ -2412,7 +2412,7 @@ Task *MenuItem_OpenListWindow(s32 a)
     t->firstRow = 0;
     t->targetRow = 0;
     t->requiredSelections = 1;
-    t->b43 = a;
+    t->listMode = a;
     MENU_GRID(t)->positions[0] = 0;
     MENU_GRID(t)->positions[1] = 0;
     switch (a) {

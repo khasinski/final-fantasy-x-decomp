@@ -91,18 +91,6 @@ void rcbgPalWhite(RcPaletteAnimation *n);
 void rcbgPalRotate(RcPaletteAnimation *n);
 void rcbgPalShift(RcPaletteAnimation *n);
 
-/* ======== W3 pool access ======== */
-/* Pool of the global owner (g_pMainWork must be non-null). DEBT(FAKE): the duplicated test of core
-   reproduces the original register use / branch layout of this access, whose real form is unknown. */
-#define V2_POOL(c, p) \
-    if (g_pMainWork->core) { \
-        c = g_pMainWork->core; \
-        p = c ? c->pool : (RcbgScene *)c; \
-    } else { \
-        c = g_pMainWork->core; \
-        p = c ? c->pool : (RcbgScene *)c; \
-    }
-
 void rcbgSceneDraw(RcbgScene *p);
 void rcbgSceneDrawLayerChadist(RcbgScene *p);
 
@@ -165,7 +153,6 @@ int func_002F2110(int c); /* toupper */
 int func_002F2130(int c); /* tolower */
 
 /* ======== 0x17A1xx: debug dumps ======== */
-/* printf (func_002EF240) is called without a prototype here: these callers evaluate the arguments in K&R order. DEBT(TYPE) */
 extern char g_YiMatrixElemFmt[]; /* "%f " style format */
 extern char g_YiDumpMatrixNewlineStr[]; /* "\n" */
 
@@ -185,7 +172,7 @@ int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags);
 float Ch_SetClipZ(Chr *chr, float v);
 #endif
 
-/* command reference resolved by MsGetChrID (DEBT(NAME): guess) */
+/* model id of each playable character, see MsGetChrID */
 extern int g_MsChrModelIds[];
 
 #ifndef FFX_Q2_H
@@ -198,7 +185,8 @@ void MsFieldItemFree(void);
 void MsWeaponNameFree(void);
 void MsMemCheckFree(void);
 
-/* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
+/* DEBT(TYPE): yiObjLoad and yiObjSaveChunk were compiled with a call that has a result. The other callers end in a tail
+ * call, which needs the void of the definition. */
 #define CALL_yiCopyVec4_INT EE_PROTO(int (*)(void *, void *), yiCopyVec4)
 
 /* The saved form of a YiDObj: chunk type 0 of a map file, see yiObjLoad and yiObjSaveChunk. */

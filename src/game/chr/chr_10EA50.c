@@ -408,8 +408,8 @@ QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
         pkt->d[0] = ent->tex0.value;
         pkt->d[1] = v_7;
         pkt++;
-        pkt->w[0] = (s8)ent->b11;
-        pkt->w[1] = (s8)ent->b12;
+        pkt->w[0] = (s8)ent->alphaMode;
+        pkt->w[1] = (s8)ent->alphaFix;
         pkt->d[1] = v_43;
         pkt++;
         if (mode == two) {

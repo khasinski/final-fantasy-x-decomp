@@ -82,7 +82,7 @@ extern s16 g_TOChrPlateSLvValueDX;
 extern s16 g_TOChrPlateSLvValueDY;
 extern char g_TkBtlEndMaxSLvApStr[];
 u16 Math_ExpEaseLookup(int a);
-void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
+int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 void TOMkpShapeXY(int a, int b, int c);
 int BtlEnd_GetApLeft(int a);
 void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
@@ -121,7 +121,5 @@ int AtelGetBoundPcId(Actor *a);
 int ChN_DataDispose(int, int);
 int Ch_DataRead(int);
 
-/* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_TODrawMenuPlateXYWC2_Rfix_INT EE_PROTO(int (*)(int, int, int, int, int, int, int), TODrawMenuPlateXYWC2_Rfix)
 
 #endif

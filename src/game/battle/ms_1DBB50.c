@@ -9,7 +9,7 @@
 
 int MsPaymentProcess(BtlChr *c)
 {
-    return c->fF2 == 0;
+    return c->motionPlaying == 0;
 }
 
 void MsMenuReadTextDone(CdReadRequest *req) {
@@ -428,18 +428,18 @@ int MsMenuGetChrSkipCommand(int id)
 void MsMenuOpenTitleWindow(int a, int v)
 {
     if (TOBtlOpenSignWindow(a)) {
-        D_003172F0.f2101 = v;
-        D_003172F0.f2102 = v;
+        D_003172F0.titleWindowFrames = v;
+        D_003172F0.titleWindowDuration = v;
     }
 }
 
 void MsMenuCloseTitleWindow(int keep) {
-    if (keep != 0 && D_003172F0.f2101 > D_003172F0.f2102 - 45) {
-        D_003172F0.f2101 = 45 - (D_003172F0.f2102 - D_003172F0.f2101);
+    if (keep != 0 && D_003172F0.titleWindowFrames > D_003172F0.titleWindowDuration - 45) {
+        D_003172F0.titleWindowFrames = 45 - (D_003172F0.titleWindowDuration - D_003172F0.titleWindowFrames);
         return;
     }
-    D_003172F0.f2101 = 0;
-    D_003172F0.f2102 = 0;
+    D_003172F0.titleWindowFrames = 0;
+    D_003172F0.titleWindowDuration = 0;
     TOBtlCloseSignWindow();
 }
 

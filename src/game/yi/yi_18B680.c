@@ -10,21 +10,21 @@
 /* DEBT(TYPE): Map mode 4 passes promoted doubles to an integer entry.
  * Hue reaches mtc1 as a word and blend is spilled with sw/lw. The other
  * two registers pass through intact to 64-bit stores in op_hsv_to_rgba. */
-void yiPalette_TransformAll(Sys597F00 *sys);
+void yiPalette_TransformAll(YiRenderWork *sys);
 void yiColor_TransformMulAdd(u32 *dst, u32 *src, const float *mul, const float *add, int n);
 
 void yiPalette_Update(void *arg)
 {
-    Sys597F00 *ctx = arg;
+    YiRenderWork *ctx = arg;
 
     switch (ctx->paletteMode) {
     case 4: {
         /* DEBT(ORDER): form the upper address once and use signed load displacements. */
-        enum { paletteOffset = offsetof(Sys597F00, palette), page = paletteOffset & ~0x7FFF };
+        enum { paletteOffset = offsetof(YiRenderWork, palette), page = paletteOffset & ~0x7FFF };
         u8 *base = (u8 *)ctx + page;
 #define HSV_PARAMS ((YiPaletteTransform *)(base + (paletteOffset - page)))->hsv
-        u8 *dst = (u8 *)ctx + offsetof(Sys597F00, output[0].colors);
-        u8 *src = (u8 *)ctx + offsetof(Sys597F00, source[0].colors);
+        u8 *dst = (u8 *)ctx + offsetof(YiRenderWork, output[0].colors);
+        u8 *src = (u8 *)ctx + offsetof(YiRenderWork, source[0].colors);
         s32 i = YI_PALETTE_COUNT - 1;
 
         do {
@@ -43,10 +43,10 @@ void yiPalette_Update(void *arg)
     }
 }
 
-void yiPalette_ApplyMulAddAll(Sys597F00 *sys, const float *mul, const float *add)
+void yiPalette_ApplyMulAddAll(YiRenderWork *sys, const float *mul, const float *add)
 {
     s32 i;
-    u8 *row = (u8 *)sys + offsetof(Sys597F00, source[0].colors);
+    u8 *row = (u8 *)sys + offsetof(YiRenderWork, source[0].colors);
 
     for (i = 0; i < YI_PALETTE_COUNT; i++) {
         yiColor_TransformMulAdd((u32 *)row, (u32 *)row, mul, add, YI_PALETTE_COLORS);
@@ -86,7 +86,7 @@ void yiColor_TestHsvRoundTrip(void)
     }
 }
 
-void yiPalette_AddBlueBias(Sys597F00 *p)
+void yiPalette_AddBlueBias(YiRenderWork *p)
 {
     u8 unused[0x1000];
     float a[4];
@@ -95,7 +95,7 @@ void yiPalette_AddBlueBias(Sys597F00 *p)
     int i;
 
     func_002EF0D0(a, 0, 0x10);
-    q = (u8 *)p + offsetof(Sys597F00, source[0].colors);
+    q = (u8 *)p + offsetof(YiRenderWork, source[0].colors);
     i = YI_PALETTE_COUNT - 1;
     a[0] = 1.0f;
     func_002EF0D0(b, 0, 0x10);
@@ -515,7 +515,7 @@ void yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
     }
 }
 
-void yiPalette_TransformAll(Sys597F00 *sys)
+void yiPalette_TransformAll(YiRenderWork *sys)
 {
     s32 buf[4][4];
     u8 pad_sp[0x10];
@@ -563,7 +563,7 @@ void yiPalette_TransformAll(Sys597F00 *sys)
 
 void yiColor_ScaleContrast(void *dst, void *src, int n, float scale);
 
-int yiPalette_ApplyFadeContrast(Sys597F00 *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
+int yiPalette_ApplyFadeContrast(YiRenderWork *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
 {
     u8 buf[0x400];
     float a[4];

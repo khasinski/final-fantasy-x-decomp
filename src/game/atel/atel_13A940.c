@@ -938,20 +938,20 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
             Actor *a = AtelGetBasicWork(i);
             if (flag != 0) {
                 AtelDecodeSignal(i, -1);
-                a->flags34.bits.activeCycles = a->flags34.bits.queuedCycles;
-                a->flags34.bits.queuedCycles = 0;
+                a->flags34.b.activeCycles = a->flags34.b.queuedCycles;
+                a->flags34.b.queuedCycles = 0;
             } else {
                 if (a->flags34.u & ATEL_QUEUED_CYCLES) {
-                    a->flags34.bits.activeCycles = a->flags34.bits.queuedCycles;
-                    a->flags34.bits.queuedCycles = 0;
+                    a->flags34.b.activeCycles = a->flags34.b.queuedCycles;
+                    a->flags34.b.queuedCycles = 0;
                 }
                 if (a->flags34.u & ATEL_ACTIVE_CYCLES) {
                     AtelDecodeSignal(i, -1);
-                    a->flags34.bits.activeCycles--;
+                    a->flags34.b.activeCycles--;
                 }
             }
             if (clear_flag != 0) {
-                a->flags34.bits.propagateCycle = 0;
+                a->flags34.b.propagateCycle = 0;
             }
         }
 

@@ -12,12 +12,12 @@ s32 MsCheckMotionPosEnable(BtlChr *c) {
     u8 temp_17;
 
     var_18 = 0;
-    if (c->fFF == 0xFF) {
-        if (((c->condition.bytes.death != 2) && (c->condition.bytes.stone == 0) && (((c->participation.packed) & 0xFF0000FF) || (c->deathReturn != 0))) || (((*(s32 *)((u8 *)(c) + (0xAA4))) & 0xFFFF0000) && ((temp_17 = c->f0C, (MsCheckInputCueExe((s32) temp_17) != 0)) || (MsCheckCommandCueExe((s32) temp_17) != 0)))) {
+    if (c->linkParent == 0xFF) {
+        if (((c->condition.bytes.death != 2) && (c->condition.bytes.stone == 0) && (((c->participation.packed) & 0xFF0000FF) || (c->deathReturn != 0))) || (((*(s32 *)((u8 *)(c) + (0xAA4))) & 0xFFFF0000) && ((temp_17 = c->id, (MsCheckInputCueExe((s32) temp_17) != 0)) || (MsCheckCommandCueExe((s32) temp_17) != 0)))) {
             var_18 = 1;
         }
         if (var_18 != 0) {
-            if (c->f38 != 0) {
+            if (c->motionReady != 0) {
                 if (c->liveMotion == 0) {
                     if (c->adjustPosFlag == 0) {
                         return 1;
@@ -41,7 +41,7 @@ void MsMotionPosCheckAll(void)
 void MsMotionPosCheck(int id, BtlChr *c)
 {
     if (MsCheckMotionPosEnable(c)) {
-        c->adjustPos = MsCheckBtlPos(id, c, c->f34);
+        c->adjustPos = MsCheckBtlPos(id, c, c->gravityMode);
     } else {
         c->adjustPos = 0;
     }
@@ -58,35 +58,35 @@ void MsMotionProcess(void) {
         if (c->chr != 0) {
             MsCalcMotionSpeed(c);
         }
-        k = c->fB2;
-        if (c->fF2 != 0) {
+        k = c->nextMotion;
+        if (c->motionPlaying != 0) {
             continue;
         }
         if (k != 0xFF) {
-            c->fB2 = 0xFF;
+            c->nextMotion = 0xFF;
             MsSetMotion(i, k, 0, 0, 1, 0, 0);
             continue;
         }
-        if (c->moveFlag != 0 || c->fD5 != 0) {
+        if (c->moveFlag != 0 || c->moveMode != 0) {
             continue;
         }
-        n = c->fE8;
+        n = c->idleFrames;
         if (c->adjustPos != 0) {
             if (!MsCheckChrTouch(i, c)) {
                 continue;
             }
             if (n < 2) {
-                if (++c->fE7 >= 4) {
-                    c->fE7 = 0;
+                if (++c->blockedIdleFrames >= 4) {
+                    c->blockedIdleFrames = 0;
                     msSetChrBodyHit(c, 2, 0);
                 }
             } else {
-                c->fE7 = 0;
+                c->blockedIdleFrames = 0;
             }
-            c->fE8 = 0;
+            c->idleFrames = 0;
             MsSetMotion(i, 0, 0, 0, 1, 0, 0);
         } else if (n < 2) {
-            c->fE8 = n + 1;
+            c->idleFrames = n + 1;
         }
     }
 }
@@ -97,7 +97,7 @@ int MsCheckChrTouch(int id, BtlChr *c) {
     int r = -1;
     int check = 1;
 
-    if (c->fAB0 != 0 || ((D_003172F0.f2004 >> id) & 1) || (D_003172F0.cameraState != 0 && D_003172F0.commandQueue.count == 0) || D_003172F0.battlePhase == 0x1B) {
+    if (c->actionState != 0 || ((D_003172F0.touchIgnoredChrs >> id) & 1) || (D_003172F0.cameraState != 0 && D_003172F0.commandQueue.count == 0) || D_003172F0.battlePhase == 0x1B) {
         check = 0;
     }
     if (check != 0) {
@@ -124,7 +124,7 @@ int MsCheckChrTouch(int id, BtlChr *c) {
 void MsSetBtlPosReset(int id) {
     float v[4];
     BtlChr *c = MsGetChr(id);
-    MsSetChrDirF(id, c->f1D4[(s8)c->f1D1]);
+    MsSetChrDirF(id, c->battleDirections[(s8)c->battleDirectionIndex]);
     MsGetChrBtlPos(id, v);
     MsSetChrPosReset(id, v);
 }
@@ -139,15 +139,15 @@ void MsMoveChr(void) {
     for (i = 0; i < 31; i++) {
         c = MsGetChr(i);
         chr = c->chr;
-        if (c->f10 != 0 || c->f12 != 0) {
-            if (chr != 0 && c->fFF != 0xFF) {
-                Ch_BindToElem(chr, MsGetChr(c->fFF)->chr, c->f101);
+        if (c->inUse != 0 || c->isSpecialWeapon != 0) {
+            if (chr != 0 && c->linkParent != 0xFF) {
+                Ch_BindToElem(chr, MsGetChr(c->linkParent)->chr, c->linkElement);
             }
             MsMoveChrOne(i);
         }
-        if (c->fF9 != 0) {
-            if (--c->fF9 == 0) {
-                k = c->fF8;
+        if (c->headTargetDelay != 0) {
+            if (--c->headTargetDelay == 0) {
+                k = c->headTargetId;
                 if (k == 0xFF) {
                     Ch_NeckSetEnable(chr, 0);
                 } else {
@@ -164,7 +164,7 @@ void MsMoveChr(void) {
 int MsCheckNeckMotion(BtlChr *c)
 {
     int r = -1;
-    u8 t = c->fB0;
+    u8 t = c->currentMotion;
 
     if ((t >= 0x20 && t < 0x25) || (t >= 0x48 && t < 0x4D)) {
         r = 0;
@@ -183,7 +183,7 @@ int MsCheckBtlPos(int id, BtlChr *c, int flag) {
     } else {
         d = MsPointLen(p, q);
     }
-    if (d < c->f1B0) {
+    if (d < c->battlePosTolerance) {
         return 0;
     }
     return 1;

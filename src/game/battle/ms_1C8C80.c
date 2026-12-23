@@ -60,17 +60,17 @@ void MsBattleProcess(void)
         }
         pad = TkGetControlerHist(0, 0, 0);
         D_003172F0.padButtons = pad;
-        D_003172F0.f2131 = MsSEP3Dprocess();
+        D_003172F0.sep3dBusy = MsSEP3Dprocess();
         D_003172F0.framesSinceAction++;
         D_003172F0.hasPreviewCommand = 0;
-        D_003172F0.f2010 = 0;
-        D_003172F0.w2014 = 0;
+        D_003172F0.lastChrSound = 0;
+        D_003172F0.lastRegSound = 0;
         if (D_003172F0.pauseCount != 0) {
             D_003172F0.pauseCount--;
         }
-        if (D_003172F0.f2101 > 0) {
-            D_003172F0.f2101--;
-            if (D_003172F0.f2101 <= 0) {
+        if (D_003172F0.titleWindowFrames > 0) {
+            D_003172F0.titleWindowFrames--;
+            if (D_003172F0.titleWindowFrames <= 0) {
                 MsMenuCloseTitleWindow(0);
             }
         }
@@ -88,7 +88,7 @@ void MsBattleProcess(void)
         MsBattleProcess_ChrDamage();
         MsSetDeathAll();
         MsStoneEffectProcess();
-        D_003172F0.f211A = MsCheckChrHitMotionAll();
+        D_003172F0.hitMotionActive = MsCheckChrHitMotionAll();
         if (D_003172F0.phaseDelay != 0) {
             D_003172F0.phaseDelay--;
         }
@@ -131,7 +131,7 @@ void MsBattleProcess(void)
                     MsBattleInit();
                     MsEffectInit();
                 }
-                MsBattleExe(0, (s16)D_003172F0.h1986, D_003172F0.f1988, D_003172F0.f1989);
+                MsBattleExe(0, (s16)D_003172F0.fieldIndex, D_003172F0.groupIndex, D_003172F0.memberIndex);
                 return;
             }
         }
@@ -142,11 +142,11 @@ void MsBattleProcess(void)
             TOAllClearMessageWindow();
             AtelGetNowEventJumpMapNo();
             MsBtlGetTerm();
-            if (D_003172F0.f4A == 0) {
+            if (D_003172F0.noSaveUpdate == 0) {
                 MsSetSaveData();
             }
             MsBattleFree();
-            AtelBattleEndCallback(D_003172F0.startedByScript, ((D_003172F0.currentField->id) << 16) | D_003172F0.currentMember->sceneId, D_003172F0.f1984, D_003172F0.battleResult);
+            AtelBattleEndCallback(D_003172F0.startedByScript, ((D_003172F0.currentField->id) << 16) | D_003172F0.currentMember->sceneId, D_003172F0.battleMapNo, D_003172F0.battleResult);
             D_003172F0.startedByScript = 0;
         }
         D_003172F0.previousPadButtons = D_003172F0.padButtons;
@@ -156,14 +156,14 @@ void MsBattleProcess(void)
             MsBattleLabelExe(func_204B198(), 0, 0);
         }
         if (D_003172F0.encountRequest != 0) {
-            MsBattleExe(0, (s16)D_003172F0.h1986, D_003172F0.f1988, D_003172F0.f1989);
+            MsBattleExe(0, (s16)D_003172F0.fieldIndex, D_003172F0.groupIndex, D_003172F0.memberIndex);
         }
     }
     MsEventEffectProcess();
 }
 
 s32 MsBattleCanProgress(void) {
-    if ((D_003172F0.pauseCount != 0) || (D_003172F0.f211A != 0) || (D_003172F0.turnEndActor >= 0) || (D_003172F0.messages.count != 0) || (D_003172F0.cameraState != 0)) {
+    if ((D_003172F0.pauseCount != 0) || (D_003172F0.hitMotionActive != 0) || (D_003172F0.turnEndActor >= 0) || (D_003172F0.messages.count != 0) || (D_003172F0.cameraState != 0)) {
         return 0;
     }
     if (D_003172F0.pendingOverdriveUnlocks != 0) {
@@ -174,7 +174,7 @@ s32 MsBattleCanProgress(void) {
 
 int MsCheckSoftResetOk(void) {
     int r = 0;
-    if (MsBtlReadCueLevel() == 0 && MsSEPtransAmount() == 0 && msVoiceCheckStanby(1) == 0 && D_003172F0.battlePhase == 1 && MsEffectCheck() == 0 && D_003172F0.f1754 == 0 && D_003172F0.effectWait == 0) {
+    if (MsBtlReadCueLevel() == 0 && MsSEPtransAmount() == 0 && msVoiceCheckStanby(1) == 0 && D_003172F0.battlePhase == 1 && MsEffectCheck() == 0 && D_003172F0.encountEffectKey == 0 && D_003172F0.effectWait == 0) {
         if (MsStoneEffectCheck() == 0) {
             r = -1;
         }
@@ -191,7 +191,7 @@ int MsCheckPlyBtlPosAll(void) {
             if (MsGetChr(i)->adjustPos == 0) {
                 continue;
             }
-            D_003172F0.f2004 |= 1 << i;
+            D_003172F0.touchIgnoredChrs |= 1 << i;
             r = 1;
             break;
         }
@@ -219,11 +219,11 @@ int MsCheckChrMotionAll(int mode) {
     int i;
     for (i = 0; i < 18; i++) {
         BtlChr *c = MsGetChr(i);
-        if (c->fF2 == 0 && (c->fF6 == 0 || mode != 2)) {
+        if (c->motionPlaying == 0 && (c->dying == 0 || mode != 2)) {
             continue;
         }
         if (mode != 0) {
-            D_003172F0.f2004 |= 1 << i;
+            D_003172F0.touchIgnoredChrs |= 1 << i;
         }
         r = 1;
         break;
@@ -233,13 +233,13 @@ int MsCheckChrMotionAll(int mode) {
 
 void MsSetBtlTarget(int a, int b) {
     GameState *g = &D_003172F0;
-    g->f1FF8 = b;
-    if (g->f1FFC != b) {
+    g->requestedTargets = b;
+    if (g->facedTargets != b) {
         if (g->commandQueue.count == 0 || g->retargetDuringCommand != 0) {
             MsSetTargetDir(a, b);
             MsSetHeadTarget(a, b);
             MsAtelRequestCamera(0, a, 0x19, 0xFFFF, 1, 1, 0, 0);
-            g->f1FFC = g->f1FF8;
+            g->facedTargets = g->requestedTargets;
         }
     }
 }
@@ -249,7 +249,7 @@ void MsResetBtlTarget(int a) {
         MsSetHeadTarget(a, 0);
         MsAtelRequestCamera(0, a, 0x84, 0xFFFF, 0, 1, 0, 0);
     }
-    *(u32 *)&D_003172F0.f1FFC = 0xFFFFFFFF;
+    *(u32 *)&D_003172F0.facedTargets = 0xFFFFFFFF;
 }
 
 void MsSetMenuCommand(BattleCommand *e) {
@@ -268,7 +268,7 @@ int MsSetBtlCommand(BattleCommand *p, int a, int b) {
             if (MsRegistCommandCue(id, p, 0, 0, b) != 0) {
                 return 0;
             }
-            MsDeleteInputCue(id, c->fAA4, 0, 0);
+            MsDeleteInputCue(id, c->inputCueIndex, 0, 0);
         }
     }
     return r;
@@ -283,7 +283,7 @@ int MsInsertBtlCommand(BattleCommand *e, int a, int b, int c) {
                 if (MsInsertCommandCue(id, e, 0, a, b, 0, c) != 0) {
                     return 0;
                 }
-                MsDeleteInputCue(id, chr->fAA4, 0, 0);
+                MsDeleteInputCue(id, chr->inputCueIndex, 0, 0);
             }
         }
     }
@@ -339,7 +339,7 @@ void MsSetEndDirAll(void) {
 }
 
 void msSetEndDir(BtlChr *c) {
-    c->f15C = c->f1D4[(s8)c->f1D1] + 3.1415927f;
+    c->targetDirection = c->battleDirections[(s8)c->battleDirectionIndex] + 3.1415927f;
 }
 
 extern void MsSetPartyRelifeTime(void);
@@ -369,7 +369,7 @@ void MsBattleProcess_Status(void)
         }
         break;
     case 2:
-        if (D_003172F0.commandQueue.count == 0 && D_003172F0.f2105 == 0) {
+        if (D_003172F0.commandQueue.count == 0 && D_003172F0.numberCount == 0) {
             int st2 = MsGetEndBattleStatus(0);
             int f2118 = D_003172F0.summoner;
             if (f2118 != 0 && D_003172F0.noSummonReturn == 0 && (st2 == 1 || st2 == 3)) {
@@ -480,8 +480,8 @@ void MsBattleProcess_Status(void)
             if (MsCheckRestMotion(i, c) != 0) {
                 MsSetMotion(i, 0, 0, 0, 1, 0, 0);
             }
-            if (c->condition.bytes.stone == 0 && c->f15 != 0) {
-                if (c->adjustPos != 0 || c->directionFramesLeft != 0 || c->fD5 != 0 || (c->directionChangeFlag != 0 && c->directionChangeEffect != 0)) {
+            if (c->condition.bytes.stone == 0 && c->shown != 0) {
+                if (c->adjustPos != 0 || c->directionFramesLeft != 0 || c->moveMode != 0 || (c->directionChangeFlag != 0 && c->directionChangeEffect != 0)) {
                     D_003172F0.effects.bytes.actorId = i;
                     busy = 1;
                     D_003172F0.effects.bytes.effectId = 0xFD;
@@ -560,7 +560,7 @@ void MsBattleProcess_Status(void)
             for (i = 0; i < 31; i++) {
                 r_16_1 = MsGetChr(i);
                 __asm__("" : "+r"(r_16_1)); /* DEBT(ORDER): move the returned character before testing effect flags. */
-                if (r_16_1->fF2 != 0 || r_16_1->fF6 != 0) {
+                if (r_16_1->motionPlaying != 0 || r_16_1->dying != 0) {
                     break;
                 }
             }
@@ -629,7 +629,7 @@ void MsBattleProcess_Status(void)
             D_003172F0.battlePhase = 0x1F;
         }
     case 0x1F:
-        if (D_003172F0.endDelay != 0 || D_003172F0.f2131 != 0 || SndGetStreamState() != 0 || MsSystemMessageCheck() != 0) {
+        if (D_003172F0.endDelay != 0 || D_003172F0.sep3dBusy != 0 || SndGetStreamState() != 0 || MsSystemMessageCheck() != 0) {
             break;
         }
         if (D_003172F0.gameOverPhase != 0) {
@@ -663,7 +663,7 @@ int MsBattleProcess_Order(void) {
     for (i = 0; i < 31; i++) {
         register BtlChr *c __asm__("$4") = MsGetChr(i);
         __asm__("" : "+r"(c));
-        if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1) && c->params.ctb == 0 && c->actionOn != 0) {
+        if (c->inputCueCount == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1) && c->params.ctb == 0 && c->actionOn != 0) {
             MsOrderRegist(i);
         }
     }
@@ -679,7 +679,7 @@ int MsBattleProcess_Order(void) {
             D_003172F0.commandQueue.ctbTicks = 0;
             for (i = 0; i < 31; i++) {
                 BtlChr *c = MsGetChr(i);
-                if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1)) {
+                if (c->inputCueCount == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1)) {
                     int next_ctb;
                     if (c->params.regenCounter < 0xFF) {
                         c->params.regenCounter++;
@@ -688,7 +688,7 @@ int MsBattleProcess_Order(void) {
                     next_ctb = next_ctb - 1;
                     if (next_ctb <= 0) {
                         next_ctb = 0;
-                        c->fAA8 = 3;
+                        c->commandCtbCost = 3;
                         if (c->actionOn == 0) {
                             next_ctb = c->params.baseCtb;
                         }
@@ -706,13 +706,13 @@ int MsBattleProcess_Order(void) {
 int MsCheckChrDamageEnd(BtlChr *c) {
     int r = 0;
     int v;
-    if (D_003172F0.f2103 == 0 && c->fAD3 == 0 && D_003172F0.f2028 == 0) {
+    if (D_003172F0.f2103 == 0 && c->hitEffectCount == 0 && D_003172F0.nextEffectCount == 0) {
         v = 1;
         r = 1;
     } else {
         v = 5;
     }
-    c->fAB0 = v;
+    c->actionState = v;
     return r;
 }
 
@@ -736,23 +736,23 @@ void MsBattleProcess_ChrDamage(void)
         int ret_sum;
         BattleCommand *cmd;
 
-        if (c->fAB0 == 0 || c->fAB0 == 4) {
+        if (c->actionState == 0 || c->actionState == 4) {
             continue;
         }
-        if (c->fAB0 == 5) {
+        if (c->actionState == 5) {
             MsCheckChrDamageEnd(c);
         } else if ((s8)c->fAB2 == 0) {
             if (c->effectState == 0 || c->effectState == 6) {
-                if (D_003172F0.f2101 > 0 && D_003172F0.f2102 - 0x14 < D_003172F0.f2101) {
+                if (D_003172F0.titleWindowFrames > 0 && D_003172F0.titleWindowDuration - 0x14 < D_003172F0.titleWindowFrames) {
                     continue;
                 }
-                if (D_003172F0.f2144 != 0) {
+                if (D_003172F0.waitPartyDying != 0) {
                     if (MsCheckPartyDying() != 0) {
                         continue;
                     }
-                    D_003172F0.f2144 = 0;
+                    D_003172F0.waitPartyDying = 0;
                 }
-                if (i == D_003172F0.turnEndActor && ((c->fA80 >> i) & 1) && D_003172F0.f2103 != 0) {
+                if (i == D_003172F0.turnEndActor && ((c->targets >> i) & 1) && D_003172F0.f2103 != 0) {
                     continue;
                 }
                 while (MsSetDamage(i, -5, 0x400) != 0) {
@@ -764,32 +764,32 @@ void MsBattleProcess_ChrDamage(void)
                 MsCheckChrDamageEnd(c);
             }
         }
-        if (c->fAB0 != 1) {
+        if (c->actionState != 1) {
             continue;
         }
         done = 1;
         ret_sum = 0;
         MsEffectFree(i);
         MsMenuCloseTitleWindow(0);
-        MsStructClear(&c->f3EC, sizeof(c->f3EC));
+        MsStructClear(&c->command, sizeof(c->command));
         cmd = MsGetChrCommand2(i);
         if (cmd != 0) {
             cmd->actionIndex++;
             if (cmd->actionIndex < cmd->actionCount) {
                 done = 0;
-                c->fAB0 = 4;
-                cmd->f4 = 0;
+                c->actionState = 4;
+                cmd->cueState = 0;
             }
         }
         MsEffectCameraCall(-1, 0);
         MsEffectCameraEnd(1);
-        if (D_003172F0.f57 == 0) {
+        if (D_003172F0.keepScreenFocus == 0) {
             MsScreenFocusResetAll();
         }
-        switch ((s8)(c->fAAA - 1)) {
+        switch ((s8)(c->actionKind - 1)) {
         case 0:
             D_003172F0.chrMotionOutStarted = 0;
-            MsSetChrPosAfterSummon(D_003172F0.f2119, D_003172F0.summoner, 1);
+            MsSetChrPosAfterSummon(D_003172F0.exchangedForSummonId, D_003172F0.summoner, 1);
             MsSetVoiceCheck(D_003172F0.summoner, 0xC, 1, 0, 0);
             break;
         case 1:
@@ -816,9 +816,9 @@ void MsBattleProcess_ChrDamage(void)
             D_003172F0.musicLowered = 0;
             MsMusicVolume(0x7F, 0x1E);
         }
-        D_003172F0.f200C = 0xFF;
-        D_003172F0.f2004 = 0;
-        D_003172F0.effects.bytes.f213F = 0;
+        D_003172F0.parsedCommandId = 0xFF;
+        D_003172F0.touchIgnoredChrs = 0;
+        D_003172F0.effects.bytes.cursorActive = 0;
         D_003172F0.reflected = 0;
         D_003172F0.retargetDuringCommand = 0;
         D_003172F0.suppressInputCue = 0;
@@ -831,18 +831,18 @@ void MsBattleProcess_ChrDamage(void)
         MsResetAfterImage(c);
         c->fACF = 1;
         c->soundHitCount = -1;
-        c->fAAA = 0;
-        c->fC1E = 0;
+        c->actionKind = 0;
+        c->damageFlags = 0;
         c->fAA9 = 0;
         if (c->flags & 0x10000) {
             MsSetBtlChrWeight(i, 1);
         }
         if (done != 0) {
-            c->fAB0 = 0;
+            c->actionState = 0;
             c->params.doublecast = 0;
             D_003172F0.doublecastActions = 0;
-            c->f110 = 0;
-            MsDeleteCommandCue(i, c->fAA5, 0);
+            c->weakMotionOff = 0;
+            MsDeleteCommandCue(i, c->commandCueIndex, 0);
             MsSetChrWeak(i, -1);
         }
         if (MsCheckRestMotion(i, c) != 0) {
@@ -850,10 +850,10 @@ void MsBattleProcess_ChrDamage(void)
         }
         EE_PROTO(int (*)(int), Sg_Blur)(0);
         {
-            int f1753 = D_003172F0.f1753;
+            int f1753 = D_003172F0.commandEndPending;
             if (f1753 != 0 && (MsGetEndBattleStatus(0) == 0 || D_003172F0.commandQueue.inputCount != 0 || ret_sum != 0 || D_003172F0.forceActionEndCamera != 0)) {
                 D_003172F0.framesSinceAction = 0;
-                D_003172F0.f1753 = 0;
+                D_003172F0.commandEndPending = 0;
                 if (D_003172F0.commandQueue.count == 0 || D_003172F0.forceActionEndCamera != 0) {
                     MsAtelRequestCamera(0, i, 0x1C, 0xFFFF, 1, 1, 0, 0);
                 } else {
@@ -866,7 +866,7 @@ void MsBattleProcess_ChrDamage(void)
 }
 
 int MsCheckRestMotion(int id, BtlChr *c) {
-    if (c->directionChangeFlag != 0 && c->fAA7 == 0 && c->adjustPos == 0 && c->fF2 == 0 && c->directionChangeEffect != 0 && g_BtlTurnEndActor != id) {
+    if (c->directionChangeFlag != 0 && c->commandCueCount == 0 && c->adjustPos == 0 && c->motionPlaying == 0 && c->directionChangeEffect != 0 && g_BtlTurnEndActor != id) {
         return 1;
     }
     return 0;
@@ -923,8 +923,8 @@ void MsBattleProcess_InputCue(void)
             if (c->condition.bytes.death == 0 && MsGetEndBattleStatus(0) == 0) {
                 D_003172F0.commandGil = 0;
                 D_003172F0.voiceStreamId = 0;
-                D_003172F0.f1FFC = 0;
-                D_003172F0.f210F = id;
+                D_003172F0.facedTargets = 0;
+                D_003172F0.latestActor = id;
                 D_003172F0.pendingUseItem = 0;
                 if (D_003172F0.commandQueue.count == 0) {
                     MsAtelRequestCamera(0, id, 0x3E, 0xFFFF, 0, 1, 0, 0);
@@ -940,7 +940,7 @@ void MsBattleProcess_InputCue(void)
                     break;
                 }
                 cue->f3 = 1;
-                c->fAA4 = 0;
+                c->inputCueIndex = 0;
                 c->inputActionRequested = 0;
                 need_menu = 1;
                 if (MsSetDeathSentence(id, c, &ent, cue->sub) != 0) {
@@ -982,7 +982,7 @@ void MsBattleProcess_InputCue(void)
 }
 
 int MsCheckAutoInput(int kind, BtlChr *c) {
-    s8 r = c->fAB3;
+    s8 r = c->autoInput;
     int v;
     if (kind == 0xE) {
         v = MsGetYoujinbouCom() / 4;
@@ -1024,7 +1024,7 @@ int MsCommandCueProcess(void)
         BtlChr *c;
         int kind;
 
-        if (e == 0 || e->f4 == 1) {
+        if (e == 0 || e->cueState == 1) {
             break;
         }
         id = e->id;
@@ -1035,37 +1035,37 @@ int MsCommandCueProcess(void)
         kind = e->sub;
         if (MsBtlChrNumCheck(id) != 0 && (u32)kind < 2) {
             ok = 1;
-            switch (e->f4) {
+            switch (e->cueState) {
             case 2:
-                if (MsCountChrReady(D_003172F0.f1FF8) == 0) {
-                    e->f4 = 1;
-                    c->fAB0 = 3;
+                if (MsCountChrReady(D_003172F0.requestedTargets) == 0) {
+                    e->cueState = 1;
+                    c->actionState = 3;
                 }
                 break;
             case 3:
                 if (MsDefenseProcess() != 0) {
-                    D_003172F0.f212B = 2;
-                    e->f4 = 1;
-                    c->fA80 = e->actions[e->actionIndex].targets;
-                    c->fAB0 = 3;
+                    D_003172F0.defenseState = 2;
+                    e->cueState = 1;
+                    c->targets = e->actions[e->actionIndex].targets;
+                    c->actionState = 3;
                 }
                 break;
                 case 6:
                     if (MsPaymentProcess(c) != 0) {
-                        e->f4 = 1;
-                        c->fAB0 = 3;
+                        e->cueState = 1;
+                        c->actionState = 3;
                         c->params.consent = 0;
                     }
                     break;
                 case 4:
-                    if (c->adjustPos != 0 || c->fF6 != 0) {
+                    if (c->adjustPos != 0 || c->dying != 0) {
                         break;
                     }
-                    c->fA80 = 0;
+                    c->targets = 0;
                     c->fF5 = 1;
                     MsSetMotion(id, 0x1D, 1, 0, 1, 0, 0);
                     MsAtelRequestCamera(0, id, 0x46, 0xFFFF, 0, 1, 0, 0);
-                    e->f4 = 5;
+                    e->cueState = 5;
                     /* fallthrough */
                 case 5:
                     if (MsSetRikkuLimit(id, c, e) != 0) {
@@ -1089,15 +1089,15 @@ int MsCommandCueProcess(void)
                         int targets = 0;
                         int mimic_fail = MsSetChrMimic(id, c, e);
 
-                        e->f4 = ret;
+                        e->cueState = ret;
                         e->reflectStep = 0;
-                        c->fAA5 = 0;
-                        c->fAB0 = 2;
+                        c->commandCueIndex = 0;
+                        c->actionState = 2;
                         c->fAA9 = ret;
                         c->activeCommandSub = kind;
-                        D_003172F0.effects.bytes.f213F = ret;
-                        D_003172F0.f1753 = ret;
-                        D_003172F0.f210F = id;
+                        D_003172F0.effects.bytes.cursorActive = ret;
+                        D_003172F0.commandEndPending = ret;
+                        D_003172F0.latestActor = id;
                         D_003172F0.commandActor = id;
                         D_003172F0.turnActor = id;
                         D_003172F0.effects.bytes.stoneEnabled = 0;
@@ -1120,33 +1120,33 @@ int MsCommandCueProcess(void)
                             }
                             sub = e->actionIndex;
                             targets = e->actions[sub].targets;
-                            D_003172F0.f1FF8 = targets;
+                            D_003172F0.requestedTargets = targets;
                         }
                         if (e->f7 == 0x30 && MsAutoCommandStatusCheck(c, 1, 1, 1) == 0) {
                             targets = 0;
                             e->actions[sub].targets = 0;
                         }
                         ok = 0;
-                        c->fAAA = e->f6;
+                        c->actionKind = e->actionKind;
                         if (mimic_fail == 0 && e->actionCount != 0 && MsCalcMagic(e, sub) != 0) {
-                            c->fA80 = targets;
+                            c->targets = targets;
                             MsActionTarget(targets, id, e, sub, 2, 1);
                             if (MsSetTargetsMotion(id, e, sub, &far_cnt) != 0) {
-                                c->fA84 = c->fA80;
+                                c->commandTargets = c->targets;
                                 MsCalcCommand(e, sub);
                                 {
-                                    int tgt = c->fA80;
+                                    int tgt = c->targets;
                                     if (tgt == 0 || e->actions[sub].targets != 0) {
-                                        c->fAB0 = 3;
+                                        c->actionState = 3;
                                         MsPayGIL(D_003172F0.commandGil);
                                         if (MsCountChrReady(targets) != 0) {
-                                            c->fAB0 = 4;
-                                            e->f4 = 2;
+                                            c->actionState = 4;
+                                            e->cueState = 2;
                                         }
-                                        if (D_003172F0.f212B != 0) {
+                                        if (D_003172F0.defenseState != 0) {
                                             MsDefenseStartProcess();
-                                            c->fAB0 = 4;
-                                            e->f4 = 3;
+                                            c->actionState = 4;
+                                            e->cueState = 3;
                                         }
                                         ok = 1;
                                     }
@@ -1169,11 +1169,11 @@ int MsCommandCueProcess(void)
                                     MsSetMotion(id, 0x22, 1, 1, 1, 0, 0);
                                 }
                                 if (retry != 0 && MsCheckTurnInputCue(id) != 0) {
-                                    D_003172F0.effects.bytes.f213F = 0;
-                                    c->fAB0 = 0;
+                                    D_003172F0.effects.bytes.cursorActive = 0;
+                                    c->actionState = 0;
                                     c->params.commandInputActive = 1;
                                     MsExeInputCue(id, 0);
-                                    MsDeleteCommandCue(id, c->fAA5, 0);
+                                    MsDeleteCommandCue(id, c->commandCueIndex, 0);
                                 }
                             }
                             c->params.useMp = 0;
@@ -1182,19 +1182,19 @@ int MsCommandCueProcess(void)
                         }
                         if (c->params.consent != 0) {
                             MsPaymentProcessStart(c);
-                            c->fAB0 = 4;
-                            e->f4 = 6;
+                            c->actionState = 4;
+                            e->cueState = 6;
                         }
                     }
                     break;
                 }
-                if (e->f4 == 1 && ok != 0) {
-                    c->f3EC = *e;
+                if (e->cueState == 1 && ok != 0) {
+                    c->command = *e;
                     MsParseCommand(e);
                 }
                 break;
             } else {
-                MsDeleteInputCue(id, c->fAA4, 0, 0);
+                MsDeleteInputCue(id, c->inputCueIndex, 0, 0);
                 MsDeleteCommandCue(id, 0, 0);
                 MsBattleError(g_MsCommandCueErrMsg);
             }
@@ -1276,7 +1276,7 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
         *out_far = far_cnt;
     }
     e->actions[idx].targets = mask;
-    D_003172F0.f1FF8 = mask;
+    D_003172F0.requestedTargets = mask;
     return ret;
 }
 
@@ -1284,12 +1284,12 @@ void MsSetMouseCamera(int a) {
 }
 
 s8 MsGetActiveCursorFlag(int id) {
-    s8 r = D_003172F0.effects.bytes.f213F;
+    s8 r = D_003172F0.effects.bytes.cursorActive;
     BtlChr *c;
 
     if (id != 0xFF) {
         c = MsGetChr(id);
-        if (c->f15 == 0 || c->f40 == 0.0) {
+        if (c->shown == 0 || c->opacity == 0.0) {
             r = 0;
         }
     }
@@ -1303,7 +1303,7 @@ int MsCheckPartyDying(void) {
         u8 id = g_BtlParty[i];
         i++;
         if (id == 0xFF) continue;
-        if (MsGetChr(id)->fF6 != 0) {
+        if (MsGetChr(id)->dying != 0) {
             r = -1;
             break;
         }
@@ -1312,7 +1312,7 @@ int MsCheckPartyDying(void) {
 }
 
 int MsCheckChrHold(int id, BtlChr *chr, BattleCommand *command) {
-    return chr->f176[0] != 0;
+    return chr->weaponDetached[0] != 0;
 }
 
 void MsDebugCameraSleepInit(void) {
@@ -1352,7 +1352,7 @@ void MsBattleProcess_DebugStatus(void)
     TODapsString(buf);
     TODapsSetPos(0x188, line++ * 13 + 8);
     TODapsString(D_003172F0.encounterName);
-    func_002F0008(buf, g_MsDebugStatusSoundFmt, SndSqsIopSoundSystemStatus(), SndSqsIopSoundErrorStatus(), D_003172F0.f2131);
+    func_002F0008(buf, g_MsDebugStatusSoundFmt, SndSqsIopSoundSystemStatus(), SndSqsIopSoundErrorStatus(), D_003172F0.sep3dBusy);
     TODapsSetPos(0xEC, line++ * 13 + 8);
     TODapsString(buf);
     func_002F0008(buf, g_MsDebugStatusVsFmt, D_003172F0.streamStandbyId, D_003172F0.lastMessage);
@@ -1363,27 +1363,27 @@ void MsBattleProcess_DebugStatus(void)
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }
-    if (D_003172F0.f200C != 0xFF) {
+    if (D_003172F0.parsedCommandId != 0xFF) {
         u8 c = D_003172F0.commandActor;
-        func_002F0008(buf, g_MsDebugStatusMotionFmt, c, D_003172F0.f200C, MsGetMotionNum(c));
+        func_002F0008(buf, g_MsDebugStatusMotionFmt, c, D_003172F0.parsedCommandId, MsGetMotionNum(c));
         TODapsSetPos(0xC8, line * 13 + 8);
         TODapsString(buf);
     }
     func_002F0008(buf, g_MsDebugStatusEventFmt, D_003172F0.cameraState, D_003172F0.systemRequestIsVoice, D_003172F0.effects.bytes.actorId, D_003172F0.effects.bytes.effectId);
     TODapsSetPos(0x164, line++ * 13 + 8);
     TODapsString(buf);
-    if (D_003172F0.f201C >= 0) {
+    if (D_003172F0.readEffectId >= 0) {
         BtlChr *c = MsGetChr(D_003172F0.commandActor);
         int y;
 
-        func_002F0008(buf, g_MsDebugStatusEffectStateFmt, c->effectState, D_003172F0.f201C);
+        func_002F0008(buf, g_MsDebugStatusEffectStateFmt, c->effectState, D_003172F0.readEffectId);
         y = line++ * 13 + 8;
         TODapsSetPos(0x104, y);
         TODapsString(buf);
-        func_002F0008(buf, g_MsDebugStatusChrFlagsFmt, MsCheckChrMotionAll(0), c->adjustPos, c->fF6, c->fF2, c->moveFlag);
+        func_002F0008(buf, g_MsDebugStatusChrFlagsFmt, MsCheckChrMotionAll(0), c->adjustPos, c->dying, c->motionPlaying, c->moveFlag);
         TODapsSetPos(0x158, y);
         TODapsString(buf);
-        func_002F0008(buf, g_MsDebugStatusReadFmt, c->readPending, MsCheckStartEffect(c->f0C, c->fA80), D_003172F0.effectWait, SndIsReadStatus(), SndGetStreamState());
+        func_002F0008(buf, g_MsDebugStatusReadFmt, c->readPending, MsCheckStartEffect(c->id, c->targets), D_003172F0.effectWait, SndIsReadStatus(), SndGetStreamState());
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }

@@ -280,7 +280,7 @@ void TkMenuCtrlStatus(Task *t)
     case 19:
         TkMenuMainSleepMenu(6);
         ((u8 *)g_TkMenuStatusMainWindow)[0x41] = 1;
-        if (t->x20 == 0) {
+        if (t->startArg == 0) {
             TkMenuMainActiveMenu(1, 0);
         }
         break;
@@ -435,14 +435,14 @@ void MenuNameEntry_DrawSummonFaceSlide(int x, int y, int a, int b, int c)
     TkMn2DrawScissorClear();
 }
 
-void MenuStatus_OffsetRect(int dx, int dy, U3Box *dst, U3Box *src, int size)
+void MenuStatus_OffsetRect(int dx, int dy, FlagRec *dst, FlagRec *src, int size)
 {
     *dst = *src;
-    dst->x += dx;
-    dst->y += dy;
+    dst->rect[0] += dx;
+    dst->rect[1] += dy;
     if (size) {
-        dst->w = g_TkMn2LimitPageSummonGaugePlate.w;
-        dst->h = g_TkMn2LimitPageSummonGaugePlate.h;
+        dst->rect[2] = g_TkMn2LimitPageSummonGaugePlate.rect[2];
+        dst->rect[3] = g_TkMn2LimitPageSummonGaugePlate.rect[3];
     }
 }
 
@@ -460,11 +460,11 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
     int px, py;
 
     if (chr < 8) {
-        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageOverDriveNamePlate, 0);
+        MenuStatus_OffsetRect(dx, dy, &box, &g_TkMn2LimitPageOverDriveNamePlate, 0);
         TkMn2DrawRectPlate(&box);
-        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageTypePlate, 0);
+        MenuStatus_OffsetRect(dx, dy, &box, &g_TkMn2LimitPageTypePlate, 0);
         TkMn2DrawRectPlate(&box);
-        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageGaugePlate, 0);
+        MenuStatus_OffsetRect(dx, dy, &box, &g_TkMn2LimitPageGaugePlate, 0);
         TkMn2DrawCommonPlateL(&box);
         TkMn2DrawShapeXY(g_TkMn2LimitPageTypePlate.rect[0] + g_TkMn2LimitPageIconPos[0] + dx,
                       g_TkMn2LimitPageTypePlate.rect[1] + g_TkMn2LimitPageIconPos[1] + dy, 0x109);
@@ -475,8 +475,8 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
         }
     } else {
         off = 0xF;
-        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageGaugePlate, 1);
-        box.x08 = ((FlagRec *)&g_TkMn2LimitPageSummonGaugePlate)->x0C;
+        MenuStatus_OffsetRect(dx, dy, &box, &g_TkMn2LimitPageGaugePlate, 1);
+        box.x08 = g_TkMn2LimitPageSummonGaugePlate.x0C;
         TkMn2DrawCommonPlateL(&box);
         {
             int tx = dx + 0x10;
@@ -648,7 +648,7 @@ void MenuStatus_DrawSummonPlate(int a, int b, int c, int mode)
 
 void MenuStatus_DrawEquipPlate(int, int);
 
-void MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int *p6, int *p7, int t52)
+int MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int *p6, int *p7, int t52)
 {
     int s2 = (MenuMn2_Ease(t52, 1) * 0x155) / 0x1000;
 
@@ -676,14 +676,15 @@ void MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int 
         TkMn2DrawChrStatusPlate(g_TkMn2StatusNamePlateRect[0], g_TkMn2StatusNamePlateRect[1], chr);
         break;
     case 3:
-        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.x, g_TkMn2LimitPageSummonGaugePlate.y, chr);
+        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.rect[0], g_TkMn2LimitPageSummonGaugePlate.rect[1], chr);
         break;
     case 1:
-        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.x, g_TkMn2LimitPageSummonGaugePlate.y, chr);
+        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.rect[0], g_TkMn2LimitPageSummonGaugePlate.rect[1], chr);
         MenuSummon_DrawCommandRows(chr, s2);
         break;
     }
     TkMn2DrawKickPacket();
+    NO_RESULT;
 }
 
 typedef struct { s32 a; s32 b; } StatEntry;
@@ -751,7 +752,7 @@ void MenuStatus_Start(Task *o, int a1)
     g_TkMenuFaceSlideFromPos = TkMenuGetCurrentPlayerPos();
     g_TkMenuFaceSlideToPos = TkMenuGetCurrentPlayerPos();
     g_TkMenuFacePlayerPos = TkMenuGetCurrentPlayerPos();
-    o->x20 = a1;
+    o->startArg = a1;
     o->control.step = 0;
     {
         Task *task = MenuStatus_OpenMainWindow();

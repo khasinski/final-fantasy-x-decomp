@@ -21,7 +21,7 @@ void yiScreff_SendPacket(void *arg0, s32 arg1) {
     sceDmaSendN(temp_2, arg0, arg1);
 }
 
-void yiScreff_entry(Sys597F00 *s, int a) {
+void yiScreff_entry(YiRenderWork *s, int a) {
     if (Sg_GetDispMode() == 0) {
         yiScreff_draw(s);
     } else {
@@ -29,11 +29,11 @@ void yiScreff_entry(Sys597F00 *s, int a) {
     }
 }
 
-void yiScreff_init(Sys597F00 *s) {
+void yiScreff_init(YiRenderWork *s) {
     s->wC0DE0 = 0;
 }
 
-void yiRender_initfog(Sys597F00 *s) {
+void yiRender_initfog(YiRenderWork *s) {
     s->fC0DE8 = 0;
     s->fC0DEC = 0;
     s->wC0DF0 = 0;
@@ -79,20 +79,16 @@ typedef struct YiVec4 { /* DEBT(TYPE): 8-byte aligned float vector (copied with 
     float x, y, z, w;
 } __attribute__((aligned(8))) YiVec4;
 
-typedef struct YiMat4 { /* DEBT(TYPE): 8-byte aligned 4x4 matrix (copied with ld/sd) */
-    float m[4][4];
-} __attribute__((aligned(8))) YiMat4;
-
 extern const YiVec4 g_YiScreffFadeLinePointInit;
 
-float yiScreff_CalcFadeLine(Sys597F00 *s) {
-    YiMat4 m;
+float yiScreff_CalcFadeLine(YiRenderWork *s) {
+    YiMatrix m;
     YiVec4 v;
     YiVec4 out;
 
     v = g_YiScreffFadeLinePointInit;
     v.y = -s->fC0DE4;
-    *(YiMat4 *)&m = *(YiMat4 *)&s->m67F90;
+    m = s->cameraMatrix;
     sceVu0InversMatrix(&m, &m);
     sceVu0ApplyMatrix(&out, &m, &v);
     return (out.y / ((208.0f / s->f68390) * 64.0f)) * 208.0f - 208.0f;
@@ -155,7 +151,7 @@ float fmodf(float x, float y); /* fmodf */
 #define YI_TEX0_HI 0x6000000640000000LL
 #define YI_TEX0(tbp) ((s64)(int)((tbp) | 0x24120000) | YI_TEX0_HI)
 
-void yiScreff_draw(Sys597F00 *s)
+void yiScreff_draw(YiRenderWork *s)
 {
     s32 dbuf;
     R2Qw *tag;
@@ -553,7 +549,7 @@ static inline void yi_gif_ad(YiGifQword *p, u64 val, int reg)
     p->w[3] = 0;
 }
 
-void yiScreff_CaptureFrameAfterDelay(Sys597F00 *s)
+void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
 {
     s32 dbuf;
     u32 fbp;

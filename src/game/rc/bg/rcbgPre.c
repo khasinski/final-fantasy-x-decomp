@@ -5,6 +5,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
+#include "ffx/rc_bg_ext.h"
 
 void rcbgPreInit(void) {
     RcbgPre *core;
@@ -22,7 +23,7 @@ void rcbgPreFini(void)
     RcbgPre *core;
     int i;
 
-    core = W3_CORE();
+    core = RCBG_PRE();
     if (core != 0) {
         for (i = 0; i < core->npool; i++) {
             rcbgSceneFini(&core->pools[i]);
@@ -35,7 +36,7 @@ void rcbgPreFini(void)
             _rcFree(core->buf0C);
             core->buf0C = 0;
         }
-        if (W3_CORE() != 0) {
+        if (RCBG_PRE() != 0) {
             _rcFree(g_pMainWork->core);
             g_pMainWork->core = 0;
         }

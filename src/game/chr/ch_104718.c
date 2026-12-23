@@ -410,7 +410,7 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
                 u32 i;
                 for (i = 0; i < count; i++) {
                     if (idx == p[i].id) {
-                        Ch_SetSequence(chr, p[i].seq | ((u32)m->w0 << 16));
+                        Ch_SetSequence(chr, p[i].seq | ((u32)m->id << 16));
                         return;
                     }
                 }
@@ -511,9 +511,9 @@ s32 Ch_MotionSetLow2(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
         return -1;
     }
     Ch_SetMotionSeq(chr, DISC_PTR(void, rec->arg), id, x << 8, y << 8);
-    chr->vm.b2A = 1;
+    chr->vm.waitMotion = 1;
     chr->vm.pc = &g_ChrMotionEndCode;
-    chr->vm.b2C = 1;
+    chr->vm.fixedPc = 1;
     return 0;
 }
 
@@ -535,9 +535,9 @@ s32 Chr_PlayMotionInclEnd(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
         }
     }
     Ch_SetMotionSeq(chr, DISC_PTR(void, rec->arg), id, x << 8, y << 8);
-    chr->vm.b2A = 1;
+    chr->vm.waitMotion = 1;
     chr->vm.pc = &g_ChrMotionEndCode;
-    chr->vm.b2C = 1;
+    chr->vm.fixedPc = 1;
     return 0;
 }
 
@@ -562,15 +562,15 @@ s32 Chr_PlayMotionMarks(Chr *chr, s32 seq, s32 unused, s32 id, s32 idx1, s32 idx
         }
     }
     Ch_SetMotionSeq(chr, DISC_PTR(void, rec->arg), id, x << 8, y << 8);
-    chr->vm.b2A = 1;
+    chr->vm.waitMotion = 1;
     chr->vm.pc = &g_ChrMotionEndCode;
-    chr->vm.b2C = 1;
+    chr->vm.fixedPc = 1;
     return 0;
 }
 
 s32 Ch_MotionSetSeqLevel(Chr *chr, int v)
 {
-    chr->vm.b2B = v;
+    chr->vm.seqLevel = v;
     return 0;
 }
 
@@ -603,28 +603,28 @@ s32 SG_SeqStep(Chr *chr)
         }
         Ch_SetMotionSeq(chr, DISC_PTR(void, rec->arg), id, x << 8, y << 8);
         pc += 8;
-        vm->b32 = 0;
+        vm->noMotion = 0;
         break;
     }
     case 2:
-        if (vm->h1C != 0) {
+        if (vm->playing != 0) {
             r = 1;
         } else {
             pc++;
         }
         break;
     case 6:
-        if (ReadU16Unaligned(pc + 1) > vm->b2B) {
+        if (ReadU16Unaligned(pc + 1) > vm->seqLevel) {
             r = 1;
         } else {
             pc += 3;
         }
         break;
     case 3:
-        if (vm->h1E == 0) {
-            vm->h1E = ReadU16Unaligned(pc + 1);
+        if (vm->waitFrames == 0) {
+            vm->waitFrames = ReadU16Unaligned(pc + 1);
         }
-        if (--vm->h1E == 0) {
+        if (--vm->waitFrames == 0) {
             pc += 3;
         } else {
             r = 1;
@@ -760,13 +760,13 @@ void Ch_SeqFrame(Chr *chr)
     }
     if (r == 2) {
         Ch_IncrementFrame(chr);
-        if (chr->vm.h1C == 0) {
-            chr->vm.b2A = 0;
+        if (chr->vm.playing == 0) {
+            chr->vm.waitMotion = 0;
         }
     }
     if (r == 3) {
-        chr->vm.b2A = 0;
-        chr->vm.b28 = 1;
+        chr->vm.waitMotion = 0;
+        chr->vm.ended = 1;
     }
 }
 
@@ -842,7 +842,7 @@ void Ch_MotionSetNull(Chr *chr)
 
 int Ch_MotionIsEnd(Chr *chr)
 {
-    return ((chr->vm.b32 != 0) ? ~Ch_GetSeqFrame(chr) : chr->vm.h18) == 0;
+    return ((chr->vm.noMotion != 0) ? ~Ch_GetSeqFrame(chr) : chr->vm.loopsLeft) == 0;
 }
 
 s32 Ch_MotionGetSequence(Chr *chr)
@@ -864,14 +864,14 @@ int Ch_SetSequence(Chr *chr, u32 seq)
     m = chr->param;
     if (chr->id != grp) {
         if (m->identity.flagsWord & 1) {
-            u32 *arr = m->p114;
+            u32 *arr = m->boneRemaps;
             if (arr != 0) {
                 s32 i = 0;
-                v = m->h110;
+                v = m->boneRemapCount;
                 if (v > 0) {
                     s32 n = v;
                     do {
-                        if ((s16)DISC_PTR(ChrBoneRemap, *arr)->h00 == (s32)grp) {
+                        if ((s16)DISC_PTR(ChrBoneRemap, *arr)->group == (s32)grp) {
                             chr->boneRemap = DISC_PTR(ChrBoneRemap, *arr);
                             break;
                         }
@@ -887,7 +887,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                 s32 i = 0;
                 if (old->count > 0) {
                     ChrBoneRemap *p0 = DISC_PTR(ChrBoneRemap, old->ptrs[0]);
-                    if ((s16)p0->h00 == (s32)grp) {
+                    if ((s16)p0->group == (s32)grp) {
                         chr->boneRemap = p0;
                     } else {
                         s32 hv;
@@ -900,7 +900,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                             v = (sptr)old + (i << 2);
                             __asm__("" : "+r"(v));
                             v = ((MotionTblOld2 *)v)->ptrs[0];
-                            hv = (s16)DISC_PTR(ChrBoneRemap, v)->h00;
+                            hv = (s16)DISC_PTR(ChrBoneRemap, v)->group;
                         } while (hv != (s32)grp);
                         chr->boneRemap = DISC_PTR(ChrBoneRemap, v);
                     done_old:;
@@ -909,18 +909,18 @@ int Ch_SetSequence(Chr *chr, u32 seq)
             }
         }
         if (chr->boneRemap == 0) {
-            vm->b2A = 0;
-            vm->h1C = 1;
+            vm->waitMotion = 0;
+            vm->playing = 1;
             return 1;
         }
     }
-    if (vm->sequence == seq && vm->w24 == 0) {
+    if (vm->sequence == seq && vm->restart == 0) {
         return 1;
     }
     chr->u828.flags2 |= 0x200000000ULL;
-    vm->w24 = 0;
+    vm->restart = 0;
     if ((chr->id & 0xF000) == 0 && (vm->sequence & 0xFFFF0000) != (seq & 0xFFFF0000)) {
-        vm->h30 = 1;
+        vm->nextHokan = 1;
     }
     vm->sequence = seq;
     EE_PROTO(int (*)(Chr *), Ch_ClothSetAtariJimenCheck)(chr);
@@ -941,26 +941,26 @@ int Ch_SetSequence(Chr *chr, u32 seq)
         for (; hdl != 0; hdl = hdl->next) {
             ChrVmRes *obj = hdl->res;
             s32 i;
-            for (i = 0; i < obj->h8; i++) {
+            for (i = 0; i < obj->sequenceCount; i++) {
                 ChrVmHdr *ent = DISC_PTR(ChrVmHdr, (i << 4) + obj->entries);
-                if (ent->h0 == seq) {
+                if (ent->id == seq) {
                     u64 d1a0;
                     sptr w10;
                     vm->pc = DISC_PTR(s8, ent->base);
                     vm->res = obj;
-                    vm->b2B = c_m1a;
-                    vm->h1A = c_m1b;
+                    vm->seqLevel = c_m1a;
+                    vm->nextLoop = c_m1b;
                     vm->hdr = ent;
-                    vm->b2C = 0;
-                    vm->h1E = 0;
-                    vm->h1C = 0;
-                    vm->b2A = c_1;
-                    if (vm->h30 != 0) {
-                        vm->h2E = vm->h30;
-                        vm->h30 = 0;
+                    vm->fixedPc = 0;
+                    vm->waitFrames = 0;
+                    vm->playing = 0;
+                    vm->waitMotion = c_1;
+                    if (vm->nextHokan != 0) {
+                        vm->hokanFrames = vm->nextHokan;
+                        vm->nextHokan = 0;
                         chr->u828.flags2 |= 0x400000000ULL;
                     } else {
-                        vm->h2E = 4;
+                        vm->hokanFrames = 4;
                     }
                     d1a0 = chr->flags.raw | 0x1000000;
                     w10 = hdl->group;
@@ -969,15 +969,15 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                     chr->flags.raw = d1a0;
                     chr->b7F9 = 0;
                     chr->b7FA = 0;
-                    vm->b32 = c_1;
+                    vm->noMotion = c_1;
                     return 0;
                 }
             }
         }
     }
     chr->b7F9 = 1;
-    vm->h1C = 1;
-    vm->b2A = 0;
+    vm->playing = 1;
+    vm->waitMotion = 0;
     return 1;
 }
 
@@ -988,7 +988,7 @@ void Ch_MoveMgrp(Chr *chr, sptr d)
     chr->motionGroup += d;
     chr->vm.hdr = (ChrVmHdr *)((uptr)chr->vm.hdr + d);
     chr->vm.res = (ChrVmRes *)((uptr)chr->vm.res + d);
-    if (chr->vm.pc != 0 && chr->vm.b2C == 0) {
+    if (chr->vm.pc != 0 && chr->vm.fixedPc == 0) {
         chr->vm.pc += d;
     }
     if (chr->events != 0) {

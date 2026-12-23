@@ -134,7 +134,7 @@ extern s32 g_AtelBattleEndMovieId;
 extern s32 g_AtelBattleEndMovieArg;
 extern char g_AtelStrBattleEndMovie[];
 extern u64 *g_AtelShapeBuffer;
-extern volatile uptr g_AtelShapeBufferLimit; /* DEBT(FAKE): no interrupt user; volatile only steers the reload */
+extern u8 *g_AtelShapeBufferLimit;
 extern struct OpTim2 *g_AtelShapeTexture;
 
 int Atel_BattleEndMovieStep(s32 *state);

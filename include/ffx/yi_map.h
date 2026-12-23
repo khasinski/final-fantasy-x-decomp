@@ -85,7 +85,7 @@ typedef struct YiPacketNode {
     u8 pad_5C[4];
 } YiPacketNode;
 
-/* Map object ("DObj", see yiSetMatrixDObj); Sys597F00.w687B8 of them are in use. */
+/* Map object ("DObj", see yiSetMatrixDObj); YiRenderWork.w687B8 of them are in use. */
 typedef struct YiDObj {
     u32 vifCode[4]; /* sent to VIF1 with the matrix: three NOPs and an UNPACK of it (yiObjInit) */
     Blk64 m10[1]; /* 64-byte block copied as a whole by yiGetMatrixDObj & co. (a Blk64, see ffx/v1.h) */
@@ -124,7 +124,8 @@ typedef struct {
     u16 h00;
     u16 h02;
     u32 w04;
-    u8 pad08[8];
+    s32 w08;
+    u8 pad0C[4];
     float f10[4];
     float f20[4];
     float f30[4];
@@ -171,7 +172,7 @@ typedef struct YiMapHeader {
 
 
 
-typedef struct Q3Res { /* 0x28-byte GS memory block of the yiImage resource manager (Sys597F00.res) */
+typedef struct Q3Res { /* 0x28-byte GS memory block of the yiImage resource manager (YiRenderWork.res) */
     s32 used;
     u32 bp;     /* GS buffer pointer of the block */
     u32 tbw;
@@ -211,7 +212,13 @@ typedef struct YiRgba {
     u8 c[4];
 } YiRgba;
 
-typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large object, only these members are known */
+/* 4x4 matrix, 8-byte aligned: copied with 64-bit moves */
+typedef struct YiMatrix {
+    float m[4][4];
+} __attribute__((aligned(8))) YiMatrix;
+
+/* The work of the yiRender functions, only one: g_YiRenderWork. Not all members are known. */
+typedef struct YiRenderWork {
     u8 pad_00000[0x10];
     YiPaletteRow source[YI_PALETTE_COUNT];
     u8 pad_13B10[0x20];
@@ -228,20 +235,20 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large obje
     s32 paletteMode;
     s32 w67F48;
     s32 w67F4C;
-    u8 pad_67F50[0x40];
-    struct {
-        float m[4][4];
-    } __attribute__((aligned(8))) m67F90;
-    u8 pad_67FD0[0x30];
-    float f68000[3];
-    u8 pad_6800C[0x84];
+    YiMatrix screenMatrix;
+    YiMatrix cameraMatrix;    /* times cameraMulMatrix, like the two copies below it */
+    YiMatrix cameraRotMatrix; /* without the translation */
+    YiMatrix cameraMatrixAlt; /* for the objects with bit 0x40 of h80 */
+    YiMatrix cameraMulMatrix;
     float m68090[4][4]; /* rotation by angleX and angleY */
-    u8 pad_680D0[0x140];
-    float f68210[4]; /* scale vector: yiGetBattleCenter multiplies by all four, c_172DA0 sets three */
+    YiMatrix lightMatrix;      /* sceVu0NormalLightMatrix, see yiGetLightInfo */
+    YiMatrix lightColorMatrix; /* sceVu0LightColorMatrix */
+    u8 pad_68150[0xC0];
+    float scaleFactor[4]; /* scale vector: yiGetBattleCenter multiplies by all four, c_172DA0 sets three */
     u8 pad_68220[0x10];
     float f68230[4];
     float f68240[4];
-    float v68250[4];
+    float battleCenter[4]; /* divided by scaleFactor */
     s32 w68260; /* count of v68270 */
     u8 pad_68264[0xC];
     float v68270[16][4];
@@ -311,7 +318,7 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large obje
     s32 wC0E10;
     s32 wC0E14;
     s32 wC0E18;
-} Sys597F00;
+} YiRenderWork;
 
 /* Head of a map file, and its chunk of type 7: the vectors v68270. */
 typedef struct YiArcHeader {
@@ -329,7 +336,9 @@ typedef struct YiVectorChunk {
     float v[16][4];
 } YiVectorChunk;
 
-extern Sys597F00 g_YiRenderWork;
+extern YiRenderWork g_YiRenderWork;
+
+void yiCopyRecordFourVec4(YiAnimInterpKey *d, YiAnimInterpKey *s);
 
 extern float g_YiColorScale[4]; /* vector, set and read with sceVu0CopyVector */
 
@@ -455,21 +464,30 @@ extern u16 g_SaMenuPadRep;
 
 extern u8 D_005661F4;
 
-void yiRender_destroy(Sys597F00 *s);
+void yiRender_destroy(YiRenderWork *s);
 
-void yiRender_resettex(Sys597F00 *s);
+void yiRender_resettex(YiRenderWork *s);
 
-void yiRender_resetobj(Sys597F00 *s);
+void yiRender_resetobj(YiRenderWork *s);
 
 extern u8 g_YiImageEmptyName;
 
 
-typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, only these words are known */
+/* The work of the movie player in movie_str.c: g_MovieWork, D_0030DDF0. Not all members are known. (MovieWork belongs
+ * to the movies played from memory.) */
+typedef struct MovieStrWork {
     u8 pad_00000[0x10100];
     s32 w10100[1];
     u8 pad_10104[0x2DDC0 - 0x10104];
     u8 buf2DDC0[0xF000]; /* handed to AudioDecodeBlocks by MovieViewer_Audio */
-    u8 pad_3CDC0[0x503E0 - 0x3CDC0];
+    u8 pad_3CDC0[0x503C0 - 0x3CDC0];
+    sptr w503C0; /* the six addresses divide the buffer at w506F4, see MovieViewer_AllocBuffers */
+    sptr w503C4;
+    sptr w503C8;
+    sptr w503CC;
+    sptr w503D0;
+    sptr w503D4; /* a check word at the end */
+    u8 pad_503D8[8];
     /* Camera data prepared by set_movie_camera_data. */
     float m0[16];
     float m1[16];
@@ -479,7 +497,8 @@ typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, o
     float v1[4];
     float v2[4];
     float f50510;
-    u8 pad_50514[8];
+    s32 w50514;
+    s32 w50518;
     s32 w5051C;
     u8 pad_50520[8];
     s32 w50528;
@@ -494,7 +513,8 @@ typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, o
     u8 *p5059C;
     u8 pad_505A0[0x20];
     u32 w505C0;
-    u8 pad_505C4[0x104];
+    char b505C4[0x80]; /* the two arguments of MovieStr_InitFileSource */
+    char b50644[0x84];
     s32 w506C8;
     s32 w506CC;
     s32 w506D0;
@@ -504,7 +524,9 @@ typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, o
     u8 pad_506E0[4];
     s32 w506E4;
     s32 w506E8;
-    u8 pad_506EC[0xC];
+    s32 w506EC;
+    s32 w506F0;
+    sptr w506F4;
     s32 w506F8;
     u8 pad_506FC[0xC];
     s32 w50708;
@@ -541,14 +563,14 @@ typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, o
     u8 pad_50770[2];
     u8 b50772;
     s8 b50773;
-} S58FE54;
+} MovieStrWork;
 
-void set_movie_matrix_sub(S58FE54 *work);
-void set_movie_camera_data(float *data, int width, int height, S58FE54 *work);
+void set_movie_matrix_sub(MovieStrWork *work);
+void set_movie_camera_data(float *data, int width, int height, MovieStrWork *work);
 
 extern int g_MovieReady;
 
-extern S58FE54 *g_MovieWork;
+extern MovieStrWork *g_MovieWork;
 
 extern char g_MovieSyncWaitMsg[]; /* "SYNC WAIT !!!" */
 
@@ -587,10 +609,10 @@ extern char g_RcfxGravitySrcName[]; /* "rcfxGravity.c", source file name handed 
 
 extern int g_GuideFlags;
 
-void yiScreff_init(Sys597F00 *s);
-void yiRender_initfog(Sys597F00 *s);
-void yiScreff_draw(Sys597F00 *s);
-void yiScreff_entry(Sys597F00 *s, int a);
+void yiScreff_init(YiRenderWork *s);
+void yiRender_initfog(YiRenderWork *s);
+void yiScreff_draw(YiRenderWork *s);
+void yiScreff_entry(YiRenderWork *s, int a);
 
 /* Data used by the newly recovered script/debug helpers. */
 extern s32 D_0030D3F4;
@@ -604,19 +626,30 @@ extern s32 g_CdSavedReadSector;
 extern s32 g_CdSavedReadSize;
 extern void *g_CdSavedReadBuffer;
 
-/* DEBT(TYPE): reset globals; pointer views follow the existing m2c context. */
-extern sptr g_HelpPictureBuf;
+/* The help menu, see sa_menu_start. SetFileTables sets the pointers to the parts of the loaded file. */
+typedef union SaMenuValue {
+    s32 w;
+    u16 h;
+} SaMenuValue;
+
+typedef struct SaMenuList {
+    s32 off;   /* first record, from g_SaMenuData */
+    s16 cnt;   /* of the records */
+    s16 pad;
+} SaMenuList;
+
+extern u8 *g_HelpPictureBuf;
 extern s32 g_SaMenuListCount;
 extern s32 g_SaMenuCurList;
-extern sptr g_SaMenuTexBuf;
-extern sptr g_MsgExpandBuf;
-extern void *g_SaMenuShapeRects;
+extern sptr g_SaMenuTexBuf; /* address, for SaMenu_loadSbinTextures */
+extern u8 *g_MsgExpandBuf;
+extern struct ToSprRect *g_SaMenuShapeRects;
 extern s32 g_HelpMemUsed;
-extern void *g_SaMenuLists;
+extern SaMenuList *g_SaMenuLists;
 extern sptr g_SaMenuData; /* address of the loaded map record block (used as an integer base) */
-extern sptr g_SaMenuValueSlots;
-extern void *g_SaMenuTexts;
-extern void *g_SaMenuValuePairs;
+extern SaMenuValue *g_SaMenuValueSlots;
+extern s32 *g_SaMenuTexts; /* offsets from g_SaMenuData */
+extern s32 (*g_SaMenuValuePairs)[2]; /* {slot, value} to set in g_SaMenuValueSlots */
 extern s16 g_SaMenuPad;
 
 sptr chr_texanim_draw_sub_old(int index, sptr value);

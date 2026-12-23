@@ -20,9 +20,9 @@ typedef struct YiImage {
     u16 psm, tbw;
     u32 referenceCount;         /* 110: most referenced images upload first */
     u32 w114;
-    s32 res;                    /* index into Sys597F00.res */
+    s32 res;                    /* index into YiRenderWork.res */
     s32 x, y;
-    u32 fadeIndex;              /* 124: index into Sys597F00.ent or -1 */
+    u32 fadeIndex;              /* 124: index into YiRenderWork.ent or -1 */
     u8 pad128[4];
     u32 cbp;
     u16 clutPsm, clutFlag;
@@ -53,7 +53,7 @@ typedef struct YiImage {
 
 int yiImageVramAlloc(Q3Res *r);
 int yiImageTakeLastPage(Q3Res *r, YiImage *img);
-int yiImageRman_serch(Sys597F00 *s, Q3Res *r, YiImage *img);
+int yiImageRman_serch(YiRenderWork *s, Q3Res *r, YiImage *img);
 u32 yiImage_AllocVram(u32 size, int psm);
 int yiIsPow2(int mask);
 int yiPow2Ceil(int a);
@@ -106,7 +106,6 @@ void rcbgSceneModelLoad(RcbgScene *owner, RcdtParse *r);
 void rcbgSceneTrxLoad(RcbgScene *owner, RcdtParse *r);
 RcbgTrxTex *rcbgFpTrxTexNew(void);
 void rcbgPreAddObject(void *o);
-#define W3_CORE() (g_pMainWork != 0 ? g_pMainWork->core : 0) /* core of the global owner, or 0 */
 void rcbgTrxLoad(RcbgTrx *o, RcdtParse *r);
 void rcbgTrxTexLoad(RcbgTrxTex *o, RcdtParse *r);
 RcbgObject *rcbgSceneGetObject(RcbgScene *p, int id, int n);

@@ -8,6 +8,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
+#include "ffx/rc_bg_ext.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/rc_vu0.h"
 
@@ -702,7 +703,7 @@ void rcbgGuideUpdateEx(struct RcbgGuide *sub, int a)
     setup->c18[2] = 0x40;
     setup->c18[3] = (g_RcbgGuideFadeAlpha * 0x60) / 128;
     m->drawState.request.flags &= ~8;
-    pool = (W3_CORE() != 0) ? W3_CORE()->pool : 0;
+    pool = RCBG_SCENE();
     zoom = pool->fFC;
     rot = AtelGetGuideMapAngEx(pool->curItem);
     rcbgGuideGetScreen(sub, &scale, pos);

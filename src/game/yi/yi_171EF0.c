@@ -10,7 +10,7 @@
 void yiInit(void)
 {
     yiRender_init(&g_YiRenderWork, 0, 0x3000, 0x2400);
-    g_YiRenderWork.f68210[2] = g_YiRenderWork.f68210[1] = g_YiRenderWork.f68210[0] = 32.0f;
+    g_YiRenderWork.scaleFactor[2] = g_YiRenderWork.scaleFactor[1] = g_YiRenderWork.scaleFactor[0] = 32.0f;
     yiRender_reset(&g_YiRenderWork);
     Yn_BgInit();
 }
@@ -615,7 +615,7 @@ void yiTerm(void) {
 void yiSetScreenMatrix(float *m)
 {
     if (!(g_YiRenderWork.w67F20 & 0x800) && m != 0) {
-        sceVu0CopyMatrix(&g_YiRenderMatrices[0], m);
+        sceVu0CopyMatrix(&g_YiRenderWork.screenMatrix, m);
         g_YiRenderWork.f68398 = m[8];
         g_YiRenderWork.f6839C = m[9];
     }
@@ -626,19 +626,20 @@ void yiSetCameraMatrix(float *m)
     float t[16];
 
     if (!(g_YiRenderWork.w67F20 & 0x800) && m != 0) {
-        sceVu0MulMatrix(t, m, &g_YiCameraMulMatrix);
-        sceVu0CopyMatrix(&g_YiCameraMatrix, t);
-        sceVu0CopyMatrix(&g_YiCameraRotMatrix, t);
-        sceVu0CopyMatrix(&g_YiCameraMatrixAlt, t);
-        g_YiRenderWork.f68000[0] = g_YiRenderWork.f68000[2] = g_YiRenderWork.f68000[1] = 0.0f;
+        sceVu0MulMatrix(t, m, &g_YiRenderWork.cameraMulMatrix);
+        sceVu0CopyMatrix(&g_YiRenderWork.cameraMatrix, t);
+        sceVu0CopyMatrix(&g_YiRenderWork.cameraRotMatrix, t);
+        sceVu0CopyMatrix(&g_YiRenderWork.cameraMatrixAlt, t);
+        g_YiRenderWork.cameraRotMatrix.m[3][0] = g_YiRenderWork.cameraRotMatrix.m[3][2] =
+            g_YiRenderWork.cameraRotMatrix.m[3][1] = 0.0f;
         g_YiRenderWork.f68390 = MsCameraGetScrDpt();
     }
 }
 
 void yiSetScaleFactor(float *p) {
-    g_YiRenderWork.f68210[0] = p[0];
-    g_YiRenderWork.f68210[1] = p[1];
-    g_YiRenderWork.f68210[2] = p[2];
+    g_YiRenderWork.scaleFactor[0] = p[0];
+    g_YiRenderWork.scaleFactor[1] = p[1];
+    g_YiRenderWork.scaleFactor[2] = p[2];
 }
 
 void yiSetOverrideMatrix(float *m, float *n)
@@ -646,23 +647,24 @@ void yiSetOverrideMatrix(float *m, float *n)
     float t[16];
 
     if (m != 0) {
-        sceVu0CopyMatrix(&g_YiRenderMatrices[0], m);
+        sceVu0CopyMatrix(&g_YiRenderWork.screenMatrix, m);
         g_YiRenderWork.f68398 = m[8];
         g_YiRenderWork.f6839C = m[9];
     }
     if (n != 0) {
-        sceVu0MulMatrix(t, n, &g_YiRenderMatrices[4]);
-        sceVu0CopyMatrix(&g_YiRenderMatrices[1], t);
-        sceVu0CopyMatrix(&g_YiRenderMatrices[2], t);
-        sceVu0CopyMatrix(&g_YiRenderMatrices[3], t);
-        g_YiRenderWork.f68000[0] = g_YiRenderWork.f68000[2] = g_YiRenderWork.f68000[1] = 0.0f;
+        sceVu0MulMatrix(t, n, &g_YiRenderWork.cameraMulMatrix);
+        sceVu0CopyMatrix(&g_YiRenderWork.cameraMatrix, t);
+        sceVu0CopyMatrix(&g_YiRenderWork.cameraRotMatrix, t);
+        sceVu0CopyMatrix(&g_YiRenderWork.cameraMatrixAlt, t);
+        g_YiRenderWork.cameraRotMatrix.m[3][0] = g_YiRenderWork.cameraRotMatrix.m[3][2] =
+            g_YiRenderWork.cameraRotMatrix.m[3][1] = 0.0f;
         g_YiRenderWork.f68390 = MsCameraGetScrDpt();
     }
 }
 
 void yiGetBackColor(int *v)
 {
-    Sys597F00 *s = &g_YiRenderWork;
+    YiRenderWork *s = &g_YiRenderWork;
     float col[4];
     int i;
     int fl = s->w67F20;
@@ -758,14 +760,14 @@ void yiGetColorShift(void *a) {
 
 void yiGetFogParam(float *x, float *y, float *z)
 {
-    *y = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.fogFar;
-    *x = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.fogNear;
+    *y = g_YiRenderWork.scaleFactor[0] * 0.03125f * 32.0f * g_YiRenderWork.fogFar;
+    *x = g_YiRenderWork.scaleFactor[0] * 0.03125f * 32.0f * g_YiRenderWork.fogNear;
     *z = g_YiRenderWork.f68374;
 }
 
 void yiGetFogColor(int *v)
 {
-    Sys597F00 *s = &g_YiRenderWork;
+    YiRenderWork *s = &g_YiRenderWork;
     float col[4];
     int i;
 
@@ -801,7 +803,7 @@ void yiSetFogParam(float x, float y, float z)
 {
     float s;
 
-    s = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f;
+    s = g_YiRenderWork.scaleFactor[0] * 0.03125f * 32.0f;
     g_YiRenderWork.fogFar = y / s;
     g_YiRenderWork.fogNear = x / s;
     g_YiRenderWork.f68374 = z;
@@ -1036,37 +1038,34 @@ void yiGetBattleCenter(float *v)
 {
     int i;
 
-    sceVu0CopyVector(v, g_YiBattleCenter);
+    sceVu0CopyVector(v, g_YiRenderWork.battleCenter);
     for (i = 0; i < 4; i++) {
-        v[i] *= g_YiRenderWork.f68210[i];
+        v[i] *= g_YiRenderWork.scaleFactor[i];
     }
 }
 
-/* DEBT(TYPE): one backing view keeps the divisor and output vector within the same work array. */
 void yiSetBattleCenter(void *input)
 {
-    float *values;
-    s32 remaining;
+    int i;
 
-    sceVu0CopyVector((D_00600110 + 16), input);
-    values = (D_00600110 + 16);
-    remaining = 3;
-    do
-    {
-        remaining -= 1;
-        values[0] /= values[-16];
-        values += 1;
-    } while (remaining >= 0);
+    sceVu0CopyVector(g_YiRenderWork.battleCenter, input);
+    for (i = 0; i < 4; i++) {
+        g_YiRenderWork.battleCenter[i] /= g_YiRenderWork.scaleFactor[i];
+    }
 }
 
-void yiSetCameraMulMatrix(Blk64 *p)
+void yiSetCameraMulMatrix(YiMatrix *p)
 {
-    g_YiCameraMulMatrix = *p;
+    YiMatrix *m = &g_YiRenderWork.cameraMulMatrix;
+
+    *m = *p;
 }
 
-void yiGetCameraMulMatrix(Blk64 *p)
+void yiGetCameraMulMatrix(YiMatrix *p)
 {
-    *p = g_YiCameraMulMatrix;
+    YiMatrix *m = &g_YiRenderWork.cameraMulMatrix;
+
+    *p = *m;
 }
 
 int yiAttachAnimDObj(int a, int b, int c) {
@@ -1216,8 +1215,8 @@ void yiGetLightInfo(void)
     Sg_LightGetColor(1, col[1]);
     Sg_LightGetColor(2, col[2]);
     Sg_LightGetColor(3, col[3]);
-    sceVu0NormalLightMatrix(&g_YiLightInfo[0], axis[0], axis[1], axis[2]);
-    sceVu0LightColorMatrix(&g_YiLightInfo[1], col[0], col[1], col[2], col[3]);
+    sceVu0NormalLightMatrix(g_YiRenderWork.lightMatrix.m[0], axis[0], axis[1], axis[2]);
+    sceVu0LightColorMatrix((Vec4 *)&g_YiRenderWork.lightColorMatrix, col[0], col[1], col[2], col[3]);
 }
 
 typedef struct {

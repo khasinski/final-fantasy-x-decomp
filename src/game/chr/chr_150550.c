@@ -120,5 +120,5 @@ int Native_5003_ChrWaitMotion_Poll(Actor *a)
     if (c == 0) {
         return 0;
     }
-    return c->vm.b2A != 0 ? 0 : 5;
+    return c->vm.waitMotion != 0 ? 0 : 5;
 }

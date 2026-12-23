@@ -974,7 +974,7 @@ void TOMkpUiPrimLine(UiPrim *p)
     TOGsWords4(r0, g0, b0, a0);
     TOGsXYZOffset(p->x, p->y, 1);
     TOGsWords4(r1, g1, b1, a1);
-    TOGsXYZOffset(p->p10, p->p12, 1);
+    TOGsXYZOffset(p->x2, p->y2, 1);
     TOCtrlPkt();
 }
 
@@ -999,11 +999,11 @@ void TOSeqDrawRect(UiPrim *p)
     TOGsWords4(r0, g0, b0, a0);
     TOGsXYZOffset(p->x, p->y, 1);
     TOGsWords4(r1, g1, b1, a1);
-    TOGsXYZOffset(p->x + p->p10, p->y, 1);
+    TOGsXYZOffset(p->x + p->x2, p->y, 1);
     TOGsWords4(r0, g0, b0, a0);
-    TOGsXYZOffset(p->x, p->y + p->p12, 1);
+    TOGsXYZOffset(p->x, p->y + p->y2, 1);
     TOGsWords4(r1, g1, b1, a1);
-    TOGsXYZOffset(p->x + p->p10, p->y + p->p12, 1);
+    TOGsXYZOffset(p->x + p->x2, p->y + p->y2, 1);
     TOCtrlPkt();
 }
 
@@ -1016,20 +1016,20 @@ void TOMakePktSeqPrimLayout(UiPrim *p)
     int r, g, b, a;
     u32 i;
 
-    if (p->p14.u < 0xC8) {
-        hdr = TOGetWindowLayoutBank0(p->p14.u);
+    if (p->layout.u < 0xC8) {
+        hdr = TOGetWindowLayoutBank0(p->layout.u);
         part = hdr->parts;
         tbp = 0x3E00;
         cbp = 0x2EA0;
     }
-    if (p->p14.u >= 0xC8 && p->p14.u < 0x190) {
-        hdr = TOGetWindowLayoutBank0(p->p14.u - 0xC8);
+    if (p->layout.u >= 0xC8 && p->layout.u < 0x190) {
+        hdr = TOGetWindowLayoutBank0(p->layout.u - 0xC8);
         part = hdr->parts;
         tbp = 0x3E00;
         cbp = 0x2EA0;
     }
-    if (p->p14.u >= 0x190 && p->p14.u < 0x258) {
-        hdr = TOGetWindowLayoutBank1(p->p14.u - 0x190);
+    if (p->layout.u >= 0x190 && p->layout.u < 0x258) {
+        hdr = TOGetWindowLayoutBank1(p->layout.u - 0x190);
         part = hdr->parts;
         tbp = 0x3F00;
         cbp = 0x2EA4;
@@ -1056,13 +1056,13 @@ void TOMakePktSeqPrimLayout(UiPrim *p)
         dx1 = part->dx + part->w;
         dy0 = part->dy;
         dy1 = part->dy + part->h;
-        if (p->p10 != 100) {
-            dx0 = (dx0 / 100.0) * p->p10;
-            dx1 = (dx1 / 100.0) * p->p10;
+        if (p->x2 != 100) {
+            dx0 = (dx0 / 100.0) * p->x2;
+            dx1 = (dx1 / 100.0) * p->x2;
         }
-        if (p->p12 != 100) {
-            dy0 = (dy0 / 100.0) * p->p12;
-            dy1 = (dy1 / 100.0) * p->p12;
+        if (p->y2 != 100) {
+            dy0 = (dy0 / 100.0) * p->y2;
+            dy1 = (dy1 / 100.0) * p->y2;
         }
         if (part->flipX == 1) {
             x0 = (int)dx1 + p->x;
@@ -1096,7 +1096,7 @@ void TOMakePktSeqPrimMes(UiPrim *p)
 
 void TOMakePktSeqPrimFunc(UiPrim *p)
 {
-    TOBtlDrawChangeSeqAnm0(p->p1C, p->x, p->y);
+    TOBtlDrawChangeSeqAnm0(p->anim, p->x, p->y);
     TOCtrlPkt();
 }
 
@@ -1696,12 +1696,13 @@ void TOMkpShapePair(int a, int b, int x, int y, int w, u32 c0, u32 c1)
     g_TOPktCursor = TOAdpEasyShapeXYWHC2(g_TOPktCursor, b, x + t->w, y, w - t->w, 0, c0, c1);
 }
 
-void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1)
+int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1)
 {
     MenuShapePart *t = TOGetEasyShapeAdrs(b)->parts;
 
     g_TOPktCursor = TOAdpEasyShapeXYWHC2(g_TOPktCursor, a, x, y, w - t->w, 0, c0, c1);
     g_TOPktCursor = TOAdpEasyShapeXYWHC2(g_TOPktCursor, b, x + w - t->w, y, 0, 0, c1, c1);
+    NO_RESULT;
 }
 
 void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1)

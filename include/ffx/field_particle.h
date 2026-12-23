@@ -58,10 +58,10 @@ extern void MsAddPoint(float *dst, float *a, float *b);
 extern u32 g_YiClutCbp, g_YiClutCsaCounter, g_YiClutIndex;
 extern int yiImage_GSmallocclut(int n);
 extern int yiClutAlloc_get256(int mode);
-struct Sys597F00;
+struct YiRenderWork;
 struct R2Quad;
-extern void yiClutAlloc_copy256(struct Sys597F00 *o, struct R2Quad *src, int idx);
-extern void yiClutAlloc_copy16(struct Sys597F00 *o, struct R2Quad *src, int idx, int sub);
+extern void yiClutAlloc_copy256(struct YiRenderWork *o, struct R2Quad *src, int idx);
+extern void yiClutAlloc_copy16(struct YiRenderWork *o, struct R2Quad *src, int idx, int sub);
 extern int sceGsSetDefLoadImage(void *buf, short h, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f);
 
 extern void rcefScaleMatrix100(float *v);
@@ -237,7 +237,7 @@ extern void MsBtlReadPlayerProcess(int id, int v);
 extern void MsBtlReadMonsterProcess(int id, int v);
 extern void *MsBtlWeaponRegist(int chr_id, int a1, int slot);
 
-/* View of the texture swap groups in Sys597F00 (wA0108 and grp). */
+/* View of the texture swap groups in YiRenderWork (wA0108 and grp). */
 typedef struct { int a, b, c, d, e, f, g; } S2ClrIn;
 typedef struct { int w00, w04, w08, w0C, w10, w14, w18, w1C; S2ClrIn in[64]; } S2ClrEnt;
 typedef struct S2ClrBig { char pad[0xA0108]; int count; S2ClrEnt e[64]; } S2ClrBig;

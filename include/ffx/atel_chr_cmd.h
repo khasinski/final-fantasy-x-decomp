@@ -24,7 +24,7 @@ typedef struct MotionGroupEntry {
 } MotionGroupEntry;
 extern MotionGroupEntry D_0057E2B0[50];
 
-extern V128 g_SgLightDir1, g_SgLightDir2, g_SgLightColor0, g_SgLightColor1, g_SgLightColor2, g_SgLightAmbientColor;
+extern ChrVector g_SgLightDir1, g_SgLightDir2, g_SgLightColor0, g_SgLightColor1, g_SgLightColor2, g_SgLightAmbientColor;
 
 void *Ch_RomReadEventMGRP(int a, int b);
 int Ch_RomReadEventMGRPsync(int a);
@@ -91,7 +91,7 @@ extern R0Blk *g_SgMemHeap0Last;
 extern u8 g_SgMemCacheDumpTitle[];
 extern u8 *g_SgDbBufferStart;
 extern char g_SgDbSrcFileName[];
-typedef struct R0Blk32 { V128 a, b; } R0Blk32;
+typedef struct R0Blk32 { ChrVector a, b; } R0Blk32;
 
 /* Symbol table entry of an ELF32 file (System V ABI). */
 typedef struct Elf32Sym {

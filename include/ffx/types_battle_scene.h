@@ -125,7 +125,7 @@ typedef union BattleEffectState {
         s8 stoneActive;
         s8 stoneMoves;
         u8 randomTargetCount;
-        s8 f213F;
+        s8 cursorActive;
     } bytes;
     u64 packed;
 } BattleEffectState;
@@ -187,7 +187,9 @@ typedef struct BattleReadCue {
 /* Game/system work area at D_003172F0 (0x2148 bytes).
    About a hundred named globals between 0x3172F0 and 0x319438 (g_BtlCameraState, g_BtlDebugCameraSleepOn, ...) are
    members of it, and those members have their names.
-   DEBT(NAME): the meaning of the members named by letter and offset is unknown. The other names follow the use. */
+   DEBT(NAME): the meaning of the members named by letter and offset is unknown: f25, f37 and f4F are never written,
+   f58, f5B, f151C, f151D and f212D are only cleared, p6C is only freed, f2103 and f2104 count two unknown kinds of
+   numbers, and f2109 is the unexplained first argument of MsBattleExe. The other names follow the use. */
 typedef struct GameState {
     u8 pad0[0x10];
     s8 battlePhase;
@@ -197,12 +199,12 @@ typedef struct GameState {
     s8 cameraState;
     s8 systemRequestIsVoice;
     s8 specialKind;
-    u8 f17;
-    s8 f18;
-    u8 f19;
+    u8 specialCameraPaused;
+    s8 specialCameraPauseSaved;
+    u8 savedSpecialCameraPaused;
     u8 pad1A[2];
-    s32 f1C;
-    s32 f20;
+    s32 battleSceneFile;
+    s32 effectCameraKey;
     u8 pad24[0x1];
     s8 f25;
     u8 debugPcFileTableSelect;
@@ -212,16 +214,16 @@ typedef struct GameState {
     s8 autoOff;
     s8 forceCtbOne;
     u8 debugCameraSleepOn;
-    u8 f2D;
-    s8 f2E;
+    u8 savedCameraSleepOn;
+    s8 cameraRequestsOff;
     u8 pad2F;
     s8 noEffectLoad;
     u8 debugFreeMp;
     s8 forceEffectZero;
-    s8 f33;
+    s8 forceEventEffectZero;
     u8 pad34[0x35 - 0x34];
     s8 debugFull;
-    s8 f36, f37, debugNoVariance, debugNoCrit;
+    s8 noStatusChange, f37, debugNoVariance, debugNoCrit;
     s8 forceHit;
     s8 debugTrace; /* debug print switch (Native_706c_btlSoundEffectNormal) */
     s8 debugNoCost;
@@ -230,24 +232,24 @@ typedef struct GameState {
     s8 forceRareDrop, multiplyAP100, multiplyGil100;
     s8 noOverkill;
     u8 debugLookAll, limitFrozen, noChrEffectResource;
-    s8 f48;
-    u8 f49;
-    s8 f4A;
+    s8 readDelayOn;
+    u8 readDelay;
+    s8 noSaveUpdate;
     u8 mapCircleOn;
-    s8 f4C;
+    s8 holdEffectStart;
     s8 forcePartyHpOne, forceMonsterHpOne;
     s8 f4F;
     s8 loadExtraEquipment;
     u8 pad51;
     s8 menuSkipAll;
     u8 firstAttackSet;
-    s8 f54;
+    s8 cameraPriorityMask;
     s8 debugEffectScript;
     u8 noHeadTarget;
-    s8 f57;
+    s8 keepScreenFocus;
     s8 f58;
-    u8 f59;
-    u8 f5A;
+    u8 weaponReadIndex;
+    u8 monsterReadIndex;
     s8 f5B;
     void *commandTable; /* memory handles of the resident tables loaded by Kernel_LoadTables */
     void *monsterCommand1Table;
@@ -262,38 +264,38 @@ typedef struct GameState {
     void *motionBin;
     void *statusTable;
     struct Oef2Hdr *battleEffect;
-    ExcelTable *p90;
-    ExcelTable *p94;
-    u16 h98;
-    u16 h9A;
+    ExcelTable *summonGrowTable;
+    ExcelTable *kaizouTable;
+    u16 commandTableSize;
+    u16 playerTableSize;
     u8 pad9C[0x2];
-    u16 h9E;
-    u16 hA0;
-    u16 hA2; /* sizes of the resident tables (MsBattleInit) */
-    u16 hA4;
-    u16 hA6;
-    u16 hA8;
-    u16 hAA;
+    u16 itemTableSize;
+    u16 autoAbilityTableSize;
+    u16 aeonMinimumTableSize; /* sizes of the resident tables (MsBattleInit) */
+    u16 ctbBaseTableSize;
+    u16 effectFilesSize;
+    u16 statusTableSize;
+    u16 motionBinSize;
     u8 padAC[0x2];
-    u16 hAE;
-    u16 hB0;
+    u16 summonGrowTableSize;
+    u16 kaizouTableSize;
     u8 padB2[0xB4 - 0xB2];
     BattleSceneBank sceneBanks[2]; /* 0xB4..0xF3, bank indices checked in MsAtelGetHandler */
-    GsTbl *pF4;
-    BattleFieldEntry *pF8;
+    GsTbl *btlSceneTable;
+    BattleFieldEntry *fields;
     u8 *encounterData;
-    s16 h100;
-    s16 h102;
+    s16 fieldCount;
+    s16 btlSceneTableSize;
     u8 startedByScript;
-    s8 f105;
+    s8 encountKind;
     u8 encounterRate;
     u8 encountOn;
     float encounterRemainder;
     float encounterDistance;
-    float f110;
-    float f114;
-    float f118;
-    float f11C;
+    float noEncountChance;
+    float noEncountChanceScale;
+    float walkAbilityTime;
+    float walkAbilityInterval;
     BattleFieldEntry *currentField;
     BattleEncounterTable *encounterTable;
     BattleEncounterGroup *currentEncounter;
@@ -317,20 +319,20 @@ typedef struct GameState {
     u8 readCueHead;
     u8 readCueCount;
     u8 mainPhaseStarted;
-    u8 f1753;
-    s32 f1754;
-    u8 f1758;
-    u8 f1759;
-    u8 f175A;
+    u8 commandEndPending;
+    s32 encountEffectKey;
+    u8 encountEffectSerial;
+    u8 commonSoundReady;
+    u8 pendingCommonSoundTransfers;
     u8 pendingOverdriveUnlocks;
-    s32 w175C[128];
-    s32 f195C[8];
+    s32 commonSepIds[128];
+    s32 effectCameras[8];
     s32 streamStandbyId;
     s32 lastMessage;
-    s16 f1984;
-    s16 h1986;
-    s8 f1988; /* scene indices set by MsBattleLabelExe */
-    s8 f1989;
+    s16 battleMapNo;
+    s16 fieldIndex;
+    s8 groupIndex; /* scene indices set by MsBattleLabelExe */
+    s8 memberIndex;
     char encounterName[0x1998 - 0x198A];
     BattleSelectionLists selection;
     u8 pad1AB6[0x1C56 - 0x1AB6];
@@ -341,19 +343,19 @@ typedef struct GameState {
     u8 reserves[17];
     u8 savedReserves[17];
     u8 pad1FF5[3];
-    s32 f1FF8;
-    s32 f1FFC;
+    s32 requestedTargets;
+    s32 facedTargets;
     s32 scriptTargets;
-    s32 f2004;
+    s32 touchIgnoredChrs;
     s32 effectTitle;
-    s32 f200C;
-    s32 f2010;
-    u32 w2014;
+    s32 parsedCommandId;
+    s32 lastChrSound;
+    u32 lastRegSound;
     s32 lastMagic2;
-    s32 f201C;
+    s32 readEffectId;
     s32 voiceStreamId;
     s32 pendingSystemMessage;
-    s32 f2028;
+    s32 nextEffectCount;
     s32 debugFrameCounter;
     s32 framesSinceAction;
     u32 padButtons;
@@ -370,31 +372,31 @@ typedef struct GameState {
     s8 underwater;
     s8 regMotionFlag;
     s8 pauseCount;
-    s8 f2101;
-    s8 f2102;
+    s8 titleWindowFrames;
+    s8 titleWindowDuration;
     s8 f2103;
     s8 f2104;
-    s8 f2105;
+    s8 numberCount;
     s8 effectWait;
-    s8 f2107;
+    s8 effectCameraOn;
     s8 effectOverlayBusy;
     s8 f2109;
     s8 placeChrsOnRead;
     s8 chrScriptsReady; /* set by Mon_LoadAll when monsters were registered */
     s8 firstAttackMode; /* passed to MsSetFirstCTB */
-    s8 f210D;
+    s8 useDeathPosition;
     s8 retargetDuringCommand;
-    u8 f210F;
+    u8 latestActor;
     u8 commandActor;
-    u8 f2111;
+    u8 effectActor;
     s8 turnActor, dyingChr;
     s8 turnEndActor;
     u8 battleType;
     s8 hasPreviewCommand;
     s8 summonExchanged;
     s8 summoner;
-    s8 f2119;
-    s8 f211A;
+    s8 exchangedForSummonId;
+    s8 hitMotionActive;
     u8 defeatedMonsters;
     u8 phaseDelay, endDelay;
     u8 musicFadeFrames;
@@ -403,13 +405,13 @@ typedef struct GameState {
     s8 savedKeepFps;
     u8 keepFps;
     s8 reflected;
-    s8 f212B;
+    s8 defenseState;
     s8 summonCameraOn;
     s8 f212D;
     s8 cameraVisibleChanged;
     s8 escapeRule;
     s8 menuSkipOn;
-    s8 f2131;
+    s8 sep3dBusy;
     s8 sep3dOff;
     s8 summonLimit;
     s8 musicLowered;
@@ -420,7 +422,7 @@ typedef struct GameState {
     s8 chrMotionOutStarted;
     s8 noSummonReturn, counterOn;
     s8 forceActionEndCamera;
-    s8 f2144;
+    s8 waitPartyDying;
     u8 doublecastActions;
     u8 pendingCameraRequest;
     u8 messageOff;

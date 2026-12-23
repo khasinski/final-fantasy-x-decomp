@@ -156,7 +156,7 @@ void yiTexSwap_init(S2ClrBig *p) {
     }
 }
 
-void yiAnimAttachDefault(Sys597F00 *s) {
+void yiAnimAttachDefault(YiRenderWork *s) {
     u32 i;
     u32 j;
 
@@ -197,7 +197,7 @@ void yiRotMatrixSeq(void *m, float *rot, u32 order) {
 }
 
 
-void yiAnimSys_ClearEntries(Sys597F00 *t) {
+void yiAnimSys_ClearEntries(YiRenderWork *t) {
     int i;
 
     t->anim.activeCount = 0;
@@ -212,7 +212,7 @@ u32 yiGetVCount(void);
 
 int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
 {
-    Sys597F00 *s = arg0;
+    YiRenderWork *s = arg0;
     int i;
     int one; /* DEBT(FAKE): constant 1 held in a variable; it is not given a register, so the else branch reloads it as `li a0,1` */
     u32 t;
@@ -280,7 +280,7 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
 
 int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
 {
-    Sys597F00 *s = arg0;
+    YiRenderWork *s = arg0;
     u32 t;
     int i;
 
@@ -321,7 +321,7 @@ int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
 
 int yiKeyFrame_attachChrDObj(void *arg0, int id, sptr a, int b)
 {
-    Sys597F00 *s = arg0;
+    YiRenderWork *s = arg0;
     u32 t;
     int i;
 
@@ -365,7 +365,7 @@ int yiKeyFrame_attachChrDObj(void *arg0, int id, sptr a, int b)
 }
 
 void yiAnimDetachAll(void *p, int id, int unused) {
-    Sys597F00 *t = p;
+    YiRenderWork *t = p;
     u32 seen = 0;
     int i;
     int u HOST_ONLY(= 0); /* never set: the times of a removed entry are not used */
@@ -389,7 +389,7 @@ void yiAnimDetachAll(void *p, int id, int unused) {
 }
 
 void yiAnimDetach(void *p, int id, int id2) {
-    Sys597F00 *t = p;
+    YiRenderWork *t = p;
     u32 seen = 0;
     int i;
     int u HOST_ONLY(= 0); /* never set: the times of a removed entry are not used */
@@ -412,7 +412,7 @@ void yiAnimDetach(void *p, int id, int id2) {
     }
 }
 
-void yiKeyFrameAdvanceLinked(Sys597F00 *s, YiAnimEnt *e, u32 t)
+void yiKeyFrameAdvanceLinked(YiRenderWork *s, YiAnimEnt *e, u32 t)
 {
     if (Sg_GetPause() != 0) {
         u32 d = t - e->sampleTime;
@@ -467,7 +467,7 @@ void yiKeyFrameAdvanceLinked(Sys597F00 *s, YiAnimEnt *e, u32 t)
     }
 }
 
-void yiKeyFrame_main(Sys597F00 *s, YiAnimEnt *e, u32 t)
+void yiKeyFrame_main(YiRenderWork *s, YiAnimEnt *e, u32 t)
 {
     YiAnimKey *k;
 
@@ -509,7 +509,7 @@ void yiKeyFrame_main(Sys597F00 *s, YiAnimEnt *e, u32 t)
 
 void yiAnim_UpdateAll(void *arg0)
 {
-    Sys597F00 *s = arg0;
+    YiRenderWork *s = arg0;
     Blk64 m0;
     float m40[16];
     Blk64 m80;

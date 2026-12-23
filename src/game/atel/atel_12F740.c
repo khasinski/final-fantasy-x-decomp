@@ -11,7 +11,7 @@
 int Native_013e_WorkerSetRunInBattleEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    a->flags34.b.b31 = on;
+    a->flags34.b.runInBattleEnd = on;
     return on;
 }
 
@@ -640,9 +640,9 @@ int Native_0177_WorkerSetRunInBattle(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
     ActorFlags *f = &a->flags34.b;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    f->b22 = on;
+    f->runInBattle = on;
     if (on) {
-        f->b31 = 1;
+        f->runInBattleEnd = 1;
     }
     return on;
 }

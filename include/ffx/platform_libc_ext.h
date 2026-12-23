@@ -60,17 +60,16 @@ int sceTtyInit(void);
 int sceTtyRead(void *buf, int n);
 int sceTtyWrite(const void *buf, int n);
 
-/* DEBT(NAME): small character queue fed by iRotateThreadReadyQueue */
-typedef struct V7CharQ {
-    int w0;
-    int count;
+/* What the interrupt versions of WakeupThread, RotateThreadReadyQueue and SuspendThread leave to the request thread. */
+typedef struct KernelThreadRequestQueue {
+    int read, write; /* indices of the next request */
     struct {
-        u8 flag;
-        u8 c;
-    } ent[512];
-} V7CharQ;
+        u8 kind;     /* 0 wakeup, 1 rotate, 2 suspend */
+        u8 arg;      /* thread id, for rotate the priority */
+    } requests[512];
+} KernelThreadRequestQueue;
 extern int g_KernelThreadRequestThreadId;
-extern V7CharQ g_KernelThreadRequestQueue;
+extern KernelThreadRequestQueue g_KernelThreadRequestQueue;
 extern int g_KernelThreadRequestSema; /* semaphore */
 
 int DisableDmac(int irq);
@@ -126,16 +125,22 @@ int isatty(int fd); /* isatty */
 struct V7Stat;
 int _fstat_r(W11Reent *ptr, int fd, struct V7Stat *st); /* _fstat_r */
 
-/* newlib struct stat as filled by fstat */
+/* newlib struct stat, see sys/stat.h */
 typedef struct V7Stat {
-    u16 st_dev;
+    s16 st_dev;
     u16 st_ino;
     u32 st_mode;
-    u8 pad08[0x10 - 0x08];
-    long st_size;
-    u8 pad18[0x48 - 0x18];
-    u64 field48; /* cleared by the console fstat stub */
-    u8 pad50[0x70 - 0x50]; /* DEBT(PADDING): size from the frames of func_002EE288/fseek */
+    u16 st_nlink;
+    u16 st_uid;
+    u16 st_gid;
+    s16 st_rdev;
+    s64 st_size;
+    s64 st_atime, st_spare1;
+    s64 st_mtime, st_spare2;
+    s64 st_ctime, st_spare3;
+    s64 st_blksize;
+    s64 st_blocks;
+    s64 st_spare4[2];
 } V7Stat;
 
 int func_002F6730(u32 x); /* __hi0bits */

@@ -84,7 +84,7 @@ void opus_camera_limit(OpusPool *pool);
 int MsCameraIsCurrentID(int h);
 
 /* ---- abmap_state_cursor_mode ---- */
-typedef int (*EntFilterFn)(WorkEnt *);
+typedef int (*EntFilterFn)(AbmNode *);
 void AbmapFreeCursorStep(EntFilterFn cb);
 void AbmapTryChangePlayer(void);
 void AbmapSelectNode(int id, float f);
@@ -587,13 +587,13 @@ void sa_HddExFileRead(void);
 void abmap_draw_gradient_rect(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u64 c2, u64 c3, int z);
 
 /* ---- AbmapItemEffectAtNode ---- */
-typedef int (*AbmSphereVisitor)(WorkEnt *entry, AbmSphereRequest *req);
+typedef int (*AbmSphereVisitor)(AbmNode *entry, AbmSphereRequest *req);
 void AbmapForEachNode(AbmSphereVisitor fn, AbmSphereRequest *req);
 void AbmapForNodeAndLinked(u16 id, AbmSphereVisitor fn, AbmSphereRequest *req);
-int AbmapItemApplyNode(WorkEnt *e, AbmSphereRequest *req);
+int AbmapItemApplyNode(AbmNode *e, AbmSphereRequest *req);
 
 /* ---- abmap_find_link ---- */
-WorkEnt2 *abmap_find_link(u16 id, WorkEnt2 *from, u16 *other, u8 mask, u8 val);
+AbmLink *abmap_find_link(u16 id, AbmLink *from, u16 *other, u8 mask, u8 val);
 
 /* ---- AbmapCalcMoveCosts ---- */
 void AbmapFlagConnectedLinks(u8 mask);
@@ -602,8 +602,8 @@ int AbmapCalcMoveCost(u16 id, u16 dist);
 /* ---- AbmapCalcLinkPoints ---- */
 AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4);
 AbmGridPoint *AbmapPositionPlyTag(int i);
-u16 AbmapFindNextConnectingNode(u16 start, u16 cur, WorkEnt2 **out);
-AbmLinkSample *abmap_calc_one_link_points(WorkEnt2 *l);
+u16 AbmapFindNextConnectingNode(u16 start, u16 cur, AbmLink **out);
+AbmLinkSample *abmap_calc_one_link_points(AbmLink *l);
 
 /* ---- eiAbmDrawImmediate ---- */
 extern struct Oef2Hdr *g_AbmapOef;
@@ -652,9 +652,6 @@ extern SifClientData g_SqsIopRpcClient2; /* second client, also addressed direct
 int sceSifDmaStat(int a);
 
 /* ---- SqsReportStandbyStatus ---- */
-/* g_SqsStandbyCounts is advanced by the SIF RPC end callback (interrupt context); SqsReportStandbyStatus busy-waits on it and the
-   original reloads it every pass, hence the volatile view. */
-#define T6_REQ_CNT ((volatile int *)g_SqsStandbyCounts) /* DEBT(CAST): globals.h declares it non-volatile */
 extern int *g_SqsCmdPacketBase;
 extern int *g_SqsCmdPacketCursor;
 

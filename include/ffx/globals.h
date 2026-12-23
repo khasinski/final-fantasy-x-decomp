@@ -9,7 +9,7 @@ extern Chr *g_ChrPool; /* character pool base */
 extern s32 g_ChrPoolCount; /* pool size */
 extern void *g_SgPacketPtr;
 extern RegEntry g_SgRegTable[];
-extern V128 g_SgLightDir0;
+extern ChrVector g_SgLightDir0;
 extern s8 g_ChrDumpMotEv;
 extern s8 g_ChrGuiTalkA;
 extern s8 g_ChrGuiTalkB;
@@ -154,7 +154,7 @@ extern BattleRewards btlgetdata_mes;
 extern int g_TkMenuHddCopyTaskActive;
 extern int g_SqsPlayMode;
 extern int g_SqsDebugFlags;
-extern int g_SqsStandbyCounts[2];
+extern volatile int g_SqsStandbyCounts[2]; /* requests sent and done; the SIF RPC end callback (interrupt) advances it */
 extern int *g_SqsRpcSendBuf;
 extern int *g_SqsStandbyRpcSendBuf;
 extern int *g_SqsRpcRecvBuf;
@@ -405,7 +405,7 @@ extern int g_SqsVoiceStartFlag;
 extern int g_SqsShoutStartFlag;
 extern char *g_ReadChgNamePatterns[16];
 extern char *g_ReadChgNameReplacements[16];
-extern GlobalWork *lpamng;
+extern AbmWork *lpamng;
 extern struct PppMngFull g_AbmapPppMng;
 extern ExcelTable *g_AbmapExcelTable;
 extern ExcelTable *g_AbmapSphereParams;
@@ -441,7 +441,7 @@ extern s32 g_TkThreadIds[3];
 extern void (*g_TkThreadFuncs[3])(void); /* handlers installed by TkSetSyncVCallback */
 extern s32 g_TkBusyWaitCounter;
 extern s32 g_TkControlerOpenMask[2]; /* per-port bit mask of connected slots */
-extern W10Pad g_TkControlerPads[2][1]; /* [port][slot] */
+extern TkControler g_TkControlerPads[2][1]; /* [port][slot] */
 extern u8 g_TkPadInfo[2][1][32]; /* [port][slot] data of scePadRead */
 extern PadBuffer g_TkPadBuffers[2][1]; /* [port][slot] DMA buffers */
 extern u8 g_TkPadButtonMap[2][1][16]; /* [port][slot] button-bit remap tables */

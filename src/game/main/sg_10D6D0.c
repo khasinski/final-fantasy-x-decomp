@@ -213,9 +213,9 @@ void Ch_PLightCalc(Chr *chr)
             float *c;
             float *dr;
 
-            v[0] = chr->v6D0.value.x - pl->x;
-            v[1] = chr->v6D0.value.y - pl->y;
-            v[2] = chr->v6D0.value.z - pl->z;
+            v[0] = chr->v6D0.x - pl->x;
+            v[1] = chr->v6D0.y - pl->y;
+            v[2] = chr->v6D0.z - pl->z;
             d = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
             att = pl->radius - d;
             if (att < 0.0f) {

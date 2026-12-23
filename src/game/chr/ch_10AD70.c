@@ -16,7 +16,7 @@ void Ch_Check(const char *file, s32 line)
     Chr *p;
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
-        if (p->active && p->hdr->h06 == 0) {
+        if (p->active && p->hdr->modelCount == 0) {
             func_002F0008(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->name, file, line);
         }
     }
@@ -201,9 +201,9 @@ void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
     frame.matrix[0][1] = chr->normal[0];
     frame.matrix[1][1] = chr->normal[1];
     frame.matrix[2][1] = chr->normal[2];
-    frame.matrix[3][0] = chr->bottom.value.x;
+    frame.matrix[3][0] = chr->bottom.x;
     frame.matrix[3][1] = chr->groundY;
-    frame.matrix[3][2] = chr->bottom.value.z;
+    frame.matrix[3][2] = chr->bottom.z;
     sceVu0MulMatrix(matrix, g_ChrWorldToScreen, frame.matrix);
     radius = func_002EC440(func_002EBC70(func_002ED038(chr->thickness), 1.3));
     if (chr->id == 7 || chr->id == 0x6B) {
@@ -305,8 +305,8 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m);
 s32 Ch_CullByDistance(Chr *chr)
 {
     u8 pad0[0x10];
-    U0Vec v;
-    U0Vec cam;
+    ChrVector v;
+    ChrVector cam;
     u8 unused[0x80];
     s32 out[4];
     float d;
@@ -314,7 +314,7 @@ s32 Ch_CullByDistance(Chr *chr)
 
     chr->hideFlags &= 0xD7;
     chr->flags.raw &= ~0x10000000L;
-    v = chr->bottom.value;
+    v = chr->bottom;
     MsCameraGetPosNow(1, &cam.x);
     v.x -= cam.x;
     v.y -= cam.y;
@@ -369,14 +369,14 @@ void Ch_ModelGetMatrix(Chr *chr, s32 i, void *dst)
     if (dst) {
         ChrSlotData *d = chr->ents[i].data;
 
-        sceVu0MulMatrix(dst, chr->rootBone.matrix10, chr->slots[d->boneIndex].u90);
+        sceVu0MulMatrix(dst, chr->rootBone.matrix10, chr->slots[d->boneIndex].baseMatrix);
     }
 }
 
 void *Ch_ModelGetBaseMatrix(Chr *chr, s32 i, void *dst)
 {
     ChrSlotData *d = chr->ents[i].data;
-    u8 *p = chr->slots[d->boneIndex].u90;
+    u8 *p = chr->slots[d->boneIndex].baseMatrix;
 
     if (dst) {
         sceVu0CopyMatrix(dst, p);
@@ -410,15 +410,15 @@ s32 Ch_GetNbModel(Chr *chr)
 {
     ChrHdr *hdr = chr->hdr;
 
-    if (hdr->h04 >= 0x831) {
-        return hdr->h06;
+    if (hdr->version >= 0x831) {
+        return hdr->modelCount;
     }
     return 0;
 }
 
 u16 Ch_GetNbElem(Chr *chr)
 {
-    return chr->hdr->h0A;
+    return chr->hdr->boneCount;
 }
 
 s32 *Ch_PacketGetLocalLightMatrixPtr(void)
@@ -690,7 +690,7 @@ void Ch_CalcHeight(Chr *chr)
     s32 i, j;
     float max_y = 0.0f;
 
-    for (i = 0; i < chr->hdr->h06; i++) {
+    for (i = 0; i < chr->hdr->modelCount; i++) {
         ChrEnt *e = &chr->ents[i];
 
         for (j = 0; j < e->data->vertexCount; j++) {
@@ -836,7 +836,7 @@ float Ch_DrawGetModelAlpha(Chr *chr, s32 i)
     if (i == -1) {
         return chr->tweens[CHR_TWEEN_ALPHA].cur;
     }
-    return chr->ents[i].f14 * chr->tweens[CHR_TWEEN_ALPHA].cur;
+    return chr->ents[i].alpha * chr->tweens[CHR_TWEEN_ALPHA].cur;
 }
 
 extern float g_ChrPacketLocalScreenMatrix[4][4];
@@ -893,7 +893,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
     EE_PROTO(s32 (*)(int), Ch_PacketSetTexture)(Ch_EnableGetTexture());
     if (mode == 2 || mode == 3) {
         EE_PROTO(s32 (*)(int), Ch_PacketSetShadow)(1);
-        EE_PROTO(s32 (*)(int), Ch_PacketSetShadowTexture)(chr->param->b65);
+        EE_PROTO(s32 (*)(int), Ch_PacketSetShadowTexture)(chr->param->shadowTexture);
         EE_PROTO(s32 (*)(int, int, int), Ch_PacketSetShadowColor)(g_ChrShadowColor, g_ChrShadowColorG, g_ChrShadowColorB);
         Ch_PacketSetShadowSemi(g_ChrShadowSemi);
     } else {
@@ -907,13 +907,13 @@ void Ch_DrawSetPacketParams(Chr *chr)
             Ch_PacketSetFSpecular(0);
             Ch_PacketSetSpecular(0);
         } else {
-            Ch_PacketSetSpecSize(chr->param->f58);
-            Ch_PacketSetSpecCoefficient(chr->param->f5C);
+            Ch_PacketSetSpecSize(chr->param->specSize);
+            Ch_PacketSetSpecCoefficient(chr->param->specCoefficient);
             Ch_PacketSetSpecColor(
-                (s32)((float)chr->param->b60 * f),
-                (s32)((float)chr->param->b61 * f),
-                (s32)((float)chr->param->b62 * f),
-                chr->param->b63
+                (s32)((float)chr->param->specR * f),
+                (s32)((float)chr->param->specG * f),
+                (s32)((float)chr->param->specB * f),
+                chr->param->specA
             );
         }
     }
@@ -921,7 +921,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
     camMat = Sg_LightGetNormalMatrixPtr();
     Ch_DrawCalcShade(chr, &shadeX, &shadeY, &shadeZ);
     Ch_EffectSetColor(shadeX, shadeY, shadeZ);
-    Ch_PacketSetName(chr->hdr->w18);
+    Ch_PacketSetName(chr->hdr->materials);
     EE_PROTO(void (*)(void *, u64), Sg_CalcViewClipMatrix)(mat180, ((u64)chr->flags.raw >> 35) & 1);
     sceVu0MulMatrix(mat140, mat180, Ch_SysGetScreenMatrixPtr());
     if (mode == 2 || mode == 3) {
@@ -937,13 +937,13 @@ void Ch_DrawSetPacketParams(Chr *chr)
         sceVu0DropShadowMatrix((float *)mat80, vec1C0, 0.0f, -3.0f, 0.0f, 0);
     }
     alpha = chr->tweens[CHR_TWEEN_ALPHA].cur;
-    for (i = 0; i < chr->hdr->h06; i++) {
+    for (i = 0; i < chr->hdr->modelCount; i++) {
         ChrEnt *ent = &chr->ents[i];
-        if (ent->b18 == 0 && ent->f14 != 0.0f) {
-            Ch_EffectSetAlpha(ent->f14 * alpha);
-            sceVu0MulMatrix(mat0, chr->rootBone.matrix50, chr->slots[*(u16 *)ent->data].u90);
+        if (ent->hidden == 0 && ent->alpha != 0.0f) {
+            Ch_EffectSetAlpha(ent->alpha * alpha);
+            sceVu0MulMatrix(mat0, chr->rootBone.matrix50, chr->slots[*(u16 *)ent->data].baseMatrix);
             sceVu0MulMatrix(&g_ChrPacketLocalLightMatrix, camMat, mat0);
-            sceVu0MulMatrix(g_ChrPacketLocalWorldMatrix, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].u90);
+            sceVu0MulMatrix(g_ChrPacketLocalWorldMatrix, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].baseMatrix);
             sceVu0MulMatrix(g_ChrPacketLocalClipMatrix, mat140, g_ChrPacketLocalWorldMatrix);
             sceVu0MulMatrix(g_ChrPacketLocalScreenMatrix, g_ChrWorldToScreen, g_ChrPacketLocalWorldMatrix);
             if ((u32)(mode - 2) < 2) {
@@ -962,7 +962,7 @@ void Sg_DbCircle(void *a, float b);
 
 void Ch_DrawIcons(Chr *c)
 {
-    U0Vec tmp;
+    ChrVector tmp;
 
     if (g_ChrDrawIcon != 0) {
         Sg_DbColor8(4);
@@ -971,7 +971,7 @@ void Ch_DrawIcons(Chr *c)
         Sg_DbVertex(&c->bottom);
         Sg_DbColor8(6);
         Sg_DbCircle(&c->top, c->collisionRadius);
-        tmp = c->bottom.value;
+        tmp = c->bottom;
         tmp.y = c->groundY;
         Sg_DbCircle(&tmp, c->collisionRadius);
     }
@@ -1222,7 +1222,7 @@ void Ch_DrawMain(void)
             fl |= (1ULL << 36);
             fl |= (1ULL << 38);
             p->flags.raw = fl;
-            b64 = param->b64;
+            b64 = param->useSpecular;
             sum += b64;
         }
     }

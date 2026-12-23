@@ -11,8 +11,8 @@ void TOMenuInit(void)
     g_TOMenuOpenFlag = 0;
     D_00323954 = 0;
     g_TOMenuOpenParam = 0;
-    D_00692C00.n = 0;
-    D_00692C20.n = 0;
+    D_00692C00.count = 0;
+    D_00692C20.count = 0;
     TOMenuClearControlPadBuff();
 }
 
@@ -310,22 +310,22 @@ void TOMenuToggleOpenParamHigh(s32 v)
 
 int TOMenuQueuePushA(int a, int b)
 {
-    if (D_00692C00.n >= 4) {
+    if (D_00692C00.count >= 4) {
         return 0;
     }
-    D_00692C00.h[D_00692C00.n] = b;
-    D_00692C00.w[D_00692C00.n] = a;
-    D_00692C00.n++;
+    D_00692C00.h[D_00692C00.count] = b;
+    D_00692C00.w[D_00692C00.count] = a;
+    D_00692C00.count++;
     return 1;
 }
 
 int TOMenuQueuePushB(int a, int b)
 {
-    if (D_00692C20.n >= 4) {
+    if (D_00692C20.count >= 4) {
         return 0;
     }
-    D_00692C20.h[D_00692C20.n] = b;
-    D_00692C20.w[D_00692C20.n] = a;
-    D_00692C20.n++;
+    D_00692C20.h[D_00692C20.count] = b;
+    D_00692C20.w[D_00692C20.count] = a;
+    D_00692C20.count++;
     return 1;
 }

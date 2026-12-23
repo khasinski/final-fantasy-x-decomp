@@ -14,7 +14,7 @@ void sa_read_flag_init(void) {
     g_MovieCdError = 0;
 }
 
-int CdDiscWait(S58FE54 *s)
+int CdDiscWait(MovieStrWork *s)
 {
     if (s->b5075D != 0) {
         return 0;
@@ -65,7 +65,7 @@ int hd_file_read_no_wait(int unused, char *buf, int size, int i, int fd);
 int sceCdRead(int lbn, int sectors, void *buf, sceCdRMode *mode);
 int sceCdBreak(void);
 
-void CdReadSectors(int lsn, int sectors, sptr buf, sceCdRMode *mode, S58FE54 *s)
+void CdReadSectors(int lsn, int sectors, sptr buf, sceCdRMode *mode, MovieStrWork *s)
 {
     g_MovieCdReqBuf = buf;
     g_MovieCdReqMode = mode;
@@ -118,7 +118,7 @@ void CdReadSectors(int lsn, int sectors, sptr buf, sceCdRMode *mode, S58FE54 *s)
     }
 }
 
-int MovieCdRead(int a, int size, u8 *buf, S58FE54 *s)
+int MovieCdRead(int a, int size, u8 *buf, MovieStrWork *s)
 {
     int n = size / 2048;
     int m;
@@ -150,7 +150,7 @@ int MovieCdGetReadStatus(void) {
     return g_MovieCdError;
 }
 
-int movieOpenCd(S58FE54 *s)
+int movieOpenCd(MovieStrWork *s)
 {
     g_MovieCdSectorRemain = 0;
     g_MovieCdReqLsn = 0;
@@ -167,7 +167,7 @@ int movieOpenCd(S58FE54 *s)
     return 1;
 }
 
-int hdd_StreamRead(int n, u8 *buf, int *out, S58FE54 *s)
+int hdd_StreamRead(int n, u8 *buf, int *out, MovieStrWork *s)
 {
     int sectors;
 
@@ -193,7 +193,7 @@ int hdd_StreamRead(int n, u8 *buf, int *out, S58FE54 *s)
 
 extern sceCdRMode g_MovieCdRetryMode;
 
-int hdd_MovieDiscWait(int a0, S58FE54 *s)
+int hdd_MovieDiscWait(int a0, MovieStrWork *s)
 {
     int st;
     int stopped;
@@ -249,7 +249,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
     }
 }
 
-int hdd_DiskChangedCached(S58FE54 *s)
+int hdd_DiskChangedCached(MovieStrWork *s)
 {
     if (s->b5075D != 0) {
         return g_MovieCdReadPending;
