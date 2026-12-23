@@ -15,17 +15,39 @@ Without --try: compiles the committed file (the matching code) and the one in th
 assembly, and then the trace of the working-tree version. It needs a cc1 with tracing in build/ctrace/cc1
 (docs/COMPILER_TRACE.md). A quick experiment, not a proof of a match: verify the unit afterwards.
 """
-import argparse, difflib, hashlib, os, pathlib, re, shutil, subprocess, sys
+import argparse, difflib, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CC = "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
 FLAGS = "-O2 -G0 -g0 -Iinclude -Ioverlays -DINCLUDE_ASM_USE_MACRO_INC=0"
 
 
+def overlay_unit(path):
+    """The entry of an overlay source in the units.json files, {} for other files."""
+    path = pathlib.Path(path)
+    if path.parts[0] != "overlays":
+        return {}
+    for table in [ROOT / path.parent / "units.json", *sorted((ROOT / "overlays/group11").glob("*/units.json"))]:
+        if table.exists():
+            units = json.loads(table.read_text())
+            for unit in units if isinstance(units, list) else units.get("units", []):
+                if pathlib.Path(unit.get("src", "")).name == path.name:
+                    return unit
+    return {}
+
+
+def compiler(path):
+    """The compiler driver of the file. There is a tracing cc1 only for the usual version, others give assembly without a trace."""
+    own = overlay_unit(path).get("cc", CC)
+    if own != CC:
+        print(f"{path}: built with {own}, no trace", file=sys.stderr)
+    return own if own != CC else f"{CC} -Bbuild/ctrace/"
+
+
 def unit_flags(path):
     """The flags of config/cflags.txt that change the compiler output of a source file (not those for the assembler)."""
     unit = str(path).split("src/", 1)[-1].removesuffix(".c")
-    flags = []
+    flags = [f for f in overlay_unit(path).get("cflags", []) if not f.startswith(("-B", "-Wa,")) and f != "-g"]
     for line in (ROOT / "config/cflags.txt").read_text().splitlines():
         name, _, extra = line.partition(" ")
         if name and (unit == name or name.endswith("/") and unit.startswith(name)):
@@ -77,7 +99,7 @@ def old_headers(rev):
 
 def compile_all(sources, src, old):
     """Compile (path, output) pairs, variants of src, at most three at a time. The first one uses the headers in the options `old`."""
-    jobs = "\n".join(f"EE_TRACE=build/ctrace/{o}.txt {CC} -S -Bbuild/ctrace/ {'' if i else old}{FLAGS} {unit_flags(src)} -I{src.parent} {f} -o build/ctrace/{o}.s 2>build/ctrace/{o}.err"
+    jobs = "\n".join(f"EE_TRACE=build/ctrace/{o}.txt {compiler(src)} -S {'' if i else old}{FLAGS} {unit_flags(src)} -I{src.parent} {f} -o build/ctrace/{o}.s 2>build/ctrace/{o}.err"
                      for i, (f, o) in enumerate(sources))
     subprocess.run(["docker", "run", "-i", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c",
                     "xargs -P3 -d '\\n' -n1 sh -c"], input=jobs, capture_output=True, text=True)
@@ -107,7 +129,8 @@ def try_variants(a, src, old, work):
                 rows.append((9999, title, "does not compile: " + next((e for e in err if "warning" not in e), "?")))
                 continue
             d = [l for l in difflib.unified_diff(asm[0], got, lineterm="", n=0) if not re.match(r"---|\+\+\+|@@", l)]
-            rows.append((len(d), title, " ; ".join(d[:8]) if d else "MATCH"))
+            n = sum(max(b - a, d_ - c) for op, a, b, c, d_ in difflib.SequenceMatcher(None, asm[0], got, False).get_opcodes() if op != "equal")
+            rows.append((n, title, " ; ".join(d[:8]) if d else "MATCH"))
         for n, title, note in sorted(rows, key=lambda r: r[0]):
             print(f"{n:5} {title}: {note}")
     finally:
@@ -145,7 +168,7 @@ def main():
         (ROOT / ref).write_text(old)
         if new != src:
             (ROOT / new).write_text((ROOT / src).read_text())
-        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {h}{FLAGS} {unit_flags(src)} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
+        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {compiler(src)} -S {h}{FLAGS} {unit_flags(src)} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
                         for n, f, h in zip(names, (ref, new), (old_headers(a.rev), "")))
         r = subprocess.run(["docker", "run", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c", cmd],
                            capture_output=True, text=True)
