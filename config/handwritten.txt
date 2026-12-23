@@ -15,6 +15,8 @@ SaMovAddMotionPrediction mmi,sdk
 SaMovPackDecodedToU8 mmi
 SaMovFillBlackMacroblock convention handwritten clear loops (t-regs only, nop padding inside loop bodies)
 func_00170E14 mmi sq clear loop with nop padding
+SaExpandFieldsOneSource convention handwritten copy loop (t-regs only, dmove and li written as daddu/daddiu from $0, starts on a 4-byte boundary)
+SaExpandFieldsTwoSources convention handwritten copy loop (t-regs only, dmove and li written as daddu/daddiu from $0, starts on a 4-byte boundary)
 task_init_asm mmi sq clear loop with nop padding, t-regs only
 task_create_asm mmi
 func_00171090 mmi
