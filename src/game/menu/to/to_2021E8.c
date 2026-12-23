@@ -15,17 +15,10 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win);
 
 void *TOGetFFXToAlbhedTblAdrs(void)
 {
-    return &g_TOFFXToAlbhedTable;
+    return g_TOFFXToAlbhedTable;
 }
 
-typedef struct AlbhedTbl {
-    u8 f0;
-    u8 f1;
-    u8 f2;
-    u8 f3;
-} AlbhedTbl;
 
-extern AlbhedTbl _albhed_g_TOFFXToAlbhedTable[] __asm__("g_TOFFXToAlbhedTable");
 
 s32 TOConvAlbhedWord(u8 *src, u8 *dst)
 {
@@ -37,11 +30,11 @@ s32 TOConvAlbhedWord(u8 *src, u8 *dst)
             dst[1] = 0;
             return 0;
         } else if (*src >= 0x5F && *src < 0xAF) {
-            if ((g_TOAlbhedFlg >> _albhed_g_TOFFXToAlbhedTable[*src - 0x5F].f2) & 1) {
+            if ((g_TOAlbhedFlg >> g_TOFFXToAlbhedTable[*src - 0x5F].f2) & 1) {
                 *dst++ = *src;
                 ret = 2;
             } else {
-                *dst++ = _albhed_g_TOFFXToAlbhedTable[*src - 0x5F].f1;
+                *dst++ = g_TOFFXToAlbhedTable[*src - 0x5F].f1;
                 ret = 1;
             }
             *dst = 0;
@@ -56,11 +49,11 @@ s32 TOConvAlbhedWord(u8 *src, u8 *dst)
         }
     } else {
         if ((*src >= 0x50 && *src < 0x6A) || (*src >= 0x70 && *src < 0x8A)) {
-            if ((g_TOAlbhedFlg >> _albhed_g_TOFFXToAlbhedTable[*src - 0x50].f2) & 1) {
+            if ((g_TOAlbhedFlg >> g_TOFFXToAlbhedTable[*src - 0x50].f2) & 1) {
                 *dst++ = *src;
                 ret = 2;
             } else {
-                *dst++ = _albhed_g_TOFFXToAlbhedTable[*src - 0x50].f1;
+                *dst++ = g_TOFFXToAlbhedTable[*src - 0x50].f1;
                 ret = 1;
             }
             *dst = 0;

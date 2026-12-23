@@ -195,7 +195,6 @@ void TOBtlCtrlInfoWinMes(void)
     g_TOBtlInfoWinMesCount = n;
 }
 
-extern R4Fx _to_limit_timer __asm__("g_TOBtlLimitTimer");
 
 void TOBtlDrawInfoWinMes(int id)
 {
@@ -602,15 +601,13 @@ void _TOBtlDrawLibraRight(s32 a, s32 b)
 
 void TOBtlInitLimitTimer(void)
 {
-    R4Fx *fx = &_to_limit_timer;
-
-    fx->w8 = 0;
-    fx->wC = 0;
-    fx->f10 = 0;
-    fx->f14 = 0;
-    fx->f18 = 0;
-    TOSeqGetPoint(2, g_TOBtlLimitTimerSeqDum201, &fx->x4, &fx->x6);
-    fx->on = 0;
+    g_TOBtlLimitTimer.unk08 = 0;
+    g_TOBtlLimitTimer.elapsedFrames = 0;
+    g_TOBtlLimitTimer.duration = 0;
+    g_TOBtlLimitTimer.remaining = 0;
+    g_TOBtlLimitTimer.displayed = 0;
+    TOSeqGetPoint(2, g_TOBtlLimitTimerSeqDum201, &g_TOBtlLimitTimer.x, &g_TOBtlLimitTimer.y);
+    g_TOBtlLimitTimer.state = 0;
     if (SndIsSepPlay(0x8000004E) != 0) {
         SndSepStop(0x8000004E);
     }
