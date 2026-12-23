@@ -2073,3 +2073,22 @@ overlays/group11/09622/ovl_09622_01b0d1c8.c	func_01B0D1C8	EgoChrOvr_visit	EgoChr
 overlays/group11/09629/ovl_09629_01b04a80.c	ovl_09629_01b04a80	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09629]): renders character overlay node
 overlays/group11/09693/ovl_09693_d200.c	func_01B0D200	EgoChrOvr_visit	EgoChrOvr::visit (docs/ego-methods.tsv [09693]): renders character overlay node
 overlays/group11/09693/ovl_09693_d7f8.c	func_01B0D7F8	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv [09693]): advances particle path state
+overlays/group11/09404/ovl_09404_0738.c	func_01B00738	mortar_seq_init_wait_cue	Initializes Mortar projectile pointer D_01B01370 = 0 and flight frames D_01B01374 = 60, waits cue idle
+overlays/group11/09404/ovl_09404_0738.c	func_01B00788	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09404/ovl_09404_0738.c	func_01B007D0	mortar_seq_windup_motion_184_wait	Sets caster motion 184 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09404/ovl_09404_0738.c	func_01B00840	mortar_seq_aim_motion_185	Sets caster motion 185 and transitions to charge step
+overlays/group11/09404/ovl_09404_0738.c	func_01B00880	mortar_seq_darken_and_charge	Darkens screen, plays SE 0, spawns cannon charge particle 3, and waits 36 frames
+overlays/group11/09404/ovl_09404_0738.c	func_01B008F0	mortar_seq_fire_motion_delay24	Sets caster fire motion 186 and waits 24 frames
+overlays/group11/09404/ovl_09404_0738.c	func_01B00938	mortar_seq_launch_shell_wait_motion	Flashes screen white, spawns muzzle flash and ballistic shell projectile task, waits caster motion
+overlays/group11/09404/ovl_09404_0738.c	func_01B009F8	mortar_seq_recoil_motion_delay30	Sets caster recoil motion 187 and waits 30 frames for shell impact
+overlays/group11/09404/ovl_09404_0738.c	func_01B00A40	mortar_seq_impact_flash_damage	Flashes screen white, plays SE 1, applies rcefSetDamage(-5, 0), spawns ground blast particle 0, waits color fade
+overlays/group11/09404/ovl_09404_0738.c	func_01B00AD0	mortar_seq_restore_color_delay20	Fades screen tint back to clear over 15 frames and waits 20 frames
+overlays/group11/09404/ovl_09404_0738.c	func_01B00B38	mortar_seq_end_motion_188_wait	Sets caster recovery motion 188 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09404/ovl_09404_0738.c	func_01B00BA8	rcef_seq_reset_caster_wait_only	Calls rcefResetCasterMotion() and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09404/ovl_09404_0738.c	func_01B00BE8	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09404/ovl_09404_0738.c	func_01B00BF8	mortar_charge_par_task	Attaches charge particle 3 to caster opt 6 at z=-20.0f, rotX=-15, scale 0.25f
+overlays/group11/09404/ovl_09404_0738.c	func_01B00CB0	mortar_muzzle_par_task	Attaches muzzle particle 1 to caster opt 6 at z=-13.0f, rotX=-15, scale 0.15f
+overlays/group11/09404/ovl_09404_0d68.c	func_01B00D68	mortar_shell_arc_par_task	Launches ballistic Mortar shell from caster opt 6 toward average target position over 60 frames with gravity 0.1f
+overlays/group11/09404/ovl_09404_1048.c	func_01B01048	mortar_smoke_trail_emitter_task	Spawns a mortar smoke puff anime task each frame while shell flight counter D_01B01374 >= 0
+overlays/group11/09404/ovl_09404_1048.c	func_01B01080	mortar_smoke_puff_anime_task	Spawns translucent white smoke puff anime 0 at current Mortar shell position D_01B01370->pos
+overlays/group11/09404/ovl_09404_1048.c	func_01B011B0	mortar_ground_blast_par_task	Kicks scale-0.5f ground explosion particle 0 at (0,-0.1f,0) and waits for particle end

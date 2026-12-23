@@ -6,11 +6,11 @@ void rcefGetChrPosOpt(int chr_id, int idx, float *out);
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
-void func_01B01048(W3Task *t);
-void func_01B00BE8(W3Task *t);
+void mortar_smoke_trail_emitter_task(W3Task *t);
+void rcef_seq_task_finish(W3Task *t);
 
 /* Launch the effect from caster joint 6 toward the average target position. */
-void func_01B00D68(W3Task *t)
+void mortar_shell_arc_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float p[4];
@@ -61,7 +61,7 @@ void func_01B00D68(W3Task *t)
     a[1] -= thirty * h;
     g[2] = 0;
     g[3] = 0;
-    rcefMainCreateTask(&D_00313CB0, func_01B01048);
+    rcefMainCreateTask(&D_00313CB0, mortar_smoke_trail_emitter_task);
     o->pos[0] = p[0];
     o->pos[1] = p[1];
     o->pos[2] = p[2];
@@ -79,7 +79,7 @@ void func_01B00D68(W3Task *t)
     o->scale[1] = 0.26f;
     o->scale[2] = 0.26f;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
-    rcefTaskSetSeq(t, func_01B00BE8);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     {
         /* DEBT(REG): Keep held in $23 for the value clear. */
         register int held __asm__("$23") = clear;
