@@ -1,18 +1,14 @@
 #include "p6_pair.h"
+#include "ego_init.h"
 #include "externs.h"
 
-extern void power_wave_parented_caster_task(EgoPairTask9693 *);
+extern void power_wave_parented_caster_task(EgoTaskCall *);
 
 int power_wave_parented_caster_start(EgoPair9693 *w, EgoPairActor *actor, int side, EgoVec *origin, EgoStdMat *parent)
 {
-    void *m[3];
-    m[0] = w;
-    m[1] = (void *)power_wave_parented_caster_task;
-    m[2] = w;
-    EgoTask_init(m);
-    m[0] = D_01B00960;
-    m[1] = w;
-    EgoTaskTag_push_back(m);
+    ego_task_init((EgoTask *)w, power_wave_parented_caster_task, w);
+    ego_task_push_back(&D_01B00960, (EgoTask *)w);
+
     w->parent = parent;
     w->common.secondOrigin = origin;
     w->common.side = side;

@@ -4,19 +4,10 @@
 #include "externs.h"
 
 extern void ego_death_cluster_task(EgoTaskCall *);
-extern void EgoStdMat_visit(void *);
 extern void ego_death_subpart_start(DeathSubpart *, EgoChr *, EgoStdMat *);
 
 extern EgoVec D_01B00770;       /* unit scale */
 extern u8 D_01B009F4;           /* visit mark of this frame */
-
-static __inline__ void ego_std_mat_visit(EgoStdMat *mat, u8 mark)
-{
-    EgoIter m;
-    m.cur = &mat->node;
-    m.mark = mark;
-    EgoStdMat_visit(&m);
-}
 
 void ego_death_cluster_start(DeathCluster *cluster, EgoChr *character) {
     EgoFloat4 sum;

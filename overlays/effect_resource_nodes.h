@@ -1,13 +1,16 @@
 #ifndef FFX_EFFECT_RESOURCE_NODES_H
 #define FFX_EFFECT_RESOURCE_NODES_H
 
+#include "p6_overlay.h"
 #include "transform_node_init.h"
 
 struct Oef2Hdr;
 
 typedef struct LinkedEffectNode {
-    u8 pad00[0x40];
-    void *source;
+    EgoVec node;
+    float f30, f34, f38;
+    u8 pad3C[4];
+    void *source;               /* 0x40 */
     struct LinkedEffectNode *link;
     u8 pad48[8];
 } LinkedEffectNode;

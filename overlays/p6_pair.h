@@ -1,15 +1,11 @@
 #ifndef FFX_P6_PAIR_H
 #define FFX_P6_PAIR_H
 
+#include "effect_character.h"
 #include "p6_overlay.h"
 
 /* Animations 178 through 180 trigger two effects for each side. */
-typedef struct {
-    u8 pad00[0x54];
-    s32 animation;
-    s32 word58;
-    u8 pad5C[0x44];
-} EgoPairActor;
+typedef EgoChr EgoPairActor;
 
 typedef struct {
     s32 first, second;
@@ -30,7 +26,7 @@ typedef struct {
 typedef struct {
     EgoPairState common;
     EgoStdMat first, second;
-    u8 firstEffect[0x100], secondEffect[0x100];
+    EgoNdPart firstEffect, secondEffect;
 } EgoPair9622;
 
 typedef struct {
@@ -39,18 +35,8 @@ typedef struct {
     EgoStdMat first, second;
     EgoStdMat *parent;
     u8 pad404[12];
-    u8 firstEffect[0x100], secondEffect[0x100];
+    EgoNdPart firstEffect, secondEffect;
 } EgoPair9693;
-
-typedef struct {
-    void *task;
-    EgoPair9622 *work;
-} EgoPairTask9622;
-
-typedef struct {
-    void *task;
-    EgoPair9693 *work;
-} EgoPairTask9693;
 
 typedef struct {
     u8 pad00[0x18];
@@ -62,13 +48,8 @@ typedef struct {
     u8 pad58[8];
     EgoVec scale;
     EgoStdMat transform;
-    u8 effect[0x100];
+    EgoNdPart effect;
 } EgoDecayEffect;
-
-typedef struct {
-    void *task;
-    EgoDecayEffect *work;
-} EgoDecayTask;
 
 typedef struct {
     u8 col[8];
@@ -84,7 +65,8 @@ typedef struct {
 } PairOrigin;
 
 typedef struct {
-    u8 pad00[0x34];
+    EgoNode node;
+    u8 pad1C[0x18];
     u8 flags34;
     u8 pad35[0x1F];
     u8 flags54;

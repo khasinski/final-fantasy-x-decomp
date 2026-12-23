@@ -1,414 +1,131 @@
-#include "common.h"
 #include "vu0.h"
-
+#include "total_annihilation.h"
 #include "ovl_resident.h"
-#include "externs.h"
 #include "vu0_overlay.h"
-typedef struct {
-    u8 pad00[0x2C];
-    float f2C;
-} ObjBA30Ref;
-
-typedef struct {
-    u8 pad00[0x18];
-    u32 state;
-    int timer;
-    int f20;
-    float f24;
-    float f28;
-    int f2C;
-    int f30;
-    u8 pad34[0xC];
-    float f40[4];
-    u8 f50[0x20];
-    float f70[4];
-    u8 f80[0x2C];
-    float fAC;
-    u8 padB0[0x20];
-    float fD0[4];
-    u8 fE0[0x24];
-    float f104;
-    u8 pad108[0x8];
-    u8 f110[0x20];
-    int f130;
-    u8 pad134[0xC];
-    u8 f140[0x20];
-    int f160;
-    int f164;
-    u8 pad168[0x8];
-    u8 f170[0xA0];
-    float f210[4][4];
-    u8 pad250[0x64];
-    ObjBA30Ref *f2B4;
-    u8 pad2B8[0x8];
-    u8 f2C0[0x150];
-    float f410;
-    u8 pad414[0xC];
-    u8 f420[0xE8];
-    int f508;
-    u8 pad50C[0x14];
-    u8 f520[0x30];
-    u8 f550[0x18];
-    int f568;
-} ObjBA30;
-
-typedef struct {
-    void *p00;
-    ObjBA30 *obj;
-} MsgBA30;
-
-typedef struct {
-    int src;
-    float scale;
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
-    int f18;
-} RingMsgBA30;
-
-typedef struct {
-    void *drawable;
-    void *model;
-    void *transform;
-    void *anim;
-    void *table;
-    int count;
-} ModelMsgBA30;
-
-typedef union {
-    void *p;
-    float f;
-    int i;
-} SlotBA30;
 
 extern float sceVu0InnerProduct(void *a, void *b);
 extern void sceVu0InterVector(void *dst, void *a, void *b, float t);
 
-extern void total_annihilation_orb_trail_start(void *trail, void *source);
-extern void func_01B20B60(void *);
-extern void func_01B209E8(void *);
-extern void func_01B26DB8(void *);
-extern void func_01B26CC0(void *);
-extern void func_01B27F20(void *);
-extern void func_01B27E78(void *);
-extern void func_01B2BC98(void *);
-extern void func_01B28DB8(void *);
-extern void func_01B28D10(void *);
-extern void func_01B26338(void *);
-extern void func_01B26240(void *);
-extern void func_01B20900(void *);
-extern void func_01B20738(void *);
-extern void EgoListItm_unlink(void *);
-extern void func_01B2CCC8(void *);
-
-
-static inline float vec_length(float *v)
+static inline float vec_length(EgoFloat4 *v)
 {
     float len;
 
-    OVL_LENGTH_XYZ_V0(len, v);
+    OVL_LENGTH_XYZ_V0(len, &v->x);
     return len;
 }
 
-static inline void ba30_01b20b60(void *p)
+void total_annihilation_missile_task(EgoTaskCall *call)
 {
-    void *m[1];
-    m[0] = p;
-    func_01B20B60(m);
-}
+    Missile *missile = call->context;
+    EgoFloat4 toTarget;
+    EgoFloat4 direction;
+    float length;
 
-static inline void ba30_01b209e8(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B209E8(m);
-}
-
-static inline void ba30_01b26db8(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B26DB8(m);
-}
-
-static inline void ba30_01b26cc0(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B26CC0(m);
-}
-
-static inline void ba30_01b27f20(void *p)
-{
-    /* DEBT(ORDER): the slot store follows the barrier so the fD0 clears come first and
-       the store lands in the jal delay slot. */
-    void *slot;
-    void **arg = &slot;
-
-    __asm__("" : : : "memory");
-    slot = p;
-    func_01B27F20(arg);
-}
-
-static inline void ba30_01b27e78(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B27E78(m);
-}
-
-static inline void ba30_01b28db8(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B28DB8(m);
-}
-
-static inline void ba30_01b28d10(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B28D10(m);
-}
-
-static inline void ba30_01b27968(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B27968(m);
-}
-
-static inline void ba30_01b278c0(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B278C0(m);
-}
-
-static inline void ba30_01b26338(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B26338(m);
-}
-
-static inline void ba30_01b26240(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B26240(m);
-}
-
-static inline void ba30_01b20900(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B20900(m);
-}
-
-static inline void ba30_01b20738(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B20738(m);
-}
-
-static inline void ba30_01b2ccf0(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    EgoListItm_unlink(m);
-}
-
-static inline void ba30_01b2ccc8(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B2CCC8(m);
-}
-
-static inline void ba30_follow(int target, float *pos)
-{
-    struct {
-        int target;
-        float *pos;
-    } m;
-
-    m.target = target;
-    m.pos = pos;
-    func_01B224C0(&m);
-}
-
-static inline void ba30_start_model(void *drawable_in, void *transform_in)
-{
-    ModelMsgBA30 m;
-    /* DEBT(REG): every message operand is pinned to the register the original uses
-       (link v0, drawable v1, model a1, table a2, transform a3, count t0, anim t1). */
-    void *drawable = drawable_in;
-    register void *model __asm__("$5") = D_01B00B28;
-    register void *anim __asm__("$9") = D_01B2E0D4;
-    register ModelMsgBA30 *link __asm__("$2") = &m;
-    register void *transform __asm__("$7") = transform_in;
-    register void *table __asm__("$6") = D_01B2E0A8;
-    register int count __asm__("$8") = 5;
-
-    m.drawable = drawable;
-    link->model = model;
-    m.transform = transform;
-    m.anim = anim;
-    {
-        /* The argument copy is taken before the last two stores, so move a0,v0 precedes them. */
-        ModelMsgBA30 *arg = link;
-
-        link->table = table;
-        link->count = count;
-        func_01B2BC98(arg);
-    }
-}
-
-static inline void ba30_spawn_ring(int src, float scale)
-{
-    RingMsgBA30 m;
-    RingMsgBA30 *link = &m;
-
-    m.scale = scale;
-    m.f08 = scale * 3.0f;
-    m.f10 = scale * 7.0f;
-    m.f0C = scale * 3.0f;
-    m.src = src;
-    link->f14 = 20.0f;
-    m.f18 = 0;
-    EgoShake_start(link);
-}
-
-void total_annihilation_missile_task(MsgBA30 *a0)
-{
-    ObjBA30 *s4 = a0->obj;
-    float vec[4];
-    float dir[4];
-    float len;
-    /* DEBT(ORDER): 0.99 is held in a variable set before the loop; it reproduces the
-       original scheduling of the BC98 message setup. */
-    float jitter_base;
-
-    jitter_base = 0.99f;
-    /* DEBT(FAKE): an empty clobber of $7 and $8 gives the pinned transform and count registers a second
-       set, so the first scheduling pass no longer treats their model-message loads as births and
-       hoists them; li t0,5 then follows the table address as in retail. */
-    __asm__("" : : : "$7", "$8");
 loop:
-    switch (s4->state) {
+    switch (missile->state) {
     case 0:
-        s4->state++;
+        missile->state++;
+        /* fallthrough */
     case 1:
-        if (s4->f130 <= 0x4000) {
-            s4->state = 0x10;
+        if (missile->rotation.v.x <= 0x4000) {
+            missile->state = 0x10;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
+
     case 0x10:
-        s4->f160 = 0;
-        s4->f164 = s4->f20 << 13;
-        s4->f104 = -0.25f;
-        s4->f24 = frnd() - 0.5f;
-        s4->state++;
+        missile->spin.v.x = 0;
+        missile->spin.v.y = missile->side << 13;
+        missile->acceleration.v.y = -0.25f;
+        missile->speed = frnd() - 0.5f;
+        missile->state++;
+        /* fallthrough */
     case 0x11:
-        if (-s4->f24 <= s4->fD0[1]) {
+        if (-missile->speed <= missile->velocity.v.y) {
             break;
         }
-        s4->state = 0x20;
+        missile->state = 0x20;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 0x20:
-        ba30_follow(s4->f2C, s4->f40);
-        vec[0] = 0.0f;
-        vec[1] = -12.0f / s4->f2B4->f2C;
-        vec[2] = 0.0f;
-        vec[3] = 0.0f;
-        sceVu0ApplyMatrix(vec, s4->f210, vec);
-        s4->fD0[0] += vec[0];
-        s4->fD0[2] += vec[2];
-        s4->f24 = vec_length(s4->fD0);
-        s4->f28 = 1.0f;
-        total_annihilation_orb_trail_start(s4->f550, s4->f170);
-        s4->state++;
-        break;
-    case 0x21:
-        {
-            s4->f24 += 0.7f;
-            sceVu0SubVector(vec, s4->f40, s4->f70);
-            len = vec_length(vec);
-            sceVu0Normalize(vec, vec);
-            sceVu0Normalize(dir, s4->fD0);
-            if (sceVu0InnerProduct(vec, dir) < 0.0f || len <= 15.0f) {
-                s4->state = 0x50;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            {
-                float t = s4->f28;
-                s4->f28 = t * 0.75f;
-                s4->f410 = 1.0f - t;
-            }
-            sceVu0InterVector(vec, dir, vec, 0.75f);
-            sceVu0Normalize(vec, vec);
-            sceVu0ScaleVector(vec, vec, s4->f24);
-            s4->fD0[0] = vec[0];
-            s4->fD0[1] = vec[1];
-            s4->fD0[2] = vec[2];
-        }
-        break;
-    case 0x50:
-        {
-            u8 *p0 = s4->f520;
-            u8 *p1 = s4->fE0;
-            u8 *p2 = s4->f140;
 
-            ba30_01b20b60(p0);
-            ba30_01b209e8(p0);
-            ba30_01b26db8(p1);
-            ba30_01b26cc0(p1);
-            s4->fD0[0] = s4->fD0[1] = s4->fD0[2] = s4->fD0[3] = 0.0f;
-            ba30_01b27f20(p2);
-            ba30_01b27e78(p2);
+    case 0x20:
+        ego_chr_get_optpos17(missile->target, &missile->targetPos);
+        toTarget.x = 0.0f;
+        toTarget.y = -12.0f / missile->mat.n2->v.w;
+        toTarget.z = 0.0f;
+        toTarget.w = 0.0f;
+        sceVu0ApplyMatrix(&toTarget, missile->mat.mA0, &toTarget);
+        missile->velocity.v.x += toTarget.x;
+        missile->velocity.v.z += toTarget.z;
+        missile->speed = vec_length(&missile->velocity.v);
+        missile->turn = 1.0f;
+        total_annihilation_orb_trail_start(&missile->trail, &missile->mat);
+        missile->state++;
+        break;
+
+    case 0x21:
+        missile->speed += 0.7f;
+        sceVu0SubVector(&toTarget, &missile->targetPos, &missile->position.v);
+        length = vec_length(&toTarget);
+        sceVu0Normalize(&toTarget, &toTarget);
+        sceVu0Normalize(&direction, &missile->velocity.v);
+        if (sceVu0InnerProduct(&toTarget, &direction) < 0.0f || length <= 15.0f) {
+            missile->state = 0x50;
+            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        s4->fAC *= ((frnd() - jitter_base) * 0.8f + 0.4f) * 1000.0f;
-        ba30_start_model(s4->f420, s4->f170);
-        len = s4->fAC;
-        ba30_spawn_ring(s4->f30, len);
-        s4->state++;
-        s4->timer = 20;
+        {
+            float turn = missile->turn;
+
+            missile->turn = turn * 0.75f;
+            missile->movMat.roll = 1.0f - turn;
+        }
+        sceVu0InterVector(&toTarget, &direction, &toTarget, 0.75f);
+        sceVu0Normalize(&toTarget, &toTarget);
+        sceVu0ScaleVector(&toTarget, &toTarget, missile->speed);
+        missile->velocity.v.x = toTarget.x;
+        missile->velocity.v.y = toTarget.y;
+        missile->velocity.v.z = toTarget.z;
+        break;
+
+    case 0x50:
+        ego_omd_detach(&missile->mesh);
+        ego_omd_free(&missile->mesh);
+        ego_add_vec_detach(&missile->acceleration);
+        ego_add_vec_free(&missile->acceleration);
+        missile->velocity.v.x = missile->velocity.v.y = missile->velocity.v.z = missile->velocity.v.w = 0.0f;
+        ego_add_ivec_detach(&missile->spin);
+        ego_add_ivec_free(&missile->spin);
+        missile->scale.v.w *= ((frnd() - 0.99f) * 0.8f + 0.4f) * 1000.0f;
+        ego_part_init(&missile->part, &D_01B00B28, &missile->mat, D_01B2E0D4, &D_01B2E0A8, 5);
+        length = missile->scale.v.w;
+        ego_shake_start(missile->shake, length, length * 3.0f, length * 3.0f, length * 7.0f, 20.0f, 0);
+        missile->state++;
+        missile->timer = 20;
         break;
     case 0x51:
-        if (s4->timer <= 0) {
-            s4->f568 = 0x1000;
-            s4->state = 0x1000;
+        if (missile->timer <= 0) {
+            missile->trail.state = 0x1000;
+            missile->state = 0x1000;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
-    case 0x1000:
-        if ((s4->f508 & 4) && (s4->f568 & 0x2000)) {
-            u8 *p0 = s4->f170;
-            u8 *p1 = s4->f110;
-            u8 *p2 = s4->f80;
-            u8 *p3 = s4->f2C0;
-            u8 *p4 = s4->f50;
 
-            ba30_01b28db8(p0);
-            ba30_01b28d10(p0);
-            ba30_01b27968(p1);
-            ba30_01b278c0(p1);
-            ba30_01b26338(p2);
-            ba30_01b26240(p2);
-            ba30_01b20900(p3);
-            ba30_01b20738(p3);
-            ba30_01b26338(p4);
-            ba30_01b26240(p4);
-            ba30_01b2ccf0(a0->p00);
-            ba30_01b2ccc8(a0->p00);
-            s4->state = 0x2000;
+    case 0x1000:
+        if ((missile->part.flags & 4) && (missile->trail.state & 0x2000)) {
+            ego_std_mat_detach(&missile->mat);
+            ego_std_mat_free(&missile->mat);
+            ego_ivec_detach(&missile->rotation);
+            ego_ivec_free(&missile->rotation);
+            ego_vec_detach(&missile->scale);
+            ego_vec_free(&missile->scale);
+            ego_mov_mat_detach(&missile->movMat);
+            ego_mov_mat_free(&missile->movMat);
+            ego_vec_detach(&missile->position);
+            ego_vec_free(&missile->position);
+            ego_task_unlink(call->task);
+            ego_task_free(call->task);
+            missile->state = 0x2000;
         }
         break;
     }
-
-    s4->timer--;
+    missile->timer--;
 }

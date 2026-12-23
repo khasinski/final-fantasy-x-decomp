@@ -3,7 +3,9 @@
 
 #include "ego.h"
 
+#ifndef FFX_TYPES_CHR_H
 typedef struct Chr Chr;
+#endif
 
 typedef struct P5Vec {
     float x, y, z, w;

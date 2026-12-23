@@ -12,14 +12,16 @@ typedef struct {
     int timer, count, side;
     EgoPairActor *actor, *lead;
     u8 pad34[12];
-    u8 origin[0x80];
+    EgoVec origin;
+    u8 padA0[0x50];
     EgoVec scale;
     u8 padF0[0x60];
     EgoIVec rotation;
-    u8 attachment[0x40];
+    EgoVec attachment;
+    u8 pad1B0[0x10];
     EgoStdMat transform;
     u8 pad310[0x150];
-    u8 effect[0x100];
+    EgoNdPart effect;
     u8 pad560[0x100];
     PairEmitter emitter;
     u8 pad6C0[0x60];
@@ -27,13 +29,8 @@ typedef struct {
     u8 buffer[0x3CE0];
 } SideEffect;
 
-typedef struct {
-    void *task;
-    SideEffect *work;
-} SideTask;
-
 extern PairPalette D_01B004F0[];
-void power_wave_side_beam_task(SideTask *);
+void power_wave_side_beam_task(EgoTaskCall *);
 void power_wave_side_beam_start(SideEffect *, EgoPairActor *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
 void power_wave_chr_glow_start(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 

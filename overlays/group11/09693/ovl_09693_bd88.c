@@ -1,71 +1,55 @@
 #include "p6_fade_model.h"
 
-extern void func_01B0E858(void *);
-extern void EgoChrOvr_mark_done(void *);
-extern void EgoListItm_unlink(void *);
-
-void power_wave_chr_glow_task(EgoFadeTask *s1) {
-    EgoFadeScale m;
-    void *m0[1];
-    void *m1[1];
-    EgoFadeModel *s0 = s1->work;
+void power_wave_chr_glow_task(EgoTaskCall *call)
+{
+    EgoFadeModel *w = call->context;
 
 loop:
-    switch (s0->state) {
+    switch (w->state) {
     case 0:
-        s0->speed0 = -0x9C40;
-        s0->speed1 = 0x13880;
-        s0->accel0 = 0;
-        s0->accel1 = 0;
-        m.target = s0->target;
-        m.x = 3.0f;
-        m.y = 3.0f;
-        m.z = 3.0f;
-        m.frames = 0x3C;
-        func_01B0E858(&m);
-        s0->state += 1;
+        w->speed0 = -40000;
+        w->speed1 = 80000;
+        w->accel0 = 0;
+        w->accel1 = 0;
+        ego_chr_set_shade_color(w->target, 3.0f, 3.0f, 3.0f, 60);
+        w->state++;
+        /* fallthrough */
     case 1:
-        s0->draw.alpha += 4;
-        if (s0->draw.alpha == 0x40) {
-            s0->timer = 0x28;
-            s0->state += 1;
+        w->draw.alpha += 4;
+        if (w->draw.alpha == 64) {
+            w->timer = 40;
+            w->state++;
         }
         break;
     case 2:
-        if (s0->timer <= 0) {
-            m.target = s0->target;
-            m.x = 1.0f;
-            m.y = 1.0f;
-            m.z = 1.0f;
-            m.frames = 0x28;
-            func_01B0E858(&m);
-            s0->state += 1;
+        if (w->timer <= 0) {
+            ego_chr_set_shade_color(w->target, 1.0f, 1.0f, 1.0f, 40);
+            w->state++;
         }
         break;
     case 3:
-        s0->draw.alpha -= 4;
-        if (s0->draw.alpha == 0) {
-            s0->state = 10;
+        w->draw.alpha -= 4;
+        if (w->draw.alpha == 0) {
+            w->state = 10;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
     case 10:
-        m0[0] = &s0->draw;
-        EgoChrOvr_mark_done(m0);
-        s0->timer = 2;
-        s0->state += 1;
+        ego_chr_ovr_mark_done(&w->draw);
+        w->timer = 2;
+        w->state++;
+        /* fallthrough */
     case 11:
-        if (s0->timer <= 0) {
-            m1[0] = s1->task;
-            EgoListItm_unlink(m1);
-            s0->state = 20000;
+        if (w->timer <= 0) {
+            ego_task_unlink(call->task);
+            w->state = 20000;
         }
         break;
     }
 
-    s0->draw.offset0 += s0->speed0;
-    s0->draw.offset1 += s0->speed1;
-    s0->speed0 += s0->accel0;
-    s0->speed1 += s0->accel1;
-    s0->timer -= 1;
+    w->draw.offset0 += w->speed0;
+    w->draw.offset1 += w->speed1;
+    w->speed0 += w->accel0;
+    w->speed1 += w->accel1;
+    w->timer--;
 }
