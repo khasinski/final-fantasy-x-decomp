@@ -276,10 +276,11 @@ void TODrawMenuResetOnZero(int a)
     }
 }
 
-void TOMenuAtelStart(void)
+int TOMenuAtelStart(void)
 {
     AtelCommonSetUp(6, (u8 *)0x1D34B00, (ScrBlobQ *)0x1D36B00, (AtelTextEntry *)0x1D3EB00, 0, 0);
     g_TOMenuAtelActiveFlag = 1;
+    NO_RESULT;
 }
 
 void TOMenuAtelFree(void)

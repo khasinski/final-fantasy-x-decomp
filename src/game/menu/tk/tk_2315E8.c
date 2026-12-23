@@ -111,7 +111,7 @@ static inline int MenuKaizou_SelectItem(void)
     u8 *mes;
 
     slot += g_MenuKaizouItemWindow->selection;
-    EE_PROTO(int (*)(int, int, int), TkMn2SetMacroParam)(1, 0x35, slot->id);
+    TkMn2SetMacroParam(1, 0x35, slot->id);
     switch (slot->b2) {
     case 0xB:
         PLAY_SE(0x80000001);
@@ -554,7 +554,7 @@ void DrawGearCustomizationMenu(Task *t)
         cost = 100;
     }
     if (item >= 0) {
-        EE_PROTO(int (*)(int, int, int, int, int), TkMn2ItemRequireWindow)(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
+        TkMn2ItemRequireWindow(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
         TkMn2DrawSheetCellPlate(g_TkMenuKaizouMojiPlate3Rect[0], g_TkMenuKaizouMojiPlate3Rect[1], 0x10);
     }
     TkMenuGetCurrentPlayer();
