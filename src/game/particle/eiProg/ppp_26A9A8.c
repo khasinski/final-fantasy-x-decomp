@@ -26,7 +26,6 @@ void pppCreateHeap(HHead *h, HBlk *buf, int size)
 {
     HBlk *end = (HBlk *)((char *)buf + size) - 1;
 
-    /* DEBT(ORDER): store order chosen to reproduce the schedule */
     buf->next = end;
     h->first = buf;
     buf->prev = 0;

@@ -908,22 +908,22 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
                 func_002EF240(g_KeMdlBmpDbgTexCFmt, wk->uv[2][0], wk->uv[2][1]);
             }
             KE_BMP_TRI_BEGIN(clip, out + 0x10, wk, wk->tail);
-            if (clip & 0xC0) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
-            KE_BMP_TRI_NEXT(clip, out + 0x10, wk, KE_BMP_EMIT0, KE_BMP_LIGHT1, 1);
-            if (clip & 0xC0) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
-            KE_BMP_TRI_NEXT(clip, out + 0x10, wk, KE_BMP_EMIT1, KE_BMP_LIGHT2, 2);
-            if (clip & 0xC0) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
-            {
-                s32 scratch;
-                packet = out + 0x10;
-                KE_BMP_TRI_FINISH(scratch, packet, wk);
+            if (!(clip & 0xC0)) {
+                KE_BMP_TRI_NEXT(clip, out + 0x10, wk, KE_BMP_EMIT0, KE_BMP_LIGHT1, 1);
+                if (!(clip & 0xC0)) {
+                    KE_BMP_TRI_NEXT(clip, out + 0x10, wk, KE_BMP_EMIT1, KE_BMP_LIGHT2, 2);
+                    if (!(clip & 0xC0)) {
+                        s32 scratch;
+                        packet = out + 0x10;
+                        KE_BMP_TRI_FINISH(scratch, packet, wk);
+                        op_packet_add_ot_model(out, 0x39, wk->tw[2] / 0x3000, 0);
+                        out += 0x390;
+                        tri++;
+                        fc++;
+                        KE_BMP_BARRIER();
+                    }
+                }
             }
-            op_packet_add_ot_model(out, 0x39, wk->tw[2] / 0x3000, 0);
-            out += 0x390;
-            tri++;
-            fc++;
-            KE_BMP_BARRIER();
-        next:
             KE_BMP_BARRIER();
         }
     } while (ph->header.ptype != -1);

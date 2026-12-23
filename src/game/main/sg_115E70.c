@@ -156,11 +156,10 @@ void Sg_ControlMain(void)
         g_SgExecSpecialEnable = 0;
     }
     if ((g_SgPadHeld & 8) != 0) {
-        if ((g_SgPadHeld & 4) == 0) {
-            goto check_neg; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if ((g_SgPadPressed & 4) != 0) {
-            g_SgExecFrames++;
+        if ((g_SgPadHeld & 4) != 0) {
+            if ((g_SgPadPressed & 4) != 0) {
+                g_SgExecFrames++;
+            }
         }
     }
     if ((g_SgPadHeld & 4) != 0) {
@@ -172,7 +171,6 @@ void Sg_ControlMain(void)
             g_SgIgnoreID = 1;
         }
     }
-check_neg:
     if (g_SgExecFrames < 0) {
         g_SgExecFrames = 0;
         g_SgExecStep = 1;

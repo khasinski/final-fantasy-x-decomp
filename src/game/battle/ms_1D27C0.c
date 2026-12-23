@@ -58,7 +58,7 @@ float MsPointLen(float *, float *);
 void MsAddPoint(float *, float *, float *);
 void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
                float f13, float f14, float f15, float f16);
-int MsGetChrMoveAccelPos(BtlChr *, int, float *, float *, float);
+int MsGetChrMoveAccelPos(BtlChr *, float, int, float *, float *);
 int MsCameraMoveCalc(int, float *, R2Fade *, float);
 
 void MsMoveChrOne(int arg0)
@@ -217,11 +217,10 @@ void MsMoveChrOne(int arg0)
             }
         } else {
             int cnt;
-            register float r __asm__("$f12") = ret;
 
             chr->f112 += 1;
             cnt = chr->f112;
-            if (MsGetChrMoveAccelPos(chr, cnt, tp, pos, r) != 0) {
+            if (MsGetChrMoveAccelPos(chr, ret, cnt, tp, pos) != 0) {
                 MsSetChrPos(arg0, pos);
             }
             if (cnt >= chr->f11A) {
@@ -410,7 +409,7 @@ void MsMotionSpeedReset(BtlChr *c)
 }
 
 /* Integrate the acceleration, cruise and braking phases up to frame. */
-int MsGetChrMoveAccelPos(BtlChr *chr, int frame, float *target, float *out, float offset)
+int MsGetChrMoveAccelPos(BtlChr *chr, float offset, int frame, float *target, float *out)
 {
     float vec[4];
     float pos[4];
@@ -950,9 +949,8 @@ void MsGetChrPredictPos(int id, float *out)
                 MsAddPoint(out, out, tmp);
             } else {
                 float s164 = chr->moveDistance;
-                register float r __asm__("$f12") = ret;
                 float s160 = chr->distanceMoved;
-                MsGetChrMoveAccelPos(chr, cnt + g_BtlMoveFrame, tmp, out, r);
+                MsGetChrMoveAccelPos(chr, ret, cnt + g_BtlMoveFrame, tmp, out);
                 chr->moveDistance = s164;
                 chr->distanceMoved = s160;
             }

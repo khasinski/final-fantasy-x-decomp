@@ -342,15 +342,11 @@ int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out)
     f &= 0x7F;
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
-            if (MsGetChrStatInfo(a, c, i, &sp0) != 0) {
-                if (inv == 0) {
-                    goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                continue;
-            } else if (inv == 0) {
+            int hit = MsGetChrStatInfo(a, c, i, &sp0);
+
+            if (!((hit != 0 && inv == 0) || (hit == 0 && inv != 0))) {
                 continue;
             }
-        found:
             if (best_chr == 0xFF || f == 0) {
                     best_chr = i;
                     best_val = sp0;

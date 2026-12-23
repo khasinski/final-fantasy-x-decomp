@@ -747,7 +747,6 @@ void AbmapShowItemTargets(int a, int b, int c)
     lpamng->active.draw = abmap_help_hook_item_target;
     lpamng->pulseFrame = lpamng->fadeFrame = 0;
     p = AbmapFindNearestNode(&distance, &lpamng->points[lpamng->currentPlayer], abmCalcChrMoveCurMoveCheck);
-    /* DEBT(ORDER): the original computes the index before testing p for null. */
     idx = p - lpamng->ents;
     if (p != 0) {
         if (idx != lpamng->points[7].nodeIndex) {

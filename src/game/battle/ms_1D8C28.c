@@ -178,11 +178,8 @@ int MsDeleteCommandCue(int id, int idx, int flag)
     if (n > 0 && idx != 0xFF) {
         chr = MsGetChr(id);
         for (i = 0, dst = 0, deleted = 0; i < n; i++) {
-            if (i == idx && tbl->entries[i].id == id) {
+            if (i == idx && tbl->entries[i].id == id && (i != chr->fAA5 || flag == 0)) {
                 if (i == chr->fAA5) {
-                    if (flag != 0) {
-                        goto keep; /* DEBT(GOTO): fall into keep path when active slot is protected by flag */
-                    }
                     chr->fAA5 = 0xFF;
                 }
                 chr->params.mimicPending = 0;
@@ -191,7 +188,6 @@ int MsDeleteCommandCue(int id, int idx, int flag)
                 chr->fAA7--;
                 chr->commandType = 0;
             } else {
-            keep:
                 if (i != dst) {
                     tbl->entries[dst] = tbl->entries[i];
                 }
@@ -398,11 +394,8 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
         int deleted;
 
         for (i = 0, dst = 0, deleted = 0; i < n; i++) {
-            if (i == idx && tbl[i].b0 == id) {
+            if (i == idx && tbl[i].b0 == id && (i != chr->fAA4 || flag == 0)) {
                 if (i == chr->fAA4) {
-                    if (flag != 0) {
-                        goto keep; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
                     chr->fAA4 = 0xFF;
                 }
                 act = 1;
@@ -421,7 +414,6 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
                 }
                 deleted++;
             } else {
-            keep:
                 if (i != dst) {
                     tbl[dst] = tbl[i];
                 }

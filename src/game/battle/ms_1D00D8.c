@@ -867,7 +867,6 @@ int MsInsertChrCommand(int id, int target, int mode) {
 void MsFreePlayer(int id);
 void MsExchangePlayer(int summonId);
 
-/* DEBT(ORDER): independent reset fields are ordered to retain the original schedule. */
 void MsReturnSummon(s32 reset)
 {
     BtlChr *chr;
