@@ -819,12 +819,13 @@ void TkMn2DrawScreenStrip(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void TkMn2TransFaceTex(int a0) {
+int TkMn2TransFaceTex(int a0) {
     if (a0 != 0) {
         TOMenuTransFaceSmnTex();
     } else {
         TOMenuTransFacePlyTex();
     }
+    NO_RESULT;
 }
 
 void *TOAdpScrollBar(void *pkt, int x, int y, int w, int h, int pos, int page, int total);
