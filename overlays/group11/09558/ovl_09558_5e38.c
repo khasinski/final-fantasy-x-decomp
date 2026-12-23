@@ -5,53 +5,23 @@ extern EgoClass D_01B03670; /* EgoChrOvr */
 
 void EgoChrOvr_init(CharacterInit *arg)
 {
-    CharacterMessage message;
     CharacterDraw *draw = arg->draw;
-    draw->node.klass = &D_01B03670;
-    EgoLinkChild(&draw->node, arg->parent);
+
+    EgoAttachNode(&draw->node, arg->parent, &D_01B03670);
     sceVu0UnitMatrix(draw->matrix);
-
-    {
-        volatile CharacterDraw *ordered = draw; /* DEBT(FAKE): volatile pointer only steers field store order */
-        EgoVec *light = arg->light;
-        u32 col;
-        void *resource;
-        EgoStdMat *transform;
-        u8 baseLevel;
-        float f84;
-        u16 flags;
-        EgoChr *source;
-        u16 delay;
-        CharacterMessage *request;
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        col = 0x80808080;
-        resource = arg->resource;
-        transform = arg->transform;
-        baseLevel = 0x80;
-        f84 = 20000.0f;
-        flags = 2;
-        __asm__("" :  : "r"(resource), "r"(transform), "r"(baseLevel), "f"(f84), "r"(flags)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        source = arg->source;
-        delay = 1;
-        ordered->baseLevel = baseLevel;
-        request = &message;
-        __asm__("" : "+r"(request) : "r"(delay)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        ordered->color = col;
-        ordered->lightLevel = 0;
-        ordered->model = 0;
-        ordered->f88 = 0.0f;
-        ordered->mode = 0;
-        ordered->resource = resource;
-        ordered->flags = flags;
-        ordered->transform = transform;
-        ordered->light = light;
-        ordered->delay = delay;
-        ordered->f84 = f84;
-        message.source = source;
-        ordered->source = source;
-        message.restore = 0;
-        func_01B06FE0(request);
-    }
-
+    draw->source = arg->source;
+    draw->texture = arg->texture;
+    draw->flags = 2;
+    draw->transform = arg->transform;
+    draw->light = arg->light;
+    draw->model = 0;
+    draw->color = 0x80808080;
+    draw->baseLevel = 0x80;
+    draw->lightLevel = 0;
+    draw->f88 = 0.0f;
+    draw->delay = 1;
+    draw->f84 = 20000.0f;
+    draw->mode = 0;
+    ego_chr_set_draw_en_effect(draw->source, 0);
     Ch_SetCalcNorm(draw->source->chr, 1);
 }

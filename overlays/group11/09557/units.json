@@ -108,7 +108,7 @@
       "EgoShake_init": "0x01B043A8",
       "effect_clear_screen_offset": "0x01B04410",
       "EgoNode_detach": "0x01B04630",
-      "func_01B04E18": "0x01B04E18",
+      "EgoCtrl_init": "0x01B04E18",
       "EgoTask_init": "0x01B0F148",
       "EgoTaskTag_init": "0x01B0F498",
       "EgoTaskTag_push_back": "0x01B0F550"

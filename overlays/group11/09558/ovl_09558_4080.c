@@ -1,7 +1,6 @@
 #include "scene.h"
 #include "ovl_resident.h"
-
-extern void *g_SgPacketPtr;
+#include "externs.h"
 
 void passado_chr_glow_start(CharacterEffect *s, EgoChr *source, EgoStdMat *transform, MdcHdr *buffer, s32 size)
 {
