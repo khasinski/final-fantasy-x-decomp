@@ -23,7 +23,8 @@ y = open("config/SCES_504.90.yaml").read()
 head = y[: y.index("subsegments:") + len("subsegments:")]
 tail = y[y.index("      - [0x201500, data, data]") :]
 seg = "\n      - [0x1000, asm, text]\n"
-for n, a, _b in chunks:
-    seg += f"      - [{a - OFF:#x}, c, {n}]\n"
+for n, a, b in chunks:
+    if a < b:       # an object can have only data (newlib's impure.c)
+        seg += f"      - [{a - OFF:#x}, c, {n}]\n"
 open("config/SCES_504.90.yaml", "w").write(head + seg + tail)
 print(len(chunks), "units")

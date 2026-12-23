@@ -43,7 +43,6 @@ void abmap_start_effect_part(Slot80 *o, int id,
     o->pose.angles[2] = (int)rz;
     o->pose.position.y = y;
     o->pose.position.z = z;
-    /* DEBT(ORDER): independent vector stores retain original scheduling. */
     o->pose.scale[0] = sx;
     o->pose.scale[1] = sy;
     o->pose.scale[2] = sz;

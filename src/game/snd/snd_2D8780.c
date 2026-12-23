@@ -94,7 +94,6 @@ void TkSendDeci2String(char *s)
     }
 }
 
-/* DEBT(ORDER): independent byte clears retain the original instruction schedule. */
 void TkInitDeci2(void)
 {
     if (TkIsDebug()) {

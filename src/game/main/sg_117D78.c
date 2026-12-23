@@ -144,21 +144,9 @@ void Sg_AccSetAlpha(int a, int b)
     g_SgFilterActiveMask |= 1;
     s->h4 = b;
     if (b != 0) {
-        s16 a16 = a;
-        s32 diff;
-        s32 var_lo;
-
         s->h8 = a;
-        diff = s->h6 - a16;
-        if (diff >= 0) {
-            var_lo = diff / b;
-        } else {
-            var_lo = (a16 - s->h6) / b;
-        }
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        b = var_lo;
-        s->hA = b;
-        if ((s16)b == 0) {
+        s->hA = (s->h6 - s->h8 >= 0 ? s->h6 - s->h8 : s->h8 - s->h6) / b;
+        if (s->hA == 0) {
             s->hA = 1;
         }
     } else {

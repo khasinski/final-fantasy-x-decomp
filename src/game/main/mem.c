@@ -195,7 +195,6 @@ void Sg_MemInit(int id, uptr start, uptr end)
     h->free_min = h->first;
 }
 
-/* DEBT(ORDER): heap flag clears retain the original scheduling order. */
 void Sg_MemSetup(void)
 {
     g_SgMemAlignMask = 0;

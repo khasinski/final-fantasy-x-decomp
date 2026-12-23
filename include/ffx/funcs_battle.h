@@ -605,7 +605,7 @@ int Native_7111_btlMouseOff(Actor *ctx, AtelOpState *unused, ScriptCtx *arg);
 int Native_700f_GetActorProperty(Actor *ctx, AtelOpState *unused, ScriptCtx *arg);
 int Native_70aa_GetSelfProperty(Actor *ctx, AtelOpState *unused, ScriptCtx *arg);
 int Native_SetActorProperty(Actor *ctx, AtelOpState *unused, ScriptCtx *arg);
-void Native_70a7_btlGetMotionData(Actor *ctx, void *unused, ScriptCtx *arg);
+float Native_70a7_btlGetMotionData(Actor *ctx, void *unused, ScriptCtx *arg);
 int Native_7019_btlGetReCom(Actor *ctx);
 int Native_70ec_btlGetItemNum(Actor *ctx, AtelOpState *unused, ScriptCtx *arg);
 int Native_702d_btlResetMove(Actor *ctx);

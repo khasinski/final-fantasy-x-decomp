@@ -188,14 +188,11 @@ void SndPushMusicClearQue(s32 id, s32 val) {
 void SndPushSepClearQue(int arg, int value)
 {
     int index = g_SndClearQueueCount;
-    W10Cmd *entry = &g_SndClearQueue[index];
 
-    value += 2;
-    /* DEBT(ORDER): independent command writes retain original scheduling. */
+    g_SndClearQueue[index].id = -1;
     g_SndClearQueue[index].arg = arg;
-    entry->id = -1;
-    entry->val = value;
-    g_SndClearQueueCount = index + 1;
+    g_SndClearQueue[index].val = value + 2;
+    g_SndClearQueueCount++;
 }
 
 void SndExecMusicClearQue(s32 a, s32 b) {

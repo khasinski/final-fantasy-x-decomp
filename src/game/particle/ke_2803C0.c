@@ -320,7 +320,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
     KeThVtx *base;
     int pos;
     int ti;
-    int extra; /* DEBT(ORDER): declared after ti: stack slots follow declaration order */
+    int extra;
     int rem;
     int lim2;
     int size;
@@ -444,7 +444,6 @@ void KeThBP_Update(KeThBPUpdateArg *a)
     KeVu0CopyVecXYZ(&dir, &v->dir);
     dir.w = 0.0f;
     sceVu0CopyVector(&cur, v->pos);
-    /* DEBT(ORDER): after the three vector copies; this order fixes reload's round-robin choice of spill regs */
     rem = ti - pos;
     lim2 = rem + extra;
     if ((fl & 0x120) == 0x100) {
@@ -475,7 +474,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
                 t = pos + i;
                 i++;
                 fl |= 0x800;
-                o->tailIdx = head; /* DEBT(ORDER): after the flag update, for the schedule */
+                o->tailIdx = head;
                 for (; i <= rem; i++) {
                     if (++head == size) {
                         head = 0;
@@ -1796,7 +1795,6 @@ void KeThAttr_Step(ScriptWork *frame, T6AttributeDelta *delta, T6_PrEnt *ctx)
         values->values[2] = (float) (values->values[2] + delta->values[2]);
         values->channels[2] = (u16) (values->channels[2] + delta->channels[2]);
         values->values[0] = (float) (values->values[0] + delta->values[0]);
-        /* DEBT(ORDER): this independent float update precedes channel 3. */
         values->values[1] = (float) (values->values[1] + delta->values[1]);
         values->channels[3] = (u16) (values->channels[3] + delta->channels[3]);
         values->channels[4] = (u16) (values->channels[4] + delta->channels[4]);

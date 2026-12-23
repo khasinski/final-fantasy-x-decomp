@@ -234,7 +234,6 @@ extern char g_MsPolarErrorFmt[];
 
 void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pitch, float *dist)
 {
-    register u32 bits __asm__("$3");
     float v[4];
     float len[4];
     float *plen = len;
@@ -255,7 +254,6 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             _u.f = ratio;
             exp = _u.u;
         }
-        __asm__("" :  : "r"(exp));
         exp &= mask;
         ratio2 = ratio;
         if (exp == mask) {
@@ -284,7 +282,6 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             _u.f = ratio;
             exp = _u.u;
         }
-        __asm__("" :  : "r"(exp));
         exp &= mask;
         if (exp == mask) {
             if ((double)v[1] >= 0.0) {
@@ -398,7 +395,6 @@ void MsRandMize(s32 arg0)
     remaining = 0x43;
     seed = Rng_ClockSeed();
     seed *= arg0 + 1;
-    /* DEBT(ORDER): independent seed updates retain original scheduling. */
     g_MsRndSeed = (seed * 0x420C56D7) + 0x2E0A;
     g_MsRndSeedClock = (seed * 0x599E67E6) + 0x301D;
     MsRnd();

@@ -705,11 +705,11 @@ void SqsSePitchDirect(int a, int b, int c, int d)
     SqsIopCommandAppend(0x2F, a, b, ((c << 8) | d) & 0xFFFF, 0, 0, 0, 0);
 }
 
-void SqsSePitchTranslate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 v0 = arg3 << 8;
-    s32 a3 = arg2;
-    __asm__("" :  : "r"(a3)); /* DEBT(ORDER): prepare the command arguments before combining the packed bytes. */
-    SqsIopCommandAppend(0x30, arg0, arg1, a3, (v0 | arg4) & 0xFFFF, 0, 0, 0);
+void SqsSePitchTranslate(int a, int b, int c, int d, int e)
+{
+    d <<= 8;
+    d |= e;
+    SqsIopCommandAppend(0x30, a, b, c, d & 0xFFFF, 0, 0, 0);
 }
 
 int SqsSePlayStatus(int shift)
@@ -1354,19 +1354,21 @@ int SqsInitIop(int a)
 {
     int i;
     int *p;
-    SifClientData *cd = g_SqsIopRpcClient;
 
-retry:
-    if (sceSifBindRpc(cd, 0x1000, 0) < 0) {
-        return 0;
-    }
-    if (sceSifBindRpc(cd + 1, 0x1001, 0) < 0) {
-        return 0;
-    }
-    if (!(cd[0].serve != 0 && cd[1].serve != 0)) {
-        for (i = 0x10000; i != -1; i--) {
+
+    while (1) {
+        if (sceSifBindRpc(&g_SqsIopRpcClient[0], 0x1000, 0) < 0) {
+            return 0;
         }
-        goto retry; /* DEBT(GOTO): structured if/loop likely original */
+        if (sceSifBindRpc(&g_SqsIopRpcClient[1], 0x1001, 0) < 0) {
+            return 0;
+        }
+        if (g_SqsIopRpcClient[0].serve != 0 && g_SqsIopRpcClient[1].serve != 0) {
+            break;
+        }
+        i = 0x10000;
+        while (i--) {
+        }
     }
     FlushCache(0);
     g_SqsBattleWaveSendFlags = g_SqsBattleWaveSendBlockedFlags = 0;

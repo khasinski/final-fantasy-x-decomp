@@ -1,5 +1,5 @@
 # Build objects of .text 0x1008D8-0x300500 in link (= address) order; written by tools/mk_units.py.
-# name (src/<name>.c, asm/nonmatchings/<name>/)	start	end (next unit start)	kind (tu|asm|chunk)	tu_map id	note
+# name (src/<name>.c or .S, asm/nonmatchings/<name>/)	start	end (next unit start)	kind (tu|asm|chunk)	tu_map id	note
 game/chr/chr	0x1008d8	0x103c28	tu	tu_000	low; chr
 game/chr/chr_103C28	0x103c28	0x1041c8	tu	tu_001	low; unk_103C28
 game/main/sg_1041C8	0x1041c8	0x104528	tu	tu_002	low; ~Sg
@@ -381,31 +381,136 @@ sdk/libpad/libpad	0x2ddb48	0x2deef0	tu	tu_352	low; libpad
 sdk/libmc/libmc	0x2deef0	0x2e06d0	tu	tu_353	medium; libmc
 sdk/libcdvd/libcdvd	0x2e06d0	0x2e2220	tu	tu_354	medium; libcdvd
 sdk/libipu/libipu_2E2220	0x2e2220	0x2e2830	tu	tu_355	medium; unk_2E2220; split at 0x2e2830: library split: 0x2E2220-0x2E2830 is libipu (IPU registers, IPU DMA channels), 0x2E2830 starts the fdlibm double math (calls fp-bit, 0x7FF00000 masks)
-sdk/newlib/libm/libm_2E2830	0x2e2830	0x2e4250	tu	tu_355	medium; unk_2E2220; split at 0x2e2830: library split: 0x2E2220-0x2E2830 is libipu (IPU registers, IPU DMA channels), 0x2E2830 starts the fdlibm double math (calls fp-bit, 0x7FF00000 masks)
-sdk/newlib/libm/libm_2E4250	0x2e4250	0x2e7c68	tu	tu_356	medium; unk_2E4250
-sdk/newlib/libm/libm_2E7C68	0x2e7c68	0x2e7e60	tu	tu_357	high; unk_2E7C68
-sdk/newlib/libm/libm_2E7E60	0x2e7e60	0x2e9828	tu	tu_358	low; libm/acos
-sdk/libgcc/libgcc_2E9828	0x2e9828	0x2eb7a0	tu	tu_359	low; unk_2E9828
+sdk/newlib/libm/math/e_acos	0x2e2830	0x2e2e00	tu	newlib	newlib e_acos.c
+sdk/newlib/libm/math/e_atan2	0x2e2e00	0x2e3138	tu	newlib	newlib e_atan2.c
+sdk/newlib/libm/math/e_fmod	0x2e3138	0x2e3528	tu	newlib	newlib e_fmod.c
+sdk/newlib/libm/math/e_pow	0x2e3528	0x2e4250	tu	newlib	newlib e_pow.c
+sdk/newlib/libm/math/e_rem_pio2	0x2e4250	0x2e4770	tu	newlib	newlib e_rem_pio2.c
+sdk/newlib/libm/math/e_sqrt	0x2e4770	0x2e4a78	tu	newlib	newlib e_sqrt.c
+sdk/newlib/libm/math/ef_acos	0x2e4a78	0x2e4ea8	tu	newlib	newlib ef_acos.c
+sdk/newlib/libm/math/ef_atan2	0x2e4ea8	0x2e5190	tu	newlib	newlib ef_atan2.c
+sdk/newlib/libm/math/ef_fmod	0x2e5190	0x2e53e0	tu	newlib	newlib ef_fmod.c
+sdk/newlib/libm/math/ef_rem_pio2	0x2e53e0	0x2e57c0	tu	newlib	newlib ef_rem_pio2.c
+sdk/newlib/libm/math/ef_sqrt	0x2e57c0	0x2e58f8	tu	newlib	newlib ef_sqrt.c
+sdk/newlib/libm/math/k_cos	0x2e58f8	0x2e5b48	tu	newlib	newlib k_cos.c
+sdk/newlib/libm/math/k_rem_pio2	0x2e5b48	0x2e66b0	tu	newlib	newlib k_rem_pio2.c
+sdk/newlib/libm/math/k_sin	0x2e66b0	0x2e6888	tu	newlib	newlib k_sin.c
+sdk/newlib/libm/math/kf_cos	0x2e6888	0x2e69e0	tu	newlib	newlib kf_cos.c
+sdk/newlib/libm/math/kf_rem_pio2	0x2e69e0	0x2e7330	tu	newlib	newlib kf_rem_pio2.c
+sdk/newlib/libm/math/kf_sin	0x2e7330	0x2e7438	tu	newlib	newlib kf_sin.c
+sdk/newlib/libm/math/kf_tan	0x2e7438	0x2e76d0	tu	newlib	newlib kf_tan.c
+sdk/newlib/libm/math/s_atan	0x2e76d0	0x2e7ae0	tu	newlib	newlib s_atan.c
+sdk/newlib/libm/common/s_copysign	0x2e7ae0	0x2e7b28	tu	newlib	newlib s_copysign.c
+sdk/newlib/libm/math/s_cos	0x2e7b28	0x2e7c30	tu	newlib	newlib s_cos.c
+sdk/newlib/libm/math/s_fabs	0x2e7c30	0x2e7c68	tu	newlib	newlib s_fabs.c
+sdk/newlib/libm/common/s_finite	0x2e7c68	0x2e7c88	tu	newlib	newlib s_finite.c
+sdk/newlib/libm/math/s_floor	0x2e7c88	0x2e7e60	tu	newlib	newlib s_floor.c
+sdk/newlib/libm/math/s_infconst	0x2e7e60	0x2e7e60	tu	newlib	newlib s_infconst.c (data only)
+sdk/newlib/libm/math/s_isnan	0x2e7e60	0x2e7e98	tu	newlib	newlib s_isnan.c
+sdk/newlib/libm/common/s_lib_ver	0x2e7e98	0x2e7e98	tu	newlib	newlib s_lib_ver.c (data only)
+sdk/newlib/libm/common/s_matherr	0x2e7e98	0x2e7ec0	tu	newlib	newlib s_matherr.c
+sdk/newlib/libm/common/s_rint	0x2e7ec0	0x2e80c0	tu	newlib	newlib s_rint.c
+sdk/newlib/libm/common/s_scalbn	0x2e80c0	0x2e8278	tu	newlib	newlib s_scalbn.c
+sdk/newlib/libm/math/s_sin	0x2e8278	0x2e8370	tu	newlib	newlib s_sin.c
+sdk/newlib/libm/math/sf_atan	0x2e8370	0x2e8618	tu	newlib	newlib sf_atan.c
+sdk/newlib/libm/common/sf_copysign	0x2e8618	0x2e8648	tu	newlib	newlib sf_copysign.c
+sdk/newlib/libm/math/sf_cos	0x2e8648	0x2e8730	tu	newlib	newlib sf_cos.c
+sdk/newlib/libm/math/sf_fabs	0x2e8730	0x2e8750	tu	newlib	newlib sf_fabs.c
+sdk/newlib/libm/math/sf_floor	0x2e8750	0x2e8838	tu	newlib	newlib sf_floor.c
+sdk/newlib/libm/math/sf_isnan	0x2e8838	0x2e8860	tu	newlib	newlib sf_isnan.c
+sdk/newlib/libm/common/sf_scalbn	0x2e8860	0x2e89c0	tu	newlib	newlib sf_scalbn.c
+sdk/newlib/libm/math/sf_sin	0x2e89c0	0x2e8ab0	tu	newlib	newlib sf_sin.c
+sdk/newlib/libm/math/sf_tan	0x2e8ab0	0x2e8b38	tu	newlib	newlib sf_tan.c
+sdk/newlib/libm/math/w_acos	0x2e8b38	0x2e8c28	tu	newlib	newlib w_acos.c
+sdk/newlib/libm/math/w_atan2	0x2e8c28	0x2e8d40	tu	newlib	newlib w_atan2.c
+sdk/newlib/libm/math/w_fmod	0x2e8d40	0x2e8e60	tu	newlib	newlib w_fmod.c
+sdk/newlib/libm/math/w_pow	0x2e8e60	0x2e9290	tu	newlib	newlib w_pow.c
+sdk/newlib/libm/math/w_sqrt	0x2e9290	0x2e93a0	tu	newlib	newlib w_sqrt.c
+sdk/newlib/libm/math/wf_acos	0x2e93a0	0x2e94a0	tu	newlib	newlib wf_acos.c
+sdk/newlib/libm/math/wf_atan2	0x2e94a0	0x2e95c8	tu	newlib	newlib wf_atan2.c
+sdk/newlib/libm/math/wf_fmod	0x2e95c8	0x2e9708	tu	newlib	newlib wf_fmod.c
+sdk/newlib/libm/math/wf_sqrt	0x2e9708	0x2e9828	tu	newlib	newlib wf_sqrt.c
+sdk/libgraph/libgraph_2E9828	0x2e9828	0x2e9938	tu	tu_359	sceGsSetDefTexEnv, linked among newlib and libgcc
+sdk/newlib/libm/common/s_modf	0x2e9938	0x2e9b10	tu	newlib	newlib s_modf.c
+sdk/libgcc/libgcc2	0x2e9b10	0x2eb7a0	tu	tu_359	libgcc2: constructors, 64-bit integer helpers
 sdk/libgcc/fp_bit	0x2eb7a0	0x2ed078	tu	tu_360	low; libgcc/fp-bit(dp)
-sdk/newlib/libc/libc_2ED078	0x2ed078	0x2ed128	tu	tu_361	low; ~atoi
-sdk/newlib/libc/libc_2ED128	0x2ed128	0x2eeda8	tu	tu_362	low; ~set; split at memchr for four-byte loop alignment
-sdk/newlib/libc/libc_2ED128_2EEDA8	0x2eeda8	0x2eef1c	tu	tu_362	newlib memchr/memcmp; four-byte loop alignment
-sdk/newlib/libc/libc_2EEF1C	0x2eef1c	0x2ef0d0	asm	tu_363	high; unk_2EEF1C
-sdk/newlib/libc/memset	0x2ef0d0	0x2ef190	tu	tu_364	newlib memset
-sdk/newlib/libc/libc_2EF0D0	0x2ef190	0x2f032c	tu	tu_364	high; ~dbg
-sdk/newlib/libc/strcat	0x2f032c	0x2f0458	tu	tu_365	newlib strcat
-sdk/newlib/libc/libc_2F032C	0x2f0458	0x2f05e8	tu	tu_365	newlib strchr
-sdk/newlib/libc/libc_2F032C_2F05E8	0x2f05e8	0x2f0840	asm	tu_365	high; unk_2F032C
-sdk/newlib/libc/strlen	0x2f0840	0x2f0978	tu	tu_366	newlib strlen
-sdk/newlib/libc/strncasecmp	0x2f0978	0x2f0a58	tu	tu_366	newlib strncasecmp
-sdk/newlib/libc/strncmp	0x2f0a58	0x2f0c10	tu	tu_366	newlib strncmp
-sdk/newlib/libc/strncpy	0x2f0c10	0x2f0dd0	tu	tu_366	newlib strncpy
-sdk/newlib/libc/libc_2F0840	0x2f0dd0	0x2f2150	tu	tu_366	medium; unk_2F0840
-sdk/newlib/libc/vfprintf	0x2f2150	0x2f3a70	tu	tu_367	medium; newlib/vfprintf
-sdk/newlib/libc/libc_2F3A70	0x2f3a70	0x2f5cb8	tu	tu_368	low; newlib/strtod; split at 0x2f5cb8: flag split: 0x2F5CB8-0x2F6D58 (newlib Bigint helpers) needs -fno-strict-aliasing, func_002F3A70 and func_002F48D0 do not
-sdk/newlib/libc/libc_2F3A70_2F5CB8	0x2f5cb8	0x2f7a50	tu	tu_368	low; newlib/strtod; split at 0x2f5cb8: flag split: 0x2F5CB8-0x2F6D58 (newlib Bigint helpers) needs -fno-strict-aliasing, func_002F3A70 and func_002F48D0 do not
-sdk/newlib/libc/libc_2F7A50	0x2f7a50	0x2f8000	tu	tu_368	newlib/realloc; flag split from libc_2F3A70_2F5CB8: _realloc_r needs the default strict aliasing
-sdk/libkernl/tty	0x2f8000	0x2f9090	tu	tu_369	libkernl/tty; queue worker split
+sdk/newlib/libc/stdlib/atof	0x2ed078	0x2ed098	tu	newlib	newlib atof.c
+sdk/newlib/libc/stdlib/atoi	0x2ed098	0x2ed0c0	tu	newlib	newlib atoi.c
+sdk/newlib/libc/stdlib/atol	0x2ed0c0	0x2ed0e0	tu	newlib	newlib atol.c
+sdk/newlib/libc/string/bzero	0x2ed0e0	0x2ed118	tu	newlib	newlib bzero.c
+sdk/newlib/libc/ctype/ctype_	0x2ed118	0x2ed118	tu	newlib	newlib ctype_.c (data only)
+sdk/newlib/libc/errno/errno	0x2ed118	0x2ed128	tu	newlib	newlib errno.c
+sdk/newlib/libc/stdio/fclose	0x2ed128	0x2ed230	tu	newlib	newlib fclose.c
+sdk/newlib/libc/stdio/fflush	0x2ed230	0x2ed338	tu	newlib	newlib fflush.c
+sdk/newlib/libc/stdio/findfp	0x2ed338	0x2ed590	tu	newlib	newlib findfp.c
+sdk/newlib/libc/stdio/fopen	0x2ed590	0x2ed6a0	tu	newlib	newlib fopen.c
+sdk/newlib/libc/stdio/fprintf	0x2ed6a0	0x2ed6d8	tu	newlib	newlib fprintf.c
+sdk/newlib/libc/stdlib/freer	0x2ed6d8	0x2edb68	tu	newlib	newlib freer.c
+sdk/newlib/libc/stdio/fseek	0x2edb68	0x2edff8	tu	newlib	newlib fseek.c
+sdk/newlib/libc/reent/fstatr	0x2edff8	0x2ee058	tu	newlib	newlib fstatr.c
+sdk/newlib/libc/stdio/fwalk	0x2ee058	0x2ee0f0	tu	newlib	newlib fwalk.c
+sdk/newlib/libc/stdlib/getenv	0x2ee0f0	0x2ee148	tu	newlib	newlib getenv.c
+sdk/newlib/libc/stdlib/getenv_r	0x2ee148	0x2ee288	tu	newlib	newlib getenv_r.c
+sdk/newlib/libc/reent/impure	0x2ee288	0x2ee288	tu	newlib	newlib impure.c (data only)
+sdk/newlib/libc/stdio/makebuf	0x2ee288	0x2ee3d8	tu	newlib	newlib makebuf.c
+sdk/newlib/libc/stdlib/mallocr	0x2ee3d8	0x2eeda8	tu	newlib	newlib mallocr.c
+sdk/newlib/libc/machine/r5900/memchr	0x2eeda8	0x2eee88	tu	newlib	newlib memchr.S
+sdk/newlib/libc/machine/r5900/memcmp	0x2eee88	0x2eef1c	tu	newlib	newlib memcmp.S
+sdk/newlib/libc/machine/r5900/memcpy	0x2eef1c	0x2eefcc	tu	newlib	newlib memcpy.S
+sdk/newlib/libc/machine/r5900/memmove	0x2eefcc	0x2ef0d0	tu	newlib	newlib memmove.S
+sdk/newlib/libc/machine/r5900/memset	0x2ef0d0	0x2ef190	tu	newlib	newlib memset.S
+sdk/newlib/libc/stdlib/mlock	0x2ef190	0x2ef1a0	tu	newlib	newlib mlock.c
+sdk/newlib/libc/reent/openr	0x2ef1a0	0x2ef200	tu	newlib	newlib openr.c
+sdk/newlib/libc/stdio/printf	0x2ef200	0x2ef290	tu	newlib	newlib printf.c
+sdk/newlib/libc/stdio/puts	0x2ef290	0x2ef340	tu	newlib	newlib puts.c
+sdk/newlib/libc/stdlib/qsort	0x2ef340	0x2efd68	tu	newlib	newlib qsort.c
+sdk/newlib/libc/stdlib/rand	0x2efd68	0x2efda8	tu	newlib	newlib rand.c
+sdk/newlib/libc/stdio/refill	0x2efda8	0x2eff40	tu	newlib	newlib refill.c
+sdk/newlib/libc/reent/sbrkr	0x2eff40	0x2effa0	tu	newlib	newlib sbrkr.c
+sdk/newlib/libc/stdio/sprintf	0x2effa0	0x2f0078	tu	newlib	newlib sprintf.c
+sdk/newlib/libc/stdio/sscanf	0x2f0078	0x2f0108	tu	newlib	newlib sscanf.c
+sdk/newlib/libc/stdio/stdio	0x2f0108	0x2f0278	tu	newlib	newlib stdio.c
+sdk/newlib/libc/string/strcasecmp	0x2f0278	0x2f032c	tu	newlib	newlib strcasecmp.c
+sdk/newlib/libc/machine/r5900/strcat	0x2f032c	0x2f0458	tu	newlib	newlib strcat.S
+sdk/newlib/libc/machine/r5900/strchr	0x2f0458	0x2f05e8	tu	newlib	newlib strchr.S
+sdk/newlib/libc/machine/r5900/strcmp	0x2f05e8	0x2f072c	tu	newlib	newlib strcmp.S
+sdk/newlib/libc/machine/r5900/strcpy	0x2f072c	0x2f0840	tu	newlib	newlib strcpy.S
+sdk/newlib/libc/machine/r5900/strlen	0x2f0840	0x2f0978	tu	newlib	newlib strlen.S
+sdk/newlib/libc/string/strncasecmp	0x2f0978	0x2f0a58	tu	newlib	newlib strncasecmp.c
+sdk/newlib/libc/machine/r5900/strncmp	0x2f0a58	0x2f0c10	tu	newlib	newlib strncmp.S
+sdk/newlib/libc/machine/r5900/strncpy	0x2f0c10	0x2f0dd0	tu	newlib	newlib strncpy.S
+sdk/newlib/libc/string/strrchr	0x2f0dd0	0x2f0e20	tu	newlib	newlib strrchr.c
+sdk/newlib/libc/stdlib/strtod	0x2f0e20	0x2f1d78	tu	newlib	newlib strtod.c
+sdk/newlib/libc/string/strtok	0x2f1d78	0x2f1da0	tu	newlib	newlib strtok.c
+sdk/newlib/libc/string/strtok_r	0x2f1da0	0x2f1e40	tu	newlib	newlib strtok_r.c
+sdk/newlib/libc/stdlib/strtol	0x2f1e40	0x2f20b0	tu	newlib	newlib strtol.c
+sdk/newlib/libc/stdlib/system	0x2f20b0	0x2f2110	tu	newlib	newlib system.c
+sdk/newlib/libc/ctype/tolower	0x2f2110	0x2f2130	tu	newlib	newlib tolower.c
+sdk/newlib/libc/ctype/toupper	0x2f2130	0x2f2150	tu	newlib	newlib toupper.c
+sdk/newlib/libc/stdio/vfprintf	0x2f2150	0x2f3a70	tu	newlib	newlib vfprintf.c
+sdk/newlib/libc/stdio/vfscanf	0x2f3a70	0x2f4680	tu	newlib	newlib vfscanf.c
+sdk/newlib/libc/stdio/vprintf	0x2f4680	0x2f46b0	tu	newlib	newlib vprintf.c
+sdk/newlib/libc/stdio/vsprintf	0x2f46b0	0x2f4708	tu	newlib	newlib vsprintf.c
+sdk/newlib/libc/reent/writer	0x2f4708	0x2f4768	tu	newlib	newlib writer.c
+sdk/newlib/libc/stdio/wsetup	0x2f4768	0x2f4878	tu	newlib	newlib wsetup.c
+sdk/newlib/libc/reent/closer	0x2f4878	0x2f48d0	tu	newlib	newlib closer.c
+sdk/newlib/libc/stdlib/dtoa	0x2f48d0	0x2f5cb8	tu	newlib	newlib dtoa.c
+sdk/newlib/libc/stdlib/environ	0x2f5cb8	0x2f5cb8	tu	newlib	newlib environ.c (data only)
+sdk/newlib/libc/stdlib/envlock	0x2f5cb8	0x2f5cc8	tu	newlib	newlib envlock.c
+sdk/newlib/libc/stdio/flags	0x2f5cc8	0x2f5d70	tu	newlib	newlib flags.c
+sdk/newlib/libc/stdio/fread	0x2f5d70	0x2f5e90	tu	newlib	newlib fread.c
+sdk/newlib/libc/stdio/fvwrite	0x2f5e90	0x2f6268	tu	newlib	newlib fvwrite.c
+sdk/newlib/libc/locale/locale	0x2f6268	0x2f6358	tu	newlib	newlib locale.c
+sdk/newlib/libc/reent/lseekr	0x2f6358	0x2f63b8	tu	newlib	newlib lseekr.c
+sdk/newlib/libc/stdlib/mbtowc_r	0x2f63b8	0x2f63f8	tu	newlib	newlib mbtowc_r.c
+sdk/newlib/libc/stdlib/mprec	0x2f63f8	0x2f7418	tu	newlib	newlib mprec.c
+sdk/newlib/libc/reent/readr	0x2f7418	0x2f7478	tu	newlib	newlib readr.c
+sdk/newlib/libm/math/s_isinf	0x2f7478	0x2f74c0	tu	newlib	newlib s_isinf.c
+sdk/newlib/libc/stdlib/strtoul	0x2f74c0	0x2f7718	tu	newlib	newlib strtoul.c
+sdk/newlib/libc/stdio/ungetc	0x2f7718	0x2f7990	tu	newlib	newlib ungetc.c
+sdk/newlib/libc/stdlib/callocr	0x2f7990	0x2f7a50	tu	newlib	newlib callocr.c
+sdk/newlib/libc/stdlib/reallocr	0x2f7a50	0x2f7fc0	tu	newlib	newlib reallocr.c
+sdk/libkernl/tty	0x2f7fc0	0x2f9090	tu	tu_369	libkernl/tty; queue worker split
 sdk/libkernl/tty_2F9090	0x2f9090	0x2f9168	tu	tu_369	kernel patch initialization; typed syscall interfaces
 sdk/libkernl/tty_2F9168	0x2f9168	0x2f9318	tu	tu_369	libkernl/tty; queue worker split
 sdk/libkernl/tty_2F9318	0x2f9318	0x2fac84	tu	tu_369	libkernl/tty; queue worker split

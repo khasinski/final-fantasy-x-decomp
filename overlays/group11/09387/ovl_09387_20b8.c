@@ -1,4 +1,4 @@
-#include "common.h"
+#include "p6_overlay.h"
 
 #include "ovl_resident.h"
 extern int op_oef2_tex_clut_cue_check(int);
@@ -148,122 +148,26 @@ static inline void call_3e90(void *a0, void *a1) {
 static inline void call_7188(void *a0, void *a1, float a2) {
     Call4F_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; EgoBgVal_start_fade(&c);
 }
-static inline void call_7d10(void *a0, void *a1) {
-    Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; func_1B07D10(&c);
+static inline void call_7d10(ObjVec *a0, EgoNode *a1) {
+    struct { ObjVec *a0; EgoNode *a1; } c; c.a0 = a0; c.a1 = a1; func_1B07D10(&c);
 }
 static inline void call_3db0(void *a0, void *a1, void *a2) {
     Call3P_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; func_1B03DB0(&c);
 }
-static inline void call_8e98(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) {
-    Call6_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; c.a5 = a5; func_1B08E98(&c);
+static inline void call_8e98(ObjFlag14C *a0, EgoNode *a1, ObjFlag14C *a2, ObjVec *a3, EgoIVec *a4, ObjVec *a5) {
+    struct { ObjFlag14C *a0; EgoNode *a1; ObjFlag14C *a2; ObjVec *a3; EgoIVec *a4; ObjVec *a5; } c;
+    c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; c.a5 = a5;
+    func_1B08E98(&c);
 }
-static inline void call_7d10_v(void *a0, void *a1) {
-    Call2_09387_20b8 c;
-    Call2_09387_20b8 *p = &c;
-    c.a0 = a0;
-    *(void * volatile *)&p->a1 = a1;
-    func_1B07D10(p);
+static inline void call_aff8(EgoNdPart *a0, EgoNode *a1, ObjFlag14C *a2, EgoPartRes *a3, struct HeapMgr *a4, int a5) {
+    struct { EgoNdPart *a0; EgoNode *a1; ObjFlag14C *a2; EgoPartRes *a3; struct HeapMgr *a4; int a5; } c;
+    c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; c.a5 = a5;
+    func_1B0AFF8(&c);
 }
-static inline void call_7d10_pb(ObjVec *pb, void *a1, ObjVec *pa, float one) {
-    Call2_09387_20b8 c;
-    Call2_09387_20b8 *p = &c;
-    float f0 = pa->f24;
-    float f1;
-    void *two;
-    Call2_09387_20b8 *a0r = p;
-    __asm__("" : "+r"(a0r) : "f"(f0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    f1 = 4.0f;
-    two = (void *)2;
-    pa->f2C = one;
-    __asm__("" :  : "r"(two)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    f0 -= f1;
-    c.a0 = pb;
-    p->a1 = a1;
-    pa->f24 = f0;
-    func_1B07D10(a0r);
-}
-static inline void call_8e98_51(void *a0, void *a1, void *a3, ObjVec *pb, float one, float f2C) {
-    Call6_09387_20b8 c;
-    register Call6_09387_20b8 *p __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    void *r2;
-    register void *r4 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    float w = f2C;
-    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    r2 = g_820;
-    p = &c;
-    c.a0 = a0;
-    __asm__("" : "+r"(r2) : "r"(p) : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    pb->f28 = one;
-    __asm__("" : "+f"(w) : "r"(p) : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    pb->f2C = w;
-    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    r4 = g_7f0;
-    p->a2 = r2;
-    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    c.a3 = a3;
-    {
-        Call6_09387_20b8 *a0r = p;
-        __asm__("" : "+r"(a0r)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        p->a4 = r4;
-        pb->f24 = one;
-        pb->f20 = one;
-        c.a5 = pb;
-        p->a1 = a1;
-        func_1B08E98(a0r);
-    }
-}
-static inline void call_aff8_51(void *a0, void *a1, ObjFlag14C *a2, void *a4, void *a5) {
-    Call6_09387_20b8 c;
-    Call6_09387_20b8 *p = &c;
-    register void *r3 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    void *r1;
-    register void *r4 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register u8 one_b __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    c.a0 = a0;
-    {
-        void **gp = &g_d3bc;
-        r3 = *gp;
-    }
-    __asm__("" : "+r"(r3) : "m"(c.a0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    r1 = a1;
-    one_b = 1;
-    a2->b14C = one_b;
-    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    r4 = a4;
-    *(void * volatile *)&p->a1 = r1;
-    c.a3 = r3;
-    {
-        Call6_09387_20b8 *a0r = p;
-        *(void * volatile *)&p->a4 = r4;
-        c.a2 = a2;
-        p->a5 = a5;
-        func_1B0AFF8(a0r);
-    }
-}
-static inline void call_a788_51(void *a1, void *a2, void *a5) {
-    Call6_09387_20b8 c;
-    Call6_09387_20b8 *p = &c;
-    void *r4 = g_668;
-    void *r3 = g_790;
-    void *a0;
-    __asm__("" :  : "r"(r3)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    p->a1 = a1;
-    a0 = g_19b0;
-    c.a2 = a2;
-    *(void * volatile *)&p->a3 = r3;
-    {
-        Call6_09387_20b8 *a0r = p;
-        c.a4 = r4;
-        p->a5 = a5;
-        c.a0 = a0;
-        func_1B0A788(a0r);
-    }
-}
-static inline void call_aff8(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) {
-    Call6_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; c.a5 = a5; func_1B0AFF8(&c);
-}
-static inline void call_a788(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) {
-    Call6_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; c.a5 = a5; func_1B0A788(&c);
+static inline void call_a788(EgoSe *a0, EgoNode *a1, ObjFlag14C *a2, EgoVec *a3, void *a4, int a5) {
+    struct { EgoSe *a0; EgoNode *a1; ObjFlag14C *a2; EgoVec *a3; void *a4; int a5; } c;
+    c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; c.a5 = a5;
+    func_1B0A788(&c);
 }
 static inline void call_a750(void *a0, void *a1) {
     Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; func_1B0A750(&c);
@@ -325,23 +229,23 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
         p1250 = &g_1250;
         p1640 = g_1640;
 
-        call_7d10(pa, pa48);
+        call_7d10(pa, (EgoNode *)pa48);
         call_3db0(g_1090, (void *)1, &pa->f20);
         pa->f2C = 1.0f;
 
-        call_7d10(pb, pa48);
+        call_7d10(pb, (EgoNode *)pa48);
         pb->f20 = 1.0f;
         pb->f24 = 1.0f;
         pb->f28 = 1.0f;
         pb->f2C = 0.26f;
 
-        call_8e98(p1250, pa48, g_820, pa, g_7f0, pb);
+        call_8e98(p1250, (EgoNode *)pa48, (ObjFlag14C *)g_820, pa, (EgoIVec *)g_7f0, pb);
 
         p1250->b14C = 1;
-        call_aff8(p1640, g_a68, p1250, g_d3bc, g_d390, (void *)1);
+        call_aff8((EgoNdPart *)p1640, (EgoNode *)g_a68, p1250, (EgoPartRes *)g_d3bc, (struct HeapMgr *)g_d390, 1);
 
         p1940 = g_1940;
-        call_a788(p1940, pa48, p1250, g_790, g_668, 0);
+        call_a788((EgoSe *)p1940, (EgoNode *)pa48, p1250, (EgoVec *)g_790, g_668, 0);
         call_a750(p1940, 0);
 
         s->timer = 0;
@@ -380,23 +284,23 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
         p13a0 = &g_13a0;
         p1740 = g_1740;
 
-        call_7d10(pa, pa48);
+        call_7d10(pa, (EgoNode *)pa48);
         call_3db0(g_1090, (void *)1, &pa->f20);
         pa->f2C = 1.0f;
 
-        call_7d10(pb, pa48);
+        call_7d10(pb, (EgoNode *)pa48);
         pb->f20 = 1.0f;
         pb->f24 = 1.0f;
         pb->f28 = 1.0f;
         pb->f2C = 0.25f;
 
-        call_8e98(p13a0, pa48, g_820, pa, g_7f0, pb);
+        call_8e98(p13a0, (EgoNode *)pa48, (ObjFlag14C *)g_820, pa, (EgoIVec *)g_7f0, pb);
 
         p13a0->b14C = 1;
-        call_aff8(p1740, g_a68, p13a0, g_d3bc, g_d390, 0);
+        call_aff8((EgoNdPart *)p1740, (EgoNode *)g_a68, p13a0, (EgoPartRes *)g_d3bc, (struct HeapMgr *)g_d390, 0);
 
         p1978 = g_1978;
-        call_a788(p1978, pa48, p13a0, g_790, g_668, (void *)1);
+        call_a788((EgoSe *)p1978, (EgoNode *)pa48, p13a0, (EgoVec *)g_790, g_668, 1);
         call_a750(p1978, 0);
 
         s->timer = 0;
@@ -428,27 +332,29 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
             break;
         }
 
-        {
-            void *pa48;
-            float one;
-            pa = &g_11f0[0];
-            pa48 = g_a48;
-            p14f0 = &g_14f0;
-            p1840 = g_1840;
+        pa = &g_11f0[0];
+        p14f0 = &g_14f0;
+        p1840 = g_1840;
 
-            call_7d10_v(pa, pa48);
-            one = 1.0f;
-            call_4130(g_1090, &pa->f20);
-            one = 1.0f;
+        call_7d10(pa, (EgoNode *)g_a48);
+        call_4130(g_1090, &pa->f20);
+        pa->f2C = 1.0f;
+        pa->f24 -= 4.0f;
 
-            pb = &g_11f0[1];
-            call_7d10_pb(pb, g_a48, pa, one);
-            call_8e98_51(p14f0, pa48, pa, pb, one, 0.35f);
+        pb = &g_11f0[1];
+        call_7d10(pb, (EgoNode *)g_a48);
+        pb->f20 = 1.0f;
+        pb->f24 = 1.0f;
+        pb->f28 = 1.0f;
+        pb->f2C = 0.35f;
 
-            call_aff8_51(p1840, g_a68, p14f0, g_d390, (void *)2);
-            call_a788_51(g_a48, p14f0, (void *)2);
-            call_a750(g_19b0, 0);
-        }
+        call_8e98(p14f0, (EgoNode *)g_a48, (ObjFlag14C *)g_820, pa, (EgoIVec *)g_7f0, pb);
+
+        p14f0->b14C = 1;
+        call_aff8((EgoNdPart *)p1840, (EgoNode *)g_a68, p14f0, (EgoPartRes *)g_d3bc, (struct HeapMgr *)g_d390, 2);
+
+        call_a788((EgoSe *)g_19b0, (EgoNode *)g_a48, p14f0, (EgoVec *)g_790, g_668, 2);
+        call_a750(g_19b0, 0);
 
         s->phase++;
         s->timer = 0;
