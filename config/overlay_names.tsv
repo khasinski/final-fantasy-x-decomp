@@ -4219,3 +4219,28 @@ overlays/group11/09556/ovl_09556_01b05708.c	ovl_09556_01b05708	razzia_target_hit
 overlays/group11/09556/ovl_09556_01b05990.c	ovl_09556_01b05990	razzia_scene_task	Main Razzia Ego scene task binding Sandy bone 0x58/0x8C matrices, background fade, lance auras/trails, slash arcs, and target hit.
 overlays/group11/09556/ovl_09556_5fd8.c	func_01B05FD8	razzia_scene_start	Initializes Razzia scene work and enqueues razzia_scene_task on EgoTaskTag.
 overlays/group11/09556/ovl_09556_01b06338.c	ovl_09556_01b06338	EgoMovMat_init	Initializes EgoMovMat node (class g_sym_37c0), linking to parent and initializing identity basis and motion fields.
+overlays/group11/09348/ovl_09348_1b60.c	func_01B01B60	ifrit_summon_init	Initializes battle targets, pools, VRAM, textures, sounds, and two audio streams for Ifrit summon.
+overlays/group11/09348/ovl_09348_1d80.c	func_01B01D80	ifrit_summon_scene_init	Allocates work buffers, initializes three particle managers, animated particle pool, scripts, and spawns Ifrit summon tasks.
+overlays/group11/09348/ovl_09348_1f28.c	func_01B01F28	ifrit_summon_script_task	Runs both Ifrit summon effect scripts, updates Yuna and Ifrit motion sequences, draws animated particles, and updates camera.
+overlays/group11/09348/ovl_09348_1fe8.c	func_01B01FE8	ifrit_summon_particles_task	Updates all three Ifrit summon particle managers and terminates the effect once all finish and the script ends.
+overlays/group11/09348/ovl_09348_20a0.c	ovl_09348_20a0	ifrit_summon_work_init	Captures Yuna and Ifrit transforms, sets Ifrit origin matrix and visibility, and initializes summon scene work state.
+overlays/group11/09348/ovl_09348_2218.c	func_01B02218	ifrit_summon_camera_init	Initializes camera slot 0 transform aligned to Ifrit summon yaw and origin.
+overlays/group11/09348/ovl_09348_22b8.c	func_01B022B8	ifrit_summon_emblem_lift_cb	Particle callback that accelerates the ground emblem upward after frame 84 during Ifrit summon.
+overlays/group11/09348/ovl_09348_2328.c	func_01B02328	ifrit_summon_eruption_intro_start	Starts the opening emblem, lava ring, blur, screen shake, and gray fade for Ifrit summon.
+overlays/group11/09348/ovl_09348_2698.c	func_01B02698	ifrit_summon_platform_rise_step	Samples the smooth height table to elevate Yuna, Ifrit, and both rock pillar emitters.
+overlays/group11/09348/ovl_09348_2738.c	func_01B02738	ifrit_summon_rock_pillars_start	Spawns the two erupting rock pillar particle emitters and adjusts Yuna's ground height.
+overlays/group11/09612/ovl_09612_25d0.c	func_01B025D0	ifrit_summon_debris_part1_cb	Particle callback advancing ballistic spin on rock debris group 1 via debris_ballistic_spin_step.
+overlays/group11/09612/ovl_09612_25d0.c	func_01B02600	ifrit_summon_debris_part2_cb	Particle callback advancing ballistic spin on rock debris group 2 via debris_ballistic_spin_step.
+overlays/group11/09348/ovl_09348_2ac0.c	func_01B02AC0	ifrit_summon_spawn_burst_embers	Spawns two 60-particle radial waves of flying ember shapes from the erupting rock pillar.
+overlays/group11/09348/ovl_09348_01b02d98.c	func_01B02D98	ifrit_summon_spawn_rising_sparks	Spawns 25x8 rising fire spark particles around the summon pillar.
+overlays/group11/09348/ovl_09348_01b02d98.c	func_01B03020	ifrit_summon_yuna_rise_step	Raises Yuna's summon height by 1 unit per frame during the rock pillar ascent.
+overlays/group11/09348/ovl_09348_01b02d98.c	func_01B03048	ifrit_summon_yuna_hover_offset	Applies Yuna's rotated hover offset vector around the summon origin.
+overlays/group11/09348/ovl_09348_01b02d98.c	func_01B030E0	ifrit_summon_ascent_step	Lowers Yuna and raises Ifrit vertically during the pre-eruption ascent step.
+overlays/group11/09348/ovl_09348_01b02d98.c	func_01B03118	ifrit_summon_pillar_flame_start	Starts the rising flame column particle emitter 6 above the summon origin.
+overlays/group11/09348/ovl_09348_31a0.c	func_01B031A0	ifrit_summon_debris_explode_start	Attaches ballistic debris callbacks to rock emitters, spawns embers and sparks, and triggers blur and shake.
+overlays/group11/09348/ovl_09348_01b03368.c	func_01B03368	ifrit_summon_drop_prepare	Positions Ifrit 120 units above the arena and snaps Yuna back to her summon origin before the drop.
+overlays/group11/09348/ovl_09348_01b03368.c	func_01B03398	ifrit_summon_drop_step	Advances Ifrit's rapid downward drop toward the arena floor.
+overlays/group11/09348/ovl_09348_01b03368.c	func_01B033C8	ifrit_summon_landing_impact_start	Snaps Ifrit to ground, starts landing shockwave emitter 7, blur, shake, gray fade, and zoom blur.
+overlays/group11/09348/ovl_09348_01b03368.c	func_01B03568	ifrit_summon_yuna_ground_snap	Snaps Yuna's vertical coordinate back to her saved ground height.
+overlays/group11/09348/ovl_09348_01b03368.c	func_01B03580	ifrit_summon_staff_clip_on	Enables VU1 clip mode on Yuna's staff weapon during Ifrit summon.
+overlays/group11/09348/ovl_09348_01b03368.c	func_01B035A8	ifrit_summon_staff_clip_off	Disables VU1 clip mode on Yuna's staff weapon during Ifrit summon.

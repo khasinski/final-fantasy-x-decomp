@@ -305,8 +305,8 @@
     "functions": 1,
     "syms": {
       "D_01B0A568": "0x01B0A568",
-      "func_01B025D0": "0x01B025D0",
-      "func_01B02600": "0x01B02600",
+      "ifrit_summon_debris_part1_cb": "0x01B025D0",
+      "ifrit_summon_debris_part2_cb": "0x01B02600",
       "func_01B02630": "0x01B02630",
       "func_01B02908": "0x01B02908",
       "effect_screen_blur_start": "0x01B09360",
