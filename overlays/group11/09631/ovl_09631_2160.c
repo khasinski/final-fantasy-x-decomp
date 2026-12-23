@@ -5,7 +5,7 @@ extern u8 *D_01B0A1E0;
 void Sg_SetFocus(int a0, int a1);
 void effect_color_flash_start(void *a0, int a1);
 
-void func_01B02160(void)
+void dark_bahamut_summon_intro_flash_start(void)
 {
     u8 *s0 = D_01B0A1E0;
     u8 *p;

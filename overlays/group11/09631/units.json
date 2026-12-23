@@ -11,7 +11,7 @@
     "syms": {
       "D_01B0A1E0": "0x01B0A1E0",
       "effect_target_make_scale_rot_mtx": "0x01B05138",
-      "func_01B01AE0": "0x01B01AE0"
+      "bahamut_summon_draw_fading_model": "0x01B01AE0"
     }
   },
   {
@@ -28,7 +28,7 @@
       "effect_target_make_scale_rot_mtx": "0x01B05138",
       "bezier_eval_quad": "0x01B06D50",
       "effect_get_saved_back_color": "0x01B05760",
-      "func_01B019A8": "0x01B019A8",
+      "bahamut_summon_back_color_lerp_start": "0x01B019A8",
       "effect_screen_fade_gray_start": "0x01B09E70",
       "effect_set_map_draw_group2": "0x01B057B8",
       "effect_task_free": "0x01B05F88"
@@ -64,7 +64,7 @@
     "syms": {
       "D_01B00838": "0x01B00838",
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B019A8": "0x01B019A8",
+      "bahamut_summon_back_color_lerp_start": "0x01B019A8",
       "model_trail_draw": "0x01B01D18",
       "effect_target_get_bone_pos": "0x01B03DE8"
     }
@@ -94,8 +94,8 @@
     "syms": {
       "D_01B0A0B8": "0x01B0A0B8",
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B02D70": "0x01B02D70",
+      "model_trail_init": "0x01B01CA8",
+      "bahamut_summon_fading_model_task": "0x01B02D70",
       "effect_target_make_scale_rot_mtx": "0x01B05138",
       "effect_task_alloc": "0x01B05F08",
       "effect_task_enqueue": "0x01B060D0",
@@ -225,8 +225,8 @@
       "D_01B0A1E4": "0x01B0A1E4",
       "D_01B0A1E8": "0x01B0A1E8",
       "D_01B01244": "0x01B01244",
-      "func_01B019D8": "0x01B019D8",
-      "func_01B01A70": "0x01B01A70",
+      "bahamut_summon_back_color_lerp_step": "0x01B019D8",
+      "bahamut_summon_build_mdc_model": "0x01B01A70",
       "effect_target_get_yaw": "0x01B03820",
       "effect_target_get_pos": "0x01B03948",
       "effect_target_bindeff_on": "0x01B044A0",
@@ -266,7 +266,7 @@
     "syms": {
       "D_01B0A0B8": "0x01B0A0B8",
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B01CA8": "0x01B01CA8",
+      "model_trail_init": "0x01B01CA8",
       "effect_target_set_shade_color": "0x01B04AC8",
       "effect_target_make_scale_rot_mtx": "0x01B05138",
       "particle_mgr_start": "0x01B06268",
@@ -287,8 +287,8 @@
     "syms": {
       "D_01B0A0B8": "0x01B0A0B8",
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B02228": "0x01B02228",
+      "model_trail_init": "0x01B01CA8",
+      "bahamut_summon_wing_trails_task": "0x01B02228",
       "effect_target_set_shade_color": "0x01B04AC8",
       "effect_target_make_scale_rot_mtx": "0x01B05138",
       "effect_task_alloc": "0x01B05F08",

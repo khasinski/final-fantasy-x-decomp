@@ -8,11 +8,11 @@ void particle_mgr_free(void *a0, void *a1);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
-void func_01B01CA8(ModelTrail *trail, TrailRes *resource);
+void model_trail_init(ModelTrail *trail, TrailRes *resource);
 void effect_target_set_shade_color(int a0, int a1, float f0, float f1, float f2);
 void effect_screen_blur_start(BlurTrack *a0, int a1);
 
-void func_01B02888(void)
+void bahamut_summon_start_ascent_burst(void)
 {
     u8 *s3 = D_01B0A1E0;
     CompactFadeScene *scene = (CompactFadeScene *)s3;
@@ -44,7 +44,7 @@ void func_01B02888(void)
     tex = *particle_mgr_get_shape_anim(D_01B0A0B8, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
-        func_01B01CA8(trail, tex);
+        model_trail_init(trail, tex);
         trail->steps = 0x96;
         trail->spacing = 4.0f;
         trail->startColor.rgba[3] = 0x18;

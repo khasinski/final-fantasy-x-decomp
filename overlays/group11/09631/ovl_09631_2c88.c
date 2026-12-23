@@ -30,9 +30,9 @@ typedef struct {
 extern Ovl09631Work_09631_2c88 *D_01B0A1E0;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern void func_01B01AE0(void);
+extern void bahamut_summon_draw_fading_model(void);
 
-void func_01B02C88(void) {
+void bahamut_summon_descent_spin_step(void) {
     Ovl09631Work_09631_2c88 *w = D_01B0A1E0;
     s32 i;
 
@@ -52,11 +52,11 @@ void func_01B02C88(void) {
     }
 }
 
-void func_01B02D70(void) {
+void bahamut_summon_fading_model_task(void) {
     Ovl09631Work_09631_2c88 *w = D_01B0A1E0;
 
     if (w->set.fadeFrames > 0) {
         w->set.fadeFrames--;
     }
-    func_01B01AE0();
+    bahamut_summon_draw_fading_model();
 }

@@ -6,7 +6,7 @@
 
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 
-void func_01B02810(void)
+void bahamut_summon_start_emblem_burst(void)
 {
     u8 *s0 = D_01B0A1E0;
     u8 *s1 = s0 + 0x4C0;

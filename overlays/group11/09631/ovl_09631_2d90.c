@@ -5,15 +5,15 @@
 
 
 void **particle_mgr_get_shape_anim(void *a0, int a1);
-void func_01B01CA8(ModelTrail *trail, TrailRes *resource);
+void model_trail_init(ModelTrail *trail, TrailRes *resource);
 void particle_mgr_free(void *a0, void *a1);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
-void func_01B02D70(P8Task *);
+void bahamut_summon_fading_model_task(P8Task *);
 
-void func_01B02D90(void)
+void bahamut_summon_start_lit_descent(void)
 {
     CompactFadeScene *scene = (CompactFadeScene *)D_01B0A1E0;
     void *s4;
@@ -27,7 +27,7 @@ void func_01B02D90(void)
     s4 = *particle_mgr_get_shape_anim(D_01B0A0B8, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
-        func_01B01CA8(trail, s4);
+        model_trail_init(trail, s4);
         trail->steps = 0x96;
         trail->spacing = 2.0f;
         trail->startColor.rgba[3] = 0x18;
@@ -66,7 +66,7 @@ void func_01B02D90(void)
     INIT_TRAIL_LIGHTING(scene);
     scene->set.state = 1;
     scene->set.fadeFrames = 100;
-    t = effect_task_alloc(func_01B02D70);
+    t = effect_task_alloc(bahamut_summon_fading_model_task);
     scene->set.drawTask = t;
     effect_task_enqueue(t);
 }
