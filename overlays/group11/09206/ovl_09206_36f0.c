@@ -19,7 +19,7 @@ extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern s32 effect_script_run(EffectScript *);
 
-void func_01B036F0(P8Task *a0)
+void shiva_summon_script_task(P8Task *a0)
 {
     MeshEffect09206 *s1 = D_01B0C888;
     s32 s0;

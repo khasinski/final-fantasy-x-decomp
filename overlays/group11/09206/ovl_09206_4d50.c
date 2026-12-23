@@ -6,7 +6,7 @@ extern MeshEffect09206 *D_01B0C888;
 
 extern void particle_mgr_free(void *, void *);
 
-void func_01B04D50(void)
+void shiva_summon_cloak_drop_start(void)
 {
     MeshEffect09206 *s2 = D_01B0C888;
     P8PObj *s0 = &s2->objects[4];

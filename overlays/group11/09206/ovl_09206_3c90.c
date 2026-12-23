@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_01B03BA0(void);
+extern void shiva_summon_scene_cleanup(void);
 
-int func_01B03C90(void)
+int shiva_summon_scene_cleanup_cb(void)
 {
-    func_01B03BA0();
+    shiva_summon_scene_cleanup();
     return 0;
 }

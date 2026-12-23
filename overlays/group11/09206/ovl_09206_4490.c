@@ -6,7 +6,7 @@ extern MeshEffect09206 *D_01B0C888;
 extern s32 effect_target_get_handle(s32);
 extern void effect_task_free(P8Task *);
 
-void func_01B04490(void)
+void shiva_summon_blend_draw_stop(void)
 {
     MeshEffect09206 *s0 = D_01B0C888;
     s32 h;

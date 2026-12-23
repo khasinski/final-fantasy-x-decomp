@@ -15,6 +15,6 @@ void func_01B018B8(void)
     Ch_TextureSetClutBase(p, -1, -1);
 }
 
-#define SHARED_FN func_01B01938
+#define SHARED_FN tri_calc_normal
 #include "shared/func_01B017B8_09206.inc.c"
 #undef SHARED_FN

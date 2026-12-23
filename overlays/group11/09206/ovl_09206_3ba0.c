@@ -14,7 +14,7 @@ extern void effect_chr_dispose_with_mgrp(s32);
 extern void effect_motion_seq_end(void *, s32);
 extern void effect_camera_free(void);
 
-void func_01B03BA0(void)
+void shiva_summon_scene_cleanup(void)
 {
     s32 v;
 

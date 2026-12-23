@@ -7,7 +7,7 @@ extern MeshEffect09206 *D_01B0C888;
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
-void func_01B03B28(void)
+void shiva_summon_camera_init(void)
 {
     MeshEffect09206 *w = D_01B0C888;
     EffectCamera *o;

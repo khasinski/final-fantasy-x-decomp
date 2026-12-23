@@ -18302,7 +18302,7 @@
     "discovered_code_bytes": 148,
     "syms": {
       "D_01B00B48": "0x01B00D80",
-      "func_01B03688": "0x01B038C8",
+      "shiva_summon_capture_prop_mdc": "0x01B038C8",
       "effect_chr_load_start": "0x01B06AF8",
       "effect_chr_alloc_with_mgrp": "0x01B06B68"
     }
@@ -18346,7 +18346,7 @@
     "syms": {
       "D_01B0C888": "0x01B0C888",
       "D_01B11E30": "0x01B11E30",
-      "func_01B01320": "0x01B01320"
+      "mesh_build_planar_uvs": "0x01B01320"
     }
   },
   {
@@ -18391,7 +18391,7 @@
     "functions": 1,
     "discovered_code_bytes": 32,
     "syms": {
-      "func_01B03BA0": "0x01B03BA0"
+      "shiva_summon_scene_cleanup": "0x01B03BA0"
     }
   },
   {
@@ -18532,7 +18532,7 @@
     "discovered_code_bytes": 160,
     "syms": {
       "D_01B0C888": "0x01B0C888",
-      "func_01B04078": "0x01B04078",
+      "shiva_summon_blend_draw_task": "0x01B04078",
       "effect_target_set_calc_norm": "0x01B06650",
       "effect_task_alloc": "0x01B07B20",
       "effect_task_enqueue": "0x01B07CE8"
@@ -18565,7 +18565,7 @@
     "syms": {
       "D_01B0C700": "0x01B0C700",
       "D_01B0C888": "0x01B0C888",
-      "func_01B04568": "0x01B04568",
+      "shiva_summon_crystal_draw_task": "0x01B04568",
       "effect_target_make_scale_rot_mtx": "0x01B06D50",
       "effect_task_alloc": "0x01B07B20",
       "effect_task_enqueue": "0x01B07CE8",
@@ -18616,7 +18616,7 @@
     "syms": {
       "D_01B0C888": "0x01B0C888",
       "D_01B11E30": "0x01B11E30",
-      "func_01B01A90": "0x01B01A90",
+      "mesh_draw_three_pass": "0x01B01A90",
       "effect_gs_copy_fb_to_vram_d00": "0x01B02788",
       "effect_copy_screen_camera_mtx": "0x01B06C30"
     }
@@ -18700,7 +18700,7 @@
     "functions": 1,
     "discovered_code_bytes": 560,
     "syms": {
-      "func_01B01550": "0x01B01550"
+      "mesh_calc_bounds_center": "0x01B01550"
     }
   },
   {
@@ -18888,7 +18888,7 @@
       "D_01B0C894": "0x01B0C894",
       "effect_gs_set_test_tex1_zbuf_clamp": "0x01B02960",
       "effect_gs_restore_test_zbuf": "0x01B02A40",
-      "fn_01b02b30": "0x01B02B30",
+      "mesh_draw_two_pass": "0x01B02B30",
       "effect_target_get_handle": "0x01B053A8",
       "effect_copy_screen_camera_mtx": "0x01B06C30",
       "effect_get_light_color_mtx": "0x01B06E10",
@@ -18915,7 +18915,7 @@
       "effect_target_set_visible": "0x01B06228",
       "effect_target_set_effect_level": "0x01B061A0",
       "vec3_add_rotated_offset": "0x01B08CB8",
-      "func_01B012B0": "0x01B012B0",
+      "shiva_summon_build_crystal_uvs": "0x01B012B0",
       "D_01B0C868": "0x01B0C868",
       "D_01B0C808": "0x01B0C808",
       "D_01B0C828": "0x01B0C828",
@@ -19063,7 +19063,7 @@
     "functions": 1,
     "discovered_code_bytes": 1204,
     "syms": {
-      "func_01B01A08": "0x01B01A08"
+      "tri_calc_normal": "0x01B01A08"
     }
   }
 ]

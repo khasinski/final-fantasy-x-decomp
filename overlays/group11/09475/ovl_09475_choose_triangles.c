@@ -7,7 +7,7 @@ extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B01938(void *, void *, void *, void *);
+extern void tri_calc_normal(void *, void *, void *, void *);
 extern void effect_target_set_hide_effect(int, int);
 
 /* Tier 1.5: dst = a - b over xyzw. */
@@ -120,7 +120,7 @@ void ovl_09475_choose_triangles(void)
         sceVu0ApplyMatrix(a, matrix, item->points[0]);
         sceVu0ApplyMatrix(b, matrix, item->points[1]);
         sceVu0ApplyMatrix(c, matrix, item->points[2]);
-        func_01B01938(position, a, b, c);
+        tri_calc_normal(position, a, b, c);
         VEC_SCALE(position, position, scale);
         vec3_dir_to_pitch_yaw(item->direction, origin, position);
         effect_target_set_hide_effect(part, 1);

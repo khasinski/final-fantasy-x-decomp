@@ -6,7 +6,7 @@ extern void *effect_target_get_handle(s32);
 extern s32 Ch_TextureSetImageBase(void *, s32, s32);
 extern s32 Ch_TextureSetClutBase(void *, s32, s32);
 extern void Ch_TextureLoadClut(void *, s32);
-extern void func_01B01938(float *, float *, float *, float *);
+extern void tri_calc_normal(float *, float *, float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 static inline float wrap_angle(float a) {
@@ -62,7 +62,7 @@ void func_01B02C60(SceneTask *task) {
         sceVu0ApplyMatrix(va, m2, (*it->points[0]));
         sceVu0ApplyMatrix(vb, m2, (*it->points[1]));
         sceVu0ApplyMatrix(vc, m2, (*it->points[2]));
-        func_01B01938(ve, va, vb, vc);
+        tri_calc_normal(ve, va, vb, vc);
 
         ve[0] *= 1000.0f;
         ve[1] *= 1000.0f;

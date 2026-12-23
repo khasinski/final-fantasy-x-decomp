@@ -218,7 +218,7 @@
     "discovered_code_bytes": 560,
     "functions": 1,
     "syms": {
-      "func_01B01300": "0x01B01300"
+      "mesh_calc_bounds_center": "0x01B01300"
     }
   },
   {
@@ -439,7 +439,7 @@
     "functions": 1,
     "discovered_code_bytes": 1204,
     "syms": {
-      "func_01B017B8": "0x01B017B8"
+      "tri_calc_normal": "0x01B017B8"
     }
   }
 ]

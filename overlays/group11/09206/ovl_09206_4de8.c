@@ -23,7 +23,7 @@ extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void func_01B04DE8(void)
+void shiva_summon_cloak_sparkle_step(void)
 {
     VecF_09206 v0;
     VecF_09206 v1;

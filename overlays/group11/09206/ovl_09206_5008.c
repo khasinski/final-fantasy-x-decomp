@@ -17,7 +17,7 @@ static inline void wrap_angle(float *p, float d) {
     *p = a;
 }
 
-void func_01B05008(void)
+void shiva_summon_yuna_reposition_fade_out(void)
 {
     float v0[4];
     float v1[4];

@@ -14,7 +14,7 @@ extern void effect_sound_stream_cue(void *, s32, s32);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 
-s32 func_01B01090(s32 a0)
+s32 shiva_summon_effect_init(s32 a0)
 {
     D_01B0C6F8 = a0;
     effect_targets_init_battle();

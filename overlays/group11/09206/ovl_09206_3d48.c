@@ -8,7 +8,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
-void func_01B03D48(void)
+void shiva_summon_fade_blur_in(void)
 {
     MeshEffect09206 *w = D_01B0C888;
     BlurTrack *p;
@@ -24,7 +24,7 @@ void func_01B03D48(void)
     Sg_SetFocus(1, 0x8000);
 }
 
-void func_01B03DD0(void)
+void shiva_summon_summoner_aura_start(void)
 {
     MeshEffect09206 *w = D_01B0C888;
     P8PObj *s = &w->objects[1];

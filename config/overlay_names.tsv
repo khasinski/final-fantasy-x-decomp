@@ -3925,3 +3925,39 @@ overlays/group11/09650/ovl_09650_3340.c	func_01B03340	diamond_dust_shatter_start
 overlays/group11/09650/ovl_09650_33f0.c	func_01B033F0	diamond_dust_shatter_stop	Frees active diamond_dust_shards_update_task.
 overlays/group11/09650/ovl_09650_33f0.c	func_01B03430	diamond_dust_focus_to_cam_local	Transforms target focus position vec9F0 into camera slot 0 local space via inverse matrix.
 overlays/group11/09650/ovl_09650_3488.c	func_01B03488	diamond_dust_short_set_cam_shatter_view	Positions short Diamond Dust shatter camera eye/target pair relative to camera-local focus position.
+overlays/group11/09206/ovl_09206_1090.c	func_01B01090	shiva_summon_effect_init	Initializes Shiva Summon overlay, clears VRAM, cues OEF2 textures/sounds and sound streams 4 and 5.
+overlays/group11/09206/ovl_09206_12b0.c	func_01B012B0	shiva_summon_build_crystal_uvs	Precomputes planar UVs across all 20 OEF2 ice crystal sub-meshes into work->mesh.uv.
+overlays/group11/09206/ovl_09206_1320.c	func_01B01320	mesh_build_planar_uvs	Shared [09206, 09630] planar UV builder projecting triangle vertices against mesh XY bounds.
+overlays/group11/09206/ovl_09206_mesh_bounds.c	func_01B01550	mesh_calc_bounds_center	Computes min/max bounding box, centroid, and average normal of type-3 triangle batches in an OEF2 mesh.
+overlays/group11/09206/ovl_09206_1a08.c	func_01B017B8	tri_calc_normal	Shared [09206, 09475] triangle face normal helper computing normalized (p1 - p0) x (p2 - p0).
+overlays/group11/09475/ovl_09475_18b8.c	func_01B01938	tri_calc_normal	Shared [09206, 09475] triangle face normal helper computing normalized (p1 - p0) x (p2 - p0).
+overlays/group11/09206/ovl_09206_draw_three_pass_mesh.c	func_01B01A90	mesh_draw_three_pass	Renders a three-pass crystal/ice mesh via draw_three_pass_mesh.inc.c.
+overlays/group11/09206/ovl_09206_draw_two_pass_mesh.c	func_01B02B30	mesh_draw_two_pass	Renders a two-pass blended/reflective character mesh via draw_two_pass_mesh.inc.c.
+overlays/group11/09206/ovl_09206_36f0.c	func_01B036F0	shiva_summon_script_task	Runs Shiva Summon dual EffectScripts, updates 4 character/prop transforms and motion sequences, and frees task on completion.
+overlays/group11/09206/ovl_09206_37f8.c	func_01B037F8	shiva_summon_particle_task	Updates Shiva Summon P8 particle manager and calls MsEffectTerminate once finished.
+overlays/group11/09206/ovl_09206_3868.c	func_01B03628	shiva_summon_capture_shiva_mdc	Captures Shiva's (-1) MDC geometry via op_mdc_all_make_delhide into D_01B0C0B8.
+overlays/group11/09206/ovl_09206_3868.c	func_01B03688	shiva_summon_capture_prop_mdc	Captures crystal veil prop (target 1) MDC geometry via op_mdc_all_make_delhide into D_01B0C0BC.
+overlays/group11/09206/ovl_09206_3928.c	func_01B03928	shiva_summon_init_state	Initializes Yuna and Shiva transforms, emission/restore positions, crystal UVs, and 4 motion sequences for full Shiva Summon.
+overlays/group11/09206/ovl_09206_3b28.c	func_01B03B28	shiva_summon_camera_init	Initializes camera slot 0 transform matrix aligned to summoner/Shiva heading and poses[0].position.
+overlays/group11/09206/ovl_09206_3ba0.c	func_01B03BA0	shiva_summon_scene_cleanup	Disposes summon props 0x3011 and 0x3013, restores Yuna/Shiva/opponent visibility, weapon hide, focus, blur, and camera.
+overlays/group11/09206/ovl_09206_3c90.c	func_01B03C90	shiva_summon_scene_cleanup_cb	Callback wrapper invoking shiva_summon_scene_cleanup and returning 0.
+overlays/group11/09206/ovl_09206_3cb0.c	func_01B039D8	shiva_summon_load_props	Starts async character loads for Shiva Summon props 0x3011 and 0x3013.
+overlays/group11/09206/ovl_09206_3cb0.c	func_01B039F8	shiva_summon_alloc_props	Allocates Shiva Summon props 0x3011 and 0x3013, disables clipping, and captures prop 1 MDC geometry.
+overlays/group11/09206/ovl_09206_3d48.c	func_01B03D48	shiva_summon_fade_blur_in	Starts 30-frame screen gray fade-in, 150-frame screen blur, and sets camera focus depths.
+overlays/group11/09206/ovl_09206_3d48.c	func_01B03DD0	shiva_summon_summoner_aura_start	Starts P8 emitter slot 1 ice aura at Yuna's origin position.
+overlays/group11/09206/ovl_09206_3e60.c	func_01B03E60	shiva_summon_ice_pillar_start	Starts ice pillar P8 emitter (slot 3) with delayed 60-frame screen blur and 40-frame screen shake.
+overlays/group11/09206/ovl_09206_3f70.c	func_01B03F70	shiva_summon_descent_start	Positions Shiva and crystal veil prop 100 units above restore position and starts descent P8 emitter (slot 2).
+overlays/group11/09206/ovl_09206_4078.c	ovl_09206_4078	shiva_summon_blend_draw_task	Per-frame task advancing materialization blend weights and drawing Shiva and prop 1 via mesh_draw_two_pass.
+overlays/group11/09206/ovl_09206_43f0.c	func_01B043F0	shiva_summon_blend_draw_start	Resets materialization blend state, enables normal recalculation on Shiva and prop 1, and enqueues blend draw task.
+overlays/group11/09206/ovl_09206_4490.c	func_01B04490	shiva_summon_blend_draw_stop	Frees materialization blend draw task and restores default texture/CLUT bases on Shiva and prop 1.
+overlays/group11/09206/ovl_09206_4528.c	func_01B04528	shiva_summon_descent_y_step	Lowers Shiva and crystal prop Y positions by +0.5 each step during Shiva Summon descent.
+overlays/group11/09206/ovl_09206_4528.c	func_01B04550	shiva_summon_descent_y_reset	Snaps Shiva and crystal prop Y positions to restorePosition.y.
+overlays/group11/09206/ovl_09206_4568.c	func_01B04568	shiva_summon_crystal_draw_task	Copies framebuffer to VRAM and renders all 20 ice crystal sub-meshes via mesh_draw_three_pass.
+overlays/group11/09206/ovl_09206_46e8.c	func_01B046E8	shiva_summon_crystal_draw_start	Frees ice pillar emitter, configures crystal mesh transform (with 50% alternate camera pose), and enqueues crystal draw task.
+overlays/group11/09206/ovl_09206_4960.c	func_01B04960	shiva_summon_crystal_draw_stop	Frees active shiva_summon_crystal_draw_task.
+overlays/group11/09206/ovl_09206_49a8.c	ovl_09206_49a8	shiva_summon_cloak_burst_start	Spawns three angled ice burst emitters, binds cloak prop (target 2) to Shiva, and triggers flash and zoom blur.
+overlays/group11/09206/ovl_09206_4d50.c	func_01B04D50	shiva_summon_cloak_drop_start	Raises cloak prop Y by -30, frees the three ice burst emitters, sets 20 sparkle emission frames, and adjusts focus.
+overlays/group11/09206/ovl_09206_4de8.c	func_01B04DE8	shiva_summon_cloak_sparkle_step	Translates cloak prop laterally and emits two sparkle particles per frame from random bones of target 2.
+overlays/group11/09206/ovl_09206_5008.c	func_01B05008	shiva_summon_yuna_reposition_fade_out	Turns and offsets Yuna and cloak prop to final position and fades screen desaturation back out.
+overlays/group11/09206/ovl_09206_5168.c	func_01B01CE0	summon_hide_yuna_weapon	Hides Yuna's staff weapon effect via Ch_SetHideEffect(handle, 1).
+overlays/group11/09630/ovl_09630_mesh_bounds.c	func_01B01300	mesh_calc_bounds_center	Wrapper around ovl_09206_mesh_bounds.c computing mesh bounds, centroid, and average normal for Dark Shiva Summon.

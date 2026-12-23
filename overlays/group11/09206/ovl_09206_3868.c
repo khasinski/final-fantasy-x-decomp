@@ -8,7 +8,7 @@ extern void *D_01B0C0BC;
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 
-void func_01B03628(void)
+void shiva_summon_capture_shiva_mdc(void)
 {
     struct Chr *h = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(h, -1, 0x3C00);
@@ -16,7 +16,7 @@ void func_01B03628(void)
     op_mdc_all_make_delhide(D_01B0C0B8, h, 1, 0);
 }
 
-void func_01B03688(void)
+void shiva_summon_capture_prop_mdc(void)
 {
     struct Chr *h = effect_target_get_handle(1);
     Ch_TextureSetImageBase(h, -1, 0x3C00);

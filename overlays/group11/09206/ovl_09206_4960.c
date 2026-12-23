@@ -3,7 +3,7 @@
 extern MeshEffect09206 *D_01B0C888;
 extern void effect_task_free(P8Task *);
 
-void func_01B04960(void)
+void shiva_summon_crystal_draw_stop(void)
 {
     MeshEffect09206 *w = D_01B0C888;
     if (w->meshTask != 0) {
