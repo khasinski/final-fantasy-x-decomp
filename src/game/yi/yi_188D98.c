@@ -49,29 +49,17 @@ void yiRender_initfog(YiRenderWork *s) {
     s->bC0E0E = 0x80;
 }
 
-/* DEBT(FAKE): The return reads the index through a second variable pinned to the same register. */
+/* index of the highest set bit among the low 16, or -1 */
 s32 yiHighestBit16(s32 arg0) {
-    s32 a0 = arg0;
-    s32 var_2;
-    s32 var_3;
-    /* DEBT(REG): Track the highest set bit in a1, starting at minus one. */
-    register s64 var_5 __asm__("$5");
-    /* DEBT(REG): Read the signed low word of the index from a1. */
-    register s32 ret __asm__("$5");
+    int ret = -1;
+    int i;
 
-    var_5 = -1;
-    var_3 = 0;
-    do {
-        var_2 = a0 >> var_3;
-        if (var_2 & 1) {
-            var_5 = var_3;
+    for (i = 0; i < 16; i++) {
+        if ((arg0 >> i) & 1) {
+            ret = i + 1; /* the add and the subtraction are both in the original code */
+            ret--;
         }
-        var_2 = var_3 + 1;
-        /* DEBT(ORDER): Compute the next index separately before updating v1. */
-        __asm__("" :  : "r"(var_2));
-        var_3 = var_2;
-    } while (var_3 < 0x10);
-    HOST_ONLY(ret = var_5;)
+    }
     return ret;
 }
 
