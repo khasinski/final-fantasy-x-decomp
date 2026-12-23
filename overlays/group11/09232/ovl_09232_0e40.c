@@ -4,7 +4,7 @@
 extern s32 MsGetChrModelID(s32);
 extern float Ch_GetThicknessBtl(void *);
 
-float func_01B00E40(s32 a0) {
+float doom_get_target_thickness(s32 a0) {
     s32 id = MsGetChrModelID(a0);
     void *p = MsGetChrHandle(a0);
     float ret;

@@ -14,7 +14,7 @@ extern float D_01B00A50[4];
 extern void mtx_make_scale_uniform(void *, float);
 extern void mtx_look_dir(void *, void *);
 
-s32 func_01B01808(Slot80 *s4) {
+s32 doom_finger_beam_part0_update(Slot80 *s4) {
     float m1[16];
     float m2[16];
     float v1[4];

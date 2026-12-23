@@ -9,7 +9,7 @@ extern float D_01B00A80[4];
 
 extern void mtx_look_at(void *, void *, void *);
 
-void func_01B01228(void *s1) {
+void doom_build_reaper_mtx(void *s1) {
     float m0[16];
     float m1[16];
     float v80[4];

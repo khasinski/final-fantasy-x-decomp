@@ -18,7 +18,7 @@ struct Chr;
 #undef SHARED_FN
 #undef SHARED_S1
 
-int func_01B01F58(void)
+int reaper_plight_update(void)
 {
     sceVu0AddVector(D_01B00AA0, D_01B009D0, D_01B007C0);
     Sg_PLightDefine(0, D_01B00AA0[0], D_01B00AA0[1], D_01B00AA0[2], 0xFF, 0xFF, 0xFF, 0, 1000.0f);

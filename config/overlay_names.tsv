@@ -3409,3 +3409,30 @@ overlays/group11/09142/ovl_09142_01b02a90.c	func_01B02A90	reaper_chr_dispose	Dis
 overlays/group11/09142/ovl_09142_2b90.c	func_01B02B90	death_main_update	Updates hit or miss timed_effect_ring, plays 3D SE on frame 5, and calls MsEffectTerminate on completion.
 overlays/group11/09142/ovl_09142_line_xyz.c	func_01B03B88	effect_debug_emit_line_xyz	Emits a 3D debug line GIF packet via emitLine(x0,y0,z0,x1,y1,z1,rgba).
 overlays/group11/09142/ovl_09142_line_xy.c	func_01B03CB0	effect_debug_emit_line_xy	Emits a 2D debug line GIF packet at Z=0xFFFF00 via emitLine.
+overlays/group11/09232/ovl_09232_0c18.c	func_01B00C18	doom_mdc_delhide_init	Builds delhide MDC buffer for Doom Grim Reaper character and initializes UV scroll offsets.
+overlays/group11/09232/ovl_09232_01b00ca8.c	func_01B00CA8	doom_draw_glow_model	Draws Doom Grim Reaper crimson-tinted delhide MDC overlay via op1_mdc_ref_nolight with alpha and UV scroll.
+overlays/group11/09232/ovl_09232_0e40.c	func_01B00E40	doom_get_target_thickness	Returns Ch_GetThicknessBtl with per-model-ID adjustments for Doom/Candle of Life (0x1015, 0x102D, 0x1127, 0x108C, 0x111A, 0x112C).
+overlays/group11/09232/ovl_09232_0f80.c	func_01B00F80	effect_chr_get_team_side	Checks MsGetBattleList(9) party vs MsGetBattleList(11) enemy and returns 1, 0, or -1.
+overlays/group11/09232/ovl_09232_1038.c	func_01B01038	doom_compute_anchor_pos	Computes Doom/Candle Grim Reaper anchor position relative to target/caster team side and writes camera buffer floats.
+overlays/group11/09232/ovl_09232_1228.c	func_01B01228	doom_build_reaper_mtx	Builds Grim Reaper world matrix facing target or team direction with 0.001 scale.
+overlays/group11/09232/ovl_09232_13e0.c	func_01B013E0	doom_damage_motion_init	Triggers MsDamageSetMotion(target, 5, 1) when Doom hit flag is nonzero.
+overlays/group11/09232/ovl_09232_13e0.c	func_01B01418	doom_miss_damage_update	Calls MsSetDamage when Doom hit flag is 0.
+overlays/group11/09232/ovl_09232_1458.c	func_01B040E0	doom_fade_init	Calls doom_mdc_delhide_init and sets Doom Grim Reaper fade alpha to 1.0.
+overlays/group11/09232/ovl_09232_1488.c	func_01B01488	doom_fade_update	Waits until frame 153 on hit, decrements alpha, calls Ch_SetTransparent and doom_draw_glow_model, and marks done at 0.
+overlays/group11/09232/ovl_09232_15b0.c	func_01B015B0	doom_target_curse_part1_init	Starts particle part 1 at target bone 0x10 optpos with uniform scale.
+overlays/group11/09232/ovl_09232_1648.c	func_01B01648	doom_target_curse_part1_update	Updates scale and steps Doom target curse part 1 while hit flag is nonzero.
+overlays/group11/09232/ovl_09232_next500_callbacks_1700.c	func_01B01700	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09232/ovl_09232_1730.c	func_01B01730	doom_finger_beam_part0_init	Starts particle part 0 at scaled Y offset above anchor and plays 3D SE.
+overlays/group11/09232/ovl_09232_1808.c	func_01B01808	doom_finger_beam_part0_update	Orients part 0 along flat direction from anchor to target via mtx_look_dir and steps PObject.
+overlays/group11/09232/ovl_09232_next500_callbacks_1950.c	func_01B01950	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09232/ovl_09232_19b0.c	func_01B019B0	doom_screen_darken_update	Darkens screen via yiSetColorScale down to 0.3 then restores to 1.0 after frame 176.
+overlays/group11/09232/ovl_09232_1b18.c	func_01B01B18	doom_portal_part2_init	Starts particle part 2 at anchor + Y=1 with scale factor 0.057 and starts TkSetVibrateStream.
+overlays/group11/09232/ovl_09232_1bf8.c	func_01B01BF8	particle_step_pobject_alive	Updates world-view/screen matrices, selects particle heap, and steps PObject returning nonzero while alive.
+overlays/group11/09232/ovl_09232_next500_callbacks_1c80.c	func_01B01C80	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09232/ovl_09232_1cb0.c	func_01B01CB0	doom_chr_init	Allocates character 0x3015 (Grim Reaper), initializes motion sequence, and queries target bone 0x10 optpos.
+overlays/group11/09232/ovl_09232_01b01d98.c	func_01B01D98	doom_chr_update	Rebuilds Grim Reaper world matrix, sets Ch_SetOrgMatrix, and updates motion sequence until fade done.
+overlays/group11/09232/ovl_09232_1e50.c	func_01B01F58	reaper_plight_update	Updates point lights 0 and 3 at Grim Reaper anchor + light offset until fade completion.
+overlays/group11/09232/ovl_09232_2030.c	func_01B02030	doom_effect_setup	Sets up Doom arenas, OEF2 textures/SEs, P8 particle env, character 0x3015 data, anchor pos, and timed ring.
+overlays/group11/09232/ovl_09232_01b023c8.c	func_01B023C8	timed_effect_pause_ring_update	Pauses particle updates on 0 exec frames, updates screen/camera matrices and timed_effect_ring, and terminates on 0.
+overlays/group11/09232/ovl_09232_2d18.c	func_01B02D18	effect_debug_pad_transform_ctrl	Reads controller history via TkGetControlerHist to interactively edit debug pos/rot/scale transform.
+overlays/group11/09232/ovl_09232_3858.c	func_01B03858	effect_debug_spline_editor	Uses effect_debug_pad_transform_ctrl and op_spline_draw_path3 to interactively edit debug spline waypoints.
