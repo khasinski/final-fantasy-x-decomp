@@ -1062,7 +1062,7 @@ int op_et_chr_draw_off(Chr *key) {
 int op_et_draw_flags_switch(Chr *key, int off)
 {
     int i = opus_get_chr_status_index(key, 0, 0);
-    register uptr r2 __asm__("$2"); /* DEBT(REG): form the character status address and backup byte in v0. */
+    OpCharacterStatus *status;
     int characterIndex;
     u8 *p;
     u8 old;
@@ -1070,22 +1070,22 @@ int op_et_draw_flags_switch(Chr *key, int off)
     if (i < 0) {
         return 0;
     }
-    r2 = (uptr)owu_chr_status;
-    i *= sizeof(OpCharacterStatus);
-    r2 = i + r2;
-    characterIndex = ((OpCharacterStatus *)r2)->characterIndex;
+    status = owu_chr_status;
+    status += i;
+    characterIndex = status->characterIndex;
     p = &owu_chr_drawoff[characterIndex];
     old = *p;
     if (off == 0) {
         sptr clearIndex = characterIndex;
-        register u8 *back __asm__("$3") = owu_chr_drawoff_back; /* DEBT(REG): keep the backup table base in v1. */
+        u8 *back = owu_chr_drawoff_back;
         u8 *restore;
+        u8 saved;
         __asm__("" : "+r"(clearIndex)); /* DEBT(ORDER): keep the two character indices distinct until address calculation. */
-        restore = (u8 *)(characterIndex + (sptr)back);
+        restore = back + characterIndex;
         clearIndex += (sptr)back;
-        r2 = *restore;
+        saved = *restore;
         *(u8 *)clearIndex = 0;
-        *p = (u8)r2 | 0x80;
+        *p = saved | 0x80;
     } else {
         u8 *back = owu_chr_drawoff_back;
         u8 m = old & 0x7F;
