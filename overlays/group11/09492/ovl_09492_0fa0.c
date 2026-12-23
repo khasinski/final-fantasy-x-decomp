@@ -4,7 +4,7 @@
 extern void effect_get_map_center(float *);
 extern double sqrt(double);
 
-int func_01B00FA0(float *out, float *start, float *end)
+int slice_dice_uw_intersect_arena(float *out, float *start, float *end)
 {
     float center[4];
     float a, b, c;

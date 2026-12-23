@@ -4,14 +4,14 @@
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_weight(int, int);
 
-void func_01B00EE0(int);
+void slice_dice_set_target_weights(int);
 
-void func_01B00ED8(void)
+void slice_dice_restore_target_weights(void)
 {
-    func_01B00EE0(1);
+    slice_dice_set_target_weights(1);
 }
 
-void func_01B00EE0(int a0)
+void slice_dice_set_target_weights(int a0)
 {
     int i;
 
@@ -20,7 +20,7 @@ void func_01B00EE0(int a0)
     }
 }
 
-void func_01B00F50(void)
+void slice_dice_afterimage_start(void)
 {
     TargetScene *w = D_01B09098;
 

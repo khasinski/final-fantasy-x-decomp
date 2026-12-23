@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 
-void func_01B02638(void)
+void slice_dice_afterimage_fade(void)
 {
     TargetScene *w = D_01B09098;
 

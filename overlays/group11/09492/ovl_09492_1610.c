@@ -46,10 +46,10 @@ typedef struct {
     frame->field; \
 })
 
-extern void func_01B013C0(TargetMotion_09492 *);
+extern void slice_dice_select_preset_waypoint(TargetMotion_09492 *);
 extern float effect_target_get_width(int);
 
-void func_01B01610(TargetMotion_09492 *motion)
+void slice_dice_compute_dash_path(TargetMotion_09492 *motion)
 {
     MotionVectors vectors;
     /* DEBT(REG): Keep the selected target in s2 across position queries. */
@@ -61,7 +61,7 @@ void func_01B01610(TargetMotion_09492 *motion)
     register float *rotation __asm__("$20");
 
     if (motion->preset != -1) {
-        func_01B013C0(motion);
+        slice_dice_select_preset_waypoint(motion);
         return;
     }
 
@@ -210,7 +210,7 @@ void func_01B01610(TargetMotion_09492 *motion)
                         dist = vec3_distance_xz(a0, position);
                     }
                     if (dist > 100.0f) {
-                        func_01B00FA0(vectors.intersection, vectors.pivot, position);
+                        slice_dice_uw_intersect_arena(vectors.intersection, vectors.pivot, position);
                         vectors.position[0] = vectors.intersection[0];
                         vectors.position[2] = vectors.intersection[2];
                         vectors.offset[0] = 0.0f;
@@ -276,7 +276,7 @@ void func_01B01610(TargetMotion_09492 *motion)
                         float *a1;
                         float *a2;
                         if (dist > h100) {
-                            func_01B00FA0(vectors.intersection, vectors.pivot, position);
+                            slice_dice_uw_intersect_arena(vectors.intersection, vectors.pivot, position);
                             {
                                 float f2 = vectors.intersection[0];
                                 float f1;

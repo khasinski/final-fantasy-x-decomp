@@ -13,8 +13,8 @@ extern u8 D_01B0EA20[];
 extern u8 D_01B71000[];
 
 extern void MsEffectTerminate(int);
-extern void func_01B00D88(void);
-extern void func_01B00ED8(void);
+extern void slice_dice_uw_init_state(void);
+extern void slice_dice_restore_target_weights(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -28,10 +28,10 @@ extern int effect_script_run(EffectScript *);
 extern void animated_particle_pool_init(void *, int);
 extern int animated_particle_pool_get_active_count(void);
 
-void func_01B00C68(P8Task *);
-void func_01B00D08(P8Task *);
+void slice_dice_script_task(P8Task *);
+void slice_dice_particle_task(P8Task *);
 
-int func_01B00B58(void)
+int slice_dice_scene_start(void)
 {
     u8 *base = D_01B71000;
     P8PppMgr *ctx = &D_01B08FD0;
@@ -43,20 +43,20 @@ int func_01B00B58(void)
     D_01B09098 = (TargetScene *)(base + 0x190000);
     ctx->cfg = P8ParticleConfig(D_01B0EA20, 0);
     particle_mgr_init(ctx, D_01B00040, base, 0x40000);
-    func_01B00D88();
+    slice_dice_uw_init_state();
     effect_script_start(&D_01B09018, D_01B00558);
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(func_01B00C68);
+    t = effect_task_alloc(slice_dice_script_task);
     t->group = 1;
     effect_task_enqueue(t);
     animated_particle_pool_init(base + 0x180000, 0x200);
-    t = effect_task_alloc(func_01B00D08);
+    t = effect_task_alloc(slice_dice_particle_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void func_01B00C68(P8Task *a0)
+void slice_dice_script_task(P8Task *a0)
 {
     TargetScene *w = D_01B09098;
     int r0;
@@ -68,12 +68,12 @@ void func_01B00C68(P8Task *a0)
     r1 = effect_motion_seq_update(&D_01B09078);
     if (r0 != 0 && r1 != 0) {
         w->done = 1;
-        func_01B00ED8();
+        slice_dice_restore_target_weights();
         effect_task_free(a0);
     }
 }
 
-void func_01B00D08(P8Task *task)
+void slice_dice_particle_task(P8Task *task)
 {
     TargetScene *w = D_01B09098;
     int r = particle_mgr_update(&D_01B08FD0, D_01B09014);

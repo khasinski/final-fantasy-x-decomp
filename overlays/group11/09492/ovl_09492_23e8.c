@@ -3,13 +3,13 @@
 #include "vu0.h"
 
 
-extern void func_01B01B70(TargetMotion_09492 *);
-extern int func_01B01C88(TargetMotion_09492 *);
-extern int func_01B01CE0(TargetMotion_09492 *);
-extern int func_01B01E18(TargetMotion_09492 *);
-extern int func_01B02078(TargetMotion_09492 *);
-extern void func_01B021B0(TargetMotion_09492 *);
-extern void func_01B02358(TargetMotion_09492 *);
+extern void slice_dice_dash_setup(TargetMotion_09492 *);
+extern int slice_dice_near_waypoint_3d(TargetMotion_09492 *);
+extern int slice_dice_near_dest_3d(TargetMotion_09492 *);
+extern int slice_dice_uw_dash_step_3d(TargetMotion_09492 *);
+extern int slice_dice_decel_step(TargetMotion_09492 *);
+extern void slice_dice_strike_start(TargetMotion_09492 *);
+extern void slice_dice_return_start(TargetMotion_09492 *);
 extern void effect_target_set_yaw(int, float);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_end(P8Motion *, int);
@@ -20,30 +20,30 @@ static __inline__ void copy_vec4(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B023E8(EffectScript *a0)
+void slice_dice_combo_update(EffectScript *a0)
 {
     float pos[4];
     TargetMotion_09492 *s = &D_01B09098->motion;
 
     switch (s->phase) {
     case 0:
-        func_01B01B70(s);
+        slice_dice_dash_setup(s);
         s->phase = 1;
         s->next++;
         break;
     case 1:
         {
-            int r1 = func_01B01E18(s);
-            int r2 = func_01B01C88(s);
+            int r1 = slice_dice_uw_dash_step_3d(s);
+            int r2 = slice_dice_near_waypoint_3d(s);
             if (r2 == 1 || r1 == 1) {
-                func_01B021B0(s);
+                slice_dice_strike_start(s);
                 s->phase = 2;
             }
         }
         break;
     case 2:
         {
-            int r1 = func_01B02078(s);
+            int r1 = slice_dice_decel_step(s);
             if (r1 == 1) {
                 if (s->next < s->count) {
                     s->phase = 0;
@@ -60,15 +60,15 @@ void func_01B023E8(EffectScript *a0)
         }
         break;
     case 3:
-        func_01B01B70(s);
+        slice_dice_dash_setup(s);
         s->phase = 4;
         break;
     case 4:
         {
-            int r1 = func_01B01E18(s);
-            int r2 = func_01B01CE0(s);
+            int r1 = slice_dice_uw_dash_step_3d(s);
+            int r2 = slice_dice_near_dest_3d(s);
             if (r2 == 1 || r1 == 1) {
-                func_01B02358(s);
+                slice_dice_return_start(s);
                 s->phase = 2;
             }
         }
