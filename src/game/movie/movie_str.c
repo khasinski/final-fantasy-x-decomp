@@ -280,11 +280,11 @@ void MovieViewer_PlayLoop(void)
         while (SndReportStandbyStatus(0) != 0) {
             movie_wait();
         }
-        if (({ s32 _x = _movm_D_0030DDF0->w50714;  _x; }) != 0) {
+        if (_movm_D_0030DDF0->w50714 != 0) {
             null_ac3_data_ten(0x5A, (MovieStrWork *)_movm_D_0030DDF0);
         }
         _movm_D_0030DDF0->w505C0 |= 0x200;
-        while ((_movm_D_0030DDF0->w505C0 & 0x100) != 0 || ({  _movm_D_0030DDF0->w50534 != 0; })) {
+        while ((_movm_D_0030DDF0->w505C0 & 0x100) != 0 || _movm_D_0030DDF0->w50534 != 0) {
             if ((_movm_D_0030DDF0->w505C0 & 8) != 0) {
                 goto end_outer; /* DEBT(GOTO): preserve ee-gcc CFG */
             }

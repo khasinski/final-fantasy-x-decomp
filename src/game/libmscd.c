@@ -1756,24 +1756,33 @@ int Cd_GetHddInstallSize(int type, int id)
     return 0;
 }
 
+/* Same record as sceCdSearchFile in libcdvd. */
+struct CdFileInfo {
+    u32 lsn;
+    u32 size;
+    char name[16];
+    u8 date[8];
+    u32 flag;
+};
+
 void file_offset_get(const u8 **src)
 {
-    int buf[12]; /* DEBT(PADDING): only the first two words are used */
+    struct CdFileInfo file;
 
     if (src != 0) {
-        while (sceCdSearchFile((struct CdFileInfo *)buf, src[0]) == 0) {
+        while (sceCdSearchFile(&file, src[0]) == 0) {
             TkSyncV(1);
         }
-        g_CdSectorBase = buf[0];
-        while (sceCdSearchFile((struct CdFileInfo *)buf, src[1]) == 0) {
+        g_CdSectorBase = file.lsn;
+        while (sceCdSearchFile(&file, src[1]) == 0) {
             TkSyncV(1);
         }
-        g_CdSearchFileInfo[0] = buf[0];
-        g_CdSearchFileInfo[1] = buf[1];
-        while (sceCdSearchFile((struct CdFileInfo *)buf, src[2]) == 0) {
+        g_CdSearchFileInfo[0] = file.lsn;
+        g_CdSearchFileInfo[1] = file.size;
+        while (sceCdSearchFile(&file, src[2]) == 0) {
             TkSyncV(1);
         }
-        g_CdSearchFileInfo[2] = buf[0];
-        g_CdSearchFileInfo[3] = buf[1];
+        g_CdSearchFileInfo[2] = file.lsn;
+        g_CdSearchFileInfo[3] = file.size;
     }
 }

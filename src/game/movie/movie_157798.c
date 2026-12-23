@@ -608,48 +608,46 @@ int Native_b004_MovieClose_Poll(void)
             g_MovieCloseStep = 1;
             /* fallthrough */
         case 1:
-            if (g_MovieWork->w50544 < 0) {
-                goto set40; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            g_MovieCloseStep = 2;
-            /* fallthrough */
-        case 2:
-            if (g_MovieWork->b5075D != 0) {
-                g_MovieCloseStep = 10;
-            } else {
-                if (g_MovieWork->b5075C != 0) {
-                    g_MovieCloseStep = 30;
-                    goto step30; /* DEBT(GOTO): structured if/loop likely original */
-                }
-                g_MovieCloseStep = 3;
+            if (g_MovieWork->w50544 >= 0) {
+                g_MovieCloseStep = 2;
                 /* fallthrough */
-            case 3:
-                if (syncStrCheck(g_MovieWork) != 0) {
+            case 2:
+                if (g_MovieWork->b5075D != 0) {
+                    g_MovieCloseStep = 10;
+                } else {
+                    if (g_MovieWork->b5075C != 0) {
+                        g_MovieCloseStep = 30;
+                        goto step30; /* DEBT(GOTO): structured if/loop likely original */
+                    }
+                    g_MovieCloseStep = 3;
+                    /* fallthrough */
+                case 3:
+                    if (syncStrCheck(g_MovieWork) != 0) {
+                        break;
+                    }
+                    EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->w50544);
+                    g_MovieCloseStep = 40;
+                    goto step40; /* DEBT(GOTO): structured if/loop likely original */
+                case 10:
+                }
+                if (syncStrCheckPC_HDD(g_MovieWork) != 0) {
                     break;
                 }
                 EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->w50544);
                 g_MovieCloseStep = 40;
-                goto step40; /* DEBT(GOTO): structured if/loop likely original */
-            case 10:
+                goto step40; /* DEBT(GOTO): preserve ee-gcc CFG */
+            case 30:
+            step30:
+                if (sceCdPause() == 0) {
+                    break;
+                }
+                g_MovieCloseStep = 35;
+                /* fallthrough */
+            case 35:
+                if (syncStrCheck(g_MovieWork) != 0) {
+                    break;
+                }
             }
-            if (syncStrCheckPC_HDD(g_MovieWork) != 0) {
-                break;
-            }
-            EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->w50544);
-            g_MovieCloseStep = 40;
-            goto step40; /* DEBT(GOTO): preserve ee-gcc CFG */
-        case 30:
-        step30:
-            if (sceCdPause() == 0) {
-                break;
-            }
-            g_MovieCloseStep = 35;
-            /* fallthrough */
-        case 35:
-            if (syncStrCheck(g_MovieWork) != 0) {
-                break;
-            }
-        set40:
             g_MovieCloseStep = 40;
             /* fallthrough */
         case 40:
