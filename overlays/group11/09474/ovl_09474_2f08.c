@@ -22,7 +22,7 @@ extern WorkA480 *D_01B0A480;
 extern u8 D_01B0A2F8[];
 
 extern EffObj_09474_2f08 *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(void *, EffObj_09474_2f08 *, int, int, int, int, float);
+extern int particle_mgr_start(void *, EffObj_09474_2f08 *, int, int, int, int, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);

@@ -36,7 +36,7 @@ retry:
         case 1:
             if (o->timer <= 0) {
                 o->state = 10;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 10:
@@ -48,7 +48,7 @@ retry:
         case 11:
             if (o->timer <= 0) {
                 o->state = 20;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 20:
@@ -73,7 +73,7 @@ retry:
                 sceVu0AddVector(&o->matrix.position, &o->throwStart, &o->throwPath);
                 o->matrix.position.w = 1.0f;
                 o->state = 30;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 30:

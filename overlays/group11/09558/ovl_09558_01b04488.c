@@ -1,54 +1,32 @@
 #include "scene.h"
 
-void func_01B0B310(void *a0);
-void func_01B0B408(void *a0);
-void func_01B0CB30(void *a0);
-void func_01B0CBD8(void *a0);
-void EgoListItm_unlink(void *a0);
-
-void passado_needle_hit_task(SecondaryTask *task)
+void passado_needle_hit_task(EgoTaskCall *call)
 {
-    /* DEBT(PADDING): Reserve the stack quadword before the teardown arguments. */
-    u32 pad[4];
-    SecondaryEffect *s = task->work;
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
+    SecondaryEffect *s = call->context;
 
 top:
     switch (s->state) {
     case 0:
         s->timer = 2;
         s->state++;
+        /* fallthrough */
     case 1:
         if (s->timer > 0) {
             break;
         }
-        s->state = 0x2710;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 0x2710:
-        if ((s->flags & 4) != 0) {
-            void *p20 = &s->transform;
-            void *p180 = &s->origin;
-            void *p1B0 = &s->scale;
-            void *a0 = p20;
-            void *a1;
-            void *a2;
-            void *a3;
-            void *a4;
-            void *a5;
-            void *a6;
-            func_01B0CBD8(&a0);
-            a1 = p20;
-            func_01B0CB30(&a1);
-            a2 = p180;
-            func_01B0B408(&a2);
-            a3 = p180;
-            func_01B0B310(&a3);
-            a4 = p1B0;
-            func_01B0B408(&a4);
-            a5 = p1B0;
-            func_01B0B310(&a5);
-            a6 = task->task;
-            EgoListItm_unlink(&a6);
-            s->state = 0x4E20;
+        s->state = 10000;
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+    case 10000:
+        if ((s->part.flags & 4) != 0) {
+            ego_std_mat_detach(&s->transform);
+            ego_std_mat_free(&s->transform);
+            ego_vec_detach(&s->origin);
+            ego_vec_free(&s->origin);
+            ego_vec_detach(&s->scale);
+            ego_vec_free(&s->scale);
+            ego_task_unlink(call->task);
+            s->state = 20000;
         }
         break;
     }

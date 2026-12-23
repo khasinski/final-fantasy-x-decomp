@@ -1963,20 +1963,9 @@ void opus_free_resource(OpusPool *pool, struct Oef2Hdr *key) {
     }
 }
 
-static inline void opusSetCharacterParticipants(OpEffectStatus *e, int key)
-{
-    int ci = op_et_chr_slot(key);
-    register OpCharacterStatus *c __asm__("$5"); /* DEBT(REG): keep the selected status in a1 for both character-index reads. */
-    e->targetCount = 1;
-    c = &owu_chr_status[ci];
-    __asm__ volatile("" : "+r"(c)); /* DEBT(ORDER): finish the slot count store before reading the character index. */
-    e->targets[0] = c->characterIndex;
-    e->sourceCount = 1;
-    e->sources[0] = c->characterIndex;
-}
-
 int opus_get_eff_status_index(int key, int resourceIndex, int add)
 {
+    OpCharacterStatus *status;
     u8 resource = resourceIndex;
     int i;
     int j;
@@ -2017,7 +2006,11 @@ int opus_get_eff_status_index(int key, int resourceIndex, int add)
                         e->sources[0] = MsGetEff2Chr(key);
                         e->sourceCount = 1;
                     } else {
-                        opusSetCharacterParticipants(e, key);
+                        status = &owu_chr_status[op_et_chr_slot(key)];
+                        e->targetCount = 1;
+                        e->targets[0] = status->characterIndex;
+                        e->sourceCount = 1;
+                        e->sources[0] = status->characterIndex;
                     }
                 } else {
                     e->targetCount = 1;
@@ -2027,7 +2020,11 @@ int opus_get_eff_status_index(int key, int resourceIndex, int add)
                 }
                 return i;
             } else {
-                opusSetCharacterParticipants(e, key);
+                status = &owu_chr_status[op_et_chr_slot(key)];
+                e->targetCount = 1;
+                e->targets[0] = status->characterIndex;
+                e->sourceCount = 1;
+                e->sources[0] = status->characterIndex;
                 return i;
             }
         }

@@ -64,7 +64,7 @@ again:
     case 1:
         if (st->batch.timer <= 0) {
             st->batch.phase = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:

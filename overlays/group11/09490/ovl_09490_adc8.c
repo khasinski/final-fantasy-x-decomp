@@ -1,5 +1,6 @@
 #include "trail_draw.h"
 #include "trail_scene.h"
+#include "shape_player_gated.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
@@ -50,8 +51,6 @@ void animated_particle_pool_update_gated(P8Task *task) {
 
     for (i = 0; i < D_01B10478; i++, p++) {
         float sc;
-        ShapePlayer *sub;
-        ShapeAnimation *anim;
         ShapeFrame *frame;
         s32 show;
 
@@ -126,45 +125,15 @@ void animated_particle_pool_update_gated(P8Task *task) {
             draw->color.word = p->endColor.packed;
         }
 
-        sub = &p->animation;
-        anim = sub->data;
-        frame = &anim->frames[sub->frame];
-        {
-            ShapeFrame *cur_frame;
-            if (Sg_GetCurExecFrames() == 0 && sub->frame <= 0) {
-                cur_frame = &anim->frames[0];
-            } else {
-                if (Sg_GetCurExecFrames() != 0 && sub->playing != 0) {
-                    sub->timer -= 0x200;
-                    if ((s16)sub->timer <= 0) {
-                        u16 old_idx = sub->frame;
-                        sub->frame = old_idx + 1;
-                        if (sub->frame >= anim->packetCount) {
-                            if (frame->flags & 0x80) {
-                                sub->frame = 0;
-                            } else {
-                                sub->frame = old_idx;
-                                sub->playing = 0;
-                                cur_frame = frame;
-                                goto skip_frame; /* DEBT(GOTO): preserve ee-gcc CFG */
-                            }
-                        }
-                        frame = &anim->frames[sub->frame];
-                        sub->timer = frame->duration;
-                    }
-                }
-                cur_frame = frame;
-            }
-skip_frame:
-            show = 1;
-            if (p->life < 0) {
-                show = p->animation.playing;
-            }
-            if (show == 1) {
-                draw->packet = op_shape_draw((u8 *)p->animation.data + cur_frame->offset, draw);
-            } else {
-                p->life = 1;
-            }
+        frame = ShapePlayerTickGated(&p->animation);
+        show = 1;
+        if (p->life < 0) {
+            show = p->animation.playing;
+        }
+        if (show == 1) {
+            draw->packet = op_shape_draw((u8 *)p->animation.data + frame->offset, draw);
+        } else {
+            p->life = 1;
         }
 
         if (p->life > 0) {

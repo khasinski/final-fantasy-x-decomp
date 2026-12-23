@@ -45,11 +45,7 @@ void energy_rain_vault_step(EffectScript *a0)
         s1->i54B0--;
     }
     s2 = s1->vF60;
-    {
-        float *pfd0 = s1->vFD0;
-        /* DEBT(ORDER): Compute the vector address before the transform setup. */
-        VU0_ADD_XYZ_INPLACE(s2, pfd0);
-    }
+    VU0_ADD_XYZ_INPLACE(s2, s1->vFD0);
 
     if (s1->i54B0 == 8) {
         effect_motion_seq_init(-1, &D_01B09338, D_01B008A0);

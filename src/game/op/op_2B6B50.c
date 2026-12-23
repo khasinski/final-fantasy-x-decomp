@@ -678,34 +678,18 @@ sptr op1_mdc_ref_nolight(MdcHdr *mdc, OpMdDrawReq *req, void *m2, void *m3, void
 
 int op_mdc_triangle_count(MdcHdr *mdc)
 {
-    int n = mdc->count;
-    int i = 0;
+    int total = 0;
+    int i;
     MdcModelEntry *e = mdc->entries;
-    register int total __asm__("$6") = 0; /* DEBT(REG): accumulate triangle counts in a2 */
+    MdcTriangleGroup *group;
 
-    if (n != 0) {
-        int count = n;
-        int triangleType = MDC_TRIANGLE_GROUP;
-        int stride = sizeof(MdcTriangle);
-
-        do {
-            MdcTriangleGroup *p = mdcTriangleGroups(mdcModel(e));
-            register int tag __asm__("$3"); /* DEBT(REG): test the primitive type through v1 */
-
-            e++;
-            tag = p->type;
-            if (tag == triangleType) {
-                do {
-                    int k = p->count;
-
-                    total += k;
-                    n = k * stride;
-                    p = (MdcTriangleGroup *)((u8 *)p + n);
-                    p++;
-                } while (p->type == triangleType);
-            }
-            i++;
-        } while (i < count);
+    for (i = 0; i < mdc->count; e++, i++) {
+        group = mdcTriangleGroups(mdcModel(e));
+        while (group->type == MDC_TRIANGLE_GROUP) {
+            total += group->count;
+            group = (MdcTriangleGroup *)((u8 *)group + group->count * sizeof(MdcTriangle));
+            group++;
+        }
     }
     return total;
 }
@@ -849,14 +833,8 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
     opMdCopyRequest(reqBuf, reqPtr);
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
-    {
-        register uptr p34 __asm__("$2") = (uptr)reqBuf->packet;
-        uptr mask = EE_ADDRESS_MASK & ~(uptr)0x3F;
-        void *points = reqBuf->geometry.tables.points;
-        p34 = (p34 + 0x3F) & mask;
-        reqBuf->packet = (u8 *)p34;
-        OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, points);
-    }
+    reqBuf->packet = (u8 *)(((uptr)reqBuf->packet + 0x3F) & (EE_ADDRESS_MASK & ~(uptr)0x3F));
+    OP_MD_RESOLVE_GEOMETRY(reqBuf, omd, reqBuf->geometry.tables.points);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
@@ -967,25 +945,15 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
         switch ((s8)ptByte) {
             case OMD_G3:
             case OMD_G3L:
+                MODEL_DRAW(spr)->dma[0] = 0x20000009ULL;
+                MODEL_RENDER(spr)->primitiveTag.control = 0x8025C00000008001ULL;
+                MODEL_RENDER(spr)->primitiveTag.registers = 0x414141EEULL;
+                count = prim->pc;
+                g_OpDrawStats.submittedTriangles += count;
                 {
-                    u64 dmaTag = 0x20000009ULL;
-                    u64 tag0 = 0x8025C00000008001ULL;
-                    u64 reglist;
-                    MODEL_DRAW(spr)->dma[0] = dmaTag;
-                    reglist = 0x414141EEULL;
-                    MODEL_RENDER(spr)->primitiveTag.control = tag0;
-                    MODEL_RENDER(spr)->primitiveTag.registers = reglist;
-                }
-                {
-                    OpDrawStats *st = &g_OpDrawStats;
-                    s32 c = st->submittedTriangles;
-                    s32 litVal = OMD_G3L;
-                    s32 pt;
-                    count = prim->pc;
-                    st->submittedTriangles = c + count;
-                    pt = prim->ptype;
+                    s32 pt = prim->ptype;
                     prim++;
-                    if (pt == litVal) {
+                    if (pt == OMD_G3L) {
                         goto lit_tri_untex; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 }
@@ -1009,10 +977,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                 OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
             }
             count = prim->pc;
-            {
-                OpDrawStats *st = &g_OpDrawStats;
-                st->submittedTriangles += count;
-            }
+            g_OpDrawStats.submittedTriangles += count;
             {
                 s32 pt = prim->ptype;
                 prim++;
@@ -1062,16 +1027,14 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                 u32 *savePtr = &savedPacket;
                 u32 packetWord;
                 s32 pt;
-                s32 litVal;
                 __asm__("" : "+r"(savePtr)); /* DEBT(ORDER): compute &savedPacket before addu */
                 g_OpDrawStats.submittedQuads = c + count;
                 packetWord = modelPacketWord(spr2);
                 *savePtr = packetWord;
                 pt = prim->ptype;
                 __asm__(""); /* DEBT(ORDER): lb pt before li 7 */
-                litVal = OMD_GT4L;
                 prim++;
-                if (pt == litVal) {
+                if (pt == OMD_GT4L) {
                     goto lit_quad_tex; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             }
@@ -1145,22 +1108,12 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
     }
 
     {
-        s32 s1e0 = MODEL_RENDER(spr)->triangles;
-        OpDrawStats *st = &g_OpDrawStats;
-        s32 c4 = st->drawnTriangles;
-        s32 idx = g_OpScratchStackIdx;
-        c4 += s1e0;
-        {
-            s32 c3 = st->drawnQuads;
-            st->drawnTriangles = c4;
-            idx--;
-            {
-                s32 s1e4 = MODEL_RENDER(spr)->quads;
-                g_OpScratchStackIdx = idx;
-                c3 += s1e4;
-                st->drawnQuads = c3;
-            }
-        }
+        int depth;
+
+        g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
+        g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
+        depth = g_OpScratchStackIdx;
+        g_OpScratchStackIdx = depth - 1;
     }
     return MODEL_RENDER(spr)->state.request.packet;
 }
@@ -1460,10 +1413,9 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
             if (omd->nc != 0) {
                 u32 f20 = flags & 0x20;
                 if (f20 == 0) {
-                    vcnt = (uptr)mtxBuf;
                     nbS1 = MODEL_RENDER(spr)->normals;
-                    op_matrix_light4_vector((u8 *)vcnt, reqBuf->lightPositions, reqBuf->localMatrix);
-                    OP_MD_LOAD_LIGHT_MATRICES((u8 *)vcnt, reqBuf);
+                    op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
+                    OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                     {
                         u8 *nsrc = reqBuf->geometry.tables.normals;
                         ncnt = omd->nc;
@@ -1589,18 +1541,12 @@ next_prim:
             MODEL_RENDER(spr)->primitiveTag.registers = reglist8;
         }
         OP_MD_KICK_STATE(spr2);
+        count = prim->pc;
+        g_OpDrawStats.submittedQuads += count;
         {
-            s32 c;
-            s32 litVal;
-            s32 pt;
-            count = prim->pc;
-            c = g_OpDrawStats.submittedQuads;
-            litVal = OMD_G4L;
-            c += count;
-            g_OpDrawStats.submittedQuads = c;
-            pt = prim->ptype;
+            s32 pt = prim->ptype;
             prim++;
-            if (pt == litVal) {
+            if (pt == OMD_G4L) {
                 goto lit_quad_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
@@ -1617,18 +1563,12 @@ next_prim:
             ncnt = (sptr)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)ncnt, reqBuf);
         }
+        count = prim->pc;
+        g_OpDrawStats.submittedQuads += count;
         {
-            s32 c;
-            s32 litVal;
-            s32 pt;
-            count = prim->pc;
-            c = g_OpDrawStats.submittedQuads;
-            litVal = OMD_GT4L;
-            c += count;
-            g_OpDrawStats.submittedQuads = c;
-            pt = prim->ptype;
+            s32 pt = prim->ptype;
             prim++;
-            if (pt == litVal) {
+            if (pt == OMD_GT4L) {
                 goto lit_quad_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
@@ -1678,19 +1618,16 @@ next_prim:
             OP_MD_OT_UV_SCROLL(spr2, texTabLocal, scrollU, scrollV);
         }
         {
-            u64 dma76 = 0x70000006ULL;
             u64 p10;
-            u64 six;
-            MODEL_DRAW(spr)->dma[0] = dma76;
+            MODEL_DRAW(spr)->dma[0] = 0x70000006ULL;
             MODEL_DRAW(spr)->gif[0] = 0x5000000000008001ULL;
             MODEL_EXTRA(spr)->primitive.data = ((OmdExtendedGroup *)prim)->primitive;
             p10 = ((OmdExtendedGroup *)prim)->tex0;
             if (p10 == 0) {
                 p10 = ((ModelPackedTex *)spr)->tex0.data;
             }
-            six = 6ULL;
             MODEL_EXTRA(spr)->tex0.data = p10;
-            MODEL_EXTRA(spr)->tex0.reg = six;
+            MODEL_EXTRA(spr)->tex0.reg = 6ULL;
         }
         {
             /* Saves the EE register over the call below. */

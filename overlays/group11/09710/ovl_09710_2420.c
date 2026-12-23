@@ -25,12 +25,11 @@ int macalania_spring3_s2_ripple_init(Slot80 *p)
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.07624399662017822f;
-    /* DEBT(ORDER): Keep p live across this instruction boundary. */
-    __asm__("" : "+r"(p));
     p->pose.scale[3] = 1.0f;
 
     if (idx == 0 && D_01B013E0 >= 0x3B1) {
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.0609951987862587f;
+        p->pose.scale[3] = 1.0f;
     }
     return 1;
 }

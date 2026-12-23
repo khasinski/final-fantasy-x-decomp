@@ -7,11 +7,6 @@
 
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-static inline void copy_vec_m(void *dst, void *src) {
-    MMI_COPY_LQ_A3_SRC(src);
-    OVL_SQ_A3_M(dst);
-}
-
 void blitz_ace_ball_toss_init(void)
 {
     float v0[4];
@@ -22,7 +17,7 @@ void blitz_ace_ball_toss_init(void)
     float a;
     u8 *s0;
 
-    copy_vec_m(v0, s3);
+    copy_vec(v0, s3);
     v1[0] = 0.0f;
     a = *(float *)(s2 + 0x1F10) + 2.3561945f;
     if (a > 3.1415927f) {
