@@ -86,38 +86,37 @@ typedef struct {
     EgoChrOvr *arg2;
 } DrawFrame_09470_4bb0;
 
-/* Keep repeated stack addresses local to each vector-library call. */
-static __inline__ DrawFrame_09470_4bb0 *draw_frame(DrawFrame_09470_4bb0 *frame)
+/* Vector helpers; each returns the vector that was written. */
+static __inline__ float *vec_normalize(float *v)
 {
-    register DrawFrame_09470_4bb0 *base __asm__("$29") = frame; /* DEBT(REG): pin to match ee-gcc register allocation */
-    __asm__("" : "+r"(base)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    return base;
+    sceVu0Normalize(v, v);
+    return v;
 }
-/* Keep the in-place vector calls in their original argument registers. */
-#define NORMALIZE_ROW(stack, index)                                                                \
-    {                                                                                              \
-        float *row = draw_frame(stack)->mtx[index];                         \
-        sceVu0Normalize(row, row);                                                                   \
-    }
 
-#define NEGATE_ROW(stack, index)                                                                   \
-    {                                                                                              \
-        float *row = draw_frame(stack)->mtx[index];                         \
-        __asm__("" :  :  : "$f12");                                                        /* DEBT(ORDER): barrier to match ee-gcc scheduling */ \
-        {                                                                                          \
-            register float factor __asm__("$f12") = -1.0f;                                         /* DEBT(REG): pin to match ee-gcc register allocation */ \
-                                                      \
-            sceVu0ScaleVector(row, row, factor);                                                       \
-        }                                                                                          \
-    }
+static __inline__ float *vec_scale(float *v, float factor)
+{
+    sceVu0ScaleVector(v, v, factor);
+    return v;
+}
 
-#define TRANSFORM_LIGHT(stack, index)                                                              \
-    {                                                                                              \
-        float *row = draw_frame(stack)->light_dir[index];                   \
-        DrawFrame_09470_4bb0 *fm = (stack);                                           \
-        __asm__("" :  :  : "$5");                                                  /* DEBT(ORDER): barrier to match ee-gcc scheduling */ \
-        sceVu0ApplyMatrix(row, fm->mtx, row);                                                          \
-    }
+static __inline__ float *vec_transform(float *v, float (*matrix)[4])
+{
+    sceVu0ApplyMatrix(v, matrix, v);
+    return v;
+}
+
+static __inline__ float *light_get_color(int index, float *color)
+{
+    Sg_LightGetColor(index, color);
+    return color;
+}
+
+static __inline__ float *light_get_dir(int index, float *direction)
+{
+    Sg_LightGetDir(index, direction);
+    direction[3] = 0.0f;
+    return direction;
+}
 
 void EgoChrOvr_visit(Visitor_09470_4bb0 *visitor)
 {
@@ -167,47 +166,22 @@ void EgoChrOvr_visit(Visitor_09470_4bb0 *visitor)
         Ch_TextureLoadClut(node->owner->chr, -1);
     }
 
-    {
-        int index = 0;
-        register DrawFrame_09470_4bb0 *fm __asm__("$29") = &frame; /* DEBT(REG): pin to match ee-gcc register allocation */
-        Sg_LightGetColor(index, fm->light_col[0]);
-    }
-    Sg_LightGetColor(1, draw_frame(&frame)->light_col[1]);
-    Sg_LightGetColor(2, draw_frame(&frame)->light_col[2]);
-    Sg_LightGetColor(3, draw_frame(&frame)->light_col[3]);
+    light_get_color(0, frame.light_col[0]);
+    light_get_color(1, frame.light_col[1]);
+    light_get_color(2, frame.light_col[2]);
+    light_get_color(3, frame.light_col[3]);
+    light_get_dir(0, frame.light_dir[0]);
+    light_get_dir(1, frame.light_dir[1]);
+    light_get_dir(2, frame.light_dir[2]);
 
-    Sg_LightGetDir(0, draw_frame(&frame)->light_dir[0]);
-    {
-        float *d1 = draw_frame(&frame)->light_dir[1];
-        frame.light_dir[0][3] = 0.0f;
-        Sg_LightGetDir(1, d1);
-    }
-    {
-        float *d2 = draw_frame(&frame)->light_dir[2];
-        frame.light_dir[1][3] = 0.0f;
-        Sg_LightGetDir(2, d2);
-    }
-    draw_frame(&frame)->light_dir[2][3] = 0.0f;
-
+    /* Light directions in the space of the model. */
     sceVu0InversMatrix(frame.mtx, node->transform->matrix);
-
-    NORMALIZE_ROW(&frame, 0);
-    {
-        float factor = -1.0f;
-        __asm__("" : "+f"(factor)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        {
-            float *row = draw_frame(&frame)->mtx[0];
-            sceVu0ScaleVector(row, row, factor);
-        }
-    }
-    NORMALIZE_ROW(&frame, 1);
-    NEGATE_ROW(&frame, 1);
-    NORMALIZE_ROW(&frame, 2);
-    NEGATE_ROW(&frame, 2);
-
-    TRANSFORM_LIGHT(&frame, 0);
-    TRANSFORM_LIGHT(&frame, 1);
-    TRANSFORM_LIGHT(&frame, 2);
+    vec_scale(vec_normalize(frame.mtx[0]), -1.0f);
+    vec_scale(vec_normalize(frame.mtx[1]), -1.0f);
+    vec_scale(vec_normalize(frame.mtx[2]), -1.0f);
+    vec_transform(frame.light_dir[0], frame.mtx);
+    vec_transform(frame.light_dir[1], frame.mtx);
+    vec_transform(frame.light_dir[2], frame.mtx);
 
     sceVu0MulMatrix(frame.mtx, D_01B00840, node->transform->matrix);
 

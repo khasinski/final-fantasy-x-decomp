@@ -54,13 +54,7 @@ void BUILD_BOUNDS(void)
     sceVu0UnitMatrix(&m0[0][0]);
     sceVu0RotMatrix(&m0[0][0], &m0[0][0], rot);
 
-    {
-        float sc = 0.100000001f;
-        float *dst;
-        dst = m0[3];
-        /* DEBT(ORDER): Materialize the translation address before transferring the scale. */
-        OVL_SCALE_XYZ_F(dst, v0, sc, bits);
-    }
+    OVL_SCALE_XYZ_F(m0[3], v0, 0.1f, bits);
 
     sceVu0InversMatrix(&m1[0][0], &m0[0][0]);
 
@@ -74,9 +68,6 @@ void BUILD_BOUNDS(void)
     pmax[3] = 1.0f;
     yiRectToOMD(BOUNDS_BUFFER, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
 
-    {
-        float *minimum = scene->bounds.min;
-        MMI_COPY_VEC_A3(minimum, pmin);
-    }
+    MMI_COPY_VEC_A3(scene->bounds.min, pmin);
     MMI_COPY_VEC_A3(scene->bounds.max, pmax);
 }

@@ -114,7 +114,7 @@ retry:
             trail->opacity -= 0.06666667f;
             if (trail->opacity <= 0) {
                 trail->state = 0x1000;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             opacity = trail->opacity;
         } else {

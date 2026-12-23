@@ -70,13 +70,13 @@ retry:
 
             s->timer = 30;
             s->state = 20;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         case 20:
             if (s->timer <= 0) {
                 s->timer = 130;
                 s->state = 10;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 10:
@@ -110,7 +110,7 @@ retry:
                     ego_part_stop(&s->blast);
                 }
                 s->state = 10000;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 10000:

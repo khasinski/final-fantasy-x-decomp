@@ -222,52 +222,34 @@ void *op_oef2_obj_a_get(Oef2Hdr *resource, int table, int index)
 }
 
 /* DEBT(CAST): Byte offsets preserve the EE address calculation order for counts and pointer slots. */
-s32 op_oef2_a_set(Oef2Hdr *base_, s32 kind_, s32 idx, void *val)
+s32 op_oef2_a_set(Oef2Hdr *hdr, s32 kind, s32 idx, void *val)
 {
-    Oef2Hdr *base = base_;
-    s32 kind = kind_;
-    s32 ret;
-    register u32 off __asm__("$2");
-    register u8 *p __asm__("$5");
+    u8 *p;
+    s32 n;
 
     switch (kind) {
     case 2:
-        ret = 0;
-        break;
+        return 0;
     case 3:
-        ret = 0;
-        break;
+        return 0;
     case 6:
-        ret = 0;
-        break;
-    default: {
-        off = kind << 1;
-        p = (u8 *)base + off;
-        __asm__("" :  : "r"(p));
-        off = *(s16 *)(p + offsetof(Oef2Hdr, cnt));
-        if ((s32)off != 0) {
-            register s32 ok __asm__("$3") = idx < (((s32)off + 3) & 0xFC);
-            if (ok) {
-                goto set; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-        }
-        ret = 0;
-        break;
+        return 0;
     }
+    p = (u8 *)hdr + kind * sizeof(hdr->cnt[0]);
+    n = *(s16 *)(p + offsetof(Oef2Hdr, cnt));
+    if (n == 0) {
+        return 0;
     }
-    return ret;
-set: {
-    u32 ioff = idx * sizeof(u32);
-    s32 one;
-    off = kind * sizeof(base->off[0]);
-    p = (u8 *)base->off + off;
-    __asm__("" :  : "r"(p));
-    p = (u8 *)(*(u32 *)p + (uptr)base);
-    one = 1;
-    p += ioff;
+    n = (n + 3) & 0xFC;
+    if (idx >= n) {
+        return 0;
+    }
+    p = (u8 *)hdr + kind * sizeof(hdr->off[0]);
+    p = (u8 *)(uptr)*(u32 *)p;
+    p += (uptr)hdr;
+    p += idx * sizeof(u32);
     *(u32 *)p = DISC_ADDR(val);
-    return one;
-}
+    return 1;
 }
 
 void op_oef2_tex0_remap(Oef2Hdr *base, int a1, int a2, int a3, int a4)

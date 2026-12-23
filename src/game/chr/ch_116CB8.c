@@ -340,14 +340,13 @@ Pkt16 *Ch_TextureSendSpecular(Pkt16 *pkt)
     return pkt + 1;
 }
 
-/* DEBT(CAST): integer-width views follow the existing shared interfaces. */
 void Ch_TextureSetup(Chr *chr)
 {
     ChrParamSub *parameters;
     u8 *work;
 
     parameters = chr->param->textures;
-    if ((parameters != 0) && ((u16) parameters->version >= 0x1029U))
+    if ((parameters != 0) && (parameters->version >= 0x1029U))
     {
         work = user_malloc((parameters->linkCount * sizeof(ChrTextureInfo)) + (parameters->paletteCount * sizeof(ChrTextureUpload)) + (parameters->imageCount * sizeof(ChrTextureUpload)), 6, g_ChrTextureSrcFileName, 0x170);
         memset(work, 0, Sg_MemGetSize(work));

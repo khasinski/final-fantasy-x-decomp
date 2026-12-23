@@ -36,7 +36,7 @@ loop:
         g_fn_ba8(&msg0);
         if (msg0.b != 0) {
             *(u32 *)(s0 + 0x18) = 20;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20: {
@@ -62,7 +62,7 @@ loop:
         g_fn_ba8(&msg1);
         if (msg1.b != 0) {
             *(u32 *)(s0 + 0x18) = 40;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 40: {

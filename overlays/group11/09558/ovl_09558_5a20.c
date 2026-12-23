@@ -1,36 +1,57 @@
 #include "model_node.h"
-#include "ffx/model_draw.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
+struct OmdH;
+extern u8 *op1_md_draw(struct OmdH *, OpMdDrawReq *);
 
-void EgoOmd_visit(EgoIter *visit) {
-    float mat[16];
-    NodeDrawRequest pkt;
+/* OpMdDrawReq as plain words; the texture offset (u, v) is one 64-bit word. */
+typedef struct {
+    s32 flags;
+    void *workBuffer;
+    u16 drawId, pad0A;
+    u32 textureOffsets;
+    unsigned long uv;
+    u32 color, specular;
+    void *matrix, *lightColors, *lightPositions, *localMatrix;
+    void *viewMatrix;
+    u8 *packet;
+    void *positions, *normals;
+    u32 x40;
+    void *secondMatrix;
+    u32 x48;
+    u8 baseLevel, lightLevel;
+    u8 pad4E[0x22];
+} __attribute__((aligned(8))) MeshDrawRequest;
+
+void EgoOmd_visit(EgoIter *visit)
+{
+    float mat[4][4];
+    MeshDrawRequest pkt;
+
     EgoVisitChildren(visit);
     if (visit->done & 1) {
         MeshDraw *draw = (MeshDraw *)visit->cur;
         MeshData *mesh = draw->mesh;
 
         pkt.flags = 0x1C;
-        pkt.x1C = 0;
-        pkt.points = (u8 *)mesh + mesh->pointsOffset;
+        pkt.specular = 0;
+        pkt.positions = (u8 *)mesh + mesh->positions;
         pkt.drawId = mesh->drawId;
-        pkt.x3C = (u8 *)mesh + mesh->offset0C;
-        pkt.x0C = 0;
-        pkt.packetStart = g_SgPacketPtr;
+        pkt.normals = (u8 *)mesh + mesh->normals;
+        pkt.textureOffsets = 0;
+        pkt.workBuffer = g_SgPacketPtr;
         pkt.color = draw->color;
-        /* DEBT(CAST): Clear both aligned UV words with the original single sd. */
-        *(unsigned long *)&pkt.u = 0;
+        pkt.uv = 0;
         pkt.x40 = 0;
         sceVu0MulMatrix(mat, D_01B00B40, draw->transform->mA0);
 
         pkt.matrix = mat;
         pkt.packet = D_01B00048;
-        pkt.x44 = 0;
+        pkt.secondMatrix = 0;
         pkt.lightColors = mat;
         pkt.lightPositions = mat;
         pkt.localMatrix = mat;
-        D_01B00048 = op1_md_draw((OmdH *)mesh, nodeRequest(&pkt));
+        D_01B00048 = op1_md_draw((struct OmdH *)mesh, (OpMdDrawReq *)&pkt);
     }
 }

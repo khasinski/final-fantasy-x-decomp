@@ -490,11 +490,10 @@ int MsGetChrMoveAccelPos(BtlChr *chr, float offset, int frame, float *target, fl
     return ret;
 }
 
-/* DEBT(CAST): signed/width views follow the existing shared interfaces. */
 s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
 {
     s32 result;
-    s32 saved_state;
+    s8 saved_state;
     BtlChr *chr;
     s32 event;
     s32 status;
@@ -504,8 +503,8 @@ s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
     result = 0;
     if (b >= 0)
     {
-        saved_state = (s32) chr->heightOn;
-        saved_flag = (s8) chr->waitMotionFlag;
+        saved_state = chr->heightOn;
+        saved_flag = chr->waitMotionFlag;
         chr->doubleAttackDistance = chr->nextDoubleAttackDistance;
         chr->heightOn = 0;
         chr->waitMotionFlag = 0;
@@ -516,13 +515,13 @@ s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
         }
         if (c != 0)
         {
-            chr->fAB2 = (u8) d;
+            chr->fAB2 = d;
             chr->motionPlaying = 1;
         }
         if (MsGetRamChrMonster(a) != 0)
         {
             MsAtelRequestInit();
-            if ((s8) chr->motionRequestOn == 1)
+            if (chr->motionRequestOn == 1)
             {
                 MsAtelRequestAdd(3, a, 0x40, b);
                 MsAtelRequestAdd(2, 1, 4, b);
@@ -550,8 +549,8 @@ s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
         }
         if (status < 0)
         {
-            chr->waitMotionFlag = (u8) saved_flag;
-            chr->heightOn = (s8) saved_state;
+            chr->waitMotionFlag = saved_flag;
+            chr->heightOn = saved_state;
             if (c != 0)
             {
                 chr->fAB2 = 0;
@@ -848,7 +847,6 @@ void MsMoveSplineRegist(u32 idx, int chr_id, int mode, const float *pos)
     }
 }
 
-/* DEBT(CAST): signed/width views follow the existing shared interfaces. */
 void MsMoveSpline(s32 a, s32 b, s32 c, float f, s32 d)
 {
     BtlChr *chr;
@@ -856,7 +854,7 @@ void MsMoveSpline(s32 a, s32 b, s32 c, float f, s32 d)
     s32 count;
 
     value = f;
-    if ((u32) a < 3U)
+    if (a >= 0 && a < 3)
     {
         count = g_BtlMoveSplineCounts[a];
         if (count > 0)
@@ -864,8 +862,8 @@ void MsMoveSpline(s32 a, s32 b, s32 c, float f, s32 d)
             g_BtlMoveSplineData[a].path.count = count;
             chr = MsGetChr(b);
             chr->moveMode = 7;
-            chr->moveFrames = (u16) c;
-            chr->accelFrames = (u16)a;
+            chr->moveFrames = c;
+            chr->accelFrames = a;
             chr->moveTargetPosSet = 0;
             chr->moveFrame = 0;
             if (chr->directionFixFlag != 0)
@@ -873,7 +871,7 @@ void MsMoveSpline(s32 a, s32 b, s32 c, float f, s32 d)
                 value = 0.0f;
             }
             chr->homingRate = value;
-            chr->fEA = (u8) d;
+            chr->fEA = d;
             MsGetChrDir(b, chr->f150);
         }
     }

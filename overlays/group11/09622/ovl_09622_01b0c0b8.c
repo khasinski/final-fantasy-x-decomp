@@ -114,7 +114,7 @@ loop:
             w->flash.targetColor.w = w->flash.targetColor.x = w->flash.targetColor.y = w->flash.targetColor.z = 0.0f;
             ego_flash_start_fade_and_detach(&w->flash, 0.05f, 1);
             w->state = 10;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:
@@ -150,7 +150,7 @@ loop:
                 MsSetChrTransparent(w->ids[i], 15, 1.0f);
             }
             w->state = 10000;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000: {

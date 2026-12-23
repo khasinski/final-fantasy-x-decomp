@@ -7,7 +7,7 @@ typedef unsigned long u64;
 
 extern s32 D_01B09068;
 extern s32 D_01B09074;
-extern u64 g_GsEnvTestEntry;
+extern Qword g_GsEnvTestEntry;
 
 extern void effect_framebuffer_capture(void);
 extern void effect_framebuffer_restore(void);
@@ -221,7 +221,7 @@ void effect_limit_overlay_draw(void) {
     p->d[1] = 0xEULL;
     p++;
 
-    p->d[0] = *(volatile u64 *)&g_GsEnvTestEntry; /* DEBT(FAKE): volatile read steers load order */
+    p->d[0] = g_GsEnvTestEntry.d[0];
     p->d[1] = 0x47ULL;
     p++;
 

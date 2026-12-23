@@ -1,55 +1,81 @@
+#include "ego_init.h"
 #include "p6_attach.h"
-
 #include "ovl_resident.h"
-extern EgoClass D_01B05110; /* EgoMovMat */
-extern u8 D_01B008E0[];
-extern u8 D_01B00930[];
+
+/* EgoMovMat of ego_mov_mat.h with all members. Rotation angles and parent are no union here (compare EgoStdMat), and the
+ * components are plain nodes; the order of the stores in the constructor shows both. */
+typedef struct {
+    EgoNode node;
+    u8 pad1C[4];
+    EgoFloat4 m20[4];           /* 0x020 local matrix */
+    EgoFloat4 m60[4];           /* 0x060 local rotation matrix */
+    EgoFloat4 mA0[4];           /* 0x0A0 world matrix */
+    EgoFloat4 mE0[4];           /* 0x0E0 world rotation matrix */
+    int angleX, angleY, angleZ; /* 0x120 world rotation */
+    EgoStdMat *parent;          /* 0x12C */
+    EgoFloat4 worldScale;       /* 0x130 */
+    EgoNode *position;          /* 0x140 */
+    EgoNode *scale;             /* 0x144 */
+    EgoNode *rotation;          /* 0x148 */
+    u8 order;                   /* 0x14C rotation order */
+    u8 moving;                  /* 0x14D move over to newParent */
+    u8 pad14E[2];
+    EgoStdMat *newParent;       /* 0x150 */
+    u8 pad154[0x0C];
+    EgoFloat4 m160[4];          /* 0x160 rotation from the old parent to the new one */
+    EgoFloat4 origin;           /* 0x1A0 position under the parent */
+    float f1B0;
+    float scaleFactor;          /* 0x1B4 for the scale and the position */
+    float newScaleFactor;       /* 0x1B8 after the move */
+    EgoChr *character;          /* 0x1BC */
+} EgoMovMat;
 
 typedef struct {
-    u8 *unk00;
-    EgoNode *unk04;
-    void *unk08;
-    void *unk0C;
-    void *unk10;
-    void *unk14;
-} ArgB280;
+    EgoMovMat *mat;
+    EgoNode *ringParent;
+    EgoStdMat *parent;
+    EgoNode *rotation;
+    EgoNode *scale;
+    EgoChr *character;
+} EgoMovMatInit;
 
-void EgoMovMat_init_scaled(ArgB280 *a0) {
-    u8 *s1 = a0->unk00;
-    EgoNode *parent = a0->unk04;
-    EgoNode *node = (EgoNode *)s1;
+extern EgoClass D_01B05110; /* EgoMovMat */
+extern EgoVec D_01B008E0;
+extern EgoFloat4 D_01B00930;
 
-    EgoAttachNode(node, parent, &D_01B05110);
+static __inline__ EgoFloat4 *vec_copy(EgoFloat4 *out, EgoFloat4 *in)
+{
+    sceVu0CopyVector(out, in);
+    return out;
+}
 
-    {
-        void *a3 = a0->unk0C;
-        void *a2 = a0->unk10;
-        void *a1 = a0->unk08;
-        void *v1;
-        u8 *s0 = s1 + 0x60;
-        *(u8 *)(s1 + 0x14C) = 0;
-        *(u8 *)(s1 + 0x14D) = 0;
-        v1 = a0->unk14;
-        *(s32 *)(s1 + 0xB0) = 0;
-        *(s32 *)(s1 + 0xB8) = 0;
-        *(s32 *)(s1 + 0xBC) = 0;
-        *(s32 *)(s1 + 0x128) = 0;
-        *(s32 *)(s1 + 0x124) = 0;
-        *(s32 *)(s1 + 0x120) = 0;
-        *(void **)(s1 + 0x140) = D_01B008E0;
-        *(void **)(s1 + 0x148) = a3;
-        *(void **)(s1 + 0x144) = a2;
-        *(void **)(s1 + 0x12C) = a1;
-        *(void **)(s1 + 0x1BC) = v1;
-        *(float *)(s1 + 0x1B0) = 1.0f;
-        *(float *)(s1 + 0x1B8) = 1.0f;
-        *(float *)(s1 + 0x1B4) = 1.0f;
-        *(float *)(s1 + 0xB4) = 1.0f;
-        sceVu0UnitMatrix(s1 + 0x160);
-        sceVu0UnitMatrix(s0);
-        sceVu0CopyMatrix(s1 + 0xE0, s0);
-        sceVu0CopyMatrix(s1 + 0x20, s0);
-        sceVu0CopyVector(s1 + 0x130, D_01B00930);
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    }
+static __inline__ void mov_mat_set_components(EgoMovMat *mat, EgoNode *position, EgoNode *rotation, EgoNode *scale,
+                                              EgoStdMat *parent)
+{
+    mat->order = 0;
+    mat->moving = 0;
+    mat->position = position;
+    mat->rotation = rotation;
+    mat->scale = scale;
+    mat->parent = parent;
+}
+
+void EgoMovMat_init_scaled(EgoMovMatInit *arg)
+{
+    EgoMovMat *mat = arg->mat;
+
+    EgoAttachNode(&mat->node, arg->ringParent, &D_01B05110);
+    mov_mat_set_components(mat, &D_01B008E0.node, arg->rotation, arg->scale, arg->parent);
+    mat->character = arg->character;
+    mat->scaleFactor = mat->newScaleFactor = mat->f1B0 = 1.0f;
+    mat->mA0[1].x = 0.0f;
+    mat->mA0[1].y = 1.0f;
+    mat->mA0[1].z = 0.0f;
+    mat->mA0[1].w = 0.0f;
+    mat->angleX = mat->angleY = mat->angleZ = 0;
+    sceVu0UnitMatrix(mat->m160);
+    sceVu0UnitMatrix(mat->m60);
+    sceVu0CopyMatrix(mat->mE0, mat->m60);
+    sceVu0CopyMatrix(mat->m20, mat->m60);
+    vec_copy(&mat->worldScale, &D_01B00930);
 }

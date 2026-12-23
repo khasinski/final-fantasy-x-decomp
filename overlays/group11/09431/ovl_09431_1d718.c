@@ -70,7 +70,7 @@ again:
                 MsSetDamage(D_01B00730, w->targets->chrs[i].id, 0);
             }
             w->state = 0x1000;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
