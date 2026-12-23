@@ -1,4 +1,4 @@
-#include "p6_overlay.h"
+#include "ego_init.h"
 
 #include "ovl_resident.h"
 extern void *D_01B00668;
@@ -18,24 +18,6 @@ typedef struct {
     EgoStdMat mat;
 } GroundOmd_09245;
 
-static __inline__ void init_vec(EgoVec *obj, EgoNode *parent) {
-    struct { EgoVec *obj; EgoNode *parent; } m;
-    m.obj = obj;
-    m.parent = parent;
-    func_01B08CE8(&m);
-}
-
-static __inline__ void init_mat(EgoStdMat *obj, EgoNode *ringParent, EgoStdMat *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scl) {
-    struct { EgoStdMat *obj; EgoNode *ringParent; EgoStdMat *parent; EgoVec *n0; EgoIVec *n1; EgoVec *n2; } m;
-    m.obj = obj;
-    m.ringParent = ringParent;
-    m.parent = parent;
-    m.n0 = pos;
-    m.n1 = rot;
-    m.n2 = scl;
-    func_01B09E70(&m);
-}
-
 static __inline__ void set_mat_order(EgoStdMat *obj, u8 order) {
     struct { EgoStdMat *obj; u8 pad; u8 order; } m;
     m.obj = obj;
@@ -51,11 +33,11 @@ void heave_build_ground_omd(GroundOmd_09245 *a0, EgoVec *a1, EgoIVec *a2) {
 
     tex = op_oef2_a_get(D_01B00668, 2, 6);
 
-    init_vec(&a0->pos, (EgoNode *)D_01B00A48);
+    ego_vec_init(&a0->pos, (EgoNode *)D_01B00A48);
     sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);
     a0->pos.v.w = 1.0f;
 
-    init_mat(&a0->mat, (EgoNode *)D_01B00A48, (EgoStdMat *)D_01B00820, &a0->pos, a2, (EgoVec *)D_01B007C0);
+    ego_std_mat_init(&a0->mat, (EgoNode *)D_01B00A48, (EgoStdMat *)D_01B00820, &a0->pos, a2, (EgoVec *)D_01B007C0);
     set_mat_order(&a0->mat, D_01B00A44);
 
     v0[0] = -4.9f;

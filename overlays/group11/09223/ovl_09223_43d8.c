@@ -1,5 +1,5 @@
 #include "common.h"
-#include "p6_overlay.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
@@ -26,56 +26,6 @@ typedef struct {
     EgoTask *unk00;
     Obj43D8 *unk04;
 } Arg43D8;
-
-static __inline__ void call_EgoVec_init(EgoVec *obj, EgoNode *parent) {
-    struct {
-        EgoVec *obj;
-        EgoNode *parent;
-    } m;
-    m.obj = obj;
-    m.parent = parent;
-    func_01B05C60(&m);
-}
-
-static __inline__ void call_EgoStdMat_init(
-    EgoStdMat *obj, EgoNode *ring, EgoStdMat *parent,
-    EgoVec *pos, EgoIVec *rot, EgoVec *scl
-) {
-    struct {
-        EgoStdMat *obj;
-        EgoNode *ring;
-        EgoStdMat *parent;
-        EgoVec *pos;
-        EgoIVec *rot;
-        EgoVec *scl;
-    } m;
-    m.obj = obj;
-    m.ring = ring;
-    m.parent = parent;
-    m.pos = pos;
-    m.rot = rot;
-    m.scl = scl;
-    func_01B08CB0(&m);
-}
-
-static __inline__ void call_EgoNdPart_init(
-    EgoNdPart *obj, EgoNode *parent, EgoStdMat *transform,
-    EgoPartRes *res, struct HeapMgr *heap, int idx
-) {
-    EgoPartArg m;
-    m.obj = obj;
-    m.parent = parent;
-    m.transform = transform;
-    m.res = res;
-    m.heap = heap;
-    m.idx = idx;
-    func_01B0AE10(&m);
-}
-
-static __inline__ void call_EgoListItm_unlink(EgoTask *obj) {
-    EgoTask *m = obj;
-    EgoListItm_unlink(&m);
-}
 
 void seed_burst_seed_task(Arg43D8 *a0) {
     u8 pad[0x30];
@@ -104,13 +54,13 @@ void seed_burst_seed_task(Arg43D8 *a0) {
                 MsDamageSetMotion(D_01B004F8, D_01B004E0[MsRnd() & 1], 1);
             }
             if (D_01B00E14 == 0) {
-                call_EgoVec_init(&s4->pos, (EgoNode *)D_01B008C8);
+                ego_vec_init(&s4->pos, (EgoNode *)D_01B008C8);
                 sceVu0CopyVector(&s4->pos.v.x, s4->f210);
-                call_EgoStdMat_init(
+                ego_std_mat_init(
                     &s4->mat, (EgoNode *)D_01B008C8, (EgoStdMat *)D_01B006A0,
                     &s4->pos, (EgoIVec *)D_01B00DE0, (EgoVec *)D_01B00DB0
                 );
-                call_EgoNdPart_init(
+                ego_part_init(
                     &s4->part, (EgoNode *)D_01B008E8, &s4->mat,
                     (EgoPartRes *)D_01B0D1F4, (struct HeapMgr *)D_01B0D1C8, 0
                 );
@@ -120,7 +70,7 @@ void seed_burst_seed_task(Arg43D8 *a0) {
             s4->state = 1;
             /* fallthrough */
         case 1:
-            call_EgoListItm_unlink(a0->unk00);
+            ego_task_unlink(a0->unk00);
             break;
     }
 }

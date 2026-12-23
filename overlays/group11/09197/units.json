@@ -66,7 +66,14 @@
       "func_01B11C20": "0x01B11C20",
       "func_01B11C58": "0x01B11C58",
       "func_01B124C8": "0x01B124C8",
-      "EgoListItm_unlink": "0x01B13520"
+      "EgoListItm_unlink": "0x01B13520",
+      "EgoVec_init": "0x01B0D730",
+      "EgoIVec_init": "0x01B0E838",
+      "EgoStdMat_init": "0x01B0F4F0",
+      "EgoBoneMat_init": "0x01B10DA8",
+      "EgoNdPart_init": "0x01B124C8",
+      "EgoSe_init": "0x01B11C58",
+      "EgoSe_start": "0x01B11C20"
     }
   },
   {

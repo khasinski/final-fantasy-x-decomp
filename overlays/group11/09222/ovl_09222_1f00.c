@@ -1,4 +1,4 @@
-#include "p6_overlay.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
@@ -30,7 +30,7 @@ typedef struct {
     Work09222 *p04;
 } Arg8_09222_1f00;
 
-extern void *D_01B00410;
+extern struct Oef2Hdr *D_01B00410;
 extern EgoIVec D_01B00880;
 extern u_long128 D_01B00A80;
 extern EgoVec D_01B00C70;
@@ -40,36 +40,6 @@ extern void func_01B0C458(void *);
 
 static __inline__ void copy_vec(void *dst, u_long128 *src) {
     *(u_long128 *)dst = *src;
-}
-static __inline__ void init_vec(EgoVec *obj, EgoNode *parent) {
-    struct { EgoVec *obj; EgoNode *parent; } m;
-    m.obj = obj; m.parent = parent;
-    func_01B06D88(&m);
-}
-static __inline__ void init_ivec(EgoIVec *obj, EgoNode *parent) {
-    struct { EgoIVec *obj; EgoNode *parent; } m;
-    m.obj = obj; m.parent = parent;
-    func_01B08DF0(&m);
-}
-static __inline__ void init_mat(EgoStdMat *obj, EgoNode *ringParent, EgoStdMat *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scl) {
-    struct { EgoStdMat *obj; EgoNode *ringParent; EgoStdMat *parent; EgoVec *pos; EgoIVec *rot; EgoVec *scl; } m;
-    m.obj = obj; m.ringParent = ringParent; m.parent = parent; m.pos = pos; m.rot = rot; m.scl = scl;
-    func_01B0AAA8(&m);
-}
-static __inline__ void init_part(EgoNdPart *obj, EgoNode *parent, EgoStdMat *transform, EgoPartRes *res, struct HeapMgr *heap, int idx) {
-    EgoPartArg m;
-    m.obj = obj; m.parent = parent; m.transform = transform; m.res = res; m.heap = heap; m.idx = idx;
-    func_01B0D330(&m);
-}
-static __inline__ void init_se(EgoSe *obj, EgoNode *parent, EgoStdMat *frame, EgoVec *pos, void *res, int idx) {
-    struct { EgoSe *obj; EgoNode *parent; EgoStdMat *frame; EgoVec *pos; void *res; int idx; } m;
-    m.obj = obj; m.parent = parent; m.frame = frame; m.pos = pos; m.res = res; m.idx = idx;
-    func_01B0CAC0(&m);
-}
-static __inline__ void play_se(EgoSe *obj, int delay) {
-    struct { EgoSe *obj; int delay; } m;
-    m.obj = obj; m.delay = delay;
-    func_01B0CA88(&m);
 }
 
 void seed_cannon_shot_task(Arg8_09222_1f00 *ctx)
@@ -92,22 +62,22 @@ void seed_cannon_shot_task(Arg8_09222_1f00 *ctx)
         }
         /* fallthrough */
     case 1:
-        init_vec(&w->u670, (EgoNode *)D_01B007F8);
+        ego_vec_init(&w->u670, (EgoNode *)D_01B007F8);
         copy_vec(&w->u670.v, &D_01B00A80);
 
-        init_ivec(&w->u6A0, (EgoNode *)D_01B007F8);
+        ego_ivec_init(&w->u6A0, (EgoNode *)D_01B007F8);
         w->u6A0.v.x = D_01B00880.v.x;
         w->u6A0.v.y = D_01B00880.v.y + 0x8000;
         w->u6A0.v.z = D_01B00880.v.z;
 
-        init_mat(&w->u6D0, (EgoNode *)D_01B007F8, (EgoStdMat *)D_01B005D0, &w->u670, &w->u6A0, &D_01B00C70);
-        init_part(&w->u570, (EgoNode *)D_01B00818, &w->u6D0, (EgoPartRes *)D_01B0F6FC, (struct HeapMgr *)D_01B0F6D0, 0);
+        ego_std_mat_init(&w->u6D0, (EgoNode *)D_01B007F8, (EgoStdMat *)D_01B005D0, &w->u670, &w->u6A0, &D_01B00C70);
+        ego_part_init(&w->u570, (EgoNode *)D_01B00818, &w->u6D0, (EgoPartRes *)D_01B0F6FC, (struct HeapMgr *)D_01B0F6D0, 0);
 
         sub[8] *= -0.2f;
         sub[10] *= -0.2f;
 
-        init_se(&D_01B00E50, (EgoNode *)D_01B007F8, (EgoStdMat *)D_01B00B20, (EgoVec *)D_01B00540, D_01B00410, 1);
-        play_se(&D_01B00E50, 0);
+        ego_se_init(&D_01B00E50, (EgoNode *)D_01B007F8, (EgoStdMat *)D_01B00B20, (EgoVec *)D_01B00540, D_01B00410, 1);
+        ego_se_start(&D_01B00E50, 0);
 
         MsSetDamage(D_01B00418, -5, 0);
         w->s560 = 2;

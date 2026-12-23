@@ -283,7 +283,9 @@
       "D_01B0E3C0": "0x01B0E3C0",
       "func_01B08CE8": "0x01B08CE8",
       "func_01B09E70": "0x01B09E70",
-      "func_01B09EF8": "0x01B09EF8"
+      "func_01B09EF8": "0x01B09EF8",
+      "EgoVec_init": "0x01B08CE8",
+      "EgoStdMat_init": "0x01B09E70"
     }
   },
   {

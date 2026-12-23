@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09141
  * .text: 0x01B01778..0x01B019E4 (1 function, 620B).
  */
-#include "p6_overlay.h"
+#include "ego_init.h"
 #include "ovl_9141_types.h"
 #include "externs.h"
 
@@ -16,75 +16,19 @@ typedef struct {
     u16 h2D4;           /* 0x2D4 */
 } Ovl9141Eff;
 
-typedef struct Ovl9141Chr Ovl9141Chr;
-
 extern EgoVec D_01B00600;
 extern EgoNode D_01B008B8;
 extern EgoIVec D_01B00940;
 extern EgoSe D_01B00B20[2];
-extern Ovl9141Chr D_01B00B90;
+extern EgoChr D_01B00B90;
 extern Ovl9141ObjC30 D_01B00C30;
 extern struct HeapMgr D_01B0D800;
 extern EgoPartRes *D_01B0D82C;
 
-extern void ego_multi_hit_strike_damage_fade_task_095s(void *);
-extern void EgoTask_init(void *);
-extern void EgoTaskTag_push_back(void *);
-extern void func_01B03138(void *);
-extern void func_01B06B90(void *);
-extern void func_01B02E98(void *);
-extern void func_01B09300(void *);
-extern void func_01B0B460(void *);
-extern void func_01B0ABF0(void *);
-extern void func_01B0ABB8(void *);
+extern void ego_multi_hit_strike_damage_fade_task_095s(EgoTaskCall *);
 extern void func_01B05ED8(void *);
 extern void EgoBgVal_start_fade(void *);
 
-static __inline__ void init_task(EgoTask *obj, void (*cb)(void *), Ovl9141Eff *ctx) {
-    struct { EgoTask *obj; void (*cb)(void *); Ovl9141Eff *ctx; } m;
-    m.obj = obj; m.cb = cb; m.ctx = ctx;
-    EgoTask_init(&m);
-}
-static __inline__ void push_task(EgoTaskTag *tag, EgoListItm *link) {
-    EgoTaskArg m;
-    m.task = tag; m.link = link;
-    EgoTaskTag_push_back(&m);
-}
-static __inline__ void init_chr(Ovl9141Chr *obj, EgoNode *parent, u32 id, u8 flags) {
-    struct { Ovl9141Chr *obj; EgoNode *parent; u32 id; u8 flags; } m;
-    m.obj = obj; m.parent = parent; m.id = id; m.flags = flags;
-    func_01B03138(&m);
-}
-static __inline__ void init_vec(EgoVec *obj, EgoNode *parent) {
-    struct { EgoVec *obj; EgoNode *parent; } m;
-    m.obj = obj; m.parent = parent;
-    func_01B06B90(&m);
-}
-static __inline__ void get_chr_pos(Ovl9141Chr *obj, EgoFloat4 *out, int mode) {
-    struct { Ovl9141Chr *obj; EgoFloat4 *out; int mode; } m;
-    m.obj = obj; m.out = out; m.mode = mode;
-    func_01B02E98(&m);
-}
-static __inline__ void init_mat(EgoStdMat *obj, EgoNode *ringParent, EgoStdMat *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scl) {
-    struct { EgoStdMat *obj; EgoNode *ringParent; EgoStdMat *parent; EgoVec *pos; EgoIVec *rot; EgoVec *scl; } m;
-    m.obj = obj; m.ringParent = ringParent; m.parent = parent; m.pos = pos; m.rot = rot; m.scl = scl;
-    func_01B09300(&m);
-}
-static __inline__ void init_part(EgoNdPart *obj, EgoNode *parent, EgoStdMat *transform, EgoPartRes *res, struct HeapMgr *heap, int idx) {
-    EgoPartArg m;
-    m.obj = obj; m.parent = parent; m.transform = transform; m.res = res; m.heap = heap; m.idx = idx;
-    func_01B0B460(&m);
-}
-static __inline__ void init_se(EgoSe *obj, EgoNode *parent, EgoStdMat *frame, EgoVec *pos, void *res, int idx) {
-    struct { EgoSe *obj; EgoNode *parent; EgoStdMat *frame; EgoVec *pos; void *res; int idx; } m;
-    m.obj = obj; m.parent = parent; m.frame = frame; m.pos = pos; m.res = res; m.idx = idx;
-    func_01B0ABF0(&m);
-}
-static __inline__ void play_se(EgoSe *obj, int delay) {
-    struct { EgoSe *obj; int delay; } m;
-    m.obj = obj; m.delay = delay;
-    func_01B0ABB8(&m);
-}
 static __inline__ void init_bg(Ovl9141ObjC30 *obj, EgoNode *parent) {
     struct { Ovl9141ObjC30 *obj; EgoNode *parent; } m;
     m.obj = obj; m.parent = parent;
@@ -98,31 +42,31 @@ static __inline__ void fade_bg(Ovl9141ObjC30 *obj, int mode, float rate) {
 
 void waterga_uw_start(Ovl9141Eff *eff)
 {
-    init_task(&eff->task, ego_multi_hit_strike_damage_fade_task_095s, eff);
-    push_task((EgoTaskTag *)D_01B008A0, &eff->task.link);
+    ego_task_init(&eff->task, ego_multi_hit_strike_damage_fade_task_095s, eff);
+    ego_task_push_back((EgoTaskTag *)D_01B008A0, &eff->task);
 
     eff->f2D0 = 0.0f;
     eff->h2D4 = 0;
 
-    init_chr(&D_01B00B90, &D_01B008B8, D_01B004F0, 0);
+    ego_chr_init(&D_01B00B90, &D_01B008B8, D_01B004F0, 0);
 
-    init_vec(&eff->pos, &D_01B008B8);
-    get_chr_pos(&D_01B00B90, &eff->pos.v, 0);
+    ego_vec_init(&eff->pos, &D_01B008B8);
+    ego_chr_get_optpos17_grounded(&D_01B00B90, &eff->pos.v, 0);
 
-    init_vec(&eff->scl, &D_01B008B8);
+    ego_vec_init(&eff->scl, &D_01B008B8);
     eff->scl.v.x = 1.0f;
     eff->scl.v.y = 1.0f;
     eff->scl.v.z = 1.0f;
     eff->scl.v.w = 1.0f;
-    init_mat(&eff->mat, &D_01B008B8, (EgoStdMat *)D_01B00690, &eff->pos, &D_01B00940, &eff->scl);
+    ego_std_mat_init(&eff->mat, &D_01B008B8, (EgoStdMat *)D_01B00690, &eff->pos, &D_01B00940, &eff->scl);
 
-    init_part(&eff->part, (EgoNode *)D_01B008D8, &eff->mat, D_01B0D82C, &D_01B0D800, 0);
+    ego_part_init(&eff->part, (EgoNode *)D_01B008D8, &eff->mat, D_01B0D82C, &D_01B0D800, 0);
 
-    init_se(&D_01B00B20[0], &D_01B008B8, &eff->mat, &D_01B00600, D_01B004D8, 0);
-    play_se(&D_01B00B20[0], 0);
+    ego_se_init(&D_01B00B20[0], &D_01B008B8, &eff->mat, &D_01B00600, (struct Oef2Hdr *)D_01B004D8, 0);
+    ego_se_start(&D_01B00B20[0], 0);
 
-    init_se(&D_01B00B20[1], &D_01B008B8, &eff->mat, &D_01B00600, D_01B004D8, 1);
-    play_se(&D_01B00B20[1], 0);
+    ego_se_init(&D_01B00B20[1], &D_01B008B8, &eff->mat, &D_01B00600, (struct Oef2Hdr *)D_01B004D8, 1);
+    ego_se_start(&D_01B00B20[1], 0);
 
     init_bg(&D_01B00C30, (EgoNode *)D_01B008D8);
 

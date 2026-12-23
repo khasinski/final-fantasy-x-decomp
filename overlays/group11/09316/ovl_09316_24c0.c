@@ -1,14 +1,15 @@
-#include "p6_overlay.h"
+#include "ego_init.h"
 
 #include "ovl_resident.h"
 extern void *D_01B00528;
-extern u8 D_01B00680[];
+extern EgoVec D_01B00680;
+extern EgoStdMat D_01B006E0;
 extern u8 D_01B00904;
+extern EgoNode D_01B00908;
+extern void *D_01B0E160;
 
 extern void func_01B09CC0(void *);
 extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
-
-#include "externs.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -18,24 +19,6 @@ typedef struct {
     u8 pad80[0x60];
     EgoStdMat mat;
 } GroundOmd_09316;
-
-static __inline__ void init_vec(EgoVec *obj, EgoNode *parent) {
-    struct { EgoVec *obj; EgoNode *parent; } m;
-    m.obj = obj;
-    m.parent = parent;
-    func_01B077D8(&m);
-}
-
-static __inline__ void init_mat(EgoStdMat *obj, EgoNode *ringParent, EgoStdMat *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scl) {
-    struct { EgoStdMat *obj; EgoNode *ringParent; EgoStdMat *parent; EgoVec *n0; EgoIVec *n1; EgoVec *n2; } m;
-    m.obj = obj;
-    m.ringParent = ringParent;
-    m.parent = parent;
-    m.n0 = pos;
-    m.n1 = rot;
-    m.n2 = scl;
-    func_01B09C38(&m);
-}
 
 static __inline__ void set_mat_order(EgoStdMat *obj, u8 order) {
     struct { EgoStdMat *obj; u8 pad; u8 order; } m;
@@ -52,11 +35,11 @@ void ego_build_ground_omd_256(GroundOmd_09316 *a0, EgoVec *a1, EgoIVec *a2) {
 
     tex = op_oef2_a_get(D_01B00528, 2, 0);
 
-    init_vec(&a0->pos, (EgoNode *)D_01B00908);
+    ego_vec_init(&a0->pos, &D_01B00908);
     sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);
     a0->pos.v.w = 1.0f;
 
-    init_mat(&a0->mat, (EgoNode *)D_01B00908, (EgoStdMat *)D_01B006E0, &a0->pos, a2, (EgoVec *)D_01B00680);
+    ego_std_mat_init(&a0->mat, &D_01B00908, &D_01B006E0, &a0->pos, a2, &D_01B00680);
     set_mat_order(&a0->mat, D_01B00904);
 
     v0[0] = -6.1f;
