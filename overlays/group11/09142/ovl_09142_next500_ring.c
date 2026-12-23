@@ -8,7 +8,7 @@
 #define TT_RING_STUB_4 func_01B032F0
 #define TT_RING_STUB_5 func_01B032F8
 
-#define TT_RING_FN_INIT func_01B03300
+#define TT_RING_FN_INIT timed_effect_ring_init_quiet
 #define TT_RING_FN_UPDATE func_01B03380
 #define TT_RING_FN_END func_01B034E0
 

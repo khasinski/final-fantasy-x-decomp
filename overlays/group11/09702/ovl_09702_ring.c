@@ -11,7 +11,7 @@
 #define TT_RING_STUB_4 func_01B011B8
 #define TT_RING_STUB_5 func_01B011C0
 
-#define TT_RING_FN_INIT func_01B011C8
+#define TT_RING_FN_INIT timed_effect_ring_init
 #define TT_RING_FN_UPDATE func_01B01278
 #define TT_RING_FN_END func_01B013D0
 

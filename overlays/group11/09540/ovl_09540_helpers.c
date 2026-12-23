@@ -39,7 +39,7 @@ void func_01B03078(int a, int b)
 {
 }
 
-#define SHARED_FN func_01B03080
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B02FE0
 #define SHARED_S2 D_01B034B0
 #define SHARED_S3 func_01B03010

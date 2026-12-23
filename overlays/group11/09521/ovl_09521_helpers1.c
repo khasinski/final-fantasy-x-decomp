@@ -9,7 +9,7 @@ void *func_002EF0D0(void *p, int v, int n);
 int func_01B1A348(char *fmt, ...);
 void func_01B1A378(char *fmt, ...);
 
-#define SHARED_FN func_01B1AC68
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B1A348
 #define SHARED_S2 D_01B1B128
 #define SHARED_S3 func_01B1A378

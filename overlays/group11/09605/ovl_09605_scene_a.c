@@ -28,7 +28,7 @@ extern u8 D_01B0E610[];
 
 
 int func_01B01078(char *fmt, ...);
-void func_01B01120(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
 void func_01B006F0(Slot80 *p)
 {
@@ -93,6 +93,6 @@ int func_01B00958(int a0)
     _pppInitData(D_01B00494, D_01B00040);
     pppInitEnv(&D_01B00498, D_01B00494, D_01B00484, 0x80000);
     BindParticleResources(&D_01B00498, D_01B00494);
-    func_01B01120(&D_01B005D8, D_01B00450, 1);
+    timed_effect_ring_init(&D_01B005D8, D_01B00450, 1);
     return 1;
 }

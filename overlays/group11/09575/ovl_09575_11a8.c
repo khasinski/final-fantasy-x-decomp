@@ -27,7 +27,7 @@ extern int D_01B008B4;
 extern int D_01B008BC;
 
 extern int MsGetMotionNum(int);
-extern void func_01B01BD0(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
@@ -71,9 +71,9 @@ int func_01B011A8(int a0)
         D_01B008B4 = 1;
     }
     if (D_01B008B4 == 0) {
-        func_01B01BD0(D_01B008D0, D_01B00630, 5);
+        timed_effect_ring_init_quiet(D_01B008D0, D_01B00630, 5);
     } else {
-        func_01B01BD0(D_01B009E0, D_01B006A8, 5);
+        timed_effect_ring_init_quiet(D_01B009E0, D_01B006A8, 5);
     }
     MsGetDamageStatus(D_01B00750, D_01B008AC, &sp04, 0, 0, 0, 0, 0);
     D_01B008BC = sp04 & 1;

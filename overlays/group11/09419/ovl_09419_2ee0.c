@@ -33,7 +33,7 @@ extern u8 D_01B043E0;
 extern u8 D_01B5FB10;
 
 extern int func_01B03408(char *, ...);
-extern void func_01B03D28(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
 int func_01B02EE0(int a0)
@@ -54,10 +54,10 @@ int func_01B02EE0(int a0)
     BindParticleResources(&D_01B007E8, D_01B007E0);
     func_002EF0D0(&D_01B00FA0, 0, 0x30);
     D_01B00FA0.s02 = 0x80;
-    func_01B03D28(&D_01B01060, &D_01B005B8, 3);
-    func_01B03D28(&D_01B01170, &D_01B00600, 2);
-    func_01B03D28(&D_01B01280, &D_01B00630, 9);
-    func_01B03D28(&D_01B01390, &D_01B00708, 2);
+    timed_effect_ring_init(&D_01B01060, &D_01B005B8, 3);
+    timed_effect_ring_init(&D_01B01170, &D_01B00600, 2);
+    timed_effect_ring_init(&D_01B01280, &D_01B00630, 9);
+    timed_effect_ring_init(&D_01B01390, &D_01B00708, 2);
     D_01B01054 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B01054 == 0) {
         func_01B03438(D_01B04238);

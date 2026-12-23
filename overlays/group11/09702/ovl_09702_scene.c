@@ -33,7 +33,7 @@ extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
 int func_01B01110(char *fmt, ...);
-void func_01B011C8(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int func_01B01278(TtRing *r);
 int func_01B013D0(TtRing *r);
 
@@ -85,7 +85,7 @@ int func_01B00960(Slot80 *p)
 #define SHARED_S8 D_01B01550
 #define SHARED_S9 D_01B0063C
 #define SHARED_S10 D_01B00640
-#define SHARED_S11 func_01B011C8
+#define SHARED_S11 timed_effect_ring_init
 #define SHARED_S12 D_01B006F8
 #define SHARED_S13 D_01B00608
 #include "shared/func_01B007B0_09337.inc.c"

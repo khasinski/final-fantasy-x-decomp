@@ -28,7 +28,7 @@ extern void func_01B06998(void *, void *, int);
 extern void func_01B06A10(void *);
 extern void *func_01B06BA8(void *, void *, void *, float);
 extern void func_01B06C80(void *, int, float, float);
-extern void func_01B06D28(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -74,8 +74,8 @@ int func_01B05B60(void *a0)
     _pppInitData(D_01B004BC, &D_01B00040);
     pppInitEnv(&D_01B004C0, D_01B004BC, D_01B004A4, 0x80000);
     BindParticleResources(&D_01B004C0, D_01B004BC);
-    func_01B06D28(&D_01B051A8, &D_01B00450, 1);
-    func_01B06D28(&D_01B052B8, &D_01B00468, 2);
+    timed_effect_ring_init(&D_01B051A8, &D_01B00450, 1);
+    timed_effect_ring_init(&D_01B052B8, &D_01B00468, 2);
     D_01B051A0 = AtelGetCharHandleFromBindPC2(0x14);
     if (D_01B051A0 == 0) {
         func_01B06420(D_01B07088);

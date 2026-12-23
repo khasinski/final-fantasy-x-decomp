@@ -35,7 +35,7 @@ void *AtelGetCharHandleFromBindPC2(int);
 
 int func_01B01570(char *fmt, ...);
 void func_01B015A0(char *fmt, ...);
-void func_01B01618(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
 int func_01B00A18(void)
 {
@@ -148,7 +148,7 @@ int func_01B00E48(int a0)
     _pppInitData(D_01B005E4, D_01B00040);
     pppInitEnv(&D_01B005B8, D_01B005E4, D_01B005A4, 0x100000);
     BindParticleResources(&D_01B005B8, D_01B005E4);
-    func_01B01618(&D_01B008F8, D_01B004F0, 7);
+    timed_effect_ring_init(&D_01B008F8, D_01B004F0, 7);
     D_01B008F0 = AtelGetCharHandleFromBindPC2(0x14);
     if (D_01B008F0 == 0) {
         func_01B015A0(D_01B01968);

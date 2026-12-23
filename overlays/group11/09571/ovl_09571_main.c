@@ -37,7 +37,7 @@ extern u8 D_01B3C510[];
 
 extern int func_01B00E20(char *, ...);
 extern int func_01B00E50(char *, ...);
-extern void func_01B00EC0(void *, void *, int);
+extern void timed_effect_ring_init(void *, void *, int);
 extern void func_01B00F70(void *);
 extern void func_01B010C8(void *);
 
@@ -107,7 +107,7 @@ int func_01B00AB0(int arg)
     pppInitEnv(&D_01B00610, D_01B00608, D_01B00600, 0x100000);
     c = D_01B00608;
     BindParticleResources(&D_01B00610, c);
-    func_01B00EC0(D_01B006C8, D_01B005B8, 1);
+    timed_effect_ring_init(D_01B006C8, D_01B005B8, 1);
     D_01B006C0 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B006C0 == 0) {
         func_01B00E50(D_01B011C8);

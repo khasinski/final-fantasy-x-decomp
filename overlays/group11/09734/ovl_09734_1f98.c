@@ -30,7 +30,7 @@ extern float D_01B00A64;
 
 extern float Ch_GetThicknessBtl(void *);
 extern void func_01B00FF0(void *, void *);
-extern void func_01B02938(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
@@ -78,6 +78,6 @@ int func_01B01F98(int a0)
         int f = (sp44 >> 14) & 1;
         D_01B009B4 = f;
     }
-    func_01B02938(D_01B00AA8, D_01B006B0, 7);
+    timed_effect_ring_init_quiet(D_01B00AA8, D_01B006B0, 7);
     return 1;
 }

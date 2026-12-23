@@ -493,7 +493,7 @@
       "D_01B008B4": "0x01B008B4",
       "D_01B008D0": "0x01B008D0",
       "D_01B00630": "0x01B00630",
-      "func_01B01BD0": "0x01B01BD0",
+      "timed_effect_ring_init_quiet": "0x01B01BD0",
       "D_01B009E0": "0x01B009E0",
       "D_01B006A8": "0x01B006A8",
       "D_01B008BC": "0x01B008BC"

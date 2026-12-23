@@ -33,7 +33,7 @@
       "func_01B01EE0": "0x01B01EE0",
       "func_01B01F08": "0x01B01F08",
       "func_01B01F48": "0x01B01F48",
-      "func_01B027D0": "0x01B027D0",
+      "timed_effect_ring_init": "0x01B027D0",
       "func_01B02880": "0x01B02880",
       "func_01B029D8": "0x01B029D8"
     },
@@ -455,7 +455,7 @@
       "D_01B41C80": "0x01B41C80",
       "func_01B01EB0": "0x01B01EB0",
       "func_01B01EE0": "0x01B01EE0",
-      "func_01B027D0": "0x01B027D0"
+      "timed_effect_ring_init": "0x01B027D0"
     }
   },
   {

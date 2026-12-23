@@ -98,7 +98,7 @@ void func_01B02210(void)
 void func_01B02218(void) {}
 void func_01B02220(void) {}
 
-#define SHARED_FN func_01B02228
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B02170
 #define SHARED_S2 D_01B026B0
 #define SHARED_S3 func_01B021A0

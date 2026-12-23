@@ -48,7 +48,7 @@ extern void *g_pppPacketPtr;
 int func_01B00DF0(char *fmt, ...);
 int func_01B00E48(char *fmt, ...);
 void func_01B00E88(int a, int b);
-void func_01B00E90(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int func_01B00F40(TtRing *r);
 int func_01B01098(TtRing *r);
 
@@ -118,7 +118,7 @@ int func_01B00A60(int a)
     pppInitEnv(&D_01B005F8, D_01B005F0, D_01B005E8, 0x80000);
     c = D_01B005F0;
     BindParticleResources(&D_01B005F8, c);
-    func_01B00E90(&D_01B006B0, D_01B005B8, 1);
+    timed_effect_ring_init(&D_01B006B0, D_01B005B8, 1);
     return 1;
 }
 
@@ -209,7 +209,7 @@ void func_01B00E88(int a, int b)
 {
 }
 
-#define SHARED_FN func_01B00E90
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B00DF0
 #define SHARED_S2 D_01B011C0
 #define SHARED_S3 func_01B00E20

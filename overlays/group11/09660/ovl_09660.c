@@ -49,7 +49,7 @@ int func_01B00FE8(char *fmt, ...);
 void func_01B01018(char *fmt, ...);
 int func_01B01040(char *fmt, ...);
 void func_01B01080(int a, int b);
-void func_01B01090(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int func_01B01140(TtRing *r);
 int func_01B01298(TtRing *r);
 
@@ -107,7 +107,7 @@ int func_01B008A0(int a)
     pppInitEnv(&D_01B00528, D_01B00524, D_01B00514, 0x80000);
     c = D_01B00524;
     BindParticleResources(&D_01B00528, c);
-    func_01B01090(&D_01B005E8, D_01B004F0, 1);
+    timed_effect_ring_init(&D_01B005E8, D_01B004F0, 1);
     D_01B005E0 = AtelGetCharHandleFromBindPC2(5);
     if (D_01B005E0 == 0) {
         func_01B01018(D_01B013B0);
@@ -249,7 +249,7 @@ void func_01B01088(void)
 {
 }
 
-#define SHARED_FN func_01B01090
+#define SHARED_FN timed_effect_ring_init
 #define SHARED_S1 func_01B00FE8
 #define SHARED_S2 D_01B01400
 #define SHARED_S3 func_01B01018

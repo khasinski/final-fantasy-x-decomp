@@ -178,7 +178,7 @@
       "D_01B00430": "0x01B00430",
       "D_01B00538": "0x01B00538",
       "D_01B003E0": "0x01B003E0",
-      "func_01B013C0": "0x01B013C0"
+      "timed_effect_ring_init_quiet": "0x01B013C0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

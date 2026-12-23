@@ -43,7 +43,7 @@ extern int MsGetEff2Chr(int);
 extern struct Chr *MsGetChrHandle(int);
 extern void *MsGetTargetRandomList(int, int *, int);
 extern void init_transform(void *, void *);
-extern void init_group(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void get_targets(void **out, int id, int *count)
 {
@@ -92,6 +92,6 @@ int EFFECT_SETUP(int id)
         } while (n != 0);
     }
     init_transform(effect_transform, character_handle);
-    init_group(effect_group, effect_group_data, EFFECT_COUNT);
+    timed_effect_ring_init_quiet(effect_group, effect_group_data, EFFECT_COUNT);
     return 1;
 }

@@ -4,7 +4,7 @@
 #define TT_RING_FN_ERR func_01B06420
 #define TT_RING_LOG_END 1
 
-#define TT_RING_FN_INIT func_01B06D28
+#define TT_RING_FN_INIT timed_effect_ring_init
 #define TT_RING_FN_UPDATE func_01B06DD8
 #define TT_RING_FN_END func_01B06F30
 

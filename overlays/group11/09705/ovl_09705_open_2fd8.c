@@ -30,7 +30,7 @@ extern u8 D_01B2FE50[];
 
 void func_01B02288(void);
 int func_01B03748(char *, ...);
-void func_01B03800(void *, void *, int);
+void timed_effect_ring_init(void *, void *, int);
 int func_01B02FD8(int a0)
 {
     int arg0 = a0;
@@ -50,7 +50,7 @@ int func_01B02FD8(int a0)
     pppInitEnv(&D_01B01068, D_01B01064, D_01B01054, 0x80000);
     BindParticleResources(&D_01B01068, D_01B01064);
     for (i = 0; i < 14; i++) {
-        func_01B03800(&D_01B01358[i], D_01B01010[i], D_01B006B0[i]);
+        timed_effect_ring_init(&D_01B01358[i], D_01B01010[i], D_01B006B0[i]);
     }
     return 1;
 }

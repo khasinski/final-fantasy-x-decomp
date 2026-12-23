@@ -31,7 +31,7 @@ extern u8 *D_01B00464;
 
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
-extern void func_01B0C9D8(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 extern u8 *MsGetTargetLinkList(int, int *);
 extern void *MsGetWeaponHandle(int, int);
 extern int Sg_GetFocus(int);
@@ -73,10 +73,10 @@ int func_01B0B728(int id)
     D_01B004F8.w20 = D_01B004F4->w14;
     D_01B004F8.w24 = D_01B004F4->w18;
     D_01B004F8.w28 = D_01B004F4->w1C;
-    func_01B0C9D8(D_01B0A7C0, D_01B00358, 1);
-    func_01B0C9D8(D_01B0A8D0, D_01B00370, 1);
-    func_01B0C9D8(D_01B0A9E0, D_01B00388, 3);
-    func_01B0C9D8(D_01B0AAF0, D_01B003D0, 1);
+    timed_effect_ring_init_quiet(D_01B0A7C0, D_01B00358, 1);
+    timed_effect_ring_init_quiet(D_01B0A8D0, D_01B00370, 1);
+    timed_effect_ring_init_quiet(D_01B0A9E0, D_01B00388, 3);
+    timed_effect_ring_init_quiet(D_01B0AAF0, D_01B003D0, 1);
     D_01B0A7B0 = 0;
     get_targets(&D_01B00464, D_01B0045C, &D_01B00468);
     for (i = 0; i < D_01B00468; i++) {

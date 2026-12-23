@@ -3,7 +3,7 @@
 #define TT_RING_FN_LOG func_01B02BC0
 #define TT_RING_FN_ERR func_01B02BF0
 
-#define TT_RING_FN_INIT func_01B034E0
+#define TT_RING_FN_INIT timed_effect_ring_init
 #define TT_RING_FN_UPDATE func_01B03590
 #define TT_RING_FN_END func_01B036E8
 

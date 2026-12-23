@@ -417,7 +417,7 @@
       "effect_transform": "0x01B00A30",
       "effect_group": "0x01B032C8",
       "effect_group_data": "0x01B00660",
-      "init_group": "0x01B051A0"
+      "timed_effect_ring_init_quiet": "0x01B051A0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

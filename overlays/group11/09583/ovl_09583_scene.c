@@ -28,7 +28,7 @@ extern char D_01B01B88[];
 extern void *g_pppPacketPtr;
 
 int func_01B017B8(char *fmt, ...);
-void func_01B01858(TtRing *r, TtEnt *tbl, int n);
+void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
 extern TtRing D_01B00E98;
 extern TtEnt D_01B00B88[];
@@ -51,8 +51,8 @@ int func_01B013B0(int a)
     pppInitEnv(&D_01B00BC8, D_01B00BBC, D_01B00BAC, 0x80000);
     c = D_01B00BBC;
     BindParticleResources(&D_01B00BC8, c);
-    func_01B01858(&D_01B00D88, D_01B00B58, 2);
-    func_01B01858(&D_01B00E98, D_01B00B88, 1);
+    timed_effect_ring_init(&D_01B00D88, D_01B00B58, 2);
+    timed_effect_ring_init(&D_01B00E98, D_01B00B88, 1);
     return 1;
 }
 

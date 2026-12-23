@@ -2288,3 +2288,44 @@ overlays/group11/09555/ovl_09555_1d08.c	func_01B02B18	magus_summon_follow_staff_
 overlays/group11/09555/ovl_09555_1d08.c	func_01B02B20	magus_summon_start_staff_glow	Starts staff glow particle sub[5] (id 5) tracking Yuna's staff tip
 overlays/group11/09555/ovl_09555_1d08.c	func_01B02B90	magus_summon_staff_trail_task	Draws animated staff ribbon trail and emits rising animated sparkle particles along Yuna's staff
 overlays/group11/09555/ovl_09555_2ee8.c	func_01B02EE8	magus_summon_start_staff_trail	Initializes animated trail at Yuna's staff tip and enqueues magus_summon_staff_trail_task
+overlays/group11/09089/ovl_09089_helpers.c	func_01B02158	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09142/ovl_09142_next500_ring.c	func_01B03300	timed_effect_ring_init_quiet	timed_effect_ring.inc.c initializer (no debug log) clearing TtRing and enabling n slots
+overlays/group11/09250/ovl_09250_more_helpers1.c	func_01B02770	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09299/ovl_09299_helpers.c	func_01B01790	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09336/ovl_09336.c	func_01B00E90	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09337/ovl_09337.c	func_01B00BF0	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09395/ovl_09395_next500_ring.c	func_01B04608	timed_effect_ring_init_quiet	timed_effect_ring.inc.c initializer (no debug log) clearing TtRing and enabling n slots
+overlays/group11/09412/ovl_09412.c	func_01B00B98	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09414/ovl_09414_helpers1.c	func_01B027D0	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09415/ovl_09415_helpers1.c	func_01B025C8	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09416/ovl_09416.c	func_01B00E88	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09419/ovl_09419_more200_b_ring.c	func_01B03D28	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09420/ovl_09420_more200_b_ring.c	func_01B04178	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09521/ovl_09521_helpers1.c	func_01B1AC68	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09528/ovl_09528_tail.c	func_01B010C0	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09530/ovl_09530_more200_ring.c	func_01B01740	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09531/ovl_09531_next_b_helpers.c	func_01B01230	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09532/ovl_09532_next300_b_ring.c	func_01B01CA0	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09533/ovl_09533_next300_b_ring.c	func_01B034E0	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09534/ovl_09534.c	func_01B00B88	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09540/ovl_09540_helpers.c	func_01B03080	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09541/ovl_09541_helpers.c	func_01B01160	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09542/ovl_09542.c	func_01B013E0	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09549/ovl_09549_ring.c	func_01B06D28	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09567/ovl_09567b.c	func_01B01A40	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09571/ovl_09571_helpers.c	func_01B00EC0	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01618	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09581/ovl_09581_tail.c	func_01B01028	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09583/ovl_09583_tail.c	func_01B01858	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B024A8	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09605/ovl_09605_helpers.c	func_01B01120	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09660/ovl_09660.c	func_01B01090	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09661/ovl_09661_helpers.c	func_01B01268	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09685/ovl_09685_next500_b_ring.c	func_01B03248	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09702/ovl_09702_ring.c	func_01B011C8	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09705/ovl_09705_helpers.c	func_01B03800	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09708/ovl_09708_helpers.c	func_01B024E8	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09709/ovl_09709_helpers.c	func_01B02228	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03A28	timed_effect_ring_init	shared/func_01B02158_09089.inc.c: logs init, checks n <= 32, clears TtRing and enables n slots
+overlays/group11/09713/ovl_09713_next500_b_ring.c	func_01B03110	timed_effect_ring_init	timed_effect_ring.inc.c initializer with debug log/bounds check clearing TtRing and enabling n slots
+overlays/group11/09734/ovl_09734_next500_b_ring.c	func_01B02938	timed_effect_ring_init_quiet	timed_effect_ring.inc.c initializer (no debug log) clearing TtRing and enabling n slots

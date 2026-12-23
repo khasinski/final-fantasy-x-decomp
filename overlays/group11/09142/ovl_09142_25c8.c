@@ -19,7 +19,7 @@ extern void *D_01B00B30, *D_01B00A9C;
 extern float D_01B00B70[4];
 extern u8 D_01B00C48[], D_01B00660[];
 extern int MsGetEff2Chr(int);
-extern void func_01B03300(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 extern void *D_01B0086C, *D_01B00870;
 extern int D_01B00B34, D_01B00AB4;
@@ -113,9 +113,9 @@ int func_01B025C8(int id)
     MsGetDamageStatus(D_01B0085C, D_01B00B34, &info.flags, 0, 0, 0, 0, 0);
     D_01B00AB4 = info.flags & 1;
     if (D_01B00AB4 != 0) {
-        func_01B03300(D_01B00C48, D_01B00660, 8);
+        timed_effect_ring_init_quiet(D_01B00C48, D_01B00660, 8);
     } else {
-        func_01B03300(D_01B00D58, D_01B00720, 6);
+        timed_effect_ring_init_quiet(D_01B00D58, D_01B00720, 6);
     }
     return 1;
 }

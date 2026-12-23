@@ -58,7 +58,7 @@ int func_01B1A348(char *, ...);
 void func_01B1A378(char *);
 void func_01B1A8D8(void *, void *, int);
 void func_01B1ABC0(void *, int, float, float);
-void func_01B1AC68(void *, void *, int);
+void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
@@ -92,11 +92,11 @@ int func_01B19CD0(int a0)
     _pppInitData(D_01B0050C, D_01B00040);
     pppInitEnv(&D_01B00510, D_01B0050C, D_01B004F4, 0x80000);
     BindParticleResources(&D_01B00510, D_01B0050C);
-    func_01B1AC68(D_01B181F0, D_01B00428, 1);
-    func_01B1AC68(D_01B18300, D_01B00440, 2);
-    func_01B1AC68(D_01B18410, D_01B00470, 2);
-    func_01B1AC68(D_01B18520, D_01B004A0, 2);
-    func_01B1AC68(D_01B18630, D_01B004D0, 1);
+    timed_effect_ring_init(D_01B181F0, D_01B00428, 1);
+    timed_effect_ring_init(D_01B18300, D_01B00440, 2);
+    timed_effect_ring_init(D_01B18410, D_01B00470, 2);
+    timed_effect_ring_init(D_01B18520, D_01B004A0, 2);
+    timed_effect_ring_init(D_01B18630, D_01B004D0, 1);
     D_01B181E0 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B181E0 == 0) {
         func_01B1A378(D_01B1B0E8);
