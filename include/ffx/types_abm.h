@@ -165,10 +165,11 @@ typedef struct WorkEnt {
 typedef struct AbmNodeParam {
     BattleTextPair name;
     BattleTextPair help;
+    /* names in the text of abmap_dump_panel: panel_data, get_ability, up_value, sp_effect, picture */
     u16 flags;
     u16 commandId;
     u8 amount;
-    u8 unk15;
+    u8 spEffect;
     u8 icon;
     u8 unk17;
 } AbmNodeParam;

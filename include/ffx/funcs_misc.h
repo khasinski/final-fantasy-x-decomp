@@ -217,17 +217,17 @@ void yiAnimDetach(void *p, int a, int b);
 
 int sceIoctl(int fd, int cmd, void *arg);
 
-/* text item drawing (c_1F1408), see TextItem / R4CharInfo */
-struct R4CharInfo;
-void TOAdpGlyphFill(TextItem *it, struct R4CharInfo *ci);
-void TOAdpGlyphEdge(TextItem *it, struct R4CharInfo *ci);
-void TOAdpGlyphDraw(TextItem *it, struct R4CharInfo *ci);
-void TOGlyphAdvance(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFont1612Edge(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFont1612Font(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFontLItalicEdge(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFontLItalicFont(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFont1612Shadow(TextItem *it, struct R4CharInfo *ci);
+/* text item drawing (c_1F1408), see TextItem / TOGlyphInfo */
+struct TOGlyphInfo;
+void TOAdpGlyphFill(TextItem *it, struct TOGlyphInfo *ci);
+void TOAdpGlyphEdge(TextItem *it, struct TOGlyphInfo *ci);
+void TOAdpGlyphDraw(TextItem *it, struct TOGlyphInfo *ci);
+void TOGlyphAdvance(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFont1612Edge(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFont1612Font(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFontLItalicEdge(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFontLItalicFont(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFont1612Shadow(TextItem *it, struct TOGlyphInfo *ci);
 
 /* Shared by actor opcode wrappers and q1 handlers. */
 void AtelSetSnd3dVolumeDiffRatio(float v);

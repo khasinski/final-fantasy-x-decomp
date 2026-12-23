@@ -509,7 +509,7 @@ void MsBattleSpecialCameraFree(void)
 
 void MsBattleSpecialInit(int mode)
 {
-    Blk662D28 *p;
+    BattleSpecialWork *p;
     int i;
 
     g_BtlSpecialMem = 0;
@@ -527,7 +527,7 @@ void MsBattleSpecialInit(int mode)
         p->f840 = 0;
         p->f864 = 0;
         p->f834 = 0;
-        p->f844 = 0;
+        p->height = 0;
         p->f848 = 0;
         p->f84C = 0;
         p->f858 = 0;
@@ -547,13 +547,13 @@ void MsBattleSpecialInit(int mode)
         p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->up = 0;
-        p->f844 = 0;
+        p->height = 0;
         break;
     case 3:
         p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->up = 0;
-        p->f844 = 0;
+        p->height = 0;
         break;
     default:
         mode = 0;
@@ -654,16 +654,16 @@ void MsBattleSpecial(void)
         SP->f834 = MsNearRag(0.0f, (float)(SP->f834 + 0.0004));
         SP->f848 += 0.04;
         {
-            Blk662D28 *q = SP;
-            q->f844 = (func_002E89C0(q->f848) + 1.0) * 3.0;
+            BattleSpecialWork *q = SP;
+            q->height = (func_002E89C0(q->f848) + 1.0) * 3.0;
         }
         {
-            Blk662D28 *q = SP;
+            BattleSpecialWork *q = SP;
             if (q->f85C > 0) {
                 double tmp;
                 q->f85C--;
-                tmp = q->f844;
-                q->f844 = tmp + (func_002E8648(SP->f84C) + 1.0) * SP->f85C / SP->f860 * 0.0625;
+                tmp = q->height;
+                q->height = tmp + (func_002E8648(SP->f84C) + 1.0) * SP->f85C / SP->f860 * 0.0625;
             }
         }
         f21 = f22 / 100.0f;
@@ -690,17 +690,17 @@ void MsBattleSpecial(void)
         if (f23 < 0.0f) {
             f23 = 0.0f;
         }
-        SP->f800 = 0.0f;
-        SP->f804 = SP->rotation.pair.current.yaw[1];
-        SP->f808 = SP->rotation.pair.current.roll;
-        SP->f80C = 1.0f;
+        SP->seaAngle[0] = 0.0f;
+        SP->seaAngle[1] = SP->rotation.pair.current.yaw[1];
+        SP->seaAngle[2] = SP->rotation.pair.current.roll;
+        SP->seaAngle[3] = 1.0f;
         tr[0] = 0.0f;
         tr[1] = 0.0f;
         tr[2] = 0.0f;
         tr[3] = 1.0f;
         Yn_SeaSetPos(tr);
-        Yn_SeaSetAng(&SP->f800);
-        Yn_SeaSetUvSpd(-func_002E89C0(SP->f804) * f23, -func_002E8648(SP->f804) * f23);
+        Yn_SeaSetAng(SP->seaAngle);
+        Yn_SeaSetUvSpd(-func_002E89C0(SP->seaAngle[1]) * f23, -func_002E8648(SP->seaAngle[1]) * f23);
         SP->f864 = (float)(SP->f864 - f23 * 0.03);
         rot[0] = MsNearRag(0.0f, SP->f864);
         rot[1] = 0.0f;
@@ -745,7 +745,7 @@ void MsBattleSpecial(void)
         yiSetRotTransDObj(0x18, rot, tr);
         yiSetRotTransDObj(0x19, rot, tr);
         yiSetRotTransDObj(0x1A, rot, tr);
-        MsSpecialChrMatrix(&SP->f800, 0.0f);
+        MsSpecialChrMatrix(SP->seaAngle, 0.0f);
         break;
     case 2:
         MsGetChr(0x14);
@@ -767,13 +767,13 @@ void MsBattleSpecial(void)
 }
 #undef SP
 
-void MsSpecialSeaMatrix(Chr *a, int b, Blk662D28 *work)
+void MsSpecialSeaMatrix(Chr *a, int b, BattleSpecialWork *work)
 {
-    Ch_OptposGetMatrix(a, b, 0, work->mat7C0);
-    MsVectorNormal(work->mat7C0, work->mat7C0);
-    MsVectorNormal(work->mat7C0 + 4, work->mat7C0 + 4);
-    MsVectorNormal(work->mat7C0 + 8, work->mat7C0 + 8);
-    Yn_SeaSetMatrix(work->mat7C0);
+    Ch_OptposGetMatrix(a, b, 0, work->seaMatrix);
+    MsVectorNormal(work->seaMatrix, work->seaMatrix);
+    MsVectorNormal(work->seaMatrix + 4, work->seaMatrix + 4);
+    MsVectorNormal(work->seaMatrix + 8, work->seaMatrix + 8);
+    Yn_SeaSetMatrix(work->seaMatrix);
 }
 
 void MsSpecialChrMatrix(float *rot, float unused)
@@ -821,22 +821,22 @@ void MsTransSpPos(int a, float *pos) {
     switch (g_BtlSpecialKind) {
     case 1:
         sceVu0UnitMatrix(mat);
-        pos[1] -= g_BtlSpecialMem->f844;
+        pos[1] -= g_BtlSpecialMem->height;
         if (a != 0) {
-            MsRotMatrixX(mat, mat, -g_BtlSpecialMem->f800);
-            MsRotMatrixZ(mat, mat, -g_BtlSpecialMem->f808);
+            MsRotMatrixX(mat, mat, -g_BtlSpecialMem->seaAngle[0]);
+            MsRotMatrixZ(mat, mat, -g_BtlSpecialMem->seaAngle[2]);
         } else {
-            MsRotMatrixZ(mat, mat, g_BtlSpecialMem->f808);
-            MsRotMatrixX(mat, mat, g_BtlSpecialMem->f800);
+            MsRotMatrixZ(mat, mat, g_BtlSpecialMem->seaAngle[2]);
+            MsRotMatrixX(mat, mat, g_BtlSpecialMem->seaAngle[0]);
         }
         MsApplyMatrix(pos, mat, pos);
         break;
     case 2:
     case 3:
-        g_BtlSpecialMem->mat7C0[12] = 0.0f;
-        g_BtlSpecialMem->mat7C0[13] = 0.0f;
-        g_BtlSpecialMem->mat7C0[14] = 0.0f;
-        MsApplyMatrix(pos, g_BtlSpecialMem->mat7C0, pos);
+        g_BtlSpecialMem->seaMatrix[12] = 0.0f;
+        g_BtlSpecialMem->seaMatrix[13] = 0.0f;
+        g_BtlSpecialMem->seaMatrix[14] = 0.0f;
+        MsApplyMatrix(pos, g_BtlSpecialMem->seaMatrix, pos);
         break;
     }
 }

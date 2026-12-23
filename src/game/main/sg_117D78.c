@@ -64,7 +64,7 @@ extern s8 g_SgAccClearB;
 
 void Sg_Flash(int a, int b, int c, int d)
 {
-    g_SgFlashCmd.b0 = 6;
+    g_SgFlashCmd.kind = 6;
     g_SgFilterActiveMask |= 4;
     g_SgFlashCmd.h4 = a;
     g_SgFlashCmd.h6 = a;
@@ -120,7 +120,7 @@ s16 Sg_GetBlur(void)
 
 void Sg_Blur(int a)
 {
-    g_SgBlurCmd.b0 = 1;
+    g_SgBlurCmd.kind = 1;
     g_SgFilterActiveMask |= 2;
     if (a) {
         g_SgBlurCmd.h6 = a;

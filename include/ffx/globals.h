@@ -51,7 +51,7 @@ extern void (*g_HddMenuEnterFunc)(void);
 extern void (*g_HddMenuFunc)(void);
 extern ChrRec1D8 *g_KernelSlotRecords;
 extern W3Owner *g_pMainWork; /* single global instance pointer; DEBT(NAME): the type name W3Owner is a guess */
-extern W3Sched g_RcefTaskSched; /* DEBT(NAME): guess: the global scheduler */
+extern RcefTaskCtrl g_RcefTaskSched;
 extern int g_RcefMainColorActive;
 extern int g_RcefMainShakeActive;
 extern int g_RcefMainBlurActive;
@@ -207,7 +207,7 @@ extern s32 g_ChrAllocateErr;
 extern s32 g_ChrHandleCursor;
 extern s8 g_ChrMemMoveTrigger;
 extern s32 g_ChrFunctionHistoryIdx;
-extern Rec16 g_ChrFunctionHistory[];
+extern ChrFunctionHistory g_ChrFunctionHistory[];
 extern s32 g_ChrTexTbp;
 extern s32 g_ChrTexCbp;
 extern struct ChrTimHeader *g_ChrTimHeader;
@@ -390,7 +390,7 @@ extern int g_TkMenuHelpParamLow;
 extern int g_SqsStraightStreamSendFlags;
 extern int g_SqsBattleWaveSendFlags;
 extern int g_SqsBattleWaveSendBlockedFlags;
-extern int D_0069BF80[]; /* DEBT(NAME): guess, table of ints at 0x69BF80.. */
+extern int D_0069BF80[]; /* status words that the sound IOP module writes (address sent in SqsInitIop); [4] is the straight playback index */
 extern int g_SqsStraightIopPlaybackIndex;
 extern int g_SqsShoutPlayState;
 extern int g_SqsVoicePlayFlag;

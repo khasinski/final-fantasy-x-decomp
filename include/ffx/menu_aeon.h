@@ -17,9 +17,7 @@ extern s32 g_TOMenuDrawBuffIdx;
 extern int g_TkMenuWeaponKindCount;
 extern ExcelTable *g_MenuWShopWeaponTable;
 
-/* DEBT(NAME): record with a halfword counter at 0x30 (g_TkMenuNameEntryWindow) */
-typedef struct R5A { u8 pad00[0x30]; u16 h30; } R5A;
-extern R5A *g_TkMenuNameEntryWindow;
+extern Task *g_TkMenuNameEntryWindow;
 extern u8 *g_TkMenuPacketBase;
 extern char g_TkMenuTargetSeqPosLinmLine[];
 extern char g_TkMenuTargetSeqPosRinmLine[];

@@ -571,7 +571,7 @@ struct Chr {
     u8 pad834[0xC];
 };
 
-typedef struct { s8 b0; s8 kind; s16 off; } RegEntry; /* DEBT(NAME): guessed 4-byte table record, only .off known */
+typedef struct { s8 b0; s8 size; s16 off; } RegEntry; /* value in g_SgRegBytes: 1 byte, 2 bytes or a string of up to `size` bytes */
 
 typedef struct EffectVtx {
     u16 v, n; /* position and normal indices */
@@ -634,7 +634,7 @@ struct ParamTbl {
     ParamTblEntry entries[0];
 };
 
-typedef struct { s8 flag; u8 pad1[7]; s32 ra; s32 arg; } Rec16; /* DEBT(NAME): Ch function-history entry: 7-char tag (flag = first char), caller ra, D_00307F2C */
+typedef struct { s8 name[8]; s32 ra; s32 arg; } ChrFunctionHistory; /* entry of Ch_FunctionHistoryPush: 7 characters of the name, return address, D_00307F2C */
 
 typedef struct Handle { /* size 0x10 */
     s32 w0;

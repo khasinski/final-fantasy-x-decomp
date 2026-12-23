@@ -4,11 +4,11 @@
 /* ---- functions of the w6 chunks, 0x1FABF0-0x220D50 ---- */
 u8 *TOGetFontInfo(u8 *s, void *out);
 void TOMakePktDirectBoxXYWH(int x, int y, int w, int h, int r, int g, int b, int a);
-struct R4CharInfo;
+struct TOGlyphInfo;
 struct R4Quad;
 struct FtcHdr;
-void TOMakePktMovieFont1612(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFont1612(TextItem *it, struct R4CharInfo *ci);
+void TOMakePktMovieFont1612(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFont1612(TextItem *it, struct TOGlyphInfo *ci);
 void TOMakePktFrame(int fbp, int fbw, int psm, int fbmsk);
 void TOMakePktXYOffset(int x, int y);
 void TOSetPolyG4A_RGBA(struct R4Quad *q, u32 i, u8 r, u8 g, u8 b, u8 a);
@@ -439,7 +439,7 @@ void TkMn2SendDmaVif1(const void *chain);
 void TkVU1SyncPath_thunk(void);
 void TkMn2DrawKickPacket(void);
 void TkMn2DrawKickSyncPacket(void);
-void TkMn2DrawKickSyncPacket2(void);
+int TkMn2DrawKickSyncPacket2(void); /* returns no value */
 void TkMn2DrawCharFace(int a, int b, int c);
 void TkMn2DrawEntryBar(int a, int x, int y, int v);
 void TkMn2DrawWindowEntryBar(int a, int x, int y, int v);

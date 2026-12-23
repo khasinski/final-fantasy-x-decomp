@@ -727,64 +727,64 @@ void MsBtlReadCueManage(void)
 {
     int cont;
 
-    if (D_003172F0.f1751 == 0) {
+    if (D_003172F0.readCueCount == 0) {
         return;
     }
     cont = 1;
     do {
-        int idx = D_003172F0.f1750;
-        S2Cmd *q = &S2_CMDQ[idx];
-        int id = q->b1;
+        int idx = D_003172F0.readCueHead;
+        BattleReadCue *q = &D_003172F0.readCues[idx];
+        int id = q->chrId;
         BtlChr *c = MsGetChr(id);
 
-        switch (q->b2) {
+        switch (q->state) {
         case 0:
-            switch (q->b0) {
+            switch (q->type) {
             case 0:
                 if (c->chr != 0) {
-                    q->b2 = 2;
+                    q->state = 2;
                 } else {
-                    Ch_DataRead(q->h6);
-                    q->b2 = 1;
+                    Ch_DataRead(q->fileId);
+                    q->state = 1;
                 }
                 break;
             case 1:
                 break;
             case 2:
-                if (c->f11 != 0 && q->h6 != 0) {
-                    ChN_ReadSystemMGRPstart(q->h6, c->f20);
-                    q->b2 = 1;
+                if (c->f11 != 0 && q->fileId != 0) {
+                    ChN_ReadSystemMGRPstart(q->fileId, c->f20);
+                    q->state = 1;
                 } else {
-                    q->b2 = 2;
+                    q->state = 2;
                 }
                 break;
             case 3:
                 if (MsCDreadWeapon(id, c, 2) == 0) {
-                    q->b2 = 1;
+                    q->state = 1;
                     cont = 0;
                 } else {
-                    q->b2 = 2;
+                    q->state = 2;
                 }
                 break;
             }
             break;
         case 1:
-            switch (q->b0) {
+            switch (q->type) {
             case 0:
-                if (Ch_DataReadSync(q->h6) != 0) {
+                if (Ch_DataReadSync(q->fileId) != 0) {
                     cont = 0;
                 } else {
-                    q->b2 = 2;
+                    q->state = 2;
                 }
                 break;
             case 1:
                 cont = 0;
                 break;
             case 2:
-                if (ChN_ReadSystemMGRPsync(q->h6, c->f20) != 0) {
+                if (ChN_ReadSystemMGRPsync(q->fileId, c->f20) != 0) {
                     cont = 0;
                 } else {
-                    q->b2 = 2;
+                    q->state = 2;
                 }
                 break;
             case 3:
@@ -796,11 +796,11 @@ void MsBtlReadCueManage(void)
             {
                 BtlChr *c2;
                 int mode;
-                if (q->b0 == 2 && q->h6 != 0) {
-                    ChN_ReadSystemMGRP(q->h6, c->f20);
+                if (q->type == 2 && q->fileId != 0) {
+                    ChN_ReadSystemMGRP(q->fileId, c->f20);
                 }
-                mode = q->b3;
-                c2 = MsGetChr(q->b4);
+                mode = q->action;
+                c2 = MsGetChr(q->ownerId);
                 switch (mode) {
                 case 1:
                     MsBtlReadPlayerModelProcess(id);
@@ -816,20 +816,20 @@ void MsBtlReadCueManage(void)
                     MsBtlReadMonsterProcess(id, mode);
                     break;
                 case 4:
-                    MsBtlWeaponRegist(q->b4, ((s8 *)c2)[0xABD], 0);
+                    MsBtlWeaponRegist(q->ownerId, ((s8 *)c2)[0xABD], 0);
                     ((s8 *)c2)[0xABD] = 0;
                     break;
                 case 5:
-                    MsBtlWeaponRegist(q->b4, ((s8 *)c2)[0xABD], 1);
+                    MsBtlWeaponRegist(q->ownerId, ((s8 *)c2)[0xABD], 1);
                     ((s8 *)c2)[0xABD] = 0;
                     break;
                 case 0:
                 case 9:
                     break;
                 }
-                D_003172F0.f1750 = (idx + 1) % 32;
-                D_003172F0.f1751--;
-                if (D_003172F0.f1751 == 0) {
+                D_003172F0.readCueHead = (idx + 1) % 32;
+                D_003172F0.readCueCount--;
+                if (D_003172F0.readCueCount == 0) {
                     cont = 0;
                 }
             }
@@ -839,17 +839,17 @@ void MsBtlReadCueManage(void)
 }
 
 void MsBtlReadCueRegist(int a, int b, int c, int d, int e) {
-    if (D_003172F0.f1751 < 0x20) {
-        S2Cmd *q = &S2_CMDQ[(D_003172F0.f1750 + D_003172F0.f1751) % 32];
+    if (D_003172F0.readCueCount < 0x20) {
+        BattleReadCue *q = &D_003172F0.readCues[(D_003172F0.readCueHead + D_003172F0.readCueCount) % 32];
 
-        q->b0 = a;
-        q->b1 = b;
-        q->b4 = c;
-        q->h6 = d;
-        q->b3 = e;
-        q->b2 = 0;
+        q->type = a;
+        q->chrId = b;
+        q->ownerId = c;
+        q->fileId = d;
+        q->action = e;
+        q->state = 0;
         q->w8 = 0;
-        D_003172F0.f1751++;
+        D_003172F0.readCueCount++;
         MsBtlReadCueManage();
     }
 }
@@ -891,7 +891,7 @@ void MsBtlReadCueRegistChrWeapon(int id, int mask)
 }
 
 void MsBtlReadCueDone(void) {
-    if (D_003172F0.f1751 != 0) {
-        D_003172F0.ent[D_003172F0.f1750].fA = 2;
+    if (D_003172F0.readCueCount != 0) {
+        D_003172F0.readCues[D_003172F0.readCueHead].state = 2;
     }
 }

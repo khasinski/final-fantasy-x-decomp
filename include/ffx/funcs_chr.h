@@ -518,7 +518,7 @@ SqsMusicHeader *TkGetBattleMusicBuffer(void);
 s32 TkGetBattleMusicSize(void);
 void TkSetVU1ChainRequest(u8 v);
 u8 TkGetVU1ChainRequest(void);
-void TkSetOutputEncount(u8 v);
+void TkSetOutputEncount(int v);
 u8 TkGetOutputEncount(void);
 s32 TkGetEncountCounterEventStart(void);
 void TkSetDebugMenuStatus(s32 v);

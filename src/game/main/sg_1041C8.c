@@ -11,7 +11,7 @@ s32 Sg_RegSetValue(int i, int v)
 {
     RegEntry *e = &g_SgRegTable[i];
 
-    switch (e->kind) {
+    switch (e->size) {
     case 1:
         g_SgRegBytes[e->off] = v;
         break;
@@ -25,7 +25,7 @@ s32 Sg_RegSetValue(int i, int v)
 
 void Sg_RegSetString(int idx, char *str)
 {
-    if ((u32)func_002F0840(str) < g_SgRegTable[idx].kind) {
+    if ((u32)func_002F0840(str) < g_SgRegTable[idx].size) {
         func_002F072C((char *)g_SgRegBytes + g_SgRegTable[idx].off, str);
         g_SgRegDirty = 1;
     }
@@ -40,7 +40,7 @@ int Sg_RegGetValue(int i, int def)
 {
     RegEntry *e = &g_SgRegTable[i];
 
-    switch (e->kind) {
+    switch (e->size) {
     case 1:
         return g_SgRegBytes[g_SgRegTable[i].off];
     case 2:
@@ -71,7 +71,7 @@ void Sg_LoadVramResource(void)
 
     for (i = 0; i < 20; i++) {
         g_SgRegTable[i].off = off;
-        off += g_SgRegTable[i].kind;
+        off += g_SgRegTable[i].size;
     }
     sceGsSetDefStoreImage(&ctx, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);

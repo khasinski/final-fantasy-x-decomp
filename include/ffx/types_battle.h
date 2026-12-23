@@ -751,7 +751,7 @@ typedef struct BtlChr {
     float f9EC;
     float f9F0;
     s32 damageHp, damageMp, damageCtb; /* stat_damage_ctb; stat_damage_mp; stat_damage_hp */
-    u8 fA00[0x20]; /* DEBT(NAME): id list filled by MsGetTargetListWakka */
+    u8 targetList[0x20]; /* returned by MsGetTargetList and MsGetTargetListWakka */
     u8 linkedTargets[0x20];
     u8 hitTargets[0x40]; /* one target ID per hit, including repeats */
     s32 fA80;

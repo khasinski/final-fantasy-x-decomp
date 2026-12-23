@@ -604,11 +604,11 @@ int yiPalette_ApplyFadeContrast(Sys597F00 *ctx) /* DEBT(TYPE): declared int with
             case 0x14:
             case 0x24:
             case 0x2C:
-                yiClutAlloc_copy16((struct R2Sys460 *)ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex, ctx->images[i].csa);
+                yiClutAlloc_copy16(ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex, ctx->images[i].csa);
                 break;
             case 0x13:
             case 0x1B:
-                yiClutAlloc_copy256((struct R2Sys460 *)ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex);
+                yiClutAlloc_copy256(ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex);
                 break;
             }
         }

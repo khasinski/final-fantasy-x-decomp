@@ -49,13 +49,13 @@ void Sg_GsloadSetBase(ChrTextureUpload *t)
     t->pk.bitbltbuf.DBP = t->tbp;
 }
 
-R0Pkt *Ch_TextureUploadPktWrite(R0Pkt *pkt, ChrTextureUpload *t)
+ChrDmaTag *Ch_TextureUploadPktWrite(ChrDmaTag *pkt, ChrTextureUpload *t)
 {
-    R0Pkt *ret;
+    ChrDmaTag *ret;
 
-    pkt->w4 = 0;
-    pkt->q8 = 0;
-    pkt->w0 = 0x10000006;
+    pkt->address = 0;
+    pkt->vif = 0;
+    pkt->tag = 0x10000006;
     pkt++;
     ret = pkt + 6;
     *(V0GsLoadPk *)pkt = t->pk;

@@ -424,9 +424,9 @@ void MsBtlScriptRecordFree(int i) {
 }
 
 void func_001ADEF0(void) {
-    if (D_003172F0.ent[0].handle != 0) {
-        user_free(D_003172F0.ent[0].handle, 5);
-        D_003172F0.ent[0].handle = 0;
+    if (D_003172F0.effectMemory != 0) {
+        user_free(D_003172F0.effectMemory, 5);
+        D_003172F0.effectMemory = 0;
     }
 }
 
@@ -533,8 +533,8 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     D_003172F0.f1C = file;
     D_003172F0.f1752 = 0;
     D_003172F0.h2078 = 0;
-    D_003172F0.ent[0].handle = 0;
-    D_003172F0.ent[0].w4 = 0;
+    D_003172F0.effectMemory = 0;
+    D_003172F0.effectMemorySize = 0;
     D_003172F0.f1753 = 0;
     D_003172F0.pendingOverdriveUnlocks = 0;
     D_003172F0.f20FC = 0;

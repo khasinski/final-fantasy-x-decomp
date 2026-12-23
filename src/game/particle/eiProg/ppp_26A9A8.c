@@ -13,11 +13,11 @@ void pppSetUpdatePaused(int a0)
     g_pppUpdatePaused = a0;
 }
 
-void pppDumpHeap(R6BlkHead *h) {
-    R6Blk *b = h->first;
+void pppDumpHeap(HHead *h) {
+    HBlk *b = h->first;
 
     do {
-        func_002EF240(g_pppDumpHeapBlockFmt, b->w8, b, b->next, b->w4, (int)((sptr)b->next - (sptr)b));
+        func_002EF240(g_pppDumpHeapBlockFmt, b->used, b, b->next, b->prev, (int)((sptr)b->next - (sptr)b));
         b = b->next;
     } while (b != 0);
 }
@@ -140,16 +140,16 @@ void func_0026ABC8(void) {
 void func_0026ABD0(void) {
 }
 
-void pppCallSlotCallback(ScriptWork *base, EvW4 *ev, T6_PrEnt *ctx)
+void pppCallSlotCallback(ScriptWork *base, ParticleCallbackKey *ev, T6_PrEnt *ctx)
 {
     ScriptSlotCallback *tbl = g_pppSlotCallbackTable;
     ScriptSlotCallback fn;
 
-    *SLOT_WORK(int, base, ctx, 0) = ev->w4;
+    *SLOT_WORK(int, base, ctx, 0) = ev->argument;
     if (tbl != 0) {
         fn = tbl[base->cls->callbackIndex];
         if (fn != 0) {
-            fn(base, ev->w4);
+            fn(base, ev->argument);
         }
     }
 }

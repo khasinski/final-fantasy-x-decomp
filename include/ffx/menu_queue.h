@@ -17,20 +17,25 @@ typedef struct MenuMacroArg {
 } MenuMacroArg;
 extern MenuMacroArg *D_0066AB00[][32];
 
-/* Pad state block at D_003238D0 (0x40 bytes). DEBT(NAME): guessed from the h12/h22 accessors. */
+/* Pad state of the menus, 0x40 bytes: TOGetPadStatus and TOMenuGetPadStatus fill it. The words at 0x12..0x1C are also
+   g_TOMenuPadHold, g_TOMenuPadTrigger, g_TOMenuPadRepeat and g_TOMenuPadHold2 to g_TOMenuPadRepeat2. */
 typedef struct PadBlock {
-    /* 0x00 */ u8 pad00[0x12];
-    /* 0x12 */ u16 h12;
-    /* 0x14 */ u16 h14;
-    /* 0x16 */ u16 h16;
-    /* 0x18 */ u8 pad18[6];
-    /* 0x1E */ u8 b1E;
-    /* 0x1F */ u8 b1F;
-    /* 0x20 */ u8 b20;
+    /* 0x00 */ s8 scanRequest; /* set after each drawn frame, cleared by TOGetPadStatus */
+    /* 0x01 */ s8 b1;
+    /* 0x02 */ s8 repeatTimer[16]; /* one per button bit */
+    /* 0x12 */ u16 hold;
+    /* 0x14 */ u16 trigger;
+    /* 0x16 */ u16 repeat;
+    /* 0x18 */ u16 hold2; /* the same three with history step -1 added */
+    /* 0x1A */ u16 trigger2;
+    /* 0x1C */ u16 repeat2;
+    /* 0x1E */ u8 leftX; /* left stick, 0x80 is the centre */
+    /* 0x1F */ u8 leftY;
+    /* 0x20 */ u8 b20; /* reset to 0x80 like the stick, never read */
     /* 0x21 */ u8 b21;
-    /* 0x22 */ u16 h22;
-    /* 0x24 */ u16 h24;
-    /* 0x26 */ u16 h26;
+    /* 0x22 */ u16 stickHold; /* buttons, with the left stick as direction keys */
+    /* 0x24 */ u16 stickTrigger;
+    /* 0x26 */ u16 stickRepeat;
     /* 0x28 */ u8 pad28[0x18];
 } PadBlock;
 extern PadBlock D_003238D0;
@@ -310,7 +315,7 @@ extern u8 g_TOBtlHelpMesText[];
 
 extern s16 g_TOBtlCursorQueueCount;
 
-extern Ent8 g_TOBtlCursorQueue[];
+extern TOBtlCursor g_TOBtlCursorQueue[];
 
 void TOInitWindowCallBack(MenuSlot *s);
 

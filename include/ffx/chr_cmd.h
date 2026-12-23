@@ -94,8 +94,7 @@ void Atel_ClearSprite(s32 v);
 void TkMsImportantClear(int i);
 void SndMusicPlayFast(s32 v);
 void AtelBindElemOff(Actor *a, s32 v);
-typedef struct { u8 b0, b1, b2, b3; u16 h4, h6; } Cmd8; /* DEBT(NAME): 8-byte command record */
-extern Cmd8 g_SgFlashCmd;
+extern struct FxSlot g_SgFlashCmd; /* g_SgFxSlots[2] */
 typedef struct { u8 b[0x40]; } Rec64; /* DEBT(NAME) */
 extern Rec64 g_SgMapNames[];
 extern Rec64 g_SgMapDirNames[];

@@ -25,10 +25,10 @@ void op_normal_light44_ffx(void *arg0, void *arg1, void *arg2, void *arg3)
     op_matrix_light4_vector((Vec4 *)arg0, (Vec4 *)arg0, (Vec4 *)arg3);
 }
 
-void op_md_white_vectors(W10MultiplierCount *info, sptr unused, W10MultiplierTable *table)
+void op_md_white_vectors(OmdH *omd, sptr unused, ModelRenderScratch *scratch)
 {
-    int remaining = info->count;
-    Vec4 *value = table->values;
+    int remaining = omd->nc;
+    Vec4 *value = (Vec4 *)scratch->normals;
 
     if (remaining > 0) {
         do {

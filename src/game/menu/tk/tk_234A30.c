@@ -490,7 +490,7 @@ void MenuConfig_DrawRows(int unused)
 
     for (i = 0; i < g_TkMenuConfigRows; i++) {
         MenuConfig_DrawOptionRow(0, 0, i);
-        EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)(); /* DEBT(CAST): the original call site sees an int-returning declaration */
+        TkMn2DrawKickSyncPacket2();
     }
 }
 

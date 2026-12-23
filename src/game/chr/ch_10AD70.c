@@ -432,11 +432,11 @@ void func_0010B968(s32 v)
     D_003036A0 = v;
 }
 
-R0Pkt *Ch_EffectPacketAddRefTag(Chr *unused, R0Pkt *p)
+ChrDmaTag *Ch_EffectPacketAddRefTag(Chr *unused, ChrDmaTag *p)
 {
-    p->w0 = 0x30000008;
-    p->w4 = (u32)(uptr)Ch_EffectPacketGetBuffer();
-    p->q8 = 0;
+    p->tag = 0x30000008;
+    p->address = (u32)(uptr)Ch_EffectPacketGetBuffer();
+    p->vif = 0;
     return p + 1;
 }
 

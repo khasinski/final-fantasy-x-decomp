@@ -654,7 +654,7 @@ void TODrawMessageWindow(void)
     }
     TOClosePktbuff();
     TODrawKick();
-    D_003238D0.pad00[0] = 1;
+    D_003238D0.scanRequest = 1;
     TOInitAddPkt();
     TODapsDraw();
 }
@@ -699,7 +699,7 @@ void TODrawMessageWindowForMenu(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOClosePktbuff();
     TODrawKick();
-    D_003238D0.pad00[0] = 1;
+    D_003238D0.scanRequest = 1;
 }
 
 void TOAllCloseMessageWindow(void)

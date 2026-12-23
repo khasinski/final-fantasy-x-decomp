@@ -66,7 +66,7 @@ void TODapsSetPos(int x, int y);
 void TODapsPrintf(char *fmt, ...);
 
 /* 2D draw primitive keyframe (c_20E7E0); the low 11 bits of the flags select the kind.
-   R4Msg is a view of the same record. DEBT(NAME): member names are offsets. */
+   DEBT(NAME): member names are offsets. */
 typedef struct UiPrim {
     /* 0x00 */ u16 flags;
     /* 0x02 */ u16 arg;
@@ -99,9 +99,8 @@ extern s32 g_TkMenuSceneOffsetY; /* screen offset y */
 void TOSeqDrawRect(UiPrim *p);
 void TOMkpUiPrimLine(UiPrim *p);
 void TOMakePktSeqPrimLayout(UiPrim *p);
-struct R4Msg;
-void TOMakePktSeqPrimMes(struct R4Msg *m);
-void TOMakePktSeqPrimFunc(struct R4Msg *m);
+void TOMakePktSeqPrimMes(UiPrim *p);
+void TOMakePktSeqPrimFunc(UiPrim *p);
 
 /* group of animation tracks: count, then the tracks */
 typedef struct MenuTrackGroup {

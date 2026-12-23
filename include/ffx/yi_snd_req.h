@@ -27,39 +27,26 @@ int rcbgGuideGetTarget(void);
 /* ======== 0x1785xx: VIF packet builders ======== */
 typedef struct V2Blk40 { u64 d[8]; } V2Blk40; /* 64-byte block copied into a packet */
 
-/* argument of yiTexSwap_copyClut (DEBT(NAME): guess from use) */
-typedef struct V2Cmd {
-    u8 pad00[0x10];
-    sptr addr;  /* 0x10 */
-    u8 pad14[2];
-    u16 h16;
-    u16 kind;   /* 0x18: 0x10 or 0x100 */
-    u16 h1A;
-} V2Cmd;
-
 typedef struct V2Quad { int w0, w4, w8, wC; } V2Quad;
 
-/* request block built on the stack by yiSendTexFlush and sent with yiSendGifDma. DEBT(NAME): guess */
-typedef struct V2SndReq {
-    int w00;
-    int w04;
-    int w08;
-    int w0C;
-    V2Quad sub;
+/* GIF packet of yiSendTexFlush: a tag for one A+D register write, then the write to TEXFLUSH (0x3F). */
+typedef struct YiTexFlushPacket {
+    V2Quad tag;
+    V2Quad reg;     /* value in w0 and w4, register in w8 */
     u8 pad20[0x20];
-} V2SndReq;
+} YiTexFlushPacket;
 
 /* ======== 0x19Axxx-0x19Bxxx ======== */
 void rcbgFPmRestart(int id, Chr *chr, int bone);
-typedef struct V2Obj7C { /* DEBT(NAME): scripted sequence object stepped by rcbgFPm173Proc */
-    u8 pad00[0x10];
+typedef struct RcbgFPm173 { /* scripted sequence object stepped by rcbgFPm173Proc */
+    W3Item item;
     Chr *chr;    /* 0x10: character handle */
     Chr *chr2;   /* 0x14 */
     int state;   /* 0x18: selects the step function */
     int time;    /* 0x1C: frames in the current state */
     int active;  /* 0x20 */
     int done;    /* 0x24: set by rcbgFPm173End */
-} V2Obj7C;
+} RcbgFPm173;
 
 /* ======== 0x1921xx ======== */
 void func_001921C0(void);
@@ -68,7 +55,7 @@ void func_001921D0(void);
 void func_001921D8(void);
 void rcbgSetUnitMatrix(float *m);
 
-/* ======== 0x1AAxxx: camera/shake state (DEBT(NAME): guesses) ======== */
+/* ======== 0x1AAxxx: effect camera, the arguments of MsCameraMatrix ======== */
 extern float g_MsEffectCameraDepth;
 extern float g_MsEffectCameraRoll;
 extern u_long128 g_MsEffectCameraEye;
@@ -140,11 +127,11 @@ void rcbgPalAlloc(RcPaletteAnimation *b, int n);
 
 u8 *rcbgLayerGetPalData(W3Voice *v);
 
-void rcbgFPm173Proc(V2Obj7C *o);
-void rcbgFPm173ProcJect(V2Obj7C *o);
-void rcbgFPm173ProcKonjyo(V2Obj7C *o);
-void rcbgFPm173ProcState2(V2Obj7C *o);
-void rcbgFPm173ProcKieru(V2Obj7C *o);
+void rcbgFPm173Proc(RcbgFPm173 *o);
+void rcbgFPm173ProcJect(RcbgFPm173 *o);
+void rcbgFPm173ProcKonjyo(RcbgFPm173 *o);
+void rcbgFPm173ProcState2(RcbgFPm173 *o);
+void rcbgFPm173ProcKieru(RcbgFPm173 *o);
 
 
 /* 4-byte value returned in a register (big-endian reader rcdtParseGetIntBEAsLong) */
@@ -159,46 +146,19 @@ void rcefObjProc(RcefObj *o);
 void rcefObjDelete(void *p);
 #endif
 
-/* ======== 0x1A2400: GS draw block (DEBT(NAME): guesses) ======== */
-typedef struct V2GsSub {
-    int w00;
-    sptr p04;      /* buffer address (g_SgPacketPtr) */
-    u8 b08;
-    u8 pad09[0xF];
-    u8 c18[4];     /* rgba */
-    u8 pad1C[4];
-    void *p20;
-    void *p24;
-    void *p28;
-    void *p2C;
-    u8 pad30[0x1C];
-    u8 b4C;
-    u8 b4D;
-    u8 pad4E[0x22];
-} V2GsSub; /* 0x70 */
-typedef struct V2GsObj {
-    int w00;
-    int w04;
-    int w08;
-    u8 pad0C[4];
-    V2GsSub sub;   /* 0x10 */
-    float m80[16];
-    float mC0[16];
-} V2GsObj;
-
 int Sg_MemGetSize(u8 *p);
 
 void rcVec3fLerp(Vec4 *dst, Vec4 *a, Vec4 *b, float t);
 
-/* ======== 0x17AFxx: saved copy of an Obj17A110 (DEBT(NAME): guesses) ======== */
-typedef struct V2Save17A {
-    s16 h00, h02, h04, h06;
+/* The saved form of a YiPacketNode: chunk type 1 of a map file, followed by the packet. */
+typedef struct YiPacketNodeChunk {
+    s16 h00, h02, h04, dobj;
     float f08;
-    s32 w0C;
-    u8 v10[0x10];
-    u8 v20[0x10];
-    u8 v30[0x10];
-} V2Save17A;
+    u32 qwc;
+    float v10[4];
+    float v20[4];
+    float v30[4];
+} YiPacketNodeChunk;
 void yiCopyVec4(void *dst, void *src);
 
 int func_002F2110(int c); /* toupper */
@@ -241,26 +201,16 @@ void MsMemCheckFree(void);
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
 #define CALL_yiCopyVec4_INT EE_PROTO(int (*)(void *, void *), yiCopyVec4)
 
-/* DEBT(NAME): paired state/save layouts inferred from yiObjLoad and yiObjSaveChunk. */
-typedef struct V2State17AE {
+/* The saved form of a YiDObj: chunk type 0 of a map file, see yiObjLoad and yiObjSaveChunk. */
+typedef struct YiDObjChunk {
     u16 h00, h02;
     int w04, w08;
     u8 pad0C[4];
-    u8 v10[16], v20[16];
+    float v10[4], v20[4];
     u16 h30;
     u8 pad32[2];
-    int w34;
-    u16 h38[4];
-} V2State17AE;
-typedef struct V2Save17AE {
-    u8 pad00[0x50];
-    u8 v50[16], v60[16];
-    u8 *walkBits; /* 64 by 64 map cells, one bit per cell */
-    int frame;
-    u8 pad78[8];
-    u16 h80, h82, h84, h86;
-    int w88, w8C;
-    u16 h90[4];
-} V2Save17AE;
+    u32 animCount;
+    u16 anims[4];
+} YiDObjChunk;
 
 #endif

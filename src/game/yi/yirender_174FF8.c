@@ -9,7 +9,7 @@
 #include "ffx/field_particle.h"
 #include "vu0.h"
 
-void yiTexSwap_copyClut(S2Ctx *ctx, V2Cmd *c);
+void yiTexSwap_copyClut(Sys597F00 *ctx, YiTexSwapFrame *c);
 
 int yiGetMatrixChunkVec(float *out, int i)
 {
@@ -173,8 +173,8 @@ void func_00175358(V1Record1753 *record)
 void yiRender_setfogparam(Sys597F00 *s)
 {
     float f = s->f68210[0] * 0.03125f * 32.0f;
-    float far_f = f * s->f6837C;
-    float near_f = f * s->f68378;
+    float far_f = f * s->fogFar;
+    float near_f = f * s->fogNear;
 
     s->f68380 = -(255.0f / (far_f - near_f));
     s->f68384 = 255.0f - s->f68374;
@@ -858,19 +858,6 @@ struct R778Node {
     R778Node *link;
     R778Node *prev;
 };
-typedef struct R778Cmd {
-    u32 w0;
-    u32 w4;
-    uptr addr;
-    u32 qwc;
-    u8 pad[0xC];
-} R778Cmd;
-typedef struct R778Blk {
-    u32 flags;
-    u32 idx;
-    u8 pad[0x18];
-    R778Cmd cmd[64];
-} R778Blk;
 typedef struct R778Ent {
     u64 d00;
     u8 pad08[8];
@@ -925,10 +912,10 @@ typedef struct R778Sys {
     u8 pad_683A4[0x414];
     u32 w687B8;
     u32 pad_687BC;
-    R778Ent ent[1100];
-    u8 pad_9C0C0[0x4048];
+    R778Ent ent[128];
+    u8 pad_6E7C0[0xA0108 - 0x6E7C0];
     u32 wA0108;
-    R778Blk blk[64];
+    YiTexSwapGroup blk[64];
     u8 pad_BC90C[0x224];
     u_long128 *pBCB30;
     u_long128 *pBCB34;
@@ -1047,9 +1034,9 @@ void yiRender_draw(void *p, int v)
         if (s->w67F48 == s->w67F4C) {
             for (i = 0; i < s->wA0108; i++) {
                 if (s->blk[i].flags & 1) {
-                    r778_ref(s, (void *)s->blk[i].cmd[s->blk[i].idx].addr, s->blk[i].cmd[s->blk[i].idx].qwc);
+                    r778_ref(s, s->blk[i].frames[s->blk[i].frame].packet, s->blk[i].frames[s->blk[i].frame].qwc);
                     s->blk[i].flags ^= 1;
-                    yiTexSwap_copyClut((S2Ctx *)s, &s->blk[i].cmd[s->blk[i].idx]);
+                    yiTexSwap_copyClut((Sys597F00 *)s, &s->blk[i].frames[s->blk[i].frame]);
                 }
             }
         }
@@ -1540,13 +1527,13 @@ void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr) {
     *(V2Blk40 *)p = *src; /* DEBT(CAST) */
 }
 
-void yiTexSwap_copyClut(S2Ctx *ctx, V2Cmd *c) {
-    switch (c->kind) {
+void yiTexSwap_copyClut(Sys597F00 *ctx, YiTexSwapFrame *c) {
+    switch (c->colors) {
     case 0x10:
-        yiClutAlloc_copy16((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A, c->h16);
+        yiClutAlloc_copy16(ctx, c->clut, c->clutIndex, c->csa);
         break;
     case 0x100:
-        yiClutAlloc_copy256((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A);
+        yiClutAlloc_copy256(ctx, c->clut, c->clutIndex);
         break;
     }
 }

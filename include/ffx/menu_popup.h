@@ -77,9 +77,6 @@ void MenuWeapon_DrawRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowItemRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
-/* DEBT(TYPE): TkMn2DrawKickSyncPacket2 is void (c_225920.c); the list drawers call it through an int prototype */
-#define TkMn2DrawKickSyncPacket2_int() (EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)())
-
 u8 *TOGetChangeMacroAddress(int a, u8 *b);
 int TOGetChangeMacroWordCount(int a, u8 *b);
 

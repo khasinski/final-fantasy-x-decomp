@@ -427,10 +427,10 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     type = MsBattleCursorType() & 0xFF;
     prev_idx = toTarget.cursor;
     prev_side = toTarget.side;
-    if (D_003238D0.h16 & tbl.v[type][0]) {
+    if (D_003238D0.repeat & tbl.v[type][0]) {
         toTarget.cursor--;
     }
-    if (D_003238D0.h16 & tbl.v[type][1]) {
+    if (D_003238D0.repeat & tbl.v[type][1]) {
         toTarget.cursor++;
     }
     if (toTarget.cursor < 0) {
@@ -439,7 +439,7 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     if (toTarget.cursor >= toTarget.groupCount) {
         toTarget.cursor = 0;
     }
-    if ((D_003238D0.h14 & tbl.v[type][2]) || (D_003238D0.h14 & tbl.v[type][3])) {
+    if ((D_003238D0.trigger & tbl.v[type][2]) || (D_003238D0.trigger & tbl.v[type][3])) {
         if (toTarget.canSwitchSide == 1) {
             if (toTarget.side == 0) {
                 if (toTarget.enemyCount > 0) {
@@ -480,11 +480,11 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     r[g_BtlActionDepth].targetMask = toTarget.selectedMask;
     r[g_BtlActionDepth].targetSide = toTarget.side;
     MsSetBtlTarget((u16)toTarget.owner, toTarget.selectedMask);
-    if (D_003238D0.h14 & 0x40) {
+    if (D_003238D0.trigger & 0x40) {
         MsResetBtlTarget(arg->owner);
         TOBtlSetPrevAction();
         SndPlayClick(4);
-    } else if (D_003238D0.h14 & 0x20) {
+    } else if (D_003238D0.trigger & 0x20) {
         if (TOBtlSetNextAction(arg->owner, 0x3115) >= 0) {
             SndPlayClick(1);
         } else {
@@ -825,17 +825,17 @@ void TOBtlDrawCursorQueue(void)
     int i;
 
     for (i = 0; i < g_TOBtlCursorQueueCount; i++) {
-        TOMakePktShapeCursor(g_TOBtlCursorQueue[i].h0, g_TOBtlCursorQueue[i].h4, g_TOBtlCursorQueue[i].h6);
+        TOMakePktShapeCursor(g_TOBtlCursorQueue[i].kind, g_TOBtlCursorQueue[i].x, g_TOBtlCursorQueue[i].y);
     }
     g_TOBtlCursorQueueCount = 0;
 }
 
-void TOBtlAddCursorQueue(int a, s16 b, s16 c)
+void TOBtlAddCursorQueue(int kind, s16 x, s16 y)
 {
     if (g_TOBtlCursorQueueCount < 4) {
-        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h0 = a;
-        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h4 = b;
-        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h6 = c;
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].kind = kind;
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].x = x;
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].y = y;
         g_TOBtlCursorQueueCount++;
     }
 }

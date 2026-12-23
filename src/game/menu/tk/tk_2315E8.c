@@ -104,7 +104,7 @@ loop:
     case 1:
         TkMenuSetHelpMessage(TkMenuMainHelp(7));
         TkMenuRestartSelFileWindow(t);
-        SET_ANGLE_I(-0x155);
+        TMn2SetStatusBGDiff(-0x155);
         *state = 2;
         st = 2;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -145,7 +145,7 @@ loop:
         break;
     }
     case 5:
-        SET_ANGLE_I(0x155);
+        TMn2SetStatusBGDiff(0x155);
         MenuKaizou_OpenListWindow(t->selection);
         *state = 7;
         break;
@@ -338,7 +338,7 @@ void MenuKaizou_DrawRows(Task *t, int b, int c, int x, int y)
     y += g_TkMenuKaizouRowsPos.y;
     for (i = -1; i < 10; i++) {
         MenuKaizou_DrawRow(t, x, y, i + c, b);
-        TkMn2DrawKickSyncPacket2_int();
+        TkMn2DrawKickSyncPacket2();
         y += 32;
     }
 }
@@ -518,7 +518,7 @@ void MenuKaizouItem_DrawRows(Task *task, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         MenuKaizouItem_DrawRow(task, temp_19, var_6, temp_7, arg1);
         var_16 += 1;
         var_17 += 0x20;
-        TkMn2DrawKickSyncPacket2_int();
+        TkMn2DrawKickSyncPacket2();
         var_6 = var_17;
     } while (var_16 < 0xA);
 }

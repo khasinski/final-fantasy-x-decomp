@@ -1399,7 +1399,7 @@ void Ch_FunctionHistoryInit(void)
 
     g_ChrFunctionHistoryIdx = 0;
     for (i = 0x7E; i >= 0; i--) {
-        g_ChrFunctionHistory[i].flag = 0;
+        g_ChrFunctionHistory[i].name[0] = 0;
     }
 }
 
@@ -1409,7 +1409,7 @@ void Ch_FunctionHistoryDump(void)
     int i;
 
     for (i = 0; i < 0x7F; i++) {
-        if (g_ChrFunctionHistory[idx & 0x7F].flag == 0) {
+        if (g_ChrFunctionHistory[idx & 0x7F].name[0] == 0) {
             break;
         }
         idx--;

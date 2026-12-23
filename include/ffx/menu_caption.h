@@ -52,9 +52,9 @@ typedef struct R4Pmode {
 
 #define GS_PMODE (*(volatile u64 *)0x12000000) /* volatile: GS PMODE (HW MMIO) */
 
-typedef struct R4Obj {
-    s32 w[0x20]; /* DEBT(NAME): 0x206EB0 indexes it as w[i - 19] */
-} R4Obj;
+typedef struct MacroDic {
+    s32 sections[0x20]; /* addresses; section n belongs to text code 19 + n, see MacroDic_Section */
+} MacroDic;
 
 typedef struct R4Vt { /* view of the SysVt of GetCD */
     int (*f0)();
@@ -84,7 +84,7 @@ extern s32 g_BtlFramesSinceAction;
 extern MenuFont g_TOFonts[];
 extern MenuCaption g_TOBtlSimpleHelpMes[];
 extern MenuSceneBank *g_TkMenuSceneBankTable[8];
-extern R4Obj *g_TOMacroDic[];
+extern MacroDic *g_TOMacroDic[];
 extern SysVt *g_TOCdLib;
 extern DmaChannel *g_TODmaChannel;
 
@@ -262,15 +262,6 @@ typedef struct R4Rgb3 {
 } R4Rgb3; /* DEBT(NAME) */
 extern R4Rgb3 D_00571140;
 
-/* Message window object. DEBT(NAME): guessed from use */
-typedef struct R4Msg {
-    u8 pad00[0x0C];
-    s16 hC;
-    s16 hE;
-    u8 pad10[0x0C];
-    s16 h1C;
-} R4Msg;
-
 #define R4PT(i) (D_0068F0A8[i])
 void TOFuncPadMessageSelect(int id);
 
@@ -344,28 +335,28 @@ s32 _TOInitMessageWaitNormal(MenuCmd *win);
 extern s32 D_003249B4;
 extern s32 g_TOBtlPadScrollStart;
 
-/* Glyph metrics filled by TOFontGlyphSprite. DEBT(NAME): guessed from use */
-typedef struct R4CharInfo {
-    s16 h0;
-    s16 h2;
-    s16 h4;
-    s16 h6;
-    s16 h8;
-    s16 hA;
-    s16 hC;
-    s16 hE;
-    s16 h10;
-    s16 h12;
+/* One character of a font texture, filled by TOFontGlyphSprite and TOGetFontInfo. */
+typedef struct TOGlyphInfo {
+    s16 tbp; /* TEX0 fields: texture address, format */
+    s16 psm;
+    s16 clut; /* each cell holds two glyphs, which the palette separates */
+    s16 u0;
+    s16 v0;
+    s16 u1;
+    s16 v1;
+    s16 offsetY; /* on the screen */
+    s16 width;
+    s16 height;
     u8 pad14[2];
-    s16 h16;
+    s16 marks; /* 1 or 2: TOAdpGlyphDraw adds a mark above the glyph; 8 selects the second palette */
     u8 pad18[8];
-} R4CharInfo;
+} TOGlyphInfo;
 
-void _TOMakePktFont1612Font(TextItem *it, R4CharInfo *glyph);
-void _TOMakePktFont1612Shadow(TextItem *it, R4CharInfo *glyph);
-void _TOMakePktFont1612Edge(TextItem *it, R4CharInfo *glyph);
+void _TOMakePktFont1612Font(TextItem *it, TOGlyphInfo *glyph);
+void _TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *glyph);
+void _TOMakePktFont1612Edge(TextItem *it, TOGlyphInfo *glyph);
 
-u8 *TOFontGlyphSprite(u8 *s, R4CharInfo *out);
+u8 *TOFontGlyphSprite(u8 *s, TOGlyphInfo *out);
 
 extern CtbSlideSteps g_TOBtlCtbAnimInSteps, g_TOBtlCtbAnimOutStepsX;
 

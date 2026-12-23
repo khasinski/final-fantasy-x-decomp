@@ -68,7 +68,7 @@ int Native_c02a_OutputEncountStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug() != 0) {
-        CALL_TkSetOutputEncount(v);
+        TkSetOutputEncount(v);
         if (TkIsDebug() != 0) {
             if (v != 0) {
                 func_2059B48();

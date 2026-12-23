@@ -128,7 +128,7 @@ u8 TkGetVU1ChainRequest(void)
     return D_00580E66;
 }
 
-void TkSetOutputEncount(u8 v)
+void TkSetOutputEncount(int v)
 {
     g_TkOutputEncount = v;
 }

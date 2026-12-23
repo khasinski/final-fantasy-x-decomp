@@ -373,8 +373,8 @@ void abmap_dump_bytes(int a, u8 *p, int n)
     func_002EF240(g_AbmapDumpBytesNewlineStr);
 }
 
-void abmap_dump_panel(R6Dump *d) {
-    func_002EF240(g_AbmapDumpPanelFmt, d->h0, d->h4, d->h8, d->hC, d->h10, d->h12, d->b14, d->b15, d->b16);
+void abmap_dump_panel(AbmNodeParam *d) {
+    func_002EF240(g_AbmapDumpPanelFmt, d->name.parts[0].offset, d->name.parts[1].offset, d->help.parts[0].offset, d->help.parts[1].offset, d->flags, d->commandId, d->amount, d->spEffect, d->icon);
 }
 
 AbmNodeParam *abmap_get_node_param(int a, u8 **out)

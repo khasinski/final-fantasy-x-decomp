@@ -66,9 +66,9 @@ int MsEffectChrGetLoveLoveMax(void) {
 void *MsGetEffectMemory(int *out)
 {
     if (out != 0) {
-        *out = D_003172F0.ent[0].w4;
+        *out = D_003172F0.effectMemorySize;
     }
-    return D_003172F0.ent[0].handle;
+    return D_003172F0.effectMemory;
 }
 
 int MsGetBtlGilAmount(int unused)
@@ -196,7 +196,7 @@ u8 *MsGetTargetList(int characterId, int *out) {
         int seen;
         int i;
 
-        res = c->fA00;
+        res = c->targetList;
         if (cmd != 0) {
             mask = cmd->actions[cmd->actionIndex].targets;
         } else {
@@ -1232,11 +1232,11 @@ int Native_70eb_btlGetYoujinboRandom(void) {
 int Native_70e3_btlGetEffectMemory(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int size = AtelPopStackInteger(a, ctx);
     GameState *g = &D_003172F0;
-    if (g->ent[0].handle == 0) {
-        g->ent[0].w4 = size;
+    if (g->effectMemory == 0) {
+        g->effectMemorySize = size;
         Sg_MemSetAlign(0x40);
-        g->ent[0].handle = user_malloc(size, 5, g_MsScriptAllocMemLabel, -1);
-        MsMemCheckRegist(g->ent[0].handle, size);
+        g->effectMemory = user_malloc(size, 5, g_MsScriptAllocMemLabel, -1);
+        MsMemCheckRegist(g->effectMemory, size);
     }
     return 0;
 }

@@ -313,8 +313,8 @@ typedef struct Rec0E {
 } Rec0E;
 extern Rec0E g_BtlEndListEntries[];
 
-/* 8-byte entry of the g_TOBtlCursorQueue queue (4 entries); DEBT(NAME): fields named by offset */
-typedef struct Ent8 { s16 h0; s16 h2; s16 h4; s16 h6; } Ent8;
+/* cursor queued by TOBtlAddCursorQueue: the arguments of TOMakePktShapeCursor */
+typedef struct TOBtlCursor { s16 kind; s16 h2; s16 x; s16 y; } TOBtlCursor;
 
 /* One 16-byte GS/DMA packet quadword. It is a union because the display-list code writes it through the union
  * members, which keeps the stores ordered against the g_TOPktCursor cursor updates (alias set 0 in ee-gcc 2.9). */

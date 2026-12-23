@@ -99,7 +99,7 @@ void MenuWeapon_DrawRows(Task *t, int b, int c, int x, int y)
     y += g_TkMenuEquipListPos[1];
     for (i = -1; i < 6; i++) {
         MenuWeapon_DrawRow(t, x, y, i + c, b);
-        TkMn2DrawKickSyncPacket2_int();
+        TkMn2DrawKickSyncPacket2();
         y += 0x20;
     }
 }

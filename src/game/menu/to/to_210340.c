@@ -120,12 +120,6 @@ void TOBtlSetCallback(BattleMenuWindow *o)
 }
 
 extern int D_00307F2C;
-typedef struct {
-    u8 pad0[0x14];
-    u16 h14;
-    u16 h16;
-} PadWorkLocal;
-extern PadWorkLocal _pad_D_003238D0 __asm__("D_003238D0");
 extern s32 _w_g_TOBtlTargetSelectedMask __asm__("g_TOBtlTargetSelectedMask");
 extern s16 _h_g_TOBtlActiveChrIdx __asm__("g_TOBtlActiveChrIdx");
 int TOBtlDrawCommandWindow(BattleMenuWindow *o);
@@ -435,7 +429,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
 {
     s16 prev;
 
-    if (_pad_D_003238D0.h14 & 0x20) {
+    if (D_003238D0.trigger & 0x20) {
         if (TOCheckBtlCommandUse(o->owner, o->selectedItems[o->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -455,7 +449,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (_pad_D_003238D0.h14 & 0x10) {
+    if (D_003238D0.trigger & 0x10) {
         int cmd = MsMenuGetChrSkipCommand(o->owner);
         if (cmd != 0) {
             int bit;
@@ -476,7 +470,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         }
         SndPlayClick(3);
     }
-    if (_pad_D_003238D0.h14 & 4) {
+    if (D_003238D0.trigger & 4) {
         if (MsGetSaveChrSummon(o->owner) == 0) {
             if (TOBtlSetNextAction(o->owner, 0x3002) == 1) {
                 SndPlayClick(1);
@@ -488,7 +482,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (_pad_D_003238D0.h14 & 0x2000) {
+    if (D_003238D0.trigger & 0x2000) {
         if (o->selectionIndex > 0) {
             o->selectedItems[o->selectionIndex] = 0xFF;
             o->selectedRows[o->selectionIndex] = 0xFF;
@@ -507,10 +501,10 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         return;
     }
     prev = o->cursor;
-    if (_pad_D_003238D0.h16 & 0x1000) {
+    if (D_003238D0.repeat & 0x1000) {
         o->cursor -= o->cols;
     }
-    if (_pad_D_003238D0.h16 & 0x4000) {
+    if (D_003238D0.repeat & 0x4000) {
         o->cursor += o->cols;
     }
     if (o->cursor < 0) {
@@ -605,7 +599,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
 {
     s16 prev;
 
-    if (_pad_D_003238D0.h14 & 0x20) {
+    if (D_003238D0.trigger & 0x20) {
         if (TOCheckBtlCommandUse(o->owner, o->selectedItems[o->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -625,7 +619,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (_pad_D_003238D0.h14 & 0x10) {
+    if (D_003238D0.trigger & 0x10) {
         int cmd = MsMenuGetChrSkipCommand(o->owner);
         if (cmd != 0) {
             int bit;
@@ -646,7 +640,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         }
         SndPlayClick(3);
     }
-    if (_pad_D_003238D0.h14 & 4) {
+    if (D_003238D0.trigger & 4) {
         if (MsGetSaveChrSummon(o->owner) == 0) {
             if (TOBtlSetNextAction(o->owner, 0x3002) == 1) {
                 SndPlayClick(1);
@@ -658,7 +652,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (_pad_D_003238D0.h14 & 0x8000) {
+    if (D_003238D0.trigger & 0x8000) {
         if (o->selectionIndex > 0) {
             o->selectedItems[o->selectionIndex] = 0xFF;
             o->selectedRows[o->selectionIndex] = 0xFF;
@@ -677,10 +671,10 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         return;
     }
     prev = o->cursor;
-    if (_pad_D_003238D0.h16 & 0x1000) {
+    if (D_003238D0.repeat & 0x1000) {
         o->cursor -= o->cols;
     }
-    if (_pad_D_003238D0.h16 & 0x4000) {
+    if (D_003238D0.repeat & 0x4000) {
         o->cursor += o->cols;
     }
     if (o->cursor < 0) {

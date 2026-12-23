@@ -19,18 +19,9 @@ typedef struct W10AnimHdr {
     u8 data[1];
 } W10AnimHdr;
 
-/* DEBT(NAME): packed resource and 32-byte entry views from op_oef2_entry_link. */
-typedef struct W10PackedResource {
-    u8 pad0[0x14];
-    u32 entries; /* Absolute table address, or an offset from the resource. */
-} W10PackedResource;
-
-typedef struct W10PackedResourceEntry {
-    u8 pad0[0x1C];
-    s32 value; /* Absolute target address, or an offset from the resource. */
-} W10PackedResourceEntry;
-
-void *op_oef2_entry_link(W10PackedResource *resource, int index);
+struct HeapCfg;
+/* Shape of a model resource. The table and its shapes are addresses, or offsets from the header before the file is relocated. */
+void *op_oef2_entry_link(struct HeapCfg *resource, int index);
 
 int op_file_read(const char *path, void *buffer);
 

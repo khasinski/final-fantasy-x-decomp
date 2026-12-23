@@ -18,9 +18,9 @@ struct Sys597F00;
 struct YiMapHeader *yiCdReadFileAlloc(int a, int b);
 void yiCdQueryFileSize(int a, int b);
 void *yiMapGetSection(struct YiMapHeader *p, int n);
-struct R2Mat40;
+struct YiArcHeader;
 /* DEBT(TYPE): the loader tests v0 for failure even though the callee has a void path. */
-int yiArc_readmem(void *a, struct R2Mat40 *b);
+int yiArc_readmem(void *a, struct YiArcHeader *b);
 struct Oef2Hdr;
 void pppSetFpTex(struct Oef2Hdr *h);
 void yiFree(void *h);

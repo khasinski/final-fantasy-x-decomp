@@ -54,19 +54,14 @@ extern void MsGetChrPredictPos(int id, float *pos);
 extern void MsSubPoint(float *dst, float *a, float *b);
 extern void MsAddPoint(float *dst, float *a, float *b);
 
-typedef struct S2Ctx {
-    u8 pad0[0x67F38];
-    u32 mode;
-} S2Ctx;
-
 
 extern u32 g_YiClutCbp, g_YiClutCsaCounter, g_YiClutIndex;
 extern int yiImage_GSmallocclut(int n);
 extern int yiClutAlloc_get256(int mode);
-struct R2Sys460;
+struct Sys597F00;
 struct R2Quad;
-extern void yiClutAlloc_copy256(struct R2Sys460 *o, struct R2Quad *src, int idx);
-extern void yiClutAlloc_copy16(struct R2Sys460 *o, struct R2Quad *src, int idx, int sub);
+extern void yiClutAlloc_copy256(struct Sys597F00 *o, struct R2Quad *src, int idx);
+extern void yiClutAlloc_copy16(struct Sys597F00 *o, struct R2Quad *src, int idx, int sub);
 extern int sceGsSetDefLoadImage(void *buf, short h, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f);
 
 extern void rcefScaleMatrix100(float *v);
@@ -86,9 +81,7 @@ extern void rcbgPreAddFp(int a);
 extern int MsBattleGetNum(void);
 extern void *rcefObjNew(void);
 extern void rcefObjInit(void *p);
-extern void rcefTaskCtrlAdd(W3Task *t, W3Task *n);/* DEBT(CAST): the 32 twelve-byte command records at D_003172F0 + 0x15D0 (GameState.ent starts 8 bytes earlier) */
-typedef struct S2Cmd { u8 b0, b1, b2, b3, b4, pad5; u16 h6; int w8; } S2Cmd;
-#define S2_CMDQ ((S2Cmd *)((u8 *)&D_003172F0 + 0x15D0))
+extern void rcefTaskCtrlAdd(W3Task *t, W3Task *n);
 extern void MsBtlReadCueManage(void);typedef struct S2RecTail { u8 pad0[0x5B0]; struct { u8 b0; u8 pad1[0x23]; } e[3]; } S2RecTail;
 extern void MsAtelCameraPriority(int a, int b, int c, int d);extern char g_RcbgLoadSrcFileName[], g_RcbgPreSrcFileName[];
 extern float eff_sin_t[];
@@ -216,10 +209,9 @@ extern void rcbgTrxTexDelete(W3ImgPair *p);
 extern void rcbgTrxTexInit(W3ImgPair *p);
 extern void rcbgTrxTexFini(W3ImgPair *p);
 extern char g_RcbgFPSrcFileName[], g_RcdtSrcFileName[];
-struct R2Vt2;
-extern void rcbgFPm097Init(struct R2Vt2 *p);
-extern void rcbgFPm173Init(struct R2Vt2 *p);
-extern void rcbgFPm565Init(struct R2Vt2 *p);
+extern void rcbgFPm097Init(W3Item *p);
+extern void rcbgFPm173Init(W3Item *p);
+extern void rcbgFPm565Init(W3Item *p);
 extern void rcbgFPm097Delete(void *p);
 extern void rcbgFPm173Delete(void *p);
 extern void rcbgFPm565Delete(void *p);

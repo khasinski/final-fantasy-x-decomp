@@ -146,14 +146,14 @@ void TOFuncPadMessageNewPage(int id)
 void TOFuncPadMessageSelect(int id)
 {
     int previous = g_TOMsgSelects[id]->cursor;
-    if (D_003238D0.h14 & 0x40) {
+    if (D_003238D0.trigger & 0x40) {
         if (g_TOMsgSelects[id]->cursor != g_TOMsgSelects[id]->cancelCursor) {
             g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->cancelCursor;
             SndPlayClick(4);
         }
         return;
     }
-    if (D_003238D0.h14 & 0x20) {
+    if (D_003238D0.trigger & 0x20) {
         g_TOMsgSelects[id]->choices[g_TOMsgSelects[id]->choiceCount++] = g_TOMsgSelects[id]->cursor;
         if (g_TOMsgSelects[id]->choiceCount == g_TOMsgSelects[id]->requiredChoices)
             g_TOMsgSelects[id]->state = 2;
@@ -161,8 +161,8 @@ void TOFuncPadMessageSelect(int id)
         return;
     }
     {
-        if (D_003238D0.h16 & 0x6000) g_TOMsgSelects[id]->cursor++;
-        if (D_003238D0.h16 & 0x9000) g_TOMsgSelects[id]->cursor--;
+        if (D_003238D0.repeat & 0x6000) g_TOMsgSelects[id]->cursor++;
+        if (D_003238D0.repeat & 0x9000) g_TOMsgSelects[id]->cursor--;
         if (g_TOMsgSelects[id]->cursor >= g_TOMsgSelects[id]->limit)
             g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->first;
         if (g_TOMsgSelects[id]->cursor < g_TOMsgSelects[id]->first)
@@ -183,15 +183,15 @@ void TOFuncPadMessageInputValue(int id)
         digits[i] = val / g_TOPowersOfTen[i];
         val %= g_TOPowersOfTen[i];
     }
-    if (D_003238D0.h16 & 0x2000) {
+    if (D_003238D0.repeat & 0x2000) {
         g_TOMsgSelects[id]->cursor++;
         SndPlayClick(1);
     }
-    if (D_003238D0.h16 & 0x8000) {
+    if (D_003238D0.repeat & 0x8000) {
         g_TOMsgSelects[id]->cursor--;
         SndPlayClick(1);
     }
-    if (D_003238D0.h16 & 0x1000) {
+    if (D_003238D0.repeat & 0x1000) {
         int pos = g_TOMsgSelects[id]->cursor + 1;
         int idx = g_TOMsgSelects[id]->limit - pos;
 
@@ -202,7 +202,7 @@ void TOFuncPadMessageInputValue(int id)
         }
         SndPlayClick(1);
     }
-    if (D_003238D0.h16 & 0x4000) {
+    if (D_003238D0.repeat & 0x4000) {
         int pos = g_TOMsgSelects[id]->cursor + 1;
         int idx = g_TOMsgSelects[id]->limit - pos;
 
@@ -218,12 +218,12 @@ void TOFuncPadMessageInputValue(int id)
         : (g_TOMsgSelects[id]->cursor < g_TOMsgSelects[id]->first
             ? (s8)(g_TOMsgSelects[id]->cursor + (g_TOMsgSelects[id]->limit - g_TOMsgSelects[id]->first))
             : g_TOMsgSelects[id]->cursor);
-    if (D_003238D0.h14 & 0x40) {
+    if (D_003238D0.trigger & 0x40) {
         g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->cancelCursor;
         g_TOMsgSelects[id]->value = g_TOMsgSelects[id]->initialValue;
         SndPlayClick(4);
     }
-    if (D_003238D0.h14 & 0x20) {
+    if (D_003238D0.trigger & 0x20) {
         g_TOMsgSelects[id]->state = 2;
         SndPlayClick(1);
     }

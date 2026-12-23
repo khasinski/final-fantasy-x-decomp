@@ -291,7 +291,7 @@ int TOBtlSetDamageGlyph(s16 x, s16 y, int w4, int code, u8 c0, u8 c1, u8 c2, u8 
 
 void TOBtlDrawDamageGlyphs(void)
 {
-    R4CharInfo glyph;
+    TOGlyphInfo glyph;
     TextItem item;
     u8 str[4];
     s16 i;

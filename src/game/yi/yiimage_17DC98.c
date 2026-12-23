@@ -97,7 +97,7 @@ extern char g_YiImageMemUseTexUUFmt[];
 extern char g_YiImageMemUseTexEFmt[];
 extern char g_YiImageMemUseClutFmt[];
 
-void yiImage_printusemem(S2Ctx *ctx) {
+void yiImage_printusemem(Sys597F00 *ctx) {
     float total;
     float used;
     float ratio;
@@ -270,7 +270,7 @@ int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
         d->clutIndex = g_YiClutIndex;
         if (ctx->mode >= 2) {
             if (ctx->mode < 5) {
-                yiClutAlloc_copy16((struct R2Sys460 *)ctx, clut, d->clutIndex, d->csa);
+                yiClutAlloc_copy16(ctx, clut, d->clutIndex, d->csa);
             }
         }
         sceGsSetDefLoadImage(buf, d->cbp, 1, 0, (d->csa & 1) << 3, (s16)((d->csa >> 1) << 1), 8, 2);
@@ -286,7 +286,7 @@ int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
         } else if (ctx->mode < 5) {
             d->clutIndex = yiClutAlloc_get256idx();
             d->cbp = yiClutAlloc_get256(ctx->mode);
-            yiClutAlloc_copy256((struct R2Sys460 *)ctx, clut, d->clutIndex);
+            yiClutAlloc_copy256(ctx, clut, d->clutIndex);
         }
         d->csa = 0;
         sceGsSetDefLoadImage(buf, d->cbp, 1, 0, 0, 0, 0x10, 0x10);

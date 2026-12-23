@@ -668,10 +668,10 @@ void yiGetBackColor(int *v)
     int fl = s->w67F20;
 
     if ((fl & 1) && (s->w67F20 & 4)) {
-        col[0] = s->b683A8;
-        col[1] = s->b683A9;
-        col[2] = s->b683AA;
-        col[3] = s->b683AB;
+        col[0] = s->backColor[0].c[0];
+        col[1] = s->backColor[0].c[1];
+        col[2] = s->backColor[0].c[2];
+        col[3] = s->backColor[0].c[3];
         for (i = 0; i < 4; i++) {
             ASM_SET_MIPS3();
             col[i] = col[i] * s->f68230[i] + s->f68240[i];
@@ -685,18 +685,18 @@ void yiGetBackColor(int *v)
             v[i] = col[i];
         }
     } else {
-        v[0] = s->b683A8;
-        v[1] = s->b683A9;
-        v[2] = s->b683AA;
-        v[3] = s->b683AB;
+        v[0] = s->backColor[0].c[0];
+        v[1] = s->backColor[0].c[1];
+        v[2] = s->backColor[0].c[2];
+        v[3] = s->backColor[0].c[3];
     }
 }
 
 void yiSetBackColor(const int *rgba) {
-    g_YiRenderWork.b683A8 = rgba[0];
-    g_YiRenderWork.b683A9 = rgba[1];
-    g_YiRenderWork.b683AA = rgba[2];
-    g_YiRenderWork.b683AB = rgba[3];
+    g_YiRenderWork.backColor[0].c[0] = rgba[0];
+    g_YiRenderWork.backColor[0].c[1] = rgba[1];
+    g_YiRenderWork.backColor[0].c[2] = rgba[2];
+    g_YiRenderWork.backColor[0].c[3] = rgba[3];
 }
 
 void func_00173688(void) {
@@ -758,8 +758,8 @@ void yiGetColorShift(void *a) {
 
 void yiGetFogParam(float *x, float *y, float *z)
 {
-    *y = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.f6837C;
-    *x = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.f68378;
+    *y = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.fogFar;
+    *x = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.fogNear;
     *z = g_YiRenderWork.f68374;
 }
 
@@ -770,10 +770,10 @@ void yiGetFogColor(int *v)
     int i;
 
     if (s->w67F20 & 4) {
-        col[0] = s->b68370;
-        col[1] = s->b68371;
-        col[2] = s->b68372;
-        col[3] = s->b68373;
+        col[0] = s->fogColor.c[0];
+        col[1] = s->fogColor.c[1];
+        col[2] = s->fogColor.c[2];
+        col[3] = s->fogColor.c[3];
         for (i = 0; i < 4; i++) {
             ASM_SET_MIPS3_NOP_BC1TL();
             col[i] = col[i] * s->f68230[i] + s->f68240[i];
@@ -790,10 +790,10 @@ void yiGetFogColor(int *v)
         v[2] = col[2];
         v[3] = col[3];
     } else {
-        v[0] = s->b68370;
-        v[1] = s->b68371;
-        v[2] = s->b68372;
-        v[3] = s->b68373;
+        v[0] = s->fogColor.c[0];
+        v[1] = s->fogColor.c[1];
+        v[2] = s->fogColor.c[2];
+        v[3] = s->fogColor.c[3];
     }
 }
 
@@ -802,8 +802,8 @@ void yiSetFogParam(float x, float y, float z)
     float s;
 
     s = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f;
-    g_YiRenderWork.f6837C = y / s;
-    g_YiRenderWork.f68378 = x / s;
+    g_YiRenderWork.fogFar = y / s;
+    g_YiRenderWork.fogNear = x / s;
     g_YiRenderWork.f68374 = z;
 }
 
@@ -812,10 +812,10 @@ void yiGetFogCoef(void *a) {
 }
 
 void yiSetFogColor(int *rgba) {
-    g_YiRenderWork.b68370 = rgba[0];
-    g_YiRenderWork.b68371 = rgba[1];
-    g_YiRenderWork.b68372 = rgba[2];
-    g_YiRenderWork.b68373 = rgba[3];
+    g_YiRenderWork.fogColor.c[0] = rgba[0];
+    g_YiRenderWork.fogColor.c[1] = rgba[1];
+    g_YiRenderWork.fogColor.c[2] = rgba[2];
+    g_YiRenderWork.fogColor.c[3] = rgba[3];
 }
 
 void yiRenderEnable(int v) {
@@ -1095,16 +1095,16 @@ void yiAttachChrDObj(int a, sptr b, int c) {
 void yiSetMIMeParamDObj(u32 i, float *v)
 {
     if (i < g_YiRenderWork.w687B8) {
-        g_YiRenderWork.ent[i].f98 = *v;
+        g_YiRenderWork.ent[i].f98[0] = *v;
     }
 }
 
 void yiTexSwapSetFrame(u32 i, u32 v)
 {
     if (i < g_YiRenderWork.wA0108) {
-        if (v < g_YiRenderWork.grp[i].id[4]) {
-            g_YiRenderWork.grp[i].w00 |= 1;
-            g_YiRenderWork.grp[i].w04 = v;
+        if (v < g_YiRenderWork.grp[i].frameCount) {
+            g_YiRenderWork.grp[i].flags |= 1;
+            g_YiRenderWork.grp[i].frame = v;
         }
     }
 }

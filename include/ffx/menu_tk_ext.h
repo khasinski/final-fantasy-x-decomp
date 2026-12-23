@@ -58,7 +58,7 @@ void TkMenuSetNextSummon(void);
 void Menu_CursorEase(int a, s32 *b, s32 *c, s32 *d, s32 *e);
 
 void TkMn2CalcStatusBGRatio(void);
-void TMn2SetStatusBGDiff(int v);
+int TMn2SetStatusBGDiff(int v); /* returns no value */
 void TkMenuCloseStatusPageWindow(int a);
 Task *TkMenuOpenStatusPageWindow(int a0, int idx, int a2, int a3);
 
@@ -108,9 +108,6 @@ void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
 
 void TkMenuMainFreeWindowGroup(int a);
-
-/* DEBT(TYPE): same situation as PLAY_SE for TMn2SetStatusBGDiff, which is defined void in c_228AD8.c */
-#define SET_ANGLE_I(v) EE_PROTO(int (*)(int), TMn2SetStatusBGDiff)(v)
 
 int AtelGetTotalActorNumber2(void);
 Chr *TkCh_Allocate(int id);

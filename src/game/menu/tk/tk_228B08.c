@@ -22,10 +22,11 @@ void TkMn2InitStatusBG(void)
     g_TkMn2StatusBGValue = 0;
 }
 
-void TMn2SetStatusBGDiff(int vArg)
+int TMn2SetStatusBGDiff(int vArg)
 {
     s16 v = vArg;
     g_TkMn2StatusBGDiff = v;
+    NO_RESULT;
 }
 
 void TkMn2CalcStatusBGRatio(void)

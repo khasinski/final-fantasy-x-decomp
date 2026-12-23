@@ -26,7 +26,7 @@ typedef union {
 
 /* Shared with the OP_MD_DRAW VU blocks. The counters occupy a single
  * quadword cleared before dispatch. The following GIF tag is read with lq. */
-typedef struct {
+typedef struct ModelRenderScratch {
     u8 reserved[0x180];
     u8 *orderingTable;
     u8 pad184[0x60 - sizeof(u8 *)];

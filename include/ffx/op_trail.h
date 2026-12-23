@@ -225,8 +225,4 @@ extern char g_ScePadEmptyStr;
 
 /* GS environment packet constructed by op_gs_store. */
 
-/* DEBT(NAME): four-float per-entry multipliers, accessed through the +0x390 table. */
-typedef struct W10MultiplierCount { u8 pad0[0x14]; s16 count; } W10MultiplierCount;
-typedef struct W10MultiplierTable { u8 pad0[0x390]; Vec4 *values; } W10MultiplierTable;
-
 #endif

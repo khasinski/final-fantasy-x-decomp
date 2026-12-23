@@ -269,7 +269,7 @@ typedef struct ParticleAccelWork {
     int done;
 } ParticleAccelWork;
 
-int pppDrawShapeFieldSpdAlloc(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldSpdAlloc(ScriptWork *o, ParticleTrackKey *k, T6_PrEnt *ctx)
 {
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
 
@@ -295,23 +295,23 @@ int pppDrawShapeFieldSpdAlloc(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void pppDrawShapeFieldSpdCon(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldSpdCon(ScriptWork *o, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
 
     sceVu0UnitMatrix(s->matrix);
     s->delay = 0;
     s->parts = 0;
     s->next = 0;
-    s->nrec = (life->len - life->start) / 4096 + 1;
+    s->nrec = (def->endTime - def->startTime) / 4096 + 1;
     s->aux = 0;
     s->colors = 0;
     s->velocities = 0;
     s->done = 0;
 }
 
-void pppDrawShapeFieldSpdDes(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldSpdDes(ScriptWork *o, T6_PrEnt *ctx)
 {
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
 
@@ -330,14 +330,14 @@ void pppDrawShapeFieldSpdDes(T6_PObj *o, T6_PrEnt *ctx)
     }
 }
 
-void pppDrawShapeFieldSpdEmit(T6_PObj *, ParticleTrackKey *, T6_PrEnt *);
-void pppDrawShapeFieldSpdRender(T6_PObj *, ParticleTrackKey *, T6_PrEnt *, ParticleTrackWork *);
+void pppDrawShapeFieldSpdEmit(ScriptWork *, ParticleTrackKey *, T6_PrEnt *);
+void pppDrawShapeFieldSpdRender(ScriptWork *, ParticleTrackKey *, T6_PrEnt *, ParticleTrackWork *);
 void pppDrawShapeFieldSpdStep(ParticleTrackKey *, ParticleTrackWork *);
 
-void pppDrawShapeFieldSpdDraw(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldSpdDraw(ScriptWork *o, ParticleTrackKey *k, T6_PrEnt *ctx)
 {
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     ParticleColor16 *src;
     Particle *p;
     int t;
@@ -353,7 +353,7 @@ void pppDrawShapeFieldSpdDraw(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     if (s->parts == 0 && !pppDrawShapeFieldSpdAlloc(o, k, ctx)) {
         return;
     }
-    t = o->t;
+    t = o->frameTime;
     n = t / 4096;
     if (s->done == 0 && (u32)n < s->nrec) {
         src = SLOT_WORK(ParticleColor16, o, ctx, 1);
@@ -366,7 +366,7 @@ void pppDrawShapeFieldSpdDraw(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
         s->velocities[n].w = 0.0f;
         s->colors[n].channel[3] = src->channel[3];
     }
-    if (t >= life->len - 0x1000) {
+    if (t >= def->endTime - 0x1000) {
         p = s->parts;
         n = k->count;
         for (i = 0; i < n; i++, p++) {
@@ -375,7 +375,7 @@ void pppDrawShapeFieldSpdDraw(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
             }
         }
         if (i < n) {
-            o->t = t - 0x1000;
+            o->frameTime = t - 0x1000;
         }
         s->done = 1;
     }
@@ -421,7 +421,7 @@ void pppShapeFieldSpdInitParticle(Particle *p, ParticleTrackKey *k, ParticleTrac
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
-void pppDrawShapeFieldSpdEmit(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldSpdEmit(ScriptWork *o, ParticleTrackKey *k, T6_PrEnt *ctx)
 {
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
     int i;
@@ -446,7 +446,7 @@ void pppDrawShapeFieldSpdEmit(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
 }
 
 
-void pppDrawShapeFieldSpdRender(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, ParticleTrackWork *s)
+void pppDrawShapeFieldSpdRender(ScriptWork *o, ParticleTrackKey *k, T6_PrEnt *ctx, ParticleTrackWork *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));
@@ -649,7 +649,7 @@ void pppDrawMatrixSclLoc(ScriptWork *o, ParticleTransformKey *k, T6_PrEnt *ctx)
     sceVu0MulMatrix(dst, g_pppScreenMatrix, m);
 }
 
-int pppDrawShapeFieldGlobalAlloc(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldGlobalAlloc(ScriptWork *o, ParticleAccelKey *k, T6_PrEnt *ctx)
 {
     ParticleAccelWork *s = SLOT_WORK(ParticleAccelWork, o, ctx, 0);
 
@@ -666,9 +666,9 @@ int pppDrawShapeFieldGlobalAlloc(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void pppDrawShapeFieldGlobalCon(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldGlobalCon(ScriptWork *o, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     ParticleAccelWork *s = SLOT_WORK(ParticleAccelWork, o, ctx, 0);
 
     sceVu0UnitMatrix(s->matrix);
@@ -676,7 +676,7 @@ void pppDrawShapeFieldGlobalCon(T6_PObj *o, T6_PrEnt *ctx)
     s->next = 0;
     s->parts = 0;
     s->colors = 0;
-    s->nrec = (life->len2 - life->start2) / 4096 + 1;
+    s->nrec = (def->loopEnd - def->loopStart) / 4096 + 1;
     s->done = 0;
 }
 
@@ -694,14 +694,14 @@ void pppDrawShapeFieldGlobalDes(ScriptWork *base, T6_PrEnt *ctx)
     }
 }
 
-void pppDrawShapeFieldGlobalEmit(T6_PObj *, ParticleAccelKey *, T6_PrEnt *);
-void pppDrawShapeFieldGlobalRender(T6_PObj *, ParticleAccelKey *, T6_PrEnt *, ParticleAccelWork *);
+void pppDrawShapeFieldGlobalEmit(ScriptWork *, ParticleAccelKey *, T6_PrEnt *);
+void pppDrawShapeFieldGlobalRender(ScriptWork *, ParticleAccelKey *, T6_PrEnt *, ParticleAccelWork *);
 void pppDrawShapeFieldGlobalStep(ParticleAccelKey *, ParticleAccelWork *);
 
-void pppDrawShapeFieldGlobalDraw(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldGlobalDraw(ScriptWork *o, ParticleAccelKey *k, T6_PrEnt *ctx)
 {
     ParticleAccelWork *s = SLOT_WORK(ParticleAccelWork, o, ctx, 0);
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     ParticleColor16 *src;
     ParticleExt *p;
     int t;
@@ -717,7 +717,7 @@ void pppDrawShapeFieldGlobalDraw(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
     if (s->parts == 0 && !pppDrawShapeFieldGlobalAlloc(o, k, ctx)) {
         return;
     }
-    t = o->t;
+    t = o->frameTime;
     n = t / 4096;
     if (s->done == 0 && (u32)n < s->nrec) {
         src = SLOT_WORK(ParticleColor16, o, ctx, 1);
@@ -726,7 +726,7 @@ void pppDrawShapeFieldGlobalDraw(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
         s->colors[n].channel[2] = src->channel[2];
         s->colors[n].channel[3] = src->channel[3];
     }
-    if (t >= life->len - 0x1000) {
+    if (t >= def->endTime - 0x1000) {
         p = s->parts;
         n = k->count;
         for (i = 0; i < n; i++, p++) {
@@ -735,7 +735,7 @@ void pppDrawShapeFieldGlobalDraw(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
             }
         }
         if (i < n) {
-            o->t = t - 0x1000;
+            o->frameTime = t - 0x1000;
         }
         s->done = 1;
     }
@@ -780,7 +780,7 @@ void pppDrawShapeFieldSpdInit(ParticleExt *p, ParticleAccelKey *k, ParticleAccel
 }
 
 
-void pppDrawShapeFieldGlobalEmit(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldGlobalEmit(ScriptWork *o, ParticleAccelKey *k, T6_PrEnt *ctx)
 {
     ParticleAccelWork *s = SLOT_WORK(ParticleAccelWork, o, ctx, 0);
     float mat[4][4];
@@ -809,7 +809,7 @@ void pppDrawShapeFieldGlobalEmit(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
 }
 
 
-void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx, ParticleAccelWork *s)
+void pppDrawShapeFieldGlobalRender(ScriptWork *o, ParticleAccelKey *k, T6_PrEnt *ctx, ParticleAccelWork *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));

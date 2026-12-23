@@ -53,7 +53,7 @@ void MenuSummon_StatusWindowCtrl(Task *o)
         *state = 4;
         break;
     case 3:
-        SET_ANGLE_I(-0x155);
+        TMn2SetStatusBGDiff(-0x155);
         TkMn2SeqStopScene(g_TkMenuSummonSeqScene24);
         *state = 4;
         break;
@@ -95,7 +95,7 @@ void MenuSummon_StatusWindowCtrl(Task *o)
         *state = 6;
         break;
     case 7:
-        SET_ANGLE_I(0x155);
+        TMn2SetStatusBGDiff(0x155);
         TkMn2SeqStartScene(g_TkMenuSummonSeqScene24);
         TkMenuOpenStatusPageWindow(1, 1, 0x42, 0);
         *state = 8;
@@ -245,7 +245,7 @@ void MenuSummon_DrawGrowItemRows(Task *t, int b, int c, int x, int y)
     y += g_TkMenuSummonGrowRowsPos[1];
     for (i = -1; i < 10; i++) {
         MenuSummon_DrawGrowItemRow(t, x, y, i + c, b);
-        TkMn2DrawKickSyncPacket2_int();
+        TkMn2DrawKickSyncPacket2();
         y += 0x20;
     }
 }
@@ -350,7 +350,7 @@ again:
         s = 2;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 1:
-        SET_ANGLE_I(-0x155);
+        TMn2SetStatusBGDiff(-0x155);
         *st = 2;
     case 2:
         TkMenuCtrlSelFileWindow(t);
@@ -539,7 +539,7 @@ void MenuSummon_DrawGrowRows(Task *t, int b, int c, int x, int y)
     y += g_TkMenuSummonGrowRowsPos[1];
     for (i = -1; i < 10; i++) {
         MenuSummon_DrawGrowRow(t, x, y, i + c, b);
-        TkMn2DrawKickSyncPacket2_int();
+        TkMn2DrawKickSyncPacket2();
         y += 0x20;
     }
 }

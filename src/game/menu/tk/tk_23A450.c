@@ -589,7 +589,7 @@ void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
             TkMn2DrawValueMR(x + 0xD3, y + 6, MsGetSaveItemNum(e->h0), 0);
             TkMn2DrawMenuItem(e->h0, x, y, 0);
         }
-        TkMn2DrawKickSyncPacket2_int();
+        TkMn2DrawKickSyncPacket2();
     }
 }
 

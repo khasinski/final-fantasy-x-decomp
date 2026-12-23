@@ -1,4 +1,3 @@
-#define D_003238D0 _hdr_D_003238D0
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -10,26 +9,6 @@
 #include "ffx/globals.h"
 #include "ffx/disc_ptr.h"
 extern u8 g_TOGlyphInfo[];
-#undef D_003238D0
-
-typedef struct {
-    /* 0x00 */ s8 b0;
-    /* 0x01 */ s8 b1;
-    /* 0x02 */ s8 timer[16];
-    /* 0x12 */ u16 h12;
-    /* 0x14 */ u16 h14;
-    /* 0x16 */ u16 h16;
-    /* 0x18 */ u8 pad18[6];
-    /* 0x1E */ u8 b1E;
-    /* 0x1F */ u8 b1F;
-    /* 0x20 */ u8 b20;
-    /* 0x21 */ u8 b21;
-    /* 0x22 */ u16 h22;
-    /* 0x24 */ u16 h24;
-    /* 0x26 */ u16 h26;
-    /* 0x28 */ u8 pad28[0x18];
-} ToPadBlock;
-extern ToPadBlock D_003238D0;
 
 u8 *TOSkipWords(u8 *s, int n)
 {
@@ -340,7 +319,7 @@ void TOSetNewPageMessage(int i)
 
 u8 *TOGetFontInfo(u8 *s, void *out)
 {
-    s16 *ci = (s16 *)out;
+    TOGlyphInfo *ci = out;
     int idx = 0;
     s16 base;
 
@@ -355,16 +334,16 @@ u8 *TOGetFontInfo(u8 *s, void *out)
     }
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
         idx = 0xA;
-        ci[1] = 0x14;
-        ci[0] = base;
-        ci[9] = 0x12;
-        ci[7] = 0;
-        ci[8] = idx;
-        ci[3] = ((idx % 0x12) / 2) * 0xE;
-        ci[4] = (idx / 0x12) * 0x12;
-        ci[5] = ci[3] + 0xA;
-        ci[6] = ci[4] + 0x12;
-        ci[2] = 0;
+        ci->psm = 0x14;
+        ci->tbp = base;
+        ci->height = 0x12;
+        ci->offsetY = 0;
+        ci->width = idx;
+        ci->u0 = ((idx % 0x12) / 2) * 0xE;
+        ci->v0 = (idx / 0x12) * 0x12;
+        ci->u1 = ci->u0 + 0xA;
+        ci->v1 = ci->v0 + 0x12;
+        ci->clut = 0;
         return s + 1;
     } else if (*s >= 0x2C) {
         u8 *tbl = TOGetFontWidthTblAdrs(TOGetInternationalBaseDicType());
@@ -372,65 +351,65 @@ u8 *TOGetFontInfo(u8 *s, void *out)
             idx = (*s++ - 0x2B) * 0xD0;
         }
         idx += *s - 0x30;
-        ci[0] = base;
-        ci[1] = 0x14;
+        ci->tbp = base;
+        ci->psm = 0x14;
         if ((u32)(idx - 0xEA) < 0x1A) {
-            ci[7] = 2;
+            ci->offsetY = 2;
         } else {
-            ci[7] = 0;
+            ci->offsetY = 0;
         }
-        ci[8] = (s8)tbl[idx];
-        ci[9] = 0x12;
-        ci[3] = ((idx % 0x12) / 2) * 0xE;
-        ci[4] = (idx / 0x12) * 0x12;
-        ci[5] = ci[3] + ci[8];
-        ci[6] = ci[4] + 0x12;
-        ci[2] = idx & 1;
+        ci->width = (s8)tbl[idx];
+        ci->height = 0x12;
+        ci->u0 = ((idx % 0x12) / 2) * 0xE;
+        ci->v0 = (idx / 0x12) * 0x12;
+        ci->u1 = ci->u0 + ci->width;
+        ci->v1 = ci->v0 + 0x12;
+        ci->clut = idx & 1;
         return s + 1;
     } else if (*s == 0x2A || *s == 0x2B) {
         u8 *tbl = TOGetFontWidthTblAdrs(1);
         idx = (*s - 0x2A) * 0xD0;
         idx += s[1] - 0x30;
-        ci[0] = 0x3D00;
-        ci[7] = 0;
-        ci[1] = 0x14;
-        ci[8] = (s8)tbl[idx];
-        ci[9] = 0x12;
-        ci[3] = ((idx % 0x12) / 2) * 0xE;
-        ci[4] = (idx / 0x12) * 0x12;
-        ci[5] = ci[3] + ci[8];
-        ci[6] = ci[4] + 0x12;
-        ci[2] = idx & 1;
+        ci->tbp = 0x3D00;
+        ci->offsetY = 0;
+        ci->psm = 0x14;
+        ci->width = (s8)tbl[idx];
+        ci->height = 0x12;
+        ci->u0 = ((idx % 0x12) / 2) * 0xE;
+        ci->v0 = (idx / 0x12) * 0x12;
+        ci->u1 = ci->u0 + ci->width;
+        ci->v1 = ci->v0 + 0x12;
+        ci->clut = idx & 1;
         return s + 2;
     } else if (*s == 0x28 || *s == 0x29) {
         u8 *tbl = TOGetFontWidthTblAdrs(2);
         idx = (*s - 0x28) * 0xD0;
         idx += s[1] - 0x30;
-        ci[0] = 0x3D00;
-        ci[7] = 0;
-        ci[1] = 0x14;
-        ci[8] = (s8)tbl[idx];
-        ci[9] = 0x12;
-        ci[3] = ((idx % 0x12) / 2) * 0xE;
-        ci[4] = (idx / 0x12) * 0x12;
-        ci[5] = ci[3] + ci[8];
-        ci[6] = ci[4] + 0x12;
-        ci[2] = idx & 1;
+        ci->tbp = 0x3D00;
+        ci->offsetY = 0;
+        ci->psm = 0x14;
+        ci->width = (s8)tbl[idx];
+        ci->height = 0x12;
+        ci->u0 = ((idx % 0x12) / 2) * 0xE;
+        ci->v0 = (idx / 0x12) * 0x12;
+        ci->u1 = ci->u0 + ci->width;
+        ci->v1 = ci->v0 + 0x12;
+        ci->clut = idx & 1;
         return s + 2;
     } else if (*s == 0x26 || *s == 0x27) {
         u8 *tbl = TOGetFontWidthTblAdrs(3);
         idx = (*s - 0x26) * 0xD0;
         idx += s[1] - 0x30;
-        ci[0] = 0x3D00;
-        ci[7] = 0;
-        ci[1] = 0x14;
-        ci[8] = (s8)tbl[idx];
-        ci[9] = 0x12;
-        ci[3] = ((idx % 0x12) / 2) * 0xE;
-        ci[4] = (idx / 0x12) * 0x12;
-        ci[5] = ci[3] + ci[8];
-        ci[6] = ci[4] + 0x12;
-        ci[2] = idx & 1;
+        ci->tbp = 0x3D00;
+        ci->offsetY = 0;
+        ci->psm = 0x14;
+        ci->width = (s8)tbl[idx];
+        ci->height = 0x12;
+        ci->u0 = ((idx % 0x12) / 2) * 0xE;
+        ci->v0 = (idx / 0x12) * 0x12;
+        ci->u1 = ci->u0 + ci->width;
+        ci->v1 = ci->v0 + 0x12;
+        ci->clut = idx & 1;
         return s + 2;
     }
     return s;
@@ -438,22 +417,22 @@ u8 *TOGetFontInfo(u8 *s, void *out)
 
 u8 *TOGetFontInfoInterMode(u8 *s, void *out, int mode)
 {
-    s16 *ci = (s16 *)out;
+    TOGlyphInfo *ci = out;
     int idx = 0;
 
     if (TOGetFFXLang() == 0 && mode == 0) {
         if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
             idx = 0xA;
-            ci[0] = 0x3C00;
-            ci[1] = 0x14;
-            ci[9] = 0x12;
-            ci[7] = 0;
-            ci[8] = idx;
-            ci[3] = ((idx % 0x12) / 2) * 0xE;
-            ci[4] = (idx / 0x12) * 0x12;
-            ci[5] = ci[3] + idx;
-            ci[6] = ci[4] + 0x12;
-            ci[2] = idx & 1;
+            ci->tbp = 0x3C00;
+            ci->psm = 0x14;
+            ci->height = 0x12;
+            ci->offsetY = 0;
+            ci->width = idx;
+            ci->u0 = ((idx % 0x12) / 2) * 0xE;
+            ci->v0 = (idx / 0x12) * 0x12;
+            ci->u1 = ci->u0 + idx;
+            ci->v1 = ci->v0 + 0x12;
+            ci->clut = idx & 1;
             return s + 1;
         } else if (*s >= 0x2C) {
             u8 *tbl = TOGetFontWidthTblAdrs(0);
@@ -461,34 +440,34 @@ u8 *TOGetFontInfoInterMode(u8 *s, void *out, int mode)
                 idx = (*s++ - 0x2B) * 0xD0;
             }
             idx += *s - 0x30;
-            ci[0] = 0x3C00;
-            ci[1] = 0x14;
+            ci->tbp = 0x3C00;
+            ci->psm = 0x14;
             if (idx >= 0xEA && idx < 0x104) {
-                ci[7] = 2;
+                ci->offsetY = 2;
             } else {
-                ci[7] = 0;
+                ci->offsetY = 0;
             }
-            ci[8] = (s8)tbl[idx];
-            ci[9] = 0x12;
-            ci[3] = ((idx % 0x12) / 2) * 0xE;
-            ci[4] = (idx / 0x12) * 0x12;
-            ci[5] = ci[3] + ci[8];
-            ci[6] = ci[4] + 0x12;
-            ci[2] = idx & 1;
+            ci->width = (s8)tbl[idx];
+            ci->height = 0x12;
+            ci->u0 = ((idx % 0x12) / 2) * 0xE;
+            ci->v0 = (idx / 0x12) * 0x12;
+            ci->u1 = ci->u0 + ci->width;
+            ci->v1 = ci->v0 + 0x12;
+            ci->clut = idx & 1;
             return s + 1;
         }
     } else if (*s >= 0x2C) {
         u8 *tbl = TOGetFontWidthTblAdrs(4);
         idx = *s - 0x30;
-        ci[0] = 0x3D40;
-        ci[1] = 0x14;
-        ci[8] = (s8)tbl[idx];
-        ci[9] = 0x12;
-        ci[3] = ((idx % 0x12) / 2) * 0xE;
-        ci[4] = (idx / 0x12) * 0x12;
-        ci[5] = ci[3] + ci[8];
-        ci[6] = ci[4] + 0x12;
-        ci[2] = idx & 1;
+        ci->tbp = 0x3D40;
+        ci->psm = 0x14;
+        ci->width = (s8)tbl[idx];
+        ci->height = 0x12;
+        ci->u0 = ((idx % 0x12) / 2) * 0xE;
+        ci->v0 = (idx / 0x12) * 0x12;
+        ci->u1 = ci->u0 + ci->width;
+        ci->v1 = ci->v0 + 0x12;
+        ci->clut = idx & 1;
         return s + 1;
     }
     return s;
@@ -737,74 +716,74 @@ void TOGetPadStatus(void)
     u16 *p_cur;
     u16 *p_trg;
     u16 *p_rep;
-    u16 old12 = D_003238D0.h12;
-    u16 old22 = D_003238D0.h22;
+    u16 old12 = D_003238D0.hold;
+    u16 old22 = D_003238D0.stickHold;
 
-    D_003238D0.h12 = 0;
-    D_003238D0.h14 = 0;
-    D_003238D0.h16 = 0;
-    D_003238D0.h22 = 0;
-    D_003238D0.h24 = 0;
-    D_003238D0.h26 = 0;
-    if (D_003238D0.b0 == 0 && D_003238D0.b1 == 0) {
+    D_003238D0.hold = 0;
+    D_003238D0.trigger = 0;
+    D_003238D0.repeat = 0;
+    D_003238D0.stickHold = 0;
+    D_003238D0.stickTrigger = 0;
+    D_003238D0.stickRepeat = 0;
+    if (D_003238D0.scanRequest == 0 && D_003238D0.b1 == 0) {
         return;
     }
-    D_003238D0.h12 = TkGetControlerHist(0, 0, 0);
-    D_003238D0.h14 = D_003238D0.h12 & (old12 ^ D_003238D0.h12);
-    D_003238D0.b1E = TkGetControlerAnalogHist(0, 0, 2, 0);
-    D_003238D0.b1F = TkGetControlerAnalogHist(0, 0, 3, 0);
-    D_003238D0.h22 = D_003238D0.h12 & 0xFFF;
-    if (D_003238D0.b1F < 0x18) {
-        D_003238D0.h22 |= 0x1000;
+    D_003238D0.hold = TkGetControlerHist(0, 0, 0);
+    D_003238D0.trigger = D_003238D0.hold & (old12 ^ D_003238D0.hold);
+    D_003238D0.leftX = TkGetControlerAnalogHist(0, 0, 2, 0);
+    D_003238D0.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
+    D_003238D0.stickHold = D_003238D0.hold & 0xFFF;
+    if (D_003238D0.leftY < 0x18) {
+        D_003238D0.stickHold |= 0x1000;
     }
-    if (D_003238D0.b1F > 0xE8) {
-        D_003238D0.h22 |= 0x4000;
+    if (D_003238D0.leftY > 0xE8) {
+        D_003238D0.stickHold |= 0x4000;
     }
-    if (D_003238D0.b1E < 0x18) {
-        D_003238D0.h22 |= 0x8000;
+    if (D_003238D0.leftX < 0x18) {
+        D_003238D0.stickHold |= 0x8000;
     }
-    if (D_003238D0.b1E > 0xE8) {
-        D_003238D0.h22 |= 0x2000;
+    if (D_003238D0.leftX > 0xE8) {
+        D_003238D0.stickHold |= 0x2000;
     }
-    D_003238D0.h24 = D_003238D0.h22 & (old22 ^ D_003238D0.h22);
-    if ((D_003238D0.h12 & 0xF000) == 0) {
-        p_cur = &D_003238D0.h22;
-        p_trg = &D_003238D0.h24;
-        p_rep = &D_003238D0.h26;
+    D_003238D0.stickTrigger = D_003238D0.stickHold & (old22 ^ D_003238D0.stickHold);
+    if ((D_003238D0.hold & 0xF000) == 0) {
+        p_cur = &D_003238D0.stickHold;
+        p_trg = &D_003238D0.stickTrigger;
+        p_rep = &D_003238D0.stickRepeat;
     } else {
-        p_cur = &D_003238D0.h12;
-        p_trg = &D_003238D0.h14;
-        p_rep = &D_003238D0.h16;
+        p_cur = &D_003238D0.hold;
+        p_trg = &D_003238D0.trigger;
+        p_rep = &D_003238D0.repeat;
     }
     for (i = 0; i < 16; i++) {
         mask = 1 << i;
         if (mask == 0x800 || mask == 0x100) {
             continue;
         }
-        if ((*p_trg & mask) && D_003238D0.timer[i] == 0) {
+        if ((*p_trg & mask) && D_003238D0.repeatTimer[i] == 0) {
             *p_rep |= mask;
         }
         if (!(*p_trg & mask)) {
-            D_003238D0.timer[i]++;
+            D_003238D0.repeatTimer[i]++;
         }
         if (!(*p_cur & mask)) {
-            D_003238D0.timer[i] = 0;
+            D_003238D0.repeatTimer[i] = 0;
         }
-        if (D_003238D0.timer[i] == 7) {
+        if (D_003238D0.repeatTimer[i] == 7) {
             *p_rep |= mask;
-            D_003238D0.timer[i] = 4;
+            D_003238D0.repeatTimer[i] = 4;
         }
     }
-    if ((D_003238D0.h12 & 0xF000) == 0) {
-        D_003238D0.h12 = D_003238D0.h22;
-        D_003238D0.h14 = D_003238D0.h24;
-        D_003238D0.h16 = D_003238D0.h26;
+    if ((D_003238D0.hold & 0xF000) == 0) {
+        D_003238D0.hold = D_003238D0.stickHold;
+        D_003238D0.trigger = D_003238D0.stickTrigger;
+        D_003238D0.repeat = D_003238D0.stickRepeat;
     } else {
-        D_003238D0.h22 = D_003238D0.h12;
-        D_003238D0.h24 = D_003238D0.h14;
-        D_003238D0.h26 = D_003238D0.h16;
+        D_003238D0.stickHold = D_003238D0.hold;
+        D_003238D0.stickTrigger = D_003238D0.trigger;
+        D_003238D0.stickRepeat = D_003238D0.repeat;
     }
-    D_003238D0.b0 = 0;
+    D_003238D0.scanRequest = 0;
 }
 
 void TOGetControlPadStatus(int i)
@@ -1187,9 +1166,9 @@ void MacroDic_Load(void)
     g_TOMacroDic[0] = g_TOMacroDicFile;
     for (i = 0; i < 16; i++) {
         if (((s32 *)g_TOMacroDicFile)[i] > 0) {
-            g_TOMacroDic[0]->w[i] = DISC_ADDR(g_TOMacroDicFile) + ((s32 *)g_TOMacroDicFile)[i];
+            g_TOMacroDic[0]->sections[i] = DISC_ADDR(g_TOMacroDicFile) + ((s32 *)g_TOMacroDicFile)[i];
         } else {
-            g_TOMacroDic[0]->w[i] = 0;
+            g_TOMacroDic[0]->sections[i] = 0;
         }
     }
     if (TOGetFFXLangSwapFlag() == 1) {
@@ -1325,7 +1304,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     case 0x20:
     case 0x21:
     case 0x22:
-        tbl = DISC_PTR(u8, (g_TOMacroDic[MsGetSaveConfigEnglish()]->w - 19)[s[0]]);
+        tbl = DISC_PTR(u8, (g_TOMacroDic[MsGetSaveConfigEnglish()]->sections - 19)[s[0]]);
         off = *(u16 *)(tbl + idx * 4 + D_00668740[id]->h20 * 2);
         ret = tbl + off;
         break;
@@ -1350,12 +1329,12 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
 u16 *MacroDic_Section(int a, int b)
 {
     /* ids start at 19 */
-    return DISC_PTR(u16, (g_TOMacroDic[b]->w - 19)[a]);
+    return DISC_PTR(u16, (g_TOMacroDic[b]->sections - 19)[a]);
 }
 
 u16 *MacroDic_SaveDicSection(int i)
 {
-    return DISC_PTR(u16, g_TOMacroDic[i]->w[11]);
+    return DISC_PTR(u16, g_TOMacroDic[i]->sections[11]);
 }
 
 int TOGetChangeMacroWordCount(int a, u8 *b)

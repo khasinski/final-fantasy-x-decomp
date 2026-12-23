@@ -111,16 +111,13 @@ extern char g_PrcTex0TextureFmt[]; /* "TBP0:%04xh TBW:%d PSM:%xh TW:%d TH:%d TCC
 extern char g_PrcTex0ClutFmt[]; /* "CBP:%04xh CPSM:%xh CSM:%d CSA:%d CLD:%d\n" */
 
 /* ---- pppDrawShapeFieldAlloc ---- */
-/* DEBT(NAME): particle emitter views (0x27A078 family) */
-typedef struct T6_PLife { u8 pad0[0x10]; int start; int len; int start2; int len2; } T6_PLife;
-typedef struct T6_PObj { u8 pad0[8]; T6_PLife **life; int t; } T6_PObj;
 
 /* ---- pppFpPointLight ---- */
-/* DEBT(NAME): views used by the 0x278000 point-light emitters */
-typedef struct T6_LtKey { u8 pad0[4]; float f4; u8 b8; u8 pad9[3]; float size; u32 id; } T6_LtKey;
-typedef struct T6_LtRot { s16 x; s16 y; s16 z; u16 s; } T6_LtRot;
-typedef struct T6_LtGrp { s16 res; s16 n; DISC_WORD(u16) idx; } T6_LtGrp;
-typedef struct T6_LtKeyG { u8 pad0[4]; float f4; u8 b8; u8 pad9[3]; float size; s16 grp; } T6_LtKeyG;
+/* Keys of the point light programs. Members as in Sg_PLightDefine: radius, colour, attenuation, light group. */
+typedef struct PointLightKey { u8 pad0[4]; float radius; u8 light; u8 pad9[3]; float attenuation; u32 modelId; } PointLightKey; /* 0xFFFF: no model */
+typedef struct PointLightColor { s16 r; s16 g; s16 b; u16 a; } PointLightColor;
+typedef struct T6_LtGrp { s16 res; s16 n; DISC_WORD(u16) idx; } T6_LtGrp; /* n vertices of a resource, by index */
+typedef struct PointLightGroupKey { u8 pad0[4]; float radius; u8 light; u8 pad9[3]; float attenuation; s16 grp; } PointLightGroupKey;
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
 
 /* ---- pppPointLoop ---- */
@@ -271,7 +268,7 @@ typedef struct ParticleFadePacket {
 
 /* DEBT(CAST): write the low GIF tag word before reloading the packet cursor. */
 #define PARTICLE_SET_FADE_TAG(image) \
-    (*(u64 *)((u8 *)(image) + offsetof(GsLoadImage, giftag2)) = (0x08000000ULL << 32) | 0x8100)
+    (*(u64 *)&(image)->giftag2 = (0x08000000ULL << 32) | 0x8100)
 
 enum { PARTICLE_FADE_QWC = sizeof(ParticleFadePacket) / 16 };
 void KeMdl_MkTkClut(u32 startColor, u32 endColor, u32 *colors, float value);
@@ -495,7 +492,6 @@ int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags);
 int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg);
 
 /* ---- op_oef2_sound_cue_check ---- */
-/* DEBT(CAST): SndDataSendSync is void but this caller tests the value left in v0 (SqsDataSendingCompleted's result) */
 
 /* ---- op_oef2_se_3d_on ---- */
 void DebugPrintf(char *fmt, ...);
@@ -678,43 +674,27 @@ extern char g_BtlFatIndexFileName[], g_BtlGroupOffsetsFileName[], g_BtlFileNames
 extern char g_CdIdxFatFileName[], g_CdIdxGroupOffsetsFileName[], g_CdIdxSizeTblFileName[], g_CdIdxModuleSizeFileName[];
 extern s8 D_005661F4;
 
-/* DEBT(NAME)/DEBT(TYPE): payload attribute views inferred from KeThAttr_Step. */
-typedef struct T6AttributeDelta {
-    int id;
+/* KeThAttr_Step adds the key to its own work at frameTime, and that work to the KeThWork of pppKeTh in every frame.
+ * values: added to sub.f0C, sub.lerp, f6C and sub.w0 of KeThWork. */
+typedef struct KeThAttrKey {
+    int frameTime;
     u8 pad4[4];
     u16 channels[16];
     float values[4];
-    u8 enabled;
-} T6AttributeDelta;
-typedef struct T6AttributeValues {
+    u8 depthMax;
+} KeThAttrKey;
+typedef struct KeThAttrValues {
     u16 channels[16];
     float values[4];
-} T6AttributeValues;
+} KeThAttrValues;
 
-typedef union T6AttributeWork {
-    T6AttributeValues delta;
+typedef union KeThAttrWork {
+    KeThAttrValues delta;
     struct {
         u64 channelGroups[4];
         u32 valueBits[4];
     } reset;
-} T6AttributeWork;
-typedef struct T6AttributeVectors {
-    u8 pad0[0xC];
-    float value0C;
-    u8 pad10[0x14];
-    float value24;
-    u8 pad28[4];
-    float value2C;
-    u8 pad30[0x10];
-} T6AttributeVectors;
-typedef struct T6AttributeOutput {
-    u8 pad0[0x10];
-    T6AttributeVectors vectors;
-    u8 enabled;
-    u8 pad51[0x1B];
-    float value6C;
-    u16 channels[16];
-} T6AttributeOutput;
+} KeThAttrWork;
 
 /* ---- abmap_alloc_draw_work ---- */
 typedef struct AbmStripPoint {

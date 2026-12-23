@@ -78,12 +78,12 @@ int iSuspendThread(int c)
 
 int sceDeci2Open(u16 a, int b, int c)
 {
-    G4SifReq req;
+    Deci2OpenArgs req;
 
-    req.w0 = a;
-    req.w4 = b;
-    req.w8 = c;
-    req.wC = (int)g_Deci2OpenWork | 0x20000000;
+    req.protocol = a;
+    req.argument = b;
+    req.handler = c;
+    req.work = (int)g_Deci2OpenWork | 0x20000000;
     return Deci2Call(1, &req);
 }
 

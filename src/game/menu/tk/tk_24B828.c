@@ -334,7 +334,7 @@ void MenuItem_DrawRows(Task *task, s32 mode, s32 firstRow, s32 dx, s32 dy) {
         MenuItem_DrawGearRow(task, x, y, index, mode);
         row += 1;
         nextY += 0x20;
-        EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)();
+        TkMn2DrawKickSyncPacket2();
         y = nextY;
     } while (row < 10);
 }
@@ -1845,7 +1845,7 @@ void MenuItem_ListWindowDraw(Task *t) {
             for (i = -1; i < t->extent + 1; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 0);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 0);
-                EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)();
+                TkMn2DrawKickSyncPacket2();
             }
         } else {
             int i;
@@ -1854,14 +1854,14 @@ void MenuItem_ListWindowDraw(Task *t) {
             for (i = 0; i < t->extent; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 2);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 2);
-                EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)();
+                TkMn2DrawKickSyncPacket2();
             }
             y = baseY - (t->transition * 0x13F) / 4096;
             TkMn2DrawScissorWipeY(baseY - 8, h + 8, 2, t->transition);
             for (i = 0; i < t->extent; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 1);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 1);
-                EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)();
+                TkMn2DrawKickSyncPacket2();
             }
         }
     }

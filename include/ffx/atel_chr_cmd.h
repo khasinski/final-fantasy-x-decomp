@@ -15,8 +15,14 @@ void op_gs1_transfer_flush(void);
 void sceVu0MulMatrix(void *a, const void *b, const void *c);
 
 
-typedef struct R0Ent12 { sptr w0; s16 h4; s16 h6; s32 w8; } R0Ent12; /* DEBT(NAME): 12-byte records at D_0057E2B0 */
-extern R0Ent12 D_0057E2B0[50];
+/* Loaded motion group (SG_AddMotionGroup). kind: 0 ChN_ReadSystemMGRP, 1 event (ChN_AddEventMgrp), 2 Ch_RegMotionSetup */
+typedef struct MotionGroupEntry {
+    sptr data; /* 0 for a free entry */
+    s16 kind;
+    s16 id;
+    s32 sub;
+} MotionGroupEntry;
+extern MotionGroupEntry D_0057E2B0[50];
 
 extern V128 g_SgLightDir1, g_SgLightDir2, g_SgLightColor0, g_SgLightColor1, g_SgLightColor2, g_SgLightAmbientColor;
 
@@ -24,15 +30,19 @@ void *Ch_RomReadEventMGRP(int a, int b);
 int Ch_RomReadEventMGRPsync(int a);
 void Ch_TextureLoadAnim(Chr *chr);
 void Sg_FocusReset(void);
-typedef struct R0Cmd8 { u8 b0, b1, b2, b3; u16 h4, h6; } R0Cmd8; /* DEBT(NAME): same layout as Cmd8 */
-extern R0Cmd8 g_SgBlurCmd;
+extern struct FxSlot g_SgBlurCmd; /* g_SgFxSlots[1] */
 extern char g_SgViewerUserName[];
 
 void func_2031678(int a);
 extern s32 D_003038E8;
 extern char g_SgMemCheckMcbAssertName[], g_SgMemMcbBrokenFmt[];
 void yiAssert(int cont, char *file, char *fmt, ...);
-typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by Ch_EffectPacketAddRefTag */
+/* Source chain DMA tag, with two VIF codes in its upper half */
+typedef struct ChrDmaTag {
+    u32 tag; /* quadword count and ID: 0x1xxxxxxx cnt, 0x3xxxxxxx ref */
+    u32 address;
+    u64 vif;
+} ChrDmaTag;
 
 void SG_AddMotionGroup(sptr a, int b, int c, int d);
 void Cache_Entry_NotYet(int a, int b, int c);

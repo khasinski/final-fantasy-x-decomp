@@ -1049,7 +1049,7 @@ u8 *MsGetTargetListWakka(int a, int *out1, int n, int *out2) {
         c = MsGetChr(id);
         off = i = 0;
         src = c->hitTargets;
-        r = c->fA00;
+        r = c->targetList;
         for (; i < n; i++) {
             e = MsGetReelEntry(i);
             off += e[1];

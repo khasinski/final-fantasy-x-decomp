@@ -361,10 +361,10 @@ typedef struct W3Task {
     int prio;                /* 0xB8 */
 } W3Task; /* 0xBC */
 
-typedef struct W3Sched {
+typedef struct RcefTaskCtrl {
     W3Task head;
     W3Task tail;             /* sentinel, prio 0xFFFF */
     int i178;
-} W3Sched;
+} RcefTaskCtrl;
 
 #endif /* FFX_TYPES_TASK_H */

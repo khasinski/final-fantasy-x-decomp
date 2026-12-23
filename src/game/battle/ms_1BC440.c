@@ -641,8 +641,8 @@ int MsGetSavePlyJoined(int id) {
     return (g_SavePartySlots[(u8)id].partyFlags >> 4) & 1;
 }
 
-void MsSetSavePlyBit4(u8 id, int on) {
-    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~0x10) | ((on & 1) << 4);
+void MsSetSavePlyBit4(int id, int on) {
+    g_SavePartySlots[(u8)id].partyFlags = (g_SavePartySlots[(u8)id].partyFlags & ~0x10) | ((on & 1) << 4);
 }
 
 u8 *MsGetSaveOutParty(int *n);

@@ -715,9 +715,10 @@ void TkMn2DrawKickSyncPacket(void) {
     TkVU1SyncPath_thunk();
 }
 
-void TkMn2DrawKickSyncPacket2(void) {
+int TkMn2DrawKickSyncPacket2(void) {
     TkMn2DrawKickPacketBody(0);
     TkVU1SyncPath_thunk();
+    NO_RESULT;
 }
 
 void TkMn2DrawCharFace(int a, int b, int c)

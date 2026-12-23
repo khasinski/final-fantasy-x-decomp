@@ -42,35 +42,122 @@ extern int g_SaMenuCurRecordFlag;
 
 extern char g_SaBuildStamp[]; /* build stamp "Nov  8 2001  12:36:33" (__DATE__ "  " __TIME__) */
 
-typedef struct Q3Grp { /* DEBT(NAME): 0x720-byte group, walked by yiAnimAttachDefault */
+/* One picture of a texture swap group: the packet that uploads it, and its palette if it has one. */
+typedef struct YiTexSwapFrame {
     u32 w00;
-    u32 w04;
-    u32 n;
-    u32 id[0x1C5];
-} Q3Grp;
+    void *p04;
+    void *packet;
+    u32 qwc;
+    void *clut;
+    u16 h14;
+    u16 csa;
+    u16 colors;     /* 0x10 or 0x100 */
+    u16 clutIndex;
+} YiTexSwapFrame;
 
-typedef struct Q3Ent2 { /* DEBT(NAME): 0xC0-byte entries; entry count is read from Sys597F00.w687B8 */
-    u64 d00; /* only known to make the entry 8-byte aligned (yiAnimAttachDefault addressing) */
-    u8 pad_08[8];
+typedef struct YiTexSwapGroup {
+    u32 flags;      /* bit 0: upload the current frame (yiTexSwapSetFrame) */
+    u32 frame;
+    u32 animCount;
+    u32 anims[4];   /* started by yiAnimAttachDefault */
+    u32 frameCount;
+    YiTexSwapFrame frames[64];
+} YiTexSwapGroup;
+
+/* VIF packet of a map object, in the list of its YiDObj; see yiPacketNodeInit and yiMapFileRead. */
+typedef struct YiPacketNode {
+    float v00[4];
+    float v10[4];
+    float v20[4];
+    u16 h30;
+    u16 h32;
+    s16 dobj;       /* index of the object */
+    u16 h36;
+    float f38;
+    float f3C;
+    u8 pad_40[4];
+    void *packet;
+    u32 qwc;        /* length of the packet in quadwords */
+    struct YiPacketNode *next;
+    struct YiPacketNode *prev;
+    struct YiPacketNode *link;
+    void *w58;
+    u8 pad_5C[4];
+} YiPacketNode;
+
+/* Map object ("DObj", see yiSetMatrixDObj); Sys597F00.w687B8 of them are in use. */
+typedef struct YiDObj {
+    u32 vifCode[4]; /* sent to VIF1 with the matrix: three NOPs and an UNPACK of it (yiObjInit) */
     Blk64 m10[1]; /* 64-byte block copied as a whole by yiGetMatrixDObj & co. (a Blk64, see ffx/v1.h) */
     float v50[4];
     float v60[4];
-    u8 pad_70[0x10];
+    float v70[4];
     u16 h80;
-    u8 pad_82[2];
+    u16 h82;
     u16 h84;
     u16 h86;
-    u8 pad_88[4];
-    u32 n8C;      /* count of id90 */
-    u16 id90[4];  /* DEBT(PADDING): length unknown */
-    float f98;
-    u8 pad_9C[4];
+    s32 w88;
+    u32 animCount;
+    u16 anims[4]; /* started by yiAnimAttachDefault */
+    float f98[2]; /* set as a pair by animations of type 2 */
     u8 rgbaA0[4];
     u8 rgbaA4[4];
-    u8 pad_A8[8];
+    YiPacketNode *head;
+    u32 nodeCount;  /* length of the list */
     float fadeScale;
     u8 pad_B4[12];
-} Q3Ent2;
+} YiDObj;
+
+typedef struct {
+    u8 pad0[8];
+    u32 h8;
+} YiAnimHdr;
+
+typedef struct {
+    s32 w00;
+    u32 w04;
+    float rot[3];
+    float pos[3];
+} YiAnimKey;
+
+typedef struct {
+    u16 h00;
+    u16 h02;
+    u32 w04;
+    u8 pad08[8];
+    float f10[4];
+    float f20[4];
+    float f30[4];
+    float f40[4];
+} YiAnimInterpKey;
+
+typedef struct {
+    u16 flags;
+    u16 loop;
+    u16 type;
+    u16 targetId;
+    u16 animIndex;
+    u16 keyIndex;
+    uptr w0C;
+    u32 w10;
+    u32 keyStart;
+    u32 sampleTime;
+    u8 pad1C[8];
+    YiAnimInterpKey *interpKey;
+} YiAnimEnt;
+
+/* Embedded at 0x9F1FC in the renderer. The five resource tables share an animation index. */
+typedef struct {
+    u32 w00;
+    u32 activeCount;
+    YiAnimEnt entries[64];
+    u32 count;      /* animations loaded by yiMapFileRead */
+    YiAnimHdr *headers[64];
+    YiAnimKey *keys[64];
+    u32 keyCounts[64];
+    u32 aD0C[64];
+    u32 aE0C[64];
+} YiAnimInfo;
 
 /* MAP1 file offsets are relative to the header. Zero denotes an absent section. */
 enum { YI_MAP_SECTIONS = 28 };
@@ -87,14 +174,26 @@ typedef struct YiMapHeader {
 typedef struct Q3Res { /* 0x28-byte GS memory block of the yiImage resource manager (Sys597F00.res) */
     s32 used;
     u32 bp;     /* GS buffer pointer of the block */
-    s32 tbw;
+    u32 tbw;
     u32 psm;
     u32 w;
     u32 h;
     s32 w18;
     struct YiImage *list; /* images placed in this block */
-    u64 d20; /* DEBT(TYPE): unused here, but the entry is 8-byte aligned (address codegen of the res[] accesses) */
+    u64 d20; /* saved and restored by yiTexHeaderSave and yiTexHeaderLoad */
 } Q3Res;
+
+/* The saved form of a Q3Res: first 0x40 bytes of a texture chunk (type 2) in a map file. */
+typedef struct YiTexHeaderChunk {
+    s32 used;
+    u32 bp;
+    s32 tbw;
+    u32 psm;
+    u32 w;
+    u32 h;
+    u8 pad18[0x20];
+    u64 d20;
+} YiTexHeaderChunk;
 
 enum { YI_PALETTE_COUNT = 72, YI_PALETTE_COLORS = 256 };
 
@@ -108,12 +207,18 @@ typedef struct YiPaletteTransform {
     float mul[3], add[3];       /* mode 8 */
 } YiPaletteTransform;
 
+typedef struct YiRgba {
+    u8 c[4];
+} YiRgba;
+
 typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large object, only these members are known */
     u8 pad_00000[0x10];
     YiPaletteRow source[YI_PALETTE_COUNT];
     u8 pad_13B10[0x20];
     YiPaletteRow output[YI_PALETTE_COUNT];
-    u8 pad_27630[0x67F20 - 0x27630];
+    u8 pad_27630[0x80];
+    u8 textureData[0x40000]; /* copy of the texture memory from block 0x3C00 on (yiStoreVramToTextureData) */
+    u8 pad_676B0[0x67F20 - 0x676B0];
     s32 w67F20;
     u32 w67F24;
     u8 pad_67F28[0x10];
@@ -129,22 +234,21 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large obje
     } __attribute__((aligned(8))) m67F90;
     u8 pad_67FD0[0x30];
     float f68000[3];
-    u8 pad_6800C[0x204];
+    u8 pad_6800C[0x84];
+    float m68090[4][4]; /* rotation by angleX and angleY */
+    u8 pad_680D0[0x140];
     float f68210[4]; /* scale vector: yiGetBattleCenter multiplies by all four, c_172DA0 sets three */
     u8 pad_68220[0x10];
     float f68230[4];
     float f68240[4];
-    u8 pad_68250[0x10];
+    float v68250[4];
     s32 w68260; /* count of v68270 */
     u8 pad_68264[0xC];
-    float v68270[16][4]; /* DEBT(PADDING): length from the gap up to b68370 */
-    u8 b68370;
-    u8 b68371;
-    u8 b68372;
-    u8 b68373;
+    float v68270[16][4];
+    YiRgba fogColor;
     float f68374;
-    float f68378;
-    float f6837C;
+    float fogNear;
+    float fogFar;
     float f68380;
     float f68384;
     float f68388;
@@ -154,17 +258,15 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large obje
     float f68398;
     float f6839C;
     u8 pad_683A0[8];
-    u8 b683A8;
-    u8 b683A9;
-    u8 b683AA;
-    u8 b683AB;
-    u8 pad_683AC[8];
+    YiRgba backColor[3]; /* only the first one is used by yiSetBackColor */
     u32 objectCount;
     struct YiObj180618 *objects[256];
-    s32 w687B8;
+    u32 w687B8;
     u8 pad_687BC[0x4];
-    Q3Ent2 ent[1100];
-    u8 pad_9C0C0[0x2710];
+    YiDObj ent[128];
+    u32 nodeCount;
+    u8 pad_6E7C4[0xC];
+    YiPacketNode nodes[2048];
     u32 imageCount;
     struct YiImage *images;
     s32 w9E7D8;
@@ -176,17 +278,19 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large obje
     YiMapHeader *mapFile;
     u8 pad_9F1F0[0x8];
     u32 w9F1F8;
-    u8 pad_9F1FC[0xF0C];
+    YiAnimInfo anim;
     u32 wA0108;   /* count of grp */
-    Q3Grp grp[64]; /* DEBT(PADDING): count guessed */
+    YiTexSwapGroup grp[64];
     u8 pad_BC90C[0x204];
     void *wBCB10;
     s32 wBCB14;
     u8 pad_BCB18[0x4];
     u32 wBCB1C; /* capacity of the wBCB10 buffer in 16-byte units */
     void *wBCB20;
-    s32 wBCB24;
-    u8 pad_BCB28[0x24];
+    void *wBCB24;
+    u8 pad_BCB28[0x1C];
+    float angleX; /* degrees */
+    float angleY;
     YiPaletteTransform palette;
     u8 pad_BCB74[0x426C];
     u32 wC0DE0;
@@ -208,6 +312,22 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large obje
     s32 wC0E14;
     s32 wC0E18;
 } Sys597F00;
+
+/* Head of a map file, and its chunk of type 7: the vectors v68270. */
+typedef struct YiArcHeader {
+    u32 magic;
+    int version;                /* 0x100 or 0x110 */
+    u32 size;
+    u32 chunkCount;
+    u8 pad10[0x30];
+} YiArcHeader;
+
+typedef struct YiVectorChunk {
+    u8 pad0[4];
+    int count;
+    u8 pad8[0x38];
+    float v[16][4];
+} YiVectorChunk;
 
 extern Sys597F00 g_YiRenderWork;
 
@@ -285,16 +405,17 @@ typedef struct TexAnimSlot {
     u8 pad2F;
 } TexAnimSlot;
 
-typedef struct Rec597490 { /* DEBT(NAME): named after D_00597490, 0x18 byte entries */
-    u64 q00;
-    u64 q08;
-    s8 b10;
+/* One of the disc files that can be installed on the hard disk, see hdd_head_init. */
+typedef struct HddHead {
+    u64 lba;    /* first sector on the disc */
+    u64 size;   /* in bytes */
+    s8 rmode;   /* hdd_rmode_set, hdd_rmode_get */
     u8 pad_11[7];
-} Rec597490;
+} HddHead;
 
 extern TexAnimSlot D_0078D898[64];
 
-extern Rec597490 D_00597490[];
+extern HddHead D_00597490[];
 
 extern s8 g_HddInstallInfo;
 
@@ -303,75 +424,6 @@ extern char g_YiMemorySrcFileName[]; /* "yiMemory.c", source file name handed to
 extern u8 g_CdDefaultReadModeSpindle;
 
 extern SaTaskGroup *g_CdTaskGroup;
-
-typedef struct Obj17A110 { /* DEBT(NAME): named after its chunk; only cleared members are known */
-    u8 v00[0x10];  /* three 16-byte blocks copied with yiCopyVec4 */
-    u8 v10[0x10];
-    u8 v20[0x10];
-    s16 h30;
-    s16 h32;
-    s16 h34;
-    s16 h36;
-    float f38;
-    u8 pad_3C[8];
-    s32 w44;
-    s32 w48;
-    s32 w4C;
-    s32 w50;
-    s32 w54;
-    s32 w58;
-} Obj17A110;
-
-typedef struct {
-    u8 pad0[8];
-    u32 h8;
-} YiAnimHdr;
-
-typedef struct {
-    s32 w00;
-    u32 w04;
-    float rot[3];
-    float pos[3];
-} YiAnimKey;
-
-typedef struct {
-    u16 h00;
-    u16 h02;
-    u32 w04;
-    u8 pad08[8];
-    float f10[4];
-    float f20[4];
-    float f30[4];
-    float f40[4];
-} YiAnimInterpKey;
-
-typedef struct {
-    u16 flags;
-    u16 loop;
-    u16 type;
-    u16 targetId;
-    u16 animIndex;
-    u16 keyIndex;
-    uptr w0C;
-    u32 w10;
-    u32 keyStart;
-    u32 sampleTime;
-    u8 pad1C[8];
-    YiAnimInterpKey *interpKey;
-} YiAnimEnt;
-
-/* Embedded at 0x9F1FC in the renderer. The five resource tables share an animation index. */
-typedef struct {
-    u32 w00;
-    u32 activeCount;
-    YiAnimEnt entries[64];
-    s32 wA08;
-    YiAnimHdr *headers[64];
-    YiAnimKey *keys[64];
-    u32 keyCounts[64];
-    u32 aD0C[64];
-    u32 aE0C[64];
-} YiAnimInfo;
 
 void yiAnimInfo_init(YiAnimInfo *info);
 

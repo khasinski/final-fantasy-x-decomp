@@ -847,7 +847,7 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
         g_TkMenuNameEntryHelp = TOMenuGetNameMes(0x200B);
     }
     TkMn2InitStatusBG();
-    SET_ANGLE_I(0x155);
+    TMn2SetStatusBGDiff(0x155);
     t = TkMenuMainAllocWindow();
     t->data.status.mode = a0;
     t->data.status.color = a1;
@@ -895,13 +895,13 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
         TkGetSaveEventAddress();
         MenuNameEntry_ParseName((u8 *)g_TkMenuNameEntryEmptyName);
     }
-    g_TkMenuNameEntryWindow = (R5A *)t;
+    g_TkMenuNameEntryWindow = t;
     return t;
 }
 
 void MenuNameEntry_SleepWhenDone(void)
 {
-    if (g_TkMenuNameEntryWindow->h30 != 0) {
+    if ((u16)g_TkMenuNameEntryWindow->itemCount != 0) {
         TkMenuMainSleepMenu(0xE);
         TOClearAllEntries();
     }

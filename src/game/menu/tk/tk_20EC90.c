@@ -246,7 +246,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         s3.p10 = p10;
         s3.p12 = p12;
         s3.p14.s = p14;
-        TOMakePktSeqPrimMes((struct R4Msg *)&s3);
+        TOMakePktSeqPrimMes(&s3);
         break;
     }
     case 10: {
@@ -269,7 +269,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         s4.p18 = p18;
         s4.p1C = p1C;
         s4.p1E = p1E;
-        TOMakePktSeqPrimFunc((struct R4Msg *)&s4);
+        TOMakePktSeqPrimFunc(&s4);
         break;
     }
     }

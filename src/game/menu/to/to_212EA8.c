@@ -265,12 +265,12 @@ void TOBtlCtrlCtbWindow(int a0, int mask)
             }
         }
     }
-    if (D_003238D0.h12 & 8) {
+    if (D_003238D0.hold & 8) {
         if (g_TOBtlCtbScrollTarget == g_TOBtlCtbScrollPos && (s8)g_TOBtlCtbTopIndex > 0) {
             g_TOBtlCtbTopIndex--;
             g_TOBtlCtbScrollTarget += 22;
         }
-    } else if (D_003238D0.h12 & 2) {
+    } else if (D_003238D0.hold & 2) {
         if (g_TOBtlCtbScrollTarget == g_TOBtlCtbScrollPos && (s8)g_TOBtlCtbTopIndex < 8) {
             g_TOBtlCtbTopIndex++;
             g_TOBtlCtbScrollTarget -= 22;
@@ -572,12 +572,12 @@ void _TOBtlGetChangePad(BattleMenuWindow *o)
 {
     int prev = o->cursor;
 
-    if (!((D_003238D0.h12 & 0x4004) && (D_003238D0.h12 & 0x1001))) {
-        if ((D_003238D0.h12 & 0x4004) != 0x4004 && (D_003238D0.h16 & 0x4004)) {
+    if (!((D_003238D0.hold & 0x4004) && (D_003238D0.hold & 0x1001))) {
+        if ((D_003238D0.hold & 0x4004) != 0x4004 && (D_003238D0.repeat & 0x4004)) {
             o->cursor++;
         }
-        if (!((D_003238D0.h12 & 0x1000) && (D_003238D0.h12 & 1))) {
-            if ((D_003238D0.h16 & 0x1000) || (D_003238D0.h16 & 1)) {
+        if (!((D_003238D0.hold & 0x1000) && (D_003238D0.hold & 1))) {
+            if ((D_003238D0.repeat & 0x1000) || (D_003238D0.repeat & 1)) {
                 o->cursor--;
             }
         }
@@ -595,7 +595,7 @@ void _TOBtlGetChangePad(BattleMenuWindow *o)
         SndPlayClick(1);
         return;
     }
-    if (D_003238D0.h14 & 0x40) {
+    if (D_003238D0.trigger & 0x40) {
         if (g_BtlActionDepth > 0) {
             u32 next;
             TOBtlSetPrevAction();
@@ -604,7 +604,7 @@ void _TOBtlGetChangePad(BattleMenuWindow *o)
             SndPlayClick(4);
             return;
         }
-    } else if (D_003238D0.h14 & 0x20) {
+    } else if (D_003238D0.trigger & 0x20) {
         if (TOCheckBtlCommandUse(o->owner, (u16)o->selectedItems[0]) >= 0) {
             o->state++;
             TOBtlSetNextAction(o->owner, (u16)o->selectedItems[0]);
