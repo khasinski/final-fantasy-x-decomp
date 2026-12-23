@@ -119,7 +119,7 @@ void func_01B02AE0(float *a0);
 void func_01B02B18(Sub130_09555_1d08 *a0);
 void func_01B02B90(void);
 
-void func_01B01D08(void)
+void magus_summon_cleanup(void)
 {
     Ch_Dispose(effect_target_get_handle(3));
     Ch_Dispose(effect_target_get_handle(4));
@@ -131,14 +131,14 @@ void func_01B01D08(void)
     effect_camera_free();
 }
 
-void func_01B01D70(void)
+void magus_summon_load_sisters(void)
 {
     effect_chr_load_start(0x301A);
     effect_chr_load_start(0x301B);
     effect_chr_load_start(0x301C);
 }
 
-void func_01B01D98(void)
+void magus_summon_spawn_sisters_hidden(void)
 {
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Obj1258 *d = &D_01B01258;

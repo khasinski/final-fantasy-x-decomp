@@ -53,7 +53,7 @@ extern Work9555_09555_2fa8 *D_01B0ABE8;
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_zoom_blur_start(void *, s32);
 
-void func_01B02FA8(void)
+void magus_summon_reveal_sister_center(void)
 {
     Work9555_09555_2fa8 *w = D_01B0ABE8;
     u8 *mgr = D_01B0AA60;
@@ -102,7 +102,7 @@ void func_01B02FA8(void)
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
-void func_01B03130(void)
+void magus_summon_reveal_sister_left(void)
 {
     Work9555_09555_2fa8 *w = D_01B0ABE8;
     Sub130_09555_2fa8 *s = &w->sub[2];
@@ -145,7 +145,7 @@ void func_01B03130(void)
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
-void func_01B032B0(void)
+void magus_summon_reveal_sister_right(void)
 {
     Work9555_09555_2fa8 *w = D_01B0ABE8;
     Sub130_09555_2fa8 *s = &w->sub[3];
@@ -188,7 +188,7 @@ void func_01B032B0(void)
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
-void func_01B03430(void)
+void magus_summon_start_trio_formation(void)
 {
     float v00[4];
     float v10[4];
@@ -237,7 +237,7 @@ void func_01B03430(void)
     vec3_add_rotated_offset(v00, w->v19F0, v10);
 }
 
-void func_01B035C0(void)
+void magus_summon_start_glide_in(void)
 {
     float v00[4];
     float v10[4];
@@ -286,7 +286,7 @@ void func_01B035C0(void)
     s->pos[1] -= 0.5f;
 }
 
-void func_01B037B8(void)
+void magus_summon_update_glide_in(void)
 {
     float v[3][4];
     Work9555_09555_2fa8 *w = D_01B0ABE8;

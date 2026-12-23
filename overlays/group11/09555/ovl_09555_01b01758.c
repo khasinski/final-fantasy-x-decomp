@@ -92,7 +92,7 @@ extern u8 D_01C510C0[];
 
 void *memcpy(void *, const void *, u32);
 
-void func_01B01D08(void);
+void magus_summon_cleanup(void);
 s32 effect_target_get_chr_id(s32);
 float effect_target_get_yaw(s32);
 void effect_target_get_pos(s32, void *, s32);
@@ -185,7 +185,7 @@ void magus_summon_script_task(P8Task *a0)
         effect_camera_update_all();
     } else {
         w->w230C = 1;
-        func_01B01D08();
+        magus_summon_cleanup();
         effect_task_free(a0);
     }
 }

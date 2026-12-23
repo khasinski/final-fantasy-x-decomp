@@ -2242,3 +2242,30 @@ overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2540	tanker_explosion_scroll_r
 overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2550	tanker_explosion_scroll_step	Advances shared f5EC0 scroll parameter by 0.2f
 overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2578	tanker_explosion_scroll_set_60	Sets shared f5EC0 scroll parameter to 60.0f
 overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2590	tanker_explosion_scroll_set_78	Sets shared f5EC0 scroll parameter to 78.0f
+overlays/group11/09555/ovl_09555_1560.c	func_01B01560	magus_summon_init	Initializes pools, clears VRAM, and queues OEF2 textures/sounds for full 09555 Magus Sisters Summon
+overlays/group11/09555/ovl_09555_1d08.c	func_01B01D08	magus_summon_cleanup	Disposes Magus Sisters models 0x301A..0x301C, restores map rendering, and frees effect camera
+overlays/group11/09555/ovl_09555_1d08.c	func_01B01D70	magus_summon_load_sisters	Starts async loading of Magus Sisters character models 0x301A, 0x301B, 0x301C
+overlays/group11/09555/ovl_09555_1d08.c	func_01B01D98	magus_summon_spawn_sisters_hidden	Allocates Magus Sisters 0x301A..0x301C at scale 0.0001f prior to scale-in animation
+overlays/group11/09555/ovl_09555_2fa8.c	func_01B02FA8	magus_summon_reveal_sister_center	Frees summon pillars, starts center sister reveal particle sub[1], white flash, zoom blur, and gray fade
+overlays/group11/09555/ovl_09555_2fa8.c	func_01B03130	magus_summon_reveal_sister_left	Starts left sister reveal particle sub[2], white flash, zoom blur objB[1], and gray fade
+overlays/group11/09555/ovl_09555_2fa8.c	func_01B032B0	magus_summon_reveal_sister_right	Starts right sister reveal particle sub[3], white flash, zoom blur objB[2], and gray fade
+overlays/group11/09555/ovl_09555_2fa8.c	func_01B03430	magus_summon_start_trio_formation	Starts finale burst sub[0], 45f white flash, and places all 3 Magus Sisters in triangle formation
+overlays/group11/09555/ovl_09555_2fa8.c	func_01B035C0	magus_summon_start_glide_in	Computes final battle positions and glide timers for all 3 sisters and starts landing particles
+overlays/group11/09555/ovl_09555_2fa8.c	func_01B037B8	magus_summon_update_glide_in	Interpolates all 3 Magus Sisters from reveal positions to final battle formation each frame
+overlays/group11/09646/ovl_09646_1080.c	ovl_09646_1080	magus_summon_short_init	Initializes pools, clears VRAM, kicks off sister model load, and queues OEF2 resources for short 09646 Magus Summon
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1298	magus_summon_load_sisters	Starts async loading of Magus Sisters character models 0x301A, 0x301B, 0x301C
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_12c0	magus_summon_poll_sisters_loaded	Returns 1 once all three Magus Sisters models 0x301A..0x301C finish loading
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1328	magus_summon_scene_init	Initializes Magus Sisters Summon work buffers, particle manager, camera, and EffectScripts (same body as 09555)
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_14c8	magus_summon_script_task	Per-frame script, matrix sync, motion sequence, and camera update task (same body as 09555)
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1600	magus_summon_particles_task	Updates particle manager and terminates effect when done (same body as 09555)
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1668	magus_summon_work_init	Initializes caster and sister target matrices, visibility, and motion flags (same body as 09555)
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1868	magus_summon_camera_init	Initializes effect camera slot 0 aligned to summoner yaw and position (same body as 09555)
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_18d8	magus_summon_cleanup	Disposes Magus Sisters models 0x301A..0x301C, restores map rendering, and frees effect camera
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1940	magus_summon_spawn_sisters_ready	Allocates Magus Sisters 0x301A..0x301C immediately at full scale (2.2/2.0/2.0) in reveal positions for short summon
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1c00	magus_summon_short_dim_focus	Configures Sg_SetFocus and starts 1-frame gray screen dim for short Magus Summon
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1c60	magus_summon_reveal_sister_center	Frees summon pillars, starts center sister reveal particle sub[1], white flash, zoom blur, and gray fade
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1de8	magus_summon_reveal_sister_left	Starts left sister reveal particle sub[2], white flash, zoom blur objB[1], and gray fade
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_1f68	magus_summon_reveal_sister_right	Starts right sister reveal particle sub[3], white flash, zoom blur objB[2], and gray fade
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_20e8	magus_summon_start_trio_formation	Starts finale burst sub[0], 45f white flash, and places all 3 Magus Sisters in triangle formation
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_2278	magus_summon_start_glide_in	Computes final battle positions and glide timers for all 3 sisters and starts landing particles
+overlays/group11/09646/ovl_09646_1298.c	ovl_09646_2470	magus_summon_update_glide_in	Interpolates all 3 Magus Sisters from reveal positions to final battle formation each frame
