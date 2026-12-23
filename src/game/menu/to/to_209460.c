@@ -187,7 +187,7 @@ void TOInit(void)
     TkMenuSetSceneDataAdrs(1, g_TOSeqMenuData);
     TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
     TOSeqInitParam();
-    EE_PROTO(int (*)(void), MacroDic_Load)();
+    MacroDic_Load();
     D_00323910[0] = 0x12;
     D_00323910[1] = 0x50;
     D_00323910[2] = 0;

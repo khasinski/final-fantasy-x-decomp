@@ -825,7 +825,7 @@ void MenuWShop_RestartListWindow(void)
     Task *t;
 
     if (g_MenuWShopListWindow != 0) {
-        EE_PROTO(s32 (*)(Task *), TkMenuRestartSelFileWindow)(g_MenuWShopListWindow);
+        TkMenuRestartSelFileWindow(g_MenuWShopListWindow);
         t = g_MenuWShopListWindow;
         t->state = 0;
         t->selectionStep = 0;
@@ -848,7 +848,7 @@ void MenuWShop_ClampSubWindow1(void)
             }
         }
         g_MenuWShopSubWindow1->targetRow = g_MenuWShopSubWindow1->firstRow;
-        EE_PROTO(s32 (*)(Task *), TkMenuRestartSelFileWindow)(g_MenuWShopSubWindow1);
+        TkMenuRestartSelFileWindow(g_MenuWShopSubWindow1);
         g_MenuWShopSubWindow1->state = 0;
         g_MenuWShopSubWindow1->selectionStep = 0;
     }
@@ -865,7 +865,7 @@ void MenuWShop_SubWindow4Draw(Task *window)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    EE_PROTO(int (*)(int, int, int), TkMn2DrawChrSmallPlate)(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, g_MenuWShopStockOwner);
+    TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, g_MenuWShopStockOwner);
     if (g_MenuWShopListWindow != 0) {
         MenuWShop_DrawCompare(g_MenuWShopListWindow, 1);
     } else if (g_MenuWShopSubWindow1 != 0) {

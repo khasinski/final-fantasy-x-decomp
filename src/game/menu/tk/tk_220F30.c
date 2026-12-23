@@ -1119,8 +1119,8 @@ void BtlEnd_DrawItemPage(s32 x)
     BtlEnd_DrawSheetCellPlate(0xB, x + 0x1C, 0x2D);
     TOMenuOpenPktBuffTmp();
     for (i = 0; i < btlgetdata.itemCount; i++) {
-        EE_PROTO(int (*)(int, int, int), TOMkpShapeByKind)(px, py, 0xA);
-        EE_PROTO(int (*)(int, int, int, int), TOMkpMenuIconItemName)(btlgetdata.itemIds[i], px, py, 0);
+        TOMkpShapeByKind(px, py, 0xA);
+        TOMkpMenuIconItemName(btlgetdata.itemIds[i], px, py, 0);
         TOMkpValueFontMClutRight(btlgetdata.quantities[i], x + 0xF1, py + 6, 0);
         py += 0x20;
     }

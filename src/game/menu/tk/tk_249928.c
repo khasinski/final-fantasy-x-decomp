@@ -166,7 +166,7 @@ again:
         break;
     case 2:
     case 3:
-        EE_PROTO(int (*)(int), TkMenuMainSetIgnoreJoinFlag)(0);
+        TkMenuMainSetIgnoreJoinFlag(0);
         *state = 4;
         break;
     case 4:
@@ -354,7 +354,7 @@ again:
         }
         break;
     case 27:
-        MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMenuSetDrawShadeRatioStep)(0xA), state, 0x1C);
+        MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(0xA), state, 0x1C);
         break;
     case 28:
         if (TkMenuGetDrawShadeRatio() >= 0x80) {
@@ -367,11 +367,11 @@ again:
         if (g_TkMenuMainCmdDone != 0) {
             TkMenuMainFreeWindowGroup(0);
             TkMenuMainFreeWindowGroup(3);
-            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMenuSetDrawShadeRatioStep)(-0xA), state, 0x1E);
+            MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(-0xA), state, 0x1E);
         }
         break;
     case 31:
-        MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMenuSetDrawShadeRatioStep)(0xA), state, 0x20);
+        MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(0xA), state, 0x20);
         break;
     case 32:
         if (TkMenuGetDrawShadeRatio() >= 0x80) {
@@ -384,7 +384,7 @@ again:
         if (g_TkMenuMainCmdDone != 0) {
             TkMenuMainFreeWindowGroup(0);
             TkMenuMainFreeWindowGroup(3);
-            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMenuSetDrawShadeRatioStep)(-0xA), state, 0x22);
+            MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(-0xA), state, 0x22);
         }
         break;
     case 30:
@@ -477,7 +477,7 @@ void TkMenuDrawMain(void)
             {
                 int val = TkMenuGetSP(ply);
                 int t1 = dx + g_TOChrPlateSLvValueDX;
-                EE_PROTO(int (*)(int, int, int, int), TOMkpValueFontMClutRight)(val,
+                TOMkpValueFontMClutRight(val,
                               t1 + (g_TOChrPlateApBaseX + base_x),
                               py + g_TOChrPlateApBaseY + g_TOChrPlateSLvValueDY, 0);
             }
@@ -538,7 +538,7 @@ void TkMenuOptionOpen(void)
     g_TkMenuMainSwapRows[0] = -1;
     g_TkMenuMainSwapRows[1] = -1;
     g_TkMenuMainCmdDone = 1;
-    EE_PROTO(int (*)(int), TkMenuMainSetIgnoreJoinFlag)(0);
+    TkMenuMainSetIgnoreJoinFlag(0);
     g_TkMenuSkipUpperLayersFlag = 0;
     TOSeqInitScene(1);
     switch (g_TkMenuMainMaxOptions) {

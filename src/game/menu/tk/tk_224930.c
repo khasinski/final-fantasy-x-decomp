@@ -869,7 +869,7 @@ void TkMn2DrawChrStatusPlate(int x, int y, int k)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void TkMn2DrawChrSmallPlate(int x, int y, int k)
+int TkMn2DrawChrSmallPlate(int x, int y, int k)
 {
     CmdRec *p;
     u32 n;
@@ -888,6 +888,7 @@ void TkMn2DrawChrSmallPlate(int x, int y, int k)
     p->w4 = 0;
     p->w8 = 0;
     p->wC = 0x50000000 | (n - 1);
+    NO_RESULT;
 }
 
 void TkMn2DrawChrHpMpPlate(int a, int b, int c, int d)
@@ -938,7 +939,7 @@ void TkMn2DrawSheetCellPlate(int a, int b, int c)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void TkMn2DrawSheetCellPlateShade(int a, int b, int c)
+int TkMn2DrawSheetCellPlateShade(int a, int b, int c)
 {
     CmdRec *p;
     u32 col = g_TkMn2FontShade0[0] | (g_TkMn2FontShade1[0] << 8) | (g_TkMn2FontShade2[0] << 16) | (g_TkMn2FontShade3[0] << 24);
@@ -954,6 +955,7 @@ void TkMn2DrawSheetCellPlateShade(int a, int b, int c)
     p->w4 = 0;
     p->w8 = 0;
     p->wC = 0x50000000 | (n - 1);
+    NO_RESULT;
 }
 
 void TkMn2DrawMesL(int a, int b, u8 *c, int d)

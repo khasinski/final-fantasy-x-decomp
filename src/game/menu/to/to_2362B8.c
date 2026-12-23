@@ -676,14 +676,16 @@ void TkMenuCloseSubCmdWindow1(void) {
     }
 }
 
-void MenuSubCmd_SetValue(int v) {
+int MenuSubCmd_SetValue(int v) {
     if (g_TkMenuSubCmdWindow0) {
         g_TkMenuSubCmdWindow0->transitionStep = v;
     }
+    NO_RESULT;
 }
 
-void MenuSubCmd_SetValue2(int v) {
+int MenuSubCmd_SetValue2(int v) {
     if (g_TkMenuSubCmdWindow1) {
         g_TkMenuSubCmdWindow1->transitionStep = v;
     }
+    NO_RESULT;
 }

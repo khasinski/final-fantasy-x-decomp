@@ -363,7 +363,7 @@ void MenuItem_DrawGearInfo(Task *t) {
         } else {
             wpn = 0;
         }
-        EE_PROTO(int (*)(int, int, int), TkMn2DrawChrSmallPlate)(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, chr);
+        TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, chr);
         if (e->id != 0 && e->b2 != 0) {
             int eq;
             SaveEquipment *cur;
@@ -391,7 +391,7 @@ void MenuItem_DrawGearInfo(Task *t) {
             Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos1[0], g_TkMn2WShopCompareAbilitiesPos1[1], wpn);
         }
     } else {
-        EE_PROTO(int (*)(int, int, int), TkMn2DrawChrSmallPlate)(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, -1);
+        TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, -1);
     }
     TkMn2DrawKickSyncPacket2();
 }
@@ -1999,7 +1999,7 @@ loop:
         break;
     case 7:
         TkMenuItemRefresh(0);
-        EE_PROTO(void (*)(int, int), TkMenuMainActiveMenu)(23, 0);
+        TkMenuMainActiveMenu(23, 0);
         *state = 8;
         /* fallthrough */
     case 8:
@@ -2068,7 +2068,7 @@ loop:
         MenuListRow *e;
 
         MsSaveItemUse(g_TkMenuUseItemId, -1);
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(0);
+        TkMenuItemRefresh(0);
         e = (MenuListRow *)0x1D57300;
         e += g_TkMenuItemListWindow->selection * 2 + MENU_GRID(g_TkMenuItemListWindow)->positions[0];
         if (e->b2 != 0) {
@@ -2087,7 +2087,7 @@ loop:
         *state = 20;
         break;
     case 20:
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
+        TkMenuItemRefresh(4);
         *state = 52;
         st = 52;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -2114,7 +2114,7 @@ loop:
         b[0] = TkMenuItemHelp(4);
         TkMenuOpenSubCmdWindowBeside(0, a, b, 2, 2);
         MenuSubCmd_SetValue(-0x199);
-        EE_PROTO(int (*)(int), MenuSubCmd_SetValue2)(0x199);
+        MenuSubCmd_SetValue2(0x199);
         *state = 22;
         break;
     }
@@ -2125,7 +2125,7 @@ loop:
         TkMenuRestartSubCmdWindow1();
         /* fallthrough */
     case 23:
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
+        TkMenuItemRefresh(4);
         *state = 25;
         break;
     case 25:
@@ -2148,7 +2148,7 @@ loop:
         TkMenuItemClearWindow();
         g_TkMenuItemListWindow->requiredSelections = 2;
         g_TkMenuItemListWindow->control.step = 0;
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
+        TkMenuItemRefresh(4);
         *state = 27;
         /* fallthrough */
     case 27:
@@ -2187,7 +2187,7 @@ loop:
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 52:
         TkMenuRestartSubCmdWindow2();
-        EE_PROTO(int (*)(int), MenuSubCmd_SetValue)(0x199);
+        MenuSubCmd_SetValue(0x199);
         *state = 53;
         break;
     case 53:
@@ -2248,7 +2248,7 @@ loop:
         b[0] = TkMenuItemHelp(13);
         TkMenuOpenSubCmdWindowBeside(0, a, b, 2, 2);
         MenuSubCmd_SetValue(-0x199);
-        EE_PROTO(int (*)(int), MenuSubCmd_SetValue2)(0x199);
+        MenuSubCmd_SetValue2(0x199);
         *state = 31;
         break;
     }
@@ -2364,7 +2364,7 @@ loop:
         MenuSubCmd_SetValue2(-0x199);
         MenuSubCmd_SetValue(0x199);
         TkMenuCloseSubCmdWindow1();
-        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
+        TkMenuItemRefresh(4);
         *state = 51;
         /* fallthrough */
     case 49:

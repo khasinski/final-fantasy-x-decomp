@@ -86,7 +86,7 @@ int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1)
 void TOMkpShapeXY(int a, int b, int c);
 int BtlEnd_GetApLeft(int a);
 void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
-void TOMkpValueFontMClutRight(int a, int b, int c, int d);
+int TOMkpValueFontMClutRight(int a, int b, int c, int d); /* no return value */
 int BtlEnd_GetSP(int a);
 void TOMkpFont3d80StringColour(char *a, int b, int c, int d);
 
