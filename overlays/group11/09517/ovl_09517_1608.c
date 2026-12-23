@@ -34,7 +34,7 @@ extern u8 D_01B0DF20[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void func_01B018A0(void);
+extern void effect_build_target_mdc_vram_3c00(void);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -46,12 +46,12 @@ extern int particle_mgr_update(void *, void *);
 extern void effect_motion_seq_end(P8Motion *, int);
 extern void effect_light_mgr_restore(void *);
 
-void func_01B01720(P8Task *a0);
-void func_01B017B0(P8Task *a0);
-void func_01B01828(void);
-void func_01B01868(void);
+void giga_graviton_script_task(P8Task *a0);
+void giga_graviton_particles_task(P8Task *a0);
+void giga_graviton_work_init(void);
+void giga_graviton_cleanup(void);
 
-int func_01B01608(void)
+int giga_graviton_scene_init(void)
 {
     u8 *base = D_01B83780;
     P8PppMgr *s0;
@@ -64,25 +64,25 @@ int func_01B01608(void)
     s0 = &D_01B086E8;
     s0->cfg = P8ParticleConfig(D_01B0DF20, 0);
     particle_mgr_init(s0, D_01B00040, D_01B08728, 0x40000);
-    func_01B01828();
+    giga_graviton_work_init();
     effect_script_start(&D_01B08730, D_01B00608);
-    func_01B018A0();
+    effect_build_target_mdc_vram_3c00();
     effect_set_map_color_mod(1);
 
-    task = effect_task_alloc(func_01B01720);
+    task = effect_task_alloc(giga_graviton_script_task);
     task->group = 1;
     effect_task_enqueue(task);
 
     effect_light_mgr_init(D_01B087B0->sub390);
 
-    task = effect_task_alloc(func_01B017B0);
+    task = effect_task_alloc(giga_graviton_particles_task);
     task->group = 2;
     effect_task_enqueue(task);
 
     return 0;
 }
 
-void func_01B01720(P8Task *a0)
+void giga_graviton_script_task(P8Task *a0)
 {
     Obj9517 *s1 = D_01B087B0;
     int s0 = effect_script_run(&D_01B08730);
@@ -90,12 +90,12 @@ void func_01B01720(P8Task *a0)
 
     if (s0 == 1 && v1 == 1) {
         s1->w664 = 1;
-        func_01B01868();
+        giga_graviton_cleanup();
         effect_task_free(a0);
     }
 }
 
-void func_01B017B0(P8Task *a0)
+void giga_graviton_particles_task(P8Task *a0)
 {
     Obj9517 *s0 = D_01B087B0;
 
@@ -105,7 +105,7 @@ void func_01B017B0(P8Task *a0)
     }
 }
 
-void func_01B01828(void)
+void giga_graviton_work_init(void)
 {
     Obj9517 *v0 = D_01B087B0;
 
@@ -120,7 +120,7 @@ void func_01B01828(void)
     v0->w650 = 0;
 }
 
-void func_01B01868(void)
+void giga_graviton_cleanup(void)
 {
     Obj9517 *s0 = D_01B087B0;
 

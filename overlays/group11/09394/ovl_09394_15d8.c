@@ -31,7 +31,7 @@ extern u8 *D_01B097B0;
 extern u8 D_01B0F2B0[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void func_01B018A8(void);
+extern void effect_build_target_mdc_vram_3c00(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -69,7 +69,7 @@ int metamorphosis2_scene_init(void)
     s0->cfg = P8ParticleConfig(D_01B0F2B0, 0);
     particle_mgr_init(s0, D_01B00040, s1, 0x40000);
     metamorphosis2_work_init();
-    func_01B018A8();
+    effect_build_target_mdc_vram_3c00();
     effect_script_start(&D_01B09728, D_01B006C0);
     effect_set_map_color_mod(1);
 

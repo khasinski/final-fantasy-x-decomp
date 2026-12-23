@@ -7,7 +7,7 @@ extern void *D_ovl_buf;
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 
-void func_01B018A0(void)
+void effect_build_target_mdc_vram_3c00(void)
 {
     struct Chr *s0 = effect_target_get_handle(-1);
 

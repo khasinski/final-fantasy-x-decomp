@@ -4854,3 +4854,28 @@ overlays/group11/09647/ovl_09647_01b06808.c	func_01B06808	energy_ray_short_init	
 overlays/group11/09647/ovl_09647_01b07080.c	func_01B07080	energy_ray_cleanup	Re-enables character clipping (Ch_EnClip) on Energy Ray overlay cleanup (shared 09194/09647).
 overlays/group11/09647/ovl_09647_01b070b0.c	func_01B070B0	energy_ray_short_pre_update	Polls OEF2 cues, signals MsEffectReady, and runs pre-update Ego tasks/controllers.
 overlays/group11/09647/ovl_09647_01b071e8.c	func_01B071E8	energy_ray_short_update	Main Energy Ray (short/uw) frame tick running Ego tasks/controllers and terminating when done.
+overlays/group11/09247/ovl_09247_2698.c	func_01B02698	meteor_decal_wait_task	Waits 90 frames before unlinking the Meteor ground decal task.
+overlays/group11/09247/ovl_09247_2720.c	func_01B02720	meteor_decal_init	Builds textured yiRectToOMD ground impact decal mesh for Meteor.
+overlays/group11/09247/ovl_09247_28f8.c	func_01B028F8	meteor_caster_motion_task	Waits caster motion 0xB2, transitions to 0xB3 with MsEffectEndMotion(6), and unlinks.
+overlays/group11/09247/ovl_09247_28f8.c	func_01B02970	meteor_caster_motion_start	Starts caster motion 0xB2 and links meteor_caster_motion_task.
+overlays/group11/09247/ovl_09247_29e8.c	func_01B029E8	meteor_rock_task	Steps individual falling Meteor projectile and cleans up transform/particle nodes.
+overlays/group11/09247/ovl_09247_2cb8.c	func_01B02CB8	meteor_rock_start	Initializes falling Meteor rock transforms and part 2 particles and links rock task.
+overlays/group11/09247/ovl_09247_summon_scene.c	func_01B02F90	meteor_scene_task	Master Meteor scene director spawning meteors, flashes, and light restore.
+overlays/group11/09247/ovl_09247_3d20.c	func_01B03D20	meteor_init	Meteor overlay init: initializes Ego roots, PPP env, OEF2 cues, and starts scene task.
+overlays/group11/09247/ovl_09247_4030.c	func_01B04030	EgoNdPartL_set_param	Sets EgoNdPartL parameter word at offset 0xFC.
+overlays/group11/09247/ovl_09247_4030.c	func_01B04040	EgoNdPartL_set_visible	Clears or sets hidden flag bit 2 on EgoNdPartL.
+overlays/group11/09247/ovl_09247_4db0.c	func_01B04DB0	EgoChrDraw_enable	Sets active flag bit 1 on EgoChrDraw node.
+overlays/group11/09247/ovl_09247_4dc8.c	func_01B04DC8	EgoChrDraw_init	Constructor for EgoChrDraw node (links to parent and sets EgoChrDraw vtable).
+overlays/group11/09517/ovl_09517_01b00b78.c	ovl_09517_01b00b78	effect_gs_set_test_tex1_zbuf_texa	Sends DMA scratchpad GS register packet setting TEST_1, TEX1, ZBUF_1, and TEXA.
+overlays/group11/09517/ovl_09517_textured_mesh.c	func_01B00D40	mesh_draw_dual_scrolling_uv	Renders dual-textured scrolling MDC mesh using scratchpad DMA double-buffering.
+overlays/group11/09517/ovl_09517_1608.c	func_01B01608	giga_graviton_scene_init	Initializes Giga-Graviton particle manager, script, MDC mesh, light manager, and tasks.
+overlays/group11/09517/ovl_09517_1608.c	func_01B01720	giga_graviton_script_task	Steps Giga-Graviton effect script and motion sequence, running cleanup on completion.
+overlays/group11/09517/ovl_09517_1608.c	func_01B017B0	giga_graviton_particles_task	Advances Giga-Graviton particle manager and schedules delayed termination.
+overlays/group11/09517/ovl_09517_1608.c	func_01B01828	giga_graviton_work_init	Initializes Giga-Graviton shell timers and UV scroll work fields.
+overlays/group11/09517/ovl_09517_1608.c	func_01B01868	giga_graviton_cleanup	Ends Giga-Graviton motion sequence and restores scene light manager.
+overlays/group11/09517/ovl_09517_18a0.c	func_01B018A0	effect_build_target_mdc_vram_3c00	Builds target MDC mesh with temporary VRAM image base 0x3C00 and CLUT base 0x2EE0.
+overlays/group11/09517/ovl_09517_01b01920.c	ovl_09517_01b01920	giga_graviton_uv_shell_task	Scrolls dual UVs and colors and draws Giga-Graviton target energy shell.
+overlays/group11/09517/ovl_09517_1e40.c	func_01B01E40	giga_graviton_start_shell_and_lights	Starts particles, adjusts directional/ambient lights, starts gray fade, and enqueues UV shell.
+overlays/group11/09517/ovl_09517_1e40.c	func_01B01FB0	giga_graviton_white_flash	Triggers 20-frame additive white screen flash.
+overlays/group11/09517/ovl_09517_1e40.c	func_01B02000	giga_graviton_fade_out_white	Triggers 100-frame white screen fade-out via Sg_FadeOutW(100).
+overlays/group11/09517/ovl_09517_1e40.c	func_01B02008	giga_graviton_apply_damage_and_clear	Applies Giga-Graviton damage (-5) and frees all active particles.

@@ -12,12 +12,12 @@ typedef struct {
     int val;
 } Arg4030;
 
-void func_01B04030(Arg4030 *a)
+void EgoNdPartL_set_param(Arg4030 *a)
 {
     a->obj->wFC = a->val;
 }
 
-void func_01B04040(Arg4030 *a)
+void EgoNdPartL_set_visible(Arg4030 *a)
 {
     Obj4030_09247_4030 *o = a->obj;
     if (a->val != 0) {

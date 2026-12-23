@@ -26,7 +26,7 @@ extern void ego_effect_start_task(void *);
 extern void func_01B05840(void *);
 extern void EgoTaskTag_init(void **);
 
-int func_01B03D20(void)
+int meteor_init(void)
 {
     void *args[2];
     void *p;

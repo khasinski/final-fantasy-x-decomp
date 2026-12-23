@@ -36,10 +36,10 @@ extern Oef2Hdr D_01B0DF20;
 void effect_task_free(void);
 void *effect_target_get_handle(s32);
 void effect_target_get_root_mtx(s32, Mat4);
-void func_01B00B78(void);
+void effect_gs_set_test_tex1_zbuf_texa(void);
 void effect_gs_restore_test_zbuf(void);
 
-void ovl_09517_01b01920(void) {
+void giga_graviton_uv_shell_task(void) {
     Mat4 m10;
     Mat4 m50;
     Mat4 m90;
@@ -160,7 +160,7 @@ void ovl_09517_01b01920(void) {
     sceVu0RotMatrixY(m50, m50, -1.57079637f);
     sceVu0UnitMatrix(m90);
     sceVu0RotMatrixY(m90, m90, -1.57079637f);
-    func_01B00B78();
-    func_01B00D40(s3, D_01B087B4, m10, m50, m90, t1, t2, &col1, &col2, work->f650, 0.0f, work->f654, 0.0f);
+    effect_gs_set_test_tex1_zbuf_texa();
+    mesh_draw_dual_scrolling_uv(s3, D_01B087B4, m10, m50, m90, t1, t2, &col1, &col2, work->f650, 0.0f, work->f654, 0.0f);
     effect_gs_restore_test_zbuf();
 }
