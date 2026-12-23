@@ -513,22 +513,26 @@ loop:
                 }
                 *state = 0xF;
             }
+            break;
         } else if (trg & 0x40) {
             PLAY_SE(0x80000004);
             *state = 0x11;
+            break;
         } else if ((rep & 0x1000) && t->selection > 0) {
             PLAY_SE(0x80000001);
             t->selection--;
             if (t->selection < t->firstRow) {
                 st = 7;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                break;
             }
         } else if ((rep & 0x4000) && t->selection < (u16)t->itemCount - 1) {
             PLAY_SE(0x80000001);
             t->selection++;
             if (t->selection >= t->firstRow + t->extent) {
                 st = 0xB;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                break;
             }
         } else {
             int next;
@@ -558,11 +562,14 @@ loop:
                 if (next != t->firstRow) {
                     t->targetRow = next;
                     st = 0xC;
-                    goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                } else {
+                    break;
                 }
+            } else {
+                break;
             }
         }
-        break;
+        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 3:
     case 4:
     case 5:
@@ -1299,9 +1306,9 @@ loop:
             TkMenuSaveLoad_CloseChoice();
             if (g_TkMenuLoadMode != 0 && g_TkMenuSaveLoadDoneFlag == 0) {
                 st = 0xB;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                st = 0x6D;
             }
-            st = 0x6D;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         } else if (rep & 0x5000) {
             PLAY_SE(0x80000001);
@@ -1324,15 +1331,14 @@ loop:
         if (w->selectionStep < 0) {
             TOMenuCloseYesNoWindow();
             st = 7;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        }
-        if (w->selectionStep != 0) {
+        } else if (w->selectionStep != 0) {
             int sel = w->selection;
             TOMenuCloseYesNoWindow();
             st = (sel == 0) ? 0x6D : 7;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        } else {
+            break;
         }
-        break;
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 0xD: {
         u8 *msg;
@@ -1465,7 +1471,7 @@ loop:
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         *state = 0xE;
-        /* fallthrough? No, look at line 491: sw $2, 0($19) falls through to case 0x18! */
+        /* fallthrough */
     case 0x18: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
@@ -1482,15 +1488,14 @@ loop:
             g_AtelCardSlotUsedMask[n / 32] |= 1 << n;
             *state = 0x17;
             st = 0x17;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-        }
-        if (res == 0 || res == -2) {
+        } else if (res == 0 || res == -2) {
             *state = 0x19;
             st = 0x19;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        } else {
+            *state = 0xE;
+            break;
         }
-        *state = 0xE;
-        break;
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
     case 0x19: {
         int r = TkMcGetInfo(g_TkMenuSaveChoiceRow, 0, 0, 0);
@@ -1519,7 +1524,7 @@ loop:
         if (r < 0) {
             *state = 0xE;
         }
-        /* fallthrough to case 0x1B! */
+        /* fallthrough */
     }
     case 0x1B: {
         int r = MenuSaveLoad_ScanSlots(g_TkMenuSaveChoiceRow);
@@ -1581,19 +1586,16 @@ loop:
     }
     case 0x20:
         if (g_TkMenuLoadMode != 0) {
-            if (g_TkMenuSaveHasValidSlot != 0 || g_TkMenuMcFreeKB >= g_TkMenuSaveRequiredKB) {
-                *state = 0x21;
-                st = 0x21;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            PLAY_SE(0x80000003);
-            {
-                u8 *msg = (g_TkMenuSaveChoiceRow != 0) ? TkMenuSaveMes(0x202E) : TkMenuSaveMes(0x202B);
+            if (g_TkMenuSaveHasValidSlot == 0 && g_TkMenuMcFreeKB < g_TkMenuSaveRequiredKB) {
+                u8 *msg;
 
+                PLAY_SE(0x80000003);
+                msg = (g_TkMenuSaveChoiceRow != 0) ? TkMenuSaveMes(0x202E) : TkMenuSaveMes(0x202B);
                 TkMenuSetHelpRatioDiff2(-0x200);
                 TkMenuOpenSubCmdWindow(msg, 0, 0);
                 TkMenuSetHelpMessage(0);
                 *state = 0x22;
+                break;
             }
         } else {
             if (g_TkMenuSaveHasValidSlot == 0) {
@@ -1604,13 +1606,12 @@ loop:
                 TkMenuOpenSubCmdWindow(msg, 0, 0);
                 TkMenuSetHelpMessage(0);
                 *state = 0x22;
-            } else {
-                *state = 0x21;
-                st = 0x21;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                break;
             }
         }
-        break;
+        *state = 0x21;
+        st = 0x21;
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x22:
         MenuSaveLoad_ResetToggles();
         *state = 0x23;
@@ -1728,11 +1729,11 @@ loop:
                 TOMenuCloseYesNoWindow();
                 *state = 0x29;
                 st = 0x29;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                TOMenuCloseYesNoWindow();
+                *state = 0x3F;
+                st = 0x3F;
             }
-            TOMenuCloseYesNoWindow();
-            *state = 0x3F;
-            st = 0x3F;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -1842,11 +1843,11 @@ loop:
                 TOMenuCloseYesNoWindow();
                 *state = 0x35;
                 st = 0x35;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                TOMenuCloseYesNoWindow();
+                *state = 0x37;
+                st = 0x37;
             }
-            TOMenuCloseYesNoWindow();
-            *state = 0x37;
-            st = 0x37;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -1882,10 +1883,10 @@ loop:
             if (res != 0) {
                 *state = 0x3D;
                 st = 0x3D;
-                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            } else {
+                *state = 0x3B;
+                st = 0x3B;
             }
-            *state = 0x3B;
-            st = 0x3B;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -2021,10 +2022,10 @@ loop:
                 if ((g_TkMenuMcDirInfo.size + 0x3FF) / 1024 == (D_0032648C + 0x3FF) / 1024) {
                     *state = 0x4D;
                     st = 0x4D;
-                    goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+                } else {
+                    *state = 0x47;
+                    st = 0x47;
                 }
-                *state = 0x47;
-                st = 0x47;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (res == -4 || res == 0) {

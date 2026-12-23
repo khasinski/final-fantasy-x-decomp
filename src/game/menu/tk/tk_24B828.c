@@ -1452,6 +1452,7 @@ loop:
                 MENU_GRID(o)->positions[o->selectionStep] = !MENU_GRID(o)->positions[o->selectionStep];
                 MenuItem_RefreshHelp(o);
             }
+            break;
         } else if (trg & 0x2000) {
             if (MENU_GRID(o)->positions[o->selectionStep] == 0) {
                 if (o->selection * 2 < MENU_GRID(o)->count - 1) {
@@ -1465,6 +1466,7 @@ loop:
                     MenuItem_RefreshHelp(o);
                 }
             }
+            break;
         } else if ((rep & 0x1000) && o->selection > 0) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             o->selection--;
@@ -1472,7 +1474,8 @@ loop:
             if (o->selection < o->firstRow) {
                 func_002429E0(0);
                 st = 9;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                break;
             }
         } else if ((rep & 0x4000) && o->selection < (u16)o->itemCount - 1) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
@@ -1484,7 +1487,8 @@ loop:
             if (o->selection >= o->firstRow + o->extent) {
                 func_002429E0(0);
                 st = 13;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                break;
             }
         } else if ((rep & 1) && pad == 1 && o->selection > 0) {
             int ny = o->firstRow - o->extent;
@@ -1496,7 +1500,8 @@ loop:
                 o->targetRow = ny;
                 func_002429E0(0);
                 st = 10;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                break;
             }
         } else if ((rep & 2) && pad == 2 && o->selection < (u16)o->itemCount - 1) {
             int max_top = (u16)o->itemCount - o->extent;
@@ -1512,10 +1517,13 @@ loop:
                 o->targetRow = ny;
                 func_002429E0(0);
                 st = 14;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            } else {
+                break;
             }
+        } else {
+            break;
         }
-        break;
+        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 9:
         trg = 0;

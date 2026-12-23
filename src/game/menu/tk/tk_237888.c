@@ -594,17 +594,16 @@ again:
             if (cur->selectionStep < 0) {
                 TOMenuCloseYesNoWindow();
                 st = 6;
-                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            }
-            if (cur->selectionStep == 0) {
+            } else if (cur->selectionStep == 0) {
                 return;
-            }
-            shown = cur->selection;
-            TOMenuCloseYesNoWindow();
-            st = 4;
-            if (shown != 0) {
-                SndSepPlaySimple(0x80000001);
-                st = 6;
+            } else {
+                shown = cur->selection;
+                TOMenuCloseYesNoWindow();
+                st = 4;
+                if (shown != 0) {
+                    SndSepPlaySimple(0x80000001);
+                    st = 6;
+                }
             }
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 4:
