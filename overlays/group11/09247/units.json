@@ -180,7 +180,9 @@
     "discovered_code_bytes": 724,
     "functions": 1,
     "syms": {
+      "D_01B009B0": "0x01B009B0",
       "D_01B009E0": "0x01B009E0",
+      "D_01B00A10": "0x01B00A10",
       "D_01B00C20": "0x01B00C20",
       "D_01B00C38": "0x01B00C38",
       "D_01B00C58": "0x01B00C58",
