@@ -43,12 +43,43 @@ typedef union {
     unsigned long d[2];
 } Vec4D7F8;
 
+/* Vector helpers; each returns the vector that was written. */
+static __inline__ float *vec_scale(float *out, void *in, float factor)
+{
+    sceVu0ScaleVector(out, in, factor);
+    return out;
+}
+
+static __inline__ float *vec_normalize(float *v)
+{
+    sceVu0Normalize(v, v);
+    return v;
+}
+
+/* One step of a particle from `position` towards `target`. */
+typedef struct {
+    void *velocity;
+    void *target;
+    void *points;
+    void *config;
+    void *position;
+    float *direction;
+} ThCpStep;
+
+static __inline__ void ego_th_cst_add_bp(EgoThCst *particle, void *position, float *direction)
+{
+    struct { EgoThCst *particle; void *position; float *direction; } m;
+    m.particle = particle;
+    m.position = position;
+    m.direction = direction;
+    EgoThCst_add_bp(&m);
+}
+
 void EgoThCst_visit(CtxD7F8 *s1) {
     u8 pad00[0x40];
     Vec4D7F8 vec40 = {{ 0.0f, 0.0f, -1.0f, 1.0f }};
-    void *p50[6];
+    ThCpStep step;
     float sp70[2] = { 1.0f, 13.0f / 12.0f };
-    void *m80[3];
     EgoThCst *s2 = s1->node;
     (void)pad00;
 
@@ -66,44 +97,32 @@ void EgoThCst_visit(CtxD7F8 *s1) {
         s1->flag4 = 1;
     }
 
-    {
-        register u8 *sp_p1 __asm__("$29") = (u8 *)pad00; /* DEBT(REG): pin to match ee-gcc register allocation */
-        if (s1->flag4 & 1) {
-            EgoThCst *s0 = s1->node;
-            sceVu0ScaleVector(sp_p1 + 0x40, s0->p48 + 0xC0, -1.0f);
-            {
-                sp_p1 = (u8 *)pad00;
-                __asm__("" : "+r"(sp_p1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                sceVu0Normalize(sp_p1 + 0x40, sp_p1 + 0x40);
-            }
-            vec40.f[3] = 1.0f;
+    if (s1->flag4 & 1) {
+        EgoThCst *s0 = s1->node;
+        void *target, *position, *points, *config;
 
-            if (s0->b54 & 1) {
-                void **p = m80;
-                m80[0] = s0;
-                m80[1] = s0->p44 + 0x20;
-                *(volatile void **)&p[2] = vec40.f;
-                EgoThCst_add_bp(p);
-                s0->b54 &= ~1;
-            }
+        vec_scale(vec40.f, s0->p48 + 0xC0, -1.0f);
+        vec_normalize(vec40.f);
+        vec40.f[3] = 1.0f;
 
-            {
-                register void *f30 __asm__("$17") = s0->f30; /* DEBT(REG): pin to match ee-gcc register allocation */
-                void *a1 = s0->p4C + 0x20;
-                void *a4 = s0->p44 + 0x20;
-                void *a3 = s0->p50;
-                void *a2 = s0->p40;
-                p50[1] = a1;
-                p50[3] = a3;
-                p50[2] = a2;
-                p50[4] = a4;
-                p50[5] = vec40.f;
-                p50[0] = f30;
-                if (D_01B00040 == 0) {
-                    KeThCp_Update(p50);
-                }
-                KeThCp_Draw(f30, D_01B00920, sp70, s0->p40, D_01B00048, 0x48, 0x51801UL, s0->f20);
-            }
+        if (s0->b54 & 1) {
+            ego_th_cst_add_bp(s0, s0->p44 + 0x20, vec40.f);
+            s0->b54 &= ~1;
         }
+
+        target = s0->p4C + 0x20;
+        position = s0->p44 + 0x20;
+        config = s0->p50;
+        points = s0->p40;
+        step.velocity = s0->f30;
+        step.target = target;
+        step.config = config;
+        step.points = points;
+        step.position = position;
+        step.direction = vec40.f;
+        if (D_01B00040 == 0) {
+            KeThCp_Update(&step);
+        }
+        KeThCp_Draw(s0->f30, D_01B00920, sp70, s0->p40, D_01B00048, 0x48, 0x51801UL, s0->f20);
     }
 }
