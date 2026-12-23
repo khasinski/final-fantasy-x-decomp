@@ -1,6 +1,6 @@
 #include "total_annihilation.h"
 
-void total_annihilation_bolt_volley_start(BoltVolley *w, EgoChr *caster, LaserTargets *targets, EgoVec *position)
+void total_annihilation_bolt_volley_start(BoltVolley *w, EgoChr *caster, EgoTgts *targets, EgoVec *position)
 {
     int i;
 

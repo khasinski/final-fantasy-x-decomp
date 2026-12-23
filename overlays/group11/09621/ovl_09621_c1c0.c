@@ -1,30 +1,29 @@
-#include "common.h"
+#include "ego_cam_state.h"
+#include "ovl_resident.h"
 
-extern int MsCameraSetScrDpt(s32, float);
-
+/* Arguments of EgoCam_start_depth_ramp_apply, see ego_camera.h. */
 typedef struct {
-    u8 *obj;
-    float f4;
-    float f8;
-    u32 uC;
-} ArgC1C0;
+    EgoCam *cam;
+    float depth, rate;
+    u32 mode;
+} EgoCamDepthRamp;
 
-void EgoCam_start_depth_ramp_apply(ArgC1C0 *arg) {
-    u8 *v1 = arg->obj;
-    float f;
-    float f4;
+static __inline__ EgoCam *ego_cam_apply_depth(EgoCam *cam)
+{
+    MsCameraSetScrDpt(cam->id, cam->depth);
+    return cam;
+}
 
-    if (arg->uC < 2) {
-        *(float *)(v1 + 0xEC) = 1.0f;
-        f = *(float *)(v1 + 0x68);
-        *(float *)(v1 + 0xFC) = arg->f8;
-        f4 = arg->f4;
-        *(float *)(v1 + 0xCC) = f4;
-        *(float *)(v1 + 0xDC) = f - f4;
-        *(u16 *)(v1 + 0x9C) = (u16)arg->uC;
-        {
-            int r = MsCameraSetScrDpt(*(s32 *)(v1 + 0x134), f);
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        }
+void EgoCam_start_depth_ramp_apply(EgoCamDepthRamp *arg)
+{
+    EgoCam *cam = arg->cam;
+
+    if (arg->mode < 2) {
+        cam->rampLeft.w = 1.0f;
+        cam->rampRate.w = arg->rate;
+        cam->rampEnd.w = arg->depth;
+        cam->rampDelta.w = cam->depth - cam->rampEnd.w;
+        cam->depthMode = arg->mode;
+        ego_cam_apply_depth(cam);
     }
 }

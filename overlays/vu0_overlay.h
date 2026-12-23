@@ -28,6 +28,7 @@
  *   OVL_SCALE_XYZ_V1(dst, src, f)          dst.xyz = src.xyz * f, through $v1
  *   OVL_SCALE_XYZ_A3(dst, src, f)          dst.xyz = src.xyz * f, through $a3 and $vf31
  *   OVL_VEC3_SCALE_F(dst, src, f, bits)    as OVL_SCALE_XYZ_F in $vf31
+ *   OVL_VEC3_SCALE_KEEP_F(dst, src, f, bits)  dst.xyz = src.xyz * f, w kept; bits as above
  *   OVL_VEC3_SCALE_INPLACE_F(v, f, bits)   v.xyz *= f; bits as above
  *   OVL_VEC3_SCALE_INPLACE_NR(v, s)        v.xyz *= s in $vf31, .set noreorder
  *   OVL_VEC3_SCALE_L(dst, src, s)          dst.xyz = src.xyz * s; the label behind it keeps the next instruction out of a delay slot
@@ -111,6 +112,11 @@
         "mfc1 %0, %3\n\tlqc2 $vf31, 0(%2)\n\tqmtc2 %0, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\t" \
         "sqc2 $vf31, 0(%1)" \
         : "=&r"(bits) : "r"(dst), "r"(src), "f"(f) : "memory")
+#define OVL_VEC3_SCALE_KEEP_F(dst, src, f, bits) \
+    __asm__ volatile( \
+        "lqc2 $vf31, 0(%2)\n\tlqc2 $vf29, 0(%1)\n\tmfc1 %0, %3\n\tqmtc2 %0, $vf30\n\t" \
+        "vmulx.xyz $vf29, $vf31, $vf30x\n\tsqc2 $vf29, 0(%1)" \
+        : "=&r"(bits) : "r"(dst), "r"(src), "f"(f) : "memory")
 #define OVL_VEC3_SCALE_INPLACE_F(v, f, bits) \
     __asm__ volatile( \
         "lqc2 $vf31, 0(%1)\n\tlqc2 $vf29, 0(%1)\n\tmfc1 %0, %2\n\tqmtc2 %0, $vf30\n\t" \
@@ -170,6 +176,7 @@
 #define OVL_SCALE_XYZ_V1(dst, src, f) vu0m_scale(dst, src, f, 3)
 #define OVL_SCALE_XYZ_A3(dst, src, f) vu0m_scale(dst, src, f, 3)
 #define OVL_VEC3_SCALE_F(dst, src, f, bits) (vu0m_scale(dst, src, f, 3), VU0M_SET_RAW(bits, f))
+#define OVL_VEC3_SCALE_KEEP_F(dst, src, f, bits) (vu0m_scale(dst, src, f, 3), VU0M_SET_RAW(bits, f))
 #define OVL_VEC3_SCALE_INPLACE_F(v, f, bits) (vu0m_scale(v, v, f, 3), VU0M_SET_RAW(bits, f))
 #define OVL_VEC3_SCALE_INPLACE_NR(v, s) vu0m_scale(v, v, VU0M_RAW(s), 3)
 #define OVL_VEC3_SCALE_L(dst, src, s) vu0m_scale(dst, src, VU0M_RAW(s), 3)

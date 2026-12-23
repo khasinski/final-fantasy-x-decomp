@@ -263,14 +263,6 @@ extern int g_OpuMdEtcVnIndexDone;
 extern float g_OpScreenMatrix[];
 extern float g_OpCameraMatrix[];
 
-static inline u64 opuReadTex0(const s16 *words)
-{
-    register u64 value __asm__("$16"); /* DEBT(REG): value in $16 holds the packed texture descriptor reconstructed from its fields. */
-
-    OPU_LOAD_TEX0(value, words);
-    return value;
-}
-
 u16 *opu_md_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -302,8 +294,9 @@ u16 *opu_md_etc(ScriptThread *th, u16 *pc)
         break;
     case 0x4000: {
         s16 *p = (s16 *)((u8 *)pc + (s16)pc[2]);
-        u64 t = opuReadTex0(p);
-        op_md_tex0_reset(md, t);
+
+        OPU_LOAD_TEX0(tex0, p);
+        op_md_tex0_reset(md, tex0);
         pc += 3;
         break;
     }
@@ -327,8 +320,9 @@ u16 *opu_md_etc(ScriptThread *th, u16 *pc)
     }
     case 0x6000: {
         s16 *p = (s16 *)((u8 *)pc + (s16)pc[3]);
-        u64 t = opuReadTex0(p);
-        opus_md_tex0_reset_multi(res, (s16)pc[1], (s16)pc[2], t);
+
+        OPU_LOAD_TEX0(tex0, p);
+        opus_md_tex0_reset_multi(res, (s16)pc[1], (s16)pc[2], tex0);
         pc += 4;
         break;
     }
@@ -770,9 +764,9 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
     }
     case 4: {
         float *base = sub->params[0].xyz;
-        __asm__("" :  : "r"(base)); /* DEBT(ORDER): materialize the vector base before indexing by bone */
+
         p30 = base;
-        f = p30[bone];
+        f = base[bone];
         bone = (u16)(int)f;
         goto case1_body; /* DEBT(GOTO): preserve ee-gcc CFG */
     }

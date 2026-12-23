@@ -44,18 +44,14 @@ void MsCameraInit(void)
         cam->up.vec.y = -1.0f;
         cam->bC94 = -1;
         for (j = 0; j < 2; j++) {
-            /* DEBT(CAST): keep track and area strides separate in the two initialization loops. */
-            MsCameraState *r0 = &g_MsCameras[i];
-            u8 *r = (u8 *)r0 + j * sizeof(MsCameraTrack);
-            r[offsetof(MsCameraState, rec[0].endpoint)] = j;
-            *(float **)(r + offsetof(MsCameraState, rec[0].origin)) = g_MsCameras[i].rec[1 - j].v50;
+            g_MsCameras[i].rec[j].endpoint = j;
+            g_MsCameras[i].rec[j].origin = g_MsCameras[i].rec[1 - j].v50;
         }
         for (k = 0; k < 4; k++) {
             g_MsCameras[i].slotParams[k].screenDepth = 1024.0f;
             for (j = 0; j < 2; j++) {
-                u8 *a = (u8 *)&g_MsCameras[i] + k * sizeof(MsCameraArea) + j * sizeof(MsCameraTrack);
-                *(float *)(a + offsetof(MsCameraState, rec[0].area[0].f60)) = 1.0f;
-                *(float *)(a + offsetof(MsCameraState, rec[0].area[0].v50[3])) = 1.0f;
+                g_MsCameras[i].rec[j].area[k].f60 = 1.0f;
+                g_MsCameras[i].rec[j].area[k].v50[3] = 1.0f;
             }
         }
     }
@@ -1939,76 +1935,74 @@ int MsScreenProcess(int idx)
         return 1;
     }
     p = &ms_screen[idx];
-    if (p->fC0 == 0) {
-        goto none; /* DEBT(GOTO): structured if/loop likely original */
-    }
-    c = p->fC1;
-    MsCameraFindTopSlot(c);
-    ms_screen_now = p;
-    ms_camera_now = &g_MsCameras[c];
-    for (i = 0; i < 2; i++) {
-        cur = p->current[i];
-        oth = p->current[1 - i];
-        v60 = p->offset[i];
-        MMI_COPY_VEC_T0(cur, p->base[i]);
-        v60[0] = (oth[2] - (float)g_MsScreenWidth) * 0.5f;
-        v60[1] = (oth[3] - (float)g_MsScreenHeight) * 0.5f;
-        if (p->fC2[i] != 0) {
-            switch (p->fC2[i]) {
-            case 1:
-                cur[2] = oth[2];
-                cur[3] = oth[3];
-                break;
-            case 2:
-                v60[0] = 0.0f;
-                v60[1] = 0.0f;
-                MMI_COPY_VEC_T0(cur, oth);
-                break;
+    if (p->fC0 != 0) {
+        c = p->fC1;
+        MsCameraFindTopSlot(c);
+        ms_screen_now = p;
+        ms_camera_now = &g_MsCameras[c];
+        for (i = 0; i < 2; i++) {
+            cur = p->current[i];
+            oth = p->current[1 - i];
+            v60 = p->offset[i];
+            MMI_COPY_VEC_T0(cur, p->base[i]);
+            v60[0] = (oth[2] - (float)g_MsScreenWidth) * 0.5f;
+            v60[1] = (oth[3] - (float)g_MsScreenHeight) * 0.5f;
+            if (p->fC2[i] != 0) {
+                switch (p->fC2[i]) {
+                case 1:
+                    cur[2] = oth[2];
+                    cur[3] = oth[3];
+                    break;
+                case 2:
+                    v60[0] = 0.0f;
+                    v60[1] = 0.0f;
+                    MMI_COPY_VEC_T0(cur, oth);
+                    break;
+                }
+            }
+            for (j = 0; j < 4; j++) {
+                MsCameraMoveCalc(0, &p->current[i][j], &p->fade[i][j], p->target[i][j]);
+            }
+            if (p->fC2[i] == 3) {
+                cur[0] += ((float)g_MsScreenWidth - cur[2]) * 0.5f;
+                cur[1] += ((float)g_MsScreenHeight - cur[3]) * 0.5f;
             }
         }
-        for (j = 0; j < 4; j++) {
-            MsCameraMoveCalc(0, &p->current[i][j], &p->fade[i][j], p->target[i][j]);
+        for (j = 0; j < 2; j++) {
+            if (p->shake[j].mode != 0) {
+                float *phase = &p->shakePhase[j];
+                MsCameraShakeProcess(&p->shake[j], &p->shakeOffset[j], *phase);
+                *phase += p->shakeStep[j];
+            }
         }
-        if (p->fC2[i] == 3) {
-            cur[0] += ((float)g_MsScreenWidth - cur[2]) * 0.5f;
-            cur[1] += ((float)g_MsScreenHeight - cur[3]) * 0.5f;
+        for (i = 0; i < 2; i++) {
+            cur = p->current[i];
+            v60 = p->offset[i];
+            for (j = 0; j < 4; j++) {
+                cur[j] = (float)(int)cur[j];
+            }
+            v60[0] = (float)(int)v60[0];
+            v60[1] = (float)(int)v60[1];
         }
-    }
-    for (j = 0; j < 2; j++) {
-        if (p->shake[j].mode != 0) {
-            float *phase = &p->shakePhase[j];
-            MsCameraShakeProcess(&p->shake[j], &p->shakeOffset[j], *phase);
-            *phase += p->shakeStep[j];
+        if (ms_effect_camera_flag != 0) {
+            MsScreenMatrix(g_ScreenMatrix, p);
+            MsCameraMatrix(D_003142A0, &g_MsEffectCameraEye, &g_MsEffectCameraLookAt, &g_MsEffectCameraUp, g_MsEffectCameraRoll);
+        } else if (g_MsCameraMatrixOverride == 0) {
+            MsScreenMatrix(g_ScreenMatrix, p);
+            MsCameraMatrix(D_003142A0, &ms_camera_now->rec[1].v10, &ms_camera_now->rec[0].v10, ms_camera_now, ms_camera_now->fC98);
         }
-    }
-    for (i = 0; i < 2; i++) {
-        cur = p->current[i];
-        v60 = p->offset[i];
-        for (j = 0; j < 4; j++) {
-            cur[j] = (float)(int)cur[j];
+        if (ms_camera_now->wCB0 != 0) {
+            if (ms_screen_now->fD0 != ms_camera_now->wCB4 || ms_screen_now->fD4 != ms_camera_now->wCB8[0] || ms_screen_now->fD8 != ms_camera_now->wCB8[1]) {
+                ms_screen_now->fD0 = ms_camera_now->wCB4;
+                ms_screen_now->fD4 = ms_camera_now->wCB8[0];
+                ms_screen_now->fD8 = ms_camera_now->wCB8[1];
+                EE_PROTO(int (*)(s32, s32), Sg_SetFocus)(0, ms_screen_now->fD4);
+                EE_PROTO(int (*)(s32, s32), Sg_SetFocus)(1, ms_screen_now->fD8);
+                Sg_EnFocus(ms_screen_now->fD0);
+            }
         }
-        v60[0] = (float)(int)v60[0];
-        v60[1] = (float)(int)v60[1];
+        return 0;
     }
-    if (ms_effect_camera_flag != 0) {
-        MsScreenMatrix(g_ScreenMatrix, p);
-        MsCameraMatrix(D_003142A0, &g_MsEffectCameraEye, &g_MsEffectCameraLookAt, &g_MsEffectCameraUp, g_MsEffectCameraRoll);
-    } else if (g_MsCameraMatrixOverride == 0) {
-        MsScreenMatrix(g_ScreenMatrix, p);
-        MsCameraMatrix(D_003142A0, &ms_camera_now->rec[1].v10, &ms_camera_now->rec[0].v10, ms_camera_now, ms_camera_now->fC98);
-    }
-    if (ms_camera_now->wCB0 != 0) {
-        if (ms_screen_now->fD0 != ms_camera_now->wCB4 || ms_screen_now->fD4 != ms_camera_now->wCB8[0] || ms_screen_now->fD8 != ms_camera_now->wCB8[1]) {
-            ms_screen_now->fD0 = ms_camera_now->wCB4;
-            ms_screen_now->fD4 = ms_camera_now->wCB8[0];
-            ms_screen_now->fD8 = ms_camera_now->wCB8[1];
-            EE_PROTO(int (*)(s32, s32), Sg_SetFocus)(0, ms_screen_now->fD4);
-            EE_PROTO(int (*)(s32, s32), Sg_SetFocus)(1, ms_screen_now->fD8);
-            Sg_EnFocus(ms_screen_now->fD0);
-        }
-    }
-    return 0;
-none:
     return -1;
 }
 

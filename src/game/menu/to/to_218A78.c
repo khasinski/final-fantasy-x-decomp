@@ -897,6 +897,7 @@ void TOBtlCtrlTidusLimitWindow(void)
     case 4: {
         int t1;
         int t0;
+        int cursorX;
 
         TOBtlStartLimitTimer();
         t1 = TkGetControlerTrigHist(0, 0, -1);
@@ -905,25 +906,24 @@ void TOBtlCtrlTidusLimitWindow(void)
             g_TOBtlTidusLimitWin.state = 7;
             break;
         }
-        {
-            register TidusLimitWindow *p __asm__("$4") = &g_TOBtlTidusLimitWin; /* DEBT(REG): pass the panel address in a0 */
-            if (t1 & 0x20) {
-                if (p->cursorX >= p->targetLeft && p->cursorX <= p->targetRight) {
-                    g_TOBtlTidusLimitWin.state = 5;
-                    break;
-                }
-                SndPlayClick(3);
-                g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
-                g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
-            } else if (t0 & 0x20) {
-                if (p->cursorX >= p->targetLeft && p->cursorX <= p->targetRight) {
-                    g_TOBtlTidusLimitWin.state = 5;
-                    break;
-                }
-                SndPlayClick(3);
-                g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
-                g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
+        if (t1 & 0x20) {
+            cursorX = g_TOBtlTidusLimitWin.cursorX;
+            if (cursorX >= g_TOBtlTidusLimitWin.targetLeft && cursorX <= g_TOBtlTidusLimitWin.targetRight) {
+                g_TOBtlTidusLimitWin.state = 5;
+                break;
             }
+            SndPlayClick(3);
+            g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
+            g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
+        } else if (t0 & 0x20) {
+            cursorX = g_TOBtlTidusLimitWin.cursorX;
+            if (cursorX >= g_TOBtlTidusLimitWin.targetLeft && cursorX <= g_TOBtlTidusLimitWin.targetRight) {
+                g_TOBtlTidusLimitWin.state = 5;
+                break;
+            }
+            SndPlayClick(3);
+            g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
+            g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
         }
         g_TOBtlTidusLimitWin.cursorX += g_TOBtlTidusLimitWin.cursorSpeed;
         if (g_TOBtlTidusLimitWin.cursorX > g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width) {

@@ -502,7 +502,10 @@ void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr);
 
 void yiRender_updatematrixp(YiRender5C08 *s)
 {
-    float m[16];
+    union {
+        float m[16];
+        V2Blk40 block;
+    } matrix;
 
     yiPkUnpackMatrix(&s->m67F50, s->pkt67BC0, 8);
     yiPkUnpackMatrix(&s->m67F90, s->pkt67C20, 0xC);
@@ -511,11 +514,11 @@ void yiRender_updatematrixp(YiRender5C08 *s)
     yiPkUnpackMatrix(&s->m680D0, s->pkt67E00, 0x18);
     yiPkUnpackMatrix(&s->m68110, s->pkt67E60, 0x1C);
     yiPkUnpackMatrix(&s->m68090, s->pkt67EC0, 0x20);
-    sceVu0UnitMatrix(m);
-    m[0] = s->f68210;
-    m[5] = s->f68214;
-    m[10] = s->f68218;
-    yiPkUnpackMatrix((V2Blk40 *)m, s->pkt67DA0, 0x10); /* DEBT(CAST) */
+    sceVu0UnitMatrix(matrix.m);
+    matrix.m[0] = s->f68210;
+    matrix.m[5] = s->f68214;
+    matrix.m[10] = s->f68218;
+    yiPkUnpackMatrix(&matrix.block, s->pkt67DA0, 0x10);
 }
 
 void yiRender_destroy(YiRenderWork *s) {
@@ -1511,7 +1514,7 @@ void yiPkUnpackMatrixDma(V2Blk40 *src, R2Qw *p, int addr) {
     p->w[3] = addr | 0x6C040000;
     p->w[1] = 0;
     p++;
-    *(V2Blk40 *)p = *src; /* DEBT(CAST) */
+    __builtin_memcpy(p, src, sizeof(*src));
 }
 
 void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr) {
@@ -1520,7 +1523,7 @@ void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr) {
     p->w[3] = addr | 0x6C040000;
     p->w[2] = 0;
     p++;
-    *(V2Blk40 *)p = *src; /* DEBT(CAST) */
+    __builtin_memcpy(p, src, sizeof(*src));
 }
 
 void yiTexSwap_copyClut(YiRenderWork *ctx, YiTexSwapFrame *c) {

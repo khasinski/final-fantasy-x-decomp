@@ -20,7 +20,7 @@ extern Work8A90_09644_1620 *D_01B08A90;
 extern u8 D_01B08948[];
 
 extern EffObj_09644_1620 *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(void *, EffObj_09644_1620 *, int, int, int, int, float);
+extern int particle_mgr_start(void *, EffObj_09644_1620 *, int, int, int, int, float);
 
 #define SHARED_FN copy_q
 #include "shared/copy_q_09474.inc.c"
