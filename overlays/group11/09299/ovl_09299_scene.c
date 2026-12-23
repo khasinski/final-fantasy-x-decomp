@@ -35,7 +35,7 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end(TtRing *r);
 
-int func_01B00F58(int a)
+int event_death_effect_init(int a)
 {
     u8 *base;
     HeapCfg *c;

@@ -3218,3 +3218,29 @@ overlays/group11/09415/ovl_09415_particle2.c	func_01B01638	sahagin_dive_landspla
 overlays/group11/09415/ovl_09415_particle2.c	func_01B016C0	sahagin_dive_landsplash_close	Frees landing splash PObject and logs s1_landsplash_close
 overlays/group11/09415/ovl_09415_open_1700.c	func_01B01700	sahagin_dive_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Tidus and MC_monster1 for 09415
 overlays/group11/09415/ovl_09415_open_1700.c	func_01B018D0	sahagin_dive_effect_close	Logs op_effect_close and returns 1
+overlays/group11/09250/ovl_09250_open_0990.c	func_01B00990	shield_break_spawn_blue_mote	Spawns blue-tinted (0x4B,0x81,0xCF) AnimatedParticle mote around monster bone
+overlays/group11/09250/ovl_09250_open_0990.c	func_01B00C20	shield_break_spawn_white_mote	Spawns untinted AnimatedParticle mote around monster bone
+overlays/group11/09250/ovl_09250_open_0990.c	func_01B00E98	shield_break_particle_init	Logs s2_particle_init, loads OEF2 shapes 4:0/1, and initializes 500-slot mote pool
+overlays/group11/09250/ovl_09250_open_0990.c	func_01B00F60	shield_break_particle_update	Picks random monster bone 1..0x97, emits white and blue motes, updates and draws pool
+overlays/group11/09250/ovl_09250_open_0990.c	func_01B010C8	shield_break_particle_close	Logs s2_particle_close and returns 1
+overlays/group11/09250/ovl_09250_open_0990.c	func_01B010F8	shield_break_hit_init	Logs s1_hit_init and starts impact hit PPP part
+overlays/group11/09250/ovl_09250_more_particle0.c	func_01B011C8	shield_break_hit_update	Steps impact hit PPP slot paired with s1_hit_close
+overlays/group11/09250/ovl_09250_more_particle0.c	func_01B01250	shield_break_hit_close	Logs s1_hit_close and frees impact hit PObject
+overlays/group11/09250/ovl_09250_open_12a0.c	func_01B012A0	shield_break_smoke_init	Logs s1_smoke_init and starts break smoke PPP part
+overlays/group11/09250/ovl_09250_more_particle1.c	func_01B01430	shield_break_smoke_update	Steps break smoke PPP slot paired with s1_smoke_close
+overlays/group11/09250/ovl_09250_more_particle1.c	func_01B014B8	shield_break_smoke_close	Logs s1_smoke_close and frees break smoke PObject
+overlays/group11/09250/ovl_09250_open_1508.c	func_01B01508	shield_break_shield_init	Logs s1_shield_init and starts barrier shield PPP part
+overlays/group11/09250/ovl_09250_more_particle2.c	func_01B015D0	shield_break_shield_update	Steps barrier shield PPP slot paired with s1_shield_close
+overlays/group11/09250/ovl_09250_more_particle2.c	func_01B01658	shield_break_shield_close	Logs s1_shield_close and frees barrier shield PObject
+overlays/group11/09250/ovl_09250_open_16a8.c	func_01B016A8	shield_break_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds MC_monster2 in 09250
+overlays/group11/09250/ovl_09250_open_1868.c	func_01B01920	shield_break_effect_update	Main frame loop stepping 09250 TtRings under Atel flags
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00A20	event_death_pyrefly1_init	Logs s1_genko_init and starts stage-1 pyrefly PPP part in 09299
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00AF0	event_death_pyrefly1_update	Adjusts stage-1 pyrefly position on Atel flag 2 and steps PPP slot
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00BB8	event_death_pyrefly1_close	Logs s1_genko_close and frees stage-1 pyrefly PObject
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00C08	event_death_pyrefly2_init	Logs s2_genko_init and starts stage-2 pyrefly PPP part in 09299
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00CD8	event_death_pyrefly2_update	Steps stage-2 pyrefly PPP slot paired with s2_genko_close
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00D60	event_death_pyrefly2_close	Logs s2_genko_close and frees stage-2 pyrefly PObject
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00DB0	event_death_blur_init	Logs s1_blur_init and starts death blur PPP part in 09299
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00E68	event_death_blur_update	Tracks monster bone 0x20 and steps death blur PPP slot
+overlays/group11/09299/ovl_09299_scene_a.c	func_01B00F08	event_death_blur_close	Logs s1_blur_close and frees death blur PObject
+overlays/group11/09299/ovl_09299_scene.c	func_01B00F58	event_death_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds MC_monster4 in 09299

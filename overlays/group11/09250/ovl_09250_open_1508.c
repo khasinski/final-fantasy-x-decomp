@@ -7,7 +7,7 @@ extern char D_01B02B00[];
 
 extern int func_01B01E48(char *, ...);
 
-int func_01B01508(Slot80 *p)
+int shield_break_shield_init(Slot80 *p)
 {
     func_01B01E48(D_01B02B00, D_01B00850);
     g_PppCurrentHeapMgr = &D_01B00560;

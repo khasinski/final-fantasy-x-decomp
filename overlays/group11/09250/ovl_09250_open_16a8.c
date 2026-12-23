@@ -26,7 +26,7 @@ extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B016A8(void *a0)
+int shield_break_effect_init(void *a0)
 {
     func_01B01E48(D_01B02B30);
     D_01B00540 = &D_01B92010;

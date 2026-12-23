@@ -32,7 +32,7 @@ extern int timed_effect_ring_end(void *);
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B01920(void)
+int shield_break_effect_update(void)
 {
     if (D_01B0053C == 0) {
         return 0;

@@ -38,7 +38,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void func_01B00990(void *a0, void *a1, float *a2)
+void shield_break_spawn_blue_mote(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
@@ -63,7 +63,7 @@ void func_01B00990(void *a0, void *a1, float *a2)
     p->anim.b = 0xCF;
 }
 
-void func_01B00C20(void *a0, void *a1, float *a2)
+void shield_break_spawn_white_mote(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
@@ -84,7 +84,7 @@ void func_01B00C20(void *a0, void *a1, float *a2)
     p->anim.scale = D_01B00520 * 0.899999976f + (D_01B00520 * 0.100000001f) * ((float)(func_002EFD78() & 0x7FFF) / 32767.0f);
 }
 
-int func_01B00E98(void)
+int shield_break_particle_init(void)
 {
     func_01B01E48(D_01B02A60);
     D_01B00794 = op_oef2_a_get(D_01B00558, 4, 1);
@@ -97,7 +97,7 @@ int func_01B00E98(void)
     return 1;
 }
 
-int func_01B00F60(void)
+int shield_break_particle_update(void)
 {
     float pos[4];
     int bone;
@@ -111,10 +111,10 @@ int func_01B00F60(void)
     }
     Ch_ElemGetPos(D_01B00854, bone, 0, (struct Vec4 *)pos);
     if (D_01B00878 < 0x168) {
-        func_01B00C20(&D_01B007E0, D_01B00794, pos);
-        func_01B00C20(&D_01B007E0, D_01B00794, pos);
+        shield_break_spawn_white_mote(&D_01B007E0, D_01B00794, pos);
+        shield_break_spawn_white_mote(&D_01B007E0, D_01B00794, pos);
         if (D_01B00878 % 5 == 0) {
-            func_01B00990(&D_01B007E0, D_01B00790, pos);
+            shield_break_spawn_blue_mote(&D_01B007E0, D_01B00790, pos);
         }
     }
     anim_particle_pool_update(&D_01B007E0);
@@ -127,13 +127,13 @@ int func_01B00F60(void)
     return anim_particle_pool_count_active(&D_01B007E0) != 0;
 }
 
-int func_01B010C8(void)
+int shield_break_particle_close(void)
 {
     func_01B01E48(D_01B02A98, D_01B00850);
     return 1;
 }
 
-int func_01B010F8(Slot80 *p)
+int shield_break_hit_init(Slot80 *p)
 {
     func_01B01E48(D_01B02AB0, D_01B00850);
     g_PppCurrentHeapMgr = &D_01B00560;

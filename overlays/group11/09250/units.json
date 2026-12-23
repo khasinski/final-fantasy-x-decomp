@@ -354,8 +354,8 @@
       "func_01B00E88": "0x01B00E88",
       "func_01B00F38": "0x01B00F38",
       "func_01B01090": "0x01B01090",
-      "func_01B011C8": "0x01B011C8",
-      "func_01B01250": "0x01B01250",
+      "shield_break_hit_update": "0x01B011C8",
+      "shield_break_hit_close": "0x01B01250",
       "func_01B01E48": "0x01B01E48"
     },
     "text_end": "0x01B012A0",
@@ -408,8 +408,8 @@
       "func_01B00E88": "0x01B00E88",
       "func_01B00F38": "0x01B00F38",
       "func_01B01090": "0x01B01090",
-      "func_01B01430": "0x01B01430",
-      "func_01B014B8": "0x01B014B8",
+      "shield_break_smoke_update": "0x01B01430",
+      "shield_break_smoke_close": "0x01B014B8",
       "func_01B01E48": "0x01B01E48"
     },
     "text_end": "0x01B01508",
@@ -462,8 +462,8 @@
       "func_01B00E88": "0x01B00E88",
       "func_01B00F38": "0x01B00F38",
       "func_01B01090": "0x01B01090",
-      "func_01B015D0": "0x01B015D0",
-      "func_01B01658": "0x01B01658",
+      "shield_break_shield_update": "0x01B015D0",
+      "shield_break_shield_close": "0x01B01658",
       "func_01B01E48": "0x01B01E48"
     },
     "text_end": "0x01B016A8",
