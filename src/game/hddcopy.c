@@ -1453,7 +1453,7 @@ void hdd_kabe_disp(void)
     hdd_DrawWallSprite();
 }
 
-/* DEBT(FAKE): reproduce the discarded status reads and four explicit nops per display row. */
+/* DEBT(FAKE): the status loop reads the completion byte and discards it (REG and ORDER markers below). */
 void hdd_VerifyDispThreadMain(void)
 {
     int cnt = g_HddHeadCount;
@@ -1488,16 +1488,8 @@ void hdd_VerifyDispThreadMain(void)
             __asm__(""); /* DEBT(ORDER): keep the message check after the status loop */
         }
         if (*g_HddVerifyMarks != 0) {
-            int n = g_HddVerifyMarkLine;
-            if (n >= 0) {
-                i = n + 1;
-                do {
-                    i--;
-                    MIPS_NOP();
-                    MIPS_NOP();
-                    MIPS_NOP();
-                    MIPS_NOP();
-                } while (i != 0);
+            /* One round for each line of marks. What the original drew there is not in the program. */
+            for (i = 0; i <= g_HddVerifyMarkLine; i++) {
             }
         }
         task_wait(1);

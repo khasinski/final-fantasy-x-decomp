@@ -101,6 +101,20 @@ extern void func_01B089E0(void *);
 extern void func_01B0B620(void *);
 extern void func_01B0B658(void *);
 
+static inline void hide_bystander(Ovl22f8State *st, OvlNode2eb0 *node, u8 *p)
+{
+    int j;
+
+    for (j = 0; j < node->w524; j++) {
+        if (*(int *)((u8 *)node + j * 0xA0 + 0x74) == *p) {
+            return;
+        }
+    }
+    MsSetChrTransparent(*p, 10, 0.0f);
+    st->arr34[st->h74] = *p;
+    st->h74++;
+}
+
 void holy_scene_task(OvlTask_09190_22f8 *task)
 {
     OvlStack sk;
@@ -147,7 +161,7 @@ retry:
         {
             OvlNode2eb0 *node = &D_01B00AE0;
             u8 *p;
-            int i, j;
+            int i;
 
             D_01B01060.f30 = D_01B01060.f34 = D_01B01060.f38 =
                 D_01B01060.f60 = D_01B01060.f64 = D_01B01060.f68 = D_01B01060.f6C = 0.5f;
@@ -159,16 +173,7 @@ retry:
             st->h74 = 0;
             p = MsGetBattleList(16, &sk.count);
             for (i = 0; i < sk.count; i++, p++) {
-                int n = node->w524;
-                for (j = 0; j < n; j++) {
-                    if (*(int *)((u8 *)node + j * 0xA0 + 0x74) == *p) {
-                        goto next_item; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                }
-                MsSetChrTransparent(*p, 10, 0.0f);
-                st->arr34[st->h74] = *p;
-                st->h74++;
-            next_item:;
+                hide_bystander(st, node, p);
             }
             st->state = 20;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

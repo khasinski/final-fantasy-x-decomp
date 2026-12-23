@@ -228,8 +228,8 @@
       "D_01B00048": "0x01B00048",
       "D_01B00920": "0x01B00920",
       "D_01B00960": "0x01B00960",
-      "func_01B0A708": "0x01B0A708",
-      "func_01B11980": "0x01B11980",
+      "EgoChr_get_root_mtx": "0x01B0A708",
+      "EgoTask_free": "0x01B11980",
       "EgoListItm_unlink": "0x01B119A8"
     },
     "text_start": "0x01B07788",
