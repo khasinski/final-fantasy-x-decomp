@@ -255,7 +255,6 @@ int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr 
     return count;
 }
 
-/* DEBT(CAST): the final threshold comparison uses unsigned 32-bit values. */
 s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *target)
 {
     BtlChr *chr;
@@ -300,7 +299,9 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
         }
         if (source->params.overdriveMode == 9)
         {
-            if ((u32) (source->params.expectedDamage * 3) < (u32) target->params.maxHp)
+            u32 maxHp = target->params.maxHp;
+
+            if (source->params.expectedDamage * 3U < maxHp)
             {
                 MsLimitUp(source_id, source, 0x14);
             }

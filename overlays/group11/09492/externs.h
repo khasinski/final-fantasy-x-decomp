@@ -9,6 +9,6 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance_xz(float *, float *);
 extern float angle_unwrap_signed(float, float);
-extern void effect_target_get_pos(int, void *, int);
+extern void effect_target_get_pos(int, float *, int);
 
 #endif /* OVL_09492_EXTERNS_H */

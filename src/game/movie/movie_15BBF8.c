@@ -128,20 +128,20 @@ void TexAnim_SetDmaTag(u64 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
     *p = ((((u64)a << 63) | ((u64)(b & 0xFFFFFFF0) << 32)) | ((u64)d << 28)) | ((((u64)f) | ((u64)e << 26)) | ((u64)c << 31));
 }
 
-/* DEBT(CAST) */
 void TexAnim_SetGifTag(void *arg0, s64 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s32 *tag = arg0;
     s64 v0;
     s32 a3;
     s32 t1;
 
-    (*(s32 *)((u8 *)(arg0) + (0xC))) = (s32)(arg1 >> 0x20);
+    tag[3] = (s32)(arg1 >> 0x20);
     t1 = (arg5 << 0xE) | (arg2 << 0x1C);
     a3 = (arg3 << 0x1A) | (arg4 << 0xF);
     t1 |= a3;
-    (*(s32 *)((u8 *)(arg0) + (4))) = t1;
+    tag[1] = t1;
     v0 = arg1 & 0xFFFFFFFFULL;
-    (*(s32 *)((u8 *)(arg0) + (8))) = (s32)v0;
-    (*(s32 *)((u8 *)(arg0) + (0))) = (arg6 << 0xF) | arg7;
+    tag[2] = (s32)v0;
+    tag[0] = (arg6 << 0xF) | arg7;
 }
 
 void TexAnim_SetQword(int *p, int a, long b) {

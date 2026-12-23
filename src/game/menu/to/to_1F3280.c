@@ -109,10 +109,11 @@ void TOMkpBaseMesFontRight(u8 *a, int b, int c, int d)
     TOCtrlPkt();
 }
 
-void TOMkpBaseMesFontPlain(void *a, int b, int c)
+int TOMkpBaseMesFontPlain(void *a, int b, int c)
 {
     g_TOPktCursor = TOAddPktBaseMesFontPlain(g_TOPktCursor, a, b, c);
     TOCtrlPkt();
+    NO_RESULT;
 }
 
 void TOMkpBaseMesFont(void *a, int b, int c, int d)

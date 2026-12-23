@@ -255,9 +255,10 @@ int separation_draw(void)
     P51Part *p;
     int i;
 
-    if (D_01B00688 == 0 || D_01D01780 < 0) {
-        /* DEBT(ORDER): keep this early return separate from the common exit. */
-        __asm__("");
+    if (D_01B00688 == 0) {
+        return 0;
+    }
+    if (D_01D01780 < 0) {
         return 0;
     }
     g_pppPacketPtr = D_01C00F80;
