@@ -24,9 +24,6 @@ void *TOAddPktMenuIconRGBA(void *list, int x, int y, u8 icon, u8 r, u8 g, u8 b, 
 void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 void *TOAdpButtonIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
-
-
-
 void *TOAdpCursorFlipRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
     g_TOPktCursor = list;
@@ -353,7 +350,6 @@ typedef struct {
 } IconBox13;
 extern IconBox13 g_TOIconSpriteRects;
 
-#undef g_TOPktCursor
 
 void *TOAdpIconSprite(void *list, int x, int y, int idx)
 {
@@ -371,7 +367,6 @@ void *TOAdpIconSprite(void *list, int x, int y, int idx)
     TOGsXYZ2Offset(x + tbl.v[idx][2], y + tbl.v[idx][3]);
     return g_TOPktCursor;
 }
-#undef g_TOPktCursor
 
 
 void *TOAddPktMenuIcon(void *list, int a, int b, u8 c)
@@ -408,9 +403,6 @@ void *TOAdpBtlIcon(void *list, int a, int b, int c)
     return TOAdpBtlIconRGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
-#undef g_TOPktCursor
-extern void *__g_g_TOPktCursor __asm__("g_TOPktCursor.NON_MATCHING");
-#define g_TOPktCursor __g_g_TOPktCursor
 void *TOAdpBtlDamageNumRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
     int u = (a % 5) * 0xC + 0x70;
@@ -436,7 +428,6 @@ void *TOAdpBtlDamageNumRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u
     TOGsXYZ2Offset(b + 0xC, c + 0x10);
     return g_TOPktCursor;
 }
-#undef g_TOPktCursor
 
 
 typedef struct {
@@ -463,15 +454,12 @@ void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
     TOGsXYZ2Offset(b + tbl.v[a][2] - tbl.v[a][0], c + tbl.v[a][3] - tbl.v[a][1]);
     return g_TOPktCursor;
 }
-#undef g_TOPktCursor
 
 void *TOAdpButtonIcon(void *list, int a, int b, int c)
 {
     return TOAdpButtonIconRGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
-extern void *__pktCursorAlias __asm__("g_TOPktCursor");
-#define g_TOPktCursor __pktCursorAlias
 #define RGBA32(r, g, b, a) ((r) | ((g) << 8) | ((b) << 16) | ((a) << 24))
 void *TOAdpButtonIconRGBA(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col, u8 a_col)
 {
@@ -520,7 +508,6 @@ void *TOAdpButtonIconRGBA(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col,
     }
     return g_TOPktCursor;
 }
-#undef g_TOPktCursor
 
 
 void TOMkpIconSpriteTriple(int a, int b)

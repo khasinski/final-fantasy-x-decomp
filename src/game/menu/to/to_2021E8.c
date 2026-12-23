@@ -15,71 +15,54 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win);
 
 void *TOGetFFXToAlbhedTblAdrs(void)
 {
-    return &g_TOFFXToAlbhedTable;
+    return g_TOFFXToAlbhedTable;
 }
 
-typedef struct AlbhedTbl {
-    u8 f0;
-    u8 f1;
-    u8 f2;
-    u8 f3;
-} AlbhedTbl;
 
-extern AlbhedTbl _albhed_g_TOFFXToAlbhedTable[] __asm__("g_TOFFXToAlbhedTable");
 
 s32 TOConvAlbhedWord(u8 *src, u8 *dst)
 {
     s32 ret;
-    int c;
 
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        c = *src;
-        __asm__("" : : : "memory");
-        if ((u8)c >= 0xAF) {
-            dst[0] = c;
+        if (*src >= 0xAF) {
+            dst[0] = *src;
             dst[1] = 0;
             return 0;
-        } else if ((u32)(c - 0x5F) < 0x50) {
-            if ((g_TOAlbhedFlg >> _albhed_g_TOFFXToAlbhedTable[*src - 0x5F].f2) & 1) {
+        } else if (*src >= 0x5F && *src < 0xAF) {
+            if ((g_TOAlbhedFlg >> g_TOFFXToAlbhedTable[*src - 0x5F].f2) & 1) {
                 *dst++ = *src;
                 ret = 2;
             } else {
-                *dst++ = _albhed_g_TOFFXToAlbhedTable[*src - 0x5F].f1;
+                *dst++ = g_TOFFXToAlbhedTable[*src - 0x5F].f1;
                 ret = 1;
             }
             *dst = 0;
-            return ret;
         } else {
-            if ((u8)c < 0x30) {
-                *dst++ = c;
-                c = src[1];
+            if (*src < 0x30) {
+                *dst++ = *src;
+                src++;
             }
-            *dst = c;
+            *dst = *src;
+            dst[1] = 0;
+            ret = (g_TOAlbhedFlg == 0x3FFFFFF) ? 2 : 0;
         }
     } else {
-        c = *src;
-        __asm__("" : : : "memory");
-        if ((c >= 0x50 && c < 0x6A) || (c >= 0x70 && c < 0x8A)) {
-            if ((g_TOAlbhedFlg >> _albhed_g_TOFFXToAlbhedTable[*src - 0x50].f2) & 1) {
+        if ((*src >= 0x50 && *src < 0x6A) || (*src >= 0x70 && *src < 0x8A)) {
+            if ((g_TOAlbhedFlg >> g_TOFFXToAlbhedTable[*src - 0x50].f2) & 1) {
                 *dst++ = *src;
                 ret = 2;
             } else {
-                *dst++ = _albhed_g_TOFFXToAlbhedTable[*src - 0x50].f1;
+                *dst++ = g_TOFFXToAlbhedTable[*src - 0x50].f1;
                 ret = 1;
             }
             *dst = 0;
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
-            *dst = c;
+            *dst = *src;
+            dst[1] = 0;
+            ret = (g_TOAlbhedFlg == 0x3FFFFFF) ? 2 : 0;
         }
     }
-    {
-        u8 *d = dst;
-        __asm__("" : "+r"(d));
-        d[1] = 0;
-    }
-    ret = (g_TOAlbhedFlg == 0x3FFFFFF) ? 2 : 0;
-done:
     return ret;
 }
 
@@ -310,32 +293,20 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
     }
 }
 
-/* DEBT(ORDER): the handlers go through temporaries so all loads come before the stores */
 void TOInitMessageCallBack(TOMsgWindow *m)
 {
-    MessageHandler f0 = g_TOMessageCallbackTable[m->type].fn[0];
-    MessageHandler f1 = g_TOMessageCallbackTable[m->type].fn[1];
-    MessageHandler f2 = g_TOMessageCallbackTable[m->type].fn[2];
-    MessageHandler f3 = g_TOMessageCallbackTable[m->type].fn[3];
-    MessageHandler f4 = g_TOMessageCallbackTable[m->type].fn[4];
-
-    m->fn[0] = f0;
-    m->fn[1] = f1;
-    m->fn[2] = f2;
-    m->fn[3] = f3;
-    m->fn[4] = f4;
+    m->fn[0] = g_TOMessageCallbackTable[m->type].fn[0];
+    m->fn[1] = g_TOMessageCallbackTable[m->type].fn[1];
+    m->fn[2] = g_TOMessageCallbackTable[m->type].fn[2];
+    m->fn[3] = g_TOMessageCallbackTable[m->type].fn[3];
+    m->fn[4] = g_TOMessageCallbackTable[m->type].fn[4];
     if (TOGetMessageWindowMode() == 1) {
         m->draw = _TODrawMovieMessageWaitNamesp;
     } else {
         m->draw = g_TOMessageCallbackTable[m->type].draw;
     }
-    {
-        MessageHandler f5 = g_TOMessageCallbackTable[m->type].initText;
-        MessageHandler f6 = g_TOMessageCallbackTable[m->type].initWindow;
-
-        m->initWindow = f6;
-        m->initText = f5;
-    }
+    m->initText = g_TOMessageCallbackTable[m->type].initText;
+    m->initWindow = g_TOMessageCallbackTable[m->type].initWindow;
 }
 
 int _TONopMessage(TOMsgWindow *window)
