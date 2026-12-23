@@ -1,90 +1,52 @@
 /* PAL 0x01B02500, container 09306 (1,292 B). */
-#include "common.h"
+struct Oef2Hdr;
+#include "ego_init.h"
 #include "ovl_resident.h"
-#include "externs.h"
 
-typedef struct Obj2500 {
-    u8 pad00[0x18];
+typedef struct {
+    EgoTask task;
     u32 state; /* 0x18 */
     u8 pad1C[0x10];
     s32 timer; /* 0x2C */
-} Obj2500;
+} SwallowScene;
 
-typedef struct Arg2500 {
-    void *p00;
-    Obj2500 *p04;
-} Arg2500;
-
-typedef struct Sub0F10 {
-    u8 pad00[0x58];
-    s32 w58; /* 0x58 */
-} Sub0F10;
-
-typedef struct Sub1080 {
-    u8 pad00[0x150];
-    s32 w150; /* 0x150 */
-    s32 w154; /* 0x154 */
-} Sub1080;
-
-typedef struct Sub1310 {
-    u8 pad00[0x20];
-    s32 w20;   /* 0x20 */
-    s32 w24;   /* 0x24 */
-    float f28; /* 0x28 */
-    float f2C; /* 0x2C */
-} Sub1310;
-
-typedef struct Sub12B0 {
-    u8 pad00[0x20];
-    float f20; /* 0x20 */
-    float f24; /* 0x24 */
-    float f28; /* 0x28 */
-    float f2C; /* 0x2C */
-} Sub12B0;
-
-typedef struct Sub1040 {
+typedef struct {
     u8 pad00[0x34];
     u8 b34; /* 0x34 */
-} Sub1040;
+} ChrAng1040;
 
-typedef struct Sub0FB0 {
+typedef struct {
     u8 pad00[0x30];
     s32 w30; /* 0x30 */
     s32 w34; /* 0x34 */
     s32 w38; /* 0x38 */
-} Sub0FB0;
+} Rot0FB0;
 
-typedef struct Sub13A0 {
-    u8 pad00[0x14C];
-    u8 b14C; /* 0x14C */
-} Sub13A0;
-
-typedef struct Sub1740 {
-    u8 pad00[0x38];
-} Sub1740;
-
-extern void *D_01B005A0;
-extern void *D_01B005A0_b;
-extern u8 D_01B006D0[];
-extern u8 D_01B00700[];
-extern u8 D_01B00730[];
-extern u8 D_01B00988_d[];
-extern u8 D_01B00988_e[];
-extern u8 D_01B009A8[];
+extern struct Oef2Hdr *D_01B005A0;
+extern s32 D_01B005A8;
+extern EgoVec D_01B006D0;
+extern EgoVec D_01B00700;
+extern EgoIVec D_01B00730;
+extern EgoStdMat D_01B00760;
+extern EgoNode D_01B00988;
+extern EgoNode D_01B009A8;
 extern void *D_01B00A44;
-extern Sub0F10 D_01B00F10;
-extern Sub0FB0 D_01B00FB0;
-extern Sub1040 D_01B01040;
-extern Sub1080 D_01B01080;
-extern Sub12B0 D_01B012B0;
-extern Sub1310 D_01B01310;
-extern Sub1740 D_01B01740[2];
+extern EgoChr D_01B00F10;
+extern Rot0FB0 D_01B00FB0;
+extern ChrAng1040 D_01B01040;
+extern EgoBoneMat D_01B01080;
+extern u8 D_01B011E0[];
+extern u8 D_01B01270[];
+extern EgoVec D_01B012B0;
+extern EgoVec D_01B01310;
+extern EgoStdMat D_01B013A0;
+extern EgoNdPart D_01B01640;
+extern EgoSe D_01B01740[2];
 extern u8 D_01B017B0[];
-extern u8 D_01B0FDF0[];
-extern void *D_01B0FE1C;
+extern struct HeapMgr D_01B0FDF0;
+extern EgoPartRes *D_01B0FE1C;
 
-struct Chr;
-extern struct Chr *MsGetChrHandle(int arg);
+extern Chr *MsGetChrHandle(int arg);
 extern s32 MsEffectCheckMotion(s32);
 extern void MsEffectEndMotion(s32, s32);
 
@@ -92,349 +54,170 @@ extern void ego_swallow_pull_start(void *);
 extern void func_01B041E0(void *);
 extern void func_01B04250(void *);
 extern void func_01B042C0(void *);
-extern void func_01B048A8(void *);
-extern void func_01B07648(void *);
 extern void EgoBonePos_init(void *);
 extern void func_01B08658(void *);
 extern void EgoChrAng_init(void *);
 extern void func_01B09B40(void *);
-extern void func_01B0AA78(void *);
-extern void func_01B0C330(void *);
-extern void func_01B0D1A8(void *);
-extern void func_01B0D1E0(void *);
-extern void func_01B0DA50(void *);
-extern void EgoListItm_unlink(void *);
 
-typedef struct { void *a; void *b; s32 c; u8 d; } Msg48A8;
-typedef struct { void *a; u8 *b; u8 *c; u8 *d; u8 *e; } MsgC330;
-typedef struct { u8 *a; u8 *b; void *c; s32 d; } Msg7B18;
-typedef struct { void *a; u8 *b; void *c; } Msg9B40;
-typedef struct { void *p00; float f04; void *p08; s32 w0C; } Msg42C0;
-typedef struct { void *a; u8 *b; float c; } Msg4250;
-typedef struct { void *a; float b; } Msg41E0;
-typedef struct { void *a; u8 *b; void *c; void *d; u8 *e; s32 f; } MsgDA50;
-
-typedef union {
-    struct {
-        union {
-            void *w[4];
-            Msg48A8 m48a8;
-            Msg7B18 m7b18;
-            Msg9B40 m9b40;
-            Msg42C0 m42c0;
-        } m0; /* sp+0x00 */
-        union {
-            void *w[6];
-            MsgC330 mc330;
-            float f[4];
-        } m1; /* sp+0x10 */
-    } a;
-    struct {
-        u8 pad00[0x20];
-        union {
-            void *w[6];
-            Msg4250 m4250;
-            Msg41E0 m41e0;
-            MsgDA50 mda50;
-        } m2; /* sp+0x20 */
-    } b;
-    struct {
-        u8 pad00[0x30];
-        void *m3[6]; /* sp+0x30 */
-    } c;
-    struct {
-        u8 pad00[0x50];
-        void *m50; /* sp+0x50 */
-    } d;
-} StackBuf;
-
-/* DEBT(TYPE): pinned $2/$6 carry both pointers and small ints; unpinned locals alter switch branch scheduling and D_01B00F10 reg allocation. */
-typedef union {
-    void *p;
-    s32 i;
-} Reg2500;
-
-void ego_swallow_scene_task(Arg2500 *a0)
+static __inline__ void call_8658(void *obj, EgoNode *parent, EgoVec *vec, EgoBoneMat *mat)
 {
-    register Reg2500 r6 __asm__("$6"); /* DEBT(REG): keeps arg/temp in a2 for func_01B042C0 delay-slot store and D_01B0FE1C load */
-    register void *r5 __asm__("$5"); /* DEBT(REG): keeps D_01B00A44/D_01B0FDF0 temps in a1 across case 10/11 */
-    register Reg2500 r2 __asm__("$2"); /* DEBT(REG): keeps temp/const values in v0 across case 0/11 */
-    StackBuf st;
-    Obj2500 *fp = a0->p04;
+    struct { void *obj; EgoNode *parent; EgoVec *vec; EgoBoneMat *mat; } m;
+    m.obj = obj;
+    m.parent = parent;
+    m.vec = vec;
+    m.mat = mat;
+    func_01B08658(&m);
+}
 
-    switch (fp->state) {
-    case 0:
-    {
-        Sub0F10 *f10 = &D_01B00F10;
-        Sub1080 *s1080 = &D_01B01080;
-        Sub1040 *s1040 = &D_01B01040;
-        Sub0FB0 *s0fb0 = &D_01B00FB0;
-        u8 *s1270 = D_01B01270;
-        Sub1310 *s1310 = &D_01B01310;
+static __inline__ void call_bone_pos_init(void *obj, EgoNode *parent, Chr *chr, int bone)
+{
+    struct { void *obj; EgoNode *parent; Chr *chr; int bone; } m;
+    m.obj = obj;
+    m.parent = parent;
+    m.chr = chr;
+    m.bone = bone;
+    EgoBonePos_init(&m);
+}
 
-        {
-            s32 w08 = D_01B005A8;
-            st.a.m0.m48a8.c = w08;
-            st.a.m0.m48a8.a = f10;
-            st.a.m0.m48a8.b = D_01B00988;
-            st.a.m0.m48a8.d = 0;
-            func_01B048A8(&st.a.m0.m48a8);
-        }
-        {
-            MsgC330 *s7 = &st.a.m1.mc330;
-            s7->b = D_01B00988;
-            s7->c = D_01B006D0;
-            s7->d = D_01B00730;
-            s7->e = D_01B00700;
-            s7->a = s1080;
-            func_01B0C330(s7);
-        }
+static __inline__ void call_chr_ang_init(ChrAng1040 *obj, EgoNode *parent)
+{
+    struct { ChrAng1040 *obj; EgoNode *parent; } m;
+    m.obj = obj;
+    m.parent = parent;
+    EgoChrAng_init(&m);
+}
 
-        s1080->w154 = 0xC;
-        s1080->w150 = f10->w58;
-        st.a.m0.w[0] = s1310;
-        st.a.m0.w[1] = D_01B00988;
-        func_01B07648(st.a.m0.w);
+static __inline__ void call_9b40(Rot0FB0 *obj, EgoNode *parent, ChrAng1040 *ang)
+{
+    struct { Rot0FB0 *obj; EgoNode *parent; ChrAng1040 *ang; } m;
+    m.obj = obj;
+    m.parent = parent;
+    m.ang = ang;
+    func_01B09B40(&m);
+}
 
-        s1310->f28 = 15.0f;
-        s1310->f2C = 1.0f;
-        s1310->w20 = 0;
-        s1310->w24 = 0;
-        st.a.m0.w[0] = s1270;
-        st.a.m0.w[1] = D_01B00988;
-        st.a.m0.w[2] = s1310;
-        st.a.m0.w[3] = s1080;
-        func_01B08658(st.a.m0.w);
+static __inline__ void call_4250(EgoChr *chr, EgoFloat4 *vec, float speed)
+{
+    struct { EgoChr *chr; EgoFloat4 *vec; float speed; } m;
+    m.chr = chr;
+    m.vec = vec;
+    m.speed = speed;
+    func_01B04250(&m);
+}
 
-        {
-            r2.p = MsGetChrHandle(D_01B005A8);
-            st.a.m0.m7b18.c = r2.p;
-            st.a.m0.m7b18.a = D_01B011E0;
-            r2.i = 0xC;
-            st.a.m0.m7b18.d = r2.i;
-            st.a.m0.m7b18.b = D_01B00988;
-            EgoBonePos_init(&st.a.m0.m7b18);
-        }
+static __inline__ void call_41e0(EgoChr *chr, float speed)
+{
+    struct { EgoChr *chr; float speed; } m;
+    m.chr = chr;
+    m.speed = speed;
+    func_01B041E0(&m);
+}
 
-        st.a.m0.w[0] = s1040;
-        st.a.m0.w[1] = D_01B00988;
-        EgoChrAng_init(st.a.m0.w);
+void ego_swallow_scene_task(EgoTaskCall *task)
+{
+    SwallowScene *work = task->context;
 
-        s1040->b34 = (u8)D_01B005A8;
-        st.a.m0.m9b40.b = D_01B00988;
-        st.a.m0.m9b40.c = s1040;
-        st.a.m0.m9b40.a = s0fb0;
-        func_01B09B40(&st.a.m0.m9b40);
+    switch (work->state) {
+    case 0: {
+        EgoBoneMat *p1080 = &D_01B01080;
+        ChrAng1040 *p1040 = &D_01B01040;
+        u8 *p11e0 = D_01B011E0;
+        Rot0FB0 *p0fb0 = &D_01B00FB0;
+        u8 *p1270 = D_01B01270;
+        EgoVec *p1310 = &D_01B01310;
 
-        s0fb0->w30 = 0x1555;
-        s0fb0->w34 = 0;
-        s0fb0->w38 = 0;
+        ego_chr_init(&D_01B00F10, &D_01B00988, D_01B005A8, 0);
+        ego_bone_mat_init(p1080, &D_01B00988, &D_01B006D0, &D_01B00730, &D_01B00700);
+        p1080->bone = 0xC;
+        p1080->chr = D_01B00F10.chr;
+        ego_vec_init(p1310, &D_01B00988);
+        p1310->v.x = 0.0f;
+        p1310->v.y = 0.0f;
+        p1310->v.z = 15.0f;
+        p1310->v.w = 1.0f;
+        call_8658(p1270, &D_01B00988, p1310, p1080);
+        call_bone_pos_init(p11e0, &D_01B00988, MsGetChrHandle(D_01B005A8), 0xC);
+        call_chr_ang_init(p1040, &D_01B00988);
+        p1040->b34 = (u8)D_01B005A8;
+        call_9b40(p0fb0, &D_01B00988, p1040);
+        p0fb0->w30 = 0x1555;
+        p0fb0->w34 = 0;
+        p0fb0->w38 = 0;
         ego_swallow_pull_start(D_01B017B0);
-        fp->state = 10;
+        work->state = 10;
     }
-    /* fallthrough */
+        /* fallthrough */
 
-    case 10:
-    {
-        register float *vp __asm__("$23") = st.a.m1.f; /* DEBT(REG): keeps sp+16 vector base in s7 across case 10 */
+    case 10: {
+        struct { EgoChr *chr; float out; void *pos; s32 w0C; } m0;
+        EgoFloat4 v;
         float z;
         MsEffectSetMotion(D_01B005A8, 0xB2);
-        {
-            void *f10;
-            void *a0m;
-            r5 = D_01B00A44;
-            f10 = &D_01B00F10;
-            r6.i = -0x71C;
-
-            st.a.m0.m42c0.p00 = f10;
-            a0m = st.a.m0.w;
-            st.a.m0.m42c0.p08 = r5;
-            st.a.m0.m42c0.w0C = r6.i;
-            func_01B042C0(a0m);
-        }
-        {
-            float f04;
-            void *p00;
-            register float f02 __asm__("$f2"); /* DEBT(REG): keeps 0.02f constant in $f2 before delay-slot swc1 */
-            Msg4250 *mp;
-            void *a0m;
-            z = 0.0f;
-            mp = &st.b.m2.m4250;
-            __asm__("" :  : "r"(mp)); /* DEBT(ORDER): keeps mtc1 zero,$f0 ordered before addiu v0,sp,32 */
-            f04 = st.a.m0.m42c0.f04;
-            a0m = mp;
-            p00 = st.a.m0.m42c0.p00;
-            f02 = 0.02f;
-            __asm__("" : "+f"(f02), "+r"(a0m) :  : "memory"); /* DEBT(ORDER): keeps 0.02f load and a0=mp before st.a.m1.f stores */
-            st.a.m1.f[0] = z;
-            __asm__(""); /* DEBT(ORDER): orders swc1 $f0,16(sp) before swc1 $f1,20(sp) */
-            st.a.m1.f[1] = f04;
-
-            st.a.m1.f[3] = z;
-            st.a.m1.f[2] = z;
-            st.b.m2.m4250.a = p00;
-            mp->b = (u8 *)vp;
-            __asm__("" :  : "f"(z), "r"(p00)); /* DEBT(ORDER): keeps mp->c store in func_01B04250 delay slot */
-            mp->c = f02;
-            func_01B04250(a0m);
-        }
-        fp->timer = 0;
-        fp->state++;
+        m0.chr = &D_01B00F10;
+        m0.pos = D_01B00A44;
+        m0.w0C = -0x71C;
+        func_01B042C0(&m0);
+        z = 0.0f;
+        v.w = z;
+        v.z = z;
+        v.x = z;
+        v.y = m0.out;
+        call_4250(m0.chr, &v, 0.02f);
+        work->timer = 0;
+        work->state++;
     }
-    /* fallthrough */
+        /* fallthrough */
 
     case 11:
-        if (fp->timer >= 0x19) {
-            Sub12B0 *s12b0 = &D_01B012B0;
-            u8 *h4;
-            register u8 *h5 __asm__("$21"); /* DEBT(REG): keeps 0x01B00000 hi base for D_01B01640 in s5 */
-            Sub13A0 *s13a0;
-            u8 *s11e0;
-            register Sub0FB0 *s0fb0 __asm__("$19"); /* DEBT(REG): keeps &D_01B00FB0 in s3 (prevents s3/s4 swap with s13a0) */
-            u8 *s1640;
-            void **s1;
-            u8 *hv0;
-            void *v0;
+        if (work->timer >= 0x19) {
+            EgoVec *p12b0 = &D_01B012B0;
+            EgoStdMat *p13a0 = &D_01B013A0;
+            EgoNdPart *p1640 = &D_01B01640;
+            u8 *p11e0 = D_01B011E0;
+            Rot0FB0 *p0fb0 = &D_01B00FB0;
 
-            hv0 = (u8 *)0x01B00000;
-            s1 = st.b.m2.w;
-            st.b.m2.w[0] = s12b0;
-            __asm__ volatile("" : "+r"(hv0) : "r"(s1)); /* DEBT(ORDER): keeps s1=sp+32 and st.b.m2.w[0] ordered around lui v0,0x1b0 */
-            v0 = hv0 + 0x0988;
-            h4 = (u8 *)0x01B00000;
-            h5 = (u8 *)0x01B00000;
-            __asm__("" : "+r"(h4), "+r"(h5) : "r"(v0)); /* DEBT(ORDER): keeps addiu v0,2440 before D_01B013A0/D_01B01640 hi/lo split */
-            s13a0 = (Sub13A0 *)(h4 + 0x13A0);
-            s11e0 = D_01B011E0;
-            s0fb0 = &D_01B00FB0;
-            s1640 = h5 + 0x1640;
-            __asm__(""); /* DEBT(ORDER): keeps address setup before s1[1]=v0 and func_01B07648 */
-            s1[1] = v0;
-            func_01B07648(s1);
-
-            {
-                u8 *hd760;
-                void *d760;
-                register float f0 __asm__("$f0"); /* DEBT(REG): keeps 1.0f in $f0 across s12b0->f28/f20/f24 stores */
-                void **q;
-                float f1;
-                void **a0m;
-                hd760 = (u8 *)0x01B00000;
-                st.c.m3[0] = s13a0;
-                f0 = 1.0f;
-                q = st.c.m3;
-                __asm__ volatile("" : "+r"(hd760) : "r"(s12b0), "r"(q)); /* DEBT(ORDER): keeps 1.0f load before addiu v1,sp,48 and D_01B00760 lo */
-                d760 = hd760 + 0x0760;
-                f1 = 0.15f;
-                q[2] = d760;
-                a0m = q;
-                __asm__("" : "+r"(a0m), "+f"(f0) : "f"(f1), "m"(q[2])); /* DEBT(ORDER): keeps f1/q[2]/a0m setup before s12b0->f28 store */
-                s12b0->f28 = f0;
-                __asm__(""); /* DEBT(ORDER): orders swc1 $f0,40(s0) before D_01B00988 load and f2C store */
-                {
-                    u8 *d988 = D_01B00988;
-                    s12b0->f2C = f1;
-                    __asm__(""); /* DEBT(ORDER): orders swc1 $f1,44(s0) before st.c.m3[3..5] stores */
-                    st.c.m3[3] = s11e0;
-                    st.c.m3[4] = s0fb0;
-                    st.c.m3[5] = s12b0;
-                    s12b0->f20 = f0;
-                    __asm__(""); /* DEBT(ORDER): orders swc1 $f0,32(s0) before swc1 $f0,36(s0) */
-                    s12b0->f24 = f0;
-                    q[1] = d988;
-                    func_01B0AA78(a0m);
-                }
-            }
-
-            {
-                void *d9a8;
-                st.b.m2.w[0] = s1640;
-                r6.p = D_01B0FE1C;
-                d9a8 = D_01B009A8;
-                r2.i = 1;
-                s13a0->b14C = (u8)r2.i;
-                r5 = D_01B0FDF0;
-                s1[1] = d9a8;
-                st.b.m2.w[3] = r6.p;
-                s1[4] = r5;
-                st.b.m2.w[2] = s13a0;
-                st.b.m2.w[5] = 0;
-                func_01B0DA50(s1);
-            }
-
-            {
-                Sub1740 *p0;
-                u8 *d6d0;
-                r2.p = D_01B005A0;
-                p0 = &D_01B01740[0];
-                __asm__(""); /* DEBT(ORDER): orders D_01B005A0/p0 loads before st.b.m2.w[0] store */
-                st.b.m2.w[0] = &p0[0];
-                __asm__(""); /* DEBT(ORDER): orders st.b.m2.w[0] before D_01B006D0 load */
-                d6d0 = D_01B006D0;
-                st.b.m2.w[4] = r2.p;
-                __asm__(""); /* DEBT(ORDER): orders st.b.m2.w[4] before D_01B00988_d load */
-                s1[1] = D_01B00988_d;
-                st.b.m2.w[2] = s13a0;
-                s1[3] = d6d0;
-                st.b.m2.w[5] = 0;
-                func_01B0D1E0(s1);
-
-                st.b.m2.w[0] = &p0[0];
-                st.b.m2.w[1] = 0;
-                func_01B0D1A8(s1);
-
-                {
-                    register void *rb2 __asm__("$4"); /* DEBT(REG): keeps D_01B00988_e in a0 before move a0,s1 */
-                    r2.p = D_01B005A0_b;
-                    rb2 = D_01B00988_e;
-                    s1[1] = rb2;
-                    st.b.m2.w[2] = s13a0;
-                    s1[3] = d6d0;
-                    st.b.m2.w[4] = r2.p;
-                    s1[5] = (void *)1;
-                    st.b.m2.w[0] = &p0[1];
-                    func_01B0D1E0(s1);
-                }
-
-                st.b.m2.w[0] = &p0[1];
-                st.b.m2.w[1] = 0;
-                func_01B0D1A8(s1);
-            }
-
-            fp->timer = 0;
-            fp->state++;
+            ego_vec_init(p12b0, &D_01B00988);
+            p12b0->v.x = 1.0f;
+            p12b0->v.y = 1.0f;
+            p12b0->v.z = 1.0f;
+            p12b0->v.w = 0.15f;
+            ego_std_mat_init(p13a0, &D_01B00988, &D_01B00760, (EgoVec *)p11e0, (EgoIVec *)p0fb0, p12b0);
+            p13a0->order = 1;
+            ego_part_init(p1640, &D_01B009A8, p13a0, D_01B0FE1C, &D_01B0FDF0, 0);
+            ego_se_init(&D_01B01740[0], &D_01B00988, p13a0, &D_01B006D0, D_01B005A0, 0);
+            ego_se_start(&D_01B01740[0], 0);
+            ego_se_init(&D_01B01740[1], &D_01B00988, p13a0, &D_01B006D0, D_01B005A0, 1);
+            ego_se_start(&D_01B01740[1], 0);
+            work->timer = 0;
+            work->state++;
         }
         break;
 
     case 12:
-        if (fp->timer >= 5) {
-            fp->timer = 0;
-            fp->state = 60;
+        if (work->timer >= 5) {
+            work->timer = 0;
+            work->state = 60;
         }
         break;
 
     case 60:
-        if (fp->timer >= 0x87) {
-            Msg41E0 *m = &st.b.m2.m41e0;
-            st.b.m2.m41e0.a = &D_01B00F10;
-            m->b = 0.01f;
-            func_01B041E0(m);
-            fp->state++;
+        if (work->timer >= 0x87) {
+            call_41e0(&D_01B00F10, 0.01f);
+            work->state++;
         }
         break;
 
     case 61:
         if (MsEffectCheckMotion(D_01B005A8) != 0) {
             MsEffectEndMotion(D_01B005A8, 0);
-            fp->state = 10000;
+            work->state = 10000;
         }
         break;
 
     case 10000:
-        st.d.m50 = a0->p00;
-        EgoListItm_unlink(&st.d.m50);
+        ego_task_unlink(task->task);
         break;
     }
 
-    fp->timer++;
+    work->timer++;
 }
