@@ -6,9 +6,9 @@
 extern void func_01B0A8C8(void *);
 extern s32 Ch_EffectGetEffectLevel(void *);
 extern void Ch_EffectSetEffectLevel(void *, s32);
-extern void func_01B089A0(void *, void *);
-extern void func_01B087E0(void *, void *);
-extern void func_01B08250(void *, void *);
+extern void ego_death_boss_motion_start(void *, void *);
+extern void ego_death_burst_spawner_start(void *, void *);
+extern void ego_death_cluster_start(void *, void *);
 extern void EgoFlash_init(void *);
 extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B100E0(void *);
@@ -38,7 +38,7 @@ typedef struct {
     s32 c;
 } Args3F_09689;
 
-void func_01B08A20(Ctx8A20 *a0) {
+void ego_death_scene_task(Ctx8A20 *a0) {
     float mat[16];
     float vec[4];
     union {
@@ -99,9 +99,9 @@ retry:
 
             *(s32 *)(s + 0x59E0) = 1;
             Ch_EffectSetEffectLevel(*(void **)(s + 0x59C8), Ch_EffectGetEffectLevel(*(void **)(s + 0x59C8)) & ~0x30);
-            func_01B089A0(s + 0x600, s2);
-            func_01B087E0(s + 0x20, s2);
-            func_01B08250(s + 0x630, s3);
+            ego_death_boss_motion_start(s + 0x600, s2);
+            ego_death_burst_spawner_start(s + 0x20, s2);
+            ego_death_cluster_start(s + 0x630, s3);
 
             arg.p.a = s4;
             p->b = D_01B00A18;

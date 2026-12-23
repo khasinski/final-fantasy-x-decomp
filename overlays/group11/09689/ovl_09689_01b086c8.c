@@ -22,9 +22,9 @@ typedef struct {
     OvlSub2D0_09689_01b086c8 sub[2];
 } OvlMid;
 
-extern void func_01B08560(void *, void *, float);
+extern void ego_death_burst_start(void *, void *, float);
 
-void func_01B086C8(OvlCtx_09689_01b086c8 *a0) {
+void ego_death_burst_spawner_task(OvlCtx_09689_01b086c8 *a0) {
     u8 pad[0x60];
     void *tmp60;
     void *tmp64;
@@ -39,7 +39,7 @@ void func_01B086C8(OvlCtx_09689_01b086c8 *a0) {
         if (s->timer2C <= 0) {
             int idx = s->cnt30 % 2;
             if (s->sub[idx].state18 == 20000) {
-                func_01B08560(&s->sub[idx], s, 1.0f);
+                ego_death_burst_start(&s->sub[idx], s, 1.0f);
                 s->timer2C = 55;
                 s->cnt30++;
             }

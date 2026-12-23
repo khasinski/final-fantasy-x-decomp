@@ -37,9 +37,9 @@ typedef struct {
 
 extern u8 D_01B009E0;
 
-extern void func_01B07788(void *);
+extern void ego_death_sprite_batch_task(void *);
 
-void func_01B07C60(OvlEmitter *a0, void *a1) {
+void ego_death_sprite_batch_start(OvlEmitter *a0, void *a1) {
     struct {
         void *p00;
         void *p04;
@@ -48,7 +48,7 @@ void func_01B07C60(OvlEmitter *a0, void *a1) {
     u8 *pE54 = a0->bufE54;
 
     arg.p00 = pE54;
-    arg.p04 = func_01B07788;
+    arg.p04 = ego_death_sprite_batch_task;
     arg.p08 = a0;
     EgoTask_init(&arg);
 
@@ -62,7 +62,7 @@ void func_01B07C60(OvlEmitter *a0, void *a1) {
     a0->stateE6C = 0;
 }
 
-void func_01B07CF0(Ovl09432Ctx *a0) {
+void ego_death_subpart_task(Ovl09432Ctx *a0) {
     struct {
         void *p00;
         int p04;

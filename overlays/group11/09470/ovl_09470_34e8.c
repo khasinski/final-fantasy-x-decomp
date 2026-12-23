@@ -78,7 +78,7 @@ extern void func_1B06470(Call2 *);
 extern void func_1B0AF80(Call6_09470 *);
 extern void func_1B04AA8(Call4 *);
 extern void func_1B048E0(Call8 *);
-extern void func_1B04A90(Call1 *);
+extern void EgoChrOvr_enable(Call1 *);
 
 extern u8 D_01B00880;
 extern u8 D_01B00610;
@@ -229,7 +229,7 @@ void ovl_09470_3628(Obj34E8 *s0, void *s2, void *s7, void *fp)
     func_1B048E0(&u.c8);
 
     c1.p00 = s3;
-    func_1B04A90(&c1);
+    EgoChrOvr_enable(&c1);
 
     s0->w18 = 0;
 }

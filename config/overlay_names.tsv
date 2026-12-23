@@ -4701,3 +4701,26 @@ overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1178	float_death_cam_track1_st
 overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_11b0	float_death_cam_track2_start	Starts 4-point camera spline track 2 over 30 frames.
 overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_11e8	float_death_cam_snap_behind	Snaps camera eye to rear vantage point and raises target reference Y.
 overlays/group11/09347/ovl_09347_0f38.c	ovl_09347_1248	float_death_cam_ref_rise_start	Starts decelerating upward camera reference pan over 120 frames.
+overlays/group11/09689/ovl_09689_7788.c	func_01B07788	ego_death_sprite_batch_task	Updates and draws up to 96 falling Ego death sprites around attached node.
+overlays/group11/09689/ovl_09689_01b07c60.c	func_01B07C60	ego_death_sprite_batch_start	Initializes and links falling sprite batch task onto Ego task list.
+overlays/group11/09689/ovl_09689_01b07c60.c	func_01B07CF0	ego_death_subpart_task	Jitters boss subpart, fades attachment alpha over 64f, and triggers sprite fade.
+overlays/group11/09689/ovl_09689_7ec8.c	func_01B07EC8	ego_death_subpart_start	Attaches boss subpart node to parent matrix and starts its sprite batch.
+overlays/group11/09689/ovl_09689_01b08050.c	func_01B08050	ego_death_cluster_task	Jitters subpart cluster, accelerates Y and rotation after 180f, and fades out.
+overlays/group11/09689/ovl_09689_8250.c	func_01B08250	ego_death_cluster_start	Computes average of 4 target positions and spawns 4 subpart death tasks.
+overlays/group11/09689/ovl_09689_8488.c	func_01B08488	ego_death_burst_wait_task	Waits for Ego burst particle completion bit and unlinks burst nodes.
+overlays/group11/09689/ovl_09689_8560.c	func_01B08560	ego_death_burst_start	Spawns single Ego burst particle at target position and links wait task.
+overlays/group11/09689/ovl_09689_01b086c8.c	func_01B086C8	ego_death_burst_spawner_task	Alternately spawns Ego death bursts across slots 0 and 1 every 55 frames.
+overlays/group11/09689/ovl_09689_87e0.c	func_01B087E0	ego_death_burst_spawner_start	Initializes and links alternating Ego death burst spawner task.
+overlays/group11/09689/ovl_09689_01b088d8.c	func_01B088D8	ego_death_boss_motion_task	Waits for initial boss death motion 0x4A to finish then plays 0x4B.
+overlays/group11/09689/ovl_09689_01b088d8.c	func_01B089A0	ego_death_boss_motion_start	Starts boss death motion 0x4A and links motion transition task.
+overlays/group11/09689/ovl_09689_8a20.c	func_01B08A20	ego_death_scene_task	Main Ego 5-actor boss death state machine driving motions, bursts, cluster, and white fade.
+overlays/group11/09341/ovl_09341_1b78.c	ovl_09341_1b78	ego_chr_ovr_death_scene_task	Main Ego death state machine driving EgoChrOvr overlay, flash, and death motions.
+overlays/group11/09341/ovl_09341_2270.c	func_01B02270	ego_chr_ovr_death_init	Initializes Ego targets, task tag, OEF2, PPP environment, and starts group death effect.
+overlays/group11/09341/ovl_09341_2580.c	ovl_09341_2580	EgoChrMat2_init	Constructor for EgoChrMat2 class node.
+overlays/group11/09341/ovl_09341_2878.c	ovl_09341_2878	EgoChrOvr_set_fade_range	Sets EgoChrOvr fade range parameters and enables fade bit 4.
+overlays/group11/09341/ovl_09341_28b0.c	ovl_09341_28b0	EgoChrOvr_build_mdc	Builds target character MDC mesh for EgoChrOvr (same method as 09622).
+overlays/group11/09341/ovl_09341_28b0.c	ovl_09341_2960	EgoChrOvr_set_tex_mode	Sets EgoChrOvr texture mode and tex/clut handles.
+overlays/group11/09341/ovl_09341_29b8.c	ovl_09341_29b8	EgoChrOvr_set_blend_params	Sets EgoChrOvr blend alpha/mode parameters.
+overlays/group11/09341/ovl_09341_29b8.c	ovl_09341_29e8	EgoChrOvr_start_alpha_fade	Starts EgoChrOvr alpha fade transition.
+overlays/group11/09341/ovl_09341_29b8.c	ovl_09341_2a28	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1.
+overlays/group11/09341/ovl_09341_2a40.c	ovl_09341_2a40	EgoChrOvr_init	Constructor for EgoChrOvr class node (same method as 09622).

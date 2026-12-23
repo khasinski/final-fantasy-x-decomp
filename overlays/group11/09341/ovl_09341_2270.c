@@ -29,7 +29,7 @@ extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern void ego_group_effect_start(void *);
 
-int func_01B02270(void) {
+int ego_chr_ovr_death_init(void) {
     Call41F0 c0;
     CallCE18 c1;
     u8 *p;

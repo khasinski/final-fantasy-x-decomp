@@ -11,7 +11,7 @@ typedef struct {
     u8 *unk04;
 } Arg8488;
 
-void func_01B08488(Arg8488 *a0) {
+void ego_death_burst_wait_task(Arg8488 *a0) {
     u8 *s3 = a0->unk04;
     void *p0, *p1, *p2, *p3, *p4, *p5, *p6, *p7;
 

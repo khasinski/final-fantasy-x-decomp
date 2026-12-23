@@ -27,7 +27,7 @@ typedef struct {
 } OvlSubB;
 
 
-void func_01B08050(Ovl09432Ctx *a0) {
+void ego_death_cluster_task(Ovl09432Ctx *a0) {
     struct {
         void *p00;
         int p04;

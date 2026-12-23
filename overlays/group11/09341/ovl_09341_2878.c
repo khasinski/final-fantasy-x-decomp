@@ -18,7 +18,7 @@ typedef struct {
     float f10;
 } Arg20;
 
-void ovl_09341_2878(Arg20 *a)
+void EgoChrOvr_set_fade_range(Arg20 *a)
 {
     Ovl09341Obj *v1 = a->obj;
 

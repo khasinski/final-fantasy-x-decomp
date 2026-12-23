@@ -36,7 +36,7 @@ typedef struct {
     u32 *p08;
 } Arg2960;
 
-void ovl_09341_28b0(Arg28B0 *s0)
+void EgoChrOvr_build_mdc(Arg28B0 *s0)
 {
     register OvlObj_09341_28b0 *v1 __asm__("$3") = s0->obj; /* DEBT(REG): pin to match ee-gcc register allocation */
     register void *a0 __asm__("$4") = s0->w04; /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -57,7 +57,7 @@ void ovl_09341_28b0(Arg28B0 *s0)
     }
 }
 
-void ovl_09341_2960(Arg2960 *a)
+void EgoChrOvr_set_tex_mode(Arg2960 *a)
 {
     OvlObj_09341_28b0 *a1 = a->obj;
 

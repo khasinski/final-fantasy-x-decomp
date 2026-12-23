@@ -36,7 +36,7 @@ typedef struct {
     Ovl09341Obj_29b8 *obj;
 } Arg2A28;
 
-void ovl_09341_29b8(Arg29B8 *a)
+void EgoChrOvr_set_blend_params(Arg29B8 *a)
 {
     Sub29B8 *a1 = a->sub;
     Ovl09341Obj_29b8 *a2 = a->obj;
@@ -47,7 +47,7 @@ void ovl_09341_29b8(Arg29B8 *a)
     a2->bBC = a1->b08;
 }
 
-void ovl_09341_29e8(Arg29E8_09341 *a)
+void EgoChrOvr_start_alpha_fade(Arg29E8_09341 *a)
 {
     Ovl09341Obj_29b8 *v1 = a->obj;
     float d = (float)a->w04;
@@ -67,7 +67,7 @@ void ovl_09341_29e8(Arg29E8_09341 *a)
     v1->fA8 = f0;
 }
 
-void ovl_09341_2a28(Arg2A28 *a)
+void EgoChrOvr_enable(Arg2A28 *a)
 {
     a->obj->hB4 |= 1;
 }
