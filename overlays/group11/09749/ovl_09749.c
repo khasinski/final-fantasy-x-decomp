@@ -38,7 +38,6 @@ extern OefParticleSlot D_01B01BD0;
 extern OefParticleSlot D_01B01C50;
 extern OefParticleSlot D_01B01CD0[16];
 extern OefParticleSlot D_01B024D0[12];
-extern void *D_01B019B0[5];
 extern HeapMgr D_01B02AD0;
 extern u8 D_01B02B00[];
 extern u8 D_01C02B00[];
@@ -342,14 +341,12 @@ void obliteration_get_muzzle_pos(float *out, float len)
 int obliteration_update(void)
 {
     int n;
-    unsigned sw;
     float *t;
     P49Ent *e;
     float v[4];
     float ry;
     float sz;
     P49Ent *e2;
-    static void *keep[5] = { &&L_c0, &&L_c1, &&L_c2, &&L_c3, &&L_c4 };
 
     if (D_01B00540 == 0) {
         if (func_0029B830_i(D_01B01BB0) != 0) {
@@ -382,36 +379,33 @@ int obliteration_update(void)
     }
     e = &D_01D02B30;
     for (n = 0; n < 1; n++, e++) {
-        sw = e->state - 0xC0;
-        if (sw >= 5) {
-            continue;
-        }
-        goto *D_01B019B0[sw]; /* DEBT(GOTO): computed goto jump table; switch likely original */
-    L_c0:
-        if (e->cnt == e->dur) {
-            penance_actor_set_motion(e, 0xC1);
-        }
-        continue;
-    L_c1:
-        if (e->cnt == 0x58) {
-            particle_slot_start_transform(&D_01B01BD0, 2, 0.0f, 0.0f, 0.0f, 0.0f,
-                (float)(-e->a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
-            penance_actor_set_motion(e, 0xC2);
-        }
-        continue;
-    L_c2:
-        if (e->cnt == e->dur) {
-            penance_actor_set_motion(e, 0xC3);
-        }
-        continue;
-    L_c3:
-        if (e->cnt == 0x2C) {
-            penance_actor_set_motion(e, 0xC4);
-        }
-        continue;
-    L_c4:
-        if (e->cnt == e->dur) {
-            MsEffectEndMotion(e->chr, 0);
+        switch (e->state) {
+        case 0xC0:
+            if (e->cnt == e->dur) {
+                penance_actor_set_motion(e, 0xC1);
+            }
+            break;
+        case 0xC1:
+            if (e->cnt == 0x58) {
+                particle_slot_start_transform(&D_01B01BD0, 2, 0.0f, 0.0f, 0.0f, 0.0f,
+                    (float)(-e->a14 - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
+                penance_actor_set_motion(e, 0xC2);
+            }
+            break;
+        case 0xC2:
+            if (e->cnt == e->dur) {
+                penance_actor_set_motion(e, 0xC3);
+            }
+            break;
+        case 0xC3:
+            if (e->cnt == 0x2C) {
+                penance_actor_set_motion(e, 0xC4);
+            }
+            break;
+        case 0xC4:
+            if (e->cnt == e->dur) {
+                MsEffectEndMotion(e->chr, 0);
+            }
         }
     }
     n = D_01D02B00 - 15;
@@ -480,8 +474,10 @@ int obliteration_draw(void)
     int k;
     int alive;
 
-    if (D_01B00548 == 0 || D_01D02B00 < 0) {
-        __asm__(""); /* DEBT(ORDER): prevent early-return block merge */
+    if (D_01B00548 == 0) {
+        return 0;
+    }
+    if (D_01D02B00 < 0) {
         return 0;
     }
     g_pppPacketPtr = D_01C02B00;
@@ -520,10 +516,10 @@ int obliteration_draw(void)
         MsEffectTerminate(D_01B01BB0);
     }
     obliteration_fb_fade_quad_step(D_01B01BC4, 0, 1, 100, 20, 96);
-    if (g_pppUpdatePaused == 0) {
-        D_01D02B00++;
+    if (g_pppUpdatePaused != 0) {
         return 0;
     }
+    D_01D02B00++;
     return 0;
 }
 

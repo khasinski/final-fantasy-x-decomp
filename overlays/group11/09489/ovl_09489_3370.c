@@ -169,6 +169,21 @@ static __inline__ void start_color(ColorTransition *transition, float step, int 
 #undef SHARED_S2
 #undef SHARED_S3
 
+static __inline__ void hide_bystander(TargetGroup_09489_3370 *targets, Controller_09489_3370 *scene, u8 *list)
+{
+    Target_09489_3370 *entries = targets->targets;
+    int j;
+
+    for (j = 0; j < targets->count; j++) {
+        if (entries[j].actor == *list) {
+            return;
+        }
+    }
+    MsSetChrTransparent(*list, 0.0f, 15);
+    scene->hidden[scene->hiddenCount] = *list;
+    scene->hiddenCount++;
+}
+
 void ultima_fury_scene_task(Update_09489_3370 *u)
 {
     Controller_09489_3370 *s = u->controller;
@@ -202,19 +217,11 @@ again:
         {
             int listCount;
             u8 *list;
-            Target_09489_3370 *entries;
             int k;
             s->hiddenCount = 0;
             list = MsGetBattleList(16, &listCount);
-            entries = targets->targets;
             for (k = 0; k < listCount; k++, list++) {
-                for (j = 0; j < targets->count; j++)
-                    if (entries[j].actor == *list)
-                        goto nextActor; /* DEBT(GOTO): preserve ee-gcc CFG */
-                MsSetChrTransparent(*list, 0.0f, 15);
-                s->hidden[s->hiddenCount] = *list;
-                s->hiddenCount++;
-            nextActor:;
+                hide_bystander(targets, s, list);
             }
         }
         s->frame = 0;

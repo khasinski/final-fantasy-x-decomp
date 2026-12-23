@@ -27,6 +27,16 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
+static inline float wrap_angle(float angle)
+{
+    if (angle > 3.1415927410125732f) {
+        angle -= 6.2831854820251465f;
+    } else if (angle < -3.1415927410125732f) {
+        angle += 6.2831854820251465f;
+    }
+    return angle;
+}
+
 void stone_breath_emit_cloud_step(void)
 {
     ShapeAnimation *data;
@@ -35,10 +45,8 @@ void stone_breath_emit_cloud_step(void)
     s32 cnt;
     float t;
     float spread;
-    /* DEBT(REG): Preserve the X angle in f22 across the random samples. */
-    register float rx __asm__("$f22");
+    float rx;
     float ry;
-    float ang;
     s32 d54;
     s32 i;
 
@@ -59,20 +67,10 @@ void stone_breath_emit_cloud_step(void)
     effect_target_get_bone_pos(-1, 11, 0, vec40.v);
     rx = 0.0f;
     ry = effect_target_get_yaw(-1);
-    rx = (op_random(0.15707963705062866f) + op_random_p(0.15707963705062866f)) + rx;
+    rx += op_random(0.15707963705062866f) + op_random_p(0.15707963705062866f);
     ry += op_random(spread);
-    if (rx > 3.1415927410125732f) {
-        rx -= 6.2831854820251465f;
-    } else if (rx < -3.1415927410125732f) {
-        rx += 6.2831854820251465f;
-    }
-    ang = ry + 3.1415927410125732f;
-    if (ang > 3.1415927410125732f) {
-        ang -= 6.2831854820251465f;
-    } else if (ang < -3.1415927410125732f) {
-        ang += 6.2831854820251465f;
-    }
-    ry = ang;
+    rx = wrap_angle(rx);
+    ry = wrap_angle(ry + 3.1415927410125732f);
 
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixX(mat, mat, rx);

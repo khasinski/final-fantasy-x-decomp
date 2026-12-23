@@ -6,6 +6,7 @@
     ],
     "text_start": "0x01B00618",
     "text_end": "0x01B019A8",
+    "rodata_start": "0x01B019B0",
     "functions": 20,
     "discovered_code_bytes": 5008,
     "syms": {
@@ -14,7 +15,6 @@
       "D_01B00544": "0x01B00544",
       "D_01B00548": "0x01B00548",
       "D_01B00550": "0x01B00550",
-      "D_01B019B0": "0x01B019B0",
       "D_01B01A00": "0x01B01A00",
       "D_01B01AB0": "0x01B01AB0",
       "D_01B01BB0": "0x01B01BB0",
