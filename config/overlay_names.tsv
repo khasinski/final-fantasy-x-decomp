@@ -1735,3 +1735,33 @@ overlays/group11/09401/ovl_09401.c	func_01B009E0	needles_hit_anime_task_large	Pl
 overlays/group11/09401/ovl_09401.c	func_01B00B90	needles_dmg_delay_15f	Waits 15 frames before starting target hit-motion loop
 overlays/group11/09401/ovl_09401.c	func_01B00BC8	needles_dmg_hit_motion_loop10	Triggers MsDamageSetMotion(chr, 5, 1) 9 times every 20 frames, then applies rcefSetDamage(chr, 0) and finishes
 overlays/group11/09401/ovl_09401.c	func_01B00C50	needles_caster_aura_par_task	Attaches caster opt 0 aura particle at z=-5.0f and scale 0.02f, kicks particle 0, and waits for particle end
+overlays/group11/09231/ovl_09231.c	func_01B004B8	rcef_seq_stream2_wait_cue_idle	Starts stream (2, 0) via rcefPlayStream and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09231/ovl_09231.c	func_01B00500	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09231/ovl_09231.c	func_01B00548	rifle_seq_aim_motion_delay	Sets caster Rifle aim motion 186 and waits 20 frames before firing
+overlays/group11/09231/ovl_09231.c	func_01B00590	rifle_seq_fire_and_wait_motion	Spawns Rifle muzzle flash and target impact tasks and waits for aim motion 186 to finish
+overlays/group11/09231/ovl_09231.c	func_01B00620	rifle_seq_recoil_motion_wait	Sets caster Rifle recoil motion 188 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09231/ovl_09231.c	func_01B00690	rcef_seq_reset_caster_wait_only	Calls rcefResetCasterMotion() and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09231/ovl_09231.c	func_01B00708	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09231/ovl_09231.c	func_01B00718	rifle_muzzle_flash_par_task	Plays SE 0/2, attaches muzzle flash particle 1 to caster bone 18 at (0,2.5,-6) rotated 180 deg, scale 0.15f
+overlays/group11/09231/ovl_09231.c	func_01B007F0	rifle_target_hit_par_task	Plays SE 1, attaches hit particle 0 to targets[0] opt 6 at scale 0.2f, applies rcefSetDamage(target, 0), and waits for particle end
+overlays/group11/09422/ovl_09422.c	func_01B00530	rcef_seq_wait_cue_idle	RCEF initial sequence calling rcefTaskWaitCueIdleSeq before ready step
+overlays/group11/09422/ovl_09422.c	func_01B00568	rcef_seq_ready_wait_motion	Calls rcefEffectReady(1) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09422/ovl_09422.c	func_01B005B0	break_seq_spawn_petrify_par1	Spawns Break particle 0 on target and waits 15 frames
+overlays/group11/09422/ovl_09422.c	func_01B00600	break_seq_spawn_petrify_par2	Spawns Break particle 1 on target and waits 5 frames
+overlays/group11/09422/ovl_09422.c	func_01B00650	rcef_seq_ms_damage_wait_only	Applies MsSetDamage(eff_id, targets[0], 0) and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09422/ovl_09422.c	func_01B006A8	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09422/ovl_09422.c	func_01B006D8	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09422/ovl_09422.c	func_01B006E8	rcef_par_target_opt0_scale005_se0	Attaches particle 0 to targets[0] opt 0 at scale 0.05f, plays SE 0, kicks particle 0, and waits for particle end
+overlays/group11/09422/ovl_09422.c	func_01B00778	rcef_par_target_opt0_par1_scale01	Attaches particle 1 to targets[0] opt 0 at scale 0.1f, kicks particle 1, and waits for particle end
+overlays/group11/09565/ovl_09565.c	func_01B00558	rcef_seq_wait_cue_idle	RCEF initial sequence calling rcefTaskWaitCueIdleSeq before ready step
+overlays/group11/09565/ovl_09565.c	func_01B00590	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09565/ovl_09565.c	func_01B005D8	bingo_seq_start_caster_motion	Spawns caster motion 186->187 task and waits 70 frames
+overlays/group11/09565/ovl_09565.c	func_01B00628	bingo_seq_spawn_bone35_par	Spawns caster bone 35 particle 1 task and waits 5 frames
+overlays/group11/09565/ovl_09565.c	func_01B00678	bingo_seq_play_se0_delay	Plays SE 0 and waits 54 frames before spawning final celebration particle
+overlays/group11/09565/ovl_09565.c	func_01B006B8	bingo_seq_spawn_opt0_par_wait	Spawns caster opt 0 particle 0 task and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09565/ovl_09565.c	func_01B00708	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09565/ovl_09565.c	func_01B00738	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09565/ovl_09565.c	func_01B00748	bingo_caster_bone35_par_task	Attaches particle 1 to caster bone 35 at y=-2.0f, mode 0x10, scale 0.13f, and waits for particle end
+overlays/group11/09565/ovl_09565.c	func_01B007F8	bingo_caster_opt0_par_task	Attaches particle 0 to caster opt 0 rotated 180 deg, mode 0x10, scale 0.13f, and waits for particle end
+overlays/group11/09565/ovl_09565.c	func_01B008A8	bingo_caster_motion_186_wait	Sets caster motion 186 and waits via rcefTaskWaitMotionSeq before transitioning to motion 187
+overlays/group11/09565/ovl_09565.c	func_01B00918	bingo_caster_motion_187_finish	Sets caster motion 187 and marks task done
