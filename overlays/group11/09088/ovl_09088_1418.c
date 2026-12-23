@@ -1,20 +1,20 @@
 #include "scene.h"
 #include "ovl_resident.h"
 
-extern TargetDamage D_01B006D4[];
+extern TargetDamage g_target_damage[];
 
 s32 effect_targets_shuffle_hit_order(s8 *out)
 {
     s32 cnt[8];
     s8 pool[0x100];
-    s32 total = D_01B00620.totalHits;
-    s32 n_targets = D_01B00620.count;
+    s32 total = g_targets.totalHits;
+    s32 n_targets = g_targets.count;
     s32 j;
     s32 i;
 
     if (n_targets >= 2) {
         for (i = 0; i < n_targets; i++) {
-            TargetDamage *src = &D_01B006D4[i];
+            TargetDamage *src = &g_target_damage[i];
             cnt[i] = src->hits;
         }
 

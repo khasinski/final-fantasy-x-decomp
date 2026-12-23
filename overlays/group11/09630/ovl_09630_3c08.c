@@ -1,20 +1,20 @@
 #include "three_pass_mesh_state.h"
 #include "vu0.h"
 
-extern P8PppMgr D_01B0BF48;
-extern MeshEffect09630 *D_01B0C0B0;
+extern P8PppMgr g_particle_mgr;
+extern MeshEffect09630 *g_scene_work;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 
 void dark_shiva_summon_descent_start(void) {
-    MeshEffect09630 *s0 = D_01B0C0B0;
+    MeshEffect09630 *s0 = g_scene_work;
     P8PObj *s1 = &s0->objects[2];
     float *s3;
     P8Vec *s2;
 
-    particle_mgr_start(&D_01B0BF48, s1, 2, 0, 0, 0, 0.2f);
+    particle_mgr_start(&g_particle_mgr, s1, 2, 0, 0, 0, 0.2f);
     MMI_COPY_VEC_A3(s1->trans.f, s0->restorePosition.f);
     *(s1->rot.f + 1) = s0->heading;
     *(s1->trans.f + 1) -= 120.0f;

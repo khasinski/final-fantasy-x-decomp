@@ -1,23 +1,23 @@
 #include "particle_runtime.h"
 #include "ovl_resident.h"
 
-extern float D_01B007AC;
-extern HeapCfg *D_01B00800;
-extern HeapMgr D_01B00808;
-extern void *D_01B00A4C;
+extern float g_curse_part_scale;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern void *g_target_chr;
 
 
 int doom_target_curse_part1_init(Slot80 *a0)
 {
-    HeapCfg *cfg = D_01B00800;
+    HeapCfg *cfg = g_particle_cfg;
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
     float f;
 
-    SelectParticleHeap(&D_01B00808);
+    SelectParticleHeap(&g_particle_heap_mgr);
     _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
-    Ch_OptposGet(D_01B00A4C, 0x10, &a0->pose.position.x);
+    Ch_OptposGet(g_target_chr, 0x10, &a0->pose.position.x);
     a0->pose.angles[0] = 0;
-    f = D_01B007AC;
+    f = g_curse_part_scale;
     a0->pose.angles[3] = 1;
     a0->pose.angles[1] = 0;
     a0->pose.angles[2] = 0;

@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern EgoPairModes D_01B004E0[];
+extern EgoPairModes g_side_particle_ids[];
 
 extern void MsEffectEndMotion(s32, s32);
 
@@ -20,20 +20,20 @@ loop:
         if (MsEffectCheckMotion(w->common.actor->id) != 0) {
             MsEffectSetMotion(w->common.actor->id, 179);
 
-            ego_vec_init(&w->common.origin, &D_01B00978);
+            ego_vec_init(&w->common.origin, &g_scene_root);
             ego_chr_get_pos(w->common.actor, &w->common.origin.v);
             w->common.origin.v.x -= (w->common.side * 2.0f + -1.0f) * 12.0f;
             w->common.origin.v.y += 25.0f;
             w->common.origin.v.z -= 4.0f;
             w->common.origin.v.w = 1.0f;
-            ego_vec_init(&w->common.scale, &D_01B00978);
+            ego_vec_init(&w->common.scale, &g_scene_root);
             w->common.scale.v.x = 1.0f;
             w->common.scale.v.y = 1.0f;
             w->common.scale.v.z = 1.0f;
             w->common.scale.v.w = 0.13f;
-            ego_std_mat_init(&w->first, &D_01B00978, &D_01B00750, &w->common.origin, &D_01B00720, &w->common.scale);
-            ego_part_init(&w->firstEffect, &D_01B00998, &w->first, D_01B18A6C, &D_01B18A40,
-                          D_01B004E0[w->common.side].first);
+            ego_std_mat_init(&w->first, &g_scene_root, &g_root_mat, &w->common.origin, &g_root_rot, &w->common.scale);
+            ego_part_init(&w->firstEffect, &g_effect_root, &w->first, g_particle_cfg, &g_particle_heap_mgr,
+                          g_side_particle_ids[w->common.side].first);
 
             w->common.timer = 40;
             w->common.state++;
@@ -46,15 +46,15 @@ loop:
         }
         break;
     case 10:
-        ego_vec_init(&w->common.secondScale, &D_01B00978);
+        ego_vec_init(&w->common.secondScale, &g_scene_root);
         w->common.secondScale.v.x = 1.0f;
         w->common.secondScale.v.y = 1.0f;
         w->common.secondScale.v.z = 1.0f;
         w->common.secondScale.v.w = 0.6f;
-        ego_std_mat_init(&w->second, &D_01B00978, &D_01B00750, w->common.secondOrigin, &D_01B00720,
+        ego_std_mat_init(&w->second, &g_scene_root, &g_root_mat, w->common.secondOrigin, &g_root_rot,
                          &w->common.secondScale);
-        ego_part_init(&w->secondEffect, &D_01B00998, &w->second, D_01B18A6C, &D_01B18A40,
-                      D_01B004E0[w->common.side].second);
+        ego_part_init(&w->secondEffect, &g_effect_root, &w->second, g_particle_cfg, &g_particle_heap_mgr,
+                      g_side_particle_ids[w->common.side].second);
 
         w->common.timer = 110;
         w->common.state++;

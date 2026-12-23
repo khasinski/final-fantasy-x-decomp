@@ -20,9 +20,9 @@ typedef struct {
     u32 cooldown, finished;
 } State_09433;
 
-extern void *D_01B00048;
-extern float D_01B00810[16];
-extern float D_01B00850[16];
+extern void *g_ego_packet_ptr;
+extern float g_ego_camera_mtx[16];
+extern float g_ego_screen_mtx[16];
 extern float eff_sin_t[4096];
 
 extern void EgoRing_reserve(EgoReservation *arg);
@@ -34,7 +34,7 @@ typedef struct {
     int joint;
     P5Vec *out;
 } JointPosition;
-extern void func_01B05AB8(JointPosition *);
+extern void EgoChr_get_bone_pos_thunk(JointPosition *);
 extern void ego_mtx_mul(float dst[][4], float left[][4], float right[][4]);
 
 static inline void place(float *pos, float m[4][4], float *offset, P5Vec *origin)
@@ -107,7 +107,7 @@ static inline void rotation_zyx(float m[4][4], u32 *angles)
  * inlined, the call takes its matrix addresses straight from sp as in retail. */
 static inline int to_screen(float out[4][4], float m[4][4])
 {
-    sceVu0MulMatrix(out, D_01B00850, m);
+    sceVu0MulMatrix(out, g_ego_screen_mtx, m);
     return 0;
 }
 
@@ -164,7 +164,7 @@ void EgoAncBld_visit(EgoIter *arg)
                 q->character = st->attached;
                 q->joint = 50;
                 q->out = &origin;
-                func_01B05AB8(q);
+                EgoChr_get_bone_pos_thunk(q);
             }
             sizeFactor = 0.6f;
             sceVu0UnitMatrix(mat);
@@ -230,7 +230,7 @@ draw:
         spr.secondMatrix = mtx;
         spr.matrix = mtx;
         spr.packedParams = 0;
-        spr.packet = D_01B00048;
+        spr.packet = g_ego_packet_ptr;
         st->live = 0;
 
         for (k = 0; k < 2; k++) {
@@ -240,7 +240,7 @@ draw:
                     float scale;
                     u32 rot;
 
-                    sceVu0ApplyMatrix(mat[3], D_01B00810, p->pos);
+                    sceVu0ApplyMatrix(mat[3], g_ego_camera_mtx, p->pos);
                     rot = p->rot;
                     scale = p->baseScale * p->growth;
                     mat[2][2] = scale;
@@ -265,6 +265,6 @@ draw:
             }
         }
 
-        D_01B00048 = spr.packet;
+        g_ego_packet_ptr = spr.packet;
     }
 }

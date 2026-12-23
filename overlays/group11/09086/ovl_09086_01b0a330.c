@@ -61,7 +61,7 @@ typedef struct Ovl09086Ctx_09086 {
     u8 pad[10];
 } Ovl09086Ctx_09086;
 
-extern void (*D_01B059B0[])(float (*)[4], float *);
+extern void (*g_ego_rot_mtx_funcs[])(float (*)[4], float *);
 
 void sceVu0SubVector(float dst[4], float a[4], float b[4]);
 void sceVu0MulVector(float dst[4], float a[4], float b[4]);
@@ -110,7 +110,7 @@ static inline void update_base(Ovl09086Ctx_09086 *ctx)
             call_update(&sub60, node->parent, ctx->tick);
         }
 
-        D_01B059B0[node->unk14C](node->mtx60, node->unk148->vec20.f);
+        g_ego_rot_mtx_funcs[node->unk14C](node->mtx60, node->unk148->vec20.f);
         sceVu0ScaleVector(tmp20, node->unk144->vec20.f, node->unk144->vec20.f[3]);
         sceVu0ScaleVector(node->mtx20[0], node->mtx60[0], tmp20[0]);
         sceVu0ScaleVector(node->mtx20[1], node->mtx60[1], tmp20[1]);
@@ -130,7 +130,7 @@ static inline void update_base(Ovl09086Ctx_09086 *ctx)
             sceVu0MulMatrix(node->mtxE0, parent->mtxE0, node->mtx60);
             sceVu0MulMatrix(node->mtxA0, parent->mtxA0, node->mtx20);
             sceVu0ApplyMatrix(node->mtxA0[3], parent->mtxE0, node->mtx20[3]);
-            OVL_VEC3_ADD_SPLIT_IN3(node->mtxA0[3], node->mtxA0[3], parent->mtxA0[3]); /* DEBT(ORDER) */
+            OVL_VEC3_ADD(node->mtxA0[3], node->mtxA0[3], parent->mtxA0[3]);
         }
     }
 }

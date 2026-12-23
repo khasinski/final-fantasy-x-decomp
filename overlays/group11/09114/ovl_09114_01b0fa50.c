@@ -2,7 +2,7 @@
 #include "p6_short_visit.h"
 #include "p6_attach.h"
 
-extern EgoClass g_vtbl_fa50; /* EgoRing */
+extern EgoClass g_ego_ring_class; /* EgoRing */
 
 void EgoTbl_visit_children(EgoShortVisit *visit)
 {
@@ -21,5 +21,5 @@ void EgoTbl_detach(EgoNode **node)
 
 void EgoRing_init(EgoRingInit *arg)
 {
-    EgoAttachRing(arg, &g_vtbl_fa50);
+    EgoAttachRing(arg, &g_ego_ring_class);
 }

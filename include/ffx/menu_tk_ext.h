@@ -50,14 +50,14 @@ SaveEquipment *TkFindLegendWeapon(int id);
 int TkCdReadSync(int v);
 void TkCdReadNB(int group, int file, void *dest);
 void TOMenuAtelStart(void);
-void TkMenuRefreshSubCmdHelp(void);
+int TkMenuRefreshSubCmdHelp(void); /* no return value */
 int TOMenuGetFirstReadEndFlag(void);
 int TkMenuGetSummonListMax(void);
 void TkMenuSetPrevSummon(void);
 void TkMenuSetNextSummon(void);
 void Menu_CursorEase(int a, s32 *b, s32 *c, s32 *d, s32 *e);
 
-void TkMn2CalcStatusBGRatio(void);
+int TkMn2CalcStatusBGRatio(void); /* no return value */
 int TMn2SetStatusBGDiff(int v); /* returns no value */
 void TkMenuCloseStatusPageWindow(int a);
 Task *TkMenuOpenStatusPageWindow(int a0, int idx, int a2, int a3);
@@ -86,7 +86,7 @@ int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1)
 void TOMkpShapeXY(int a, int b, int c);
 int BtlEnd_GetApLeft(int a);
 void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
-void TOMkpValueFontMClutRight(int a, int b, int c, int d);
+int TOMkpValueFontMClutRight(int a, int b, int c, int d); /* no return value */
 int BtlEnd_GetSP(int a);
 void TOMkpFont3d80StringColour(char *a, int b, int c, int d);
 

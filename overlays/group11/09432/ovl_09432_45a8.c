@@ -1,295 +1,119 @@
-#include "common.h"
-
+#include "ego_spark.h"
 #include "ovl_resident.h"
-#include "externs.h"
-typedef struct {
-    u8 pad00[0x18];
-    u32 state18;
-    u8 pad1C[0x2B4];
-} Sub45A8;
 
-typedef struct {
-    u8 pad00[0x18];
-    u32 state18;
-    int timer1C;
-    int cnt20;
-    void *p24;
-    u8 pad28[0x08];
-    u8 sub30[0x20];
-    float f50;
-    float f54;
-    float f58;
-    float f5C;
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-    u8 pad70[0x20];
-    u8 sub90[0x2C];
-    u32 wBC;
-    u8 padC0[0x10];
-    Sub45A8 sub[12];
-} Obj45A8;
+extern struct Oef2Hdr *g_effect_oef2;
 
-typedef struct {
-    void *p00;
-    Obj45A8 *p04;
-} Ctx45A8;
-
-extern void *D_01B00780;
-extern u8 D_01B008B0[];
-
-extern void ego_spark_spawn(void *, void *, float);
-extern void EgoFlash_start_fade(void *);
-extern void func_01B06A90(void *);
-extern void func_01B0CE10(void *);
-extern void func_01B0CE48(void *);
-
-void ego_spark_shower_task(Ctx45A8 *a0)
+void ego_spark_shower_task(EgoTaskCall *call)
 {
-    register float t __asm__("$f2"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register float r_f3_1 __asm__("$f3"); /* DEBT(REG): pin to match ee-gcc allocation */
-    float v00[4];
-    float v10[4];
-    union {
-        struct {
-            void *p00;
-            void *p04;
-            void *p08;
-            void *p0C;
-        } s20;
-        struct {
-            void *p00;
-            int w04;
-            void *p08;
-        } m6a90;
-        struct {
-            void *p00;
-            float f04;
-            int w08;
-        } m5b08;
-        struct {
-            u8 pad[0x10];
-            void *p00;
-            void *p04;
-            void *p08;
-            void *p0C;
-            void *p10;
-            void *p14;
-        } s30;
-    } u20;
-    void *arg50;
-    void *arg54;
-    Obj45A8 *s = a0->p04;
-    register int id __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
+    EgoFloat4 center;
+    EgoFloat4 position;
+    EgoSparkShower *shower = call->context;
 
-    switch (s->state18) {
+    switch (shower->state) {
     case 0:
-        {
-            void **q = (void **)&u20;
-            void *p24 = s->p24;
-            Sub45A8 *p0;
-            Sub45A8 *p1;
-            Sub45A8 *p2;
-            Sub45A8 *p3;
-            u8 *sub30;
-            u8 *sub90;
-            id = 0x70;
-            u20.s20.p08 = v00;
-            u20.s20.p00 = p24;
-            ((s32 *)q)[1] = id;
-            func_01B06A90(q);
+        ego_chr_get_bone_pos(shower->chr, 0x70, &center);
+        position.w = 1.0f;
 
-            p0 = &s->sub[0];
-            p1 = &s->sub[1];
-            p2 = &s->sub[2];
-            p3 = &s->sub[3];
-            sub30 = s->sub30;
-            sub90 = s->sub90;
-            v10[3] = 1.0f;
+        position.x = center.x + (frnd() - 0.99f) * 50.0f;
+        position.y = center.y + (frnd() - 0.99f) * 50.0f;
+        position.z = center.z + (-60.0f) + frnd() * 40.0f;
+        ego_spark_spawn(&shower->sparks[0], &position, frnd());
 
-            v10[0] = v00[0] + (frnd() - 0.99f) * 50.0f;
-            v10[1] = v00[1] + (frnd() - 0.99f) * 50.0f;
-            {
-                float z = v00[2] + (-60.0f) + frnd() * 40.0f;
-                float *vp10 = v10;
-                v10[2] = z;
-                ego_spark_spawn(p0, vp10, frnd());
+        position.x = center.x + (frnd() - 0.99f) * 50.0f;
+        position.y = center.y - (frnd() - 0.99f) * 50.0f;
+        position.z = center.z + (-60.0f) + frnd() * 40.0f;
+        ego_spark_spawn(&shower->sparks[1], &position, frnd());
 
-                v10[0] = v00[0] + (frnd() - 0.99f) * 50.0f;
-                v10[1] = v00[1] - (frnd() - 0.99f) * 50.0f;
-                v10[2] = v00[2] + (-60.0f) + frnd() * 40.0f;
-                ego_spark_spawn(p1, vp10, frnd());
+        position.x = center.x - (frnd() - 0.99f) * 50.0f;
+        position.y = center.y - (frnd() - 0.99f) * 50.0f;
+        position.z = center.z + (-60.0f) + frnd() * 40.0f;
+        ego_spark_spawn(&shower->sparks[2], &position, frnd());
 
-                v10[0] = v00[0] - (frnd() - 0.99f) * 50.0f;
-                v10[1] = v00[1] - (frnd() - 0.99f) * 50.0f;
-                v10[2] = v00[2] + (-60.0f) + frnd() * 40.0f;
-                ego_spark_spawn(p2, vp10, frnd());
+        position.x = center.x - (frnd() - 0.99f) * 50.0f;
+        position.y = center.y + (frnd() - 0.99f) * 50.0f;
+        position.z = center.z + (-60.0f) + frnd() * 40.0f;
+        ego_spark_spawn(&shower->sparks[3], &position, frnd());
 
-                v10[0] = v00[0] - (frnd() - 0.99f) * 50.0f;
-                v10[1] = v00[1] + (frnd() - 0.99f) * 50.0f;
-                v10[2] = v00[2] + (-60.0f) + frnd() * 40.0f;
-                ego_spark_spawn(p3, vp10, frnd());
-            }
+        ego_flash_init(&shower->flash, &g_effect_root);
+        shower->flash.current.r = shower->flash.current.g = shower->flash.current.b = 128.0f;
+        shower->flash.current.a = 128.0f;
+        shower->flash.target.r = shower->flash.target.g = shower->flash.target.b = 0.0f;
+        shower->flash.target.a = 128.0f;
+        ego_flash_start_fade(&shower->flash, 0.1f, 1);
 
-            u20.s20.p00 = sub30;
-            q[1] = D_01B00B88;
-            EgoFlash_init(q);
+        ego_se_init(&shower->se, &g_scene_root, &g_root_mat, &g_root_pos, g_effect_oef2, 0);
+        shower->se.flags |= 6;
+        ego_se_start(&shower->se, 0);
 
-            {
-                float c128 = 128.0f;
-                float c0 = 0.0f;
-                int one = 1;
-                s->f58 = c128;
-                s->f54 = c128;
-                s->f50 = c128;
-                s->f5C = c128;
-                s->f68 = c0;
-                s->f64 = c0;
-                s->f6C = c128;
-                s->f60 = c0;
-                t = 0.1f;
-                u20.s20.p00 = sub30;
-                ((float *)q)[1] = t;
-                ((s32 *)q)[2] = one;
-                EgoFlash_start_fade(q);
-
-                {
-                    void **p = (void **)&u20.s30.p00;
-                    u20.s30.p10 = D_01B00780;
-                    p[1] = D_01B00B68;
-                    p[2] = D_01B00940;
-                    p[3] = D_01B008B0;
-                    u20.s30.p00 = sub90;
-                    u20.s30.p14 = 0;
-                    func_01B0CE48(p);
-                }
-
-                {
-                    u32 w = s->wBC;
-                    u20.s20.p00 = sub90;
-                    s->wBC = w | 6;
-                    u20.s20.p04 = 0;
-                    func_01B0CE10(q);
-                }
-            }
-
-            s->cnt20 = 4;
-            s->timer1C = 60;
-            s->state18++;
-        }
+        shower->count = 4;
+        shower->timer = 60;
+        shower->state++;
         break;
 
     case 1:
-        if (s->timer1C <= 0) {
-            void **q = (void **)&u20;
-            void *p24 = s->p24;
-            id = 0x70;
-            u20.s20.p08 = v00;
-            u20.s20.p00 = p24;
-            ((s32 *)q)[1] = id;
-            func_01B06A90(q);
+        if (shower->timer <= 0) {
+            ego_chr_get_bone_pos(shower->chr, 0x70, &center);
+            center.x += frnd() * 50.0f + (-75.0f);
+            center.y += frnd() * 50.0f + (-75.0f);
+            center.z += frnd() * 50.0f + (-75.0f);
+            position.x = 1.0f;
+            ego_spark_spawn(&shower->sparks[shower->count], &center, frnd() + 0.3f);
 
-            v00[0] += frnd() * 50.0f + (-75.0f);
-            v00[1] += frnd() * 50.0f + (-75.0f);
-            v00[2] += frnd() * 50.0f + (-75.0f);
-            v10[0] = 1.0f;
-            ego_spark_spawn(&s->sub[s->cnt20], v00, frnd() + 0.3f);
+            shower->flash.current.r = shower->flash.current.g = shower->flash.current.b = 96.0f;
+            shower->flash.current.a = 128.0f;
+            shower->flash.target.r = shower->flash.target.g = shower->flash.target.b = 0.0f;
+            shower->flash.target.a = 128.0f;
+            ego_flash_start_fade(&shower->flash, 0.1f, 1);
 
-            {
-                float c96 = 96.0f;
-                float c0 = 0.0f;
-                float c128 = 128.0f;
-                s->f58 = c96;
-                s->f54 = c96;
-                s->f5C = c128;
-                s->f68 = c0;
-                s->f64 = c0;
-                s->f50 = c96;
-                s->f60 = c0;
-                s->f6C = c128;
-                r_f3_1 = 0.1f;
-                u20.s20.p00 = s->sub30;
-                ((float *)q)[1] = r_f3_1;
-                q[2] = (void *)1;
-                EgoFlash_start_fade(q);
-            }
-
-            s->cnt20++;
-            s->timer1C = 15;
-            s->state18++;
+            shower->count++;
+            shower->timer = 15;
+            shower->state++;
         }
         break;
 
     case 2:
-        if (s->timer1C <= 0) {
-            void **q = (void **)&u20;
-            void *p24 = s->p24;
-            id = 0x70;
-            u20.s20.p08 = v00;
-            u20.s20.p00 = p24;
-            ((s32 *)q)[1] = id;
-            func_01B06A90(q);
+        if (shower->timer <= 0) {
+            ego_chr_get_bone_pos(shower->chr, 0x70, &center);
+            center.x += frnd() * 50.0f + (-75.0f);
+            center.y += frnd() * 50.0f + (-75.0f);
+            center.z += frnd() * 50.0f + (-75.0f);
+            position.x = 1.0f;
+            ego_spark_spawn(&shower->sparks[shower->count], &center, frnd() + 0.3f);
 
-            v00[0] += frnd() * 50.0f + (-75.0f);
-            v00[1] += frnd() * 50.0f + (-75.0f);
-            v00[2] += frnd() * 50.0f + (-75.0f);
-            v10[0] = 1.0f;
-            ego_spark_spawn(&s->sub[s->cnt20], v00, frnd() + 0.3f);
+            shower->flash.current.r = shower->flash.current.g = shower->flash.current.b = 96.0f;
+            shower->flash.current.a = 128.0f;
+            shower->flash.target.r = shower->flash.target.g = shower->flash.target.b = 0.0f;
+            shower->flash.target.a = 128.0f;
+            ego_flash_start_fade_and_detach(&shower->flash, 0.1f, 1);
 
-            {
-                float c96 = 96.0f;
-                float c0 = 0.0f;
-                float c128 = 128.0f;
-                s->f58 = c96;
-                s->f54 = c96;
-                s->f5C = c128;
-                s->f68 = c0;
-                s->f64 = c0;
-                s->f50 = c96;
-                s->f60 = c0;
-                s->f6C = c128;
-                r_f3_1 = 0.1f;
-                u20.s20.p00 = s->sub30;
-                ((float *)q)[1] = r_f3_1;
-                q[2] = (void *)1;
-                EgoFlash_start_fade_and_detach(q);
-            }
-
-            s->state18 = 10;
-            s->timer1C = MsRnd() % 8 + 8;
+            shower->state = 10;
+            shower->timer = MsRnd() % 8 + 8;
         }
         break;
 
     case 10:
-        if (s->timer1C <= 0) {
-            int idx = s->cnt20 % 12;
-            if (s->sub[idx].state18 == 20000) {
-                void **q = (void **)&u20;
-                u20.s20.p00 = s->p24;
-                q[1] = (void *)0x70;
-                u20.s20.p08 = v00;
-                func_01B06A90(q);
+        if (shower->timer <= 0) {
+            int slot = shower->count % 12;
 
-                v00[0] += frnd() * 50.0f + (-75.0f);
-                v00[1] += frnd() * 50.0f + (-75.0f);
-                v00[2] += frnd() * 50.0f + (-75.0f);
-                ego_spark_spawn(&s->sub[idx], v00, frnd() - 0.99f);
+            if (shower->sparks[slot].state == 20000) {
+                ego_chr_get_bone_pos(shower->chr, 0x70, &center);
+                center.x += frnd() * 50.0f + (-75.0f);
+                center.y += frnd() * 50.0f + (-75.0f);
+                center.z += frnd() * 50.0f + (-75.0f);
+                ego_spark_spawn(&shower->sparks[slot], &center, frnd() - 0.99f);
 
-                s->cnt20++;
-                s->timer1C = MsRnd() % 8 + 1;
+                shower->count++;
+                shower->timer = MsRnd() % 8 + 1;
             }
         }
         break;
 
     case 10000:
-        arg50 = a0->p00;
-        EgoListItm_unlink(&arg50);
-        arg54 = a0->p00;
-        func_01B0E6E8(&arg54);
-        s->state18 = 20000;
+        ego_task_unlink(call->task);
+        ego_task_free(call->task);
+        shower->state = 20000;
         break;
     }
 
-    s->timer1C--;
+    shower->timer--;
 }

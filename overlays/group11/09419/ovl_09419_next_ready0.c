@@ -2,14 +2,14 @@
 #include "ovl_resident.h"
 extern int D_01B007B8;
 extern int D_01B007BC;
-extern int D_01B007C0;
-extern int D_01B007D8;
+extern int g_motion_ready;
+extern int g_effect_id;
 
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B007B8
 #define SHARED_S2 D_01B007BC
-#define SHARED_S3 D_01B007D8
-#define SHARED_S4 D_01B007C0
+#define SHARED_S3 g_effect_id
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B010A0_09299.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

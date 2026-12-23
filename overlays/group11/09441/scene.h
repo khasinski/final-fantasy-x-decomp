@@ -30,10 +30,10 @@ typedef struct {
 } SceneWork_09441;
 typedef SceneWork_09441 SceneWork;
 
-extern P8Motion D_01B09388;
-extern SceneWork_09441 *D_01B093A8;
-extern P8PppMgr D_01B092E0;
-extern P8Targets D_01B007C0;
+extern P8Motion g_caster_motion_seq;
+extern SceneWork_09441 *g_scene;
+extern P8PppMgr g_particle_mgr;
+extern P8Targets g_targets;
 
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);

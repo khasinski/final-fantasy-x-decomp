@@ -3,19 +3,19 @@
 #include "externs.h"
 
 struct Oef2Texture;
-extern void *D_01B006C4;
-extern struct Oef2Texture *D_01B00CB0;
-extern void *D_01B00CB8;
-extern u8 D_01B00CC0;
-extern char D_01B037C8[];
+extern void *g_effect_oef2;
+extern struct Oef2Texture *g_bubble_shape_anim;
+extern void *g_anim_particle_bufs;
+extern u8 g_bubble_pool;
+extern char g_msg_s1_bubble_init[];
 
-extern int func_01B02BC0(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 int ss_liki_bubble_init(void)
 {
-    func_01B02BC0(D_01B037C8);
-    D_01B00CB0 = op_oef2_a_get(D_01B006C4, 4, 0);
-    anim_particle_pool_init(&D_01B00CC0, D_01B00CB8, 100);
-    anim_particle_pool_set_forces(&D_01B00CC0, 0, 0.0f, 0.0f);
+    effect_debug_log(g_msg_s1_bubble_init);
+    g_bubble_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    anim_particle_pool_init(&g_bubble_pool, g_anim_particle_bufs, 100);
+    anim_particle_pool_set_forces(&g_bubble_pool, 0, 0.0f, 0.0f);
     return 1;
 }

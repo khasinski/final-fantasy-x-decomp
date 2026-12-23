@@ -2,8 +2,8 @@
 #include "vu0.h"
 
 extern Scene9478 *g_state_ptr;
-extern s32 g_flag_2c4;
-extern s32 g_flag_2e4;
+extern s32 g_caster_motion_seq_done;
+extern s32 g_blade_motion_seq_done;
 
 extern void effect_target_get_pos(s32, void *, s32);
 extern float effect_target_get_yaw(s32);
@@ -53,9 +53,9 @@ void zanmato_init_state(void)
     base->cleanedUp = 0;
     {
         s32 one = 1;
-        g_flag_2c4 = one;
+        g_caster_motion_seq_done = one;
         base->scene.reflectionTask = 0;
         base->scene.poseTask = 0;
-        g_flag_2e4 = one;
+        g_blade_motion_seq_done = one;
     }
 }

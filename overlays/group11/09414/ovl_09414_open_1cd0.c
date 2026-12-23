@@ -5,7 +5,7 @@ typedef int qword __attribute__((mode(TI)));
 
 #include "../../types/Vec4Q_09414.h"
 
-extern Vec4Q_09414 D_01B02C10;
+extern Vec4Q_09414 g_look_at_up;
 
 void mtx_look_at(float m[4][4], void *eye, void *at)
 {
@@ -13,7 +13,7 @@ void mtx_look_at(float m[4][4], void *eye, void *at)
     float x[4];
     float y[4];
     float z[4];
-    Vec4Q_09414 up = D_01B02C10;
+    Vec4Q_09414 up = g_look_at_up;
 
     sceVu0SubVector(dir, at, eye);
     sceVu0Normalize(z, dir);

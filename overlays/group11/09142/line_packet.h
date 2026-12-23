@@ -3,18 +3,18 @@
 
 #include "debug_gif_packet.h"
 
-extern int D_01B00F18;
-extern DbgPkt *D_01B057F0[2];
+extern int g_debug_line_pkt_index;
+extern DbgPkt *g_debug_line_pkts[2];
 extern u64 g_GsEnvInitPacket[];
-void func_01B03AC8(void *);
+void effect_gif_dma_send_scratchpad(void *);
 
 static __inline__ void emitLine(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
 {
     DbgPkt *pkt;
-    int *activeBuffer = &D_01B00F18;
+    int *activeBuffer = &g_debug_line_pkt_index;
 
     *activeBuffer ^= 1;
-    pkt = D_01B057F0[*activeBuffer];
+    pkt = g_debug_line_pkts[*activeBuffer];
     pkt->dma = (u_long128)0x70000008ULL;
     pkt->q10 = 0x1000000000000002ULL;
     pkt->q18 = 0xEULL;
@@ -36,7 +36,7 @@ static __inline__ void emitLine(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, 
     pkt->q78 = 0xEULL;
     pkt->q80 = g_GsEnvInitPacket[6];
     pkt->q88 = g_GsEnvInitPacket[7];
-    func_01B03AC8(pkt);
+    effect_gif_dma_send_scratchpad(pkt);
 }
 
 #endif

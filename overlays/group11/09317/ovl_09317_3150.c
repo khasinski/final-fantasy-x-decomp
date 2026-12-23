@@ -33,14 +33,14 @@ typedef struct {
     int w1;
 } MsgC228;
 
-extern int D_01B005C8;
-extern u8 D_01B00780[];
-extern u8 D_01B009A8[];
+extern int g_effect_oef2;
+extern u8 g_root_mat[];
+extern u8 g_scene_root[];
 
-extern void func_01B097E8(void *);
-extern void func_01B068C0(void *);
-extern void func_01B0C260(void *);
-extern void func_01B0C228(void *);
+extern void EgoVec_init(void *);
+extern void EgoChr_get_ground_pos_thunk(void *);
+extern void EgoSe_init(void *);
+extern void EgoSe_start_thunk(void *);
 extern void EgoListItm_unlink(EgoListItm **);
 
 void double_reaper_hit_burst_task(EgoTaskCall *call)
@@ -59,25 +59,25 @@ void double_reaper_hit_burst_task(EgoTaskCall *call)
     if (st->state == 0) {
         if (st->p34->h94 & 0x400) {
             u.w[0] = st->sub70;
-            u.w[1] = D_01B009A8;
-            func_01B097E8(u.w);
+            u.w[1] = g_scene_root;
+            EgoVec_init(u.w);
 
             u.w[0] = st->p34;
             u.w[1] = st->sub90;
-            func_01B068C0(u.w);
+            EgoChr_get_ground_pos_thunk(u.w);
 
             {
-                int c5c8 = D_01B005C8;
-                u8 *d780 = D_01B00780;
+                int c5c8 = g_effect_oef2;
+                u8 *d780 = g_root_mat;
                 MsgC260 *p = &u.s.c260;
                 int one = 1;
-                p->p1 = D_01B009A8;
+                p->p1 = g_scene_root;
                 p->p2 = d780;
                 u.s.c260.p3 = st->sub70;
                 u.s.c260.w4 = c5c8;
                 p->w5 = one;
                 u.s.c260.p0 = st->sub38;
-                func_01B0C260(p);
+                EgoSe_init(p);
             }
 
             {
@@ -86,7 +86,7 @@ void double_reaper_hit_burst_task(EgoTaskCall *call)
                 st->w60 = q;
             }
             u.c228.w1 = 0;
-            func_01B0C228(&u.c228);
+            EgoSe_start_thunk(&u.c228);
 
             link = &call->task->link;
             EgoListItm_unlink(&link);

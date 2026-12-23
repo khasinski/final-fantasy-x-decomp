@@ -12,9 +12,9 @@ typedef struct {
     int w5730;
 } Ovl09493Work_0f90;
 
-extern int D_01B08D58;
-extern int D_01B08E1C;
-extern Ovl09493Work_0f90 *D_01B08E28;
+extern int g_effect_id;
+extern int g_caster_motion_seq_done;
+extern Ovl09493Work_0f90 *g_scene_work;
 
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
@@ -22,12 +22,12 @@ extern void effect_target_get_pos(int, void *, int);
 
 void energy_rain_uw_init_state(void)
 {
-    Ovl09493Work_0f90 *s0 = D_01B08E28;
+    Ovl09493Work_0f90 *s0 = g_scene_work;
 
     effect_target_get_pos(-1, s0->fF70, 0);
     s0->f5710 = effect_target_get_yaw(-1);
-    s0->w572C = MsGetDamageLimit(D_01B08D58, effect_target_get_chr_id(0));
+    s0->w572C = MsGetDamageLimit(g_effect_id, effect_target_get_chr_id(0));
     s0->w5728 = -1;
     s0->w5730 = 0;
-    D_01B08E1C = 1;
+    g_caster_motion_seq_done = 1;
 }

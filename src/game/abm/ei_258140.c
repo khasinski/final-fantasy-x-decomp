@@ -339,6 +339,14 @@ float AbmapGetNodePosRadius(u16 id, float *out)
 
 extern float eff_sin_t[];
 
+static inline float abmapLengthFromBits(u32 bits)
+{
+    float length;
+
+    __builtin_memcpy(&length, &bits, sizeof(length));
+    return length;
+}
+
 void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, float t)
 {
     float v0[4];
@@ -350,8 +358,6 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
     float l1;
     float rad;
     s16 idx;
-    u32 tmp_l0;
-    u32 tmp_l1;
 
     v0[0] = p0[0] - center[0];
     v0[1] = p0[1] - center[1];
@@ -366,18 +372,17 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
     a1 = atan2f(v1[1], v1[0]);
 
     {
-        register u32 r2 __asm__("$2"); /* DEBT(REG): preserve the VU0 normalization result register */
-        VU0_ABM_NORMALIZE_XYZ(r2, v0);
-        tmp_l0 = r2;
+        u32 lengthBits;
+
+        VU0_ABM_NORMALIZE_XYZ(lengthBits, v0);
+        l0 = abmapLengthFromBits(lengthBits);
     }
-    l0 = *(float *)&tmp_l0;
     {
-        float *p = v1;
-        register u32 r3 __asm__("$3"); /* DEBT(REG): preserve the VU0 normalization result register */
-        VU0_ABM_NORMALIZE_XYZ(r3, p);
-        tmp_l1 = r3;
+        u32 lengthBits;
+
+        VU0_ABM_NORMALIZE_XYZ(lengthBits, v1);
+        l1 = abmapLengthFromBits(lengthBits);
     }
-    l1 = *(float *)&tmp_l1;
 
     da = a1 - a0;
     if (a1 >= a0) {
@@ -460,8 +465,6 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     float *nq;
     float nx, ny, nnx, nny;
     float dd;
-    u32 tmp_l0;
-    u32 tmp_l1;
     u32 dummy;
 
     v0[0] = p0[0] - center[0];
@@ -480,16 +483,15 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
         float *p = v0;
         register u32 r3 __asm__("$3"); /* DEBT(REG): preserve the VU0 normalization result register */
         VU0_ABM_NORMALIZE_XYZ_SPLIT(r3, p);
-        tmp_l0 = r3;
+        l0 = abmapLengthFromBits(r3);
     }
-    l0 = *(float *)&tmp_l0;
     {
         float *p = v1;
-        register u32 r2 __asm__("$2"); /* DEBT(REG): preserve the VU0 normalization result register */
-        VU0_ABM_NORMALIZE_XYZ_SPLIT(r2, p);
-        tmp_l1 = r2;
+        u32 lengthBits;
+
+        VU0_ABM_NORMALIZE_XYZ_SPLIT(lengthBits, p);
+        l1 = abmapLengthFromBits(lengthBits);
     }
-    l1 = *(float *)&tmp_l1;
 
     da = a1 - a0;
     if (a1 >= a0) {

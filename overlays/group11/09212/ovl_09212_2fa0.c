@@ -2,8 +2,8 @@
 #include "p8_types.h"
 #include "model_trail.h"
 
-extern u8 *D_01B0A8E8;
-extern u8 D_01B0A7A0[];
+extern u8 *g_scene_work;
+extern u8 g_particle_mgr[];
 
 void **particle_mgr_get_shape_anim(void *a0, int a1);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
@@ -15,9 +15,9 @@ void effect_task_enqueue(P8Task *);
 void bahamut_summon_fading_model_task(P8Task *);
 
 #define SHARED_FN bahamut_summon_start_lit_descent
-#define SHARED_S1 D_01B0A8E8
+#define SHARED_S1 g_scene_work
 #define SHARED_S2 particle_mgr_get_shape_anim
-#define SHARED_S3 D_01B0A7A0
+#define SHARED_S3 g_particle_mgr
 #define SHARED_S4 model_trail_init
 #define SHARED_S5 particle_mgr_free
 #define SHARED_S6 particle_mgr_start

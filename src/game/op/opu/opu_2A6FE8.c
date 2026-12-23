@@ -436,6 +436,7 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
 {
     register MdcBreakScratch *spr __asm__("$19"); /* DEBT(REG): keep spr in $s3 and ctx in $s4 */
     MdcBreakContext *ctx;
+    void *packet; /* GS setup, then the first free quadword of buffer 0 */
     int alive HOST_ONLY(= 1); /* not set in the original while the effect is paused */
     int i;
     MdcBreakPiece *e;
@@ -493,7 +494,8 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
         spr->setup.clamp.data = 0ULL;
         spr->setup.clamp.reg = 8ULL;
         func_002DA610(0, 0);
-        sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(&spr->setup));
+        packet = &spr->setup;
+        sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
         func_002DA610(0, 0);
 
         spr->pieceTag.ul64[0] = 0xA02DC00000008001ULL;
@@ -502,14 +504,11 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
         op_unit_m(unitMtx);
 
         OP_MDC_BREAK_INIT_VU0(&g_OpClipBounds, ctx);
-        {
-            register Qword *cursor __asm__("$2") = &spr->buffers[0][2]; /* DEBT(REG): ee-gcc otherwise uses a0 for the packet cursor */
-            ctx->base = spr;
-            ctx->cursor = cursor;
-            e = work->pieces;
-            __asm__(""); /* DEBT(ORDER): place addiu $s0, $s5, 0x30 between 0x244 and 0x248 stores */
-            ctx->bufferIndex = 0;
-        }
+        packet = &spr->buffers[0][2];
+        ctx->base.pointer = spr;
+        ctx->cursor.pointer = packet;
+        e = work->pieces;
+        ctx->bufferIndex = 0;
 
         for (i = 0; i < work->count; i++, e++) {
             OPU_BREAK_MOVE(e, work);
@@ -641,219 +640,106 @@ void opus_mdc_rec_init(OpWeaponTrail *l, int history, int subdivisions, int segm
     l->pairs = l->history + history;
 }
 
-/* The quadword load needs a literal offset for each edge of the trail. */
-#define OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, i, offset, reg3) do { \
-    for (; i < (s16)cnt; i++, dst++) { \
-        __asm__("" : "+r"(cnt)); /* DEBT(ORDER): narrow the history capacity inside each iteration. */ \
-        idx = (s16)(idx % (s16)cnt); \
-        OPU_COPY_TRAIL_POINT(dst, &s->history[idx], offset); \
-        (reg3) = idx + 1; \
-        idx = (s16)(reg3); \
-    } \
-} while (0)
-
 void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
 {
     OpTrailPair *e = (OpTrailPair *)(s + 1);
-    s16 n2 = s->historyCapacity;
-    s16 n0 = s->sampleCount;
+    s16 capacity = s->historyCapacity;
+    s16 count = s->sampleCount;
 
-    e += (s16)(n0 % n2);
+    e += (s16)(count % capacity);
     OPU_STORE_TRAIL_PAIR(e, a1, a2);
     s->visiblePairs = 0;
     e->second[3] = 1.0f;
     e->first[3] = 1.0f;
-    if (n0 != 0) {
-        int size = n2 * sizeof(OpTrailPair);
+    if (count != 0) {
+        int size = capacity * sizeof(OpTrailPair);
         u_long128 *buf = (u_long128 *)op_spr_alloc(size);
-        int n;
-        float *tbl;
-        int k;
-        int idx;
         u_long128 *dst;
-        int i;
+        float *tbl;
+        float *out;
         float t, dt;
-        u8 *out;
-        u32 u2;
-        u32 u0;
-        u32 w0;
-        u16 u4, u6;
-        int c0, c2, c6;
-        register int pr __asm__("$2"); /* DEBT(REG): scale the pair offset in v0. */
-        register int r3 __asm__("$3"); /* DEBT(REG): reuse v1 for minimum index test and ring increment. */
-        register int rem __asm__("$4"); /* DEBT(REG): reuse a0 for first pair index and segment remainder. */
-        register int rem2 __asm__("$6"); /* DEBT(REG): retain the signed segment index in a2 during multiplication. */
+        int n; /* samples in the ring, the new one included */
+        int k; /* number of the segment (from 1), at the end the number of finished segments */
+        s16 idx; /* a sample of the history ring, then the segment that is written */
+        int i;
 
-        c0 = ((s16)s->sampleCount);
-        c2 = ((s16)s->historyCapacity);
-        c6 = ((s16)s->segmentCapacity);
-        n = c0 + 1;
-        {
-            int sh = c2 << 4;
-            int lt2 = c0 < c2;
-            int lt6;
-            u2 = s->historyCapacity;
-            lt6 = c0 < c6;
-            u0 = s->sampleCount;
-            tbl = (float *)((u8 *)buf + sh);
-            if (!lt2) {
-                n = c2;
-            }
-            if (!lt6) {
-                int r;
-                r = c0 % c6;
-                k = r + 1;
-            } else {
-                k = 1;
-            }
+        tbl = (float *)(buf + s->historyCapacity);
+        n = s->sampleCount < s->historyCapacity ? s->sampleCount + 1 : s->historyCapacity;
+        if (s->sampleCount >= s->segmentCapacity) {
+            k = s->sampleCount % s->segmentCapacity + 1;
+        } else {
+            k = 1;
         }
-        {
-            u32 cnt = u2;
-            int tt;
-            rem = ((s16)s->subdivisions);
-            tt = u0 - cnt;
-            r3 = -1;
-            __asm__ volatile("" : "+r"(r3), "+r"(i)); /* DEBT(ORDER): set up the copy loop before publishing the first pair. */
-            rem = k * rem;
-            tt += 1;
-            dst = buf;
-            idx = (s16)tt;
-            r3 = r3 < idx;
-            i = 0;
-            s->firstPair = rem;
-            if (!r3) {
-                idx = 0;
-            }
-            OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, i, 0, r3);
+        s->firstPair = k * s->subdivisions;
+        /* the first edge: ring to buf from the oldest sample on, then a spline through it */
+        idx = s->sampleCount - s->historyCapacity + 1;
+        if (idx < 0) {
+            idx = 0;
+        }
+        for (i = 0, dst = buf; i < s->historyCapacity; i++, dst++) {
+            idx %= s->historyCapacity;
+            OPU_COPY_TRAIL_POINT(dst, &s->history[idx], 0);
+            idx++;
         }
         op_spline_xyz_table(tbl, (float *)buf, n);
-        {
-            int d6;
-            int d0;
-            u8 *base;
-            int c4;
-
-            d6 = ((s16)s->segmentCapacity);
-            d0 = ((s16)s->sampleCount);
-            rem = d0 % d6;
-            t = tbl[n - 2];
-            c4 = ((s16)s->subdivisions);
-            dt = 1.0f - t;
-            base = (u8 *)s->pairs;
-            w0 = s->sampleCount;
-            rem = (u32)rem << 16;
-            rem2 = rem >> 16;
-            pr = rem2 * c4;
-            out = base + pr * (int)sizeof(OpTrailPair);
-            if (dt == 0.0f) {
-                dt = 1e-11f;
-            }
-            i = 1;
-            dt /= (float)c4;
-            t += dt;
-            /* DEBT(FAKE): for (i = 1; i <= s->subdivisions; i++) spelled as if/do-while so that the reload of sampleCount after the
-             * loop stays on the loop path only */
-            if (c4 > 0) {
-                do {
-                    op_spline_xyz((float *)out, t, (float *)buf, tbl, n);
-                    i++;
-                    t += dt;
-                    ((float *)out)[3] = 1.0f;
-                    out += 0x20;
-                } while (i <= ((s16)s->subdivisions));
-                w0 = s->sampleCount;
-            }
+        idx = s->sampleCount % s->segmentCapacity;
+        t = tbl[n - 2];
+        dt = 1.0f - t;
+        out = (float *)&s->pairs[idx * s->subdivisions];
+        if (dt == 0.0f) {
+            dt = 1e-11f;
         }
-        {
-            register u32 cnt __asm__("$8") = s->historyCapacity; /* DEBT(REG): keep the second edge capacity in t0. */
-            int pos;
-            int tt;
-            pos = -1;
-            dst = buf;
-            i = 0;
-            tt = w0 - cnt;
-            tt += 1;
-            idx = (s16)tt;
-            pos = pos < idx;
-            if (!pos) {
-                idx = 0;
-            }
-            OP_COPY_TRAIL_EDGE(s, dst, idx, cnt, i, 0x10, r3);
+        dt /= s->subdivisions;
+        t += dt;
+        for (i = 1; i <= s->subdivisions; i++) {
+            op_spline_xyz(out, t, (float *)buf, tbl, n);
+            t += dt;
+            out[3] = 1.0f;
+            out += sizeof(OpTrailPair) / sizeof(float);
+        }
+
+        /* the second edge */
+        idx = s->sampleCount - s->historyCapacity + 1;
+        if (idx < 0) {
+            idx = 0;
+        }
+        for (i = 0, dst = buf; i < s->historyCapacity; i++, dst++) {
+            idx %= s->historyCapacity;
+            OPU_COPY_TRAIL_POINT(dst, &s->history[idx], 0x10);
+            idx++;
         }
         op_spline_xyz_table(tbl, (float *)buf, n);
-        {
-            int d6;
-            int d0;
-            u8 *base;
-            int c4;
-            u32 w6;
-            u32 w4;
-            int more; /* loop exit flag */
-
-            d6 = ((s16)s->segmentCapacity);
-            d0 = ((s16)s->sampleCount);
-            rem = d0 % d6;
-            c4 = ((s16)s->subdivisions);
-            t = tbl[n - 2];
-            dt = 1.0f - t;
-            base = (u8 *)s->pairs;
-            w0 = s->sampleCount;
-            w6 = s->segmentCapacity;
-            w4 = s->subdivisions;
-            rem = (u32)rem << 16;
-            rem2 = rem >> 16;
-            pr = rem2 * c4;
-            out = base + pr * (int)sizeof(OpTrailPair);
-            out += 0x10;
-            if (dt == 0.0f) {
-                dt = 1e-11f;
-            }
-            i = 1;
-            dt /= (float)c4;
-            t += dt;
-            /* DEBT(FAKE): see above */
-            if (c4 > 0) {
-                do {
-                    op_spline_xyz((float *)out, t, (float *)buf, tbl, n);
-                    i++;
-                    t += dt;
-                    ((float *)out)[3] = 1.0f;
-                    out += 0x20;
-                    /* DEBT(FAKE): subdivisions is read again (unsigned) right before the loop branch */
-                    more = ((s16)s->subdivisions) < i;
-                    w4 = s->subdivisions;
-                } while (!more);
-                w0 = s->sampleCount;
-                w6 = s->segmentCapacity;
-            }
-            {
-                int x6;
-                int kk;
-                pr = w0 << 16;
-                x6 = w6 << 16;
-                rem = pr >> 16;
-                x6 >>= 16;
-                {
-                    int lt = rem < x6;
-                    __asm__(""); /* DEBT(ORDER): compare sample and segment counts before selecting the minimum. */
-                    kk = rem;
-                    if (!lt) {
-                        kk = x6;
-                        __asm__(""); /* DEBT(ORDER): retain the branch when clamping to segment capacity. */
-                    }
-                }
-                s->visiblePairs = kk * (s16)w4;
-            }
+        idx = s->sampleCount % s->segmentCapacity;
+        t = tbl[n - 2];
+        dt = 1.0f - t;
+        out = (float *)&s->pairs[idx * s->subdivisions];
+        out += sizeof(s->pairs->first) / sizeof(float);
+        if (dt == 0.0f) {
+            dt = 1e-11f;
         }
+        dt /= s->subdivisions;
+        t += dt;
+        for (i = 1; i <= s->subdivisions; i++) {
+            op_spline_xyz(out, t, (float *)buf, tbl, n);
+            t += dt;
+            out[3] = 1.0f;
+            out += sizeof(OpTrailPair) / sizeof(float);
+        }
+
+        if (s->sampleCount < s->segmentCapacity) {
+            k = s->sampleCount;
+        } else {
+            k = s->segmentCapacity;
+        }
+        s->visiblePairs = k * s->subdivisions;
         op_spr_free(size);
     }
     s->sampleCount++;
-    if (((s16)s->sampleCount) >= 0x1000) {
-        s->sampleCount = s->historyCapacity + ((s16)s->sampleCount) % ((s16)s->historyCapacity);
+    if (s->sampleCount >= 0x1000) {
+        s->sampleCount = s->historyCapacity + s->sampleCount % s->historyCapacity;
     }
 }
 
-#undef OP_COPY_TRAIL_EDGE
 
 void op_rtp_w1(void *dst, void *mat, void *src);
 void op_packet_add_ot_model(void *pkt, s32 qwc, s32 pri, s32 flag);
@@ -1163,7 +1049,7 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
     ScriptSub *sub = th->sub;
     u8 chrid = sub->characterId;
     Chr *chr = owu_chr_hd[chrid];
-    register int a1 __asm__("$5"); /* DEBT(REG): reuse a1 for weapon/status index lookups */
+    int index; /* of the weapon or of the character status */
     int mask;
 
     switch ((s16)(pc[1] - 1)) {
@@ -1227,16 +1113,14 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         break;
     case 12: {
         HandlePool *hp;
-        register Oef2Hdr *effect __asm__("$17"); /* DEBT(REG): Reuse s1 for the effect pointer after the character lookup. */
-        a1 = opus_get_weapon_index_by_chrid(chrid);
+        index = opus_get_weapon_index_by_chrid(chrid);
         hp = &g_OpusHandlePool;
-        effect = hp->weapon[a1];
-        if (effect == 0) {
+        /* reused: here the effect file of the weapon, only compared with 0 */
+        chr = (Chr *)hp->weapon[index];
+        if (chr == 0) {
             pc += 3;
         } else {
-            int level = hp->weaponLevel[a1];
-            __asm__("" : : "r"(a1)); /* DEBT(ORDER): Keep the index live so the level address reuses the pool register. */
-            if (level >= 0x21) {
+            if (hp->weaponLevel[index] >= 0x21) {
                 pc = opusJumpAt(pc, 2);
             } else {
                 pc += 3;
@@ -1262,14 +1146,13 @@ check_status:
         if (Ch_GetHide(chr) != 0) {
             pc = opusJumpAt(pc, 2);
         } else {
-            a1 = opus_get_chr_status_index(chr, 0, 0);
-            if (a1 < 0) {
+            index = opus_get_chr_status_index(chr, 0, 0);
+            if (index < 0) {
                 pc = opusJumpAt(pc, 2);
             } else {
-                OpCharacterStatus *status = &owu_chr_status[a1];
-                a1 = g_OpEtBindDefaultFlags;
+                OpCharacterStatus *status = &owu_chr_status[index];
                 mask |= 0x4020;
-                if ((mask & (status->flags | (u16)a1)) != 0) {
+                if ((mask & (status->flags | g_OpEtBindDefaultFlags)) != 0) {
                     pc = opusJumpAt(pc, 2);
                 } else {
                     pc += 3;
@@ -1683,8 +1566,8 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         ctx->drawId = h8;
         *(u64 *)&ctx->uv.packed = 0;
         sc = sub->params[0].w * k_sc;
-        *(volatile u32 *)&ctx->flags = sub->data.draw.flags;
         rz = sub->velocity[0].xyz[2];
+        th->scratch.draw.flags = sub->data.draw.flags;
         {
             u32 offsets;
             p4 = *(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
@@ -2207,13 +2090,14 @@ int opus_encount4_size_get(Oef2Hdr *res, int start, int n)
 
 float op_random_min_ratio(float, float);
 
-void opus_encount4_init(EncModels *p_arg, Oef2Hdr *res, OpusPool *p324, ScriptSub *sub, EncModelInitCommand *pc)
+void opus_encount4_init(EncModels *w, Oef2Hdr *res, OpusPool *p324, ScriptSub *sub, EncModelInitCommand *pc)
 {
-    EncModels *w = p_arg;
     EncModel *p = w->entries;
     Vec4 *vbuf;
-    register int i __asm__("$21"); /* DEBT(REG): retain the model index across resource calls */
+    int i, j;
     int idx;
+    int v; /* coordinate of a vertex or a normal */
+    float x, y, z;
 
     w->mode = pc->mode;
     w->first = pc->firstModel;
@@ -2226,196 +2110,97 @@ void opus_encount4_init(EncModels *p_arg, Oef2Hdr *res, OpusPool *p324, ScriptSu
 
     vbuf = (Vec4 *)(p + w->count);
     idx = w->first;
-    i = 0;
-    if (w->count != 0) {
-        s32 r2;
-        register s32 tmp __asm__("$5"); /* DEBT(REG): reuse a1 for vertex and normal coordinates */
-        register float f0 __asm__("$f0"); /* DEBT(REG): reuse f0 for W and Z scaling */
-        do {
-            OmdH *mdl;
-            u32 nv1_u;
-            T6_LtPt *vp;
-            register float sx __asm__("$f2"); /* DEBT(REG): accumulate X in f2 */
-            float sy;
-            register float sz __asm__("$f3"); /* DEBT(REG): accumulate Z in f3 */
-            float cx, cy, cz;
-            int j;
-            register int i_next __asm__("$23"); /* DEBT(REG): preserve the next index across random calls */
+    for (i = 0; i < w->count; i++) {
+        OmdH *mdl;
+        T6_LtPt *vp, *np;
+        Vec4 *dst;
+        float cx, cy, cz;
 
-            p->active = 1;
-            p->flags = 0;
-            p->age = 0;
-            mdl = op_oef2_a_get(res, 4, idx);
+        p->active = 1;
+        p->flags = 0;
+        p->age = 0;
+        mdl = op_oef2_a_get(res, 4, idx);
+        p->model = mdl;
+        x = y = z = 0.0f;
+        vp = (T6_LtPt *)((u8 *)mdl + mdl->va);
+        for (j = 0; j < mdl->vc; j++, vp++) {
+            v = vp->x;
+            x += (float)v;
+            v = vp->y;
+            y += (float)v;
+            v = vp->z;
+            z += (float)v;
+        }
+        cx = x / mdl->vc;
+        cy = y / mdl->vc;
+        cz = z / mdl->vc;
+        p->position[0] = cx;
+        p->position[1] = p->initialY = cy;
+        p->position[2] = cz;
 
-            {
-                u32 voff;
-                s32 nv1_sh;
-                sz = 0.0f;
-                nv1_u = (u16)mdl->vc;
-                j = 0;
-                sy = sz;
-                voff = mdl->va;
-                nv1_sh = nv1_u << 16;
-                p->model = mdl;
-                vp = (T6_LtPt *)((u8 *)mdl + voff);
-                sx = sz;
-                if (nv1_sh > 0) {
-                    i_next = i + 1;
-                    do {
-                        float fx0;
-                        register float f1 __asm__("$f1"); /* DEBT(REG): convert Y in f1 before accumulating it */
-                        s32 lim;
-                        s32 cond;
-                        tmp = vp->x;
-                        j++;
-                        lim = nv1_sh >> 16;
-                        __asm__("" : "+r"(tmp), "+r"(nv1_sh), "+r"(lim), "+r"(nv1_u) : "r"(j)); /* DEBT(ORDER): load X before incrementing the index */
-                        fx0 = (float)tmp;
-                        cond = (j < lim);
-                        tmp = vp->y;
-                        f1 = (float)tmp;
-                        tmp = vp->z;
-                        sx += fx0;
-                        vp++;
-                        fx0 = (float)tmp;
-                        sy += f1;
-                        sz += fx0;
-                        if (!cond) {
-                            break;
-                        }
-                    } while (1);
-                } else {
-                    i_next = i + 1;
-                    __asm__("" : "+r"(nv1_u)); /* DEBT(ORDER): keep the raw count live on the empty path */
-                }
-            }
-            {
-                r2 = (s16)nv1_u;
-                cx = sx / (float)r2;
-                cy = sy / (float)r2;
-                cz = sz / (float)r2;
-            }
-            p->position[0] = cx;
-            p->initialY = cy;
-            p->position[2] = cz;
-            p->position[1] = cy;
+        /* The original compares all three components against the X bound. */
+        if (w->upper.x < cx) {
+            w->upper.x = cx;
+        }
+        if (w->upper.x < cy) {
+            w->upper.y = cy;
+        }
+        if (w->upper.x < cz) {
+            w->upper.z = cz;
+        }
+        if (w->lower.x > cx) {
+            w->lower.x = cx;
+        }
+        if (w->lower.x > cy) {
+            w->lower.y = cy;
+        }
+        if (w->lower.x > cz) {
+            w->lower.z = cz;
+        }
 
-            /* The original compares all three components against the X bound. */
-            if (w->upper.x < cx) {
-                w->upper.x = cx;
-            }
-            if (w->upper.x < cy) {
-                w->upper.y = cy;
-            }
-            if (w->upper.x < cz) {
-                w->upper.z = cz;
-            }
-            if (w->lower.x > cx) {
-                w->lower.x = cx;
-            }
-            if (w->lower.x > cy) {
-                w->lower.y = cy;
-            }
-            if (w->lower.x > cz) {
-                w->lower.z = cz;
-            }
+        p->angle = op_deg_get(&p->radius, 0.0f, 0.0f, cx, cz);
+        if (w->maxRadius < p->radius) {
+            w->maxRadius = p->radius;
+        }
 
-            p->angle = op_deg_get(&p->radius, 0.0f, 0.0f, cx, cz);
-            if (w->maxRadius < p->radius) {
-                w->maxRadius = p->radius;
-            }
+        p->vertices = vbuf;
+        vp = (T6_LtPt *)((u8 *)mdl + mdl->va);
+        for (j = 0; j < mdl->vc; j++, vp++, vbuf++) {
+            v = vp->x;
+            x = (float)v;
+            v = vp->y;
+            y = (float)v;
+            v = vp->z;
+            z = (float)v;
+            vbuf->x = x - cx;
+            vbuf->y = y - cy;
+            vbuf->z = z - cz;
+            vbuf->w = 1.0f;
+        }
 
-            {
-                u32 voff2 = mdl->va;
-                register s32 nv2_sh __asm__("$3") = (u16)mdl->vc; /* DEBT(REG): shift the second vertex count in v1 */
-                u32 noff;
-                register s32 nn_s __asm__("$4"); /* DEBT(REG): retain the normal count in a0 */
-                vp = (T6_LtPt *)((u8 *)mdl + voff2);
-                nv2_sh = (u32)nv2_sh << 16;
-                j = 0;
-                p->vertices = vbuf;
-                if (nv2_sh > 0) {
-                    noff = mdl->na;
-                    nn_s = (u16)mdl->nc;
-                    do {
-                        s32 tmp2;
-                        float fx;
-                        s32 lim;
-                        s32 cond;
-                        tmp2 = vp->x;
-                        j++;
-                        f0 = 1.0f;
-                        lim = nv2_sh >> 16;
-                        __asm__("" : "+f"(f0), "+r"(nv2_sh), "+r"(lim), "+r"(tmp2) : "r"(j)); /* DEBT(ORDER): increment before computing the vertex limit */
-                        fx = (float)tmp2;
-                        cond = (j < lim);
-                        tmp2 = vp->y;
-                        sy = (float)tmp2;
-                        tmp2 = vp->z;
-                        fx = fx - cx;
-                        vbuf->w = f0;
-                        vp++;
-                        sz = (float)tmp2;
-                        vbuf->x = fx;
-                        f0 = sz - cz;
-                        vbuf->y = (sy - cy);
-                        vbuf->z = f0;
-                        vbuf++;
-                        if (!cond) {
-                            break;
-                        }
-                    } while (1);
-                    __asm__("" : "+r"(nn_s)); /* DEBT(ORDER): retain the normal count after the vertex loop */
-                } else {
-                    noff = mdl->na;
-                    nn_s = (u16)mdl->nc;
-                }
+        dst = vbuf;
+        p->normals = dst;
+        np = (T6_LtPt *)((u8 *)mdl + mdl->na);
+        for (j = 0; j < mdl->nc; j++, np++, dst++) {
+            v = np->x;
+            x = (float)v;
+            v = np->y;
+            y = (float)v;
+            v = np->z;
+            z = (float)v;
+            dst->x = x * (1.0f / 4096.0f);
+            dst->y = y * (1.0f / 4096.0f);
+            dst->z = z * (1.0f / 4096.0f);
+            dst->w = 1.0f;
+        }
+        vbuf = dst;
 
-                {
-                    Vec4 *dst;
-                    r2 = (s32)((u32)nn_s << 16);
-                    dst = vbuf;
-                    nn_s = r2 >> 16;
-                    p->normals = dst;
-                    __asm__(""); /* DEBT(ORDER): finish the count before publishing the normal buffer */
-                    if (nn_s > 0) {
-                        T6_LtPt *vp3 = (T6_LtPt *)((u8 *)mdl + noff);
-                        float scale = 1.0f / 4096.0f;
-                        float one;
-                        j = nn_s;
-                        __asm__("" : "+f"(scale), "+r"(nn_s), "+r"(j) : "r"(vp3)); /* DEBT(ORDER): prepare source and scale before the normal loop */
-                        one = 1.0f;
-                        do {
-                            tmp = vp3->x;
-                            j--;
-                            sx = (float)tmp;
-                            tmp = vp3->y;
-                            sy = (float)tmp;
-                            tmp = vp3->z;
-                            sx = sx * scale;
-                            dst->w = one;
-                            vp3++;
-                            sz = (float)tmp;
-                            dst->x = sx;
-                            f0 = sz * scale;
-                            dst->y = (sy * scale);
-                            dst->z = f0;
-                            dst++;
-                        } while (j != 0);
-                    }
-                    vbuf = dst;
-                }
-            }
-
-            MMI_ZERO_3Q(&p->displacement, &p->velocity, &p->acceleration);
-            p->spin[0] = op_random_min_ratio(16.0f, 0.5f);
-            i = i_next;
-            p->spin[1] = op_random_min_ratio(16.0f, 0.5f);
-            p->spin[2] = op_random_min_ratio(16.0f, 0.5f);
-            p++;
-            idx++;
-            r2 = w->count;
-        } while (i < r2);
+        MMI_ZERO_3Q(&p->displacement, &p->velocity, &p->acceleration);
+        p->spin[0] = op_random_min_ratio(16.0f, 0.5f);
+        p->spin[1] = op_random_min_ratio(16.0f, 0.5f);
+        p->spin[2] = op_random_min_ratio(16.0f, 0.5f);
+        p++;
+        idx++;
     }
 }
 

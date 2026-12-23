@@ -5,13 +5,13 @@
 #include "ovl_resident.h"
 #include "../../types/Ovl09474Work_20f0.h"
 
-extern Ovl09474Work_20f0 *D_01B08A90;
+extern Ovl09474Work_20f0 *g_scene;
 
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
 #define SHARED_FN yojimbo_summon_camera_init
-#define SHARED_S1 D_01B08A90
+#define SHARED_S1 g_scene
 #define SHARED_S2 effect_camera_init
 #define SHARED_S3 effect_camera_get_slot
 #include "shared/func_01B020F0_09474.inc.c"

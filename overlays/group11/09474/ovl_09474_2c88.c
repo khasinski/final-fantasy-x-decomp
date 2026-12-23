@@ -10,8 +10,8 @@ typedef struct {
     s32 fadeFrames;
 } FadeWork;
 
-extern FadeWork *D_01B0A480;
-extern MdcHdr *D_01B0A488;
+extern FadeWork *g_scene;
+extern MdcHdr *g_yuna_mdc;
 
 extern void effect_target_set_texture_base(s32, s32, s32);
 extern void *effect_target_get_handle(s32);
@@ -22,7 +22,7 @@ void yojimbo_summon_draw_yuna_mdc_task(void) {
     float m0[16];
     float m1[16];
     float m2[16];
-    FadeWork *ctx = D_01B0A480;
+    FadeWork *ctx = g_scene;
     void *h;
     float (*mat_ptr)[4];
 
@@ -75,7 +75,7 @@ void yojimbo_summon_draw_yuna_mdc_task(void) {
     draw.lightPositions = ctx->lightPositions;
     draw.localMatrix = mat_ptr;
 
-    op1_mdc_draw(D_01B0A488, mdcRequest(&draw), mat_ptr, m2, m1);
+    op1_mdc_draw(g_yuna_mdc, mdcRequest(&draw), mat_ptr, m2, m1);
     func_002DA610(0, 0);
     effect_target_set_texture_base(0, -1, -1);
 }

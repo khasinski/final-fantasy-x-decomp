@@ -34,7 +34,7 @@ typedef struct {
     const float *origin;
 } CenterCommand;
 
-extern void func_01B13A60(PositionQuery *);
+extern void EgoChr_get_optpos17_thunk(PositionQuery *);
 
 static __inline__ float *copy_origin_vec(float *dst, const float *src)
 {
@@ -44,7 +44,7 @@ static __inline__ float *copy_origin_vec(float *dst, const float *src)
 
 static __inline__ PositionQuery *query_pos(PositionQuery *q)
 {
-    func_01B13A60(q);
+    EgoChr_get_optpos17_thunk(q);
     return q;
 }
 
@@ -57,8 +57,6 @@ void EgoTgts_compute_center(CenterCommand *cmd)
     float *result;
     float inverseCount;
 
-    /* DEBT(ORDER): Keep command live across this point. */
-    __asm__("" :  : "r"(command));
     if (group->flags & 8) {
         sceVu0SubVector(command->result, group->origin, command->origin);
         result = command->result;

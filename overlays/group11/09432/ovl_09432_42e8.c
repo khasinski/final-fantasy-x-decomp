@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_01B00B50[];
+extern u8 g_task_tag[];
 
 void ego_rise_and_drift_task(void *);
 void EgoTask_init(void *);
@@ -15,7 +15,7 @@ void ego_rise_and_drift_start(u8 *a0, void *a1)
     arg.b = (void *)ego_rise_and_drift_task;
     EgoTask_init(&arg);
     arg.b = a0;
-    arg.a = D_01B00B50;
+    arg.a = g_task_tag;
     EgoTaskTag_push_back(&arg);
     *(void **)(a0 + 0x2C) = a1;
     *(int *)(a0 + 0x18) = 0;

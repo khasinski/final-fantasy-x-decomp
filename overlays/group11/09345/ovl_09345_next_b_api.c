@@ -1,12 +1,12 @@
 /* Battle-effect overlay 09345: byte-exact C helpers and callbacks. */
 #include "rcef_overlay.h"
-extern int D_01B00608[];
-extern u8 D_01B00610[0x38];
-extern u8 D_01B019C0[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern u8 g_effect_oef2_packet[];
 void all_attack_init_targets_seq(W3Task *t);
 int rcef_ovl_init(int id)
 {
-    rcefMainInit(&D_00313CB0,id,D_01B019C0,0x01e80000,0x80000,(u8 *)0x01d80000,1,D_01B00608,(struct HeapMgr *)D_01B00610);
+    rcefMainInit(&D_00313CB0,id,g_effect_oef2_packet,0x01e80000,0x80000,(u8 *)0x01d80000,1,g_particle_prop_ops_tbl,(struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0,all_attack_init_targets_seq);
     return 0;
 }
@@ -35,22 +35,22 @@ int rcef_ovl_run_after(void)
     return 0;
 }
 
-int func_01B01940(void)
+int rcef_ovl_callback14_stub(void)
 {
     return 0;
 }
 
-int func_01B01948(void)
+int rcef_ovl_callback18_stub(void)
 {
     return 0;
 }
 
-int func_01B01950(void)
+int rcef_ovl_callback3c_stub(void)
 {
     return 0;
 }
 
-int func_01B01958(void)
+int rcef_ovl_callback20_stub(void)
 {
     return 0;
 }

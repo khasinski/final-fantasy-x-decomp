@@ -71,7 +71,7 @@ void *opus_local_get(CtxObj *a0, NodeObj_09044 *a1);
 void op_mul_m(void *dst, void *a1, void *a2);
 void opus_rt_m_chara(void *dst, u32 a1, float f0, float *a2, float *a3, s32 t0);
 void op_oef2_tex0_get_thunk(void *res, s16 id, void *out);
-void func_01B04818(void *a0, Sub100 *a1, NodeObj_09044 *a2, NodeObj_09044 *a3, void *t0);
+void opus_md_draw_ref_fog(void *a0, Sub100 *a1, NodeObj_09044 *a2, NodeObj_09044 *a3, void *t0);
 int op1_mdc_ref_nolight(ResObj *mdc, Sub100 *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
 void *opus_cmd_md_ref(CtxObj *ctx, CmdObj *cmd)
@@ -135,7 +135,7 @@ void *opus_cmd_md_ref(CtxObj *ctx, CmdObj *cmd)
             op_mul_m(mtx20, mtxA0, ent->p04);
             op_mul_m(mtxC0, mtx60, mtx20);
             op_mul_m(mtx20, mtx80, ent->p04);
-            func_01B04818(ent->p00, s4, s5, s6, sp00);
+            opus_md_draw_ref_fog(ent->p00, s4, s5, s6, sp00);
             ent++;
         }
         cmd = (CmdObj *)((u8 *)cmd + 0x10);

@@ -1,9 +1,9 @@
-extern float D_01B00AC0;
+extern float g_reaper_alpha;
 extern void effect_chr_build_mdc_delhide(void);
 
 int reaper_fade_init(void)
 {
     effect_chr_build_mdc_delhide();
-    D_01B00AC0 = 1.0f;
+    g_reaper_alpha = 1.0f;
     return 1;
 }

@@ -3,7 +3,7 @@
 
 #include "ovl_resident.h"
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B0DBB0;
+extern struct Oef2Hdr g_effect_oef2_data;
 
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
@@ -55,7 +55,7 @@ void spark_death_burst_particles(void)
         sceVu0MulMatrix(&m1[0][0], &m0[0][0], &m1[0][0]);
         sceVu0ApplyMatrix(off, &m1[0][0], off);
         sc = op_random_p(0.02f);
-        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0DBB0, 9, 1));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 1));
         p->pos[0] = base[0] + off[0];
         p->pos[1] = base[1] - 8.0f;
         p->pos[2] = base[2] + off[2];

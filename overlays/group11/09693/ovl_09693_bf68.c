@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern struct Oef2Hdr *D_01B004D8;
+extern struct Oef2Hdr *g_effect_oef2;
 
 extern void power_wave_chr_glow_task(EgoTaskCall *);
 

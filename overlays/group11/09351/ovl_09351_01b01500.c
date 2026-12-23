@@ -2,14 +2,14 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern s32 D_01B0D6B0;
-extern s32 D_01B0D6B4;
+extern s32 g_effect_id;
+extern s32 g_ready_sent;
 
 extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
-extern void func_01B01700(void);
+extern void hellfire_face_map_center(void);
 extern void effect_tex_clut_cue_range(void *, s32, s32);
 extern void effect_sound_cue_range(void *, s32, s32);
 

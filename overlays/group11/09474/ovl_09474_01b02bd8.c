@@ -14,8 +14,8 @@ typedef struct {
     u8 bufE40[0x84];
 } Ovl09474State_01b02bd8;
 
-extern u8 D_01B0A2F8;
-extern Ovl09474State_01b02bd8 *D_01B0A480;
+extern u8 g_particle_mgr;
+extern Ovl09474State_01b02bd8 *g_scene;
 
 extern void yiSetBackColor(void *);
 extern void effect_get_saved_back_color(void *);
@@ -24,13 +24,13 @@ extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void yojimbo_summon_portal_close_fade(void) {
     int c[4];
-    Ovl09474State_01b02bd8 *s = D_01B0A480;
+    Ovl09474State_01b02bd8 *s = g_scene;
     u8 *p = s->bufE40;
 
     effect_screen_fade_gray_start(p, 75, 0, 0.0f, 0.3f);
     *(float *)(p + 0x0C) = 0.0f;
     *(float *)(p + 0x1C) = 1.0f;
-    particle_mgr_free(&D_01B0A2F8, &s->obj[8]);
+    particle_mgr_free(&g_particle_mgr, &s->obj[8]);
     s->obj[1].pos[1] = s->vecCD0[1];
     s->obj[0].pos[1] = s->vecCD0[1];
     s->obj[7].pos[1] += 3000.0f;

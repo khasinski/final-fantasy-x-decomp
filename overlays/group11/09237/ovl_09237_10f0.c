@@ -3,9 +3,9 @@
  */
 #include "rcef_overlay.h"
 
-extern int D_01B00478[];
-extern u8 D_01B00480[0x38];
-extern u8 D_01B01440[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
@@ -39,7 +39,7 @@ void rcef_seq_end_caster_motion0_finish(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B01440, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00478, (struct HeapMgr *)D_01B00480);
+    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0, bad_breath_seq_init_stream2_wait_cue);
     return 0;
 }

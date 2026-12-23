@@ -30,7 +30,7 @@ typedef struct {
 } ArgD438;
 
 extern u8 g_01b00a50[];
-extern void fn_01b0d5d0(void *);
+extern void EgoTgts_get_center(void *);
 
 void EgoGrpPos_visit(CtxD438 *a0) {
     CtxD438 sub;
@@ -60,7 +60,7 @@ void EgoGrpPos_visit(CtxD438 *a0) {
             msg[0] = s0->f30;
             msg[1] = s0->f20;
             msg[2] = g_01b00a50;
-            fn_01b0d5d0(msg);
+            EgoTgts_get_center(msg);
             s0->f2C = 1.0f;
         }
     }

@@ -3,27 +3,27 @@
 /* F5 TU rank 23. The task-free function at 0x01B03E28 shares the registered
  * 09076 implementation, ovl_09076_3480.c. The rest of the TU is in ovl_09053_task2.c. */
 
-extern P8Task *D_01B07B18; /* free ring */
-extern u16 D_01B07B20;     /* free count */
+extern P8Task *g_task_free_ring; /* free ring */
+extern u16 g_task_free_count;     /* free count */
 
 P8Task *effect_task_alloc(P8TaskFn fn)
 {
     P8Task *t;
 
-    if (D_01B07B20 == 0) {
+    if (g_task_free_count == 0) {
         return 0;
     }
-    t = D_01B07B18;
+    t = g_task_free_ring;
     t->prev->next = t->next;
     t->next->prev = t->prev;
-    if (D_01B07B20 > 1) {
-        D_01B07B18 = t->next;
+    if (g_task_free_count > 1) {
+        g_task_free_ring = t->next;
     } else {
-        D_01B07B18 = 0;
+        g_task_free_ring = 0;
     }
     t->group = 0;
     t->arg.value = 0;
-    D_01B07B20--;
+    g_task_free_count--;
     t->fn = fn;
     t->link = 0;
     t->next = 0;

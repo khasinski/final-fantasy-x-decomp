@@ -42,46 +42,46 @@ typedef struct NodeFlagMsg_09194_01b06f20 {
     u8 b5;
 } NodeFlagMsg_09194_01b06f20;
 
-extern void *D_01B0004C;
-extern u8 D_01B00050[];
-extern struct Oef2Hdr *D_01B00668;
-extern s32 D_01B00680;
-extern s32 D_01B00684;
-extern float D_01B00688;
-extern u8 D_01B00690[];
-extern u8 D_01B007A0[];
-extern u8 D_01B007D0[];
-extern u8 D_01B00800[];
-extern u8 D_01B00830[];
-extern void *D_01B00A40;
-extern u8 D_01B00A48[];
-extern u8 D_01B00A60[];
-extern u8 D_01B00A74;
-extern FlagObj_09194_01b06f20 D_01B00A78;
-extern FlagObj_09194_01b06f20 D_01B00A98;
-extern u8 D_01B00AB8[];
-extern u8 D_01B00AD8[];
-extern VecObj_09194_01b06f20 D_01B00B00;
-extern VecObj_09194_01b06f20 D_01B00B30;
-extern NodeObj_09194_01b06f20 D_01B00B60;
-extern VecObj_09194_01b06f20 D_01B00CB0;
-extern VecObj_09194_01b06f20 D_01B00F80;
-extern float D_01B00FB0[4];
-extern float D_01B00FC0[4];
-extern float D_01B00FD0[4];
-extern float D_01B00FE0[4];
-extern struct Chr *D_01B00FF0;
-extern OffsetObj_09194_01b06f20 D_01B01000;
-extern LinkObj_09194_01b06f20 D_01B01050;
-extern VecObj_09194_01b06f20 D_01B011B0;
-extern s32 D_01B011E0;
-extern s32 D_01B011E4;
-extern VecObj_09194_01b06f20 D_01B011F0;
-extern u8 D_01B015C0[];
-extern u8 D_01B17B58[];
-extern void *D_01B17B84;
-extern u8 D_01C0B2A0[];
-extern u8 D_01C8B2A0[];
+extern void *g_packet_buf_start;
+extern u8 g_particle_prop_ops[];
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_caster_id;
+extern s32 g_target_count;
+extern float g_caster_ground_y;
+extern u8 g_target_ids[];
+extern u8 g_root_pos[];
+extern u8 g_ego_unit_scale[];
+extern u8 g_root_rot[];
+extern u8 g_root_mat[];
+extern void *g_target_mdc;
+extern u8 g_precam_task_tag[];
+extern u8 g_task_tag[];
+extern u8 g_ego_visit_mark;
+extern FlagObj_09194_01b06f20 g_scene_root;
+extern FlagObj_09194_01b06f20 g_precam_scene_root;
+extern u8 g_effect_root[];
+extern u8 g_precam_effect_root[];
+extern VecObj_09194_01b06f20 g_caster_pos;
+extern VecObj_09194_01b06f20 g_caster_rot;
+extern NodeObj_09194_01b06f20 g_caster_mat;
+extern VecObj_09194_01b06f20 g_target_center;
+extern VecObj_09194_01b06f20 g_caster_ground_pos;
+extern float g_caster_start_pos[4];
+extern float g_caster_to_target[4];
+extern float g_beam_sweep_start[4];
+extern float g_beam_sweep_vec[4];
+extern struct Chr *g_caster_chr;
+extern OffsetObj_09194_01b06f20 g_beam_origin;
+extern LinkObj_09194_01b06f20 g_caster_bone_mat;
+extern VecObj_09194_01b06f20 g_beam_aim_pos;
+extern s32 g_target_model_kind;
+extern s32 g_target_model_id;
+extern VecObj_09194_01b06f20 g_caster_scale;
+extern u8 g_scene_work_data[];
+extern u8 g_particle_heap_mgr[];
+extern void *g_particle_cfg;
+extern u8 g_work_mem[];
+extern u8 g_mdc_and_packet_buf[];
 
 void Ch_GetPos(struct Chr *, float *, float *, float *);
 int Ch_EnClip(struct Chr *, s32);
@@ -111,13 +111,13 @@ void sceVu0CopyVector(float *, float *);
 void ego_targets_init_battle(void);
 void energy_ray_camera_start(void);
 void energy_ray_scene_start(void *);
-void func_01B0BAC0(void *);
-void func_01B10348(void *);
-void func_01B10818(void *);
-void func_01B10EB0(void *);
-void func_01B11A28(void *);
-void func_01B11AB0(void *);
-void func_01B13FF8(void *);
+void EgoCtrl_init(void *);
+void EgoVec_init(void *);
+void EgoRtPos2_init(void *);
+void EgoIVec_init(void *);
+void EgoChrMat_init(void *);
+void EgoChrMat_visit_thunk(void *);
+void EgoBoneMat_init(void *);
 void EgoTaskTag_init(void *);
 
 typedef struct { void *obj; } PtrMsg_09194_01b06f20;
@@ -128,19 +128,19 @@ typedef struct { LinkObj_09194_01b06f20 *obj; FlagObj_09194_01b06f20 *grp; void 
 typedef struct { NodeObj_09194_01b06f20 *obj; FlagObj_09194_01b06f20 *grp; void *res; VecObj_09194_01b06f20 *pos; VecObj_09194_01b06f20 *rot; VecObj_09194_01b06f20 *scale; } NodeMsg_09194_01b06f20;
 
 static __inline__ void call_func_01B16A18(void *a) { PtrMsg_09194_01b06f20 m; m.obj = a; EgoTaskTag_init(&m); }
-static __inline__ void call_func_01B0BAC0(void *a, s32 b) { InitMsg_09194_01b06f20 m; m.obj = a; m.arg = b; func_01B0BAC0(&m); }
-static __inline__ void call_func_01B10348(void *a, FlagObj_09194_01b06f20 *b) { AttachMsg_09194_01b06f20 m; m.obj = a; m.grp = b; func_01B10348(&m); }
-static __inline__ void call_func_01B10EB0(void *a, FlagObj_09194_01b06f20 *b) { AttachMsg_09194_01b06f20 m; m.obj = a; m.grp = b; func_01B10EB0(&m); }
-static __inline__ void call_func_01B10818(OffsetObj_09194_01b06f20 *a, FlagObj_09194_01b06f20 *b, LinkObj_09194_01b06f20 *c) { OffsetMsg_09194_01b06f20 m; m.obj = a; m.grp = b; m.link = c; func_01B10818(&m); }
-static __inline__ void call_func_01B13FF8(LinkObj_09194_01b06f20 *a, FlagObj_09194_01b06f20 *b, void *c, void *d, void *e) { LinkMsg_09194_01b06f20 m; m.obj = a; m.grp = b; m.a = c; m.b = d; m.c = e; func_01B13FF8(&m); }
-static __inline__ void call_func_01B11A28(NodeObj_09194_01b06f20 *a, FlagObj_09194_01b06f20 *b, void *c, VecObj_09194_01b06f20 *d, VecObj_09194_01b06f20 *e, VecObj_09194_01b06f20 *f) { NodeMsg_09194_01b06f20 m; m.obj = a; m.grp = b; m.res = c; m.pos = d; m.rot = e; m.scale = f; func_01B11A28(&m); }
+static __inline__ void call_func_01B0BAC0(void *a, s32 b) { InitMsg_09194_01b06f20 m; m.obj = a; m.arg = b; EgoCtrl_init(&m); }
+static __inline__ void call_func_01B10348(void *a, FlagObj_09194_01b06f20 *b) { AttachMsg_09194_01b06f20 m; m.obj = a; m.grp = b; EgoVec_init(&m); }
+static __inline__ void call_func_01B10EB0(void *a, FlagObj_09194_01b06f20 *b) { AttachMsg_09194_01b06f20 m; m.obj = a; m.grp = b; EgoIVec_init(&m); }
+static __inline__ void call_func_01B10818(OffsetObj_09194_01b06f20 *a, FlagObj_09194_01b06f20 *b, LinkObj_09194_01b06f20 *c) { OffsetMsg_09194_01b06f20 m; m.obj = a; m.grp = b; m.link = c; EgoRtPos2_init(&m); }
+static __inline__ void call_func_01B13FF8(LinkObj_09194_01b06f20 *a, FlagObj_09194_01b06f20 *b, void *c, void *d, void *e) { LinkMsg_09194_01b06f20 m; m.obj = a; m.grp = b; m.a = c; m.b = d; m.c = e; EgoBoneMat_init(&m); }
+static __inline__ void call_func_01B11A28(NodeObj_09194_01b06f20 *a, FlagObj_09194_01b06f20 *b, void *c, VecObj_09194_01b06f20 *d, VecObj_09194_01b06f20 *e, VecObj_09194_01b06f20 *f) { NodeMsg_09194_01b06f20 m; m.obj = a; m.grp = b; m.res = c; m.pos = d; m.rot = e; m.scale = f; EgoChrMat_init(&m); }
 
 static __inline__ void call_func_01B11AB0(void *node, u8 b)
 {
     NodeFlagMsg_09194_01b06f20 m;
     m.node = node;
     m.b5 = b;
-    func_01B11AB0(&m);
+    EgoChrMat_visit_thunk(&m);
 }
 
 #define SHARED_FN calc_center
@@ -159,164 +159,164 @@ s32 energy_ray_init(void)
     __asm__("" : "=m"(dir[0]));
     ego_targets_init_battle();
     {
-        u8 *base = D_01C8B2A0;
-        D_01B00A40 = base;
-        D_01B0004C = base + 0x48000;
+        u8 *base = g_mdc_and_packet_buf;
+        g_target_mdc = base;
+        g_packet_buf_start = base + 0x48000;
     }
 
-    call_func_01B16A18(D_01B00A60);
+    call_func_01B16A18(g_task_tag);
 
-    call_func_01B16A18(D_01B00A48);
+    call_func_01B16A18(g_precam_task_tag);
 
-    call_func_01B0BAC0(&D_01B00A78, 0);
-    D_01B00A78.b1B = 1;
+    call_func_01B0BAC0(&g_scene_root, 0);
+    g_scene_root.b1B = 1;
 
-    call_func_01B0BAC0(&D_01B00A98, 0);
-    D_01B00A98.b1B = 1;
+    call_func_01B0BAC0(&g_precam_scene_root, 0);
+    g_precam_scene_root.b1B = 1;
 
-    call_func_01B0BAC0(D_01B00AB8, 0);
+    call_func_01B0BAC0(g_effect_root, 0);
 
-    call_func_01B0BAC0(D_01B00AD8, 0);
+    call_func_01B0BAC0(g_precam_effect_root, 0);
 
-    MsGetChrPos(D_01B00680, D_01B00FB0);
-    D_01B00FB0[3] = 1.0f;
+    MsGetChrPos(g_caster_id, g_caster_start_pos);
+    g_caster_start_pos[3] = 1.0f;
 
-    call_func_01B10348(&D_01B00F80, &D_01B00A78);
+    call_func_01B10348(&g_caster_ground_pos, &g_scene_root);
 
-    sceVu0CopyVector(D_01B00F80.v20, D_01B00FB0);
-    D_01B00F80.v20[1] = D_01B00688;
+    sceVu0CopyVector(g_caster_ground_pos.v20, g_caster_start_pos);
+    g_caster_ground_pos.v20[1] = g_caster_ground_y;
 
-    D_01B00FF0 = MsGetChrHandle(D_01B00680);
+    g_caster_chr = MsGetChrHandle(g_caster_id);
 
-    call_func_01B10348(&D_01B00CB0, &D_01B00A78);
+    call_func_01B10348(&g_target_center, &g_scene_root);
 
-    calc_center(D_01B00CB0.v20);
+    calc_center(g_target_center.v20);
 
-    call_func_01B10EB0(&D_01B00B30, &D_01B00A78);
-    *(s32 *)&D_01B00B30.v20[0] = 0;
+    call_func_01B10EB0(&g_caster_rot, &g_scene_root);
+    *(s32 *)&g_caster_rot.v20[0] = 0;
 
-    MsGetChrDir(D_01B00680, &angle);
-    *(s32 *)&D_01B00B30.v20[2] = 0;
-    *(s32 *)&D_01B00B30.v20[1] = (s32)((4.712389f - angle) * 32768.0f / 3.1415927f);
+    MsGetChrDir(g_caster_id, &angle);
+    *(s32 *)&g_caster_rot.v20[2] = 0;
+    *(s32 *)&g_caster_rot.v20[1] = (s32)((4.712389f - angle) * 32768.0f / 3.1415927f);
 
-    call_func_01B10348(&D_01B00B00, &D_01B00A78);
+    call_func_01B10348(&g_caster_pos, &g_scene_root);
 
-    Ch_GetPos(D_01B00FF0, &D_01B00B00.v20[0], &D_01B00B00.v20[1], &D_01B00B00.v20[2]);
-    D_01B00B00.v20[3] = 1.0f;
+    Ch_GetPos(g_caster_chr, &g_caster_pos.v20[0], &g_caster_pos.v20[1], &g_caster_pos.v20[2]);
+    g_caster_pos.v20[3] = 1.0f;
 
-    call_func_01B10348(&D_01B011F0, &D_01B00A78);
-    D_01B011F0.v20[0] = Ch_GetScaleX(D_01B00FF0);
-    D_01B011F0.v20[1] = Ch_GetScaleY(D_01B00FF0);
-    D_01B011F0.v20[2] = Ch_GetScaleZ(D_01B00FF0);
-    D_01B011F0.v20[3] = Ch_GetDataScale(D_01B00FF0);
+    call_func_01B10348(&g_caster_scale, &g_scene_root);
+    g_caster_scale.v20[0] = Ch_GetScaleX(g_caster_chr);
+    g_caster_scale.v20[1] = Ch_GetScaleY(g_caster_chr);
+    g_caster_scale.v20[2] = Ch_GetScaleZ(g_caster_chr);
+    g_caster_scale.v20[3] = Ch_GetDataScale(g_caster_chr);
 
-    call_func_01B11A28(&D_01B00B60, &D_01B00A78, D_01B00830, &D_01B00B00, &D_01B00B30, &D_01B011F0);
-    D_01B00B60.b14C = 1;
+    call_func_01B11A28(&g_caster_mat, &g_scene_root, g_root_mat, &g_caster_pos, &g_caster_rot, &g_caster_scale);
+    g_caster_mat.b14C = 1;
 
-    call_func_01B11AB0(&D_01B00B60, D_01B00A74);
+    call_func_01B11AB0(&g_caster_mat, g_ego_visit_mark);
 
-    call_func_01B13FF8(&D_01B01050, &D_01B00A78, D_01B007A0, D_01B00800, D_01B007D0);
-    D_01B01050.kind = 0x10;
-    D_01B01050.handle = D_01B00FF0;
+    call_func_01B13FF8(&g_caster_bone_mat, &g_scene_root, g_root_pos, g_root_rot, g_ego_unit_scale);
+    g_caster_bone_mat.kind = 0x10;
+    g_caster_bone_mat.handle = g_caster_chr;
 
-    call_func_01B10818(&D_01B01000, &D_01B00A78, &D_01B01050);
-    D_01B01000.v30[0] = -0.3f;
-    D_01B01000.v30[1] = -0.2f;
-    D_01B01000.v30[2] = 0.0f;
+    call_func_01B10818(&g_beam_origin, &g_scene_root, &g_caster_bone_mat);
+    g_beam_origin.v30[0] = -0.3f;
+    g_beam_origin.v30[1] = -0.2f;
+    g_beam_origin.v30[2] = 0.0f;
 
-    sceVu0SubVector(D_01B00FC0, D_01B00CB0.v20, D_01B00FB0);
+    sceVu0SubVector(g_caster_to_target, g_target_center.v20, g_caster_start_pos);
 
-    call_func_01B10348(&D_01B011B0, &D_01B00A78);
+    call_func_01B10348(&g_beam_aim_pos, &g_scene_root);
 
-    sceVu0Normalize(dir, D_01B00FC0);
+    sceVu0Normalize(dir, g_caster_to_target);
     dir[3] = dir[0];
     dir[0] = dir[2];
     dir[2] = -dir[3];
-    ofs[1] = D_01B00688;
+    ofs[1] = g_caster_ground_y;
     ofs[3] = 0.0f;
 
-    switch (D_01B011E4 = MsGetChrModelID(D_01B00690[0])) {
+    switch (g_target_model_id = MsGetChrModelID(g_target_ids[0])) {
     case 0x1088:
-        D_01B011E0 = 1;
+        g_target_model_kind = 1;
         ofs[0] = dir[0] * 300.0f;
         ofs[2] = dir[2] * 300.0f;
-        sceVu0AddVector(D_01B00FD0, D_01B00CB0.v20, ofs);
+        sceVu0AddVector(g_beam_sweep_start, g_target_center.v20, ofs);
         ofs[0] = dir[0] * 200.0f;
         ofs[2] = dir[2] * 200.0f;
-        sceVu0SubVector(ofs, D_01B00CB0.v20, ofs);
+        sceVu0SubVector(ofs, g_target_center.v20, ofs);
         break;
     case 0x1089:
-        D_01B011E0 = 1;
+        g_target_model_kind = 1;
         ofs[0] = dir[0] * -200.0f;
         ofs[2] = dir[2] * -200.0f;
-        sceVu0AddVector(D_01B00FD0, D_01B00CB0.v20, ofs);
+        sceVu0AddVector(g_beam_sweep_start, g_target_center.v20, ofs);
         ofs[0] = dir[0] * -300.0f;
         ofs[2] = dir[2] * -300.0f;
-        sceVu0SubVector(ofs, D_01B00CB0.v20, ofs);
+        sceVu0SubVector(ofs, g_target_center.v20, ofs);
         break;
     case 0x108C:
-        D_01B011E0 = 1;
+        g_target_model_kind = 1;
         goto common; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x1071:
-        D_01B011E0 = 1;
-        switch (MsGetChrMotionLevel(D_01B00690[0])) {
+        g_target_model_kind = 1;
+        switch (MsGetChrMotionLevel(g_target_ids[0])) {
         case 0:
             ofs[0] = dir[0] * 220.0f;
             ofs[2] = dir[2] * 220.0f;
-            D_01B00CB0.v20[1] -= 160.0f;
-            sceVu0AddVector(D_01B00FD0, D_01B00CB0.v20, ofs);
+            g_target_center.v20[1] -= 160.0f;
+            sceVu0AddVector(g_beam_sweep_start, g_target_center.v20, ofs);
             ofs[0] = dir[0] * 10.0f;
             ofs[2] = dir[2] * 10.0f;
-            sceVu0SubVector(ofs, D_01B00CB0.v20, ofs);
+            sceVu0SubVector(ofs, g_target_center.v20, ofs);
             break;
         case 2:
             ofs[0] = dir[0] * 220.0f;
             ofs[2] = dir[2] * 220.0f;
-            D_01B00CB0.v20[1] -= 120.0f;
-            sceVu0AddVector(D_01B00FD0, D_01B00CB0.v20, ofs);
+            g_target_center.v20[1] -= 120.0f;
+            sceVu0AddVector(g_beam_sweep_start, g_target_center.v20, ofs);
             ofs[0] = dir[0] * 10.0f;
             ofs[2] = dir[2] * 10.0f;
-            sceVu0SubVector(ofs, D_01B00CB0.v20, ofs);
+            sceVu0SubVector(ofs, g_target_center.v20, ofs);
             break;
         default:
             goto common; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
     case 0x106B:
-        D_01B011E0 = 2;
+        g_target_model_kind = 2;
         goto common; /* DEBT(GOTO): preserve ee-gcc CFG */
     default:
-        D_01B011E0 = 0;
+        g_target_model_kind = 0;
     common:
         ofs[0] = dir[0] * 90.0f;
         ofs[2] = dir[2] * 90.0f;
-        sceVu0AddVector(D_01B00FD0, D_01B00CB0.v20, ofs);
+        sceVu0AddVector(g_beam_sweep_start, g_target_center.v20, ofs);
         ofs[0] = dir[0] * 120.0f;
         ofs[2] = dir[2] * 120.0f;
-        sceVu0SubVector(ofs, D_01B00CB0.v20, ofs);
+        sceVu0SubVector(ofs, g_target_center.v20, ofs);
         break;
     }
 
-    sceVu0SubVector(D_01B00FE0, ofs, D_01B00FD0);
-    D_01B00FE0[1] = 0.0f;
+    sceVu0SubVector(g_beam_sweep_vec, ofs, g_beam_sweep_start);
+    g_beam_sweep_vec[1] = 0.0f;
 
-    op_oef2_set2(D_01B00668);
-    D_01B17B84 = op_oef2_a_get(D_01B00668, 8, 0);
+    op_oef2_set2(g_effect_oef2);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
 
-    _pppInitData(D_01B17B84, D_01B00050);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
 
-    pppInitEnv(D_01B17B58, D_01B17B84, D_01C0B2A0, 0x80000);
+    pppInitEnv(g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x80000);
 
-    op_oef2_tex_clut_cue_multi(D_01B00668, 0, 1000, 2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
 
-    op_oef2_sound_cue_multi(D_01B00668, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
 
-    op_oef2_stream_cue(op_oef2_a_get(D_01B00668, 6, 4), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 4), 0, 2);
 
-    energy_ray_scene_start(D_01B015C0);
+    energy_ray_scene_start(g_scene_work_data);
 
     energy_ray_camera_start();
 
-    Ch_EnClip(D_01B00FF0, 0);
+    Ch_EnClip(g_caster_chr, 0);
     return 0;
 }

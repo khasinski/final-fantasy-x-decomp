@@ -9,8 +9,8 @@
     "functions": 15,
     "discovered_code_bytes": 1556,
     "syms": {
-      "D_01B01370": "0x01B01370",
-      "D_01B01374": "0x01B01374",
+      "g_shell_obj": "0x01B01370",
+      "g_smoke_trail_frames_left": "0x01B01374",
       "mortar_shell_arc_par_task": "0x01B00D68",
       "mortar_ground_blast_par_task": "0x01B011B0"
     },
@@ -45,11 +45,11 @@
     "functions": 4,
     "discovered_code_bytes": 600,
     "syms": {
-      "D_01B006F8": "0x01B006F8",
-      "D_01B00700": "0x01B00700",
-      "D_01B01370": "0x01B01370",
-      "D_01B01374": "0x01B01374",
-      "D_01B01380": "0x01B01380",
+      "g_particle_prop_ops_tbl": "0x01B006F8",
+      "g_particle_heap_mgr": "0x01B00700",
+      "g_shell_obj": "0x01B01370",
+      "g_smoke_trail_frames_left": "0x01B01374",
+      "g_effect_oef2_packet": "0x01B01380",
       "mortar_seq_init_wait_cue": "0x01B00738",
       "rcef_seq_task_finish": "0x01B00BE8"
     },

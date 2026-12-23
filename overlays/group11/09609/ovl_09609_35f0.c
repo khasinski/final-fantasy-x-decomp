@@ -28,8 +28,8 @@ typedef struct {
     s32 state;
 } SlotMgr35F0;
 
-extern SlotMgr35F0 D_01B0DF88;
-extern Oef2Hdr D_01C03DD0;
+extern SlotMgr35F0 g_reels_slot;
+extern Oef2Hdr g_tex_se_oef2_data;
 
 extern s32 reels_slot_get_symbol(Reel35F0 *);
 extern void effect_gs_set_test_always(void);
@@ -62,13 +62,13 @@ void reels_slot_draw_result_strip(ReelGroup35F0 *grp, s32 x, s32 y) {
 }
 
 void reels_slot_draw(void *arg0, void *arg1) {
-    SlotMgr35F0 *mgr = &D_01B0DF88;
+    SlotMgr35F0 *mgr = &g_reels_slot;
     ReelGroup35F0 *g;
     s32 i, j;
 
     for (i = 0xC; i < 0x17; i++) {
-        op_oef2_texture_load(op_oef2_a_get(&D_01C03DD0, 2, i), 0);
-        op_oef2_clut_load(op_oef2_a_get(&D_01C03DD0, 3, i), 0);
+        op_oef2_texture_load(op_oef2_a_get(&g_tex_se_oef2_data, 2, i), 0);
+        op_oef2_clut_load(op_oef2_a_get(&g_tex_se_oef2_data, 3, i), 0);
     }
 
     effect_gs_set_test_always();

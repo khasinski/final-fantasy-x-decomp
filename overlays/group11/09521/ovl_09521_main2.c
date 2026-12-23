@@ -21,41 +21,41 @@ typedef struct RenderCfg {
     } u;
 } RenderCfg;
 
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B00428[];
-extern u8 D_01B00440[];
-extern u8 D_01B00470[];
-extern u8 D_01B004A0[];
-extern u8 D_01B004D0[];
-extern void *D_01B004F4;
-extern void *D_01B004F8;
-extern void *D_01B004FC;
-extern int D_01B00504;
-extern void *D_01B00508;
-extern HeapCfg *D_01B0050C;
-extern HeapMgr D_01B00510;
-extern void *D_01B009C0;
-extern RenderCfg D_01B009D0;
-extern PBuf D_01B00A00[2];
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_s1_effect_timeline[];
+extern u8 g_s2_effect_timeline[];
+extern u8 g_s3_effect_timeline[];
+extern u8 g_s4_effect_timeline[];
+extern u8 g_s5_effect_timeline[];
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern void *g_anim_particle_packet_buf;
+extern int g_effect_id;
+extern void *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern void *g_splash_shape_anim;
+extern RenderCfg g_shape_draw_work;
+extern PBuf g_splash_particles[2];
 
-extern PPool_09521_main2 D_01B18100[2];
-extern struct Chr *D_01B181E0;
-extern struct Chr *D_01B181E4;
-extern u8 D_01B181F0[];
-extern u8 D_01B18300[];
-extern u8 D_01B18410[];
-extern u8 D_01B18520[];
-extern u8 D_01B18630[];
+extern PPool_09521_main2 g_splash_particle_pools[2];
+extern struct Chr *g_tidus_chr;
+extern struct Chr *g_monster1_chr;
+extern u8 g_s1_tt_scene[];
+extern u8 g_s2_tt_scene[];
+extern u8 g_s3_tt_scene[];
+extern u8 g_s4_tt_scene[];
+extern u8 g_s5_tt_scene[];
 
-extern char D_01B1B0D8[];
-extern char D_01B1B0E8[];
-extern char D_01B1B0F8[];
-extern u8 D_01B1B260[];
-extern u8 D_01B5E7D0[];
+extern char g_msg_op_effect_init[];
+extern char g_msg_pc_tidus[];
+extern char g_msg_monster1[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 void besaid_splash_spawn_ball_spray(void *, void *, float *);
-int func_01B1A348(char *, ...);
-void func_01B1A378(char *);
+int effect_debug_log(char *, ...);
+void effect_debug_error(char *);
 void anim_particle_pool_init(void *, void *, int);
 void anim_particle_pool_set_forces(void *, int, float, float);
 void timed_effect_ring_init(void *, void *, int);
@@ -68,51 +68,51 @@ int besaid_splash_emit_ball_spray(void)
     float v[4];
     int i;
 
-    Ch_ElemGetPos(D_01B181E4, 0, 0, (struct Vec4 *)v);
+    Ch_ElemGetPos(g_monster1_chr, 0, 0, (struct Vec4 *)v);
     for (i = 0; i < 83; i++) {
-        besaid_splash_spawn_ball_spray(&D_01B18100[1], D_01B009C0, v);
+        besaid_splash_spawn_ball_spray(&g_splash_particle_pools[1], g_splash_shape_anim, v);
     }
     return 1;
 }
 
 int besaid_splash_effect_init(int a0)
 {
-    u8 *mem = D_01B5E7D0;
+    u8 *mem = g_work_mem;
     int i;
 
-    D_01B004F4 = mem;
-    D_01B004F8 = mem + 0x80000;
-    D_01B004FC = (u8 *)D_01B004F8 + 0x80000;
-    func_01B1A348(D_01B1B0D8);
-    D_01B00504 = a0;
-    D_01B00508 = D_01B1B260;
-    op_oef2_set2(D_01B1B260);
-    op_oef2_tex_clut_cue_multi(D_01B00508, 0, 1000, 0x2000);
-    D_01B0050C = P8ParticleConfig(D_01B00508, 0);
-    _pppInitData(D_01B0050C, D_01B00040);
-    pppInitEnv(&D_01B00510, D_01B0050C, D_01B004F4, 0x80000);
-    BindParticleResources(&D_01B00510, D_01B0050C);
-    timed_effect_ring_init(D_01B181F0, D_01B00428, 1);
-    timed_effect_ring_init(D_01B18300, D_01B00440, 2);
-    timed_effect_ring_init(D_01B18410, D_01B00470, 2);
-    timed_effect_ring_init(D_01B18520, D_01B004A0, 2);
-    timed_effect_ring_init(D_01B18630, D_01B004D0, 1);
-    D_01B181E0 = AtelGetCharHandleFromBindPC2(0);
-    if (D_01B181E0 == 0) {
-        func_01B1A378(D_01B1B0E8);
+    g_particle_heap_buf = mem;
+    g_ppp_packet_buf = mem + 0x80000;
+    g_anim_particle_packet_buf = (u8 *)g_ppp_packet_buf + 0x80000;
+    effect_debug_log(g_msg_op_effect_init);
+    g_effect_id = a0;
+    g_effect_oef2 = g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2_data);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    timed_effect_ring_init(g_s1_tt_scene, g_s1_effect_timeline, 1);
+    timed_effect_ring_init(g_s2_tt_scene, g_s2_effect_timeline, 2);
+    timed_effect_ring_init(g_s3_tt_scene, g_s3_effect_timeline, 2);
+    timed_effect_ring_init(g_s4_tt_scene, g_s4_effect_timeline, 2);
+    timed_effect_ring_init(g_s5_tt_scene, g_s5_effect_timeline, 1);
+    g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
+    if (g_tidus_chr == 0) {
+        effect_debug_error(g_msg_pc_tidus);
     }
-    D_01B181E4 = AtelGetCharHandleFromBindPC2(0x14);
-    if (D_01B181E4 == 0) {
-        func_01B1A378(D_01B1B0F8);
+    g_monster1_chr = AtelGetCharHandleFromBindPC2(0x14);
+    if (g_monster1_chr == 0) {
+        effect_debug_error(g_msg_monster1);
     }
-    D_01B009C0 = op_oef2_a_get(D_01B00508, 4, 0);
-    memset(&D_01B009D0, 0, 0x30);
-    D_01B009D0.u.s.h02 = 0x80;
-    D_01B009D0.u.s.w04 = 0x80808080;
+    g_splash_shape_anim = op_oef2_a_get(g_effect_oef2, 4, 0);
+    memset(&g_shape_draw_work, 0, 0x30);
+    g_shape_draw_work.u.s.h02 = 0x80;
+    g_shape_draw_work.u.s.w04 = 0x80808080;
     for (i = 0; i < 2; i++) {
-        anim_particle_pool_init(&D_01B18100[i], &D_01B00A00[i], 0xFA);
-        anim_particle_pool_set_forces(&D_01B18100[i], 0, 0.1f, 0.0f);
+        anim_particle_pool_init(&g_splash_particle_pools[i], &g_splash_particles[i], 0xFA);
+        anim_particle_pool_set_forces(&g_splash_particle_pools[i], 0, 0.1f, 0.0f);
     }
-    anim_particle_pool_set_forces(&D_01B18100[1], 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(&g_splash_particle_pools[1], 0, 0.0f, 0.0f);
     return 1;
 }

@@ -1,6 +1,6 @@
 #include "scene.h"
 
-extern int D_01B093BC;
+extern int g_limit_mode;
 
 u8 *MsGetBattleList(int a0, int *a1);
 int effect_target_get_chr_id(int a0);
@@ -9,12 +9,12 @@ void MsEffectChrMotionIn(int a0);
 
 void tornado_burst_free(void)
 {
-    particle_mgr_free(&D_01B092E0, &D_01B093A8->objects[3]);
+    particle_mgr_free(&g_particle_mgr, &g_scene->objects[3]);
 }
 
 int tornado_is_overdrive_miss(void)
 {
-    return D_01B093BC == 0;
+    return g_limit_mode == 0;
 }
 
 void effect_allies_motion_out(void)

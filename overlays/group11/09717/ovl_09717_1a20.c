@@ -95,22 +95,22 @@ typedef struct {
     int w38;
 } OvlEvt;
 
-extern P8PppMgr g_ovl_9888;
-extern void *g_ovl_98c8;
-extern void *g_ovl_98cc;
-extern EffectScript g_ovl_98d0;
-extern EffectScript g_ovl_9930;
-extern Ovl09717Work *g_ovl_998c;
-extern void *g_ovl_9990;
-extern u8 g_work_1beb540[];
-extern int g_ovl_1540[2];
-extern void *g_ovl_1754;
-extern u8 g_data_0040[];
-extern EffectScriptWord g_data_0f40[];
-extern EffectScriptWord g_data_0f90[];
-extern OvlTbl660 g_tbl_0660[];
-extern float g_tbl_0c20[][4];
-extern OvlTblD00 g_tbl_0d00[];
+extern P8PppMgr g_particle_mgr;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern EffectScript g_offset_y_script;
+extern EffectScript g_scene_script;
+extern Ovl09717Work *g_scene_work;
+extern void *g_shape_packet_buf;
+extern u8 g_work_mem[];
+extern int g_targets[2];
+extern void *g_shape_packet_ptr;
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_offset_y_script_code[];
+extern EffectScriptWord g_scene_script_code[];
+extern OvlTbl660 g_particle_params[];
+extern float g_burst_positions[][4];
+extern OvlTblD00 g_screen_shake_params[];
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
@@ -146,20 +146,20 @@ int tanker_explosion_start(void)
     P8PppMgr *mgr;
     P8Task *t;
 
-    p = g_work_1beb540;
-    g_ovl_98c8 = p;
-    g_ovl_98cc = p + 0x100000;
-    g_ovl_9990 = p + 0x200000;
-    g_ovl_998c = (Ovl09717Work *)(p + 0x230000);
-    g_ovl_1540[0] = 20;
-    g_ovl_1540[1] = 0;
-    effect_targets_init_field(g_ovl_9880);
-    mgr = &g_ovl_9888;
-    mgr->cfg = P8ParticleConfig(&g_ovl_f140, 0);
-    particle_mgr_init(mgr, g_data_0040, g_ovl_98c8, 0x100000);
+    p = g_work_mem;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x100000;
+    g_shape_packet_buf = p + 0x200000;
+    g_scene_work = (Ovl09717Work *)(p + 0x230000);
+    g_targets[0] = 20;
+    g_targets[1] = 0;
+    effect_targets_init_field(g_effect_id);
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x100000);
     tanker_explosion_reset_done_flag();
-    effect_script_start(&g_ovl_98d0, g_data_0f40);
-    effect_script_start(&g_ovl_9930, g_data_0f90);
+    effect_script_start(&g_offset_y_script, g_offset_y_script_code);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     t = effect_task_alloc(tanker_explosion_script_update_task);
     t->group = 1;
     effect_task_enqueue(t);
@@ -174,11 +174,11 @@ void tanker_explosion_script_update_task(P8Task *a0)
 {
     Ovl09717Work *w;
 
-    w = g_ovl_998c;
+    w = g_scene_work;
     shape_draw_work_reset();
-    g_ovl_1754 = g_ovl_9990;
-    effect_script_run(&g_ovl_98d0);
-    if (effect_script_run(&g_ovl_9930)) {
+    g_shape_packet_ptr = g_shape_packet_buf;
+    effect_script_run(&g_offset_y_script);
+    if (effect_script_run(&g_scene_script)) {
         w->w5EC4 = 1;
         tanker_explosion_free_all_particles();
         effect_task_free(a0);
@@ -189,20 +189,20 @@ void tanker_explosion_particle_update_task(P8Task *task)
 {
     Ovl09717Work *w;
 
-    w = g_ovl_998c;
-    if (particle_mgr_update(&g_ovl_9888, g_ovl_98cc) == 1 && w->w5EC4 == 1) {
-        MsEffectTerminate(g_ovl_9880);
+    w = g_scene_work;
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && w->w5EC4 == 1) {
+        MsEffectTerminate(g_effect_id);
     }
 }
 
 void tanker_explosion_reset_done_flag(void)
 {
-    g_ovl_998c->w5EC4 = 0;
+    g_scene_work->w5EC4 = 0;
 }
 
 void tanker_explosion_free_all_particles(void)
 {
-    particle_mgr_free_all(&g_ovl_9888);
+    particle_mgr_free_all(&g_particle_mgr);
 }
 
 void tanker_explosion_spawn_debris_particle(void)
@@ -211,7 +211,7 @@ void tanker_explosion_spawn_debris_particle(void)
 
     p = animated_particle_pool_alloc();
     if (p != 0) {
-        shape_player_init(&p->animation, op_oef2_a_get(&g_ovl_f140, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
         effect_target_get_bone_pos(-1, 10, 0, p);
         p->pos[0] += op_random(2.0f);
         p->pos[2] += op_random(2.0f);
@@ -234,9 +234,9 @@ Ovl09717Obj *tanker_explosion_start_table_particle(int idx)
     OvlTbl660 *t;
     Ovl09717Obj *obj;
 
-    t = &g_tbl_0660[idx];
-    obj = &g_ovl_998c->objs[idx];
-    particle_mgr_start(&g_ovl_9888, obj, t->w18, 0, 0, 0, t->f10);
+    t = &g_particle_params[idx];
+    obj = &g_scene_work->objs[idx];
+    particle_mgr_start(&g_particle_mgr, obj, t->w18, 0, 0, 0, t->f10);
     MMI_COPY_VEC_A3(obj->pos, t->pos);
     obj->fC4 = t->f14;
     return obj;
@@ -249,7 +249,7 @@ void tanker_explosion_evt_start_particle(OvlEvt *e)
 
 void tanker_explosion_evt_free_particle(OvlEvt *e)
 {
-    particle_mgr_free(&g_ovl_9888, &g_ovl_998c->objs[e->w30]);
+    particle_mgr_free(&g_particle_mgr, &g_scene_work->objs[e->w30]);
 }
 
 void tanker_explosion_camera_front_cb(Ovl09717Obj *obj)
@@ -279,7 +279,7 @@ void tanker_explosion_start_white_flash(void)
     Ovl09717Work *w;
     ColorTrack *fl;
 
-    w = g_ovl_998c;
+    w = g_scene_work;
     w->objs[0].p104 = tanker_explosion_camera_front_cb;
     w->objs[0].b126 = 2;
 
@@ -312,7 +312,7 @@ void tanker_explosion_start_afterglow_flash(void)
 {
     ColorTrack *fl;
 
-    fl = &g_ovl_998c->flashes[2];
+    fl = &g_scene_work->flashes[2];
     fl->start[0] = fl->start[1] = fl->start[2] = 0x80;
     fl->start[3] = 0x80;
     fl->end[0] = 0x80;
@@ -392,7 +392,7 @@ void tanker_explosion_start_blast_cluster_b(void)
 
 void tanker_explosion_sync_scroll_cb(Ovl09717Obj *obj)
 {
-    obj->fE4 = g_ovl_998c->f5EC0;
+    obj->fE4 = g_scene_work->f5EC0;
 }
 
 void tanker_explosion_start_scroll_particle(int idx)
@@ -430,7 +430,7 @@ void tanker_explosion_start_main_blast_wave(void)
 
 void tanker_explosion_sync_scroll_fade_16f_cb(Ovl09717Obj *obj)
 {
-    obj->fE4 = g_ovl_998c->f5EC0;
+    obj->fE4 = g_scene_work->f5EC0;
     tanker_explosion_particle_fade_step(obj, 16);
 }
 
@@ -444,14 +444,14 @@ void tanker_explosion_evt_spawn_burst_pair(OvlEvt *e)
 
     idx = e->w34;
     k = idx * 2;
-    obj = &g_ovl_998c->objs2[k];
-    pos = g_tbl_0c20[idx];
+    obj = &g_scene_work->objs2[k];
+    pos = g_burst_positions[idx];
     f = (op_random(0.1f) + 1.0f) * 0.3f;
-    particle_mgr_start(&g_ovl_9888, obj, 5, 0, 0, 0, f);
+    particle_mgr_start(&g_particle_mgr, obj, 5, 0, 0, 0, f);
     MMI_COPY_VEC_A3(obj->pos, pos);
     obj++;
     f = (op_random(0.1f) + 1.0f) * 0.3f;
-    particle_mgr_start(&g_ovl_9888, obj, 7, 30, 0, 0, f);
+    particle_mgr_start(&g_particle_mgr, obj, 7, 30, 0, 0, f);
     MMI_COPY_VEC_A3(obj->pos, pos);
     obj->p104 = tanker_explosion_sync_scroll_fade_16f_cb;
     obj->w120 = 36;
@@ -464,8 +464,8 @@ void tanker_explosion_evt_start_shake(OvlEvt *e)
     int idx;
 
     idx = e->w38;
-    lt = &g_ovl_998c->lights[idx];
-    t = &g_tbl_0d00[idx];
+    lt = &g_scene_work->lights[idx];
+    t = &g_screen_shake_params[idx];
     effect_screen_shake_start(lt, t->w18);
     lt->curve[0][0] = t->f00;
     lt->delay = t->w1C;
@@ -481,7 +481,7 @@ void tanker_explosion_start_zoom_blur(void)
 {
     OvlFadeObj *f;
 
-    f = &g_ovl_998c->fade;
+    f = &g_scene_work->fade;
     f->bF0 = 0x80;
     f->bF1 = 0x80;
     f->bF2 = 0x80;
@@ -497,7 +497,7 @@ void tanker_explosion_start_zoom_blur(void)
 
 void tanker_explosion_start_blur_fade_out(void)
 {
-    BlurTrack *b = &g_ovl_998c->blur0;
+    BlurTrack *b = &g_scene_work->blur0;
     b->onFinish = 0;
     b->start = 80;
     b->end = 0;
@@ -507,7 +507,7 @@ void tanker_explosion_start_blur_fade_out(void)
 
 void tanker_explosion_start_blur_fade_in(void)
 {
-    BlurTrack *b = &g_ovl_998c->blur1;
+    BlurTrack *b = &g_scene_work->blur1;
     b->onFinish = 0;
     b->start = 0;
     b->end = 60;
@@ -517,20 +517,20 @@ void tanker_explosion_start_blur_fade_in(void)
 
 void tanker_explosion_scroll_reset(void)
 {
-    g_ovl_998c->f5EC0 = 0.0f;
+    g_scene_work->f5EC0 = 0.0f;
 }
 
 void tanker_explosion_scroll_step(void)
 {
-    g_ovl_998c->f5EC0 += 0.2f;
+    g_scene_work->f5EC0 += 0.2f;
 }
 
 void tanker_explosion_scroll_set_60(void)
 {
-    g_ovl_998c->f5EC0 = 60.0f;
+    g_scene_work->f5EC0 = 60.0f;
 }
 
 void tanker_explosion_scroll_set_78(void)
 {
-    g_ovl_998c->f5EC0 = 78.0f;
+    g_scene_work->f5EC0 = 78.0f;
 }

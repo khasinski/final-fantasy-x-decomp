@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 
-extern u8 g_ovl_dat_cf0[];
-extern u8 g_ovl_dat_c30[];
-extern u8 g_ovl_dat_be8[];
-extern u8 g_ovl_dat_c08[];
-extern void *g_ovl_ptr_810;
-extern void *g_ovl_ptr_814;
+extern u8 g_target_group[];
+extern u8 g_bg_light[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
+extern void *g_effect_id;
+extern void *g_caster_id;
 
 extern void EgoTgts_init(void *msg);
-extern void fn_ovl_8d58(void *msg);
+extern void EgoBgVal_init(void *msg);
 extern void EgoBgVal_start_fade(void *msg);
 extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void EgoListItm_unlink(void *msg);
@@ -55,7 +55,7 @@ static __inline__ void call_8d58(void *a, void *b) {
     void *m[2];
     m[0] = a;
     m[1] = b;
-    fn_ovl_8d58(m);
+    EgoBgVal_init(m);
 }
 
 static __inline__ void call_8e88(void *a, void *b, float c) {
@@ -94,16 +94,16 @@ typedef struct {
 
 void thundaga_fury_scene_task(void **arg) {
     Ovl9483Ctx *ctx = (Ovl9483Ctx *)arg[1];
-    Ovl9483Cf0 *cf0 = (Ovl9483Cf0 *)g_ovl_dat_cf0;
-    u8 *c30 = g_ovl_dat_c30;
+    Ovl9483Cf0 *cf0 = (Ovl9483Cf0 *)g_target_group;
+    u8 *c30 = g_bg_light;
     int i;
     int dummy;
     void *m_end;
 
     switch (ctx->state) {
     case 0:
-        call_4a08(cf0, g_ovl_dat_be8, g_ovl_ptr_810, 0, 1);
-        call_8d58(c30, g_ovl_dat_c08);
+        call_4a08(cf0, g_scene_root, g_effect_id, 0, 1);
+        call_8d58(c30, g_effect_root);
         *(float *)(c30 + 108) = 0.3f;
         *(float *)(c30 + 104) = 0.3f;
         *(float *)(c30 + 100) = 0.3f;
@@ -116,7 +116,7 @@ void thundaga_fury_scene_task(void **arg) {
     case 10:
         ctx->total = 0;
         for (i = 0; i < cf0->count; i++) {
-            int n = fn_sys_1bb3f0(g_ovl_ptr_814, *(void **)(cf0->items[i] + 84), &dummy, &dummy, &dummy);
+            int n = fn_sys_1bb3f0(g_caster_id, *(void **)(cf0->items[i] + 84), &dummy, &dummy, &dummy);
             ctx->counts[i] = n;
             ctx->total += n;
         }
@@ -149,7 +149,7 @@ void thundaga_fury_scene_task(void **arg) {
                         (fn_sys_1aced8() - 0.99f) * 0.4f + 0.8f);
             ctx->total -= 1;
             if (ctx->total == 0) {
-                fn_sys_1cdd38(g_ovl_ptr_810);
+                fn_sys_1cdd38(g_effect_id);
                 ctx->frame = 0;
                 ctx->state += 1;
                 break;
@@ -176,8 +176,8 @@ void thundaga_fury_scene_task(void **arg) {
         ctx->state = 10000;
         break;
     case 10000:
-        if (fn_sys_1ce1a8(g_ovl_ptr_814) != 0) {
-            fn_sys_1ce2f0(g_ovl_ptr_814, 0);
+        if (fn_sys_1ce1a8(g_caster_id) != 0) {
+            fn_sys_1ce2f0(g_caster_id, 0);
             m_end = arg[0];
             EgoListItm_unlink(&m_end);
         }

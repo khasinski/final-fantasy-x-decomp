@@ -8,14 +8,14 @@ static __inline__ void SHARED_FN(float *dst)
     s32 n;
 
     n = 0;
-    sceVu0CopyVector(origin, D_01B00FB0);
+    sceVu0CopyVector(origin, g_caster_start_pos);
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;
     sum[3] = 1.0f;
-    for (i = 0; i < D_01B00684; i++) {
-        if (MsEffectGetTargetFlag(D_01B00690[i])) {
-            MsGetChrBtlPos(D_01B00690[i], pos);
+    for (i = 0; i < g_target_count; i++) {
+        if (MsEffectGetTargetFlag(g_target_ids[i])) {
+            MsGetChrBtlPos(g_target_ids[i], pos);
             OVL_VEC3_SUB(pos, pos, origin);
             OVL_VEC3_ADD(sum, sum, pos);
             n++;

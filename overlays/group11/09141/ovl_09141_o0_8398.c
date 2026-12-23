@@ -15,13 +15,13 @@ typedef struct {
     EgoChrAng *p; /* 0x00 */
 } Ovl9141Arg8398;
 
-extern EgoClass D_01B01110; /* EgoChrAng */
-extern void EgoIVec_init(Ovl9141Arg8398 *arg);
+extern EgoClass g_ego_chr_ang_class; /* EgoChrAng */
+extern void EgoChrAng_init_base(Ovl9141Arg8398 *arg);
 
 void EgoChrAng_init(Ovl9141Arg8398 *arg)
 {
-    EgoIVec_init(arg);
-    arg->p->klass = &D_01B01110;
+    EgoChrAng_init_base(arg);
+    arg->p->klass = &g_ego_chr_ang_class;
     arg->p->w20 = 0;
-    *(unsigned long *)((u8 *)arg->p + 0x28) = 0; /* DEBT(CAST): -O0 requires explicit addiu; direct member access shrinks .text by 4B */
+    *arg->p->d28 = 0;
 }

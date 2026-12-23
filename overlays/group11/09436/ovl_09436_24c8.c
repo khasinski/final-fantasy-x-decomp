@@ -13,9 +13,9 @@ typedef struct {
     s32 count;
 } Cnt24C8;
 
-extern u8 D_01B00770[];
-extern u8 D_01B00788[];
-extern Cnt24C8 D_01B008F8;
+extern u8 g_explosion_success_sound_cmds[];
+extern u8 g_explosion_miss_sound_cmds[];
+extern Cnt24C8 g_targets;
 
 extern void effect_color_flash_start(void *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
@@ -57,7 +57,7 @@ typedef struct {
 } Item24C8;
 
 void energy_rain_explosion_start(void) {
-    u8 *s = D_01B09358;
+    u8 *s = g_scene_work;
     s32 idx;
     void *tbl;
     u8 *obj;
@@ -69,18 +69,18 @@ void energy_rain_explosion_start(void) {
 
     if (*(s32 *)(s + 0x54C0) != 0) {
         idx = 3;
-        tbl = D_01B00770;
+        tbl = g_explosion_success_sound_cmds;
     } else {
         idx = 10;
-        tbl = D_01B00788;
+        tbl = g_explosion_miss_sound_cmds;
     }
 
     obj = s + idx * 0x130;
-    particle_mgr_start(D_01B09290, obj, idx, 0, 0, 0, 0.3f);
+    particle_mgr_start(g_particle_mgr, obj, idx, 0, 0, 0, 0.3f);
     *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
     copy_vec(obj + 0xD0, s + 0xFC0);
     *(float *)(obj + 0xD4) -= 0.5f;
-    effect_sound_seq_init(s + 0x5460, D_01B10360, tbl);
+    effect_sound_seq_init(s + 0x5460, g_effect_oef2_data, tbl);
     *(void **)(obj + 0x110) = s + 0x5460;
 
     p = s + 0x1090;
@@ -108,7 +108,7 @@ void energy_rain_explosion_start(void) {
     s1->curve[0][0] = 0.0f;
 
     it = (Item24C8 *)(s + 0x4D20);
-    for (i = 0; i < D_01B008F8.count; i++, it++) {
+    for (i = 0; i < g_targets.count; i++, it++) {
         s32 dur;
         float half_neg;
         s32 st;

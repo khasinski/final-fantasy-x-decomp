@@ -3,7 +3,7 @@
 
 void effect_targets_init_field(int arg)
 {
-    P7Targets *t = &D_01B005A0;
+    P7Targets *t = &g_targets;
     int i;
     int chr;
 

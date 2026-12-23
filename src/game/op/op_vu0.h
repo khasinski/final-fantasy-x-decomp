@@ -30,41 +30,24 @@
      DMA_GIF_CHANNEL->chcr.word = 0x105)
 #endif
 
-/* One step of filling four parallel tables with the quadword q: stores it at all four pointers and advances a and b;
- * OP_FILL4_NEXT advances the other two. */
+/* One step of filling four parallel tables with the quadword q: stores it at all four pointers and advances
+ * them. One statement: the two nops before the branch of the original loops are the compiler's padding of a short loop, which
+ * counts a statement as one instruction. */
 #if VU0_ASM
-#define OP_FILL4_STORE(q, a, b, c, d) \
-    __asm__ volatile("sq %2, 0(%3)\n\tsq %2, 0(%4)\n\tsq %2, 0(%5)\n\tsq %2, 0(%6)\n\taddi %0, %0, 0x10\n\taddi %1, %1, 0x10" \
-                     : "+r"(a), "+r"(b) : "r"(q), "r"(a), "r"(b), "r"(c), "r"(d) : "memory")
-#define OP_FILL4_NEXT(c, d) __asm__ volatile("addi %0, %0, 0x10\n\taddi %1, %1, 0x10" : "+r"(c), "+r"(d))
+#define OP_FILL4(q, a, b, c, d) \
+    __asm__ volatile("sq %4, 0(%0)\n\tsq %4, 0(%1)\n\tsq %4, 0(%2)\n\tsq %4, 0(%3)\n\t" \
+                     "addi %0, %0, 0x10\n\taddi %1, %1, 0x10\n\taddi %2, %2, 0x10\n\taddi %3, %3, 0x10" \
+                     : "+r"(a), "+r"(b), "+r"(c), "+r"(d) : "r"(q) : "memory")
 #else
-#define OP_FILL4_STORE(q, a, b, c, d) \
-    (*(u_long128 *)(a) = *(u_long128 *)(b) = *(u_long128 *)(c) = *(u_long128 *)(d) = (q), (a) += 0x10, (b) += 0x10)
-#define OP_FILL4_NEXT(c, d) ((c) += 0x10, (d) += 0x10)
+#define OP_FILL4(q, a, b, c, d) \
+    (*(u_long128 *)(a) = *(u_long128 *)(b) = *(u_long128 *)(c) = *(u_long128 *)(d) = (q), \
+     (a) += 0x10, (b) += 0x10, (c) += 0x10, (d) += 0x10)
 #endif
 
 /* ---- colours ---- */
 
-/* out = the four floats at base + off, limited to 0..255, as an RGBA word. tmp is an integer scratch variable. */
-#if VU0_ASM
-#define OP_CLAMP_RGBA(out, base, off, tmp) \
-    { \
-        VU0_LQC2(31, off, base); \
-        tmp = 0x437F0000U; \
-        __asm__ volatile( \
-            "ctc2.ni %1, $vi21\n\t" \
-            "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
-            "vminii.xyzw $vf31, $vf31, I\n\t" \
-            "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
-            "vftoi0.xyzw $vf31, $vf31\n\t" \
-            "qmfc2.ni %0, $vf31\n\t" \
-            "ppach %0, $0, %0\n\t" \
-            "ppacb %0, $0, %0" \
-            : "=r"(out) \
-            : "r"(tmp)); \
-    }
-#else
-#define OP_CLAMP_RGBA(out, base, off, tmp) ((out) = vu0m_pack_rgba((const u8 *)(base) + (off)))
+#if !VU0_ASM
+/* the four floats at color, limited to 0..255, as an RGBA word */
 static inline u32 vu0m_pack_rgba(const void *color)
 {
     Vu0Vec v = vu0m_ftoiv(vu0m_clampv(vu0m_load(color), 0.0f, 255.0f, 4), 0, 4);
@@ -427,15 +410,7 @@ static inline void OP_MIRROR_END(void *out, const void *a, const void *d, const 
 }
 #endif
 
-/* Texture coordinates for a GS packet: q = (s, t, 1, 0) from st, the pair of floats that op_tex0_texel_to_stq returned.
- * The original moves the whole register, in which that function left all four lanes. q is a u_long128. */
-#if VU0_ASM
-#define OP_STQ_RESULT(q, st) __asm__ volatile("por %0, $0, %1" : "=r"(q) : "r"(st))
-#else
-#define OP_STQ_RESULT(q, st) ((q) = (u_long128)0x3F800000 << 64 | (u64)(st))
-#endif
-
-/* *(pkt + 0xC0) = q + (1, 1, 0, 0) for such a q */
+/* *(pkt + 0xC0) = q + (1, 1, 0, 0). q holds the texture coordinates (s, t, 1, 0) of a GS packet as a u_long128. */
 #if VU0_ASM
 #define OP_STORE_ST_PLUS_ONE(pkt, q) \
     __asm__ volatile( \

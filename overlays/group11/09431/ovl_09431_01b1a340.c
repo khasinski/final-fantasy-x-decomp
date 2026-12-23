@@ -22,24 +22,24 @@ retry:
         if (query.arrived) {
             ParticlePath *path = query.path->pathState.path;
 
-            ego_vec_init(&bolt->hitPos, &D_01B00B08);
+            ego_vec_init(&bolt->hitPos, &g_scene_root);
             KeVu0CopyVecXYZ(&bolt->hitPos.v, path->samples[path->lastIndex]);
             bolt->hitPos.v.w = 1.0f;
-            ego_vec_init(&bolt->hitScale, &D_01B00B08);
+            ego_vec_init(&bolt->hitScale, &g_scene_root);
             sceVu0CopyVector(&bolt->hitScale.v, &bolt->scale.v);
             bolt->hitScale.v.w *= 0.65f;
-            ego_std_mat_init(&bolt->hitMat, &D_01B00B08, &D_01B008E0, &bolt->hitPos, &D_01B008B0, &bolt->hitScale);
-            ego_part_init(&bolt->hitPart, &D_01B00B28, &bolt->hitMat, D_01B2E0D4, &D_01B2E0A8, 3);
+            ego_std_mat_init(&bolt->hitMat, &g_scene_root, &g_root_mat, &bolt->hitPos, &g_root_rot, &bolt->hitScale);
+            ego_part_init(&bolt->hitPart, &g_effect_root, &bolt->hitMat, g_particle_cfg, &g_particle_heap_mgr, 3);
 
             if (bolt->hitAll) {
                 for (i = 0; i < bolt->targets->count; i++) {
                     LaserTarget *target = LASER_TARGET(bolt->targets, i);
 
-                    MsDamageSetMotion(target->chr.id, D_01B006A0[MsRnd() & 1], 1);
-                    MsSetDamage(D_01B00730, bolt->targets->chrs[i].id, 6);
+                    MsDamageSetMotion(target->chr.id, g_damage_motion_kinds[MsRnd() & 1], 1);
+                    MsSetDamage(g_caster_id, bolt->targets->chrs[i].id, 6);
                 }
             } else {
-                MsDamageSetMotion(bolt->target->id, D_01B006A0[MsRnd() & 1], 1);
+                MsDamageSetMotion(bolt->target->id, g_damage_motion_kinds[MsRnd() & 1], 1);
             }
             bolt->state = 0x1000;
         }

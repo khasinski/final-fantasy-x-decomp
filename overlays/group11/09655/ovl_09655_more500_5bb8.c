@@ -1,15 +1,15 @@
 #include "scene_objects.h"
 
-extern SceneSlot64 D_01B10A70[512];
-extern int D_01B18A70, D_01B18A74;
+extern SceneSlot64 g_line_trail_pool[512];
+extern int g_line_trail_next_index, g_line_trail_wrap_index;
 
 void scene_slot64_pool_clear(void)
 {
     int i;
-    SceneSlot64 *p = D_01B10A70;
+    SceneSlot64 *p = g_line_trail_pool;
     for (i = 512; i != 0; i--, p++) {
         p->active = 0;
     }
-    D_01B18A70 = 0;
-    D_01B18A74 = 0;
+    g_line_trail_next_index = 0;
+    g_line_trail_wrap_index = 0;
 }

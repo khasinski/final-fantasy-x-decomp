@@ -1,6 +1,6 @@
 #include "ego.h"
 
-extern EgoClass D_01B0ADC0; /* EgdBlur */
+extern EgoClass g_egd_blur_class; /* EgdBlur */
 
 typedef struct EgdBlur {
     EgoClass *klass;
@@ -26,7 +26,7 @@ void EgdBlur_init_zero_flag(Arg10060 *a0)
     EgdBlur *a1 = a0->obj;
     EgdBlur *a2 = a0->parent;
 
-    a1->klass = &D_01B0ADC0;
+    a1->klass = &g_egd_blur_class;
     a1->flag_1a = 0xFF;
     a1->head = a1;
     a1->tail = a1;

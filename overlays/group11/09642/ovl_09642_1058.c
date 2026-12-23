@@ -8,14 +8,14 @@ static __inline__ void copy_vec4_a3(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern void *D_01B00BC4;
-extern EffectScript D_01B09028;
-extern EffectScript D_01B09088;
-extern P8Motion D_01B090E8;
-extern P8Motion D_01B09108;
-extern P8Motion D_01B09128;
-extern Scene9642 *D_01B09148;
-extern void *D_01B0914C;
+extern void *g_shape_packet_ptr;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern P8Motion g_yuna_motion_seq;
+extern P8Motion g_caster_motion_seq;
+extern P8Motion g_cloak_motion_seq;
+extern Scene9642 *g_scene_work;
+extern void *g_shape_packet_buf;
 
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
@@ -25,20 +25,20 @@ extern int effect_script_run(EffectScript *);
 
 void shiva_summon_short_script_task(P8Task *a0)
 {
-    Scene9642 *w = D_01B09148;
+    Scene9642 *w = g_scene_work;
     int r;
 
     shape_draw_work_reset();
-    D_01B00BC4 = D_01B0914C;
-    r = effect_script_run(&D_01B09028);
-    effect_script_run(&D_01B09088);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    r = effect_script_run(&g_scene_script);
+    effect_script_run(&g_camera_script);
     if (r == 0) {
         copy_vec4_a3(w->transforms[0].r[3].f, w->poses[0].position.f);
         copy_vec4_a3(w->transforms[1].r[3].f, w->poses[1].position.f);
         copy_vec4_a3(w->transforms[2].r[3].f, w->poses[2].position.f);
-        effect_motion_seq_update(&D_01B090E8);
-        effect_motion_seq_update(&D_01B09108);
-        effect_motion_seq_update(&D_01B09128);
+        effect_motion_seq_update(&g_yuna_motion_seq);
+        effect_motion_seq_update(&g_caster_motion_seq);
+        effect_motion_seq_update(&g_cloak_motion_seq);
         effect_camera_update_all();
     } else {
         w->finished = 1;

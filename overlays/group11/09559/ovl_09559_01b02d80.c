@@ -2,8 +2,8 @@
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
-extern int D_01B000E0;
-extern char D_01B0B4E0[];
+extern int g_camera_marker_enabled;
+extern char g_msg_field_len[];
 extern char D_01B0B520[];
 extern char D_01B0B548[];
 extern char D_01B0B558[];
@@ -20,15 +20,15 @@ extern char D_01B0B618[];
 extern char D_01B0B630[];
 extern char D_01B0B640[];
 extern char D_01B0B650[];
-extern int D_01B0BAFC;
+extern int g_effect_camera_id;
 extern Vec3 D_01B0BFC0[];
 extern Vec3 D_01B0C2C0[];
 extern float D_01B0C5C0[];
 extern float D_01B0C6C0[];
-extern int D_01B0C7C0;
+extern int g_camera_edit_last_key;
 
-int func_01B023D8(int);
-int func_01B02408(int);
+int scene_pad_get_held(int);
+int scene_pad_get_trigger(int);
 int effect_camera_get_active_index(void);
 void effect_camera_set_active(int);
 SceneCamera *scene_camera_get_slot(int);
@@ -55,13 +55,13 @@ static inline void wrap_add(float *p, float d)
 }
 
 #define SHARED_FN scene_camera_debug_edit_update
-#define SHARED_S1 func_01B023D8
-#define SHARED_S2 func_01B02408
+#define SHARED_S1 scene_pad_get_held
+#define SHARED_S2 scene_pad_get_trigger
 #define SHARED_S3 D_01B0B520
 #define SHARED_S4 D_01B0B548
 #define SHARED_S5 effect_camera_get_active_index
 #define SHARED_S6 effect_camera_set_active
-#define SHARED_S7 D_01B000E0
+#define SHARED_S7 g_camera_marker_enabled
 #define SHARED_S8 scene_camera_get_slot
 #define SHARED_S9 D_01B0B558
 #define SHARED_S10 D_01B0B568
@@ -71,7 +71,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S14 D_01B0B5A0
 #define SHARED_S15 D_01B0B5B8
 #define SHARED_S16 D_01B0B5D0
-#define SHARED_S17 D_01B0C7C0
+#define SHARED_S17 g_camera_edit_last_key
 #define SHARED_S18 effect_camera_track_set_table
 #define SHARED_S19 D_01B0BFC0
 #define SHARED_S20 D_01B0C2C0
@@ -84,8 +84,8 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S27 D_01B0B608
 #define SHARED_S28 D_01B0B618
 #define SHARED_S29 effect_get_map_center
-#define SHARED_S30 D_01B0BAFC
-#define SHARED_S31 D_01B0B4E0
+#define SHARED_S30 g_effect_camera_id
+#define SHARED_S31 g_msg_field_len
 #define SHARED_S32 vec3_distance
 #define SHARED_S33 D_01B0B630
 #define SHARED_S34 D_01B0B640

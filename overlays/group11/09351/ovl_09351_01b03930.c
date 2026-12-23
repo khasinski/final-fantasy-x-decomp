@@ -1,9 +1,9 @@
 #include "model_particle_scene.h"
 #include "ovl_resident.h"
 
-extern u8 D_01B0D6B8[];
-extern ParticleModel D_01B0E080[];
-extern ParticleScene9351 *D_01B0E828;
+extern u8 g_particle_mgr[];
+extern ParticleModel g_fireball_charge_models[];
+extern ParticleScene9351 *g_scene_work;
 extern void hellfire_mouth_charge_update(ParticleModel *);
 extern void hellfire_fireball_launch_update(ParticleModel *);
 
@@ -12,18 +12,18 @@ extern void effect_screen_blur_start(BlurTrack *, s32);
 
 void hellfire_fireball_charge_start(void)
 {
-    ParticleScene9351 *scene = D_01B0E828;
-    ParticleModel *model = D_01B0E080;
+    ParticleScene9351 *scene = g_scene_work;
+    ParticleModel *model = g_fireball_charge_models;
     ParticleModelMotion *motion;
     BlurTrack *blur;
 
-    particle_mgr_start(D_01B0D6B8, model, 8, 0, 0, 0, 0.04f);
+    particle_mgr_start(g_particle_mgr, model, 8, 0, 0, 0, 0.04f);
     model->pitch = scene->facing[0];
     model->update = hellfire_mouth_charge_update;
     model->heading = scene->facing[1];
 
     model++;
-    particle_mgr_start(D_01B0D6B8, model, 9, 0xF, 0, 0, 0.0f);
+    particle_mgr_start(g_particle_mgr, model, 9, 0xF, 0, 0, 0.0f);
     model->pitch = scene->facing[0];
     model->update = hellfire_fireball_launch_update;
     model->heading = scene->facing[1];

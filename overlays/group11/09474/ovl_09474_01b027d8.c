@@ -39,9 +39,9 @@ typedef struct {
     int fED0;
 } Ovl09474State_01b027d8;
 
-extern u8 D_01B0A2F8;
-extern Ovl09474State_01b027d8 *D_01B0A480;
-extern int D_01B0A48C;
+extern u8 g_particle_mgr;
+extern Ovl09474State_01b027d8 *g_scene;
+extern int g_warp_grid_hook_id;
 
 extern void sceVu0CopyVectorXYZ(void *, void *);
 extern void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1);
@@ -49,20 +49,20 @@ extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_color_flash_start(void *, int);
 
 void yojimbo_summon_warp_grid_start(void) {
-    Ovl09474State_01b027d8 *s = D_01B0A480;
-    D_01B0A48C = op_func_after_ot3d_set(yojimbo_summon_warp_grid_cb, 0, 0, 0);
+    Ovl09474State_01b027d8 *s = g_scene;
+    g_warp_grid_hook_id = op_func_after_ot3d_set(yojimbo_summon_warp_grid_cb, 0, 0, 0);
     s->fECC = 50;
     s->fED0 = 0;
 }
 
 void yojimbo_summon_portal_open_start(void) {
     int c[4];
-    Ovl09474State_01b027d8 *s = D_01B0A480;
+    Ovl09474State_01b027d8 *s = g_scene;
     Ovl09474Obj_01b027d8 *obj;
     u8 *p;
 
     obj = &s->obj[8];
-    particle_mgr_start(&D_01B0A2F8, obj, 8, 0, 0, 0, 0.01f);
+    particle_mgr_start(&g_particle_mgr, obj, 8, 0, 0, 0, 0.01f);
     copy_vec(obj->pos, s->vecCD0);
     obj->rotC0[0] = -1.57079637f;
     obj->rotC0[1] = s->fEC8;
@@ -92,7 +92,7 @@ void yojimbo_summon_portal_open_start(void) {
 void yojimbo_summon_emit_point_light(Ovl09474Arg *a0, Ovl09474Obj_01b027d8 *a1) {
     float mat[16];
     float v[4];
-    Ovl09474State_01b027d8 *s = D_01B0A480;
+    Ovl09474State_01b027d8 *s = g_scene;
     int idx = a0->p08->b0E;
     float *src = a0->p164;
     float *dst1 = s->vecBD0[idx];

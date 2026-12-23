@@ -14,7 +14,7 @@ retry:
         /* fallthrough */
     case 1:
         if (o->timer <= 0) {
-            ego_part_init(&o->particle, &D_01B00908, &o->transform, D_01B11CDC, &D_01B11CB0, 5);
+            ego_part_init(&o->particle, &g_effect_root, &o->transform, g_particle_cfg, &g_particle_heap_mgr, 5);
             o->state++;
         }
         break;

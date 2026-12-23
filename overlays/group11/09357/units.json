@@ -387,18 +387,18 @@
     "discovered_code_bytes": 2264,
     "syms": {
       "D_00313CB0": "0x00313CB0",
-      "D_01B00518": "0x01B00518",
-      "D_01B00520": "0x01B00520",
-      "D_01B01108": "0x01B01108",
-      "D_01B0110C": "0x01B0110C",
-      "D_01B01110": "0x01B01110",
-      "D_01B01118": "0x01B01118",
-      "D_01B0111C": "0x01B0111C",
-      "D_01B01124": "0x01B01124",
-      "D_01B01128": "0x01B01128",
-      "D_01B0112C": "0x01B0112C",
-      "D_01B01130": "0x01B01130",
-      "func_01B00558": "0x01B00558"
+      "g_particle_prop_ops_tbl": "0x01B00518",
+      "g_particle_heap_mgr": "0x01B00520",
+      "g_middle_target_index": "0x01B01108",
+      "g_first_target_index": "0x01B0110C",
+      "g_last_target_index": "0x01B01110",
+      "g_target_yaws_deg": "0x01B01118",
+      "g_first_target_yaw_deg": "0x01B0111C",
+      "g_flame_length_scale": "0x01B01124",
+      "g_stream1_sweep_frame": "0x01B01128",
+      "g_stream2_sweep_frame": "0x01B0112C",
+      "g_effect_oef2_packet": "0x01B01130",
+      "flamethrower_init_aim_seq": "0x01B00558"
     },
     "cflags": [
       "-O2"
@@ -410,18 +410,18 @@
         "text_end": "0x01B01040",
         "syms": {
           "D_00313CB0": "0x00313CB0",
-          "D_01B00518": "0x01B00518",
-          "D_01B00520": "0x01B00520",
-          "D_01B01108": "0x01B01108",
-          "D_01B0110C": "0x01B0110C",
-          "D_01B01110": "0x01B01110",
-          "D_01B01118": "0x01B01118",
-          "D_01B0111C": "0x01B0111C",
-          "D_01B01124": "0x01B01124",
-          "D_01B01128": "0x01B01128",
-          "D_01B0112C": "0x01B0112C",
-          "D_01B01130": "0x01B01130",
-          "func_01B00558": "0x01B00558"
+          "g_particle_prop_ops_tbl": "0x01B00518",
+          "g_particle_heap_mgr": "0x01B00520",
+          "g_middle_target_index": "0x01B01108",
+          "g_first_target_index": "0x01B0110C",
+          "g_last_target_index": "0x01B01110",
+          "g_target_yaws_deg": "0x01B01118",
+          "g_first_target_yaw_deg": "0x01B0111C",
+          "g_flame_length_scale": "0x01B01124",
+          "g_stream1_sweep_frame": "0x01B01128",
+          "g_stream2_sweep_frame": "0x01B0112C",
+          "g_effect_oef2_packet": "0x01B01130",
+          "flamethrower_init_aim_seq": "0x01B00558"
         }
       }
     ]

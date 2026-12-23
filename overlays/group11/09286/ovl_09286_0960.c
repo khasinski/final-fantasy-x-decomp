@@ -16,18 +16,18 @@ typedef struct {
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
-extern u8 g_ovl_dat_0040[];
-extern int g_ovl_tab_0478[];
-extern u8 g_ovl_dat_0498[];
-extern u8 g_ovl_dat_04b0[];
-extern const P8MotCmd g_ovl_dat_04e8[];
-extern P8Motion g_ovl_5a58;
-extern Ovl09286State g_ovl_state;
-extern void *g_ovl_5ab0;
+extern u8 g_particle_prop_ops[];
+extern int g_throw_delay_frames[];
+extern u8 g_hit_sound_cmds[];
+extern u8 g_thrown_item_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern Ovl09286State g_thrown_item_arc;
+extern void *g_shape_packet_buf;
 extern P8PppMgr g_ovl_mgr;
-extern P8PObj g_ovl_ctx[];
-extern void *g_ovl_5d60;
-extern void *g_ovl_5d64;
+extern P8PObj g_particles[];
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
 
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
@@ -56,22 +56,22 @@ int thrown_item_arc_spark_scene_init(void)
     int idx;
     int val;
 
-    g_ovl_5d60 = p;
-    g_ovl_5d64 = p + 0x40000;
-    g_ovl_5ab0 = p + 0x140000;
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_shape_packet_buf = p + 0x140000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_5d60, 0x40000);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    state = &g_ovl_state;
+    state = &g_thrown_item_arc;
     idx = effect_get_caster_chr_id();
-    ctx = g_ovl_ctx;
-    val = g_ovl_tab_0478[idx];
+    ctx = g_particles;
+    val = g_throw_delay_frames[idx];
 
     particle_mgr_start(mgr, ctx, 0, val - 1, 0, 0, 0.12f);
     effect_target_get_pos(-1, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
-    effect_sound_seq_init(p + 0x163000, g_ovl_res, g_ovl_dat_04b0);
+    effect_sound_seq_init(p + 0x163000, g_ovl_res, g_thrown_item_sound_cmds);
     ctx->attachment = p + 0x163000;
     effect_targets_get_center_pos(&v);
 
@@ -80,14 +80,14 @@ int thrown_item_arc_spark_scene_init(void)
     effect_target_get_pos(0, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     MMI_COPY_VEC_A3(ctx->trans.f, &v);
-    effect_sound_seq_init(p + 0x163040, g_ovl_res, g_ovl_dat_0498);
+    effect_sound_seq_init(p + 0x163040, g_ovl_res, g_hit_sound_cmds);
     ctx->attachment = p + 0x163040;
 
     MMI_COPY_VEC_A3_SRC_FIRST(&state->vec00, &v);
     state->w24 = val;
     state->w28 = idx;
     state->w20 = 0;
-    effect_motion_seq_init(-1, &g_ovl_5a58, g_ovl_dat_04e8);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
 
     t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;

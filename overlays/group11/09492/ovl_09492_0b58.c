@@ -1,16 +1,15 @@
 #include "scene.h"
 #include "p8_particle_setup.h"
 
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B00558[];
-extern void *D_01B00884;
-extern int D_01B08FC8;
-extern int D_01B09010;
-extern void *D_01B09014;
-extern EffectScript D_01B09018;
-extern void *D_01B0909C;
-extern u8 D_01B0EA20[];
-extern u8 D_01B71000[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern void *g_shape_packet_ptr;
+extern int g_effect_id;
+extern int g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern void *g_shape_packet_buf;
+extern u8 g_work_mem[];
 
 extern void MsEffectTerminate(int);
 extern void slice_dice_uw_init_state(void);
@@ -33,18 +32,18 @@ void slice_dice_particle_task(P8Task *);
 
 int slice_dice_scene_start(void)
 {
-    u8 *base = D_01B71000;
-    P8PppMgr *ctx = &D_01B08FD0;
+    u8 *base = g_work_mem;
+    P8PppMgr *particles = &g_particle_mgr;
     P8Task *t;
 
-    D_01B09014 = base + 0x40000;
-    D_01B09010 = 0;
-    D_01B0909C = base + 0x140000;
-    D_01B09098 = (TargetScene *)(base + 0x190000);
-    ctx->cfg = P8ParticleConfig(D_01B0EA20, 0);
-    particle_mgr_init(ctx, D_01B00040, base, 0x40000);
+    g_ppp_packet_buf = base + 0x40000;
+    g_particle_heap_buf = 0;
+    g_shape_packet_buf = base + 0x140000;
+    g_scene = (TargetScene *)(base + 0x190000);
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, base, 0x40000);
     slice_dice_uw_init_state();
-    effect_script_start(&D_01B09018, D_01B00558);
+    effect_script_start(&g_scene_script, g_scene_script_code);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(slice_dice_script_task);
     t->group = 1;
@@ -56,29 +55,29 @@ int slice_dice_scene_start(void)
     return 0;
 }
 
-void slice_dice_script_task(P8Task *a0)
+void slice_dice_script_task(P8Task *task)
 {
-    TargetScene *w = D_01B09098;
-    int r0;
-    int r1;
+    TargetScene *scene = g_scene;
+    int scriptDone;
+    int motionDone;
 
     shape_draw_work_reset();
-    D_01B00884 = D_01B0909C;
-    r0 = effect_script_run(&D_01B09018);
-    r1 = effect_motion_seq_update(&D_01B09078);
-    if (r0 != 0 && r1 != 0) {
-        w->done = 1;
+    g_shape_packet_ptr = g_shape_packet_buf;
+    scriptDone = effect_script_run(&g_scene_script);
+    motionDone = effect_motion_seq_update(&g_motion_seq);
+    if (scriptDone != 0 && motionDone != 0) {
+        scene->done = 1;
         slice_dice_restore_target_weights();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
 void slice_dice_particle_task(P8Task *task)
 {
-    TargetScene *w = D_01B09098;
-    int r = particle_mgr_update(&D_01B08FD0, D_01B09014);
+    TargetScene *scene = g_scene;
+    int idle = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
 
-    if (r == 1 && animated_particle_pool_get_active_count() == 0 && w->done == 1) {
-        MsEffectTerminate(D_01B08FC8);
+    if (idle == 1 && animated_particle_pool_get_active_count() == 0 && scene->done == 1) {
+        MsEffectTerminate(g_effect_id);
     }
 }

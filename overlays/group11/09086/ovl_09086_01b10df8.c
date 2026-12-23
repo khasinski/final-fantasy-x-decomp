@@ -19,11 +19,11 @@ struct Msg10DF8 {
     u8 pad06[0x0A];
 };
 
-extern void func_01B110F8(Msg10DF8 *);
+extern void EgoVec_visit(Msg10DF8 *);
 
 void EgoRtPos_visit(register Msg10DF8 *s0)
 {
-    func_01B110F8(s0);
+    EgoVec_visit(s0);
     if (!(s0->flags & 1)) {
         return;
     }

@@ -3,53 +3,53 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern T6_PrOps D_01B00040;
-extern u8 D_01B004A0;
-extern void *D_01B00540;
-extern void *D_01B00550;
-extern HeapCfg *D_01B0055C;
-extern HeapMgr D_01B00560;
-extern struct Chr *D_01B00854;
-extern u8 D_01B00878;
-extern char D_01B02B30[];
-extern char D_01B02B40[];
-extern char D_01B02B50[];
-extern char D_01B02B68[];
-extern char D_01B02B80[];
-extern char D_01B02B98[];
-extern u8 D_01B02D10;
-extern u8 D_01B92010;
+extern T6_PrOps g_particle_prop_ops;
+extern u8 g_effect_timeline;
+extern void *g_particle_heap_buf;
+extern void *g_anim_particle_buf;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern struct Chr *g_monster2_chr;
+extern u8 g_tt_scene;
+extern char g_msg_op_effect_init[];
+extern char g_msg_heap_per[];
+extern char g_msg_packet_per[];
+extern char g_msg_packet_oanm[];
+extern char g_msg_workmem_per[];
+extern char g_msg_monster2[];
+extern u8 g_effect_oef2_data;
+extern u8 g_work_mem;
 
-extern int func_01B01E48(char *, ...);
-extern void func_01B01E78(char *, ...);
+extern int effect_debug_log(char *, ...);
+extern void effect_debug_error(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
 int shield_break_effect_init(void *a0)
 {
-    func_01B01E48(D_01B02B30);
-    D_01B00540 = &D_01B92010;
-    D_01B00544 = (u8 *)D_01B00540 + 0x80000;
-    D_01B00548 = (u8 *)D_01B00544 + 0x80000;
-    D_01B00550 = (u8 *)D_01B00548 + 0x80000;
-    func_01B01E48(D_01B02B40, D_01B00540);
-    func_01B01E48(D_01B02B50, D_01B00544);
-    func_01B01E48(D_01B02B68, D_01B00548);
-    func_01B01E48(D_01B02B80, D_01B00550);
-    D_01B007D0 = D_01B00550;
-    D_01B00554 = a0;
-    D_01B00558 = &D_01B02D10;
-    op_oef2_set2(D_01B00558);
-    op_oef2_tex_clut_cue_multi(D_01B00558, 0, 1000, 0x2000);
-    D_01B0055C = P8ParticleConfig(D_01B00558, 0);
-    _pppInitData(D_01B0055C, &D_01B00040);
-    pppInitEnv(&D_01B00560, D_01B0055C, D_01B00540, 0x80000);
-    BindParticleResources(&D_01B00560, D_01B0055C);
-    timed_effect_ring_init(&D_01B00878, &D_01B004A0, 5);
-    D_01B00854 = AtelGetCharHandleFromBindPC2(0x15);
-    if (D_01B00854 == 0) {
-        func_01B01E78(D_01B02B98);
+    effect_debug_log(g_msg_op_effect_init);
+    g_particle_heap_buf = &g_work_mem;
+    g_ppp_packet_buf = (u8 *)g_particle_heap_buf + 0x80000;
+    g_anim_particle_packet_buf = (u8 *)g_ppp_packet_buf + 0x80000;
+    g_anim_particle_buf = (u8 *)g_anim_particle_packet_buf + 0x80000;
+    effect_debug_log(g_msg_heap_per, g_particle_heap_buf);
+    effect_debug_log(g_msg_packet_per, g_ppp_packet_buf);
+    effect_debug_log(g_msg_packet_oanm, g_anim_particle_packet_buf);
+    effect_debug_log(g_msg_workmem_per, g_anim_particle_buf);
+    g_mote_particles = g_anim_particle_buf;
+    g_effect_id = a0;
+    g_effect_oef2 = &g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    timed_effect_ring_init(&g_tt_scene, &g_effect_timeline, 5);
+    g_monster2_chr = AtelGetCharHandleFromBindPC2(0x15);
+    if (g_monster2_chr == 0) {
+        effect_debug_error(g_msg_monster2);
     }
     return 1;
 }

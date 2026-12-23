@@ -11,18 +11,18 @@ typedef struct {
     u32 flags;
 } MotionNode_09657;
 
-extern int D_01B00908;                  /* battle id of the caster */
-extern EgoStdMat D_01B00AC0;            /* world */
-extern EgoNode D_01B00D60;
-extern MotionNode_09657 D_01B052D0;
-extern EgoCam D_01B05310;
-extern EgoBoneMat D_01B06BF0;
-extern SceneTranslation D_01B071A0;     /* point at a bone of the caster */
-extern SceneTranslation D_01B071F0[2];  /* target and eye of the camera */
-extern EgoVec D_01B07290[10];           /* positions and scales; 4: caster, 9: camera */
-extern EgoIVec D_01B07770[2];           /* rotation of the caster and of the camera */
-extern EgoStdMat D_01B077D0[8];         /* 6: caster, 7: camera */
-extern float D_01B1B3F8;
+extern int g_caster_id;                  /* battle id of the caster */
+extern EgoStdMat g_root_mat;            /* world */
+extern EgoNode g_precam_effect_root;
+extern MotionNode_09657 g_camera_arc_tracker;
+extern EgoCam g_ego_cam;
+extern EgoBoneMat g_caster_bone_mat;
+extern SceneTranslation g_arc_waypoint_pos;     /* point at a bone of the caster */
+extern SceneTranslation g_camera_offset_positions[2];  /* target and eye of the camera */
+extern EgoVec g_scene_vecs[10];           /* positions and scales; 4: caster, 9: camera */
+extern EgoIVec g_scene_rots[2];           /* rotation of the caster and of the camera */
+extern EgoStdMat g_scene_mats[8];         /* 6: caster, 7: camera */
+extern float g_neg_zero;
 
 extern void EgoTgts_init_special_center(void *);
 
@@ -37,31 +37,52 @@ static __inline__ void ego_tgts_init(TargetGroup *group, EgoNode *parent, int so
     EgoTgts_init_special_center(&m);
 }
 
+/* Hides a character that is not a target; three models stay visible. */
+static __inline__ void hide_bystander(TargetGroup *group, u8 *id)
+{
+    int i;
+
+    for (i = 0; i < group->count; i++) {
+        if (*id == group->targets[i].character.id) {
+            return;
+        }
+    }
+    switch (MsGetChrModelID(*id)) {
+    case 0x106A:
+    case 0x10F8:
+    case 0x10FA:
+        break;
+    default:
+        MsSetChrVisible(*id, 0);
+        break;
+    }
+}
+
 void thors_hammer_uw_camera_task(EgoTaskCall *call)
 {
     EgoFloat4 inverse[4];
     EgoFloat4 vector;
     EgoFloat4 unused[2]; /* DEBT(PADDING): 32 bytes of the stack, nothing uses them */
-    SceneTranslation *target = &D_01B071F0[0];
-    EgoChr *caster = &D_01B070B0;
-    EgoVec *position = &D_01B07290[9];
-    TargetGroup *group = &D_01B05450;
-    ModelLight *light = &D_01B06D50;
-    EgoCam *camera = &D_01B05310;
-    MotionNode_09657 *motion = &D_01B052D0;
+    SceneTranslation *target = &g_camera_offset_positions[0];
+    EgoChr *caster = &g_caster_ego_chr;
+    EgoVec *position = &g_scene_vecs[9];
+    TargetGroup *group = &g_target_group;
+    ModelLight *light = &g_bg_light;
+    EgoCam *camera = &g_ego_cam;
+    MotionNode_09657 *motion = &g_camera_arc_tracker;
     SceneController *obj = call->context;
-    SceneTranslation *eye = &D_01B071F0[1];
-    EgoIVec *casterRot = &D_01B07770[0];
-    EgoVec *casterPos = &D_01B07290[4];
-    EgoIVec *rotation = &D_01B07770[1];
-    EgoStdMat *transform = &D_01B077D0[7];
-    EgoStdMat *casterMat = &D_01B077D0[6];
-    SceneTranslation *bonePoint = &D_01B071A0;
-    EgoVec *groupPos = &D_01B06E10;
-    EgoBoneMat *bone = &D_01B06BF0;
+    SceneTranslation *eye = &g_camera_offset_positions[1];
+    EgoIVec *casterRot = &g_scene_rots[0];
+    EgoVec *casterPos = &g_scene_vecs[4];
+    EgoIVec *rotation = &g_scene_rots[1];
+    EgoStdMat *transform = &g_scene_mats[7];
+    EgoStdMat *casterMat = &g_scene_mats[6];
+    SceneTranslation *bonePoint = &g_arc_waypoint_pos;
+    EgoVec *groupPos = &g_target_group_pos;
+    EgoBoneMat *bone = &g_caster_bone_mat;
     int count;
-    int i, j;
     u8 *id;
+    int i;
 
     switch (obj->state) {
     case 0:
@@ -70,49 +91,49 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
     case 1:
         break;
     case 410:
-        ego_chr_init(caster, &D_01B00D20, D_01B00908, 0);
-        thors_hammer_uw_caster_start(&D_01B09BE8, caster);
+        ego_chr_init(caster, &g_precam_scene_root, g_caster_id, 0);
+        thors_hammer_uw_caster_start(&g_caster_task, caster);
 
-        ego_vec_init(casterPos, &D_01B00D20);
+        ego_vec_init(casterPos, &g_precam_scene_root);
         ego_chr_get_ground_pos(caster, &casterPos->v);
         casterPos->v.w = 1.0f;
-        ego_ivec_init(casterRot, &D_01B00D20);
+        ego_ivec_init(casterRot, &g_precam_scene_root);
         ego_chr_get_yaw16(caster, &casterRot->v);
-        ego_std_mat_init(casterMat, &D_01B00D20, &D_01B00AC0, casterPos, casterRot, &D_01B00A60);
+        ego_std_mat_init(casterMat, &g_precam_scene_root, &g_root_mat, casterPos, casterRot, &g_ego_unit_scale);
 
-        ego_bg_val_init(light, &D_01B00D60);
+        ego_bg_val_init(light, &g_precam_effect_root);
         light->factors[0] = light->factors[1] = light->factors[2] = light->factors[3] = 0.5f;
         light->color[0] = light->color[1] = light->color[2] = 0.5f;
         ego_bg_val_start_fade(light, 0, 1.0f);
 
-        ego_tgts_init(group, &D_01B00D00, D_01B00908, 0, 0);
-        ego_grp_pos_init(groupPos, &D_01B00D20, group);
-        ego_rt_pos2_init(bonePoint, &D_01B00D00, &bone->base);
+        ego_tgts_init(group, &g_scene_root, g_caster_id, 0, 0);
+        ego_grp_pos_init(groupPos, &g_precam_scene_root, group);
+        ego_rt_pos2_init(bonePoint, &g_scene_root, &bone->base);
         bonePoint->translation[0] = -0.55f;
         bonePoint->translation[1] = 15.0f;
         bonePoint->translation[2] = -0.1f;
 
-        ego_vec_init(position, &D_01B00D20);
+        ego_vec_init(position, &g_precam_scene_root);
         position->v.x = -10.0f;
         position->v.y = -18.0f;
-        position->v.z = D_01B1B3F8;
+        position->v.z = g_neg_zero;
         position->v.w = 1.0f;
-        ego_ivec_init(rotation, &D_01B00D20);
+        ego_ivec_init(rotation, &g_precam_scene_root);
         rotation->v.x = 0;
         rotation->v.y = -0x2000;
         rotation->v.z = 0;
-        ego_std_mat_init(transform, &D_01B00D20, casterMat, position, rotation, &D_01B00A60);
+        ego_std_mat_init(transform, &g_precam_scene_root, casterMat, position, rotation, &g_ego_unit_scale);
 
-        ego_rt_pos2_init(eye, &D_01B00D20, casterMat);
+        ego_rt_pos2_init(eye, &g_precam_scene_root, casterMat);
         eye->translation[0] = position->v.x;
         eye->translation[1] = position->v.y;
         eye->translation[2] = position->v.z;
-        ego_rt_pos2_init(target, &D_01B00D20, transform);
+        ego_rt_pos2_init(target, &g_precam_scene_root, transform);
         target->translation[0] = 0.0f;
         target->translation[1] = 0.0f;
         target->translation[2] = -40.0f;
 
-        ego_cam_init(camera, &D_01B00D20, 786.0f);
+        ego_cam_init(camera, &g_precam_scene_root, 786.0f);
         ego_cam_set_target_damp(camera, 0.0f);
         ego_cam_set_eye_src(camera, &eye->node);
         ego_cam_set_target_src(camera, &target->node);
@@ -134,24 +155,10 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
 
         id = MsGetBattleList(16, &count);
         for (i = 0; i < count; id++, i++) {
-            if (*id == D_01B00908) {
+            if (*id == g_caster_id) {
                 continue;
             }
-            for (j = 0; j < group->count; j++) {
-                if (*id == group->targets[j].character.id) {
-                    goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
-            switch (MsGetChrModelID(*id)) {
-            case 0x106A:
-            case 0x10F8:
-            case 0x10FA:
-                break;
-            default:
-                MsSetChrVisible(*id, 0);
-                break;
-            }
-        next:;
+            hide_bystander(group, id);
         }
         obj->state++;
         /* fallthrough */
@@ -208,7 +215,7 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
     case 402:
         motion->f34 += 7.0f;
         if (motion->flags & 1) {
-            eye->source = (ComponentTransformNode *)&D_01B00AC0;
+            eye->source = (ComponentTransformNode *)&g_root_mat;
             sceVu0CopyVector(eye->translation, &motion->position.v);
             ego_cam_set_eye_src(camera, &eye->node);
             obj->state++;

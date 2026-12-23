@@ -3,8 +3,8 @@
 #include "externs.h"
 
 extern void effect_task_terminate_after_delay(P8Task *);
-extern P8Motion D_01B06598;
-extern u8 D_01B06728[];
+extern P8Motion g_caster_motion_seq;
+extern u8 g_particle_mgr[];
 
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_sound_seq_update(void *);
@@ -18,10 +18,10 @@ void orb_death_main_task(P8Task *task)
     int b;
 
     effect_target_get_pos(-1, pos, 0);
-    effect_vec_copy(D_01B066D0, pos);
-    effect_sound_seq_update(D_01B066D0);
-    a = effect_motion_seq_update(&D_01B06598);
-    b = particle_mgr_update(D_01B06728, D_01B069D4);
+    effect_vec_copy(g_caster_sound_seq, pos);
+    effect_sound_seq_update(g_caster_sound_seq);
+    a = effect_motion_seq_update(&g_caster_motion_seq);
+    b = particle_mgr_update(g_particle_mgr, g_ppp_packet_buf);
     if (b == 1 && a == 1) {
         SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }

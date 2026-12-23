@@ -42,11 +42,11 @@ typedef struct {
     float *result;
 } IndexedQuery;
 
-extern void func_01B06030(Query_09230_target_motion *);
-extern void func_01B06068(Query_09230_target_motion *);
-extern void func_01B060A0(IndexedQuery *);
-extern void func_01B060D8(Query_09230_target_motion *);
-extern void func_01B06180(Query_09230_target_motion *);
+extern void EgoChr_get_pos_thunk(Query_09230_target_motion *);
+extern void EgoChr_get_bottom_pos_thunk(Query_09230_target_motion *);
+extern void EgoChr_get_optpos_thunk(IndexedQuery *);
+extern void EgoChr_get_center_pos_thunk(Query_09230_target_motion *);
+extern void EgoChr_get_top_pos_thunk(Query_09230_target_motion *);
 
 /* Project the target direction to the current travel distance. Return its original length in target.x. */
 #define PROJECT_TO_DISTANCE(result, target, origin, distance) \
@@ -85,12 +85,12 @@ void EgoGoTgt_visit(Update_09230_target_motion *ctx)
         case 0:
             args.basic.source = m->source;
             args.basic.result = target;
-            func_01B06030(&args.basic);
+            EgoChr_get_pos_thunk(&args.basic);
             break;
         case 1:
             args.basic.source = m->source;
             args.basic.result = target;
-            func_01B06068(&args.basic);
+            EgoChr_get_bottom_pos_thunk(&args.basic);
             break;
         case 2: {
             Node_09230_target_motion *source = m->source;
@@ -98,18 +98,18 @@ void EgoGoTgt_visit(Update_09230_target_motion *ctx)
             args.indexed.source = source;
             args.indexed.index = index;
             args.indexed.result = target;
-            func_01B060A0(&args.indexed);
+            EgoChr_get_optpos_thunk(&args.indexed);
             break;
         }
         case 3:
             args.basic.source = m->source;
             args.basic.result = target;
-            func_01B060D8(&args.basic);
+            EgoChr_get_center_pos_thunk(&args.basic);
             break;
         case 4:
             args.basic.source = m->source;
             args.basic.result = target;
-            func_01B06180(&args.basic);
+            EgoChr_get_top_pos_thunk(&args.basic);
             break;
         }
         m->speed += m->acceleration;

@@ -2,8 +2,8 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern u8 D_01B090E8[];
-extern u8 D_01B09108[];
+extern u8 g_yuna_motion_seq[];
+extern u8 g_caster_motion_seq[];
 
 extern void *effect_target_get_handle(int);
 extern void effect_set_opponents_visible(int);
@@ -20,8 +20,8 @@ void shiva_summon_short_scene_cleanup(void)
     effect_chr_dispose_with_mgrp(0x3013);
     effect_target_set_org_mtx(0, 0);
     effect_target_set_org_mtx(-1, 0);
-    effect_motion_seq_end(D_01B090E8, 0);
-    effect_motion_seq_end(D_01B09108, 0);
+    effect_motion_seq_end(g_yuna_motion_seq, 0);
+    effect_motion_seq_end(g_caster_motion_seq, 0);
     effect_target_set_visible(0, 1);
     effect_target_set_visible(-1, 1);
     effect_target_set_calc_norm(-1, 0);

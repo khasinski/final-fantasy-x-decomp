@@ -25,11 +25,11 @@ typedef struct {
     EgoStdMat f160;         /* 0x160 */
 } Obj6638;
 
-extern EgoTaskTag g_sym_0b18;
-extern EgoNode g_sym_0b50;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_viewport_parent_root;
 
 extern void anima_summon_viewport_task(EgoTaskCall *);
-extern void fn_01b12fe0(void *);
+extern void EgoRtPos2_init(void *);
 
 extern s32 MsCameraGet(s32, s32, s32);
 extern void MsSetScreenInfo(s32, s32, s32);
@@ -46,12 +46,12 @@ static __inline__ void call_fn_01b12fe0(void *obj, EgoNode *ring, EgoStdMat *par
     m.obj = obj;
     m.ring = ring;
     m.parent = parent;
-    fn_01b12fe0(&m);
+    EgoRtPos2_init(&m);
 }
 
 void anima_summon_viewport_start(Obj6638 *s0, EgoStdMat *a1) {
     ego_task_init(&s0->task, anima_summon_viewport_task, s0);
-    ego_task_push_back(&g_sym_0b18, &s0->task);
+    ego_task_push_back(&g_task_tag, &s0->task);
 
     s0->f20 = MsCameraGet(1, 1, 7);
     MsSetScreenInfo(0, 1, 0);
@@ -62,30 +62,30 @@ void anima_summon_viewport_start(Obj6638 *s0, EgoStdMat *a1) {
     MsSetDrawData(1, 0, 0, 0x200, 0x1A0);
     Sg_AccSetAlpha(0x28, 0x14);
 
-    ego_vec_init(&s0->fD0, &g_sym_0b50);
+    ego_vec_init(&s0->fD0, &g_viewport_parent_root);
     s0->fD0.v.x = 1.0f;
     s0->fD0.v.w = 1.0f;
     s0->fD0.v.z = 0.0f;
     s0->fD0.v.y = -15.0f;
 
-    ego_vec_init(&s0->f100, &g_sym_0b50);
+    ego_vec_init(&s0->f100, &g_viewport_parent_root);
     s0->f100.v.x = 1.0f;
     s0->f100.v.y = 1.0f;
     s0->f100.v.z = 1.0f;
     s0->f100.v.w = 1000.0f;
 
-    ego_ivec_init(&s0->f130, &g_sym_0b50);
+    ego_ivec_init(&s0->f130, &g_viewport_parent_root);
     s0->f130.v.x = 0x1000;
     s0->f130.v.y = -0x1000;
     s0->f130.v.z = 0;
-    ego_std_mat_init(&s0->f160, &g_sym_0b50, a1, &s0->fD0, &s0->f130, &s0->f100);
+    ego_std_mat_init(&s0->f160, &g_viewport_parent_root, a1, &s0->fD0, &s0->f130, &s0->f100);
 
-    call_fn_01b12fe0(s0->f30, &g_sym_0b50, &s0->f160);
+    call_fn_01b12fe0(s0->f30, &g_viewport_parent_root, &s0->f160);
     s0->f60 = 0.0f;
     s0->f64 = 0.0f;
     s0->f68 = -10.0f;
 
-    call_fn_01b12fe0(s0->f80, &g_sym_0b50, &s0->f160);
+    call_fn_01b12fe0(s0->f80, &g_viewport_parent_root, &s0->f160);
 
     s0->f24 = s0->f30;
     s0->f28 = s0->f80;

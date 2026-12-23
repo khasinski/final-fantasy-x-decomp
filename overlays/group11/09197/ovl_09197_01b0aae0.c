@@ -4,9 +4,9 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-extern void *D_01B00048;
-extern float D_01B009F0[16];
-extern float D_01B00A30[16];
+extern void *g_ego_packet_ptr;
+extern float g_ego_camera_mtx[16];
+extern float g_ego_screen_mtx[16];
 extern float eff_sin_t[4096];
 
 extern void EgoAncBld_reserve(EgoReservation *arg);
@@ -99,7 +99,7 @@ void EgoAncBld_visit(EgoIter *arg)
     spr.matrix = mtx;
     spr.packedParams = 0;
     {
-        void *tmp = D_01B00048;
+        void *tmp = g_ego_packet_ptr;
         st->live = 0;
         spr.packet = tmp;
     }
@@ -110,7 +110,7 @@ void EgoAncBld_visit(EgoIter *arg)
             if (p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
-                sceVu0ApplyMatrix(mat[3], D_01B009F0, p->pos);
+                sceVu0ApplyMatrix(mat[3], g_ego_camera_mtx, p->pos);
                 rot = p->rot;
                 scale = p->baseScale * p->growth;
                 mat[2][2] = scale;
@@ -119,7 +119,7 @@ void EgoAncBld_visit(EgoIter *arg)
                 sc[0] = eff_sin_t[(rot >> 4) & 0xFFF];
                 sc[1] = eff_sin_t[((rot + 0x4000) >> 4) & 0xFFF];
                 OVL_ROTATE_XY(mat, sc);
-                sceVu0MulMatrix(mtx, D_01B00A30, mat);
+                sceVu0MulMatrix(mtx, g_ego_screen_mtx, mat);
                 if (p->growth < 0.7f) {
                     p->growth += 0.07f;
                     if (p->growth > 1.0f) {
@@ -138,6 +138,6 @@ void EgoAncBld_visit(EgoIter *arg)
         }
     }
 
-    D_01B00048 = spr.packet;
+    g_ego_packet_ptr = spr.packet;
     st->age += (1.0f / 30.0f);
 }
