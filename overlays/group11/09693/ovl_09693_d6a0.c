@@ -26,7 +26,7 @@ typedef struct {
     int flag;
 } ArgF768;
 
-void func_01B0F768(ArgF768 *a)
+void EgoThLine_sample_pos(ArgF768 *a)
 {
     ObjF768 *o = a->obj;
     Sub30 *s30 = o->p30;

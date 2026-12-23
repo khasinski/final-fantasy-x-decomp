@@ -40,7 +40,7 @@ extern u8 D_01B005A8;
 extern u8 D_01B006C0[];
 extern u8 D_01B181D0[];
 extern u8 *MsGetBattleList(s32, s32 *);
-extern int func_01B0B430(EgoPair9693 *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
+extern int power_wave_parented_caster_start(EgoPair9693 *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
 extern void EgoFlash_init(void *);
 extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B0E6D0(void *);
@@ -59,7 +59,7 @@ extern void func_01B15438(void *);
 /* DEBT(ORDER): Keep the node load after the parent pointer store. */
 #define LOAD_AFTER_PARENT(node, msg) __asm__("" : "+r"(node) : "m"((msg)[1]))
 
-void func_01B0C098(OvlCtxC098 *ctx)
+void power_wave_parented_scene_task(OvlCtxC098 *ctx)
 {
     register union { void *p; u32 u; } scratch __asm__("$2");
     register u32 r_5_1 __asm__("$5");
@@ -494,11 +494,11 @@ void func_01B0C098(OvlCtxC098 *ctx)
           transform = st.slots[FIRST_TRANSFORM];
           __asm__ volatile("" : "+r"(side) : "r"(&obj->actors[0]), "r"(transform)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
           obj->origins[1].v.x = fm12;
-          func_01B0B430(sequence, actor, side, origin, transform);
+          power_wave_parented_caster_start(sequence, actor, side, origin, transform);
         }
         {
           void *a0p;
-          func_01B0B430(st.slots[SECOND_SEQUENCE], &obj->actors[1], 1, st.slots[SECOND_ORIGIN], st.slots[SECOND_TRANSFORM]);
+          power_wave_parented_caster_start(st.slots[SECOND_SEQUENCE], &obj->actors[1], 1, st.slots[SECOND_ORIGIN], st.slots[SECOND_TRANSFORM]);
           t3 = D_01B004D8;
           /* DEBT(FAKE): Dummy dependency models register pressure after B430 without reading a return value. */
           __asm__("" : "=r"(t4) : "r"(scratch.p));
@@ -584,8 +584,8 @@ void func_01B0C098(OvlCtxC098 *ctx)
     {
       break;
     }
-      func_01B0BAA8(&obj->effects[0], &obj->lead, &obj->actors[0], 0, &obj->origins[0], &obj->transforms[0]);
-      func_01B0BAA8(&obj->effects[1], &obj->lead, &obj->actors[0], 1, &obj->origins[1], &obj->transforms[1]);
+      power_wave_side_beam_start(&obj->effects[0], &obj->lead, &obj->actors[0], 0, &obj->origins[0], &obj->transforms[0]);
+      power_wave_side_beam_start(&obj->effects[1], &obj->lead, &obj->actors[0], 1, &obj->origins[1], &obj->transforms[1]);
       obj->timer = 0x28;
       obj->state++;
       break;
@@ -595,7 +595,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
     {
       break;
     }
-      func_01B0BF68(&obj->fade, &obj->lead, &obj->root, D_01B181D0, 0x60000);
+      power_wave_chr_glow_start(&obj->fade, &obj->lead, &obj->root, D_01B181D0, 0x60000);
       obj->timer = 0x3C;
       obj->state++;
       break;

@@ -8,7 +8,7 @@ extern void *D_01B181CC;
 
 extern void MsEffectEndMotion(s32, s32);
 
-void func_01B0B0C8(EgoPairTask9693 *s0) {
+void power_wave_parented_caster_task(EgoPairTask9693 *s0) {
     EgoMessages6 args;
     void *m30[1];
     EgoPair9693 *s4 = s0->work;

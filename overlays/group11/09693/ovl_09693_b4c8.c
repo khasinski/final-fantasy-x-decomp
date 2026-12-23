@@ -11,6 +11,6 @@ void func_01B16578(void *);
 void EgoNdPart_free(void *);
 void EgoListItm_unlink(void *);
 
-#define SHARED_FN func_01B0B278
+#define SHARED_FN power_wave_orb_decay_task
 #include "shared/func_01B0B278_09622.inc.c"
 #undef SHARED_FN

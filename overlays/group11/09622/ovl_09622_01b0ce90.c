@@ -53,7 +53,7 @@ void EgoChrOvr_mark_done(NodeCE90 **a0)
     (*a0)->fA4 |= 0x10;
 }
 
-void func_01B0CEA8(MsgCEA8 *a0)
+void EgoChrOvr_set_fade_range(MsgCEA8 *a0)
 {
     NodeCE90 *n = a0->node;
 

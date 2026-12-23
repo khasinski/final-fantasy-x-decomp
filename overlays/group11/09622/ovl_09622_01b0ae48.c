@@ -7,7 +7,7 @@ extern EgoPairModes D_01B004E0[];
 
 extern void EgoListItm_unlink(void *);
 
-void func_01B0AE48(EgoPairTask9622 *s0) {
+void power_wave_caster_motion_task(EgoPairTask9622 *s0) {
     EgoMessages6 args;
     void *m30[1];
     EgoPair9622 *s4 = s0->work;

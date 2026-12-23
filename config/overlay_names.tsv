@@ -4802,3 +4802,27 @@ overlays/group11/09657/ovl_09657_01b0b4a0.c	func_01B0B4A0	thors_hammer_uw_scene_
 overlays/group11/09653/ovl_09653_target_init.c	func_01B0D728	EgoTgts_init_height_offset	EgoTgts constructor built from target_group_init.inc.c with TARGET_GROUP_HEIGHT_OFFSET.
 overlays/group11/09208/ovl_09208_init_target_group.c	func_01B10380	EgoTgts_init_special_center	EgoTgts constructor built from target_group_init.inc.c with TARGET_GROUP_SPECIAL_CENTER.
 overlays/group11/09657/ovl_09657_init_target_group.c	func_01B0D438	EgoTgts_init_special_center	EgoTgts constructor built from target_group_init.inc.c with TARGET_GROUP_SPECIAL_CENTER.
+overlays/group11/09622/ovl_09622_01b0ae48.c	func_01B0AE48	power_wave_caster_motion_task	Steps Power Wave (608B) caster motions 178 -> 179 -> 180 and spawns side beams.
+overlays/group11/09622/ovl_09622_01b0b1f0.c	func_01B0B1F0	power_wave_caster_motion_start	Initializes and links power_wave_caster_motion_task.
+overlays/group11/09622/ovl_09622_01b0b1f0.c	func_01B0B278	power_wave_orb_decay_task	Steps EgoDecayEffect shrinking remaining -= 8.0f then freeing nodes (shared 09622/09693).
+overlays/group11/09693/ovl_09693_b4c8.c	func_01B0B278	power_wave_orb_decay_task	Steps EgoDecayEffect shrinking remaining -= 8.0f then freeing nodes (shared 09622/09693).
+overlays/group11/09622/ovl_09622_01b0b3b8.c	func_01B0B3B8	power_wave_orb_decay_start	Initializes EgoDecayEffect (remaining=80, scale=0.15, part 6) and links decay task (shared 09622/09693).
+overlays/group11/09693/ovl_09693_b608.c	func_01B0B608	power_wave_orb_decay_start	Initializes EgoDecayEffect (remaining=80, scale=0.15, part 6) and links decay task (shared 09622/09693).
+overlays/group11/09622/ovl_09622_01b0b518.c	func_01B0B518	power_wave_dual_beam_task	Steps Power Wave (608B) paired beam palette ramp and fade-out.
+overlays/group11/09622/ovl_09622_01b0b880.c	func_01B0B880	power_wave_dual_beam_start	Initializes Power Wave (608B) dual EgoThCst beam emitters and links dual beam task.
+overlays/group11/09622/ovl_09622_01b0bda8.c	ovl_09622_01b0bda8	power_wave_chr_glow_task	Scrolls and fades purple EgoChrOvr character glow for Power Wave.
+overlays/group11/09693/ovl_09693_bd88.c	func_01B0BD88	power_wave_chr_glow_task	Scrolls and fades purple EgoChrOvr character glow for Power Wave.
+overlays/group11/09622/ovl_09622_01b0bf88.c	func_01B0BF88	power_wave_chr_glow_start	Initializes EgoChrOvr purple glow and links power_wave_chr_glow_task (shared 09622/09693).
+overlays/group11/09693/ovl_09693_bf68.c	func_01B0BF68	power_wave_chr_glow_start	Initializes EgoChrOvr purple glow and links power_wave_chr_glow_task (shared 09622/09693).
+overlays/group11/09622/ovl_09622_01b0c0b8.c	func_01B0C0B8	power_wave_scene_task	Main Power Wave (608B) scene director matching 3 actors and driving paired effects.
+overlays/group11/09622/ovl_09622_01b0ce90.c	func_01B0CEA8	EgoChrOvr_set_fade_range	Sets EgoChrOvr fade range floats and flag bit 4 (same method as 09341).
+overlays/group11/09622/ovl_09622_01b0cfd8.c	func_01B0CFD8	EgoChrOvr_set_tex_mode	Sets EgoChrOvr texture mode and pair floats (same method as 09341).
+overlays/group11/09622/ovl_09622_01b0cfd8.c	func_01B0D050	EgoChrOvr_set_blend_params	Copies EgoChrOvr blend parameter struct fields (same method as 09341).
+overlays/group11/09622/ovl_09622_01b0d0c0.c	func_01B0D0C0	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1 (same method as 09341).
+overlays/group11/09693/ovl_09693_b0c8.c	func_01B0B0C8	power_wave_parented_caster_task	Steps Power Wave (60D2) parented caster motions 178 -> 179 -> 180.
+overlays/group11/09693/ovl_09693_b430.c	func_01B0B430	power_wave_parented_caster_start	Initializes and links power_wave_parented_caster_task with parent matrix.
+overlays/group11/09693/ovl_09693_b768.c	func_01B0B768	power_wave_side_beam_task	Steps Power Wave (60D2) single-side beam palette ramp and fade-out.
+overlays/group11/09693/ovl_09693_baa8.c	func_01B0BAA8	power_wave_side_beam_start	Initializes Power Wave (60D2) single-side EgoThCst beam emitter and links side beam task.
+overlays/group11/09693/ovl_09693_c098.c	func_01B0C098	power_wave_parented_scene_task	Main Power Wave (60D2) scene director driving parented actors and side beams.
+overlays/group11/09693/ovl_09693_d6a0.c	func_01B0F768	EgoThLine_sample_pos	Samples interpolated particle position from EgoThLine tracker buffer (used by EgoThLine_visit).
+overlays/group11/09693/ovl_09693_da50.c	func_01B0DC20	EgoThLine_init	Constructor for EgoThLine node (links child and sets EgoThLine vtable).

@@ -4,7 +4,7 @@ extern void func_01B0E820(EgoFadeScale *msg);
 extern void EgoChrOvr_mark_done(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
-void ovl_09622_01b0bda8(EgoFadeTask *a0)
+void power_wave_chr_glow_task(EgoFadeTask *a0)
 {
     EgoFadeScale m0;      /* sp+0x00 */
     void *msg[2];    /* sp+0x20, sp+0x24 */

@@ -42,7 +42,7 @@ typedef struct {
     SrcD050 *src;
 } ArgD050;
 
-void func_01B0CFD8(ArgCFD8 *a0)
+void EgoChrOvr_set_tex_mode(ArgCFD8 *a0)
 {
     ObjCFD8 *o = a0->obj;
     int mode = a0->mode;
@@ -62,7 +62,7 @@ void func_01B0CFD8(ArgCFD8 *a0)
     o->fA6 = a0->mode;
 }
 
-void func_01B0D050(ArgD050 *a)
+void EgoChrOvr_set_blend_params(ArgD050 *a)
 {
     SrcD050 *s = a->src;
     ObjD050 *d = a->dst;

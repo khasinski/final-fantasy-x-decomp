@@ -7,14 +7,14 @@ extern void *D_01B004D8;
 extern u8 D_01B00960[];
 extern u8 D_01B00998[];
 
-extern void func_01B0BD88(EgoFadeTask *);
+extern void power_wave_chr_glow_task(EgoFadeTask *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoChrOvr_init(void *);
 extern void EgoChrOvr_build_mdc(void *);
 
-#define SHARED_FN func_01B0BF68
-#define SHARED_S1 func_01B0BD88
+#define SHARED_FN power_wave_chr_glow_start
+#define SHARED_S1 power_wave_chr_glow_task
 #define SHARED_S2 EgoTask_init
 #define SHARED_S3 EgoTaskTag_push_back
 #define SHARED_S4 EgoChrOvr_init

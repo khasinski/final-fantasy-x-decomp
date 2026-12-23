@@ -8,7 +8,7 @@ extern u8 D_01B00998[];
 extern u8 D_01B18A40[];
 extern void *D_01B18A6C;
 
-extern void func_01B0B278(EgoDecayTask *);
+extern void power_wave_orb_decay_task(EgoDecayTask *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoThLine_init(void *);
@@ -16,8 +16,8 @@ extern void func_01B11D30(void *);
 extern void func_01B13550(void *);
 extern void func_01B16528(void *);
 
-#define SHARED_FN func_01B0B3B8
-#define SHARED_S1 func_01B0B278
+#define SHARED_FN power_wave_orb_decay_start
+#define SHARED_S1 power_wave_orb_decay_task
 #define SHARED_S2 EgoTask_init
 #define SHARED_S3 EgoTaskTag_push_back
 #define SHARED_S4 EgoThLine_init

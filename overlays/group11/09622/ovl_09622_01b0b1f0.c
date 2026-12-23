@@ -2,8 +2,8 @@
 
 extern u8 D_01B00960[];
 
-void func_01B0AE48(EgoPairTask9622 *);
-void func_01B0B278(EgoDecayTask *);
+void power_wave_caster_motion_task(EgoPairTask9622 *);
+void power_wave_orb_decay_task(EgoDecayTask *);
 void func_01B0DA98(void *);
 void EgoNode_detach(void *);
 void func_01B11D80(void *);
@@ -16,12 +16,12 @@ void EgoTask_init(void *);
 void EgoListItm_unlink(void *);
 void EgoTaskTag_push_back(void *);
 
-void func_01B0B1F0(EgoPair9622 *w, EgoPairActor *chr, int idx, EgoVec *origin)
+void power_wave_caster_motion_start(EgoPair9622 *w, EgoPairActor *chr, int idx, EgoVec *origin)
 {
     void *m[3];
 
     m[0] = w;
-    m[1] = (void *)func_01B0AE48;
+    m[1] = (void *)power_wave_caster_motion_task;
     m[2] = w;
     EgoTask_init(m);
 
@@ -35,6 +35,6 @@ void func_01B0B1F0(EgoPair9622 *w, EgoPairActor *chr, int idx, EgoVec *origin)
     w->common.state = 0;
 }
 
-#define SHARED_FN func_01B0B278
+#define SHARED_FN power_wave_orb_decay_task
 #include "shared/func_01B0B278_09622.inc.c"
 #undef SHARED_FN

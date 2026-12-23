@@ -4,7 +4,7 @@ void func_01B0D7B8(void *);
 void EgoNode_detach(void *);
 void EgoListItm_unlink(void *);
 
-void func_01B0B518(PairedEffectTask *arg)
+void power_wave_dual_beam_task(PairedEffectTask *arg)
 {
     PairedEffect *w = arg->work;
 
