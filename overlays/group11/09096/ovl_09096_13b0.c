@@ -12,7 +12,7 @@ extern u8 D_01B0B5D0[];
 extern u8 D_01B0B780[];
 
 extern int effect_get_caster_chr_id(void);
-extern void func_01B016D0(void);
+extern void threaten_target_apply_tex_and_mdc(void);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -36,7 +36,7 @@ int ovl_09096_13b0(void)
     D_01B05548 = val;
     if (flag == 1) {
         effect_target_get_pos(0, D_01B054D0, 0);
-        func_01B016D0();
+        threaten_target_apply_tex_and_mdc();
         effect_target_set_draw_en_effect(0, 1);
         D_01B00060[1] = D_01B05548;
         effect_sound_follower_start(&D_01B054E0, D_01B0B5D0, D_01B00060, 1);

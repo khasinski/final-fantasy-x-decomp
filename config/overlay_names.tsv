@@ -1621,3 +1621,32 @@ overlays/group11/09647/ovl_09647_01b072f0.c	func_01B072F0	EgdBlur_init	Initializ
 overlays/group11/09647/ovl_09647_01b07360.c	func_01B07360	EgdBlur_visit	EgdBlur::visit (docs/ego-methods.tsv [09194,09647]): builds radial zoom-blur GS packet and submits via op_packet_add_ot_after_ppp
 overlays/group11/09647/ovl_09647_01b08028.c	func_01B08028	EgoLookAng_init	Identical body to 09194 EgoLookAng_init: initializes EgoLookAng node with g_vt_8028 (EgoLookAng), links into parent, stores src0/src1, and zeroes offsets
 overlays/group11/09653/ovl_09653_01b0cf58.c	func_01B0CF58	ego_effect_wait_ready_and_step	Polls op_et_cue_busy_check -> tex_clut_cue_check -> sound_cue_check -> MsEffectReady(id, 0), then steps EgoTaskTag and two EgoCtrl trees
+overlays/group11/09393/ovl_09393_0c10.c	func_01B00C10	hellbiter_load_head_chr_start	Starts async load of auxiliary Hellbiter head model 0x10AF via effect_chr_load_start
+overlays/group11/09393/ovl_09393_0c10.c	func_01B00C18	hellbiter_load_head_chr_poll	Polls async load completion of auxiliary Hellbiter head model 0x10AF via effect_chr_load_poll
+overlays/group11/09393/ovl_09393_0c10.c	func_01B00C40	hellbiter_scene_init	Shifts target IDs by +3 for 3 head slots, initializes PPP manager, work state, EffectScript, and enqueues script and particle tasks
+overlays/group11/09393/ovl_09393_0db8.c	func_01B00DB8	hellbiter_script_task	Steps EffectScript and 3 head P8Motion sequences, copies head positions to org matrices, disposes heads and frees task on completion
+overlays/group11/09393/ovl_09393_0eb8.c	func_01B00EB8	hellbiter_particles_task	Updates PPP particles and calls MsEffectTerminate(D_01B07AE0) once both particles and script finish
+overlays/group11/09393/ovl_09393_0eb8.c	func_01B00F20	hellbiter_work_init	Initializes Hellbiter work fields, caster yaw, ground anchor position, and 3 head motion done flags
+overlays/group11/09393/ovl_09393_0eb8.c	func_01B00FB0	hellbiter_dispose_head_chrs	Hides and disposes all three 0x10AF head character instances and releases MGRP 0x10AF
+overlays/group11/09393/ovl_09393_0eb8.c	func_01B01020	hellbiter_alloc_head_chrs	Allocates three 0x10AF head character instances into slots 0..2, disables clip, binds org matrices, and hides initially
+overlays/group11/09393/ovl_09393_12d8.c	func_01B012D8	hellbiter_snap_par_to_head_cb	Particle on_tick callback snapping particle position to head bone 0x10 at ground_y - 0.5f and clearing on_tick
+overlays/group11/09393/ovl_09393_12d8.c	func_01B01338	hellbiter_trigger_hit_motion_cb	Particle callback triggering hit motion 0xE on target via effect_target_set_damage_motion
+overlays/group11/09393/ovl_09393_1348.c	func_01B01348	hellbiter_bite_strike_task	Delayed per-head strike task starting bite particles, head motion, sound, and hit/damage callbacks
+overlays/group11/09393/ovl_09393_1680.c	func_01B01680	hellbiter_spawn_bite_tasks	Enqueues two staggered hellbiter_bite_strike_task waves for each target
+overlays/group11/09478/ovl_09478_01b0c640.c	ovl_09478_01b0c640	mtx_scale_xyz	Identical body to mtx_scale_xyz: uniformly scales matrix rows 0..2 via sceVu0ScaleVectorXYZ
+overlays/group11/09478/ovl_09478_01b0c640.c	ovl_09478_01b0c698	angle_unwrap_signed	Identical body to angle_unwrap_signed: unwraps angle b by +/-2*pi when a and b have opposite signs and |a-b| > pi
+overlays/group11/09478/ovl_09478_01b0c640.c	ovl_09478_01b0c720	angle_unwrap_near	Identical body to angle_unwrap_near: unwraps angle b by +/-2*pi so |b-a| <= pi
+overlays/group11/09478/ovl_09478_01b08cd0.c	ovl_09478_01b08cd0	effect_target_set_rot	Identical body to effect_target_set_rot: sets target character rotation via Ch_SetRot(effect_target_get_handle(a0), f12)
+overlays/group11/09478/ovl_09478_01b08cd0.c	ovl_09478_01b08d00	effect_target_set_yaw	Identical body to effect_target_set_yaw: converts yaw via 3*pi/2 - f12 wrapped to [-pi, pi] and calls effect_target_set_rot
+overlays/group11/09478/ovl_09478_01b03970.c	ovl_09478_01b03970	effect_gs_restore_zbuf_clamp_fog	Submits scratchpad DMA2 GIF packet restoring GS ZBUF_1 (0x4E), CLAMP_1 (0x08), and FOGCOL (0x3D) from effect_get_fog_params
+overlays/group11/09478/ovl_09478_01b07730.c	ovl_09478_01b07730	zanmato_screen_slash_blur_start	Starts Zanmato screen-space slash particle object 7 with zanmato_screen_slash_sync_cam and 60-frame zoom blur
+overlays/group11/09478/ovl_09478_depth.c	func_01B08448	zanmato_compute_target_depth_anchors	Finds farthest target depth along -heading and writes Zanmato anchor positions at state+0xCB0, +0xC70, and +0xC90
+overlays/group11/09478/ovl_09478_transform_points.c	func_01B03930	vu0_transform_points	Transforms an array of n 4D points in-place by a 4x4 matrix via OVL_TRANSFORM_POINTS
+overlays/group11/09096/ovl_09096_01b016d0.c	func_01B016D0	threaten_target_apply_tex_and_mdc	Sets target texture image base 0x3C00 and CLUT base 0x2EE0 and builds MDC via op_mdc_all_make_delhide
+overlays/group11/09096/ovl_09096_01b016d0.c	func_01B01730	threaten_target_restore_tex	Resets target texture image and CLUT base to -1 via Ch_TextureSetImageBase/ClutBase
+overlays/group11/09096/ovl_09096_01b016d0.c	func_01B01778	threaten_target_draw_blue_aura	Draws blue-tinted (80,80,220,128) MDC aura around target ramping in/out over 50+50 frames
+overlays/group11/09096/ovl_09096_01b016d0.c	func_01B01898	threaten_target_shake_step	Oscillates target laterally along yaw with quadratic bezier envelope over 50 frames, restoring base position on completion
+overlays/group11/09487/ovl_09487_34f8.c	func_01B034F8	death_fury_draw_glow_model	Draws crimson (200,30,50) additive MDC glow model via op1_mdc_ref_nolight with scrolling animation counter
+overlays/group11/09487/ovl_09487_3860.c	func_01B03778	death_fury_ppp_start_part	Starts PPP particle 1 at pos scaled by D_01B00748 * D_01B00764
+overlays/group11/09487/ovl_09487_3908.c	func_01B03820	death_fury_ppp_step_part	Updates PPP world/view/screen matrices and steps particle via _pppRunPart(p, PARTICLE_STEP_CALLBACKS)
+overlays/group11/09487/ovl_09487_4258.c	func_01B04258	death_fury_screen_darken_step	Ramps scene color scale down to 0.3f and back up to 1.0f via yiSetColorScale/yiSetColorOffset

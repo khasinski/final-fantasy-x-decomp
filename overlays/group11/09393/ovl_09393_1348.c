@@ -33,8 +33,8 @@ extern P8Motion D_01B07BB0[3];
 extern Work09393_09393_1348 *D_01B07C10;
 extern u8 D_01B0DB50[];
 
-extern void func_01B012D8(P8PObj *);
-extern void func_01B01338(void);
+extern void hellbiter_snap_par_to_head_cb(P8PObj *);
+extern void hellbiter_trigger_hit_motion_cb(void);
 extern void particle_apply_damage(void);
 extern void particle_apply_hit_motion_only(void);
 
@@ -47,7 +47,7 @@ int effect_target_get_chr_id(int);
 void effect_sound_seq_init(void *, void *, void *);
 void effect_task_free(void *);
 
-void func_01B01348(Task09393 *t)
+void hellbiter_bite_strike_task(Task09393 *t)
 {
     Work09393_09393_1348 *w = D_01B07C10;
     int flip;
@@ -82,7 +82,7 @@ void func_01B01348(Task09393 *t)
 
         particle_mgr_start(D_01B07AE8, ctx, 2, 2, 0.1f, 0, 0);
         ctx->rot.v.y = w->unk1A14;
-        ctx->on_tick = func_01B012D8;
+        ctx->on_tick = hellbiter_snap_par_to_head_cb;
         ctx->param.chr = chr;
         func_01B01CA0(tgt, (u8 *)w->unk19E0 + slot4, 3);
 
@@ -115,7 +115,7 @@ void func_01B01348(Task09393 *t)
         if (idx < 3) {
             if (flip == 0) {
                 owner = fp_tgt;
-                cb = func_01B01338;
+                cb = hellbiter_trigger_hit_motion_cb;
             } else {
                 cb = particle_apply_hit_motion_only;
             }

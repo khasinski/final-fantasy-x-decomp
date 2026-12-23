@@ -32,10 +32,10 @@ extern Work09393 *D_01B07C10;
 
 int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-void func_01B00FB0(void);
+void hellbiter_dispose_head_chrs(void);
 void effect_task_free(void *a0);
 
-void func_01B00DB8(void *a0)
+void hellbiter_script_task(void *a0)
 {
     int r2;
     int r1;
@@ -68,7 +68,7 @@ void func_01B00DB8(void *a0)
     }
     if (1 == r1 && r2 == r1) {
         w->unk1C60 = 1;
-        func_01B00FB0();
+        hellbiter_dispose_head_chrs();
         effect_task_free(a0);
     }
 }

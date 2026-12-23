@@ -26,7 +26,7 @@ static __inline__ void set_draw(OvlDraw70 *d, void **tex, int *frame, int intens
     d->w14 = *frame;
 }
 
-void func_01B034F8(float f0) {
+void death_fury_draw_glow_model(float f0) {
     Mat4 m0;
     Mat4 m1;
     Mat4 m2;

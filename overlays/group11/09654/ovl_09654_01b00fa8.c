@@ -36,7 +36,7 @@ typedef struct {
 
 struct Chr;
 extern s32 g_fn_2f90(MdcHdr *, void *, void *, float *, float *, void *, void *);
-extern void g_fn_34f0(void *, void *, s32);
+extern void vu0_transform_points(void *, void *, s32);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -576,6 +576,6 @@ void *ovl_09654_01b00fa8(
 
     *p_vtx_io = vtx_cur;
     sceVu0InversMatrix(a1, a1);
-    g_fn_34f0(a1, vtx_base, num_vtx);
+    vu0_transform_points(a1, vtx_base, num_vtx);
     return lo_buf;
 }

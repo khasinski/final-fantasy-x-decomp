@@ -11,7 +11,7 @@ typedef struct {
 extern Ovl9478Global D_01B00EE8;
 extern Scene9478 *D_01B102F0;
 
-extern void func_01B03970(P8Task *arg0);
+extern void effect_gs_restore_zbuf_clamp_fog(P8Task *arg0);
 extern void func_01B03A60(void);
 extern void func_01B03AF0(void *p, float m[4][4], void *a2, int a3);
 extern void zanmato_spawn_slice_sparks(int idx, int a1, float f);
@@ -46,7 +46,7 @@ void func_01B07CD8(P8Task *arg0) {
     int i;
     void *tex;
 
-    func_01B03970(arg0);
+    effect_gs_restore_zbuf_clamp_fog(arg0);
     work = D_01B102F0;
     item = work->scene.effects.items;
 

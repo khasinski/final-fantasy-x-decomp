@@ -5,7 +5,7 @@ extern float D_01B00AA0;
 extern int D_01B00AC4;
 
 
-int func_01B04258(void)
+int death_fury_screen_darken_step(void)
 {
     float v[4];
     int c[4];

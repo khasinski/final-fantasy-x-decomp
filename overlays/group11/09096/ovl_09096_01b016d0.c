@@ -15,7 +15,7 @@ extern float effect_target_get_yaw(int);
 extern float bezier_eval_quad(float, float, float, float);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-void func_01B016D0(void)
+void threaten_target_apply_tex_and_mdc(void)
 {
     void *s0 = effect_target_get_handle(0);
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
@@ -23,14 +23,14 @@ void func_01B016D0(void)
     op_mdc_all_make_delhide(D_01B05540, s0, 1, 0);
 }
 
-void func_01B01730(void)
+void threaten_target_restore_tex(void)
 {
     void *s0 = effect_target_get_handle(0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
 }
 
-void func_01B01778(void)
+void threaten_target_draw_blue_aura(void)
 {
     u8 a[0x40];
     u8 b[0x40];
@@ -57,7 +57,7 @@ void func_01B01778(void)
     func_01B00588(effect_target_get_handle(0), D_01B05540, a, b, c, col, f0, f1);
 }
 
-void func_01B01898(void)
+void threaten_target_shake_step(void)
 {
     float v00[4];
     float v10[4];

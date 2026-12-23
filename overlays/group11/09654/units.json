@@ -753,7 +753,7 @@
     "functions": 1,
     "syms": {
       "g_fn_2f90": "0x01B02F90",
-      "g_fn_34f0": "0x01B034F0",
+      "vu0_transform_points": "0x01B034F0",
       "dpcmp": "0x002EC198",
       "dpdiv": "0x002EBF18",
       "dpsub": "0x002EBC08",
@@ -767,7 +767,7 @@
         "text_end": "0x01B033CC",
         "syms": {
           "g_fn_2f90": "0x01B033D0",
-          "g_fn_34f0": "0x01B03930",
+          "vu0_transform_points": "0x01B03930",
           "dpcmp": "0x002EC198",
           "dpdiv": "0x002EBF18",
           "dpsub": "0x002EBC08",
@@ -781,7 +781,7 @@
         "text_end": "0x01B02F8C",
         "syms": {
           "g_fn_2f90": "0x01B02F90",
-          "g_fn_34f0": "0x01B034F0",
+          "vu0_transform_points": "0x01B034F0",
           "dpcmp": "0x002EC198",
           "dpdiv": "0x002EBF18",
           "dpsub": "0x002EBC08",

@@ -250,7 +250,7 @@
       "D_01B00A7C": "0x01B00A9C",
       "D_01B032C0": "0x01B032F0",
       "D_01B032C4": "0x01B032F4",
-      "func_01B03778": "0x01B03860"
+      "death_fury_ppp_start_part": "0x01B03860"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -551,7 +551,7 @@
       "D_01B00AC4": "0x01B00AC4",
       "D_01B032F0": "0x01B032F0",
       "D_01B032F4": "0x01B032F4",
-      "func_01B03908": "0x01B03908",
+      "death_fury_ppp_step_part": "0x01B03908",
       "particle_free_pobject_done": "0x01B039B8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -575,7 +575,7 @@
       "D_01B00AC0": "0x01B00AC0",
       "D_01B00AC4": "0x01B00AC4",
       "D_01B00AC8": "0x01B00AC8",
-      "func_01B034F8": "0x01B034F8"
+      "death_fury_draw_glow_model": "0x01B034F8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

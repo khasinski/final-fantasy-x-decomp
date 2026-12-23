@@ -7,7 +7,7 @@ extern HeapCfg *D_01B007B0;
 extern HeapMgr D_01B007B8;
 
 
-int func_01B03778(Slot80 *p, void *pos)
+int death_fury_ppp_start_part(Slot80 *p, void *pos)
 {
     DISC_WORD(PppPdt) *arr = DISC_PTR(DISC_WORD(PppPdt), D_01B007B0->parts);
     float s;
