@@ -2857,3 +2857,48 @@ overlays/group11/09521/ovl_09521_main2.c	func_01B19CD0	besaid_splash_effect_init
 overlays/group11/09521/ovl_09521_small2.c	func_01B19F60	timed_effect_ready_poll_ungated	shared/func_01B03510_09420.inc.c: polls op_et_cue_busy_check, MsEffectReady, and MsEffectMotionLevel without Sg_GetCurExecFrames gate
 overlays/group11/09521/ovl_09521_main3.c	func_01B1A008	besaid_splash_busy_wait_delay	Runs five 1,000,000-iteration MIPS_NOP busy-wait delay loops
 overlays/group11/09521/ovl_09521_main3.c	func_01B1A0D8	besaid_splash_effect_update	Main frame loop stepping 5 TtRings under Atel flags 1..6 and updating/drawing both water particle pools
+overlays/group11/09559/ovl_09559_more500_19a8.c	func_01B019A8	scene_sync_h_restart	Flushes sync-H counter via effect_sync_h_flush_get() and calls TkRestartSyncH(2)
+overlays/group11/09559/ovl_09559_more500_2578.c	func_01B02578	scene_camera_update_all	Updates all 3 SceneCamera slots in sequence
+overlays/group11/09559/ovl_09559_more500_2810.c	func_01B02810	scene_camera_get_slot	Returns SceneCamera slot i (or active camera slot when i == -1)
+overlays/group11/09559/ovl_09559_more500_5bb8.c	func_01B05BB8	scene_slot64_pool_clear	Clears active flag on all 512 SceneSlot64 entries and resets pool cursors
+overlays/group11/09559/ovl_09559_more500_6278.c	func_01B06278	scene_slot80_pool_clear	Clears animation pointer on all 256 SceneSlot80 entries
+overlays/group11/09559/ovl_09559_more500_62b0.c	func_01B062B0	scene_slot80_pool_alloc	Finds and returns the first unused SceneSlot80 (animation == 0) in the 256-slot pool
+overlays/group11/09559/ovl_09559_more500_6478.c	func_01B06478	scene_camera_frame_reset	Resets frame counter of SceneCamera slot 0 to 0
+overlays/group11/09559/ovl_09559_more500_6498.c	func_01B06498	scene_camera_frame_inc	Post-increments and returns frame counter of SceneCamera slot 0
+overlays/group11/09559/ovl_09559_more500_64c8.c	func_01B064C8	scene_camera_frame_get	Returns current frame counter of SceneCamera slot 0
+overlays/group11/09563/ovl_09563_0f38.c	func_01B019A8	scene_sync_h_restart	Flushes sync-H counter via effect_sync_h_flush_get() and calls TkRestartSyncH(2)
+overlays/group11/09563/ovl_09563_1b08.c	func_01B02578	scene_camera_update_all	Updates all 3 SceneCamera slots in sequence
+overlays/group11/09563/ovl_09563_next_control1.c	func_01B01DA0	scene_camera_get_slot	Returns SceneCamera slot i (or active camera slot when i == -1)
+overlays/group11/09563/ovl_09563_next_control2.c	func_01B022A0	effect_camera_reset_tracks	Clears mode=0 on SceneCamera eyeTrack, refTrack, rollTrack, and depthTrack
+overlays/group11/09563/ovl_09563_next_control2.c	func_01B022B8	effect_camera_shake_start	Configures SceneCamera shake eye/ref amplitudes and sample counts and enables p->mode = 1
+overlays/group11/09563/ovl_09563_next_control2.c	func_01B022D8	effect_camera_shake_stop	Disables SceneCamera shake by clearing p->mode = 0
+overlays/group11/09563/ovl_09563_next_control5.c	func_01B03BB0	scene_camera_frame_reset	Resets frame counter of SceneCamera slot 0 to 0
+overlays/group11/09563/ovl_09563_next_control5.c	func_01B03BD0	scene_camera_frame_inc	Post-increments and returns frame counter of SceneCamera slot 0
+overlays/group11/09563/ovl_09563_next_control5.c	func_01B03C00	scene_camera_frame_get	Returns current frame counter of SceneCamera slot 0
+overlays/group11/09655/ovl_09655_more500_19a8.c	func_01B019A8	scene_sync_h_restart	Flushes sync-H counter via effect_sync_h_flush_get() and calls TkRestartSyncH(2)
+overlays/group11/09655/ovl_09655_more500_2578.c	func_01B02578	scene_camera_update_all	Updates all 3 SceneCamera slots in sequence
+overlays/group11/09655/ovl_09655_more500_2810.c	func_01B02810	scene_camera_get_slot	Returns SceneCamera slot i (or active camera slot when i == -1)
+overlays/group11/09655/ovl_09655_more500_5bb8.c	func_01B05BB8	scene_slot64_pool_clear	Clears active flag on all 512 SceneSlot64 entries and resets pool cursors
+overlays/group11/09655/ovl_09655_more500_6278.c	func_01B06278	scene_slot80_pool_clear	Clears animation pointer on all 256 SceneSlot80 entries
+overlays/group11/09655/ovl_09655_more500_62b0.c	func_01B062B0	scene_slot80_pool_alloc	Finds and returns the first unused SceneSlot80 (animation == 0) in the 256-slot pool
+overlays/group11/09655/ovl_09655_more500_6478.c	func_01B06478	scene_camera_frame_reset	Resets frame counter of SceneCamera slot 0 to 0
+overlays/group11/09655/ovl_09655_more500_6498.c	func_01B06498	scene_camera_frame_inc	Post-increments and returns frame counter of SceneCamera slot 0
+overlays/group11/09655/ovl_09655_more500_64c8.c	func_01B064C8	scene_camera_frame_get	Returns current frame counter of SceneCamera slot 0
+overlays/group11/09711/ovl_09711_more500_1750.c	func_01B01750	scene_sync_h_restart	Flushes sync-H counter via effect_sync_h_flush_get() and calls TkRestartSyncH(2)
+overlays/group11/09711/ovl_09711_more500_2320.c	func_01B02320	scene_camera_update_all	Updates all 3 SceneCamera slots in sequence
+overlays/group11/09711/ovl_09711_more500_25b8.c	func_01B025B8	scene_camera_get_slot	Returns SceneCamera slot i (or active camera slot when i == -1)
+overlays/group11/09711/ovl_09711_more500_57f0.c	func_01B057F0	scene_slot64_pool_clear	Clears active flag on all 512 SceneSlot64 entries and resets pool cursors
+overlays/group11/09711/ovl_09711_more500_5eb0.c	func_01B05EB0	scene_slot80_pool_clear	Clears animation pointer on all 256 SceneSlot80 entries
+overlays/group11/09711/ovl_09711_more500_5ee8.c	func_01B05EE8	scene_slot80_pool_alloc	Finds and returns the first unused SceneSlot80 (animation == 0) in the 256-slot pool
+overlays/group11/09711/ovl_09711_more500_60b0.c	func_01B060B0	scene_camera_frame_reset	Resets frame counter of SceneCamera slot 0 to 0
+overlays/group11/09711/ovl_09711_more500_60d0.c	func_01B060D0	scene_camera_frame_inc	Post-increments and returns frame counter of SceneCamera slot 0
+overlays/group11/09711/ovl_09711_more500_6100.c	func_01B06100	scene_camera_frame_get	Returns current frame counter of SceneCamera slot 0
+overlays/group11/09712/ovl_09712_more500_1750.c	func_01B01750	scene_sync_h_restart	Flushes sync-H counter via effect_sync_h_flush_get() and calls TkRestartSyncH(2)
+overlays/group11/09712/ovl_09712_more500_2320.c	func_01B02320	scene_camera_update_all	Updates all 3 SceneCamera slots in sequence
+overlays/group11/09712/ovl_09712_more500_25b8.c	func_01B025B8	scene_camera_get_slot	Returns SceneCamera slot i (or active camera slot when i == -1)
+overlays/group11/09712/ovl_09712_more500_57f0.c	func_01B057F0	scene_slot64_pool_clear	Clears active flag on all 512 SceneSlot64 entries and resets pool cursors
+overlays/group11/09712/ovl_09712_more500_5eb0.c	func_01B05EB0	scene_slot80_pool_clear	Clears animation pointer on all 256 SceneSlot80 entries
+overlays/group11/09712/ovl_09712_more500_5ee8.c	func_01B05EE8	scene_slot80_pool_alloc	Finds and returns the first unused SceneSlot80 (animation == 0) in the 256-slot pool
+overlays/group11/09712/ovl_09712_more500_60b0.c	func_01B060B0	scene_camera_frame_reset	Resets frame counter of SceneCamera slot 0 to 0
+overlays/group11/09712/ovl_09712_more500_60d0.c	func_01B060D0	scene_camera_frame_inc	Post-increments and returns frame counter of SceneCamera slot 0
+overlays/group11/09712/ovl_09712_more500_6100.c	func_01B06100	scene_camera_frame_get	Returns current frame counter of SceneCamera slot 0

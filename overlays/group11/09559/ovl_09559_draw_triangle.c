@@ -7,7 +7,7 @@
 extern int D_01B000E0;
 extern float D_01B000F0[3][4], D_01B00120;
 extern void effect_copy_screen_camera_mtx(void *, void *);
-extern u8 *func_01B02810(int);
+extern u8 *scene_camera_get_slot(int);
 extern int sceVu0ClipScreen3(void *, void *, void *);
 
 /* Transform a homogeneous point and divide xyz by its projected w. */
@@ -30,7 +30,7 @@ void effect_camera_draw_debug_marker(void) {
     func_002DA610(0, 0);
     channel = sceDmaGetChan(2);
     effect_copy_screen_camera_mtx(projection, view);
-    actor = func_01B02810(-1);
+    actor = scene_camera_get_slot(-1);
     p = (Qword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000009;

@@ -3,7 +3,7 @@
 extern SceneSlot64 D_01B10490[512];
 extern int D_01B18490, D_01B18494;
 
-void func_01B057F0(void)
+void scene_slot64_pool_clear(void)
 {
     int i;
     SceneSlot64 *p = D_01B10490;

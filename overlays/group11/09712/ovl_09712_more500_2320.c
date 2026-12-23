@@ -4,7 +4,7 @@ extern SceneCamera D_01B0B300[];
 
 void func_01B02368(SceneCamera *);
 
-void func_01B02320(void)
+void scene_camera_update_all(void)
 {
     int i;
     SceneCamera *p = D_01B0B300;

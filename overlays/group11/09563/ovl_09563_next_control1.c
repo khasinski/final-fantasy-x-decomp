@@ -8,7 +8,7 @@ int func_01B01D90(void)
     return D_01B07018;
 }
 
-SceneCamera *func_01B01DA0(int i)
+SceneCamera *scene_camera_get_slot(int i)
 {
     if (i == -1) {
         i = D_01B07018;

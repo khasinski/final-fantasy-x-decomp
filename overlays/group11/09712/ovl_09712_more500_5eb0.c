@@ -2,7 +2,7 @@
 
 extern SceneSlot80 D_01B18370[256];
 
-void func_01B05EB0(void)
+void scene_slot80_pool_clear(void)
 {
     int i;
     SceneSlot80 *p = D_01B18370;

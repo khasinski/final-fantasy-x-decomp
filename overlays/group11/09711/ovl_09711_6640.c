@@ -94,9 +94,9 @@ int scene_actor_find_by_id(BattleActorSlot *, int, int);
 void scene_cue_dual_oef2_textures(void);
 void effect_camera_init_prio8(int);
 void effect_camera_set_active(int);
-void func_01B05EB0(void);
+void scene_slot80_pool_clear(void);
 void scene_curve_pool_init(void);
-void func_01B057F0(void);
+void scene_slot64_pool_clear(void);
 void func_01B06608(void *arg0, void *arg1);
 
 int func_01B06640(int eff_id)
@@ -199,9 +199,9 @@ int func_01B06640(int eff_id)
     D_01B0CB88 = 0;
     effect_camera_init_prio8(0);
     effect_camera_set_active(0);
-    func_01B05EB0();
+    scene_slot80_pool_clear();
     scene_curve_pool_init();
-    func_01B057F0();
+    scene_slot64_pool_clear();
     D_01B0CB8C = op_func_after_ot3d_set(func_01B06608, 0, 0, 0);
     return 0;
 }

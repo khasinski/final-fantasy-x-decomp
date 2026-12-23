@@ -1,8 +1,8 @@
 #include "scene_camera.h"
 
-SceneCamera *func_01B025B8(int);
+SceneCamera *scene_camera_get_slot(int);
 
-void func_01B060B0(void)
+void scene_camera_frame_reset(void)
 {
-    func_01B025B8(0)->frame = 0;
+    scene_camera_get_slot(0)->frame = 0;
 }
