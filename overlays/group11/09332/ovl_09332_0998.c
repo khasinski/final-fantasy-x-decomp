@@ -20,7 +20,7 @@ extern int effect_sound_seq_update(void *);
 extern void effect_target_set_model_hide(int, int, int);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09332_0998(P8Task *t)
+void crane_main_task(P8Task *t)
 {
     P8PObj *ctx;
     float pos[4];

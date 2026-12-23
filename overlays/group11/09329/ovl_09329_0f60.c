@@ -16,7 +16,7 @@ extern u8 effect_apply_damage_all[];
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 
-void ovl_09329_0f60(u8 *s1)
+void doze_ball_impact_cb(u8 *s1)
 {
     Obj130_09329_0f60 *s0 = &D_01B06D20;
 

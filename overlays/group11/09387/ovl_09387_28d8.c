@@ -21,7 +21,7 @@ extern void EgoTaskTag_init(void *);
 extern void fn_ovl_3488(void *);
 extern void ego_effect_start_task_reset_frame(void *);
 
-int ovl_09387_28d8(void)
+int ego_vanish_death_init(void)
 {
     void *arg0[4];
     void *arg10;

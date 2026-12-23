@@ -284,7 +284,7 @@ static inline void call_4460(void *a0) { void *p = a0; func_1B04460(&p); }
 static inline void call_4358(void *a0) { void *p = a0; func_1B04358(&p); }
 static inline void call_c050(void *a0) { void *p = a0; EgoListItm_unlink(&p); }
 
-void func_01B020B8(Arg20B8 *arg)
+void ego_vanish_death_scene_task(Arg20B8 *arg)
 {
     State20B8 *s = arg->state;
 

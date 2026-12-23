@@ -15,7 +15,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09289_0ac8(P8Task *t)
+void toxic_cloud_main_task(P8Task *t)
 {
     int i;
     int r0;

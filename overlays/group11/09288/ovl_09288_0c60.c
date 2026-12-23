@@ -9,7 +9,7 @@ typedef struct {
 
 extern u8 D_01B00040[];
 extern u8 D_01B00428[];
-extern void func_01B00E18(P8Task *);
+extern void boss_appear_main_task(P8Task *);
 extern Mgr9288 D_01B04688[];
 extern P8PObj D_01B04710[];
 extern u8 *D_01B04970[2];
@@ -25,7 +25,7 @@ extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-s32 func_01B00C60(void)
+s32 boss_appear_scene_init(void)
 {
     Mgr9288 *mgr = D_01B04688;
     P8PObj *sub;
@@ -53,6 +53,6 @@ s32 func_01B00C60(void)
     sub->trans.f[1] = -159.3f;
     sub->rot.v.y = -1.5707963705062866f;
 
-    effect_task_enqueue(effect_task_alloc(func_01B00E18));
+    effect_task_enqueue(effect_task_alloc(boss_appear_main_task));
     return 0;
 }

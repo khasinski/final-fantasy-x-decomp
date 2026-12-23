@@ -36,9 +36,9 @@ extern void effect_chr_path_start(P8CharacterPath *, int, P8Point *, int, float,
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
-void ovl_09355_0bf8(P8Task *a0);
+void flan_self_destruct_main_task(P8Task *a0);
 
-int ovl_09355_0948(void)
+int flan_self_destruct_scene_init(void)
 {
     u8 *p = D_01B67E00;
     u8 *res = D_01B0ACA0;
@@ -98,11 +98,11 @@ int ovl_09355_0948(void)
     effect_screen_fade_gray_start(&D_01B05580[0], 1.0f, 0.5f, 30, 0);
     effect_screen_fade_gray_start(&D_01B05580[1], 0.5f, 1.0f, 16, 54);
     effect_set_map_color_mod(1);
-    effect_task_enqueue(effect_task_alloc(ovl_09355_0bf8));
+    effect_task_enqueue(effect_task_alloc(flan_self_destruct_main_task));
     return 0;
 }
 
-void ovl_09355_0bf8(P8Task *a0)
+void flan_self_destruct_main_task(P8Task *a0)
 {
     if (D_01B05600 > 0) {
         if (--D_01B05600 == 0) {

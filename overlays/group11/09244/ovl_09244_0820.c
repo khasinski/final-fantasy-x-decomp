@@ -36,7 +36,7 @@ extern void *D_01B05838;
 extern Oef2Hdr D_01B0B1B0;
 extern u8 D_01B76600[];
 
-extern void func_01B00AF8(void *);
+extern void blades_main_task(void *);
 extern void particle_apply_damage(void);
 extern void particle_apply_hit_motion_only(void);
 
@@ -53,7 +53,7 @@ void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 u8 *effect_task_alloc(void *);
 void effect_task_enqueue(void *);
 
-int func_01B00820(void)
+int blades_scene_init(void)
 {
     Vec4 v0;
     Vec4 v1;
@@ -106,7 +106,7 @@ int func_01B00820(void)
     effect_sound_follower_start(&D_01B05790, &D_01B0B1B0, D_01B00398, 1);
     D_01B05790.target = -1;
     effect_motion_seq_init(-1, &D_01B05128, D_01B003C8);
-    t = effect_task_alloc(func_01B00AF8);
+    t = effect_task_alloc(blades_main_task);
     t[0x18] = 2;
     effect_task_enqueue(t);
     return 0;

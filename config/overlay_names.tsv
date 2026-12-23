@@ -5598,3 +5598,29 @@ overlays/group11/09241/ovl_09241_0808.c	func_01B00808	reappear_scene_init	Scene 
 overlays/group11/09241/ovl_09241_0930.c	ovl_09241_0930	reappear_show_caster_cb	Particle callback restoring caster visibility via effect_target_set_visible(-1, 1).
 overlays/group11/09243/ovl_09243_0900.c	ovl_09243_0900	gnaw_scene_init	GNAW scene init configuring particle mgr, sound follower, motion seq, and main task.
 overlays/group11/09243/ovl_09243_0900.c	ovl_09243_0bd0	gnaw_main_task	GNAW main task polling character path, motion seq, and particle mgr before terminating.
+overlays/group11/09244/ovl_09244_0820.c	func_01B00820	blades_scene_init	Blades/Blade Shower scene init configuring particle mgr, sound follower, motion seq, and main task.
+overlays/group11/09244/ovl_09244_0af8.c	func_01B00AF8	blades_main_task	Blades/Blade Shower main task starting caster return path after strike and terminating when done.
+overlays/group11/09288/ovl_09288_0c60.c	func_01B00C60	boss_appear_scene_init	Appear (6003) scene init configuring two particle managers at fixed coordinates and main task.
+overlays/group11/09288/ovl_09288_0e18.c	ovl_09288_0e18	boss_appear_main_task	Appear (6003) main task updating both particle managers and terminating when both finish.
+overlays/group11/09289/ovl_09289_0890.c	ovl_09289_0890	toxic_cloud_scene_init	Toxic Cloud/Sigh scene init configuring particle mgr, per-target hit delays, sound follower, and main task.
+overlays/group11/09289/ovl_09289_0ac8.c	ovl_09289_0ac8	toxic_cloud_main_task	Toxic Cloud/Sigh main task firing per-target damage timers, updating motion/particles, and terminating.
+overlays/group11/09304/ovl_09304_0a00.c	func_01B00A00	spines_scene_init	Spines scene init configuring particle mgr, spine projectiles, and particle poll task.
+overlays/group11/09304/ovl_09304_0e78.c	ovl_09304_0e78	spines_impact_cb	Spines projectile impact callback spawning hit particle (with damage/sound on index 0).
+overlays/group11/09318/ovl_09318_0ab0.c	ovl_09318_0ab0	stone_gaze_scene_init	Stone Gaze/Cold Stare scene init configuring particle mgr, color flash, motion seq, and particle poll.
+overlays/group11/09318/ovl_09318_0d98.c	ovl_09318_0d98	stone_gaze_attach_bone14_cb	Stone Gaze callback positioning particle at caster bone 14 offset (300, 400, 0) and clearing callback.
+overlays/group11/09329/ovl_09329_0970.c	ovl_09329_0970	doze_ball_scene_init	Doze Ball scene init configuring particle mgr, bounce particle pool, and particle poll task.
+overlays/group11/09329/ovl_09329_0f60.c	ovl_09329_0f60	doze_ball_impact_cb	Doze Ball impact callback spawning hit particle with damage and bounce debris.
+overlays/group11/09332/ovl_09332_0880.c	ovl_09332_0880	crane_scene_init	Crane scene init configuring particle mgr, target/caster motion seqs, and main task.
+overlays/group11/09332/ovl_09332_0998.c	ovl_09332_0998	crane_main_task	Crane main task spawning impact particle, hiding lifted target submodels, resetting screen offset, and terminating.
+overlays/group11/09355/ovl_09355_0948.c	ovl_09355_0948	flan_self_destruct_scene_init	Self-Destruct (4042) scene init configuring particle mgr, gray screen fades, and main task.
+overlays/group11/09355/ovl_09355_0948.c	ovl_09355_0bf8	flan_self_destruct_main_task	Self-Destruct (4042) main task hiding caster at detonation timer, polling path/particles, and terminating.
+overlays/group11/09358/ovl_09358_0b10.c	ovl_09358_0b10	convergence_scene_init	Convergence/Mana Breath scene init configuring particle mgr, bone-tracked emitters, motion seq, and poll.
+overlays/group11/09358/ovl_09358_0df8.c	ovl_09358_0df8	convergence_attach_bone11_cb	Convergence particle callback tracking caster bone 11 with indexed table offset.
+overlays/group11/09362/ovl_09362_0990.c	ovl_09362_0990	quick_fade_death_scene_init	Death (6013) scene init configuring field targets, particle mgr, sound follower, motion seq, and main task.
+overlays/group11/09362/ovl_09362_0ba8.c	ovl_09362_0ba8	quick_fade_death_dissolve_cb	Death (6013) callback fading target transparent over 20 frames and turning off bindeff.
+overlays/group11/09382/ovl_09382_0a20.c	ovl_09382_0a20	curse_scene_init	Pharaoh's Curse/Calamity scene init configuring particle mgr, floor height, particle pool, and poll task.
+overlays/group11/09382/ovl_09382_0bf0.c	ovl_09382_0bf0	curse_droplet_floor_hit_cb	Transforms droplet into world space and spawns ground splash particle from pool on floor hit.
+overlays/group11/09387/ovl_09387_20b8.c	func_01B020B8	ego_vanish_death_scene_task	Death (6067) main scene Ego state-machine task driving dissolve nodes and unlinking at state 10000.
+overlays/group11/09387/ovl_09387_28d8.c	ovl_09387_28d8	ego_vanish_death_init	Death (6067) overlay init setting up battle targets, Ego task tag, particle env, cues, and scene task.
+overlays/group11/09391/ovl_09391_0960.c	ovl_09391_0960	drain_fury_scene_init	Shared [9391, 9535] Drain/Osmose Fury scene init configuring particle mgr, animated pool, and wait task.
+overlays/group11/09391/ovl_09391_0cd0.c	ovl_09391_0cd0	drain_beam_get_damage_tier	Reads next caster damage value and classifies Drain return orb tier (0: <100, 1: <500, 2: >=500).

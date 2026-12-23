@@ -4,7 +4,7 @@
 
 extern int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC);
 
-int ovl_09391_0cd0(void)
+int drain_beam_get_damage_tier(void)
 {
     int dmg;
 

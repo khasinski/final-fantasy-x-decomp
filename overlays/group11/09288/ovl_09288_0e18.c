@@ -8,7 +8,7 @@ extern void *g_ovl_ptr_4978[];
 extern int particle_mgr_update(void *, void *);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09288_0e18(P8Task *t)
+void boss_appear_main_task(P8Task *t)
 {
     int r0 = particle_mgr_update(&g_ovl_mgr[0], g_ovl_ptr_4978[0]);
     int r1 = particle_mgr_update(&g_ovl_mgr[1], g_ovl_ptr_4978[1]);

@@ -27,9 +27,9 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
-extern void fn_ovl_0d98(P8PObj *);
+extern void stone_gaze_attach_bone14_cb(P8PObj *);
 
-int ovl_09318_0ab0(void)
+int stone_gaze_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;
@@ -45,7 +45,7 @@ int ovl_09318_0ab0(void)
     particle_mgr_start(mgr, ctx, 1, 0.2f, 22, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
-    ctx->on_tick = fn_ovl_0d98;
+    ctx->on_tick = stone_gaze_attach_bone14_cb;
     effect_sound_seq_init(p + 0x140000, g_ovl_res, g_ovl_dat_0630);
     ctx->attachment = p + 0x140000;
     ctx--;
