@@ -740,6 +740,11 @@ void opus_copy_1k_restore(u_long128 *a, u_long128 *b)
     } while (--n >= 0);
 }
 
+static inline int opSlotFree(const s16 *entry)
+{
+    return *entry < 0;
+}
+
 int opus_prog_on(OpusPool *pool, int key)
 {
     OpusPool *o = pool;
@@ -749,7 +754,7 @@ int opus_prog_on(OpusPool *pool, int key)
     s16 j;
 
     for (i = 0; i < max; i++) {
-        if (list[i] < 0) {
+        if (opSlotFree(&list[i])) {
             goto found_slot; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
@@ -775,23 +780,17 @@ int opus_prog_on_id(OpusPool *pool, s16 id, int key)
     OpusPool *o = pool;
     u16 max = o->slots.count - 1;
     s16 *list = o->slots.lists[key];
-    s16 *p;
     s16 i;
     s16 j;
 
     for (i = 0; i < max; i++) {
-        /* DEBT(FAKE): this value is never read (p is set again at found_slot). It gives the element address a
-           second use inside the loop; with it the compiler walks one pointer and copies it at the top of the
-           loop, as the original does. Without it the loop gets two walking pointers. */
-        p = &list[i];
-        if (list[i] < 0) {
+        if (opSlotFree(&list[i])) {
             goto found_slot; /* DEBT(GOTO): the structured forms tried put the tail inside the loop */
         }
     }
     return -1;
 found_slot:
-    p = &list[i];
-    *p = id;
+    list[i] = id;
     o->cur_used++;
     if (o->slots.max_used < o->cur_used) {
         o->slots.max_used = o->cur_used;
@@ -911,7 +910,7 @@ void opus_draw_off(IdList *o, s16 id)
 
 ScriptSub *opus_no_get(OpusPool *o, ScriptSub *sub, s16 id)
 {
-    register s32 r2_3_1 __asm__("$3");
+    register s32 serial __asm__("$3");
     ScriptSub *cur;
     s16 *p;
     int idx;
@@ -922,8 +921,8 @@ ScriptSub *opus_no_get(OpusPool *o, ScriptSub *sub, s16 id)
         while ((idx = *p) >= 0) {
             cur = &o->slots.subs[idx];
             p++;
-            r2_3_1 = cur->serial;
-            if (r2_3_1 == id && cur->resourceIndex == sub->resourceIndex) {
+            serial = cur->serial;
+            if (serial == id && cur->resourceIndex == sub->resourceIndex) {
                 return cur;
             }
         }
@@ -931,8 +930,8 @@ ScriptSub *opus_no_get(OpusPool *o, ScriptSub *sub, s16 id)
         while ((idx = *p) >= 0) {
             cur = &o->slots.subs[idx];
             p++;
-            r2_3_1 = cur->serial;
-            if (r2_3_1 == id && cur->resourceIndex == sub->resourceIndex) {
+            serial = cur->serial;
+            if (serial == id && cur->resourceIndex == sub->resourceIndex) {
                 return cur;
             }
         }
@@ -940,8 +939,8 @@ ScriptSub *opus_no_get(OpusPool *o, ScriptSub *sub, s16 id)
         while ((idx = *p) >= 0) {
             cur = &o->slots.subs[idx];
             p++;
-            r2_3_1 = cur->serial;
-            if (r2_3_1 == id && cur->resourceIndex == sub->resourceIndex) {
+            serial = cur->serial;
+            if (serial == id && cur->resourceIndex == sub->resourceIndex) {
                 return cur;
             }
         }
@@ -952,26 +951,25 @@ ScriptSub *opus_no_get(OpusPool *o, ScriptSub *sub, s16 id)
     }
     if (id == -1) {
         cur = &o->slots.subs[sub->parentIndex];
-        goto check_live; /* DEBT(GOTO): shares live-check tail with parent-walk loop */
-    }
-    if (id < -0x3000) {
-        if (id >= -0x4FFF) {
-            id += (s16)(sub->serial + 0x4000);
+    } else {
+        if (id < -0x3000) {
+            if (id >= -0x4FFF) {
+                id += (s16)(sub->serial + 0x4000);
+                goto search; /* DEBT(GOTO): jumps back to positive-id search */
+            }
+        }
+        if ((id & 0xFF00) == 0xFE00) {
+            OpEffectStatus *tbl = owu_eff_status;
+            cur = tbl[sub->effectIndex].sub;
+            id = (cur->serial & 0x7FF0) | (id & 0xF);
             goto search; /* DEBT(GOTO): jumps back to positive-id search */
         }
+        cur = sub;
+        while (id < 0) {
+            cur = &o->slots.subs[cur->parentIndex];
+            id++;
+        }
     }
-    if ((id & 0xFF00) == 0xFE00) {
-        OpEffectStatus *tbl = owu_eff_status;
-        cur = tbl[sub->effectIndex].sub;
-        id = (cur->serial & 0x7FF0) | (id & 0xF);
-        goto search; /* DEBT(GOTO): jumps back to positive-id search */
-    }
-    cur = sub;
-    while (id < 0) {
-        cur = &o->slots.subs[cur->parentIndex];
-        id++;
-    }
-check_live:
     if (cur->tasks.tagged[0] != 0) {
         return cur;
     }
@@ -989,10 +987,8 @@ ScriptSub *opus_get_osu_by_draw(OpusPool *o, ScriptSub *sub, u8 type, int any)
         o = D_0054D5E8[0];
         any = 1;
         sub = o->slots.subs;
-        goto start; /* DEBT(GOTO): return block sits between the default-arg block and the loop */
-    } else {
-        goto start; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
+    goto start; /* DEBT(GOTO): keep the return block before the list scan */
 found:
     return cur;
 start:
