@@ -1868,3 +1868,20 @@ overlays/group11/09239/ovl_09239.c	func_01B00D00	full_auto_impact_par_task	Kicks
 overlays/group11/09239/ovl_09239.c	func_01B00E00	full_auto_impact_apply_damage	Plays SE 1, applies rcefSetDamage(target, wave==0 ? 8 : 0), and waits for impact particle end
 overlays/group11/09239/ovl_09239.c	func_01B00EB0	full_auto_se0_delay_32f	Waits 32 frames before playing salvo SE 0
 overlays/group11/09239/ovl_09239.c	func_01B00EE8	rcef_seq_play_se0_finish	Plays SE 0 via rcefPlaySe(0) and marks task done
+overlays/group11/09459/ovl_09459.c	func_01B00490	fire_breath_seq_init_wait_cue	Resets target index D_01B011B0, calls rcefReverseList(), and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09459/ovl_09459.c	func_01B004D8	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09459/ovl_09459.c	func_01B00520	fire_breath_seq_face_target	Turns caster toward targets[D_01B011B0] via rcefSetChrDirTarget2 and waits 3 frames
+overlays/group11/09459/ovl_09459.c	func_01B00588	fire_breath_seq_inhale_motion_wait	Sets caster inhale motion 0xC0 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09459/ovl_09459.c	func_01B005F8	fire_breath_seq_exhale_motion	Sets caster exhale motion 0xC1 and advances immediately to flame launch
+overlays/group11/09459/ovl_09459.c	func_01B00638	fire_breath_seq_launch_flame	Spawns caster mouth flame particle and flame stream projectile toward targets[D_01B011B0]
+overlays/group11/09459/ovl_09459.c	func_01B006B0	fire_breath_seq_next_target_spread	Loops over targets spaced by 40/(count-1) frames, then plays end motion 0xC2 and resets caster facing
+overlays/group11/09459/ovl_09459.c	func_01B00790	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09459/ovl_09459.c	func_01B007C0	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09459/ovl_09459.c	func_01B007D0	fire_breath_mouth_flare_par_task	Attaches flare particle 0 to caster bone 0xB at (0,-1,-2.5), scale 0.55f, and waits for particle end
+overlays/group11/09459/ovl_09459.c	func_01B00898	fire_breath_stream_par_task	Launches flame stream particle 1 from caster bone 0xB to target with SE 0 and vibration
+overlays/group11/09459/ovl_09459.c	func_01B00A70	fire_breath_stream_trail_tick	Each flight frame spawns 1 smoke and 2 ember trail anime tasks; spawns impact hit task on arrival
+overlays/group11/09459/ovl_09459.c	func_01B00B90	fire_breath_smoke_puff_anime_task	Spawns rising expanding smoke puff anime 0 from flame stream position lasting 20 frames before fade
+overlays/group11/09459/ovl_09459.c	func_01B00D48	fire_breath_fade_out_12f	Sets rgba_vel[3] = -0.08f and waits 12 frames before task finish
+overlays/group11/09459/ovl_09459.c	func_01B00D98	fire_breath_ember_puff_anime_task	Spawns warm orange-tinted ember anime 1 from flame stream position lasting 10 frames before fade
+overlays/group11/09459/ovl_09459.c	func_01B00F40	fire_breath_fade_out_6f	Sets rgba_vel[3] = -0.16f and waits 6 frames before task finish
+overlays/group11/09459/ovl_09459.c	func_01B00F90	fire_breath_target_impact_par_se1	Plays SE 1, applies rcefSetDamage(tgt, 0), and attaches impact particle 2 to target opt 6 at z=-4.0f, scale 0.3f
