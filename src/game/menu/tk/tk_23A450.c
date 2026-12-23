@@ -747,6 +747,19 @@ void TkMenuIShopCloseWindow3(void) {
 extern s32 g_TkMenuIShopStockSize;
 extern s32 g_TkMenuIShopPart3Size;
 
+/* Checks whether the selected item can be bought, with sound. Returns the next state of TkMenuCtrlIShop. */
+static inline int MenuIShop_BuySelected(void)
+{
+    ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
+
+    if (MenuShop_CanBuy(p->ids[g_TkMenuIShopSelWindow->selection]) != 0) {
+        PLAY_SE(0x80000001);
+        return 0xB;
+    }
+    PLAY_SE(0x80000003);
+    return 0xD;
+}
+
 void TkMenuCtrlIShop(Task *o)
 {
     s32 *state = &o->control.step;
@@ -852,16 +865,8 @@ again:
             break;
         }
         if (g_TkMenuIShopSelWindow->selectionStep != 0) {
-            ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
-            if (MenuShop_CanBuy(p->ids[g_TkMenuIShopSelWindow->selection]) != 0) {
-                PLAY_SE(0x80000001);
-                st = 0xB;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-            } else {
-                PLAY_SE(0x80000003);
-                st = 0xD;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
+            st = MenuIShop_BuySelected();
+            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
     case 0xB:

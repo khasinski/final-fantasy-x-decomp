@@ -903,6 +903,19 @@ Task *MenuWShop_OpenSubWindow4(void) {
 extern char g_TkMn2WShopModelQueueName[];
 extern s32 g_TkMenuWShopPart0Size, g_TkMenuWShopPart4Size, g_TkMenuWShopPart2Size;
 
+/* Checks whether the selected weapon can be bought, with sound. Returns the next state of TkMenuCtrlWShop. */
+static inline int MenuWShop_BuySelected(void)
+{
+    ShopStock *p = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
+
+    if (MenuWShop_CanAfford(MenuWShop_GetRecord(p->ids[g_MenuWShopListWindow->selection])) != 0) {
+        SndSepPlaySimple(0x80000001);
+        return 0xD;
+    }
+    SndSepPlaySimple(0x80000003);
+    return 0xF;
+}
+
 void TkMenuCtrlWShop(Sub1C *t)
 {
     s32 *st_p = &t->f1C;
@@ -1026,14 +1039,7 @@ again:
                 return;
             }
             if (g_MenuWShopListWindow->selectionStep != 0) {
-                ShopStock *p = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
-                if (MenuWShop_CanAfford(MenuWShop_GetRecord(p->ids[g_MenuWShopListWindow->selection])) != 0) {
-                    SndSepPlaySimple(0x80000001);
-                    st = 0xD;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                SndSepPlaySimple(0x80000003);
-                st = 0xF;
+                st = MenuWShop_BuySelected();
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             return;
