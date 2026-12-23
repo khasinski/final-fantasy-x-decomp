@@ -8,17 +8,10 @@
 
 int printf(const char *format, ...); /* printf */
 
-/* DEBT(REG): keep the double constant in a1 for the following conversion.
- * DEBT(FAKE): reproduce the assembler load macro with an explicit $at pair. */
-#define DK(sym) ({ double _k; \
-    OVL_LD_CONST_A1(_k, sym); _k; })
-
 extern T6_PrOps D_01B00040[];
 extern int D_01B005E0;
 extern int D_01B005E4;
 extern int D_01B005E8;
-extern char D_01B011D8[];
-extern char D_01B011F0[];
 extern int D_01B01230;
 extern Slot80 D_01B01240;
 extern Slot80 D_01B012C0;
@@ -26,8 +19,6 @@ extern Slot80 D_01B01340;
 extern Slot80 D_01B013C0;
 extern Slot80 D_01B01440;
 extern Slot80 D_01B014C0;
-/* 8-byte constants */
-extern double D_01B01200, D_01B01208, D_01B01210, D_01B01218, D_01B01220;
 extern HeapMgr D_01B01540;
 extern int D_01B0156C;
 extern void *D_01B01570;
@@ -59,9 +50,9 @@ int oblitzerator_dust_init(int eff_id)
 {
     D_01B01230 = eff_id;
     func_00266F40();
-    printf(D_01B011D8);
+    printf("mag0483 eff_init\n");
     D_01B01570 = AtelGetCharHandleFromBindPC2(20);
-    printf(D_01B011F0, D_01B01570);
+    printf("tgthd=0x%x\n", D_01B01570);
     oef2_cue_tex_and_sound_100(D_01B06490);
     D_01B0156C = D_01B01574 = D_01B01578 = D_01B0157C = D_01B01580 = D_01B01584 = D_01B01588 = 0;
     return 0;
@@ -261,8 +252,8 @@ int oblitzerator_dust_update(void)
                 D_01B012C0.pose.scale[0] = 0.0779999942f;
                 D_01B012C0.pose.scale[3] = 1.0f;
                 D_01B012C0.slotIndex = 1;
-                D_01B012C0.pose.position.x = D_01B01590[0] - 17.399979f - 10.628233f + DK(D_01B01200) + DK(D_01B01208) + DK(D_01B01210);
-                D_01B012C0.pose.position.y = D_01B01590[1] - 31.336260f + 0.19133700f + 9.9999914f + DK(D_01B01218) + DK(D_01B01220);
+                D_01B012C0.pose.position.x = D_01B01590[0] - 17.399979f - 10.628233f + 40.469913 + 1.9855420589447021 + 16.288742065429688;
+                D_01B012C0.pose.position.y = D_01B01590[1] - 31.336260f + 0.19133700f + 9.9999914f + 1.599997 + 8.619505882263184;
                 D_01B01580 = 1;
                 D_01B012C0.pose.position.w = 1.0f;
                 D_01B012C0.pose.position.z = D_01B01590[2] - 20.799959f - 5.9981050f + 5.8668389f + 8.3676453f - 3.8651199f;

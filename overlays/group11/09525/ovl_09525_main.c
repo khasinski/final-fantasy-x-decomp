@@ -1,9 +1,11 @@
+#include "particle_runtime.h"
+#include "ffx/particle_step.h"
 #include "oef_overlay.h"
 #include "vu0.h"
 #include "externs.h"
 #include "vu0_overlay.h"
 
-extern u8 D_01B00040[];
+extern T6_PrOps D_01B00040[];
 extern float D_01B00590[];
 extern float D_01B005D0[];
 extern int D_01B00610;
@@ -11,46 +13,35 @@ extern float D_01B00620[];
 extern float D_01B05720[];
 extern float D_01B05760[];
 extern float D_01B057A0[];
-extern OefPartObj D_01B057F0;
-extern OefPartObj D_01B05870;
-extern OefPartObj D_01B058F0[8];
-extern OefPartObj D_01B05CF0;
-extern OefPartObj D_01B05D70;
-extern OefPartObj D_01B05DF0;
-extern OefPartObj D_01B05E70;
-extern OefPartObj D_01B05EF0;
-extern OefPartObj D_01B05F70;
-extern OefPartObj D_01B05FF0;
-extern OefPartObj D_01B06070;
-extern OefPartObj D_01B060F0;
-extern OefPartObj D_01B06170;
-extern OefPartObj D_01B061F0;
-extern struct HeapMgr D_01B06270;
-/* DEBT(TYPE): this controller still reads the part table as raw words. */
-typedef struct {
-    u8 pad00[0x10];
-    u32 **pdt;
-    u8 pad14[0xC];
-} Scene9525Config;
-extern Scene9525Config D_01B06360;
-struct PppMngFull;
-void _pppStartPart(struct PppMngFull *slot, int mode, u32 *part, int flags);
-void _pppInitData(Scene9525Config *cfg, void *ops);
-void pppInitEnv(struct HeapMgr *heap, Scene9525Config *cfg, void *buf, int size);
+extern Slot80 D_01B057F0;
+extern Slot80 D_01B05870;
+extern Slot80 D_01B058F0[8];
+extern Slot80 D_01B05CF0;
+extern Slot80 D_01B05D70;
+extern Slot80 D_01B05DF0;
+extern Slot80 D_01B05E70;
+extern Slot80 D_01B05EF0;
+extern Slot80 D_01B05F70;
+extern Slot80 D_01B05FF0;
+extern Slot80 D_01B06070;
+extern Slot80 D_01B060F0;
+extern Slot80 D_01B06170;
+extern Slot80 D_01B061F0;
+extern HeapMgr D_01B06270;
+extern HeapCfg D_01B06360;
 extern u8 D_01B650F0[];
 extern u8 D_01BE54F0[];
 
-void _pppAllFreePObject(void *part);
 void yiRenderEnable(int flags);
 void yiRenderDisable(int flags);
 void op_spline_xyz_table(float *curve, float *points, int count);
 void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n);
 void salvage_sin_debris_emit(void *model, int count, float bias, float scale);
 void salvage_sin_debris_update_draw(void);
-void particle_slot_start_transform(OefPartObj *o, int id, float x, float y, float z, float rx, float ry, float rz,
+void particle_slot_start_transform(Slot80 *o, int id, float x, float y, float z, float rx, float ry, float rz,
                    float sx, float sy, float sz);
-void particle_slot_update_active(OefPartObj *o);
-void salvage_sin_step_part_world(OefPartObj *o);
+void particle_slot_update_active(Slot80 *o);
+void salvage_sin_step_part_world(Slot80 *o);
 void mtx_look_dir(float (*dst)[4], float *dir);
 
 /* Tier 1.5: row.xyz *= s, one straight-line VU0 block (scales one matrix row in place). */
@@ -152,18 +143,17 @@ int salvage_sin_update(void)
             D_01B062EC = 1;
         }
         if (D_01B062C0 < 34) {
-            OefPartObj *flash = &D_01B05E70;
-            OefPartObj *glow = &D_01B05EF0;
+            Slot80 *flash = &D_01B05E70;
+            Slot80 *glow = &D_01B05EF0;
             float f = D_01B062C0 / 34.0f;
             int fade;
 
             f = 1.0f - f * f;
             fade = f * 4096.0f;
-            /* DEBT(TYPE): the s16 alpha at 0x76 sits inside OefPartObj.pad70. */
-            *(s16 *)&glow->pad70[6] = fade;
-            *(s16 *)&flash->pad70[6] = fade;
-            Ch_OptposGet(D_01B062A0, 6, glow->position);
-            glow->position[1] -= 0.5f;
+            glow->scale[3] = fade;
+            flash->scale[3] = fade;
+            Ch_OptposGet(D_01B062A0, 6, &glow->pose.position.x);
+            glow->pose.position.y -= 0.5f;
             particle_slot_update_active(flash);
         }
         salvage_sin_step_part_world(&D_01B05F70);
@@ -208,7 +198,7 @@ int salvage_sin_update(void)
             D_01B062B8++;
         }
     } else if (AtelGetEffectFlag(3) != 0) {
-        OefPartObj *part;
+        Slot80 *part;
 
         if (D_01B062E0 == 0) {
             {
@@ -221,32 +211,32 @@ int salvage_sin_update(void)
             }
             op_spline_xyz_table(D_01B05720, D_01B00590, 4);
             g_PppCurrentHeapMgr = &D_01B06270;
-            _pppStartPart((struct PppMngFull *)&D_01B05CF0, 0x1000, (u32 *)D_01B06360.pdt[14], 1);
-            D_01B05CF0.enabled = 1;
+            _pppStartPart(&D_01B05CF0, 0x1000, PARTICLE_PART(D_01B06360.parts, 14), 1);
+            D_01B05CF0.slotIndex = 1;
             D_01B062E0 = 1;
-            D_01B05CF0.scale[2] = 0.360000014f;
-            D_01B05CF0.scale[1] = 0.360000014f;
-            D_01B05CF0.scale[0] = 0.360000014f;
+            D_01B05CF0.pose.scale[2] = 0.360000014f;
+            D_01B05CF0.pose.scale[1] = 0.360000014f;
+            D_01B05CF0.pose.scale[0] = 0.360000014f;
         }
         part = &D_01B05CF0;
-        if (part->enabled != 0) {
+        if (part->slotIndex != 0) {
             float t = D_01B062B4 / 48.0f;
 
             op_spline_xyz(a0, t, D_01B00590, D_01B05720, 4);
             op_spline_xyz(a1, t - 0.0199999996f, D_01B00590, D_01B05720, 4);
             sceVu0SubVector(a2, a1, a0);
             mtx_look_dir((float (*)[4])g_pppWorldMatrix, a2);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->scale[0]);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->scale[1]);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->scale[2]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->pose.scale[0]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->pose.scale[1]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->pose.scale[2]);
             ((float (*)[4])g_pppWorldMatrix)[3][0] = a0[0];
             ((float (*)[4])g_pppWorldMatrix)[3][1] = a0[1];
             ((float (*)[4])g_pppWorldMatrix)[3][2] = a0[2];
             sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
             sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
             g_PppCurrentHeapMgr = &D_01B06270;
-            if (_pppRunPart((struct PppMngFull *)part, 0x30) != 0) {
-                part->enabled = 0;
+            if (_pppRunPart(part, PARTICLE_STEP_CALLBACKS) != 0) {
+                part->slotIndex = 0;
             }
         }
         if (g_pppUpdatePaused == 0) {
@@ -264,7 +254,7 @@ int salvage_sin_update(void)
                 int k;
 
                 for (k = 0; k < 8; k++) {
-                    D_01B058F0[k].enabled = 0;
+                    D_01B058F0[k].slotIndex = 0;
                 }
             }
         }
@@ -272,9 +262,9 @@ int salvage_sin_update(void)
         if (n >= 0) {
             if (n % 5 == 0) {
                 float t = n / 50.0f;
-                OefPartObj *p = &D_01B058F0[D_01B00610];
+                Slot80 *p = &D_01B058F0[D_01B00610];
 
-                if (p->enabled != 0) {
+                if (p->slotIndex != 0) {
                     g_PppCurrentHeapMgr = &D_01B06270;
                     _pppAllFreePObject(p);
                 }
@@ -285,7 +275,7 @@ int salvage_sin_update(void)
                 }
             }
             for (i = 0; i < 8; i++) {
-                if (D_01B058F0[i].enabled != 0) {
+                if (D_01B058F0[i].slotIndex != 0) {
                     particle_slot_update_active(&D_01B058F0[i]);
                 }
             }
@@ -294,7 +284,7 @@ int salvage_sin_update(void)
             D_01B062B0++;
         }
     } else if (AtelGetEffectFlag(1) != 0) {
-        OefPartObj *part;
+        Slot80 *part;
 
         if (D_01B062D8 == 0) {
             yiRenderEnable(0x400);
@@ -303,31 +293,31 @@ int salvage_sin_update(void)
             D_01B062D8 = 1;
             op_spline_xyz_table(D_01B057A0, D_01B00620, 4);
             g_PppCurrentHeapMgr = &D_01B06270;
-            _pppStartPart((struct PppMngFull *)&D_01B05870, 0x1000, (u32 *)D_01B06360.pdt[14], 1);
-            D_01B05870.enabled = 1;
-            D_01B05870.scale[2] = 0.540000021f;
-            D_01B05870.scale[1] = 0.540000021f;
-            D_01B05870.scale[0] = 0.540000021f;
+            _pppStartPart(&D_01B05870, 0x1000, PARTICLE_PART(D_01B06360.parts, 14), 1);
+            D_01B05870.slotIndex = 1;
+            D_01B05870.pose.scale[2] = 0.540000021f;
+            D_01B05870.pose.scale[1] = 0.540000021f;
+            D_01B05870.pose.scale[0] = 0.540000021f;
         }
         part = &D_01B05870;
-        if (part->enabled != 0) {
+        if (part->slotIndex != 0) {
             float t = D_01B062A8 * 0.0078125f;
 
             op_spline_xyz(b0, t, D_01B00620, D_01B057A0, 4);
             op_spline_xyz(b1, t - 0.0076923077f, D_01B00620, D_01B057A0, 4);
             sceVu0SubVector(b2, b1, b0);
             mtx_look_dir((float (*)[4])g_pppWorldMatrix, b2);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->scale[0]);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->scale[1]);
-            scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->scale[2]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->pose.scale[0]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->pose.scale[1]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->pose.scale[2]);
             ((float (*)[4])g_pppWorldMatrix)[3][0] = b0[0];
             ((float (*)[4])g_pppWorldMatrix)[3][1] = b0[1];
             ((float (*)[4])g_pppWorldMatrix)[3][2] = b0[2];
             sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
             sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
             g_PppCurrentHeapMgr = &D_01B06270;
-            if (_pppRunPart((struct PppMngFull *)part, 0x30) != 0) {
-                part->enabled = 0;
+            if (_pppRunPart(part, PARTICLE_STEP_CALLBACKS) != 0) {
+                part->slotIndex = 0;
             }
         }
         if (g_pppUpdatePaused == 0) {

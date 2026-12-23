@@ -106,44 +106,30 @@ void reels_attack_aura_start(void)
     P8PObj *w = &base->items[15];
 
     particle_mgr_start(&D_01B0DBE0, w, 15, 0, 0, 0, 0.5f);
-    {
-        u8 *hi;
-        copy_vec(&w->trans.q, base->origin);
-        hi = (u8 *)base + 0x8000;
-        *(s32 *)(hi + (((u8 *)&base->subC.mode - (u8 *)base) - 0x8000)) = 0;
-        w->rot.v.y = *(float *)(hi + (((u8 *)&base->heading - (u8 *)base) - 0x8000));
-    }
+    copy_vec(&w->trans.q, base->origin);
+    base->subC.mode = 0;
+    w->rot.v.y = base->heading;
 }
 
-void reels_attack_hit_start_with_se(SceneMotion *sub, float *ang)
+void reels_attack_hit_start_with_se(SceneMotion *sub, float *rotation)
 {
     P8PObj *w = &sub->impact;
-    s32 idx;
-    s32 id;
+    s32 index = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 16425;
+    s32 sound;
 
-    idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 16425;
-    particle_mgr_start(&D_01B0DBE0, w, D_01B00DB0[idx], 0, 0, particle_apply_damage, D_01B00DC8[idx]);
+    particle_mgr_start(&D_01B0DBE0, w, D_01B00DB0[index], 0, 0, particle_apply_damage, D_01B00DC8[index]);
     copy_vec(&w->trans.q, sub->end);
-    *w->rot.f = ang[0];
-    *(w->rot.f + 1) = ang[1];
-    {
-        s32 p120 = effect_target_get_chr_id(sub->target);
-        Scene9688 *base;
-        s32 flag;
-        /* DEBT(ORDER): Form the vector pointer separately from the v1 temporary. */
-        w->param.chr = p120;
-        base = D_01B0DCA8;
-        /* DEBT(ORDER): Adjust the work base before accessing the next field. */
-        flag = base->subC.mode;
-        if (flag == 0) {
-            id = 13;
-            effect_vibrate_stream_play(D_01B17B30, 1, 0);
-        } else {
-            id = 11;
-            effect_vibrate_stream_play(D_01B17B30, 1, 1);
-        }
+    *w->rot.f = rotation[0];
+    *(w->rot.f + 1) = rotation[1];
+    w->param.chr = effect_target_get_chr_id(sub->target);
+    if (D_01B0DCA8->subC.mode == 0) {
+        sound = 13;
+        effect_vibrate_stream_play(D_01B17B30, 1, 0);
+    } else {
+        sound = 11;
+        effect_vibrate_stream_play(D_01B17B30, 1, 1);
     }
-    effect_se_3d_play(D_01BFC030, id, &w->trans.q, 256);
+    effect_se_3d_play(D_01BFC030, sound, &w->trans.q, 256);
 }
 
 void reels_attack_ball_drift_task_underwater(P8Task *task)
@@ -229,18 +215,15 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
     SceneMotion *sub = task->arg.work;
     Scene9688 *base = D_01B0DCA8;
     BurstGroup *group = &base->subC;
-    s32 rem;
     float t;
     float omt;
     s32 i;
 
-    rem = sub->remaining;
-    if (rem > 0) {
-        rem--;
-        sub->remaining = rem;
+    if (sub->remaining > 0) {
+        sub->remaining--;
     }
 
-    t = (float)rem / (float)sub->duration;
+    t = (float)sub->remaining / (float)sub->duration;
     omt = 1.0f - t;
     for (i = 0; i < 3; i++) {
         tmp[i] = sub->end[i] * omt + sub->start[i] * t;
@@ -252,7 +235,6 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
         reels_attack_hit_start_with_se(sub, sub->rotation);
         if (group->mode == 1) {
             ColorTrack *p = &base->flash;
-            s32 next_t;
             p->blend = 72;
             p->start[3] = 128;
             p->start[2] = 128;
@@ -265,64 +247,35 @@ void reels_attack_ball_flight_task_underwater(P8Task *task)
             p->delay = 0;
             p->fix = 0;
             effect_color_flash_start(p, 20);
-            next_t = sub->duration + 8;
-            sub->duration = next_t;
-            sub->remaining = next_t;
+            sub->duration += 8;
+            sub->remaining = sub->duration;
             effect_target_get_opt_pos(-1, 11, sub->start);
             task->top->fn = reels_attack_ball_return_task_underwater;
         } else {
-            float *v2a0;
-            float *v2b0;
-            MMI_COPY_VEC_A3(sub->start, tmp);
-            v2a0 = sub->velocity;
+            copy_vec(sub->start, tmp);
             v2[0] = 0.0f;
             v2[1] = 0.0f;
             v2[2] = 0.0f;
             v2[3] = 1.0f;
-            MMI_COPY_VEC_A3(v2a0, v2);
+            copy_vec(sub->velocity, v2);
             tmp[0] = op_random(0.5f);
             tmp[1] = -(op_random(0.5f) + 1.0f);
             t = op_random(0.05f) + 0.05f;
             if (t < 0.025f && t > -0.025f) {
                 t = 0.05f;
             }
-            {
-                float c10 = 10.0f;
-                float *p0;
-                float *p1;
-                float *p2;
-                float one;
-                float prod;
-                p0 = sub->rotation;
-                one = 1.0f;
-                p1 = v2a0;
-                prod = t * c10;
-                p2 = tmp;
-                /* DEBT(ORDER): Finish the product and third argument before the vector stores. */
-                tmp[3] = one;
-                /* DEBT(ORDER): Store the homogeneous component before the Z component. */
-                tmp[2] = -prod;
-                vec3_add_rotated_offset(p0, p1, p2);
-                vec3_dir_to_pitch_yaw(v1, v2, tmp);
-                {
-                    float nz = -0.7f;
-                    v2b0 = sub->v2B0;
-                    /* DEBT(ORDER): Prepare the second output vector before the component stores. */
-                    tmp[3] = one;
-                    /* DEBT(ORDER): Store the homogeneous component before the Z component. */
-                    tmp[2] = nz;
-                    tmp[0] = 0.0f;
-                    tmp[1] = 0.0f;
-                }
-            }
-            MMI_COPY_VEC_A3(v2b0, v2);
-            vec3_add_rotated_offset(v1, v2b0, tmp);
-            MMI_COPY_VEC_A3(sub->end, v2a0);
-            {
-                float len;
-                VU0_LENGTH_XYZ_A3(len, v2a0);
-                sub->end[3] = len;
-            }
+            tmp[2] = -(t * 10.0f);
+            tmp[3] = 1.0f;
+            vec3_add_rotated_offset(sub->rotation, sub->velocity, tmp);
+            vec3_dir_to_pitch_yaw(v1, v2, tmp);
+            tmp[0] = 0.0f;
+            tmp[1] = 0.0f;
+            tmp[2] = -0.7f;
+            tmp[3] = 1.0f;
+            copy_vec(sub->v2B0, v2);
+            vec3_add_rotated_offset(v1, sub->v2B0, tmp);
+            copy_vec(sub->end, sub->velocity);
+            VU0_LENGTH_XYZ_A3(sub->end[3], sub->velocity);
             sub->spin[0] = (op_random(0.1f) + 0.05f) * 3.1415927f;
             sub->spin[1] = -(op_random_p(0.1f) + 0.05f) * 3.1415927f;
             sub->spin[2] = 0.0f;
