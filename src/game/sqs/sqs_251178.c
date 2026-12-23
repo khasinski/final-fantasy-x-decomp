@@ -705,11 +705,11 @@ void SqsSePitchDirect(int a, int b, int c, int d)
     SqsIopCommandAppend(0x2F, a, b, ((c << 8) | d) & 0xFFFF, 0, 0, 0, 0);
 }
 
-void SqsSePitchTranslate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 v0 = arg3 << 8;
-    s32 a3 = arg2;
-    __asm__("" :  : "r"(a3)); /* DEBT(ORDER): prepare the command arguments before combining the packed bytes. */
-    SqsIopCommandAppend(0x30, arg0, arg1, a3, (v0 | arg4) & 0xFFFF, 0, 0, 0);
+void SqsSePitchTranslate(int a, int b, int c, int d, int e)
+{
+    d <<= 8;
+    d |= e;
+    SqsIopCommandAppend(0x30, a, b, c, d & 0xFFFF, 0, 0, 0);
 }
 
 int SqsSePlayStatus(int shift)

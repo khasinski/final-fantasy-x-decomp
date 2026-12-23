@@ -250,7 +250,7 @@ void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
     u8 *p20 = param + 0x20;
     u8 *mng = (u8 *)ppvMng;
     u8 *b10;
-    register u8 *dst __asm__("$9") = base + (slot0 + 0xA0);
+    u8 *dst = base + (slot0 + 0xA0);
 
     b10 = base + 0x10;
     vu0_scale_basis_vf9(mat, b10, p20);
