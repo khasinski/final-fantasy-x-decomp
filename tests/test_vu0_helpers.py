@@ -365,7 +365,7 @@ CASES.update({
                          "vu0m_trail_follow(a0, a1 + 0x40, a2, a3, a4, (s32 *)(a1 + 0x50)));"),
     "OPP_TRAIL_COLOR_RAMP": ("puucn", "T_SEL(OPP_TRAIL_COLOR_RAMP(a0, a1, a2, a3, a4), "
                              "vu0m_trail_color_ramp(a0 + 0x10, a0 + 0x20, a1, a2, a3, a4));"),
-    "OPP_TRAIL_COLOR_NEXT": ("ppu", "T_SEL(OPP_TRAIL_COLOR_NEXT(a0, a1, a1, a1, a2), "
+    "OPP_TRAIL_COLOR_NEXT": ("ppu", "T_SEL(OPP_TRAIL_COLOR_NEXT(a0, a1, a1, a2), "
                              "T_U(a1, 4) = vu0m_trail_color_next(a0 + 0x10, a0 + 0x20));"),
     "OPP_ANM_INTEGRATE": ("pp", "T_LOAD(16, a0 + 0x10); T_LOAD(17, a0 + 0x20); T_LOAD(18, a0 + 0x30); T_SEL(OPP_ANM_INTEGRATE(a0, a1), "
                           "(vu0m_anm_move(a0 + 0x10, a0 + 0x20), T_H(a0, 0xC) += T_H(a0, 0xE), T_H(a0, 0x3C) += T_H(a0, 0x3E), "

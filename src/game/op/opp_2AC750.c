@@ -219,7 +219,7 @@ typedef struct {
     } \
     __asm__(""); /* DEBT(ORDER): Select the frame before reloading the draw buffer. */ \
     (reg4) = (__typeof__(reg4))(*(u8**)&(buffer)); /* DEBT(ORDER): Reload the saved draw pointer at the color transfer. */ \
-    OPP_TRAIL_COLOR_NEXT(w, buffer, reg4, md, c); \
+    OPP_TRAIL_COLOR_NEXT(w, buffer, reg4, c); \
     (outPacket) = op_shape_draw(md, &(th)->result.shape); \
 }
 
@@ -259,8 +259,7 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
     register OppTrailDrawState *w __asm__("$19"); /* DEBT(REG): Keep the scale and color state in s3 throughout the loop. */
     register sptr n0 __asm__("$16"); /* DEBT(REG): Keep the initial sample count and segment matrix in s0. */
     register u8 *m2C0 __asm__("$18"); /* DEBT(REG): Hold the projection matrix in s2 across calls. */
-    register u32 idx __asm__("$21"); /* DEBT(REG): Keep the ring index in s5 across draws. */
-    s32 s7;
+    u32 idx;
     u8 *pkt; /* not pinned: $30 (frame pointer) liveness is not tracked for explicit register variables */
     float t;
     float dt;
@@ -389,117 +388,112 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
         pkt = ((OpusPool *)a1)->packetCursor;
     }
     if (n0 > 0) {
-        u32 d;
+        u32 prev;
         OpFifoPoint *base;
         OpFifoPoint *q;
 
-        d = res->capacity;
-        s7 = idx - 1;
-        goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
-    next:
-        d = res->capacity;
-        goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
-    skip:
-        s7 = a0 - 1;
-    top:
-        a0 = s7 & 0xFFFF;
-        {
-            u32 r = a0 % d;
-            base = ACD_V(OpFifoPoint *, sp.base);
-            q = &base[r];
-        }
-        f2 = q->point.distance.value;
-        if (t <= f2) {
+        for (a1 = res->capacity;; a1 = res->capacity) {
+        search:
+            prev = (u16)(idx - 1);
             {
-                u32 kk = sp.k;
-                long z;
-                r2 = idx % d;
-                r2 *= sizeof(OpFifoPoint);
-                r3 = (uptr)TRAIL_POINT_AT(base, r2);
-                __asm__("" : : "r"(kk)); /* DEBT(FAKE): preserve dead scratchpad address load in a0 */
-                OPP_TRAIL_LERP(th, r3, q, t, z);
+                u32 r = prev % (u32)a1;
+                base = ACD_V(OpFifoPoint *, sp.base);
+                q = &base[r];
             }
-            n0 = (sptr)th->scratch.bytes;
-            m2C0 = (u8 *)th->m2C0;
-            op_unit_m_scale((u8 *)n0, w->scale * 0.000244140625f);
-            op_apply_m_w1((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
-            {
-                u8 *m80a = (u8 *)th;
-                m80a += 0x80;
-                op_mul_m(m80a, m2C0, (u8 *)n0); /* keep th->m80 un-CSE'd; direct th->m80 spills to 32(sp) (208B -> 224B frame) */
-            }
-            {
-                a0 = (u32)n0;
-                if (sub->data.draw.params.half[1] != 0) {
-                    th->result.shape.secondMatrix = (u8 *)n0;
-                    {
-                        u8 *a2m;
-                        s32 h;
-                        float f1v;
-                        f0 = 0.0625f;
-                        __asm__ volatile("" : "+r"(s7), "+r"(a0) : "f"(f0)); /* DEBT(ORDER): Materialize the previous index before masking it. */
-                        a1 = (sptr)m2C0;
-                        ACD_SEQ();
-                        h = sub->data.draw.params.half[1];
-                        a2m = (u8 *)a0;
-                        f1v = th->scratch.matrix[3][2];
-                        f2 = (float)h;
-                        th->scratch.matrix[3][2] = f1v + f2 * f0;
-                        op_mul_m((u8 *)a0, (u8 *)a1, a2m);
+            f2 = q->point.distance.value;
+            if (t <= f2) {
+                {
+                    u32 kk = sp.k;
+                    long z;
+                    r2 = idx % (u32)a1;
+                    r2 *= sizeof(OpFifoPoint);
+                    r3 = (uptr)TRAIL_POINT_AT(base, r2);
+                    __asm__("" : : "r"(kk)); /* DEBT(FAKE): preserve dead scratchpad address load in a0 */
+                    OPP_TRAIL_LERP(th, r3, q, t, z);
+                }
+                n0 = (sptr)th->scratch.bytes;
+                m2C0 = (u8 *)th->m2C0;
+                op_unit_m_scale((u8 *)n0, w->scale * 0.000244140625f);
+                op_apply_m_w1((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
+                {
+                    u8 *m80a = (u8 *)th;
+                    m80a += 0x80;
+                    op_mul_m(m80a, m2C0, (u8 *)n0); /* keep th->m80 un-CSE'd; direct th->m80 spills to 32(sp) (208B -> 224B frame) */
+                }
+                {
+                    a0 = (u32)n0;
+                    if (sub->data.draw.params.half[1] != 0) {
+                        th->result.shape.secondMatrix = (u8 *)n0;
+                        {
+                            u8 *a2m;
+                            s32 h;
+                            float f1v;
+                            f0 = 0.0625f;
+                            __asm__ volatile("" : "+r"(a0) : "f"(f0)); /* DEBT(ORDER): Load the depth scale before the matrix arguments. */
+                            a1 = (sptr)m2C0;
+                            ACD_SEQ();
+                            h = sub->data.draw.params.half[1];
+                            a2m = (u8 *)a0;
+                            f1v = th->scratch.matrix[3][2];
+                            f2 = (float)h;
+                            th->scratch.matrix[3][2] = f1v + f2 * f0;
+                            op_mul_m((u8 *)a0, (u8 *)a1, a2m);
+                        }
+                    } else {
+                        th->result.shape.secondMatrix = 0;
                     }
-                } else {
-                    th->result.shape.secondMatrix = 0;
                 }
-            }
-            th->result.shape.packet = pkt;
-            {
-                DRAW_TRAIL_SEGMENT(rv, w, sub, sp.dst, th, r3, a0);
-            }
-            t += dt;
-            {
-                float f0v;
-                register float f1 __asm__("$f1"); /* DEBT(REG): Keep scaleStep in $f1 so f0v stays in $f0. */
-                register float f3t __asm__("$f3"); /* DEBT(REG): Plain (s32)f2 either hoists lwc1 $f1 above trunc.w.s or reuses $f1 with a barrier. */
-                s32 sh;
-                u32 e;
-                a1 = sp.i;
-                pkt = rv;
-                a1 += 1;
-                sp.i = a1;
-                ACD_SEQ();
-                f2 = sub->params[0].xyz[2];
-                f0v = w->scale;
-                MIPS_CVT_W_S(f3t, f2); /* DEBT(REG) */
-                /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of w->scaleStep load (C cast reorders lwc1). */
-                MIPS_MFC1(sh, f3t);
-                f1 = w->scaleStep;
-                e = w->phase;
-                f0v -= f1;
-                ACD_SEQ();
-                a2 = sp.n;
-                sh <<= 1;
-                e -= sh;
-                a0 = a1 < a2;
-                ACD_SEQ();
-                w->phase = e;
-                w->scale = f0v;
-                if (a0) {
-                    goto next; /* DEBT(GOTO): rotated loop; structured loop likely original */
+                th->result.shape.packet = pkt;
+                {
+                    DRAW_TRAIL_SEGMENT(rv, w, sub, sp.dst, th, r3, a0);
                 }
+                t += dt;
+                {
+                    float f0v;
+                    register float f1 __asm__("$f1"); /* DEBT(REG): Keep scaleStep in $f1 so f0v stays in $f0. */
+                    register float f3t __asm__("$f3"); /* DEBT(REG): Plain (s32)f2 either hoists lwc1 $f1 above trunc.w.s or reuses $f1 with a barrier. */
+                    s32 sh;
+                    u32 e;
+                    a1 = sp.i;
+                    pkt = rv;
+                    a1 += 1;
+                    sp.i = a1;
+                    ACD_SEQ();
+                    f2 = sub->params[0].xyz[2];
+                    f0v = w->scale;
+                    MIPS_CVT_W_S(f3t, f2); /* DEBT(REG) */
+                    /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of w->scaleStep load (C cast reorders lwc1). */
+                    MIPS_MFC1(sh, f3t);
+                    f1 = w->scaleStep;
+                    e = w->phase;
+                    f0v -= f1;
+                    ACD_SEQ();
+                    a2 = sp.n;
+                    sh <<= 1;
+                    e -= sh;
+                    a0 = a1 < a2;
+                    ACD_SEQ();
+                    w->phase = e;
+                    w->scale = f0v;
+                    if (a0) {
+                        continue;
+                    }
+                }
+                goto done; /* DEBT(GOTO): leaves both the segment and the search */
             }
-            goto done; /* DEBT(GOTO): rotated loop; structured loop likely original */
-        }
-        {
-            u32 j1;
-            r2 = sp.j;
-            idx = a0;
-            j1 = r2 + 1;
-            r2 = res->count;
-            ACD_SEQ();
-            j1 &= 0xFFFF;
-            sp.j = j1;
-            if (j1 < r2) {
-                goto skip; /* DEBT(GOTO): rotated loop; structured loop likely original */
+            {
+                u32 j1;
+                r2 = sp.j;
+                idx = prev;
+                j1 = r2 + 1;
+                r2 = res->count;
+                ACD_SEQ();
+                j1 &= 0xFFFF;
+                sp.j = j1;
+                if (j1 < r2) {
+                    goto search; /* DEBT(GOTO): the next older point, same segment */
+                }
+                break;
             }
         }
     }
@@ -515,351 +509,227 @@ done:
 }
 
 
-typedef struct {
-    u8 *b;
-    ScriptSub *other;
-    u8 *dst;
-    u8 *pkt;
-    void *l;
-    s32 j;
-    u8 *m40;
-    s32 n;
-    s32 s7;
-} YodSpill;
+/* A cell of the thread matrix whose second row counts the points that were clamped to the height limit. */
+typedef union {
+    float value;
+    u32 count;
+} TrailCell;
 
-/* The trail update reuses the first two rows of the thread matrix. */
-typedef struct OppTrailStep {
-    Vec4 offset;
-    u32 hits;                   /* points clamped to the height limit */
-} OppTrailStep;
-
-#define TRAIL_STEP(th) ((OppTrailStep *)(th)->m40)
-/* DEBT(FAKE): read of a spill slot (reload at this use) */
-#define YOD_V(T, x) (*(T volatile *)&(x))
+#define TRAIL_HITS(th) (((TrailCell *)(th)->m40[1])->count)
 /* DEBT(ORDER): empty asm statement, a scheduling barrier */
 #define YOD_SEQ() __asm__("")
-/* DEBT(FAKE): empty asm statement that makes the compiler forget the spill-slot contents (forces the reload) */
+/* DEBT(ORDER): empty asm statement that keeps the memory accesses around it in order */
 #define YOD_MEM() __asm__("" : : : "memory")
-void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
+void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
 {
-    YodSpill sp;
-    register ScriptThread *th __asm__("$17") = th_; /* DEBT(REG): Keep the thread base in s1 across calls. */
-    ScriptSub *sub;
-    OpPointFifo *res;
-    OpFifoPoint *s3;
-    OpFifoPoint *base;
-    u8 *m100;
-    OppTrailDrawState *w;
-    register sptr n0 __asm__("$20"); /* DEBT(REG): Keep the initial segment count and projection matrix in s4. */
-    u32 idx;
-    s32 i; /* not pinned: $30 liveness is not tracked for explicit register variables */
-    float lim;
-    float t;
-    float dt;
-    float f3;
-    u32 a2;
-    u32 a1;
+    ScriptSub *sub = th->sub;
+    /* pool and the variables from other to left live on the stack, in the order of their declarations */
+    ScriptSub *other;
+    ShapeDrawParams *draw;
+    void *packet;
+    void *local;
+    u16 passed;
+    float *matrix;
+    int left;
+    OpPointFifo *fifo;
+    OpFifoPoint *points;
+    OpFifoPoint *point;
+    OpFifoPoint *next;
+    OpFifoPoint *current;
+    OppTrailDrawState *state;
+    float value; /* height limit, length of the trail, distance of a point, depth offset */
+    float distance;
+    float step;
+    float total;
+    u32 index;
+    u32 previous;
+    u32 color;
+    u32 work;  /* the event flags, the packed end colour, the remainder of an index */
+    u32 hits;
+    int count;
+    int first;
+    int i;
+    int more;
+    u32 capacity;
+    register u32 size __asm__("$5"); /* DEBT(REG): Keep the capacity that the hits are compared with in a1. */
     u16 *events;
-    u8 *rv;
-    float big;
-    register uptr r2 __asm__("$2");
-    register uptr r3 __asm__("$3");
-    OpFifoPoint *pp3;
-    register u8 *p4 __asm__("$4");
-    register u32 r5 __asm__("$5");
-    register ScriptSub *o6 __asm__("$6");
+    void *model;
+    void *newPacket;
+    register sptr n0 __asm__("$20"); /* DEBT(REG): Keep the segment count, then the projection matrix, in s4. */
+    register u32 r2 __asm__("$2"); /* DEBT(REG): Keep a remainder, the reloaded segment count and the phase step in v0. */
+    register u32 r5 __asm__("$5"); /* DEBT(REG): Keep the byte offset of a point in a1. */
 
-    sub = TRAIL_SLOT(th);
-    sp.b = (u8 *)b_;
-    {
-        r5 = sub->flags.drawOffMask;
-        r3 = sub->characterId;
-        MIPS_HI(p4, owu_chr_drawoff_back);
-        MIPS_LO(p4, p4, owu_chr_drawoff_back);
-        if (*(u8 *)(r3 + (uptr)p4) & r5) {
-            return;
-        }
+    if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
+        return;
     }
-    YOD_MEM();
-    {
-        s32 id = sub->a8.h;
-        ScriptSub *a1v;
-        a1v = sub;
-        sp.other = opus_no_get((OpusPool *)sp.b, a1v, id); /* DEBT(CAST): a typed pool spill moves the store ahead of the s5 save. */
-    }
-    {
-        s32 h = (s16)sub->a8.operands[1];
-        __asm__(""); /* DEBT(ORDER): Load the height before the threshold constant. */
-        big = 10000.0f;
-        __asm__(""); /* DEBT(ORDER): Materialize the threshold before converting the height. */
-        lim = (float)h;
-    }
-    res = sub->work.fifo;
-    if (big <= lim) {
-        lim = 65536.0f;
+    other = opus_no_get(pool, sub, sub->a8.h);
+    value = (s16)sub->a8.operands[1];
+    fifo = sub->work.fifo;
+    if (value >= 10000.0f) {
+        value = 65536.0f;
     } else {
-        float g = MsGetChrGround(sub->characterId);
-        float pr = lim * 0.0625f;
-        lim = g + pr;
+        value = MsGetChrGround(sub->characterId) + value * 0.0625f;
     }
-    {
-        u32 c = res->capacity;
-        float f1;
-        float f2;
-        float f0;
-        r3 = (uptr)th->m40;
-        sp.m40 = (u8 *)r3;
-        YOD_SEQ();
-        p4 = (u8 *)r3;
-        YOD_SEQ();
-        f1 = (float)(s32)c;
-        f2 = 0.0625f;
-        YOD_SEQ();
-        f0 = sub->params[1].w;
-        o6 = sp.other;
-        s3 = &res->points[2 * c - 1];
-        f0 /= f1;
-        idx = res->head;
-        base = res->points;
-        t = 0.0f;
-        dt = f0 * f2;
-        op_xyz_scale((float *)p4, (Vec4 *)o6->params[1].xyz, 0.00390625f);
-    }
-    TRAIL_STEP(th)->hits = 0;
-    YOD_SEQ();
-    a2 = res->capacity;
-    {
-        r2 = idx % a2;
-        __asm__("" :  : "r"(r2)); /* DEBT(ORDER): Keep the remainder separate from the shifted byte offset. */
-        r5 = r2 * sizeof(OpFifoPoint);
-        pp3 = TRAIL_POINT_AT(base, r5);
-        s3->quad = pp3->quad;
-    }
+
+    /* the second half of the table: the points of the ring, from the newest on, dragged along at a fixed distance */
+    step = sub->params[1].w / fifo->capacity * 0.0625f;
+    points = fifo->points;
+    point = &points[2 * fifo->capacity - 1];
+    index = fifo->head;
+    distance = 0.0f;
+    matrix = th->m40[0];
+    op_xyz_scale(matrix, (Vec4 *)other->params[1].xyz, 0.00390625f);
+    TRAIL_HITS(th) = 0;
+    capacity = fifo->capacity;
+    r2 = index % capacity;
+    __asm__("" : : "r"(r2)); /* DEBT(ORDER): Keep the remainder separate from the shifted byte offset. */
+    r5 = r2 * sizeof(OpFifoPoint);
+    current = TRAIL_POINT_AT(points, r5);
+    point->quad = current->quad;
     YOD_MEM();
-    {
-        float y = s3->point.y;
-        s3->point.distance.value = t;
-        if (lim <= y) {
-            s3->point.y = lim;
-            TRAIL_STEP(th)->hits += 1;
-            YOD_SEQ();
-            a2 = res->capacity;
-        }
+    point->point.distance.value = distance;
+    if (value <= point->point.y) {
+        point->point.y = value;
+        TRAIL_HITS(th)++;
+        capacity = fifo->capacity;
     }
-    YOD_MEM();
     i = 1;
-    s3--;
-    t = dt + t;
-    if (i < (s32)a2) {
-        {
-            ScriptSub *o = sp.other;
-            events = &sub->flags.events;
-            a1 = res->capacity;
-            f3 = o->params[0].xyz[0];
-        }
-        do {
-            OPP_TRAIL_FOLLOW(s3, th, dt, t, lim, TRAIL_STEP(th)->hits);
-            OPP_TRAIL_NEXT_INDEX(i);
-            t += dt;
-            OPP_TRAIL_NEXT_POINT(s3);
-        } while (i < (s32)a2);
-    } else {
-        r3 = (uptr)sp.other;
+    YOD_MEM();
+    point--;
+    distance += step;
+    if (i < (int)capacity) {
         events = &sub->flags.events;
-        a1 = res->capacity;
-        f3 = ((ScriptSub *)r3)->params[0].xyz[0];
-    }
-    {
-        u32 v;
-        OPP_TRAIL_GET_HITS(v, th, TRAIL_STEP(th)->hits);
-        if (v == a1) {
-            r3 = (s16)*events;
-            r3 |= 1;
-            *events = r3;
-        }
-    }
-    {
-        s32 c1;
-        c1 = (s32)f3;
-        if (c1 <= 0) {
-            return;
-        }
-        p4 = (u8 *)(sptr)(s32)sp.other->params[1].w;
-        {
-            s32 nv = c1 - (s32)(sptr)p4;
-            sp.n = nv;
-            n0 = nv;
-            if (nv <= 0) {
-                return;
-            }
-        }
-        {
-            ScriptSub *o;
-            float zero;
-
-            o = YOD_V(ScriptSub *, sp.other);
-            s3 = &base[a2];
-            w = (OppTrailDrawState *)(th->scratch.bytes + 0x40);
-            zero = 0.0f;
-            lim = s3->point.distance.value;
-            dt = (o->params[0].xyz[1] / f3) * 0.0625f;
-            t = dt * f3;
-            if (zero < dt) {
-                if (lim < t) {
-                    dt = lim / f3;
-                }
-            } else {
-                dt = zero;
-            }
-            o6 = sp.other;
-            w->phase = sub->data.draw.playback.yodare.phase;
-            w->scaleStep = (sub->params[0].w - o6->params[0].w) / f3;
-            w->scale = sub->params[0].w - w->scaleStep * (float)(s32)(sptr)p4;
-            {
-                INIT_TRAIL_COLOR(w, sub, o6, c1, (s32)(sptr)p4, r3);
-            }
-        }
-    }
-    sp.dst = (u8 *)th;
-    t = 0.0f;
-    {
-        void *l;
-        u32 c80;
-        u8 *m80;
-        u32 c4;
-        l = opus_local_get(th, sub);
-        i = 0;
-        sp.l = l;
-        YOD_SEQ();
-        {
-            u8 *m40 = sp.m40;
-            sp.j = 0;
-            op_m_copy(m40, l);
-        }
-        c80 = 0x80;
-        th->result.shape.field18 = 0;
-        m80 = (u8 *)th->m80;
-        *(u8 **)&th->result.shape.matrix = m80;
-        th->result.shape.flags = c80;
-        c4 = res->capacity;
-        th->result.words[2] = 0;
-        a2 = c4 & 0xFFFF;
-        th->result.words[3] = 0;
-        r2 = a2 * sizeof(*s3);
-        c4 -= 1;
-        s3 = TRAIL_POINT_AT(base, r2);
-        idx = c4 & 0xFFFF;
-        r2 = (uptr)sp.b;
-        r2 = (uptr)((OpusPool *)r2)->packetCursor;
-        sp.pkt = (u8 *)r2;
-    }
-    if (n0 > 0) {
-        u32 a0;
-        OpFifoPoint *q;
-
-        r3 = idx - 1;
-        sp.s7 = r3;
-        goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
-        /* DEBT(FAKE): an empty loop construct in front of the label gives it the 8-byte loop alignment of the
-         * original (which was a real loop statement) */
+        size = fifo->capacity;
+        total = other->params[0].xyz[0];
         do {
-        } while (0);
-        for (;;) {
-        next:
-            a2 = res->capacity;
-            goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
-        skip:
-            a0 -= 1;
-            sp.s7 = a0;
-        top:
-            {
-                u32 sv = YOD_V(s32, sp.s7);
-                a0 = sv & 0xFFFF;
-                r2 = a0 % a2;
-                r2 *= sizeof(OpFifoPoint);
-                q = TRAIL_POINT_AT(s3, r2);
-            }
-            lim = q->point.distance.value;
-            if (t <= lim) {
-                {
-                    u32 kk;
-                    kk = 0x70003F00;
-                    r3 = idx % a2;
-                    __asm__("" :  : "r"(r3)); /* DEBT(ORDER): Keep the remainder separate from the shifted byte offset. */
-                    r5 = r3 * sizeof(OpFifoPoint);
-                    pp3 = TRAIL_POINT_AT(s3, r5);
-                    OPP_TRAIL_LOAD_A(pp3);
-                    __asm__("" :  : "r"(kk)); /* DEBT(FAKE): preserve the dead scratchpad address load in v0 */
-                    OPP_TRAIL_LOAD_B(q);
-                    OPP_TRAIL_LOAD_T(t);
-                        OPP_TRAIL_LERP_LOADED(th);
-                }
-                m100 = th->scratch.bytes;
+            OPP_TRAIL_FOLLOW(point, th, step, distance, value, TRAIL_HITS(th));
+            OPP_TRAIL_NEXT_INDEX(i);
+            distance += step;
+            OPP_TRAIL_NEXT_POINT(point);
+        } while (i < (int)capacity);
+    } else {
+        events = &sub->flags.events;
+        size = fifo->capacity;
+        total = other->params[0].xyz[0];
+    }
+    OPP_TRAIL_GET_HITS(hits, th, TRAIL_HITS(th));
+    if (hits == size) {
+        work = (s16)*events;
+        work |= 1;
+        *events = work;
+    }
+
+    count = (int)total;
+    if (count <= 0) {
+        return;
+    }
+    first = (int)other->params[1].w;
+    left = count - first;
+    n0 = left;
+    if (left <= 0) {
+        return;
+    }
+    point = &points[capacity];
+    state = (OppTrailDrawState *)(th->scratch.bytes + 0x40);
+    value = point->point.distance.value;
+    step = other->params[0].xyz[1] / total * 0.0625f;
+    distance = step * total;
+    if (step > 0.0f) {
+        if (value < distance) {
+            step = value / total;
+        }
+    } else {
+        step = 0.0f;
+    }
+    state->phase = sub->data.draw.playback.yodare.phase;
+    state->scaleStep = (sub->params[0].w - other->params[0].w) / total;
+    state->scale = sub->params[0].w - state->scaleStep * first;
+    INIT_TRAIL_COLOR(state, sub, other, count, first, work);
+
+    draw = &th->result.shape;
+    distance = 0.0f;
+    local = opus_local_get(th, sub);
+    i = 0;
+    passed = 0;
+    op_m_copy(matrix, local);
+    draw->flags = 0x80;
+    draw->field18 = 0;
+    draw->matrix = th->m80;
+    *(s32 *)&draw->params.p0 = 0;
+    *(s32 *)&draw->params.otIndex = 0;
+    index = (u16)(fifo->capacity - 1);
+    capacity = fifo->capacity;
+    point = &points[capacity];
+    packet = pool->packetCursor;
+    if (n0 > 0) {
+        for (;; capacity = fifo->capacity) {
+        search:
+            previous = (u16)(index - 1);
+            next = &point[previous % capacity];
+            value = next->point.distance.value;
+            if (distance <= value) {
+                u32 scratchpad = 0x70003F00;
+
+                work = index % capacity;
+                __asm__("" : : "r"(work)); /* DEBT(ORDER): Keep the remainder separate from the shifted byte offset. */
+                r5 = work * sizeof(OpFifoPoint);
+                current = TRAIL_POINT_AT(point, r5);
+                OPP_TRAIL_LOAD_A(current);
+                __asm__("" : : "r"(scratchpad)); /* DEBT(FAKE): preserve the dead scratchpad address load in v0 */
+                OPP_TRAIL_LOAD_B(next);
+                OPP_TRAIL_LOAD_T(distance);
+                OPP_TRAIL_LERP_LOADED(th);
                 n0 = (sptr)th->m2C0;
-                op_unit_m_scale(m100, w->scale * 0.000244140625f);
-                op_apply_m_w1((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
-                {
-                    u8 *m80a = (u8 *)th;
-                    m80a += 0x80;
-                    op_mul_m(m80a, (u8 *)n0, m100);
-                }
+                op_unit_m_scale(th->scratch.matrix, state->scale * 0.000244140625f);
+                op_apply_m_w1((Vec4 *)th->scratch.matrix[3], local, (Vec4 *)th->mC0[3]);
+                op_mul_m(th->m80, (void *)n0, th->scratch.matrix);
                 if (sub->data.draw.params.half[1] != 0) {
-                    th->result.shape.secondMatrix = m100;
-                    lim = (float)sub->data.draw.params.half[1];
-                    th->scratch.matrix[3][2] += lim * 0.0625f;
-                    op_mul_m(m100, (u8 *)n0, m100);
+                    draw->secondMatrix = th->scratch.matrix;
+                    value = sub->data.draw.params.half[1];
+                    th->scratch.matrix[3][2] += value * 0.0625f;
+                    op_mul_m(th->scratch.matrix, (void *)n0, th->scratch.matrix);
                 } else {
-                    th->result.shape.secondMatrix = 0;
+                    draw->secondMatrix = 0;
                 }
-                th->result.shape.packet = sp.pkt;
-                YOD_SEQ();
+                draw->packet = packet;
                 {
-                    DRAW_TRAIL_SEGMENT(rv, w, sub, sp.dst, th, r3, p4);
+                    u32 frame = (state->phase >> 8) % sub->data.draw.playback.yodare.count;
+
+                    model = sub->data.draw.playback.yodare.packets;
+                    model = ((OpShapePacket **)model)[frame];
                 }
-                i += 1;
+                OPP_TRAIL_COLOR_NEXT(state, draw, draw, color);
+                YOD_SEQ();
+                newPacket = op_shape_draw(model, draw);
+                YOD_SEQ();
+                i++;
+                YOD_SEQ();
                 {
                     register float f2 __asm__("$f2"); /* DEBT(REG): Keep the phase step in f2 before conversion. */
-                    float f0;
-                    float f1;
                     register float f3t __asm__("$f3"); /* DEBT(REG): Transfer the converted phase step through f3. */
-                    s32 sh;
-                    u32 e;
-                    o6 = sp.other;
-                    t += dt;
-                    f2 = o6->params[0].xyz[2];
-                    YOD_SEQ();
-                    sp.pkt = rv;
+
+                    distance += step;
+                    f2 = other->params[0].xyz[2];
+                    packet = newPacket;
                     MIPS_CVT_W_S(f3t, f2); /* DEBT(REG) */
                     /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of surrounding loads (C cast changes codegen). */
-                    MIPS_MFC1(sh, f3t);
-                    r2 = sp.n;
-                    f0 = w->scale;
-                    f1 = w->scaleStep;
-                    p4 = (u8 *)(sptr)(i < (s32)r2);
-                    e = w->phase;
-                    r2 = sh << 1;
-                    f0 -= f1;
-                    e -= r2;
-                    w->phase = e;
-                    w->scale = f0;
-                    if (p4) {
-                        continue;
-                    }
+                    MIPS_MFC1(count, f3t);
                 }
-                goto done; /* DEBT(GOTO): rotated loop; structured loop likely original */
+                r2 = left;
+                __asm__("" : "+r"(r2)); /* DEBT(REG): Reload the segment count into v0. */
+                more = i < (int)r2;
+                state->scale -= state->scaleStep;
+                r2 = count << 1;
+                state->phase -= r2;
+                if (more) {
+                    continue;
+                }
+                goto done; /* DEBT(GOTO): leaves both the segment and the search */
             }
-            {
-                u32 j1;
-                r2 = sp.j;
-                idx = a0;
-                j1 = r2 + 1;
-                r2 = res->count;
-                YOD_SEQ();
-                j1 &= 0xFFFF;
-                sp.j = j1;
-                if (j1 < r2) {
-                    goto skip; /* DEBT(GOTO): rotated loop; structured loop likely original */
-                }
+            index = previous;
+            passed++;
+            if (passed < fifo->count) {
+                goto search; /* DEBT(GOTO): the next older point, same segment */
             }
             break;
         }
@@ -867,14 +737,9 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
 done:
     sub->data.draw.flags &= 0x4000;
     if (sub->data.draw.flags == 0) {
-        ScriptSub *o = sp.other;
-        o->data.draw.playback.yodare.phase += 0x200;
+        other->data.draw.playback.yodare.phase += 0x200;
     }
-    {
-        o6 = (ScriptSub *)sp.pkt;
-        p4 = sp.b;
-        ((OpusPool *)p4)->packetCursor = (u8 *)o6;
-    }
+    pool->packetCursor = packet;
 }
 
 

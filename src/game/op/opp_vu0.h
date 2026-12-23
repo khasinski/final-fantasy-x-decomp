@@ -501,40 +501,42 @@ static inline void vu0m_trail_follow(void *p, const void *move, float len, float
 /* Colour of a trail drawn in `count` segments (w is an OppTrailDrawState: color at 0x10, step at 0x20, four floats each).
  *   OPP_TRAIL_COLOR_RAMP(w, from, to, count, first)   step = (to - from) / count, color = from + step * first; from and to
  *                                                     are packed colours in variables that the block overwrites
- *   OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, extra, c)  draw->color = the bytes of (int)color, then color += step; c is a
+ *   OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c)  draw->color = the bytes of (int)color, then color += step; c is a
  *                                                     scratch variable, regDraw the register that holds draw */
 #if VU0_ASM
 #define OPP_TRAIL_COLOR_RAMP(w, from, to, count, first) \
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(from) : "r"(from)); \
-    __asm__ volatile("pextlh %0, $0, %1" : "=r"(from) : "r"(from)); \
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(to) : "r"(to)); \
-    __asm__ volatile("pextlh %0, $0, %1" : "=r"(to) : "r"(to)); \
-    __asm__ volatile("qmtc2.ni %0, $vf29" : : "r"(count)); \
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(to)); \
-    __asm__ volatile("qmtc2.ni %0, $vf31" : : "r"(from)); \
-    __asm__ volatile("vitof0.xyzw $vf29, $vf29"); \
-    __asm__ volatile("vitof0.xyzw $vf30, $vf30"); \
-    __asm__ volatile("vitof0.xyzw $vf31, $vf31"); \
-    __asm__ volatile("vdiv Q, $vf0w, $vf29x"); \
-    __asm__ volatile("vsub.xyzw $vf28, $vf30, $vf31"); \
-    __asm__ volatile("qmtc2.ni %0, $vf27" : : "r"(first)); \
-    __asm__ volatile("vitof0.xyzw $vf27, $vf27"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vmulq.xyzw $vf28, $vf28, Q"); \
-    __asm__ volatile("sqc2 $vf28, 0x20(%0)" : : "r"(w) : "memory"); \
-    __asm__ volatile("vmulx.xyzw $vf28, $vf28, $vf27x"); \
-    __asm__ volatile("vadd.xyzw $vf31, $vf31, $vf28"); \
-    __asm__ volatile("sqc2 $vf31, 0x10(%0)" : : "r"(w) : "memory")
-#define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, extra, c) \
-    __asm__ volatile("lqc2 $vf31, 0x10(%0)" : : "r"(w), "r"(regDraw), "r"(extra) : "memory"); \
-    __asm__ volatile("lqc2 $vf30, 0x20(%0)" : : "r"(w) : "memory"); \
-    __asm__ volatile("vftoi0.xyzw $vf29, $vf31"); \
-    __asm__ volatile("vadd.xyzw $vf28, $vf31, $vf30"); \
-    __asm__ volatile("qmfc2.ni %0, $vf29" : "=r"(c)); \
-    __asm__ volatile("ppach %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__ volatile("sw %0, 4(%1)" : : "r"(c), "r"(regDraw) : "memory"); \
-    __asm__ volatile("sqc2 $vf28, 0x10(%0)" : : "r"(w) : "memory")
+    __asm__ volatile("pextlb %0, $0, %0\n\t" \
+                     "pextlh %0, $0, %0\n\t" \
+                     "pextlb %1, $0, %1\n\t" \
+                     "pextlh %1, $0, %1\n\t" \
+                     "qmtc2.ni %2, $vf29\n\t" \
+                     "qmtc2.ni %1, $vf30\n\t" \
+                     "qmtc2.ni %0, $vf31\n\t" \
+                     "vitof0.xyzw $vf29, $vf29\n\t" \
+                     "vitof0.xyzw $vf30, $vf30\n\t" \
+                     "vitof0.xyzw $vf31, $vf31\n\t" \
+                     "vdiv Q, $vf0w, $vf29x\n\t" \
+                     "vsub.xyzw $vf28, $vf30, $vf31\n\t" \
+                     "qmtc2.ni %3, $vf27\n\t" \
+                     "vitof0.xyzw $vf27, $vf27\n\t" \
+                     "vwaitq\n\t" \
+                     "vmulq.xyzw $vf28, $vf28, Q\n\t" \
+                     "sqc2 $vf28, 0x20(%4)\n\t" \
+                     "vmulx.xyzw $vf28, $vf28, $vf27x\n\t" \
+                     "vadd.xyzw $vf31, $vf31, $vf28\n\t" \
+                     "sqc2 $vf31, 0x10(%4)" \
+                     : "+r"(from), "+r"(to) : "r"(count), "r"(first), "r"(w) : "memory")
+#define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c) \
+    __asm__ volatile("lqc2 $vf31, 0x10(%1)\n\t" \
+                     "lqc2 $vf30, 0x20(%1)\n\t" \
+                     "vftoi0.xyzw $vf29, $vf31\n\t" \
+                     "vadd.xyzw $vf28, $vf31, $vf30\n\t" \
+                     "qmfc2.ni %0, $vf29\n\t" \
+                     "ppach %0, $0, %0\n\t" \
+                     "ppacb %0, $0, %0\n\t" \
+                     "sw %0, 4(%2)\n\t" \
+                     "sqc2 $vf28, 0x10(%1)" \
+                     : "=&r"(c) : "r"(w), "r"(regDraw) : "memory")
 #else
 static inline void vu0m_trail_color_ramp(void *color, void *step, u32 from, u32 to, s32 count, s32 first)
 {
@@ -553,7 +555,7 @@ static inline u32 vu0m_trail_color_next(void *color, const void *step)
 }
 #define OPP_TRAIL_COLOR_RAMP(w, from, to, count, first) \
     vu0m_trail_color_ramp((w)->color.channels, (w)->colorStep, from, (u32)(to), (s32)(count), (s32)(first))
-#define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, extra, c) \
+#define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c) \
     ((c) = vu0m_trail_color_next((w)->color.channels, (w)->colorStep), \
      ((ShapeDrawParams *)(void *)(draw))->color.word = (c))
 #endif
