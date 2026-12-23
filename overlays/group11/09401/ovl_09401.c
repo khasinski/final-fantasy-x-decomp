@@ -17,95 +17,95 @@ extern s32 g_RcefMainCaster;
 float func_001A30E0_f(int chr_id) __asm__("rcefGetChrEyeHeight");
 float func_001A3140_f(int chr_id) __asm__("rcefGetChrWidth");
 
-void func_01B00460(W3Task *t);
-void func_01B004A8(W3Task *t);
-void func_01B004F0(W3Task *t);
-void func_01B00578(W3Task *t);
-void func_01B005D8(W3Task *t);
-void func_01B00680(W3Task *t);
-void func_01B006F0(W3Task *t);
-void func_01B00720(W3Task *t);
-void func_01B00730(W3Task *t);
-void func_01B009A0(W3Task *t);
-void func_01B009E0(W3Task *t);
-void func_01B00B90(W3Task *t);
-void func_01B00BC8(W3Task *t);
-void func_01B00C50(W3Task *t);
+void rcef_seq_ready0_wait_motion(W3Task *t);
+void needles_10k_seq_windup_delay(W3Task *t);
+void needles_10k_seq_windup_aura_wait(W3Task *t);
+void needles_seq_start_volley(W3Task *t);
+void needles_seq_emit_4x180(W3Task *t);
+void needles_seq_end_motion_wait(W3Task *t);
+void rcef_seq_reset_caster_motion(W3Task *t);
+void rcef_seq_task_finish(W3Task *t);
+void needles_projectile_task_10k(W3Task *t);
+void needles_spawn_hit_anime(W3Task *t);
+void needles_hit_anime_task_large(W3Task *t);
+void needles_dmg_delay_15f(W3Task *t);
+void needles_dmg_hit_motion_loop10(W3Task *t);
+void needles_caster_aura_par_task(W3Task *t);
 
-void func_01B00418(W3Task *t)
+void needles_10k_seq_wait_cue_idle(W3Task *t)
 {
     D_01B00E38 = 0;
     D_01B00E3C = 0;
-    rcefTaskSetSeq(t, func_01B00460);
+    rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
-void func_01B00460(W3Task *t)
+void rcef_seq_ready0_wait_motion(W3Task *t)
 {
     rcefEffectReady(0);
-    rcefTaskSetSeq(t, func_01B004A8);
+    rcefTaskSetSeq(t, needles_10k_seq_windup_delay);
     rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
-void func_01B004A8(W3Task *t)
+void needles_10k_seq_windup_delay(W3Task *t)
 {
     rcefSetMotion(g_RcefMainCaster, 178);
-    rcefTaskSetSeq(t, func_01B004F0);
+    rcefTaskSetSeq(t, needles_10k_seq_windup_aura_wait);
     rcefTaskWait(t, 10);
 }
 
-void func_01B004F0(W3Task *t)
+void needles_10k_seq_windup_aura_wait(W3Task *t)
 {
     int caster = D_00313CB0.caster;
 
     rcefPlaySe(1);
-    rcefMainCreateTask(&D_00313CB0, func_01B00C50);
-    rcefTaskSetSeq(t, func_01B00578);
+    rcefMainCreateTask(&D_00313CB0, needles_caster_aura_par_task);
+    rcefTaskSetSeq(t, needles_seq_start_volley);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
-void func_01B00578(W3Task *t)
+void needles_seq_start_volley(W3Task *t)
 {
     rcefSetMotion(D_00313CB0.caster, 179);
-    rcefMainCreateTask(&D_00313CB0, func_01B00B90);
+    rcefMainCreateTask(&D_00313CB0, needles_dmg_delay_15f);
     rcefPlaySe(0);
-    rcefTaskSetSeqCont(t, func_01B005D8);
+    rcefTaskSetSeqCont(t, needles_seq_emit_4x180);
 }
 
-void func_01B005D8(W3Task *t)
+void needles_seq_emit_4x180(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, func_01B00730);
-    rcefMainCreateTask(&D_00313CB0, func_01B00730);
-    rcefMainCreateTask(&D_00313CB0, func_01B00730);
-    rcefMainCreateTask(&D_00313CB0, func_01B00730);
+    rcefMainCreateTask(&D_00313CB0, needles_projectile_task_10k);
+    rcefMainCreateTask(&D_00313CB0, needles_projectile_task_10k);
+    rcefMainCreateTask(&D_00313CB0, needles_projectile_task_10k);
+    rcefMainCreateTask(&D_00313CB0, needles_projectile_task_10k);
     if (++D_01B00E38 >= 180) {
-        rcefTaskSetSeq(t, func_01B00680);
+        rcefTaskSetSeq(t, needles_seq_end_motion_wait);
     }
 }
 
-void func_01B00680(W3Task *t)
+void needles_seq_end_motion_wait(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
     rcefSetMotion(caster, 180);
-    rcefTaskSetSeq(t, func_01B006F0);
+    rcefTaskSetSeq(t, rcef_seq_reset_caster_motion);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
-void func_01B006F0(W3Task *t)
+void rcef_seq_reset_caster_motion(W3Task *t)
 {
     rcefResetCasterMotion();
-    rcefTaskSetSeq(t, func_01B00720);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
 }
 
-void func_01B00720(W3Task *t)
+void rcef_seq_task_finish(W3Task *t)
 {
     t->flags |= 4;
 }
 
-void func_01B00730(W3Task *t)
+void needles_projectile_task_10k(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float m1[16];
@@ -158,21 +158,21 @@ void func_01B00730(W3Task *t)
     *((u8 *)o + 984) = 66;
     r = func_002EFD78();
     if (r != r / 2 * 2) {
-        rcefTaskSetSeq(t, func_01B009A0);
+        rcefTaskSetSeq(t, needles_spawn_hit_anime);
         rcefTaskWait(t, 15);
     } else {
-        rcefTaskSetSeq(t, func_01B00720);
+        rcefTaskSetSeq(t, rcef_seq_task_finish);
         rcefTaskWait(t, 30);
     }
 }
 
-void func_01B009A0(W3Task *t)
+void needles_spawn_hit_anime(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, func_01B009E0);
+    rcefMainCreateTask(&D_00313CB0, needles_hit_anime_task_large);
     t->flags |= 4;
 }
 
-void func_01B009E0(W3Task *t)
+void needles_hit_anime_task_large(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float m[16];
@@ -206,17 +206,17 @@ void func_01B009E0(W3Task *t)
     o->pos[2] = w[2];
     o->scale[2] = o->scale[1] = o->scale[0] = z;
     rcefObjAnimeStart(&D_00313CB0, o, 0);
-    rcefTaskSetSeq(t, func_01B00720);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
 
-void func_01B00B90(W3Task *t)
+void needles_dmg_delay_15f(W3Task *t)
 {
-    rcefTaskSetSeq(t, func_01B00BC8);
+    rcefTaskSetSeq(t, needles_dmg_hit_motion_loop10);
     rcefTaskWait(t, 15);
 }
 
-void func_01B00BC8(W3Task *t)
+void needles_dmg_hit_motion_loop10(W3Task *t)
 {
     int chr;
 
@@ -224,7 +224,7 @@ void func_01B00BC8(W3Task *t)
     chr = D_00313E50;
     if (D_01B00E3C < 10) {
         MsDamageSetMotion(chr, 5, 1);
-        rcefTaskSetSeq(t, func_01B00BC8);
+        rcefTaskSetSeq(t, needles_dmg_hit_motion_loop10);
         rcefTaskWait(t, 20);
     } else {
         rcefSetDamage(chr, 0);
@@ -232,7 +232,7 @@ void func_01B00BC8(W3Task *t)
     }
 }
 
-void func_01B00C50(W3Task *t)
+void needles_caster_aura_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -245,14 +245,14 @@ void func_01B00C50(W3Task *t)
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.02f;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
-    rcefTaskSetSeq(t, func_01B00720);
+    rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B00E40, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B003D8, (struct HeapMgr *)D_01B003E0);
-    rcefMainCreateTask(&D_00313CB0, func_01B00418);
+    rcefMainCreateTask(&D_00313CB0, needles_10k_seq_wait_cue_idle);
     return 0;
 }
 

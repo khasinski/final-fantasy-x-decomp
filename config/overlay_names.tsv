@@ -1705,3 +1705,33 @@ overlays/group11/09491/ovl_09491_0c48.c	ovl_09491_0c48	effect_script_scene_init	
 overlays/group11/09574/ovl_09574_0f80.c	func_01B00F80	effect_ppp_start_part_with_3d_se	Starts PPP particle 1 scaled by D_01B00798 and plays 3D SE at caster root position via op_oef2_se_3d_on
 overlays/group11/09724/ovl_09724_0e78.c	ovl_09724_0e78	effect_env_tri_draw_shape1_rot094	Sets env_tri rotation (0.94f, g_ovl_ang) and draws gfx->w5C via vu0_env_tri_draw
 overlays/group11/09724/ovl_09724_0e78.c	ovl_09724_0f08	effect_env_tri_draw_shape8_rot0	Sets env_tri rotation (0.0f, g_ovl_ang) and draws gfx->w23C via vu0_env_tri_draw
+overlays/group11/09400/ovl_09400.c	func_01B00418	needles_seq_wait_cue_idle	1000 Needles initial sequence: resets volley counter D_01B00D68 and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09400/ovl_09400.c	func_01B00458	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09400/ovl_09400.c	func_01B004A0	needles_seq_windup_motion_wait	Sets caster motion 178 and waits for completion via rcefTaskWaitMotionSeq
+overlays/group11/09400/ovl_09400.c	func_01B00510	needles_seq_start_volley	Sets caster motion 179, creates damage cue task, plays SE 0, and transitions to needle emitter
+overlays/group11/09400/ovl_09400.c	func_01B00570	needles_seq_emit_2x60	Spawns 2 needle projectile tasks per frame for 60 frames before ending volley
+overlays/group11/09400/ovl_09400.c	func_01B00600	needles_seq_end_motion_wait	Sets caster recovery motion 180 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09400/ovl_09400.c	func_01B00670	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09400/ovl_09400.c	func_01B006A0	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09400/ovl_09400.c	func_01B006B0	needles_projectile_task_1k	Launches a 1000 Needles projectile from caster to target over 15 frames, triggering hit anime with mod-6 < 3 probability
+overlays/group11/09400/ovl_09400.c	func_01B00928	needles_spawn_hit_anime	Spawns needle impact anime task on target and finishes projectile task
+overlays/group11/09400/ovl_09400.c	func_01B00968	needles_hit_anime_task_small	Plays randomly placed needle hit anime on target at scale 0.05..0.10f and waits for anime end
+overlays/group11/09400/ovl_09400.c	func_01B00B18	needles_dmg_delay_15f	Waits 15 frames before starting target hit-motion sequence
+overlays/group11/09400/ovl_09400.c	func_01B00B50	needles_dmg_hit_motion_1	Triggers first target hit motion via MsDamageSetMotion(chr, 5, 1) and waits 20 frames
+overlays/group11/09400/ovl_09400.c	func_01B00BA0	needles_dmg_hit_motion_2	Triggers second target hit motion via MsDamageSetMotion(chr, 5, 1) and waits 20 frames
+overlays/group11/09400/ovl_09400.c	func_01B00BF0	rcef_seq_apply_damage_finish	Applies damage via rcefSetDamage(D_00313E50, 0) and marks task done
+overlays/group11/09401/ovl_09401.c	func_01B00418	needles_10k_seq_wait_cue_idle	10000 Needles initial sequence: resets volley and hit-motion counters D_01B00E38/E3C and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09401/ovl_09401.c	func_01B00460	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09401/ovl_09401.c	func_01B004A8	needles_10k_seq_windup_delay	Sets caster motion 178 and waits 10 frames before spawning windup aura
+overlays/group11/09401/ovl_09401.c	func_01B004F0	needles_10k_seq_windup_aura_wait	Plays SE 1, spawns caster aura particle task, and waits for windup motion via rcefTaskWaitMotionSeq
+overlays/group11/09401/ovl_09401.c	func_01B00578	needles_seq_start_volley	Sets caster motion 179, creates damage cue task, plays SE 0, and transitions to needle emitter
+overlays/group11/09401/ovl_09401.c	func_01B005D8	needles_seq_emit_4x180	Spawns 4 needle projectile tasks per frame for 180 frames before ending volley
+overlays/group11/09401/ovl_09401.c	func_01B00680	needles_seq_end_motion_wait	Sets caster recovery motion 180 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09401/ovl_09401.c	func_01B006F0	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09401/ovl_09401.c	func_01B00720	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09401/ovl_09401.c	func_01B00730	needles_projectile_task_10k	Launches a 10000 Needles projectile from caster to target over 15 frames, triggering hit anime on odd random roll
+overlays/group11/09401/ovl_09401.c	func_01B009A0	needles_spawn_hit_anime	Spawns needle impact anime task on target and finishes projectile task
+overlays/group11/09401/ovl_09401.c	func_01B009E0	needles_hit_anime_task_large	Plays randomly placed needle hit anime on target at scale 0.08..0.16f and waits for anime end
+overlays/group11/09401/ovl_09401.c	func_01B00B90	needles_dmg_delay_15f	Waits 15 frames before starting target hit-motion loop
+overlays/group11/09401/ovl_09401.c	func_01B00BC8	needles_dmg_hit_motion_loop10	Triggers MsDamageSetMotion(chr, 5, 1) 9 times every 20 frames, then applies rcefSetDamage(chr, 0) and finishes
+overlays/group11/09401/ovl_09401.c	func_01B00C50	needles_caster_aura_par_task	Attaches caster opt 0 aura particle at z=-5.0f and scale 0.02f, kicks particle 0, and waits for particle end
