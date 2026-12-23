@@ -1437,9 +1437,9 @@ Qword *TOAdpShapeCursorId8Id9(Qword *p, int mode, int x, int y)
     return p;
 }
 
-CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p_in, int mode, int x, int y)
+void *TOAdpShapeCursorId45Id9(void *pkt, int mode, int x, int y)
 {
-    Qword *p = (Qword *)p_in; /* DEBT(CAST): CmdRec and Qword are both 16-byte GIF packet entries */
+    Qword *p = pkt;
     u32 col = g_TOCursorColorHand;
     int r = col & 0xFF;
     int g = (col >> 8) & 0xFF;
@@ -1492,7 +1492,7 @@ CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p_in, int mode, int x, int y)
             p = (Qword *)TOAdpXYZOffset(q, x + part->dx + part->w, y + part->dy + part->h, 1);
         }
     }
-    return (CmdRec *)p;
+    return p;
 }
 
 void TOMakePktShapeCursor(int mode, int x, int y)
