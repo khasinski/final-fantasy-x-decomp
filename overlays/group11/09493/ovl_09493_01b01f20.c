@@ -164,13 +164,7 @@ void energy_rain_explosion_start(void) {
             sceVu0RotMatrixX(mat40, mat0, ang90[0]);
             sceVu0RotMatrixY(mat40, mat40, ang90[1]);
             sceVu0ApplyMatrix(item->vB0, mat40, vec80);
-            {
-                u32 raw;
-                float *pC0 = item->vC0;
-                float neg_d = -(float)item->unkD0;
-                /* DEBT(REG): Transfer MFC1 bits through v1 to QMTC2. */
-                OVL_DIV_XYZ_F(pC0, item->vB0, neg_d, raw);
-            }
+            OVL_DIV_XYZ(item->vC0, item->vB0, -(float)item->unkD0);
             sceVu0CopyMatrix(item->mat00, item->mat40);
             item->v80[0] = 0;
             item->v80[1] = 0;

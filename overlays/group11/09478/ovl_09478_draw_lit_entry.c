@@ -32,6 +32,11 @@ extern void vu0_project_points(Vec *, Vec *, int);
     OVL_PUT_XYZ(vf, p); \
     p++
 
+static inline void face_normal(float *normal, float *a, float *b, float *c)
+{
+    OVL_FACE_NORMAL(normal, a, b, c);
+}
+
 void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, Matrix light, int alpha)
 {
     Matrix screen, camera, transform, lighting;
@@ -129,9 +134,7 @@ void mesh_draw_lit_entry(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMa
         sceDmaSend(ch, (void *)0xF0000000U);
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
-                /* DEBT(ORDER): pointer indexing (&projected[tri->vertex[k]]) flips addu operand order with sll. */
-                OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected,
-                            tri->vertex[1] * 16 + (uptr)projected, tri->vertex[2] * 16 + (uptr)projected);
+                face_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]], projected[tri->vertex[2]]);
                 if (normal[2] > 0.0f) {
                     continue;
                 }
