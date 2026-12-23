@@ -944,20 +944,18 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
         float ox;
         float oy;
 
-        dim = tp[1];
         w->tbl = th->m2C0;
         w->mtx = th->m2C0;
-        DTT_SEQ();
-        sx = (float)(s32)dim * 0.0625f;
+        sx = (float)tp[1] * 0.0625f;
         scale = 0.00390625f;
         ox = th->result.vectors[0].x;
-        DTT_SEQ();
         dim = tp[2];
         w->offset[0] = ox;
-        sy = (float)(s32)dim;
         DTT_SEQ();
+        sy = (float)(s32)dim;
         frame = g->frame.ad.data;
         oy = th->result.vectors[0].y;
+        DTT_SEQ();
         frame &= 0x1FF;
         swap = tp[0];
         DTT_SEQ();
