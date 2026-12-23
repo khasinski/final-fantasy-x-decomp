@@ -49,12 +49,12 @@ extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_light_mgr_restore(void *);
 
-void func_01B01710(P8Task *a0);
-void func_01B017B0(P8Task *);
-void func_01B01818(void);
-void func_01B01880(void);
+void metamorphosis2_script_task(P8Task *a0);
+void metamorphosis2_particles_task(P8Task *);
+void metamorphosis2_work_init(void);
+void metamorphosis2_cleanup(void);
 
-int func_01B015D8(void)
+int metamorphosis2_scene_init(void)
 {
     u8 *s1 = D_01BCAB40;
     P8PppMgr *s0;
@@ -68,26 +68,26 @@ int func_01B015D8(void)
     s0 = &D_01B096E0;
     s0->cfg = P8ParticleConfig(D_01B0F2B0, 0);
     particle_mgr_init(s0, D_01B00040, s1, 0x40000);
-    func_01B01818();
+    metamorphosis2_work_init();
     func_01B018A8();
     effect_script_start(&D_01B09728, D_01B006C0);
     effect_set_map_color_mod(1);
 
-    task = effect_task_alloc(func_01B01710);
+    task = effect_task_alloc(metamorphosis2_script_task);
     task->group = 1;
     effect_task_enqueue(task);
 
     effect_light_mgr_init(D_01B097A8->subC30);
     animated_particle_pool_init(s1 + 0x1D0000, 0x800);
 
-    task = effect_task_alloc(func_01B017B0);
+    task = effect_task_alloc(metamorphosis2_particles_task);
     task->group = 2;
     effect_task_enqueue(task);
 
     return 0;
 }
 
-void func_01B01710(P8Task *a0)
+void metamorphosis2_script_task(P8Task *a0)
 {
     Obj9394 *s1 = D_01B097A8;
     int s0;
@@ -99,12 +99,12 @@ void func_01B01710(P8Task *a0)
     v1 = effect_motion_seq_update(&D_01B09788);
     if (s0 == 1 && v1 == 1) {
         s1->wEBC = 1;
-        func_01B01880();
+        metamorphosis2_cleanup();
         effect_task_free(a0);
     }
 }
 
-void func_01B017B0(P8Task *task)
+void metamorphosis2_particles_task(P8Task *task)
 {
     Obj9394 *s0 = D_01B097A8;
 
@@ -113,7 +113,7 @@ void func_01B017B0(P8Task *task)
     }
 }
 
-void func_01B01818(void)
+void metamorphosis2_work_init(void)
 {
     Obj9394 *s0 = D_01B097A8;
 
@@ -127,7 +127,7 @@ void func_01B01818(void)
     D_01B0979C = 1;
 }
 
-void func_01B01880(void)
+void metamorphosis2_cleanup(void)
 {
     effect_light_mgr_restore(D_01B097A8->subC30);
     effect_set_party_visible(1);

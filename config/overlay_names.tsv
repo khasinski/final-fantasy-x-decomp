@@ -4589,3 +4589,33 @@ overlays/group11/09752/ovl_09752.c	func_01B00F88	particle_slot_update_active	Bui
 overlays/group11/09752/ovl_09752.c	func_01B01020	penance_death_init	Initializes Penance Death actor entry, OEF2 resources, and 2MB PPP heap.
 overlays/group11/09752/ovl_09752.c	func_01B010C8	penance_death_update	Hides arms, builds MDC copy and HSV buffer, rises and morphs Penance into a collapsing sphere, spawns sparks and final explosion.
 overlays/group11/09752/ovl_09752.c	func_01B01650	penance_death_draw	Draws morphed Penance MDC, environment reflection pass, strobe flashes, particles, and restores character state on finish.
+overlays/group11/09392/ovl_09392_triangle_particles.c	func_01B015A0	triangle_particles_init_from_mesh	Computes triangle centroids for a mesh and initializes upward velocity, gravity, spin, damping, and 50-60f lifetimes.
+overlays/group11/09392/ovl_09392_01b01908.c	ovl_09392_01b01908	triangle_particles_gs_setup	Configures GS TEST, PRMODECONT, ZBUF, CLAMP, and ALPHA state via scratchpad GIF DMA before drawing triangle particles.
+overlays/group11/09392/ovl_09392_draw_triangle_particles.c	func_01B01AD0	triangle_particles_update_draw	Integrates live triangle particles, projects vertices via VU0, and streams 20-triangle GIF batches from double-buffered scratchpad.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B023E8	metamorphosis1_scene_init	Allocates work buffers, initializes particle manager, MDC copy, script, light manager, and spawns Metamorphosis 1 tasks.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02508	metamorphosis1_script_task	Runs Metamorphosis 1 effect script and motion sequence, restoring lights and party visibility on completion.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B025A0	metamorphosis1_particles_task	Updates the Metamorphosis 1 particle manager and terminates the effect once finished and script ends.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02610	metamorphosis1_work_init	Hides party, captures boss yaw and ground position, and initializes Metamorphosis 1 work state.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02680	metamorphosis1_cleanup	Restores scene lighting via effect_light_mgr_restore and restores party visibility.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B026B0	metamorphosis1_build_mdc	Builds an MDC model copy of the caster using temporary texture base 0x3C00/0x2EE0.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02730	metamorphosis1_intro_aura_start	Starts ground aura emitter 0, dims ambient light to black, and starts gray fade to 0.5.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B027F8	metamorphosis1_quake_start	Starts ground burst emitter 2 and triggers a 140-frame vertical screen shake.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B028E0	metamorphosis1_uv_shell_task	Draws caster's MDC with scrolling animated UV overlay texture fading out over 250 frames.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02A18	metamorphosis1_shatter_draw_task	Updates and renders shattering mesh triangle particles each frame until none remain.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02AD0	metamorphosis1_shatter_init	Initializes triangle particle array from OEF2 model resource 0 for the Metamorphosis 1 shatter.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02B10	metamorphosis1_flash_shatter_start	Disables PPP FP ID 0x5A, triggers a 30-frame white flash, and starts the UV shell and shatter draw tasks.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02BC8	metamorphosis1_snap_bone_pos_cb	One-shot particle callback snapping slot position to its configured caster bone.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02C00	metamorphosis1_bone_sparks_start	Spawns 5 staggered bone-attached spark emitters, shifts directional light 2 to warm bright white, and resets effect level.
+overlays/group11/09392/ovl_09392_23e8.c	func_01B02DA0	metamorphosis1_finale_restore_start	Starts finale emitter 3, restores scene light directions/colors and gray fade over 80 frames, and sets effect level 2.
+overlays/group11/09394/ovl_09394_15d8.c	func_01B015D8	metamorphosis2_scene_init	Allocates work buffers, initializes particle manager, animated particle pool, light manager, script, and spawns Metamorphosis 2 tasks.
+overlays/group11/09394/ovl_09394_15d8.c	func_01B01710	metamorphosis2_script_task	Resets shape draw work, runs Metamorphosis 2 script and motion sequence, and restores scene on completion.
+overlays/group11/09394/ovl_09394_15d8.c	func_01B017B0	metamorphosis2_particles_task	Updates Metamorphosis 2 particle manager and terminates effect once finished and script ends.
+overlays/group11/09394/ovl_09394_15d8.c	func_01B01818	metamorphosis2_work_init	Hides party, captures boss yaw and ground position, and initializes Metamorphosis 2 work state.
+overlays/group11/09394/ovl_09394_15d8.c	func_01B01880	metamorphosis2_cleanup	Restores scene lighting via effect_light_mgr_restore and restores party visibility.
+overlays/group11/09394/ovl_09394_01b01928.c	ovl_09394_01b01928	metamorphosis2_uv_shell_task	Fades in over 30 frames then fades out over 222 frames while drawing caster's MDC with scrolling UV texture 6.
+overlays/group11/09394/ovl_09394_1aa0.c	func_01B01AA0	metamorphosis2_intro_quake_start	Starts emitter 1, gray fade, 3 staggered screen shakes, and shifts lighting to cool blue for Metamorphosis 2.
+overlays/group11/09394/ovl_09394_1aa0.c	func_01B01D20	metamorphosis2_uv_shell_start	Configures 30f fade-in / 222f fade-out timers and queues the Metamorphosis 2 UV shell task.
+overlays/group11/09394/ovl_09394_1aa0.c	func_01B01D68	metamorphosis2_bone_motes_start	Arms the 100-frame timer driving rising bone mote spawning during Metamorphosis 2.
+overlays/group11/09394/ovl_09394_01b01d80.c	ovl_09394_01b01d80	metamorphosis2_bone_motes_step	Spawns paired rising purple/white animated shape motes from 5 caster bones while timer > 0.
+overlays/group11/09394/ovl_09394_2110.c	func_01B02110	metamorphosis2_hand_flares_start	Starts emitter 5 on caster bones 0x17 and 0x1A aligned to boss yaw.
+overlays/group11/09394/ovl_09394_2110.c	func_01B021E0	metamorphosis2_restore_lights_start	Restores saved light directions/colors and fades screen gray back to 1.0 over 30 frames.

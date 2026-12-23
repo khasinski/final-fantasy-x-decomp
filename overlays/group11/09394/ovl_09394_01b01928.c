@@ -22,7 +22,7 @@ extern void effect_target_get_root_mtx(s32, float *);
 extern void mesh_draw_animated_uv(s32, void *, float *, float *, u64, float, s32, float);
 extern void effect_gs_restore_test_zbuf(void);
 
-void ovl_09394_01b01928(void *a0)
+void metamorphosis2_uv_shell_task(void *a0)
 {
     float m0[16];
     float m1[16];

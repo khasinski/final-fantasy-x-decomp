@@ -7,7 +7,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 extern void effect_get_fog_params(s32 *a0, s32 *a1);
 
-void ovl_09392_01b01908(void)
+void triangle_particles_gs_setup(void)
 {
     s32 buf0[4];
     s32 buf1[4];

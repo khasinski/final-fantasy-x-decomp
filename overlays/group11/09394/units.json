@@ -55,7 +55,7 @@
     "syms": {
       "D_01B096E0": "0x01B096E0",
       "D_01B097A8": "0x01B097A8",
-      "func_01B01928": "0x01B01928",
+      "metamorphosis2_uv_shell_task": "0x01B01928",
       "effect_task_alloc": "0x01B04C38",
       "effect_task_enqueue": "0x01B04E00",
       "particle_mgr_start": "0x01B04F98",

@@ -17,7 +17,7 @@ extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void ovl_09394_01b01d80(void)
+void metamorphosis2_bone_motes_step(void)
 {
     float pos[4];
     Work1D80 *w = D_01B097A8;
