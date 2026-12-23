@@ -20,7 +20,7 @@ typedef struct EgoCam {
     float angleRate[3];         /* 0x080 */
     float baseRoll;             /* 0x08C */
     s16 angles[6];              /* 0x090 */
-    u16 depthMode;              /* 0x09C 0: ramp of the depth */
+    s16 depthMode;              /* 0x09C 0: ramp of the depth */
     u8 pad9E[2];
     EgoFloat4 distance;         /* 0x0A0 from the eye to targetGoal, before the rotation */
     EgoFloat4 screenOffset;     /* 0x0B0 */

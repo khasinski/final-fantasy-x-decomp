@@ -1,13 +1,14 @@
-#include "common.h"
+#include "ego_cam_state.h"
 
 typedef struct {
-    u8 *obj;
-    float val;
-} Arg0DA0_09621_be20;
+    EgoCam *cam;
+    float damp;
+} EgoCamDamp;
 
-void EgoCam_set_target_damp(Arg0DA0_09621_be20 *a)
+void EgoCam_set_target_damp(EgoCamDamp *arg)
 {
-    u8 *p = a->obj;
-    p[0x139] = 0;
-    *(float *)(p + 0x64) = a->val;
+    EgoCam *cam = arg->cam;
+
+    cam->targetMode = 0;
+    cam->targetDamp = arg->damp;
 }

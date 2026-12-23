@@ -43,7 +43,7 @@ again:
         ego_std_mat_init(&w->bodyFrame, &D_01B00BB0, &D_01B00970, &w->bodyPosition, &w->bodyRotation, &w->bodyScale);
         ego_chr_set_org_mtx(w->actor, &w->bodyFrame);
         ego_bone_mat_init(&w->footBone, &D_01B00BB0, &D_01B008E0, &D_01B00940, &D_01B00910);
-        w->footBone.chr = (struct Chr *)*(sptr *)&w->actor->chr; /* DEBT(CAST): a plain copy of the pointer is 24 lines off */
+        w->footBone.chr = (struct Chr *)*(sptr *)&w->actor->chr; /* DEBT(CAST): the original copies the handle as an int, like `bone` */
         w->footBone.bone = 70;
         ego_flash_init(&w->flash, &D_01B00BF0);
         jecht_shot_caster_motion_start(&w->motion, w->actor, &w->bodyFrame);
@@ -54,7 +54,7 @@ again:
         break;
     case 10:
         ego_bone_mat_init(&w->handBone, &D_01B00BB0, &D_01B008E0, &D_01B00940, &D_01B00910);
-        w->handBone.chr = (struct Chr *)*(sptr *)&w->actor->chr; /* DEBT(CAST): a plain copy of the pointer is 24 lines off */
+        w->handBone.chr = (struct Chr *)*(sptr *)&w->actor->chr; /* DEBT(CAST): the original copies the handle as an int, like `bone` */
         w->handBone.bone = 12;
         ego_rt_pos2_init(&w->left, &D_01B00BB0, &w->handBone.base);
         w->left.translation[0] = 1.65f;
