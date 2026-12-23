@@ -1885,3 +1885,21 @@ overlays/group11/09459/ovl_09459.c	func_01B00D48	fire_breath_fade_out_12f	Sets r
 overlays/group11/09459/ovl_09459.c	func_01B00D98	fire_breath_ember_puff_anime_task	Spawns warm orange-tinted ember anime 1 from flame stream position lasting 10 frames before fade
 overlays/group11/09459/ovl_09459.c	func_01B00F40	fire_breath_fade_out_6f	Sets rgba_vel[3] = -0.16f and waits 6 frames before task finish
 overlays/group11/09459/ovl_09459.c	func_01B00F90	fire_breath_target_impact_par_se1	Plays SE 1, applies rcefSetDamage(tgt, 0), and attaches impact particle 2 to target opt 6 at z=-4.0f, scale 0.3f
+overlays/group11/09578/ovl_09578.c	func_01B00490	fire_breath_enemy_seq_init_wait_cue	Resets target index D_01B01208 = 0 and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09578/ovl_09578.c	func_01B004D0	fire_breath_enemy_seq_ready_branch	Calls rcefEffectReady(0) and branches on target count >= 2 vs single target after motion level wait
+overlays/group11/09578/ovl_09578.c	func_01B00550	fire_breath_seq_inhale_motion_wait	Sets caster inhale motion 0xC0 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09578/ovl_09578.c	func_01B005C0	fire_breath_seq_exhale_motion	Sets caster exhale motion 0xC1 and advances immediately to flame launch
+overlays/group11/09578/ovl_09578.c	func_01B00600	fire_breath_seq_launch_flame	Spawns caster mouth flare particle and flame stream projectile toward targets[D_01B01208]
+overlays/group11/09578/ovl_09578.c	func_01B00678	fire_breath_seq_next_target_15f	Loops over targets spaced 15 frames apart, then plays end motion 0xC2 and resets caster facing
+overlays/group11/09578/ovl_09578.c	func_01B00740	fire_breath_seq_single_inhale_wait	Single-target path: sets caster inhale motion 0xC0 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09578/ovl_09578.c	func_01B007B0	fire_breath_seq_single_launch_end	Single-target path: spawns mouth flare and flame stream, immediately plays end motion 0xC2, and waits motion
+overlays/group11/09578/ovl_09578.c	func_01B00860	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances to rcef_seq_task_finish
+overlays/group11/09578/ovl_09578.c	func_01B00890	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09578/ovl_09578.c	func_01B008A0	fire_breath_bone48_flare_par_task	Attaches flare particle 0 to caster bone 0x48 at scale 0.55f and waits for particle end
+overlays/group11/09578/ovl_09578.c	func_01B00938	fire_breath_bone48_stream_par_task	Launches flame stream particle 1 from caster bone 0x48 to target opt 6 with SE 0
+overlays/group11/09578/ovl_09578.c	func_01B00AD0	fire_breath_stream_trail_tick	shared/func_01B00A70_09459.inc.c: identical to fire_breath_stream_trail_tick
+overlays/group11/09578/ovl_09578.c	func_01B00BF0	fire_breath_smoke_puff_anime_task	shared/func_01B00B90_09459.inc.c: identical to fire_breath_smoke_puff_anime_task
+overlays/group11/09578/ovl_09578.c	func_01B00DA8	fire_breath_fade_out_12f	Identical body to fire_breath_fade_out_12f: sets rgba_vel[3] = -0.08f and waits 12 frames
+overlays/group11/09578/ovl_09578.c	func_01B00DF8	fire_breath_ember_puff_anime_task	shared/func_01B00D98_09459.inc.c: identical to fire_breath_ember_puff_anime_task
+overlays/group11/09578/ovl_09578.c	func_01B00FA0	fire_breath_fade_out_6f	Identical body to fire_breath_fade_out_6f: sets rgba_vel[3] = -0.16f and waits 6 frames
+overlays/group11/09578/ovl_09578.c	func_01B00FF0	fire_breath_target_impact_par_task	Applies rcefSetDamage(tgt, 0) and attaches impact particle 2 to target opt 6 at z=-4.0f, scale 0.3f
