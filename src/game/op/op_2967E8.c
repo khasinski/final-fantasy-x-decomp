@@ -212,7 +212,6 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
 {
     u16 kind = poolKind;
     u16 n = capacity;
-    /* DEBT(FAKE): reproduce the handwritten four-list clear with explicit MMI stores, trapping increments and two nops per iteration. */
     OpusPoolHeader *header = (OpusPoolHeader *)obj;
     u_long128 *p;
     u8 *q0;
@@ -257,15 +256,11 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     obj->slots.draw_list = (s16 *)q3;
     i = 0;
     if (cnt != 0) {
-        long c;
         half = (uptr)q0;
         do {
-            OP_FILL4_STORE(ones, half, q1, q2, q3);
-            OP_FILL4_NEXT(q2, q3);
+            OP_FILL4(ones, half, q1, q2, q3);
             i++;
-            c = i < (int)cnt;
-            MIPS_NOP2();
-        } while (c);
+        } while (i < (int)cnt);
     }
     {
         int one = 1;
@@ -2148,34 +2143,29 @@ extern char _oeas_g_OpuEndAllOvlTerminateFmt[] __asm__("g_OpuEndAllOvlTerminateF
 
 void opus_end_all_sub(int a)
 {
-    /* DEBT(REG): the fill loop runs on the registers of the original; `i = 0` sits behind an empty asm statement
-     * because the original tests `i < n` before the first pass (DEBT(FAKE)) */
-    register u8 *o __asm__("$5") = ((u8 **)D_0054D5E8)[1];
+    OpusPool *pool = D_0054D5E8[1];
     OpEffectStatus *e;
     uptr key;
 
-    if (o != 0) {
-        long i;
-        register u_long128 ones __asm__("$11");
-        u32 n;
-        n = *(u16 *)(o + offsetof(IdList, count));
-        i = 0;
-        ones = -1;
+    if (pool != 0) {
+        u32 n = pool->slots.count;
+        long i = 0;
+        register u_long128 ones __asm__("$11") = -1; /* DEBT(REG): the fill value and i would swap registers */
+
+        /* DEBT(FAKE): the original tests `i < n` before the first pass although i is 0. The empty asm statement makes the
+         * compiler forget that value. */
         __asm__("" :  : "r"(ones));
         n >>= 3;
         if (i < n) {
-            u8 *p3 = *(u8 **)(o + offsetof(IdList, draw_list));
-            u8 *p0 = *(u8 **)(o + offsetof(IdList, lists[0]));
-            u8 *p1 = *(u8 **)(o + offsetof(IdList, lists[1]));
-            long c;
-            o = *(u8 **)(o + offsetof(IdList, lists[2]));
+            u8 *p0 = (u8 *)pool->slots.lists[0];
+            u8 *p1 = (u8 *)pool->slots.lists[1];
+            u8 *p2 = (u8 *)pool->slots.lists[2];
+            u8 *p3 = (u8 *)pool->slots.draw_list;
+
             do {
-                OP_FILL4_STORE(ones, p0, p1, o, p3);
-                OP_FILL4_NEXT(o, p3);
+                OP_FILL4(ones, p0, p1, p2, p3);
                 i++;
-                c = i < n;
-                MIPS_NOP2();
-            } while (c);
+            } while (i < n);
         }
     }
     if (a >= 0) {

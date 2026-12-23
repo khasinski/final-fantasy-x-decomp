@@ -107,11 +107,11 @@
       "D_01B0EA60": "0x01B0EA60",
       "D_01B0EA8C": "0x01B0EA8C",
       "ultima_fury_blast_task": "0x01B02F78",
-      "func_01B093D8": "0x01B093D8",
-      "func_01B0A560": "0x01B0A560",
-      "func_01B0BE18": "0x01B0BE18",
-      "func_01B0BE50": "0x01B0BE50",
-      "func_01B0C6C0": "0x01B0C6C0",
+      "EgoVec_init": "0x01B093D8",
+      "EgoStdMat_init": "0x01B0A560",
+      "EgoSe_start": "0x01B0BE18",
+      "EgoSe_init": "0x01B0BE50",
+      "EgoNdPart_init": "0x01B0C6C0",
       "EgoTask_init": "0x01B0D670",
       "EgoTaskTag_push_back": "0x01B0DA78"
     }

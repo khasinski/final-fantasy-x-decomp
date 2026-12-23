@@ -200,10 +200,25 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
+static inline void hide_bystander(Controller_09150_1e68 *s, TargetGroup_09150_1e68 *group, u8 *list)
+{
+    int j;
+    Target_09150_1e68 *targets = group->targets;
+
+    for (j = 0; j < group->count; j++) {
+        if (targets[j].actor == *list) {
+            return;
+        }
+    }
+    MsSetChrTransparent(*list, 0.0f, 15);
+    s->hidden[s->hiddenCount] = *list;
+    s->hiddenCount++;
+}
+
 void ultima_scene_task(Update_09150_1e68 *u)
 {
     Controller_09150_1e68 *s = u->controller;
-    int i, j;
+    int i;
 again:
     switch (s->state) {
     case 0:
@@ -235,19 +250,11 @@ again:
             TargetGroup_09150_1e68 *group = &D_01B00C10;
             int listCount;
             u8 *list;
-            Target_09150_1e68 *targets;
             int k;
             s->hiddenCount = 0;
             list = MsGetBattleList(16, &listCount);
-            targets = group->targets;
             for (k = 0; k < listCount; k++, list++) {
-                for (j = 0; j < group->count; j++)
-                    if (targets[j].actor == *list)
-                        goto nextActor; /* DEBT(GOTO): preserve ee-gcc CFG */
-                MsSetChrTransparent(*list, 0.0f, 15);
-                s->hidden[s->hiddenCount] = *list;
-                s->hiddenCount++;
-            nextActor:;
+                hide_bystander(s, group, list);
             }
         }
         s->frame = 0;

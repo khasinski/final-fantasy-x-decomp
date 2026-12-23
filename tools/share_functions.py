@@ -106,7 +106,9 @@ def rewrite(group, dry=False):
 
 
 def main():
-    dry = "--dry-run" in sys.argv
+    if sys.argv[1:] not in (["--dry-run"], ["--apply"]):
+        sys.exit(f"{__doc__}\nusage: share_functions.py --dry-run | --apply (changes the sources)")
+    dry = sys.argv[1] == "--dry-run"
     groups = plan()
     print(len(groups), "groups,", sum(len(g[0]) - 1 for g in groups), "copies", flush=True)
     if dry:

@@ -195,7 +195,6 @@ void TOBtlCtrlInfoWinMes(void)
     g_TOBtlInfoWinMesCount = n;
 }
 
-extern R4Fx _to_limit_timer __asm__("g_TOBtlLimitTimer");
 
 void TOBtlDrawInfoWinMes(int id)
 {
@@ -559,7 +558,7 @@ void _TOBtlDrawLibraLeft(s32 x, s32 y)
     TOMkpShapeXY(0x1F8, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F8X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F8Y);
     TOMkpValueFontMClutRight(MsGetRamChrStr(g_TOBtlLibraState.info.character), x + g_TOBtlLibraStrValueX, y + g_TOBtlLibraStrValueY, 0);
     TOMkpShapeXY(0x1F9, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F9X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F9Y);
-    EE_PROTO(int (*)(int, int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrMag(g_TOBtlLibraState.info.character), x + g_TOBtlLibraMagValueX, y + g_TOBtlLibraMagValueY, 0);
+    TOMkpValueFontMClutRight(MsGetRamChrMag(g_TOBtlLibraState.info.character), x + g_TOBtlLibraMagValueX, y + g_TOBtlLibraMagValueY, 0);
     px = x + g_TOBtlLibraElementX;
     py = y + g_TOBtlLibraElementY;
     for (i = 0; i < 4; i++) {
@@ -596,22 +595,19 @@ void _TOBtlDrawLibraRight(s32 a, s32 b)
     text = MsGetMenuChrInfo((s32) g_TOBtlLibraChr, 2);
     _TOGetMessageWH(0, text, &dimensions[0], &dimensions[1], 0, 0);
     widthDiff = g_TOBtlLibraRightRectW - dimensions[0];
-    /* DEBT(CAST): unsigned halfword read followed by signed height conversion. */
-    heightDiff = g_TOBtlLibraRightRectH - (s16) (u16) dimensions[1];
+    heightDiff = g_TOBtlLibraRightRectH - dimensions[1];
     TOMkpBaseMesFontPlain(text, a + g_TOBtlLibraRightRectX + widthDiff / 2, b + g_TOBtlLibraRightRectY + heightDiff / 2);
 }
 
 void TOBtlInitLimitTimer(void)
 {
-    R4Fx *fx = &_to_limit_timer;
-
-    fx->w8 = 0;
-    fx->wC = 0;
-    fx->f10 = 0;
-    fx->f14 = 0;
-    fx->f18 = 0;
-    TOSeqGetPoint(2, g_TOBtlLimitTimerSeqDum201, &fx->x4, &fx->x6);
-    fx->on = 0;
+    g_TOBtlLimitTimer.unk08 = 0;
+    g_TOBtlLimitTimer.elapsedFrames = 0;
+    g_TOBtlLimitTimer.duration = 0;
+    g_TOBtlLimitTimer.remaining = 0;
+    g_TOBtlLimitTimer.displayed = 0;
+    TOSeqGetPoint(2, g_TOBtlLimitTimerSeqDum201, &g_TOBtlLimitTimer.x, &g_TOBtlLimitTimer.y);
+    g_TOBtlLimitTimer.state = 0;
     if (SndIsSepPlay(0x8000004E) != 0) {
         SndSepStop(0x8000004E);
     }

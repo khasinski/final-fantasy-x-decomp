@@ -19,6 +19,27 @@ static __inline__ void ego_tgts_init(TargetGroup *group, EgoNode *parent, int so
     EgoTgts_init_height_offset(&m);
 }
 
+/* Hides a character that is not a target; three models stay visible. */
+static __inline__ void hide_bystander(TargetGroup *group, u8 *id)
+{
+    int i;
+
+    for (i = 0; i < group->count; i++) {
+        if (*id == group->targets[i].character.id) {
+            return;
+        }
+    }
+    switch (MsGetChrModelID(*id)) {
+    case 0x106A:
+    case 0x10F8:
+    case 0x10FA:
+        break;
+    default:
+        MsSetChrVisible(*id, 0);
+        break;
+    }
+}
+
 void thors_hammer_short_camera_task(EgoTaskCall *call)
 {
     EgoFloat4 inverse[4];
@@ -43,7 +64,7 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
     SceneTranslation *bonePoint = &D_01B07190[0];
     int count;
     u8 *list;
-    int i, j;
+    int i;
 
     switch (obj->state) {
     case 0:
@@ -116,26 +137,10 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
 
         list = MsGetBattleList(16, &count);
         for (i = 0; i < count; list++, i++) {
-            int id = *list;
-
-            if (id == D_01B0090C) {
+            if (*list == D_01B0090C) {
                 continue;
             }
-            for (j = 0; j < group->count; j++) {
-                if (id == group->targets[j].character.id) {
-                    goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
-            switch (MsGetChrModelID(id)) {
-            case 0x106A:
-            case 0x10F8:
-            case 0x10FA:
-                break;
-            default:
-                MsSetChrVisible(*list, 0);
-                break;
-            }
-        next:;
+            hide_bystander(group, list);
         }
         obj->state++;
         /* fallthrough */

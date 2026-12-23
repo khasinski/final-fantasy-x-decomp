@@ -38,22 +38,14 @@ int mega_death_target_part2_init(Slot80 *p)
         _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, args[2]), 1);
     }
     Ch_OptposGet(actor, 16, &p->pose.position.x);
-    {
-        int one;
-        p->pose.angles[0] = 0;
-        one = 1;
-        scale = D_01B00954;
-        /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        *(volatile float *)&p->pose.scale[3] = 1.0f;
-        p->pose.angles[3] = one;
-        /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        *(volatile float *)&p->pose.scale[2] = scale;
-        p->pose.angles[1] = 0;
-        /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        *(volatile int *)&p->pose.angles[2] = 0;
-        p->pose.scale[0] = scale;
-        /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        *(volatile float *)&p->pose.scale[1] = scale;
-    }
+    p->pose.angles[0] = 0;
+    scale = D_01B00954;
+    p->pose.angles[1] = 0;
+    p->pose.angles[2] = 0;
+    p->pose.angles[3] = 1;
+    p->pose.scale[0] = scale;
+    p->pose.scale[1] = scale;
+    p->pose.scale[2] = scale;
+    p->pose.scale[3] = 1.0f;
     return 1;
 }
