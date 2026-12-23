@@ -588,6 +588,8 @@ void MenuSummon_DrawCommandRow(int x, int y, int idx)
     FlagRec r1 = *(FlagRec *)_s16_g_TkMn2StatusWeaponMesPlate;
     FlagRec r2 = *(FlagRec *)g_TkMn2StatusWeaponMes2Plate;
     FlagRec r3 = g_TkMn2StatusEquipPlate2;
+    int x;
+    int y;
 
     r0.rect[0] += dx;
     r1.rect[0] += dx;
@@ -602,16 +604,12 @@ void MenuSummon_DrawCommandRow(int x, int y, int idx)
     TkMn2DrawRectPlate(&r2);
     TkMn2DrawCommonPlateR(&r3);
     TkMn2DrawShapeXY(r2.rect[0] + 0x58, r2.rect[1], 0xD7);
-    TkMn2DrawMesL(r1.rect[0] + _s16_g_TkMn2StatusWeaponMesTextOfs[0], r1.rect[1] + _s16_g_TkMn2StatusWeaponMesTextOfs[1],
-                  idx < g_TkMenuSummonCommandCountA ? TOMenuGetStatusMes(0x15) : TOMenuGetStatusMes(0x16), 0);
-    {
-        u16 cmd = g_TkMenuSummonCommands[idx];
-        int ox = _s16_g_TkMn2StatusWeaponMesTextOfs[0];
-        int oy = _s16_g_TkMn2StatusWeaponMesTextOfs[1];
-        register int tx __asm__("$2") = r2.rect[0];
-        register int ty __asm__("$5") = r2.rect[1];
-        TkMn2DrawMesL(tx + ox, ty + oy, TkMn2GetCommandName(cmd), 0);
-    }
+    x = r1.rect[0] + _s16_g_TkMn2StatusWeaponMesTextOfs[0];
+    y = r1.rect[1] + _s16_g_TkMn2StatusWeaponMesTextOfs[1];
+    TkMn2DrawMesL(x, y, idx < g_TkMenuSummonCommandCountA ? TOMenuGetStatusMes(0x15) : TOMenuGetStatusMes(0x16), 0);
+    x = r2.rect[0] + _s16_g_TkMn2StatusWeaponMesTextOfs[0];
+    y = r2.rect[1] + _s16_g_TkMn2StatusWeaponMesTextOfs[1];
+    TkMn2DrawMesL(x, y, TkMn2GetCommandName(g_TkMenuSummonCommands[idx]), 0);
 }
 
 void MenuSummon_DrawCommandRows(int unused, int a)
