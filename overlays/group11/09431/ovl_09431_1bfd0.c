@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern u8 D_01B00AF0[], D_01B00B08[], D_01B00850[], D_01B00B28[];
 extern void *D_01B00640;
-extern void func_01B1BA30(void *);
+extern void total_annihilation_missile_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B261F0(void *);
@@ -14,7 +14,7 @@ extern void func_01B27E28(void *);
 extern void func_01B28CC0(void *);
 extern void func_01B20968(void *);
 
-void ovl_09431_1bfd0(u8 *obj, void *position, void *orientation, int angle, int kind, void *target, u8 *source, void *owner, float intensity)
+void total_annihilation_missile_start(u8 *obj, void *position, void *orientation, int angle, int kind, void *target, u8 *source, void *owner, float intensity)
 {
     float vec[4];
     void *msg[12];
@@ -29,7 +29,7 @@ void ovl_09431_1bfd0(u8 *obj, void *position, void *orientation, int angle, int 
     void *resource;
 
     p = msg;
-    ((u8 **)p)[1] = (u8 *)func_01B1BA30;
+    ((u8 **)p)[1] = (u8 *)total_annihilation_missile_task;
     msg[0] = obj;
     msg[2] = obj;
     EgoTask_init(p);

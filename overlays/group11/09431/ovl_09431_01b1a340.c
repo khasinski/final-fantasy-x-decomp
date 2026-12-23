@@ -61,7 +61,7 @@ extern void func_01B278C0(void *m);
 extern void EgoListItm_unlink(void *m);
 extern void func_01B2CCC8(void *m);
 
-void ovl_09431_01b1a340(ArgA340 *arg)
+void total_annihilation_bolt_task(ArgA340 *arg)
 {
     ArgA340 *arg_r = arg;
     ObjA340 *o = arg_r->obj;

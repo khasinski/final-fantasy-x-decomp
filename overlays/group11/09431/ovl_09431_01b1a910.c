@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 
-extern void func_01B1A6C8(void *, float, void *, void *, int, int, void *, int, void *);
+extern void total_annihilation_bolt_start(void *, float, void *, void *, int, int, void *, int, void *);
 extern void func_01B261F0(void *);
 extern void func_01B26240(void *);
 extern void func_01B26338(void *);
@@ -49,7 +49,7 @@ typedef struct {
     EmitterA910 *obj;
 } EventA910;
 
-void ovl_09431_01b1a910(EventA910 *ctx)
+void total_annihilation_bolt_volley_task(EventA910 *ctx)
 {
     register int prod __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
     float point[4];
@@ -143,7 +143,7 @@ again:
             prod = side * m336;
             sceVu0ApplyMatrix(point, (prod + (u8 *)obj) + 0x66C0, point);
         }
-        func_01B1A6C8(&obj->slots[i], strength, point, obj->target_mat[target],
+        total_annihilation_bolt_start(&obj->slots[i], strength, point, obj->target_mat[target],
                       rnd & 0x3FFF, side * 2 - 1, obj->targets->entry[target].node,
                       (obj->flag28 != 0 && obj->remaining < 21), obj->targets);
         __asm__("" : : "r"(side)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */

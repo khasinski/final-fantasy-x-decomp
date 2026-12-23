@@ -15,7 +15,7 @@ typedef struct {
     int w08;
 } ArgEF88;
 
-void func_01B1EF88(ArgEF88 *a0)
+void EgoLinePos_init(ArgEF88 *a0)
 {
     ObjEF88 *o = a0->obj;
     EgoNode *p = a0->parent;

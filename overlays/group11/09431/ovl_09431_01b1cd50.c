@@ -42,7 +42,7 @@ extern void func_01B26240(void *);
 extern void EgoListItm_unlink(void *);
 extern void func_01B2CCC8(void *);
 
-void func_01B1CD50(MsgCD50 *a0)
+void total_annihilation_arc_task(MsgCD50 *a0)
 {
     ObjCD50 *s4 = a0->obj;
     void *m0[4];

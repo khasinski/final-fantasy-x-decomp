@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 extern u8 D_01B00AF0[], D_01B00B08[], D_01B00880[], D_01B00850[], D_01B008E0[];
-extern void func_01B1D718(void *);
+extern void total_annihilation_dual_laser_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B261F0(void *);
@@ -10,9 +10,9 @@ extern void func_01B27870(void *);
 extern void func_01B22728(void *);
 extern void func_01B28CC0(void *);
 extern void func_01B2A578(void *);
-extern void func_01B1D528(void *, void *, void *);
+extern void total_annihilation_laser_start(void *, void *, void *);
 
-void ovl_09431_1dc80(u8 *obj, u8 *src, float *position, int arg3, int arg4)
+void total_annihilation_dual_laser_start(u8 *obj, u8 *src, float *position, int arg3, int arg4)
 {
     void *msg[12];
     register u8 *translation __asm__("$21") = obj + 0x30; /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -22,7 +22,7 @@ void ovl_09431_1dc80(u8 *obj, u8 *src, float *position, int arg3, int arg4)
     u8 *joint = obj + 0x720;
 
     msg[0] = obj;
-    msg[1] = func_01B1D718;
+    msg[1] = total_annihilation_dual_laser_task;
     msg[2] = obj;
     EgoTask_init(msg);
     msg[0] = D_01B00AF0;
@@ -70,7 +70,7 @@ void ovl_09431_1dc80(u8 *obj, u8 *src, float *position, int arg3, int arg4)
     func_01B2A578(msg);
     *(s32 *)(obj + 0x874) = 0x6F;
     *(s32 *)(obj + 0x870) = *(s32 *)(src + 0x58);
-    func_01B1D528(obj + 0xBC0, matrix, joint);
+    total_annihilation_laser_start(obj + 0xBC0, matrix, joint);
     *(float *)(obj + 0x12B0) = -60.0f;
     *(float *)(obj + 0x12B4) = 0.0f;
     *(float *)(obj + 0x12B8) = 30.0f;
@@ -78,7 +78,7 @@ void ovl_09431_1dc80(u8 *obj, u8 *src, float *position, int arg3, int arg4)
     *(float *)(obj + 0x4A50) = 9.5f;
     *(float *)(obj + 0x4A54) = 1.0f;
     *(float *)(obj + 0x4A58) = -10.5f;
-    func_01B1D528(obj + 0x4C20, matrix, joint);
+    total_annihilation_laser_start(obj + 0x4C20, matrix, joint);
     *(float *)(obj + 0x5310) = -60.0f;
     *(float *)(obj + 0x5314) = 0.0f;
     *(float *)(obj + 0x5318) = -30.0f;

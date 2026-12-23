@@ -4754,3 +4754,28 @@ overlays/group11/09621/ovl_09621_be20.c	func_01B10DA0	EgoCam_set_target_damp	Cle
 overlays/group11/09621/ovl_09621_be38.c	func_01B10D88	EgoCam_set_eye_damp	Clears eye damping mode flag and sets float at 0x60 (identical to 09114).
 overlays/group11/09621/ovl_09621_c1c0.c	func_01B0C1C0	EgoCam_start_depth_ramp_apply	Starts EgoCam depth ramp and immediately calls MsCameraSetScrDpt.
 overlays/group11/09621/ovl_09621_c228.c	func_01B0C228	EgoCam_set_flag	Sets or clears bit (1 << shift) in EgoCam flags at offset 0x130 (identical to 09114).
+overlays/group11/09431/ovl_09431_01b1a198.c	ovl_09431_01b1a198	total_annihilation_caster_motion_task	Steps Total Annihilation caster motions 186 -> 187 -> 188 -> 190 then unlinks.
+overlays/group11/09431/ovl_09431_01b1a2d0.c	func_01B1A2D0	total_annihilation_caster_motion_start	Initializes and links total_annihilation_caster_motion_task.
+overlays/group11/09431/ovl_09431_01b1a340.c	ovl_09431_01b1a340	total_annihilation_bolt_task	Steps single EgoThCst lightning bolt, applies MsSetDamage/MsDamageSetMotion, and cleans up.
+overlays/group11/09431/ovl_09431_01b1a6c8.c	ovl_09431_01b1a6c8	total_annihilation_bolt_start	Initializes KeThResHd and EgoThCst lightning bolt and links bolt task.
+overlays/group11/09431/ovl_09431_01b1a910.c	ovl_09431_01b1a910	total_annihilation_bolt_volley_task	Spawns timed volley of lightning bolts across target positions.
+overlays/group11/09431/ovl_09431_1afd8.c	ovl_09431_1afd8	total_annihilation_bolt_volley_start	Initializes 8 emitter slots and links total_annihilation_bolt_volley_task.
+overlays/group11/09431/ovl_09431_01b1b290.c	func_01B1B290	total_annihilation_orb_trail_task	Updates and draws PositionTrail history along source EgoStdMat.
+overlays/group11/09431/ovl_09431_01b1b880.c	func_01B1B880	total_annihilation_orb_trail_start	Initializes PositionTrail transform/drawable and links orb trail task.
+overlays/group11/09431/ovl_09431_01b1ba30.c	func_01B1BA30	total_annihilation_missile_task	Steps homing missile model, triggers EgoShake_start and ring/trail on impact.
+overlays/group11/09431/ovl_09431_1bfd0.c	ovl_09431_1bfd0	total_annihilation_missile_start	Initializes missile transform/model (OEF2 part 4) and links missile task.
+overlays/group11/09431/ovl_09431_1c2b0.c	ovl_09431_1c2b0	total_annihilation_barrage_task	Fires weighted missile barrage from caster bone 0x70.
+overlays/group11/09431/ovl_09431_01b1c758.c	ovl_09431_01b1c758	total_annihilation_barrage_start	Computes target hit weights via MsGetDamageInfo and links barrage task.
+overlays/group11/09431/ovl_09431_01b1c9b8.c	ovl_09431_01b1c9b8	total_annihilation_damage_seq_task	Distributes weighted per-target hits over 112 frames after 90-frame delay.
+overlays/group11/09431/ovl_09431_01b1cc08.c	func_01B1CC08	total_annihilation_damage_seq_start	Computes per-target hit ratios via MsGetDamageInfo and links damage sequencer.
+overlays/group11/09431/ovl_09431_01b1cd50.c	func_01B1CD50	total_annihilation_arc_task	Steps laser-guided EgoThCst arc waiting for flag 0x800 before cleanup.
+overlays/group11/09431/ovl_09431_1cfc0.c	ovl_09431_1cfc0	total_annihilation_arc_start	Initializes EgoThTgt, KeThResHd, and EgoThCst arc and links arc task.
+overlays/group11/09431/ovl_09431_01b1d1f0.c	ovl_09431_01b1d1f0	total_annihilation_laser_task	Drives sweeping EgoLzrMv/EgoLinePos laser beam and spawns arcs.
+overlays/group11/09431/ovl_09431_1d528.c	ovl_09431_1d528	total_annihilation_laser_start	Initializes EgoLzrMv ring, EgoLinePos anchor, and arc child, linking laser task.
+overlays/group11/09431/ovl_09431_1d718.c	ovl_09431_1d718	total_annihilation_dual_laser_task	Coordinates dual sweeping lasers, camera shakes, and MsSetDamage bursts.
+overlays/group11/09431/ovl_09431_1dc80.c	ovl_09431_1dc80	total_annihilation_dual_laser_start	Spawns left and right laser tasks and links dual laser coordinator task.
+overlays/group11/09431/ovl_09431_01b1dee0.c	func_01B1DEE0	total_annihilation_scene_task	Main Total Annihilation scene director orchestrating caster motion, fades, barrage, and lasers.
+overlays/group11/09431/ovl_09431_01b1ef88.c	func_01B1EF88	EgoLinePos_init	Constructor for EgoLinePos node (links node and sets EgoLinePos class vtable).
+overlays/group11/09431/ovl_09431_01b1f1c0.c	func_01B1F1C0	EgoLzrMv_get_ground_point	Projects EgoLzrMv head point (5, 10, 0) through transform and clamps Y to ground plane.
+overlays/group11/09431/ovl_09431_1f268.c	ovl_09431_1f268	EgoLzrMv_init	Constructor for EgoLzrMv ring node (links node, configures capacity/stride/buffer).
+overlays/group11/09431/ovl_09431_01b1f7d8.c	func_01B1F7D8	trail_draw_three_vertex_ribbon	Renders three-vertex cross-section ribbon trail from TrailRing spans via op1_md_draw.

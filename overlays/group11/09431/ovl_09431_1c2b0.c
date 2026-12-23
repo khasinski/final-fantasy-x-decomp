@@ -9,7 +9,7 @@ extern void func_01B28DB8(void *);
 extern void func_01B28D10(void *);
 extern void EgoListItm_unlink(void *);
 extern void func_01B2CCC8(void *);
-extern void func_01B1BFD0(void *, void *, void *, int, int, void *, void *, void *, float);
+extern void total_annihilation_missile_start(void *, void *, void *, int, int, void *, void *, void *, float);
 
 #include "../../types/Targets.h"
 #include "externs.h"
@@ -44,7 +44,7 @@ typedef struct {
 } Resources;
 /* Group 11 effect overlays load at this address. */
 #define EFFECT_RESOURCES ((Resources *)0x01B00000)
-void ovl_09431_1c2b0(Event *ctx)
+void total_annihilation_barrage_task(Event *ctx)
 {
     float point[4];
     void *msg[8];
@@ -128,7 +128,7 @@ again:
         particle = &obj->slots[i];
         strength = (frnd() + 0.2f) - 0.99f;
 
-        func_01B1BFD0(particle, point, obj->rotation, angle, doubled - 1,
+        total_annihilation_missile_start(particle, point, obj->rotation, angle, doubled - 1,
                       obj->targets->entry[target].node, obj->matrix, obj->owner, strength);
         obj->sequence++;
         if (obj->remaining <= 0) {

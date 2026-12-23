@@ -53,7 +53,7 @@ extern void func_01B1F338(void *m);
 extern void EgoListItm_unlink(void *m);
 extern void func_01B2CCC8(void *m);
 
-void ovl_09431_01b1d1f0(ArgD1F0 *arg)
+void total_annihilation_laser_task(ArgD1F0 *arg)
 {
     ObjD1F0 *o = arg->obj;
     register s32 tmr __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */

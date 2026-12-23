@@ -46,7 +46,7 @@ typedef struct {
     u8 sub8AE0[0x10];       /* 0x8AE0 */
 } ObjC758;
 
-extern u8 g_sym_c2b0[];
+extern u8 total_annihilation_barrage_task[];
 extern u8 g_sym_0af0[];
 extern u8 g_sym_0b08[];
 
@@ -57,7 +57,7 @@ extern void func_01B27870(void *m);
 extern int func_01B22728(void *m);
 extern void func_01B28CC0(void *m);
 
-void ovl_09431_01b1c758(ObjC758 *s3, SubC758_S6 *s6, SubC758_S5 *s5, void *s7)
+void total_annihilation_barrage_start(ObjC758 *s3, SubC758_S6 *s6, SubC758_S5 *s5, void *s7)
 {
     void *m[10];            /* sp+0x00, sp+0x10 */
     void **p1;
@@ -65,7 +65,7 @@ void ovl_09431_01b1c758(ObjC758 *s3, SubC758_S6 *s6, SubC758_S5 *s5, void *s7)
     s32 i;
 
     m[0] = s3;
-    m[1] = g_sym_c2b0;
+    m[1] = total_annihilation_barrage_task;
     m[2] = s3;
     EgoTask_init(m);
 

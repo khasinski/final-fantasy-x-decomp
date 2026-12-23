@@ -4,7 +4,7 @@ extern u8 D_01B00AF0[], D_01B00B08[], D_01B00880[], D_01B008E0[], D_01B00B28[], 
 extern void *D_01B2E0D4;
 extern float D_01B006A8[];
 extern int D_01B006B0[];
-extern void func_01B1A910(void *);
+extern void total_annihilation_bolt_volley_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B261F0(void *);
@@ -29,7 +29,7 @@ typedef struct {
     int variant;
 } MsgBC98;
 
-void ovl_09431_1afd8(u8 *obj, void *source, void *target, void *parent)
+void total_annihilation_bolt_volley_start(u8 *obj, void *source, void *target, void *parent)
 {
     void *msg[12];
     register u8 *rotation __asm__("$19") = obj + 0x6440; /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -46,7 +46,7 @@ void ovl_09431_1afd8(u8 *obj, void *source, void *target, void *parent)
     int i;
 
     msg[0] = obj;
-    msg[1] = func_01B1A910;
+    msg[1] = total_annihilation_bolt_volley_task;
     msg[2] = obj;
     EgoTask_init(msg);
     msg[0] = D_01B00AF0;

@@ -55,9 +55,9 @@ extern void func_01B22798(void *), EgoTgts_init(void *), EgoShake_init(void *), 
     EgoBgVal_start_fade(void *), EgoBonePos_init(void *), func_01B2B428(void *), func_01B2B3F0(void *),
     EgoBgVal_start_fade_with_threshold(void *), func_01B1EF20(void *), effect_clear_screen_offset(void *), EgoRing_detach(void *),
     func_01B212F8(void *), func_01B22940(void *), func_01B22838(void *), EgoListItm_unlink(void *);
-extern void func_01B1A2D0(void *, void *), func_01B1AFD8(void *, void *, void *, void *),
-    func_01B1C758(void *, void *, void *, void *), func_01B1CC08(void *, void *),
-    func_01B1DC80(void *, void *, void *, void *, void *);
+extern void total_annihilation_caster_motion_start(void *, void *), total_annihilation_bolt_volley_start(void *, void *, void *, void *),
+    total_annihilation_barrage_start(void *, void *, void *, void *), total_annihilation_damage_seq_start(void *, void *),
+    total_annihilation_dual_laser_start(void *, void *, void *, void *, void *);
 #define FIELD(type, p, off) (*(type *)((u8 *)(p) + (off)))
 
 typedef struct {
@@ -209,7 +209,7 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
-void func_01B1DEE0(Task_09431_01b1dee0 *task)
+void total_annihilation_scene_task(Task_09431_01b1dee0 *task)
 {
     float center[4];
     SceneController *w = task->work;
@@ -226,13 +226,13 @@ loop:
         call_EgoBonePos_init(w->texture, D_01B00B08, FIELD(void *, D_01B00C10, 0x58), (void *)0x70);
         call_func_01B2B428(w->emitter, D_01B00B08, D_01B008E0, w->texture, D_01B00640, 0);
         call_func_01B2B3F0(w->emitter, 0);
-        func_01B1A2D0(&w->finalChild, D_01B00C10);
+        total_annihilation_caster_motion_start(&w->finalChild, D_01B00C10);
         w->state = 10;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 10:
         if (w->frame >= 40) {
-            func_01B1AFD8(w->firstWave, D_01B00C10, w->actor, w->texture);
+            total_annihilation_bolt_volley_start(w->firstWave, D_01B00C10, w->actor, w->texture);
             w->state++;
         }
         break;
@@ -244,8 +244,8 @@ loop:
         break;
     case 30:
         if (w->frame >= 102) {
-            func_01B1C758(w->secondWave, D_01B00C10, w->actor, w->motion);
-            func_01B1CC08(w->trail, w->actor);
+            total_annihilation_barrage_start(w->secondWave, D_01B00C10, w->actor, w->motion);
+            total_annihilation_damage_seq_start(w->trail, w->actor);
             w->state = 20;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -253,7 +253,7 @@ loop:
     case 20:
         if (w->frame >= 298) {
             calc_center(center);
-            func_01B1DC80(w->targetEffect, D_01B00C10, center, w->motion, w->actor);
+            total_annihilation_dual_laser_start(w->targetEffect, D_01B00C10, center, w->motion, w->actor);
             w->releaseDelay = 40;
             w->state++;
         }

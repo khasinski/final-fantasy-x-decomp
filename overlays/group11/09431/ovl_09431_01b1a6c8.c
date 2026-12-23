@@ -28,7 +28,7 @@ typedef struct {
     u8 bC74;                /* 0xC74 (3188) */
 } ObjA6C8;
 
-extern u8 g_sym_1a340[];    /* 0x01B1A340 */
+extern u8 total_annihilation_bolt_task[];    /* 0x01B1A340 */
 extern u8 g_sym_0af0[];     /* 0x01B00AF0 */
 extern u8 g_sym_0b08[];     /* 0x01B00B08 */
 extern u8 g_sym_08e0[];     /* 0x01B008E0 */
@@ -45,7 +45,7 @@ extern void func_01B28CC0(void *m);
 extern void func_01B2BC98(void *m);
 extern void EgoThCst_init(void *m);
 
-void ovl_09431_01b1a6c8(ObjA6C8 *s0, float *s7, void *a2, s32 s2, s32 t0, s32 t1, s32 t2, s32 t3, float f12)
+void total_annihilation_bolt_start(ObjA6C8 *s0, float *s7, void *a2, s32 s2, s32 t0, s32 t1, s32 t2, s32 t3, float f12)
 {
     union {
         void *m[10];
@@ -54,7 +54,7 @@ void ovl_09431_01b1a6c8(ObjA6C8 *s0, float *s7, void *a2, s32 s2, s32 t0, s32 t1
     void **p1;
 
     u0.m[0] = s0;
-    u0.m[1] = g_sym_1a340;
+    u0.m[1] = total_annihilation_bolt_task;
     u0.m[2] = s0;
     EgoTask_init(u0.m);
 

@@ -47,7 +47,7 @@ extern float D_01B00A30[16];
 extern float D_01B00A70[16];
 
 extern void EgoLzrMv_visit(Visit_09431_01b200d8 *);
-extern void func_01B1F7D8(EgoLzr *, int);
+extern void trail_draw_three_vertex_ribbon(EgoLzr *, int);
 extern void EgoRing_get_spans(SampleRequest_09431_01b200d8 *);
 
 static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
@@ -89,7 +89,7 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
         visit.node = (EgoLzr *)node->source;
         visit.mark = ctx->mark;
         EgoLzrMv_visit(&visit);
-        func_01B1F7D8(node, 0);
+        trail_draw_three_vertex_ribbon(node, 0);
         req.node = node->source;
         EgoRing_get_spans(&req);
 

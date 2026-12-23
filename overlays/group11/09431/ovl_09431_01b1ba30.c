@@ -85,7 +85,7 @@ typedef union {
 extern float sceVu0InnerProduct(void *a, void *b);
 extern void sceVu0InterVector(void *dst, void *a, void *b, float t);
 
-extern void func_01B1B880(void *trail, void *source);
+extern void total_annihilation_orb_trail_start(void *trail, void *source);
 extern void func_01B20B60(void *);
 extern void func_01B209E8(void *);
 extern void func_01B26DB8(void *);
@@ -282,7 +282,7 @@ static inline void ba30_spawn_ring(int src, float scale)
     EgoShake_start(link);
 }
 
-void func_01B1BA30(MsgBA30 *a0)
+void total_annihilation_missile_task(MsgBA30 *a0)
 {
     ObjBA30 *s4 = a0->obj;
     float vec[4];
@@ -330,7 +330,7 @@ loop:
         s4->fD0[2] += vec[2];
         s4->f24 = vec_length(s4->fD0);
         s4->f28 = 1.0f;
-        func_01B1B880(s4->f550, s4->f170);
+        total_annihilation_orb_trail_start(s4->f550, s4->f170);
         s4->state++;
         break;
     case 0x21:

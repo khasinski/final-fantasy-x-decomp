@@ -9,7 +9,7 @@ typedef struct {
     float *out;
 } ArgF1C0;
 
-void func_01B1F1C0(ArgF1C0 *a0)
+void EgoLzrMv_get_ground_point(ArgF1C0 *a0)
 {
     float m[16];
     float v[4];

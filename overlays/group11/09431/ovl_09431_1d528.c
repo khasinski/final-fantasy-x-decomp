@@ -3,15 +3,15 @@
 #include "ovl_resident.h"
 extern u8 D_01B00AF0[], D_01B00B08[], D_01B00B28[], D_01B008E0[], D_01B008B0[];
 extern void *D_01B00640;
-extern void func_01B1D1F0(void *);
+extern void total_annihilation_laser_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
-extern void func_01B1F268(void *);
+extern void EgoLzrMv_init(void *);
 extern void func_01B20038(void *);
-extern void func_01B1EF88(void *);
+extern void EgoLinePos_init(void *);
 extern void func_01B261F0(void *);
 extern void func_01B28CC0(void *);
-extern void func_01B1CFC0(void *, void *, void *);
+extern void total_annihilation_arc_start(void *, void *, void *);
 
 typedef union {
     void *arg[10];
@@ -25,7 +25,7 @@ typedef union {
     } ring;
 } InitArgs;
 
-void ovl_09431_1d528(u8 *obj, void *source, void *target)
+void total_annihilation_laser_start(u8 *obj, void *source, void *target)
 {
     InitArgs msg;
     u8 *ring = obj + 0x6C0;
@@ -35,7 +35,7 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
     int sign = 1;
 
     msg.arg[0] = obj;
-    msg.arg[1] = func_01B1D1F0;
+    msg.arg[1] = total_annihilation_laser_task;
     msg.arg[2] = obj;
     EgoTask_init(msg.arg);
     msg.arg[0] = D_01B00AF0;
@@ -58,7 +58,7 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
         msg.ring.node = node;
         args = (void *)&msg.ring.node;
         ((void **)args)[1] = parent;
-        func_01B1F268(args);
+        EgoLzrMv_init(args);
     }
 
     bits = MsRnd();
@@ -80,7 +80,7 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
     msg.arg[0] = anchor;
     msg.arg[1] = D_01B00B08;
     msg.arg[2] = ring;
-    func_01B1EF88(msg.arg);
+    EgoLinePos_init(msg.arg);
     msg.arg[0] = scale;
     msg.arg[1] = D_01B00B08;
     func_01B261F0(msg.arg);
@@ -95,6 +95,6 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
     msg.arg[5] = scale;
     msg.arg[3] = anchor;
     func_01B28CC0(msg.arg);
-    func_01B1CFC0(obj + 0xBE0, anchor, target);
+    total_annihilation_arc_start(obj + 0xBE0, anchor, target);
     *(int *)(obj + 0x18) = 0;
 }

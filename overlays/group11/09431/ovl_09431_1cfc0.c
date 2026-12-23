@@ -3,7 +3,7 @@
 #include "externs.h"
 
 extern u8 D_01B00AF0[], D_01B00B08[], D_01B008E0[], D_01B00B28[], D_01B2E0A8[], D_01B006C0[];
-extern void func_01B1CD50(void *);
+extern void total_annihilation_arc_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B271D8(void *);
@@ -13,7 +13,7 @@ extern void func_01B28CC0(void *);
 extern void func_01B2BC98(void *);
 extern void EgoThCst_init(void *);
 
-void ovl_09431_1cfc0(u8 *obj, void *source, void *target)
+void total_annihilation_arc_start(u8 *obj, void *source, void *target)
 {
     void *msg[10];
     u8 *position = obj + 0x3330;
@@ -24,7 +24,7 @@ void ovl_09431_1cfc0(u8 *obj, void *source, void *target)
     u8 *scale = obj + 0x30D0;
 
     msg[0] = obj;
-    msg[1] = func_01B1CD50;
+    msg[1] = total_annihilation_arc_task;
     msg[2] = obj;
     EgoTask_init(msg);
     msg[0] = D_01B00AF0;
