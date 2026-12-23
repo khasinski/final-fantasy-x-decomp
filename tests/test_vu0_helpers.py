@@ -320,7 +320,9 @@ CASES.update({
                         "MMI_EXPAND_U8X4_SQ(a0, 64, v);"),
     "OP_FILL4": ("ppppp", "u_long128 q; MMI_LQV(q, 0, a4); OP_FILL4_STORE(q, a0, a1, a2, a3); OP_FILL4_NEXT(a2, a3); "
                  "OP_FILL4_STORE(q, a0, a1, a2, a3);"),
-    "OP_CLAMP_RGBA": ("Ip", "u32 k; OP_CLAMP_RGBA(a0, a1, 0, k);"),
+    "OPU_CLAMP_RGBA": ("Ip", "u32 k; OPU_CLAMP_RGBA(a0, a1, 0, k);"),
+    "OPF_LOAD_FTOI0": ("Ip", "OPF_LOAD_FTOI0(a0, *(float *)a1);"),
+    "OPF_SQRT": ("Ff", "OPF_SQRT(a0, a1);"),
     "op_rgba_to_shade": ("pb", "int v; LOAD_WORD(v, 4, a1); op_rgba_to_shade(a0, v);"),
     "op_light_blend": ("ppf", "op_light_blend_direction(a0, a1, a2, 0x3C23D70A); op_light_blend_color(a0, a1, 0x41200000);"),
     "OPUS_MOTION": ("p", "OPUS_MOTION_LOAD_POSITION(a0); OPUS_MOTION_SET_SCALE(0x3F400000); OPUS_MOTION_LOAD_VELOCITY(a0); "
@@ -902,6 +904,8 @@ class Machine:
                 reg(a)[:] = v
 
         def addr(a):
+            if re.fullmatch(r"%\d+", a):        # an "m" operand: asm() passes its address
+                return s32(ops[int(a[1:])][0])
             off, base = re.fullmatch(r"(.*)\((.*)\)", a).groups()
             off = ops[int(off[1:])][0] if off[:1] == "%" else eval(off or "0")
             return s32(reg(base)[0]) + s32(off & U32)
@@ -1364,6 +1368,10 @@ class Program:
                         env[e] = env.get(e) or [None] * 4
                     ops.append(env[e])
                     outs.append(e)
+                    continue
+                memory = re.fullmatch(r"\*\s*\(float \*\)\s*(\w+)", e) if m[1] == "m" else None
+                if memory:
+                    ops.append(list(env[memory[1]]))
                     continue
                 v = self.value(e, env)
                 if m[1].isdigit():      # same register as an output
