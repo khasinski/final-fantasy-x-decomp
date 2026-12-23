@@ -371,15 +371,12 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     s0 = pool->packetCursor;
     {
-        /* DEBT(ORDER): loop set-up in the original's order */
-        u64 k;
         u64 k2;
         float sc;
         float step;
         r4 = (sptr)o->scratch.matrix[1];
         targets[2].scratch = (u8 *)r4;
-        k = 0x4003400000008040ULL;
-        *(u64 *)(s0 + 0x10) = k;
+        *(u64 *)(s0 + 0x10) = 0x4003400000008040ULL;
         k2 = 0x441EULL;
         sc = 0.0625f;
         t390 = (u8 *)t3->pos;
@@ -440,32 +437,22 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
     {
-        /* DEBT(ORDER): argument preparation order of the original */
-        u8 *a1 = targets[2].scratch;
-        ScriptSub *g;
-        float f0v;
-        float f12v;
-        float f13v;
-        float f14v;
-        float f15v;
-        float f16v;
-        float f17v;
-        float f18v;
+        u8 *scratch = targets[2].scratch;
+        ScriptSub *endpoint;
+        float radius;
+        float x0, z0, x1, z1;
+
         pool->packetCursor = s0;
-        f0v = t3->params[0].w;
-        g = targets[0].endpoint;
-        f14v = 0.0625f;
-        f16v = g->pos[2];
-        g = targets[1].endpoint;
-        f14v = f0v * f14v;
-        f13v = t3->pos[2];
-        f18v = g->pos[2];
-        g = targets[0].endpoint;
-        f12v = t3->pos[0];
-        f15v = g->pos[0];
-        g = targets[1].endpoint;
-        f17v = g->pos[0];
-        n = op_point_get_line_circle(p100, a1, f12v, f13v, f14v, f15v, f16v, f17v, f18v);
+        radius = t3->params[0].w * 0.0625f;
+        endpoint = targets[0].endpoint;
+        z0 = endpoint->pos[2];
+        endpoint = targets[1].endpoint;
+        z1 = endpoint->pos[2];
+        endpoint = targets[0].endpoint;
+        x0 = endpoint->pos[0];
+        endpoint = targets[1].endpoint;
+        x1 = endpoint->pos[0];
+        n = op_point_get_line_circle(p100, scratch, t3->pos[0], t3->pos[2], radius, x0, z0, x1, z1);
     }
     pt = p100;
     s0 = pool->packetCursor;
@@ -473,10 +460,8 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     *(u64 *)(s0 + 0x18) = 0x441EULL;
     s0 += 0x20;
     if (n > 0) {
-        /* DEBT(ORDER): second loop in the original's order */
-        u64 k42;
+        u64 alphaReg = 0x42ULL;
         s32 m10;
-        k42 = 0x42ULL;
         col = -0x80;
         m10 = -0x10;
         i = n;
@@ -491,7 +476,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
                 void *x1 = o;
                 u8 *x0;
                 u8 *x2;
-                marker->alphaReg.q = k42;
+                marker->alphaReg.q = alphaReg;
                 x0 = marker->low.bytes;
                 marker->color.signedByte[0] = col;
                 x2 = pt;
@@ -601,13 +586,8 @@ void opp_md(ScriptThread *o, OpusPool *b)
     req->workBuffer = work;
     params = sub->data.draw.params.word;
     __asm__("" : "+r"(a1), "+r"(params) :  : "memory"); /* DEBT(ORDER): Load the work buffer before clearing the specular color. */
-    {
-        /* DEBT(ORDER): fetch the cursor before publishing the draw parameters. */
-        OpusPool *source = b;
-        OpMdDrawReq *draw = req;
-        packet = source->packetCursor;
-        draw->x40 = params;
-    }
+    packet = b->packetCursor;
+    req->x40 = params;
     req->matrix = pC0;
     req->viewMatrix = p80;
     req->secondMatrix = 0;

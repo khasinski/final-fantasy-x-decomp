@@ -2033,22 +2033,10 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
         s32 cur;
         register s32 off __asm__("$18"); /* DEBT(REG): retain the row offset across the angle call. */
         q = (Vec4 *)((u8 *)out + vertexOffset);
-        {
-            /* DEBT(ORDER): argument loading in the order of the original */
-            void *z = 0;
-            float a15;
-            a15 = q[1].z;
-            i = 0;
-            {
-                float a12 = q->x;
-                float a13;
-                a13 = q->z;
-                deg = op_deg_get(z, a12, a13, q[1].x, a15);
-            }
-        }
+        deg = op_deg_get(0, q->x, q->z, q[1].x, q[1].z);
         prev = (s32)deg;
         prev = (prev - 0x400) & 0xFFF;
-        for (; i < ENC_RING_POINTS; i++) {
+        for (i = 0; i < ENC_RING_POINTS; i++) {
             s32 sum;
             /* DEBT(FAKE): one extra (code-free) statement keeps this loop above the loop pass's size threshold, so
              * the constant 0x18 stays inside the loop as in the original */

@@ -531,7 +531,7 @@ void op_fog_param_init(void)
     V6Env *e = &g_OpFogParam;
     int unused[4]; /* DEBT(PADDING): the original reserves a 16-byte frame */
 
-    e->v20[1] = 0.0f; /* DEBT(ORDER): first store moved to reproduce the schedule */
+    e->v20[1] = 0.0f;
     e->v20[0] = 8.0f;
     e->v20[2] = -32.0f;
     e->v20[3] = 128.0f;
