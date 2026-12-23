@@ -8,7 +8,7 @@ void EgoTask_init(void *a0);
 void EgoListItm_unlink(void *a0);
 void EgoTaskTag_push_back(void *a0);
 
-void func_01B04F20(Ovl09558Task *task)
+void passado_emitter_task(Ovl09558Task *task)
 {
     /* DEBT(PADDING): Preserve the stack slot before the task teardown message. */
     u32 pad[4];
@@ -24,7 +24,7 @@ void func_01B04F20(Ovl09558Task *task)
             break;
         }
         if (s->batch[0].state == 0x4E20) {
-            func_01B04D48(&s->batch[0], s->source, s->target, s->context, s->rotation);
+            passado_volley_start(&s->batch[0], s->source, s->target, s->context, s->rotation);
             s->timer = 0xA;
             s->count++;
         }
@@ -47,13 +47,13 @@ void func_01B04F20(Ovl09558Task *task)
     s->timer--;
 }
 
-void func_01B05018(Emitter *s, EgoStdMat *a1, EgoStdMat *a2, void *a3, EgoVec *a4)
+void passado_emitter_start(Emitter *s, EgoStdMat *a1, EgoStdMat *a2, void *a3, EgoVec *a4)
 {
     void *args[3];
     int i;
 
     args[0] = s;
-    args[1] = (void *)func_01B04F20;
+    args[1] = (void *)passado_emitter_task;
     args[2] = s;
     EgoTask_init(args);
 

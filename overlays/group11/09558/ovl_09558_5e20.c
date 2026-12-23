@@ -1,6 +1,6 @@
 #include "model_node.h"
 
-void func_01B05E20(CharacterDraw **arg)
+void EgoChrOvr_enable(CharacterDraw **arg)
 {
     CharacterDraw *n = *arg;
     n->flags |= 1;

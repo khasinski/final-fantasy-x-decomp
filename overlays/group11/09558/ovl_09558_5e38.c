@@ -3,7 +3,7 @@
 
 extern EgoClass D_01B03670; /* EgoChrOvr */
 
-void func_01B05E38(CharacterInit *arg)
+void EgoChrOvr_init(CharacterInit *arg)
 {
     CharacterMessage message;
     CharacterDraw *draw = arg->draw;

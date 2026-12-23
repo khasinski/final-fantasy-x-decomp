@@ -54,8 +54,8 @@ typedef struct {
     SecondaryEffect *work;
 } SecondaryTask;
 
-void func_01B04488(SecondaryTask *);
-void func_01B045A8(SecondaryEffect *, EgoStdMat *, void *, EgoVec *, s32);
+void passado_needle_hit_task(SecondaryTask *);
+void passado_needle_hit_start(SecondaryEffect *, EgoStdMat *, void *, EgoVec *, s32);
 
 typedef struct EffectBatch {
     u8 pad00[0x18];
@@ -121,13 +121,13 @@ enum {
 enum { LINK_START = EFFECT_RESOURCE };
 typedef void *EffectArgs[LINK_START + LINK_COUNT];
 
-void func_01B03D08(AnimationTask *);
-void func_01B03E30(Animation *, CharacterNode *);
-void func_01B04080(CharacterEffect *, CharacterNode *, EgoStdMat *, MdcHdr *, s32);
-void func_01B04230(AttachedTask *);
-void func_01B04320(AttachedEffect *, EgoStdMat *);
-void func_01B04B18(BatchTask *);
-void func_01B04D48(EffectBatch *, EgoStdMat *, EgoStdMat *, void *, EgoVec *);
-void func_01B05018(Emitter *, EgoStdMat *, EgoStdMat *, void *, EgoVec *);
+void passado_mindy_anim_task(AnimationTask *);
+void passado_mindy_anim_start(Animation *, CharacterNode *);
+void passado_chr_glow_start(CharacterEffect *, CharacterNode *, EgoStdMat *, MdcHdr *, s32);
+void passado_muzzle_aura_task(AttachedTask *);
+void passado_muzzle_aura_start(AttachedEffect *, EgoStdMat *);
+void passado_volley_task(BatchTask *);
+void passado_volley_start(EffectBatch *, EgoStdMat *, EgoStdMat *, void *, EgoVec *);
+void passado_emitter_start(Emitter *, EgoStdMat *, EgoStdMat *, void *, EgoVec *);
 
 #endif

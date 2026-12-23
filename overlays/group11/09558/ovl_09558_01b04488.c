@@ -6,7 +6,7 @@ void func_01B0CB30(void *a0);
 void func_01B0CBD8(void *a0);
 void EgoListItm_unlink(void *a0);
 
-void func_01B04488(SecondaryTask *task)
+void passado_needle_hit_task(SecondaryTask *task)
 {
     /* DEBT(PADDING): Reserve the stack quadword before the teardown arguments. */
     u32 pad[4];

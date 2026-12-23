@@ -4160,3 +4160,27 @@ overlays/group11/09476/ovl_09476_1590.c	ovl_09476_1590	wakizashi_slash_start	Sta
 overlays/group11/09476/ovl_09476_16c8.c	ovl_09476_16c8	wakizashi_wave_trail_cb	Allocates pooled P8 object and spawns trailing slash wave burst (slot 4) behind Wakizashi shockwave projectile.
 overlays/group11/09476/ovl_09476_1778.c	ovl_09476_1778	wakizashi_hit_vibrate_cb	One-shot callback playing Wakizashi hit vibration stream 2.
 overlays/group11/09476/ovl_09476_17b0.c	func_01B017B0	wakizashi_waves_launch	Launches ground-skimming Wakizashi wave projectiles and timed hit/damage emitters toward every target.
+overlays/group11/09558/ovl_09558_3d08.c	func_01B03D08	passado_mindy_anim_task	Advances Mindy's Passado motion sequence (184->185->186->187) and unlinks task on completion.
+overlays/group11/09558/ovl_09558_3e30.c	func_01B03E30	passado_mindy_anim_start	Initializes and enqueues passado_mindy_anim_task on EgoTaskTag.
+overlays/group11/09558/ovl_09558_01b03e98.c	func_01B03E98	passado_chr_glow_task	Dims Mindy's EgoChrOvr baseLevel, pulses lightLevel 16 times for needle shots, then restores character.
+overlays/group11/09558/ovl_09558_4080.c	func_01B04080	passado_chr_glow_start	Initializes EgoChrOvr and MDC capture on Mindy and enqueues passado_chr_glow_task.
+overlays/group11/09558/ovl_09558_01b04230.c	func_01B04230	passado_muzzle_aura_task	Fades out and frees Mindy's Passado muzzle P8 particle node once triggered to state 20.
+overlays/group11/09558/ovl_09558_4320.c	func_01B04320	passado_muzzle_aura_start	Attaches Passado muzzle P8 emitter (mode 0) to Mindy's transform and enqueues passado_muzzle_aura_task.
+overlays/group11/09558/ovl_09558_01b04488.c	func_01B04488	passado_needle_hit_task	Waits for needle impact P8 particle completion then cleans up transform/vector nodes and unlinks task.
+overlays/group11/09558/ovl_09558_45a8.c	func_01B045A8	passado_needle_hit_start	Spawns randomized Passado hit burst (mode 2) on target, calls MsSetDamage and TkSetVibrateStream.
+overlays/group11/09558/ovl_09558_01b04870.c	func_01B04870	passado_needle_mesh_task	Fades EgoOmd needle mesh alpha down by 0x10 per frame then detaches and cleans up nodes.
+overlays/group11/09558/ovl_09558_4998.c	func_01B04998	passado_needle_mesh_start	Initializes EgoOmd needle mesh at firing origin and enqueues passado_needle_mesh_task.
+overlays/group11/09558/ovl_09558_4b18.c	func_01B04B18	passado_volley_task	Fires 16 Passado needle meshes and hit bursts every 6 frames cycling through 5 pooled slots.
+overlays/group11/09558/ovl_09558_4d48.c	func_01B04D48	passado_volley_start	Spawns Passado volley P8 emitter (mode 1), resets 5 mesh/hit slots, and enqueues passado_volley_task.
+overlays/group11/09558/ovl_09558_01b04f20.c	func_01B04F20	passado_emitter_task	Triggers passado_volley_start and waits for batch completion before unlinking task.
+overlays/group11/09558/ovl_09558_01b04f20.c	func_01B05018	passado_emitter_start	Initializes Passado volley batch controller and enqueues passado_emitter_task.
+overlays/group11/09558/ovl_09558_50d8.c	func_01B050D8	passado_scene_task	Main Passado Ego scene task setting up Mindy/target transforms, background fade, muzzle aura, volley emitter, and teardown.
+overlays/group11/09558/ovl_09558_5998.c	func_01B05998	EgoOmd_init	Initializes EgoOmd node (class D_01B03650), linking to parent and storing transform, mesh, and neutral color.
+overlays/group11/09558/ovl_09558_5bf8.c	func_01B05BF8	EgoChrOvr_restore_chr	Restores original character visibility via EgoChr message and sets RESTORE_CHARACTER flag on EgoChrOvr.
+overlays/group11/09558/ovl_09558_5bf8.c	func_01B05C40	EgoChrOvr_set_fade_params	Sets four float fade parameters (f84..f90) and flag bit 4 on EgoChrOvr.
+overlays/group11/09558/ovl_09558_5c78.c	func_01B05C78	EgoChrOvr_build_mdc	Sizes and captures character MDC geometry into buffer for EgoChrOvr rendering.
+overlays/group11/09558/ovl_09558_5d38.c	func_01B05D38	EgoChrOvr_set_mode	Configures EgoChrOvr blend mode and optional parameter pair with flag bit 2.
+overlays/group11/09558/ovl_09558_5db0.c	func_01B05DB0	EgoChrOvr_set_color_cfg	Copies packed color/parameter configuration fields into EgoChrOvr.
+overlays/group11/09558/ovl_09558_5de0.c	func_01B05DE0	EgoChrOvr_start_ramp	Starts EgoChrOvr ramp animation with progress=1.0, step=1/count, target hA8, and flag bit 8.
+overlays/group11/09558/ovl_09558_5e20.c	func_01B05E20	EgoChrOvr_enable	Sets flag bit 1 on EgoChrOvr.
+overlays/group11/09558/ovl_09558_5e38.c	func_01B05E38	EgoChrOvr_init	Initializes EgoChrOvr node (class D_01B03670), links to parent, configures defaults, and enables Ch_SetCalcNorm.

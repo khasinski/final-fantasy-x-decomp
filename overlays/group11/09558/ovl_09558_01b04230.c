@@ -5,7 +5,7 @@ void func_01B0EC90(void *a0);
 void EgoNdPart_free(void *a0);
 void EgoListItm_unlink(void *a0);
 
-void func_01B04230(AttachedTask *task)
+void passado_muzzle_aura_task(AttachedTask *task)
 {
     AttachedEffect *s = task->work;
 

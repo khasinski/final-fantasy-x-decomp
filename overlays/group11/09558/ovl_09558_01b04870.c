@@ -8,7 +8,7 @@ void func_01B0CB30(void *a0);
 void func_01B0CBD8(void *a0);
 void EgoListItm_unlink(void *a0);
 
-void func_01B04870(MeshTask *task)
+void passado_needle_mesh_task(MeshTask *task)
 {
     /* DEBT(PADDING): Keep teardown arguments at their original stack offsets. */
     u32 pad[4];

@@ -137,14 +137,14 @@ typedef struct {
     MeshEffect *work;
 } MeshTask;
 
-void func_01B04870(MeshTask *);
-void func_01B04998(MeshEffect *, EgoStdMat *, EgoVec *);
-void func_01B05998(MeshInit *);
+void passado_needle_mesh_task(MeshTask *);
+void passado_needle_mesh_start(MeshEffect *, EgoStdMat *, EgoVec *);
+void EgoOmd_init(MeshInit *);
 void func_01B06FE0(CharacterMessage *);
-void func_01B03E98(CharacterTask *);
-void func_01B05BF8(CharacterDraw **);
-void func_01B05C78(ModelBuild *);
-void func_01B05E38(CharacterInit *);
+void passado_chr_glow_task(CharacterTask *);
+void EgoChrOvr_restore_chr(CharacterDraw **);
+void EgoChrOvr_build_mdc(ModelBuild *);
+void EgoChrOvr_init(CharacterInit *);
 s32 EgoChrOvr_cleanup_norm(CharacterDraw **);
 s32 Ch_TextureSetImageBase(struct Chr *, s32, s32);
 s32 Ch_TextureSetClutBase(struct Chr *, s32, s32);

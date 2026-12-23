@@ -6,7 +6,7 @@ typedef struct {
     int *pair;
 } Arg5D38_09558;
 
-void func_01B05D38(Arg5D38_09558 *a0)
+void EgoChrOvr_set_mode(Arg5D38_09558 *a0)
 {
     CharacterDraw *o = a0->obj;
     int mode = a0->mode;

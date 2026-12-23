@@ -1,6 +1,6 @@
 #include "model_node.h"
 
-void func_01B05BF8(CharacterDraw **arg)
+void EgoChrOvr_restore_chr(CharacterDraw **arg)
 {
     CharacterDraw *n = *arg;
     CharacterMessage message;
@@ -11,7 +11,7 @@ void func_01B05BF8(CharacterDraw **arg)
     n->flags |= RESTORE_CHARACTER;
 }
 
-void func_01B05C40(void *arg)
+void EgoChrOvr_set_fade_params(void *arg)
 {
     struct {
         CharacterDraw *n;

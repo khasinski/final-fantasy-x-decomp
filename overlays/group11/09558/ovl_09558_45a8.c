@@ -7,7 +7,7 @@ extern u8 D_01B007C8;
 
 extern float MsGetChrWidth(u32);
 
-void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32 last) {
+void passado_needle_hit_start(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32 last) {
     EgoFloat4 offset;
     EffectArgs args;
     float f24;
@@ -21,7 +21,7 @@ void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32
 
     {
         void **p = args;
-        *(volatile void **)&p[1] = (void *)func_01B04488;
+        *(volatile void **)&p[1] = (void *)passado_needle_hit_task;
         args[0] = s6;
         args[2] = s6;
         EgoTask_init(p);
