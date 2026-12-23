@@ -15,22 +15,22 @@ extern u_long128 D_01B00F20;
 extern char D_01B047D0[];
 extern u8 D_01B047F0[];
 
-extern void func_01B03598(void *, void *, void *);
+extern void effect_debug_pad_transform_ctrl(void *, void *, void *);
 extern void func_01B04028(void);
-extern void func_01B04158(void *, int);
+extern void effect_debug_print_vec4_array(void *, int);
 extern void op_spline_draw_path3(u8 *spl, void *a, int n, void *mtx, u8 *pkt);
 
-void func_01B042B0(float *a0, Vec4_09142_01b042b0 *pts, int count)
+void effect_debug_spline_editor(float *a0, Vec4_09142_01b042b0 *pts, int count)
 {
     float mtx[16];
     Vec4_09142_01b042b0 *p;
 
     p = &pts[D_01B00F1C];
     D_01B00F20 = *(u_long128 *)p;
-    func_01B03598(&D_01B00F20, 0, 0);
+    effect_debug_pad_transform_ctrl(&D_01B00F20, 0, 0);
     if (D_01B00F10 != 0) {
         if (D_01B00F14 & 0x100) {
-            func_01B04158(pts, count);
+            effect_debug_print_vec4_array(pts, count);
         } else if (D_01B00F16 < 2) {
             if (D_01B00F14 & 2) {
                 D_01B00F1C++;

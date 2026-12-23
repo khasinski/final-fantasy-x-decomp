@@ -451,7 +451,7 @@
       "D_01B00A40": "0x01B00A40",
       "D_01B00A48": "0x01B00A48",
       "D_01B00A80": "0x01B00A80",
-      "func_01B00F80": "0x01B00F80",
+      "effect_chr_get_team_side": "0x01B00F80",
       "func_01B02798": "0x01B02798"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -698,7 +698,7 @@
     "discovered_code_bytes": 492,
     "functions": 1,
     "syms": {
-      "func_01B00F80": "0x01B00F80",
+      "effect_chr_get_team_side": "0x01B00F80",
       "D_01B00A40": "0x01B00A40",
       "D_01B00A48": "0x01B00A48",
       "func_01B00E40": "0x01B00E40",

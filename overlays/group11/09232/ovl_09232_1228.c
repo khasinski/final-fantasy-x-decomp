@@ -19,8 +19,8 @@ void func_01B01228(void *s1) {
     sceVu0UnitMatrix(s1);
     sceVu0UnitMatrix(m1);
     sceVu0UnitMatrix(m0);
-    team[0] = func_01B00F80(D_01B00A40);
-    team[1] = func_01B00F80(D_01B00A48);
+    team[0] = effect_chr_get_team_side(D_01B00A40);
+    team[1] = effect_chr_get_team_side(D_01B00A48);
     if (team[0] == 1 && team[1] == 1) {
         float vB0[4];
         sceVu0CopyVector(vB0, D_01B00A80);

@@ -3,7 +3,7 @@ extern void *g_PppCurrentHeapMgr;
 extern unsigned char D_01B00878[];
 void _pppAllFreePObject(void *);
 
-int func_01B01178(void *p)
+int particle_free_pobject_done(void *p)
 {
     g_PppCurrentHeapMgr = D_01B00878;
     _pppAllFreePObject(p);

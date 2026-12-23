@@ -15,10 +15,10 @@ extern void vu0_ftoi4_xy(s32 *dst, float *src);
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 
 #define SHARED_FN func_01B02738
-#define SHARED_S1 func_01B023F8
+#define SHARED_S1 effect_debug_line_pkt_alloc
 #define SHARED_S2 vu0_ftoi4_xy
 #define SHARED_S3 func_01B02458
-#define SHARED_S4 func_01B02438
+#define SHARED_S4 effect_debug_line_pkt_free
 #include "shared/func_01B03E68_09142.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

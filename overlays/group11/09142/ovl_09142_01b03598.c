@@ -16,7 +16,7 @@ extern int TkGetControlerHist(int, int, int);
 
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 
-void func_01B03598(float *pos, int *rot, float *scale)
+void effect_debug_pad_transform_ctrl(float *pos, int *rot, float *scale)
 {
     float dp[4] __attribute__((aligned(16)));
     int dr[4] __attribute__((aligned(16)));

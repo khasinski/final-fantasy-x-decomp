@@ -2,7 +2,7 @@
 /* Twin functions 0x01B02A28..0x01B02B7C in 09575 (0x01B02A88..0x01B02BDC in 09574). */
 extern char D_01B02E08[];
 
-void func_01B02A28(float (*v)[4], int n)
+void effect_debug_print_vec4_array(float (*v)[4], int n)
 {
     int i;
     for (i = 0; i < n; i++, v++) {
@@ -10,6 +10,6 @@ void func_01B02A28(float (*v)[4], int n)
     }
 }
 
-#define SHARED_FN func_01B02AE8
+#define SHARED_FN spline_init_linear_segment
 #include "shared/func_01B04218_09142.inc.c"
 #undef SHARED_FN

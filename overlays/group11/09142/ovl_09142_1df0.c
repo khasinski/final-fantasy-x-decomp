@@ -17,8 +17,8 @@ extern u8 D_01B00BB0[];
 
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
-extern void func_01B02E90(void *, float);
-extern void func_01B02ED0(void *, void *);
+extern void mtx_make_scale_uniform(void *, float);
+extern void vec4_swap(void *, void *);
 
 s32 func_01B01DF0(Slot80 *a0)
 {
@@ -67,13 +67,13 @@ s32 func_01B01DF0(Slot80 *a0)
         Ch_ElemGetPos(a0_val, a1, 0, (struct Vec4 *)v80);
         Ch_ElemGetMatrix(*chrSlot, D_01B00830, m0);
     }
-    func_01B02E90(m1, 1000.0f);
+    mtx_make_scale_uniform(m1, 1000.0f);
     sceVu0MulMatrix(m0, m0, m1);
     sceVu0ApplyMatrix(v90, m0, v90);
     sceVu0AddVector(v80, v90, v80);
-    func_01B02E90(m1, 0.048000001f);
+    mtx_make_scale_uniform(m1, 0.048000001f);
     sceVu0MulMatrix(m0, m0, m1);
-    func_01B02ED0(m0, &m0[8]);
+    vec4_swap(m0, &m0[8]);
     m0[12] = m0[13] = m0[14] = 0.0f;
     sceVu0TransMatrix(D_01B00BB0, m0, v80);
     if (D_01B00AB4 != 0) {

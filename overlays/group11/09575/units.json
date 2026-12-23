@@ -152,8 +152,8 @@
     "functions": 1,
     "src": "ovl_09575_26a0.c",
     "syms": {
-      "func_01B023F8": "0x01B023F8",
-      "func_01B02438": "0x01B02438",
+      "effect_debug_line_pkt_alloc": "0x01B023F8",
+      "effect_debug_line_pkt_free": "0x01B02438",
       "func_01B02580": "0x01B02580"
     },
     "text_start": "0x01B026A0",
@@ -164,8 +164,8 @@
         "text_start": "0x01B026A0",
         "text_end": "0x01B02720",
         "syms": {
-          "func_01B023F8": "0x01B023F8",
-          "func_01B02438": "0x01B02438",
+          "effect_debug_line_pkt_alloc": "0x01B023F8",
+          "effect_debug_line_pkt_free": "0x01B02438",
           "func_01B02580": "0x01B02580"
         }
       },
@@ -174,8 +174,8 @@
         "text_start": "0x01B02700",
         "text_end": "0x01B02780",
         "syms": {
-          "func_01B023F8": "0x01B02458",
-          "func_01B02438": "0x01B02498",
+          "effect_debug_line_pkt_alloc": "0x01B02458",
+          "effect_debug_line_pkt_free": "0x01B02498",
           "func_01B02580": "0x01B025E0"
         }
       }
@@ -196,8 +196,8 @@
     "src": "ovl_09575_2738.c",
     "syms": {
       "D_01B00B00": "0x01B00B00",
-      "func_01B023F8": "0x01B023F8",
-      "func_01B02438": "0x01B02438",
+      "effect_debug_line_pkt_alloc": "0x01B023F8",
+      "effect_debug_line_pkt_free": "0x01B02438",
       "func_01B02458": "0x01B02458",
       "vu0_ftoi4_xy": "0x01B02720"
     },
@@ -210,8 +210,8 @@
         "text_end": "0x01B02A18",
         "syms": {
           "D_01B00B00": "0x01B00B00",
-          "func_01B023F8": "0x01B023F8",
-          "func_01B02438": "0x01B02438",
+          "effect_debug_line_pkt_alloc": "0x01B023F8",
+          "effect_debug_line_pkt_free": "0x01B02438",
           "func_01B02458": "0x01B02458",
           "vu0_ftoi4_xy": "0x01B02720"
         }
@@ -222,8 +222,8 @@
         "text_end": "0x01B02A78",
         "syms": {
           "D_01B00B00": "0x01B00B60",
-          "func_01B023F8": "0x01B02458",
-          "func_01B02438": "0x01B02498",
+          "effect_debug_line_pkt_alloc": "0x01B02458",
+          "effect_debug_line_pkt_free": "0x01B02498",
           "func_01B02458": "0x01B024B8",
           "vu0_ftoi4_xy": "0x01B02780"
         }

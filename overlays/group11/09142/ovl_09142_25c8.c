@@ -27,7 +27,7 @@ extern float D_01B00B60, D_01B00B64, D_01B00C40;
 extern float D_01B00AC0[4], D_01B00AE0[4], D_01B00B40[4], D_01B00B50[4], D_01B00C00[4], D_01B00C10[4], D_01B00C20[4], D_01B00C30[4];
 extern u8 D_01B00AF0[], D_01B00D58[], D_01B00720[];
 extern float Ch_GetThicknessBtl(void *);
-extern int func_01B02510(int);
+extern int effect_chr_get_team_side(int);
 extern void func_01B01280(void *, void *);
 extern void func_01B013F8(void *, void *);
 extern void func_01B015A0(void *, void *);
@@ -81,8 +81,8 @@ int func_01B025C8(int id)
     sceVu0CopyVector(D_01B00B40, transform[3]);
     D_01B00B60 = Ch_GetThicknessBtl(D_01B00B30);
     D_01B00B64 = Ch_GetFixHeight(D_01B00B30);
-    source_type = func_01B02510(D_01B00AB8);
-    target_type = func_01B02510(D_01B00B34);
+    source_type = effect_chr_get_team_side(D_01B00AB8);
+    target_type = effect_chr_get_team_side(D_01B00B34);
     if (source_type == 1 && target_type == 1) { func_01B01280(D_01B00AC0, D_01B00B30); } else if (source_type == 0 && target_type == 0) { func_01B01280(D_01B00AC0, D_01B00B30); } else { func_01B013F8(D_01B00AC0, D_01B00B30); }
     *((float *)((u8 *)scale + 0)) = 0.0010000001f;
     D_01B00AE0[0] = 1.0f;

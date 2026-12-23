@@ -13,6 +13,6 @@ extern int D_01B00BE4;
 extern unsigned short D_01B00BF0;
 extern unsigned short D_01B00BF4;
 extern unsigned char D_01B00BF6;
-extern int func_01B00F80(int);
+extern int effect_chr_get_team_side(int);
 
 #endif /* OVL_09232_EXTERNS_H */

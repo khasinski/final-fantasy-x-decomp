@@ -1536,3 +1536,25 @@ overlays/group11/09654/ovl_09654_01b05e68.c	func_01B05ED8	zanmato_screen_fade_ou
 overlays/group11/09654/ovl_09654_01b05e68.c	func_01B05F60	zanmato_finisher_flash_start	Starts paired white screen flash fade-in/fade-out and gray screen fade from 0.5f to 1.0f
 overlays/group11/09654/ovl_09654_01b06100.c	func_01B06100	zanmato_get_cam_local_target_pos	Transforms state+0xCB0 by inverse of EffectCamera slot 0 matrix
 overlays/group11/09654/ovl_09654_01b06100.c	func_01B06158	zanmato_update_cam_target_pair	Computes camera-local target position and writes two offset camera waypoints (y-15, y-40) into g_vec_08e0[0..1]
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B02D18	mtx_normalize_3x3	Normalizes rows 0, 1, and 2 of a 4x4 matrix via sceVu0Normalize
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B02D58	chr_get_elem_mtx_normalized	Calls Ch_ElemGetMatrix(a, b, m) followed by mtx_normalize_3x3(m)
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B02DB0	vec3_random_unit	Generates a random unit 3D vector via OVL_VEC3_RANDOM_UNIT_BODY(v)
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B02E90	mtx_make_scale_uniform	Initializes m to identity via sceVu0UnitMatrix and sets diagonal scale entries m[0]=m[5]=m[10]=scale
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B02ED0	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B02F20	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09142/ovl_09142_next500_math.c	func_01B03018	mtx_look_at	shared/func_01B03018_09142.inc.c: builds orthonormal look-at basis from (to - from) direction and up vector
+overlays/group11/09142/ovl_09142_01b03dd0.c	func_01B03DD0	effect_debug_draw_line_2d	Identical body to effect_debug_draw_line_2d: allocates line packets, draws 2D pixel-space line, frees packets
+overlays/group11/09142/ovl_09142_01b04158.c	func_01B04158	effect_debug_print_vec4_array	Identical body to effect_debug_print_vec4_array: prints n rows of 4 floats via func_002EF240
+overlays/group11/09142/ovl_09142_01b04158.c	func_01B04218	spline_init_linear_segment	shared/func_01B04218_09142.inc.c: fills n linearly interpolated vec4 control points from (x0,y0,z0) to (x1,y1,z1) and calls op_spline_xyz_table
+overlays/group11/09142/ovl_09142_01b042b0.c	func_01B042B0	effect_debug_spline_editor	Interactive debug spline control-point editor driving effect_debug_pad_transform_ctrl and drawing spline via op_spline_draw_path3
+overlays/group11/09142/ovl_09142_01b03598.c	func_01B03598	effect_debug_pad_transform_ctrl	Identical body to effect_debug_pad_transform_ctrl: polls controller 1 to edit debug pos/rot/scale
+overlays/group11/09142/ovl_09142_01b02510.c	func_01B02510	effect_chr_get_team_side	Searches MsGetBattleList(9) returning 1 for party, MsGetBattleList(11) returning 0 for enemy, else -1
+overlays/group11/09575/ovl_09575_1178.c	func_01B01178	particle_free_pobject_done	Identical body to particle_free_pobject_done: sets g_PppCurrentHeapMgr, calls _pppAllFreePObject(p), returns 1
+overlays/group11/09575/ovl_09575_dbg_lo.c	func_01B02398	effect_gif_dma_send_scratchpad	Identical body to effect_gif_dma_send_scratchpad: waits for GIF, syncs DMA_GIF_CHANNEL, sends scratchpad chain
+overlays/group11/09575/ovl_09575_dbg_lo.c	func_01B023F8	effect_debug_line_pkt_alloc	Identical body to effect_debug_line_pkt_alloc: allocates double-buffered 0x90-byte scratchpad line packets
+overlays/group11/09575/ovl_09575_dbg_lo.c	func_01B02438	effect_debug_line_pkt_free	Identical body to effect_debug_line_pkt_free: frees both 0x90-byte scratchpad line packets
+overlays/group11/09575/ovl_09575_26a0.c	func_01B026A0	effect_debug_draw_line_2d	Identical body to effect_debug_draw_line_2d: allocates packets, draws 2D pixel-space line, frees packets
+overlays/group11/09575/ovl_09575_2a28.c	func_01B02A28	effect_debug_print_vec4_array	Identical body to effect_debug_print_vec4_array: prints n rows of 4 floats via func_002EF240
+overlays/group11/09575/ovl_09575_2a28.c	func_01B02AE8	spline_init_linear_segment	shared/func_01B04218_09142.inc.c: identical linear spline initializer
+overlays/group11/09575/ovl_09575_0b28.c	func_01B00B18	effect_filter_fade_out_start	Initializes additive screen filter alpha D_01B008B8 = 128 for fade-out
+overlays/group11/09575/ovl_09575_0b28.c	func_01B00B28	effect_filter_fade_out_step	Decrements D_01B008B8 by 128/D_01B00738, clamps to [0,128], calls Sg_FilterAdd(0x60,0x60,0x60,alpha), returns alpha!=0
