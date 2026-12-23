@@ -15,7 +15,7 @@ typedef struct {
     u16 unk04;
 } UnkB4C8Arg;
 
-void func_01B0B4C8(UnkB4C8Arg *arg) {
+void EgoRing_pop_front(UnkB4C8Arg *arg) {
     UnkB4C8Inner *p = arg->unk00;
     s32 cnt = arg->unk04;
 

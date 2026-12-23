@@ -221,7 +221,7 @@ static __inline__ void call_EgoDttTail_init(void *a, void *b, void *c)
 #define VU0_6C38_COPY_XYZ(dst, src) \
     OVL_COPY_XYZ(dst, src)
 
-void func_01B06C38(Arg6C38 *arg)
+void anima_summon_event_scene_task(Arg6C38 *arg)
 {
     Work6C38 *w = arg->work;
     s32 i;

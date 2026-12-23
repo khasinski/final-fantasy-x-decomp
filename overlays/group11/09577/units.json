@@ -234,7 +234,7 @@
     "syms": {
       "D_01B00B00": "0x01B00B00",
       "D_01B00B30": "0x01B00B30",
-      "func_01B06218": "0x01B06218",
+      "dark_anima_summon_camera_task": "0x01B06218",
       "EgoTask_init": "0x01B17540",
       "EgoTaskTag_push_back": "0x01B17948"
     }

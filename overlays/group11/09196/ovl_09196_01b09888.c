@@ -82,7 +82,7 @@ void sceVu0CopyVector(void *, void *);
 
 void ego_targets_init_battle(void);
 void func_01B079D0(void *);
-void func_01B09818(void *);
+void anima_summon_scene_start(void *);
 void func_01B0C9E8(void *);
 void func_01B11270(void *);
 void EgoBonePos_init(void *);
@@ -119,7 +119,7 @@ static __inline__ void call_func_01B14AC8_a(void *a, void *b, void *c, void *d, 
 
 DEF_CALL6(func_01B14AC8)
 
-s32 func_01B09888(void)
+s32 anima_summon_init(void)
 {
     float f38;
 
@@ -234,7 +234,7 @@ s32 func_01B09888(void)
     Ch_DataRead(0x3010);
     MsBattleSpecialCameraPause(1);
     Sg_AccSetClear(1, 0, 0, 0);
-    func_01B09818(D_01B032C0);
+    anima_summon_scene_start(D_01B032C0);
     func_01B079D0(D_01B02C50);
     return 0;
 }

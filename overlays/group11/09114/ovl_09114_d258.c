@@ -228,7 +228,7 @@ extern void func_01B11A98(void *);
 extern void func_01B11C78(void *);
 extern void EgoThTgt_init(void *);
 extern void EgoMoveVec_init(void *);
-extern void func_01B121B0(void *);
+extern void EgoThTgt_clear_active(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B12258(void *);
 extern void ego_color_scalar_fade_start(ColorAndScalarFade *);
@@ -707,7 +707,7 @@ retry:
             EgoFlash_start_fade(&m->color);
             r_f20 = 1.0f;
             m90 = &D_01B042B0;
-            func_01B121B0(&m90);
+            EgoThTgt_clear_active(&m90);
             r_21_p = &D_01B00F70;
             m60.p.p0 = p50c0;
             m->p.p4 = r_21_p;

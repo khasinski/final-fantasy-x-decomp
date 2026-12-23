@@ -111,14 +111,14 @@ extern u8 g_sym_2830[];
 extern FadeObj6780 g_sym_28d0;
 extern BlurCtrl6780 g_sym_2990;
 
-extern void fn_01b06518(void *, void *);
+extern void anima_summon_viewport_start(void *, void *);
 extern void fn_01b081a0(void *);
 extern void fn_01b085e8(void *);
 extern void EgdBlur2_init(void *);
 extern void fn_01b086f8(void *);
 extern void fn_01b08c80(void *);
 extern void ego_color_scalar_fade_start(void *);
-extern void fn_01b08d70(void *);
+extern void dark_anima_summon_battle_effect_init(void *);
 extern void fn_01b09fb0(void *);
 extern void fn_01b0a058(void *);
 extern void fn_01b0d4f8(void *);
@@ -205,7 +205,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg.p[7] = g_sym_2010;
             msg.p[8] = fp->f330;
             msg.p[9] = g_sym_08f0;
-            fn_01b08d70(&msg);
+            dark_anima_summon_battle_effect_init(&msg);
             g_sym_0bc0.f170 = 1.0f;
             MsCameraSetScrDpt(g_sym_0bc0.f174, 900.0f);
 
@@ -331,7 +331,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
                 msg.p[1] = 0;
                 fn_01b09fb0(&msg);
                 MsEffectSetMotion(g_sym_0750, 0xB8);
-                fn_01b06518(fp->f3C0, g_sym_26e0);
+                anima_summon_viewport_start(fp->f3C0, g_sym_26e0);
                 g_sym_0b2c++;
             }
             break;

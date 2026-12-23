@@ -4969,3 +4969,25 @@ overlays/group11/09712/ovl_09712_more500_6608.c	func_01B06608	scene_after_ot3d_d
 overlays/group11/09711/ovl_09711_6640.c	func_01B06640	delta_attack_formation_init	Initializes 3-actor Delta Attack formation slots, pools, camera, and after-OT3D callback.
 overlays/group11/09711/ovl_09711_a6c0.c	func_01B0A6C0	delta_attack_formation_draw	Renders Delta Attack formation ground model, PPP parts, screen fades (cases 1/3/16/21/23), and sprites.
 overlays/group11/09712/ovl_09712_a548.c	func_01B0A548	delta_attack_formation_alt_draw	Renders Delta Attack formation variant with additional fade case 0.
+overlays/group11/09086/ovl_09086_89e8.c	ovl_09086_89e8	EgoThTgt_clear_active	Clears active flag bit 1 at offset 0x6C on EgoThTgt node (identical to 09653_01b0f2f8).
+overlays/group11/09086/ovl_09086_a180.c	func_01B0A180	EgoCamMat_init	Constructor for EgoCamMat node initializing sub-nodes at 0x180, 0x1B0, and 0x1E0.
+overlays/group11/09086/ovl_09086_01b05ec8.c	ovl_09086_01b05ec8	anima_summon_event_camera_task	Event Anima Summon (09086) camera and fade state machine.
+overlays/group11/09086/ovl_09086_01b06a10.c	ovl_09086_01b06a10	anima_summon_event_camera_start	Captures MsCameraGetPosNow vectors and links anima_summon_event_camera_task.
+overlays/group11/09086/ovl_09086_effect_sequence.c	func_01B06C38	anima_summon_event_scene_task	Event Anima Summon (09086) main scene director.
+overlays/group11/09086/ovl_09086_7df8.c	func_01B07DF8	anima_summon_event_scene_start	Initializes and links anima_summon_event_scene_task.
+overlays/group11/09086/ovl_09086_01b07e68.c	ovl_09086_01b07e68	anima_summon_event_init	Event Anima Summon (09086) overlay init.
+overlays/group11/09086/ovl_09086_82e0.c	func_01B082E0	anima_summon_event_cleanup	Event Anima Summon (09086) overlay cleanup detaching actor nodes.
+overlays/group11/09196/ovl_09196_01b064e8.c	func_01B064E8	anima_summon_viewport_task	Updates dual-viewport camera rects and Sg_AccSetAlpha fade for Anima Summon.
+overlays/group11/09196/ovl_09196_01b06638.c	ovl_09196_01b06638	anima_summon_viewport_start	Configures dual screen/draw viewports and links anima_summon_viewport_task.
+overlays/group11/09196/ovl_09196_01b068a0.c	ovl_09196_01b068a0	anima_summon_camera_task	Anima Summon camera/director task (ovl_68a0_scene.inc.c with -12000/-5000).
+overlays/group11/09196/ovl_09196_01b079d0.c	func_01B079D0	anima_summon_camera_start	Initializes and links anima_summon_camera_task.
+overlays/group11/09577/ovl_09577_01b06218.c	ovl_09577_01b06218	dark_anima_summon_camera_task	Dark Anima Summon camera/director task (OVL_68A0_VARIANT_9577 with -15000/-7000).
+overlays/group11/09577/ovl_09577_72d0.c	func_01B072D0	dark_anima_summon_camera_start	Initializes and links dark_anima_summon_camera_task.
+overlays/group11/09196/ovl_09196_01b09818.c	func_01B09818	anima_summon_scene_start	Initializes and links anima_summon_scene_task.
+overlays/group11/09196/ovl_09196_01b09888.c	func_01B09888	anima_summon_init	Anima / Dark Anima Summon overlay init (OEF2, PPP, 0x3010 MGRP/data, tasks).
+overlays/group11/09196/ovl_09196_01b09ec0.c	func_01B09EC0	anima_summon_cleanup	Anima / Dark Anima Summon cleanup disposing 0x300F/0x3010 and ending motion.
+overlays/group11/09196/ovl_09196_01b0b4c8.c	func_01B0B4C8	EgoRing_pop_front	Removes cnt entries from front of EgoRing two-span circular buffer (identical to 09114).
+overlays/group11/09196/ovl_09196_be38.c	func_01B0BE38	anima_summon_battle_effect_init	Calls init_battle_effect(command, 0) for Anima Summon.
+overlays/group11/09577/ovl_09577_b708.c	func_01B0B708	dark_anima_summon_battle_effect_init	Calls init_battle_effect(command, 1) for Dark Anima Summon.
+overlays/group11/09196/ovl_09196_01b12a48.c	func_01B12A48	EgoNode_attach_with_ptrs	Attaches EgoNode to parent and assigns payload pointers p30 and p34.
+overlays/group11/09577/ovl_09577_12320.c	func_01B12320	EgoNode_attach_with_ptrs	Attaches EgoNode to parent and assigns payload pointers p30 and p34.

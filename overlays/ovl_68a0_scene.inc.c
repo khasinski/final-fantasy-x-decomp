@@ -136,7 +136,7 @@ extern u8 g_sym_2840[];
 extern FadeObj68A0 g_sym_28e0;
 extern BlurCtrl68A0 g_sym_29a0;
 
-extern void fn_01b06638(void *, void *);
+extern void anima_summon_viewport_start(void *, void *);
 extern void fn_01b0a1f0(void *);
 extern void fn_01b0a638(void *);
 extern void EgdBlur2_init(void *);
@@ -647,7 +647,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
                 msg.p[1] = 0;
                 fn_01b0d070(&msg);
                 MsEffectSetMotion(g_sym_0750, 0xB8);
-                fn_01b06638(s7->f3C0, g_sym_26f0);
+                anima_summon_viewport_start(s7->f3C0, g_sym_26f0);
                 g_sym_0b2c++;
 #endif
             }

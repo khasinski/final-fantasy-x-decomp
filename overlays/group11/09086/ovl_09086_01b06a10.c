@@ -31,12 +31,12 @@ extern u8 g_sym_0b70[];
 extern u8 g_sym_2580[];
 extern u8 g_sym_2640[];
 
-extern void fn_01b05ec8(void);
+extern void anima_summon_event_camera_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void fn_01b11310(void *);
 extern void fn_01b0f5a0(void *);
-extern void fn_01b0a180(void *);
+extern void EgoCamMat_init(void *);
 extern void EgdBlur_init_zero_flag(void *);
 extern void EgdBlur2_init(void *);
 extern void fn_01b0e8e8(void *);
@@ -52,7 +52,7 @@ DEF_CALL3(EgoTask_init)
 DEF_CALL2(EgoTaskTag_push_back)
 DEF_CALL2(fn_01b11310)
 DEF_CALL2(fn_01b0f5a0)
-DEF_CALL10(fn_01b0a180)
+DEF_CALL10(EgoCamMat_init)
 DEF_CALL2(EgdBlur_init_zero_flag)
 DEF_CALL4(EgdBlur2_init)
 DEF_CALL2(fn_01b0e8e8)
@@ -83,8 +83,8 @@ static __inline__ void call_fn_01b12760_x(Obj6A10 *s0, void *a, void *b, void *c
     fn_01b12760(a0);
 }
 
-void ovl_09086_01b06a10(Obj6A10 *s0) {
-    call_EgoTask_init(s0, fn_01b05ec8, s0);
+void anima_summon_event_camera_start(Obj6A10 *s0) {
+    call_EgoTask_init(s0, anima_summon_event_camera_task, s0);
     call_EgoTaskTag_push_back(g_sym_0b00, s0);
 
     call_fn_01b11310(s0->f2D0, g_sym_0b20);
@@ -99,7 +99,7 @@ void ovl_09086_01b06a10(Obj6A10 *s0) {
     MsCameraGetPosNow(0, s0->f380);
     s0->f38C = 1.0f;
 
-    call_fn_01b0a180(g_sym_0b70, g_sym_0b20, g_sym_08f0, 0, 0, 0, s0->f360, g_sym_1fc0, s0->f330, g_sym_08f0);
+    call_EgoCamMat_init(g_sym_0b70, g_sym_0b20, g_sym_08f0, 0, 0, 0, s0->f360, g_sym_1fc0, s0->f330, g_sym_08f0);
     *(float *)(g_sym_0b70 + 0x170) = 1.0f;
 
     call_EgdBlur_init_zero_flag(s0->f390, g_sym_0b40);

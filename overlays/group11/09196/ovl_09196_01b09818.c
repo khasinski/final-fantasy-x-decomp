@@ -14,7 +14,7 @@ extern u8 anima_summon_scene_task[];
 void EgoTask_init(void *);
 void EgoTaskTag_push_back(void *);
 
-void func_01B09818(Ovl09196Work32C0 *a0)
+void anima_summon_scene_start(Ovl09196Work32C0 *a0)
 {
     void *args[3];
 

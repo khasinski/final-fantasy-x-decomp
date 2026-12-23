@@ -38,7 +38,7 @@ typedef struct {
 extern u8 g_sym_0b18[];
 extern u8 g_sym_0b50[];
 
-extern void fn_01b064e8(void);
+extern void anima_summon_viewport_task(void);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void fn_01b11270(void *);
@@ -84,8 +84,8 @@ static __inline__ void call_fn_01b14ac8_x(Obj6638 *s0, void *a, void *b, void *c
     fn_01b14ac8(a0);
 }
 
-void ovl_09196_01b06638(Obj6638 *s0, void *a1) {
-    call_EgoTask_init(s0, fn_01b064e8, s0);
+void anima_summon_viewport_start(Obj6638 *s0, void *a1) {
+    call_EgoTask_init(s0, anima_summon_viewport_task, s0);
     call_EgoTaskTag_push_back(g_sym_0b18, s0);
 
     s0->f20 = MsCameraGet(1, 1, 7);

@@ -237,7 +237,7 @@
       "func_01B0F0A0": "0x01B0F0A0",
       "EgoChrDraw_detach": "0x01B0F188",
       "EgoAncBld_init_directional": "0x01B0F720",
-      "func_01B111B8": "0x01B111B8",
+      "EgoThTgt_clear_active": "0x01B111B8",
       "EgdBlur2_init": "0x01B111D8",
       "func_01B11260": "0x01B11260",
       "func_01B11830": "0x01B11830",

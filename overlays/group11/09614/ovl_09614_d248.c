@@ -89,7 +89,7 @@ extern void EgoChrDraw_init_simple(EffectInitMessage_09614 *);
 extern void func_01B0F0A0(void *);
 extern void EgoChrDraw_detach(void *);
 extern void EgoAncBld_init_directional(EgoAncBldDirectionalInit *);
-extern void func_01B111B8(void *);
+extern void EgoThTgt_clear_active(void *);
 extern void EgdBlur2_init(void *);
 extern void func_01B11260(void *);
 extern void func_01B11830(void *);
@@ -826,7 +826,7 @@ retry:
                 EgoFlash_start_fade(fade);
             }
             m90 = &D_01B042B0;
-            func_01B111B8(&m90);
+            EgoThTgt_clear_active(&m90);
             {
                 MsgU *command = &m60.h;
                 /* DEBT(REG): Hold the header in a3 across the parent and source stores. */

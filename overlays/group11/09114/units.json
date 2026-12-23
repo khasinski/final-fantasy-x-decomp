@@ -3951,7 +3951,7 @@
       "func_01B11C78": "0x01B11C78",
       "EgoThTgt_init": "0x01B11CE0",
       "EgoMoveVec_init": "0x01B11F30",
-      "func_01B121B0": "0x01B121B0",
+      "EgoThTgt_clear_active": "0x01B121B0",
       "EgdBlur2_init": "0x01B121D0",
       "func_01B12258": "0x01B12258",
       "func_01B12828": "0x01B12828",
