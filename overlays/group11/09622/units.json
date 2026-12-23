@@ -229,17 +229,13 @@
     "text_end": "0x01B0D0C0",
     "discovered_code_bytes": 64,
     "functions": 1,
-    "syms": {
-      "func_01B0D0B8": "0x01B0D0B8"
-    },
+    "syms": {},
     "container_layouts": [
       {
         "cid": 9622,
         "text_start": "0x01B0D080",
         "text_end": "0x01B0D0C0",
-        "syms": {
-          "func_01B0D0B8": "0x01B0D0B8"
-        }
+        "syms": {}
       },
       {
         "cid": 9629,
@@ -394,7 +390,7 @@
     "syms": {
       "D_01B00048": "0x01B00048",
       "D_01B00920": "0x01B00920",
-      "func_01B0D1C0": "0x01B0D1C0",
+      "EgoChrOvr_free": "0x01B0D1C0",
       "EgoNode_detach": "0x01B0D390"
     }
   },

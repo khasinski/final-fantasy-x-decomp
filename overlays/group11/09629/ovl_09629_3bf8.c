@@ -96,7 +96,7 @@ retry:
                 Ch_SetCalcNorm(MsGetChrHandle(*id++), 1);
         }
         work->state = 40;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 40:
         draws_sword_fp_enable_start(work->fpEnable[0], 0);
@@ -157,7 +157,7 @@ retry:
             draws_sword_aura_fp_start(work->aura);
             work->frames = 70;
             work->state = 10;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -190,7 +190,7 @@ retry:
     case 12:
         if (work->frames <= 0) {
             work->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

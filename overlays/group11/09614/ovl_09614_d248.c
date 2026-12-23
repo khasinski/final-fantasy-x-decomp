@@ -80,21 +80,6 @@ static __inline__ void ego_blur_clear_active(BlurNode *blur)
     EgoThTgt_clear_active(&m);
 }
 
-static __inline__ void ego_blur_free(BlurNode *blur)
-{
-    BlurNode *m = blur;
-    EgdBlur2_free(&m);
-}
-
-static __inline__ void ego_flash_start_fade(ColorTransition *flash, float rate, int repetitions)
-{
-    struct { ColorTransition *flash; float rate; int repetitions; } m;
-    m.flash = flash;
-    m.rate = rate;
-    m.repetitions = repetitions;
-    EgoFlash_start_fade(&m);
-}
-
 /* Sprites that leave `origin` along `velocity`. The library replaces storage, capacity and stride by its own. */
 static __inline__ void ego_anc_bld_init_directional(EgoAncBldDirectional *sprites, EgoNode *parent,
                                                     SpriteParticle *storage, u16 capacity, u16 stride,

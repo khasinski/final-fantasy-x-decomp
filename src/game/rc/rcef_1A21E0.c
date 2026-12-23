@@ -961,19 +961,15 @@ void rcefGetChrElemOff(int a, int b, float *out)
 {
     float m0[16];
     float m1[16];
-    Chr *c = rcefGetChrHandle(a); /* DEBT(FAKE): keeps the original callee-saved register order */
+    Chr *c;
     int i;
-    float *p;
-    float k;
-    int ki;
 
+    c = rcefGetChrHandle(a);
     i = rcefGetChrElemNo(a, 0);
     Ch_ElemGetMatrix(c, b, m0);
     Ch_ElemGetMatrix(c, i, m1);
-    p = m0 + 12;
-    RC_VEC3_SUB_SRC_FIRST(out, p, m1 + 12);
-    k = 10.0f;
-    RC_VEC3_SCALE(out, out, k);
+    RC_VEC3_SUB_SRC_FIRST(out, m0 + 12, m1 + 12);
+    RC_VEC3_SCALE(out, out, 10.0f);
 }
 
 void rcefGetChrElemOffOpt(s32 arg0, s32 arg1, float *out) {

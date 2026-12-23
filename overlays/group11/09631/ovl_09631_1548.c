@@ -1,4 +1,4 @@
-#include "vu0.h"
+#include "vector_ops.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "effect_script.h"
@@ -114,7 +114,7 @@ void dark_bahamut_summon_script_task(void *a0)
     s0 = effect_script_run(&D_01B0A100);
     effect_script_run(&D_01B0A160);
     if (s0 == 0) {
-        copy_vec4(s1 + 0x9B0, s1 + 0xA50);
+        copy_vec(s1 + 0x9B0, s1 + 0xA50);
         effect_motion_seq_update(&D_01B0A1C0);
         bahamut_summon_back_color_lerp_step(s1 + 0xE40);
         effect_camera_update_all();
@@ -184,7 +184,7 @@ void bahamut_summon_camera_init(void)
     s0->useTransform = 1;
     sceVu0UnitMatrix(s0);
     sceVu0RotMatrixY(s0, s0, *(float *)(s1 + 0x3148));
-    copy_vec4(s0->transform.m[3], s1 + 0xA50);
+    copy_vec(s0->transform.m[3], s1 + 0xA50);
 }
 
 void dark_bahamut_summon_scene_cleanup(void)

@@ -6,24 +6,14 @@
 
 /* Calls of the Ego runtime that the camera and scene tasks of the summons share, see ego_init.h. */
 
-extern void EgdBlur2_detach(void *);    /* name inferred, the same code as EgoNode_detach, one copy per class */
 extern void EgoCam_start_eye_ramp(void *);
 extern void EgoCam_start_screen_offset(void *);
-extern void EgoCam_free(void *);        /* empty in retail, name from its use only */
 extern void EgoChr_cloth_reset(void *);
 extern void EgoChr_play_motion(void *);
 extern void EgoChr_set_draw_en_effect(void *);
-extern void EgoChr_set_hide(void *);
 extern void EgoChr_set_pos(void *);
 extern void EgoChr_set_rot(void *);
 extern void EgoChr_visit(void *);
-
-static __inline__ void ego_blur_detach(BlurNode *blur)
-{
-    struct { BlurNode *blur; } m;
-    m.blur = blur;
-    EgdBlur2_detach(&m);
-}
 
 /* The camera moves to `position`. */
 static __inline__ void ego_cam_start_eye_ramp(EgoCam *cam, EgoFloat4 *position, float rate)
@@ -43,13 +33,6 @@ static __inline__ void ego_cam_start_screen_offset(EgoCam *cam, EgoFloat4 *offse
     m.rate = rate;
     m.mode = mode;
     EgoCam_start_screen_offset(&m);
-}
-
-static __inline__ void ego_cam_free(EgoCam *cam)
-{
-    struct { EgoCam *cam; } m;
-    m.cam = cam;
-    EgoCam_free(&m);
 }
 
 static __inline__ void ego_chr_cloth_reset(EgoChr *chr)
@@ -73,14 +56,6 @@ static __inline__ void ego_chr_set_draw_en_effect(EgoChr *chr, int off)
     m.chr = chr;
     m.off = off;
     EgoChr_set_draw_en_effect(&m);
-}
-
-static __inline__ void ego_chr_set_hide(EgoChr *chr, int hide)
-{
-    struct { EgoChr *chr; int hide; } m;
-    m.chr = chr;
-    m.hide = hide;
-    EgoChr_set_hide(&m);
 }
 
 static __inline__ void ego_chr_set_pos(EgoChr *chr, EgoFloat4 *position)

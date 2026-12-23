@@ -479,70 +479,53 @@ void TkMn2RefreshList(int);
 void MenuLimit_OpenWindow(int);
 void MenuLimit_OpenModeWindow(int);
 
+static __inline__ void MenuLimit_InitWindow(Task *t, int player, int owner)
+{
+    t->data.learn.player = player;
+    t->selection = 0;
+    t->firstRow = 0;
+    t->targetRow = 0;
+    t->update = MenuLimit_ModeWindowCtrl;
+    t->draw = MenuLimit_WindowDraw;
+    t->canClose = MenuLimit_WindowCanClose;
+    t->layer = 1;
+    t->owner = owner;
+    t->requiredSelections = 1;
+    t->selectionStep = -1;
+    t->onRegister = MenuLimit_WindowInit;
+}
+
 void MenuLimit_OpenWindow(int player)
 {
-    Task *task;
-    int windowId;
-    /* DEBT(REG): retain the active flag in s2 across both setup calls. */
-    register int active __asm__("$18") = 1;
+    Task *task = TkMenuMainAllocWindow();
 
-    task = TkMenuMainAllocWindow();
-
-    {
-        int kind = 2;
-        task->data.learn.player = player;
-        task->selection = 0;
-        task->firstRow = 0;
-        task->targetRow = 0;
-        task->data.learn.active = active;
-        task->update = MenuLimit_ModeWindowCtrl;
-        task->draw = MenuLimit_WindowDraw;
-        task->canClose = MenuLimit_WindowCanClose;
-        task->layer = 1;
-        task->owner = kind;
-        task->requiredSelections = 1;
-        task->selectionStep = -1;
-        task->onRegister = MenuLimit_WindowInit;
-    }
-    windowId = TkMn2GetListMax();
-    task->playSound = active;
-    task->itemCount = (s16)windowId;
+    MenuLimit_InitWindow(task, player, 2);
+    task->data.learn.active = 1;
+    task->itemCount = TkMn2GetListMax();
     task->group = 3;
     task->extent = 7;
+    task->playSound = 1;
     TkMenuMainRegistWindow(task);
     g_TkMenuLimitWindow = task;
     TkMn2SeqStartScene(g_TkMenuLimitSeqScene0);
     TkMn2SeqStartScene(g_TkMenuLimitSeqScene14);
 }
 
-void MenuLimit_OpenModeWindow(int a)
+void MenuLimit_OpenModeWindow(int player)
 {
-    int two;
     Task *t = TkMenuMainAllocWindow();
 
     TkMn2RefreshList(1);
     t->control.step = 0;
-    two = 2; /* DEBT(FAKE): early constant load */
-    t->data.learn.player = a;
-    t->layer = 1;
-    t->selection = 0;
-    t->firstRow = 0;
-    t->targetRow = 0;
+    MenuLimit_InitWindow(t, player, 2);
     t->data.learn.active = 0;
-    t->update = MenuLimit_ModeWindowCtrl;
-    t->draw = MenuLimit_WindowDraw;
-    t->canClose = MenuLimit_WindowCanClose;
-    t->owner = two;
-    t->requiredSelections = 1;
-    t->selectionStep = -1;
-    t->onRegister = MenuLimit_WindowInit;
     t->itemCount = TkMn2GetListMax();
     t->group = 3;
     t->extent = 7;
     t->playSound = 0;
-    t->firstRow = ((u32 *)g_TkMenuLimitScrolls)[a];
-    t->targetRow = ((u32 *)g_TkMenuLimitScrolls)[a];
-    t->selection = ((u32 *)g_TkMenuLimitCursors)[a];
+    t->firstRow = ((u32 *)g_TkMenuLimitScrolls)[player];
+    t->targetRow = ((u32 *)g_TkMenuLimitScrolls)[player];
+    t->selection = ((u32 *)g_TkMenuLimitCursors)[player];
     TkMenuMainRegistWindow(t);
     g_TkMenuLimitModeWindow = t;
 }

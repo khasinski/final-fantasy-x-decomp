@@ -371,19 +371,19 @@ u16 *opu_wait_cond(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Copy, swap or negate float slots. Except in the immediate form, one halfword packs the byte offsets of both slots. */
 u16 *opu_float_move(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *tgt;
     u16 flags = th->flags;
-    register u32 raw __asm__("$6"); /* DEBT(REG): Keep both packed offsets in a2 until dispatch. */
-    register sptr op1 __asm__("$3"); /* DEBT(REG): Extract the signed offset in v1 before reusing it for the destination. */
-    s16 op2;
-    register u32 hi __asm__("$4"); /* DEBT(REG): Use a0 for the upper byte before resolving the target. */
-    float *source;
-    float temp;
-    float v;
-    int mode;
+    s16 packed;
+    s16 immediate;
+    u8 high;
+    u8 low;
+    float *src;
+    float *dst;
+    float value;
 
     if (flags & 0x400) {
         tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
@@ -392,71 +392,48 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
     } else {
         tgt = sub;
     }
-    op1 = pc[1];
-    raw = (u32)op1 << 16;
-    op1 = (s32)raw >> 16;
-    op2 = pc[2];
-    mode = flags & 0xF000;
-    switch (mode) {
-    case 0x0000: {
-        temp = (float)op2;
-        source = OPUS_FLOAT_AT(tgt, op1);
+    packed = pc[1];
+    immediate = pc[2];
+    switch (flags & 0xF000) {
+    case 0x0000:
+        value = (float)immediate;
+        *OPUS_FLOAT_AT(tgt, packed) = value;
         pc += 3;
-        *source = temp;
         break;
-    }
-    case 0x1000: {
-        hi = raw >> 24;
-        source = OPUS_FLOAT_AT(tgt, hi);
+    case 0x1000:
+        high = packed >> 8;
+        low = packed;
+        *OPUS_FLOAT_AT(tgt, low) = *OPUS_FLOAT_AT(tgt, high);
         pc += 2;
-        *OPUS_FLOAT_AT(tgt, op1 & 0xFF) = *source;
         break;
-    }
-    case 0x2000: {
-        float *p1;
-        float tmp0;
-        hi = raw >> 24;
-        source = OPUS_FLOAT_AT(tgt, hi);
-        p1 = OPUS_FLOAT_AT(tgt, op1 & 0xFF);
-        tmp0 = *source;
+    case 0x2000:
+        high = packed >> 8;
+        low = packed;
+        src = OPUS_FLOAT_AT(tgt, high);
+        dst = OPUS_FLOAT_AT(tgt, low);
+        value = *dst;
+        *dst = *src;
+        *src = value;
         pc += 2;
-        temp = *p1;
-        *p1 = tmp0;
-        *source = temp;
         break;
-    }
-    case 0x3000: {
-        hi = raw >> 24;
-        source = OPUS_FLOAT_AT(tgt, hi);
-        op1 &= 0xFF;
-        op1 = (sptr)OPUS_FLOAT_AT(sub, op1);
-        v = *source;
-        __asm__(""); /* DEBT(ORDER): Load the target value before advancing the cursor. */
+    case 0x3000:
+        high = packed >> 8;
+        low = packed;
+        *OPUS_FLOAT_AT(sub, low) = *OPUS_FLOAT_AT(tgt, high);
         pc += 2;
-        goto storeValue; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
+        break;
     case 0x4000:
+        low = packed;
+        high = packed >> 8;
+        dst = OPUS_FLOAT_AT(tgt, high);
+        *dst = *OPUS_FLOAT_AT(sub, low);
+        pc += 2;
+        break;
     case 0x5000:
-        if (mode == 0x4000) {
-            float *src;
-            op1 &= 0xFF;
-            hi = raw >> 24;
-            src = OPUS_FLOAT_AT(sub, op1);
-            pc += 2;
-            __asm__("" :  : "r"(op1)); /* DEBT(ORDER): Mask the local offset before using the target offset. */
-            v = *src;
-            op1 = (sptr)OPUS_FLOAT_AT(tgt, hi);
-        } else {
-            float *src;
-            op1 &= 0xFF;
-            pc += 2;
-            src = OPUS_FLOAT_AT(sub, op1);
-            v = *src;
-            op1 = (sptr)OPUS_FLOAT_AT(tgt, op1);
-            v = -v;
-        }
-    storeValue:
-        *(float *)op1 = v;
+        low = packed;
+        dst = OPUS_FLOAT_AT(tgt, low);
+        *dst = -*OPUS_FLOAT_AT(sub, low);
+        pc += 2;
         break;
     }
     if (flags & 0x200) {
@@ -465,10 +442,13 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* Arithmetic on two float slots, or on a slot and an immediate; the result goes to a slot of the destination. */
 u16 *opu_gw(ScriptThread *th, u16 *pc)
 {
     u16 flags = th->flags;
+    u8 *operands;
     int dst_off;
+    int a_off;
     ScriptSub *src;
     ScriptSub *dst;
     float a;
@@ -488,30 +468,20 @@ u16 *opu_gw(ScriptThread *th, u16 *pc)
         dst = th->sub;
         src = dst;
     }
+    operands = (u8 *)pc;
     if (flags & 0x800) {
-        u8 *bp = (u8 *)pc;
-        u8 o1 = bp[3];
-        u8 o2 = bp[4];
-        float *p0;
-        float *p1;
-        dst_off = bp[2];
-        __asm__("" : : "r"(dst_off));
-        p0 = OPUS_FLOAT_AT(dst, o1);
-        p1 = OPUS_FLOAT_AT(src, o2);
-        __asm__("" : "+r"(p1) : "r"(p0));
-        a = *p0;
-        b = *p1;
+        dst_off = operands[2];
+        a_off = operands[3];
+        a = *OPUS_FLOAT_AT(dst, a_off);
+        b = *OPUS_FLOAT_AT(src, operands[4]);
+        dp = OPUS_FLOAT_AT(dst, dst_off);
     } else {
-        u8 *bp = (u8 *)pc;
-        register sptr imm __asm__("$2") = (s16)pc[1];
-        int o5 = bp[5];
-        b = (float)imm;
-        dst_off = bp[4];
-        imm = (sptr)OPUS_FLOAT_AT(src, o5);
-        __asm__("" : "+r"(imm));
-        a = *(float *)imm;
+        b = (float)(s16)pc[1];
+        dst_off = operands[4];
+        a_off = operands[5];
+        a = *OPUS_FLOAT_AT(src, a_off);
+        dp = OPUS_FLOAT_AT(dst, dst_off);
     }
-    dp = OPUS_FLOAT_AT(dst, dst_off);
     switch (flags & 0xF000) {
     case 0x0000:
         *dp = a + b;
@@ -910,37 +880,27 @@ void opus_draw_off(IdList *o, s16 id)
 
 ScriptSub *opus_no_get(OpusPool *o, ScriptSub *sub, s16 id)
 {
-    register s32 serial __asm__("$3");
     ScriptSub *cur;
     s16 *p;
     int idx;
 
     if (id >= 0) {
     search:
-        p = o->slots.lists[1];
-        while ((idx = *p) >= 0) {
+        for (p = o->slots.lists[1]; (idx = *p) >= 0; p++) {
             cur = &o->slots.subs[idx];
-            p++;
-            serial = cur->serial;
-            if (serial == id && cur->resourceIndex == sub->resourceIndex) {
+            if (cur->serial == id && cur->resourceIndex == sub->resourceIndex) {
                 return cur;
             }
         }
-        p = o->slots.lists[0];
-        while ((idx = *p) >= 0) {
+        for (p = o->slots.lists[0]; (idx = *p) >= 0; p++) {
             cur = &o->slots.subs[idx];
-            p++;
-            serial = cur->serial;
-            if (serial == id && cur->resourceIndex == sub->resourceIndex) {
+            if (cur->serial == id && cur->resourceIndex == sub->resourceIndex) {
                 return cur;
             }
         }
-        p = o->slots.lists[2];
-        while ((idx = *p) >= 0) {
+        for (p = o->slots.lists[2]; (idx = *p) >= 0; p++) {
             cur = &o->slots.subs[idx];
-            p++;
-            serial = cur->serial;
-            if (serial == id && cur->resourceIndex == sub->resourceIndex) {
+            if (cur->serial == id && cur->resourceIndex == sub->resourceIndex) {
                 return cur;
             }
         }
@@ -980,25 +940,26 @@ ScriptSub *opus_get_osu_by_draw(OpusPool *o, ScriptSub *sub, u8 type, int any)
 {
     s16 *p;
     ScriptSub *cur;
-    s16 idx;
+    int idx;
     u8 id;
 
     if (o == 0) {
         o = D_0054D5E8[0];
         any = 1;
         sub = o->slots.subs;
+        p = o->slots.draw_list;
+    } else {
+        p = o->slots.draw_list;
     }
-    goto start; /* DEBT(GOTO): keep the return block before the list scan */
-found:
-    return cur;
-start:
-    p = o->slots.draw_list;
     id = sub->resourceIndex;
     for (; (idx = *p) >= 0; p++) {
         cur = &o->slots.subs[idx];
         if (cur->drawSelector == type) {
-            if (any != 0 || cur->resourceIndex == id) {
-                goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (any != 0) {
+                return cur;
+            }
+            if (cur->resourceIndex == id) {
+                return cur;
             }
         }
     }

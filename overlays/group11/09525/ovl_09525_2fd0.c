@@ -46,7 +46,7 @@ extern u8 D_01B65100[];
 
 extern void *op_spr_alloc(int);
 extern void op_spr_free(int);
-extern void *op_shape_draw(void *, void *, void *);
+extern void *op_shape_draw(void *, void *);
 extern void sceVu0CopyMatrix(void *, void *);
 extern void sceVu0UnitMatrix(void *);
 extern void oef2_cue_tex_and_sound_100(void *);
@@ -63,7 +63,7 @@ void salvage_sin_debris_update_draw(void)
     for (i = 127; i != -1; i--, p++) {
         if (p->h28 != 0) {
             float sc;
-            register u8 *base __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
+            u8 *base;
             u8 *entry;
             sceVu0UnitMatrix(w->mtx30);
             sc = p->f20;
@@ -84,7 +84,7 @@ void salvage_sin_debris_update_draw(void)
             base = w->pB0;
             entry = base + *(s16 *)(base + p->h26 * 8 + 0x10);
             w->p14 = w->pB4;
-            w->pB4 = op_shape_draw(entry, w, base);
+            w->pB4 = op_shape_draw(entry, w);
             if (g_pppUpdatePaused == 0) {
                 p->pos[0] += p->vel[0];
                 p->pos[1] += p->vel[1];

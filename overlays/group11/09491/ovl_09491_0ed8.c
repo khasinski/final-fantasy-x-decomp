@@ -63,14 +63,8 @@ void spiral_cut_uw_approach_start(void)
     v1[2] = effect_target_get_width(0) + 3.0f;
     vec3_add_rotated_offset(v0, &w->pos600, v1);
 
-    {
-        /* DEBT(REG): Use a0 for the first position copy. */
-        MMI_COPY_VEC_A3((&w->pos610), &w->pos5f0);
-    }
-    {
-        /* DEBT(REG): Use v1 for the second position copy. */
-        MMI_COPY_VEC_A3((&w->pos620), &w->pos600);
-    }
+    MMI_COPY_VEC_A3(&w->pos610, &w->pos5f0);
+    MMI_COPY_VEC_A3(&w->pos620, &w->pos600);
     w->f7f8 = 30;
     w->f7f4 = 30;
     w->f7fc = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
@@ -136,20 +130,10 @@ void spiral_cut_uw_return_start(void)
 {
     Work9491_09491 *w = g_work;
 
-    {
-        void *d1 = &w->pos610;
-        MMI_COPY_VEC_A3(d1, &w->pos600);
-    }
-    {
-        void *d2 = &w->pos620;
-        MMI_COPY_VEC_A3(d2, &w->pos5f0);
-    }
-    {
-        int c;
-        c = 30;
-        w->f7f8 = c;
-        w->f7f4 = c;
-    }
+    MMI_COPY_VEC_A3(&w->pos610, &w->pos600);
+    MMI_COPY_VEC_A3(&w->pos620, &w->pos5f0);
+    w->f7f8 = 30;
+    w->f7f4 = 30;
 }
 
 void spiral_cut_afterimage_fade(void)

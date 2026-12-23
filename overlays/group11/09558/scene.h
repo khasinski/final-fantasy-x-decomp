@@ -2,66 +2,46 @@
 #define FFX_09558_SCENE_H
 
 #include "model_node.h"
+#include "ego_objects.h"
+#include "ego_tgts.h"
 
+/* Objects of Passado: the caster glows and shoots needles at the target. */
+
+/* Plays the motions of the caster; the scene writes `state` to start one. */
 typedef struct {
-    u8 pad00[0x18];
-    u32 state;
+    EgoTask task;
+    u32 state;                  /* 0x18; 20000: finished */
     s32 timer;
-    CharacterNode *source;
+    EgoChr *source;
+    u8 pad24[12];
 } Animation;
 
 typedef struct {
-    void *task;
-    Animation *work;
-} AnimationTask;
-
-typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
-    int timer;
+    s32 timer;
     EgoStdMat transform;
     EgoVec origin, scale;
-    u8 effect[0xE8];
-    u32 flags;
-    u8 pad2BC[0x14];
+    EgoNdPart part;
 } AttachedEffect;
 
+/* One hit on the target. */
 typedef struct {
-    void *task;
-    AttachedEffect *work;
-} AttachedTask;
-
-typedef struct {
-    void *task;
-    struct EffectBatch *work;
-} BatchTask;
-
-typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     s32 timer;
     EgoStdMat transform;
     EgoStdMat *target;
     u8 pad174[12];
     EgoVec origin, scale;
-    u8 effect[0xE8];
-    u32 flags;
-    u8 pad2CC[0x14];
+    EgoNdPart part;
 } SecondaryEffect;
 
-typedef struct {
-    void *task;
-    SecondaryEffect *work;
-} SecondaryTask;
-
-void passado_needle_hit_task(SecondaryTask *);
-void passado_needle_hit_start(SecondaryEffect *, EgoStdMat *, void *, EgoVec *, s32);
-
 typedef struct EffectBatch {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     s32 timer;
-    s32 count;
+    s32 count;                  /* needles that are left */
     u8 pad24[0x0C];
     EgoStdMat transform;
     EgoStdMat *source;
@@ -69,65 +49,67 @@ typedef struct EffectBatch {
     u8 pad188[0x08];
     EgoVec origin;
     EgoVec scale;
-    u8 effect[0xE8];
-    u32 flags;
-    u8 pad2DC[0x14];
-    void *context;
-    EgoVec *rotation;
+    EgoNdPart part;
+    EgoChr *targetChr;
+    EgoIVec *rotation;
     u8 pad2F8[0x08];
     MeshEffect meshes[5];
     SecondaryEffect secondary[5];
 } EffectBatch;
 
+enum { EMITTER_VOLLEYS = 1 };
+
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     s32 timer, count;
     EgoStdMat *source, *target;
-    void *context;
-    EgoVec *rotation;
+    EgoChr *targetChr;
+    EgoIVec *rotation;
     u8 pad34[12];
-    EffectBatch batch[1];
+    EffectBatch batch[EMITTER_VOLLEYS];
 } Emitter;
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     s32 frame, timer;
     u8 pad24[12];
-    u8 actor[0x20];
-    u8 context[0x520];
-    CharacterNode character;
-    u8 pad5CC[0x44];
-    EgoVec origin, scale, targetOrigin, targetScale, rotation;
+    EgoTgts targets;
+    EgoChr character;
+    EgoVec origin, scale, targetOrigin, targetScale;
+    EgoIVec rotation;
     EgoStdMat source, target;
     Animation animation;
-    u8 pad9C4[12];
     AttachedEffect attached;
     Emitter emitter;
     CharacterEffect model;
 } EffectScene;
 
-/* CAE0 consumes the six link slots before EC40 reuses the first two
- * for its resource and mode. Keep both messages in one array. */
-enum {
-    LINK_TRANSFORM, LINK_PARENT, LINK_SOURCE, LINK_ORIGIN, LINK_ROTATION, LINK_SCALE,
-    LINK_COUNT
-};
-enum {
-    EFFECT_INSTANCE, EFFECT_PARENT, EFFECT_TRANSFORM, EFFECT_DATA,
-    EFFECT_RESOURCE, EFFECT_MODE
-};
-enum { LINK_START = EFFECT_RESOURCE };
-typedef void *EffectArgs[LINK_START + LINK_COUNT];
+extern struct Oef2Hdr *D_01B007A8;
+extern s32 D_01B007BC;
+extern u8 D_01B007C8;
+extern EgoVec D_01B008E0;
+extern EgoIVec D_01B00940;
+extern EgoStdMat D_01B00970;
+extern EgoTaskTag D_01B00B80;
+extern EgoNode D_01B00B98;
+extern EgoNode D_01B00BB8;
+extern ModelLight D_01B00BE0;
+extern EgoSe D_01B00CA0;
+extern struct HeapMgr D_01B110D0;
+extern EgoPartRes *D_01B110FC;
+extern u8 D_01B11100[];
 
-void passado_mindy_anim_task(AnimationTask *);
-void passado_mindy_anim_start(Animation *, CharacterNode *);
-void passado_chr_glow_start(CharacterEffect *, CharacterNode *, EgoStdMat *, MdcHdr *, s32);
-void passado_muzzle_aura_task(AttachedTask *);
+void passado_needle_hit_task(EgoTaskCall *);
+void passado_needle_hit_start(SecondaryEffect *, EgoStdMat *, EgoChr *, EgoIVec *, s32);
+void passado_mindy_anim_task(EgoTaskCall *);
+void passado_mindy_anim_start(Animation *, EgoChr *);
+void passado_chr_glow_start(CharacterEffect *, EgoChr *, EgoStdMat *, MdcHdr *, s32);
+void passado_muzzle_aura_task(EgoTaskCall *);
 void passado_muzzle_aura_start(AttachedEffect *, EgoStdMat *);
-void passado_volley_task(BatchTask *);
-void passado_volley_start(EffectBatch *, EgoStdMat *, EgoStdMat *, void *, EgoVec *);
-void passado_emitter_start(Emitter *, EgoStdMat *, EgoStdMat *, void *, EgoVec *);
+void passado_volley_task(EgoTaskCall *);
+void passado_volley_start(EffectBatch *, EgoStdMat *, EgoStdMat *, EgoChr *, EgoIVec *);
+void passado_emitter_start(Emitter *, EgoStdMat *, EgoStdMat *, EgoChr *, EgoIVec *);
 
 #endif

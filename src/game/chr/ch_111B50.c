@@ -648,6 +648,19 @@ s32 Ch_MotionGetHalf(void)
 
 typedef struct { u64 a, b; } BoneQ16;
 
+static inline void Ch_ApplyMotionFrame(Chr *chr)
+{
+    Ch_MotionApply(chr);
+    Ch_MotionCalcHokan(chr, chr->hokanFrames);
+    Ch_AnimCopy2(chr);
+    if (chr->hokanFrames >= 2) {
+        chr->hokanFrames--;
+        if (chr->hokanFrames <= 0) {
+            chr->hokanFrames = 1;
+        }
+    }
+}
+
 void Ch_Anim(Chr *chr, s32 apply)
 {
     s32 step;
@@ -655,8 +668,6 @@ void Ch_Anim(Chr *chr, s32 apply)
     ChrSlot *dst;
 
     if (FLAGS_BIT(chr, 6)) {
-        s32 n;
-
         if (chr->motionClip == 0) {
             return;
         }
@@ -667,30 +678,34 @@ void Ch_Anim(Chr *chr, s32 apply)
             if (g_ChrMotionHalf != 0) {
                 step /= 2;
             }
-            goto apply; /* DEBT(GOTO): preserve ee-gcc CFG */
+            Ch_ApplyMotionFrame(chr);
+            chr->motionFrame += step;
+        } else {
+            s32 n;
+
+            step = chr->frameStep;
+            if (g_ChrMotionHalf != 0) {
+                step /= 2;
+            }
+            chr->motionFrame += step;
+            while (chr->motionFrame >= chr->motionClip->frameCount << 8) {
+                chr->motionFrame -= chr->motionClip->frameCount << 8;
+            }
+            while (chr->motionFrame < 0) {
+                chr->motionFrame += chr->motionClip->frameCount << 8;
+            }
+            n = (chr->motionFrame >> 8) + 1;
+            while (n >= chr->motionClip->frameCount) {
+                n -= chr->motionClip->frameCount;
+            }
+            while (n < 0) {
+                n += chr->motionClip->frameCount;
+            }
+            SG_ApplyRawClip(chr, chr->motionClip->samples, chr->motionFrame, n);
         }
-        step = chr->frameStep;
-        if (g_ChrMotionHalf != 0) {
-            step /= 2;
-        }
-        chr->motionFrame += step;
-        while (chr->motionFrame >= chr->motionClip->frameCount << 8) {
-            chr->motionFrame -= chr->motionClip->frameCount << 8;
-        }
-        while (chr->motionFrame < 0) {
-            chr->motionFrame += chr->motionClip->frameCount << 8;
-        }
-        n = (chr->motionFrame >> 8) + 1;
-        while (n >= chr->motionClip->frameCount) {
-            n -= chr->motionClip->frameCount;
-        }
-        while (n < 0) {
-            n += chr->motionClip->frameCount;
-        }
-        SG_ApplyRawClip(chr, chr->motionClip->samples, chr->motionFrame, n);
     } else if (chr->vm.pc != 0) {
         step = (chr->frameStep * chr->motionSpeed) >> 8;
-            step = step * chr->motionFps / 0x1E00;
+        step = step * chr->motionFps / 0x1E00;
         if (FLAGS_BIT(chr, 20)) {
             if (Sg_GetKeepFps() != 0) {
                 step = (u32)(step * D_00307F38) >> 8;
@@ -702,24 +717,12 @@ void Ch_Anim(Chr *chr, s32 apply)
             step /= 2;
         }
         if (apply != 0) {
-apply:
-            Ch_MotionApply(chr);
-            Ch_MotionCalcHokan(chr, chr->hokanFrames);
-            Ch_AnimCopy2(chr);
-            if (chr->hokanFrames >= 2) {
-                chr->hokanFrames--;
-                if (chr->hokanFrames <= 0) {
-                    chr->hokanFrames = 1;
-                }
-            }
+            Ch_ApplyMotionFrame(chr);
         }
         chr->motionFrame += step;
     }
     if (chr->bindTarget != 0) {
         if ((u32)(chr->id - 0x403D) < 5) {
-            /* DEBT(FAKE): the two nested do { } while (0) emit no code; their loop notes only raise the
-             * reference weight of chr (loop depth) so the global allocator ranks chr ahead of step (chr=s0, step=s1). */
-            do { do {
             src = &chr->bindTarget->slots[9];
             dst = &chr->slots[1];
             *(BoneQ16 *)&dst->rotation[0] = *(BoneQ16 *)&src->rotation[0];
@@ -729,7 +732,6 @@ apply:
             dst = &chr->slots[3];
             src = &chr->bindTarget->slots[11];
             *(BoneQ16 *)&dst->rotation[0] = *(BoneQ16 *)&src->rotation[0];
-        } while (0); } while (0);
         }
     }
 }

@@ -26,15 +26,6 @@ extern float D_01B00960[4][4], D_01B009A0[4][4];    /* view, projection */
 extern float eff_sin_t[4096];
 extern void EgoChr_get_bone_mtx(void *);
 
-static __inline__ void ego_chr_get_bone_mtx(EgoChr *chr, int bone, EgoFloat4 *matrix)
-{
-    struct { EgoChr *chr; int bone; EgoFloat4 *matrix; } m;
-    m.chr = chr;
-    m.bone = bone;
-    m.matrix = matrix;
-    EgoChr_get_bone_mtx(&m);
-}
-
 static __inline__ void clear_frame(SpriteFrameCursor *cursor)
 {
     cursor->frame = 0;
@@ -68,7 +59,7 @@ again:
     case 1:
         if (work->timer <= 0) {
             work->state = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:

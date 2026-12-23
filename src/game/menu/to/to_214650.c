@@ -232,7 +232,7 @@ void TOSetBtlActiveChr(int id)
 extern u16 g_TOBtlReservedMp;
 void TOBtlSetCommand(int idx, int a1, int cmd);
 void TOBtlSetTarget(int i, int a, int b);
-void TOBtlSetDefaultCursorPos(void);
+void TOBtlSetDefaultCursorPos(BattleMenuWindow *window);
 void TOBtlFinishCommand(void);
 int TOCheckBtlCommandUse(int owner, int item);
 
@@ -307,13 +307,10 @@ int TOBtlSetNextAction(int id, int cmd_arg)
     if (MsGetSaveConfigCursorSave() == 1
         && ((s8 *)g_TOBtlCursorMemorySetFlags)[g_TOBtlActiveChrIdx] == 1
         && (u16)(g_TOBtlMenuWindowStack[1].commandId + 2) >= 2) {
-        int idx = g_BtlActionDepth;
-        {
-            register BattleMenuWindow *r __asm__("$4") = &g_TOBtlMenuWindowStack[idx]; /* DEBT(REG): test the window owner through a0 before restoring the cursor */
-            __asm__("" :  : "r"(idx), "r"(r)); /* DEBT(ORDER): materialize the index before computing the window address */
-            if (r->owner < 0x12) {
-                TOBtlSetDefaultCursorPos();
-            }
+        BattleMenuWindow *window = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
+
+        if (window->owner < 0x12) {
+            TOBtlSetDefaultCursorPos(window);
         }
     }
     if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 1) {

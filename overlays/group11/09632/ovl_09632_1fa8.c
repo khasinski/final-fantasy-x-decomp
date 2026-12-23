@@ -2,25 +2,18 @@
 #include "common.h"
 #include "vu0.h"
 
-static inline void copy_vec(void *src, void *dst)
-{
-    /* DEBT(ORDER): Keep lq/sq split so ee-gcc computes dst v1 (s0+2640) before src v0 (s0+3088) (merging swaps v0/v1). */
-    MMI_COPY_LQ_A3_SRC(src);
-    MMI_COPY_SQ_A3(dst);
-}
-
 typedef struct {
     u8 pad00[0xC0];
     float fC0;
     float fC4;
-    u8 padC8[0xC];
-    float fD4;
+    u8 padC8[0x8];
+    float vecD0[4];
 } Sub980;
 
 typedef struct {
     u8 pad00[0x980];
     Sub980 sub980;
-    u8 padA58[0x1B8];
+    u8 padA60[0x1B0];
     float vecC10[4];
     ColorTrack subC20;
     u8 padCC0[0x148];
@@ -42,11 +35,11 @@ void yojimbo_summon_portal_open_start(void)
     ColorTrack *c20;
 
     particle_mgr_start(D_01B09558, sub, 8, 0, 0, 0, 0.01f);
-    copy_vec(s->vecC10, (u8 *)s + 0xA50);
+    MMI_COPY_VEC_A3(sub->vecD0, s->vecC10);
 
     sub->fC0 = -1.5707963705062866f;
     sub->fC4 = s->fE08;
-    sub->fD4 -= 30.0f;
+    sub->vecD0[1] -= 30.0f;
 
     c20 = &s->subC20;
     c20->end[3] = 64;

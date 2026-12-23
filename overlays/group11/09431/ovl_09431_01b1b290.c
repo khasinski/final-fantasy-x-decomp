@@ -1,11 +1,13 @@
-/* Draw_09431 a trail along four recorded positions, interpolating sprites at decreasing intervals. */
+/* Draws a trail along four recorded positions, interpolating sprites at decreasing intervals. */
 #include "vu0.h"
 #include "position_trail.h"
+#include "ffx/shape_animation.h"
 #include "p6_visit.h"
 #include "ego_init.h"
 #include "ovl_resident.h"
 
 typedef float Vector[4];
+/* ShapeDrawParams, but the original clears its texture offset as one word. */
 typedef struct {
     u16 pad00, drawFlags;
     u8 color[4];
@@ -16,21 +18,26 @@ typedef struct {
     u8 field18, pad19[3];
     void *secondMatrix;
     u8 pad20[16];
-} Draw_09431;
+} TrailSpriteDraw;
 
 extern u8 D_01B00B04;
 extern Vector D_01B00980[4], D_01B00A30[4], D_01B00A70[4];
 extern void *D_01B00048;
 extern void sceVu0SubVector(void *, void *, void *), sceVu0DivVector(void *, void *, float);
 extern float KeVu0VecLen(void *);
-extern void *op_shape_draw(void *, Draw_09431 *);
+extern void *op_shape_draw(void *, TrailSpriteDraw *);
+
+static __inline__ void copy_vector(float *dst, float *src)
+{
+    VU0_KE_COPY_XYZW(dst, src);
+}
 
 void total_annihilation_orb_trail_task(EgoTaskCall *task)
 {
     struct {
         u8 pad00[0x80];
         Vector basis[4], matrix[4], current, previous, difference, next, color, colorStep;
-        Draw_09431 draw;
+        TrailSpriteDraw draw;
         EgoIter visit;
     } work;
     PositionTrail *trail = task->context;
@@ -84,7 +91,7 @@ void total_annihilation_orb_trail_task(EgoTaskCall *task)
             work.draw.textureOffset = 0;
             work.draw.field0e = work.draw.orderIndex = 0;
             work.draw.secondMatrix = 0;
-            image = trail->animation + *(s16 *)(trail->animation + 0x10);
+            image = trail->animation + ((ShapeAnimation *)trail->animation)->frames[0].offset;
             sceVu0CopyMatrix(work.basis, D_01B00980);
             work.basis[0][0] *= 0.2f;
             work.basis[1][1] *= 0.2f;
@@ -132,9 +139,8 @@ void total_annihilation_orb_trail_task(EgoTaskCall *task)
                     }
                     if (index == stop)
                         return;
-                    VU0_KE_COPY_XYZW(work.previous, work.next);
-                    /* DEBT(TYPE): retail forms this address as an integer sum with the scaled index first. */
-                    VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(Vector) + (uptr)history));
+                    copy_vector(work.previous, work.next);
+                    copy_vector(work.next, history[index]);
                     VU0_KE_SUB_XYZW(work.difference, work.next, work.previous);
                     remaining -= length;
                     length = VU0_KE_LENGTH_XYZ(work.difference);

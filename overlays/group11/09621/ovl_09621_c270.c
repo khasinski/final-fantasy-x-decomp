@@ -1,104 +1,37 @@
-#include "ego.h"
-#include "vu0.h"
+#include "ego_cam_state.h"
+#include "p6_attach.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
+
+/* Arguments of EgoCam_init_no_pause, see ego_camera.h. */
+typedef struct {
+    EgoCam *cam;
+    EgoNode *parent;
+    float depth;
+} EgoCamInit;
 
 extern EgoClass D_01B05170; /* EgoCam */
-extern int MsEffectCameraGet(s32, s32, s32);
-extern int MsCameraResetMove(s32, s32);
+extern int MsEffectCameraGet(int, int, int);
+extern int MsCameraResetMove(int, int);
 
-typedef struct EgoCam {
-    EgoClass *klass;
-    struct EgoCam *prev;
-    struct EgoCam *next;
-    struct EgoCam *first_child;
-    struct EgoCam *last_child;
-    struct EgoCam *parent;
-    u16 child_count;
-    u8 flags1A;
-    u8 flags1B;
-    u8 pad1C[4];
-    u8 vec20[0x48];
-    float f68;
-    float f6C;
-    u8 pad70[0x0C];
-    u32 u7C;
-    u8 pad80[0x0C];
-    u32 u8C;
-    u8 pad90[0x0C];
-    u16 u9C;
-    u8 pad9E[0x2E];
-    float fCC;
-    u8 padD0[0x1C];
-    u32 uEC;
-    u8 padF0[0x38];
-    u32 u128;
-    u32 u12C;
-    u32 u130;
-    s32 s134;
-    u8 pad138[3];
-    u8 b13B;
-} EgoCam;
+int EgoCam_init_no_pause(EgoCamInit *arg)
+{
+    EgoCam *cam = arg->cam;
 
-typedef struct {
-    EgoCam *obj;
-    EgoCam *parent;
-    float f8;
-} ArgC270;
-
-int EgoCam_init_no_pause(ArgC270 *arg) {
-    EgoCam *s0 = arg->obj;
-    EgoCam *parent = arg->parent;
-    u8 *p;
-    float f;
-
-    s0->klass = &D_01B05170;
-    s0->flags1A = 0xFF;
-    s0->last_child = s0;
-    s0->first_child = s0;
-    s0->parent = parent;
-    s0->flags1B = 0;
-
-    if (parent != 0) {
-        s0->prev = parent;
-        s0->next = parent->last_child;
-        if (parent->last_child == parent) {
-            parent->first_child = s0;
-        } else {
-            parent->last_child->prev = s0;
-        }
-        parent->last_child = s0;
-        parent->child_count++;
-    }
-
-    p = s0->vec20;
-    VU0_SQC2(0, 0x0, p);
-    VU0_SQC2(0, 0x10, p);
-    VU0_SQC2(0, 0x20, p);
-    VU0_SQC2(0, 0x30, p);
-    VU0_SQC2(0, 0x40, p);
-    VU0_SQC2(0, 0x90, p);
-    VU0_SQC2(0, 0xA0, p);
-    VU0_SQC2(0, 0xC0, p);
-
-    s0->u12C = 0;
-    s0->u128 = 0;
-    s0->u130 = 0;
-    s0->u8C = 0;
-    s0->u7C = 0;
-    s0->b13B = 0;
-    s0->u9C = 0;
-
-    s0->s134 = MsEffectCameraGet(1, 0, 7);
-    s0->f6C = MsCameraGetScrDpt();
-
-    {
-        int a1 = 0;
-        s32 a0 = s0->s134;
-        f = arg->f8;
-        s0->uEC = 0;
-        s0->f68 = f;
-        s0->fCC = f;
-        MsCameraResetMove(a0, a1);
-        return MsCameraResetMove(s0->s134, 1);
-    }
+    EgoAttachNode(&cam->node, arg->parent, &D_01B05170);
+    OVL_CAMERA_RESET(&cam->eye);
+    cam->targetSource = 0;
+    cam->eyeSource = 0;
+    cam->flags = 0;
+    cam->baseRoll = 0.0f;
+    cam->roll = 0.0f;
+    cam->offsetMode = 0;
+    cam->depthMode = 0;
+    cam->id = MsEffectCameraGet(1, 0, 7);
+    cam->originalDepth = MsCameraGetScrDpt();
+    cam->depth = arg->depth;
+    cam->rampEnd.w = cam->depth;
+    cam->rampLeft.w = 0.0f;
+    MsCameraResetMove(cam->id, 0);
+    return MsCameraResetMove(cam->id, 1);
 }

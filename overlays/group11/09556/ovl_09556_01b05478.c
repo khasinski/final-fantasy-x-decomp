@@ -40,7 +40,7 @@ retry:
     case 2:
         if ((o->hit.flags & 4) && (o->targetFlying == 0 || (o->groundHit.flags & 4))) {
             o->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

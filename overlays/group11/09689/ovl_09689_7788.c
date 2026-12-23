@@ -55,13 +55,13 @@ loop:
         if (work->timer <= 0) {
             work->alpha = 255;
             work->state = 10;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:
         if (work->alpha <= 0) {
             work->state = 10000;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         i = work->count;
         end = i + 1;
