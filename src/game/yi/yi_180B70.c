@@ -503,52 +503,30 @@ void yiOmd_InitEmpty(YiOmdHdr *o) {
 typedef struct { u8 b00; s8 b01; u16 h02; u32 w04; u32 w08; u32 w0C; u32 w10; u32 w14; u64 q18; } YiOmdSub2;
 typedef struct { u8 rgba[3][4]; u16 idx[3]; u16 pad12; u16 uv[3][2]; } YiOmdTexTri;
 typedef struct { u8 rgba[3][4]; u16 idx[3]; u16 pad12; } YiOmdColTri;
-u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
+u32 yiPacketConvToOMD(u8 *arg0, void *buf, u32 idx)
 {
     YiVifCtx *ctx; u32 *vptr; int has_tex; u8 *vbuf; u8 *node; u32 total_qwc;
-    u8 *p; YiOmdSub2 *sub; u8 *vout; u32 i; int j; u32 rem;
-    YiConvOff *ent;
+    YiOmdHdr *dst; u8 *p; YiOmdSub2 *sub; u8 *vout; u32 i; int j; u32 rem;
 
-    if (idx >= ((YiConvOff *)(arg0 + 0x68000))->cnt) return 0;
-    ent = (YiConvOff *)((arg0 + idx * 0xC0) + 0x68000);
-    if (ent->head == 0) return 0;
+    if (idx >= ((YiRenderWork *)arg0)->w687B8) return 0;
+    if (((YiRenderWork *)arg0)->ent[idx].head == 0) return 0;
 
     ctx = yiMalloc(0x4090);
     yiVifCtx_Clear(ctx);
 
     total_qwc = 0;
-    for (node = ent->head; node != 0; node = *(u8 **)(node + 0x4C))
+    for (node = (u8 *)((YiRenderWork *)arg0)->ent[idx].head; node != 0; node = *(u8 **)(node + 0x4C))
         total_qwc += *(u32 *)(node + 0x48);
 
-    __asm__ volatile("" : "+r"(dst), "+r"(idx) : "r"(ent) : "memory");
-    {
-        register u32 c192 __asm__("$2") = 0xC0;
-        register u32 off __asm__("$5");
-        register u32 c68 __asm__("$4");
-        register u32 c32 __asm__("$6");
-        u8 *ep;
-        total_qwc <<= 4;
-        off = idx * c192;
-        vout = (u8 *)dst + total_qwc;
-        c68 = 0x68000;
-        __asm__("" : "+r"(off) : "r"(vout));
-        c32 = 0x20;
-        ep = (u8 *)(off + (uptr)arg0);
-        {
-            register u32 c1024 __asm__("$5") = 0x400;
-            ep += c68;
-            dst->w00 = c1024;
-            p = (u8 *)dst + 0x20;
-            vbuf = vout;
-            dst->w04 = c32;
-            __asm__("" :  : "r"(c32));
-            node = ((YiConvOff *)ep)->head;
-            dst->w0C = 0; dst->w08 = 0;
-            dst->h14 = 0; dst->h12 = 0; dst->h10 = 0; dst->w1C = 0;
-        }
-    }
-
-    for (; node != 0; node = *(u8 **)(node + 0x4C)) {
+    dst = buf;
+    vout = (u8 *)dst + (total_qwc << 4);
+    vbuf = vout;
+    dst->w00 = 0x400;
+    dst->w04 = 0x20;
+    p = (u8 *)dst + 0x20;
+    dst->w0C = 0; dst->w08 = 0;
+    dst->h14 = 0; dst->h12 = 0; dst->h10 = 0; dst->w1C = 0;
+    for (node = (u8 *)((YiRenderWork *)arg0)->ent[idx].head; node != 0; node = *(u8 **)(node + 0x4C)) {
         u32 n;
         vptr = (u32 *)(*(u8 **)(node + 0x44) + 0x10);
         rem = *(u32 *)(node + 0x48) * 4;
@@ -606,7 +584,6 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
                 }
             }
         }
-        __asm__("" :  : "r"(sub));
     }
     sub = (YiOmdSub2 *)p; p += 0x20;
     sub->b01 = -1; sub->h02 = 0; sub->w08 = 0; sub->w0C = 0; sub->w10 = 0; sub->w14 = 0;
