@@ -1000,7 +1000,7 @@ void opps_mdc_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *p
 }
 
 
-void opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
+int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     register OpusPool *lightPool __asm__("$23") = pool; /* DEBT(REG): retain the pool across light lookups */
     OpMdDrawReq *draw = req;
@@ -1040,6 +1040,7 @@ void opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool
     } while (--i >= 0);
     __asm__ volatile("" : "+r"(scratchAddr), "+r"(fp)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
     opSetLightLevels(draw, source);
+    NO_RESULT;
 }
 
 
