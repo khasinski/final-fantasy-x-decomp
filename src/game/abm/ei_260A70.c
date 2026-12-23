@@ -30,15 +30,17 @@ extern float eff_sin_t[];
 
 
 void AbmapRunPart(Slot80 *arg0) __attribute__((register_precision(s3, 128)));
-/* DEBT(CAST) */
 void AbmapRunPart(Slot80 *arg0) {
     if (arg0->slotIndex != 0) {
-        sceVu0CopyMatrix(g_pppScreenMatrix, lpamng->screenMatrix);
+        /* DEBT(CAST): g_pppScreenMatrix is declared as a byte array. */
+        float (*screen)[4] = (float (*)[4])g_pppScreenMatrix;
+
+        sceVu0CopyMatrix(screen, lpamng->screenMatrix);
         sceVu0CopyMatrix(g_pppCameraMatrix, lpamng->transform.matrix);
-        *(float *)(g_pppScreenMatrix + 0x38) += 29184.0f;
+        screen[3][2] += 29184.0f;
         pppSetMatrix(arg0);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, screen, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = g_AbmapHeapMgr;
         if (_pppRunPart(arg0, 0x30) != 0) {
             arg0->slotIndex = 0U;
