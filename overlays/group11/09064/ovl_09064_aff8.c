@@ -9,7 +9,7 @@ extern u8 D_01B0A9E0[];
 extern void timed_effect_ring_update(void *);
 extern void op_oef2_tex_clut_cue_trans(int);
 
-void func_01B0AFF8(void *arg0, void *arg1) {
+void scan_before_wot_draw_cb(void *arg0, void *arg1) {
     g_pppPacketPtr = D_01B00454;
     func_002DA610(0, 0);
     Sg_SetFocus(0, 0);

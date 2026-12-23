@@ -2,7 +2,7 @@
 
 extern void TOBtlLibraSetState6(void);
 
-int func_01B0AC80(void)
+int scan_close_libra_window(void)
 {
     TOBtlLibraSetState6();
     return 1;

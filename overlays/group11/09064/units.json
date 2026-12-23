@@ -59,7 +59,7 @@
       "D_01B00470": "0x01B00470",
       "D_01B00338": "0x01B00338",
       "D_01B0A7B8": "0x01B0A7B8",
-      "func_01B0C268": "0x01B0C268"
+      "scan_draw_layered_blur": "0x01B0C268"
     }
   },
   {
@@ -108,7 +108,7 @@
     "syms": {
       "g_arr_0630": "0x01B00630",
       "g_fn_c9b8": "0x01B0C9B8",
-      "g_fn_d930": "0x01B0D930"
+      "scan_dma_blend_fb_offset": "0x01B0D930"
     }
   },
   {
@@ -128,7 +128,7 @@
     "syms": {
       "g_arr_0630": "0x01B00630",
       "g_fn_c9b8": "0x01B0C9B8",
-      "g_fn_d930": "0x01B0D930"
+      "scan_dma_blend_fb_offset": "0x01B0D930"
     }
   },
   {
@@ -149,7 +149,7 @@
       "D_01B00350": "0x01B00350",
       "D_01B0034C": "0x01B0034C",
       "D_01B0A630": "0x01B0A630",
-      "func_01B0DDE0": "0x01B0DDE0"
+      "scan_dma_draw_tint_rect": "0x01B0DDE0"
     }
   },
   {
@@ -162,7 +162,7 @@
     "discovered_code_bytes": 120,
     "functions": 1,
     "syms": {
-      "func_01B0ACA0": "0x01B0ACA0"
+      "scan_set_party_visible": "0x01B0ACA0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -232,7 +232,7 @@
       "D_006A3970": "0x006A3970",
       "D_006A3A70": "0x006A3A70",
       "D_006A3BCC": "0x006A3BCC",
-      "func_01B0ACA0": "0x01B0ACA0",
+      "scan_set_party_visible": "0x01B0ACA0",
       "timed_effect_ring_end_quiet": "0x01B0CBB8"
     }
   },
@@ -387,13 +387,13 @@
       "D_01B00468": "0x01B00468",
       "D_01B00470": "0x01B00470",
       "D_01B00338": "0x01B00338",
-      "D_01B0AFF8": "0x01B0AFF8",
+      "scan_before_wot_draw_cb": "0x01B0AFF8",
       "D_01B0A780": "0x01B0A780",
       "D_01B0A790": "0x01B0A790",
       "D_01B0A7A0": "0x01B0A7A0",
       "D_01B0A7A4": "0x01B0A7A4",
       "D_01B0E8E0": "0x01B0E8E0",
-      "func_01B0ACA0": "0x01B0ACA0",
+      "scan_set_party_visible": "0x01B0ACA0",
       "sqrt": "0x002E9290"
     }
   },
@@ -416,8 +416,8 @@
       "D_01B05630": "0x01B05630",
       "D_01B00410": "0x01B00410",
       "D_01B00630": "0x01B00630",
-      "func_01B0E250": "0x01B0E250",
-      "func_01B0E490": "0x01B0E490",
+      "scan_dma_capture_fb_half": "0x01B0E250",
+      "scan_dma_blend_half_to_fb": "0x01B0E490",
       "func_00103788": "0x00103788",
       "func_002B2730": "0x002B2730"
     }

@@ -37,7 +37,7 @@ typedef struct PktD930 {
 
 extern u128 g_GsEnvInitPacket[];
 
-void ovl_09064_01b0d930(PktD930 *pkt, float alpha, float u0, float v0, float u1, float v1, float x0, float y0, float x1, float y1)
+void scan_dma_blend_fb_offset(PktD930 *pkt, float alpha, float u0, float v0, float u1, float v1, float x0, float y0, float x1, float y1)
 {
     s32 idx;
     u8 *db = (u8 *)Sg_GetDBuffDC(&idx);

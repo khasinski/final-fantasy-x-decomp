@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-void func_01B0ACA0(int s2)
+void scan_set_party_visible(int s2)
 {
     int cnt;
     int i;

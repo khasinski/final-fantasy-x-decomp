@@ -37,7 +37,7 @@ typedef struct PktDDE0 {
 
 extern u128 g_GsEnvInitPacket[];
 
-void ovl_09064_01b0dde0(PktDDE0 *pkt, u32 r, u32 g, u32 b, u32 a, float x0, float y0, float x1, float y1)
+void scan_dma_draw_tint_rect(PktDDE0 *pkt, u32 r, u32 g, u32 b, u32 a, float x0, float y0, float x1, float y1)
 {
     s32 idx;
     u8 *db = (u8 *)Sg_GetDBuffDC(&idx);

@@ -4421,3 +4421,29 @@ overlays/group11/09123/ovl_09123_1408.c	ovl_09123_1408	elemental_spell_ego_scene
 overlays/group11/09125/ovl_09125_1318.c	ovl_09125_1318	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
 overlays/group11/09130/ovl_09130_1890.c	ovl_09130_1890	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
 overlays/group11/09133/ovl_09133_1650.c	ovl_09133_1650	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
+overlays/group11/09064/ovl_09064_01b0ac08.c	func_01B0AC08	scan_open_libra_window	Initializes and opens the battle Libra/Scan info window for the primary target.
+overlays/group11/09064/ovl_09064_01b0ac38.c	func_01B0AC38	scan_poll_libra_window_close	Polls TOBtlLibraGetState and sets the Scan closing flag once state reaches 5.
+overlays/group11/09064/ovl_09064_01b0ac80.c	func_01B0AC80	scan_close_libra_window	Triggers Libra window dismissal via TOBtlLibraSetState6.
+overlays/group11/09064/ovl_09064_01b0aca0.c	func_01B0ACA0	scan_set_party_visible	Sets visibility on all actors in battle list 0x10 during Scan overlay isolation.
+overlays/group11/09064/ovl_09064_ad18.c	func_01B0AD18	scan_blur_layer_step	Advances the Scan layered-blur stop index every 5 frames, clamping to 0..7.
+overlays/group11/09064/ovl_09064_01b0ad88.c	func_01B0AD88	scan_darken_fade_step	Ramps the Scan screen darkening opacity up or down and draws a black alpha quad.
+overlays/group11/09064/ovl_09064_01b0aea0.c	func_01B0AEA0	scan_blur_fade_step	Ramps Scan blur strength, renders layered blur, and restores target draw situations on exit.
+overlays/group11/09064/ovl_09064_aff8.c	func_01B0AFF8	scan_before_wot_draw_cb	Pre-WOT draw callback updating timed Scan rings and cueing Scan textures once blur reaches 1.0.
+overlays/group11/09064/ovl_09064_01b0b0d8.c	func_01B0B0D8	scan_ring_part_init	Starts Scan particle part 0 at scale 0.13197f for the camera-aligned scan ring.
+overlays/group11/09064/ovl_09064_01b0b170.c	ovl_09064_01b0b170	scan_ring_part_update	Positions the Scan ring particle in front of the camera and retracts/fades it after frame 76.
+overlays/group11/09064/ovl_09064_b3b0.c	func_01B0B3B0	scan_reticle_part_init	Starts Scan reticle particle part 1 (slot 0) or part 0 (slot 1) at scale 0.13197f.
+overlays/group11/09064/ovl_09064_b498.c	func_01B0B498	scan_reticle_part_update	Updates both camera-relative Scan reticle particle slots and retracts slot 1 after frame 116.
+overlays/group11/09064/ovl_09064_01b0b6f8.c	func_01B0B6F8	scan_part_free	Selects the Scan PPP heap manager and frees the particle slot via _pppAllFreePObject.
+overlays/group11/09064/ovl_09064_b728.c	func_01B0B728	scan_ovl_init	Initializes Scan OEF2 resources, PPP heap, 4 timed rings, target/weapon handles, and Scan immunity flag.
+overlays/group11/09064/ovl_09064_01b0ba10.c	ovl_09064_01b0ba10	scan_ovl_ready_update	Waits for cue/ready/motion, registers pre-WOT callback, isolates target visibility, and computes target radius.
+overlays/group11/09064/ovl_09064_01b0bcf0.c	ovl_09064_01b0bcf0	scan_ovl_draw	Handles Scan immune termination, normal teardown/visibility restore, and opening SE playback.
+overlays/group11/09064/ovl_09064_01b0beb8.c	func_01B0BEB8	scan_draw_blur_16tap	Submits 16 directional offset framebuffer blur quads (4 rings x 4 directions) via scan_dma_blend_fb_offset.
+overlays/group11/09064/ovl_09064_01b0c090.c	func_01B0C090	scan_draw_blur_8tap	Submits 8 directional offset framebuffer blur quads (2 rings x 4 directions) via scan_dma_blend_fb_offset.
+overlays/group11/09064/ovl_09064_01b0c268.c	ovl_09064_01b0c268	scan_draw_layered_blur	Captures the framebuffer to scratch, blends 8 offset blur layers, and interleaves target drawing at stop_idx.
+overlays/group11/09064/ovl_09064_01b0cc60.c	ovl_09064_01b0cc60	scan_ot_blit_fb_to_scratch	Queues a GS sprite packet in the OT copying the current framebuffer into scratch buffer 0x00D0.
+overlays/group11/09064/ovl_09064_01b0d088.c	ovl_09064_01b0d088	scan_ot_blend_scratch_to_fb	Queues an alpha-blended GS sprite packet in the OT drawing scratch buffer 0x1A00 onto the framebuffer.
+overlays/group11/09064/ovl_09064_01b0d4f8.c	ovl_09064_01b0d4f8	scan_ot_copy_scratch_to_scratch	Queues a GS sprite packet in the OT copying scratch buffer 0x1A00 to scratch buffer 0x00D0.
+overlays/group11/09064/ovl_09064_01b0d930.c	ovl_09064_01b0d930	scan_dma_blend_fb_offset	Builds and immediately sends via GIF DMA an alpha-blended offset copy of the current framebuffer.
+overlays/group11/09064/ovl_09064_01b0dde0.c	ovl_09064_01b0dde0	scan_dma_draw_tint_rect	Builds and immediately sends via GIF DMA a solid RGBA alpha-blended screen tint rectangle.
+overlays/group11/09064/ovl_09064_01b0e250.c	ovl_09064_01b0e250	scan_dma_capture_fb_half	Builds and immediately sends via GIF DMA a half-resolution capture of the framebuffer into scratch buffer 0x00D0.
+overlays/group11/09064/ovl_09064_01b0e490.c	ovl_09064_01b0e490	scan_dma_blend_half_to_fb	Builds and immediately sends via GIF DMA an alpha-blended quad from half-res scratch buffer 0x1A00 to framebuffer.

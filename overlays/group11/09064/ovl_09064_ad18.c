@@ -21,7 +21,7 @@ static __inline__ void clamp_val(int *p, int lo, int hi) {
     *p = value;
 }
 
-int func_01B0AD18(void) {
+int scan_blur_layer_step(void) {
     if (D_01B0A9E0 % 5 == 0) {
         D_01B0A7B0++;
     }

@@ -7,7 +7,7 @@ typedef struct {
 
 extern Entry0630_09064_01b0c090 g_arr_0630[];
 
-void func_01B0C090(float f12)
+void scan_draw_blur_8tap(float f12)
 {
     int i;
     float d;
@@ -19,12 +19,12 @@ void func_01B0C090(float f12)
         float dx = fk * 0.01923077f;
         float dy;
 
-        g_fn_d930(&g_arr_0630[i * 4 + 0], f12 / d, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f - dx, 1.0f, 1.0f - dx);
+        scan_dma_blend_fb_offset(&g_arr_0630[i * 4 + 0], f12 / d, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f - dx, 1.0f, 1.0f - dx);
         d += 1.0f;
-        g_fn_d930(&g_arr_0630[i * 4 + 1], f12 / d, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, dx + -1.0f, 1.0f, dx + 1.0f);
+        scan_dma_blend_fb_offset(&g_arr_0630[i * 4 + 1], f12 / d, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, dx + -1.0f, 1.0f, dx + 1.0f);
         d += 1.0f;
-        g_fn_d930(&g_arr_0630[i * 4 + 2], f12 / d++, -1.0f, -1.0f, 1.0f, 1.0f, (dy = fk * (1.0f / 64.0f)) + -1.0f, -1.0f, dy + 1.0f, 1.0f);
-        g_fn_d930(&g_arr_0630[i * 4 + 3], f12 / d, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f - dy, -1.0f, 1.0f - dy, 1.0f);
+        scan_dma_blend_fb_offset(&g_arr_0630[i * 4 + 2], f12 / d++, -1.0f, -1.0f, 1.0f, 1.0f, (dy = fk * (1.0f / 64.0f)) + -1.0f, -1.0f, dy + 1.0f, 1.0f);
+        scan_dma_blend_fb_offset(&g_arr_0630[i * 4 + 3], f12 / d, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f - dy, -1.0f, 1.0f - dy, 1.0f);
         d += 1.0f;
     }
 }

@@ -12,7 +12,7 @@ extern s32 D_01B00468;
 struct Chr;
 extern struct Chr *D_01B00470[];
 extern struct Chr *D_01B00338[];
-extern void D_01B0AFF8(void *arg0, void *arg1);
+extern void scan_before_wot_draw_cb(void *arg0, void *arg1);
 extern u8 D_01B0A780[];
 extern float D_01B0A790[];
 extern float D_01B0A7A0;
@@ -21,11 +21,11 @@ extern float D_01B0E8E0;
 
 extern void MsGetChrCenterPos(s32 a0, void *a1);
 extern float Ch_GetThicknessBtlCam(struct Chr *chr);
-extern void func_01B0ACA0(s32 a0);
+extern void scan_set_party_visible(s32 a0);
 extern u8 *MsGetTargetLinkList(s32 a0, s32 *a1);
 extern double sqrt(double x);
 
-s32 ovl_09064_01b0ba10(void)
+s32 scan_ovl_ready_update(void)
 {
     float mtx[24];
     s32 cnt;
@@ -62,7 +62,7 @@ s32 ovl_09064_01b0ba10(void)
     }
 
     if (D_01B00344 == 0) {
-        D_01B00460 = op_func_before_wot_set(D_01B0AFF8, 0, 0, 0);
+        D_01B00460 = op_func_before_wot_set(scan_before_wot_draw_cb, 0, 0, 0);
         op_wot_triger(1);
 
         for (i = 0; i < D_01B00468; i++) {
@@ -82,7 +82,7 @@ s32 ovl_09064_01b0ba10(void)
         sceVu0CopyVector(D_01B0A790, &mtx[8]);
         sceVu0Normalize(D_01B0A790, D_01B0A790);
         sceVu0ScaleVectorXYZ(D_01B0A790, D_01B0A790, -1.0f);
-        func_01B0ACA0(0);
+        scan_set_party_visible(0);
 
         p = MsGetTargetLinkList(D_01B0045C, &cnt);
         for (j = 0; j < cnt; j++) {
