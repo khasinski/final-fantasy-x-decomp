@@ -1,6 +1,5 @@
 /* tu_317 0x29a8a8-0x29dc40: low; ~opu (config/tu_map.tsv) */
 /* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
-#define MsCameraSetScrDpt _hdr_MsCameraSetScrDpt
 #include "common.h"
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
@@ -14,7 +13,6 @@
 #include "ffx/status_history.h"
 #include "ffx/particle_light.h"
 #include "ffx/op_trail.h"
-#undef MsCameraSetScrDpt
 void MsCameraSetScrDpt(int h, float a);
 
 int op_file_read(const char *path, void *buffer);
@@ -69,12 +67,9 @@ void func_2069D88(void);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
 void op_vram_clear(s32, s32);
 int opus_chr_handle_count(void);
-Chr *opd_target_handle_by_index();
 void opd_camera_change(int a);
 double func_002E9290(double a);
 double func_002ED038(float a);
-double func_002E8278(double a);
-double func_002E7B28(double a);
 extern u32 g_OpPad1State;
 extern float g_OpuDebugCamDist;
 extern float g_OpuDebugCamHeight;
@@ -364,7 +359,7 @@ do_tgt:
                             float pos[4];
                             Ch_OptposGet((Chr *)i, 0, pos);
                             op_xyz_scale(&g_OpuDebugCamTarget.x, pos, 1.0f);
-                            DBG.b45 = ((u16 (*)(int))opus_chr_draw_index_nth)(DBG.b3E);
+                            DBG.b45 = opus_chr_draw_index_nth(DBG.b3E);
                         }
                         angle = g_OpuDebugCamTarget.y;
                         angle -= g_OpuDebugCamPos.y;
@@ -438,8 +433,7 @@ int opus_chr_handle_count(void) {
     return n;
 }
 
-Chr *opd_target_handle_by_index(idx)
-int idx;
+Chr *opd_target_handle_by_index(int idx)
 {
     int base;
     int i;
@@ -470,8 +464,8 @@ found:
     return owu_chr_hd[base + i];
 }
 
-u16 opus_chr_draw_index_nth(void) {
-    Chr *key = opd_target_handle_by_index();
+u16 opus_chr_draw_index_nth(int idx) {
+    Chr *key = opd_target_handle_by_index(idx);
     int i;
 
     if (key == 0) {
@@ -872,7 +866,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x2000:
-        opu_code_name_print(th, pc);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
         if (sub->characterId < 8) {
             pc = opusJumpAt(pc, 1);
         } else {
@@ -882,7 +876,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
     case 0x3000: {
         Chr *chr = owu_chr_hd[sub->characterId];
         if (Ch_GetHide(chr) == 0) {
-            i = ((int (*)(Chr *))opus_get_chr_status_index)(chr);
+            i = EE_PROTO(int (*)(Chr *), opus_get_chr_status_index)(chr HOST_ONLY(, 0, 0));
             if (i >= 0) {
                 u8 prev;
                 re = &owu_chr_status[i];
@@ -948,7 +942,7 @@ do_jump:
         }
         break;
     case 0x6000:
-        opu_code_name_print(th, pc);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
         idx = opus_get_chr_status_index(owu_chr_hd[sub->characterId], 0, 0);
         re = &owu_chr_status[idx];
         if (re->statusFlags & OP_STATUS_STONE) {
@@ -1054,7 +1048,6 @@ u16 *opu_jloop(ScriptThread *th, u16 *pc) {
 }
 
 Chr *AtelGetCharHandleFromBindPC2(int id);
-Chr *opd_target_handle_by_index();
 
 u16 *opu_en_lock(ScriptThread *th, u16 *pc)
 {
@@ -1399,7 +1392,6 @@ u16 *opu_etc(ScriptThread *th, u16 *pc) {
 }
 
 u8 *op_heap_init(u8 *buf, int size);
-void op_free(void *a, void *ptr);
 
 u16 *opu_mem(ScriptThread *th, u16 *pc) {
     OpusPool *o = &th->pool;

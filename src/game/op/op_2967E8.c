@@ -1,9 +1,5 @@
 /* tu_316 0x2967e8-0x29a8a8: medium; ~op (config/tu_map.tsv) */
 /* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
-#define opus_osu_init _hdr_opus_osu_init
-#define opu_code_name_print _hdr_opu_code_name_print
-#define opus_clip_off_all_in_battle _hdr_opus_clip_off_all_in_battle
-#define op_et_bind_default_water _hdr_op_et_bind_default_water
 #include "common.h"
 #include "ffx/mdc_model.h"
 #include "ffx/particle_prog_ext.h"
@@ -15,10 +11,6 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/sif_rpc.h"
 #include "op_vu0.h"
-#undef opus_osu_init
-#undef opu_code_name_print
-#undef opus_clip_off_all_in_battle
-#undef op_et_bind_default_water
 
 u8 *MsGetTargetRandomList(int id, int *cnt, int mode);
 u8 *MsGetTargetList(int id, int *cnt);
@@ -212,7 +204,6 @@ extern int g_OpuLastEffectKey;
 extern int g_OpuKind1EffectKey;
 extern char g_OpuInitFmt[];
 extern ScriptSub *g_OpuCurrentScriptSub;
-s32 opus_osu_init(ScriptSub *sub);
 void opus_osu_init_group(u16 a, u16 b);
 void DebugPrintf(char *fmt, ...);
 
@@ -294,7 +285,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     obj->slots.lists[0][0] = 0;
     opus_osu_init_group(kind, n);
     sub = obj->slots.subs;
-    opus_osu_init(sub);
+    EE_PROTO(s32 (*)(ScriptSub *), opus_osu_init)(sub);
     {
         u16 *w;
         u8 *base;
@@ -682,7 +673,7 @@ int op_et_monster_add(struct Oef2Hdr *h)
             return 1;
         }
     }
-    return; /* DEBT(TYPE): no value when the pool is full */
+    NO_RESULT; /* the pool is full: $v0 holds the zero of the loop test */
 }
 
 void op_et_weapon_init(struct Oef2Hdr *h, int f)
@@ -801,7 +792,7 @@ void op_ovl_effect_init(void)
     op_oef2_tex_clut_ovl_clear(0xFFFF);
     op_oef2_sep_free_all(0xFFFF);
     op_mdc_mem_transfer_cue_free_all();
-    opus_clip_off_all_in_battle();
+    EE_PROTO(int (*)(void), opus_clip_off_all_in_battle)();
     D_00703FF0.bA = 1;
     D_00703FF0.hC = 0;
     D_00703FF0.b23 = 0;
@@ -850,7 +841,7 @@ void op_event_effect_init(void) {
 void op_event_effect_free(void)
 {
     DebugPrintf((char *)g_OpEventEffectFreeMsg);
-    op_et_bind_default_water();
+    EE_PROTO(int (*)(void), op_et_bind_default_water)();
     g_OpEventEffect = 0;
 }
 
@@ -976,7 +967,7 @@ type2:
     return 1;
 }
 
-int op_et_eff_off_signal(int id)
+void op_et_eff_off_signal(int id)
 {
     int i = opus_get_eff_status_index(id, 0, 0);
 
@@ -988,7 +979,7 @@ int op_et_eff_off_signal(int id)
     }
 }
 
-int op_et_eff_send_signal(int key, int b)
+void op_et_eff_send_signal(int key, int b)
 {
     u16 bits = b;
     int i = opus_get_eff_status_index(key, 0, 0);
@@ -1001,7 +992,7 @@ int op_et_eff_send_signal(int key, int b)
     }
 }
 
-int op_et_eff_send_andsignal(int key, int b)
+void op_et_eff_send_andsignal(int key, int b)
 {
     u16 bits = b;
     int i = opus_get_eff_status_index(key, 0, 0);
@@ -1014,7 +1005,7 @@ int op_et_eff_send_andsignal(int key, int b)
     }
 }
 
-int op_et_eff_send_common_signal(int id, int b)
+void op_et_eff_send_common_signal(int id, int b)
 {
     int i = opus_get_eff_status_index(id, 0, 0);
 
@@ -1026,7 +1017,7 @@ int op_et_eff_send_common_signal(int id, int b)
     }
 }
 
-int op_et_eff_send_common_andsignal(int id, int b)
+void op_et_eff_send_common_andsignal(int id, int b)
 {
     int i = opus_get_eff_status_index(id, 0, 0);
 
@@ -1691,7 +1682,7 @@ void op_et_bindeff2(Chr *key)
                         e->flags |= 0x10;
                         op_et_bindeff2_walk_on(key);
                         op_et_bindeff2_breath_off(key);
-                        ((int (*)(Chr *))op_et_bindeff2_water_off)(key);
+                        EE_PROTO(int (*)(Chr *), op_et_bindeff2_water_off)(key);
                     }
                 }
             }
@@ -1813,7 +1804,7 @@ void op_et_bindeff2_water_on(Chr *key) {
     }
 }
 
-s32 op_et_bind_default_water(void) {
+void op_et_bind_default_water(void) {
     D_00703FF0.h20 = (D_00703FF0.h20 & 0xC3FF) | 0x800;
 }
 
@@ -2165,7 +2156,7 @@ u16 *opu_end_all(ScriptThread *h, u16 *pc)
 extern char _oeas_g_OpuEndAllErrMsg[] __asm__("g_OpuEndAllErrMsg");
 extern char _oeas_g_OpuEndAllOvlTerminateFmt[] __asm__("g_OpuEndAllOvlTerminateFmt");
 
-int opus_end_all_sub(int a)
+void opus_end_all_sub(int a)
 {
     /* DEBT(REG): the fill loop runs on the registers of the original; `i = 0` sits behind an empty asm statement
      * because the original tests `i < n` before the first pass (DEBT(FAKE)) */

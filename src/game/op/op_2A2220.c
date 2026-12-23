@@ -218,11 +218,8 @@ void opus_chara_status_rgb_set(Chr *a0, s32 a1)
 }
 
 void *op_malloc(void *, int);
-void op_free(void *, void *);
-void Sg_LightGetDir(int, void *);
-void Sg_LightGetColor(int, void *);
 void Sg_LightSetDir(int, void *);
-s32 Sg_LightSetColor(int, void *);
+void Sg_LightSetColor(int, void *);
 
 /* Only the color is saved for the fourth light. */
 typedef struct SavedLight {
@@ -565,7 +562,6 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
     return (u16 *)p;
 }
 
-void op_free(void *heap, void *p);
 /* The CLUT opcode selects one of eight 16 KiB slots by palette index. */
 typedef struct OpPaletteScratch {
     OpHsv hsv[512];

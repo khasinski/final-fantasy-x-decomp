@@ -8,7 +8,6 @@
 
 extern s32 g_OpCameraMatrix;
 extern s32 g_OpScreenMatrix;
-void sceVu0ApplyMatrix(void *, void *, void *);
 void sceVu0MulMatrix(void *, const void *, const void *);
 void op_rot_m(void *, void *, void *);
 

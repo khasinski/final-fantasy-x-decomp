@@ -153,7 +153,6 @@ void op_gs1_init_thunk(SgDBuff *base, int page) {
     op_gs1_init(base, page);
 }
 
-
 void op_gs1_transfer(void)
 {
     u_long128 buf[11];
@@ -314,7 +313,6 @@ void op_vram_clear(s32 x0, s32 n)
     op_spr_free(0xC00);
 }
 
-
 void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
@@ -423,11 +421,9 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
     op_spr_free(0xC00);
 }
 
-
 void op_zbuf_fill(s32 a) {
     op_vram_fill_rgb(0x2100, 0xD00, a, 0x31);
 }
-
 
 void op_frame_fill_rgb(s32 a, s32 b)
 {
@@ -465,9 +461,6 @@ void op_texflush(void)
     op_spr_free(0x100);
 }
 
-/* DEBT(TYPE): called as int functions (no prototype in the original), their prototypes return void */
-int _m2c_op_ot_draw_op_func_final_run() __asm__("op_func_final_run");
-int _m2c_op_ot_draw_op_func_before_wot_run() __asm__("op_func_before_wot_run");
 void op_ot_draw(void) {
     s32 temp_18;
 
@@ -489,7 +482,7 @@ void op_ot_draw(void) {
     if (D_00703FF0.b[7] != 0) {
         op_wot_chain_init();
     }
-    _m2c_op_ot_draw_op_func_before_wot_run();
+    EE_PROTO(int (*)(), op_func_before_wot_run)();
     if (D_00703FF0.b[7] != 0) {
         func_002DA610(0, 0);
         FlushCache(0);
@@ -499,10 +492,9 @@ void op_ot_draw(void) {
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketLast);
     func_002DA610(0, 0);
-    _m2c_op_ot_draw_op_func_final_run();
+    EE_PROTO(int (*)(), op_func_final_run)();
     g_OpOtDrawTime = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }
-
 
 /* A DMA NEXT tag occupies the entire 16-byte bucket before its links are filled. */
 static inline void init_bucket_tag(OpChain10 *bucket, u_long128 tag)
@@ -564,7 +556,6 @@ void op_wot_chain_init(void) {
     } while (remaining >= 0);
     g_OpWotChainEndTag = 0x70000000;
 }
-
 
 static inline int init_ordered_packet(OpChain10 *pkt, int qwc, int prio)
 {

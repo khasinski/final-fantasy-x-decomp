@@ -1,10 +1,5 @@
 /* tu_328 0x2b33f8-0x2b4630: low; ~op (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: EE kernel thread/semaphore wrappers (SDK) (see w10.h). */
-#define op_spr_rev_alloc _hdr_op_spr_rev_alloc
-#define op_spr_free _hdr_op_spr_free
-#define op_spr_rev_free _hdr_op_spr_rev_free
-#define op_debug_file_size_get _hdr_op_debug_file_size_get
-#define op_dump_words _hdr_op_dump_words
 #include "common.h"
 #include "ffx/assert_funcs.h"
 #include "ffx/dma_channel.h"
@@ -14,11 +9,6 @@
 #include "ffx/op_sif_ext.h"
 #include "ffx/platform_cd.h"
 #include "op_vu0.h"
-#undef op_spr_rev_alloc
-#undef op_spr_free
-#undef op_spr_rev_free
-#undef op_debug_file_size_get
-#undef op_dump_words
 
 extern u32 g_OpFrameCounter;
 extern char g_OpSprAllocErrMsg[];
@@ -193,9 +183,9 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
     MMI_SQ_ZERO(0x0, head);
     *(u32 *)pkt = i + dmaEnd;
     FlushCache(0);
-    ((void (*)(int, int))func_002DA610)(0, 0);
+    EE_PROTO(void (*)(int, int), func_002DA610)(0, 0);
     sceDmaSend(g_OpDmaGif, pkt);
-    ((void (*)(int, int))func_002DA610)(0, 0);
+    func_002DA610(0, 0);
 }
 
 
@@ -309,6 +299,7 @@ sptr op_spr_rev_alloc(s32 arg0) {
     }
     DebugPrintf(g_OpSprRevAllocErrMsg);
     *(s32 *)0 = 0;
+    NO_RESULT;
 }
 
 void op_spr_free(s32 n) {
@@ -425,6 +416,7 @@ static inline int opRandomInteger(int range, int signedRange)
     } else {
         OP_RAND_INT_POSITIVE(result, input);
     }
+    HOST_ONLY(integer = result;)
     __asm__("" : "=r"(integer) : "0"(result)); /* DEBT(FAKE): Narrow s64 result to s32 without re-sign-extending. */
     return integer;
 }
@@ -487,7 +479,7 @@ void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity)
     fifo->head = 0xFFFF;
 }
 
-int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
+void op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
 {
     int i;
 

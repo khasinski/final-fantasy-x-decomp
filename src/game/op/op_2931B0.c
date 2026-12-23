@@ -1,9 +1,5 @@
 /* tu_314 0x2931b0-0x294cd8: medium; ~op (config/tu_map.tsv) */
 /* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
-#define TkGetControlerHist _hdr_TkGetControlerHist
-#define op_loop_end_ffx _hdr_op_loop_end_ffx
-#define op_deg_get _hdr_op_deg_get
-#define TkRestartSyncH _hdr_TkRestartSyncH
 #include "common.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/oef2_sound.h"
@@ -19,10 +15,6 @@
 #include "ffx/op_trail.h"
 #include "ffx/globals.h"
 #include "op_vu0.h"
-#undef TkGetControlerHist
-#undef op_loop_end_ffx
-#undef op_deg_get
-#undef TkRestartSyncH
 
 extern int g_OpUserNameYonishi[];
 extern int g_OpFrameCounter;
@@ -31,7 +23,6 @@ extern int g_OpGlobalPacketBufPtr;
 
 int TkGetControlerHist(s32 a, s32 b, s32 c);
 void op_pad_set(int a, int b, u16 c);
-void op_random_seed(void);
 void opu_debug_check(void);
 void func_2058390(void);
 
@@ -39,7 +30,6 @@ void op_view_screen_set(void);
 void op_oef2_tex_clut_init(void);
 void op_oef2_sound_init(void);
 void op_fog_param_init(void);
-void SndStandbySepWave(void);
 int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags);
 
 extern s32 g_OpInitFfxDone;
@@ -53,8 +43,6 @@ void op_vram_clear(s32, s32);
 void TkSetDebugMenuStatus(s32);
 void func_002B4220(s32);
 void func_2069D88(void);
-void opu_et_init(void);
-s32 opu_test_data_read(s32);
 void op_et_battle_init(struct Oef2Hdr *);
 void op_et_ffx_init(struct Oef2Hdr *);
 void func_002B4340(void);
@@ -118,7 +106,7 @@ void op_init_ffx(void)
         g_OpusHandlePool.encounter = (struct Oef2Hdr *)g_OpEncounterOef2Buf;
         b10_2 = g_OpRuntimeState.mirror;
         if (b10_2 != 0) {
-            opu_test_data_read(0);
+            EE_PROTO(s32 (*)(int), opu_test_data_read)(0);
             if (g_OpRuntimeState.userNameMatch != 0) {
                 if (d2->h40 & OP_TEST_BATTLE) {
                     struct Oef2Hdr *v = d2->battle.header;
@@ -249,7 +237,6 @@ extern char g_OpLoopEndTextureWaitMsg[];
 extern char g_OpLoopEndPrayEffectWaitMsg[];
 void TkFlushSyncH(int);
 int TkGetSyncH(int);
-int TkRestartSyncH(int);
 int opd_heap_seg_size_sum(u8 *p);
 void func_2068188(void);
 void func_2068988(void);
@@ -259,7 +246,6 @@ void func_20694D0(void);
 int TODebugGetPadPrintFlag(void);
 int op_oef2_sound_cue_check(int);
 int op_oef2_tex_clut_cue_check(int);
-void TODapsSetPos(int, int);
 void TODapsString(char *);
 void func_2058398(void);
 
@@ -276,7 +262,7 @@ void op_loop_end_ffx(void)
         TkFlushSyncH(3);
         sync = TkGetSyncH(3);
         g_OpLoopEndSyncH = sync;
-        TkRestartSyncH(3);
+        EE_PROTO(int (*)(int), TkRestartSyncH)(3);
         func_206C3F8(opd_heap_seg_size_sum((u8 *)g_OpusResidentStorage.header.pool.heap), 0x60000, 0x800);
         heap = &g_OpPartHeapMgr.main;
         cue = (sptr)heap->last - (sptr)heap->first;
@@ -821,6 +807,7 @@ fail:
     idx = (q->head + count) & (OEF2_CUE_CAPACITY - 1);
     q->pending[idx] = ent;
     q->flags[idx] = arg;
+    NO_RESULT;
 }
 
 int op_oef2_stream_cue(Oef2SoundCue *o, int i, int unusedMask) {
@@ -853,6 +840,7 @@ int op_oef2_sound_cue_multi(Oef2Hdr *res, u16 from, u16 to, int arg)
             op_oef2_sound_cue_push(p, arg);
         }
     }
+    NO_RESULT;
 }
 
 int op_oef2_sound_cue_check(int unused)
@@ -864,7 +852,7 @@ int op_oef2_sound_cue_check(int unused)
         if (q->streams[0] != CUE_STREAM_PENDING) {
             return 0x2000;
         }
-        if (T6_D85A8(0)) {
+        if (SndDataSendSync(0)) {
             return 0x1000;
         }
         q->streams[0] = 0;
@@ -873,7 +861,7 @@ int op_oef2_sound_cue_check(int unused)
         if (q->streams[1] != CUE_STREAM_PENDING) {
             return 0x2001;
         }
-        if (T6_D85A8(0)) {
+        if (SndDataSendSync(0)) {
             return 0x1001;
         }
         q->streams[1] = 0;
@@ -958,7 +946,6 @@ extern float g_OpCameraMatrix[];
 struct Vec4;
 void op_apply_m_w1(struct Vec4 *dst, const struct Vec4 *matrix, const struct Vec4 *src);
 float op_length_get(float *, float *);
-float op_deg_get(int, float, float, float, float);
 
 int op_3d_vol_pan_get(const float *pos, int vol, int *out_vol)
 {

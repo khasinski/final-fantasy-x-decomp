@@ -1,6 +1,5 @@
 /* tu_318 0x29dc40-0x2a0618: low; ~opu; split at 0x2a0618: flag split: 0x2A0618-0x2A0718 needs -Btools/cc/ee-as-delay/ -Wa,-mips4 (config/cflags.txt), func_0029FD20 does not (config/tu_map.tsv) */
 /* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
-#define opu_v_get _hdr_opu_v_get
 #include "common.h"
 #include "ffx/opus_operand.h"
 #include "opu_vu0.h"
@@ -13,7 +12,6 @@ VU0_CHECK_OFFSET(ScriptSub, params, 0x30);
 VU0_CHECK_OFFSET(ScriptSub, velocity, 0x50);
 VU0_CHECK_OFFSET(ScriptSub, acceleration, 0x70);
 VU0_CHECK_OFFSET(ScriptSub, pos, 0x90);
-#undef opu_v_get
 
 void opus_v_en_all(OpEffectStatus *e, float *out, int check_flag);
 void opus_v_chara_all(float *out);
@@ -429,7 +427,6 @@ static inline void opusClearXYZ(float *xyz)
     xyz[2] = 0.0f;
 }
 
-
 u16 *opu_vzero(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -503,10 +500,7 @@ u16 *opu_v_get(ScriptThread *th, u16 *pc)
     return pc + 3;
 }
 
-s32 opus_get_chr_pos(int id, float *out);
-s32 MsGetChrBtlPos(int id, float *out);
 /* DEBT(TYPE): the original call does not reload the live flag in a1 after opus_cheight_get. */
-int _opu_opus_chara_center_check(int id) __asm__("opus_chara_center_check");
 
 u16 *opu_v_en(ScriptThread *th, u16 *pc)
 {
@@ -521,7 +515,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
         break;
     case 0x1000:
         h = opus_cheight_get(sub->characterId, th->inBattle) * 0.5f;
-        opus_get_chr_pos(sub->characterId, th->result.values[0]);
+        EE_PROTO(s32 (*)(int, float *), opus_get_chr_pos)(sub->characterId, th->result.values[0]);
         if (th->inBattle != 0 && MsGetChrFly(sub->characterId) == 0 && MsBattleWater() == 0) {
             th->result.vectors[0].y -= h;
         }
@@ -543,7 +537,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
     case 0x4000:
         opus_get_chr_pos(sub->characterId, th->result.values[0]);
         h = opus_cheight_get(sub->characterId, th->inBattle) * 0.5f;
-        if (_opu_opus_chara_center_check(sub->characterId) != 0) {
+        if (EE_PROTO(int (*)(int), opus_chara_center_check)(sub->characterId HOST_ONLY(, th->inBattle)) != 0) {
             th->result.vectors[0].y += h;
         }
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
@@ -569,9 +563,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
     return pc + 1;
 }
 
-
 /* DEBT(TYPE): The original caller promotes dir to double in a GPR. The callee expects a float in f12. */
-void _opu_opus_set_chr_dirf(int id, double dir) __asm__("opus_set_chr_dirf");
 void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
                float f13, float f14, float f15, float f16);
 int MsSetChrPos2D(u8 id, float *pos);
@@ -594,11 +586,11 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         break;
     case 0x2000:
         dir = opus_normaldeg_to_ffxdeg(sub->params[0].xyz[1]);
-        _opu_opus_set_chr_dirf(sub->characterId, func_002ED038(dir));
+        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, func_002ED038(dir));
         pc += 1;
         break;
     case 0x3000:
-        opu_code_name_print(th, pc);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
         if (th->flags & 0x800) {
             id = e->sources[0];
         } else {
@@ -608,7 +600,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x4000:
-        opu_code_name_print(th, pc);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
         if (th->flags & 0x800) {
             id = e->sources[0];
         } else {
@@ -623,7 +615,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         MsGetChrBtlPos(sub->characterId, th->result.values[0]);
         opus_set_chr_pos(sub->characterId, th->result.values[0]);
         dir = MsGetChrBtlDir(sub->characterId);
-        _opu_opus_set_chr_dirf(sub->characterId, func_002ED038(dir));
+        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, func_002ED038(dir));
         break;
     case 0x6000:
         opu_code_name_print(th, pc);
@@ -650,7 +642,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 3;
         break;
     case 0x8000:
-        opu_code_name_print(th, pc);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
         if (th->flags & 0x800) {
             f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
             t = (int)f;
@@ -661,8 +653,9 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 0x9000:
-        opu_code_name_print(th, pc);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
         if (th->flags & 0x800) {
+            HOST_ONLY(f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);) /* not loaded in the original */
             t = (int)f;
         } else {
             t = (s16)pc[1];
@@ -695,7 +688,6 @@ u16 *opu_v_lerp(ScriptThread *th, u16 *pc)
     VU0_LERP3_256(sub->pos, a->pos, b->pos, factor);
     return pc + 3;
 }
-
 
 u16 *opu_v_u2(ScriptThread *th, u16 *pc)
 {
@@ -761,7 +753,6 @@ u16 *opu_v_u2(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-
 u16 *opu_r_en(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -792,7 +783,7 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
         MsSetChrDirTarget(owu_eff_status[sub->effectIndex].sources[0], 2, 0, sub->characterId, 0, 0);
         break;
     case 0x4000:
-        opu_code_name_print(th, pc);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
         opus_v_en_all(&owu_eff_status[sub->effectIndex], th->result.values[0], 0);
         dir = op_deg_get(th->result.values[1], sub->pos[0], sub->pos[2], th->result.vectors[0].x, th->result.vectors[0].z);
         ofs1 = ((u8 *)pc)[2];
@@ -816,7 +807,6 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
     }
     return pc;
 }
-
 
 u16 *opu_r_u(ScriptThread *th, u16 *pc)
 {
@@ -848,7 +838,6 @@ u16 *opu_r_u(ScriptThread *th, u16 *pc)
 
 extern void MsGetMapCenter(void *);
 float opus_cwidth_get(int id, int in_battle);
-void op_unit_m(float *m);
 extern void op_rt_m_6(void *, void *, void *, void *, s32);
 void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
 
@@ -971,7 +960,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
         {
             OpEffectStatus *eff = &owu_eff_status[sub->effectIndex];
             s32 n;
-            opus_get_chr_pos(eff->targets[0], th->result.values[0]);
+            EE_PROTO(s32 (*)(int, float *), opus_get_chr_pos)(eff->targets[0], th->result.values[0]);
             n = (s16)pc[1];
             y = (float)n;
             y *= 0.0625f;
@@ -1020,8 +1009,6 @@ u16 *opu_r_etc(ScriptThread *th, u16 *pc)
     }
     return pc;
 }
-
-int MsGetChrScale(int id, float *out);
 
 u16 *opu_v_scale(ScriptThread *th, u16 *pc)
 {

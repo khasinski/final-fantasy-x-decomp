@@ -290,13 +290,13 @@ void op_oef2_tex0_remap(Oef2Hdr *base, int a1, int a2, int a3, int a4)
             for (j = 0; j < p->resourceCount; j++) {
                 q = op_oef2_entry_link((void *)p, j);
                 if (q != 0) {
-                    op_md_tex0_remap(q, a1, a2, a3, a4);
+                    EE_PROTO(int (*)(), op_md_tex0_remap)(q, a1, a2, a3, a4);
                 }
             }
             for (j = 0; j < p->animationCount; j++) {
                 q = op_shape_entry_link((u8 *)p, j);
                 if (q != 0) {
-                    op_shape_tex0_remap(q, a1, a2, a3, a4);
+                    EE_PROTO(int (*)(), op_shape_tex0_remap)(q, a1, a2, a3, a4);
                 }
             }
         }
@@ -305,9 +305,9 @@ void op_oef2_tex0_remap(Oef2Hdr *base, int a1, int a2, int a3, int a4)
         u8 *r = op_oef2_a_get(base, 4, i);
         if (r != 0) {
             if (*(s8 *)r == 0x46) {
-                op_shape_tex0_remap(r, a1, a2, a3, a4);
+                EE_PROTO(int (*)(), op_shape_tex0_remap)(r, a1, a2, a3, a4);
             } else {
-                op_md_tex0_remap(r, a1, a2, a3, a4);
+                EE_PROTO(int (*)(), op_md_tex0_remap)(r, a1, a2, a3, a4);
             }
         }
     }

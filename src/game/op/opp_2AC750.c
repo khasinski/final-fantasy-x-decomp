@@ -26,7 +26,6 @@ VU0_CHECK_OFFSET(AnimWork, acceleration.parts.angle, 0x3C);
 
 extern float g_OpCameraMatrix[];
 extern float g_OpScreenMatrix[];
-s32 Sg_GetCurExecFrames(void);
 
 void opp_main(u16 id)
 {
@@ -954,7 +953,6 @@ void opp_flash(ScriptThread *o, OpusPool *b)
     b->packetCursor = op_flash_ot(b->packetCursor, rgba, t->a8.ub[0], t->a8.ub[1]);
 }
 
-void op_unit_m(float *m);
 void op_packet_add_ot_model(OpChain10 *pkt, int qwc, int prio, int unused);
 
 /* DEBT(ORDER): empty asm statement, a scheduling barrier */

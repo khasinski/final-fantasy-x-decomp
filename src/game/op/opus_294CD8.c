@@ -11,13 +11,10 @@
 #include "ffx/op_sif_ext.h"
 #include "op_vu0.h"
 
-void op_free(void *heap, void *p);
-
 #include "vu0.h"
 
 extern float g_OpCameraMatrix[];
 extern float g_OpScreenMatrix[];
-s32 Sg_GetCurExecFrames(void);
 
 /* 4x4 matrix copy; the original is an asm block with scratch registers $2..$5 */
 #define O4_M_COPY(d_, doff, s_, soff) \
@@ -272,7 +269,6 @@ done:
     op_spr_free(0x400);
 }
 
-
 u16 *opu_end(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -385,7 +381,6 @@ u16 *opu_wait_cond(ScriptThread *th, u16 *pc)
     }
     return pc;
 }
-
 
 u16 *opu_float_move(ScriptThread *th, u16 *pc)
 {
@@ -816,6 +811,7 @@ found_slot:
     /* DEBT(FAKE): j is never assigned. On this path the original returns whatever $t2 happens to hold, so the
        result has no defined value. Returning an unassigned local reproduces that code, but in C it is undefined
        behaviour: it matches the bytes, it does not define a result, and a native build must not rely on it. */
+    HOST_ONLY(j = i;)
     return j;
 }
 
@@ -1136,7 +1132,6 @@ int opus_fullauto_no_get(OpusPool *pool) {
 }
 
 /* DEBT(TYPE): Ch_GetThickness returns float, but this TU compiled without its prototype (implicit int return converted to float) */
-extern int _Ch_GetThickness(Chr *) __asm__("Ch_GetThickness");
 
 float opus_cscale_get(int id, int live)
 {
@@ -1151,7 +1146,7 @@ float opus_cscale_get(int id, int live)
         b = MsGetChrWidth(id);
     } else {
         a = T6_INTCALL(Ch_GetFixHeight, chr);
-        b = _Ch_GetThickness(chr);
+        b = EE_PROTO(int (*)(Chr *), Ch_GetThickness)(chr);
     }
     MIPS_SET_ISA3();
     m = a < b ? b : a;
@@ -1174,7 +1169,7 @@ float opus_cwidth_get(int id, int in_battle)
     if (in_battle) {
         return MsGetChrWidth(id);
     } else {
-        return _Ch_GetThickness(owu_chr_hd[id]);
+        return EE_PROTO(int (*)(Chr *), Ch_GetThickness)(owu_chr_hd[id]);
     }
 }
 
@@ -1185,7 +1180,7 @@ float opus_cwidth_scale_get(int id, int in_battle)
     if (in_battle) {
         w = MsGetChrWidth(id);
     } else {
-        w = _Ch_GetThickness(owu_chr_hd[id]);
+        w = EE_PROTO(int (*)(Chr *), Ch_GetThickness)(owu_chr_hd[id]);
     }
     return w / 6.0f;
 }

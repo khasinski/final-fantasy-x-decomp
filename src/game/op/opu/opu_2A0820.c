@@ -371,8 +371,7 @@ u16 *ope_fin(ScriptThread *th, u16 *pc)
     return pc + 4;
 }
 
-extern void op_free(void *, void *);
-extern int op_vector_m_to(void *, void *, void *);
+extern void op_vector_m_to(void *, void *, void *);
 
 typedef struct {
     u16 opcode;
@@ -690,7 +689,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
     case 0x1000: {
         u8 *base;
         sub->drawSelector = 17;
-        op_mfifo_reset_data(sub->work.fifo, sub->pos, 0);
+        EE_PROTO(int (*)(OpPointFifo *, const float *, u16), op_mfifo_reset_data)(sub->work.fifo, sub->pos, 0);
         base = sub->work.bytes;
         cur = base + base_sz;
         for (i = 0; i < cnt; i++) {
@@ -714,7 +713,7 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
     ScriptSub *sub = th->sub;
     ScriptSub *orig_sub = sub;
     OppAnimList *list;
-    AnimWork *entry;
+    AnimWork *entry HOST_ONLY(= 0);
     s32 step;
 
     switch (th->flags & 0x7000) {
@@ -792,6 +791,7 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
             }
             /* DEBT(FAKE): Preserve the original unconditional store. If the target
              * lacks draw selector 9, entry is uninitialized on this path. */
+            HOST_ONLY(if (entry != 0))
             entry->acceleration.parts.angle.word = 0;
         }
         pc = (u16 *)((u8 *)pc + step);
@@ -884,7 +884,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         yiRenderEnable(1);
         th->result.vectors[0].x = th->result.vectors[0].y = th->result.vectors[0].z = th->result.vectors[0].w = 1.0f;
         yiSetColorScale(th->result.values[0]);
-        ((void (*)(void *))opus_map_back_color_restore)(sub->params[1].xyz);
+        EE_PROTO(void (*)(void *), opus_map_back_color_restore)(EE_ONLY(sub->params[1].xyz));
         return pc + 1;
     case 0x3000:
         yiRenderEnable(4);

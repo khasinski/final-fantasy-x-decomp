@@ -6,7 +6,7 @@
 #include "ffx/particle_vector.h"
 #include "ffx/particle_work_ext.h"
 
-int op_effect_init(int unused)
+void op_effect_init(int unused)
 {
     Slot80 *s = g_OpPartSlots;
     int i;
@@ -131,7 +131,7 @@ void op_part_fp_init(ScriptSub *o)
 }
 
 extern char g_OpPartAllUsedMsg[];
-int op_part_init(ScriptSub *o)
+void op_part_init(ScriptSub *o)
 {
     HeapCfg *c = o->data.particle.config;
     HeapMgr *m = &g_OpPartHeapMgr;
@@ -190,7 +190,7 @@ int op_part_run(ScriptSub *o)
 void func_002B1CF0(void) {
 }
 
-int opu_free_all_pobjects(int unused)
+void opu_free_all_pobjects(int unused)
 {
     int i;
 

@@ -19,13 +19,13 @@ void op_matrix_light4_vector_noneg(Vec4 *output, const Vec4 *input, const Vec4 *
     OP_MD_LIGHT4_MATRIX_NONEG(output, input, axes);
 }
 
-void op_normal_light44_ffx(void *arg0, void *arg1, int unused2, void *arg3)
+void op_normal_light44_ffx(void *arg0, void *arg1, void *arg2, void *arg3)
 {
-    op_ffxlight_to_omdlight(arg1, arg0);
+    op_ffxlight_to_omdlight(arg1, arg0, arg2);
     op_matrix_light4_vector((Vec4 *)arg0, (Vec4 *)arg0, (Vec4 *)arg3);
 }
 
-void op_md_white_vectors(W10MultiplierCount *info, int unused, W10MultiplierTable *table)
+void op_md_white_vectors(W10MultiplierCount *info, sptr unused, W10MultiplierTable *table)
 {
     int remaining = info->count;
     Vec4 *value = table->values;

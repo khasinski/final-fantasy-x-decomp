@@ -106,7 +106,7 @@ void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 flag, s32 check_
             e->mat = Ch_ModelGetBaseMatrix(chr, i, 0);
             e->model_idx = i;
             sz = Ch_ModelCalcSizeEffectPacket(chr, i);
-            Ch_ModelCreateEffectPacket(chr, i, dst);
+            Ch_ModelCreateEffectPacket(chr, i, (sptr)dst);
             next = dst + ((sz + 0xF) & 0xFFFFFF0);
             if (mode == 2) {
                 next = (void *)op_md_vn_index((OmdH *)dst, (MdcNormalIndex *)next, work);
@@ -134,7 +134,6 @@ u8 *opus_hd_ptr_get(const MdcHdr *model, s32 index) {
     return model->entries[index].pkt;
 }
 
-void op_free(void *a, void *ptr);
 
 void opus_mdc_free(Oef2Hdr *res, Chr *chr, void *heap)
 {
@@ -248,20 +247,19 @@ extern char g_OpusMotionSetBattleFmt[];
 extern char g_OpusMotionSetExMotionFmt[];
 extern char g_OpusMotionSetEventFmt[];
 extern char g_OpusMotionSetNoHandleMsg[];
-int Ch_GetSeqFrame(Chr *chr);
 
 int opus_motion_set(int id, int seq, int flag)
 {
-    int ret;
+    int ret HOST_ONLY(= 0);
     Chr *chr = owu_chr_hd[id];
 
     if (MsBattleChrStart() != 0) {
         if (flag != 0) {
-            return;
+            NO_RESULT;
         }
         if (id < 0x20) {
             DebugPrintf(g_OpusMotionSetBattleFmt, id, seq);
-            ret = ((int (*)(int, int))MsEffectSetMotion)(id, seq);
+            ret = MsEffectSetMotion(id, seq);
             goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else if (chr != 0) {
             DebugPrintf(g_OpusMotionSetExMotionFmt, chr, seq);
@@ -272,7 +270,7 @@ int opus_motion_set(int id, int seq, int flag)
         }
     } else {
         if (flag == 0) {
-            return;
+            NO_RESULT;
         }
         if (chr != 0) {
             DebugPrintf(g_OpusMotionSetEventFmt, chr, seq);
@@ -425,14 +423,13 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
 
 void *op_spr_alloc(int size);
 void op_spr_free(int size);
-void op_unit_m(void *m);
 void op_rt_m(void *dst, void *src, void *rot, void *pos);
 
 void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera, int paused)
 {
     register MdcBreakScratch *spr __asm__("$19"); /* DEBT(REG): keep spr in $s3 and ctx in $s4 */
     MdcBreakContext *ctx;
-    int alive;
+    int alive HOST_ONLY(= 1); /* not set in the original while the effect is paused */
     int i;
     MdcBreakPiece *e;
 
@@ -881,7 +878,6 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
 
 #undef OP_COPY_TRAIL_EDGE
 
-void op_unit_m(void *m);
 void op_rtp_w1(void *dst, void *mat, void *src);
 void op_packet_add_ot_model(void *pkt, s32 qwc, s32 pri, s32 flag);
 extern float g_OpCameraMatrix[4][4];
@@ -3181,8 +3177,6 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
     return (u16 *)p;
 }
 
-void Ch_TextureLoadImage(Chr *chr, int n);
-void Ch_TextureLoadClut(Chr *chr, int n);
 void op_xyzw_scale(Vec4 *dst, const Vec4 *src, float scale);
 void opus_chara_root_m_get(void *dst, Chr *chr);
 
@@ -3497,7 +3491,7 @@ void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work)
         entry->pkt = packet;
         entry->mat = part->mat;
         sz = Ch_ModelCalcSizeEffectPacket(chr, part->modelIdx);
-        Ch_ModelCreateEffectPacket(chr, part->modelIdx, packet);
+        Ch_ModelCreateEffectPacket(chr, part->modelIdx, (sptr)packet);
         next = packet + ((sz + 0xF) & 0xFFFFFF0);
         if (mode == 2) {
             next = (void *)op_md_vn_index((OmdH *)packet, (MdcNormalIndex *)next, work);

@@ -38,7 +38,6 @@ INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_xyz);
 void op_rt_m_xzy(void *a, void *b, void *c, void *d);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_xzy);
 
-void op_rt_m_yxz(void *a, void *b, void *c, void *d);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yxz);
 
 void op_rt_m_yzx(void *a, void *b, void *c, void *d);
@@ -353,10 +352,8 @@ extern float g_OpAxisYVec[4];
 extern float g_OpAxisZVec[4];
 void sceVu0OuterProduct(void *a, void *b, void *c);
 
-void sceVu0TransMatrix(void *dst, void *a, void *b);
-
 /* Builds a frame whose third row is c and multiplies it into b. */
-int op_vector_m(float *a, void *b, float *c)
+void op_vector_m(float *a, void *b, float *c)
 {
     float m[4][4];
     float t[4];
@@ -387,16 +384,15 @@ int op_vector_m(float *a, void *b, float *c)
     sceVu0Normalize(m[0], t);
     sceVu0Normalize(m[2], c);
     sceVu0OuterProduct(m[1], m[2], m[0]);
-    /* DEBT(TYPE): Callers read an int result, but the original leaves v0 from the multiply. */
     sceVu0TransMatrix(pa, m, pb);
 }
 
-int op_vector_m_to(float *a, void *b, void *c)
+void op_vector_m_to(float *a, void *b, void *c)
 {
     int tmp[4];
 
     vu0_direction(tmp, b, c);
-    return op_vector_m(a, b, (float *)tmp);
+    op_vector_m(a, b, (float *)tmp);
 }
 
 int op_deg_in_check(float v, float lo, float hi) {
@@ -452,7 +448,13 @@ void op_point_mirror_rot_y(void *a, void *origin, void *target, float angle)
 }
 
 int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0, float y0, float x1, float y1);
-float _op_deg_get(float x0, float y0, float x1, float y1, float *dist) __asm__("op_deg_get");
+
+/* The original passes the distance pointer last. The registers are the same on the EE. */
+#if defined(_R5900) || defined(__R5900__)
+#define OP_DEG_GET(x0, y0, x1, y1, dist) ((float (*)(float, float, float, float, float *))op_deg_get)(x0, y0, x1, y1, dist)
+#else
+#define OP_DEG_GET(x0, y0, x1, y1, dist) op_deg_get(dist, x0, y0, x1, y1)
+#endif
 
 int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r, float x0, float y0, float x1, float y1)
 {
@@ -494,10 +496,10 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
 
         {
             float a2 = sx1;
-            deg0 = _op_deg_get(sx0, sy0, a2, sy1, &dist0);
+            deg0 = OP_DEG_GET(sx0, sy0, a2, sy1, &dist0);
         }
-        deg1 = _op_deg_get(sx0, sy0, p0.x, p0.z, &dist1);
-        deg2 = _op_deg_get(sx0, sy0, p1.x, p1.z, &dist2);
+        deg1 = OP_DEG_GET(sx0, sy0, p0.x, p0.z, &dist1);
+        deg2 = OP_DEG_GET(sx0, sy0, p1.x, p1.z, &dist2);
         if (dist2 < dist1) {
             u_long128 tmpP = *(u_long128 *)&p0;
             float tmpD = deg1;
@@ -595,8 +597,6 @@ float rcAngle2D(float x0, float y0, float x1, float y1)
     return func_002EC440(func_002EBBB0(da, func_002EBC70(dq, d)));
 }
 
-double func_002E7B28(double);
-double func_002E8278(double);
 
 void op_rot_point(float x0, float y0, float angle, float x1, float y1, float *px, float *py)
 {

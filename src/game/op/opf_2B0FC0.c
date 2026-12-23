@@ -18,7 +18,6 @@ u16 *opf_normal(ScriptThread *thread, u16 *pc)
 }
 
 extern float eff_sin_t[];
-void op_unit_m(void *m);
 void op_rt_m(void *dst, void *m, void *rot, void *pos);
 void op_apply_m_w1(void *dst, void *m, void *src);
 void op_xyz_scale(float *dst, float *src, float s);

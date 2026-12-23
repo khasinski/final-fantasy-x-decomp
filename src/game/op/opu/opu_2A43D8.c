@@ -68,7 +68,6 @@ u16 *opu_world(ScriptThread *o, u16 *p)
     return p;
 }
 
-void op_vector_m(void *dst, void *a, void *b);
 void sceVu0CameraMatrix(void *arg0, float *arg1, void *arg2, s32 *arg3);
 extern float g_OpuLocalEtcUpVec[];
 
@@ -95,7 +94,7 @@ u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
         op_vector_m(s0, (u8 *)s2 + 0x10, s2);
     } else {
         s0 = (u8 *)s2 + 0x40;
-        op_vector_m(s0, s3->pos, s2);
+        EE_PROTO(void (*)(float *, void *, float *), op_vector_m)(s0, s3->pos, s2);
         {
             u32 one = 0x3F800000;
             __asm__("" : "+r"(one), "+r"(s0)); /* DEBT(ORDER): materialize 1.0f and keep s0 base before VU0 block */
@@ -259,7 +258,6 @@ u16 *ope_md(ScriptThread *thread, u16 *op)
 }
 
 void op_md_tex0_change_tbp_cbp(OmdH *a0, u16 a1, u16 a2);
-void op_md_tex0_reset(void *md, u64 tex0);
 void opus_md_tex0_reset_multi(Oef2Hdr *a, int lo, int hi, u64 arg);
 extern int g_OpuMdEtcVnIndexDone;
 extern float g_OpScreenMatrix[];
@@ -431,9 +429,6 @@ u16 *opu_part_init(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-
-void pppSetMatrix_p(void *) __asm__("pppSetMatrix");
-
 /* Square inline op_m_copy: four 128-bit quadwords loaded then stored in strict 0..3 order
  * (volatile: Square's op_m_copy helper uses volatile u_long128 * to preserve quadword order) */
 #define OPU_PART_M_COPY(d, s) \
@@ -500,7 +495,7 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
             vu0_ftoi0_vf31(base, th);
         }
         sceVu0ScaleVector(p->pose.scale, e, sub->data.particle.scale * sub->params[0].w * 0.00390625f);
-        pppSetMatrix_p(p);
+        pppSetMatrix(p);
         loc = opus_local_get(th, sub);
         op_m_copy(g_pppCameraMatrix, loc);
         {
@@ -538,7 +533,6 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
 next:
     return pc + 2;
 }
-
 
 u16 *opu_part_kill(ScriptThread *o, u16 *pc)
 {
@@ -625,7 +619,7 @@ u16 *opu_motion_etc(ScriptThread *th, u16 *pc)
         MsEffectEndMotion(u->characterId, 0);
         break;
     case 0x2000:
-        opu_code_name_print(th, pc);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
         MsEffectEndMotion(u->characterId, g_OpuMotionIdTable[pc[1]]);
         pc += 2;
         break;
@@ -689,7 +683,7 @@ do_chara:
             op_mul_m(th, loc, th);
         }
         opus_get_bone_matrix(th->m80[0], chr, 0x8001);
-        if (((int (*)(int))opus_chara_center_check)(sub->characterId) == 0) {
+        if (EE_PROTO(int (*)(int), opus_chara_center_check)(sub->characterId HOST_ONLY(, 1) /* $a1 holds a pointer */) == 0) {
             op_apply_m_w1(th->m40[1], m100, th->m80[3]);
             op_apply_m_w1(th->m40[0], th, th->m80[3]);
             th->translation[1] -= (th->m40[0][1] - th->translation[1]) * 0.5f;
@@ -1051,7 +1045,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
         op_mul_m(mC0, th->m2C0[0], mC0);
         mdc = opps_mdc_init(m100, th, pool, sub, (s16)pc[1]);
         m100->flags |= 0x40;
-        opps_mdc_point4_init(m100, th, pool, sub, (s16 *)pc + 1);
+        EE_PROTO(int (*)(OpMdDrawReq *, ScriptThread *, OpusPool *, ScriptSub *, const s16 *), opps_mdc_point4_init)(m100, th, pool, sub, (s16 *)pc + 1);
         pc += 6;
         pool->packetCursor = op1_mdc_draw(mdc, m100, slot, th->localMatrix[0], th->m2C0[0]);
         break;
@@ -1105,7 +1099,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
                 __asm__("" : "+r"(_a1) : "r"(_t0)); /* DEBT(ORDER): prepare operands before thread argument */
                 __asm__("" : "+r"(_a2) : "r"(_a1)); /* DEBT(ORDER): prepare thread before pool */
                 __asm__("" : "+r"(_a0) : "r"(_a2)); /* DEBT(ORDER): prepare pool before draw request */
-                opps_mdc_point4_init(_a0, _a1, _a2, sub, _t0);
+                EE_PROTO(int (*)(OpMdDrawReq *, ScriptThread *, OpusPool *, ScriptSub *, const s16 *), opps_mdc_point4_init)(_a0, _a1, _a2, sub, _t0);
             }
             {
                 float *fp_v1 = OPUS_FLOAT_AT(sub, (s16)pc[6]);
@@ -1138,7 +1132,7 @@ u16 *opu_situation(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0:
-        ((void (*)(Chr *, s16))Ch_DrawSetSituation)(owu_chr_hd[sub->characterId], (s16)pc[1]);
+        EE_PROTO(void (*)(Chr *, s16), Ch_DrawSetSituation)(owu_chr_hd[sub->characterId], (s16)pc[1]);
         pc += 2;
         break;
     case 0x1000:
@@ -1173,7 +1167,7 @@ u16 *opu_matrix_bone(ScriptThread *s2, u16 *s3)
         s0 = (s16)s3[1];
         break;
     case 0x1000:
-        opu_code_name_print(s2, s3);
+        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(s2, s3);
         s0 = (int)*(float *)((u8 *)s4 + ((u8 *)s3)[2]);
         break;
     default:
@@ -1277,7 +1271,6 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-
 void opus_get_bone_matrix(void *dst, Chr *chr, int bone)
 {
     Vec4 sp;
@@ -1293,14 +1286,13 @@ void opus_get_bone_matrix(void *dst, Chr *chr, int bone)
 }
 
 struct Chr;
-extern void _opu_Ch_OptposGet(struct Chr *chr, int index, void *dst) __asm__("Ch_OptposGet");
 
 void opus_get_bone_vertex(Vec4 *v, Chr *chr, int bone)
 {
     Vec4 unused; /* DEBT(PADDING): the original frame has 16 more bytes */
 
     if (bone & 0x8000) {
-        _opu_Ch_OptposGet(chr, bone & 0x7FFF, v);
+        Ch_OptposGet(chr, bone & 0x7FFF, v);
     } else {
         Ch_ElemGetPos(chr, bone, 0, v);
     }

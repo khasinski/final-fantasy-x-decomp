@@ -1,6 +1,5 @@
 /* tu_333 0x2ceff0-0x2d0af0: low; ~op (config/tu_map.tsv) */
 /* OEF2 texture and palette transfers, VRAM residency and resource queues. */
-#define op_et_tex_load _hdr_op_et_tex_load
 #include "common.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/gs_image.h"
@@ -13,7 +12,6 @@
 #include "ffx/globals.h"
 #include "op_vu0.h"
 extern u64 g_GsEnvFrameEntry;
-#undef op_et_tex_load
 
 extern GsStoreImage g_OpGsStoreImage;
 extern GsLoadImage g_OpGsLoadImage;
@@ -35,8 +33,6 @@ void op_oef2_tex_clut_init(void)
 
 /* DEBT(TYPE): this unit passes full words. The SDK's s16 prototype adds
  * sign extensions to the strip coordinates in op_oef2_texture_load. */
-int sceGsSetDefLoadImage(void *buf, int tbp, int bw, int psm, int x, int y, int w, int h);
-int sceGsExecLoadImage(void *packet, void *src);
 
 void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
 {
@@ -285,7 +281,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
     x = t->x;
     y = t->y;
     if (w * h <= 0x3FFFF) {
-        sceGsSetDefLoadImage(li, tbp, bw / 64, t->format, x << 4, y << 4, (s16)w, (s16)h);
+        EE_PROTO(int (*)(void *, int, int, int, int, int, int, int), sceGsSetDefLoadImage)(li, tbp, bw / 64, t->format, x << 4, y << 4, (s16)w, (s16)h);
         FlushCache(0);
         func_002DA610(0, 0);
         sceGsExecLoadImage(li, DISC_PTR(u8, t->data));
@@ -802,6 +798,7 @@ int op_oef2_tex_clut_cue_multi(Oef2Hdr *p, u16 start, u16 end, int mask)
     for (i = start; i < end2; i++) {
         op_oef2_clut_cue(op_oef2_a_get(p, 3, i), mask);
     }
+    NO_RESULT;
 }
 
 void op_oef2_tex_clut_cue_loop(void)
