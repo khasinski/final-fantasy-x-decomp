@@ -7,7 +7,7 @@ extern ParticleScene9607 *D_01B0A988;
 
 int particle_mgr_update(P8PppMgr *a0, void *a1);
 extern void MsEffectTerminate(int);
-void func_01B01250(P8Task *task)
+void model_particle_scene_particles_task(P8Task *task)
 {
     ParticleScene9607 *scene = D_01B0A988;
 

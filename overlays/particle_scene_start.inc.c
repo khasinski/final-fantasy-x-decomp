@@ -38,9 +38,9 @@ P8Task *effect_task_alloc(P8TaskFn fn);
 void effect_task_enqueue(P8Task *task);
 void animated_particle_pool_init(void *a0, int a1);
 void func_01B011A0(P8Task *task);
-void func_01B01250(P8Task *task);
+void model_particle_scene_particles_task(P8Task *task);
 
-int func_01B01058(void)
+int model_particle_scene_init(void)
 {
     ParticleSceneArena *arena;
     P8PppMgr *manager;
@@ -65,7 +65,7 @@ int func_01B01058(void)
     task->group = 1;
     effect_task_enqueue(task);
     animated_particle_pool_init(arena->scratch, 0x200);
-    task = effect_task_alloc(func_01B01250);
+    task = effect_task_alloc(model_particle_scene_particles_task);
     task->group = 2;
     effect_task_enqueue(task);
     return 0;

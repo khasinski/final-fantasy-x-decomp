@@ -3,7 +3,7 @@
 extern float eff_sin_t[];
 extern void ego_mtx_mul(void *, void *, void *);
 
-void ovl_09251_3868(register void *dst, register s32 *rot)
+void ego_mtx_rot_xyz(register void *dst, register s32 *rot)
 {
     float m0[4][4];
     float m1[4][4];
@@ -75,7 +75,7 @@ void ovl_09251_3868(register void *dst, register s32 *rot)
     ego_mtx_mul(dst, m0, m1);
 }
 
-void ovl_09251_3a08(register void *dst, register s32 *rot)
+void ego_mtx_rot_zyx(register void *dst, register s32 *rot)
 {
     float m0[4][4];
     float m1[4][4];

@@ -29,7 +29,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void animated_particle_pool_init(void *, s32);
 
-s32 func_01B035A0(void)
+s32 three_pass_mesh_scene_init(void)
 {
     u8 *s1 = D_01C0D9C0;
     P8PppMgr *s0;

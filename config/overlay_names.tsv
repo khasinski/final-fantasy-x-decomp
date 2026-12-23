@@ -1449,3 +1449,15 @@ overlays/group11/09662/ovl_09662_3a00.c	ovl_09662_3a00	ego_multi_hit_strike_burs
 overlays/group11/09662/ovl_09662_4408.c	ovl_09662_4408	ego_effect_init_cfg3_1m	Initializes Ego battle scene using P8ParticleConfig(g_4d8, 3), 0x100000 PPP heap, and OEF2 tex/sound cues
 overlays/group11/09722/ovl_09722_p6_2938.c	ovl_09722_p6_2938	ego_multi_hit_strike_damage_task_07s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.7s, then waiting for done bit (ctx+264 & 4), detaching 4 Ego nodes, and unlinking
 overlays/group11/09728/ovl_09728_p6_2968.c	ovl_09728_p6_2968	ego_multi_hit_strike_damage_task_09s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.9s, then waiting for done bit (ctx+264 & 4), detaching 4 Ego nodes, and unlinking
+overlays/group11/09206/ovl_09206_35a0.c	func_01B035A0	three_pass_mesh_scene_init	mesh_scene_init.inc.c: initializes MeshSceneWork arena, PPP manager, EffectScript pairs, group-1/group-2 tasks, and animated particle pool
+overlays/group11/09630/ovl_09630_01b03350.c	func_01B035A0	three_pass_mesh_scene_init	mesh_scene_init.inc.c: identical mesh scene initializer included by 09630
+overlays/group11/09607/ovl_09607_01b01398.c	func_01B01058	model_particle_scene_init	particle_scene_start.inc.c: initializes ParticleSceneArena, PPP manager, EffectScript pairs, group-1/group-2 tasks, and animated particle pool
+overlays/group11/09656/ovl_09656_1058.c	func_01B01058	model_particle_scene_init	particle_scene_start.inc.c: identical model particle scene initializer included by 09656
+overlays/group11/09607/ovl_09607_01b01590.c	func_01B01250	model_particle_scene_particles_task	particle_scene_finish.inc.c: group-2 task calling particle_mgr_update and MsEffectTerminate once scene->finished == 1
+overlays/group11/09656/ovl_09656_1250.c	func_01B01250	model_particle_scene_particles_task	particle_scene_finish.inc.c: identical group-2 particle finish task included by 09656
+overlays/group11/09230/ovl_09230_37a0.c	ovl_09251_3868	ego_mtx_rot_xyz	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles via eff_sin_t and ego_mtx_mul
+overlays/group11/09230/ovl_09230_37a0.c	ovl_09251_3a08	ego_mtx_rot_zyx	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles via eff_sin_t and ego_mtx_mul
+overlays/group11/09230/ovl_09230_3e08.c	ovl_09251_3868	ego_mtx_rot_xyz	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles
+overlays/group11/09230/ovl_09230_3e08.c	ovl_09251_3a08	ego_mtx_rot_zyx	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles
+overlays/group11/09251/ovl_09251_3868.c	ovl_09251_3868	ego_mtx_rot_xyz	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles
+overlays/group11/09251/ovl_09251_3868.c	ovl_09251_3a08	ego_mtx_rot_zyx	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles
