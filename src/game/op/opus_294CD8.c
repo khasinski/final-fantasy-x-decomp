@@ -109,106 +109,97 @@ loop:
         th->secondPass = idx;
         flag = -1;
         th->listCursor = 0;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-    sub = &th->pool.slots.subs[idx];
-    th->slotIndex = idx;
-    th->taskIndex = 0;
-    th->sub = sub;
-inner:
-    if (th->skipFirstPass != 0 && (s8)flag == 0) {
-        goto vu; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-    n = (u16)th->taskIndex;
-    /* DEBT(ORDER): keeps the task index in its own register (no merged sign-extending reload) */
-    __asm__("" : "+r"(flag) : "r"(n));
-    pc = sub->tasks.pc[(s16)n];
-    if (pc != 0) {
-        n0 = n;
-        /* DEBT(FAKE): the task index copy stays a plain copy (not a shared shifted value) */
-        __asm__("" : "+r"(n0));
-        if ((s8)flag == 0) {
-            if ((sptr)pc <= 0) {
-                goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            if (th->updatesPaused != 0) {
-                goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            goto run; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if ((sptr)pc >= 0) {
-            goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        pc = (u16 *)((uptr)pc & ~OPUS_PC_SECOND_PASS);
-        goto run; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-skip:
-    n++;
-    th->taskIndex = n;
-    if ((s16)n < OPUS_TASK_COUNT) {
-        goto inner; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-    if ((s8)flag != 0) {
-        goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-vu:
-    {
-        /* DEBT(REG): Keep the vector base live across VU loads and stores. */
-        register u8 *a3 __asm__("$7");
-        /* DEBT(REG): Keep the flag address live across the vector update. */
-        register u8 *pb __asm__("$5");
-        u32 b;
-        /* DEBT(REG): Pass the update selector through a0 before dispatch. */
-        register u32 c __asm__("$4");
-        u32 t;
-        u32 i;
-
-        a3 = (u8 *)sub->params[0].xyz;
-        pb = &sub->flags.mode;
-        /* DEBT(ORDER): Materialize the vector and flag addresses before the VU block. */
-        __asm__ volatile("" : "+r"(pb));
-        b = *pb;
-        r2_2_1 = 0x3D800000;
-        OPUS_MOTION_LOAD_POSITION(a3);
-        b &= OPUS_SKIP_INTEGRATION;
-        OPUS_MOTION_SET_SCALE(r2_2_1);
-        if (b == 0) {
-            t = (u16)th->updatesPaused;
-            OPUS_MOTION_LOAD_VELOCITY(a3);
-            if (t == 0) {
-                OPUS_MOTION_INTEGRATE(a3);
-            }
-        }
-        /* DEBT(ORDER): keeps the compiler from pulling the next load into the delay slots of the branches above */
-        __asm__("");
-        c = sub->flags.mode;
-        c &= OPUS_SKIP_POSITION_UPDATE;
-        if (c == 0) {
-            OPUS_MOTION_STORE_POS(a3);
-            c = sub->updateSelector;
-            /* DEBT(ORDER): Separate command decoding from the table lookup. */
-            __asm__("" : "+r"(c));
-            i = c;
-            if (c != 0) {
-                OpusUpdateHandler *tab = jtbl_00373518;
-                OpusUpdateHandler *entry;
-                /* DEBT(ORDER): materializes the table address here */
-                __asm__("");
-                entry = tab + i;
-                /* DEBT(ORDER): Scale the index after forming the table address. */
-                __asm__("");
-                {
-                    ScriptThread *a0 = th;
-                    __asm__ volatile("" : "+r"(a0)); /* DEBT(ORDER): prepare the thread argument after the callback address. */
-                    (*entry)(a0, pc);
+    } else {
+        sub = &th->pool.slots.subs[idx];
+        th->slotIndex = idx;
+        th->taskIndex = 0;
+        th->sub = sub;
+    inner:
+        if (th->skipFirstPass == 0 || (s8)flag != 0) {
+            n = (u16)th->taskIndex;
+            /* DEBT(ORDER): keeps the task index in its own register (no merged sign-extending reload) */
+            __asm__("" : "+r"(flag) : "r"(n));
+            pc = sub->tasks.pc[(s16)n];
+            if (pc != 0) {
+                n0 = n;
+                /* DEBT(FAKE): the task index copy stays a plain copy (not a shared shifted value) */
+                __asm__("" : "+r"(n0));
+                if ((s8)flag == 0) {
+                    if ((sptr)pc <= 0 || th->updatesPaused != 0) {
+                        goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    }
+                } else {
+                    if ((sptr)pc >= 0) {
+                        goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    }
+                    pc = (u16 *)((uptr)pc & ~OPUS_PC_SECOND_PASS);
                 }
-                flag = th->secondPass;
+                goto run; /* DEBT(GOTO): preserve ee-gcc CFG */
+            }
+        skip:
+            n++;
+            th->taskIndex = n;
+            if ((s16)n < OPUS_TASK_COUNT) {
+                goto inner; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
+        if ((s8)flag == 0) {
+            /* DEBT(REG): Keep the vector base live across VU loads and stores. */
+            register u8 *a3 __asm__("$7");
+            /* DEBT(REG): Keep the flag address live across the vector update. */
+            register u8 *pb __asm__("$5");
+            u32 b;
+            /* DEBT(REG): Pass the update selector through a0 before dispatch. */
+            register u32 c __asm__("$4");
+            u32 t;
+            u32 i;
+
+            a3 = (u8 *)sub->params[0].xyz;
+            pb = &sub->flags.mode;
+            /* DEBT(ORDER): Materialize the vector and flag addresses before the VU block. */
+            __asm__ volatile("" : "+r"(pb));
+            b = *pb;
+            r2_2_1 = 0x3D800000;
+            OPUS_MOTION_LOAD_POSITION(a3);
+            b &= OPUS_SKIP_INTEGRATION;
+            OPUS_MOTION_SET_SCALE(r2_2_1);
+            if (b == 0) {
+                t = (u16)th->updatesPaused;
+                OPUS_MOTION_LOAD_VELOCITY(a3);
+                if (t == 0) {
+                    OPUS_MOTION_INTEGRATE(a3);
+                }
+            }
+            /* DEBT(ORDER): keeps the compiler from pulling the next load into the delay slots of the branches above */
+            __asm__("");
+            c = sub->flags.mode;
+            c &= OPUS_SKIP_POSITION_UPDATE;
+            if (c == 0) {
+                OPUS_MOTION_STORE_POS(a3);
+                c = sub->updateSelector;
+                /* DEBT(ORDER): Separate command decoding from the table lookup. */
+                __asm__("" : "+r"(c));
+                i = c;
+                if (c != 0) {
+                    OpusUpdateHandler *tab = jtbl_00373518;
+                    OpusUpdateHandler *entry;
+                    /* DEBT(ORDER): materializes the table address here */
+                    __asm__("");
+                    entry = tab + i;
+                    /* DEBT(ORDER): Scale the index after forming the table address. */
+                    __asm__("");
+                    {
+                        ScriptThread *a0 = th;
+                        __asm__ volatile("" : "+r"(a0)); /* DEBT(ORDER): prepare the thread argument after the callback address. */
+                        (*entry)(a0, pc);
+                    }
+                    flag = th->secondPass;
+                }
+            }
+        }
+        th->listCursor = (u16)th->listCursor + 1;
+        seq = th->activeList;
     }
-next:
-    th->listCursor = (u16)th->listCursor + 1;
-    seq = th->activeList;
     goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
 run:
     cnt = sub->waitTicks;
@@ -220,43 +211,43 @@ run:
             *p = m;
             flag = th->secondPass;
             n = (u16)th->taskIndex;
-            goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-    }
-op_loop:
-    {
-        s16 op = *pc;
-        th->flags = op;
-        if (op & 0x100) {
-            pc = res->callbacks->commands[op & 0xFF](th, pc);
         } else {
-            pc = g_OpusCommandHandlerTable[op & 0xFF](th, pc);
+        op_loop:
+            {
+                s16 op = *pc;
+                th->flags = op;
+                if (op & 0x100) {
+                    pc = res->callbacks->commands[op & 0xFF](th, pc);
+                } else {
+                    pc = g_OpusCommandHandlerTable[op & 0xFF](th, pc);
+                }
+                if (th->yieldTicks == 0) {
+                    goto op_loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                }
+            }
+            {
+                s32 i = th->taskIndex;
+                s32 v;
+                c = th->yieldTicks;
+                r2_2_1 = (uptr)(cnt + i);
+                /* DEBT(ORDER): Keep the pointer independent of its base at this use. */
+                __asm__ volatile("" : "+r"(r2_2_1));
+                v = *(u8 *)r2_2_1;
+                c--;
+                v += c;
+                *(u8 *)r2_2_1 = v;
+            }
+            th->yieldTicks = 0;
+            if (pc != 0 && (s8)th->secondPass != 0) {
+                pc = (u16 *)((uptr)pc | OPUS_PC_SECOND_PASS);
+            }
+            n = (u16)th->taskIndex;
+            /* DEBT(ORDER): keeps the reloaded task index in its own register (no merged sign-extending reload) */
+            __asm__("" :  : "r"(n));
+            sub->tasks.pc[(s16)n] = pc;
+            flag = th->secondPass;
         }
-        if (th->yieldTicks == 0) {
-            goto op_loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
     }
-    {
-        s32 i = th->taskIndex;
-        s32 v;
-        c = th->yieldTicks;
-        r2_2_1 = (uptr)(cnt + i);
-        /* DEBT(ORDER): Keep the pointer independent of its base at this use. */
-        __asm__ volatile("" : "+r"(r2_2_1));
-        v = *(u8 *)r2_2_1;
-        c--;
-        v += c;
-        *(u8 *)r2_2_1 = v;
-    }
-    th->yieldTicks = 0;
-    if (pc != 0 && (s8)th->secondPass != 0) {
-        pc = (u16 *)((uptr)pc | OPUS_PC_SECOND_PASS);
-    }
-    n = (u16)th->taskIndex;
-    /* DEBT(ORDER): keeps the reloaded task index in its own register (no merged sign-extending reload) */
-    __asm__("" :  : "r"(n));
-    sub->tasks.pc[(s16)n] = pc;
-    flag = th->secondPass;
     goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
 done:
     O4_M_COPY(res, 0x00, pool, 0x00);
@@ -392,6 +383,7 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
     float *source;
     float temp;
     float v;
+    int mode;
 
     if (flags & 0x400) {
         tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
@@ -404,7 +396,8 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
     raw = (u32)op1 << 16;
     op1 = (s32)raw >> 16;
     op2 = pc[2];
-    switch (flags & 0xF000) {
+    mode = flags & 0xF000;
+    switch (mode) {
     case 0x0000: {
         temp = (float)op2;
         source = OPUS_FLOAT_AT(tgt, op1);
@@ -442,26 +435,26 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
         pc += 2;
         goto storeValue; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
-    case 0x4000: {
-        float *src;
-        op1 &= 0xFF;
-        hi = raw >> 24;
-        src = OPUS_FLOAT_AT(sub, op1);
-        pc += 2;
-        __asm__("" :  : "r"(op1)); /* DEBT(ORDER): Mask the local offset before using the target offset. */
-        v = *src;
-        op1 = (sptr)OPUS_FLOAT_AT(tgt, hi);
-        goto storeValue; /* DEBT(GOTO): structured if/loop likely original */
-    }
-    case 0x5000: {
-        float *src;
-        op1 &= 0xFF;
-        pc += 2;
-        src = OPUS_FLOAT_AT(sub, op1);
-        v = *src;
-        op1 = (sptr)OPUS_FLOAT_AT(tgt, op1);
-        v = -v;
-    }
+    case 0x4000:
+    case 0x5000:
+        if (mode == 0x4000) {
+            float *src;
+            op1 &= 0xFF;
+            hi = raw >> 24;
+            src = OPUS_FLOAT_AT(sub, op1);
+            pc += 2;
+            __asm__("" :  : "r"(op1)); /* DEBT(ORDER): Mask the local offset before using the target offset. */
+            v = *src;
+            op1 = (sptr)OPUS_FLOAT_AT(tgt, hi);
+        } else {
+            float *src;
+            op1 &= 0xFF;
+            pc += 2;
+            src = OPUS_FLOAT_AT(sub, op1);
+            v = *src;
+            op1 = (sptr)OPUS_FLOAT_AT(tgt, op1);
+            v = -v;
+        }
     storeValue:
         *(float *)op1 = v;
         break;
@@ -557,11 +550,9 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *instruction)
 
     if (flags & 0x400) {
         s32 no;
-        void *_a0;
         __asm__("" : "+r"(p), "+r"(th));
         no = *(s16 *)(p + 4);
-        _a0 = &th->pool;
-        sub = opus_no_get(_a0, th->sub, no);
+        sub = opus_no_get(&th->pool, th->sub, no);
         p += 2;
         flags = th->flags;
     } else {
@@ -659,23 +650,23 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
         break;
     }
     case 0x2000:
-        val = MsGetDamageInfo(es->key, sub->characterId, 0, 0, 0);
-        pc += 2;
-        goto set_int; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 0x3000: {
-        u8 *tbl = (u8 *)pc + (s16)pc[2];
-        s16 n = *(s16 *)tbl;
-        s16 r = op_irandom_p(n);
-        if (r >= n) {
-            r = n - 1;
+    case 0x3000:
+        if (op == 0x2000) {
+            val = MsGetDamageInfo(es->key, sub->characterId, 0, 0, 0);
+            pc += 2;
+        } else {
+            u8 *tbl = (u8 *)pc + (s16)pc[2];
+            s16 n = *(s16 *)tbl;
+            s16 r = op_irandom_p(n);
+            if (r >= n) {
+                r = n - 1;
+            }
+            pc += 3;
+            tbl += (r + 1) * 2;
+            val = *(s16 *)tbl;
         }
-        pc += 3;
-        tbl += (r + 1) * 2;
-        val = *(s16 *)tbl;
-    set_int:
         *dp = (float)val;
         break;
-    }
     case 0x4000: {
         register s32 lo_i __asm__("$3") = (s16)pc[2]; /* DEBT(REG): Load the lower bound in v1 before conversion. */
         float cur = *dp;
