@@ -1040,15 +1040,15 @@ void AtelApplyChrRot(Actor *a, ActorBind *op) {
     }
     switch (h2 & ATEL_ROT_MODE) {
     case 5:
-        goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+        break;
     case 3:
     case 4:
         if (s->progress > s->durationOrStep && !(s->flags & ATEL_ROT_KEEP_ACTIVE)) {
             s->flags &= (ATEL_ROT_SYNC_DIRECTION | ATEL_ROT_KEEP_ACTIVE);
             Script_StopTurn(a, -1);
         }
-        break;
-    }
+        /* fallthrough */
+    default:
     if (st->pose.rotation.yaw == s->target.yaw) {
         if ((!(s->flags & ATEL_ROT_CHECK_PITCH) || st->pose.rotation.pitch == s->target.pitch) &&
             (!(s->flags & ATEL_ROT_CHECK_ROLL) || st->pose.rotation.roll == s->target.roll)) {
@@ -1058,7 +1058,8 @@ void AtelApplyChrRot(Actor *a, ActorBind *op) {
             }
         }
     }
-done:;
+        break;
+    }
 }
 
 void Atel_SetLevelTarget(Actor *a, int v) {
@@ -1105,39 +1106,40 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
         int m = Ch_GetFieldMode(a->character);
         if (m != 0) {
-            if (m != 2) {
-                goto set_sp; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (m == 2) {
+                float sx = sinf(st->movePitch) * spd;
+
+                spd *= cosf(st->movePitch);
+                Ch_SetVelY(a->character, sx);
             }
-            goto do_dir; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        switch (AtelMoveMode(s->flags)) {
-        case ATEL_MOVE_XYZ:
-        case ATEL_MOVE_ACCEL_XYZ: {
-            float sx;
-        do_dir:
-            sx = sinf(st->movePitch) * spd;
-            spd *= cosf(st->movePitch);
-            Ch_SetVelY(a->character, sx);
-            break;
-        }
-        case ATEL_MOVE_SPLINE:
-        case ATEL_MOVE_SPLINE_ALT: {
-            float sx;
-            spd *= cosf(st->movePitch);
-            sx = sinf(st->movePitch) * spd;
-            spd *= 10.0f;
-            Ch_SetVelY(a->character, sx * 10.0f);
-            break;
-        }
-        case ATEL_MOVE_LINEAR:
-        case ATEL_MOVE_ARC:
-            if (a->character != 0) {
-                spd = 0.0f;
-                Ch_SetPos3_thunk(a->character, st->x, st->y, st->z);
+        } else {
+            switch (AtelMoveMode(s->flags)) {
+            case ATEL_MOVE_XYZ:
+            case ATEL_MOVE_ACCEL_XYZ: {
+                float sx;
+                sx = sinf(st->movePitch) * spd;
+                spd *= cosf(st->movePitch);
+                Ch_SetVelY(a->character, sx);
+                break;
             }
-            break;
+            case ATEL_MOVE_SPLINE:
+            case ATEL_MOVE_SPLINE_ALT: {
+                float sx;
+                spd *= cosf(st->movePitch);
+                sx = sinf(st->movePitch) * spd;
+                spd *= 10.0f;
+                Ch_SetVelY(a->character, sx * 10.0f);
+                break;
+            }
+            case ATEL_MOVE_LINEAR:
+            case ATEL_MOVE_ARC:
+                if (a->character != 0) {
+                    spd = 0.0f;
+                    Ch_SetPos3_thunk(a->character, st->x, st->y, st->z);
+                }
+                break;
+            }
         }
-    set_sp:
         Ch_SetSp(a->character, spd);
     }
 
@@ -1261,28 +1263,19 @@ void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *en
 
 void Atel_CheckLineCrosses(Actor *a, ActorBind *op) {
     AtelExtraSignalPool *pool;
-    AtelCrossingTarget *entry;
-    u16 *signalEntries;
-    int left;
-    u16 id, signalEntry, sentinel;
+    int i;
 
     Atel_CheckLineCross(a, op, AtelGetPosWorkAdrs(a)->targetActor, 0);
     pool = a->work.compact.extraPool;
     if (pool) {
-        /* DEBT(ORDER): initialize the signal entry stream before the record cursor. */
-        sentinel = ATEL_CROSSING_UNUSED;
-        signalEntries = &pool->targets[0].signalEntry;
-        entry = pool->targets;
-        left = ATEL_CROSSING_TARGETS - 1;
-        do {
-            id = entry->actorId;
-            signalEntry = *signalEntries;
-            if (id != sentinel && signalEntry)
-                Atel_CheckLineCross(a, op, id, entry);
-            signalEntries += sizeof(*entry) / sizeof(*signalEntries);
-            left--;
-            entry++;
-        } while (left >= 0);
+        for (i = 0; i < ATEL_CROSSING_TARGETS; i++) {
+            u16 id = pool->targets[i].actorId;
+            u16 signalEntry = pool->targets[i].signalEntry;
+
+            if (id != ATEL_CROSSING_UNUSED && signalEntry) {
+                Atel_CheckLineCross(a, op, id, &pool->targets[i]);
+            }
+        }
     }
 }
 
@@ -2078,10 +2071,8 @@ check_wait:
     }
 
     a->flags34.w = (a->flags34.w & ~0x1C00) | 0x400;
-    __asm__(""); /* DEBT(ORDER): finish the running flag update before starting the step counter */
-    steps = 1;
-    while (1) {
-        if (steps > 0x10000) {
+    for (steps = 0;;) {
+        if (++steps > 0x10000) {
             running = 0;
             a->flags34.w = (a->flags34.w & ~0x1C00) | 0x1400;
             AtelReportError(a, 6);
@@ -2099,12 +2090,10 @@ check_wait:
             }
         }
 
-        op = AtelFetchCommand(a, bind);
+        arg = op = AtelFetchCommand(a, bind);
         advance = 1;
         flag10 = 1;
-        steps++;
-        arg = op & 0xFFFFFF;
-        __asm__("" : "+r"(arg)); /* DEBT(ORDER): extract the operand before shifting out the opcode */
+        arg &= 0xFFFFFF;
         op >>= 24;
 
     dispatch:
@@ -2529,17 +2518,20 @@ check_wait:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
     case 0x31:
         res = bind->intRegs[0];
-        if (res == 0) {
-            break;
+        if (res != 0) {
+            advance = 0;
+            AtelJumpToTarget(a, bind, arg);
         }
-        goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+        break;
     case 0x57:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
     case 0x32:
         res = bind->intRegs[0];
-        if (res != 0) {
-            break;
+        if (res == 0) {
+            advance = 0;
+            AtelJumpToTarget(a, bind, arg);
         }
+        break;
     case 0x30:
     do_jump:
         advance = 0;
@@ -2575,54 +2567,48 @@ check_wait:
     case 0x35:
     case 0x58: {
         int one = 1;
-        u8 st;
         int r;
         a->flags34.w = (a->flags34.w & ~0x1C00) | 0x400;
         advance = 0;
         running = 0;
-        st = bind->externalState;
-        if (st != 0) {
-            if (st == one) {
-                goto ext_1; /* DEBT(GOTO): structured if/loop likely original */
+        switch (bind->externalState) {
+        case 0:
+            slot = &bind->pending;
+            bind->externalState = one;
+            AtelCallNative(arg, a, slot, ctx);
+            /* fallthrough */
+        case 1:
+            slot = &bind->pending;
+            {
+                /* DEBT(REG): the poll result is consumed in a0. */
+                register int r4 __asm__("$4") = AtelPollNative(arg, a, slot);
+                __asm__("" :  : "r"(r4)); /* DEBT(ORDER): keep the move before testing the result. */
+                r = r4;
             }
-            break;
-        }
-        slot = &bind->pending;
-        bind->externalState = one;
-        AtelCallNative(arg, a, slot, ctx);
-        goto ext_poll; /* DEBT(GOTO): preserve ee-gcc CFG */
-    ext_1:
-        slot = &bind->pending;
-    ext_poll:
-        {
-            /* DEBT(REG): the poll result is consumed in a0. */
-            register int r4 __asm__("$4") = AtelPollNative(arg, a, slot);
-            __asm__("" :  : "r"(r4)); /* DEBT(ORDER): keep the move before testing the result. */
-            r = r4;
-        }
-        if (r & ATEL_POLL_CLEAR_FLAG_3) {
-            flag10 = 0;
-        }
-        if (r & ATEL_POLL_CONTINUE) {
-            running = 1;
-        } else {
-            running = 0;
-        }
-        {
-            register int r1 __asm__("$2") = r & ATEL_POLL_DONE; /* DEBT(REG): test the completion bit in v0 before fetching the result */
-            if (r1) {
-                AtelCallNativeWithResult(arg, a, slot, ctx);
-                advance = 1;
-                bind->externalState = 0;
-                if (op == 0x58) {
-                    goto case_25; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (r & ATEL_POLL_CLEAR_FLAG_3) {
+                flag10 = 0;
+            }
+            if (r & ATEL_POLL_CONTINUE) {
+                running = 1;
+            } else {
+                running = 0;
+            }
+            {
+                register int r1 __asm__("$2") = r & ATEL_POLL_DONE; /* DEBT(REG): test the completion bit in v0 before fetching the result */
+                if (r1) {
+                    AtelCallNativeWithResult(arg, a, slot, ctx);
+                    advance = 1;
+                    bind->externalState = 0;
+                    if (op == 0x58) {
+                        bind->floatReg = AtelPopStackFloat(a, ctx);
+                    }
                 }
             }
+            break;
         }
         break;
     }
     case 0x25:
-    case_25:
         bind->floatReg = AtelPopStackFloat(a, ctx);
         break;
     case 0x39: {
