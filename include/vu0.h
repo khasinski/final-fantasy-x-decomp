@@ -199,9 +199,10 @@
     ((d) = ({ __typeof__(d) _d; __builtin_memcpy(&_d, (const u8 *)(p) + (off), 16); _d; }))
 #endif
 /* DEBT(FAKE): MMI_ASM_LQ/MMI_ASM_SQ without the "memory" clobber and not volatile, as the original copy macro was
- * written: the compiler keeps treating loads around the copy as loop invariants (op_2point_shadow). */
+ * written: the compiler keeps treating loads around the copy as loop invariants (op_2point_shadow). The sq only reads its
+ * register, but the original names it here as well: the match needs it. */
 #define MMI_ASM_LQ_NM(r, off, p) __asm__("lq $" #r ", " #off "(%0)" : : "r"(p) : "$" #r)
-#define MMI_ASM_SQ_NM(r, off, p) __asm__("sq $" #r ", " #off "(%0)" : : "r"(p))
+#define MMI_ASM_SQ_NM(r, off, p) __asm__("sq $" #r ", " #off "(%0)" : : "r"(p) : "$" #r)
 /* DEBT(REG): float -> int conversion as one explicit instruction, where the original uses another scratch FPU register
  * than the compiler would pick: MIPS_CVT_W_S(d, s) is `cvt.w.s d, s` (both FPU registers) */
 #if VU0_ASM

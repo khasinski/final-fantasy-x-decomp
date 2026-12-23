@@ -3,7 +3,8 @@
 
 #include "p8_motion.h"
 #include "effect_script.h"
-#include "vu0_overlay.h"
+#include "vu0.h"
+#include "externs.h"
 
 typedef struct {
     P8PObj parts[6];
@@ -24,8 +25,8 @@ typedef struct {
     u8 pad270[0x10];
     TargetMotion_09492 motion; /* 0x280 */
     u8 padC10[0x120];
-    float yaw;
-    int character, done;
+    float yaw;                  /* 0xD30 */
+    int afterimage, done;       /* 0xD34 */
 } TargetScene;
 
 typedef struct {
@@ -37,10 +38,11 @@ extern TargetList D_01B00678;
 extern P8PppMgr D_01B08FD0;
 extern TargetScene *D_01B09098;
 
+extern void slice_dice_compute_dash_path(TargetMotion_09492 *);
+
 static __inline__ void copy_vec4_a3(void *dst, void *src)
 {
-    MMI_COPY_LQ_A3(src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 #endif

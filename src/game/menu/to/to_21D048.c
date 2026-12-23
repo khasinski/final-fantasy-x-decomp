@@ -309,7 +309,7 @@ int TOBtlSearchRevNearTarget(void);
 void MsSetBtlTarget(int, s32);
 void MsResetBtlTarget(int);
 
-void TOBtlMakeTargetTargetBit(void)
+int TOBtlMakeTargetTargetBit(void)
 {
     u8 *buf;
     BattleActionData *com;
@@ -413,6 +413,7 @@ void TOBtlMakeTargetTargetBit(void)
     r[g_BtlActionDepth].targetSide = toTarget.side;
     r[g_BtlActionDepth].targetMode = toTarget.groupMode;
     r[g_BtlActionDepth].cursor = toTarget.cursor;
+    NO_RESULT;
 }
 
 void _TOBtlGetTargetPad(BattleMenuWindow *arg)

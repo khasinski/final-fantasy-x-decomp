@@ -206,6 +206,28 @@ static __inline__ void call_fdd8(BlurNode *p) { BlurNode *m = p; func_01B0FDD8(&
 static __inline__ void call_f608(CameraTargetState *p) { CameraTargetState *m = p; func_01B0F608(&m); }
 static __inline__ void call_f008(CameraTargetState *p) { CameraTargetState *m = p; func_01B0F008(&m); }
 
+static inline void hide_bystander(TargetGroup *group, u8 *list)
+{
+    s32 id = *list;
+    if (id != D_01B00904) {
+        s32 j;
+        for (j = 0; j < group->count; j++) {
+            if (id == group->targets[j].character.id) {
+                return;
+            }
+        }
+        switch (MsGetChrModelID(id)) {
+        case 0x106A:
+        case 0x10F8:
+        case 0x10FA:
+            break;
+        default:
+            MsSetChrVisible(*list, 0);
+            break;
+        }
+    }
+}
+
 void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
 {
     float mat00[16];
@@ -257,27 +279,7 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *s0)
 
         list = MsGetBattleList(0x10, &cntA0);
         for (i = 0; i < cntA0; list++, i++) {
-            s32 id = *list;
-            if (id != D_01B00904) {
-                s32 n = p5440->count;
-                s32 j;
-                for (j = 0; j < n; j++) {
-                    if (id == p5440->targets[j].character.id) {
-                        goto next_chr; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                }
-                switch (MsGetChrModelID(id)) {
-                case 0x106A:
-                case 0x10F8:
-                case 0x10FA:
-                    break;
-                default:
-                    MsSetChrVisible(*list, 0);
-                    break;
-                }
-            }
-next_chr:
-            ;
+            hide_bystander(p5440, list);
         }
         s1->state++;
         /* fallthrough */

@@ -37,7 +37,7 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance(float *, float *);
 extern void effect_chr_path_start(P8CharacterPath *, s32, float *, float, float, float, s32);
-extern void effect_color_flash_start(void *, s32, s32);
+extern void effect_color_flash_start(ColorTrack *, s32);
 extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern void animated_particle_pool_init(void *, s32);
 
@@ -95,36 +95,15 @@ s32 bomb_self_destruct_scene_init(void) {
     effect_target_set_shade_color(-1, n, 2.0f, 0.3f, 0.3f);
 
     {
-        ColorTrack *s6510 = &D_01B06510;
-        u8 cff = 0xFF;
-        s32 dur;
-        u8 c80;
-        u8 c48;
-        ColorTrack *a0;
-        /* DEBT(ORDER): Keep s6510, cff live across this instruction boundary. */
-        __asm__("" : "+r"(cff) : "r"(s6510));
-        dur = n + 5;
-        c80 = 0x80;
-        c48 = 0x48;
-        /* DEBT(ORDER): Keep dur, c80 live across this instruction boundary. */
-        __asm__("" : "+r"(c80), "+r"(c48) : "r"(cff), "r"(dur));
-        s6510->start[0] = cff;
-        a0 = s6510;
-        /* DEBT(ORDER): Preserve the order of writes to the effect state. */
-        *(volatile u8 *)&s6510->start[3] = c80;
-        *(volatile s32 *)&s6510->delay = dur;
-        *(volatile u8 *)&s6510->blend = c48;
-        *(volatile u8 *)&s6510->start[2] = cff;
-        *(volatile u8 *)&s6510->start[1] = cff;
-        s6510->end[3] = 0;
-        s6510->end[2] = 0;
-        s6510->end[1] = 0;
-        s6510->end[0] = 0;
-        /* DEBT(ORDER): Keep s6510, s6510->end[0] live across this instruction boundary. */
-        __asm__("" : "+r"(s6510) : "r"(c80), "r"(c80), "r"(c48));
-        s6510->fix = 0;
-        effect_color_flash_start(a0, 0x14, dur);
-        D_01B06630 = s6510->delay;
+        ColorTrack *flash = &D_01B06510;
+        flash->start[0] = flash->start[1] = flash->start[2] = 0xFF;
+        flash->start[3] = 0x80;
+        flash->delay = n + 5;
+        flash->blend = 0x48;
+        flash->end[0] = flash->end[1] = flash->end[2] = flash->end[3] = 0;
+        flash->fix = 0;
+        effect_color_flash_start(flash, 0x14);
+        D_01B06630 = flash->delay;
     }
     t = 16;
     if (6 >= n) {
