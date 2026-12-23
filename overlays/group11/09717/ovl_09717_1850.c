@@ -10,7 +10,7 @@ extern void effect_list_pool_init(void);
 extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 
-int ovl_09717_1850(int a0)
+int tanker_explosion_init(int a0)
 {
     g_ovl_9880 = a0;
     effect_save_screen_color();

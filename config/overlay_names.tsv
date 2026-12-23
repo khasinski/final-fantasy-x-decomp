@@ -2209,3 +2209,36 @@ overlays/group11/09579/ovl_09579_open_0b68.c	func_01B00B68	aqua_breath_ring_part
 overlays/group11/09579/ovl_09579_open_0b68.c	func_01B00EA8	aqua_breath_ring_sweep_seq	open_ring_spawn.inc.c initial breath sweep step before rcef_arc_wave_emitter_task
 overlays/group11/09579/ovl_09579_parts2.c	func_01B017E0	aqua_breath_target_hit_wait_seq	Polls per-target hit flag array, triggers rcefSetDamage(tgt, 0) and spawns target splash task
 overlays/group11/09579/ovl_09579_parts2.c	func_01B01898	aqua_breath_target_splash_seq	Plays SE 1 and attaches scale-0.18 splash particle (0, 0) to hit target opt 6
+overlays/group11/09717/ovl_09717_1850.c	ovl_09717_1850	tanker_explosion_init	Initializes pools, clears VRAM, and queues OEF2 textures/CLUTs (0..14) and sounds for 09717 Tanker Explosion
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1a20	tanker_explosion_start	Configures work buffers, particle manager, two EffectScripts, animated particle pool, and enqueues update tasks
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1b60	tanker_explosion_script_update_task	Runs both EffectScripts each frame; when script 2 ends marks done, frees all particles, and frees task
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1be8	tanker_explosion_particle_update_task	Updates P8PppMgr each frame and calls MsEffectTerminate once particles drain and done flag is set
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1c50	tanker_explosion_reset_done_flag	Resets g_ovl_998c->w5EC4 completion flag to 0
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1c60	tanker_explosion_free_all_particles	Frees all active particles in g_ovl_9888 via particle_mgr_free_all
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1c70	tanker_explosion_spawn_debris_particle	Allocates an AnimatedParticleSlot for shape 9 at bone 10 with random XZ spread, upward velocity, and gravity
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1db8	tanker_explosion_start_table_particle	Starts particle slot objs[idx] using parameters, position, and fC4 from g_tbl_0660[idx]
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1e40	tanker_explosion_evt_start_particle	EffectScript event callback starting table particle e->w2C
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1e48	tanker_explosion_evt_free_particle	EffectScript event callback freeing table particle objs[e->w30]
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1e70	tanker_explosion_camera_front_cb	Particle update callback positioning object 5 units in front of inverted camera matrix scaled by depth
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1f20	tanker_explosion_start_white_flash	Attaches camera-front callback to objs[0] and starts white flash-in/flash-out tracks flashes[0..1]
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_1ff8	tanker_explosion_start_afterglow_flash	Starts 45-frame gray fade-out color flash track flashes[2]
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2048	tanker_explosion_particle_fade_step	Decrements particle timer w120, linearly fades color channels h70..h76 over last n frames, sets end flag 0x4000
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_20a0	tanker_explosion_fade_64f_cb	Particle callback calling tanker_explosion_particle_fade_step with 64-frame fade
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_20a8	tanker_explosion_start_fading_particle	Starts table particle idx with 144-frame timer and 64-frame fade callback
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_20d8	tanker_explosion_start_scaled_fading_particle	Starts table particle idx with randomized scale (0.6..0.9), 144-frame timer, and 64-frame fade
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2150	tanker_explosion_start_blast_cluster_a	Starts first explosion cluster (fading slots 3..6 and random-scaled slots 7..9)
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2198	tanker_explosion_start_blast_cluster_b	Starts second explosion cluster (fading slots 11..12)
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_21b8	tanker_explosion_sync_scroll_cb	Particle callback syncing obj->fE4 to shared g_ovl_998c->f5EC0 value
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_21d0	tanker_explosion_start_scroll_particle	Starts table particle idx with tanker_explosion_sync_scroll_cb
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_21f8	tanker_explosion_start_long_fading_particle	Starts table particle idx with 194-frame (0xC2) timer and 64-frame fade
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2228	tanker_explosion_start_main_blast_wave	Starts main blast wave (long-fading slots 15..16 and scroll-synced slots 19..28)
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2298	tanker_explosion_sync_scroll_fade_16f_cb	Particle callback syncing obj->fE4 to f5EC0 and running 16-frame fade
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_22b8	tanker_explosion_evt_spawn_burst_pair	EffectScript event callback spawning paired type-5 and 36f-fading type-7 bursts at g_tbl_0c20[e->w34]
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_23e0	tanker_explosion_evt_start_shake	EffectScript event callback starting ParticleShake lights[e->w38] with curve from g_tbl_0d00
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2480	tanker_explosion_start_zoom_blur	Configures zoom blur parameters on g_ovl_998c->fade and starts 130-frame effect_zoom_blur_start
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_24e0	tanker_explosion_start_blur_fade_out	Starts 60-frame screen blur fade-out (80->0) on blur0
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2510	tanker_explosion_start_blur_fade_in	Starts 45-frame screen blur fade-in (0->60) on blur1
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2540	tanker_explosion_scroll_reset	Resets shared f5EC0 scroll parameter to 0.0f
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2550	tanker_explosion_scroll_step	Advances shared f5EC0 scroll parameter by 0.2f
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2578	tanker_explosion_scroll_set_60	Sets shared f5EC0 scroll parameter to 60.0f
+overlays/group11/09717/ovl_09717_1a20.c	ovl_09717_2590	tanker_explosion_scroll_set_78	Sets shared f5EC0 scroll parameter to 78.0f

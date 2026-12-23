@@ -135,12 +135,12 @@ extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_zoom_blur_start(void *, int);
 extern void effect_screen_blur_start(BlurTrack *, int);
 
-void ovl_09717_1b60(P8Task *a0);
-void ovl_09717_1be8(P8Task *);
-void ovl_09717_1c50(void);
-void ovl_09717_1c60(void);
+void tanker_explosion_script_update_task(P8Task *a0);
+void tanker_explosion_particle_update_task(P8Task *);
+void tanker_explosion_reset_done_flag(void);
+void tanker_explosion_free_all_particles(void);
 
-int ovl_09717_1a20(void)
+int tanker_explosion_start(void)
 {
     u8 *p;
     P8PppMgr *mgr;
@@ -157,20 +157,20 @@ int ovl_09717_1a20(void)
     mgr = &g_ovl_9888;
     mgr->cfg = P8ParticleConfig(&g_ovl_f140, 0);
     particle_mgr_init(mgr, g_data_0040, g_ovl_98c8, 0x100000);
-    ovl_09717_1c50();
+    tanker_explosion_reset_done_flag();
     effect_script_start(&g_ovl_98d0, g_data_0f40);
     effect_script_start(&g_ovl_9930, g_data_0f90);
-    t = effect_task_alloc(ovl_09717_1b60);
+    t = effect_task_alloc(tanker_explosion_script_update_task);
     t->group = 1;
     effect_task_enqueue(t);
     animated_particle_pool_init(p + 0x220000, 0x200);
-    t = effect_task_alloc(ovl_09717_1be8);
+    t = effect_task_alloc(tanker_explosion_particle_update_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void ovl_09717_1b60(P8Task *a0)
+void tanker_explosion_script_update_task(P8Task *a0)
 {
     Ovl09717Work *w;
 
@@ -180,12 +180,12 @@ void ovl_09717_1b60(P8Task *a0)
     effect_script_run(&g_ovl_98d0);
     if (effect_script_run(&g_ovl_9930)) {
         w->w5EC4 = 1;
-        ovl_09717_1c60();
+        tanker_explosion_free_all_particles();
         effect_task_free(a0);
     }
 }
 
-void ovl_09717_1be8(P8Task *task)
+void tanker_explosion_particle_update_task(P8Task *task)
 {
     Ovl09717Work *w;
 
@@ -195,17 +195,17 @@ void ovl_09717_1be8(P8Task *task)
     }
 }
 
-void ovl_09717_1c50(void)
+void tanker_explosion_reset_done_flag(void)
 {
     g_ovl_998c->w5EC4 = 0;
 }
 
-void ovl_09717_1c60(void)
+void tanker_explosion_free_all_particles(void)
 {
     particle_mgr_free_all(&g_ovl_9888);
 }
 
-void ovl_09717_1c70(void)
+void tanker_explosion_spawn_debris_particle(void)
 {
     AnimatedParticleSlot *p;
 
@@ -229,7 +229,7 @@ void ovl_09717_1c70(void)
     }
 }
 
-Ovl09717Obj *ovl_09717_1db8(int idx)
+Ovl09717Obj *tanker_explosion_start_table_particle(int idx)
 {
     OvlTbl660 *t;
     Ovl09717Obj *obj;
@@ -242,17 +242,17 @@ Ovl09717Obj *ovl_09717_1db8(int idx)
     return obj;
 }
 
-void ovl_09717_1e40(OvlEvt *e)
+void tanker_explosion_evt_start_particle(OvlEvt *e)
 {
-    ovl_09717_1db8(e->w2C);
+    tanker_explosion_start_table_particle(e->w2C);
 }
 
-void ovl_09717_1e48(OvlEvt *e)
+void tanker_explosion_evt_free_particle(OvlEvt *e)
 {
     particle_mgr_free(&g_ovl_9888, &g_ovl_998c->objs[e->w30]);
 }
 
-void ovl_09717_1e70(Ovl09717Obj *obj)
+void tanker_explosion_camera_front_cb(Ovl09717Obj *obj)
 {
     float m0[16];
     float m1[16];
@@ -274,13 +274,13 @@ void ovl_09717_1e70(Ovl09717Obj *obj)
     obj->f60 = f;
 }
 
-void ovl_09717_1f20(void)
+void tanker_explosion_start_white_flash(void)
 {
     Ovl09717Work *w;
     ColorTrack *fl;
 
     w = g_ovl_998c;
-    w->objs[0].p104 = ovl_09717_1e70;
+    w->objs[0].p104 = tanker_explosion_camera_front_cb;
     w->objs[0].b126 = 2;
 
     fl = &w->flashes[0];
@@ -308,7 +308,7 @@ void ovl_09717_1f20(void)
     effect_color_flash_start(fl, 15);
 }
 
-void ovl_09717_1ff8(void)
+void tanker_explosion_start_afterglow_flash(void)
 {
     ColorTrack *fl;
 
@@ -325,7 +325,7 @@ void ovl_09717_1ff8(void)
     effect_color_flash_start(fl, 45);
 }
 
-void ovl_09717_2048(Ovl09717Obj *obj, int n)
+void tanker_explosion_particle_fade_step(Ovl09717Obj *obj, int n)
 {
     int t;
     int v;
@@ -344,97 +344,97 @@ void ovl_09717_2048(Ovl09717Obj *obj, int n)
     }
 }
 
-void ovl_09717_20a0(Ovl09717Obj *obj)
+void tanker_explosion_fade_64f_cb(Ovl09717Obj *obj)
 {
-    ovl_09717_2048(obj, 64);
+    tanker_explosion_particle_fade_step(obj, 64);
 }
 
-void ovl_09717_20a8(int idx)
+void tanker_explosion_start_fading_particle(int idx)
 {
     Ovl09717Obj *obj;
 
-    obj = ovl_09717_1db8(idx);
-    obj->p104 = ovl_09717_20a0;
+    obj = tanker_explosion_start_table_particle(idx);
+    obj->p104 = tanker_explosion_fade_64f_cb;
     obj->w120 = 0x90;
 }
 
-void ovl_09717_20d8(int idx)
+void tanker_explosion_start_scaled_fading_particle(int idx)
 {
     Ovl09717Obj *obj;
     float f;
 
-    obj = ovl_09717_1db8(idx);
+    obj = tanker_explosion_start_table_particle(idx);
     f = (op_random_p(0.5f) + 1.0f) * 0.6f;
     obj->f6C = f;
     obj->f68 = f;
     obj->f64 = f;
     obj->f60 = f;
-    obj->p104 = ovl_09717_20a0;
+    obj->p104 = tanker_explosion_fade_64f_cb;
     obj->w120 = 0x90;
 }
 
-void ovl_09717_2150(void)
+void tanker_explosion_start_blast_cluster_a(void)
 {
-    ovl_09717_20a8(3);
-    ovl_09717_20a8(4);
-    ovl_09717_20a8(5);
-    ovl_09717_20a8(6);
-    ovl_09717_20d8(7);
-    ovl_09717_20d8(8);
-    ovl_09717_20d8(9);
+    tanker_explosion_start_fading_particle(3);
+    tanker_explosion_start_fading_particle(4);
+    tanker_explosion_start_fading_particle(5);
+    tanker_explosion_start_fading_particle(6);
+    tanker_explosion_start_scaled_fading_particle(7);
+    tanker_explosion_start_scaled_fading_particle(8);
+    tanker_explosion_start_scaled_fading_particle(9);
 }
 
-void ovl_09717_2198(void)
+void tanker_explosion_start_blast_cluster_b(void)
 {
-    ovl_09717_20a8(11);
-    ovl_09717_20a8(12);
+    tanker_explosion_start_fading_particle(11);
+    tanker_explosion_start_fading_particle(12);
 }
 
-void ovl_09717_21b8(Ovl09717Obj *obj)
+void tanker_explosion_sync_scroll_cb(Ovl09717Obj *obj)
 {
     obj->fE4 = g_ovl_998c->f5EC0;
 }
 
-void ovl_09717_21d0(int idx)
+void tanker_explosion_start_scroll_particle(int idx)
 {
     Ovl09717Obj *obj;
 
-    obj = ovl_09717_1db8(idx);
-    obj->p104 = ovl_09717_21b8;
+    obj = tanker_explosion_start_table_particle(idx);
+    obj->p104 = tanker_explosion_sync_scroll_cb;
 }
 
-void ovl_09717_21f8(int idx)
+void tanker_explosion_start_long_fading_particle(int idx)
 {
     Ovl09717Obj *obj;
 
-    obj = ovl_09717_1db8(idx);
-    obj->p104 = ovl_09717_20a0;
+    obj = tanker_explosion_start_table_particle(idx);
+    obj->p104 = tanker_explosion_fade_64f_cb;
     obj->w120 = 0xC2;
 }
 
-void ovl_09717_2228(void)
+void tanker_explosion_start_main_blast_wave(void)
 {
-    ovl_09717_21f8(15);
-    ovl_09717_21f8(16);
-    ovl_09717_21d0(19);
-    ovl_09717_21d0(20);
-    ovl_09717_21d0(21);
-    ovl_09717_21d0(22);
-    ovl_09717_21d0(23);
-    ovl_09717_21d0(24);
-    ovl_09717_21d0(25);
-    ovl_09717_21d0(26);
-    ovl_09717_21d0(27);
-    ovl_09717_21d0(28);
+    tanker_explosion_start_long_fading_particle(15);
+    tanker_explosion_start_long_fading_particle(16);
+    tanker_explosion_start_scroll_particle(19);
+    tanker_explosion_start_scroll_particle(20);
+    tanker_explosion_start_scroll_particle(21);
+    tanker_explosion_start_scroll_particle(22);
+    tanker_explosion_start_scroll_particle(23);
+    tanker_explosion_start_scroll_particle(24);
+    tanker_explosion_start_scroll_particle(25);
+    tanker_explosion_start_scroll_particle(26);
+    tanker_explosion_start_scroll_particle(27);
+    tanker_explosion_start_scroll_particle(28);
 }
 
-void ovl_09717_2298(Ovl09717Obj *obj)
+void tanker_explosion_sync_scroll_fade_16f_cb(Ovl09717Obj *obj)
 {
     obj->fE4 = g_ovl_998c->f5EC0;
-    ovl_09717_2048(obj, 16);
+    tanker_explosion_particle_fade_step(obj, 16);
 }
 
-void ovl_09717_22b8(OvlEvt *e)
+void tanker_explosion_evt_spawn_burst_pair(OvlEvt *e)
 {
     Ovl09717Obj *obj;
     float *pos;
@@ -453,11 +453,11 @@ void ovl_09717_22b8(OvlEvt *e)
     f = (op_random(0.1f) + 1.0f) * 0.3f;
     particle_mgr_start(&g_ovl_9888, obj, 7, 30, 0, 0, f);
     MMI_COPY_VEC_A3(obj->pos, pos);
-    obj->p104 = ovl_09717_2298;
+    obj->p104 = tanker_explosion_sync_scroll_fade_16f_cb;
     obj->w120 = 36;
 }
 
-void ovl_09717_23e0(OvlEvt *e)
+void tanker_explosion_evt_start_shake(OvlEvt *e)
 {
     ParticleShake *lt;
     OvlTblD00 *t;
@@ -477,7 +477,7 @@ void ovl_09717_23e0(OvlEvt *e)
     lt->curve[1][2] = t->f14;
 }
 
-void ovl_09717_2480(void)
+void tanker_explosion_start_zoom_blur(void)
 {
     OvlFadeObj *f;
 
@@ -495,7 +495,7 @@ void ovl_09717_2480(void)
     effect_zoom_blur_start(f, 0x82);
 }
 
-void ovl_09717_24e0(void)
+void tanker_explosion_start_blur_fade_out(void)
 {
     BlurTrack *b = &g_ovl_998c->blur0;
     b->onFinish = 0;
@@ -505,7 +505,7 @@ void ovl_09717_24e0(void)
     effect_screen_blur_start(b, 60);
 }
 
-void ovl_09717_2510(void)
+void tanker_explosion_start_blur_fade_in(void)
 {
     BlurTrack *b = &g_ovl_998c->blur1;
     b->onFinish = 0;
@@ -515,22 +515,22 @@ void ovl_09717_2510(void)
     effect_screen_blur_start(b, 45);
 }
 
-void ovl_09717_2540(void)
+void tanker_explosion_scroll_reset(void)
 {
     g_ovl_998c->f5EC0 = 0.0f;
 }
 
-void ovl_09717_2550(void)
+void tanker_explosion_scroll_step(void)
 {
     g_ovl_998c->f5EC0 += 0.2f;
 }
 
-void ovl_09717_2578(void)
+void tanker_explosion_scroll_set_60(void)
 {
     g_ovl_998c->f5EC0 = 60.0f;
 }
 
-void ovl_09717_2590(void)
+void tanker_explosion_scroll_set_78(void)
 {
     g_ovl_998c->f5EC0 = 78.0f;
 }
