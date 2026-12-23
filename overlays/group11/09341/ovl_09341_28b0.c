@@ -38,8 +38,8 @@ typedef struct {
 
 void EgoChrOvr_build_mdc(Arg28B0 *s0)
 {
-    register OvlObj_09341_28b0 *v1 __asm__("$3") = s0->obj; /* DEBT(REG): pin to match ee-gcc register allocation */
-    register void *a0 __asm__("$4") = s0->w04; /* DEBT(REG): pin to match ee-gcc register allocation */
+    OvlObj_09341_28b0 *v1 = s0->obj;
+    void *a0 = s0->w04;
     OvlSub_09341_28b0 *v0 = v1->p88;
     struct Chr *s1;
 
