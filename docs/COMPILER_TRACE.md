@@ -14,6 +14,10 @@ python3 -P tools/ctrace.py overlays/group11/09206/ovl_09206_a930.c effect_script
 barrier forces, so it is the place to look for the difference. Both versions use the
 headers of the working tree, so do not change a header in the same experiment.
 
+`--try variants.c` compiles many versions of the function inside its unit and ranks
+them by their distance from the matching code. The file holds complete
+definitions, each after a line `//// title`, with helper functions if needed.
+
 ## Setup
 
 The tool needs `build/ctrace/cc1`, a build of the game's compiler that writes the
