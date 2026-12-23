@@ -4,12 +4,6 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vu0.h"
-static inline void copy_vec(void *src, void *dst)
-{
-    /* DEBT(ORDER): Keep lq/sq split so ee-gcc emits src addiu s0,s0,48 before dst addiu s1,s1,3040 (merging swaps their order). */
-    MMI_COPY_LQ_A3_SRC(src);
-    MMI_COPY_SQ_A3(dst);
-}
 
 typedef struct {
     u8 pad00[0xBE0];
@@ -44,7 +38,7 @@ void yojimbo_summon_camera_init(void)
     m->useTransform = 1;
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixY(m, m, s->fE08);
-    copy_vec(s->vecBE0, m->transform.m[3]);
+    MMI_COPY_VEC_A3(m->transform.m[3], s->vecBE0);
 }
 
 void dark_yojimbo_summon_scene_cleanup(void)

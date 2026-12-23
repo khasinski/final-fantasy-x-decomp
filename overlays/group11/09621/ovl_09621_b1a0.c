@@ -1,43 +1,27 @@
-#include "vu0.h"
+#include "ego_bg_val_l.h"
 #include "vu0_overlay.h"
 
+/* Arguments of EgoBgValL_start_fade, see ego_bg_val_l_start_fade. */
 typedef struct {
-    u8 pad00[0x20];
-    float start[4];
-    float end[4];
-    float delta[4];
-    float start2[4];
-    float end2[4];
-    float delta2[4];
-    u8 pad80[0x50];
-    float duration;
-    int tick;
-    u8 padD8[0x10];
-    unsigned flags;
-} VectorTransition;
+    EgoBgValL *light;
+    int mode;
+    float rate;
+} BgScaleFade;
 
-typedef struct {
-    VectorTransition *transition;
-    int enabled;
-    float duration;
-} TransitionCommand;
-
-void EgoBgValL_start_fade(TransitionCommand *command)
+/* With `mode` the scales approach their targets by the share `rate` of the rest in every frame. */
+void EgoBgValL_start_fade(void *message)
 {
-    VectorTransition *transition = command->transition;
-    int enabled = command->enabled;
-    transition->duration = command->duration;
-    transition->tick = 0;
-    if (enabled) {
-        transition->flags |= 1;
+    BgScaleFade *arg = message;
+    EgoBgValL *light = arg->light;
+    int mode = arg->mode;
+
+    light->rate = arg->rate;
+    light->progress = 0.0f;
+    if (mode) {
+        light->flags |= 1;
     } else {
-        float *nextStart = transition->start2;
-        float *delta = transition->delta;
-        float *end = transition->end;
-        float *start = transition->start;
-        float *nextDelta = transition->delta2;
-        float *nextEnd = transition->end2;
-        transition->flags &= ~1U;
-        OVL_SUB_XYZW_2_NR(delta, end, start, nextDelta, nextEnd, nextStart);
+        light->flags &= ~1;
+        OVL_SUB_XYZW_2_NR(&light->scaleDelta, &light->targetScale, &light->scale, &light->fogScaleDelta,
+                          &light->targetFogScale, &light->fogScale);
     }
 }

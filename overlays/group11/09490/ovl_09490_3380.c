@@ -27,8 +27,7 @@ void reels_aurochs_ground_aura_start(void) {
     P8PObj *w = &s->objects[17];
 
     particle_mgr_start(&D_01B0B2D0, w, 0x11, 0, 0, 0, 0.2f);
-    MMI_COPY_LQ_A3(&w->trans, &s->origin);
-    TRAIL_SQ_A3(&w->trans, &s->origin);
+    MMI_COPY_VEC_A3(&w->trans, &s->origin);
     w->rot.v.y = s->yaw;
     w->offset.v.z = -17.0f;
 }

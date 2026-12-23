@@ -997,7 +997,6 @@ Chr *Ch_Allocate2(s32 id, s32 v)
     return chr;
 }
 
-/* DEBT(CAST) */
 void Ch_CbMapping(Chr *chr, ChrParam *blk)
 {
     s32 i;
@@ -1005,7 +1004,7 @@ void Ch_CbMapping(Chr *chr, ChrParam *blk)
     char *name = blk->identity.text.name;
 
     hdr = blk->hdr;
-    chr->id = (u16)blk->id;
+    chr->id = blk->id;
     chr->name = name;
     chr->hdr = hdr;
     if (chr->ents != 0) {

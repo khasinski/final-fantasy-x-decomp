@@ -1,98 +1,106 @@
 #include "model_node.h"
-
 #include "ovl_resident.h"
 #include "externs.h"
+
 extern u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
-
 extern void Ch_TextureLoadClut(struct Chr *, s32);
-extern void EgoNode_detach(void *);
 
+/* OpMdDrawReq as plain words. */
 typedef struct {
-    float matrix[16];
-    float colors[4][4];
-    float positions[20];
-} DrawFrame_09558;
+    s32 flags;
+    void *workBuffer;
+    u16 drawId, pad0A;
+    u32 textureOffsets;
+    s32 u, v;
+    u32 color, specular;
+    void *matrix, *lightColors, *lightPositions, *localMatrix;
+    void *viewMatrix;
+    u8 *packet;
+    void *positions, *normals;
+    u32 x40;
+    void *secondMatrix;
+    u32 x48;
+    u8 baseLevel, lightLevel;
+    u8 pad4E[0x22];
+} __attribute__((aligned(8))) NodeDrawRequest;
 
-void EgoChrOvr_visit(EgoIter *visit) {
-    DrawFrame_09558 frame;
+/* Returns the vector that was written, like the other vector helpers. */
+static __inline__ EgoFloat4 *vec_copy(EgoFloat4 *out, EgoFloat4 *in)
+{
+    sceVu0CopyVector(out, in);
+    return out;
+}
+
+void EgoChrOvr_visit(EgoIter *visit)
+{
+    float matrix[4][4];
+    EgoFloat4 colors[4];
+    EgoFloat4 positions[5];     /* the renderer reads four, nothing uses the last */
     NodeDrawRequest pkt;
     EgoIter transformVisit;
     EgoIter lightVisit;
-    CharacterDraw *detach[1];
-    CharacterDraw *restore[1];
-    CharacterDraw *draw;
+
     EgoVisitChildren(visit);
     if (visit->done & 1) {
-        draw = (CharacterDraw *)visit->cur;
+        CharacterDraw *draw = (CharacterDraw *)visit->cur;
+
         if (draw->delay-- <= 0) {
             if (((u8 *)&draw->color)[3] != 0) {
                 transformVisit.cur = &draw->transform->node;
                 transformVisit.mark = visit->mark;
                 EgoVisitNode(&transformVisit);
-
                 lightVisit.cur = &draw->light->node;
                 lightVisit.mark = visit->mark;
                 EgoVisitNode(&lightVisit);
 
-                Ch_TextureLoadImage(draw->source->character, -1);
-                {
-                    /* DEBT(REG): Address the light buffer through sp without an extra saved register. */
-                    register DrawFrame_09558 *base __asm__("$29") = &frame;
-                    /* DEBT(FAKE): Keep the stack base live across the character call so the positions address is recomputed. */
-                    __asm__("" : "+r"(base));
-                    Ch_TextureLoadClut(draw->source->character, -1);
+                Ch_TextureLoadImage(draw->source->chr, -1);
+                Ch_TextureLoadClut(draw->source->chr, -1);
 
-                    frame.colors[0][0] = 255.0f;
-                    frame.colors[0][1] = 192.0f;
-                    frame.colors[0][2] = 128.0f;
-                    frame.colors[0][3] = 1.0f;
-                    sceVu0CopyVector(base->positions, &draw->light->v);
-                }
-
-                pkt.x1C = 0;
+                /* One point light. */
+                colors[0].x = 255.0f;
+                colors[0].y = 192.0f;
+                colors[0].z = 128.0f;
+                colors[0].w = 1.0f;
+                vec_copy(&positions[0], &draw->light->v);
+                pkt.specular = 0;
                 pkt.flags = 0x5C;
-                pkt.x0C = 0;
+                pkt.textureOffsets = 0;
                 pkt.u = 0;
                 pkt.v = 0;
                 pkt.drawId = 0x44;
-                frame.positions[3] = 0.035f;
-                pkt.packetStart = g_SgPacketPtr;
+                positions[0].w = 0.035f;
+                pkt.workBuffer = g_SgPacketPtr;
                 pkt.color = draw->color;
-                frame.colors[1][3] = 0.0f;
-                frame.colors[1][2] = 0.0f;
-                frame.colors[1][1] = 0.0f;
-                frame.colors[1][0] = 0.0f;
-                frame.colors[2][3] = 0.0f;
-                frame.colors[2][2] = 0.0f;
-                frame.colors[2][1] = 0.0f;
-                frame.colors[2][0] = 0.0f;
-                frame.colors[3][3] = 0.0f;
-                frame.colors[3][2] = 0.0f;
-                frame.colors[3][1] = 0.0f;
-                frame.colors[3][0] = 0.0f;
-                pkt.points = 0;
-                pkt.x3C = 0;
+                colors[1].w = 0.0f;
+                colors[1].z = 0.0f;
+                colors[1].y = 0.0f;
+                colors[1].x = 0.0f;
+                colors[2].w = 0.0f;
+                colors[2].z = 0.0f;
+                colors[2].y = 0.0f;
+                colors[2].x = 0.0f;
+                colors[3].w = 0.0f;
+                colors[3].z = 0.0f;
+                colors[3].y = 0.0f;
+                colors[3].x = 0.0f;
+                pkt.positions = 0;
+                pkt.normals = 0;
                 pkt.x40 = 0;
-                sceVu0MulMatrix(frame.matrix, D_01B00B40, draw->transform->mA0);
+                sceVu0MulMatrix(matrix, D_01B00B40, draw->transform->mA0);
 
-                pkt.lightColors = frame.colors;
-                pkt.lightPositions = frame.positions;
-                pkt.matrix = frame.matrix;
-                pkt.x44 = 0;
-                pkt.localMatrix = frame.matrix;
-                {
-                    u8 *packet = D_01B00048;
-                    pkt.baseLevel = draw->baseLevel;
-                    pkt.lightLevel = draw->lightLevel;
-                    pkt.packet = packet;
-                }
-                D_01B00048 = op1_mdc_draw(draw->model, nodeRequest(&pkt), draw->transform->mA0, 0, 0);
+                pkt.lightColors = colors;
+                pkt.lightPositions = positions;
+                pkt.matrix = matrix;
+                pkt.secondMatrix = 0;
+                pkt.localMatrix = matrix;
+                pkt.baseLevel = draw->baseLevel;
+                pkt.lightLevel = draw->lightLevel;
+                pkt.packet = D_01B00048;
+                D_01B00048 = op1_mdc_draw(draw->model, (OpMdDrawReq *)&pkt, draw->transform->mA0, 0, 0);
             }
             if (draw->flags & RESTORE_CHARACTER) {
-                detach[0] = draw;
-                EgoNode_detach(detach);
-                restore[0] = draw;
-                EgoChrOvr_cleanup_norm(restore);
+                ego_node_detach(&draw->node);
+                ego_chr_ovr_cleanup_norm(draw);
             }
         }
     }

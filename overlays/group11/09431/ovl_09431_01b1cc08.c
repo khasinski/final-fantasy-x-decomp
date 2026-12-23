@@ -1,7 +1,7 @@
 #include "total_annihilation.h"
 #include "ovl_resident.h"
 
-void total_annihilation_damage_seq_start(DamageSequence *w, LaserTargets *targets)
+void total_annihilation_damage_seq_start(DamageSequence *w, EgoTgts *targets)
 {
     int unused;
     int i;
@@ -12,7 +12,9 @@ void total_annihilation_damage_seq_start(DamageSequence *w, LaserTargets *target
 
     w->pending = 0;
     for (i = 0; i < targets->count; i++) {
-        w->weights[i] = MsGetDamageInfo(D_01B00730, LASER_TARGET(targets, i)->chr.id, &unused, &unused, &unused) - 2;
+        EgoChr *target = &targets->chrs[i];
+
+        w->weights[i] = MsGetDamageInfo(D_01B00730, target->id, &unused, &unused, &unused) - 2;
         w->pending += w->weights[i];
     }
     total = w->pending;

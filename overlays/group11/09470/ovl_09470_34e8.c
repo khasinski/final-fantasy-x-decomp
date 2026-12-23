@@ -96,7 +96,7 @@ retry:
     case 1:
         if (s3->w1C <= 0) {
             s3->w18 = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

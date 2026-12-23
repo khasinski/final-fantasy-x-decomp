@@ -13,7 +13,7 @@ retry:
         if (laser->arc.state >= 0x50) {
             ego_part_init(&laser->part, &D_01B00B28, &laser->mat, D_01B2E0D4, &D_01B2E0A8, 1);
             laser->state = 0x10;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -25,7 +25,7 @@ retry:
         if (laser->timer <= 0) {
             laser->emitter.active = 1;
             laser->state = 0x40;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -55,9 +55,9 @@ retry:
         if (fadeTimer <= 0) {
             if (laser->timer <= 0) {
                 laser->timer = 2;
-                laser->beam.fade += 3;
+                laser->beam.spriteCount += 3;
             }
-            if (laser->beam.fade >= 0x30) {
+            if (laser->beam.spriteCount >= 0x30) {
                 timer = 10;
                 laser->timer = timer;
                 laser->state++;
@@ -69,7 +69,7 @@ retry:
     case 0x44:
         if (laser->timer <= 0) {
             laser->state = 0x1000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

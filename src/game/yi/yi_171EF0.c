@@ -192,12 +192,9 @@ int yiMapGetSectionSize(YiMapHeader *hdr, int n, int total)
             i++;
             __asm__("" : "+r"(i)); /* DEBT(ORDER): increment the index before testing the section limit. */
         } while (i < YI_MAP_SECTIONS);
-        goto not_found; /* DEBT(GOTO): structured if/loop likely original */
-        return p[i] - *(int *)((n << 2) + (u8 *)p);
     } else {
         __asm__(""); /* DEBT(ORDER): keep the last-section path using the same table base. */
     }
-not_found:
     return total - *(int *)((n << 2) + (u8 *)p);
 }
 

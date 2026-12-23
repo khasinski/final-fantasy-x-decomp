@@ -1,55 +1,24 @@
 #ifndef FFX_09558_MODEL_NODE_H
 #define FFX_09558_MODEL_NODE_H
 
+#include "ffx/model_draw_types.h"
+#include "ffx/mdc_model.h"
+#include "ffx/oef2.h"
 #include "p6_overlay.h"
+#include "ego_init.h"
+#include "scene_translation.h"
 #include "p6_attach.h"
 #include "p6_visit.h"
-#include "ffx/mdc_model.h"
-#include "ffx/model_draw_types.h"
-
-/* These two callbacks use packed color and UV fields in the MDC request. */
-typedef struct {
-    s32 flags;
-    void *packetStart;
-    u16 drawId, pad0A;
-    u32 x0C;
-    s32 u, v;
-    u32 color, x1C;
-    void *matrix, *lightColors, *lightPositions, *localMatrix;
-    u32 pad30;
-    u8 *packet;
-    void *points, *x3C;
-    u32 x40, x44, x48;
-    u8 baseLevel, lightLevel;
-    u8 pad4E[0x22];
-} __attribute__((aligned(8))) NodeDrawRequest;
-
-static __inline__ OpMdDrawReq *nodeRequest(NodeDrawRequest *pkt)
-{
-    return (OpMdDrawReq *)pkt;
-}
-
-typedef struct {
-    EgoNode node;
-    u8 pad1C[0x38];
-    s32 animation;
-    struct Chr *character;
-} CharacterNode;
-
-typedef struct {
-    CharacterNode *source;
-    s32 restore;
-} CharacterMessage;
 
 typedef struct {
     EgoNode node;
     u8 pad1C[4];
     float matrix[4][4];
     s32 pair[2];
-    CharacterNode *source;
+    EgoChr *source;
     EgoStdMat *transform;
     EgoVec *light;
-    void *resource;
+    Oef2Texture *texture;
     MdcHdr *model;
     u32 color;
     u8 baseLevel, lightLevel;
@@ -69,45 +38,42 @@ enum { RESTORE_CHARACTER = 0x10 };
 typedef struct {
     CharacterDraw *draw;
     EgoNode *parent;
-    CharacterNode *source;
+    EgoChr *source;
     EgoStdMat *transform;
     EgoVec *light;
-    void *resource;
+    Oef2Texture *texture;
 } CharacterInit;
 
 typedef struct {
     CharacterDraw *draw;
     MdcHdr *buffer;
     s32 size;
-    s32 w0C, w10;
+    s32 imageAddress, clutAddress; /* in words, 64 times the base; not read here */
     s32 mode;
     void *work;
-    s32 flags;
+    s32 hide;                   /* leave out the hidden parts */
 } ModelBuild;
 
+/* Second model over the character that glows. */
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     s32 timer, pulses;
-    CharacterNode *source;
+    EgoChr *source;
     u8 pad28[8];
     CharacterDraw draw;
-    EgoVec light;
-    float f110, f114, f118;
+    SceneTranslation light;
 } CharacterEffect;
 
-typedef struct {
-    void *task;
-    CharacterEffect *work;
-} CharacterTask;
-
+/* Mesh of the effect file, see OmdH. */
 typedef struct {
     u8 pad00[8];
-    s32 pointsOffset, offset0C;
+    s32 positions, normals;     /* offsets from the start of the mesh */
     u8 pad10[6];
     u16 drawId;
 } MeshData;
 
+/* EgoOmd as the runtime sees it, with the color as one word. */
 typedef struct {
     EgoNode node;
     EgoStdMat *transform;
@@ -122,26 +88,21 @@ typedef struct {
     MeshData *mesh;
 } MeshInit;
 
+/* Needle that flies away from the character. */
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     s32 timer;
     EgoStdMat transform;
     EgoVec position;
     EgoVec scale;
-    MeshDraw draw;
+    EgoOmd draw;
 } MeshEffect;
 
-typedef struct {
-    void *task;
-    MeshEffect *work;
-} MeshTask;
-
-void passado_needle_mesh_task(MeshTask *);
+void passado_needle_mesh_task(EgoTaskCall *);
 void passado_needle_mesh_start(MeshEffect *, EgoStdMat *, EgoVec *);
-void EgoOmd_init(MeshInit *);
-void func_01B06FE0(CharacterMessage *);
-void passado_chr_glow_task(CharacterTask *);
+void EgoChr_set_draw_en_effect(void *);
+void passado_chr_glow_task(EgoTaskCall *);
 void EgoChrOvr_restore_chr(CharacterDraw **);
 void EgoChrOvr_build_mdc(ModelBuild *);
 void EgoChrOvr_init(CharacterInit *);
@@ -149,5 +110,59 @@ s32 EgoChrOvr_cleanup_norm(CharacterDraw **);
 s32 Ch_TextureSetImageBase(struct Chr *, s32, s32);
 s32 Ch_TextureSetClutBase(struct Chr *, s32, s32);
 s32 Ch_SetCalcNorm(struct Chr *, s32);
+
+/* 0 sets the flag of Ch_DrawEnEffect for the character, 1 clears it. */
+static __inline__ void ego_chr_set_draw_en_effect(EgoChr *chr, s32 off)
+{
+    struct {
+        void *chr;              /* DEBT(TYPE): as an EgoChr * the stores of EgoChrOvr_init get another order */
+        s32 off;
+    } m;
+    m.chr = chr;
+    m.off = off;
+    EgoChr_set_draw_en_effect(&m);
+}
+
+/* Draws the character a second time with `texture`; `light` is the position of the light. */
+static __inline__ void ego_chr_ovr_init(CharacterDraw *draw, EgoNode *parent, EgoChr *source, EgoStdMat *transform,
+                                        EgoVec *light, Oef2Texture *texture)
+{
+    CharacterInit m;
+    m.draw = draw;
+    m.parent = parent;
+    m.source = source;
+    m.transform = transform;
+    m.light = light;
+    m.texture = texture;
+    EgoChrOvr_init(&m);
+}
+
+/* Builds the packets of the model in `buffer`; `work` is scratch memory. */
+static __inline__ void ego_chr_ovr_build_mdc(CharacterDraw *draw, MdcHdr *buffer, s32 size, s32 imageAddress,
+                                             s32 clutAddress, s32 mode, void *work, s32 hide)
+{
+    ModelBuild m;
+    m.draw = draw;
+    m.buffer = buffer;
+    m.size = size;
+    m.imageAddress = imageAddress;
+    m.clutAddress = clutAddress;
+    m.mode = mode;
+    m.work = work;
+    m.hide = hide;
+    EgoChrOvr_build_mdc(&m);
+}
+
+static __inline__ void ego_chr_ovr_cleanup_norm(CharacterDraw *draw)
+{
+    CharacterDraw *m = draw;
+    EgoChrOvr_cleanup_norm(&m);
+}
+
+static __inline__ void ego_chr_ovr_restore_chr(CharacterDraw *draw)
+{
+    CharacterDraw *m = draw;
+    EgoChrOvr_restore_chr(&m);
+}
 
 #endif

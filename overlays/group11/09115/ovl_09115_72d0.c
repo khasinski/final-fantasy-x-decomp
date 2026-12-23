@@ -24,6 +24,7 @@ void EgoAncBld_visit(EgoIter *arg)
     EgoAncBld *st;
     s32 k;
     s32 i;
+    s32 rnd;
 
     EgoVisitChildren(arg);
 
@@ -35,12 +36,10 @@ void EgoAncBld_visit(EgoIter *arg)
     if (st->age < 0.15f) {
         float center;
         float scale;
-        /* DEBT(REG): Keep random in $3 for the assignment from MsRnd(). */
-        register s32 random __asm__("$3");
         if (st->cooldown-- == 0) {
-            random = MsRnd();
-            spawn.count = ((random >> 2) & 31) + 16;
-            st->cooldown = (random & 3) + 1;
+            rnd = MsRnd();
+            spawn.count = ((rnd >> 2) & 31) + 16;
+            st->cooldown = (rnd & 3) + 1;
             spawn.ring = &st->ring;
             EgoRing_reserve(&spawn);
 
@@ -50,8 +49,6 @@ void EgoAncBld_visit(EgoIter *arg)
                 SpriteParticle *p = SpriteSegment(spawn.segments[k]);
                 for (i = 0; i < (s32)spawn.lengths[k]; i++, p++) {
                     float r;
-                    /* DEBT(REG): Keep rnd in $3 for the assignment from MsRnd(). */
-                    register u32 rnd __asm__("$3");
                     p->anim.frame = 0;
                     p->anim.timer = 0;
                     r = frnd() - center;

@@ -1,27 +1,19 @@
 #include "model_node.h"
 
 typedef struct {
-    CharacterDraw *obj;
-    int count;
-    u16 val;
-} Arg5DE0;
+    CharacterDraw *draw;
+    int frames;
+    int mode;
+} RampMessage;
 
-void EgoChrOvr_start_ramp(Arg5DE0 *a0)
+void EgoChrOvr_start_ramp(RampMessage *a0)
 {
-    CharacterDraw *o = a0->obj;
-    float cnt = (float)a0->count;
-    float one = 1.0f;
-    u32 flags;
-    u16 val;
-    s16 msgVal;
+    CharacterDraw *draw = a0->draw;
+    float step = 1.0f;
 
-    flags = o->flags;
-    o->progress = one;
-    flags |= 8;
-    msgVal = a0->val;
-    one = one / cnt;
-    val = msgVal;
-    o->flags = flags;
-    o->hA8 = val;
-    o->step = one;
+    draw->progress = step;
+    step /= a0->frames;
+    draw->hA8 = a0->mode;
+    draw->flags |= 8;
+    draw->step = step;
 }

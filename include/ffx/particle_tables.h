@@ -212,7 +212,7 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1);
 
 void Atel_NameToLang1(u8 *src, u8 *dst); /* as in q1.h */
 
-void *TOAdpStrFontS(void *list, void *p, int a, int b, int c); /* as in r4.h */
+void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style); /* as in r4.h */
 
 void *TOAddPktMesFontLStyle(void *list, void *a, int b, int c, int d); /* as in r4.h */
 
