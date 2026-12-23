@@ -4375,3 +4375,34 @@ overlays/group11/09114/ovl_09114_01b11f08.c	func_01B11F08	EgoMoveVec_reset	Reset
 overlays/group11/09114/ovl_09114_01b11f08.c	func_01B11F30	EgoMoveVec_init	Attaches EgoMoveVec node to parent, sets target pointer and scale 1.0f, and zeroes state fields.
 overlays/group11/09621/ovl_09621_b758.c	func_01B04328	EgoShake_start	Configures EgoShake amplitude/frequency/duration ranges and enables shake flags (matches 09557 EgoShake_start).
 overlays/group11/09621/ovl_09621_b758.c	func_01B043A8	EgoShake_init	Attaches EgoShake node to parent and zeroes shake flags and timer (matches 09557 EgoShake_init).
+overlays/group11/09245/ovl_09245_target_center.c	func_01B047E0	effect_calc_target_group_center	Averages battle positions of all active targets in a TargetGroup with ground-height fallback.
+overlays/group11/09301/ovl_09301_target_center.c	func_01B02590	effect_calc_target_group_center	Averages battle positions of all active targets in a TargetGroup with ground-height fallback.
+overlays/group11/09096/ovl_09096_project_depth.c	func_01B004E8	vu0_project_points_depth	Projects vertex arrays through two VU0 matrices and computes clamped screen-space depth values.
+overlays/group11/09293/ovl_09293_project_depth.c	func_01B00C58	vu0_project_points_depth	Projects vertex arrays through two VU0 matrices and computes clamped screen-space depth values.
+overlays/group11/09293/ovl_09293_fade_points.c	func_01B00B58	mesh_fade_points_by_spheres	Attenuates per-vertex opacity based on distance to a list of bounding fade spheres.
+overlays/group11/09397/ovl_09397_fade_points.c	func_01B016C0	mesh_fade_points_by_spheres	Attenuates per-vertex opacity based on distance to a list of bounding fade spheres.
+overlays/group11/09096/ovl_09096_draw_height_band_mesh.c	func_01B00588	mesh_draw_height_band	Draws a mesh with height-band alpha/color modulation across a character's vertical span.
+overlays/group11/09310/ovl_09310_textured_mesh.c	func_01B00AF0	mesh_draw_animated_uv	Draws a view-normal-mapped textured mesh with animated UV scroll via scratchpad GIF streaming.
+overlays/group11/09392/ovl_09392_textured_mesh.c	func_01B00E20	mesh_draw_animated_uv	Draws a view-normal-mapped textured mesh with animated UV scroll via scratchpad GIF streaming.
+overlays/group11/09397/ovl_09397_textured_mesh.c	func_01B00E90	mesh_draw_animated_uv	Draws a view-normal-mapped textured mesh with animated UV scroll via scratchpad GIF streaming.
+overlays/group11/09716/ovl_09716_textured_mesh.c	func_01B00CB0	mesh_draw_animated_uv	Draws a view-normal-mapped textured mesh with animated UV scroll via scratchpad GIF streaming.
+overlays/group11/09194/ovl_09194_trace_model.c	func_01B0A998	trail_trace_model_triangles	Intersects a directed ray with triangles of a transformed MDC model using scratchpad state.
+overlays/group11/09194/ovl_09194_draw_model_emitter.c	func_01B0A1B0	model_emitter_draw	Updates emitter particles and submits MDC model draw requests for each active instance.
+overlays/group11/09351/ovl_09351_particle_motion.c	func_01B052C0	hellfire_debris_particle_step	Advances Hellfire debris particle position, gravity velocity, and wrapped rotation angles.
+overlays/group11/09607/ovl_09607_particle_motion.c	func_01B03D30	hellfire_debris_particle_step	Advances Hellfire debris particle position, gravity velocity, and wrapped rotation angles.
+overlays/group11/09649/ovl_09649_particle_motion.c	func_01B03160	hellfire_debris_particle_step	Advances Hellfire debris particle position, gravity velocity, and wrapped rotation angles.
+overlays/group11/09607/ovl_09607_01b01718.c	ovl_09607_01b01718	hellfire_build_arena_bounds	Builds the oriented arena bounding OMD mesh via yiRectToOMD for Hellfire.
+overlays/group11/09656/ovl_09656_13d8.c	func_01B013D8	hellfire_build_arena_bounds	Builds the oriented arena bounding OMD mesh via yiRectToOMD for Hellfire.
+overlays/group11/09607/ovl_09607_01b04300.c	ovl_09607_01b04300	hellfire_emit_origin_sparks	Spawns up to 3 radial spark shape particles around the Hellfire origin.
+overlays/group11/09656/ovl_09656_3138.c	func_01B03138	hellfire_emit_origin_sparks	Spawns up to 3 radial spark shape particles around the Hellfire origin.
+overlays/group11/09474/ovl_09474_emitter_init.c	func_01B032B0	yojimbo_summon_flash_blur_start	Scales scene basis vectors and starts the color flash and blur track for Yojimbo summon.
+overlays/group11/09632/ovl_09632_emitter_init.c	func_01B02510	yojimbo_summon_flash_blur_start	Scales scene basis vectors and starts the color flash and blur track for Yojimbo summon.
+overlays/group11/09436/ovl_09436_init_splines.c	func_01B01EB8	energy_rain_start_beams	Initializes 16 cubic beam splines for Energy Rain, starts gray fade, and queues the beam update task.
+overlays/group11/09493/ovl_09493_init_splines.c	func_01B018F0	energy_rain_start_beams	Initializes 16 cubic beam splines for Energy Rain, starts gray fade, and queues the beam update task.
+overlays/group11/09437/ovl_09437_1f08.c	func_01B01F08	blitz_ace_bind_ball_props	Allocates blitzball/prop elements, disables clipping, and binds them via Ch_BindToElem for Blitz Ace.
+overlays/group11/09494/ovl_09494_1e98.c	func_01B01E98	blitz_ace_bind_ball_props	Allocates blitzball/prop elements, disables clipping, and binds them via Ch_BindToElem for Blitz Ace.
+overlays/group11/09114/ovl_09114_random_particle_update.c	func_01B0B538	ego_random_debris_particle_step	State-machine particle callback giving each debris model randomized VU0 velocity, gravity, and spin.
+overlays/group11/09614/ovl_09614_random_particle_update.c	func_01B0B4B8	ego_random_debris_particle_step	State-machine particle callback giving each debris model randomized VU0 velocity, gravity, and spin.
+overlays/group11/09641/ovl_09641_random_particle_update.c	func_01B0B5E8	ego_random_debris_particle_step	State-machine particle callback giving each debris model randomized VU0 velocity, gravity, and spin.
+overlays/group11/09196/ovl_09196_ribbon_battle_scene.c	func_01B07A38	anima_summon_scene_task	Main battle-scene state machine driving Anima summon camera, ribbons, and Ego tasks.
+overlays/group11/09577/ovl_09577_ribbon_battle_scene.c	func_01B07338	anima_summon_scene_task	Main battle-scene state machine driving Anima summon camera, ribbons, and Ego tasks.

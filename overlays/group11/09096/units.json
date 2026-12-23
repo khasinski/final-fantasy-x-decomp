@@ -13,7 +13,7 @@
       "D_01B054D0": "0x01B054D0",
       "D_01B05540": "0x01B05540",
       "D_01B05544": "0x01B05544",
-      "func_01B00588": "0x01B00588",
+      "mesh_draw_height_band": "0x01B00588",
       "effect_target_get_handle": "0x01B01BA0",
       "effect_target_get_yaw": "0x01B01C30",
       "effect_target_get_pos": "0x01B01D58",
@@ -33,7 +33,7 @@
           "D_01B054D0": "0x01B054D0",
           "D_01B05540": "0x01B05540",
           "D_01B05544": "0x01B05544",
-          "func_01B00588": "0x01B00588",
+          "mesh_draw_height_band": "0x01B00588",
           "effect_target_get_handle": "0x01B01BA0",
           "effect_target_get_yaw": "0x01B01C30",
           "effect_target_get_pos": "0x01B01D58",
@@ -53,7 +53,7 @@
           "D_01B054D0": "0x01B05410",
           "D_01B05540": "0x01B05480",
           "D_01B05544": "0x01B05484",
-          "func_01B00588": "0x01B00570",
+          "mesh_draw_height_band": "0x01B00570",
           "effect_target_get_handle": "0x01B01AE0",
           "effect_target_get_yaw": "0x01B01B70",
           "effect_target_get_pos": "0x01B01C98",
@@ -195,11 +195,11 @@
       "-malign-loops=3"
     ],
     "syms": {
-      "func_01B00588": "0x01B00588",
+      "mesh_draw_height_band": "0x01B00588",
       "effect_get_fog_params": "0x01B03C10",
       "effect_copy_screen_camera_mtx": "0x01B03428",
       "effect_get_light_dir_mtx": "0x01B035D8",
-      "func_01B004E8": "0x01B004E8",
+      "vu0_project_points_depth": "0x01B004E8",
       "effect_target_get_pos": "0x01B01D58",
       "effect_target_get_height": "0x01B02080"
     },
@@ -209,11 +209,11 @@
         "text_start": "0x01B00588",
         "text_end": "0x01B01340",
         "syms": {
-          "func_01B00588": "0x01B00588",
+          "mesh_draw_height_band": "0x01B00588",
           "effect_get_fog_params": "0x01B03C10",
           "effect_copy_screen_camera_mtx": "0x01B03428",
           "effect_get_light_dir_mtx": "0x01B035D8",
-          "func_01B004E8": "0x01B004E8",
+          "vu0_project_points_depth": "0x01B004E8",
           "effect_target_get_pos": "0x01B01D58",
           "effect_target_get_height": "0x01B02080"
         }
@@ -223,11 +223,11 @@
         "text_start": "0x01B00570",
         "text_end": "0x01B01328",
         "syms": {
-          "func_01B00588": "0x01B00570",
+          "mesh_draw_height_band": "0x01B00570",
           "effect_get_fog_params": "0x01B03B50",
           "effect_copy_screen_camera_mtx": "0x01B03368",
           "effect_get_light_dir_mtx": "0x01B03518",
-          "func_01B004E8": "0x01B004D0",
+          "vu0_project_points_depth": "0x01B004D0",
           "effect_target_get_pos": "0x01B01C98",
           "effect_target_get_height": "0x01B01FC0"
         }

@@ -61,8 +61,8 @@
       "effect_get_fog_params": "0x01B04660",
       "effect_copy_screen_camera_mtx": "0x01B03E78",
       "effect_get_light_dir_mtx": "0x01B04028",
-      "func_01B00C60": "0x01B00C60",
-      "func_01B00B60": "0x01B00B60"
+      "vu0_project_points_depth": "0x01B00C60",
+      "mesh_fade_points_by_spheres": "0x01B00B60"
     },
     "container_layouts": [
       {
@@ -73,8 +73,8 @@
           "effect_get_fog_params": "0x01B04660",
           "effect_copy_screen_camera_mtx": "0x01B03E78",
           "effect_get_light_dir_mtx": "0x01B04028",
-          "func_01B00C60": "0x01B00C60",
-          "func_01B00B60": "0x01B00B60"
+          "vu0_project_points_depth": "0x01B00C60",
+          "mesh_fade_points_by_spheres": "0x01B00B60"
         }
       }
     ]

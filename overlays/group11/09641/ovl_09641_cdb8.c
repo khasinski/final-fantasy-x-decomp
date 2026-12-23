@@ -17,7 +17,7 @@ extern u8 D_01B00FB0[];
 extern u8 D_01B00FD0[];
 extern u8 D_01B0ACA8[];
 extern u8 D_01B0ACF0[];
-extern u8 D_01B0B5E8[];
+extern u8 ego_random_debris_particle_step[];
 extern HeapMgr D_01B1A040;
 extern HeapCfg *D_01B1A06C;
 extern u8 D_01B1A070[];
@@ -80,7 +80,7 @@ s32 func_01B0CDB8(void) {
     for (i = 0x56; i >= 0; i--) {
         void **tbl = (void **)D_01B009C0;
         D_01B1A070[i * 0x30 + 0x22] = 0;
-        tbl[D_01B00B20[i]] = D_01B0B5E8;
+        tbl[D_01B00B20[i]] = ego_random_debris_particle_step;
     }
 
     op_oef2_tex_clut_cue_multi(D_01B00960, 0, 9, 2);

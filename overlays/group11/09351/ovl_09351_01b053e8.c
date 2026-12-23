@@ -4,7 +4,7 @@ extern ParticleScene9351 *D_01B0E828;
 
 extern void func_01B049F8(void);
 extern void hellfire_slab_phase1_update(void);
-extern void func_01B052C0(void);
+extern void hellfire_debris_particle_step(void);
 extern void hellfire_draw_slab_particles(void);
 
 void hellfire_slab_emitter_task(P8Task *task)
@@ -17,7 +17,7 @@ void hellfire_slab_emitter_task(P8Task *task)
         hellfire_slab_phase1_update();
         break;
     case 2:
-        func_01B052C0();
+        hellfire_debris_particle_step();
         break;
     }
     hellfire_draw_slab_particles();

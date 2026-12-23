@@ -24,7 +24,7 @@ extern u8 g_sym_1c1c6d0[];
 extern EntryEB80 g_arr_1b2eb80[87];
 extern void *g_ptrs_09c0[];
 extern u8 g_tbl_0b20[];
-extern u8 g_sym_1b1b538[];
+extern u8 ego_random_debris_particle_step[];
 extern int g_word_0b84;
 extern u8 g_sym_1b1ace8[];
 extern u8 g_sym_1b1aca8[];
@@ -87,7 +87,7 @@ int func_01B0F3D0(void)
 
     for (i = 86; i >= 0; i--) {
         g_arr_1b2eb80[i].b22 = 0;
-        g_ptrs_09c0[g_tbl_0b20[i]] = g_sym_1b1b538;
+        g_ptrs_09c0[g_tbl_0b20[i]] = ego_random_debris_particle_step;
     }
 
     op_oef2_tex_clut_cue_multi(g_word_0960, 0, 9, 2);

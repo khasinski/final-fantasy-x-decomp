@@ -19,7 +19,7 @@ extern Oef2Hdr D_01B0D630;
 extern void effect_gs_set_overlay_blend_state(void);
 extern s32 effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, float *);
-extern void func_01B00CB0(s32, void *, float *, float *, u64, s32, float, float);
+extern void mesh_draw_animated_uv(s32, void *, float *, float *, u64, s32, float, float);
 extern void effect_gs_restore_test_zbuf(void);
 extern void effect_task_free(void *);
 
@@ -52,7 +52,7 @@ void ovl_09716_01b01920(void *a0)
     tex = oef2Texture(&D_01B0D630, 7)->header.tex0;
     sceVu0UnitMatrix(m1);
     effect_target_get_root_mtx(-1, m0);
-    func_01B00CB0(id, D_01B07ED4, m0, m1, tex, alpha, 0.0f, w->f5B4);
+    mesh_draw_animated_uv(id, D_01B07ED4, m0, m1, tex, alpha, 0.0f, w->f5B4);
     effect_gs_restore_test_zbuf();
 
     if (w->i5C0 <= 0) {

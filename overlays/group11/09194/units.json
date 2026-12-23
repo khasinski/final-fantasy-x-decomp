@@ -902,7 +902,7 @@
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00688": "0x01B00688",
-      "func_01B0A998": "0x01B0A998",
+      "trail_trace_model_triangles": "0x01B0A998",
       "EgoRing_reserve_full_wrap": "0x01B0B430",
       "EgoRing_get_spans": "0x01B0B508",
       "func_01B0C730": "0x01B0C730",
@@ -916,7 +916,7 @@
         "syms": {
           "D_01B00040": "0x01B00040",
           "D_01B00688": "0x01B00688",
-          "func_01B0A998": "0x01B0A998",
+          "trail_trace_model_triangles": "0x01B0A998",
           "EgoRing_reserve_full_wrap": "0x01B0B430",
           "EgoRing_get_spans": "0x01B0B508",
           "func_01B0C730": "0x01B0C730",
@@ -930,7 +930,7 @@
         "syms": {
           "D_01B00040": "0x01B00040",
           "D_01B00688": "0x01B00684",
-          "func_01B0A998": "0x01B0A288",
+          "trail_trace_model_triangles": "0x01B0A288",
           "EgoRing_reserve_full_wrap": "0x01B0AD20",
           "EgoRing_get_spans": "0x01B0ADF8",
           "func_01B0C730": "0x01B0C020",

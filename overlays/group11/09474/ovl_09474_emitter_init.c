@@ -5,5 +5,5 @@
 #define APPLY_OFFSET vec3_add_rotated_offset
 #define SET_EMITTER effect_color_flash_start
 #define SET_TIMER effect_screen_blur_start
-#define INIT_EMITTER func_01B032B0
+#define INIT_EMITTER yojimbo_summon_flash_blur_start
 #include "emitter_init.inc.c"

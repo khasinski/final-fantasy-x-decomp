@@ -12,7 +12,7 @@ extern unsigned char D_01B01000[];
 extern unsigned char D_01B012D0[];
 extern unsigned char D_01B01360[];
 extern unsigned char D_01B01520[];
-extern void func_01B03EE0(void *);
+extern void effect_calc_target_group_center(void *);
 extern void func_01B08360(void *);
 extern void func_01B0B200(void *);
 extern void func_01B0E1D8(void *);

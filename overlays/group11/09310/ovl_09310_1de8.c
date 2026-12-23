@@ -9,7 +9,7 @@ extern void effect_target_get_root_light_mtx(int, float *);
 extern void effect_get_light_color_mtx(float *);
 extern int effect_target_get_handle(int);
 extern void effect_gs_set_overlay_blend_state(void);
-extern void func_01B00AF0(int, void *, float *, float *, unsigned long, float, int, float);
+extern void mesh_draw_animated_uv(int, void *, float *, float *, unsigned long, float, int, float);
 extern void effect_gs_restore_test_zbuf(void);
 
 void func_01B01DE8(void)
@@ -71,6 +71,6 @@ void func_01B01DE8(void)
     }
 
     p = op_oef2_a_get(&D_01B0CBD0, 2, 3);
-    func_01B00AF0(tmp, D_01B07154, m0, m3, *p, 0.0f, alpha, D_01B07158);
+    mesh_draw_animated_uv(tmp, D_01B07154, m0, m3, *p, 0.0f, alpha, D_01B07158);
     effect_gs_restore_test_zbuf();
 }

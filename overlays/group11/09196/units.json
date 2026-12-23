@@ -11,7 +11,7 @@
     "functions": 1,
     "syms": {
       "D_01B00B18": "0x01B00B18",
-      "D_01B07A38": "0x01B07A38",
+      "anima_summon_scene_task": "0x01B07A38",
       "EgoTask_init": "0x01B18300",
       "EgoTaskTag_push_back": "0x01B18708"
     },
@@ -22,7 +22,7 @@
         "text_end": "0x01B09888",
         "syms": {
           "D_01B00B18": "0x01B00B18",
-          "D_01B07A38": "0x01B07A38",
+          "anima_summon_scene_task": "0x01B07A38",
           "EgoTask_init": "0x01B18300",
           "EgoTaskTag_push_back": "0x01B18708"
         }
@@ -33,7 +33,7 @@
         "text_end": "0x01B09158",
         "syms": {
           "D_01B00B18": "0x01B00B18",
-          "D_01B07A38": "0x01B07338",
+          "anima_summon_scene_task": "0x01B07338",
           "EgoTask_init": "0x01B17540",
           "EgoTaskTag_push_back": "0x01B17948"
         }

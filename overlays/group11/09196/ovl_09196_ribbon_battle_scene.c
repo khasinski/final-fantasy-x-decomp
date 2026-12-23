@@ -1,4 +1,4 @@
-#define UPDATE_SCENE func_01B07A38
+#define UPDATE_SCENE anima_summon_scene_task
 #define SCENE_09196
 #define SYM_actors "D_01B00BB0"
 #define SYM_character "D_01B00740"

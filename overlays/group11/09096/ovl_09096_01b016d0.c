@@ -9,7 +9,7 @@ struct Chr;
 extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_root_light_mtx(int, void *);
 extern void effect_get_light_color_mtx(void *);
-extern void func_01B00588(void *, void *, void *, void *, void *, void *, float, float);
+extern void mesh_draw_height_band(void *, void *, void *, void *, void *, void *, float, float);
 extern void effect_target_set_pos(int, void *);
 extern float effect_target_get_yaw(int);
 extern float bezier_eval_quad(float, float, float, float);
@@ -54,7 +54,7 @@ void threaten_target_draw_blue_aura(void)
     } else {
         f0 = (float)D_01B05544 / 50.0f;
     }
-    func_01B00588(effect_target_get_handle(0), D_01B05540, a, b, c, col, f0, f1);
+    mesh_draw_height_band(effect_target_get_handle(0), D_01B05540, a, b, c, col, f0, f1);
 }
 
 void threaten_target_shake_step(void)

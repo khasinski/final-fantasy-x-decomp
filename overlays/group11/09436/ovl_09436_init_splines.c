@@ -2,7 +2,7 @@
 #define RENDER_OFFSET 0x170
 #define TRACK_OFFSET 0x11A0
 #define SPLINE_ARRAY 0x1220
-#define INIT_SPLINES func_01B01EB8
+#define INIT_SPLINES energy_rain_start_beams
 #define WORK D_01B09358
 #define RESOURCES D_01B09290
 #define GET_RESOURCE particle_mgr_get_shape_anim

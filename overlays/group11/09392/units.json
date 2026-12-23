@@ -26,7 +26,7 @@
       "D_01BCFA80": "0x01BCFA80",
       "effect_gs_set_overlay_blend_state": "0x01B00C50",
       "func_01B00D30": "0x01B00D30",
-      "func_01B00E20": "0x01B00E20",
+      "mesh_draw_animated_uv": "0x01B00E20",
       "func_01B015A0": "0x01B015A0",
       "func_01B01908": "0x01B01908",
       "func_01B01A20": "0x01B01A20",

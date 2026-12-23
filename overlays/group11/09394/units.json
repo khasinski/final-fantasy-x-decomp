@@ -101,7 +101,7 @@
       "effect_gs_set_overlay_blend_state": "0x01B00C88",
       "effect_target_get_handle": "0x01B024C0",
       "effect_target_get_root_mtx": "0x01B02BC8",
-      "func_01B00E58": "0x01B00E58",
+      "mesh_draw_animated_uv": "0x01B00E58",
       "effect_gs_restore_test_zbuf": "0x01B00D68"
     }
   },

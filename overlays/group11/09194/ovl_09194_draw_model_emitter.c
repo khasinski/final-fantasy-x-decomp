@@ -1,4 +1,4 @@
-#define MODEL_EMITTER_DRAW func_01B0A1B0
+#define MODEL_EMITTER_DRAW model_emitter_draw
 #define VISIT_ATTACHMENT func_01B127C8
 #define VISIT_TRAIL EgoLzrMv_visit
 #define QUERY_TRAIL EgoRing_get_spans

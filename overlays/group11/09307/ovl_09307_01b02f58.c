@@ -296,7 +296,7 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         p8[0].ptr = D_01B00AC0;
         p8[2].ptr = D_01B007E0;
         p8[1].ptr = p4;
-        func_01B03EE0(p8);
+        effect_calc_target_group_center(p8);
 
         {
             Word *a0;
