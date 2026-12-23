@@ -8,7 +8,7 @@
     "src": "ovl_09418_01b040c8.c",
     "syms": {
       "D_01B00B40": "0x01B00B40",
-      "func_01B03C58": "0x01B03C58",
+      "geosgano_collapse_debris_task": "0x01B03C58",
       "EgoTask_init": "0x01B0CFF8",
       "EgoTaskTag_push_back": "0x01B0D400"
     },
@@ -36,8 +36,8 @@
       "D_01BC3480": "0x01BC3480",
       "D_01CC3480": "0x01CC3480",
       "ego_targets_init_simple": "0x01B02E48",
-      "func_01B040C8": "0x01B040C8",
-      "func_01B04120": "0x01B04120",
+      "geosgano_collapse_debris_start": "0x01B040C8",
+      "geosgano_collapse_scene_task": "0x01B04120",
       "func_01B04EE8": "0x01B04EE8",
       "EgoTask_init": "0x01B0CFF8",
       "EgoTaskTag_init": "0x01B0D348",
@@ -130,7 +130,7 @@
       "func_01B0A738": "0x01B0A738",
       "EgoCtrl_visit": "0x01B04F60",
       "effect_debug_pad_transform_ctrl": "0x01B02F08",
-      "func_01B03830": "0x01B03830"
+      "debug_draw_axis_cross": "0x01B03830"
     }
   },
   {

@@ -7,9 +7,9 @@ typedef struct {
 } OvlA_09418_01b040c8;
 
 
-extern void func_01B03C58(void *);
+extern void geosgano_collapse_debris_task(void *);
 
-void func_01B040C8(OvlA_09418_01b040c8 *a0) {
+void geosgano_collapse_debris_start(OvlA_09418_01b040c8 *a0) {
     struct {
         void *p00;
         void *p04;
@@ -17,7 +17,7 @@ void func_01B040C8(OvlA_09418_01b040c8 *a0) {
     } arg;
 
     arg.p00 = a0;
-    arg.p04 = func_01B03C58;
+    arg.p04 = geosgano_collapse_debris_task;
     arg.p08 = a0;
     EgoTask_init(&arg);
 

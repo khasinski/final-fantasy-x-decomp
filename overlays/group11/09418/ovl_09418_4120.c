@@ -68,7 +68,7 @@ extern int D_01B0F4FC;
 
 extern void func_01B099F8(void *);
 
-void func_01B04120(Arg4120 *a0)
+void geosgano_collapse_scene_task(Arg4120 *a0)
 {
     union {
         struct {

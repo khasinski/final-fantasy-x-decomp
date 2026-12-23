@@ -41,9 +41,9 @@ void EgoTaskTag_run_tasks(void *);
 void func_01B0A738(void *);
 void EgoCtrl_visit(void *);
 int effect_debug_pad_transform_ctrl(void *, void *, void *);
-void func_01B03830(void);
+void debug_draw_axis_cross(void);
 extern void MsEffectTerminate(int);
-int func_01B04790(void)
+int geosgano_collapse_update(void)
 {
     struct {
         void *a;
@@ -73,7 +73,7 @@ int func_01B04790(void)
             arg.b5 = D_01B00B54;
             func_01B0A738(&arg);
             *(u_long128 *)D_01B0F4C0 = *(u_long128 *)(D_01B005D4[D_01B005D0].p50->p140 + 0x20);
-            func_01B03830();
+            debug_draw_axis_cross();
             if (s2 & 2) {
                 D_01B005D0++;
                 if (D_01B005D0 >= D_01B005CC) {

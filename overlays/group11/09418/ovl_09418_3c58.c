@@ -74,7 +74,7 @@ extern void *D_01B0F4FC;
 extern void func_01B05D18(void *);
 extern void func_01B08F88(void *);
 
-void func_01B03C58(TaskArg3C58 *a0)
+void geosgano_collapse_debris_task(TaskArg3C58 *a0)
 {
     Obj3C58 *fp = a0->p04;
     union {

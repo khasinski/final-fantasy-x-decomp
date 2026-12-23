@@ -4929,3 +4929,28 @@ overlays/group11/09567/ovl_09567a.c	func_01B01258	home_outside_part1_start	Start
 overlays/group11/09567/ovl_09567b.c	func_01B013D0	home_outside_part1_update	Updates flickering point light 0 radius and loops part 1 flame emitter.
 overlays/group11/09567/ovl_09567b.c	func_01B01568	home_outside_part1_end	Disposes point light and frees part 1 flame particle objects.
 overlays/group11/09567/ovl_09567b.c	func_01B015C0	home_outside_init	Event Home Outside overlay init: initializes OEF2, PPP env, timed ring, and PC2 20/21.
+overlays/group11/09525/ovl_09525_1e68.c	func_01B01EB0	debug_mem_snapshot_save	Saves word range [a0, a1) into backup buffer a2 for memory-watch debugging.
+overlays/group11/09525/ovl_09525_1e68.c	func_01B01F48	debug_mem_snapshot_diff	Compares saved snapshot words against live range and logs mismatches.
+overlays/group11/09525/ovl_09525_2770.c	func_01B02770	debug_draw_subdivided_line	Draws 8-segment subdivided 3D debug line between p0 and p1 (shared 09418/09525).
+overlays/group11/09418/ovl_09418_3680.c	func_01B03680	debug_draw_subdivided_line	Draws 8-segment subdivided 3D debug line between p0 and p1 (shared 09418/09525).
+overlays/group11/09525/ovl_09525_2770.c	func_01B02920	debug_draw_axis_cross	Draws 3D XYZ debug axis cross at cursor point (shared 09418/09525).
+overlays/group11/09418/ovl_09418_3680.c	func_01B03830	debug_draw_axis_cross	Draws 3D XYZ debug axis cross at cursor point (shared 09418/09525).
+overlays/group11/09525/ovl_09525_2770.c	func_01B02A40	debug_print_vec4_array	Logs array of n 4-component float vectors via printf helper (shared pattern 09418/09525).
+overlays/group11/09418/ovl_09418_3680.c	func_01B03950	debug_print_vec4_array	Logs array of n 4-component float vectors via printf helper (shared pattern 09418/09525).
+overlays/group11/09525/ovl_09525_2770.c	func_01B02B08	debug_spline_init_linear	Linearly interpolates n spline control points between endpoints and builds op_spline_xyz_table.
+overlays/group11/09418/ovl_09418_3680.c	func_01B03A18	debug_spline_init_linear	Linearly interpolates n spline control points between endpoints and builds op_spline_xyz_table.
+overlays/group11/09525/ovl_09525_2770.c	func_01B02B90	debug_spline_editor_update	Interactive debug spline point editor with axis preview and printing (shared 09418/09525).
+overlays/group11/09418/ovl_09418_3680.c	func_01B03AA0	debug_spline_editor_update	Interactive debug spline point editor with axis preview and printing (shared 09418/09525).
+overlays/group11/09525/ovl_09525_2770.c	func_01B02D48	salvage_sin_debris_clear	Clears lifetimes on all 128 salvage deck debris particle slots.
+overlays/group11/09525/ovl_09525_emit_particles.c	func_01B02DB8	salvage_sin_debris_emit	Emits randomized ballistic debris particles from random model elements.
+overlays/group11/09525/ovl_09525_2fd0.c	func_01B02FD0	salvage_sin_debris_update_draw	Draws active debris shapes via op_shape_draw and integrates ballistic velocity/gravity.
+overlays/group11/09525/ovl_09525_2fd0.c	func_01B031A8	salvage_sin_init	Event Salvage Deck Sin Attack overlay init: cues OEF2, clears debris, zeroes state flags.
+overlays/group11/09525/ovl_09525_3300.c	func_01B03300	salvage_sin_ready_check	Polls OEF2 cue, signals MsEffectReady, and waits for motion level trigger.
+overlays/group11/09525/ovl_09525_3300.c	func_01B03550	salvage_sin_step_part_world	Sets world-space matrix and runs _pppRunPart, clearing slotIndex on completion.
+overlays/group11/09525/ovl_09525_main.c	func_01B036B8	salvage_sin_update	Main Event Salvage Deck Sin Attack frame update.
+overlays/group11/09418/ovl_09418_3c58.c	func_01B03C58	geosgano_collapse_debris_task	Steps Geosgano platform collapse debris/particle stages and unlinks.
+overlays/group11/09418/ovl_09418_01b040c8.c	func_01B040C8	geosgano_collapse_debris_start	Initializes and links geosgano_collapse_debris_task.
+overlays/group11/09418/ovl_09418_4120.c	func_01B04120	geosgano_collapse_scene_task	Main Geosgano platform collapse scene state machine freeing particle nodes on exit.
+overlays/group11/09418/ovl_09418_01b045a0.c	func_01B04538	geosgano_collapse_scene_start	Initializes and links geosgano_collapse_scene_task.
+overlays/group11/09418/ovl_09418_01b045a0.c	func_01B045A0	geosgano_collapse_init	Event Geosgano Platform Collapse overlay init.
+overlays/group11/09418/ovl_09418_4790.c	func_01B04790	geosgano_collapse_update	Main Geosgano Platform Collapse frame tick running Ego tasks/controllers and terminating when done.

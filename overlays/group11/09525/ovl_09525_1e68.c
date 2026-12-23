@@ -15,7 +15,7 @@ void oef2_cue_tex_and_sound_100(void *res)
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
 }
 
-void func_01B01EB0(u32 *a0, u32 *a1, u32 *a2)
+void debug_mem_snapshot_save(u32 *a0, u32 *a1, u32 *a2)
 {
     int cond;
 
@@ -31,7 +31,7 @@ void func_01B01EB0(u32 *a0, u32 *a1, u32 *a2)
     }
 }
 
-void func_01B01F48(int a0)
+void debug_mem_snapshot_diff(int a0)
 {
     u32 *p = D_01B06320;
     u32 *end = D_01B06324;

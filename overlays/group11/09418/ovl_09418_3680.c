@@ -23,7 +23,7 @@ extern void effect_debug_line_pkt_free(void);
 extern void effect_debug_emit_line_xy(u32, u32, u32, u32, u64);
 extern void vu0_ftoi4_xy(s32 *, float *);
 
-#define SHARED_FN func_01B03680
+#define SHARED_FN debug_draw_subdivided_line
 #define SHARED_S1 effect_debug_line_pkt_alloc
 #define SHARED_S2 vu0_ftoi4_xy
 #define SHARED_S3 effect_debug_emit_line_xy
@@ -35,15 +35,15 @@ extern void vu0_ftoi4_xy(s32 *, float *);
 #undef SHARED_S3
 #undef SHARED_S4
 
-#define SHARED_FN func_01B03830
+#define SHARED_FN debug_draw_axis_cross
 #define SHARED_S1 D_01B0F4C0
-#define SHARED_S2 func_01B03680
+#define SHARED_S2 debug_draw_subdivided_line
 #include "shared/func_01B03830_09418.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
 
-void func_01B03950(float (*m)[4], int n)
+void debug_print_vec4_array(float (*m)[4], int n)
 {
     int i;
 
@@ -52,7 +52,7 @@ void func_01B03950(float (*m)[4], int n)
     }
 }
 
-void func_01B03A18(float *a0, float (*pts)[4], int n,
+void debug_spline_init_linear(float *a0, float (*pts)[4], int n,
                    float x0, float y0, float z0,
                    float x1, float y1, float z1)
 {
@@ -69,16 +69,16 @@ void func_01B03A18(float *a0, float (*pts)[4], int n,
     op_spline_xyz_table(a0, pts[0], n);
 }
 
-#define SHARED_FN func_01B03AA0
+#define SHARED_FN debug_spline_editor_update
 #define SHARED_S1 D_01B0005C
 #define SHARED_S2 D_01B0F4C0
 #define SHARED_S3 effect_debug_pad_transform_ctrl
 #define SHARED_S4 D_01B00050
 #define SHARED_S5 D_01B00054
-#define SHARED_S6 func_01B03950
+#define SHARED_S6 debug_print_vec4_array
 #define SHARED_S7 D_01B00056
 #define SHARED_S8 D_01B0E490
-#define SHARED_S9 func_01B03830
+#define SHARED_S9 debug_draw_axis_cross
 #define SHARED_S10 D_01B0E4B0
 #include "shared/func_01B03AA0_09418.inc.c"
 #undef SHARED_FN

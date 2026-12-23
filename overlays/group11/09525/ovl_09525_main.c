@@ -47,12 +47,12 @@ void op_spline_xyz_table(float *curve, float *points, int count);
 /* DEBT(ORDER): t travels in $f12 wherever it sits in the list; declaring it second gives
    the original argument evaluation order (mov.s before the pointer setup). */
 void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n);
-void func_01B02DB8(void *model, int count, float bias, float scale);
-void func_01B02FD0(void);
+void salvage_sin_debris_emit(void *model, int count, float bias, float scale);
+void salvage_sin_debris_update_draw(void);
 void particle_slot_start_transform(OefPartObj *o, int id, float x, float y, float z, float rx, float ry, float rz,
                    float sx, float sy, float sz);
 void particle_slot_update_active(OefPartObj *o);
-void func_01B03550(OefPartObj *o);
+void salvage_sin_step_part_world(OefPartObj *o);
 void mtx_look_dir(float (*dst)[4], float *dir);
 
 /* Tier 1.5: row.xyz *= s, one straight-line VU0 block (scales one matrix row in place). */
@@ -61,7 +61,7 @@ static inline void scale_row(float *row, float s)
     OVL_SCALE_ROW(row, s);
 }
 
-int func_01B036B8(void)
+int salvage_sin_update(void)
 {
     float a0[4];
     float a1[4];
@@ -136,9 +136,9 @@ int func_01B036B8(void)
         particle_slot_update_active(&D_01B06070);
         particle_slot_update_active(&D_01B060F0);
         if (g_pppUpdatePaused == 0) {
-            func_01B02DB8(D_01B062A0, 3, -0.5f, 2.0f);
+            salvage_sin_debris_emit(D_01B062A0, 3, -0.5f, 2.0f);
         }
-        func_01B02FD0();
+        salvage_sin_debris_update_draw();
         if (g_pppUpdatePaused == 0) {
             D_01B062C4++;
         }
@@ -168,12 +168,12 @@ int func_01B036B8(void)
             glow->position[1] -= 0.5f;
             particle_slot_update_active(flash);
         }
-        func_01B03550(&D_01B05F70);
-        func_01B03550(&D_01B05FF0);
+        salvage_sin_step_part_world(&D_01B05F70);
+        salvage_sin_step_part_world(&D_01B05FF0);
         if (g_pppUpdatePaused == 0) {
-            func_01B02DB8(D_01B062A0, 8, -1.5f, 10.0f);
+            salvage_sin_debris_emit(D_01B062A0, 8, -1.5f, 10.0f);
         }
-        func_01B02FD0();
+        salvage_sin_debris_update_draw();
         if (g_pppUpdatePaused == 0) {
             D_01B062C0++;
         }
