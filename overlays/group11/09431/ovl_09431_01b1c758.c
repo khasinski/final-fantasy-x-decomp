@@ -1,7 +1,7 @@
 #include "total_annihilation.h"
 #include "ovl_resident.h"
 
-void total_annihilation_barrage_start(Barrage *w, EgoChr *caster, LaserTargets *targets, EgoShake *shake)
+void total_annihilation_barrage_start(Barrage *w, EgoChr *caster, EgoTgts *targets, EgoShake *shake)
 {
     int unused;
     int i;

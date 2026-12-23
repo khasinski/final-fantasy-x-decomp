@@ -1,7 +1,7 @@
 #include "total_annihilation.h"
 #include "ovl_resident.h"
 
-void total_annihilation_damage_seq_start(DamageSequence *w, LaserTargets *targets)
+void total_annihilation_damage_seq_start(DamageSequence *w, EgoTgts *targets)
 {
     int unused;
     int i;

@@ -135,8 +135,8 @@ loop:
         if (w->casterMotion.state == 20000) {
             ego_shake_detach(&w->shake);
             ego_shake_reset(&w->shake);
-            ego_tgts_restore(&w->targets);
             ego_tgts_detach(&w->targets);
+            ego_tgts_free(&w->targets);
             ego_chr_detach(&D_01B00C10);
             ego_chr_restore(&D_01B00C10);
             ego_task_unlink(call->task);

@@ -39,6 +39,11 @@ extern void EgoFlash_init(void *);
 extern void EgoFlash_start_fade_and_detach(void *);
 extern void EgdBlur2_init(void *);
 extern void ego_color_scalar_fade_start(void *);
+extern void EgoRtPos2_visit(void *);
+extern void EgoAddIVec_init(void *);
+extern void EgoFlash_start_fade(void *);
+extern void EgdBlur2_detach(void *);
+extern void EgdBlur2_free(void *);
 extern void EgoRtPos2_detach(void *);
 extern void EgoRtPos2_free(void *);
 extern void EgoBoneMat_detach(void *);
@@ -137,6 +142,24 @@ static __inline__ void ego_rt_pos2_init(SceneTranslation *position, EgoNode *par
     EgoRtPos2_init(&m);
 }
 
+/* Computes the position now; objects that carry `mark` were visited already. */
+static __inline__ void ego_rt_pos2_visit(SceneTranslation *position, u8 mark)
+{
+    struct { SceneTranslation *position; u8 done, mark; } m;
+    m.position = position;
+    m.mark = mark;
+    EgoRtPos2_visit(&m);
+}
+
+/* `spin` is added to `rotation` every frame. */
+static __inline__ void ego_add_ivec_init(EgoIVec *spin, EgoIVec *rotation)
+{
+    struct { EgoIVec *spin; EgoIVec *rotation; } m;
+    m.spin = spin;
+    m.rotation = rotation;
+    EgoAddIVec_init(&m);
+}
+
 /* Position that runs along the path of a particle. */
 static __inline__ void ego_th_line_init(ParticleTracker *tracker, EgoNode *parent, ParticleNode *particle)
 {
@@ -226,6 +249,20 @@ static __inline__ void ego_flash_init(ColorTransition *flash, EgoNode *parent)
     EgoFlash_init(&m);
 }
 
+static __inline__ void ego_flash_start_fade(ColorTransition *flash, float rate, int repetitions)
+{
+    struct {
+        ColorTransition *flash;
+        float rate;
+        int repetitions;
+    } m;
+
+    m.flash = flash;
+    m.rate = rate;
+    m.repetitions = repetitions;
+    EgoFlash_start_fade(&m);
+}
+
 static __inline__ void ego_flash_start_fade_and_detach(ColorTransition *flash, float rate, int detach)
 {
     struct {
@@ -267,6 +304,20 @@ static __inline__ void ego_blur_start_fade(BlurNode *blur, int mode, float color
     m.colorRate = colorRate;
     m.scalarRate = scalarRate;
     ego_color_scalar_fade_start(&m);
+}
+
+static __inline__ void ego_blur_detach(BlurNode *blur)
+{
+    BlurNode *m = blur;
+
+    EgdBlur2_detach(&m);
+}
+
+static __inline__ void ego_blur_free(BlurNode *blur)
+{
+    BlurNode *m = blur;
+
+    EgdBlur2_free(&m);
 }
 
 static __inline__ void ego_rt_pos2_detach(SceneTranslation *position)
