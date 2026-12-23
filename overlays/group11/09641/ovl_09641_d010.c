@@ -27,32 +27,35 @@ int aerospark_uw_pre_update(void)
     MsgD010 m0;
     void *m1[4];
 
-loop:
-    switch (D_01B00044) {
-    case 0:
-        if (op_et_cue_busy_check(2) == 0) {
-            D_01B00044++;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        return 0;
-    case 1:
-        if (op_oef2_tex_clut_cue_check(2) == 0) {
-            D_01B00044++;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        return 0;
-    case 2:
-        if (op_oef2_sound_cue_check(2) != 0) {
+    /* Loading steps: go on to the next step in the same frame as soon as the present one is done. */
+    for (;;) {
+        switch (D_01B00044) {
+        case 0:
+            if (op_et_cue_busy_check(2) == 0) {
+                D_01B00044++;
+                continue;
+            }
             return 0;
-        }
-        MsEffectReady(D_01B00B80, 1);
-        D_01B00044++;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 3:
-        if (MsEffectMotionLevel(D_01B00B80) <= 0) {
+        case 1:
+            if (op_oef2_tex_clut_cue_check(2) == 0) {
+                D_01B00044++;
+                continue;
+            }
             return 0;
+        case 2:
+            if (op_oef2_sound_cue_check(2) == 0) {
+                MsEffectReady(D_01B00B80, 1);
+                D_01B00044++;
+                continue;
+            }
+            return 0;
+        case 3:
+            if (MsEffectMotionLevel(D_01B00B80) <= 0) {
+                return 0;
+            }
+            D_01B00044++;
+            break;
         }
-        D_01B00044++;
         break;
     }
 
