@@ -3798,3 +3798,26 @@ overlays/group11/09493/ovl_09493_15b0.c	ovl_09493_15b0	energy_rain_flash_start	S
 overlays/group11/09493/ovl_09493_spline_fade.c	func_01B01608	energy_rain_uw_beams_task	Steps underwater cubic bezier beam trails via animated_trail_draw with fade and spawns bursts on arrival.
 overlays/group11/09493/ovl_09493_integrate_motion.c	func_01B01C90	energy_rain_targets_knockback_task	Steps underwater per-target knockback/lift/rotation trajectories and applies damage on landing.
 overlays/group11/09493/ovl_09493_01b01f20.c	func_01B01F20	energy_rain_explosion_start	Triggers underwater Energy Rain explosion, flash, screen shake, and enqueues target knockback task.
+overlays/group11/09438/ovl_09438_1648.c	func_01B01648	shooting_star_script_task	Per-frame script and motion sequence update task for Shooting Star; clears pause and frees task on completion.
+overlays/group11/09438/ovl_09438_1648.c	func_01B016F0	shooting_star_particle_task	Updates Shooting Star P8 particle manager while unpaused and calls MsEffectTerminate once ready.
+overlays/group11/09438/ovl_09438_1648.c	func_01B01760	shooting_star_init_state	Records attacker position and yaw, initializes target center and Shooting Star EffectWork flags, and resets overdrive slots.
+overlays/group11/09438/ovl_09438_1648.c	func_01B01828	effect_clear_pause	Calls Sg_SetPause(0) to clear battle pause state.
+overlays/group11/09438/ovl_09438_1648.c	func_01B01830	shooting_star_afterimage_start	Starts Auron weapon afterimage via op_et_weapon_afterimage and stores handle in work->characterKey.
+overlays/group11/09438/ovl_09438_1648.c	func_01B01880	shooting_star_afterimage_fade	Fades active Shooting Star weapon afterimage via op_et_weapon_afterimage_fade and clears characterKey.
+overlays/group11/09438/ovl_09438_1648.c	func_01B018B8	shooting_star_dash_step	Interpolates Auron position forward along attack yaw during Shooting Star approach dash.
+overlays/group11/09438/ovl_09438_1648.c	func_01B019B8	shooting_star_emit_skid_dust	Spawns dust particles around Auron foot position during Shooting Star braking skid.
+overlays/group11/09438/ovl_09438_1648.c	func_01B01C60	shooting_star_skid_step	Decelerates Auron along dash trajectory and triggers skid dust emission.
+overlays/group11/09438/ovl_09438_01b01d98.c	ovl_09438_01b01d98	shooting_star_eject_flight_task	Spins and launches struck targets away along ejection arc in Shooting Star before hiding them.
+overlays/group11/09438/ovl_09438_1f80.c	func_01B01F80	shooting_star_impact_start	Applies Shooting Star hit damage, plays impact SFX/vibration, spawns burst particles, and starts eject flight task for ejected targets.
+overlays/group11/09438/ovl_09438_1f80.c	func_01B02258	shooting_star_return_step	Returns Auron to starting battle position and yaw at end of Shooting Star.
+overlays/group11/09439/ovl_09439_0ff8.c	func_01B00FF8	effect_limit_overlay_draw	Draws overdrive darkening/blur overlay using captured framebuffer (same body as effect_limit_overlay_draw in 09438/09437/09440/09441/09494).
+overlays/group11/09439/ovl_09439_15e8.c	func_01B015E8	effect_script_work_scene_init	Shared scene init carving P8 particle/work arena including SceneWork at +0x1A8000, initializing P8 mgr, EffectScript, and enqueuing script/particle tasks.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B016E8	dragon_fang_script_task	Per-frame script and motion sequence update task for Dragon Fang; clears pause and frees task on completion.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B01780	dragon_fang_particle_task	Updates Dragon Fang P8 particle manager while unpaused and calls MsEffectTerminate once ready.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B017F0	dragon_fang_init_state	Initializes Dragon Fang attacker origin, yaw, ready/afterimage flags, and resets overdrive slots.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B01848	effect_clear_pause	Calls Sg_SetPause(0) to clear battle pause state.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B01850	dragon_fang_afterimage_start	Starts Auron weapon afterimage via op_et_weapon_afterimage and stores handle in work->characterKey.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B018A0	dragon_fang_slam_start	Spawns ground slam shockwave and debris particles at Auron weapon position and triggers screen flash for Dragon Fang.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B01A40	dragon_fang_vibrate_play	Triggers controller vibration stream for Dragon Fang impact.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B01A70	dragon_fang_target_bursts_start	Spawns Dragon Fang hit burst particles on every target and applies damage.
+overlays/group11/09439/ovl_09439_16e8.c	func_01B01D28	dragon_fang_afterimage_fade	Fades active Dragon Fang weapon afterimage via op_et_weapon_afterimage_fade and clears characterKey.

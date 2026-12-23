@@ -39,9 +39,9 @@ int effect_target_is_flying(int a0);
 int effect_target_get_chr_id(int a0);
 void effect_screen_shake_start(TargetTrack *a0, int a1);
 
-void func_01B01848(void);
+void effect_clear_pause(void);
 
-void func_01B016E8(P8Task *a0)
+void dragon_fang_script_task(P8Task *a0)
 {
     SceneWork_09439 *w = D_01B081A0;
     int r = effect_script_run(&D_01B08120);
@@ -50,13 +50,13 @@ void func_01B016E8(P8Task *a0)
         int r2 = effect_motion_seq_update(&D_01B08180);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
-            func_01B01848();
+            effect_clear_pause();
             effect_task_free(a0);
         }
     }
 }
 
-void func_01B01780(P8Task *task)
+void dragon_fang_particle_task(P8Task *task)
 {
     SceneWork_09439 *w = D_01B081A0;
     int r;
@@ -71,7 +71,7 @@ void func_01B01780(P8Task *task)
     }
 }
 
-void func_01B017F0(void)
+void dragon_fang_init_state(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
@@ -83,19 +83,19 @@ void func_01B017F0(void)
     effect_overdrive_slot_reset();
 }
 
-void func_01B01848(void)
+void effect_clear_pause(void)
 {
     Sg_SetPause(0);
 }
 
-void func_01B01850(void)
+void dragon_fang_afterimage_start(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
     w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
-void func_01B018A0(void)
+void dragon_fang_slam_start(void)
 {
     SceneWork_09439 *w = D_01B081A0;
     P8PObj *p = &w->objects[4];
@@ -139,7 +139,7 @@ void func_01B018A0(void)
     }
 }
 
-void func_01B01A40(void)
+void dragon_fang_vibrate_play(void)
 {
     if (D_01B081B4 != 0) {
         effect_vibrate_stream_play(D_01B0DF70, 0, 0);
@@ -148,7 +148,7 @@ void func_01B01A40(void)
     }
 }
 
-void func_01B01A70(void)
+void dragon_fang_target_bursts_start(void)
 {
     u8 buf[16];
     u8 *tbl;
@@ -212,7 +212,7 @@ void func_01B01A70(void)
     }
 }
 
-void func_01B01D28(void)
+void dragon_fang_afterimage_fade(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 

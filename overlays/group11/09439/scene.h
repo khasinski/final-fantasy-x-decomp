@@ -24,7 +24,7 @@ extern SceneWork_09439 *D_01B081A0;
 extern P8PppMgr D_01B080D8;
 extern u8 *D_01B0811C;
 
-void func_01B016E8(P8Task *);
-void func_01B01780(P8Task *);
+void dragon_fang_script_task(P8Task *);
+void dragon_fang_particle_task(P8Task *);
 
 #endif

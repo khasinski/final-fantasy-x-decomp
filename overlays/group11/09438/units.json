@@ -140,7 +140,7 @@
     "discovered_code_bytes": 1028,
     "syms": {
       "D_01B00440": "0x01B00440",
-      "D_01B01D98": "0x01B01D98",
+      "shooting_star_eject_flight_task": "0x01B01D98",
       "D_01B08F90": "0x01B08F90",
       "D_01B09058": "0x01B09058",
       "D_01B09070": "0x01B09070",
