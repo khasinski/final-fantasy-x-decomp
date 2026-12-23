@@ -1,5 +1,7 @@
 #include "controller.h"
 
+extern void func_01B0AA28(ControllerTask *);
+
 typedef struct {
     void *object;
     union { void (*callback)(ControllerTask *); SceneController *controller; } arg;
@@ -10,7 +12,7 @@ extern u8 D_01B00CD0[];
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B0B440(SceneController *o)
+void thors_hammer_short_camera_start(SceneController *o)
 {
     Msg3_09657 m;
     m.object = o;

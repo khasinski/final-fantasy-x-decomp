@@ -260,7 +260,7 @@ typedef union {
     SceneBonePosition bone;
 } SceneCommand_09208;
 
-void ovl_09208_dfa0(EffectUpdate_09208 *update)
+void thors_hammer_scene_task(EffectUpdate_09208 *update)
 {
     /* DEBT(TYPE): unpinned int/ptr locals change regalloc on pinned $2/$3 */
     typedef union { void *p; int i; } RegS;

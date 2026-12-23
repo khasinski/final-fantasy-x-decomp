@@ -1,15 +1,15 @@
 #include "common.h"
 #include "externs.h"
 
-extern u8 g_sym_a900[];
+extern u8 thors_hammer_short_hits_task[];
 
 
-void func_01B0ACA8(u8 *a0, u8 *a1)
+void thors_hammer_short_hits_start(u8 *a0, u8 *a1)
 {
     void *msg[4];
 
     msg[0] = a0;
-    msg[1] = g_sym_a900;
+    msg[1] = thors_hammer_short_hits_task;
     msg[2] = a0;
     EgoTask_init(msg);
 

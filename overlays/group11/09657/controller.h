@@ -33,11 +33,10 @@ typedef struct {
 } ActorTask;
 
 extern ActorController D_01B09BE8;
-void func_01B0A6C0(ActorController *, EgoChr *);
+void thors_hammer_uw_caster_start(ActorController *, EgoChr *);
 extern SceneController D_01B09C68;
 extern TargetGroup D_01B05450;
 extern ModelLight D_01B06D50;
 extern EgoChr D_01B070B0;
-void func_01B0AA28(ControllerTask *);
 
 #endif

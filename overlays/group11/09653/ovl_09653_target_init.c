@@ -1,5 +1,5 @@
 #define TARGET_GROUP_HEIGHT_OFFSET
-#define func_01B0E198 func_01B0D728
+#define func_01B0E198 EgoTgts_init_height_offset
 #define D_01B09EF0 D_01B09F00
 #define D_01B00AB0 D_01B00AC0
 #define func_01B11B20 func_01B110E8

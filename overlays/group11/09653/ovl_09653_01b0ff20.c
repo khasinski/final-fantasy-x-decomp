@@ -5,7 +5,7 @@ typedef struct {
     EgoNode *child;
 } ArgFF20;
 
-void func_01B0FF20(ArgFF20 *arg)
+void EgoNode_append_child(ArgFF20 *arg)
 {
     EgoNode *p = arg->parent;
     EgoNode *c = arg->child;

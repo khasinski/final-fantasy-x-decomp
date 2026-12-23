@@ -23,7 +23,7 @@ extern void func_01B137F8(void *msg);
 extern void func_01B138D8(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
-void ovl_09208_01b0c458(CtxC458 *ctx)
+void thors_hammer_caster_task(CtxC458 *ctx)
 {
     MsgC458 m0;               /* sp+0x00 */
     MsgC458 m1;               /* sp+0x10 */

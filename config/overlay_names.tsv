@@ -4779,3 +4779,26 @@ overlays/group11/09431/ovl_09431_01b1ef88.c	func_01B1EF88	EgoLinePos_init	Constr
 overlays/group11/09431/ovl_09431_01b1f1c0.c	func_01B1F1C0	EgoLzrMv_get_ground_point	Projects EgoLzrMv head point (5, 10, 0) through transform and clamps Y to ground plane.
 overlays/group11/09431/ovl_09431_1f268.c	ovl_09431_1f268	EgoLzrMv_init	Constructor for EgoLzrMv ring node (links node, configures capacity/stride/buffer).
 overlays/group11/09431/ovl_09431_01b1f7d8.c	func_01B1F7D8	trail_draw_three_vertex_ribbon	Renders three-vertex cross-section ribbon trail from TrailRing spans via op1_md_draw.
+overlays/group11/09653/ovl_09653_01b0a638.c	func_01B0A638	thors_hammer_short_caster_task	Drives Thor's Hammer (short/underwater) caster motion states 0xB8..0xBC.
+overlays/group11/09653/ovl_09653_01b0a880.c	func_01B0A880	thors_hammer_short_caster_start	Initializes Thor's Hammer (short) caster motion task with motion 188.
+overlays/group11/09657/ovl_09657_01b0a6c0.c	func_01B0A6C0	thors_hammer_uw_caster_start	Initializes Thor's Hammer (underwater) caster motion task storing actor before motion 188.
+overlays/group11/09653/ovl_09653_01b0a900.c	func_01B0A900	thors_hammer_short_hits_task	Triggers EgoTgts_start_fall, vibration stream, and per-target thunder hits for Thor's Hammer (short).
+overlays/group11/09653/ovl_09653_01b0aca8.c	func_01B0ACA8	thors_hammer_short_hits_start	Sets hit flag bit 2 and links thors_hammer_short_hits_task.
+overlays/group11/09653/ovl_09653_01b0ad20.c	func_01B0AD20	thors_hammer_short_arcs_task	Steps dual EgoThTgt/EgoThCst thunder arcs and expands ring radius for Thor's Hammer (short/uw).
+overlays/group11/09653/ovl_09653_01b0ad20.c	func_01B0AEF0	thors_hammer_short_arcs_start	Initializes dual thunder arc nodes and links thors_hammer_short_arcs_task.
+overlays/group11/09653/ovl_09653_01b0b008.c	func_01B0B008	thors_hammer_short_camera_task	Thor's Hammer (short) camera state machine (states 0, 400..413, 700, 10000).
+overlays/group11/09653/ovl_09653_01b0b938.c	func_01B0B938	thors_hammer_short_scene_task	Main Thor's Hammer (short) scene director coordinating sub-tasks and cleanup.
+overlays/group11/09653/ovl_09653_01b0f148.c	ovl_09653_01b0f2f8	EgoThTgt_clear_active	Clears active flag bit 1 on EgoThTgt node (alongside EgoThTgt_visit/push_front/detach).
+overlays/group11/09653/ovl_09653_01b0ff20.c	func_01B0FF20	EgoNode_append_child	Appends child EgoNode to parent doubly-linked list and increments child count.
+overlays/group11/09208/ovl_09208_01b0c458.c	ovl_09208_01b0c458	thors_hammer_caster_task	Full Thor's Hammer caster motion sequence task (states 10..62, 10000).
+overlays/group11/09208/ovl_09208_01b0c780.c	func_01B0C780	thors_hammer_hits_task	Full Thor's Hammer per-target hit, fall, and vibration sequencer.
+overlays/group11/09208/ovl_09208_ce38.c	func_01B0CE38	thors_hammer_camera_task	Full Thor's Hammer camera state machine (states 100..701, 10000).
+overlays/group11/09208/ovl_09208_dfa0.c	ovl_09208_dfa0	thors_hammer_scene_task	Main full Thor's Hammer scene director coordinating caster, camera, hits, and flashes.
+overlays/group11/09208/ovl_09208_01b0fa30.c	func_01B0FA30	thors_hammer_cleanup	Detaches and disposes Thor's Hammer main Ego root on overlay exit.
+overlays/group11/09208/ovl_09208_01b0fbb8.c	func_01B0FBB8	thors_hammer_update	Full Thor's Hammer frame tick: syncs camera/pause, runs tasks and controllers, terminates when done.
+overlays/group11/09657/ovl_09657_01b0aa28.c	func_01B0AA28	thors_hammer_uw_camera_task	Thor's Hammer (underwater) camera state machine (states 410/4202/4344..701, 10000).
+overlays/group11/09657/ovl_09657_01b0b440.c	func_01B0B440	thors_hammer_short_camera_start	Initializes and links Thor's Hammer short/underwater camera task starting at state 410.
+overlays/group11/09657/ovl_09657_01b0b4a0.c	func_01B0B4A0	thors_hammer_uw_scene_task	Main Thor's Hammer (underwater) scene director.
+overlays/group11/09653/ovl_09653_target_init.c	func_01B0D728	EgoTgts_init_height_offset	EgoTgts constructor built from target_group_init.inc.c with TARGET_GROUP_HEIGHT_OFFSET.
+overlays/group11/09208/ovl_09208_init_target_group.c	func_01B10380	EgoTgts_init_special_center	EgoTgts constructor built from target_group_init.inc.c with TARGET_GROUP_SPECIAL_CENTER.
+overlays/group11/09657/ovl_09657_init_target_group.c	func_01B0D438	EgoTgts_init_special_center	EgoTgts constructor built from target_group_init.inc.c with TARGET_GROUP_SPECIAL_CENTER.

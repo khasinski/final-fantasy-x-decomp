@@ -67,7 +67,7 @@ extern int MsSetChrPos(int, float *);
 extern void MsEffectEndMotion(s32, s32);
 extern int MsGetSummonerNum(int);
 
-extern void func_01B0A910(void *, void *, void *, void *, void *, void *);
+extern void thors_hammer_short_arcs_start(void *, void *, void *, void *, void *, void *);
 
 extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0CE00(ParticleTracker **);
@@ -184,7 +184,7 @@ typedef union {
     } v;
 } Msg50;
 
-void func_01B0B4A0(ArgB4A0 *arg)
+void thors_hammer_uw_scene_task(ArgB4A0 *arg)
 {
     /* DEBT(TYPE): unpinned int locals change regalloc on pinned $2/$5 */
     typedef union { u8 *p; u32 u; s32 i; } RegB4A0;
@@ -368,7 +368,7 @@ retry:
             m50.trackerInit.particle = p5130;
 
             EgoThLine_init(&m->trackerInit);
-            func_01B0A910(D_01B09C20, p5130, p5190, p51f0, p5240, p5290);
+            thors_hammer_short_arcs_start(D_01B09C20, p5130, p5190, p51f0, p5240, p5290);
             s4->stateFrames = 0;
             s4->state++;
             /* fallthrough */

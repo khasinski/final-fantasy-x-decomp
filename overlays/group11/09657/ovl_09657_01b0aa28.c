@@ -41,7 +41,7 @@ extern float D_01B1B3F8;
 
 
 extern void EgoGrpPos_init(void *);
-extern void func_01B0D438(void *);
+extern void EgoTgts_init_special_center(void *);
 extern void EgoCam_set_eye_src(void *);
 extern void EgoCam_set_target_src(void *);
 extern void EgoCam_set_target_damp(void *);
@@ -62,7 +62,7 @@ extern void func_01B14D18(void *);
 extern void func_01B153B0(void *);
 extern void func_01B16068(void *);
 
-void func_01B0AA28(ControllerTask *a0)
+void thors_hammer_uw_camera_task(ControllerTask *a0)
 {
     register union { int i; u8 *p; } r2_2_1 __asm__("$2"); /* DEBT(TYPE): unpinned u8* in case 700 changes regalloc on pinned $2 */
     register float r2_f0_1 __asm__("$f0"); /* DEBT(REG): keeps float store temps in $f0 across case 410/700 */
@@ -135,7 +135,7 @@ void func_01B0AA28(ControllerTask *a0)
 
             f20 = 1.0f;
             f21 = -40.0f;
-            func_01B0A6C0(&D_01B09BE8, actor);
+            thors_hammer_uw_caster_start(&D_01B09BE8, actor);
 
             {
                 r2_4_1 = D_01B07350;
@@ -227,7 +227,7 @@ void func_01B0AA28(ControllerTask *a0)
                     frame.u.m0.w[2] = r2_2_1.i;
                     frame.u.m0.w[3] = 0;
                     frame.u.m0.b[16] = 0;
-                    func_01B0D438(ta0);
+                    EgoTgts_init_special_center(ta0);
                 }
 
                 {

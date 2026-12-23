@@ -1,7 +1,7 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #define D_01B09EF0 D_01B09D40
 #define D_01B00AB0 D_01B00AC0
-#define func_01B0E198 func_01B0D438
+#define func_01B0E198 EgoTgts_init_special_center
 #define func_01B11B20 func_01B10DF0
 #define func_01B11768 func_01B10A38
 #define func_01B11810 func_01B10B18

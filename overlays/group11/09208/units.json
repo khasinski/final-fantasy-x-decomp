@@ -399,7 +399,7 @@
       "func_002DCF48": "0x002DCF48",
       "func_002DD0B0": "0x002DD0B0",
       "func_01B0C710": "0x01B0C710",
-      "func_01B10380": "0x01B10380",
+      "EgoTgts_init_special_center": "0x01B10380",
       "EgoCam_set_eye_src": "0x01B10C40",
       "EgoCam_set_target_src": "0x01B10C60",
       "EgoCam_set_target_damp": "0x01B10CE0",

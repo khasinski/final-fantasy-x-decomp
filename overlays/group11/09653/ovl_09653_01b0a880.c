@@ -1,11 +1,11 @@
 #include "common.h"
 #include "externs.h"
 
-extern u8 g_sym_a638[];
+extern u8 thors_hammer_short_caster_task[];
 
 extern void g_fn_10c88(void *);
 
-void func_01B0A880(u8 *a0, int a1)
+void thors_hammer_short_caster_start(u8 *a0, int a1)
 {
     union {
         void *p[4];
@@ -13,7 +13,7 @@ void func_01B0A880(u8 *a0, int a1)
     } msg;
 
     msg.p[0] = a0;
-    msg.p[1] = g_sym_a638;
+    msg.p[1] = thors_hammer_short_caster_task;
     msg.p[2] = a0;
     EgoTask_init(msg.p);
 

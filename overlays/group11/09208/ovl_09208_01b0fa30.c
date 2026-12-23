@@ -4,7 +4,7 @@ extern u8 g_sym_0a68[];
 extern void g_fn_4630(void *);
 extern void g_fn_4410(void *);
 
-int func_01B0FA30(void)
+int thors_hammer_cleanup(void)
 {
     void *p0;
     void *p1;

@@ -113,6 +113,6 @@ void EgoThTgt_detach(ArgF148 *a0) {
     }
 }
 
-void ovl_09653_01b0f2f8(ArgF148 *a0) {
+void EgoThTgt_clear_active(ArgF148 *a0) {
     a0->obj->f6C &= ~1;
 }

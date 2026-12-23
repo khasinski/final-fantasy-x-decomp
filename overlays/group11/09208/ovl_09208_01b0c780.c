@@ -63,7 +63,7 @@ typedef struct {
     VecNodeC780 *scale;
 } TransformMsgC780;
 
-void func_01B0C780(MsgC780 *a0)
+void thors_hammer_hits_task(MsgC780 *a0)
 {
     union {
         void *m0[6];

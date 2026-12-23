@@ -13,7 +13,7 @@
       "EgoTask_init": "0x01B19FF0",
       "EgoTaskTag_push_back": "0x01B1A3F8",
       "g_sym_0ce8": "0x01B00CE8",
-      "g_sym_a478": "0x01B0A478"
+      "thors_hammer_short_caster_task": "0x01B0A478"
     }
   },
   {
@@ -55,9 +55,9 @@
       "func_002DCE08": "0x002DCE08",
       "func_002DCF48": "0x002DCF48",
       "func_002DD0B0": "0x002DD0B0",
-      "func_01B0A6C0": "0x01B0A6C0",
+      "thors_hammer_uw_caster_start": "0x01B0A6C0",
       "EgoGrpPos_init": "0x01B0CF90",
-      "func_01B0D438": "0x01B0D438",
+      "EgoTgts_init_special_center": "0x01B0D438",
       "EgoCam_set_eye_src": "0x01B0DCF8",
       "EgoCam_set_target_src": "0x01B0DD18",
       "EgoCam_set_target_damp": "0x01B0DD98",
@@ -187,9 +187,9 @@
       "D_01B09C20": "0x01B09C20",
       "D_01B09C38": "0x01B09C38",
       "D_01B09C68": "0x01B09C68",
-      "func_01B0A478": "0x01B0A478",
-      "func_01B0A910": "0x01B0A910",
-      "func_01B0AA28": "0x01B0AA28",
+      "thors_hammer_short_caster_task": "0x01B0A478",
+      "thors_hammer_short_arcs_start": "0x01B0A910",
+      "thors_hammer_uw_camera_task": "0x01B0AA28",
       "EgoThLine_init": "0x01B0CD80",
       "func_01B0CE00": "0x01B0CE00",
       "EgoThLine_detach": "0x01B0CF28",

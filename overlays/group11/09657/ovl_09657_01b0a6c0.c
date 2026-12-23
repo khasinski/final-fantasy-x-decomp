@@ -1,13 +1,13 @@
 #include "controller.h"
 
-extern void g_sym_a478(ActorTask *);
+extern void thors_hammer_short_caster_task(ActorTask *);
 extern u8 g_sym_0ce8[];
 
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void g_fn_10990(void *);
 
-void func_01B0A6C0(ActorController *controller, EgoChr *actor)
+void thors_hammer_uw_caster_start(ActorController *controller, EgoChr *actor)
 {
     union {
         struct {
@@ -26,7 +26,7 @@ void func_01B0A6C0(ActorController *controller, EgoChr *actor)
     } msg;
 
     msg.start.object = controller;
-    msg.start.callback = g_sym_a478;
+    msg.start.callback = thors_hammer_short_caster_task;
     msg.start.work = controller;
     EgoTask_init(&msg.start);
 

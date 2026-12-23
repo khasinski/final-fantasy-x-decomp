@@ -47,7 +47,7 @@ typedef union {
     int i;
 } RegA900;
 
-void func_01B0A900(MsgA900 *a0)
+void thors_hammer_short_hits_task(MsgA900 *a0)
 {
     register RegA900 b __asm__("$3");
     register u8 *d760 __asm__("$2");

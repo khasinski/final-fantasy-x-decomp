@@ -89,7 +89,7 @@ typedef struct {
 
 extern int MsGetChrModelID(int);
 extern void func_01B0C710(void *, void *);
-extern void func_01B10380(void *);
+extern void EgoTgts_init_special_center(void *);
 extern void EgoCam_set_eye_src(void *);
 extern void EgoCam_set_target_src(void *);
 extern void EgoCam_set_target_damp(void *);
@@ -191,7 +191,7 @@ static __inline__ void p6_138d8(void *a0, s32 a1) {
 static __inline__ void p6_10380(void *a0, void *a1, s32 a2, s32 a3, s8 a4) {
     struct { void *a0; void *a1; s32 a2; s32 a3; s8 a4; } m;
     m.a1 = a1; m.a2 = a2; m.a3 = a3; m.a4 = a4; m.a0 = a0;
-    func_01B10380(&m);
+    EgoTgts_init_special_center(&m);
 }
 static __inline__ void p6_17c60(void *a0, void *a1, void *a2) {
     struct { void *a0; void *a1; void *a2; } m;
@@ -287,7 +287,7 @@ static __inline__ void p6_11820(void *a0) { void *m = a0; func_01B11820(&m); }
 static __inline__ void p6_11220(void *a0) { void *m = a0; func_01B11220(&m); }
 static __inline__ void p6_1cfe0(void *a0) { void *m = a0; EgoListItm_unlink(&m); }
 
-void func_01B0CE38(EffectUpdate *update)
+void thors_hammer_camera_task(EffectUpdate *update)
 {
     float mtx[16];
     float vec[4];
