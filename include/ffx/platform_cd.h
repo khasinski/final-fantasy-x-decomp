@@ -23,6 +23,7 @@ extern SifCmdSlot *g_SifCmdStateSysTable;
 extern SifCmdSlot *g_SifCmdStateUserTable;
 
 u32 sceSifGetReg(u32 reg);
+int sceSifSetReg(u32 reg, u32 val);
 void supplement_crt0(void);
 void InitAlarm(void);
 int func_002F9240(void);

@@ -305,22 +305,23 @@ int sceGsSetDefClear(unsigned long *p, s16 test, s16 x, s16 y, s16 width, s16 he
 
 extern char g_SceGsPutDrawEnvDmaTimeoutMsg[];
 
-int sceGsPutDrawEnv(void *packet) {
-    /* DEBT(CAST): EE hardware registers and packet addresses. */
+int sceGsPutDrawEnv(void *packet)
+{
     unsigned int timeout = 0;
-    while (*(volatile unsigned int *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+
+    while (GIF_CHCR & 0x100) {
         if (timeout++ > 0x1000000U) {
             printf(g_SceGsPutDrawEnvDmaTimeoutMsg);
             return -1;
         }
     }
-    *(volatile unsigned int *)0x1000A020 = (int)(*(unsigned long *)packet & 0x7fff) + 1; /* volatile: DMA D2_QWC (GIF) (HW MMIO) */
+    DMA_GIF_QWC = (int)(*(unsigned long *)packet & 0x7fff) + 1;
     if (((unsigned int)packet & 0x70000000) == 0x70000000) {
-        *(volatile unsigned int *)0x1000A010 = ((unsigned int)packet & 0xfffffff) | 0x80000000; /* volatile: DMA D2_MADR (GIF) (HW MMIO) */
+        DMA_GIF_MADR = ((unsigned int)packet & 0xfffffff) | 0x80000000;
     } else {
-        *(volatile unsigned int *)0x1000A010 = (unsigned int)packet & 0xfffffff; /* volatile: DMA D2_MADR (GIF) (HW MMIO) */
+        DMA_GIF_MADR = (unsigned int)packet & 0xfffffff;
     }
-    *(volatile unsigned int *)0x1000A000 = 0x101; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+    GIF_CHCR = 0x101;
     return 0;
 }
 
@@ -935,7 +936,7 @@ int sceDmaReset(int mode)
         }
     }
     V7_D_STAT = 0xFF1F;
-    V7_D_STAT_W = V7_D_STAT & 0xFF1F0000;
+    V7_D_STAT &= 0xFF1F0000;
     memclr((u8 *)env, sizeof(env));
     sceDmaPutEnv(env);
     if (mode == 1) {
