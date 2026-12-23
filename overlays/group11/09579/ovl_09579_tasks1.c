@@ -1,39 +1,39 @@
 #include "rcef_overlay.h"
 extern int g_RcefMainCaster;
 extern int D_01B01ABC;
-void func_01B00580(W3Task *t);
-void func_01B007C0(W3Task *t);
-void func_01B00808(W3Task *t);
+void aqua_breath_init_bone48_seq(W3Task *t);
+void aqua_breath_ready_seq(W3Task *t);
+void aqua_breath_windup_m192_19f_seq(W3Task *t);
 void rcef_seq_spawn_target_waves_wait_motion(W3Task *t);
-void func_01B00970(W3Task *t);
-void func_01B009B8(W3Task *t);
-void func_01B00A28(W3Task *t);
-void func_01B00A68(W3Task *t);
+void aqua_breath_sustain_m193_90f_seq(W3Task *t);
+void aqua_breath_recover_m194_seq(W3Task *t);
+void aqua_breath_finish_seq(W3Task *t);
+void aqua_breath_task_end_seq(W3Task *t);
 
-void func_01B00970(W3Task *t)
+void aqua_breath_sustain_m193_90f_seq(W3Task *t)
 {
     rcefSetMotion(g_RcefMainCaster, 193);
-    rcefTaskSetSeq(t, func_01B009B8);
+    rcefTaskSetSeq(t, aqua_breath_recover_m194_seq);
     rcefTaskWait(t, 90);
 }
 
-void func_01B009B8(W3Task *t)
+void aqua_breath_recover_m194_seq(W3Task *t)
 {
     int caster = g_RcefMainCaster;
     rcefSetMotion(caster, 194);
-    rcefTaskSetSeq(t, func_01B00A28);
+    rcefTaskSetSeq(t, aqua_breath_finish_seq);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
-void func_01B00A28(W3Task *t)
+void aqua_breath_finish_seq(W3Task *t)
 {
     D_01B01ABC = 1;
     rcefResetCasterMotion();
-    rcefTaskSetSeq(t, func_01B00A68);
+    rcefTaskSetSeq(t, aqua_breath_task_end_seq);
 }
 
-void func_01B00A68(W3Task *t)
+void aqua_breath_task_end_seq(W3Task *t)
 {
     t->flags |= 4;
 }

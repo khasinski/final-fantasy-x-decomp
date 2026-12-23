@@ -1,9 +1,9 @@
 #include "rcef_overlay.h"
 extern int g_RcefMainCaster;
-void func_01B00878(W3Task *);
-void func_01B00830(W3Task *t)
+void aqua_breath_spawn_waves_vibrate_seq(W3Task *);
+void aqua_breath_windup_m192_25f_seq(W3Task *t)
 {
  rcefSetMotion(g_RcefMainCaster,192);
- rcefTaskSetSeq(t,func_01B00878);
+ rcefTaskSetSeq(t,aqua_breath_spawn_waves_vibrate_seq);
  rcefTaskWait(t,25);
 }

@@ -12,7 +12,7 @@ extern int D_01B01AF4;
 extern float D_01B01B00[16][4];
 extern int D_01B01C00[16];
 
-extern void func_01B007E8(W3Task *);
+extern void aqua_breath_ready_seq(W3Task *);
 
 extern float rcefTargetGetDist(int);
 extern float rcefTargetGetOriginAngle(void);
@@ -20,7 +20,7 @@ extern float rcefTargetGetHeight(int);
 extern void rcefGetChrElemPos(int, int, float *, float *);
 extern void rcefGetChrPosOptY0(int, int, float *);
 
-void func_01B00580(W3Task *t)
+void aqua_breath_init_bone0b_seq(W3Task *t)
 {
     float v0[4];
     float v1[4];
@@ -63,6 +63,6 @@ void func_01B00580(W3Task *t)
     D_01B01AE4 = 0;
     D_01B01AEC = 0;
     func_002EF0D0(D_01B01C00, 0, 0x40);
-    rcefTaskSetSeq(t, func_01B007E8);
+    rcefTaskSetSeq(t, aqua_breath_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

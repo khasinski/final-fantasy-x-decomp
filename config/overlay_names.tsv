@@ -2167,3 +2167,45 @@ overlays/group11/09405/ovl_09405_open_0d00.c	func_01B016C8	munch_target_bounce_s
 overlays/group11/09405/ovl_09405_open_0d00.c	func_01B018D0	munch_target_recover_seq	Restores target position and base matrix and starts recovery motion 74
 overlays/group11/09405/ovl_09405_open_0d00.c	func_01B01930	munch_target_clut_fade_seq	Interpolates target CLUT tint back to neutral over 10 frames and disposes custom CLUT
 overlays/group11/09405/ovl_09405_next300_end.c	func_01B01AD8	munch_target_end_motion_seq	Calls MsEffectEndMotion on target and ends the target-carry task
+overlays/group11/09428/ovl_09428_open_0580.c	func_01B00580	aqua_breath_init_bone4a_seq	Initializes Aqua Breath target spread from caster bone 0x4A (-4,0,0) in 09428
+overlays/group11/09428/ovl_09428_tasks0.c	func_01B007D0	aqua_breath_ready_seq	Calls rcefEffectReady(0) and waits for motion level in Aqua Breath
+overlays/group11/09428/ovl_09428_tasks0.c	func_01B00818	aqua_breath_windup_m178_30f_seq	Sets caster windup motion 178 and waits 30 frames in 09428 Aqua Breath
+overlays/group11/09428/ovl_09428_tasks1.c	func_01B00980	aqua_breath_sustain_m179_60f_seq	Sets caster sustain motion 179 and waits 60 frames in 09428 Aqua Breath
+overlays/group11/09428/ovl_09428_tasks1.c	func_01B009C8	aqua_breath_recover_m180_seq	Sets caster recovery motion 180 and waits for motion completion in 09428 Aqua Breath
+overlays/group11/09428/ovl_09428_tasks1.c	func_01B00A38	aqua_breath_finish_seq	Sets done flag, resets caster motion, and transitions to Aqua Breath task end
+overlays/group11/09428/ovl_09428_tasks1.c	func_01B00A78	aqua_breath_task_end_seq	Sets W3Task finish flag 4 to end an Aqua Breath subtask
+overlays/group11/09428/ovl_09428_parts1.c	func_01B00A88	aqua_breath_mouth_mist_bone73_seq	Attaches scale-0.2 mouth mist par (0, 2) to caster bone 73 at (3.5, 0.5, 0) for 70 frames
+overlays/group11/09428/ovl_09428_parts1.c	func_01B00B50	aqua_breath_mouth_mist_fade_seq	Sets rgba_vel[3] = -0.1f and waits 10 frames to fade out Aqua Breath mouth mist
+overlays/group11/09428/ovl_09428_open_0b98.c	func_01B00B98	aqua_breath_ring_particle_spawn	open_ring_spawn.inc.c emitter configuring a breath ring particle from caster mouth bone
+overlays/group11/09428/ovl_09428_open_0b98.c	func_01B00EE0	aqua_breath_sweep_out_seq	Sweeps Aqua Breath stream from ang[1] to ang[2] over 25 frames before reversing
+overlays/group11/09428/ovl_09428_open_0b98.c	func_01B010A8	aqua_breath_sweep_back_seq	Sweeps Aqua Breath stream back from ang[2] to ang[1] over 50 frames with hit-check particles
+overlays/group11/09428/ovl_09428_open_1460.c	func_01B01460	aqua_breath_trail_hit_check_r5_seq	Marks targets within 5.0f horizontal radius of breath particle as hit and delegates to rcef_spark_trail_parent_task
+overlays/group11/09428/ovl_09428_parts2.c	func_01B01840	aqua_breath_target_hit_wait_seq	Polls per-target hit flag array, triggers rcefSetDamage(tgt, 0) and spawns target splash task
+overlays/group11/09428/ovl_09428_parts2.c	func_01B018F8	aqua_breath_target_splash_seq	Plays SE 1 and attaches scale-0.18 splash particle (0, 0) to hit target opt 6
+overlays/group11/09465/ovl_09465_open_0580.c	func_01B00580	aqua_breath_init_bone0b_seq	Initializes Aqua Breath target spread from caster bone 0xB with battle scene 0x02380000 check in 09465
+overlays/group11/09465/ovl_09465_next300_wait.c	func_01B007E8	aqua_breath_ready_seq	Calls rcefEffectReady(0) and waits for motion level in Aqua Breath
+overlays/group11/09465/ovl_09465_next300_start.c	func_01B00830	aqua_breath_windup_m192_25f_seq	Sets caster windup motion 192 and waits 25 frames in 09465 Aqua Breath
+overlays/group11/09465/ovl_09465_open_0878.c	func_01B00878	aqua_breath_spawn_waves_vibrate_seq	Spawns per-target hit watchers, plays SE 0, triggers rcefSetVibrate(0, 0), starts sweep, waits caster motion
+overlays/group11/09465/ovl_09465_next300_tasks.c	func_01B009A0	aqua_breath_sustain_m193_90f_seq	Sets caster sustain motion 193 and waits 90 frames in Aqua Breath
+overlays/group11/09465/ovl_09465_next300_tasks.c	func_01B009E8	aqua_breath_recover_m194_seq	Sets caster recovery motion 194 and waits for motion completion in Aqua Breath
+overlays/group11/09465/ovl_09465_next300_tasks.c	func_01B00A58	aqua_breath_finish_seq	Sets done flag, resets caster motion, and transitions to Aqua Breath task end
+overlays/group11/09465/ovl_09465_next300_tasks.c	func_01B00A98	aqua_breath_task_end_seq	Sets W3Task finish flag 4 to end an Aqua Breath subtask
+overlays/group11/09465/ovl_09465_next300_tasks.c	func_01B00AA8	aqua_breath_mouth_mist_bone11_seq	Attaches scale-0.1 mouth mist par (0, 2) to caster bone 11 for 70 frames
+overlays/group11/09465/ovl_09465_next300_tasks.c	func_01B00B50	aqua_breath_mouth_mist_fade_seq	Sets rgba_vel[3] = -0.1f and waits 10 frames to fade out Aqua Breath mouth mist
+overlays/group11/09465/ovl_09465_open_0b98.c	func_01B00B98	aqua_breath_ring_particle_spawn	open_ring_spawn.inc.c emitter configuring a breath ring particle from caster mouth bone
+overlays/group11/09465/ovl_09465_open_0b98.c	func_01B00ED8	aqua_breath_ring_sweep_seq	open_ring_spawn.inc.c initial breath sweep step before rcef_arc_wave_emitter_task
+overlays/group11/09465/ovl_09465_next300_parts.c	func_01B01810	aqua_breath_target_hit_wait_seq	Polls per-target hit flag array, triggers rcefSetDamage(tgt, 0) and spawns target splash task
+overlays/group11/09465/ovl_09465_next300_parts.c	func_01B018C8	aqua_breath_target_splash_seq	Plays SE 1 and attaches scale-0.18 splash particle (0, 0) to hit target opt 6
+overlays/group11/09579/ovl_09579_open_0580.c	func_01B00580	aqua_breath_init_bone48_seq	Initializes Aqua Breath target spread from caster bone 0x48 in 09579
+overlays/group11/09579/ovl_09579_tasks0.c	func_01B007C0	aqua_breath_ready_seq	Calls rcefEffectReady(0) and waits for motion level in Aqua Breath
+overlays/group11/09579/ovl_09579_tasks0.c	func_01B00808	aqua_breath_windup_m192_19f_seq	Sets caster windup motion 192 and waits 19 frames in 09579 Aqua Breath
+overlays/group11/09579/ovl_09579_tasks1.c	func_01B00970	aqua_breath_sustain_m193_90f_seq	Sets caster sustain motion 193 and waits 90 frames in Aqua Breath
+overlays/group11/09579/ovl_09579_tasks1.c	func_01B009B8	aqua_breath_recover_m194_seq	Sets caster recovery motion 194 and waits for motion completion in Aqua Breath
+overlays/group11/09579/ovl_09579_tasks1.c	func_01B00A28	aqua_breath_finish_seq	Sets done flag, resets caster motion, and transitions to Aqua Breath task end
+overlays/group11/09579/ovl_09579_tasks1.c	func_01B00A68	aqua_breath_task_end_seq	Sets W3Task finish flag 4 to end an Aqua Breath subtask
+overlays/group11/09579/ovl_09579_parts1.c	func_01B00A78	aqua_breath_mouth_mist_bone72_seq	Attaches scale-0.1 mouth mist par (0, 2) to caster bone 72 for 70 frames
+overlays/group11/09579/ovl_09579_parts1.c	func_01B00B20	aqua_breath_mouth_mist_fade_seq	Sets rgba_vel[3] = -0.1f and waits 10 frames to fade out Aqua Breath mouth mist
+overlays/group11/09579/ovl_09579_open_0b68.c	func_01B00B68	aqua_breath_ring_particle_spawn	open_ring_spawn.inc.c emitter configuring a breath ring particle from caster mouth bone
+overlays/group11/09579/ovl_09579_open_0b68.c	func_01B00EA8	aqua_breath_ring_sweep_seq	open_ring_spawn.inc.c initial breath sweep step before rcef_arc_wave_emitter_task
+overlays/group11/09579/ovl_09579_parts2.c	func_01B017E0	aqua_breath_target_hit_wait_seq	Polls per-target hit flag array, triggers rcefSetDamage(tgt, 0) and spawns target splash task
+overlays/group11/09579/ovl_09579_parts2.c	func_01B01898	aqua_breath_target_splash_seq	Plays SE 1 and attaches scale-0.18 splash particle (0, 0) to hit target opt 6

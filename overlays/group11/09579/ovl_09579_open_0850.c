@@ -4,7 +4,7 @@
 extern int D_01B01AC4;
 extern void rcef_0970(W3Task *);
 extern void rcef_0ea8(W3Task *);
-extern void func_01B017E0(W3Task *);
+extern void aqua_breath_target_hit_wait_seq(W3Task *);
 
 void rcef_seq_spawn_target_waves_wait_motion(W3Task *t)
 {
@@ -13,7 +13,7 @@ void rcef_seq_spawn_target_waves_wait_motion(W3Task *t)
 
     caster = D_00313CB0.caster;
     for (i = 0; i < D_01B01AC4; i++) {
-        W3Task *c = RcefStartTask(&D_00313CB0, func_01B017E0);
+        W3Task *c = RcefStartTask(&D_00313CB0, aqua_breath_target_hit_wait_seq);
         c->frame[c->sp].count = i;
     }
     rcefPlaySe(0);

@@ -3,11 +3,11 @@
 extern int D_01B00540[];
 extern u8 D_01B00548[0x38];
 extern u8 D_01B01C40[];
-void func_01B00580(W3Task *t);
+void aqua_breath_init_bone0b_seq(W3Task *t);
 int rcef_ovl_init(int id)
 {
     rcefMainInit(&D_00313CB0,id,D_01B01C40,0x01e40000,0xc0000,(u8 *)0x01d40000,1,D_01B00540,(struct HeapMgr *)D_01B00548);
-    rcefMainCreateTask(&D_00313CB0,func_01B00580);
+    rcefMainCreateTask(&D_00313CB0,aqua_breath_init_bone0b_seq);
     return 0;
 }
 
