@@ -675,37 +675,26 @@ void *opps_md_init_notc(OpMdDrawReq *d, ScriptThread *arg1, OpusPool *p2, Script
     return 0;
 }
 
+static inline int opLightLevel(float value)
+{
+    s32 intensity = (s32)value;
+    s32 level = intensity / 2;
+
+    if (level >= 0x80) {
+        intensity = 0x80;
+    } else {
+        intensity = level;
+    }
+    if (intensity < 0) {
+        intensity = 0;
+    }
+    return intensity;
+}
+
 static inline void opSetLightLevels(OpMdDrawReq *req, ScriptSub *sub)
 {
-    s32 c80 = 0x80;
-    s32 cm1 = -1;
-    s32 r;
-    register s32 v __asm__("$2"); /* DEBT(REG): hold the rounded half in v0 */
-
-    r = (s32)sub->params[0].xyz[0];
-    v = r / 2;
-    if (v >= 0x80) {
-        r = c80;
-    } else {
-        r = v;
-    }
-    if (r <= cm1) {
-        r = 0;
-    }
-    __asm__("" : "+r"(r) : "r"(v)); /* DEBT(ORDER): finish the base level before converting the light level */
-    req->baseLevel = r;
-
-    r = (s32)sub->params[1].w;
-    v = r / 2;
-    if (v >= 0x80) {
-        r = c80;
-    } else {
-        r = v;
-    }
-    if (r <= cm1) {
-        r = 0;
-    }
-    req->lightLevel = r;
+    req->baseLevel = opLightLevel(sub->params[0].xyz[0]);
+    req->lightLevel = opLightLevel(sub->params[1].w);
 }
 
 static inline void opParallelLights(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
