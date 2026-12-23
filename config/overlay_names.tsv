@@ -1977,3 +1977,18 @@ overlays/group11/09460/ovl_09460.c	func_01B01228	bad_breath_caster_motion_b8_wai
 overlays/group11/09460/ovl_09460.c	func_01B01298	bad_breath_caster_motion_b9_finish	Sets caster exhale motion 0xB9 and marks task done
 overlays/group11/09460/ovl_09460.c	func_01B012D8	bad_breath_caster_motion_ba_wait	Sets caster end motion 0xBA and waits via rcefTaskWaitMotionSeq
 overlays/group11/09460/ovl_09460.c	func_01B01348	rcef_seq_end_caster_motion0_finish	Calls MsEffectEndMotion(caster, 0) and immediately marks task done
+overlays/group11/09237/ovl_09237_04b8.c	func_01B004B8	bad_breath_seq_init_stream2_wait_cue	Resets cloud burst counter D_01B01390 = 0, plays stream (2, 0), and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09237/ovl_09237_04b8.c	func_01B00508	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09237/ovl_09237_04b8.c	func_01B00550	bad_breath_seq_start_motion_delay30	Spawns caster motion 0x7A task and waits 30 frames before setting up cloud path
+overlays/group11/09237/ovl_09237_target_path.c	func_01B005A0	bad_breath_seq_setup_cloud_path_bone119	Computes caster bone 0x119 to target-centroid cloud trajectory parameters, plays SE 2, spawns mouth flare, waits 5 frames
+overlays/group11/09237/ovl_09237_08e8.c	func_01B008E8	bad_breath_seq_play_se0_emit	Plays SE 0 and transitions immediately to cloud emitter loop
+overlays/group11/09237/ovl_09237_08e8.c	func_01B00920	bad_breath_seq_emit_clouds_loop	Spawns 3 toxic cloud tasks per frame for 20 frames, then waits for cloud arrival
+overlays/group11/09237/ovl_09237_08e8.c	func_01B009D8	bad_breath_seq_apply_all_damage_wait	Plays SE 1, applies rcefSetDamage(targets[i], 0) and spawns status cloud on every target, waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09237/ovl_09237_08e8.c	func_01B00AC0	rcef_seq_reset_caster_wait_sound	Calls rcefResetCasterMotion() and waits via rcefTaskWaitSoundCueSeq
+overlays/group11/09237/ovl_09237_08e8.c	func_01B00B00	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09237/ovl_09237_08e8.c	func_01B00B10	bad_breath_bone119_mouth_par_task	Attaches mouth breath particle 1 to caster bone 0x119 at z=-10.0f, scale 0.5f, and waits for particle end
+overlays/group11/09237/ovl_09237_08e8.c	func_01B00BB8	bad_breath_cloud_puff_spawn_task	shared/func_01B00BB8_09237.inc.c: identical to 09460 bad_breath_cloud_puff_spawn_task
+overlays/group11/09237/ovl_09237_0e10.c	func_01B00E10	bad_breath_cloud_puff_wave_tick	Identical logic to 09460 bad_breath_cloud_puff_wave_tick: advances cloud puff with sinusoidal wave and deceleration
+overlays/group11/09237/ovl_09237_10f0.c	func_01B010F0	bad_breath_target_hit_par_task	shared/func_01B010F0_09237.inc.c: identical to 09460 bad_breath_target_hit_par_task
+overlays/group11/09237/ovl_09237_10f0.c	func_01B011A0	bad_breath_caster_motion_7a_wait	Sets caster motion 0x7A and waits via rcefTaskWaitMotionSeq before calling MsEffectEndMotion
+overlays/group11/09237/ovl_09237_10f0.c	func_01B01210	rcef_seq_end_caster_motion0_finish	Calls MsEffectEndMotion(caster, 0) and immediately marks task done

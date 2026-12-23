@@ -11,27 +11,27 @@ extern s32 g_RcefMainCaster;
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 void MsEffectEndMotion(int chr, int a1);
 
-void func_01B004B8(W3Task *t);
-void func_01B00B00(W3Task *t);
-void func_01B01210(W3Task *t);
+void bad_breath_seq_init_stream2_wait_cue(W3Task *t);
+void rcef_seq_task_finish(W3Task *t);
+void rcef_seq_end_caster_motion0_finish(W3Task *t);
 
-#define SHARED_FN func_01B010F0
-#define SHARED_S1 func_01B00B00
+#define SHARED_FN bad_breath_target_hit_par_task
+#define SHARED_S1 rcef_seq_task_finish
 #include "shared/func_01B010F0_09237.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-void func_01B011A0(W3Task *t)
+void bad_breath_caster_motion_7a_wait(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
     rcefSetMotion(caster, 0x7A);
-    rcefTaskSetSeq(t, func_01B01210);
+    rcefTaskSetSeq(t, rcef_seq_end_caster_motion0_finish);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
-void func_01B01210(W3Task *t)
+void rcef_seq_end_caster_motion0_finish(W3Task *t)
 {
     MsEffectEndMotion(g_RcefMainCaster, 0);
     t->flags |= 4;
@@ -40,6 +40,6 @@ void func_01B01210(W3Task *t)
 int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B01440, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00478, (struct HeapMgr *)D_01B00480);
-    rcefMainCreateTask(&D_00313CB0, func_01B004B8);
+    rcefMainCreateTask(&D_00313CB0, bad_breath_seq_init_stream2_wait_cue);
     return 0;
 }

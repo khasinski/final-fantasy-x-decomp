@@ -16,7 +16,7 @@ extern float D_01B013F4;
 extern float D_01B01400[16];
 extern float eff_sin_t[];
 
-void func_01B00E10(W3Task *t)
+void bad_breath_cloud_puff_wave_tick(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float p[4];
