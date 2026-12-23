@@ -96,11 +96,6 @@ typedef struct {
     float x, y, z, w;
 } ShadowVec4;
 
-typedef struct {
-    u64 q0;
-    u64 q8;
-} ShadowTagA;
-
 ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float alpha, float y)
 {
     float center[4];
@@ -119,10 +114,10 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
         vp->z = g_ChrCircleSin[i] * r;
         vp->w = 1.0f;
     }
-    ((volatile u64 *)pkt)[0] = 0; /* DEBT(FAKE): keeps the overwritten packet store */
-    *(void *volatile *)&g_ChrShadowPacketHead = pkt;
-    ((volatile u64 *)pkt)[1] = 0x4444444444444E4EULL; /* DEBT(FAKE): keeps the packet store order */
-    ((volatile u64 *)pkt)[0] = 0x0126C00000008001ULL; /* DEBT(FAKE): keeps the overwritten packet store */
+    pkt->q.q0 = 0; /* DEBT(FAKE): the original clears the tag before publishing the packet. */
+    g_ChrShadowPacketHead = pkt;
+    pkt->q.q0 = 0x0126C00000008001ULL;
+    pkt->q.q8 = 0x4444444444444E4EULL;
     pkt++;
     pkt->w.w8 = 0;
     pkt->rgba.b = 0;
@@ -188,7 +183,7 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
 extern float g_ChrWorldToScreen[4][4];
 double dpmul(double, double);
 
-void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
+ShadowPkt *Ch_DrawSingleShadow(Chr *chr, void *unused, ShadowPkt *pkt)
 {
     struct {
         u8 pad00[0x10];
@@ -986,33 +981,12 @@ void Ch_DrawSetSituation(Chr *chr, s8 v)
     chr->drawSituation = v;
 }
 
-typedef union {
-    struct {
-        u64 nloop : 15;
-        u64 eop : 1;
-        u64 pad16 : 16;
-        u64 id : 14;
-        u64 pre : 1;
-        u64 prim : 11;
-        u64 flg : 2;
-        u64 nreg : 4;
-        u64 regs : 64;
-    } tag;
-    struct {
-        u64 q0;
-        u64 q8;
-    } q;
-    struct {
-        u32 w0, w4, w8, wC;
-    } w;
-} DmaQword;
-
 s32 Ch_IsShadowHidden(Chr *chr);
 
 void Ch_DrawShadow(s32 use_spad)
 {
-    DmaQword *base;
-    DmaQword *pkt;
+    ShadowPkt *base;
+    ShadowPkt *pkt;
     Chr *p;
     s32 qwc;
 
@@ -1050,7 +1024,7 @@ void Ch_DrawShadow(s32 use_spad)
                     continue;
                 }
                 if (mode == 1) {
-                    pkt = (DmaQword *)Ch_DrawSingleShadow(p, p->matrix120, pkt);
+                    pkt = Ch_DrawSingleShadow(p, p->matrix120, pkt);
                 }
             }
         }
