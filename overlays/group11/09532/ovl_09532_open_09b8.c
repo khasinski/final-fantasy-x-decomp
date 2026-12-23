@@ -48,7 +48,7 @@ int luca_water_saha_bubble_init(void)
     func_01B01380(D_01B01F80);
     D_01B008F0 = op_oef2_a_get(D_01B00508, 4, 0);
     memset(&D_01B00900, 0, 0x30);
-    D_01B00900.draw.color.word = 0x80808080;
+    D_01B00900.draw.color = 0x80808080;
     D_01B00900.draw.flags = 0x80;
     anim_particle_pool_init(&D_01B00940, D_01B00930, 1000);
     anim_particle_pool_set_forces(&D_01B00940, 0, 0.0f, 0.0f);

@@ -28,7 +28,7 @@ void shape_draw_object_list_gated(ShapeInstance *arg0, float *arg1, s32 arg2) {
     for (i = 0; i < arg2; i++, arg0++) {
         ShapeFrame *cur;
         float scaleX = arg0->scale;
-        draw->color.word = arg0->color.packed;
+        draw->color = arg0->color.packed;
         sceVu0ScaleVectorXYZ(&mat0[0], &arg1[0], scaleX);
         sceVu0ScaleVectorXYZ(&mat0[4], &arg1[4], arg0->scale);
         sceVu0ScaleVectorXYZ(&mat0[8], &arg1[8], arg0->scale);

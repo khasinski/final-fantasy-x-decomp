@@ -523,7 +523,7 @@ void pppDrawShapeFieldSpdRender(ScriptWork *o, ParticleTrackKey *k, T6_PrEnt *ct
     for (i = 0; i < n; i++, part++) {
         if (part->flags & 1) {
             shape = shapePacketAt(data, (part->frame + data->frames)->offset);
-            MMI_MUL_COLOR(shapeWork.draw.color.channel, &s->colors[part->age], ppvMng->scale);
+            MMI_MUL_COLOR(SHAPE_RGBA(shapeWork.draw), &s->colors[part->age], ppvMng->scale);
             sceVu0UnitMatrix(mB0);
             mB0[0][0] = part->scale.x;
             mB0[1][1] = part->scale.y;
@@ -876,7 +876,7 @@ void pppDrawShapeFieldGlobalRender(ScriptWork *o, ParticleAccelKey *k, T6_PrEnt 
     for (i = 0; i < n; i++, part++) {
         if (part->flags & 1) {
             shape = shapePacketAt(data, (part->frame + data->frames)->offset);
-            MMI_MUL_COLOR(shapeWork.draw.color.channel, &s->colors[part->age], ppvMng->scale);
+            MMI_MUL_COLOR(SHAPE_RGBA(shapeWork.draw), &s->colors[part->age], ppvMng->scale);
             sceVu0UnitMatrix(mB0);
             mB0[0][0] = part->scale.x;
             mB0[1][1] = part->scale.y;

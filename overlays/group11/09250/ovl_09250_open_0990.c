@@ -90,7 +90,7 @@ int shield_break_particle_init(void)
     D_01B00794 = op_oef2_a_get(D_01B00558, 4, 1);
     D_01B00790 = op_oef2_a_get(D_01B00558, 4, 0);
     memset(&D_01B007A0, 0, 0x30);
-    D_01B007A0.draw.color.word = 0x80808080;
+    D_01B007A0.draw.color = 0x80808080;
     D_01B007A0.draw.flags = 0x80;
     anim_particle_pool_init(&D_01B007E0, D_01B007D0, 500);
     anim_particle_pool_set_forces(&D_01B007E0, 0, 0.0f, 0.0f);

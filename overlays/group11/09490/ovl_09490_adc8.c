@@ -111,10 +111,10 @@ void animated_particle_pool_update_gated(P8Task *task) {
             if (t < 0) {
                 t = -t;
             }
-            draw->color.channel[0] = (p->endColor.rgba[0] * t + p->startColor.rgba[0] * (p->colorDuration - t)) / p->colorDuration;
-            draw->color.channel[1] = (p->endColor.rgba[1] * t + p->startColor.rgba[1] * (p->colorDuration - t)) / p->colorDuration;
-            draw->color.channel[2] = (p->endColor.rgba[2] * t + p->startColor.rgba[2] * (p->colorDuration - t)) / p->colorDuration;
-            draw->color.channel[3] = (p->endColor.rgba[3] * t + p->startColor.rgba[3] * (p->colorDuration - t)) / p->colorDuration;
+            SHAPE_RGBA(*draw)[0] = (p->endColor.rgba[0] * t + p->startColor.rgba[0] * (p->colorDuration - t)) / p->colorDuration;
+            SHAPE_RGBA(*draw)[1] = (p->endColor.rgba[1] * t + p->startColor.rgba[1] * (p->colorDuration - t)) / p->colorDuration;
+            SHAPE_RGBA(*draw)[2] = (p->endColor.rgba[2] * t + p->startColor.rgba[2] * (p->colorDuration - t)) / p->colorDuration;
+            SHAPE_RGBA(*draw)[3] = (p->endColor.rgba[3] * t + p->startColor.rgba[3] * (p->colorDuration - t)) / p->colorDuration;
             if (Sg_GetCurExecFrames() != 0) {
                 p->colorFrame++;
                 if (p->colorFrame > p->colorDuration) {
@@ -122,7 +122,7 @@ void animated_particle_pool_update_gated(P8Task *task) {
                 }
             }
         } else {
-            draw->color.word = p->endColor.packed;
+            draw->color = p->endColor.packed;
         }
 
         frame = ShapePlayerTickGated(&p->animation);

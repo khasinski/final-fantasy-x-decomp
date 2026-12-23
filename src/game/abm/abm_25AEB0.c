@@ -920,16 +920,16 @@ void AbmapDrawNodesEamap(void)
                 VU0_ABM_MUL_MATRIX_SRC_FIRST(view, mat, modelMatrix);
                 e = &tbl[ent->parameterId];
                 if (ent->flags & mask) {
-                    shapeWork.draw.color.word = c1;
+                    shapeWork.draw.color = c1;
                     a0 = e->active;
                 } else {
-                    shapeWork.draw.color.word = c2;
+                    shapeWork.draw.color = c2;
                     a0 = e->inactive;
                 }
                 op_shape_draw(a0, &shapeWork.draw);
                 if (flag && (ent->selectionFlags & 2)) {
                     a0 = e->highlight;
-                    shapeWork.draw.color.word = col;
+                    shapeWork.draw.color = col;
                     op_shape_draw(a0, &shapeWork.draw);
                 }
             }

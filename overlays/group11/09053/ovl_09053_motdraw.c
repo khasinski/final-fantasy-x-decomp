@@ -36,7 +36,7 @@ void shape_draw_object_list(EffectMotObj *obj, float mtx[4][4], int count)
             int col = obj->col;
             float s = obj->scale; /* DEBT(ORDER): loads hoisted above the colour store */
 
-            ctx->color.word = col;
+            ctx->color = col;
             sceVu0ScaleVectorXYZ(m[0], mtx[0], s);
         }
         sceVu0ScaleVectorXYZ(m[1], mtx[1], obj->scale);

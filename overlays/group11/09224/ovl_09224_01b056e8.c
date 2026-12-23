@@ -60,15 +60,15 @@ void simple_particle_pool_update(void)
                 if (t < 0) {
                     t = -t;
                 }
-                ctx->color.channel[0] = ShapeChannel(&item->startColor, &item->endColor, 0, t, item->colorDuration);
-                ctx->color.channel[1] = ShapeChannel(&item->startColor, &item->endColor, 1, t, item->colorDuration);
-                ctx->color.channel[2] = ShapeChannel(&item->startColor, &item->endColor, 2, t, item->colorDuration);
-                ctx->color.channel[3] = ShapeChannel(&item->startColor, &item->endColor, 3, t, item->colorDuration);
+                SHAPE_RGBA(*ctx)[0] = ShapeChannel(&item->startColor, &item->endColor, 0, t, item->colorDuration);
+                SHAPE_RGBA(*ctx)[1] = ShapeChannel(&item->startColor, &item->endColor, 1, t, item->colorDuration);
+                SHAPE_RGBA(*ctx)[2] = ShapeChannel(&item->startColor, &item->endColor, 2, t, item->colorDuration);
+                SHAPE_RGBA(*ctx)[3] = ShapeChannel(&item->startColor, &item->endColor, 3, t, item->colorDuration);
                 if (++item->colorFrame > item->colorDuration) {
                     item->colorDuration = 0;
                 }
             } else {
-                ctx->color.word = item->endColor.packed;
+                ctx->color = item->endColor.packed;
             }
 
             data = item->animation.data;

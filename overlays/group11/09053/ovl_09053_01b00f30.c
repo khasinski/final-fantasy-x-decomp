@@ -85,7 +85,7 @@ void lancet_beam_draw_task(void *task)
             __asm__("" : "+r"(point));
             MMI_COPY_LQ_A3(active->position, position);
             MMI_COPY_SQ_A3(point);
-            D_01B007A0.draw.color.word = active->color.packed;
+            D_01B007A0.draw.color = active->color.packed;
             sceVu0UnitMatrix(object);
             sceVu0ScaleVectorXYZ(object[0], object[0], active->scale);
             sceVu0ScaleVectorXYZ(object[1], object[1], active->scale);

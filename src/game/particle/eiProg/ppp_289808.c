@@ -133,7 +133,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
         seed = (seed * 0x80D + 7) & 0xFFFF;
         r = (float)seed / 65535.0f;
         shape = shapePacketAt(anm, anm->frames[((time + seed) / div) % frames].offset);
-        keVecToBytes(&wk.shape.draw.color.channel[0], &wk.color);
+        keVecToBytes(SHAPE_RGBA(wk.shape.draw), &wk.color);
         r = 1.0f - r * ev->scaleVariation;
         wk.tmp.x = t * r;
         VU0_TAIL_AXES_POS(&wk.tmp);
@@ -424,7 +424,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
         seed = (seed * 0x80D + 7) & 0xFFFF;
         r = (float)seed / 65535.0f;
         shape = shapePacketAt(anm, anm->frames[((time + seed) / div) % frames].offset);
-        keVecToBytes(&shapeWork.draw.color.channel[0], &color);
+        keVecToBytes(SHAPE_RGBA(shapeWork.draw), &color);
         r = 1.0f - r * ev->scaleVariation;
         VU0_KE_SCALE_XYZ(&projected[0], &basis[0], t * mng->pose.scale[0] * r);
         VU0_KE_SCALE_XYZ(&projected[1], &basis[1], t * mng->pose.scale[1] * r);

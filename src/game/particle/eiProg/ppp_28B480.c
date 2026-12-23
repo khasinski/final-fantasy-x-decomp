@@ -272,17 +272,17 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     int div;
 
     if (w->projected.stamped.frame != g_pppOtList.u.head.frame) {
-        w->work.basis.offset.intensity = 0.0f;
+        w->work.intensity = 0.0f;
         return;
     }
-    if (w->work.basis.offset.intensity == 0.0f) {
+    if (w->work.intensity == 0.0f) {
         return;
     }
     div = w->work.intervalMinusOne + 1;
     b8c = w->work.phase;
     i = div;
     if ((b8c % div) != (frame % div)) {
-        w->work.basis.offset.intensity *= w->work.attenuation;
+        w->work.intensity *= w->work.attenuation;
         return;
     }
     db = Sg_GetDBuffDC(&i);
@@ -327,7 +327,7 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     s2 = (rect1[2] - rect1[0] + 0xF) >> 4;
     s5 = (rect1[3] - rect1[1] + 0xF) >> 4;
     if (s2 <= 0 || s5 <= 0) {
-        w->work.basis.offset.intensity = 0.0f;
+        w->work.intensity = 0.0f;
         w->work.attenuation = 0.0f;
         return;
     }
@@ -356,7 +356,7 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     op_spr_free(0x3060);
     f20 /= (float)(d0 * d1);
     w->work.attenuation = f20;
-    w->work.basis.offset.intensity *= f20;
+    w->work.intensity *= f20;
 }
 
 void pppKeLnsLpTCon(ScriptWork *base, T6_PrEnt *ctx) {
