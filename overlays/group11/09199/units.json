@@ -1143,12 +1143,12 @@
       "ego_color_scalar_fade_start": "0x01B10410",
       "func_01B116C0": "0x01B116C0",
       "func_01B11998": "0x01B11998",
-      "func_01B11AB0": "0x01B11AB0",
-      "func_01B11B20": "0x01B11B20",
-      "func_01B15578": "0x01B15578",
+      "EgoChr_get_yaw16": "0x01B11AB0",
+      "EgoChr_init": "0x01B11B20",
+      "EgoVec_init": "0x01B15578",
       "func_01B15A48": "0x01B15A48",
-      "func_01B160E0": "0x01B160E0",
-      "func_01B16D98": "0x01B16D98",
+      "EgoIVec_init": "0x01B160E0",
+      "EgoStdMat_init": "0x01B16D98",
       "EgoListItm_unlink": "0x01B1ADC8"
     }
   },
