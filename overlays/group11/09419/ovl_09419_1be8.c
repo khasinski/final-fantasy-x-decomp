@@ -12,7 +12,7 @@ extern int func_01B03408(char *, ...);
 extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_set_forces(void *, int, float, float);
 
-int func_01B01BE8(void)
+int geosgano_escape_tidus_bubble_init(void)
 {
     func_01B03408(D_01B04060);
     D_01B00FD0 = op_oef2_a_get(D_01B007DC, 4, 2);

@@ -8,7 +8,7 @@ extern char D_01B04138[];
 
 extern int func_01B03408(char *, ...);
 
-void func_01B024F0(Slot80 *p)
+void geosgano_escape_s2_ripple_init(Slot80 *p)
 {
     int idx;
 

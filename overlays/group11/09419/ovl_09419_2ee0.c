@@ -36,7 +36,7 @@ extern int func_01B03408(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int func_01B02EE0(int a0)
+int geosgano_escape_effect_init(int a0)
 {
     func_01B03408(D_01B04228);
     D_01B007C4 = &D_01B5FB10;

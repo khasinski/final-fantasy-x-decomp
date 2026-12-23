@@ -7,7 +7,7 @@ extern char D_01B041C8[];
 
 extern int func_01B03408(char *, ...);
 
-void func_01B02B90(Slot80 *p)
+void geosgano_escape_shock_init(Slot80 *p)
 {
     func_01B03408(D_01B041C8, D_01B01058);
     g_PppCurrentHeapMgr = &D_01B007E8;

@@ -25,14 +25,14 @@ extern int D_01B01060;
 extern int D_01B01170;
 extern char D_01B04078[];
 
-extern void func_01B01658(void *, void *, float *);
-extern void func_01B018D0(void *, void *, float *);
+extern void geosgano_escape_spawn_tidus_bubble(void *, void *, float *);
+extern void geosgano_escape_spawn_tidus_burst_bubble(void *, void *, float *);
 extern void anim_particle_pool_update(void *);
 extern int anim_particle_pool_draw(void *, void *, int, float);
 struct Chr;
 struct Vec4;
 
-int func_01B01C68(PtPool_09419_1c68 *pool)
+int geosgano_escape_tidus_bubble_update(PtPool_09419_1c68 *pool)
 {
     float pos[4];
     int i;
@@ -41,12 +41,12 @@ int func_01B01C68(PtPool_09419_1c68 *pool)
     Ch_ElemGetPos(D_01B01054, 1, 0, (struct Vec4 *)pos);
     if (D_01B01060 < 0x50) {
         for (i = 0; i < 12; i++) {
-            func_01B01658(pool, D_01B00FD0, pos);
+            geosgano_escape_spawn_tidus_bubble(pool, D_01B00FD0, pos);
         }
     }
     if (AtelGetEffectFlag(1) != 0 && D_01B01170 < 0x19) {
         for (i = 0; i < 15; i++) {
-            func_01B018D0(pool, D_01B00FD0, pos);
+            geosgano_escape_spawn_tidus_burst_bubble(pool, D_01B00FD0, pos);
         }
     }
     obj = pool->objs;

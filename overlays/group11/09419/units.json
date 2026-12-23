@@ -622,8 +622,8 @@
       "D_01B01060": "0x01B01060",
       "D_01B01170": "0x01B01170",
       "D_01B04078": "0x01B04078",
-      "func_01B01658": "0x01B01658",
-      "func_01B018D0": "0x01B018D0",
+      "geosgano_escape_spawn_tidus_bubble": "0x01B01658",
+      "geosgano_escape_spawn_tidus_burst_bubble": "0x01B018D0",
       "func_01B03438": "0x01B03438",
       "anim_particle_pool_update": "0x01B03A10",
       "anim_particle_pool_draw": "0x01B03BA8"

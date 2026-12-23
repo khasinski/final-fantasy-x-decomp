@@ -2963,3 +2963,39 @@ overlays/group11/09746/ovl_09746.c	func_01B00578	particle_slot_start_transform	S
 overlays/group11/09746/ovl_09746.c	func_01B00688	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
 overlays/group11/09747/ovl_09747.c	func_01B00578	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
 overlays/group11/09747/ovl_09747.c	func_01B00688	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
+overlays/group11/09419/ovl_09419_14b0.c	func_01B014B0	geosgano_escape_distortion_init	Logs s0_distortion_init and starts underwater distortion PPP part
+overlays/group11/09419/ovl_09419_14b0.c	func_01B01570	geosgano_escape_distortion_update	Updates underwater distortion PPP slot via shared/slot80_09419_body.inc.c
+overlays/group11/09419/ovl_09419_more200_b_particle_1608.c	func_01B01608	geosgano_escape_distortion_close	Logs s0_distortion_close and frees distortion PObject
+overlays/group11/09419/ovl_09419_1658.c	func_01B01658	geosgano_escape_spawn_tidus_bubble	Spawns drifting water bubble particle around Tidus (spread +-7.5)
+overlays/group11/09419/ovl_09419_1658.c	func_01B018D0	geosgano_escape_spawn_tidus_burst_bubble	Spawns jittered burst water bubble particle around Tidus (spread +-4.55)
+overlays/group11/09419/ovl_09419_1be8.c	func_01B01BE8	geosgano_escape_tidus_bubble_init	Logs s0_tida_bubble_init, binds bubble shape, and initializes Tidus bubble particle pool
+overlays/group11/09419/ovl_09419_1c68.c	func_01B01C68	geosgano_escape_tidus_bubble_update	Emits drifting and burst bubbles around Tidus bone 1, updates alpha curve, and draws pool
+overlays/group11/09419/ovl_09419_1e10.c	func_01B01E10	geosgano_escape_fallrock_init	Logs s3_fallrock_init and starts falling rock PPP part
+overlays/group11/09419/ovl_09419_more200_b_particle_1ee0.c	func_01B01EE0	geosgano_escape_fallrock_update	Steps falling rock PPP slot paired with s3_fallrock_close
+overlays/group11/09419/ovl_09419_more200_b_particle_1ee0.c	func_01B01F68	geosgano_escape_fallrock_close	Logs s3_fallrock_close and frees falling rock PObject
+overlays/group11/09419/ovl_09419_1fb8.c	func_01B01FB8	geosgano_escape_s3_smoke_init	Logs s3_smoke_init and starts stage-3 corridor smoke PPP part
+overlays/group11/09419/ovl_09419_1fb8.c	func_01B02088	geosgano_escape_s3_smoke_update	Steps stage-3 corridor smoke PPP slot
+overlays/group11/09419/ovl_09419_more200_b_particle_2150.c	func_01B02150	geosgano_escape_s3_smoke_close	Logs s3_smoke_close and frees stage-3 smoke PObject
+overlays/group11/09419/ovl_09419_21a0.c	func_01B021A0	geosgano_escape_roof_init	Logs s2_roof_init and starts collapsing roof PPP part
+overlays/group11/09419/ovl_09419_more200_b_particle_2270.c	func_01B02270	geosgano_escape_roof_update	Steps collapsing roof PPP slot paired with s2_roof_close
+overlays/group11/09419/ovl_09419_more200_b_particle_2270.c	func_01B022F8	geosgano_escape_roof_close	Logs s2_roof_close and frees collapsing roof PObject
+overlays/group11/09419/ovl_09419_2348.c	func_01B02348	geosgano_escape_s2_smoke_init	Logs s2_smoke_init and starts stage-2 corridor smoke PPP part
+overlays/group11/09419/ovl_09419_more200_b_particle_2418.c	func_01B02418	geosgano_escape_s2_smoke_update	Steps stage-2 corridor smoke PPP slot paired with s2_smoke_close
+overlays/group11/09419/ovl_09419_more200_b_particle_2418.c	func_01B024A0	geosgano_escape_s2_smoke_close	Logs s2_smoke_close and frees stage-2 smoke PObject
+overlays/group11/09419/ovl_09419_24f0.c	func_01B024F0	geosgano_escape_s2_ripple_init	Logs s2_hamon_init and starts stage-2 water ripple PPP part
+overlays/group11/09419/ovl_09419_more200_b_particle_2630.c	func_01B02630	geosgano_escape_s2_ripple_update	Steps stage-2 water ripple PPP slot paired with s2_hamon_close
+overlays/group11/09419/ovl_09419_more200_b_particle_2630.c	func_01B026B8	geosgano_escape_s2_ripple_close	Logs s2_hamon_close and frees stage-2 water ripple PObject
+overlays/group11/09419/ovl_09419_2708.c	func_01B02708	geosgano_escape_s2_splash_init	Logs s2_splash_init and starts stage-2 water splash PPP part
+overlays/group11/09419/ovl_09419_more200_b_particle_2910.c	func_01B02910	geosgano_escape_s2_splash_update	Steps stage-2 water splash PPP slot paired with s2_splash_close
+overlays/group11/09419/ovl_09419_more200_b_particle_2910.c	func_01B02998	geosgano_escape_s2_splash_close	Logs s2_splash_close and frees stage-2 water splash PObject
+overlays/group11/09419/ovl_09419_29e8.c	func_01B029E8	geosgano_escape_s1_ripple_init	Logs s1_hamon_init and starts stage-1 water ripple PPP part
+overlays/group11/09419/ovl_09419_more200_b_particle_2ab8.c	func_01B02AB8	geosgano_escape_s1_ripple_update	Steps stage-1 water ripple PPP slot paired with s1_hamon_close
+overlays/group11/09419/ovl_09419_more200_b_particle_2ab8.c	func_01B02B40	geosgano_escape_s1_ripple_close	Logs s1_hamon_close and frees stage-1 water ripple PObject
+overlays/group11/09419/ovl_09419_2b90.c	func_01B02B90	geosgano_escape_shock_init	Logs s1_shock_init and starts stage-1 shockwave PPP part
+overlays/group11/09419/ovl_09419_more200_b_particle_2c58.c	func_01B02C58	geosgano_escape_shock_update	Steps stage-1 shockwave PPP slot paired with s1_shock_close
+overlays/group11/09419/ovl_09419_more200_b_particle_2c58.c	func_01B02CE0	geosgano_escape_shock_close	Logs s1_shock_close and frees stage-1 shockwave PObject
+overlays/group11/09419/ovl_09419_2d30.c	func_01B02D30	geosgano_escape_s0_bubble_init	Logs s0_bubble_init and starts ambient underwater bubble PPP part
+overlays/group11/09419/ovl_09419_2d30.c	func_01B02DF8	geosgano_escape_s0_bubble_update	Steps ambient underwater bubble PPP slot via shared/slot80_09419_body.inc.c
+overlays/group11/09419/ovl_09419_more200_b_particle_2e90.c	func_01B02E90	geosgano_escape_s0_bubble_close	Logs s0_bubble_close and frees ambient bubble PObject
+overlays/group11/09419/ovl_09419_2ee0.c	func_01B02EE0	geosgano_escape_effect_init	Logs op_effect_init, initializes PPP, TtRings, and binds PC_Tidus for 09419 Geosgano Escape
+overlays/group11/09419/ovl_09419_3168.c	func_01B03168	geosgano_escape_effect_update	Main frame loop stepping 09419 Geosgano Escape TtRings under Atel flags and terminating on finish

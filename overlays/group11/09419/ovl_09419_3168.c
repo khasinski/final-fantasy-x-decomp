@@ -30,7 +30,7 @@ extern void func_01B034A0(int, int);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
 
-int func_01B03168(void)
+int geosgano_escape_effect_update(void)
 {
     if (D_01B007C0 == 0) {
         return 0;

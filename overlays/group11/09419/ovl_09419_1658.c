@@ -21,7 +21,7 @@ extern char D_01B04028[];
 extern int func_01B03408(char *, ...);
 extern PtObj_09419 *anim_particle_pool_alloc(void *, void *);
 
-PtObj_09419 *func_01B01658(void *pool, void *tex, float *pos)
+PtObj_09419 *geosgano_escape_spawn_tidus_bubble(void *pool, void *tex, float *pos)
 {
     PtObj_09419 *p = anim_particle_pool_alloc(pool, tex);
     if (p == 0) {
@@ -45,7 +45,7 @@ PtObj_09419 *func_01B01658(void *pool, void *tex, float *pos)
     return p;
 }
 
-PtObj_09419 *func_01B018D0(void *pool, void *tex, float *pos)
+PtObj_09419 *geosgano_escape_spawn_tidus_burst_bubble(void *pool, void *tex, float *pos)
 {
     PtObj_09419 *p = anim_particle_pool_alloc(pool, tex);
     if (p == 0) {
