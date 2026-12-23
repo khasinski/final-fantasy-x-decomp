@@ -79,7 +79,7 @@ extern void func_01B03CC8(void *, void *, float);
 extern void MsEffectEndMotion(int, int);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09455_4050(OvlTask_09455_4050 *task)
+void fira_fury_scene_task(OvlTask_09455_4050 *task)
 {
     OvlArgs args;
     int tmp;

@@ -9,6 +9,6 @@
 #define MESH_FIRST_MODEL 26
 #include "draw_model_particles.h"
 
-#define SHARED_FN ovl_09351_01b02488
+#define SHARED_FN hellfire_draw_model_particles
 #include "shared/ovl_09351_01b02488_09351.inc.c"
 #undef SHARED_FN

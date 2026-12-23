@@ -42,7 +42,7 @@ extern void fn_ovl_89c8(void *);
 extern void fn_ovl_9238(void *);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09354_1828(Ovl9354Ctx *ctx) {
+void dismiss_anima_scene_task(Ovl9354Ctx *ctx) {
     void *m0[12];
     void *m48[1];
     void *m52[1];

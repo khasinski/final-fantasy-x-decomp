@@ -23,7 +23,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void effect_poll_particles_and_terminate(P8Task *);
 extern void boss_attach_bone153_cb(P8PObj *);
 
-int ovl_09514_0a00(void)
+int boss_negation_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;

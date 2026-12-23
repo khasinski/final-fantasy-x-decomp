@@ -20,7 +20,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_poll_particles_and_terminate(P8Task *);
 
-int ovl_09409_09c0(void)
+int curse_uw_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;

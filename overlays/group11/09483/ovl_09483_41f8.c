@@ -92,7 +92,7 @@ typedef struct {
     u8 slots[6][1488];
 } Ovl9483Ctx;
 
-void ovl_09483_41f8(void **arg) {
+void thundaga_fury_scene_task(void **arg) {
     Ovl9483Ctx *ctx = (Ovl9483Ctx *)arg[1];
     Ovl9483Cf0 *cf0 = (Ovl9483Cf0 *)g_ovl_dat_cf0;
     u8 *c30 = g_ovl_dat_c30;

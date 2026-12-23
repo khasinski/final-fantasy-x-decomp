@@ -23,7 +23,7 @@ void mtx_copy_z_axis(float *dst, float *src)
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B04D40(float *dst, float *src)
+void mat4_copy_row2(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }

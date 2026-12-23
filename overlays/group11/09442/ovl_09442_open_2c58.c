@@ -33,7 +33,7 @@ extern void func_01B0AEA0(EgoGroupMotion *);
 extern void func_01B0B710(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B02C58(EgoGroupCallback *arg)
+void mix_buff_scene_task(EgoGroupCallback *arg)
 {
     union {
         void *p[6];

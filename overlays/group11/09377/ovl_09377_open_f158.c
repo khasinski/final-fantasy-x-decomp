@@ -35,7 +35,7 @@ extern void func_01B166A0(EgoGroupMotion64 *);
 extern void func_01B16F10(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B0F158(EgoGroupCallback *arg)
+void boss_water_scene_task(EgoGroupCallback *arg)
 {
     union {
         void *p[6];

@@ -5708,3 +5708,28 @@ overlays/group11/09313/ovl_09313.c	func_01B00E98	gatling_gun_particle_alloc	Allo
 overlays/group11/09339/ovl_09339_1498.c	ovl_09339_1498	contamination_scene_task	Contamination/Venom main scene Ego task ending caster motion 20 and unlinking at state 10000.
 overlays/group11/09343/ovl_09343_0988.c	ovl_09343_0988	ochu_dance_scene_init	Ochu Dance scene init configuring particle mgr, blur/light effects, sound follower, motion seq, and poll.
 overlays/group11/09344/ovl_09344.c	func_01B00968	rcef_seq_dispatch_finish	Sets W3Task sequence to rcef_seq_task_finish and dispatches immediately.
+overlays/group11/09351/ovl_09351_01b02488.c	ovl_09351_01b02488	hellfire_draw_model_particles	shared/ovl_09351_01b02488_09351.inc.c: draws Hellfire model particles via draw_model_particles.inc.
+overlays/group11/09352/ovl_09352_0920.c	ovl_09352_0920	hide_caster_scene_init	Scene init configuring particle mgr, 45-frame caster hide timer, motion seq, and hide-caster task.
+overlays/group11/09354/ovl_09354_1828.c	ovl_09354_1828	dismiss_anima_scene_task	Seymour dismisses Anima main scene Ego task driving dismiss effect and unlinking.
+overlays/group11/09361/ovl_09361_2908.c	func_01B02908	cross_cleave_scene_task	Cross Cleave main scene Ego state-machine task driving slash nodes and unlinking at state 10000.
+overlays/group11/09376/ovl_09376_open_f228.c	func_01B0F228	boss_thunder_scene_task	Boss Thunder (603B) main scene Ego group-effect task.
+overlays/group11/09377/ovl_09377_open_f158.c	func_01B0F158	boss_water_scene_task	Boss Water (603C) main scene Ego group-effect task.
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00CB8	munch_task_dispatch_end	Sets W3Task sequence to munch_task_end_seq and dispatches immediately.
+overlays/group11/09409/ovl_09409_09c0.c	ovl_09409_09c0	curse_uw_scene_init	Underwater Pharaoh's Curse/Calamity scene init configuring particle mgr, sound seq, and particle poll.
+overlays/group11/09415/ovl_09415_open_19c0.c	func_01B019C0	sahagin_splash_update	shared/func_01B019C0_09415.inc.c: steps Sahagin dive splashes timed ring on flag 0 and terminates on flag 1.
+overlays/group11/09420/ovl_09420_next_ready0.c	func_01B03510	geosgano_ready_poll	shared/func_01B03510_09420.inc.c: polls cue completion, marks ready, and waits for motion level > 0.
+overlays/group11/09424/ovl_09424_12b0.c	ovl_09424_1330	desperado_get_actor_handle	Returns character handle for actor ID 20 via MsGetChrHandle(20).
+overlays/group11/09426/ovl_09426.c	func_01B008F8	megiddo_flame_orb_start_seq	Transitions W3Task to megiddo_flame_orb_delay_seq.
+overlays/group11/09442/ovl_09442_open_2c58.c	func_01B02C58	mix_buff_scene_task	Mix buff main scene Ego group-effect task driving target particles and unlinking.
+overlays/group11/09443/ovl_09443_open_2d98.c	func_01B02D98	panacea_scene_task	Panacea/Ultra Cure main scene Ego group-effect task driving target particles and unlinking.
+overlays/group11/09444/ovl_09444_open_2c78.c	func_01B02C78	hot_spurs_scene_task	Hot Spurs main scene Ego group-effect task driving target particles and unlinking.
+overlays/group11/09445/ovl_09445_open_2c78.c	func_01B02C78	eccentrick_scene_task	Shared [9445, 9449] Eccentrick main scene Ego group-effect task driving target particles and unlinking.
+overlays/group11/09446/ovl_09446_open_2d18.c	func_01B02D18	nul_all_scene_task	NulAll/Tetra Elemental main scene Ego group-effect task driving target particles and unlinking.
+overlays/group11/09455/ovl_09455_4050.c	ovl_09455_4050	fira_fury_scene_task	Fira Fury main scene Ego task dispatching bursts across targets and ending caster motion.
+overlays/group11/09472/ovl_09472_open_2cf8.c	func_01B02CF8	hero_drink_scene_task	Hero/Miracle Drink main scene Ego group-effect task driving target particles and unlinking.
+overlays/group11/09483/ovl_09483_41f8.c	ovl_09483_41f8	thundaga_fury_scene_task	Thundaga Fury main scene Ego task dispatching lightning bursts and ending caster motion.
+overlays/group11/09486/ovl_09486_0b18.c	ovl_09486_0b18	demi_fury_scene_init	Demi Fury scene init configuring particle mgr, screen gray fade, and motion-particle wait task.
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04D40	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09488/ovl_09488_0a00.c	ovl_09488_0a00	flare_fury_scene_init	Flare Fury scene init configuring particle mgr, red-tinted screen fade, and motion-particle wait task.
+overlays/group11/09503/ovl_09503_open_2d68.c	func_01B02D68	panacea_uw_scene_task	Underwater Panacea/Ultra Cure main scene Ego group-effect task.
+overlays/group11/09514/ovl_09514_0a00.c	ovl_09514_0a00	boss_negation_scene_init	Negation (6091) scene init configuring particle mgr, sound seq, map color mod, and particle poll.

@@ -35,7 +35,7 @@ extern void func_01B0B088(EgoGroupMotion *);
 extern void func_01B0B8F8(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B02D98(EgoGroupCallback *arg)
+void panacea_scene_task(EgoGroupCallback *arg)
 {
     union {
         void *p[6];

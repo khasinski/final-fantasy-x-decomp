@@ -13,7 +13,7 @@ void munch_spit_release_seq(W3Task *);
 void munch_return_motion_seq(W3Task *);
 void munch_return_move_seq(W3Task *);
 void munch_wait_children_seq(W3Task *);
-void func_01B00CB8(W3Task *);
+void munch_task_dispatch_end(W3Task *);
 void munch_task_end_seq(W3Task *);
 void munch_target_swallow_init_seq(W3Task *);
 void munch_suction_par_seq(W3Task *);
@@ -97,13 +97,13 @@ void munch_return_move_seq(W3Task *t)
 }
 void munch_wait_children_seq(W3Task *t)
 {
- rcefTaskSetSeq(t,func_01B00CB8);
+ rcefTaskSetSeq(t,munch_task_dispatch_end);
  rcefTaskCallSeq(t,rcefTaskWaitOnlyTaskSeq);
 }
-void func_01B00CB8(W3Task *t)
+void munch_task_dispatch_end(W3Task *t)
 {
  rcefTaskSetSeq(t,munch_task_end_seq);
- rcefTaskCallSeq(t,func_01B00CB8);
+ rcefTaskCallSeq(t,munch_task_dispatch_end);
 }
 void munch_task_end_seq(W3Task *t)
 {

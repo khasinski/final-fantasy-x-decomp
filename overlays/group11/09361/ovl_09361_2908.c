@@ -390,7 +390,7 @@ static __inline__ void call_cb68(void *a0) {
     EgoListItm_unlink(&m);
 }
 
-void func_01B02908(void **arg)
+void cross_cleave_scene_task(void **arg)
 {
     Ovl9361Ctx *ctx = (Ovl9361Ctx *)arg[1];
     Ovl9361B00 *b00 = &D_01B00900;
