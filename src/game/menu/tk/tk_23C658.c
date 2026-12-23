@@ -108,8 +108,8 @@ void TkMenuCtrlTuto(Task *o)
     case 5:
         TOMenuAtelReq(1, 0, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
         printf(g_TkMenuTutoRequestFmt, g_TkMenuTutoIndex, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
-        EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(-16);
-        EE_PROTO(void (*)(int, int), TkMenuMainActiveMenu)(g_TkMenuTutoTable[g_TkMenuTutoIndex].w0, 0);
+        TkMn2SetMainFrameRatioDiff(-16);
+        TkMenuMainActiveMenu(g_TkMenuTutoTable[g_TkMenuTutoIndex].w0, 0);
         printf(g_TkMenuTutoOpenMenuFmt, g_TkMenuTutoTable[g_TkMenuTutoIndex].w0);
         printf(g_TkMenuTutoPlayerCountFmt, TkMenuGetPlayerListMax());
         printf(g_TkMenuTutoSummonCountFmt, TkMenuGetSummonListMax());

@@ -206,7 +206,7 @@ void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopSt
 void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused);
 
 extern struct Pt16s g_TkMn2WShopOwnerFacePos;
-void TkMn2DrawChrSmallPlate(int x, int y, int n);
+int TkMn2DrawChrSmallPlate(int x, int y, int n); /* no return value */
 void MenuWShop_DrawCompare(Task *t, int a);
 Task *TkMenuOpenNameEntryWindow(int a0, int a1);
 

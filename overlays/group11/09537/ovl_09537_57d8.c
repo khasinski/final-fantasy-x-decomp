@@ -1,196 +1,103 @@
-#include "common.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
-#include "externs.h"
 
-typedef struct {
-    u8 pad00[0x54];
-    int w54;
-    u8 pad58[0x48];
-} OvlItem_09537_57d8;
+/* Fire Fury: four explosions around the target, one after the other. */
+typedef struct FireFuryBurst {
+    EgoTask task;
+    u8 pad018[8];
+    EgoNdPart parts[4];         /* 0x020 */
+    EgoVec positions[4];        /* 0x420 */
+    EgoVec scales[4];           /* 0x4E0 */
+    EgoVec center;              /* 0x5A0 */
+    EgoStdMat transforms[4];    /* 0x5D0 */
+    float time;                 /* 0xB10 seconds */
+    float size;                 /* 0xB14 */
+    int index;                  /* 0xB18 next explosion */
+    int state;                  /* 0xB1C 255: free */
+    EgoChr *target;             /* 0xB20 */
+    EgoSe se;                   /* 0xB24 */
+} FireFuryBurst;
 
-typedef struct {
-    u8 pad00[0xE8];
-    int wE8;
-    u8 padEC[0x14];
-} OvlSub20;
+extern float g_378[];           /* time of each explosion */
+extern int g_38c;
+extern EgoIVec g_510;           /* default rotation */
+extern EgoStdMat g_540;         /* world */
+extern EgoNode g_768;           /* parent of the transforms */
+extern EgoNode g_788;           /* parent of the drawn objects */
+extern struct HeapMgr g_fe70;
+extern EgoPartRes *g_fe9c;
 
-typedef struct {
-    u8 pad00[0x20];
-    float v20[3];
-    float f2C;
-} OvlSub420;
+extern void EgoSe_detach(void *);
+extern void EgoSe_free(void *);
 
-typedef struct {
-    u8 pad00[0x150];
-} OvlSub5D0;
-
-typedef struct {
-    u8 pad00[0x20];
-    OvlSub20 arr20[4];
-    OvlSub420 arr420[4];
-    OvlSub420 arr4E0[4];
-    u8 s5A0[0x20];
-    float v5C0[3];
-    float f5CC;
-    OvlSub5D0 arr5D0[4];
-    float fB10;
-    float fB14;
-    int idx;
-    int state;
-    OvlItem_09537_57d8 *pB20;
-    u8 sB24[0x3C];
-} OvlSlot_09537_57d8;
-
-typedef struct {
-    int w00;
-    void *p04;
-} OvlTask_09537_57d8;
-
-typedef struct {
-    void *p00;
-    void *p04;
-    void *p08;
-    void *p0C;
-    void *p10;
-    void *p14;
-} OvlArgs6_09537_57d8;
-
-
-extern float g_378[];
-extern u8 g_510[];
-extern u8 g_788[];
-extern u8 g_fe70[];
-extern void *g_fe9c;
-
-extern void func_01B0A838(void *);
-extern void func_01B0A930(void *);
-extern void func_01B0B970(void *);
-extern void func_01B0B9C0(void *);
-extern void func_01B0BA68(void *);
-extern void func_01B0D2B0(void *);
-extern void func_01B0D3B8(void *);
-extern void func_01B0DAD0(void *);
-
-static inline void call_a930(void *p) { void *a = p; func_01B0A930(&a); }
-static inline void call_a838(void *p) { void *a = p; func_01B0A838(&a); }
-static inline void call_ba68(void *p) { void *a = p; func_01B0BA68(&a); }
-static inline void call_b9c0(void *p) { void *a = p; func_01B0B9C0(&a); }
-static inline void call_d3b8(void *p) { void *a = p; func_01B0D3B8(&a); }
-static inline void call_d2b0(void *p) { void *a = p; func_01B0D2B0(&a); }
-static inline void call_eb28(int x) { int a = x; EgoListItm_unlink(&a); }
-
-void fire_fury_burst_task(OvlTask_09537_57d8 *task)
+static __inline__ void ego_se_detach(EgoSe *se)
 {
-    void *args[10];
-    OvlSlot_09537_57d8 *st = (OvlSlot_09537_57d8 *)task->p04;
+    EgoSe *m = se;
+    EgoSe_detach(&m);
+}
+
+static __inline__ void ego_se_free(EgoSe *se)
+{
+    EgoSe *m = se;
+    EgoSe_free(&m);
+}
+
+void fire_fury_burst_task(EgoTaskCall *call)
+{
+    FireFuryBurst *burst = call->context;
     int i;
-    int flag;
+    int done;
 
-    st->fB10 += 1.0f / 30.0f;
-    switch (st->state) {
+    burst->time += 1.0f / 30.0f;
+    switch (burst->state) {
     case 0:
-        if (st->fB10 >= g_378[st->idx]) {
-            if (st->idx == 2) {
-                MsSetDamage(g_38c, st->pB20->w54, 32);
+        if (burst->time >= g_378[burst->index]) {
+            if (burst->index == 2) {
+                MsSetDamage(g_38c, burst->target->id, 32);
             }
-            {
-                int stride5d0 = sizeof(OvlSub5D0);
-                u8 *p768 = g_768;
-                float c8 = 8.0f;
-                float c4 = 4.0f;
-                args[0] = (u8 *)st + st->idx * sizeof(OvlSub420) + 0x420;
-                args[1] = p768;
-                func_01B0A7E8(args);
+            ego_vec_init(&burst->positions[burst->index], &g_768);
+            burst->positions[burst->index].v.x = (frnd() - 1.0f) * 8.0f - 4.0f;
+            burst->positions[burst->index].v.y = 2.5f - (frnd() - 1.0f) * 7.0f;
+            burst->positions[burst->index].v.z = (frnd() - 1.0f) * 8.0f - 4.0f;
+            sceVu0ScaleVector(&burst->positions[burst->index].v, &burst->positions[burst->index].v, burst->size);
+            sceVu0AddVector(&burst->positions[burst->index].v, &burst->positions[burst->index].v, &burst->center.v);
+            burst->positions[burst->index].v.w = 1.0f;
 
-                *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x440) = (frnd() - 1.0f) * c8 - c4;
-                *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x444) = 2.5f - (frnd() - 1.0f) * 7.0f;
-                {
-                    float r = frnd() - 1.0f;
-                    int off;
-                    u8 *p;
-                    float f;
-                    off = st->idx * sizeof(OvlSub420);
-                    f = r * c8 - c4;
-                    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    p = (u8 *)st + off;
-                    __asm__("" : "+r"(off)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    {
-                        u8 *q = (u8 *)(off + (sptr)st) + 0x440;
-                        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                        *(float *)(p + 0x448) = f;
-                        sceVu0ScaleVector(q, q, st->fB14);
-                    }
-                }
-                sceVu0AddVector((u8 *)st + st->idx * sizeof(OvlSub420) + 0x440, (u8 *)st + st->idx * sizeof(OvlSub420) + 0x440, st->v5C0);
-                *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x44C) = 1.0f;
+            ego_vec_init(&burst->scales[burst->index], &g_768);
+            burst->scales[burst->index].v.x = 1.0f;
+            burst->scales[burst->index].v.y = 1.0f;
+            burst->scales[burst->index].v.z = 1.0f;
+            sceVu0ScaleVector(&burst->scales[burst->index].v, &burst->scales[burst->index].v, burst->size);
+            burst->scales[burst->index].v.w = (frnd() - 1.0f) * 0.6f + 0.9f;
+            ego_std_mat_init(&burst->transforms[burst->index], &g_768, &g_540, &burst->positions[burst->index], &g_510,
+                             &burst->scales[burst->index]);
+            ego_part_init(&burst->parts[burst->index], &g_788, &burst->transforms[burst->index], g_fe9c, &g_fe70, 0);
 
-                args[0] = (u8 *)st + st->idx * sizeof(OvlSub420) + 0x4E0;
-                args[1] = p768;
-                func_01B0A7E8(args);
-
-                {
-                    int off = st->idx * sizeof(OvlSub420);
-                    u8 *p = (u8 *)st + off;
-                    *(float *)(p + 0x500) = 1.0f;
-                    *(float *)(p + 0x504) = 1.0f;
-                    *(float *)(p + 0x508) = 1.0f;
-                    __asm__("" : "+r"(off)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    {
-                        u8 *q = (u8 *)(off + (sptr)st);
-                        *(float *)(p + 0x500) = 1.0f;
-                        q += 0x500;
-                        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                        *(float *)(p + 0x504) = 1.0f;
-                        sceVu0ScaleVector(q, q, st->fB14);
-                    }
-                }
-                {
-                    float f = (frnd() - 1.0f) * 0.6f + 0.9f;
-                    OvlArgs6_09537_57d8 *a10 = (OvlArgs6_09537_57d8 *)&args[4];
-                    *(volatile void **)&a10->p00 = (u8 *)st + st->idx * stride5d0 + 0x5D0;
-                    *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x50C) = f;
-                    *(volatile void **)&a10->p04 = p768;
-                    *(volatile void **)&a10->p08 = g_540;
-                    args[7] = (u8 *)st + st->idx * sizeof(OvlSub420) + 0x420;
-                    *(volatile void **)&a10->p10 = g_510;
-                    args[9] = (u8 *)st + st->idx * sizeof(OvlSub420) + 0x4E0;
-                    func_01B0B970(a10);
-                }
-
-                args[0] = (u8 *)(st->idx * sizeof(OvlSub20) + (sptr)st) + 0x20;
-                args[1] = g_788;
-                args[2] = (u8 *)st + st->idx * stride5d0 + 0x5D0;
-                args[3] = g_fe9c;
-                args[4] = g_fe70;
-                args[5] = 0;
-                func_01B0DAD0(args);
-            }
-
-            if (++st->idx >= 4) {
-                st->state++;
+            if (++burst->index >= 4) {
+                burst->state++;
             }
         }
         break;
     case 1:
-        flag = 4;
+        done = 4;
         for (i = 0; i < 4; i++) {
-            flag &= st->arr20[i].wE8;
+            done &= burst->parts[i].flags;
         }
-        if (flag) {
+        if (done) {
             for (i = 0; i < 4; i++) {
-                call_a930(&st->arr420[i]);
-                call_a838(&st->arr420[i]);
-                call_a930(&st->arr4E0[i]);
-                call_a838(&st->arr4E0[i]);
-                call_ba68(&st->arr5D0[i]);
-                call_b9c0(&st->arr5D0[i]);
+                ego_vec_detach(&burst->positions[i]);
+                ego_vec_free(&burst->positions[i]);
+                ego_vec_detach(&burst->scales[i]);
+                ego_vec_free(&burst->scales[i]);
+                ego_std_mat_detach(&burst->transforms[i]);
+                ego_std_mat_free(&burst->transforms[i]);
             }
-            call_a930(st->s5A0);
-            call_a838(st->s5A0);
-            call_d3b8(st->sB24);
-            call_d2b0(st->sB24);
-            call_eb28(task->w00);
-            st->state = 0xFF;
+            ego_vec_detach(&burst->center);
+            ego_vec_free(&burst->center);
+            ego_se_detach(&burst->se);
+            ego_se_free(&burst->se);
+            ego_task_unlink(call->task);
+            burst->state = 255;
         }
         break;
     }

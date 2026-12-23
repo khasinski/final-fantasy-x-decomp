@@ -57,11 +57,10 @@ typedef struct Arg4178_09230 {
 
 extern EgoClass D_01B020E0; /* EgoOvrMat */
 
-static inline float load_1e6(void)
+static inline void *scale_vec_1e6(void *v)
 {
-    float f = 1000000.0f;
-    __asm__("" : "+f"(f)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    return f;
+    sceVu0ScaleVector(v, v, 1000000.0f);
+    return v;
 }
 
 void EgoOvrMat_init(Arg4178_09230 *a0)
@@ -115,9 +114,9 @@ void EgoOvrMat_init(Arg4178_09230 *a0)
             n->f144 = f10;
             n->f1F8 = z;
             Ch_ElemGetMatrix(x, y, a2);
-            sceVu0ScaleVector(s0, s0, load_1e6());
-            sceVu0ScaleVector(n->sub160, n->sub160, load_1e6());
-            sceVu0ScaleVector(n->sub170, n->sub170, load_1e6());
+            scale_vec_1e6(s0);
+            scale_vec_1e6(n->sub160);
+            scale_vec_1e6(n->sub170);
             sceVu0CopyVector(n->sub1D0, n->sub180);
             n->f11C = one;
         }
