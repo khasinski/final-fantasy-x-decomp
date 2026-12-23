@@ -2,9 +2,7 @@
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"
-#define MsGetDamageInfo _hdr_MsGetDamageInfo
 #include "ffx/battle_tables.h"
-#undef MsGetDamageInfo
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 

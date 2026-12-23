@@ -2,14 +2,8 @@
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"
-#define MsGetChrLinkSet _hdr_MsGetChrLinkSet
-#define MsGetTargetList _hdr_MsGetTargetList
-#define MsGetDamageInfo _hdr_MsGetDamageInfo
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
-#undef MsGetDamageInfo
-#undef MsGetTargetList
-#undef MsGetChrLinkSet
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_core_ext.h"
 

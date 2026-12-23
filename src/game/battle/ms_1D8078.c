@@ -55,7 +55,6 @@ void MsMulMatrix(void *dst, void *a, void *b);
 float MsRotTransPers(void *screen, void *matrix, void *vertex, int mode);
 int MsGetChrOrgCenterPos(int id, void *pos);
 struct Chr;
-void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
 static inline void _ms_clamp_min(int lo, int *p)
 {

@@ -379,7 +379,7 @@ int DmgCalc_HitKind(int a, BattleHitFailures *failures);
 int DmgCalc_Threaten(BtlChr *target, BtlDamageEntry *act, u32 *flags, u32 mask, int t0, BattleHitFailures *cnt, int *t2);
 int DmgCalc_GravImmunity(BtlChr *c, int kind, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret);
 int DmgCalc_DmgImmunity(BtlChr *c, BattleActionData *act, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret);
-int DmgCalc_CheckCounter();
+int DmgCalc_CheckCounter(int flag, int a, BtlChr *c, int b, BtlChr *c2, BattleActionData *act, int *unused_damage);
 int DmgCalc_CheckNuls(BattleActionData *command, int mask, BtlDamageEntry *f);
 int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageEntry *b, int mode);
 int DmgCalc_ShieldBoost(BtlChr *c, u32 *flags, int dmg);
@@ -391,7 +391,7 @@ int DmgCalc_MagicBooster(BtlChr *c, BattleActionData *t, int kind, int *dmg);
 int DmgCalc_Alchemy(BtlChr *c, BattleActionData *act, int b, int kind, int dmg);
 int DmgCalc_StatBoostAbility(int a, int b, BattleActionData *act, int dmg);
 int DmgCalc_ApplyZombieDrainInteraction(BtlChr *c, BattleActionData *a, BtlDamageEntry *b, int dmg);
-int DmgCalc_Elem();
+int DmgCalc_Elem(BtlChr *c, BattleActionData *unused_a1, int mask, int dmg);
 int DmgCalc_Armored(BtlChr *c, BtlChr *c2, BattleActionData *a2, BtlDamageEntry *a3, int *out, int dmg);
 int DmgCalc_Defend(BtlChr *c, BattleActionData *a, u32 *flags, BtlDamageEntry *b, int dmg);
 int DmgCalc_PowerMagicBreak(BtlChr *c, BattleActionData *act, int dmg);
@@ -1194,7 +1194,7 @@ int DmgCalc_CheckNuls(BattleActionData *command, int mask, BtlDamageEntry *f) {
     return r;
 }
 
-int DmgCalc_CheckCounter(int flag, int a, BtlChr *c, int b, BtlChr *c2, BattleActionData *act) {
+int DmgCalc_CheckCounter(int flag, int a, BtlChr *c, int b, BtlChr *c2, BattleActionData *act, int *unused_damage) {
     int r = 0;
     int mode = act->attackFlags & 3;
     if (((act->targeting >> 2) & 3) == 0 && c->activeCommandSub == 0) {
@@ -1312,7 +1312,7 @@ int DmgCalc_ApplyZombieDrainInteraction(BtlChr *c, BattleActionData *a, BtlDamag
     return dmg;
 }
 
-int DmgCalc_Elem(BtlChr *c, int unused_a1, int mask, int dmg) {
+int DmgCalc_Elem(BtlChr *c, BattleActionData *unused_a1, int mask, int dmg) {
     u8 absorb;
     u8 weak;
     u8 resist;

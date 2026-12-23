@@ -59,7 +59,7 @@ int MsSetFirstCTB(int mode)
         }
     }
     for (i = 0; i < 8; i++) {
-        c = ((BtlChr *(*)(int))MsGetMon)(i); /* DEBT(CAST): MsGetMon takes u8; the index is passed unmasked */
+        c = MsGetMon(i);
         switch (mode) {
         case 1:
             v = c->params.baseCtb;

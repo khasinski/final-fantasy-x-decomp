@@ -296,7 +296,6 @@ void MsAddPoint(float *dst, float *a, float *b);
 void MsVectorNormal2(float *dst, float *a, float *b, float f);
 void MsMiddlePoint(float *dst, float *a, float *b, float f1, float f2);
 struct Chr;
-void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
 void MsSetBallSpline(int id) {
     register double _x __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */

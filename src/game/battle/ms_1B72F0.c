@@ -1,6 +1,4 @@
 /* tu_186 0x1b72f0-0x1b89d8: low; ~Ms (config/tu_map.tsv) */
-#define MsGetChrBtlPos _hdr_MsGetChrBtlPos
-#define MsGetChrInfo _hdr_MsGetChrInfo
 #include "common.h"
 #include "vu0.h"
 #include "ffx/yi_scene_ext.h"
@@ -9,8 +7,6 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
 #include "ffx/battle_party_stats.h"
-#undef MsGetChrInfo
-#undef MsGetChrBtlPos
 
 void MsDivVector(float *v, float f);
 int MsAtelChrInfo(int a, int b, float *out);
@@ -474,8 +470,6 @@ int MsSetChrTarget(int id, int mask) {
 }
 
 float MsGetChrBtlDir(int id);
-int msCheckSameTarget(int id, BtlChr *c, int mask);
-int MsEffectCheckTarget(int mask);
 float MsNearRag(float a, float b);
 
 void MsSetTargetDir(int id, int mask)

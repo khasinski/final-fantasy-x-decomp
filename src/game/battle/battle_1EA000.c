@@ -309,7 +309,7 @@ int Native_SetActorProperty(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     return MsSetChrStatInfo(id, b, -0xD, a);
 }
 
-int Native_70a7_btlGetMotionData(Actor *ctx, void *unused, ScriptCtx *arg)
+void Native_70a7_btlGetMotionData(Actor *ctx, void *unused, ScriptCtx *arg)
 {
     int a = AtelPopStackInteger(ctx, arg);
     int b = AtelPopStackInteger(ctx, arg);
@@ -320,7 +320,7 @@ int Native_70a7_btlGetMotionData(Actor *ctx, void *unused, ScriptCtx *arg)
     }
 }
 
-int Native_70ac_ChrGetMotionInfo(Actor *a, int unused, ScriptCtx *ctx) {
+void Native_70ac_ChrGetMotionInfo(Actor *a, int unused, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
     /* DEBT(FAKE): empty test keeps the call from becoming a tail call; result (float in $f0) is unused */
     if (MsGetChrMotionInfo(*AtelGetBattleIdAdrs2(a), v) != 0.0f) {
@@ -719,7 +719,7 @@ int Native_70e1_btlGetNormalAttack(Actor *a)
     return battleCheckSource(a, 0);
 }
 
-int Native_70e7_btlSetRandomTarget(Actor *a, void *unused, ScriptCtx *ctx) /* DEBT(TYPE): no return value in the asm */
+void Native_70e7_btlSetRandomTarget(Actor *a, void *unused, ScriptCtx *ctx)
 {
     u8 id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c = MsGetChr(id);
@@ -1487,7 +1487,7 @@ int Native_7087_btlSoundEffectFade(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     int h = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1);
     int r = 0;
     if (h >= 0) {
-        r = MsChrSeFade(h, y, x);
+        r = EE_PROTO(int (*)(), MsChrSeFade)(h, y, x);
     }
     return r;
 }

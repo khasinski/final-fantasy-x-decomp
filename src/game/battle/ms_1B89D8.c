@@ -129,7 +129,6 @@ void MsCheckStatus(void) {
 extern PlayerCommandData g_MsPlayerCommandData;
 void MsSetRamChrParam(int id);
 int MsSetChrImageDamageAttack(void *c);
-void MsSetRamChrAbility(int id, BtlChr *chr);
 void MsBuildGearList(int id);
 
 extern u8 _ram_g_SaveData[] __asm__("g_SaveData");

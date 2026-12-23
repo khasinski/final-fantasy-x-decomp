@@ -1,16 +1,10 @@
 /* tu_190 0x1bc440-0x1bf978: low; ~Ms (config/tu_map.tsv) */
-#define MsExchangeSaveParty _hdr_MsExchangeSaveParty
-#define MsGetSavePlyFix _hdr_MsGetSavePlyFix
-#define MsGetMon _hdr_MsGetMon
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
-#undef MsGetMon
-#undef MsGetSavePlyFix
-#undef MsExchangeSaveParty
 
 BtlChr *MsGetMon(int id);
 int MsGetSavePlyFix(int id);
@@ -362,7 +356,7 @@ int MsGetSaveConfigEnglish(void) {
     return 0;
 }
 
-int MsSetSaveConfigEnglish(int a) {
+void MsSetSaveConfigEnglish(int a) {
     int mode = FFXGetLang();
     if (MsGetCheckEnglish() != 0 && mode != 6) {
         g_SaveMenu.options.flags = (g_SaveMenu.options.flags & 0xFFFEFFFF) | ((a & 1) << 16);

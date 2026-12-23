@@ -1,7 +1,4 @@
 /* tu_211 0x1e2360-0x1e4c30: medium; ~Ms (config/tu_map.tsv) */
-#define msResetHeadTarget _hdr_msResetHeadTarget
-#define MsLimitTidusLearn _hdr_MsLimitTidusLearn
-#define MsLimitUp _hdr_MsLimitUp
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"
@@ -10,11 +7,7 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_ui_ext.h"
 #include "vu0.h"
-#undef msResetHeadTarget
-#undef MsLimitTidusLearn
-#undef MsLimitUp
 
-int MsSetSaveCommand(int a, int b, int c);
 
 int MsCountChrActing(void) {
     int i;

@@ -1,22 +1,10 @@
 /* tu_195 0x1c8c80-0x1ccc10: low; ~Ms (config/tu_map.tsv) */
-#define MsGetActiveCursorFlag _hdr_MsGetActiveCursorFlag
-#define MsInsertBtlCommand _hdr_MsInsertBtlCommand
-#define MsInsertInputCue _hdr_MsInsertInputCue
-#define MsInsertCommandCue _hdr_MsInsertCommandCue
-#define MsGetChrCursorFlag _hdr_MsGetChrCursorFlag
-#define MsGetChrDist _hdr_MsGetChrDist
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_fx_ext.h"
-#undef MsInsertCommandCue
-#undef MsInsertInputCue
-#undef MsInsertBtlCommand
-#undef MsGetActiveCursorFlag
-#undef MsGetChrCursorFlag
-#undef MsGetChrDist
 
 void MsBattleProcess_Status(void);
 void MsBattleProcess_ChrDamage(void);
@@ -32,7 +20,6 @@ int MsGetChrDist(int id);
 extern const s8 _d_00576479 __asm__("g_FFXPcFlag");
 extern void MsBtlReadManage(void);
 extern int MsSEP3Dprocess(void);
-extern void MsMenuCloseTitleWindow(int);
 extern int MsResetNormalCalc(void);
 extern int MsStoneEffectProcess(void);
 extern void TOControlBtlWindow(void);
@@ -370,7 +357,6 @@ extern int MsSEP3DfadeOutAll(int);
 extern int MsEventEffectRead(int);
 extern int MsEventEffectStart(int);
 extern void Sg_FadeOut(int);
-extern void AtelBGSepFade(int, int);
 
 void MsBattleProcess_Status(void)
 {
@@ -735,7 +721,6 @@ extern void MsEffectFree(int);
 extern void MsSetChrPosAfterSummon(int, int, int);
 extern void MsSetEscapeFlagAll(int);
 extern int MsMagicEffectEnd(int);
-extern void MsSetBtlChrWeight(int, int);
 
 
 void MsBattleProcess_ChrDamage(void)
@@ -863,7 +848,7 @@ void MsBattleProcess_ChrDamage(void)
         if (MsCheckRestMotion(i, c) != 0) {
             MsSetMotion(i, 0, 0, 0, 1, 0, 0);
         }
-        Sg_Blur(0);
+        EE_PROTO(int (*)(int), Sg_Blur)(0);
         {
             int f1753 = D_003172F0.f1753;
             if (f1753 != 0 && (MsGetEndBattleStatus(0) == 0 || D_003172F0.commandQueue.inputCount != 0 || ret_sum != 0 || D_003172F0.f2143 != 0)) {
@@ -1023,7 +1008,6 @@ extern int MsCountChrReady(int);
 extern int MsSetTargetsMotion(int, BattleCommand *, int, int *);
 extern int MsSetChrMimic(int, BtlChr *, BattleCommand *);
 int MsCheckChrHold(int id, BtlChr *chr, BattleCommand *command);
-extern s32 msResetHeadTarget(BtlChr *);
 
 int MsCommandCueProcess(void)
 {

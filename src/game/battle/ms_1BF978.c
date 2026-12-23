@@ -48,7 +48,7 @@ int MsGetSaveCommandUse(int id, int cmd) {
     return r;
 }
 
-u32 MsAddLoveParam(int i, u32 add) {
+int MsAddLoveParam(int i, int add) {
     u32 v = 0;
 
     if ((u32)(i - 1) < 7) {

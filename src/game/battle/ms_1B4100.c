@@ -1,6 +1,4 @@
 /* tu_183 0x1b4100-0x1b5298: low; ~Ms (config/tu_map.tsv) */
-#define MsBtlChrRegist _hdr_MsBtlChrRegist
-#define MsBtlWeaponRegist _hdr_MsBtlWeaponRegist
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"
@@ -8,8 +6,6 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
-#undef MsBtlChrRegist
-#undef MsBtlWeaponRegist
 
 void MsBtlChrInit(void);
 
@@ -319,7 +315,6 @@ BtlChr *MsGetWeaponSpecial(int kind, int flag) {
     return r;
 }
 
-extern int MsSetChrPosReset(int, float *);
 extern int MsSetChrDirF(int, float);
 extern int MsSetWeaponEffectAttribute(int, void *);
 
@@ -432,7 +427,7 @@ void MsSetChrEngine(Chr *chr, BtlChr *c)
     Ch_EnMapID(chr, c->f32);
     Ch_SetGravMode(chr, c->f34);
     Ch_SetCalcNorm(chr, c->f33);
-    ((void (*)(Chr *, int))Ch_EngineSetFast)(chr, c->fastModelFlag); /* DEBT(TYPE): funcs.h declares Ch_EngineSetFast (void) */
+    EE_PROTO(void (*)(Chr *, int), Ch_EngineSetFast)(EE_ONLY(chr, c->fastModelFlag)); /* the callee is empty */
     Ch_EnClip(chr, 0);
     Ch_SetClipZ(chr, 5000.0f);
     msSetChrBodyHit(c, 2, 1);

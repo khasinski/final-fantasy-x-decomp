@@ -1,8 +1,4 @@
 /* tu_179 0x1acfd8-0x1af9e8: low; ~Ms (config/tu_map.tsv) */
-#define MsSetCountryName _hdr_MsSetCountryName
-#define FFXGetVideoMode _hdr_FFXGetVideoMode
-#define FFXGetAsiaMode _hdr_FFXGetAsiaMode
-#define FFXSetLang _hdr_FFXSetLang
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"
@@ -11,10 +7,6 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_fx_ext.h"
 void MsBtlBridgeBtl2Event(void);
-#undef MsSetCountryName
-#undef FFXGetVideoMode
-#undef FFXGetAsiaMode
-#undef FFXSetLang
 
 int MsBtlListFieldNum(int a);
 int FFXGetVideoMode(void);
@@ -96,7 +88,7 @@ void MsDebugInfoRead(void) {
             FFXSetLang(0);
             MsSetSaveConfigEnglish(1);
         }
-        ((int (*)(void *))MsSetCountryName)(D_00319438);
+        MsSetCountryName(D_00319438);
     }
 }
 
@@ -105,7 +97,7 @@ void MsEnvInit(void)
     char buf[0x80];
 
     if (FFXIsDebug()) {
-        ((int (*)(void *))MsSetCountryName)(D_00319438); /* DEBT(TYPE): funcs.h declares MsSetCountryName void; it returns int */
+        MsSetCountryName(D_00319438);
         if (g_BtlDebugPcFileTblSelect == 1) {
             func_002F0008(buf, g_MsCdromCdFndPathFmt, D_00319438);
             S2_PcFileTblSet(buf, 0xD);
@@ -124,7 +116,6 @@ extern void MsNumberInit(void);
 extern void MsRegMotionInit(void);
 extern void MsImportantInit(void);
 extern void MsWeaponNameInit(void);
-extern void MsBtlGetInit(void);
 extern void MsMemCheckInit(void);
 extern void MsFieldItemRead(void);
 extern void MsSetSaveStartGame(void);
@@ -132,7 +123,6 @@ extern void func_20512F0(void);
 extern void MsBattleInitAtEvent(int);
 extern void func_204B058(int, int, int, int, int);
 extern void MsMemCheckSum(int);
-extern void MsDebugFullCommand(void);
 
 
 void MsBattleInit(void)
@@ -754,7 +744,6 @@ s8 MsBattleGetMapCircleOn(void) {
     return g_BtlMapCircleOn;
 }
 
-extern s32 Sg_FadeInW(int);
 
 
 int MsBattleEncountExe(int field_id, int enc, float dt)
@@ -807,7 +796,7 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
                     sum += q->weights >> 4;
                     if (r < sum) {
                         if (D_003172F0.f27 != 0) {
-                            Sg_FadeInW(3);
+                            EE_PROTO(s32 (*)(int), Sg_FadeInW)(3);
                             g_SaveData.menu.battleCount++;
                         } else {
                             D_003172F0.f12 = 1;

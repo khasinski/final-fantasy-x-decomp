@@ -1,8 +1,4 @@
 /* tu_215 0x1ea000-0x1ef4e8: low; unk_1EA000 (config/tu_map.tsv) */
-#define Native_711a_btlSetWind _hdr_Native_711a_btlSetWind
-#define Native_70c2_btlGetTargetDirH _hdr_Native_70c2_btlGetTargetDirH
-#define Native_709c_btlGetTargetDir _hdr_Native_709c_btlGetTargetDir
-#define Native_70d6_btlGetAssumeDamage _hdr_Native_70d6_btlGetAssumeDamage
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -14,10 +10,6 @@
 #include "ffx/battle_ui_ext.h"
 #include "ffx/menu_caption.h"
 #include "ffx/menu_panel.h"
-#undef Native_70d6_btlGetAssumeDamage
-#undef Native_711a_btlSetWind
-#undef Native_70c2_btlGetTargetDirH
-#undef Native_709c_btlGetTargetDir
 
 int Native_710e_btlGetWakkaLimitSkill(void)
 {
@@ -47,7 +39,7 @@ int Native_710f_btlGetWakkaLimitNum(void)
     return 0;
 }
 
-int Native_711b_btlSetCameraStandard(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+void Native_711b_btlSetCameraStandard(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 

@@ -1,19 +1,14 @@
 /* tu_203 0x1d8c28-0x1dbb50: low; ~Ms (config/tu_map.tsv) */
-#define MsInsertInputCue _hdr_MsInsertInputCue
-#define MsInsertCommandCue _hdr_MsInsertCommandCue
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_party_stats.h"
-#undef MsInsertCommandCue
-#undef MsInsertInputCue
 
 extern char g_MsSpecialMemLabel[];
 extern s8 g_BtlSpecialKind;
-int yiDisposeAnimDObj(int a, int b);
-void yiSetRotTransDObj(int id, float *rot, float *tr);
+void yiDisposeAnimDObj(int a, int b);
 void Yn_SeaSetUvSpd(float x, float z);
 float MsNearRag(float a, float b);
 void MsRotMatrixX(void *dst, void *src, float a);
@@ -22,7 +17,6 @@ void MsRotMatrixZ(void *dst, void *src, float a);
 void MsApplyMatrix(void *dst, void *mat, void *src);
 void MsAddPoint(float *dst, float *a, float *b);
 struct Chr;
-void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 int MsGetNextCTB(BtlChr *c, int a, int b, int d);
 void MsUseChrMpLimit(int id);
 void MsCheckLimitUp(int id, BtlChr *c);
@@ -98,7 +92,7 @@ int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c)
     return 0;
 }
 
-int MsInsertCommandCue(int id, u8 *p, int a, int b, int c, int d, int e)
+int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int e)
 {
     int n = D_003172F0.commandQueue.count;
     if (n < 0x3E) {

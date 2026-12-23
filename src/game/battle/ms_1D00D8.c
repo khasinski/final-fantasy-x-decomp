@@ -1,12 +1,10 @@
 /* tu_198 0x1d00d8-0x1d2170: low; ~Ms (config/tu_map.tsv) */
-#define MsCheckTargetsNear _hdr_MsCheckTargetsNear
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
-#undef MsCheckTargetsNear
 
 int MsInsertChrCommand(int id, int target, int mode);
 void MsExchangeParty(void);
@@ -14,7 +12,6 @@ float MsPointLen2D(float *a, float *b);
 extern u64 _u64_g_BtlNoEffectLoad __asm__("g_BtlNoEffectLoad");
 
 extern int MsCheckCommand3029(u16 *);
-extern void MsSetBtlChrWeight(int, int);
 extern int MsSetSaveCommandUse(int, int, int);
 extern int MsLimitCommandProcess(int, BtlChr *, BattleCommand *, int);
 extern void MsCheckChrNear(int, BtlChr *);
@@ -576,9 +573,6 @@ int MsCheckMegas(int x) {
     return x;
 }
 
-extern void MsThreatOff(int, BtlChr *);
-extern int MsCleanInputCue(int, int);
-extern void MsBtlReadCueRegistChrWeapon(int, int);
 
 int MsExchangeChr(int a, int b, int mode, int arg3)
 {
@@ -1042,7 +1036,6 @@ void MsSortCommandList(u16 *src, u16 *dst, int n) {
 }
 
 float MsGetChrWidth(int id);
-s32 MsGetChrBtlPos(int id, float *pos);
 float MsPointLen2D(float *a, float *b);
 
 int MsCheckTargetsNear(int id, BtlChr *c, int mask) {

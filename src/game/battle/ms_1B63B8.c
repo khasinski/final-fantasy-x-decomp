@@ -1,12 +1,10 @@
 /* tu_185 0x1b63b8-0x1b72f0: low; ~Ms (config/tu_map.tsv) */
-#define MsGetChrOrgCenterPos _hdr_MsGetChrOrgCenterPos
 #include "common.h"
 #include "vu0.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
-#undef MsGetChrOrgCenterPos
 
 
 float MsGetChrHeight(int id) {

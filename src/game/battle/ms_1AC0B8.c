@@ -231,8 +231,6 @@ void MsVectorPolar2Rect(float *dst, const float *org, float a, float b, float r)
 }
 
 extern char g_MsPolarErrorFmt[];
-extern float _ms_atanf(float x) __asm__("func_002E8370");
-extern int _ms_printf(const char *, ...) __asm__("func_002EF240");
 
 void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pitch, float *dist)
 {
@@ -268,13 +266,13 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             }
         } else {
             if ((double)v[0] > 0.0) {
-                *yaw = _ms_atanf(ratio);
+                *yaw = func_002E8370(ratio);
             } else {
-                *yaw = _ms_atanf(ratio) - 3.1415927410125732f;
+                *yaw = func_002E8370(ratio) - 3.1415927410125732f;
             }
         }
         if (*yaw < -62.83185577392578f || *yaw > 62.83185577392578f) {
-            _ms_printf(g_MsPolarErrorFmt, (double)*yaw, (double)v[2], (double)v[0], (double)ratio2, exp);
+            func_002EF240(g_MsPolarErrorFmt, (double)*yaw, (double)v[2], (double)v[0], (double)ratio2, exp);
         }
     }
 
@@ -296,9 +294,9 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             }
         } else {
             if ((double)len[1] > 0.0) {
-                *pitch = _ms_atanf(ratio);
+                *pitch = func_002E8370(ratio);
             } else {
-                *pitch = _ms_atanf(ratio) - 3.1415927410125732f;
+                *pitch = func_002E8370(ratio) - 3.1415927410125732f;
             }
         }
     }
@@ -385,7 +383,6 @@ int MsVectorGetSide(float x, float z, float x2, float z2)
     return 0;
 }
 
-
 int Rng_ClockSeed(void) {
     u8 b[8];
     sceCdReadClock(b);
@@ -432,7 +429,7 @@ int MsRndClock(void) {
     int v;
 
     /* DEBT(TYPE): TkGetTotalSyncVCounter returns s64; this caller was compiled against an int prototype */
-    v = g_MsRndSeedClock * 0x6C078965 + ((int (*)(void))TkGetTotalSyncVCounter)() + 0x4F07;
+    v = g_MsRndSeedClock * 0x6C078965 + EE_PROTO(int (*)(void), TkGetTotalSyncVCounter)() + 0x4F07;
     g_MsRndSeedClock = (v >> 16) + (v << 16);
     return g_MsRndSeedClock & 0x7FFFFFFF;
 }

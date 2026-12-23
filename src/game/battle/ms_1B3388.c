@@ -8,7 +8,6 @@
 #include "ffx/yi_snd_req.h"
 
 void MsCopyPointsOffset(u8 *src_base, u8 *dst_base, int idx);
-void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out);
 void MsAddPoint(float *dst, float *a, float *b);
 void MsDivVector(float *v, float s);
 float func_002E8648(float x);

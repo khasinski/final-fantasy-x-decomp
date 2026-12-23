@@ -1,6 +1,4 @@
 /* tu_200 0x1d27c0-0x1d48d0: low; ~Ms (config/tu_map.tsv) */
-#define MsNearRag _hdr_MsNearRag
-#define MsVectorLen2D _hdr_MsVectorLen2D
 #include "common.h"
 #include "vu0.h"
 #include "ffx/battle_core_ext.h"
@@ -9,8 +7,6 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/field_particle.h"
-#undef MsNearRag
-#undef MsVectorLen2D
 float MsNearRag(float, float);
 float MsVectorLen2D(float *);
 void MsVectorNormal2(float *dst, float *a, float *b, float t);
@@ -60,7 +56,6 @@ float MsVectorLen(float *);
 float MsPointLen2D(float *, float *);
 float MsPointLen(float *, float *);
 void MsAddPoint(float *, float *, float *);
-void MsSetBallSpline(int);
 void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
                float f13, float f14, float f15, float f16);
 int MsGetChrMoveAccelPos(BtlChr *, int, float *, float *, float);

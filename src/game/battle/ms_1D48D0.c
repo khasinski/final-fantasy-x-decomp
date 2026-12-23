@@ -408,7 +408,6 @@ float func_001D57A8(BtlChr *c) {
 
 extern s8 g_BtlStatInvert1B;
 extern s8 g_BtlDebugNoCost;
-extern int msCheckSameTarget(int, BtlChr *, int);
 extern int MsGetChrVigor(int);
 
 int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {

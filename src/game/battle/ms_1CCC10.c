@@ -1,5 +1,4 @@
 /* tu_196 0x1ccc10-0x1ce8e0: low; ~Ms (config/tu_map.tsv) */
-#define MsEffectSetMotion _hdr_MsEffectSetMotion
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -7,7 +6,6 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_core_ext.h"
-#undef MsEffectSetMotion
 
 u32 MsGetEffID(int serial, int kind, int actorId) {
     BattleEffectKey effect;
@@ -247,7 +245,7 @@ void MsEffectStart(void)
             }
             break;
         case 12:
-            if (((int (*)(int))MsEffectLimitSync)(i) < 0) {
+            if (EE_PROTO(int (*)(int), MsEffectLimitSync)(i) < 0) {
                 if (D_003172F0.effectFadeStep < 6) {
                     D_003172F0.effectFadeStep++;
                 }
@@ -261,7 +259,7 @@ void MsEffectStart(void)
                 D_003172F0.effectFadeStep--;
                 Sg_FilterSub(0, 0, 0, 0x80 - (D_003172F0.effectFadeStep << 3));
             } else {
-                ((int (*)(void))Sg_FilterReset)();
+                EE_PROTO(int (*)(void), Sg_FilterReset)();
                 c->effectState = 11;
             }
             break;
@@ -677,7 +675,6 @@ int MsGetEff2Chr(int xArg) {
 
 int MsMotBinFrame(int id, BtlChr *c, int b, int b0);
 void Ch_MotionSetHokan(Chr *chr, int v);
-int Ch_GetSeqFrame(Chr *chr);
 
 int MsEffectSetMotion(int id, int b) {
     int res = 0;

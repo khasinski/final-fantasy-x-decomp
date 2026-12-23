@@ -54,7 +54,6 @@ int MsSetDamage(int a, int v, int z) {
     return r;
 }
 
-extern void MsMenuCloseTitleWindow(int);
 extern int MsLimitTypeDamageCheck(int, BtlChr *, int, BtlChr *, int, int, int);
 extern void MsSubMP(int, BtlChr *, int, int, int, int, int);
 extern void MsSubCTB(int, BtlChr *, int, int, int, int);
@@ -464,11 +463,9 @@ void MsSetDamageMotion(int a, int kind, int arg) {
     }
 }
 
-int MsCheckDeathMotion(int id, BtlChr *c);
 void MsSetDeathProcess(int id, BtlChr *c);
 void MsDeathTerminate(int a, BtlChr *c);
 void MsProvOff(int a);
-void MsThreatOff(int id, BtlChr *c);
 int MsAutoRelifeProcess(int a, BtlChr *c, int d, u32 flags);
 int MsAutoPhenixProcess(int id, BtlChr *b, int c);
 int MsSetDeath(int id, int arg1);

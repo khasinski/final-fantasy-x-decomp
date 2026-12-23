@@ -1,8 +1,4 @@
 /* tu_180 0x1af9e8-0x1b15c8: low; ~Ms (config/tu_map.tsv) */
-#define MsBtlReadMonster _hdr_MsBtlReadMonster
-#define Mon_LoadAll _hdr_Mon_LoadAll
-#define MsBtlReadWeapon _hdr_MsBtlReadWeapon
-#define MsBtlReadSetScene _hdr_MsBtlReadSetScene
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"
@@ -10,10 +6,6 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
-#undef MsBtlReadSetScene
-#undef MsBtlReadWeapon
-#undef Mon_LoadAll
-#undef MsBtlReadMonster
 
 int MsBtlReadWeapon(void);
 int MsBtlReadMonster(void);
@@ -60,7 +52,6 @@ int MsGetFirstAttack(int);
 void SndSetReverbPlaySwitch(int);
 int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int *h);
 int MsSetChrVisibleEvent(int, int);
-void MsBtlReadCueRegistChrWeapon(int id, int mask);
 int MsPlaceMonsters(void);
 u8 MsBtlReadCueLevel(void);
 void MsBtlReadScene(int arg);
@@ -242,7 +233,7 @@ void MsBtlReadManage(void)
         if (MsCheckHitTerminateAll() != 0) {
             break;
         }
-        ((int (*)(void))func_0010AE48)();
+        EE_PROTO(int (*)(void), func_0010AE48)();
         D_003172F0.battlePhase = 1;
         D_003172F0.f1752 = 1;
         MsAtelRequestSystemCheckExe(5, 1, 0, 0);
@@ -256,7 +247,6 @@ void MsBtlReadFileDone(CdReadRequest *req) {
     g_BtlStatus = 7;
 }
 
-int TOFTCTransfer(void *p);
 void func_20471E0(void);
 void MsActionInit(void);
 void MsSetRamChrData(void);
@@ -598,7 +588,7 @@ void MsBtlReadPlayerProcess(int id, int mode) {
     }
     chr = c->chr;
     if (id < 8) {
-        ((void (*)(Chr *))op_et_bindeff2)(chr);
+        op_et_bindeff2(chr);
     }
     MsActionRequest(id, 0xFF, 5, 0, 2, 0);
     mot = 0x31;
@@ -726,11 +716,7 @@ u8 MsBtlReadCueLevel(void) {
     return g_BtlReadCueCount;
 }
 
-s32 Ch_DataRead(int id);
-int Ch_DataReadSync(int id);
-void ChN_ReadSystemMGRPstart(int id, int a1);
 int ChN_ReadSystemMGRPsync(int id, int a1);
-void ChN_ReadSystemMGRP(int id, int a1);
 void *MsBtlWeaponRegist(int chr_id, int a1, int slot);
 int MsGetSaveWeaponModel(int id);
 BtlChr *MsGetWeapon(int id, int slot);

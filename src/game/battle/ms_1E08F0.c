@@ -8,9 +8,6 @@
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_menu_ext.h"
 
-extern int _ms_GetMonsterCapture(int) __asm__("MsGetMonsterCapture");
-extern int _ms_SystemMessageOpen(int) __asm__("MsSystemMessageOpen");
-
 void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
     BtlChr *q;
     Chr *chr;
@@ -567,7 +564,7 @@ int MsMonsterCapture(int a, int id) {
     int msg;
     if (id == 0xFF) {
         msg = 0x300C;
-    } else if (_ms_GetMonsterCapture(id) >= 10) {
+    } else if (MsGetMonsterCapture(id) >= 10) {
         msg = 0x300B;
     } else {
         r = 1;
@@ -733,7 +730,7 @@ int MsVoiceStart(void)
         }
         SndStartStream();
         if (D_003172F0.pendingSystemMessage >= 0) {
-            _ms_SystemMessageOpen(D_003172F0.pendingSystemMessage);
+            MsSystemMessageOpen(D_003172F0.pendingSystemMessage);
             D_003172F0.pendingSystemMessage = -1;
         }
     }

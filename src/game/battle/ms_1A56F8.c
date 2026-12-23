@@ -79,8 +79,6 @@ void MsCameraInit(void)
     MsAtelCameraInit();
 }
 
-
-extern void _cp_MsCameraShakeProcess(void *s, float *out, float t) __asm__("MsCameraShakeProcess");
 int MsCamSetBtl(u32 h, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCameraTrack *other_rec, MsCameraArea *other_area);
 void MsScaleAboutPoint(float *a, float *b, float *c);
 s8 MsBattleSpecialCameraKind(void);
@@ -271,7 +269,7 @@ void MsCameraProcess(void)
             for (m = 0; m < 3; m++) {
                 if (rec->e5B0[m].mode != 0) {
                     float *p;
-                    _cp_MsCameraShakeProcess(&rec->e5B0[m], p = &rec->v90[m], p[4]);
+                    MsCameraShakeProcess(&rec->e5B0[m], p = &rec->v90[m], p[4]);
                     p[4] += p[8];
                 }
             }
@@ -326,7 +324,6 @@ float MsNearRag(float a, float b)
     if (d < 3.1415927f) return base + d;
     return (base - 6.2831855f) + d;
 }
-
 
 int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start)
 {
@@ -507,7 +504,6 @@ int MsCameraGet(int a, int b, int c)
     return 0;
 }
 
-
 int MsCameraFree(int id)
 {
     int n = 0;
@@ -649,7 +645,6 @@ void Cam_SetPolar(int h, int which, float x, float y, float z) {
     }
 }
 
-
 void MsCameraSetAtelYaw(int h, int which, float x, float y, float z, float unused)
 {
     MsCameraTrack *rec;
@@ -730,11 +725,6 @@ void MsCameraSetSpline(s32 h, s32 which, ScriptSpline *var, float x, float y, s3
 }
 
 void MsCameraSetRoll(s32 arg0, float fparg0);
-/* DEBT(TYPE): these camera calls promote t to double and reserve v0 for an unused int result */
-int TkMtCalcSpline3_promoted(float *out, Vec4 *points, int count, double t) __asm__("TkMtCalcSpline3");
-int TkMtCalcSpline3Tangent_promoted(float *out, Vec4 *points, int count, double t) __asm__("TkMtCalcSpline3Tangent");
-int TkMtCalcSpline_promoted(float *out, Vec4 *points, int count, double t) __asm__("TkMtCalcSpline");
-int TkMtCalcSplineTangent_promoted(float *out, Vec4 *points, int count, double t) __asm__("TkMtCalcSplineTangent");
 
 void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *rec, MsCameraArea *area)
 {
@@ -753,9 +743,9 @@ void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *
     }
     c = *(s8 *)&area->b1C;
     if ((c & 3) == 3) {
-        TkMtCalcSpline3_promoted(pos, area->obj->points, area->obj->count, area->f68);
+        EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline3)(pos, area->obj->points, area->obj->count, area->f68);
         if (c & 4) {
-            TkMtCalcSpline3Tangent_promoted(dir, area->obj->points, area->obj->count, area->f68);
+            EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline3Tangent)(dir, area->obj->points, area->obj->count, area->f68);
             if (area->f6C >= 0.0f) {
                 MsAddPoint(pos, pos, dir);
             } else {
@@ -763,9 +753,9 @@ void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *
             }
         }
     } else {
-        TkMtCalcSpline_promoted(pos, area->obj->points, area->obj->count, area->f68);
+        EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline)(pos, area->obj->points, area->obj->count, area->f68);
         if (c & 4) {
-            TkMtCalcSplineTangent_promoted(dir, area->obj->points, area->obj->count, area->f68);
+            EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSplineTangent)(dir, area->obj->points, area->obj->count, area->f68);
             if (area->f6C >= 0.0f) {
                 MsAddPoint(pos, pos, dir);
             } else {
@@ -781,7 +771,6 @@ void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *
         MsCameraSetRect(id, which, rec->v50);
     }
 }
-
 
 void MsCameraSetSpline2(int h, int which, ScriptSpline *var, int n) {
     MsCameraTrack *record;
@@ -810,9 +799,9 @@ void MsCameraSplinePos(int id, int which, MsCameraTrack *rec, MsCameraArea *area
     int c = *(s8 *)&area->b1C;
 
     if ((c & 3) == 3) {
-        TkMtCalcSpline3_promoted(pos, area->obj->points, area->obj->count, area2->f24);
+        EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline3)(pos, area->obj->points, area->obj->count, area2->f24);
     } else {
-        TkMtCalcSpline_promoted(pos, area->obj->points, area->obj->count, area2->f24);
+        EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline)(pos, area->obj->points, area->obj->count, area2->f24);
     }
     MMI_COPY_VEC_T0(rec->v50, pos);
     rec->f6C = 0.0f;
@@ -936,7 +925,6 @@ void MsCameraAtelFocus(MsCameraTrack *rec, MsCameraArea *area) {
     rec->f6C = 0.0f;
 }
 
-
 void MsCameraSetAimPolar(int h, int which, float f0, float f1, float f2, float f3, float f4, float f5)
 {
     MsCameraTrack *rec;
@@ -979,7 +967,6 @@ void MsCameraAimPolar(MsCameraTrack *rec, MsCameraArea *area) {
     }
     rec->f6C = 0.0f;
 }
-
 
 void MsCameraSetAimPolar2(int h, int which, int mode, float f0, float f1, float f2, float f3, float f4, float f5)
 {
@@ -1923,9 +1910,6 @@ void MsEffectCameraReset(void) {
     ms_effect_camera_flag = 0;
 }
 
-void MsCameraShakeProcess(MsShakeParam *s, float *out, float t);
-extern void _sp_MsScreenMatrix(void *a, void *scr) __asm__("MsScreenMatrix");
-extern void _sp_MsCameraMatrix(void *a, void *b, void *c, void *d, float f) __asm__("MsCameraMatrix");
 int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start);
 
 int MsScreenProcess(int idx)
@@ -1994,19 +1978,19 @@ int MsScreenProcess(int idx)
         v60[1] = (float)(int)v60[1];
     }
     if (ms_effect_camera_flag != 0) {
-        _sp_MsScreenMatrix(g_ScreenMatrix, p);
-        _sp_MsCameraMatrix(D_003142A0, &g_MsEffectCameraEye, &g_MsEffectCameraLookAt, &g_MsEffectCameraUp, g_MsEffectCameraRoll);
+        MsScreenMatrix(g_ScreenMatrix, p);
+        MsCameraMatrix(D_003142A0, &g_MsEffectCameraEye, &g_MsEffectCameraLookAt, &g_MsEffectCameraUp, g_MsEffectCameraRoll);
     } else if (g_MsCameraMatrixOverride == 0) {
-        _sp_MsScreenMatrix(g_ScreenMatrix, p);
-        _sp_MsCameraMatrix(D_003142A0, &ms_camera_now->rec[1].v10, &ms_camera_now->rec[0].v10, ms_camera_now, ms_camera_now->fC98);
+        MsScreenMatrix(g_ScreenMatrix, p);
+        MsCameraMatrix(D_003142A0, &ms_camera_now->rec[1].v10, &ms_camera_now->rec[0].v10, ms_camera_now, ms_camera_now->fC98);
     }
     if (ms_camera_now->wCB0 != 0) {
         if (ms_screen_now->fD0 != ms_camera_now->wCB4 || ms_screen_now->fD4 != ms_camera_now->wCB8[0] || ms_screen_now->fD8 != ms_camera_now->wCB8[1]) {
             ms_screen_now->fD0 = ms_camera_now->wCB4;
             ms_screen_now->fD4 = ms_camera_now->wCB8[0];
             ms_screen_now->fD8 = ms_camera_now->wCB8[1];
-            Sg_SetFocus(0, ms_screen_now->fD4);
-            Sg_SetFocus(1, ms_screen_now->fD8);
+            EE_PROTO(int (*)(s32, s32), Sg_SetFocus)(0, ms_screen_now->fD4);
+            EE_PROTO(int (*)(s32, s32), Sg_SetFocus)(1, ms_screen_now->fD8);
             Sg_EnFocus(ms_screen_now->fD0);
         }
     }
@@ -2059,7 +2043,7 @@ void MsSetDrawData(u32 idx, int a1, int a2, int a3, int a4) {
     }
 }
 
-int MsGetScreenData(int *a, int *b, int *c, int *d) {
+int MsGetScreenData(int *a, int *b, int *c, int *d, s32 *unused) {
     if (a != 0) {
         *a = ms_screen_now->current[0][0];
     }
@@ -2486,8 +2470,6 @@ void MsScreenShake2(u32 idx, int mask, int a, int b, int c, float f1, int d, flo
     }
 }
 
-
-double func_002E7B28(double);
 
 void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
     int r;

@@ -855,7 +855,6 @@ int Native_7052_btlChrLink(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 }
 
 struct Chr;
-void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
 int Native_7054_btlSetChrPosElem(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     float pos[4];
