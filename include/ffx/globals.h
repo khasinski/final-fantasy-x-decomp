@@ -122,7 +122,7 @@ extern s8 g_BtlAnimaChainOff;
 extern s8 g_BtlRandomTargetCount;
 extern s8 g_BtlChrMotionOutStarted;
 extern u8 g_BtlNoSummonReturn;
-extern u8 g_BtlCounterOn;
+extern s8 g_BtlCounterOn;
 extern s8 g_BtlMessageOff;
 extern u16 g_MsBtlReadCueWeaponModels[];
 extern BtlPlyWin *btl_ply_win;

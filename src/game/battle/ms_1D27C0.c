@@ -63,7 +63,7 @@ int MsCameraMoveCalc(int, float *, R2Fade *, float);
 
 void MsMoveChrOne(int arg0)
 {
-    register float a0 __asm__("$f0");
+    register float a0 __asm__("$f0"); /* DEBT(REG): holds the target yaw and the new yaw; 13 without it */
     float pos[4];
     float target_pos[4];
     float vel[4];
@@ -141,7 +141,7 @@ void MsMoveChrOne(int arg0)
             MMI_COPY_VEC_T0(g_BtlMoveTarget, tp);
         }
         if (chr->moveMode & 0x80) {
-            register float d __asm__("$f1");
+            register float d __asm__("$f1"); /* DEBT(REG): yaw difference; 31 without it */
 
             MsGetChrPos(arg0, pos);
             MsVectorRect2Polar(tp, pos, &ang, &pitch, 0);
@@ -208,7 +208,7 @@ void MsMoveChrOne(int arg0)
                 int lim = chr->moveFrames;
                 if (chr->moveFrame > lim * 2) {
                     float dist = (((s8 *)chr)[0x34] != 0) ? MsPointLen2D(pos, tp) : MsPointLen(pos, tp);
-                    register int f0 __asm__("$2") = (int)(dist / chr->maxSpeed);
+                    register int f0 __asm__("$2") = (int)(dist / chr->maxSpeed); /* DEBT(REG): frame count before the low bit is set; 5 without it */
                     int frames = f0 | 1;
 
                     MsSetChrDirTarget(arg0, 8, 0, 0, frames / 4, 1);
@@ -722,7 +722,7 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         pos[1] = MsGetChrGround(id);
         break;
     case 17: {
-        register int tid __asm__("$17") = c->ownerId;
+        register int tid __asm__("$17") = c->ownerId; /* DEBT(REG): without it id and the target pointer swap registers */
         MsGetChrPos(tid, tmp);
         MsGetChrDir(tid, &w);
         MsVectorPolar2Rect(pos, 0, w, 0.0f, 10.0f);
@@ -921,24 +921,21 @@ void MsGetChrPredictPos(int id, float *out)
         float ret = MsGetMoveTargetPos(id, chr, chr->moveMode, tmp, &flag);
         if (flag == 0) {
             if (chr->moveMode & 0x80) {
-                float max_spd = chr->maxSpeed;
-                int n = g_BtlMoveFrame;
                 float dist = 0.0f;
                 float spd = chr->moveSpeed;
-                float accel;
-                __asm__("");
-                accel = chr->moveAccel;
-                if (n > 0) {
-                    do {
-                        spd += accel;
-                        if (spd > max_spd) {
-                            spd = max_spd;
-                        }
-                        dist += spd;
-                    } while (--n != 0);
+                float accel = chr->moveAccel;
+                float max_spd = chr->maxSpeed;
+                int k;
+
+                for (k = 0; k < g_BtlMoveFrame; k++) {
+                    spd += accel;
+                    if (spd > max_spd) {
+                        spd = max_spd;
+                    }
+                    dist += spd;
                 }
                 {
-                    register float d __asm__("$f20") = MsPointLen(out, tmp);
+                    register float d __asm__("$f20") = MsPointLen(out, tmp); /* DEBT(REG): remaining distance; 6 without it */
                     if (dist > d) {
                         dist = d;
                     }

@@ -545,26 +545,21 @@ int MsStoneRegist(int id) {
 }
 
 int MsStoneEffectProcess(void) {
-    GameState *g;
     int r = 0;
     int i;
     int k;
 
     if (D_003172F0.effects.bytes.stoneCount > 0 && D_003172F0.effects.bytes.stoneEnabled != 0) {
         r = 1;
-        while (D_003172F0.effects.bytes.stoneActive < BATTLE_STONE_CONCURRENT) {
+        while (D_003172F0.effects.bytes.stoneCount > 0 && D_003172F0.effects.bytes.stoneActive < BATTLE_STONE_CONCURRENT) {
             i = D_003172F0.stoneQueue[0];
             D_003172F0.stoneStartedMask |= 1 << i;
             D_003172F0.effects.bytes.stoneCount--;
-            g = &D_003172F0; /* DEBT(FAKE): alias only steers the base register of the loop tests */
             for (k = 0; k < D_003172F0.effects.bytes.stoneCount; k++) {
                 D_003172F0.stoneQueue[k] = D_003172F0.stoneQueue[k + 1];
             }
             if (MsDeathEffectStart(i, 7)) {
                 D_003172F0.effects.bytes.stoneActive++;
-            }
-            if (g->effects.bytes.stoneCount <= 0) {
-                break;
             }
         }
     }

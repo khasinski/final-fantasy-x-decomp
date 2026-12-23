@@ -979,7 +979,7 @@ void op_clutinfo_copy(u_long128 *d, u_long128 *s)
     d[0] = s[0];
 }
 
-void func_002D0938(void) {
+void func_002D0938(void *buf) {
 }
 
 extern u8 g_OpEtTexOef2[];

@@ -630,7 +630,7 @@ void func_001E1C68(void) {
 int MsMotBinFrame(int arg0, BtlChr *chr, int key, int val)
 {
     int ret = 0;
-    register u8 *p0 __asm__("$2") = (u8 *)chr->motionBinEntry;
+    register u8 *p0 __asm__("$2") = (u8 *)chr->motionBinEntry; /* DEBT(REG): this and the pins of the binary search below; the plain search is 62 away */
     if (p0 != 0) {
         u8 *base = p0;
         int lo = 0;

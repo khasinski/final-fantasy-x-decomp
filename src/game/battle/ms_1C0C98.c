@@ -1198,7 +1198,7 @@ int DmgCalc_CheckCounter(int flag, int a, BtlChr *c, int b, BtlChr *c2, BattleAc
     int r = 0;
     int mode = act->attackFlags & 3;
     if (((act->targeting >> 2) & 3) == 0 && c->activeCommandSub == 0) {
-        if (a != b && *(s8 *)&g_BtlCounterOn != 0 /* DEBT(TYPE): read as signed here */) {
+        if (a != b && g_BtlCounterOn != 0) {
             if (mode == 1) {
                 if ((c2->params.abilityFlags[0] >> BTL_AB0_EVADE_COUNTER) & 1) {
                     r = 2;

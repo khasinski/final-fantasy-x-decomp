@@ -79,7 +79,7 @@ void MsEffectForceFree(int a) {
     } else {
         FlushCache(0);
         EE_PROTO(int (*)(int), FlushCache)(2);
-        (*(void (**)(int))0x1B00020)(g_MsEventEffectId); /* DEBT(CAST): indirect call through fixed vector */
+        ((BattleEffectOverlay *)0x01B00000)->callbacks20[0].withEffectId(g_MsEventEffectId);
     }
 }
 
@@ -131,7 +131,7 @@ void MsEtEffectReadTex(void) {
     buf = user_malloc(size, 5, g_MsEtEffectTexMemLabel, -1);
     GetCD()->readFile(6, buf, 0, 0);
     GetCD()->f8(0);
-    EE_PROTO(void (*)(void *), func_002D0938)(EE_ONLY(buf)); /* DEBT(TYPE): called with the buffer although defined without parameters */
+    func_002D0938(buf);
     user_free(buf, 5);
 }
 

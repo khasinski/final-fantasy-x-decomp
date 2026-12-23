@@ -246,7 +246,7 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
     ms_store_vector_lengths(v, plen);
 
     if (yaw != 0) {
-        register float ratio __asm__("$f20") = v[2] / v[0];
+        register float ratio __asm__("$f20") = v[2] / v[0]; /* DEBT(REG): without it ratio2 shares the register of ratio */
         float ratio2;
         u32 mask = 0x7F800000;
         {

@@ -566,18 +566,16 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         }
         break;
     case 11: {
-        register u32 mask __asm__("$20"); /* DEBT(REG): keep the participation mask in s4 across monster lookups. */
         res = D_003172F0.selection.monsters;
         cnt = 8;
         id = 0;
         n = 0;
-        mask = BATTLE_ACTIVE_OR_SCRIPT_MASK;
         for (; id < 8; id++) {
             BtlChr *c = MsGetMon(id);
             if (c->inUse == 0) continue;
             if (c->condition.bytes.escaped != 0) continue;
-            if ((c->participation.packed & mask) == 0) continue;
-            res[n++] = id + 0x14;
+            if ((c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) == 0) continue;
+            D_003172F0.selection.monsters[n++] = id + 0x14;
         }
         for (; n < 8; n++) {
             D_003172F0.selection.monsters[n] = 0xFF;
@@ -1331,7 +1329,7 @@ typedef struct {
 extern SaveDataInfoView _sd_info_view __asm__("g_SaveData");
 
 int MsSaveAddInfoData(int id, int kind) {
-    register int ret __asm__("$4") = 0;
+    register int ret __asm__("$4") = 0; /* DEBT(REG): the original keeps the result in a0 and moves id to a2 */
 
     if (id < 0x12 && (u8)g_BtlBattleType != 2) {
         switch (kind) {

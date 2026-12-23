@@ -161,24 +161,19 @@ int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *
         }
         break;
     case 12:
-        if (out == 0) {
-            return 0;
+        if (out != 0) {
+            MsGetSummonerPos(chr, idx, 0, out);
         }
-        MsGetSummonerPos(chr, idx, 0, out);
-        __asm__(""); /* DEBT(ORDER): keep a separate return after the summoner lookup */
         return 0;
     case 13:
-        if (out == 0) {
-            return 0;
+        if (out != 0) {
+            MsGetSummonerPos(chr, idx, 1, out);
         }
-        MsGetSummonerPos(chr, idx, 1, out);
-        __asm__(""); /* DEBT(ORDER): keep a separate return after the summoner lookup */
         return 0;
     case 14:
-        if (out == 0) {
-            return 0;
+        if (out != 0) {
+            MsGetSummonerPos(chr, idx, 2, out);
         }
-        MsGetSummonerPos(chr, idx, 2, out);
         return 0;
     }
     if (vptr != 0) {

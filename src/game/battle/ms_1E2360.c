@@ -865,15 +865,16 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
                 MixCommandRow *row;
                 int x = items[0];
                 int y = items[1];
+
                 if (x > y) {
-                    /* DEBT(REG): keep the larger item ID in v0 during the swap. */
-                    register int tmp __asm__("$2") = x;
-                    items[0] = y;
-                    items[1] = tmp;
-                    /* DEBT(ORDER): reload the row ID after writing both sorted items. */
-                    y = *(volatile int *)&items[1];
+                    int tmp = x;
+
+                    x = y;
+                    y = tmp;
+                    items[0] = x;
+                    items[1] = y;
                 }
-                row = MsGetExcelData(y, (ExcelTable *)0x1EF0000, 0);
+                row = MsGetExcelData(items[1], (ExcelTable *)0x1EF0000, 0);
                 cmd = row->commandIds[items[0]];
             }
         }
