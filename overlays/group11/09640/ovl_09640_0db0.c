@@ -6,7 +6,10 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-#define VEC_COPY(dst, src) do { MMI_COPY_VEC_A3((dst), (src)); } while (0)
+static inline void copy_vec(void *dst, void *src)
+{
+    MMI_COPY_VEC_A3(dst, src);
+}
 
 typedef struct {
     float x, y, z, w;
@@ -114,7 +117,7 @@ void rock_swirl_script_task(P8Task *a0)
     s0 = effect_script_run(&D_01B08840);
     effect_script_run(&D_01B088A0);
     if (s0 == 0) {
-        VEC_COPY(&s1->v400, &s1->v440);
+        copy_vec(&s1->v400, &s1->v440);
         effect_motion_seq_update(&D_01B08900);
         effect_motion_seq_update(&D_01B08920);
         effect_camera_update_all();
@@ -136,67 +139,34 @@ void rock_swirl_particles_task(P8Task *task)
 
 void rock_swirl_setup_anchors(void)
 {
-    Vec4 v0;
-    Vec4 v1;
-    Vec4 v2;
-    Work09640_09640_0db0 *s1 = D_01B08940;
-    Vec4 *pv1;
-    Vec4 *p420;
-    Vec4 *p440;
+    Vec4 position, rotation, offset;
+    Work09640_09640_0db0 *work = D_01B08940;
 
-    {
-        int z = 0;
-        Vec4 *p0 = &v0;
-        /* DEBT(ORDER): Keep z live at this point to preserve instruction scheduling. */
-        __asm__("" : "+r"(z) : "r"(s1));
-        effect_target_get_pos(z, p0, 0);
-    }
-    VEC_COPY(&s1->v450, &v0);
-    v1.x = 0.0f;
-    v1.y = effect_target_get_yaw(0);
-    {
-        Vec4 *v410 = &s1->v410;
-        v1.z = 0.0f;
-        pv1 = &v1;
-        VEC_COPY(v410, pv1);
-    }
-    p420 = &s1->v420;
-    VEC_COPY(p420, &v0);
-    {
-        u8 *sub1 = s1->sub390;
-        /* DEBT(ORDER): Keep sub1 live at this point to preserve instruction scheduling. */
-        __asm__("" : "+r"(sub1), "+r"(pv1), "+r"(p420));
-        effect_target_set_org_mtx(0, sub1);
-        effect_target_make_scale_rot_mtx(0, sub1, pv1);
-    }
-    VEC_COPY(&s1->v3C0, p420);
-    VEC_COPY(&s1->v430, pv1);
-    p440 = &s1->v440;
-    VEC_COPY(p440, &v0);
-    {
-        float fy = s1->v440.y;
-        u8 *sub2 = s1->sub3D0;
-        /* DEBT(ORDER): Preserve the boundary between the preceding and following updates. */
-        __asm__("" :  : "r"(sub2));
-        s1->v440.y = fy + 47.0f;
-        effect_target_set_org_mtx(-1, sub2);
-        effect_target_make_scale_rot_mtx(-1, sub2, pv1);
-    }
-    VEC_COPY(&s1->v400, p440);
+    effect_target_get_pos(0, &position, 0);
+    copy_vec(&work->v450, &position);
+    rotation.x = 0.0f;
+    rotation.y = effect_target_get_yaw(0);
+    rotation.z = 0.0f;
+    copy_vec(&work->v410, &rotation);
+    copy_vec(&work->v420, &position);
+    effect_target_set_org_mtx(0, work->sub390);
+    effect_target_make_scale_rot_mtx(0, work->sub390, &rotation);
+    copy_vec(&work->v3C0, &work->v420);
+    copy_vec(&work->v430, &rotation);
+    copy_vec(&work->v440, &position);
+    work->v440.y += 47.0f;
+    effect_target_set_org_mtx(-1, work->sub3D0);
+    effect_target_make_scale_rot_mtx(-1, work->sub3D0, &rotation);
+    copy_vec(&work->v400, &work->v440);
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible(-1, 0);
-    {
-        Vec4 *p460 = &s1->v460;
-        s1->f740 = v1.y;
-        VEC_COPY(p460, p420);
-        /* DEBT(ORDER): Keep pv1 live at this point to preserve instruction scheduling. */
-        __asm__("" : "+r"(pv1), "=m"(v2.x));
-        v2.x = 0.0f;
-        v2.y = 0.0f;
-        v2.z = -5.0f;
-        vec3_add_rotated_offset(pv1, p460, &v2);
-    }
-    s1->w74C = 0;
+    work->f740 = rotation.y;
+    copy_vec(&work->v460, &work->v420);
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = -5.0f;
+    vec3_add_rotated_offset(&rotation, &work->v460, &offset);
+    work->w74C = 0;
     D_01B08914 = 1;
     D_01B08934 = 1;
 }
@@ -211,5 +181,5 @@ void rock_swirl_camera_init(void)
     s0->useTransform = 1;
     sceVu0UnitMatrix(s0);
     sceVu0RotMatrixY(s0, s0, s1->f740);
-    VEC_COPY(&s0->transform.m[3], &s1->v420);
+    copy_vec(&s0->transform.m[3], &s1->v420);
 }

@@ -11,12 +11,16 @@ extern u8 *scene_camera_get_slot(int);
 extern int sceVu0ClipScreen3(void *, void *, void *);
 
 /* Transform a homogeneous point and divide xyz by its projected w. */
-#define PROJECT_POINT(dst, m, src)                                                                 \
-    OVL_PROJECT_POINT(dst, m, src)
+static inline void project_point(float *dst, void *m, float *src)
+{
+    OVL_PROJECT_POINT(dst, m, src);
+}
 
 /* Convert projected coordinates to GS XYZ fixed-point representation. */
-#define PACK_XYZ(dst, src)                                                                         \
-    OVL_FTOI4XY(dst, src)
+static inline void pack_xyz(Qword *dst, float *src)
+{
+    OVL_FTOI4XY(dst, src);
+}
 
 void effect_camera_draw_debug_marker(void) {
     float local[4][4], projection[4][4], view[4][4], screen[3][4];
@@ -58,36 +62,16 @@ void effect_camera_draw_debug_marker(void) {
         sceVu0ApplyMatrix(local[3], actor, local[3]);
     sceVu0MulMatrix(local, view, local);
     sceVu0MulMatrix(local, projection, local);
-    {
-        float *p0;
-        float *p1;
-        float *p2;
-        int w;
-        int a;
-        void *m;
-        float (*src)[4];
-        p1 = screen[1];
-        p2 = screen[2];
-        p0 = screen[0];
-        src = D_01B000F0;
-        w = 192;
-        a = 128;
-        m = local;
-
-        for (i = 0; i < 3; i++, src++) {
-            float *dst = screen[i];
-            p->w[2] = p->w[1] = p->w[0] = w;
-            p->w[3] = a;
-            p++;
-            /* DEBT(ORDER): Require src, i at this point to keep the loop up-counting. */
-            __asm__("" :  : "r"(src), "r"(i));
-            PROJECT_POINT(dst, m, src);
-            PACK_XYZ(p, dst);
-            p++;
-        }
-        if (!sceVu0ClipScreen3(p0, p1, p2)) {
-            sceDmaSend(channel, (void *)0xF0000000U);
-            func_002DA610(0, 0);
-        }
+    for (i = 0; i < 3; i++) {
+        p->w[2] = p->w[1] = p->w[0] = 192;
+        p->w[3] = 128;
+        p++;
+        project_point(screen[i], local, D_01B000F0[i]);
+        pack_xyz(p, screen[i]);
+        p++;
+    }
+    if (!sceVu0ClipScreen3(screen[0], screen[1], screen[2])) {
+        sceDmaSend(channel, (void *)0xF0000000U);
+        func_002DA610(0, 0);
     }
 }

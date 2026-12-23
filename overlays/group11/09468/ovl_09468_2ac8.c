@@ -34,12 +34,8 @@ void EgoWotPart_init(Msg2AC8 *m) {
         _pppStartPart(&o->particle, 0x1000, part, 1);
     }
     {
-        /* DEBT(ORDER): Reload the message in index, node and configuration order after starting the particle. */
-        volatile Msg2AC8 *msg = m;
-        int idx = msg->idx;
-        Ovl9468Node *node = msg->obj;
-        ParticleNodeConfig *cfg = msg->cfg;
-        sceVu0CopyVector(node->pos20, cfg->vecs[idx]);
+        float *position = m->cfg->vecs[m->idx];
+        sceVu0CopyVector(m->obj->pos20, position);
     }
     o->wF8 = 0;
     o->partCallbacks = 0;

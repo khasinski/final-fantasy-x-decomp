@@ -44,8 +44,6 @@ void _pppAllFreePObject(void *part);
 void yiRenderEnable(int flags);
 void yiRenderDisable(int flags);
 void op_spline_xyz_table(float *curve, float *points, int count);
-/* DEBT(ORDER): t travels in $f12 wherever it sits in the list; declaring it second gives
-   the original argument evaluation order (mov.s before the pointer setup). */
 void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n);
 void salvage_sin_debris_emit(void *model, int count, float bias, float scale);
 void salvage_sin_debris_update_draw(void);

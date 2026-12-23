@@ -3,6 +3,10 @@
 #include "common.h"
 #include "vu0.h"
 
+typedef struct {
+    float x, y, z, w;
+} __attribute__((aligned(16))) Vec4;
+
 typedef struct Ovl09633Sub {
     u8 pad00[0xC4];
     float fC4;          /* 0xC4 */
@@ -36,8 +40,8 @@ typedef struct Ovl09633Work {
     float q1990[4];         /* 0x1990 */
     u8 b19A0[3][0x20];      /* 0x19A0 */
     float q1A00[4];         /* 0x1A00 */
-    float q1A10[3][4];      /* 0x1A10 */
-    float q1A40[3][4];      /* 0x1A40 */
+    Vec4 q1A10[3];          /* 0x1A10 */
+    Vec4 q1A40[3];          /* 0x1A40 */
     ColorTrack objA[2];   /* 0x1A70, 0x1B10 */
     u8 b1BB0[0x40];         /* 0x1BB0 */
     u8 b1BF0[0x90];         /* 0x1BF0 */
@@ -432,24 +436,24 @@ void magus_summon_start_glide_in(void)
     ofs[1] = 0.0f;
     ofs[3] = 1.0f;
 
-    copy_vec(w->q1A10[0], w->q1950);
-    copy_vec(w->q1A40[0], w->q1A00);
+    copy_vec(&w->q1A10[0], w->q1950);
+    copy_vec(&w->q1A40[0], w->q1A00);
     ofs[0] = -16.5f;
     ofs[2] = -20.0f;
-    vec3_add_rotated_offset(rot, w->q1A40[0], ofs);
+    vec3_add_rotated_offset(rot, &w->q1A40[0].x, ofs);
 
-    copy_vec(w->q1A10[1], w->q1970);
-    copy_vec(w->q1A40[1], w->q1A00);
+    copy_vec(&w->q1A10[1], w->q1970);
+    copy_vec(&w->q1A40[1], w->q1A00);
     ofs[0] = 0.0f;
     ofs[2] = -25.0f;
-    vec3_add_rotated_offset(rot, w->q1A40[1], ofs);
+    vec3_add_rotated_offset(rot, &w->q1A40[1].x, ofs);
 
-    d = w->q1A10[2];
+    d = &w->q1A10[2].x;
     copy_vec(d, w->q1990);
-    copy_vec(w->q1A40[2], w->q1A00);
+    copy_vec(&w->q1A40[2], w->q1A00);
     ofs[0] = 16.5f;
     ofs[2] = -20.0f;
-    vec3_add_rotated_offset(rot, w->q1A40[2], ofs);
+    vec3_add_rotated_offset(rot, &w->q1A40[2].x, ofs);
 
     w->timer[0] = 0x43;
     w->timer[1] = 0x1C;
@@ -477,39 +481,25 @@ void magus_summon_start_glide_in(void)
 
 void magus_summon_update_glide_in(void)
 {
-    float v[3][4];
+    Vec4 v[3];
     Ovl09633Work *w = D_01B0A270;
-    /* DEBT(REG): Use a0 for the source vector. */
-    register float *dp __asm__("$4") = D_01B007C0;
-    float *v1 = v[1];
-    /* DEBT(REG): Keep the first destination vector in t3. */
-    register float *p1950 __asm__("$11") = w->q1950;
-    float *p1970 = w->q1970;
-    float *p1990 = w->q1990;
-    float *v2 = v[2];
-    float (*vp)[4] = v;
     int i;
-    int *tp = w->timer;
 
     for (i = 0; i < 3; i++) {
-        float t;
-        float u;
-        if (*tp > 0) {
-            (*tp)--;
+        float t, u;
+
+        if (w->timer[i] > 0) {
+            w->timer[i]--;
         }
-        t = (float)*tp / *dp;
+        t = (float)w->timer[i] / D_01B007C0[i];
         u = 1.0f - t;
-        (*vp)[0] = w->q1A40[0][0] * u + w->q1A10[0][0] * t;
-        (*vp)[1] = w->q1A40[0][1];
-        (*vp)[2] = w->q1A40[0][2] * u + w->q1A10[0][2] * t;
-        (*vp)[3] = 1.0f;
-        dp++;
-        tp++;
-        w = (Ovl09633Work *)((u8 *)w + 0x10);
-        vp++;
+        v[i].x = w->q1A40[i].x * u + w->q1A10[i].x * t;
+        v[i].y = w->q1A40[i].y;
+        v[i].z = w->q1A40[i].z * u + w->q1A10[i].z * t;
+        v[i].w = 1.0f;
     }
 
-    copy_vec(p1950, v[0]);
-    copy_vec(p1970, v1);
-    copy_vec(p1990, v2);
+    copy_vec(w->q1950, &v[0]);
+    copy_vec(w->q1970, &v[1]);
+    copy_vec(w->q1990, &v[2]);
 }
