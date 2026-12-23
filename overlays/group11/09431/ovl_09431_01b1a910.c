@@ -23,7 +23,7 @@ again:
     case 10:
         for (i = 0; i < w->targets->count; i++) {
             ego_vec_init(&w->targetPos[i], &D_01B00B08);
-            ego_chr_get_optpos17(&LASER_TARGET(w->targets, i)->chr, &w->targetPos[i].v);
+            ego_chr_get_optpos17(&w->targets->chrs[i], &w->targetPos[i].v);
             w->targetPos[i].v.w = 1.0f;
             ego_th_tgt_init(&w->ends[i], &D_01B00B08, &w->targetPos[i], 0);
             w->ends[i].f30 = 50.0f;

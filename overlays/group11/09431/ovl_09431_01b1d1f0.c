@@ -55,9 +55,9 @@ retry:
         if (fadeTimer <= 0) {
             if (laser->timer <= 0) {
                 laser->timer = 2;
-                laser->beam.fade += 3;
+                laser->beam.spriteCount += 3;
             }
-            if (laser->beam.fade >= 0x30) {
+            if (laser->beam.spriteCount >= 0x30) {
                 timer = 10;
                 laser->timer = timer;
                 laser->state++;

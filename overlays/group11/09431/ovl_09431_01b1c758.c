@@ -24,7 +24,9 @@ void total_annihilation_barrage_start(Barrage *w, EgoChr *caster, EgoTgts *targe
 
     w->pending = 0;
     for (i = 0; i < targets->count; i++) {
-        w->weights[i] = MsGetDamageInfo(D_01B00730, LASER_TARGET(targets, i)->chr.id, &unused, &unused, &unused) - 2;
+        EgoChr *target = &targets->chrs[i];
+
+        w->weights[i] = MsGetDamageInfo(D_01B00730, target->id, &unused, &unused, &unused) - 2;
         w->pending += w->weights[i];
     }
     total = w->pending;
