@@ -72,7 +72,7 @@ static __inline__ void call_9300(void *a0, void *a1, void *a2, void *a3, void *a
     func_01B09300(m);
 }
 
-int func_01B01880(void)
+int watera_init(void)
 {
     void *m0[2];
     u8 b;

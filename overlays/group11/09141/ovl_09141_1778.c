@@ -50,7 +50,7 @@ extern void func_01B0ABB8(void *);
 extern void func_01B05ED8(void *);
 extern void EgoBgVal_start_fade(void *);
 
-void func_01B01778(Ovl9141Eff *eff)
+void waterga_uw_start(Ovl9141Eff *eff)
 {
     /* DEBT(PADDING): P6 message buffer with overlapping 16(sp) sub-message for 9300 */
     ComponentCommandBuffer message;

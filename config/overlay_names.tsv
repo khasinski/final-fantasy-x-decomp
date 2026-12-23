@@ -5656,3 +5656,29 @@ overlays/group11/09726/ovl_09726_3bd8.c	ovl_09726_3bd8	rolling_thunder_burst_tas
 overlays/group11/09726/ovl_09726_3eb8.c	ovl_09726_3eb8	rolling_thunder_burst_start	Shared [9483, 9726] initializes EgoTask for rolling_thunder_burst_task with randomized XZ offset.
 overlays/group11/09727/ovl_09727_3bd8.c	ovl_09727_3bd8	rolling_thunder_uw_burst_task	Underwater Rolling Thunder per-target lightning burst Ego task tearing down bolt nodes at 1.0s.
 overlays/group11/09727/ovl_09727_3e98.c	func_01B03E98	rolling_thunder_uw_burst_start	Initializes underwater EgoTask for rolling_thunder_uw_burst_task with randomized XZ offset.
+overlays/group11/09049/ovl_09049_open_2da8.c	func_01B02DA8	reflex_scene_task	Reflex main scene Ego group-effect task driving target buff particles and unlinking.
+overlays/group11/09050/ovl_09050_2f08.c	ovl_09050_2f08	aim_scene_task	Aim main scene Ego task driving target buff particles and unlinking at state 10000.
+overlays/group11/09052/ovl_09052_open_2be8.c	func_01B02BE8	jinx_scene_task	Jinx main scene Ego group-effect task driving target debuff particles and unlinking.
+overlays/group11/09098/ovl_09098_0b28.c	ovl_09098_0b28	entrust_scene_init	Entrust scene init configuring particle mgr, target particle, and particle poll task.
+overlays/group11/09118/ovl_09118_0808.c	ovl_09118_0808	blizzard_scene_init	Blizzard scene init configuring particle mgr, per-target sound seqs, and particle poll task.
+overlays/group11/09121/ovl_09121_1e58.c	ovl_09121_1e58	fire_uw_init	Underwater Fire overlay init configuring targets, Ego task tag, particle env, cues, and fire_burst_start.
+overlays/group11/09124/ovl_09124_1338.c	ovl_09124_1338	water_start	Water overlay starter initializing Ego task, transform nodes, and sound emitters.
+overlays/group11/09128/ovl_09128_0930.c	ovl_09128_0930	blizzara_scene_init	Blizzara scene init configuring particle mgr, gray screen fade, and env-tri particle task.
+overlays/group11/09132/ovl_09132_16f0.c	ovl_09132_16f0	watera_start	Watera overlay starter initializing Ego task, transform nodes, and ambient light dim fade.
+overlays/group11/09133/ovl_09133_1880.c	func_01B01880	watera_init	Shared [9132, 9133] Watera overlay init configuring targets, particle env, cues, and starting task.
+overlays/group11/09140/ovl_09140_1818.c	ovl_09140_1818	waterga_start	Waterga overlay starter initializing Ego task, transform nodes, and ambient light dim fade.
+overlays/group11/09141/ovl_09141_1778.c	func_01B01778	waterga_uw_start	Underwater Waterga overlay starter initializing Ego task, transform nodes, and ambient light dim fade.
+overlays/group11/09146/ovl_09146_0bb8.c	ovl_09146_0bb8	demi_scene_init	Demi/Nega Burst/Black Hole scene init configuring particle mgr, screen gray fade, and particle poll.
+overlays/group11/09147/ovl_09147_0b70.c	ovl_09147_0b70	demi_uw_scene_init	Underwater Demi/Nega Burst scene init configuring particle mgr, screen gray fade, and particle poll.
+overlays/group11/09148/ovl_09148_0a68.c	ovl_09148_0a68	flare_scene_init	Flare/Shining Gem scene init configuring particle mgr, red-tinted screen fade, and particle poll.
+overlays/group11/09149/ovl_09149_0aa8.c	ovl_09149_0aa8	flare_uw_scene_init	Underwater Flare/Shining Gem scene init configuring particle mgr, red-tinted screen fade, and particle poll.
+overlays/group11/09152/ovl_09152_0858.c	ovl_09152_0858	cure_scene_init	Pray/Cure/Potion scene init configuring particle mgr, per-target sound seqs, and particle poll.
+overlays/group11/09154/ovl_09154_0880.c	ovl_09154_0880	cura_scene_init	Cura/Hi-Potion scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09156/ovl_09156_0948.c	ovl_09156_0948	curaga_scene_init	Curaga/X-Potion/Mega-Potion scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09158/ovl_09158_0998.c	ovl_09158_0998	life_scene_init	Shared [9158, 9159] Life/Phoenix Down scene init configuring particle mgr, target particles, and poll.
+overlays/group11/09160/ovl_09160_0a48.c	ovl_09160_0a48	full_life_scene_init	Full-Life/Mega Phoenix scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09161/ovl_09161_0a20.c	ovl_09161_0a20	full_life_uw_scene_init	Underwater Full-Life/Mega Phoenix scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09164/ovl_09164_0a38.c	ovl_09164_0a38	esuna_scene_init	Esuna/Remedy scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09165/ovl_09165_0a10.c	ovl_09165_0a10	esuna_uw_scene_init	Underwater Esuna/Remedy scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09168/ovl_09168_1298.c	func_01B01298	opus_ovl_part_bind_callbacks	Shared [9168, 9169] binds matching PartBinding entry to opus_ovl_part_bind_data and calls pppCallObjectCallbacks.
+overlays/group11/09170/ovl_09170_09d0.c	ovl_09170_09d0	shell_scene_init	Shell/Lunar Curtain scene init configuring particle mgr, gray screen fade, and particle poll.

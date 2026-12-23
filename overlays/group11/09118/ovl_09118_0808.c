@@ -32,7 +32,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-s32 ovl_09118_0808(void)
+s32 blizzard_scene_init(void)
 {
     u8 *buf = D_01B47900;
     u8 *p5;

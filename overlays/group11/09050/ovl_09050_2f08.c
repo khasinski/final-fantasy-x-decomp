@@ -112,7 +112,7 @@ extern void func_01B0AE50(void *);
 extern void func_01B0AE18(void *);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09050_2f08(Task2F08 *a0)
+void aim_scene_task(Task2F08 *a0)
 {
     Arg2F08 arg;
     void *p20;

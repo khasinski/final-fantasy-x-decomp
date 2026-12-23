@@ -32,7 +32,7 @@ extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-int ovl_09128_0930(void)
+int blizzara_scene_init(void)
 {
     u8 *s3 = g_heap_base;
     P8PppMgr *s2;

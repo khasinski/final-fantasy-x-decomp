@@ -19,7 +19,7 @@ extern HeapMgr g_ovl_mgr;
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_eff[];
 
-int ovl_09121_1e58(void) {
+int fire_uw_init(void) {
     void *m0[4];
     void *m16;
     HeapCfg *p;
