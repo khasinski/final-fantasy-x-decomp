@@ -189,7 +189,9 @@
       "D_01B0E160": "0x01B0E160",
       "func_01B077D8": "0x01B077D8",
       "func_01B09C38": "0x01B09C38",
-      "func_01B09CC0": "0x01B09CC0"
+      "func_01B09CC0": "0x01B09CC0",
+      "EgoVec_init": "0x01B077D8",
+      "EgoStdMat_init": "0x01B09C38"
     },
     "container_layouts": [
       {
@@ -205,7 +207,9 @@
           "D_01B0E160": "0x01B0E160",
           "func_01B077D8": "0x01B077D8",
           "func_01B09C38": "0x01B09C38",
-          "func_01B09CC0": "0x01B09CC0"
+          "func_01B09CC0": "0x01B09CC0",
+          "EgoVec_init": "0x01B077D8",
+          "EgoStdMat_init": "0x01B09C38"
         }
       },
       {
@@ -221,7 +225,9 @@
           "D_01B0E160": "0x01B0EEA0",
           "func_01B077D8": "0x01B097E8",
           "func_01B09C38": "0x01B0A970",
-          "func_01B09CC0": "0x01B0A9F8"
+          "func_01B09CC0": "0x01B0A9F8",
+          "EgoVec_init": "0x01B097E8",
+          "EgoStdMat_init": "0x01B0A970"
         }
       }
     ]

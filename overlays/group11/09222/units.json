@@ -315,7 +315,13 @@
       "func_01B0CA88": "0x01B0CA88",
       "func_01B0CAC0": "0x01B0CAC0",
       "func_01B0D330": "0x01B0D330",
-      "EgoListItm_unlink": "0x01B0E388"
+      "EgoListItm_unlink": "0x01B0E388",
+      "EgoVec_init": "0x01B06D88",
+      "EgoIVec_init": "0x01B08DF0",
+      "EgoStdMat_init": "0x01B0AAA8",
+      "EgoNdPart_init": "0x01B0D330",
+      "EgoSe_init": "0x01B0CAC0",
+      "EgoSe_start": "0x01B0CA88"
     }
   },
   {

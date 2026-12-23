@@ -1,5 +1,5 @@
 #include "common.h"
-#include "p6_overlay.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
@@ -76,7 +76,7 @@ typedef struct {
     u8 f78;
 } BlurCtrl5EC8;
 
-extern void *g_sym_0734;
+extern struct Oef2Hdr *g_sym_0734;
 extern CamObj5EC8 g_sym_0b70;
 extern EgoIVec g_sym_2170;
 extern FadeObj5EC8 g_sym_2580;
@@ -90,9 +90,6 @@ extern void ego_color_scalar_fade_start(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void fn_01b118c8(void *);
-extern void fn_01b14740(void *);
-extern void fn_01b14778(void *);
-extern void EgoListItm_unlink(void *);
 
 extern void MsCameraSetRoll(s32, float);
 extern void MsScreenOffset(float, float);
@@ -151,60 +148,9 @@ static __inline__ void call_fn_01b118c8(EgoIVec *a, EgoIVec *b) {
     fn_01b118c8(&m);
 }
 
-static __inline__ void call_EgoSe_init(
-    EgoSe *obj, EgoNode *ring, EgoStdMat *frame, EgoVec *pos, void *se, s32 idx
-) {
-    struct {
-        EgoSe *obj;
-        EgoNode *ring;
-        EgoStdMat *frame;
-        EgoVec *pos;
-        void *se;
-        s32 idx;
-    } m;
-    m.obj = obj;
-    m.ring = ring;
-    m.frame = frame;
-    m.pos = pos;
-    m.se = se;
-    m.idx = idx;
-    fn_01b14778(&m);
-}
-
-static __inline__ void call_EgoSe_play(EgoSe *obj, s32 val) {
-    struct {
-        EgoSe *obj;
-        s32 val;
-    } m;
-    m.obj = obj;
-    m.val = val;
-    fn_01b14740(&m);
-}
-
 static __inline__ void call_fn_01b08980(void *obj) {
     void *m = obj;
     fn_01b08980(&m);
-}
-
-static __inline__ void call_EgoStdMat_init(
-    EgoStdMat *obj, EgoNode *ring, EgoStdMat *parent,
-    EgoVec *pos, EgoIVec *rot, EgoVec *scl
-) {
-    struct {
-        EgoStdMat *obj;
-        EgoNode *ring;
-        EgoStdMat *parent;
-        EgoVec *pos;
-        EgoIVec *rot;
-        EgoVec *scl;
-    } m;
-    m.obj = obj;
-    m.ring = ring;
-    m.parent = parent;
-    m.pos = pos;
-    m.rot = rot;
-    m.scl = scl;
-    fn_01b12760(&m);
 }
 
 static __inline__ void call_EgoThTgt_clear_active(BlurCtrl5EC8 *obj) {
@@ -215,11 +161,6 @@ static __inline__ void call_EgoThTgt_clear_active(BlurCtrl5EC8 *obj) {
 static __inline__ void call_fn_01b09018(BlurCtrl5EC8 *obj) {
     BlurCtrl5EC8 *m = obj;
     fn_01b09018(&m);
-}
-
-static __inline__ void call_EgoListItm_unlink(EgoTask *obj) {
-    EgoTask *m = obj;
-    EgoListItm_unlink(&m);
 }
 
 void anima_summon_event_camera_task(Arg5EC8 *arg0) {
@@ -398,12 +339,12 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             break;
 
         case 60:
-            call_EgoSe_init(
+            ego_se_init(
                 &g_sym_2768, (EgoNode *)g_sym_0b20, (EgoStdMat *)g_sym_08f0,
                 (EgoVec *)g_sym_0860, g_sym_0734, 3
             );
             g_sym_2768.flags |= 6;
-            call_EgoSe_play(&g_sym_2768, 0);
+            ego_se_start(&g_sym_2768, 0);
 
             TkSetVibrateStream(7, 2, op_oef2_a_get(g_sym_0734, 5, 0));
 
@@ -412,7 +353,7 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             MsCameraSetRoll(g_sym_0b70.f174, 0.0f);
             MsCameraSetScrDpt(g_sym_0b70.f174, 1024.0f);
 
-            call_EgoStdMat_init(
+            ego_std_mat_init(
                 &s5->f30, (EgoNode *)g_sym_0b20, (EgoStdMat *)g_sym_08f0,
                 (EgoVec *)g_sym_22f0, &g_sym_2170, (EgoVec *)g_sym_0890
             );
@@ -527,7 +468,7 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             break;
 
         case 10000:
-            call_EgoListItm_unlink(arg0->f00);
+            ego_task_unlink(arg0->f00);
             break;
     }
 }

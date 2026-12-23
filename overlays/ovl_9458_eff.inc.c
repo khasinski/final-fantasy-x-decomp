@@ -1,9 +1,6 @@
-#include "p6_overlay.h"
-#include "effect_character.h"
+#include "ego_init.h"
 
-extern void fn_ovl_28c8(void);
-extern void EgoTask_init(void *msg);
-extern void EgoTaskTag_push_back(void *msg);
+extern void fn_ovl_28c8(EgoTaskCall *);
 extern void fn_ovl_84f8(void *msg);
 extern void fn_ovl_9680(void *msg);
 extern int ego_chr_is_flying(int);
@@ -13,7 +10,7 @@ extern void fn_ovl_af70(void *msg);
 extern void fn_ovl_af38(void *msg);
 extern float frnd(void);
 
-extern EgoNode g_ovl_dat_8e0;
+extern EgoTaskTag g_ovl_dat_8e0;
 extern EgoNode g_ovl_dat_8f8;
 extern EgoIVec g_ovl_dat_6a0;
 extern EgoStdMat g_ovl_dat_6d0;
@@ -36,30 +33,6 @@ typedef struct {
     EgoChr *w2E0;               /* 0x2E0 = 736 */
     EgoSe b2E4;                 /* 0x2E4 = 740 */
 } Ovl9458Eff;
-
-static __inline__ void call_EgoTask_init(EgoTask *obj, void (*fn)(void), void *work)
-{
-    struct {
-        EgoTask *obj;
-        void (*fn)(void);
-        void *work;
-    } m;
-    m.obj = obj;
-    m.fn = fn;
-    m.work = work;
-    EgoTask_init(&m);
-}
-
-static __inline__ void call_EgoTaskTag_push_back(EgoNode *tag, EgoTask *task)
-{
-    struct {
-        EgoNode *tag;
-        EgoTask *task;
-    } m;
-    m.tag = tag;
-    m.task = task;
-    EgoTaskTag_push_back(&m);
-}
 
 static __inline__ void call_EgoVec_init(EgoVec *obj, EgoNode *parent)
 {
@@ -163,8 +136,8 @@ static __inline__ void call_EgoSe_play(EgoSe *obj, int val)
 
 void OVL_9458_FUNC(Ovl9458Eff *eff, EgoChr *tgt, float scale)
 {
-    call_EgoTask_init(&eff->task, fn_ovl_28c8, eff);
-    call_EgoTaskTag_push_back(&g_ovl_dat_8e0, &eff->task);
+    ego_task_init(&eff->task, fn_ovl_28c8, eff);
+    ego_task_push_back(&g_ovl_dat_8e0, &eff->task);
 
     call_EgoVec_init(&eff->position, &g_ovl_dat_8f8);
 

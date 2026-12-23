@@ -1,5 +1,5 @@
 #include "common.h"
-#include "p6_overlay.h"
+#include "ego_init.h"
 
 typedef struct {
     EgoTask task;           /* 0x000 */
@@ -25,15 +25,10 @@ typedef struct {
     EgoStdMat f160;         /* 0x160 */
 } Obj6638;
 
-extern EgoNode g_sym_0b18;
+extern EgoTaskTag g_sym_0b18;
 extern EgoNode g_sym_0b50;
 
-extern void anima_summon_viewport_task(void);
-extern void EgoTask_init(void *);
-extern void EgoTaskTag_push_back(void *);
-extern void fn_01b11270(void *);
-extern void fn_01b13678(void *);
-extern void fn_01b14ac8(void *);
+extern void anima_summon_viewport_task(EgoTaskCall *);
 extern void fn_01b12fe0(void *);
 
 extern s32 MsCameraGet(s32, s32, s32);
@@ -41,69 +36,6 @@ extern void MsSetScreenInfo(s32, s32, s32);
 extern void MsSetScreenData(s32, s32, s32, s32, s32, s32, s32);
 extern void MsSetDrawData(s32, s32, s32, s32, s32);
 extern void Sg_AccSetAlpha(s32, s32);
-
-static __inline__ void call_EgoTask_init(EgoTask *obj, void (*fn)(void), void *work) {
-    struct {
-        EgoTask *obj;
-        void (*fn)(void);
-        void *work;
-    } m;
-    m.obj = obj;
-    m.fn = fn;
-    m.work = work;
-    EgoTask_init(&m);
-}
-
-static __inline__ void call_EgoTaskTag_push_back(EgoNode *tag, EgoTask *task) {
-    struct {
-        EgoNode *tag;
-        EgoTask *task;
-    } m;
-    m.tag = tag;
-    m.task = task;
-    EgoTaskTag_push_back(&m);
-}
-
-static __inline__ void call_EgoVec_init(EgoVec *obj, EgoNode *parent) {
-    struct {
-        EgoVec *obj;
-        EgoNode *parent;
-    } m;
-    m.obj = obj;
-    m.parent = parent;
-    fn_01b11270(&m);
-}
-
-static __inline__ void call_EgoIVec_init(EgoIVec *obj, EgoNode *parent) {
-    struct {
-        EgoIVec *obj;
-        EgoNode *parent;
-    } m;
-    m.obj = obj;
-    m.parent = parent;
-    fn_01b13678(&m);
-}
-
-static __inline__ void call_EgoStdMat_init(
-    EgoStdMat *obj, EgoNode *ring, EgoStdMat *parent,
-    EgoVec *pos, EgoIVec *rot, EgoVec *scl
-) {
-    struct {
-        EgoStdMat *obj;
-        EgoNode *ring;
-        EgoStdMat *parent;
-        EgoVec *pos;
-        EgoIVec *rot;
-        EgoVec *scl;
-    } m;
-    m.obj = obj;
-    m.ring = ring;
-    m.parent = parent;
-    m.pos = pos;
-    m.rot = rot;
-    m.scl = scl;
-    fn_01b14ac8(&m);
-}
 
 static __inline__ void call_fn_01b12fe0(void *obj, EgoNode *ring, EgoStdMat *parent) {
     struct {
@@ -118,8 +50,8 @@ static __inline__ void call_fn_01b12fe0(void *obj, EgoNode *ring, EgoStdMat *par
 }
 
 void anima_summon_viewport_start(Obj6638 *s0, EgoStdMat *a1) {
-    call_EgoTask_init(&s0->task, anima_summon_viewport_task, s0);
-    call_EgoTaskTag_push_back(&g_sym_0b18, &s0->task);
+    ego_task_init(&s0->task, anima_summon_viewport_task, s0);
+    ego_task_push_back(&g_sym_0b18, &s0->task);
 
     s0->f20 = MsCameraGet(1, 1, 7);
     MsSetScreenInfo(0, 1, 0);
@@ -130,23 +62,23 @@ void anima_summon_viewport_start(Obj6638 *s0, EgoStdMat *a1) {
     MsSetDrawData(1, 0, 0, 0x200, 0x1A0);
     Sg_AccSetAlpha(0x28, 0x14);
 
-    call_EgoVec_init(&s0->fD0, &g_sym_0b50);
+    ego_vec_init(&s0->fD0, &g_sym_0b50);
     s0->fD0.v.x = 1.0f;
     s0->fD0.v.w = 1.0f;
     s0->fD0.v.z = 0.0f;
     s0->fD0.v.y = -15.0f;
 
-    call_EgoVec_init(&s0->f100, &g_sym_0b50);
+    ego_vec_init(&s0->f100, &g_sym_0b50);
     s0->f100.v.x = 1.0f;
     s0->f100.v.y = 1.0f;
     s0->f100.v.z = 1.0f;
     s0->f100.v.w = 1000.0f;
 
-    call_EgoIVec_init(&s0->f130, &g_sym_0b50);
+    ego_ivec_init(&s0->f130, &g_sym_0b50);
     s0->f130.v.x = 0x1000;
     s0->f130.v.y = -0x1000;
     s0->f130.v.z = 0;
-    call_EgoStdMat_init(&s0->f160, &g_sym_0b50, a1, &s0->fD0, &s0->f130, &s0->f100);
+    ego_std_mat_init(&s0->f160, &g_sym_0b50, a1, &s0->fD0, &s0->f130, &s0->f100);
 
     call_fn_01b12fe0(s0->f30, &g_sym_0b50, &s0->f160);
     s0->f60 = 0.0f;

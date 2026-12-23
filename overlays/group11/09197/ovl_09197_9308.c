@@ -1,4 +1,4 @@
-#include "p6_overlay.h"
+#include "ego_init.h"
 #include "anchor_emitter.h"
 
 #include "ovl_resident.h"
@@ -12,7 +12,7 @@ typedef struct {
 } Ctx9308;
 
 typedef struct {
-    void *p00;
+    EgoTask *p00;
     Ctx9308 *ctx;
 } Arg9308;
 
@@ -88,35 +88,35 @@ typedef struct {
     void *p14;
 } Cmd6_09197_9308;
 
-extern void *D_01B006E0;
+extern struct Oef2Hdr *D_01B006E0;
 extern int D_01B006E8;
 extern u8 D_01B006F8;
-extern u8 D_01B00810[];
-extern u8 D_01B00840[];
-extern u8 D_01B00870[];
-extern u8 D_01B008A0[];
-extern u8 D_01B00AC8[];
+extern EgoVec D_01B00810;
+extern EgoVec D_01B00840;
+extern EgoIVec D_01B00870;
+extern EgoStdMat D_01B008A0;
+extern EgoNode D_01B00AC8;
 extern EgoNode D_01B00AE8;
 extern EgoIVec D_01B00B10[];
 extern EgoVec D_01B00B70[];
-extern Obj150 D_01B00C00;
-extern Obj150 D_01B00D50;
+extern EgoStdMat D_01B00C00;
+extern EgoStdMat D_01B00D50;
 extern SpriteOrigin D_01B00EA0;
 extern ObjEE0 D_01B00EE0;
 extern ObjF20 D_01B00F20;
-extern u8 D_01B00F80[];
-extern u8 D_01B01080[];
+extern EgoNdPart D_01B00F80;
+extern EgoNdPart D_01B01080;
 extern Obj1180 D_01B01180;
 extern EgoAncBldAnchor D_01B012E0;
 extern ObjFade D_01B03350;
 extern ObjFade D_01B033B0;
 extern ObjFade D_01B03470;
 extern struct Chr *D_01B08AF0;
-extern u8 D_01B08AF8[];
-extern u8 D_01B08B30[];
-extern u8 D_01B08B68[];
-extern u8 D_01B14860[];
-extern void *D_01B1488C;
+extern EgoSe D_01B08AF8;
+extern EgoSe D_01B08B30;
+extern EgoSe D_01B08B68;
+extern struct HeapMgr D_01B14860;
+extern EgoPartRes *D_01B1488C;
 
 extern void MsEffectEndMotion(int, int);
 
@@ -134,16 +134,8 @@ extern void func_01B0CAC8(void *);
 extern void func_01B0CB70(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void func_01B0D730(void *);
 extern void func_01B0DC00(void *);
 extern void EgoOptpos_init(void *);
-extern void func_01B0E838(void *);
-extern void func_01B0F4F0(void *);
-extern void func_01B10DA8(void *);
-extern void func_01B11C20(void *);
-extern void func_01B11C58(void *);
-extern void func_01B124C8(void *);
-extern void EgoListItm_unlink(void *);
 
 static __inline__ void call_dc00(void *a0, void *a1) { Cmd2_09197_9308 m; m.p00 = a0; m.p04 = a1; func_01B0DC00(&m); }
 static __inline__ void call_optpos(void *a0, void *a1, void *a2, void *a3) { struct { void *a, *b, *c, *d; } m; m.a = a0; m.b = a1; m.c = a2; m.d = a3; EgoOptpos_init(&m); }
@@ -154,25 +146,7 @@ static __inline__ void call_bgval_fade(void *a0, int w04, float f08) { struct { 
 static __inline__ void call_bgval_fade_t(void *a0, int w04, float f08, float f0C) { Cmd4F m; m.p00 = a0; m.w04 = w04; m.f08 = f08; m.f0C = f0C; EgoBgVal_start_fade_with_threshold(&m); }
 static __inline__ void call_blur_init(void *a0, void *a1, void *a2, void *a3) { struct { void *a, *b, *c, *d; } m; m.a = a0; m.b = a1; m.c = a2; m.d = a3; EgdBlur_init(&m); }
 static __inline__ void call_scalar_fade(void *a0, int w04, float f08, float f0C) { Cmd4F m; m.p00 = a0; m.w04 = w04; m.f08 = f08; m.f0C = f0C; ego_color_scalar_fade_start(&m); }
-static __inline__ void call_e838(EgoIVec *a0, void *a1) { struct { EgoIVec *p00; void *p04; } m; m.p00 = a0; m.p04 = a1; func_01B0E838(&m); }
 static __inline__ void call_lookang(void *a0, void *a1, void *a2, void *a3) { struct { void *a, *b, *c, *d; } m; m.a = a0; m.b = a1; m.c = a2; m.d = a3; EgoLookAng_init(&m); }
-static __inline__ void call_d730(EgoVec *a0, void *a1) { struct { EgoVec *p00; void *p04; } m; m.p00 = a0; m.p04 = a1; func_01B0D730(&m); }
-static __inline__ void init_mat(Obj150 *obj, EgoNode *ringParent, Obj150 *parent, SpriteOrigin *pos, EgoIVec *rot, EgoVec *scl)
-{
-    struct { Obj150 *obj; EgoNode *ringParent; Obj150 *parent; SpriteOrigin *pos; EgoIVec *rot; EgoVec *scl; } m;
-    m.obj = obj; m.ringParent = ringParent; m.parent = parent; m.pos = pos; m.rot = rot; m.scl = scl;
-    func_01B0F4F0(&m);
-}
-static __inline__ void init_mat_v(Obj150 *obj, EgoNode *ringParent, Obj150 *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scl)
-{
-    struct { Obj150 *obj; EgoNode *ringParent; Obj150 *parent; EgoVec *pos; EgoIVec *rot; EgoVec *scl; } m;
-    m.obj = obj; m.ringParent = ringParent; m.parent = parent; m.pos = pos; m.rot = rot; m.scl = scl;
-    func_01B0F4F0(&m);
-}
-static __inline__ void call_11c58(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) { Cmd6_09197_9308 m; m.p00 = a0; m.p04 = a1; m.p08 = a2; m.p0C = a3; m.p10 = a4; m.p14 = a5; func_01B11C58(&m); }
-static __inline__ void call_11c20(void *a0, void *a1) { Cmd2_09197_9308 m; m.p00 = a0; m.p04 = a1; func_01B11C20(&m); }
-static __inline__ void call_124c8(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) { Cmd6_09197_9308 m; m.p00 = a0; m.p04 = a1; m.p08 = a2; m.p0C = a3; m.p10 = a4; m.p14 = a5; func_01B124C8(&m); }
-static __inline__ void call_10da8(void *a0, void *a1, void *a2, void *a3, void *a4) { struct { void *a, *b, *c, *d, *e; } m; m.a = a0; m.b = a1; m.c = a2; m.d = a3; m.e = a4; func_01B10DA8(&m); }
 
 static __inline__ void init_anchor(EgoAncBldAnchor *obj, EgoNode *parent, void *storage, int cap, int stride, SpriteOrigin *origin, SpriteAnchor *xf)
 {
@@ -206,14 +180,14 @@ void pain_scene_task(Arg9308 *arg)
     case 0:
         TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B006E0, 5, 0));
 
-        call_dc00(&D_01B00EE0, D_01B00AC8);
+        call_dc00(&D_01B00EE0, &D_01B00AC8);
 
         D_01B00EE0.b30 = D_01B006F8;
         D_01B00EE0.b31 |= 1;
         D_01B08AF0 = MsGetChrHandle(D_01B006E8);
 
-        call_optpos(&D_01B00EA0, D_01B00AC8, D_01B08AF0, (void *)2);
-        call_bgamb_init(&D_01B03350, D_01B00AC8);
+        call_optpos(&D_01B00EA0, &D_01B00AC8, D_01B08AF0, (void *)2);
+        call_bgamb_init(&D_01B03350, &D_01B00AC8);
 
         D_01B03350.f20 = 128.0f;
         D_01B03350.f24 = 128.0f;
@@ -225,7 +199,7 @@ void pain_scene_task(Arg9308 *arg)
         D_01B03350.f3C = 128.0f;
         call_bgamb_fade(&D_01B03350, 1, 0.01f);
 
-        call_ca78(&D_01B033B0, D_01B00AC8);
+        call_ca78(&D_01B033B0, &D_01B00AC8);
 
         D_01B033B0.f20 = 1.0f;
         D_01B033B0.f24 = 1.0f;
@@ -237,7 +211,7 @@ void pain_scene_task(Arg9308 *arg)
         D_01B033B0.f3C = 1.0f;
         call_bgval_fade(&D_01B033B0, 1, 0.01f);
 
-        call_blur_init(&D_01B03470, &D_01B00AE8, &D_01B00EA0, D_01B008A0);
+        call_blur_init(&D_01B03470, &D_01B00AE8, &D_01B00EA0, &D_01B008A0);
 
         D_01B03470.b78 = 0;
         D_01B03470.f20 = 128.0f;
@@ -257,24 +231,24 @@ void pain_scene_task(Arg9308 *arg)
     case 10:
         MsEffectSetMotion(D_01B006E8, 0xB8);
 
-        call_e838(&D_01B00B10[0], D_01B00AC8);
+        ego_ivec_init(&D_01B00B10[0], &D_01B00AC8);
         call_lookang(&D_01B00F20, &D_01B00B10[0], &D_01B00EE0, &D_01B00EA0);
 
         D_01B00F20.f44 = 1.0f;
         D_01B00F20.f48 = 1.0f;
         D_01B00F20.f4C = 1.0f;
 
-        call_d730(&D_01B00B70[0], D_01B00AC8);
+        ego_vec_init(&D_01B00B70[0], &D_01B00AC8);
 
         D_01B00B70[0].v.x = 1.0f;
         D_01B00B70[0].v.y = 1.0f;
         D_01B00B70[0].v.z = 1.0f;
         D_01B00B70[0].v.w = 0.14f;
-        init_mat(&D_01B00C00, (EgoNode *)D_01B00AC8, (Obj150 *)D_01B008A0, &D_01B00EA0, &D_01B00B10[0], &D_01B00B70[0]);
+        ego_std_mat_init(&D_01B00C00, &D_01B00AC8, &D_01B008A0, (EgoVec *)&D_01B00EA0, &D_01B00B10[0], &D_01B00B70[0]);
 
-        D_01B00C00.b14C = 1;
-        call_11c58(D_01B08AF8, D_01B00AC8, &D_01B00C00, D_01B00810, D_01B006E0, 0);
-        call_11c20(D_01B08AF8, 0);
+        D_01B00C00.order = 1;
+        ego_se_init(&D_01B08AF8, &D_01B00AC8, &D_01B00C00, &D_01B00810, D_01B006E0, 0);
+        ego_se_start(&D_01B08AF8, 0);
 
         ctx->f20 = 0.0f;
         ctx->state = 20;
@@ -283,7 +257,7 @@ void pain_scene_task(Arg9308 *arg)
         if (ctx->f20 < 2.2f) {
             break;
         }
-        call_124c8(D_01B00F80, &D_01B00AE8, &D_01B00C00, D_01B1488C, D_01B14860, 0);
+        ego_part_init(&D_01B00F80, &D_01B00AE8, &D_01B00C00, D_01B1488C, &D_01B14860, 0);
 
         ctx->state = 30;
         /* fallthrough */
@@ -291,7 +265,7 @@ void pain_scene_task(Arg9308 *arg)
         if (ctx->f20 < 5.0f) {
             break;
         }
-        call_10da8(&D_01B01180, D_01B00AC8, D_01B00810, D_01B00870, D_01B00840);
+        ego_bone_mat_init((EgoBoneMat *)&D_01B01180, &D_01B00AC8, &D_01B00810, &D_01B00870, &D_01B00840);
 
         D_01B01180.w150 = D_01B08AF0;
         D_01B01180.w154 = 14;
@@ -315,8 +289,8 @@ void pain_scene_task(Arg9308 *arg)
         D_01B03470.f64 = 1.0f;
         call_scalar_fade(&D_01B03470, 1, 0.7f, 0.7f);
 
-        call_11c58(D_01B08B68, D_01B00AC8, &D_01B00C00, D_01B00810, D_01B006E0, (void *)2);
-        call_11c20(D_01B08B68, 0);
+        ego_se_init(&D_01B08B68, &D_01B00AC8, &D_01B00C00, &D_01B00810, D_01B006E0, 2);
+        ego_se_start(&D_01B08B68, 0);
 
         ctx->state = 40;
         /* fallthrough */
@@ -324,34 +298,34 @@ void pain_scene_task(Arg9308 *arg)
         if (ctx->f20 < 5.2f) {
             break;
         }
-        call_e838(&D_01B00B10[1], D_01B00AC8);
+        ego_ivec_init(&D_01B00B10[1], &D_01B00AC8);
 
         D_01B00B10[1].v.x = D_01B00B10[0].v.x + 0x8000;
         D_01B00B10[1].v.y = D_01B00B10[0].v.y;
         D_01B00B10[1].v.z = D_01B00B10[0].v.z;
 
-        call_d730(&D_01B00B70[1], D_01B00AC8);
+        ego_vec_init(&D_01B00B70[1], &D_01B00AC8);
 
         D_01B00B70[1].v.x = 1.0f;
         D_01B00B70[1].v.y = 1.0f;
         D_01B00B70[1].v.z = 1.0f;
         D_01B00B70[1].v.w = 0.23f;
 
-        call_d730(&D_01B00B70[2], D_01B00AC8);
+        ego_vec_init(&D_01B00B70[2], &D_01B00AC8);
 
         Ch_OptposGet(MsGetChrHandle(D_01B006F8), 0x11, &D_01B00B70[2].v);
         D_01B00B70[2].v.w = 1.0f;
 
-        init_mat_v(&D_01B00D50, (EgoNode *)D_01B00AC8, (Obj150 *)D_01B008A0, &D_01B00B70[2], &D_01B00B10[1], &D_01B00B70[1]);
+        ego_std_mat_init(&D_01B00D50, &D_01B00AC8, &D_01B008A0, &D_01B00B70[2], &D_01B00B10[1], &D_01B00B70[1]);
 
-        D_01B00D50.b14C = 1;
+        D_01B00D50.order = 1;
 
-        call_124c8(D_01B01080, &D_01B00AE8, &D_01B00D50, D_01B1488C, D_01B14860, (void *)1);
+        ego_part_init(&D_01B01080, &D_01B00AE8, &D_01B00D50, D_01B1488C, &D_01B14860, 1);
 
         TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B006E0, 5, 0));
 
-        call_11c58(D_01B08B30, D_01B00AC8, &D_01B00D50, D_01B00810, D_01B006E0, (void *)1);
-        call_11c20(D_01B08B30, 0);
+        ego_se_init(&D_01B08B30, &D_01B00AC8, &D_01B00D50, &D_01B00810, D_01B006E0, 1);
+        ego_se_start(&D_01B08B30, 0);
 
         MsSetDamage(D_01B006E8, -5, 0);
 
