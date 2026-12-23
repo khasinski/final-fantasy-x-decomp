@@ -4954,3 +4954,18 @@ overlays/group11/09418/ovl_09418_4120.c	func_01B04120	geosgano_collapse_scene_ta
 overlays/group11/09418/ovl_09418_01b045a0.c	func_01B04538	geosgano_collapse_scene_start	Initializes and links geosgano_collapse_scene_task.
 overlays/group11/09418/ovl_09418_01b045a0.c	func_01B045A0	geosgano_collapse_init	Event Geosgano Platform Collapse overlay init.
 overlays/group11/09418/ovl_09418_4790.c	func_01B04790	geosgano_collapse_update	Main Geosgano Platform Collapse frame tick running Ego tasks/controllers and terminating when done.
+overlays/group11/09711/ovl_09711_more500_2180.c	func_01B02180	scene_pad_get_held	Returns held pad button bitmask for port i (used as pad0_h/pad1_h in camera debug editor).
+overlays/group11/09712/ovl_09712_more500_2180.c	func_01B02180	scene_pad_get_held	Returns held pad button bitmask for port i.
+overlays/group11/09711/ovl_09711_more500_2198.c	func_01B02198	scene_pad_get_released	Returns released pad button bitmask for port i.
+overlays/group11/09712/ovl_09712_more500_2198.c	func_01B02198	scene_pad_get_released	Returns released pad button bitmask for port i.
+overlays/group11/09711/ovl_09711_more500_21b0.c	func_01B021B0	scene_pad_get_trigger	Returns newly triggered pad button bitmask for port i (used as pad0_t/pad1_t).
+overlays/group11/09712/ovl_09712_more500_21b0.c	func_01B021B0	scene_pad_get_trigger	Returns newly triggered pad button bitmask for port i.
+overlays/group11/09711/ovl_09711_2b28.c	func_01B02B28	scene_camera_debug_print_edit	Interactive debug camera editor printing camera index and waypoint vectors via op_num.
+overlays/group11/09711/ovl_09711_5260.c	func_01B05260	scene_formation_place_circle	Wrapper forwarding to scene_actors_place_in_circle for formation scenes.
+overlays/group11/09711/ovl_09711_more500_6550.c	func_01B06550	scene_camera_start_script	Selects camera script index, resets camera frame/counters, and applies initial keyframe.
+overlays/group11/09712/ovl_09712_more500_6550.c	func_01B06550	scene_camera_start_script	Selects camera script index, resets camera frame/counters, and applies initial keyframe.
+overlays/group11/09711/ovl_09711_more500_6608.c	func_01B06608	scene_after_ot3d_draw_pools	After-OT3D callback stepping PPP part and drawing scene curve and line-trail pools.
+overlays/group11/09712/ovl_09712_more500_6608.c	func_01B06608	scene_after_ot3d_draw_pools	After-OT3D callback stepping PPP part and drawing scene curve and line-trail pools.
+overlays/group11/09711/ovl_09711_6640.c	func_01B06640	delta_attack_formation_init	Initializes 3-actor Delta Attack formation slots, pools, camera, and after-OT3D callback.
+overlays/group11/09711/ovl_09711_a6c0.c	func_01B0A6C0	delta_attack_formation_draw	Renders Delta Attack formation ground model, PPP parts, screen fades (cases 1/3/16/21/23), and sprites.
+overlays/group11/09712/ovl_09712_a548.c	func_01B0A548	delta_attack_formation_alt_draw	Renders Delta Attack formation variant with additional fade case 0.

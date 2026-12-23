@@ -97,9 +97,9 @@ void effect_camera_set_active(int);
 void scene_slot80_pool_clear(void);
 void scene_curve_pool_init(void);
 void scene_slot64_pool_clear(void);
-void func_01B06608(void *arg0, void *arg1);
+void scene_after_ot3d_draw_pools(void *arg0, void *arg1);
 
-int func_01B06640(int eff_id)
+int delta_attack_formation_init(int eff_id)
 {
     int cnt;
     int i;
@@ -202,6 +202,6 @@ int func_01B06640(int eff_id)
     scene_slot80_pool_clear();
     scene_curve_pool_init();
     scene_slot64_pool_clear();
-    D_01B0CB8C = op_func_after_ot3d_set(func_01B06608, 0, 0, 0);
+    D_01B0CB8C = op_func_after_ot3d_set(scene_after_ot3d_draw_pools, 0, 0, 0);
     return 0;
 }

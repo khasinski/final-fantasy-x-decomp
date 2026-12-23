@@ -36,7 +36,7 @@ void scene_screen_fade_in_draw(int, int, int, u8, u8, u8);
 void func_01B04650(int, int, int, int, u8, u8, u8, int);
 void scene_sprite_pool_draw(void);
 
-int func_01B0A548(void)
+int delta_attack_formation_alt_draw(void)
 {
     /* DEBT(REG): reserve s0 to reproduce the saved register set. */
     register u_long128 _s0 __asm__("$16");
