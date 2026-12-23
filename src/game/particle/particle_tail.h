@@ -90,13 +90,11 @@ typedef struct TailBuf {
 
 extern float eff_sin_t[];
 
-/* DEBT(CAST): integer row addresses keep the original reload of the
- * captured buffer pointer after each quadword store. */
 #define TAIL_COPY_MATRIX(rows, source) { \
-    *(u_long128 *)(uptr)&(rows)[0] = ((u_long128 *)(source))[0]; \
-    *(u_long128 *)(uptr)&(rows)[1] = ((u_long128 *)(source))[1]; \
-    *(u_long128 *)(uptr)&(rows)[2] = ((u_long128 *)(source))[2]; \
-    *(u_long128 *)(uptr)&(rows)[3] = ((u_long128 *)(source))[3]; \
+    *(u_long128 *)&(rows)[0] = ((u_long128 *)(source))[0]; \
+    *(u_long128 *)&(rows)[1] = ((u_long128 *)(source))[1]; \
+    *(u_long128 *)&(rows)[2] = ((u_long128 *)(source))[2]; \
+    *(u_long128 *)&(rows)[3] = ((u_long128 *)(source))[3]; \
 }
 
 static inline void tailClearColors(TailStorage *w)
