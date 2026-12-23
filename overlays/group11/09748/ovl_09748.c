@@ -53,7 +53,7 @@ void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
 void Ch_ModelSetHide(void *h, int a, int b);
 
-void func_01B00738(float *out, float len, int angle)
+void vec3_from_yaw_len(float *out, float len, int angle)
 {
     float m[16];
     float z;
@@ -69,11 +69,11 @@ void func_01B00738(float *out, float len, int angle)
     sceVu0ApplyMatrix(out, m, out);
 }
 
-#define SHARED_FN func_01B007A0
+#define SHARED_FN scene_screen_flash_draw
 #include "shared/func_01B048A8_09559.inc.c"
 #undef SHARED_FN
 
-void func_01B008B0(void *res)
+void immolation_cue_resources(void *res)
 {
     void **p0 = &D_01B01284;
     void **p1 = &D_01B01288;
@@ -87,7 +87,7 @@ void func_01B008B0(void *res)
     *p2 = op_oef2_a_get(res, 6, 2);
 }
 
-void func_01B00960(P48Ent *e, int chr)
+void penance_actor_init(P48Ent *e, int chr)
 {
     int v;
     int pad[4];
@@ -101,7 +101,7 @@ void func_01B00960(P48Ent *e, int chr)
     }
 }
 
-void func_01B009D8(P48Ent *e, int state)
+void penance_actor_set_motion(P48Ent *e, int state)
 {
     if (e->chr != 255) {
         e->cnt = 0;
@@ -110,7 +110,7 @@ void func_01B009D8(P48Ent *e, int state)
     }
 }
 
-void func_01B00A18(OefParticleSlot *o, int id,
+void particle_slot_start_transform(OefParticleSlot *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -131,13 +131,13 @@ void func_01B00A18(OefParticleSlot *o, int id,
     o->effect.scale[3] = 1.0f;
 }
 
-#define SHARED_FN func_01B00B28
+#define SHARED_FN particle_slot_update_active
 #define SHARED_S1 D_01B01390
 #include "shared/func_01B00B28_09748.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-int func_01B00BC0(int eff_id)
+int immolation_init(int eff_id)
 {
     int targetCount;
 
@@ -146,11 +146,11 @@ int func_01B00BC0(int eff_id)
     D_01D013C8 = *MsGetTargetList(D_01B01280, &targetCount);
     D_01D013CC = MsGetChrHandle(D_01D013C4);
     D_01D013D0 = MsGetChrHandle(D_01D013C8);
-    func_01B00960(&D_01D013F0[0], D_01D013C4);
-    func_01B00960(&D_01D013F0[1], D_01D013C4 + 1);
-    func_01B00960(&D_01D013F0[2], D_01D013C4 + 2);
+    penance_actor_init(&D_01D013F0[0], D_01D013C4);
+    penance_actor_init(&D_01D013F0[1], D_01D013C4 + 1);
+    penance_actor_init(&D_01D013F0[2], D_01D013C4 + 2);
     D_01D013C0 = 0;
-    func_01B008B0(D_01D158F0);
+    immolation_cue_resources(D_01D158F0);
     _pppInitData(&D_01D01450, D_01B00040);
     pppInitEnv(&D_01B01390, &D_01D01450, D_01B013C0, 0x100000);
     Ch_ModelSetHide(D_01D013F0[0].hnd, 0, 1);
@@ -167,7 +167,7 @@ int func_01B00CD8(void)
     return 0;
 }
 
-int func_01B00CE0(void)
+int immolation_update(void)
 {
     int i;
     int j;
@@ -203,26 +203,26 @@ int func_01B00CE0(void)
     }
     if (D_01D013C0 == 0) {
         op_oef2_se_on(D_01B01284, 64, 256);
-        func_01B009D8(&D_01D013F0[0], 176);
-        func_01B009D8(&D_01D013F0[1], 176);
-        func_01B009D8(&D_01D013F0[2], 176);
+        penance_actor_set_motion(&D_01D013F0[0], 176);
+        penance_actor_set_motion(&D_01D013F0[1], 176);
+        penance_actor_set_motion(&D_01D013F0[2], 176);
     }
     e = D_01D013F0;
     for (i = 0; i < 3; i++, e++) {
         switch (e->state) {
         case 176:
             if (e->cnt == e->dur) {
-                func_01B009D8(e, 177);
+                penance_actor_set_motion(e, 177);
             }
             break;
         case 177:
             if (i == 0 && e->cnt == 34) {
-                func_01B00A18(&D_01B01290, 0, 0.0f, 0.0f, 0.0f, 0.0f,
+                particle_slot_start_transform(&D_01B01290, 0, 0.0f, 0.0f, 0.0f, 0.0f,
                     (float)(-e->a16 - 0x4000), 0.0f, 0.15f, 0.15f, 0.15f);
                 Ch_ElemGetPos(D_01D013F0[0].hnd, 38, 0, &D_01B01290.runtime.pose.position);
                 /* DEBT(REG): stage the angle in a1 for the vector helper. */
                 { register int ang __asm__("$5") = D_01D013F0[0].a16;
-                func_01B00738(v, 10.0f, ang); }
+                vec3_from_yaw_len(v, 10.0f, ang); }
                 D_01B01290.effect.position[0] += v[0];
                 D_01B01290.effect.position[1] -= 20.0f;
                 D_01B01290.effect.position[2] += v[2];
@@ -230,7 +230,7 @@ int func_01B00CE0(void)
                 op_oef2_se_on(D_01B01288, 64, 256);
             }
             if (e->cnt == 90) {
-                func_01B009D8(e, 178);
+                penance_actor_set_motion(e, 178);
             }
             break;
         case 178:
@@ -240,7 +240,7 @@ int func_01B00CE0(void)
     if (D_01B01290.effect.enabled != 0) {
         if (D_01B01290.runtime.currentTime == 0x50000) {
             op_oef2_se_on(D_01B0128C, 64, 256);
-            func_01B00A18(&D_01B01310, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.3f, 0.3f, 0.3f);
+            particle_slot_start_transform(&D_01B01310, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.3f, 0.3f, 0.3f);
         }
     }
     if (D_01B01310.effect.enabled != 0) {
@@ -261,7 +261,7 @@ int func_01B00CE0(void)
     return 0;
 }
 
-int func_01B010B0(void)
+int immolation_draw(void)
 {
     u32 n;
     int i;
@@ -281,11 +281,11 @@ int func_01B010B0(void)
         } else if (n < 80) {
             op_flash_path3(0x40000000, 0x44, 0);
         } else {
-            func_01B007A0(n, 80, 1, 8, 255, 255, 255, 0x44);
+            scene_screen_flash_draw(n, 80, 1, 8, 255, 255, 255, 0x44);
         }
     }
-    func_01B00B28(&D_01B01290);
-    func_01B00B28(&D_01B01310);
+    particle_slot_update_active(&D_01B01290);
+    particle_slot_update_active(&D_01B01310);
     if (D_01D013F0[0].state == 178 && D_01D013F0[0].cnt == D_01D013F0[0].dur) {
         e = D_01D013F0;
         for (i = 2; i >= 0; i--, e++) {

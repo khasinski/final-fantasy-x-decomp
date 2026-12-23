@@ -4535,3 +4535,29 @@ overlays/group11/09747/ovl_09747.c	func_01B00720	extract_ability_init	Initialize
 overlays/group11/09747/ovl_09747.c	func_01B008A0	chr_hsv_fade_step	Interpolates character HSV saturation/value shift over a frame window via op_chara_hsv.
 overlays/group11/09747/ovl_09747.c	func_01B008F0	extract_effect_update	Waits for cue/ready/motion/signal, applies damage and SE, and runs target HSV flash fade-in/out.
 overlays/group11/09747/ovl_09747.c	func_01B00A40	extract_effect_draw	Updates the Extract particle slot and disposes CLUT and terminates effect once finished.
+overlays/group11/09748/ovl_09748.c	func_01B00738	vec3_from_yaw_len	Rotates (len, 0, 0) around Y by -angle via pppGetRotMatrixY (canonical vec3_from_yaw_len).
+overlays/group11/09748/ovl_09748.c	func_01B007A0	scene_screen_flash_draw	Draws a timed fade-in/fade-out fullscreen colored flash quad (canonical scene_screen_flash_draw).
+overlays/group11/09748/ovl_09748.c	func_01B008B0	immolation_cue_resources	Binds OEF2 resource, cues textures/sounds, and caches 3 SE handles for Penance Immolation.
+overlays/group11/09748/ovl_09748.c	func_01B00960	penance_actor_init	Stores actor character ID, handle, and battle yaw in a Penance actor entry.
+overlays/group11/09748/ovl_09748.c	func_01B009D8	penance_actor_set_motion	Starts a battle motion on a Penance actor entry and resets its frame counter and duration.
+overlays/group11/09748/ovl_09748.c	func_01B00A18	particle_slot_start_transform	Starts a PPP particle part in a slot with position, rotation, and scale (canonical particle_slot_start_transform).
+overlays/group11/09748/ovl_09748.c	func_01B00B28	particle_slot_update_active	Builds world/view/screen matrices and advances an active PPP particle slot (canonical particle_slot_update_active).
+overlays/group11/09748/ovl_09748.c	func_01B00BC0	immolation_init	Initializes Penance + arms actor entries, OEF2 resources, PPP heap, and hides model part 0 for Immolation.
+overlays/group11/09748/ovl_09748.c	func_01B00CE0	immolation_update	Drives Penance Immolation motions 176-178, spawns beam and ground explosion particles, and applies damage.
+overlays/group11/09748/ovl_09748.c	func_01B010B0	immolation_draw	Renders Immolation screen darkening/white flash, updates both particle slots, and terminates on motion end.
+overlays/group11/09749/ovl_09749.c	func_01B00618	vec3_from_yaw_len	Rotates (len, 0, 0) around Y by -angle via pppGetRotMatrixY (canonical vec3_from_yaw_len).
+overlays/group11/09749/ovl_09749.c	func_01B00680	vec3_rotate_neg_yaw	Rotates an input vector around Y by -angle via pppGetRotMatrixY.
+overlays/group11/09749/ovl_09749.c	func_01B006C8	obliteration_cue_resources	Binds OEF2 resource, cues textures/sounds, and caches 2 SE handles for Penance Obliteration.
+overlays/group11/09749/ovl_09749.c	func_01B00758	obliteration_actor_init	Stores actor character ID, handle, yaw, and battle position in an Obliteration actor entry.
+overlays/group11/09749/ovl_09749.c	func_01B007D8	penance_actor_set_motion	Starts a battle motion on a Penance actor entry and resets its frame counter and duration.
+overlays/group11/09749/ovl_09749.c	func_01B00818	effect_trapezoid_envelope	Evaluates a 0..1 linear fade-in / hold / fade-out trapezoid envelope over [start, hold+fout).
+overlays/group11/09749/ovl_09749.c	func_01B008B0	obliteration_color_scale_step	Evaluates trapezoid envelope and darkens scene RGB color scale via yiSetColorScale.
+overlays/group11/09749/ovl_09749.c	func_01B00938	scene_screen_flash_draw	Draws a timed fade-in/fade-out fullscreen colored flash quad (canonical scene_screen_flash_draw).
+overlays/group11/09749/ovl_09749.c	func_01B00A48	effect_ot_restore_gs_env	Queues g_GsEnvInitPacket into the OT after PPP rendering.
+overlays/group11/09749/ovl_09749.c	func_01B00AB8	obliteration_fb_fade_quad_step	Evaluates trapezoid envelope and queues an alpha-blended fullscreen framebuffer quad.
+overlays/group11/09749/ovl_09749.c	func_01B00CC8	particle_slot_start_transform	Starts a PPP particle part in a slot with position, rotation, and scale (canonical particle_slot_start_transform).
+overlays/group11/09749/ovl_09749.c	func_01B00DD8	particle_slot_update_active	Builds world/view/screen matrices and advances an active PPP particle slot (canonical particle_slot_update_active).
+overlays/group11/09749/ovl_09749.c	func_01B00E70	obliteration_init	Initializes caster/target entries, averages target ground center, loads resources, and enables render layer 4.
+overlays/group11/09749/ovl_09749.c	func_01B010B8	obliteration_get_muzzle_pos	Computes midpoint between bones 0x11 and 0x14 offset forward along yaw by len for Obliteration beam origin.
+overlays/group11/09749/ovl_09749.c	func_01B01198	obliteration_update	Drives Obliteration motions 0xC0-0xC4, spawns 12 bone-attached orbs, beam, 16 ground impacts, and applies damage.
+overlays/group11/09749/ovl_09749.c	func_01B01770	obliteration_draw	Updates color scale, flashes, beam, 16 impacts, 12 bone-6 orbs, framebuffer fade, and terminates when all finish.
