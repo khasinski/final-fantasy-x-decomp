@@ -1,6 +1,5 @@
-#include "common.h"
+#include "p6_overlay.h"
 
-#include "ovl_vec.h"
 #include "ovl_resident.h"
 typedef struct {
     u8 pad00[0x30];
@@ -14,57 +13,46 @@ typedef struct {
     float f6C;
 } ObjF30;
 
+typedef struct Ovl9139Chr Ovl9139Chr;
+
 typedef struct {
-    u8 pad00[0x20];
-    u8 sub20[0x100];
-    u8 sub120[0x100];
-    u8 sub220[0x100];
-    u8 sub320[0x20];
-    Vec4 pos340;
-    u8 sub350[0x20];
-    Vec4 pos370;
-    u8 sub380[0x20];
-    Vec4 pos3A0;
-    u8 sub3B0[0x20];
-    Vec4 scale3D0;
-    u8 sub3E0[0x20];
-    Vec4 scale400;
-    u8 sub410[0x20];
-    Vec4 scale430;
-    u8 sub440[0x150];
-    u8 sub590[0x150];
-    u8 sub6E0[0x150];
-    float f830;
-    u16 state;
+    EgoTask task;       /* 0x000 */
+    u8 pad18[8];
+    EgoNdPart part20;   /* 0x020 */
+    EgoNdPart part120;  /* 0x120 */
+    EgoNdPart part220;  /* 0x220 */
+    EgoVec pos320;      /* 0x320 */
+    EgoVec pos350;      /* 0x350 */
+    EgoVec pos380;      /* 0x380 */
+    EgoVec scl3B0;      /* 0x3B0 */
+    EgoVec scl3E0;      /* 0x3E0 */
+    EgoVec scl410;      /* 0x410 */
+    EgoStdMat mat440;   /* 0x440 */
+    EgoStdMat mat590;   /* 0x590 */
+    EgoStdMat mat6E0;   /* 0x6E0 */
+    float f830;         /* 0x830 */
+    u16 state;          /* 0x834 */
 } Work9139;
 
 typedef struct {
-    void *w00;
+    EgoListItm *w00;
     Work9139 *work;
 } Task9139;
 
 extern void *D_01B007D0;
 extern s32 D_01B007D8;
 extern u8 D_01B007E8;
-extern u8 D_01B00900[];
-extern u8 D_01B00990[];
-extern u8 D_01B00BA0[];
-extern u8 D_01B00BB8[];
-extern u8 D_01B00BD8[];
-extern u8 D_01B00C40[];
-extern u8 D_01B00E20[];
-extern u8 D_01B00E90[];
+extern EgoVec D_01B00900;
+extern EgoStdMat D_01B00990;
+extern EgoTaskTag D_01B00BA0;
+extern EgoNode D_01B00BB8;
+extern EgoNode D_01B00BD8;
+extern EgoIVec D_01B00C40;
+extern EgoSe D_01B00E20[2];
+extern Ovl9139Chr D_01B00E90;
 extern ObjF30 D_01B00F30;
-extern u8 D_01B0E2C0[];
-extern void *D_01B0E2EC;
-
-typedef struct {
-    void *p0;
-    void *p1;
-    u32 w2;
-    u8 b3;
-} Msg3C00;
-
+extern struct HeapMgr D_01B0E2C0;
+extern EgoPartRes *D_01B0E2EC;
 
 extern void func_01B03960(void *);
 extern void func_01B03C00(void *);
@@ -80,66 +68,93 @@ extern void EgoTask_init(void *);
 extern void EgoListItm_unlink(void *);
 extern void EgoTaskTag_push_back(void *);
 
+static __inline__ void init_task(EgoTask *obj, void (*cb)(Task9139 *), Work9139 *ctx) {
+    struct { EgoTask *obj; void (*cb)(Task9139 *); Work9139 *ctx; } m;
+    m.obj = obj; m.cb = cb; m.ctx = ctx;
+    EgoTask_init(&m);
+}
+static __inline__ void push_task(EgoTaskTag *tag, EgoListItm *link) {
+    EgoTaskArg m;
+    m.task = tag; m.link = link;
+    EgoTaskTag_push_back(&m);
+}
+static __inline__ void init_chr(Ovl9139Chr *obj, EgoNode *parent, u32 id, u8 flags) {
+    struct { Ovl9139Chr *obj; EgoNode *parent; u32 id; u8 flags; } m;
+    m.obj = obj; m.parent = parent; m.id = id; m.flags = flags;
+    func_01B03C00(&m);
+}
+static __inline__ void get_chr_pos(Ovl9139Chr *obj, EgoFloat4 *out, int mode) {
+    struct { Ovl9139Chr *obj; EgoFloat4 *out; int mode; } m;
+    m.obj = obj; m.out = out; m.mode = mode;
+    func_01B03960(&m);
+}
+static __inline__ void init_vec(EgoVec *obj, EgoNode *parent) {
+    struct { EgoVec *obj; EgoNode *parent; } m;
+    m.obj = obj; m.parent = parent;
+    func_01B07658(&m);
+}
+static __inline__ void init_mat(EgoStdMat *obj, EgoNode *ringParent, EgoStdMat *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scl) {
+    struct { EgoStdMat *obj; EgoNode *ringParent; EgoStdMat *parent; EgoVec *pos; EgoIVec *rot; EgoVec *scl; } m;
+    m.obj = obj; m.ringParent = ringParent; m.parent = parent; m.pos = pos; m.rot = rot; m.scl = scl;
+    func_01B09DC8(&m);
+}
+static __inline__ void init_part(EgoNdPart *obj, EgoNode *parent, EgoStdMat *transform, EgoPartRes *res, struct HeapMgr *heap, int idx) {
+    EgoPartArg m;
+    m.obj = obj; m.parent = parent; m.transform = transform; m.res = res; m.heap = heap; m.idx = idx;
+    func_01B0BF28(&m);
+}
+static __inline__ void init_se(EgoSe *obj, EgoNode *parent, EgoStdMat *frame, EgoVec *pos, void *res, int idx) {
+    struct { EgoSe *obj; EgoNode *parent; EgoStdMat *frame; EgoVec *pos; void *res; int idx; } m;
+    m.obj = obj; m.parent = parent; m.frame = frame; m.pos = pos; m.res = res; m.idx = idx;
+    func_01B0B6B8(&m);
+}
+static __inline__ void play_se(EgoSe *obj, int delay) {
+    struct { EgoSe *obj; int delay; } m;
+    m.obj = obj; m.delay = delay;
+    func_01B0B680(&m);
+}
+static __inline__ void init_bg(ObjF30 *obj, EgoNode *parent) {
+    struct { ObjF30 *obj; EgoNode *parent; } m;
+    m.obj = obj; m.parent = parent;
+    func_01B069A0(&m);
+}
+static __inline__ void fade_bg(ObjF30 *obj, int mode, float rate) {
+    struct { ObjF30 *obj; int mode; float rate; } m;
+    m.obj = obj; m.mode = mode; m.rate = rate;
+    EgoBgVal_start_fade(&m);
+}
+static __inline__ void fade_bg_thresh(ObjF30 *obj, int mode, float rate, float thresh) {
+    struct { ObjF30 *obj; int mode; float rate; float thresh; } m;
+    m.obj = obj; m.mode = mode; m.rate = rate; m.thresh = thresh;
+    EgoBgVal_start_fade_with_threshold(&m);
+}
+static __inline__ void unlink_item(EgoListItm *item) {
+    EgoListItm *m = item;
+    EgoListItm_unlink(&m);
+}
+
 void thundaga_uw_task(Task9139 *a0)
 {
     Work9139 *w = a0->work;
     float t;
-    void *p[13];
 
     t = w->f830 + (1.0f / 30.0f);
     w->f830 = t;
     switch (w->state) {
     case 0:
         if (t >= 1.35f) {
-            u8 *sub350 = w->sub350;
-            u8 *sub3E0;
+            init_vec(&w->pos350, &D_01B00BB8);
+            get_chr_pos(&D_01B00E90, &w->pos350.v, 0);
+            w->pos350.v.y += 10.0f;
 
-            p[0] = sub350;
-            p[1] = D_01B00BB8;
-            func_01B07658(p);
+            init_vec(&w->scl3E0, &D_01B00BB8);
+            w->scl3E0.v.x = 1.0f;
+            w->scl3E0.v.y = 1.0f;
+            w->scl3E0.v.z = 1.0f;
+            w->scl3E0.v.w = 0.8f;
+            init_mat(&w->mat590, &D_01B00BB8, &D_01B00990, &w->pos350, &D_01B00C40, &w->scl3E0);
 
-            sub3E0 = w->sub3E0;
-            p[0] = D_01B00E90;
-            p[1] = &w->pos370;
-            p[2] = 0;
-            func_01B03960(p);
-            w->pos370.y += 10.0f;
-
-            p[0] = sub3E0;
-            p[1] = D_01B00BB8;
-            func_01B07658(p);
-
-            {
-                float f0 = 1.0f;
-                void *p990 = D_01B00990;
-                register float f1 __asm__("$f1") = 0.8f; /* DEBT(REG): pin to match ee-gcc allocation */
-                void **v0;
-                __asm__("" : "+f"(f1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                v0 = &p[4];
-                *(void *volatile *)&p[4] = w->sub590;
-                *(volatile float *)&w->scale400.z = f0;
-                {
-                    register void *pc40 __asm__("$5") = D_01B00C40; /* DEBT(REG): pin to match ee-gcc allocation */
-                    __asm__("" : "+r"(p990), "+f"(f1) : "r"(v0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    *(volatile float *)&w->scale400.w = f1;
-                    *(void *volatile *)&v0[1] = D_01B00BB8;
-                    v0[2] = p990;
-                    p[7] = sub350;
-                    v0[4] = pc40;
-                }
-                p[9] = sub3E0;
-                w->scale400.y = f0;
-                w->scale400.x = f0;
-                func_01B09DC8(v0);
-            }
-
-            p[0] = w->sub120;
-            p[1] = D_01B00BD8;
-            p[2] = w->sub590;
-            p[3] = D_01B0E2EC;
-            p[4] = D_01B0E2C0;
-            p[5] = 0;
-            func_01B0BF28(p);
+            init_part(&w->part120, &D_01B00BD8, &w->mat590, D_01B0E2EC, &D_01B0E2C0, 0);
 
             MsSetDamage(D_01B007D8, -5, 0);
             w->state = 1;
@@ -147,40 +162,18 @@ void thundaga_uw_task(Task9139 *a0)
         break;
     case 1:
         if (t >= 1.9f) {
-            p[0] = w->sub320;
-            p[1] = D_01B00BB8;
-            func_01B07658(p);
+            init_vec(&w->pos320, &D_01B00BB8);
+            get_chr_pos(&D_01B00E90, &w->pos320.v, 0);
+            w->pos320.v.y -= 50.0f;
 
-            p[0] = D_01B00E90;
-            p[1] = &w->pos340;
-            p[2] = 0;
-            func_01B03960(p);
-            w->pos340.y -= 50.0f;
+            init_vec(&w->scl410, &D_01B00BB8);
+            w->scl410.v.x = 1.0f;
+            w->scl410.v.y = 1.0f;
+            w->scl410.v.z = 1.0f;
+            w->scl410.v.w = 0.8f;
+            init_mat(&w->mat6E0, &D_01B00BB8, &D_01B00990, &w->pos320, &D_01B00C40, &w->scl410);
 
-            p[0] = w->sub410;
-            p[1] = D_01B00BB8;
-            func_01B07658(p);
-
-            w->scale430.x = 1.0f;
-            w->scale430.y = 1.0f;
-            w->scale430.z = 1.0f;
-            w->scale430.w = 0.8f;
-
-            p[0] = w->sub6E0;
-            p[1] = D_01B00BB8;
-            p[2] = D_01B00990;
-            p[3] = w->sub320;
-            p[4] = D_01B00C40;
-            p[5] = w->sub410;
-            func_01B09DC8(p);
-
-            p[0] = w->sub220;
-            p[1] = D_01B00BD8;
-            p[2] = w->sub6E0;
-            p[3] = D_01B0E2EC;
-            p[4] = D_01B0E2C0;
-            p[5] = (void *)2;
-            func_01B0BF28(p);
+            init_part(&w->part220, &D_01B00BD8, &w->mat6E0, D_01B0E2EC, &D_01B0E2C0, 2);
 
             w->state++;
         }
@@ -195,14 +188,8 @@ void thundaga_uw_task(Task9139 *a0)
             D_01B00F30.f34 = 1.0f;
             D_01B00F30.f30 = 1.0f;
 
-            p[0] = &D_01B00F30;
-            p[1] = 0;
-            *(float *)&p[2] = 0.05f;
-            *(float *)&p[3] = 1.0f;
-            EgoBgVal_start_fade_with_threshold(p);
-
-            p[12] = a0->w00;
-            EgoListItm_unlink(&p[12]);
+            fade_bg_thresh(&D_01B00F30, 0, 0.05f, 1.0f);
+            unlink_item(a0->w00);
         }
         break;
     }
@@ -210,101 +197,33 @@ void thundaga_uw_task(Task9139 *a0)
 
 void thundaga_uw_start(Work9139 *w)
 {
-    void *p[10];
-
-    p[0] = w;
-    p[1] = (void *)thundaga_uw_task;
-    p[2] = w;
-    EgoTask_init(p);
-
-    p[0] = D_01B00BA0;
-    p[1] = w;
-    EgoTaskTag_push_back(p);
+    init_task(&w->task, thundaga_uw_task, w);
+    push_task(&D_01B00BA0, &w->task.link);
 
     w->f830 = 0.0f;
     w->state = 0;
 
-    {
-        Msg3C00 *m = (Msg3C00 *)p;
-        m->p0 = D_01B00E90;
-        m->p1 = D_01B00BB8;
-        m->w2 = D_01B007E8;
-        m->b3 = 0;
-        func_01B03C00(m);
-    }
+    init_chr(&D_01B00E90, &D_01B00BB8, D_01B007E8, 0);
 
-    p[0] = w->sub380;
-    p[1] = D_01B00BB8;
-    func_01B07658(p);
+    init_vec(&w->pos380, &D_01B00BB8);
+    get_chr_pos(&D_01B00E90, &w->pos380.v, 0);
 
-    p[0] = D_01B00E90;
-    p[1] = &w->pos3A0;
-    p[2] = 0;
-    func_01B03960(p);
+    init_vec(&w->scl3B0, &D_01B00BB8);
+    w->scl3B0.v.x = 1.0f;
+    w->scl3B0.v.y = 1.0f;
+    w->scl3B0.v.z = 1.0f;
+    w->scl3B0.v.w = 0.8f;
+    init_mat(&w->mat440, &D_01B00BB8, &D_01B00990, &w->pos380, &D_01B00C40, &w->scl3B0);
 
-    p[0] = w->sub3B0;
-    p[1] = D_01B00BB8;
-    func_01B07658(p);
+    init_part(&w->part20, &D_01B00BD8, &w->mat440, D_01B0E2EC, &D_01B0E2C0, 1);
 
-    {
-        float f0 = 1.0f;
-        register float f1 __asm__("$f1") = 0.8f; /* DEBT(REG): pin to match ee-gcc allocation */
-        register void **v0 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */
-        void *p990 = D_01B00990;
-        __asm__("" : "+f"(f1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        v0 = &p[4];
-        *(void *volatile *)&p[4] = w->sub440;
-        *(volatile float *)&w->scale3D0.z = f0;
-        {
-            void *pc40 = D_01B00C40;
-            __asm__("" : "+r"(p990), "+f"(f1) : "r"(v0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            *(volatile float *)&w->scale3D0.w = f1;
-            v0[2] = p990;
-            *(void *volatile *)&p[7] = w->sub380;
-            v0[4] = pc40;
-        }
-        p[9] = w->sub3B0;
-        *(volatile float *)&w->scale3D0.x = f0;
-        *(volatile float *)&w->scale3D0.y = f0;
-        v0[1] = D_01B00BB8;
-        func_01B09DC8(v0);
-    }
+    init_se(&D_01B00E20[0], &D_01B00BB8, &w->mat440, &D_01B00900, D_01B007D0, 0);
+    play_se(&D_01B00E20[0], 0);
 
-    p[0] = w->sub20;
-    p[1] = D_01B00BD8;
-    p[2] = w->sub440;
-    p[3] = D_01B0E2EC;
-    p[4] = D_01B0E2C0;
-    p[5] = (void *)1;
-    func_01B0BF28(p);
+    init_se(&D_01B00E20[1], &D_01B00BB8, &w->mat440, &D_01B00900, D_01B007D0, 1);
+    play_se(&D_01B00E20[1], 0);
 
-    p[0] = D_01B00E20;
-    p[1] = D_01B00BB8;
-    p[2] = w->sub440;
-    p[3] = D_01B00900;
-    p[4] = D_01B007D0;
-    p[5] = 0;
-    func_01B0B6B8(p);
-
-    p[0] = D_01B00E20;
-    p[1] = 0;
-    func_01B0B680(p);
-
-    p[0] = D_01B00E20 + 0x38;
-    p[1] = D_01B00BB8;
-    p[2] = w->sub440;
-    p[3] = D_01B00900;
-    p[4] = D_01B007D0;
-    p[5] = (void *)1;
-    func_01B0B6B8(p);
-
-    p[0] = D_01B00E20 + 0x38;
-    p[1] = 0;
-    func_01B0B680(p);
-
-    p[0] = &D_01B00F30;
-    p[1] = D_01B00BD8;
-    func_01B069A0(p);
+    init_bg(&D_01B00F30, &D_01B00BD8);
 
     D_01B00F30.f6C = 1.0f / 3.0f;
     D_01B00F30.f68 = 1.0f / 3.0f;
@@ -314,8 +233,5 @@ void thundaga_uw_start(Work9139 *w)
     D_01B00F30.f34 = 1.0f / 3.0f;
     D_01B00F30.f30 = 1.0f / 3.0f;
 
-    p[0] = &D_01B00F30;
-    p[1] = 0;
-    *(float *)&p[2] = 0.1f;
-    EgoBgVal_start_fade(p);
+    fade_bg(&D_01B00F30, 0, 0.1f);
 }
