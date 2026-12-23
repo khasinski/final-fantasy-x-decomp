@@ -29,7 +29,7 @@ static inline int apply_hsv_fade(int rem, int dur, int ds, int dv)
     return 0;
 }
 
-void func_01B02C30(void *task)
+void dissolve_death_hsv_desat_task(void *task)
 {
     FadeEffect *effect = D_01B09E00;
 

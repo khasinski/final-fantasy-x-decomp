@@ -74,7 +74,7 @@ extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_root_light_mtx(int, void *);
 extern void effect_get_light_color_mtx(void *);
 extern int effect_target_get_handle(int);
-extern void func_01B01848(int, void *, void *, void *, void *, void *, int);
+extern void mesh_draw_influence_spheres(int, void *, void *, void *, void *, void *, int);
 extern void effect_task_free(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -82,18 +82,18 @@ extern void effect_light_mgr_set_dir(void *, int, void *, int);
 extern void effect_light_mgr_set_color(void *, int, void *, int);
 extern void particle_mgr_free(void *, void *);
 
-void func_01B02D90(Slot9397_D *a0)
+void dissolve_death_arm_fade60_cb(Slot9397_D *a0)
 {
     a0->w120 = 60;
     a0->p104 = particle_fade_out_60f_tick;
 }
 
-void func_01B02DA8(void)
+void dissolve_death_pillar_burst_start(void)
 {
     Obj9397_D *s0 = D_01B09E00;
     ColorTrack *v0;
 
-    particle_mgr_start(D_01B09D38, &s0->slot0, 0, 0, 500, func_01B02D90, 0.3f);
+    particle_mgr_start(D_01B09D38, &s0->slot0, 0, 0, 500, dissolve_death_arm_fade60_cb, 0.3f);
     P8CopyTaskVector(&s0->slot0.fD0, &s0->qE50);
     s0->slot0.fD4 -= 20.0f;
     s0->slot0.fC4 = s0->fE44;
@@ -112,7 +112,7 @@ void func_01B02DA8(void)
     effect_color_flash_start(v0, 60);
 }
 
-void func_01B02E70(void)
+void dissolve_death_quake_start(void)
 {
     ParticleShake *s0 = &D_01B09E00->sub10E0;
 
@@ -126,7 +126,7 @@ void func_01B02E70(void)
     s0->curve[0][2] = 0.0f;
 }
 
-int func_01B02EF0(void)
+int dissolve_death_dissolve_sphere_step(void)
 {
     Obj9397_D *v1 = D_01B09E00;
     Sub1400_9397_D *s0 = v1->sub1400;
@@ -158,7 +158,7 @@ int func_01B02EF0(void)
     return a0;
 }
 
-void func_01B03030(P8Task *a0)
+void dissolve_death_dissolve_draw_task(P8Task *a0)
 {
     float m0[4][4];
     float m1[4][4];
@@ -167,14 +167,14 @@ void func_01B03030(P8Task *a0)
     int s3;
     int s0;
 
-    s3 = func_01B02EF0();
+    s3 = dissolve_death_dissolve_sphere_step();
     effect_target_get_root_mtx(-1, m0);
     effect_target_get_root_light_mtx(-1, m1);
     effect_get_light_color_mtx(m2);
     s0 = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    func_01B01848(s0, D_01B09E04, m0, m1, m2, s4->sub1400, 1);
+    mesh_draw_influence_spheres(s0, D_01B09E04, m0, m1, m2, s4->sub1400, 1);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
     if (s3 == 1) {
@@ -183,7 +183,7 @@ void func_01B03030(P8Task *a0)
     }
 }
 
-void func_01B03138(void)
+void dissolve_death_dissolve_start(void)
 {
     float v[4];
     Obj9397_D *s0;
@@ -209,11 +209,11 @@ void func_01B03138(void)
         p++;
         i--;
     } while (i >= 0);
-    s0->p1440 = effect_task_alloc(func_01B03030);
+    s0->p1440 = effect_task_alloc(dissolve_death_dissolve_draw_task);
     effect_task_enqueue(s0->p1440);
 }
 
-void func_01B031D0(void)
+void dissolve_death_restore_lights_start(void)
 {
     Obj9397_D *s1 = D_01B09E00;
     Sub1190_9397_D *s0 = &s1->sub1190;
@@ -229,7 +229,7 @@ void func_01B031D0(void)
     s1->sub1150.f00 = 0.65f;
 }
 
-void func_01B032C0(void)
+void dissolve_death_stop_dissolve(void)
 {
     Obj9397_D *s0 = D_01B09E00;
 

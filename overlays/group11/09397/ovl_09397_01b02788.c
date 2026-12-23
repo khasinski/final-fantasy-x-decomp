@@ -23,7 +23,7 @@ extern void mesh_draw_animated_uv(s32, void *, float *, float *, u64, float, flo
 extern void effect_gs_restore_test_zbuf(void);
 extern void effect_task_free(void *);
 
-void ovl_09397_01b02788(void *a0)
+void dissolve_death_uv_shell_task(void *a0)
 {
     float m0[16];
     float m1[16];

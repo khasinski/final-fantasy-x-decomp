@@ -58,7 +58,7 @@
       "D_01B00708": "0x01B00708",
       "D_01B09D38": "0x01B09D38",
       "D_01B09E00": "0x01B09E00",
-      "func_01B02788": "0x01B02788",
+      "dissolve_death_uv_shell_task": "0x01B02788",
       "effect_task_alloc": "0x01B05C90",
       "effect_task_enqueue": "0x01B05E58",
       "particle_mgr_start": "0x01B05FF0",
@@ -100,7 +100,7 @@
     "discovered_code_bytes": 60,
     "syms": {
       "D_01B09E00": "0x01B09E00",
-      "func_01B02C30": "0x01B02C30",
+      "dissolve_death_hsv_desat_task": "0x01B02C30",
       "effect_task_alloc": "0x01B05C90",
       "effect_task_enqueue": "0x01B05E58"
     }
@@ -118,7 +118,7 @@
       "D_01B09D38": "0x01B09D38",
       "D_01B09E00": "0x01B09E00",
       "D_01B09E04": "0x01B09E04",
-      "func_01B01848": "0x01B01848",
+      "mesh_draw_influence_spheres": "0x01B01848",
       "particle_fade_out_60f_tick": "0x01B02D48",
       "effect_target_get_handle": "0x01B03518",
       "effect_target_get_root_mtx": "0x01B03C20",

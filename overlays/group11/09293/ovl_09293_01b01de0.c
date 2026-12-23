@@ -33,7 +33,7 @@ extern int D_01B081D4;
 
 struct Chr;
 
-void func_01B00CF8(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, int a6);
+void mesh_draw_influence_spheres(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, int a6);
 void *effect_target_get_handle(int a0);
 void effect_target_get_bone_pos(int a0, int a1, float *a2, float *a3);
 void effect_target_get_root_mtx(int a0, void *a1);
@@ -197,7 +197,7 @@ int death_aura_draw_update(void)
     effect_target_get_root_mtx(-1, m0);
     effect_target_get_root_light_mtx(-1, m1);
     effect_get_light_color_mtx(m2);
-    func_01B00CF8(effect_target_get_handle(-1), D_01B08180, m0, m1, m2, D_01B07E80, 6);
+    mesh_draw_influence_spheres(effect_target_get_handle(-1), D_01B08180, m0, m1, m2, D_01B07E80, 6);
     return ret;
 }
 

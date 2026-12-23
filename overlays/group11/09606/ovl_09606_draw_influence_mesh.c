@@ -1,4 +1,4 @@
-#define DRAW_INFLUENCE_MESH func_01B00D00
+#define DRAW_INFLUENCE_MESH mesh_draw_influence_spheres
 #define DEPTH_PARAMS effect_get_fog_params
 #define PROJECT_MATRICES effect_copy_screen_camera_mtx
 #define LIGHT_MATRIX effect_get_light_dir_mtx

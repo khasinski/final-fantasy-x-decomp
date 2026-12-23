@@ -4634,3 +4634,27 @@ overlays/group11/09396/ovl_09396_1030.c	func_01B01110	mind_blast_white_fade_task
 overlays/group11/09396/ovl_09396_1378.c	func_01B01378	mind_blast_shatter_screen_start	Captures the current framebuffer to EE RAM, starts 4 screen-shatter emitters (1..4), white flash, zoom blur, and fade task.
 overlays/group11/09396/ovl_09396_4a28.c	func_01B04A28	effect_apply_damage_all	Applies battle damage to all targets via effect_apply_damage(-5, 0) (canonical effect_apply_damage_all).
 overlays/group11/09396/ovl_09396_5ff0.c	func_01B05FF0	effect_camera_get_depth_scale	Returns 1024.0f / MsCameraGetScrDpt() (canonical effect_camera_get_depth_scale).
+overlays/group11/09397/ovl_09397_draw_influence_mesh.c	func_01B01848	mesh_draw_influence_spheres	Draws an MDC mesh with per-vertex alpha attenuated by influence spheres (draw_influence_mesh.inc.c).
+overlays/group11/09397/ovl_09397_23c8.c	func_01B023C8	dissolve_death_scene_init	Initializes field targets, particle manager, MDC/HSV buffers, particle pool, script, light manager, and spawns death tasks.
+overlays/group11/09397/ovl_09397_23c8.c	func_01B02530	dissolve_death_script_task	Runs boss death script and motion sequence, triggering cleanup when script completes.
+overlays/group11/09397/ovl_09397_23c8.c	func_01B025B0	dissolve_death_particles_task	Updates particle manager and terminates the boss death effect once finished and script ends.
+overlays/group11/09397/ovl_09397_23c8.c	func_01B02618	dissolve_death_work_init	Captures caster yaw and ground position and initializes boss death work state.
+overlays/group11/09397/ovl_09397_23c8.c	func_01B02678	dissolve_death_cleanup	Restores scene lights, disposes character CLUT copy, and disables norm calc and env effect flags.
+overlays/group11/09397/ovl_09397_23c8.c	func_01B026C0	dissolve_death_build_mdc	Builds an MDC model copy of the caster at texture base 0x3C00/0x2EE0 and enables normal calculation.
+overlays/group11/09397/ovl_09397_23c8.c	func_01B02748	dissolve_death_init_hsv	Creates a writable CLUT copy and initializes the character HSV buffer via op_chara_hsv_make.
+overlays/group11/09397/ovl_09397_01b02788.c	ovl_09397_01b02788	dissolve_death_uv_shell_task	Draws caster's MDC with scrolling animated UV texture 12 fading in then out over its configured window.
+overlays/group11/09397/ovl_09397_2920.c	func_01B02920	dissolve_death_intro_flashes_start	Starts 4 staggered white screen flashes, dims gray fade to 0.5, and shifts directional light 2 warm orange.
+overlays/group11/09397/ovl_09397_2920.c	func_01B02AF0	dissolve_death_uv_shell_start	Configures 120f fade-in / 185f fade-out timers and queues the UV shell draw task.
+overlays/group11/09397/ovl_09397_2920.c	func_01B02B38	dissolve_death_spawn_sparks_step	Periodically allocates and starts randomized rising spark emitters (part 1) around the caster.
+overlays/group11/09397/ovl_09397_2c30.c	func_01B02C30	dissolve_death_hsv_desat_task	Gradually desaturates and darkens caster CLUT (-48 sat, -16 val) over 80 frames via op_chara_hsv.
+overlays/group11/09397/ovl_09397_2d08.c	func_01B02D08	dissolve_death_hsv_desat_start	Sets the 80-frame counter and queues the HSV desaturation task on task group 1.
+overlays/group11/09397/ovl_09397_2d90.c	func_01B02D90	dissolve_death_arm_fade60_cb	Particle callback arming a 60-frame fade-out timer and switching to particle_fade_out_60f_tick.
+overlays/group11/09397/ovl_09397_2d90.c	func_01B02DA8	dissolve_death_pillar_burst_start	Starts burst emitter 0 with 500-frame duration/fade callback and triggers a 60-frame white flash.
+overlays/group11/09397/ovl_09397_2d90.c	func_01B02E70	dissolve_death_quake_start	Starts an 85-frame decaying screen shake via effect_screen_shake_start.
+overlays/group11/09397/ovl_09397_2d90.c	func_01B02EF0	dissolve_death_dissolve_sphere_step	Pulses then expands the dissolve influence sphere radius up to 190.0f.
+overlays/group11/09397/ovl_09397_2d90.c	func_01B03030	dissolve_death_dissolve_draw_task	Advances the dissolve sphere and renders caster's MDC via mesh_draw_influence_spheres until fully dissolved.
+overlays/group11/09397/ovl_09397_2d90.c	func_01B03138	dissolve_death_dissolve_start	Initializes the dissolve influence sphere at (0, 0, -90000) and queues the dissolve draw task.
+overlays/group11/09397/ovl_09397_2d90.c	func_01B031D0	dissolve_death_restore_lights_start	Restores saved light directions/colors and fades gray level back to 1.0 over 30 frames.
+overlays/group11/09397/ovl_09397_2d90.c	func_01B032C0	dissolve_death_stop_dissolve	Frees emitter 0 and cancels the active dissolve draw task.
+overlays/group11/09606/ovl_09606_draw_influence_mesh.c	func_01B00D00	mesh_draw_influence_spheres	Draws an MDC mesh with per-vertex alpha attenuated by influence spheres (draw_influence_mesh.inc.c).
+overlays/group11/09293/ovl_09293_draw_influence_mesh.c	func_01B00CF8	mesh_draw_influence_spheres	Draws an MDC mesh with per-vertex alpha attenuated by influence spheres (draw_influence_mesh.inc.c).
