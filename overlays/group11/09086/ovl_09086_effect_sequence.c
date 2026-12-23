@@ -31,8 +31,6 @@ typedef struct {
     u8 pad5C[0xA0 - 0x5C];
 } Actor6C38;
 
-/* DEBT(TYPE): Integer zero/constant stores go through (s32 *) casts of the float vector; a union view
- * here lets the scheduler pin them against the message stores and breaks the original order. */
 typedef struct {
     u8 pad00[0x20];
     VecF_09086_effect_sequence v20;
@@ -55,7 +53,7 @@ typedef struct {
 typedef struct {
     Node30 n00;                 /* 0x000 */
     Node30 n30;                 /* 0x030 */
-    Node30 n60;                 /* 0x060 */
+    ElemI n60;                  /* 0x060 */
     ElemF a090[4];              /* 0x090 */
     ElemF a150[4];              /* 0x150 */
     ElemF a210[4];              /* 0x210 */
@@ -120,7 +118,7 @@ extern Obj6C38 D_01B01CA0[];
 extern u8 D_01B01E50[][64];
 extern void *D_01B01F24;
 extern Obj6C38 D_01B01F30;
-extern Obj6C38 D_01B01F90;
+extern ElemI D_01B01F90;
 extern u8 D_01B01FC0[];
 extern void *D_01B020EC;
 extern u8 D_01B02090[];
@@ -301,19 +299,19 @@ again:
             call_func_01B0B6E8(&D_01B02440[1], (void *)0x300F1002);
             Ch_MotionSetHokan(D_01B02440[1].chr, 0);
             call_func_01B118C8(&w->n60, &D_01B01F90);
-            ((s32 *)w->n60.v20.f)[0] = 0;
-            ((s32 *)w->n60.v20.f)[1] = 1024;
-            ((s32 *)w->n60.v20.f)[2] = 0;
+            w->n60.v20.w[0] = 0;
+            w->n60.v20.w[1] = 1024;
+            w->n60.v20.w[2] = 0;
             call_func_01B10020(w, &D_01B01F30);
-            ((s32 *)w->n00.v20.f)[0] = 0;
-            ((s32 *)w->n00.v20.f)[2] = 0;
-            ((s32 *)w->n00.v20.f)[3] = 0;
+            w->n00.v20.f[0] = 0.0f;
+            w->n00.v20.f[2] = 0.0f;
+            w->n00.v20.f[3] = 0.0f;
             w->n00.v20.f[1] = 3.0f;
             call_func_01B10020(&w->n30, w);
             w->n30.v20.f[1] = 0.45000002f;
-            ((s32 *)w->n30.v20.f)[0] = 0;
-            ((s32 *)w->n30.v20.f)[2] = 0;
-            ((s32 *)w->n30.v20.f)[3] = 0;
+            w->n30.v20.f[0] = 0.0f;
+            w->n30.v20.f[2] = 0.0f;
+            w->n30.v20.f[3] = 0.0f;
             for (i = 0; i < 2; i++) {
                 call_func_01B0F5A0(&D_01B01CA0[i], D_01B00B20);
                 D_01B01CA0[i].v20.f[1] = 81250.0f;
@@ -327,7 +325,7 @@ again:
             D_01B01CA0[0].v20.f[0] = -6000.0f;
             D_01B01CA0[0].v20.f[2] = 3000.0f;
             D_01B01CA0[1].v20.f[0] = 4000.0f;
-            D_01B01CA0[1].v20.w[2] = 0;
+            D_01B01CA0[1].v20.f[2] = 0.0f;
             w->state = 20;
             w->index = 0;
             w->frames = 0;
@@ -346,13 +344,13 @@ again:
             ((float *)&w->a150[w->index])[9] = 2.0f;
             ((float *)&w->a150[w->index])[11] = 0.0f;
             call_func_01B11310(&w->a2D0[w->index], D_01B00B20);
-            ((s32 *)&w->a2D0[w->index])[8] = 0x8000;
-            ((s32 *)&w->a2D0[w->index])[9] = r & 0xFFFF;
-            ((s32 *)&w->a2D0[w->index])[10] = 0;
+            w->a2D0[w->index].v20.w[0] = 0x8000;
+            w->a2D0[w->index].v20.w[1] = r & 0xFFFF;
+            w->a2D0[w->index].v20.w[2] = 0;
             call_func_01B118C8(&w->a390[w->index], &w->a2D0[w->index]);
-            ((s32 *)&w->a390[w->index])[8] = 0;
-            ((s32 *)&w->a390[w->index])[9] = (r & 0x400) + 512;
-            ((s32 *)&w->a390[w->index])[10] = 0;
+            w->a390[w->index].v20.w[0] = 0;
+            w->a390[w->index].v20.w[1] = (r & 0x400) + 512;
+            w->a390[w->index].v20.w[2] = 0;
             call_func_01B10020(&w->a210[w->index], &w->a150[w->index]);
             sceVu0CopyVector(&w->a210[w->index].v20, &D_01B00860.v20);
             ((float *)&w->a210[w->index])[11] = (frnd() - 0.99f) * 0.0004f + 0.0001f;
@@ -420,9 +418,9 @@ again:
         if (D_01B02140.v20.f[1] <= D_01B01F30.v20.f[1]) {
             Msg1_09086 m56[1];
 
-            D_01B01F30.v20.w[1] = 0;
-            ((s32 *)w->n30.v20.f)[1] = 0;
-            ((s32 *)w->n00.v20.f)[1] = 0;
+            D_01B01F30.v20.f[1] = 0.0f;
+            w->n30.v20.f[1] = 0.0f;
+            w->n00.v20.f[1] = 0.0f;
             sceVu0CopyVector(&w->nF30.v20, D_01B00B60);
             w->nF30.v20.f[1] -= 0.1f;
             w->nF60.v20.f[3] = 0.2f;
@@ -438,8 +436,8 @@ again:
         break;
 
     case 32:
-        if (((s32 *)w->n60.v20.f)[1] >= 0) {
-            ((s32 *)w->n60.v20.f)[1] -= 64;
+        if (w->n60.v20.w[1] >= 0) {
+            w->n60.v20.w[1] -= 64;
             break;
         }
         if (Ch_GetWaitMotion(D_01B02440[1].chr)) {
@@ -451,7 +449,7 @@ again:
             m60[0].p = &w->n60;
             func_01B119C0(m60);
             D_01B01F30.v20.f[1] -= D_01B02110.v20.f[1] * 150.0f;
-            ((s32 *)w->n00.v20.f)[1] = 0;
+            w->n00.v20.f[1] = 0.0f;
             w->n30.v20.f[1] = -0.009f;
             call_func_01B0B6E8(&D_01B02440[1], (void *)0x300F1000);
             Ch_MotionSetHokan(D_01B02440[1].chr, 0);
@@ -510,13 +508,12 @@ again:
             Msg1_09086 m72[1];
 
             call_func_01B12760(D_01B011D0, D_01B00B20, D_01B008F0, D_01B022F0, D_01B02170, D_01B00890);
-            ((s32 *)w->n00.v20.f)[1] = 0;
+            w->n00.v20.f[1] = 0.0f;
             {
                 float *d = (float *)&D_01B01F30;
 
                 D_01B020EC = (void *)D_01B011D0;
-                /* DEBT(TYPE): Zeroed as an int through the float view to keep the original store order. */
-                *(s32 *)&D_01B01F90.v20.f[1] = 0;
+                D_01B01F90.v20.w[1] = 0;
                 d[8] = D_01B02110.v20.f[0] + D_01B02110.v20.f[0];
                 d[10] = D_01B02110.v20.f[2] * 15.0f;
                 D_01B01F24 = D_01B00860.pad00;
