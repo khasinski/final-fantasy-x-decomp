@@ -215,8 +215,7 @@ void Sg_GsClear(int fbp, int fbw, int h, int rgba)
 }
 
 extern void *g_ChrShadowHideFlagPtr;
-/* DEBT(CAST) */
-int Ch_IsShadowHidden(u8 *chr)
+int Ch_IsShadowHidden(Chr *chr)
 {
     u8 *p;
     void *ptr;
@@ -228,10 +227,10 @@ int Ch_IsShadowHidden(u8 *chr)
     if (MsBattleCheck() == 0) {
         return 0;
     }
-    if ((s8)chr[0x192] == 2) {
+    if (chr->motionType == 2) {
         return 0;
     }
-    if ((s8)chr[0x192] == 3) {
+    if (chr->motionType == 3) {
         return 0;
     }
     return p[0xD2];

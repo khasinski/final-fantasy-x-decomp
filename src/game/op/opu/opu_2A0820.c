@@ -580,7 +580,7 @@ u16 *ope_flash(ScriptThread *th, u16 *pc)
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
     case 0x1000: {
-        register u32 rgba __asm__("$7"); /* DEBT(REG): Pack the VU color in a3 before loading the command arguments. */
+        u32 rgba;
         u32 arg;
         u32 color;
         OPU_PACK_COLOR(rgba, sub);
@@ -600,7 +600,7 @@ void ope_flash_final(void *slot, void *command)
 {
     ScriptSub *sub = slot;
     u8 *params = command;
-    register u32 rgba __asm__("$3"); /* DEBT(REG): rgba in $3 holds the packed command color held until the conversion call. */
+    u32 rgba;
     u32 arg;
     u32 color;
     OPU_PACK_COLOR(rgba, sub);

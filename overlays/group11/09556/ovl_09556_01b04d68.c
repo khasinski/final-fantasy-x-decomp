@@ -21,7 +21,7 @@ retry:
     case 2:
         if (o->particle.flags & 4) {
             o->state = 10000;
-            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

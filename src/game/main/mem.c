@@ -472,29 +472,28 @@ retry:
                     blk->end = new_blk;
                     blk = new_blk;
                 }
-                if (rem == min_rem) {
-                    goto alloc_found; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                new_blk = (MemBlk *)((u8 *)blk + total_sz);
-                memset(new_blk, 0, 0x10);
-                if (blk == h->free_min) {
-                    h->free_min = new_blk;
-                }
-                {
-                    MemBlk *e = blk->end;
-                    u32 mask;
-                    s32 kmask;
-                    __asm__(""); /* DEBT(ORDER): Read the following block before preparing masks. */
-                    mask = 0xE7FFFFFFU;
-                    __asm__ volatile("" : "+r"(mask)); /* DEBT(ORDER): Prepare the heap ID mask before the kind mask. */
-                    kmask = -16;
-                    __asm__("" :  : "r"(kmask)); /* DEBT(ORDER): Finish both masks before relinking the split block. */
-                    e->next = new_blk;
-                    new_blk->end = blk->end;
-                    new_blk->next = blk;
-                    blk->end = new_blk;
-                    __asm__("" : "+r"(new_blk)); /* DEBT(ORDER): Publish the new link before setting the block flags. */
-                    ((R0Blk *)new_blk)->flags = ((((R0Blk *)new_blk)->flags & mask) | ((heap_id & 3) << 27)) & kmask;
+                if (rem != min_rem) {
+                    new_blk = (MemBlk *)((u8 *)blk + total_sz);
+                    memset(new_blk, 0, 0x10);
+                    if (blk == h->free_min) {
+                        h->free_min = new_blk;
+                    }
+                    {
+                        MemBlk *e = blk->end;
+                        u32 mask;
+                        s32 kmask;
+                        __asm__(""); /* DEBT(ORDER): Read the following block before preparing masks. */
+                        mask = 0xE7FFFFFFU;
+                        __asm__ volatile("" : "+r"(mask)); /* DEBT(ORDER): Prepare the heap ID mask before the kind mask. */
+                        kmask = -16;
+                        __asm__("" :  : "r"(kmask)); /* DEBT(ORDER): Finish both masks before relinking the split block. */
+                        e->next = new_blk;
+                        new_blk->end = blk->end;
+                        new_blk->next = blk;
+                        blk->end = new_blk;
+                        __asm__("" : "+r"(new_blk)); /* DEBT(ORDER): Publish the new link before setting the block flags. */
+                        ((R0Blk *)new_blk)->flags = ((((R0Blk *)new_blk)->flags & mask) | ((heap_id & 3) << 27)) & kmask;
+                    }
                 }
                 goto alloc_found; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -507,24 +506,18 @@ not_found:
         g_SgMemErrorIgnore = 0;
         return 0;
     }
-    if (heap_id == 0) {
-        if (Ch_MemMove_Over() != 0) {
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (Cache_OverFlow() == 0) {
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
+    if (heap_id != 0 || (Ch_MemMove_Over() == 0 && Cache_OverFlow() != 0)) {
+        DebugPrintf(
+            g_SgMemNotEnoughFmt,
+            (heap_id != 0) ? g_SgMemDebugPrefix : g_SgMemEmptyName,
+            name,
+            Sg_GetFuncName(g_SgMemRtAddr << 2),
+            (g_SgMemRtAddr << 2) - Sg_SymGetAddr(),
+            aligned_sz,
+            aligned_sz
+        );
+        BREAK();
     }
-    DebugPrintf(
-        g_SgMemNotEnoughFmt,
-        (heap_id != 0) ? g_SgMemDebugPrefix : g_SgMemEmptyName,
-        name,
-        Sg_GetFuncName(g_SgMemRtAddr << 2),
-        (g_SgMemRtAddr << 2) - Sg_SymGetAddr(),
-        aligned_sz,
-        aligned_sz
-    );
-    BREAK();
     goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
 
 alloc_found:

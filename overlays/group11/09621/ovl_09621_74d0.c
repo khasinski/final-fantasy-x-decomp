@@ -1,64 +1,58 @@
-#include "common.h"
-
+#include "jecht_shot.h"
+#include "vu0.h"
 #include "ovl_resident.h"
-extern void Ch_ModelSetAlpha(void *, s32, float);
-extern void EgoListItm_unlink(void *);
-struct Chr;
-extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 i, void *v);
 
-extern void (*D_01B052F4)(void *, void *);
-extern s32 D_01B00768[];
-extern s32 D_01B00718[];
+extern void Ch_ModelSetAlpha(struct Chr *chr, s32 mesh, float alpha);
+extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 bone, void *matrix);
 
-typedef struct {
-    void *p00;
-    u8 *p04;
-} Ctx74D0;
+extern void (*D_01B052F4)(void *matrix, void *rotation);
+extern int D_01B00718[];                /* bone of each piece */
+extern int D_01B00768[];                /* mesh of each piece */
 
-void jecht_shot_debris_piece_task(Ctx74D0 *a0) {
-    float vec[4];
-    float mat[16];
-    void *tmp;
-    u8 *s = a0->p04;
+/* A piece of the broken meteor flies away, turns and fades out. */
+void jecht_shot_debris_piece_task(EgoTaskCall *call)
+{
+    EgoFloat4 v;
+    EgoFloat4 matrix[4];
+    DebrisPiece *piece = call->context;
 
-    switch (*(u32 *)(s + 0x20)) {
-        case 0:
-            *(s32 *)(s + 0x18) = (MsRnd() % 20) + 40;
-            (*(u32 *)(s + 0x20))++;
-            /* fallthrough */
-        case 1:
-            if (*(s32 *)(s + 0x18) <= 0) {
-                *(float *)(s + 0x28) = 1.0f;
-                (*(u32 *)(s + 0x20))++;
-            }
-            break;
-        case 2:
-            *(float *)(s + 0x28) -= 0.05f;
-            if (*(float *)(s + 0x28) <= 0.0f) {
-                *(float *)(s + 0x28) = 0.0f;
-                *(u32 *)(s + 0x20) = 10000;
-            }
-            Ch_ModelSetAlpha(*(void **)(*(u8 **)(s + 0x2C) + 0x58), D_01B00768[*(s32 *)(s + 0x1C)], *(float *)(s + 0x28));
-            break;
-        case 10000:
-            tmp = a0->p00;
-            EgoListItm_unlink(&tmp);
-            *(u32 *)(s + 0x20) = 20000;
-            break;
+    switch (piece->state) {
+    case 0:
+        piece->timer = MsRnd() % 20 + 40;
+        piece->state++;
+        /* fallthrough */
+    case 1:
+        if (piece->timer <= 0) {
+            piece->alpha = 1.0f;
+            piece->state++;
+        }
+        break;
+    case 2:
+        piece->alpha -= 0.05f;
+        if (piece->alpha <= 0.0f) {
+            piece->alpha = 0.0f;
+            piece->state = 10000;
+        }
+        Ch_ModelSetAlpha(piece->model->chr, D_01B00768[piece->index], piece->alpha);
+        break;
+    case 10000:
+        ego_task_unlink(call->task);
+        piece->state = 20000;
+        break;
     }
 
-    *(float *)(s + 0xC4) += 0.2f;
-    sceVu0ScaleVector(vec, s + 0xC0, *(float *)(s + 0x24));
-    sceVu0AddVector(s + 0x70, s + 0x70, vec);
-    *(s32 *)(s + 0xD0) += (s32)((float)*(s32 *)(s + 0xE0) * *(float *)(s + 0x24));
-    *(s32 *)(s + 0xD4) += (s32)((float)*(s32 *)(s + 0xE4) * *(float *)(s + 0x24));
-    *(s32 *)(s + 0xD8) += (s32)((float)*(s32 *)(s + 0xE8) * *(float *)(s + 0x24));
-    if (*(float *)(s + 0x24) >= 0.3f) {
-        *(float *)(s + 0x24) *= 0.95f;
+    piece->velocity.y += 0.2f;
+    sceVu0ScaleVector(&v, &piece->velocity, piece->speed);
+    sceVu0AddVector(&piece->matrix[3], &piece->matrix[3], &v);
+    piece->rotation.x += (int)(piece->spin.x * piece->speed);
+    piece->rotation.y += (int)(piece->spin.y * piece->speed);
+    piece->rotation.z += (int)(piece->spin.z * piece->speed);
+    if (piece->speed >= 0.3f) {
+        piece->speed *= 0.95f;
     }
-    D_01B052F4(mat, s + 0xD0);
-    sceVu0MulMatrix(mat, s + 0x40, mat);
-    sceVu0MulMatrix(s + 0x80, *(void **)(s + 0x30), mat);
-    Ch_ElemSetReplaceMatrix(*(void **)(*(u8 **)(s + 0x2C) + 0x58), D_01B00718[*(s32 *)(s + 0x1C)], s + 0x80);
-    (*(s32 *)(s + 0x18))--;
+    D_01B052F4(matrix, &piece->rotation);
+    sceVu0MulMatrix(matrix, piece->matrix, matrix);
+    sceVu0MulMatrix(piece->replacement, piece->toMeteor, matrix);
+    Ch_ElemSetReplaceMatrix(piece->model->chr, D_01B00718[piece->index], piece->replacement);
+    piece->timer--;
 }

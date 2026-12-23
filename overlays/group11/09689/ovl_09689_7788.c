@@ -60,12 +60,12 @@ loop:
         }
         st->alpha = 0xFF;
         st->batch.phase = 10;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         if (st->alpha <= 0) {
             st->batch.phase = 10000;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         {
             /* DEBT(REG): Preserve the spawn limit in s7 across random samples. */

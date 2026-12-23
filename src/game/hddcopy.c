@@ -906,10 +906,7 @@ int hdd_CopyDvdFiles(void)
             rec_base = D_00597490;
             rem = *(s64 *)((u8 *)_D_00597498 + off);
         }
-        if (rem == 0) {
-            goto next_file; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (hdd_rmode_get(i) == 0) {
+        if (rem == 0 || hdd_rmode_get(i) == 0) {
             goto next_file; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         g_HddDvdReadCmd = 2;

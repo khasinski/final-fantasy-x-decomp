@@ -1,17 +1,15 @@
-#include "model_node.h"
+#include "scene.h"
 
-void EgoListItm_unlink(void *a0);
-
-void passado_chr_glow_task(CharacterTask *task)
+void passado_chr_glow_task(EgoTaskCall *call)
 {
-    CharacterEffect *s = task->work;
+    CharacterEffect *s = call->context;
 
 top:
     switch (s->state) {
     case 0:
         s->draw.baseLevel -= 2;
         if (s->draw.baseLevel == 0x60) {
-            s->timer = 0x1A;
+            s->timer = 26;
             s->state++;
         }
         break;
@@ -19,20 +17,21 @@ top:
         if (s->timer > 0) {
             break;
         }
-        s->state = 0x1E;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 0x1E:
-        s->timer = 0x28;
+        s->state = 30;
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+    case 30:
+        s->timer = 40;
         s->state++;
-    case 0x1F:
+        /* fallthrough */
+    case 31:
         if (s->timer > 0) {
             break;
         }
-        s->pulses = 0x10;
+        s->pulses = 16;
         s->timer = 0;
         s->state++;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 0x20:
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+    case 32:
         if (s->draw.lightLevel != 0) {
             s->draw.lightLevel -= 0x20;
         }
@@ -46,40 +45,37 @@ top:
             s->state++;
         }
         break;
-    case 0x21:
+    case 33:
         s->draw.lightLevel -= 0x20;
         if (s->draw.lightLevel != 0) {
             break;
         }
-        s->state = 0xA;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 0xA:
-        s->timer = 0x14;
+        s->state = 10;
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+    case 10:
+        s->timer = 20;
         s->state++;
-    case 0xB:
+        /* fallthrough */
+    case 11:
         if (s->timer > 0) {
             break;
         }
         s->state++;
         break;
-    case 0xC:
+    case 12:
         s->draw.baseLevel += 2;
         if (s->draw.baseLevel == 0x80) {
-            CharacterDraw *arg = &s->draw;
-            EgoChrOvr_restore_chr(&arg);
+            ego_chr_ovr_restore_chr(&s->draw);
             s->timer = 2;
             s->state++;
         }
         break;
-    case 0xD:
+    case 13:
         if (s->timer > 0) {
             break;
         }
-        {
-            void *arg = task->task;
-            EgoListItm_unlink(&arg);
-        }
-        s->state = 0x4E20;
+        ego_task_unlink(call->task);
+        s->state = 20000;
         break;
     }
     s->timer--;

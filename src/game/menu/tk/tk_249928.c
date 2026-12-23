@@ -878,7 +878,6 @@ void TkMenuCtrlAbilityMap2(Task *o) {
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
     st = o->control.step;
-    /* DEBT(GOTO): state machine re-dispatches with goto (no loop alignment in the original) */
 again:
     switch (st) {
     case 0:
@@ -886,7 +885,7 @@ again:
             eiAbmStart();
             *state = 1;
             st = 1;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 1:

@@ -34,12 +34,12 @@ int yiClutAlloc_get256idx(void) {
     return g_YiClutAllocCount;
 }
 
-extern s32 g_YiClutOffsetsMode2[4];
-extern s32 g_YiClutOffsetsMode34[4];
+extern u32 g_YiClutOffsetsMode2[4];
+extern u32 g_YiClutOffsetsMode34[4];
 
 /* next CLUT address in VRAM words / 64; q3.h declares the slot counter g_YiClutAllocCount as int, it is compared unsigned */
 s32 yiClutAlloc_get256(s32 mode) {
-    s32 *ofs;
+    const u32 *ofs;
     s32 addr;
 
     if ((u32)g_YiClutAllocCount >= 0x48U) {
@@ -70,9 +70,6 @@ s32 yiClutAlloc_get256(s32 mode) {
     return addr / 64;
 }
 
-extern u32 _yi_g_YiClutOffsetsMode2[] __asm__("g_YiClutOffsetsMode2"); /* DEBT(TYPE): u32 shifts */
-extern u32 _yi_g_YiClutOffsetsMode34[] __asm__("g_YiClutOffsetsMode34"); /* DEBT(TYPE): u32 shifts */
-
 void yiClutAlloc_ReadbackAll(u8 *dst, int count, int mode)
 {
     GsStoreImage tag;
@@ -84,18 +81,18 @@ void yiClutAlloc_ReadbackAll(u8 *dst, int count, int mode)
     switch (mode) {
     case 2:
         addr = 0xB4000;
-        tbl = _yi_g_YiClutOffsetsMode2;
+        tbl = g_YiClutOffsetsMode2;
         g_YiClutAllocSplit = 0x20;
         break;
     case 3:
         addr = 0x18000;
-        tbl = _yi_g_YiClutOffsetsMode34;
+        tbl = g_YiClutOffsetsMode34;
         g_YiClutAllocSplit = 0x20;
         break;
     case 4:
         addr = 0x82000;
         g_YiClutAllocSplit = 0x10;
-        tbl = _yi_g_YiClutOffsetsMode34;
+        tbl = g_YiClutOffsetsMode34;
         break;
     }
     sub = 0;
@@ -133,18 +130,18 @@ int yiClutAlloc_ReadbackAllToPacket(YiRenderWork *o, int count, int mode) /* DEB
     switch (mode) {
     case 2:
         addr = 0xB4000;
-        tbl = _yi_g_YiClutOffsetsMode2;
+        tbl = g_YiClutOffsetsMode2;
         g_YiClutAllocSplit = 0x20;
         break;
     case 3:
         addr = 0x18000;
-        tbl = _yi_g_YiClutOffsetsMode34;
+        tbl = g_YiClutOffsetsMode34;
         g_YiClutAllocSplit = 0x20;
         break;
     case 4:
         addr = 0x82000;
         g_YiClutAllocSplit = 0x10;
-        tbl = _yi_g_YiClutOffsetsMode34;
+        tbl = g_YiClutOffsetsMode34;
         break;
     }
     sub = 0;
@@ -183,18 +180,18 @@ void yiClutAlloc_UploadAll(u8 *dst, int count, int mode)
     switch (mode) {
     case 2:
         addr = 0xB4000;
-        tbl = _yi_g_YiClutOffsetsMode2;
+        tbl = g_YiClutOffsetsMode2;
         g_YiClutAllocSplit = 0x20;
         break;
     case 3:
         addr = 0x18000;
-        tbl = _yi_g_YiClutOffsetsMode34;
+        tbl = g_YiClutOffsetsMode34;
         g_YiClutAllocSplit = 0x20;
         break;
     case 4:
         addr = 0x82000;
         g_YiClutAllocSplit = 0x10;
-        tbl = _yi_g_YiClutOffsetsMode34;
+        tbl = g_YiClutOffsetsMode34;
         break;
     }
     sub = 0;
@@ -260,22 +257,22 @@ void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode)
     switch (o->mode) {
     case 2:
         addr = 0xB4000;
-        tbl = _yi_g_YiClutOffsetsMode2;
+        tbl = g_YiClutOffsetsMode2;
         g_YiClutAllocSplit = 0x20;
         break;
     case 3:
         addr = 0x18000;
-        tbl = _yi_g_YiClutOffsetsMode34;
+        tbl = g_YiClutOffsetsMode34;
         g_YiClutAllocSplit = 0x20;
         break;
     case 4:
         addr = 0x82000;
-        tbl = _yi_g_YiClutOffsetsMode34;
+        tbl = g_YiClutOffsetsMode34;
         g_YiClutAllocSplit = 0x10;
         break;
     default:
         addr = 0xB4000;
-        tbl = _yi_g_YiClutOffsetsMode2;
+        tbl = g_YiClutOffsetsMode2;
         break;
     }
 

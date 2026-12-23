@@ -32,7 +32,7 @@ retry:
     case 1:
         if (st->w34 <= 0) {
             st->state = 10;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:

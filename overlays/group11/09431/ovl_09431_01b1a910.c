@@ -18,12 +18,12 @@ again:
             break;
         }
         w->state = 10;
-        goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         for (i = 0; i < w->targets->count; i++) {
             ego_vec_init(&w->targetPos[i], &D_01B00B08);
-            ego_chr_get_optpos17(&LASER_TARGET(w->targets, i)->chr, &w->targetPos[i].v);
+            ego_chr_get_optpos17(&w->targets->chrs[i], &w->targetPos[i].v);
             w->targetPos[i].v.w = 1.0f;
             ego_th_tgt_init(&w->ends[i], &D_01B00B08, &w->targetPos[i], 0);
             w->ends[i].f30 = 50.0f;
@@ -65,7 +65,7 @@ again:
         w->sequence++;
         if (w->remaining <= 0) {
             w->state = 10000;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         w->wait = MsRnd() % 6 + 2;
         break;

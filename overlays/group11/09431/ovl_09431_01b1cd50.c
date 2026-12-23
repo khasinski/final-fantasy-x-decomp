@@ -12,14 +12,14 @@ loop:
     switch (arc->state) {
     case 0:
         arc->state = 0x10;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x10:
         query.path = &arc->path;
         EgoThCst_get_flag_800(&query);
         if (query.arrived) {
             arc->state = 0x50;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -30,7 +30,7 @@ loop:
     case 0x51:
         if (arc->timer <= 0) {
             arc->state = 0x80;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -47,7 +47,7 @@ loop:
         arc->path.f2C -= 0.125f;
         if (arc->timer <= 0) {
             arc->state = 0x1000;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
