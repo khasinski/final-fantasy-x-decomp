@@ -9,7 +9,6 @@ extern int D_01B09010;
 extern void *D_01B09014;
 extern EffectScript D_01B09018;
 extern void *D_01B0909C;
-extern u8 D_01B0EA20[];
 extern u8 D_01B71000[];
 
 extern void MsEffectTerminate(int);
@@ -34,15 +33,15 @@ void slice_dice_particle_task(P8Task *);
 int slice_dice_scene_start(void)
 {
     u8 *base = D_01B71000;
-    P8PppMgr *ctx = &D_01B08FD0;
+    P8PppMgr *particles = &D_01B08FD0;
     P8Task *t;
 
     D_01B09014 = base + 0x40000;
     D_01B09010 = 0;
     D_01B0909C = base + 0x140000;
     D_01B09098 = (TargetScene *)(base + 0x190000);
-    ctx->cfg = P8ParticleConfig(D_01B0EA20, 0);
-    particle_mgr_init(ctx, D_01B00040, base, 0x40000);
+    particles->cfg = P8ParticleConfig(D_01B0EA20, 0);
+    particle_mgr_init(particles, D_01B00040, base, 0x40000);
     slice_dice_uw_init_state();
     effect_script_start(&D_01B09018, D_01B00558);
     effect_set_map_color_mod(1);
@@ -56,29 +55,29 @@ int slice_dice_scene_start(void)
     return 0;
 }
 
-void slice_dice_script_task(P8Task *a0)
+void slice_dice_script_task(P8Task *task)
 {
-    TargetScene *w = D_01B09098;
-    int r0;
-    int r1;
+    TargetScene *scene = D_01B09098;
+    int scriptDone;
+    int motionDone;
 
     shape_draw_work_reset();
     D_01B00884 = D_01B0909C;
-    r0 = effect_script_run(&D_01B09018);
-    r1 = effect_motion_seq_update(&D_01B09078);
-    if (r0 != 0 && r1 != 0) {
-        w->done = 1;
+    scriptDone = effect_script_run(&D_01B09018);
+    motionDone = effect_motion_seq_update(&D_01B09078);
+    if (scriptDone != 0 && motionDone != 0) {
+        scene->done = 1;
         slice_dice_restore_target_weights();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
 void slice_dice_particle_task(P8Task *task)
 {
-    TargetScene *w = D_01B09098;
-    int r = particle_mgr_update(&D_01B08FD0, D_01B09014);
+    TargetScene *scene = D_01B09098;
+    int idle = particle_mgr_update(&D_01B08FD0, D_01B09014);
 
-    if (r == 1 && animated_particle_pool_get_active_count() == 0 && w->done == 1) {
+    if (idle == 1 && animated_particle_pool_get_active_count() == 0 && scene->done == 1) {
         MsEffectTerminate(D_01B08FC8);
     }
 }

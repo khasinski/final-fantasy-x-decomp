@@ -91,12 +91,12 @@ static __inline__ float *normalize_vec(float *dst, void *src)
     return dst;
 }
 
-static __inline__ void call_add_bp(EgoThCst *s0, u8 *p44, float *v)
+static inline void ego_th_cst_add_bp(EgoThCst *node, u8 *position, float *direction)
 {
     MsgF8C0 msg;
-    msg.f00 = s0;
-    msg.f04 = p44;
-    msg.f08 = v;
+    msg.f00 = node;
+    msg.f04 = position;
+    msg.f08 = direction;
     EgoThCst_add_bp(&msg);
 }
 
@@ -113,7 +113,7 @@ void EgoThCst_visit(CtxF8C0 *a0)
     if (a0->f04 & 1) {
         EgoThCst *s0 = a0->obj;
         if (s0->f54 & 1) {
-            call_add_bp(s0, s0->f44 + 0x20, vec.v);
+            ego_th_cst_add_bp(s0, s0->f44 + 0x20, vec.v);
             s0->f54 &= 0xFE;
         }
         normalize_vec(vec.v, s0->f48 + 0xB0);

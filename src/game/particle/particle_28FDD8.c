@@ -60,7 +60,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     int n;
     int idx0;
     int idx;
-    int old;
+    int last;
     int div;
     int frames;
     u32 time;
@@ -135,11 +135,12 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     idx = w->index;
     idx0 = idx;
     pts = w->points;
+    last = TAIL_POINTS - 1;
     sceVu0CopyVector(&wk.current, &pts[idx]);
     idx++;
     sceVu0CopyVector(&wk.previous, &wk.current);
     rest = step;
-    if (idx0 == TAIL_POINTS - 1) {
+    if (idx0 == last) {
         idx = 0;
     }
     sceVu0CopyVector(&wk.next, &pts[idx]);
@@ -155,11 +156,11 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     if (ev->tail.drawFirst == 0) {
         goto skip; /* goto: enter the rotated draw loop after the first draw */
     }
-    for (;;) {
+    while (1) {
         seed = (seed * 0x80D + 7) & 0xFFFF;
         r = (float)seed / 65535.0f;
         shape = shapePacketAt(anm, anm->frames[((time + seed) / div) % frames].offset);
-        VU0_KE_FTOI0_SB4(&wk.shape.draw.color.channel[0], &wk.color);
+        keVecToBytes(&wk.shape.draw.color.channel[0], &wk.color);
         r = 1.0f - r * ev->tail.scaleVariation;
         wk.tmp.x = t * r;
         VU0_TAIL_AXES_POS(&wk.tmp);
@@ -176,13 +177,13 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         VU0_TAIL_LOAD_STATE(buf);
     skip:
         if (n == 0) {
-            goto done; /* DEBT(GOTO): structured if/loop likely original */
+            break;
         }
-        VU0_KE_SUB_XYZW(&wk.color, &wk.color, &wk.colorStep);
+        keVecSub(&wk.color, &wk.color, &wk.colorStep);
         step -= dstep;
         t -= dt;
         if (step <= 0.0f) {
-            goto done; /* DEBT(GOTO): structured if/loop likely original */
+            break;
         }
         for (;;) {
             if (step <= acc) {
@@ -192,10 +193,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
                 acc -= step;
                 break;
             }
-            /* DEBT(ORDER): the old index in a variable of its own gives the original's move/xori/addiu order */
-            old = idx;
-            idx++;
-            if (old == TAIL_POINTS - 1) {
+            if (idx++ == last) {
                 idx = 0;
             }
             if (idx == idx0) {

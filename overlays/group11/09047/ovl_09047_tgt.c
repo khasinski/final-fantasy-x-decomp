@@ -41,11 +41,21 @@ void ego_targets_update_btl_pos(void)
     }
 }
 
+static inline void init_root_transform(EgoStdMat *obj, EgoVec *pos, EgoIVec *rot, EgoVec *scale)
+{
+    EgoStdMatInit link;
+    link.obj = obj;
+    link.ringParent = 0;
+    link.parent = 0;
+    link.n0 = pos;
+    link.n1 = rot;
+    link.n2 = scale;
+    func_01B08798(&link);
+}
+
 void ego_root_mat_init(void)
 {
     EgoNodeArg arg;
-    EgoStdMatInit link;
-    EgoStdMatInit *lp; /* DEBT(FAKE): fields 0x0C..0x14 are stored through a separate pointer register */
 
     arg.node = &D_01B00600;
     arg.flag = 0;
@@ -70,14 +80,7 @@ void ego_root_mat_init(void)
     D_01B00630.v.z = 1.0f;
     D_01B00630.v.w = 1.0f;
 
-    lp = &link;
-    link.obj = &D_01B00690;
-    lp->n0 = &D_01B00600;
-    lp->n1 = &D_01B00660;
-    lp->n2 = &D_01B00630;
-    link.ringParent = 0;
-    link.parent = 0;
-    func_01B08798(lp);
+    init_root_transform(&D_01B00690, &D_01B00600, &D_01B00660, &D_01B00630);
 }
 
 void ego_targets_init_battle(int id)
