@@ -1318,7 +1318,7 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
     u32 stackPad[8]; /* DEBT(PADDING): 0x0..0x1F($sp) — preserve original 0x150 stack frame */
     u8 mtxBuf[0x80]; /* 0x20..0x9F($sp) */
     volatile u_long128 savedT9; /* volatile: 0xA0..0xAF($sp) slot spilled/restored directly by inline asm across func_002B37A0 */
-    register uptr vcnt __asm__("$16"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    uptr vcnt;
     u8 *nbS1;
     OmdH *omd;
     register sptr ncnt __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -1365,17 +1365,13 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
         __asm__("" :  : "r"(nb)); /* DEBT(ORDER): keep buffer stores before flag check */
         flags = reqBuf->flags;
         if (!(flags & 0x40)) {
-            {
-                u32 omd0 = omd->flag;
-                if ((flags | omd0) & 0x400) {
-                    OP_MD_TRANSFORM_VERTS_DUAL(omd, reqBuf, spr2);
-                } else {
-                    OP_MD_TRANSFORM_VERTS_ONE8(omd, reqBuf, spr2);
-                }
+            if ((flags | omd->flag) & 0x400) {
+                OP_MD_TRANSFORM_VERTS_DUAL(omd, reqBuf, spr2);
+            } else {
+                OP_MD_TRANSFORM_VERTS_ONE8(omd, reqBuf, spr2);
             }
             if (omd->nc != 0) {
-                u32 f20 = flags & 0x20;
-                if (f20 == 0) {
+                if (!(flags & 0x20)) {
                     nbS1 = MODEL_RENDER(spr)->normals;
                     op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                     OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
@@ -1464,7 +1460,7 @@ next_prim:
                 goto lit_tri_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
-        OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
+        OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr2, vtxBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT3:
@@ -1492,7 +1488,7 @@ next_prim:
                 goto lit_tri_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
-        OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
+        OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr2, vtxBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_G4:
@@ -1513,7 +1509,7 @@ next_prim:
                 goto lit_quad_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
-        OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
+        OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr2, vtxBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case OMD_GT4:
@@ -1535,7 +1531,7 @@ next_prim:
                 goto lit_quad_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
-        OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
+        OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr2, vtxBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x20:
@@ -1560,7 +1556,7 @@ next_prim:
                 st->submittedTriangles = tmp2 + count;
             }
         }
-        OP_MD_DRAW_DIRECT_TRI_UNTEX_20(prim, count, spr2, vtxBuf, normBuf);
+        OP_MD_DRAW_DIRECT_TRI_UNTEX_20(prim, count, spr2, vtxBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x22:
