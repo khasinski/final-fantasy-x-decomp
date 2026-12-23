@@ -12,7 +12,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern void effect_color_flash_start(ColorTrack *, int);
 extern void effect_zoom_blur_start(Burst *, int);
 
-void func_01B01590(void)
+void shiva_summon_short_cloak_burst_start(void)
 {
     Scene9642 *w = D_01B09148;
     P8PObj *p;

@@ -14,7 +14,7 @@ extern Obj9B0 D_01B009B0;
 
 extern void *effect_chr_alloc_with_mgrp(int);
 
-int func_01B014C0(void)
+int shiva_summon_short_alloc_cloak(void)
 {
     Obj9B0 *o = &D_01B009B0;
     void *h;

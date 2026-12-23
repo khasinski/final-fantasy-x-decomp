@@ -19,7 +19,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern void effect_target_set_visible_appear(int, int);
 extern void effect_target_set_org_mtx(int, void *);
 
-void func_01B011A8(void)
+void shiva_summon_short_init_state(void)
 {
     VecF v0;
     VecF v1;

@@ -3987,3 +3987,20 @@ overlays/group11/09630/ovl_09630_4200.c	func_01B04200	shiva_summon_crystal_draw_
 overlays/group11/09630/ovl_09630_4200.c	func_01B04380	dark_shiva_summon_crystal_draw_start	Frees ice pillar emitter, configures crystal mesh transform around Dark Shiva (poses[0]), and enqueues crystal draw task.
 overlays/group11/09630/ovl_09630_01b045f8.c	func_01B045F8	shiva_summon_crystal_draw_stop	Frees active shiva_summon_crystal_draw_task.
 overlays/group11/09630/ovl_09630_4640.c	func_01B04640	dark_shiva_summon_cloak_burst_start	Spawns three angled ice burst emitters, binds cloak prop (target 2) to Dark Shiva (poses[0]), and triggers flash and zoom blur.
+overlays/group11/09642/ovl_09642_0cc0.c	ovl_09642_0cc0	shiva_summon_short_effect_init	Initializes short Shiva Summon overlay, clears VRAM, starts loading cloak prop 0x3013, and cues OEF2 assets and streams 2 and 3.
+overlays/group11/09642/ovl_09642_0f00.c	func_01B00F00	shiva_summon_short_load_cloak	Starts async character load for Shiva Summon cloak prop 0x3013.
+overlays/group11/09642/ovl_09642_0f00.c	func_01B00F08	shiva_summon_short_poll_cloak	Polls whether cloak prop 0x3013 finished loading via effect_chr_load_poll.
+overlays/group11/09642/ovl_09642_0f30.c	func_01B00F30	shiva_summon_short_scene_start	Carves short Shiva Summon work arena, initializes P8 mgr, camera, dual EffectScripts, and script/particle tasks.
+overlays/group11/09642/ovl_09642_1058.c	func_01B01058	shiva_summon_short_script_task	Runs short Shiva Summon dual EffectScripts, updates 3 transforms and motion sequences, and frees task when finished.
+overlays/group11/09642/ovl_09642_1140.c	func_01B01140	shiva_summon_particle_task	Updates Shiva Summon P8 particle manager and calls MsEffectTerminate once finished.
+overlays/group11/09642/ovl_09642_11a8.c	func_01B011A8	shiva_summon_short_init_state	Initializes Yuna and Shiva transforms, emission/restore positions, and 3 motion sequences for short Shiva Summon.
+overlays/group11/09642/ovl_09642_1358.c	func_01B01358	shiva_summon_camera_init	Initializes camera slot 0 transform matrix aligned to Yuna heading and poses[0].position.
+overlays/group11/09642/ovl_09642_13c8.c	func_01B013C8	shiva_summon_short_scene_cleanup	Disposes cloak prop 0x3013, restores Yuna/Shiva/opponent visibility, weapon hide, focus, blur, and camera.
+overlays/group11/09642/ovl_09642_13c8.c	func_01B014A0	shiva_summon_short_scene_cleanup_cb	Callback wrapper invoking shiva_summon_short_scene_cleanup and returning 0.
+overlays/group11/09642/ovl_09642_14c0.c	func_01B014C0	shiva_summon_short_alloc_cloak	Allocates Shiva Summon cloak prop 0x3013 into target slot 1 and disables clipping.
+overlays/group11/09642/ovl_09642_1510.c	func_01B01510	shiva_summon_short_fade_blur_in	Starts 1-frame gray fade-in, 150-frame screen blur, and sets camera focus depths for short Shiva Summon.
+overlays/group11/09642/ovl_09642_1590.c	func_01B01590	shiva_summon_short_cloak_burst_start	Spawns three angled ice burst emitters, binds cloak prop (target 1) to Shiva at restorePosition, and triggers flash and zoom blur.
+overlays/group11/09642/ovl_09642_18e0.c	func_01B018E0	shiva_summon_short_cloak_drop_start	Raises cloak prop (poses[2]) Y by -30, frees the three ice burst emitters, sets 20 sparkle emission frames, and adjusts focus.
+overlays/group11/09642/ovl_09642_1970.c	func_01B01970	shiva_summon_short_cloak_sparkle_step	Translates cloak prop (poses[2]) laterally and emits two sparkle particles per frame from random bones of target 1.
+overlays/group11/09642/ovl_09642_1b88.c	func_01B01B88	shiva_summon_short_yuna_reposition_fade_out	Turns and offsets Yuna and cloak prop (target 1 / poses[2]) and fades screen desaturation back out.
+overlays/group11/09642/ovl_09642_1ce0.c	func_01B01CE0	summon_hide_yuna_weapon	Hides Yuna's staff weapon effect via Ch_SetHideEffect(handle, 1).

@@ -6,7 +6,7 @@ extern Scene9642 *D_01B09148;
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
-void func_01B01510(void)
+void shiva_summon_short_fade_blur_in(void)
 {
     u8 *p = (u8 *)D_01B09148;
     BlurTrack *blur;

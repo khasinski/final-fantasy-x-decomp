@@ -23,7 +23,7 @@ extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
 extern int effect_script_run(EffectScript *);
 
-void func_01B01058(P8Task *a0)
+void shiva_summon_short_script_task(P8Task *a0)
 {
     Scene9642 *w = D_01B09148;
     int r;
