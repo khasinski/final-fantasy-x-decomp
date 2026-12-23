@@ -16,27 +16,15 @@ void yiColor_TransformMulAdd(u32 *dst, u32 *src, const float *mul, const float *
 void yiPalette_Update(void *arg)
 {
     YiRenderWork *ctx = arg;
+    int i;
 
     switch (ctx->paletteMode) {
-    case 4: {
-        /* DEBT(ORDER): form the upper address once and use signed load displacements. */
-        enum { paletteOffset = offsetof(YiRenderWork, palette), page = paletteOffset & ~0x7FFF };
-        u8 *base = (u8 *)ctx + page;
-#define HSV_PARAMS ((YiPaletteTransform *)(base + (paletteOffset - page)))->hsv
-        u8 *dst = (u8 *)ctx + offsetof(YiRenderWork, output[0].colors);
-        u8 *src = (u8 *)ctx + offsetof(YiRenderWork, source[0].colors);
-        s32 i = YI_PALETTE_COUNT - 1;
-
-        do {
-            i--;
-            EE_PROTO(void (*)(void *, const void *, int, double, double, double, double), op_map_hsv)(dst, src, YI_PALETTE_COLORS,
-                HSV_PARAMS[0], HSV_PARAMS[1], HSV_PARAMS[2], HSV_PARAMS[3]);
-            src += sizeof(YiPaletteRow);
-            dst += sizeof(YiPaletteRow);
-        } while (i >= 0);
-#undef HSV_PARAMS
+    case 4:
+        for (i = 0; i < YI_PALETTE_COUNT; i++) {
+            EE_PROTO(void (*)(void *, const void *, int, double, double, double, double), op_map_hsv)(ctx->output[i].colors, ctx->source[i].colors, YI_PALETTE_COLORS,
+                ctx->palette.hsv[0], ctx->palette.hsv[1], ctx->palette.hsv[2], ctx->palette.hsv[3]);
+        }
         break;
-    }
     case 8:
         yiPalette_TransformAll(ctx);
         break;
@@ -560,8 +548,6 @@ void yiPalette_TransformAll(YiRenderWork *sys)
         }
     }
 }
-
-void yiColor_ScaleContrast(void *dst, void *src, int n, float scale);
 
 int yiPalette_ApplyFadeContrast(YiRenderWork *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
 {

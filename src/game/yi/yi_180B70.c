@@ -722,6 +722,14 @@ static inline int yiSplit_clip(float (*pts)[4], float *min, float *max, float *m
     return 0;
 }
 
+/* The colours of the three corners of a triangle, from one VU word per channel */
+static inline void yi_vu_colors(u8 (*rgba)[4], YiVuQ *v)
+{
+    rgba[0][0] = v[0].w[0]; rgba[0][1] = v[0].w[1]; rgba[0][2] = v[0].w[2]; rgba[0][3] = v[0].w[3];
+    rgba[1][0] = v[1].w[0]; rgba[1][1] = v[1].w[1]; rgba[1][2] = v[1].w[2]; rgba[1][3] = v[1].w[3];
+    rgba[2][0] = v[2].w[0]; rgba[2][1] = v[2].w[1]; rgba[2][2] = v[2].w[2]; rgba[2][3] = v[2].w[3];
+}
+
 int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1, u32 *size2, float *mtx, float *min, float *max, int flag)
 {
     YiOmdHdr hdr;
@@ -910,24 +918,17 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
             }
             if (has_tex != 0) {
                 for (i = 0; i < vu[0].w[0]; i++) {
-                    YiVuQ *pc;
-                    YiVuQ *pv;
-
                     tt.pad12 = 0;
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x7F;
                     }
-                    pc = (YiVuQ *)(col_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
-                    tt.rgba[0][0] = pc[0].w[0]; tt.rgba[0][1] = pc[0].w[1]; tt.rgba[0][2] = pc[0].w[2]; tt.rgba[0][3] = pc[0].w[3];
-                    tt.rgba[1][0] = pc[1].w[0]; tt.rgba[1][1] = pc[1].w[1]; tt.rgba[1][2] = pc[1].w[2]; tt.rgba[1][3] = pc[1].w[3];
-                    tt.rgba[2][0] = pc[2].w[0]; tt.rgba[2][1] = pc[2].w[1]; tt.rgba[2][2] = pc[2].w[2]; tt.rgba[2][3] = pc[2].w[3];
+                    yi_vu_colors(tt.rgba, &vu[col_idx]);
                     col_idx += 3;
                     tt.uv[0][0] = vu[uv_idx].w[0]; tt.uv[0][1] = vu[uv_idx].w[1];
                     tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
                     tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
-                    pv = (YiVuQ *)(pos_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[pos_idx] */
-                    if (yiSplit_clip(pts, min, max, mtx, pv, 0)) {
+                    if (yiSplit_clip(pts, min, max, mtx, &vu[pos_idx], 0)) {
                         tt.idx[0] = dst1->h12++;
                         tt.idx[1] = dst1->h12++;
                         tt.idx[2] = dst1->h12++;
@@ -999,20 +1000,13 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                 }
             } else {
                 for (i = 0; i < vu[0].w[0]; i++) {
-                    YiVuQ *pc;
-                    YiVuQ *pv;
-
                     ct.pad12 = 0;
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x80;
                     }
-                    pc = (YiVuQ *)(col_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
-                    ct.rgba[0][0] = pc[0].w[0]; ct.rgba[0][1] = pc[0].w[1]; ct.rgba[0][2] = pc[0].w[2]; ct.rgba[0][3] = pc[0].w[3];
-                    ct.rgba[1][0] = pc[1].w[0]; ct.rgba[1][1] = pc[1].w[1]; ct.rgba[1][2] = pc[1].w[2]; ct.rgba[1][3] = pc[1].w[3];
-                    ct.rgba[2][0] = pc[2].w[0]; ct.rgba[2][1] = pc[2].w[1]; ct.rgba[2][2] = pc[2].w[2]; ct.rgba[2][3] = pc[2].w[3];
+                    yi_vu_colors(ct.rgba, &vu[col_idx]);
                     col_idx += 3;
-                    pv = (YiVuQ *)(pos_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[pos_idx] */
-                    if (yiSplit_clip(pts, min, max, mtx, pv, 1)) {
+                    if (yiSplit_clip(pts, min, max, mtx, &vu[pos_idx], 1)) {
                         ct.idx[0] = dst1->h12++;
                         ct.idx[1] = dst1->h12++;
                         ct.idx[2] = dst1->h12++;
@@ -1278,24 +1272,17 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
             }
             if (has_tex != 0) {
                 for (i = 0; i < cnt; i++) {
-                    YiVuQ *pc;
-                    YiVuQ *pv;
-
                     tt.pad12 = 0;
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x7F;
                     }
-                    pc = (YiVuQ *)(col_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
-                    tt.rgba[0][0] = pc[0].w[0]; tt.rgba[0][1] = pc[0].w[1]; tt.rgba[0][2] = pc[0].w[2]; tt.rgba[0][3] = pc[0].w[3];
-                    tt.rgba[1][0] = pc[1].w[0]; tt.rgba[1][1] = pc[1].w[1]; tt.rgba[1][2] = pc[1].w[2]; tt.rgba[1][3] = pc[1].w[3];
-                    tt.rgba[2][0] = pc[2].w[0]; tt.rgba[2][1] = pc[2].w[1]; tt.rgba[2][2] = pc[2].w[2]; tt.rgba[2][3] = pc[2].w[3];
+                    yi_vu_colors(tt.rgba, &vu[col_idx]);
                     col_idx += 3;
                     tt.uv[0][0] = vu[uv_idx + 0].w[0]; tt.uv[0][1] = vu[uv_idx + 0].w[1];
                     tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
                     tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
-                    pv = (YiVuQ *)(pos_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[pos_idx] */
-                    if (yiSplit_clip(pts, min, max, mtx, pv, 0)) {
+                    if (yiSplit_clip(pts, min, max, mtx, &vu[pos_idx], 0)) {
                         tt.idx[0] = dst->h12++;
                         tt.idx[1] = dst->h12++;
                         tt.idx[2] = dst->h12++;
@@ -1340,20 +1327,13 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                 }
             } else {
                 for (i = 0; i < cnt; i++) {
-                    YiVuQ *pc;
-                    YiVuQ *pv;
-
                     ct.pad12 = 0;
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x80;
                     }
-                    pc = (YiVuQ *)(col_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
-                    ct.rgba[0][0] = pc[0].w[0]; ct.rgba[0][1] = pc[0].w[1]; ct.rgba[0][2] = pc[0].w[2]; ct.rgba[0][3] = pc[0].w[3];
-                    ct.rgba[1][0] = pc[1].w[0]; ct.rgba[1][1] = pc[1].w[1]; ct.rgba[1][2] = pc[1].w[2]; ct.rgba[1][3] = pc[1].w[3];
-                    ct.rgba[2][0] = pc[2].w[0]; ct.rgba[2][1] = pc[2].w[1]; ct.rgba[2][2] = pc[2].w[2]; ct.rgba[2][3] = pc[2].w[3];
+                    yi_vu_colors(ct.rgba, &vu[col_idx]);
                     col_idx += 3;
-                    pv = (YiVuQ *)(pos_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[pos_idx] */
-                    if (yiSplit_clip(pts, min, max, mtx, pv, 1)) {
+                    if (yiSplit_clip(pts, min, max, mtx, &vu[pos_idx], 1)) {
                         u8 *e;
 
                         ct.idx[0] = dst->h12++;
