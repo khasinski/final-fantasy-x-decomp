@@ -1917,43 +1917,17 @@ int Native_01d7_CdQueueSector(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 s32 Native_01d8_VibrateStartLevel(Actor *actor, AtelOpState *op, ScriptCtx *ctx) {
-    s32 channel;
-    s32 duration;
-    s32 start;
-    /* DEBT(REG): retain the target strength in s3 across the remaining stack pops. */
-    register s32 target __asm__("$19");
-    s32 slot;
-    s32 slotIndex;
-    s32 channelIndex;
-    s32 startStrength;
-    s32 targetStrength;
+    s32 duration = AtelPopStackInteger(actor, ctx);
+    s32 target = AtelPopStackInteger(actor, ctx);
+    s32 start = AtelPopStackInteger(actor, ctx);
+    s32 channel = AtelPopStackInteger(actor, ctx);
+    s32 slot = AtelPopStackInteger(actor, ctx);
 
-    duration = AtelPopStackInteger(actor, ctx);
-    target = AtelPopStackInteger(actor, ctx);
-    start = AtelPopStackInteger(actor, ctx);
-    channel = AtelPopStackInteger(actor, ctx);
-    slot = AtelPopStackInteger(actor, ctx);
-    if (slot >= 0) {
-        slotIndex = (slot >= 8) ? 7 : slot;
-    } else {
-        slotIndex = 0;
-    }
-    if (channel >= 0) {
-        channelIndex = (channel >= 2) ? 1 : channel;
-    } else {
-        channelIndex = 0;
-    }
-    if (start >= 0) {
-        startStrength = (start >= 0x80) ? 0x7F : start;
-    } else {
-        startStrength = 0;
-    }
-    if (target >= 0) {
-        targetStrength = (target >= 0x80) ? 0x7F : target;
-    } else {
-        targetStrength = 0;
-    }
-    Vibrate_StartLevel(slotIndex, channelIndex, startStrength, targetStrength, duration);
+    slot = slot < 0 ? 0 : slot > 7 ? 7 : slot;
+    channel = channel < 0 ? 0 : channel > 1 ? 1 : channel;
+    start = start < 0 ? 0 : start > 127 ? 127 : start;
+    target = target < 0 ? 0 : target > 127 ? 127 : target;
+    Vibrate_StartLevel(slot, channel, start, target, duration);
     return 1;
 }
 
