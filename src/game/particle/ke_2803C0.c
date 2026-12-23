@@ -457,7 +457,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
             sceVu0Normalize(&dir, &dir);
         }
     }
-    for (;;) {
+    while (1) {
         sceVu0SubVector(&d, &tgt, &cur);
         q.dist = KeVu0VecLen(&d);
         if ((q.k != 0.0f && p->r0 < q.dist) || (q.k == 0.0f && q.dist < p->r0)) {
@@ -478,8 +478,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
                 if (fl & 0x80) {
                     fl |= 0x20;
                 }
-                /* DEBT(GOTO): a break here makes ee-gcc rotate the loop (stmt.c expand_end_loop) */
-                goto done;
+                break;
             }
             p = p->next;
             sceVu0CopyVector(&tgt, p->pos);
@@ -494,8 +493,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         i++;
         if (lim2 < i) {
             o->tailIdx = head;
-            /* DEBT(GOTO): as above */
-            goto done;
+            break;
         }
         prev = v;
         if (++head == size) {
@@ -594,7 +592,6 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         }
         KeVu0CopyVecXYZ(&v->dir, &dir);
     }
-done:
     i = o->headIdx;
     head = o->tailIdx;
     if (i < head) {
@@ -851,7 +848,7 @@ int KeAngleXY(float *v, float *out)
     float a;
     double t;
 
-    a = x * y; /* DEBT(FAKE): the product shares the result variable (register steering) */
+    a = x * y;
     if (a > 0.0f) {
         a = -3.1415927f;
         if (x > 0.0f) {
@@ -1757,7 +1754,7 @@ void KeThBPTail_Step(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
         }
     } else {
         while (o != 0) {
-            if ((*(u64 *)&o->activeTail & 0x0840000000000000ULL) == 0x0800000000000000ULL) { /* DEBT(TYPE): 64-bit mask on activeTail..flags (bits 0x0840 of flags) */
+            if ((o->flags & 0x800) && !(o->flags & 0x40)) {
                 T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->tailPosition);
                 ScriptWork *m;
                 if (e != 0) {
@@ -1883,9 +1880,9 @@ void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_
         return;
     }
     res = g_PppCurrentHeapMgr;
-    directionGroup = (T6_LtGrp *)(ev->directionGroup * sizeof(T6_LtGrp) + (uptr)res->grp); /* DEBT(CAST): preserve the EE add operand order for the direction group */
     nextPoint = SLOT_WORK(u16, base, ctx, 0);
-    directionPoints = DISC_PTR(T6_LtPt, res->res[directionGroup->res].pts);
+    directionPoints = DISC_PTR(T6_LtPt, res->res[res->grp[ev->directionGroup].res].pts);
+    directionGroup = &res->grp[ev->directionGroup];
     positionGroup = &res->grp[ev->positionGroup];
     positionPoints = base->pts;
     if (positionGroup->n != directionGroup->n) {

@@ -529,11 +529,9 @@ void pppRefract_BuildPackets(Req6630 *req)
     PPP_REFRACT_INIT_VU0(req->x10, req->x14, req, spr, req->x30, req->x34);
 
     do {
+        u8 *tri = hdr + 0x10;
         s16 count = *(s16 *)(hdr + 2);
-        u8 *tri;
 
-        __asm__(""); /* DEBT(ORDER): keep lh count before hdr[1] branch */
-        tri = hdr + 0x10;
         if (hdr[1] != 0) {
             break;
         }

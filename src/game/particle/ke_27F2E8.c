@@ -18,19 +18,20 @@ void KeLnsShpPlay_Step(ParticleShapePlayer *p)
 {
     ParticleFrameCursor *pos = p->pos;
     ShapeFrame *key;
-    union { u8 b; } prev; /* DEBT(TYPE): preserve the previous byte without an extra zero extension. */
+    u8 prev;
 
     pos->elapsed += 0x200;
-    key = &DISC_PTR(ShapeAnimation, *p->anim)->frames[pos->frame.index];
+    key = &DISC_PTR(ShapeAnimation, *p->anim)->frames[pos->frame.word & 0xFF];
     if ((s16)pos->elapsed >= key->duration) {
         pos->elapsed -= key->duration;
-        prev.b = pos->frame.index++;
+        prev = pos->frame.index;
+        pos->frame.index = prev + 1;
         if (pos->frame.index >= DISC_PTR(ShapeAnimation, *p->anim)->packetCount) {
             if (key->flags & 0x80) {
                 pos->frame.index = 0;
                 pos->elapsed = 0;
             } else {
-                pos->frame.index = prev.b;
+                pos->frame.index = prev;
                 pos->elapsed = 0;
             }
         }

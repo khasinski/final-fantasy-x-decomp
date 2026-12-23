@@ -331,23 +331,21 @@ void pppDrawShapeFieldEmit(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
     int i;
-    int delay = s->delay;
 
-    if (delay == 0) {
-        __asm__("" : "+r"(delay)); /* DEBT(ORDER): separate the zero delay test from the loop counter initialization */
-        for (i = 0; i < k->draw.burst; i++) {
-            Particle *p = &s->parts[s->next];
-            pppDrawShapeFieldInitParticle(p, k, s);
-            VU0_STORE_UNIT_W(&p->position);
-            KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
-            if (++s->next >= (u32)k->count) {
-                s->next = 0;
-            }
-        }
-        delay = k->draw.interval;
+    if (s->delay != 0) {
+        s->delay--;
+        return;
     }
-    s->delay = delay - 1;
-    __asm__(""); /* DEBT(ORDER): store the delay before restoring ra */
+    for (i = 0; i < k->draw.burst; i++) {
+        Particle *p = &s->parts[s->next];
+        pppDrawShapeFieldInitParticle(p, k, s);
+        VU0_STORE_UNIT_W(&p->position);
+        KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
+        if (++s->next >= (u32)k->count) {
+            s->next = 0;
+        }
+    }
+    s->delay = k->draw.interval - 1;
 }
 
 
