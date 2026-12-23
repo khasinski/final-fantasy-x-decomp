@@ -56,7 +56,7 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B013D0(Slot80 *p)
+int home_outside_part1_update(Slot80 *p)
 {
     float k = 0.1f;
     Sg_PLightDefine(0, 19.899818420410156f, -12.199919700622559f, 49.399810791015625f, (float)(int)(D_01B00478[D_01B00DF0.frame] * k), 200, 128, 128, 0);
@@ -75,7 +75,7 @@ int func_01B013D0(Slot80 *p)
     }
     return 1;
 }
-int func_01B01568(Slot80 *p)
+int home_outside_part1_end(Slot80 *p)
 {
     func_01B019A0(D_01B01D30, D_01B00DE8);
     Sg_PLightDispose();
@@ -84,7 +84,7 @@ int func_01B01568(Slot80 *p)
     return 1;
 }
 
-int func_01B015C0(int a)
+int home_outside_init(int a)
 {
     u8 *base;
     HeapCfg *c;

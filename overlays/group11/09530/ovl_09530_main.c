@@ -55,7 +55,7 @@ int func_01B00BB8(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00BC0
+#define SHARED_FN oasis_splash_part0_start
 #define SHARED_S1 func_01B016A0
 #define SHARED_S2 D_01B01A10
 #define SHARED_S3 D_01B00498
@@ -70,7 +70,7 @@ int func_01B00BB8(void)
 #undef SHARED_S4
 #undef SHARED_S5
 
-int func_01B00C70(void)
+int oasis_splash_part0_update(void)
 {
     Ch_ElemGetPos((struct Chr *)D_01B00950, 0x66, 0, (struct Vec4 *)D_01B00B80);
     D_01B00B80[1] -= 0.2f;
@@ -88,7 +88,7 @@ int func_01B00C70(void)
     return 1;
 }
 
-int func_01B00D90(void)
+int oasis_splash_part0_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     _pppAllFreePObject(&D_01B004D0);
@@ -96,7 +96,7 @@ int func_01B00D90(void)
     return 1;
 }
 
-int func_01B00DD8(void)
+int oasis_splash_part1_start(void)
 {
     func_01B016A0(D_01B01A38, D_01B00954);
     g_PppCurrentHeapMgr = &D_01B00498;
@@ -115,7 +115,7 @@ int func_01B00DD8(void)
     return 1;
 }
 
-int func_01B00EA0(void)
+int oasis_splash_part1_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -131,7 +131,7 @@ int func_01B00EA0(void)
     return 1;
 }
 
-int func_01B00FB0(void)
+int oasis_splash_part1_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     _pppAllFreePObject(&D_01B00550);
@@ -139,7 +139,7 @@ int func_01B00FB0(void)
     return 0;
 }
 
-int func_01B00FF0(void)
+int oasis_splash_part2_start(void)
 {
     func_01B016A0(D_01B01A68);
     g_PppCurrentHeapMgr = &D_01B00498;
@@ -158,7 +158,7 @@ int func_01B00FF0(void)
     return 1;
 }
 
-int func_01B010B0(void)
+int oasis_splash_part2_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     MsCopyScreenMatrix(g_pppScreenMatrix);
@@ -174,7 +174,7 @@ int func_01B010B0(void)
     return 1;
 }
 
-int func_01B011C8(void)
+int oasis_splash_part2_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
     _pppAllFreePObject(&D_01B005D0);
@@ -182,7 +182,7 @@ int func_01B011C8(void)
     return 0;
 }
 
-int func_01B01208(int a0)
+int oasis_splash_init(int a0)
 {
     u8 *mem = D_01B3C7A0;
 
@@ -217,7 +217,7 @@ int func_01B01368(void)
     return 1;
 }
 
-int func_01B01370(void)
+int oasis_splash_ready_check(void)
 {
     if (D_01B00470 == 0) {
         if (op_et_cue_busy_check(0x2000) != 0) {
@@ -238,7 +238,7 @@ int func_01B01370(void)
     return D_01B00478;
 }
 
-void func_01B01418(void)
+void oasis_splash_busy_wait(void)
 {
     int i;
 
@@ -255,7 +255,7 @@ void func_01B01418(void)
     do { i--; } while (i != 0);
 }
 
-int func_01B014E8(void)
+int oasis_splash_update(void)
 {
     int pad[4]; /* DEBT(PADDING): match 0x20 stack frame */
     if (Sg_GetCurExecFrames() == 0 || D_01B00478 == 0) {

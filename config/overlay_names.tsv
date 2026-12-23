@@ -4909,3 +4909,23 @@ overlays/group11/09614/ovl_09614_d248.c	ovl_09614_d248	dark_ixion_summon_scene_t
 overlays/group11/09614/ovl_09614_01b0eb50.c	func_01B0EB50	dark_ixion_summon_init	Dark Ixion Summon overlay init (without WOT trigger).
 overlays/group11/09614/ovl_09614_01b0ed78.c	func_01B0ED78	dark_ixion_summon_cleanup	Resets Dark Ixion summon character draw situation without op_wot_triger.
 overlays/group11/09614/ovl_09614_01b10060.c	func_01B10060	EgdBlur_init_zero_flag	EgdBlur constructor setting flag f24 = 0 (same as Batch 145).
+overlays/group11/09530/ovl_09530_main.c	func_01B00BC0	oasis_splash_part0_start	Starts Event Oasis Splash part 0 particle emitter.
+overlays/group11/09530/ovl_09530_main.c	func_01B00C70	oasis_splash_part0_update	Updates part 0 splash emitter tracking character bone 0x66.
+overlays/group11/09530/ovl_09530_main.c	func_01B00D90	oasis_splash_part0_end	Frees part 0 splash particle objects.
+overlays/group11/09530/ovl_09530_main.c	func_01B00DD8	oasis_splash_part1_start	Starts Event Oasis Splash part 1 emitter at character optpos 6.
+overlays/group11/09530/ovl_09530_main.c	func_01B00EA0	oasis_splash_part1_update	Updates part 1 splash emitter near optpos 6.
+overlays/group11/09530/ovl_09530_main.c	func_01B00FB0	oasis_splash_part1_end	Frees part 1 splash particle objects.
+overlays/group11/09530/ovl_09530_main.c	func_01B00FF0	oasis_splash_part2_start	Starts Event Oasis Splash part 2 emitter at character optpos 6.
+overlays/group11/09530/ovl_09530_main.c	func_01B010B0	oasis_splash_part2_update	Updates part 2 splash emitter near optpos 6.
+overlays/group11/09530/ovl_09530_main.c	func_01B011C8	oasis_splash_part2_end	Frees part 2 splash particle objects.
+overlays/group11/09530/ovl_09530_main.c	func_01B01208	oasis_splash_init	Event Oasis Splash overlay init: initializes OEF2, PPP env, two timed rings, and bind PC 0.
+overlays/group11/09530/ovl_09530_main.c	func_01B01370	oasis_splash_ready_check	Polls texture cue, signals MsEffectReady, and waits for motion level trigger.
+overlays/group11/09530/ovl_09530_main.c	func_01B01418	oasis_splash_busy_wait	Executes five 1,000,000-iteration delay loops.
+overlays/group11/09530/ovl_09530_main.c	func_01B014E8	oasis_splash_update	Main frame update stepping timed rings 1/2 and terminating on AtelGetEffectFlag(3).
+overlays/group11/09567/ovl_09567a.c	func_01B00FC0	home_outside_part0_start	Starts Event Home Outside part 0 emitter on character bone and populates random table.
+overlays/group11/09567/ovl_09567a.c	func_01B01148	home_outside_part0_update	Updates Event Home Outside part 0 emitter tracking character bone.
+overlays/group11/09567/ovl_09567a.c	func_01B01208	home_outside_part0_end	Frees Event Home Outside part 0 particle objects.
+overlays/group11/09567/ovl_09567a.c	func_01B01258	home_outside_part1_start	Starts Event Home Outside part 1 flame emitter and allocates point light 0.
+overlays/group11/09567/ovl_09567b.c	func_01B013D0	home_outside_part1_update	Updates flickering point light 0 radius and loops part 1 flame emitter.
+overlays/group11/09567/ovl_09567b.c	func_01B01568	home_outside_part1_end	Disposes point light and frees part 1 flame particle objects.
+overlays/group11/09567/ovl_09567b.c	func_01B015C0	home_outside_init	Event Home Outside overlay init: initializes OEF2, PPP env, timed ring, and PC2 20/21.
