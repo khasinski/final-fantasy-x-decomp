@@ -24,7 +24,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_motion_particles_hide_caster_task(P8Task *);
 
-int ovl_09210_08f8(void)
+int hide_caster_short_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     u8 *res = g_ovl_res;

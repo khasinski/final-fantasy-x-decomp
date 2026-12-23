@@ -21,7 +21,7 @@ void single_shot_seq_fire_start(W3Task *t);
 void single_shot_seq_launch_ascent(W3Task *t);
 void single_shot_seq_launch_descent(W3Task *t);
 void single_shot_seq_impact_damage_wait(W3Task *t);
-void func_01B00968(W3Task *t);
+void rcef_seq_dispatch_finish(W3Task *t);
 void rcef_seq_task_finish(W3Task *t);
 void single_shot_caster_motion_106_wait(W3Task *t);
 void rcef_seq_reset_caster_and_finish(W3Task *t);
@@ -120,16 +120,16 @@ void single_shot_seq_impact_damage_wait(W3Task *t)
 
     rcefPlaySe(1);
     rcefSetDamage(tgt, 0);
-    rcefTaskSetSeq(task, func_01B00968);
+    rcefTaskSetSeq(task, rcef_seq_dispatch_finish);
     rcefTaskCallSeq(task, rcefTaskWaitOnlyTaskSeq);
 }
 
-void func_01B00968(W3Task *t)
+void rcef_seq_dispatch_finish(W3Task *t)
 {
     W3Task *task = t;
 
     rcefTaskSetSeq(task, rcef_seq_task_finish);
-    rcefTaskCallSeq(task, func_01B00968);
+    rcefTaskCallSeq(task, rcef_seq_dispatch_finish);
 }
 
 void rcef_seq_task_finish(W3Task *t)

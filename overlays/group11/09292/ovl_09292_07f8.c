@@ -23,7 +23,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-int ovl_09292_07f8(void) {
+int transform_scene_init(void) {
     u8 *base = g_ovl_buf;
     int delay;
     int i;

@@ -27,7 +27,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
 
-int ovl_09226_09b8(void)
+int sonic_boom_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     u8 *res = g_ovl_res;

@@ -56,7 +56,7 @@ extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-int ovl_09343_0988(void)
+int ochu_dance_scene_init(void)
 {
     float pos0[4];
     float pos1[4];

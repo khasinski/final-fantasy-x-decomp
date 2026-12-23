@@ -101,7 +101,7 @@ extern void func_01B03580(void *);
 extern void func_01B03478(void *);
 extern void EgoListItm_unlink(void *);
 
-void ovl_09203_1858(OvlTask_09203_1858 *task)
+void ego_effect_scene_task(OvlTask_09203_1858 *task)
 {
     union {
         OvlArgs4 a4;

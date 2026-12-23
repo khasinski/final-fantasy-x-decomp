@@ -5682,3 +5682,29 @@ overlays/group11/09164/ovl_09164_0a38.c	ovl_09164_0a38	esuna_scene_init	Esuna/Re
 overlays/group11/09165/ovl_09165_0a10.c	ovl_09165_0a10	esuna_uw_scene_init	Underwater Esuna/Remedy scene init configuring particle mgr, gray screen fade, and particle poll.
 overlays/group11/09168/ovl_09168_1298.c	func_01B01298	opus_ovl_part_bind_callbacks	Shared [9168, 9169] binds matching PartBinding entry to opus_ovl_part_bind_data and calls pppCallObjectCallbacks.
 overlays/group11/09170/ovl_09170_09d0.c	ovl_09170_09d0	shell_scene_init	Shell/Lunar Curtain scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09171/ovl_09171_0868.c	ovl_09171_0868	shell_uw_scene_init	Underwater Shell/Lunar Curtain scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09172/ovl_09172_08e0.c	ovl_09172_08e0	protect_scene_init	Protect/Light Curtain scene init configuring particle mgr, gray screen fade, and particle poll.
+overlays/group11/09188/ovl_09188_open_20f8.c	func_01B020F8	auto_life_scene_task	Auto-Life main scene Ego group-effect task driving target buff particles and unlinking.
+overlays/group11/09203/ovl_09203_1858.c	ovl_09203_1858	ego_effect_scene_task	Ego battle-effect main scene task driving effect sequence, detaching node g_ae0, and unlinking.
+overlays/group11/09210/ovl_09210_08f8.c	ovl_09210_08f8	hide_caster_short_scene_init	Scene init configuring particle mgr, 30-frame caster hide timer, motion seq, and hide-caster task.
+overlays/group11/09217/ovl_09217_9828.c	ovl_09217_9828	ego_breath_scene_task	Breath (401D) main scene Ego state-machine task.
+overlays/group11/09221/ovl_09221_0978.c	ovl_09221_0978	ultrasonics_scene_init	Ultrasonics/Shockwave scene init configuring particle mgr, target wave emitters, motion seq, and poll.
+overlays/group11/09226/ovl_09226_09b8.c	ovl_09226_09b8	sonic_boom_scene_init	Sonic Boom scene init configuring particle mgr, wave emitter, motion seq, and particle poll.
+overlays/group11/09229/ovl_09229_particle_slot.c	func_01B00B70	earthquake_debris_alloc	Allocates a free FrameParticle slot from the 128-entry Earthquake debris pool.
+overlays/group11/09231/ovl_09231.c	func_01B006D0	rcef_seq_dispatch_finish	Sets W3Task sequence to rcef_seq_task_finish and dispatches immediately.
+overlays/group11/09233/ovl_09233_0888.c	func_01B00888	sonic_wave_scene_init	Sonic Wave scene init configuring particle mgr, directed target waves, motion seq, and particle poll.
+overlays/group11/09238/ovl_09238.c	func_01B00B30	gastric_juice_chr_overlay_finish	Marks Gastric Juice character-overlay W3Task complete by setting bit 2 of t->flags.
+overlays/group11/09246/ovl_09246_24f8.c	func_01B024F8	tail_scene_task	Tail (406A) main scene Ego state-machine task.
+overlays/group11/09265/ovl_09265_09c0.c	ovl_09265_09c0	elixir_scene_init	Elixir/Megalixir scene init configuring particle mgr, per-target sound seqs, and particle poll.
+overlays/group11/09273/ovl_09273_0880.c	ovl_09273_0880	antidote_scene_init	Antidote scene init configuring particle mgr, per-target sound seqs, and particle poll.
+overlays/group11/09275/ovl_09275_08d0.c	ovl_09275_08d0	soft_scene_init	Soft scene init configuring particle mgr, target sound seq, and particle poll.
+overlays/group11/09277/ovl_09277_0948.c	ovl_09277_0948	eye_drops_scene_init	Eye Drops scene init configuring particle mgr, per-target sound seqs, and particle poll.
+overlays/group11/09291/ovl_09291_08d0.c	ovl_09291_08d0	hundred_thorns_scene_init	Shared [9291, 9703] Hundred Thorns/Staccato scene init configuring particle mgr, sound follower, motion seq, and damage task.
+overlays/group11/09292/ovl_09292_07f8.c	ovl_09292_07f8	transform_scene_init	Shared [9292, 9704] Transform scene init configuring particle mgr, sound follower, motion seq, and poll.
+overlays/group11/09293/ovl_09293_01b01898.c	func_01B01898	dissolve_death_scene_init	Death (6008) scene init configuring particle mgr, simple particle pool, and death_effect_update_task.
+overlays/group11/09299/ovl_09299_scene.c	func_01B01158	timed_effect_flag_update	shared/func_01B01158_09299.inc.c: steps timed effect ring on Atel flag 0 and terminates on flag 1.
+overlays/group11/09301/ovl_09301_1dd8.c	func_01B01DD8	ego_death_scene_task	Death (6030) main scene Ego state-machine task driving dissolve nodes and unlinking.
+overlays/group11/09313/ovl_09313.c	func_01B00E98	gatling_gun_particle_alloc	Allocates an inactive Particle9313 slot from the 128-entry Gatling Gun particle pool.
+overlays/group11/09339/ovl_09339_1498.c	ovl_09339_1498	contamination_scene_task	Contamination/Venom main scene Ego task ending caster motion 20 and unlinking at state 10000.
+overlays/group11/09343/ovl_09343_0988.c	ovl_09343_0988	ochu_dance_scene_init	Ochu Dance scene init configuring particle mgr, blur/light effects, sound follower, motion seq, and poll.
+overlays/group11/09344/ovl_09344.c	func_01B00968	rcef_seq_dispatch_finish	Sets W3Task sequence to rcef_seq_task_finish and dispatches immediately.

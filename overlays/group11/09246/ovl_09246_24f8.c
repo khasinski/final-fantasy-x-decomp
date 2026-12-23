@@ -79,7 +79,7 @@ typedef struct {
 
 /* DEBT(FAKE): This C reconstruction reproduces split overlay addresses,
  * stack-relative message setup and the original LO-to-v0 transfer by hand. */
-void func_01B024F8(Task_09246_24f8 *task)
+void tail_scene_task(Task_09246_24f8 *task)
 {
     register Reg24F8 r2 __asm__("$2");
     register Reg24F8 r3 __asm__("$3");
