@@ -1461,3 +1461,34 @@ overlays/group11/09230/ovl_09230_3e08.c	ovl_09251_3868	ego_mtx_rot_xyz	ovl_9230_
 overlays/group11/09230/ovl_09230_3e08.c	ovl_09251_3a08	ego_mtx_rot_zyx	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles
 overlays/group11/09251/ovl_09251_3868.c	ovl_09251_3868	ego_mtx_rot_xyz	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles
 overlays/group11/09251/ovl_09251_3868.c	ovl_09251_3a08	ego_mtx_rot_zyx	ovl_9230_37a0.inc.c: builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles
+overlays/group11/09240/ovl_09240.c	func_01B005D0	rcef_seq_wait_cue_idle	RCEF initial sequence calling rcefTaskWaitCueIdleSeq before transitioning to ready step
+overlays/group11/09240/ovl_09240.c	func_01B00608	rcef_seq_ready_wait_motion	Calls rcefEffectReady(1) and rcefTaskWaitMotionLevelSeq before spawning status particle
+overlays/group11/09240/ovl_09240.c	func_01B00650	rcef_seq_spawn_target_par_darken	Darkens screen via rcefColorSet(0,0,0,64,15), creates target particle task, and waits 30 frames
+overlays/group11/09240/ovl_09240.c	func_01B006B8	rcef_seq_apply_damage_wait_only	Applies damage via rcefSetDamage(D_00313E50, 0) and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09240/ovl_09240.c	func_01B00708	rcef_seq_restore_color_wait	Calls rcefColorSwap() and waits via rcefTaskWaitColorSeq
+overlays/group11/09240/ovl_09240.c	func_01B00748	rcef_seq_reset_caster_wait_only	Calls rcefResetCasterMotion() and waits via rcefTaskWaitOnlyTaskSeq before task finish
+overlays/group11/09240/ovl_09240.c	func_01B00788	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09240/ovl_09240.c	func_01B00798	rcef_par_target_opt3_scale007	Attaches RcefObj to targets[0] opt 3 at scale 0.07f, plays SE 0, kicks particle 0, and waits for particle end
+overlays/group11/09379/ovl_09379.c	func_01B00558	rcef_seq_wait_cue_idle	RCEF initial sequence calling rcefTaskWaitCueIdleSeq before transitioning to ready step
+overlays/group11/09379/ovl_09379.c	func_01B00590	rcef_seq_ready_wait_motion	Calls rcefEffectReady(1) and rcefTaskWaitMotionLevelSeq before spawning Sleep particle
+overlays/group11/09379/ovl_09379.c	func_01B005D8	rcef_seq_spawn_target_par_tint_purple	Tints screen purple via rcefColorSet(48,0,48,64,15), creates Sleep particle task, and waits 30 frames
+overlays/group11/09379/ovl_09379.c	func_01B00640	rcef_seq_apply_damage_wait_only	Applies damage via rcefSetDamage(D_00313E50, 0) and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09379/ovl_09379.c	func_01B00690	rcef_seq_restore_color_wait	Calls rcefColorSwap() and waits via rcefTaskWaitColorSeq
+overlays/group11/09379/ovl_09379.c	func_01B006D0	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances immediately to rcef_seq_task_finish
+overlays/group11/09379/ovl_09379.c	func_01B00700	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09379/ovl_09379.c	func_01B00710	rcef_par_target_opt3_scale01	Attaches RcefObj to targets[0] opt 3 at scale 0.1f, plays SE 0, kicks particle 0, and waits for particle end
+overlays/group11/09380/ovl_09380.c	func_01B00468	rcef_seq_wait_cue_idle	RCEF initial sequence calling rcefTaskWaitCueIdleSeq before transitioning to ready step
+overlays/group11/09380/ovl_09380.c	func_01B004A0	rcef_seq_ready_wait_motion	Calls rcefEffectReady(1) and rcefTaskWaitMotionLevelSeq before spawning Blind particle
+overlays/group11/09380/ovl_09380.c	func_01B004E8	rcef_seq_spawn_target_par	Creates Blind target particle task without screen tint and waits 30 frames
+overlays/group11/09380/ovl_09380.c	func_01B00538	rcef_seq_apply_damage_wait_only	Applies damage via rcefSetDamage(D_00313E50, 0) and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09380/ovl_09380.c	func_01B00588	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances immediately to rcef_seq_task_finish
+overlays/group11/09380/ovl_09380.c	func_01B005B8	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09380/ovl_09380.c	func_01B005C8	rcef_par_target_opt6_scale006	Attaches RcefObj to targets[0] opt 6 at y=-2.0f and scale 0.06f, plays SE 0, kicks particle 0, and waits for particle end
+overlays/group11/09381/ovl_09381.c	func_01B004B8	rcef_seq_wait_cue_idle	RCEF initial sequence calling rcefTaskWaitCueIdleSeq before transitioning to ready step
+overlays/group11/09381/ovl_09381.c	func_01B004F0	rcef_seq_ready_wait_motion	Calls rcefEffectReady(1) and rcefTaskWaitMotionLevelSeq before spawning Confuse particle
+overlays/group11/09381/ovl_09381.c	func_01B00538	rcef_seq_spawn_target_par_darken	Darkens screen via rcefColorSet(0,0,0,64,15), creates Confuse target particle task, and waits 30 frames
+overlays/group11/09381/ovl_09381.c	func_01B005A0	rcef_seq_apply_damage_wait_only	Applies damage via rcefSetDamage(D_00313E50, 0) and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09381/ovl_09381.c	func_01B005F0	rcef_seq_restore_color_wait	Calls rcefColorSwap() and waits via rcefTaskWaitColorSeq
+overlays/group11/09381/ovl_09381.c	func_01B00630	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances immediately to rcef_seq_task_finish
+overlays/group11/09381/ovl_09381.c	func_01B00660	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09381/ovl_09381.c	func_01B00670	rcef_par_target_opt6_scale008	Plays SE 0, attaches RcefObj to targets[0] opt 6 at y=-2.0f and scale 0.08f, kicks particle 0, and waits for particle end
