@@ -1925,3 +1925,20 @@ overlays/group11/09569/ovl_09569.c	func_01B00BF0	megaton_target_motion_73_delay	
 overlays/group11/09569/ovl_09569.c	func_01B00C38	megaton_target_motion_74_branch	Sets targets[0] motion 74 and branches on MsGetChrStatWeak(target) < 2 to recovery motion or reset
 overlays/group11/09569/ovl_09569.c	func_01B00CC8	megaton_target_recovery_motion_wait	Sets targets[0] recovery motion 35 (normal) or 36 (weak) and waits via rcefTaskWaitMotionSeq
 overlays/group11/09569/ovl_09569.c	func_01B00D50	rcef_seq_reset_target0_and_finish	Calls rcefResetMotion(targets[0]) and immediately marks task done
+overlays/group11/09344/ovl_09344.c	func_01B00648	rcef_seq_stream2_wait_cue_idle	Starts stream (2, 0) via rcefPlayStream and waits via rcefTaskWaitCueIdleSeq
+overlays/group11/09344/ovl_09344.c	func_01B00690	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
+overlays/group11/09344/ovl_09344.c	func_01B006D8	single_shot_caster_motion_104_wait	Sets caster motion 104 and waits via rcefTaskWaitMotionSeq
+overlays/group11/09344/ovl_09344.c	func_01B00748	single_shot_caster_motion_105	Sets caster motion 105 and transitions to firing step
+overlays/group11/09344/ovl_09344.c	func_01B00788	single_shot_seq_charge_delay20	Spawns bone-37 charge particle 3 task and waits 20 frames
+overlays/group11/09344/ovl_09344.c	func_01B007D8	single_shot_seq_fire_start	Plays SE 0/2, spawns recoil motion 106 and muzzle particle 4 tasks, waits 8 frames
+overlays/group11/09344/ovl_09344.c	func_01B00850	single_shot_seq_launch_ascent	Spawns ascending missile particle from bone 37 and waits 20 frames
+overlays/group11/09344/ovl_09344.c	func_01B008A0	single_shot_seq_launch_descent	Spawns descending missile and target ground marker tasks and waits 8 frames
+overlays/group11/09344/ovl_09344.c	func_01B00908	single_shot_seq_impact_damage_wait	Plays SE 1, applies rcefSetDamage(targets[0], 0), and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09344/ovl_09344.c	func_01B009A0	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09344/ovl_09344.c	func_01B009B0	single_shot_caster_motion_106_wait	Sets caster motion 106 and waits via rcefTaskWaitMotionSeq before resetting caster motion
+overlays/group11/09344/ovl_09344.c	func_01B00A20	rcef_seq_reset_caster_and_finish	Calls rcefResetCasterMotion() and immediately marks task done
+overlays/group11/09344/ovl_09344.c	func_01B00A50	single_shot_bone37_charge_par_task	Attaches charge particle 3 to caster bone 37 at y=-23.0f, scale 0.075f
+overlays/group11/09344/ovl_09344.c	func_01B00AF0	single_shot_bone37_muzzle_par_task	Attaches muzzle particle 4 to caster bone 37 at y=-23.0f, scale 0.05f
+overlays/group11/09344/ovl_09344.c	func_01B00B90	single_shot_ascent_missile_par_task	Launches upward-moving missile particle 0 (vy=-15.0f, scale 0.045f) from caster bone 37 for 10 frames
+overlays/group11/09344/ovl_09344.c	func_01B00C80	single_shot_descent_missile_par_task	Drops downward-moving missile particle 0 (vy=+15.0f, scale 0.045f) from 150 units above targets[0] opt 6 for 10 frames
+overlays/group11/09344/ovl_09344.c	func_01B00D68	single_shot_target_impact_par_task	Attaches impact particle 1 to targets[0] opt 0 at y=-0.1f, scale 0.06f
