@@ -20,7 +20,7 @@ struct Ctx8B {
 
 extern void func_01B08E98(Ctx8B *);
 
-void func_01B08B98(register Ctx8B *ctx)
+void EgoOfsVec_visit(register Ctx8B *ctx)
 {
     Node8B *n;
     Node8B *c;

@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 extern u_long128 D_01B02E30[];
 
-void func_01B03F40(void *ctxArg)
+void EgoChrOvr_draw_mdc(void *ctxArg)
 {
     ChrSpr *spr;
     u8 *nrm_base;

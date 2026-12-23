@@ -1,6 +1,6 @@
 #include "ovl_09468_node.h"
 
-void ovl_09468_2ce0(MsgObj *m) {
+void EgoWotPart_cleanup(MsgObj *m) {
     Ovl9468Node *o;
     Ovl9468Node *p;
     op_func_before_wot_free((u32)m->obj->callbackId);

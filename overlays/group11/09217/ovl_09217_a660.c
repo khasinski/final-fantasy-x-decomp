@@ -1,4 +1,4 @@
-#define OVL_9190_FUNC ovl_09217_a660
+#define OVL_9190_FUNC EgoThCst_visit
 #define OVL_9190_ROT_FN g_fn_a660
 #define OVL_9190_DATA0 g_data_a80
 #define OVL_9190_DATA1 g_data_48

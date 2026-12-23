@@ -6,16 +6,16 @@ typedef struct {
 } EgoEffInit9190;
 
 extern EgoNode D_01B00A80;
-extern void func_01B022F8(void *);
+extern void holy_scene_task(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B02B18(EgoEffInit9190 *eff)
+void holy_scene_start(EgoEffInit9190 *eff)
 {
     void *msg[3];
 
     msg[0] = eff;
-    msg[1] = (void *)func_01B022F8;
+    msg[1] = (void *)holy_scene_task;
     msg[2] = eff;
     EgoTask_init(msg);
 

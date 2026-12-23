@@ -13,9 +13,9 @@ extern float g_pppChrScale[4];
 extern int g_pppPacketPtr;
 extern int g_ovl_w_48;
 
-extern void fn_ovl_2ce0(void *);
+extern void EgoWotPart_cleanup(void *);
 
-void ovl_09468_2728(void *node, void *unused)
+void EgoWotPart_draw_cb(void *node, void *unused)
 {
     Ovl9468Node *o = node;
     float scale[4];
@@ -77,7 +77,7 @@ void ovl_09468_2728(void *node, void *unused)
         g_PppCurrentHeapMgr = o->mgr;
         _pppAllFreePObject(pobj);
         msg[0] = o;
-        fn_ovl_2ce0(msg);
+        EgoWotPart_cleanup(msg);
         o->flags |= 4U;
     }
     g_ovl_w_48 = g_pppPacketPtr;

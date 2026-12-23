@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 
-void ovl_09468_2a18(Msg2A18 *m) {
+void EgoWotPart_start_scale_lerp(Msg2A18 *m) {
     Ovl9468Node *o = m->obj;
     u16 h;
     o->col30[0] = (float)o->particle.scale[0] * (1.0f / 4096.0f);

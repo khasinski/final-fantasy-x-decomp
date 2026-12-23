@@ -39,7 +39,7 @@ typedef struct {
 extern EgoClass D_01B02E00; /* EgoChrOvr */
 extern void func_1B05C58(Call5C58_09470_4aa8 *);
 
-void ovl_09470_4aa8(Arg4AA8 *a)
+void EgoChrOvr_init(Arg4AA8 *a)
 {
     EgoChrOvr *a3 = a->obj;
     EgoChrOvr *a1 = a->parent;

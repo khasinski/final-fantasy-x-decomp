@@ -68,7 +68,7 @@ extern u8 *MsGetBattleList(int, int *);
 extern int MsSetChrTransparent(int id, float f, int b);
 extern void EgoTgts_init(void *), func_01B07D70(void *), func_01B070B8(void *),
     func_01B0A7E8(void *), func_01B0A7B0(void *), func_01B08EF8(void *),
-    func_01B02AC8(void *), EgoBgVal_start_fade(void *), EgoBgVal_start_fade_with_threshold(void *), EgoListItm_unlink(void *);
+    EgoWotPart_init(void *), EgoBgVal_start_fade(void *), EgoBgVal_start_fade_with_threshold(void *), EgoListItm_unlink(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
@@ -83,7 +83,7 @@ DEF_CALL2(func_01B0A7B0)
 DEF_CALL6(func_01B0A7E8)
 DEF_CALL6(func_01B08EF8)
 #define DEF_CALL6A(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
-DEF_CALL6A(func_01B02AC8)
+DEF_CALL6A(EgoWotPart_init)
 
 static __inline__ void start_group(void *group, void *parent, int count)
 {
@@ -159,7 +159,7 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
-void func_01B01CA8(Task_09468_01b01ca8 *task)
+void sunburst_scene_task(Task_09468_01b01ca8 *task)
 {
     TargetGroup_09468_01b01ca8 *group = &D_01B00C20;
     Scene_09468_01b01ca8 *scene = task->scene;
@@ -205,7 +205,7 @@ dispatch:
         (D_01B01160 + 12)[10] = 1;
         (D_01B01160 + 12)[11] = 0.56f;
         call_func_01B08EF8(D_01B01220, D_01B00B18, D_01B008F0, D_01B01160, D_01B008C0, D_01B01160 + 12);
-        call_func_01B02AC8(chain, D_01B00B38, D_01B01220, D_01B0C60C, D_01B0C5E0, 0);
+        call_EgoWotPart_init(chain, D_01B00B38, D_01B01220, D_01B0C60C, D_01B0C5E0, 0);
         fade_in(&D_01B00B60, 0.0133333337f, 0);
         scene->state++;
         scene->frame = 0;

@@ -70,7 +70,7 @@ extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
 extern float Ch_GetDataScale(P1Chr *);
 
-extern void func_01B03F40(DrawCtx_09470_4bb0 *);
+extern void EgoChrOvr_draw_mdc(DrawCtx_09470_4bb0 *);
 extern void EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoNode_detach(EgoChrOvr **);
 
@@ -226,7 +226,7 @@ void EgoChrOvr_visit(Visitor_09470_4bb0 *visitor)
     f98 = node->f98 * scale * 10.0f;
     frame.ctx.matrix = frame.mtx;
     frame.ctx.f50 = f94 + f98;
-    func_01B03F40(&frame.ctx);
+    EgoChrOvr_draw_mdc(&frame.ctx);
     if (node->flags & 0x10) {
         frame.arg1 = node;
         EgoNode_detach(&frame.arg1);

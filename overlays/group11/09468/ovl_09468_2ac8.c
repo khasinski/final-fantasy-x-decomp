@@ -3,9 +3,9 @@
 #include "ovl_resident.h"
 
 extern EgoClass g_ovl_dat_1650; /* EgoWotPart */
-extern void fn_ovl_2728(void *arg0, void *arg1);
+extern void EgoWotPart_draw_cb(void *arg0, void *arg1);
 
-void ovl_09468_2ac8(Msg2AC8 *m) {
+void EgoWotPart_init(Msg2AC8 *m) {
     Ovl9468Node *o = m->obj;
     Ovl9468Node *p = m->parent;
     o->klass = &g_ovl_dat_1650;
@@ -43,5 +43,5 @@ void ovl_09468_2ac8(Msg2AC8 *m) {
     }
     o->wF8 = 0;
     o->partCallbacks = 0;
-    o->callbackId = op_func_before_wot_set(fn_ovl_2728, o, 0, 0);
+    o->callbackId = op_func_before_wot_set(EgoWotPart_draw_cb, o, 0, 0);
 }

@@ -5093,3 +5093,28 @@ overlays/group11/09575/ovl_09575_0fe0.c	func_01B00FE0	blaster_beam_part_update	S
 overlays/group11/09575/ovl_09575_11a8.c	func_01B011A8	blaster_init	Blaster / Hyper Blaster (4071/40B9) overlay init selecting normal vs hyper ring and checking hit status.
 overlays/group11/09575/ovl_09575_14d8.c	func_01B014D8	blaster_update	Main frame update stepping Blaster or Hyper Blaster timed ring and terminating on completion.
 overlays/group11/09575/ovl_09575_more_math.c	func_01B01668	mat4_copy_row2	Copies third row (offset +8 floats) of a 4x4 matrix (identical to 09142).
+overlays/group11/09190/ovl_09190_1ee8.c	ovl_09190_1ee8	holy_bolt_task	Steps Holy thunder/light bolt (KeThResHd) and applies MsDamageSetMotion on hit.
+overlays/group11/09190/ovl_09190_22f8.c	ovl_09190_22f8	holy_scene_task	Master Holy (303F) / Blessed Gem (202B) scene director.
+overlays/group11/09190/ovl_09190_2b18.c	func_01B02B18	holy_scene_start	Initializes and links holy_scene_task onto Ego task tag.
+overlays/group11/09190/ovl_09190_2b70.c	func_01B02B70	holy_init	Holy overlay init: sets up Ego roots, PPP env, OEF2 cues, and starts holy_scene_task.
+overlays/group11/09190/ovl_09190_2eb0.c	ovl_09190_2eb0	EgoTgts_init_link_list	EgoTgts constructor populating target actors from MsGetTargetLinkList.
+overlays/group11/09190/ovl_09190_3148.c	func_01B03148	EgoThCst_get_flag_2000	Reads bit 0x2000 from EgoThCst sub-object flags.
+overlays/group11/09190/ovl_09190_3270.c	func_01B03270	EgoThCst_visit	EgoThCst visit method from ovl_9190_3270.inc.c (listed in docs/ego-methods.tsv).
+overlays/group11/09217/ovl_09217_a660.c	ovl_09217_a660	EgoThCst_visit	EgoThCst visit method from ovl_9190_3270.inc.c (same template as 09190).
+overlays/group11/09190/ovl_09190_8b10.c	func_01B08B10	EgoOfsVec_init	Constructor for EgoOfsVec node attaching to parent and setting child source + unit scale.
+overlays/group11/09190/ovl_09190_8b98.c	func_01B08B98	EgoOfsVec_visit	Visits child vector node and adds local offset v30 to produce world vector v20.
+overlays/group11/09470/ovl_09470_34e8.c	ovl_09470_34e8	vitality_chr_aura_task	Holds Vitality/Stamina character overlay for 30 frames then restores and cleans up.
+overlays/group11/09470/ovl_09470_34e8.c	ovl_09470_3628	vitality_chr_aura_start	Initializes EgoChrOvr MDC aura on target and links vitality_chr_aura_task.
+overlays/group11/09470/ovl_09470_3e20.c	ovl_09470_3e20	vitality_update	Vitality/Stamina overlay main frame tick running Ego tasks and controllers.
+overlays/group11/09470/ovl_09470_3f40.c	func_01B03F40	EgoChrOvr_draw_mdc	Renders EgoChrOvr MDC character triangles via scratchpad GIF DMA.
+overlays/group11/09470/ovl_09470_4860.c	ovl_09470_4860	EgoChrOvr_restore_chr	Restores character visibility and marks EgoChrOvr done (flag 0x10).
+overlays/group11/09470/ovl_09470_48e0.c	ovl_09470_48e0	EgoChrOvr_build_mdc	Builds target character MDC mesh for EgoChrOvr (same method as 09341/09622).
+overlays/group11/09470/ovl_09470_48e0.c	ovl_09470_49a8	EgoChrOvr_set_tex_mode	Sets EgoChrOvr texture mode and tex/clut handles (same method as 09341/09622).
+overlays/group11/09470/ovl_09470_4aa8.c	ovl_09470_4aa8	EgoChrOvr_init	Constructor for EgoChrOvr class node (same method as 09341/09622).
+overlays/group11/09468/ovl_09468_01b01ca8.c	func_01B01CA8	sunburst_scene_task	Master Sunburst (30AB) / Dark Matter (2035) scene director managing WOT trigger and fade.
+overlays/group11/09468/ovl_09468_2728.c	ovl_09468_2728	EgoWotPart_draw_cb	Before-WOT particle draw callback clearing Z-buffer and stepping EgoWotPart.
+overlays/group11/09468/ovl_09468_29d0.c	ovl_09468_29d0	EgoWotPart_set_delay	Sets start delay countdown on EgoWotPart node.
+overlays/group11/09468/ovl_09468_29e0.c	ovl_09468_29e0	EgoWotPart_set_visible	Clears or sets hidden flag bit 2 on EgoWotPart node.
+overlays/group11/09468/ovl_09468_2a18.c	ovl_09468_2a18	EgoWotPart_start_scale_lerp	Captures current particle scale and starts timed scale lerp on EgoWotPart.
+overlays/group11/09468/ovl_09468_2ac8.c	ovl_09468_2ac8	EgoWotPart_init	Constructor for EgoWotPart registering before-WOT draw callback.
+overlays/group11/09468/ovl_09468_2ce0.c	ovl_09468_2ce0	EgoWotPart_cleanup	Frees before-WOT callback and detaches EgoWotPart node from parent.
