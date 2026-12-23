@@ -10,7 +10,7 @@ extern char D_01B03380[];
 
 int func_01B02FE0(char *, ...);
 
-int func_01B02408(Slot80 *p)
+int kilika_port_splash_init(Slot80 *p)
 {
     int idx;
     float s;

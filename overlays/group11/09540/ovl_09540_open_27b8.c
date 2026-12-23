@@ -10,7 +10,7 @@ extern char D_01B033E0[];
 
 int func_01B02FE0(char *, ...);
 
-int func_01B027B8(Slot80 *p)
+int kilika_port_smoke_fall_init(Slot80 *p)
 {
     int idx;
 

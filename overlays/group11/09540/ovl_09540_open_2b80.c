@@ -42,7 +42,7 @@ void timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
-int func_01B02B80(int a0)
+int kilika_port_effect_init(int a0)
 {
     HeapCfg *cfg;
     u8 *mem;
@@ -79,7 +79,7 @@ int func_01B02CF0(void)
     return 1;
 }
 
-int func_01B02CF8(void)
+int timed_effect_ready_poll_ungated(void)
 {
     if (D_01B00AD8 == 0) {
         if (op_et_cue_busy_check(0x2000) != 0) {
@@ -100,7 +100,7 @@ int func_01B02CF8(void)
     return D_01B00AE0;
 }
 
-int func_01B02DA0(void)
+int kilika_port_effect_update(void)
 {
     if (D_01B00AE0 == 0) {
         return 0;

@@ -8,7 +8,7 @@ extern char D_01B033B0[];
 
 int func_01B02FE0(char *, ...);
 
-int func_01B02618(Slot80 *p)
+int kilika_port_smoke_all_init(Slot80 *p)
 {
     func_01B02FE0(D_01B033B0, D_01B01EB4);
     g_PppCurrentHeapMgr = &D_01B00AF8;

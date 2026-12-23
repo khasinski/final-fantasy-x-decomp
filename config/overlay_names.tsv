@@ -3145,3 +3145,21 @@ overlays/group11/09710/ovl_09710_2f00.c	func_01B02FB0	macalania_spring3_s3_move_
 overlays/group11/09710/ovl_09710_simple11.c	func_01B030D8	macalania_spring3_s3_move_close	Logs s3_move_close and frees stage-3 motion wake PObject
 overlays/group11/09710/ovl_09710_3128.c	func_01B03128	macalania_spring3_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Tidus and PC_Yuna for 09710
 overlays/group11/09710/ovl_09710_3378.c	func_01B03378	macalania_spring3_effect_update	Main frame loop stepping 09710 Macalania Spring TtRings under Atel flags
+overlays/group11/09540/ovl_09540_open_21f0.c	func_01B021F8	kilika_port_ripple_init	Logs s1_hamon_init and starts Kilika harbor water ripple PPP part
+overlays/group11/09540/ovl_09540_part_2330.c	func_01B02330	kilika_port_ripple_update	Steps Kilika harbor water ripple PPP slot paired with s1_hamon_close
+overlays/group11/09540/ovl_09540_part_2330.c	func_01B023B8	kilika_port_ripple_close	Logs s1_hamon_close and frees water ripple PObject
+overlays/group11/09540/ovl_09540_open_2408.c	func_01B02408	kilika_port_splash_init	Logs s1_splash_init and starts Kilika harbor splash PPP part
+overlays/group11/09540/ovl_09540_part_2540.c	func_01B02540	kilika_port_splash_update	Steps Kilika harbor splash PPP slot paired with s1_splash_close
+overlays/group11/09540/ovl_09540_part_2540.c	func_01B025C8	kilika_port_splash_close	Logs s1_splash_close and frees splash PObject
+overlays/group11/09540/ovl_09540_open_2618.c	func_01B02618	kilika_port_smoke_all_init	Logs s1_smk_all_init and starts wide Kilika destruction smoke PPP part
+overlays/group11/09540/ovl_09540_part_26e0.c	func_01B026E0	kilika_port_smoke_all_update	Steps wide smoke PPP slot paired with s1_smk_all_close
+overlays/group11/09540/ovl_09540_part_26e0.c	func_01B02768	kilika_port_smoke_all_close	Logs s1_smk_all_close and frees wide smoke PObject
+overlays/group11/09540/ovl_09540_open_27b8.c	func_01B027B8	kilika_port_smoke_fall_init	Logs s1_smk_fall_init and starts falling debris smoke PPP part
+overlays/group11/09540/ovl_09540_part_28a0.c	func_01B028A0	kilika_port_smoke_fall_update	Steps falling debris smoke PPP slot paired with s1_smk_fall_close
+overlays/group11/09540/ovl_09540_part_28a0.c	func_01B02928	kilika_port_smoke_fall_close	Logs s1_smk_fall_close and frees falling debris smoke PObject
+overlays/group11/09540/ovl_09540_open_2978.c	func_01B02978	kilika_port_smoke_vib_init	Logs s1_smk_vib_init and starts tremor dust smoke PPP part
+overlays/group11/09540/ovl_09540_part_2aa8.c	func_01B02AA8	kilika_port_smoke_vib_update	Steps tremor dust smoke PPP slot paired with s1_smk_vib_close
+overlays/group11/09540/ovl_09540_part_2aa8.c	func_01B02B30	kilika_port_smoke_vib_close	Logs s1_smk_vib_close and frees tremor dust smoke PObject
+overlays/group11/09540/ovl_09540_open_2b80.c	func_01B02B80	kilika_port_effect_init	Logs op_effect_init, initializes PPP and TtRings for 09540 Kilika Port Smoke
+overlays/group11/09540/ovl_09540_open_2b80.c	func_01B02CF8	timed_effect_ready_poll_ungated	Polls op_et_cue_busy_check(0x2000), MsEffectReady, and MsEffectMotionLevel without Sg_GetCurExecFrames gate
+overlays/group11/09540/ovl_09540_open_2b80.c	func_01B02DA0	kilika_port_effect_update	Main frame loop stepping 09540 Kilika Port Smoke TtRings under Atel flags

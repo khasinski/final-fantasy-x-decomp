@@ -8,7 +8,7 @@ extern char D_01B03398[];
 void sceVu0MulMatrix(void *, void *, void *);
 int func_01B02FE0(char *, ...);
 
-int func_01B02540(Slot80 *p)
+int kilika_port_splash_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -17,7 +17,7 @@ int func_01B02540(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B025C8(Slot80 *p)
+int kilika_port_splash_close(Slot80 *p)
 {
     func_01B02FE0(D_01B03398, D_01B01EB4);
     g_PppCurrentHeapMgr = &D_01B00AF8;
