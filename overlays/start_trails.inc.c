@@ -4,7 +4,7 @@
 
 extern SCENE_TYPE *WORK;
 extern u8 MANAGER[];
-extern void START_EFFECT(void *, void *, int, int, int, void *, float);
+extern int START_EFFECT(void *, void *, int, int, int, void *, float);
 extern void sceVu0UnitMatrix(void *);
 extern void sceVu0RotMatrixY(void *, void *, float);
 extern void sceVu0ApplyMatrix(void *, void *, void *);
@@ -26,11 +26,7 @@ void START_TRAILS(void)
     int i;
 
     START_EFFECT(MANAGER, effect, 5, 0, 0, 0, 4.2f);
-    {
-        /* DEBT(REG): Keep dest in $3 for the MMI_COPY_VEC_A3 operands. */
-        register u8 *dest __asm__("$3") = (u8 *)state->actors[5].position;
-        MMI_COPY_VEC_A3(dest, state->origin);
-    }
+    MMI_COPY_VEC_A3(effect->position, state->origin);
     effect->rotation[1] = state->set.yaw;
     sceVu0UnitMatrix(matrix);
     sceVu0RotMatrixY(matrix, matrix, state->set.yaw);
