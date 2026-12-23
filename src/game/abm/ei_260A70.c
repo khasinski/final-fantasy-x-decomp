@@ -23,8 +23,6 @@ void abmap_select_nodes_by_cost(int n, u8 mode);
 
 
 
-/* EE quadword copies of aligned Sphere Grid vectors. */
-#define ABM_QUAD(ptr) (*(u_long128 *)(ptr))
 extern u_long128 g_AbmapPlayerLightColors[];
 extern float eff_sin_t[];
 

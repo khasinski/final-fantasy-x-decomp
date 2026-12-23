@@ -6,6 +6,9 @@
 #include "ffx/types.h"
 #include "vu0.h"
 
+/* EE quadword copies of aligned vectors and colours. */
+#define ABM_QUAD(ptr) (*(u_long128 *)(ptr))
+
 /* ---- projection ---- */
 
 /*   VU0_ABM_LOAD_PRODUCT(m, a)             $vf28-$vf31 = m * a, the matrix of VU0_ABM_XFORM_XY4
@@ -13,10 +16,9 @@
  *   VU0_ABM_PERSP_DIV_TO(dst, src, w)      dst = (src.xyz / w, src.w), w a float or its raw bits
  *   VU0_ABM_PERSP_DIV_V1(p, w)             p.xyz /= w, w a float that passes through $v1
  *   VU0_ABM_PERSP_DIV_TMP(p, w, tmp)       the same through the u32 variable tmp
- *   VU0_ABM_PERSP_DIV_Q(p, bits, q)        p.xyzw /= w and q = 1 / w, both as raw bits, in single statements
+ *   VU0_ABM_PERSP_DIV_Q(p, w, q)           p.xyzw /= w and q = 1 / w, each a float or its raw bits
  *   VU0_ABM_FTOI4_XY(dst, src), _SRC_FIRST dst.xy = 28.4 fixed point of src.xy; dst.zw is left over and nobody reads it
- *   VU0_ABM_SCALE_ST(dst, src, k)          dst.xyz = src.xyz * k, dst.w = src.w, k a float or its raw bits. _DST_LAST has another
- *                                          operand order for the compiler, _SPLIT is the same in several statements */
+ *   VU0_ABM_SCALE_ST(dst, src, k)          dst.xyz = src.xyz * k, dst.w = src.w, k a float or its raw bits */
 #if VU0_ASM
 #define VU0_ABM_LOAD_PRODUCT(m, a) \
     __asm__ volatile("lqc2     $vf24, 0(%0)\n" \
@@ -106,15 +108,18 @@
                      : "=&r"(tmp) \
                      : "f"(w), "r"(p) \
                      : "memory")
-#define VU0_ABM_PERSP_DIV_Q(p, bits, q) \
-    __asm__ volatile("lqc2 $vf4, 0x0(%0)" : : "r"(p) : "memory"); \
-    __asm__ volatile("qmtc2.ni %0, $vf5" : : "r"(bits)); \
-    __asm__ volatile("vdiv Q, $vf0w, $vf5x"); \
-    __asm__ volatile("vwaitq"); \
-    __asm__ volatile("vmulq.xyzw $vf4, $vf4, Q"); \
-    __asm__ volatile("vaddq.x $vf10, $vf0, Q"); \
-    __asm__ volatile("qmfc2.ni %0, $vf10" : "=r"(q)); \
-    __asm__ volatile("sqc2 $vf4, 0x0(%0)" : : "r"(p) : "memory")
+#define VU0_ABM_PERSP_DIV_Q(p, w, q) \
+    __asm__ volatile("lqc2     $vf4, 0x0(%1)\n" \
+                     "qmtc2.ni %2, $vf5\n" \
+                     "vdiv     Q, $vf0w, $vf5x\n" \
+                     "vwaitq\n" \
+                     "vmulq.xyzw $vf4, $vf4, Q\n" \
+                     "vaddq.x  $vf10, $vf0, Q\n" \
+                     "qmfc2.ni %0, $vf10\n" \
+                     "sqc2     $vf4, 0x0(%1)" \
+                     : "=r"(q) \
+                     : "r"(p), "r"(w) \
+                     : "memory")
 #define VU0_ABM_FTOI4_XY(dst, src) \
     __asm__ volatile( \
         "lqc2 $vf8, 0x0(%1)\n" \
@@ -134,34 +139,16 @@
                      : \
                      : "r"(src), "r"(dst), "r"(k) \
                      : "memory")
-#define VU0_ABM_SCALE_ST_DST_LAST(dst, src, k) \
-    __asm__ volatile("lqc2     $vf4, 0x0(%0)\n" \
-                     "qmtc2.ni %1, $vf5\n" \
-                     "vmulx.xyz $vf4, $vf4, $vf5x\n" \
-                     "sqc2     $vf4, 0x0(%2)" \
-                     : \
-                     : "r"(src), "r"(k), "r"(dst) \
-                     : "memory")
-#define VU0_ABM_SCALE_ST_SPLIT(dst, src, k) \
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n" \
-                     "qmtc2.ni %1, $vf5" \
-                     : \
-                     : "r"(src), "r"(k) \
-                     : "memory"); \
-    __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x"); \
-    __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(dst) : "memory")
 #else
 #define VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a) vu0m_mul_matrix(dst, m, a)
 #define VU0_ABM_LOAD_PRODUCT(m, a) vu0m_mul_matrix(&vu0_regs.vf[28], m, a)
 #define VU0_ABM_PERSP_DIV_TO(dst, src, w) vu0m_scale(dst, src, vu0m_div(1.0f, VU0M_RAW(w)), 3)
 #define VU0_ABM_PERSP_DIV_V1(p, w) VU0_ABM_PERSP_DIV_TO(p, p, w)
 #define VU0_ABM_PERSP_DIV_TMP(p, w, tmp) VU0_ABM_PERSP_DIV_TO(p, p, w)
-#define VU0_ABM_PERSP_DIV_Q(p, bits, q) (VU0M_SET_RAW(q, vu0m_div(1.0f, VU0M_RAW(bits))), vu0m_scale(p, p, VU0M_RAW(q), 4))
+#define VU0_ABM_PERSP_DIV_Q(p, w, q) (VU0M_SET_RAW(q, vu0m_div(1.0f, VU0M_RAW(w))), vu0m_scale(p, p, VU0M_RAW(q), 4))
 #define VU0_ABM_FTOI4_XY(dst, src) vu0m_store(dst, vu0m_ftoiv(vu0m_load(src), 4, 2))
 #define VU0_ABM_FTOI4_XY_SRC_FIRST(dst, src) VU0_ABM_FTOI4_XY(dst, src)
 #define VU0_ABM_SCALE_ST(dst, src, k) vu0m_scale(dst, src, VU0M_RAW(k), 3)
-#define VU0_ABM_SCALE_ST_DST_LAST(dst, src, k) VU0_ABM_SCALE_ST(dst, src, k)
-#define VU0_ABM_SCALE_ST_SPLIT(dst, src, k) VU0_ABM_SCALE_ST(dst, src, k)
 #endif
 
 /* ---- lengths ---- */
@@ -238,7 +225,7 @@
  *   VU0_ABM_CLIP_XY(flag, p, hi)           p.xy against $vf4 and hi, and p.w against $vf4 (use with 0)
  *   VU0_ABM_RANGE_XY(flag, p, hi)          p.xy against $vf4 and hi
  *   VU0_ABM_RANGE_XY4(flag, a, b, c, d, hi)  the same for four points at once
- *   VU0_ABM_ON_SCREEN(flag, p, c)          p.xy against the visible part of the screen, in single statements; c is a u64 variable */
+ *   VU0_ABM_ON_SCREEN(flag, p, c)          p.xy against the visible part of the screen; c is a u64 variable */
 #define ABM_SCREEN_LOW 0x44E0000044D80000ULL  /* 1728, 1792 */
 #define ABM_SCREEN_HIGH 0x4510000045140000ULL /* 2368, 2304 */
 #if VU0_ASM
@@ -305,19 +292,9 @@
                      : "memory")
 #define VU0_ABM_ON_SCREEN(flag, p, c) \
     c = ABM_SCREEN_LOW; \
-    __asm__ volatile("qmtc2.ni %0, $vf4" : : "r"(c)); \
+    VU0_ABM_SET_LOW(c); \
     c = ABM_SCREEN_HIGH; \
-    __asm__ volatile("lqc2 $vf7, 0x0(%0)" : : "r"(p) : "memory"); \
-    __asm__ volatile("qmtc2.ni %0, $vf5" : : "r"(c)); \
-    __asm__ volatile("ctc2.ni $0, $vi16"); \
-    __asm__ volatile("vsub.xy $vf6, $vf7, $vf4"); \
-    __asm__ volatile("vsub.xy $vf6, $vf5, $vf7"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("cfc2.ni %0, $vi16" : "=r"(flag))
+    VU0_ABM_RANGE_XY(flag, p, c)
 #else
 static inline Vu0Vec vu0m_pair(u64 pair)
 {

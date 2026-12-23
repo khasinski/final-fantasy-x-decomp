@@ -869,21 +869,21 @@ int AbmapRectsOverlap(float *a, float *b)
 void AbmapSpreadPlyTags(void)
 {
     float box[7][4];
+    AbmGridPoint *ent;
     int i;
-    int j;
     int idx;
 
-    {
-        for (i = 0; i < 7; i++) {
-            lpamng->points[i].placement = 0;
-            AbmapPositionPlyTag(i);
-        }
+    for (i = 0; i < 7; i++) {
+        lpamng->points[i].placement = 0;
+        AbmapPositionPlyTag(i);
     }
 
     idx = lpamng->currentPlayer;
     for (i = 0; i < 7; i++) {
-        AbmGridPoint *ent = &lpamng->points[idx];
         float *bi = box[i];
+        int j;
+
+        ent = &lpamng->points[idx];
         AbmapPlyTagRect(ent, bi);
         while (1) {
             for (j = 0; j < i; j++) {
@@ -898,30 +898,31 @@ void AbmapSpreadPlyTags(void)
                 break;
             }
         }
-        idx++;
-        if (idx >= 7) {
+        if (++idx >= 7) {
             idx = 0;
         }
     }
 
     idx = lpamng->currentPlayer;
     for (i = 0; i < 7; i++) {
-        AbmGridPoint *ent = &lpamng->points[idx];
         float *bi = box[i];
-    retry2:
-        for (j = 0; j < 7; j++) {
-            if (i != j && AbmapRectsOverlap(bi, box[j]) != 0) {
-                ent->placement++;
-                AbmapPositionPlyTag(idx);
-                AbmapPlyTagRect(ent, bi);
-                if (ent->placement < 7) {
-                    goto retry2; /* DEBT(GOTO): preserve ee-gcc CFG */
+        int j;
+
+        ent = &lpamng->points[idx];
+        while (1) {
+            for (j = 0; j < 7; j++) {
+                if (i != j && AbmapRectsOverlap(bi, box[j]) != 0) {
+                    ent->placement++;
+                    AbmapPositionPlyTag(idx);
+                    AbmapPlyTagRect(ent, bi);
+                    break;
                 }
+            }
+            if (j >= 7 || ent->placement >= 7) {
                 break;
             }
         }
-        idx++;
-        if (idx >= 7) {
+        if (++idx >= 7) {
             idx = 0;
         }
     }
