@@ -3865,3 +3865,33 @@ overlays/group11/09441/ovl_09441_2d98.c	func_01B02DB0	tornado_is_overdrive_miss	
 overlays/group11/09441/ovl_09441_2d98.c	func_01B02DC0	effect_allies_motion_out	Starts off-screen retreat motion on non-acting party allies for overdrive cutscene.
 overlays/group11/09441/ovl_09441_2d98.c	func_01B02E40	effect_allies_motion_in	Starts return-to-battle motion on non-acting party allies after overdrive cutscene.
 overlays/group11/09441/ovl_09441_2ec0.c	func_01B02EC0	effect_allies_motion_sync_wait	Polls party allies' motion completion and returns 1 once all allies finish retreating or returning.
+overlays/group11/09209/ovl_09209_01b01150.c	func_01B01150	diamond_dust_effect_init	Initializes Diamond Dust overlay, clears VRAM, cues OEF2 textures/sounds and two sound streams.
+overlays/group11/09209/ovl_09209_01b01370.c	ovl_09209_01b01370	effect_gs_setup_shards_fog	Sends scratchpad GIF A+D packet setting TEST_1, TEX1_1, ZBUF_1 (ZMSK=1), CLAMP_1, and FOGCOL before shard rendering.
+overlays/group11/09209/ovl_09209_draw_shards.c	func_01B015B0	diamond_dust_draw_shard_3pass	Draws a single shattered ice shard in three passes via draw_shards_three_pass.inc.c.
+overlays/group11/09209/ovl_09209_01b01f50.c	func_01B01F50	diamond_dust_scene_start	Carves Diamond Dust arena, initializes P8 mgr, captures Shiva MDC, starts dual EffectScripts and script/particle tasks.
+overlays/group11/09209/ovl_09209_01b02090.c	func_01B02090	diamond_dust_script_task	Runs Diamond Dust dual EffectScripts, motion sequence, and camera updates; runs cleanup and frees task when finished.
+overlays/group11/09209/ovl_09209_01b02140.c	func_01B02140	diamond_dust_particle_task	Updates Diamond Dust P8 particle manager and calls MsEffectTerminate once script finishes.
+overlays/group11/09209/ovl_09209_01b021a8.c	ovl_09209_01b021a8	diamond_dust_init_state	Selects battle-scene ice variant, initializes attacker/target focus positions, hides allies, initializes ice shards, and saves target motion speeds.
+overlays/group11/09209/ovl_09209_01b02ca0.c	func_01B02CA0	diamond_dust_capture_shiva_mdc	Captures Shiva's MDC geometry via op_mdc_all_make_delhide into scratch buffer for overlay rendering.
+overlays/group11/09209/ovl_09209_01b02d20.c	ovl_09209_01b02d20	diamond_dust_draw_shiva_mdc	Draws captured Shiva MDC mesh with fading base/light levels and point light at hand bone 0x8A.
+overlays/group11/09209/ovl_09209_01b02fa0.c	func_01B02FA0	diamond_dust_gray_fade_in	Starts 30-frame desaturation fade-in and sets camera focus depths for Diamond Dust.
+overlays/group11/09209/ovl_09209_01b02fa0.c	func_01B02FF0	diamond_dust_get_hand_pos	Queries Shiva's hand bone 0x8A world position via effect_target_get_bone_pos.
+overlays/group11/09209/ovl_09209_01b03008.c	ovl_09209_01b03008	diamond_dust_hand_trail_task	Draws animated ribbon trail and emits sparkle particles from Shiva's hand bone 0x8A.
+overlays/group11/09209/ovl_09209_01b03008.c	ovl_09209_01b031f8	diamond_dust_hand_trail_start	Initializes hand ribbon trail state and enqueues diamond_dust_hand_trail_task.
+overlays/group11/09209/ovl_09209_01b032b0.c	func_01B032B0	diamond_dust_ice_block_start	Starts scene-selected ice block P8 emitter at target focus position.
+overlays/group11/09209/ovl_09209_01b032b0.c	func_01B03350	diamond_dust_shiva_aura_start	Starts P8 emitter slot 1 ice aura at Shiva's origin.
+overlays/group11/09209/ovl_09209_01b032b0.c	func_01B033E8	diamond_dust_track_hand_pos	Updates P8PObj translation to Shiva's hand bone 0x8A position.
+overlays/group11/09209/ovl_09209_01b033f0.c	ovl_09209_01b033f0	diamond_dust_hand_charge_start	Starts P8 emitter slot 2 tracking Shiva's hand, hides ice block layer, and triggers 60-frame screen blur.
+overlays/group11/09209/ovl_09209_01b034a0.c	func_01B034A0	diamond_dust_shiva_mdc_task	Per-frame task calling diamond_dust_draw_shiva_mdc.
+overlays/group11/09209/ovl_09209_01b034a0.c	func_01B034A8	diamond_dust_shiva_mdc_start	Sets 20-frame MDC fade counter and enqueues diamond_dust_shiva_mdc_task.
+overlays/group11/09209/ovl_09209_01b034a0.c	func_01B034E8	diamond_dust_shiva_mdc_stop	Frees active diamond_dust_shiva_mdc_task if running.
+overlays/group11/09209/ovl_09209_01b03528.c	ovl_09209_01b03528	diamond_dust_freeze_burst_start	Frees hand charge emitter, spawns ice pillar (slot 3) and burst (slot 5), reveals ice block, and triggers white flash and zoom blur.
+overlays/group11/09209/ovl_09209_01b036e8.c	func_01B036E8	diamond_dust_ice_mist_start	Starts P8 emitter slot 4 ice mist at target focus position.
+overlays/group11/09209/ovl_09209_01b03780.c	func_01B03780	diamond_dust_targets_tint_ice	Gradually tints all targets icy blue (0.7, 0.7, 1.4) over 60 frames.
+overlays/group11/09209/ovl_09209_01b03780.c	func_01B03808	diamond_dust_targets_thaw_fade_out	Restores target tint to neutral white over 60 frames and fades screen desaturation back out.
+overlays/group11/09209/ovl_09209_01b03780.c	func_01B038B8	diamond_dust_targets_slow_step	Linearly decelerates all targets' animation speed down to frozen over 60 frames.
+overlays/group11/09209/ovl_09209_01b03780.c	func_01B03968	diamond_dust_targets_resume_motion	Restores default motion speed (-1) on all targets after Diamond Dust shatter.
+overlays/group11/09209/ovl_09209_01b03780.c	func_01B039C8	diamond_dust_ice_layers_hide	Sets hide flag bit 0 on ice block and ice mist P8 objects.
+overlays/group11/09209/ovl_09209_01b03780.c	func_01B03A00	diamond_dust_ice_layers_show	Clears hide flag bit 0 on ice block and ice mist P8 objects.
+overlays/group11/09209/ovl_09209_01b03a38.c	func_01B03A38	diamond_dust_ice_layers_free_blur	Frees ice block, pillar, and mist P8 emitters and starts 20-frame zoom blur.
+overlays/group11/09209/ovl_09209_01b03af8.c	func_01B03AF8	diamond_dust_snap_spark_start	Starts finger-snap spark P8 emitter (slot 6) at Shiva's hand bone 0x8A oriented at yaw + pi/4.

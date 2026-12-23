@@ -9,26 +9,26 @@ typedef struct {
 
 extern Ovl09209State_01b034a0 *D_01B0BD58;
 
-extern void func_01B02D20(void);
+extern void diamond_dust_draw_shiva_mdc(void);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B034A0(P8Task *task)
+void diamond_dust_shiva_mdc_task(P8Task *task)
 {
-    func_01B02D20();
+    diamond_dust_draw_shiva_mdc();
 }
 
-void func_01B034A8(void)
+void diamond_dust_shiva_mdc_start(void)
 {
     Ovl09209State_01b034a0 *s = D_01B0BD58;
 
     s->w62A8 = 20;
-    s->p6274 = effect_task_alloc(func_01B034A0);
+    s->p6274 = effect_task_alloc(diamond_dust_shiva_mdc_task);
     effect_task_enqueue(s->p6274);
 }
 
-void func_01B034E8(void)
+void diamond_dust_shiva_mdc_stop(void)
 {
     Ovl09209State_01b034a0 *s = D_01B0BD58;
 

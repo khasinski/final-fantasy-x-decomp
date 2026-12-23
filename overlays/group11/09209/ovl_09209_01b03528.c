@@ -13,7 +13,7 @@ static inline void copy_vec128(void *dst, void *src)
     MMI_COPY_VEC_A3(d, s);
 }
 
-void ovl_09209_01b03528(void)
+void diamond_dust_freeze_burst_start(void)
 {
     u8 *s0 = D_01B0BD58;
     u8 *s1 = D_01B0BC30;

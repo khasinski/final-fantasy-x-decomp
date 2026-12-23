@@ -27,7 +27,7 @@ extern Global3008 *D_01B0BD58;
 extern u8 D_01B0BC30[];
 
 extern void effect_task_free(void);
-extern void func_01B02FF0(float *);
+extern void diamond_dust_get_hand_pos(float *);
 extern void animated_trail_draw(void *, float (*)[4], float *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
@@ -36,7 +36,7 @@ extern void animated_trail_init(void *, void *, float *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void ovl_09209_01b03008(P8Task *task)
+void diamond_dust_hand_trail_task(P8Task *task)
 {
     float mtx[4][4];          /* sp+0x00 */
     float pos[4];             /* sp+0x40 */
@@ -58,7 +58,7 @@ void ovl_09209_01b03008(P8Task *task)
     mtx[2][2] = 0.03f;
     mtx[1][1] = 0.03f;
     mtx[0][0] = 0.03f;
-    func_01B02FF0(pos);
+    diamond_dust_get_hand_pos(pos);
     animated_trail_draw(&g->sub6040, mtx, pos);
 
     if (g->w62A0 > 0) {
@@ -86,7 +86,7 @@ void ovl_09209_01b03008(P8Task *task)
     }
 }
 
-void ovl_09209_01b031f8(void)
+void diamond_dust_hand_trail_start(void)
 {
     float pos[4];             /* sp+0x00 */
     Global3008 *g = D_01B0BD58;
@@ -94,7 +94,7 @@ void ovl_09209_01b031f8(void)
     ShapeAnimation *tex;
 
     tex = *particle_mgr_get_shape_anim(D_01B0BC30, 2);
-    func_01B02FF0(pos);
+    diamond_dust_get_hand_pos(pos);
     animated_trail_init(s0, tex, pos);
     s0->b213 = 64;
     s0->b212 = 64;
@@ -105,5 +105,5 @@ void ovl_09209_01b031f8(void)
     g->w629C = 500;
     g->w62A0 = 544;
     s0->f220 = 0.15f;
-    effect_task_enqueue(effect_task_alloc(ovl_09209_01b03008));
+    effect_task_enqueue(effect_task_alloc(diamond_dust_hand_trail_task));
 }

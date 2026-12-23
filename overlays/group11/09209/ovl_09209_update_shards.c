@@ -1,7 +1,7 @@
 #define UPDATE_SHARDS func_01B03BE8
-#define BEGIN_SHARDS func_01B01370
+#define BEGIN_SHARDS effect_gs_setup_shards_fog
 #define END_SHARDS effect_gs_restore_test_zbuf
-#define DRAW_SHARD func_01B015B0
+#define DRAW_SHARD diamond_dust_draw_shard_3pass
 #define SET_TIMER effect_apply_damage
 #define GET_MATERIAL particle_mgr_get_shape_anim
 #define INIT_MATERIAL shape_player_init

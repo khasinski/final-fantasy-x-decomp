@@ -13,7 +13,7 @@ extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_sound_stream_cue(void *, int, int);
 
-int func_01B01150(int a0)
+int diamond_dust_effect_init(int a0)
 {
     D_01B0BC28 = a0;
     effect_targets_init_battle();

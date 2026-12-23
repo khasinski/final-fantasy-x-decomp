@@ -17,7 +17,7 @@ typedef struct {
 extern u8 D_01B0BC30[];
 extern Ovl09209State_01b032b0 *D_01B0BD58;
 
-extern void func_01B02FF0(void *);
+extern void diamond_dust_get_hand_pos(void *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 static inline void copy_vec(void *dst, void *src)
@@ -25,7 +25,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B032B0(void)
+void diamond_dust_ice_block_start(void)
 {
     Ovl09209State_01b032b0 *s = D_01B0BD58;
     P8PObj *it = &s->items[s->idx62AC];
@@ -37,7 +37,7 @@ void func_01B032B0(void)
     it->trans.f[1] -= 1.0f;
 }
 
-void func_01B03350(void)
+void diamond_dust_shiva_aura_start(void)
 {
     P8PObj *it = &D_01B0BD58->items[1];
     Ovl09209State_01b032b0 *s = D_01B0BD58;
@@ -49,7 +49,7 @@ void func_01B03350(void)
     it->trans.f[1] -= 0.5f;
 }
 
-void func_01B033E8(P8PObj *it)
+void diamond_dust_track_hand_pos(P8PObj *it)
 {
-    func_01B02FF0(&it->trans.f);
+    diamond_dust_get_hand_pos(&it->trans.f);
 }

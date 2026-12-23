@@ -44,7 +44,7 @@ extern void effect_set_other_allies_visible(s32);
 extern void func_01B024C0(void);
 extern s32 effect_target_get_normal_motion_speed(s32);
 
-void ovl_09209_01b021a8(void)
+void diamond_dust_init_state(void)
 {
     Ovl09209Work21a8 *w = D_01B0BD58;
     float v0[4];

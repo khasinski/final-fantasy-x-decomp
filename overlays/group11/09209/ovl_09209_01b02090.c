@@ -17,7 +17,7 @@ extern void effect_camera_update_all(void);
 extern void diamond_dust_scene_cleanup(void);
 extern void effect_task_free(void *);
 
-void func_01B02090(void *a0)
+void diamond_dust_script_task(void *a0)
 {
     u8 *s1 = D_01B0BD58;
     int r;

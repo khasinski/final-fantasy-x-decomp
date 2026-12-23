@@ -8,7 +8,7 @@ struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void effect_target_set_texture_base(int, int, int);
 
-void func_01B02CA0(void)
+void diamond_dust_capture_shiva_mdc(void)
 {
     struct Chr *h = effect_target_get_handle(-1);
     op_mdc_size_get(h, 2, 1);

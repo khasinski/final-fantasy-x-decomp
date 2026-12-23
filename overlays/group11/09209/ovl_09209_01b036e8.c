@@ -23,7 +23,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B036E8(void)
+void diamond_dust_ice_mist_start(void)
 {
     P8PObj *it = &D_01B0BD58->items[4];
     Ovl09209State_01b036e8 *s = D_01B0BD58;
