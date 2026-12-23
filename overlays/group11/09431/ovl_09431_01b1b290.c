@@ -2,6 +2,7 @@
 #include "vu0.h"
 #include "position_trail.h"
 #include "p6_visit.h"
+#include "ego_init.h"
 #include "ovl_resident.h"
 
 typedef float Vector[4];
@@ -23,21 +24,8 @@ extern void *D_01B00048;
 extern void sceVu0SubVector(void *, void *, void *), sceVu0DivVector(void *, void *, float);
 extern float KeVu0VecLen(void *);
 extern void *op_shape_draw(void *, Draw_09431 *);
-extern void func_01B26338(void *), func_01B26240(void *), func_01B27968(void *),
-    func_01B278C0(void *), func_01B28DB8(void *), func_01B28D10(void *),
-    EgoListItm_unlink(void *), func_01B2CCC8(void *);
 
-#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
-DEF_CALL1(func_01B26338)
-DEF_CALL1(func_01B26240)
-DEF_CALL1(func_01B27968)
-DEF_CALL1(func_01B278C0)
-DEF_CALL1(func_01B28DB8)
-DEF_CALL1(func_01B28D10)
-DEF_CALL1(EgoListItm_unlink)
-DEF_CALL1(func_01B2CCC8)
-
-void total_annihilation_orb_trail_task(PositionTrailTask *task)
+void total_annihilation_orb_trail_task(EgoTaskCall *task)
 {
     struct {
         u8 pad00[0x80];
@@ -45,7 +33,7 @@ void total_annihilation_orb_trail_task(PositionTrailTask *task)
         Draw_09431 draw;
         EgoIter visit;
     } work;
-    PositionTrail *trail = task->trail;
+    PositionTrail *trail = task->context;
     Vector *history;
     int index, stop, copies;
     float scale, spacing, remaining, distance, length;
@@ -155,18 +143,18 @@ void total_annihilation_orb_trail_task(PositionTrailTask *task)
             }
         }
     case 0x1000:
-        copies = trail->flags & 4;
+        copies = trail->part.flags & 4;
         if (copies) {
-            call_func_01B26338(&trail->position);
-            call_func_01B26240(&trail->position);
-            call_func_01B26338(&trail->scale);
-            call_func_01B26240(&trail->scale);
-            call_func_01B27968(&trail->rotation);
-            call_func_01B278C0(&trail->rotation);
-            call_func_01B28DB8(&trail->transform);
-            call_func_01B28D10(&trail->transform);
-            call_EgoListItm_unlink(task->handle);
-            call_func_01B2CCC8(task->handle);
+            ego_vec_detach(&trail->position);
+            ego_vec_free(&trail->position);
+            ego_vec_detach(&trail->scale);
+            ego_vec_free(&trail->scale);
+            ego_ivec_detach(&trail->rotation);
+            ego_ivec_free(&trail->rotation);
+            ego_std_mat_detach(&trail->transform);
+            ego_std_mat_free(&trail->transform);
+            ego_task_unlink(task->task);
+            ego_task_free(task->task);
             trail->state = 0x2000;
         }
         break;

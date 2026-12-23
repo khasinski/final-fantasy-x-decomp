@@ -735,7 +735,7 @@ again:
         { void *d900 = D_01B00900; p = &a; { float *o = a.center.origin; __asm__("" : "+r"(o) : "r"(p), "r"(d900)); sceVu0CopyVector(o, d900); } }
         {
             float f1 = 1.0f;
-            __asm__("" : "+f"(f1));
+
             a.center.sum[0] = 0.0f;
             a.center.sum[1] = 0.0f;
             a.center.sum[2] = 0.0f;

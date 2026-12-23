@@ -14,9 +14,17 @@
 
 /* --- tasks --- */
 
+extern void EgoTaskTag_init(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void EgoListItm_unlink(void *);
+extern void EgoTask_free(void *);
+
+static __inline__ void ego_task_tag_init(EgoTaskTag *tag)
+{
+    EgoTaskTag *m = tag;
+    EgoTaskTag_init(&m);
+}
 
 static __inline__ void ego_task_init(EgoTask *task, void (*func)(EgoTaskCall *), void *context)
 {
@@ -41,6 +49,12 @@ static __inline__ void ego_task_unlink(EgoTask *task)
     EgoListItm_unlink(&m);
 }
 
+static __inline__ void ego_task_free(EgoTask *task)
+{
+    EgoTask *m = task;
+    EgoTask_free(&m);
+}
+
 /* --- transforms; `parent` is the node whose ring the object joins --- */
 
 /* Matrix that follows a bone of a model. */
@@ -50,10 +64,70 @@ typedef struct EgoBoneMat {
     int bone;                   /* 0x154 */
 } EgoBoneMat;
 
+/* Position, rotation and scale of a battle character. */
+typedef struct EgoChrPos {
+    EgoVec base;
+    u8 chrId;                   /* 0x30 */
+    u8 b31;
+    u8 pad32[14];
+} EgoChrPos;
+
+typedef struct EgoChrAng {
+    EgoIVec base;
+    u8 pad30[4];
+    u8 chrId;                   /* 0x34 */
+    u8 pad35[11];
+} EgoChrAng;
+
+typedef struct EgoChrScl {
+    EgoVec base;
+    float factor[4];            /* 0x30 */
+    u8 chrId;                   /* 0x40 */
+    u8 pad41[15];
+} EgoChrScl;
+
+extern void EgoCtrl_init(void *);
 extern void EgoVec_init(void *);
+extern void EgoChrPos_init(void *);
+extern void EgoChrAng_init(void *);
+extern void EgoChrScl_init(void *);
 extern void EgoIVec_init(void *);
 extern void EgoStdMat_init(void *);
+extern void EgoStdMat_visit(void *);
 extern void EgoBoneMat_init(void *);
+
+/* Node that only holds others. */
+static __inline__ void ego_ctrl_init(EgoNode *node, EgoNode *parent)
+{
+    struct { EgoNode *node; EgoNode *parent; } m;
+    m.node = node;
+    m.parent = parent;
+    EgoCtrl_init(&m);
+}
+
+static __inline__ void ego_chr_pos_init(EgoChrPos *position, EgoNode *parent)
+{
+    struct { EgoChrPos *position; EgoNode *parent; } m;
+    m.position = position;
+    m.parent = parent;
+    EgoChrPos_init(&m);
+}
+
+static __inline__ void ego_chr_ang_init(EgoChrAng *rotation, EgoNode *parent)
+{
+    struct { EgoChrAng *rotation; EgoNode *parent; } m;
+    m.rotation = rotation;
+    m.parent = parent;
+    EgoChrAng_init(&m);
+}
+
+static __inline__ void ego_chr_scl_init(EgoChrScl *scale, EgoNode *parent)
+{
+    struct { EgoChrScl *scale; EgoNode *parent; } m;
+    m.scale = scale;
+    m.parent = parent;
+    EgoChrScl_init(&m);
+}
 
 static __inline__ void ego_vec_init(EgoVec *vec, EgoNode *parent)
 {
@@ -84,6 +158,15 @@ static __inline__ void ego_std_mat_init(EgoStdMat *mat, EgoNode *parent, EgoStdM
     EgoStdMat_init(&m);
 }
 
+/* Computes the matrix now; objects that carry `mark` were visited already. */
+static __inline__ void ego_std_mat_visit(EgoStdMat *mat, u8 mark)
+{
+    struct { EgoStdMat *mat; u8 done, mark; } m;
+    m.mat = mat;
+    m.mark = mark;
+    EgoStdMat_visit(&m);
+}
+
 static __inline__ void ego_bone_mat_init(EgoBoneMat *mat, EgoNode *parent, EgoVec *position, EgoIVec *rotation,
                                          EgoVec *scale)
 {
@@ -94,6 +177,65 @@ static __inline__ void ego_bone_mat_init(EgoBoneMat *mat, EgoNode *parent, EgoVe
     m.rotation = rotation;
     m.scale = scale;
     EgoBoneMat_init(&m);
+}
+
+/* --- end of an object: leave the ring of the parent, then free --- */
+
+extern void EgoNode_detach(void *);
+extern void EgoNode_free(void *);
+extern void EgoVec_detach(void *);
+extern void EgoIVec_detach(void *);
+extern void EgoIVec_free(void *);
+extern void EgoVec_free(void *);
+extern void EgoStdMat_detach(void *);
+extern void EgoStdMat_free(void *);
+
+static __inline__ void ego_node_detach(EgoNode *node)
+{
+    EgoNode *m = node;
+    EgoNode_detach(&m);
+}
+
+static __inline__ void ego_node_free(EgoNode *node)
+{
+    EgoNode *m = node;
+    EgoNode_free(&m);
+}
+
+static __inline__ void ego_vec_detach(EgoVec *vec)
+{
+    EgoVec *m = vec;
+    EgoVec_detach(&m);
+}
+
+static __inline__ void ego_vec_free(EgoVec *vec)
+{
+    EgoVec *m = vec;
+    EgoVec_free(&m);
+}
+
+static __inline__ void ego_ivec_detach(EgoIVec *vec)
+{
+    EgoIVec *m = vec;
+    EgoIVec_detach(&m);
+}
+
+static __inline__ void ego_ivec_free(EgoIVec *vec)
+{
+    EgoIVec *m = vec;
+    EgoIVec_free(&m);
+}
+
+static __inline__ void ego_std_mat_detach(EgoStdMat *mat)
+{
+    EgoStdMat *m = mat;
+    EgoStdMat_detach(&m);
+}
+
+static __inline__ void ego_std_mat_free(EgoStdMat *mat)
+{
+    EgoStdMat *m = mat;
+    EgoStdMat_free(&m);
 }
 
 /* --- particles --- */
@@ -117,9 +259,9 @@ static __inline__ void ego_part_init(EgoNdPart *part, EgoNode *parent, EgoStdMat
     EgoNdPart_init(&m);
 }
 
-static __inline__ void ego_part_start_color_fade(EgoNdPart *part, EgoFloat4 *color, u16 duration)
+static __inline__ void ego_part_start_color_fade(EgoNdPart *part, EgoFloat4 *color, s16 duration)
 {
-    struct { EgoNdPart *part; EgoFloat4 *color; u16 duration; } m;
+    struct { EgoNdPart *part; EgoFloat4 *color; s16 duration; } m;
     m.part = part;
     m.color = color;
     m.duration = duration;
@@ -144,6 +286,42 @@ static __inline__ void ego_part_stop(EgoNdPart *part)
 {
     EgoNdPart *m = part;
     EgoNdPart_stop(&m);
+}
+
+/* --- meshes --- */
+
+/* Mesh that is drawn under a matrix. */
+typedef struct EgoOmd {
+    EgoNode node;
+    EgoStdMat *transform;       /* 0x1C */
+    void *mesh;                 /* 0x20 */
+    u8 red, green, blue, alpha; /* 0x24 0x80 = unchanged */
+} EgoOmd;
+
+extern void EgoOmd_init(void *);
+extern void EgoOmd_detach(void *);
+extern void EgoOmd_free(void *);
+
+static __inline__ void ego_omd_init(EgoOmd *omd, EgoNode *parent, EgoStdMat *transform, void *mesh)
+{
+    struct { EgoOmd *omd; EgoNode *parent; EgoStdMat *transform; void *mesh; } m;
+    m.omd = omd;
+    m.parent = parent;
+    m.transform = transform;
+    m.mesh = mesh;
+    EgoOmd_init(&m);
+}
+
+static __inline__ void ego_omd_detach(EgoOmd *omd)
+{
+    EgoOmd *m = omd;
+    EgoOmd_detach(&m);
+}
+
+static __inline__ void ego_omd_free(EgoOmd *omd)
+{
+    EgoOmd *m = omd;
+    EgoOmd_free(&m);
 }
 
 /* --- sounds --- */
@@ -178,8 +356,11 @@ extern void EgoChr_init(void *);
 extern void EgoChr_restore(void *);
 extern void EgoChr_detach(void *);
 extern void EgoChr_get_pos(void *);
+extern void EgoChr_get_ground_pos(void *);
 extern void EgoChr_get_btl_pos(void *);
+extern void EgoChr_get_optpos17(void *);
 extern void EgoChr_get_optpos17_grounded(void *);
+extern void EgoChr_get_bone_pos(void *);
 extern void EgoChr_get_scale(void *);
 extern void EgoChr_get_clamped_width(void *);
 extern void EgoChr_get_yaw16(void *);
@@ -225,12 +406,29 @@ static __inline__ void ego_chr_get_pos(EgoChr *chr, EgoFloat4 *out)
     EgoChr_get_pos(&m);
 }
 
+static __inline__ void ego_chr_get_ground_pos(EgoChr *chr, EgoFloat4 *out)
+{
+    EgoChrQuery m;
+    m.chr = chr;
+    m.out = out;
+    EgoChr_get_ground_pos(&m);
+}
+
 static __inline__ void ego_chr_get_btl_pos(EgoChr *chr, EgoFloat4 *out)
 {
     EgoChrQuery m;
     m.chr = chr;
     m.out = out;
     EgoChr_get_btl_pos(&m);
+}
+
+/* Position of the point that is aimed at. */
+static __inline__ void ego_chr_get_optpos17(EgoChr *chr, EgoFloat4 *out)
+{
+    EgoChrQuery m;
+    m.chr = chr;
+    m.out = out;
+    EgoChr_get_optpos17(&m);
 }
 
 /* Position of the point that is aimed at, or the ground below it. */
@@ -241,6 +439,15 @@ static __inline__ void ego_chr_get_optpos17_grounded(EgoChr *chr, EgoFloat4 *out
     m.out = out;
     m.ground = ground;
     EgoChr_get_optpos17_grounded(&m);
+}
+
+static __inline__ void ego_chr_get_bone_pos(EgoChr *chr, int bone, EgoFloat4 *out)
+{
+    struct { EgoChr *chr; int bone; EgoFloat4 *out; } m;
+    m.chr = chr;
+    m.bone = bone;
+    m.out = out;
+    EgoChr_get_bone_pos(&m);
 }
 
 static __inline__ void ego_chr_get_scale(EgoChr *chr, EgoFloat4 *out)

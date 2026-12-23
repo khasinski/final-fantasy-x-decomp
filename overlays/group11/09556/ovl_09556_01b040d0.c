@@ -1,49 +1,6 @@
 #include "razzia.h"
 #include "externs.h"
 
-extern void EgoStdMat_detach(void *m);
-extern void EgoStdMat_free(void *m);
-extern void EgoVec_detach(void *m);
-extern void EgoVec_free(void *m);
-extern void EgoIVec_detach(void *m);
-extern void EgoIVec_free(void *m);
-
-static __inline__ void ego_std_mat_detach(EgoStdMat *obj)
-{
-    EgoStdMat *m = obj;
-    EgoStdMat_detach(&m);
-}
-
-static __inline__ void ego_std_mat_free(EgoStdMat *obj)
-{
-    EgoStdMat *m = obj;
-    EgoStdMat_free(&m);
-}
-
-static __inline__ void ego_vec_detach(EgoVec *obj)
-{
-    EgoVec *m = obj;
-    EgoVec_detach(&m);
-}
-
-static __inline__ void ego_vec_free(EgoVec *obj)
-{
-    EgoVec *m = obj;
-    EgoVec_free(&m);
-}
-
-static __inline__ void ego_ivec_detach(EgoIVec *obj)
-{
-    EgoIVec *m = obj;
-    EgoIVec_detach(&m);
-}
-
-static __inline__ void ego_ivec_free(EgoIVec *obj)
-{
-    EgoIVec *m = obj;
-    EgoIVec_free(&m);
-}
-
 void razzia_lance_aura_task(EgoTaskCall *call)
 {
     RazziaLanceAura *o = call->context;
