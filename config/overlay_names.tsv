@@ -4658,3 +4658,20 @@ overlays/group11/09397/ovl_09397_2d90.c	func_01B031D0	dissolve_death_restore_lig
 overlays/group11/09397/ovl_09397_2d90.c	func_01B032C0	dissolve_death_stop_dissolve	Frees emitter 0 and cancels the active dissolve draw task.
 overlays/group11/09606/ovl_09606_draw_influence_mesh.c	func_01B00D00	mesh_draw_influence_spheres	Draws an MDC mesh with per-vertex alpha attenuated by influence spheres (draw_influence_mesh.inc.c).
 overlays/group11/09293/ovl_09293_draw_influence_mesh.c	func_01B00CF8	mesh_draw_influence_spheres	Draws an MDC mesh with per-vertex alpha attenuated by influence spheres (draw_influence_mesh.inc.c).
+overlays/group11/09357/ovl_09357_main.c	func_01B00768	flamethrower_wait_ready_seq	Marks RCEF effect ready and advances when caster motion level triggers.
+overlays/group11/09357/ovl_09357_main.c	func_01B007B0	flamethrower_start_seq	Starts motion 0xB2 and spawns two flame stream tasks plus target hit sequencer.
+overlays/group11/09357/ovl_09357_main.c	func_01B00858	flamethrower_reset_wait_se_seq	Resets caster motion and waits for sound cue before finishing.
+overlays/group11/09357/ovl_09357_main.c	func_01B00898	rcef_seq_task_finish	Sets task completion flag bit 4 (canonical RCEF sequence finish callback).
+overlays/group11/09357/ovl_09357_main.c	func_01B008A8	flamethrower_stream1_init_seq	Initializes first flame stream transform and orientation before kicking.
+overlays/group11/09357/ovl_09357_main.c	func_01B00948	flamethrower_stream1_kick_seq	Attaches flame stream 1 to caster bone 69, triggers SE 0/1, and kicks part 1.
+overlays/group11/09357/ovl_09357_main.c	func_01B009C8	flamethrower_stream1_sweep_fwd_seq	Sweeps flame stream 1 forward across target arc while tracking caster bone.
+overlays/group11/09357/ovl_09357_main.c	func_01B00A80	flamethrower_stream1_sweep_back_seq	Sweeps flame stream 1 back across arc and stops part 1 on completion.
+overlays/group11/09357/ovl_09357_main.c	func_01B00B38	flamethrower_stream2_init_seq	Initializes second flame stream transform and delay before kicking.
+overlays/group11/09357/ovl_09357_main.c	func_01B00BC8	flamethrower_stream2_kick_seq	Attaches flame stream 2 to caster bone 69 and kicks part 2.
+overlays/group11/09357/ovl_09357_main.c	func_01B00C30	flamethrower_stream2_sweep_fwd_seq	Sweeps flame stream 2 forward across target arc.
+overlays/group11/09357/ovl_09357_main.c	func_01B00CE8	flamethrower_stream2_sweep_back_seq	Sweeps flame stream 2 back across arc and stops part 2 on completion.
+overlays/group11/09357/ovl_09357_main.c	func_01B00DA0	flamethrower_hits_delay_seq	Waits initial hit delay before triggering sequential target flame hits.
+overlays/group11/09357/ovl_09357_main.c	func_01B00DD8	flamethrower_hit1_seq	Spawns target hit sequence on first target slot after delay.
+overlays/group11/09357/ovl_09357_main.c	func_01B00E40	flamethrower_hit2_seq	Spawns target hit sequence on second target slot after delay.
+overlays/group11/09357/ovl_09357_main.c	func_01B00EA8	flamethrower_hit3_seq	Spawns target hit sequence on third target slot and finishes sequencer.
+overlays/group11/09357/ovl_09357_main.c	func_01B00F10	flamethrower_target_hit_seq	Attaches to target opt 6, applies damage, and kicks part 0 hit flames.
