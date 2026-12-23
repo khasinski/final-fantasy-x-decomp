@@ -679,66 +679,55 @@ extern char g_ChrPathFmtAnmFile[];
 
 void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
 {
-    char buf[0x80];
-    ChrParam *blk;
+    char path[0x80];
+    ChrParam *r = chr->param;
     ChrViewerSlot *slot;
-    u16 *p;
-    s32 id;
+    u16 *data;
+    s32 num;
     s32 i;
-    u32 *tbl;
-    char *a2_r = a2;
-    register char *a3_r __asm__("$19") = a3; /* DEBT(REG): Preserve the final path argument in s3 across file setup. */
 
-    chr->flags.raw &= ~(1ULL << 31);
-    blk = chr->param;
-    if (blk->isFallback != 0) {
+    chr->flags.raw &= ~0x80000000ULL;
+    if (r->isFallback != 0) {
         return;
     }
     if ((chr->id & 0xF000) == 0xF000) {
-        sprintf(buf, g_ChrFmtAnmFile, blk->motionName);
+        sprintf(path, g_ChrFmtAnmFile, r->motionName, a3);
     } else {
-        sprintf(buf, g_ChrPathFmtAnmFile, a1, a2_r, a3_r);
+        sprintf(path, g_ChrPathFmtAnmFile, a1, a2, a3);
     }
-    p = Sg_PcRead(buf);
-    if (p == 0) {
+    data = Sg_PcRead(path);
+    if (data == 0) {
         return;
     }
-    slot = &blk->viewer;
+    slot = &r->viewer;
     if (slot->clip.samples != 0) {
         user_free(slot->clip.samples, 6);
         slot->clip.samples = 0;
     }
-    slot->clip.samples = (s16 *)p;
-    slot->name = Sg_StrDup(a3_r);
-    if (p[4] < 2) {
-        u16 h = p[0];
-        u64 bit31 = 1ULL << 31;
-        u16 c256 = 0x100;
+    slot->clip.samples = (s16 *)data;
+    slot->name = Sg_StrDup(a3);
+    if (data[4] < 2) {
+        r->viewer.clip.frameCount = data[0];
         chr->motionFrame = 0;
-        slot->clip.frameCount = h;
-        chr->frameStep = c256;
-        chr->flags.raw |= bit31;
+        chr->frameStep = 0x100;
+        chr->flags.raw |= 0x80000000ULL;
     } else {
         Ch_SetMotionSeq(chr, slot->clip.samples, 0, 0, -1);
     }
-    id = (sg_getdbnum(a2_r[0]) << 12) | atoi(a2_r + 1);
+    num = (sg_getdbnum(a2[0]) << 12) | atoi(a2 + 1);
     chr->boneRemap = 0;
-    tbl = blk->boneRemaps;
-    if (tbl != 0) {
-        for (i = 0; i < blk->boneRemapCount; i++) {
-            if ((s16)DISC_PTR(ChrBoneRemap, tbl[i])->group == id) {
-                chr->boneRemap = DISC_PTR(ChrBoneRemap, tbl[i]);
+    if (r->boneRemaps != 0) {
+        for (i = 0; i < r->boneRemapCount; i++) {
+            ChrBoneRemap *map = DISC_PTR(ChrBoneRemap, r->boneRemaps[i]);
+            if (map->group == num) {
+                chr->boneRemap = map;
                 break;
             }
         }
     }
-    {
-        u64 f = chr->flags.raw | 0x40;
-        s16 four = 4;
-        chr->motionClip = &slot->clip;
-        chr->hokanFrames = four;
-        chr->flags.raw = f;
-    }
+    chr->flags.raw |= 0x40;
+    chr->hokanFrames = 4;
+    chr->motionClip = &slot->clip;
 }
 
 void Ch_ChrMemHeapSet(void)
@@ -1104,7 +1093,7 @@ Chr *Ch_Allocate(s32 id)
     Ch_NeckSetSpeed(chr, 0.0f);
     Ch_TextureAnimSetEnable(chr, 1);
     Ch_SetOrgMatrixScale(chr, 1.0f);
-    EE_PROTO(int (*)(s32, s32, s32), Cache_SetLock)(1, id, 1); /* no prototype in the original: an int result is assumed */
+    EE_PROTO(int (*)(s32, s32, s32), Cache_SetLock)(1, id, 1); /* DEBT(CAST): called unprototyped in the original (int result assumed) */
     chr->flags.raw |= 1ULL << 42;
     SG_InitBones(chr);
     Ch_TextureSetup(chr);

@@ -440,7 +440,7 @@ void Ch_CalcElement(Chr *chr)
         }
         ry2 = ry;
         if (!(ry < 62.83184f && ry > -62.83184f)) {
-            sprintf(g_SgStringWorkBuf, g_ChrRadianErrorFmt, fptodp(ry));
+            sprintf(g_SgStringWorkBuf, g_ChrRadianErrorFmt, ry);
         }
         pi = 3.141592f;
         if (ry2 > pi) {

@@ -1,7 +1,6 @@
 /* tu_021 0x113ff8-0x115e70: low; ~Ch (config/tu_map.tsv) */
 #include "common.h"
 #include "vu0.h"
-#include "ffx/vu0_lib.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -184,11 +183,12 @@ typedef struct ChrClothView {
 
 void Ch_ClothResetRelation(Chr *);
 
+/* DEBT(PADDING): stack local padding to match original -0x40 frame */
 void Ch_ClothReset2(void *a)
 {
     Chr *chr = a;
     ChrClothView *cv = a;
-    ClothVert unused; /* DEBT(PADDING): unused 16-byte vector in the original frame */
+    s32 pad;
     s32 i;
 
     if (!((s32)(((s64)chr->flags.raw << 11) >> 32) & 1)) {
@@ -226,6 +226,7 @@ void Ch_ClothReset2(void *a)
 
     chr->flags.raw |= 0x800000;
     Ch_ClothResetRelation(chr);
+    __asm__("" : : "m"(pad)); /* DEBT(ORDER): prevent sibling tail-call and keep stack padding */
 }
 
 void Ch_ClothReset(void *a)
@@ -234,6 +235,7 @@ void Ch_ClothReset(void *a)
     Ch_ClothReset2(a);
 }
 
+/* DEBT(TYPE): global type guessed from the access width only */
 void func_001148E0(float v)
 {
     D_0057F640 = v;
@@ -338,11 +340,13 @@ s8 Ch_ClothGetParaEdit(void)
     return g_ChrClothParaEdit;
 }
 
+/* DEBT(TYPE): global type guessed from the access width only */
 void Ch_ClothSetY(float v)
 {
     g_ChrClothY = v;
 }
 
+/* DEBT(TYPE): global type guessed from the access width only */
 void Ch_ClothSetXZ(float v)
 {
     g_ChrClothXZ = v;
@@ -808,5 +812,6 @@ void Sg_VecScale(Vec4 *dst, const Vec4 *src, float scale)
 
 void Sg_VecCopy4(u_long128 *dst, u_long128 *src)
 {
-    libvu0_copy_vector(dst, src);
+    register u_long128 t __asm__("$6") = *src; /* DEBT(FAKE): original quadword temp lives in a2 */
+    *dst = t;
 }

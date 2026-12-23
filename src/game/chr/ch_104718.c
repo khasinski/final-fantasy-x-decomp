@@ -867,7 +867,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                 i = 0;
                 if (m->boneRemapCount > 0) {
                     do {
-                        if ((s16)DISC_PTR(ChrBoneRemap, *arr)->group == (s32)grp) {
+                        if (DISC_PTR(ChrBoneRemap, *arr)->group == (s32)grp) {
                             chr->boneRemap = DISC_PTR(ChrBoneRemap, *arr);
                             break;
                         }
@@ -878,7 +878,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
             }
         } else if (m->p10C != 0) {
             for (i = 0; i < m->p10C->count; i++) {
-                if ((s16)DISC_PTR(ChrBoneRemap, m->p10C->ptrs[i])->group == (s32)grp) {
+                if (DISC_PTR(ChrBoneRemap, m->p10C->ptrs[i])->group == (s32)grp) {
                     chr->boneRemap = DISC_PTR(ChrBoneRemap, m->p10C->ptrs[i]);
                     break;
                 }

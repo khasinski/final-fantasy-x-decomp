@@ -114,7 +114,7 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
         vp->z = g_ChrCircleSin[i] * r;
         vp->w = 1.0f;
     }
-    pkt->q.q0 = 0; /* cleared before the packet is published */
+    pkt->q.q0 = 0; /* in the original code too: sd $0,0($16) at 0x10B030, overwritten at 0x10B068 */
     g_ChrShadowPacketHead = pkt;
     pkt->q.q0 = 0x0126C00000008001ULL;
     pkt->q.q8 = 0x4444444444444E4EULL;
@@ -181,7 +181,6 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
 }
 
 extern float g_ChrWorldToScreen[4][4];
-double dpmul(double, double);
 
 ShadowPkt *Ch_DrawSingleShadow(Chr *chr, void *unused, ShadowPkt *pkt)
 {
@@ -201,7 +200,7 @@ ShadowPkt *Ch_DrawSingleShadow(Chr *chr, void *unused, ShadowPkt *pkt)
     frame.matrix[3][1] = chr->groundY;
     frame.matrix[3][2] = chr->bottom.z;
     sceVu0MulMatrix(matrix, g_ChrWorldToScreen, frame.matrix);
-    radius = dptofp(dpmul(fptodp(chr->thickness), 1.3));
+    radius = chr->thickness * 1.3;
     if (chr->id == 7 || chr->id == 0x6B) {
         radius = 3.9f;
     }

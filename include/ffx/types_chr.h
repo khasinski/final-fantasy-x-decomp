@@ -131,7 +131,8 @@ typedef struct ChrTextureInfo {
     u16 h4, h6;
     u16 width, height;         /* power-of-two dimensions for texture coordinates */
     u16 imageWidth, imageHeight;
-    u8 b10, alphaMode, alphaFix; /* both halves of the GS ALPHA register */
+    u8 b10;
+    s8 alphaMode, alphaFix; /* both halves of the GS ALPHA register */
     u8 pad13[5];
     union { ChrTex0Bits bits; u32 words[2]; u64 value; } tex0;
 } ChrTextureInfo;
@@ -193,7 +194,8 @@ typedef struct ChrParamSub {
 #define CHR_TEX_IMAGES(s) DISC_GET(ChrTextureImage, (s)->images)
 
 typedef struct ChrBoneRemap {
-    u16 group, count;
+    s16 group;
+    u16 count;
     u8 pad04[4];
     u16 indices[1];
 } ChrBoneRemap;

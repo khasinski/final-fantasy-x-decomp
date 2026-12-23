@@ -353,85 +353,56 @@ extern ChrTextureInfo *g_ChrPacketTexEntry;
 
 QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
 {
-    ChrTextureInfo *base = D_003036A8;
-    ChrTextureInfo *ent;
+    ChrTextureInfo *tex;
 
-    if (base == 0) {
+    if (D_003036A8 == 0) {
         return pkt;
     }
-    ent = &base[idx];
-    g_ChrPacketTexEntry = ent;
+    tex = &D_003036A8[idx];
+    g_ChrPacketTexEntry = tex;
     if (g_ChrPacketTexMode == 2) {
-        pkt->q = 0x10000007U;
+        pkt->q = 0x10000007;
+        pkt++;
     } else {
-        pkt->q = 0x10000009U;
+        pkt->q = 0x10000009;
+        pkt++;
     }
+    pkt->q = 0;
+    pkt->w[2] = 0x10000000;
+    pkt->w[3] = 0x51000004;
     pkt++;
-    {
-        u32 w3 = 0x51000004;
-        u32 w2;
-        pkt->q = 0;
-        w2 = 0x10000000;
-        pkt->w[3] = w3;
-        __asm__(""); /* DEBT(ORDER): write the VIF direct command before the preceding word. */
-        pkt->w[2] = w2;
-    }
-    {
-        u64 gif = 0x3000000000008001UL;
-        u64 v_eee;
-        u64 v_3f;
-        register u64 v_7 __asm__("$5"); /* DEBT(REG): hold the TEX0 register number in a1. */
-        u64 v_43;
-        s32 mode;
-        s32 two;
-
-        pkt++;
-        v_eee = 0xEEE;
-        pkt->d[0] = gif;
-        v_3f = 0x3F;
-        pkt->d[1] = v_eee;
-        v_7 = 7;
-        __asm__ volatile("" : "+r"(v_3f) : "r"(v_7) : "$6"); /* DEBT(ORDER): load the flush register number before storing the GIF list. */
-        mode = g_ChrPacketTexMode;
-        pkt++;
-        pkt->d[1] = v_3f;
-        v_43 = 0x43;
-        pkt++;
-        two = 2;
-        __asm__("" :  : "r"(two)); /* DEBT(ORDER): load the mode constant before copying the texture register. */
-        pkt->d[0] = ent->tex0.value;
-        pkt->d[1] = v_7;
-        pkt++;
-        pkt->w[0] = (s8)ent->alphaMode;
-        pkt->w[1] = (s8)ent->alphaFix;
-        pkt->d[1] = v_43;
-        pkt++;
-        if (mode == two) {
-        u64 tex;
+    pkt->d[0] = 0x3000000000008001ULL;
+    pkt->d[1] = 0xEEE;
+    pkt++;
+    pkt->d[1] = 0x3F;
+    pkt++;
+    pkt->d[0] = tex->tex0.value;
+    pkt->d[1] = 7;
+    pkt++;
+    pkt->w[0] = tex->alphaMode;
+    pkt->w[1] = tex->alphaFix;
+    pkt->d[1] = 0x43;
+    pkt++;
+    if (g_ChrPacketTexMode == 2) {
         pkt->q = 0;
         pkt->w[3] = 0x6C010027;
         pkt++;
-        tex = ent->tex0.value;
+        pkt->d[0] = tex->tex0.value;
         pkt->d[1] = 0x17;
-        pkt->d[0] = tex;
         pkt++;
     } else {
-        u64 tex;
         pkt->q = 0;
         pkt->w[3] = 0x6C0100DF;
         pkt++;
-        tex = ent->tex0.value;
+        pkt->d[0] = tex->tex0.value;
         pkt->d[1] = 0x17;
-        pkt->d[0] = tex;
         pkt++;
         pkt->q = 0;
         pkt->w[3] = 0x6C0102CB;
         pkt++;
-        tex = ent->tex0.value;
+        pkt->d[0] = tex->tex0.value;
         pkt->d[1] = 0x17;
-        pkt->d[0] = tex;
         pkt++;
-    }
     }
     return pkt;
 }
