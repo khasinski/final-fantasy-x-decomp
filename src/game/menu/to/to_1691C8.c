@@ -2096,14 +2096,10 @@ int PadButtonBit5(void) {
 }
 
 s32 PadShoulderHeld(void) {
-    /* DEBT(REG): Keep the default and conditional button test result in v0. */
-    register s32 var_2 __asm__("$2");
-
-    var_2 = 0;
-    if (g_SaMenuMoveAllowed != 0) {
-        var_2 = ((g_SaMenuPadTrg | g_SaMenuPadRep) & 0xF000) != 0;
+    if (g_SaMenuMoveAllowed != 0 && ((g_SaMenuPadTrg | g_SaMenuPadRep) & 0xF000)) {
+        return 1;
     }
-    return var_2;
+    return 0;
 }
 
 int KernelJoined(int id) {

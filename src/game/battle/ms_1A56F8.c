@@ -313,16 +313,29 @@ void MsCameraProcess(void)
     }
 }
 
+/* Wrap an angle into 0..2pi */
+static inline float ms_wrap_angle(float angle)
+{
+    angle -= (int)(angle / 6.2831855f) * 6.2831855f;
+    if (angle < 0.0f) {
+        angle += 6.2831855f;
+    }
+    return angle;
+}
+
+/* The angle delta (0..2pi) away from base, taken the shorter way round */
+static inline float ms_add_angle_delta(float base, float delta)
+{
+    if (delta < 3.1415927f) {
+        return base + delta;
+    }
+    return (base - 6.2831855f) + delta;
+}
+
+/* The angle equal to b that lies nearest to a */
 float MsNearRag(float a, float b)
 {
-    float base = a;
-    /* DEBT(REG): Keep the wrapped angle delta in f12 across both half-turn branches. */
-    register float d __asm__("$f12");
-    d = b - base;
-    d -= (int)(d / 6.2831855f) * 6.2831855f;
-    if (d < 0.0f) d += 6.2831855f;
-    if (d < 3.1415927f) return base + d;
-    return (base - 6.2831855f) + d;
+    return ms_add_angle_delta(a, ms_wrap_angle(b - a));
 }
 
 int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start)
