@@ -840,17 +840,15 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
     return g_TOPktCursor;
 }
 
-void *TOAdpStrFontS(void *list, void *p, int x, int y, int style)
+void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style)
 {
-    register int rx __asm__("$17") = x; /* DEBT(REG): break s1/s2 tie between x and y across memset calls */
-    u8 *s = (u8 *)p;
     TextItem *it = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
     memset(glyph, 0, 32);
     memset(it, 0, 20);
     g_TOPktCursor = list;
-    it->box.x0 = rx;
+    it->box.x0 = x;
     it->box.y0 = y;
     it->col.c[0] = 0x80;
     it->col.c[1] = 0x80;
@@ -858,8 +856,8 @@ void *TOAdpStrFontS(void *list, void *p, int x, int y, int style)
     it->col.c[3] = 0x80;
     it->f12 = 0;
     it->f13 = style;
-    for (; *s; s = TOSkipCode(s)) {
-        TOFontGlyphSprite(s, glyph);
+    for (; *text; text = TOSkipCode(text)) {
+        TOFontGlyphSprite(text, glyph);
         TOGlyphAdvance(it, glyph);
     }
     return g_TOPktCursor;

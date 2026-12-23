@@ -427,19 +427,11 @@ int MenuItem_GearWindowCanClose(Task *window) { return 1; }
 
 void MenuItem_OpenGearWindow(void)
 {
-    int one;
     Task *t = TkMenuMainAllocWindow();
 
     V5_INT0(TkMn2RefreshWeaponShopSell2)();
-    one = 1; /* DEBT(FAKE): early constant load (found by the permuter) */
     g_TkMenuItemGearMode = 0;
-    t->selection = 0;
-    t->firstRow = 0;
-    t->targetRow = 0;
-    t->update = MenuItem_GearWindowCtrl;
-    t->draw = MenuItem_DrawGearList;
-    t->canClose = MenuItem_GearWindowCanClose;
-    t->layer = one;
+    TkMenuInitWindow(t, MenuItem_GearWindowCtrl, MenuItem_DrawGearList, MenuItem_GearWindowCanClose, 1);
     t->requiredSelections = 2;
     t->itemCount = TkMn2GetListCount();
     t->selectionStep = -1;
