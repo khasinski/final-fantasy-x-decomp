@@ -33,7 +33,7 @@ char *Sg_GetUserName2(void)
 
 void Sg_InitViewerArgs(int argc, char **argv)
 {
-    ((int (*)(s32))Sg_SetLRButtonMode)(0); /* DEBT(CAST): caller expects int return */
+    EE_PROTO(int (*)(s32), Sg_SetLRButtonMode)(0); /* DEBT(CAST): caller expects int return */
     D_00580822 = -1;
     g_SgEffectMatrix = 0;
     g_SgViewerMode = 0;

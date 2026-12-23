@@ -18,7 +18,6 @@ INCLUDE_HASM("game/sa/sa_task", func_001715C0);
 
 
 /* Compact four 32-bit movie pixels to twelve RGB bytes in place. */
-void SaPackRgba32ToRgb24(const u64 *src, u32 count);
 INCLUDE_HASM("game/sa/sa_task", SaPackRgba32ToRgb24);
 #else
 #include "ffx/host_hooks.h"

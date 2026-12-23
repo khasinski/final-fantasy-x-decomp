@@ -28,7 +28,6 @@ extern char g_SgPcReadLOpenErrorFmt[];
 extern char g_SgPcReadAssertName[];
 extern char g_SgPcReadOpenErrorFmt[];
 int sceLseek(int fd, int offset, int whence);
-int sceRead(int fd, void *buf, int len);
 void *user_mallocTail(s32 size, s32 heap, const char *file, s32 line);
 
 void *Sg_PcReadL(char *filename, void *buf, int offset, int len)
@@ -163,7 +162,6 @@ s8 Sg_CaptureGetFilter(void)
 extern char g_SgChmodCmdFmt[];
 extern u8 g_SgCaptureBmpHeader[];
 void FlushCache(int);
-void func_202CF08(char *, ...);
 void *user_malloc(int, int, const char *, int);
 
 void Sg_CaptureToFile(char *name)

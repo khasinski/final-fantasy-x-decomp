@@ -118,7 +118,7 @@ s16 Sg_GetBlur(void)
     return g_SgBlurAmount;
 }
 
-int Sg_Blur(int a)
+void Sg_Blur(int a)
 {
     g_SgBlurCmd.b0 = 1;
     g_SgFilterActiveMask |= 2;
@@ -552,7 +552,7 @@ void Sg_DrawSetFrame(void)
         Sg_GsFRAME2_16(0xD0, 0);
         break;
     case 2:
-        ((s32 (*)(s32, s32))Sg_GsFRAME_16)(((s32)g_SgDrawTargetAddr / 2048), 0);
+        EE_PROTO(s32 (*)(s32, s32), Sg_GsFRAME_16)(((s32)g_SgDrawTargetAddr / 2048), 0);
         Sg_GsFRAME2_16(((s32)g_SgDrawTargetAddr / 2048), 0);
         break;
     }
@@ -726,7 +726,7 @@ s32 Sg_DrawSetEnvironmentInitMovie(void)
     return func_002DA610(0, 0);
 }
 
-void Sg_DrawSetEnvironment(void)
+void Sg_DrawSetEnvironment(int screen)
 {
     s32 sp10;
     s32 sp14;

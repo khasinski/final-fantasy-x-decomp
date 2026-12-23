@@ -36,14 +36,14 @@ s8 Sg_SetTkAntiEnable(s32 v)
     return old;
 }
 
-int Sg_SetTkAntiXYB(int a, int b, int c)
+void Sg_SetTkAntiXYB(int a, int b, int c)
 {
     g_SgTkAntiX = a;
     g_SgTkAntiY = b;
     g_SgTkAntiB = c;
 }
 
-int Sg_GetTkAntiXYB(int *a, int *b, int *c)
+void Sg_GetTkAntiXYB(int *a, int *b, int *c)
 {
     if (a != 0) {
         *a = g_SgTkAntiX;
@@ -119,7 +119,6 @@ extern char g_SgAssertDetailFmt[];
 extern char g_SgAssertTitleFmt[];
 extern void *g_SgAssertCurFunc;
 char *Sg_GetFuncName(uptr a);
-void Ch_FunctionHistoryDump(void);
 
 void Sg_Assert(int flag, const char *msg, const char *file, int line, char *expr, int pc)
 {
@@ -148,7 +147,7 @@ void Sg_Assert(int flag, const char *msg, const char *file, int line, char *expr
     Sg_SjisToEucStr_thunk(buf1, buf2);
     if (flag != 0) {
         Ch_FunctionHistoryDump();
-        ((int (*)(int))Sg_MemDump)(0);
+        EE_PROTO(int (*)(int), Sg_MemDump)(0);
         func_002F0008(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
         Sg_SjisToEucStr_thunk(buf1, buf2);
         func_002F0008(buf1, g_SgAssertTitleFmt, s_ra, msg);

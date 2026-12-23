@@ -57,22 +57,22 @@ void Sg_LightSetDir(int i, void *v)
     sceVu0NormalLightMatrix(&g_SgLightDirMatrix, &g_SgLightDir0, &g_SgLightDir1, &g_SgLightDir2);
 }
 
-void Sg_LightGetDir(int i, V128 *v)
+void Sg_LightGetDir(int i, void *v)
 {
     switch (i) {
     case 0:
-        *v = g_SgLightDir0;
+        *(V128 *)v = g_SgLightDir0;
         break;
     case 1:
-        *v = g_SgLightDir1;
+        *(V128 *)v = g_SgLightDir1;
         break;
     case 2:
-        *v = g_SgLightDir2;
+        *(V128 *)v = g_SgLightDir2;
         break;
     }
 }
 
-s32 Sg_LightSetColor(int i, void *v)
+void Sg_LightSetColor(int i, void *v)
 {
     V128 unused[4];
     V128 *in = (V128 *)v;
@@ -105,7 +105,7 @@ void Sg_LightGetColor(int i, void *v)
     }
 }
 
-s32 Sg_LightSetColorRGB(s32 a, float x, float y, float z)
+void Sg_LightSetColorRGB(s32 a, float x, float y, float z)
 {
     float v[4];
 
@@ -113,7 +113,7 @@ s32 Sg_LightSetColorRGB(s32 a, float x, float y, float z)
     v[1] = y;
     v[2] = z;
     v[3] = 0;
-    return Sg_LightSetColor(a, v);
+    Sg_LightSetColor(a, v);
 }
 
 void Sg_LightSetDirXYZ(s32 a, float x, float y, float z)

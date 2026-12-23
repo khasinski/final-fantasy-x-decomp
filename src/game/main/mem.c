@@ -1017,7 +1017,7 @@ void *user_aligned_malloc(s32 size, u32 align, s32 heap, u8 *name, s32 line)
         func_002EF240(g_SgAlignedMallocDebugFmt, size, p, mask, rem, pad);
         Sg_MemFree(p, heap1);
         tmp = Sg_MemGet(0, 0, heap1, pad, 0);
-        ((void (*)(void))Sg_MemDump)(); /* DEBT(TYPE): Sg_MemDump takes 0 args here */
+        EE_PROTO(void (*)(void), Sg_MemDump)(HOST_ONLY(0)); /* no argument in the original */
         p = Sg_MemGet(0, 0, heap1, size, (char *)name);
         Sg_MemFree(tmp, heap1);
         func_002EF240(g_SgAlignedMallocResultFmt, p);
@@ -1034,7 +1034,7 @@ void *user_malloc(int size, int heap, const char *name, int line)
     void *p;
 
     MIPS_STORE_RA_T7(&ra_save);
-    ((int (*)(s32))Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
+    EE_PROTO(int (*)(s32), Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
     func_002F0008(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
     p = Sg_MemGet(0, 0, heap + 1, size, buf);
     Sg_MemSetStr(p, (u8 *)name, line);
@@ -1063,7 +1063,7 @@ void *user_mallocTail(s32 size, s32 heap, u8 *name, s32 line)
     void *p;
 
     MIPS_STORE_RA_T7(&ra_save);
-    ((int (*)(s32))Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
+    EE_PROTO(int (*)(s32), Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
     func_002F0008(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
     p = Sg_MemGet(1, 0, heap + 1, size, buf);
     Sg_MemSetStr(p, name, line);

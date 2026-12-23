@@ -19,10 +19,8 @@ void func_001238B0(const u_long128 *src)
 __asm__(".align 3");
 
 #if VU0_ASM
-u8 *Sg_ExpandVtexNormStrips(u8 *output, const u8 *source);
 INCLUDE_HASM("game/main/sg_1238B0", Sg_ExpandVtexNormStrips);
 
-u8 *Sg_ExpandVtexNormTriples(u8 *output, const u64 *descs, int count);
 INCLUDE_HASM("game/main/sg_1238B0", Sg_ExpandVtexNormTriples);
 #else
 #include "sg_c.h"

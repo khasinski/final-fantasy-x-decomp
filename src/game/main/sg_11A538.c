@@ -1,9 +1,5 @@
 /* tu_029 0x11a538-0x11ba20: low; ~Sg (config/tu_map.tsv) */
-#define Sg_Main _hdr_Sg_Main
-#define Sg_MainInit _hdr_Sg_MainInit
 #define g_SgEffectMatrix _hdr_g_SgEffectMatrix
-#define op_gs1_transfer _hdr_op_gs1_transfer
-#define TkSyncV _hdr_TkSyncV
 #include "common.h"
 #include "ffx/effect_overlay.h"
 #include "ffx/dma_channel.h"
@@ -12,17 +8,12 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_motion_names.h"
-#undef TkSyncV
-#undef op_gs1_transfer
 #undef g_SgEffectMatrix
-#undef Sg_MainInit
-#undef Sg_Main
 
 extern s8 g_SgEffectMatrix;
 void MsCameraProcess(void);
 void MsEffectProcess(int);
 void Sg_SetDBuffDc(int);
-s32 op_gs1_transfer(void);
 void AtelDrawSemiTrans_thunk(void);
 int TkSyncV(s32);
 
@@ -408,7 +399,6 @@ void Ch_ChrMemHeapSet();
 void Ch_InitAll();
 void MsBattleInit();
 void MsDebugInfoRead();
-s32 Sg_CalcScreenMatrix();
 void Sg_DebugFill(s32);
 void Sg_InitAll();
 void Sg_PlayerInitAll();
@@ -437,7 +427,7 @@ void op_loop_ffx_after();
 void yiInit();
 extern DmaChannel *g_SgDmaVif0Chan;
 extern DmaChannel *D_00307F4C;
-s32 Sg_MainInit(void) {
+void Sg_MainInit(void) {
     s32 temp_16;
 
     sceDevVif0Reset();
@@ -498,7 +488,7 @@ s32 Sg_MainInit(void) {
     Sg_SetMouseCameraEnable(1);
     Sg_EffectRoutineEnable(1);
     Sg_EnableTkAnti(1);
-    ((void (*)(int))func_0011AA80)(0); /* DEBT(TYPE): the empty setter is called with a value */
+    EE_PROTO(void (*)(int), func_0011AA80)(EE_ONLY(0)); /* DEBT(TYPE): the empty setter is called with a value */
     Sg_SetResource9(1);
     Sg_SetEnableChDrawMain(1);
     Sg_GuiSetTextureAnim(1);
@@ -508,9 +498,9 @@ s32 Sg_MainInit(void) {
     Sg_SetMovieGomiAvoid(0);
     g_SgMainPrevCount = g_SgVCount;
     D_00307F2C = 0;
-    ((void (*)(int, int, s8))TkSetupScene)((ffx_debugmode != 0) ? 0 : 0x17, g_SgVCount, ffx_debugmode); /* DEBT(TYPE): tklib.c reads only the first argument */
+    EE_PROTO(void (*)(int, int, s8), TkSetupScene)((ffx_debugmode != 0) ? 0 : 0x17 EE_ONLY(, g_SgVCount, ffx_debugmode)); /* DEBT(TYPE): tklib.c reads only the first argument */
     Sg_SetScreenCenter(0x100, 0xD0);
-    return Sg_CalcScreenMatrix();
+    EE_PROTO(s32 (*)(void), Sg_CalcScreenMatrix)();
 }
 
 void Sg_MenuSetReserve(s32 a)
@@ -679,7 +669,7 @@ void Sg_MainLoop(void)
                     Ch_SysSetScreenMatrix(m1);
                     Sg_DrawSetEnvironment(i);
                     Counters_Flush(3);
-                    Sg_AccSetFrameMap();
+                    EE_PROTO(int (*)(void), Sg_AccSetFrameMap)();
                     if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                         Sg_AccSetFrameChr();
                         yiDisp();
@@ -732,7 +722,7 @@ void Sg_MainLoop(void)
                             Counters_Flush(4);
                         }
                     }
-                    op_gs1_transfer();
+                    EE_PROTO(s32 (*)(void), op_gs1_transfer)();
                     if (g_SgTkAnti != 0) {
                         yiCallFieldParticle();
                     }
@@ -751,7 +741,7 @@ void Sg_MainLoop(void)
         MovieDrawMemFrame();
         Counters_Flush(7);
         Sg_DrawFilter();
-        sg_AccSetCurrent();
+        EE_PROTO(int (*)(void), sg_AccSetCurrent)();
         if (g_SgDispMode == 0) {
             if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                 yiScreff_entryIfEnabled();
@@ -766,7 +756,7 @@ void Sg_MainLoop(void)
                 func_002B4340();
             }
             Counters_Flush(0xB);
-            ((void (*)(void))Sg_MainDebug)();
+            EE_PROTO(void (*)(void), Sg_MainDebug)(HOST_ONLY(0));
             Counters_Flush(1);
             op_loop_end_ffx();
             Counters_Flush(0xB);

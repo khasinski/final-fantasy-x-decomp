@@ -141,7 +141,7 @@ void Sg_ControlMain(void)
     prev = g_SgPadHeldPrev;
     g_SgPadHeldPrev = cur;
     g_SgPadPressed = (cur ^ prev) & cur;
-    Sg_ControlCamera();
+    EE_PROTO(int (*)(void), Sg_ControlCamera)();
     g_SgExecStep = 0;
     g_SgIgnoreID = 0;
     if (ffx_debugmode == 0) {

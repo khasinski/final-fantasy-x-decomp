@@ -1,5 +1,4 @@
 /* tu_109 0x165eb8-0x1691c8: medium; hddcopy (config/tu_map.tsv) */
-#define hdd_ReadModuleFiles _hdr_hdd_ReadModuleFiles
 #define D_005661F4 _hdr_D_005661F4
 #define g_HelpPictureBuf _hdr_g_HelpPictureBuf
 #include "common.h"
@@ -15,7 +14,6 @@
 #include "vu0.h"
 #undef g_HelpPictureBuf
 #undef D_005661F4
-#undef hdd_ReadModuleFiles
 
 extern s8 g_CdBGRequest; /* DEBT(TYPE): HDD polling uses a signed, nonvolatile view of the decode flag. */
 int hdd_ReadModuleFiles(void);
@@ -54,8 +52,6 @@ void hdd_WallFrame(int a, int b);
 void HddKabe_FramePacket(u32 *pkt, int x, int y, int w, int h);
 void hdd_DrawBarSprite(void);
 void hdd_DrawWallSprite(void);
-int sceGsSetDefLoadImage(void *buf, short tbp, s16 bw, s16 psm, s16 x, s16 y, s16 w, s16 h);
-int sceGsExecLoadImage(void *buf, void *src);
 
 void TkyiAssert(const char *msg)
 {
@@ -181,9 +177,9 @@ char *get_hdd_name(int a) {
     return g_HddNameBuf;
 }
 
-int hdd_module_file_sector_rel(int i, int unused)
+int hdd_module_file_sector_rel(int i, int offset)
 {
-    return cd_module_file_sector(i) - (int)D_00597490[i].q00;
+    return cd_module_file_sector(i, offset) - (int)D_00597490[i].q00;
 }
 
 void hdd_ModeToString(int v)
@@ -934,7 +930,7 @@ int hdd_CopyDvdFiles(void)
 }
 
 
-int hdd_InstalledMb(void)
+int hdd_InstalledMb(int unused)
 {
     u32 total = 0;
     int n = g_HddHeadCount;
@@ -1032,7 +1028,7 @@ void hdd_ins_size_check(void)
         cur_size++;
     }
     hdd_set_pass_names();
-    need = ((u32)((int (*)())hdd_InstalledMb2)(0) >> 7) - cur_size;
+    need = ((u32)EE_PROTO(int (*)(int), hdd_InstalledMb2)(EE_ONLY(0)) >> 7) - cur_size;
     if (!hdd_FreeSpaceOk(g_HddDeviceName, need)) {
         g_HddFreeSpaceError = -1;
     }
@@ -1201,7 +1197,6 @@ extern char g_HddIconMagic[];
 extern char g_HddIconSysText[];
 extern HddPatch31 g_HddResourcePatch31;
 extern void *g_HddResourceData;
-int sceWrite(int, void *, int);
 int sceLseek(int, int, int);
 
 int HddResourceWrite(int fd)

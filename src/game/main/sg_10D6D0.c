@@ -11,7 +11,7 @@ void Sg_PLightResetList(void)
     g_SgPLightCount = 0;
 }
 
-s32 Sg_PLightFreeAll(void)
+void Sg_PLightFreeAll(void)
 {
     user_free(g_SgPLightList, 6);
     g_SgPLightList = 0;

@@ -1,5 +1,4 @@
 /* tu_002 0x1041c8-0x104528: low; ~Sg (config/tu_map.tsv) */
-#define Sg_RegUploadVram _hdr_Sg_RegUploadVram
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/chr_cmd.h"
@@ -7,7 +6,6 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
-#undef Sg_RegUploadVram
 
 s32 Sg_RegSetValue(int i, int v)
 {

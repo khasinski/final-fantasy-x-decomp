@@ -119,7 +119,7 @@ void Sg_MapInitAll(void)
     {
         func_002F072C(g_SgMapName2, (s8 *) value5);
     }
-    Sg_SetResource9(1 - Sg_RegGetValue(9));
+    Sg_SetResource9(1 - EE_PROTO(int (*)(int), Sg_RegGetValue)(9 HOST_ONLY(, 0))) /* entry 9 has one byte, so the default is not used */;
 }
 
 void Sg_MapSaveNamesToReg(void)
@@ -231,7 +231,6 @@ void Sg_MapInit(void)
     Sg_MapSaveNamesToReg();
 }
 
-void sceVu0RotTransPers(void *out, void *a, void *b, int c);
 
 int Sg_IdProject(Quad *out, void *a1, void *a2)
 {

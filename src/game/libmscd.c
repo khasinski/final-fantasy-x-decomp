@@ -1,6 +1,4 @@
 /* tu_108 0x162618-0x165eb8: high; libmscd (config/tu_map.tsv) */
-#define CdSetModule _hdr_CdSetModule
-#define CdReadDirect _hdr_CdReadDirect
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"
@@ -8,8 +6,6 @@
 #include "ffx/assert_funcs.h"
 #include "ffx/cd_hdd_install.h"
 #include "ffx/movie_work.h"
-#undef CdSetModule
-#undef CdReadDirect
 
 int dvd_cd_modulesize_file(void) {
     if (MsGetSaveConfigEnglish() == 0) {
@@ -277,7 +273,6 @@ void cd_channel_clear(int i)
     g_CdChannels[i].compressed = 0;
 }
 
-
 void Cd_ResetChannels(void)
 {
     int i;
@@ -370,7 +365,6 @@ int cd_size_from_table(int i)
     return 0;
 }
 
-
 int cd_file_sector(int index) {
     return (g_CdFileSectorTable[index] & 0x3FFFFF) + g_CdSectorBase;
 }
@@ -416,6 +410,7 @@ int read_err_disp_check(void) {
     if (g_CdReadErrDisp != 0) {
         return TODebugGetPadPrintFlag();
     }
+    HOST_ONLY(return 0;) /* the zero of the test is in $v0 */
 }
 
 extern s8 _mscd_g_CdReadErrDisp __asm__("g_CdReadErrDisp.NON_MATCHING");
@@ -423,7 +418,6 @@ extern s8 _mscd_D_0030DE25 __asm__("D_0030DE25");
 extern u8 *_mscd_g_CdReadBuffer __asm__("g_CdReadBuffer.NON_MATCHING");
 extern s32 _mscd_g_CdDefaultReadMode __asm__("g_CdDefaultReadMode.NON_MATCHING");
 extern u8 *dvd_hdd_copy_system_cnf_buff;
-int func_002EEE88(const void *a, const void *b, int n);
 
 int CdWaitDisc(void)
 {
@@ -644,7 +638,6 @@ extern char g_HddMountErrMsg[];
 extern u8 _mscd_g_CdBGRequest_nv __asm__("g_CdBGRequest");
 extern s32 _mscd_g_CdDefaultReadMode_v __asm__("g_CdDefaultReadMode");
 void hd_file_read_ex_th_main(char *path, u8 *buf, int size, s64 offset);
-void _mscd_yiAssert(int a, char *b, char *c, ...) __asm__("yiAssert");
 int CDfileSize_PC(int a);
 void hdd_head_reset(void);
 int hdd_head_init(void);
@@ -957,7 +950,7 @@ int Cd_QueueRead(int a0, void *a1, CdCompletion a2, const CdReadArgs *a3)
         break;
     }
     if (MovieIsActive() != 0) {
-        _mscd_yiAssert(1, g_CdMovieRunningAssertFmt, g_CdNameModuleAssertFmt, name, _f4648_D_0078E498.group, a0);
+        yiAssert(1, g_CdMovieRunningAssertFmt, g_CdNameModuleAssertFmt, name, _f4648_D_0078E498.group, a0);
     }
     rec->compressed = cd_size_from_table(a0);
     rec->b34 = 0;
@@ -1033,7 +1026,7 @@ int cd_ModuleFileRead(int a0, u8 *a1, int a2, int a3, CdCompletion a4, const CdR
         break;
     }
     if (MovieIsActive() != 0) {
-        _mscd_yiAssert(1, g_CdMovieRunningAssertFmt, g_CdNameModuleAssertFmt, name, _f4648_D_0078E498.group, a0);
+        yiAssert(1, g_CdMovieRunningAssertFmt, g_CdNameModuleAssertFmt, name, _f4648_D_0078E498.group, a0);
     }
     rec->compressed = cd_size_from_table(a0);
     rec->b34 = 0;
@@ -1237,7 +1230,7 @@ void CdEnvInit(int mode)
                 _mscd_g_CdFatLoadedFromHdd = 1;
                 fd = sceOpen(g_HddCdromMdgPath, 1);
                 if (fd < 0) {
-                    _mscd_yiAssert(1, g_HddErrAssertTag, g_HddOpenErrCdromMdgMsg);
+                    yiAssert(1, g_HddErrAssertTag, g_HddOpenErrCdromMdgMsg);
                     BREAK();
                 }
                 sz = sceLseek(fd, 0, 2);
@@ -1251,7 +1244,7 @@ void CdEnvInit(int mode)
 
                 fd = sceOpen(g_HddCdromFidPath, 1);
                 if (fd < 0) {
-                    _mscd_yiAssert(1, g_HddErrAssertTag, g_HddOpenErrCdromFidMsg);
+                    yiAssert(1, g_HddErrAssertTag, g_HddOpenErrCdromFidMsg);
                     BREAK();
                 }
                 sz = sceLseek(fd, 0, 2);
@@ -1265,7 +1258,7 @@ void CdEnvInit(int mode)
 
                 fd = sceOpen(g_HddSizeTblPath, 1);
                 if (fd < 0) {
-                    _mscd_yiAssert(1, g_HddErrAssertTag, g_HddOpenErrSizeTblMsg);
+                    yiAssert(1, g_HddErrAssertTag, g_HddOpenErrSizeTblMsg);
                     BREAK();
                 }
                 sz = sceLseek(fd, 0, 2);
@@ -1279,7 +1272,7 @@ void CdEnvInit(int mode)
 
                 fd = sceOpen(g_HddModuleSizePath, 1);
                 if (fd < 0) {
-                    _mscd_yiAssert(1, g_HddErrAssertTag, g_HddOpenErrModuleSizeMsg);
+                    yiAssert(1, g_HddErrAssertTag, g_HddOpenErrModuleSizeMsg);
                     BREAK();
                 }
                 sz = sceLseek(fd, 0, 2);
@@ -1293,7 +1286,7 @@ void CdEnvInit(int mode)
                 FlushCache(0);
                 hdd_unmount_dev();
             } else {
-                _mscd_yiAssert(1, g_HddErrAssertTag, g_HddMountErrMsg);
+                yiAssert(1, g_HddErrAssertTag, g_HddMountErrMsg);
                 BREAK();
             }
             break;
@@ -1426,17 +1419,15 @@ typedef struct {
     u8 mode;
 } CdWorkMode;
 
-extern CdWorkMode *_cd_MovieGetCdModeTable(void) __asm__("MovieGetCdModeTable");
-
 void cd_SetBlockFlag(int v)
 {
     switch (v) {
     case 0:
     default:
-        _cd_MovieGetCdModeTable()->mode = 1;
+        ((CdWorkMode *)MovieGetCdModeTable())->mode = 1;
         break;
     case 1:
-        _cd_MovieGetCdModeTable()->mode = 0;
+        ((CdWorkMode *)MovieGetCdModeTable())->mode = 0;
         break;
     }
 }
@@ -1489,8 +1480,6 @@ int cd_QueueModuleRead(int a, int b) {
 }
 
 void PcReadFunc_set(void);
-
-
 
 void CdSetReadFuncs(int a)
 {

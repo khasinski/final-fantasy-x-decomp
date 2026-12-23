@@ -65,15 +65,12 @@ void Sg_CalcCameraMatrix(void)
 void sceVu0UnitMatrix(void *);
 void sceVu0RotMatrixX(void *, void *, float);
 void sceVu0RotMatrixY(void *, void *, float);
-void sceVu0ApplyMatrix(void *, void *, void *);
 extern float g_SgCameraRefOffset[];
 extern float g_SgCameraAngle[];
 extern s32 g_SgMouseCameraYawStep;
 extern s32 g_SgMouseCameraPitchStep;
 void Sg_CaptureEnable(void);
 int Sg_GetPlayerPos(float *);
-double func_002E8278(double);
-double func_002E7B28(double);
 
 void Sg_CalcViewClipMatrix(float (*m)[4], s32 mode)
 {
