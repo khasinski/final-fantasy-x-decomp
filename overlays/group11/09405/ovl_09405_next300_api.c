@@ -3,11 +3,11 @@
 extern int D_01B005B8[];
 extern u8 D_01B005C0[0x38];
 extern u8 D_01B01D20[];
-void func_01B005F8(W3Task *t);
+void munch_init_seq(W3Task *t);
 int rcef_ovl_init(int id)
 {
     rcefMainInit(&D_00313CB0,id,D_01B01D20,0x01e80000,0x80000,(u8 *)0x01d80000,1,D_01B005B8,(struct HeapMgr *)D_01B005C0);
-    rcefMainCreateTask(&D_00313CB0,func_01B005F8);
+    rcefMainCreateTask(&D_00313CB0,munch_init_seq);
     return 0;
 }
 

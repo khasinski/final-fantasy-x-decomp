@@ -6,9 +6,9 @@
 extern int D_01B01D14;
 
 extern void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f0, float f1, float f2, float f3, float f4);
-extern void func_01B00848(W3Task *t);
+extern void munch_swallow_motion_seq(W3Task *t);
 
-void func_01B00718(W3Task *t)
+void munch_approach_target_seq(W3Task *t)
 {
     int caster = D_00313CB0.caster;
     int target = D_00313CB0.targets[0];
@@ -29,7 +29,7 @@ void func_01B00718(W3Task *t)
         break;
     }
     rcefPlaySe(0);
-    rcefTaskSetSeq(t, func_01B00848);
+    rcefTaskSetSeq(t, munch_swallow_motion_seq);
     rcefTaskCallSeq(t, rcefTaskWaitMoveSeq);
     t->frame[t->sp].count = caster;
 }

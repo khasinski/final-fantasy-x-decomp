@@ -2140,3 +2140,30 @@ overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B01650	all_attack_impac
 overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B016C8	all_attack_damage_delay_seq	Waits 30 frames before applying first all-target damage hit
 overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B01700	all_attack_first_damage_seq	Applies rcefSetDamage(target, 8) to every target and waits 23 frames
 overlays/group11/09345/ovl_09345_next_b_tasks_d.c	func_01B017A8	all_attack_final_damage_seq	Applies rcefSetDamage(target, 0) to every target and ends the damage scheduler task
+overlays/group11/09405/ovl_09405_open_05f8.c	func_01B005F8	munch_init_seq	Queries target color/damage status and caster model 0x1041, plays stream 2, waits cue idle in 09405 Munch
+overlays/group11/09405/ovl_09405_next300_wait.c	func_01B006D0	munch_ready_seq	Calls rcefEffectReady(0) and waits for motion level in 09405 Munch
+overlays/group11/09405/ovl_09405_open_0718.c	func_01B00718	munch_approach_target_seq	Moves caster toward target with weak/model-dependent distance offset, plays SE 0, waits move
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00848	munch_swallow_motion_seq	Starts caster swallow motion 176 and waits 25 frames
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00890	munch_swallow_start_seq	Starts target swallow-carry task and mouth suction particle task, then waits 20 frames
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00900	munch_swallow_wait_seq	Plays SE 2 if cue idle and waits for caster swallow motion to end
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00968	munch_first_chew_seq	Starts chew motion 177, spawns 3 mouth splash particles, and waits for motion completion
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00A10	munch_second_chew_seq	Repeats chew motion 177 with 3 mouth splash particles and waits for motion completion
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00AB8	munch_spit_motion_seq	Starts caster spit motion 178 and waits 22 frames
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00B00	munch_spit_release_seq	Plays SE 1, signals target-carry task to spit, spawns spit particle burst, and waits caster motion
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00BA8	munch_return_motion_seq	Sets caster walk motion 16 before returning to home position
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00BE8	munch_return_move_seq	Resets caster motion and moves caster back to home position, waiting for move end
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00C80	munch_wait_children_seq	Waits until only the root Munch task remains
+overlays/group11/09405/ovl_09405_next300_tasks.c	func_01B00CF0	munch_task_end_seq	Sets W3Task finish flag 4 to terminate a Munch subtask
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B00D00	munch_suction_par_seq	Attaches suction particle (0, 0) to caster bone 281 and waits 6 frames
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B00DC0	munch_suction_par_wait_seq	Clears object mode and waits for suction particle completion
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B00E00	munch_chew_splash_center_seq	Attaches chew splash par (0, 1) to caster bone 281 at z=0
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B00EC8	munch_chew_splash_right_seq	Attaches chew splash par (0, 1) to caster bone 281 at z=+2.0f
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B00F90	munch_chew_splash_left_seq	Attaches chew splash par (0, 1) to caster bone 281 at z=-2.0f
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B01060	munch_spit_par_seq	Attaches scale-0.15 spit particle (0, 2) to caster bone 281 and waits for particle end
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B01118	munch_bounce_splash_seq	Attaches scale-0.15 ground splash par (0, 3) to target opt 0 on each bounce
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B011C8	munch_target_swallow_init_seq	Initializes target swallow trajectory velocity and deceleration from caster front vector
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B012E8	munch_target_hold_and_spit_seq	Pulls target into caster mouth bone 281, tints target CLUT on spit trigger, and launches target out
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B016C8	munch_target_bounce_seq	Simulates 3 ground bounces for spat target, applying damage on bounce 0 and spawning bounce splashes
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B018D0	munch_target_recover_seq	Restores target position and base matrix and starts recovery motion 74
+overlays/group11/09405/ovl_09405_open_0d00.c	func_01B01930	munch_target_clut_fade_seq	Interpolates target CLUT tint back to neutral over 10 frames and disposes custom CLUT
+overlays/group11/09405/ovl_09405_next300_end.c	func_01B01AD8	munch_target_end_motion_seq	Calls MsEffectEndMotion on target and ends the target-carry task
