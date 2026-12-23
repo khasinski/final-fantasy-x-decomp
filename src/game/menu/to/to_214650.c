@@ -587,19 +587,17 @@ void TOBtlSetCommand(int idx, int a1, int cmd)
         {
             u8 *buf;
             BattleActionData *com = MsGetComData(cmd, &buf);
-            BattleMenuWindow *r2 = &g_TOBtlMenuWindowStack[idx];
-            BattleMenuWindow *cur = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
 
-            r2->kind = com->submenu;
-            r2->selectionIndex = 0;
-            r2->selectionCount = 1;
-            if (*(volatile u16 *)&cur->commandId == 0x311E) { /* DEBT(ORDER): reload commandId after writing selectionCount */
+            g_TOBtlMenuWindowStack[idx].kind = com->submenu;
+            g_TOBtlMenuWindowStack[idx].selectionIndex = 0;
+            g_TOBtlMenuWindowStack[idx].selectionCount = 1;
+            if (g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId == 0x311E) {
                 g_TOBtlTwoSelectMode = 0x100;
-                cur->selectionCount = 2;
+                g_TOBtlMenuWindowStack[g_BtlActionDepth].selectionCount = 2;
             }
-            if (cur->commandId == 0x3029) {
+            if (g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId == 0x3029) {
                 g_TOBtlTwoSelectMode = 0x10000;
-                cur->h94 = 2;
+                g_TOBtlMenuWindowStack[g_BtlActionDepth].h94 = 2;
             }
         }
         break;

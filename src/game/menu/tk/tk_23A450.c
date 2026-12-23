@@ -360,15 +360,14 @@ void MenuShop_SellWindowCtrl(Task *o)
 }
 
 void MenuShop_DrawSellPanel(Task *t) {
-    int a, b; /* DEBT(ORDER): temporaries only steer load order */
+    int gain;
 
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    a = -MENU_SHOP(t)->price;
-    b = MENU_SHOP(t)->owned - t->selection;
-    TkMn2BuySellWindow(g_TkMn2IShopBuySellPlate.rect[0], g_TkMn2IShopBuySellPlate.rect[1], MENU_SHOP(t)->item, t->selection, b, a, MENU_SHOP(t)->gil);
+    gain = -MENU_SHOP(t)->price;
+    TkMn2BuySellWindow(g_TkMn2IShopBuySellPlate.rect[0], g_TkMn2IShopBuySellPlate.rect[1], MENU_SHOP(t)->item, t->selection, MENU_SHOP(t)->owned - t->selection, gain, MENU_SHOP(t)->gil);
     TkMn2DrawKickSyncPacket();
 }
 

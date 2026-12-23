@@ -13,7 +13,6 @@ int get_hdd_inst_info_thunk(void) {
 
 void movie_reset(void)
 {
-    /* DEBT(ORDER): independent resets preserve original address/store scheduling. */
     g_SaMenuData = 0;
     g_SaMenuTexBuf = 0;
     g_HelpPictureBuf = 0;

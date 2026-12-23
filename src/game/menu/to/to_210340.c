@@ -1176,8 +1176,7 @@ int func_00212BF0(void)
 int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
 {
     int x;
-    int y0;
-    register int y __asm__("$16"); /* DEBT(REG): preserve the row coordinate in s0 across font calls */
+    int y;
     s16 w;
     s16 h;
     int maxW;
@@ -1220,19 +1219,17 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
     TODrawBoxXYWHC2(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
     TOMakePktScissor(o->area[0] - 20, o->area[1], o->area[2], o->area[3]);
     x = o->area[2];
-    y0 = o->area[1];
-    y = y0 + 4;
-    TOMkpBaseMesFontPlain(o->label[0], o->area[0] - 20, y);
+    y = o->area[1];
+    TOMkpBaseMesFontPlain(o->label[0], o->area[0] - 20, y + 4);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         int off = g_TOBtlGilInputBox.h4 * 12 + 12;
-        TODrawBoxXYWHC2(x - off, y, 12, 20, 0x80008080, 0x80008080);
+        TODrawBoxXYWHC2(x - off, y + 4, 12, 20, 0x80008080, 0x80008080);
     } else {
         int off = g_TOBtlGilInputBox.h4 * 9 + 9;
-        TODrawBoxXYWHC2(x - off, y, 9, 20, 0x80008080, 0x80008080);
+        TODrawBoxXYWHC2(x - off, y + 4, 9, 20, 0x80008080, 0x80008080);
     }
-    TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w10, x, y, 0);
-    y = y0 + 0x22;
-    TOMkpBaseMesFontPlain(o->label[1], o->area[0] - 20, y);
-    TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w14, x, y, 0);
+    TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w10, x, y + 4, 0);
+    TOMkpBaseMesFontPlain(o->label[1], o->area[0] - 20, y + 0x22);
+    TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w14, x, y + 0x22, 0);
     return 0;
 }

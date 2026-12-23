@@ -176,12 +176,9 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
     func_002EF0D0(hdr, 0, sizeof(*hdr));
     file->body = *src;
     TkSetEvSaveStatus(&file->body);
-    {
-        u32 tmp = g_MenuSaveCounter;
-        __asm__("" : "+r"(tmp)); /* DEBT(ORDER): keep the global increment separate from the capped count. */
-        cnt = g_MenuSaveCounter + 1;
-        g_MenuSaveCounter = tmp + 1;
-    }
+    cnt = g_MenuSaveCounter;
+    cnt++;
+    g_MenuSaveCounter++;
     if (cnt > 0x80000000U) {
         cnt = 0x80000000U;
     }
@@ -1740,7 +1737,9 @@ loop:
         break;
     case 0x29:
         *state = 0x2A;
-        goto L_2A; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 0x2A:
+        *state = 0x24;
+        break;
     case 0x2B:
         *state = 0x2C;
     case 0x2C:
@@ -1852,7 +1851,9 @@ loop:
         break;
     case 0x35:
         *state = 0x36;
-        goto L_2A; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 0x36:
+        *state = 0x24;
+        break;
     case 0x37:
         *state = 0x38;
     case 0x38:
@@ -2361,9 +2362,6 @@ loop:
         *state = 0x5D;
     case 0x5D:
         MenuSaveLoad_MarkSlots(g_TkMenuMcFreeKB, g_TkMenuSaveRequiredKB);
-    case 0x2A:
-    case 0x36:
-    L_2A:
         *state = 0x24;
         break;
     case 0x5E:
