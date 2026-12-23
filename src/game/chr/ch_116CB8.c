@@ -5,6 +5,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_fx_slot.h"
 #include "ffx/chr_gs_packet.h"
+#include "chr_packet.h"
 
 
 void Ch_TexDataMapping(ChrParamSub *s)
@@ -49,13 +50,13 @@ void Sg_GsloadSetBase(ChrTextureUpload *t)
     t->pk.bitbltbuf.DBP = t->tbp;
 }
 
-ChrDmaTag *Ch_TextureUploadPktWrite(ChrDmaTag *pkt, ChrTextureUpload *t)
+QwPkt *Ch_TextureUploadPktWrite(QwPkt *pkt, ChrTextureUpload *t)
 {
-    ChrDmaTag *ret;
+    QwPkt *ret;
 
-    pkt->address = 0;
-    pkt->vif = 0;
-    pkt->tag = 0x10000006;
+    pkt->dma.address = 0;
+    pkt->dma.vif = 0;
+    pkt->dma.tag = 0x10000006;
     pkt++;
     ret = pkt + 6;
     *(V0GsLoadPk *)pkt = t->pk;
@@ -294,49 +295,40 @@ typedef struct {
     u32 gif;
 } TexDataHdr;
 
-typedef union {
-    struct {
-        u32 w0;
-        u32 w4;
-        u64 q8;
-    } s;
-    s16 h[8];
-} Pkt16;
-
-Pkt16 *Ch_TextureSendSpecular(Pkt16 *pkt)
+QwPkt *Ch_TextureSendSpecular(QwPkt *pkt)
 {
     ChrTextureUpload *t;
     s32 d;
 
     t = &g_ChrSpecularImageUpload;
-    pkt->s.w0 = 0x30000006;
-    pkt->s.w4 = (u32)(uptr)t;
-    pkt->s.q8 = 0;
+    pkt->dma.tag = 0x30000006;
+    pkt->dma.address = DISC_ADDR(t);
+    pkt->dma.vif = 0;
     pkt++;
     {
         TexDataHdr *h;
         d = t->data;
         h = DISC_PTR(TexDataHdr, d - 0x8000);
         h->vif1 = (u16)h->vif1 | 0x51000000;
-        pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
+        pkt->dma.tag = ((h->gif & 0x7FFF) + 2) | 0x30000000;
     }
-    pkt->s.w4 = t->data - 0x20;
-    pkt->s.q8 = 0;
+    pkt->dma.address = t->data - 0x20;
+    pkt->dma.vif = 0;
     pkt++;
     t = &g_ChrSpecularClutUpload;
-    pkt->s.w0 = 0x30000006;
-    pkt->s.w4 = (u32)(uptr)t;
-    pkt->s.q8 = 0;
+    pkt->dma.tag = 0x30000006;
+    pkt->dma.address = DISC_ADDR(t);
+    pkt->dma.vif = 0;
     pkt++;
     {
         TexDataHdr *h;
         d = t->data;
         h = DISC_PTR(TexDataHdr, d - 0x8000);
         h->vif1 = (u16)h->vif1 | 0x51000000;
-        pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
+        pkt->dma.tag = ((h->gif & 0x7FFF) + 2) | 0x30000000;
     }
-    pkt->s.w4 = t->data - 0x20;
-    pkt->s.q8 = 0;
+    pkt->dma.address = t->data - 0x20;
+    pkt->dma.vif = 0;
     return pkt + 1;
 }
 
