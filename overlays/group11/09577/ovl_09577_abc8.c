@@ -1,6 +1,6 @@
 #include "p6_ring.h"
 
-extern EgoClass D_01B05AC0; /* EgoVecStk */
+extern EgoClass g_ego_vec_stk_class; /* EgoVecStk */
 
 typedef struct {
     EgoSourceRing *obj;      /* 0x00 */
@@ -13,7 +13,7 @@ typedef struct {
 
 void EgoVecStk_init(ArgABC8 *a)
 {
-    EgoAttachNode(&a->obj->ring.node, a->parent, &D_01B05AC0);
+    EgoAttachNode(&a->obj->ring.node, a->parent, &g_ego_vec_stk_class);
     a->obj->ring.capacity = a->cap;
     a->obj->source = a->src;
     a->obj->ring.storage = a->buf;

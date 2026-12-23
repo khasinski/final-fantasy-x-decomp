@@ -12,16 +12,16 @@ typedef union {
     TrailQuery query;
 } TrailMessage;
 
-extern s32 D_01B00040;
-extern float D_01B00688;
+extern s32 g_update_paused;
+extern float g_caster_ground_y;
 
 extern float Ch_GetScaleX(void *);
 extern float Ch_GetDataScale(void *);
 extern TrailModelTrace trail_trace_model_triangles;
 extern void EgoRing_reserve_full_wrap(TrailReservation *);
 extern void EgoRing_get_spans(TrailQuery *);
-extern void func_01B0C730(void *);
-extern void func_01B127C8(EgoIter *);
+extern void EgoChr_get_root_mtx_thunk(void *);
+extern void EgoStdMat_visit_thunk(EgoIter *);
 
 typedef struct {
     u8 pad00[0x40];
@@ -84,7 +84,7 @@ static __inline__ EgoIter *call_visit(EgoIter *msg, EgoNode *cur, u8 mark)
 {
     msg->cur = cur;
     msg->mark = mark;
-    func_01B127C8(msg);
+    EgoStdMat_visit_thunk(msg);
     return msg;
 }
 
@@ -137,7 +137,7 @@ void EgoLzrMv_visit(EgoIter *visit)
         call_visit(&frame.message.visit, &trail->root->node, visit->mark);
         call_visit(&frame.message.visit, &trail->tip->node, visit->mark);
 
-        if (D_01B00040 == 0) {
+        if (g_update_paused == 0) {
             if (trail->recording != 0) {
                 frame.reservation.ring = &trail->ring;
                 frame.reservation.requested = 1;
@@ -164,7 +164,7 @@ void EgoLzrMv_visit(EgoIter *visit)
                         mat = frame.transform;
                         frame.message.lookup.character = trail->character;
                         msg->lookup.matrix = mat;
-                        func_01B0C730(msg);
+                        EgoChr_get_root_mtx_thunk(msg);
                     }
 
                     frame.delta[0] = 1.0f / Ch_GetDataScale(trail->character->p58);
@@ -206,7 +206,7 @@ void EgoLzrMv_visit(EgoIter *visit)
                     frame.point[3] = 1.0f;
                     frame.point[2] = 0.0f;
                     vu0_apply(frame.point, (float *)trail->root->world, frame.point);
-                    frame.point[1] = D_01B00688;
+                    frame.point[1] = g_caster_ground_y;
                     frame.point[3] = 0.98f;
                     trail->hit = 1;
                     break;
@@ -232,11 +232,11 @@ void EgoLzrMv_visit(EgoIter *visit)
                 }
             }
 
-            if (D_01B00040 == 0) {
+            if (g_update_paused == 0) {
                 call_get_spans(&frame.message.query, &trail->ring);
                 fadeTrail(&frame.message.query);
 
-                if (D_01B00040 == 0) {
+                if (g_update_paused == 0) {
                     trail->elapsed += 1.0f / 30.0f;
                     trail->elapsedSquared = trail->elapsed * trail->elapsed;
                 }

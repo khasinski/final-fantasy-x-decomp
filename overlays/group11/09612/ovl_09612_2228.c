@@ -1,14 +1,14 @@
 #include "particle_part_scene.h"
 
 
-extern u8 D_01B01030[];
-extern PartScene9612 *D_01B0A568;
+extern u8 g_platform_rise_y_offsets[];
+extern PartScene9612 *g_scene_work;
 extern float float_table_sample_smooth(void *, int, int, float);
 
 void dark_ifrit_summon_platform_rise_step(void)
 {
-    PartScene9612 *s = D_01B0A568;
-    float d = float_table_sample_smooth(D_01B01030, 5, 1, s->phase);
+    PartScene9612 *s = g_scene_work;
+    float d = float_table_sample_smooth(g_platform_rise_y_offsets, 5, 1, s->phase);
     float f3;
     /* DEBT(REG): Reuse f2 for the offset and phase increment. */
     register float f2 __asm__("$f2");

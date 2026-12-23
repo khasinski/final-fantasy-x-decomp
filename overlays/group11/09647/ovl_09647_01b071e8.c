@@ -11,44 +11,44 @@ typedef struct {
     u16 f18;
 } NodeTick_09647_01b071e8;
 
-extern NodeTick_09647_01b071e8 D_01B00A60;
-extern NodeTick_09647_01b071e8 D_01B00AB8;
-extern u32 D_01B00A58;
+extern NodeTick_09647_01b071e8 g_task_tag;
+extern NodeTick_09647_01b071e8 g_effect_root;
+extern u32 g_precam_task_tag_flags;
 
 extern void ego_sync_camera_and_pause(void);
-extern void func_01B120B8(void *);
+extern void EgoStdMat_visit_thunk(void *);
 
 int energy_ray_short_update(void)
 {
     CtxTick ctx;
     void *m[4];
 
-    if (D_01B00044 < 4) {
+    if (g_start_state < 4) {
         return 0;
     }
 
     func_002B37A0();
-    g_PppCurrentHeapMgr = D_01B17448;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     ego_sync_camera_and_pause();
 
-    m[0] = &D_01B00A60;
+    m[0] = &g_task_tag;
     EgoTaskTag_run_tasks(m);
 
     ctx.node = D_01B00830;
-    ctx.tick = D_01B00A74;
-    func_01B120B8(&ctx);
+    ctx.tick = g_ego_visit_mark;
+    EgoStdMat_visit_thunk(&ctx);
 
     ctx.node = D_01B00A78;
-    ctx.tick = D_01B00A74;
+    ctx.tick = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
-    ctx.node = &D_01B00AB8;
-    ctx.tick = D_01B00A74;
+    ctx.node = &g_effect_root;
+    ctx.tick = g_ego_visit_mark;
     EgoCtrl_visit(&ctx);
 
-    if (D_01B00A60.f10 & D_01B00A58) {
-        if (D_01B00AB8.f18 == 0) {
-            MsEffectTerminate(D_01B00678);
+    if (g_task_tag.f10 & g_precam_task_tag_flags) {
+        if (g_effect_root.f18 == 0) {
+            MsEffectTerminate(g_effect_id);
         }
     }
     return 0;

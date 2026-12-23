@@ -11,7 +11,7 @@ retry:
     switch (laser->state) {
     case 0:
         if (laser->arc.state >= 0x50) {
-            ego_part_init(&laser->part, &D_01B00B28, &laser->mat, D_01B2E0D4, &D_01B2E0A8, 1);
+            ego_part_init(&laser->part, &g_effect_root, &laser->mat, g_particle_cfg, &g_particle_heap_mgr, 1);
             laser->state = 0x10;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }

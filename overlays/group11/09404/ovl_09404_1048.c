@@ -2,11 +2,11 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 
-extern int D_01B006F8[];
-extern u8 D_01B00700[0x38];
-extern RcefObj *D_01B01370;
-extern s32 D_01B01374;
-extern u8 D_01B01380[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern RcefObj *g_shell_obj;
+extern s32 g_smoke_trail_frames_left;
+extern u8 g_effect_oef2_packet[];
 
 void rcefTaskWaitAnimeEndSeq(W3Task *t);
 
@@ -16,7 +16,7 @@ void mortar_smoke_puff_anime_task(W3Task *t);
 
 void mortar_smoke_trail_emitter_task(W3Task *t)
 {
-    if (--D_01B01374 >= 0) {
+    if (--g_smoke_trail_frames_left >= 0) {
         rcefMainCreateTask(&D_00313CB0, mortar_smoke_puff_anime_task);
     } else {
         rcefTaskSetSeq(t, rcef_seq_task_finish);
@@ -32,7 +32,7 @@ void mortar_smoke_puff_anime_task(W3Task *t)
 
     rz = (float)rand() * (1.0f / 2147483648.0f) * 360.0f;
     sc = (float)rand() * (1.0f / 2147483648.0f) * 0.2f + 0.2f;
-    VU0_COPY_VEC_VF31(pos, D_01B01370->pos);
+    VU0_COPY_VEC_VF31(pos, g_shell_obj->pos);
     o->pos[0] = pos[0];
     o->pos[1] = pos[1];
     o->pos[2] = pos[2];
@@ -68,7 +68,7 @@ void mortar_ground_blast_par_task(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B01380, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B006F8, (struct HeapMgr *)D_01B00700);
+    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0, mortar_seq_init_wait_cue);
     return 0;
 }

@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vu0_overlay.h"
-extern u8 D_01B004F0[];
+extern u8 g_hit_sound_cmds[];
 
 extern void effect_target_set_hide_effect(s32, s32);
 extern void effect_target_get_root_mtx(s32, float (*)[4]);
@@ -27,7 +27,7 @@ void kozuka_impact_start(void) {
     float world[4][4];
     float transform[4][4];
     float center[4];
-    TriangleScene *scene = D_01B0A068;
+    TriangleScene *scene = g_scene;
     TriangleActor *actor;
     Selected *selection;
     s32 i;
@@ -48,7 +48,7 @@ void kozuka_impact_start(void) {
         vec_add(center, *selection->points[0], *selection->points[1]);
         vec_add(center, center, *selection->points[2]);
         vec_div(center, center, 0x40400000); /* 3.0f */
-        particle_mgr_start(D_01B09F20, actor, 2, delay, 0, 0, (op_random_p(0.5f) + 0.8f) * 0.01f);
+        particle_mgr_start(g_particle_mgr, actor, 2, delay, 0, 0, (op_random_p(0.5f) + 0.8f) * 0.01f);
         actor->yaw = scene->yaw;
         actor->unkE8 = 5.0f;
         sceVu0ApplyMatrix(actor->position, transform, center);
@@ -56,7 +56,7 @@ void kozuka_impact_start(void) {
         actor->selectionIndex = i;
         actor->update = kozuka_impact_track_cb;
         if (i == 0) {
-            effect_sound_seq_init(scene->attachment, &D_01B0FCB0, D_01B004F0);
+            effect_sound_seq_init(scene->attachment, &g_effect_oef2_data, g_hit_sound_cmds);
             actor->attachment = scene->attachment;
         }
         delay = rand() % 5;

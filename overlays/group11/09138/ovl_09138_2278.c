@@ -30,23 +30,23 @@ typedef struct {
     float f6C;
 } ObjF80_09138_2278;
 
-extern struct Oef2Hdr *D_01B00820;
-extern EgoVec D_01B00950;
-extern EgoTaskTag D_01B00BF0;
-extern EgoSe D_01B00E70[2];
-extern EgoChr D_01B00EE0;
-extern ObjF80_09138_2278 D_01B00F80;
-extern EgoPartRes *D_01B0E3FC;
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoVec g_root_pos;
+extern EgoTaskTag g_task_tag;
+extern EgoSe g_scene_ses[2];
+extern EgoChr g_target_ego_chr;
+extern ObjF80_09138_2278 g_bg_light;
+extern EgoPartRes *g_particle_cfg;
 
 extern void thundaga_task(EgoTaskCall *);
 extern s32 ego_chr_is_flying(u32);
-extern void func_01B06AA8(void *);
+extern void EgoBgVal_init(void *);
 extern void EgoBgVal_start_fade(void *);
 
 static __inline__ void init_bg(ObjF80_09138_2278 *obj, EgoNode *parent) {
     struct { ObjF80_09138_2278 *obj; EgoNode *parent; } m;
     m.obj = obj; m.parent = parent;
-    func_01B06AA8(&m);
+    EgoBgVal_init(&m);
 }
 static __inline__ void fade_bg(ObjF80_09138_2278 *obj, int mode, float rate) {
     struct { ObjF80_09138_2278 *obj; int mode; float rate; } m;
@@ -57,48 +57,48 @@ static __inline__ void fade_bg(ObjF80_09138_2278 *obj, int mode, float rate) {
 void thundaga_start(Work9138_09138_2278 *w)
 {
     ego_task_init(&w->task, thundaga_task, w);
-    ego_task_push_back(&D_01B00BF0, &w->task);
+    ego_task_push_back(&g_task_tag, &w->task);
 
     w->w830 = 0;
     w->h838 = 0;
 
-    ego_chr_init(&D_01B00EE0, (EgoNode *)D_01B00C08, D_01B00838, 0);
+    ego_chr_init(&g_target_ego_chr, (EgoNode *)g_scene_root, g_target_ids, 0);
 
-    ego_vec_init(&w->pos380, (EgoNode *)D_01B00C08);
-    ego_vec_init(&w->scl3B0, (EgoNode *)D_01B00C08);
+    ego_vec_init(&w->pos380, (EgoNode *)g_scene_root);
+    ego_vec_init(&w->scl3B0, (EgoNode *)g_scene_root);
 
     w->scl3B0.v.x = 1.0f;
     w->scl3B0.v.y = 1.0f;
     w->scl3B0.v.z = 1.0f;
-    ego_std_mat_init(&w->mat440, (EgoNode *)D_01B00C08, (EgoStdMat *)D_01B009E0, &w->pos380, (EgoIVec *)D_01B00C90, &w->scl3B0);
+    ego_std_mat_init(&w->mat440, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, &w->pos380, (EgoIVec *)g_target_ang, &w->scl3B0);
 
-    ego_se_init(&D_01B00E70[0], (EgoNode *)D_01B00C08, &w->mat440, &D_01B00950, D_01B00820, 0);
-    ego_se_start(&D_01B00E70[0], 0);
+    ego_se_init(&g_scene_ses[0], (EgoNode *)g_scene_root, &w->mat440, &g_root_pos, g_effect_oef2, 0);
+    ego_se_start(&g_scene_ses[0], 0);
 
-    ego_se_init(&D_01B00E70[1], (EgoNode *)D_01B00C08, &w->mat440, &D_01B00950, D_01B00820, 1);
-    ego_se_start(&D_01B00E70[1], 0);
+    ego_se_init(&g_scene_ses[1], (EgoNode *)g_scene_root, &w->mat440, &g_root_pos, g_effect_oef2, 1);
+    ego_se_start(&g_scene_ses[1], 0);
 
-    if (ego_chr_is_flying(D_01B00838) != 0) {
-        ego_chr_get_optpos17_grounded(&D_01B00EE0, &w->pos380.v, 0);
+    if (ego_chr_is_flying(g_target_ids) != 0) {
+        ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->pos380.v, 0);
         w->scl3B0.v.w = 0.96000004f;
         w->f834 = 1.3f;
-        ego_part_init(&w->part20, (EgoNode *)D_01B00C28, &w->mat440, D_01B0E3FC, (struct HeapMgr *)D_01B0E3D0, 3);
+        ego_part_init(&w->part20, (EgoNode *)g_effect_root, &w->mat440, g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 3);
     } else {
-        ego_chr_get_optpos17_grounded(&D_01B00EE0, &w->pos380.v, 1);
+        ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->pos380.v, 1);
         w->pos380.v.y -= 0.2f;
         w->f834 = 1.0f;
         w->scl3B0.v.w = 0.24000001f;
-        ego_part_init(&w->part20, (EgoNode *)D_01B00C28, &w->mat440, D_01B0E3FC, (struct HeapMgr *)D_01B0E3D0, 0);
+        ego_part_init(&w->part20, (EgoNode *)g_effect_root, &w->mat440, g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 0);
     }
 
-    init_bg(&D_01B00F80, (EgoNode *)D_01B00C28);
+    init_bg(&g_bg_light, (EgoNode *)g_effect_root);
 
-    D_01B00F80.f6C = 1.0f / 3.0f;
-    D_01B00F80.f68 = 1.0f / 3.0f;
-    D_01B00F80.f64 = 1.0f / 3.0f;
-    D_01B00F80.f60 = 1.0f / 3.0f;
-    D_01B00F80.f38 = 1.0f / 3.0f;
-    D_01B00F80.f34 = 1.0f / 3.0f;
-    D_01B00F80.f30 = 1.0f / 3.0f;
-    fade_bg(&D_01B00F80, 0, 0.1f);
+    g_bg_light.f6C = 1.0f / 3.0f;
+    g_bg_light.f68 = 1.0f / 3.0f;
+    g_bg_light.f64 = 1.0f / 3.0f;
+    g_bg_light.f60 = 1.0f / 3.0f;
+    g_bg_light.f38 = 1.0f / 3.0f;
+    g_bg_light.f34 = 1.0f / 3.0f;
+    g_bg_light.f30 = 1.0f / 3.0f;
+    fade_bg(&g_bg_light, 0, 0.1f);
 }

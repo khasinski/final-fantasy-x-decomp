@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "ovl_globals.h"
-extern u16 D_01B00BF2;
+extern u16 g_debug_pad_prev_up;
 
 extern u16 TkGetControlerHist(int, int, int);
 
@@ -15,21 +15,21 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale)
     float inv_mtx[16];
     float speed = 1.0f;
 
-    D_01B00BF0 = TkGetControlerHist(1, 0, 0);
-    D_01B00BF2 &= D_01B00BF0;
-    D_01B00BF4 = D_01B00BF2;
-    if (D_01B00BF4 & 0x40) {
-        D_01B00BF6++;
-        if (D_01B00BF6 >= 3) {
-            D_01B00BF6 = 0;
+    g_debug_pad_held = TkGetControlerHist(1, 0, 0);
+    g_debug_pad_prev_up &= g_debug_pad_held;
+    g_debug_pad_trig = g_debug_pad_prev_up;
+    if (g_debug_pad_trig & 0x40) {
+        g_debug_move_mode++;
+        if (g_debug_move_mode >= 3) {
+            g_debug_move_mode = 0;
         }
     }
     {
-        u16 trig = D_01B00BF4;
-        if (D_01B00BF0 & 0x8) {
+        u16 trig = g_debug_pad_trig;
+        if (g_debug_pad_held & 0x8) {
             speed = 0.100000002f;
         }
-        if (D_01B00BF6 < 2) {
+        if (g_debug_move_mode < 2) {
             if (trig & 0x4) {
             if (pos != 0) {
                 float z = 0.0f;
@@ -43,20 +43,20 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale)
                 rot[0] = 0;
             }
         }
-        if (rot != 0 && (D_01B00BF0 & 0x80)) {
+        if (rot != 0 && (g_debug_pad_held & 0x80)) {
             *(u_long128 *)drot = 0;
-            if (D_01B00BF0 & 0x8000) {
+            if (g_debug_pad_held & 0x8000) {
                 drot[1] = (s32)((float)drot[1] - speed * 32768.0f * 0.015625f);
-            } else if (D_01B00BF0 & 0x2000) {
+            } else if (g_debug_pad_held & 0x2000) {
                 drot[1] = (s32)((float)drot[1] + speed * 32768.0f * 0.015625f);
             }
             if (rot != 0) {
                 rot[1] += drot[1];
             }
             *(u_long128 *)dscale = 0;
-            if (D_01B00BF0 & 0x1000) {
+            if (g_debug_pad_held & 0x1000) {
                 dscale[1] = (float)((double)dscale[1] + (double)speed * 0.0010000000000000002);
-            } else if (D_01B00BF0 & 0x4000) {
+            } else if (g_debug_pad_held & 0x4000) {
                 dscale[1] = (float)((double)dscale[1] - (double)speed * 0.0010000000000000002);
             }
             if (scale != 0) {
@@ -66,26 +66,26 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale)
             }
         } else {
             *(u_long128 *)dpos = 0;
-            if (D_01B00BF0 & 0x8000) {
+            if (g_debug_pad_held & 0x8000) {
                 dpos[0] -= speed;
-            } else if (D_01B00BF0 & 0x2000) {
+            } else if (g_debug_pad_held & 0x2000) {
                 dpos[0] += speed;
             }
-            if (D_01B00BF0 & 0x20) {
-                if (D_01B00BF0 & 0x1000) {
+            if (g_debug_pad_held & 0x20) {
+                if (g_debug_pad_held & 0x1000) {
                     dpos[1] -= speed;
-                } else if (D_01B00BF0 & 0x4000) {
+                } else if (g_debug_pad_held & 0x4000) {
                     dpos[1] += speed;
                 }
             } else {
-                if (D_01B00BF0 & 0x1000) {
+                if (g_debug_pad_held & 0x1000) {
                     dpos[2] += speed;
-                } else if (D_01B00BF0 & 0x4000) {
+                } else if (g_debug_pad_held & 0x4000) {
                     dpos[2] -= speed;
                 }
             }
             if (dpos[0] != 0.0f || dpos[1] != 0.0f || dpos[2] != 0.0f) {
-                if (D_01B00BF6 != 0) {
+                if (g_debug_move_mode != 0) {
                     dpos[3] = 0.0f;
                     sceVu0InversMatrix(inv_mtx, g_pppCameraMatrix);
                     sceVu0ApplyMatrix(dpos, inv_mtx, dpos);
@@ -99,5 +99,5 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale)
         }
         }
     }
-    D_01B00BF2 = ~D_01B00BF0;
+    g_debug_pad_prev_up = ~g_debug_pad_held;
 }

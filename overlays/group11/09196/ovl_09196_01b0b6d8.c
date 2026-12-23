@@ -19,13 +19,13 @@ typedef struct {
     void *p1C;
 } ArgB6D8;
 
-extern EgoClass D_01B05D90; /* EgoDttTail */
+extern EgoClass g_ego_dtt_tail_class; /* EgoDttTail */
 
 void EgoDttTail_init(ArgB6D8 *a)
 {
     EgoDttTail *n = a->n;
     EgoDttTail *p = a->p;
-    n->klass = &D_01B05D90;
+    n->klass = &g_ego_dtt_tail_class;
     n->b1A = 0xFF;
     n->tail = n;
     n->head = n;

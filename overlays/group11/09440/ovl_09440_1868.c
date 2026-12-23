@@ -9,13 +9,13 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vu0.h"
-extern void *D_01B00974;
-extern void *D_01B0A2C8;
-extern u8 *D_01B0A23C;
-extern int D_01B0A2B4;
-extern EffectScript D_01B0A240;
-extern P8Motion D_01B0A2A0;
-extern u8 D_01B00658[];
+extern void *g_shape_packet_ptr;
+extern void *g_shape_packet_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_caster_motion_seq_done;
+extern EffectScript g_scene_script;
+extern P8Motion g_caster_motion_seq;
+extern u8 g_sake_spray_sound_cmds[];
 extern void effect_apply_damage_all(P8PObj *);
 
 void shape_draw_work_reset(void);
@@ -44,14 +44,14 @@ void effect_clear_pause(void);
 
 void banishing_blade_script_task(void *a0)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
     int r;
 
     shape_draw_work_reset();
-    D_01B00974 = D_01B0A2C8;
-    r = effect_script_run(&D_01B0A240);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    r = effect_script_run(&g_scene_script);
     if (Sg_GetPause() == 0) {
-        int r2 = effect_motion_seq_update(&D_01B0A2A0);
+        int r2 = effect_motion_seq_update(&g_caster_motion_seq);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             effect_clear_pause();
@@ -62,28 +62,28 @@ void banishing_blade_script_task(void *a0)
 
 void banishing_blade_particle_task(void)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
     int r;
 
     if (Sg_GetPause() == 0) {
-        r = particle_mgr_update(&D_01B0A1F8, D_01B0A23C);
+        r = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
     } else {
         r = 0;
     }
     if (r == 1 && w->ready == 1) {
-        MsEffectTerminate(D_01B0A1F0);
+        MsEffectTerminate(g_effect_id);
     }
 }
 
 void banishing_blade_init_state(void)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
 
     effect_target_get_pos(-1, w->origin, 0);
     w->angle = effect_target_get_yaw(-1);
     w->ready = 0;
     w->characterKey = -1;
-    D_01B0A2B4 = 1;
+    g_caster_motion_seq_done = 1;
     effect_overdrive_slot_reset();
 }
 
@@ -94,14 +94,14 @@ void effect_clear_pause(void)
 
 void banishing_blade_afterimage_start(void)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
 
     w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void banishing_blade_afterimage_fade(void)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
 
     op_et_weapon_afterimage_fade(w->characterKey);
     w->characterKey = -1;
@@ -111,38 +111,38 @@ void banishing_blade_play_sake_se(void)
 {
     int a1;
 
-    if (D_01B0A2D8 != 0) {
-        effect_vibrate_stream_play(D_01B10910, 0, 1);
+    if (g_limit_mode != 0) {
+        effect_vibrate_stream_play(g_effect_oef2_data, 0, 1);
         a1 = 3;
     } else {
-        effect_vibrate_stream_play(D_01B10910, 0, 2);
+        effect_vibrate_stream_play(g_effect_oef2_data, 0, 2);
         a1 = 1;
     }
-    effect_se_play(D_01B10910, a1, 0x40, 0x100);
+    effect_se_play(g_effect_oef2_data, a1, 0x40, 0x100);
 }
 
 void banishing_blade_play_slash_se(void)
 {
     int a1;
 
-    if (D_01B0A2D8 != 0) {
+    if (g_limit_mode != 0) {
         a1 = 4;
     } else {
         a1 = 2;
     }
-    effect_se_play(D_01B10910, a1, 0x40, 0x100);
+    effect_se_play(g_effect_oef2_data, a1, 0x40, 0x100);
 }
 
 void banishing_blade_sake_spray_start(void)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
 
-    if (D_01B0A2D8 != 0) {
+    if (g_limit_mode != 0) {
         P8PObj *s1 = &w->objects[6];
         float ang;
         u8 *s0;
 
-        particle_mgr_start(&D_01B0A1F8, s1, 6, 0, 0, 0, 0.2f);
+        particle_mgr_start(&g_particle_mgr, s1, 6, 0, 0, 0, 0.2f);
         {
             float *dst = s1->trans.f;
             float *src = w->origin;
@@ -160,7 +160,7 @@ void banishing_blade_sake_spray_start(void)
         }
         s1->rot.f[1] = ang;
         s0 = w->attachment;
-        effect_sound_seq_init(s0, D_01B10910, D_01B00658);
+        effect_sound_seq_init(s0, g_effect_oef2_data, g_sake_spray_sound_cmds);
         s1->attachment = s0;
     }
 }
@@ -208,18 +208,18 @@ void banishing_blade_sword_fade_start(P8PObj *obj)
 
 void banishing_blade_sword_glow_start(void)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
     int idx;
     P8PObj *s0;
 
-    if (D_01B0A2D8 != 0) {
+    if (g_limit_mode != 0) {
         idx = 8;
         effect_screen_fade_gray_start(&w->tracks[0], 1.0f, 0.7f, 0x28, 0);
     } else {
         idx = 7;
     }
     s0 = &w->objects[idx];
-    particle_mgr_start(&D_01B0A1F8, s0, idx, 0, 0x9B, banishing_blade_sword_fade_start, 0.02f);
+    particle_mgr_start(&g_particle_mgr, s0, idx, 0, 0x9B, banishing_blade_sword_fade_start, 0.02f);
     s0->rot.f[1] = w->angle;
     s0->on_tick = banishing_blade_track_sword_bone1;
     s0->mode = 2;
@@ -227,12 +227,12 @@ void banishing_blade_sword_glow_start(void)
 
 void banishing_blade_slash_wave_start(void)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
     P8PObj *s0 = &w->objects[9];
     float ang;
     u8 *v0;
 
-    particle_mgr_start(&D_01B0A1F8, s0, 9, 0, 0, 0, 0.08f);
+    particle_mgr_start(&g_particle_mgr, s0, 9, 0, 0, 0, 0.08f);
     {
         float *dst = s0->trans.f;
         float *src = w->origin;
@@ -260,7 +260,7 @@ void banishing_blade_slash_wave_start(void)
     v0[0x98] = 0x48;
     v0[0x99] = 0;
     effect_color_flash_start(v0, 0x14);
-    if (D_01B0A2D8 != 0) {
+    if (g_limit_mode != 0) {
         P8EffectTrack *track = &w->tracks[1];
         effect_screen_fade_gray_start(track, 0.7f, 0.6f, 0x28, 0);
         track->value10 = 0.7f;
@@ -309,7 +309,7 @@ void banishing_blade_path_task(PathTask *arg)
         P8PObjFn cb;
         P8PObj *impact;
 
-        particle_mgr_free(&D_01B0A1F8, &path->moving);
+        particle_mgr_free(&g_particle_mgr, &path->moving);
         switch (path->spline.mode) {
         case 0:
             effectId = 4;
@@ -323,7 +323,7 @@ void banishing_blade_path_task(PathTask *arg)
         }
         cb = (path->spline.center == 1) ? effect_apply_damage_all : 0;
         impact = &path->impact;
-        particle_mgr_start(&D_01B0A1F8, impact, effectId, 0, 0, cb, 0.05f);
+        particle_mgr_start(&g_particle_mgr, impact, effectId, 0, 0, cb, 0.05f);
         impact->rot.f[1] = path->moving.rot.f[1];
         {
             float *dst = path->impact.trans.f;

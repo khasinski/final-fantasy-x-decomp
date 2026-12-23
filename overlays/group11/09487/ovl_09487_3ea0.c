@@ -1,11 +1,11 @@
 #include "particle_runtime.h"
 
-extern float D_01B00748;
-extern float D_01B00760;
-extern HeapCfg *D_01B007B0;
-extern HeapMgr D_01B007B8;
-extern float D_01B00A00[4];
-extern float D_01B00AB0[4];
+extern float g_reaper_scale;
+extern float g_reaper_part3_scale;
+extern HeapCfg *particle_data;
+extern HeapMgr g_particle_heap_mgr;
+extern float g_reaper_anchor_pos[4];
+extern float g_reaper_part3_local_pos[4];
 
 extern void sceVu0CopyVector(void *, void *);
 

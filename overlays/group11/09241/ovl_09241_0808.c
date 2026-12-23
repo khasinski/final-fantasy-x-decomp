@@ -5,17 +5,17 @@ typedef struct Cfg3C0 {
     s32 w04;
 } Cfg3C0;
 
-extern u8 D_01B00040[];
-extern Cfg3C0 D_01B003C0;
+extern u8 g_particle_prop_ops[];
+extern Cfg3C0 g_targets;
 extern void effect_poll_particles_and_terminate(P8Task *);
 extern u8 reappear_show_caster_cb[];
-extern s32 D_01B04110;
-extern P8PppMgr D_01B04118;
-extern P8PObj D_01B04160;
-extern u8 *D_01B04290;
-extern u8 *D_01B04294;
-extern u8 D_01B09510[];
-extern u8 D_01B81A40[];
+extern s32 g_effect_id;
+extern P8PppMgr g_particle_mgr;
+extern P8PObj g_caster_particle;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 void effect_targets_init_field(s32 a0);
 void particle_mgr_init(P8PppMgr *sys, void *a1, void *a2, u32 a3);
@@ -28,20 +28,20 @@ void effect_task_enqueue(P8Task *);
 
 s32 reappear_scene_init(void)
 {
-    u8 *p = D_01B81A40;
+    u8 *p = g_work_mem;
     P8PppMgr *mgr;
     P8PObj *ctx;
 
-    D_01B04290 = p;
-    D_01B04294 = p + 0x40000;
-    D_01B003C0.w00 = 0x14;
-    D_01B003C0.w04 = 0;
-    effect_targets_init_field(D_01B04110);
+    g_particle_heap_buf = p;
+    g_ppp_packet_buf = p + 0x40000;
+    g_targets.w00 = 0x14;
+    g_targets.w04 = 0;
+    effect_targets_init_field(g_effect_id);
 
-    mgr = &D_01B04118;
-    mgr->cfg = P8ParticleConfig(D_01B09510, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B04290, 0x40000);
-    ctx = &D_01B04160;
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    ctx = &g_caster_particle;
     particle_mgr_start(mgr, ctx, 0, 0, 0.04f, 0x96, reappear_show_caster_cb);
     effect_target_get_pos(-1, ctx->trans.f, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);

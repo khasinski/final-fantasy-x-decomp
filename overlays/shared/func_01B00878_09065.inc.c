@@ -16,7 +16,7 @@ void SHARED_FN(OvlR6Obj *o)
             hw->h40 = saved;
         }
     }
-    o->vt50 = D_01B00000;
+    o->vt50 = g_overlay_header;
     s = SHARED_S1;
     for (i = 0; i < 64; i++) {
         memset(s, 0, sizeof(Slot80));

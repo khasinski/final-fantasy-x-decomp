@@ -10,7 +10,7 @@ extern void seeded_trail_draw(SeededTrail *, float (*)[4], float *);
 void reels_elem_charge_trail_task(P8Task *task) {
     float mat[4][4];
     float pos[4];
-    FlightScene *base = D_01B0DF78;
+    FlightScene *base = g_scene;
     TrailGroup *blk = &base->group;
     SeededTrail *sub;
 
@@ -42,7 +42,7 @@ void reels_elem_charge_trail_task(P8Task *task) {
 }
 
 void reels_elem_fire_trail_init(SeededTrail *sub) {
-    seeded_trail_init(sub, *particle_mgr_get_shape_anim(&D_01B0DEB0, 0xA));
+    seeded_trail_init(sub, *particle_mgr_get_shape_anim(&g_particle_mgr, 0xA));
     sub->steps = 0x10;
     sub->spacing = 1.0f;
     sub->endScale = 0.5f;

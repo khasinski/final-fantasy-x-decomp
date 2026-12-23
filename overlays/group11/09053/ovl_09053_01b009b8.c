@@ -6,7 +6,7 @@ typedef struct Ovl09053Wait {
     int timer;
 } Ovl09053Wait;
 
-extern int D_01B05B50;
+extern int g_effect_id;
 void MsEffectTerminate(int id);
 
 void effect_task_terminate_after_delay(Ovl09053Wait *w)
@@ -15,5 +15,5 @@ void effect_task_terminate_after_delay(Ovl09053Wait *w)
         w->timer--;
         return;
     }
-    MsEffectTerminate(D_01B05B50);
+    MsEffectTerminate(g_effect_id);
 }

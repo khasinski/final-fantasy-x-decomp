@@ -30,8 +30,8 @@ typedef struct {
     s32 unk200;
 } Unk2168Work;
 
-extern u8 D_01B009F8[];
-extern u8 D_01B00A40[];
+extern u8 g_reel_strips[];
+extern u8 g_aurochs_reel_strips[];
 
 void reels_slot_group_init(Unk2168Work *work) {
     s32 idx = work->unk200;
@@ -44,19 +44,19 @@ void reels_slot_group_init(Unk2168Work *work) {
     switch (work->unk1F0[idx]) {
     case 0:
     default:
-        p = D_01B009F8;
+        p = g_reel_strips;
         val = 0x3000;
         break;
     case 1:
-        p = D_01B009F8 + 0x18;
+        p = g_reel_strips + 0x18;
         val = 0x3000;
         break;
     case 2:
-        p = D_01B009F8 + 0x30;
+        p = g_reel_strips + 0x30;
         val = 0x3000;
         break;
     case 3:
-        p = D_01B00A40;
+        p = g_aurochs_reel_strips;
         val = 0x3000;
         break;
     }

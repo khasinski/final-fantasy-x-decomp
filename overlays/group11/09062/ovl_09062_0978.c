@@ -8,16 +8,16 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern s32 D_01B00368[];
-extern s32 D_01B00308[];
-extern s32 D_01B00328[];
-extern float D_01B00348[];
-extern u8 D_01B00388[];
-extern P8PObj D_01B06130[];
-extern CoinEffect *D_01B06128;
-extern u8 D_01B064C0[];
-extern P8PppMgr D_01B06540[];
-extern u8 D_01B0C3F0[];
+extern s32 g_throw_bones[];
+extern s32 g_coin_values[];
+extern s32 g_coin_particle_ids[];
+extern float g_coin_impact_scales[];
+extern u8 g_coin_throw_sound_cmds[];
+extern P8PObj g_path_particles[];
+extern CoinEffect *g_coins;
+extern u8 g_coin_throw_sound_seq[];
+extern P8PppMgr g_particle_mgr[];
+extern u8 g_effect_oef2_data[];
 
 extern s32 effect_target_get_chr_id(s32);
 extern s32 MsGetBtlGilAmount(s32);
@@ -68,7 +68,7 @@ void spare_change_throw_coins_task(P8Task *task)
 
     {
         s32 r = effect_get_caster_chr_id();
-        effect_target_get_bone_pos(-1, D_01B00368[r], 0, &v00);
+        effect_target_get_bone_pos(-1, g_throw_bones[r], 0, &v00);
     }
     effect_target_get_pos(0, &v10, 4);
     vec3_dir_to_pitch_yaw(&v20, &v00, &v10);
@@ -84,7 +84,7 @@ void spare_change_throw_coins_task(P8Task *task)
         s6 = 0;
     }
 
-    mgr = D_01B06540;
+    mgr = g_particle_mgr;
     if (s6 > 0) {
         s32 step;
         s32 delay;
@@ -94,7 +94,7 @@ void spare_change_throw_coins_task(P8Task *task)
         copy_vec(&v40, &v00);
         step = s0 / (s6 + 1);
         delay = step;
-        p = D_01B06130;
+        p = g_path_particles;
         for (i = 0; i < s6; i++, p++) {
             P8PObj *r = particle_mgr_start(mgr, p, 8, delay, 0, 0, 0.0075f);
             sceVu0AddVector(&v40, &v40, &v30);
@@ -108,7 +108,7 @@ void spare_change_throw_coins_task(P8Task *task)
         }
     }
 
-    coin = D_01B06128;
+    coin = g_coins;
     s3 = 0;
     v20.x = 0.0f;
     i = 0;
@@ -116,7 +116,7 @@ void spare_change_throw_coins_task(P8Task *task)
     fs0f = effect_target_get_ground_y(0);
     while (s5 > 0) {
         float d;
-        if (s5 < D_01B00308[i]) {
+        if (s5 < g_coin_values[i]) {
             i++;
             if (i >= 7) {
                 break;
@@ -126,7 +126,7 @@ void spare_change_throw_coins_task(P8Task *task)
         if (s3 >= 24) {
             break;
         }
-        particle_mgr_start(mgr, &coin->flight.object, D_01B00328[i], 0, 0, 0, 0.01f);
+        particle_mgr_start(mgr, &coin->flight.object, g_coin_particle_ids[i], 0, 0, 0, 0.01f);
         copy_vec(&coin->flight.object.trans.q, &v00);
         copy_vec(coin->flight.target, &v10);
         d = 5.0f;
@@ -137,15 +137,15 @@ void spare_change_throw_coins_task(P8Task *task)
         if (fs0f < coin->flight.target[1]) {
             coin->flight.target[1] = fs0f;
         }
-        coin->flight.manager = D_01B06540;
+        coin->flight.manager = g_particle_mgr;
         coin->flight.delay = -1;
         coin->flight.onMove = particle_step_euler_angles_cb;
         coin->flight.onHit = spare_change_coin_hit_cb;
         coin->flight.flags = 2;
         coin->flight.index = s3;
         if (s3 == 0) {
-            effect_sound_seq_init(D_01B064C0, D_01B0C3F0, D_01B00388);
-            coin->flight.object.attachment = D_01B064C0;
+            effect_sound_seq_init(g_coin_throw_sound_seq, g_effect_oef2_data, g_coin_throw_sound_cmds);
+            coin->flight.object.attachment = g_coin_throw_sound_seq;
         } else {
             d += op_random(1.0f);
         }
@@ -154,8 +154,8 @@ void spare_change_throw_coins_task(P8Task *task)
         coin->spin[0] = op_random(0.31415927f);
         coin->spin[1] = op_random(0.31415927f);
         coin->spin[2] = op_random(0.31415927f);
-        coin->impactScale = D_01B00348[i];
-        s5 -= D_01B00308[i];
+        coin->impactScale = g_coin_impact_scales[i];
+        s5 -= g_coin_values[i];
         coin++;
     }
 

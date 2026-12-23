@@ -2,11 +2,11 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern HeapCfg *D_01B007B0;
-extern HeapMgr D_01B007B8;
-extern u8 D_01B00A30;
-extern int D_01B00AA4;
-extern float D_01B00AB0[4];
+extern HeapCfg *particle_data;
+extern HeapMgr g_particle_heap_mgr;
+extern u8 g_reaper_anchor_mtx;
+extern int g_hits_done;
+extern float g_reaper_part3_local_pos[4];
 
 extern u8 g_pppWorldMatrix;
 extern u8 g_pppCameraMatrix;

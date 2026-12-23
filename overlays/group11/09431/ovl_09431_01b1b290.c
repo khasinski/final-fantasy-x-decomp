@@ -20,9 +20,9 @@ typedef struct {
     u8 pad20[16];
 } TrailSpriteDraw;
 
-extern u8 D_01B00B04;
-extern Vector D_01B00980[4], D_01B00A30[4], D_01B00A70[4];
-extern void *D_01B00048;
+extern u8 g_ego_visit_mark;
+extern Vector g_root_world_mtx[4], g_ego_camera_mtx[4], g_ego_screen_mtx[4];
+extern void *g_ego_packet_ptr;
 extern void sceVu0SubVector(void *, void *, void *), sceVu0DivVector(void *, void *, float);
 extern float KeVu0VecLen(void *);
 extern void *op_shape_draw(void *, TrailSpriteDraw *);
@@ -49,7 +49,7 @@ void total_annihilation_orb_trail_task(EgoTaskCall *task)
     EgoVisitCallback update;
 
     work.visit.cur = &trail->source->node;
-    work.visit.mark = D_01B00B04;
+    work.visit.mark = g_ego_visit_mark;
     update = work.visit.cur->klass->methods[EGO_NODE_VISIT].visit;
     update(&work.visit);
     switch (trail->state) {
@@ -92,7 +92,7 @@ void total_annihilation_orb_trail_task(EgoTaskCall *task)
             work.draw.field0e = work.draw.orderIndex = 0;
             work.draw.secondMatrix = 0;
             image = trail->animation + ((ShapeAnimation *)trail->animation)->frames[0].offset;
-            sceVu0CopyMatrix(work.basis, D_01B00980);
+            sceVu0CopyMatrix(work.basis, g_root_world_mtx);
             work.basis[0][0] *= 0.2f;
             work.basis[1][1] *= 0.2f;
             work.basis[2][2] *= 0.2f;
@@ -111,11 +111,11 @@ void total_annihilation_orb_trail_task(EgoTaskCall *task)
                 VU0_KE_FTOI0_SB4(work.draw.color, work.color);
                 VU0_KE_SCALE_XYZ(work.matrix[0], work.basis[0], scale);
                 VU0_KE_SCALE_XYZ(work.matrix[1], work.basis[1], scale);
-                VU0_KE_APPLY_MATRIX(work.matrix[3], D_01B00A30, work.current);
-                VU0_MUL_MATRIX(work.matrix, D_01B00A70, work.matrix);
+                VU0_KE_APPLY_MATRIX(work.matrix[3], g_ego_camera_mtx, work.current);
+                VU0_MUL_MATRIX(work.matrix, g_ego_screen_mtx, work.matrix);
                 /* The sprite builder returns the next write cursor for this packet. */
-                work.draw.packet = D_01B00048;
-                D_01B00048 = op_shape_draw(image, &work.draw);
+                work.draw.packet = g_ego_packet_ptr;
+                g_ego_packet_ptr = op_shape_draw(image, &work.draw);
                 if (--copies == 0)
                     return;
                 VU0_KE_SUB_XYZW(work.color, work.color, work.colorStep);

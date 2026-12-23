@@ -2,15 +2,15 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern float D_01B00820;
-extern float D_01B00824;
-extern int D_01B00AB8;
-extern int D_01B00B34;
-extern float D_01B00C00[4];
-extern float D_01B00C10[4];
-extern float D_01B00C20[4];
-extern float D_01B00C30[4];
-extern float D_01B00C40;
+extern float g_camera_point_distance;
+extern float g_target_thickness_bias;
+extern int g_caster_id;
+extern int g_target_id;
+extern float g_camera_point_neg_z[4];
+extern float g_camera_point_pos_z[4];
+extern float g_camera_point_neg_x[4];
+extern float g_camera_point_pos_x[4];
+extern float g_reaper_tilt_supplement_deg;
 
 extern float sceVu0InnerProduct(void *, void *);
 extern double atan(double);
@@ -35,38 +35,38 @@ void death_compute_cardinal_offsets(u8 *a0)
 
     v[0] = 0.0f;
     v[1] = 0.0f;
-    v[2] = -D_01B00820;
+    v[2] = -g_camera_point_distance;
     v[3] = 1.0f;
-    sceVu0ApplyMatrix(D_01B00C00, mat, v);
-    func_01B04150(D_01B00C00, 5.0f);
+    sceVu0ApplyMatrix(g_camera_point_neg_z, mat, v);
+    func_01B04150(g_camera_point_neg_z, 5.0f);
 
     v[0] = 0.0f;
     v[1] = 0.0f;
-    v[2] = D_01B00820;
+    v[2] = g_camera_point_distance;
     v[3] = 1.0f;
-    sceVu0ApplyMatrix(D_01B00C10, mat, v);
-    func_01B04150(D_01B00C10, 5.0f);
+    sceVu0ApplyMatrix(g_camera_point_pos_z, mat, v);
+    func_01B04150(g_camera_point_pos_z, 5.0f);
 
-    v[0] = -D_01B00820;
+    v[0] = -g_camera_point_distance;
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    sceVu0ApplyMatrix(D_01B00C20, mat, v);
-    func_01B04150(D_01B00C20, 5.0f);
+    sceVu0ApplyMatrix(g_camera_point_neg_x, mat, v);
+    func_01B04150(g_camera_point_neg_x, 5.0f);
 
-    v[0] = D_01B00820;
+    v[0] = g_camera_point_distance;
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    sceVu0ApplyMatrix(D_01B00C30, mat, v);
-    func_01B04150(D_01B00C30, 5.0f);
+    sceVu0ApplyMatrix(g_camera_point_pos_x, mat, v);
+    func_01B04150(g_camera_point_pos_x, 5.0f);
 
     sceVu0Normalize(u0, a0 + 0x20);
     sceVu0Normalize(u1, mat[2]);
     d = sceVu0InnerProduct(u0, u1);
     f = (float)atan((double)d / sqrt((double)(1.0f - d * d)));
     f = (float)dpadd(1.57079632679489665, (double)f);
-    D_01B00C40 = (float)((double)(f * 180.0f) / 3.1415926535897933);
+    g_reaper_tilt_supplement_deg = (float)((double)(f * 180.0f) / 3.1415926535897933);
     func_01B04148(mat, 20.0f);
 }
 
@@ -85,7 +85,7 @@ void death_compute_target_front_pos(float *a0, void *a1)
     sceVu0CopyVector(v50, mat[2]);
     sceVu0Normalize(v50, v50);
     sceVu0ScaleVectorXYZ(v50, v50, -1.0f);
-    r = death_get_target_thickness(D_01B00B34);
+    r = death_get_target_thickness(g_target_id);
     Ch_GetFixHeight(a1);
     Ch_OptposGet(a1, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));
@@ -113,11 +113,11 @@ void death_compute_caster_to_target_pos(float *a0, void *a1)
 
     Ch_GetRootGlobalMatrix(a1, mat);
     sceVu0CopyVector(v40, mat[3]);
-    MsGetChrPos(D_01B00B34, v80);
-    MsGetChrPos(D_01B00AB8, v90);
+    MsGetChrPos(g_target_id, v80);
+    MsGetChrPos(g_caster_id, v90);
     sceVu0SubVector(v50, v90, v80);
     sceVu0Normalize(v50, v50);
-    r = death_get_target_thickness(D_01B00B34) + D_01B00824;
+    r = death_get_target_thickness(g_target_id) + g_target_thickness_bias;
     Ch_GetFixHeight(a1);
     Ch_OptposGet(a1, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));

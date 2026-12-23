@@ -3,9 +3,9 @@
  */
 #include "rcef_overlay.h"
 
-extern int D_01B004A0[];
-extern u8 D_01B004A8[0x38];
-extern u8 D_01B00870[];
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern u8 g_effect_oef2_packet[];
 
 void rcef_seq_ready_wait_motion(W3Task *t);
 void rcef_seq_spawn_target_par_darken(W3Task *t);
@@ -77,7 +77,7 @@ void rcef_par_target_opt3_mode40_scale01(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00870, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B004A0, (struct HeapMgr *)D_01B004A8);
+    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0, rcef_seq_wait_cue_idle);
     return 0;
 }
@@ -106,22 +106,22 @@ int rcef_ovl_run_after(void)
     return 0;
 }
 
-int func_01B00848(void)
+int rcef_ovl_callback14_stub(void)
 {
     return 0;
 }
 
-int func_01B00850(void)
+int rcef_ovl_callback18_stub(void)
 {
     return 0;
 }
 
-int func_01B00858(void)
+int rcef_ovl_callback3c_stub(void)
 {
     return 0;
 }
 
-int func_01B00860(void)
+int rcef_ovl_callback20_stub(void)
 {
     return 0;
 }

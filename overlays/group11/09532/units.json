@@ -10,9 +10,9 @@
     "discovered_code_bytes": 704,
     "syms": {
       "D_01B02010": "0x01B02010",
-      "func_01B013B0": "0x01B013B0",
+      "effect_debug_error": "0x01B013B0",
       "D_01B02020": "0x01B02020",
-      "func_01B01380": "0x01B01380"
+      "effect_debug_log": "0x01B01380"
     }
   },
   {
@@ -66,23 +66,23 @@
     "functions": 8,
     "discovered_code_bytes": 1464,
     "syms": {
-      "D_01B004A0": "0x01B004A0",
-      "D_01B004F0": "0x01B004F0",
-      "D_01B00504": "0x01B00504",
-      "D_01B00508": "0x01B00508",
-      "D_01B00518": "0x01B00518",
-      "D_01B00520": "0x01B00520",
-      "D_01B00528": "0x01B00528",
-      "D_01B00560": "0x01B00560",
-      "D_01B008F0": "0x01B008F0",
-      "D_01B00900": "0x01B00900",
-      "D_01B00930": "0x01B00930",
-      "D_01B00940": "0x01B00940",
-      "D_01B01F70": "0x01B01F70",
-      "D_01B01F80": "0x01B01F80",
-      "D_01B01F98": "0x01B01F98",
-      "D_01B01FB0": "0x01B01FB0",
-      "func_01B01380": "0x01B01380",
+      "g_bubble_alpha_curve": "0x01B004A0",
+      "g_monster_chrs": "0x01B004F0",
+      "g_effect_frame": "0x01B00504",
+      "g_effect_oef2": "0x01B00508",
+      "g_anim_particle_packet_ptr": "0x01B00518",
+      "g_particle_cfg": "0x01B00520",
+      "g_particle_heap_mgr": "0x01B00528",
+      "g_wake_parts": "0x01B00560",
+      "g_bubble_shape_anim": "0x01B008F0",
+      "g_bubble_draw_work": "0x01B00900",
+      "g_bubble_particles": "0x01B00930",
+      "g_bubble_pool": "0x01B00940",
+      "g_msg_per_overflow": "0x01B01F70",
+      "g_msg_s1_saha_bubble_init": "0x01B01F80",
+      "g_msg_s1_saha_bubble_close": "0x01B01F98",
+      "g_msg_s1_saha_close": "0x01B01FB0",
+      "effect_debug_log": "0x01B01380",
       "anim_particle_pool_init": "0x01B01910",
       "anim_particle_pool_update": "0x01B01988",
       "anim_particle_pool_alloc": "0x01B01AC0",
@@ -100,25 +100,25 @@
     "functions": 1,
     "discovered_code_bytes": 376,
     "syms": {
-      "D_01B00040": "0x01B00040",
-      "D_01B00428": "0x01B00428",
-      "D_01B004EC": "0x01B004EC",
-      "D_01B004F0": "0x01B004F0",
-      "D_01B00508": "0x01B00508",
-      "D_01B0050C": "0x01B0050C",
-      "D_01B00510": "0x01B00510",
-      "D_01B00514": "0x01B00514",
-      "D_01B0051C": "0x01B0051C",
-      "D_01B00520": "0x01B00520",
-      "D_01B00528": "0x01B00528",
-      "D_01B007E0": "0x01B007E0",
-      "D_01B00930": "0x01B00930",
-      "D_01B01FC8": "0x01B01FC8",
-      "D_01B01FD8": "0x01B01FD8",
-      "D_01B02140": "0x01B02140",
-      "D_01B1BE80": "0x01B1BE80",
-      "func_01B01380": "0x01B01380",
-      "func_01B013B0": "0x01B013B0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_effect_timeline": "0x01B00428",
+      "g_effect_id": "0x01B004EC",
+      "g_monster_chrs": "0x01B004F0",
+      "g_effect_oef2": "0x01B00508",
+      "g_particle_heap_buf": "0x01B0050C",
+      "g_ppp_packet_buf": "0x01B00510",
+      "g_anim_particle_packet_buf": "0x01B00514",
+      "g_anim_particle_buf": "0x01B0051C",
+      "g_particle_cfg": "0x01B00520",
+      "g_particle_heap_mgr": "0x01B00528",
+      "g_tt_scene": "0x01B007E0",
+      "g_bubble_particles": "0x01B00930",
+      "g_msg_op_effect_init": "0x01B01FC8",
+      "g_msg_mc_mon": "0x01B01FD8",
+      "g_effect_oef2_data": "0x01B02140",
+      "g_work_mem": "0x01B1BE80",
+      "effect_debug_log": "0x01B01380",
+      "effect_debug_error": "0x01B013B0",
       "timed_effect_ring_init": "0x01B01CA0"
     }
   },
@@ -135,18 +135,18 @@
       "D_01B004E0": "0x01B004E0",
       "D_01B004E4": "0x01B004E4",
       "D_01B004E8": "0x01B004E8",
-      "D_01B004EC": "0x01B004EC",
-      "D_01B00504": "0x01B00504",
-      "D_01B00510": "0x01B00510",
-      "D_01B00514": "0x01B00514",
-      "D_01B00518": "0x01B00518",
-      "D_01B00528": "0x01B00528",
-      "D_01B007E0": "0x01B007E0",
+      "g_effect_id": "0x01B004EC",
+      "g_effect_frame": "0x01B00504",
+      "g_ppp_packet_buf": "0x01B00510",
+      "g_anim_particle_packet_buf": "0x01B00514",
+      "g_anim_particle_packet_ptr": "0x01B00518",
+      "g_particle_heap_mgr": "0x01B00528",
+      "g_tt_scene": "0x01B007E0",
       "D_01B01FE8": "0x01B01FE8",
       "D_01B01FF8": "0x01B01FF8",
-      "func_01B01380": "0x01B01380",
-      "func_01B013D8": "0x01B013D8",
-      "func_01B01418": "0x01B01418",
+      "effect_debug_log": "0x01B01380",
+      "effect_debug_screen_print": "0x01B013D8",
+      "effect_debug_screen_locate": "0x01B01418",
       "timed_effect_ring_update": "0x01B01D50",
       "timed_effect_ring_end_quiet": "0x01B01EA8"
     }
@@ -171,10 +171,10 @@
     "functions": 1,
     "discovered_code_bytes": 492,
     "syms": {
-      "D_01B02030": "0x01B02030",
-      "D_01B02070": "0x01B02070",
-      "D_01B020B0": "0x01B020B0",
-      "D_01B020F0": "0x01B020F0"
+      "g_shape_draw_mtx": "0x01B02030",
+      "g_shape_draw_zbias_mtx": "0x01B02070",
+      "g_shape_post_rot_mtx": "0x01B020B0",
+      "g_shape_pre_rot_mtx": "0x01B020F0"
     },
     "container_layouts": [
       {
@@ -182,10 +182,10 @@
         "text_start": "0x01B01F78",
         "text_end": "0x01B02164",
         "syms": {
-          "D_01B02030": "0x01B02C00",
-          "D_01B02070": "0x01B02C40",
-          "D_01B020B0": "0x01B02C80",
-          "D_01B020F0": "0x01B02CC0"
+          "g_shape_draw_mtx": "0x01B02C00",
+          "g_shape_draw_zbias_mtx": "0x01B02C40",
+          "g_shape_post_rot_mtx": "0x01B02C80",
+          "g_shape_pre_rot_mtx": "0x01B02CC0"
         }
       },
       {
@@ -193,10 +193,10 @@
         "text_start": "0x01B01FD8",
         "text_end": "0x01B021C4",
         "syms": {
-          "D_01B02030": "0x01B02C40",
-          "D_01B02070": "0x01B02C80",
-          "D_01B020B0": "0x01B02CC0",
-          "D_01B020F0": "0x01B02D00"
+          "g_shape_draw_mtx": "0x01B02C40",
+          "g_shape_draw_zbias_mtx": "0x01B02C80",
+          "g_shape_post_rot_mtx": "0x01B02CC0",
+          "g_shape_pre_rot_mtx": "0x01B02D00"
         }
       },
       {
@@ -204,10 +204,10 @@
         "text_start": "0x01B01DD0",
         "text_end": "0x01B01FBC",
         "syms": {
-          "D_01B02030": "0x01B02A20",
-          "D_01B02070": "0x01B02A60",
-          "D_01B020B0": "0x01B02AA0",
-          "D_01B020F0": "0x01B02AE0"
+          "g_shape_draw_mtx": "0x01B02A20",
+          "g_shape_draw_zbias_mtx": "0x01B02A60",
+          "g_shape_post_rot_mtx": "0x01B02AA0",
+          "g_shape_pre_rot_mtx": "0x01B02AE0"
         }
       },
       {
@@ -215,10 +215,10 @@
         "text_start": "0x01B03530",
         "text_end": "0x01B0371C",
         "syms": {
-          "D_01B02030": "0x01B042D0",
-          "D_01B02070": "0x01B04310",
-          "D_01B020B0": "0x01B04350",
-          "D_01B020F0": "0x01B04390"
+          "g_shape_draw_mtx": "0x01B042D0",
+          "g_shape_draw_zbias_mtx": "0x01B04310",
+          "g_shape_post_rot_mtx": "0x01B04350",
+          "g_shape_pre_rot_mtx": "0x01B04390"
         }
       },
       {
@@ -226,10 +226,10 @@
         "text_start": "0x01B03980",
         "text_end": "0x01B03B6C",
         "syms": {
-          "D_01B02030": "0x01B04720",
-          "D_01B02070": "0x01B04760",
-          "D_01B020B0": "0x01B047A0",
-          "D_01B020F0": "0x01B047E0"
+          "g_shape_draw_mtx": "0x01B04720",
+          "g_shape_draw_zbias_mtx": "0x01B04760",
+          "g_shape_post_rot_mtx": "0x01B047A0",
+          "g_shape_pre_rot_mtx": "0x01B047E0"
         }
       },
       {
@@ -237,10 +237,10 @@
         "text_start": "0x01B1A470",
         "text_end": "0x01B1A65C",
         "syms": {
-          "D_01B02030": "0x01B1B150",
-          "D_01B02070": "0x01B1B190",
-          "D_01B020B0": "0x01B1B1D0",
-          "D_01B020F0": "0x01B1B210"
+          "g_shape_draw_mtx": "0x01B1B150",
+          "g_shape_draw_zbias_mtx": "0x01B1B190",
+          "g_shape_post_rot_mtx": "0x01B1B1D0",
+          "g_shape_pre_rot_mtx": "0x01B1B210"
         }
       },
       {
@@ -248,10 +248,10 @@
         "text_start": "0x01B014A8",
         "text_end": "0x01B01694",
         "syms": {
-          "D_01B02030": "0x01B02030",
-          "D_01B02070": "0x01B02070",
-          "D_01B020B0": "0x01B020B0",
-          "D_01B020F0": "0x01B020F0"
+          "g_shape_draw_mtx": "0x01B02030",
+          "g_shape_draw_zbias_mtx": "0x01B02070",
+          "g_shape_post_rot_mtx": "0x01B020B0",
+          "g_shape_pre_rot_mtx": "0x01B020F0"
         }
       },
       {
@@ -259,10 +259,10 @@
         "text_start": "0x01B02CE8",
         "text_end": "0x01B02ED4",
         "syms": {
-          "D_01B02030": "0x01B039A0",
-          "D_01B02070": "0x01B039E0",
-          "D_01B020B0": "0x01B03A20",
-          "D_01B020F0": "0x01B03A60"
+          "g_shape_draw_mtx": "0x01B039A0",
+          "g_shape_draw_zbias_mtx": "0x01B039E0",
+          "g_shape_post_rot_mtx": "0x01B03A20",
+          "g_shape_pre_rot_mtx": "0x01B03A60"
         }
       },
       {
@@ -270,10 +270,10 @@
         "text_start": "0x01B06530",
         "text_end": "0x01B0671C",
         "syms": {
-          "D_01B02030": "0x01B07100",
-          "D_01B02070": "0x01B07140",
-          "D_01B020B0": "0x01B07180",
-          "D_01B020F0": "0x01B071C0"
+          "g_shape_draw_mtx": "0x01B07100",
+          "g_shape_draw_zbias_mtx": "0x01B07140",
+          "g_shape_post_rot_mtx": "0x01B07180",
+          "g_shape_pre_rot_mtx": "0x01B071C0"
         }
       },
       {
@@ -281,10 +281,10 @@
         "text_start": "0x01B02A50",
         "text_end": "0x01B02C3C",
         "syms": {
-          "D_01B02030": "0x01B04650",
-          "D_01B02070": "0x01B04690",
-          "D_01B020B0": "0x01B046D0",
-          "D_01B020F0": "0x01B04710"
+          "g_shape_draw_mtx": "0x01B04650",
+          "g_shape_draw_zbias_mtx": "0x01B04690",
+          "g_shape_post_rot_mtx": "0x01B046D0",
+          "g_shape_pre_rot_mtx": "0x01B04710"
         }
       },
       {
@@ -292,10 +292,10 @@
         "text_start": "0x01B02918",
         "text_end": "0x01B02B04",
         "syms": {
-          "D_01B02030": "0x01B04CC0",
-          "D_01B02070": "0x01B04D00",
-          "D_01B020B0": "0x01B04D40",
-          "D_01B020F0": "0x01B04D80"
+          "g_shape_draw_mtx": "0x01B04CC0",
+          "g_shape_draw_zbias_mtx": "0x01B04D00",
+          "g_shape_post_rot_mtx": "0x01B04D40",
+          "g_shape_pre_rot_mtx": "0x01B04D80"
         }
       }
     ]

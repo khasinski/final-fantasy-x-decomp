@@ -47,16 +47,16 @@ typedef struct {
     s32 w230C;            /* 0x230C */
 } Work9555_09555_2fa8;
 
-extern float D_01B007C0[];
-extern Work9555_09555_2fa8 *D_01B0ABE8;
+extern float g_glide_in_frames[];
+extern Work9555_09555_2fa8 *g_scene_work;
 
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_zoom_blur_start(void *, s32);
 
 void magus_summon_reveal_sister_center(void)
 {
-    Work9555_09555_2fa8 *w = D_01B0ABE8;
-    u8 *mgr = D_01B0AA60;
+    Work9555_09555_2fa8 *w = g_scene_work;
+    u8 *mgr = g_particle_mgr;
     Sub130_09555_2fa8 *s;
     ColorTrack *a;
     ScreenProjection *b;
@@ -104,12 +104,12 @@ void magus_summon_reveal_sister_center(void)
 
 void magus_summon_reveal_sister_left(void)
 {
-    Work9555_09555_2fa8 *w = D_01B0ABE8;
+    Work9555_09555_2fa8 *w = g_scene_work;
     Sub130_09555_2fa8 *s = &w->sub[2];
     ColorTrack *a;
     ScreenProjection *b;
 
-    particle_mgr_start(D_01B0AA60, s, 2, 6, 0, 0, 0.012f);
+    particle_mgr_start(g_particle_mgr, s, 2, 6, 0, 0, 0.012f);
     copy_vec(s->pos, w->v19B0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 10.0f;
@@ -147,12 +147,12 @@ void magus_summon_reveal_sister_left(void)
 
 void magus_summon_reveal_sister_right(void)
 {
-    Work9555_09555_2fa8 *w = D_01B0ABE8;
+    Work9555_09555_2fa8 *w = g_scene_work;
     Sub130_09555_2fa8 *s = &w->sub[3];
     ColorTrack *a;
     ScreenProjection *b;
 
-    particle_mgr_start(D_01B0AA60, s, 3, 6, 0, 0, 0.008f);
+    particle_mgr_start(g_particle_mgr, s, 3, 6, 0, 0, 0.008f);
     copy_vec(s->pos, w->v19F0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 6.0f;
@@ -192,10 +192,10 @@ void magus_summon_start_trio_formation(void)
 {
     float v00[4];
     float v10[4];
-    Work9555_09555_2fa8 *w = D_01B0ABE8;
+    Work9555_09555_2fa8 *w = g_scene_work;
     ColorTrack *a;
 
-    particle_mgr_start(D_01B0AA60, &w->sub[0], 0, 0, 0, 0, 0.01f);
+    particle_mgr_start(g_particle_mgr, &w->sub[0], 0, 0, 0, 0, 0.01f);
     copy_vec(w->sub[0].pos, w->v1A60);
     w->sub[0].fC4 = w->f22F0;
     w->sub[0].pos[1] -= 0.5f;
@@ -241,7 +241,7 @@ void magus_summon_start_glide_in(void)
 {
     float v00[4];
     float v10[4];
-    Work9555_09555_2fa8 *w = D_01B0ABE8;
+    Work9555_09555_2fa8 *w = g_scene_work;
     Sub130_09555_2fa8 *s;
 
     v00[0] = 0.0f;
@@ -274,13 +274,13 @@ void magus_summon_start_glide_in(void)
     w->timer[2] = 0x23;
 
     s = &w->sub2[0];
-    particle_mgr_start(D_01B0AA60, s, 0xD, 0x13, 0, 0, 0.015f);
+    particle_mgr_start(g_particle_mgr, s, 0xD, 0x13, 0, 0, 0.015f);
     copy_vec(s->pos, w->v1AA0[0]);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub2[1];
-    particle_mgr_start(D_01B0AA60, s, 0xD, 0x1B, 0, 0, 0.015f);
+    particle_mgr_start(g_particle_mgr, s, 0xD, 0x1B, 0, 0, 0.015f);
     copy_vec(s->pos, w->v1AA0[1]);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
@@ -289,9 +289,9 @@ void magus_summon_start_glide_in(void)
 void magus_summon_update_glide_in(void)
 {
     float v[3][4];
-    Work9555_09555_2fa8 *w = D_01B0ABE8;
+    Work9555_09555_2fa8 *w = g_scene_work;
     /* DEBT(REG): Use a0 for the source vector. */
-    register float *dp __asm__("$4") = D_01B007C0;
+    register float *dp __asm__("$4") = g_glide_in_frames;
     float *v1 = v[1];
     float *p19B0 = w->v19B0;
     float *p19D0 = w->v19D0;

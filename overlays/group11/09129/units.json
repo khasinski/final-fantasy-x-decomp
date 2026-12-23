@@ -60,17 +60,17 @@
       "effect_apply_damage_all": "0x01B03E20",
       "vu0_env_tri_set_rot": "0x01B04380",
       "effect_screen_fade_gray_start": "0x01B04C50",
-      "g_fade_4ea0": "0x01B04EA0",
-      "g_hdr_40": "0x01B00040",
+      "g_screen_fades": "0x01B04EA0",
+      "g_particle_prop_ops": "0x01B00040",
       "g_heap_base": "0x01B83840",
-      "g_obj_4f70": "0x01B04F70",
-      "g_ptr_4f20": "0x01B04F20",
-      "g_ptr_50a0": "0x01B050A0",
-      "g_ptr_50a4": "0x01B050A4",
+      "g_hit_particle": "0x01B04F70",
+      "g_env_tri_packet_buf": "0x01B04F20",
+      "g_particle_heap_buf": "0x01B050A0",
+      "g_ppp_packet_buf": "0x01B050A4",
       "g_res_data": "0x01B0BA10",
-      "g_tbl_428": "0x01B00428",
-      "g_tbl_480": "0x01B00480",
-      "g_work_4f28": "0x01B04F28"
+      "g_hit_slot_callbacks": "0x01B00428",
+      "g_hit_sound_cmds": "0x01B00480",
+      "g_particle_mgr": "0x01B04F28"
     },
     "cflags": [
       "-O2"

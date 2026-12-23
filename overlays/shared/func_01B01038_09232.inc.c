@@ -29,14 +29,14 @@ void SHARED_FN(float *s3, void *s4) {
         sceVu0SubVector(v50, vA0, v90);
         sceVu0Normalize(v50, v50);
     }
-    f20 = SHARED_S4(SHARED_S3) + D_01B007B4;
+    f20 = SHARED_S4(SHARED_S3) + g_target_thickness_bias;
     Ch_GetFixHeight(s4);
     Ch_OptposGet(s4, 16, v60);
-    sceVu0ScaleVectorXYZ(v70, v50, f20 + D_01B0079C);
+    sceVu0ScaleVectorXYZ(v70, v50, f20 + g_reaper_target_distance);
     sceVu0AddVector(s3, v40, v70);
     MsGetMapCenter(v80);
-    s3[1] += D_01B007A8;
-    MsEffectSetCameraBufFloat(0, D_01B0079C);
+    s3[1] += g_reaper_anchor_offset_y;
+    MsEffectSetCameraBufFloat(0, g_reaper_target_distance);
     MsEffectSetCameraBufFloat(1, f20);
     MsEffectSetCameraBufFloat(2, s3[0]);
     MsEffectSetCameraBufFloat(3, s3[1]);

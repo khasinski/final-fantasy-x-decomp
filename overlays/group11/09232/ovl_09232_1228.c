@@ -2,10 +2,10 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern float D_01B009D0[4];
-extern s32 D_01B00A40;
-extern s32 D_01B00A48;
-extern float D_01B00A80[4];
+extern float g_reaper_pos[4];
+extern s32 g_caster_id;
+extern s32 g_target_id;
+extern float g_target_optpos16[4];
 
 extern void mtx_look_at(void *, void *, void *);
 
@@ -19,27 +19,27 @@ void doom_build_reaper_mtx(void *s1) {
     sceVu0UnitMatrix(s1);
     sceVu0UnitMatrix(m1);
     sceVu0UnitMatrix(m0);
-    team[0] = effect_chr_get_team_side(D_01B00A40);
-    team[1] = effect_chr_get_team_side(D_01B00A48);
+    team[0] = effect_chr_get_team_side(g_caster_id);
+    team[1] = effect_chr_get_team_side(g_target_id);
     if (team[0] == 1 && team[1] == 1) {
         float vB0[4];
-        sceVu0CopyVector(vB0, D_01B00A80);
-        vB0[1] = D_01B009D0[1];
-        mtx_look_at(m1, vB0, D_01B009D0);
+        sceVu0CopyVector(vB0, g_target_optpos16);
+        vB0[1] = g_reaper_pos[1];
+        mtx_look_at(m1, vB0, g_reaper_pos);
     } else if (team[0] == 0 && team[1] == 0) {
         float vC0[4];
-        sceVu0CopyVector(vC0, D_01B00A80);
-        vC0[1] = D_01B009D0[1];
-        mtx_look_at(m1, vC0, D_01B009D0);
+        sceVu0CopyVector(vC0, g_target_optpos16);
+        vC0[1] = g_reaper_pos[1];
+        mtx_look_at(m1, vC0, g_reaper_pos);
     } else {
-        MsGetChrPos(D_01B00A48, v80);
-        MsGetChrPos(D_01B00A40, v90);
+        MsGetChrPos(g_target_id, v80);
+        MsGetChrPos(g_caster_id, v90);
         mtx_look_at(m1, v80, v90);
     }
     sceVu0MulMatrix(s1, m1, s1);
-    sceVu0TransMatrix(s1, s1, D_01B009D0);
-    m0[0] = D_01B009F0[0] * 0.00100000005f;
-    m0[5] = D_01B009F0[1] * 0.00100000005f;
-    m0[10] = D_01B009F0[2] * 0.00100000005f;
+    sceVu0TransMatrix(s1, s1, g_reaper_pos);
+    m0[0] = g_reaper_scale_vec[0] * 0.00100000005f;
+    m0[5] = g_reaper_scale_vec[1] * 0.00100000005f;
+    m0[10] = g_reaper_scale_vec[2] * 0.00100000005f;
     sceVu0MulMatrix(s1, s1, m0);
 }

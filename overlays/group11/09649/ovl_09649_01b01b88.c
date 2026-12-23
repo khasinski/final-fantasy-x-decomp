@@ -1,6 +1,6 @@
-#define MESH_MODEL_TABLE D_01B0B130
+#define MESH_MODEL_TABLE g_particle_mgr
 #define MESH_SCENE ParticleScene9649
-#define MESH_WORK D_01B0B1F8
+#define MESH_WORK g_scene_work
 #define MESH_PREPARE hellfire_draw_state_init
 #define MESH_MODEL_ENTRY particle_mgr_get_resource
 #define MESH_ROTATE mtx_rot_zxy

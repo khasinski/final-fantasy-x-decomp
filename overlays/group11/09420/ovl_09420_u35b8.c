@@ -6,63 +6,63 @@
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
-extern u8 D_01B00880[];
-extern int D_01B01260[];
-extern int D_01B01370[];
-extern int D_01B01480[];
-extern int D_01B01590[];
+extern u8 g_particle_heap_mgr[];
+extern int g_s0_tt_scene[];
+extern int g_s1_tt_scene[];
+extern int g_s2_tt_scene[];
+extern int g_s3_tt_scene[];
 
-extern char D_01B04698[];
-extern char D_01B046A8[];
-extern char D_01B046B8[];
-extern char D_01B046C8[];
-extern char D_01B046D8[];
+extern char g_msg_s0_time[];
+extern char g_msg_s1_time[];
+extern char g_msg_s2_time[];
+extern char g_msg_s3_time[];
+extern char g_msg_effect_terminate[];
 
-int func_01B03858(char *, ...);
-void func_01B038B0(char *, ...);
-void func_01B038F0(int, int);
+int effect_debug_log(char *, ...);
+void effect_debug_screen_print(char *, ...);
+void effect_debug_screen_locate(int, int);
 void timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
 
 int geosgano_effect_update(void)
 {
-    if (D_01B00858 == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
-    g_PppCurrentHeapMgr = D_01B00880;
+    g_PppCurrentHeapMgr = g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B00860;
-    D_01B00868 = D_01B00864;
+    g_pppPacketPtr = g_ppp_packet_buf;
+    g_anim_particle_packet_ptr = g_anim_particle_packet_buf;
     if (AtelGetEffectFlag(1) != 0) {
-        func_01B038F0(0x20, 0x1A);
-        func_01B038B0(D_01B04698, D_01B01260[0]);
-        timed_effect_ring_update(D_01B01260);
+        effect_debug_screen_locate(0x20, 0x1A);
+        effect_debug_screen_print(g_msg_s0_time, g_s0_tt_scene[0]);
+        timed_effect_ring_update(g_s0_tt_scene);
     }
     if (AtelGetEffectFlag(2) != 0) {
-        func_01B038F0(0x20, 0x1B);
-        func_01B038B0(D_01B046A8, D_01B01370[0]);
-        timed_effect_ring_update(D_01B01370);
+        effect_debug_screen_locate(0x20, 0x1B);
+        effect_debug_screen_print(g_msg_s1_time, g_s1_tt_scene[0]);
+        timed_effect_ring_update(g_s1_tt_scene);
     }
     if (AtelGetEffectFlag(3) != 0) {
-        func_01B038F0(0x20, 0x1C);
-        func_01B038B0(D_01B046B8, D_01B01480[0]);
-        timed_effect_ring_update(D_01B01480);
+        effect_debug_screen_locate(0x20, 0x1C);
+        effect_debug_screen_print(g_msg_s2_time, g_s2_tt_scene[0]);
+        timed_effect_ring_update(g_s2_tt_scene);
     }
     if (AtelGetEffectFlag(4) != 0) {
-        func_01B038F0(0x20, 0x1D);
-        func_01B038B0(D_01B046C8, D_01B01590[0]);
-        timed_effect_ring_update(D_01B01590);
+        effect_debug_screen_locate(0x20, 0x1D);
+        effect_debug_screen_print(g_msg_s3_time, g_s3_tt_scene[0]);
+        timed_effect_ring_update(g_s3_tt_scene);
     }
     if (AtelGetEffectFlag(5) != 0) {
-        timed_effect_ring_end_quiet(D_01B01260);
-        timed_effect_ring_end_quiet(D_01B01370);
-        timed_effect_ring_end_quiet(D_01B01480);
-        timed_effect_ring_end_quiet(D_01B01590);
-        func_01B03858(D_01B046D8, D_01B01258);
-        MsEffectTerminate(D_01B00870);
+        timed_effect_ring_end_quiet(g_s0_tt_scene);
+        timed_effect_ring_end_quiet(g_s1_tt_scene);
+        timed_effect_ring_end_quiet(g_s2_tt_scene);
+        timed_effect_ring_end_quiet(g_s3_tt_scene);
+        effect_debug_log(g_msg_effect_terminate, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B01258++;
+    g_effect_frame++;
     return 1;
 }

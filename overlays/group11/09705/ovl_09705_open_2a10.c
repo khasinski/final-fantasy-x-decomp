@@ -2,35 +2,35 @@
 #include "particle_runtime.h"
 #include "externs.h"
 
-extern float D_01B008B0[][4];
-extern float D_01B00990[][4];
-extern HeapCfg *D_01B01064;
-extern HeapMgr D_01B01068;
-extern Slot80 D_01B011A0[];
-extern char D_01B03BB0[];
+extern float g_first_sparkle_positions[][4];
+extern float g_second_sparkle_positions[][4];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_sparkle_parts[];
+extern char g_msg_s1_kirakira_init[];
 
 void sceVu0CopyVector(float *, float *);
 int celestial_mirror_find_active_slot(void);
-int func_01B03748(char *, ...);
-void func_01B03778(char *);
+int effect_debug_log(char *, ...);
+void effect_debug_error(char *);
 
 int celestial_mirror_sparkle_init(Slot80 *p)
 {
     int idx;
     int slot;
 
-    func_01B03748(D_01B03BB0, D_01B012A0);
-    idx = p - D_01B011A0;
-    g_PppCurrentHeapMgr = &D_01B01068;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B01064->parts, 2), 1);
+    effect_debug_log(g_msg_s1_kirakira_init, g_effect_frame);
+    idx = p - g_sparkle_parts;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
     slot = celestial_mirror_find_active_slot();
     if (slot == -1) {
-        func_01B03778(D_01B03B28);
+        effect_debug_error(g_msg_weapon_num);
     }
     if (idx == 0) {
-        sceVu0CopyVector(&p->pose.position.x, D_01B008B0[slot]);
+        sceVu0CopyVector(&p->pose.position.x, g_first_sparkle_positions[slot]);
     } else {
-        sceVu0CopyVector(&p->pose.position.x, D_01B00990[slot]);
+        sceVu0CopyVector(&p->pose.position.x, g_second_sparkle_positions[slot]);
     }
     if ((u32)(slot - 2) < 4) {
         p->pose.angles[0] = 0;

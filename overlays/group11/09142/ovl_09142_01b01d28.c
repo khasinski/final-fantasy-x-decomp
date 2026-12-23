@@ -1,26 +1,26 @@
 #include "common.h"
 #include "externs.h"
 
-extern void *D_01B00658;
-extern int D_01B00AB4;
-extern u8 D_01B00B40[];
-extern u8 D_01B00B70[];
-extern int D_01B00BA4;
+extern void *g_reaper_chr;
+extern int g_target_dies;
+extern u8 g_target_root_pos[];
+extern u8 g_target_optpos16[];
+extern int g_reaper_fade_done;
 struct Chr;
 extern void Ch_SetOrgMatrix(struct Chr *, float *);
 extern void effect_sys_motion_seq_update(void *);
 
 int death_chr_update(void)
 {
-    Ch_SetOrgMatrix(D_01B00658, D_01B00AF0);
-    if (D_01B00AB4 != 0) {
-        effect_sys_motion_seq_update(D_01B00E68);
+    Ch_SetOrgMatrix(g_reaper_chr, g_reaper_org_mtx);
+    if (g_target_dies != 0) {
+        effect_sys_motion_seq_update(g_target_dies_motion_seq);
     } else {
-        effect_sys_motion_seq_update(D_01B00E78);
+        effect_sys_motion_seq_update(g_target_survives_motion_seq);
     }
-    func_01B04150(D_01B00AC0, 5.0f);
-    func_01B04148(D_01B00AF0, 20000.0f);
-    func_01B04150(D_01B00B40, 5.0f);
-    func_01B04150(D_01B00B70, 5.0f);
-    return D_01B00BA4 == 0;
+    func_01B04150(g_reaper_pos, 5.0f);
+    func_01B04148(g_reaper_org_mtx, 20000.0f);
+    func_01B04150(g_target_root_pos, 5.0f);
+    func_01B04150(g_target_optpos16, 5.0f);
+    return g_reaper_fade_done == 0;
 }

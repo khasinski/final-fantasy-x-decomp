@@ -39,9 +39,9 @@ typedef struct {
     EgoChr *character;
 } EgoMovMatInit;
 
-extern EgoClass D_01B05110; /* EgoMovMat */
-extern EgoVec D_01B008E0;
-extern EgoFloat4 D_01B00930;
+extern EgoClass g_ego_mov_mat_class; /* EgoMovMat */
+extern EgoVec g_root_pos;
+extern EgoFloat4 g_ego_unit_scale_vec;
 
 static __inline__ EgoFloat4 *vec_copy(EgoFloat4 *out, EgoFloat4 *in)
 {
@@ -64,8 +64,8 @@ void EgoMovMat_init_scaled(EgoMovMatInit *arg)
 {
     EgoMovMat *mat = arg->mat;
 
-    EgoAttachNode(&mat->node, arg->ringParent, &D_01B05110);
-    mov_mat_set_components(mat, &D_01B008E0.node, arg->rotation, arg->scale, arg->parent);
+    EgoAttachNode(&mat->node, arg->ringParent, &g_ego_mov_mat_class);
+    mov_mat_set_components(mat, &g_root_pos.node, arg->rotation, arg->scale, arg->parent);
     mat->character = arg->character;
     mat->scaleFactor = mat->newScaleFactor = mat->f1B0 = 1.0f;
     mat->mA0[1].x = 0.0f;
@@ -77,5 +77,5 @@ void EgoMovMat_init_scaled(EgoMovMatInit *arg)
     sceVu0UnitMatrix(mat->m60);
     sceVu0CopyMatrix(mat->mE0, mat->m60);
     sceVu0CopyMatrix(mat->m20, mat->m60);
-    vec_copy(&mat->worldScale, &D_01B00930);
+    vec_copy(&mat->worldScale, &g_ego_unit_scale_vec);
 }

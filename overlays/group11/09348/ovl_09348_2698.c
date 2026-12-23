@@ -1,13 +1,13 @@
 #include "particle_part_scene.h"
 
 
-extern PartScene9348 *D_01B0AB88;
-extern u8 D_01B01050[];
+extern PartScene9348 *g_scene_work;
+extern u8 g_platform_rise_y_offsets[];
 extern float float_table_sample_smooth(void *, int, int, float);
 
 void ifrit_summon_platform_rise_step(void) {
-    PartScene9348 *s = D_01B0AB88;
-    float f = float_table_sample_smooth(D_01B01050, 5, 1, s->phase);
+    PartScene9348 *s = g_scene_work;
+    float f = float_table_sample_smooth(g_platform_rise_y_offsets, 5, 1, s->phase);
     float first;
     float phase;
     /* DEBT(REG): Use f3 for the center height. */

@@ -2,9 +2,9 @@
 
 /* F2 TU rank 63: task object message handlers. Compiled with -O0. */
 
-extern EgoClass D_01B027B8; /* EgoListTag */
+extern EgoClass g_ego_list_tag_class; /* EgoListTag */
 
-void func_01B0BBB0(EgoListItm *ring);
+void ego_list_itm_init(EgoListItm *ring);
 
 void EgoTask_run(EgoTaskMsg *a)
 {
@@ -32,7 +32,7 @@ void EgoListTag_init(EgoTaskTag **a)
 {
     EgoTaskTag *obj;
 
-    (*a)->klass = &D_01B027B8;
+    (*a)->klass = &g_ego_list_tag_class;
     obj = *a;
-    func_01B0BBB0(&obj->ring);
+    ego_list_itm_init(&obj->ring);
 }

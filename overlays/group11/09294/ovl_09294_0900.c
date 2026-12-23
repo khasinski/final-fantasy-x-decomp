@@ -9,22 +9,22 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern u8 D_01B6F3C0[];
-extern void *D_01B07F80;
-extern s32 *D_01B07F84;
-extern u8 *D_01B07BA0;
-extern P8PppMgr D_01B07BA8;
-extern u8 D_01B0D2E0[];
-extern u8 D_01B00040[];
-extern P8PObj D_01B07BF0;
-extern P8PObj D_01B071C0[];
-extern P8CharacterPath D_01B06A40[];
-extern s32 D_01B004D8[];
-extern P8SoundFollower D_01B07B40;
-extern u8 D_01B00450[];
-extern const P8MotCmd D_01B00468[];
-extern const P8MotCmd D_01B00478[];
-extern P8Motion D_01B06A18;
+extern u8 g_work_mem[];
+extern void *g_particle_heap_buf;
+extern s32 *g_ppp_packet_buf;
+extern u8 *g_shape_packet_buf;
+extern P8PppMgr g_particle_mgr;
+extern u8 g_effect_oef2_data[];
+extern u8 g_particle_prop_ops[];
+extern P8PObj g_target_center_particle;
+extern P8PObj g_hit_particles[];
+extern P8CharacterPath g_chr_paths[];
+extern s32 g_targets[];
+extern P8SoundFollower g_caster_sound_follower;
+extern u8 g_caster_sound_cmds[];
+extern const P8MotCmd g_target_motion_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern P8Motion g_caster_motion_seq;
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_targets_get_center_pos(void *);
@@ -51,23 +51,23 @@ extern void effect_apply_damage_all_no_motion(void);
 s32 thwack_scene_init(void)
 {
     float v00[4];
-    u8 *p = D_01B6F3C0;
+    u8 *p = g_work_mem;
     P8PppMgr *mgr;
     P8PObj *e;
     P8CharacterPath *c;
     s32 i;
     P8Task *t;
 
-    D_01B07F84 = (s32 *)(p + 0x40000);
-    D_01B07BA0 = p + 0x140000;
-    D_01B07F80 = p;
-    mgr = &D_01B07BA8;
-    mgr->cfg = P8ParticleConfig(D_01B0D2E0, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B07F80, 0x40000);
+    g_ppp_packet_buf = (s32 *)(p + 0x40000);
+    g_shape_packet_buf = p + 0x140000;
+    g_particle_heap_buf = p;
+    mgr = &g_particle_mgr;
+    mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     effect_targets_get_center_pos(v00);
     {
-        P8PObj *e0 = &D_01B07BF0;
+        P8PObj *e0 = &g_target_center_particle;
         float *dst;
         particle_mgr_start(mgr, e0, 1, 0x1D, 0, 0, 0.5f);
         dst = e0->trans.f;
@@ -76,7 +76,7 @@ s32 thwack_scene_init(void)
         e0->rot.v.y = effect_target_get_yaw(-1);
     }
 
-    c = D_01B06A40;
+    c = g_chr_paths;
     effect_chr_path_start(c, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
     c->motion.done = 1;
     c->delay = 0xE;
@@ -88,25 +88,25 @@ s32 thwack_scene_init(void)
         MsSetChrFormation(i, MsGetChrFormation(i) - 1);
     }
 
-    e = D_01B071C0;
-    for (i = 0; i < D_01B004D8[1]; i++, c++) {
+    e = g_hit_particles;
+    for (i = 0; i < g_targets[1]; i++, c++) {
         particle_mgr_start(mgr, e, 0, 0x25, 0, (void *)effect_apply_damage_all_no_motion, 0.3f);
         effect_target_get_pos(i, e->trans.f, 1);
         e->rot.v.y = effect_target_get_yaw(i);
         effect_target_get_btl_pos(i, v00);
         e++;
         effect_chr_path_start(c, i, v00, 0x10, 0.6f, 1.2f, 1.0f);
-        effect_motion_seq_init(i, &c->motion, D_01B00468);
+        effect_motion_seq_init(i, &c->motion, g_target_motion_cmds);
         c->delay = 0x25;
         c->onStep = thwack_path_dust_cb;
     }
 
     {
-        P8SoundFollower *o = &D_01B07B40;
-        effect_sound_follower_start(o, D_01B0D2E0, D_01B00450, 1);
+        P8SoundFollower *o = &g_caster_sound_follower;
+        effect_sound_follower_start(o, g_effect_oef2_data, g_caster_sound_cmds, 1);
         o->target = -1;
     }
-    effect_motion_seq_init(-1, &D_01B06A18, D_01B00478);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
 
     t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;

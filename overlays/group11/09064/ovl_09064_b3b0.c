@@ -1,22 +1,22 @@
 #include "particle_runtime.h"
 
-extern HeapCfg *D_01B004F4;
-extern HeapMgr D_01B004F8;
-extern Slot80 D_01B00530[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_scan_parts[];
 
 void scan_reticle_part_init(Slot80 *p) {
-    int idx = p - D_01B00530;
+    int idx = p - g_scan_parts;
     if (idx == 0) {
-        HeapCfg *cfg = D_01B004F4;
+        HeapCfg *cfg = g_particle_cfg;
         DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
-        HeapMgr *env = &D_01B004F8;
+        HeapMgr *env = &g_particle_heap_mgr;
         HeapMgr **slot = &g_PppCurrentHeapMgr;
         *slot = env;
         _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
     } else if (idx == 1) {
-        HeapCfg *cfg = D_01B004F4;
+        HeapCfg *cfg = g_particle_cfg;
         DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
-        HeapMgr *env = &D_01B004F8;
+        HeapMgr *env = &g_particle_heap_mgr;
         HeapMgr **slot = &g_PppCurrentHeapMgr;
         *slot = env;
         _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);

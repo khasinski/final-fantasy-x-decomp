@@ -26,7 +26,7 @@ typedef struct {
     u8 subE80[0x10];
 } Obj9394_3;
 
-extern Obj9394_3 *D_01B097A8;
+extern Obj9394_3 *g_scene_work;
 
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void effect_light_mgr_set_dir(void *, int, void *, int);
@@ -34,8 +34,8 @@ extern void effect_light_mgr_set_color(void *, int, void *, int);
 
 void metamorphosis2_hand_flares_start(void)
 {
-    Obj9394_3 *s1 = D_01B097A8;
-    u8 *s0 = D_01B096E0;
+    Obj9394_3 *s1 = g_scene_work;
+    u8 *s0 = g_particle_mgr;
     Sub720_9394 *s2 = &s1->sub720;
 
     particle_mgr_start(s0, s2, 5, 0, 0, 0, 0.19f);
@@ -50,7 +50,7 @@ void metamorphosis2_hand_flares_start(void)
 
 void metamorphosis2_restore_lights_start(void)
 {
-    Obj9394_3 *s1 = D_01B097A8;
+    Obj9394_3 *s1 = g_scene_work;
     u8 *s0 = s1->subC30;
 
     effect_light_mgr_set_dir(s0, 0, s1->subDF0, 30);

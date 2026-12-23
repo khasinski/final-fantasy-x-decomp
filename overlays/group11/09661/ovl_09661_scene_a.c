@@ -9,35 +9,35 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
-extern u8 *D_01B005BC;
-extern u8 *D_01B005C0;
-extern int D_01B005C4;
-extern Oef2Hdr *D_01B005C8;
-extern HeapCfg *D_01B005CC;
-extern HeapMgr D_01B005D0;
-extern char D_01B01548[];
-extern void *D_01B00780;
-extern char D_01B01580[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern char g_msg_s1_dead_init[];
+extern void *g_lulu_chr;
+extern char g_msg_pc_lulu[];
 void *AtelGetCharHandleFromBindPC2(int);
-extern int D_01B00784;
-extern TtRing D_01B00788;
-extern TtEnt D_01B00568[];
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B01600[];
-extern u8 D_01B30F20[];
-extern char D_01B01558[];
-extern char D_01B01570[];
+extern int g_effect_frame;
+extern TtRing g_tt_scene;
+extern TtEnt g_effect_timeline[];
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
+extern char g_msg_s1_dead_close[];
+extern char g_msg_op_effect_init[];
 
 
-int func_01B011C0(char *fmt, ...);
-void func_01B011F0(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
+void effect_debug_error(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
 int dome_death_dissolve_init(Slot80 *p)
 {
-    func_01B011C0(D_01B01548, D_01B00784);
-    g_PppCurrentHeapMgr = &D_01B005D0;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B005CC->parts, 0), 1);
+    effect_debug_log(g_msg_s1_dead_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 9.999999974752427e-07f;
     p->pose.position.z = 9.799854278564453f;
@@ -57,20 +57,20 @@ int dome_death_dissolve_update(Slot80 *p)
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B005D0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B005D0;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppAllFreePObject(p);
-        g_PppCurrentHeapMgr = &D_01B005D0;
-        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B005CC->parts, 0), 1);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     }
     return 1;
 }
 
 int dome_death_dissolve_close(Slot80 *p)
 {
-    func_01B011C0(D_01B01558, D_01B00784);
-    g_PppCurrentHeapMgr = &D_01B005D0;
+    effect_debug_log(g_msg_s1_dead_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }
@@ -80,23 +80,23 @@ int dome_death_effect_init(int a)
     u8 *base;
     HeapCfg *c;
 
-    func_01B011C0(D_01B01570);
-    base = D_01B30F20;
-    D_01B005BC = base;
-    D_01B005C0 = base + 0x80000;
-    D_01B005C4 = a;
-    D_01B005C8 = (Oef2Hdr *)D_01B01600;
-    op_oef2_set2(D_01B005C8);
-    op_oef2_tex_clut_cue_multi(D_01B005C8, 0, 1000, 0x2000);
-    D_01B005CC = op_oef2_a_get(D_01B005C8, 8, 0);
-    _pppInitData(D_01B005CC, D_01B00040);
-    pppInitEnv(&D_01B005D0, D_01B005CC, D_01B005BC, 0x80000);
-    c = D_01B005CC;
-    BindParticleResources(&D_01B005D0, c);
-    timed_effect_ring_init(&D_01B00788, D_01B00568, 3);
-    D_01B00780 = AtelGetCharHandleFromBindPC2(5);
-    if (D_01B00780 == 0) {
-        func_01B011F0(D_01B01580);
+    effect_debug_log(g_msg_op_effect_init);
+    base = g_work_mem;
+    g_particle_heap_buf = base;
+    g_ppp_packet_buf = base + 0x80000;
+    g_effect_id = a;
+    g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    c = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 3);
+    g_lulu_chr = AtelGetCharHandleFromBindPC2(5);
+    if (g_lulu_chr == 0) {
+        effect_debug_error(g_msg_pc_lulu);
     }
     return 1;
 }

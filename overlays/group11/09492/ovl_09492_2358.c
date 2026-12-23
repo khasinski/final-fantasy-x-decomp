@@ -17,7 +17,7 @@ void slice_dice_return_start(TargetMotion_09492 *motion)
     } else {
         commands = D_01B00630;
     }
-    effect_motion_seq_init(-1, &D_01B09078, commands);
+    effect_motion_seq_init(-1, &g_motion_seq, commands);
     effect_target_get_pos(-1, motion->start, 0);
     copy_vec4_a3(motion->end, motion->pivot);
     motion->duration = 0x1A;

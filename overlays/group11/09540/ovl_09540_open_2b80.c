@@ -6,37 +6,37 @@
 #include "ovl_globals.h"
 extern void *g_pppPacketPtr;
 
-extern int D_01B00AD8;
-extern int D_01B00ADC;
-extern int D_01B00AE0;
-extern void *D_01B00AE4;
-extern void *D_01B00AE8;
-extern int D_01B00AEC;
-extern void *D_01B00AF0;
-extern HeapCfg *D_01B00AF4;
-extern HeapMgr D_01B00AF8;
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B00730[];
-extern u8 D_01B007D8[];
-extern u8 D_01B008B0[];
-extern struct Chr *D_01B01EB0;
-extern int D_01B01EB4;
-extern int D_01B01EB8[];
-extern int D_01B01FC8[];
-extern int D_01B020D8[];
-extern char D_01B03440[];
-extern char D_01B03450[];
-extern char D_01B03460[];
-extern char D_01B03470[];
-extern char D_01B03480[];
-extern char D_01B03490[];
-extern u8 D_01B034E0[];
-extern u8 D_01B55500[];
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
+extern void *g_particle_heap_buf;
+extern void *g_ppp_packet_buf;
+extern int g_effect_id;
+extern void *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_s3_effect_timeline[];
+extern u8 g_s2_effect_timeline[];
+extern u8 g_s1_effect_timeline[];
+extern struct Chr *g_tidus_chr;
+extern int g_effect_frame;
+extern int g_s1_tt_scene[];
+extern int g_s2_tt_scene[];
+extern int g_s3_tt_scene[];
+extern char g_msg_op_effect_init[];
+extern char g_msg_smk_vib_hd[];
+extern char g_msg_s1_time[];
+extern char g_msg_s2_time[];
+extern char g_msg_s3_time[];
+extern char g_msg_effect_terminate_time[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
-int func_01B02FE0(char *, ...);
-void func_01B03010(char *);
-void func_01B03038(char *, int);
-void func_01B03078(int, int);
+int effect_debug_log(char *, ...);
+void effect_debug_error(char *);
+void effect_debug_screen_print(char *, int);
+void effect_debug_screen_locate(int, int);
 void timed_effect_ring_init(void *, void *, int);
 void timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
@@ -47,97 +47,97 @@ int kilika_port_effect_init(int a0)
     HeapCfg *cfg;
     u8 *mem;
 
-    func_01B02FE0(D_01B03440);
-    mem = D_01B55500;
-    D_01B00AE4 = mem;
-    D_01B00AE8 = mem + 0x80000;
-    D_01B00AF0 = D_01B034E0;
-    D_01B00AEC = a0;
-    op_oef2_set2(D_01B034E0);
-    op_oef2_tex_clut_cue_multi(D_01B00AF0, 0, 1000, 0x2000);
-    D_01B00AF4 = P8ParticleConfig(D_01B00AF0, 0);
-    _pppInitData(D_01B00AF4, D_01B00040);
-    pppInitEnv(&D_01B00AF8, D_01B00AF4, D_01B00AE4, 0x80000);
-    BindParticleResources(&D_01B00AF8, D_01B00AF4);
-    timed_effect_ring_init(D_01B01EB8, D_01B008B0, 0x17);
-    timed_effect_ring_init(D_01B01FC8, D_01B007D8, 9);
-    timed_effect_ring_init(D_01B020D8, D_01B00730, 7);
-    D_01B01EB0 = AtelGetCharHandleFromBindPC2(0);
-    if (D_01B01EB0 == 0) {
-        func_01B03010(D_01B03450);
+    effect_debug_log(g_msg_op_effect_init);
+    mem = g_work_mem;
+    g_particle_heap_buf = mem;
+    g_ppp_packet_buf = mem + 0x80000;
+    g_effect_oef2 = g_effect_oef2_data;
+    g_effect_id = a0;
+    op_oef2_set2(g_effect_oef2_data);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    timed_effect_ring_init(g_s1_tt_scene, g_s1_effect_timeline, 0x17);
+    timed_effect_ring_init(g_s2_tt_scene, g_s2_effect_timeline, 9);
+    timed_effect_ring_init(g_s3_tt_scene, g_s3_effect_timeline, 7);
+    g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
+    if (g_tidus_chr == 0) {
+        effect_debug_error(g_msg_smk_vib_hd);
     }
     return 1;
 }
 
-int func_01B02CE8(void)
+int effect_release_stub(void)
 {
     return 1;
 }
 
-int func_01B02CF0(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
 
 int timed_effect_ready_poll_ungated(void)
 {
-    if (D_01B00AD8 == 0) {
+    if (g_cue_done == 0) {
         if (op_et_cue_busy_check(0x2000) != 0) {
             return 1;
         }
-        D_01B00AD8++;
+        g_cue_done++;
     }
-    if (D_01B00ADC == 0) {
-        D_01B00ADC = 1;
-        MsEffectReady(D_01B00AEC, 0);
+    if (g_ready_sent == 0) {
+        g_ready_sent = 1;
+        MsEffectReady(g_effect_id, 0);
     }
-    if (D_01B00AE0 == 0) {
-        if (MsEffectMotionLevel(D_01B00AEC) > 0) {
-            return ++D_01B00AE0;
+    if (g_motion_ready == 0) {
+        if (MsEffectMotionLevel(g_effect_id) > 0) {
+            return ++g_motion_ready;
         }
         return 1;
     }
-    return D_01B00AE0;
+    return g_motion_ready;
 }
 
 int kilika_port_effect_update(void)
 {
-    if (D_01B00AE0 == 0) {
+    if (g_motion_ready == 0) {
         return 0;
     }
-    g_PppCurrentHeapMgr = &D_01B00AF8;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B00AE8;
+    g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B03078(0x20, 0x1A);
-        func_01B03038(D_01B03460, D_01B01EB8[0]);
-        func_01B03078(0x20, 0x1B);
-        func_01B03038(D_01B03470, D_01B01FC8[0]);
-        func_01B03078(0x20, 0x1C);
-        func_01B03038(D_01B03480, D_01B020D8[0]);
-        timed_effect_ring_update(D_01B01EB8);
-        timed_effect_ring_update(D_01B01FC8);
-        timed_effect_ring_update(D_01B020D8);
+        effect_debug_screen_locate(0x20, 0x1A);
+        effect_debug_screen_print(g_msg_s1_time, g_s1_tt_scene[0]);
+        effect_debug_screen_locate(0x20, 0x1B);
+        effect_debug_screen_print(g_msg_s2_time, g_s2_tt_scene[0]);
+        effect_debug_screen_locate(0x20, 0x1C);
+        effect_debug_screen_print(g_msg_s3_time, g_s3_tt_scene[0]);
+        timed_effect_ring_update(g_s1_tt_scene);
+        timed_effect_ring_update(g_s2_tt_scene);
+        timed_effect_ring_update(g_s3_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end_quiet(D_01B01EB8);
-        timed_effect_ring_end_quiet(D_01B01FC8);
-        timed_effect_ring_end_quiet(D_01B020D8);
-        func_01B02FE0(D_01B03490, D_01B01EB4);
-        MsEffectTerminate(D_01B00AEC);
+        timed_effect_ring_end_quiet(g_s1_tt_scene);
+        timed_effect_ring_end_quiet(g_s2_tt_scene);
+        timed_effect_ring_end_quiet(g_s3_tt_scene);
+        effect_debug_log(g_msg_effect_terminate_time, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B01EB4++;
+    g_effect_frame++;
     return 1;
 }
 
-int func_01B02F10(void)
+int effect_callback3c_stub(void)
 {
     return 1;
 }
 
-int func_01B02F18(void)
+int effect_optional_callbacks_stub(void)
 {
     return 1;
 }

@@ -47,9 +47,9 @@ typedef struct {
     void *f0C;
 } Arg8540;
 
-extern EgoClass g_vtbl_8540; /* EgoLookAng */
-extern void fn_001a7840(void *, s32, void *);
-extern void fn_002dce08(void *, void *, void *);
+extern EgoClass g_ego_look_ang_class; /* EgoLookAng */
+extern void MsCameraSetRect(void *, s32, void *);
+extern void sceVu0ApplyMatrix(void *, void *, void *);
 
 void EgoCamera_visit(Ctx8540 *a0) {
     Ctx8540 sub;
@@ -73,18 +73,18 @@ void EgoCamera_visit(Ctx8540 *a0) {
         Node8540 *s0 = a0->node;
         if (s0->f264 & 1) {
             if (s0->f264 & 2) {
-                fn_001a7840(s0->f260, 0, s0->f250);
+                MsCameraSetRect(s0->f260, 0, s0->f250);
             } else if (s0->f240 != 0) {
                 sub.node = s0->f240;
                 sub.tick = a0->tick;
                 sub.node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub);
-                fn_001a7840(s0->f260, 0, s0->f240->f20);
+                MsCameraSetRect(s0->f260, 0, s0->f240->f20);
             }
         } else {
-            fn_002dce08(s0->f20, s0->fD0, s0->f230);
-            fn_001a7840(s0->f260, 0, s0->f100);
+            sceVu0ApplyMatrix(s0->f20, s0->fD0, s0->f230);
+            MsCameraSetRect(s0->f260, 0, s0->f100);
         }
-        fn_001a7840(s0->f260, 1, s0->f20);
+        MsCameraSetRect(s0->f260, 1, s0->f20);
     }
 }
 
@@ -151,9 +151,9 @@ void EgoLookAng_init(Arg8540 *a0) {
         n->f51 = 0;
         n->f34 = f0C;
         n->f38 = 0;
-        a0->obj->klass = &g_vtbl_8540;
+        a0->obj->klass = &g_ego_look_ang_class;
     }
 }
 
-void ovl_09194_01b087c8(void) {
+void EgoLookAng_free(void) {
 }

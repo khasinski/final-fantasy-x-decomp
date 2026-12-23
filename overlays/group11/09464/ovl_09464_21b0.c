@@ -38,48 +38,48 @@ void ronso_seed_cannon_shot_start(Work09464 *work)
 {
     EgoFloat4 unused; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
 
-    ego_vec_init(&work->position, &D_01B007F8);
-    ego_chr_get_bone_pos(&D_01B00CA0[0], 11, &work->position.v);
+    ego_vec_init(&work->position, &g_scene_root);
+    ego_chr_get_bone_pos(&g_ego_chrs[0], 11, &work->position.v);
     work->position.v.w = 1.0f;
-    ego_vec_init(&work->scale, &D_01B007F8);
+    ego_vec_init(&work->scale, &g_scene_root);
     work->scale.v.x = 1.0f;
     work->scale.v.y = 1.0f;
     work->scale.v.z = 1.0f;
     work->scale.v.w = 0.6f;
-    ego_std_mat_init(&work->transform, &D_01B007F8, &D_01B005D0, &work->position, &D_01B00880.base, &work->scale);
-    ego_part_init(&work->trail, &D_01B00818, &work->transform, D_01B0F7A4, &D_01B0F778, 1);
-    TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00410, 5, 0));
+    ego_std_mat_init(&work->transform, &g_scene_root, &g_root_mat, &work->position, &g_caster_ang.base, &work->scale);
+    ego_part_init(&work->trail, &g_effect_root, &work->transform, g_particle_cfg, &g_particle_heap_mgr, 1);
+    TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
 
-    ego_vec_init(&work->meshPosition, &D_01B007F8);
+    ego_vec_init(&work->meshPosition, &g_scene_root);
     *(u_long128 *)&work->meshPosition.v = *(u_long128 *)&work->position.v;
-    ego_vec_init(&work->meshScale, &D_01B007F8);
+    ego_vec_init(&work->meshScale, &g_scene_root);
     work->meshScale.v.x = 1.0f;
     work->meshScale.v.y = 1.0f;
     work->meshScale.v.z = 1.0f;
     work->meshScale.v.w = 0.0015f;
-    ego_ivec_init(&work->meshRotation, &D_01B007F8);
+    ego_ivec_init(&work->meshRotation, &g_scene_root);
     ((long *)&work->meshRotation.v)[0] = 0;
     ((long *)&work->meshRotation.v)[1] = 0;
     ego_add_ivec_init(&work->spin, &work->meshRotation);
     work->spin.v.x = 0x2000;
     work->spin.v.y = 0x1000;
     ((long *)&work->spin.v)[1] = 0;
-    ego_std_mat_init(&work->meshTransform, &D_01B007F8, &D_01B005D0, &work->meshPosition, &work->meshRotation, &work->meshScale);
+    ego_std_mat_init(&work->meshTransform, &g_scene_root, &g_root_mat, &work->meshPosition, &work->meshRotation, &work->meshScale);
 
-    sceVu0CopyVector(&work->target, &D_01B00A60.v);
-    ego_trw_gd_hit_init(&work->motion, &work->meshPosition, &work->target, Ch_GetJimen(MsGetChrHandle(D_01B00428)), 0.63f, 0,
+    sceVu0CopyVector(&work->target, &g_target_pos.v);
+    ego_trw_gd_hit_init(&work->motion, &work->meshPosition, &work->target, Ch_GetJimen(MsGetChrHandle(g_target_ids)), 0.63f, 0,
                         3.0f, &work->speed);
     work->motion.factors[0] = 0.5f;
     work->motion.factors[1] = 0.5f;
-    ego_omd_init(&work->mesh, &D_01B00818, &work->meshTransform, op_oef2_a_get(D_01B00410, 4, 0));
+    ego_omd_init(&work->mesh, &g_effect_root, &work->meshTransform, op_oef2_a_get(g_effect_oef2, 4, 0));
 
     ego_task_init(&work->task, ronso_seed_cannon_shot_task, work);
-    ego_task_push_back(&D_01B007E0, &work->task);
+    ego_task_push_back(&g_task_tag, &work->task);
     work->phase = 0;
 
-    ego_se_init(&D_01B00DE0[1], &D_01B007F8, &D_01B00B20, &D_01B00540, D_01B00410, 0);
-    ego_se_start(&D_01B00DE0[1], 0);
-    ego_se_init(&D_01B00DE0[0], &D_01B007F8, &work->transform, &D_01B00540, D_01B00410, 2);
-    ego_se_start(&D_01B00DE0[0], 0);
+    ego_se_init(&g_shot_ses[1], &g_scene_root, &g_target_mat, &g_root_pos, g_effect_oef2, 0);
+    ego_se_start(&g_shot_ses[1], 0);
+    ego_se_init(&g_shot_ses[0], &g_scene_root, &work->transform, &g_root_pos, g_effect_oef2, 2);
+    ego_se_start(&g_shot_ses[0], 0);
     work->elapsed = 0.0f;
 }

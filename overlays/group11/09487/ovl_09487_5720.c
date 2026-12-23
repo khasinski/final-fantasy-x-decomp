@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern u8 D_01B05D00[];
+extern u8 g_debug_line_screen_mtx[];
 
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 extern void sceVu0FTOI4Vector(int *, float *);
@@ -26,8 +26,8 @@ int effect_debug_line_draw_clip(float *a0, float *a1, unsigned long a2)
     sceVu0CopyVector(v1, a1);
     v0[3] = 1.0f;
     v1[3] = 1.0f;
-    sceVu0ApplyMatrix(p0, D_01B05D00, v0);
-    sceVu0ApplyMatrix(p1, D_01B05D00, v1);
+    sceVu0ApplyMatrix(p0, g_debug_line_screen_mtx, v0);
+    sceVu0ApplyMatrix(p1, g_debug_line_screen_mtx, v1);
     sceVu0DivVectorXYZ(s0, p0, p0[3]);
     sceVu0DivVectorXYZ(s1, p1, p1[3]);
     if (s0[2] > 1048562.5f) {

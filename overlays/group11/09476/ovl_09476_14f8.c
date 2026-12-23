@@ -5,7 +5,7 @@ typedef struct {
     Ribbon ribbon;
 } Ovl09476Work_14f8;
 
-extern Ovl09476Work_14f8 *D_01B08868;
+extern Ovl09476Work_14f8 *g_scene;
 
 extern void ribbon_trail_draw(Ribbon *, RibbonVector *, RibbonVector *);
 extern void effect_target_get_opt_pos(int, int, void *);
@@ -15,7 +15,7 @@ void wakizashi_blade_ribbon_task(void *a0)
 {
     RibbonVector right;
     RibbonVector left;
-    Ovl09476Work_14f8 *w = D_01B08868;
+    Ovl09476Work_14f8 *w = g_scene;
     Ribbon *ribbon;
 
     effect_target_get_opt_pos(-1, 0xC, &right);

@@ -1,11 +1,11 @@
 #include "common.h"
 
-int func_01B045E8(void)
+int effect_callback3c_stub(void)
 {
     return 0;
 }
 
-void func_01B045F0(void)
+void effect_optional_callbacks_stub(void)
 {
 
 }

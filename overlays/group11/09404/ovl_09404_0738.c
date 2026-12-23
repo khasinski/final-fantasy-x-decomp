@@ -1,8 +1,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09404 (part 1: 0x01B00738..0x01B00D68, 15 functions) */
 #include "rcef_overlay.h"
 
-extern RcefObj *D_01B01370;
-extern s32 D_01B01374;
+extern RcefObj *g_shell_obj;
+extern s32 g_smoke_trail_frames_left;
 extern s32 g_RcefMainCaster;
 
 void rcefColorFade(unsigned char r0, unsigned char g0, unsigned char b0, unsigned char a0, unsigned char r1, unsigned char g1, unsigned char b1, unsigned char a1, int frames);
@@ -26,8 +26,8 @@ extern void mortar_ground_blast_par_task(W3Task *t);
 
 void mortar_seq_init_wait_cue(W3Task *t)
 {
-    D_01B01370 = 0;
-    D_01B01374 = 60;
+    g_shell_obj = 0;
+    g_smoke_trail_frames_left = 60;
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
@@ -79,7 +79,7 @@ void mortar_seq_launch_shell_wait_motion(W3Task *t)
     rcefColorFade(0xFF, 0xFF, 0xFF, 0x80, 0, 0, 0, 0x40, 8);
     rcefMainCreateTask(&D_00313CB0, mortar_muzzle_par_task);
     r = rcefMainCreateTask(&D_00313CB0, mortar_shell_arc_par_task);
-    D_01B01370 = r;
+    g_shell_obj = r;
     rcefTaskSetSeq(t, mortar_seq_recoil_motion_delay30);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;

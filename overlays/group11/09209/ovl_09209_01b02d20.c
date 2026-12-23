@@ -8,8 +8,8 @@ typedef struct {
     s32 w62A8;              /* 0x62A8 (25256) */
 } Mgr2D20;
 
-extern Mgr2D20 *g_ptr_bd58;
-extern MdcHdr *g_val_bd5c;
+extern Mgr2D20 *g_scene_work;
+extern MdcHdr *g_shiva_mdc;
 
 struct Chr;
 extern void effect_target_set_texture_base(s32 a0, s32 a1, s32 a2);
@@ -34,7 +34,7 @@ void diamond_dust_draw_shiva_mdc(void)
     float mtx170[16];       /* sp+0x170 (368) */
     float mtx1B0[16];       /* sp+0x1B0 (432) */
     float vec1F0[4];        /* sp+0x1F0 (496) */
-    Mgr2D20 *mgr = g_ptr_bd58;
+    Mgr2D20 *mgr = g_scene_work;
     struct Chr *id;
 
     if (mgr->w62A8 > 0) {
@@ -118,6 +118,6 @@ void diamond_dust_draw_shiva_mdc(void)
     draw.lightColors = mtx170;
     draw.lightPositions = mtx1B0;
     draw.localMatrix = mtx70;
-    op1_mdc_draw(g_val_bd5c, mdcRequest(&draw), mtx70, mtx130, mtxF0);
+    op1_mdc_draw(g_shiva_mdc, mdcRequest(&draw), mtx70, mtx130, mtxF0);
     effect_target_set_texture_base(-1, -1, -1);
 }

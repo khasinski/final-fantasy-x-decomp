@@ -7,7 +7,7 @@ typedef struct {
     int w62A8;
 } Ovl09209State_01b034a0;
 
-extern Ovl09209State_01b034a0 *D_01B0BD58;
+extern Ovl09209State_01b034a0 *g_scene_work;
 
 extern void diamond_dust_draw_shiva_mdc(void);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -21,7 +21,7 @@ void diamond_dust_shiva_mdc_task(P8Task *task)
 
 void diamond_dust_shiva_mdc_start(void)
 {
-    Ovl09209State_01b034a0 *s = D_01B0BD58;
+    Ovl09209State_01b034a0 *s = g_scene_work;
 
     s->w62A8 = 20;
     s->p6274 = effect_task_alloc(diamond_dust_shiva_mdc_task);
@@ -30,7 +30,7 @@ void diamond_dust_shiva_mdc_start(void)
 
 void diamond_dust_shiva_mdc_stop(void)
 {
-    Ovl09209State_01b034a0 *s = D_01B0BD58;
+    Ovl09209State_01b034a0 *s = g_scene_work;
 
     if (s->p6274 != 0) {
         effect_task_free(s->p6274);

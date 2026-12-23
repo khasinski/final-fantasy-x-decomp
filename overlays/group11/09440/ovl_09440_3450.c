@@ -4,16 +4,16 @@
 #include "common.h"
 #include "paths.h"
 
-extern int D_01B0A2D8;
+extern int g_limit_mode;
 
 void banishing_blade_three_paths_start(void);
 void banishing_blade_four_paths_start(void);
 
 void banishing_blade_paths_dispatch(void)
 {
-    EffectWork *w = D_01B0A2C0;
+    EffectWork *w = g_scene_work;
 
-    if (D_01B0A2D8 == 0) {
+    if (g_limit_mode == 0) {
         banishing_blade_three_paths_start();
         return;
     }

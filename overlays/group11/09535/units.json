@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 112,
     "syms": {
-      "g_ovl_64a0": "0x01B064A0",
+      "g_effect_id": "0x01B064A0",
       "func_001BB7F8": "0x001BB7F8",
       "effect_target_get_chr_id": "0x01B016D0"
     },

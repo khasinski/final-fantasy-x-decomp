@@ -2,8 +2,8 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 
-extern EgoTaskTag D_01B00B80;
-extern int D_01B00718[];                /* bone of each piece */
+extern EgoTaskTag g_task_tag;
+extern int g_debris_bone_ids[];                /* bone of each piece */
 
 extern void jecht_shot_debris_piece_task(EgoTaskCall *);
 
@@ -14,8 +14,8 @@ void jecht_shot_debris_piece_start(DebrisPiece *piece, EgoChr *model, int index,
     EgoFloat4 direction;
 
     ego_task_init(&piece->task, jecht_shot_debris_piece_task, piece);
-    ego_task_push_back(&D_01B00B80, &piece->task);
-    ego_chr_get_bone_mtx(model, D_01B00718[index], piece->matrix);
+    ego_task_push_back(&g_task_tag, &piece->task);
+    ego_chr_get_bone_mtx(model, g_debris_bone_ids[index], piece->matrix);
     sceVu0SubVector(&direction, &piece->matrix[3], center);
     sceVu0Normalize(&direction, &direction);
     sceVu0ScaleVector(&piece->velocity, &direction, 5.0f);

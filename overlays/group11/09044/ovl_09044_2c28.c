@@ -9,7 +9,7 @@ void *opus_local_get(void *th, void *sub);
 void op_mul_m(void *dst, void *a, void *b);
 void *opus_no_get(void *obj300, void *sub, short id);
 void opus_md_list_bounds(void *a0, void *a1, void *a2, void *a3);
-void func_01B03078(void *p00, void *ctx, void *sub, void *other, void *pD0);
+void opus_md_draw_y_fade(void *p00, void *ctx, void *sub, void *other, void *pD0);
 
 typedef struct F2bSub {
     u8 pad00[0x18];
@@ -120,7 +120,7 @@ s16 *opus_cmd_md_y_fade(F2bTh *th, s16 *pc)
         for (i = ((F2bModel *)a)->count; i > 0; i--, part++) {
             op_mul_m(m00, m80_p, part->m04);
             op_mul_m(mC0_p, m40_p, m00);
-            func_01B03078(part->p00, ctx, sub, other, vD0);
+            opus_md_draw_y_fade(part->p00, ctx, sub, other, vD0);
         }
         pc += 7;
         break;

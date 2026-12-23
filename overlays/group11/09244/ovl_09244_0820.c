@@ -23,18 +23,18 @@ typedef struct Ovl09244Ctx {
     u8 pad124[0x0C];
 } Ovl09244Ctx;
 
-extern u8 D_01B00040[];
-extern int D_01B00388[4];
-extern u8 D_01B00398[];
-extern const P8MotCmd D_01B003C8[];
-extern P8Motion D_01B05128;
-extern Ovl09244Ctx D_01B05150[4];
-extern P8CharacterPath D_01B05610[2];
-extern P8SoundFollower D_01B05790;
-extern P8PppMgr D_01B057F8;
-extern void *D_01B05838;
-extern Oef2Hdr D_01B0B1B0;
-extern u8 D_01B76600[];
+extern u8 g_particle_prop_ops[];
+extern int g_hit_particle_delay_frames[4];
+extern u8 g_caster_sound_cmds[];
+extern const P8MotCmd g_caster_motion_cmds[];
+extern P8Motion g_caster_motion_seq;
+extern Ovl09244Ctx g_hit_particles[4];
+extern P8CharacterPath g_caster_paths[2];
+extern P8SoundFollower g_caster_sound_follower;
+extern P8PppMgr g_particle_mgr;
+extern void *g_particle_heap_buf;
+extern Oef2Hdr g_effect_oef2_data;
+extern u8 g_work_mem[];
 
 extern void blades_main_task(void *);
 extern void particle_apply_damage(void);
@@ -58,22 +58,22 @@ int blades_scene_init(void)
     Vec4 v0;
     Vec4 v1;
     Vec4 v2;
-    u8 *buf = D_01B76600;
+    u8 *buf = g_work_mem;
     P8PppMgr *mgr;
     Ovl09244Ctx *ctx;
     int i;
     u8 *t;
 
-    D_01B05838 = buf;
-    D_01B0583C = buf + 0x40000;
-    mgr = &D_01B057F8;
-    mgr->cfg = op_oef2_a_get(&D_01B0B1B0, 8, 0);
-    particle_mgr_init(mgr, D_01B00040, D_01B05838, 0x40000);
+    g_particle_heap_buf = buf;
+    g_ppp_packet_buf = buf + 0x40000;
+    mgr = &g_particle_mgr;
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    ctx = D_01B05150;
+    ctx = g_hit_particles;
     effect_target_get_pos(0, &v0, 1);
     for (i = 0; i < 4; i++) {
-        particle_mgr_start(mgr, ctx, 0, D_01B00388[i], 0.15f, 0,
+        particle_mgr_start(mgr, ctx, 0, g_hit_particle_delay_frames[i], 0.15f, 0,
                       (i == 3) ? particle_apply_damage : particle_apply_hit_motion_only);
         {
             Vec4 *vp = &ctx->pos;
@@ -100,12 +100,12 @@ int blades_scene_init(void)
     v2.w = 0.0f;
     vec3_add_rotated_offset(&v2, &v0, &v1);
 
-    effect_chr_path_start(&D_01B05610[0], -1, &v0, 0x1E, 0.5f, 0.7f, 0.99f);
-    D_01B057F0 = 0;
-    D_01B05610[0].motion.done = 1;
-    effect_sound_follower_start(&D_01B05790, &D_01B0B1B0, D_01B00398, 1);
-    D_01B05790.target = -1;
-    effect_motion_seq_init(-1, &D_01B05128, D_01B003C8);
+    effect_chr_path_start(&g_caster_paths[0], -1, &v0, 0x1E, 0.5f, 0.7f, 0.99f);
+    g_return_started = 0;
+    g_caster_paths[0].motion.done = 1;
+    effect_sound_follower_start(&g_caster_sound_follower, &g_effect_oef2_data, g_caster_sound_cmds, 1);
+    g_caster_sound_follower.target = -1;
+    effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     t = effect_task_alloc(blades_main_task);
     t[0x18] = 2;
     effect_task_enqueue(t);

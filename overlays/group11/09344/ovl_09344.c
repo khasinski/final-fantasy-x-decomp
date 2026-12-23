@@ -9,9 +9,9 @@ extern void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
 
 
 extern void rcefGetChrPosOpt(int chr, int a1, float out[4]);
-extern u8 D_01B00608[8];
-extern u8 D_01B00610[8];
-extern u8 D_01B00F50[8];
+extern u8 g_particle_prop_ops_tbl[8];
+extern u8 g_particle_heap_mgr[8];
+extern u8 g_effect_oef2_packet[8];
 
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void single_shot_caster_motion_104_wait(W3Task *t);
@@ -283,7 +283,7 @@ void single_shot_target_impact_par_task(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00F50, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, (int *)D_01B00608, (struct HeapMgr *)D_01B00610);
+    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, (int *)g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
     rcefMainCreateTask(&D_00313CB0, rcef_seq_stream2_wait_cue_idle);
     return 0;
 }
@@ -312,22 +312,22 @@ int rcef_ovl_run_after(void)
     return 0;
 }
 
-int func_01B00F28(void)
+int rcef_ovl_callback14_stub(void)
 {
     return 0;
 }
 
-int func_01B00F30(void)
+int rcef_ovl_callback18_stub(void)
 {
     return 0;
 }
 
-int func_01B00F38(void)
+int rcef_ovl_callback3c_stub(void)
 {
     return 0;
 }
 
-int func_01B00F40(void)
+int rcef_ovl_callback20_stub(void)
 {
     return 0;
 }

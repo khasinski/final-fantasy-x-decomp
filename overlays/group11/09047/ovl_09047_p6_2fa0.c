@@ -5,19 +5,19 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern void *D_01B0004C;
-extern T6_PrOps D_01B00050;
-extern EgoNode D_01B008B8;
-extern EgoNode D_01B008D8;
-extern struct EgoGroupEffect D_01B02580;
-extern HeapMgr D_01B0CC90;
-extern HeapCfg *D_01B0CCBC;
-extern u8 D_01B4DB70[];
-extern u8 D_01C4DB70[];
+extern void *g_packet_buf_start;
+extern T6_PrOps g_particle_prop_ops;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern struct EgoGroupEffect g_scene_task;
+extern HeapMgr g_particle_heap_mgr;
+extern HeapCfg *g_particle_cfg;
+extern u8 g_work_mem[];
+extern u8 g_packet_buf[];
 
-extern void func_01B02A60(void);
-extern void func_01B02F38(struct EgoGroupEffect *);
-extern void func_01B03A40(void *);
+extern void ego_targets_init(void);
+extern void ego_group_effect_start(struct EgoGroupEffect *);
+extern void EgoCtrl_init(void *);
 extern void EgoTaskTag_init(EgoTaskTag **);
 
 int ego_effect_init(void)
@@ -26,27 +26,27 @@ int ego_effect_init(void)
     EgoTaskTag *root;
     HeapCfg *p;
 
-    func_01B02A60();
-    D_01B0004C = D_01C4DB70;
-    root = &D_01B008A0;
+    ego_targets_init();
+    g_packet_buf_start = g_packet_buf;
+    root = &g_task_tag;
     EgoTaskTag_init(&root);
 
-    msg[0] = &D_01B008B8;
+    msg[0] = &g_scene_root;
     msg[1] = 0;
-    func_01B03A40(msg);
-    D_01B008B8.b1B = 1;
+    EgoCtrl_init(msg);
+    g_scene_root.b1B = 1;
 
-    msg[0] = &D_01B008D8;
+    msg[0] = &g_effect_root;
     msg[1] = 0;
-    func_01B03A40(msg);
+    EgoCtrl_init(msg);
 
-    op_oef2_set2(D_01B004D8);
-    p = P8ParticleConfig(D_01B004D8, 0);
-    D_01B0CCBC = p;
-    _pppInitData(p, &D_01B00050);
-    pppInitEnv(&D_01B0CC90, D_01B0CCBC, D_01B4DB70, 0x100000);
-    op_oef2_tex_clut_cue_multi(D_01B004D8, 0, 1000, 2);
-    op_oef2_sound_cue_multi(D_01B004D8, 0, 1000, 2);
-    func_01B02F38(&D_01B02580);
+    op_oef2_set2(g_effect_oef2);
+    p = P8ParticleConfig(g_effect_oef2, 0);
+    g_particle_cfg = p;
+    _pppInitData(p, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x100000);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
+    ego_group_effect_start(&g_scene_task);
     return 0;
 }

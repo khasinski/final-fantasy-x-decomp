@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern u8 *D_01B07154;
+extern u8 *g_caster_mdc;
 
 extern void effect_target_get_root_mtx(int, float *);
 extern void effect_target_get_root_light_mtx(int, float *);
@@ -22,35 +22,35 @@ void blender_draw_uv_overlay(void)
     int tmp;
     unsigned long *p;
 
-    switch (D_01B07168) {
+    switch (g_uv_overlay_stage) {
     case 0:
         {
             int n = 32;
-            D_01B0716C--;
-            alpha = ((n - D_01B0716C) * 128) / n;
-            if (D_01B0716C == 0) {
+            g_uv_overlay_stage_frames_left--;
+            alpha = ((n - g_uv_overlay_stage_frames_left) * 128) / n;
+            if (g_uv_overlay_stage_frames_left == 0) {
                 /* DEBT(FAKE): Clobber $16 so the timer reload uses the retail register allocation. */
                 __asm__("" : : : "$16");
-                D_01B0716C = n;
-                D_01B07168++;
+                g_uv_overlay_stage_frames_left = n;
+                g_uv_overlay_stage++;
             }
         }
         break;
     case 1:
         alpha = 128;
-        D_01B0716C--;
-        if (D_01B0716C == 0) {
-            D_01B0716C = 32;
-            D_01B07168++;
+        g_uv_overlay_stage_frames_left--;
+        if (g_uv_overlay_stage_frames_left == 0) {
+            g_uv_overlay_stage_frames_left = 32;
+            g_uv_overlay_stage++;
         }
         break;
     case 2:
         {
             int n = 32;
-            D_01B0716C--;
-            alpha = (D_01B0716C * 128) / n;
-            if (D_01B0716C == 0) {
-                D_01B07168++;
+            g_uv_overlay_stage_frames_left--;
+            alpha = (g_uv_overlay_stage_frames_left * 128) / n;
+            if (g_uv_overlay_stage_frames_left == 0) {
+                g_uv_overlay_stage++;
             }
         }
         break;
@@ -65,12 +65,12 @@ void blender_draw_uv_overlay(void)
     tmp = effect_target_get_handle(-1);
     effect_gs_set_overlay_blend_state();
 
-    D_01B07158 += 0.02f;
-    if (D_01B07158 > 1.0f) {
-        D_01B07158 -= 1.0f;
+    g_uv_overlay_scroll += 0.02f;
+    if (g_uv_overlay_scroll > 1.0f) {
+        g_uv_overlay_scroll -= 1.0f;
     }
 
-    p = op_oef2_a_get(&D_01B0CBD0, 2, 3);
-    mesh_draw_animated_uv(tmp, D_01B07154, m0, m3, *p, 0.0f, alpha, D_01B07158);
+    p = op_oef2_a_get(&g_effect_oef2_data, 2, 3);
+    mesh_draw_animated_uv(tmp, g_caster_mdc, m0, m3, *p, 0.0f, alpha, g_uv_overlay_scroll);
     effect_gs_restore_test_zbuf();
 }

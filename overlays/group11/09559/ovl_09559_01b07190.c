@@ -43,7 +43,7 @@ typedef struct {
 } Env7190;
 
 extern Env7190 *g_PppCurrentHeapMgr;
-extern float D_01B0D210[3];
+extern float g_scene_center[3];
 extern s32 g_SgPacketPtr;
 struct OpMdDrawReq;
 extern int op1_md_draw(void *a, struct OpMdDrawReq *req);
@@ -56,9 +56,9 @@ void scene_draw_formation_ground_model(void)
 
     mdl = g_PppCurrentHeapMgr->sub->mdl;
     MMI_ZERO_MAT4(mtx);
-    mtx[3][0] = D_01B0D210[0];
-    mtx[3][1] = D_01B0D210[1] + 0.2f;
-    mtx[3][2] = D_01B0D210[2];
+    mtx[3][0] = g_scene_center[0];
+    mtx[3][1] = g_scene_center[1] + 0.2f;
+    mtx[3][2] = g_scene_center[2];
     mtx[2][2] = 1.0f;
     mtx[1][1] = 1.0f;
     mtx[0][0] = 1.0f;

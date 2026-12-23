@@ -8,9 +8,9 @@ void total_annihilation_missile_start(Missile *missile, float size, EgoFloat4 *p
     float x;
 
     ego_task_init(&missile->task, total_annihilation_missile_task, missile);
-    ego_task_push_back(&D_01B00AF0, &missile->task);
+    ego_task_push_back(&g_task_tag, &missile->task);
 
-    ego_vec_init(&missile->position, &D_01B00B08);
+    ego_vec_init(&missile->position, &g_scene_root);
     sceVu0CopyVector(&missile->position.v, position);
     ego_add_vec_init(&missile->velocity, &missile->position);
     x = frnd() * 4.0f;
@@ -23,9 +23,9 @@ void total_annihilation_missile_start(Missile *missile, float size, EgoFloat4 *p
     missile->acceleration.v.x = 0.0f;
     missile->acceleration.v.y = 0.1f;
     missile->acceleration.v.z = 0.0f;
-    ego_mov_mat_init(&missile->movMat, &D_01B00B08, &missile->position, &missile->velocity);
+    ego_mov_mat_init(&missile->movMat, &g_scene_root, &missile->position, &missile->velocity);
 
-    ego_ivec_init(&missile->rotation, &D_01B00B08);
+    ego_ivec_init(&missile->rotation, &g_scene_root);
     missile->rotation.v.x = 0x8000;
     missile->rotation.v.y = 0;
     missile->rotation.v.z = 0;
@@ -33,14 +33,14 @@ void total_annihilation_missile_start(Missile *missile, float size, EgoFloat4 *p
     missile->spin.v.x = -0x400;
     missile->spin.v.y = 0;
     missile->spin.v.z = 0;
-    ego_vec_init(&missile->scale, &D_01B00B08);
+    ego_vec_init(&missile->scale, &g_scene_root);
     missile->scale.v.x = 1.0f;
     missile->scale.v.y = 1.0f;
     missile->scale.v.z = 1.0f;
     missile->scale.v.w = 0.00034f;
-    ego_std_mat_init(&missile->mat, &D_01B00B08, &missile->movMat.base, &D_01B00850, &missile->rotation,
+    ego_std_mat_init(&missile->mat, &g_scene_root, &missile->movMat.base, &g_root_pos, &missile->rotation,
                      &missile->scale);
-    ego_omd_init(&missile->mesh, &D_01B00B28, &missile->mat, op_oef2_a_get(D_01B00640, 4, 0));
+    ego_omd_init(&missile->mesh, &g_effect_root, &missile->mat, op_oef2_a_get(g_effect_oef2, 4, 0));
     missile->shake = shake;
     missile->target = target;
     missile->side = side;

@@ -9,8 +9,8 @@ typedef struct S33B8Count {
     s32 count;
 } S33B8Count;
 
-extern ParticleScene9351 *D_01B0E828;
-extern S33B8Count D_01B011F0;
+extern ParticleScene9351 *g_scene_work;
+extern S33B8Count g_targets;
 extern void hellfire_targets_lift_task(P8Task *);
 
 extern void effect_target_get_pos(s32 a0, float *a1, s32 a2);
@@ -31,9 +31,9 @@ void hellfire_targets_lift_start(void)
 {
     float v00[4];
     float v10[4];
-    ParticleScene9351 *g = D_01B0E828;
+    ParticleScene9351 *g = g_scene_work;
     ParticleTarget *e = g->targets;
-    s32 n = D_01B011F0.count;
+    s32 n = g_targets.count;
     float max_dist = 0.0f;
     s32 i;
     P8Task *t;
@@ -87,7 +87,7 @@ void hellfire_targets_lift_start(void)
     if (max_dist > 35.0f) {
         e = g->targets;
         max_dist = 35.0f / max_dist;
-        for (i = 0; i < D_01B011F0.count; i++, e++) {
+        for (i = 0; i < g_targets.count; i++, e++) {
             e->endRadius *= max_dist;
         }
     }
@@ -101,7 +101,7 @@ void hellfire_ifrit_charge_pose(void)
 {
     float m00[4][4];
     float v40[4];
-    ParticleScene9351 *g = D_01B0E828;
+    ParticleScene9351 *g = g_scene_work;
 
     vec3_dir_to_pitch_yaw(g->facing, g->offsetPoint, g->origin);
     g->facing[0] = -0.41887903f;
@@ -133,7 +133,7 @@ void hellfire_ifrit_charge_pose(void)
 void hellfire_get_mouth_fireball_pos(float *a0)
 {
     float v00[4];
-    ParticleScene9351 *g = D_01B0E828;
+    ParticleScene9351 *g = g_scene_work;
 
     effect_target_get_bone_pos(-1, 0x5C, 0, a0);
     v00[0] = 0.0f;

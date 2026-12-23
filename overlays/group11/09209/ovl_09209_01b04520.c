@@ -2,7 +2,7 @@
 #include "color_track.h"
 #include "common.h"
 
-extern u8 *D_01B0BD58;
+extern u8 *g_scene_work;
 extern void diamond_dust_shards_update_task(void);
 extern void effect_color_flash_start(ColorTrack *, s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
@@ -11,7 +11,7 @@ extern void effect_task_enqueue(s32);
 
 void diamond_dust_shatter_start(void)
 {
-    u8 *base = D_01B0BD58;
+    u8 *base = g_scene_work;
     s32 r;
 
     {

@@ -7,9 +7,9 @@
 
 #include "ovl_resident.h"
 
-extern u8 *D_01B094A8;
-extern u8 D_01B09360[];
-extern int D_01B00838[];
+extern u8 *g_scene_work;
+extern u8 g_particle_mgr[];
+extern int g_wing_trail_bone_ids[];
 
 void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void model_trail_draw(void *a0, void *a1, void *a2);
@@ -31,7 +31,7 @@ void bahamut_summon_wing_trails_task(P8Task *task)
 {
     float m[4][4];
     float pos[4];
-    u8 *s3 = D_01B094A8;
+    u8 *s3 = g_scene_work;
     FadeScene *scene = (FadeScene *)s3;
     ModelTrail *trail;
     int i;
@@ -40,7 +40,7 @@ void bahamut_summon_wing_trails_task(P8Task *task)
     trail = scene->set.trails;
     m[0][0] = m[1][1] = m[2][2] = 0.3f;
     for (i = 0; i < 4; i++) {
-        effect_target_get_bone_pos(-1, D_01B00838[i], 0, pos);
+        effect_target_get_bone_pos(-1, g_wing_trail_bone_ids[i], 0, pos);
         if (scene->set.enabled == 0) {
             if (trail->startColor.rgba[3] >= 2) {
                 trail->startColor.rgba[3]--;
@@ -70,7 +70,7 @@ void bahamut_summon_short_intro_trails_start(void)
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    s3 = D_01B094A8;
+    s3 = g_scene_work;
     v0 = s3 + 0xB00;
     v0[0x83] = 0x80;
     v0[0x80] = 0xFF;
@@ -84,7 +84,7 @@ void bahamut_summon_short_intro_trails_start(void)
     *(int *)(v0 + 0x88) = 0;
     v0[0x99] = 0;
     effect_color_flash_start(v0, 0x14);
-    s1 = *particle_mgr_get_shape_anim(D_01B09360, 8);
+    s1 = *particle_mgr_get_shape_anim(g_particle_mgr, 8);
     trail = ((FadeScene *)s3)->set.trails;
     for (i = 0; i < 4; i++) {
         model_trail_init(trail, s1);
@@ -114,12 +114,12 @@ void bahamut_summon_set_back_color_from_script(u8 *a0)
 
 void bahamut_summon_fade_wing_trails(void)
 {
-    ((FadeScene *)D_01B094A8)->set.enabled = 0;
+    ((FadeScene *)g_scene_work)->set.enabled = 0;
 }
 
 void bahamut_summon_fading_model_task(P8Task *task)
 {
-    u8 *w = D_01B094A8;
+    u8 *w = g_scene_work;
     FadeScene *scene = (FadeScene *)w;
 
     if (scene->set.fadeFrames > 0) {
@@ -129,9 +129,9 @@ void bahamut_summon_fading_model_task(P8Task *task)
 }
 
 #define SHARED_FN bahamut_summon_start_lit_descent
-#define SHARED_S1 D_01B094A8
+#define SHARED_S1 g_scene_work
 #define SHARED_S2 particle_mgr_get_shape_anim
-#define SHARED_S3 D_01B09360
+#define SHARED_S3 g_particle_mgr
 #define SHARED_S4 model_trail_init
 #define SHARED_S5 particle_mgr_free
 #define SHARED_S6 particle_mgr_start

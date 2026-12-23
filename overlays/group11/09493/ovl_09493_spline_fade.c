@@ -17,8 +17,8 @@ static inline void copy_vec(void *dst, void *src) {
 #define ADVANCE_POSITION(pos, velocity)                                                            \
     VU0_ADD_XYZ_INPLACE(pos, velocity)
 
-extern u8 *D_01B08E28;
-extern u8 D_01B08D60[];
+extern u8 *g_scene_work;
+extern u8 g_particle_mgr[];
 
 extern void mtx_scale_xyz(float *, float);
 extern float bezier_eval_cubic(float, float, float, float, float);
@@ -45,7 +45,7 @@ typedef struct {
 void energy_rain_uw_beams_task(void) {
     float mat[16];
     float vec[4];
-    u8 *s = D_01B08E28;
+    u8 *s = g_scene_work;
     Item1CA0_09493 *it;
     s32 i;
 
@@ -69,7 +69,7 @@ void energy_rain_uw_beams_task(void) {
             animated_trail_draw(it->render, mat, vec);
             if (it->remaining == 0) {
                 u8 *obj = it->object;
-                particle_mgr_start(D_01B08D60, obj, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
+                particle_mgr_start(g_particle_mgr, obj, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
                 *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
                 copy_vec(it->object + 0xD0, endpoint);
                 copy_vec(it->p40, endpoint);

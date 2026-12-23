@@ -1,8 +1,8 @@
 #include "p6_attach.h"
 
-extern EgoClass g_vt_fb80; /* EgoRing */
+extern EgoClass g_ego_ring_class; /* EgoRing */
 
 void EgoRing_init(EgoRingInit *a)
 {
-    EgoAttachRing(a, &g_vt_fb80);
+    EgoAttachRing(a, &g_ego_ring_class);
 }

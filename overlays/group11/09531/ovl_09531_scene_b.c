@@ -9,123 +9,123 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern T6_PrOps D_01B00040[];
-extern TtEnt D_01B00400[];
-extern TtEnt D_01B00418[];
-extern float D_01B00430[4];
-extern void *D_01B00454;
-extern void *D_01B0045C;
-extern u8 *D_01B00460;
-extern HeapCfg *D_01B00468;
-extern HeapMgr D_01B00470;
-extern Slot80 D_01B00520;
-extern TtRing D_01B00640;
-extern TtRing D_01B00750;
-extern float D_01B00860;
-extern float D_01B00870[4];
-extern float D_01B00880;
-extern char D_01B01530[];
-extern char D_01B01548[];
-extern char D_01B01560[];
-extern char D_01B01570[];
-extern char D_01B01580[];
-extern u8 D_01B015F0[];
-extern u8 D_01B39EE0[];
+extern T6_PrOps g_particle_prop_ops[];
+extern TtEnt g_s0_effect_timeline[];
+extern TtEnt g_s1_effect_timeline[];
+extern float g_splash_dir[4];
+extern void *g_tidus_chr;
+extern void *g_effect_oef2;
+extern u8 *g_particle_heap_buf;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_effect_part;
+extern TtRing g_s1_tt_scene;
+extern TtRing g_s0_tt_scene;
+extern float g_splash_scale;
+extern float g_splash_pos[4];
+extern float g_splash_speed;
+extern char g_msg_s1_splash_init[];
+extern char g_msg_s1_splash_close[];
+extern char g_msg_op_effect_init[];
+extern char g_msg_pc_tidus[];
+extern char g_msg_ball_hd[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 
 
 void *AtelGetCharHandleFromBindPC2(int a);
 
 float vec3_normalize_len(float *v);
-int func_01B01190(char *fmt, ...);
-void func_01B011C0(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
+void effect_debug_error(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
 int besaid_swim_wake_start(void)
 {
-    func_01B01190(D_01B01530, D_01B00458);
-    g_PppCurrentHeapMgr = &D_01B00470;
-    _pppStartPart(&D_01B00520, 0x1000, PARTICLE_PART(D_01B00468->parts, 0), 1);
-    D_01B00520.pose.position.x = 0.0f;
-    D_01B00520.pose.position.y = 0.0f;
-    D_01B00520.pose.position.z = 0.0f;
-    D_01B00520.pose.position.w = 1.0f;
-    D_01B00520.pose.angles[0] = 0;
-    D_01B00520.pose.angles[1] = 0x8000;
-    D_01B00520.pose.angles[2] = 0;
-    D_01B00520.pose.angles[3] = 1;
-    D_01B00860 = 0.7f;
-    D_01B00870[0] = -206.43983f;
-    D_01B00870[1] = -6.149711f;
-    D_01B00870[2] = -87.749146f;
-    D_01B00870[3] = 0.0f;
-    vec3_normalize_len(D_01B00430);
-    D_01B00880 = 5.0f;
+    effect_debug_log(g_msg_s1_splash_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(&g_effect_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
+    g_effect_part.pose.position.x = 0.0f;
+    g_effect_part.pose.position.y = 0.0f;
+    g_effect_part.pose.position.z = 0.0f;
+    g_effect_part.pose.position.w = 1.0f;
+    g_effect_part.pose.angles[0] = 0;
+    g_effect_part.pose.angles[1] = 0x8000;
+    g_effect_part.pose.angles[2] = 0;
+    g_effect_part.pose.angles[3] = 1;
+    g_splash_scale = 0.7f;
+    g_splash_pos[0] = -206.43983f;
+    g_splash_pos[1] = -6.149711f;
+    g_splash_pos[2] = -87.749146f;
+    g_splash_pos[3] = 0.0f;
+    vec3_normalize_len(g_splash_dir);
+    g_splash_speed = 5.0f;
     return 1;
 }
 
 int besaid_swim_wake_update(void)
 {
     float s;
-    D_01B00870[0] += D_01B00430[0] * D_01B00880;
-    D_01B00870[2] += D_01B00430[2] * D_01B00880;
-    D_01B00880 += 0.4f;
-    D_01B00520.pose.position.x = D_01B00870[0];
-    D_01B00520.pose.position.z = D_01B00870[2];
-    D_01B00520.pose.position.y = -3.0f;
-    D_01B00860 += 0.051999997f;
-    s = D_01B00860 * 0.03125f;
-    D_01B00520.pose.scale[0] = s;
-    D_01B00520.pose.scale[1] = s;
-    D_01B00520.pose.scale[2] = s;
-    D_01B00520.pose.scale[3] = 1.0f;
-    pppSetMatrix(&D_01B00520);
+    g_splash_pos[0] += g_splash_dir[0] * g_splash_speed;
+    g_splash_pos[2] += g_splash_dir[2] * g_splash_speed;
+    g_splash_speed += 0.4f;
+    g_effect_part.pose.position.x = g_splash_pos[0];
+    g_effect_part.pose.position.z = g_splash_pos[2];
+    g_effect_part.pose.position.y = -3.0f;
+    g_splash_scale += 0.051999997f;
+    s = g_splash_scale * 0.03125f;
+    g_effect_part.pose.scale[0] = s;
+    g_effect_part.pose.scale[1] = s;
+    g_effect_part.pose.scale[2] = s;
+    g_effect_part.pose.scale[3] = 1.0f;
+    pppSetMatrix(&g_effect_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B00470;
-    if (_pppRunPart(&D_01B00520, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &D_01B00470;
-        _pppAllFreePObject(&D_01B00520);
-        g_PppCurrentHeapMgr = &D_01B00470;
-        _pppStartPart(&D_01B00520, 0x1000, PARTICLE_PART(D_01B00468->parts, 0), 1);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    if (_pppRunPart(&g_effect_part, PARTICLE_STEP_CALLBACKS) != 0) {
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppAllFreePObject(&g_effect_part);
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+        _pppStartPart(&g_effect_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     }
     return 1;
 }
 
 int besaid_swim_wake_end(void)
 {
-    g_PppCurrentHeapMgr = &D_01B00470;
-    _pppAllFreePObject(&D_01B00520);
-    func_01B01190(D_01B01548, D_01B00458);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_effect_part);
+    effect_debug_log(g_msg_s1_splash_close, g_effect_frame);
     return 1;
 }
 
-int func_01B00D08(void)
+int effect_unused_stub_return_1(void)
 {
     return 1;
 }
 
 int besaid_swim_init(int a0)
 {
-    func_01B01190(D_01B01560);
-    D_01B0044C = a0;
-    D_01B00460 = D_01B39EE0;
-    D_01B00464 = D_01B00460 + 0x80000;
-    D_01B0045C = D_01B015F0;
-    op_oef2_set2(D_01B015F0);
-    op_oef2_tex_clut_cue_multi(D_01B0045C, 0, 0x3E8, 0x2000);
-    D_01B00468 = op_oef2_a_get(D_01B0045C, 8, 0);
-    _pppInitData(D_01B00468, D_01B00040);
-    pppInitEnv(&D_01B00470, D_01B00468, D_01B00460, 0x80000);
-    BindParticleResources(&D_01B00470, D_01B00468);
-    timed_effect_ring_init(&D_01B00640, D_01B00418, 1);
-    timed_effect_ring_init(&D_01B00750, D_01B00400, 1);
-    D_01B00454 = AtelGetCharHandleFromBindPC2(0);
-    if (D_01B00454 == 0) {
-        func_01B011C0(D_01B01570);
+    effect_debug_log(g_msg_op_effect_init);
+    g_effect_id = a0;
+    g_particle_heap_buf = g_work_mem;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
+    g_effect_oef2 = g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2_data);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0x3E8, 0x2000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
+    timed_effect_ring_init(&g_s1_tt_scene, g_s1_effect_timeline, 1);
+    timed_effect_ring_init(&g_s0_tt_scene, g_s0_effect_timeline, 1);
+    g_tidus_chr = AtelGetCharHandleFromBindPC2(0);
+    if (g_tidus_chr == 0) {
+        effect_debug_error(g_msg_pc_tidus);
     }
-    D_01B00450 = AtelGetCharHandleFromBindPC2(0x15);
-    if (D_01B00450 == 0) {
-        func_01B011C0(D_01B01580);
+    g_ball_chr = AtelGetCharHandleFromBindPC2(0x15);
+    if (g_ball_chr == 0) {
+        effect_debug_error(g_msg_ball_hd);
     }
     return 1;
 }

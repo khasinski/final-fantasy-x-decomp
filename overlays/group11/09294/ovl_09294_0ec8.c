@@ -13,7 +13,7 @@ static inline void copy_vec(void *dst, void *src)
 }
 
 struct Oef2Hdr;
-extern struct Oef2Hdr D_01B0D2E0;
+extern struct Oef2Hdr g_effect_oef2_data;
 
 extern int MsGetChrDir(s32, void *);
 extern ShapeParticle *simple_particle_pool_alloc(void);
@@ -57,7 +57,7 @@ void thwack_path_debris_cb(P8CharacterPath *arg)
         v20[2] = op_random(5.0f);
         copy_vec(v10, v00);
         vec3_add_rotated_offset(v30, v10, v20);
-        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0D2E0, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
         p->position[0] = v10[0];
         p->position[1] = v00[1] - 4.0f;
         p->position[2] = v10[2];
@@ -96,7 +96,7 @@ void thwack_path_debris_cb(P8CharacterPath *arg)
             copy_vec(v10, v00);
             vec3_add_rotated_offset(v30, v10, v20);
             i++;
-            shape_player_init(&p->animation, op_oef2_a_get(&D_01B0D2E0, 9, 1));
+            shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 1));
             p->pos.x = v10[0];
             p->update = 0;
             p->pos.y = v00[1] - 4.0f;
@@ -139,7 +139,7 @@ void thwack_path_debris_cb(P8CharacterPath *arg)
                 copy_vec(v10, v00);
                 vec3_add_rotated_offset(v30, v10, v20);
                 i++;
-                shape_player_init(&p->animation, op_oef2_a_get(&D_01B0D2E0, 9, 2));
+                shape_player_init(&p->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 2));
                 {
                     float x10 = v10[0];
                     float f4 = 4.0f;

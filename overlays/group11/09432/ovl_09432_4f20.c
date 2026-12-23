@@ -63,19 +63,19 @@ void ego_spark_death_scene_task(EgoTaskCall *call)
 retry:
     switch (scene->state) {
     case 0:
-        ego_chr_init(&scene->chr, &D_01B00B68, 20, 1);
+        ego_chr_init(&scene->chr, &g_scene_root, 20, 1);
         scene->chr.i70 = 1;
-        ego_vec_init(&scene->chrPosition, &D_01B00B68);
+        ego_vec_init(&scene->chrPosition, &g_scene_root);
         ego_chr_get_pos(&scene->chr, &scene->chrPosition.v);
         scene->chrPosition.v.w = 1.0f;
-        ego_ivec_init(&scene->chrAngle, &D_01B00B68);
+        ego_ivec_init(&scene->chrAngle, &g_scene_root);
         ego_chr_get_yaw16(&scene->chr, &scene->chrAngle.v);
-        ego_vec_init(&scene->chrScale, &D_01B00B68);
+        ego_vec_init(&scene->chrScale, &g_scene_root);
         ego_chr_get_scale(&scene->chr, &scene->chrScale.v);
-        ego_std_mat_init(&scene->chrTransform, &D_01B00B68, &D_01B00940, &scene->chrPosition, &scene->chrAngle,
+        ego_std_mat_init(&scene->chrTransform, &g_scene_root, &g_root_mat, &scene->chrPosition, &scene->chrAngle,
                          &scene->chrScale);
 
-        ego_rt_pos2_init(&scene->center, &D_01B00B68, &scene->chrTransform);
+        ego_rt_pos2_init(&scene->center, &g_scene_root, &scene->chrTransform);
         scene->center.translation[0] = 2000.0f;
         scene->center.translation[1] = 10000.0f;
         scene->center.translation[2] = 15000.0f;
@@ -100,12 +100,12 @@ retry:
 
     case 10:
         if (scene->timer <= 0) {
-            ego_vec_init(&scene->glowScale, &D_01B00B68);
+            ego_vec_init(&scene->glowScale, &g_scene_root);
             scene->glowScale.v.z = scene->glowScale.v.y = scene->glowScale.v.x = 1.0f;
             scene->glowScale.v.w = 2.0f;
-            ego_std_mat_init(&scene->glowTransform, &D_01B00B68, &D_01B00940, &scene->center.node, &D_01B00910,
+            ego_std_mat_init(&scene->glowTransform, &g_scene_root, &g_root_mat, &scene->center.node, &g_root_rot,
                              &scene->glowScale);
-            ego_part_init(&scene->glow, &D_01B00B88, &scene->glowTransform, D_01B0FA7C, &D_01B0FA50, 2);
+            ego_part_init(&scene->glow, &g_effect_root, &scene->glowTransform, g_particle_cfg, &g_particle_heap_mgr, 2);
 
             scene->timer = 65;
             scene->state++;
@@ -114,16 +114,16 @@ retry:
 
     case 11:
         if (scene->timer == 0) {
-            ego_vec_init(&scene->blastPosition, &D_01B00B68);
+            ego_vec_init(&scene->blastPosition, &g_scene_root);
             sceVu0CopyVector(&scene->blastPosition.v, &scene->center.node.v);
-            ego_vec_init(&scene->blastScale, &D_01B00B68);
+            ego_vec_init(&scene->blastScale, &g_scene_root);
             scene->blastScale.v.z = scene->blastScale.v.y = scene->blastScale.v.x = 1.0f;
             scene->blastScale.v.w = 0.48999998f;
-            ego_std_mat_init(&scene->blastTransform, &D_01B00B68, &D_01B00940, &scene->blastPosition, &D_01B00910,
+            ego_std_mat_init(&scene->blastTransform, &g_scene_root, &g_root_mat, &scene->blastPosition, &g_root_rot,
                              &scene->blastScale);
-            ego_part_init(&scene->blast, &D_01B00B88, &scene->blastTransform, D_01B0FA7C, &D_01B0FA50, 3);
+            ego_part_init(&scene->blast, &g_effect_root, &scene->blastTransform, g_particle_cfg, &g_particle_heap_mgr, 3);
 
-            ego_flash_init(&scene->flash, &D_01B00B88);
+            ego_flash_init(&scene->flash, &g_effect_root);
             scene->flash.current.r = scene->flash.current.g = scene->flash.current.b = 96.0f;
             scene->flash.current.a = 128.0f;
             scene->flash.target.r = scene->flash.target.g = scene->flash.target.b = 0.0f;
@@ -138,12 +138,12 @@ retry:
 
     case 12:
         if (scene->timer <= 0) {
-            ego_vec_init(&scene->smokeScale, &D_01B00B68);
+            ego_vec_init(&scene->smokeScale, &g_scene_root);
             scene->smokeScale.v.z = scene->smokeScale.v.y = scene->smokeScale.v.x = 1.0f;
             scene->smokeScale.v.w = 0.28f;
-            ego_std_mat_init(&scene->smokeTransform, &D_01B00B68, &D_01B00940, &scene->center.node, &D_01B00910,
+            ego_std_mat_init(&scene->smokeTransform, &g_scene_root, &g_root_mat, &scene->center.node, &g_root_rot,
                              &scene->smokeScale);
-            ego_part_init(&scene->smoke, &D_01B00B88, &scene->smokeTransform, D_01B0FA7C, &D_01B0FA50, 1);
+            ego_part_init(&scene->smoke, &g_effect_root, &scene->smokeTransform, g_particle_cfg, &g_particle_heap_mgr, 1);
 
             scene->state = 30;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

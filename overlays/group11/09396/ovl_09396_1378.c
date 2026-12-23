@@ -56,8 +56,8 @@ typedef struct Work09396 {
     int wC08;         /* 0xC08 */
 } Work09396;
 
-extern Work09396 *D_01B07B68;
-extern void *D_01B07B6C;
+extern Work09396 *g_scene_work;
+extern void *g_screen_capture_buf;
 
 extern void mind_blast_upload_capture_cb(void);
 extern void mind_blast_white_fade_task(P8Task *);
@@ -169,11 +169,11 @@ void mind_blast_shatter_screen_start(void)
 
     sceGsSetDefStoreImage(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
-    sceGsExecStoreImage(buf, D_01B07B6C);
+    sceGsExecStoreImage(buf, g_screen_capture_buf);
     {
         int keep_v0 = func_002DA610(0, 0);
-        w = D_01B07B68;
-        mgr = D_01B07AA0;
+        w = g_scene_work;
+        mgr = g_particle_mgr;
         particle_mgr_free(mgr, &w->ctx5);
     }
 

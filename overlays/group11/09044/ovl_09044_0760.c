@@ -2,9 +2,9 @@
 #include "v6_runtime.h"
 
 extern char D_01B09B98[];
-extern int D_01B09DB0[64];
-extern Slot80 D_01B09EB0[64];
-extern HeapMgr D_01B0BEB0;
+extern int g_particle_slot_keys[64];
+extern Slot80 g_particle_slots[64];
+extern HeapMgr g_particle_heap_mgr;
 
 extern int printf(char *fmt, ...);
 
@@ -23,11 +23,11 @@ void opus_ovl_run_post_unchecked(void)
 }
 
 #define SHARED_FN opus_ovl_part_start
-#define SHARED_S1 D_01B0BEB0
-#define SHARED_S2 D_01B09DB0
+#define SHARED_S1 g_particle_heap_mgr
+#define SHARED_S2 g_particle_slot_keys
 #define SHARED_S3 printf
 #define SHARED_S4 D_01B09B98
-#define SHARED_S5 D_01B09EB0
+#define SHARED_S5 g_particle_slots
 #include "shared/func_01B007C0_09044.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -37,8 +37,8 @@ void opus_ovl_run_post_unchecked(void)
 #undef SHARED_S5
 
 #define SHARED_FN opus_ovl_part_run
-#define SHARED_S1 D_01B0BEB0
-#define SHARED_S2 D_01B09DB0
+#define SHARED_S1 g_particle_heap_mgr
+#define SHARED_S2 g_particle_slot_keys
 #include "shared/func_01B00958_09044.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

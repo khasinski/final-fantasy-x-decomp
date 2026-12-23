@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern u8 *D_01B00464;
+extern u8 *g_target_ids;
 extern void TOBtlInitLibraWindow(void);
 extern void TOBtlOpenLibraWindow(int);
 
 int scan_open_libra_window(void)
 {
     TOBtlInitLibraWindow();
-    TOBtlOpenLibraWindow(*D_01B00464);
+    TOBtlOpenLibraWindow(*g_target_ids);
     return 1;
 }

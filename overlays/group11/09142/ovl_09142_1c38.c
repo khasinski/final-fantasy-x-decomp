@@ -2,26 +2,26 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern struct Chr *D_01B00658;
-extern const s32 D_01B00AB4;
-extern s32 D_01B00BA4;
+extern struct Chr *g_reaper_chr;
+extern const s32 g_target_dies;
+extern s32 g_reaper_fade_done;
 extern float D_01B00AD0[4];
 extern float D_01B00AE0[4];
-extern u8 D_01B007B0[];
-extern u8 D_01B007F0[];
+extern u8 g_target_dies_motion_cmds[];
+extern u8 g_target_survives_motion_cmds[];
 
 struct Chr;
 extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 
 s32 death_chr_init(void)
 {
-    D_01B00BA4 = 0;
-    if (D_01B00658 == 0) {
+    g_reaper_fade_done = 0;
+    if (g_reaper_chr == 0) {
         ChN_ReadSystemMGRP(0x3015, 1);
-        D_01B00658 = Ch_Allocate(0x3015);
-        Ch_SetMotionType(D_01B00658, 1);
-        Ch_SetFieldMode(D_01B00658, 1);
-        Ch_SetGravMode(D_01B00658, 0);
+        g_reaper_chr = Ch_Allocate(0x3015);
+        Ch_SetMotionType(g_reaper_chr, 1);
+        Ch_SetFieldMode(g_reaper_chr, 1);
+        Ch_SetGravMode(g_reaper_chr, 0);
     }
     D_01B00AE0[0] = 1.0f;
     D_01B00AE0[1] = 1.0f;
@@ -31,10 +31,10 @@ s32 death_chr_init(void)
     D_01B00AD0[1] = 0.0f;
     D_01B00AD0[2] = 0.0f;
     D_01B00AD0[3] = 0.0f;
-    if (D_01B00AB4 != 0) {
-        effect_sys_motion_seq_init(D_01B00E68, D_01B007B0, D_01B00658);
+    if (g_target_dies != 0) {
+        effect_sys_motion_seq_init(g_target_dies_motion_seq, g_target_dies_motion_cmds, g_reaper_chr);
     } else {
-        effect_sys_motion_seq_init(D_01B00E78, D_01B007F0, D_01B00658);
+        effect_sys_motion_seq_init(g_target_survives_motion_seq, g_target_survives_motion_cmds, g_reaper_chr);
     }
     return 1;
 }

@@ -2,15 +2,15 @@
 #include "effect_script.h"
 #include "triangle_scene.h"
 
-extern void *D_01B00834;
-extern int D_01B09F18;
-extern u8 D_01B09F20[];
-extern void *D_01B09F64;
-extern EffectScript D_01B09F68;
-extern EffectScript D_01B09FC8;
-extern P8Motion D_01B0A028;
-extern P8Motion D_01B0A048;
-extern void *D_01B0A06C;
+extern void *g_shape_packet_ptr;
+extern int g_effect_id;
+extern u8 g_particle_mgr[];
+extern void *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern EffectScript g_unused_script;
+extern P8Motion g_caster_motion_seq;
+extern P8Motion g_caster_prop_motion_seq;
+extern void *g_shape_packet_buf;
 
 extern void MsEffectTerminate(int);
 extern void kozuka_dispose_props(void);
@@ -21,15 +21,15 @@ extern int effect_script_run(EffectScript *);
 
 void kozuka_script_task(SceneTask *task)
 {
-    TriangleScene *s = D_01B0A068;
+    TriangleScene *s = g_scene;
     int r0, r1;
 
     shape_draw_work_reset();
-    D_01B00834 = D_01B0A06C;
-    r0 = effect_script_run(&D_01B09F68);
-    effect_script_run(&D_01B09FC8);
-    r1 = effect_motion_seq_update(&D_01B0A028);
-    effect_motion_seq_update(&D_01B0A048);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    r0 = effect_script_run(&g_scene_script);
+    effect_script_run(&g_unused_script);
+    r1 = effect_motion_seq_update(&g_caster_motion_seq);
+    effect_motion_seq_update(&g_caster_prop_motion_seq);
     if (r0 != 0 && r1 != 0) {
         s->ready = 1;
         kozuka_dispose_props();
@@ -39,9 +39,9 @@ void kozuka_script_task(SceneTask *task)
 
 void kozuka_particle_task(SceneTask *task)
 {
-    TriangleScene *s = D_01B0A068;
+    TriangleScene *s = g_scene;
 
-    if (particle_mgr_update(D_01B09F20, D_01B09F64) == 1 && s->ready == 1) {
-        MsEffectTerminate(D_01B09F18);
+    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1 && s->ready == 1) {
+        MsEffectTerminate(g_effect_id);
     }
 }

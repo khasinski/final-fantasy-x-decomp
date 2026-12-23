@@ -1,9 +1,9 @@
 #include "model_particle_scene.h"
 #include "vu0.h"
 
-extern ParticleObjectConfig D_01B00E98;
-extern u8 D_01B0BB70[];
-extern ParticleScene9607 *D_01B0BC98;
+extern ParticleObjectConfig g_targets;
+extern u8 g_particle_mgr[];
+extern ParticleScene9607 *g_scene_work;
 
 void effect_target_set_damage_motion(int a0, int a1);
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
@@ -18,7 +18,7 @@ static inline void copy_vec(void *dst, void *src)
 
 void hellfire_ground_burst_start(void)
 {
-    ParticleScene9607 *w = D_01B0BC98;
+    ParticleScene9607 *w = g_scene_work;
     ColorTrack *f;
     BlurTrack *blur;
     ParticleShake *sh;
@@ -57,7 +57,7 @@ void hellfire_ground_burst_start(void)
     sh->curve[0][2] = 0;
 
     s = &w->sourceModel;
-    particle_mgr_start(D_01B0BB70, s, 5, 0, 0, 0, 0.15f);
+    particle_mgr_start(g_particle_mgr, s, 5, 0, 0, 0, 0.15f);
     {
         float *p = s->position;
         copy_vec(p, w->ground);
@@ -67,7 +67,7 @@ void hellfire_ground_burst_start(void)
     }
 
     s = &w->groundModel;
-    particle_mgr_start(D_01B0BB70, s, 4, 0, 0, 0, 0.5f);
+    particle_mgr_start(g_particle_mgr, s, 4, 0, 0, 0, 0.5f);
     {
         float *p = s->position;
         MMI_COPY_VEC_A3(p, w->ground);
@@ -75,7 +75,7 @@ void hellfire_ground_burst_start(void)
     s->heading = w->heading;
     s->position[1] -= 20.0f;
 
-    for (i = 0; i < D_01B00E98.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_damage_motion(i, 6);
     }
 }

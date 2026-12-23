@@ -2,25 +2,25 @@
 #include "ffx/particle_step.h"
 #include "ovl_globals.h"
 /* Overlay 09705: particle update and cleanup callbacks. */
-extern HeapMgr D_01B01068;
-extern int D_01B012A0;
-extern char D_01B03B98[];
+extern HeapMgr g_particle_heap_mgr;
+extern int g_effect_frame;
+extern char g_msg_s1_hikari2_close[];
 void sceVu0MulMatrix(void *, void *, void *);
-int func_01B03748(char *, ...);
+int effect_debug_log(char *, ...);
 
 int celestial_mirror_light2_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B01068;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int celestial_mirror_light2_close(Slot80 *p)
 {
-    func_01B03748(D_01B03B98, D_01B012A0);
-    g_PppCurrentHeapMgr = &D_01B01068;
+    effect_debug_log(g_msg_s1_hikari2_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }

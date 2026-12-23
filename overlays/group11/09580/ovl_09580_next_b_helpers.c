@@ -52,16 +52,16 @@ float vec3_normalize_len(float *v)
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
 
-int func_01B01570(char *fmt, ...)
+int effect_debug_log(char *fmt, ...)
 {
     return 0;
 }
 
-void func_01B015A0(char *fmt, ...)
+void effect_debug_error(char *fmt, ...)
 {
 }
 
-int func_01B015C8(char *fmt, ...)
+int effect_debug_screen_print(char *fmt, ...)
 {
     return 0;
 }
@@ -74,7 +74,7 @@ void func_01B01600(void)
 {
 }
 
-void func_01B01608(int a, int b)
+void effect_debug_screen_locate(int a, int b)
 {
 }
 
@@ -83,9 +83,9 @@ void func_01B01610(void)
 }
 
 #define SHARED_FN timed_effect_ring_init
-#define SHARED_S1 func_01B01570
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B019B0
-#define SHARED_S3 func_01B015A0
+#define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -98,9 +98,9 @@ int timed_effect_ring_update(TtRing *r)
 }
 
 #define SHARED_FN timed_effect_ring_end
-#define SHARED_S1 func_01B01570
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B019C0
-#define SHARED_S3 func_01B015A0
+#define SHARED_S3 effect_debug_error
 #include "shared/func_01B02360_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
