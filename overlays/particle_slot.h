@@ -3,6 +3,13 @@
 
 #include "v6_runtime.h"
 
+/* Prepares the programs of a configuration with their operators; returns the configuration. */
+static inline HeapCfg *InitSlotData(HeapCfg *cfg, T6_PrOps *ops)
+{
+    _pppInitData(cfg, ops);
+    return cfg;
+}
+
 /* The V6 controllers store configurations and particle callbacks in parallel tables.
  * Each overlay has its own tables, lookup routine and active heap record. */
 #define PARTICLE_SLOT(table, offset) (*(typeof(*(table)) *)((char *)(table) + (offset)))
@@ -18,8 +25,7 @@
     offset = (unsigned)slot * sizeof(*(configs)); \
     if (slot >= 0 && PARTICLE_SLOT(configs, offset) == 0) { \
         PARTICLE_SLOT(configs, offset) = (owner)->u.cfg; \
-        _pppInitData((owner)->u.cfg, PARTICLE_SLOT(callbacks, offset)); \
-        __asm__(""); /* DEBT(ORDER): keep the shared epilogue after the call. */ \
+        InitSlotData((owner)->u.cfg, PARTICLE_SLOT(callbacks, offset)); \
     } \
 }
 

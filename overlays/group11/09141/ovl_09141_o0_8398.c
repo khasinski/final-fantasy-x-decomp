@@ -23,5 +23,5 @@ void EgoChrAng_init(Ovl9141Arg8398 *arg)
     EgoIVec_init(arg);
     arg->p->klass = &D_01B01110;
     arg->p->w20 = 0;
-    *(unsigned long *)((u8 *)arg->p + 0x28) = 0; /* DEBT(CAST): -O0 requires explicit addiu; direct member access shrinks .text by 4B */
+    *arg->p->d28 = 0;
 }

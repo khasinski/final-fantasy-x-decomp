@@ -87,6 +87,14 @@ typedef char ModelRenderSlotCheck[
 
 #define MODEL_RENDER(spr) ((ModelRenderScratch *)(spr))
 
+/* The slot at 0x390 holds the normal buffer, or the screen coordinates in the clipping path. A store through this union
+ * may change any object for gcc, so later loads stay behind it. Retail has that order in op_md_path3 and op_md_prim_ot. */
+typedef union {
+    u8 *normals;
+    u8 *screen;
+} ModelRowsSlot;
+#define MODEL_ROWS(spr) ((ModelRowsSlot *)&MODEL_RENDER(spr)->normals)
+
 /* The draw request overrides both ALPHA bytes together. */
 #define MODEL_ALPHA(req) (((const u8 *)&(req)->drawId)[0])
 #define MODEL_ALPHA_FIX(req) (((const u8 *)&(req)->drawId)[1])

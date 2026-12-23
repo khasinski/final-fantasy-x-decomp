@@ -60,6 +60,12 @@ void EgoCam_start_screen_offset(S10FB8Arg *a0)
     obj->b13B = a0->s0C;
 }
 
+static inline float *subtract_vector(float *dst, float *a, float *b)
+{
+    sceVu0SubVector(dst, a, b);
+    return dst;
+}
+
 void EgoCam_start_eye_ramp(CameraVectorBlend *a0)
 {
     S10F88Obj *obj = a0->object;
@@ -69,7 +75,5 @@ void EgoCam_start_eye_ramp(CameraVectorBlend *a0)
     obj->f124 = f;
     obj->f120 = f;
     sceVu0CopyVector(obj->v100, a0->vector);
-    sceVu0SubVector(obj->v110, obj->v100, obj->v20);
-    /* DEBT(ORDER): Keep the vector subtraction as a call with a separate return. */
-    __asm__("");
+    subtract_vector(obj->v110, obj->v100, obj->v20);
 }

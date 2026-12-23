@@ -48,7 +48,7 @@ int EgoChrOvr_build_mdc(ChrOvrBuild *arg)
     int size = op_mdc_size_get(chr, arg->mode, 0);
 
     if (arg->size < size) {
-        return;
+        NO_RESULT;
     }
     arg->size = size;
     overlay->model = arg->buffer;
