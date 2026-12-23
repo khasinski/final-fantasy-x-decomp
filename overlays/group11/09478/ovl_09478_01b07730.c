@@ -2,7 +2,7 @@
 #include "externs.h"
 
 extern Scene9478 *g_state_ptr;
-extern void g_sym_7680(P8PObj *);
+extern void zanmato_screen_slash_sync_cam(P8PObj *);
 
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
@@ -14,7 +14,7 @@ void ovl_09478_01b07730(void)
     float s = effect_camera_get_depth_scale() * 0.0018f;
 
     particle_mgr_start(g_sym_1a8, p1, 7, 0, 0, 0, s);
-    p1->on_tick = g_sym_7680;
+    p1->on_tick = zanmato_screen_slash_sync_cam;
     p1->mode = 2;
 
     p2 = &base->scene.effects.screen.projections[1];

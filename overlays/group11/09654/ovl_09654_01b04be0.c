@@ -14,9 +14,9 @@ extern float effect_target_get_ground_y(int);
 extern void *effect_target_get_handle(int);
 struct Chr;
 extern void Ch_EffectSetMotionEventFunc(struct Chr *chr, void (*a)(void *, int), s32 b);
-extern void g_fn_4bd0(void *);
+extern void zanmato_get_blade_tip_pos(void *);
 
-void func_01B04BE0(void *a0)
+void zanmato_blade_ribbon_task(void *a0)
 {
     RibbonVector right;
     RibbonVector left;
@@ -37,13 +37,13 @@ void func_01B04BE0(void *a0)
     g_fn_43c0(&trail->ribbon, &left, &right);
 }
 
-void func_01B04C88(void)
+void zanmato_blade_ribbon_start(void)
 {
     g_fn_4398((DelayedRibbon *)(g_state_db20 + 0x1350));
-    effect_task_enqueue(effect_task_alloc(func_01B04BE0));
+    effect_task_enqueue(effect_task_alloc(zanmato_blade_ribbon_task));
 }
 
-void func_01B04CC0(void *a0, int a1)
+void zanmato_footstep_dust_cb(void *a0, int a1)
 {
     if (a1 < 2) {
         u8 *st = g_state_db20;
@@ -58,17 +58,17 @@ void func_01B04CC0(void *a0, int a1)
     }
 }
 
-void func_01B04D98(void)
+void zanmato_footstep_cb_register(void)
 {
-    Ch_EffectSetMotionEventFunc(effect_target_get_handle(-1), func_01B04CC0, 0);
+    Ch_EffectSetMotionEventFunc(effect_target_get_handle(-1), zanmato_footstep_dust_cb, 0);
 }
 
-void func_01B04DC8(void)
+void zanmato_footstep_cb_clear(void)
 {
     Ch_EffectSetMotionEventFunc(effect_target_get_handle(-1), 0, 0);
 }
 
-void func_01B04DF0(u8 *a0)
+void zanmato_blade_drag_spark_cb(u8 *a0)
 {
     s32 cnt = *(s32 *)(a0 + 0x2C) + 1;
     *(s32 *)(a0 + 0x2C) = cnt;
@@ -78,7 +78,7 @@ void func_01B04DF0(u8 *a0)
         if (obj != 0) {
             float r = op_random_p(1.0f);
             particle_mgr_start(g_sym_d9d8, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);
-            g_fn_4bd0(obj + 0xD0);
+            zanmato_get_blade_tip_pos(obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);
             *(float *)(obj + 0xD4) = effect_target_get_ground_y(-1);
         }

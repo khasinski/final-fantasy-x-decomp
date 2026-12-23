@@ -30,7 +30,7 @@ extern u8 g_sym_40f8[];
 extern void particle_mgr_init(void *a0, void *a1, void *a2, s32 a3);
 extern void func_01B04160(void);
 extern void particle_obj_pool_init(void *a0, s32 a1);
-extern void func_01B04250(void);
+extern void zanmato_camera_init(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32 a0);
 extern u8 *effect_task_alloc(void *a0);
@@ -63,7 +63,7 @@ s32 ovl_09654_01b03e20(void)
     }
     func_01B04160();
     particle_obj_pool_init(base + 0x228000, 100);
-    func_01B04250();
+    zanmato_camera_init();
     effect_script_start(&g_sym_da20, g_sym_0778);
     effect_script_start(&g_sym_da80, g_sym_0920);
     effect_set_map_color_mod(1);

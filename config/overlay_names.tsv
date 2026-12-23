@@ -1517,3 +1517,22 @@ overlays/group11/09199/ovl_09199_01b0e600.c	func_01B0E600	EgoTgts_cleanup	EgoTgt
 overlays/group11/09199/ovl_09199_01b0e6b8.c	ovl_09199_01b0e6b8	EgoTgts_visit_fall	EgoTgts::visit (docs/ego-methods.tsv): updates falling target physics, bounces at -0.22f on ground impact, and calls MsSetDamage on first bounce
 overlays/group11/09199/ovl_09199_01b0e6b8.c	ovl_09199_01b0e968	EgoTgts_push_front	Inserts child EgoNode at head of EgoTgts child list
 overlays/group11/09199/ovl_09199_01b0e9a0.c	func_01B0E9A0	EgoTgts_detach_children	Detaches each target EgoChr and sub-node in EgoTgts without running cleanup
+overlays/group11/09654/ovl_09654_01b04250.c	func_01B04250	zanmato_camera_init	Initializes EffectCamera slot 0 with useTransform=1, Y-rotation by scene.heading, and translation from poses[0].position
+overlays/group11/09654/ovl_09654_01b04b40.c	func_01B04B40	zanmato_screen_overlay_sync_cam	Inverts camera matrix into particle +0x80 and places particle +0xD0 at (0,0,5) in camera space
+overlays/group11/09654/ovl_09654_01b04bd0.c	func_01B04BD0	zanmato_get_blade_tip_pos	Fetches Yojimbo blade tip world position via effect_target_get_opt_pos(0, 12, a0)
+overlays/group11/09654/ovl_09654_01b04be0.c	func_01B04BE0	zanmato_blade_ribbon_task	Samples opt points 11/12 (blade hilt/tip), fades DelayedRibbon alpha after fadeDelay, and feeds ribbon update
+overlays/group11/09654/ovl_09654_01b04be0.c	func_01B04C88	zanmato_blade_ribbon_start	Initializes DelayedRibbon at state+0x1350 and enqueues zanmato_blade_ribbon_task
+overlays/group11/09654/ovl_09654_01b04be0.c	func_01B04CC0	zanmato_footstep_dust_cb	Motion event callback spawning ground dust particle object 4 at bone g_tbl_0770[a1] on ground_y
+overlays/group11/09654/ovl_09654_01b04be0.c	func_01B04D98	zanmato_footstep_cb_register	Registers zanmato_footstep_dust_cb on caster via Ch_EffectSetMotionEventFunc
+overlays/group11/09654/ovl_09654_01b04be0.c	func_01B04DC8	zanmato_footstep_cb_clear	Clears caster motion event callback via Ch_EffectSetMotionEventFunc(..., 0, 0)
+overlays/group11/09654/ovl_09654_01b04be0.c	func_01B04DF0	zanmato_blade_drag_spark_cb	Every 2nd tick spawns particle object 3 on ground_y at blade tip position
+overlays/group11/09654/ovl_09654_01b04eb0.c	func_01B04EB0	zanmato_screen_slash_sync_cam	Places slash particle at (0,0,5) in camera space and scales by effect_camera_get_depth_scale()*0.0018f
+overlays/group11/09654/ovl_09654_01b05028.c	func_01B05028	zanmato_screen_slash_diag_sync_cam	Places slash particle at (0,0,5) in camera space, Z-rotates by 0.8796459f rad, and scales by depth_scale*0.0018f
+overlays/group11/09654/ovl_09654_01b05110.c	func_01B05110	zanmato_slash_flash_start	Starts diagonal screen-space slash particle object 6 with paired white flash fade-in and fade-out
+overlays/group11/09654/ovl_09654_01b05238.c	func_01B05238	zanmato_spawn_slice_sparks	Spawns paired animated spark particles (OEF2 9:1 and 9:2) around target XZ at slice height f12
+overlays/group11/09654/ovl_09654_01b05940.c	func_01B05940	zanmato_target_can_slice	Returns MsGetRamChrDisableZan(effect_target_get_chr_id(idx)) == 0
+overlays/group11/09654/ovl_09654_01b05e68.c	func_01B05E68	zanmato_screen_overlay_start	Starts screen-space overlay particle object 2 scaled by depth_scale*0.0005f with zanmato_screen_overlay_sync_cam callback
+overlays/group11/09654/ovl_09654_01b05e68.c	func_01B05ED8	zanmato_screen_fade_out_start	Starts white screen flash fade-out and gray screen fade from 0.5f to 1.0f over 0x6E frames
+overlays/group11/09654/ovl_09654_01b05e68.c	func_01B05F60	zanmato_finisher_flash_start	Starts paired white screen flash fade-in/fade-out and gray screen fade from 0.5f to 1.0f
+overlays/group11/09654/ovl_09654_01b06100.c	func_01B06100	zanmato_get_cam_local_target_pos	Transforms state+0xCB0 by inverse of EffectCamera slot 0 matrix
+overlays/group11/09654/ovl_09654_01b06100.c	func_01B06158	zanmato_update_cam_target_pair	Computes camera-local target position and writes two offset camera waypoints (y-15, y-40) into g_vec_08e0[0..1]

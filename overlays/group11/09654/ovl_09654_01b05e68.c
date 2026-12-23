@@ -2,9 +2,9 @@
 #include "externs.h"
 
 
-extern void g_fn_4b40(void *);
+extern void zanmato_screen_overlay_sync_cam(void *);
 
-void func_01B05E68(void)
+void zanmato_screen_overlay_start(void)
 {
     u8 *sub = g_state_db20 + 0x260;
     float s = effect_camera_get_depth_scale() * 0.0005f;
@@ -12,13 +12,13 @@ void func_01B05E68(void)
     particle_mgr_start(g_sym_d9d8, sub, 2, 0, 0, 0, s);
     {
         u32 two = 2;
-        void *fn = g_fn_4b40;
+        void *fn = zanmato_screen_overlay_sync_cam;
         sub[0x126] = two;
         *(void **)(sub + 0x104) = fn;
     }
 }
 
-void func_01B05ED8(void)
+void zanmato_screen_fade_out_start(void)
 {
     u8 *st = g_state_db20;
     u8 *sub = st + 0x15D0;
@@ -42,7 +42,7 @@ void func_01B05ED8(void)
     effect_screen_fade_gray_start(st + 0x1830, 0x1E, 0x6E, 0.5f, 1.0f);
 }
 
-void func_01B05F60(void)
+void zanmato_finisher_flash_start(void)
 {
     u8 *st = g_state_db20;
     u8 *sub = st + 0x15D0;

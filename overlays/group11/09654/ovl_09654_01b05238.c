@@ -14,7 +14,7 @@ extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 
-void func_01B05238(int a0, int a1, float f12)
+void zanmato_spawn_slice_sparks(int a0, int a1, float f12)
 {
     Vec7A08 pos;
     int i;

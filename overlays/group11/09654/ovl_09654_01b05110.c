@@ -2,9 +2,9 @@
 #include "externs.h"
 
 
-extern void g_fn_5028(void *);
+extern void zanmato_screen_slash_diag_sync_cam(void *);
 
-void func_01B05110(void)
+void zanmato_slash_flash_start(void)
 {
     u8 *st = g_state_db20;
     u8 *sub = st + 0x720;
@@ -14,7 +14,7 @@ void func_01B05110(void)
     particle_mgr_start(g_sym_d9d8, sub, 6, 0, 0, 0, s);
     {
         u32 two = 2;
-        void *fn = g_fn_5028;
+        void *fn = zanmato_screen_slash_diag_sync_cam;
         sub[0x126] = two;
         *(void **)(sub + 0x104) = fn;
     }

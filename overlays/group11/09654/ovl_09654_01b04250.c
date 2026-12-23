@@ -7,7 +7,7 @@ extern Scene9654 *g_state_db20;
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
-void func_01B04250(void)
+void zanmato_camera_init(void)
 {
     Scene9654 *st = g_state_db20;
     EffectCamera *obj;

@@ -25,7 +25,7 @@ extern u8 D_01B101A8[];
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B167A0;
 
-extern void func_01B06B60(float *out);
+extern void zanmato_get_blade_tip_pos(float *out);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
@@ -64,7 +64,7 @@ void ovl_09478_01b06b70(Emitter6B70 *em)
     s32 alpha;
     s32 i;
 
-    func_01B06B60(base);
+    zanmato_get_blade_tip_pos(base);
     if (em->timer > 0) {
         em->timer--;
     }

@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-void func_01B05028(u8 *a0)
+void zanmato_screen_slash_diag_sync_cam(u8 *a0)
 {
     u8 m0[0x40];
     u8 m1[0x40];

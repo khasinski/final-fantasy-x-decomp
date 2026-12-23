@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
-void func_01B04B40(u8 *a0)
+void zanmato_screen_overlay_sync_cam(u8 *a0)
 {
     u8 m0[0x40];
     u8 m1[0x40];

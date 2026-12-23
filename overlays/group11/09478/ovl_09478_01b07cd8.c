@@ -14,7 +14,7 @@ extern Scene9478 *D_01B102F0;
 extern void func_01B03970(P8Task *arg0);
 extern void func_01B03A60(void);
 extern void func_01B03AF0(void *p, float m[4][4], void *a2, int a3);
-extern void func_01B07A08(int idx, int a1, float f);
+extern void zanmato_spawn_slice_sparks(int idx, int a1, float f);
 extern void *effect_target_get_chr_id(int idx);
 extern void *effect_target_get_handle(int idx);
 extern void effect_target_set_motion_speed(int idx, int a1);
@@ -94,7 +94,7 @@ void func_01B07CD8(P8Task *arg0) {
 
             item->m0[3][1] -= item->speed;
             item->speed -= item->deceleration;
-            func_01B07A08(i, item->alpha, item->height);
+            zanmato_spawn_slice_sparks(i, item->alpha, item->height);
         }
 
         tex = effect_target_get_handle(i);

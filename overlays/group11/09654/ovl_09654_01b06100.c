@@ -10,7 +10,7 @@ extern Vec3_6158 g_vec_08e0[];
 
 extern void *effect_camera_get_slot(int);
 
-void func_01B06100(void *a0)
+void zanmato_get_cam_local_target_pos(void *a0)
 {
     u8 mat[0x40];
     u8 *st = g_state_db20;
@@ -19,7 +19,7 @@ void func_01B06100(void *a0)
     sceVu0ApplyMatrix(a0, mat, st + 0xCB0);
 }
 
-void func_01B06158(void)
+void zanmato_update_cam_target_pair(void)
 {
     float v[4];
     Vec3_6158 *p;
@@ -31,7 +31,7 @@ void func_01B06158(void)
     float c4;
     float y2;
 
-    func_01B06100(v);
+    zanmato_get_cam_local_target_pos(v);
     p = g_vec_08e0;
     p->x = v[0] + 5.9999f;
     p->y = v[1] - 15.0f;
