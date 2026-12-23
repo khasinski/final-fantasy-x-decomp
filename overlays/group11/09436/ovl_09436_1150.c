@@ -2,7 +2,7 @@
 
 extern void effect_target_set_org_mtx(int, int);
 
-void func_01B01150(void)
+void energy_rain_clear_caster_mtx(void)
 {
     effect_target_set_org_mtx(-1, 0);
 }

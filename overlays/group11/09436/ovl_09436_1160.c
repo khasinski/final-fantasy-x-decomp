@@ -12,7 +12,7 @@ extern void effect_target_get_pos(s32, float *, s32);
 extern float vec3_distance(void *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
-void func_01B01160(void) {
+void energy_rain_find_closest_target(void) {
     float v0[4];
     float v1[4];
     float v2[4];

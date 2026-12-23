@@ -15,14 +15,14 @@ void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void effect_target_set_org_mtx(int a0, void *a1);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
-void func_01B015A0(void)
+void energy_rain_afterimage_start(void)
 {
     u8 *s0 = D_01B09358;
 
     *(int *)(s0 + 0x54BC) = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
-void func_01B015F0(void)
+void energy_rain_dash_start(void)
 {
     u8 *s0 = D_01B09358;
     u8 *s1 = s0 + 0x850;
@@ -53,7 +53,7 @@ void func_01B015F0(void)
     effect_target_set_org_mtx(-1, s3);
 }
 
-void func_01B016D0(EffectScript *a0)
+void energy_rain_approach_step(EffectScript *a0)
 {
     u8 *s0 = D_01B09358;
     float t;

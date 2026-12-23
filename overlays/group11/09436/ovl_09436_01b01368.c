@@ -17,7 +17,7 @@ extern Work1368 *D_01B09358;
 extern void effect_target_get_opt_pos(s32, s32, float *);
 extern float vec3_distance(float *, float *);
 
-void ovl_09436_01b01368(void)
+void energy_rain_plan_vault(void)
 {
     Work1368 *s0 = D_01B09358;
     float *s2 = s0->vF80;

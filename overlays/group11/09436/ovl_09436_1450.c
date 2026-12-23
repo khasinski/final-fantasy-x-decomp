@@ -14,7 +14,7 @@ extern void effect_targets_get_center_pos(void *);
 extern float effect_target_get_ground_y(s32);
 extern void vec3_dir_to_pitch_yaw(void *, float *, void *);
 
-void func_01B01450(void) {
+void energy_rain_plan_backflip(void) {
     float v0[4];
     float v1[4];
     float v2[4];

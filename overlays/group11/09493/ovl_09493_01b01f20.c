@@ -71,7 +71,7 @@ typedef struct Ovl09493Work {
 extern u8 D_01B00778[];
 extern u8 D_01B00790[];
 extern Ovl09493Cfg D_01B00880;
-extern void D_01B01C90(void);
+extern void energy_rain_targets_knockback_task(void);
 extern Ovl09493Work *D_01B08E28;
 
 struct Chr;
@@ -89,7 +89,7 @@ extern void effect_color_flash_start(Ovl09493Fade *, s32);
 extern void effect_screen_shake_start(Ovl09493Sub1130 *, s32);
 extern void effect_screen_fade_gray_start(float *, s32, s32, float, float);
 
-void func_01B01F20(void) {
+void energy_rain_explosion_start(void) {
     float mat0[16];
     float mat40[16];
     float vec80[4];
@@ -198,7 +198,7 @@ void func_01B01F20(void) {
         }
     }
 
-    p = effect_task_alloc(D_01B01C90);
+    p = effect_task_alloc(energy_rain_targets_knockback_task);
     p[0x18] = 1;
     effect_task_enqueue(p);
     effect_screen_fade_gray_start(&work->unk1210, 30, 50, 0.5f, 1.0f);

@@ -10,7 +10,7 @@ int effect_target_get_chr_id(int a0);
 int MsGetDamageLimit(u32 a0, int a1);
 void effect_caster_face_target(int a0, int a1, int a2);
 
-void func_01B01078(void)
+void energy_rain_particle_task(void)
 {
     u8 *s0 = D_01B09358;
 
@@ -21,7 +21,7 @@ void func_01B01078(void)
     }
 }
 
-void func_01B010E0(void)
+void energy_rain_init_state(void)
 {
     u8 *s1 = D_01B09358;
 

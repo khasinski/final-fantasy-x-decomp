@@ -3764,3 +3764,37 @@ overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_0fd0	spiral_cut_uw_move_update
 overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_10e8	spiral_cut_uw_impact_start	Spawns underwater damage-limit-aware impact slash particle calling effect_apply_damage_all with SE and flash.
 overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_1218	spiral_cut_uw_return_start	Sets 30-frame underwater return segment from target pos back to start pos.
 overlays/group11/09491/ovl_09491_0ed8.c	ovl_09491_1250	spiral_cut_afterimage_fade	Fades active weapon afterimage via op_et_weapon_afterimage_fade and clears handle.
+overlays/group11/09436/ovl_09436_0de0.c	func_01B00DE0	energy_rain_precompute_cam_buf	Computes closest target, approach, vault, and backflip trajectories and writes them to camera buffers 0-3.
+overlays/group11/09436/ovl_09436_0ec8.c	func_01B00EC8	energy_rain_scene_start	Carves Energy Rain work arena, initializes P8 mgr, EffectScript, and update tasks.
+overlays/group11/09436/ovl_09436_0fc8_func.c	func_01B00FC8	energy_rain_script_task	Steps EffectScript and Tidus motion sequence, syncs caster transform, and frees task on finish.
+overlays/group11/09436/ovl_09436_0fc8.c	func_01B01078	energy_rain_particle_task	Steps particle_mgr_update and calls MsEffectTerminate once finished.
+overlays/group11/09436/ovl_09436_0fc8.c	func_01B010E0	energy_rain_init_state	Queries MsGetDamageLimit, turns caster toward closest target, and initializes state flags.
+overlays/group11/09436/ovl_09436_1150.c	func_01B01150	energy_rain_clear_caster_mtx	Clears caster override matrix via effect_target_set_org_mtx(-1, 0).
+overlays/group11/09436/ovl_09436_1160.c	func_01B01160	energy_rain_find_closest_target	Finds nearest target to caster origin and stores its index and facing yaw.
+overlays/group11/09436/ovl_09436_1288.c	func_01B01288	energy_rain_plan_approach	Computes approach point width+20 in front of closest target and approach frame count.
+overlays/group11/09436/ovl_09436_01b01368.c	ovl_09436_01b01368	energy_rain_plan_vault	Computes 9..15 frame velocity vector from approach point up to target optpos 1 (+5 Y).
+overlays/group11/09436/ovl_09436_1450.c	func_01B01450	energy_rain_plan_backflip	Computes airborne backflip apex behind target, frame duration, and target group center.
+overlays/group11/09436/ovl_09436_15a0.c	func_01B015A0	energy_rain_afterimage_start	Starts Tidus weapon afterimage trail via op_et_weapon_afterimage.
+overlays/group11/09436/ovl_09436_15a0.c	func_01B015F0	energy_rain_dash_start	Starts launch dust part 7 at origin and attaches Tidus scale/rot override matrix.
+overlays/group11/09436/ovl_09436_15a0.c	func_01B016D0	energy_rain_approach_step	Interpolates Tidus XZ to closest target approach point and starts vault motion at 8 frames left.
+overlays/group11/09436/ovl_09436_01b017a0.c	ovl_09436_01b017a0	energy_rain_vault_step	Advances Tidus onto target head, starts leap-off motion at frame 8 and step-off burst part 6 at frame 1.
+overlays/group11/09436/ovl_09436_18c8.c	func_01B018C8	energy_rain_track_sword_tip	Transforms local offset (0,7,0) by Tidus normalized weapon bone 0 matrix into particle position.
+overlays/group11/09436/ovl_09436_1998.c	func_01B01998	energy_rain_charge_orb_start	Starts sword-tip energy orb part 4 with sound sequence and fades screen gray 1.0 to 0.5.
+overlays/group11/09436/ovl_09436_1a50.c	func_01B01A50	energy_rain_backflip_step	Blends Tidus to backflip apex via curve_blend_5pt, starts charge orb at 10 frames left, and resumes script.
+overlays/group11/09436/ovl_09436_1c48.c	func_01B01C48	energy_rain_flash_start	Starts delayed 30-frame white screen color flash before Energy Rain impact.
+overlays/group11/09436/ovl_09436_1ca0.c	func_01B01CA0	energy_rain_beams_task	Steps up to 16 cubic bezier beam trails via animated_trail_draw and spawns burst part 1 on arrival.
+overlays/group11/09436/ovl_09436_2258.c	func_01B02258	energy_rain_targets_knockback_task	Steps per-target knockback/lift/rotation trajectories and applies damage on landing.
+overlays/group11/09436/ovl_09436_24c8.c	func_01B024C8	energy_rain_explosion_start	Triggers Energy Rain explosion, flash, screen shake, and enqueues target knockback task.
+overlays/group11/09493/ovl_09493_0d68.c	ovl_09493_0d68	energy_rain_scene_start	Carves underwater Energy Rain work arena, initializes P8 mgr, EffectScript, and update tasks.
+overlays/group11/09493/ovl_09493_0e68.c	ovl_09493_0e68	energy_rain_script_task	Steps underwater EffectScript and Tidus motion sequence, syncs caster transform, and frees task on finish.
+overlays/group11/09493/ovl_09493_0f18.c	ovl_09493_0f18	energy_rain_uw_particle_task	Steps particle_mgr_update, clears caster org mtx, and calls MsEffectTerminate once finished.
+overlays/group11/09493/ovl_09493_0f90.c	ovl_09493_0f90	energy_rain_uw_init_state	Records Tidus pos/yaw, queries MsGetDamageLimit, and initializes underwater state flags.
+overlays/group11/09493/ovl_09493_1018.c	ovl_09493_1018	energy_rain_uw_launch_start	Starts underwater swirl part 8 with sound sequence and attaches Tidus scale/rot override matrix.
+overlays/group11/09493/ovl_09493_1120.c	ovl_09493_1120	energy_rain_uw_plan_swim_back	Computes 60-frame underwater swim-back apex facing target center and starts weapon afterimage.
+overlays/group11/09493/ovl_09493_1218.c	ovl_09493_1218	energy_rain_track_sword_tip	Transforms local offset (0,7,0) by Tidus normalized weapon bone 0 matrix into particle position.
+overlays/group11/09493/ovl_09493_12e8.c	ovl_09493_12e8	energy_rain_charge_orb_start	Starts underwater sword-tip energy orb part 4 with sound sequence and fades screen gray 1.0 to 0.5.
+overlays/group11/09493/ovl_09493_13a0.c	ovl_09493_13a0	energy_rain_uw_swim_back_step	Blends Tidus underwater over 60 frames via curve_blend_5pt, starts charge orb at frame 50, and resumes script.
+overlays/group11/09493/ovl_09493_15b0.c	ovl_09493_15b0	energy_rain_flash_start	Starts delayed 30-frame white screen color flash before underwater Energy Rain impact.
+overlays/group11/09493/ovl_09493_spline_fade.c	func_01B01608	energy_rain_uw_beams_task	Steps underwater cubic bezier beam trails via animated_trail_draw with fade and spawns bursts on arrival.
+overlays/group11/09493/ovl_09493_integrate_motion.c	func_01B01C90	energy_rain_targets_knockback_task	Steps underwater per-target knockback/lift/rotation trajectories and applies damage on landing.
+overlays/group11/09493/ovl_09493_01b01f20.c	func_01B01F20	energy_rain_explosion_start	Triggers underwater Energy Rain explosion, flash, screen shake, and enqueues target knockback task.

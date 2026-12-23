@@ -8,7 +8,7 @@
 #define GET_RESOURCE particle_mgr_get_shape_anim
 #define GET_ANGLES vec3_dir_to_pitch_yaw
 #define INIT_RENDER animated_trail_init
-#define UPDATE_SPLINES func_01B01CA0
+#define UPDATE_SPLINES energy_rain_beams_task
 #define QUEUE_UPDATE effect_task_enqueue
 #define CREATE_UPDATE effect_task_alloc
 #define INIT_TRACK effect_screen_fade_gray_start

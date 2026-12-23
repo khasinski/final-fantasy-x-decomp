@@ -24,7 +24,7 @@ extern void effect_task_free(void *);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 
-void ovl_09493_0e68(void *a0)
+void energy_rain_script_task(void *a0)
 {
     Ovl09493Work_0e68 *s1 = D_01B08E28;
     int s0;
