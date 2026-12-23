@@ -640,23 +640,26 @@ void *opps_md_init_notc(OpMdDrawReq *d, ScriptThread *arg1, OpusPool *p2, Script
     void *pC0 = p1->mC0;
     void *p40 = p1->m40;
     void *p80 = p1->m80;
-    register uptr v0 __asm__("$2"); /* DEBT(REG): alternate colour and packet loads through v0 */
-    register u32 v1 __asm__("$3"); /* DEBT(REG): pair draw flags and ID loads in v1 */
+    u32 color;
+    void *work;
+    u8 *packet;
+    u32 flags;
+    u16 id;
 
-    v0 = p3->data.draw.color.word;
+    color = p3->data.draw.color.word;
     d->specular = 0;
-    d->color.packed = v0;
+    d->color.packed = color;
     *(u64 *)&d->uv.packed = 0;
-    v0 = (uptr)p2->slots.workBuffer;
-    v1 = p3->data.draw.flags;
+    work = p2->slots.workBuffer;
+    flags = p3->data.draw.flags;
     *(volatile u8 *)&d->lightLevel = c80;
     *(volatile u8 *)&d->baseLevel = c80;
-    *(uptr *)&d->workBuffer = v0;
-    *(u32 *)&d->flags = v1;
-    v0 = (uptr)p2->packetCursor;
-    v1 = *(u16 *)&p3->data.draw.mode.drawId;
-    *(uptr *)&d->packet = v0;
-    d->drawId = v1;
+    d->workBuffer = work;
+    d->flags = flags;
+    packet = p2->packetCursor;
+    id = p3->data.draw.mode.drawId;
+    d->packet = packet;
+    d->drawId = id;
     d->lightPositions = (Vec4 *)p40;
     d->localMatrix = p80;
     d->matrix = pC0;
@@ -680,8 +683,7 @@ static inline void opSetLightLevels(OpMdDrawReq *req, ScriptSub *sub)
     register s32 v __asm__("$2"); /* DEBT(REG): hold the rounded half in v0 */
 
     r = (s32)sub->params[0].xyz[0];
-    v = (u32)r >> 31;
-    v = (r + v) >> 1;
+    v = r / 2;
     if (v >= 0x80) {
         r = c80;
     } else {
@@ -694,8 +696,7 @@ static inline void opSetLightLevels(OpMdDrawReq *req, ScriptSub *sub)
     req->baseLevel = r;
 
     r = (s32)sub->params[1].w;
-    v = (u32)r >> 31;
-    v = (r + v) >> 1;
+    v = r / 2;
     if (v >= 0x80) {
         r = c80;
     } else {
@@ -709,13 +710,9 @@ static inline void opSetLightLevels(OpMdDrawReq *req, ScriptSub *sub)
 
 static inline void opParallelLights(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
-    ScriptThread *fp = thread;
-    OpusPool *lightPool = pool;
-    OpMdDrawReq *draw = req;
-    register ScriptSub *source __asm__("$21") = sub; /* DEBT(REG): retain the source position across light lookups */
     const s16 *p = args + 1;
-    Vec4 *colors = draw->lightColors;
-    register Vec4 *positions __asm__("$17") = draw->lightPositions; /* DEBT(REG): advance the position vector in s1 */
+    Vec4 *positions = req->lightPositions;
+    Vec4 *colors = req->lightColors;
     u32 scratchAddr;
     s32 i;
 
@@ -724,16 +721,16 @@ static inline void opParallelLights(OpMdDrawReq *req, ScriptThread *thread, Opus
     i = 3;
     do {
         if (*p != 0) {
-            register ScriptSub *t __asm__("$4") = opus_no_get(lightPool, source, *p); /* DEBT(REG): keep the target in a0 for VU loads */
+            register ScriptSub *t __asm__("$4") = opus_no_get(pool, sub, *p); /* DEBT(REG): keep the target in a0 for VU loads */
 
-            OPP_PARALLEL_LIGHT(source, t, positions, colors);
-            __asm__ volatile("" : "+r"(scratchAddr) : "r"(fp)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
+            OPP_PARALLEL_LIGHT(sub, t, positions, colors);
+            __asm__ volatile("" : "+r"(scratchAddr) : "r"(thread)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
         }
         colors++;
         positions++;
         p++;
     } while (--i >= 0);
-    opSetLightLevels(draw, source);
+    opSetLightLevels(req, sub);
 }
 
 void opps_md_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
@@ -898,7 +895,7 @@ void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *
     u32 alpha;
     u32 flg;
     u32 params;
-    uptr pkt;
+    u8 *pkt;
     Chr *hd;
 
     c808080 = 0x808080;
@@ -919,13 +916,13 @@ void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *
     a0->flags = flg;
     v1 = (uptr)a2->slots.workBuffer;
     params = a3->data.draw.params.word;
-    *(volatile u8 *)&a0->lightLevel = c80;
     a0->baseLevel = c80;
+    a0->lightLevel = c80;
     a0->workBuffer = (void *)v1;
     v1 = a3->data.draw.mode.drawId;
-    pkt = (uptr)a2->packetCursor;
+    pkt = a2->packetCursor;
     a0->x40 = params;
-    *(volatile uptr *)&a0->packet = pkt;
+    a0->packet = pkt;
     a0->drawId = v1;
     a0->lightPositions = (Vec4 *)p40;
     a0->localMatrix = p80;
@@ -959,9 +956,9 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
     int r_a4;
     int neg1;
     u32 flg;
-    uptr wb;
+    void *work;
     u32 params;
-    uptr pkt;
+    u8 *pkt;
     u32 did;
 
     c808080 = 0x808080;
@@ -982,18 +979,18 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
     flg = r_a3->data.draw.flags;
     a0->textureOffsets.packed = 0;
     a0->flags = flg;
-    wb = (uptr)r_a2->slots.workBuffer;
+    work = r_a2->slots.workBuffer;
     params = r_a3->data.draw.params.word;
     {
         volatile OpMdDrawReq *draw = a0; /* DEBT(FAKE): forces reloads of the request */
         draw->lightLevel = c80;
-        draw->workBuffer = (void *)wb;
+        draw->workBuffer = work;
         draw->baseLevel = c80;
     }
     a0->x40 = params;
-    pkt = (uptr)r_a2->packetCursor;
+    pkt = r_a2->packetCursor;
     did = r_a3->data.draw.mode.drawId;
-    a0->packet = (u8 *)pkt;
+    a0->packet = pkt;
     a0->drawId = did;
     a0->lightPositions = (Vec4 *)p40;
     a0->localMatrix = p80;
