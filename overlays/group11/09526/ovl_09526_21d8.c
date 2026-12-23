@@ -1,392 +1,184 @@
-#include "common.h"
+#include "ffx/oef2.h"
+struct Pool;
+#include "ego_objects.h"
+#include "p6_character_group.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    void *p0;
-    void *work;
-} Ovl09526Task;
+/* Jecht Beam: a beam from the eyes of the caster to the first target. */
 
-typedef struct {
-    u8 pad00[0x18];
-    u32 state;          /* 0x18 */
-    int w1C;            /* 0x1C */
-    int timer;          /* 0x20 */
-    u8 pad24[0xC];
-    u8 s30[0x20];       /* 0x30 */
-    u8 s50[0x520];      /* 0x50 */
-    u8 s570[0x58];      /* 0x570 */
-    void *w5C8;         /* 0x5C8 */
-    u8 pad5CC[0x44];
-    u8 s610[0x20];      /* 0x610 */
-    u8 s630[0x10];      /* 0x630 */
-    u8 s640[0x20];      /* 0x640 */
-    float f660, f664, f668, f66C; /* 0x660..0x66C */
-    u8 s670[0x20];      /* 0x670 */
-    float f690, f694, f698, f69C; /* 0x690..0x69C */
-    u8 s6A0[0x30];      /* 0x6A0 */
-    float f6D0, f6D4, f6D8; /* 0x6D0..0x6D8 */
-    u8 pad6DC[0x64];
-    u8 s740[0x150];     /* 0x740 */
-    void *w890;         /* 0x890 */
-    int w894;           /* 0x894 */
-    u8 pad898[0x8];
-    u8 s8A0[0x160];     /* 0x8A0 */
-    u8 sA00[0x160];     /* 0xA00 */
-    u8 sB60[0x100];     /* 0xB60 */
-    u8 sC60[0x100];     /* 0xC60 */
-    u8 sD60[0x38];      /* 0xD60 */
-    u8 sD98[0x38];      /* 0xD98 */
-    u8 sDD0[0x18];      /* 0xDD0 */
-    int wDE8;           /* 0xDE8 */
-} Ovl9526Work;
+/* Matrix that spans two points, see EgoMovMat_init. */
+typedef struct BeamSpan {
+    EgoStdMat base;             /* 0x000 */
+    float blend;                /* 0x150 */
+    int horizontal;             /* 0x154 */
+    EgoVec *end;                /* 0x158 */
+    u8 pad15C[4];
+} BeamSpan;
 
-typedef struct {
-    u8 pad00[0x20];
-    float f20, f24, f28, f2C;
-    float f30, f34, f38, f3C;
-    u8 pad40[0x10];
-    float f50, f54, f58, f5C;
-    float f60, f64, f68, f6C;
-} Ovl9526ObjAE0;
+/* Plays the motion of the caster. */
+typedef struct BeamMotion {
+    EgoTask task;
+    int state;                  /* 0x18 20000: at the end */
+} BeamMotion;
 
-typedef struct {
-    void *p0;
-    void *p4;
-    int p8;
-    u8 bC;
-} Arg4428;
+typedef struct JechtBeamScene {
+    EgoTask task;
+    u32 state;                  /* 0x018 */
+    int frames;
+    int timer;                  /* 0x020 */
+    u8 pad024[0xC];
+    EgoTgts targets;            /* 0x030 */
+    u8 pad564[0xC];
+    EgoChr caster;              /* 0x570 */
+    EgoVec targetPosition;      /* 0x610 */
+    EgoVec scale;               /* 0x640 */
+    EgoVec hitScale;            /* 0x670 */
+    SceneTranslation eyes;      /* 0x6A0 */
+    u8 pad6F0[0x50];
+    EgoBoneMat head;            /* 0x740 */
+    BeamSpan beam;              /* 0x8A0 */
+    BeamSpan hit;               /* 0xA00 */
+    EgoNdPart beamPart;         /* 0xB60 */
+    EgoNdPart hitPart;          /* 0xC60 */
+    EgoSe beamSe;               /* 0xD60 */
+    EgoSe hitSe;                /* 0xD98 */
+    BeamMotion motion;          /* 0xDD0 */
+} JechtBeamScene;
 
-typedef struct {
-    void *p0;
-    void *p4;
-    int p8;
-    void *pC;
-    u8 b10;
-} Arg2E78;
+#if defined(__R5900__)
+typedef char JechtBeamSceneLayout[
+    offsetof(JechtBeamScene, caster) == 0x570 && offsetof(JechtBeamScene, head) == 0x740 &&
+    offsetof(JechtBeamScene, beam) == 0x8A0 && offsetof(JechtBeamScene, motion) == 0xDD0 ? 1 : -1];
+#endif
 
-typedef struct {
-    void *p0;
-    void *p4;
-    void *p8;
-    void *pC;
-    void *p10;
-} Arg5;
-
-typedef struct {
-    void *p0;
-    void *p4;
-    void *p8;
-    void *pC;
-    void *p10;
-    int w14;
-} Arg6i;
-
-typedef struct {
-    void *p0;
-    int w4;
-    float f8;
-} Arg72F8;
-
-typedef struct {
-    void *p0;
-    int w4;
-    float f8;
-    float fC;
-} Arg73D8;
-
-extern void *D_01B006B8;
-extern int D_01B006C0;
-extern u8 D_01B006D0;
-extern u8 D_01B007E0[];
-extern u8 D_01B00810[];
-extern u8 D_01B00840[];
-extern u8 D_01B00870[];
-extern u8 D_01B00A98[];
-extern u8 D_01B00AB8[];
-extern Ovl9526ObjAE0 D_01B00AE0;
-extern u8 D_01B0EA10[];
-extern void *D_01B0EA3C;
+extern struct Oef2Hdr *D_01B006B8;
+extern int D_01B006C0;          /* the caster */
+extern u8 D_01B006D0;           /* the target */
+extern EgoVec D_01B007E0;       /* default position */
+extern EgoVec D_01B00810;       /* default scale */
+extern EgoIVec D_01B00840;      /* default rotation */
+extern EgoStdMat D_01B00870;    /* world */
+extern EgoNode D_01B00A98;      /* parent of the transforms */
+extern EgoNode D_01B00AB8;      /* parent of the drawn objects */
+extern ModelLight D_01B00AE0;
+extern struct HeapMgr D_01B0EA10;
+extern EgoPartRes *D_01B0EA3C;
 
 extern int MsGetMotionNum(int);
 
-extern void func_01B04428(void *);
 extern void EgoTgts_init(void *);
-extern void func_01B07E80(void *);
-extern void func_01B04150(void *);
-extern void func_01B0AF58(void *);
-extern void func_01B08350(void *);
 extern void EgoMovMat_init(void *);
-extern void func_01B0C678(void *);
-extern void func_01B071C8(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void func_01B0BE08(void *);
-extern void func_01B0BDD0(void *);
-extern void jecht_beam_motion_start(void *, void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void EgoNode_detach(void *);
-extern void func_01B02F88(void *);
-extern void func_01B045D0(void *);
-extern void func_01B044C8(void *);
-extern void EgoListItm_unlink(void *);
+extern void EgoTgts_restore(void *);
+extern void EgoTgts_detach(void *);
+extern void jecht_beam_motion_start(BeamMotion *, EgoChr *);
 
-static inline void call_4428(void *p0, void *p4, int p8, u8 bC)
+static __inline__ void ego_tgts_init(EgoTgts *targets, EgoNode *parent, int sourceId, int context, u8 flags)
 {
-    Arg4428 a;
-    a.p4 = p4;
-    a.p8 = p8;
-    a.p0 = p0;
-    a.bC = bC;
-    func_01B04428(&a);
+    EgoTgtsInit m;
+    m.group = targets;
+    m.parent = parent;
+    m.sourceId = sourceId;
+    m.context = context;
+    m.flags = flags;
+    EgoTgts_init(&m);
 }
 
-static inline void call_2e78(void *p0, void *p4, int p8, void *pC, u8 b10)
+static __inline__ void ego_tgts_restore(EgoTgts *targets)
 {
-    Arg2E78 a;
-    a.p4 = p4;
-    a.p0 = p0;
-    a.p8 = p8;
-    a.pC = pC;
-    a.b10 = b10;
-    EgoTgts_init(&a);
+    EgoTgts *m = targets;
+    EgoTgts_restore(&m);
 }
 
-static inline void call_7e80(void *p0, void *p4)
+static __inline__ void ego_tgts_detach(EgoTgts *targets)
 {
-    void *a[2];
-    a[0] = p0;
-    a[1] = p4;
-    func_01B07E80(a);
+    EgoTgts *m = targets;
+    EgoTgts_detach(&m);
 }
 
-static inline void call_4150(void *p0, void *p4)
+static __inline__ void ego_mov_mat_init(BeamSpan *span, EgoNode *parent, EgoVec *position, EgoVec *scale, EgoVec *end)
 {
-    void *a[2];
-    a[0] = p0;
-    a[1] = p4;
-    func_01B04150(a);
+    struct { BeamSpan *span; EgoNode *parent; EgoVec *position, *scale, *end; } m;
+    m.span = span;
+    m.parent = parent;
+    m.position = position;
+    m.scale = scale;
+    m.end = end;
+    EgoMovMat_init(&m);
 }
 
-static inline void call_af58(void *p0, void *p4, void *p8, void *pC, void *p10)
+void jecht_beam_scene_task(EgoTaskCall *call)
 {
-    Arg5 a;
-    a.p8 = p8;
-    a.pC = pC;
-    a.p10 = p10;
-    a.p0 = p0;
-    a.p4 = p4;
-    func_01B0AF58(&a);
-}
-
-static inline void call_8350(void *p0, void *p4, void *p8)
-{
-    void *a[3];
-    a[1] = p4;
-    a[2] = p8;
-    a[0] = p0;
-    func_01B08350(a);
-}
-
-static inline void call_2a90(void *p0, void *p4, void *p8, void *pC, void *p10)
-{
-    Arg5 a;
-    *(volatile void **)&a.pC = pC;
-    *(volatile void **)&a.p10 = p10;
-    a.p0 = p0;
-    *(volatile void **)&a.p4 = p4;
-    a.p8 = p8;
-    EgoMovMat_init(&a);
-}
-
-static inline void call_c678(void *p0, void *p4, void *p8, void *pC, void *p10, int w14)
-{
-    Arg6i a;
-    *(volatile void **)&a.p8 = p8;
-    *(volatile void **)&a.p0 = p0;
-    *(volatile void **)&a.pC = pC;
-    a.p10 = p10;
-    a.w14 = w14;
-    a.p4 = p4;
-    func_01B0C678(&a);
-}
-
-static inline void call_c678_b(void *p0, void *p4, void *p8, void *pC, void *p10, int w14)
-{
-    Arg6i a;
-    a.p4 = p4;
-    *(volatile void **)&a.p0 = p0;
-    *(volatile void **)&a.p8 = p8;
-    *(volatile void **)&a.pC = pC;
-    a.p10 = p10;
-    a.w14 = w14;
-    func_01B0C678(&a);
-}
-
-static inline void call_71c8(void *p0, void *p4)
-{
-    void *a[2];
-    a[1] = p4;
-    a[0] = p0;
-    func_01B071C8(a);
-}
-
-static inline void call_72f8(void *p0, int w4, float f8)
-{
-    Arg72F8 a;
-    a.p0 = p0;
-    a.f8 = f8;
-    a.w4 = w4;
-    EgoBgVal_start_fade(&a);
-}
-
-static inline void call_be08(void *p0, void *p4, void *p8, void *pC, void *p10, int w14)
-{
-    Arg6i a;
-    a.p4 = p4;
-    a.p8 = p8;
-    a.pC = pC;
-    a.p10 = p10;
-    a.p0 = p0;
-    a.w14 = w14;
-    func_01B0BE08(&a);
-}
-
-static inline void call_bdd0(void *p0, void *p4)
-{
-    void *a[2];
-    a[0] = p0;
-    a[1] = p4;
-    func_01B0BDD0(a);
-}
-
-static inline void call_73d8(void *p0, int w4, float f8, float fC)
-{
-    Arg73D8 a;
-    a.p0 = p0;
-    a.w4 = w4;
-    a.f8 = f8;
-    a.fC = fC;
-    EgoBgVal_start_fade_with_threshold(&a);
-}
-
-static inline void set_ae0(Ovl9526ObjAE0 *o, float z, float p1, float one)
-{
-    o->f5C = z;
-    o->f54 = z;
-    o->f50 = z;
-    o->f24 = z;
-    o->f58 = p1;
-    o->f20 = z;
-    o->f28 = p1;
-    o->f6C = one;
-    o->f68 = one;
-    o->f64 = one;
-    o->f60 = one;
-    o->f38 = one;
-    o->f34 = one;
-    o->f30 = one;
-}
-
-void jecht_beam_scene_task(Ovl09526Task *task)
-{
-    u32 pad[4];
-    void *d0;
-    void *d1;
-    void *d2;
-    void *d3;
-    void *d4;
-    Ovl9526Work *s = (Ovl9526Work *)task->work;
+    EgoFloat4 unused; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
+    JechtBeamScene *scene = call->context;
 
 top:
-    switch (s->state) {
+    switch (scene->state) {
     case 0:
-        call_4428(s->s570, D_01B00A98, D_01B006C0, 0);
-        call_2e78(s->s30, D_01B00A98, D_01B006C0, 0, 0);
-        call_7e80(s->s610, D_01B00A98);
-        call_4150(s->s50, s->s630);
-        call_af58(s->s740, D_01B00A98, D_01B007E0, D_01B00840, D_01B00810);
-        s->w890 = s->w5C8;
-        s->w894 = 12;
-        call_8350(s->s6A0, D_01B00A98, s->s740);
+        ego_chr_init(&scene->caster, &D_01B00A98, D_01B006C0, 0);
+        ego_tgts_init(&scene->targets, &D_01B00A98, D_01B006C0, 0, 0);
+        ego_vec_init(&scene->targetPosition, &D_01B00A98);
+        ego_chr_get_optpos17(&scene->targets.slots[0].character, &scene->targetPosition.v);
+        ego_bone_mat_init(&scene->head, &D_01B00A98, &D_01B007E0, &D_01B00840, &D_01B00810);
+        scene->head.chr = scene->caster.chr;
+        scene->head.bone = 12;
+        ego_rt_pos2_init(&scene->eyes, &D_01B00A98, &scene->head.base);
         if (MsGetMotionNum(D_01B006C0) == 0x7A) {
-            s->f6D0 = 1.0f;
-            s->f6D4 = -0.2f;
-            s->f6D8 = 1.0f;
+            scene->eyes.translation[0] = 1.0f;
+            scene->eyes.translation[1] = -0.2f;
+            scene->eyes.translation[2] = 1.0f;
         } else {
-            s->f6D0 = 1.25f;
-            s->f6D4 = -0.2f;
-            s->f6D8 = -0.4f;
+            scene->eyes.translation[0] = 1.25f;
+            scene->eyes.translation[1] = -0.2f;
+            scene->eyes.translation[2] = -0.4f;
         }
-        call_7e80(s->s640, D_01B00A98);
-        {
-            float f0 = 1.0f;
-            float f1 = 0.15f;
-            s->f668 = f0;
-            s->f66C = f1;
-            __asm__("" : "+f"(f0) :  : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            s->f664 = f0;
-            s->f660 = f0;
-        }
-        call_2a90(s->s8A0, D_01B00A98, s->s6A0, s->s640, s->s610);
-        call_c678(s->sB60, D_01B00AB8, s->s8A0, D_01B0EA3C, D_01B0EA10, 1);
-        call_71c8(&D_01B00AE0, D_01B00AB8);
-        D_01B00AE0.f6C = 0.5f;
-        D_01B00AE0.f68 = 0.5f;
-        D_01B00AE0.f64 = 0.5f;
-        D_01B00AE0.f60 = 0.5f;
-        D_01B00AE0.f38 = 0.5f;
-        D_01B00AE0.f34 = 0.5f;
-        D_01B00AE0.f30 = 0.5f;
-        call_72f8(&D_01B00AE0, 0, 0.025f);
-        call_be08(s->sD60, D_01B00A98, D_01B00870, s->s6A0, D_01B006B8, 0);
-        call_bdd0(s->sD60, 0);
-        jecht_beam_motion_start(s->sDD0, s->s570);
-        s->state = 10;
+        ego_vec_init(&scene->scale, &D_01B00A98);
+        scene->scale.v.z = scene->scale.v.y = scene->scale.v.x = 1.0f;
+        scene->scale.v.w = 0.15f;
+        ego_mov_mat_init(&scene->beam, &D_01B00A98, &scene->eyes.node, &scene->scale, &scene->targetPosition);
+        ego_part_init(&scene->beamPart, &D_01B00AB8, &scene->beam.base, D_01B0EA3C, &D_01B0EA10, 1);
+        ego_bg_val_init(&D_01B00AE0, &D_01B00AB8);
+        D_01B00AE0.factors[0] = D_01B00AE0.factors[1] = D_01B00AE0.factors[2] = D_01B00AE0.factors[3] = 0.5f;
+        D_01B00AE0.color[0] = D_01B00AE0.color[1] = D_01B00AE0.color[2] = 0.5f;
+        ego_bg_val_start_fade(&D_01B00AE0, 0, 0.025f);
+        ego_se_init(&scene->beamSe, &D_01B00A98, &D_01B00870, &scene->eyes.node, D_01B006B8, 0);
+        ego_se_start(&scene->beamSe, 0);
+        jecht_beam_motion_start(&scene->motion, &scene->caster);
+        scene->state = 10;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10:
-        s->timer = 25;
-        s->state = 11;
+        scene->timer = 25;
+        scene->state = 11;
     case 11:
-        if (s->timer > 0) {
+        if (scene->timer > 0) {
             break;
         }
-        call_7e80(s->s670, D_01B00A98);
-        {
-            float f204 = 2.0400002f;
-            void *p6A0 = s->s6A0;
-            s->f690 = 1.0f;
-            s->f694 = 1.0f;
-            s->f698 = 1.0f;
-            s->f69C = f204;
-            __asm__("" : "+r"(p6A0) : "f"(f204) : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            { void *p610 = s->s610; call_2a90(s->sA00, D_01B00A98, p610, s->s670, p6A0); }
-        }
-        call_c678_b(s->sC60, D_01B00AB8, s->sA00, D_01B0EA3C, D_01B0EA10, 0);
+        ego_vec_init(&scene->hitScale, &D_01B00A98);
+        scene->hitScale.v.z = scene->hitScale.v.y = scene->hitScale.v.x = 1.0f;
+        scene->hitScale.v.w = 2.0400002f;
+        ego_mov_mat_init(&scene->hit, &D_01B00A98, &scene->targetPosition, &scene->hitScale, &scene->eyes.node);
+        ego_part_init(&scene->hitPart, &D_01B00AB8, &scene->hit.base, D_01B0EA3C, &D_01B0EA10, 0);
         MsSetDamage(D_01B006C0, D_01B006D0, 0);
-        {
-            void *context = D_01B006B8;
-            call_be08(s->sD98, D_01B00A98, D_01B00870, s->s610, context, 1);
-        }
-        call_bdd0(s->sD98, 0);
-        set_ae0(&D_01B00AE0, 0.0f, 0.1f, 1.0f);
-        call_73d8(&D_01B00AE0, 0, 0.015f, 1.0f);
-        s->state = 0x2710;
+        ego_se_init(&scene->hitSe, &D_01B00A98, &D_01B00870, &scene->targetPosition, D_01B006B8, 1);
+        ego_se_start(&scene->hitSe, 0);
+        D_01B00AE0.currentAmbient[0] = D_01B00AE0.currentAmbient[1] = D_01B00AE0.currentAmbient[3] = 0.0f;
+        D_01B00AE0.currentColor[0] = D_01B00AE0.currentColor[1] = 0.0f;
+        D_01B00AE0.currentColor[2] = D_01B00AE0.currentAmbient[2] = 0.1f;
+        D_01B00AE0.factors[0] = D_01B00AE0.factors[1] = D_01B00AE0.factors[2] = D_01B00AE0.factors[3] = 1.0f;
+        D_01B00AE0.color[0] = D_01B00AE0.color[1] = D_01B00AE0.color[2] = 1.0f;
+        ego_bg_val_start_fade_with_threshold(&D_01B00AE0, 0, 0.015f, 1.0f);
+        scene->state = 10000;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0x2710:
-        if (s->wDE8 == 0x4E20) {
-            d0 = s->s30;
-            EgoNode_detach(&d0);
-            d1 = s->s30;
-            func_01B02F88(&d1);
-            d2 = s->s570;
-            func_01B045D0(&d2);
-            d3 = s->s570;
-            func_01B044C8(&d3);
-            d4 = task->p0;
-            EgoListItm_unlink(&d4);
+    case 10000:
+        if (scene->motion.state == 20000) {
+            ego_tgts_restore(&scene->targets);
+            ego_tgts_detach(&scene->targets);
+            ego_chr_detach(&scene->caster);
+            ego_chr_restore(&scene->caster);
+            ego_task_unlink(call->task);
         }
         break;
     }
 
-    s->timer--;
-    s->w1C++;
+    scene->timer--;
+    scene->frames++;
 }
