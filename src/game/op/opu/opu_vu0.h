@@ -171,6 +171,7 @@ static inline void vu0m_normalize_basis(void *m)
 /* ---- plain copies ---- */
 
 /*   OPU_LOAD_TEX0(value, p)               value = the u64 at p, which is only aligned to 2 bytes
+ *                                         (value is written first; the in/out operand "+r" is only what gives retail's register)
  *   OPU_ZERO_PARAMS(sub)                  both parameter vectors of sub = 0
  *   OPU_ZERO_MOTION(sub)                  both velocities and both accelerations of sub = 0
  *   OPU_COPY_PARAM_TO_PART(part, sub, q)  part->pos = sub->params[0], q is a 128-bit variable
@@ -189,7 +190,7 @@ static inline void vu0m_normalize_basis(void *m)
                      "lh       $3, 6(%1)\n\t" \
                      "pextlh   $2, $3, $2\n\t" \
                      "pextlh   %0, $2, %0" \
-                     : "=&r"(value) \
+                     : "+r"(value) \
                      : "r"(p) \
                      : "$2", "$3", "memory")
 #define OPU_ZERO_PARAMS(sub) \
@@ -270,7 +271,8 @@ static inline void vu0m_fill_4w(void *p, u32 v)
  *   OPU_COLOR_PACK(rgba)                  rgba = $vf31 limited to 0..255 as four bytes
  *   OPU_COLOR_PACK_IN_PLACE(v)            the same in two statements, v comes in with the bits of 255.0f
  *   OPU_COLOR_STORE_UNIT(th)              result vector 0 of th = $vf31 / 128 limited to 0..1
- *   OPU_PACK_COLOR(rgba, sub)             rgba = sub->params[1] limited to 0..255 as four bytes, in single statements */
+ *   OPU_PACK_COLOR(rgba, sub)             rgba = sub->params[1] limited to 0..255 as four bytes, in single statements.
+ *                                         rgba is written first; the in/out operand "+r" is only what gives retail's register */
 #if VU0_ASM
 #define OPU_COLOR_LOAD_PARAM(sub, n) \
     __asm__ volatile("lqc2 $vf31, 0x30 + 0x10 * " #n "(%0)" : : "r"(sub) : "memory")
@@ -335,9 +337,10 @@ static inline void vu0m_fill_4w(void *p, u32 v)
     __asm__ volatile("vminii.xyzw $vf31, $vf31, I"); \
     __asm__ volatile("vmax.xyzw $vf31, $vf31, $vf30"); \
     __asm__ volatile("vftoi0.xyzw $vf31, $vf31"); \
-    __asm__ volatile("qmfc2.ni %0, $vf31" : "=r"(rgba)); \
-    __asm__ volatile("ppach %0, $0, %1" : "=r"(rgba) : "r"(rgba)); \
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(rgba) : "r"(rgba)); \
+    __asm__ volatile("qmfc2.ni %0, $vf31\n" \
+                     "ppach    %0, $0, %0\n" \
+                     "ppacb    %0, $0, %0" \
+                     : "+r"(rgba)); \
 } while (0)
 #else
 static inline void vu0m_color_shade(const void *color)

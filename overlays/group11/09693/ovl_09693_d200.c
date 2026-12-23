@@ -1,123 +1,79 @@
-#include "p6_short_visit.h"
-#include "ovl_resident.h"
+#include "../09622/ego_chr_ovr.h"
+#include "ffx/model_draw_types.h"
 #include "externs.h"
+#include "ovl_resident.h"
+#include "p6_short_visit.h"
 
-typedef struct EgoChrOvr EgoChrOvr;
-
-struct EgoChrOvr {
-    EgoClass *klass;
-    EgoChrOvr *prev;
-    EgoChrOvr *next;
-    EgoChrOvr *tail;
-    EgoChrOvr *head;
-    EgoChrOvr *parent;
-    u16 nchild;
-    u8 b1A;
-    u8 b1B;
-    u8 pad1C[4];
-    u8 f20[0x4C];
-    u8 *p6C;
-    void *p70;
-    void *p74;
-    u32 w78;
-    u8 pad7C[0x1C];
-    s32 w98;
-    s32 w9C;
-    u8 padA0[4];
-    u16 hA4;
-    u16 hA6;
-    u16 hA8;
-    s16 hAA;
-};
-
+/* An OpMdDrawReq, with the plain members that this function sets. */
 typedef struct {
-    EgoChrOvr *node;
-    u8 flag4;
-    u8 stamp5;
-} CtxD200;
-
-typedef struct {
-    s32 w00;
-    void *p04;
-    u16 h08;
-    u16 pad0A;
-    s32 w0C;
-    s32 w10;
-    s32 w14;
-    u32 w18;
-    s32 w1C;
-    float *p20;
-    float *p24;
-    float *p28;
-    float *p2C;
-    u32 pad30;
-    u32 p34;
-    void *p38;
-    void *p3C;
-    s32 w40;
-    s32 w44;
+    s32 flags;
+    void *workBuffer;
+    u16 drawId;
+    u8 pad0A[2];
+    u32 textureOffsets;
+    s32 u, v;                   /* 0x10 16.16 */
+    u32 color;                  /* 0x18 */
+    u32 specular;
+    EgoFloat4 *matrix;          /* 0x20 */
+    EgoFloat4 *lightColors, *lightPositions;
+    EgoFloat4 *localMatrix;
+    void *viewMatrix;           /* 0x30 */
+    u8 *packet;
+    void *points, *normals;     /* 0x38 */
+    u32 unk40;                  /* 0x40 */
+    EgoFloat4 *secondMatrix;
     u8 pad48[0x28];
-} PktD200;
+} ChrOvrDraw;
 
-extern u32 D_01B00048;
+extern u8 *D_01B00048;                  /* next packet */
 
-int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
-extern void EgoNode_detach(void *);
-extern void func_01B0D1F8(void *);
+extern sptr op1_mdc_ref_nolight(void *model, OpMdDrawReq *req, void *matrix, void *camera, void *screen,
+                                const Oef2Texture *texture, float scale, void *localMatrix);
+extern void EgoChrOvr_free(void *);
 
-void EgoChrOvr_visit(CtxD200 *s1) {
-    float mat[16];
-    u8 pad40[0x10];
-    PktD200 pkt;
-    void *mC0[1];
-    void *mC4[1];
-    EgoChrOvr *s2 = s1->node;
-    (void)pad40;
+static __inline__ void ego_chr_ovr_free(EgoChrOvr *overlay)
+{
+    EgoChrOvr *m = overlay;
+    EgoChrOvr_free(&m);
+}
 
-    if (s2->b1A == s1->stamp5) {
-        s1->flag4 = 0;
-    } else {
-        EgoChrOvr *s0 = s2->head;
-        while (s0 != s2) {
-            s1->node = s0;
-            s0 = s0->next;
-            s1->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)s1);
-        }
-        s1->node = s2;
-        s2->b1A = s1->stamp5;
-        s1->flag4 = 1;
-    }
+void EgoChrOvr_visit(EgoShortVisit *visit)
+{
+    EgoFloat4 matrix[4];
+    EgoFloat4 unused; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
+    ChrOvrDraw request;
 
-    if (s1->flag4 & 1) {
-        EgoChrOvr *n = s1->node;
-        if (n->hAA-- <= 0) {
-            if (*((u8 *)&n->w78 + 3) != 0) {
-                pkt.w00 = 0x1C;
-                pkt.w1C = 0;
-                pkt.w0C = 0;
-                pkt.h08 = 0x48;
-                pkt.w10 = n->w98;
-                pkt.p04 = g_SgPacketPtr;
-                pkt.w14 = n->w9C;
-                pkt.p38 = 0;
-                pkt.w18 = n->w78;
-                pkt.p3C = 0;
-                pkt.w40 = 0;
-                sceVu0MulMatrix(mat, D_01B00920, n->p6C + 0xA0);
+    EgoVisitShortChildren(visit);
+    if (visit->done & 1) {
+        EgoChrOvr *overlay = (EgoChrOvr *)visit->cur;
 
-                pkt.p34 = D_01B00048;
-                pkt.p20 = mat;
-                pkt.w44 = 0;
-                pkt.p24 = mat;
-                pkt.p28 = mat;
-                pkt.p2C = mat;
-                D_01B00048 = op1_mdc_ref_nolight(n->p74, &pkt, n->p6C + 0xA0, 0, 0, n->p70, 0.0f, n->f20);
+        if (overlay->delay-- <= 0) {
+            if (((u8 *)&overlay->color)[3] != 0) {
+                request.flags = 0x1C;
+                request.specular = 0;
+                request.textureOffsets = 0;
+                request.drawId = 0x48;
+                request.u = overlay->offsetU;
+                request.workBuffer = g_SgPacketPtr;
+                request.v = overlay->offsetV;
+                request.points = 0;
+                request.color = overlay->color;
+                request.normals = 0;
+                request.unk40 = 0;
+                sceVu0MulMatrix(matrix, D_01B00920, overlay->transform->mA0);
+
+                request.packet = D_01B00048;
+                request.matrix = matrix;
+                request.secondMatrix = 0;
+                request.lightColors = matrix;
+                request.lightPositions = matrix;
+                request.localMatrix = matrix;
+                D_01B00048 = (u8 *)op1_mdc_ref_nolight(overlay->model, (OpMdDrawReq *)&request, overlay->transform->mA0, 0, 0,
+                                                       overlay->texture, 0.0f, overlay->matrix);
             }
-            if (n->hA4 & 0x10) {
-                mC0[0] = n;
-                EgoNode_detach(mC0);
-                mC4[0] = n;
-                func_01B0D1F8(mC4);
+            if (overlay->flags & 0x10) {
+                ego_node_detach(&overlay->node);
+                ego_chr_ovr_free(overlay);
             }
         }
     }

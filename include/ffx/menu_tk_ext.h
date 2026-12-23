@@ -122,4 +122,16 @@ int ChN_DataDispose(int, int);
 int Ch_DataRead(int);
 
 
+/* The setup shared by the list windows: cursor on the first row, callbacks and drawing layer. */
+static __inline__ void TkMenuInitWindow(Task *t, MenuWindowCallback update, MenuWindowCallback draw, MenuWindowCloseCheck canClose, int layer)
+{
+    t->selection = 0;
+    t->firstRow = 0;
+    t->targetRow = 0;
+    t->update = update;
+    t->draw = draw;
+    t->canClose = canClose;
+    t->layer = layer;
+}
+
 #endif

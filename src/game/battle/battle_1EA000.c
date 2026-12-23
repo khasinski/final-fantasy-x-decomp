@@ -920,7 +920,6 @@ int Native_70ff_btlSetDeltaTarget(Actor *a) {
     return v;
 }
 
-/* DEBT(CAST): explicit width views follow the existing shared interfaces. */
 s32 Native_7109_btlSetAppear(Actor *actor, AtelOpState *unused, ScriptCtx *script)
 {
     BtlChr *chr;
@@ -934,10 +933,10 @@ s32 Native_7109_btlSetAppear(Actor *actor, AtelOpState *unused, ScriptCtx *scrip
     count = 0;
     id = 0;
     actor_id = *AtelGetBattleIdAdrs2(actor);
-    MsGetChr((s32) actor_id);
+    MsGetChr(actor_id);
     value = AtelPopStackFloat(actor, script);
     kind = AtelPopStackInteger(actor, script);
-    mask = MsGetChrBit((s32) actor_id, AtelPopStackInteger(actor, script), 0, 1);
+    mask = MsGetChrBit(actor_id, AtelPopStackInteger(actor, script), 0, 1);
     do
     {
         if ((mask >> id) & 1)

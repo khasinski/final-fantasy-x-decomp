@@ -644,7 +644,7 @@ float Math_CrossHeightGap(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
     x2 -= x0;
     z2 -= z0;
     if (t != 0.0f) {
-        t = (x2 * dz1 - (ret = dx1 * z2)) / t; /* DEBT(FAKE): ret doubles as the product temporary */
+        t = (x2 * dz1 - dx1 * z2) / t;
         if (dx1 != 0.0f) {
             s = (dx2 * t + x2) / dx1;
         } else {

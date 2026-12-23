@@ -553,8 +553,6 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
     void *p;
     int i;
     T6_LtPt *src;
-    T6_LtPt *d;
-    T6_LtPt *s;
     float f0;
 
     u8 interval;
@@ -602,13 +600,9 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
         memset(p, 1, shape->vc);
         src = omdVertices(shape);
         for (i = 0; i < shape->vc; i++) {
-            /* DEBT(CAST): EE GCC needs the byte offset first in both vertex address additions. */
-            u32 offset = i * sizeof(*src);
-            s = (T6_LtPt *)(offset + (uptr)src);
-            d = (T6_LtPt *)(offset + (uptr)work->vertices);
-            d->x = s->x;
-            d->y = s->y;
-            d->z = s->z;
+            work->vertices[i].x = src[i].x;
+            work->vertices[i].y = src[i].y;
+            work->vertices[i].z = src[i].z;
         }
     }
     sceVu0UnitMatrix(work->matrix);

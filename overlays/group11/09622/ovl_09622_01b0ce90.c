@@ -1,88 +1,64 @@
+#include "ego_chr_ovr.h"
 #include "ffx/model_work.h"
-#include "common.h"
-
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x58];
-    void *p58;
-} ChrCE90;
 
 typedef struct {
-    u32 w0;
-    u32 w4;
-} Sub70_CE90;
+    EgoChrOvr *overlay;
+    float unk04, unk08, unk0C, unk10;
+} ChrOvrFadeRange;
 
+/* Arguments of EgoChrOvr_build_mdc, see ego_chr_ovr_build_mdc. */
 typedef struct {
-    u8 pad00[0x68];
-    ChrCE90 *p68;     /* 0x68 */
-    u8 pad6C[0x04];   /* 0x6C */
-    Sub70_CE90 *p70;  /* 0x70 */
-    void *p74;        /* 0x74 */
-    u8 pad78[0x04];   /* 0x78 */
-    float f7C;        /* 0x7C */
-    float f80;        /* 0x80 */
-    float f84;        /* 0x84 */
-    float f88;        /* 0x88 */
-    u8 pad8C[0x18];   /* 0x8C */
-    u16 fA4;          /* 0xA4 */
-} NodeCE90;
+    EgoChrOvr *overlay;
+    void *buffer;
+    int size;                   /* of the buffer, then of the model in it */
+    int unk0C, unk10;
+    int mode;                   /* 0x14 */
+    void *work;                 /* 0x18 */
+    int hidden;                 /* 0x1C */
+} ChrOvrBuild;
 
-typedef struct {
-    NodeCE90 *node;
-    float f04;
-    float f08;
-    float f0C;
-    float f10;
-} MsgCEA8;
-
-typedef struct {
-    NodeCE90 *node; /* 0x00 */
-    void *p04;      /* 0x04 */
-    int f08;        /* 0x08 */
-    u8 pad0C[0x08]; /* 0x0C */
-    int f14;        /* 0x14 */
-    void *work;        /* 0x18 */
-    int f1C;        /* 0x1C */
-} MsgCEE0;
-
-struct Chr;
-struct Chr;
-
-void EgoChrOvr_mark_done(NodeCE90 **a0)
+void EgoChrOvr_mark_done(EgoChrOvr **arg)
 {
-    (*a0)->fA4 |= 0x10;
+    (*arg)->flags |= 0x10;
 }
 
-void EgoChrOvr_set_fade_range(MsgCEA8 *a0)
+void EgoChrOvr_set_fade_range(ChrOvrFadeRange *arg)
 {
-    NodeCE90 *n = a0->node;
+    EgoChrOvr *overlay = arg->overlay;
 
-    n->f80 = a0->f04;
-    n->fA4 |= 4;
-    n->f7C = a0->f08;
-    n->f84 = a0->f0C;
-    n->f88 = a0->f10;
+    overlay->unk80 = arg->unk04;
+    overlay->flags |= 4;
+    overlay->unk7C = arg->unk08;
+    overlay->unk84 = arg->unk0C;
+    overlay->unk88 = arg->unk10;
 }
 
-int EgoChrOvr_build_mdc(MsgCEE0 *a0)
+/* One half of the GS register TEX0; the base of the texels is in the first one, the base of the CLUT in the second. */
+static __inline__ u32 tex0_word(Oef2Texture *texture, int index)
 {
-    NodeCE90 *s2 = a0->node;
-    void *s1 = s2->p68->p58;
-    int v1 = op_mdc_size_get(s1, a0->f14, 0);
+    return ((u32 *)&texture->header)[index];
+}
 
-    if (a0->f08 < v1) {
+/* Builds the model with the base addresses of the overlay's texture; nothing happens when the buffer is too small. */
+int EgoChrOvr_build_mdc(ChrOvrBuild *arg)
+{
+    EgoChrOvr *overlay = arg->overlay;
+    struct Chr *chr = overlay->source->chr;
+    int size = op_mdc_size_get(chr, arg->mode, 0);
+
+    if (arg->size < size) {
         return;
     }
-
-    a0->f08 = v1;
-    s2->p74 = a0->p04;
-    Ch_TextureSetImageBase(s1, -1, s2->p70->w0 & 0x3FFF);
-    Ch_TextureSetClutBase(s1, -1, (s2->p70->w4 >> 5) & 0x3FFF);
-    if (a0->f1C != 0) {
-        op_mdc_all_make_delhide(a0->p04, s1, a0->f14, a0->work);
+    arg->size = size;
+    overlay->model = arg->buffer;
+    Ch_TextureSetImageBase(chr, -1, tex0_word(overlay->texture, 0) & 0x3FFF);
+    Ch_TextureSetClutBase(chr, -1, (tex0_word(overlay->texture, 1) >> 5) & 0x3FFF);
+    if (arg->hidden) {
+        op_mdc_all_make_delhide(arg->buffer, chr, arg->mode, arg->work);
     } else {
-        op_mdc_all_make(a0->p04, s1, a0->f14, a0->work);
+        op_mdc_all_make(arg->buffer, chr, arg->mode, arg->work);
     }
-    Ch_TextureSetImageBase(s1, -1, -1);
-    return Ch_TextureSetClutBase(s1, -1, -1);
+    Ch_TextureSetImageBase(chr, -1, -1);
+    return Ch_TextureSetClutBase(chr, -1, -1);
 }

@@ -102,7 +102,7 @@ retry:
                 ego_part_init(&o->eyes[1], &D_01B00B38, &o->eyeTransforms[1], D_01B0FDFC, &D_01B0FDD0, 1);
 
                 o->state = 20;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 20:
@@ -126,7 +126,7 @@ retry:
                 ego_part_init(&o->palm, &D_01B00B38, &o->palmTransform, D_01B0FDFC, &D_01B0FDD0, 3);
 
                 o->state = 30;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 30:
@@ -137,7 +137,7 @@ retry:
             if (o->timer <= 0) {
                 triumphant_grasp_scale_start(&o->grow, &o->hand.base, &o->palmPosition);
                 o->state = 50;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 50:
@@ -176,7 +176,7 @@ retry:
                 ego_part_free(&o->palm);
                 ego_part_stop(&o->palm);
                 o->state = 10000;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         case 10000:

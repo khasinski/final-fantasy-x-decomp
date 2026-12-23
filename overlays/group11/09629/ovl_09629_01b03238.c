@@ -27,7 +27,7 @@ retry:
     case 1:
         if (t->timer <= 0) {
             t->state = 10;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:

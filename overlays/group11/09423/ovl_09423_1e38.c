@@ -129,7 +129,7 @@ retry:
     case 11:
         if (fn_sys_1ce1a8(*(void **)(g_ovl_dat_b50 + 116)) != 0) {
             ctx->state = 20;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -193,7 +193,7 @@ retry:
             break;
         }
         ctx->state = 10000;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10000:
         m_end = arg[0];
