@@ -21,7 +21,7 @@ extern char D_01B07088[];
 extern u8 D_01B07210;
 extern u8 D_01B48760;
 
-extern void func_01B05400(void *, void *, void *);
+extern void blitzoff_spawn_bubble(void *, void *, void *);
 extern int func_01B063F0(char *, ...);
 extern void func_01B06420(char *, ...);
 extern void anim_particle_pool_init(void *, void *, int);
@@ -34,7 +34,7 @@ struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-void func_01B059D8(void)
+void blitzoff_bubble_init(void)
 {
     func_01B063F0(D_01B07068);
     D_01B005F0 = op_oef2_a_get(D_01B004B8, 4, 0);
@@ -45,22 +45,22 @@ void func_01B059D8(void)
     anim_particle_pool_set_forces(&D_01B05130, 0, 0.100000001f, 0.0f);
 }
 
-void func_01B05A88(void)
+void blitzoff_bubble_update(void)
 {
     float pos[4];
 
     Ch_ElemGetPos(D_01B051A0, 0, 0, (struct Vec4 *)pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
-    func_01B05400(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
+    blitzoff_spawn_bubble(&D_01B05130, D_01B005F0, pos);
     anim_particle_pool_update(&D_01B05130);
     D_01B004B0 = anim_particle_pool_draw(&D_01B05130, &D_01B00600, D_01B004B0, 0.0f);
 }
 
-int func_01B05B60(void *a0)
+int blitzoff_effect_init(void *a0)
 {
     func_01B063F0(D_01B07078);
     D_01B004A4 = &D_01B48760;

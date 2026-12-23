@@ -42,7 +42,7 @@ int func_01B00A18(void)
     return 1;
 }
 
-void func_01B00A20(Slot80 *p)
+void home_pyrefly_mini_init(Slot80 *p)
 {
     int r;
     float s;
@@ -62,7 +62,7 @@ void func_01B00A20(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B00B28(Slot80 *p)
+int home_pyrefly_mini_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -71,7 +71,7 @@ int func_01B00B28(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00BB0(Slot80 *p)
+int home_pyrefly_mini_close(Slot80 *p)
 {
     func_01B01570(D_01B01910, D_01B008F4);
     g_PppCurrentHeapMgr = &D_01B005B8;
@@ -79,13 +79,13 @@ int func_01B00BB0(Slot80 *p)
     return 1;
 }
 
-int func_01B00C00(void)
+int home_pyrefly_fade_init(void)
 {
     D_01B00A08 = 0.0f;
     return 1;
 }
 
-int func_01B00C10(void)
+int home_pyrefly_fade_update(void)
 {
     D_01B00A08 += 1.0f / 120.0f;
     if (D_01B00A08 >= 1.0f) {
@@ -95,7 +95,7 @@ int func_01B00C10(void)
     return 1;
 }
 
-void func_01B00C70(Slot80 *p)
+void home_pyrefly_spinball_init(Slot80 *p)
 {
     func_01B01570(D_01B01928, D_01B008F4);
     g_PppCurrentHeapMgr = &D_01B005B8;
@@ -115,7 +115,7 @@ void func_01B00C70(Slot80 *p)
     Ch_DrawSetSituation(D_01B008F0, 1);
 }
 
-int func_01B00D50(Slot80 *p)
+int home_pyrefly_spinball_update(Slot80 *p)
 {
     Ch_DrawMainSituation(1);
     op_zbuf_fill(0);
@@ -126,7 +126,7 @@ int func_01B00D50(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00DE8(Slot80 *p)
+int home_pyrefly_spinball_close(Slot80 *p)
 {
     func_01B01570(D_01B01940, D_01B008F4);
     Ch_DrawSetSituation(D_01B008F0, 0);
@@ -135,7 +135,7 @@ int func_01B00DE8(Slot80 *p)
     return 1;
 }
 
-int func_01B00E48(int a0)
+int home_pyrefly_effect_init(int a0)
 {
     func_01B01570(D_01B01958);
     D_01B005A4 = D_01B2EF90;

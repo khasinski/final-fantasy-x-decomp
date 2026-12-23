@@ -35,7 +35,7 @@ extern void op_oef2_tex_clut_cue_trans(int);
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B05E00(void)
+int blitzoff_effect_update(void)
 {
     if (Sg_GetCurExecFrames() == 0 || D_01B004A0 == 0) {
         return 0;

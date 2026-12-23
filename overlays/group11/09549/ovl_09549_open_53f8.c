@@ -24,7 +24,7 @@ int func_01B053F8(void)
     return 1;
 }
 
-void func_01B05400(void *a0, void *a1, float *a2)
+void blitzoff_spawn_bubble(void *a0, void *a1, float *a2)
 {
     AnimatedParticle *p;
 
@@ -42,7 +42,7 @@ void func_01B05400(void *a0, void *a1, float *a2)
     p->anim.scale = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f * 0.100000001f;
 }
 
-void func_01B05588(void)
+void blitzoff_spinball_init(void)
 {
     func_01B063F0(D_01B07008, D_01B051A4);
     g_PppCurrentHeapMgr = &D_01B004C0;

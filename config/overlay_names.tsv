@@ -3268,3 +3268,22 @@ overlays/group11/09542/ovl_09542.c	func_01B00A70	bevelle_fayth_ripple_init	Logs 
 overlays/group11/09542/ovl_09542.c	func_01B00B40	bevelle_fayth_ripple_update	Steps Fayth light ripple PPP slot paired with s1_hamon_close in 09542
 overlays/group11/09542/ovl_09542.c	func_01B00BC8	bevelle_fayth_ripple_close	Logs s1_hamon_close and frees Fayth light ripple PObject in 09542
 overlays/group11/09542/ovl_09542.c	func_01B00C18	bevelle_fayth_effect_init	Logs op_effect_init, initializes PPP and TtRings for 09542 Bevelle Fayth Light
+overlays/group11/09549/ovl_09549_open_53f8.c	func_01B05400	blitzoff_spawn_bubble	Allocates underwater bubble AnimatedParticle around blitzball in 09549
+overlays/group11/09549/ovl_09549_open_53f8.c	func_01B05588	blitzoff_spinball_init	Logs scene_spnball_init and starts spinning blitzball PPP part in 09549
+overlays/group11/09549/ovl_09549_next_free0.c	func_01B05768	blitzoff_spinball_close	Frees spinning blitzball PObject and logs s1_spinball_close in 09549
+overlays/group11/09549/ovl_09549_open_57b0.c	func_01B057B0	blitzoff_ballup_init	Logs scene_ballup_init and starts rising blitzball PPP part in 09549
+overlays/group11/09549/ovl_09549_next_free1.c	func_01B05990	blitzoff_ballup_close	Frees rising blitzball PObject and logs s2_ballup_close in 09549
+overlays/group11/09549/ovl_09549_open_59d8.c	func_01B059D8	blitzoff_bubble_init	Logs s2_bubble_init and initializes blitzball bubble particle pool in 09549
+overlays/group11/09549/ovl_09549_open_59d8.c	func_01B05A88	blitzoff_bubble_update	Tracks blitzball bone 0, emits bubbles, and updates/draws particle pool in 09549
+overlays/group11/09549/ovl_09549_open_59d8.c	func_01B05B60	blitzoff_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds MC_monster1 in 09549
+overlays/group11/09549/ovl_09549_open_5d48.c	func_01B05E00	blitzoff_effect_update	Main frame loop stepping 09549 Blitzoff TtRings and terminating on finish
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00A20	home_pyrefly_mini_init	Logs s0_minigenko_init and starts mini pyrefly PPP part in 09580
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00B28	home_pyrefly_mini_update	Steps mini pyrefly PPP slot paired with s0_minigenko_close in 09580
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00BB0	home_pyrefly_mini_close	Logs s0_minigenko_close and frees mini pyrefly PObject in 09580
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00C00	home_pyrefly_fade_init	Resets 120-frame fade progress D_01B00A08 = 0.0f in 09580
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00C10	home_pyrefly_fade_update	Advances fade progress D_01B00A08 by 1/120 each frame up to 1.0f in 09580
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00C70	home_pyrefly_spinball_init	Logs scene_spinball_init and starts spinning orb PPP part in 09580
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00D50	home_pyrefly_spinball_update	Calls Ch_DrawMainSituation(1), clears Z-buf, and steps spinning orb PPP slot in 09580
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00DE8	home_pyrefly_spinball_close	Logs s0_spinball_close, resets Ch_DrawSetSituation, and frees spinning orb PObject in 09580
+overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00E48	home_pyrefly_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds MC_monster1 in 09580
+overlays/group11/09580/ovl_09580_next_b_scene_b.c	func_01B01058	home_pyrefly_effect_update	Main frame loop stepping 09580 Home Pyrefly TtRings under Atel flags

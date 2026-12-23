@@ -37,7 +37,7 @@ int func_01B00F98(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B01058(void)
+int home_pyrefly_effect_update(void)
 {
     if (D_01B005A0 == 0) {
         return 0;
