@@ -1163,6 +1163,7 @@ void MenuItem_TargetWindowDraw(Task *t)
     int w1;
     int w2;
     register int y __asm__("$21");
+    int top;
     int i;
 
     TkVU1SyncPath();
@@ -1203,21 +1204,18 @@ void MenuItem_TargetWindowDraw(Task *t)
         iconPt = *(TkPt24DCD0 *)g_TkMenuTargetIconPosB;
     }
     if (count >= 9) {
-        int c9 = count - 9;
-        register int base_y __asm__("$4") = 0x32;
-        register int d __asm__("$3") = c9 * 31;
-        y = base_y - d;
+        top = 0x32 - (count - 9) * 0x1F;
     } else {
-        y = 0x32;
+        top = 0x32;
     }
-    for (i = 0; i < count; i++, y += 0x1F) {
+    for (i = 0, y = top; i < count; i++, y += 0x1F) {
         int blink = 1;
         int chr;
         void *name;
         int shapeId;
         int cur;
         int max;
-        register int sel __asm__("$19");
+        int sel;
         int col;
         int yofs;
 
@@ -1264,8 +1262,9 @@ void MenuItem_TargetWindowDraw(Task *t)
         }
         {
             if (g_TkMenuTargetIsSingle == 1) {
-                sel = g_TkMenuTargetIsSingle;
-                if (i != t->selection) {
+                if (i == t->selection) {
+                    sel = 1;
+                } else {
                     sel = 0;
                 }
             } else {

@@ -1441,18 +1441,14 @@ GsAdPacket *MenuDraw_Bar2(GsAdPacket *q, int n1, int n, TkSpr *src, int x, int y
 
 GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w2)
 {
-    register int rx __asm__("$22") = x; /* DEBT(REG): retain the left edge in s6 across the sprite lookups. */
-    int ry = y;
-    int rw1 = w1;
-    int rw2 = w2;
     TkSpr *s1 = TkMenuGetTableEntry(0x29, &g_TkMenuSpriteTable);
     TkSpr *s2;
     u64 tex;
     GsAdPacket *p2;
 
-    rw1 -= 0x10;
+    w1 -= 0x10;
     s2 = TkMenuGetTableEntry(0x2A, &g_TkMenuSpriteTable);
-    rw2 -= 0x10;
+    w2 -= 0x10;
     tex = TOGetGsRegWord();
     q[0].data = 0x1000000000000001UL;
     q[0].reg = 0xE;
@@ -1464,17 +1460,14 @@ GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w
     p2[0].reg = 0x16;
     p2[1].data = tex;
     p2[1].reg = 0x80808080UL;
-    q = MenuDraw_SpriteP(q, rx, ry, 0x29);
-    q = MenuDraw_BarV(q, rw1, s1, rx + s1->parts[0].w, ry);
+    q = MenuDraw_SpriteP(q, x, y, 0x29);
+    q = MenuDraw_BarV(q, w1, s1, x + s1->parts[0].w, y);
+    x += 0x10 + w1;
+    q = MenuDraw_SpriteP(q, x, y, 0x2A);
+    q = MenuDraw_BarV(q, w2, s2, x + s2->parts[0].w, y);
     {
-        register int t1 __asm__("$3") = rx + 0x10; /* DEBT(REG): form the second segment origin in v1 before adding the width. */
-        rx = t1 + rw1;
-    }
-    q = MenuDraw_SpriteP(q, rx, ry, 0x2A);
-    q = MenuDraw_BarV(q, rw2, s2, rx + s2->parts[0].w, ry);
-    {
-        int t2 = rx + 0x10;
-        return MenuDraw_SpriteP(q, t2 + rw2, ry, 0x2B);
+        int t2 = x + 0x10;
+        return MenuDraw_SpriteP(q, t2 + w2, y, 0x2B);
     }
 }
 
