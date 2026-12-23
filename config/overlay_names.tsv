@@ -3591,3 +3591,29 @@ overlays/group11/09607/ovl_09607_01b044f8.c	func_01B044F8	dark_hellfire_ground_c
 overlays/group11/09607/ovl_09607_01b04550.c	func_01B04550	dark_hellfire_cam_target_y28	Writes camera-local ground XZ and Y=-28 into camera parameter D_01B009F4.
 overlays/group11/09607/ovl_09607_01b04590.c	func_01B04590	dark_hellfire_cam_target_y50	Writes camera-local ground XZ and Y=-50 into camera parameter D_01B00B3C.
 overlays/group11/09607/ovl_09607_01b04590.c	func_01B045D0	dark_hellfire_cam_target_y10	Writes camera-local ground XZ and Y=-10 into camera parameter D_01B00B58.
+overlays/group11/09649/ovl_09649_0c00.c	func_01B01500	hellfire_effect_init	Initializes Hellfire short targets/pools, clears VRAM, faces map center, and cues OEF2 textures and sounds.
+overlays/group11/09649/ovl_09649_0e00.c	func_01B00E00	hellfire_face_map_center	Computes caster-to-map-center yaw and turns caster via MsSetChrTargetDir.
+overlays/group11/09649/ovl_09649_0ed8.c	func_01B00ED8	hellfire_scene_start	Carves Hellfire short work arena, initializes P8 particle manager, arena layout, camera, EffectScript, and tasks.
+overlays/group11/09649/ovl_09649_1008.c	func_01B01008	hellfire_script_task	Steps EffectScript, updates motion and cameras, and frees task once scene finished flag is set.
+overlays/group11/09649/ovl_09649_10b8.c	func_01B010B8	hellfire_particle_task	Steps particle_mgr_update and calls MsEffectTerminate once finished and acknowledged.
+overlays/group11/09649/ovl_09649_1120.c	func_01B01120	hellfire_init_arena_layout	Computes Ifrit facing, front, rear, and ground anchor transforms relative to map center.
+overlays/group11/09649/ovl_09649_01b01318.c	ovl_09649_01b01318	hellfire_init_ground_slab_bounds	Builds rotated slab mesh transform and bounding box from front position and facing angle.
+overlays/group11/09649/ovl_09649_19d0.c	func_01B019D0	hellfire_camera_init	Initializes effect camera slot 0 aligned to Ifrit heading and front position.
+overlays/group11/09649/ovl_09649_1a40.c	func_01B01A40	hellfire_draw_state_init	Initializes Hellfire short scene OMD draw state via InitParticleDraw.
+overlays/group11/09649/ovl_09649_1ae0.c	func_01B01AE0	hellfire_draw_mesh_mtx	Multiplies screen, camera, and model matrices and draws OMD mesh via op1_md_draw.
+overlays/group11/09649/ovl_09649_01b01b88.c	ovl_09649_01b01b88	hellfire_draw_slab_particles	Draws all active rock slab model particles via draw_model_particles.inc.
+overlays/group11/09649/ovl_09649_1ce8.c	func_01B01CE8	hellfire_short_darken_focus_start	Sets Sg_SetFocus depth planes and fades screen gray from 1.0 to 0.5 over 20 frames.
+overlays/group11/09649/ovl_09649_01b01d38.c	func_01B01D38	hellfire_targets_lift_task	Steps lifted target trajectories, rotation, and motion sequences during Hellfire short eruption.
+overlays/group11/09649/ovl_09649_2198.c	func_01B02198	hellfire_targets_lift_start	Computes radial/vertical launch parameters for all targets and enqueues hellfire_targets_lift_task.
+overlays/group11/09649/ovl_09649_23f0.c	func_01B023F0	hellfire_short_origin_flame_start	Starts origin flame particle model 6 at scene->origin with scale 0.18.
+overlays/group11/09649/ovl_09649_2468.c	func_01B02468	hellfire_short_rear_stance_start	Repositions Ifrit to rear anchor and starts screen shake and zoom blur.
+overlays/group11/09649/ovl_09649_2d70.c	func_01B02710	particle_model_inv_cam_mtx	Copies screen/camera matrices and stores inverted camera matrix into model->matrix.
+overlays/group11/09649/ovl_09649_3288.c	func_01B03288	hellfire_slab_emitter_task	Dispatches rock slab emitter phases 0/1/2 and calls hellfire_draw_slab_particles.
+overlays/group11/09649/ovl_09649_3308.c	func_01B03308	hellfire_slab_emitter_start	Captures ground texture via yiRectToOMD_maketex, inits slab emitter, and enqueues emitter and ember tasks.
+overlays/group11/09649/ovl_09649_34a8.c	func_01B034A8	hellfire_slab_emitter_stop	Frees slab emitter update task and releases scene->model.
+overlays/group11/09649/ovl_09649_34f0.c	func_01B034F0	hellfire_target_impact_cb	Applies damage, clears org matrix, triggers damage motion 6 and 3D SE, and marks target finished.
+overlays/group11/09649/ovl_09649_3588.c	func_01B03588	hellfire_targets_fall_start	Starts staggered landing impact models for all targets and ends caster motion sequence.
+overlays/group11/09649/ovl_09649_37e0.c	func_01B037E0	hellfire_rising_embers_update	Spawns up to 3 rising animated ember particles around the target center each frame.
+overlays/group11/09649/ovl_09649_3c20.c	func_01B03C20	hellfire_restore_gray_fade	Fades screen gray transition back from 0.5 to 1.0 over 30 frames.
+overlays/group11/09649/ovl_09649_3c20.c	func_01B03C48	hellfire_targets_center_cam_local	Transforms target center position into camera slot 0 local space via inverse matrix.
+overlays/group11/09649/ovl_09649_3ca0.c	func_01B03CA0	hellfire_update_cam_target_xz	Writes camera-local target center X and Z into camera script parameter table.

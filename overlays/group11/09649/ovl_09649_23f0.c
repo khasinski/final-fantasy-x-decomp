@@ -5,7 +5,7 @@ extern u8 D_01B0B130[];
 extern ParticleScene9649 *D_01B0B1F8;
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 
-void func_01B023F0(void)
+void hellfire_short_origin_flame_start(void)
 {
     ParticleScene9649 *scene = D_01B0B1F8;
     ParticleModel *model = &scene->originModel;

@@ -4,7 +4,7 @@
 extern ParticleScene9649 *D_01B0B1F8;
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B01CE8(void)
+void hellfire_short_darken_focus_start(void)
 {
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);

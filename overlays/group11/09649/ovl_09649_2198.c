@@ -4,7 +4,7 @@
 
 extern ParticleScene9649 *D_01B0B1F8;
 extern ParticleObjectConfig D_01B008F0;
-extern void D_01B01D38(P8Task *);
+extern void hellfire_targets_lift_task(P8Task *);
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern float vec3_distance(float *, float *);
@@ -13,7 +13,7 @@ extern float effect_target_get_yaw(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B02198(void) {
+void hellfire_targets_lift_start(void) {
     float position[4];
     float angles[4];
     ParticleScene9649 *scene = D_01B0B1F8;
@@ -85,7 +85,7 @@ void func_01B02198(void) {
         }
     }
 
-    obj = effect_task_alloc(D_01B01D38);
+    obj = effect_task_alloc(hellfire_targets_lift_task);
     effect_task_enqueue(obj);
     scene->targetTask = obj;
 }

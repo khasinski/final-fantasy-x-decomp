@@ -15,7 +15,7 @@ extern void effect_targets_get_center_pos(float *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void func_01B037E0(void) {
+void hellfire_rising_embers_update(void) {
     float mat[4][4];
     float v0[4];
     float v1[4];

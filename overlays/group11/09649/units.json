@@ -152,7 +152,7 @@
     "discovered_code_bytes": 124,
     "syms": {
       "D_01B0B1F8": "0x01B0B1F8",
-      "func_01B01B88": "0x01B01B88",
+      "hellfire_draw_slab_particles": "0x01B01B88",
       "func_01B02890": "0x01B02890",
       "func_01B02DB8": "0x01B02DB8",
       "func_01B03160": "0x01B03160"
@@ -225,7 +225,7 @@
     "discovered_code_bytes": 52,
     "syms": {
       "D_01B00820": "0x01B00820",
-      "func_01B03C48": "0x01B03C48"
+      "hellfire_targets_center_cam_local": "0x01B03C48"
     }
   },
   {
@@ -250,10 +250,10 @@
       "D_01B10960": "0x01B10960",
       "D_01B88370": "0x01B88370",
       "D_01BA4000": "0x01BA4000",
-      "func_01B01008": "0x01B01008",
-      "func_01B010B8": "0x01B010B8",
-      "func_01B01120": "0x01B01120",
-      "func_01B019D0": "0x01B019D0",
+      "hellfire_script_task": "0x01B01008",
+      "hellfire_particle_task": "0x01B010B8",
+      "hellfire_init_arena_layout": "0x01B01120",
+      "hellfire_camera_init": "0x01B019D0",
       "effect_set_map_color_mod": "0x01B05EC8",
       "effect_task_alloc": "0x01B06658",
       "effect_task_enqueue": "0x01B06820",
@@ -294,7 +294,7 @@
     "syms": {
       "D_01B0B1EC": "0x01B0B1EC",
       "D_01B0B1F8": "0x01B0B1F8",
-      "func_01B01318": "0x01B01318",
+      "hellfire_init_ground_slab_bounds": "0x01B01318",
       "func_01B01568": "0x01B01568",
       "effect_target_get_pos": "0x01B04098",
       "effect_target_get_ground_y": "0x01B044E8",
@@ -369,7 +369,7 @@
     "functions": 1,
     "syms": {
       "D_01B008F0": "0x01B008F0",
-      "D_01B01D38": "0x01B01D38",
+      "hellfire_targets_lift_task": "0x01B01D38",
       "D_01B0B1F8": "0x01B0B1F8",
       "effect_target_get_yaw": "0x01B03F70",
       "effect_target_get_pos": "0x01B04098",
@@ -395,7 +395,7 @@
       "D_01B0B1F8": "0x01B0B1F8",
       "D_01B0B1FC": "0x01B0B1FC",
       "func_01B025D0": "0x01B025D0",
-      "func_01B03288": "0x01B03288",
+      "hellfire_slab_emitter_task": "0x01B03288",
       "effect_task_alloc": "0x01B06658",
       "effect_task_enqueue": "0x01B06820"
     }
@@ -414,7 +414,7 @@
       "D_01B0B130": "0x01B0B130",
       "D_01B0B1D8": "0x01B0B1D8",
       "D_01B0B1F8": "0x01B0B1F8",
-      "func_01B034F0": "0x01B034F0",
+      "hellfire_target_impact_cb": "0x01B034F0",
       "effect_target_get_pos": "0x01B04098",
       "effect_set_other_allies_visible": "0x01B04EA0",
       "effect_target_set_org_mtx": "0x01B05308",
@@ -484,11 +484,11 @@
     "syms": {
       "D_01B0B130": "0x01B0B130",
       "D_01B0B1F8": "0x01B0B1F8",
-      "func_01B01A40": "0x01B01A40",
+      "hellfire_draw_state_init": "0x01B01A40",
       "particle_mgr_get_resource": "0x01B06F38",
       "mtx_rot_zxy": "0x01B07910",
       "mtx_scale_xyz": "0x01B07968",
-      "func_01B01AE0": "0x01B01AE0"
+      "hellfire_draw_mesh_mtx": "0x01B01AE0"
     }
   },
   {
@@ -518,7 +518,7 @@
     "syms": {
       "D_01B008F0": "0x01B008F0",
       "D_01B0B1F8": "0x01B0B1F8",
-      "func_01B01D38": "0x01B01D38",
+      "hellfire_targets_lift_task": "0x01B01D38",
       "effect_target_make_scale_rot_mtx": "0x01B05888",
       "effect_motion_seq_update": "0x01B05B38"
     }
@@ -559,7 +559,7 @@
       "func_002DD128": "0x002DD128",
       "func_002DD270": "0x002DD270",
       "func_002DD998": "0x002DD998",
-      "func_01B02D70": "0x01B02D70",
+      "particle_model_inv_cam_mtx": "0x01B02D70",
       "effect_target_set_damage_motion": "0x01B05428",
       "particle_mgr_start": "0x01B069B8",
       "effect_color_flash_start": "0x01B0A068",

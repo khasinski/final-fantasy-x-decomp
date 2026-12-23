@@ -2,7 +2,7 @@
 
 extern ParticleScene9649 *D_01B0B1F8;
 
-void func_01B01A40(void)
+void hellfire_draw_state_init(void)
 {
     InitParticleDraw(&D_01B0B1F8->draw);
 }

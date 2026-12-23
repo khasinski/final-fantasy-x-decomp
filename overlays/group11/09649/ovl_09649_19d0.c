@@ -6,7 +6,7 @@ extern ParticleScene9649 *D_01B0B1F8;
 extern void effect_camera_init(int);
 extern ParticleMeshTransform *effect_camera_get_slot(int);
 
-void func_01B019D0(void)
+void hellfire_camera_init(void)
 {
     ParticleScene9649 *scene = D_01B0B1F8;
     ParticleMeshTransform *obj;

@@ -5,7 +5,7 @@ extern ParticleScene9649 *D_01B0B1F8;
 extern void effect_task_free(P8Task *);
 extern void particle_mgr_free(void *, void *);
 
-void func_01B034A8(void)
+void hellfire_slab_emitter_stop(void)
 {
     ParticleScene9649 *w = D_01B0B1F8;
     if (w->updateTask != 0) {
