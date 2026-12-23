@@ -4485,3 +4485,32 @@ overlays/group11/09089/ovl_09089_open_1530.c	func_01B01530	spring_tear_init	Star
 overlays/group11/09089/ovl_09089_open_1530.c	func_01B01650	spring_tear_update	Tracks Yuna's face bone matrix with X-pitch rotation and loops tear particle part 1.
 overlays/group11/09089/ovl_09089_open_1858.c	func_01B01858	spring_effect_init	Initializes OEF2 resources, PPP heap, 4 timed rings, and Atel character handles 0/1 for Macalania Spring event.
 overlays/group11/09089/ovl_09089_open_1ac0.c	func_01B01AC0	spring_effect_draw	Drives timed ripple/tear rings from AtelEffectFlags 0..4 and terminates on flag 3.
+overlays/group11/09563/ovl_09563_0a90.c	func_01B00C38	particle_slot_update_view_space	Sets worldViewMatrix equal to worldMatrix (camera-space) and advances the PPP particle slot.
+overlays/group11/09563/ovl_09563_0a90.c	func_01B00CB8	effect_cue_tex_clut_all	Binds an OEF2 resource and cues all textures/CLUTs (0..1000) with flags 0x100.
+overlays/group11/09563/ovl_09563_next_control0.c	func_01B01968	scene_pad_get_held	Returns the current held controller button mask for pad index i.
+overlays/group11/09563/ovl_09563_next_control0.c	func_01B01980	scene_pad_get_released	Returns the newly released controller button mask for pad index i.
+overlays/group11/09563/ovl_09563_next_control0.c	func_01B01998	scene_pad_get_trigger	Returns the newly pressed (trigger) controller button mask for pad index i.
+overlays/group11/09563/ovl_09563_1b50.c	func_01B01B50	scene_camera_update_slot	Steps eye/ref/roll/depth camera tracks and shake for a SceneCamera slot and submits to MsCamera.
+overlays/group11/09711/ovl_09711_2368.c	func_01B02368	scene_camera_update_slot	Steps eye/ref/roll/depth camera tracks and shake for a SceneCamera slot and submits to MsCamera.
+overlays/group11/09563/ovl_09563_01b01d10.c	func_01B02528	effect_camera_set_active	Switches the active SceneCamera slot index (matches canonical effect_camera_set_active in 09711).
+overlays/group11/09563/ovl_09563_next_control1.c	func_01B01D90	effect_camera_get_active_index	Returns the active SceneCamera slot index (matches canonical effect_camera_get_active_index in 09559).
+overlays/group11/09563/ovl_09563_2310.c	func_01B02310	scene_camera_debug_edit_update	Interactive debug camera controller reading pad buttons/triggers and printing camera keyframe parameters via op_num.
+overlays/group11/09559/ovl_09559_01b02d80.c	func_01B02D80	scene_camera_debug_edit_update	Interactive debug camera controller reading pad buttons/triggers and printing camera keyframe parameters via op_num.
+overlays/group11/09563/ovl_09563_3f48.c	func_01B03F48	scene_camera_set_roll_lerp_until	Sets camera slot 0 roll interpolation until target frame (canonical scene_camera_set_roll_lerp_until).
+overlays/group11/09563/ovl_09563_01b03fb0.c	func_01B03FB0	scene_camera_apply_keyframe	Applies eye, ref, depth, and roll tracks from a camera keyframe entry (canonical scene_camera_apply_keyframe).
+overlays/group11/09563/ovl_09563_next_control6.c	func_01B04050	scene_camera_seq_start	Resets the camera frame counter and begins playing a camera keyframe sequence table.
+overlays/group11/09563/ovl_09563_next_control6.c	func_01B04090	scene_camera_seq_stop	Stops the active camera keyframe sequence (canonical scene_camera_seq_stop).
+overlays/group11/09563/ovl_09563_40a0.c	func_01B040A0	scene_camera_seq_step	Advances the camera keyframe sequence each frame and applies the next keyframe on match (canonical scene_camera_seq_step).
+overlays/group11/09563/ovl_09563_4178.c	func_01B04178	event_scene_draw_fb_fade_quad	Queues a fullscreen textured framebuffer quad with the given alpha to fade/blur the cutscene.
+overlays/group11/09563/ovl_09563_4460.c	func_01B04460	event_particle_group_reset	Clears bone indices and active flags on all 12 particle attachment entries in a group.
+overlays/group11/09563/ovl_09563_4460.c	func_01B04498	event_particle_group_bind_chr	Binds a particle group to a character handle looked up by chrno and stores its yaw angle.
+overlays/group11/09563/ovl_09563_4500.c	func_01B04500	event_particle_group_update	Updates all 12 particle entries in a group across bone-pos, bone-matrix, and view-space attachment modes.
+overlays/group11/09563/ovl_09563_47c8.c	func_01B047C8	event_hide_all_chr_effects	Hides character effects on every active character handle via Ch_SetHideEffect(h, 1).
+overlays/group11/09563/ovl_09563_47c8.c	func_01B04820	event_show_all_chr_effects	Restores character effects on every active character handle via Ch_SetHideEffect(h, 0).
+overlays/group11/09563/ovl_09563_4878.c	func_01B04878	event_scene_ovl_init	Initializes both particle groups, binds character 0x20EE, cues OEF2 textures, and initializes cutscene camera.
+overlays/group11/09563/ovl_09563_01b04968.c	func_01B04968	vec3_rotate_yaw_neg90	Rotates a 3D vector around Y by (-yaw - 0x4000) via pppGetRotMatrixY.
+overlays/group11/09563/ovl_09563_01b04968.c	func_01B049C0	event_particle_entry_start	Configures attachment mode, bones, offset, and starts a PPP particle slot in an event group entry.
+overlays/group11/09563/ovl_09563_01b04968.c	func_01B04A10	event_particle_entry_stop	Frees an active PPP particle slot in an event group entry and clears its active flag.
+overlays/group11/09563/ovl_09563_01b04968.c	func_01B04A58	event_particle_groups_clear_heap	Clears active flags across both 12-entry particle groups and resets the PPP heap.
+overlays/group11/09563/ovl_09563_01b04968.c	func_01B04AC0	event_scene_ovl_update	Main AtelEffectFlag-driven timeline update spawning bone-attached cutscene effects, camera cutaways, and cleanup.
+overlays/group11/09563/ovl_09563_01b04968.c	func_01B056C8	event_scene_ovl_draw	Updates both cutscene particle groups and renders timed flash/framebuffer-fade overlays each frame.

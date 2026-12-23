@@ -40,7 +40,7 @@ void particle_slot_update_active(Slot80 *o)
     }
 }
 
-void func_01B00C38(Slot80 *o)
+void particle_slot_update_view_space(Slot80 *o)
 {
     pppSetMatrix(o);
     sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppWorldMatrix);
@@ -51,7 +51,7 @@ void func_01B00C38(Slot80 *o)
     }
 }
 
-void func_01B00CB8(void *res)
+void effect_cue_tex_clut_all(void *res)
 {
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);

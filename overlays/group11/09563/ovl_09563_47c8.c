@@ -5,7 +5,7 @@
 extern int op_get_chrhd_all_list(int *);
 
 
-void func_01B047C8(void)
+void event_hide_all_chr_effects(void)
 {
     int buf[256];
     int n = op_get_chrhd_all_list(buf);
@@ -15,7 +15,7 @@ void func_01B047C8(void)
     }
 }
 
-void func_01B04820(void)
+void event_show_all_chr_effects(void)
 {
     int buf[256];
     int n = op_get_chrhd_all_list(buf);

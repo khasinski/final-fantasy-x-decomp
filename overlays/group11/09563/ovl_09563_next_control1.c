@@ -3,7 +3,7 @@
 extern int D_01B07018;
 extern SceneCamera D_01B07020[];
 
-int func_01B01D90(void)
+int effect_camera_get_active_index(void)
 {
     return D_01B07018;
 }

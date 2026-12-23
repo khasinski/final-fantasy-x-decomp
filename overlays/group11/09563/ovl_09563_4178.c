@@ -29,7 +29,7 @@ typedef struct {
 extern Pkt5F60 D_01B05F60;
 extern void func_01B04108(void);
 
-void func_01B04178(u32 alpha)
+void event_scene_draw_fb_fade_quad(u32 alpha)
 {
     s32 idx;
     u8 *p = (u8 *)Sg_GetDBuffDC(&idx);

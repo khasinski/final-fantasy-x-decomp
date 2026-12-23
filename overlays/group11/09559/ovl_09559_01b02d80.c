@@ -54,7 +54,7 @@ static inline void wrap_add(float *p, float d)
     *p = v;
 }
 
-#define SHARED_FN func_01B02D80
+#define SHARED_FN scene_camera_debug_edit_update
 #define SHARED_S1 func_01B023D8
 #define SHARED_S2 func_01B02408
 #define SHARED_S3 D_01B0B520
