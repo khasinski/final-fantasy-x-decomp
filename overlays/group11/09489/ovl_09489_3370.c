@@ -236,7 +236,7 @@ again:
                 MsSetChrVisible(s->hidden[k], 0);
         }
         s->state = 80;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 80: {
         VectorNode_09489_3370 *scale = &D_01B01140[1];
         ComponentTransformNode *transform = &D_01B01270;
@@ -255,7 +255,7 @@ again:
     case 81:
         if (s->frame >= 122) {
             s->state = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10: {
@@ -325,7 +325,7 @@ again:
         call_EgoNode_detach(&D_01B01210);
         call_func_01B04118(&D_01B01210);
         s->state = 10000;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:
         call_EgoListItm_unlink(u->node);
         break;

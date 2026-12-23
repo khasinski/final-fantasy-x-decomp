@@ -144,7 +144,7 @@ top:
         ego_se_start(&scene->beamSe, 0);
         jecht_beam_motion_start(&scene->motion, &scene->caster);
         scene->state = 10;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10:
         scene->timer = 25;
         scene->state = 11;
@@ -167,7 +167,7 @@ top:
         D_01B00AE0.color[0] = D_01B00AE0.color[1] = D_01B00AE0.color[2] = 1.0f;
         ego_bg_val_start_fade_with_threshold(&D_01B00AE0, 0, 0.015f, 1.0f);
         scene->state = 10000;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:
         if (scene->motion.state == 20000) {
             ego_tgts_restore(&scene->targets);
