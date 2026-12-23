@@ -396,7 +396,7 @@ loop:
             ego_part_free(&D_01B061D0[0]);
             work->stateFrames = 0;
             work->state = 50;
-            goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 50:
@@ -408,17 +408,17 @@ loop:
         /* fallthrough */
     case 52:
         work->state = 40;
-        goto loop; /* DEBT(GOTO): state-machine redispatch */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 40:
         if (op_oef2_tex_clut_cue_check(2) == 0) {
             work->state++;
-            goto loop; /* DEBT(GOTO): state-machine redispatch */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 41:
         work->stateFrames = 0;
         work->state = 70;
-        goto loop; /* DEBT(GOTO): state-machine redispatch */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 70:
         if (work->stateFrames >= 34) {
             op_et_bindeff(target->chr);
@@ -517,7 +517,7 @@ loop:
         targetPosition->v.z -= work->speedZ;
         if (work->stateFrames >= 30) {
             work->state = 90;
-            goto loop; /* DEBT(GOTO): state-machine redispatch */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }
@@ -630,7 +630,7 @@ loop:
     case 96:
         if (work->stateFrames >= 125) {
             work->state = 10000;
-            goto loop; /* DEBT(GOTO): state-machine redispatch */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

@@ -216,7 +216,7 @@ loop:
     case 97:
         if (work->stateFrames >= 125) {
             work->state = 10000;
-            goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:
