@@ -106,7 +106,7 @@ void TOTransImageHL(const void *addr, int dbp, int psm, int x, int y, int w, int
         size = w * (h << 2);
         break;
     case 1:
-        size = w * ((h << 1) + h); /* DEBT(ORDER): h scaled first (as shifts) so it is not folded into w * h */
+        size = w * ((h << 1) + h);
         break;
     case 2:
     case 10:

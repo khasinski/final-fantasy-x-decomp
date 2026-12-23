@@ -575,29 +575,13 @@ Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck cb, u8 **labels, u8 **help, 
     }
 
     if (cnt >= 2) {
-        register s32 available __asm__("$2") = o->width; /* DEBT(REG): hold the available width in v0 for the division. */
-        s32 s = total + 0x60;
-        register s32 g __asm__("$3"); /* DEBT(REG): retain the spacing quotient in v1 through clamping. */
-        available -= s;
-        g = available / (cnt - 1);
-        o->choiceSpacing = g;
-        if ((u16)g >= 0x20) {
-            if ((u16)g > 0x80) {
-                goto set80; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-            __asm__("" :: "r"(g)); /* DEBT(ORDER): keep the in-range quotient live through the upper bound check. */
-            goto reg; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        g = 0x20;
-        goto store; /* DEBT(GOTO): preserve ee-gcc CFG */
-    set80:
-        g = 0x80;
-    store:
-        o->choiceSpacing = g;
+        int used = total + 0x60;
+
+        o->choiceSpacing = (o->width - used) / (cnt - 1);
+        o->choiceSpacing = o->choiceSpacing < 0x20 ? 0x20 : o->choiceSpacing > 0x80 ? 0x80 : o->choiceSpacing;
     } else {
         o->choiceSpacing = 0;
     }
-reg:
     TkMenuMainRegistWindow(o);
     return o;
 }
@@ -632,7 +616,7 @@ Task *TkMenuOpenSubCmdWindowBeside(MenuSelectionCheck a, u8 **b, u8 **c, int d, 
 
     if (g_TkMenuSubCmdWindow0 != 0) {
         y = g_TkMenuSubCmdWindow0->width;
-        y = y - 0x18; /* DEBT(ORDER): split found by the permuter */
+        y -= 0x18;
         y -= CHOICE_WIDTH(g_TkMenuSubCmdWindow0, g_TkMenuSubCmdWindow0->selection);
     }
     g_TkMenuSubCmdWindow1 = TkMenuOpenSubCmdWindowMain(a, b, c, d, y, e);

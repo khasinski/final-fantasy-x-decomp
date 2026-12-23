@@ -1264,25 +1264,23 @@ void BtlEnd_DrawSheetCellPlate(int, int, int);
 
 void BtlEnd_DrawExchangePage(int x)
 {
-    register int px __asm__("$18");
+    int px;
     int y;
     int i;
     u8 *buf;
 
+    TOMenuOpenPktBuffTmp();
+    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TOMenuDrawKickTmp();
+    BtlEnd_DrawSheetCellPlate(0xE, x + 0x117, 0x2D);
     px = x + 0x118;
     y = 0x46;
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    TOMenuDrawKickTmp();
-    {
-        int a0 = 0xE;
-        __asm__("" : "+r"(a0));
-        BtlEnd_DrawSheetCellPlate(a0, x + 0x117, 0x2D);
-    }
-    TOMenuOpenPktBuffTmp();
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     if (g_BtlEndSpoilWeaponSide == 1) {
-        if (g_BtlEndSwapping == 0 || ((TkMenuGetFrameCount() / 2) & 1)) {
+        if (g_BtlEndSwapping == 0) {
+            TOMakePktShapeCursor(0, px, g_BtlEndEquipSlot * 32 + 0x46);
+        } else if ((TkMenuGetFrameCount() / 2) & 1) {
             TOMakePktShapeCursor(0, px, g_BtlEndEquipSlot * 32 + 0x46);
         }
     } else if (g_BtlEndSwapping != 0) {
@@ -1312,16 +1310,12 @@ void BtlEnd_DrawWeaponAbilities(int x)
     SaveEquipment *w;
     u8 *buf;
 
-    px = x + 0x1E;
-    y = 0x123;
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMenuDrawKickTmp();
-    {
-        int a0 = 7;
-        __asm__("" : "+r"(a0));
-        BtlEnd_DrawSheetCellPlate(a0, x + 0x1C, 0x10A);
-    }
+    BtlEnd_DrawSheetCellPlate(7, x + 0x1C, 0x10A);
+    px = x + 0x1E;
+    y = 0x123;
     TOMenuOpenPktBuffTmp();
     side = g_BtlEndSpoilWeaponSide;
     if (g_BtlEndSwapping != 0) {

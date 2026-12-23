@@ -229,18 +229,16 @@ void TOBtlCtrlInfoWin(void)
         g_TOBtlInfoWinOpen = 0;
         return;
     }
-    if (MsMenuCheckLook() == -1) {
-        if ((u16)toTarget.selectedId >= 0x14 && (u16)toTarget.selectedId < 0x1C && MsMenuCheckChrLook((u16)toTarget.selectedId) == 1) {
-            if ((u16)g_TOBtlInfoWinLastTarget != (u16)toTarget.selectedId) {
-                TOBtlSetInfoWinParam((u16)toTarget.selectedId);
-                g_TOBtlInfoWinLastTarget = toTarget.selectedId;
-            }
-            g_TOBtlInfoWinOpen = 1;
-            goto check_live; /* DEBT(GOTO): matches single g_TOBtlInfoWinOpen = 0 fallthrough */
+    if (MsMenuCheckLook() == -1 && ((u16)toTarget.selectedId >= 0x14 && (u16)toTarget.selectedId < 0x1C)
+        && MsMenuCheckChrLook((u16)toTarget.selectedId) == 1) {
+        if ((u16)g_TOBtlInfoWinLastTarget != (u16)toTarget.selectedId) {
+            TOBtlSetInfoWinParam((u16)toTarget.selectedId);
+            g_TOBtlInfoWinLastTarget = toTarget.selectedId;
         }
+        g_TOBtlInfoWinOpen = 1;
+    } else {
+        g_TOBtlInfoWinOpen = 0;
     }
-    g_TOBtlInfoWinOpen = 0;
-check_live:
     if (MsMenuCheckChrLive((u16)toTarget.selectedId) == 1) {
         if ((u16)toTarget.selectedId >= 0x14 && (u16)toTarget.selectedId < 0x1C) {
             if ((u16)g_TOBtlInfoWinLastTarget != (u16)toTarget.selectedId) {

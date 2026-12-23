@@ -126,7 +126,9 @@ void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2) {
                     arg2->box.x0 += p[1] + 0xFF20;
                 }
             } else if (TOGetGroup(*p) == 3) {
-                { u8 *_a1 = p; __asm__("" : "+r"(_a1)); TODrawMacroExpansion(arg0, _a1, arg2); } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                TODrawMacroExpansion(arg0, p, arg2);
+                p = TOSkipCode(p);
+                continue;
             } else {
                 TOGetFontInfo(p, g_TOGlyphInfo);
                 TOMakePktFont1612(arg2, g_TOGlyphInfo);
