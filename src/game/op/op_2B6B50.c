@@ -893,28 +893,25 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                     OP_MD_TRANSFORM_VERTS_ONE8(omd, reqPtr, spr2);
                 }
             }
-            if (omd->nc != 0) {
-                u32 f20 = flags & 0x20;
-                if (f20 == 0) {
-                    u8 *nbDst = MODEL_RENDER(spr)->normals;
-                    op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
-                    OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
-                    {
-                        register s32 ncnt __asm__("$24") = omd->nc;
-                        u8 *nsrc = reqBuf->geometry.tables.normals;
-                        if (ncnt > 0) {
-                            nbOut = MODEL_RENDER(spr)->normals;
-                            vbOut = MODEL_RENDER(spr)->vertices;
-                            primOfs = omd->pa;
-                            blendVal = reqBuf->drawId;
-                            do {
-                                OP_MD_LIGHT_NORMAL_S16(nsrc, nbDst);
-                                nbDst += 0x10;
-                                nsrc += 6;
-                                ncnt--;
-                            } while (ncnt > 0);
-                            goto gs_setup; /* DEBT(GOTO): preserve ee-gcc CFG */
-                        }
+            if (omd->nc != 0 && !(flags & 0x20)) {
+                u8 *nbDst = MODEL_RENDER(spr)->normals;
+                op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
+                OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
+                {
+                    register s32 ncnt __asm__("$24") = omd->nc;
+                    u8 *nsrc = reqBuf->geometry.tables.normals;
+                    if (ncnt > 0) {
+                        nbOut = MODEL_RENDER(spr)->normals;
+                        vbOut = MODEL_RENDER(spr)->vertices;
+                        primOfs = omd->pa;
+                        blendVal = reqBuf->drawId;
+                        do {
+                            OP_MD_LIGHT_NORMAL_S16(nsrc, nbDst);
+                            nbDst += 0x10;
+                            nsrc += 6;
+                            ncnt--;
+                        } while (ncnt > 0);
+                        goto gs_setup; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 }
             }
@@ -922,15 +919,13 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             vbOut = MODEL_RENDER(spr)->vertices;
             primOfs = omd->pa;
             blendVal = reqBuf->drawId;
-            goto gs_setup; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
             op_md_vertex_point4_s16(omd, reqBuf, spr);
+            nbOut = MODEL_RENDER(spr)->normals;
+            vbOut = MODEL_RENDER(spr)->vertices;
+            primOfs = omd->pa;
+            blendVal = reqBuf->drawId;
         }
-
-        nbOut = MODEL_RENDER(spr)->normals;
-        vbOut = MODEL_RENDER(spr)->vertices;
-        primOfs = omd->pa;
-        blendVal = reqBuf->drawId;
 
     gs_setup:
         {
@@ -1512,33 +1507,24 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
         } else {
             u32 omd0 = omd->flag;
             u8 *vbT7 = vb;
-            u32 chk400 = (flags | omd0) & 0x400;
             nbS1 = nb;
-            if (chk400 == 0) {
-                goto call_14d8; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-            }
-            {
-                u32 chk8 = omd0 & 8;
-                if (chk8 == 0) {
-                    goto call_17f0; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            if ((flags | omd0) & 0x400) {
+                if (omd0 & 8) {
+                    OP_MD_SKIN_TRANSFORM_AND_LIGHT(reqBuf, omd, vcnt, nbS1, vbT7);
+                    __asm__("" : "+r"(nbS1)); /* DEBT(ORDER): prevent gcse copy-prop of nb across skin asm */
+                    nbOut = nbS1;
+                    vbOut = vb;
+                    __asm__(""); /* DEBT(ORDER): move a0 second */
+                    tmp2 = omd->pa;
+                    prim = (OmdPrimH *)((u8 *)omd + tmp2);
+                    goto after_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                 }
-                OP_MD_SKIN_TRANSFORM_AND_LIGHT(reqBuf, omd, vcnt, nbS1, vbT7);
-                __asm__("" : "+r"(nbS1)); /* DEBT(ORDER): prevent gcse copy-prop of nb across skin asm */
-                nbOut = nbS1;
-                vbOut = vb;
-                __asm__(""); /* DEBT(ORDER): move a0 second */
-                tmp2 = omd->pa;
-                prim = (OmdPrimH *)((u8 *)omd + tmp2);
-                goto after_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-            call_17f0:
                 op_md_vertex_point4_float(omd, reqBuf, spr);
-                goto load_clip; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
+            } else {
+                op_md_vertex_point4_s16(omd, reqBuf, spr);
             }
-        call_14d8:
-            op_md_vertex_point4_s16(omd, reqBuf, spr);
         }
 
-    load_clip:
         nbOut = MODEL_RENDER(spr)->normals;
         vbOut = MODEL_RENDER(spr)->vertices;
         __asm__("" : "+r"(omd) : "r"(nbOut)); /* DEBT(ORDER): lw nbOut before lui $t2 and lw vbOut */
@@ -2099,10 +2085,7 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
                 dstClip = clipBuf;
                 dstRaw = r2_6_1;
                 OP_MD_LOAD_CLIP_MTX(mvp, (float *)tmp3, tmp15);
-                if (vcnt <= 0) {
-                    goto f32_zero; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-                }
-                {
+                if (vcnt > 0) {
                     s32 n = vcnt;
                     mtx = (float *)(sptr)omd->pa;
                     vcnt = (sptr)r2_6_1;
@@ -2146,7 +2129,6 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
             }
         }
 
-    f32_zero:
         vcnt = (sptr)r2_6_1;
         mtx = (float *)(sptr)omd->pa;
         __asm__("" : "+r"(mtx) : "r"(vcnt)); /* DEBT(ORDER): keep move t6 before lw s0 */
@@ -2391,16 +2373,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
         flags = reqBuf->flags;
         if (!(flags & 0x40)) {
             OP_MD_TRANSFORM_VERTS_ONE8(omd, reqPtr, spr2);
-            if (omd->nc == 0) {
-                goto no_light; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-            }
-            {
-                u32 f20 = flags & 0x20;
-                if (f20 != 0) {
-                    goto no_light; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
-                }
-            }
-            {
+            if (omd->nc != 0 && !(flags & 0x20)) {
                 nbDst = nb;
                 op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                 OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
@@ -2430,7 +2403,6 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
             op_md_vertex_point4_s16(omd, reqBuf, spr);
             goto reload_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
-    no_light:
         vbOut = vb;
         primOfs = omd->pa;
         vb = nb;
