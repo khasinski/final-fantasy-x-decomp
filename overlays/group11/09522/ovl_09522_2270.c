@@ -28,14 +28,14 @@ typedef struct {
     u8 subE0[0x10];
 } OvlObj2270;
 
-extern u8 fn_ovl_1f48[];
+extern u8 jecht_bomber_hit_task[];
 
 extern void fn_ovl_3d38(void *);
 extern void fn_ovl_37f8(void *);
 extern void fn_ovl_39f0(void *);
 extern float MsGetChrBtlPosHeight(int);
 
-void ovl_09522_2270(OvlObj2270 *s0, u8 *s2)
+void jecht_bomber_hit_start(OvlObj2270 *s0, u8 *s2)
 {
     void *a[4];
     void *b[6];
@@ -46,7 +46,7 @@ void ovl_09522_2270(OvlObj2270 *s0, u8 *s2)
     u8 *s1;
 
     a[0] = s0;
-    a[1] = fn_ovl_1f48;
+    a[1] = jecht_bomber_hit_task;
     a[2] = s0;
     EgoTask_init(a);
 

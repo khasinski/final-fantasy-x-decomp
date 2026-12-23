@@ -414,7 +414,7 @@
     "functions": 1,
     "discovered_code_bytes": 972,
     "syms": {
-      "fn_ovl_2270": "0x01B02270",
+      "jecht_bomber_hit_start": "0x01B02270",
       "EgoTgts_init": "0x01B02B40",
       "fn_ovl_2c50": "0x01B02C50",
       "EgoNode_detach": "0x01B02D20",
@@ -457,7 +457,7 @@
     "functions": 1,
     "discovered_code_bytes": 380,
     "syms": {
-      "fn_ovl_1f48": "0x01B01F48",
+      "jecht_bomber_hit_task": "0x01B01F48",
       "fn_ovl_37f8": "0x01B037F8",
       "fn_ovl_39f0": "0x01B039F0",
       "fn_ovl_3d38": "0x01B03D38",

@@ -7,7 +7,7 @@ extern void *effect_target_get_handle(s32);
 extern void op_chara_hsv(void *, void *, s32, s32, s32, s32);
 extern void effect_task_free(void *);
 
-void ovl_09520_0f68(void *arg0)
+void sin_death_hsv_fade_task(void *arg0)
 {
     s32 rem;
     s32 t;

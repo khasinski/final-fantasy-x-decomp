@@ -23,7 +23,7 @@ extern u8 g_ovl_buf_bb23f0[];
 static __inline__ void call_dcb8(void *a) { void *pad[4]; Msg1_09386 m; m.a = a; EgoTaskTag_init(&m); }
 static __inline__ void call_2ed8(void *a, void *b) { Msg2_09386 m; m.a = a; m.b = b; fn_ovl_2ed8(&m); }
 
-int ovl_09423_2438(void) {
+int banish_init(void) {
     void *p;
     ego_targets_init_battle();
     g_ovl_ptr_4c = g_ovl_buf_db23f0;

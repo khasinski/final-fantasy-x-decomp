@@ -10,8 +10,8 @@ extern u8 D_01B005E0[];
 extern u8 D_01B005F8[];
 extern const P8MotCmd D_01B00610[];
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void D_01B00E28(P8Task *);
-extern void D_01B00F08(P8CharacterPath *);
+extern void bulldoze_main_task(P8Task *);
+extern void bulldoze_path_dust_cb(P8CharacterPath *);
 extern u8 effect_apply_damage_all[];
 extern P8Motion D_01B06338;
 extern P8CharacterPath D_01B06360;
@@ -41,7 +41,7 @@ extern void effect_chr_path_start(P8CharacterPath *, int, P8Vec *, float, float,
 extern void animated_particle_pool_init(void *, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-int ovl_09398_0a90(void)
+int bulldoze_scene_init(void)
 {
     P8Vec v0;
     P8Vec v1;
@@ -68,7 +68,7 @@ int ovl_09398_0a90(void)
     o6360 = &D_01B06360;
     effect_chr_path_start(o6360, -1, &v1, 0.2f, 1.1f, 1.0f, s0);
     o6360->motion.done = 1;
-    o6360->onStep = D_01B00F08;
+    o6360->onStep = bulldoze_path_dust_cb;
     vec3_dir_to_pitch_yaw(&v2, &v0, &v1);
     v2.v.x = 0.0f;
     D_01B06480 = s0 - 20;
@@ -108,7 +108,7 @@ int ovl_09398_0a90(void)
     t->group = 1;
     effect_task_enqueue(t);
     animated_particle_pool_init(heap + 0x160000, 512);
-    t = effect_task_alloc(D_01B00E28);
+    t = effect_task_alloc(bulldoze_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

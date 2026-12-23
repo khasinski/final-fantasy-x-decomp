@@ -26,7 +26,7 @@ typedef struct {
 } Ovl09522Ctx;
 
 
-void ovl_09522_1f48(Ovl09522Ctx *a0)
+void jecht_bomber_hit_task(Ovl09522Ctx *a0)
 {
     Ovl09522Obj *s0 = a0->obj;
     u32 pad00[4];

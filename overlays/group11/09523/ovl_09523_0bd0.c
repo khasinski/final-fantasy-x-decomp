@@ -12,7 +12,7 @@ extern P8PObj g_ovl_ctx[];
 extern void particle_mgr_start(void *, void *, int, int, float, int, int);
 extern void particle_mgr_free(void *, void *);
 
-void ovl_09523_0bd0(OvlArg_09523_0bd0 *arg)
+void baaj_door_expl_start_cb(OvlArg_09523_0bd0 *arg)
 {
     P8PObj *ctx = &g_ovl_ctx[arg->idx];
 
@@ -23,7 +23,7 @@ void ovl_09523_0bd0(OvlArg_09523_0bd0 *arg)
     ctx->trans.v.x = 0.0f;
 }
 
-void ovl_09523_0c58(OvlArg_09523_0bd0 *arg)
+void baaj_door_expl_stop_cb(OvlArg_09523_0bd0 *arg)
 {
     particle_mgr_free(g_ovl_mgr, &g_ovl_ctx[arg->idx]);
 }

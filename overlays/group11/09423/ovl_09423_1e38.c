@@ -26,7 +26,7 @@ extern void fn_ovl_c148(void *);
 extern void fn_ovl_c110(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void fn_ovl_7c30(void *);
-extern void fn_ovl_8d78(void *);
+extern void EgoMulVec_init(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void fn_ovl_3790(void *);
 extern void EgoListItm_unlink(void *);
@@ -64,11 +64,11 @@ static __inline__ void call_c148(void *a, void *b, void *c, void *d, void *e, vo
 static __inline__ void call_c110(void *a, void *b) { Msg2_09423 m; m.a=a; m.b=b; fn_ovl_c110(&m); }
 static __inline__ void call_6bd8(void *a, void *b, float c) { Msg6bd8 m; m.a=a; m.b=b; m.c=c; EgoBgVal_start_fade(&m); }
 static __inline__ void call_7c30(void *a, void *b, void *c) { Msg3_09423 m; m.a=a; m.b=b; m.c=c; fn_ovl_7c30(&m); }
-static __inline__ void call_8d78(void *a, void *b, void *c) { Msg3_09423 m; m.a=a; m.b=b; m.c=c; fn_ovl_8d78(&m); }
+static __inline__ void call_8d78(void *a, void *b, void *c) { Msg3_09423 m; m.a=a; m.b=b; m.c=c; EgoMulVec_init(&m); }
 static __inline__ void call_6cb8(void *a, void *b, float c, float d) { Msg6cb8 m; m.a=a; m.b=b; m.c=c; m.d=d; EgoBgVal_start_fade_with_threshold(&m); }
 static __inline__ void call_3790(void *a, void *b, void *c) { Msg3_09423 m; m.a=a; m.b=b; m.c=c; fn_ovl_3790(&m); }
 
-void ovl_09423_1e38(void **arg) {
+void banish_scene_task(void **arg) {
     Ovl9423Ctx *ctx = (Ovl9423Ctx *)arg[1];
     void *m_end;
 
