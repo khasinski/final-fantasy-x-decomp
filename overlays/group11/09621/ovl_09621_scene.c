@@ -108,9 +108,9 @@ extern int D_01B007C0;
 extern Vec D_01B00900, D_01B00CF0;
 extern void func_01B0B260(void *);
 extern void func_01B0B3A8(void *);
-extern void func_01B0B3B0(void *);
+extern void EgoMovMat_visit(void *);
 extern void EgoNode_detach(void *);
-extern void func_01B0B758(PulseArgs_09621_scene *);
+extern void EgoShake_start(PulseArgs_09621_scene *);
 extern void func_01B0D840(void *);
 extern void func_01B0DE58(void *);
 extern void func_01B0DF60(void *);
@@ -394,7 +394,7 @@ again:
         p->pulse.finalGain = 1.0f;
         p->pulse.duration = 15.0f;
         a.pulse.flags = 0;
-        func_01B0B758(&p->pulse);
+        EgoShake_start(&p->pulse);
         w->delay = 30;
         w->stage++;
     }
@@ -497,7 +497,7 @@ again:
         func_01B0B260(p);
         a.update.object = tracking;
         a.update.tick = D_01B00CE0;
-        func_01B0B3B0(p);
+        EgoMovMat_visit(p);
         sceVu0CopyVector(w->endOffset.value, w->positionNode.position);
         w->endScale.value[3] = 0.1f;
         w->rotation.angles[0] = 0x3000;
@@ -614,7 +614,7 @@ again:
             p->pulse.duration = duration;
             a.pulse.flags = 0;
         }
-        func_01B0B758(&p->pulse);
+        EgoShake_start(&p->pulse);
         w->stage++;
     }
     case 61: {

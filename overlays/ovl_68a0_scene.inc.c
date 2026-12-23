@@ -139,7 +139,7 @@ extern BlurCtrl68A0 g_sym_29a0;
 extern void fn_01b06638(void *, void *);
 extern void fn_01b0a1f0(void *);
 extern void fn_01b0a638(void *);
-extern void fn_01b0a6c0(void *);
+extern void EgdBlur2_init(void *);
 extern void fn_01b0a748(void *);
 extern void fn_01b0acd0(void *);
 extern void fn_01b0ad38(void *);
@@ -263,7 +263,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.p[1] = g_sym_0b70;
             msg.p[2] = g_sym_2600;
             msg.p[3] = g_sym_08f0;
-            fn_01b0a6c0(&msg);
+            EgdBlur2_init(&msg);
 
             yiSetDrawMask(yiGetDrawMask() & ~4U);
 

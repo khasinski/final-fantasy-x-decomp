@@ -41,7 +41,7 @@ extern u8 D_01B00AB8[];
 
 extern void func_01B090B0(void *);
 extern void EgoThTgt_init_with_aux(void *);
-extern void func_01B031A8(void *);
+extern void EgoThCst_init(void *);
 extern void func_01B03148(void *);
 extern void KeVu0CopyVecXYZ(void *, void *);
 extern void MsEffectEndMotion(int, int);
@@ -96,7 +96,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                 args.p14 = p600;
                 args.p18 = s030;
                 args.p00 = sFC0;
-                func_01B031A8(a);
+                EgoThCst_init(a);
 
                 sFC0[0x34] |= 0x2C;
                 sFC0[0x54] |= 1;

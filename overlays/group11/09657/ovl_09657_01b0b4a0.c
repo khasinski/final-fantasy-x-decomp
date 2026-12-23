@@ -78,7 +78,7 @@ extern void func_01B0ED70(ParticleNode **);
 extern void EgoThTgt_init(LinkedEffectInit *);
 extern void func_01B0EE48(LinkedEffectNode **);
 extern void EgoThTgt_detach(LinkedEffectNode **);
-extern void func_01B0F020(BlurNodeInit *);
+extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B0F0A8(BlurNode **);
 extern void func_01B0F678(BlurNode **);
 extern void func_01B0F6E0(ColorAndScalarFade *);
@@ -772,7 +772,7 @@ retry:
                 m->blur.parent = &D_01B00D40;
                 m->blur.transform = &D_01B00AC0;
                 m->blur.object = p6e50;
-                func_01B0F020(&m->blur);
+                EgdBlur2_init(&m->blur);
                 START_BLUR_FADE_29(m50, m, colorFade, p6e50, func_01B0F6E0);
                 s4->stateFrames = 0;
                 s4->state++;

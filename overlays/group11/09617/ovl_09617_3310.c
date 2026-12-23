@@ -3,7 +3,7 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 extern void func_01B04698(void *);
-extern void func_01B047E8(void *);
+extern void EgoMovMat_visit(void *);
 extern void func_01B05CD8(void *);
 
 extern u8 D_01B00B14;
@@ -82,7 +82,7 @@ retry:
 
             arg.pb.a = s1;
             arg.pb.b = D_01B00B14;
-            func_01B047E8(&arg.pb);
+            EgoMovMat_visit(&arg.pb);
 
             sceVu0CopyVector(s + 0x40, s + 0x2C0);
 

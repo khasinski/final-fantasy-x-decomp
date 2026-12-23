@@ -10,7 +10,7 @@ extern void EgoOptpos_init(void *);
 extern float MsGetChrWidth(s32);
 extern void func_01B127C8(void *);
 extern void EgoThTgt_init(void *);
-extern void func_01B0D730(void *);
+extern void EgoThCst_init(void *);
 
 void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, s32 side, EgoVec *anchor, EgoStdMat *parent) {
     EgoMessages6 args;
@@ -119,7 +119,7 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
             p[4] = buffer;
             p[5] = &D_01B004F0[side];
             p[6] = transform;
-            func_01B0D730(p);
+            EgoThCst_init(p);
         }
     }
 

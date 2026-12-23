@@ -29,7 +29,7 @@ typedef struct {
     s16 c;
 } MsgBC28_09431_01b1cd50;
 
-extern void func_01B20DF0(void *);
+extern void EgoThCst_get_flag_800(void *);
 extern void func_01B2BC28(void *);
 extern void func_01B21180(void *);
 extern void func_01B20F88(void *);
@@ -57,7 +57,7 @@ loop:
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x10:
         m0[0] = s4->f32D0;
-        func_01B20DF0(m0);
+        EgoThCst_get_flag_800(m0);
         if (m0[1] != 0) {
             s4->state = 0x50;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */

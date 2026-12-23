@@ -114,7 +114,7 @@ extern BlurCtrl6780 g_sym_2990;
 extern void fn_01b06518(void *, void *);
 extern void fn_01b081a0(void *);
 extern void fn_01b085e8(void *);
-extern void fn_01b08670(void *);
+extern void EgdBlur2_init(void *);
 extern void fn_01b086f8(void *);
 extern void fn_01b08c80(void *);
 extern void fn_01b08ce8(void *);
@@ -281,7 +281,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg.p[1] = g_sym_0b70;
             msg.p[2] = g_sym_25f0;
             msg.p[3] = g_sym_08f0;
-            fn_01b08670(&msg);
+            EgdBlur2_init(&msg);
             g_sym_0b2c++;
             break;
 

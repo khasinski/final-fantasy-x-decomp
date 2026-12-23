@@ -262,7 +262,7 @@
       "EgoThLine_init": "0x01B0D1B0",
       "func_01B0D230": "0x01B0D230",
       "EgoThLine_detach": "0x01B0D358",
-      "func_01B0EDC0": "0x01B0EDC0",
+      "EgoThCst_init": "0x01B0EDC0",
       "func_01B0EE80": "0x01B0EE80",
       "func_01B0F068": "0x01B0F068",
       "EgoThTgt_init": "0x01B0F0D0",

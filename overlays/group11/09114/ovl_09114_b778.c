@@ -143,7 +143,7 @@ extern void MsGetMapCenter(u_long128 *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
 
-extern void func_01B10838(void *);
+extern void EgdBlur_init_zero_flag(void *);
 extern void func_01B10C80(void *);
 extern void EgoCam_set_eye_src(CameraTarget *);
 extern void EgoCam_set_target_src(CameraTarget *);
@@ -404,7 +404,7 @@ void ovl_09114_b778(ArgB778 *update)
             SceneCommand *message = &work.withVector.command;
             work.withVector.command.p.p0 = p4280;
             message->p.p4 = D_01B00FB0;
-            func_01B10838(&work.withVector.command);
+            EgdBlur_init_zero_flag(&work.withVector.command);
         }
         {
             u8 flag;

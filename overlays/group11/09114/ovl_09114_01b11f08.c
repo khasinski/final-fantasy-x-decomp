@@ -26,7 +26,7 @@ typedef struct {
     void *p08;
 } Arg1F30;
 
-void func_01B11F08(Arg1F08 *a)
+void EgoMoveVec_reset(Arg1F08 *a)
 {
     Obj1F08 *o = a->obj;
 
@@ -36,7 +36,7 @@ void func_01B11F08(Arg1F08 *a)
     o->w54 = 0;
 }
 
-void func_01B11F30(Arg1F30 *a)
+void EgoMoveVec_init(Arg1F30 *a)
 {
     Obj1F08 *o = a->obj;
     EgoNode *p = a->parent;

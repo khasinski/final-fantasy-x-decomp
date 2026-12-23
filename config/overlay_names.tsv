@@ -4353,3 +4353,25 @@ overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02938	magus_summon_reveal_si
 overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02AB8	magus_summon_start_trio_formation	Starts the trio formation emitter 0 and positions all three Magus Sisters together.
 overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02C48	magus_summon_start_glide_in	Computes starting glide-in positions for all three Magus Sisters.
 overlays/group11/09633/ovl_09633_01b01e18.c	func_01B02E40	magus_summon_update_glide_in	Interpolates all three Magus Sisters gliding into their final battle positions.
+overlays/group11/09114/ovl_09114_blur_children.c	func_01B12260	EgdBlur2_visit	EgdBlur2 visit method (docs/ego-methods.tsv) rendering radial zoom-blur passes over children.
+overlays/group11/09197/ovl_09197_blur_children.c	func_01B0B298	EgdBlur_visit	EgdBlur visit method (docs/ego-methods.tsv) rendering radial zoom-blur passes over children.
+overlays/group11/09577/ovl_09577_9f90.c	func_01B09F90	EgdBlur2_init	Attaches EgdBlur2 node to parent, initializes fade channels, transform/position pointers, and mode flag 2.
+overlays/group11/09196/ovl_09196_01b0a6c0.c	func_01B0A6C0	EgdBlur2_init	Attaches EgdBlur2 node to parent, initializes fade channels, transform/position pointers, and mode flag 2.
+overlays/group11/09197/ovl_09197_b208.c	func_01B0B208	EgdBlur_init	Attaches EgdBlur node to parent, initializes fade channels, transform/position pointers, and mode flag 1.
+overlays/group11/09114/ovl_09114_01b10838.c	func_01B10838	EgdBlur_init_zero_flag	Attaches EgdBlur node to parent and zeroes field w24 (matches canonical EgdBlur_init_zero_flag in 09577).
+overlays/group11/09196/ovl_09196_01b0a1f0.c	func_01B0A1F0	EgdBlur_init_zero_flag	Attaches EgdBlur node to parent and zeroes field w24 (matches canonical EgdBlur_init_zero_flag in 09577).
+overlays/group11/09114/ovl_09114_01b119d8.c	func_01B119D8	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
+overlays/group11/09217/ovl_09217_a598.c	ovl_09217_a598	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
+overlays/group11/09693/ovl_09693_d730.c	func_01B119D8	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
+overlays/group11/09114/ovl_09114_11990.c	ovl_09114_11990	EgoThCst_get_flag_800	Reads bit 0x800 from the KeThCp flags field (+0x3E) of the EgoThCst sub-object (+0x30).
+overlays/group11/09196/ovl_09196_01b0b6d8.c	func_01B0B6D8	EgoDttTail_init	Attaches EgoDttTail node to parent and stores its tail data pointer (matches 09577 EgoDttTail_init).
+overlays/group11/09086/ovl_09086_point_fan.c	func_01B09A98	EgoDttTail_visit	EgoDttTail visit method (docs/ego-methods.tsv) drawing the point-fan ribbon geometry.
+overlays/group11/09196/ovl_09196_point_fan.c	func_01B0B750	EgoDttTail_visit	EgoDttTail visit method (docs/ego-methods.tsv) drawing the point-fan ribbon geometry.
+overlays/group11/09577/ovl_09577_point_fan.c	func_01B0B020	EgoDttTail_visit	EgoDttTail visit method (docs/ego-methods.tsv) drawing the point-fan ribbon geometry.
+overlays/group11/09196/ovl_09196_01b0b2f8.c	func_01B0B2F8	EgoVecStk_init	Attaches EgoVecStk ring-buffer node to parent and initializes capacity, element size, data pointer, and indices.
+overlays/group11/09617/ovl_09617_01b047e8.c	ovl_09617_01b047e8	EgoMovMat_visit	EgoMovMat visit method (docs/ego-methods.tsv) integrating velocity/rotation matrices and visiting children.
+overlays/group11/09621/ovl_09621_01b0b3b0.c	ovl_09621_01b0b3b0	EgoMovMat_visit	EgoMovMat visit method (docs/ego-methods.tsv) integrating velocity/rotation matrices and visiting children.
+overlays/group11/09114/ovl_09114_01b11f08.c	func_01B11F08	EgoMoveVec_reset	Resets EgoMoveVec class pointer, target pointer, and state fields without reattaching to a parent.
+overlays/group11/09114/ovl_09114_01b11f08.c	func_01B11F30	EgoMoveVec_init	Attaches EgoMoveVec node to parent, sets target pointer and scale 1.0f, and zeroes state fields.
+overlays/group11/09621/ovl_09621_b758.c	func_01B04328	EgoShake_start	Configures EgoShake amplitude/frequency/duration ranges and enables shake flags (matches 09557 EgoShake_start).
+overlays/group11/09621/ovl_09621_b758.c	func_01B043A8	EgoShake_init	Attaches EgoShake node to parent and zeroes shake flags and timer (matches 09557 EgoShake_init).

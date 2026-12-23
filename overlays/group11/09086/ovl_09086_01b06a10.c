@@ -38,7 +38,7 @@ extern void fn_01b11310(void *);
 extern void fn_01b0f5a0(void *);
 extern void fn_01b0a180(void *);
 extern void EgdBlur_init_zero_flag(void *);
-extern void fn_01b08a08(void *);
+extern void EgdBlur2_init(void *);
 extern void fn_01b0e8e8(void *);
 
 extern void MsCameraGetPosNow(s32, float *);
@@ -54,7 +54,7 @@ DEF_CALL2(fn_01b11310)
 DEF_CALL2(fn_01b0f5a0)
 DEF_CALL10(fn_01b0a180)
 DEF_CALL2(EgdBlur_init_zero_flag)
-DEF_CALL4(fn_01b08a08)
+DEF_CALL4(EgdBlur2_init)
 DEF_CALL2(fn_01b0e8e8)
 
 static __inline__ void call_fn_01b12760_x(Obj6A10 *s0, void *a, void *b, void *c, void *d, void *e, void *f) {
@@ -105,7 +105,7 @@ void ovl_09086_01b06a10(Obj6A10 *s0) {
     call_EgdBlur_init_zero_flag(s0->f390, g_sym_0b40);
     s0->f3AC = 1;
 
-    call_fn_01b08a08(g_sym_2640, g_sym_0b40, g_sym_22f0, g_sym_08f0);
+    call_EgdBlur2_init(g_sym_2640, g_sym_0b40, g_sym_22f0, g_sym_08f0);
 
     yiSetDrawMask(yiGetDrawMask() & ~4U);
 

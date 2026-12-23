@@ -65,8 +65,8 @@ extern void *D_01B15BA4;
 extern void MsEffectEndMotion(u32, s32);
 
 extern void EgoThTgt_init_with_aux(void *);
-extern void func_01B0A550(void *);
-extern void func_01B0A598(void *);
+extern void EgoThCst_get_flag_800(void *);
+extern void EgoThCst_init(void *);
 extern void EgoTgts_init(void *);
 extern void func_01B0EC58(void *);
 extern void func_01B0F128(void *);
@@ -281,7 +281,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                         __asm__(""); /* DEBT(ORDER): keep sw s6,16(sp) before sw v1,20(sp) and delay-slot sw v0,24(sp) */
                         msg.w[5].u = v1_6a0;
                         msg.w[6].u = v0_8060;
-                        func_01B0A598(ha0.p);
+                        EgoThCst_init(ha0.p);
                     }
 
                     {
@@ -371,7 +371,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
             do {
                 if (*p6f0 == 0) {
                     msg.w[0].p = D_01B07910 + j * 0x60;
-                    func_01B0A550(&msg);
+                    EgoThCst_get_flag_800(&msg);
                     if (msg.w[1].u != 0) {
                         u8 *s1_tmp;
                         u8 *s0 = D_01B08240 + j * 0x30;

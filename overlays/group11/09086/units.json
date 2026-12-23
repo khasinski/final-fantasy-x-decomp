@@ -1522,7 +1522,7 @@
       "fn_01b0f5a0": "0x01B0F5A0",
       "fn_01b0a180": "0x01B0A180",
       "EgdBlur_init_zero_flag": "0x01B08538",
-      "fn_01b08a08": "0x01B08A08",
+      "EgdBlur2_init": "0x01B08A08",
       "fn_01b0e8e8": "0x01B0E8E8"
     },
     "container_layouts": [
@@ -1552,7 +1552,7 @@
           "fn_01b0f5a0": "0x01B0F5A0",
           "fn_01b0a180": "0x01B0A180",
           "EgdBlur_init_zero_flag": "0x01B08538",
-          "fn_01b08a08": "0x01B08A08",
+          "EgdBlur2_init": "0x01B08A08",
           "fn_01b0e8e8": "0x01B0E8E8"
         }
       }

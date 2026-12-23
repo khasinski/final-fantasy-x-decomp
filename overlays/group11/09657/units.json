@@ -199,7 +199,7 @@
       "EgoThTgt_init": "0x01B0EDD8",
       "func_01B0EE48": "0x01B0EE48",
       "EgoThTgt_detach": "0x01B0EF98",
-      "func_01B0F020": "0x01B0F020",
+      "EgdBlur2_init": "0x01B0F020",
       "func_01B0F0A8": "0x01B0F0A8",
       "func_01B0F678": "0x01B0F678",
       "func_01B0F6E0": "0x01B0F6E0",

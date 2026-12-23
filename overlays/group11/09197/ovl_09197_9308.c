@@ -132,7 +132,7 @@ extern void *D_01B1488C;
 extern void MsEffectEndMotion(int, int);
 
 extern void EgoLookAng_init(void *);
-extern void func_01B0B208(void *);
+extern void EgdBlur_init(void *);
 extern void func_01B0B290(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B0B8B8(void *);
@@ -228,7 +228,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c6.p04 = &D_01B00AE8;
         sc.c6.p08 = &D_01B00EA0;
         sc.c6.p0C = D_01B008A0;
-        func_01B0B208(&sc.c6);
+        EgdBlur_init(&sc.c6);
 
         D_01B03470.b78 = 0;
         D_01B03470.f20 = 128.0f;

@@ -223,11 +223,11 @@ extern void EgoChrDraw_init_simple(void *);
 extern void func_01B0F878(void *);
 extern void EgoChrDraw_detach(void *);
 extern void EgoAncBld_init_directional(EgoAncBldDirectionalInit *);
-extern void func_01B119D8(void *);
+extern void EgoThCst_init(void *);
 extern void func_01B11A98(void *);
 extern void func_01B11C78(void *);
 extern void EgoThTgt_init(void *);
-extern void func_01B11F30(void *);
+extern void EgoMoveVec_init(void *);
 extern void func_01B121B0(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B12258(void *);
@@ -953,7 +953,7 @@ retry:
             r_21_p = &D_01B04650;
             m60.p.p0 = r_21_p;
             m->p.p4 = f70;
-            func_01B11F30(m);
+            EgoMoveVec_init(m);
             sceVu0CopyVector(((PositionTransition *)r_21_p)->position, p5210->matrix[3]);
             {
                 EgoNode *parent = &D_01B00FB0;
@@ -1083,7 +1083,7 @@ retry:
                 m60.p.p14 = p970;
                 m60.p.p18 = joint;
                 m60.p.p0 = owner;
-                func_01B119D8(m);
+                EgoThCst_init(m);
                 D_01B0ACA8.state = 400;
                 owner->flags34 |= 0x18;
                 owner->flags54 |= 1;

@@ -180,7 +180,7 @@ extern void func_01B0AA80(void *);
 extern void func_01B0ABA0(void *);
 extern void func_01B0B1A0(void *);
 extern void func_01B0B220(void *);
-extern void func_01B0B758(void *);
+extern void EgoShake_start(void *);
 extern void EgoTgts_init(void *);
 extern void EgoTgts_cleanup(void *);
 extern void func_01B0BD18(void *);
@@ -680,7 +680,7 @@ again:
                 *(void *volatile *)&a.pulse.args.target = tgt;
                 *(volatile float *)&((PulseArgs_09621_89b8 *)s2_reg)->duration = f15;
                 a.pulse.args.flags = 0;
-                func_01B0B758(a0q);
+                EgoShake_start(a0q);
             }
             w->stage = 40;
             goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */

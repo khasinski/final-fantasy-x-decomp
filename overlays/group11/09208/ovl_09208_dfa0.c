@@ -67,7 +67,7 @@ extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0FD48(void *);
 extern void EgoThLine_detach(void *);
 extern void EgoGrpPos_init(void *);
-extern void func_01B11A10(ParticleNodeInit *);
+extern void EgoThCst_init(ParticleNodeInit *);
 extern void func_01B11AD0(void *);
 extern void func_01B11CB8(void *);
 extern void EgoThTgt_init(LinkedEffectInit *);
@@ -460,7 +460,7 @@ dispatch:
         command.pathParticle.pool = pool0;
         command.pathParticle.p40 = path0;
         command.pathParticle.p48 = characterTransform;
-        func_01B11A10(&message->pathParticle);
+        EgoThCst_init(&message->pathParticle);
         message->pathParticle.parent = (ParticleNode *)&D_01B00D30;
         command.pathParticle.node = particle1;
         command.pathParticle.p4C = linked1;
@@ -468,7 +468,7 @@ dispatch:
         command.pathParticle.pool = pool1;
         command.pathParticle.p40 = path1;
         command.pathParticle.p48 = characterTransform;
-        func_01B11A10(&message->pathParticle);
+        EgoThCst_init(&message->pathParticle);
         message->tracker.parent = (ParticleNode *)&D_01B00D30;
         command.tracker.node = &positionEffect0->tracker;
         command.tracker.particle = particle0;

@@ -1208,7 +1208,7 @@
       "func_01B0DCA0": "0x01B0DCA0",
       "EgoThLine_detach": "0x01B0DDC8",
       "EgoGrpPos_init": "0x01B0DE30",
-      "func_01B0F7F8": "0x01B0F7F8",
+      "EgoThCst_init": "0x01B0F7F8",
       "func_01B0F8B8": "0x01B0F8B8",
       "func_01B0FAA0": "0x01B0FAA0",
       "EgoThTgt_init": "0x01B0FB08",

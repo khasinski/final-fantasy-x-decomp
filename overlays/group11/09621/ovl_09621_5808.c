@@ -130,7 +130,7 @@ extern Vec D_01B00900, D_01B00CF0, D_01B00D10;
 extern void Sg_EnFocus(int);
 extern void op_et_tex_load_triger(int);
 extern void func_01B0A6C8(void *);
-extern void func_01B0B758(PulseArgs_09621_5808 *);
+extern void EgoShake_start(PulseArgs_09621_5808 *);
 extern void func_01B0BD80(void *);
 extern void func_01B0BDA0(void *);
 extern void func_01B0BE20(void *);
@@ -535,7 +535,7 @@ again:
                 *(volatile float *)&p->pulse.duration = r_f0_1;
                 a.pulse.flags = 0;
             }
-            func_01B0B758(&p->pulse);
+            EgoShake_start(&p->pulse);
             w->delay = 70;
             w->stage++;
         }
@@ -572,7 +572,7 @@ again:
                 p->pulse.duration = r_f0_1;
                 a.pulse.flags = 0;
             }
-            func_01B0B758(&a.pulse);
+            EgoShake_start(&a.pulse);
             w->stage++;
         }
     case 173:

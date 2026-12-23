@@ -11,7 +11,7 @@ extern void func_01B27870(void *);
 extern void func_01B261F0(void *);
 extern void func_01B28CC0(void *);
 extern void func_01B2BC98(void *);
-extern void func_01B20EC8(void *);
+extern void EgoThCst_init(void *);
 
 void ovl_09431_1cfc0(u8 *obj, void *source, void *target)
 {
@@ -94,7 +94,7 @@ void ovl_09431_1cfc0(u8 *obj, void *source, void *target)
     msg[4] = state;
     msg[5] = D_01B006C0;
     msg[6] = target;
-    func_01B20EC8(msg);
+    EgoThCst_init(msg);
     obj[0x3304]|= 0x18;
     obj[0x3324]|= 1;
     *(int *)(obj + 0x18) = 0;

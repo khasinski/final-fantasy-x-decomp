@@ -141,7 +141,7 @@
     "functions": 1,
     "syms": {
       "func_01B04698": "0x01B04698",
-      "func_01B047E8": "0x01B047E8",
+      "EgoMovMat_visit": "0x01B047E8",
       "func_002DD0B0": "0x002DD0B0",
       "func_01B05CD8": "0x01B05CD8",
       "func_002DD038": "0x002DD038",

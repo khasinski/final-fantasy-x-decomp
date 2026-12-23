@@ -45,7 +45,7 @@ typedef struct ArgB390_09196_01b0b2f8 {
 
 extern EgoClass D_01B05D70; /* EgoVecStk */
 
-void func_01B0B2F8(ArgB2F8 *a)
+void EgoVecStk_init(ArgB2F8 *a)
 {
     EgoVecStk *n = a->n;
     EgoVecStk *p = a->p;

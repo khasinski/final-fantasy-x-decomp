@@ -7,8 +7,8 @@ extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B0CF88(void *);
 extern void func_01B0DDB8(void *);
-extern void func_01B0B7D8(void *);
-extern void func_01B0A008(void *);
+extern void EgoShake_init(void *);
+extern void EgdBlur2_init(void *);
 extern void func_01B06960(void *, void *, void *);
 extern void func_01B09A60(void *, void *, void *);
 
@@ -86,13 +86,13 @@ s32 func_01B09AE0(void) {
 
     arg.p.a = D_01B00C10;
     arg.p.b = D_01B00BB0;
-    func_01B0B7D8(&arg.p);
+    EgoShake_init(&arg.p);
 
     arg.p.a = D_01B00C60;
     arg.p.b = D_01B00BF0;
     arg.p.c = D_01B008E0;
     arg.p.d = D_01B00970;
-    func_01B0A008(&arg.p);
+    EgdBlur2_init(&arg.p);
 
     {
         float *c = (float *)D_01B00C60;

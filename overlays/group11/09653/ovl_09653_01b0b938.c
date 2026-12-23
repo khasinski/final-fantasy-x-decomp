@@ -68,7 +68,7 @@ extern void func_01B0AEF0(void *, void *, void *, void *, void *, void *);
 extern void EgoThLine_init(ParticleTrackerInit *);
 extern void func_01B0D230(ParticleTracker **);
 extern void EgoThLine_detach(ParticleTracker **);
-extern void func_01B0EDC0(ParticleNodeInit *);
+extern void EgoThCst_init(ParticleNodeInit *);
 extern void func_01B0EE80(ParticleNode **);
 extern void func_01B0F068(ParticleNode **);
 extern void EgoThTgt_init(LinkedEffectInit *);
@@ -301,7 +301,7 @@ retry:
                 m50.particle.pool = effectPool;
                 m50.particle.p40 = p0860;
                 m50.particle.p48 = p6be0;
-                func_01B0EDC0(&m50.particle);
+                EgoThCst_init(&m50.particle);
             }
             m->particle.parent = &D_01B00D40;
             m->particle.node = p5190;
@@ -310,7 +310,7 @@ retry:
             m50.particle.pool = secondaryPool;
             m50.particle.p40 = p08b0;
             m50.particle.p48 = p6be0;
-            func_01B0EDC0(&m50.particle);
+            EgoThCst_init(&m50.particle);
             {
                 ParticleTrackerInit *message = &m50.tracker;
                 message->parent = &D_01B00D40;

@@ -43,7 +43,7 @@ extern void func_01B261F0(void *m);
 extern void func_01B27870(void *m);
 extern void func_01B28CC0(void *m);
 extern void func_01B2BC98(void *m);
-extern void func_01B20EC8(void *m);
+extern void EgoThCst_init(void *m);
 
 void ovl_09431_01b1a6c8(ObjA6C8 *s0, float *s7, void *a2, s32 s2, s32 t0, s32 t1, s32 t2, s32 t3, float f12)
 {
@@ -115,7 +115,7 @@ void ovl_09431_01b1a6c8(ObjA6C8 *s0, float *s7, void *a2, s32 s2, s32 t0, s32 t1
     u0.m[4] = s0->sub30;
     u0.m[5] = g_sym_0650;
     u0.m[6] = s0->sub780;
-    func_01B20EC8(u0.m);
+    EgoThCst_init(u0.m);
 
     s0->bC54 |= 0x2C;
     s0->bC74 |= 1;
