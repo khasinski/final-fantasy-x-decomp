@@ -1,7 +1,7 @@
 /* tu_000 0x1008d8-0x103c28: low; chr (config/tu_map.tsv) */
 /* Module guess: src/chr/chr.c (character/entity object code; the 0x840-byte Chr pool
  * g_ChrPool/g_ChrPoolCount, 64-bit flag word at +0x1A0). Chunks up to c_126830 are mostly
- * its accessors, the resource Handle table (g_CacheHandleList) and a small command stream. */
+ * its accessors, the resource cache table (g_CacheHandleList) and a small command stream. */
 #include "common.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
@@ -25,51 +25,51 @@ void SG_InitBones(Chr *chr)
     ChrHdr *hdr = chr->hdr;
     s32 i;
 
-    chr->slots = user_malloc(hdr->h0A * sizeof(ChrSlot), 6, g_ChrEmptyString, 0xE1);
-    func_002F0008(buf, g_ChrFmtElem, chr->w04);
+    chr->slots = user_malloc(hdr->boneCount * sizeof(ChrSlot), 6, g_ChrEmptyString, 0xE1);
+    sprintf(buf, g_ChrFmtElem, chr->name);
     Sg_MemSetStr(chr->slots, buf, -1);
     Sg_MemSetType(chr->slots, 1);
-    CALL_func_002ED0E0_INT(chr->slots, hdr->h0A * sizeof(ChrSlot));
+    CALL_bzero_INT(chr->slots, hdr->boneCount * sizeof(ChrSlot));
 
-    chr->p754 = user_malloc(hdr->h0A * 9 * sizeof(ChrUpdateLink), 6, g_ChrEmptyString, 0xE7);
-    func_002F0008(buf, g_ChrFmtFcv, chr->w04);
-    Sg_MemSetStr(chr->p754, buf, -1);
-    Sg_MemSetType(chr->p754, 1);
-    func_002ED0E0((u8 *)chr->p754, hdr->h0A * 9 * sizeof(ChrUpdateLink));
+    chr->channels = user_malloc(hdr->boneCount * 9 * sizeof(ChrFcurve), 6, g_ChrEmptyString, 0xE7);
+    sprintf(buf, g_ChrFmtFcv, chr->name);
+    Sg_MemSetStr(chr->channels, buf, -1);
+    Sg_MemSetType(chr->channels, 1);
+    bzero((u8 *)chr->channels, hdr->boneCount * 9 * sizeof(ChrFcurve));
 
-    chr->ents = user_malloc(hdr->h06 * sizeof(ChrEnt), 6, g_ChrEmptyString, 0xED);
-    func_002F0008(buf, g_ChrFmtMdl, chr->w04);
+    chr->ents = user_malloc(hdr->modelCount * sizeof(ChrEnt), 6, g_ChrEmptyString, 0xED);
+    sprintf(buf, g_ChrFmtMdl, chr->name);
     Sg_MemSetStr(chr->ents, buf, -1);
     Sg_MemSetType(chr->ents, 1);
-    CALL_func_002ED0E0_INT(chr->ents, hdr->h06 * sizeof(ChrEnt));
+    CALL_bzero_INT(chr->ents, hdr->modelCount * sizeof(ChrEnt));
 
-    if (hdr->h2C != 0) {
-        chr->p324 = user_malloc(hdr->h2C * 0x60, 6, g_ChrEmptyString, 0xF4);
-        func_002F0008(buf, g_ChrFmtCollision, chr->w04);
-        Sg_MemSetStr(chr->p324, buf, -1);
-        Sg_MemSetType(chr->p324, 1);
-        CALL_func_002ED0E0_INT(chr->p324, hdr->h2C * 0x30);
+    if (hdr->collisionCount != 0) {
+        chr->collisionWork = user_malloc(hdr->collisionCount * 0x60, 6, g_ChrEmptyString, 0xF4);
+        sprintf(buf, g_ChrFmtCollision, chr->name);
+        Sg_MemSetStr(chr->collisionWork, buf, -1);
+        Sg_MemSetType(chr->collisionWork, 1);
+        CALL_bzero_INT(chr->collisionWork, hdr->collisionCount * 0x30);
     }
 
-    for (i = 0; i < hdr->h0A; i++) {
+    for (i = 0; i < hdr->boneCount; i++) {
         func_00100108(&chr->slots[i]);
     }
     func_00100108(&chr->rootBone);
     chr->rootBone.index = -1;
 
-    for (i = 0; i < hdr->h0A; i++) {
+    for (i = 0; i < hdr->boneCount; i++) {
         ChrBoneInit *bi = &DISC_GET(ChrBoneInit, hdr->boneInit)[i];
         ChrSlot *b = &chr->slots[i];
         float rx, ry, rz;
 
         b->index = i;
-        if (bi->h00 == i) {
+        if (bi->parent == i) {
             b->parent = &chr->rootBone;
         } else {
-            b->parent = &chr->slots[bi->h00];
+            b->parent = &chr->slots[bi->parent];
         }
 
-        rx = ((float)bi->h02 / 100.0f) * 3.141592f / 180.0f;
+        rx = ((float)bi->rotX / 100.0f) * 3.141592f / 180.0f;
         while (rx > 3.141592f) {
             rx -= 6.283184f;
         }
@@ -78,7 +78,7 @@ void SG_InitBones(Chr *chr)
         }
         b->rotation[0] = rx;
 
-        ry = ((float)bi->h04 / 100.0f) * 3.141592f / 180.0f;
+        ry = ((float)bi->rotY / 100.0f) * 3.141592f / 180.0f;
         while (ry > 3.141592f) {
             ry -= 6.283184f;
         }
@@ -87,7 +87,7 @@ void SG_InitBones(Chr *chr)
         }
         b->rotation[1] = ry;
 
-        rz = ((float)bi->h06 / 100.0f) * 3.141592f / 180.0f;
+        rz = ((float)bi->rotZ / 100.0f) * 3.141592f / 180.0f;
         while (rz > 3.141592f) {
             rz -= 6.283184f;
         }
@@ -96,21 +96,21 @@ void SG_InitBones(Chr *chr)
         }
         b->rotation[2] = rz;
 
-        b->translation[0] = (float)bi->h08;
-        b->translation[1] = (float)bi->h0A;
-        b->translation[2] = (float)bi->h0C;
-        b->scale[0] = (float)(bi->h0E / 4096);
-        b->scale[1] = (float)(bi->h10 / 4096);
-        b->scale[2] = (float)(bi->h12 / 4096);
+        b->translation[0] = (float)bi->transX;
+        b->translation[1] = (float)bi->transY;
+        b->translation[2] = (float)bi->transZ;
+        b->scale[0] = (float)(bi->scaleX / 4096);
+        b->scale[1] = (float)(bi->scaleY / 4096);
+        b->scale[2] = (float)(bi->scaleZ / 4096);
     }
 
-    for (i = 0; i < chr->hdr->h06; i++) {
+    for (i = 0; i < chr->hdr->modelCount; i++) {
         ChrEnt *p = &chr->ents[i];
         ChrSlotData *res;
         s32 flag;
 
-        p->data = res = func_00100178(i, hdr->w10, hdr->h04);
-        p->f14 = 1.0f;
+        p->data = res = func_00100178(i, hdr->models, hdr->version);
+        p->alpha = 1.0f;
         flag = FLAGS_BIT(chr, 21);
         if (res->h18 != 0) {
             flag |= 1;
@@ -150,31 +150,31 @@ void Ch_ArcMapping(ParamTbl *arc)
 }
 
 typedef struct {
-    s32 w00;
-    float f04;
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
-    float f18;
-    float f1C;
-    float f20;
+    s32 version;
+    float thickness;
+    float camHeight;
+    float dataScale;
+    float thicknessBtl;
+    float fixHeight;
+    float thicknessBtlCam;
+    float scale;
+    float motionScale;
     u8 b24;
     u8 b25;
-    u8 b26;
-    u8 b27;
-    float f28;
-    float f2C;
-    float f30;
+    u8 mouthAxis;
+    u8 mouthReverse;
+    float mouthRotX;
+    float mouthRotY;
+    float mouthRotZ;
     float f34;
-    float f38;
-    float f3C;
-    u8 b40;
-    u8 b41;
-    u8 b42;
-    u8 b43;
-    u8 b44;
-    u8 b45;
+    float specSize;
+    float specCoefficient;
+    u8 specR;
+    u8 specG;
+    u8 specB;
+    u8 specA;
+    u8 useSpecular;
+    u8 shadowTexture;
 } CbParamData;
 
 /* The archive header with named entries, all addresses are relocated words. */
@@ -201,72 +201,72 @@ void Ch_CbArcMapping(ChrParam *r, ParamTbl *arc_in)
     CbArcHdr *arc = (CbArcHdr *)arc_in;
 
     Ch_ArcMapping(arc_in);
-    r->sub14 = DISC_PTR(ChrParamSub, arc->p18);
+    r->textures = DISC_PTR(ChrParamSub, arc->p18);
     r->hdr = DISC_PTR(ChrHdr, arc->p10);
     r->w18 = arc->w1C.w;
     r->tbl6C = arc_in;
-    r->h110 = arc->w34;
-    r->p114 = DISC_PTR(u32, arc->p30);
+    r->boneRemapCount = arc->w34;
+    r->boneRemaps = DISC_PTR(u32, arc->p30);
     if (arc->count < 11) {
         r->effectSource = 0;
     } else {
         r->effectSource = DISC_PTR(u8, arc->p60);
     }
-    r->f1C = 1.0f;
-    r->f20 = 1.0f;
-    r->f24 = 1.0f;
-    r->f2C = 8.0f;
-    r->f30 = 1.0f;
-    r->f34 = 1.0f;
-    r->f38 = 1.0f;
-    r->b43 = 1;
+    r->thickness = 1.0f;
+    r->thicknessBtl = 1.0f;
+    r->thicknessBtlCam = 1.0f;
+    r->camHeight = 8.0f;
+    r->dataScale = 1.0f;
+    r->scale = 1.0f;
+    r->motionScale = 1.0f;
+    r->mouthReverse = 1;
     r->b40 = 0;
-    r->b42 = 2;
-    r->f44 = r->f48 = r->f4C = 0.0f;
+    r->mouthAxis = 2;
+    r->mouthRotX = r->mouthRotY = r->mouthRotZ = 0.0f;
     r->f50 = 1.0f;
-    r->f58 = 1.0f;
-    r->f5C = 2.0f;
-    r->b60 = 0x80;
-    r->b61 = 0x80;
-    r->b62 = 0x80;
-    r->b63 = 0x7F;
-    r->b64 = 0;
-    r->b65 = 0;
-    if (((r->w0 & 0xF000) >> 12) == 2) {
+    r->specSize = 1.0f;
+    r->specCoefficient = 2.0f;
+    r->specR = 0x80;
+    r->specG = 0x80;
+    r->specB = 0x80;
+    r->specA = 0x7F;
+    r->useSpecular = 0;
+    r->shadowTexture = 0;
+    if (((r->id & 0xF000) >> 12) == 2) {
         r->b40 = 1;
-        r->b43 = 0;
+        r->mouthReverse = 0;
     }
-    r->w54 = 0;
-    r->f3C = 1000.0f;
+    r->version = 0;
+    r->invDataScale = 1000.0f;
     if (arc->count >= 10) {
         CbParamData *pa = DISC_PTR(CbParamData, arc->p58);
 
-        r->f30 = pa->f0C;
-        r->w54 = pa->w00;
-        r->f3C = 1000.0f / r->f30;
-        r->f28 = pa->f14;
-        r->f2C = pa->f08;
-        r->f1C = pa->f04;
-        r->f20 = pa->f10;
-        r->f24 = pa->f18;
-        r->f34 = pa->f1C;
-        r->f38 = pa->f20;
+        r->dataScale = pa->dataScale;
+        r->version = pa->version;
+        r->invDataScale = 1000.0f / r->dataScale;
+        r->fixHeight = pa->fixHeight;
+        r->camHeight = pa->camHeight;
+        r->thickness = pa->thickness;
+        r->thicknessBtl = pa->thicknessBtl;
+        r->thicknessBtlCam = pa->thicknessBtlCam;
+        r->scale = pa->scale;
+        r->motionScale = pa->motionScale;
         r->b40 = pa->b24;
-        r->b42 = pa->b26;
-        r->b43 = pa->b27;
-        r->f44 = pa->f28;
-        r->f48 = pa->f2C;
-        r->f4C = pa->f30;
+        r->mouthAxis = pa->mouthAxis;
+        r->mouthReverse = pa->mouthReverse;
+        r->mouthRotX = pa->mouthRotX;
+        r->mouthRotY = pa->mouthRotY;
+        r->mouthRotZ = pa->mouthRotZ;
         r->f50 = pa->f34;
-        if (pa->w00 >= 0x1624) {
-            r->f58 = pa->f38;
-            r->f5C = pa->f3C;
-            r->b60 = pa->b40;
-            r->b61 = pa->b41;
-            r->b62 = pa->b42;
-            r->b63 = pa->b43;
-            r->b64 = pa->b44;
-            r->b65 = pa->b45;
+        if (pa->version >= 0x1624) {
+            r->specSize = pa->specSize;
+            r->specCoefficient = pa->specCoefficient;
+            r->specR = pa->specR;
+            r->specG = pa->specG;
+            r->specB = pa->specB;
+            r->specA = pa->specA;
+            r->useSpecular = pa->useSpecular;
+            r->shadowTexture = pa->shadowTexture;
         }
     }
 }
@@ -279,13 +279,13 @@ ChrParam *Ch_BlkAllocate(s32 id, ParamTbl *arc)
     s32 i;
 
     for (i = 0; i < 40; i++) {
-        if (chrblk[i].w0 == -1) {
+        if (chrblk[i].id == -1) {
             r = &chrblk[i];
             break;
         }
     }
-    CALL_func_002ED0E0_INT((u8 *)r, sizeof(ChrParam));
-    r->w0 = id;
+    CALL_bzero_INT((u8 *)r, sizeof(ChrParam));
+    r->id = id;
     r->identity.flagsWord |= 1;
     Ch_CbArcMapping(r, arc);
     if (r->effectSource != 0) {
@@ -293,10 +293,10 @@ ChrParam *Ch_BlkAllocate(s32 id, ParamTbl *arc)
 
         r->effectSize = size;
         r->residentEffect = user_malloc(size, 6, g_ChrEmptyString, 0x19E);
-        func_002F0008(g_SgStringWorkBuf, g_ChrFmtEffectData, ch_create_chrname(id));
+        sprintf(g_SgStringWorkBuf, g_ChrFmtEffectData, ch_create_chrname(id));
         Sg_MemSetStr(r->residentEffect, g_SgStringWorkBuf, -1);
         Sg_MemSetType(r->residentEffect, 5);
-        func_002EEF1C(r->residentEffect, r->effectSource, r->effectSize);
+        memcpy(r->residentEffect, r->effectSource, r->effectSize);
     }
     return r;
 }
@@ -307,19 +307,19 @@ ChrParam *Ch_BlkNew(s32 id, ChrHdr *hdr, ChrParamSub *tex)
     s32 i;
 
     for (i = 0; i < 40; i++) {
-        if (chrblk[i].w0 == -1) {
+        if (chrblk[i].id == -1) {
             r = &chrblk[i];
             break;
         }
     }
-    CALL_func_002ED0E0_INT((u8 *)r, sizeof(ChrParam));
-    r->w0 = id;
+    CALL_bzero_INT((u8 *)r, sizeof(ChrParam));
+    r->id = id;
     r->hdr = hdr;
     func_001001B8(hdr);
-    r->sub14 = tex;
-    r->f30 = 1.0f;
-    r->f34 = 1.0f;
-    r->f38 = 0.1f;
+    r->textures = tex;
+    r->dataScale = 1.0f;
+    r->scale = 1.0f;
+    r->motionScale = 0.1f;
     return r;
 }
 
@@ -405,8 +405,8 @@ s32 Ch_IdGetFromName(char *s4, char *s2)
     char *p;
 
     for (i = 0; i < g_ChrNameCount; i++) {
-        if (func_002F05E8(g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_NAME], s2) == 0 &&
-            func_002F05E8(g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_SECTION], s4) == 0) {
+        if (strcmp(g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_NAME], s2) == 0 &&
+            strcmp(g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_SECTION], s4) == 0) {
             return i + 0xF000;
         }
     }
@@ -426,7 +426,7 @@ ChrParam *Ch_BlkGetHandleFast(s32 id)
     s32 i;
 
     for (i = 0; i < 40; i++) {
-        if (chrblk[i].w0 == id) {
+        if (chrblk[i].id == id) {
             return &chrblk[i];
         }
     }
@@ -480,15 +480,15 @@ ChrParam *Ch_BlkGetHandle(s32 id)
         idx = id & 0xFFF;
         name = g_ChrNameTable[idx * CHR_NAME_STRIDE];
         sec = g_ChrNameTable[idx * CHR_NAME_STRIDE + CHR_SECTION];
-        func_002F0008(buf1, g_ChrPathFmtProt, sec, name);
+        sprintf(buf1, g_ChrPathFmtProt, sec, name);
         tag = g_ChrViewerName;
-        func_002F0008(buf0, g_ChrFmtMdlChrFile, buf1, name);
+        sprintf(buf0, g_ChrFmtMdlChrFile, buf1, name);
         p = Sg_PcRead(buf0);
         if (p != 0) {
             r = Ch_BlkAllocate(id, p);
             r->tag = tag;
             r->identity.flagsWord |= 2;
-            func_002F0008(buf0, g_ChrFmtTexFile, buf1, name);
+            sprintf(buf0, g_ChrFmtTexFile, buf1, name);
             Sg_MemSetAlign(0x80);
             tex = Sg_PcRead(buf0);
             if (tex != 0) {
@@ -496,38 +496,38 @@ ChrParam *Ch_BlkGetHandle(s32 id)
                 Sg_MemSetStr(tex, buf0, -1);
                 Ch_TexDataMapping(tex);
                 f = r->identity.flagsWord;
-                r->sub14 = tex;
+                r->textures = tex;
                 r->identity.flagsWord = f | 4;
             }
-            func_002F072C((char *)r->motionName, buf1);
-            func_002F072C(r->identity.text.name, name);
-            func_002F072C(r->identity.text.section, sec);
+            strcpy((char *)r->motionName, buf1);
+            strcpy(r->identity.text.name, name);
+            strcpy(r->identity.text.section, sec);
             fmt = g_ChrFmtViewChrData;
             arg2 = r->identity.text.section;
             arg3 = r->identity.text.name;
         } else {
-            func_002F0008(buf0, g_ChrFmtMdlMdlFile, buf1, name);
+            sprintf(buf0, g_ChrFmtMdlMdlFile, buf1, name);
             p = Sg_PcRead(buf0);
             if (p == 0) {
                 return 0;
             }
             Sg_MemSetStr(p, buf0, -1);
-            func_002F0008(buf0, g_ChrFmtTexFile, buf1, name);
+            sprintf(buf0, g_ChrFmtTexFile, buf1, name);
             Sg_MemSetAlign(0x80);
             tex = Sg_PcRead(buf0);
             Sg_MemSetStr(tex, buf0, -1);
             Ch_TexDataMapping(tex);
             r = Ch_BlkNew(id, p, tex);
             r->tag = tag;
-            func_002F072C((char *)r->motionName, buf1);
-            func_002F072C(r->identity.text.name, name);
-            func_002F072C(r->identity.text.section, sec);
+            strcpy((char *)r->motionName, buf1);
+            strcpy(r->identity.text.name, name);
+            strcpy(r->identity.text.section, sec);
             Chb_AttachMotionTBL_OLD(r);
             fmt = g_ChrFmtMdlData;
             arg2 = sec;
             arg3 = name;
         }
-        func_002F0008(buf0, fmt, arg2, arg3);
+        sprintf(buf0, fmt, arg2, arg3);
         Sg_MemSetStr(p, buf0, -1);
         return r;
     } else {
@@ -565,13 +565,13 @@ ChrParam *Ch_BlkGetHandle(s32 id)
         r = Ch_BlkAllocate(id, p);
         r->tag = tag;
         if (ffx_debugmode != 0) {
-            func_002F0008(buf1, g_ChrPathFmtData, sec, name);
-            func_002F072C((char *)r->motionName, buf1);
+            sprintf(buf1, g_ChrPathFmtData, sec, name);
+            strcpy((char *)r->motionName, buf1);
         } else {
             r->motionName[0] = g_ChrEmptyString[0];
         }
-        func_002F072C(r->identity.text.name, ch_create_name(id));
-        func_002F072C(r->identity.text.section, ch_create_section(id));
+        strcpy(r->identity.text.name, ch_create_name(id));
+        strcpy(r->identity.text.section, ch_create_section(id));
         return r;
     }
     }
@@ -584,34 +584,34 @@ u8 *Ch_GetBlkDirName(Chr *chr)
 
 void Ch_BlkDispose(ChrParam *r)
 {
-    if (r->w0 != -1) {
+    if (r->id != -1) {
         if (r->identity.flagsWord & 1) {
-            ChN_DisposeSystemMGRP(r->w0, 0);
-            ChN_DisposeSystemMGRP(r->w0, 1);
-            ChN_DisposeSystemMGRP(r->w0, 2);
-            ChN_DisposeSystemMGRP(r->w0, 3);
-            Cache_Unuse(1, r->w0);
+            ChN_DisposeSystemMGRP(r->id, 0);
+            ChN_DisposeSystemMGRP(r->id, 1);
+            ChN_DisposeSystemMGRP(r->id, 2);
+            ChN_DisposeSystemMGRP(r->id, 3);
+            Cache_Unuse(1, r->id);
             if (r->residentEffect != 0) {
                 user_free(r->residentEffect, 6);
                 r->residentEffect = 0;
             }
         } else {
             user_free(r->hdr, 6);
-            user_free(r->sub14, 6);
+            user_free(r->textures, 6);
             user_free(r->p10C, 6);
             user_free(r->p108, 6);
         }
         if ((r->identity.flagsWord & 3) == 3) {
             user_free(r->tbl6C, 6);
             if (r->identity.flagsWord & 4) {
-                user_free(r->sub14, 6);
+                user_free(r->textures, 6);
             }
         }
         user_free(r->work11C, 6);
         user_free(r->work68, 6);
         user_free(r->viewer.clip.samples, 6);
         r->viewer.clip.samples = 0;
-        r->w0 = -1;
+        r->id = -1;
     }
 }
 
@@ -620,7 +620,7 @@ Chr *Ch_HandleFromId(s32 id)
     Chr *p;
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
-        if (p->active && p->h00 == id) {
+        if (p->active && p->id == id) {
             return p;
         }
     }
@@ -642,7 +642,7 @@ int ChN_DataDispose(int id, int quiet)
     if (r == 0) {
         return 0;
     }
-    w = r->w0;
+    w = r->id;
     Ch_BlkDispose(r);
     Sg_CacheDisposeChr(w);
     return 0;
@@ -653,7 +653,7 @@ void Ch_BlkDisposeAll(void)
     s32 i;
 
     for (i = 0; i < 40; i++) {
-        if (chrblk[i].w0 != -1) {
+        if (chrblk[i].id != -1) {
             Ch_BlkDispose(&chrblk[i]);
         }
     }
@@ -666,7 +666,7 @@ void Ch_BlkDisposeHandle(int id)
 
     for (i = 0; i < 40; i++) {
         r = &chrblk[i];
-        if (r->w0 == id) {
+        if (r->id == id) {
             Ch_BlkDispose(r);
             Sg_CacheDisposeChr(id);
             break;
@@ -691,13 +691,13 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
 
     chr->flags.raw &= ~(1ULL << 31);
     blk = chr->param;
-    if (blk->bF8 != 0) {
+    if (blk->isFallback != 0) {
         return;
     }
-    if ((chr->h00 & 0xF000) == 0xF000) {
-        func_002F0008(buf, g_ChrFmtAnmFile, blk->motionName);
+    if ((chr->id & 0xF000) == 0xF000) {
+        sprintf(buf, g_ChrFmtAnmFile, blk->motionName);
     } else {
-        func_002F0008(buf, g_ChrPathFmtAnmFile, a1, a2_r, a3_r);
+        sprintf(buf, g_ChrPathFmtAnmFile, a1, a2_r, a3_r);
     }
     p = Sg_PcRead(buf);
     if (p == 0) {
@@ -714,19 +714,19 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
         u16 h = p[0];
         u64 bit31 = 1ULL << 31;
         u16 c256 = 0x100;
-        chr->w74C = 0;
+        chr->motionFrame = 0;
         slot->clip.frameCount = h;
-        chr->h760 = c256;
+        chr->frameStep = c256;
         chr->flags.raw |= bit31;
     } else {
         Ch_SetMotionSeq(chr, slot->clip.samples, 0, 0, -1);
     }
-    id = (sg_getdbnum(a2_r[0]) << 12) | func_002ED098(a2_r + 1);
+    id = (sg_getdbnum(a2_r[0]) << 12) | atoi(a2_r + 1);
     chr->boneRemap = 0;
-    tbl = blk->p114;
+    tbl = blk->boneRemaps;
     if (tbl != 0) {
-        for (i = 0; i < blk->h110; i++) {
-            if ((s16)DISC_PTR(ChrBoneRemap, tbl[i])->h00 == id) {
+        for (i = 0; i < blk->boneRemapCount; i++) {
+            if ((s16)DISC_PTR(ChrBoneRemap, tbl[i])->group == id) {
                 chr->boneRemap = DISC_PTR(ChrBoneRemap, tbl[i]);
                 break;
             }
@@ -736,7 +736,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
         u64 f = chr->flags.raw | 0x40;
         s16 four = 4;
         chr->motionClip = &slot->clip;
-        chr->h75E = four;
+        chr->hokanFrames = four;
         chr->flags.raw = f;
     }
 }
@@ -865,29 +865,29 @@ void Ch_WorkRestore(Chr *dst, Chr *src)
     dst->position = src->position;
     dst->previousPosition = src->previousPosition;
     dst->lastDrawPosition = src->lastDrawPosition;
-    *(ChrVec16 *)&dst->f60 = *(ChrVec16 *)&src->f60;
-    *(ChrVec16 *)&dst->f70 = *(ChrVec16 *)&src->f70;
+    *(ChrVec16 *)&dst->scaleX = *(ChrVec16 *)&src->scaleX;
+    *(ChrVec16 *)&dst->offsetX = *(ChrVec16 *)&src->offsetX;
     *(ChrVec16 *)dst->normal = *(ChrVec16 *)src->normal;
-    *(ChrVec16 *)&dst->fC0 = *(ChrVec16 *)&src->fC0;
+    *(ChrVec16 *)&dst->shadeEffectR = *(ChrVec16 *)&src->shadeEffectR;
 
-    dst->f164 = src->f164;
-    dst->f168 = src->f168;
-    dst->f16C = src->f16C;
-    dst->f170 = src->f170;
-    dst->f174 = src->f174;
-    dst->f178 = src->f178;
-    dst->f17C = src->f17C;
-    dst->f180 = src->f180;
-    dst->f188 = src->f188;
+    dst->rot = src->rot;
+    dst->rotX = src->rotX;
+    dst->rotXTarget = src->rotXTarget;
+    dst->rotXStep = src->rotXStep;
+    dst->dir = src->dir;
+    dst->groundY = src->groundY;
+    dst->runSpeed = src->runSpeed;
+    dst->clipZ = src->clipZ;
+    dst->shadowHeight = src->shadowHeight;
 
-    dst->b18C = src->b18C;
-    dst->b18D = src->b18D;
+    dst->hideFlags = src->hideFlags;
+    dst->hideCalc = src->hideCalc;
     dst->gravityMode = src->gravityMode;
-    dst->b18F = src->b18F;
+    dst->shadowMode = src->shadowMode;
     dst->fieldMode = src->fieldMode;
-    dst->b192 = src->b192;
-    dst->b193 = src->b193;
-    dst->b194 = src->b194;
+    dst->motionType = src->motionType;
+    dst->drawSituation = src->drawSituation;
+    dst->pointLightEnable = src->pointLightEnable;
 
     COPY_FLAG_LO(dst, src, 0);
     COPY_FLAG_LO(dst, src, 1);
@@ -911,35 +911,35 @@ void Ch_WorkRestore(Chr *dst, Chr *src)
     COPY_FLAG_HI(dst, src, 40);
     dst->flags.raw = (dst->flags.raw & ~(1ULL << 41)) | ((s64)(((s32)((u64)src->flags.raw >> 41)) & 1) << 41);
 
-    dst->w1AC = src->w1AC;
-    *(ChrVec16 *)dst->v1B0 = *(ChrVec16 *)src->v1B0;
-    dst->w1C4 = src->w1C4;
-    dst->f1C0 = src->f1C0;
-    dst->w404 = src->w404;
+    dst->bindElement = src->bindElement;
+    *(ChrVec16 *)dst->bindOffset = *(ChrVec16 *)src->bindOffset;
+    dst->bindTargetId = src->bindTargetId;
+    dst->bindScale = src->bindScale;
+    dst->effectLevel = src->effectLevel;
 
-    *(ChrBlkD0 *)&dst->b410 = *(ChrBlkD0 *)&src->b410;
-    *(ChrBlk10 *)&dst->b4E0 = *(ChrBlk10 *)&src->b4E0;
+    *(ChrBlkD0 *)&dst->neckEnable = *(ChrBlkD0 *)&src->neckEnable;
+    *(ChrBlk10 *)&dst->mouthAutoTalk = *(ChrBlk10 *)&src->mouthAutoTalk;
 
-    dst->f4F0 = src->f4F0;
-    dst->w6E4 = src->w6E4;
-    dst->h75C = src->h75C;
-    dst->f4F8 = src->f4F8;
-    dst->f4FC = src->f4FC;
-    dst->f500 = src->f500;
-    dst->f504 = src->f504;
+    dst->thickness = src->thickness;
+    dst->shadowDirH = src->shadowDirH;
+    dst->motionSpeed = src->motionSpeed;
+    dst->thicknessBtlCam = src->thicknessBtlCam;
+    dst->fixHeight = src->fixHeight;
+    dst->camHeight = src->camHeight;
+    dst->hiju = src->hiju;
     dst->f508 = src->f508;
-    dst->f50C = src->f50C;
+    dst->weight = src->weight;
     dst->f820 = src->f820;
     dst->f824 = src->f824;
     dst->u828.s.f828 = src->u828.s.f828;
 
     *(ChrBlk54 *)dst->tweens = *(ChrBlk54 *)src->tweens;
-    *(ChrBlk80 *)dst->w768 = *(ChrBlk80 *)src->w768;
+    *(ChrBlk80 *)dst->moves = *(ChrBlk80 *)src->moves;
 
-    if (dst->w1C4 == -1) {
-        dst->p1A8 = 0;
+    if (dst->bindTargetId == -1) {
+        dst->bindTarget = 0;
     } else {
-        dst->p1A8 = AtelGetEventCharHandleFromID(dst->w1C4);
+        dst->bindTarget = AtelGetEventCharHandleFromID(dst->bindTargetId);
     }
 }
 
@@ -958,12 +958,12 @@ s32 Ch_SysGetNbUse(void)
 
 char *Ch_GetName(Chr *chr)
 {
-    return chr->w04;
+    return chr->name;
 }
 
 u16 Ch_GetId(Chr *chr)
 {
-    return chr->h00;
+    return chr->id;
 }
 
 void Ch_HandleRewind(void)
@@ -993,7 +993,7 @@ Chr *Ch_Allocate2(s32 id, s32 v)
 {
     Chr *chr = Ch_Allocate(id);
 
-    chr->w19C = v;
+    chr->eventCharId = v;
     return chr;
 }
 
@@ -1005,12 +1005,12 @@ void Ch_CbMapping(Chr *chr, ChrParam *blk)
     char *name = blk->identity.text.name;
 
     hdr = blk->hdr;
-    chr->h00 = (u16)blk->w0;
-    chr->w04 = name;
+    chr->id = (u16)blk->id;
+    chr->name = name;
     chr->hdr = hdr;
     if (chr->ents != 0) {
-        for (i = 0; i < hdr->h06; i++) {
-            chr->ents[i].data = func_00100178(i, hdr->w10, hdr->h04);
+        for (i = 0; i < hdr->modelCount; i++) {
+            chr->ents[i].data = func_00100178(i, hdr->models, hdr->version);
         }
     }
 }
@@ -1055,16 +1055,16 @@ Chr *Ch_Allocate(s32 id)
             return 0;
         }
         blk = Ch_BlkGetHandle(1);
-        blk->bF8 = 1;
+        blk->isFallback = 1;
     }
     g_ChrAllocateErr = 0;
-    func_002EF0D0(chr, 0, sizeof(Chr));
+    memset(chr, 0, sizeof(Chr));
     chr->param = blk;
     chr->active = 1;
     Ch_CbMapping(chr, blk);
-    *(volatile s32 *)&chr->w1C4 = -1;
+    *(volatile s32 *)&chr->bindTargetId = -1;
     *(volatile s32 *)&chr->w7F0 = -1;
-    *(volatile s32 *)&chr->w19C = -1;
+    *(volatile s32 *)&chr->eventCharId = -1;
     Ch_SetPos3(chr, 0.0f, 0.0f, 0.0f);
     Ch_SetGravMode(chr, 1);
     Ch_SetShade(chr, 1.0f, 0);
@@ -1076,7 +1076,7 @@ Chr *Ch_Allocate(s32 id)
     Ch_SetMotionSpeed(chr, 0x100);
     Ch_SetClipZ(chr, 50.0f);
     Ch_SetWeight(chr, 1.0f);
-    Ch_SetScaleAll(chr, blk->f34);
+    Ch_SetScaleAll(chr, blk->scale);
     Ch_SetCamHeight(chr, -1.0f);
     Ch_SetFixHeight(chr, -1.0f);
     Ch_SetThickness(chr, -1.0f);
@@ -1119,7 +1119,7 @@ Chr *Ch_Allocate(s32 id)
     Ch_EffectSetEffectLevel(chr, 1);
     Cache_SetLock(1, id, 0);
     chr->flags.raw &= ~(1ULL << 42);
-    switch (chr->h00 >> 12) {
+    switch (chr->id >> 12) {
     case 0:
     case 1:
     case 2:
@@ -1146,27 +1146,27 @@ Chr *Ch_Allocate(s32 id)
         s16 *p = D_00300500;
         u32 k;
         for (i = 0; (u32)i < 0x62; i++, p++) {
-            if (chr->h00 == *p) {
+            if (chr->id == *p) {
                 chr->flags.raw |= 2;
             }
         }
         chr->f820 = g_ChrIdFloats[0].f4;
         chr->f824 = g_ChrIdFloats[0].f8;
         for (k = 1; k < 13; k++) {
-            if (chr->h00 == g_ChrIdFloats[k].id) {
+            if (chr->id == g_ChrIdFloats[k].id) {
                 chr->f820 = g_ChrIdFloats[k].f4;
                 chr->f824 = g_ChrIdFloats[k].f8;
             }
         }
     }
-    switch (chr->h00) {
+    switch (chr->id) {
     case 0x1088:
     case 0x1089:
     case 0x108C:
         chr->flags.raw |= (1ULL << 39);
         break;
     }
-    switch (chr->h00) {
+    switch (chr->id) {
     case 0x10A6:
     case 0x10B2:
     case 0x10B3:
@@ -1222,7 +1222,7 @@ void Ch_Dispose(Chr *chr)
             Sg_SetPlayer(0);
         }
         hdr = chr->hdr;
-        for (i = 0; i < hdr->h06; i++) {
+        for (i = 0; i < hdr->modelCount; i++) {
             ChrEnt *entry = &chr->ents[i];
             user_free(entry->normals, 6);
             user_free(entry->positions, 6);
@@ -1233,9 +1233,9 @@ void Ch_Dispose(Chr *chr)
         }
         user_free(chr->slots, 6);
         user_free(chr->ents, 6);
-        user_free(chr->p754, 6);
+        user_free(chr->channels, 6);
         user_free(chr->work6E8, 6);
-        user_free(chr->p324, 6);
+        user_free(chr->collisionWork, 6);
         Ch_MemMoveSetTrigger();
     }
 }
@@ -1245,7 +1245,7 @@ void Ch_ElemRemapping(Chr *chr, int d)
     ChrSlot *s = chr->slots;
     int i;
 
-    for (i = 0; i < chr->hdr->h0A; i++, s++) {
+    for (i = 0; i < chr->hdr->boneCount; i++, s++) {
         if (s->parent != &chr->rootBone) {
             s->parent = (ChrSlot *)((u8 *)s->parent + d);
         }
@@ -1286,16 +1286,16 @@ s32 Ch_MemMove(void)
             }
         }
         {
-            int d = Sg_MemMoveWork(&c->p754, &moved);
+            int d = Sg_MemMoveWork(&c->channels, &moved);
             if (d != 0) {
                 Ch_MotionRemappingFcurve(c, d);
             }
         }
         Sg_MemMoveWork(&c->ents, &moved);
-        Sg_MemMoveWork(&c->p324, &moved);
+        Sg_MemMoveWork(&c->collisionWork, &moved);
         if (c->ents != 0) {
             int i;
-            for (i = 0; i < c->hdr->h06; i++) {
+            for (i = 0; i < c->hdr->modelCount; i++) {
                 ChrEnt *e = &c->ents[i];
                 Sg_MemMoveWork(&e->positions, &moved);
                 Sg_MemMoveWork(&e->normals, &moved);
@@ -1355,9 +1355,9 @@ void Ch_InitAll(void)
     char buf[100];
     s32 i;
 
-    func_002ED0E0((u8 *)chrblk, 40 * sizeof(ChrParam));
+    bzero((u8 *)chrblk, 40 * sizeof(ChrParam));
     for (i = 0; i < 40; i++) {
-        chrblk[i].w0 = -1;
+        chrblk[i].id = -1;
     }
     Ch_RomDataReadInit();
     g_ChrPool = 0;
@@ -1366,7 +1366,7 @@ void Ch_InitAll(void)
     Ch_DrawInitAll();
     for (i = 0; i < 7; i++) {
         if (ffx_debugmode) {
-            func_002F0008(buf, g_ChrPathFmtCommonTbl, sg_getdbname(i));
+            sprintf(buf, g_ChrPathFmtCommonTbl, sg_getdbname(i));
             g_ChrDbTables[i] = Sg_PcReadD(buf);
             g_ChrDbCounts[i] = (u32)Sg_PcReadGetLen() / sizeof(ChrDbEnt);
         } else {
@@ -1399,7 +1399,7 @@ void Ch_FunctionHistoryInit(void)
 
     g_ChrFunctionHistoryIdx = 0;
     for (i = 0x7E; i >= 0; i--) {
-        g_ChrFunctionHistory[i].flag = 0;
+        g_ChrFunctionHistory[i].name[0] = 0;
     }
 }
 
@@ -1409,7 +1409,7 @@ void Ch_FunctionHistoryDump(void)
     int i;
 
     for (i = 0; i < 0x7F; i++) {
-        if (g_ChrFunctionHistory[idx & 0x7F].flag == 0) {
+        if (g_ChrFunctionHistory[idx & 0x7F].name[0] == 0) {
             break;
         }
         idx--;
@@ -1426,7 +1426,7 @@ void Ch_FunctionHistoryPush(s32 *a0)
         t7 = &ra_save;
         MIPS_STORE_RA(t7);
     }
-    func_002F0C10((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], DISC_PTR(void, a0[1]), 7);
+    strncpy((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], DISC_PTR(void, a0[1]), 7);
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].ra = ra_save;
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].arg = D_00307F2C;
     g_ChrFunctionHistoryIdx = (g_ChrFunctionHistoryIdx + 1) & 0x7F;

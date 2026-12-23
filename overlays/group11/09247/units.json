@@ -167,7 +167,9 @@
       "D_01B0F780": "0x01B0F780",
       "func_01B0A0C8": "0x01B0A0C8",
       "func_01B0B250": "0x01B0B250",
-      "func_01B0B2D8": "0x01B0B2D8"
+      "func_01B0B2D8": "0x01B0B2D8",
+      "EgoVec_init": "0x01B0A0C8",
+      "EgoStdMat_init": "0x01B0B250"
     }
   },
   {
@@ -180,7 +182,9 @@
     "discovered_code_bytes": 724,
     "functions": 1,
     "syms": {
+      "D_01B009B0": "0x01B009B0",
       "D_01B009E0": "0x01B009E0",
+      "D_01B00A10": "0x01B00A10",
       "D_01B00C20": "0x01B00C20",
       "D_01B00C38": "0x01B00C38",
       "D_01B00C58": "0x01B00C58",
@@ -192,7 +196,11 @@
       "func_01B0B250": "0x01B0B250",
       "func_01B0D3B0": "0x01B0D3B0",
       "EgoTask_init": "0x01B0E360",
-      "EgoTaskTag_push_back": "0x01B0E768"
+      "EgoTaskTag_push_back": "0x01B0E768",
+      "EgoVec_init": "0x01B0A0C8",
+      "EgoIVec_init": "0x01B0A598",
+      "EgoStdMat_init": "0x01B0B250",
+      "EgoNdPart_init": "0x01B0D3B0"
     }
   },
   {

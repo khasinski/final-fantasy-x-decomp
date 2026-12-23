@@ -45,26 +45,26 @@ void SndStreamPCName(u32 a, char *buf)
     c2 += 0x60;
     switch (lang) {
     case 0:
-        func_002F0008(buf, g_SndStreamPcNameVeFmt, id);
+        sprintf(buf, g_SndStreamPcNameVeFmt, id);
         break;
     case 1:
-        func_002F0008(buf, g_SndStreamPcNameVeFmt, id);
+        sprintf(buf, g_SndStreamPcNameVeFmt, id);
         break;
     case 2:
     case 3:
     case 4:
     case 5:
     case 6:
-        func_002F0008(buf, g_SndStreamPcNameVeFmt, id);
+        sprintf(buf, g_SndStreamPcNameVeFmt, id);
         break;
     default:
-        func_002F0008(buf, g_SndStreamPcNameVjFmt, id);
+        sprintf(buf, g_SndStreamPcNameVjFmt, id);
         break;
     }
     buf[8] = c1;
     buf[9] = c2;
     buf[10] = 0;
-    func_002F032C(buf, g_SndStreamPcNameExt);
+    strcat(buf, g_SndStreamPcNameExt);
 }
 
 extern u16 *g_SndStreamDVDPosTable;
@@ -137,14 +137,14 @@ s32 Atel_StreamSeek(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
         n = 1;
         SndStreamPCName(id, name);
         g_SndStreamFileNameTimer = 0x78;
-        func_002F072C(g_SndStreamFileName, name);
-        func_002F072C(g_SndCurStreamFileName, name);
+        strcpy(g_SndStreamFileName, name);
+        strcpy(g_SndCurStreamFileName, name);
         SndToUpper(g_SndStreamFileName);
         pos = SndStreamDVDPos(0x504);
         *mode = 0x19;
     } else {
         SndStreamPCName(id, name2);
-        func_002F072C(g_SndCurStreamFileName, name2);
+        strcpy(g_SndCurStreamFileName, name2);
     }
     cd = GetCD();
     cd->f10(*mode);
@@ -192,15 +192,15 @@ void SndStandbyStreamMain(u32 id, int a1, int a2) {
         if (SndStreamDVDPos(id) == 0xFFFFFFFF) {
             SndStreamPCName(id, buf);
             g_SndStreamFileNameTimer = 0x78;
-            func_002F072C(g_SndStreamFileName, buf);
+            strcpy(g_SndStreamFileName, buf);
             id = 0x504;
-            func_002F072C(g_SndCurStreamFileName, buf);
+            strcpy(g_SndCurStreamFileName, buf);
             SndToUpper(g_SndStreamFileName);
             a1 = 0x19;
             a2 = 1;
         }
         SndStreamPCName(id, buf);
-        func_002F072C(g_SndCurStreamFileName, buf);
+        strcpy(g_SndCurStreamFileName, buf);
         iVoiceStandby(buf, 0, 0);
     } else {
         u32 v = SndStreamDVDPos(id);

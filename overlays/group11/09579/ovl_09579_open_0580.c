@@ -53,7 +53,7 @@ void aqua_breath_init_bone48_seq(W3Task *t)
     D_01B01AC0 = 1.0f;
     D_01B01AB4 = 0;
     D_01B01ABC = 0;
-    func_002EF0D0(D_01B01BD0, 0, 0x40);
+    memset(D_01B01BD0, 0, 0x40);
     rcefTaskSetSeq(t, aqua_breath_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

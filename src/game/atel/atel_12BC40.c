@@ -11,7 +11,7 @@ int Native_00a6_Random(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n = AtelPopStackInteger(a, ctx);
     int k = n > 0 ? n : 1;
 
-    return func_002EAC30((u16)brnd(2), k) >> 16;
+    return __muldi3((u16)brnd(2), k) >> 16;
 }
 
 int Native_00a9_Random16(void) {
@@ -21,14 +21,14 @@ int Native_00a9_Random16(void) {
 int Native_00a7_WorkerDisable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
-    t->flags34.b.b1 = 0;
+    t->flags34.b.enabled = 0;
     return 0;
 }
 
 int Native_00a8_WorkerEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
-    t->flags34.b.b1 = 1;
+    t->flags34.b.enabled = 1;
     return 1;
 }
 

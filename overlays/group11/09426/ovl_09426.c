@@ -313,8 +313,8 @@ void megiddo_flame_orb_flare_seq(W3Task *t)
     float q[4];
     float sc;
 
-    fs = (float)func_002EFD78() * 4.656613e-10f * 360.0f;
-    sc = (float)func_002EFD78() * 4.656613e-10f * 0.1f + 0.1f;
+    fs = (float)rand() * 4.656613e-10f * 360.0f;
+    sc = (float)rand() * 4.656613e-10f * 0.1f + 0.1f;
     o->flagsBC |= 0x4000;
     VEC3_COPY(q, D_01B01740->pos);
     o->rot[2] = fs;
@@ -346,7 +346,7 @@ void megiddo_flame_orb_ember_seq(W3Task *t)
     float c12;
     float c06;
 
-    fs = (float)func_002EFD78() * k * 0.005f + 0.005f;
+    fs = (float)rand() * k * 0.005f + 0.005f;
     c12 = 1.2f;
     c06 = 0.6f;
     o->flagsBC |= 0x4000;
@@ -360,9 +360,9 @@ void megiddo_flame_orb_ember_seq(W3Task *t)
 
         OVL_VEC3_SCALE_INPLACE_NR(q, -0.2f);
     }
-    q[0] += (float)func_002EFD78() * k * c12 - c06;
-    q[1] += (float)func_002EFD78() * k * c12 - c06;
-    q[2] += (float)func_002EFD78() * k * c12 - c06;
+    q[0] += (float)rand() * k * c12 - c06;
+    q[1] += (float)rand() * k * c12 - c06;
+    q[2] += (float)rand() * k * c12 - c06;
     o->scale[2] = o->scale[1] = o->scale[0] = fs;
     o->vel[3] = 0;
     o->scale[3] = 0;

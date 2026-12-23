@@ -4,7 +4,7 @@ extern s32 D_01B0B420;
 extern SceneCamera D_01B0B430[4];
 extern char D_01B0AE30[];
 extern char D_01B0AE10[];
-extern int func_002EF240(char *, ...);
+extern int printf(char *, ...);
 extern void effect_debug_error_screen(int, char *, int);
 
 static inline SceneCamera *get_slot(int i)

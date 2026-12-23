@@ -196,7 +196,7 @@ void Ch_TexSendToGs(ChrTexture *p)
 
 char *func_001041B8(Chr *chr)
 {
-    return chr->w04;
+    return chr->name;
 }
 
 void func_001041C0(void) {

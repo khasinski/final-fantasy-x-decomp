@@ -703,44 +703,44 @@ void TOMkpPadButtonState(int x, int y)
     s16 bx;
     s16 by;
 
-    if (D_003238D0.h12 & 0xF000) {
-        if (D_003238D0.h12 & 0x1000) {
+    if (D_003238D0.hold & 0xF000) {
+        if (D_003238D0.hold & 0x1000) {
             TOMkpShapeXY(0x259, x, y);
         } else {
             TOMkpShapeXY(0x258, x, y);
         }
-        if (D_003238D0.h12 & 0x2000) {
+        if (D_003238D0.hold & 0x2000) {
             TOMkpShapeXY(0x25B, x, y);
         } else {
             TOMkpShapeXY(0x25A, x, y);
         }
-        if (D_003238D0.h12 & 0x4000) {
+        if (D_003238D0.hold & 0x4000) {
             TOMkpShapeXY(0x25D, x, y);
         } else {
             TOMkpShapeXY(0x25C, x, y);
         }
-        if (D_003238D0.h12 & 0x8000) {
+        if (D_003238D0.hold & 0x8000) {
             TOMkpShapeXY(0x25F, x, y);
         } else {
             TOMkpShapeXY(0x25E, x, y);
         }
     } else {
-        if (D_003238D0.b1F < 0x40) {
+        if (D_003238D0.leftY < 0x40) {
             TOMkpShapeXY(0x259, x, y);
         } else {
             TOMkpShapeXY(0x258, x, y);
         }
-        if (D_003238D0.b1E >= 0xC1) {
+        if (D_003238D0.leftX >= 0xC1) {
             TOMkpShapeXY(0x25B, x, y);
         } else {
             TOMkpShapeXY(0x25A, x, y);
         }
-        if (D_003238D0.b1F >= 0xC1) {
+        if (D_003238D0.leftY >= 0xC1) {
             TOMkpShapeXY(0x25D, x, y);
         } else {
             TOMkpShapeXY(0x25C, x, y);
         }
-        if (D_003238D0.b1E < 0x40) {
+        if (D_003238D0.leftX < 0x40) {
             TOMkpShapeXY(0x25F, x, y);
         } else {
             TOMkpShapeXY(0x25E, x, y);
@@ -749,46 +749,46 @@ void TOMkpPadButtonState(int x, int y)
 
     bx = x + 0x14;
     by = y;
-    if (D_003238D0.h12 & 0x10) {
+    if (D_003238D0.hold & 0x10) {
         TOMkpShapeXY(0x260, bx, by);
     }
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1) {
-        if (D_003238D0.h12 & 0x20) {
+        if (D_003238D0.hold & 0x20) {
             TOMkpShapeXY(0x262, bx + 0x12, by);
         }
-        if (D_003238D0.h12 & 0x40) {
+        if (D_003238D0.hold & 0x40) {
             TOMkpShapeXY(0x261, bx + 0x24, by);
         }
     } else {
-        if (D_003238D0.h12 & 0x20) {
+        if (D_003238D0.hold & 0x20) {
             TOMkpShapeXY(0x261, bx + 0x12, by);
         }
-        if (D_003238D0.h12 & 0x40) {
+        if (D_003238D0.hold & 0x40) {
             TOMkpShapeXY(0x262, bx + 0x24, by);
         }
     }
-    if (D_003238D0.h12 & 0x80) {
+    if (D_003238D0.hold & 0x80) {
         TOMkpShapeXY(0x263, bx + 0x36, by);
     }
 
     bx = x;
     by = y + 0x14;
-    if (D_003238D0.h12 & 0x4) {
+    if (D_003238D0.hold & 0x4) {
         TOMkpShapeXY(0x264, bx, by);
     }
-    if (D_003238D0.h12 & 0x8) {
+    if (D_003238D0.hold & 0x8) {
         TOMkpShapeXY(0x265, bx + 0x18, by);
     }
-    if (D_003238D0.h12 & 0x1) {
+    if (D_003238D0.hold & 0x1) {
         TOMkpShapeXY(0x266, bx + 0x30, by);
     }
-    if (D_003238D0.h12 & 0x2) {
+    if (D_003238D0.hold & 0x2) {
         TOMkpShapeXY(0x267, bx + 0x48, by);
     }
-    if (D_003238D0.h12 & 0x800) {
+    if (D_003238D0.hold & 0x800) {
         TOMkpShapeXY(0x268, bx + 0x60, by);
     }
-    if (D_003238D0.h12 & 0x100) {
+    if (D_003238D0.hold & 0x100) {
         TOMkpShapeXY(0x269, bx + 0x8E, by);
     }
     TOCtrlPkt();
@@ -883,7 +883,7 @@ void TOMkpBtlRatioNumber(float value, int b, int c, u32 rgba)
     char buf[0x10];
     int i;
 
-    func_002F0008(buf, g_TOFmtFixed2, func_002ED038(value));
+    sprintf(buf, g_TOFmtFixed2, fptodp(value));
     for (i = 0; i < 16 && buf[i] != 0; i++, b += 20) {
         if (buf[i] >= '0' && buf[i] <= '9') {
             TOMkpShapeXYC2(buf[i] + 0x1B0, b, c, rgba, rgba);
@@ -900,7 +900,7 @@ void TOMkpBtlLimitLuluMidareCounter(int a, int b, int c, u32 rgba)
     char buf[0x10];
     int i;
 
-    func_002F0008(buf, g_TOFmtDecimal2, a);
+    sprintf(buf, g_TOFmtDecimal2, a);
     for (i = 0; i < 8 && buf[i] != 0; i++, b += 16) {
         if (buf[i] >= '0' && buf[i] <= '9') {
             TOMkpShapeXYC2(buf[i] + 0x1BA, b, c, rgba, rgba);
@@ -974,7 +974,7 @@ void TOMkpUiPrimLine(UiPrim *p)
     TOGsWords4(r0, g0, b0, a0);
     TOGsXYZOffset(p->x, p->y, 1);
     TOGsWords4(r1, g1, b1, a1);
-    TOGsXYZOffset(p->p10, p->p12, 1);
+    TOGsXYZOffset(p->x2, p->y2, 1);
     TOCtrlPkt();
 }
 
@@ -999,11 +999,11 @@ void TOSeqDrawRect(UiPrim *p)
     TOGsWords4(r0, g0, b0, a0);
     TOGsXYZOffset(p->x, p->y, 1);
     TOGsWords4(r1, g1, b1, a1);
-    TOGsXYZOffset(p->x + p->p10, p->y, 1);
+    TOGsXYZOffset(p->x + p->x2, p->y, 1);
     TOGsWords4(r0, g0, b0, a0);
-    TOGsXYZOffset(p->x, p->y + p->p12, 1);
+    TOGsXYZOffset(p->x, p->y + p->y2, 1);
     TOGsWords4(r1, g1, b1, a1);
-    TOGsXYZOffset(p->x + p->p10, p->y + p->p12, 1);
+    TOGsXYZOffset(p->x + p->x2, p->y + p->y2, 1);
     TOCtrlPkt();
 }
 
@@ -1016,20 +1016,20 @@ void TOMakePktSeqPrimLayout(UiPrim *p)
     int r, g, b, a;
     u32 i;
 
-    if (p->p14.u < 0xC8) {
-        hdr = TOGetWindowLayoutBank0(p->p14.u);
+    if (p->layout.u < 0xC8) {
+        hdr = TOGetWindowLayoutBank0(p->layout.u);
         part = hdr->parts;
         tbp = 0x3E00;
         cbp = 0x2EA0;
     }
-    if (p->p14.u >= 0xC8 && p->p14.u < 0x190) {
-        hdr = TOGetWindowLayoutBank0(p->p14.u - 0xC8);
+    if (p->layout.u >= 0xC8 && p->layout.u < 0x190) {
+        hdr = TOGetWindowLayoutBank0(p->layout.u - 0xC8);
         part = hdr->parts;
         tbp = 0x3E00;
         cbp = 0x2EA0;
     }
-    if (p->p14.u >= 0x190 && p->p14.u < 0x258) {
-        hdr = TOGetWindowLayoutBank1(p->p14.u - 0x190);
+    if (p->layout.u >= 0x190 && p->layout.u < 0x258) {
+        hdr = TOGetWindowLayoutBank1(p->layout.u - 0x190);
         part = hdr->parts;
         tbp = 0x3F00;
         cbp = 0x2EA4;
@@ -1056,13 +1056,13 @@ void TOMakePktSeqPrimLayout(UiPrim *p)
         dx1 = part->dx + part->w;
         dy0 = part->dy;
         dy1 = part->dy + part->h;
-        if (p->p10 != 100) {
-            dx0 = (dx0 / 100.0) * p->p10;
-            dx1 = (dx1 / 100.0) * p->p10;
+        if (p->x2 != 100) {
+            dx0 = (dx0 / 100.0) * p->x2;
+            dx1 = (dx1 / 100.0) * p->x2;
         }
-        if (p->p12 != 100) {
-            dy0 = (dy0 / 100.0) * p->p12;
-            dy1 = (dy1 / 100.0) * p->p12;
+        if (p->y2 != 100) {
+            dy0 = (dy0 / 100.0) * p->y2;
+            dy1 = (dy1 / 100.0) * p->y2;
         }
         if (part->flipX == 1) {
             x0 = (int)dx1 + p->x;
@@ -1088,15 +1088,15 @@ void TOMakePktSeqPrimLayout(UiPrim *p)
     TOCtrlPkt();
 }
 
-void TOMakePktSeqPrimMes(R4Msg *m)
+void TOMakePktSeqPrimMes(UiPrim *p)
 {
-    TOMkpEasyStrFontM(g_TOSeqPrimMesTestStr, m->hC, m->hE);
+    TOMkpEasyStrFontM(g_TOSeqPrimMesTestStr, p->x, p->y);
     TOCtrlPkt();
 }
 
-void TOMakePktSeqPrimFunc(R4Msg *m)
+void TOMakePktSeqPrimFunc(UiPrim *p)
 {
-    TOBtlDrawChangeSeqAnm0(m->h1C, m->hC, m->hE);
+    TOBtlDrawChangeSeqAnm0(p->anim, p->x, p->y);
     TOCtrlPkt();
 }
 
@@ -1696,12 +1696,13 @@ void TOMkpShapePair(int a, int b, int x, int y, int w, u32 c0, u32 c1)
     g_TOPktCursor = TOAdpEasyShapeXYWHC2(g_TOPktCursor, b, x + t->w, y, w - t->w, 0, c0, c1);
 }
 
-void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1)
+int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1)
 {
     MenuShapePart *t = TOGetEasyShapeAdrs(b)->parts;
 
     g_TOPktCursor = TOAdpEasyShapeXYWHC2(g_TOPktCursor, a, x, y, w - t->w, 0, c0, c1);
     g_TOPktCursor = TOAdpEasyShapeXYWHC2(g_TOPktCursor, b, x + w - t->w, y, 0, 0, c1, c1);
+    NO_RESULT;
 }
 
 void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1)

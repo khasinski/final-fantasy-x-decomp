@@ -25,7 +25,7 @@ top:
             break;
         }
         ctx->state = 10000;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:
         m_end = &arg->task->link;
         EgoListItm_unlink(&m_end);

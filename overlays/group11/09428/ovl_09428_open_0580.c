@@ -64,7 +64,7 @@ void aqua_breath_init_bone4a_seq(W3Task *t)
     D_01B01B14 = 0;
     D_01B01B18 = 0;
     D_01B01B20 = 0;
-    func_002EF0D0(D_01B01C30, 0, 0x40);
+    memset(D_01B01C30, 0, 0x40);
     rcefTaskSetSeq(t, aqua_breath_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

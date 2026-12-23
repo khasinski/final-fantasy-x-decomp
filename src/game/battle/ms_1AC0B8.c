@@ -143,8 +143,8 @@ void MsApplyMatrixTrans(Vec4 *dst, const Vec4 *matrix, const Vec4 *translation)
     ms_store_translation(dst);
 }
 
-float func_002E8648(float);
-float func_002E89C0(float);
+float cosf(float);
+float sinf(float);
 
 float MsRotTransPers(s32 *dst, float *m, float *v, int unusedMode)
 {
@@ -165,8 +165,8 @@ void MsRotMatrixX(float *dst, float *src, float a)
     float *p1;
     float s, ns, c;
 
-    v0[1] = func_002E8648(a);
-    s = func_002E89C0(a);
+    v0[1] = cosf(a);
+    s = sinf(a);
     ns = -s;
     c = v0[1];
     v0[2] = s;
@@ -183,8 +183,8 @@ void MsRotMatrixY(float *dst, float *src, float a)
     float *p1;
     float s, ns, c;
 
-    v0[0] = func_002E8648(a);
-    s = func_002E89C0(a);
+    v0[0] = cosf(a);
+    s = sinf(a);
     ns = -s;
     c = v0[0];
     v0[2] = s;
@@ -201,8 +201,8 @@ void MsRotMatrixZ(float *dst, float *src, float a)
     float *p1;
     float s, ns, c;
 
-    v0[0] = func_002E8648(a);
-    s = func_002E89C0(a);
+    v0[0] = cosf(a);
+    s = sinf(a);
     ns = -s;
     c = v0[0];
     v0[1] = s;
@@ -218,10 +218,10 @@ void MsVectorPolar2Rect(float *dst, const float *org, float a, float b, float r)
     float v1[4];
     float *p1;
 
-    v0[0] = func_002E8648(b);
-    v0[1] = func_002E89C0(b);
-    v1[0] = func_002E8648(a);
-    v1[2] = func_002E89C0(a);
+    v0[0] = cosf(b);
+    v0[1] = sinf(b);
+    v1[0] = cosf(a);
+    v1[2] = sinf(a);
     p1 = v1;
     ms_polar_to_vector(v0, p1, r);
     if (org != 0) {
@@ -264,13 +264,13 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             }
         } else {
             if ((double)v[0] > 0.0) {
-                *yaw = func_002E8370(ratio);
+                *yaw = atanf(ratio);
             } else {
-                *yaw = func_002E8370(ratio) - 3.1415927410125732f;
+                *yaw = atanf(ratio) - 3.1415927410125732f;
             }
         }
         if (*yaw < -62.83185577392578f || *yaw > 62.83185577392578f) {
-            func_002EF240(g_MsPolarErrorFmt, (double)*yaw, (double)v[2], (double)v[0], (double)ratio2, exp);
+            printf(g_MsPolarErrorFmt, (double)*yaw, (double)v[2], (double)v[0], (double)ratio2, exp);
         }
     }
 
@@ -291,9 +291,9 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             }
         } else {
             if ((double)len[1] > 0.0) {
-                *pitch = func_002E8370(ratio);
+                *pitch = atanf(ratio);
             } else {
-                *pitch = func_002E8370(ratio) - 3.1415927410125732f;
+                *pitch = atanf(ratio) - 3.1415927410125732f;
             }
         }
     }
@@ -340,8 +340,8 @@ void MsCameraMatrix(float *dst, float *eye, float *at, float *up, float roll)
     float *p_up = up;
     float s, ns, c;
 
-    v0[0] = func_002E8648(roll);
-    s = func_002E89C0(roll);
+    v0[0] = cosf(roll);
+    s = sinf(roll);
     ns = -s;
     c = v0[0];
     v0[1] = s;

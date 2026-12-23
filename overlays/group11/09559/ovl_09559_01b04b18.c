@@ -9,7 +9,7 @@ int op_et_bindeff_draw_off(struct Chr *key);
 int op_et_bindeff_draw_on(struct Chr *key);
 int MsSetChrVisible(int, int);
 int MsSetChrShadow(int, int);
-float func_002E94A0(float y, float x);
+float atan2f(float y, float x);
 
 void scene_actors_bindeff_draw_off(SceneActor *a0, int a1) {
     while (a1-- != 0) {
@@ -57,5 +57,5 @@ void scene_actors_restore_shadows(void) {
 }
 
 u16 atan2_to_u16_angle(float y, float x) {
-    return (u16)(func_002E94A0(y, x) * 32768.0f / 3.1415927f);
+    return (u16)(atan2f(y, x) * 32768.0f / 3.1415927f);
 }

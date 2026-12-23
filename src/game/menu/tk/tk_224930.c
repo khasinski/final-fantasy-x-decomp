@@ -39,7 +39,6 @@ int TkMn2IsLastAbilitySlotFree(SaveEquipment *equipment)
     u16 value = equipment->abilities[equipment->slots - 1];
     int result = 0;
 
-    /* DEBT(ORDER): accumulate the zero-entry flag before the 0xFF sentinel check. */
     if (value == 0) {
         result |= 1;
     }
@@ -76,8 +75,8 @@ void TkMn2BuildItemList(int mode, sptr arg1)
     u8 *buf54;
     u8 *buf58;
     int i;
-    SysEntry *p;
-    SysEntry *end;
+    MenuListRow *p;
+    MenuListRow *end;
     u16 *p2;
     MenuCommandEntry *statusTbl;
     int chr;
@@ -88,7 +87,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
     statusTbl = MsMenuStatusNum(0, &buf30);
     chr = TkMenuGetCurrentPlayer();
     for (i = 0; i < 512; i++, p++, p2++) {
-        p->h0 = 0;
+        p->id = 0;
         p->b2 = 0;
         p->b3 = 0;
         *p2 = 0;
@@ -108,11 +107,11 @@ void TkMn2BuildItemList(int mode, sptr arg1)
 
             if (id != 0) {
                 if (w->occupied == 0 || ((w->flags >> 1) & 1)) {
-                    p->h0 = id;
+                    p->id = id;
                     p->b3 = 0;
                     p->b2 = 0;
                 } else {
-                    p->h0 = id;
+                    p->id = id;
                     if (((w->flags >> 2) & 1) || ((w->flags >> 3) & 1) || (w->flags & 1)) {
                         p->b3 = 0;
                     } else if (((u8 *)w)[6] != 0xFF) {
@@ -132,7 +131,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
         }
         if (i <= 0) {
             i = 1;
-            SYS_TBL[0].h0 = 0;
+            SYS_TBL[0].id = 0;
             SYS_TBL[0].b3 = 0;
             SYS_TBL[0].b2 = 0;
         }
@@ -148,11 +147,11 @@ void TkMn2BuildItemList(int mode, sptr arg1)
 
             if (id != 0) {
                 if (w->occupied == 0 || ((w->flags >> 1) & 1)) {
-                    p->h0 = 0;
+                    p->id = 0;
                     p->b3 = 0;
                     p->b2 = 0;
                 } else {
-                    p->h0 = id;
+                    p->id = id;
                     if (((w->flags >> 2) & 1) || ((w->flags >> 3) & 1) || (w->flags & 1)) {
                         p->b3 = 0;
                     } else if (((u8 *)w)[6] != 0xFF) {
@@ -172,7 +171,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
         }
         if (i <= 0) {
             i = 1;
-            SYS_TBL[0].h0 = 0;
+            SYS_TBL[0].id = 0;
             SYS_TBL[0].b3 = 0;
             SYS_TBL[0].b2 = 0;
         }
@@ -207,7 +206,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
                 if (num == 0) {
                     ok = 0;
                 }
-                p->h0 = id;
+                p->id = id;
                 p->b2 = 0x12;
                 p->b3 = ok;
             }
@@ -223,46 +222,42 @@ void TkMn2BuildItemList(int mode, sptr arg1)
         int ofs;
 
         switch (chr) {
-        case 0:
-            flag = 1;
-            break;
         case 1: {
             int mask = TkMenuSummonEnableMask();
 
             for (i = 8; i < 16; i++) {
                 if ((mask >> i) & 1) {
-                    p->h0 = i;
+                    p->id = i;
                     p->b2 = 2;
                     p->b3 = 1;
                     p++;
                 }
             }
-            goto done_p; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        case 2:
-            flag = 1;
             break;
+        }
+        case 0:
+        case 2:
         case 4:
             flag = 1;
+        default:
+            TOGetSaveGilAddress();
+            max = TkMenuGetCommandMax(statusTbl, 5, chr, 0);
+            ofs = TkMenuGetCommandOffset(statusTbl, 5, chr, 0);
+            for (i = 0; i < max; i++, p++) {
+                u16 cmd = (statusTbl + ofs)[i].id;
+
+                if (MsGetSaveCommand(chr, cmd) != 0) {
+                    p->id = cmd;
+                    p->b2 = 1;
+                    p->b3 = 1;
+                } else if (flag != 0) {
+                    p--;
+                } else if (MsGetSaveCommandMenuPanel(cmd) == 0) {
+                    p--;
+                }
+            }
             break;
         }
-        TOGetSaveGilAddress();
-        max = TkMenuGetCommandMax(statusTbl, 5, chr, 0);
-        ofs = TkMenuGetCommandOffset(statusTbl, 5, chr, 0);
-        for (i = 0; i < max; i++, p++) {
-            u16 cmd = (statusTbl + ofs)[i].id;
-
-            if (MsGetSaveCommand(chr, cmd) != 0) {
-                p->h0 = cmd;
-                p->b2 = 1;
-                p->b3 = 1;
-            } else if (flag != 0) {
-                p--;
-            } else if (MsGetSaveCommandMenuPanel(cmd) == 0) {
-                p--;
-            }
-        }
-    done_p:
         end = p;
         break;
     }
@@ -279,14 +274,14 @@ void TkMn2BuildItemList(int mode, sptr arg1)
 
             p->b3 = 0xFF;
             if (MsGetSaveCommand(chr, cmd) != 0) {
-                p->h0 = cmd;
+                p->id = cmd;
                 p->b2 = 5;
                 p->b3 = i;
             } else {
                 int have = MsGetSaveItemNum(g->materialId);
 
                 if (have != 0) {
-                    p->h0 = cmd;
+                    p->id = cmd;
                     if (have >= g->amount) {
                         if ((((g->targetMask >> (chr - 8)) & 1) == 0) && imp == 0) {
                             p->b3 = i;
@@ -314,7 +309,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
             chr = g_TkMn2OverDriveTypeOrder[i];
 
             if ((mask >> chr) & 1) {
-                p->h0 = chr;
+                p->id = chr;
                 p->b2 = 3;
                 p->b3 = 1;
                 p++;
@@ -331,7 +326,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
             u16 id = list[k];
 
             if (MsGetSaveWeapon(id, &buf50)->occupied != 0) {
-                p->h0 = id;
+                p->id = id;
                 p->b3 = 1;
                 p->b2 = 1;
                 p++;
@@ -339,7 +334,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
         }
         if (arg1 == 1) {
             p->b3 = 1;
-            p->h0 = 0;
+            p->id = 0;
             p->b2 = 0;
             p++;
         }
@@ -409,7 +404,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
                     if (TkMn2IsLastAbilitySlotFree(equipment) == 0) {
                         st = 0x10;
                     }
-                    p->h0 = ab;
+                    p->id = ab;
                     p->b3 = i;
                     p->b2 = st;
                     p++;
@@ -420,7 +415,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
         }
         end = p;
         while (hidden > 0) {
-            p->h0 = 0;
+            p->id = 0;
             p->b3 = 0xFF;
             p->b2 = 0x11;
             p++;
@@ -708,7 +703,7 @@ void TkMn2DrawKickPacketBody(int a)
     if ((uptr)g_TkMn2DrawCursor < 0x2000000) {
         TkMn2SendDmaVif1(g_TkMn2DrawBase);
     } else {
-        func_002EF240(g_TkMn2PacketOverMsg);
+        printf(g_TkMn2PacketOverMsg);
     }
     TkMn2DrawInitPacket();
 }
@@ -720,9 +715,10 @@ void TkMn2DrawKickSyncPacket(void) {
     TkVU1SyncPath_thunk();
 }
 
-void TkMn2DrawKickSyncPacket2(void) {
+int TkMn2DrawKickSyncPacket2(void) {
     TkMn2DrawKickPacketBody(0);
     TkVU1SyncPath_thunk();
+    NO_RESULT;
 }
 
 void TkMn2DrawCharFace(int a, int b, int c)
@@ -860,7 +856,7 @@ void TkMn2DrawChrStatusPlate(int x, int y, int k)
     u32 n;
 
     if ((TkMenuGetPartyBits() >> k) & 1) {
-        TkMn2DrawRect(x + ((s16 *)&g_TkMn2MainPlatePos)[0], y + ((s16 *)&g_TkMn2MainPlatePos)[1], /* DEBT(CAST): S6Pt is not visible here */
+        TkMn2DrawRect(x + g_TkMn2MainPlatePos.x, y + g_TkMn2MainPlatePos.y,
                       0x200, g_TkMn2MainPlateHeight, g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
     }
     p = g_TkMn2DrawCursor;
@@ -881,7 +877,7 @@ void TkMn2DrawChrSmallPlate(int x, int y, int k)
     u32 n;
 
     if ((TkMenuGetPartyBits() >> k) & 1) {
-        TkMn2DrawRect(x + ((s16 *)&g_TkMn2MainPlatePos)[0], y + ((s16 *)&g_TkMn2MainPlatePos)[1], /* DEBT(CAST): S6Pt is not visible here */
+        TkMn2DrawRect(x + g_TkMn2MainPlatePos.x, y + g_TkMn2MainPlatePos.y,
                       0x200, g_TkMn2MainPlateHeight, g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
     }
     p = g_TkMn2DrawCursor;

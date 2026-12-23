@@ -26,7 +26,7 @@ void TOBtlCtrlSimpleHelpMesNop(int a) {
 void TOBtlDrawSimpleHelpMes(int i)
 {
     if (g_TOBtlSimpleHelpMes[i].visible != 0) {
-        EE_PROTO(int (*)(int, int, int, int, int, u32, u32), TODrawMenuPlateXYWC2_Rfix)(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+        TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
         TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
         TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
         TOMkpBaseMesFontLClutTypeRGBA(g_TOBtlSimpleHelpMes[i].font, g_TOBtlSimpleHelpMes[i].text, (0x200 - g_TOBtlSimpleHelpMes[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
@@ -291,12 +291,12 @@ int TOBtlSetDamageGlyph(s16 x, s16 y, int w4, int code, u8 c0, u8 c1, u8 c2, u8 
 
 void TOBtlDrawDamageGlyphs(void)
 {
-    R4CharInfo glyph;
+    TOGlyphInfo glyph;
     TextItem item;
     u8 str[4];
     s16 i;
 
-    func_002EF0D0(str, 0, 4);
+    memset(str, 0, 4);
     TOMkpPlainDrawRegs();
     for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
         BattleDamageGlyph *e = &g_TOBtlDamageGlyphs[i];

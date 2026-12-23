@@ -23,7 +23,7 @@ void rcbgPSimDelete(R2ObjA8 *sim) {
 void rcbgPSimInit(void *p) {
     R2ObjA8 *o = p;
 
-    func_002EF0D0(o, 0, sizeof(*o));
+    memset(o, 0, sizeof(*o));
     o->id = 0x20004;
     o->destroy = rcbgPSimDelete;
     o->update = rcbgPSimProc;
@@ -138,7 +138,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
     }
 
     dup = (s32 *)_rcAlloc(n_edges * 4, g_RcbgPSimSrcFileName, 0xAD);
-    func_002EF0D0(dup, 0, n_edges * 4);
+    memset(dup, 0, n_edges * 4);
     for (i = 0; i < n_edges - 1; i++) {
         for (j = i + 1; j < n_edges; j++) {
             if ((edges[j].a == edges[i].a || edges[j].a == edges[i].b) &&
@@ -194,10 +194,10 @@ void rcbgPSimCreateFromOMD(R2ObjA8 *o, sptr omd, float f) {
 }
 
 void rcbgPSimClearOMD(void *a) {
-    Q3Link *n = a;
+    R2ObjA8 *o = a;
 
-    if (n->link14 != 0) {
-        n->link14->link14 = 0;
+    if (o->model != 0) {
+        o->model->data = 0;
     }
 }
 
@@ -228,7 +228,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
             rc_vec4_copy(&dst[i], &pos[indices[i]]);
         }
     }
-    func_002EEF1C(nail->indices, indices, count * 4);
+    memcpy(nail->indices, indices, count * 4);
     if (which != 0) {
         nail->anchor = arg0->anchors[1];
     } else {

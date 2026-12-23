@@ -6,7 +6,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
 
-U0Vec *Sg_GetLookVector(U0Vec *out)
+ChrVector *Sg_GetLookVector(ChrVector *out)
 {
     g_SgLookVector.x = g_SgCameraRef[0] - g_SgCameraPos[0];
     g_SgLookVector.y = g_SgCameraRef[1] - g_SgCameraPos[1];
@@ -269,10 +269,10 @@ void Sg_CameraSetPlayer(void)
     if (g_SgCameraDistance < 1.0f) {
         g_SgCameraDistance = 1.0f;
     }
-    v[1] = (float)func_002E8278((double)g_SgCameraAngle[0]);
-    c = (float)func_002E7B28((double)g_SgCameraAngle[0]);
-    v[0] = (float)(func_002E8278((double)g_SgCameraAngle[1]) * (double)c);
-    v[2] = (float)(func_002E7B28((double)g_SgCameraAngle[1]) * (double)c);
+    v[1] = (float)sin((double)g_SgCameraAngle[0]);
+    c = (float)cos((double)g_SgCameraAngle[0]);
+    v[0] = (float)(sin((double)g_SgCameraAngle[1]) * (double)c);
+    v[2] = (float)(cos((double)g_SgCameraAngle[1]) * (double)c);
     v[0] *= -g_SgCameraDistance;
     v[1] *= -g_SgCameraDistance;
     v[2] *= -g_SgCameraDistance;

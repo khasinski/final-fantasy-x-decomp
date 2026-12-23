@@ -122,7 +122,7 @@ void yiClutAlloc_ReadbackAll(u8 *dst, int count, int mode)
     }
 }
 
-int yiClutAlloc_ReadbackAllToPacket(R2Sys460 *o, int count, int mode) /* DEBT(TYPE): falls off end (non-void keeps $v0 live for bnezl) */
+int yiClutAlloc_ReadbackAllToPacket(YiRenderWork *o, int count, int mode) /* DEBT(TYPE): falls off end (non-void keeps $v0 live for bnezl) */
 {
     GsStoreImage tag;
     int addr;
@@ -156,7 +156,7 @@ int yiClutAlloc_ReadbackAllToPacket(R2Sys460 *o, int count, int mode) /* DEBT(TY
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
             FlushCache(0);
             func_002DA610(0, 0);
-            sceGsExecStoreImage(&tag, o->rec[i].q);
+            sceGsExecStoreImage(&tag, o->source[i].colors);
             if (sub >= 4) {
                 sub = 0;
                 addr += 0x800;
@@ -166,7 +166,7 @@ int yiClutAlloc_ReadbackAllToPacket(R2Sys460 *o, int count, int mode) /* DEBT(TY
             addr += 0x100;
             FlushCache(0);
             func_002DA610(0, 0);
-            sceGsExecStoreImage(&tag, o->rec[i].q);
+            sceGsExecStoreImage(&tag, o->source[i].colors);
         }
     }
     NO_RESULT;
@@ -223,7 +223,7 @@ void yiClutAlloc_UploadAll(u8 *dst, int count, int mode)
 
 typedef struct {
     u64 tag[2];
-    R2Rec460 rec[0x48];
+    YiPaletteRow rec[YI_PALETTE_COUNT];
 } YiClutPacketBuffer;
 
 typedef struct {
@@ -351,8 +351,8 @@ void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode)
     o->copyQwc = o->packetQwc;
 }
 
-void yiClutAlloc_copy256(R2Sys460 *o, R2Quad *src, int idx) {
-    R2Quad *d = o->rec[idx].q;
+void yiClutAlloc_copy256(YiRenderWork *o, R2Quad *src, int idx) {
+    R2Quad *d = (R2Quad *)o->source[idx].colors;
     int i;
 
     for (i = 0; i < 64; i++) {
@@ -363,8 +363,8 @@ void yiClutAlloc_copy256(R2Sys460 *o, R2Quad *src, int idx) {
     }
 }
 
-void yiClutAlloc_copy16(R2Sys460 *o, R2Quad *src, int idx, int sub) {
-    R2Quad *d = &o->rec[idx].q[(sub / 2) * 8 + (sub % 2) * 2];
+void yiClutAlloc_copy16(YiRenderWork *o, R2Quad *src, int idx, int sub) {
+    R2Quad *d = &((R2Quad *)o->source[idx].colors)[(sub / 2) * 8 + (sub % 2) * 2];
 
     d->a = src->a;
     d->b = src->b;

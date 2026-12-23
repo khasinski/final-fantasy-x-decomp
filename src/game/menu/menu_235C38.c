@@ -18,7 +18,6 @@ void TkMenuCtrlAskYesNoWindow(Task *o)
     held = TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
     st = o->state;
-    /* DEBT(GOTO): state machine re-dispatches with goto (no loop alignment in the original) */
 again:
     {
         switch (st) {
@@ -37,12 +36,12 @@ again:
             if (trig & 0x20) {
                 PLAY_SE(0x80000001);
                 st = 4;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (trig & 0x40) {
                 PLAY_SE(0x80000004);
                 st = 6;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (held & 0x5000) {
                 PLAY_SE(0x80000001);
@@ -64,13 +63,13 @@ again:
             o->results[0] = o->selection;
             *state = 5;
             st = 5;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 6:
             o->results[0] = (o->selectionStep = 1);
             o->selection = 1;
             *state = 7;
             st = 7;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 5:
         case 7:
         default:
@@ -190,7 +189,6 @@ void TOMenuCtrlYesNoWindow(Task *o)
     held = TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
     st = o->state;
-    /* DEBT(GOTO): state machine re-dispatches with goto (no loop alignment in the original) */
 again:
     {
         switch (st) {
@@ -211,12 +209,12 @@ again:
                     PLAY_SE(0x80000001);
                 }
                 st = 4;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (trig & 0x40) {
                 PLAY_SE(0x80000004);
                 st = 6;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (held & 0x5000) {
                 PLAY_SE(0x80000001);
@@ -239,13 +237,13 @@ again:
             o->results[0] = o->selection;
             *state = 5;
             st = 5;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 6:
             o->results[0] = 1;
             o->selectionStep = -1;
             *state = 7;
             st = 7;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         case 5:
         case 7:
         default:

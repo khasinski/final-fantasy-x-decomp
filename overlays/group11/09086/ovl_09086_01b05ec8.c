@@ -1,7 +1,8 @@
 #include "common.h"
-
+#include "ego_init.h"
 #include "ovl_resident.h"
 #include "externs.h"
+
 typedef struct {
     u8 pad0[0x18];
     float f18;          /* 0x18 */
@@ -10,16 +11,11 @@ typedef struct {
     float f24;          /* 0x24 */
     float f28;          /* 0x28 */
     u8 pad2C[4];
-    u8 f30[0x150];      /* 0x30 */
-    u8 f180[0x148];     /* 0x180 */
-    u8 *f2C8;           /* 0x2C8 */
-    u8 pad2CC[4];
-    u8 f2D0[0x24];      /* 0x2D0 */
-    s32 f2F4;           /* 0x2F4 */
-    u8 pad2F8[8];
-    u8 f300[0x24];      /* 0x300 */
-    s32 f324;           /* 0x324 */
-    u8 pad328[0x28];
+    EgoStdMat f30;      /* 0x30 */
+    EgoStdMat f180;     /* 0x180 (n1 at 0x2C8) */
+    EgoIVec f2D0;       /* 0x2D0 (v.y at 0x2F4) */
+    EgoIVec f300;       /* 0x300 (v.y at 0x324) */
+    u8 pad330[0x20];
     float f350;         /* 0x350 */
     float f354;         /* 0x354 */
     float f358;         /* 0x358 */
@@ -37,7 +33,7 @@ typedef struct {
 } Obj5EC8;
 
 typedef struct {
-    void *f00;
+    EgoTask *f00;
     Obj5EC8 *f04;
 } Arg5EC8;
 
@@ -80,24 +76,12 @@ typedef struct {
     u8 f78;
 } BlurCtrl5EC8;
 
-typedef struct {
-    u8 pad0[0x2C];
-    u32 f2C;
-} EffObj5EC8;
-
-typedef struct {
-    void *f00;
-    s32 f04;
-    float f08;
-    float f0C;
-} MsgFade5EC8;
-
-extern void *g_sym_0734;
+extern struct Oef2Hdr *g_sym_0734;
 extern CamObj5EC8 g_sym_0b70;
-extern u8 g_sym_2170[];
+extern EgoIVec g_sym_2170;
 extern FadeObj5EC8 g_sym_2580;
 extern BlurCtrl5EC8 g_sym_2640;
-extern EffObj5EC8 g_sym_2768;
+extern EgoSe g_sym_2768;
 
 extern void fn_01b08980(void *);
 extern void EgoThTgt_clear_active(void *);
@@ -106,23 +90,80 @@ extern void ego_color_scalar_fade_start(void *);
 extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void fn_01b118c8(void *);
-extern void fn_01b14740(void *);
-extern void fn_01b14778(void *);
-extern void EgoListItm_unlink(void *);
 
 extern void MsCameraSetRoll(s32, float);
 extern void MsScreenOffset(float, float);
 
+static __inline__ void call_EgoBgVal_start_fade(FadeObj5EC8 *obj, s32 mode, float speed) {
+    struct {
+        FadeObj5EC8 *obj;
+        s32 mode;
+        float speed;
+    } m;
+    m.obj = obj;
+    m.mode = mode;
+    m.speed = speed;
+    EgoBgVal_start_fade(&m);
+}
+
+static __inline__ void call_EgoBgVal_start_fade_with_threshold(
+    FadeObj5EC8 *obj, s32 mode, float speed, float thresh
+) {
+    struct {
+        FadeObj5EC8 *obj;
+        s32 mode;
+        float speed;
+        float thresh;
+    } m;
+    m.obj = obj;
+    m.mode = mode;
+    m.speed = speed;
+    m.thresh = thresh;
+    EgoBgVal_start_fade_with_threshold(&m);
+}
+
+static __inline__ void call_ego_color_scalar_fade_start(
+    BlurCtrl5EC8 *obj, s32 mode, float s1, float s2
+) {
+    struct {
+        BlurCtrl5EC8 *obj;
+        s32 mode;
+        float s1;
+        float s2;
+    } m;
+    m.obj = obj;
+    m.mode = mode;
+    m.s1 = s1;
+    m.s2 = s2;
+    ego_color_scalar_fade_start(&m);
+}
+
+static __inline__ void call_fn_01b118c8(EgoIVec *a, EgoIVec *b) {
+    struct {
+        EgoIVec *a;
+        EgoIVec *b;
+    } m;
+    m.a = a;
+    m.b = b;
+    fn_01b118c8(&m);
+}
+
+static __inline__ void call_fn_01b08980(void *obj) {
+    void *m = obj;
+    fn_01b08980(&m);
+}
+
+static __inline__ void call_EgoThTgt_clear_active(BlurCtrl5EC8 *obj) {
+    BlurCtrl5EC8 *m = obj;
+    EgoThTgt_clear_active(&m);
+}
+
+static __inline__ void call_fn_01b09018(BlurCtrl5EC8 *obj) {
+    BlurCtrl5EC8 *m = obj;
+    fn_01b09018(&m);
+}
+
 void anima_summon_event_camera_task(Arg5EC8 *arg0) {
-    register u8 *p180 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    union {
-        void *p[10];
-        MsgFade5EC8 mf;
-    } msg;
-    void *msg30;
-    void *msg34;
-    void *msg38;
-    void *msg3C;
     Obj5EC8 *s5 = arg0->f04;
     float t18;
     float t1C;
@@ -149,10 +190,7 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
                 g_sym_2580.f34 = z;
                 g_sym_2580.f30 = z;
                 g_sym_0b70.f164 = g_sym_08f0;
-                msg.mf.f00 = &g_sym_2580;
-                msg.mf.f04 = 0;
-                msg.mf.f08 = 0.02f;
-                EgoBgVal_start_fade(&msg);
+                call_EgoBgVal_start_fade(&g_sym_2580, 0, 0.02f);
             }
             g_sym_0b18++;
             s5->f20 = 0;
@@ -184,10 +222,7 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             g_sym_2580.f30 = 0.6f;
             g_sym_2580.f38 = 0.5f;
             g_sym_2580.f34 = 0.45f;
-            msg.mf.f00 = &g_sym_2580;
-            msg.mf.f04 = 1;
-            msg.mf.f08 = 0.01f;
-            EgoBgVal_start_fade(&msg);
+            call_EgoBgVal_start_fade(&g_sym_2580, 1, 0.01f);
             g_sym_0b70.f170 = 1.0f;
             g_sym_0b18++;
             break;
@@ -225,7 +260,7 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             g_sym_0b70.f170 = 1.0f;
             MsCameraSetRoll(g_sym_0b70.f174, 0.0f);
             s5->f3AC = 1;
-            s5->f2F4 = 0x1800;
+            s5->f2D0.v.y = 0x1800;
             s5->f24 = 30.0f;
             s5->f28 = 1.0f;
             s5->f1C = 0.0f;
@@ -233,14 +268,12 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             g_sym_0b18++;
 
         case 11:
-            msg.p[0] = s5->f300;
-            msg.p[1] = s5->f2D0;
-            fn_01b118c8(&msg);
+            call_fn_01b118c8(&s5->f300, &s5->f2D0);
             {
                 float d = 1.0f - s5->f28;
                 float f354;
                 float f358;
-                g_sym_0b70.f164 = s5->f180;
+                g_sym_0b70.f164 = &s5->f180;
                 s5->f3AC = 0x55;
                 g_sym_0b18++;
                 f354 = -40.0f - d * 20.0f;
@@ -257,7 +290,7 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
         case 100:
             {
                 float d = 1.0f - s5->f28;
-                s5->f324++;
+                s5->f300.v.y++;
                 s5->f354 = -40.0f - d * 20.0f;
                 s5->f358 = d * 90.0f + 80.0f;
                 s5->f28 *= 0.85f;
@@ -274,8 +307,8 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             }
 
         case 101:
-            s5->f324++;
-            if (s5->f324 >= 0x80) {
+            s5->f300.v.y++;
+            if (s5->f300.v.y >= 0x80) {
                 g_sym_0b18++;
             }
             break;
@@ -306,43 +339,28 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             break;
 
         case 60:
-            {
-                register void *p734 __asm__("$6") = g_sym_0734; /* DEBT(REG): pin to match ee-gcc register allocation */
-                register void *c3 __asm__("$5") = (void *)3; /* DEBT(REG): pin to match ee-gcc register allocation */
-                void **m = &msg.p[4];
-                p180 = g_sym_0860;
-                m[3] = p180;
-                msg.p[8] = p734;
-                m[5] = c3;
-                msg.p[4] = &g_sym_2768;
-                m[1] = g_sym_0b20;
-                m[2] = g_sym_08f0;
-                fn_01b14778(m);
-            }
-            g_sym_2768.f2C |= 6;
-            msg.p[0] = &g_sym_2768;
-            msg.p[1] = 0;
-            fn_01b14740(&msg);
+            ego_se_init(
+                &g_sym_2768, (EgoNode *)g_sym_0b20, (EgoStdMat *)g_sym_08f0,
+                (EgoVec *)g_sym_0860, g_sym_0734, 3
+            );
+            g_sym_2768.flags |= 6;
+            ego_se_start(&g_sym_2768, 0);
 
             TkSetVibrateStream(7, 2, op_oef2_a_get(g_sym_0734, 5, 0));
 
-            msg30 = s5->f390;
-            fn_01b08980(&msg30);
+            call_fn_01b08980(s5->f390);
 
             MsCameraSetRoll(g_sym_0b70.f174, 0.0f);
             MsCameraSetScrDpt(g_sym_0b70.f174, 1024.0f);
 
-            msg.p[0] = s5->f30;
-            msg.p[1] = g_sym_0b20;
-            msg.p[2] = g_sym_08f0;
-            msg.p[3] = g_sym_22f0;
-            msg.p[4] = g_sym_2170;
-            msg.p[5] = g_sym_0890;
-            fn_01b12760(&msg);
+            ego_std_mat_init(
+                &s5->f30, (EgoNode *)g_sym_0b20, (EgoStdMat *)g_sym_08f0,
+                (EgoVec *)g_sym_22f0, &g_sym_2170, (EgoVec *)g_sym_0890
+            );
 
-            g_sym_0b70.f160 = s5->f30;
-            s5->f2C8 = g_sym_2170;
-            g_sym_0b70.f164 = s5->f180;
+            g_sym_0b70.f160 = &s5->f30;
+            s5->f180.n1 = &g_sym_2170;
+            g_sym_0b70.f164 = &s5->f180;
             s5->f380 = 0.0f;
             s5->f384 = 0.0f;
             s5->f388 = 0.0f;
@@ -367,11 +385,7 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             g_sym_2640.f3C = 78.0f;
             g_sym_2640.f60 = 1.0f;
             g_sym_2640.f64 = 0.975f;
-            msg.mf.f00 = &g_sym_2640;
-            msg.mf.f04 = 1;
-            msg.mf.f08 = 0.05f;
-            msg.mf.f0C = 0.05f;
-            ego_color_scalar_fade_start(&msg);
+            call_ego_color_scalar_fade_start(&g_sym_2640, 1, 0.05f, 0.05f);
             g_sym_0b18++;
             break;
 
@@ -403,16 +417,10 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             g_sym_2580.f38 = 1.0f;
             g_sym_2580.f34 = 1.0f;
             g_sym_2580.f30 = 1.0f;
-            msg.mf.f00 = &g_sym_2580;
-            msg.mf.f04 = 0;
-            msg.mf.f08 = 0.08f;
-            msg.mf.f0C = 1.0f;
-            EgoBgVal_start_fade_with_threshold(&msg);
+            call_EgoBgVal_start_fade_with_threshold(&g_sym_2580, 0, 0.08f, 1.0f);
 
-            msg34 = &g_sym_2640;
-            EgoThTgt_clear_active(&msg34);
-            msg38 = &g_sym_2640;
-            fn_01b09018(&msg38);
+            call_EgoThTgt_clear_active(&g_sym_2640);
+            call_fn_01b09018(&g_sym_2640);
 
             {
                 s32 st = g_sym_0b18;
@@ -460,8 +468,7 @@ void anima_summon_event_camera_task(Arg5EC8 *arg0) {
             break;
 
         case 10000:
-            msg3C = arg0->f00;
-            EgoListItm_unlink(&msg3C);
+            ego_task_unlink(arg0->f00);
             break;
     }
 }

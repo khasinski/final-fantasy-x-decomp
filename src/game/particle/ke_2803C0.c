@@ -866,15 +866,15 @@ int KeAngleXY(float *v, float *out)
         if (x > 0.0f) {
             a = 0.0f;
         }
-        t = func_002E76D0(func_002ED038(y / x));
-        a = func_002EC440(func_002EBBB0(func_002ED038(a), t));
+        t = atan(fptodp(y / x));
+        a = dptofp(dpadd(fptodp(a), t));
     } else if (a < 0.0f) {
         a = -1.5707964f;
         if (y > 0.0f) {
             a = 1.5707964f;
         }
-        t = func_002E76D0(func_002ED038(x / y));
-        a = func_002EC440(func_002EBC08(func_002ED038(a), t));
+        t = atan(fptodp(x / y));
+        a = dptofp(dpsub(fptodp(a), t));
     } else if (x != 0.0f) {
         a = 3.1415927f;
         if (x > 0.0f) {
@@ -1340,6 +1340,19 @@ typedef struct KeThWork {
     u16 h70[16];
 } KeThWork;
 
+/* The constructors clear the sixteen colour channels as four doublewords. */
+typedef struct KeThWorkReset {
+    KeThCp cp;
+    u8 pad08[8];
+    KeThCfg sub;
+    u8 pad54[0xC];
+    Pool *p60;
+    KeThPath *paths;
+    float f68;
+    float f6C;
+    u64 h70[4];
+} KeThWorkReset;
+
 extern double D_005743E8;
 extern double D_005743F0;
 
@@ -1415,9 +1428,9 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
             double x = (double)(s32)ev->h54;
             double d;
             MIPS_LD_CONST_SPLIT(d, D_005743E8);
-            x = func_002EBC70(x, d);
+            x = dpmul(x, d);
             MIPS_LD_CONST_SPLIT(d, D_005743F0);
-            sub->angle = func_002EC440(func_002EBC70(x, d));
+            sub->angle = dptofp(dpmul(x, d));
         }
         sub->depthMax = ev->b56;
         sub->mask = ev->b57;
@@ -1485,33 +1498,33 @@ void pppKeThDraw(char *base, u8 *ev, T6_PrEnt *ctx)
 
 void pppKeThCon(ScriptWork *base, T6_PrEnt *ctx)
 {
-    V6Wk *w = SLOT_WORK(V6Wk, base, ctx, 0);
-    V6Sub *s = &w->s;
+    KeThWorkReset *w = SLOT_WORK(KeThWorkReset, base, ctx, 0);
+    KeThCfg *s = &w->sub;
 
-    KeThCp_Init(&w->p);
-    w->d70 = 0;
-    w->d78 = 0;
-    w->d80 = 0;
-    w->d88 = 0;
-    w->w6C = 0;
-    s->wC = 0;
-    s->w24 = 0;
-    s->w2C = 0;
+    KeThCp_Init((Pair *)&w->cp);
+    w->h70[0] = 0;
+    w->h70[1] = 0;
+    w->h70[2] = 0;
+    w->h70[3] = 0;
+    w->f6C = 0.0f;
+    s->f0C = 0.0f;
+    s->lerp = 0.0f;
+    s->w0 = 0.0f;
 }
 
 void pppKeThCon2(ScriptWork *base, T6_PrEnt *ctx)
 {
-    V6Wk *w = SLOT_WORK(V6Wk, base, ctx, 0);
-    V6Sub *s = &w->s;
+    KeThWorkReset *w = SLOT_WORK(KeThWorkReset, base, ctx, 0);
+    KeThCfg *s = &w->sub;
 
-    w->d70 = 0;
-    w->d78 = 0;
-    w->d80 = 0;
-    w->d88 = 0;
-    w->w6C = 0;
-    s->wC = 0;
-    s->w24 = 0;
-    s->w2C = 0;
+    w->h70[0] = 0;
+    w->h70[1] = 0;
+    w->h70[2] = 0;
+    w->h70[3] = 0;
+    w->f6C = 0.0f;
+    s->f0C = 0.0f;
+    s->lerp = 0.0f;
+    s->w0 = 0.0f;
 }
 
 void pppKeThDes(void) {
@@ -1776,20 +1789,20 @@ void KeThBPTail_Con(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u8, base, ctx, 1) = 0;
 }
 
-void KeThAttr_Step(ScriptWork *frame, T6AttributeDelta *delta, T6_PrEnt *ctx)
+void KeThAttr_Step(ScriptWork *frame, KeThAttrKey *delta, T6_PrEnt *ctx)
 {
-    T6AttributeValues *values;
-    T6AttributeOutput *output;
-    T6AttributeVectors *vectors;
+    KeThAttrValues *values;
+    KeThWork *output;
+    KeThCfg *vectors;
 
     if (g_pppUpdatePaused != 0)
         return;
-    output = SLOT_WORK(T6AttributeOutput, frame, ctx, 1);
-    vectors = &output->vectors;
-    values = &SLOT_WORK(T6AttributeWork, frame, ctx, 0)->delta;
-    if (frame->frameTime == delta->id)
+    output = SLOT_WORK(KeThWork, frame, ctx, 1);
+    vectors = &output->sub;
+    values = &SLOT_WORK(KeThAttrWork, frame, ctx, 0)->delta;
+    if (frame->frameTime == delta->frameTime)
     {
-        output->enabled = (u8) delta->enabled;
+        output->sub.depthMax = delta->depthMax;
         values->channels[0] = (u16) (values->channels[0] + delta->channels[0]);
         values->channels[1] = (u16) (values->channels[1] + delta->channels[1]);
         values->values[2] = (float) (values->values[2] + delta->values[2]);
@@ -1814,30 +1827,30 @@ void KeThAttr_Step(ScriptWork *frame, T6AttributeDelta *delta, T6_PrEnt *ctx)
             return;
     }
 
-    output->channels[0] = (u16) (output->channels[0] + values->channels[0]);
-    output->channels[1] = (u16) (output->channels[1] + values->channels[1]);
-    output->value6C = (float) (output->value6C + values->values[2]);
-    output->channels[2] = (u16) (output->channels[2] + values->channels[2]);
-    output->channels[3] = (u16) (output->channels[3] + values->channels[3]);
-    vectors->value0C = (float) (vectors->value0C + values->values[0]);
-    output->channels[4] = (u16) (output->channels[4] + values->channels[4]);
-    output->channels[5] = (u16) (output->channels[5] + values->channels[5]);
-    vectors->value24 = (float) (vectors->value24 + values->values[1]);
-    output->channels[6] = (u16) (output->channels[6] + values->channels[6]);
-    vectors->value2C = (float) (vectors->value2C + values->values[3]);
-    output->channels[7] = (u16) (output->channels[7] + values->channels[7]);
-    output->channels[8] = (u16) (output->channels[8] + values->channels[8]);
-    output->channels[9] = (u16) (output->channels[9] + values->channels[9]);
-    output->channels[10] = (u16) (output->channels[10] + values->channels[10]);
-    output->channels[11] = (u16) (output->channels[11] + values->channels[11]);
-    output->channels[12] = (u16) (output->channels[12] + values->channels[12]);
-    output->channels[13] = (u16) (output->channels[13] + values->channels[13]);
-    output->channels[14] = (u16) (output->channels[14] + values->channels[14]);
-    output->channels[15] = (u16) (output->channels[15] + values->channels[15]);
+    output->h70[0] = (u16) (output->h70[0] + values->channels[0]);
+    output->h70[1] = (u16) (output->h70[1] + values->channels[1]);
+    output->f6C = (float) (output->f6C + values->values[2]);
+    output->h70[2] = (u16) (output->h70[2] + values->channels[2]);
+    output->h70[3] = (u16) (output->h70[3] + values->channels[3]);
+    vectors->f0C = (float) (vectors->f0C + values->values[0]);
+    output->h70[4] = (u16) (output->h70[4] + values->channels[4]);
+    output->h70[5] = (u16) (output->h70[5] + values->channels[5]);
+    vectors->lerp = (float) (vectors->lerp + values->values[1]);
+    output->h70[6] = (u16) (output->h70[6] + values->channels[6]);
+    vectors->w0 = (float) (vectors->w0 + values->values[3]);
+    output->h70[7] = (u16) (output->h70[7] + values->channels[7]);
+    output->h70[8] = (u16) (output->h70[8] + values->channels[8]);
+    output->h70[9] = (u16) (output->h70[9] + values->channels[9]);
+    output->h70[10] = (u16) (output->h70[10] + values->channels[10]);
+    output->h70[11] = (u16) (output->h70[11] + values->channels[11]);
+    output->h70[12] = (u16) (output->h70[12] + values->channels[12]);
+    output->h70[13] = (u16) (output->h70[13] + values->channels[13]);
+    output->h70[14] = (u16) (output->h70[14] + values->channels[14]);
+    output->h70[15] = (u16) (output->h70[15] + values->channels[15]);
 }
 
 void KeThAttr_Con(ScriptWork *base, T6_PrEnt *ctx) {
-    T6AttributeWork *w = SLOT_WORK(T6AttributeWork, base, ctx, 0);
+    KeThAttrWork *w = SLOT_WORK(KeThAttrWork, base, ctx, 0);
 
     w->reset.valueBits[2] = 0;
     w->reset.valueBits[0] = 0;
@@ -2235,8 +2248,8 @@ int KeBornPtAtan2(const Vec4 *v, float *out)
 
 extern double D_005743F8;
 extern double D_00574400;
-double func_002EBF18(double a, double b);
-int func_002EC2A0(double a);
+double dpdiv(double a, double b);
+int dptoli(double a);
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
@@ -2273,18 +2286,18 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     v.y = vx;
     v.x = -vy;
     if (KeBornPtAtan2(&v, &ang) != 0) {
-        double x = func_002ED038(ang * 32768.0f);
+        double x = fptodp(ang * 32768.0f);
         double d;
         MIPS_LD_CONST(d, D_005743F8);
-        rot[2] = func_002EC2A0(func_002EBF18(x, d));
+        rot[2] = dptoli(dpdiv(x, d));
     }
     v.x = KeVu0Sqrt(vy * vy + vx * vx);
     v.y = -v.z;
     if (KeBornPtAtan2(&v, &ang) != 0) {
-        double x = func_002ED038(ang * 32768.0f);
+        double x = fptodp(ang * 32768.0f);
         double d;
         MIPS_LD_CONST(d, D_00574400);
-        rot[0] = func_002EC2A0(func_002EBF18(x, d));
+        rot[0] = dptoli(dpdiv(x, d));
     }
     rot[1] = 0;
 }

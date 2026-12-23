@@ -12,7 +12,7 @@ OpMdDrawReq *rcbgPSimGetDrawRequest(R2ObjA8 *sim) {
 
 void rcbgPalInit(RcPaletteAnimation *p)
 {
-    func_002EF0D0(p, 0, sizeof(*p));
+    memset(p, 0, sizeof(*p));
 }
 
 void rcbgPalFini(RcPaletteAnimation *p)
@@ -104,10 +104,10 @@ void rcbgPalRotate(RcPaletteAnimation *anim)
     u8 *dst = rcbgPalGetLastEntryData(anim);
     int offset = anim->colorOffset;
     int bytes = (256 - offset) * 4;
-    W3Img *img;
+    RcbgTrx *img;
 
-    func_002EEF1C(dst, paletteAt(src, offset * 4), bytes);
-    func_002EEF1C(paletteAt(dst, bytes), src, anim->colorOffset * 4);
+    memcpy(dst, paletteAt(src, offset * 4), bytes);
+    memcpy(paletteAt(dst, bytes), src, anim->colorOffset * 4);
     img = anim->img;
     rcbgTrxSetNo(img, img->frameCount - 1);
     advancePalette(anim);
@@ -119,10 +119,10 @@ void rcbgPalShift(RcPaletteAnimation *anim)
     u8 *dst = rcbgPalGetLastEntryData(anim);
     int offset = anim->colorOffset;
     int bytes = (256 - offset) * 4;
-    W3Img *img;
+    RcbgTrx *img;
 
-    func_002EEF1C(dst, paletteAt(src, offset * 4), bytes);
-    func_002EF0D0(dst + bytes, 0, anim->colorOffset * 4);
+    memcpy(dst, paletteAt(src, offset * 4), bytes);
+    memset(dst + bytes, 0, anim->colorOffset * 4);
     img = anim->img;
     rcbgTrxSetNo(img, img->frameCount - 1);
     advancePalette(anim);
@@ -133,7 +133,7 @@ void rcbgPalSetNo(RcPaletteAnimation *blk, int v) {
 }
 
 u8 *rcbgPalGetLastEntryData(RcPaletteAnimation *b) {
-    W3Img *img = b->img;
+    RcbgTrx *img = b->img;
 
     return rcbgTrxGetEntryData(img, img->frameCount - 1);
 }

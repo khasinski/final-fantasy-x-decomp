@@ -98,11 +98,11 @@ SaveEquipment *TkFindLegendWeapon(int id)
     for (; count > 0; count--, list++) {
         w = MsGetSaveWeapon(*list, &idx);
         if (((w->flags >> 2) & 1) && w->owner == id) {
-            func_002EF240(g_TkLegendWeaponFoundFmt, id);
+            printf(g_TkLegendWeaponFoundFmt, id);
             return w;
         }
     }
-    func_002EF240(g_TkLegendWeaponNotFoundFmt, id);
+    printf(g_TkLegendWeaponNotFoundFmt, id);
     return 0;
 }
 

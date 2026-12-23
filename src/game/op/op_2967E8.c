@@ -65,7 +65,7 @@ extern char g_OpuCodeNamePartCharaScaleMsg[];
 extern char g_OpuCodeNameMotionIdleMsg[];
 extern char g_OpuCodeNameMotionIdleDeathMsg[];
 
-void opu_code_name_print(void *thread, u16 *pc)
+int opu_code_name_print(void *thread, u16 *pc)
 {
     int low;
     int mid;
@@ -84,119 +84,120 @@ void opu_code_name_print(void *thread, u16 *pc)
             switch (hi) {
             case 0x1000:
                 DebugPrintf(g_OpuCodeNameVpEnCenterMsg);
-                return;
+                NO_RESULT;
             case 0x2000:
                 DebugPrintf(g_OpuCodeNameVpEnAllMsg);
-                return;
+                NO_RESULT;
             case 0x3000:
                 DebugPrintf(g_OpuCodeNameVpEnBaseMsg);
-                return;
+                NO_RESULT;
             case 0x5000:
                 DebugPrintf(g_OpuCodeNameVpEnAllExMsg);
-                return;
+                NO_RESULT;
             }
         case 0x48:
             switch (hi) {
             case 0x3000:
                 DebugPrintf(g_OpuCodeNameEnMoveOnMsg);
-                return;
+                NO_RESULT;
             case 0x4000:
                 DebugPrintf(g_OpuCodeNameEnMoveOffMsg);
-                return;
+                NO_RESULT;
             case 0x5000:
                 DebugPrintf(g_OpuCodeNameEnMoveBaseMsg);
-                return;
+                NO_RESULT;
             case 0x6000:
                 DebugPrintf(g_OpuCodeNameMoveNormalTargetMsg);
-                return;
+                NO_RESULT;
             case 0x7000:
                 DebugPrintf(g_OpuCodeNameMoveNormalBaseMsg);
-                return;
+                NO_RESULT;
             }
         case 0x72:
             switch (hi) {
             case 0x3000:
                 DebugPrintf(g_OpuCodeNameREnNormalMsg);
-                return;
+                NO_RESULT;
             case 0x4000:
                 DebugPrintf(g_OpuCodeNameREnAllGwMsg);
-                return;
+                NO_RESULT;
             case 0x6000:
                 DebugPrintf(g_OpuCodeNameREnBaseGwMsg);
-                return;
+                NO_RESULT;
             }
         case 0x8C:
             switch (hi) {
             case 0x0000:
                 DebugPrintf(g_OpuCodeNameVpYGroundMsg);
-                return;
+                NO_RESULT;
             case 0x4000:
                 DebugPrintf(g_OpuCodeNameVpYFlyMsg);
-                return;
+                NO_RESULT;
             case 0x6000:
                 DebugPrintf(g_OpuCodeNameVpMapCenterMsg);
-                return;
+                NO_RESULT;
             }
         case 0x8E:
             switch (hi) {
             case 0x0000:
                 DebugPrintf(g_OpuCodeNamePyBleGroundMsg);
-                return;
+                NO_RESULT;
             case 0x1000:
                 DebugPrintf(g_OpuCodeNamePyBgeGroundMsg);
-                return;
+                NO_RESULT;
             }
         case 0xA1:
             switch (hi) {
             case 0x1000:
             case 0x2000:
                 DebugPrintf(g_OpuCodeNameEffectMsg);
-                return;
+                NO_RESULT;
             case 0x3000:
                 DebugPrintf(g_OpuCodeNameEnNoMoveJMsg);
-                return;
+                NO_RESULT;
             case 0x4000:
                 DebugPrintf(g_OpuCodeNameEnNoJumpJMsg);
-                return;
+                NO_RESULT;
             }
         case 0x1E:
             if (mid == 0x200) {
                 DebugPrintf(g_OpuCodeNameSloopDamagecMsg);
-                return;
+                NO_RESULT;
             }
         case 0x22:
         case 0x97:
             DebugPrintf(g_OpuCodeNameDamageMsg);
-            return;
+            NO_RESULT;
         case 0x35:
             DebugPrintf(g_OpuCodeNameDeathMsg);
-            return;
+            NO_RESULT;
         case 0x4F:
             switch (hi) {
             case 0x0000:
                 DebugPrintf(g_OpuCodeNamePrimOvlAreaMsg);
-                return;
+                NO_RESULT;
             case 0x1000:
                 DebugPrintf(g_OpuCodeNamePrimOvlAreaOffMsg);
-                return;
+                NO_RESULT;
             }
         case 0xDC:
             switch (hi) {
             case 0x1000:
                 DebugPrintf(g_OpuCodeNamePartCharaScaleMsg);
-                return;
+                NO_RESULT;
             }
         case 0x41:
             switch (hi) {
             case 0x1000:
                 DebugPrintf(g_OpuCodeNameMotionIdleMsg);
-                return;
+                NO_RESULT;
             case 0x2000:
                 DebugPrintf(g_OpuCodeNameMotionIdleDeathMsg);
-                return;
+                NO_RESULT;
             }
         }
     }
+    NO_RESULT;
 }
 
 #include "vu0.h"
@@ -288,7 +289,6 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     EE_PROTO(s32 (*)(ScriptSub *), opus_osu_init)(sub);
     {
         u16 *w;
-        u8 *base;
         u32 ff;
         OpEffectStatus *st;
         u32 b;
@@ -299,9 +299,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         sub->tasks.pc[0] = w;
         i = opus_get_eff_status_index(effectKey, idx & 0xFF, 1);
         sub->effectIndex = i;
-        base = (u8 *)owu_eff_status;
-        st = (OpEffectStatus *)(i * sizeof(*st));
-        st = (OpEffectStatus *)((uptr)st + (uptr)base);
+        st = &owu_eff_status[i];
         ff = 0xFF;
         b = st->targets[0];
         st->sub = sub;
@@ -859,111 +857,99 @@ int op_is_not_cur_oef2(struct Oef2Hdr *);
 int opus_monster_index(struct Oef2Hdr *);
 int opus_weapon_index(struct Oef2Hdr *);
 
-int op_et_eff(struct Oef2Hdr *a0, int a1, int a2, int a3)
+int op_et_eff(struct Oef2Hdr *effect, int table, int entry, int effectKey)
 {
-    register struct Oef2Hdr *a0_s __asm__("$19") = a0; /* DEBT(REG): preserve the original resource in s3 while selecting an override. */
-    struct Oef2Hdr *h = a0_s;
+    struct Oef2Hdr *selected = effect;
     HwRegs2008250 *hw = &D_2008250;
 
     if (g_OpDebugMode != 0) {
-        __asm__("" : "+r"(h)); /* DEBT(ORDER): keep the selected resource separate from the original argument. */
-        if (h == 0) {
-            goto type1; /* goto: shared resource-type tail */
+        if (selected == 0) {
+            goto monster; /* goto: shared resource-type tail */
         }
-        if (op_is_not_cur_oef2(h) >= 0) {
-            goto type0; /* goto: shared resource-type tail */
+        if (op_is_not_cur_oef2(selected) >= 0) {
+            goto battle; /* goto: shared resource-type tail */
         }
-        if (opus_monster_index(h) >= 0) {
-            goto type1; /* goto: shared resource-type tail */
+        if (opus_monster_index(selected) >= 0) {
+            goto monster; /* goto: shared resource-type tail */
         }
-        if (opus_weapon_index(h) >= 0) {
-            goto type2; /* goto: shared resource-type tail */
+        if (opus_weapon_index(selected) >= 0) {
+            goto weapon; /* goto: shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_BATTLE) {
-            h = hw->battle.header;
-            goto do_bit1; /* goto: shared resource-type tail */
+            goto battle; /* goto: shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_MONSTER) {
-            h = hw->monster.header;
-            goto do_bit2; /* goto: shared resource-type tail */
+            goto monster; /* goto: shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_WEAPON) {
-            h = hw->weapon.header;
-            goto do_bit4; /* goto: shared resource-type tail */
+            goto weapon; /* goto: shared resource-type tail */
         }
         DebugPrintf(g_OpEtEffNoEffectModeMsg);
         return -1;
     }
-    {
-        register char *fmt __asm__("$4") = g_OpEtEffOef2Fmt; /* DEBT(REG): keep the format in a0 to schedule the resource argument before the low address half. */
-        __asm__("" : "+r"(h)); /* DEBT(ORDER): keep the selected resource separate from the original argument. */
-        DebugPrintf(fmt, h, a2, a3);
-    }
-    opu_et_unit(h, a1, a2, a3);
-    g_OpEtEffLastKey = a3;
+    DebugPrintf(g_OpEtEffOef2Fmt, selected, entry, effectKey);
+    opu_et_unit(selected, table, entry, effectKey);
+    g_OpEtEffLastKey = effectKey;
     return 1;
 
-type0:
+battle:
     if (hw->h40 & OP_TEST_BATTLE) {
-        h = hw->battle.header;
-    do_bit1:
-        if (h == 0) {
+        selected = hw->battle.header;
+        if (selected == 0) {
             return -1;
         }
-        g_OpEtEffLastKey = a3;
+        g_OpEtEffLastKey = effectKey;
         if (hw->battleIndex != 0) {
-            a2 = hw->battleIndex;
+            entry = hw->battleIndex;
         }
-        DebugPrintf(g_OpEtEffEtDebugFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffEtDebugFmt, selected, entry, effectKey);
     } else {
-        DebugPrintf(g_OpEtEffEtFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffEtFmt, selected, entry, effectKey);
     }
-    opu_et_unit(h, a1, a2, a3);
+    opu_et_unit(selected, table, entry, effectKey);
     return 1;
 
-type1:
+monster:
     if (hw->h40 & OP_TEST_MONSTER) {
-        h = hw->monster.header;
-    do_bit2:
-        if (h == 0) {
+        selected = hw->monster.header;
+        if (selected == 0) {
             return -1;
         }
-        g_OpEtEffLastKey = a3;
-        if ((u32)(a2 - 4) >= 4) {
+        g_OpEtEffLastKey = effectKey;
+        if ((u32)(entry - 4) >= 4) {
             if (hw->monsterIndex != 0) {
-                a2 = hw->monsterIndex;
+                entry = hw->monsterIndex;
             }
         }
-        if (opus_get_monster_index(h) < 0) {
-            op_et_monster_init((Chr *)h, -1);
+        if (opus_get_monster_index(selected) < 0) {
+            op_et_monster_init((Chr *)selected, -1);
         }
-        DebugPrintf(g_OpEtEffMonsterDebugFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffMonsterDebugFmt, selected, entry, effectKey);
     } else {
-        if (a0_s == 0) {
+        if (effect == 0) {
             DebugPrintf(g_OpEtEffMonsterNoEffectMsg);
             return -1;
         }
-        DebugPrintf(g_OpEtEffMonsterFmt, a0_s, a2, a3);
+        DebugPrintf(g_OpEtEffMonsterFmt, effect, entry, effectKey);
     }
-    opu_et_unit(h, a1, a2, a3);
+    opu_et_unit(selected, table, entry, effectKey);
     return 1;
 
-type2:
+weapon:
     if (hw->h40 & OP_TEST_WEAPON) {
-        h = hw->weapon.header;
-    do_bit4:
-        if (h == 0) {
+        selected = hw->weapon.header;
+        if (selected == 0) {
             return -1;
         }
-        g_OpEtEffLastKey = a3;
+        g_OpEtEffLastKey = effectKey;
         if (hw->weaponIndex != 0) {
-            a2 = hw->weaponIndex;
+            entry = hw->weaponIndex;
         }
-        DebugPrintf(g_OpEtEffWeaponDebugFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffWeaponDebugFmt, selected, entry, effectKey);
     } else {
-        DebugPrintf(g_OpEtEffWeaponFmt, h, a2, a3);
+        DebugPrintf(g_OpEtEffWeaponFmt, selected, entry, effectKey);
     }
-    opu_et_unit(h, a1, a2, a3);
+    opu_et_unit(selected, table, entry, effectKey);
     return 1;
 }
 
@@ -1062,7 +1048,7 @@ int op_et_chr_draw_off(Chr *key) {
 int op_et_draw_flags_switch(Chr *key, int off)
 {
     int i = opus_get_chr_status_index(key, 0, 0);
-    register uptr r2 __asm__("$2"); /* DEBT(REG): form the character status address and backup byte in v0. */
+    OpCharacterStatus *status;
     int characterIndex;
     u8 *p;
     u8 old;
@@ -1070,22 +1056,22 @@ int op_et_draw_flags_switch(Chr *key, int off)
     if (i < 0) {
         return 0;
     }
-    r2 = (uptr)owu_chr_status;
-    i *= sizeof(OpCharacterStatus);
-    r2 = i + r2;
-    characterIndex = ((OpCharacterStatus *)r2)->characterIndex;
+    status = owu_chr_status;
+    status += i;
+    characterIndex = status->characterIndex;
     p = &owu_chr_drawoff[characterIndex];
     old = *p;
     if (off == 0) {
         sptr clearIndex = characterIndex;
-        register u8 *back __asm__("$3") = owu_chr_drawoff_back; /* DEBT(REG): keep the backup table base in v1. */
+        u8 *back = owu_chr_drawoff_back;
         u8 *restore;
+        u8 saved;
         __asm__("" : "+r"(clearIndex)); /* DEBT(ORDER): keep the two character indices distinct until address calculation. */
-        restore = (u8 *)(characterIndex + (sptr)back);
+        restore = back + characterIndex;
         clearIndex += (sptr)back;
-        r2 = *restore;
+        saved = *restore;
         *(u8 *)clearIndex = 0;
-        *p = (u8)r2 | 0x80;
+        *p = saved | 0x80;
     } else {
         u8 *back = owu_chr_drawoff_back;
         u8 m = old & 0x7F;
@@ -1315,6 +1301,22 @@ int op_et_chr_count_same_no(Chr *key)
     return n;
 }
 
+static inline int opFindCharacterIndex(const OpCharacterStatus *e)
+{
+    int j;
+
+    j = 0;
+    do {
+        if (e->chr == owu_chr_hd[j]) {
+            return j;
+        }
+        j++;
+    } while (j < OP_CHARACTER_COUNT);
+    DebugPrintf(g_OpusCheckChrStatusEnNoChrMsg);
+    func_002EA328(1);
+    return j;
+}
+
 int opus_check_chr_status_en(OpCharacterRemap *remap)
 {
     u16 *map = remap->newIndex;
@@ -1329,16 +1331,7 @@ int opus_check_chr_status_en(OpCharacterRemap *remap)
     e = owu_chr_status;
     for (i = 0; i < OP_CHARACTER_COUNT; i++, e++) {
         if (e->chr != 0) {
-            j = 0;
-            do {
-                if (e->chr == owu_chr_hd[j]) {
-                    goto found; /* goto: search hit: skip the not-found error report */
-                }
-                j++;
-            } while (j < OP_CHARACTER_COUNT);
-            DebugPrintf(g_OpusCheckChrStatusEnNoChrMsg);
-            func_002EA328(1);
-found:
+            j = opFindCharacterIndex(e);
             if (e->characterIndex != j) {
                 changed++;
             }
@@ -2278,31 +2271,26 @@ void op_et_astatus_effect_change(Chr *key, int v)
 
 void op_et_astatus_effect_off(Chr *key)
 {
-    OpCharacterStatus *temp_17;
-    s32 temp_16;
-    s32 temp_2;
-    u8 temp_3;
+    int index = opus_get_chr_status_index(key, 0, 0);
+    OpCharacterStatus *status;
+    int inBattle;
 
-    temp_2 = opus_get_chr_status_index(key, 0, 0);
-    if (temp_2 >= 0)
-    {
-        temp_17 = &owu_chr_status[temp_2];
-        DebugPrintf(&g_OpEtAstatusChangeOffFmt, temp_17->key, key);
-        opu_et_unit_free_by_id(temp_2 + 0x60004000);
-        temp_16 = MsBattleChrStart() != 0;
-        /* DEBT(ORDER): independent packed color writes retain original scheduling. */
-        temp_17->primaryRgba = 0x80808080;
-        temp_17->secondaryRgba = 0x80808080;
-        opus_chara_rgba_set(key, 0x80808080, temp_16);
-        opus_chara_status_rgb_set(key, temp_16);
-        temp_3 = temp_17->statusFlags;
-        if (temp_3 & 1)
-        {
-            temp_17->statusFlags = temp_3 & 0xFE;
-            Ch_ClutDispose(temp_17->chr);
-        }
-        temp_17->statusFlags = 0;
+    if (index < 0) {
+        return;
     }
+    status = &owu_chr_status[index];
+    DebugPrintf(&g_OpEtAstatusChangeOffFmt, status->key, key);
+    opu_et_unit_free_by_id(index + 0x60004000);
+    inBattle = MsBattleChrStart() != 0;
+    status->primaryRgba = 0x80808080;
+    status->secondaryRgba = 0x80808080;
+    opus_chara_rgba_set(key, 0x80808080, inBattle);
+    opus_chara_status_rgb_set(key, inBattle);
+    if (status->statusFlags & 1) {
+        status->statusFlags &= ~1;
+        Ch_ClutDispose(status->chr);
+    }
+    status->statusFlags = 0;
 }
 
 void op_et_astatus_effect_off_all(void) {

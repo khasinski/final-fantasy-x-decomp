@@ -8,7 +8,7 @@
 #include "ffx/particle_vector.h"
 #include "ffx/particle_work_ext.h"
 
-int pppDrawShapeCameraDisPosAlloc(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+int pppDrawShapeCameraDisPosAlloc(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
@@ -16,18 +16,18 @@ int pppDrawShapeCameraDisPosAlloc(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     if (s->parts == 0) {
         return 0;
     }
-    func_002EF0D0(s->parts, 0, k->count * sizeof(*s->parts));
+    memset(s->parts, 0, k->count * sizeof(*s->parts));
     s->colors = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->nrec * sizeof(*s->colors));
     if (s->colors == 0) {
         return 0;
     }
-    func_002EF0D0(s->colors, 0, s->nrec * sizeof(*s->colors));
+    memset(s->colors, 0, s->nrec * sizeof(*s->colors));
     return 1;
 }
 
-void pppDrawShapeCameraDisPosCon(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeCameraDisPosCon(ScriptWork *o, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
     sceVu0UnitMatrix(s->matrix);
@@ -35,11 +35,11 @@ void pppDrawShapeCameraDisPosCon(T6_PObj *o, T6_PrEnt *ctx)
     s->next = 0;
     s->parts = 0;
     s->colors = 0;
-    s->nrec = (life->len - life->start) / 4096 + 1;
+    s->nrec = (def->endTime - def->startTime) / 4096 + 1;
     s->done = 0;
 }
 
-void pppDrawShapeCameraDisPosDes(T6_PObj *base, T6_PrEnt *ctx)
+void pppDrawShapeCameraDisPosDes(ScriptWork *base, T6_PrEnt *ctx)
 {
     T6_PSysB *w = SLOT_WORK(T6_PSysB, base, ctx, 0);
 
@@ -53,9 +53,9 @@ void pppDrawShapeCameraDisPosDes(T6_PObj *base, T6_PrEnt *ctx)
     }
 }
 
-void pppDrawShapeCameraDisPosDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+void pppDrawShapeCameraDisPosDraw(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
     ParticleColor16 *src;
     Particle *p;
@@ -72,7 +72,7 @@ void pppDrawShapeCameraDisPosDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     if (s->parts == 0 && !pppDrawShapeCameraDisPosAlloc(o, k, ctx)) {
         return;
     }
-    t = o->t;
+    t = o->frameTime;
     n = t / 4096;
     if (s->done == 0 && n < s->nrec) {
         src = SLOT_WORK(ParticleColor16, o, ctx, 1);
@@ -81,7 +81,7 @@ void pppDrawShapeCameraDisPosDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
         s->colors[n].channel[2] = src->channel[2];
         s->colors[n].channel[3] = src->channel[3];
     }
-    if (t >= life->len - 0x1000) {
+    if (t >= def->endTime - 0x1000) {
         p = s->parts;
         n = k->count;
         for (i = 0; i < n; i++, p++) {
@@ -90,7 +90,7 @@ void pppDrawShapeCameraDisPosDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
             }
         }
         if (i < n) {
-            o->t = t - 0x1000;
+            o->frameTime = t - 0x1000;
         }
         s->done = 1;
     }
@@ -134,7 +134,7 @@ void pppShapeCameraDisPosInitParticle(Particle *p, PtEmitterB *k, T6_PSysB *s)
 }
 
 
-void pppShapeCameraDisPosEmit(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt *ctx)
+void pppShapeCameraDisPosEmit(ScriptWork *o, struct PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
     float mat[4][4];
@@ -159,7 +159,7 @@ void pppShapeCameraDisPosEmit(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt 
 }
 
 
-void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
+void pppDrawShapeCameraDisPosRender(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));

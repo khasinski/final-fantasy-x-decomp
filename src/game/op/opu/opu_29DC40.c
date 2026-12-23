@@ -421,10 +421,10 @@ u16 *opu_vran(ScriptThread *th, u16 *pc)
 #endif
 
 /* Clear only XYZ. The fourth component carries independent script data. */
-static inline void opusClearXYZ(float *xyz)
+static inline void opusClearXYZ(OpusParameterVector *v)
 {
-    *(u64 *)xyz = 0; /* DEBT(CAST): preserve the paired XY store followed by a single Z store. */
-    xyz[2] = 0.0f;
+    __builtin_memset(v->xyz, 0, 2 * sizeof(float));
+    v->xyz[2] = 0.0f;
 }
 
 u16 *opu_vzero(ScriptThread *th, u16 *pc)
@@ -437,23 +437,23 @@ u16 *opu_vzero(ScriptThread *th, u16 *pc)
         jtbl_00373518[sub->updateSelector](th, pc);
         break;
     case 0x1000:
-        opusClearXYZ(sub->params[1].xyz);
+        opusClearXYZ(&sub->params[1]);
         jtbl_00373518[sub->updateSelector](th, pc);
         break;
     case 0x2000:
-        opusClearXYZ(sub->params[0].xyz);
+        opusClearXYZ(&sub->params[0]);
         jtbl_00373518[sub->updateSelector](th, pc);
         break;
     case 0x4000:
         OPU_ZERO_MOTION(sub);
         break;
     case 0x5000:
-        opusClearXYZ(sub->velocity[1].xyz);
-        opusClearXYZ(sub->acceleration[1].xyz);
+        opusClearXYZ(&sub->velocity[1]);
+        opusClearXYZ(&sub->acceleration[1]);
         break;
     case 0x6000:
-        opusClearXYZ(sub->velocity[0].xyz);
-        opusClearXYZ(sub->acceleration[0].xyz);
+        opusClearXYZ(&sub->velocity[0]);
+        opusClearXYZ(&sub->acceleration[0]);
         break;
     }
     return pc + 1;
@@ -586,7 +586,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         break;
     case 0x2000:
         dir = opus_normaldeg_to_ffxdeg(sub->params[0].xyz[1]);
-        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, func_002ED038(dir));
+        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, dir);
         pc += 1;
         break;
     case 0x3000:
@@ -615,7 +615,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         MsGetChrBtlPos(sub->characterId, th->result.values[0]);
         opus_set_chr_pos(sub->characterId, th->result.values[0]);
         dir = MsGetChrBtlDir(sub->characterId);
-        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, func_002ED038(dir));
+        EE_PROTO(void (*)(int, double), opus_set_chr_dirf)(sub->characterId, dir);
         break;
     case 0x6000:
         opu_code_name_print(th, pc);

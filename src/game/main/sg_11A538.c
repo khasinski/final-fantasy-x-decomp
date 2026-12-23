@@ -56,7 +56,7 @@ void Sg_SetDispModeBef(s8 v)
     g_SgDispModeBef = v;
 }
 
-void Sg_SetMovieGomiAvoid(s8 v)
+void Sg_SetMovieGomiAvoid(int v)
 {
     g_SgMovieGomiAvoid = v;
 }
@@ -244,7 +244,7 @@ s8 Sg_GetMainScreenIndex(void)
     return g_SgMainScreenIndex;
 }
 
-void Sg_SetMapAlphaFast(s8 v)
+void Sg_SetMapAlphaFast(int v)
 {
     g_SgMapAlphaFast = v;
 }
@@ -332,7 +332,7 @@ s32 Sg_GetFukaTotal(void)
 
 void Sg_ClearCounters(void)
 {
-    func_002EF0D0(&g_SgCounters, 0, sizeof(g_SgCounters));
+    memset(&g_SgCounters, 0, sizeof(g_SgCounters));
     T0_COUNT = 0;
 }
 
@@ -437,7 +437,7 @@ void Sg_MainInit(void) {
     sceDmaReset(1);
     MsBattleMemInit();
     MsDebugInfoRead();
-    temp_16 = ((CALL_FFXGetVideoMode_INT() ^ 1) != 0) ? 2 : 3;
+    temp_16 = FFXGetVideoMode() != 1 ? 2 : 3;
     sceGsResetGraph(0, 1, temp_16, 0);
     sceGsResetPath();
     dmaGif = sceDmaGetChan(2);
@@ -770,7 +770,7 @@ void Sg_MainLoop(void)
 
 /* program entry after crt0: init, then run the main loop forever */
 void Sg_Main(int argc, char **argv) {
-    func_002E9C18();
+    __main();
     Sg_MemSetup();
     Sg_InitViewerArgs(argc, argv);
     Sg_MainInit();

@@ -103,7 +103,7 @@ typedef struct RcefMainCtx {
     HeapMgr *heap;          /* 0x010 */
     s32 par_count;          /* 0x014 */
     FpPdtTbl **par_tbl;         /* 0x018 */
-    W3Sched sched;          /* 0x01C (g_RcefTaskSched, 0x17C bytes) */
+    RcefTaskCtrl sched;          /* 0x01C (g_RcefTaskSched, 0x17C bytes) */
     s32 caster;             /* 0x198 (g_RcefMainCaster): MsGetEff2Chr(eff_id) */
     s32 target_count;       /* 0x19C (D_00313E4C) */
     s32 targets[8];         /* 0x1A0 */

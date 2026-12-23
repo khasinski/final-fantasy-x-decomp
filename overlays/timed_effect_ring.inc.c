@@ -1,6 +1,6 @@
 #include "timed_effect.h"
 
-void *func_002EF0D0(void *, int, int);
+void *memset(void *, int, int);
 
 #ifdef TT_RING_FN_LOG
 extern char TT_RING_STR_INIT[];
@@ -61,7 +61,7 @@ void TT_RING_FN_INIT(TtRing *r, TtEnt *tbl, int n)
         TT_RING_FN_ERR(TT_RING_STR_INIT);
     }
 #endif
-    func_002EF0D0(r, 0, sizeof(*r));
+    memset(r, 0, sizeof(*r));
     r->entries = tbl;
     r->count = n;
     r->active = n;

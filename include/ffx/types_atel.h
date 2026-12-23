@@ -7,8 +7,8 @@
  * ATEL dispatch gives each callback the active Actor and its binding's
  * AtelOpState. Invoke and result handlers also receive the operand stack
  * (ScriptCtx). Poll handlers only need the actor and pending state.
- * DEBT(NAME): all type names below (Actor, ActorMovement, AtelMessageWindow, ScriptCtx, ...) are guesses
- * made from field usage only.
+ * The type names describe the use. DEBT(NAME): ScrBlobQ, Pair32 and T6_LtPt only describe the shape of the
+ * data, and the meaning of the members named by letter and offset is unknown.
  */
 
 /* Movement and rotation use separate slots. Several bindings can share one slot. */
@@ -109,25 +109,34 @@ enum {
     ATEL_TRIGGER_DIRTY = 1 << 16
 };
 
-/* flag word of an Actor at 0x34 (DEBT(NAME): bit meanings unknown; fields named by bit position).
-   Bit-field access is what the compiler output shows: "(x & ~mask) | (v << n)" inserts. */
+/* Flag word of an Actor. The scripts set most bits through natives, which give them their names.
+   DEBT(NAME): b0 and b15 are only cleared, and AtelCallNative only sets b21. */
 typedef struct ActorFlags {
     unsigned b0 : 1;
-    unsigned b1 : 1;
-    unsigned b2 : 3;
-    unsigned b5 : 1;
-    unsigned b6 : 7;
-    unsigned f13 : 2;
+    unsigned enabled : 1;            /* Native_00a8_WorkerEnable */
+    unsigned battleResumed : 1;      /* clear while a battle holds the workers of the event (Atel_SetRunInBattle) */
+    unsigned acceptsSignals : 1;     /* checked by AtelDecodeSignal */
+    unsigned initDone : 1;           /* the init function returned (AtelExecInitFunc) */
+    unsigned userControlled : 1;     /* Native_00ee_WorkerIsUserControlled */
+    unsigned touching : 1;           /* result of the last touch test */
+    unsigned triggerEnabled : 1;     /* Native_0056_TriggerSetActive */
+    unsigned insideBox : 1;          /* Atel_CheckBoxTrigger */
+    unsigned ucEnabled : 1;          /* AtelSetActorUcEnable */
+    unsigned execState : 3;          /* how the last run of the bytecode ended */
+    unsigned triggerMode : 2;        /* Native_007f_SetTriggerMode */
     unsigned b15 : 1;
     unsigned triggerDirty : 1;
     unsigned crossingSide : 2;
-    unsigned b19 : 3;
-    unsigned b22 : 1;
-    unsigned b23 : 4;
-    unsigned b27 : 1;
-    unsigned b28 : 1;
+    unsigned ucCtrlCharEnabled : 1;  /* AtelSetActorUcEnableCtrlChar */
+    unsigned cameraAttached : 1;     /* Native_0002_AttachCamera */
+    unsigned b21 : 1;
+    unsigned runInBattle : 1;        /* Native_0177_WorkerSetRunInBattle */
+    unsigned activeCycles : 2;
+    unsigned queuedCycles : 2;
+    unsigned minimapVisible : 1;     /* Native_00ef_MinimapSetOwnVisible */
+    unsigned propagateCycle : 1;
     unsigned savedMotionGroups : 2;
-    unsigned b31 : 1;
+    unsigned runInBattleEnd : 1;     /* Native_013e_WorkerSetRunInBattleEnd */
 } ActorFlags;
 
 /* A signal from an actor with bit 28 set queues a cycle on its receiver. */
@@ -138,37 +147,9 @@ enum {
 };
 
 typedef union ActorFlagWord {
-    struct {
-        unsigned b0 : 1;
-        unsigned b1 : 1;
-        unsigned b2 : 1;
-        unsigned b3 : 1;
-        unsigned b4 : 1;
-        unsigned b5 : 1;
-        unsigned b6 : 1;
-        unsigned b7 : 1;
-        unsigned b8 : 1;
-        unsigned b9 : 1;
-        unsigned b10_12 : 3;
-        unsigned b13_14 : 2;
-        unsigned b15 : 1;
-        unsigned b16 : 1;
-        unsigned b17_18 : 2;
-        unsigned b19 : 1;
-        unsigned b20 : 1;
-        unsigned b21 : 1;
-        unsigned b22 : 1;
-        unsigned activeCycles : 2;
-        unsigned queuedCycles : 2;
-        unsigned b27 : 1;
-        unsigned propagateCycle : 1;
-        unsigned b29_30 : 2;
-        unsigned b31 : 1;
-    } bits;
-
     ActorFlags b;
-    s32 w; /* whole word, for updates of bits that have no single member (bit 7 lies inside b6) */
-    u32 u; /* whole word, for unsigned reads of sub-fields (bits 10..12 lie inside b6) */
+    s32 w; /* whole word, for tests and updates of several bits */
+    u32 u; /* whole word, for unsigned reads */
 } ActorFlagWord;
 
 typedef union GameFlags {

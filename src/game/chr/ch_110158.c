@@ -8,30 +8,30 @@
 
 float Ch_GetGrav(Chr *chr)
 {
-    return chr->f510;
+    return chr->grav;
 }
 
 void Ch_AddGrav(Chr *chr, float v)
 {
-    chr->f510 += v;
+    chr->grav += v;
 }
 
 void Ch_ResetPos(Chr *chr)
 {
-    chr->u828.s.h82E = -1;
+    chr->u828.s.triangleIndex = -1;
 }
 
 float Ch_GetJimen(Chr *chr)
 {
-    return chr->f178;
+    return chr->groundY;
 }
 
 void Ch_SetPos(Chr *chr, float x, float z)
 {
-    chr->position.value.x = x;
-    chr->position.value.z = z;
+    chr->position.x = x;
+    chr->position.z = z;
     chr->previousPosition = chr->position;
-    chr->u828.s.h82E = -1;
+    chr->u828.s.triangleIndex = -1;
     chr->flags.raw |= 0x2000000;
 }
 
@@ -46,35 +46,35 @@ void Ch_SetPos3(Chr *chr, float x, float y, float z)
         D_00303860 = 0;
         return;
     }
-    chr->position.value.x = x;
-    chr->position.value.y = y;
-    chr->position.value.z = z;
+    chr->position.x = x;
+    chr->position.y = y;
+    chr->position.z = z;
     chr->previousPosition = chr->position;
-    chr->u828.s.h82E = -1;
+    chr->u828.s.triangleIndex = -1;
     chr->flags.raw |= 0x2000000;
 }
 
 void Ch_GetPos(Chr *chr, float *x, float *y, float *z)
 {
     if (x) {
-        *x = chr->position.value.x;
+        *x = chr->position.x;
     }
     if (y) {
-        *y = chr->position.value.y;
+        *y = chr->position.y;
     }
     if (z) {
-        *z = chr->position.value.z;
+        *z = chr->position.z;
     }
 }
 
 void Ch_SetSp(Chr *chr, float v)
 {
-    chr->f160 = v;
+    chr->speed = v;
 }
 
 void Ch_AddY(Chr *chr, float v)
 {
-    chr->position.value.y += v;
+    chr->position.y += v;
 }
 
 void Ch_SetVelY(Chr *chr, float v)
@@ -84,12 +84,12 @@ void Ch_SetVelY(Chr *chr, float v)
 
 float Ch_GetSp(Chr *chr)
 {
-    return chr->f160;
+    return chr->speed;
 }
 
 float Ch_GetRot(Chr *chr)
 {
-    float f = chr->f164;
+    float f = chr->rot;
 
     while (f > 3.141592f) {
         f -= 6.283184f;
@@ -102,17 +102,17 @@ float Ch_GetRot(Chr *chr)
 
 float Ch_GetDir(Chr *chr)
 {
-    return chr->f174;
+    return chr->dir;
 }
 
 void Ch_SetRot(Chr *chr, float v)
 {
-    chr->f164 = v;
+    chr->rot = v;
 }
 
 void Ch_SetDir(Chr *chr, float v)
 {
-    chr->f174 = v;
+    chr->dir = v;
 }
 
 void Ch_SetDirF(void *chr, float v)
@@ -131,9 +131,9 @@ s32 Ch_EnRotHokan(Chr *chr, s32 v)
 
 void Ch_ResetMotion(Chr *chr)
 {
-    chr->vm.h1C = 0;
-    chr->vm.b2A = 0;
-    chr->vm.w24 = 1;
+    chr->vm.playing = 0;
+    chr->vm.waitMotion = 0;
+    chr->vm.restart = 1;
 }
 
 void Chr_FadeSet(FloatTween *t, float v, s32 frames)
@@ -157,7 +157,7 @@ void Ch_SetShadeIDRelation(Chr *chr, float v, s32 frames)
     Chr *p;
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
-        if (p->active && p != chr && p->p1A8 == chr) {
+        if (p->active && p != chr && p->bindTarget == chr) {
             Ch_SetShadeID(p, v, frames);
         }
     }
@@ -178,9 +178,9 @@ void Ch_SetShadeCol(Chr *chr, float x, float y, float z, s32 frames)
 
 void Ch_SetShadeColEffect(Chr *chr, float x, float y, float z)
 {
-    chr->fC0 = x;
-    chr->fC4 = y;
-    chr->fC8 = z;
+    chr->shadeEffectR = x;
+    chr->shadeEffectG = y;
+    chr->shadeEffectB = z;
 }
 
 void Ch_SetTransparent(Chr *chr, float v, s32 frames)
@@ -195,7 +195,7 @@ void Ch_SetSpecularAlpha(Chr *chr, float v, s32 frames)
 
 void Ch_SetMotionType(Chr *chr, int v)
 {
-    chr->b192 = v;
+    chr->motionType = v;
 }
 
 void Ch_SetFieldMode(Chr *chr, int v)
@@ -210,7 +210,7 @@ s8 Ch_GetFieldMode(Chr *chr)
 
 void Ch_SetJimen(Chr *chr, float v)
 {
-    chr->f178 = v;
+    chr->groundY = v;
 }
 
 void Ch_EnMapID(Chr *chr, int v)

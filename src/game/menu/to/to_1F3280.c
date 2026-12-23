@@ -175,9 +175,9 @@ void *TOAdpValueFontLClutRightRGBA(void *list, int id, int x, int y, int d, int 
 
     TOValueToMesFontL(id, buf, 0);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        x -= func_002F0840(buf) * 12;
+        x -= strlen(buf) * 12;
     } else {
-        x -= func_002F0840(buf) * 9;
+        x -= strlen(buf) * 9;
     }
     return TOAddPktBaseMesFontLClutTypeRGBA(list, -1, buf, x, y, d, 0, e, f, g, h);
 }
@@ -188,9 +188,9 @@ void *TOAdpValueFontLClutRight(void *list, int id, int x, int y, int d)
 
     TOValueToMesFontL(id, buf, 0);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        x -= func_002F0840(buf) * 12;
+        x -= strlen(buf) * 12;
     } else {
-        x -= func_002F0840(buf) * 9;
+        x -= strlen(buf) * 9;
     }
     return TOAddPktBaseMesFontLClutTypeRGBA(list, -1, buf, x, y, d, 0, 0x80, 0x80, 0x80, 0x80);
 }
@@ -233,9 +233,9 @@ void *TOAdpValueFontLClutRightTypeRGBA(void *list, int a, int id, int x, int y, 
 
     TOValueToMesFontL(id, buf, a);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        x -= func_002F0840(buf) * 12;
+        x -= strlen(buf) * 12;
     } else {
-        x -= func_002F0840(buf) * 9;
+        x -= strlen(buf) * 9;
     }
     return TOAddPktBaseMesFontLClutTypeRGBA(list, -1, buf, x, y, d, 0, e, f, g, h);
 }
@@ -246,9 +246,9 @@ void *TOAdpValueFontLClutRightType(void *list, int a, int id, int x, int y, int 
 
     TOValueToMesFontL(id, buf, a);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        x -= func_002F0840(buf) * 12;
+        x -= strlen(buf) * 12;
     } else {
-        x -= func_002F0840(buf) * 9;
+        x -= strlen(buf) * 9;
     }
     return TOAddPktBaseMesFontLClutTypeRGBA(list, -1, buf, x, y, d, 0, 0x80, 0x80, 0x80, 0x80);
 }
@@ -298,7 +298,7 @@ void *TOAddPktBaseMesFontLClutRGBA_copy(void *list, int a, void *b, int c, int d
     return TOAddPktBaseMesFontLClutTypeRGBA(list, a, b, c, d, e, 0, f, g, h, i);
 }
 
-extern R4CharInfo g_TOGlyphInfo;
+extern TOGlyphInfo g_TOGlyphInfo;
 extern TextItem g_TOTextItem;
 struct TextItem;
 void *TOAddPktChangeMacro(int a0, u8 *s, struct TextItem *it);
@@ -306,11 +306,11 @@ void *TOAddPktChangeMacro(int a0, u8 *s, struct TextItem *it);
 void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x, int y, int clut, int f12, int r, int g, int b, int a)
 {
     u8 *str = (u8 *)str_arg;
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
-    func_002EF0D0(glyph, 0, 0x20);
-    func_002EF0D0(it, 0, 0x14);
+    memset(glyph, 0, 0x20);
+    memset(it, 0, 0x14);
     g_TOPktCursor = list;
     it->box.x0 = x;
     it->box.y0 = y;
@@ -327,11 +327,11 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x
             if (it->f12 == 1) {
                 _TOMakePktFont1612Edge(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
-                it->box.x0 += glyph->h10 + 4;
+                it->box.x0 += glyph->width + 4;
             } else {
                 _TOMakePktFont1612Shadow(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
-                it->box.x0 += glyph->h10 + 2;
+                it->box.x0 += glyph->width + 2;
             }
             break;
         case 1:
@@ -382,11 +382,11 @@ u8 *TOGetFontInfoInterMode(u8 *s, void *out, int mode);
 
 void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, int g, int b, int a, int inter)
 {
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
-    func_002EF0D0(glyph, 0, 0x20);
-    func_002EF0D0(it, 0, 0x14);
+    memset(glyph, 0, 0x20);
+    memset(it, 0, 0x14);
     g_TOPktCursor = list;
     it->box.x0 = x;
     it->box.y0 = y;
@@ -400,7 +400,7 @@ void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, in
         TOGetFontInfoInterMode(str, glyph, inter);
         _TOMakePktFont1612Shadow(it, glyph);
         _TOMakePktFont1612Font(it, glyph);
-        it->box.x0 += glyph->h10 + 2;
+        it->box.x0 += glyph->width + 2;
         str = TOSkipCode(str);
     }
     return g_TOPktCursor;

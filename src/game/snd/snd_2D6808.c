@@ -148,17 +148,17 @@ void SndResetFootStatus(void) {
 }
 
 void SndPushFootStatus(void) {
-    g_SndFoot3dMask.pend = g_SndFoot3dMask.cur;
-    g_SndFootMask.pend = g_SndFootMask.cur;
-    g_SndKinuMask.pend = g_SndKinuMask.cur;
-    g_SndEventMask.pend = g_SndEventMask.cur;
+    g_SndFoot3dMask.saved = g_SndFoot3dMask.cur;
+    g_SndFootMask.saved = g_SndFootMask.cur;
+    g_SndKinuMask.saved = g_SndKinuMask.cur;
+    g_SndEventMask.saved = g_SndEventMask.cur;
 }
 
 void SndPopFootStatus(void) {
-    g_SndFoot3dMask.cur = g_SndFoot3dMask.pend;
-    g_SndFootMask.cur = g_SndFootMask.pend;
-    g_SndKinuMask.cur = g_SndKinuMask.pend;
-    g_SndEventMask.cur = g_SndEventMask.pend;
+    g_SndFoot3dMask.cur = g_SndFoot3dMask.saved;
+    g_SndFootMask.cur = g_SndFootMask.saved;
+    g_SndKinuMask.cur = g_SndKinuMask.saved;
+    g_SndEventMask.cur = g_SndEventMask.saved;
 }
 
 void SndSetFoot3dStatus(s32 bit, s32 on) {

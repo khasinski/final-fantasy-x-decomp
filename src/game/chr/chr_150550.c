@@ -29,7 +29,7 @@ int Native_403c_SetWaterLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_4001_SetSuimen(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    EE_PROTO(void (*)(double), Sg_SetSuimen)(func_002ED038(AtelPopStackFloat(a, ctx))); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
+    EE_PROTO(void (*)(double), Sg_SetSuimen)(fptodp(AtelPopStackFloat(a, ctx))); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
     return 0;
 }
 
@@ -120,5 +120,5 @@ int Native_5003_ChrWaitMotion_Poll(Actor *a)
     if (c == 0) {
         return 0;
     }
-    return c->vm.b2A != 0 ? 0 : 5;
+    return c->vm.waitMotion != 0 ? 0 : 5;
 }

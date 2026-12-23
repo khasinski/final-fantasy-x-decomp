@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ego_init.h"
 
 #include "ovl_resident.h"
 extern void *D_01B00668;
@@ -7,61 +7,38 @@ extern u8 D_01B00A44;
 extern void func_01B09EF8(void *);
 extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 
-#include "../../types/Param1.h"
 #include "externs.h"
 
 typedef struct {
-    void *f0;
-    void *f4;
-    void *f8;
-    void *fc;
-    void *f10;
-    void *f14;
-    u32 pad[2];
-} Param2_09245_2c90;
+    u8 pad00[0x18];
+    s32 state;
+    u8 pad1C[0x34];
+    EgoVec pos;
+    u8 pad80[0x60];
+    EgoStdMat mat;
+} GroundOmd_09245;
 
-void heave_build_ground_omd(u8 *a0, u8 *a1, void *a2) {
+static __inline__ void set_mat_order(EgoStdMat *obj, u8 order) {
+    struct { EgoStdMat *obj; u8 pad; u8 order; } m;
+    m.obj = obj;
+    m.order = order;
+    func_01B09EF8(&m);
+}
+
+void heave_build_ground_omd(GroundOmd_09245 *a0, EgoVec *a1, EgoIVec *a2) {
     float mat[16];
     float v0[4];
     float v1[4];
-    Param1 p1;
-    Param2_09245_2c90 p2;
     u32 *tex;
-    u8 *p_a1 = a1;
-    u8 *p_e0 = a0 + 0xE0;
-    u8 *p_50 = a0 + 0x50;
-    Param1 *pp1;
 
     tex = op_oef2_a_get(D_01B00668, 2, 6);
 
-    pp1 = &p1;
-    p1.f0 = p_50;
-    pp1->u.f4 = D_01B00A48;
-    func_01B08CE8(pp1);
+    ego_vec_init(&a0->pos, (EgoNode *)D_01B00A48);
+    sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);
+    a0->pos.v.w = 1.0f;
 
-    sceVu0ScaleVector(a0 + 0x70, p_a1 + 0x20, 0.1f);
-
-    {
-        u8 *d_820 = D_01B00820;
-        register Param2_09245_2c90 *pp2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        register u8 *d_7c0 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        p2.fc = p_50;
-        p2.f0 = p_e0;
-        pp2 = &p2;
-        __asm__("" : "+r"(pp2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        __asm__("" : "+r"(d_820)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        *(volatile float *)(a0 + 0x7C) = 1.0f;
-        ((volatile Param2_09245_2c90 *)pp2)->f4 = D_01B00A48;
-        d_7c0 = D_01B007C0;
-        pp2->f8 = d_820;
-        p2.f10 = a2;
-        pp2->f14 = d_7c0;
-        func_01B09E70(pp2);
-    }
-
-    p1.f0 = p_e0;
-    p1.u.b.b5 = D_01B00A44;
-    func_01B09EF8(pp1);
+    ego_std_mat_init(&a0->mat, (EgoNode *)D_01B00A48, (EgoStdMat *)D_01B00820, &a0->pos, a2, (EgoVec *)D_01B007C0);
+    set_mat_order(&a0->mat, D_01B00A44);
 
     v0[0] = -4.9f;
     v0[1] = 0.0f;
@@ -73,7 +50,7 @@ void heave_build_ground_omd(u8 *a0, u8 *a1, void *a2) {
     v1[2] = 4.9f;
     v1[3] = 1.0f;
 
-    sceVu0CopyMatrix(mat, a0 + 0x180);
+    sceVu0CopyMatrix(mat, a0->mat.mA0);
     sceVu0InversMatrix(mat, mat);
 
     yiRectToOMD(D_01B0E3C0, 0x40000, 0, 0, mat, v0, v1, 1);
@@ -87,5 +64,5 @@ void heave_build_ground_omd(u8 *a0, u8 *a1, void *a2) {
         1.0f
     );
 
-    *(s32 *)(a0 + 0x18) = 0;
+    a0->state = 0;
 }

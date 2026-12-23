@@ -3,11 +3,10 @@
 
 /* ======== types from the 0x14xxxx-0x17xxxx (w2) ======== */
 
-/* Character record, 0x1D8 bytes per entry, g_KernelSlotRecords points at the array.
- * DEBT(NAME): member names are placeholders (<type letter><hex offset>); only the
- * offsets/widths that the accessors in c_16CB98..c_16EBA8 use are known. The u16 table
- * h_B2[] holds text ids (it is passed to the string lookup Kernel_GetAbilityName). */
-typedef struct ChrRec1D8 {
+/* Slot record with a monster name, item and ability ids and a gil cost; 0x1D8 bytes, g_KernelSlotRecords points at the array.
+ * The *Ids members are passed to Kernel_GetItemName and Kernel_GetAbilityName.
+ * DEBT(NAME): the members named by offset; their accessors (KernelGetSlotByte32 and so on) only read them. */
+typedef struct KernelSlotRecord {
     u8  pad_00[0x14];
     s32 w14;
     u8  pad_18[8];
@@ -18,57 +17,58 @@ typedef struct ChrRec1D8 {
     u16 h80[3];         /* 0x80..0x85 */
     u8  pad_86[2];
     u8  b88[4];         /* 0x88..0x8B */
-    u16 h8C[4];         /* 0x8C..0x93 */
+    u16 itemIds8C[4];   /* 0x8C..0x93 */
     u8  pad_94[4];
-    u16 h98[4];         /* 0x98..0x9F */
+    u16 itemIds98[4];   /* 0x98..0x9F */
     u8  pad_A0[4];
-    u16 hA4[2];         /* 0xA4..0xA7 */
+    u16 itemIdsA4[2];   /* 0xA4..0xA7 */
     u8  bA8[2];         /* 0xA8..0xA9 */
-    u16 hAA;
+    u16 abilityIdAA;
     u8  pad_AC;
     u8  bAD;
     u8  pad_AE[3];
     u8  bB1;
-    u16 hB2[0x70];      /* 0xB2..0x191 */
+    u16 abilityIds[0x70]; /* 0xB2..0x191 */
     u8  pad_192[2];
-    s32 w194;
-    u8  pad_198[0x40];
-} ChrRec1D8;
+    s32 gilCost;        /* 0x194 */
+    u8  name[0x40];     /* 0x198 */
+} KernelSlotRecord;
 
 
 /* ======== types from the 0x19Bxxx-0x1A2xxx voice/pool/task code (w3) ======== */
 
 /* Voice/pool/task code, owner reached through g_pMainWork (area 0x19Bxxx-0x19Dxxx).
-   DEBT(NAME): every W3* type name and every member name in this section is a guess from field usage only. */
-typedef struct W3Pair { /* memory buffer (8 bytes), allocated by rcdtChunkNew */
+   The types are named after the functions that work on them (rcdtChunk*, rcdtParse*, rcbgTrx*, rcbgLayer*, rcbgScene*).
+   DEBT(NAME): the names W3Task, W3TaskFn, W3Frame and W3ObjBig, and the members that are named by offset or only by use. */
+typedef struct RcdtChunk { /* memory buffer (8 bytes), allocated by rcdtChunkNew */
     u8 *ptr;
     int size;
-} W3Pair;
+} RcdtChunk;
 
-/* Text/binary stream reader (tokenizer); 0x8C bytes, allocated by rcdtParseNew. DEBT(NAME): guess. */
-typedef struct W3Reader {
-    W3Pair *buf;
+/* Text/binary stream reader (tokenizer); 0x8C bytes, allocated by rcdtParseNew. */
+typedef struct RcdtParse {
+    RcdtChunk *buf;
     u8 *cur;
     int mode;   /* 0: binary, 1: text */
     s8 delim[0x80]; /* nonzero for separator characters */
-} W3Reader;
+} RcdtParse;
 
-/* Opaque objects living on the stack of rcDummyLinkRefs; only their sizes are known */
+typedef struct RcBBox { float min[4], max[4]; } RcBBox; /* two (x, y, z, 1) vectors, see rcBBoxInit */
 
-typedef struct W3Obj20 { float v[8]; } W3Obj20; /* two (x, y, z, 1) vectors, see rcBBoxInit */
-
+/* Opaque object living on the stack of rcDummyLinkRefs; only its size is known */
 typedef struct W3ObjBig { u8 pad[0x240]; } W3ObjBig;
 
-typedef struct W3Item {
+/* head of an object of a scene, see rcbgSceneAddObject */
+typedef struct RcbgObject {
     u32 id;
-    void (*dtor)(struct W3Item *o);
-    void (*update)(struct W3Item *o);
-    void (*draw)(struct W3Item *o);
-} W3Item;
+    void (*dtor)(struct RcbgObject *o);
+    void (*update)(struct RcbgObject *o);
+    void (*draw)(struct RcbgObject *o);
+} RcbgObject;
 
 /* GS transfers can be queued as scene objects. */
-typedef struct W3Img {
-    W3Item item;
+typedef struct RcbgTrx {
+    RcbgObject item;
     u32 flags;           /* 0x10, bit0: owns buf */
     u8 pad14[4];
     unsigned long long bitbltbuf;
@@ -78,7 +78,7 @@ typedef struct W3Img {
     int stride;          /* 0x34 */
     u8 *buf;             /* 0x38 */
     int pendingFrame;
-} W3Img;
+} RcbgTrx;
 
 /* GS TEX0 register (sceGsTex0 layout) */
 typedef struct V2Tex0 {
@@ -178,20 +178,20 @@ static inline T6_LtPt *omdVertices(OmdH *model)
 }
 
 /* Shared by resource types 0x20003 and 0x20006. */
-typedef struct W3ImgPair {
+typedef struct RcbgTrxTex {
     u32 id;
-    void (*dtor)(struct W3ImgPair *);
-    void (*update)(struct W3ImgPair *);
-    void (*draw)(struct W3ImgPair *);
+    void (*dtor)(struct RcbgTrxTex *);
+    void (*update)(struct RcbgTrxTex *);
+    void (*draw)(struct RcbgTrxTex *);
     s16 width, height;
     int w14;
     union {
         u64 raw;
         V2Tex0 fields;
     } tex0;
-    W3Img image;
-    W3Img palette;
-} W3ImgPair;
+    RcbgTrx image;
+    RcbgTrx palette;
+} RcbgTrxTex;
 
 /* The last transfer frame holds the animated 256-entry palette. */
 typedef struct RcPaletteAnimation {
@@ -200,10 +200,10 @@ typedef struct RcPaletteAnimation {
     s16 colorOffset;
     s16 sourceFrame;
     u8 mode, delay;
-    W3Img *img;
+    RcbgTrx *img;
 } RcPaletteAnimation;
 
-typedef struct W3Obj { /* returned by Yn_SeaGetWork; 0xE8+ bytes */
+typedef struct YnSeaWork { /* returned by Yn_SeaGetWork; 0xE8+ bytes */
     int w00;
     u8 pad04[0x3C];
     float position[4];
@@ -213,12 +213,12 @@ typedef struct W3Obj { /* returned by Yn_SeaGetWork; 0xE8+ bytes */
     u8 pad68[0x7B];
     u8 flagsE3;
     u8 enableE4;
-} W3Obj;
+} YnSeaWork;
 
 typedef struct R2AnimFrame {
     u8 cell;
     u8 time;
-    u16 h2;
+    s8 x, y;        /* offset of the layer, see rcbgLayerDraw */
 } R2AnimFrame;
 
 typedef struct R2Anim {
@@ -227,13 +227,13 @@ typedef struct R2Anim {
     s16 cur;        /* 6: current frame */
     s32 n;          /* 8: frame count */
     R2AnimFrame *frames; /* C */
-    W3Img *img;     /* 10 */
+    RcbgTrx *img;     /* 10 */
     s32 speed;      /* 14: 0x100 = one tick per update */
     s32 frac;       /* 18 */
     u8 pad1C[4];
 } R2Anim; /* 0x20 */
 
-typedef struct W3Voice {
+typedef struct RcbgLayer {
     u32 flags;
     int i04;
     int i08;
@@ -269,15 +269,14 @@ typedef struct W3Voice {
     u8 pad84[0xC];
     R2Anim sub90;
     RcPaletteAnimation palette;
-} W3Voice; /* 0xC0 */
+} RcbgLayer; /* 0xC0 */
 
-/* object kept in W3Pool.objs: a small vtable-like head. DEBT(NAME): guess */
-typedef struct W3Pool {
+typedef struct RcbgScene {
     u32 flags;
     int count;
-    W3Voice *voices;
+    RcbgLayer *layers;
     int nobj;        /* 0x0C */
-    W3Item **objs;   /* 0x10 */
+    RcbgObject **objs;   /* 0x10 */
     void *buf14;     /* released by rcbgSceneFini */
     s16 numItems;  /* 0x18 */
     s16 curItem;   /* 0x1A */
@@ -317,25 +316,25 @@ typedef struct W3Pool {
     uptr w110;
     void *pktCur;  /* 0x114 */
     u8 pad118[8];  /* the object is 0x120 bytes (rcbgSceneInit) */
-} W3Pool;
+} RcbgScene;
 
-typedef struct W3Core {
+typedef struct RcbgPre {
     int npool;
-    W3Pool *pools;
-    W3Pool *pool;
+    RcbgScene *pools;
+    RcbgScene *pool;
     void *buf0C; /* 64 KiB buffer allocated by rcbgPreInit */
     int w10;
-} W3Core;
+} RcbgPre;
 
-typedef struct W3Owner {
-    W3Core *core;
-    struct W3Sub *sub; /* helper object most wrappers forward to */
-    int w08;
-    int w0C; /* DEBT(NAME): lazily created object, see Yn_BattleCaptureNum */
-    W3Pair *buf10; /* DEBT(NAME): buffers released by rcbgFini */
-    W3Pair *buf14;
-    W3Pair *buf18;
-} W3Owner; /* 0x1C bytes, allocated by rcbgInit */
+typedef struct RcbgMainWork {
+    RcbgPre *core;
+    struct RcbgGuide *guide; /* rcbgGuideNew */
+    int fpAdded; /* set by rcbgPreAddFpObjects, cleared for a new battle */
+    int battleNum; /* MsBattleGetNum of the first battle, Yn_BattleCaptureNum */
+    RcdtChunk *chunkFp; /* file of rcbgFpLoadSub */
+    RcdtChunk *chunkGuide; /* file of rcReloadMapObjects. The assert there has the name m_chunkGuide. */
+    RcdtChunk *buf18; /* DEBT(NAME): a third chunk that only rcbgFini releases */
+} RcbgMainWork; /* 0x1C bytes, allocated by rcbgInit */
 
 /* Cooperative task (script-thread like) with a small stack of handler functions. DEBT(NAME): guess. */
 struct W3Task;
@@ -361,10 +360,10 @@ typedef struct W3Task {
     int prio;                /* 0xB8 */
 } W3Task; /* 0xBC */
 
-typedef struct W3Sched {
+typedef struct RcefTaskCtrl {
     W3Task head;
     W3Task tail;             /* sentinel, prio 0xFFFF */
     int i178;
-} W3Sched;
+} RcefTaskCtrl;
 
 #endif /* FFX_TYPES_TASK_H */

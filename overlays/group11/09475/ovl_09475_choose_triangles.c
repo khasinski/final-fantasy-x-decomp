@@ -97,7 +97,7 @@ void kozuka_choose_hit_triangles(void)
     base = 0;
     for (part = 2, i = 0; i < 3; part++, i++, base += stride, item++) {
         for (tries = 0; tries < 10; tries++) {
-            int choice = func_002EFD78() % stride;
+            int choice = rand() % stride;
             index = choice + base;
             hit = &hits[index];
             if (hit->vertices)

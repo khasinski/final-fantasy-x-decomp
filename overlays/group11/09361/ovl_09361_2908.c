@@ -227,28 +227,9 @@ static __inline__ void call_4d60(void *a0, void *a1) {
     func_01B04D60(&m);
 }
 
-static __inline__ void call_99b0_0(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) {
-    Msg6_09361_2908 m;
-    Msg6_09361_2908 *a0r;
-    m.a0 = a0;
-    a0r = &m;
-    __asm__("" : "+r"(a0r)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    m.a1 = a1;
-    m.a2 = a2;
-    m.a3 = a3;
-    m.a4 = a4;
-    m.a5 = a5;
-    func_01B099B0(a0r);
-}
-
-static __inline__ void call_99b0(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) {
-    Msg6_09361_2908 m;
-    m.a0 = a0;
-    m.a1 = a1;
-    m.a2 = a2;
-    m.a3 = a3;
-    m.a4 = a4;
-    m.a5 = a5;
+static __inline__ void call_99b0(EgoStdMat *a0, EgoNode *a1, EgoStdMat *a2, EgoVec *a3, EgoIVec *a4, EgoVec *a5) {
+    struct { EgoStdMat *a0; EgoNode *a1; EgoStdMat *a2; EgoVec *a3; EgoIVec *a4; EgoVec *a5; } m;
+    m.a0 = a0; m.a1 = a1; m.a2 = a2; m.a3 = a3; m.a4 = a4; m.a5 = a5;
     func_01B099B0(&m);
 }
 
@@ -276,54 +257,10 @@ static __inline__ void call_4a18(void *a0, void *a1) {
     func_01B04A18(&m);
 }
 
-static __inline__ void call_b2a0_10(void *a0, void *a1, void *a2, void *a3, void *a4, int a5) {
-    Msg6I_09361_2908 m;
-    register Msg6I_09361_2908 *mp __asm__("$16") = &m; /* DEBT(REG): pin to match ee-gcc register allocation */
-    Msg6I_09361_2908 *a0r;
-    mp->a1 = a1;
-    a0r = mp;
-    __asm__("" : "+r"(a0r) : "m"(m)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    mp->a2 = a2;
-    mp->a3 = a3;
-    m.a0 = a0;
-    m.a5 = a5;
-    m.a4 = a4;
-    func_01B0B2A0(a0r);
-}
-
-static __inline__ void call_b2a0(void *a0, void *a1, void *a2, void *a3, void *a4, int a5) {
-    Msg6I_09361_2908 m;
-    m.a1 = a1;
-    m.a2 = a2;
-    m.a3 = a3;
-    m.a4 = a4;
-    m.a0 = a0;
-    m.a5 = a5;
+static __inline__ void call_b2a0(EgoSe *a0, EgoNode *a1, EgoStdMat *a2, EgoVec *a3, void *a4, int a5) {
+    struct { EgoSe *a0; EgoNode *a1; EgoStdMat *a2; EgoVec *a3; void *a4; int a5; } m;
+    m.a0 = a0; m.a1 = a1; m.a2 = a2; m.a3 = a3; m.a4 = a4; m.a5 = a5;
     func_01B0B2A0(&m);
-}
-
-static __inline__ void call_b2a0_11(void *a0, void *a1, void *a2, void *a3, void *a4, int a5) {
-    Msg6I_09361_2908 m;
-    void *r4 = a4;
-    void *r1 = a1;
-    void *r3 = a3;
-    void *r2;
-    register Msg6I_09361_2908 *mp __asm__("$16"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register int r5 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    __asm__("" : "+r"(r4) : : "$4", "$6"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    r2 = a2;
-    mp = &m;
-    __asm__("" : "+r"(r3)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    mp->a1 = r1;
-    mp->a2 = r2;
-    r5 = a5;
-    __asm__("" : "+r"(r5) : "m"(mp->a1), "m"(mp->a2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    mp->a3 = r3;
-    __asm__("" : "+r"(r4)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    m.a4 = r4;
-    mp->a5 = r5;
-    m.a0 = a0;
-    func_01B0B2A0(mp);
 }
 
 static __inline__ void call_b268(void *a0, int a1) {
@@ -417,7 +354,7 @@ top:
         D_01B01030[1].v.w = one;
         call_8cf8(&D_01B00E70, D_01B008B8);
         call_4d60(D_01B00F90, &D_01B00E70.v);
-        call_99b0_0(&D_01B01270[1], D_01B008B8, D_01B00690, &D_01B01030[1], &D_01B00E70, D_01B00630);
+        call_99b0(&D_01B01270[1], (EgoNode *)D_01B008B8, (EgoStdMat *)D_01B00690, &D_01B01030[1], &D_01B00E70, (EgoVec *)D_01B00630);
         D_01B020A0.f60 = D_01B020A0.f34 = D_01B020A0.f38 = D_01B020A0.f64 = D_01B020A0.f68 = 0.5f;
         D_01B020A0.f30 = 0.5f;
         D_01B020A0.f3C = D_01B020A0.f6C = one;
@@ -432,14 +369,8 @@ top:
         se10 = &D_01B02160;
         call_8828_01(&D_01B01030[0], D_01B008B8);
         call_4a18(D_01B00F90, &D_01B01030[0].v);
-        {
-            void *p4d8 = D_01B004D8;
-            u8 *p690 = D_01B00690;
-            D_01B01030[0].v.w = 1.0f;
-            __asm__("" : "+r"(p690) : "r"(&D_01B01030[0])); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            do {} while (0);
-            call_b2a0_10(se10, D_01B008B8, p690, &D_01B01030[0], p4d8, 0);
-        }
+        D_01B01030[0].v.w = 1.0f;
+        call_b2a0(se10, (EgoNode *)D_01B008B8, (EgoStdMat *)D_01B00690, &D_01B01030[0], D_01B004D8, 0);
         call_b268(se10, 0);
         ctx->frame = 0;
         ctx->state++;
@@ -450,7 +381,7 @@ top:
         if (ctx->frame < 190) {
             break;
         }
-        call_b2a0_11(&D_01B02198, D_01B008B8, D_01B00690, D_01B00600, D_01B004D8, 1);
+        call_b2a0(&D_01B02198, (EgoNode *)D_01B008B8, (EgoStdMat *)D_01B00690, (EgoVec *)D_01B00600, D_01B004D8, 1);
         call_b268(&D_01B02198, 0);
         ctx->state++;
         break;
@@ -480,11 +411,11 @@ top:
                 r[i].v.x = 0;
                 r[i].v.y = 0x4000;
                 r[i].v.z = 0;
-                call_99b0(&o1510[i], D_01B008B8, &D_01B01270[1], &p1090[0][i], &r[i], &p1090[1][i]);
+                call_99b0(&o1510[i], (EgoNode *)D_01B008B8, &D_01B01270[1], &p1090[0][i], &r[i], &p1090[1][i]);
                 o1510[i].order = 1;
                 call_bb10(p1ba0[i], D_01B008D8, &o1510[i], D_01B0DEDC, D_01B0DEB0, 1);
                 se = &D_01B021D0[i];
-                call_b2a0(se, D_01B008B8, &o1510[i], D_01B00600, D_01B004D8, 2);
+                call_b2a0(se, (EgoNode *)D_01B008B8, &o1510[i], (EgoVec *)D_01B00600, D_01B004D8, 2);
                 call_b268(se, 0);
             }
             r[0].v.y += 0x2000;
@@ -497,7 +428,7 @@ top:
         D_01B00E40.v.x = 0;
         D_01B00E40.v.y = 0;
         D_01B00E40.v.z = 0;
-        call_99b0(&D_01B01270[0], D_01B008B8, &D_01B01270[1], D_01B00600, &D_01B00E40, D_01B00630);
+        call_99b0(&D_01B01270[0], (EgoNode *)D_01B008B8, &D_01B01270[1], (EgoVec *)D_01B00600, &D_01B00E40, (EgoVec *)D_01B00630);
         D_01B01270[0].order = 1;
         ctx->frame = 0;
         ctx->state++;
@@ -537,7 +468,7 @@ top:
                             p11e0[i].v.y = 1.0f;
                             p11e0[i].v.z = 1.0f;
                             p11e0[i].v.w = 0.1f;
-                            call_99b0(&o17b0[i], D_01B008B8, D_01B00690, &p1150[i], &f00[i], &p11e0[i]);
+                            call_99b0(&o17b0[i], (EgoNode *)D_01B008B8, (EgoStdMat *)D_01B00690, &p1150[i], &f00[i], &p11e0[i]);
                             o17b0[i].order = 1;
                             call_bb10(p1da0[i], D_01B008D8, &o17b0[i], D_01B0DEDC, D_01B0DEB0, 0);
                             MsSetDamage(D_01B004E0, b00->items[i].p74, 0);
@@ -572,7 +503,7 @@ top:
     case 15:
         if (call_4890(D_01B00F90) != 0) {
             ctx->state = 10000;
-            goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

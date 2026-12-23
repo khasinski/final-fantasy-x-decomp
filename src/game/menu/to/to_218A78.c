@@ -163,7 +163,7 @@ void TOBtlCtrlInfoWinMes(void)
     if (g_TOBtlInfoWinMesPopups[0].state == 8) {
         return;
     }
-    func_002EF0D0(tmp, 0, sizeof(tmp));
+    memset(tmp, 0, sizeof(tmp));
     for (i = 0; i < 4; i++) {
         if (g_TOBtlInfoWinMesPopups[i].state != 0) {
             g_TOBtlInfoWinMesPopups[i].x -= 2;
@@ -221,7 +221,7 @@ void TOBtlSetInfoWinParam(int id)
     u8 *cnt;
     u8 *info;
 
-    func_002EF0D0(&g_TOBtlInfoWinParam, 0, sizeof(InfoWinParam));
+    memset(&g_TOBtlInfoWinParam, 0, sizeof(InfoWinParam));
     g_TOBtlInfoWinParam.character = id;
     g_TOBtlInfoWinParam.framesLeft = 0x14;
     g_TOBtlInfoWinParam.statusIndex = 0;
@@ -280,16 +280,16 @@ int TOBtlElementLampFlags(int id, int kind)
 
     switch (kind) {
     case 0:
-        r = U3_ID_CALL(MsMenuWeakElement, id);
+        r = MsMenuWeakElement(id);
         break;
     case 1:
-        r = U3_ID_CALL(MsMenuAbsElement, id);
+        r = MsMenuAbsElement(id);
         break;
     case 2:
-        r = U3_ID_CALL(MsMenuInvElement, id);
+        r = MsMenuInvElement(id);
         break;
     case 3:
-        r = U3_ID_CALL(MsMenuHalfElement, id);
+        r = MsMenuHalfElement(id);
         break;
     }
     return r;
@@ -468,7 +468,7 @@ void TOBtlInitLibraWindow(void)
     TOSeqGetPoint(2, g_TOBtlLibraSeqDumm1, &g_TOBtlLibraShape1FAX, &g_TOBtlLibraShape1FAY);
     TOSeqGetRect(2, g_TOBtlLibraSeqDum39, &g_TOBtlLibraTextRectX, &g_TOBtlLibraTextRectY, &g_TOBtlLibraTextRectW, &g_TOBtlLibraTextRectH);
     TOSeqGetRect(2, g_TOBtlLibraSeqDum30, &g_TOBtlLibraRightRectX, &g_TOBtlLibraRightRectY, &g_TOBtlLibraRightRectW, &g_TOBtlLibraRightRectH);
-    func_002EF0D0(&g_TOBtlLibraState, 0, sizeof(LibraState));
+    memset(&g_TOBtlLibraState, 0, sizeof(LibraState));
     g_TOBtlLibraState.phase = 0;
 }
 
@@ -595,7 +595,6 @@ void _TOBtlDrawLibraRight(s32 a, s32 b)
 
     text = MsGetMenuChrInfo((s32) g_TOBtlLibraChr, 2);
     _TOGetMessageWH(0, text, &dimensions[0], &dimensions[1], 0, 0);
-    /* DEBT(ORDER): independent width/height differences retain original scheduling. */
     widthDiff = g_TOBtlLibraRightRectW - dimensions[0];
     /* DEBT(CAST): unsigned halfword read followed by signed height conversion. */
     heightDiff = g_TOBtlLibraRightRectH - (s16) (u16) dimensions[1];
@@ -655,15 +654,13 @@ void TOBtlCtrlLimitTimer(void)
 
 void TOBtlDrawLimitTimer(void)
 {
-    if (g_TOBtlLimitTimer.state != 0) {
-        if (g_TOBtlLimitTimer.displayed < 1.0) {
-            TOMkpBtlRatioNumber(g_TOBtlLimitTimer.displayed, g_TOBtlLimitTimer.x, g_TOBtlLimitTimer.y, 0x80008080);
-            __asm__(""); /* DEBT(ORDER): prevent a sibling jump. */
-            return;
-        } else {
-            TOMkpBtlRatioNumber(g_TOBtlLimitTimer.displayed, g_TOBtlLimitTimer.x, g_TOBtlLimitTimer.y, 0x80808080);
-            return;
-        }
+    if (g_TOBtlLimitTimer.state == 0) {
+        return;
+    }
+    if (g_TOBtlLimitTimer.displayed < 1.0) {
+        TOMkpBtlRatioNumber(g_TOBtlLimitTimer.displayed, g_TOBtlLimitTimer.x, g_TOBtlLimitTimer.y, 0x80008080);
+    } else {
+        TOMkpBtlRatioNumber(g_TOBtlLimitTimer.displayed, g_TOBtlLimitTimer.x, g_TOBtlLimitTimer.y, 0x80808080);
     }
 }
 
@@ -722,10 +719,10 @@ void TOBtlInitAuronLimitWindow(void)
     TOSeqGetNum(2, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
     TOInitPadData();
     TOBtlInitLimitTimer();
-    func_002EF0D0(&g_TOBtlAuronLimitWin, 0, sizeof(g_TOBtlAuronLimitWin));
+    memset(&g_TOBtlAuronLimitWin, 0, sizeof(g_TOBtlAuronLimitWin));
     g_TOBtlAuronLimitWin.state = 0;
-    TOSeqGetPoint(2, g_TOBtlAuronLimitSeqDum217, &g_TOBtlAuronLimitWin.h2, &g_TOBtlAuronLimitWin.h4);
-    g_TOBtlAuronLimitWin.h8 = 0;
+    TOSeqGetPoint(2, g_TOBtlAuronLimitSeqDum217, &g_TOBtlAuronLimitWin.x, &g_TOBtlAuronLimitWin.y);
+    g_TOBtlAuronLimitWin.position = 0;
     g_TOBtlAuronLimitWin.h6 = 4;
 }
 
@@ -756,13 +753,13 @@ void TOBtlCtrlAuronLimitWindow(void)
             break;
         }
         if (g_TOMenuPadTrigger != 0) {
-            if (g_TOMenuPadTrigger == g_TOBtlAuronLimitWin.w10[g_TOBtlAuronLimitWin.h8]) {
-                g_TOBtlAuronLimitWin.h8++;
+            if (g_TOMenuPadTrigger == g_TOBtlAuronLimitWin.buttons[g_TOBtlAuronLimitWin.position]) {
+                g_TOBtlAuronLimitWin.position++;
             } else {
                 SndPlayClick(0x69);
-                g_TOBtlAuronLimitWin.h8 = 0;
+                g_TOBtlAuronLimitWin.position = 0;
             }
-            if (g_TOBtlAuronLimitWin.h8 >= g_TOBtlAuronLimitWin.wC) {
+            if (g_TOBtlAuronLimitWin.position >= g_TOBtlAuronLimitWin.buttonCount) {
                 g_TOBtlAuronLimitWin.state = 5;
             }
         }
@@ -821,8 +818,8 @@ void TOBtlDrawAuronLimitWindow(void)
         break;
     case 3:
     case 4:
-        for (i = g_TOBtlAuronLimitWin.h8; i < g_TOBtlAuronLimitWin.wC; i++) {
-            TOMkpPadButtonData(g_TOBtlAuronLimitWin.w10[i], g_TOBtlAuronLimitWin.h2 + i * 30, g_TOBtlAuronLimitWin.h4);
+        for (i = g_TOBtlAuronLimitWin.position; i < g_TOBtlAuronLimitWin.buttonCount; i++) {
+            TOMkpPadButtonData(g_TOBtlAuronLimitWin.buttons[i], g_TOBtlAuronLimitWin.x + i * 30, g_TOBtlAuronLimitWin.y);
         }
         text = MsGetRomBtlText(0x3011, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
@@ -850,8 +847,8 @@ void TOBtlOpenAuronLimitWindow(int kind)
         break;
     }
     TOBtlSetLimitTimerDuration(NkzGetAuronLimitTime(sel));
-    g_TOBtlAuronLimitWin.w10 = (u16 *)NkzGetAuronLimitButtonData(sel);
-    for (g_TOBtlAuronLimitWin.wC = 0; g_TOBtlAuronLimitWin.w10[g_TOBtlAuronLimitWin.wC] != 0xFFFF; g_TOBtlAuronLimitWin.wC++) {
+    g_TOBtlAuronLimitWin.buttons = (u16 *)NkzGetAuronLimitButtonData(sel);
+    for (g_TOBtlAuronLimitWin.buttonCount = 0; g_TOBtlAuronLimitWin.buttons[g_TOBtlAuronLimitWin.buttonCount] != 0xFFFF; g_TOBtlAuronLimitWin.buttonCount++) {
     }
     g_TOBtlAuronLimitWin.state = 1;
 }
@@ -871,11 +868,11 @@ void TOBtlInitTidusLimitWindow(void)
     TOSeqGetNum(2, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
     TOInitPadData();
     TOBtlInitLimitTimer();
-    func_002EF0D0(&g_TOBtlTidusLimitWin, 0, sizeof(g_TOBtlTidusLimitWin));
+    memset(&g_TOBtlTidusLimitWin, 0, sizeof(g_TOBtlTidusLimitWin));
     g_TOBtlTidusLimitWin.state = 0;
-    TOSeqGetPoint(2, g_TOBtlTidusLimitSeqDum202, &g_TOBtlTidusLimitWin.h2, &g_TOBtlTidusLimitWin.h4);
-    TOSeqGetNum(2, g_TOBtlTidusLimitSeqDum2021, &g_TOBtlTidusLimitWin.h6);
-    TOSeqGetColor(2, g_TOBtlTidusLimitSeqDum203, &g_TOBtlTidusLimitWin.w14);
+    TOSeqGetPoint(2, g_TOBtlTidusLimitSeqDum202, &g_TOBtlTidusLimitWin.x, &g_TOBtlTidusLimitWin.y);
+    TOSeqGetNum(2, g_TOBtlTidusLimitSeqDum2021, &g_TOBtlTidusLimitWin.width);
+    TOSeqGetColor(2, g_TOBtlTidusLimitSeqDum203, &g_TOBtlTidusLimitWin.targetColor);
 }
 
 void TOBtlCtrlTidusLimitWindow(void)
@@ -909,33 +906,33 @@ void TOBtlCtrlTidusLimitWindow(void)
             break;
         }
         {
-            register S4PanelA *p __asm__("$4") = &g_TOBtlTidusLimitWin; /* DEBT(REG): pass the panel address in a0 */
+            register TidusLimitWindow *p __asm__("$4") = &g_TOBtlTidusLimitWin; /* DEBT(REG): pass the panel address in a0 */
             if (t1 & 0x20) {
-                if (p->hE >= p->h8 && p->hE <= p->hA) {
+                if (p->cursorX >= p->targetLeft && p->cursorX <= p->targetRight) {
                     g_TOBtlTidusLimitWin.state = 5;
                     break;
                 }
                 SndPlayClick(3);
-                g_TOBtlTidusLimitWin.h10 = (g_TOBtlTidusLimitWin.h10 < 0) ? -g_TOBtlTidusLimitWin.h10 : g_TOBtlTidusLimitWin.h10;
-                g_TOBtlTidusLimitWin.hE = g_TOBtlTidusLimitWin.h2;
+                g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
+                g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
             } else if (t0 & 0x20) {
-                if (p->hE >= p->h8 && p->hE <= p->hA) {
+                if (p->cursorX >= p->targetLeft && p->cursorX <= p->targetRight) {
                     g_TOBtlTidusLimitWin.state = 5;
                     break;
                 }
                 SndPlayClick(3);
-                g_TOBtlTidusLimitWin.h10 = (g_TOBtlTidusLimitWin.h10 < 0) ? -g_TOBtlTidusLimitWin.h10 : g_TOBtlTidusLimitWin.h10;
-                g_TOBtlTidusLimitWin.hE = g_TOBtlTidusLimitWin.h2;
+                g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
+                g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
             }
         }
-        g_TOBtlTidusLimitWin.hE += g_TOBtlTidusLimitWin.h10;
-        if (g_TOBtlTidusLimitWin.hE > g_TOBtlTidusLimitWin.h2 + g_TOBtlTidusLimitWin.h6) {
-            g_TOBtlTidusLimitWin.hE = (g_TOBtlTidusLimitWin.h2 + g_TOBtlTidusLimitWin.h6) - (g_TOBtlTidusLimitWin.hE - (g_TOBtlTidusLimitWin.h2 + g_TOBtlTidusLimitWin.h6));
-            g_TOBtlTidusLimitWin.h10 *= -1;
+        g_TOBtlTidusLimitWin.cursorX += g_TOBtlTidusLimitWin.cursorSpeed;
+        if (g_TOBtlTidusLimitWin.cursorX > g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width) {
+            g_TOBtlTidusLimitWin.cursorX = (g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width) - (g_TOBtlTidusLimitWin.cursorX - (g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width));
+            g_TOBtlTidusLimitWin.cursorSpeed *= -1;
         }
-        if (g_TOBtlTidusLimitWin.hE < g_TOBtlTidusLimitWin.h2) {
-            g_TOBtlTidusLimitWin.hE = g_TOBtlTidusLimitWin.h2 + (g_TOBtlTidusLimitWin.h2 - g_TOBtlTidusLimitWin.hE);
-            g_TOBtlTidusLimitWin.h10 *= -1;
+        if (g_TOBtlTidusLimitWin.cursorX < g_TOBtlTidusLimitWin.x) {
+            g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x + (g_TOBtlTidusLimitWin.x - g_TOBtlTidusLimitWin.cursorX);
+            g_TOBtlTidusLimitWin.cursorSpeed *= -1;
         }
         break;
     }
@@ -990,9 +987,9 @@ void TOBtlDrawTidusLimitWindow(void)
         break;
     case 3:
     case 4:
-        TOMkpShapeThreePartBar(g_TOBtlTidusLimitWin.h2, g_TOBtlTidusLimitWin.h4, g_TOBtlTidusLimitWin.h6);
-        TODrawBoxXYWHC2(g_TOBtlTidusLimitWin.h8, g_TOBtlTidusLimitWin.h4, g_TOBtlTidusLimitWin.hC, 9, g_TOBtlTidusLimitWin.w14, g_TOBtlTidusLimitWin.w14);
-        TOMkpShapeXY(0x1DD, g_TOBtlTidusLimitWin.hE, g_TOBtlTidusLimitWin.h4);
+        TOMkpShapeThreePartBar(g_TOBtlTidusLimitWin.x, g_TOBtlTidusLimitWin.y, g_TOBtlTidusLimitWin.width);
+        TODrawBoxXYWHC2(g_TOBtlTidusLimitWin.targetLeft, g_TOBtlTidusLimitWin.y, g_TOBtlTidusLimitWin.targetWidth, 9, g_TOBtlTidusLimitWin.targetColor, g_TOBtlTidusLimitWin.targetColor);
+        TOMkpShapeXY(0x1DD, g_TOBtlTidusLimitWin.cursorX, g_TOBtlTidusLimitWin.y);
         text = MsGetRomBtlText(0x3010, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
         TOMkpBaseMesFont(text, (0x200 - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
@@ -1019,11 +1016,11 @@ void TOBtlOpenTidusLimitWindow(int kind)
         break;
     }
     TOBtlSetLimitTimerDuration(NkzGetTidusLimitTime(sel));
-    g_TOBtlTidusLimitWin.h10 = NkzGetTidusLimitCursorSpeed(sel);
-    g_TOBtlTidusLimitWin.hE = g_TOBtlTidusLimitWin.h2;
-    g_TOBtlTidusLimitWin.hC = NkzGetTidusLimitTargetWidth(sel);
-    g_TOBtlTidusLimitWin.h8 = g_TOBtlTidusLimitWin.h2 + g_TOBtlTidusLimitWin.h6 / 2 - g_TOBtlTidusLimitWin.hC / 2;
-    g_TOBtlTidusLimitWin.hA = g_TOBtlTidusLimitWin.h2 + g_TOBtlTidusLimitWin.h6 / 2 + g_TOBtlTidusLimitWin.hC / 2;
+    g_TOBtlTidusLimitWin.cursorSpeed = NkzGetTidusLimitCursorSpeed(sel);
+    g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
+    g_TOBtlTidusLimitWin.targetWidth = NkzGetTidusLimitTargetWidth(sel);
+    g_TOBtlTidusLimitWin.targetLeft = g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width / 2 - g_TOBtlTidusLimitWin.targetWidth / 2;
+    g_TOBtlTidusLimitWin.targetRight = g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width / 2 + g_TOBtlTidusLimitWin.targetWidth / 2;
     g_TOBtlTidusLimitWin.state = 1;
 }
 
@@ -1042,13 +1039,13 @@ void TOBtlInitLuluLimitWindow(void)
     TOSeqGetNum(2, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
     TOInitPadData();
     TOBtlInitLimitTimer();
-    func_002EF0D0(&g_TOBtlLuluLimitWin, 0, sizeof(g_TOBtlLuluLimitWin));
+    memset(&g_TOBtlLuluLimitWin, 0, sizeof(g_TOBtlLuluLimitWin));
     g_TOBtlLuluLimitWin.state = 0;
-    TOSeqGetPoint(2, g_TOBtlLuluLimitSeqDum209, &g_TOBtlLuluLimitWin.h2, &g_TOBtlLuluLimitWin.h4);
-    g_TOBtlLuluLimitWin.h6 = 0xC0;
-    TOSeqGetColor(2, g_TOBtlLuluLimitSeqDum210, &g_TOBtlLuluLimitWin.w8);
-    TOSeqGetColor(2, g_TOBtlLuluLimitSeqDum211, &g_TOBtlLuluLimitWin.wC);
-    TOSeqGetPoint(2, g_TOBtlLuluLimitSeqDum212, &g_TOBtlLuluLimitWin.h10, &g_TOBtlLuluLimitWin.h12);
+    TOSeqGetPoint(2, g_TOBtlLuluLimitSeqDum209, &g_TOBtlLuluLimitWin.x, &g_TOBtlLuluLimitWin.y);
+    g_TOBtlLuluLimitWin.width = 0xC0;
+    TOSeqGetColor(2, g_TOBtlLuluLimitSeqDum210, &g_TOBtlLuluLimitWin.color0);
+    TOSeqGetColor(2, g_TOBtlLuluLimitSeqDum211, &g_TOBtlLuluLimitWin.color1);
+    TOSeqGetPoint(2, g_TOBtlLuluLimitSeqDum212, &g_TOBtlLuluLimitWin.countX, &g_TOBtlLuluLimitWin.countY);
 }
 
 void TOBtlCtrlLuluLimitWindow(void)
@@ -1101,36 +1098,36 @@ void TOBtlCtrlLuluLimitWindow(void)
                 dir = 7;
             }
             if (dir != 0xFF) {
-                if (g_TOBtlLuluLimitWin.count == 0) {
+                if (g_TOBtlLuluLimitWin.seqCount == 0) {
                     g_TOBtlLuluLimitWin.seq[0] = dir;
-                    g_TOBtlLuluLimitWin.count++;
-                } else if (g_TOBtlLuluLimitWin.seq[g_TOBtlLuluLimitWin.count - 1] != dir) {
-                    g_TOBtlLuluLimitWin.seq[g_TOBtlLuluLimitWin.count++] = dir;
+                    g_TOBtlLuluLimitWin.seqCount++;
+                } else if (g_TOBtlLuluLimitWin.seq[g_TOBtlLuluLimitWin.seqCount - 1] != dir) {
+                    g_TOBtlLuluLimitWin.seq[g_TOBtlLuluLimitWin.seqCount++] = dir;
                 }
             }
         }
-        if (g_TOBtlLuluLimitWin.count >= 5) {
+        if (g_TOBtlLuluLimitWin.seqCount >= 5) {
             s8 first = g_TOBtlLuluLimitWin.seq[0];
 
-            if (func_002EEE88(g_TOBtlLuluLimitWin.seq, &cw.d[first - 4], 5) == 0
-                || func_002EEE88(g_TOBtlLuluLimitWin.seq, &ccw.d[7 - first], 5) == 0) {
+            if (memcmp(g_TOBtlLuluLimitWin.seq, &cw.d[first - 4], 5) == 0
+                || memcmp(g_TOBtlLuluLimitWin.seq, &ccw.d[7 - first], 5) == 0) {
                 TOSeqStartScene(2, g_TOBtlLuluLimitSeqBgoodl);
-                if (g_TOBtlLuluLimitWin.b17 >= 0x10) {
-                    g_TOBtlLuluLimitWin.b17 = 0x10;
+                if (g_TOBtlLuluLimitWin.casts >= 0x10) {
+                    g_TOBtlLuluLimitWin.casts = 0x10;
                 } else {
-                    g_TOBtlLuluLimitWin.b16++;
-                    if (g_TOBtlLuluLimitWin.b16 >= g_TOBtlLuluLimitThresholdTbl[g_TOBtlLuluLimitWin.b17]) {
-                        g_TOBtlLuluLimitWin.b17++;
+                    g_TOBtlLuluLimitWin.turns++;
+                    if (g_TOBtlLuluLimitWin.turns >= g_TOBtlLuluLimitThresholdTbl[g_TOBtlLuluLimitWin.casts]) {
+                        g_TOBtlLuluLimitWin.casts++;
                     }
                 }
             }
-            func_002EEFCC(g_TOBtlLuluLimitWin.seq, &g_TOBtlLuluLimitWin.seq[4], 0xC);
-            g_TOBtlLuluLimitWin.count = 0;
+            memmove(g_TOBtlLuluLimitWin.seq, &g_TOBtlLuluLimitWin.seq[4], 0xC);
+            g_TOBtlLuluLimitWin.seqCount = 0;
         }
-        if (g_TOBtlLuluLimitWin.h14 < (g_TOBtlLuluLimitWin.h6 / 16) * g_TOBtlLuluLimitWin.b17) {
-            g_TOBtlLuluLimitWin.h14 += 3;
+        if (g_TOBtlLuluLimitWin.fill < (g_TOBtlLuluLimitWin.width / 16) * g_TOBtlLuluLimitWin.casts) {
+            g_TOBtlLuluLimitWin.fill += 3;
         } else {
-            g_TOBtlLuluLimitWin.h14 = (g_TOBtlLuluLimitWin.h6 / 16) * g_TOBtlLuluLimitWin.b17;
+            g_TOBtlLuluLimitWin.fill = (g_TOBtlLuluLimitWin.width / 16) * g_TOBtlLuluLimitWin.casts;
         }
         break;
     case 5:
@@ -1138,7 +1135,7 @@ void TOBtlCtrlLuluLimitWindow(void)
     case 6:
         TOBtlStopLimitTimer();
         TOBtlInitLimitTimer();
-        MsMenuLimitSetRequest(5, g_TOBtlLuluLimitWin.b17, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
+        MsMenuLimitSetRequest(5, g_TOBtlLuluLimitWin.casts, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
         g_TOBtlLuluLimitWin.state = 7;
         break;
     case 7:
@@ -1172,9 +1169,9 @@ void TOBtlDrawLuluLimitWindow(void)
         break;
     case 3:
     case 4:
-        TOMkpBtlLimitLuluMidareCounter(g_TOBtlLuluLimitWin.b17, g_TOBtlLuluLimitWin.h10, g_TOBtlLuluLimitWin.h12, 0x80808080);
-        TODrawBoxXYWHC2FW(g_TOBtlLuluLimitWin.h2, g_TOBtlLuluLimitWin.h4, g_TOBtlLuluLimitWin.h14, 9, g_TOBtlLuluLimitWin.w8, g_TOBtlLuluLimitWin.wC, g_TOBtlLuluLimitWin.h6);
-        TOMkpShapeThreePartBar(g_TOBtlLuluLimitWin.h2, g_TOBtlLuluLimitWin.h4, g_TOBtlLuluLimitWin.h6);
+        TOMkpBtlLimitLuluMidareCounter(g_TOBtlLuluLimitWin.casts, g_TOBtlLuluLimitWin.countX, g_TOBtlLuluLimitWin.countY, 0x80808080);
+        TODrawBoxXYWHC2FW(g_TOBtlLuluLimitWin.x, g_TOBtlLuluLimitWin.y, g_TOBtlLuluLimitWin.fill, 9, g_TOBtlLuluLimitWin.color0, g_TOBtlLuluLimitWin.color1, g_TOBtlLuluLimitWin.width);
+        TOMkpShapeThreePartBar(g_TOBtlLuluLimitWin.x, g_TOBtlLuluLimitWin.y, g_TOBtlLuluLimitWin.width);
         text = MsGetRomBtlText(0x3012, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
         TOMkpBaseMesFont(text, (0x200 - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
@@ -1188,9 +1185,9 @@ void TOBtlOpenLuluLimitWindow(s32 id)
 
     TOBtlSetLimitTimerDuration(NkzGetLuluLimitTime(kind));
     NkzSetLuluLimitTbl(kind);
-    g_TOBtlLuluLimitWin.b17 = 1;
-    g_TOBtlLuluLimitWin.b16 = *g_TOBtlLuluLimitThresholdTbl;
-    g_TOBtlLuluLimitWin.h14 = 3;
+    g_TOBtlLuluLimitWin.casts = 1;
+    g_TOBtlLuluLimitWin.turns = *g_TOBtlLuluLimitThresholdTbl;
+    g_TOBtlLuluLimitWin.fill = 3;
     g_TOBtlLuluLimitWin.state = 1;
 }
 
@@ -1345,7 +1342,7 @@ void TOBtlInitStatusWin(void)
     u16 *ids;
     int i;
 
-    func_002EF0D0(g_TOBtlStatusWinEnt, 0, sizeof(g_TOBtlStatusWinEnt));
+    memset(g_TOBtlStatusWinEnt, 0, sizeof(g_TOBtlStatusWinEnt));
     ids = TOGetSaveWindow(0, 0x12, &count);
     for (i = 0; i < 3; i++) {
         g_TOBtlStatusWinChrIds[i] = ids[i];
@@ -1400,7 +1397,7 @@ void TOBtlCtrlStatusWin(void)
     }
 
     ids = TOGetSaveWindow(0, 0x12, &count);
-    if (func_002EEE88(ids, g_TOBtlStatusWinChrIds, 6) != 0) {
+    if (memcmp(ids, g_TOBtlStatusWinChrIds, 6) != 0) {
         TOBtlInitStatusWin();
     }
 

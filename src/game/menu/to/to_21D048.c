@@ -86,15 +86,15 @@ void TOBtlInitEnemyLimit(void)
 {
     int i;
 
-    func_002EF0D0(g_TOBtlEnemyLimitBars, 0, 0x80);
+    memset(g_TOBtlEnemyLimitBars, 0, 0x80);
     for (i = 0; i < g_TOBtlEnemyCount; i++) {
         if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
             int cur = MsGetChrLimitGauge(g_TOBtlEnemyIds[i]);
             int max = MsGetChrLimitGaugeMax(g_TOBtlEnemyIds[i]);
             int val = (cur * g_TOBtlGaugeFillW) / max;
 
-            g_TOBtlEnemyLimitBars[i].w0 = val;
-            g_TOBtlEnemyLimitBars[i].w4 = val;
+            g_TOBtlEnemyLimitBars[i].targetWidth = val;
+            g_TOBtlEnemyLimitBars[i].width = val;
         }
     }
 }
@@ -109,15 +109,15 @@ void TOBtlCtrlEnemyLimit(void)
                 int cur = MsGetChrLimitGauge(g_TOBtlEnemyIds[i]);
                 int max = MsGetChrLimitGaugeMax(g_TOBtlEnemyIds[i]);
 
-                g_TOBtlEnemyLimitBars[i].w0 = (cur * g_TOBtlGaugeFillW) / max;
+                g_TOBtlEnemyLimitBars[i].targetWidth = (cur * g_TOBtlGaugeFillW) / max;
             } else {
-                g_TOBtlEnemyLimitBars[i].w0 = 0;
+                g_TOBtlEnemyLimitBars[i].targetWidth = 0;
             }
-            if (g_TOBtlEnemyLimitBars[i].w4 < g_TOBtlEnemyLimitBars[i].w0) {
-                g_TOBtlEnemyLimitBars[i].w4 += 6;
+            if (g_TOBtlEnemyLimitBars[i].width < g_TOBtlEnemyLimitBars[i].targetWidth) {
+                g_TOBtlEnemyLimitBars[i].width += 6;
             }
-            if (g_TOBtlEnemyLimitBars[i].w4 > g_TOBtlEnemyLimitBars[i].w0) {
-                g_TOBtlEnemyLimitBars[i].w4 = g_TOBtlEnemyLimitBars[i].w0;
+            if (g_TOBtlEnemyLimitBars[i].width > g_TOBtlEnemyLimitBars[i].targetWidth) {
+                g_TOBtlEnemyLimitBars[i].width = g_TOBtlEnemyLimitBars[i].targetWidth;
             }
         }
     }
@@ -133,7 +133,7 @@ void TOBtlDrawEnemyLimit(void)
     for (i = 0; i < g_TOBtlEnemyCount; i++) {
         if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
             MsGetChrGroundPos(g_TOBtlEnemyIds[i], &x, &y);
-            TOBtlDrawStatusLimitGauge(g_TOBtlEnemyLimitBars[i].w4, x - g_TOBtlGaugeFillW / 2, y);
+            TOBtlDrawStatusLimitGauge(g_TOBtlEnemyLimitBars[i].width, x - g_TOBtlGaugeFillW / 2, y);
         }
     }
 }
@@ -172,7 +172,7 @@ void TOBtlInitTargetWork(int a, int b)
 {
     BattleMenuWindow *r;
 
-    func_002EF0D0(&toTarget, 0, sizeof(toTarget));
+    memset(&toTarget, 0, sizeof(toTarget));
     toTarget.owner = a;
     toTarget.commandId = b;
     r = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
@@ -202,7 +202,7 @@ void TOBtlMakeTargetGroupBit(void)
     int grp;
     int i;
 
-    func_002EF0D0(grp_arr, 0, sizeof(toTarget.groups));
+    memset(grp_arr, 0, sizeof(toTarget.groups));
     grp = (com->targeting >> 2) & 3;
     toTarget.groupMode = grp;
     switch (grp) {
@@ -276,7 +276,6 @@ void TOBtlMakeTargetCommandBit(void)
     u8 *buf;
     BattleActionData *com = MsGetComData(toTarget.commandId, &buf);
     u64 f = com->targeting;
-    int one; /* DEBT(FAKE): preserve the 64-bit shift and branch without a sign extension */
 
     if (((u16)f >> 6) & 1) {
         toTarget.aliveMask = 0xFFFFFFFF;
@@ -288,13 +287,12 @@ void TOBtlMakeTargetCommandBit(void)
     if (((u16)f >> 10) & 1) {
         toTarget.eventMask |= toTarget.event0Mask;
     }
-    one = 1;
     if (((u16)f >> 1) & 1) {
         toTarget.preferredSideMask = 0xFFF00000;
     } else {
         toTarget.preferredSideMask = 0xFFFFF;
     }
-    if ((f >> 5) & one) {
+    if (((f >> 5) & 1) == 1) {
         toTarget.switchSideMask = 0xFFFFFFFF;
     } else {
         toTarget.switchSideMask = 0;
@@ -319,8 +317,8 @@ void TOBtlMakeTargetTargetBit(void)
     int bit;
     BattleMenuWindow *r;
 
-    func_002EF0D0(toTarget.allyGroups, 0, sizeof(toTarget.allyGroups));
-    func_002EF0D0(toTarget.enemyGroups, 0, sizeof(toTarget.enemyGroups));
+    memset(toTarget.allyGroups, 0, sizeof(toTarget.allyGroups));
+    memset(toTarget.enemyGroups, 0, sizeof(toTarget.enemyGroups));
     com = MsGetComData(toTarget.commandId, &buf);
     toTarget.eligibleMask = toTarget.cursorMask & toTarget.eventMask & toTarget.aliveMask & toTarget.rangeMask;
     toTarget.allyCount = 0;
@@ -429,10 +427,10 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     type = MsBattleCursorType() & 0xFF;
     prev_idx = toTarget.cursor;
     prev_side = toTarget.side;
-    if (D_003238D0.h16 & tbl.v[type][0]) {
+    if (D_003238D0.repeat & tbl.v[type][0]) {
         toTarget.cursor--;
     }
-    if (D_003238D0.h16 & tbl.v[type][1]) {
+    if (D_003238D0.repeat & tbl.v[type][1]) {
         toTarget.cursor++;
     }
     if (toTarget.cursor < 0) {
@@ -441,7 +439,7 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     if (toTarget.cursor >= toTarget.groupCount) {
         toTarget.cursor = 0;
     }
-    if ((D_003238D0.h14 & tbl.v[type][2]) || (D_003238D0.h14 & tbl.v[type][3])) {
+    if ((D_003238D0.trigger & tbl.v[type][2]) || (D_003238D0.trigger & tbl.v[type][3])) {
         if (toTarget.canSwitchSide == 1) {
             if (toTarget.side == 0) {
                 if (toTarget.enemyCount > 0) {
@@ -482,11 +480,11 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     r[g_BtlActionDepth].targetMask = toTarget.selectedMask;
     r[g_BtlActionDepth].targetSide = toTarget.side;
     MsSetBtlTarget((u16)toTarget.owner, toTarget.selectedMask);
-    if (D_003238D0.h14 & 0x40) {
+    if (D_003238D0.trigger & 0x40) {
         MsResetBtlTarget(arg->owner);
         TOBtlSetPrevAction();
         SndPlayClick(4);
-    } else if (D_003238D0.h14 & 0x20) {
+    } else if (D_003238D0.trigger & 0x20) {
         if (TOBtlSetNextAction(arg->owner, 0x3115) >= 0) {
             SndPlayClick(1);
         } else {
@@ -495,8 +493,8 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     }
 }
 
-extern double func_002E9290(double);
-extern double func_002E8B38(double);
+extern double sqrt(double);
+extern double acos(double);
 
 int TOBtlSearchRevNearTarget(void)
 {
@@ -515,7 +513,7 @@ int TOBtlSearchRevNearTarget(void)
     float min_dist;
     float best_score;
 
-    func_002EF0D0(ally_center, 0, sizeof(ally_center));
+    memset(ally_center, 0, sizeof(ally_center));
     for (i = 0; i < toTarget.allyCount; i++) {
         for (j = 0; j < 0x14; j++) {
             if ((toTarget.allyGroups[i] >> j) & 1) {
@@ -541,7 +539,7 @@ int TOBtlSearchRevNearTarget(void)
         }
     }
 
-    func_002EF0D0(enemy_center, 0, sizeof(enemy_center));
+    memset(enemy_center, 0, sizeof(enemy_center));
     for (i = 0; i < toTarget.enemyCount; i++) {
         for (j = 0x14; j < 0x1C; j++) {
             if ((toTarget.enemyGroups[i] >> j) & 1) {
@@ -579,7 +577,7 @@ int TOBtlSearchRevNearTarget(void)
                     tmp_pos[0] -= cur_pos[0];
                     tmp_pos[1] -= cur_pos[1];
                     tmp_pos[2] -= cur_pos[2];
-                    d = (float)func_002E9290((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
+                    d = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
                     if (i == 0) {
                         min_dist = d;
                     } else if (d < min_dist) {
@@ -607,7 +605,7 @@ int TOBtlSearchRevNearTarget(void)
                     tmp_pos[0] -= cur_pos[0];
                     tmp_pos[1] -= cur_pos[1];
                     tmp_pos[2] -= cur_pos[2];
-                    d = (float)func_002E9290((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
+                    d = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
                     if (i == 0) {
                         min_dist = d;
                     } else if (d < min_dist) {
@@ -631,15 +629,15 @@ int TOBtlSearchRevNearTarget(void)
                 tmp_pos[1] -= cur_pos[1];
                 tmp_pos[2] -= cur_pos[2];
                 dot = dir[0] * tmp_pos[0] + dir[1] * tmp_pos[1] + dir[2] * tmp_pos[2];
-                len_dir = (float)func_002E9290((double)(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]));
-                len_v = (float)func_002E9290((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
+                len_dir = (float)sqrt((double)(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]));
+                len_v = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
                 if (len_dir == 0.0 || len_v == 0.0 || dot == 0.0) {
                     cos_v = 1.0f;
                 } else {
                     cos_v = dot / (len_dir * len_v);
                 }
                 len_v /= min_dist;
-                score = (float)(func_002E8B38((double)cos_v) * 180.0 / (double)3.1415927f) * len_v;
+                score = (float)(acos((double)cos_v) * 180.0 / (double)3.1415927f) * len_v;
                 if (i == 0) {
                     best_score = score;
                     best_idx = 0;
@@ -819,7 +817,7 @@ void TOBtlSetDefaultCursorPos(void)
 void TOBtlResetCursorQueue(void)
 {
     g_TOBtlCursorQueueCount = 0;
-    func_002EF0D0(g_TOBtlCursorQueue, 0, 0x20);
+    memset(g_TOBtlCursorQueue, 0, 0x20);
 }
 
 void TOBtlDrawCursorQueue(void)
@@ -827,17 +825,17 @@ void TOBtlDrawCursorQueue(void)
     int i;
 
     for (i = 0; i < g_TOBtlCursorQueueCount; i++) {
-        TOMakePktShapeCursor(g_TOBtlCursorQueue[i].h0, g_TOBtlCursorQueue[i].h4, g_TOBtlCursorQueue[i].h6);
+        TOMakePktShapeCursor(g_TOBtlCursorQueue[i].kind, g_TOBtlCursorQueue[i].x, g_TOBtlCursorQueue[i].y);
     }
     g_TOBtlCursorQueueCount = 0;
 }
 
-void TOBtlAddCursorQueue(int a, s16 b, s16 c)
+void TOBtlAddCursorQueue(int kind, s16 x, s16 y)
 {
     if (g_TOBtlCursorQueueCount < 4) {
-        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h0 = a;
-        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h4 = b;
-        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h6 = c;
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].kind = kind;
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].x = x;
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].y = y;
         g_TOBtlCursorQueueCount++;
     }
 }
@@ -847,7 +845,7 @@ void TOBtlDrawDamageValue2(void)
     int sp;
     int i;
 
-    func_002EF0D0(&sp, 0, 4);
+    memset(&sp, 0, 4);
     TOMkpSetEnvSubFont();
     for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
         BattleDamageGlyph *base = g_TOBtlDamageGlyphs;

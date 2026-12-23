@@ -107,8 +107,8 @@ void needles_projectile_task_1k(W3Task *t)
     float k;
     int ki;
 
-    a = (float)func_002EFD78() * 4.656612873077393e-10f;
-    b = (float)func_002EFD78() * 4.656612873077393e-10f;
+    a = (float)rand() * 4.656612873077393e-10f;
+    b = (float)rand() * 4.656612873077393e-10f;
     rcefGetChrMatrixOpt(caster, 0, m1);
     rcefGetChrMatrixOpt(tgt, 0, m2);
     lc = func_001A30E0_f(caster);
@@ -143,7 +143,7 @@ void needles_projectile_task_1k(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = 0.01f;
     rcefObjSetupDraw(&D_00313CB0, o, 1);
     *((u8 *)o + 984) = 66;
-    if (func_002EFD78() % 6 < 3) {
+    if (rand() % 6 < 3) {
         rcefTaskSetSeq(t, needles_spawn_hit_anime);
         rcefTaskWait(t, 15);
     } else {
@@ -169,17 +169,17 @@ void needles_hit_anime_task_small(W3Task *t)
     rcefGetChrMatrixOpt(tgt, 0, m);
     l = func_001A30E0_f(tgt);
     h = func_001A3140_f(tgt);
-    x = (float)func_002EFD78() * 4.656612873077393e-10f;
+    x = (float)rand() * 4.656612873077393e-10f;
     x = x * h;
     x = x + x;
     w[0] = x - h;
-    y = (float)func_002EFD78() * 4.656612873077393e-10f;
+    y = (float)rand() * 4.656612873077393e-10f;
     w[3] = 1.0f;
     w[2] = -h * 0.5f;
     w[1] = y * -l;
     sceVu0ApplyMatrix(w, m, w);
-    ang = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
-    z = (float)func_002EFD78() * 4.656612873077393e-10f * 0.05f + 0.05f;
+    ang = (float)rand() * 4.656612873077393e-10f * 360.0f;
+    z = (float)rand() * 4.656612873077393e-10f * 0.05f + 0.05f;
     o->rot[2] = ang;
     o->flagsBC |= 0x4000;
     o->pos[3] = 0;

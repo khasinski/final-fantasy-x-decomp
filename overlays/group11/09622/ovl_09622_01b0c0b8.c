@@ -1,171 +1,85 @@
 #include "paired_effect.h"
-#include "p6_messages.h"
+#include "p6_beam.h"
 #include "p6_fade_model.h"
-
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    void *task;
-    struct WorkC0B8 *work;
-} TaskArgC0B8;
 
 typedef struct {
     s32 v[3];
-} Arr3;
+} PowerWaveModels;
 
-typedef struct WorkC0B8 {
-    u8 pad00[0x18];
-    u32 state;          /* 0x0018 */
+typedef struct {
+    EgoTask task;
+    u32 state;                  /* 0x0018 */
     u8 pad1C[4];
-    s32 timer;          /* 0x0020 */
+    s32 timer;                  /* 0x0020 */
     u8 pad24[0x0C];
     EgoPairActor lead, actors[2];
     EgoVec origins[2], position, scale;
     EgoIVec rotation;
     EgoStdMat transform;
-    struct {
-        u8 pad00[0x20];
-        float rgba[4], secondary[4];
-        u8 pad40[0x20];
-    } color_09622_01b0c0b8;
+    PairFlash flash;
     EgoPair9622 sequences[2];
     PairedEffect effects[2];
     EgoFadeModel fade;
     u8 pad9BA0[0x10];
-    u16 ids[32];        /* 0x9BB0 */
-    u16 id_count;       /* 0x9BF0 */
+    u16 ids[32];                /* 0x9BB0 */
+    u16 idCount;                /* 0x9BF0 */
     u16 pad9BF2;
-    u8 obj9BF4[0x10];   /* 0x9BF4 */
-} WorkC0B8;
+    EgoSe sound;                /* 0x9BF4 */
+} PowerWaveScene;
 
-extern Arr3 D_01B18A20;
-extern Arr3 D_01B18A30;
+extern PowerWaveModels D_01B18A20;      /* models to look for */
+extern PowerWaveModels D_01B18A30;      /* model of each character of the scene */
 extern u8 D_01B18A70[];
 
-extern void func_01B0EF90(void *);
-extern void func_01B0E698(void *);
 extern void power_wave_caster_motion_start(EgoPair9622 *, EgoPairActor *, s32, EgoVec *);
-extern void func_01B15CB8(void *);
-extern void func_01B15C80(void *);
 extern int MsSetChrTransparent(s32, s32, float);
-extern void EgoFlash_init(void *);
-extern void EgoFlash_start_fade_and_detach(void *);
 extern int MsGetMotionNum(s32);
 extern void power_wave_chr_glow_start(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
-extern void func_01B0F138(void *);
-extern void func_01B0F030(void *);
-extern void EgoListItm_unlink(void *);
 
-static inline void call_01B0F138(void *p)
+void power_wave_scene_task(EgoTaskCall *call)
 {
-    void *m[1];
-    m[0] = p;
-    func_01B0F138(m);
-}
-
-static inline void call_01B0F030(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    func_01B0F030(m);
-}
-
-static inline void call_01B17580(void *p)
-{
-    void *m[1];
-    m[0] = p;
-    EgoListItm_unlink(m);
-}
-
-void power_wave_scene_task(TaskArgC0B8 *arg)
-{
-    /* DEBT(PADDING): Reserve the quadword before the color_09622_01b0c0b8 message. */
-    u8 pad00[16];
-    s32 k;
-    WorkC0B8 *w = arg->work;
+    EgoFloat4 unused; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
+    PowerWaveScene *w = call->context;
+    int i;
 
 loop:
     switch (w->state) {
-    case 0:
-    {
-        Arr3 a1 = D_01B18A20;
-        Arr3 a2 = D_01B18A30;
-        void *ptrs[3] = { &w->lead, &w->actors[0], &w->actors[1] };
-        EgoMessages6 args;
-        s32 cnt70;
-        s32 i, j;
-        u8 *p;
-        void **mp = args;
+    case 0: {
+        PowerWaveModels ids = D_01B18A20;
+        PowerWaveModels models = D_01B18A30;
+        EgoPairActor *actors[3] = { &w->lead, &w->actors[0], &w->actors[1] };
+        s32 count;
+        int member, j;
+        u8 *id;
 
-        for (i = 0; i < 3; i++) {
+        for (member = 0; member < 3; member++) {
             for (j = 0; j < 3; j++) {
-                if (MsGetChrModelID(a1.v[j]) == a2.v[i]) {
-                    void **mp0 = args;
-                    args[0] = ptrs[i];
-                    mp0[1] = D_01B00978;
-                    ((struct { void *p0, *p1; s32 id; u8 flags; } *)args)->id = a1.v[j];
-                    ((struct { void *p0, *p1; s32 id; u8 flags; } *)args)->flags = 0;
-                    func_01B0EF90(mp0);
+                if (MsGetChrModelID(ids.v[j]) == models.v[member]) {
+                    ego_chr_init(actors[member], &D_01B00978, ids.v[j], 0);
                     break;
                 }
             }
         }
 
-        args[0] = &w->position;
-        mp[1] = D_01B00978;
-        func_01B11D30(mp);
-
-        args[0] = &w->lead;
-        args[1] = &w->position.v;
-        func_01B0EBD8(mp);
+        ego_vec_init(&w->position, &D_01B00978);
+        ego_chr_get_pos(&w->lead, &w->position.v);
         w->position.v.w = 1.0f;
+        ego_ivec_init(&w->rotation, &D_01B00978);
+        ego_chr_get_yaw16(&w->lead, &w->rotation.v);
+        ego_vec_init(&w->scale, &D_01B00978);
+        ego_chr_get_scale(&w->lead, &w->scale.v);
+        ego_std_mat_init(&w->transform, &D_01B00978, &D_01B00750, &w->position, &w->rotation, &w->scale);
 
-        args[0] = &w->rotation;
-        *(volatile void **)&mp[1] = D_01B00978;
-        func_01B12898(mp);
-
-        args[0] = &w->lead;
-        args[1] = &w->rotation.v;
-        func_01B0EF20(mp);
-
-        args[0] = &w->scale;
-        mp[1] = D_01B00978;
-        func_01B11D30(mp);
-
-        args[0] = &w->lead;
-        args[1] = &w->scale.v;
-        func_01B0E698(mp);
-
-        {
-            void **p5 = &args[P6_SECOND];
-            args[P6_SECOND] = &w->transform;
-            p5[2] = D_01B00750;
-            *(volatile void **)&p5[1] = D_01B00978;
-            args[P6_SECOND + 3] = &w->position;
-            args[P6_SECOND + 4] = &w->rotation;
-            args[P6_SECOND + 5] = &w->scale;
-            func_01B13550(p5);
-        }
-
-        args[0] = &w->origins[0];
-        mp[1] = D_01B00978;
-        func_01B11D30(mp);
-
-        args[0] = &w->actors[0];
-        args[1] = &w->origins[0].v;
-        func_01B0EBD8(mp);
+        ego_vec_init(&w->origins[0], &D_01B00978);
+        ego_chr_get_pos(&w->actors[0], &w->origins[0].v);
         w->origins[0].v.x -= -12.0f;
         w->origins[0].v.y -= 5.0f;
         w->origins[0].v.z -= 0.0f;
         w->origins[0].v.w = 1.0f;
-
-        args[0] = &w->origins[1];
-        *(volatile void **)&mp[1] = D_01B00978;
-        func_01B11D30(mp);
-
-        args[0] = &w->actors[1];
-        args[1] = &w->origins[1].v;
-        func_01B0EBD8(mp);
+        ego_vec_init(&w->origins[1], &D_01B00978);
+        ego_chr_get_pos(&w->actors[1], &w->origins[1].v);
         w->origins[1].v.x -= 12.0f;
         w->origins[1].v.y -= 5.0f;
         w->origins[1].v.z -= 0.0f;
@@ -174,27 +88,18 @@ loop:
         power_wave_caster_motion_start(&w->sequences[0], &w->actors[0], 0, &w->origins[0]);
         power_wave_caster_motion_start(&w->sequences[1], &w->actors[1], 1, &w->origins[1]);
 
-        args[0] = w->obj9BF4;
-        *(volatile void **)&mp[1] = D_01B00978;
-        args[2] = &w->transform;
-        *(volatile void **)&mp[3] = D_01B006C0;
-        args[P6_SECOND] = D_01B004D8;
-        args[P6_SECOND + 1] = 0;
-        func_01B15CB8(mp);
+        ego_se_init(&w->sound, &D_01B00978, &w->transform, &D_01B006C0, D_01B004D8, 0);
+        ego_se_start(&w->sound, 0);
 
-        args[0] = w->obj9BF4;
-        args[1] = 0;
-        func_01B15C80(mp);
-
-        w->id_count = 0;
-        p = MsGetBattleList(0x10, &cnt70);
-        for (k = 0; k < cnt70; k++, p++) {
-            if (*p == 20 || *p == 21 || *p == 22) {
+        w->idCount = 0;
+        id = MsGetBattleList(0x10, &count);
+        for (i = 0; i < count; i++, id++) {
+            if (*id == 20 || *id == 21 || *id == 22) {
                 continue;
             }
-            MsSetChrTransparent(*p, 10, 0.0f);
-            w->ids[w->id_count] = *p;
-            w->id_count++;
+            MsSetChrTransparent(*id, 10, 0.0f);
+            w->ids[w->idCount] = *id;
+            w->idCount++;
         }
 
         w->timer = 15;
@@ -203,18 +108,11 @@ loop:
     }
     case 1:
         if (w->timer <= 0) {
-            void *m10[3];
-            void **mp = m10;
-            m10[0] = &w->color_09622_01b0c0b8;
-            *(volatile void **)&mp[1] = D_01B00998;
-            EgoFlash_init(mp);
-            w->color_09622_01b0c0b8.rgba[0] = w->color_09622_01b0c0b8.rgba[1] = w->color_09622_01b0c0b8.rgba[2] = 255.0f;
-            w->color_09622_01b0c0b8.rgba[3] = 64.0f;
-            w->color_09622_01b0c0b8.secondary[3] = w->color_09622_01b0c0b8.secondary[0] = w->color_09622_01b0c0b8.secondary[1] = w->color_09622_01b0c0b8.secondary[2] = 0.0f;
-            m10[0] = &w->color_09622_01b0c0b8;
-            *(float *)&mp[1] = 0.05f;
-            *(volatile void **)&mp[2] = (void *)1;
-            EgoFlash_start_fade_and_detach(mp);
+            ego_flash_init(&w->flash, &D_01B00998);
+            w->flash.color.x = w->flash.color.y = w->flash.color.z = 255.0f;
+            w->flash.color.w = 64.0f;
+            w->flash.targetColor.w = w->flash.targetColor.x = w->flash.targetColor.y = w->flash.targetColor.z = 0.0f;
+            ego_flash_start_fade_and_detach(&w->flash, 0.05f, 1);
             w->state = 10;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -225,10 +123,10 @@ loop:
         break;
     case 11:
         if (w->timer <= 0) {
-            if (MsGetMotionNum(w->lead.animation) == 16) {
-                MsEffectSetMotion(w->lead.animation, 176);
+            if (MsGetMotionNum(w->lead.id) == 16) {
+                MsEffectSetMotion(w->lead.id, 176);
             } else {
-                MsEffectSetMotion(w->lead.animation, 184);
+                MsEffectSetMotion(w->lead.id, 184);
             }
             power_wave_dual_beam_start(&w->effects[0], &w->lead, &w->actors[0], 0, &w->origins[0]);
             power_wave_dual_beam_start(&w->effects[1], &w->lead, &w->actors[1], 1, &w->origins[1]);
@@ -243,10 +141,11 @@ loop:
         }
         break;
     case 13:
-        if (MsEffectCheckMotion(w->lead.animation) != 0) {
-            s32 i;
-            MsEffectEndMotion(w->lead.animation, 0);
-            for (i = 0; i < w->id_count; i++) {
+        if (MsEffectCheckMotion(w->lead.id) != 0) {
+            int i;
+
+            MsEffectEndMotion(w->lead.id, 0);
+            for (i = 0; i < w->idCount; i++) {
                 MsSetChrVisible(w->ids[i], 1);
                 MsSetChrTransparent(w->ids[i], 15, 1.0f);
             }
@@ -254,19 +153,19 @@ loop:
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
-    case 10000:
-    {
-        u32 ok = 20000;
-        ok &= w->sequences[0].common.state & 20000;
-        ok &= w->sequences[1].common.state & 20000;
-        ok &= w->effects[0].state & 20000;
-        ok &= w->effects[1].state & 20000;
-        if (ok != 0) {
-            call_01B0F138(&w->actors[0]);
-            call_01B0F030(&w->actors[0]);
-            call_01B0F138(&w->actors[1]);
-            call_01B0F030(&w->actors[1]);
-            call_01B17580(arg->task);
+    case 10000: {
+        u32 done = 20000;
+
+        done &= w->sequences[0].common.state & 20000;
+        done &= w->sequences[1].common.state & 20000;
+        done &= w->effects[0].state & 20000;
+        done &= w->effects[1].state & 20000;
+        if (done != 0) {
+            ego_chr_detach(&w->actors[0]);
+            ego_chr_restore(&w->actors[0]);
+            ego_chr_detach(&w->actors[1]);
+            ego_chr_restore(&w->actors[1]);
+            ego_task_unlink(call->task);
         }
         break;
     }

@@ -1,12 +1,9 @@
+#include "ego_init.h"
 #include "paired_effect.h"
 
-void func_01B0D7B8(void *);
-void EgoNode_detach(void *);
-void EgoListItm_unlink(void *);
-
-void power_wave_dual_beam_task(PairedEffectTask *arg)
+void power_wave_dual_beam_task(EgoTaskCall *call)
 {
-    PairedEffect *w = arg->work;
+    PairedEffect *w = call->context;
 
     for (;;) {
         switch (w->state) {
@@ -51,18 +48,10 @@ void power_wave_dual_beam_task(PairedEffectTask *arg)
         case 42:
             w->fade -= 0.05f;
             if (w->fade <= 0.0f) {
-                void *m0[1];
-                void *m1[1];
-                void *m2[1];
-                void *m3[1];
-                m0[0] = &w->emitter[0];
-                EgoNode_detach(m0);
-                m1[0] = &w->emitter[0];
-                func_01B0D7B8(m1);
-                m2[0] = &w->emitter[1];
-                EgoNode_detach(m2);
-                m3[0] = &w->emitter[1];
-                func_01B0D7B8(m3);
+                ego_node_detach(&w->emitter[0].node);
+                ego_node_free(&w->emitter[0].node);
+                ego_node_detach(&w->emitter[1].node);
+                ego_node_free(&w->emitter[1].node);
                 w->state = 20;
                 continue;
             } else {
@@ -77,12 +66,8 @@ void power_wave_dual_beam_task(PairedEffectTask *arg)
             }
             break;
         case 20:
-            {
-                void *m4[1];
-                m4[0] = arg->task;
-                EgoListItm_unlink(m4);
-                w->state = 20000;
-            }
+            ego_task_unlink(call->task);
+            w->state = 20000;
             break;
         }
         w->timer--;

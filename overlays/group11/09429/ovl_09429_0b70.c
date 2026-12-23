@@ -123,7 +123,7 @@ int rainbow_scene_init(void)
         t = 140;
         for (j = 0; j < 3; j++) {
             P8PObjFn cb;
-            t += func_002EFD78() % 8 + 13;
+            t += rand() % 8 + 13;
             cb = (j == 2) ? particle_apply_damage : particle_apply_hit_motion_only;
             particle_mgr_start(&g_mgr_68e0, obj, 0, 0.2f, t, 0, cb);
             obj->rot.v.x = op_random(0.17453293f);

@@ -49,13 +49,13 @@ void home_pyrefly_mini_init(Slot80 *p)
     func_01B01570(D_01B018F8, D_01B008F4);
     g_PppCurrentHeapMgr = &D_01B005B8;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B005E4->parts, 1), 1);
-    r = func_002EFD78() % 0xB8;
+    r = rand() % 0xB8;
     Ch_ElemGetPos(D_01B008F0, r, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.angles[0] = 0;
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    s = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.039f + 0.091f;
+    s = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.039f + 0.091f;
     p->pose.scale[0] = s;
     p->pose.scale[1] = s;
     p->pose.scale[2] = s;

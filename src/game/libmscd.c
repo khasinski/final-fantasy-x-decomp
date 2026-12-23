@@ -221,7 +221,7 @@ void disk_open_check_set(u8 v) {
 void Cd_AllocHddInstallTable(void) {
     g_CdHddInstallCount = 0;
     g_CdHddInstallTable = user_malloc(512 * sizeof(HddInstallEntry), 10, g_CdSrcFileName, 0x203);
-    func_002EF0D0(g_CdHddInstallTable, 0, 512 * sizeof(HddInstallEntry));
+    memset(g_CdHddInstallTable, 0, 512 * sizeof(HddInstallEntry));
 }
 
 void CdAssertPcFileTblSet(void) {
@@ -387,8 +387,7 @@ typedef struct {
 
 extern Mode1631F0 g_CdReadMode;
 extern s32 g_CdReadRetryCount;
-struct R7CdMode;
-int sceCdRead(int lbn, int sectors, void *buf, struct R7CdMode *mode);
+int sceCdRead(int lbn, int sectors, void *buf, sceCdRMode *mode);
 
 int CdReadDirect(int a0, int a1, void *a2, void *a3)
 {
@@ -440,7 +439,7 @@ int CdWaitDisc(void)
                     sa_read_flag_init();
                     s = cd_module_file_sector(1, 1);
                     FlushCache(0);
-                    if (sceCdRead(s, 1, _mscd_g_CdReadBuffer, (struct R7CdMode *)&_mscd_g_CdDefaultReadMode) == 0) {
+                    if (sceCdRead(s, 1, _mscd_g_CdReadBuffer, (sceCdRMode *)&_mscd_g_CdDefaultReadMode) == 0) {
                         goto next_outer; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                     while ((r = MovieCdGetReadStatus()) != 0) {
@@ -451,7 +450,7 @@ int CdWaitDisc(void)
                     }
                     FlushCache(0);
                     _mscd_g_CdReadBuffer[0x20] = 0;
-                    if (func_002EEE88(_mscd_g_CdReadBuffer, dvd_hdd_copy_system_cnf_buff, 0x20) == 0) {
+                    if (memcmp(_mscd_g_CdReadBuffer, dvd_hdd_copy_system_cnf_buff, 0x20) == 0) {
                         return 0;
                     }
                     for (;;) {
@@ -587,7 +586,7 @@ void cd_decode_data(CdReadRequest *rec)
     int out_sz = p[1] + (p[2] << 8) + (p[3] << 16) + (p[4] << 24);
 
     if (sz <= 0x1800) {
-        func_002EEF1C(g_CdReadBuffer, p, sz);
+        memcpy(g_CdReadBuffer, p, sz);
         sa_decode(p, g_CdReadBuffer);
     } else {
         int rem = sz - 0x1800;
@@ -671,7 +670,7 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
     len = vrec->stored_size;
     hdd = hdd_install_find(vrec->file_type, vrec->file_id);
     if (hdd != 0) {
-        func_002F0008(g_CdFileNameBuf, g_HddExFilePathFmt, hdd->name);
+        sprintf(g_CdFileNameBuf, g_HddExFilePathFmt, hdd->name);
         hd_file_read_ex_th_main(g_CdFileNameBuf, vrec->buffer.dst, hdd->size, hdd->offset);
         if (get_hdd_err() == 0) {
             goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -690,11 +689,11 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
             if (*(s8 *)vrec->buffer.dst == 0) {
                 aligned = s4 << 11;
 
-                func_002EEF1C(vrec->buffer.dst, vrec->buffer.dst + 5, aligned);
+                memcpy(vrec->buffer.dst, vrec->buffer.dst + 5, aligned);
                 len -= aligned;
                 Sa_CdRead_task(vrec->lsn + s4, 0x800, g_CdReadBuffer, &_mscd_g_CdDefaultReadMode_v, vrec->file_type);
                 FlushCache(0);
-                func_002EEF1C(vrec->buffer.dst + aligned, g_CdReadBuffer, len - 5);
+                memcpy(vrec->buffer.dst + aligned, g_CdReadBuffer, len - 5);
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             goto read_rem; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -702,7 +701,7 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
             Sa_CdRead_task(vrec->lsn, 0x800, g_CdReadBuffer, &_mscd_g_CdDefaultReadMode_v, vrec->file_type);
             FlushCache(0);
             if (*(s8 *)g_CdReadBuffer == 0) {
-                func_002EEF1C(vrec->buffer.dst, g_CdReadBuffer + 5, len - 5);
+                memcpy(vrec->buffer.dst, g_CdReadBuffer + 5, len - 5);
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             goto copy_rem; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -725,7 +724,7 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
             FlushCache(0);
             aligned = rem0;
             a2 = aligned;
-            func_002EEF1C(vrec->buffer.dst + len - aligned, g_CdReadBuffer, a2);
+            memcpy(vrec->buffer.dst + len - aligned, g_CdReadBuffer, a2);
         }
     }
     if (vrec->compressed != 0) {
@@ -1414,20 +1413,15 @@ void CdSetReadModeSpindle(int v)
     }
 }
 
-typedef struct {
-    u8 pad0;
-    u8 mode;
-} CdWorkMode;
-
 void cd_SetBlockFlag(int v)
 {
     switch (v) {
     case 0:
     default:
-        ((CdWorkMode *)MovieGetCdModeTable())->mode = 1;
+        MovieGetCdModeTable()->spindlctrl = 1;
         break;
     case 1:
-        ((CdWorkMode *)MovieGetCdModeTable())->mode = 0;
+        MovieGetCdModeTable()->spindlctrl = 0;
         break;
     }
 }
@@ -1554,7 +1548,7 @@ void printf_mask_set(char *s, u8 v)
 extern char g_PrintfDebugTag[];
 extern s32 _log_g_PrintfLogRingIndex __asm__("g_PrintfLogRingIndex");
 extern char _log_g_PrintfLogRing[0x80][0x28] __asm__("g_PrintfLogRing");
-int func_002F46B0(char *, char *, va_list);
+int vsprintf(char *, char *, va_list);
 void func_001715C0(char *);
 
 void printf2(char *fmt, va_list ap)
@@ -1564,9 +1558,9 @@ void printf2(char *fmt, va_list ap)
     int matched;
     int i;
 
-    func_002F46B0(buf, fmt, ap);
+    vsprintf(buf, fmt, ap);
     slot = _log_g_PrintfLogRing[_log_g_PrintfLogRingIndex];
-    func_002F0C10(slot, buf, 0x27);
+    strncpy(slot, buf, 0x27);
     slot[0x27] = 0;
     _log_g_PrintfLogRingIndex = (_log_g_PrintfLogRingIndex + 1) & 0x7F;
     if (FFXIsPC() == 1) {
@@ -1612,7 +1606,7 @@ void printf2(char *fmt, va_list ap)
     }
     switch (g_PrintfOutputMode) {
     case 3: {
-        int len = func_002F0840(slot);
+        int len = strlen(slot);
         if (len != 0) {
             TkDebugTagPrintNop(g_PrintfDebugTag, slot, len);
         }
@@ -1620,7 +1614,7 @@ void printf2(char *fmt, va_list ap)
     }
     case 4:
         if (FFXIsPC() == 1) {
-            int len = func_002F0840(slot);
+            int len = strlen(slot);
             if (len != 0) {
                 printf2_dump(slot, len);
             }
@@ -1642,7 +1636,7 @@ void sa_printf(char *fmt, ...)
 void printf_init_over(int on)
 {
     if (on != 0 && g_PrintfInitDone == 0) {
-        func_002EF0D0(g_PrintfLogRing, 0, sizeof(g_PrintfLogRing));
+        memset(g_PrintfLogRing, 0, sizeof(g_PrintfLogRing));
         g_PrintfMaskString[0] = 0;
         g_PrintfMaskMode = 0;
         g_PrintfInitDone = 1;
@@ -1688,7 +1682,7 @@ void printf_write(void)
             }
             for (i = 0; i < 0x80; i++) {
                 s = _pw_g_PrintfLogRing[idx];
-                len = func_002F0840(s);
+                len = strlen(s);
                 if (len != 0) {
                     sceWrite(fd, s, len);
                 }
@@ -1704,7 +1698,7 @@ void printf_write(void)
                 char *s0 = _pw_g_PrintfLogRing[idx];
                 idx++;
                 idx &= 0x7F;
-                total += func_002F0840(s0);
+                total += strlen(s0);
             }
             if (total != 0) {
                 buf = (char *)user_malloc(total, 10, (const char *)g_CdSrcFileName, 0x928);
@@ -1712,9 +1706,9 @@ void printf_write(void)
                 p = buf;
                 for (i = 0; i < 0x80; i++) {
                     s = _pw_g_PrintfLogRing[idx];
-                    len = func_002F0840(s);
+                    len = strlen(s);
                     if (len != 0) {
-                        func_002F0C10(p, s, len);
+                        strncpy(p, s, len);
                         p += len;
                     }
                     idx++;

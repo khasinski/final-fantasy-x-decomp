@@ -1,10 +1,10 @@
 /* Battle-effect overlay 09531: byte-exact C helpers and callbacks. */
 #include "timed_effect.h"
 
-void *func_002EF0D0(void *, int, int);
-double func_002ED038(float);
-double func_002E9290(double);
-float func_002EC440(double);
+void *memset(void *, int, int);
+double fptodp(float);
+double sqrt(double);
+float dptofp(double);
 extern char D_01B015C0[];
 extern char D_01B015D0[];
 #define SHARED_FN vec3_normalize_len

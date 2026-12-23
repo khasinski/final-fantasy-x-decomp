@@ -85,7 +85,7 @@ void SndStandbyBattleWaveBlock(SqsBankHdr *bank, int size)
             do
             {
                 TkSndUpdateMain();
-                CALL_TkSyncV_INT(0);
+                TkSyncV(0);
             } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
         }
         SqsBattleWaveDataSend(bank, size);
@@ -106,7 +106,7 @@ void SndStandbyBattleWave(SqsBankHdr *bank, int size)
             do
             {
                 TkSndUpdateMain();
-                CALL_TkSyncV_INT(0);
+                TkSyncV(0);
             } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
         }
         SqsBattleWaveDataSend(bank, size);
@@ -208,7 +208,7 @@ void SndMusicRead(u32 id)
             do
             {
                 TkSndUpdateMain();
-                CALL_TkSyncV_INT(0);
+                TkSyncV(0);
             } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
         }
         SqsMusicDataRead(id);

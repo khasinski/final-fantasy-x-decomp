@@ -27,7 +27,7 @@ void bomb_self_destruct_emit_embers_task(void)
             break;
         }
         shape_player_init(&p->animation, op_oef2_a_get(&D_01B0C420, 9, 0));
-        effect_target_get_bone_pos(-1, (func_002EFD78() % 155) + 2, 0, p);
+        effect_target_get_bone_pos(-1, (rand() % 155) + 2, 0, p);
         p->velocity[0] = (frnd() - 1.5f) * 0.5f;
         p->velocity[1] = (frnd() - 1.0f) * 0.4f;
         p->velocity[2] = (frnd() - 1.5f) * 0.5f;

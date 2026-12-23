@@ -6,11 +6,13 @@
 #if defined(_R5900) || defined(__R5900__)
 typedef char *va_list;
 #define VA_START_SLOTS(ap, last, slots) ((ap) = (char *)__builtin_next_arg(last) - (slots) * 8)
+#define va_arg(ap, type) (*(type *)(((ap) += 8) - 8))
 #define va_end(ap) ((void)0)
 #else
 typedef __builtin_va_list va_list;
 #define VA_START_SLOTS(ap, last, slots) __builtin_va_start(ap, last)
 #define va_start(ap, last) __builtin_va_start(ap, last)
+#define va_arg(ap, type) __builtin_va_arg(ap, type)
 #define va_end(ap) __builtin_va_end(ap)
 #endif
 

@@ -44,7 +44,7 @@ void shiva_summon_short_cloak_sparkle_step(void)
                 break;
             }
             shape_player_init(&p->animation, tex);
-            effect_target_get_bone_pos(1, func_002EFD78() % 0x65 + 3, 0, &v2);
+            effect_target_get_bone_pos(1, rand() % 0x65 + 3, 0, &v2);
             p->pos[0] = v2.x + op_random(5.0f);
             p->pos[1] = v2.y + op_random(5.0f);
             p->pos[2] = v2.z + op_random(5.0f);

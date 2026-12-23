@@ -112,7 +112,7 @@ int rcbgFPmStartList(FieldParticleEntry *e, int n) {
     return ok;
 }
 
-W3Obj *rcbgFpGetWork(int id, int i, int j)
+void *rcbgFpGetWork(int id, int i, int j)
 {
     Slot80 *s;
     ScriptWork *m;
@@ -133,10 +133,10 @@ W3Obj *rcbgFpGetWork(int id, int i, int j)
             }
         }
     }
-    return (W3Obj *)r;
+    return r;
 }
 
-W3Obj *rcbgFpGetWork2(int id, int n, int i, int j)
+void *rcbgFpGetWork2(int id, int n, int i, int j)
 {
     Slot80 *s;
     ScriptWork *m;
@@ -163,7 +163,7 @@ W3Obj *rcbgFpGetWork2(int id, int n, int i, int j)
             }
         }
     }
-    return (W3Obj *)r;
+    return r;
 }
 
 void *rcbgFPm097New(void) {
@@ -178,12 +178,13 @@ void rcbgFPm097Delete(void *p) {
     _rcFree(p);
 }
 
-void rcbgFPm097Init(R2Vt2 *o) {
-    func_002EF0D0(o, 0, 0x40);
+void rcbgFPm097Proc000(RcbgObject *arg0);
+void rcbgFPm097Init(RcbgObject *o) {
+    memset(o, 0, 0x40);
     o->id = 0x20008;
-    o->p4 = (u8 *)rcbgFPm097New + 0x40; /* DEBT(CAST) */
-    o->p8 = (u8 *)rcbgFPm097Fini + 8; /* DEBT(CAST) */
-    o->pC = 0;
+    o->dtor = (void (*)(RcbgObject *))rcbgFPm097Delete;
+    o->update = rcbgFPm097Proc000;
+    o->draw = 0;
 }
 
 void rcbgFPm097Fini(void *p)
@@ -193,9 +194,9 @@ void rcbgFPm097Fini(void *p)
 extern FieldParticleEntry g_RcbgFPm097List[9];
 struct FPm097;
 void rcbgFPm097Proc001(struct FPm097 *o);
-void rcbgFPm097Proc000(R2Vt2 *arg0) {
+void rcbgFPm097Proc000(RcbgObject *arg0) {
     if (rcbgFPmStartList(g_RcbgFPm097List, 9) != 0) {
-        arg0->p8 = rcbgFPm097Proc001;
+        arg0->update = (void (*)(RcbgObject *))rcbgFPm097Proc001;
     }
 }
 
@@ -405,19 +406,19 @@ void rcbgFPmRestart(int id, Chr *chr, int bone)
     }
 }
 
-void rcbgFPm173Init(R2Vt2 *o) {
-    func_002EF0D0(o, 0, 0x28);
+void rcbgFPm173Init(RcbgObject *o) {
+    memset(o, 0, 0x28);
     o->id = 0x20008;
-    o->p4 = (u8 *)rcbgFPm173New + 0x40; /* DEBT(CAST) */
-    o->p8 = (u8 *)rcbgFPm173Fini + 8; /* DEBT(CAST) */
-    o->pC = 0;
+    o->dtor = (void (*)(RcbgObject *))rcbgFPm173Delete;
+    o->update = (void (*)(RcbgObject *))rcbgFPm173Proc;
+    o->draw = 0;
 }
 
 void rcbgFPm173Fini(void *p)
 {
 }
 
-void rcbgFPm173Proc(V2Obj7C *o)
+void rcbgFPm173Proc(RcbgFPm173 *o)
 {
     if (o->active != 0) {
         switch (o->state) {
@@ -438,7 +439,7 @@ void rcbgFPm173Proc(V2Obj7C *o)
     }
 }
 
-void rcbgFPm173ProcJect(V2Obj7C *o)
+void rcbgFPm173ProcJect(RcbgFPm173 *o)
 {
     switch (o->time) {
     case 0x25:
@@ -458,7 +459,7 @@ void rcbgFPm173ProcJect(V2Obj7C *o)
     }
 }
 
-void rcbgFPm173ProcKonjyo(V2Obj7C *o)
+void rcbgFPm173ProcKonjyo(RcbgFPm173 *o)
 {
     switch (o->time) {
     case 0:
@@ -473,14 +474,14 @@ void rcbgFPm173ProcKonjyo(V2Obj7C *o)
     }
 }
 
-void rcbgFPm173ProcState2(V2Obj7C *o) {
+void rcbgFPm173ProcState2(RcbgFPm173 *o) {
     if (o->time == 0x7C) {
         rcbgFPmRestart(0x4E, o->chr, Ch_OptposGetElement(o->chr, 8, 0));
         o->active = 0;
     }
 }
 
-void rcbgFPm173ProcKieru(V2Obj7C *o)
+void rcbgFPm173ProcKieru(RcbgFPm173 *o)
 {
     float v0[4];
     float v1[4];
@@ -506,7 +507,7 @@ void rcbgFPm173ProcKieru(V2Obj7C *o)
 
 Chr *AtelGetEventCharHandleFromID(int id);
 void rcbgFPm173Start(void *p, s32 arg1, s32 arg2, s32 arg3) {
-    V2Obj7C *arg0 = p;
+    RcbgFPm173 *arg0 = p;
     Chr *temp_2;
 
     arg0->chr = AtelGetEventCharHandleFromID(arg1);
@@ -519,7 +520,7 @@ void rcbgFPm173Start(void *p, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void rcbgFPm173End(void *p) {
-    V2Obj7C *o = p;
+    RcbgFPm173 *o = p;
 
     o->done = 1;
 }
@@ -536,12 +537,13 @@ void rcbgFPm565Delete(void *p) {
     _rcFree(p);
 }
 
-void rcbgFPm565Init(R2Vt2 *o) {
-    func_002EF0D0(o, 0, 0x10);
+void rcbgFPm565Proc000(RcbgObject *arg0);
+void rcbgFPm565Init(RcbgObject *o) {
+    memset(o, 0, 0x10);
     o->id = 0x20008;
-    o->p4 = (u8 *)rcbgFPm565New + 0x40; /* DEBT(CAST) */
-    o->p8 = (u8 *)rcbgFPm565Fini + 8; /* DEBT(CAST) */
-    o->pC = 0;
+    o->dtor = (void (*)(RcbgObject *))rcbgFPm565Delete;
+    o->update = rcbgFPm565Proc000;
+    o->draw = 0;
 }
 
 void rcbgFPm565Fini(void *p)
@@ -550,9 +552,9 @@ void rcbgFPm565Fini(void *p)
 
 extern FieldParticleEntry g_RcbgFPm565List[3];
 void rcbgFPm565Proc001(void);
-void rcbgFPm565Proc000(R2Vt2 *arg0) {
+void rcbgFPm565Proc000(RcbgObject *arg0) {
     if (rcbgFPmStartList(g_RcbgFPm565List, 3) != 0) {
-        arg0->p8 = rcbgFPm565Proc001;
+        arg0->update = (void (*)(RcbgObject *))rcbgFPm565Proc001;
     }
 }
 
@@ -583,8 +585,8 @@ void rcbgFPm565Proc001(void) {
 
     m = (void *)Yn_SeaGetMatrix();
     if (m != 0) {
-        p1 = (FpWork565 *)rcbgFpGetWork(0x5A, 6, 2);
-        p2 = (FpWork565 *)rcbgFpGetWork2(0x5A, 1, 6, 2);
+        p1 = rcbgFpGetWork(0x5A, 6, 2);
+        p2 = rcbgFpGetWork2(0x5A, 1, 6, 2);
         if (p1 != 0 && p2 != 0) {
             sceVu0CopyMatrix(p1, m);
             p1->bE5 = 1;

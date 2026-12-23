@@ -72,7 +72,7 @@ void _send_to_iop(int port, int slot)
 
     if (sceSifDmaStat(g_PadSlots[port][slot].dmaId) >= 0) {
         if (g_ScePadDebugFlag != 0) {
-            func_002EF240(g_ScePadSifSetDmaErrMsg);
+            printf(g_ScePadSifSetDmaErrMsg);
         }
         return;
     }
@@ -87,7 +87,7 @@ void _send_to_iop(int port, int slot)
     id = sceSifSetDma(dma, 1);
     if (id == 0) {
         if (g_ScePadDebugFlag != 0) {
-            func_002EF240(g_ScePadSifSetDmaErrMsg);
+            printf(g_ScePadSifSetDmaErrMsg);
         }
     }
     g_PadSlots[port][slot].dmaId = id;
@@ -126,8 +126,8 @@ int scePadInit(int mode)
     ver = scePadGetModVersion();
     if ((ver >> 8) != 4) {
         if (g_ScePadDebugFlag != 0) {
-            func_002EF240(g_ScePadVersionMismatchMsg);
-            func_002EF240(g_ScePadVersionFmt, 4, 0, ver >> 8, ver & 0xFF);
+            printf(g_ScePadVersionMismatchMsg);
+            printf(g_ScePadVersionFmt, 4, 0, ver >> 8, ver & 0xFF);
         }
         return 0;
     }
@@ -183,13 +183,13 @@ s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf)
 
     if (((unsigned int)buf & 0x3F) != 0) {
         if (g_ScePadDebugFlag != 0) {
-            func_002EF240(g_ScePadBufAlignErrFmt, buf);
+            printf(g_ScePadBufAlignErrFmt, buf);
         }
         return 0;
     }
     if (g_PadSlots[port][slot].open == 1) {
         if (g_ScePadDebugFlag != 0) {
-            func_002EF240(g_ScePadAlreadyOpenErrFmt, port, slot);
+            printf(g_ScePadAlreadyOpenErrFmt, port, slot);
         }
         return 0;
     }
@@ -199,7 +199,7 @@ s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf)
         p->state = 5;
         p->requestState = 2;
         p->b67 = 0;
-        func_002EF0D0(p, 0xFF, 0x20);
+        memset(p, 0xFF, 0x20);
         p->length = 0;
         p++;
     }
@@ -265,7 +265,7 @@ int scePadRead(int a, int b, void *dst)
         return 0;
     }
     h = scePadGetDmaStr(a, b);
-    func_002EEF1C(dst, h->data, h->length);
+    memcpy(dst, h->data, h->length);
     return h->length;
 }
 
@@ -286,7 +286,7 @@ int scePadGetState(int a, int b)
 void scePadStateIntToStr(unsigned int i, char *dst)
 {
     if (i < 8) {
-        func_002F072C(dst, g_ScePadStateStrTable[i]);
+        strcpy(dst, g_ScePadStateStrTable[i]);
     } else {
         *dst = g_ScePadEmptyStr;
     }
@@ -312,7 +312,7 @@ int scePadGetReqState(int a, int b)
 void scePadReqIntToStr(unsigned int i, char *dst)
 {
     if (i < 4) {
-        func_002F072C(dst, g_ScePadReqStrTable[i]);
+        strcpy(dst, g_ScePadReqStrTable[i]);
     } else {
         *dst = g_ScePadEmptyStr;
     }

@@ -8,10 +8,10 @@ void SHARED_FN(W3Task *t)
     float s;
 
     t->frame[t->sp].count = 0;
-    t->frame[t->sp].arg1 = func_002EFD78() % 256;
+    t->frame[t->sp].arg1 = rand() % 256;
     *(int *)((t->sp << 4) + (sptr)t + 0x34) = 0;
-    ang = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
-    sc = (float)func_002EFD78() * 4.656612873077393e-10f * 0.2f + 0.1f;
+    ang = (float)rand() * 4.656612873077393e-10f * 360.0f;
+    sc = (float)rand() * 4.656612873077393e-10f * 0.2f + 0.1f;
     spd = 0.2f / (float)SHARED_S1;
     o->flagsBC |= 0x4000;
     o->pos[0] = SHARED_S2[0];
@@ -30,7 +30,7 @@ void SHARED_FN(W3Task *t)
     o->scale_vel[1] = spd;
     o->scale_vel[2] = spd;
     o->scale_vel[3] = 0;
-    s = (float)func_002EFD78() * 4.656612873077393e-10f * 0.4f + 0.6f;
+    s = (float)rand() * 4.656612873077393e-10f * 0.4f + 0.6f;
     o->vel[0] = SHARED_S3[0] * s;
     o->vel[1] = SHARED_S3[1] * s;
     o->vel[2] = SHARED_S3[2] * s;

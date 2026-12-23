@@ -283,7 +283,7 @@ void pppDrawShapeRevDraw(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
     }
 }
 
-int pppDrawShapeFieldRevAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldRevAlloc(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
@@ -291,7 +291,7 @@ int pppDrawShapeFieldRevAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (s->parts == 0) {
         return 0;
     }
-    func_002EF0D0(s->parts, 0, k->count * sizeof(*s->parts));
+    memset(s->parts, 0, k->count * sizeof(*s->parts));
     s->aux = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, 0xC);
     if (s->aux == 0) {
         return 0;
@@ -300,13 +300,13 @@ int pppDrawShapeFieldRevAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (s->colors == 0) {
         return 0;
     }
-    func_002EF0D0(s->colors, 0, s->nrec * sizeof(*s->colors));
+    memset(s->colors, 0, s->nrec * sizeof(*s->colors));
     return 1;
 }
 
-void pppDrawShapeFieldRevCon(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldRevCon(ScriptWork *o, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
     sceVu0UnitMatrix(s->matrix);
@@ -314,12 +314,12 @@ void pppDrawShapeFieldRevCon(T6_PObj *o, T6_PrEnt *ctx)
     s->parts = 0;
     s->next = 0;
     s->aux = 0;
-    s->nrec = (life->len - life->start) / 4096 + 1;
+    s->nrec = (def->endTime - def->startTime) / 4096 + 1;
     s->colors = 0;
     s->done = 0;
 }
 
-void pppDrawShapeFieldRevDes(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldRevDes(ScriptWork *o, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
@@ -334,9 +334,9 @@ void pppDrawShapeFieldRevDes(T6_PObj *o, T6_PrEnt *ctx)
     }
 }
 
-void pppDrawShapeFieldRevDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldRevDraw(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
     ParticleColor16 *src;
     Particle *p;
@@ -353,7 +353,7 @@ void pppDrawShapeFieldRevDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (s->parts == 0 && !pppDrawShapeFieldRevAlloc(o, k, ctx)) {
         return;
     }
-    t = o->t;
+    t = o->frameTime;
     n = t / 4096;
     if (s->done == 0 && n < s->nrec) {
         src = SLOT_WORK(ParticleColor16, o, ctx, 1);
@@ -362,7 +362,7 @@ void pppDrawShapeFieldRevDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
         s->colors[n].channel[2] = src->channel[2];
         s->colors[n].channel[3] = src->channel[3];
     }
-    if (t >= life->len - 0x1000) {
+    if (t >= def->endTime - 0x1000) {
         p = s->parts;
         n = k->count;
         for (i = 0; i < n; i++, p++) {
@@ -371,7 +371,7 @@ void pppDrawShapeFieldRevDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
             }
         }
         if (i < n) {
-            o->t = t - 0x1000;
+            o->frameTime = t - 0x1000;
         }
         s->done = 1;
     }
@@ -421,7 +421,7 @@ void pppShapeFieldRevInitParticle(Particle *p, PtEmitter *k, T6_PSysW *s)
     }
 }
 
-void pppDrawShapeFieldRevEmit(struct T6_PObj *o, struct PtEmitter *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldRevEmit(ScriptWork *o, struct PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
     int i;
@@ -446,7 +446,7 @@ void pppDrawShapeFieldRevEmit(struct T6_PObj *o, struct PtEmitter *k, T6_PrEnt *
 }
 
 
-void pppDrawShapeFieldRevRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
+void pppDrawShapeFieldRevRender(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));

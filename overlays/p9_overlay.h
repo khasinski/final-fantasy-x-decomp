@@ -17,11 +17,11 @@ void sceVu0InterVectorXYZ(float dst[4], float a[4], float b[4], float t);  /* a*
 void sceVu0ScaleVectorXYZ(float dst[4], float src[4], float s);            /* dst.xyz = src.xyz * s */
 
 /* Resident libm (soft-double sqrt, float atan2). */
-double func_002E9290(double x);
-float func_002E94A0(float y, float x);
+double sqrt(double x);
+float atan2f(float y, float x);
 
 /* Resident memset and the effect primitive submit used by the F11 motion code. */
-void *func_002EF0D0(void *dst, int c, int n);
+void *memset(void *dst, int c, int n);
 struct ShapeDrawParams;
 void *op_shape_draw(void *prim, struct ShapeDrawParams *ctx);
 

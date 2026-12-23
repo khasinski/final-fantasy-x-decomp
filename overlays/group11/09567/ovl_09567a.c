@@ -49,9 +49,9 @@ void home_outside_part0_start(Slot80 *p)
     p->pose.scale[2] = 0.013197f;
     p->pose.scale[3] = 1.0f;
     for (i = 0; i < 11; i++) {
-        D_01B00F00[i][0] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 1000.0f;
-        D_01B00F00[i][1] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 1000.0f;
-        D_01B00F00[i][2] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 1000.0f;
+        D_01B00F00[i][0] = ((float)(rand() & 0x7FFF) / 32767.0f) * 1000.0f;
+        D_01B00F00[i][1] = ((float)(rand() & 0x7FFF) / 32767.0f) * 1000.0f;
+        D_01B00F00[i][2] = ((float)(rand() & 0x7FFF) / 32767.0f) * 1000.0f;
         D_01B00F00[i][3] = 1.0f;
     }
 }
@@ -87,7 +87,7 @@ void home_outside_part1_start(Slot80 *p)
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    s = (float)((double)((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f) * 0.037697 + 0.037697);
+    s = (float)((double)((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f) * 0.037697 + 0.037697);
     p->pose.scale[0] = s;
     p->pose.scale[1] = s;
     p->pose.scale[2] = s;

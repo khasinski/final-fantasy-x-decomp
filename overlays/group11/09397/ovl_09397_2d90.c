@@ -139,7 +139,7 @@ int dissolve_death_dissolve_sphere_step(void)
             if (s0->w28 == 0) {
                 int r;
                 s0->f24 = op_random_p(20.0f) + 20.0f;
-                r = (func_002EFD78() % 21) + 20;
+                r = (rand() % 21) + 20;
                 s0->w30 = 1;
                 s0->w2C = r;
                 s0->w28 = r;

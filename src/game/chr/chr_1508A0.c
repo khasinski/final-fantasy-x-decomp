@@ -13,7 +13,7 @@ int Native_5004_ChrMotionActive(Actor *a)
     if (c == 0) {
         return 0;
     }
-    return c->vm.b2A != 0;
+    return c->vm.waitMotion != 0;
 }
 
 int Native_5005_ChrReleaseMotion(Actor *a)
@@ -108,7 +108,7 @@ int Native_500a_ChrSetHiju(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    EE_PROTO(void (*)(Chr *, double), Ch_SetHiju)(c, func_002ED038(v)); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
+    EE_PROTO(void (*)(Chr *, double), Ch_SetHiju)(c, fptodp(v)); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
     return 0;
 }
 
@@ -173,6 +173,6 @@ int Native_5011_ChrDisposeSystemMgrp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    ChN_DisposeSystemMGRP(c->h00, v);
+    ChN_DisposeSystemMGRP(c->id, v);
     return 0;
 }

@@ -203,7 +203,7 @@ void dragon_fang_target_bursts_start(void)
         track->start[2] = 0.0f;
         track->end[2] = 0.0f;
         track->flags |= 3;
-        delay += 8 + (func_002EFD78() % 3);
+        delay += 8 + (rand() % 3);
         track++;
     }
     if (D_01B081B4 != 0) {

@@ -8,6 +8,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
+#include "ffx/rc_bg_ext.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/rc_vu0.h"
 
@@ -81,7 +82,7 @@ void rcbgModelCreateMesh(S2Vt *o, s32 n, float size)
         }
     }
 
-    bbox = o->v90.v;
+    bbox = o->v90.min;
     bbox[0] = bbox[2] = -half;
     bbox[4] = bbox[6] = half;
     bbox[1] = bbox[5] = 0.0f;
@@ -171,7 +172,7 @@ void rcbgModelDraw(S2Vt *o)
         rcbgUpdateMatrix();
     }
     if (o->flags & 1) {
-        float *p90 = o->v90.v;
+        float *p90 = o->v90.min;
         int ki;
         float *v0p;
         float *v1p;
@@ -181,7 +182,7 @@ void rcbgModelDraw(S2Vt *o)
         inv = 1.0f / sc;
         RC_VEC3_SCALE_F(v0p, p90, inv, ki);
         v1p = v[1];
-        pA0 = &o->v90.v[4];
+        pA0 = o->v90.max;
         VU0_SCALE_XYZ_VF31(v1p, pA0, ki);
         v[2][0] = v[0][0];
         v[2][1] = v[0][1];
@@ -284,7 +285,7 @@ void rcbgModelPrintVertexXZ(S2Vt *m) {
 }
 
 void *rcbgGuideNew(void) {
-    void *p = _rcAlloc(sizeof(GuideMap), g_RcbgGuideSrcFileName, 0x6F);
+    void *p = _rcAlloc(sizeof(struct RcbgGuide), g_RcbgGuideSrcFileName, 0x6F);
 
     rcbgGuideInit(p);
     return p;
@@ -296,16 +297,16 @@ void rcbgGuideDelete(void *p) {
 }
 
 void rcbgGuideInit(void *p) {
-    GuideMap *o = p;
+    struct RcbgGuide *o = p;
 
-    func_002EF0D0(o, 0, sizeof(*o));
+    memset(o, 0, sizeof(*o));
     o->f6C = 350.0f;
     g_GuideFlags |= 0x100;
     Guide_FadeOff();
 }
 
 void rcbgGuideFini(void *p) {
-    GuideMap *o = p;
+    struct RcbgGuide *o = p;
 
     if (o->model != 0) {
         rcbgModelDelete(o->model);
@@ -316,7 +317,7 @@ void rcbgGuideFini(void *p) {
 void func_00195BE8(void) {
 }
 
-void rcbgGuideSetModelFromIdMap(GuideMap *g, void *item) {
+void rcbgGuideSetModelFromIdMap(struct RcbgGuide *g, void *item) {
     if (g->model != 0) {
         rcbgModelDelete(g->model);
         g->model = 0;
@@ -330,7 +331,7 @@ void rcbgGuideSetModelFromIdMap(GuideMap *g, void *item) {
     }
 }
 
-void rcbgGuideMakeModelFromId(GuideMap *g) {
+void rcbgGuideMakeModelFromId(struct RcbgGuide *g) {
     GuideSrc *src;
     S2Vt *m;
     Vec4 *v;
@@ -402,10 +403,10 @@ void rcbgGuideMakeModelFromId(GuideMap *g) {
 }
 
 void rcBBoxGetCenter(float *a, float *out);
-void rcbgGuideSetWalkFog(GuideMap *g);
-void rcbgGuideSetModelSub(GuideMap *g) {
+void rcbgGuideSetWalkFog(struct RcbgGuide *g);
+void rcbgGuideSetModelSub(struct RcbgGuide *g) {
     S2Vt *model = Guide_MeshObject(g);
-    float *bounds = model->v90.v;
+    float *bounds = model->v90.min;
     float width, depth, extent;
 
     model->drawState.request.matrix = g->matrix;
@@ -426,7 +427,7 @@ typedef struct {
 
 extern GuideTbl5 g_RcbgGuideWalkFogMapIds;
 
-void rcbgGuideSetWalkFog(GuideMap *g) {
+void rcbgGuideSetWalkFog(struct RcbgGuide *g) {
     GuideTbl5 tbl = g_RcbgGuideWalkFogMapIds;
     int idx = -1;
     int id = AtelGetNowEventJumpMapNo();
@@ -481,7 +482,7 @@ extern float acosf(float a);
 extern void rcPrimTri(float *col, float cx, float cy, float r, float rot);
 void rcPrimCircleLine(float *col, float cx, float cy, float r);
 
-void rcbgGuideDrawPlayer(GuideMap *obj, float *p0, float *p1, float *rect, float f12_unused, float alpha)
+void rcbgGuideDrawPlayer(struct RcbgGuide *obj, float *p0, float *p1, float *rect, float f12_unused, float alpha)
 {
     float c0[4];
     float c1[4];
@@ -618,7 +619,7 @@ void Guide_FadeOff(void) {
     g_RcbgGuideFadeAlpha = 0;
 }
 
-void rcbgGuideUpdate(struct W3Sub *sub) {
+void rcbgGuideUpdate(struct RcbgGuide *sub) {
     rcbgGuideUpdateEx(sub, 1);
 }
 
@@ -631,12 +632,12 @@ void rcbgGuideGetScreen(void *, float *, float *);
 float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, float ox, float oy);
 void rcPrimBox(float cx, float cy, float w, float h, float *col);
 void rcPrimLine(float x0, float y0, float x1, float y1, float *col);
-void rcbgGuideUpdateWalk(GuideMap *, void *, float *);
-void Guide_RevealFog(GuideMap *, float, float);
+void rcbgGuideUpdateWalk(struct RcbgGuide *, void *, float *);
+void Guide_RevealFog(struct RcbgGuide *, float, float);
 /* GS SCISSOR_1 register value (the libgraph SCE_GS_SET_SCISSOR form). */
 #define G640_SCISSOR(a, b, c, d) ((u64)(a) | ((u64)(b) << 16) | ((u64)(c) << 32) | ((u64)(d) << 48))
 
-void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
+void rcbgGuideUpdateEx(struct RcbgGuide *sub, int a)
 {
     /* GS register lists (value, register); the compiler emits both initialisers and the pooled
      * constant for (float)gh into this unit's .rodata (config/c_rodata.json). */
@@ -679,7 +680,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     float dir;
     float blink;
     float ca;
-    W3Pool *pool;
+    RcbgScene *pool;
     RcDrawSetup *setup;
 
     m = Guide_MeshObject(sub);
@@ -702,7 +703,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     setup->c18[2] = 0x40;
     setup->c18[3] = (g_RcbgGuideFadeAlpha * 0x60) / 128;
     m->drawState.request.flags &= ~8;
-    pool = (W3_CORE() != 0) ? W3_CORE()->pool : 0;
+    pool = RCBG_SCENE();
     zoom = pool->fFC;
     rot = AtelGetGuideMapAngEx(pool->curItem);
     rcbgGuideGetScreen(sub, &scale, pos);
@@ -929,7 +930,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
 }
 
 
-void rcbgGuideUpdateWalk(GuideMap *arg0, void *mtx, float *pos)
+void rcbgGuideUpdateWalk(struct RcbgGuide *arg0, void *mtx, float *pos)
 {
     R2Pkt pkt;
     float va[4];
@@ -953,9 +954,9 @@ void rcbgGuideUpdateWalk(GuideMap *arg0, void *mtx, float *pos)
     float step = 40.0f;
 
     m = Guide_MeshObject(arg0);
-    va[0] = (m->v90.v[0] - 2.0f) * 10.0f;
+    va[0] = (m->v90.min[0] - 2.0f) * 10.0f;
     va[1] = 0.0f;
-    va[2] = (m->v90.v[6] + 2.0f) * 10.0f;
+    va[2] = (m->v90.max[2] + 2.0f) * 10.0f;
     va[3] = 1.0f;
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
@@ -1061,16 +1062,16 @@ typedef struct GuideOff13 {
 extern GuideOff13 g_RcbgGuideRevealFogOfsX;
 extern GuideOff13 g_GuideRevealCellOffsetsZ;
 
-void Guide_RevealFog(GuideMap *arg0, float fx, float fz) {
+void Guide_RevealFog(struct RcbgGuide *arg0, float fx, float fz) {
     GuideOff13 ox = g_RcbgGuideRevealFogOfsX;
     GuideOff13 oz = g_GuideRevealCellOffsetsZ;
     float v[4];
     S2Vt *m = Guide_MeshObject(arg0);
     int gx, gz, i;
 
-    v[0] = m->v90.v[0] * 10.0f;
+    v[0] = m->v90.min[0] * 10.0f;
     v[1] = 0.0f;
-    v[2] = m->v90.v[6] * 10.0f;
+    v[2] = m->v90.max[2] * 10.0f;
     v[3] = 1.0f;
     gx = (int)((fx - v[0]) / 40.0f);
     gz = (int)((v[2] - fz) / 40.0f);
@@ -1092,7 +1093,7 @@ void rcbgGuideGetScreen(void *unused, float *scale, float *pos) {
     pos[1] = g_GuidePosY - 208.0f;
 }
 
-void rcbgGuideSetTarget(struct W3Sub *sub, int a) {
+void rcbgGuideSetTarget(struct RcbgGuide *sub, int a) {
     g_GuideTarget = a;
     switch (a) {
     case 0:
@@ -1118,16 +1119,16 @@ void rcbgGuideSetTarget(struct W3Sub *sub, int a) {
     }
 }
 
-void rcbgGuideSetSize(struct W3Sub *sub, int a) {
+void rcbgGuideSetSize(struct RcbgGuide *sub, int a) {
     g_GuideSize = a;
 }
 
-void rcbgGuideSetPos(struct W3Sub *sub, int a, int b) {
+void rcbgGuideSetPos(struct RcbgGuide *sub, int a, int b) {
     g_GuidePosX = a;
     g_GuidePosY = b;
 }
 
-void rcbgGuideSetFlag3(struct W3Sub *sub, int a) {
+void rcbgGuideSetFlag3(struct RcbgGuide *sub, int a) {
     if (a != 0) {
         g_GuideFlags |= 8;
     } else {
@@ -1135,7 +1136,7 @@ void rcbgGuideSetFlag3(struct W3Sub *sub, int a) {
     }
 }
 
-void rcbgGuideSetDispProg(struct W3Sub *sub, int a) {
+void rcbgGuideSetDispProg(struct RcbgGuide *sub, int a) {
     if (a != 0) {
         g_GuideFlags |= 1;
     } else {
@@ -1143,7 +1144,7 @@ void rcbgGuideSetDispProg(struct W3Sub *sub, int a) {
     }
 }
 
-void rcbgGuideSetFlag8(struct W3Sub *sub, int a) {
+void rcbgGuideSetFlag8(struct RcbgGuide *sub, int a) {
     if (a != 0) {
         g_GuideFlags |= 0x100;
     } else {
@@ -1151,19 +1152,19 @@ void rcbgGuideSetFlag8(struct W3Sub *sub, int a) {
     }
 }
 
-void rcbgGuideSetFlags(struct W3Sub *sub, int a) {
+void rcbgGuideSetFlags(struct RcbgGuide *sub, int a) {
     g_GuideFlags |= a;
 }
 
-void rcbgGuideClearFlags(struct W3Sub *sub, int a) {
+void rcbgGuideClearFlags(struct RcbgGuide *sub, int a) {
     g_GuideFlags &= ~a;
 }
 
-int Guide_HasMeshObject(struct W3Sub *sub) {
+int Guide_HasMeshObject(struct RcbgGuide *sub) {
     return Guide_MeshObject(sub) != 0;
 }
 
-S2Vt *Guide_MeshObject(struct W3Sub *sub) {
+S2Vt *Guide_MeshObject(struct RcbgGuide *sub) {
     S2Vt *model = sub->borrowedModel;
 
     if (model == 0) {
@@ -1172,11 +1173,11 @@ S2Vt *Guide_MeshObject(struct W3Sub *sub) {
     return model;
 }
 
-void rcbgGuideSetLimit(struct W3Sub *sub, float f) {
+void rcbgGuideSetLimit(struct RcbgGuide *sub, float f) {
     sub->f6C = f;
 }
 
-float rcbgGuideGetLimit(struct W3Sub *sub) {
+float rcbgGuideGetLimit(struct RcbgGuide *sub) {
     return sub->f6C;
 }
 

@@ -180,27 +180,27 @@ void Ch_TextureLoadClut(Chr *chr, int v)
     ch_TextureLoad(chr->clutUploads, chr->clutCount, v);
 }
 
-Cmd16 *Sg_GsGet(void);
+GsAdEntry *Sg_GsGet(void);
 void Sg_GsInc(void);
 void Sg_GsZBUF(int zmsk);
 void Sg_GsXYZF2L(int x, int y, int z);
 
 void Sg_GsClear(int fbp, int fbw, int h, int rgba)
 {
-    Cmd16 *p;
+    GsAdEntry *p;
 
     Sg_GsSetPacket(0);
     Sg_GsStart();
     p = Sg_GsGet();
-    p->q.raw = ((fbp / 0x800) & 0x1FF) | ((s64)((fbw / 0x40) & 0x3F) << 16);
-    p->id.d = 0x4C;
-    p->q.v.z = 0;
+    p->data.raw = ((fbp / 0x800) & 0x1FF) | ((s64)((fbw / 0x40) & 0x3F) << 16);
+    p->reg.d = 0x4C;
+    p->data.xyz.z = 0;
     p++;
-    p->id.d = 0x18;
-    p->q.raw = 0;
+    p->reg.d = 0x18;
+    p->data.raw = 0;
     p++;
-    p->q.raw = ((s64)(fbw - 1) << 16) | ((s64)(h - 1) << 48);
-    p->id.d = 0x40;
+    p->data.raw = ((s64)(fbw - 1) << 16) | ((s64)(h - 1) << 48);
+    p->reg.d = 0x40;
     Sg_GsInc();
     Sg_GsInc();
     Sg_GsInc();

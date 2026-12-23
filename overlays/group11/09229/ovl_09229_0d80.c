@@ -3,8 +3,8 @@
 
 #include "ovl_resident.h"
 /* DEBT(FAKE): Keep soft-double calls explicit to extend 0.3f at runtime. */
-extern double func_002EBBB0(double, double);
-extern double func_002EBC70(double, double);
+extern double dpadd(double, double);
+extern double dpmul(double, double);
 
 extern FrameParticle *earthquake_debris_alloc(void);
 extern int D_01D01ED0;
@@ -53,8 +53,8 @@ void earthquake_debris_emit(float *base)
         c--;
         /* DEBT(ORDER): Decrement before calculating the scale. */
         __asm__("");
-        d = func_002EBBB0(func_002ED038(r * 3.0f), 1.0);
-        p->scale = func_002EC440(func_002EBC70(d, func_002ED038(0.3f)));
+        d = dpadd(fptodp(r * 3.0f), 1.0);
+        p->scale = dptofp(dpmul(d, fptodp(0.3f)));
         p->timer = 0;
         p->frame = 0;
     } while (c != -1);

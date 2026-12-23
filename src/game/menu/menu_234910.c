@@ -27,7 +27,7 @@ void TkMenuOpenNameEntry(int a, int b)
         if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             Atel_NameToLang1(TOMenuGetNameMes(g_TkMenuNameEntryCharInfoJp[11].id), name);
         } else {
-            func_002F072C(name, (char *)TOMenuGetNameMes(g_TkMenuNameEntryCharInfoIntl[11].id));
+            strcpy(name, (char *)TOMenuGetNameMes(g_TkMenuNameEntryCharInfoIntl[11].id));
         }
     }
     TkMenuOpenNameEntryWindow(0, b);

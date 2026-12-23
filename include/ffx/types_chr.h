@@ -7,7 +7,7 @@
 
 /* Accessor-only object layouts, one per source chunk. Only the members touched by
  * the matched accessors are known; everything else is padding.
- * DEBT(NAME): the object is the character/entity struct of src/chr/chr.c (name guessed); member names are offset-derived (b=byte h=half w=word f=float + hex offset). */
+ * DEBT(NAME): members still named by type and offset (b=byte h=half w=word f=float v=vector) have no proven meaning yet. */
 typedef struct Chr Chr;
 
 typedef struct ParamTbl ParamTbl;
@@ -16,29 +16,30 @@ typedef struct ChrSlot ChrSlot;
 
 typedef struct ChrEnt ChrEnt;
 
-/* Nine links per bone. Remapping adjusts the stored addresses before use.
- * DEBT(NAME): snapshot field names inferred from SG_RewindChannels. */
-typedef struct ChrUpdateLink {
-    struct ChrUpdateLink *next;
-    s8 b04;
-    s8 b05;
-    u16 h06;
-    s8 *value08;
-    s8 *previous0C;
-    s32 w10;
-    s16 h14;
-    s16 flags16;
-    s16 previous18;
-    s16 saved1A;
-    s16 h1C;
-    s16 h1E;
+/* One motion channel, nine per bone: rotation, translation and scale (Ch_MotionSetupFcurve, SG_StepChannels, Ch_AnimCopy2).
+ * Angles have 4096 steps for a full turn, a scale of 1 is 0x1000. */
+typedef struct ChrFcurve {
+    struct ChrFcurve *next; /* list of the animated channels, Chr.activeChannels */
+    s8 kind; /* 0: 0, 1: 0x1000, 2: one constant, 3: animated */
+    s8 isAngle;
+    u16 repeat; /* frames that go on with the same delta */
+    s8 *data; /* packed deltas */
+    s8 *cursor;
+    s32 w10; /* not used */
+    s16 delta;
+    s16 value;
+    s16 previousValue; /* of the frame before */
+    s16 savedValue; /* value before SG_RewindChannels */
+    s16 target; /* value at the current time */
+    s16 current; /* follows target, Ch_MotionCalcHokan */
     u8 pad20[4];
-    s8 b24;
+    s8 changed; /* current is not yet copied to the bone */
     u8 pad25[3];
-} ChrUpdateLink;
+} ChrFcurve;
 
 
-typedef struct { s64 lo, hi; } V128; /* DEBT(TYPE): 16-byte value copied as two doublewords (vector/quad) */
+/* Eight-byte alignment allows the EE to copy a vector in two doublewords. */
+typedef struct ChrVector { float x, y, z, w; } __attribute__((aligned(8))) ChrVector;
 
 typedef struct ChrHdr ChrHdr;
 
@@ -51,60 +52,62 @@ typedef struct {
 
 typedef struct { float cur, dst; s32 frames; } FloatTween; /* Linear interpolation advanced by FloatTween_Step. */
 
-typedef struct GsPt {
+/* One GIF A+D entry: GS register data followed by the register address (GsAdPacket with a view of XYZ2/XYZF2 data).
+ * The DMA tag and the GIF tag of a packet are written through it too. */
+typedef struct GsAdEntry {
     union {
         struct {
             s16 x;
             s16 y;
             s32 z;
-        } v;
+        } xyz;
         s64 raw;
-    } q;
+    } data;
     union {
         s64 d;
         s32 w[2];
-    } id;
-} Cmd16, GsPt; /* DEBT(NAME): 16-byte command record, guessed */
+    } reg;
+} GsAdEntry;
 
 typedef struct ChrParam ChrParam;
 
 typedef struct {
-    u16 h00;
-    s16 h02;
-    s16 h04;
-    s16 h06;
-    s16 h08;
-    s16 h0A;
-    s16 h0C;
-    s16 h0E;
-    s16 h10;
-    s16 h12;
+    u16 parent;
+    s16 rotX; /* 1/100 degree */
+    s16 rotY;
+    s16 rotZ;
+    s16 transX;
+    s16 transY;
+    s16 transZ;
+    s16 scaleX; /* 4096 = 1 */
+    s16 scaleY;
+    s16 scaleZ;
 } ChrBoneInit;
 
 typedef struct {
-    u16 h00;
-    u16 h02;
-    u16 h04;
-    s16 h06;
+    u16 bone;
+    u16 model;
+    u16 baseBone;
+    s16 weight16; /* 1: 16 bit weights, 0: 8 bit */
     u32 records; /* u16[] */
 } ChrNormEntry;
 
 /* Header of a model file. Its u32 address words are relocated in place, read them with DISC_PTR. */
 struct ChrHdr {
     u8 pad00[0x4];
-    u16 h04;
-    u16 h06;
-    u16 h08;
-    u16 h0A;
+    u16 version;
+    u16 modelCount;
+    u16 envelopeCount;
+    u16 boneCount;
     u8 pad0C[0x4];
-    u32 w10;      /* ChrSlotData[h06] */
-    u32 p14;      /* ChrNormEntry[h08], positions */
-    u32 w18;      /* addresses of the materials */
-    u32 boneInit; /* ChrBoneInit[h0A] */
+    u32 models;      /* ChrSlotData[modelCount] */
+    u32 positionEnvelopes;      /* ChrNormEntry[envelopeCount] */
+    u32 materials;      /* addresses of the materials */
+    u32 boneInit; /* ChrBoneInit[boneCount] */
     u8 pad20[4];
-    u32 p24;      /* ChrNormEntry[h08], normals */
+    u32 normalEnvelopes;      /* ChrNormEntry[envelopeCount] */
     u8 pad28[4];
-    u16 h2C;
+    u16 collisionCount;
 };
 
 typedef struct {
@@ -128,7 +131,7 @@ typedef struct ChrTextureInfo {
     u16 h4, h6;
     u16 width, height;         /* power-of-two dimensions for texture coordinates */
     u16 imageWidth, imageHeight;
-    u8 b10, b11, b12;
+    u8 b10, alphaMode, alphaFix; /* both halves of the GS ALPHA register */
     u8 pad13[5];
     union { ChrTex0Bits bits; u32 words[2]; u64 value; } tex0;
 } ChrTextureInfo;
@@ -190,7 +193,7 @@ typedef struct ChrParamSub {
 #define CHR_TEX_IMAGES(s) DISC_GET(ChrTextureImage, (s)->images)
 
 typedef struct ChrBoneRemap {
-    u16 h00, count;
+    u16 group, count;
     u8 pad04[4];
     u16 indices[1];
 } ChrBoneRemap;
@@ -211,37 +214,37 @@ typedef struct MotionTblOld2 MotionTblOld2;
 
 /* One of 40 model blocks. The archive and legacy motion paths share this layout. */
 struct ChrParam {
-    s32 w0;
+    s32 id;
     ChrHdr *hdr;
     u8 pad08[0xC];
-    ChrParamSub *sub14;
+    ChrParamSub *textures;
     u32 w18;
-    float f1C;
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    u8 b40;
+    float thickness;
+    float thicknessBtl;
+    float thicknessBtlCam;
+    float fixHeight;
+    float camHeight;
+    float dataScale;
+    float scale; /* start value for Ch_SetScaleAll */
+    float motionScale; /* unit of the translations in a motion */
+    float invDataScale; /* 1000 / dataScale */
+    u8 b40; /* not used */
     u8 b41;
-    u8 b42;
-    u8 b43;
-    float f44;
-    float f48;
-    float f4C;
-    float f50;
-    s32 w54;
-    float f58;
-    float f5C;
-    u8 b60;
-    u8 b61;
-    u8 b62;
-    u8 b63;
-    u8 b64;
-    u8 b65;
+    u8 mouthAxis; /* bone axis that Ch_Mouth turns */
+    u8 mouthReverse;
+    float mouthRotX;
+    float mouthRotY;
+    float mouthRotZ;
+    float f50; /* not used */
+    s32 version;
+    float specSize;
+    float specCoefficient;
+    u8 specR;
+    u8 specG;
+    u8 specB;
+    u8 specA;
+    u8 useSpecular; /* 1: needs the specular texture */
+    u8 shadowTexture;
     u8 pad66[2];
     void *work68;
     ParamTbl *tbl6C;
@@ -255,28 +258,20 @@ struct ChrParam {
     } identity;
     char *tag;
     u8 motionName[0x40];
-    s8 bF8;
+    s8 isFallback; /* the block of model 1 stands in for a model that is not loaded */
     u8 padF9[3];
     ChrViewerSlot viewer;
     MotionTblOld1 *p108;
     MotionTblOld2 *p10C;
-    s16 h110;
+    s16 boneRemapCount;
     u8 pad112[2];
-    u32 *p114; /* addresses of ChrBoneRemap */
+    u32 *boneRemaps; /* addresses of ChrBoneRemap */
     u8 pad118[4];
     void *work11C;
     u8 *effectSource;
     struct Oef2Hdr *residentEffect;
     s32 effectSize;
 };
-
-/* Eight-byte alignment allows the EE to copy a vector in two doublewords. */
-typedef struct U0Vec { float x, y, z, w; } __attribute__((aligned(8))) U0Vec;
-
-typedef union ChrVector {
-    V128 packed;
-    U0Vec value;
-} ChrVector;
 
 typedef union ChrFlagWord {
     s64 raw;
@@ -325,11 +320,11 @@ struct ChrSlot {
     u8 pad08[8];
     float matrix10[4][4];
     float matrix50[4][4];
-    u8 u90[0x30];
+    u8 baseMatrix[0x30];
     float pos[4];
-    void *wD0, *wD4; /* replacement matrices */
+    void *replaceMatrix, *quatMatrix; /* replacement matrices */
     u8 padD8[0x10];
-    float fE8;
+    float quatRatio;
     u8 padEC[4];
     float rotation[3], fFC;
     float translation[3], f10C;
@@ -349,7 +344,7 @@ typedef struct ChrVmRec { /* 16 bytes */
 } ChrVmRec;
 
 typedef struct ChrVmHdr {
-    u16 h0;
+    u16 id;
     u8 pad02[6];
     u32 ofs;  /* s16[] */
     u32 base; /* s8[] */
@@ -359,10 +354,10 @@ typedef struct ChrVmRes {
     s32 w0;
     u16 h4;
     u16 h6;
-    s16 h8;
-    s16 hA;
-    u32 entries; /* ChrVmHdr[h8] */
-    u32 recs;    /* ChrVmRec[hA] */
+    s16 sequenceCount;
+    s16 recCount;
+    u32 entries; /* ChrVmHdr[sequenceCount] */
+    u32 recs;    /* ChrVmRec[recCount] */
 } ChrVmRes;
 
 typedef struct ChrVm {
@@ -372,21 +367,21 @@ typedef struct ChrVm {
     s32 frameStart;
     s32 frameEnd;
     s32 frameLength;
-    s16 h18;
-    s16 h1A;
-    s16 h1C;
-    s16 h1E;
+    s16 loopsLeft; /* 0: endless */
+    s16 nextLoop; /* Ch_MotionSetLoop, replaces the loop count of the next motion, -1: none */
+    s16 playing; /* 0: the motion has ended */
+    s16 waitFrames; /* sequence code 3 */
     s32 sequence;
-    s32 w24;
-    u8 b28;
+    s32 restart; /* set by Ch_ResetMotion, the same sequence may start again */
+    u8 ended; /* sequence code 5, never read */
     u8 pad29;
-    s8 b2A;
-    s8 b2B;
-    s8 b2C;
+    s8 waitMotion; /* 1: a sequence is running, Ch_GetWaitMotion */
+    s8 seqLevel; /* Ch_MotionSetSeqLevel, sequence code 6 waits for it */
+    s8 fixedPc; /* 1: pc is g_ChrMotionEndCode, Ch_MoveMgrp must not move it */
     u8 pad2D;
-    s16 h2E;
-    s16 h30;
-    s8 b32;
+    s16 hokanFrames; /* frames of the blend into the next motion */
+    s16 nextHokan; /* hokanFrames for the next sequence, 0: the default 4 */
+    s8 noMotion; /* 1: the sequence has not started a motion yet */
     u8 pad33;
 } ChrVm;
 
@@ -401,10 +396,10 @@ typedef struct ChrMotionEvent {
 typedef void (*ChrMotionCallback)(s32 context, s32 value);
 
 struct Chr {
-    u16 h00;
+    u16 id;
     s8 active;
     u8 pad03[0x1];
-    char *w04; /* model name */
+    char *name; /* model name */
     Chr *drawNext;
     u8 pad0C[0x4];
     ChrVector position;
@@ -412,109 +407,109 @@ struct Chr {
     ChrVector lastDrawPosition;
     float mapPosition[4];
     float displacement[4];
-    float f60;
-    float f64;
-    float f68;
+    float scaleX;
+    float scaleY;
+    float scaleZ;
     u8 pad6C[0x4];
-    float f70;
-    float f74;
-    float f78;
+    float offsetX;
+    float offsetY;
+    float offsetZ;
     u8 pad7C[0x4];
     float normal[4];
     float triangle[3][4];
-    float fC0;
-    float fC4;
-    float fC8;
+    float shadeEffectR;
+    float shadeEffectG;
+    float shadeEffectB;
     u8 padCC[0x44];
     float *orgMatrix; /* Optional 16-float transform supplied by the caller. */
-    float f114;
+    float orgMatrixScale; /* Ch_SetOrgMatrixScale */
     u8 pad118[8];
     float matrix120[4][4];
-    float f160;
-    float f164;
-    float f168;
-    float f16C;
-    float f170;
-    float f174;
-    float f178;
-    float f17C;
-    float f180;
+    float speed; /* Ch_SetSp */
+    float rot; /* Ch_SetRot */
+    float rotX;
+    float rotXTarget;
+    float rotXStep;
+    float dir; /* Ch_SetDir */
+    float groundY; /* Ch_SetJimen, Ch_GetJimen */
+    float runSpeed; /* above it the character runs, Ch_MoveSetChgRun */
+    float clipZ; /* Ch_SetClipZ, compared with cameraDistance */
     float cameraDistance;
-    float f188;
-    s8 b18C;
-    s8 b18D;
+    float shadowHeight; /* Ch_ShadowSetHeight */
+    s8 hideFlags; /* Chr_SetHideFlags */
+    s8 hideCalc; /* calculate it although it is hidden, Ch_SetHideCalc */
     s8 gravityMode;
-    s8 b18F;
-    s8 b190;
+    s8 shadowMode;
+    s8 soundId;
     s8 fieldMode;              /* Ch_SetFieldMode */
-    s8 b192;
-    s8 b193;
-    s8 b194;
+    s8 motionType; /* Ch_SetMotionType */
+    s8 drawSituation; /* Ch_DrawSetSituation */
+    s8 pointLightEnable; /* Ch_PLightSetEnable */
     u8 pad195[0x3];
-    s32 w198;
-    s32 w19C;
+    s32 battleChrNum; /* Ch_SetBattleChrNum */
+    s32 eventCharId; /* argument of Ch_Allocate2, id for AtelGetEventCharHandleFromID */
     ChrFlagWord flags;
-    Chr *p1A8;
-    s32 w1AC;
-    float v1B0[4];
-    float f1C0;
-    s32 w1C4;
+    Chr *bindTarget; /* Ch_BindToElem */
+    s32 bindElement;
+    float bindOffset[4];
+    float bindScale;
+    s32 bindTargetId; /* eventCharId of bindTarget or -1 */
     ChrEnt * ents;
     ChrHdr * hdr;
     ChrParam * param;
     u8 pad1D4[0xC];
     ChrSlot rootBone;
     ChrSlot * slots;
-    void *p324;
+    void *collisionWork;
     FloatTween tweens[CHR_TWEEN_COUNT];
     u8 pad37C[4];
     float lightColors[4][4];
     float lightDirections[4][4];
     u8 pad400[4];
-    s32 w404;
+    s32 effectLevel;
     u8 pad408[0x8];
-    u8 b410;
+    u8 neckEnable;
     s8 neckMode;
     u8 pad412[0xA];
-    float f41C;
+    float neckWeight;
     u8 pad420[0x4];
-    float f424;
-    float f428;
-    float f42C;
+    float neckSpeed;
+    float neckLimitMin;
+    float neckLimitMax;
     u8 pad430[0xA0];
     union {
         struct {
-            float f4D0;
-            float f4D4;
-        } f;
+            float y;
+            float z;
+        } rot;
         Chr *target;
-        Cmd16 cmd;
+        ChrVector position;
     } neck;
-    s8 b4E0;
+    s8 mouthAutoTalk;
     u8 pad4E1[0xF];
-    float f4F0;
+    float thickness;
     float collisionRadius;
-    float f4F8;
-    float f4FC;
-    float f500;
-    float f504;
+    float thicknessBtlCam;
+    float fixHeight;
+    float camHeight;
+    float hiju; /* Ch_SetHiju, not read */
     float f508;
-    float f50C;
-    float f510;
+    float weight; /* Ch_SetWeight, a negative one is not pushed away */
+    float grav; /* falling speed, Ch_GetGrav, Ch_AddGrav */
     u8 pad514[8];
     float optHeight;
-    float f520;
-    float f524;
-    float f528;
+    float bottomDistance; /* height between position and bottom */
+    float screenSize; /* larger side on the screen, Ch_CalcScreenBounds */
+    float hitHeight; /* Ch_SetHitHeight */
     float collisionTop;
     ChrVector optPositions[22];
-    ChrVector previous6A0;
-    ChrVector v6A0;
-    ChrVector v6B0;
-    ChrVector v6C0;
+    ChrVector previousBottom;
+    ChrVector bottom;
+    ChrVector top;
+    ChrVector cameraRef;
     ChrVector v6D0;
-    s32 w6E0;
-    s32 w6E4;
+    s32 drawOrderZ; /* screen z, sort key of Ch_CompareDrawOrder */
+    s32 shadowDirH; /* degrees, 0 takes g_ChrShadowDirAngle */
     u8 *work6E8; /* link records followed by CLUT uploads and image uploads */
     ChrTextureInfo *textureLinks;
     struct ChrTextureUpload *clutUploads;
@@ -531,19 +526,19 @@ struct Chr {
     s8 clutEnabled;
     u8 pad715[3];
     ChrVm vm;
-    s32 w74C;
-    s32 w750;
-    ChrUpdateLink *p754;
-    ChrUpdateLink *p758;
-    s16 h75C;
-    s16 h75E, h760, h762;
+    s32 motionFrame; /* 8.8 fixed point, Ch_MotionGetFrame */
+    s32 appliedFrame; /* motionFrame at the last Ch_MotionApply */
+    ChrFcurve *channels; /* nine per bone */
+    ChrFcurve *activeChannels; /* list of the animated ones */
+    s16 motionSpeed; /* 0x100 is normal speed, Ch_SetMotionSpeed */
+    s16 hokanFrames, frameStep, currentStep;
     ChrBoneRemap *boneRemap;
-    s32 w768[20];
+    s32 moves[20]; /* motion numbers, Ch_MotionSetMoves */
     u8 pad7B8[0x7E8 - 0x7B8];
-    s32 w7E8;
-    s32 w7EC;
+    s32 channelFrame; /* frame the channels were stepped to */
+    s32 motionFps; /* 0x1E00 is 30 frames a second */
     s32 w7F0;
-    sptr w7F4; /* address of the current motion group */
+    sptr motionGroup; /* address of the current motion group */
     s8 b7F8;
     s8 b7F9, b7FA;
     u8 pad7FB;
@@ -552,11 +547,11 @@ struct Chr {
     ChrMotionCallback eventCallback;
     s32 eventContext;
     ChrMotionClip *motionClip;
-    float f810;
-    float f814;
-    float f818;
-    s16 h81C;
-    s16 h81E;
+    float windDirH;
+    float windDirV;
+    float windSpeed;
+    s16 clothFast; /* Ch_ClothSetFast */
+    s16 clothFastRepeat;
     float f820;
     float f824;
     union {
@@ -564,14 +559,14 @@ struct Chr {
         struct {
             float f828;
             u8 pad82C[0x2];
-            s16 h82E;
+            s16 triangleIndex; /* in g_SgIdTriangles or -1, Ch_IdGetPNum */
         } s;
     } u828;
     s32 surface; /* cached triangle flags, read as u32 to extract RGB555 */
     u8 pad834[0xC];
 };
 
-typedef struct { s8 b0; s8 kind; s16 off; } RegEntry; /* DEBT(NAME): guessed 4-byte table record, only .off known */
+typedef struct { s8 b0; s8 size; s16 off; } RegEntry; /* value in g_SgRegBytes: 1 byte, 2 bytes or a string of up to `size` bytes */
 
 typedef struct EffectVtx {
     u16 v, n; /* position and normal indices */
@@ -604,7 +599,7 @@ typedef struct ChrSlotData {
     u8 pad08[8];
     u32 parts; /* ChrModelPart[partCount] */
     u8 pad14[2];
-    u16 h16;
+    u16 normalCount;
     u16 h18;
 } ChrSlotData;
 
@@ -614,12 +609,10 @@ struct ChrEnt { /* size 0x30 */
     Vec4 *positions;
     void *work0C;
     u8 pad10[4];
-    float f14;
-    s8 b18;
+    float alpha;
+    s8 hidden;
     u8 pad19[0x17];
 };
-
-typedef struct { s32 w0, w4, w8; } Triple; /* DEBT(NAME) */
 
 typedef struct { u16 key; s16 val; float offset[3]; } ParamEntry;
 
@@ -636,23 +629,24 @@ struct ParamTbl {
     ParamTblEntry entries[0];
 };
 
-typedef struct { s8 flag; u8 pad1[7]; s32 ra; s32 arg; } Rec16; /* DEBT(NAME): Ch function-history entry: 7-char tag (flag = first char), caller ra, D_00307F2C */
+typedef struct { s8 name[8]; s32 ra; s32 arg; } ChrFunctionHistory; /* entry of Ch_FunctionHistoryPush: 7 characters of the name, return address, D_00307F2C */
 
-typedef struct Handle { /* size 0x10 */
-    s32 w0;
-    s8 b4;
-    u8 b5;
-    s8 b6;
-    s8 b7;
+/* One of the 100 resources of cache.c (g_CacheHandles), found by kind and id. */
+typedef struct CacheEntry { /* size 0x10 */
+    s32 id;
+    s8 kind;   /* 1 character ("CHR"), 2 motion group ("MOT") */
+    u8 inUse;  /* Cache_Use, Cache_Unuse */
+    s8 notYet; /* still being read, Cache_Entry_NotYet */
+    s8 locked; /* Cache_SetLock: Cache_SweepBG does not move it */
     union {
         s32 w;
         struct {
-            unsigned char st : 3;
-            unsigned char rest : 5;
+            unsigned char age : 3;  /* 5 when used last, Cache_ClearCheck counts down to 0, 7 keeps the entry (Cache_Lock) */
+            unsigned char wait : 5; /* Cache_SweepBG calls until it may move the block, 8 after Cache_Unuse */
         } b;
-    } u8;
-    void *payload;
-} Handle; /* DEBT(NAME): resource handle record, guessed from func_001111xx users */
+    } state;
+    void *payload; /* 0 in a free entry */
+} CacheEntry;
 
 typedef struct SgPointLight {
     float x, y, z, positionW;

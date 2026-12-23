@@ -230,7 +230,7 @@ retry:
     case 11:
         if (MsEffectCheckMotion(D_01B00580) != 0) {
             fp->state = 20;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -768,7 +768,7 @@ retry:
     case 25:
         if (MsEffectCheckMotion(D_01B00580) != 0) {
             fp->state = 30;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -789,7 +789,7 @@ retry:
     case 32:
         if (MsEffectCheckMotion(D_01B00580) != 0) {
             fp->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

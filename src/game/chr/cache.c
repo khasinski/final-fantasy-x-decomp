@@ -6,7 +6,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_fx_slot.h"
 
-void Cache_DumpEntryStub(Handle *h) {
+void Cache_DumpEntryStub(CacheEntry *h) {
 }
 
 void Cache_Dump(const char *title)
@@ -26,9 +26,9 @@ void func_00110D28(s32 v)
 
 void Cache_FreeEntry(void *p)
 {
-    Handle *h = p;
+    CacheEntry *h = p;
 
-    h->w0 = -1;
+    h->id = -1;
     user_free(h->payload, 6);
     h->payload = 0;
 }
@@ -38,22 +38,22 @@ void Cache_SweepBGAll(void);
 s32 Cache_OverFlow(void)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
     s32 min_st = 100;
     s32 min_wC = 0xFFFFFFF;
-    Handle *best = 0;
+    CacheEntry *best = 0;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
         if (h->payload != 0) {
-            if (h->b6 == 0) {
-                if (h->b5 == 0) {
-                    if ((h->u8.w & 7) != 7) {
-                        if (h->u8.b.st < min_st) {
+            if (h->notYet == 0) {
+                if (h->inUse == 0) {
+                    if ((h->state.w & 7) != 7) {
+                        if (h->state.b.age < min_st) {
                             best = h;
-                            min_st = h->u8.b.st;
+                            min_st = h->state.b.age;
                         }
-                        if (h->u8.b.st == min_st && (s32)DISC_ADDR(h->payload) < min_wC) {
+                        if (h->state.b.age == min_st && (s32)DISC_ADDR(h->payload) < min_wC) {
                             best = h;
                             min_wC = (s32)DISC_ADDR(h->payload);
                         }
@@ -73,12 +73,12 @@ s32 Cache_OverFlow(void)
 s32 Cache_Dispose(s32 kind, s32 id, s32 force)
 {
     int i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == id && h->b4 == kind) {
-            if (h->b5 != 0 && force != 0) {
+        if (h->payload != 0 && h->id == id && h->kind == kind) {
+            if (h->inUse != 0 && force != 0) {
                 return -1;
             }
             Cache_FreeEntry(h);
@@ -91,11 +91,11 @@ s32 Cache_Dispose(s32 kind, s32 id, s32 force)
 void Cache_DisposeAll(s32 kind, s32 force)
 {
     int i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->b4 == kind && (h->b5 == 0 || force == 0)) {
+        if (h->payload != 0 && h->kind == kind && (h->inUse == 0 || force == 0)) {
             Cache_FreeEntry(h);
         }
     }
@@ -106,9 +106,9 @@ void Cache_Clear(void)
     s32 i;
 
     for (i = 0; i < 100; i++) {
-        Handle *h = g_CacheHandleList[i];
+        CacheEntry *h = g_CacheHandleList[i];
 
-        if (h->payload && h->b5 == 0) {
+        if (h->payload && h->inUse == 0) {
             Cache_FreeEntry(h);
         }
     }
@@ -118,11 +118,11 @@ void Cache_Clear(void)
 void Cache_ClearFast(void)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->b5 == 0 && (h->u8.w & 7) != 5 && (h->u8.w & 7) != 7) {
+        if (h->payload != 0 && h->inUse == 0 && (h->state.w & 7) != 5 && (h->state.w & 7) != 7) {
             Cache_FreeEntry(h);
         }
     }
@@ -132,17 +132,17 @@ void Cache_ClearFast(void)
 int Cache_ToTop(int a, int b)
 {
     s32 i, j;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
+        if (h->payload != 0 && h->id == b && h->kind == a) {
             for (j = i; j < 99; j++) {
                 g_CacheHandleList[j] = g_CacheHandleList[j + 1];
             }
             g_CacheHandleList[99] = h;
-            if ((h->u8.w & 7) != 7) {
-                h->u8.w = (h->u8.w & ~7) | 5;
+            if ((h->state.w & 7) != 7) {
+                h->state.w = (h->state.w & ~7) | 5;
             }
             return 0;
         }
@@ -153,11 +153,11 @@ int Cache_ToTop(int a, int b)
 void Cache_DisposeCheck(void)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && (h->u8.w & 7) == 0) {
+        if (h->payload != 0 && (h->state.w & 7) == 0) {
             Cache_FreeEntry(h);
         }
     }
@@ -166,12 +166,12 @@ void Cache_DisposeCheck(void)
 void Cache_ClearCheck(void)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->u8.b.st != 0 && h->u8.b.st != 7) {
-            h->u8.b.st--;
+        if (h->state.b.age != 0 && h->state.b.age != 7) {
+            h->state.b.age--;
         }
     }
 }
@@ -181,12 +181,12 @@ extern char g_CacheAssertModuleName[], g_CacheNotReadyFmt[];
 sptr Cache_Exist(s32 a, s32 b)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
-            if (h->b6 != 0) {
+        if (h->payload != 0 && h->id == b && h->kind == a) {
+            if (h->notYet != 0) {
                 yiAssert(0, g_CacheAssertModuleName, g_CacheNotReadyFmt, a, b, h->payload);
             }
             return (sptr)h->payload;
@@ -198,12 +198,12 @@ sptr Cache_Exist(s32 a, s32 b)
 void Cache_SetLock(s32 a, s32 b, s32 v)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
-            h->b7 = v;
+        if (h->payload != 0 && h->id == b && h->kind == a) {
+            h->locked = v;
             return;
         }
     }
@@ -212,12 +212,12 @@ void Cache_SetLock(s32 a, s32 b, s32 v)
 s32 Cache_CheckYet(s32 a, s32 b)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
-            if (h->b6) {
+        if (h->payload != 0 && h->id == b && h->kind == a) {
+            if (h->notYet) {
                 return 1;
             }
             return 0;
@@ -239,11 +239,11 @@ s32 Cache_Exist2(s32 kind, s32 id)
 void *Cache_Exist3(s32 a, s32 b)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
+        if (h->payload != 0 && h->id == b && h->kind == a) {
             return h->payload;
         }
     }
@@ -253,12 +253,12 @@ void *Cache_Exist3(s32 a, s32 b)
 void Cache_Lock(s32 a, s32 b)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
-            h->u8.w |= 7;
+        if (h->payload != 0 && h->id == b && h->kind == a) {
+            h->state.w |= 7;
             return;
         }
     }
@@ -267,16 +267,16 @@ void Cache_Lock(s32 a, s32 b)
 void Cache_Use(int a, int b)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
-            h->b5 = 1;
+        if (h->payload != 0 && h->id == b && h->kind == a) {
+            h->inUse = 1;
             Cache_ToTop(a, b);
-            if (h->b4 == 1) {
+            if (h->kind == 1) {
                 Sg_MemSetType(h->payload, 2);
-            } else if (h->b4 == 2) {
+            } else if (h->kind == 2) {
                 Sg_MemSetType(h->payload, 3);
             }
             return;
@@ -287,13 +287,13 @@ void Cache_Use(int a, int b)
 void Cache_Unuse(s32 a, s32 b)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
-            h->b5 = 0;
-            h->u8.w = (h->u8.w & ~0xF8) | 0x40;
+        if (h->payload != 0 && h->id == b && h->kind == a) {
+            h->inUse = 0;
+            h->state.w = (h->state.w & ~0xF8) | 0x40;
             Sg_MemSetType(h->payload, 4);
             return;
         }
@@ -304,12 +304,12 @@ void Cache_Unuse(s32 a, s32 b)
 void Cache_Entry_NotYet(int a, int b, int c)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
-        if (h->payload != 0 && h->w0 == b && h->b4 == a) {
-            h->b6 = c;
+        if (h->payload != 0 && h->id == b && h->kind == a) {
+            h->notYet = c;
             return;
         }
     }
@@ -320,20 +320,20 @@ void Cache_Entry_NotYet(int a, int b, int c)
 void Cache_Entry(s32 a, s32 b, void *c)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
 retry:
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
         if (h->payload == 0) {
-            h->w0 = b;
-            h->b4 = a;
-            h->u8.b.st = 5;
-            h->u8.b.rest = 0;
+            h->id = b;
+            h->kind = a;
+            h->state.b.age = 5;
+            h->state.b.wait = 0;
             h->payload = c;
-            h->b5 = 0;
-            h->b6 = 0;
-            h->b7 = 0;
+            h->inUse = 0;
+            h->notYet = 0;
+            h->locked = 0;
             Sg_MemSetType(c, 4);
             return;
         }
@@ -346,7 +346,7 @@ retry:
 void Cache_Init(void)
 {
     s32 i;
-    Handle *h;
+    CacheEntry *h;
 
     for (i = 0; i < 100; i++) {
         h = &g_CacheHandles[i];
@@ -359,7 +359,7 @@ void Cache_Init(void)
 void Cache_SortSweepList(int n, int desc)
 {
     s32 i, j, k;
-    Handle *t;
+    CacheEntry *t;
 
     for (i = 0; i < n; i++) {
         k = i;
@@ -387,7 +387,7 @@ s32 Cache_SweepBG(s32 flag)
 {
     s32 count = 0;
     s32 i;
-    Handle *h;
+    CacheEntry *h;
     void *old;
     void *free_ptr;
 
@@ -396,15 +396,15 @@ s32 Cache_SweepBG(s32 flag)
         if (h->payload == 0) {
             continue;
         }
-        if (h->b7 != 0) {
+        if (h->locked != 0) {
             continue;
         }
-        if (h->b6 != 0) {
+        if (h->notYet != 0) {
             continue;
         }
-        if (flag != 0 && (h->u8.w & 0xF8) != 0) {
+        if (flag != 0 && (h->state.w & 0xF8) != 0) {
             /* DEBT(TYPE): 5-bit counter at bits 3..7 of u8.w accessed as 32-bit word */
-            h->u8.w = (h->u8.w & ~0xF8) | ((((((u32)h->u8.w >> 3) & 0x1F) - 1) & 0x1F) << 3);
+            h->state.w = (h->state.w & ~0xF8) | ((((((u32)h->state.w >> 3) & 0x1F) - 1) & 0x1F) << 3);
         } else {
             g_CacheSweepList[count++] = h;
         }
@@ -421,9 +421,9 @@ s32 Cache_SweepBG(s32 flag)
         h->payload = Sg_MemCache_SlideNextFree(old);
         if (old != h->payload) {
             Cache_DumpEntryStub(h);
-            if (h->b4 == 1) {
+            if (h->kind == 1) {
                 Ch_MoveChrBlk(h->payload, old);
-            } else if (h->b4 == 2) {
+            } else if (h->kind == 2) {
                 Ch_MgrpMove((sptr)h->payload, (sptr)old);
             }
             return 1;
@@ -437,9 +437,9 @@ s32 Cache_SweepBG(s32 flag)
             old = h->payload;
             Cache_DumpEntryStub(h);
             h->payload = Sg_MemCache_MoveToFree(free_ptr, h->payload);
-            if (h->b4 == 1) {
+            if (h->kind == 1) {
                 Ch_MoveChrBlk(h->payload, old);
-            } else if (h->b4 == 2) {
+            } else if (h->kind == 2) {
                 Ch_MgrpMove((sptr)h->payload, (sptr)old);
             }
             return 1;

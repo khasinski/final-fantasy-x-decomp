@@ -50,8 +50,8 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr);
 
 void yiRender_draw(void *p, int v);
 
-struct Sys597F00;
-void yiPalette_ApplyMulAddAll(struct Sys597F00 *sys, const float *mul, const float *add);
+struct YiRenderWork;
+void yiPalette_ApplyMulAddAll(struct YiRenderWork *sys, const float *mul, const float *add);
 
 void movie_err(void *a, void *b, int line);
 
@@ -61,7 +61,7 @@ s32 sceClose(s32 fd);
 
 int sceLseek(int a, int b, int c);
 
-u8 *rcbgTrxGetEntryData(W3Img *o, int n);
+u8 *rcbgTrxGetEntryData(RcbgTrx *o, int n);
 
 void MovieClearFlagBit16(void);
 
@@ -139,7 +139,7 @@ void printf_hook_set(void (*fn)(void));
 
 s32 sceGetstat(u8 *a, void *buf);
 
-W3ImgPair *rcbgTrxTexNew(void);
+RcbgTrxTex *rcbgTrxTexNew(void);
 
 void yiClearLoadedObjTexIds(int a);
 
@@ -161,7 +161,7 @@ void yiSendTexFlush(sptr a);
 
 void MovieSetFlags(int a);
 
-int func_002F0008(char *buf, const char *fmt, ...);
+int sprintf(char *buf, const char *fmt, ...);
 
 int chr_texanim_set(ChrParamSub *sub, Chr *owner);
 void chr_texanim_memory_move_old(ChrParamSub *sub, int idx);
@@ -185,7 +185,7 @@ void rcbgModelInit(void *p);
 
 void rcbgGuideInit(void *p);
 
-void rcbgTrxInit(W3Img *o);
+void rcbgTrxInit(RcbgTrx *o);
 
 struct R2Obj1A44;
 void rcfxParticleInit(struct R2Obj1A44 *o);
@@ -217,17 +217,17 @@ void yiAnimDetach(void *p, int a, int b);
 
 int sceIoctl(int fd, int cmd, void *arg);
 
-/* text item drawing (c_1F1408), see TextItem / R4CharInfo */
-struct R4CharInfo;
-void TOAdpGlyphFill(TextItem *it, struct R4CharInfo *ci);
-void TOAdpGlyphEdge(TextItem *it, struct R4CharInfo *ci);
-void TOAdpGlyphDraw(TextItem *it, struct R4CharInfo *ci);
-void TOGlyphAdvance(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFont1612Edge(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFont1612Font(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFontLItalicEdge(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFontLItalicFont(TextItem *it, struct R4CharInfo *ci);
-void TOMakePktFont1612Shadow(TextItem *it, struct R4CharInfo *ci);
+/* text item drawing (c_1F1408), see TextItem / TOGlyphInfo */
+struct TOGlyphInfo;
+void TOAdpGlyphFill(TextItem *it, struct TOGlyphInfo *ci);
+void TOAdpGlyphEdge(TextItem *it, struct TOGlyphInfo *ci);
+void TOAdpGlyphDraw(TextItem *it, struct TOGlyphInfo *ci);
+void TOGlyphAdvance(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFont1612Edge(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFont1612Font(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFontLItalicEdge(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFontLItalicFont(TextItem *it, struct TOGlyphInfo *ci);
+void TOMakePktFont1612Shadow(TextItem *it, struct TOGlyphInfo *ci);
 
 /* Shared by actor opcode wrappers and q1 handlers. */
 void AtelSetSnd3dVolumeDiffRatio(float v);

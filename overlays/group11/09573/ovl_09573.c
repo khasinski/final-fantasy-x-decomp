@@ -128,16 +128,16 @@ void boss_death_outward_spark_par_task(W3Task *t)
     float h;
     int caster = D_00313CB0.caster;
 
-    d[0] = (float)func_002EFD78() * k * 2.0f - one;
-    d[1] = -((float)func_002EFD78() * k) * 0.5f - 0.5;
-    d[2] = (float)func_002EFD78() * k * 2.0f - one;
+    d[0] = (float)rand() * k * 2.0f - one;
+    d[1] = -((float)rand() * k) * 0.5f - 0.5;
+    d[2] = (float)rand() * k * 2.0f - one;
     sceVu0Normalize(d, d);
     sceVu0ScaleVectorXYZ(q, d, 0.001f);
-    h = (float)func_002EFD78() * k * 5.0f + 20.0f;
+    h = (float)rand() * k * 5.0f + 20.0f;
     sceVu0ScaleVectorXYZ(d, d, h);
     d[1] = d[1] * 0.8f;
     d[2] = d[2] * 1.8f;
-    s = (float)func_002EFD78() * k * 0.15f + 0.1f;
+    s = (float)rand() * k * 0.15f + 0.1f;
     o->flagsBC |= 0x2000;
     rcefObjAttachChrOpt(o, caster, 0);
     o->scale[0] = s;

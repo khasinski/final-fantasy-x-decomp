@@ -20,7 +20,7 @@ extern char g_AtelChNDataDisposeFmt[];
 u32 AtelGetBindMaskStatus(void);
 void Atel_SetBindMask(int id); /* v0: was u16; the asm compares and divides it signed */
 int Ch_DataReadSync(int chr);
-int func_002EF240(const char *fmt, ...);
+int printf(const char *fmt, ...);
 void MsBindOffCamera(Actor *a);
 
 /* c_1402F8 */
@@ -35,51 +35,43 @@ void AtelApplyChrRot(Actor *a, ActorBind *op);
 void Atel_ApplyPolarMove(Actor *a, ActorBind *op);
 int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *t);
 
-/* DEBT(NAME): result block written by the 0x1406F0/0x140878 opcode handlers */
-typedef struct OpVec3 {
-    u8 pad00[0x1F];
-    u8 b1F;
-    u8 pad20[0xC];
-    s16 v[3];
-} OpVec3;
-
 extern char g_SgMemUsageSrcPath[]; /* "src/main/mem.c" */
 
-/* c_117E18: 16-byte screen-effect slot of g_SgFxSlots[5] (fades / ramps). DEBT(NAME): guessed names */
+/* 16-byte screen effect slot of g_SgFxSlots[5]: 0 accumulation, 1 blur, 2 flash, 3 filter, 4 fade. Sg_DrawFilter draws them. */
 typedef struct FxSlot {
-    u8 kind;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u16 h4;
-    s16 h6;
-    s16 h8;
-    s16 hA;
+    u8 kind; /* 0 accumulation, 1 blur, 2-5 fades, 6 flash, 7 and 8 filter */
+    u8 r;
+    u8 g;
+    u8 b;
+    u16 counter; /* frames left, 0 is off */
+    s16 h6; /* DEBT(NAME): length of a fade or flash, but the present alpha of the other kinds */
+    s16 target; /* kind 0: alpha to reach, and the change per frame */
+    s16 step;
     u8 pad0C[4];
 } FxSlot;
 extern GsDmaPkt g_SgDrawEnvPacket[];
 void Sg_GsStart(void);
 void Sg_GsEnd(void);
-void Sg_GsTEST(int a, int b, int c, int d, int e, int f, int g, int h);
-void Sg_GsALPHA(int a, int b, int c, int d, int e);
+void Sg_GsTEST(int ate, int atst, int aref, int afail, int date, int datm, int zte, int ztst);
+void Sg_GsALPHA(int a, int b, int c, int d, int fix);
 void Sg_DrawFilterFill(FxSlot *s, int v);
 void Sg_DrawFilterDispQuad(int v);
 void Sg_AccDrawAlphaQuad(int v);
 void Sg_DrawFilterQuad(int v);
 void Sg_DrawFilter(void);
 
-/* c_103C28: 100 records of 0x14 bytes; Ch_SeqLink chains records with equal h4 into lists. DEBT(NAME) */
-typedef struct HdlRec {
-    ChrVmRes *w0;
-    s16 h4;
-    s16 h6;
-    struct HdlRec *next;
-    struct HdlRec *link;
-    sptr w10; /* address of the owning RelTop */
-} HdlRec;
+/* One loaded motion file (SG_AddSequence). Ch_SeqLink chains the records of one id by next and the first records by nextId. */
+typedef struct ChrSequence {
+    ChrVmRes *res; /* 0 in a free record */
+    s16 id; /* upper half of a sequence number */
+    s16 linked; /* already in a list, not its first record */
+    struct ChrSequence *next;
+    struct ChrSequence *nextId;
+    sptr group; /* address of the owning RelTop */
+} ChrSequence;
 /* Header of a motion group file. self is the address the file is relocated for, objs the address of ChrVmRes[count]. */
 typedef struct RelTop { u32 self; s32 count; s32 w8; u32 objs; } RelTop;
-extern HdlRec g_ChrSequences[100];
+extern ChrSequence g_ChrSequences[100];
 extern char g_ChrAssertAddMseqFunc[], g_ChrAssertMseqErrMsg[], g_ChrAssertAddMgrpFunc[], g_ChrAssertMgrpErrMsg[];
 void SG_AddSequence(ChrVmRes *src, sptr arg);
 void Ch_RelObjRelocate(ChrVmRes *o, s32 d);
@@ -88,7 +80,7 @@ void SG_RemoveSequence(ChrVmRes *src);
 sptr SG_FindMotionGroup(int a, int b, int c);
 void SG_RemoveMotionGroup(sptr w);
 void Ch_MgrpMove(sptr a, sptr b);
-extern HdlRec *g_ChrSequenceHead;
+extern ChrSequence *g_ChrSequenceHead;
 void Ch_SeqLink(void);
 
 /* GS upload and save-block helpers */
@@ -124,20 +116,20 @@ ChrTimView *Ch_TimGetView(ChrTimView *out);
 void func_002EA328(s32 status) __attribute__((noreturn)); /* never returns: the error exit */
 
 /* c_111500 */
-extern Handle *g_CacheSweepList[]; /* DEBT(TYPE): second pointer table of handles, sorted by Cache_SortSweepList */
+extern CacheEntry *g_CacheSweepList[]; /* the entries Cache_SweepBG may move, sorted by Cache_SortSweepList */
 extern char g_CacheAssertModuleName[], g_CacheNotFoundFmt[], g_CacheKindNameMot[], g_CacheAssertEmptyTypeName[], g_CacheKindNameChr[];
 char *ch_create_name(int v);
 void Cache_SortSweepList(int n, int desc);
 
-/* c_11D178: command writers (DEBT(NAME): argument names guessed) */
+/* GS register writers of sg_11D750.c */
 void Sg_GsXYOFFSET2(int x, int y);
 void Sg_GsXYOFFSET(int x, int y);
-void Sg_GsSCISSOR2(int a, int b, int c, int d);
-void Sg_GsSCISSOR(int a, int b, int c, int d);
+void Sg_GsSCISSOR2(int x0, int x1, int y0, int y1);
+void Sg_GsSCISSOR(int x0, int x1, int y0, int y1);
 void Sg_GsXYZF2(int x, int y);
 
-/* c_11C0B0: heap block helpers (DEBT(TYPE): prototypes inferred from the asm) */
-void *func_002EEFCC(void *dst, const void *source, int count);
+/* src/game/main/mem.c: heap block helpers */
+void *memmove(void *dst, const void *source, int count); /* memmove */
 void Sg_MemSetFree(R0Blk *blk);
 void *Sg_MemCache_SlideNextFree(void *mem);
 R0Blk *Sg_MemMergeFree(R0Blk *blk);

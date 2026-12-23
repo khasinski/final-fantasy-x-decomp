@@ -176,21 +176,21 @@ void Sg_PLightDefine(s32 idx, float x, float y, float z, float w, s32 a, s32 b, 
 
 void Ch_PLightSetEnable(Chr *chr, int v)
 {
-    chr->b194 = v;
+    chr->pointLightEnable = v;
 }
 
 s8 Ch_PLightGetEnable(Chr *chr)
 {
-    return chr->b194;
+    return chr->pointLightEnable;
 }
 
 void Ch_PLightSetEnableMask(Chr *chr, s32 val, s32 mask)
 {
-    chr->b194 = ((u8)chr->b194 & ~mask) | val;
+    chr->pointLightEnable = ((u8)chr->pointLightEnable & ~mask) | val;
 }
 
 float sqrtf(float);
-double func_002E8E60(double, double);
+double pow(double, double);
 
 void Ch_PLightCalc(Chr *chr)
 {
@@ -213,16 +213,16 @@ void Ch_PLightCalc(Chr *chr)
             float *c;
             float *dr;
 
-            v[0] = chr->v6D0.value.x - pl->x;
-            v[1] = chr->v6D0.value.y - pl->y;
-            v[2] = chr->v6D0.value.z - pl->z;
+            v[0] = chr->v6D0.x - pl->x;
+            v[1] = chr->v6D0.y - pl->y;
+            v[2] = chr->v6D0.z - pl->z;
             d = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
             att = pl->radius - d;
             if (att < 0.0f) {
                 continue;
             }
             if (pl->attenuation != 0.0f) {
-                att = (float)(1.0 - func_002E8E60((double)(1.0f - att / pl->radius), (double)pl->attenuation));
+                att = (float)(1.0 - pow((double)(1.0f - att / pl->radius), (double)pl->attenuation));
             } else {
                 att = 1.0f;
             }

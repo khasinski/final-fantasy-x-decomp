@@ -61,7 +61,7 @@ void TkMenuDrawSp3StretchD(TkSpr *a, int b, int c, int d);
 void TkMenuDrawSp3StretchRD(TkSpr *a, int b, int c, int d, int e);
 TkSpr *TkMenuGetTableEntry(u32 i, TkSpriteTable *tbl);
 void TkMenuDrawSp3(int a, int b, int c);
-extern struct S6Pt g_TkMn2MainPlatePos; /* s16 x, y (S6Pt, s6.h) */
+extern MenuPos g_TkMn2MainPlatePos;
 extern int g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1;
 extern s16 g_TkMn2MainPlateHeight;
 void TOMenuDrawYesNoWindow(Task *t);
@@ -70,7 +70,7 @@ void MenuItem_DrawRow(Task *t, int x, int y, int n, int b);
 void MenuSubCmd_DrawItems(Task *o);
 void TOMenuCtrlYesNoWindow(Task *o);
 void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int z);
-extern s16 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpTextOfsX, g_TOHelpTextOfsY; /* DEBT(NAME): two frame records {x, y, w, c0, c1} and an offset */
+extern s16 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpTextOfsX, g_TOHelpTextOfsY; /* separate variables: TOSeqGetRect and TOSeqGetPoint fill them one by one */
 extern int g_TOHelpWinColor0, g_TOHelpWinColor1, g_TOHelpPlateColor0, g_TOHelpPlateColor1;
 void *TOMenuDrawChrStatusPlate(void *list, int k, int x, int y);
 void *TOMenuDrawChrSmallPlate(void *list, int k, int x, int y);
@@ -114,8 +114,6 @@ extern V5Proc g_TkMenuWShopProcs, g_TkMenuIShopProcs;
 
 /* call a void(void) function through an int-returning type (caller compiled against an int prototype) */
 #define V5_INT0(f) EE_PROTO(int (*)(void), f) /* DEBT(TYPE) */
-#define V5_TkMn2SeqGetNum_int(n) (EE_PROTO(int (*)(const void *), TkMn2SeqGetNum)(n)) /* DEBT(TYPE): defined returning s16, these callers were compiled against int */
-#define V5_TkMn2DrawInitPacket_void() (EE_PROTO(void (*)(void), TkMn2DrawInitPacket)()) /* DEBT(TYPE): funcs.h declares int, this caller uses it as void */
 
 /* resource tables filled by the loaders (TkMn2GetStatusPos, TkMn2GetWShopPos, TkMn2GetIShopPos, ...) */
 extern char g_TkMn2WShopSeqRectWshplt[], g_TkMn2WShopSeqRectWshscrol[], g_TkMn2WShopSeqRectWgokei[], g_TkMn2WShopSeqRectWgokeiw[], g_TkMn2WShopSeqRectGomojiplt2[], g_TkMn2WShopSeqRectWmojiplt1[], g_TkMn2WShopSeqRectWmojiplt2[], g_TkMn2WShopSeqPosWshnmplt[], g_TkMn2WShopSeqPosWshnm[], g_TkMn2WShopSeqPosWsobipplt[], g_TkMn2WShopSeqPosWabplt[], g_TkMn2WShopSeqPosWshabplt[], g_TkMn2WShopSeqPosWgokeiw[], g_TkMn2WShopSeqPosWsobiplt[], g_TkMn2WShopSeqPosGomojiplt2[], g_TkMn2WShopSeqPosWgilshape1[], g_TkMn2WShopSeqPosWgilshape2[], g_TkMn2WShopSeqPosWgil1[], g_TkMn2WShopSeqPosWgil2[], g_TkMn2WShopSeqColWgokeiw[], g_TkMn2WShopSeqColWgilshape1[], g_TkMn2WShopSeqColWgilshape2[], g_TkMn2WShopSeqColWshplt1[], g_TkMn2WShopSeqColWshplt2[], g_TkMn2WShopSeqColMssgwind0[], g_TkMn2WShopSeqColMssgwind1[];

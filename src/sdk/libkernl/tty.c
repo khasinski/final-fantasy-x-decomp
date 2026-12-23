@@ -10,6 +10,18 @@ void deci2Putchar(int c);
 #include "ffx/platform_cd.h"
 #include "ffx/op_sif_ext.h"
 
+void RFU000_FullReset(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU000_FullReset);
+
+void ResetEE(void);
+INCLUDE_HASM("sdk/libkernl/tty", ResetEE);
+
+void SetGsCrt(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetGsCrt);
+
+void RFU003(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU003);
+
 void func_002F8000(int a);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8000);
 
@@ -438,7 +450,7 @@ long VSync2(void)
 }
 
 /* write(): only stdout/stderr */
-int func_002F8900(int fd, const void *buf, int n)
+int write(int fd, const void *buf, int n)
 {
     if ((fd == 1 || fd == 2) && (g_SceTtyInitFlag != 0 || (sceTtyInit() != 0 && (g_SceTtyInitFlag = 1) != 0))) {
         return sceTtyWrite(buf, n);
@@ -447,7 +459,7 @@ int func_002F8900(int fd, const void *buf, int n)
 }
 
 /* read(): only stdin, the console is opened on first use */
-int func_002F8980(int fd, void *buf, int n)
+int read(int fd, void *buf, int n)
 {
     if (fd == 0 && (g_SceTtyInitFlag != 0 || (sceTtyInit() != 0 && (g_SceTtyInitFlag = 1) != 0))) {
         return sceTtyRead(buf, n);
@@ -455,13 +467,13 @@ int func_002F8980(int fd, void *buf, int n)
     return -1;
 }
 
-int func_002F89F8(const char *path, int flags, int mode)
+int open(const char *path, int flags, int mode)
 {
-    func_002ED118()->_errno = 5;
+    *__errno() = 5;
     return -1;
 }
 
-int func_002F8A20(int a)
+int close(int a)
 {
     return -1;
 }
@@ -471,13 +483,13 @@ int func_002F8A28(void)
     return -1;
 }
 
-int func_002F8A30(int fd, long off, int whence)
+int lseek(int fd, long off, int whence)
 {
     return -1;
 }
 
 extern u32 g_SbrkCurrentPtr;
-u32 func_002F8A38(int a)
+u32 sbrk(int a)
 {
     int en, t;
     u32 end, ret;
@@ -493,7 +505,7 @@ u32 func_002F8A38(int a)
     }
     end = g_SbrkCurrentPtr + a;
     if (((u32(*)(void))EndOfHeap)() < end) {
-        func_002ED118()->_errno = 12;
+        *__errno() = 12;
         if (en) {
             EI();
         }
@@ -514,7 +526,7 @@ int isatty(int fd)
 
 int fstat(int fd, V7Stat *st)
 {
-    st->field48 = 0;
+    st->st_blksize = 0;
     st->st_mode = 0x2000;
     return 0;
 }
@@ -534,13 +546,13 @@ int kill(int a, int b)
 
 int func_002F8B38(void)
 {
-    func_002ED118()->_errno = 5;
+    *__errno() = 5;
     return -1;
 }
 
 int func_002F8B60(void)
 {
-    func_002ED118()->_errno = 5;
+    *__errno() = 5;
     return -1;
 }
 

@@ -68,8 +68,8 @@ void op_oef2_tex_clut_ovl_clear(u32 mask);
 void op_vram_clear(s32, s32);
 int opus_chr_handle_count(void);
 void opd_camera_change(int a);
-double func_002E9290(double a);
-double func_002ED038(float a);
+double sqrt(double a);
+double fptodp(float a);
 extern u32 g_OpPad1State;
 extern float g_OpuDebugCamDist;
 extern float g_OpuDebugCamHeight;
@@ -141,260 +141,258 @@ void opu_debug_check(void)
 
     if (pad[0] & 0x20 && pad[2] & 0x40) {
         func_206A6B0();
-        goto tail; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
+    } else {
+        mode = 0;
+        reload = 0;
+        if (hw->h40 & OP_TEST_EXTRA) {
+            mode = 1;
+        }
+        obj0 = D_0054D5E8[0];
+        obj1 = D_0054D5E8[1];
+        if (obj0 == 0) {
+            return;
+        }
 
-    mode = 0;
-    reload = 0;
-    if (hw->h40 & OP_TEST_EXTRA) {
-        mode = 1;
-    }
-    obj0 = D_0054D5E8[0];
-    obj1 = D_0054D5E8[1];
-    if (obj0 == 0) {
-        return;
-    }
-
-    if (!(pad[0] & 0x30)) {
-        if (pad[0] & 0x800) {
-            if (pad[2] & 0x100) {
-                obj0->callbacks->pool.releaseParticles(0);
-                if (obj1 != 0) {
-                    obj1->callbacks->pool.releaseParticles(0);
+        if (!(pad[0] & 0x30)) {
+            if (pad[0] & 0x800) {
+                if (pad[2] & 0x100) {
+                    obj0->callbacks->pool.releaseParticles(0);
+                    if (obj1 != 0) {
+                        obj1->callbacks->pool.releaseParticles(0);
+                    }
+                    opu_test_data_read(mode);
+                    if (hw->b4 != 0) {
+                        reload = 1;
+                    }
+                    goto do_reload; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
-                opu_test_data_read(mode);
-                if (hw->b4 != 0) {
-                    reload = 1;
-                }
-                goto do_reload; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
-        } else if (pad[2] & 0x100) {
-            reload = 1;
+            } else if (pad[2] & 0x100) {
+                reload = 1;
 do_reload:
-            func_206C380();
-            flag = 1;
-            opus_ffxfocus_free_thunk(obj0);
-            func_2069D88();
-            op_oef2_tex_clut_ovl_clear(0xFFFFFFFFU);
-            if (hw->h40 & OP_TEST_EXTRA) {
-                op_vram_clear(0x3400, 0x800);
-            }
-            DBG.b0 = 0;
-            DBG.b1 = 0;
-            DBG.hA = 0;
-            DBG.w40 = 0;
-            {
-                u8 *cs = (u8 *)owu_chr_status;
-                for (i = 0; i < 0xF0; i++, cs += 0x20) {
-                    cs[0x14] = 0xFF;
-                    cs[0x15] = 0xFF;
+                func_206C380();
+                flag = 1;
+                opus_ffxfocus_free_thunk(obj0);
+                func_2069D88();
+                op_oef2_tex_clut_ovl_clear(0xFFFFFFFFU);
+                if (hw->h40 & OP_TEST_EXTRA) {
+                    op_vram_clear(0x3400, 0x800);
                 }
-            }
-            {
-                struct Oef2Hdr *h0 = g_OpusHandlePool.cur;
-                opu_et_init();
-                obj0 = D_0054D5E8[0];
-                obj0->callbacks = &g_OpusCallbacks;
-                op_et_battle_init(h0);
-                op_et_ffx_init(g_OpusHandlePool.encounter);
-            }
-            if (!(hw->h40 & 0xFE) && (hw->h40 & OP_TEST_BATTLE) && reload != 0) {
-                opu_et_unit(g_OpusHandlePool.cur, 0, hw->battleIndex, -2);
-            }
-            if ((hw->h40 & OP_TEST_ENCOUNTER) && reload != 0 && hw->encounterIndex != 0) {
-                opu_et_unit(hw->encounter.header, 0, hw->encounterIndex, -3);
-            }
-            if (hw->h40 & OP_TEST_MONSTER) {
-                op_et_monster_init(0, -1);
-                if (reload != 0 && hw->monsterIndex != 0) {
-                    opu_et_unit(hw->monster.header, 0, hw->monsterIndex, -3);
+                DBG.b0 = 0;
+                DBG.b1 = 0;
+                DBG.hA = 0;
+                DBG.w40 = 0;
+                {
+                    u8 *cs = (u8 *)owu_chr_status;
+                    for (i = 0; i < 0xF0; i++, cs += 0x20) {
+                        cs[0x14] = 0xFF;
+                        cs[0x15] = 0xFF;
+                    }
                 }
-            }
-            if (hw->h40 & OP_TEST_WEAPON) {
-                op_et_weapon_init(hw->weapon.header, 0);
-                if (reload != 0 && hw->weaponIndex != 0) {
-                    opu_et_unit(hw->weapon.header, 0, hw->weaponIndex, -3);
+                {
+                    struct Oef2Hdr *h0 = g_OpusHandlePool.cur;
+                    opu_et_init();
+                    obj0 = D_0054D5E8[0];
+                    obj0->callbacks = &g_OpusCallbacks;
+                    op_et_battle_init(h0);
+                    op_et_ffx_init(g_OpusHandlePool.encounter);
                 }
+                if (!(hw->h40 & 0xFE) && (hw->h40 & OP_TEST_BATTLE) && reload != 0) {
+                    opu_et_unit(g_OpusHandlePool.cur, 0, hw->battleIndex, -2);
+                }
+                if ((hw->h40 & OP_TEST_ENCOUNTER) && reload != 0 && hw->encounterIndex != 0) {
+                    opu_et_unit(hw->encounter.header, 0, hw->encounterIndex, -3);
+                }
+                if (hw->h40 & OP_TEST_MONSTER) {
+                    op_et_monster_init(0, -1);
+                    if (reload != 0 && hw->monsterIndex != 0) {
+                        opu_et_unit(hw->monster.header, 0, hw->monsterIndex, -3);
+                    }
+                }
+                if (hw->h40 & OP_TEST_WEAPON) {
+                    op_et_weapon_init(hw->weapon.header, 0);
+                    if (reload != 0 && hw->weaponIndex != 0) {
+                        opu_et_unit(hw->weapon.header, 0, hw->weaponIndex, -3);
+                    }
+                }
+                if (obj1 != 0) {
+                    OpusCallbacks *vt = obj1->callbacks;
+                    OpusPoolCallbacks *pool = &vt->pool;
+                    s8 saved = DBG.b15;
+                    DBG.b15 = 0;
+                    pool->f4C(0);
+                    vt->effect.start(DBG.w34);
+                    pool->f5C(0);
+                    DBG.b15 = saved;
+                }
+                goto tail; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
+
             if (obj1 != 0) {
-                OpusCallbacks *vt = obj1->callbacks;
-                OpusPoolCallbacks *pool = &vt->pool;
-                s8 saved = DBG.b15;
-                DBG.b15 = 0;
-                pool->f4C(0);
-                vt->effect.start(DBG.w34);
-                pool->f5C(0);
-                DBG.b15 = saved;
+                obj0 = obj1;
             }
-            goto tail; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (pad[2] & 0x800) {
+                flag = 1;
+                DBG.b0 = ~DBG.b0;
+            }
+            if ((s8)DBG.b0 == 0) {
+                DBG.b1 = 0;
+                p3 = pad[3];
+            } else {
+                p3 = pad[3];
+                DBG.b1 = -1;
+                if (p3 & 0x80) {
+                    DBG.b1 = 0;
+                }
+            }
+            {
+                s16 idx = DBG.h6;
+                if (p3 & 0x1) {
+                    idx--;
+                    if (idx < 0) {
+                        idx = obj0->cur_used - 1;
+                    }
+                }
+                if (p3 & 0x2) {
+                    idx++;
+                    if (idx >= obj0->cur_used) {
+                        idx = 0;
+                    }
+                }
+                DBG.h6 = idx;
+            }
         }
 
         if (obj1 != 0) {
             obj0 = obj1;
         }
-        if (pad[2] & 0x800) {
-            flag = 1;
-            DBG.b0 = ~DBG.b0;
-        }
-        if ((s8)DBG.b0 == 0) {
-            DBG.b1 = 0;
-            p3 = pad[3];
-        } else {
-            p3 = pad[3];
-            DBG.b1 = -1;
-            if (p3 & 0x80) {
-                DBG.b1 = 0;
+        if (pad[0] & 0x10) {
+            p2 = pad[2];
+            if (p2 & 0x80) {
+                DBG.bC = ~DBG.bC;
+            }
+            if (p2 & 0x20) {
+                DBG.h8 = (DBG.h8 + 1) & 1;
+            }
+            if (p2 & 0x40) {
+                DBG.bE = ~(u8)DBG.bE;
+                opd_camera_change(DBG.bE);
             }
         }
+
         {
+            s16 bank = (s16)DBG.h8;
             s16 idx = DBG.h6;
-            if (p3 & 0x1) {
-                idx--;
-                if (idx < 0) {
-                    idx = obj0->cur_used - 1;
+            s16 *tbl = obj0->slots.lists[bank];
+            s16 slot = tbl[idx];
+            if (slot >= 0) {
+                ScriptSub *sub = &obj0->slots.subs[slot];
+                if (pad[0] & 0x20) {
+                    p3 = pad[3];
+                    if (p3 & 0x8000) sub->params[1].xyz[0] -= 8.0f;
+                    if (p3 & 0x2000) sub->params[1].xyz[0] += 8.0f;
+                    if (p3 & 0x1000) sub->params[1].xyz[1] -= 8.0f;
+                    if (p3 & 0x4000) sub->params[1].xyz[1] += 8.0f;
+                    if (p3 & 0x0004) sub->params[1].xyz[2] -= 8.0f;
+                    if (p3 & 0x0008) sub->params[1].xyz[2] += 8.0f;
+                    if (p3 & 0x0001) sub->params[1].w -= 8.0f;
+                    if (p3 & 0x0002) sub->params[1].w += 8.0f;
+                }
+                if (pad[0] & 0x10) {
+                    if (pad[3] & 0x8000) sub->params[0].xyz[0] -= 16.0f;
+                    if (pad[3] & 0x2000) sub->params[0].xyz[0] += 16.0f;
+                    if (pad[3] & 0x1000) sub->params[0].xyz[1] -= 16.0f;
+                    if (pad[3] & 0x4000) sub->params[0].xyz[1] += 16.0f;
+                    if (pad[3] & 0x0004) sub->params[0].xyz[2] -= 16.0f;
+                    if (pad[3] & 0x0008) sub->params[0].xyz[2] += 16.0f;
+                    if (pad[3] & 0x0001) sub->params[0].w -= 16.0f;
+                    if (pad[3] & 0x0002) sub->params[0].w += 16.0f;
                 }
             }
-            if (p3 & 0x2) {
-                idx++;
-                if (idx >= obj0->cur_used) {
-                    idx = 0;
-                }
-            }
-            DBG.h6 = idx;
         }
-    }
 
-    if (obj1 != 0) {
-        obj0 = obj1;
-    }
-    if (pad[0] & 0x10) {
-        p2 = pad[2];
-        if (p2 & 0x80) {
-            DBG.bC = ~DBG.bC;
-        }
-        if (p2 & 0x20) {
-            DBG.h8 = (DBG.h8 + 1) & 1;
-        }
-        if (p2 & 0x40) {
-            DBG.bE = ~(u8)DBG.bE;
-            opd_camera_change(DBG.bE);
-        }
-    }
+        if (DBG.w18 != 0) {
+            if (!(pad[0] & 0x10)) {
+                if (!(pad[0] & 0x20)) {
+                    float step = 1.0f;
+                    s32 astep = 0x10;
+                    float angle;
 
-    {
-        s16 bank = (s16)DBG.h8;
-        s16 idx = DBG.h6;
-        s16 *tbl = obj0->slots.lists[bank];
-        s16 slot = tbl[idx];
-        if (slot >= 0) {
-            ScriptSub *sub = &obj0->slots.subs[slot];
-            if (pad[0] & 0x20) {
-                p3 = pad[3];
-                if (p3 & 0x8000) sub->params[1].xyz[0] -= 8.0f;
-                if (p3 & 0x2000) sub->params[1].xyz[0] += 8.0f;
-                if (p3 & 0x1000) sub->params[1].xyz[1] -= 8.0f;
-                if (p3 & 0x4000) sub->params[1].xyz[1] += 8.0f;
-                if (p3 & 0x0004) sub->params[1].xyz[2] -= 8.0f;
-                if (p3 & 0x0008) sub->params[1].xyz[2] += 8.0f;
-                if (p3 & 0x0001) sub->params[1].w -= 8.0f;
-                if (p3 & 0x0002) sub->params[1].w += 8.0f;
-            }
-            if (pad[0] & 0x10) {
-                if (pad[3] & 0x8000) sub->params[0].xyz[0] -= 16.0f;
-                if (pad[3] & 0x2000) sub->params[0].xyz[0] += 16.0f;
-                if (pad[3] & 0x1000) sub->params[0].xyz[1] -= 16.0f;
-                if (pad[3] & 0x4000) sub->params[0].xyz[1] += 16.0f;
-                if (pad[3] & 0x0004) sub->params[0].xyz[2] -= 16.0f;
-                if (pad[3] & 0x0008) sub->params[0].xyz[2] += 16.0f;
-                if (pad[3] & 0x0001) sub->params[0].w -= 16.0f;
-                if (pad[3] & 0x0002) sub->params[0].w += 16.0f;
-            }
-        }
-    }
-
-    if (DBG.w18 != 0) {
-        if (!(pad[0] & 0x10)) {
-            if (!(pad[0] & 0x20)) {
-                float step = 1.0f;
-                s32 astep = 0x10;
-                float angle;
-
-                if (pad[0] & 0x40) {
-                    step = 8.0f;
-                    astep = 0x80;
-                }
-                if (pad[0] & 0x80) {
-                    if (pad[0] & 0x8000) g_OpuDebugCamTarget.x -= step;
-                    if (pad[0] & 0x2000) g_OpuDebugCamTarget.x += step;
-                    if (pad[0] & 0x1000) g_OpuDebugCamTarget.y -= step;
-                    if (pad[0] & 0x4000) g_OpuDebugCamTarget.y += step;
-                    if (pad[0] & 0x0004) g_OpuDebugCamTarget.z -= step;
-                    if (pad[0] & 0x0008) g_OpuDebugCamTarget.z += step;
-                } else {
-                    if (pad[0] & 0x8000) g_OpuDebugCamDist -= step;
-                    if (pad[0] & 0x2000) g_OpuDebugCamDist += step;
-                    if (pad[0] & 0x1000) g_OpuDebugCamHeight -= step;
-                    if (pad[0] & 0x4000) g_OpuDebugCamHeight += step;
-                    if (pad[0] & 0x0004) g_OpuDebugCamAngle -= astep;
-                    if (pad[0] & 0x0008) g_OpuDebugCamAngle += astep;
-                }
-                if (pad[0] & 0x80) {
-                    if (pad[3] & 0x2) {
-                        DBG.b3E += 1;
-                        goto do_tgt; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    if (pad[0] & 0x40) {
+                        step = 8.0f;
+                        astep = 0x80;
                     }
-                    if (pad[3] & 0x1) {
-                        float dx, dz;
-                        DBG.b3E += 1;
+                    if (pad[0] & 0x80) {
+                        if (pad[0] & 0x8000) g_OpuDebugCamTarget.x -= step;
+                        if (pad[0] & 0x2000) g_OpuDebugCamTarget.x += step;
+                        if (pad[0] & 0x1000) g_OpuDebugCamTarget.y -= step;
+                        if (pad[0] & 0x4000) g_OpuDebugCamTarget.y += step;
+                        if (pad[0] & 0x0004) g_OpuDebugCamTarget.z -= step;
+                        if (pad[0] & 0x0008) g_OpuDebugCamTarget.z += step;
+                    } else {
+                        if (pad[0] & 0x8000) g_OpuDebugCamDist -= step;
+                        if (pad[0] & 0x2000) g_OpuDebugCamDist += step;
+                        if (pad[0] & 0x1000) g_OpuDebugCamHeight -= step;
+                        if (pad[0] & 0x4000) g_OpuDebugCamHeight += step;
+                        if (pad[0] & 0x0004) g_OpuDebugCamAngle -= astep;
+                        if (pad[0] & 0x0008) g_OpuDebugCamAngle += astep;
+                    }
+                    if (pad[0] & 0x80) {
+                        if (pad[3] & 0x2) {
+                            DBG.b3E += 1;
+                            goto do_tgt; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        }
+                        if (pad[3] & 0x1) {
+                            float dx, dz;
+                            DBG.b3E += 1;
 do_tgt:
-                        i = opus_chr_handle_count();
-                        if (DBG.b3E < 0) {
-                            DBG.b3E = i - 1;
+                            i = opus_chr_handle_count();
+                            if (DBG.b3E < 0) {
+                                DBG.b3E = i - 1;
+                            }
+                            if (DBG.b3E >= i) {
+                                DBG.b3E = 0;
+                            }
+                            i = (sptr)opd_target_handle_by_index(DBG.b3E);
+                            if (i != 0) {
+                                float pos[4];
+                                Ch_OptposGet((Chr *)i, 0, pos);
+                                op_xyz_scale(&g_OpuDebugCamTarget.x, pos, 1.0f);
+                                DBG.b45 = opus_chr_draw_index_nth(DBG.b3E);
+                            }
+                            angle = g_OpuDebugCamTarget.y;
+                            angle -= g_OpuDebugCamPos.y;
+                            {
+                                float bx = g_OpuDebugCamPos.x;
+                                dx = g_OpuDebugCamTarget.x;
+                                dx -= bx;
+                            }
+                            dz = g_OpuDebugCamTarget.z - g_OpuDebugCamPos.z;
+                            angle = angle * angle;
+                            dx = dx * dx;
+                            {
+                                float t = dx + angle;
+                                angle = t;
+                            }
+                            angle += dz * dz;
+                            dx = (float)sqrt((double)angle);
+                            if (dx >= (float)hw->maxCameraDistance) {
+                                dx = (float)hw->maxCameraDistance;
+                            }
+                            g_OpuDebugCamDist = dx;
                         }
-                        if (DBG.b3E >= i) {
-                            DBG.b3E = 0;
-                        }
-                        i = (sptr)opd_target_handle_by_index(DBG.b3E);
-                        if (i != 0) {
-                            float pos[4];
-                            Ch_OptposGet((Chr *)i, 0, pos);
-                            op_xyz_scale(&g_OpuDebugCamTarget.x, pos, 1.0f);
-                            DBG.b45 = opus_chr_draw_index_nth(DBG.b3E);
-                        }
-                        angle = g_OpuDebugCamTarget.y;
-                        angle -= g_OpuDebugCamPos.y;
-                        {
-                            float bx = g_OpuDebugCamPos.x;
-                            dx = g_OpuDebugCamTarget.x;
-                            dx -= bx;
-                        }
-                        dz = g_OpuDebugCamTarget.z - g_OpuDebugCamPos.z;
-                        angle = angle * angle;
-                        dx = dx * dx;
-                        {
-                            float t = dx + angle;
-                            angle = t;
-                        }
-                        angle += dz * dz;
-                        (void)func_002ED038(angle);
-                        dx = (float)func_002E9290((double)angle);
-                        if (dx >= (float)hw->maxCameraDistance) {
-                            dx = (float)hw->maxCameraDistance;
-                        }
-                        g_OpuDebugCamDist = dx;
                     }
+                    angle = 3.141592f;
+                    angle = (float)g_OpuDebugCamAngle * angle;
+                    angle /= 2048.0f;
+                    g_OpuDebugCamPos.z = (float)(sin((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.z);
+                    g_OpuDebugCamPos.y = g_OpuDebugCamHeight;
+                    g_OpuDebugCamPos.x = (float)(cos((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.x);
+                    g_OpuDebugCamDir.x = g_OpuDebugCamTarget.x - g_OpuDebugCamPos.x;
+                    g_OpuDebugCamDir.y = g_OpuDebugCamTarget.y - g_OpuDebugCamPos.y;
+                    g_OpuDebugCamDir.z = g_OpuDebugCamTarget.z - g_OpuDebugCamPos.z;
+                    MsCameraSetRect(DBG.w18, 1, (void *)&g_OpuDebugCamPos);
+                    MsCameraSetRect(DBG.w18, 0, (void *)&g_OpuDebugCamTarget);
                 }
-                angle = 3.141592f;
-                angle = (float)g_OpuDebugCamAngle * angle;
-                angle /= 2048.0f;
-                g_OpuDebugCamPos.z = (float)(func_002E8278((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.z);
-                g_OpuDebugCamPos.y = g_OpuDebugCamHeight;
-                g_OpuDebugCamPos.x = (float)(func_002E7B28((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.x);
-                g_OpuDebugCamDir.x = g_OpuDebugCamTarget.x - g_OpuDebugCamPos.x;
-                g_OpuDebugCamDir.y = g_OpuDebugCamTarget.y - g_OpuDebugCamPos.y;
-                g_OpuDebugCamDir.z = g_OpuDebugCamTarget.z - g_OpuDebugCamPos.z;
-                MsCameraSetRect(DBG.w18, 1, (void *)&g_OpuDebugCamPos);
-                MsCameraSetRect(DBG.w18, 0, (void *)&g_OpuDebugCamTarget);
             }
         }
     }
@@ -599,7 +597,6 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
     ScriptSub *sub = th->sub;
     int v;
     int target;
-    int ofs;
     float f;
 
     switch (th->flags & 0xF000) {
@@ -607,8 +604,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         if ((s16)pc[1] <= op_irandom_p(0x100)) {
             pc += 3;
         } else {
-            ofs = (s16)pc[2];
-            goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+            pc = opusJumpAt(pc, 2);
         }
         break;
     case 0x1000:
@@ -620,8 +616,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         if (v != (s16)pc[1]) {
             pc += 3;
         } else {
-            ofs = (s16)pc[2];
-            goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+            pc = opusJumpAt(pc, 2);
         }
         break;
     case 0x2000:
@@ -633,22 +628,19 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         if (v == (s16)pc[1]) {
             pc += 3;
         } else {
-            ofs = (s16)pc[2];
-            goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+            pc = opusJumpAt(pc, 2);
         }
         break;
     case 0x3000:
         if (th->inBattle != 0 && MsCheckChrDisableMove(sub->characterId) != 0) {
-            ofs = (s16)pc[1];
-            goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+            pc = opusJumpAt(pc, 1);
         } else {
             pc += 2;
         }
         break;
     case 0x4000:
         if (th->inBattle != 0 && MsCheckChrDisableJump(sub->characterId) != 0) {
-            ofs = (s16)pc[1];
-            goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+            pc = opusJumpAt(pc, 1);
         } else {
             pc += 2;
         }
@@ -661,15 +653,13 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
             if (v != target) {
                 pc += 4;
             } else {
-                ofs = (s16)pc[3];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 3);
             }
         } else {
             if (v == target) {
                 pc += 4;
             } else {
-                ofs = (s16)pc[3];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 3);
             }
         }
         break;
@@ -689,15 +679,13 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
             if (v != target) {
                 pc += 3;
             } else {
-                ofs = (s16)pc[2];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 2);
             }
         } else {
             if (v == target) {
                 pc += 3;
             } else {
-                ofs = (s16)pc[2];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 2);
             }
         }
         break;
@@ -708,13 +696,11 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
             if (v == 0) {
                 pc += 2;
             } else {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 1);
             }
         } else {
             if (v == 0) {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 1);
             } else {
                 pc += 2;
             }
@@ -742,24 +728,21 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         switch (th->flags & 0xF00) {
         case 0x000:
             if (f < 0.4f) {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 1);
             } else {
                 pc += 2;
             }
             break;
         case 0x200:
             if (f >= 0.4f && f < 1.2f) {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 1);
             } else {
                 pc += 2;
             }
             break;
         case 0x400:
             if (f >= 1.2f) {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 1);
             } else {
                 pc += 2;
             }
@@ -770,8 +753,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         f = Sg_GetSuimen();
         Ch_OptposGet((Chr *)owu_chr_hd[sub->characterId], 1, th);
         if (f <= th->result.vectors[0].y) {
-            ofs = (s16)pc[1];
-            goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+            pc = opusJumpAt(pc, 1);
         } else {
             pc += 2;
         }
@@ -781,13 +763,11 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
             if ((owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) != 0) {
                 pc += 2;
             } else {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 1);
             }
         } else {
             if ((owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) != 0) {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 1);
             } else {
                 pc += 2;
             }
@@ -796,8 +776,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
     case 0xE000: {
         OpEffectStatus *e = &owu_eff_status[sub->effectIndex];
         if (e->sources[0] == sub->characterId) {
-            ofs = (s16)pc[1];
-            goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+            pc = opusJumpAt(pc, 1);
         } else {
             pc += 2;
         }
@@ -807,25 +786,19 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         v = (s16)(th->flags & 0x800);
         if (g_OpDebugMode != 0) {
             if (v == 0) {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                pc = opusJumpAt(pc, 1);
             } else {
                 pc += 2;
             }
         } else {
-            if (v != 0) {
-                ofs = (s16)pc[1];
-                goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
-            } else {
+            if (v == 0) {
                 pc += 2;
+            } else {
+                pc = opusJumpAt(pc, 1);
             }
         }
         break;
     }
-    goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
-do_jump:
-    pc = (u16 *)((char *)pc + ofs);
-done:
     return pc;
 }
 
@@ -866,7 +839,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x2000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         if (sub->characterId < 8) {
             pc = opusJumpAt(pc, 1);
         } else {
@@ -910,26 +883,18 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
             idx = opus_get_chr_status_index(owu_chr_hd[e->targets[i]], 0, 0);
             if (idx >= 0) {
                 re = &owu_chr_status[idx];
+                /* one test per key: the compiler folds a condition with || into range tests */
                 if (re->key == 0x10B2) {
-                    goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
+                } else if (re->key == 0x10B3) {
+                } else if (re->key == 0x10B4) {
+                } else if (re->key == 0x1121) {
+                } else if (re->key == 0x1122) {
+                } else if (re->key == 0x1123) {
+                } else {
+                    continue;
                 }
-                if (re->key == 0x10B3) {
-                    goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                if (re->key == 0x10B4) {
-                    goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                if (re->key == 0x1121) {
-                    goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                if (re->key == 0x1122) {
-                    goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                if (re->key == 0x1123) {
-do_jump:
-                    pc = opusJumpAt(pc, 1);
-                    goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
+                pc = opusJumpAt(pc, 1);
+                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
         pc += 2;
@@ -942,7 +907,7 @@ do_jump:
         }
         break;
     case 0x6000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         idx = opus_get_chr_status_index(owu_chr_hd[sub->characterId], 0, 0);
         re = &owu_chr_status[idx];
         if (re->statusFlags & OP_STATUS_STONE) {
@@ -1051,16 +1016,15 @@ Chr *AtelGetCharHandleFromBindPC2(int id);
 
 u16 *opu_en_lock(ScriptThread *th, u16 *pc)
 {
-    register int off __asm__("$4");
-    register OpCharacterStatus *re __asm__("$2");
-    register u8 v __asm__("$5");
     ScriptSub *sub = th->sub;
     OpEffectStatus *e = &owu_eff_status[sub->effectIndex];
+    OpCharacterStatus *re;
     Chr *w;
+    u8 v;
     s16 id;
 
     switch (((s16)th->flags & 0xF000) >> 12) {
-    case 0: {
+    case 0:
         v = e->targets[0];
         if (v == 0xFF) {
             v = e->sources[0];
@@ -1068,7 +1032,6 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
         sub->characterId = v;
         pc += 1;
         break;
-    }
     case 1:
         if (th->inBattle != 0) {
             v = (u8)pc[1];
@@ -1080,14 +1043,12 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
         break;
     case 3:
         if (g_OpDebugMode != 0) {
-            u8 cid = (u8)pc[1];
-            if (owu_chr_hd[cid] == 0) {
+            v = (u8)pc[1];
+            if (owu_chr_hd[v] == 0) {
                 int i = opus_get_chr_status_index(opd_target_handle_by_index(0), 0, 0);
                 v = owu_chr_status[i].characterIndex;
-                sub->characterId = v;
-            } else {
-                sub->characterId = cid;
             }
+            sub->characterId = v;
         }
         pc += 2;
         break;
@@ -1103,9 +1064,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
         id = pc[1];
         idx = opus_get_chr_status_index_by_chrno(id);
         if (idx >= 0) {
-            off = idx * sizeof(OpCharacterStatus);
-            re = (OpCharacterStatus *)((u8 *)owu_chr_status + off);
-            __asm__("" : "+r"(re)); /* DEBT(ORDER): finish the character-number lookup before loading the index. */
+            re = &owu_chr_status[idx];
             sub->characterId = re->characterIndex;
         } else {
             DebugPrintf(g_OpuEnLockNoChrNoFmt, id);
@@ -1135,9 +1094,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
         } else {
             int idx = opus_get_chr_status_index(w, 0, 0);
             if (idx >= 0) {
-                off = idx * sizeof(OpCharacterStatus);
-                re = (OpCharacterStatus *)((u8 *)owu_chr_status + off);
-                __asm__("" : "+r"(re)); /* DEBT(ORDER): finish the handle lookup before loading the index. */
+                re = &owu_chr_status[idx];
                 sub->characterId = re->characterIndex;
             } else {
                 DebugPrintf(g_OpuEnLockNoWeaponHandleMsg);

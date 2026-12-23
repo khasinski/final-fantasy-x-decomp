@@ -142,9 +142,9 @@ void func_00256278(void);
 int *abmap_copy_words(int *dst, int *src, int n);
 int *abmap_fill_words(void *dst, int val, int n); /* word fill */
 int abmap_strlen(char *s);
-int abmap_get_node_cell(WorkEnt *e);
-void abmap_set_node_cell(WorkEnt *e);
-void abmap_set_link_cells(WorkEnt2 *r);
+int abmap_get_node_cell(AbmNode *e);
+void abmap_set_node_cell(AbmNode *e);
+void abmap_set_link_cells(AbmLink *r);
 void abmap_alloc_gif_buffers(void);
 void abmap_free_gif_buffers(void);
 int abmap_special_sphere_select_check(int special, int node, AbmNodeParam *param, int ch);
@@ -196,7 +196,7 @@ void abmap_start_window_shrink(int slot);
 void abmap_restore_window_rect(int slot);
 void abmap_open_activate_menu(void);
 void abmap_enter_activate_state(void);
-int abmCalcChrMoveCurMoveCheck(WorkEnt *p);
+int abmCalcChrMoveCurMoveCheck(AbmNode *p);
 void AbmapPadStartSlideOut(int slot);
 void AbmapPadStartSlideIn(int slot);
 void AbmapCallActiveUpdate(void);
@@ -273,7 +273,6 @@ void pppDrawSpriteCon(ScriptWork *base, T6_PrEnt *ctx);
 void pppDrawSpriteDes(void);
 void pppDrawMdlCameraCon(ScriptWork *base, T6_PrEnt *ctx);
 void pppDrawMdlCameraDes(void);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
 SysVt *GetCD(void);
 int cd_file_sector(int index);
 void cd_decode_data(CdReadRequest *rec);
@@ -283,9 +282,9 @@ void Thunk_hdd_ReadModuleFiles(void);
 void rcbgPSimClearOMD(void *a);
 int MsSetCountryName(char *s);
 void MsInitChrAbilityMap(void);
-void *TOAddPktCommandIconName(void *list, int id, int x, int y, int d); /* DEBT(TYPE): was u8 *, returns the display-list cursor */
-void *TOAdpMenuIconItemAbmap(void *list, int id, int x, int y, int d); /* DEBT(TYPE): was u8 *, returns the display-list cursor */
-SysIf *MenuMain_GetTask(void);
+void *TOAddPktCommandIconName(void *list, int id, int x, int y, int d); /* returns the display-list cursor */
+void *TOAdpMenuIconItemAbmap(void *list, int id, int x, int y, int d); /* returns the display-list cursor */
+struct SaTaskGroup *MenuMain_GetTask(void);
 int TkMenuGetImportantCounter(void);
 int Sqs_CallRpc(int a, int b);
 int sceSifSetDma(SifDmaTransfer *dma, int count);
@@ -308,7 +307,7 @@ void abmap_draw_mes_font_rgba(u8 *text, int x, int y, int style, int r, int g, i
 void abmap_draw_notice(u8 *text);
 void abmap_draw_mes_font_clut(u8 *text, int b, int c, int d);
 void abmap_draw_value_right(int val, int x, int y, int z);
-int AbmapItemAddNodeEffect(WorkEnt *e, AbmSphereRequest *req);
+int AbmapItemAddNodeEffect(AbmNode *e, AbmSphereRequest *req);
 int AbmapItemUsableAt(int ch, int idx, int id);
 void eiAbmParaGet(int a);
 float abmap_get_icon_radius(int a);

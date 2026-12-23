@@ -28,9 +28,8 @@ void EgoTgts64_init_random(EgoTgtsInit64 *arg)
         parent->last = &group->node;
         parent->count++;
     }
-    /* DEBT(ORDER): Store the context before loading the source ID. */
-    *(void * volatile *)&group->context = arg->context;
-    group->sourceId = *(volatile int *)&arg->sourceId;
+    group->context = arg->context;
+    group->sourceId = arg->sourceId;
     group->flags = arg->flags;
     group->ids = MsGetTargetRandomList(group->sourceId, &group->count, 1);
     for (i = 0; i < group->count; i++) {

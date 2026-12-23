@@ -183,7 +183,7 @@ s32 Native_0116_WorkerQueueOneCycle(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     s32 v = AtelPopStackInteger(a, ctx);
     Actor *e = AtelGetBasicWork(v);
 
-    e->flags34.bits.queuedCycles = 1;
+    e->flags34.b.queuedCycles = 1;
     return v;
 }
 
@@ -192,7 +192,7 @@ s32 Native_0118_WorkerQueueTwoCycles(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     s32 v = AtelPopStackInteger(a, ctx);
     Actor *e = AtelGetBasicWork(v);
 
-    e->flags34.bits.queuedCycles = 2;
+    e->flags34.b.queuedCycles = 2;
     return v;
 }
 
@@ -201,8 +201,8 @@ s32 Native_0117_WorkerQueueCyclePropagate(Actor *a, AtelOpState *op, ScriptCtx *
     s32 v = AtelPopStackInteger(a, ctx);
     Actor *e = AtelGetBasicWork(v);
 
-    e->flags34.bits.propagateCycle = 1;
-    e->flags34.bits.queuedCycles = 1;
+    e->flags34.b.propagateCycle = 1;
+    e->flags34.b.queuedCycles = 1;
     return v;
 }
 

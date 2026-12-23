@@ -80,17 +80,8 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
         pc += 1;
         break;
     case 0x5000:
-        {
-            s32 o2;
-            float *p1;
-            float *p2;
-            r2 = pc[1];
-            o2 = pc[2];
-            p1 = OPUS_FLOAT_AT(sub, r2);
-            a1 = (s32)*p1;
-            p2 = OPUS_FLOAT_AT(sub, o2);
-            f = *p2;
-        }
+        a1 = (s32)*OPUS_FLOAT_AT(sub, pc[1]);
+        f = *OPUS_FLOAT_AT(sub, pc[2]);
         goto set_alpha; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x1000:
         f = (float)pc[2];
@@ -135,7 +126,6 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
     }
     return (u16 *)pc;
 }
-
 
 void opus_chara_rgba_set(Chr *a0, int a1, s32 a2)
 {
@@ -328,18 +318,18 @@ u16 *opu_ffxlight(ScriptThread *o, u16 *instruction)
 }
 
 void opus_ffxfocus_free(void) {
-    if (D_00703FF0.flag8) {
-        Sg_EnFocus(D_00703FF0.val9);
-        D_00703FF0.flag8 = 0;
+    if (D_00703FF0.hasSavedFocus) {
+        Sg_EnFocus(D_00703FF0.savedFocus);
+        D_00703FF0.hasSavedFocus = 0;
     }
 }
 
 void opus_ffxfocus_off(void) {
     s32 v = Sg_EnFocus(0);
 
-    if (!D_00703FF0.flag8) {
-        D_00703FF0.val9 = v;
-        D_00703FF0.flag8 = 1;
+    if (!D_00703FF0.hasSavedFocus) {
+        D_00703FF0.savedFocus = v;
+        D_00703FF0.hasSavedFocus = 1;
     }
 }
 
@@ -362,10 +352,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
     u16 flags = o->flags;
     u32 mask = 0x80000000U;
     Oef2Hdr *src = o->pool.resources[t->resourceIndex].effect;
-    /* DEBT(REG): Preserve the resource index in s3 across loader calls. */
-    register int idx __asm__("$19");
-    /* DEBT(REG): Reuse a0 for the odd-slot offset and slot scan counter. */
-    register int r4 __asm__("$4");
+    int idx;
 
     if (flags & 0x800) {
         mask = 8;
@@ -373,95 +360,44 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
 
     switch (flags & 0xF000) {
     case 0x0000:
-        {
-            u32 a1_ = (u16)arg;
-            u32 a2_ = a1_;
-            op_oef2_tex_clut_cue_multi(src, a1_, a2_, mask);
-        }
+        op_oef2_tex_clut_cue_multi(src, (u16)arg, (u16)arg, mask);
         p += 2;
         break;
     case 0x1000:
-        if (g_OpRuntimeState.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (uptr)p <= 0x01FFFFFFU) {
-            p += 2;
-            break;
-        }
-        idx = opus_get_monster_index(src);
-        if (idx < 0) {
-            goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (g_OpusHandlePool.textureMask.used[idx] != 0) {
-            p += 2;
-            break;
-        }
-        {
-            s8 used_mask = 0;
-            s8 bit;
-            int i;
+        if (g_OpRuntimeState.mirror == 0 || !(D_2008250.h40 & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
+            idx = opus_get_monster_index(src);
+            if (idx < 0) {
+                goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
+            }
+            if (g_OpusHandlePool.textureMask.used[idx] == 0) {
+                s8 used_mask = 0;
+                s8 bit;
+                int i;
 
-            for (i = 0; i < 8; i++) {
-                used_mask |= g_OpusHandlePool.textureMask.used[i];
-            }
-            bit = g_OpuTcLoadSlotMaskTable[arg];
-            for (i = 0; i < 2; i++) {
-                if ((used_mask & bit) == 0) {
-                    goto found_slot; /* DEBT(GOTO): preserve ee-gcc CFG */
+                for (i = 0; i < 8; i++) {
+                    used_mask |= g_OpusHandlePool.textureMask.used[i];
                 }
-                bit <<= 1;
-            }
-            goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
-        found_slot:
-            {
-                u8 *base = (u8 *)&g_OpusHandlePool;
-                int off0 = idx * sizeof(g_OpusHandlePool.tex[0]);
-                u8 *clut_b = (u8 *)g_OpusHandlePool.clut;
-                u8 *tex_b = (u8 *)g_OpusHandlePool.tex;
-                /* DEBT(ORDER): Keep base, clut_b, tex_b live here to preserve instruction scheduling. */
-                __asm__ volatile("" : "+r"(base));
-                base = base + idx;
-                {
-                    int off0_c = off0;
-                    *(s8 *)(base + offsetof(HandlePool, textureMask.used)) = bit;
-                    /* DEBT(ORDER): Store the used mask before clearing either pair. */
-                    __asm__ volatile("" : "+r"(off0_c) :  : "memory");
-                    {
-                        r4 = off0 | sizeof(Oef2Texture *);
-                        {
-                            void **c0;
-                            /* DEBT(REG): Retain the second palette destination in a1 across the texture clear. */
-                            register void **c1 __asm__("$5");
-                            void **t0;
-                            c0 = (void **)((uptr)off0_c + (uptr)clut_b);
-                            c1 = (void **)((uptr)r4 + (uptr)clut_b);
-                            /* DEBT(ORDER): Keep c0, c1 live here to preserve instruction scheduling. */
-                            __asm__ volatile("" : "+r"(c1) : "r"(c0));
-                            t0 = (void **)((uptr)off0_c + (uptr)tex_b);
-                            *t0 = 0;
-                            /* DEBT(ORDER): Clear the first texture before forming the second texture address. */
-                            __asm__("");
-                            {
-                                void **t1 = (void **)((uptr)r4 + (uptr)tex_b);
-                                /* DEBT(ORDER): Keep t1 live here to preserve instruction scheduling. */
-                                __asm__("");
-                                *c0 = 0;
-                                *t1 = 0;
-                                *c1 = 0;
-                            }
-                        }
+                bit = g_OpuTcLoadSlotMaskTable[arg];
+                for (i = 0; i < 2; i++) {
+                    if ((used_mask & bit) == 0) {
+                        goto found_slot; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
+                    bit <<= 1;
                 }
+                goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
+            found_slot:
+                g_OpusHandlePool.textureMask.used[idx] = bit;
+                /* the two slots of idx, addressed as entries of one flat array */
+                g_OpusHandlePool.tex[0][idx * 2] = 0;
+                g_OpusHandlePool.clut[0][idx * 2] = 0;
+                g_OpusHandlePool.tex[0][idx * 2 | 1] = 0;
+                g_OpusHandlePool.clut[0][idx * 2 | 1] = 0;
             }
-            /* DEBT(ORDER): Keep idx live here to preserve instruction scheduling. */
-            __asm__("");
-            p += 2;
-            break;
         }
+        p += 2;
+        break;
     case 0x2000:
-        {
-            s16 *p_next;
-            if (g_OpRuntimeState.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (uptr)p <= 0x01FFFFFFU) {
-                p_next = p + 2;
-                goto adv2; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
+        if (g_OpRuntimeState.mirror == 0 || !(D_2008250.h40 & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
             idx = opus_get_monster_index(src);
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -471,6 +407,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                 int t1;
                 Oef2Texture *tex;
                 Oef2Clut *clut;
+                int i;
 
                 if (t0 == 0) {
                     goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -488,56 +425,25 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                     int b = op_oef2_clut_change_monster(clut, t1);
                     op_oef2_tex0_remap(src, tex_id, clut_id, a, b);
                 }
-                {
-                    u8 *pool = (u8 *)&g_OpusHandlePool;
-                    /* DEBT(REG): Keep the texture pair offset in v1 through the slot scan. */
-                    register int off __asm__("$3");
-                    u8 *tex_p;
-                    Oef2Texture **tp;
-                    Oef2Texture **tp_cur;
-                    off = idx * sizeof(g_OpusHandlePool.tex[0]);
-                    tex_p = (u8 *)((HandlePool *)pool)->tex;
-                    p_next = p + 2;
-                    tp = (Oef2Texture **)((uptr)off + (uptr)tex_p);
-                    /* DEBT(ORDER): Keep tp live here to preserve instruction scheduling. */
-                    __asm__("" : "+r"(pool));
-                    r4 = 0;
-                    tp_cur = tp;
-                    do {
-                        int off_s = off;
-                        /* DEBT(REG): Save the current texture slot in a2 while testing availability. */
-                        register Oef2Texture **tp_s __asm__("$6") = tp_cur;
-                        if (*tp == 0) {
-                            /* DEBT(REG): Reuse v0 for the palette store address. */
-                            register u8 *cptr __asm__("$2") = pool + off;
-                            /* DEBT(ORDER): Keep cptr live here to preserve instruction scheduling. */
-                            __asm__("" :  : "r"(cptr));
-                            *tp_cur = tex;
-                            *(Oef2Clut **)(cptr + offsetof(HandlePool, clut)) = clut;
-                            break;
-                        }
-                        r4++;
-                        tp_cur = tp_s + 1;
-                        off = off_s + sizeof(*tp);
-                        tp++;
-                    } while (r4 < 2);
+                for (i = 0; i < 2; i++) {
+                    if (g_OpusHandlePool.tex[idx][i] == 0) {
+                        g_OpusHandlePool.tex[idx][i] = tex;
+                        g_OpusHandlePool.clut[idx][i] = clut;
+                        break;
+                    }
                 }
-            } else {
-                p_next = p + 2;
-            }
-        adv2:
-            p = p_next;
-            break;
-        err:
-            if (g_OpRuntimeState.mirror != 0) {
-                DebugPrintf(g_OpuTcNoBlockMonsterDebugMsg);
-                p_next = p + 2;
-                goto adv2; /* DEBT(GOTO): preserve ee-gcc CFG */
-            } else {
-                DebugPrintf(g_OpuTcNoBlockMonsterMsg);
-                func_002EA328(1);
             }
         }
+    next:
+        p += 2;
+        break;
+    err:
+        if (g_OpRuntimeState.mirror != 0) {
+            DebugPrintf(g_OpuTcNoBlockMonsterDebugMsg);
+            goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
+        }
+        DebugPrintf(g_OpuTcNoBlockMonsterMsg);
+        func_002EA328(1);
     case 0x3000:
         if (op_oef2_tex_clut_cue_check(mask) != 0) {
             o->yieldTicks = 1;

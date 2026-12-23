@@ -1,5 +1,5 @@
 /* tu_336 0x2d25c8-0x2d3d68: low; ~Tk (config/tu_map.tsv) */
-/* DEBT(NAME): module and names guessed: timed callback queue (see w10.h). */
+/* controllers: TkUpdateScanControler reads the pads through libpad, TkScanControler appends a sample to the history */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
@@ -36,7 +36,7 @@ int TkGetControlerBindAnalogIndex(int a, int b, int c) {
     c -= 4;
     v = TkFindPadButton(a, b, c);
     if (v < 0) {
-        func_002EF240(g_TkPadIllegalControllerFmt, c);
+        printf(g_TkPadIllegalControllerFmt, c);
         return 0;
     }
     for (i = 0, p = g_TkPadButtonBitTable; ; i++) {
@@ -60,30 +60,30 @@ int TkGetControlerBind(s32 a, s32 b, int maskArg) {
     return v;
 }
 
-W10PadEnt *Pad_GetFrame(s32 a, s32 b, s32 c) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+TkControlerHist *Pad_GetFrame(s32 a, s32 b, s32 c) {
+    TkControler *p = &g_TkControlerPads[a][b];
 
     return &p->ring[(p->head + c) & 3];
 }
 
 void TkSetControlerPadActuatorMode(s32 a, s32 b, s32 v) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+    TkControler *p = &g_TkControlerPads[a][b];
 
-    p->active = v;
+    p->actuatorMode = v;
 }
 
 u8 TkGetControlerActuatorMode(s32 a, s32 b) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+    TkControler *p = &g_TkControlerPads[a][b];
 
-    return p->active;
+    return p->actuatorMode;
 }
 
 s32 TkGetControlerActuatorCount(s32 a, s32 b) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+    TkControler *p = &g_TkControlerPads[a][b];
     s32 v = 0;
-    if (p->type == 5) {
-        v = p->shift[0] != 8;
-        if (p->shift[1] != 8) {
+    if (p->state == 5) {
+        v = p->actShift[0] != 8;
+        if (p->actShift[1] != 8) {
             v++;
         }
     }
@@ -91,141 +91,141 @@ s32 TkGetControlerActuatorCount(s32 a, s32 b) {
 }
 
 void Pad_SetActuatorFE(s32 a, s32 b, s32 v) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+    TkControler *p = &g_TkControlerPads[a][b];
 
-    p->val[0] = v;
+    p->actuator[0] = v;
 }
 
 void Pad_SetActuatorFF(s32 a, s32 b, s32 v) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+    TkControler *p = &g_TkControlerPads[a][b];
 
-    p->val[1] = v;
+    p->actuator[1] = v;
 }
 
 u8 TkGetControlerId(s32 a, s32 b) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+    TkControler *p = &g_TkControlerPads[a][b];
 
-    return p->stat[0];
+    return p->id;
 }
 
 u8 TkGetControlerPress(s32 a, s32 b) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+    TkControler *p = &g_TkControlerPads[a][b];
 
-    return p->stat[2];
+    return p->press;
 }
 
 u8 TkGetControlerIdHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->kind;
+    return Pad_GetFrame(a, b, c)->id;
 }
 
 u8 TkGetControlerPressHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->id1;
+    return Pad_GetFrame(a, b, c)->press;
 }
 
 int TkGetControlerHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->w4;
+    return Pad_GetFrame(a, b, c)->held;
 }
 
 void TkClearControlerHist(int a, int b, int c)
 {
-    W10PadEnt *sample = Pad_GetFrame(a, b, c);
+    TkControlerHist *sample = Pad_GetFrame(a, b, c);
 
-    sample->w4 = 0;
-    sample->w6 = 0;
-    sample->wA = 0;
-    sample->w1C = 0;
+    sample->held = 0;
+    sample->trig = 0;
+    sample->rept = 0;
+    sample->rept2 = 0;
 }
 
 u16 TkGetControlerReptHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->wA;
+    return Pad_GetFrame(a, b, c)->rept;
 }
 
 u16 TkGetControlerRept2Hist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->w1C;
+    return Pad_GetFrame(a, b, c)->rept2;
 }
 
 u16 TkGetControlerTrigHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->w6;
+    return Pad_GetFrame(a, b, c)->trig;
 }
 
 u16 TkGetControlerTrigRHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->w8;
+    return Pad_GetFrame(a, b, c)->trigR;
 }
 
 u8 TkGetControlerAnalogHist(s32 a, s32 b, s32 idx, s32 c) {
-    return Pad_GetFrame(a, b, c)->axes[idx];
+    return Pad_GetFrame(a, b, c)->analog[idx];
 }
 
 u8 TkGetControlerAnalog(s32 a, s32 b, s32 idx) {
-    W10Pad *p = &g_TkControlerPads[a][b];
+    TkControler *p = &g_TkControlerPads[a][b];
 
-    return p->axes[idx];
+    return p->analog[idx];
 }
 
-void Pad_ResetAnalogAt0C(W10PadEnt *e) {
+void Pad_ResetAnalogAt0C(TkControlerHist *e) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        e->axes[i] = 0x80;
+        e->analog[i] = 0x80;
     }
     for (i = 4; i < 12; i++) {
-        e->axes[i] = 0;
+        e->analog[i] = 0;
     }
     for (; i < 16; i++) {
-        e->axes[i] = 0x80;
+        e->analog[i] = 0x80;
     }
 }
 
-void Pad_ResetAnalog(W10Pad *p) {
+void Pad_ResetAnalog(TkControler *p) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        p->axes[i] = 0x80;
+        p->analog[i] = 0x80;
     }
     for (i = 4; i < 12; i++) {
-        p->axes[i] = 0;
+        p->analog[i] = 0;
     }
     for (; i < 16; i++) {
-        p->axes[i] = 0x80;
+        p->analog[i] = 0x80;
     }
 }
 
-void Pad_ResetWork(W10PadEnt *e) {
-    e->kind = 0xFF;
-    e->w4 = 0;
-    e->w6 = 0;
-    e->w8 = 0;
-    e->wA = 0;
-    e->w1C = 0;
+void Pad_ResetWork(TkControlerHist *e) {
+    e->id = 0xFF;
+    e->held = 0;
+    e->trig = 0;
+    e->trigR = 0;
+    e->rept = 0;
+    e->rept2 = 0;
     Pad_ResetAnalogAt0C(e);
 }
 
-void Pad_ResetMode(W10Pad *p) {
-    p->shift[0] = 8;
-    p->shift[1] = 8;
+void Pad_ResetMode(TkControler *p) {
+    p->actShift[0] = 8;
+    p->actShift[1] = 8;
 }
 
-void op_slot_bytes_reset(W10Pad *p) {
+void op_slot_bytes_reset(TkControler *p) {
     s32 i;
 
-    p->val[0] = 0;
-    p->val[1] = 0;
-    p->shift[0] = 8;
-    p->shift[1] = 8;
+    p->actuator[0] = 0;
+    p->actuator[1] = 0;
+    p->actShift[0] = 8;
+    p->actShift[1] = 8;
     for (i = 0; i < 6; i++) {
-        p->out[i] = 0xFF;
-        p->res[i] = 0;
+        p->actAlign[i] = 0xFF;
+        p->actDirect[i] = 0;
     }
 }
 
-void Pad_ResetSlots(W10Pad *p) {
-    W10PadEnt *e = p->ring;
+void Pad_ResetSlots(TkControler *p) {
+    TkControlerHist *e = p->ring;
     s32 i;
 
     for (i = 0; i < 4; i++) {
         Pad_ResetWork(e);
-        e->w2 = 0;
-        e->w1E = 0;
+        e->buttons = 0;
+        e->buttonsStick = 0;
         e++;
     }
 }
@@ -233,7 +233,7 @@ void Pad_ResetSlots(W10Pad *p) {
 /* button masks scanned by Pad_RepeatButtons */
 extern u16 g_PadRepeatMasks[4];
 
-s32 Pad_RepeatButtons(W10Pad *arg0, W10PadEnt *entry, s32 arg2, s32 arg3, s32 arg4) {
+s32 Pad_RepeatButtons(TkControler *arg0, TkControlerHist *entry, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_5;
     s32 temp_3_2;
     s32 var_10;
@@ -289,7 +289,7 @@ s32 Pad_RepeatButtons(W10Pad *arg0, W10PadEnt *entry, s32 arg2, s32 arg3, s32 ar
     return var_12;
 }
 
-void Pad_UpdateAnalog(W10Pad *p, u8 *buf, u16 buttons)
+void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)
 {
     u8 *src = buf + 4;
     s32 rem = buf[1];
@@ -308,7 +308,7 @@ void Pad_UpdateAnalog(W10Pad *p, u8 *buf, u16 buttons)
         return;
     }
     for (i = 0; rem > 0 && i < 4; i++) {
-        p->axes[i] = *src++;
+        p->analog[i] = *src++;
         rem--;
     }
     dpad = src;
@@ -316,85 +316,85 @@ void Pad_UpdateAnalog(W10Pad *p, u8 *buf, u16 buttons)
     if (rem > 0) {
         for (i = 0; rem > 0 && i < 8; i++, src++) {
             if ((buttons >> (u8)g_TkPadButtonBitTable[i]) & 1) {
-                p->axes[i + 4] = *src;
+                p->analog[i + 4] = *src;
             }
             rem--;
         }
     } else {
         for (i = 0; i < 8; i++) {
             if ((buttons >> (u8)g_TkPadButtonBitTable[i]) & 1) {
-                p->axes[i + 4] = 0x3F;
+                p->analog[i + 4] = 0x3F;
             }
         }
     }
     if (rem > 0) {
         if (buttons & 0x2000) {
             int v = dpad[0];
-            p->axes[12] = (v >> 1) - 0x80;
+            p->analog[12] = (v >> 1) - 0x80;
         }
         if (buttons & 0x8000) {
             int v = dpad[1];
-            p->axes[12] = 0x7F - (v >> 1);
+            p->analog[12] = 0x7F - (v >> 1);
         }
         if (buttons & 0x1000) {
             int v = dpad[2];
-            p->axes[13] = 0x7F - (v >> 1);
+            p->analog[13] = 0x7F - (v >> 1);
         }
         if (buttons & 0x4000) {
             int v = dpad[3];
-            p->axes[13] = (v >> 1) - 0x80;
+            p->analog[13] = (v >> 1) - 0x80;
         }
     } else {
         if (buttons & 0x2000) {
-            p->axes[12] = 0xBF;
+            p->analog[12] = 0xBF;
         }
         if (buttons & 0x8000) {
-            p->axes[12] = 0x40;
+            p->analog[12] = 0x40;
         }
         if (buttons & 0x1000) {
-            p->axes[13] = 0x40;
+            p->analog[13] = 0x40;
         }
         if (buttons & 0x4000) {
-            p->axes[13] = 0xBF;
+            p->analog[13] = 0xBF;
         }
     }
-    if (p->axes[2] < 0x20) {
+    if (p->analog[2] < 0x20) {
         p->buttonsStick = (p->buttonsStick | 0x8000) & 0xDFFF;
-    } else if (p->axes[2] >= 0xE1) {
+    } else if (p->analog[2] >= 0xE1) {
         p->buttonsStick = (p->buttonsStick | 0x2000) & 0x7FFF;
     }
-    if (p->axes[3] >= 0xE1) {
+    if (p->analog[3] >= 0xE1) {
         p->buttonsStick = (p->buttonsStick | 0x4000) & 0xEFFF;
-    } else if (p->axes[3] < 0x20) {
+    } else if (p->analog[3] < 0x20) {
         p->buttonsStick = (p->buttonsStick | 0x1000) & 0xBFFF;
     }
 }
 
-static inline W10PadEnt *_tk_pad_ring(W10Pad *p, u8 idx)
+static inline TkControlerHist *_tk_pad_ring(TkControler *p, u8 idx)
 {
     return &p->ring[idx & 3];
 }
 
-void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info)
+void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf)
 {
-    W10Pad *p = &g_TkControlerPads[port][slot];
+    TkControler *p = &g_TkControlerPads[port][slot];
     u8 old_head = p->head;
-    W10PadEnt *prev;
-    W10PadEnt *cur;
+    TkControlerHist *prev;
+    TkControlerHist *cur;
     u16 b0;
     u16 b1;
     u8 st0;
     u8 st1;
 
-    st0 = p->stat[0];
-    st1 = p->stat[1];
+    st0 = p->id;
+    st1 = p->result;
     b0 = p->buttons;
     p->head = (old_head + 1) & 3;
     b1 = p->buttonsStick;
     prev = _tk_pad_ring(p, old_head);
     cur = _tk_pad_ring(p, p->head);
-    cur->kind = st0;
-    cur->id1 = p->stat[2];
+    cur->id = st0;
+    cur->press = p->press;
     switch (st1) {
     case 0:
         break;
@@ -403,29 +403,29 @@ void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info)
             u16 p_w2;
             u16 p_w1E;
             s32 i;
-            cur->w2 = b0;
-            cur->w4 = b0;
-            cur->w1E = b1;
-            p_w2 = prev->w2;
-            p_w1E = prev->w1E;
-            cur->w6 = b0 & (p_w2 ^ b0);
-            cur->w8 = p_w2 & (p_w2 ^ b0);
+            cur->buttons = b0;
+            cur->held = b0;
+            cur->buttonsStick = b1;
+            p_w2 = prev->buttons;
+            p_w1E = prev->buttonsStick;
+            cur->trig = b0 & (p_w2 ^ b0);
+            cur->trigR = p_w2 & (p_w2 ^ b0);
             for (i = 0; i < 16; i++) {
-                cur->axes[i] = p->axes[i];
+                cur->analog[i] = p->analog[i];
             }
-            cur->wA = Pad_RepeatButtons(p, cur, b0, p_w2, 0);
-            cur->w1C = Pad_RepeatButtons(p, cur, b1, p_w1E, 1);
+            cur->rept = Pad_RepeatButtons(p, cur, b0, p_w2, 0);
+            cur->rept2 = Pad_RepeatButtons(p, cur, b1, p_w1E, 1);
         }
         break;
     case 2:
         *cur = *prev;
-        cur->w6 = 0;
-        cur->w8 = 0;
-        cur->wA = 0;
-        cur->w1C = 0;
+        cur->trig = 0;
+        cur->trigR = 0;
+        cur->rept = 0;
+        cur->rept2 = 0;
         break;
     }
-    if (p->pad9E == 0) {
+    if (p->enabled == 0) {
         Pad_ResetWork(cur);
     }
 }
@@ -435,7 +435,7 @@ int scePadEnterPressMode(int, int);
 
 int Pad_CheckPressMode(int port, int slot, int state, u8 *info)
 {
-    W10Pad *p = &g_TkControlerPads[port][slot];
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     if (scePadInfoPressMode(port, slot) == 1) {
         if ((info[1] & 0xF) != 9) {
@@ -444,7 +444,7 @@ int Pad_CheckPressMode(int port, int slot, int state, u8 *info)
             }
         }
     } else {
-        p->stat[2] = 0;
+        p->press = 0;
     }
     return state;
 }
@@ -487,20 +487,20 @@ int Pad_ActuatorIds(int port, int slot)
     return a | (b << 8);
 }
 
-void TkUpdateControlerActuator(W10Pad *o) {
+void TkUpdateControlerActuator(TkControler *o) {
     s32 r0, r1;
 
-    if (o->active) {
-        r0 = o->val[0];
-        r1 = o->val[1];
-        r0 >>= o->shift[0];
-        r1 >>= o->shift[1];
+    if (o->actuatorMode) {
+        r0 = o->actuator[0];
+        r1 = o->actuator[1];
+        r0 >>= o->actShift[0];
+        r1 >>= o->actShift[1];
     } else {
         r0 = 0;
         r1 = 0;
     }
-    o->res[0] = r0;
-    o->res[1] = r1;
+    o->actDirect[0] = r0;
+    o->actDirect[1] = r1;
 }
 
 int TkPadInfoAct(int a, int b, int c)
@@ -511,14 +511,14 @@ int TkPadInfoAct(int a, int b, int c)
     return scePadInfoAct(a, b, c, 3) == 0 ? 1 : 8;
 }
 
-void Pad_SetActuatorPair(W10Pad *a, u8 b, u8 c) {
-    a->out[0] = b;
-    a->out[1] = c;
-    a->res[0] = 0;
-    a->res[1] = 0;
+void Pad_SetActuatorPair(TkControler *a, u8 b, u8 c) {
+    a->actAlign[0] = b;
+    a->actAlign[1] = c;
+    a->actDirect[0] = 0;
+    a->actDirect[1] = 0;
 }
 
-void Pad_ReadCurrDevice(s32 a0, s32 a1, W10Pad *a2, u8 *a3)
+void Pad_ReadCurrDevice(s32 a0, s32 a1, TkControler *a2, u8 *a3)
 {
     u16 s0 = ~((a3[2] << 8) | a3[3]);
     s32 type;
@@ -566,7 +566,7 @@ int scePadRead(int port, int slot, void *buf); /* scePadRead (libpad.c) */
 
 void Pad_ReadAndUpdate(s32 port, s32 slot, u8 *buf)
 {
-    W10Pad *p = &g_TkControlerPads[port][slot];
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     scePadRead(port, slot, buf);
     Pad_ReadCurrDevice(port, slot, p, buf);
@@ -581,22 +581,21 @@ int Pad_ActuatorIds(int, int);
 int scePadSetActAlign(int, int, void *);
 int scePadSetActDirect(int, int, void *);
 
-void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
+void Pad_ScanPort(s32 port, s32 slot, u8 *buf)
 {
-    u8 *buf = (u8 *)info;
-    W10Pad *p = &g_TkControlerPads[port][slot];
+    TkControler *p = &g_TkControlerPads[port][slot];
     s32 ret = 0;
     s32 st;
     s32 r;
 
     r = scePadGetState(port, slot);
-    st = p->type;
+    st = p->state;
     switch (r) {
     case 0:
         st = 1;
         op_slot_bytes_reset(p);
         Pad_ResetSlots(p);
-        p->stat[2] = 0;
+        p->press = 0;
         break;
     case 7:
         ret = 2;
@@ -615,7 +614,7 @@ void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
                 break;
             }
             if (r == 0) {
-                p->stat[2] = 1;
+                p->press = 1;
                 st = 3;
             }
         }
@@ -631,13 +630,13 @@ void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
             }
             break;
         case 6:
-            p->stat[2] = 0;
+            p->press = 0;
             st = Pad_CheckPressMode(port, slot, 3, buf);
             break;
         case 1:
-            p->stat[2] = 0;
-            if (p->stat[3] == 0) {
-                p->stat[3]++;
+            p->press = 0;
+            if (p->infoWait == 0) {
+                p->infoWait++;
             } else {
                 s32 m = scePadInfoMode(port, slot, 1, 0);
                 if (m != 0) {
@@ -667,12 +666,12 @@ void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
             Pad_SetActuatorPair(p, lo, hi);
             hi = TkPadInfoAct(port, slot, hi);
             lo = TkPadInfoAct(port, slot, lo);
-            p->shift[1] = 8 - hi;
-            p->shift[0] = 8 - lo;
+            p->actShift[1] = 8 - hi;
+            p->actShift[0] = 8 - lo;
             if ((hi | lo) == 0) {
                 st = 5;
             } else {
-                scePadSetActAlign(port, slot, p->out);
+                scePadSetActAlign(port, slot, p->actAlign);
                 st = 4;
             }
             break;
@@ -683,12 +682,12 @@ void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
             if (st == 5) {
                 ret = 2;
                 TkUpdateControlerActuator(p);
-                scePadSetActDirect(port, slot, p->res);
+                scePadSetActDirect(port, slot, p->actDirect);
                 if (*(s8 *)buf == 0) {
                     ret = 1;
                 }
             } else {
-                p->stat[2] = 0;
+                p->press = 0;
             }
         }
         break;
@@ -699,13 +698,13 @@ void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
     default:
         break;
     }
-    p->type = st;
+    p->state = st;
     if (ret == 1) {
-        p->stat[0] = buf[1] >> 4;
+        p->id = buf[1] >> 4;
     } else if (ret != 2) {
-        p->stat[0] = 0xFF;
+        p->id = 0xFF;
     }
-    p->stat[1] = ret;
+    p->result = ret;
 }
 
 void TkUpdateScanControler(void) {
@@ -716,7 +715,7 @@ void TkUpdateScanControler(void) {
         mask = g_TkControlerOpenMask[i];
         for (j = 0; j < 1; j++) {
             if ((mask >> j) & 1) {
-                Pad_ScanPort(i, j, &g_TkPadInfo[i][j]);
+                Pad_ScanPort(i, j, g_TkPadInfo[i][j]);
             }
         }
     }
@@ -730,7 +729,7 @@ void TkScanControler(void) {
         mask = g_TkControlerOpenMask[i];
         for (j = 0; j < 1; j++) {
             if ((mask >> j) & 1) {
-                Pad_UpdateFrame(i, j, &g_TkPadInfo[i][j]);
+                Pad_UpdateFrame(i, j, g_TkPadInfo[i][j]);
             }
         }
     }
@@ -779,7 +778,7 @@ void TkInitControlerWork(void) {
 
 void Pad_ClearAnalogWork(s32 port, s32 slot)
 {
-    W10Pad *p = &g_TkControlerPads[port][slot];
+    TkControler *p = &g_TkControlerPads[port][slot];
     s32 i, j;
 
     for (i = 0; i < 2; i++) {
@@ -791,11 +790,11 @@ void Pad_ClearAnalogWork(s32 port, s32 slot)
 
 void Pad_InitWork(s32 port, s32 slot)
 {
-    W10Pad *p = &g_TkControlerPads[port][slot];
+    TkControler *p = &g_TkControlerPads[port][slot];
     s32 i;
 
-    p->type = p->pad9E = 1;
-    p->active = 0;
+    p->state = p->enabled = 1;
+    p->actuatorMode = 0;
     p->repDelay = 0xC;
     p->repRate = 5;
     Pad_ResetMode(p);
@@ -803,7 +802,7 @@ void Pad_InitWork(s32 port, s32 slot)
     Pad_ResetSlots(p);
     Pad_ClearAnalogWork(port, slot);
     p->head = 0;
-    p->stat[3] = 0;
+    p->infoWait = 0;
     for (i = 0; i < 0x10; i++) {
         TkSetPadButtonMap(port, slot, i, i);
     }

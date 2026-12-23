@@ -9,7 +9,7 @@
 #include "ffx/field_particle.h"
 #include "vu0.h"
 
-void yiTexSwap_copyClut(S2Ctx *ctx, V2Cmd *c);
+void yiTexSwap_copyClut(YiRenderWork *ctx, YiTexSwapFrame *c);
 
 int yiGetMatrixChunkVec(float *out, int i)
 {
@@ -170,11 +170,11 @@ void func_00175358(V1Record1753 *record)
         record->color[0] = record->color[1] = record->color[2] = record->color[3] = 0x80;
 }
 
-void yiRender_setfogparam(Sys597F00 *s)
+void yiRender_setfogparam(YiRenderWork *s)
 {
-    float f = s->f68210[0] * 0.03125f * 32.0f;
-    float far_f = f * s->f6837C;
-    float near_f = f * s->f68378;
+    float f = s->scaleFactor[0] * 0.03125f * 32.0f;
+    float far_f = f * s->fogFar;
+    float near_f = f * s->fogNear;
 
     s->f68380 = -(255.0f / (far_f - near_f));
     s->f68384 = 255.0f - s->f68374;
@@ -297,13 +297,13 @@ extern const float g_YiRenderBoundsMinInit;
 extern const float g_YiRenderBoundsMaxInit;
 void sceVu0ViewScreenMatrix(void *, float, float, float, float, float, float, float, float, float);
 void yiPkUnpackMatrixDma(V2Blk40 *, R2Qw *, int);
-void yiRender_setupparamVU1(Sys597F00 *);
-void yiRender_setupparamGS(Sys597F00 *);
+void yiRender_setupparamVU1(YiRenderWork *);
+void yiRender_setupparamGS(YiRenderWork *);
 void yiImage_GSSInit(int, int);
-void yiRender_initpacket(Sys597F00 *);
+void yiRender_initpacket(YiRenderWork *);
 void yiClutAlloc_init(u32);
 
-void yiRender_init(Sys597F00 *s0, int a1, int a2, int a3)
+void yiRender_init(YiRenderWork *s0, int a1, int a2, int a3)
 {
     YiSys5468 *s = (YiSys5468 *)s0;
     float v10[4];
@@ -314,21 +314,21 @@ void yiRender_init(Sys597F00 *s0, int a1, int a2, int a3)
     s32 i;
     u8 *p;
 
-    func_002EF0D0(v10, 0, sizeof(v10));
+    memset(v10, 0, sizeof(v10));
     v10[3] = 1.0f;
     v20[0] = D_0056C300[0];
     v20[1] = D_0056C300[1];
-    func_002EF0D0(m30, 0, sizeof(m30));
+    memset(m30, 0, sizeof(m30));
     m30[0][0] = 1.0f;
     m30[1][1] = 1.0f;
     m30[2][2] = 1.0f;
     m30[3][3] = 1.0f;
-    func_002EF0D0(m70, 0, sizeof(m70));
+    memset(m70, 0, sizeof(m70));
     m70[0][3] = 1.0f;
     m70[1][3] = 1.0f;
     m70[2][3] = 1.0f;
     m70[3][3] = 1.0f;
-    func_002EF0D0(mB0, 0, sizeof(mB0));
+    memset(mB0, 0, sizeof(mB0));
     mB0[0][3] = 1.0f;
     mB0[1][3] = 1.0f;
     mB0[2][3] = 1.0f;
@@ -518,19 +518,19 @@ void yiRender_updatematrixp(YiRender5C08 *s)
     yiPkUnpackMatrix((V2Blk40 *)m, s->pkt67DA0, 0x10); /* DEBT(CAST) */
 }
 
-void yiRender_destroy(Sys597F00 *s) {
+void yiRender_destroy(YiRenderWork *s) {
     yiFree(s->wBCB10);
     yiFree(s->wBCB20);
 }
 
-void yiRender_resettex(Sys597F00 *s) {
+void yiRender_resettex(YiRenderWork *s) {
     s->w9E7D8 = 0;
     s->wC0E14 = 0;
     s->wC0E18 = 0;
     s->w67F4C = -1;
 }
 
-void yiRender_resetobj(Sys597F00 *sys)
+void yiRender_resetobj(YiRenderWork *sys)
 {
     YiSys5468 *s = (YiSys5468 *)sys;
     int i;
@@ -560,14 +560,14 @@ void yiRender_resetobj(Sys597F00 *sys)
     s->w67F48 = -1;
 }
 
-void yiRender_reset(Sys597F00 *p) {
+void yiRender_reset(YiRenderWork *p) {
     yiRender_resetobj(p);
     yiRender_resettex(p);
 }
 
 void yiRender_term(void *p)
 {
-    Sys597F00 *s = p;
+    YiRenderWork *s = p;
 
     yiRender_reset(s);
     yiFree(s->wBCB10);
@@ -603,7 +603,7 @@ typedef struct YiSys5FA8 {
     YiObj5FA8 *objs683B8[1];
 } YiSys5FA8;
 
-void yiRender_calcBounds(Sys597F00 *s0)
+void yiRender_calcBounds(YiRenderWork *s0)
 {
     YiSys5FA8 *s = (YiSys5FA8 *)s0;
     u32 i;
@@ -640,20 +640,16 @@ extern float g_YiFrustumCosX;
 extern float g_YiFrustumCosY;
 extern float g_YiFrustumNegCosX;
 extern float g_YiFrustumNegCosY;
-double func_002E9290(double);
+double sqrt(double);
 
 void yiRender_setfrustum(float a, float b)
 {
     g_YiFrustumRatioX = ((b * 3.0f + 512.0f) / 1.6f) / a;
     g_YiFrustumRatioY = ((b * 3.0f + 416.0f) / 1.6f) / a;
-    func_002ED038(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
-    g_YiFrustumCosX = func_002E9290(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
-    func_002ED038(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
-    g_YiFrustumCosY = func_002E9290(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
-    func_002ED038(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f);
-    g_YiFrustumNegCosX = -func_002EBF18(1.0, func_002E9290(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
-    func_002ED038(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f);
-    g_YiFrustumNegCosY = -func_002EBF18(1.0, func_002E9290(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
+    g_YiFrustumCosX = sqrt(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    g_YiFrustumCosY = sqrt(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
+    g_YiFrustumNegCosX = -(1.0 / sqrt(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    g_YiFrustumNegCosY = -(1.0 / sqrt(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
 }
 
 void func_00176360(void) {
@@ -663,7 +659,7 @@ typedef struct YiQw {
     u32 w[4];
 } YiQw;
 
-void yiRender_addUnpackBlock(Sys597F00 *s0, u32 addr, void *src0, u32 count)
+void yiRender_addUnpackBlock(YiRenderWork *s0, u32 addr, void *src0, u32 count)
 {
     YiRenderBCB *s = (YiRenderBCB *)s0;
     YiQw *src;
@@ -703,7 +699,7 @@ void yiRender_addUnpackBlock(Sys597F00 *s0, u32 addr, void *src0, u32 count)
     }
 }
 
-void yiRender_addDirectBlock(Sys597F00 *s0, void *src0, u32 count)
+void yiRender_addDirectBlock(YiRenderWork *s0, void *src0, u32 count)
 {
     YiRenderBCB *s = (YiRenderBCB *)s0;
     YiQw *src;
@@ -743,7 +739,7 @@ void yiRender_addDirectBlock(Sys597F00 *s0, void *src0, u32 count)
     }
 }
 
-void yiRender_initpacket(Sys597F00 *s)
+void yiRender_initpacket(YiRenderWork *s)
 {
     R2Qw *p = (R2Qw *)((u8 *)s + 0x27630);
 
@@ -797,7 +793,7 @@ void yiRender_initpacket(Sys597F00 *s)
     p->w[3] = 0;
 }
 
-void yiRender_addZbufTest2(Sys597F00 *s) {
+void yiRender_addZbufTest2(YiRenderWork *s) {
     R2Qw pkt[16];
 
     {
@@ -858,19 +854,6 @@ struct R778Node {
     R778Node *link;
     R778Node *prev;
 };
-typedef struct R778Cmd {
-    u32 w0;
-    u32 w4;
-    uptr addr;
-    u32 qwc;
-    u8 pad[0xC];
-} R778Cmd;
-typedef struct R778Blk {
-    u32 flags;
-    u32 idx;
-    u8 pad[0x18];
-    R778Cmd cmd[64];
-} R778Blk;
 typedef struct R778Ent {
     u64 d00;
     u8 pad08[8];
@@ -925,10 +908,10 @@ typedef struct R778Sys {
     u8 pad_683A4[0x414];
     u32 w687B8;
     u32 pad_687BC;
-    R778Ent ent[1100];
-    u8 pad_9C0C0[0x4048];
+    R778Ent ent[128];
+    u8 pad_6E7C0[0xA0108 - 0x6E7C0];
     u32 wA0108;
-    R778Blk blk[64];
+    YiTexSwapGroup blk[64];
     u8 pad_BC90C[0x224];
     u_long128 *pBCB30;
     u_long128 *pBCB34;
@@ -1047,9 +1030,9 @@ void yiRender_draw(void *p, int v)
         if (s->w67F48 == s->w67F4C) {
             for (i = 0; i < s->wA0108; i++) {
                 if (s->blk[i].flags & 1) {
-                    r778_ref(s, (void *)s->blk[i].cmd[s->blk[i].idx].addr, s->blk[i].cmd[s->blk[i].idx].qwc);
+                    r778_ref(s, s->blk[i].frames[s->blk[i].frame].packet, s->blk[i].frames[s->blk[i].frame].qwc);
                     s->blk[i].flags ^= 1;
-                    yiTexSwap_copyClut((S2Ctx *)s, &s->blk[i].cmd[s->blk[i].idx]);
+                    yiTexSwap_copyClut((YiRenderWork *)s, &s->blk[i].frames[s->blk[i].frame]);
                 }
             }
         }
@@ -1325,7 +1308,7 @@ typedef struct YiSysVU1 {
     float f683A0;
 } YiSysVU1;
 
-void yiRender_setupparamVU1(Sys597F00 *s0)
+void yiRender_setupparamVU1(YiRenderWork *s0)
 {
     YiSysVU1 *s = (YiSysVU1 *)s0;
     YiQw *p;
@@ -1407,7 +1390,7 @@ static inline void yi_set_gs_reg(R2Qw *p, s64 val, int reg)
     p->w[3] = 0;
 }
 
-void yiRender_setupparamGS(Sys597F00 *s0)
+void yiRender_setupparamGS(YiRenderWork *s0)
 {
     YiSys5468 *s = (YiSys5468 *)s0;
     R2Qw *p;
@@ -1540,13 +1523,13 @@ void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr) {
     *(V2Blk40 *)p = *src; /* DEBT(CAST) */
 }
 
-void yiTexSwap_copyClut(S2Ctx *ctx, V2Cmd *c) {
-    switch (c->kind) {
+void yiTexSwap_copyClut(YiRenderWork *ctx, YiTexSwapFrame *c) {
+    switch (c->colors) {
     case 0x10:
-        yiClutAlloc_copy16((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A, c->h16);
+        yiClutAlloc_copy16(ctx, c->clut, c->clutIndex, c->csa);
         break;
     case 0x100:
-        yiClutAlloc_copy256((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A);
+        yiClutAlloc_copy256(ctx, c->clut, c->clutIndex);
         break;
     }
 }

@@ -21,7 +21,7 @@ void yiScreff_SendPacket(void *arg0, s32 arg1) {
     sceDmaSendN(temp_2, arg0, arg1);
 }
 
-void yiScreff_entry(Sys597F00 *s, int a) {
+void yiScreff_entry(YiRenderWork *s, int a) {
     if (Sg_GetDispMode() == 0) {
         yiScreff_draw(s);
     } else {
@@ -29,11 +29,11 @@ void yiScreff_entry(Sys597F00 *s, int a) {
     }
 }
 
-void yiScreff_init(Sys597F00 *s) {
+void yiScreff_init(YiRenderWork *s) {
     s->wC0DE0 = 0;
 }
 
-void yiRender_initfog(Sys597F00 *s) {
+void yiRender_initfog(YiRenderWork *s) {
     s->fC0DE8 = 0;
     s->fC0DEC = 0;
     s->wC0DF0 = 0;
@@ -79,20 +79,16 @@ typedef struct YiVec4 { /* DEBT(TYPE): 8-byte aligned float vector (copied with 
     float x, y, z, w;
 } __attribute__((aligned(8))) YiVec4;
 
-typedef struct YiMat4 { /* DEBT(TYPE): 8-byte aligned 4x4 matrix (copied with ld/sd) */
-    float m[4][4];
-} __attribute__((aligned(8))) YiMat4;
-
 extern const YiVec4 g_YiScreffFadeLinePointInit;
 
-float yiScreff_CalcFadeLine(Sys597F00 *s) {
-    YiMat4 m;
+float yiScreff_CalcFadeLine(YiRenderWork *s) {
+    YiMatrix m;
     YiVec4 v;
     YiVec4 out;
 
     v = g_YiScreffFadeLinePointInit;
     v.y = -s->fC0DE4;
-    *(YiMat4 *)&m = *(YiMat4 *)&s->m67F90;
+    m = s->cameraMatrix;
     sceVu0InversMatrix(&m, &m);
     sceVu0ApplyMatrix(&out, &m, &v);
     return (out.y / ((208.0f / s->f68390) * 64.0f)) * 208.0f - 208.0f;
@@ -155,7 +151,7 @@ float fmodf(float x, float y); /* fmodf */
 #define YI_TEX0_HI 0x6000000640000000LL
 #define YI_TEX0(tbp) ((s64)(int)((tbp) | 0x24120000) | YI_TEX0_HI)
 
-void yiScreff_draw(Sys597F00 *s)
+void yiScreff_draw(YiRenderWork *s)
 {
     s32 dbuf;
     R2Qw *tag;
@@ -290,15 +286,15 @@ void yiScreff_draw(Sys597F00 *s)
                 yj = yj + 0x730;
                 ss = (float)i * 0.125f;
                 tt = (float)j * 0.1015625f;
-                ss += func_002E89C0(a) * s->fC0E00 * alpha;
-                tt += func_002E89C0(ph) * s->fC0E00 * alpha;
+                ss += sinf(a) * s->fC0E00 * alpha;
+                tt += sinf(ph) * s->fC0E00 * alpha;
                 ph += step;
                 if (ph > 3.141592653589793) {
                     ph -= 6.283185307179586;
                 }
                 ph2 = fmodf((float)(j * 52) * (s->fC0DFC * 3.0f) + -s->fC0DEC * 3.0f, 6.2831855f);
-                ss += func_002E89C0(b) * s->fC0E00 / 3.0f * alpha;
-                tt += func_002E89C0(ph2) * s->fC0E00 / 3.0f * alpha;
+                ss += sinf(b) * s->fC0E00 / 3.0f * alpha;
+                tt += sinf(ph2) * s->fC0E00 / 3.0f * alpha;
                 ph2 += step;
                 if (ph2 > 3.141592653589793) {
                     ph2 -= 6.283185307179586;
@@ -379,14 +375,14 @@ void yiScreff_draw(Sys597F00 *s)
             p++;
             ss = ((float)i + 1.0f) * 0.125f;
             tt = fj * 0.1015625f;
-            ss += func_002E89C0(a) * s->fC0E00 * alpha;
-            tt += func_002E89C0(ph) * s->fC0E00 * alpha;
+            ss += sinf(a) * s->fC0E00 * alpha;
+            tt += sinf(ph) * s->fC0E00 * alpha;
             ph += step;
             if (ph > 3.141592653589793) {
                 ph -= 6.283185307179586;
             }
-            ss += func_002E89C0(b) * s->fC0E00 / 3.0f * alpha;
-            tt += func_002E89C0(ph2) * s->fC0E00 / 3.0f * alpha;
+            ss += sinf(b) * s->fC0E00 / 3.0f * alpha;
+            tt += sinf(ph2) * s->fC0E00 / 3.0f * alpha;
             ph2 += step;
             if (ph2 > 3.141592653589793) {
                 ph2 -= 6.283185307179586;
@@ -553,7 +549,7 @@ static inline void yi_gif_ad(YiGifQword *p, u64 val, int reg)
     p->w[3] = 0;
 }
 
-void yiScreff_CaptureFrameAfterDelay(Sys597F00 *s)
+void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
 {
     s32 dbuf;
     u32 fbp;

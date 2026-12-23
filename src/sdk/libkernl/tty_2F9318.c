@@ -31,10 +31,10 @@ int iWakeupThread(int c)
     if ((u32)t >= 0x100 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = g_KernelThreadRequestQueue.count & 0x1FF;
-    g_KernelThreadRequestQueue.count = i + 1;
-    g_KernelThreadRequestQueue.ent[i].flag = 0;
-    g_KernelThreadRequestQueue.ent[i].c = t;
+    i = g_KernelThreadRequestQueue.write & 0x1FF;
+    g_KernelThreadRequestQueue.write = i + 1;
+    g_KernelThreadRequestQueue.requests[i].kind = 0;
+    g_KernelThreadRequestQueue.requests[i].arg = t;
     iSignalSema(g_KernelThreadRequestSema);
     return t;
 }
@@ -46,10 +46,10 @@ int iRotateThreadReadyQueue(u32 c)
     if (c >= 0x80 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = g_KernelThreadRequestQueue.count & 0x1FF;
-    g_KernelThreadRequestQueue.count = i + 1;
-    g_KernelThreadRequestQueue.ent[i].flag = 1;
-    g_KernelThreadRequestQueue.ent[i].c = c;
+    i = g_KernelThreadRequestQueue.write & 0x1FF;
+    g_KernelThreadRequestQueue.write = i + 1;
+    g_KernelThreadRequestQueue.requests[i].kind = 1;
+    g_KernelThreadRequestQueue.requests[i].arg = c;
     iSignalSema(g_KernelThreadRequestSema);
     return c;
 }
@@ -68,22 +68,22 @@ int iSuspendThread(int c)
     if ((u32)t >= 0x100 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = g_KernelThreadRequestQueue.count & 0x1FF;
-    g_KernelThreadRequestQueue.count = i + 1;
-    g_KernelThreadRequestQueue.ent[i].flag = 2;
-    g_KernelThreadRequestQueue.ent[i].c = t;
+    i = g_KernelThreadRequestQueue.write & 0x1FF;
+    g_KernelThreadRequestQueue.write = i + 1;
+    g_KernelThreadRequestQueue.requests[i].kind = 2;
+    g_KernelThreadRequestQueue.requests[i].arg = t;
     iSignalSema(g_KernelThreadRequestSema);
     return t;
 }
 
 int sceDeci2Open(u16 a, int b, int c)
 {
-    G4SifReq req;
+    Deci2OpenArgs req;
 
-    req.w0 = a;
-    req.w4 = b;
-    req.w8 = c;
-    req.wC = (int)g_Deci2OpenWork | 0x20000000;
+    req.protocol = a;
+    req.argument = b;
+    req.handler = c;
+    req.work = (int)g_Deci2OpenWork | 0x20000000;
     return Deci2Call(1, &req);
 }
 
@@ -440,14 +440,13 @@ void printfloat(double x)
         kprintf(g_SceTtyFloatNegExpFmt, exp);
     }
 }
-long func_002E9C38(long, long);
-long func_002EA5C8(long, long);
-unsigned long func_002EAC90(unsigned long, unsigned long);
-unsigned long func_002EB260(unsigned long, unsigned long);
+long __divdi3(long, long);
+long __moddi3(long, long);
+unsigned long __udivdi3(unsigned long, unsigned long);
+unsigned long __umoddi3(unsigned long, unsigned long);
 
-int func_002F9EE0(const char *fmt, void *ap_arg)
+int func_002F9EE0(const char *fmt, va_list ap)
 {
-    char *ap = (char *)ap_arg;
     char buf[32];
     char *pad;
     char *p;
@@ -485,24 +484,21 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                         n--;
                     }
                 }
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): read the next conversion letter after a flag */
             }
             case 'l':
                 mod = 'l';
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): read the next conversion letter after a flag */
             case 'h':
                 mod = 'h';
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto again; /* DEBT(GOTO): read the next conversion letter after a flag */
             case 'o':
                 if (mod == 'l') {
-                    ap += 8;
-                    uv = *(unsigned long *)(ap - 8);
+                    uv = va_arg(ap, unsigned long);
                 } else if (mod == 'h') {
-                    ap += 8;
-                    uv = *(unsigned short *)(ap - 8);
+                    uv = va_arg(ap, unsigned short);
                 } else {
-                    ap += 8;
-                    uv = *(unsigned int *)(ap - 8);
+                    uv = va_arg(ap, unsigned int);
                 }
                 p = &buf[31];
                 *p = '\0';
@@ -518,19 +514,16 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                     p = pad;
                 }
                 while (*p != '\0') {
-                    ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
+                    g_SceTtyPutcharFunc(*p++);
                 }
                 break;
             case 'x':
                 if (mod == 'l') {
-                    ap += 8;
-                    uv = *(unsigned long *)(ap - 8);
+                    uv = va_arg(ap, unsigned long);
                 } else if (mod == 'h') {
-                    ap += 8;
-                    uv = *(unsigned short *)(ap - 8);
+                    uv = va_arg(ap, unsigned short);
                 } else {
-                    ap += 8;
-                    uv = *(unsigned int *)(ap - 8);
+                    uv = va_arg(ap, unsigned int);
                 }
                 p = &buf[31];
                 *p = '\0';
@@ -551,19 +544,16 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                     p = pad;
                 }
                 while (*p != '\0') {
-                    ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
+                    g_SceTtyPutcharFunc(*p++);
                 }
                 break;
             case 'd':
                 if (mod == 'l') {
-                    ap += 8;
-                    v = *(long *)(ap - 8);
+                    v = va_arg(ap, long);
                 } else if (mod == 'h') {
-                    ap += 8;
-                    v = *(short *)(ap - 8);
+                    v = va_arg(ap, short);
                 } else {
-                    ap += 8;
-                    v = *(int *)(ap - 8);
+                    v = va_arg(ap, int);
                 }
                 p = &buf[31];
                 *p = '\0';
@@ -572,30 +562,27 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                 } else {
                     if (v < 0) {
                         v = -v;
-                        ((void (*)(int))g_SceTtyPutcharFunc)('-');
+                        g_SceTtyPutcharFunc('-');
                     }
                     while (v != 0) {
-                        *--p = func_002EA5C8(v, 10) + '0';
-                        v = func_002E9C38(v, 10);
+                        *--p = __moddi3(v, 10) + '0';
+                        v = __divdi3(v, 10);
                     }
                 }
                 if (pad != 0 && pad < p) {
                     p = pad;
                 }
                 while (*p != '\0') {
-                    ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
+                    g_SceTtyPutcharFunc(*p++);
                 }
                 break;
             case 'u':
                 if (mod == 'l') {
-                    ap += 8;
-                    uv = *(unsigned long *)(ap - 8);
+                    uv = va_arg(ap, unsigned long);
                 } else if (mod == 'h') {
-                    ap += 8;
-                    uv = *(unsigned short *)(ap - 8);
+                    uv = va_arg(ap, unsigned short);
                 } else {
-                    ap += 8;
-                    uv = *(unsigned int *)(ap - 8);
+                    uv = va_arg(ap, unsigned int);
                 }
                 p = &buf[31];
                 *p = '\0';
@@ -603,24 +590,23 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                     *--p = '0';
                 } else {
                     while (uv != 0) {
-                        *--p = func_002EB260(uv, 10) + '0';
-                        uv = func_002EAC90(uv, 10);
+                        *--p = __umoddi3(uv, 10) + '0';
+                        uv = __udivdi3(uv, 10);
                     }
                 }
                 if (pad != 0 && pad < p) {
                     p = pad;
                 }
                 while (*p != '\0') {
-                    ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
+                    g_SceTtyPutcharFunc(*p++);
                 }
                 break;
             case 'e':
             case 'f': {
                 float fv;
-                ap += 8;
-                fv = *(float *)(ap - 8);
+                fv = va_arg(ap, float);
                 if (fv == 0.0f) {
-                    ((void (*)(int))g_SceTtyPutcharFunc)('0');
+                    g_SceTtyPutcharFunc('0');
                 } else {
                     printfloat((double)fv);
                 }
@@ -628,33 +614,31 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
             }
             case 's': {
                 char *sp;
-                ap += 8;
-                sp = *(char **)(ap - 8);
+                sp = va_arg(ap, char *);
                 if (*sp == '\0') {
-                    ((void (*)(int))g_SceTtyPutcharFunc)('(');
-                    ((void (*)(int))g_SceTtyPutcharFunc)('n');
-                    ((void (*)(int))g_SceTtyPutcharFunc)('u');
-                    ((void (*)(int))g_SceTtyPutcharFunc)('l');
-                    ((void (*)(int))g_SceTtyPutcharFunc)('l');
-                    ((void (*)(int))g_SceTtyPutcharFunc)(')');
+                    g_SceTtyPutcharFunc('(');
+                    g_SceTtyPutcharFunc('n');
+                    g_SceTtyPutcharFunc('u');
+                    g_SceTtyPutcharFunc('l');
+                    g_SceTtyPutcharFunc('l');
+                    g_SceTtyPutcharFunc(')');
                 } else {
                     p = sp;
                     do {
-                        ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
+                        g_SceTtyPutcharFunc(*p++);
                     } while (*p != '\0');
                 }
                 break;
             }
             case 'c':
-                ap += 8;
-                v = *(signed char *)(ap - 8);
-                ((void (*)(int))g_SceTtyPutcharFunc)((int)v);
+                v = va_arg(ap, signed char);
+                g_SceTtyPutcharFunc((int)v);
                 break;
             default:
                 break;
             }
         } else {
-            ((void (*)(int))g_SceTtyPutcharFunc)(*fmt);
+            g_SceTtyPutcharFunc(*fmt);
         }
         fmt++;
     }
@@ -831,29 +815,22 @@ SifCmdSlot *sceSifSetSysCmdBuffer(SifCmdSlot *a, int b)
 
 void sceSifAddCmdHandler(u32 id, SifCmdHandler handler, void *data)
 {
-    u32 offset = (id & 0x7fffffff) * sizeof(SifCmdSlot);
-    SifCmdSlot *entry;
-
-    /* DEBT(CAST): reuse the selector register for the selected table address. */
-    if ((s32)id < 0) id = (u32)g_SifCmdStateSysTable;
-    else id = (u32)g_SifCmdStateUserTable;
-    offset += id;
-    entry = (SifCmdSlot *)offset;
-    entry->fn = handler;
-    entry->data = data;
+    if ((s32)id < 0) {
+        g_SifCmdStateSysTable[id & 0x7fffffff].fn = handler;
+        g_SifCmdStateSysTable[id & 0x7fffffff].data = data;
+    } else {
+        g_SifCmdStateUserTable[id & 0x7fffffff].fn = handler;
+        g_SifCmdStateUserTable[id & 0x7fffffff].data = data;
+    }
 }
 
 void sceSifRemoveCmdHandler(u32 id)
 {
-    u32 offset = (id & 0x7fffffff) * sizeof(SifCmdSlot);
-    SifCmdSlot *entry;
-
-    /* DEBT(CAST): reuse the selector register for the selected table address. */
-    if ((s32)id < 0) id = (u32)g_SifCmdStateSysTable;
-    else id = (u32)g_SifCmdStateUserTable;
-    offset += id;
-    entry = (SifCmdSlot *)offset;
-    entry->fn = 0;
+    if ((s32)id < 0) {
+        g_SifCmdStateSysTable[id & 0x7fffffff].fn = 0;
+    } else {
+        g_SifCmdStateUserTable[id & 0x7fffffff].fn = 0;
+    }
 }
 
 /*

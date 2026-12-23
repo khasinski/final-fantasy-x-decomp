@@ -71,7 +71,7 @@ void ifrit_summon_spawn_burst_embers(void) {
             p->baseScale = (op_random(0.4f) + 1.0f) * 0.02f;
             p->life = 70;
             p->colorDuration = 0;
-            p->delay = func_002EFD78() % five;
+            p->delay = rand() % five;
             p->angularVelocity = op_random(0.62831855f);
         }
         copy_vec_r(pos, src_pos);

@@ -5,7 +5,7 @@
 
 extern u8 D_01B00740[];
 
-int func_002EFD78(void);
+int rand(void);
 void hellbiter_bite_strike_task(void);
 u8 *effect_task_alloc(void *fn);
 void effect_task_enqueue(void *p);
@@ -18,7 +18,7 @@ void hellbiter_spawn_bite_tasks(void)
 
     for (i = 0; i < n; i++) {
         t = effect_task_alloc(hellbiter_bite_strike_task);
-        t[0x14] = i * 10 + (func_002EFD78() % 6);
+        t[0x14] = i * 10 + (rand() % 6);
         t[0x15] = i;
         t[0x16] = i;
         t[0x17] = i;
@@ -26,7 +26,7 @@ void hellbiter_spawn_bite_tasks(void)
         effect_task_enqueue(t);
 
         t = effect_task_alloc(hellbiter_bite_strike_task);
-        t[0x14] = i * 10 + 30 + (func_002EFD78() % 6);
+        t[0x14] = i * 10 + 30 + (rand() % 6);
         t[0x15] = i;
         t[0x16] = i;
         t[0x17] = i + 3;

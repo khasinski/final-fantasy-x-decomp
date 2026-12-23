@@ -7,14 +7,14 @@
 
 void msMoveReset(BtlChr *c)
 {
-    c->fC4 = 1;
-    c->fC2 = 0x100;
+    c->effectMotionSpeedOn = 1;
+    c->effectMotionSpeed = 0x100;
 }
 
 void MsMotionSpeedSetNormal(BtlChr *c)
 {
-    c->fC4 = 0;
-    c->fC2 = 0x100;
+    c->effectMotionSpeedOn = 0;
+    c->effectMotionSpeed = 0x100;
 }
 
 void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
@@ -34,13 +34,13 @@ void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
     c->params.guardedId = saved;
     MsVectorRect2Polar(sp10, pos, &a2, 0, 0);
     a2 = MsNearRag(a1, a2);
-    if (func_002EC198(func_002ED038(a2 - a1), 0) < 0) {
+    if (dpcmp(fptodp(a2 - a1), 0) < 0) {
         angle = -angle;
     }
     x = pos[0];
     z = pos[2];
-    s = func_002E89C0(angle);
-    cs = func_002E8648(angle);
+    s = sinf(angle);
+    cs = cosf(angle);
     pos[0] = cs * x - s * z;
     pos[2] = s * x + cs * z;
 }
@@ -110,7 +110,7 @@ int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5
 
     if (g_MsActionRequestCommand.actionCount != 0 && (u32)a4 < 2) {
         if (a5 != 0) {
-            g_MsActionRequestCommand.f4 = a5->f4;
+            g_MsActionRequestCommand.cueState = a5->cueState;
             *a5 = g_MsActionRequestCommand;
         } else if (a4 == 0) {
             MsSetBtlCommand(&g_MsActionRequestCommand, 0, 0);
@@ -213,7 +213,7 @@ typedef struct {
 int MsActReCommand(int id) {
     int sp0 = 0;
     if (ZanmatoSep != -1) {
-        BattleCommand *e = MsGetChrCommand(MsGetChr(MsGetChr(id)->actionSourceId)->f0C);
+        BattleCommand *e = MsGetChrCommand(MsGetChr(MsGetChr(id)->actionSourceId)->id);
         int idx;
         MsGetCommand(id, 0, -1, &e->actions[e->actionIndex], &sp0);
         idx = -1;
@@ -244,8 +244,8 @@ int MsActReCommand(int id) {
 int MsActChangeCommand(int id, int h, int targets) {
     if (ZanmatoSep != -1) {
         BtlChr *c = MsGetChr(MsGetChr(id)->actionSourceId);
-        if (c->fAB0 != 3) {
-            BattleCommand *e = MsGetChrCommand2(c->f0C);
+        if (c->actionState != 3) {
+            BattleCommand *e = MsGetChrCommand2(c->id);
             if (e != 0) {
                 e->actions[e->actionIndex].commandIds[0] = h;
                 e->actions[e->actionIndex].commandIds[1] = 0xFF;
@@ -388,15 +388,15 @@ u32 Battle_ChrMoveFlags(BtlChr *c)
 {
     u32 flags = c->flags;
 
-    if (c->fBB != 0) {
+    if (c->doubleAttackDistance != 0) {
         flags |= 8;
     }
     return flags;
 }
 
 float func_001D57A8(BtlChr *c) {
-    float f = c->f17C;
-    if (c->fBB != 0) {
+    float f = c->attackDistance;
+    if (c->doubleAttackDistance != 0) {
         f += f;
     }
     return f;
@@ -1122,7 +1122,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (c->params.specialFlags >> 8) & 1;
                 break;
             case 241:
-                sum += c->f26[0];
+                sum += c->shadowRequests[0];
                 break;
             case 242:
                 if (MsGetChrStatDeath(i) == 1) sum++;
@@ -1131,7 +1131,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (MsGetChrStatDeath(i) == 1 || MsGetChrStatStone(i) == 1) sum++;
                 break;
             case 244:
-                if (MsCheckBtlPos(i, c, c->f34) != 0) sum++;
+                if (MsCheckBtlPos(i, c, c->gravityMode) != 0) sum++;
                 break;
             case 245:
                 sum += (s8)c->winSe;
@@ -1296,7 +1296,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->centerChrFlag;
                 break;
             case 298:
-                if (msCheckSameTarget(i, c, c->fA80) == 0) sum++;
+                if (msCheckSameTarget(i, c, c->targets) == 0) sum++;
                 break;
             case 299:
                 if (sub != 0) sum = sub->ap[0];
@@ -1416,10 +1416,10 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->numberPrintElement;
                 break;
             case 339:
-                sum += c->f39;
+                sum += c->motionRequestOn;
                 break;
             case 340:
-                sum += c->fBB;
+                sum += c->doubleAttackDistance;
                 break;
             case 341:
                 if (c->participation.bytes.active != 0 && MsGetChrStatStone(i) == 0 && ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) == 0) sum++;
@@ -1431,10 +1431,10 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->f1C6;
                 break;
             case 344:
-                sum += c->fA95;
+                sum += c->nameConvertOn;
                 break;
             case 345:
-                sum += c->fA9E;
+                sum += c->eventFlag;
                 break;
             }
         }
@@ -1700,7 +1700,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.abilityFlags[2] = (c->params.abilityFlags[2] & ~(1 << 1)) | (bit << 1);
                 break;
             case 79:
-                c->deathPattern = val; c->fB6 = val;
+                c->deathPattern = val; c->defaultDeathPattern = val;
                 break;
             case 80:
                 c->eventChr = bit;
@@ -1724,7 +1724,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->movePosition.index = val; c->returnPosition.index = val;
                 break;
             case 87:
-                c->fAEC = val; if (chr != 0) Ch_EffectSetEffectLevel(chr, val);
+                c->effectLevel = val; if (chr != 0) Ch_EffectSetEffectLevel(chr, val);
                 break;
             case 88:
                 c->modelOn = bit;
@@ -1751,7 +1751,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->heightOn = bit;
                 break;
             case 97:
-                c->sleepRecoverFlag = bit; c->f1CF = 0;
+                c->sleepRecoverFlag = bit; c->sleepRecoverNext = 0;
                 break;
             case 98:
                 c->params.elementAbsorb = (c->params.elementAbsorb & ~1) | bit;
@@ -2219,7 +2219,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->soundHitCount = val;
                 break;
             case 261:
-                c->damageNumberPos = (float)val / 100.0f; c->f10D = 1;
+                c->damageNumberPos = (float)val / 100.0f; c->damageNumberPosSet = 1;
                 break;
             case 262:
                 c->params.summonerId = val;
@@ -2246,13 +2246,13 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->returnMotionType = val;
                 break;
             case 270:
-                if (chr != 0) Ch_SetThicknessBtlCam(chr, ((float)val / 100.0f) / c->f68);
+                if (chr != 0) Ch_SetThicknessBtlCam(chr, ((float)val / 100.0f) / c->scaleZ);
                 break;
             case 271:
-                if (chr != 0) Ch_SetCamHeight(chr, ((float)val / 100.0f) / c->f64);
+                if (chr != 0) Ch_SetCamHeight(chr, ((float)val / 100.0f) / c->scaleY);
                 break;
             case 272:
-                if (chr != 0) Ch_SetFixHeight(chr, ((float)val / 100.0f) / c->f64);
+                if (chr != 0) Ch_SetFixHeight(chr, ((float)val / 100.0f) / c->scaleY);
                 break;
             case 273:
                 MsAddYoujinbouCom(val);
@@ -2402,7 +2402,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->deathReturn = bit;
                 break;
             case 331:
-                if (bit != 0) { u8 v = c->fD5; val = v & 0x7F; if (val != 7 && val != 0x10 && !(v & 0x80)) MsMotionSpeedReset(c); }
+                if (bit != 0) { u8 v = c->moveMode; val = v & 0x7F; if (val != 7 && val != 0x10 && !(v & 0x80)) MsMotionSpeedReset(c); }
                 break;
             case 332:
                 if (bit == 0) bit = (c->condition.bytes.death == 0); msSetChrBodyHit(c, 3, bit);
@@ -2426,19 +2426,19 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->numberPrintElement = val;
                 break;
             case 339:
-                c->f39 = val;
+                c->motionRequestOn = val;
                 break;
             case 340:
-                c->fBB = val;
+                c->doubleAttackDistance = val;
                 break;
             case 343:
                 c->f1C6 = bit;
                 break;
             case 344:
-                c->fA95 = bit;
+                c->nameConvertOn = bit;
                 break;
             case 345:
-                c->fA9E = val;
+                c->eventFlag = val;
                 break;
             }
             count++;
@@ -2469,7 +2469,7 @@ float MsGetChrMotionInfo(int id, int a) {
 
     switch (a) {
     case 0:
-        v = c->f17C;
+        v = c->attackDistance;
         scaled = 1;
         break;
     case 1:
@@ -2480,25 +2480,25 @@ float MsGetChrMotionInfo(int id, int a) {
         v = c->f188;
         break;
     case 3:
-        v = c->f194;
+        v = c->cueMoveSpeed;
         break;
     case 4:
         v = c->f198;
         break;
     case 5:
-        v = c->f18C;
+        v = c->cueMoveInitialSpeed;
         break;
     case 6:
-        v = c->f190;
+        v = c->cueMoveAccel;
         break;
     case 7:
-        v = c->f19C;
+        v = c->weight;
         break;
     case 8:
         v = c->f184;
         break;
     case 9:
-        v = c->f1A4;
+        v = c->thickness;
         break;
     }
     if (scaled) {
@@ -2515,7 +2515,7 @@ void MsSetChrMotionInfo(int id, int a, float f) {
 
     switch (a) {
     case 0:
-        c->f17C = f;
+        c->attackDistance = f;
         break;
     case 1:
         c->f180 = f;
@@ -2524,26 +2524,26 @@ void MsSetChrMotionInfo(int id, int a, float f) {
         c->f188 = f;
         break;
     case 3:
-        c->f194 = f;
+        c->cueMoveSpeed = f;
         break;
     case 4:
         c->f198 = f;
         break;
     case 5:
-        c->f18C = f;
+        c->cueMoveInitialSpeed = f;
         break;
     case 6:
-        c->f190 = f;
+        c->cueMoveAccel = f;
         break;
     case 7:
-        c->f19C = f;
+        c->weight = f;
         break;
     case 8:
         c->f184 = f;
         break;
     case 9:
-        c->f1A4 = f;
-        c->f10C = 1;
+        c->thickness = f;
+        c->thicknessSet = 1;
         if (chr != 0) {
             Ch_SetThickness(chr, f);
         }

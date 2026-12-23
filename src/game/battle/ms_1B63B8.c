@@ -12,7 +12,7 @@ float MsGetChrHeight(int id) {
     float r = 0.0f;
     BtlChr *c = MsGetChr(i);
     if (c->chr != 0) {
-        r = Ch_GetFixHeight(c->chr) * c->f64;
+        r = Ch_GetFixHeight(c->chr) * c->scaleY;
     }
     return r;
 }
@@ -22,7 +22,7 @@ float MsGetChrWidth(int id) {
     float r = 0.0f;
     BtlChr *c = MsGetChr(i);
     if (c->chr != 0) {
-        r = c->f1A4 * c->f68;
+        r = c->thickness * c->scaleZ;
     }
     return r;
 }
@@ -32,7 +32,7 @@ float MsGetChrCamWidth(int id) {
     float r = 0.0f;
     BtlChr *c = MsGetChr(i);
     if (c->chr != 0) {
-        r = Ch_GetThicknessBtlCam(c->chr) * c->f68;
+        r = Ch_GetThicknessBtlCam(c->chr) * c->scaleZ;
     }
     return r;
 }
@@ -42,7 +42,7 @@ float MsGetChrCamHeight(int id) {
     float r = 0.0f;
     BtlChr *c = MsGetChr(i);
     if (c->chr != 0) {
-        r = Ch_GetCamHeight(c->chr) * c->f64;
+        r = Ch_GetCamHeight(c->chr) * c->scaleY;
     }
     return r;
 }
@@ -88,24 +88,24 @@ int MsGetChrStatWeak(int arg) {
 }
 
 void MsGetTransChrPos(BtlChr *c, float *out) {
-    if (c->fFF != 0xFF) {
-        Chr *t = MsGetChrHandle(c->fFF);
+    if (c->linkParent != 0xFF) {
+        Chr *t = MsGetChrHandle(c->linkParent);
         if (t) {
-            Ch_OptposGet(t, c->f101, out);
+            Ch_OptposGet(t, c->linkElement, out);
         }
     } else {
-        MsGetChrBtlPos(c->f0C, out);
+        MsGetChrBtlPos(c->id, out);
     }
 }
 
 void MsGetChrPosFromBtlChr(BtlChr *c, float *v) {
     Chr *chr = c->chr;
     Chr *t = 0;
-    int id = c->fFF;
+    int id = c->linkParent;
     if (id != 0xFF) {
         t = MsGetChrHandle(id);
         if (t != 0) {
-            Ch_OptposGet(t, c->f101, v);
+            Ch_OptposGet(t, c->linkElement, v);
         }
     }
     if (t == 0) {
@@ -186,10 +186,10 @@ int MsGetChrOrgCenterPos(int id, float *pos) {
             pos[2] = p[14];
         } else {
             MsGetChrPosFromBtlChr(c, pos);
-            if (D_003172F0.f210D != 0 && c->condition.bytes.death == 2) {
+            if (D_003172F0.useDeathPosition != 0 && c->condition.bytes.death == 2) {
                 pos[1] = c->deathPositionY;
             }
-            if (c->flying != 0 || D_003172F0.f20FE != 0) {
+            if (c->flying != 0 || D_003172F0.underwater != 0) {
                 pos[1] += MsGetChrHeight(id) * 0.5f;
             }
         }
@@ -206,10 +206,10 @@ float MsGetChrTargetDir(int id, float a) {
     id &= 0xFF;
     if (MsBtlChrNumCheck(id)) {
         c = MsGetChr(id);
-        if (c->f1D0 != 0) {
-            b = c->f1FC;
+        if (c->targetDirectionForced != 0) {
+            b = c->forcedTargetDirection;
         } else {
-            b = c->f15C;
+            b = c->targetDirection;
         }
     }
     return MsNearRag(a, b);
@@ -219,9 +219,9 @@ int MsGetChrScale(int arg, float *out) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id) != 0 && out != 0) {
         BtlChr *c = MsGetChr(id);
-        out[0] = c->f60;
-        out[1] = c->f64;
-        out[2] = c->f68;
+        out[0] = c->scaleX;
+        out[1] = c->scaleY;
+        out[2] = c->scaleZ;
         return -1;
     }
     return 0;
@@ -232,7 +232,7 @@ int MsSetChrPos(int arg, float *v) {
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
         if (c->chr != 0) {
-            if (c->f34 == 0) {
+            if (c->gravityMode == 0) {
                 Ch_SetPos3(c->chr, v[0], v[1], v[2]);
             } else {
                 Ch_SetPos(c->chr, v[0], v[2]);
@@ -263,7 +263,7 @@ int MsSetChrPosReset(int id, float *v) {
         b = MsGetChr(id);
         c = b->chr;
         if (c != 0) {
-            if (b->f34 == 0) {
+            if (b->gravityMode == 0) {
                 Ch_SetPos3(c, v[0], v[1], v[2]);
             } else {
                 Ch_SetPos(c, v[0], v[2]);
@@ -306,10 +306,10 @@ int MsSetChrGravity(int id, int v) {
         return 1;
     }
     c = MsGetChr(id);
-    old = c->f34;
-    c->f34 = v;
+    old = c->gravityMode;
+    c->gravityMode = v;
     if (c->chr) {
-        Ch_SetGravMode(c->chr, c->f34);
+        Ch_SetGravMode(c->chr, c->gravityMode);
     }
     return old;
 }
@@ -332,7 +332,7 @@ float MsGetChrBtlDir(int arg) {
 
     if (MsBtlChrNumCheck(id) != 0) {
         c = MsGetChr(id);
-        return c->f1D4[c->f1D1];
+        return c->battleDirections[c->battleDirectionIndex];
     }
     return 0;
 }
@@ -391,7 +391,7 @@ int MsGetChrLimitBarFlag(int id) {
 
     id &= 0xFF;
     c = MsGetChr(id);
-    if (c->params.limitBarFlag != 0 && c->params.limitBarFlagCam != 0 && c->f15 != 0 && c->f40 != 0.0) {
+    if (c->params.limitBarFlag != 0 && c->params.limitBarFlagCam != 0 && c->shown != 0 && c->opacity != 0.0) {
         float w;
         r = 1;
         MsGetChrPos(id, pos);
@@ -419,7 +419,7 @@ int MsSetChrDirTarget(int id, int a, int b, int c, int d, int e) {
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *chr = MsGetChr(id);
         if (chr->directionFixFlag == 0) {
-            chr->fEB = a;
+            chr->directionMode = a;
             if (d + e + d <= 0) {
                 e = 1;
             }
@@ -448,7 +448,7 @@ void MsSetChrDirLeave(u8 id) {
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
         if (c->directionFramesLeft != 0) {
-            c->fEB = 12;
+            c->directionMode = 12;
         }
     }
 }

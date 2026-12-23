@@ -1,7 +1,5 @@
-#include "common.h"
+#include "ego_init.h"
 
-#include "ovl_vec.h"
-#include "externs.h"
 typedef struct {
     u8 pad00[0x30];
     float f30;
@@ -15,203 +13,103 @@ typedef struct {
 } ObjC30_09126_1c38;
 
 typedef struct {
-    u8 pad00[0x20];
-    u8 sub20[0x100];
-    u8 sub120[0x100];
-    u8 sub220[0x20];
-    Vec4 pos240;
-    u8 sub250[0x20];
-    Vec4 pos270;
-    u8 sub280[0x20];
-    Vec4 scale2A0;
-    u8 sub2B0[0x20];
-    Vec4 scale2D0;
-    u8 sub2E0[0x150];
-    u8 sub430[0x150];
-    float f580;
-    u16 state;
+    EgoTask task;       /* 0x000 */
+    u8 pad18[8];
+    EgoNdPart part20;   /* 0x020 */
+    EgoNdPart part120;  /* 0x120 */
+    EgoVec pos220;      /* 0x220 */
+    EgoVec pos250;      /* 0x250 */
+    EgoVec scl280;      /* 0x280 */
+    EgoVec scl2B0;      /* 0x2B0 */
+    EgoStdMat mat2E0;   /* 0x2E0 */
+    EgoStdMat mat430;   /* 0x430 */
+    float f580;         /* 0x580 */
+    u16 state;          /* 0x584 */
 } Work9126_09126_1c38;
 
-typedef struct {
-    void *p00;
-    void *p04;
-    void *p08;
-    void *p0C;
-    void *p10;
-    void *p14;
-} Args6P_09126_1c38;
-
-extern s32 D_01B004D8;
+extern struct Oef2Hdr *D_01B004D8;
 extern u8 D_01B004F0;
-extern u8 D_01B00600[];
-extern u8 D_01B008A0[];
-extern u8 D_01B009D0[];
-extern u8 D_01B00B20[];
+extern EgoVec D_01B00600;
+extern EgoStdMat D_01B00690;
+extern EgoTaskTag D_01B008A0;
+extern EgoNode D_01B008B8;
+extern EgoNode D_01B008D8;
+extern EgoIVec D_01B00940;
+extern EgoStdMat D_01B009D0;
+extern EgoSe D_01B00B20[2];
+extern EgoChr D_01B00B90;
 extern ObjC30_09126_1c38 D_01B00C30;
+extern struct HeapMgr D_01B0DDF0;
+extern EgoPartRes *D_01B0DE1C;
 
-extern void fira_single_task(void);
-extern void fira_multi_task(void);
+extern void fira_single_task(EgoTaskCall *);
+extern void fira_multi_task(EgoTaskCall *);
 extern int ego_chr_is_flying(u32);
-extern void func_01B03730(void *);
 extern void func_01B064D0(void *);
 extern void EgoBgVal_start_fade(void *);
-extern void func_01B0B1B0(void *);
-extern void func_01B0B1E8(void *);
-extern void EgoTask_init(void *);
-extern void EgoTaskTag_push_back(void *);
+
+static __inline__ void init_bg(ObjC30_09126_1c38 *obj, EgoNode *parent) {
+    struct { ObjC30_09126_1c38 *obj; EgoNode *parent; } m;
+    m.obj = obj; m.parent = parent;
+    func_01B064D0(&m);
+}
+static __inline__ void fade_bg(ObjC30_09126_1c38 *obj, int mode, float rate) {
+    struct { ObjC30_09126_1c38 *obj; int mode; float rate; } m;
+    m.obj = obj; m.mode = mode; m.rate = rate;
+    EgoBgVal_start_fade(&m);
+}
 
 void fira_start(Work9126_09126_1c38 *w)
 {
-    union {
-        void *m0[10];
-        struct { void *a, *b; u32 c; u8 d; } c3730;
-        struct { void *a, *b, *c; } c3p;
-        struct { void *a, *b; } c2p;
-        struct { void *a, *b, *c; s32 d; void *e; int f; } cba58;
-        struct { void *a, *b, *c, *d; s32 e; int f; } cb1e8;
-        struct { void *a; int b; float c; } c6600;
-        Args6P_09126_1c38 c98f8;
-    } a;
     ObjC30_09126_1c38 *o = &D_01B00C30;
 
-    a.c3730.a = D_01B00B90;
-    a.c3730.b = D_01B008B8;
-    a.c3730.c = D_01B004F0;
-    a.c3730.d = 0;
-    func_01B03730(&a.c3730);
+    ego_chr_init(&D_01B00B90, &D_01B008B8, D_01B004F0, 0);
 
     if (ego_chr_is_flying(D_01B004F0) != 0) {
-        a.c3p.a = w;
-        a.c3p.b = (void *)fira_single_task;
-        a.c3p.c = w;
-        EgoTask_init(&a.c3p);
-
-        a.c2p.a = D_01B008A0;
-        a.c2p.b = w;
-        EgoTaskTag_push_back(&a.c2p);
+        ego_task_init(&w->task, fira_single_task, w);
+        ego_task_push_back(&D_01B008A0, &w->task);
 
         w->f580 = 0.0f;
         w->state = 0;
 
-        a.c2p.a = w->sub220;
-        a.c2p.b = D_01B008B8;
-        func_01B07188(&a.c2p);
+        ego_vec_init(&w->pos220, &D_01B008B8);
+        ego_chr_get_optpos17_grounded(&D_01B00B90, &w->pos220.v, 0);
 
-        a.c3p.a = D_01B00B90;
-        a.c3p.b = &w->pos240;
-        a.c3p.c = 0;
-        func_01B03490(&a.c3p);
+        ego_vec_init(&w->scl280, &D_01B008B8);
+        w->scl280.v.x = 1.0f;
+        w->scl280.v.y = 1.0f;
+        w->scl280.v.z = 1.0f;
+        w->scl280.v.w = 1.0f;
+        ego_std_mat_init(&w->mat2E0, &D_01B008B8, &D_01B00690, &w->pos220, &D_01B00940, &w->scl280);
 
-        a.c2p.a = w->sub280;
-        a.c2p.b = D_01B008B8;
-        func_01B07188(&a.c2p);
-
-        {
-            float one = 1.0f;
-            void *c690 = D_01B00690;
-            register void *c940 __asm__("$5") = D_01B00940; /* DEBT(REG): pin to match ee-gcc register allocation */
-            *(void * volatile *)&a.m0[4] = w->sub2E0;
-            {
-                void **v0 = a.m0 + 4;
-                *(volatile float *)&w->scale2A0.w = one;
-                v0[1] = D_01B008B8;
-                v0[2] = c690;
-                *(void * volatile *)&a.m0[7] = w->sub220;
-                v0[4] = c940;
-                a.m0[9] = w->sub280;
-                w->scale2A0.y = one;
-                w->scale2A0.z = one;
-                w->scale2A0.x = one;
-                func_01B098F8(v0);
-            }
-        }
-
-        a.cba58.a = w->sub20;
-        a.cba58.b = D_01B008D8;
-        a.cba58.c = w->sub2E0;
-        a.cba58.d = D_01B0DE1C;
-        a.cba58.e = D_01B0DDF0;
-        a.cba58.f = 2;
-        func_01B0BA58(&a.cba58);
+        ego_part_init(&w->part20, &D_01B008D8, &w->mat2E0, D_01B0DE1C, &D_01B0DDF0, 2);
     } else {
-        a.c3p.a = w;
-        a.c3p.b = (void *)fira_multi_task;
-        a.c3p.c = w;
-        EgoTask_init(&a.c3p);
-
-        a.c2p.a = D_01B008A0;
-        a.c2p.b = w;
-        EgoTaskTag_push_back(&a.c2p);
+        ego_task_init(&w->task, fira_multi_task, w);
+        ego_task_push_back(&D_01B008A0, &w->task);
 
         w->f580 = 0.0f;
         w->state = 0;
 
-        a.c2p.a = w->sub220;
-        a.c2p.b = D_01B008B8;
-        func_01B07188(&a.c2p);
+        ego_vec_init(&w->pos220, &D_01B008B8);
+        ego_chr_get_optpos17_grounded(&D_01B00B90, &w->pos220.v, 0);
 
-        a.c3p.a = D_01B00B90;
-        a.c3p.b = &w->pos240;
-        a.c3p.c = 0;
-        func_01B03490(&a.c3p);
+        ego_vec_init(&w->scl280, &D_01B008B8);
+        w->scl280.v.x = 1.0f;
+        w->scl280.v.y = 1.0f;
+        w->scl280.v.z = 1.0f;
+        w->scl280.v.w = 1.0f;
+        ego_std_mat_init(&w->mat2E0, &D_01B008B8, &D_01B00690, &w->pos220, &D_01B00940, &w->scl280);
 
-        a.c2p.a = w->sub280;
-        a.c2p.b = D_01B008B8;
-        func_01B07188(&a.c2p);
-
-        {
-            float one = 1.0f;
-            void *c690 = D_01B00690;
-            void *c940 = D_01B00940;
-            *(volatile float *)&w->scale2A0.w = one;
-            *(void * volatile *)&a.c98f8.p04 = D_01B008B8;
-            a.c98f8.p08 = c690;
-            a.c98f8.p0C = w->sub220;
-            a.c98f8.p10 = c940;
-            a.c98f8.p14 = w->sub280;
-            w->scale2A0.y = one;
-            w->scale2A0.z = one;
-            w->scale2A0.x = one;
-            a.c98f8.p00 = w->sub2E0;
-            func_01B098F8(&a.c98f8);
-        }
-
-        a.cba58.a = w->sub20;
-        a.cba58.b = D_01B008D8;
-        a.cba58.c = w->sub2E0;
-        a.cba58.d = D_01B0DE1C;
-        a.cba58.e = D_01B0DDF0;
-        a.cba58.f = 1;
-        func_01B0BA58(&a.cba58);
+        ego_part_init(&w->part20, &D_01B008D8, &w->mat2E0, D_01B0DE1C, &D_01B0DDF0, 1);
     }
 
-    a.cb1e8.a = D_01B00B20;
-    a.cb1e8.b = D_01B008B8;
-    a.cb1e8.c = D_01B009D0;
-    a.cb1e8.d = D_01B00600;
-    a.cb1e8.e = D_01B004D8;
-    a.cb1e8.f = 0;
-    func_01B0B1E8(&a.cb1e8);
+    ego_se_init(&D_01B00B20[0], &D_01B008B8, &D_01B009D0, &D_01B00600, D_01B004D8, 0);
+    ego_se_start(&D_01B00B20[0], 0);
 
-    a.c2p.a = D_01B00B20;
-    a.c2p.b = 0;
-    func_01B0B1B0(&a.c2p);
+    ego_se_init(&D_01B00B20[1], &D_01B008B8, &D_01B009D0, &D_01B00600, D_01B004D8, 1);
+    ego_se_start(&D_01B00B20[1], 0);
 
-    a.cb1e8.a = D_01B00B20 + 0x38;
-    a.cb1e8.b = D_01B008B8;
-    a.cb1e8.c = D_01B009D0;
-    a.cb1e8.d = D_01B00600;
-    a.cb1e8.e = D_01B004D8;
-    a.cb1e8.f = 1;
-    func_01B0B1E8(&a.cb1e8);
-
-    a.c2p.a = D_01B00B20 + 0x38;
-    a.c2p.b = 0;
-    func_01B0B1B0(&a.c2p);
-
-    a.c2p.a = o;
-    a.c2p.b = D_01B008D8;
-    func_01B064D0(&a.c2p);
+    init_bg(o, &D_01B008D8);
 
     o->f6C = 0.5f;
     o->f68 = 0.5f;
@@ -221,8 +119,5 @@ void fira_start(Work9126_09126_1c38 *w)
     o->f34 = 0.5f;
     o->f30 = 0.5f;
 
-    a.c6600.a = o;
-    a.c6600.b = 0;
-    a.c6600.c = 0.1f;
-    EgoBgVal_start_fade(&a.c6600);
+    fade_bg(o, 0, 0.1f);
 }

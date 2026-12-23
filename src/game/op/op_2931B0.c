@@ -80,7 +80,7 @@ void op_init_ffx(void)
         g_OpRuntimeState.mirror = 0;
     }
     op_vram_clear(0x3400, 0xC00);
-    func_002EFD68(0x3F4CF27B);
+    srand(0x3F4CF27B);
     {
         u32 seed = 0xBFBFBFBFU;
         VU0_RAND_SEED(seed);
@@ -153,11 +153,11 @@ void ops_init_work(void)
     } else {
         primary = 0;
     }
-    func_002EF0D0(&g_OpRuntimeState, 0, sizeof(g_OpRuntimeState));
+    memset(&g_OpRuntimeState, 0, sizeof(g_OpRuntimeState));
     g_OpRuntimeState.primary = primary;
     g_OpRuntimeState.mode15 = 1;
     ops_init_spr();
-    func_002EF0D0(&g_OpusHandlePool, 0, sizeof(g_OpusHandlePool));
+    memset(&g_OpusHandlePool, 0, sizeof(g_OpusHandlePool));
     p = &g_OpusHandlePool.flags[3];
     for (i = 3; i >= 0; i--, p--) {
         *p = 0xFF;
@@ -165,7 +165,7 @@ void ops_init_work(void)
     op_et_eff_init_all();
     opus_chr_handles_clear();
     op_et_chr_reset_all();
-    func_002EF0D0(&D_00703FF0, 0, 0x40);
+    memset(&D_00703FF0, 0, 0x40);
     D_00703FF0.b[3] = 1;
     D_00703FF0.b[6] = 1;
     D_00703FF0.b[4] = 1;
@@ -299,31 +299,31 @@ void op_loop_end_ffx(void)
     if (D_00703FF0.b[0xA] != 0 && TODebugGetPadPrintFlag() != 0) {
         char *p;
 
-        p = buf + func_002F0008(buf, g_OpLoopEndOverlayMsg);
+        p = buf + sprintf(buf, g_OpLoopEndOverlayMsg);
         cue = op_oef2_sound_cue_check(0xFFFF);
         if (cue != 0) {
-            p += func_002F0008(p, g_OpLoopEndSoundWaitMsg);
-            p += func_002F0008(p, g_OpLoopEndSepCountFmt, D_006EA790.count);
-            p += func_002F0008(p, g_OpLoopEndSepTransFmt, D_006EA790.phase);
+            p += sprintf(p, g_OpLoopEndSoundWaitMsg);
+            p += sprintf(p, g_OpLoopEndSepCountFmt, D_006EA790.count);
+            p += sprintf(p, g_OpLoopEndSepTransFmt, D_006EA790.phase);
             if (cue & 0x1000) {
                 if (cue & 1) {
-                    p += func_002F0008(p, g_OpLoopEndStreamCue1Msg);
+                    p += sprintf(p, g_OpLoopEndStreamCue1Msg);
                 } else {
-                    p += func_002F0008(p, g_OpLoopEndStreamCue0Msg);
+                    p += sprintf(p, g_OpLoopEndStreamCue0Msg);
                 }
             } else if (cue & 0x2000) {
                 if (cue & 1) {
-                    p += func_002F0008(p, g_OpLoopEndStreamTrans1Msg);
+                    p += sprintf(p, g_OpLoopEndStreamTrans1Msg);
                 } else {
-                    p += func_002F0008(p, g_OpLoopEndStreamTrans0Msg);
+                    p += sprintf(p, g_OpLoopEndStreamTrans0Msg);
                 }
             }
         }
         if (op_oef2_tex_clut_cue_check(0xFFFF) != 0) {
-            p += func_002F0008(p, g_OpLoopEndTextureWaitMsg);
+            p += sprintf(p, g_OpLoopEndTextureWaitMsg);
         }
         if (D_00703FF0.b[1] != 0) {
-            func_002F0008(p, g_OpLoopEndPrayEffectWaitMsg);
+            sprintf(p, g_OpLoopEndPrayEffectWaitMsg);
         }
         TODapsSetPos(0x10, 0x28);
         TODapsString(buf);
@@ -481,22 +481,22 @@ void op_free(void *a, void *ptr)
 int opd_heap_seg_size_sum(u8 *p)
 {
     int n = ((u16 *)p)[-1];
-    V6Seg *e;
+    OpHeapSeg *e;
     int total = 0;
     int i;
-    int k;
+    u16 k;
 
     if (n == 0) {
         return 0;
     }
-    e = (V6Seg *)(p - 0x20);
+    e = (OpHeapSeg *)(p - 0x20);
     for (i = 0; i < n; i++) {
         total += e->end - e->start;
-        k = e->next;
+        k = e->u.s.next;
         if (k == 0) {
             break;
         }
-        e = (V6Seg *)(p - k * 16);
+        e = (OpHeapSeg *)(p - k * 16);
     }
     return total;
 }
@@ -528,37 +528,37 @@ void func_00293DE8(void) {
 
 void op_fog_param_init(void)
 {
-    V6Env *e = &g_OpFogParam;
+    OpFogParam *e = &g_OpFogParam;
     int unused[4]; /* DEBT(PADDING): the original reserves a 16-byte frame */
 
-    e->v20[1] = 0.0f; /* DEBT(ORDER): first store moved to reproduce the schedule */
-    e->v20[0] = 8.0f;
-    e->v20[2] = -32.0f;
-    e->v20[3] = 128.0f;
-    e->v30[0] = 0.0f;
-    e->v30[1] = 255.0f;
-    e->v30[2] = 0.0f;
-    e->v30[3] = 255.0f;
-    e->v40[0] = 0.0f;
-    e->v40[1] = 0.0f;
-    e->v40[2] = 128.0f;
-    e->v40[3] = 128.0f;
+    e->colorScale.slope = 8.0f;
+    e->colorScale.min = 0.0f;
+    e->colorScale.offset = -32.0f;
+    e->colorScale.max = 128.0f;
+    e->constantFog.slope = 0.0f;
+    e->constantFog.min = 255.0f;
+    e->constantFog.offset = 0.0f;
+    e->constantFog.max = 255.0f;
+    e->constantScale.slope = 0.0f;
+    e->constantScale.min = 0.0f;
+    e->constantScale.offset = 128.0f;
+    e->constantScale.max = 128.0f;
 }
 
 void op_fog_param_set(void)
 {
-    V6Env *e = &g_OpFogParam;
+    OpFogParam *e = &g_OpFogParam;
     int rgb[8]; /* DEBT(PADDING): 3 used, the original buffer is 0x20 bytes */
 
     yiGetFogColor(rgb);
-    e->col[0] = rgb[0];
-    e->col[1] = rgb[1];
-    e->col[2] = rgb[2];
-    yiGetFogParam(&e->f4, &e->f8, &e->fC);
-    e->f1C = 255.0f;
-    e->f18 = -e->f4;
-    e->f14 = 255.0f - e->fC;
-    e->f10 = -(255.0f / (e->f8 - e->f4));
+    e->color[0] = rgb[0];
+    e->color[1] = rgb[1];
+    e->color[2] = rgb[2];
+    yiGetFogParam(&e->nearDepth, &e->farDepth, &e->amount);
+    e->fog.max = 255.0f;
+    e->fog.offset = -e->nearDepth;
+    e->fog.min = 255.0f - e->amount;
+    e->fog.slope = -(255.0f / (e->farDepth - e->nearDepth));
 }
 
 void op_et_tex_load_triger(int on)
@@ -592,7 +592,7 @@ void op_dvd_debug_print(int a)
 {
     char buf[1024];
 
-    func_002F0008(buf, g_OpDvdDebugPrintFmt, a);
+    sprintf(buf, g_OpDvdDebugPrintFmt, a);
     AtelPs2DebugString(buf);
 }
 
@@ -600,7 +600,7 @@ void op_dvd_debug_print2(int a)
 {
     char buf[1024];
 
-    func_002F0008(buf, g_OpDvdDebugPrintFmt, a);
+    sprintf(buf, g_OpDvdDebugPrintFmt, a);
     AtelPs2DebugString2(buf);
 }
 
@@ -641,10 +641,8 @@ void op_oef2_sound_init(void)
     int i;
 
     for (i = 0; i < OEF2_CUE_CAPACITY; i++) {
-        e0->flags = 0;
-        e0->id = 0;
-        e1->flags = 0;
-        e1->id = 0;
+        e0->id = e0->flags = 0;
+        e1->id = e1->flags = 0;
         e0++;
         e1++;
         q->pending[i] = 0;
@@ -653,22 +651,21 @@ void op_oef2_sound_init(void)
     s = &g_Op3dSoundParam;
     q->head = 0;
     q->count = 0;
-    q->streams[1] = 0;
-    q->streams[0] = 0;
+    q->streams[0] = q->streams[1] = 0;
     q->phase = CUE_IDLE;
-    /* DEBT(ORDER): minVolume/f10 stores placed early to match the original store schedule */
     s->f00 = 32.0f;
-    s->minVolume = 96.0f;
-    s->f10 = 64.0f;
     s->f04 = 512.0f;
     s->maxVolume = 127.0f;
+    s->minVolume = 96.0f;
+    s->f10 = 64.0f;
     s->f14 = 768.0f;
     s->maxPan = 96.0f;
     s->minPan = 32.0f;
-    s->f28 = 64.0f;
-    s->volumeSlope = -0.06458333134651184f;
-    s->volumeIntercept = 129.06666564941406f;
-    s->panScale = 1.0f / 24.0f;
+    /* DEBT(ORDER): set f28 before the volume coefficients to preserve the floating-point load order. */
+    s->f28 = (s->minPan + s->maxPan) * 0.5f;
+    s->volumeSlope = (s->minVolume - s->maxVolume) / (s->f04 - s->f00);
+    s->volumeIntercept = s->maxVolume - s->volumeSlope * s->f00;
+    s->panScale = (s->maxPan - s->f28) / s->f14;
 }
 
 int op_oef2_sep_is_loaded(Oef2SoundCue *o) {
@@ -702,15 +699,17 @@ int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags)
     if (op_oef2_sep_is_loaded(o) == 0) {
         p = DISC_PTR(SepHeader, o->data.address);
         e = g_OpOef2SepRefTable;
-        for (i = 0; i < OEF2_CUE_CAPACITY; i++, e++) {
+        i = 0;
+        do {
             if (e->id == 0) {
                 e->id = p->id;
                 e->flags |= flags;
                 SndSepTransSepOnly(p, p->size);
-                goto done; /* DEBT(GOTO): break gives a different loop layout */
+                break;
             }
-        }
-    done:
+            i++;
+            e++;
+        } while (i < OEF2_CUE_CAPACITY);
     }
     bankRef = o->bankRef.encoded;
     if (bankRef <= 0) {

@@ -4,7 +4,7 @@
 extern char D_01B1B128[];
 extern char D_01B1B138[];
 
-void *func_002EF0D0(void *p, int v, int n);
+void *memset(void *p, int v, int n);
 
 int func_01B1A348(char *fmt, ...);
 void func_01B1A378(char *fmt, ...);

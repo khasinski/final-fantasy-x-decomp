@@ -9,47 +9,32 @@
 
 void rcbgPreProc(void)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgScene *pool;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     rcbgSceneProc(pool);
 }
 
 void rcbgPreDraw(void)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgScene *pool;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     rcbgSceneDraw(pool);
 }
 
 void rcbgPreDrawLayerChadist(void)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgScene *pool;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     rcbgSceneDrawLayerChadist(pool);
 }
 
 void rcbgPreSetSceneNo(int i)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgPre *core;
+    RcbgScene *pool;
 
     core = 0;
     if (g_pMainWork != 0) {
@@ -63,27 +48,27 @@ void rcbgPreSetSceneNo(int i)
         } else {
             pool = core->pool;
         }
-        rcbgGuideSetModelFromIdMap(g_pMainWork->sub, pool->items[pool->curItem]);
+        rcbgGuideSetModelFromIdMap(g_pMainWork->guide, pool->items[pool->curItem]);
     }
 }
 
-void rcbgSceneInit(W3Pool *o) {
-    func_002EF0D0(o, 0, 0x120);
+void rcbgSceneInit(RcbgScene *o) {
+    memset(o, 0, 0x120);
     o->flags = 1;
     o->fFC = 10.0f;
 }
 
-void rcbgSceneFini(W3Pool *p)
+void rcbgSceneFini(RcbgScene *p)
 {
     int i;
 
     for (i = 0; i < p->count; i++) {
-        rcbgLayerFini(&p->voices[i]);
+        rcbgLayerFini(&p->layers[i]);
     }
     p->count = 0;
-    if (p->voices != 0) {
-        _rcFree(p->voices);
-        p->voices = 0;
+    if (p->layers != 0) {
+        _rcFree(p->layers);
+        p->layers = 0;
     }
     for (i = 0; i < p->nobj; i++) {
         if (p->objs[i]->dtor != 0) {
@@ -108,14 +93,14 @@ void rcbgSceneFini(W3Pool *p)
     p->numItems = 0;
 }
 
-void rcbgSceneAddObject(W3Pool *p, W3Item *o)
+void rcbgSceneAddObject(RcbgScene *p, RcbgObject *o)
 {
     p->nobj++;
     p->objs = _rcRealloc(p->objs, p->nobj * 4, g_RcbgSceneSrcFileName, 0x58);
     p->objs[p->nobj - 1] = o;
 }
 
-int rcbgSceneCountObjects(W3Pool *p, int key) {
+int rcbgSceneCountObjects(RcbgScene *p, int key) {
     int i;
     int n = 0;
 
@@ -127,10 +112,10 @@ int rcbgSceneCountObjects(W3Pool *p, int key) {
     return n;
 }
 
-W3Item *rcbgSceneGetObject(W3Pool *p, int id, int n) {
+RcbgObject *rcbgSceneGetObject(RcbgScene *p, int id, int n) {
     int cnt;
     int i;
-    W3Item *found;
+    RcbgObject *found;
 
     cnt = 0;
     found = 0;
@@ -146,8 +131,8 @@ W3Item *rcbgSceneGetObject(W3Pool *p, int id, int n) {
     return found;
 }
 
-void rcbgSceneDelObject(W3Pool *p, W3Item *o) {
-    W3Item *it;
+void rcbgSceneDelObject(RcbgScene *p, RcbgObject *o) {
+    RcbgObject *it;
     int i;
 
     for (i = 0; i < p->nobj; i++) {
@@ -160,19 +145,19 @@ void rcbgSceneDelObject(W3Pool *p, W3Item *o) {
                 p->objs[i] = p->objs[i + 1];
             }
             p->nobj--;
-            p->objs = _rcRealloc(p->objs, p->nobj * sizeof(W3Item *), g_RcbgSceneSrcFileName, 156);
+            p->objs = _rcRealloc(p->objs, p->nobj * sizeof(RcbgObject *), g_RcbgSceneSrcFileName, 156);
         }
     }
 }
 
-void rcbgSceneDelObjects(W3Pool *p, int id) {
+void rcbgSceneDelObjects(RcbgScene *p, int id) {
     while (rcbgSceneCountObjects(p, id) > 0) {
         rcbgSceneDelObject(p, rcbgSceneGetObject(p, id, 0));
     }
 }
 
-void rcbgSceneProc(W3Pool *p) {
-    W3Item *o;
+void rcbgSceneProc(RcbgScene *p) {
+    RcbgObject *o;
     int i;
 
     for (i = 0; i < p->nobj; i++) {
@@ -189,13 +174,13 @@ void rcbgSceneProc(W3Pool *p) {
     rcbgSceneProcLayer(p);
 }
 
-void rcbgSceneDrawLayerChadist(W3Pool *p) {
+void rcbgSceneDrawLayerChadist(RcbgScene *p) {
     rcbgSceneSetChadist(p);
     rcbgSceneDrawLayerSorted(p, 0, 1);
 }
 
-void rcbgSceneDraw(W3Pool *p) {
-    W3Item *o;
+void rcbgSceneDraw(RcbgScene *p) {
+    RcbgObject *o;
     int i;
 
     for (i = 0; i < p->nobj; i++) {
@@ -207,8 +192,8 @@ void rcbgSceneDraw(W3Pool *p) {
     rcbgSceneDrawLayer(p);
 }
 
-void rcbgSceneProcLayer(W3Pool *p) {
-    W3Voice *v = p->voices;
+void rcbgSceneProcLayer(RcbgScene *p) {
+    RcbgLayer *v = p->layers;
     int i;
 
     for (i = 0; i < p->count; i++) {
@@ -217,7 +202,7 @@ void rcbgSceneProcLayer(W3Pool *p) {
     }
 }
 
-void rcbgSceneDrawLayer(W3Pool *p) {
+void rcbgSceneDrawLayer(RcbgScene *p) {
     rcbgSceneDrawLayerSorted(p, 0, 0);
     op_func_after_ot3d_set(rcbgSceneDrawLayerAfterOt3d, p, 0, 1);
 }
@@ -238,7 +223,7 @@ typedef struct RcbgVoice {
     u8 pad18[0xA8];
 } RcbgVoice;
 
-void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
+void rcbgSceneDrawLayerSorted(RcbgScene *p, int a1, int a2)
 {
     Blk64 tag = g_RcbgSceneLayerGsRegsInit;
     int i;
@@ -246,7 +231,7 @@ void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
     RcbgVoice *v;
 
     if (a1 != 0 || a2 != 0) {
-        rcPacketDataSetAdr((sptr *)((u8 *)p + 0x110), (sptr)W3_CORE()->buf0C);
+        rcPacketDataSetAdr((sptr *)((u8 *)p + 0x110), (sptr)RCBG_PRE()->buf0C);
     }
     if (p->count == 0) {
         return;
@@ -261,16 +246,16 @@ void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
     ((u64 *)&tag)[2] = 0x5000FULL;
     ((u64 *)&tag)[4] = 0x8000008080ULL;
     rcbgSetReg((void *)&tag);
-    v = (RcbgVoice *)p->voices;
+    v = (RcbgVoice *)p->layers;
     for (i = 0; i < p->count; i++, v++) {
         v->flags &= ~0x8000;
     }
     for (i = 0; i < p->count; i++) {
         int best = -1;
         float bestZ = -1.0f;
-        RcbgVoice *voices = (RcbgVoice *)p->voices;
+        RcbgVoice *layers = (RcbgVoice *)p->layers;
 
-        v = voices;
+        v = layers;
         for (j = 0; j < p->count; j++, v++) {
             if ((v->flags & 0x8000) == 0 && v->z > bestZ) {
                 bestZ = v->z;
@@ -284,7 +269,7 @@ void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
             int doDraw;
             int mode;
 
-            v = &voices[best];
+            v = &layers[best];
             if (a2 != 0) {
                 if (p->f108 > v->z) {
                     mode = 0;
@@ -311,7 +296,7 @@ void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
     }
     rcbgRestoreReg();
     {
-        W3Core *core = W3_CORE();
+        RcbgPre *core = RCBG_PRE();
         s32 diff = (sptr)p->pktCur - (sptr)p->w110;
         if (core->w10 < diff) {
             core->w10 = diff;
@@ -321,11 +306,11 @@ void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
 
 int func_001999A0(void);
 
-void rcbgSceneSetChadist(W3Pool *p)
+void rcbgSceneSetChadist(RcbgScene *p)
 {
     float v[4];
     Chr *chr;
-    W3Core *core;
+    RcbgPre *core;
 
     if (p->i10C != 0 || func_001999A0() != 0) {
         chr = Sg_GetPlayer();
@@ -340,7 +325,7 @@ void rcbgSceneSetChadist(W3Pool *p)
     } else {
         p->f108 = 0.0f;
     }
-    core = W3_CORE();
+    core = RCBG_PRE();
     core->w10 = 0;
 }
 
@@ -383,7 +368,7 @@ float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, flo
 void rcbgSetClipMatrix(float a, float b, float c, float d, float e);
 void rcbgSetViewMatrix(float *out, float *eye, float *tgt, float *up, float ang);
 
-void rcbgSceneWaveC0Update(W3Pool *pool)
+void rcbgSceneWaveC0Update(RcbgScene *pool)
 {
     RcbgScenePool *p = (RcbgScenePool *)pool;
     float s;
@@ -403,7 +388,7 @@ void rcbgSceneWaveC0Update(W3Pool *pool)
             break;
         }
         if (p->iD8 > 0) {
-            f = (float)(p->iD4 + func_002EFD78() % p->iD8);
+            f = (float)(p->iD4 + rand() % p->iD8);
         } else {
             f = (float)p->iD4;
         }
@@ -421,13 +406,13 @@ void rcbgSceneWaveC0Update(W3Pool *pool)
     }
 }
 
-void rcbgSceneWaveC0Stop(W3Pool *pool)
+void rcbgSceneWaveC0Stop(RcbgScene *pool)
 {
     pool->iC8 = 0;
     pool->fC0 = pool->fC4 = 0;
 }
 
-void rcbgSceneWaveDCProc(W3Pool *pool)
+void rcbgSceneWaveDCProc(RcbgScene *pool)
 {
     RcbgScenePool *p = (RcbgScenePool *)pool;
     float s;
@@ -453,23 +438,23 @@ void rcbgSceneWaveDCProc(W3Pool *pool)
     }
 }
 
-void rcbgSceneWaveDCStop(W3Pool *pool)
+void rcbgSceneWaveDCStop(RcbgScene *pool)
 {
     pool->fB4 = 0;
     pool->iE4 = 0;
 }
 
-void rcbgSceneSetPal(W3Pool *pool)
+void rcbgSceneSetPal(RcbgScene *pool)
 {
-    W3Voice *voice;
+    RcbgLayer *voice;
     int i;
 
-    for (i = 0, voice = pool->voices; i < pool->count; i++, voice++) {
+    for (i = 0, voice = pool->layers; i < pool->count; i++, voice++) {
         rcbgPalSetNo(&voice->palette, 0);
     }
 }
 
-void rcbgSceneSetMatrix(W3Pool *pool)
+void rcbgSceneSetMatrix(RcbgScene *pool)
 {
     RcbgScenePool *p = (RcbgScenePool *)pool;
     float m0[16];

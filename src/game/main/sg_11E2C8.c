@@ -10,10 +10,10 @@ void Sg_GsUV(int x, int y)
 {
     s32 i = g_SgGsPacketIndex;
 
-    g_SgGsPacket[i].cmd.id.d = 3;
-    g_SgGsPacket[i].cmd.q.v.x = x << 4;
-    g_SgGsPacket[i].cmd.q.v.y = y << 4;
-    g_SgGsPacket[i].cmd.q.v.z = 0;
+    g_SgGsPacket[i].cmd.reg.d = 3;
+    g_SgGsPacket[i].cmd.data.xyz.x = x << 4;
+    g_SgGsPacket[i].cmd.data.xyz.y = y << 4;
+    g_SgGsPacket[i].cmd.data.xyz.z = 0;
     g_SgGsPacketIndex = i + 1;
 }
 
@@ -21,10 +21,10 @@ void Sg_GsUV2(int x, int y)
 {
     s32 i = g_SgGsPacketIndex;
 
-    g_SgGsPacket[i].cmd.id.d = 3;
-    g_SgGsPacket[i].cmd.q.v.x = (x << 4) + 0xF;
-    g_SgGsPacket[i].cmd.q.v.y = (y << 4) + 0xF;
-    g_SgGsPacket[i].cmd.q.v.z = 0;
+    g_SgGsPacket[i].cmd.reg.d = 3;
+    g_SgGsPacket[i].cmd.data.xyz.x = (x << 4) + 0xF;
+    g_SgGsPacket[i].cmd.data.xyz.y = (y << 4) + 0xF;
+    g_SgGsPacket[i].cmd.data.xyz.z = 0;
     g_SgGsPacketIndex = i + 1;
 }
 
@@ -32,7 +32,7 @@ void Sg_GsTEXFLUSH(void)
 {
     s32 i = g_SgGsPacketIndex;
 
-    g_SgGsPacket[i].cmd.id.d = 0x3F;
+    g_SgGsPacket[i].cmd.reg.d = 0x3F;
     g_SgGsPacketIndex = i + 1;
 }
 
@@ -41,7 +41,7 @@ void Sg_Gs0(void)
     sgClearQword(&g_SgGsPacket[g_SgGsPacketIndex].data.ul128);
 }
 
-Cmd16 *Sg_GsGet(void)
+GsAdEntry *Sg_GsGet(void)
 {
     return &g_SgGsPacket[g_SgGsPacketIndex].cmd;
 }
@@ -155,8 +155,8 @@ void Sg_DbInitTables(void)
 
     for (i = 0; i < 13; i++) {
         a = (float)i * (3.141592f * 2.0f) / 12.0f;
-        g_SgDbCosTable[i] = func_002E8648(a);
-        g_SgDbSinTable[i] = func_002E89C0(a);
+        g_SgDbCosTable[i] = cosf(a);
+        g_SgDbSinTable[i] = sinf(a);
     }
 }
 

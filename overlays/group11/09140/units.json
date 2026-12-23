@@ -34,7 +34,14 @@
       "fn_ovl_ad20": "0x01B0AD20",
       "fn_ovl_b590": "0x01B0B590",
       "EgoTask_init": "0x01B0C540",
-      "EgoTaskTag_push_back": "0x01B0C948"
+      "EgoTaskTag_push_back": "0x01B0C948",
+      "EgoChr_get_optpos17_grounded": "0x01B02FC8",
+      "EgoChr_init": "0x01B03268",
+      "EgoVec_init": "0x01B06CC0",
+      "EgoStdMat_init": "0x01B09430",
+      "EgoSe_start": "0x01B0ACE8",
+      "EgoSe_init": "0x01B0AD20",
+      "EgoNdPart_init": "0x01B0B590"
     },
     "cflags": [
       "-O2"

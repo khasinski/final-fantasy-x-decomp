@@ -34,15 +34,15 @@ void func_002D4210(void) {
 }
 
 float CIsin(float x) {
-    return func_002E89C0(x);
+    return sinf(x);
 }
 
 float CIcos(float x) {
-    return func_002E8648(x);
+    return cosf(x);
 }
 
 float CItan(float x) {
-    return func_002E8AB0(x);
+    return tanf(x);
 }
 
 float TkMtSquareAdd(float x, float y, float z) {
@@ -97,7 +97,7 @@ float Math_ClampPi(float x)
 }
 
 float CIatan2(float y, float x) {
-    return func_002E94A0(y, x);
+    return atan2f(y, x);
 }
 
 float CIatan(float value)
@@ -148,7 +148,7 @@ float Math_Atan2XZ(float a, float b, float c, float d)
         }
         return 3.1415927f;
     }
-    return func_002E94A0(dy, dx);
+    return atan2f(dy, dx);
 }
 
 void Math_YawPitchTo(float *out0, float *out1, float x1, float y1, float z1, float x2, float y2, float z2)
@@ -323,8 +323,8 @@ void Math_TransposeMatrix(float (*m)[4])
 void Math_RotZMatrix(float (*m)[4], int angle)
 {
     float a = angle;
-    float s = func_002E89C0(a);
-    float c = func_002E8648(a);
+    float s = sinf(a);
+    float c = cosf(a);
 
     Math_UnitMatrix(m);
     m[0][0] = c;
@@ -337,8 +337,8 @@ void Math_RotZMatrix(float (*m)[4], int angle)
 void Math_RotYMatrix(float (*m)[4], int angle)
 {
     float a = angle;
-    float s = func_002E89C0(a);
-    float c = func_002E8648(a);
+    float s = sinf(a);
+    float c = cosf(a);
 
     Math_UnitMatrix(m);
     m[0][0] = c;
@@ -351,8 +351,8 @@ void Math_RotYMatrix(float (*m)[4], int angle)
 void Math_RotXMatrix(float (*m)[4], int angle)
 {
     float a = angle;
-    float s = func_002E89C0(a);
-    float c = func_002E8648(a);
+    float s = sinf(a);
+    float c = cosf(a);
 
     Math_UnitMatrix(m);
     m[1][1] = c;
@@ -713,7 +713,7 @@ void Math_QuaternionToMatrix(float m[4][4], float *q)
 }
 
 float acosf(float);
-float func_002E89C0(float);
+float sinf(float);
 
 void Math_QuaternionSlerp(float *out, float *q0, float *q1, float t)
 {
@@ -754,14 +754,14 @@ void Math_QuaternionSlerp(float *out, float *q0, float *q1, float t)
     }
 
     omega = acosf(n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2] + n0[3] * n1[3]);
-    sin_o = func_002E89C0(omega);
+    sin_o = sinf(omega);
     if (sin_o == 0.0f) {
         return;
     }
 
     for (i = 0; i < 4; i++) {
-        float a = q0[i] * func_002E89C0(omega * (1.0f - u)) / sin_o;
-        out[i] = a + q1[i] * func_002E89C0(omega * u) / sin_o;
+        float a = q0[i] * sinf(omega * (1.0f - u)) / sin_o;
+        out[i] = a + q1[i] * sinf(omega * u) / sin_o;
     }
 }
 

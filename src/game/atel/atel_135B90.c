@@ -31,7 +31,7 @@ void AtelRegistCallbackQue2(int i, AtelQueueCallback fn, char *name) {
         if (g_AtelCallbackQueues[i].entries[n].fn == 0) {
             g_AtelCallbackQueues[i].entries[n].fn = fn;
             g_AtelCallbackQueues[i].entries[n].state = 0;
-            func_002F0C10(g_AtelCallbackQueues[i].entries[n].name, name, ATEL_CALLBACK_NAME_BYTES - 1);
+            strncpy(g_AtelCallbackQueues[i].entries[n].name, name, ATEL_CALLBACK_NAME_BYTES - 1);
             g_AtelCallbackQueues[i].entries[n].name[ATEL_CALLBACK_NAME_BYTES - 1] = 0;
             g_AtelCallbackQueues[i].entries[n + 1].fn = 0;
             break;
@@ -55,7 +55,7 @@ s32 AtelExecCallbackQue(s32 i) {
             for (n = 0; n < ATEL_QUEUE_CAPACITY; n++) {
                 dst->fn = src->fn;
                 dst->state = src->state;
-                func_002F072C(dst->name, src->name);
+                strcpy(dst->name, src->name);
                 src++;
                 dst++;
             }

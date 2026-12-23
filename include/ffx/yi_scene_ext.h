@@ -38,8 +38,6 @@ typedef struct Out1A89B0 { u8 pad0[0x30]; float v30[4]; float v40[4]; float v50[
 /* ---- batch 6 ---- */
 typedef struct R2Quad { int a, b, c, d; } R2Quad;
 void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode);
-typedef struct R2Rec460 { u8 pad0[0x60]; R2Quad q[64]; } R2Rec460; /* DEBT(NAME): guess, from yiClutAlloc_copy256 */
-typedef struct R2Sys460 { u8 pad0[0x10]; R2Rec460 rec[1]; } R2Sys460;
 typedef struct R2Buf { void *base; void *cur; u8 pad8[8]; } R2Buf;
 void rcPrimDraw2D(int a, float *v, int n, float *col);
 
@@ -115,8 +113,8 @@ void Sg_DebugFill(int a);
 
 float Ch_GetRot(Chr *chr);
 
-void rcdtParseGetBin(W3Reader *r, void *dst, int n);
-void rcbgTrxInitImageTags(W3Img *o);
+void rcdtParseGetBin(RcdtParse *r, void *dst, int n);
+void rcbgTrxInitImageTags(RcbgTrx *o);
 void rcfxParticleClearForces(struct R2Obj1A44 *o);
 void MsGetTransChrPos(BtlChr *c, float *v);
 void MsSaveAddHP(int i, int v);
@@ -138,27 +136,7 @@ void MsVectorNormal2(float *dst, float *src, float *origin, float scale);
 
 
 /* ---- batch 12 ---- */
-typedef struct R2Cpy20 { int w0, w4, w8, wC, w10, w14; u8 pad18[8]; u64 q20; } R2Cpy20; /* DEBT(NAME): guess */
-typedef struct R2Cpy38 { int w0, w4, w8, wC, w10, w14; u8 pad18[0x20]; u64 q38; } R2Cpy38; /* DEBT(NAME): guess */
-typedef struct R2Cpy10 { u16 h0, h2; int w4, w8; u8 padC[4]; u8 sub[4][0x10]; } R2Cpy10; /* DEBT(NAME): guess */
-typedef struct R2Big68 { u8 pad0[0x68260]; int w68260; u8 pad68264[0xC]; float m68270[16][4]; } R2Big68; /* DEBT(NAME): guess */
-typedef struct R2Mat40 { u8 pad0[4]; int w4; u8 pad8[0x38]; float m40[16][4]; } R2Mat40; /* DEBT(NAME): guess */
 void yiCopyVec4(void *dst, void *src);
-void yiCopyRecordFourVec4(R2Cpy10 *d, R2Cpy10 *s);
-
-typedef struct R2Big4000 {
-    R2Quad q[0x400];
-    int w4000;
-    u8 pad4004[4];
-    int w4008;
-    u8 pad400C[0x44];
-    int a4050[4];
-    int a4060[4];
-    u8 pad4070[4];
-    int w4074, w4078, w407C, w4080, w4084, w4088;
-    u8 b408C;
-    u8 b408D;
-} R2Big4000; /* DEBT(NAME): guess */
 
 typedef struct RcfxEdge {
     s32 a, b;
@@ -211,7 +189,6 @@ void rcfxWindInit(RcfxWind *o);
 void rcfxWindSet(RcfxWind *wind, const Vec4 *direction, const Vec4 *variation, float windInterval);
 void rcfxWindCalc(RcfxForce *force, R2Obj1A44 *particles);
 
-typedef struct R2Vt2 { u32 id; void *p4; void *p8; void *pC; } R2Vt2; /* DEBT(NAME): guess, object head: id and two code pointers */
 void *rcbgFPm097New(void);
 void rcbgFPm097Fini(void *p);
 void *rcbgFPm173New(void);
@@ -256,8 +233,8 @@ extern u32 g_YiLastAreaEnd;
 extern int g_GuideSize;
 extern int g_GuidePosX;
 extern int g_GuidePosY;
-void rcbgGuideSetFlag8(struct W3Sub *sub, int a);
-int Guide_HasMeshObject(struct W3Sub *sub);
+void rcbgGuideSetFlag8(struct RcbgGuide *sub, int a);
+int Guide_HasMeshObject(struct RcbgGuide *sub);
 
 R2Obj1A44 *rcfxParticleNew(void);
 void rcfxParticleSetCnt(R2Obj1A44 *o, int n);

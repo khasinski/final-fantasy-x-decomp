@@ -252,7 +252,9 @@ again:
     case 8:
         g_TkMenuMainCursorPlayer = -1;
         *state = 9;
-        goto case9; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 9:
+        *state = 2;
+        break;
     case 10:
         g_TkMenuMainSwapRows[0] = TkMenuGetCurrentPlayerPos();
         g_TkMenuMainSwapRows[1] = -1;
@@ -398,8 +400,6 @@ again:
         if (TkMenuGetDrawShadeRatio() > 0) {
             break;
         }
-    case 9:
-    case9:
         *state = 2;
         break;
     case 35:
@@ -476,10 +476,10 @@ void TkMenuDrawMain(void)
             TOMkpBaseMesFont(TOGetSaveChrName(ply), dx + base_x + g_TOChrPlateNameX, py + g_TOChrPlateNameY,
                           MenuPlayer_DamageClass2(ply));
             TOMkpShapeXY(0x21, dx + base_x + g_TOChrPlateHpIconX, py + g_TOChrPlateHpIconY);
-            func_002F0008(buf, g_TkMenuMainHpFmt, TkMenuGetHP(ply), TkMenuGetMaxHP(ply));
+            sprintf(buf, g_TkMenuMainHpFmt, TkMenuGetHP(ply), TkMenuGetMaxHP(ply));
             TOMkpFont3d80StringColour(buf, dx + base_x + g_TOChrPlateHpX, py + g_TOChrPlateHpY, 0x25);
             TOMkpShapeXY(0x22, dx + base_x + g_TOChrPlateMpIconX, py + g_TOChrPlateMpIconY);
-            func_002F0008(buf, g_TkMenuMainMpFmt, TkMenuGetMP(ply), TkMenuGetMaxMP(ply));
+            sprintf(buf, g_TkMenuMainMpFmt, TkMenuGetMP(ply), TkMenuGetMaxMP(ply));
             TOMkpFont3d80StringColour(buf, dx + base_x + g_TOChrPlateMpX, py + g_TOChrPlateMpY, 0x25);
             TOMkpShapeXY(0x3D, dx + base_x + g_TOChrPlateApBaseX, py + g_TOChrPlateApBaseY);
             {
@@ -597,21 +597,21 @@ void TOMenuDrawTimer(u32 val, int x, int y, int c1, int c2)
     mins = (val / 60) % 60;
     hrs = val / 3600;
     hrs = hrs < 1000 ? hrs : 999;
-    func_002F0008(buf1, g_TOMenuTimerMinutesFmt, mins);
+    sprintf(buf1, g_TOMenuTimerMinutesFmt, mins);
     TOMkpFont3d80StringColour(buf1, x, y, c1);
     x -= 0xA;
     TOMkpFont3d80StringColour((char *)&buf2, x, y, c2);
     x -= 0x1E;
-    func_002F0008(buf1, g_TOMenuTimerHoursFmt, hrs);
+    sprintf(buf1, g_TOMenuTimerHoursFmt, hrs);
     TOMkpFont3d80StringColour(buf1, x, y, c1);
 }
 
 int TkMenuMainGetOptionMenu(int i) {
-    return g_TkMenuMainOptionTable[i].w0;
+    return g_TkMenuMainOptionTable[i].menu;
 }
 
 int TkMenuMainGetOptionEnabled(int i) {
-    return g_TkMenuMainOptionTable[i].h4;
+    return g_TkMenuMainOptionTable[i].enabled;
 }
 
 int TkMenuMainGetMaxOptions(void) {
@@ -619,7 +619,7 @@ int TkMenuMainGetMaxOptions(void) {
 }
 
 int MenuMain_OptionY(int i) {
-    return g_TkMenuMainOptionTable[i].h6;
+    return g_TkMenuMainOptionTable[i].playerSelect;
 }
 
 void MenuMain_UpdateCmdWindow(Task *window)
@@ -711,15 +711,9 @@ void MenuMain_DrawCmdWindow(Task *window)
     }
 }
 
-typedef struct {
-    s32 w0;
-    s16 h4;
-    s16 h6;
-} MainCmdEntry;
-
 void TkMenuAppearMainCmdWindow(int flag, int mode)
 {
-    MainCmdEntry tmp[32];
+    TkMenuMainOption tmp[32];
     int i;
     int count;
     int mask;
@@ -731,44 +725,44 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
     g_TkMenuMainCursorPlayer = -1;
     switch (mode) {
     case 14:
-        g_TkMenuMainOptionTable[0].w0 = 0xE;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xE;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 24:
-        g_TkMenuMainOptionTable[0].w0 = 0x37;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0x37;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 12:
-        g_TkMenuMainOptionTable[0].w0 = 0xD;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xD;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 13:
-        g_TkMenuMainOptionTable[0].w0 = 0xC;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xC;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 15:
-        g_TkMenuMainOptionTable[0].w0 = 0xA;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xA;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 16:
-        g_TkMenuMainOptionTable[0].w0 = 0xB;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xB;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
@@ -796,30 +790,30 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
         if (TkMenuSummonEnableMask() != 0 && (story >= 0xD0 || story == 0)) {
             mask |= 0x20;
         }
-        func_002EF0D0(tmp, 0, sizeof(tmp));
+        memset(tmp, 0, sizeof(tmp));
         for (i = 0; i < 32; i++) {
             if ((mask >> i) & 1) {
-                tmp[g_TkMenuMainCmdRowOrder[i]].w0 = i;
-                tmp[g_TkMenuMainCmdRowOrder[i]].h4 = 1;
+                tmp[g_TkMenuMainCmdRowOrder[i]].menu = i;
+                tmp[g_TkMenuMainCmdRowOrder[i]].enabled = 1;
                 switch (i) {
                 case 2:
                 case 3:
                 case 4:
                 case 15:
-                    tmp[g_TkMenuMainCmdRowOrder[i]].h6 = 2;
+                    tmp[g_TkMenuMainCmdRowOrder[i]].playerSelect = 2;
                     break;
                 case 1:
-                    tmp[g_TkMenuMainCmdRowOrder[i]].h6 = 1;
+                    tmp[g_TkMenuMainCmdRowOrder[i]].playerSelect = 1;
                     break;
                 default:
-                    tmp[g_TkMenuMainCmdRowOrder[i]].h6 = 0;
+                    tmp[g_TkMenuMainCmdRowOrder[i]].playerSelect = 0;
                     break;
                 }
             }
         }
         for (i = 0; i < 32; i++) {
-            if (tmp[i].h4 == 1) {
-                *(MainCmdEntry *)&g_TkMenuMainOptionTable[count] = tmp[i];
+            if (tmp[i].enabled == 1) {
+                g_TkMenuMainOptionTable[count] = tmp[i];
                 count++;
             }
         }

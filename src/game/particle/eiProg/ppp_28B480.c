@@ -898,7 +898,7 @@ void pppKeParMatR(ScriptWork *o)
     sceVu0CopyVector(&o->position.vector, &pos);
 }
 
-u32 func_002ECF38(float v);
+u32 fptoui(float v);
 void FlushCache(s32 mode);
 
 void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
@@ -991,12 +991,12 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
     sceVu0SubVector(&delta, &delta, &cur);
     sceVu0DivVector(&delta, &delta, span);
     for (; i < pos; i++) {
-        u32 c = func_002ECF38(cur.w) << 24;
+        u32 c = fptoui(cur.w) << 24;
         u32 gb;
 
-        c |= func_002ECF38(cur.x);
-        gb = func_002ECF38(cur.y) << 8;
-        gb |= func_002ECF38(cur.z) << 16;
+        c |= fptoui(cur.x);
+        gb = fptoui(cur.y) << 8;
+        gb |= fptoui(cur.z) << 16;
         *dst = c | gb;
         sceVu0AddVector(&cur, &cur, &delta);
         dst += buf->steps.step[i & (PARTICLE_CLUT_BLOCK - 1)];

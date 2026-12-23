@@ -1,275 +1,124 @@
-#include "common.h"
+#include "death_scene.h"
 
-#include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void func_01B0A8C8(void *);
+
 extern s32 Ch_EffectGetEffectLevel(void *);
 extern void Ch_EffectSetEffectLevel(void *, s32);
-extern void ego_death_boss_motion_start(void *, void *);
-extern void ego_death_burst_spawner_start(void *, void *);
-extern void ego_death_cluster_start(void *, void *);
+extern void ego_death_boss_motion_start(DeathMotion *, EgoChr *);
+extern void ego_death_burst_spawner_start(DeathBurstSpawner *, EgoChr *);
+extern void ego_death_cluster_start(DeathCluster *, EgoChr *);
 extern void EgoFlash_init(void *);
 extern void EgoFlash_start_fade_and_detach(void *);
-extern void func_01B100E0(void *);
-extern void func_01B100A8(void *);
 extern void Sg_FadeOutW(s32);
-extern void EgoNdPart_free(void *);
-extern void func_01B109A0(void *);
-extern void func_01B0AA70(void *);
-extern void func_01B0A968(void *);
 
+static __inline__ void ego_flash_init(DeathFlash *flash, EgoNode *parent)
+{
+    struct { DeathFlash *flash; EgoNode *parent; } m;
+    m.flash = flash;
+    m.parent = parent;
+    EgoFlash_init(&m);
+}
 
-typedef struct {
-    void *p00;
-    u8 *p04;
-} Ctx8A20;
+static __inline__ void ego_flash_start_fade_and_detach(DeathFlash *flash, float rate, int detach)
+{
+    struct { DeathFlash *obj; float rate; int detach; } m;
+    m.obj = flash;
+    m.rate = rate;
+    m.detach = detach;
+    EgoFlash_start_fade_and_detach(&m);
+}
 
-typedef struct {
-    void *a;
-    void *b;
-    s32 c;
-    u8 d;
-} Args4B_09689;
-
-typedef struct {
-    void *a;
-    float b;
-    s32 c;
-} Args3F_09689;
-
-void ego_death_scene_task(Ctx8A20 *a0) {
-    float mat[16];
-    float vec[4];
-    union {
-        Args6 p;
-        Args4B_09689 pb;
-        Args3F_09689 pf;
-        struct {
-            u8 pad[0x10];
-            Args6 q;
-        } u;
-    } arg;
-    void *tmp0, *tmp1, *tmp2, *tmp3, *tmp4;
-    u8 *s = a0->p04;
-    float f1;
+void ego_death_scene_task(EgoTaskCall *call) {
+    DeathScene *s = call->context;
 
 retry:
-    switch (*(u32 *)(s + 0x18)) {
+    switch (s->state) {
         case 0: {
-            Args6 *p = &arg.p;
-            Args4B_09689 *pb = &arg.pb;
-            Args3F_09689 *pf = &arg.pf;
-            u8 *s2 = s + 0x5970;
-            u8 *s3 = s + 0x5A10;
-            u8 *s4 = s + 0x6670;
-            u8 *s6 = s + 0x5D80;
-            u8 *s7 = s + 0x66D0;
-            float fz;
+            EgoFloat4 matrix[4];
+            EgoFloat4 offset;
 
-            pb->b = D_01B009F8;
-            pb->c = 0x14;
-            arg.pb.a = s2;
-            arg.pb.d = 0;
-            func_01B0A8C8(p);
+            ego_chr_init(&s->characters[0], &D_01B009F8, 0x14, 0);
+            ego_chr_init(&s->characters[1], &D_01B009F8, 0x15, 0);
+            ego_chr_init(&s->characters[2], &D_01B009F8, 0x16, 0);
+            ego_chr_init(&s->characters[3], &D_01B009F8, 0x17, 0);
+            ego_chr_init(&s->characters[4], &D_01B009F8, 0x18, 0);
 
-            pb->b = D_01B009F8;
-            pb->c = 0x15;
-            arg.pb.a = s3;
-            arg.pb.d = 0;
-            func_01B0A8C8(p);
+            s->characters[0].i70 = 1;
+            Ch_EffectSetEffectLevel(s->characters[0].chr, Ch_EffectGetEffectLevel(s->characters[0].chr) & ~0x30);
+            ego_death_boss_motion_start(&s->motion, &s->characters[0]);
+            ego_death_burst_spawner_start(&s->spawner, &s->characters[0]);
+            ego_death_cluster_start(&s->cluster, &s->characters[1]);
 
-            pb->b = D_01B009F8;
-            pb->c = 0x16;
-            arg.pb.a = s + 0x5AB0;
-            arg.pb.d = 0;
-            func_01B0A8C8(pb);
+            ego_flash_init(&s->flash, &D_01B00A18);
+            s->flash.color.x = s->flash.color.y = s->flash.color.z = 255.0f;
+            s->flash.color.w = 128.0f;
+            s->flash.targetColor.x = s->flash.targetColor.y = s->flash.targetColor.z = 0.0f;
+            s->flash.targetColor.w = 128.0f;
+            ego_flash_start_fade_and_detach(&s->flash, 0.025f, 1);
 
-            pb->b = D_01B009F8;
-            pb->c = 0x17;
-            arg.pb.a = s + 0x5B50;
-            arg.pb.d = 0;
-            func_01B0A8C8(p);
+            ego_vec_init(&s->blastPosition, &D_01B009F8);
+            offset.x = 0.0f;
+            offset.y = 0.0f;
+            offset.z = -1000.0f;
+            offset.w = 1.0f;
+            ego_chr_get_root_mtx(&s->characters[0], matrix);
+            sceVu0ApplyMatrix(&s->blastPosition.v, matrix, &offset);
 
-            pb->b = D_01B009F8;
-            pb->c = 0x18;
-            arg.pb.a = s + 0x5BF0;
-            arg.pb.d = 0;
-            func_01B0A8C8(p);
+            ego_se_init(&s->sound, &D_01B009F8, &D_01B007D0, &s->blastPosition, D_01B00618, 0);
+            ego_se_start(&s->sound, 0);
 
-            *(s32 *)(s + 0x59E0) = 1;
-            Ch_EffectSetEffectLevel(*(void **)(s + 0x59C8), Ch_EffectGetEffectLevel(*(void **)(s + 0x59C8)) & ~0x30);
-            ego_death_boss_motion_start(s + 0x600, s2);
-            ego_death_burst_spawner_start(s + 0x20, s2);
-            ego_death_cluster_start(s + 0x630, s3);
-
-            arg.p.a = s4;
-            p->b = D_01B00A18;
-            EgoFlash_init(p);
-
-            {
-                fz = 0.0f;
-                *(float *)(s + 0x6698) = 255.0f;
-                *(float *)(s + 0x6694) = 255.0f;
-                *(float *)(s + 0x6690) = 255.0f;
-                *(float *)(s + 0x669C) = 128.0f;
-                *(float *)(s + 0x66A8) = fz;
-                *(float *)(s + 0x66A4) = fz;
-                *(float *)(s + 0x66A0) = fz;
-                *(float *)(s + 0x66AC) = 128.0f;
-
-                {
-                    register float f2 __asm__("$f2") = 0.025f; /* DEBT(REG): pin to match ee-gcc register allocation */
-                    arg.pf.a = s4;
-                    pf->b = f2;
-                    pf->c = 1;
-                    EgoFlash_start_fade_and_detach(p);
-                }
-            }
-
-            arg.p.a = s6;
-            p->b = D_01B009F8;
-            func_01B0D668(p);
-
-            {
-                Args6 *a0p = p;
-                f1 = -1000.0f;
-                vec[0] = fz;
-                vec[1] = fz;
-                vec[2] = f1;
-                vec[3] = 1.0f;
-                arg.p.a = s2;
-                arg.p.b = mat;
-                func_01B0A708(a0p);
-                {
-                    float *vp = vec;
-                    __asm__("" :  : "r"(vp)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    sceVu0ApplyMatrix(s + 0x5DA0, mat, vp);
-                }
-            }
-
-            {
-                void *e = D_01B00618;
-                void *c = D_01B007D0;
-                Args6 *q;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                q = &arg.u.q;
-                arg.u.q.d = s6;
-                q->b = D_01B009F8;
-                q->c = c;
-                arg.u.q.e = e;
-                arg.u.q.a = s7;
-                arg.u.q.f = 0;
-                func_01B100E0(q);
-            }
-
-            arg.p.a = s7;
-            arg.p.b = 0;
-            func_01B100A8(p);
-
-            *(s32 *)(s + 0x1C) = 30;
-            *(u32 *)(s + 0x18) = 20;
+            s->timer = 30;
+            s->state = 20;
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         case 20:
-            if (*(s32 *)(s + 0x1C) <= 0) {
-                *(s32 *)(s + 0x1C) = 130;
-                *(u32 *)(s + 0x18) = 10;
+            if (s->timer <= 0) {
+                s->timer = 130;
+                s->state = 10;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             break;
         case 10:
-            if (*(s32 *)(s + 0x1C) <= 0) {
-                Args6 *p = &arg.p;
-                u8 *s2 = s + 0x5DB0;
-                u8 *s3 = s + 0x61D0;
-                arg.p.a = s2;
-                p->b = D_01B009F8;
-                func_01B0D668(p);
+            if (s->timer <= 0) {
+                ego_vec_init(&s->blastScale, &D_01B009F8);
+                s->blastScale.v.x = 1.0f;
+                s->blastScale.v.y = 1.0f;
+                s->blastScale.v.z = 1.0f;
+                s->blastScale.v.w = 0.3f;
+                ego_std_mat_init(&s->blastTransform, &D_01B009F8, &D_01B007D0, &s->blastPosition, &D_01B007A0, &s->blastScale);
+                ego_part_init(&s->blast, &D_01B00A18, &s->blastTransform, D_01B12D24, &D_01B12CF8, 0);
 
-                {
-                    float f0 = 1.0f;
-                    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    {
-                        void *c = D_01B007D0;
-                        f1 = 0.3f;
-                        __asm__("");
-                        arg.p.a = s3;
-                        {
-                            void *d = s + 0x5D80;
-                            *(volatile float *)(s + 0x5DD8) = f0;
-                            {
-                                register void *e __asm__("$3") = D_01B007A0; /* DEBT(REG): pin to match ee-gcc register allocation */
-                                *(volatile float *)(s + 0x5DDC) = f1;
-                                p->b = D_01B009F8;
-                                p->c = c;
-                                arg.p.d = d;
-                                p->e = e;
-                                arg.p.f = s2;
-                                *(float *)(s + 0x5DD4) = f0;
-                                *(float *)(s + 0x5DD0) = f0;
-                                func_01B0E7F0(p);
-                            }
-                        }
-                    }
-                }
-
-                {
-                    register void *d __asm__("$6") = D_01B12D24; /* DEBT(REG): pin to match ee-gcc register allocation */
-                    p->b = D_01B00A18;
-                    arg.p.a = s + 0x6420;
-                    {
-                        register void *e __asm__("$5") = D_01B12CF8; /* DEBT(REG): pin to match ee-gcc register allocation */
-                        arg.p.c = s3;
-                        arg.p.d = d;
-                        p->e = e;
-                        arg.p.f = 0;
-                        func_01B10950(p);
-                    }
-                }
-
-                *(s32 *)(s + 0x48) = 10000;
-                *(s32 *)(s + 0x1C) = 220;
-                (*(u32 *)(s + 0x18))++;
-                *(s32 *)(s + 0x618) = 10000;
+                s->spawner.state = 10000;
+                s->motion.state = 10000;
+                s->timer = 220;
+                s->state++;
             }
             break;
         case 11:
-            if (*(s32 *)(s + 0x1C) == 0) {
+            if (s->timer == 0) {
                 Sg_FadeOutW(90);
-                Ch_EffectSetEffectLevel(*(void **)(s + 0x59C8), 0);
-                *(s32 *)(s + 0x1C) = 60;
-                (*(u32 *)(s + 0x18))++;
+                Ch_EffectSetEffectLevel(s->characters[0].chr, 0);
+                s->timer = 60;
+                s->state++;
             }
             break;
         case 12:
-            if (*(s32 *)(s + 0x1C) == 0) {
-                if ((*(s32 *)(s + 0x6508) & 4) == 0) {
-                    u8 *s0 = s + 0x6420;
-                    tmp0 = s0;
-                    EgoNdPart_free(&tmp0);
-                    tmp1 = s0;
-                    func_01B109A0(&tmp1);
+            if (s->timer == 0) {
+                if ((s->blast.flags & 4) == 0) {
+                    ego_part_free(&s->blast);
+                    ego_part_stop(&s->blast);
                 }
-                *(u32 *)(s + 0x18) = 10000;
+                s->state = 10000;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             break;
-        case 10000: {
-            Args3F_09689 *pf = &arg.pf;
-            u8 *s0 = s + 0x5970;
-            pf->b = 1.0f;
-            arg.pf.a = s0;
-            arg.pf.c = 0;
-            func_01B0A350(pf);
-            tmp2 = s0;
-            func_01B0AA70(&tmp2);
-            tmp3 = s0;
-            func_01B0A968(&tmp3);
-            tmp4 = a0->p00;
-            EgoListItm_unlink(&tmp4);
+        case 10000:
+            ego_chr_set_transparent(&s->characters[0], 1.0f, 0);
+            ego_chr_detach(&s->characters[0]);
+            ego_chr_restore(&s->characters[0]);
+            ego_task_unlink(call->task);
             break;
-        }
     }
-    (*(s32 *)(s + 0x1C))--;
+    s->timer--;
 }

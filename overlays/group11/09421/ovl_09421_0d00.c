@@ -55,7 +55,7 @@ void pollen_emit_spores_cb(Ovl09421Obj *obj)
         part->scaleDuration = 32;
         part->startColor.rgba[0] = 176;
         part->startColor.rgba[1] = 176;
-        r = func_002EFD78() % 16 + 56;
+        r = rand() % 16 + 56;
         part->startColor.rgba[2] = r;
         part->startColor.rgba[3] = 96;
         part->endColor.rgba[0] = part->startColor.rgba[0];

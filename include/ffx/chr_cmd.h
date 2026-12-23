@@ -9,7 +9,6 @@
 
 #include "ffx/chr_misc_ext.h"
 
-/* Callees of q0 wrappers not yet declared in funcs.h. DEBT(TYPE): argument counts/types guessed from the callee's register use. */
 void Cache_Clear(void);
 void Cache_ClearFast(void);
 void Sg_MemFree(void *payload, s32 kind);
@@ -95,11 +94,10 @@ void Atel_ClearSprite(s32 v);
 void TkMsImportantClear(int i);
 void SndMusicPlayFast(s32 v);
 void AtelBindElemOff(Actor *a, s32 v);
-typedef struct { u8 b0, b1, b2, b3; u16 h4, h6; } Cmd8; /* DEBT(NAME): 8-byte command record */
-extern Cmd8 g_SgFlashCmd;
-typedef struct { u8 b[0x40]; } Rec64; /* DEBT(NAME) */
-extern Rec64 g_SgMapNames[];
-extern Rec64 g_SgMapDirNames[];
+extern struct FxSlot g_SgFlashCmd; /* g_SgFxSlots[2] */
+typedef struct { u8 text[0x40]; } SgMapName; /* path parts entered in the map selection (Sg_MapGetName) */
+extern SgMapName g_SgMapNames[];
+extern SgMapName g_SgMapDirNames[];
 extern s32 D_00580E70;
 u8 AtelGetVoicePan(void);
 u8 AtelGetVagStreamVolume(void);
@@ -147,8 +145,7 @@ extern s32 g_ChrShadowDirElev;
 extern DmaChannel *dmaGif;
 extern sptr D_00580E00;
 extern sptr D_00580E04;
-typedef int Quad __attribute__((mode(TI))); /* DEBT(TYPE): 128-bit value (lq/sq) */
-extern Quad D_00580DF0;
+extern u_long128 D_00580DF0;
 extern s32 g_SgMenuPendingId;
 extern s32 g_SgIdColorBySurface;
 extern s32 g_SgFocusTable[];

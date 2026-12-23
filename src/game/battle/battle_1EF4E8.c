@@ -17,7 +17,7 @@ int Native_70bc_btlWaitNomEff_Poll(Actor *ctx, int *p)
 {
     int r = 5;
 
-    if (MsGetChr(*p)->fAD2 != 0) {
+    if (MsGetChr(*p)->normalEffectCount != 0) {
         r = 0;
     }
     return r;
@@ -27,14 +27,14 @@ int Native_70d1_btlGetNomEff(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    return MsGetChr(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), v, 0, 1))->fAD2;
+    return MsGetChr(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), v, 0, 1))->normalEffectCount;
 }
 
 int Native_7063_btlWaitHitEffect(Actor *ctx)
 {
     int r = 5;
 
-    if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->fAD3 != 0) {
+    if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->hitEffectCount != 0) {
         r = 0;
     }
     return r;
@@ -51,7 +51,7 @@ int Native_70bd_btlWaitHitEff_Poll(Actor *ctx, int *p)
 {
     int r = 5;
 
-    if (MsGetChr(*p)->fAD3 != 0) {
+    if (MsGetChr(*p)->hitEffectCount != 0) {
         r = 0;
     }
     return r;
@@ -61,7 +61,7 @@ int Native_70d2_btlGetHitEff(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    return MsGetChr(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), v, 0, 1))->fAD3;
+    return MsGetChr(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), v, 0, 1))->hitEffectCount;
 }
 
 int Native_7060_btlSetStatEff(Actor *ctx)
@@ -105,7 +105,7 @@ int Native_7105_btlWaitStone(Actor *ctx)
 {
     int r = 5;
 
-    if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->fAD7 == 0) {
+    if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->stoneEffectDone == 0) {
         r = 0;
     }
     return r;
@@ -118,7 +118,7 @@ int Native_7116_btlSetSummonDefenseEffect(Actor *a)
 
 int Native_9000_DebugPrint(void)
 {
-    func_002EF240(g_AtelTestPrintMsg);
+    printf(g_AtelTestPrintMsg);
     return 0;
 }
 

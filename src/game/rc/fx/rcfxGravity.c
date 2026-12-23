@@ -24,7 +24,7 @@ void rcfxWindCalc(RcfxForce *force, R2Obj1A44 *particles)
         wind->startTime = wind->endTime;
         wind->startValue = wind->endValue;
         wind->endTime = wind->endTime + wind->interval;
-        wind->endValue = 1.0f - (func_002EFD78() * 4.656613e-10f) * 2.0f;
+        wind->endValue = 1.0f - (rand() * 4.656613e-10f) * 2.0f;
     }
     t = (t - wind->startTime) / wind->interval;
     t = t * t * (3.0f - (t + t));

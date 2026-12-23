@@ -161,7 +161,7 @@ int MsGetSaveItemNum(int id) {
     for (i = 0; i < 0x70; i++) {
         if (id == g_SaveData.itemIds[i] && g_SaveData.itemCounts[i] != 0) {
             r = g_SaveData.itemCounts[i];
-            if (id == D_003172F0.h2078) {
+            if (id == D_003172F0.pendingUseItem) {
                 r--;
             }
             if (r < 0) {

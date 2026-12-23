@@ -24,11 +24,11 @@ extern void sceVu0ScaleVectorXYZ(void *, void *, float);
 /* Scalar math, trig, and libc */
 extern float op_random(float);
 extern float op_random_p(float);
-extern double func_002E9290(double);
-extern float func_002EC440(double);
-extern double func_002ED038(float);
-extern void *func_002EF0D0(void *, int, int);
-extern int func_002EFD78(void);
+extern double sqrt(double);
+extern float dptofp(double);
+extern double fptodp(float);
+extern void *memset(void *, int, int);
+extern int rand(void);
 
 /* Battle, character, camera, and OEF runtime */
 extern void Ch_Dispose(void *);
@@ -141,7 +141,7 @@ extern void func_0029A878(void);
 extern void op_oef2_tex_clut_ovl_trans(int);
 extern void op_oef2_tex_clut_ovl_clear(int);
 extern int DIntr(void);
-extern void EIntr(void);
+extern int EIntr(void);
 
 /* Resident functions that overlays call and no other shared header declares */
 struct Vec4;
@@ -160,7 +160,7 @@ extern void FlushCache(int);
 extern void MsEffectEndMotion(int, int);
 extern int MsGetColorStatus(int);
 extern void Sg_PLightAllocate(int);
-extern int func_002EF240(const char *, ...); /* printf */
+extern int printf(const char *, ...); /* printf */
 extern void op_mul_m(void *, const void *, const void *);
 extern void op_spline_draw_path3(float *, float *, int, void *, unsigned char *);
 extern void pppGetRotMatrixY(void *, unsigned int);

@@ -169,7 +169,7 @@ void chr_texanim_main_sub_old(int idx)
                                     ent->keyIndex = 0;
                                     key = keys;
                                 }
-                                ent->extraDuration = ((func_002EFD78() & 0xFF) * key->randomDuration) / 256;
+                                ent->extraDuration = ((rand() & 0xFF) * key->randomDuration) / 256;
                             }
                         }
                     }
@@ -188,7 +188,7 @@ void chr_texanim_main_sub_old(int idx)
                         keys = (TexAnimKey *)((u8 *)hdr + dat->anim[anim].offset);
                         switch (ent->phase) {
                         case 0:
-                            ent->timer = func_002EFD78() % 90 + 60;
+                            ent->timer = rand() % 90 + 60;
                             ent->phase = 1;
                             ent->keyIndex = 0;
                             break;
@@ -230,7 +230,7 @@ void chr_texanim_main_sub_old(int idx)
                                     ent->keyIndex = 0;
                                     key = keys;
                                 }
-                                ent->extraDuration = ((func_002EFD78() & 0xFF) * key->randomDuration) / 256;
+                                ent->extraDuration = ((rand() & 0xFF) * key->randomDuration) / 256;
                             }
                         }
                         ent->offsetX += ent->stepX;
@@ -276,7 +276,7 @@ void chr_texanim_main_sub_old(int idx)
                         dst += (s16)x;
                         for (y = 0; y < tex->h; y++) {
                             int sy = (y + y0) % ent->height;
-                            func_002EEF1C(dst + pitch * (y + ent->y), src + ent->width * sy, ent->width);
+                            memcpy(dst + pitch * (y + ent->y), src + ent->width * sy, ent->width);
                         }
                     }
                 } else {

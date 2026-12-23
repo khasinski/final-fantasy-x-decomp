@@ -52,7 +52,7 @@ int geosgano_escape_effect_init(int a0)
     _pppInitData(D_01B007E0, &D_01B00040);
     pppInitEnv(&D_01B007E8, D_01B007E0, D_01B007C4, 0x80000);
     BindParticleResources(&D_01B007E8, D_01B007E0);
-    func_002EF0D0(&D_01B00FA0, 0, 0x30);
+    memset(&D_01B00FA0, 0, 0x30);
     D_01B00FA0.s02 = 0x80;
     timed_effect_ring_init(&D_01B01060, &D_01B005B8, 3);
     timed_effect_ring_init(&D_01B01170, &D_01B00600, 2);

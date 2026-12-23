@@ -89,21 +89,6 @@ typedef struct R6HeapRef2 {
     void *p4;
 } R6HeapRef2;
 
-typedef struct R6Dump {     /* record printed by abmap_dump_panel. DEBT(NAME): guessed */
-    u16 h0;
-    u8 pad2[2];
-    u16 h4;
-    u8 pad6[2];
-    u16 h8;
-    u8 padA[2];
-    u16 hC;
-    u8 padE[2];
-    u16 h10;
-    u16 h12;
-    u8 b14;
-    u8 b15;
-    u8 b16;
-} R6Dump;
 extern char g_AbmapDumpPanelFmt[];
 
 typedef struct R6Ptr0 { void *p0; } R6Ptr0;
@@ -126,12 +111,6 @@ void op_mdc_mem_transfer_cue_free_all(void);
 
 typedef struct R6Link { struct R6Link *next; } R6Link;
 
-typedef struct R6Blk {      /* DEBT(NAME): heap block header printed by pppDumpHeap */
-    struct R6Blk *next;
-    int w4;
-    int w8;
-} R6Blk;
-typedef struct R6BlkHead { u8 pad0[4]; R6Blk *first; } R6BlkHead;
 
 void func_206C440(int a, int b);
 

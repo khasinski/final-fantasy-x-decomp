@@ -21,7 +21,7 @@ void MenuTuto_RestoreNames(void)
     for (i = 0; i < 18; i++) {
         name = MsGetSaveChrName(i);
         ofs = name - (char *)&g_SaveData;
-        func_002F072C(name, (char *)g_MenuTutoSaveBackupPtr + ofs); /* DEBT(CAST): same offset inside the backup copy of g_SaveData */
+        strcpy(name, (char *)g_MenuTutoSaveBackupPtr + ofs); /* DEBT(CAST): same offset inside the backup copy of g_SaveData */
     }
     rec->alternatePortrait = bak->alternatePortrait;
 }
@@ -95,7 +95,7 @@ void TkMenuCtrlTuto(Task *o)
             if (TkCdReadSync(1) != 0) {
                 break;
             }
-            func_002EF240(g_TkMenuTutoSaveReadDoneMsg);
+            printf(g_TkMenuTutoSaveReadDoneMsg);
             __builtin_memcpy(&g_SaveData, &g_TkMenuTutoBuffer->body, sizeof(SaveData));
             MsSetSaveConfigEnglish(cfg);
             MenuTuto_RestoreNames();
@@ -107,12 +107,12 @@ void TkMenuCtrlTuto(Task *o)
         break;
     case 5:
         TOMenuAtelReq(1, 0, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
-        func_002EF240(g_TkMenuTutoRequestFmt, g_TkMenuTutoIndex, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
+        printf(g_TkMenuTutoRequestFmt, g_TkMenuTutoIndex, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
         EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(-16);
         EE_PROTO(void (*)(int, int), TkMenuMainActiveMenu)(g_TkMenuTutoTable[g_TkMenuTutoIndex].w0, 0);
-        func_002EF240(g_TkMenuTutoOpenMenuFmt, g_TkMenuTutoTable[g_TkMenuTutoIndex].w0);
-        func_002EF240(g_TkMenuTutoPlayerCountFmt, TkMenuGetPlayerListMax());
-        func_002EF240(g_TkMenuTutoSummonCountFmt, TkMenuGetSummonListMax());
+        printf(g_TkMenuTutoOpenMenuFmt, g_TkMenuTutoTable[g_TkMenuTutoIndex].w0);
+        printf(g_TkMenuTutoPlayerCountFmt, TkMenuGetPlayerListMax());
+        printf(g_TkMenuTutoSummonCountFmt, TkMenuGetSummonListMax());
         *st = 6;
         break;
     case 6:
@@ -127,8 +127,8 @@ void TkMenuCtrlTuto(Task *o)
             SndSepLock(0);
             TkMn2SetMainFrameRatioDiff(16);
             mask = TkMenuMainGetMenuActiveMask();
-            func_002EF240(g_TkMenuTutoTermMsg);
-            func_002EF240(g_TkMenuTutoMaskFmt, mask);
+            printf(g_TkMenuTutoTermMsg);
+            printf(g_TkMenuTutoMaskFmt, mask);
             *st = 9;
         }
         break;

@@ -3,7 +3,9 @@
 
 #include "ego.h"
 
+#ifndef FFX_TYPES_CHR_H
 typedef struct Chr Chr;
+#endif
 
 typedef struct P5Vec {
     float x, y, z, w;
@@ -53,6 +55,7 @@ typedef struct EgoChr {
     u16 flags;           /* 0x94: bit0 = attached to a Chr model instead of the Ms character */
     u16 h96;             /* 0x96 */
     u16 h98;             /* 0x98 */
+    u8 pad9A[6];
 } EgoChr;
 
 /* one script argument word */

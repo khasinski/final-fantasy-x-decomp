@@ -178,7 +178,7 @@ void op_spline_table(float *m, float *x, float *y, int n)
     op_spr_free(sz);
 }
 
-double func_002E9290(double);
+double sqrt(double);
 
 void op_spline_xyz_table(float *tbl, float *pts, int n)
 {
@@ -204,7 +204,7 @@ void op_spline_xyz_table(float *tbl, float *pts, int n)
         float dz = p[6] - p[2];
         double prev = tbl[i - 1];
         p += 4;
-        tbl[i] = prev + func_002E9290(dx * dx + dy * dy + dz * dz);
+        tbl[i] = prev + sqrt(dx * dx + dy * dy + dz * dz);
     }
     if (tbl[n - 1] != 0.0f) {
         for (i = 1; i < n; i++) {
@@ -331,8 +331,8 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n)
     g_OpScratchStackIdx = top - 1;
 }
 
-double func_002E9290(double);
-double func_002E8C28(double, double);
+double sqrt(double);
+double atan2(double, double);
 
 float op_deg_get(float *dist, float x0, float y0, float x1, float y1)
 {
@@ -340,12 +340,9 @@ float op_deg_get(float *dist, float x0, float y0, float x1, float y1)
     float dy = y0 - y1;
 
     if (dist) {
-        float d = dx * dx + dy * dy;
-        /* DEBT(FAKE): The original converts d to double once more than it uses; the dead copy keeps that call. */
-        double dd = d;
-        *dist = func_002E9290(d);
+        *dist = sqrt(dx * dx + dy * dy);
     }
-    return (int)(-((float)func_002E8C28(dy, dx) * 2048.0f / 3.141592f) + -1024.0f) & 0xFFF;
+    return (int)(-((float)atan2(dy, dx) * 2048.0f / 3.141592f) + -1024.0f) & 0xFFF;
 }
 
 extern float g_OpAxisYVec[4];
@@ -357,11 +354,9 @@ void op_vector_m(float *a, void *b, float *c)
 {
     float m[4][4];
     float t[4];
-    /* DEBT(REG): Count the nonzero test in a3 and keep a and b in s2/s3. */
+    /* DEBT(REG): Count the nonzero test in a3. */
     register int nz __asm__("$7");
     int x0, x2;
-    float *pa = a;
-    void *pb = b;
 
     x0 = ((int *)c)[0];
     x2 = ((int *)c)[2];
@@ -384,7 +379,7 @@ void op_vector_m(float *a, void *b, float *c)
     sceVu0Normalize(m[0], t);
     sceVu0Normalize(m[2], c);
     sceVu0OuterProduct(m[1], m[2], m[0]);
-    sceVu0TransMatrix(pa, m, pb);
+    sceVu0TransMatrix(a, m, b);
 }
 
 void op_vector_m_to(float *a, void *b, void *c)
@@ -466,14 +461,10 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
     float dist0;
     float dist1;
     float dist2;
-    float sy1 = y1;
-    float sy0 = y0;
-    register float sx0 __asm__("$f21") = x0;
-    register float sx1 __asm__("$f20") = x1;
     int n;
     register Vec4 *pp0 __asm__("$4"); /* DEBT(REG): keep &p0 in $a0 across sq/lq */
 
-    n = op_circle_cross(rx, ry, cx, cy, r, sx0, sy0, sx1, sy1);
+    n = op_circle_cross(rx, ry, cx, cy, r, x0, y0, x1, y1);
     pp0 = &p0;
     MMI_SQ_ZERO(0, pp0);
     __asm__("" : "+r"(pp0)); /* DEBT(ORDER): keep pp0 ($a0) for lq 0($a0) */
@@ -494,12 +485,9 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
         float deg1;
         float deg2;
 
-        {
-            float a2 = sx1;
-            deg0 = OP_DEG_GET(sx0, sy0, a2, sy1, &dist0);
-        }
-        deg1 = OP_DEG_GET(sx0, sy0, p0.x, p0.z, &dist1);
-        deg2 = OP_DEG_GET(sx0, sy0, p1.x, p1.z, &dist2);
+        deg0 = OP_DEG_GET(x0, y0, x1, y1, &dist0);
+        deg1 = OP_DEG_GET(x0, y0, p0.x, p0.z, &dist1);
+        deg2 = OP_DEG_GET(x0, y0, p1.x, p1.z, &dist2);
         if (dist2 < dist1) {
             u_long128 tmpP = *(u_long128 *)&p0;
             float tmpD = deg1;
@@ -522,11 +510,8 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
             }
             return 0;
         } else {
-            register float c __asm__("$f0") = 128.0f; /* DEBT(REG): hold 128.0f in $f0 */
-            float hi = deg0 + c;
-            sx1 = deg0 - c;
-            if (op_deg_in_check(deg1, sx1, hi)) {
-                if (op_deg_in_check(deg2, sx1, hi)) {
+            if (op_deg_in_check(deg1, deg0 - 128.0f, deg0 + 128.0f)) {
+                if (op_deg_in_check(deg2, deg0 - 128.0f, deg0 + 128.0f)) {
                     out0->x = p0.x;
                     out0->z = p0.z;
                     out1->x = p1.x;
@@ -537,7 +522,7 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
                 out0->z = p0.z;
                 return 1;
             }
-            if (op_deg_in_check(deg2, sx1, hi)) {
+            if (op_deg_in_check(deg2, deg0 - 128.0f, deg0 + 128.0f)) {
                 out0->x = p1.x;
                 out0->z = p1.z;
                 return 1;
@@ -549,8 +534,8 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
 
 extern double D_00575CB8;
 extern double D_00575CC0;
-double func_002E76D0(double);
-double func_002EBC70(double, double);
+double atan(double);
+double dpmul(double, double);
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 float rcAngle2D(float x0, float y0, float x1, float y1)
@@ -563,15 +548,15 @@ float rcAngle2D(float x0, float y0, float x1, float y1)
     double dq;
     double d;
 
-    if (func_002EC198(func_002ED038(dx), 0.0) >= 0) {
+    if (dpcmp(fptodp(dx), 0.0) >= 0) {
         quad = 0;
-        if (func_002EC198(func_002ED038(dy), 0.0) < 0) {
+        if (dpcmp(fptodp(dy), 0.0) < 0) {
             float tmp = dx;
             quad = 3;
             dx = -dy;
             dy = tmp;
         }
-    } else if (func_002EC198(func_002ED038(dy), 0.0) >= 0) {
+    } else if (dpcmp(fptodp(dy), 0.0) >= 0) {
         float tmp = dx;
         quad = 1;
         dx = dy;
@@ -585,26 +570,26 @@ float rcAngle2D(float x0, float y0, float x1, float y1)
     if (dx < dy) {
         double r;
         MIPS_SET_ISA3();
-        r = func_002E76D0(func_002ED038(dx / dy));
+        r = atan(fptodp(dx / dy));
         MIPS_LD_CONST(d, D_00575CB8);
-        a = func_002EC440(func_002EBC08(d, r));
+        a = dptofp(dpsub(d, r));
     } else {
-        a = func_002EC440(func_002E76D0(func_002ED038(dy / dx)));
+        a = dptofp(atan(fptodp(dy / dx)));
     }
-    da = func_002ED038(a);
-    dq = func_002EC1E8(quad);
+    da = fptodp(a);
+    dq = litodp(quad);
     MIPS_LD_CONST(d, D_00575CC0);
-    return func_002EC440(func_002EBBB0(da, func_002EBC70(dq, d)));
+    return dptofp(dpadd(da, dpmul(dq, d)));
 }
 
 
 void op_rot_point(float x0, float y0, float angle, float x1, float y1, float *px, float *py)
 {
     float a = -angle;
-    float c = func_002EC440(func_002E7B28(func_002ED038(a)));
+    float c = dptofp(cos(fptodp(a)));
     float dx = x1 - x0;
     float dy = y1 - y0;
-    float s = func_002EC440(func_002E8278(func_002ED038(a)));
+    float s = dptofp(sin(fptodp(a)));
 
     *px = dx * c + dy * s + x0;
     *py = -dx * s + dy * c + y0;
@@ -621,15 +606,14 @@ int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0,
 
     angle = rcAngle2D(x0, y0, x1, y1);
     op_rot_point(0.0f, 0.0f, -angle, cx - x0, cy - y0, &lx, &ly);
-    dly = func_002ED038(ly);
-    if (func_002EC198(dly, 0.0) < 0) {
-        dly = func_002EBC08(0.0, dly);
+    dly = fptodp(ly);
+    if (dpcmp(dly, 0.0) < 0) {
+        dly = dpsub(0.0, dly);
     }
-    if (func_002EC198(dly, func_002ED038(r)) > 0) {
+    if (dpcmp(dly, fptodp(r)) > 0) {
         return 0;
     }
-    func_002ED038(r * r - ly * ly);
-    dx = func_002EC440(func_002E9290(func_002ED038(r * r - ly * ly)));
+    dx = sqrt(r * r - ly * ly);
     op_rot_point(cx, cy, angle, cx + dx, cy - ly, rx, ry);
     if (dx == 0.0f) {
         return 1;

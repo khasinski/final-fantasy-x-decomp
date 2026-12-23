@@ -3,11 +3,10 @@
 
 /* Party slot record, stride 0x94, array inside SaveData (+0x55CC == g_SavePartySlots); also returned by MsGetSavePlayerPtr(id).
    baseHp..maxMp and stats were confirmed against PAL memory card saves (Tidus/Yuna/Auron base HP 520/475/1030,
-   MP 12/84/33) and their battle use (MsSetRamChr, MsSetRamChrParam).
-   DEBT(NAME): the remaining member names are offsets until the meaning is known. */
+   MP 12/84/33) and their battle use (MsSetRamChr, MsSetRamChrParam). */
 typedef struct PartySlot {
     u16 nameOffset;
-    u16 nameMetadata;
+    u16 nameMetadata; /* DEBT(NAME): no code reads it */
     s32 baseHp;
     s32 baseMp;
     u8 baseStats[8]; /* same order as stats[] */

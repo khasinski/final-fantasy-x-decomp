@@ -48,8 +48,8 @@ extern IntTab4 g_NkzTidusLimitTargetWidthTable;
 
 Chr *Ch_HandleGetNext(void);
 
-double func_002E9290(double a); /* newlib libm sqrt wrapper (w_sqrt.c, name "sqrt") */
-double func_002EBC70(double a, double b); /* libgcc fp-bit.c __muldf3 */
+double sqrt(double a); /* newlib libm sqrt wrapper (w_sqrt.c, name "sqrt") */
+double dpmul(double a, double b); /* libgcc fp-bit.c __muldf3 */
 
 extern char g_TOMenuYesNoSeqScene7[];
 extern char g_TkMenuDebugNoTaskStr[];
@@ -170,7 +170,7 @@ typedef struct U4WrapPos {
 
 void MenuNameEntry_DrawTargetFace(Task *window);
 extern u16 g_TkMenuItemGearCounts[7][2]; /* sizes of the two halves of 7 blocks */
-void MenuItem_SortGear(SysEntry *tbl, int ofs, int size);
+void MenuItem_SortGear(MenuListRow *tbl, int ofs, int size);
 
 /* script work area that follows a vector source (pppCopyVecFromRef) */
 typedef struct U4VecSrc {
@@ -217,7 +217,7 @@ void *TOAdpStrFontS(void *list, void *p, int a, int b, int c); /* as in r4.h */
 void *TOAddPktMesFontLStyle(void *list, void *a, int b, int c, int d); /* as in r4.h */
 
 void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d); /* as in q5.h */
-WorkEnt2 *abmap_find_linked_node(WorkEnt2 *p, int id, u16 *out);
+AbmLink *abmap_find_linked_node(AbmLink *p, int id, u16 *out);
 
 void op_fp_effect_init(void);
 void MenuConfig_DrawOptionRow(int a, int b, int i);

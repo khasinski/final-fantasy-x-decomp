@@ -332,7 +332,7 @@ int MsGetCheckEnglish(void) {
 }
 
 void MsChangeBattleMessageFlag(void) {
-    D_003172F0.f2147 = (D_003172F0.f2147 + 1) & 1;
+    D_003172F0.messageOff = (D_003172F0.messageOff + 1) & 1;
 }
 
 int MsGetBattleMessageFlag(void) {
@@ -411,23 +411,23 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
 
     switch (kind) {
     case 1:
-        res = btl_ply_win[id].f78;
+        res = btl_ply_win[id].group1;
         cnt = 0x18;
         break;
     case 2:
-        res = btl_ply_win[id].f48;
+        res = btl_ply_win[id].group2;
         cnt = 0x18;
         break;
     case 3:
-        res = btl_ply_win[id].fA8;
+        res = btl_ply_win[id].group3;
         cnt = 0x20;
         break;
     case 14:
-        res = btl_ply_win[id].fE8;
+        res = btl_ply_win[id].group14;
         cnt = 0x20;
         break;
     case 4:
-        res = btl_ply_win[id].f128;
+        res = btl_ply_win[id].group4;
         cnt = 0x18;
         break;
     case 12:
@@ -435,7 +435,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         cnt = 8;
         break;
     case 13:
-        res = btl_ply_win[id].f38;
+        res = btl_ply_win[id].right;
         cnt = 8;
         break;
     case 5:
@@ -444,7 +444,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         k = -1;
         for (id = 0, n = 0; id < 0x12; id++) {
             BtlChr *c = MsGetChr(id);
-            if (c->f10 != 0 && MsGetRamChrSummon(id) != 0) {
+            if (c->inUse != 0 && MsGetRamChrSummon(id) != 0) {
                 if (MsGetRamChrMegas(id) != 0) {
                     if (k == 0) {
                         continue;
@@ -464,7 +464,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         cnt = 0x1F;
         for (id = 0, n = 0; id < 0x12; id++) {
             BtlChr *c = MsGetChr(id);
-            if (c->f10 != 0) {
+            if (c->inUse != 0) {
                 res[n++] = id;
             }
         }
@@ -480,13 +480,13 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
             BtlChr *c;
             k = D_003172F0.activeParty[id];
             c = MsGetChr(k);
-            if (k != 0xFF && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (k != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 res[n++] = k;
             }
         }
         for (id = 0; id < 0x12; id++) {
             BtlChr *c = MsGetChr(id);
-            if (c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 int add = 1;
                 for (k = 0; k < n; k++) {
                     if (res[k] == id) {
@@ -511,13 +511,13 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
             BtlChr *c;
             k = D_003172F0.activeParty[id];
             c = MsGetChr(k);
-            if (k != 0xFF && c->hpListOn != 0 && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (k != 0xFF && c->hpListOn != 0 && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 res[n++] = k;
             }
         }
         for (id = 0; id < 0x12; id++) {
             BtlChr *c = MsGetChr(id);
-            if (c->hpListOn != 0 && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (c->hpListOn != 0 && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 int add = 1;
                 for (k = 0; k < n; k++) {
                     if (res[k] == id) {
@@ -542,13 +542,13 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
             BtlChr *c;
             k = D_003172F0.reserves[id];
             c = MsGetChr(k);
-            if (k != 0xFF && c->f10 != 0 && c->participation.bytes.active == 0 && c->condition.bytes.escaped == 0) {
+            if (k != 0xFF && c->inUse != 0 && c->participation.bytes.active == 0 && c->condition.bytes.escaped == 0) {
                 res[n++] = k;
             }
         }
         for (id = 0; id < 8; id++) {
             BtlChr *c = MsGetChr(id);
-            if (c->f10 != 0 && c->participation.bytes.active == 0 && c->condition.bytes.escaped == 0) {
+            if (c->inUse != 0 && c->participation.bytes.active == 0 && c->condition.bytes.escaped == 0) {
                 int add = 1;
                 for (k = 0; k < n; k++) {
                     if (res[k] == id) {
@@ -574,7 +574,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         mask = BATTLE_ACTIVE_OR_SCRIPT_MASK;
         for (; id < 8; id++) {
             BtlChr *c = MsGetMon(id);
-            if (c->f10 == 0) continue;
+            if (c->inUse == 0) continue;
             if (c->condition.bytes.escaped != 0) continue;
             if ((c->participation.packed & mask) == 0) continue;
             res[n++] = id + 0x14;
@@ -641,8 +641,8 @@ int MsGetSavePlyJoined(int id) {
     return (g_SavePartySlots[(u8)id].partyFlags >> 4) & 1;
 }
 
-void MsSetSavePlyBit4(u8 id, int on) {
-    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~0x10) | ((on & 1) << 4);
+void MsSetSavePlyBit4(int id, int on) {
+    g_SavePartySlots[(u8)id].partyFlags = (g_SavePartySlots[(u8)id].partyFlags & ~0x10) | ((on & 1) << 4);
 }
 
 u8 *MsGetSaveOutParty(int *n);
@@ -1171,13 +1171,13 @@ SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out) {
 
 u8 MsSaveEncountCheck(void) {
     int i;
-    D_003172F0.f107 = 1;
+    D_003172F0.encountOn = 1;
     for (i = 0; i < 0x12; i++) {
         if (MsGetSavePlyJoin(i) != 0 && ((g_SavePartySlots[i].abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1)) {
-            D_003172F0.f107 = 0;
+            D_003172F0.encountOn = 0;
         }
     }
-    return D_003172F0.f107;
+    return D_003172F0.encountOn;
 }
 
 void MsInitParamData(void) {

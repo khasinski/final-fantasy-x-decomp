@@ -15,8 +15,7 @@ extern char g_OpuEnLockNoWeaponHandleMsg[];
 
 extern int g_TkMn2MainPlateColor0;
 extern int g_TkMn2MainPlateColor1;
-typedef struct S6Pt { s16 x; s16 y; } S6Pt; /* DEBT(NAME) */
-extern S6Pt g_TkMn2MainPlatePos;
+extern MenuPos g_TkMn2MainPlatePos;
 extern s16 g_TkMn2MainPlateHeight;
 extern SifDmaTransfer g_SqsSifDmaTransfers[2];
 extern int g_SqsSifDmaId;
@@ -56,7 +55,7 @@ void op_mul_m(void *a, void *b, void *c);
 extern int g_SqsStraightPlaybackIndex;
 extern SqsStreamStatus g_SqsStraightStreamStatus;
 extern char g_SqsStraightPlaybackIndexFmt[];
-long func_002E9C38(long a, long b); /* DEBT(TYPE): guessed 64-bit divide */
+long __divdi3(long a, long b); /* libgcc: 64-bit divide */
 
 void *TOAddPktBaseMesFontRGBA(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
 void *TOAdpStrFontMCode(void *a, u8 *s, int c, int d, int e, int f, int g, int h, int i);
@@ -77,7 +76,6 @@ extern u8 g_pppFpWoodMatrix[];
 
 u8 *TOAdpValueFontLClutRightRGBA(void *a, int b, int c, int d, int e, int f, int g, int h, int i);
 
-typedef struct S6Hdr { u8 pad0[0xC]; s16 x; s16 y; } S6Hdr; /* DEBT(NAME) */
 extern u8 g_AbmapKindSizeIndexTable[];
 int AbmapRangesOverlap(float a, float b, float c, float d);
 

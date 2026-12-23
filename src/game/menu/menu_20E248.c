@@ -28,13 +28,13 @@ void TOAsciiToFontCodes(s8 *s, u8 *d)
 
 int TOTextWidthGlyphs(u8 *s)
 {
-    R4CharInfo info;
+    TOGlyphInfo info;
     int w = 0;
 
     while (*s != 0) {
         TOFontGlyphSprite(s, &info);
-        w += 1 + info.h10;
-        if (info.h16 != 0) {
+        w += 1 + info.width;
+        if (info.marks != 0) {
             w += 5;
         }
         s = TOSkipCode(s);
@@ -44,7 +44,7 @@ int TOTextWidthGlyphs(u8 *s)
 
 void TONumberQueueClear(void)
 {
-    func_002EF0D0(g_TONumberQueue, 0, 0x180);
+    memset(g_TONumberQueue, 0, 0x180);
     g_TONumberQueueCount = 0;
 }
 
@@ -55,11 +55,11 @@ void TODrawFontString(u8 *s, s16 x, s16 y)
 
 void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
 {
-    R4CharInfo ci;
+    TOGlyphInfo ci;
     TextItem it;
 
-    func_002EF0D0(&ci, 0, sizeof(ci));
-    func_002EF0D0(&it, 0, sizeof(it));
+    memset(&ci, 0, sizeof(ci));
+    memset(&it, 0, sizeof(it));
     it.box.x0 = x;
     it.box.y0 = y;
     it.col.c[0] = 0x80;
@@ -77,7 +77,7 @@ void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
 
 extern u8 g_TOFontGlyphTable[][4];
 
-u8 *TOFontGlyphSprite(u8 *s, R4CharInfo *out)
+u8 *TOFontGlyphSprite(u8 *s, TOGlyphInfo *out)
 {
     int c;
     int w;
@@ -89,18 +89,18 @@ u8 *TOFontGlyphSprite(u8 *s, R4CharInfo *out)
     } else {
         c = s[0] - 0x30;
     }
-    out->h2 = 0x14;
+    out->psm = 0x14;
     w = g_TOFontGlyphTable[c][3];
-    out->h12 = 8;
-    out->h10 = w;
+    out->height = 8;
+    out->width = w;
     u = g_TOFontGlyphTable[c][0];
-    out->h6 = u;
+    out->u0 = u;
     v = g_TOFontGlyphTable[c][1];
-    out->hA = u + w;
-    out->h8 = v;
-    out->hC = v + 8;
-    out->h16 = g_TOFontGlyphTable[c][2];
-    out->h4 = (u64)(g_TOFontGlyphTable[c][2] & 8) >> 3;
+    out->u1 = u + w;
+    out->v0 = v;
+    out->v1 = v + 8;
+    out->marks = g_TOFontGlyphTable[c][2];
+    out->clut = (u64)(g_TOFontGlyphTable[c][2] & 8) >> 3;
     return s;
 }
 
@@ -140,7 +140,7 @@ void TODrawNumberQueue(void)
 
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     for (i = 0; i < g_TONumberQueueCount; i++) {
-        func_002F0008(buf, g_TONumberQueueFmt, g_TONumberQueue[i].w8);
+        sprintf(buf, g_TONumberQueueFmt, g_TONumberQueue[i].w8);
         TONumberFontString(buf, work);
         TOMkpFont3d80String(work, g_TONumberQueue[i].h4, g_TONumberQueue[i].h6);
     }
@@ -201,15 +201,15 @@ int TOTextWidth12(u8 *s)
 
 int TOStrWidth12(const char *s)
 {
-    return func_002F0840(s) * 12;
+    return strlen(s) * 12;
 }
 
 int TOStrWidth10(const char *s)
 {
-    return func_002F0840(s) * 10;
+    return strlen(s) * 10;
 }
 
 int TOStrWidth10_2(const char *s)
 {
-    return func_002F0840(s) * 10;
+    return strlen(s) * 10;
 }

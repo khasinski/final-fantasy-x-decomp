@@ -4,6 +4,8 @@
 usage: python3 -P tools/apply_names.py --plan                      candidates and skip reasons
        python3 -P tools/apply_names.py --apply [--dir P ...] [--funcs] [--data] [--only A,B] [--dry-run]
        python3 -P tools/apply_names.py --revert [--dir P ...] [--only A,B] [--dry-run]
+       python3 -P tools/apply_names.py --refresh [--dir P ...]     applied names in code that still has the old ones,
+                                                                   overlays included (after a merge)
        python3 -P tools/apply_names.py --check                     consistency of the applied names
 
 A name is applied by a global, purely textual rename of the splat name (`func_XXXXXXXX`,
@@ -18,7 +20,7 @@ carries the names for a splat re-run. Every applied name is recorded in `config/
 
 Selection (docs/NAMES.md, "Applied names"): confidence high only; functions of `game/` units only
 (not sdk/ units, not crt0); no `sce*` names; the real name must be a valid C identifier, not a C
-keyword, not a libc/gcc builtin or gcc "special" name, unique among all rows of both tables
+keyword, not a libc/gcc builtin or gcc "special" name (library functions in sdk/ units keep theirs), unique among all rows of both tables
 (DUPNAME), not marked CONFLICT, unique case-insensitively (file names on macOS), and must not
 already occur as an identifier in the code (comments and strings excluded) or in the asm/config.
 Data names additionally need a symbol definition (asm dlabel or linker-script fallback) and no use
@@ -41,6 +43,14 @@ CONFIG = ["funcs.txt", "symbol_addrs.txt", "undefined_funcs_auto.txt", "undefine
 ASM_STR = re.compile(r'"(?:\\.|[^"\\\n])*"')
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 GAME_END = 0x2DDA00
+
+
+def library(source, unit):
+    """a name of a library function that its own source or symbol table gives (docs/NAMES.md): the C library keeps its standard
+    names, although the compiler knows them and other code of the tree (iop/, newlib's source) uses them too"""
+    return source in ("newlib", "scedb", "ico") and bool(unit) and unit.startswith("sdk/")
+
+
 
 C_KEYWORDS = set("""auto break case char const continue default do double else enum extern float for goto if
 inline int long register restrict return short signed sizeof static struct switch typedef union unsigned
@@ -202,15 +212,18 @@ def plan(verbose=True):
                 if addr < 0x100420:
                     skip("crt0"); continue
                 unit = "asm/text"
-            elif r["source"] in ("ico", "scedb") and unit and unit.startswith("sdk/"):
-                pass        # Sony library names from ICO's retail link map (docs/NAMES.md)
+            elif library(r["source"], unit):
+                pass        # Sony library names from ICO's retail link map, newlib's own names (docs/NAMES.md)
             elif addr >= GAME_END or not unit or not unit.startswith("game/"):
                 skip("sdk-region"); continue
         if not IDENT.match(name):
             skip("invalid-identifier"); continue
         if name in C_KEYWORDS:
             skip("c-keyword"); continue
-        if name in RESERVED or name.lstrip("_") in RESERVED or name.startswith("__builtin") or name.startswith("__"):
+        lib = kind == "func" and library(r["source"], unit)
+        if lib:
+            pass
+        elif name in RESERVED or name.lstrip("_") in RESERVED or name.startswith("__builtin") or name.startswith("__"):
             skip("reserved-or-builtin"); continue
         if len(name) < 3 or SPLAT.fullmatch(name) or re.match(r"^(?:func|D|jtbl|piece|L)_[0-9A-Fa-f]+$", name):
             skip("reserved-or-builtin"); continue
@@ -228,6 +241,8 @@ def plan(verbose=True):
             skip("duplicate-name"); continue
         if len(syms_of_lower[name.lower()]) > 1 or name.lower() in ("rodata",):
             skip("case-collision"); continue
+        if lib:
+            cands.append(dict(sym=sym, name=name, addr=addr, kind=kind, unit=unit, done=False)); continue
         if name in toks:
             skip("collision"); continue
         if name in allparts and (r["source"] != "scedb" or name in INNER_PARTS):
@@ -278,12 +293,16 @@ def write_applied(rs):
 
 
 # ---------------------------------------------------------------------------------------------
-def rename(mapping, dry=False):
+def overlay_files():
+    return [f for f in glob.glob(P("overlays/**/*"), recursive=True) if f.endswith((".c", ".h", ".inc")) and os.path.isfile(f)]
+
+
+def rename(mapping, dry=False, files=None):
     """global textual rename splat name -> real name (also inside longer identifiers and strings)"""
     if not mapping:
         return 0, 0
     nfiles = nren = 0
-    for f in tree_files():
+    for f in files if files is not None else tree_files():
         try:
             t = open(f).read()
         except UnicodeDecodeError:
@@ -295,6 +314,8 @@ def rename(mapping, dry=False):
             nfiles += 1
             if not dry:
                 open(f, "w").write(t2)
+    if files is not None:
+        return nfiles, 0
     for base in (P("asm/nonmatchings"), P("build/ee_asm")):
         for f in glob.glob(os.path.join(base, "**", "*.s"), recursive=True):
             n = os.path.basename(f)[:-2]
@@ -319,6 +340,8 @@ def injective(mapping):
     img = collections.defaultdict(set)
     for tok in toks:
         img[SPLAT.sub(lambda m: mapping.get(m.group(1), m.group(1)), tok)].add(tok)
+    known = RESERVED | {x["name"] for x in plan(verbose=False)[0] if x["unit"].startswith("sdk/")}
+    img = {k: v for k, v in img.items() if k not in known}      # library names: see library()
     code = corpus_tokens()[0]       # a name that so far is only in a comment is no identifier
     img = {k: {x for x in v if x != k or k in code} for k, v in img.items()}
     bad = {k: v for k, v in img.items() if len(v) > 1}
@@ -435,9 +458,17 @@ def main():
             write_applied(load_applied() + [dict(addr=x["addr"], old=x["sym"], new=x["name"], kind=x["kind"], unit=x["unit"]) for x in todo])
             regen_symbol_addrs()
         return
+    if "--refresh" in sys.argv:
+        mapping = {r["old"]: r["new"] for r in select(load_applied(), "unit")}
+        injective(mapping)
+        nf, nr = rename(mapping, dry)
+        no, _ = rename(mapping, dry, overlay_files())
+        print(f"refresh: {nf} files and {no} overlay files rewritten, {nr} asm files renamed" + (" (dry run)" if dry else ""))
+        return
     if "--revert" in sys.argv:
         rs = load_applied()
-        todo = select(rs, "unit")
+        # A C library name is an ordinary word or is used by newlib's source too: a textual rename back is not possible
+        todo = [r for r in select(rs, "unit") if r["new"] not in RESERVED and not r["unit"].startswith("sdk/newlib/")]
         mapping = {r["new"]: r["old"] for r in todo}
         nf, nr = reverse_rename(mapping, dry)
         print(f"revert: {len(mapping)} names, {nf} files rewritten, {nr} asm files renamed" + (" (dry run)" if dry else ""))

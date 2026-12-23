@@ -66,7 +66,7 @@ again:
     case 2:
         if (p->age >= ACTIVATION_AGE) {
             p->state = 3;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 3:

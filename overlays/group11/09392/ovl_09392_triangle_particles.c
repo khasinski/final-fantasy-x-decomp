@@ -69,15 +69,15 @@ void triangle_particles_init_from_mesh(Mesh *mesh, Particle *p)
             p->spin[1] = op_random_p(.04f) + .01f;
             p->spin[2] = 0;
             p->spin[3] = 0;
-            if (!(func_002EFD78() & 1))
+            if (!(rand() & 1))
                 p->spin[0] = -p->spin[0];
-            if (!(func_002EFD78() & 1))
+            if (!(rand() & 1))
                 p->spin[1] = -p->spin[1];
             p->damping[0] = p->spin[0] * -(op_random_p(.005f) + .005f);
             p->damping[1] = p->spin[1] * -(op_random_p(.005f) + .005f);
             p->damping[2] = 0;
             p->damping[3] = 0;
-            p->lifetime = p->remaining = func_002EFD78() % 11 + 50;
+            p->lifetime = p->remaining = rand() % 11 + 50;
         }
         count -= group->count;
         group = (Group *)tri;

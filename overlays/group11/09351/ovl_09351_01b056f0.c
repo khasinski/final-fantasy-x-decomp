@@ -96,7 +96,7 @@ void hellfire_targets_fall_start(void)
         shake->delay = trigger;
         shake->flags |= 3;
 
-        delay += 1 + func_002EFD78() % 10;
+        delay += 1 + rand() % 10;
         target++;
         model++;
         shake++;

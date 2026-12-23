@@ -50,7 +50,7 @@ void tornado_targets_drop_start(void) {
         motion->acceleration[2] = 0.0f;
         motion->acceleration[3] = 0.0f;
 
-        rnd = func_002EFD78() % 11;
+        rnd = rand() % 11;
         motion->frames = 30;
         motion->delay = rnd + 20;
 

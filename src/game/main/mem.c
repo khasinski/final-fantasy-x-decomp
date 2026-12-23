@@ -90,26 +90,26 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
         }
 
         if (line > 0) {
-            func_002F0008(linebuf, g_SgMemLineNumFmt, line);
+            sprintf(linebuf, g_SgMemLineNumFmt, line);
         } else {
             linebuf[0] = 0;
         }
         if (rname != 0) {
-            int off = func_002F0840(rname) + func_002F0840(linebuf) - 0x1E;
+            int off = strlen(rname) + strlen(linebuf) - 0x1E;
 
             if (off < 0) {
                 off = 0;
             }
-            func_002F0008(buf, g_SgMemNameLineFmt, rname + off, sep, linebuf);
+            sprintf(buf, g_SgMemNameLineFmt, rname + off, sep, linebuf);
             if (off != 0) {
                 buf[0] = '*';
             }
         } else {
-            func_002F0008(buf, g_SgMemLineStrFmt, linebuf);
+            sprintf(buf, g_SgMemLineStrFmt, linebuf);
         }
         if ((hdr->info & 0x07FF0000) != 0) {
-            func_002EF0D0((void *)((((u32)hdr->info >> 11) & 0xFFE0) | (uptr)table), 0, 0x20);
-            func_002F0C10((void *)((uptr)table | (((MemBlk *)hdr)->name_idx << 5)), buf, 0x1F);
+            memset((void *)((((u32)hdr->info >> 11) & 0xFFE0) | (uptr)table), 0, 0x20);
+            strncpy((void *)((uptr)table | (((MemBlk *)hdr)->name_idx << 5)), buf, 0x1F);
             table[((MemBlk *)hdr)->name_idx][0x1F] = 0;
             idx = ((u32)hdr->info >> 16) & 0x7FF;
         } else {
@@ -122,9 +122,9 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
             cur = slot;
             do {
                 if (*cur == 0) {
-                    func_002EF0D0(slot, 0, 0x20);
+                    memset(slot, 0, 0x20);
                     idx = i;
-                    func_002F0C10(slot, buf, 0x1F);
+                    strncpy(slot, buf, 0x1F);
                     slot[0x1F] = 0;
                     break;
                 }
@@ -160,7 +160,7 @@ void Sg_MemSetCheck(u8 v)
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
-void Sg_MemSetFast(u8 v)
+void Sg_MemSetFast(int v)
 {
     g_SgMemFast = v;
 }
@@ -419,7 +419,7 @@ retry:
             if (rem > min_rem) {
                 MemBlk *end;
                 new_blk = (MemBlk *)((u8 *)blk + rem);
-                func_002EF0D0(new_blk, 0, 0x10);
+                memset(new_blk, 0, 0x10);
                 end = blk->end;
                 new_blk->end = end;
                 end->next = new_blk;
@@ -464,7 +464,7 @@ retry:
                     {
                         int sz = 0x10;
                         int z = 0;
-                        func_002EF0D0(new_blk, z, sz);
+                        memset(new_blk, z, sz);
                     }
                     blk->end->next = new_blk;
                     new_blk->end = blk->end;
@@ -476,7 +476,7 @@ retry:
                     goto alloc_found; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
                 new_blk = (MemBlk *)((u8 *)blk + total_sz);
-                func_002EF0D0(new_blk, 0, 0x10);
+                memset(new_blk, 0, 0x10);
                 if (blk == h->free_min) {
                     h->free_min = new_blk;
                 }
@@ -594,7 +594,7 @@ void *Sg_MemRealloc(s32 a, s32 b, void *c, s32 d) {
         return c;
     }
     new_ptr = Sg_MemGet(0, a, hdr->flags & 0xF, (s32)aligned_sz, 0);
-    func_002EEF1C(new_ptr, c, (s32)cur_sz);
+    memcpy(new_ptr, c, (s32)cur_sz);
     Sg_MemFree(c, hdr->flags & 0xF);
     return new_ptr;
 }
@@ -650,7 +650,7 @@ void Sg_MemCreateFree(int idx, R0Blk *arg1, R0Blk *arg2, R0Blk *arg3)
     MemBlk *next = (MemBlk *)arg3;
     R0Heap *h = &g_SgMemHeaps[idx];
 
-    func_002EF0D0(b, 0, 0x10);
+    memset(b, 0, 0x10);
     b->heap_id = idx;
     b->end = next;
     b->next = prev;
@@ -774,7 +774,7 @@ void *Sg_MemCache_SlideNextFree(void *mem)
     after = nxt->end;
     n = (u8 *)nxt - (u8 *)hdr;
     dst = (R0Blk *)(((u8 *)after - (n - 0x10)) - 0x10);
-    func_002EEFCC(dst, hdr, n);
+    memmove(dst, hdr, n);
     dst->end = after;
     dst->next = hdr;
     hdr->end = dst;
@@ -795,7 +795,7 @@ void *Sg_MemCache_MoveToFree(void *a, void *b)
     s32 nb = (u8 *)hb->end - (u8 *)hb;
 
     a = (u8 *)a + (((u8 *)ha->end - (u8 *)ha) - nb - 0x10);
-    func_002EEFCC(a, hb, nb);
+    memmove(a, hb, nb);
     Sg_MemSetFree(hb);
     ((R0Blk *)a)->end = ha->end;
     ha->end->next = (R0Blk *)a;
@@ -840,7 +840,7 @@ s32 Sg_MemMoveWork(void **ptr, s32 *moved_bytes)
                 R0Blk *new_end;
                 end_blk = next;
                 prev_blk = cur->next;
-                func_002EEFCC(cur, blk, data_sz + 0x10);
+                memmove(cur, blk, data_sz + 0x10);
                 {
                     R0Blk *p1 = cur + 1;
                     *ptr = p1;
@@ -870,7 +870,7 @@ s32 Sg_MemMoveWork(void **ptr, s32 *moved_bytes)
     cur = Sg_MemMergeFree(blk->next);
     end_blk = blk->end;
     prev_blk = cur->next;
-    func_002EEFCC(cur, blk, blk_sz);
+    memmove(cur, blk, blk_sz);
     {
         ne = (R0Blk *)((u8 *)cur + blk_sz);
         *ptr = cur + 1;
@@ -1013,14 +1013,14 @@ void *user_aligned_malloc(s32 size, u32 align, s32 heap, u8 *name, s32 line)
         u32 pad = mask - rem - 0xF;
         void *tmp;
 
-        func_002EF240(g_SgAlignedMallocDebugFmt, size, p, mask, rem, pad);
+        printf(g_SgAlignedMallocDebugFmt, size, p, mask, rem, pad);
         Sg_MemFree(p, heap1);
         tmp = Sg_MemGet(0, 0, heap1, pad, 0);
         EE_PROTO(void (*)(void), Sg_MemDump)(HOST_ONLY(0)); /* no argument in the original */
         p = Sg_MemGet(0, 0, heap1, size, (char *)name);
         Sg_MemFree(tmp, heap1);
-        func_002EF240(g_SgAlignedMallocResultFmt, p);
-        func_002EF240(g_SgAlignedMallocNewlineStr);
+        printf(g_SgAlignedMallocResultFmt, p);
+        printf(g_SgAlignedMallocNewlineStr);
     }
     Sg_MemSetStr(p, name, line);
     return p;
@@ -1034,7 +1034,7 @@ void *user_malloc(int size, int heap, const char *name, int line)
 
     MIPS_STORE_RA_T7(&ra_save);
     EE_PROTO(int (*)(s32), Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
-    func_002F0008(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
+    sprintf(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
     p = Sg_MemGet(0, 0, heap + 1, size, buf);
     Sg_MemSetStr(p, (u8 *)name, line);
     return p;
@@ -1063,7 +1063,7 @@ void *user_mallocTail(s32 size, s32 heap, u8 *name, s32 line)
 
     MIPS_STORE_RA_T7(&ra_save);
     EE_PROTO(int (*)(s32), Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
-    func_002F0008(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
+    sprintf(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
     p = Sg_MemGet(1, 0, heap + 1, size, buf);
     Sg_MemSetStr(p, name, line);
     return p;

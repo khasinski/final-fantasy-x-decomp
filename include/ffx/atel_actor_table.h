@@ -27,7 +27,7 @@ int Sg_IdFindTriangle(float *v);
 #ifndef va_start /* as in va-mips.h of the period compiler */
 #define va_start(ap, last) VA_START_SLOTS(ap, last, __builtin_args_info(0) >= 8 ? 0 : 8 - __builtin_args_info(0))
 #endif
-int func_002F46B0(char *buf, char *fmt, va_list ap);
+int vsprintf(char *buf, char *fmt, va_list ap);
 /* EE timer 0 counter (hardware register) */
 #define T0_COUNT (*(volatile u32 *)0x10000800) /* volatile: EE T1_COUNT (HW MMIO) */
 void func_2035A80(void);
@@ -84,7 +84,7 @@ extern char g_AtelStrBattleEndDone[];
 extern char g_AtelStrBattleEndDone2[];
 void Atel_SetLevelVectorsXZ(Actor *a, float x, float z);
 
-extern U0Vec g_SgLookVector;
+extern ChrVector g_SgLookVector;
 extern float g_SgPlayerSpeed1;
 extern float g_SgPlayerSpeed2;
 extern float g_SgPlayerSpeed12;
@@ -129,6 +129,6 @@ void Sg_RegSetString(int idx, char *str);
 extern char g_ChrNameBuf[];
 extern char g_ChrNameZeroString[];
 extern char g_ChrFmtTypeId[];
-int func_002F0008(char *buf, const char *fmt, ...);
+int sprintf(char *buf, const char *fmt, ...);
 float Math_AngleStep(float a, float b, float c);
 #endif

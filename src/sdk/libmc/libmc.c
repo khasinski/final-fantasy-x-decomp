@@ -29,7 +29,7 @@ int sceMcInit(void)
     sceSifInitRpc(0);
     while (1) {
         if (sceSifBindRpc(&g_McRpcClient, 0x80000400, 0) < 0) {
-            func_002EF240(g_SceMcBindErrMsg);
+            printf(g_SceMcBindErrMsg);
             while (1) {
                 __asm__ volatile("nop");
                 __asm__ volatile("nop");
@@ -57,12 +57,12 @@ int sceMcInit(void)
         return ret - 100;
     }
     if (g_McRpcResult[1] < 0x20A) {
-        func_002EF240(g_SceMcOldMcservMsg);
+        printf(g_SceMcOldMcservMsg);
         g_McRpcClient.serve = 0;
         return -120;
     }
     if (g_McRpcResult[2] < 0x20E) {
-        func_002EF240(g_SceMcOldMcmanMsg);
+        printf(g_SceMcOldMcmanMsg);
         g_McRpcClient.serve = 0;
         return -121;
     }
@@ -134,7 +134,7 @@ int sceMcOpen(int port, int slot, const char *path, int flags)
         SignalSema(g_SceMcSema);
         return -210;
     }
-    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    strncpy(g_McNameParam.name, path, 0x3FF);
     g_McNameParam.port = port;
     g_McNameParam.flags = flags;
     g_McNameParam.slot = slot;
@@ -406,7 +406,7 @@ int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McT
     g_McNameParam.flags = flags;
     g_McNameParam.maxent = maxent;
     g_McNameParam.table = table;
-    func_002F0C10(g_McNameParam.name, name, 0x3FF);
+    strncpy(g_McNameParam.name, name, 0x3FF);
     g_McNameParam.name[0x3FF] = 0;
     if (maxent >= 0) {
         sceSifWriteBackDCache(table, maxent * sizeof(McTblGetDir));
@@ -427,8 +427,8 @@ void mceStorePwd(volatile void *arg) /* volatile: SIF RPC async completion callb
 
     if (dst != 0) {
         /* DEBT(TYPE): strlen is declared int in funcs.h, the code compares it unsigned (size_t) */
-        n = (u32)func_002F0840(UNCACHED(g_McPwdBuf)) < 0x400 ? func_002F0840(UNCACHED(g_McPwdBuf)) : 0x3FF;
-        func_002EEF1C(dst, UNCACHED(g_McPwdBuf), n);
+        n = (u32)strlen(UNCACHED(g_McPwdBuf)) < 0x400 ? strlen(UNCACHED(g_McPwdBuf)) : 0x3FF;
+        memcpy(dst, UNCACHED(g_McPwdBuf), n);
         dst[n] = 0;
     }
 }
@@ -451,7 +451,7 @@ int sceMcChdir(int port, int slot, const char *path, char *dst)
     g_McNameParam.port = port;
     g_McNameParam.table = g_McPwdBuf;
     g_McNameParam.slot = slot;
-    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    strncpy(g_McNameParam.name, path, 0x3FF);
     g_McNameParam.name[0x3FF] = 0;
     sceSifWriteBackDCache(g_McPwdBuf, 0x400);
     ret = sceSifCallRpc(&g_McRpcClient, 0xC, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, mceStorePwd, dst);
@@ -500,7 +500,7 @@ int sceMcDelete(int port, int slot, const char *path)
         SignalSema(g_SceMcSema);
         return -210;
     }
-    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    strncpy(g_McNameParam.name, path, 0x3FF);
     g_McNameParam.port = port;
     g_McNameParam.slot = slot;
     g_McNameParam.name[0x3FF] = 0;
@@ -556,7 +556,7 @@ int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u3
     g_McNameParam.flags = flags;
     g_McRenameDirEntry = *info;
     g_McNameParam.table = &g_McRenameDirEntry;
-    func_002F0C10(g_McNameParam.name, name, 0x3FF);
+    strncpy(g_McNameParam.name, name, 0x3FF);
     g_McNameParam.name[0x3FF] = 0;
     FlushCache(0);
     ret = sceSifCallRpc(&g_McRpcClient, 0xE, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
@@ -586,9 +586,9 @@ int sceMcRename(int port, int slot, const char *path, const char *dst)
     g_McNameParam.port = port;
     g_McNameParam.slot = slot;
     g_McNameParam.flags = 0x10;
-    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    strncpy(g_McNameParam.name, path, 0x3FF);
     g_McNameParam.name[0x3FF] = 0;
-    func_002F0C10(g_McRenameDirEntry.name, dst, 0x20);
+    strncpy(g_McRenameDirEntry.name, dst, 0x20);
     g_McRenameDirEntry.name[0x1F] = 0;
     g_McNameParam.table = &g_McRenameDirEntry;
     FlushCache(0);
@@ -640,7 +640,7 @@ int sceMcGetEntSpace(int port, int slot, const char *path)
     }
     g_McNameParam.port = port;
     g_McNameParam.slot = slot;
-    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    strncpy(g_McNameParam.name, path, 0x3FF);
     g_McNameParam.name[0x3FF] = 0;
     ret = sceSifCallRpc(&g_McRpcClient, 0x12, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {

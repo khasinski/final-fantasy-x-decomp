@@ -268,7 +268,7 @@ void sa_HddExFileRead(void)
             PcFileEntry *entry = hdd_install_find(req->file_type, req->file_id);
             if (entry != 0) {
                 int fd;
-                func_002F0008(g_SaHddExFilePath, g_SaHddExFilePathFmt, entry->name);
+                sprintf(g_SaHddExFilePath, g_SaHddExFilePathFmt, entry->name);
                 fd = sceOpen(g_SaHddExFilePath, 0x8001);
                 if (fd < 0) {
                     BREAK();
@@ -309,16 +309,16 @@ void sa_HddExFileRead(void)
                         Sa_CdRead_task(req->lsn, total, req->buffer.dst, read_mode, req->file_type);
                         total -= remainder;
                         FlushCache(0);
-                        func_002EEF1C(req->buffer.dst, req->buffer.dst + 5, remainder);
+                        memcpy(req->buffer.dst, req->buffer.dst + 5, remainder);
                         Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode,
                                        req->file_type);
                         FlushCache(0);
-                        func_002EEF1C(req->buffer.dst + remainder, scratch, total - 5);
+                        memcpy(req->buffer.dst + remainder, scratch, total - 5);
                         goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     } else {
                         Sa_CdRead_task(req->lsn, 0x800, scratch, read_mode, req->file_type);
                         FlushCache(0);
-                        func_002EEF1C(req->buffer.dst, scratch_payload, total - 5);
+                        memcpy(req->buffer.dst, scratch_payload, total - 5);
                         goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 } else {
@@ -344,7 +344,7 @@ void sa_HddExFileRead(void)
                         remainder = total & 0x7FF;
                     }
                     FlushCache(0);
-                    func_002EEF1C(req->buffer.dst + total - remainder, scratch, remainder);
+                    memcpy(req->buffer.dst + total - remainder, scratch, remainder);
                 after_copy:
                     if (req->compressed == 0) {
                         goto sync_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -425,7 +425,7 @@ void PcFileTblSet(const char *name)
 void pc_fat_index_filename_set(void)
 {
     u8 language[3]; /* two-letter code and the terminating NUL */
-    CALL_MsSetCountryName_INT(language);
+    MsSetCountryName(language);
     if (D_005661F4 == 0)
     {
         g_BtlFatIndexFileName[BATTLE_LANG_OFFSET] = language[0];

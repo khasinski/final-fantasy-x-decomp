@@ -39,10 +39,6 @@ void yiSetMIMeParamDObj(int a, Vec4 *v);
 
 int Atel_CtrlRunning(int v);
 
-/* DEBT(CAST): funcs.h declares the byte parameters as s8, the original callers pass them unextended (int) */
-#define CALL_SndSePitchDirect EE_PROTO(void (*)(int, int, int), SndSePitchDirect)
-#define CALL_SndSePitchTranslate EE_PROTO(void (*)(int, int, int, int), SndSePitchTranslate)
-
 void yiTexSwapSetFrame(int a, int b);
 void Atel_SetMovieTexture(int a, int b);
 void AtelReleaseMovie(void);
@@ -88,8 +84,6 @@ void AtelRegistBattleEndMovieFadeout(int a, int b, int c);
 int TOMenuHelpGetExtMode(void);
 int TOMenuHelpGetExtArg(void);
 int MsSetSaveCommandWithPrefix(int a, int b, int on);
-
-#define CALL_MsSetSavePlyBit4 EE_PROTO(void (*)(int, int), MsSetSavePlyBit4) /* DEBT(CAST): funcs.h declares (u8 id, int on) */
 
 void Atel_UcResume(void);
 void AtelSetSphereMonitor(u16 v);
@@ -179,11 +173,9 @@ void SndStartShoutStream(int a, int b, int c);
 
 void func_2059B48(void);
 
-#define CALL_TkSetOutputEncount(v) (EE_PROTO(void (*)(int), TkSetOutputEncount)(v)) /* DEBT(CAST): funcs.h declares a u8 parameter, the original caller passes a full int */
-
 int MsGetSaveCommandMenuPanel(int v);
 int MsSetSaveCommandMenuPanel(int a, int b);
-int func_002F0008(char *buf, const char *fmt, ...);
+int sprintf(char *buf, const char *fmt, ...);
 void FFXSetLang(int v);
 extern char g_AtelDebugPs2DecFmt[];
 extern char g_AtelDebugPs2HexFmt[];
@@ -505,7 +497,6 @@ int AtelRequestMapCamera(ScrBlobQ *a);
 void Atel_FreeLineSignals(Actor *a);
 void Atel_ResetLineTable(Actor *a);
 
-/* DEBT(TYPE): callers use only the side effects; no return-value contract recovered. */
 void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *entry);
 
 void Atel_GetEventActorRot(int id, float *a, float *b, float *c);

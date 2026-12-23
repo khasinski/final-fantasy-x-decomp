@@ -496,10 +496,10 @@ void MenuMain_ResetWindow(Task *window) {
     window->group = 0;
     window->layer = 1;
     window->requiredSelections = 0;
-    window->b43 = 0;
+    window->listMode = 0;
     window->results[1] = -1;
     window->owner = 1;
-    window->b44 = 0;
+    window->switchMode = 0;
     window->active = 0;
     window->closeRequested = 0;
     window->selectionStep = 0;
@@ -690,8 +690,8 @@ void TkMenuHelpWindowDraw(Task *window)
     {
         TkVU1SyncPath();
         TOMenuOpenPktBuffTmp();
-        CALL_TODrawMenuPlateXYWC2_Rfix_INT(0x45, 0x46, (s32) g_TOHelpWinX, (s32) g_TOHelpWinY, (s32) g_TOHelpWinW, (u32) g_TOHelpWinColor0, (u32) g_TOHelpWinColor1);
-        CALL_TODrawMenuPlateXYWC2_Rfix_INT(6, 7, (s32) g_TOHelpPlateX, (s32) g_TOHelpPlateY, (s32) g_TOHelpPlateW, (u32) g_TOHelpPlateColor0, (u32) g_TOHelpPlateColor1);
+        TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+        TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpPlateColor0, g_TOHelpPlateColor1);
         TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, (s32) g_TOHelpWinY);
         if (TkMenuHelpMessage != 0)
         {
@@ -962,7 +962,7 @@ void TkMenuDrawAll(void)
         entry++;
     } while (index < 0x19);
     if (g_TkMenuMainSaTask != 0) {
-        (*(void (**)(void))g_TkMenuMainSaTask)();
+        g_TkMenuMainSaTask->enter.fn();
     }
     TkMenuDrawLayer(1);
     TkMenuDrawLayer(2);
@@ -1223,7 +1223,7 @@ void TkMenuSwapDBuffDc(SgDBuffDc *env, int i)
     GS_DISPFB1 = e->dispfb.value;
     GS_DISPFB2 = e->dispfb.value;
     GS_DISPLAY2 = disp;
-    disp -= 0x1000; /* DEBT(ORDER): in-place update keeps the register allocation */
+    disp -= 0x1000;
     GS_DISPLAY1 = disp;
     func_002DA610(0, 0);
 }
@@ -1491,13 +1491,8 @@ extern void TkMn2GetMainPos(void);
 extern int TkCalcImportantListMax(void);
 extern void TkMenuMainLoop(int);
 extern int sa_task_buff_size_get(int);
-extern void *sa_task_init2(int, void *, int);
+extern SaTaskGroup *sa_task_init2(int, SaTaskGroup *, int);
 void yiAssert(int cont, char *file, char *fmt, ...);
-
-typedef struct {
-    void (*enter)(void);
-    void (*leave)(void);
-} TkSaTask;
 
 extern int _tk_g_TkMenuDBuffFrameCount __asm__("D_0069bbf8");
 
@@ -1513,7 +1508,7 @@ void TkMenuStart(int a)
         return;
     }
     TkMn2InitWork();
-    func_002EF0D0((void *)0x1B00000, 0, 0x500000);
+    memset((void *)0x1B00000, 0, 0x500000);
     TkMn2GetMainPos();
     TkMenuDrawShadeRatioDiff(0);
     TkMenuSetDrawShadeRatioStep(0);
@@ -1521,7 +1516,7 @@ void TkMenuStart(int a)
     if (sa_task_buff_size_get(2) > 0x7FFF) {
         yiAssert(1, g_TkMenuSaTaskOverflowMsg, g_TkMenuStartAssertEmptyMsg);
     }
-    g_TkMenuMainSaTask = (SysIf *)sa_task_init2(2, (void *)0x1D46B00, 0);
+    g_TkMenuMainSaTask = sa_task_init2(2, (SaTaskGroup *)0x1D46B00, 0);
     TOPlayerListInit(mode);
     TOSummonListInit(mode);
     Sg_GetDBuffDC(&sp);
@@ -1538,7 +1533,7 @@ void TkMenuStart(int a)
     Sg_SetTkAntiXYB(2, 1, 0x80);
     Sg_SetTkAntiEnable(1);
     if (g_TkMenuMainSaTask != 0) {
-        ((TkSaTask *)g_TkMenuMainSaTask)->leave();
+        g_TkMenuMainSaTask->leave.fn();
     }
     g_TkMenuMainSaTask = 0;
 }

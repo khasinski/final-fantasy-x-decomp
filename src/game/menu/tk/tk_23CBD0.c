@@ -15,51 +15,51 @@ void MenuSave_PathData(char *dst, int n)
 {
     char buf[64];
 
-    func_002F0008(buf, g_MenuSaveFilePath, n);
+    sprintf(buf, g_MenuSaveFilePath, n);
     __builtin_memcpy(dst, g_MenuSavePathSlash, sizeof(g_MenuSavePathSlash));
-    func_002F032C(dst, buf);
-    func_002F032C(dst, g_MenuSavePathSlash);
-    func_002F032C(dst, buf);
+    strcat(dst, buf);
+    strcat(dst, g_MenuSavePathSlash);
+    strcat(dst, buf);
 }
 
 void MenuSave_PathIcon(char *dst, int n)
 {
     char buf[64];
 
-    func_002F0008(buf, g_MenuSaveFilePath, n);
+    sprintf(buf, g_MenuSaveFilePath, n);
     __builtin_memcpy(dst, g_MenuSavePathSlash, sizeof(g_MenuSavePathSlash));
-    func_002F032C(dst, buf);
-    func_002F032C(dst, g_MenuSavePathSlash);
-    func_002F0008(buf, g_MenuSaveIconFileName, n);
-    func_002F032C(dst, buf);
+    strcat(dst, buf);
+    strcat(dst, g_MenuSavePathSlash);
+    sprintf(buf, g_MenuSaveIconFileName, n);
+    strcat(dst, buf);
 }
 
 void MenuSave_IconName(char *dst, int a1)
 {
     char buf[0x40];
 
-    func_002F0008(buf, g_MenuSaveIconFileName, a1);
-    func_002F072C(dst, buf);
+    sprintf(buf, g_MenuSaveIconFileName, a1);
+    strcpy(dst, buf);
 }
 
 void MenuSave_PathIconSys(char *dst, int n)
 {
     char buf[64];
 
-    func_002F0008(buf, g_MenuSaveFilePath, n);
+    sprintf(buf, g_MenuSaveFilePath, n);
     __builtin_memcpy(dst, g_MenuSavePathSlash, sizeof(g_MenuSavePathSlash));
-    func_002F032C(dst, buf);
-    func_002F032C(dst, g_MenuSavePathSlash);
-    func_002F032C(dst, g_MenuSaveIconSysFileName);
+    strcat(dst, buf);
+    strcat(dst, g_MenuSavePathSlash);
+    strcat(dst, g_MenuSaveIconSysFileName);
 }
 
 void MenuSave_PathDir(char *dst, int n)
 {
     char buf[64];
 
-    func_002F0008(buf, g_MenuSaveFilePath, n);
+    sprintf(buf, g_MenuSaveFilePath, n);
     __builtin_memcpy(dst, g_MenuSavePathSlash, sizeof(g_MenuSavePathSlash));
-    func_002F032C(dst, buf);
+    strcat(dst, buf);
 }
 
 /* Cached summaries for the 99 memory card slots. */
@@ -87,19 +87,19 @@ void MenuSave_FormatNumberSJIS(char *dst, int number, int digits, int pad)
     char code[3];
     char *s;
     int started;
-    if (digits == 3) func_002F0008(buf, g_MenuSaveNumber3DigitFmt, number);
-    if (digits == 2) func_002F0008(buf, g_MenuSaveNumber2DigitFmt, number);
+    if (digits == 3) sprintf(buf, g_MenuSaveNumber3DigitFmt, number);
+    if (digits == 2) sprintf(buf, g_MenuSaveNumber2DigitFmt, number);
     s = buf;
     *dst = 0;
     started = 0;
     while (digits > 0) {
         if (digits != 1 && *s == '0' && pad != 0 && started == 0) {
-            func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
+            strcat(dst, g_MenuSaveSjisSpaceSlash);
         } else {
             code[0] = g_MenuSaveSjisDigitBase[0];
             code[1] = g_MenuSaveSjisDigitBase[1] + (unsigned char)*s - '0';
             code[2] = 0;
-            func_002F032C(dst, code);
+            strcat(dst, code);
             started = 1;
         }
         digits--;
@@ -122,33 +122,33 @@ void MenuSave_DicText(char *dst, int slot, int secs, int area)
     if (h >= 1000) {
         h = 999;
     }
-    func_002F072C(dst, g_MenuSaveTitleFF10Sjis);
+    strcpy(dst, g_MenuSaveTitleFF10Sjis);
     if (TOGetFFXLang() == 0) {
-        func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
-        func_002F032C(dst, g_MenuSaveTitleInterSjis);
+        strcat(dst, g_MenuSaveSjisSpaceSlash);
+        strcat(dst, g_MenuSaveTitleInterSjis);
     }
-    func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
-    func_002F032C(dst, g_MenuSaveSjisBracketOpen);
+    strcat(dst, g_MenuSaveSjisSpaceSlash);
+    strcat(dst, g_MenuSaveSjisBracketOpen);
     MenuSave_FormatNumberSJIS(buf, slot + 1, 2, 0);
-    func_002F032C(dst, buf);
-    func_002F032C(dst, g_MenuSaveSjisBracketClose);
-    func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
+    strcat(dst, buf);
+    strcat(dst, g_MenuSaveSjisBracketClose);
+    strcat(dst, g_MenuSaveSjisSpaceSlash);
     if (TOGetFFXLang() == 0) {
-        func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
+        strcat(dst, g_MenuSaveSjisSpaceSlash);
     } else {
         MenuSave_FormatNumberSJIS(buf, h, 3, 1);
-        func_002F032C(dst, buf);
-        func_002F032C(dst, g_MenuSaveSjisColon);
+        strcat(dst, buf);
+        strcat(dst, g_MenuSaveSjisColon);
         MenuSave_FormatNumberSJIS(buf, m, 2, 0);
-        func_002F032C(dst, buf);
+        strcat(dst, buf);
     }
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         TOMesToSjis(AtelGetSaveDicName(area, MsGetSaveConfigEnglish()), buf);
-        func_002F032C(dst, buf);
+        strcat(dst, buf);
     } else {
         u8 *tbl = (u8 *)MacroDic_SaveDicSection(MsGetSaveConfigEnglish());
         TOMesToSjis(tbl + *(u16 *)(tbl + area * 4 + 2), buf);
-        func_002F032C(dst, buf);
+        strcat(dst, buf);
     }
 }
 
@@ -173,15 +173,12 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
     int i;
     u32 crc;
 
-    func_002EF0D0(hdr, 0, sizeof(*hdr));
+    memset(hdr, 0, sizeof(*hdr));
     file->body = *src;
     TkSetEvSaveStatus(&file->body);
-    {
-        u32 tmp = g_MenuSaveCounter;
-        __asm__("" : "+r"(tmp)); /* DEBT(ORDER): keep the global increment separate from the capped count. */
-        cnt = g_MenuSaveCounter + 1;
-        g_MenuSaveCounter = tmp + 1;
-    }
+    cnt = g_MenuSaveCounter;
+    cnt++;
+    g_MenuSaveCounter++;
     if (cnt > 0x80000000U) {
         cnt = 0x80000000U;
     }
@@ -201,7 +198,7 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
     hdr->version = 1;
     hdr->alternatePortrait = AtelGetAlbhedRikku();
     hdr->language = MsGetSaveConfigEnglish();
-    func_002F072C(hdr->name, MsGetSaveChrName(0));
+    strcpy(hdr->name, MsGetSaveChrName(0));
     body->checksum = 0;
     crc = TkCalcCrc16(sizeof(SaveData), body) & 0xFFFF;
     body->checksum = crc;
@@ -239,7 +236,7 @@ void MenuSave_BuildIconSys(int arg0, int arg1, int arg2)
     char buf[0x100];
     McIconSys *sys = (McIconSys *)0x01D5E000;
 
-    func_002EF0D0(sys, 0, sizeof(*sys));
+    memset(sys, 0, sizeof(*sys));
     sys->head[0] = 'P';
     sys->head[1] = 'S';
     sys->head[2] = '2';
@@ -251,11 +248,11 @@ void MenuSave_BuildIconSys(int arg0, int arg1, int arg2)
     sys->b80 = g_MenuSaveIconSysLightColors;
     sys->bB0 = g_MenuSaveIconSysAmbient;
     MenuSave_DicText(buf, arg0, arg1, arg2);
-    func_002F072C(sys->title, buf);
+    strcpy(sys->title, buf);
     MenuSave_IconName(buf, arg0);
-    func_002F072C(sys->icon1, buf);
-    func_002F072C(sys->icon2, buf);
-    func_002F072C(sys->icon3, buf);
+    strcpy(sys->icon1, buf);
+    strcpy(sys->icon2, buf);
+    strcpy(sys->icon3, buf);
 }
 
 void TkMenuCtrlSaveChoiceNop(Task *window) {
@@ -694,7 +691,7 @@ void *MenuSave_KindText(int sel, SaveSummary *summary) {
 }
 
 extern char g_MenuSaveNumber2DigitFmt[];
-int func_002F0008(char *buf, const char *fmt, ...);
+int sprintf(char *buf, const char *fmt, ...);
 void TOMkpStrFontM(char *text, int x, int y, int style);
 
 void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
@@ -751,7 +748,7 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
         int a0 = 0x10C;
         TOMkpShapeXY(a0, x + 0x1BD, y);
     }
-    func_002F0008(buf, g_MenuSaveNumber2DigitFmt, idx + 1);
+    sprintf(buf, g_MenuSaveNumber2DigitFmt, idx + 1);
     {
         int a1 = x5a;
         TOMkpStrFontM(buf, a1, y + 2, 0x25);
@@ -1054,7 +1051,7 @@ loop:
         g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot] = 0;
         if (((g_AtelCardSlotUsedMask[g_TkMenuSaveScanSlot / 32] >> (g_TkMenuSaveScanSlot % 32)) & 1) == 0) {
             g_TkMenuSaveScanState = 9;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         r = TkMcGetDir(path, 0, 1, &g_TkMenuMcDirInfo);
         if (r != 0) {
@@ -1079,13 +1076,13 @@ loop:
             } else {
                 g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = 2;
                 g_TkMenuSaveScanState = 9;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         } else {
             if (res2 == -4 || res2 == -2 || res2 == 0) {
                 g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = 2;
                 g_TkMenuSaveScanState = 9;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             ret = -1;
             break;
@@ -1164,7 +1161,7 @@ loop:
             ret = -1;
         }
         g_TkMenuSaveScanState = 9;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 9:
         if (++g_TkMenuSaveScanSlot < 99) {
             g_TkMenuSaveScanState = 1;
@@ -1280,7 +1277,7 @@ loop:
         GetCD();
         *state = 9;
         st = 9;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 9:
         TkMenuSetHelpMessage(TkMenuSaveMes(0x2000));
         *state = 10;
@@ -1301,10 +1298,10 @@ loop:
             TkMenuSaveLoad_CloseChoice();
             if (g_TkMenuLoadMode != 0 && g_TkMenuSaveLoadDoneFlag == 0) {
                 st = 0xB;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             st = 0x6D;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         } else if (rep & 0x5000) {
             PLAY_SE(0x80000001);
             g_TkMenuSaveChoiceRow = (g_TkMenuSaveChoiceRow == 0);
@@ -1326,13 +1323,13 @@ loop:
         if (w->selectionStep < 0) {
             TOMenuCloseYesNoWindow();
             st = 7;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (w->selectionStep != 0) {
             int sel = w->selection;
             TOMenuCloseYesNoWindow();
             st = (sel == 0) ? 0x6D : 7;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }
@@ -1441,7 +1438,7 @@ loop:
         if (MenuSave_McSync(1, 0, &res) != 0) {
             *state = 0x16;
             st = 0x16;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }
@@ -1455,7 +1452,7 @@ loop:
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             *state = 0x18;
             st = 0x18;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         *state = 0xE;
         break;
@@ -1464,7 +1461,7 @@ loop:
         if (TkMcGetDir(g_AtelCardPathBuf, 1, 1, &g_AtelCardDirEntry) == 0) {
             *state = 0x18;
             st = 0x18;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         *state = 0xE;
         /* fallthrough? No, look at line 491: sw $2, 0($19) falls through to case 0x18! */
@@ -1484,12 +1481,12 @@ loop:
             g_AtelCardSlotUsedMask[n / 32] |= 1 << n;
             *state = 0x17;
             st = 0x17;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (res == 0 || res == -2) {
             *state = 0x19;
             st = 0x19;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         *state = 0xE;
         break;
@@ -1500,7 +1497,7 @@ loop:
         if (r == 0) {
             *state = 0x1A;
             st = 0x1A;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0xE;
@@ -1557,7 +1554,7 @@ loop:
         if (r == 0) {
             *state = 0x1F;
             st = 0x1F;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0xE;
@@ -1572,7 +1569,7 @@ loop:
             if (res == 0) {
                 *state = 0x20;
                 st = 0x20;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0xE;
         }
@@ -1586,7 +1583,7 @@ loop:
             if (g_TkMenuSaveHasValidSlot != 0 || g_TkMenuMcFreeKB >= g_TkMenuSaveRequiredKB) {
                 *state = 0x21;
                 st = 0x21;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             PLAY_SE(0x80000003);
             {
@@ -1609,7 +1606,7 @@ loop:
             } else {
                 *state = 0x21;
                 st = 0x21;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
@@ -1680,7 +1677,7 @@ loop:
         if (g_TkMenuSaveSlotStates[g_TkMenuSaveSelectedSlot] != 1 && g_TkMenuSaveSlotStates[g_TkMenuSaveSelectedSlot] != 2) {
             *state = 0x2B;
             st = 0x2B;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         {
             int need = g_TkMenuSaveRequiredKB - g_TkMenuSaveSlotUsedKB[g_TkMenuSaveSelectedSlot];
@@ -1717,7 +1714,7 @@ loop:
             TOMenuCloseYesNoWindow();
             *state = 0x29;
             st = 0x29;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x28:
@@ -1730,24 +1727,26 @@ loop:
                 TOMenuCloseYesNoWindow();
                 *state = 0x29;
                 st = 0x29;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             TOMenuCloseYesNoWindow();
             *state = 0x3F;
             st = 0x3F;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x29:
         *state = 0x2A;
-        goto L_2A; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 0x2A:
+        *state = 0x24;
+        break;
     case 0x2B:
         *state = 0x2C;
     case 0x2C:
         if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x2D;
             st = 0x2D;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x2D: {
@@ -1774,7 +1773,7 @@ loop:
             } else {
                 *state = 0x2F;
                 st = 0x2F;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         if (r < 0) {
@@ -1806,7 +1805,7 @@ loop:
             } else {
                 *state = 0x31;
                 st = 0x31;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         if (r < 0) {
@@ -1820,7 +1819,7 @@ loop:
         if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x33;
             st = 0x33;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x33: {
@@ -1842,24 +1841,26 @@ loop:
                 TOMenuCloseYesNoWindow();
                 *state = 0x35;
                 st = 0x35;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             TOMenuCloseYesNoWindow();
             *state = 0x37;
             st = 0x37;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x35:
         *state = 0x36;
-        goto L_2A; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 0x36:
+        *state = 0x24;
+        break;
     case 0x37:
         *state = 0x38;
     case 0x38:
         if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x39;
             st = 0x39;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x39: {
@@ -1880,11 +1881,11 @@ loop:
             if (res != 0) {
                 *state = 0x3D;
                 st = 0x3D;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x3B;
             st = 0x3B;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }
@@ -1892,11 +1893,11 @@ loop:
         TOMenuCloseYesNoWindow();
         *state = 0x3C;
         st = 0x3C;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x3C:
         *state = 0x3F;
         st = 0x3F;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x3D:
         TOMenuCloseYesNoWindow();
         TkMenuOpenSubCmdWindow(TkMenuSaveMes(0x200F), 0, 0);
@@ -1920,7 +1921,7 @@ loop:
         if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x41;
             st = 0x41;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x41: {
@@ -1932,7 +1933,7 @@ loop:
         if (r == 0) {
             *state = 0x42;
             st = 0x42;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -1947,12 +1948,12 @@ loop:
             if (res > 0) {
                 *state = 0x45;
                 st = 0x45;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (res == -4 || res == 0) {
                 *state = 0x43;
                 st = 0x43;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -1970,7 +1971,7 @@ loop:
         if (r == 0) {
             *state = 0x44;
             st = 0x44;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -1985,7 +1986,7 @@ loop:
             if (res == -4 || res == 0) {
                 *state = 0x45;
                 st = 0x45;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -2003,7 +2004,7 @@ loop:
         if (r == 0) {
             *state = 0x46;
             st = 0x46;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2019,16 +2020,16 @@ loop:
                 if ((g_TkMenuMcDirInfo.size + 0x3FF) / 1024 == (D_0032648C + 0x3FF) / 1024) {
                     *state = 0x4D;
                     st = 0x4D;
-                    goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
                 *state = 0x47;
                 st = 0x47;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (res == -4 || res == 0) {
                 *state = 0x47;
                 st = 0x47;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -2046,7 +2047,7 @@ loop:
         if (r == 0) {
             *state = 0x48;
             st = 0x48;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2062,7 +2063,7 @@ loop:
                 g_TkMenuMcFileHandle = res;
                 *state = 0x49;
                 st = 0x49;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -2078,7 +2079,7 @@ loop:
         if (r == 0) {
             *state = 0x4A;
             st = 0x4A;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2093,7 +2094,7 @@ loop:
             if (res >= 0) {
                 *state = 0x4B;
                 st = 0x4B;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         }
@@ -2108,7 +2109,7 @@ loop:
         if (r == 0) {
             *state = 0x4C;
             st = 0x4C;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2123,7 +2124,7 @@ loop:
             if (res >= 0) {
                 *state = 0x4D;
                 st = 0x4D;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -2141,7 +2142,7 @@ loop:
         if (r == 0) {
             *state = 0x4E;
             st = 0x4E;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2157,7 +2158,7 @@ loop:
                 g_TkMenuMcFileHandle = res;
                 *state = 0x4F;
                 st = 0x4F;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -2177,7 +2178,7 @@ loop:
         if (r == 0) {
             *state = 0x50;
             st = 0x50;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2192,7 +2193,7 @@ loop:
             if (res >= 0) {
                 *state = 0x51;
                 st = 0x51;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         }
@@ -2207,7 +2208,7 @@ loop:
         if (r == 0) {
             *state = 0x52;
             st = 0x52;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2222,7 +2223,7 @@ loop:
             if (res >= 0) {
                 *state = 0x53;
                 st = 0x53;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -2240,7 +2241,7 @@ loop:
         if (r == 0) {
             *state = 0x54;
             st = 0x54;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2256,7 +2257,7 @@ loop:
                 g_TkMenuMcFileHandle = res;
                 *state = 0x55;
                 st = 0x55;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -2271,7 +2272,7 @@ loop:
         if (r == 0) {
             *state = 0x56;
             st = 0x56;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2286,7 +2287,7 @@ loop:
             if (res >= 0) {
                 *state = 0x57;
                 st = 0x57;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         }
@@ -2301,7 +2302,7 @@ loop:
         if (r == 0) {
             *state = 0x58;
             st = 0x58;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x5E;
@@ -2316,7 +2317,7 @@ loop:
             if (res >= 0) {
                 *state = 0x59;
                 st = 0x59;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x5E;
         }
@@ -2332,7 +2333,7 @@ loop:
         if (TkMcGetInfo(g_TkMenuSaveChoiceRow, 0, &g_TkMenuMcFreeKB, 0) == 0) {
             *state = 0x5B;
             st = 0x5B;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 0x5B: {
@@ -2361,9 +2362,6 @@ loop:
         *state = 0x5D;
     case 0x5D:
         MenuSaveLoad_MarkSlots(g_TkMenuMcFreeKB, g_TkMenuSaveRequiredKB);
-    case 0x2A:
-    case 0x36:
-    L_2A:
         *state = 0x24;
         break;
     case 0x5E:
@@ -2395,7 +2393,7 @@ loop:
         if (r == 0) {
             *state = 0x63;
             st = 0x63;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x6A;
@@ -2411,7 +2409,7 @@ loop:
                 g_TkMenuMcFileHandle = res;
                 *state = 0x64;
                 st = 0x64;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x6A;
         }
@@ -2426,7 +2424,7 @@ loop:
         if (r == 0) {
             *state = 0x65;
             st = 0x65;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x6A;
@@ -2441,7 +2439,7 @@ loop:
             if (res >= 0) {
                 *state = 0x66;
                 st = 0x66;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             break;
         }
@@ -2456,7 +2454,7 @@ loop:
         if (r == 0) {
             *state = 0x67;
             st = 0x67;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
             *state = 0x6A;
@@ -2471,7 +2469,7 @@ loop:
             if (res >= 0) {
                 *state = 0x68;
                 st = 0x68;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             *state = 0x6A;
         }
@@ -2664,36 +2662,36 @@ void TOMenuMakeSaveFileName(void)
 {
     switch (TOGetFFXLang()) {
     case 0:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSlps25088);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSlps25088);
         break;
     case 1:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSlus20312);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSlus20312);
         break;
     case 2:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50490);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50490);
         break;
     case 3:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50492);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50492);
         break;
     case 4:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50491);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50491);
         break;
     case 5:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50493);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50493);
         break;
     case 6:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50494);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50494);
         break;
     case 16:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSlps25088);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSlps25088);
         break;
     case 17:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSlpm65115);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSlpm65115);
         break;
     case 18:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductTestKr);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductTestKr);
         break;
     }
-    func_002F032C(g_MenuSaveFilePath, g_MenuSaveFileSuffixFmt);
+    strcat(g_MenuSaveFilePath, g_MenuSaveFileSuffixFmt);
     g_TkMenuSaveLoadLangSwapPending = 0;
 }

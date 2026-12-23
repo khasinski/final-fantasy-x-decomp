@@ -172,55 +172,55 @@ void SndClearMusicClearQue(void) {
 
     g_SndClearQueueCount = 0;
     for (i = 0; i < 17; i++) {
-        g_SndClearQueue[i].val = 0;
-        g_SndClearQueue[i].id = 0;
+        g_SndClearQueue[i].frames = 0;
+        g_SndClearQueue[i].music = 0;
     }
 }
 
-void SndPushMusicClearQue(s32 id, s32 val) {
-    W10Cmd *e = &g_SndClearQueue[g_SndClearQueueCount];
+void SndPushMusicClearQue(s32 music, s32 frames) {
+    SndClearQueEntry *e = &g_SndClearQueue[g_SndClearQueueCount];
 
     g_SndClearQueueCount++;
-    e->id = id;
-    e->val = val + 2;
+    e->music = music;
+    e->frames = frames + 2;
 }
 
-void SndPushSepClearQue(int arg, int value)
+void SndPushSepClearQue(int sep, int frames)
 {
     int index = g_SndClearQueueCount;
 
-    g_SndClearQueue[index].id = -1;
-    g_SndClearQueue[index].arg = arg;
-    g_SndClearQueue[index].val = value + 2;
+    g_SndClearQueue[index].music = -1;
+    g_SndClearQueue[index].sep = sep;
+    g_SndClearQueue[index].frames = frames + 2;
     g_SndClearQueueCount++;
 }
 
 void SndExecMusicClearQue(s32 a, s32 b) {
-    W10Cmd *e;
+    SndClearQueEntry *e;
     s32 i;
     s32 n;
     s32 j;
-    W10Cmd *p;
-    W10Cmd *q;
+    SndClearQueEntry *p;
+    SndClearQueEntry *q;
 
     e = g_SndClearQueue;
     for (i = 0; i < g_SndClearQueueCount; i++, e++) {
         if (a == 0) {
-            if (e->id == b) {
-                e->val = 0;
+            if (e->music == b) {
+                e->frames = 0;
             }
         }
         if (a == -1) {
-            if (e->arg == b) {
-                e->val = 0;
+            if (e->sep == b) {
+                e->frames = 0;
             }
         }
-        if (e->val > 0) {
-            if (--e->val <= 0) {
-                if (e->id < 0) {
-                    SndSepStop(e->arg);
+        if (e->frames > 0) {
+            if (--e->frames <= 0) {
+                if (e->music < 0) {
+                    SndSepStop(e->sep);
                 } else {
-                    SndMusicClear(e->id);
+                    SndMusicClear(e->music);
                 }
             }
         }
@@ -228,7 +228,7 @@ void SndExecMusicClearQue(s32 a, s32 b) {
     n = g_SndClearQueueCount;
     e = g_SndClearQueue;
     for (i = 0; i < n; i++) {
-        if (e->val <= 0) {
+        if (e->frames <= 0) {
             p = e;
             q = e + 1;
             for (j = i + 1; j < n; j++, p++, q++) {

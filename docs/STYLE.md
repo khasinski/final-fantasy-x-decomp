@@ -47,6 +47,18 @@ occurrence is either tracked debt or explained:
   hit, a tail shared by several branches, a cleanup or retry path. A `goto` that stands in for a plain `if`/`else`,
   `break`, `continue`, a loop or a `switch` dispatch is `DEBT(GOTO)`.
 
+A state machine that jumps back to its `switch` (`again: switch (state) { ... goto again; }`) is genuine only with evidence
+from the compiler for that function. This compiler aligns the top of every real loop to 8 bytes (`.align 3`) and moves
+constants out of it, so a loop leaves traces. One of these is enough:
+
+- the label is at an address that is not a multiple of 8, so there is no loop;
+- the loop forms (`for (;;)` with `continue`, with the common tail inside and outside) were compiled, all differ, and the first
+  difference comes from the loop: the alignment, a constant moved in front of it, or the larger frame for such constants.
+
+Mark it `/* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */` and list the function with its evidence there. Without an
+entry it stays `DEBT(GOTO)`. The rule is only for state machines: a `goto` for an early return, an `else`, a `break` or a shared
+tail follows the points above, and failed attempts alone do not make it genuine.
+
 `__asm__ volatile(...)` statements (VU0/MMI, see ASM_POLICY.md) are neither.
 
 Unmatched functions remain `INCLUDE_ASM` (see [docs/ASM_POLICY.md](ASM_POLICY.md)).

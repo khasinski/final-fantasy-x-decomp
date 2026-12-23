@@ -218,7 +218,6 @@ int Native_0166_MusicStart(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_0167_MusicSetReplayPoint(void);
 void Native_0105_MusicWaitLoaded(void);
 void AtelClearCameraMatrixFlag(void);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
 void Ch_SetDirF(void *p, float f);
 void Sg_SetTkAntiXYB(int a, int b, int c);
 void Sg_GetTkAntiXYB(int *a, int *b, int *c);
@@ -430,6 +429,6 @@ int SndGetStreamState(void);
 void SndMusicRead(u32 id);
 void SndMusicReplayPointSet(void);
 void SndMusicReplayPointClear(u32 id);
-long long func_002EAC30(long long a, long long b);
+long long __muldi3(long long a, long long b);
 
 #endif /* FFX_FUNCS_ATEL_H */

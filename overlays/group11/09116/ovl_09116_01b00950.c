@@ -31,7 +31,7 @@ extern u8 *D_01B06FE4;
 extern u8 D_01B0C730[];
 extern u8 D_01B7E0C0[];
 
-int func_002EFD78(void);
+int rand(void);
 P8Task *impact_particle_pool_init(ImpactParticle *a0, int a1);
 int effect_target_get_chr_id(int a0);
 void effect_target_get_pos(int a0, float *a1, int a2);
@@ -94,7 +94,7 @@ int cone_breath_scene_init(void)
 
     obj = D_01B06310;
     for (i = 0; i < n; i++, obj++) {
-        particle_mgr_start(mgr, obj, 1, delay + (func_002EFD78() % 10), 0, particle_apply_damage, 0.2f);
+        particle_mgr_start(mgr, obj, 1, delay + (rand() % 10), 0, particle_apply_damage, 0.2f);
         effect_target_get_pos(i, obj->trans.f, 1);
         obj->param.chr = effect_target_get_chr_id(i);
         vec3_dir_to_pitch_yaw(v20, obj->trans.f, v00);

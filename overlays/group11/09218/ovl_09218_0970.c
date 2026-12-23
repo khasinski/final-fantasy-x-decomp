@@ -69,7 +69,7 @@ extern u8 *D_01B057F4;
 extern u8 D_01B0AE00[];
 extern u8 D_01B87EC0[];
 
-extern float func_002E94A0(float, float);
+extern float atan2f(float, float);
 extern double sqrt(double);
 
 extern s32 effect_target_get_chr_id(int);
@@ -250,7 +250,7 @@ void shade_breath_attach_ground_cb(OvlCtxSmall *a0)
     in.z = in.y = mat[3][0] = mat[3][1] = mat[3][2] = 0.0f;
     in.w = 1.0f;
     sceVu0ApplyMatrix(&out, mat, &in);
-    ang = 3.1415927f - func_002E94A0(out.z, out.x);
+    ang = 3.1415927f - atan2f(out.z, out.x);
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {

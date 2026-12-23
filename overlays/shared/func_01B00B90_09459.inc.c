@@ -10,14 +10,14 @@ void SHARED_FN(W3Task *t)
     float k;
     int ki;
 
-    ang = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
-    sc = (float)func_002EFD78() * 4.656612873077393e-10f * 0.15f + 0.15f;
+    ang = (float)rand() * 4.656612873077393e-10f * 360.0f;
+    sc = (float)rand() * 4.656612873077393e-10f * 0.15f + 0.15f;
     o->flagsBC |= 0x4000;
     VEC3_COPY(v, s->pos);
     VEC3_COPY(&v[4], s->vel);
     k = 0.06f;
     VEC3_SCALE_L(&v[4], &v[4], k);
-    u = (float)func_002EFD78() * 4.656612873077393e-10f * 0.1f + 0.1f;
+    u = (float)rand() * 4.656612873077393e-10f * 0.1f + 0.1f;
     v[5] -= u;
     o->rot[2] = ang;
     o->scale[0] = sc;

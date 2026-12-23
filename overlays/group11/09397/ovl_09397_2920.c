@@ -121,7 +121,7 @@ void dissolve_death_spawn_sparks_step(TaskArg9397 *a0)
         return;
     }
 
-    a0->w2C = (func_002EFD78() % 11) + 10;
+    a0->w2C = (rand() % 11) + 10;
     s0 = particle_obj_pool_alloc();
     if (s0 != 0) {
         particle_mgr_start(D_01B09D38, s0, 1, 0, 0, 0, 0.2f);

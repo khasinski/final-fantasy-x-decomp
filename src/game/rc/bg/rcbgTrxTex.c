@@ -7,19 +7,19 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void rcbgTrxSetNo(W3Img *img, int v)
+void rcbgTrxSetNo(RcbgTrx *img, int v)
 {
     img->pendingFrame = v;
 }
 
-int rcbgTrxGetCnt(W3Img *img)
+int rcbgTrxGetCnt(RcbgTrx *img)
 {
     return img->frameCount;
 }
 
-void rcbgTrxDraw(W3Item *item)
+void rcbgTrxDraw(RcbgObject *item)
 {
-    W3Img *img = (W3Img *)item;
+    RcbgTrx *img = (RcbgTrx *)item;
 
     if (img->pendingFrame != -1) {
         rcbgTrxSendFrame(img);
@@ -27,7 +27,7 @@ void rcbgTrxDraw(W3Item *item)
     }
 }
 
-R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p)
+R2Qw *rcbgTrxPacketMake(RcbgTrx *img, R2Qw *p)
 {
     p->tag.qwc = 5;
     p->tag.id = 0x1000;
@@ -56,7 +56,7 @@ R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p)
     return p + 1;
 }
 
-void rcbgTrxSendFrame(W3Img *img)
+void rcbgTrxSendFrame(RcbgTrx *img)
 {
     R2Qw *p = g_SgPacketPtr;
     DmaChannel *ch;
@@ -91,16 +91,16 @@ void rcbgTrxSendFrame(W3Img *img)
     sceDmaSync(ch, 0, 0);
 }
 
-void *rcbgTrxGetEntry(W3Img *img, int n)
+void *rcbgTrxGetEntry(RcbgTrx *img, int n)
 {
     return img->buf + img->stride * n;
 }
 
-u8 *rcbgTrxGetEntryData(W3Img *o, int n) {
+u8 *rcbgTrxGetEntryData(RcbgTrx *o, int n) {
     return o->buf + o->stride * n + 0x10;
 }
 
-void rcbgTrxInitImageTags(W3Img *o) {
+void rcbgTrxInitImageTags(RcbgTrx *o) {
     int i;
     R2Qw *q;
     u32 w;
@@ -112,19 +112,19 @@ void rcbgTrxInitImageTags(W3Img *o) {
     }
 }
 
-W3ImgPair *rcbgTrxTexNew(void) {
-    W3ImgPair *p = _rcAlloc(0xA0, g_RcbgTrxTexSrcFileName, 0x18);
+RcbgTrxTex *rcbgTrxTexNew(void) {
+    RcbgTrxTex *p = _rcAlloc(0xA0, g_RcbgTrxTexSrcFileName, 0x18);
 
     rcbgTrxTexInit(p);
     return p;
 }
 
-void rcbgTrxTexDelete(W3ImgPair *p) {
+void rcbgTrxTexDelete(RcbgTrxTex *p) {
     rcbgTrxTexFini(p);
     _rcFree(p);
 }
 
-void rcbgTrxTexInit(W3ImgPair *o) {
+void rcbgTrxTexInit(RcbgTrxTex *o) {
     o->id = 0x20003;
     o->dtor = rcbgTrxTexDelete;
     o->update = 0;
@@ -137,7 +137,7 @@ void rcbgTrxTexInit(W3ImgPair *o) {
     rcbgTrxInit(&o->palette);
 }
 
-void rcbgTrxTexFini(W3ImgPair *o) {
+void rcbgTrxTexFini(RcbgTrxTex *o) {
     rcbgTrxFini(&o->image);
     rcbgTrxFini(&o->palette);
 }
@@ -145,17 +145,17 @@ void rcbgTrxTexFini(W3ImgPair *o) {
 void func_0019A5A8(void) {
 }
 
-void rcbgTrxPairSetNo(W3ImgPair *o, int v) {
+void rcbgTrxPairSetNo(RcbgTrxTex *o, int v) {
     rcbgTrxSetNo(&o->image, v);
     rcbgTrxSetNo(&o->palette, v);
 }
 
-int rcbgTrxPairGetCnt(W3ImgPair *o)
+int rcbgTrxPairGetCnt(RcbgTrxTex *o)
 {
     return rcbgTrxGetCnt(&o->image);
 }
 
-void rcbgTrxTexSetAddr(W3ImgPair *o, V2Tex0 tex)
+void rcbgTrxTexSetAddr(RcbgTrxTex *o, V2Tex0 tex)
 {
     int tbp = tex.tbp0;
     int tbw = tex.tbw;
@@ -166,14 +166,14 @@ void rcbgTrxTexSetAddr(W3ImgPair *o, V2Tex0 tex)
     rcbgTrxSetRegs(&o->palette, cbp, 1, 0, 0, 0, 0x10, 0x10);
 }
 
-void rcbgTrxTexDraw(W3ImgPair *o)
+void rcbgTrxTexDraw(RcbgTrxTex *o)
 {
     rcbgTrxDraw(&o->palette.item);
     rcbgTrxDraw(&o->image.item);
 }
 
-W3ImgPair *rcbgFpTrxTexNew(void) {
-    W3ImgPair *o = rcbgTrxTexNew();
+RcbgTrxTex *rcbgFpTrxTexNew(void) {
+    RcbgTrxTex *o = rcbgTrxTexNew();
 
     o->id = 0x20006;
     return o;

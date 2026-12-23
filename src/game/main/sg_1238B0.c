@@ -9,11 +9,11 @@
 void func_001238B0(const u_long128 *src)
 {
     register u_long128 value __asm__("$8"); /* DEBT(REG): value in $8 holds the fetched quadword until its aligned store to the global destination. */
-    register Quad *dst __asm__("$9"); /* DEBT(REG): dst in $9 holds the address of the global quadword destination. */
+    register u_long128 *dst __asm__("$9"); /* DEBT(REG): dst in $9 holds the address of the global quadword destination. */
 
     MMI_LQV(value, 0, src);
     dst = &D_00580DF0;
-    *(u_long128 *)dst = value;
+    *dst = value;
 }
 
 __asm__(".align 3");
@@ -117,7 +117,7 @@ void Sg_Break(void)
     BREAK();
 }
 
-void Sg_RotTransPersIndexedVtex(Quad *dst, const u8 *indices, int count, int stride)
+void Sg_RotTransPersIndexedVtex(u_long128 *dst, const u8 *indices, int count, int stride)
 {
     VU0_SG_PERSPECTIVE_INDEXED(dst, indices, count, stride);
 }

@@ -16,7 +16,7 @@ extern char g_OpSprRevAllocErrMsg[];
 extern char g_OpSprFreeErrMsg[];
 extern char g_OpSprRevFreeErrMsg[];
 extern double D_00575B48;
-double func_002EBC70(double, double);
+double dpmul(double, double);
 
 typedef union SplQuad {
     u_long128 q;
@@ -32,7 +32,6 @@ typedef struct SplVtx {
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
 {
-    u_long128 r2_2_1;
     float v[4];
     u8 *head = pkt;
     SplVtx *p;
@@ -60,11 +59,11 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             double e;
             double k;
             float tt;
-            d = func_002ED038((float)i++);
+            d = fptodp((float)i++);
             /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
             MIPS_LD_CONST_SPLIT(k, D_00575B48);
-            e = func_002EBC70(d, k);
-            tt = func_002EC440(func_002EBBB0(e, func_002ED038(ph)));
+            e = dpmul(d, k);
+            tt = dptofp(dpadd(e, fptodp(ph)));
             {
                 /* DEBT(REG)/DEBT(ORDER): integer argument registers loaded before the float one */
                 float *r6 = table;
@@ -74,15 +73,9 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
                 op_spline_xyz(r4, tt, r5, r6, r7);
             }
         }
-        {
-            float one = 1.0f;
-            pv[3] = one;
-        }
+        pv[3] = 1.0f;
         sceVu0RotTransPers(&p->a, mtx, pv, 0);
-        {
-            r2_2_1 = p->a.q;
-            p->b.q = r2_2_1;
-        }
+        p->b.q = p->a.q;
         {
             /* DEBT(ORDER): statement order of the original preserved */
             int more;
@@ -137,16 +130,8 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
         i = n;
         do {
             pv[3] = 1.0f;
-            {
-                void *r4 = &p->a;
-                void *r5 = mtx;
-                void *r6 = pv;
-                sceVu0RotTransPers(r4, r5, r6, 0);
-            }
-            {
-                r2_2_1 = p->a.q;
-                p->b.q = r2_2_1;
-            }
+            sceVu0RotTransPers(&p->a, mtx, pv, 0);
+            p->b.q = p->a.q;
             {
                 s32 x0;
                 s32 y0;
@@ -376,7 +361,7 @@ int op_file_read(const char *path, void *buffer)
     }
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
-    func_002F0008(msg, g_OpFileReadFmt, path, buffer, size);
+    sprintf(msg, g_OpFileReadFmt, path, buffer, size);
     DebugPrintf(msg);
     if (size != sceRead(fd, buffer, size)) {
         size = 0;

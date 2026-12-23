@@ -8,9 +8,6 @@
 
 /* Declarations for Gemini batch slice 1 (#26..#43). */
 
-/* ---- c_15E858 (TexAnim_LoadImage101, loadImage, GsSetFrameRegs, TexAnim_LoadImageRegs) ---- */
-#define G1_HW32_P(addr) ((u32 *volatile)(addr)) /* DEBT(FAKE): volatile pointer so gcc materializes the address and fills the jr delay slot */
-
 /* ---- c_160BA8 (TexAnim_StartNew, tex_anim_no_set_new) ---- */
 typedef struct TexAnimKey {
     s16 duration;

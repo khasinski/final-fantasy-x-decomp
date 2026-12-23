@@ -19,9 +19,9 @@ void func_00266F40(void) {
 }
 
 void dump_pobj(R6Link *n) {
-    func_002EF240(g_pppDumpPobjMsg);
+    printf(g_pppDumpPobjMsg);
     for (; n != 0; n = n->next) {
-        func_002EF240(g_pppDumpPobjAddrFmt, n);
+        printf(g_pppDumpPobjAddrFmt, n);
     }
 }
 
@@ -32,7 +32,7 @@ void *pppMemAlloc(HHead *heap, HHead *sub, int size)
     D_0036F204 = 0;
     if (p == 0) {
         if (sub->first == 0 || (p = pppAlloc(sub, size)) == 0) {
-            func_002EF240(g_pppMemAllocErrFmt, size);
+            printf(g_pppMemAllocErrFmt, size);
             D_0036F204 = 1;
             return 0;
         }
@@ -525,7 +525,7 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
                     }
                 }
             } else {
-                func_002EF240(g_pppProgNullErrMsg);
+                printf(g_pppProgNullErrMsg);
             }
         }
         if (g_pppUpdatePaused == 0) {

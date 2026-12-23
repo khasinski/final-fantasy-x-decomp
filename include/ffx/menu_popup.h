@@ -10,24 +10,10 @@ int MsVoiceStatus(void);
 extern u8 *g_BtlEndCaptionText;
 extern u8 g_TkMenuSummonCmdKinds[];
 
-/* 24-byte layout record copied by MenuStatus_OffsetRect (2-byte aligned: copied with ldl/ldr). DEBT(NAME): guessed */
-typedef struct U3Box {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-    u8 pad08[0x10];
-} U3Box;
-extern U3Box g_TkMn2LimitPageSummonGaugePlate;
+extern FlagRec g_TkMn2LimitPageSummonGaugePlate;
 void BtlEnd_BuildList(void);
 
-/* DEBT(TYPE): funcs.h declares func_002DA610 void; TODrawKick was compiled against an int-returning prototype */
-#define func_002DA610_int(a, b) (EE_PROTO(int (*)(int, int), func_002DA610)(a, b))
-
 void TOMkpWindowPlain(int x, int y, int w, int h);
-
-/* DEBT(TYPE): MsSetSaveConfigEnglish returns int, but the callers in c_20B6A8 were compiled against a void prototype */
-#define MsSetSaveConfigEnglish_void(a) (EE_PROTO(void (*)(int), MsSetSaveConfigEnglish)(a))
 
 void TkMenuCloseSubCmdWindow(void);
 void TkMenuSummonCloseWindow(void);
@@ -47,10 +33,6 @@ extern char g_MsRandCheckDebugFmt[];
 
 void TOMakePktShapeCursor(int kind, int x, int y);
 
-/* DEBT(TYPE): defined with a u8 id in c_1DF4E8.c, but the script callers in c_1ED130 pass the id unmasked */
-#define MsChrSePlayUnhasted_i(id, b) (EE_PROTO(int (*)(int, int), MsChrSePlayUnhasted)(id, b))
-#define MsRegSEplay3_i(id, b) (EE_PROTO(int (*)(int, int), MsRegSEplay3)(id, b))
-
 void TOMoveEntry(int i, int x, int y, int v);
 void TOMoveWindowEntry(int i, int x, int y, int v);
 CmdRec *TOAddPktWindowEntryBar(int a, CmdRec *p);
@@ -59,19 +41,16 @@ typedef struct MenuCharacterName {
 } MenuCharacterName;
 extern MenuCharacterName g_TOSaveChrNames[20];
 
-/* 0x18-byte selection block g_TOBtlChangeWinSel (cleared by TOInitBtlWinChange). DEBT(NAME) */
-typedef struct U3Sel {
-    s16 h0;
-    s16 h2;
+/* Block of the change window, TOInitBtlWinChange clears and fills it. */
+typedef struct BtlChangeWinSel {
+    s16 h0; /* DEBT(NAME): 3, never read */
+    s16 owner;
     u8 pad04[8];
-    s32 wC;
+    s32 count; /* rows, from TOGetSaveWindow */
     u8 pad10[8];
-} U3Sel;
-extern U3Sel g_TOBtlChangeWinSel;
+} BtlChangeWinSel;
+extern BtlChangeWinSel g_TOBtlChangeWinSel;
 extern CmdRec *g_TkMn2DrawBase;
-
-/* DEBT(TYPE): funcs.h gives these u8 id parameters; TOBtlElementLampFlags passes the id unmasked (int prototype) */
-#define U3_ID_CALL(f, id) (EE_PROTO(u8 (*)(int), f)(id))
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
 void TOMkpEasyMesFontLCenter(void *a, int b, int c);
@@ -89,9 +68,6 @@ struct Task;
 void MenuWeapon_DrawRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowItemRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
-
-/* DEBT(TYPE): TkMn2DrawKickSyncPacket2 is void (c_225920.c); the list drawers call it through an int prototype */
-#define TkMn2DrawKickSyncPacket2_int() (EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)())
 
 u8 *TOGetChangeMacroAddress(int a, u8 *b);
 int TOGetChangeMacroWordCount(int a, u8 *b);
@@ -130,22 +106,22 @@ extern s16 g_TOBtlSummonPrimH;
 extern s16 g_TOBtlSummonPrimNameOfsY;
 extern s16 g_TOBtlSummonPrimPlateOfsX;
 extern s16 g_TOBtlSummonPrimPlateOfsY;
-/* 0x1C-byte number entry block g_TOBtlGilInputBox. DEBT(NAME) */
-typedef struct U3NumBox {
+/* Number entry of the gil window, TOInitGilInput clears and fills it. h0 and w18 are not used, h6 is only cleared. */
+typedef struct BtlGilInputBox {
     s16 h0;
-    s16 h2;
-    s16 h4;
+    s16 lastDigit; /* index of the highest digit of maxGil */
+    s16 digit; /* digit under the cursor, 0 is the lowest */
     s16 h6;
-    s32 w8;
-    s32 wC;
-    s32 w10;
-    s32 w14;
+    s32 ownedGil;
+    s32 maxGil;
+    s32 inputGil;
+    s32 remainingGil;
     s32 w18;
-} U3NumBox;
-extern U3NumBox g_TOBtlGilInputBox;
+} BtlGilInputBox;
+extern BtlGilInputBox g_TOBtlGilInputBox;
 extern char g_TOBtlGilInputFmt[];
 
-void MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
+int MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
 void TkMn2MainStatusPlayerStatus(int a, int b, int c, int d);
 s16 TkMn2GetStatusBG(void);
 void TkMn2DrawStatusBG(int a, int b);
@@ -157,9 +133,6 @@ extern s32 g_TOMesBoxColor0;
 extern s32 g_TOMesBoxColor1;
 void TkMn2DrawEndTag(void);
 extern char g_TkMn2PacketOverMsg[];
-
-/* DEBT(TYPE): TkMn2DrawInitPacket returns int, but MenuStatus_DrawMainWindow was compiled against a void prototype */
-#define TkMn2DrawInitPacket_void() (EE_PROTO(void (*)(void), TkMn2DrawInitPacket)())
 
 int TkMenuGetFrameCount(void);
 CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p, int a, int b, int c);
@@ -177,12 +150,8 @@ extern s16 g_TkMenuSelListScrollBarRect[];
 extern s16 g_TkMenuLimitFrameRect[];
 int MsGetSameTarget(int a, int b, int c, int d);
 struct MenuSlot *TOGetWindowStructAdrs(s32 idx);
-struct MenuCmd *_TOGetMessageStructAdrs(s32 idx);
+struct TOMsgWindow *_TOGetMessageStructAdrs(s32 idx);
 struct MessageInput *_TOGetSelectStructAdrs(s32 idx);
-
-/* DEBT(TYPE): funcs.h declares MsActTargetSearch void, MsSearchScriptTarget uses its result */
-typedef int (*U3D5590Fn)(int a, int b, int c, int d, int e, int f, int g, int *out);
-#define MsActTargetSearch_int ((U3D5590Fn)MsActTargetSearch)
 
 void TOInitMessage(int i);
 
@@ -204,16 +173,6 @@ void MenuSummon_DrawList(int v, int a, int b);
 
 extern char g_TOMacroCmdValueFmt[];
 extern char g_TONumberFmtBuf[];
-/* Number item formatted by TOFuncMacroCmdValue. DEBT(NAME) */
-typedef struct U3NumFmt {
-    s8 b0;
-    s8 b1; /* 2: insert separators */
-    u8 pad02[2];
-    s32 w4;
-} U3NumFmt;
-
-/* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_MenuStatus_DrawPage_INT EE_PROTO(int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *, int), MenuStatus_DrawPage)
 
 /* Menu entry points with no other declaration (to_214650.c, to_21F9A8.c, to_212EA8.c, to_21D048.c, tk_224930.c). */
 void TOBtlInit(void);

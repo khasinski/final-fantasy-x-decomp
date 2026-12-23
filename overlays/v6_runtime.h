@@ -69,7 +69,7 @@ void opp_main(unsigned short a);
 void op_vram_clear(int a, int b);
 void op_oef2_set2(Oef2Hdr *a);
 void func_002EA328(int a) __attribute__((noreturn));
-void *func_002EF0D0(void *dst, int val, int size);
+void *memset(void *dst, int val, int size);
 void func_206C3B8(int a);
 void func_206C3F8(int a, int b, int c);
 

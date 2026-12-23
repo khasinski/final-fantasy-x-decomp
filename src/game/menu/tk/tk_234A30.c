@@ -11,10 +11,10 @@ void MenuConfig_LoadLayout(void)
 {
     if (FFXGetHddEnable() == 1) {
         TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, g_TkMenuConfigSeqRectCnameplt, g_TkMenuConfigSeqColCnameplt0, g_TkMenuConfigSeqColCnameplt1, 0xCC, 0xCD);
-        g_TkMenuConfigRowStepY = V5_TkMn2SeqGetNum_int(g_TkMenuConfigSeqNumCnameplt);
+        g_TkMenuConfigRowStepY = TkMn2SeqGetNum(g_TkMenuConfigSeqNumCnameplt);
     } else {
         TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, g_TkMenuConfigSeqRectCnamepltNonHdd, g_TkMenuConfigSeqColCnameplt0, g_TkMenuConfigSeqColCnameplt1, 0xCC, 0xCD);
-        g_TkMenuConfigRowStepY = V5_TkMn2SeqGetNum_int(g_TkMenuConfigSeqNumCnamepltNonHdd);
+        g_TkMenuConfigRowStepY = TkMn2SeqGetNum(g_TkMenuConfigSeqNumCnamepltNonHdd);
     }
     TkMn2SeqGetRect(g_TkMenuConfigSeqRectCchoplt, g_TkMenuConfigRowRect);
     TkMn2SeqGetRect(g_TkMenuConfigSeqRectCbline, g_TkMenuConfigCbLineRect);
@@ -490,7 +490,7 @@ void MenuConfig_DrawRows(int unused)
 
     for (i = 0; i < g_TkMenuConfigRows; i++) {
         MenuConfig_DrawOptionRow(0, 0, i);
-        EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)(); /* DEBT(CAST): the original call site sees an int-returning declaration */
+        TkMn2DrawKickSyncPacket2();
     }
 }
 

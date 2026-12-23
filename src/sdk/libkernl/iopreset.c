@@ -119,7 +119,7 @@ int sceSifRebootIop(const char *img)
     for (p = (char *)img; *p != 0; p++) {
     }
     if ((u32)(p + 11 - (char *)img) > 0x50) {
-        func_002EF240(g_SifRebootIopTooLongFmt, img);
+        printf(g_SifRebootIopTooLongFmt, img);
         return 0;
     }
     sceSifInitRpc(0);
@@ -152,8 +152,7 @@ int DIntr(void)
     return initialStatus != 0;
 }
 
-int EIntr_(void) __asm__("EIntr"); /* the header declares it void; callers that need the result cast */
-int EIntr_(void)
+int EIntr(void)
 {
     int st;
     __asm__ volatile("mfc0 %0, $12" : "=r"(st));
@@ -184,8 +183,8 @@ void _InitSys(void)
 
 long long func_00300350(double a)
 {
-    if (func_002EC198(a, 0) < 0) {
-        return -func_003003B0(func_002EBC08(0, a));
+    if (dpcmp(a, 0) < 0) {
+        return -func_003003B0(dpsub(0, a));
     }
     return func_003003B0(a);
 }

@@ -80,15 +80,15 @@ s32 Sg_Capture(void) {
     }
     if (Sg_GetUserName() != 0) {
         if (g_SgCaptureNeedMkdir != 0) {
-            func_002F0008(buf, g_SgCaptureMkdirCmdFmt, Sg_GetUserName());
+            sprintf(buf, g_SgCaptureMkdirCmdFmt, Sg_GetUserName());
             func_202CF08(buf, buf);
-            func_002F0008(buf, g_SgCaptureChmodCmdFmt, Sg_GetUserName());
+            sprintf(buf, g_SgCaptureChmodCmdFmt, Sg_GetUserName());
             func_202CF08(buf, buf);
             g_SgCaptureNeedMkdir = 0;
         }
-        func_002F0008(buf, g_SgCaptureUserPathFmt, Sg_GetUserName(), g_SgCaptureId, g_SgCaptureTimestamp[0], g_SgCaptureTimestamp[1], g_SgCaptureTimestamp[2], g_SgCaptureTimestamp[3], (s32) g_SgCaptureTimestamp[4], g_SgCaptureCounter);
+        sprintf(buf, g_SgCaptureUserPathFmt, Sg_GetUserName(), g_SgCaptureId, g_SgCaptureTimestamp[0], g_SgCaptureTimestamp[1], g_SgCaptureTimestamp[2], g_SgCaptureTimestamp[3], (s32) g_SgCaptureTimestamp[4], g_SgCaptureCounter);
     } else {
-        func_002F0008(buf, g_SgCapturePathFmt, g_SgCaptureId, (s32) g_SgCaptureTimestamp[0], g_SgCaptureTimestamp[1], g_SgCaptureTimestamp[2], g_SgCaptureTimestamp[3], g_SgCaptureTimestamp[4], g_SgCaptureCounter);
+        sprintf(buf, g_SgCapturePathFmt, g_SgCaptureId, (s32) g_SgCaptureTimestamp[0], g_SgCaptureTimestamp[1], g_SgCaptureTimestamp[2], g_SgCaptureTimestamp[3], g_SgCaptureTimestamp[4], g_SgCaptureCounter);
     }
     if (g_SgCaptureContinuous != 0) {
         Sg_CaptureToFile(buf);

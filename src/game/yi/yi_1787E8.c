@@ -64,7 +64,7 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
     y = y0;
     bg_color = rgba[0] | ((rgba[3] << 24) | ((rgba[2] << 16) | (rgba[1] << 8)));
     if (center != 0) {
-        x -= func_002F0840(str) * 4;
+        x -= strlen(str) * 4;
     }
 
     while (*str != 0) {
@@ -173,7 +173,7 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
     cur_row = 0;
     bg_color = rgba[0] | ((rgba[3] << 24) | ((rgba[2] << 16) | (rgba[1] << 8)));
     if (center != 0) {
-        x -= func_002F0840(str) * 4;
+        x -= strlen(str) * 4;
     }
 
     while (*str != 0) {
@@ -288,7 +288,7 @@ extern const YiColor g_YiColorTransGreen;
 extern const YiColor g_YiColorTransRed;
 extern const YiColor g_YiColorTransBlue;
 
-extern int func_002F46B0(char *buf, const char *fmt, va_list ap);
+extern int vsprintf(char *buf, const char *fmt, va_list ap);
 extern void sceGsResetPath(void);
 extern int scePadRead(int port, int slot, u8 *buf);
 extern void func_002EA328(int status) __attribute__((noreturn));
@@ -364,13 +364,13 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   R2Qw *p;
   fg = g_YiAssertTextColor;
   frame = g_YiAssertFrameColor;
-  func_002EF240(g_YiAssertBannerStr);
-  func_002EF240(g_YiAssertFileFmt, file);
-  func_002EF240(g_YiAssertMsgBeginStr);
+  printf(g_YiAssertBannerStr);
+  printf(g_YiAssertFileFmt, file);
+  printf(g_YiAssertMsgBeginStr);
   HOST_ONLY(va_start(ap, fmt);)
   vprintf(fmt, ap); /* original bug: ap is used before va_start */
   HOST_ONLY(va_end(ap);)
-  func_002EF240(g_YiAssertMsgEndStr);
+  printf(g_YiAssertMsgEndStr);
   for (i = 0x77; i >= 0; i--)
   {
     sceGsSyncV(0);
@@ -379,18 +379,18 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   BREAK();
   g_YiGsPrintDbuff = Sg_GetDBuffDC(&dbuf);
   YI_VA_START(ap, fmt);
-  func_002EF240(g_YiAssertBannerStr);
-  func_002EF240(g_YiAssertFileFmt, file);
-  func_002EF240(g_YiAssertMsgBeginStr);
+  printf(g_YiAssertBannerStr);
+  printf(g_YiAssertFileFmt, file);
+  printf(g_YiAssertMsgBeginStr);
   vprintf(fmt, ap);
-  func_002EF240(g_YiAssertMsgEndStr);
+  printf(g_YiAssertMsgEndStr);
   if (g_YiGsPrintDbuff == 0)
   {
     if (cont == 0)
     {
       return;
     }
-    func_002EF240(g_YiAssertAbortMsg);
+    printf(g_YiAssertAbortMsg);
     func_002EA328(1);
   }
   func_002DA610(0, 0);
@@ -456,7 +456,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   clear.a = 0;
   if (file != 0)
   {
-    if (((u32) func_002F0840(file)) >= 0x2F)
+    if (((u32) strlen(file)) >= 0x2F)
     {
       file[0x2E] = 0;
     }
@@ -464,7 +464,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   }
   if (fmt != 0)
   {
-    func_002F46B0(buf, fmt, ap);
+    vsprintf(buf, fmt, ap);
     yiPrintGs(buf, x0 + 8, y0 + 0x40, 0x2E, 0x13, 0, (u8 *) &black);
   }
   if (cont != 0)
@@ -587,9 +587,9 @@ void yiDumpMatrix(float (*m)[4])
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            func_002EF240(g_YiMatrixElemFmt, func_002ED038(m[i][j]));
+            printf(g_YiMatrixElemFmt, fptodp(m[i][j]));
         }
-        func_002EF240(g_YiDumpMatrixNewlineStr);
+        printf(g_YiDumpMatrixNewlineStr);
     }
-    func_002EF240(g_YiDumpMatrixNewlineStr);
+    printf(g_YiDumpMatrixNewlineStr);
 }

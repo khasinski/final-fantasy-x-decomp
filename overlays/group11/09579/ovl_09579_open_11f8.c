@@ -39,7 +39,7 @@ void rcef_spark_trail_parent_task(W3Task *t)
 
     alpha = D_01B01AC0 * 0.4f;
     cnt = t->frame[t->sp].count;
-    if ((func_002EFD78() & 0xF) == 0) {
+    if ((rand() & 0xF) == 0) {
         W3Task *c = RcefStartTask(&D_00313CB0, rcef_spark_child_spawn_task);
         c->frame[c->sp].count = (sptr)t;
     }

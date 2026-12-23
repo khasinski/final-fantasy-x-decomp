@@ -87,7 +87,7 @@ void sceVu0SubVector(SceneVector, SceneVector, SceneVector);
 void sceVu0ScaleVector(SceneVector, SceneVector, float);
 void sceVu0CopyMatrix(Mat4, Mat4);
 void sceVu0UnitMatrix(Mat4);
-int func_002EF240(char *fmt, ...);
+int printf(char *fmt, ...);
 void regurgitate_debris_clear(void);
 void func_01B004E0(void);
 void regurgitate_debris_emit(float *, s32, float, float);

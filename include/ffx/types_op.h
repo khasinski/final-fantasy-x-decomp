@@ -622,11 +622,11 @@ typedef struct HwRegs2008250 {
 
 typedef ListNode ObjTable;
 
-/* D_00703FF0. DEBT(NAME): merged from w9 "SysFlags" (b[1], b[5], h20) and w10 "W10Mgr" (flag8, val9, flagF, buf). */
+/* D_00703FF0. DEBT(NAME): the members named by letter and offset. */
 typedef struct SysFlags {
     u8 b[8];
-    u8 flag8;
-    u8 val9;
+    u8 hasSavedFocus; /* opus_ffxfocus_off, opus_ffxfocus_free */
+    u8 savedFocus;
     u8 bA;
     u8 padB[1];
     u16 hC;

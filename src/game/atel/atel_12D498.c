@@ -78,13 +78,13 @@ int Native_00ed_GetBoundPcId(Actor *a) {
 }
 
 int Native_00ee_WorkerIsUserControlled(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetBasicWork(AtelPopStackInteger(a, ctx))->flags34.b.b5;
+    return AtelGetBasicWork(AtelPopStackInteger(a, ctx))->flags34.b.userControlled;
 }
 
 int Native_00ef_MinimapSetOwnVisible(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    a->flags34.b.b27 = on;
+    a->flags34.b.minimapVisible = on;
     return on;
 }
 
@@ -160,7 +160,7 @@ int Native_00f8_DebugVarMemset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     void *o = AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx));
 
     if (TkIsDebug()) {
-        func_002EF0D0(o, c, n);
+        memset(o, c, n);
     }
     return n;
 }

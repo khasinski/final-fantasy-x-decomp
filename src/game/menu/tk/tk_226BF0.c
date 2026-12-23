@@ -223,7 +223,7 @@ int TkMn2SeqGetColorCustom(int a0, const void *a1) {
     return v;
 }
 
-s16 TkMn2SeqGetNum(const void *id) {
+int TkMn2SeqGetNum(const void *id) {
     s16 v;
 
     TOSeqGetNum(1, id, &v);
@@ -291,12 +291,12 @@ void TkMn2DrawScissorWipeY(int y, int h, int mode, int ratio)
 
 void TkMn2DumpPlate(FlagRec *a)
 {
-    func_002EF240(g_TkMn2DumpPlateXFmt, a->rect[0]);
-    func_002EF240(g_TkMn2DumpPlateYFmt, a->rect[1]);
-    func_002EF240(g_TkMn2DumpPlateWFmt, a->rect[2]);
-    func_002EF240(g_TkMn2DumpPlateHFmt, a->rect[3]);
-    func_002EF240(g_TkMn2DumpPlateC0Fmt, a->x08);
-    func_002EF240(g_TkMn2DumpPlateC1Fmt, a->x0C);
+    printf(g_TkMn2DumpPlateXFmt, a->rect[0]);
+    printf(g_TkMn2DumpPlateYFmt, a->rect[1]);
+    printf(g_TkMn2DumpPlateWFmt, a->rect[2]);
+    printf(g_TkMn2DumpPlateHFmt, a->rect[3]);
+    printf(g_TkMn2DumpPlateC0Fmt, a->x08);
+    printf(g_TkMn2DumpPlateC1Fmt, a->x0C);
 }
 
 u8 *TkMn2GetCommandName(int id) {
@@ -369,12 +369,14 @@ void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
     py = y + g_TkMn2SummonReqCellOfs[1];
     if (id >= 0) {
         int val = MsGetSaveItemNum(id);
-        register int one __asm__("$16") = 1;
-        int lack = val < cost;
+        int lack = 0;
         int x2;
         int x3;
         int y3;
 
+        if (val < cost) {
+            lack = 1;
+        }
         TkMn2DrawMenuItem(id, px, py, lack);
         x2 = x + g_TkMn2SummonReqIconOfs[0];
         py = y + g_TkMn2SummonReqIconOfs[1];
@@ -383,7 +385,7 @@ void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
         val -= cost;
         x3 = px + g_TkMn2SummonReqRemainValueOfs[0] - 0x10;
         y3 = py + g_TkMn2SummonReqRemainValueOfs[1];
-        if (lack == one) {
+        if (lack == 1) {
             TkMn2DrawMesMR(x3, y3, TkMenuMainMes(0x15), 1);
         } else {
             TkMn2DrawValueMR(x3, y3, val, lack);
@@ -414,19 +416,20 @@ void TkMn2ItemRequireWindow2(int x, int y, int id, int cost)
     TkMn2DrawShapeXY(px, py, 0xFF);
     if (id >= 0) {
         int val = MsGetSaveItemNum(id);
-        register int one __asm__("$17") = 1;
-        int lack;
+        int lack = 0;
 
         x += g_TkMn2KaizouReqItemOfs[0];
         y += g_TkMn2KaizouReqItemOfs[1];
         TkMn2DrawValueMR(x + 0xD3, y + 6, cost, 0);
-        lack = val < cost;
+        if (val < cost) {
+            lack = 1;
+        }
         TkMn2DrawMenuItem(id, x, y, 0);
         TkMn2DrawValueMR(px + g_TkMn2KaizouReqValueOfs[0] - 0x10, py + g_TkMn2KaizouReqValueOfs[1], val, 0);
         val -= cost;
         x = px + g_TkMn2KaizouReqRemainValueOfs[0] - 0x10;
         y = py + g_TkMn2KaizouReqRemainValueOfs[1];
-        if (lack == one) {
+        if (lack == 1) {
             TkMn2DrawMesMR(x, y, TkMenuMainMes(0x15), 0);
         } else {
             TkMn2DrawValueMR(x, y, val, 0);

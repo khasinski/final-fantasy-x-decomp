@@ -371,15 +371,13 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     s0 = pool->packetCursor;
     {
-        /* DEBT(ORDER): loop set-up in the original's order */
-        u64 k;
+        /* DEBT(ORDER): prepare the scratch pointers between the two GIF tag stores and interleave the first marker writes. */
         u64 k2;
         float sc;
         float step;
         r4 = (sptr)o->scratch.matrix[1];
         targets[2].scratch = (u8 *)r4;
-        k = 0x4003400000008040ULL;
-        *(u64 *)(s0 + 0x10) = k;
+        *(u64 *)(s0 + 0x10) = 0x4003400000008040ULL;
         k2 = 0x441EULL;
         sc = 0.0625f;
         t390 = (u8 *)t3->pos;
@@ -440,32 +438,23 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
     {
-        /* DEBT(ORDER): argument preparation order of the original */
-        u8 *a1 = targets[2].scratch;
-        ScriptSub *g;
-        float f0v;
-        float f12v;
-        float f13v;
-        float f14v;
-        float f15v;
-        float f16v;
-        float f17v;
-        float f18v;
+        /* DEBT(ORDER): load both Z coordinates before reloading the endpoints for X. */
+        u8 *scratch = targets[2].scratch;
+        ScriptSub *endpoint;
+        float radius;
+        float x0, z0, x1, z1;
+
         pool->packetCursor = s0;
-        f0v = t3->params[0].w;
-        g = targets[0].endpoint;
-        f14v = 0.0625f;
-        f16v = g->pos[2];
-        g = targets[1].endpoint;
-        f14v = f0v * f14v;
-        f13v = t3->pos[2];
-        f18v = g->pos[2];
-        g = targets[0].endpoint;
-        f12v = t3->pos[0];
-        f15v = g->pos[0];
-        g = targets[1].endpoint;
-        f17v = g->pos[0];
-        n = op_point_get_line_circle(p100, a1, f12v, f13v, f14v, f15v, f16v, f17v, f18v);
+        radius = t3->params[0].w * 0.0625f;
+        endpoint = targets[0].endpoint;
+        z0 = endpoint->pos[2];
+        endpoint = targets[1].endpoint;
+        z1 = endpoint->pos[2];
+        endpoint = targets[0].endpoint;
+        x0 = endpoint->pos[0];
+        endpoint = targets[1].endpoint;
+        x1 = endpoint->pos[0];
+        n = op_point_get_line_circle(p100, scratch, t3->pos[0], t3->pos[2], radius, x0, z0, x1, z1);
     }
     pt = p100;
     s0 = pool->packetCursor;
@@ -473,10 +462,9 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     *(u64 *)(s0 + 0x18) = 0x441EULL;
     s0 += 0x20;
     if (n > 0) {
-        /* DEBT(ORDER): second loop in the original's order */
-        u64 k42;
+        /* DEBT(ORDER): clear the high corner before ALPHA and interleave the colour stores with the projection arguments. */
+        u64 alphaReg = 0x42ULL;
         s32 m10;
-        k42 = 0x42ULL;
         col = -0x80;
         m10 = -0x10;
         i = n;
@@ -491,7 +479,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
                 void *x1 = o;
                 u8 *x0;
                 u8 *x2;
-                marker->alphaReg.q = k42;
+                marker->alphaReg.q = alphaReg;
                 x0 = marker->low.bytes;
                 marker->color.signedByte[0] = col;
                 x2 = pt;
@@ -601,13 +589,8 @@ void opp_md(ScriptThread *o, OpusPool *b)
     req->workBuffer = work;
     params = sub->data.draw.params.word;
     __asm__("" : "+r"(a1), "+r"(params) :  : "memory"); /* DEBT(ORDER): Load the work buffer before clearing the specular color. */
-    {
-        /* DEBT(ORDER): fetch the cursor before publishing the draw parameters. */
-        OpusPool *source = b;
-        OpMdDrawReq *draw = req;
-        packet = source->packetCursor;
-        draw->x40 = params;
-    }
+    packet = b->packetCursor;
+    req->x40 = params;
     req->matrix = pC0;
     req->viewMatrix = p80;
     req->secondMatrix = 0;
@@ -657,23 +640,26 @@ void *opps_md_init_notc(OpMdDrawReq *d, ScriptThread *arg1, OpusPool *p2, Script
     void *pC0 = p1->mC0;
     void *p40 = p1->m40;
     void *p80 = p1->m80;
-    register uptr v0 __asm__("$2"); /* DEBT(REG): alternate colour and packet loads through v0 */
-    register u32 v1 __asm__("$3"); /* DEBT(REG): pair draw flags and ID loads in v1 */
+    u32 color;
+    void *work;
+    u8 *packet;
+    u32 flags;
+    u16 id;
 
-    v0 = p3->data.draw.color.word;
+    color = p3->data.draw.color.word;
     d->specular = 0;
-    d->color.packed = v0;
+    d->color.packed = color;
     *(u64 *)&d->uv.packed = 0;
-    v0 = (uptr)p2->slots.workBuffer;
-    v1 = p3->data.draw.flags;
+    work = p2->slots.workBuffer;
+    flags = p3->data.draw.flags;
     *(volatile u8 *)&d->lightLevel = c80;
     *(volatile u8 *)&d->baseLevel = c80;
-    *(uptr *)&d->workBuffer = v0;
-    *(u32 *)&d->flags = v1;
-    v0 = (uptr)p2->packetCursor;
-    v1 = *(u16 *)&p3->data.draw.mode.drawId;
-    *(uptr *)&d->packet = v0;
-    d->drawId = v1;
+    d->workBuffer = work;
+    d->flags = flags;
+    packet = p2->packetCursor;
+    id = p3->data.draw.mode.drawId;
+    d->packet = packet;
+    d->drawId = id;
     d->lightPositions = (Vec4 *)p40;
     d->localMatrix = p80;
     d->matrix = pC0;
@@ -689,50 +675,33 @@ void *opps_md_init_notc(OpMdDrawReq *d, ScriptThread *arg1, OpusPool *p2, Script
     return 0;
 }
 
+static inline int opLightLevel(float value)
+{
+    s32 intensity = (s32)value;
+    s32 level = intensity / 2;
+
+    if (level >= 0x80) {
+        intensity = 0x80;
+    } else {
+        intensity = level;
+    }
+    if (intensity < 0) {
+        intensity = 0;
+    }
+    return intensity;
+}
+
 static inline void opSetLightLevels(OpMdDrawReq *req, ScriptSub *sub)
 {
-    s32 c80 = 0x80;
-    s32 cm1 = -1;
-    s32 r;
-    register s32 v __asm__("$2"); /* DEBT(REG): hold the rounded half in v0 */
-
-    r = (s32)sub->params[0].xyz[0];
-    v = (u32)r >> 31;
-    v = (r + v) >> 1;
-    if (v >= 0x80) {
-        r = c80;
-    } else {
-        r = v;
-    }
-    if (r <= cm1) {
-        r = 0;
-    }
-    __asm__("" : "+r"(r) : "r"(v)); /* DEBT(ORDER): finish the base level before converting the light level */
-    req->baseLevel = r;
-
-    r = (s32)sub->params[1].w;
-    v = (u32)r >> 31;
-    v = (r + v) >> 1;
-    if (v >= 0x80) {
-        r = c80;
-    } else {
-        r = v;
-    }
-    if (r <= cm1) {
-        r = 0;
-    }
-    req->lightLevel = r;
+    req->baseLevel = opLightLevel(sub->params[0].xyz[0]);
+    req->lightLevel = opLightLevel(sub->params[1].w);
 }
 
 static inline void opParallelLights(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
-    ScriptThread *fp = thread;
-    OpusPool *lightPool = pool;
-    OpMdDrawReq *draw = req;
-    register ScriptSub *source __asm__("$21") = sub; /* DEBT(REG): retain the source position across light lookups */
     const s16 *p = args + 1;
-    Vec4 *colors = draw->lightColors;
-    register Vec4 *positions __asm__("$17") = draw->lightPositions; /* DEBT(REG): advance the position vector in s1 */
+    Vec4 *positions = req->lightPositions;
+    Vec4 *colors = req->lightColors;
     u32 scratchAddr;
     s32 i;
 
@@ -741,16 +710,16 @@ static inline void opParallelLights(OpMdDrawReq *req, ScriptThread *thread, Opus
     i = 3;
     do {
         if (*p != 0) {
-            register ScriptSub *t __asm__("$4") = opus_no_get(lightPool, source, *p); /* DEBT(REG): keep the target in a0 for VU loads */
+            register ScriptSub *t __asm__("$4") = opus_no_get(pool, sub, *p); /* DEBT(REG): keep the target in a0 for VU loads */
 
-            OPP_PARALLEL_LIGHT(source, t, positions, colors);
-            __asm__ volatile("" : "+r"(scratchAddr) : "r"(fp)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
+            OPP_PARALLEL_LIGHT(sub, t, positions, colors);
+            __asm__ volatile("" : "+r"(scratchAddr) : "r"(thread)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
         }
         colors++;
         positions++;
         p++;
     } while (--i >= 0);
-    opSetLightLevels(draw, source);
+    opSetLightLevels(req, sub);
 }
 
 void opps_md_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
@@ -915,7 +884,7 @@ void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *
     u32 alpha;
     u32 flg;
     u32 params;
-    uptr pkt;
+    u8 *pkt;
     Chr *hd;
 
     c808080 = 0x808080;
@@ -936,13 +905,13 @@ void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *
     a0->flags = flg;
     v1 = (uptr)a2->slots.workBuffer;
     params = a3->data.draw.params.word;
-    *(volatile u8 *)&a0->lightLevel = c80;
     a0->baseLevel = c80;
+    a0->lightLevel = c80;
     a0->workBuffer = (void *)v1;
     v1 = a3->data.draw.mode.drawId;
-    pkt = (uptr)a2->packetCursor;
+    pkt = a2->packetCursor;
     a0->x40 = params;
-    *(volatile uptr *)&a0->packet = pkt;
+    a0->packet = pkt;
     a0->drawId = v1;
     a0->lightPositions = (Vec4 *)p40;
     a0->localMatrix = p80;
@@ -976,9 +945,9 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
     int r_a4;
     int neg1;
     u32 flg;
-    uptr wb;
+    void *work;
     u32 params;
-    uptr pkt;
+    u8 *pkt;
     u32 did;
 
     c808080 = 0x808080;
@@ -999,18 +968,18 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
     flg = r_a3->data.draw.flags;
     a0->textureOffsets.packed = 0;
     a0->flags = flg;
-    wb = (uptr)r_a2->slots.workBuffer;
+    work = r_a2->slots.workBuffer;
     params = r_a3->data.draw.params.word;
     {
         volatile OpMdDrawReq *draw = a0; /* DEBT(FAKE): forces reloads of the request */
         draw->lightLevel = c80;
-        draw->workBuffer = (void *)wb;
+        draw->workBuffer = work;
         draw->baseLevel = c80;
     }
     a0->x40 = params;
-    pkt = (uptr)r_a2->packetCursor;
+    pkt = r_a2->packetCursor;
     did = r_a3->data.draw.mode.drawId;
-    a0->packet = (u8 *)pkt;
+    a0->packet = pkt;
     a0->drawId = did;
     a0->lightPositions = (Vec4 *)p40;
     a0->localMatrix = p80;

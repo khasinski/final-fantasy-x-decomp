@@ -169,7 +169,7 @@ static __inline__ void p6_18fb0_c100(void *a0, void *a1, void *a3, void *a4, voi
     struct { void *a0; void *a1; void *a2; void *a3; void *a4; void *a5; } m;
     void **mp;
     register void *t3 __asm__("$4") = a3; /* DEBT(REG): Keep D_01B09140 in $a0 to match sw a0, 140(sp) before lui a0, 0x1b0. */
-    register void *t2 __asm__("$3") = (void *)0x01B00000; /* DEBT(REG): Keep high half of D_01B00AB0 in $v1 to split lui v1 (Cycle 29) from +0xAB0 (Cycle 31). */
+    void *t2 = (void *)0x01B00000;
     __asm__("" : "+r"(t3)); /* DEBT(ORDER): Keep D_01B09140 high/low before D_01B09DA0 in sched2. */
     __asm__("" : "+r"(t2)); /* DEBT(ORDER): Keep lui v1, 0x1b0 split from +0xAB0 so addiu v0, sp, 128 issues before addiu v1, 2736. */
     m.a3 = t3;

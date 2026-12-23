@@ -129,7 +129,7 @@ int Native_501e_ChrWaitMotion_Poll(Actor *a)
     if (c == 0) {
         return 0;
     }
-    return c->vm.b2A ? 0 : 5;
+    return c->vm.waitMotion ? 0 : 5;
 }
 
 int Native_501f_ChrMotionActive(Actor *a)
@@ -139,7 +139,7 @@ int Native_501f_ChrMotionActive(Actor *a)
     if (c == 0) {
         return 0;
     }
-    return c->vm.b2A != 0;
+    return c->vm.waitMotion != 0;
 }
 
 int Native_5020_ChrReleaseMotion2(Actor *a)
@@ -499,17 +499,17 @@ int Ch_OptposGet_(Actor *actor, void *op, ScriptCtx *sc, int mode)
         Ch_OptposGet(c, 0, &pos);
         break;
     case 2:
-        pos.packed = c->v6C0.packed;
+        pos = c->cameraRef;
         break;
     }
     if (x.real != 0) {
-        *x.real = pos.value.x;
+        *x.real = pos.x;
     }
     if (y.real != 0) {
-        *y.real = pos.value.y;
+        *y.real = pos.y;
     }
     if (z.real != 0) {
-        *z.real = pos.value.z;
+        *z.real = pos.z;
     }
     return 0;
 }
@@ -731,5 +731,5 @@ int Native_5049_ChrWaitMotionOf_Poll(Actor *a, Chr **work)
     if (c == 0) {
         return 0;
     }
-    return c->vm.b2A ? 0 : 5;
+    return c->vm.waitMotion ? 0 : 5;
 }

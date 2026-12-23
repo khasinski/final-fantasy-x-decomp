@@ -14,7 +14,7 @@ typedef union {
 extern Qword *g_pkt_cur;
 extern float g_rot_vec[4];
 
-extern u32 func_002ECF38(float z);
+extern u32 fptoui(float z);
 extern void op_packet_add_ot_model(void *pkt, s32 qwc, u32 z, s32 flag);
 
 static inline s32 div_alpha(s32 x, s32 d)
@@ -165,7 +165,7 @@ void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, 
                 s32 clip;
                 OVL_OFF_SCREEN_BLOCK4(clip);
                 if (clip == 0) {
-                    u32 z = func_002ECF38((v_out[0][2] + v_out[1][2] + v_out[2][2]) * (1.0f / 3.0f));
+                    u32 z = fptoui((v_out[0][2] + v_out[1][2] + v_out[2][2]) * (1.0f / 3.0f));
                     s32 qwc = 0x1A;
                     if (arg4 == 1 && s5 != 0) {
                         qwc = 0x0E;

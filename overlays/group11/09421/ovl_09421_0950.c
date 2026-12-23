@@ -90,7 +90,7 @@ int pollen_scene_init(void)
     ctx = g_ovl_55a0;
     for (i = 0; i < g_ovl_dat_0528.count; i++, ctx++) {
         float *pos = ctx->pos;
-        int d = func_002EFD78() % 10 + 163;
+        int d = rand() % 10 + 163;
         u8 *sub;
 
         particle_mgr_start(mgr, ctx, 1, d, 0, particle_apply_damage, 0.15f);

@@ -36,7 +36,7 @@ void Atel_NameToLang1(u8 *src, u8 *dst)
         } while (c != 0);
         *dst++ = 0;
     } else {
-        func_002F072C((char *)dst, (char *)src);
+        strcpy((char *)dst, (char *)src);
     }
 }
 
@@ -55,7 +55,7 @@ void Atel_NameFromLang1(u8 *src, u8 *dst)
             *dst++ = code;
         } while (c != 0);
     } else {
-        func_002F072C((char *)dst, (char *)src);
+        strcpy((char *)dst, (char *)src);
     }
 }
 

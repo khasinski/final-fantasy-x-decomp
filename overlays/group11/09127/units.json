@@ -296,7 +296,14 @@
       "func_01B0ABF0": "0x01B0ABF0",
       "func_01B0B460": "0x01B0B460",
       "EgoTask_init": "0x01B0C410",
-      "EgoTaskTag_push_back": "0x01B0C818"
+      "EgoTaskTag_push_back": "0x01B0C818",
+      "EgoChr_get_optpos17_grounded": "0x01B02E98",
+      "EgoChr_init": "0x01B03138",
+      "EgoVec_init": "0x01B06B90",
+      "EgoStdMat_init": "0x01B09300",
+      "EgoSe_start": "0x01B0ABB8",
+      "EgoSe_init": "0x01B0ABF0",
+      "EgoNdPart_init": "0x01B0B460"
     },
     "cflags": [
       "-O2"
@@ -332,7 +339,14 @@
           "func_01B0ABF0": "0x01B0ABF0",
           "func_01B0B460": "0x01B0B460",
           "EgoTask_init": "0x01B0C410",
-          "EgoTaskTag_push_back": "0x01B0C818"
+          "EgoTaskTag_push_back": "0x01B0C818",
+          "EgoChr_get_optpos17_grounded": "0x01B02E98",
+          "EgoChr_init": "0x01B03138",
+          "EgoVec_init": "0x01B06B90",
+          "EgoStdMat_init": "0x01B09300",
+          "EgoSe_start": "0x01B0ABB8",
+          "EgoSe_init": "0x01B0ABF0",
+          "EgoNdPart_init": "0x01B0B460"
         }
       }
     ]

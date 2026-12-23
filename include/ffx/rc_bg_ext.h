@@ -7,20 +7,8 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-/* Pool of the global owner, or 0. DEBT(NAME): guess. */
-static inline W3Pool *W3_GetPool(void)
-{
-    W3Core *core;
-    W3Pool *pool;
-
-    pool = 0;
-    if (g_pMainWork != 0) {
-        core = g_pMainWork->core;
-        if (core != 0) {
-            pool = core->pool;
-        }
-    }
-    return pool;
-}
+/* The background and its current scene, or 0. The game tests g_pMainWork and the background again at every use. */
+#define RCBG_PRE() (g_pMainWork != 0 ? g_pMainWork->core : 0)
+#define RCBG_SCENE() (RCBG_PRE() != 0 ? RCBG_PRE()->pool : 0)
 
 #endif

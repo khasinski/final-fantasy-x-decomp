@@ -312,7 +312,7 @@ D_00313C90	g_RcdtTm2PsmTable	ps2	agent-descr	high	indexed by imageType-1 in rcdt
 D_00313CB0	g_RcefMainCtx	ps2	agent-descr	high	RcefMainCtx global used by rcefScreenShake/Blur/Color; was g_RcefMain (medium)
 D_00313CB4	g_RcefMainEffId	ps2	agent-review	high	RcefMainCtx.eff_id
 D_00313CB8	g_RcefMainEffResource	ps2	agent-review	high	RcefMainCtx.res
-D_00313CCC	g_RcefTaskSched	ps2	agent-descr	high	W3Sched task list of rcef
+D_00313CCC	g_RcefTaskSched	ps2	agent-descr	high	RcefTaskCtrl task list of rcef
 D_00313E48	g_RcefMainCaster	ps2	agent-review	high	RcefMainCtx.caster
 D_00313E4C	g_RcefMainTargetCount	ps2	agent-review	high	RcefMainCtx.target_count
 D_00313EAC	g_RcefMainColorActive	ps2	agent-review	high	RcefMainCtx.color.active (+0x1FC); wait polls it
@@ -1208,16 +1208,16 @@ D_00567EB1	ffx_langmode	steam	dataref-cooccurrence	low	steam@13307f0 co-refs=2 p
 D_00567EB2	TkTGSFlag	steam	dataref-cooccurrence	low	steam@13307f2 co-refs=2 ps2refs=2 portrefs=3
 D_00567EB3	g_FFXAsiaMode	ps2	agent-review	high	FFXSetAsiaMode/FFXGetAsiaMode accessors
 D_00567EB4	g_CrtFuncListCursor	ps2	agent-descr	high	walks a null-terminated function pointer list calling each
-D_005681A4	g_LibcImpurePtr	ps2	agent-descr	high	reent pointer used by all stdio functions
-D_005681A8	g_MallocAv	ps2	agent-review	high	newlib malloc __malloc_av_ bin table (bin_at macro in _malloc_trim_r)
-D_005685B0	g_MallocTrimThreshold	ps2	agent-descr	high	default 0x20000, compared with size in func_002ED6D8
-D_005685B8	g_MallocTopPad	ps2	agent-descr	high	added to sbrk size in malloc
-D_005685C0	g_MallocSbrkBase	ps2	agent-descr	high	commented sbrk_base
-D_005685C8	g_MallocMaxSbrkedMem	ps2	agent-descr	high	max of arena in func_002EE3D8
-D_005685D0	g_MallocMaxTotalMem	ps2	agent-descr	high	max of arena in func_002EE3D8
-D_005685D8	g_MallocCurrentMallinfo	ps2	agent-descr	high	commented current_mallinfo
-D_00568604	g_LibcEnviron	ps2	agent-review	high	newlib environ: _findenv_r walks it as NAME=value list; ROM points at initial empty env
-D_00568608	g_LibcMbCurMax	ps2	agent-review	high	newlib __mb_cur_max = 1, passed as n to _mbtowc_r, followed by 'C' lc_ctype
+D_005681A4	_impure_ptr	newlib	source	high	global variable of newlib
+D_005681A8	__malloc_av_	newlib	source	high	global variable of newlib
+D_005685B0	__malloc_trim_threshold	newlib	source	high	global variable of newlib
+D_005685B8	__malloc_top_pad	newlib	source	high	global variable of newlib
+D_005685C0	__malloc_sbrk_base	newlib	source	high	global variable of newlib
+D_005685C8	__malloc_max_sbrked_mem	newlib	source	high	global variable of newlib
+D_005685D0	__malloc_max_total_mem	newlib	source	high	global variable of newlib
+D_005685D8	__malloc_current_mallinfo	newlib	source	high	global variable of newlib
+D_00568604	environ	newlib	source	high	global variable of newlib
+D_00568608	__mb_cur_max	newlib	source	high	global variable of newlib
 D_0056862C	g_SifRpcVersionString	ps2	agent-descr	high	4-byte version compared in _fs_version/_lf_version
 D_00568630	g_SceTtyInitFlag	ps2	agent-descr	high	set after sceTtyInit success
 D_00568634	g_SbrkCurrentPtr	ps2	agent-descr	high	bump allocator pointer in func_002F8A38
@@ -2783,69 +2783,16 @@ D_00576D90	g_SceCdReadEndMsg	ps2	agent-review	high	'cdread end' in sceCdRead
 D_00576DA0	g_SceCdStatusCalledMsg	ps2	agent-review	high	'status called' in sceCdStatus
 D_00576DB0	g_SceCdReadClockCall1Msg	ps2	agent-review	high	'Libcdvd call Clock read 1'
 D_00576DD0	g_SceCdReadClockCall2Msg	ps2	agent-review	high	'Libcdvd call Clock read 2'
-D_00577038	g_LibmFmodZero	ps2	agent-review	high	fdlibm e_fmod.c Zero[] = {0.0, -0.0}; used by func_002E3138
-D_00577218	g_LibmTwoOverPi	ps2	agent-review	high	fdlibm two_over_pi (0xA2F983, 0x6E4E44...), __kernel_rem_pio2 argument
-D_00577320	g_LibmNpio2Hw	ps2	agent-review	high	fdlibm npio2_hw[32], compared with ix at n-1 in __ieee754_rem_pio2
-D_005774D8	g_LibmFmodfZero	ps2	agent-review	high	fdlibm ef_fmod.c Zero[] = {0.0f, -0.0f}, indexed by the sign of x
-D_005774E0	g_LibmTwoOverPiF	ps2	agent-review	high	fdlibm two_over_pi of ef_rem_pio2.c (8-bit chunks A2 F9 83..), ipio2 argument
-D_005777F8	g_LibmNpio2Hwf	ps2	agent-review	high	fdlibm npio2_hw[32] float version, compared with ix & 0xffffff00 at n-1
-D_005778E0	g_LibmKernelCosC6	ps2	agent-review	high	fdlibm k_cos.c static const C6 = -1.13596475577881948265e-11
-D_005778E8	g_LibmKernelCosC5	ps2	agent-review	high	fdlibm k_cos.c static const C5 = 2.08757232129817482790e-09
-D_005778F0	g_LibmKernelCosC4	ps2	agent-review	high	fdlibm k_cos.c static const C4 = -2.75573143513906633035e-07
-D_005778F8	g_LibmKernelCosC3	ps2	agent-review	high	bits 3EFA01A019CB1590 = k_cos.c C4 (2.48e-05), loaded by func_002E58F8
-D_00577900	g_LibmKernelCosC2	ps2	agent-review	high	bits BF56C16C16C15177 = k_cos.c C2 (-1.39e-03), loaded by func_002E58F8
-D_00577908	g_LibmKernelCosC1	ps2	agent-review	high	fdlibm k_cos.c static const C1 = 4.16666666666666019037e-02
-D_00577910	g_LibmRemPio2InitJk	ps2	agent-review	high	fdlibm k_rem_pio2.c init_jk {2,3,4,6}, jk = init_jk[prec]
-D_00577920	g_LibmRemPio2PIo2	ps2	agent-review	high	fdlibm k_rem_pio2.c PIo2[], pi/2 in 24-bit pieces
-D_00577A10	g_LibmRemPio2fInitJk	ps2	agent-review	high	fdlibm kf_rem_pio2.c init_jk {4,7,9}, jk = init_jk[prec]
-D_00577A20	g_LibmRemPio2fPIo2	ps2	agent-review	high	fdlibm kf_rem_pio2.c PIo2[], pi/2 in 8-bit pieces
-D_00577A88	g_LibmKernelTanfT	ps2	agent-review	high	fdlibm kf_tan.c T[13] = 1/3, 2/15, .054.. in func_002E7438
-D_00577AC0	g_LibmAtanHi	ps2	agent-review	high	fdlibm s_atan.c atanhi[4] = .4636, .7854, .9828, pi/2
-D_00577AE0	g_LibmAtanLo	ps2	agent-review	high	fdlibm s_atan.c atanlo[4], low parts of atanhi
-D_00577B00	g_LibmAtanCoef	ps2	agent-review	high	fdlibm s_atan.c aT[11] polynomial, 1/3, -1/5, 1/7..
-D_00577B68	g_LibmAtanHuge	ps2	agent-review	high	fdlibm s_atan.c huge = 1e300, test huge+x > one
-D_00577B78	g_LibmFloorHuge	ps2	agent-review	high	fdlibm s_floor.c huge = 1e300, test huge+x > 0 in floor (func_002E7C88)
-D_00577B80	g_LibmInfinity	ps2	agent-review	high	newlib __infinity = +inf, used by _strtod_r and the pow wrapper
-D_00577B88	g_LibmLibVersion	ps2	agent-review	high	newlib __fdlib_version (_LIB_VERSION) = 1, compared with -1 IEEE, 0 SVID, 2 POSIX
-D_00577B90	g_LibmRintTwo52	ps2	agent-review	high	s_rint.c TWO52[2] = {2^52, -2^52} indexed by sign
-D_00577BC0	g_LibmScalbnTiny	ps2	agent-review	high	s_scalbn.c tiny = 1e-300, underflow result
-D_00577BC8	g_LibmScalbnHuge	ps2	agent-review	high	s_scalbn.c huge = 1e300, overflow result
-D_00577BD0	g_LibmAtanfHi	ps2	agent-review	high	sf_atan.c atanhi[] float: .4636, .7854, .9828 ..
-D_00577BE0	g_LibmAtanfLo	ps2	agent-review	high	sf_atan.c atanlo[] float, low parts of atanhi
-D_00577BF0	g_LibmAtanfCoef	ps2	agent-review	high	sf_atan.c aT[11] float polynomial, 1/3, -1/5, 1/7..
-D_00577C40	g_LibmExcNameAcos	ps2	agent-review	high	'acos', exc.name in the acos wrapper func_002E8B38
-D_00577C48	g_LibmExcNameAtan2	ps2	agent-review	high	'atan2', exc.name in the atan2 wrapper func_002E8C28
-D_00577C50	g_LibmExcNameFmod	ps2	agent-review	high	'fmod', exc.name in the fmod wrapper func_002E8D40
-D_00577C60	g_LibmExcNamePow	ps2	agent-review	high	'pow', exc.name in the pow wrapper func_002E8E60
-D_00577C80	g_LibmExcNameSqrt	ps2	agent-review	high	'sqrt', exc.name in the sqrt wrapper func_002E9290
-D_00577C90	g_LibmExcNameAcosf	ps2	agent-review	high	'acosf', exc.name in acosf
-D_00577C98	g_LibmExcNameAtan2f	ps2	agent-review	high	'atan2f', exc.name in the atan2f wrapper func_002E94A0
-D_00577CA0	g_LibmExcNameFmodf	ps2	agent-review	high	'fmodf', exc.name in fmodf
-D_00577CB0	g_LibmExcNameSqrtf	ps2	agent-review	high	'sqrtf', exc.name in the sqrtf wrapper func_002E9708
+D_00577B80	__infinity	newlib	source	high	global variable of newlib
+D_00577B88	__fdlib_version	newlib	source	high	global variable of newlib
 D_00577CC8	g_LibgccClzTabDivdi3	ps2	agent-review	high	libgcc __clz_tab copy of the signed 64-bit quotient (func_002E9C38, __divdi3)
 D_00577DC8	g_LibgccClzTabModdi3	ps2	agent-review	high	libgcc __clz_tab copy of the signed 64-bit remainder (func_002EA5C8, __moddi3)
 D_00577EC8	g_LibgccClzTabUdivdi3	ps2	agent-review	high	libgcc __clz_tab copy of the unsigned 64-bit quotient (func_002EAC90, __udivdi3)
 D_00577FC8	g_LibgccClzTabUmoddi3	ps2	agent-review	high	libgcc __clz_tab copy of the unsigned 64-bit remainder (func_002EB260, __umoddi3)
-D_005780C9	g_LibcCtypeByChar	ps2	agent-review	high	newlib _ctype_ + 1: class bits indexed by character (8 space, 4 digit, 1 upper, 2 lower)
-D_005781D8	g_LibcPutsNewlineStr	ps2	agent-review	high	'\n' second iov of _puts_r
-D_005782B0	g_VfprintfBlanks	ps2	agent-review	high	16 spaces, PAD source (newlib blanks)
-D_005782C0	g_VfprintfZeroes	ps2	agent-review	high	16 '0' characters, PAD source (newlib zeroes)
-D_005782D0	g_VfprintfInfStr	ps2	agent-review	high	'Inf' in _vfprintf_r
-D_005782D8	g_VfprintfNanStr	ps2	agent-review	high	'NaN' in _vfprintf_r
-D_005782E0	g_VfprintfHexDigitsLower	ps2	agent-review	high	'0123456789abcdef', xdigs for %x and %p
-D_005782F8	g_VfprintfNullStr	ps2	agent-review	high	'(null)' for a null %s argument
-D_00578300	g_VfprintfHexDigitsUpper	ps2	agent-review	high	'0123456789ABCDEF', xdigs for %X
-D_00578318	g_VfprintfBadBaseMsg	ps2	agent-review	high	'bug in vfprintf: bad base'
-D_00578338	g_LibcVfprintfZeroStr	ps2	agent-review	high	'0' printed for zero values in _vfprintf_r float output
-D_00578340	g_LibcVfprintfDecimalPointStr	ps2	agent-review	high	'.' printed as decimal point in _vfprintf_r
-D_005784C0	g_LibcScanfBaseFix	ps2	agent-review	high	newlib vfscanf basefix[17] = {10,1,2,..16}, base = basefix[base]
-D_00578988	g_LibcLconv	ps2	agent-review	high	struct lconv returned by _localeconv_r (decimal_point pointer first, rest empty string)
-D_005789B8	g_LibcLocaleNameEmpty	ps2	agent-review	high	'' accepted locale name in _setlocale_r
-D_005789C8	g_LibcLocaleNameC	ps2	agent-review	high	'C' accepted and returned locale name in _setlocale_r
-D_005789D0	g_LibcPow5Small	ps2	agent-review	high	newlib mprec.c p05[3] = {5,25,125} in _pow5mult
-D_005789E0	g_LibcPow10Tens	ps2	agent-review	high	newlib mprec.c __mprec_tens[] = 1, 10, 100.. used by _strtod_r
-D_00578AA8	g_LibcPow10BigTens	ps2	agent-review	high	newlib mprec.c __mprec_bigtens[] = 1e16, 1e32, 1e64.. in _strtod_r/_dtoa_r
-D_00578AD0	g_LibcPow10TinyTens	ps2	agent-review	high	newlib mprec.c __mprec_tinytens[] = 1e-16, 1e-32.. in _strtod_r
+D_005780C8	_ctype_	newlib	source	high	global variable of newlib
+D_005789E0	__mprec_tens	newlib	source	high	global variable of newlib
+D_00578AA8	__mprec_bigtens	newlib	source	high	global variable of newlib
+D_00578AD0	__mprec_tinytens	newlib	source	high	global variable of newlib
 D_00578AF8	g_KernelThreadRequestErrMsg	ps2	agent-review	high	'## internel error in libkernl.a!', bad flag in request thread
 D_00578B20	g_SceTtyPacketSizeErrMsg	ps2	agent-review	high	'TTY: packet size larger than expect'
 D_00578B48	g_SceTtyReceiveErrMsg	ps2	agent-review	high	'TTY: receive error'
@@ -2871,7 +2818,7 @@ D_0057CBA0	g_SaTaskCapacity	ps2	agent-descr	high	task capacity of current group,
 D_0057CBA4	g_SaTaskTasks	ps2	agent-descr	high	task array base of current group
 D_0057CBA8	g_SaTaskQueues	ps2	agent-descr	high	queue link array of current group
 D_0057CBB0	g_CtorList	ps2	agent-descr	high	__CTOR_LIST__ walked in func_002E9B68
-D_0057CBC0	g_LibcErrno	ps2	agent-descr	high	zeroed then copied to ptr->_errno in libc funcs
+D_0057CBC0	errno	newlib	source	high	global variable of newlib
 D_0057CD48	g_ChrDbTables	ps2	agent-descr	high	per-group ChrDbEnt* tables loaded in Ch_InitAll
 D_0057CD68	g_ChrDbCounts	ps2	agent-descr	high	per-group entry counts, loop bound in Ch_BlkGetHandle
 D_0057CD88	g_ChrNameCount	ps2	agent-descr	high	count of cached names, loop bound in Ch_IdGetFromName
@@ -3280,7 +3227,7 @@ D_0058FE20	g_MsAtelCameraIdKind0	ps2	agent-descr	high	int[3] camera ids, kind 0
 D_0058FE30	g_MsAtelCameraIdKind2	ps2	agent-descr	high	int[3] camera ids, kind 2
 D_0058FE40	g_MsAtelCameraIdKind3	ps2	agent-descr	high	int[3] camera ids, kind 3
 D_0058FE50	g_MovieWorkBase	ps2	agent-descr	high	CD movie work base address, 0 when inactive
-D_0058FE54	g_MovieWork	ps2	agent-descr	high	pointer to CD movie work struct (S58FE54)
+D_0058FE54	g_MovieWork	ps2	agent-descr	high	pointer to CD movie work struct (MovieStrWork)
 D_0058FE58	g_MovieMemWorkAlloc	ps2	agent-descr	high	mode 2 raw work allocation
 D_0058FE5C	g_MovieMemDataAlloc	ps2	agent-descr	high	mode 2 raw data buffer allocation
 D_0058FE60	g_MovieMemWork	ps2	agent-descr	high	mode 2 aligned MovieWork pointer
@@ -4191,7 +4138,7 @@ D_0078ACB0	g_TkThreadFuncs	ps2	agent-descr	high	per-slot thread callbacks
 D_0078ACBC	g_TkBusyWaitCounter	ps2	agent-descr	high	incremented by TkBusyWait
 D_0078ACC0	g_TkControlerOpenMask	ps2	agent-descr	high	per port slot open bitmask
 D_0078ACC8	g_TkControlerPads	ps2	agent-descr	high	per-pad work array indexed [port][slot]
-D_0078AE80	g_TkPadInfo	ps2	agent-descr	high	W10PadInfo scanned per port/slot
+D_0078AE80	g_TkPadInfo	ps2	agent-descr	high	scePadRead data scanned per port/slot
 D_0078AEC0	g_TkPadBuffers	ps2	agent-descr	high	PadBuffer passed to pad open
 D_0078B0C0	g_TkPadButtonMap	ps2	agent-review	high	written by TkSetPadButtonMap, read by TkGetControlerBind
 D_0078B0E0	g_TkSyncVDICount	ps2	agent-descr	high	inc in TkSyncVDI dec in TkSyncVEI
@@ -4239,11 +4186,11 @@ D_0078BA54	g_SndIopErrorMask	ps2	agent-descr	high	SndSqsIopSoundErrorStatus
 D_0078BA58	g_SndIopSoundStatus	ps2	agent-review	high	copy of SqsReportIopSoundStatus(i), returned by SndSqsReportIopSoundStatus
 D_0078BA98	g_SndPcToActorFoot	ps2	agent-descr	high	SndEventSet/ClearPcToActorFoot
 D_0078BAD8	g_SndNowPlayMusic	ps2	agent-review	high	SndRegist/Get/ClearNowPlayMusic slot, -1 = none
-D_0078BAE0	g_SndClearQueue	ps2	agent-descr	high	W10Cmd clear queue
+D_0078BAE0	g_SndClearQueue	ps2	agent-descr	high	SndClearQueEntry clear queue
 D_0078BB68	g_SndClearQueueCount	ps2	agent-descr	high	queue count
 D_0078BB70	g_SndStandbyState	ps2	agent-review	high	cur/pend of SqsReportStandbyStatus (func_002D5EA8), set by every IOP request (stream start, battle stream, digital mode), not only sep transfer
-D_0078BB80	g_SndShoutStreamState	ps2	agent-descr	high	W10Evt shout stream
-D_0078BB90	g_SndVagStreamState	ps2	agent-descr	high	W10Evt vag stream
+D_0078BB80	g_SndShoutStreamState	ps2	agent-descr	high	SndStreamState of the shout stream
+D_0078BB90	g_SndVagStreamState	ps2	agent-descr	high	SndStreamState of the vag stream
 D_0078BB9C	g_SndMusicMute	ps2	agent-review	high	cleared by SndSetMusicMute; nonzero forces music volume 0
 D_0078BB9D	g_SndSepLockFlag	ps2	agent-descr	high	set by SndSepLock
 D_0078BB9E	g_SndSoundMode	ps2	agent-descr	high	Set/GetSoundMode

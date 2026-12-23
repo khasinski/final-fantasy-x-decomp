@@ -4,7 +4,7 @@
 #include "ffx/varargs.h"
 
 /* ---- functions of the w11 chunks, 0x2D76C0-0x2FFDB8 ---- */
-char *func_002F032C(char *dst, const char *src);
+char *strcat(char *dst, const char *src);
 /* Prototypes below match the C definitions in src/ where those exist; the few INCLUDE_ASM ones are libm/syscall stubs annotated per line. */
 void SndStandbyStream(s32 v);
 int SndStraightStreamNextHalf(void);
@@ -54,8 +54,8 @@ int SndDataSendSync(int a);
 void SndMusicVolumeTranslate(u32 id, int b, int c);
 void SndMusicVolumeDirect(u32 id, int a);
 int SndIsSepPlay(int handle);
-void SndSePitchDirect(int handle, s8 a, int b);
-void SndSePitchTranslate(int handle, int a, s8 b, int c);
+void SndSePitchDirect(int handle, int pitch, int b);
+void SndSePitchTranslate(int handle, int a, int pitch, int c);
 void SndSpuMemorySortSwitch(int a);
 u8 SndGetSpuMemorySortSwitch(void);
 int SndSqsIopSoundSystemStatus(void);
@@ -113,66 +113,50 @@ void sceVu0RotMatrix(void *m, void *src, float *v);
 void sceVu0NormalLightMatrix(float *m, void *r0, void *r1, void *r2);
 void sceVu0LightColorMatrix(Vec4 *m, void *r0, void *r1, void *r2, void *r3);
 void sceVu0RotTransPers(void *a, void *b, void *c, int flag);
-double func_002E7B28(double x); /* newlib libm sin (s_sin.c) */
-double func_002E7C30(double x); /* newlib libm fabs (s_fabs.c) */
-int func_002E7C68(double x); /* newlib libm finite (s_finite.c) */
-int func_002E7E60(double x); /* newlib libm isnan (s_isnan.c) */
-float copysignf(float x, float y); /* newlib libm copysignf (sf_copysign.c) */
-double func_002E8278(double x); /* newlib libm cos (s_cos.c) */
-float func_002E8370(float x); /* newlib libm atanf (sf_atan.c) */
-float func_002E8730(float x); /* newlib libm fabsf (sf_fabs.c) */
-int isnanf(float x); /* newlib libm isnanf (sf_isnan.c) */
-double func_002EB7A0(fp_number_type *src); /* libgcc fp-bit.c pack_d */
-void func_002EB8D0(FLO_union_type *src, fp_number_type *dst); /* libgcc fp-bit.c unpack_d */
-fp_number_type *func_002EB970(fp_number_type *a, fp_number_type *b, fp_number_type *tmp); /* libgcc fp-bit.c _fpadd_parts */
-double func_002EBBB0(double arg_a, double arg_b); /* libgcc fp-bit.c __adddf3 */
-double func_002EBC08(double arg_a, double arg_b); /* libgcc fp-bit.c __subdf3 */
-double func_002EBF18(double arg_a, double arg_b); /* libgcc fp-bit.c __divdf3 */
-int func_002EC080(fp_number_type *a, fp_number_type *b); /* libgcc fp-bit.c __fpcmp_parts_d */
-int func_002EC198(double arg_a, double arg_b); /* libgcc fp-bit.c __cmpdf2 */
-double func_002EC1E8(int arg_a); /* libgcc fp-bit.c __floatsidf (si_to_float) */
-int func_002EC2A0(double arg_a); /* libgcc fp-bit.c __fixdfsi */
-unsigned int func_002EC338(double arg_a); /* libgcc fp-bit.c __fixunsdfsi */
-double func_002EC3D8(double arg_a); /* libgcc fp-bit.c __negdf2 */
-double func_002EC410(fp_class_type class, unsigned int sign, int exp, fractype frac); /* libgcc fp-bit.c __make_dp */
-float func_002EC440(double arg_a); /* libgcc fp-bit.c __truncdfsf2 */
-float func_002EC498(fp_number_sf *src); /* libgcc fp-bit.c pack_f */
-void func_002EC5A8(float *src_f, fp_number_sf *dst); /* libgcc fp-bit.c unpack_f */
-fp_number_sf *func_002EC638(fp_number_sf *a, fp_number_sf *b, fp_number_sf *tmp); /* libgcc fp-bit.c _fpadd_parts (single) */
-float func_002EC870(float arg_a, float arg_b); /* libgcc fp-bit.c __addsf3 */
+double cos(double x); /* newlib libm cos (s_cos.c) */
+double fabs(double x); /* newlib libm fabs (s_fabs.c) */
+double sin(double x); /* newlib libm sin (s_sin.c) */
+float atanf(float x); /* newlib libm atanf (sf_atan.c) */
+float fabsf(float x); /* newlib libm fabsf (sf_fabs.c) */
+double __pack_d(fp_number_type *src); /* libgcc fp-bit.c pack_d */
+void __unpack_d(double *value, fp_number_type *dst); /* libgcc fp-bit.c unpack_d */
+fp_number_type *_fpadd_parts_d(fp_number_type *a, fp_number_type *b, fp_number_type *tmp); /* libgcc fp-bit.c _fpadd_parts */
+double dpadd(double arg_a, double arg_b); /* libgcc fp-bit.c __adddf3 */
+double dpsub(double arg_a, double arg_b); /* libgcc fp-bit.c __subdf3 */
+double dpdiv(double arg_a, double arg_b); /* libgcc fp-bit.c __divdf3 */
+int __fpcmp_parts_d(fp_number_type *a, fp_number_type *b); /* libgcc fp-bit.c __fpcmp_parts_d */
+int dpcmp(double arg_a, double arg_b); /* libgcc fp-bit.c __cmpdf2 */
+double litodp(int arg_a); /* libgcc fp-bit.c __floatsidf (si_to_float) */
+int dptoli(double arg_a); /* libgcc fp-bit.c __fixdfsi */
+unsigned int dptoul(double arg_a); /* libgcc fp-bit.c __fixunsdfsi */
+double __negdf2(double arg_a); /* libgcc fp-bit.c __negdf2 */
+double __make_dp(fp_class_type class, unsigned int sign, int exp, fractype frac); /* libgcc fp-bit.c __make_dp */
+float dptofp(double arg_a); /* libgcc fp-bit.c __truncdfsf2 */
+float __pack_f(fp_number_sf *src); /* libgcc fp-bit.c pack_f */
+void __unpack_f(float *value, fp_number_sf *dst); /* libgcc fp-bit.c unpack_f */
+fp_number_sf *_fpadd_parts_f(fp_number_sf *a, fp_number_sf *b, fp_number_sf *tmp); /* libgcc fp-bit.c _fpadd_parts (single) */
+float fpadd(float arg_a, float arg_b); /* libgcc fp-bit.c __addsf3 */
 float fpsub(float arg_a, float arg_b); /* libgcc fp-bit.c __subsf3 */
-float func_002EC930(float arg_a, float arg_b); /* libgcc fp-bit.c __mulsf3 */
-float func_002ECB28(float arg_a, float arg_b); /* libgcc fp-bit.c __divsf3 */
-int func_002ECC88(fp_number_sf *a, fp_number_sf *b); /* libgcc fp-bit.c __fpcmp_parts_f */
-int func_002ECDA0(float arg_a, float arg_b); /* libgcc fp-bit.c __cmpsf2 */
+float fpmul(float arg_a, float arg_b); /* libgcc fp-bit.c __mulsf3 */
+float fpdiv(float arg_a, float arg_b); /* libgcc fp-bit.c __divsf3 */
+int __fpcmp_parts_f(fp_number_sf *a, fp_number_sf *b); /* libgcc fp-bit.c __fpcmp_parts_f */
+int fpcmp(float arg_a, float arg_b); /* libgcc fp-bit.c __cmpsf2 */
 float sitofp(int arg_a); /* libgcc fp-bit.c __floatsisf (si_to_float) */
 int fptosi(float arg_a); /* libgcc fp-bit.c __fixsfsi */
-unsigned int func_002ECF38(float arg_a); /* libgcc fp-bit.c __fixunssfsi */
-float func_002ECFD0(float arg_a); /* libgcc fp-bit.c __negsf2 */
-float func_002ED008(fp_class_type class, unsigned int sign, int exp, unsigned int frac); /* libgcc fp-bit.c __make_fp */
-double func_002ED038(float arg_a); /* libgcc fp-bit.c __extendsfdf2 */
+unsigned int fptoui(float arg_a); /* libgcc fp-bit.c __fixunssfsi */
+float __negsf2(float arg_a); /* libgcc fp-bit.c __negsf2 */
+float __make_fp(fp_class_type class, unsigned int sign, int exp, unsigned int frac); /* libgcc fp-bit.c __make_fp */
+double fptodp(float arg_a); /* libgcc fp-bit.c __extendsfdf2 */
 double atof(const char *s);
-int func_002ED098(const char *s);
-long func_002ED0C0(const char *s);
-void func_002ED0E0(u8 *p, u32 n);
-W11Reent *func_002ED118(void); /* DEBT(NAME): __getreent guess: returns _impure_ptr */
-void _cleanup_r(W11Reent *r);
-void func_002ED4F0(void);
-char *_getenv_r(W11Reent *r, const char *name);
-void func_002EF190(W11Reent *ptr); /* __malloc_lock */
-void func_002EF198(W11Reent *ptr); /* __malloc_unlock */
-void func_002EFD68(u32 seed);
-int func_002EFD78(void);
-int lflush(W11File *fp);
-int func_002F0258(void *cookie);
-float strtodf(const char *s, char **end);
-int _system_r(W11Reent *ptr, int fd);
+int atoi(const char *s);
+long atol(const char *s);
+void bzero(u8 *p, u32 n);
+int *__errno(void); /* the address of errno (newlib) */
+void _cleanup(void);
+void srand(u32 seed);
+int rand(void);
 int vprintf(const char *fmt, va_list ap);
-void func_002F5CB8(W11Reent *ptr); /* __env_lock */
-void func_002F5CC0(W11Reent *ptr); /* __env_unlock */
-W11Bigint *_i2b(W11Reent *r, int i);
-int func_002F7478(double x); /* newlib libm isinf (s_isinf.c) */
-int func_002F89F8(const char *path, int flags, int mode);
+int open(const char *path, int flags, int mode);
 int kill(int a, int b);
 int func_002F8B38(void);
 int func_002F8B60(void);
@@ -208,7 +192,6 @@ int sceSifLoadStartModuleBuffer(int a, int b, int c, int *d);
 int sceSifLoadModule(const char *path, int arglen, const char *args);
 int sceSifLoadStartModule(const char *path, int arglen, const char *args, int *res);
 int sceSifLoadElfPart(const char *a, const char *b, int c);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
 int TkCheckPlayVoice(void);
 SqsStreamStatus *SqsStraightStreamingRecord(void);
 int SqsMusicDataSend(SqsMusicHeader *music);
@@ -234,20 +217,14 @@ int sceMcGetEntSpace(int port, int slot, const char *path);
 int sceMcRead(int fd, void *buffer, int size);
 int sceMcWrite(int fd, void *buffer, int size);
 int sceMcFlush(int a);
-int fflush(W11File *fp); /* newlib fflush */
-int _fwalk(W11Reent *r, int (*function)(W11File *)); /* newlib _fwalk */
-char *_findenv_r(W11Reent *r, const char *name, int *offset); /* newlib _findenv_r */
-double strtod(const char *s, char **end); /* newlib strtod: _strtod_r(_REENT, ...) */
-long func_002F2078(const char *s, char **end, int base); /* newlib strtol: _strtol_r(_REENT, ...) */
-int func_002F2250(W11File *fp, const char *fmt, void *ap);
-int _close_r(void *a, int b);
-W11Bigint *_Balloc(W11Reent *r, int k);
 void func_002F8000(int a);
+/* DEBT(TYPE): kernel calls in assembly. They take the number of the cause or channel, which iEnableIntc and the other
+ * three pass on without naming it. */
 void _iEnableIntc(void);
 void _iDisableIntc(void);
 void _iEnableDmac(void);
 void _iDisableDmac(void);
-int Deci2Call(int num, void *args); /* DEBT(NAME): kernel call dispatcher guess */
+int Deci2Call(int num, void *args); /* EE kernel syscall 0x7C */
 void _sceSDC(int a, int b);
 int kputchar(int c);
 void _sceFsSemInit(void);
@@ -266,9 +243,9 @@ void func_202CF08(char *command, ...);
 
 /* SDK and C library */
 void *memcpy(void *dst, const void *src, __SIZE_TYPE__ size);
-int func_002EEE88(const void *a, const void *b, int size); /* memcmp */
-int func_002F05E8(const void *a, const void *b); /* strcmp */
-int func_002EF240(const char *format, ...); /* printf */
+int memcmp(const void *a, const void *b, int size); /* memcmp */
+int strcmp(const void *a, const void *b); /* strcmp */
+int printf(const char *format, ...); /* printf */
 s32 sceOpen(const char *name, s32 flags, ...);
 s32 sceRead(s32 fd, void *buf, s32 size);
 s32 sceWrite(s32 fd, void *buf, s32 size);

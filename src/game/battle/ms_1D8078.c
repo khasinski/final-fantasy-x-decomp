@@ -91,7 +91,7 @@ void MsCalcCursorPos(void)
         Chr *chr;
         float w;
 
-        if (c->f10 == 0) {
+        if (c->inUse == 0) {
             continue;
         }
         chr = c->chr;
@@ -189,7 +189,7 @@ void MsNumberCalcProcess(void) {
     g_BtlNumberTail = prev;
     D_003172F0.f2103 = c1;
     D_003172F0.f2104 = c2;
-    D_003172F0.f2105 = total;
+    D_003172F0.numberCount = total;
 }
 
 void MsNumberDrawProcess(void)
@@ -204,7 +204,7 @@ void MsNumberDrawProcess(void)
     if (state != 0x1F && state != 0x20 && state != 0x21) {
         for (i = 0; i < 0x1F; i++) {
             c = MsGetChr(i);
-            if (c->f10 != 0 && c->participation.bytes.active != 0 && ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1) != 0 && c->f15 != 0 && c->f40 != 0.0) {
+            if (c->inUse != 0 && c->participation.bytes.active != 0 && ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1) != 0 && c->shown != 0 && c->opacity != 0.0) {
                 u8 *digits;
                 u8 cnt = c->params.doomCount;
                 u8 spd = c->params.doomDuration;
@@ -212,7 +212,7 @@ void MsNumberDrawProcess(void)
                 int n, j, xoff;
 
                 c->countdownPhase += (float)spd / (float)(cnt + 1) * 0.125f;
-                s = func_002E89C0(c->countdownPhase) + 1.0f;
+                s = sinf(c->countdownPhase) + 1.0f;
                 r = (u8)(s * 12.0f + 140.0f);
                 g = (u8)(s * 12.0f + 50.0f);
                 b = (u8)(s * 6.0f + 60.0f);
@@ -354,7 +354,7 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
         D_003172F0.f2104 = 1;
         break;
     }
-    D_003172F0.f2105 = 1;
+    D_003172F0.numberCount = 1;
     n = MsNumberDigits(val, &digits);
     x = (n * 12 + w) / 2;
     for (i = 0; i < n; i++) {

@@ -24,7 +24,7 @@ int yu_yevon_s1_tail_genko_init(void)
     func_01B027D8(D_01B049F8);
     *p60 = op_oef2_a_get(D_01B0089C, 4, 0);
     *p64 = op_oef2_a_get(D_01B0089C, 4, 1);
-    func_002EF0D0(&D_01B00A70, 0, 0x30);
+    memset(&D_01B00A70, 0, 0x30);
     {
         u32 col = 0x80808080;
         D_01B00A70.w04 = col;

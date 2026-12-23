@@ -42,13 +42,13 @@ void pppDrawFilterCon2(void);
 void pppDrawFilterDes(void);
 void pppDrawFilterPacketFinalDraw(void *packet, void *unused);
 void KeThVtx_DetachChildren(KeThVtx *vertex, int flags);
-KeThBP *KeThResHd_BPAlloc(Pool *pool); /* DEBT(NAME): pool alloc */
-void KeThResHd_Init(Pool *pool, u8 count, u8 size); /* DEBT(NAME): pool init */
+KeThBP *KeThResHd_BPAlloc(Pool *pool); /* takes a node from the free list */
+void KeThResHd_Init(Pool *pool, u8 count, u8 size);
 void KeThCp_Init(Pair *p);
 void KeRandSeedStep(void);
 void KeVu0GetDist(Vec4 *a, Vec4 *b);
-u16 KeIdPoolAlloc(IdPool *pool); /* DEBT(NAME): id alloc */
-void KeIdPoolInit(IdPool *pool, u16 *next, u16 count); /* DEBT(NAME): id pool init */
+u16 KeIdPoolAlloc(IdPool *pool); /* 0xFFFF if no id is free */
+void KeIdPoolInit(IdPool *pool, u16 *next, u16 count);
 void pppKeThDes(void);
 void pppKeThPathCon(ScriptWork *base, T6_PrEnt *ctx);
 void pppKeThResCon(ScriptWork *base, T6_PrEnt *ctx);
@@ -266,7 +266,7 @@ int op_et_cue_busy_check(int a);
 void opus_get_chr_pos(int id, float *out);
 void opus_set_chr_dirf(int id, float v);
 void func_002A08D0(void);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
+/* DEBT(TYPE): the func_20xxxxx functions are outside the image, their prototypes come from the callers. */
 void MsDamageSetMotion(int a, int b, int c);
 void pppCallbackListAdd(ObjTable *tbl, ListNode *node, ListCallback cb, void *context);
 void pppCallbackListRemove(ObjTable *t, ListNode *n);
@@ -305,8 +305,8 @@ void KeLnsScaleOt_Draw(void *context, int index, int frame);
 void op_oef2_sound_cue_loop(void);
 void opus_draw_on(IdList *o, s16 id); /* id list add */
 void opus_draw_off(IdList *o, s16 id); /* id list remove */
-/* DEBT(TYPE): script callers reserve v0 after the dispatch. */
-void opu_code_name_print(void *thread, u16 *pc);
+/* Declared int, as its callers show, but it returns no value. */
+int opu_code_name_print(void *thread, u16 *pc);
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey);
 void opu_et_oef2_free(struct Oef2Hdr *a);
 void op_et_monster_free(Chr *key);
@@ -402,9 +402,9 @@ void func_002D0938(void);
 void op_et_tex_load(void);
 void op_tex_vdisp_load_triger(u8 a);
 void op_tex_pool_load(void);
-struct W10MultiplierCount;
-struct W10MultiplierTable;
-void op_md_white_vectors(struct W10MultiplierCount *info, sptr unused, struct W10MultiplierTable *table);
+struct OmdH;
+struct ModelRenderScratch;
+void op_md_white_vectors(struct OmdH *omd, sptr unused, struct ModelRenderScratch *scratch);
 void TkBusyWait(s32 n);
 s32 TkGetBusyWaitCounter(void);
 s32 TkGetThreadId(s32 mode);
@@ -422,7 +422,7 @@ s32 TkGetThreadStatus(void);
 void TkInitSyncVSema(void);
 void TkSetPadButtonMap(s32 a, s32 b, s32 c, s32 d);
 int TkGetControlerBind(s32 a, s32 b, int mask);
-W10PadEnt *Pad_GetFrame(s32 a, s32 b, s32 c);
+TkControlerHist *Pad_GetFrame(s32 a, s32 b, s32 c);
 void TkSetControlerPadActuatorMode(s32 a, s32 b, s32 v);
 u8 TkGetControlerActuatorMode(s32 a, s32 b);
 void Pad_SetActuatorFE(s32 a, s32 b, s32 v);
@@ -438,14 +438,14 @@ u16 TkGetControlerTrigHist(s32 a, s32 b, s32 c);
 u16 TkGetControlerTrigRHist(s32 a, s32 b, s32 c);
 u8 TkGetControlerAnalogHist(s32 a, s32 b, s32 idx, s32 c);
 u8 TkGetControlerAnalog(s32 a, s32 b, s32 idx);
-void Pad_ResetAnalogAt0C(W10PadEnt *e);
-void Pad_ResetAnalog(W10Pad *p);
-void Pad_ResetWork(W10PadEnt *e);
-void Pad_ResetMode(W10Pad *p);
-void op_slot_bytes_reset(W10Pad *p);
-void Pad_ResetSlots(W10Pad *p);
-void TkUpdateControlerActuator(W10Pad *o);
-void Pad_SetActuatorPair(W10Pad *a, u8 b, u8 c);
+void Pad_ResetAnalogAt0C(TkControlerHist *e);
+void Pad_ResetAnalog(TkControler *p);
+void Pad_ResetWork(TkControlerHist *e);
+void Pad_ResetMode(TkControler *p);
+void op_slot_bytes_reset(TkControler *p);
+void Pad_ResetSlots(TkControler *p);
+void TkUpdateControlerActuator(TkControler *o);
+void Pad_SetActuatorPair(TkControler *a, u8 b, u8 c);
 void TkUpdateScanControler(void);
 void TkScanControler(void);
 void TkOpenControler(s32 port, s32 slot);
@@ -563,7 +563,7 @@ u32 SndSep_HandleIndex(u32 v);
 void SndPlay(s32 a, s32 b, s32 c, s32 d);
 void SndSeStop(int a, int b);
 void SndPlayClick(u32 a);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
+/* DEBT(TYPE): the func_20xxxxx functions are outside the image, their prototypes come from the callers. */
 void Ch_ClutEnable(Chr *chr, int v);
 void Ch_ClutMapping(Chr *chr, s32 copy);
 void Ch_ClutCreate(Chr *chr);
@@ -592,8 +592,8 @@ void *op_shape_draw(OpShapePacket *shape, ShapeDrawParams *draw);
 void op_shape_tex0_set_range(ShapeAnimation *address, s64 value, int first, int last);
 void op_shape_tex0_set_uv_range(ShapeAnimation *a, s32 b, s32 c, s32 d, s32 e);
 void TkSetVsyncHandler(void (*fn)(void));
-void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info); /* DEBT(TYPE): asm reads (int a, int b); C callers c_2D2F20.c:64 pass 3 */
-void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info);
+void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf);
+void Pad_ScanPort(s32 port, s32 slot, u8 *buf);
 void Pad_InitWork(s32 a, s32 b);
 void VsyncHandler(void);
 s32 TkSetSyncVActive(s32 a);
@@ -610,10 +610,10 @@ void SndClearFootSepWork(s32 a); /* callee asm reads no argument register (unuse
 void sceVu0Normalize(void *a, void *b);
 s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf);
 s32 scePadInfoAct(s32 a, s32 b, s32 c, s32 d);
-float func_002E8648(float x); /* newlib libm cosf (sf_cos.c) */
-float func_002E89C0(float x); /* newlib libm sinf (sf_sin.c) */
-float func_002E8AB0(float x); /* newlib libm tanf (sf_tan.c) */
-float func_002E94A0(float y, float x);
+float cosf(float x); /* newlib libm cosf (sf_cos.c) */
+float sinf(float x); /* newlib libm sinf (sf_sin.c) */
+float tanf(float x); /* newlib libm tanf (sf_tan.c) */
+float atan2f(float y, float x);
 void DeleteThread(s32 tid); /* DeleteThread */
 void TerminateThread(s32 tid); /* TerminateThread */
 s32 GetThreadId(void); /* GetThreadId */

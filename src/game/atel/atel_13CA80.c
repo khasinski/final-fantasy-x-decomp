@@ -196,12 +196,12 @@ float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
         ActorBind *b;
         char *fmt;
         int id;
-        func_002EF240(g_AtelPopStackFloatFmt);
+        printf(g_AtelPopStackFloatFmt);
         b = AtelGetSlotBind(a, a->slotIdx);
         fmt = g_AtelStackIdPcFmt;
         id = a->id;
         a2 = AtelGetBindPCOffset(a, b);
-        func_002EF240(fmt, id, a2);
+        printf(fmt, id, a2);
         AtelReportError(a, 2);
         return 0.0f;
     }
@@ -1107,9 +1107,9 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
         int m = Ch_GetFieldMode(a->character);
         if (m != 0) {
             if (m == 2) {
-                float sx = func_002E89C0(st->movePitch) * spd;
+                float sx = sinf(st->movePitch) * spd;
 
-                spd *= func_002E8648(st->movePitch);
+                spd *= cosf(st->movePitch);
                 Ch_SetVelY(a->character, sx);
             }
         } else {
@@ -1117,16 +1117,16 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
             case ATEL_MOVE_XYZ:
             case ATEL_MOVE_ACCEL_XYZ: {
                 float sx;
-                sx = func_002E89C0(st->movePitch) * spd;
-                spd *= func_002E8648(st->movePitch);
+                sx = sinf(st->movePitch) * spd;
+                spd *= cosf(st->movePitch);
                 Ch_SetVelY(a->character, sx);
                 break;
             }
             case ATEL_MOVE_SPLINE:
             case ATEL_MOVE_SPLINE_ALT: {
                 float sx;
-                spd *= func_002E8648(st->movePitch);
-                sx = func_002E89C0(st->movePitch) * spd;
+                spd *= cosf(st->movePitch);
+                sx = sinf(st->movePitch) * spd;
                 spd *= 10.0f;
                 Ch_SetVelY(a->character, sx * 10.0f);
                 break;
@@ -1409,8 +1409,8 @@ void Atel_CheckBoxTouch(Actor *a, ActorBind *op)
         cur_y = st2->y;
         cur_z = st2->z;
     }
-    s = func_002E89C0(angle);
-    c = func_002E8648(angle);
+    s = sinf(angle);
+    c = cosf(angle);
     prev_x -= sx;
     prev_z -= sz;
     cur_x -= sx;
@@ -1541,15 +1541,15 @@ void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *target)
     hz = st->pose.box.halfDepth;
     halfHeight = st->halfHeight;
     cur_x -= t;
-    p1 = func_002E8648(angle) * prev_x;
-    t = p1 - func_002E89C0(angle) * prev_z;
-    p2 = func_002E89C0(angle) * prev_x;
+    p1 = cosf(angle) * prev_x;
+    t = p1 - sinf(angle) * prev_z;
+    p2 = sinf(angle) * prev_x;
     prev_x = t;
-    prev_z = p2 + func_002E8648(angle) * prev_z;
-    p3 = func_002E8648(angle) * cur_x;
-    t = p3 - func_002E89C0(angle) * cur_z;
-    p4 = func_002E89C0(angle) * cur_x;
-    p4 = p4 + func_002E8648(angle) * cur_z;
+    prev_z = p2 + cosf(angle) * prev_z;
+    p3 = cosf(angle) * cur_x;
+    t = p3 - sinf(angle) * cur_z;
+    p4 = sinf(angle) * cur_x;
+    p4 = p4 + cosf(angle) * cur_z;
     a->flags34.w &= ~ATEL_TRIGGER_DIRTY;
     code1 = 0;
     if (prev_x >= hx) {
@@ -1857,7 +1857,7 @@ int AtelAllowSignalDefault(void) {
     return 1;
 }
 
-int Script_OpReqSw(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunning)
+int Script_OpReqSw(u8 op, Actor *a, ActorBind *bind, ScriptCtx *ctx, int unusedRunning)
 {
     int ok = 1;
     int x, y, z;
@@ -1893,17 +1893,17 @@ int Script_OpReqSw(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunn
     }
     AtelPushStackInteger(a, ctx, res);
     if (res) {
-        s16 *v = r->v;
+        AtelOpState *slot = &bind->pending;
 
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-        r->valid = 1;
+        slot->signal.entry = x;
+        slot->signal.actor = y;
+        slot->signal.level = z;
+        bind->waitKind = 1;
     }
     return 0;
 }
 
-int Script_OpReqEw(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunning)
+int Script_OpReqEw(u8 op, Actor *a, ActorBind *bind, ScriptCtx *ctx, int unusedRunning)
 {
     int ok = 1;
     int x, y, z;
@@ -1939,12 +1939,12 @@ int Script_OpReqEw(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunn
     }
     AtelPushStackInteger(a, ctx, res);
     if (res) {
-        s16 *v = r->v;
+        AtelOpState *slot = &bind->pending;
 
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-        r->valid = 1;
+        slot->signal.entry = x;
+        slot->signal.actor = y;
+        slot->signal.level = z;
+        bind->waitKind = 1;
     }
     return 0;
 }
@@ -2661,7 +2661,7 @@ check_wait:
     case 0x4C:
     case 0x4D:
     case 0x4E:
-        running = Script_OpReqSw(op, a, (OpRes1406 *)bind, ctx, running);
+        running = Script_OpReqSw(op, a, bind, ctx, running);
         a->flags34.w = (a->flags34.w & ~0x1C00) | 0x800;
         break;
     case 0x3B: {
@@ -2693,7 +2693,7 @@ check_wait:
     case 0x51:
     case 0x52:
     case 0x53:
-        running = Script_OpReqEw(op, a, (OpRes1406 *)bind, ctx, running);
+        running = Script_OpReqEw(op, a, bind, ctx, running);
         a->flags34.w = (a->flags34.w & ~0x1C00) | 0x800;
         break;
     case 0x78: {

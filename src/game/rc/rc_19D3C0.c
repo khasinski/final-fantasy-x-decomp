@@ -16,7 +16,7 @@ void rcDummyLinkRefs(void)
 {
     Tim2Img a;
     RsdData b;
-    W3Obj20 d;
+    RcBBox d;
     Vec4 c;
     W3ObjBig e;
 

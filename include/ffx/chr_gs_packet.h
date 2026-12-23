@@ -94,7 +94,7 @@ typedef struct ChrTextureUpload {
     /* 0x66 */ u16 blocks;
     /* 0x68 */ s16 fixedBase;
     /* 0x6A */ u16 tbp;
-    /* 0x6C */ union { int i; u16 h; } n; /* DEBT(TYPE): written as int, read back as u16 */
+    /* 0x6C */ int clutBlocks; /* set by Ch_TextureSetClut only */
 } ChrTextureUpload;
 
 void Sg_GsloadSetBase(ChrTextureUpload *t);
@@ -152,9 +152,9 @@ void Atel_CalcSpline3(float *out, ScriptSpline *path, float f); /* same as q1.h 
 int Math_InRadius(float w, float x, float y, float z);
 float Math_WrapAngle(float a);
 float Math_MinAbs(float a, float b);
-void Atel_SetSpriteColor(int v, int b, int c, int d); /* DEBT(TYPE): asm (c_14C478); argument roles unknown */
+void Atel_SetSpriteColor(int i, int r, int g, int b);
 
-void Math_PolarToVector(float *out, float a, float b, float c); /* DEBT(TYPE): asm, argument roles from the caller */
+void Math_PolarToVector(float *out, float a, float b, float c);
 
 float sqrtf(float x); /* libm, linked at 0x2E9708 */
 void Script_GetWorkerPos(int id, float *px, float *py, float *pz);

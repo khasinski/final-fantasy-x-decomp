@@ -5,8 +5,8 @@
 #include "ffx/menu_caption.h"
 #include "ffx/yi_snd_req.h"
 
-char *func_002F0458(char *s, int c);
-char *func_002F0DD0(char *s, int c);
+char *strchr(char *s, int c);
+char *strrchr(char *s, int c);
 
 
 void yiDumpVu1Mem(void)
@@ -17,11 +17,11 @@ void yiDumpVu1Mem(void)
     func_002DA610(0, 0);
     sceGsSyncV(0);
     for (i = 0; i < 0x400; i++) {
-        func_002EF240(g_YiDumpVu1AddrFmt, i, i);
-        func_002EF240(g_YiDumpVu1WordFmt, *p++);
-        func_002EF240(g_YiDumpVu1WordFmt, *p++);
-        func_002EF240(g_YiDumpVu1WordFmt, *p++);
-        func_002EF240(g_YiDumpVu1LastWordFmt, *p++);
+        printf(g_YiDumpVu1AddrFmt, i, i);
+        printf(g_YiDumpVu1WordFmt, *p++);
+        printf(g_YiDumpVu1WordFmt, *p++);
+        printf(g_YiDumpVu1WordFmt, *p++);
+        printf(g_YiDumpVu1LastWordFmt, *p++);
         if ((i & 0xF) == 0) {
             sceGsSyncV(0);
         }
@@ -36,9 +36,9 @@ void yiDumpVu1Code(void)
     func_002DA610(0, 0);
     sceGsSyncV(0);
     for (i = 0; i < 0x800; i++) {
-        func_002EF240(g_YiDumpVu1AddrFmt, i, i);
-        func_002EF240(g_YiDumpVu1WordFmt, *p++);
-        func_002EF240(g_YiDumpVu1CodeFmt, *p++);
+        printf(g_YiDumpVu1AddrFmt, i, i);
+        printf(g_YiDumpVu1WordFmt, *p++);
+        printf(g_YiDumpVu1CodeFmt, *p++);
         if ((i & 0xF) == 0) {
             sceGsSyncV(0);
         }
@@ -215,9 +215,9 @@ void yiSplitPath(char *path, char *dir, char *base, char *ext)
     char *dot;
     char saved;
 
-    sep = func_002F0DD0(path, '/');
+    sep = strrchr(path, '/');
     if (sep == 0) {
-        sep = func_002F0458(path, ':');
+        sep = strchr(path, ':');
     }
     if (sep == 0) {
         sep = path;
@@ -229,14 +229,14 @@ void yiSplitPath(char *path, char *dir, char *base, char *ext)
         if (dir != 0) {
             saved = *sep;
             *sep = 0;
-            func_002F072C(dir, path);
+            strcpy(dir, path);
             *sep = saved;
         }
     }
-    dot = func_002F0DD0(sep, '.');
+    dot = strrchr(sep, '.');
     if (dot == 0) {
         if (base != 0) {
-            func_002F072C(base, sep);
+            strcpy(base, sep);
         }
         if (ext != 0) {
             *ext = 0;
@@ -244,11 +244,11 @@ void yiSplitPath(char *path, char *dir, char *base, char *ext)
     } else {
         *dot = 0;
         if (base != 0) {
-            func_002F072C(base, sep);
+            strcpy(base, sep);
         }
         *dot = '.';
         if (ext != 0) {
-            func_002F072C(ext, dot);
+            strcpy(ext, dot);
         }
     }
 }
@@ -256,7 +256,7 @@ void yiSplitPath(char *path, char *dir, char *base, char *ext)
 void yiStrToLower(char *s)
 {
     while (*s != 0) {
-        *s = func_002F2110(*s);
+        *s = tolower(*s);
         s++;
     }
 }
@@ -264,7 +264,7 @@ void yiStrToLower(char *s)
 void yiStrToUpper(char *s)
 {
     while (*s != 0) {
-        *s = func_002F2130(*s);
+        *s = toupper(*s);
         s++;
     }
 }

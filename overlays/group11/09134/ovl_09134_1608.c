@@ -1,179 +1,81 @@
-#include "transform_node_init.h"
+#include "ego_init.h"
 
-extern void firaga_task(void);
-extern void EgoTask_init(void *msg);
-extern void EgoTaskTag_push_back(void *msg);
-extern void fn_ovl_3258(void *msg);
-extern void fn_ovl_6cb0(void *msg);
-extern void fn_ovl_2fb8(void *msg);
-extern void fn_ovl_9420(ComponentTransformInit *msg);
-extern void fn_ovl_b580(void *msg);
-extern void fn_ovl_ad10(void *msg);
-extern void fn_ovl_acd8(void *msg);
+extern void firaga_task(EgoTaskCall *);
 extern void fn_ovl_5ff8(void *msg);
 extern void EgoBgVal_start_fade(void *msg);
 
-extern u8 g_ovl_dat_9c0[];
-extern u8 g_ovl_dat_cb0[];
+typedef struct {
+    u8 pad00[0x30];
+    float f30, f34, f38;
+    u8 pad3C[0x24];
+    float f60, f64, f68, f6C;
+} Ovl9130Light;
+
+extern EgoTaskTag g_ovl_dat_9c0;
+extern EgoChr g_ovl_dat_cb0;
 extern u8 g_ovl_b_608;
-extern u8 g_ovl_dat_9d8[];
-extern u8 g_ovl_dat_7b0[];
-extern u8 g_ovl_dat_a60[];
-extern void *g_ovl_ptr_d94c;
-extern u8 g_ovl_dat_9f8[];
-extern u8 g_ovl_dat_d920[];
-extern void *g_ovl_ptr_5f0;
-extern u8 g_ovl_dat_c40[];
-extern u8 g_ovl_dat_d50[];
+extern EgoNode g_ovl_dat_9d8;
+extern EgoStdMat g_ovl_dat_7b0;
+extern EgoIVec g_ovl_dat_a60;
+extern EgoPartRes *g_ovl_ptr_d94c;
+extern EgoNode g_ovl_dat_9f8;
+extern struct HeapMgr g_ovl_dat_d920;
+extern struct Oef2Hdr *g_ovl_ptr_5f0;
+extern EgoSe g_ovl_dat_c40[2];
+extern Ovl9130Light g_ovl_dat_d50;
 
 typedef struct {
-    void *a;
-    void *b;
-    int c;
-    u8 d;
-    u8 pad[3];
-} Msg3258;
-
-typedef struct {
-    void *a;
-    void *b;
-    float c;
-} Msg6128;
-
-typedef struct {
-    u8 pad00[0x20];
-    u8 b20[0x100];
-    u8 b120[0x20];
-    u8 b140[0x10];
-    u8 b150[0x20];
-    float f170;
-    float f174;
-    float f178;
-    float f17C;
-    u8 b180[0x150];
-    int w2D0;
-    u16 h2D4;
+    EgoTask task;       /* 0x00 */
+    u8 pad18[8];
+    EgoNdPart part;     /* 0x20 */
+    EgoVec pos;         /* 0x120 */
+    EgoVec scl;         /* 0x150 */
+    EgoStdMat mat;      /* 0x180 */
+    int w2D0;           /* 0x2D0 */
+    u16 h2D4;           /* 0x2D4 */
 } Ovl9130Eff;
 
+static __inline__ void init_bg(Ovl9130Light *obj, EgoNode *parent) {
+    struct { Ovl9130Light *obj; EgoNode *parent; } m;
+    m.obj = obj; m.parent = parent;
+    fn_ovl_5ff8(&m);
+}
+static __inline__ void fade_bg(Ovl9130Light *obj, int mode, float rate) {
+    struct { Ovl9130Light *obj; int mode; float rate; } m;
+    m.obj = obj; m.mode = mode; m.rate = rate;
+    EgoBgVal_start_fade(&m);
+}
+
 void firaga_start(Ovl9130Eff *eff) {
-    ComponentCommandBuffer message;
-    ComponentTransformInit *transform;
-    u8 *p336 = eff->b150;
-    u8 *p288 = eff->b120;
-    u8 *p384 = eff->b180;
-    u8 *pcb0;
-    u8 *p9d8;
-    u8 *p9f8;
-    u8 *pc40;
-    u8 *pd50;
-
-    message.words[0] = eff;
-    message.words[1] = (void *)firaga_task;
-    message.words[2] = eff;
-    EgoTask_init(message.words);
-
-    message.words[0] = g_ovl_dat_9c0;
-    message.words[1] = eff;
-    EgoTaskTag_push_back(message.words);
+    ego_task_init(&eff->task, firaga_task, eff);
+    ego_task_push_back(&g_ovl_dat_9c0, &eff->task);
 
     eff->w2D0 = 0;
     eff->h2D4 = 0;
 
-    pcb0 = g_ovl_dat_cb0;
-    p9d8 = g_ovl_dat_9d8;
-    ((Msg3258 *)message.words)->a = pcb0;
-    ((Msg3258 *)message.words)->b = p9d8;
-    ((Msg3258 *)message.words)->c = g_ovl_b_608;
-    ((Msg3258 *)message.words)->d = 0;
-    fn_ovl_3258(message.words);
+    ego_chr_init(&g_ovl_dat_cb0, &g_ovl_dat_9d8, g_ovl_b_608, 0);
 
-    message.words[0] = p288;
-    message.words[1] = p9d8;
-    fn_ovl_6cb0(message.words);
+    ego_vec_init(&eff->pos, &g_ovl_dat_9d8);
+    ego_chr_get_optpos17_grounded(&g_ovl_dat_cb0, &eff->pos.v, 0);
 
-    message.words[0] = pcb0;
-    message.words[1] = eff->b140;
-    message.words[2] = 0;
-    fn_ovl_2fb8(message.words);
+    ego_vec_init(&eff->scl, &g_ovl_dat_9d8);
+    eff->scl.v.x = 1.0f;
+    eff->scl.v.y = 1.0f;
+    eff->scl.v.z = 1.0f;
+    eff->scl.v.w = 0.9f;
+    ego_std_mat_init(&eff->mat, &g_ovl_dat_9d8, &g_ovl_dat_7b0, &eff->pos, &g_ovl_dat_a60, &eff->scl);
 
-    message.words[0] = p336;
-    message.words[1] = p9d8;
-    fn_ovl_6cb0(message.words);
+    ego_part_init(&eff->part, &g_ovl_dat_9f8, &eff->mat, g_ovl_ptr_d94c, &g_ovl_dat_d920, 0);
 
-    {
-        float unit = 1.0f;
-        void *p7b0 = g_ovl_dat_7b0;
-        float scale = 0.9f;
-        void *pa60 = g_ovl_dat_a60;
-        ComponentTransformInit *init;
-        /* DEBT(ORDER): Load both scale values before filling the transform command. */
-        __asm__("" : "+f"(scale) : "f"(unit));
-        message.setup.transform.object = (ComponentTransformNode *)p384;
-        init = &message.setup.transform;
-        /* DEBT(ORDER): Store the object before preparing the remaining component pointers. */
-        __asm__("" : "+r"(p7b0), "+r"(pa60), "+f"(unit) : "r"(init), "m"(message.setup.transform.object));
-        eff->f178 = unit;
-        /* DEBT(ORDER): Store the third scale component before passing the command pointer. */
-        __asm__("" : "+r"(init));
-        {
-            ComponentTransformInit *argument = init;
-            /* DEBT(ORDER): Keep the fourth component live through the argument copy. */
-            __asm__("" : "+f"(scale) : "r"(argument));
-            *(volatile float *)&eff->f17C = scale;
-            *(void *volatile *)&init->componentData = p7b0;
-            *(void *volatile *)&init->rotation = pa60;
-            *(void *volatile *)&message.setup.transform.scale = p336;
-            *(volatile float *)&eff->f170 = unit;
-            *(volatile float *)&eff->f174 = unit;
-            *(void *volatile *)&init->parent = p9d8;
-            message.setup.transform.position = p288;
-            transform = argument;
-        }
-    }
-    fn_ovl_9420(transform);
+    ego_se_init(&g_ovl_dat_c40[0], &g_ovl_dat_9d8, &eff->mat, &eff->pos, g_ovl_ptr_5f0, 0);
 
-    p9f8 = g_ovl_dat_9f8;
-    message.words[0] = eff->b20;
-    message.words[1] = p9f8;
-    message.words[2] = p384;
-    message.words[3] = g_ovl_ptr_d94c;
-    message.words[4] = g_ovl_dat_d920;
-    message.words[5] = 0;
-    fn_ovl_b580(message.words);
+    ego_se_init(&g_ovl_dat_c40[1], &g_ovl_dat_9d8, &eff->mat, &eff->pos, g_ovl_ptr_5f0, 1);
+    ego_se_start(&g_ovl_dat_c40[1], 0);
 
-    pc40 = g_ovl_dat_c40;
-    message.words[0] = pc40;
-    message.words[1] = p9d8;
-    message.words[2] = p384;
-    message.words[3] = p288;
-    message.words[4] = g_ovl_ptr_5f0;
-    message.words[5] = 0;
-    fn_ovl_ad10(message.words);
+    init_bg(&g_ovl_dat_d50, &g_ovl_dat_9f8);
 
-    pc40 += 56;
-    message.words[0] = pc40;
-    message.words[1] = p9d8;
-    message.words[2] = p384;
-    message.words[3] = p288;
-    message.words[4] = g_ovl_ptr_5f0;
-    message.words[5] = (void *)1;
-    fn_ovl_ad10(message.words);
-
-    message.words[0] = pc40;
-    message.words[1] = 0;
-    fn_ovl_acd8(message.words);
-
-    pd50 = g_ovl_dat_d50;
-    message.words[0] = pd50;
-    message.words[1] = p9f8;
-    fn_ovl_5ff8(message.words);
-
-    *(float *)(pd50 + 48) = *(float *)(pd50 + 96) = 0.5f;
-    *(float *)(pd50 + 56) = *(float *)(pd50 + 100) = *(float *)(pd50 + 104) = *(float *)(pd50 + 108) = 1.0f / 3.0f;
-    *(float *)(pd50 + 52) = 1.0f / 3.0f;
-
-    ((Msg6128 *)message.words)->a = pd50;
-    ((Msg6128 *)message.words)->b = 0;
-    ((Msg6128 *)message.words)->c = 0.1f;
-    EgoBgVal_start_fade(message.words);
+    g_ovl_dat_d50.f30 = g_ovl_dat_d50.f60 = 0.5f;
+    g_ovl_dat_d50.f38 = g_ovl_dat_d50.f64 = g_ovl_dat_d50.f68 = g_ovl_dat_d50.f6C = 1.0f / 3.0f;
+    g_ovl_dat_d50.f34 = 1.0f / 3.0f;
+    fade_bg(&g_ovl_dat_d50, 0, 0.1f);
 }

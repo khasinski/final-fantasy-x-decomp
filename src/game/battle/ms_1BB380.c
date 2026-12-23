@@ -80,8 +80,8 @@ int MsMergeDamage(int a, int b) {
                 continue;
             }
             acc = s->ent[s->count - 1];
-            acc.b2 = 0;
-            acc.b4 = 0;
+            acc.effectFlags = 0;
+            acc.appliedFlag80 = 0;
             acc.hitFlags = 0;
             acc.originalHitFlags = 0;
             acc.baseDamage = 0;
@@ -91,8 +91,8 @@ int MsMergeDamage(int a, int b) {
             f = 1;
             for (k = s->first; k < s->count; k++) {
                 e = &s->ent[k];
-                acc.b2 |= e->b2;
-                acc.b4 |= e->b4;
+                acc.effectFlags |= e->effectFlags;
+                acc.appliedFlag80 |= e->appliedFlag80;
                 acc.baseDamage += e->baseDamage;
                 acc.hitFlags |= e->hitFlags;
                 acc.value[0] += e->value[0];
@@ -100,14 +100,14 @@ int MsMergeDamage(int a, int b) {
                 acc.value[1] += e->value[1];
                 acc.value[2] += e->value[2];
                 n++;
-                if (e->b1 == 0 && f == 1) {
+                if (e->hitKind == 0 && f == 1) {
                     f = 0;
                 }
-                if (e->b1 == 2) {
+                if (e->hitKind == 2) {
                     f = 2;
                 }
             }
-            acc.b1 = f;
+            acc.hitKind = f;
             s->ent[s->first] = acc;
             s->count = s->first + 1;
         }
@@ -264,8 +264,8 @@ int MsGetDamageResult(int a, int b, int *outA, int *outB, int *outC) {
                 n++;
             }
             y = s->ent[k].originalHitFlags;
-            r = s->ent[k].b0;
-            x = s->ent[k].b2;
+            r = s->ent[k].result;
+            x = s->ent[k].effectFlags;
         }
     }
     if (outA) {
@@ -290,7 +290,7 @@ int MsGetDamageLimit(int arg, int other) {
         for (i = 0; i < 2; i++) {
             BtlDamageSlot *e = &c->damage[i];
             if (e->id == id && e->sub == k) {
-                r = e->b15;
+                r = e->limitMode;
                 break;
             }
         }
@@ -496,8 +496,8 @@ BattleCtbEntry *MsGetRomCTBbase(int a) {
 }
 
 BattleUpgrade *MsGetRomSummonGrow(s32 *out) {
-    int v = MsGetExcelDataNum(D_003172F0.p90, 0);
-    BattleUpgrade *r = MsGetExcelData(0, D_003172F0.p90, 0);
+    int v = MsGetExcelDataNum(D_003172F0.summonGrowTable, 0);
+    BattleUpgrade *r = MsGetExcelData(0, D_003172F0.summonGrowTable, 0);
     if (out != 0) {
         *out = v;
     }
@@ -505,8 +505,8 @@ BattleUpgrade *MsGetRomSummonGrow(s32 *out) {
 }
 
 BattleUpgrade *MsGetRomKaizou(s32 *out) {
-    int v = MsGetExcelDataNum(D_003172F0.p94, 0);
-    BattleUpgrade *r = MsGetExcelData(0, D_003172F0.p94, 0);
+    int v = MsGetExcelDataNum(D_003172F0.kaizouTable, 0);
+    BattleUpgrade *r = MsGetExcelData(0, D_003172F0.kaizouTable, 0);
     if (out != 0) {
         *out = v;
     }

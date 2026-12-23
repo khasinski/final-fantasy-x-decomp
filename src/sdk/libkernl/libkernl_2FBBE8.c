@@ -263,7 +263,7 @@ void _sceFs_Rcv_Intr(void *packet, void *context) {
     __builtin_memcpy(&hdr.result, UNCACHED(&p->result), 4);
     __builtin_memcpy(&hdr.resultSize, UNCACHED(&p->resultSize), 4);
     if (hdr.sema >= 0) {
-        func_002EEF1C(hdr.result, UNCACHED(p + 1), hdr.resultSize);
+        memcpy(hdr.result, UNCACHED(p + 1), hdr.resultSize);
     }
     switch (hdr.cmd) {
     case 2: {
@@ -300,7 +300,7 @@ void _sceFs_Rcv_Intr(void *packet, void *context) {
         if (len > 0x400) {
             len = 0x400;
         }
-        func_002EEF1C(dst, UNCACHED(&g_FioCompletionData.variable.bytes), len);
+        memcpy(dst, UNCACHED(&g_FioCompletionData.variable.bytes), len);
         break;
     }
     }
@@ -417,8 +417,8 @@ int _fs_version(void)
     u8 *cur = g_FioVersion;
     int ret = 0;
 
-    if (func_002EEE88(cur, ver, 4) != 0 && func_002EEE88(cur, g_SceFsVersionString, 4) != 0) {
-        ret = func_002EEE88(ver, g_SceFsVersionString, 4) != 0;
+    if (memcmp(cur, ver, 4) != 0 && memcmp(cur, g_SceFsVersionString, 4) != 0) {
+        ret = memcmp(ver, g_SceFsVersionString, 4) != 0;
     }
     return ret;
 }
@@ -426,7 +426,7 @@ int _fs_version(void)
 int sceFsReset(void)
 {
     g_SceFsInitFlag = 0;
-    func_002EF0D0(g_FioVersion, 0, 4);
+    memset(g_FioVersion, 0, 4);
     return 0;
 }
 
@@ -870,7 +870,7 @@ s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5) {
     if (arg2 == NULL) {
         pkt->arglen = 0U;
     } else {
-        func_002EEF1C(pkt->arg, arg2, arg3);
+        memcpy(pkt->arg, arg2, arg3);
     }
     pkt->fd = slot->fd;
     pkt->cmd = arg1;

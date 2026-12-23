@@ -6,26 +6,26 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-W3Pair *rcdtChunkNew(void) {
-    W3Pair *p = _rcAlloc(8, g_RcdtChunkSrcFileName, 0x11);
+RcdtChunk *rcdtChunkNew(void) {
+    RcdtChunk *p = _rcAlloc(8, g_RcdtChunkSrcFileName, 0x11);
 
     rcdtChunkInit(p);
     return p;
 }
 
-void rcdtChunkDelete(W3Pair *p)
+void rcdtChunkDelete(RcdtChunk *p)
 {
     rcdtChunkFini(p);
     _rcFree(p);
 }
 
-void rcdtChunkInit(W3Pair *p)
+void rcdtChunkInit(RcdtChunk *p)
 {
     p->ptr = 0;
     p->size = 0;
 }
 
-void rcdtChunkFini(W3Pair *p)
+void rcdtChunkFini(RcdtChunk *p)
 {
     if (p->ptr != 0) {
         _rcFree(p->ptr);
@@ -33,19 +33,19 @@ void rcdtChunkFini(W3Pair *p)
     }
 }
 
-void rcdtChunkSet(W3Pair *p, void *ptr, int size)
+void rcdtChunkSet(RcdtChunk *p, void *ptr, int size)
 {
     p->ptr = ptr;
     p->size = size;
 }
 
-void rcdtChunkSetBin(W3Pair *p, void *ptr)
+void rcdtChunkSetBin(RcdtChunk *p, void *ptr)
 {
     p->ptr = ptr;
     p->size = 0x7FFFFFFF;
 }
 
-int rcdtChunkLoadFromFile(W3Pair *p, char *file)
+int rcdtChunkLoadFromFile(RcdtChunk *p, char *file)
 {
     int fd;
     int size;
@@ -69,7 +69,7 @@ int rcdtChunkLoadFromFile(W3Pair *p, char *file)
     return ok;
 }
 
-u8 *rcdtChunkGetBegin(W3Pair *p)
+u8 *rcdtChunkGetBegin(RcdtChunk *p)
 {
     return p->ptr;
 }

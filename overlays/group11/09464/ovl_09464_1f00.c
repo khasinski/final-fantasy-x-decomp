@@ -1,44 +1,14 @@
 #include "effect.h"
-
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    void *task;
-    Work09464 *work;
-} EffectContext;
 
-typedef struct {
-    u8 pad00[0x20];
-    u32 w20;
-    u32 w24;
-    u32 w28;
-} Data880_09464_1f00;
-
-extern void *D_01B00410;
-extern u8 D_01B00540[];
-extern Data880_09464_1f00 D_01B00880;
-extern u_long128 D_01B00A80;
-extern u8 D_01B00E50[];
-
-extern void func_01B0C4E8(void *);
-
-void ronso_seed_cannon_shot_task(EffectContext *ctx)
+void ronso_seed_cannon_shot_task(EgoTaskCall *call)
 {
-    u32 pad00[12];
-    union {
-        void *m30[6];
-        struct {
-            u32 pad[4];
-            void *m40[6];
-        } s40;
-    } u;
-    void *m60;
-    void *m64;
-    Work09464 *w = ctx->work;
-
+    EgoFloat4 unused[3]; /* DEBT(PADDING): 48 bytes of the stack, nothing uses them */
+    Work09464 *w = call->context;
     EffectMotion *motion = &w->motion;
 
-    w->elapsed += (1.0f / 30.0f);
+    w->elapsed += 1.0f / 30.0f;
     if (w->elapsed >= 3.0f) {
         w->phase = 2;
     }
@@ -50,106 +20,28 @@ void ronso_seed_cannon_shot_task(EffectContext *ctx)
         }
         /* fallthrough */
     case 1:
-        {
-            void **p = u.m30;
-            u8 *finalPosition = w->finalPosition.node;
-            /* DEBT(REG): Keep the node table live across the final model and effect calls. */
-            register u8 *d7f8 __asm__("$18") = D_01B007F8;
-            u8 *finalRotation;
-            u8 *finalModel;
-
-            p[0] = finalPosition;
-            p[1] = d7f8;
-            func_01B06E18(p);
-
-            finalRotation = w->finalRotation;
-            finalModel = w->finalModel;
-            p[0] = finalRotation;
-            {
-                u_long128 *qa = &D_01B00A80;
-                p[1] = d7f8;
-                w->finalPosition.value.quad = *qa;
-            }
-            func_01B08E80(p);
-
-            {
-                /* DEBT(REG): Read the three angles before the model call reuses this register. */
-                register Data880_09464_1f00 *d880 __asm__("$5") = &D_01B00880;
-                u8 *d5d0 = D_01B005D0;
-                /* DEBT(REG): Keep the scale node live while the rotation is updated. */
-                register VectorNode *dc70 __asm__("$7") = &D_01B00C70;
-                void **p2 = u.s40.m40;
-                w->finalAngles[0] = d880->w20;
-                u.s40.m40[3] = finalPosition;
-                {
-                    u32 t = d880->w24;
-                    u.s40.m40[0] = finalModel;
-                    t += 0x8000;
-                    p2[2] = d5d0;
-                    w->finalAngles[1] = t;
-                }
-                u.s40.m40[4] = finalRotation;
-                p2[5] = dc70;
-                p2[1] = d7f8;
-                w->finalAngles[2] = d880->w28;
-                func_01B0AB38(p2);
-            }
-
-            {
-                /* DEBT(REG): Preserve the resource pointer while constructing the effect arguments. */
-                register void *fc __asm__("$6") = D_01B0F7A4;
-                u8 *finalEffect;
-                /* DEBT(REG): Prepare the effect table alongside the resource pointer. */
-                register u8 *f6d0 __asm__("$5");
-                p[1] = D_01B00818;
-                finalEffect = w->finalEffect;
-                f6d0 = D_01B0F778;
-                u.m30[0] = finalEffect;
-                u.m30[2] = finalModel;
-                u.m30[3] = fc;
-                p[4] = f6d0;
-                u.m30[5] = (void *)0;
-                func_01B0D3C0(p);
-            }
-
-            TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00410, 5, 0));
-
-            {
-                /* DEBT(REG): Keep the resource handle across the velocity reversal. */
-                register void *d410 __asm__("$6") = D_01B00410;
-                u8 *b20 = D_01B00B20;
-                u8 *d540 = D_01B00540;
-                /* DEBT(REG): Load the mode before filling the descriptor arguments. */
-                register s32 one __asm__("$5") = 1;
-                /* DEBT(REG): Retain the descriptor for the following reset call. */
-                register u8 *e50 __asm__("$17") = D_01B00E50;
-                motion->velocity[0] *= -0.2f;
-                motion->velocity[2] *= -0.2f;
-                p[1] = d7f8;
-                p[2] = b20;
-                p[3] = d540;
-                u.m30[4] = d410;
-                ((struct { void *p[5]; s32 mode; } *)p)->mode = one;
-                u.m30[0] = e50;
-                func_01B0CB50(p);
-
-                u.m30[0] = e50;
-                u.m30[1] = (void *)0;
-                func_01B0CB18(p);
-            }
-
-            MsSetDamage(D_01B00418, -5, 0);
-            w->phase = 2;
-        }
+        ego_vec_init(&w->hitPosition, &D_01B007F8);
+        *(u_long128 *)&w->hitPosition.v = *(u_long128 *)&D_01B00A60.v;
+        ego_ivec_init(&w->hitRotation, &D_01B007F8);
+        w->hitRotation.v.x = D_01B00880.base.v.x;
+        w->hitRotation.v.y = D_01B00880.base.v.y + 0x8000;
+        w->hitRotation.v.z = D_01B00880.base.v.z;
+        ego_std_mat_init(&w->hitTransform, &D_01B007F8, &D_01B005D0, &w->hitPosition, &w->hitRotation, &D_01B00C70);
+        ego_part_init(&w->hitEffect, &D_01B00818, &w->hitTransform, D_01B0F7A4, &D_01B0F778, 0);
+        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00410, 5, 0));
+        motion->velocity.x *= -0.2f;
+        motion->velocity.z *= -0.2f;
+        ego_se_init(&D_01B00DE0[2], &D_01B007F8, &D_01B00B20, &D_01B00540, D_01B00410, 1);
+        ego_se_start(&D_01B00DE0[2], 0);
+        MsSetDamage(D_01B00418, -5, 0);
+        w->phase = 2;
         break;
     case 2:
         if (w->motion.finished != 0) {
-            w->alpha -= 0x10;
-            if (w->alpha == 0) {
-                m60 = w->sprite;
-                func_01B0C4E8(&m60);
-                m64 = ctx->task;
-                EgoListItm_unlink(&m64);
+            w->mesh.alpha -= 0x10;
+            if (w->mesh.alpha == 0) {
+                ego_omd_detach(&w->mesh);
+                ego_task_unlink(call->task);
             }
         }
         break;

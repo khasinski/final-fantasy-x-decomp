@@ -23,7 +23,7 @@ extern char D_01B04720[];
 extern u_long128 D_01B06340;
 
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
-extern int func_002EF240(const char *, ...);
+extern int printf(const char *, ...);
 extern void effect_debug_pad_transform_ctrl(void *, int, int);
 extern void effect_debug_line_pkt_alloc(void);
 extern void effect_debug_line_pkt_free(void);
@@ -55,7 +55,7 @@ void debug_print_vec4_array(float (*m)[4], int n)
     int i;
 
     for (i = 0; i < n; i++, m++) {
-        func_002EF240(D_01B046E0, (*m)[0], (*m)[1], (*m)[2], (*m)[3], i);
+        printf(D_01B046E0, (*m)[0], (*m)[1], (*m)[2], (*m)[3], i);
     }
 }
 

@@ -174,7 +174,7 @@ s32 PowerOffCB(void)
     g_SceCdPowerOffBusy = 1;
     DIntr();
     sceSifAddCmdHandler(0x80000012U, _sceCd_Poff_Intr, 0);
-    CALL_EIntr_INT();
+    EIntr();
     g_SceCdPowerOffBusy = 0;
     g_SceCdPowerOffHandlerState = 1;
     return 1;
@@ -625,7 +625,7 @@ int sceCdMmode(int a)
     return r;
 }
 
-int sceCdRead(int lbn, int sectors, void *buf, R7CdMode *mode)
+int sceCdRead(int lbn, int sectors, void *buf, sceCdRMode *mode)
 {
     R7CdRead *req = &g_SceCdReadRequest;
     int size;

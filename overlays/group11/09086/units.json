@@ -1454,7 +1454,10 @@
       "fn_01b12760": "0x01B12760",
       "fn_01b14740": "0x01B14740",
       "fn_01b14778": "0x01B14778",
-      "EgoListItm_unlink": "0x01B16040"
+      "EgoListItm_unlink": "0x01B16040",
+      "EgoStdMat_init": "0x01B12760",
+      "EgoSe_init": "0x01B14778",
+      "EgoSe_start": "0x01B14740"
     },
     "container_layouts": [
       {
@@ -1486,7 +1489,10 @@
           "fn_01b12760": "0x01B12760",
           "fn_01b14740": "0x01B14740",
           "fn_01b14778": "0x01B14778",
-          "EgoListItm_unlink": "0x01B16040"
+          "EgoListItm_unlink": "0x01B16040",
+          "EgoStdMat_init": "0x01B12760",
+          "EgoSe_init": "0x01B14778",
+          "EgoSe_start": "0x01B14740"
         }
       }
     ]
@@ -1523,7 +1529,10 @@
       "EgoCamMat_init": "0x01B0A180",
       "EgdBlur_init_zero_flag": "0x01B08538",
       "EgdBlur2_init": "0x01B08A08",
-      "fn_01b0e8e8": "0x01B0E8E8"
+      "fn_01b0e8e8": "0x01B0E8E8",
+      "EgoVec_init": "0x01B0F5A0",
+      "EgoIVec_init": "0x01B11310",
+      "EgoStdMat_init": "0x01B12760"
     },
     "container_layouts": [
       {
@@ -1553,7 +1562,10 @@
           "EgoCamMat_init": "0x01B0A180",
           "EgdBlur_init_zero_flag": "0x01B08538",
           "EgdBlur2_init": "0x01B08A08",
-          "fn_01b0e8e8": "0x01B0E8E8"
+          "fn_01b0e8e8": "0x01B0E8E8",
+          "EgoVec_init": "0x01B0F5A0",
+          "EgoIVec_init": "0x01B11310",
+          "EgoStdMat_init": "0x01B12760"
         }
       }
     ]

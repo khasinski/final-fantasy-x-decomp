@@ -25,7 +25,7 @@ s32 *Sg_GetLightDirMatrix(void)
     return &g_SgLightDirMatrix;
 }
 
-V128 *Sg_GetLightPos(s32 unused, V128 *dst)
+ChrVector *Sg_GetLightPos(s32 unused, ChrVector *dst)
 {
     if (dst != 0) {
         *dst = g_SgLightDir0;
@@ -41,7 +41,7 @@ void Sg_InitLight(void)
 
 void Sg_LightSetDir(int i, void *v)
 {
-    V128 *in = (V128 *)v;
+    ChrVector *in = (ChrVector *)v;
 
     switch (i) {
     case 0:
@@ -61,21 +61,21 @@ void Sg_LightGetDir(int i, void *v)
 {
     switch (i) {
     case 0:
-        *(V128 *)v = g_SgLightDir0;
+        *(ChrVector *)v = g_SgLightDir0;
         break;
     case 1:
-        *(V128 *)v = g_SgLightDir1;
+        *(ChrVector *)v = g_SgLightDir1;
         break;
     case 2:
-        *(V128 *)v = g_SgLightDir2;
+        *(ChrVector *)v = g_SgLightDir2;
         break;
     }
 }
 
 void Sg_LightSetColor(int i, void *v)
 {
-    V128 unused[4];
-    V128 *in = (V128 *)v;
+    ChrVector unused[4];
+    ChrVector *in = (ChrVector *)v;
 
     switch (i) {
     case 0:
@@ -96,7 +96,7 @@ void Sg_LightSetColor(int i, void *v)
 
 void Sg_LightGetColor(int i, void *v)
 {
-    V128 *out = (V128 *)v;
+    ChrVector *out = (ChrVector *)v;
     switch (i) {
     case 0: *out = g_SgLightColor0; break;
     case 1: *out = g_SgLightColor1; break;
@@ -142,21 +142,21 @@ typedef struct {
     u8 pad0[0x194];
     s8 b194;
     u8 pad195[0x1EB];
-    V128 v380;
-    V128 v390;
-    V128 v3A0;
-    V128 v3B0;
-    V128 v3C0;
-    V128 v3D0;
-    V128 v3E0;
+    ChrVector v380;
+    ChrVector v390;
+    ChrVector v3A0;
+    ChrVector v3B0;
+    ChrVector v3C0;
+    ChrVector v3D0;
+    ChrVector v3E0;
 } SgLight106810;
 
 void Sg_LightSetChr(SgLight106810 *p)
 {
-    V128 v0;
-    V128 v1;
-    V128 v2;
-    V128 v3;
+    ChrVector v0;
+    ChrVector v1;
+    ChrVector v2;
+    ChrVector v3;
     int f = p->b194;
 
     sceVu0NormalLightMatrix(
@@ -200,9 +200,9 @@ void Light_Set(s32 idx, s32 r, s32 g, s32 b, s32 a, s32 e)
     Sg_LightSetColor(idx, v);
     fe = (float)e;
     fa = (float)a;
-    v[1] = func_002E89C0(sg_106440_deg2rad(fe));
-    v[0] = func_002E89C0(sg_106440_deg2rad(fa)) * func_002E8648(sg_106440_deg2rad(fe));
-    v[2] = func_002E8648(sg_106440_deg2rad(fa)) * func_002E8648(sg_106440_deg2rad(fe));
+    v[1] = sinf(sg_106440_deg2rad(fe));
+    v[0] = sinf(sg_106440_deg2rad(fa)) * cosf(sg_106440_deg2rad(fe));
+    v[2] = cosf(sg_106440_deg2rad(fa)) * cosf(sg_106440_deg2rad(fe));
     Sg_LightSetDir(idx, v);
     if (ffx_debugmode != 0) {
         func_20271A0(idx, r, g, b, a, e);

@@ -36,12 +36,21 @@ typedef struct {
 
 extern void func_01B13A60(PositionQuery *);
 
+static __inline__ float *copy_origin_vec(float *dst, const float *src)
+{
+    sceVu0CopyVector(dst, (float *)src);
+    return dst;
+}
+
+static __inline__ PositionQuery *query_pos(PositionQuery *q)
+{
+    func_01B13A60(q);
+    return q;
+}
+
 void EgoTgts_compute_center(CenterCommand *cmd)
 {
     CenterFrame buffers;
-    /* DEBT(REG): EE places the three vectors at the bottom of the stack frame. */
-    /* DEBT(REG): Keep frame in $29 for the assignment from &buffers. */
-    register CenterFrame *frame __asm__("$29");
     CenterCommand *command = cmd;
     TargetGroup_09208 *group = command->group;
     int i;
@@ -55,14 +64,12 @@ void EgoTgts_compute_center(CenterCommand *cmd)
         result = command->result;
     } else {
         i = 0;
-        sceVu0CopyVector(frame->origin, command->origin);
-        frame = &buffers;
+        copy_origin_vec(buffers.origin, command->origin);
         buffers.sum[0] = 0.0f;
         buffers.sum[1] = 0.0f;
         buffers.sum[2] = 0.0f;
         buffers.sum[3] = 1.0f;
         for (; i < group->count; i++) {
-            frame = &buffers;
             {
                 int stride = sizeof(Target_09208);
                 int offset;
@@ -72,7 +79,7 @@ void EgoTgts_compute_center(CenterCommand *cmd)
                 entry = (TargetGroup_09208 *)((u8 *)group + offset);
                 buffers.query.target = entry->targets;
             }
-            func_01B13A60(&frame->query);
+            query_pos(&buffers.query);
             OVL_VEC3_SUB(buffers.position, buffers.position, buffers.origin);
             OVL_VEC3_ADD(buffers.sum, buffers.sum, buffers.position);
         }

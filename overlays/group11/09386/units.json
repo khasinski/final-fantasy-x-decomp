@@ -1383,7 +1383,15 @@
       "func_01B0AF08": "0x01B0AF08",
       "func_01B0AF40": "0x01B0AF40",
       "func_01B0B7B0": "0x01B0B7B0",
-      "EgoListItm_unlink": "0x01B0C808"
+      "EgoListItm_unlink": "0x01B0C808",
+      "EgoChr_init": "0x01B05178",
+      "EgoVec_init": "0x01B07F18",
+      "EgoStdMat_init": "0x01B09650",
+      "EgoNdPart_init": "0x01B0B7B0",
+      "EgoSe_init": "0x01B0AF40",
+      "EgoSe_start": "0x01B0AF08",
+      "EgoChr_detach": "0x01B05320",
+      "EgoChr_restore": "0x01B05218"
     },
     "cflags": [
       "-O2"

@@ -1,12 +1,9 @@
+#include "ego_init.h"
 #include "paired_effect.h"
 
-void func_01B0D7B8(void *);
-void EgoNode_detach(void *);
-void EgoListItm_unlink(void *);
-
-void power_wave_side_beam_task(SideTask *arg)
+void power_wave_side_beam_task(EgoTaskCall *call)
 {
-    SideEffect *w = arg->work;
+    SideEffect *w = call->context;
 
 loop:
     switch (w->state) {
@@ -51,12 +48,8 @@ loop:
     case 42:
         w->fade -= 0.05f;
         if (w->fade <= 0.0f) {
-            void *m0[1];
-            void *m1[1];
-            m0[0] = &w->emitter;
-            EgoNode_detach(m0);
-            m1[0] = &w->emitter;
-            func_01B0D7B8(m1);
+            ego_node_detach(&w->emitter.node);
+            ego_node_free(&w->emitter.node);
             w->state = 20;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
@@ -71,12 +64,8 @@ loop:
         }
         break;
     case 20:
-        {
-            void *m4[1];
-            m4[0] = arg->task;
-            EgoListItm_unlink(m4);
-            w->state = 20000;
-        }
+        ego_task_unlink(call->task);
+        w->state = 20000;
         break;
     }
     w->timer--;

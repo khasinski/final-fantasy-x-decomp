@@ -190,14 +190,18 @@ int SndIsSepPlay(int handle)
     return SqsSeBlockPlaying(id);
 }
 
-void SndSePitchDirect(int handle, s8 a, int b)
+void SndSePitchDirect(int handle, int pitch, int b)
 {
-    SqsSePitchDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), (u8)a, b);
+    s8 value = pitch;
+
+    SqsSePitchDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), (u8)value, b);
 }
 
-void SndSePitchTranslate(int handle, int a, s8 b, int c)
+void SndSePitchTranslate(int handle, int a, int pitch, int c)
 {
-    SqsSePitchTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, (u8)b, c);
+    s8 value = pitch;
+
+    SqsSePitchTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, (u8)value, c);
 }
 
 void SndSetReverbPlaySwitch(int a)

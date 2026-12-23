@@ -51,7 +51,7 @@ void HddMenuCallEnterFunc(void) {
     g_HddMenuEnterFunc();
 }
 
-void audioInit(S58FE54 *s)
+void audioInit(MovieStrWork *s)
 {
     g_AudioStartCount = 0;
     s->w50750 = 1;
@@ -72,7 +72,7 @@ void audioInit(S58FE54 *s)
     SndSetStraightStreamVolumeDirect(0);
 }
 
-void audioStop(S58FE54 *s)
+void audioStop(MovieStrWork *s)
 {
     if (g_AudioStartCount != 0) {
         s->w506D4 = -1;
@@ -87,7 +87,7 @@ void audioStop(S58FE54 *s)
     }
 }
 
-void AudioStartStream(S58FE54 *s)
+void AudioStartStream(MovieStrWork *s)
 {
     if (s->b50766 == 0) {
         SqsStraightStreamingStart();
@@ -98,7 +98,7 @@ void AudioStartStream(S58FE54 *s)
     }
 }
 
-void SndDataSendStraightStream_sub(void *a, void *b, void *c, int d, S58FE54 *s)
+void SndDataSendStraightStream_sub(void *a, void *b, void *c, int d, MovieStrWork *s)
 {
     FlushCache(0);
     SndDataSendStraightStream(a, b, c, d);
@@ -108,13 +108,13 @@ void SndDataSendStraightStream_sub(void *a, void *b, void *c, int d, S58FE54 *s)
     s->w5072C = d;
 }
 
-void alreadyStarted_inc(S58FE54 *s) {
+void alreadyStarted_inc(MovieStrWork *s) {
     if (g_AudioStartCount < s->w50750) {
         g_AudioStartCount++;
     }
 }
 
-void AudioStartOnce(S58FE54 *s)
+void AudioStartOnce(MovieStrWork *s)
 {
     if (g_AudioStartCount == s->w50750) {
         AudioStartStream(s);
@@ -148,7 +148,7 @@ typedef struct {
 
 int SqsStraightStreamingDataEnableStatus(void);
 
-void audioDma(s16 *buf, void *sub, S58FE54 *s0)
+void audioDma(s16 *buf, void *sub, MovieStrWork *s0)
 {
     AudioDmaCtx *s = (AudioDmaCtx *)s0;
     int idx;
@@ -164,7 +164,7 @@ void audioDma(s16 *buf, void *sub, S58FE54 *s0)
         }
         idx = (s->w50724[0] > s->w50724[1]);
         s->b5076A[idx] = 1;
-        func_002EEF1C((u8 *)s + idx * 0x7800 + 0x3CDC0, buf, s->w50758);
+        memcpy((u8 *)s + idx * 0x7800 + 0x3CDC0, buf, s->w50758);
         if (s->w50714 != 0 && sub != 0) {
             s->buf4BDC0[idx] = *(AudioSubBlk *)sub;
             s->b50768[idx] = 1;
@@ -184,7 +184,7 @@ void audioDma(s16 *buf, void *sub, S58FE54 *s0)
             sub_ptr = &s->buf4BDC0[idx];
         }
         SndDataSendStraightStream_sub(s->buf3CDC0[idx], sub_ptr, 0, s->w50724[idx], s0);
-        func_002EEF1C((void *)((idx * 0x7800 + (uptr)s) + 0x3CDC0), buf, s->w50758);
+        memcpy((void *)((idx * 0x7800 + (uptr)s) + 0x3CDC0), buf, s->w50758);
         if (s->w50714 != 0 && sub != 0) {
             s->buf4BDC0[idx] = *(AudioSubBlk *)sub;
             s->b50768[idx] = 1;
@@ -206,7 +206,7 @@ typedef struct {
 
 void MovieViewer_AdpcmDecode(u8 *src, u8 *dst, s32 *state); /* DEBT(TYPE): still asm; types as passed here */
 
-void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, S58FE54 *s0)
+void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, MovieStrWork *s0)
 {
     AudioDecCtx *s = (AudioDecCtx *)s0;
     s32 *hdr = (s32 *)a;
@@ -280,7 +280,7 @@ void MovieViewer_AdpcmDecode(u8 *src, u8 *dst, s32 *state)
     state[1] = s2;
 }
 
-void AudioMixHalves(s16 *buf, void *sub, S58FE54 *s)
+void AudioMixHalves(s16 *buf, void *sub, MovieStrWork *s)
 {
     int i;
     int j;
@@ -307,7 +307,7 @@ void AudioMixHalves(s16 *buf, void *sub, S58FE54 *s)
    scheduler; written as a plain statement the two change places. */
 #define DELTA7(d, v) do { (d) = ((v) << 25) >> 25; } while (0) /* DEBT(NAME): guess */
 
-void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, S58FE54 *s)
+void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, MovieStrWork *s)
 {
     int prev;
     s16 cur;
@@ -337,12 +337,12 @@ void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, S58FE54 *s)
         /* DEBT(PADDING): the original keeps 16 unused bytes of outgoing-argument space and still ends in a
            tail call. A call with a ninth argument that is compiled and then dropped as unreachable leaves
            exactly that (a local would cost the tail call). Which call it was is not known. */
-        func_002EF240(0, 0, 0, 0, 0, 0, 0, 0, 0);
+        printf(0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
     AudioMixHalves(buf, sub, s);
 }
 
-void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, S58FE54 *s)
+void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, MovieStrWork *s)
 {
     u8 *buf = s->buf2DDC0 + 0x7800;
     int prev;
@@ -372,7 +372,7 @@ void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, S58FE54 *s)
     }
     if (0) {
         /* DEBT(PADDING): 16 unused bytes of outgoing-argument space, as in AudioDeltaDecode. */
-        func_002EF240(0, 0, 0, 0, 0, 0, 0, 0, 0);
+        printf(0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
     AudioMixHalves(out, sub, s);
 }
@@ -384,7 +384,7 @@ typedef struct {
 extern Ac3NullBlk g_Ac3NullBlock;
 void movie_wait(void);
 
-void null_ac3_data_ten(int frames, S58FE54 *s0)
+void null_ac3_data_ten(int frames, MovieStrWork *s0)
 {
     AudioDmaCtx *s = (AudioDmaCtx *)s0;
     s16 *pcm = (s16 *)((u8 *)s + 0x2DDC0);
@@ -403,7 +403,7 @@ void null_ac3_data_ten(int frames, S58FE54 *s0)
         __builtin_memcpy(&ac3[i], &g_Ac3NullBlock, 0x700);
     }
     s->w50720 = 0;
-    ((S58FE54 *)s)->w5072C = -1;
+    ((MovieStrWork *)s)->w5072C = -1;
     frames /= 4;
     frames = ((frames + 5) / 6) * 6;
     i = 0;

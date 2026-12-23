@@ -49,7 +49,7 @@ _sceVu0ecossin cop2
 sceVu0RotMatrixZ cop2,sdk
 sceVu0RotMatrixX cop2,sdk
 sceVu0RotMatrixY cop2,sdk
-func_002F05E8 mmi
+strcmp mmi
 RFU000_FullReset sdk,syscall
 ResetEE sdk,syscall
 SetGsCrt sdk,syscall
@@ -197,3 +197,15 @@ op_rt_m_yxz cop2,mmi
 opp_anmm_v cop2,mmi
 opp_anmm_vr cop2,mmi
 opu_v_256 cop2,mmi
+memchr sdk newlib memchr.S (src/sdk/newlib/libc/machine/r5900)
+memcmp sdk newlib memcmp.S (src/sdk/newlib/libc/machine/r5900)
+memcpy sdk newlib memcpy.S (src/sdk/newlib/libc/machine/r5900)
+memmove sdk newlib memmove.S (src/sdk/newlib/libc/machine/r5900)
+memset sdk newlib memset.S (src/sdk/newlib/libc/machine/r5900)
+strcat sdk newlib strcat.S (src/sdk/newlib/libc/machine/r5900)
+strchr sdk newlib strchr.S (src/sdk/newlib/libc/machine/r5900)
+strcmp sdk newlib strcmp.S (src/sdk/newlib/libc/machine/r5900)
+strcpy sdk newlib strcpy.S (src/sdk/newlib/libc/machine/r5900)
+strlen sdk newlib strlen.S (src/sdk/newlib/libc/machine/r5900)
+strncmp sdk newlib strncmp.S (src/sdk/newlib/libc/machine/r5900)
+strncpy sdk newlib strncpy.S (src/sdk/newlib/libc/machine/r5900)

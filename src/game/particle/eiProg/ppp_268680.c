@@ -84,7 +84,7 @@ void pppSetFpTex2(char *src, int n)
 {
     if (_fp_tex_buf == 0 && n > 0) {
         _fp_tex_buf = user_malloc(n, 0xB, g_pppFpTexAllocName, 0);
-        func_002EEF1C(_fp_tex_buf, src, n);
+        memcpy(_fp_tex_buf, src, n);
         op_oef2_set2(_fp_tex_buf);
         op_oef2_tex_clut_cue_multi((Oef2Hdr *)_fp_tex_buf, 0, 10000, 0x40000000);
     }
@@ -421,11 +421,11 @@ void pppFpInfPrint(void)
     }
     dist = len_vec.x;
     op_num_xy_set(2, 2);
-    func_002F0008(buf, g_pppFpInfCamPosFmt, (s32)cam_pos.x, (s32)cam_pos.y, (s32)cam_pos.z);
+    sprintf(buf, g_pppFpInfCamPosFmt, (s32)cam_pos.x, (s32)cam_pos.y, (s32)cam_pos.z);
     op_num(buf);
-    func_002F0008(buf, g_pppFpInfPlyPosFmt, (s32)ply_pos.x, (s32)ply_pos.y, (s32)ply_pos.z);
+    sprintf(buf, g_pppFpInfPlyPosFmt, (s32)ply_pos.x, (s32)ply_pos.y, (s32)ply_pos.z);
     op_num(buf);
-    func_002F0008(buf, g_pppFpInfDistFmt, (s32)dist);
+    sprintf(buf, g_pppFpInfDistFmt, (s32)dist);
     op_num(buf);
 }
 
@@ -523,7 +523,7 @@ void pppFpLoop(void)
     dbg = FFXIsDebug();
     used = (sptr)g_pppPacketPtr - (sptr)g_pppFpPacketBuf;
     if (dbg != 0 && used > g_pppFpPacketSize) {
-        func_002EF240(g_pppFpLoopPacketErrFmt, used / 1024);
+        printf(g_pppFpLoopPacketErrFmt, used / 1024);
         BREAK();
     }
     g_pppFpPacketUsed = used;
@@ -974,10 +974,10 @@ void pppFpDispDebug(void)
     int kind;
     u32 flags;
 
-    func_002EF240(g_pppFpDispDebugStartMsg);
-    func_002EF240(g_pppFpDispDebugFlagFmt, g_pppFpDispFlag ? g_pppFpDispDebugOnStr : g_pppFpDispDebugOffStr);
-    func_002EF240(g_pppFpDispDebugHeaderMsg);
-    func_002EF240(g_pppFpDispDebugRuleMsg);
+    printf(g_pppFpDispDebugStartMsg);
+    printf(g_pppFpDispDebugFlagFmt, g_pppFpDispFlag ? g_pppFpDispDebugOnStr : g_pppFpDispDebugOffStr);
+    printf(g_pppFpDispDebugHeaderMsg);
+    printf(g_pppFpDispDebugRuleMsg);
     if (g_pppFpPdt != 0) {
         n = g_pppFpPdt->header.count;
         s = g_pppFpSlotTable;
@@ -1002,7 +1002,7 @@ void pppFpDispDebug(void)
                 kind = 4;
                 break;
             }
-            func_002EF240(g_pppFpDispDebugRowFmt, i, e->effectId, e->secondaryId, g_pppFpDebugStateNameTable[st], (flags & FP_HIDDEN) ? g_pppFpDispDebugOffStr : g_pppFpDispDebugOnPaddedStr,
+            printf(g_pppFpDispDebugRowFmt, i, e->effectId, e->secondaryId, g_pppFpDebugStateNameTable[st], (flags & FP_HIDDEN) ? g_pppFpDispDebugOffStr : g_pppFpDispDebugOnPaddedStr,
                           g_pppFpDebugKindNameTable[kind], w->target.raw, w->boneIndex, flags);
             e++;
             s++;
@@ -1010,7 +1010,7 @@ void pppFpDispDebug(void)
             i++;
         }
     }
-    func_002EF240(g_pppFpDispDebugEndMsg);
+    printf(g_pppFpDispDebugEndMsg);
 }
 
 u16 pppFpGetMngCnt(void) {

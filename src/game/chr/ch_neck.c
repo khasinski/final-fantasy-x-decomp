@@ -26,11 +26,11 @@ typedef struct {
     u8 padB4[0xC];
     union {
         struct {
-            float f0;
-            float f4;
-        } f;
+            float y;
+            float z;
+        } rot;
         Chr *target;
-        Cmd16 cmd;
+        ChrVector position;
     } uC0;
 } ChrNeck;
 
@@ -61,7 +61,7 @@ void Ch_NeckSetTarget(Chr *chr, Chr *target)
 void Ch_NeckSetTargetPos(Chr *chr, void *src)
 {
     chr->neckMode = 3;
-    chr->neck.cmd = *(Cmd16 *)src;
+    chr->neck.position = *(ChrVector *)src;
     Ch_NeckSetEnable(chr, 1);
 }
 
@@ -74,8 +74,8 @@ void Ch_NeckSetTargetCamera(Chr *chr)
 void Ch_NeckSetRot(Chr *chr, float a, float b)
 {
     chr->neckMode = 4;
-    chr->neck.f.f4D0 = a;
-    chr->neck.f.f4D4 = b;
+    chr->neck.rot.y = a;
+    chr->neck.rot.z = b;
     Ch_NeckSetEnable(chr, 1);
 }
 
@@ -84,13 +84,13 @@ void Ch_NeckSetSpeed(Chr *chr, float v)
     if (v == 0.0f) {
         v = 6.0f;
     }
-    chr->f424 = v;
+    chr->neckSpeed = v;
 }
 
 void Ch_NeckSetLimit(Chr *chr, float x, float y)
 {
-    chr->f428 = x;
-    chr->f42C = y;
+    chr->neckLimitMin = x;
+    chr->neckLimitMax = y;
 }
 
 void Ch_NeckInit(Chr *chr)
@@ -106,7 +106,7 @@ void Ch_NeckInit(Chr *chr)
         sceVu0RotMatrixX(rotation, rotation, slot->rotation[0]);
         sceVu0RotMatrixY(rotation, rotation, slot->rotation[1]);
         sceVu0RotMatrixZ(rotation, rotation, slot->rotation[2]);
-        sceVu0MulMatrix(neck->m20, slot->parent->u90, rotation);
+        sceVu0MulMatrix(neck->m20, slot->parent->baseMatrix, rotation);
         sceVu0CopyMatrix(neck->m60, neck->m20);
         Sg_MatrixToQuaternion(neck->m60, neck->qA0);
         neck->f10 = 3.141592f / 2.0f;
@@ -120,9 +120,9 @@ int Ch_CheckHandle(Chr *chr);
 struct Chr;
 float *Sg_CameraGetPos(float *out);
 int Ch_OptposGetExist(Chr *chr, int idx);
-double func_002E8C28(double y, double x);
-float func_002E89C0(float x);
-float func_002E8648(float x);
+double atan2(double y, double x);
+float sinf(float x);
+float cosf(float x);
 float sqrtf(float x);
 void Sg_VectorToMatrix2(float (*m)[4], float *v);
 void Sg_QuaternionSlerp(float *dst, float *q0, float *q1, float t);
@@ -152,7 +152,7 @@ void Ch_Neck(Chr *chr)
         return;
     }
     neck = (ChrNeck *)((u8 *)chr + 0x410);
-    neck->f0C += (neck->f08 - neck->f0C) / chr->f424;
+    neck->f0C += (neck->f08 - neck->f0C) / chr->neckSpeed;
     if (neck->f0C > 0.99f) {
         neck->f0C = 1.0f;
     }
@@ -174,7 +174,7 @@ void Ch_Neck(Chr *chr)
         Ch_OptposGet(neck->uC0.target, 9, target);
         break;
     case 3:
-        *(Cmd16 *)target = neck->uC0.cmd;
+        *(ChrVector *)target = neck->uC0.position;
         break;
     case 1:
         Sg_CameraGetPos(target);
@@ -182,8 +182,8 @@ void Ch_Neck(Chr *chr)
     case 4:
         is_angle_mode = 1;
         sceVu0UnitMatrix(mat);
-        sceVu0RotMatrixZ(mat, mat, neck->uC0.f.f4);
-        sceVu0RotMatrixY((u8 *)chr + 0x470, mat, neck->uC0.f.f0);
+        sceVu0RotMatrixZ(mat, mat, neck->uC0.rot.z);
+        sceVu0RotMatrixY((u8 *)chr + 0x470, mat, neck->uC0.rot.y);
         break;
     }
 
@@ -197,7 +197,7 @@ void Ch_Neck(Chr *chr)
             p13[1] -= p14[1];
             p13[2] -= p14[2];
             {
-                double a0 = func_002E8C28(p13[2], p13[0]);
+                double a0 = atan2(p13[2], p13[0]);
                 double hd;
                 __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                 __asm__("" : : "r"(neck->m60)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -207,7 +207,7 @@ void Ch_Neck(Chr *chr)
                     hd = (double)half;
                 }
                 __asm__("" : : "r"(neck->m20)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                ang = (float)(a0 + hd - chr->f164);
+                ang = (float)(a0 + hd - chr->rot);
             }
             while (ang > NECK_PI) {
                 ang -= NECK_PI * 2.0f;
@@ -224,7 +224,7 @@ void Ch_Neck(Chr *chr)
         dir[2] -= target[2];
         sceVu0Normalize(dir, dir);
         {
-            double a = func_002E8C28(dir[2], dir[0]);
+            double a = atan2(dir[2], dir[0]);
             float dx, dz, f10;
             double hd;
             float ang;
@@ -235,7 +235,7 @@ void Ch_Neck(Chr *chr)
                 dz = dir[2];
                 hd = (double)half;
             }
-            ang = (float)((a - hd) - (f10 = neck->f10, chr->f164));
+            ang = (float)((a - hd) - (f10 = neck->f10, chr->rot));
             while (ang > NECK_PI) {
                 ang -= NECK_PI * 2.0f;
             }
@@ -275,9 +275,9 @@ void Ch_Neck(Chr *chr)
 
             horiz = sqrtf(dir[0] * dir[0] + dir[2] * dir[2]);
         }
-        vec[0] = func_002E89C0(rad);
-        vec[2] = func_002E8648(rad);
-        vec[1] = func_002E89C0((float)func_002E8C28(dir[1], horiz));
+        vec[0] = sinf(rad);
+        vec[2] = cosf(rad);
+        vec[1] = sinf((float)atan2(dir[1], horiz));
         if (*((s8 *)chr->param + 0x40) == 1) {
             vec[1] = -vec[1];
             vec[2] = -vec[2];
@@ -292,7 +292,7 @@ void Ch_Neck(Chr *chr)
         Sg_QuaternionToMatrix(quat, neck->m60);
         neck->fB0 -= 0.25f;
     }
-    Ch_ElemSetQuatMatrix(chr, elem, chr->f41C, neck->m60);
+    Ch_ElemSetQuatMatrix(chr, elem, chr->neckWeight, neck->m60);
 }
 
 Chr *Ch_TextureAnimGetHandle(s32 v)
@@ -320,7 +320,7 @@ void Ch_CalcMiddle_Batch(void)
     for (pass = 0; pass < 2; pass++) {
         for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
             if (p->active) {
-                if (p->p1A8 != 0) {
+                if (p->bindTarget != 0) {
                     if (pass == 0) {
                         continue;
                     }
@@ -333,7 +333,7 @@ void Ch_CalcMiddle_Batch(void)
                     op_et_chr_draw_off(p);
                     p->flags.raw &= ~(1LL << 32);
                 }
-                if (p->b18C == 0 || p->b18D != 0) {
+                if (p->hideFlags == 0 || p->hideCalc != 0) {
                     if (Sg_GetPause() == 0) {
                         Ch_Mouth(p);
                         Ch_Neck(p);

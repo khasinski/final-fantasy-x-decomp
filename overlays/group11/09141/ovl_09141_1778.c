@@ -1,157 +1,77 @@
-#include "transform_node_init.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09141
  * .text: 0x01B01778..0x01B019E4 (1 function, 620B).
  */
-#include "p6_overlay.h"
+#include "ego_init.h"
 #include "ovl_9141_types.h"
 #include "externs.h"
 
 typedef struct {
-    u8 pad00[0x20];
-    u8 b20[0x100];      /* 0x20 */
-    u8 b120[0x20];      /* 0x120 */
-    u8 b140[0x10];      /* 0x140 */
-    u8 b150[0x20];      /* 0x150 */
-    float f170;         /* 0x170 */
-    float f174;         /* 0x174 */
-    float f178;         /* 0x178 */
-    float f17C;         /* 0x17C */
-    u8 b180[0x150];     /* 0x180 */
+    EgoTask task;       /* 0x00 */
+    u8 pad18[8];
+    EgoNdPart part;     /* 0x20 */
+    EgoVec pos;         /* 0x120 */
+    EgoVec scl;         /* 0x150 */
+    EgoStdMat mat;      /* 0x180 */
     float f2D0;         /* 0x2D0 */
     u16 h2D4;           /* 0x2D4 */
 } Ovl9141Eff;
 
-typedef struct {
-    void *p0;
-    void *p1;
-    u32 w2;
-    u8 b3;
-} Ovl9141Msg3138;
-
-extern u8 D_01B00600[];
-extern u8 D_01B008B8[];
-extern u8 D_01B00940[];
-extern u8 D_01B00B20[];
-extern u8 D_01B00B90[];
+extern EgoVec D_01B00600;
+extern EgoNode D_01B008B8;
+extern EgoIVec D_01B00940;
+extern EgoSe D_01B00B20[2];
+extern EgoChr D_01B00B90;
 extern Ovl9141ObjC30 D_01B00C30;
-extern u8 D_01B0D800[];
-extern void *D_01B0D82C;
+extern struct HeapMgr D_01B0D800;
+extern EgoPartRes *D_01B0D82C;
 
-extern void ego_multi_hit_strike_damage_fade_task_095s(void *);
-extern void EgoTask_init(void *);
-extern void EgoTaskTag_push_back(void *);
-extern void func_01B03138(void *);
-extern void func_01B06B90(void *);
-extern void func_01B02E98(void *);
-extern void func_01B09300(ComponentTransformInit *msg);
-extern void func_01B0B460(void *);
-extern void func_01B0ABF0(void *);
-extern void func_01B0ABB8(void *);
+extern void ego_multi_hit_strike_damage_fade_task_095s(EgoTaskCall *);
 extern void func_01B05ED8(void *);
 extern void EgoBgVal_start_fade(void *);
 
+static __inline__ void init_bg(Ovl9141ObjC30 *obj, EgoNode *parent) {
+    struct { Ovl9141ObjC30 *obj; EgoNode *parent; } m;
+    m.obj = obj; m.parent = parent;
+    func_01B05ED8(&m);
+}
+static __inline__ void fade_bg(Ovl9141ObjC30 *obj, int mode, float rate) {
+    struct { Ovl9141ObjC30 *obj; int mode; float rate; } m;
+    m.obj = obj; m.mode = mode; m.rate = rate;
+    EgoBgVal_start_fade(&m);
+}
+
 void waterga_uw_start(Ovl9141Eff *eff)
 {
-    /* DEBT(PADDING): P6 message buffer with overlapping 16(sp) sub-message for 9300 */
-    ComponentCommandBuffer message;
-    ComponentTransformInit *command;
-
-    message.words[0] = eff;
-    message.words[1] = (void *)ego_multi_hit_strike_damage_fade_task_095s;
-    message.words[2] = eff;
-    EgoTask_init(message.words);
-
-    message.words[0] = D_01B008A0;
-    message.words[1] = eff;
-    EgoTaskTag_push_back(message.words);
+    ego_task_init(&eff->task, ego_multi_hit_strike_damage_fade_task_095s, eff);
+    ego_task_push_back((EgoTaskTag *)D_01B008A0, &eff->task);
 
     eff->f2D0 = 0.0f;
     eff->h2D4 = 0;
 
-    ((Ovl9141Msg3138 *)message.words)->p0 = D_01B00B90;
-    ((Ovl9141Msg3138 *)message.words)->p1 = D_01B008B8;
-    ((Ovl9141Msg3138 *)message.words)->w2 = D_01B004F0;
-    ((Ovl9141Msg3138 *)message.words)->b3 = 0;
-    func_01B03138(message.words);
+    ego_chr_init(&D_01B00B90, &D_01B008B8, D_01B004F0, 0);
 
-    message.words[0] = eff->b120;
-    message.words[1] = D_01B008B8;
-    func_01B06B90(message.words);
+    ego_vec_init(&eff->pos, &D_01B008B8);
+    ego_chr_get_optpos17_grounded(&D_01B00B90, &eff->pos.v, 0);
 
-    message.words[0] = D_01B00B90;
-    message.words[1] = eff->b140;
-    message.words[2] = 0;
-    func_01B02E98(message.words);
+    ego_vec_init(&eff->scl, &D_01B008B8);
+    eff->scl.v.x = 1.0f;
+    eff->scl.v.y = 1.0f;
+    eff->scl.v.z = 1.0f;
+    eff->scl.v.w = 1.0f;
+    ego_std_mat_init(&eff->mat, &D_01B008B8, (EgoStdMat *)D_01B00690, &eff->pos, &D_01B00940, &eff->scl);
 
-    message.words[0] = eff->b150;
-    message.words[1] = D_01B008B8;
-    func_01B06B90(message.words);
+    ego_part_init(&eff->part, (EgoNode *)D_01B008D8, &eff->mat, D_01B0D82C, &D_01B0D800, 0);
 
-    {
-        /* DEBT(ORDER): Interleave the unit vector and command stores. */
-        float f10 = 1.0f;
-        void *p690 = D_01B00690;
-        ComponentTransformInit *p16 = &message.setup.transform;
-        /* DEBT(REG): Prepare the rotation pointer in a1 before storing the transform components. */
-        register void *p940 __asm__("$5") = D_01B00940;
-        message.setup.transform.object = (ComponentTransformNode *)eff->b180;
-        *(volatile float *)&eff->f17C = f10;
-        p16->componentData = p690;
-        *(void *volatile *)&message.setup.transform.position = eff->b120;
-        p16->rotation = p940;
-        *(void *volatile *)&message.setup.transform.scale = eff->b150;
-        *(volatile float *)&eff->f170 = f10;
-        *(volatile float *)&eff->f174 = f10;
-        *(volatile float *)&eff->f178 = f10;
-        p16->parent = D_01B008B8;
-        command = p16;
-    }
-    func_01B09300(command);
+    ego_se_init(&D_01B00B20[0], &D_01B008B8, &eff->mat, &D_01B00600, (struct Oef2Hdr *)D_01B004D8, 0);
+    ego_se_start(&D_01B00B20[0], 0);
 
-    message.words[0] = eff->b20;
-    message.words[1] = D_01B008D8;
-    message.words[2] = eff->b180;
-    message.words[3] = D_01B0D82C;
-    message.words[4] = D_01B0D800;
-    message.words[5] = 0;
-    func_01B0B460(message.words);
+    ego_se_init(&D_01B00B20[1], &D_01B008B8, &eff->mat, &D_01B00600, (struct Oef2Hdr *)D_01B004D8, 1);
+    ego_se_start(&D_01B00B20[1], 0);
 
-    message.words[0] = D_01B00B20;
-    message.words[1] = D_01B008B8;
-    message.words[2] = eff->b180;
-    message.words[3] = D_01B00600;
-    message.words[4] = D_01B004D8;
-    message.words[5] = 0;
-    func_01B0ABF0(message.words);
+    init_bg(&D_01B00C30, (EgoNode *)D_01B008D8);
 
-    message.words[0] = D_01B00B20;
-    message.words[1] = 0;
-    func_01B0ABB8(message.words);
-
-    message.words[0] = D_01B00B20 + 0x38;
-    message.words[1] = D_01B008B8;
-    message.words[2] = eff->b180;
-    message.words[3] = D_01B00600;
-    message.words[4] = D_01B004D8;
-    message.words[5] = (void *)1;
-    func_01B0ABF0(message.words);
-
-    message.words[0] = D_01B00B20 + 0x38;
-    message.words[1] = 0;
-    func_01B0ABB8(message.words);
-
-    message.words[0] = &D_01B00C30;
-    message.words[1] = D_01B008D8;
-    func_01B05ED8(message.words);
-
-    {
-        float third = 1.0f / 3.0f;
-        D_01B00C30.f60 = D_01B00C30.f64 = D_01B00C30.f68 = D_01B00C30.f6C = third;
-        D_01B00C30.f34 = D_01B00C30.f38 = third;
-        D_01B00C30.f30 = third;
-    }
-    message.words[0] = &D_01B00C30;
-    ((float *)message.words)[2] = 0.1f;
-    message.words[1] = 0;
-    EgoBgVal_start_fade(message.words);
+    D_01B00C30.f60 = D_01B00C30.f64 = D_01B00C30.f68 = D_01B00C30.f6C = 1.0f / 3.0f;
+    D_01B00C30.f34 = D_01B00C30.f38 = 1.0f / 3.0f;
+    D_01B00C30.f30 = 1.0f / 3.0f;
+    fade_bg(&D_01B00C30, 0, 0.1f);
 }

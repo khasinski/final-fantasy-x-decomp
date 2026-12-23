@@ -21,7 +21,7 @@ loop:
             break;
         }
         *(u32 *)(s + 0x18) = 10000;
-        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000: {
         void *p = arg->f0;
         EgoListItm_unlink(&p);

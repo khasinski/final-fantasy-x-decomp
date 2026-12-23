@@ -5,8 +5,7 @@ float SHARED_FN(float *v)
     float inv;
 
     len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
-    func_002ED038(len);
-    len = func_002EC440(func_002E9290(func_002ED038(len)));
+    len = sqrt(len);
     if (len != 0.0f) {
         inv = 1.0f / len;
         v[0] = v[0] * inv;

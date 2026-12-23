@@ -10,25 +10,54 @@
 
 void *yiMalloc(int size);
 
-void yiVifCtx_Clear(R2Big4000 *o) {
+typedef struct {
+    u32 w[4];
+} YiVuQ;
+
+typedef struct {
+    YiVuQ vu[0x400];
+    union {
+        struct {
+            u32 b0 : 7;
+            u32 dbf : 1;
+        } f;
+        u64 q;
+        u32 w;
+    } stat;
+    u32 w4008;
+    u8 pad400C[0x44];
+    u32 row[4];
+    u32 col[4];
+    u32 mask;
+    u32 top;
+    u32 tops;
+    u32 base;
+    u32 offset;
+    u32 mode;
+    u32 mark;
+    u8 wl;
+    u8 cl;
+} YiVifCtx;
+
+void yiVifCtx_Clear(YiVifCtx *o) {
     int i;
-    int *p = &o->q[0].a;
+    int *p = (int *)o->vu;
     for (i = 0; i < 0x400; i++) {
         p[0] = p[1] = p[2] = p[3] = 0;
         p += 4;
     }
-    o->w4000 = 0;
+    o->stat.w = 0;
     o->w4008 = 0;
-    o->a4050[0] = o->a4050[1] = o->a4050[2] = o->a4050[3] = 0;
-    o->a4060[0] = o->a4060[1] = o->a4060[2] = o->a4060[3] = 0;
-    o->w407C = 0;
-    o->w4080 = 0;
-    o->w4074 = 0;
-    o->w4078 = 0;
-    o->w4084 = 0;
-    o->w4088 = 0;
-    o->b408C = 0;
-    o->b408D = 0;
+    o->row[0] = o->row[1] = o->row[2] = o->row[3] = 0;
+    o->col[0] = o->col[1] = o->col[2] = o->col[3] = 0;
+    o->base = 0;
+    o->offset = 0;
+    o->top = 0;
+    o->tops = 0;
+    o->mode = 0;
+    o->mark = 0;
+    o->wl = 0;
+    o->cl = 0;
 }
 
 void yiVifCtx_Dump(void *unused) {
@@ -68,32 +97,7 @@ typedef union {
     } b;
 } YiVifCode;
 
-typedef struct {
-    u32 w[4];
-} YiVuQ;
 
-typedef struct {
-    YiVuQ vu[0x400];
-    union {
-        struct {
-            u32 b0 : 7;
-            u32 dbf : 1;
-        } f;
-        u64 q;
-    } stat;
-    u8 pad4008[0x48];
-    u32 row[4];
-    u32 col[4];
-    u32 mask;
-    u32 top;
-    u32 tops;
-    u32 base;
-    u32 offset;
-    u32 mode;
-    u32 mark;
-    u8 wl;
-    u8 cl;
-} YiVifCtx;
 
 s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
 {
@@ -401,7 +405,7 @@ void yiVifExecPacketChain(u8 *arg0) {
     YiPktNode *head;
     YiPktNode *node;
 
-    yiVifCtx_Clear((R2Big4000 *)&ctx);
+    yiVifCtx_Clear(&ctx);
     yiExecVIFpacket(&ctx, g_YiVifInitPacket, 4);
     head = (YiPktNode *)((YiConvOff *)(arg0 + 0x68000))->head;
     if (head != 0) {
@@ -509,7 +513,7 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
     if (ent->head == 0) return 0;
 
     ctx = yiMalloc(0x4090);
-    yiVifCtx_Clear((R2Big4000 *)ctx);
+    yiVifCtx_Clear(ctx);
 
     total_qwc = 0;
     for (node = ent->head; node != 0; node = *(u8 **)(node + 0x4C))
@@ -802,7 +806,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         memcpy(p2, &hdr, 0x20);
         return 0;
     }
-    yiVifCtx_Clear((R2Big4000 *)&yiSplit_ctx);
+    yiVifCtx_Clear(&yiSplit_ctx);
     ctx = &yiSplit_ctx;
     hdr.w00 = 0x400;
     hdr.w04 = 0x20;
@@ -1159,7 +1163,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     } else {
         first = p + 0x20;
     }
-    yiVifCtx_Clear((R2Big4000 *)&yiSplit_ctx);
+    yiVifCtx_Clear(&yiSplit_ctx);
     ctx = &yiSplit_ctx;
     vout = Sg_PacketGetPtr();
     vbase = vout;

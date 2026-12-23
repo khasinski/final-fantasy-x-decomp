@@ -5,10 +5,10 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void rcbgGuideBattleBegin(struct W3Sub *sub) {
+void rcbgGuideBattleBegin(struct RcbgGuide *sub) {
     g_GuideSavedLimit = sub->f6C;
 }
 
-void rcbgGuideBattleEnd(struct W3Sub *sub) {
+void rcbgGuideBattleEnd(struct RcbgGuide *sub) {
     sub->f6C = g_GuideSavedLimit;
 }
