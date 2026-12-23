@@ -3,7 +3,7 @@
 extern u8 *D_01B0A8E8;
 extern int D_01B00838[];
 
-void func_01B01AC8(void *a0, int a1);
+void bahamut_summon_back_color_lerp_start(void *a0, int a1);
 void sceVu0UnitMatrix(void *a0);
 void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void model_trail_draw(void *a0, void *a1, void *a2);
@@ -16,7 +16,7 @@ void func_01B023F0(u8 *a0)
     c[1] = *(int *)(a0 + 0x30);
     c[2] = *(int *)(a0 + 0x34);
     c[3] = 0x80;
-    func_01B01AC8(c, *(int *)(a0 + 0x38));
+    bahamut_summon_back_color_lerp_start(c, *(int *)(a0 + 0x38));
 }
 
 void func_01B02438(void)

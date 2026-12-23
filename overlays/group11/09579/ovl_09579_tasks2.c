@@ -5,7 +5,7 @@ extern u8 D_01B01C10[];
 void func_01B00580(W3Task *t);
 void func_01B007C0(W3Task *t);
 void func_01B00808(W3Task *t);
-void func_01B00850(W3Task *t);
+void rcef_seq_spawn_target_waves_wait_motion(W3Task *t);
 void func_01B00970(W3Task *t);
 void func_01B009B8(W3Task *t);
 void func_01B00A28(W3Task *t);

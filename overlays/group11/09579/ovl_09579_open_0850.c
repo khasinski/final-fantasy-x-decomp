@@ -6,7 +6,7 @@ extern void rcef_0970(W3Task *);
 extern void rcef_0ea8(W3Task *);
 extern void func_01B017E0(W3Task *);
 
-void func_01B00850(W3Task *t)
+void rcef_seq_spawn_target_waves_wait_motion(W3Task *t)
 {
     int caster;
     int i;

@@ -20,7 +20,7 @@ extern void func_01B02090(void);
 extern void func_01B02140(void);
 extern void func_01B021A8(void);
 extern void func_01B02CA0(void);
-extern void func_01B023B8(void);
+extern void diamond_dust_camera_init(void);
 extern void effect_set_map_color_mod(int);
 extern u8 *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(void *);
@@ -44,7 +44,7 @@ int func_01B01F50(void)
     particle_mgr_init(s0, D_01B00040, s1, 0x40000);
     func_01B021A8();
     func_01B02CA0();
-    func_01B023B8();
+    diamond_dust_camera_init();
     effect_script_start(&D_01B0BC78, D_01B00740);
     effect_script_start(&D_01B0BCD8, D_01B00A90);
     effect_set_map_color_mod(1);

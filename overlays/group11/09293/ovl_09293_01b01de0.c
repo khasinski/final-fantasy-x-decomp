@@ -50,18 +50,18 @@ float bezier_eval_quad(float a0, float a1, float a2, float a3);
 void shape_player_init(ShapeParticle *a0, void *a1);
 ShapeParticle *simple_particle_pool_alloc(void);
 
-int func_01B02210(void);
-int func_01B022A8(void);
-void func_01B02168(void);
+int death_aura_draw_update(void);
+int death_aura_nodes_step(void);
+void death_aura_start_fade_out_cb(void);
 
-void func_01B01DE0(P8Task *a0)
+void death_effect_update_task(P8Task *a0)
 {
     int s0;
     int s1;
     int v1;
 
     s0 = effect_motion_seq_update(&D_01B074D8);
-    s1 = func_01B02210();
+    s1 = death_aura_draw_update();
     v1 = particle_mgr_update(D_01B08190, D_01B081D4);
     if (v1 == 1 && s0 == 1 && s1 == 1) {
         effect_target_set_draw_en_effect(-1, 0);
@@ -72,7 +72,7 @@ void func_01B01DE0(P8Task *a0)
     }
 }
 
-void func_01B01EA0(Ovl09293Sub *a0)
+void death_blade_spark_emitter_task(Ovl09293Sub *a0)
 {
     float pos[4];
     ShapeParticle *p;
@@ -137,7 +137,7 @@ void func_01B01EA0(Ovl09293Sub *a0)
     }
 }
 
-void func_01B020D0(u8 *a0)
+void death_sync_par_to_bone45_cb(u8 *a0)
 {
     float pos[4];
 
@@ -150,19 +150,19 @@ void func_01B020D0(u8 *a0)
     a0[0x126] = 2;
 }
 
-void func_01B02140(u8 *a0)
+void death_aura_activate_cb(u8 *a0)
 {
     D_01B08188 = 1;
-    *(void (**)(void))(a0 + 0x100) = func_01B02168;
+    *(void (**)(void))(a0 + 0x100) = death_aura_start_fade_out_cb;
     *(int *)(a0 + 0x11C) = 0x50;
 }
 
-void func_01B02168(void)
+void death_aura_start_fade_out_cb(void)
 {
     D_01B0818C = 1;
 }
 
-void func_01B02178(void)
+void death_aura_nodes_init(void)
 {
     int i;
     Ovl09293Node *d = D_01B07E80;
@@ -178,7 +178,7 @@ void func_01B02178(void)
     }
 }
 
-void func_01B021C0(void)
+void death_target_apply_tex_and_mdc(void)
 {
     void *s0 = effect_target_get_handle(-1);
 
@@ -186,14 +186,14 @@ void func_01B021C0(void)
     op_mdc_all_make_delhide(D_01B08180, s0, 1, 0);
 }
 
-int func_01B02210(void)
+int death_aura_draw_update(void)
 {
     float m0[16];
     float m1[16];
     float m2[16];
     int ret;
 
-    ret = func_01B022A8();
+    ret = death_aura_nodes_step();
     effect_target_get_root_mtx(-1, m0);
     effect_target_get_root_light_mtx(-1, m1);
     effect_get_light_color_mtx(m2);
@@ -201,7 +201,7 @@ int func_01B02210(void)
     return ret;
 }
 
-int func_01B022A8(void)
+int death_aura_nodes_step(void)
 {
     Ovl09293Node *p;
     int i;

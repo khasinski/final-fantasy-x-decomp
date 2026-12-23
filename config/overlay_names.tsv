@@ -1650,3 +1650,33 @@ overlays/group11/09487/ovl_09487_34f8.c	func_01B034F8	death_fury_draw_glow_model
 overlays/group11/09487/ovl_09487_3860.c	func_01B03778	death_fury_ppp_start_part	Starts PPP particle 1 at pos scaled by D_01B00748 * D_01B00764
 overlays/group11/09487/ovl_09487_3908.c	func_01B03820	death_fury_ppp_step_part	Updates PPP world/view/screen matrices and steps particle via _pppRunPart(p, PARTICLE_STEP_CALLBACKS)
 overlays/group11/09487/ovl_09487_4258.c	func_01B04258	death_fury_screen_darken_step	Ramps scene color scale down to 0.3f and back up to 1.0f via yiSetColorScale/yiSetColorOffset
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B01DE0	death_effect_update_task	Ticks Death P8Motion, death_aura_draw_update, and PPP particles; restores target draw/tex and terminates after 3 frames when all finish
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B01EA0	death_blade_spark_emitter_task	Countdown task spawning 1 primary and 3 spark ShapeParticles at caster bone 0x45 offset (1200,0,0)
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B020D0	death_sync_par_to_bone45_cb	Particle callback syncing position (600,0,0) and unscaled matrix to caster bone 0x45
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B02140	death_aura_activate_cb	Activates Death aura (D_01B08188 = 1) and schedules death_aura_start_fade_out_cb at frame 0x50
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B02168	death_aura_start_fade_out_cb	Sets D_01B0818C = 1 to transition Death aura nodes into fade-out ramp
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B02178	death_aura_nodes_init	Initializes 6 Death aura nodes D_01B07E80[0..5] from D_01B00690 seeds and resets timers/weights
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B021C0	death_target_apply_tex_and_mdc	Sets caster texture/CLUT base (0x3C00/0x2EE0) and builds MDC via op_mdc_all_make_delhide
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B02210	death_aura_draw_update	Advances Death aura nodes via death_aura_nodes_step, gathers root/light matrices, and renders MDC aura
+overlays/group11/09293/ovl_09293_01b01de0.c	func_01B022A8	death_aura_nodes_step	Steps 6 oscillating quadratic-bezier Death aura weights until D_01B0818C == 1, then ramps each to 100.0f
+overlays/group11/09555/ovl_09555_01b01758.c	func_01B01758	magus_summon_scene_init	Registers all 3 Magus Sisters handles, initializes PPP heap, work, camera, dual EffectScripts, animated particle pool, and enqueues tasks
+overlays/group11/09555/ovl_09555_01b01758.c	func_01B018F8	magus_summon_script_task	Runs dual Magus Summon EffectScripts, updates 7 org matrix positions, 4 P8Motions, and camera; cleans up on completion
+overlays/group11/09555/ovl_09555_01b01758.c	func_01B01A30	magus_summon_particles_task	Updates Magus Summon PPP particles and calls MsEffectTerminate once script and particles finish
+overlays/group11/09555/ovl_09555_01b01758.c	func_01B01A98	magus_summon_work_init	Initializes summoner and 3 Magus Sister org matrices, hides sisters initially, and sets motion done flags
+overlays/group11/09555/ovl_09555_01b01758.c	func_01B01C98	magus_summon_camera_init	Initializes EffectCamera slot 0 with Y-rotation w->f22F0 and translation w->q1990
+overlays/group11/09212/ovl_09212_1400.c	func_01B01400	summon_ovl_init_with_streams	Shared summon overlay init (09212/09631): clears VRAM, cues OEF2 textures/sounds and two audio streams
+overlays/group11/09212/ovl_09212_01b01608.c	func_01B01608	bahamut_summon_scene_init	Initializes Bahamut Summon PPP heap, work state, camera, dual EffectScripts, and enqueues script and particle tasks
+overlays/group11/09212/ovl_09212_01b01608.c	func_01B01748	bahamut_summon_script_task	Runs dual Bahamut Summon EffectScripts, updates 2 org matrices, 2 P8Motions, back-color fade, and camera; cleans up on completion
+overlays/group11/09212/ovl_09212_01b01608.c	func_01B01820	bahamut_summon_particles_task	Updates Bahamut Summon PPP particles and calls MsEffectTerminate once script and particles finish
+overlays/group11/09212/ovl_09212_01b01608.c	func_01B01888	bahamut_summon_work_init	Initializes summoner and Bahamut org matrices, hides Bahamut initially, initializes back-color fade to black, and sets motion flags
+overlays/group11/09212/ovl_09212_01b01608.c	func_01B019E8	bahamut_summon_camera_init	Initializes EffectCamera slot 0 with Y-rotation w->f31C8 and translation w->qA90
+overlays/group11/09212/ovl_09212_01b01608.c	func_01B01A58	bahamut_summon_scene_cleanup	Restores Bahamut draw/shadow/transparency/bindeff, frees camera, resumes chr effects, and re-enables map rendering
+overlays/group11/09212/ovl_09212_01b01608.c	func_01B01AC8	bahamut_summon_back_color_lerp_start	Starts back-color interpolation from current vEC0 to target color a0 over a1 frames
+overlays/group11/09212/ovl_09212_01b03540.c	func_01B03540	bahamut_summon_restore_bg_and_fade	Starts 20-frame back-color restore to saved color, gray screen fade 0->1, and disables map draw group 2
+overlays/group11/09212/ovl_09212_01b03540.c	func_01B035A0	bahamut_summon_stop_aux_task	Frees auxiliary task handle w->w31C4 if active and clears it to 0
+overlays/group11/09209/ovl_09209_01b023b8.c	func_01B023B8	diamond_dust_camera_init	Initializes EffectCamera slot 0 with Y-rotation w->f6278 and translation w->q9D0
+overlays/group11/09209/ovl_09209_01b023b8.c	func_01B02428	diamond_dust_scene_cleanup	Restores caster effect level, resets all target shade colors to 1.0 and motion speed to -1, and frees camera
+overlays/group11/09209/ovl_09209_project_packed.c	func_01B01548	vu0_project_points_s16	Projects count packed s16 3D points through VU0 matrix in vf1-vf4 via OVL_PROJECT_POINTS_S16
+overlays/group11/09579/ovl_09579_open_0850.c	func_01B00850	rcef_seq_spawn_target_waves_wait_motion	Spawns per-target hit tasks, plays SE 0, starts arc wave emitter task, and waits for caster motion via rcefTaskWaitMotionSeq
+overlays/group11/09579/ovl_09579_open_1070.c	func_01B01070	rcef_arc_wave_emitter_task	Sweeps angle across 39 frames spawning spark-trail hit-check tasks, fade-in particles every 16 frames, and secondary arcs
+overlays/group11/09579/ovl_09579_open_1400.c	func_01B01400	rcef_spark_trail_hit_check_task	Marks targets within XZ radius 10.0f of projectile as hit in D_01B01BD0[i] and delegates to rcef_spark_trail_parent_task

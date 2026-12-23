@@ -9,7 +9,7 @@ extern int D_01B01BD0[16];
 
 extern void rcef_spark_trail_parent_task(W3Task *);
 
-void func_01B01400(W3Task *t)
+void rcef_spark_trail_hit_check_task(W3Task *t)
 {
     float pos[4];
     Vec4 diff;

@@ -7,13 +7,13 @@
 
 
 extern void func_01B00B68(RcefObj *, float, int, int);
-extern void func_01B01400(W3Task *);
+extern void rcef_spark_trail_hit_check_task(W3Task *);
 extern void func_01B014D8(W3Task *);
 extern void rcef_kick_par_fade_in_task(W3Task *);
 
 extern float rcefLerp(int, float, float, float);
 
-void func_01B01070(W3Task *t)
+void rcef_arc_wave_emitter_task(W3Task *t)
 {
     float pos[4];
     float vel[4];
@@ -22,7 +22,7 @@ void func_01B01070(W3Task *t)
     int i;
 
     ang = rcefLerp(1, D_01B01AA0[1], D_01B01AA0[2], (float)D_01B01AB4 / 38.0f);
-    o = rcefMainCreateTask(&D_00313CB0, func_01B01400);
+    o = rcefMainCreateTask(&D_00313CB0, rcef_spark_trail_hit_check_task);
     func_01B00B68(o, ang, 0, 2);
     if ((D_01B01AB4 & 0xF) == 0) {
         VEC3_COPY(pos, o->pos);

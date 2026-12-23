@@ -28,7 +28,7 @@ extern Ovl09650State *D_01B0A478;
 extern void *D_01B0A480;
 
 extern void MsEffectTerminate(int);
-extern void func_01B01E38(void);
+extern void diamond_dust_scene_cleanup(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
@@ -51,7 +51,7 @@ void func_01B01B98(void *a0)
         effect_camera_update_all();
     } else {
         s->w628C = 1;
-        func_01B01E38();
+        diamond_dust_scene_cleanup();
         effect_task_free(a0);
     }
 }

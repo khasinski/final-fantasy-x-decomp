@@ -21,7 +21,7 @@ void **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B01898(ModelTrail *trail, TrailRes *resource);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
-void func_01B01598(void *a0, int a1);
+void bahamut_summon_back_color_lerp_start(void *a0, int a1);
 void func_01B016D0(void);
 void particle_mgr_free(void *a0, void *a1);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
@@ -109,7 +109,7 @@ void func_01B01F80(u8 *a0)
     c[1] = *(int *)(a0 + 0x30);
     c[2] = *(int *)(a0 + 0x34);
     c[3] = 0x80;
-    func_01B01598(c, *(int *)(a0 + 0x38));
+    bahamut_summon_back_color_lerp_start(c, *(int *)(a0 + 0x38));
 }
 
 void func_01B01FC8(void)

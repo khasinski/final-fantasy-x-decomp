@@ -30,7 +30,7 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B023B8(void)
+void diamond_dust_camera_init(void)
 {
     Ovl09209Work *w = D_01B0BD58;
     EffectCamera *obj;
@@ -43,7 +43,7 @@ void func_01B023B8(void)
     copy_vec(&obj->transform.m[3][0], w->q9D0);
 }
 
-void func_01B02428(void)
+void diamond_dust_scene_cleanup(void)
 {
     int i;
 
