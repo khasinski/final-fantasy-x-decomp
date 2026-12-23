@@ -1,5 +1,6 @@
 #include "trail_draw.h"
 #include "trail_scene.h"
+#include "shape_player_gated.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
@@ -20,8 +21,6 @@ void seeded_trail_draw_zbias_gated(SeededTrail *tr, EffectVec *basis, float *cur
     int i;
     int idx;
     int seed;
-    ShapeAnimation *data;
-    ShapeFrame *frame;
     float segLen;
     float acc;
 
@@ -48,25 +47,7 @@ void seeded_trail_draw_zbias_gated(SeededTrail *tr, EffectVec *basis, float *cur
     segLen = 0.0f;
     seed = tr->seed;
     acc = segLen;
-    /* The pause checks can change playback state. Capture the old frame first. */
-    data = tr->animation.data;
-    frame = ShapePlayerFrame(data, tr->animation.frame);
-    if ((Sg_GetCurExecFrames() != 0 || tr->animation.frame > 0) && Sg_GetCurExecFrames() != 0) {
-        if (tr->animation.playing && (tr->animation.timer -= 0x200) <= 0) {
-            if (++tr->animation.frame >= data->packetCount) {
-                if (frame->flags & 0x80) {
-                    tr->animation.frame = 0;
-                } else {
-                    tr->animation.frame--;
-                    tr->animation.playing = 0;
-                    goto done_anim; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
-            frame = ShapePlayerFrame(data, tr->animation.frame);
-            tr->animation.timer = frame->duration;
-        }
-    }
-done_anim:
+    ShapePlayerTickGated(&tr->animation);
     for (i = 0; i < tr->steps; i++) {
         if (acc >= segLen) {
             int prev = idx - 1;

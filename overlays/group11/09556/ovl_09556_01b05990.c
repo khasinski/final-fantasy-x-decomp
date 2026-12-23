@@ -108,7 +108,7 @@ retry:
         ego_se_start(&o->sound, 0);
         razzia_sandy_anim_start(&o->motion, &o->sandy);
         o->state = 10;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         razzia_lance_aura_start(&o->auras[0], &o->lanceEnds[0].base, 0);
@@ -120,7 +120,7 @@ retry:
     case 11:
         if (o->timer <= 0) {
             o->state = 30;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -140,7 +140,7 @@ retry:
     case 31:
         if (o->timer <= 0) {
             o->state = 60;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -154,7 +154,7 @@ retry:
             D_01B00930.f30 = D_01B00930.f34 = D_01B00930.f38 = 1.0f;
             ego_bg_val_start_fade_with_threshold(&D_01B00930, 0, 0.02f, 1.0f);
             o->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

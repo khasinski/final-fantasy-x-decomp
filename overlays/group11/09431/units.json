@@ -673,8 +673,8 @@
       "EgoSe_init": "0x01B2B428",
       "EgoSe_start": "0x01B2B3F0",
       "EgoShake_detach": "0x01B1EF20",
-      "EgoTgts_detach": "0x01B212F8",
-      "EgoTgts_restore": "0x01B213C8"
+      "EgoTgts_free": "0x01B212F8",
+      "EgoTgts_detach": "0x01B213C8"
     }
   },
   {

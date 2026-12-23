@@ -1,10 +1,18 @@
-#include "common.h"
-#include "../../types/Arg1120.h"
-void EgoCam_set_flag(Arg1120 *a) {
-    u8 *obj = a->obj;
-    if (a->set != 0) {
-        *(u32 *)(obj + 0x130) |= (1 << a->shift);
+#include "ego_cam_state.h"
+
+typedef struct {
+    EgoCam *cam;
+    u32 bit;
+    u32 set;
+} EgoCamFlag;
+
+void EgoCam_set_flag(EgoCamFlag *arg)
+{
+    EgoCam *cam = arg->cam;
+
+    if (arg->set != 0) {
+        cam->flags |= 1 << arg->bit;
     } else {
-        *(u32 *)(obj + 0x130) &= ~(1 << a->shift);
+        cam->flags &= ~(1 << arg->bit);
     }
 }

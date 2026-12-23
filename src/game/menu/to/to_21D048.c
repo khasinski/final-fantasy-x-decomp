@@ -680,7 +680,7 @@ void TOBtlMemoryCursorPos(void)
     g_TOBtlCursorMemorySetFlags[g_TOBtlActiveChrIdx] = 1;
 }
 
-void TOBtlSetDefaultCursorPos(void)
+void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
 {
     BattleMenuWindow *windows = g_TOBtlMenuWindowStack;
     int found = 0;

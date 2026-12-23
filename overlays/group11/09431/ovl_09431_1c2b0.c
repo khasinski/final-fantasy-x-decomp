@@ -21,7 +21,7 @@ again:
         w->se.flags |= 6;
         ego_se_start(&w->se, 0);
         w->state = 10;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         w->remaining = 112;
@@ -58,7 +58,7 @@ again:
         w->sequence++;
         if (w->remaining <= 0) {
             w->state = 10000;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (byDamage) {
             w->weights[target]--;

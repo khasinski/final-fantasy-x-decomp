@@ -436,31 +436,22 @@ void MenuSummon_GrowWindowInit(Task *t)
     t->itemCount = TkMn2GetListCount();
 }
 
+static __inline__ void TkMenuSetWindowGroup(Task *t, int group, int extent)
+{
+    t->playSound = 0;
+    t->group = group;
+    t->extent = extent;
+}
+
 Task *TkMn2OpenSummonGrowWindow(void)
 {
-    int two;
-    int one;
-    int three;
-    int nine;
     Task *t = TkMenuMainAllocWindow();
 
-    two = 2; /* DEBT(FAKE): early constant loads */
-    t->selection = 0;
-    one = 1;
-    t->firstRow = 0;
-    t->targetRow = 0;
     t->onRegister = MenuSummon_GrowWindowInit;
-    t->update = MenuSummon_GrowWindowCtrl;
-    t->draw = MenuSummon_GrowWindowDraw;
-    t->canClose = MenuSummon_GrowWindowCanClose;
-    t->layer = two;
-    t->requiredSelections = one;
+    TkMenuInitWindow(t, MenuSummon_GrowWindowCtrl, MenuSummon_GrowWindowDraw, MenuSummon_GrowWindowCanClose, 2);
+    t->requiredSelections = 1;
     t->itemCount = TkMn2GetSummonGrowMax();
-    three = 3;
-    nine = 9;
-    t->playSound = 0;
-    t->group = three;
-    t->extent = nine;
+    TkMenuSetWindowGroup(t, 3, 9);
     t->openStep = 0xAA;
     TkMenuMainRegistWindow(t);
     g_TkMenuSummonGrowWindow = t;
