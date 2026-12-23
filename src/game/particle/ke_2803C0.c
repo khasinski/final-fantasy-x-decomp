@@ -225,11 +225,11 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         KeThBP_MkGifPkStripBody();
         if (st->count1 == 0) {
             KeThBP_MkGifPkStripEnd();
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+        } else {
+            st->left = st->count1;
+            st->cur = st->src1;
+            goto rest; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        st->left = st->count1;
-        st->cur = st->src1;
-        goto rest; /* DEBT(GOTO): preserve ee-gcc CFG */
     } else {
         st->cur = st->src1;
         st->left = st->count1;
@@ -242,7 +242,6 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         KeThBP_MkGifPkStripBody();
         KeThBP_MkGifPkStripEnd();
     }
-done:
     end = (KeStripEnd *)st->pkt;
     end->gifTag = g_KeThGifEndTag;
     a->pktPtr = (u8 *)(end + 1);

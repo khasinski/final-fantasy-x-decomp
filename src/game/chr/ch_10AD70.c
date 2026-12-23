@@ -51,7 +51,7 @@ s8 Ch_SysSetSwitch7d8(s32 v)
 
 void Ch_SysToggleSwitch7d8(void)
 {
-    D_00303690 = ((u8)D_00303690 + 1) & 1; /* DEBT(TYPE): read as unsigned here, signed elsewhere */
+    D_00303690 = (D_00303690 + 1) & 1;
 }
 
 extern float g_ChrCircleCos[];
@@ -1149,129 +1149,123 @@ void Ch_DrawMain(void)
         }
     }
 
-    if (count == 0) {
-        goto end; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
+    if (count != 0) {
+        timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
+        for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
+            if (!p->active) {
+                continue;
+            }
+            if (p->hideFlags != 0) {
+                continue;
+            }
+            if (FLAGS_BIT(p, 12)) {
+                continue;
+            }
+            if (p->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
+                continue;
+            }
+            if ((s32)((u64)p->flags.raw >> 37) & 1) {
+                continue;
+            }
+            p->flags.raw |= 0x1000;
+            Apply_Envelope(p);
+            Sg_ClothStep(p);
+            Ch_PLightCalc(p);
+            if (!FLAGS_BIT(p, 32)) {
+                p->flags.raw |= (1ULL << 32);
+                op_et_chr_draw_on(p);
+            }
+        }
+        EE_PROTO(s32 (*)(s32, s32), Ch_SetFuka)(3, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
 
-    timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
-    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
-        if (!p->active) {
-            continue;
+        for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
+            if (!p->active) {
+                continue;
+            }
+            if (p->hideFlags != 0) {
+                continue;
+            }
+            Ch_DrawIcons(p);
+            p->lastDrawPosition = p->position;
         }
-        if (p->hideFlags != 0) {
-            continue;
-        }
-        if (FLAGS_BIT(p, 12)) {
-            continue;
-        }
-        if (p->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
-            continue;
-        }
-        if ((s32)((u64)p->flags.raw >> 37) & 1) {
-            continue;
-        }
-        p->flags.raw |= 0x1000;
-        Apply_Envelope(p);
-        Sg_ClothStep(p);
-        Ch_PLightCalc(p);
-        if (!FLAGS_BIT(p, 32)) {
-            p->flags.raw |= (1ULL << 32);
-            op_et_chr_draw_on(p);
-        }
-    }
-    EE_PROTO(s32 (*)(s32, s32), Ch_SetFuka)(3, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
 
-    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
-        if (!p->active) {
-            continue;
+        list = (void **)0x70000000;
+        sum = 0;
+        count = 0;
+        for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
+            if (!p->active) {
+                continue;
+            }
+            if (p->hideFlags != 0) {
+                continue;
+            }
+            if ((s32)((u64)p->flags.raw >> 37) & 1) {
+                continue;
+            }
+            if (FLAGS_BIT(p, 13)) {
+                continue;
+            }
+            if (p->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
+                continue;
+            }
+            if (p->drawSituation != g_ChrDrawSituation) {
+                continue;
+            }
+            ((void * *)list)[count++] = p;
+            {
+                ChrParam *param = p->param;
+                u64 fl = p->flags.raw;
+                u32 b64;
+                fl |= (1ULL << 36);
+                fl |= (1ULL << 38);
+                p->flags.raw = fl;
+                b64 = param->useSpecular;
+                sum += b64;
+            }
         }
-        if (p->hideFlags != 0) {
-            continue;
-        }
-        Ch_DrawIcons(p);
-        p->lastDrawPosition = p->position;
-    }
 
-    list = (void **)0x70000000;
-    sum = 0;
-    count = 0;
-    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
-        if (!p->active) {
-            continue;
-        }
-        if (p->hideFlags != 0) {
-            continue;
-        }
-        if ((s32)((u64)p->flags.raw >> 37) & 1) {
-            continue;
-        }
-        if (FLAGS_BIT(p, 13)) {
-            continue;
-        }
-        if (p->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
-            continue;
-        }
-        if (p->drawSituation != g_ChrDrawSituation) {
-            continue;
-        }
-        ((void * *)list)[count++] = p;
-        {
-            ChrParam *param = p->param;
-            u64 fl = p->flags.raw;
-            u32 b64;
-            fl |= (1ULL << 36);
-            fl |= (1ULL << 38);
-            p->flags.raw = fl;
-            b64 = param->useSpecular;
-            sum += b64;
-        }
-    }
+        if (count != 0) {
+            qsort(list, count, 4, Ch_CompareDrawOrder);
+            for (i = 0; i < count - 1; i++) {
+                ((Chr *)list[i])->drawNext = list[i + 1];
+            }
+            p = list[0];
+            ((Chr *)list[count - 1])->drawNext = 0;
 
-    if (count == 0) {
-        goto end; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
+            EE_PROTO(s32 (*)(void), Ch_DrawReserveCalcNorm)();
+            *(volatile u32 *)0x10000000 = 0; /* volatile: EE T0_COUNT (HW MMIO) */
+            timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
+            pkt = Ch_DrawBuildSetupPacket(Sg_GetSpadPtr());
+            if (sum != 0 || g_ChrDrawFourceSpec != 0) {
+                pkt = Ch_TextureSendSpecular(pkt);
+            }
+            __asm__("" : "+r"(pkt)); /* DEBT(ORDER): keep pkt move in SendSpadToMFIFO delay slot */
+            SendSpadToMFIFO(pkt);
+            {
+                g_ChrTexDynBase = g_ChrTexDynCursor = 0x3C00;
+                g_ChrTexDynLimit = 0x4000;
+                g_ChrClutVramCursor = 0x2EE0;
+                g_ChrClutVramBase = 0x2EE0;
+                g_ChrClutVramLimit = (g_ChrImagePrevStart = (g_ChrImagePrevEnd = 0x4000) - 1, 0x2EF8);
+                g_ChrClutPrevStart = (g_ChrClutPrevEnd = 0x2EF8) - 1;
+                __asm__("" : "+r"(p) : "r"(pkt));
+            }
 
-    qsort(list, count, 4, Ch_CompareDrawOrder);
-    for (i = 0; i < count - 1; i++) {
-        ((Chr *)list[i])->drawNext = list[i + 1];
-    }
-    p = list[0];
-    ((Chr *)list[count - 1])->drawNext = 0;
+            for (; p != 0; p = p->drawNext) {
+                pkt = Ch_EffectPacketAddRefTag(p, Sg_GetSpadPtr());
+                pkt = Ch_TextureUploadDynamic(p, (Pkt16 *)pkt);
+                if ((s32)((u64)p->flags.raw >> 39) & 1) {
+                    pkt = Ch_TextureUploadFixed(p, (Pkt16 *)pkt);
+                }
+                pkt = SendSpadToMFIFO(pkt);
+                func_0010F9E0(0);
+                EE_PROTO(void (*)(Chr *, void *), Ch_DrawSetPacketParams)(p EE_ONLY(, pkt));
+            }
 
-    EE_PROTO(s32 (*)(void), Ch_DrawReserveCalcNorm)();
-    *(volatile u32 *)0x10000000 = 0; /* volatile: EE T0_COUNT (HW MMIO) */
-    timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
-    pkt = Ch_DrawBuildSetupPacket(Sg_GetSpadPtr());
-    if (sum != 0 || g_ChrDrawFourceSpec != 0) {
-        pkt = Ch_TextureSendSpecular(pkt);
-    }
-    __asm__("" : "+r"(pkt)); /* DEBT(ORDER): keep pkt move in SendSpadToMFIFO delay slot */
-    SendSpadToMFIFO(pkt);
-    {
-        g_ChrTexDynBase = g_ChrTexDynCursor = 0x3C00;
-        g_ChrTexDynLimit = 0x4000;
-        g_ChrClutVramCursor = 0x2EE0;
-        g_ChrClutVramBase = 0x2EE0;
-        g_ChrClutVramLimit = (g_ChrImagePrevStart = (g_ChrImagePrevEnd = 0x4000) - 1, 0x2EF8);
-        g_ChrClutPrevStart = (g_ChrClutPrevEnd = 0x2EF8) - 1;
-        __asm__("" : "+r"(p) : "r"(pkt));
-    }
-
-    for (; p != 0; p = p->drawNext) {
-        pkt = Ch_EffectPacketAddRefTag(p, Sg_GetSpadPtr());
-        pkt = Ch_TextureUploadDynamic(p, (Pkt16 *)pkt);
-        if ((s32)((u64)p->flags.raw >> 39) & 1) {
-            pkt = Ch_TextureUploadFixed(p, (Pkt16 *)pkt);
+            if (Ch_IsShadowDrawDeferred() == 0) {
+                Ch_DrawShadow(1);
+            }
         }
-        pkt = SendSpadToMFIFO(pkt);
-        func_0010F9E0(0);
-        EE_PROTO(void (*)(Chr *, void *), Ch_DrawSetPacketParams)(p EE_ONLY(, pkt));
     }
-
-    if (Ch_IsShadowDrawDeferred() == 0) {
-        Ch_DrawShadow(1);
-    }
-
-end:
     Ch_SetFuka(4, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
 }
