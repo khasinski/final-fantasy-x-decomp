@@ -47,8 +47,8 @@
     "discovered_code_bytes": 720,
     "syms": {
       "D_01B00BF0": "0x01B00BF0",
-      "func_01B02FE8": "0x01B02FE8",
-      "func_01B03028": "0x01B03028",
+      "effect_debug_line_pkt_alloc": "0x01B02FE8",
+      "effect_debug_line_pkt_free": "0x01B03028",
       "func_01B03048": "0x01B03048",
       "vu0_ftoi4_xy": "0x01B032E0"
     }
@@ -114,8 +114,8 @@
     "functions": 1,
     "discovered_code_bytes": 128,
     "syms": {
-      "func_01B03480": "0x01B02FE8",
-      "func_01B034C0": "0x01B03028",
+      "effect_debug_line_pkt_alloc": "0x01B02FE8",
+      "effect_debug_line_pkt_free": "0x01B03028",
       "func_01B034E0": "0x01B03158"
     }
   },
@@ -163,7 +163,7 @@
           "D_006F2CE0": "0x006F2CE0",
           "D_01B00BE8": "0x01B00BE8",
           "D_01B04A00": "0x01B04A00",
-          "func_01B02F88": "0x01B02F88"
+          "effect_gif_dma_send_scratchpad": "0x01B02F88"
         }
       },
       {
@@ -174,7 +174,7 @@
           "D_006F2CE0": "0x006F2CE0",
           "D_01B00BE8": "0x01B00DDC",
           "D_01B04A00": "0x01B04DC0",
-          "func_01B02F88": "0x01B03430"
+          "effect_gif_dma_send_scratchpad": "0x01B03430"
         }
       }
     ]
@@ -192,7 +192,7 @@
           "D_006F2CE0": "0x006F2CE0",
           "D_01B00BE8": "0x01B00BE8",
           "D_01B04A00": "0x01B04A00",
-          "func_01B02F88": "0x01B02F88"
+          "effect_gif_dma_send_scratchpad": "0x01B02F88"
         }
       },
       {
@@ -203,7 +203,7 @@
           "D_006F2CE0": "0x006F2CE0",
           "D_01B00BE8": "0x01B00058",
           "D_01B04A00": "0x01B0F4B0",
-          "func_01B02F88": "0x01B03420"
+          "effect_gif_dma_send_scratchpad": "0x01B03420"
         }
       },
       {
@@ -214,7 +214,7 @@
           "D_006F2CE0": "0x006F2CE0",
           "D_01B00BE8": "0x01B00570",
           "D_01B04A00": "0x01B06330",
-          "func_01B02F88": "0x01B02510"
+          "effect_gif_dma_send_scratchpad": "0x01B02510"
         }
       }
     ]
@@ -607,7 +607,7 @@
       "D_01B03A00": "0x01B03A00",
       "fn_01b02bc8": "0x01B02BC8",
       "fn_01b035d8": "0x01B035D8",
-      "fn_01b034a8": "0x01B034A8"
+      "effect_debug_draw_axis_cross": "0x01B034A8"
     }
   },
   {

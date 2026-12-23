@@ -120,8 +120,8 @@
     "discovered_code_bytes": 732,
     "syms": {
       "D_01B00C00": "0x01B00C00",
-      "func_01B03158": "0x01B03158",
-      "func_01B03198": "0x01B03198",
+      "effect_debug_line_pkt_alloc": "0x01B03158",
+      "effect_debug_line_pkt_free": "0x01B03198",
       "func_01B031B8": "0x01B031B8",
       "vu0_ftoi4_xy": "0x01B03480"
     },
@@ -160,8 +160,8 @@
     "functions": 1,
     "discovered_code_bytes": 128,
     "syms": {
-      "func_01B03B28": "0x01B03158",
-      "func_01B03B68": "0x01B03198",
+      "effect_debug_line_pkt_alloc": "0x01B03158",
+      "effect_debug_line_pkt_free": "0x01B03198",
       "func_01B03CB0": "0x01B032E0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -679,7 +679,7 @@
       "D_01B00C00": "0x01B00C00",
       "D_01B03C10": "0x01B03C10",
       "func_01B02D18": "0x01B02D18",
-      "func_01B03658": "0x01B03658",
+      "effect_debug_draw_axis_cross": "0x01B03658",
       "func_01B03788": "0x01B03788"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

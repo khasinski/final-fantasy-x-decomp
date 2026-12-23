@@ -9,7 +9,7 @@ extern u8 D_01B03A00[];
 
 void fn_01b02bc8(void *, s32, s32);
 void fn_01b035d8(void *, s32);
-void fn_01b034a8(void);
+void effect_debug_draw_axis_cross(void);
 void op_spline_draw_path3(void *, void *, s32, void *, void *);
 
 void ovl_09734_3690(float *s5, u_long128 *s3, s32 s2) {
@@ -42,7 +42,7 @@ void ovl_09734_3690(float *s5, u_long128 *s3, s32 s2) {
         *s1 = *(u_long128 *)D_01B00BF0;
         op_spline_xyz_table(s5, (float *)s3, s2);
     }
-    fn_01b034a8();
+    effect_debug_draw_axis_cross();
     sceVu0MulMatrix(mat, g_pppScreenMatrix, g_pppCameraMatrix);
     op_spline_draw_path3(s3, s5, s2, mat, D_01B03A00);
 }

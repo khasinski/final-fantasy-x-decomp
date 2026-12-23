@@ -8,8 +8,8 @@ extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
 extern float D_01B00BF0[3];
 
-extern void func_01B02FE8(void);
-extern void func_01B03028(void);
+extern void effect_debug_line_pkt_alloc(void);
+extern void effect_debug_line_pkt_free(void);
 extern void func_01B03048(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba);
 extern void vu0_ftoi4_xy(s32 *dst, float *src);
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
@@ -30,7 +30,7 @@ void func_01B032F8(void *mtx, float *p0, float *p1, u64 rgba)
     cur[1] = p0[1];
     cur[2] = p0[2];
     cur[3] = 1.0f;
-    func_01B02FE8();
+    effect_debug_line_pkt_alloc();
     i = 9;
     do {
         float w;
@@ -59,10 +59,10 @@ void func_01B032F8(void *mtx, float *p0, float *p1, u64 rgba)
         cur[1] += step[1];
         cur[2] += step[2];
     } while (i != 0);
-    func_01B03028();
+    effect_debug_line_pkt_free();
 }
 
-#define SHARED_FN func_01B034A8
+#define SHARED_FN effect_debug_draw_axis_cross
 #define SHARED_S1 D_01B00BF0
 #define SHARED_S2 func_01B032F8
 #include "shared/func_01B04028_09142.inc.c"

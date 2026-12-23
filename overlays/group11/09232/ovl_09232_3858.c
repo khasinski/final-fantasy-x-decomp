@@ -14,7 +14,7 @@ extern u_long128 D_01B00C00;
 extern u8 D_01B03C10[];
 
 extern void func_01B02D18(void *, void *, void *);
-extern void func_01B03658(void);
+extern void effect_debug_draw_axis_cross(void);
 extern void func_01B03788(void *, int);
 extern void op_spline_draw_path3(void *, void *, int, void *, void *);
 
@@ -49,7 +49,7 @@ reload:
         *(u_long128 *)p = D_01B00C00;
         op_spline_xyz_table(a0, &pts[0].x, count);
     }
-    func_01B03658();
+    effect_debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
     op_spline_draw_path3(pts, a0, count, mtx, D_01B03C10);
 }

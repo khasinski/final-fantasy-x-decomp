@@ -102,8 +102,8 @@
     "functions": 1,
     "src": "ovl_09525_26d8.c",
     "syms": {
-      "func_01B02570": "0x01B02570",
-      "func_01B025B0": "0x01B025B0",
+      "effect_debug_line_pkt_alloc": "0x01B02570",
+      "effect_debug_line_pkt_free": "0x01B025B0",
       "func_01B025D0": "0x01B025D0"
     },
     "text_end": "0x01B02758",
@@ -127,8 +127,8 @@
       "D_01B04720": "0x01B04720",
       "D_01B06340": "0x01B06340",
       "func_01B02000": "0x01B02000",
-      "func_01B02570": "0x01B02570",
-      "func_01B025B0": "0x01B025B0",
+      "effect_debug_line_pkt_alloc": "0x01B02570",
+      "effect_debug_line_pkt_free": "0x01B025B0",
       "func_01B025D0": "0x01B025D0",
       "vu0_ftoi4_xy": "0x01B02758"
     },

@@ -69,8 +69,8 @@
     "discovered_code_bytes": 128,
     "functions": 1,
     "syms": {
-      "func_01B03480": "0x01B03480",
-      "func_01B034C0": "0x01B034C0",
+      "effect_debug_line_pkt_alloc": "0x01B03480",
+      "effect_debug_line_pkt_free": "0x01B034C0",
       "func_01B034E0": "0x01B034E0"
     }
   },
@@ -93,8 +93,8 @@
       "D_01B0E4B0": "0x01B0E4B0",
       "D_01B0F4C0": "0x01B0F4C0",
       "func_01B02F08": "0x01B02F08",
-      "func_01B03480": "0x01B03480",
-      "func_01B034C0": "0x01B034C0",
+      "effect_debug_line_pkt_alloc": "0x01B03480",
+      "effect_debug_line_pkt_free": "0x01B034C0",
       "func_01B034E0": "0x01B034E0",
       "vu0_ftoi4_xy": "0x01B03668"
     }

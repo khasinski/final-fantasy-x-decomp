@@ -30,8 +30,8 @@ extern int D_01B062EC;
 extern int D_01B062F0;
 extern int D_01B062F8;
 extern int D_01B062FC;
-extern void func_01B02570(void);
-extern void func_01B025B0(void);
+extern void effect_debug_line_pkt_alloc(void);
+extern void effect_debug_line_pkt_free(void);
 extern void func_01B025D0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned long);
 
 #endif /* OVL_09525_EXTERNS_H */

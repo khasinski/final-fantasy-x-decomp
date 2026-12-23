@@ -2902,3 +2902,32 @@ overlays/group11/09712/ovl_09712_more500_5ee8.c	func_01B05EE8	scene_slot80_pool_
 overlays/group11/09712/ovl_09712_more500_60b0.c	func_01B060B0	scene_camera_frame_reset	Resets frame counter of SceneCamera slot 0 to 0
 overlays/group11/09712/ovl_09712_more500_60d0.c	func_01B060D0	scene_camera_frame_inc	Post-increments and returns frame counter of SceneCamera slot 0
 overlays/group11/09712/ovl_09712_more500_6100.c	func_01B06100	scene_camera_frame_get	Returns current frame counter of SceneCamera slot 0
+overlays/group11/09089/ovl_09089_dma.c	func_01B02478	effect_gif_dma_send_scratchpad	Polls GIF ready, syncs DMA_GIF_CHANNEL, and sends scratchpad DMA chain
+overlays/group11/09142/ovl_09142_01b03e68.c	func_01B03E68	effect_debug_draw_line_3d	shared/func_01B03E68_09142.inc.c: subdivides 3D line into 8 segments, clips via sceVu0ClipScreen, and draws via GS
+overlays/group11/09142/ovl_09142_01b03e68.c	func_01B04028	effect_debug_draw_axis_cross	shared/func_01B04028_09142.inc.c: draws +/-50 X/Y/Z axis debug lines around origin
+overlays/group11/09142/ovl_09142_next500_resources.c	func_01B03B28	effect_debug_line_pkt_alloc	Allocates double-buffered 0x90-byte debug GIF line packet buffers via op_spr_alloc(0x90)
+overlays/group11/09142/ovl_09142_next500_resources.c	func_01B03B68	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
+overlays/group11/09232/ovl_09232_3400.c	func_01B03DD0	effect_debug_draw_line_2d	Allocates scratchpad line packets, draws a 2D pixel-space debug line, and frees packets
+overlays/group11/09232/ovl_09232_3498.c	func_01B03498	effect_debug_draw_line_3d	shared/func_01B03E68_09142.inc.c: subdivides 3D line into 8 segments, clips via sceVu0ClipScreen, and draws via GS
+overlays/group11/09232/ovl_09232_3498.c	func_01B03658	effect_debug_draw_axis_cross	shared/func_01B04028_09142.inc.c: draws +/-50 X/Y/Z axis debug lines around origin
+overlays/group11/09232/ovl_09232_37c0.c	func_01B04218	spline_init_linear_segment	shared/func_01B04218_09142.inc.c: fills n linearly interpolated vec4 control points and calls op_spline_xyz_table
+overlays/group11/09232/ovl_09232_next500_resources.c	func_01B03158	effect_debug_line_pkt_alloc	Allocates double-buffered 0x90-byte debug GIF line packet buffers via op_spr_alloc(0x90)
+overlays/group11/09232/ovl_09232_next500_resources.c	func_01B03198	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
+overlays/group11/09395/ovl_09395_next500_resources.c	func_01B04E30	effect_debug_line_pkt_alloc	Allocates double-buffered 0x90-byte debug GIF line packet buffers via op_spr_alloc(0x90)
+overlays/group11/09395/ovl_09395_next500_resources.c	func_01B04E70	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
+overlays/group11/09418/ovl_09418_3420.c	func_01B03420	effect_gif_dma_send_scratchpad	Polls GIF ready, syncs DMA_GIF_CHANNEL, and sends scratchpad DMA chain
+overlays/group11/09418/ovl_09418_3420.c	func_01B03480	effect_debug_line_pkt_alloc	Allocates double-buffered 0x90-byte debug GIF line packet buffers via op_spr_alloc(0x90)
+overlays/group11/09418/ovl_09418_3420.c	func_01B034C0	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
+overlays/group11/09418/ovl_09418_35e8.c	func_01B035E8	effect_debug_draw_line_2d	Allocates scratchpad line packets, draws a 2D pixel-space debug line, and frees packets
+overlays/group11/09525/ovl_09525_2510.c	func_01B02510	effect_gif_dma_send_scratchpad	Polls GIF ready, syncs DMA_GIF_CHANNEL, and sends scratchpad DMA chain
+overlays/group11/09525/ovl_09525_2510.c	func_01B02570	effect_debug_line_pkt_alloc	Allocates double-buffered 0x90-byte debug GIF line packet buffers via op_spr_alloc(0x90)
+overlays/group11/09525/ovl_09525_2510.c	func_01B025B0	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
+overlays/group11/09525/ovl_09525_26d8.c	func_01B026D8	effect_debug_draw_line_2d	Allocates scratchpad line packets, draws a 2D pixel-space debug line, and frees packets
+overlays/group11/09575/ovl_09575_2738.c	func_01B02738	effect_debug_draw_line_3d	shared/func_01B03E68_09142.inc.c: subdivides 3D line into 8 segments, clips via sceVu0ClipScreen, and draws via GS
+overlays/group11/09575/ovl_09575_2738.c	func_01B028F8	effect_debug_draw_axis_cross	shared/func_01B04028_09142.inc.c: draws +/-50 X/Y/Z axis debug lines around origin
+overlays/group11/09713/ovl_09713_3430.c	func_01B03430	effect_gif_dma_send_scratchpad	Polls GIF ready, syncs DMA_GIF_CHANNEL, and sends scratchpad DMA chain
+overlays/group11/09734/ovl_09734_2f88.c	func_01B02F88	effect_gif_dma_send_scratchpad	Polls GIF ready, syncs DMA_GIF_CHANNEL, and sends scratchpad DMA chain
+overlays/group11/09734/ovl_09734_2f88.c	func_01B02FE8	effect_debug_line_pkt_alloc	Allocates double-buffered 0x90-byte debug GIF line packet buffers via op_spr_alloc(0x90)
+overlays/group11/09734/ovl_09734_2f88.c	func_01B03028	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
+overlays/group11/09734/ovl_09734_3260.c	func_01B035E8	effect_debug_draw_line_2d	Allocates scratchpad line packets, draws a 2D pixel-space debug line, and frees packets
+overlays/group11/09734/ovl_09734_32f8.c	func_01B034A8	effect_debug_draw_axis_cross	shared/func_01B04028_09142.inc.c: draws +/-50 X/Y/Z axis debug lines around origin
