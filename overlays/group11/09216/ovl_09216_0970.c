@@ -66,9 +66,9 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern PartObj_09216_0970 *particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09216_0b98(P8Task *a0);
-void ovl_09216_0c18(void);
-void ovl_09216_0db8(OvlCtx_09216_0970 *a0);
+void stream_breath_main_task(P8Task *a0);
+void stream_breath_update_targets(void);
+void stream_breath_attach_mouth_cb(OvlCtx_09216_0970 *a0);
 
 static inline void copy_vec(Vec4 *dst, Vec4 *src)
 {
@@ -77,7 +77,7 @@ static inline void copy_vec(Vec4 *dst, Vec4 *src)
     MMI_COPY_SQ_A3(dst);
 }
 
-int ovl_09216_0970(void)
+int stream_breath_scene_init(void)
 {
     u8 *p = D_01B82100;
     u8 *res = D_01B0A950;
@@ -97,7 +97,7 @@ int ovl_09216_0970(void)
     obj = particle_mgr_start(mgr, ctx, 0.14f, 1, 16, 0, 0);
     effect_target_get_pos(-1, &ctx->pos, 1);
     obj->f68 *= 1.9f;
-    ctx->p104 = (void *)ovl_09216_0db8;
+    ctx->p104 = (void *)stream_breath_attach_mouth_cb;
     p += 0x140000;
     effect_sound_seq_init(p, res, D_01B00518);
     ctx->p110 = p;
@@ -115,21 +115,21 @@ int ovl_09216_0970(void)
     }
 
     effect_motion_seq_init(-1, &D_01B04638, D_01B00530);
-    effect_task_enqueue(effect_task_alloc(ovl_09216_0b98));
+    effect_task_enqueue(effect_task_alloc(stream_breath_main_task));
     return 0;
 }
 
-void ovl_09216_0b98(P8Task *a0)
+void stream_breath_main_task(P8Task *a0)
 {
     int r = particle_mgr_update(&D_01B05160, D_01B05404);
-    ovl_09216_0c18();
+    stream_breath_update_targets();
     if (effect_motion_seq_update(&D_01B04638) == 1 && r == 1) {
         a0->arg.value = 3;
         a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 
-void ovl_09216_0c18(void)
+void stream_breath_update_targets(void)
 {
     Vec4 tmp;
     Vec4 diff;
@@ -165,7 +165,7 @@ void ovl_09216_0c18(void)
     }
 }
 
-void ovl_09216_0db8(OvlCtx_09216_0970 *a0)
+void stream_breath_attach_mouth_cb(OvlCtx_09216_0970 *a0)
 {
     float mat[4][4];
 

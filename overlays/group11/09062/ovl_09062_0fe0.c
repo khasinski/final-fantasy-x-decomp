@@ -28,7 +28,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float effect_target_get_ground_y(int);
 
-void ovl_09062_0fe0(ParticleProjectile *obj)
+void spare_change_coin_hit_cb(ParticleProjectile *obj)
 {
     float mat[16];
     float vec[4];

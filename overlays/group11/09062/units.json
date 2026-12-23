@@ -2786,8 +2786,8 @@
       "effect_task_alloc": "0x01B04040",
       "effect_task_enqueue": "0x01B04208",
       "effect_get_caster_chr_id": "0x01B016A0",
-      "fn_1250": "0x01B01250",
-      "fn_0978": "0x01B00978"
+      "spare_change_bounce_coins_task": "0x01B01250",
+      "spare_change_throw_coins_task": "0x01B00978"
     }
   },
   {
@@ -2852,7 +2852,7 @@
       "D_01B0C3F0": "0x01B0C3F0",
       "effect_script_particles_poll": "0x01B00E08",
       "particle_step_euler_angles_cb": "0x01B00E88",
-      "func_01B00FE0": "0x01B00FE0",
+      "spare_change_coin_hit_cb": "0x01B00FE0",
       "effect_get_caster_chr_id": "0x01B016A0",
       "effect_target_get_chr_id": "0x01B01830",
       "effect_target_get_pos": "0x01B01A80",

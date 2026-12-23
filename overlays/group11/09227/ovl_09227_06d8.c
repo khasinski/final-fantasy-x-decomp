@@ -37,7 +37,7 @@ void func_01B00938(float *p, float scale);
 
 void opus_cue_oef2_tex_sound_shapes(void *res);
 
-int func_01B006D8(int eff_id)
+int swallow_init(int eff_id)
 {
     int targetCount;
 

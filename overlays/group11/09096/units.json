@@ -113,7 +113,7 @@
       "effect_motion_seq_init": "0x01B03740",
       "effect_task_alloc": "0x01B04318",
       "effect_task_enqueue": "0x01B044E0",
-      "func_01B01668": "0x01B01668",
+      "voice_start_task": "0x01B01668",
       "func_01B014E0": "0x01B014E0"
     },
     "cflags": [

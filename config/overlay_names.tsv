@@ -5400,3 +5400,31 @@ overlays/group11/09655/ovl_09655_more500_23f0.c	func_01B023F0	scene_pad_get_rele
 overlays/group11/09655/ovl_09655_more500_2408.c	func_01B02408	scene_pad_get_trigger	Returns newly pressed (trigger) controller button bitmask for pad index i.
 overlays/group11/09655/ovl_09655_more500_6918.c	func_01B06918	scene_camera_start_script	Selects camera script index, resets frame/counters, and applies initial keyframe.
 overlays/group11/09655/ovl_09655_more500_69d0.c	func_01B069D0	scene_after_ot3d_draw_pools	After-OT3D callback stepping PPP part and drawing curve and line-trail pools.
+overlays/group11/09062/ovl_09062_0830.c	ovl_09062_0830	spare_change_scene_init	Spare Change scene init configuring particle mgr, coin pool, motion seq, and coin bounce and throw tasks.
+overlays/group11/09062/ovl_09062_0978.c	ovl_09062_0978	spare_change_throw_coins_task	Task waiting caster delay, spawning coin projectiles scaled to gil amount, and switching to particle poll.
+overlays/group11/09062/ovl_09062_0fe0.c	ovl_09062_0fe0	spare_change_coin_hit_cb	Coin impact callback spawning hit particle (with damage on index 0) and initializing coin ground-bounce state.
+overlays/group11/09062/ovl_09062_1250.c	ovl_09062_1250	spare_change_bounce_coins_task	Steps physics, ground bounce damping, and fade-out free for up to 24 Spare Change coins.
+overlays/group11/09063/ovl_09063_0830.c	ovl_09063_0830	spare_change_uw_scene_init	Underwater Spare Change scene init configuring particle mgr, coin pool, motion seq, and float and throw tasks.
+overlays/group11/09063/ovl_09063_0978.c	ovl_09063_0978	spare_change_uw_throw_coins_task	Underwater task spawning coin projectiles scaled to gil amount and switching to particle poll.
+overlays/group11/09063/ovl_09063_0fe8.c	ovl_09063_0fe8	spare_change_uw_coin_hit_cb	Underwater coin impact callback spawning hit particle and initializing underwater coin drift state.
+overlays/group11/09063/ovl_09063_0fe8.c	ovl_09063_1268	spare_change_uw_drift_coins_task	Steps underwater drag, spin damping, and fade-out free for up to 24 Spare Change coins.
+overlays/group11/09097/ovl_09097_0590.c	ovl_09097_0590	provoke_voice_ready_poll	Polls MsVoiceStandby when caster is Tidus (chr 0) before starting Provoke scene.
+overlays/group11/09097/ovl_09097_05d0.c	ovl_09097_05d0	provoke_scene_init	Provoke scene init configuring animated particle pool, optional opt1 burst task, and main task.
+overlays/group11/09097/ovl_09097_07d8.c	ovl_09097_07d8	provoke_main_task	Provoke main task waiting for motion seq, particles, and voice completion before terminating.
+overlays/group11/09097/ovl_09097_08b8.c	ovl_09097_08b8	voice_start_task	Shared [9097, 9096] task triggering MsVoiceStart, marking voice started flag, and freeing itself.
+overlays/group11/09216/ovl_09216_0970.c	ovl_09216_0970	stream_breath_scene_init	Breath (401C) scene init configuring particle mgr, per-target distances, motion seq, and main task.
+overlays/group11/09216/ovl_09216_0970.c	ovl_09216_0b98	stream_breath_main_task	Breath (401C) main task updating target hits, particle mgr, and motion seq before terminating.
+overlays/group11/09216/ovl_09216_0970.c	ovl_09216_0c18	stream_breath_update_targets	Checks breath stream arrival against each target and spawns hit impact particle with damage.
+overlays/group11/09216/ovl_09216_0970.c	ovl_09216_0db8	stream_breath_attach_mouth_cb	Particle callback orienting breath stream along caster bone 21 matrix for first 80 frames.
+overlays/group11/09227/ovl_09227_06d8.c	func_01B006D8	swallow_init	Swallow (4005) overlay init capturing caster/target/weapon handles and starting 2 particle parts.
+overlays/group11/09227/ovl_09227_position.c	func_01B00938	swallow_eval_pull_pos	Evaluates scaled pull vector offset from target anchor with vertical bias for Swallow.
+overlays/group11/09227/ovl_09227_09a8.c	ovl_09227_09a8	swallow_ready_and_pull_step	Waits for cues, spins and pulls target toward caster via Ch_SetOrgMatrix, and disables shadow.
+overlays/group11/09227/ovl_09227_0d38.c	func_01B00D38	swallow_update	Swallow (4005) per-frame update stepping suction particles and restoring org matrix/shadow at frame 0x183.
+overlays/group11/09295/ovl_09295_0940.c	ovl_09295_0940	thwack_launch_scene_init	Thwack (6011) scene init setting up particle mgr, motion paths, screen blur, and main task.
+overlays/group11/09295/ovl_09295_0e50.c	ovl_09295_0e50	thwack_launch_main_task	Thwack (6011) main task polling target launch paths and particles, hiding targets, and terminating.
+overlays/group11/09295/ovl_09295_0e50.c	ovl_09295_0f88	thwack_launch_path_task	Task advancing target along cubic Bezier knockback path and orienting along tangent.
+overlays/group11/09295/ovl_09295_1130.c	ovl_09295_1130	thwack_launch_debris_cb	Path callback emitting randomized dust/debris sprites while remaining < 19.
+overlays/group11/09306/ovl_09306_1f48.c	func_01B01F48	ego_swallow_pull_task	Swallow (602E) Ego target-pull state-machine task binding target to caster element and detaching EgoTgts.
+overlays/group11/09306/ovl_09306_2470.c	func_01B02470	ego_swallow_pull_start	Initializes EgoTask for ego_swallow_pull_task and sets up EgoTgts node.
+overlays/group11/09306/ovl_09306_2500.c	func_01B02500	ego_swallow_scene_task	Swallow (602E) main scene Ego state-machine task driving caster swallow sequence and unlinking.
+overlays/group11/09306/ovl_09306_3470.c	func_01B03470	EgoTgts_detach_all	Detaches all child target items in an EgoTgts container and unlinks the container node from its parent.

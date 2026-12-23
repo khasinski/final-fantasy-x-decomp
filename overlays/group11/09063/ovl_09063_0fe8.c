@@ -24,7 +24,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void particle_mgr_free(void *, void *);
 
-void ovl_09063_0fe8(ParticleProjectile *obj)
+void spare_change_uw_coin_hit_cb(ParticleProjectile *obj)
 {
     float mat[16];
     float vec[4];
@@ -88,7 +88,7 @@ void ovl_09063_0fe8(ParticleProjectile *obj)
     s->w30 = 30;
 }
 
-void ovl_09063_1268(void)
+void spare_change_uw_drift_coins_task(void)
 {
     Ovl09063Slot40 *s;
     ParticleProjectile *obj;

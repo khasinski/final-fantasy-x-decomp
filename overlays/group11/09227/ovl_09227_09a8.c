@@ -13,14 +13,14 @@ extern float D_01D01490[4][4];
 extern float D_01D014D0[4][4];
 
 extern void pppGetRotMatrixZ(float (*)[4], int);
-extern void func_01B00938(float *, float);
+extern void swallow_eval_pull_pos(float *, float);
 extern void sceVu0InterVector(float *, float *, float *, float);
 extern int MsSetChrVisible(int, int);
 struct Chr;
 extern s8 Ch_SetShadowMode(struct Chr *chr, int v);
 extern void Ch_SetOrgMatrix(struct Chr *, float (*)[4]);
 
-int ovl_09227_09a8(void)
+int swallow_ready_and_pull_step(void)
 {
     float rotMtx[4][4];
     float vec40[4];
@@ -79,13 +79,13 @@ int ovl_09227_09a8(void)
     if (t < 0x1E) {
         f = (float)t;
         f /= 30.0f;
-        func_01B00938(vec60, D_01D01514);
+        swallow_eval_pull_pos(vec60, D_01D01514);
         p0 = vec50;
         p1 = vec60;
         p2 = D_01D01440;
         goto do_lerp; /* DEBT(GOTO): preserve ee-gcc CFG */
     } else if (t < 0x32) {
-        func_01B00938(vec50, D_01D01514);
+        swallow_eval_pull_pos(vec50, D_01D01514);
     } else if (t >= 0x46) {
         if (t == 0x46) {
             MsSetChrVisible(D_01D01408, 0);
@@ -94,7 +94,7 @@ int ovl_09227_09a8(void)
     } else {
         f = (float)(t - 0x32);
         f /= 20.0f;
-        func_01B00938(vec60, D_01D01514);
+        swallow_eval_pull_pos(vec60, D_01D01514);
         f *= f;
         p1 = D_01D01530;
         p2 = vec60;

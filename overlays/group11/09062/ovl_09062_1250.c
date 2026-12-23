@@ -50,7 +50,7 @@ static inline void wrap_add(float *p, float d)
     *p = a;
 }
 
-void ovl_09062_1250(void)
+void spare_change_bounce_coins_task(void)
 {
     Coin50 *c = D_01B0612C;
     s32 i;
