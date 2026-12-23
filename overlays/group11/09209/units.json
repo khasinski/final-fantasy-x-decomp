@@ -304,7 +304,7 @@
     "functions": 1,
     "syms": {
       "effect_camera_update_all": "0x01B091F8",
-      "func_01B0A0C8": "0x01B0A0C8"
+      "effect_camera_update_all_cb": "0x01B0A0C8"
     }
   },
   {

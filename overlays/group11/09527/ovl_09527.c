@@ -43,10 +43,10 @@ extern u8 D_01B06490[];
 extern u8 D_01B86880[];
 
 void Ch_GetPos(void *chr, float *x, float *y, float *z);
-void func_01B005F8(void *res);
+void oef2_cue_tex_and_sound_100(void *res);
 void func_01B00790(Slot80 *o, int bone, float dx);
 
-void func_01B005F8(void *res)
+void oef2_cue_tex_and_sound_100(void *res)
 {
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
@@ -60,7 +60,7 @@ int func_01B00640(int eff_id)
     func_002EF240(D_01B011D8);
     D_01B01570 = AtelGetCharHandleFromBindPC2(20);
     func_002EF240(D_01B011F0, D_01B01570);
-    func_01B005F8(D_01B06490);
+    oef2_cue_tex_and_sound_100(D_01B06490);
     D_01B0156C = D_01B01574 = D_01B01578 = D_01B0157C = D_01B01580 = D_01B01584 = D_01B01588 = 0;
     return 0;
 }

@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern int D_01B006A8;
 
-int func_01B01F68(void)
+int effect_plight_dispose_done(void)
 {
     Ch_SetCalcNorm(D_01B006A8, 0);
     Sg_PLightDispose();

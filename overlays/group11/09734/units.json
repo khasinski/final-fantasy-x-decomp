@@ -327,7 +327,7 @@
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "syms": {
       "D_01B006A8": "0x01B006A8",
-      "func_01B01F68": "0x01B01F68"
+      "effect_plight_dispose_done": "0x01B01F68"
     }
   },
   {

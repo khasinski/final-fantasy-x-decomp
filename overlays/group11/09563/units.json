@@ -160,7 +160,7 @@
       "D_01B07CF0": "0x01B07CF0",
       "D_01D07390": "0x01D07390",
       "D_01D87790": "0x01D87790",
-      "func_01B00A90": "0x01B00A90",
+      "particle_slot_start_transform": "0x01B00A90",
       "func_01B01B08": "0x01B01B08",
       "scene_camera_set_yaw_pos": "0x01B03B40",
       "func_01B04050": "0x01B04050",
@@ -449,7 +449,7 @@
       "func_002DCE08": "0x002DCE08",
       "func_002DCE38": "0x002DCE38",
       "func_002DD068": "0x002DD068",
-      "func_01B00BA0": "0x01B00BA0",
+      "particle_slot_update_active": "0x01B00BA0",
       "func_01B00C38": "0x01B00C38"
     }
   }

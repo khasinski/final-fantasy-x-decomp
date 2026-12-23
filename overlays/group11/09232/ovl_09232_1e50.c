@@ -26,7 +26,7 @@ int func_01B01F58(void)
     return D_01B00AB4 != 1;
 }
 
-int func_01B02000(void)
+int effect_plight_dispose_done(void)
 {
     Ch_SetCalcNorm(D_01B006A8, 0);
     Sg_PLightDispose();

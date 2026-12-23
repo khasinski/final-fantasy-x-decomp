@@ -2,7 +2,7 @@
 
 extern void effect_camera_update_all(void);
 
-void func_01B07EF8(void)
+void effect_camera_update_all_cb(void)
 {
     effect_camera_update_all();
 }

@@ -27,7 +27,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr;
-extern void func_01B00BA0(void *);
+extern void particle_slot_update_active(void *);
 extern void func_01B00C38(void *);
 
 void func_01B04500(Obj4500 *a0) {
@@ -63,7 +63,7 @@ void func_01B04500(Obj4500 *a0) {
                     sub->pose.position.z = e->off[2];
                 }
                 sub->pose.position.w = 1.0f;
-                func_01B00BA0(sub);
+                particle_slot_update_active(sub);
                 break;
 
             case 1:

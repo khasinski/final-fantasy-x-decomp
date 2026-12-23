@@ -2931,3 +2931,35 @@ overlays/group11/09734/ovl_09734_2f88.c	func_01B02FE8	effect_debug_line_pkt_allo
 overlays/group11/09734/ovl_09734_2f88.c	func_01B03028	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
 overlays/group11/09734/ovl_09734_3260.c	func_01B035E8	effect_debug_draw_line_2d	Allocates scratchpad line packets, draws a 2D pixel-space debug line, and frees packets
 overlays/group11/09734/ovl_09734_32f8.c	func_01B034A8	effect_debug_draw_axis_cross	shared/func_01B04028_09142.inc.c: draws +/-50 X/Y/Z axis debug lines around origin
+overlays/group11/09209/ovl_09209_01b09890.c	func_01B0A0C8	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/group11/09232/ovl_09232_1e50.c	func_01B02000	effect_plight_dispose_done	Disables Ch_SetCalcNorm on bound character, calls Sg_PLightDispose(), and returns 1
+overlays/group11/09351/ovl_09351_01b0ad60.c	func_01B0A0C8	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/group11/09385/ovl_09385.c	func_01B00698	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
+overlays/group11/09385/ovl_09385.c	func_01B007A8	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
+overlays/group11/09385/ovl_09385.c	func_01B00840	oef2_cue_tex_and_sound_100	Binds OEF2 resource and cues textures/CLUTs and sounds (0..1000) with flags 0x100
+overlays/group11/09395/ovl_09395_01b02cf8.c	func_01B02EA8	effect_plight_dispose_done	Disables Ch_SetCalcNorm on bound character, calls Sg_PLightDispose(), and returns 1
+overlays/group11/09487/ovl_09487_46b8.c	func_01B04760	effect_plight_dispose_done	Disables Ch_SetCalcNorm on bound character, calls Sg_PLightDispose(), and returns 1
+overlays/group11/09490/ovl_09490_9658.c	func_01B09658	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/group11/09525/ovl_09525_1e68.c	func_01B01E68	oef2_cue_tex_and_sound_100	Binds OEF2 resource and cues textures/CLUTs and sounds (0..1000) with flags 0x100
+overlays/group11/09525/ovl_09525_3300.c	func_01B033A8	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
+overlays/group11/09525/ovl_09525_3300.c	func_01B034B8	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
+overlays/group11/09527/ovl_09527.c	func_01B005F8	oef2_cue_tex_and_sound_100	Binds OEF2 resource and cues textures/CLUTs and sounds (0..1000) with flags 0x100
+overlays/group11/09543/ovl_09543.c	func_01B00450	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
+overlays/group11/09543/ovl_09543.c	func_01B00560	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
+overlays/group11/09563/ovl_09563_0a90.c	func_01B00A90	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
+overlays/group11/09563/ovl_09563_0a90.c	func_01B00BA0	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
+overlays/group11/09607/ovl_09607_9538.c	func_01B0A0C8	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/group11/09612/ovl_09612_7ef8.c	func_01B07EF8	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/group11/09640/ovl_09640_6330.c	ovl_09640_6330	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/group11/09649/ovl_09649_8c00.c	func_01B0A0C8	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/group11/09656/ovl_09656_8330.c	func_01B08330	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/group11/09730/ovl_09730_45b0.c	func_01B04760	effect_plight_dispose_done	Disables Ch_SetCalcNorm on bound character, calls Sg_PLightDispose(), and returns 1
+overlays/group11/09734/ovl_09734_01b01f68.c	func_01B01F68	effect_plight_dispose_done	Disables Ch_SetCalcNorm on bound character, calls Sg_PLightDispose(), and returns 1
+overlays/group11/09744/ovl_09744.c	func_01B00578	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
+overlays/group11/09744/ovl_09744.c	func_01B00688	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
+overlays/group11/09745/ovl_09745.c	func_01B00578	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
+overlays/group11/09745/ovl_09745.c	func_01B00688	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
+overlays/group11/09746/ovl_09746.c	func_01B00578	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
+overlays/group11/09746/ovl_09746.c	func_01B00688	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
+overlays/group11/09747/ovl_09747.c	func_01B00578	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
+overlays/group11/09747/ovl_09747.c	func_01B00688	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion

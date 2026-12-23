@@ -49,7 +49,7 @@ extern void pppInitEnv(void *, void *, void *, int);
 extern void pppCreateHeap(void *, void *, int);
 extern void pppGetRotMatrixY(void *, int);
 
-extern void func_01B00A90(void *, int, float, float, float, float, float, float, float, float, float);
+extern void particle_slot_start_transform(void *, int, float, float, float, float, float, float, float, float, float);
 extern void func_01B01B08(void);
 extern void scene_camera_set_yaw_pos(void *, int);
 extern void func_01B04050(void *);
@@ -78,7 +78,7 @@ void func_01B049C0(Ovl09563Obj *a0, int a1, int a2, int a3, int a4,
     a0->f14 = f1;
     a0->f18 = f2;
     a0->f1C = 1.0f;
-    func_01B00A90(&a0->slot, a1, f0, f1, f2, f3, f4, f5, f6, f7, f8);
+    particle_slot_start_transform(&a0->slot, a1, f0, f1, f2, f3, f4, f5, f6, f7, f8);
 }
 
 void func_01B04A10(Ovl09563Obj *a0) {

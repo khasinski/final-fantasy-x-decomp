@@ -8,7 +8,7 @@ extern char D_01B04600[];
 extern char D_01B04620[];
 extern char D_01B04628[];
 
-void func_01B01E68(void *res)
+void oef2_cue_tex_and_sound_100(void *res)
 {
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
