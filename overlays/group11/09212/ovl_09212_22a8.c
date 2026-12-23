@@ -1,9 +1,9 @@
 #include "screen_projection.h"
 #include "common.h"
+#include "ovl_resident.h"
 
 extern u8 *D_01B0A8E8;
 
-void Sg_SetFocus(int a0, int a1);
 void effect_color_flash_start(void *a0, int a1);
 void effect_zoom_blur_start(void *a0, int a1, int a2);
 

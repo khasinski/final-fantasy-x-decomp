@@ -673,16 +673,23 @@ void rcRandomDirXZ(Vec4 *v)
 
 float rcefLerp(int mode, float start, float end, float t)
 {
+    float r;
+
     end -= start;
     switch (mode) {
-    case 1:
-        /* DEBT(FAKE): register pins steer the product/value temporaries. */
-        { register float p __asm__("$f1"); register float v __asm__("$f0"); v = (eff_sin_t[((unsigned int)(int)(t * 32768.0f - 16384.0f) >> 4) & 4095] + 1.0f) * 0.5f; p = end * v; return start + p; }
-    case 2:
-        return start + end * eff_sin_t[((unsigned int)(int)(t * 16384.0f) >> 4) & 4095];
     default:
-        return start + end * t;
+        r = start + end * t;
+        break;
+    case 1:
+        r = (eff_sin_t[((u32)(int)(t * 32768.0f - 16384.0f) >> 4) & 0xFFF] + 1.0f) * 0.5f;
+        r = start + end * r;
+        break;
+    case 2:
+        r = eff_sin_t[((u32)(int)(t * 16384.0f) >> 4) & 0xFFF];
+        r = start + end * r;
+        break;
     }
+    return r;
 }
 
 

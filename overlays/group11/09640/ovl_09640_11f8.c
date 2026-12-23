@@ -3,6 +3,7 @@
 #include "blur_track.h"
 #include "particle_shake.h"
 #include "common.h"
+#include "ovl_resident.h"
 
 #define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
 
@@ -42,7 +43,6 @@ typedef struct {
 extern u8 D_01B087F8[];
 extern Work09640_09640 *D_01B08940;
 
-extern void Sg_SetFocus(int, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);

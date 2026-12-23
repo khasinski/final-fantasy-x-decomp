@@ -83,7 +83,8 @@ void Sg_SetDBuffDc(int side)
   }
   w = g_SgScreenWidth;
   h = g_SgScreenHeight;
-  /* Both arms are equal. The compiler merges them only after it has given fbp0 a register. */
+  /* DEBT(FAKE): both arms are equal and fbp0 is always 0. Retail keeps this 0 in a register; a plain `fbp0 = 0` becomes a
+     constant, equal arms are merged only after fbp0 has its register. */
   if (ztest)
   {
     fbp0 = 0;

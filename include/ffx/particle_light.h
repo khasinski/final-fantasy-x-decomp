@@ -652,8 +652,12 @@ extern SifClientData g_SqsIopRpcClient2; /* second client, also addressed direct
 int sceSifDmaStat(int a);
 
 /* ---- SqsReportStandbyStatus ---- */
-extern int *g_SqsCmdPacketBase;
-extern int *g_SqsCmdPacketCursor;
+/* One command for the IOP sound driver */
+typedef struct {
+    int w0, w4, w8, wC, w10, w14, w18, w1C;
+} SqsCmdPkt;
+extern SqsCmdPkt *g_SqsCmdPacketBase;
+extern SqsCmdPkt *g_SqsCmdPacketCursor;
 
 extern char g_SqsMusicHeadErrFmt[]; /* "Music Data Head Error !! ( Head = %2.2X %2.2X %2.2X %2.2X )\n" */
 extern char g_SqsMusicSizeErrFmt[]; /* "Music Data Size Error !! ( Size = 0x%8.8X )\n" */

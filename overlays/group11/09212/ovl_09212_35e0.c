@@ -2,11 +2,11 @@
 #include "particle_shake.h"
 #include "common.h"
 #include "vu0.h"
+#include "ovl_resident.h"
 
 extern u8 *D_01B0A8E8;
 extern u8 D_01B0A7A0[];
 
-void Sg_SetFocus(int a0, int a1);
 void particle_mgr_free(void *a0, void *a1);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);

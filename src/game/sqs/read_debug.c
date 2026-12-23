@@ -237,6 +237,12 @@ extern void cd_channel_clear(int);
 extern PcFileEntry *hdd_install_find(int, int);
 extern int Sa_CdRead_task(int, int, void *, void *, int);
 
+static inline void set_reading(SysVt *cd, int reading, int index)
+{
+    cd->request_index = index;
+    cd->reading = reading;
+}
+
 void sa_HddExFileRead(void)
 {
     u8 read_mode[0x10];
@@ -259,11 +265,7 @@ void sa_HddExFileRead(void)
             cd_channel_clear(i);
             continue;
         }
-        {
-            int one = 1;
-            cd->request_index = i;
-            cd->reading = one;
-        }
+        set_reading(cd, 1, i);
         {
             PcFileEntry *entry = hdd_install_find(req->file_type, req->file_id);
             if (entry != 0) {
@@ -296,77 +298,62 @@ void sa_HddExFileRead(void)
                 }
                 sceClose(fd);
                 FlushCache(0);
-                goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
             } else if (D_005661F4 != 0) {
                 int total;
                 int sectors;
-                int remainder;
+                int rest;
+
                 total = req->stored_size;
                 if (req->compressed != 0 && (u32)req->size < (u32)total) {
                     total = req->size + 5;
                     sectors = total / 0x800;
                     if (sectors != 0 && total > 0) {
-                        remainder = sectors << 11;
+                        rest = sectors << 11;
                         Sa_CdRead_task(req->lsn, total, req->buffer.dst, read_mode, req->file_type);
-                        total -= remainder;
+                        total -= rest;
                         FlushCache(0);
-                        memcpy(req->buffer.dst, req->buffer.dst + 5, remainder);
-                        Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode,
-                                       req->file_type);
+                        memcpy(req->buffer.dst, req->buffer.dst + 5, rest);
+                        Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode, req->file_type);
                         FlushCache(0);
-                        memcpy(req->buffer.dst + remainder, scratch, total - 5);
-                        goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        memcpy(req->buffer.dst + rest, scratch, total - 5);
                     } else {
                         Sa_CdRead_task(req->lsn, 0x800, scratch, read_mode, req->file_type);
                         FlushCache(0);
                         memcpy(req->buffer.dst, scratch_payload, total - 5);
-                        goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 } else {
                     sectors = total / 0x800;
                     if (sectors != 0) {
-                        Sa_CdRead_task(req->lsn, req->stored_size, req->buffer.dst,
-                                       read_mode, req->file_type);
-                        remainder = total & 0x7FF;
-                        if (remainder != 0) {
-                            Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode,
-                                           req->file_type);
+                        Sa_CdRead_task(req->lsn, req->stored_size, req->buffer.dst, read_mode, req->file_type);
+                        if ((total & 0x7FF) != 0) {
+                            Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode, req->file_type);
                         } else {
                             FlushCache(0);
-                            goto after_copy; /* DEBT(GOTO): preserve ee-gcc CFG */
+                            goto after_copy; /* DEBT(GOTO): the flush without a copy */
                         }
                     } else {
-                        int lsn = req->lsn;
-                        int bytes = 0x800;
-                        __asm__("" : "+r"(bytes) : "r"(lsn)); /* DEBT(ORDER): keep argument setup order for Sa_CdRead_task */
-                        Sa_CdRead_task(lsn, bytes, scratch, read_mode, req->file_type);
-                        __asm__(""); /* DEBT(ORDER): keep remainder mask after Sa_CdRead_task delay slot */
-                        remainder = total & 0x7FF;
+                        Sa_CdRead_task(req->lsn, 0x800, scratch, read_mode, req->file_type);
                     }
+                    rest = total & 0x7FF;
                     FlushCache(0);
-                    memcpy(req->buffer.dst + total - remainder, scratch, remainder);
+                    memcpy(req->buffer.dst + total - rest, scratch, rest);
                 after_copy:
                     if (req->compressed != 0) {
                         if (*((s8 *)TkGetFFXCofingAdrs() + 0x10) != 0) {
                             while (g_CdBGRequest != 0) {
                                 task_wait(1);
                             }
-                            {
-                                g_CdBGRequest = 1;
-                                g_CdDecodeWork.request = req;
-                                EE_PROTO(int (*)(void), TkSignalSemaBGThread)();
-                                if (g_CdBGRequest) {
-                                    do {
-                                        task_wait(1);
-                                    } while (g_CdBGRequest);
-                                    goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
-                                }
+                            g_CdBGRequest = 1;
+                            g_CdDecodeWork.request = req;
+                            EE_PROTO(int (*)(void), TkSignalSemaBGThread)();
+                            while (g_CdBGRequest != 0) {
+                                task_wait(1);
                             }
                         } else {
                             cd_decode_data(req);
-                            __asm__("");
                         }
                     }
+                    total = 0; /* DEBT(FAKE): not used; something stood here, or the jumps to this place would go on to the end */
                 }
             } else {
                 if (req->lsn != 0) {
@@ -379,7 +366,6 @@ void sa_HddExFileRead(void)
                     sceRead(cd->fd5C, req->buffer.dst, req->size);
                     sceClose(cd->fd5C);
                     FlushCache(0);
-                    goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                 } else {
                     char *path = g_CdChannelNames[i];
                     int fd = sceOpen(path, 0x8001);
@@ -398,9 +384,6 @@ void sa_HddExFileRead(void)
                 }
             }
         }
-        /* DEBT(ORDER): reload the callback on paths that can complete through the background reader. */
-        __asm__("");
-    check_callback:
         callback = req->completion.callback;
         if (callback != 0) {
             sa_read_callback(req);

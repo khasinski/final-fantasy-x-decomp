@@ -414,7 +414,9 @@ void Sg_ControlPlayer(void)
         }
     }
     g_SgPlayerStickDir = atan2(fy, fx);
-    yaw = FABS_M(g_SgPlayerCameraYaw); /* not used, but the test leaves its 0.0f and the address for the code below */
+    /* DEBT(FAKE): yaw is not used. Retail holds 0.0f and the address of g_SgPlayerCameraYaw in saved registers from here on;
+     * without this line both are made again at every use. */
+    yaw = FABS_M(g_SgPlayerCameraYaw);
     if (g_SgPlayerCameraFollowFlags == 3) {
         g_SgPlayerStickDir = atan2(fy, fx);
         g_SgPlayerPadDir = pad & 0xF000;

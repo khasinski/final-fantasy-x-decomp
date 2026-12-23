@@ -10,7 +10,6 @@ extern s32 D_01B0E1A0;
 extern s32 D_01B0E1A4;
 extern s32 D_01B0E1A8;
 
-extern void Sg_SetFocus(s32, s32);
 extern void TOBtlInitWakkaLimitWindow(void);
 extern void TOBtlOpenWakkaLimitWindow(void);
 extern void TOBtlCloseWakkaLimitWindow(void);

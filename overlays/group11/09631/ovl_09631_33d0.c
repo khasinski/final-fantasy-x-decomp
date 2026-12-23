@@ -3,9 +3,9 @@
 #include "common.h"
 #include "vu0.h"
 #include "externs.h"
+#include "ovl_resident.h"
 
 
-void Sg_SetFocus(int a0, int a1);
 void particle_mgr_free(void *a0, void *a1);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);

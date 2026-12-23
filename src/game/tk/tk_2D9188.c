@@ -26,17 +26,16 @@ void TkMcMakeFilePath(char *arg0, char *arg1, int arg2)
     strcat(arg0, sp);
 }
 
-/* DEBT(CAST) */
 void TkMcMakePath(char *arg0, char *arg1) {
     char sp[0x400];
-    char *temp_2;
+    int n;
 
     sprintf(sp, arg1, 0);
     *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
     strcat(arg0, sp);
-    temp_2 = (char *)(strlen(arg0) + (sptr)arg0);
-    *(temp_2 - 1) = '?';
-    *(temp_2 - 2) = '?';
+    n = strlen(arg0);
+    arg0[n - 1] = '?';
+    arg0[n - 2] = '?';
 }
 
 /* two trailing ASCII digits of the string -> number */

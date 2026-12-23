@@ -182,7 +182,6 @@ void sa_task_run_g7(void)
     sa_task_run_in_group(7);
 }
 
-/* DEBT(CAST): the allocator's interface accepts an integer address. */
 void sa_task_delete_in_group(int n)
 {
     SaGroupRef *slot = &g_SaTaskGroups[n];
@@ -293,8 +292,7 @@ SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned)
     }
     g_SaTaskGroups[i].group = grp;
     grp->group = i;
-    grp->tasks.ptr = (SaTask *)taskBase; /* DEBT(ORDER): repeat the base store after publishing the group. */
-    g_SaTaskTasks = taskBase;
+    g_SaTaskTasks = grp->tasks.address = taskBase;
     grp->scheduler.ptr = (SaScheduler *)(taskBase + taskBytes);
     g_SaTaskScheduler = grp->scheduler.address;
     grp->queues.ptr = (SaTaskLink *)(grp->scheduler.ptr + 1);
