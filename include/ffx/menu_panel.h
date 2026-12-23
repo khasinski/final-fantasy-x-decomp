@@ -34,53 +34,53 @@ extern int g_TOSeqShapeKindGroup2ColorB;
 extern int g_TOSeqShapeKindGroup3ColorA;
 extern int g_TOSeqShapeKindGroup3ColorB;
 
-/* Menu panel work blocks (c_21A660, c_21B9C8). DEBT(NAME): member names are offsets. */
-typedef struct S4PanelA { /* g_TOBtlTidusLimitWin */
+/* Work of the overdrive windows (src/game/menu/to/to_218A78.c). */
+typedef struct TidusLimitWindow { /* g_TOBtlTidusLimitWin */
     s16 state;
-    s16 h2;
-    s16 h4;
-    s16 h6;
-    s16 h8;
-    s16 hA;
-    s16 hC;
-    s16 hE;
-    s16 h10;
+    s16 x;
+    s16 y;
+    s16 width;
+    s16 targetLeft; /* the cursor must stop between these */
+    s16 targetRight;
+    s16 targetWidth;
+    s16 cursorX;
+    s16 cursorSpeed;
     u8 pad12[2];
-    s32 w14;
-} S4PanelA;
+    s32 targetColor;
+} TidusLimitWindow;
 
-typedef struct S4PanelB { /* g_TOBtlLuluLimitWin */
+typedef struct LuluLimitWindow { /* g_TOBtlLuluLimitWin */
     s16 state;
-    s16 h2;
-    s16 h4;
-    s16 h6;
-    s32 w8;
-    s32 wC;
-    s16 h10;
-    s16 h12;
-    s16 h14;
-    u8 b16;
-    u8 b17;
+    s16 x;
+    s16 y;
+    s16 width;
+    s32 color0;
+    s32 color1;
+    s16 countX;
+    s16 countY;
+    s16 fill;
+    u8 turns; /* full stick turns towards the next spell */
+    u8 casts; /* number of spells */
     u8 pad18;
-    s8 seq[16];
-    s8 count;
+    s8 seq[16]; /* last stick directions */
+    s8 seqCount;
     u8 pad2A[2];
-} S4PanelB;
+} LuluLimitWindow;
 
-typedef struct S4PanelC { /* g_TOBtlAuronLimitWin */
+typedef struct AuronLimitWindow { /* g_TOBtlAuronLimitWin */
     s16 state;
-    s16 h2;
-    s16 h4;
+    s16 x;
+    s16 y;
     s16 h6;
-    s16 h8;
+    s16 position; /* next button to press */
     u8 padA[2];
-    s32 wC;
-    u16 *w10;
-} S4PanelC;
+    s32 buttonCount;
+    u16 *buttons; /* ends with 0xFFFF */
+} AuronLimitWindow;
 
-extern S4PanelC g_TOBtlAuronLimitWin;
-extern S4PanelA g_TOBtlTidusLimitWin;
-extern S4PanelB g_TOBtlLuluLimitWin;
+extern AuronLimitWindow g_TOBtlAuronLimitWin;
+extern TidusLimitWindow g_TOBtlTidusLimitWin;
+extern LuluLimitWindow g_TOBtlLuluLimitWin;
 
 void TOMkpShapeThreePartBar(int a, int b, int c);
 void TOMkpBaseMesFont(void *id, int x, int y, int z);
@@ -98,23 +98,6 @@ void TOPlaceMessageWindow(int id, int x, int y, int w, int h);
 void TODVDFileStartRead(int group, int id, void *buffer);
 void _TOBtlDrawLibraLeft(int a, int b);
 void _TOBtlDrawLibraRight(int a, int b);
-
-/* Sound/data load request (c_20B6A8). DEBT(NAME): member names are offsets. */
-typedef struct S4Req {
-    u8 pad00[4];
-    u16 h4;
-    u8 pad06[2];
-    u16 h8;
-    u8 pad0A[6];
-    s32 w10;
-    u8 pad14[0xC];
-    s32 w20;
-    s32 w24;
-    u16 h28;
-    u16 h2A;
-    u8 pad2C[4];
-    s32 w30;
-} S4Req;
 
 extern u8 g_TOFont0PixelBuf[];
 extern u8 g_TOFontPixelBuf[];

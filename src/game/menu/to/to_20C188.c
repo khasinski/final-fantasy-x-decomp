@@ -26,8 +26,8 @@ u8 *TOGetSaveChrName(int i)
 void TOInitPadData(void)
 {
     memset(&D_003238D0, 0, 0x40);
-    D_003238D0.b1E = 0x80;
-    D_003238D0.b1F = 0x80;
+    D_003238D0.leftX = 0x80;
+    D_003238D0.leftY = 0x80;
     D_003238D0.b20 = 0x80;
     D_003238D0.b21 = 0x80;
 }

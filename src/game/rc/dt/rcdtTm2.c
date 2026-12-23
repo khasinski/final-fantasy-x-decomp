@@ -34,8 +34,8 @@ void rcdtTm2Fini(Tim2Img *o) {
 }
 
 int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
-    W3Pair *blk;
-    W3Reader *rd;
+    RcdtChunk *blk;
+    RcdtParse *rd;
     Tim2Pic *pic = &t->pic;
     int size;
     int ofs;

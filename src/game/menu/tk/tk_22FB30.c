@@ -31,7 +31,7 @@ void MenuLimit_LoadLayout(void)
 
 void TkMn2DrawSelItemsHelp(Task *t)
 {
-    SysEntry *e;
+    MenuListRow *e;
     u8 *r = 0;
 
     if (t->selection < (u16)t->itemCount) {
@@ -39,8 +39,8 @@ void TkMn2DrawSelItemsHelp(Task *t)
         e += t->selection;
         switch (e->b2) {
         case 18:
-            if (e->h0 != 0) {
-                r = TkMn2GetItemHelp(e->h0);
+            if (e->id != 0) {
+                r = TkMn2GetItemHelp(e->id);
             }
             break;
         case 11:
@@ -49,8 +49,8 @@ void TkMn2DrawSelItemsHelp(Task *t)
         case 14:
         case 15:
         case 16:
-            if (e->h0 != 0) {
-                r = TkMn2GetAbilityHelp(e->h0);
+            if (e->id != 0) {
+                r = TkMn2GetAbilityHelp(e->id);
             }
             break;
         case 1:
@@ -58,19 +58,19 @@ void TkMn2DrawSelItemsHelp(Task *t)
         case 5:
         case 6:
         case 7:
-            if (e->h0 != 0) {
-                r = TkMn2GetCommandHelp(e->h0);
+            if (e->id != 0) {
+                r = TkMn2GetCommandHelp(e->id);
             }
             break;
         case 2:
-            if (e->h0 != 0xF) {
-                r = MsGetMenuChrInfo(e->h0, 0);
+            if (e->id != 0xF) {
+                r = MsGetMenuChrInfo(e->id, 0);
             } else {
                 r = TkMn2GetCommandHelp(0x30FF);
             }
             break;
         case 3:
-            r = TkMenuMenu1Help(e->h0 + 0x1033);
+            r = TkMenuMenu1Help(e->id + 0x1033);
             break;
         }
     }
@@ -322,16 +322,10 @@ void MenuLimit_ModeWindowCtrl(Task *o) {
 }
 
 
-typedef struct LearnEntry {
-    u16 id;
-    u8 kind;
-    u8 active;
-} LearnEntry;
-
 void MenuSelList_DrawRow(Task *t, int x, int y, int idx, int mode)
 {
-    LearnEntry *table = (LearnEntry *)0x1D57300;
-    LearnEntry *e;
+    MenuListRow *table = SYS_TBL;
+    MenuListRow *e;
 
     if (mode == 0) {
         y -= t->transition / 128;
@@ -342,9 +336,9 @@ void MenuSelList_DrawRow(Task *t, int x, int y, int idx, int mode)
     TkMn2DrawShapeByKind(x, y, 0x10);
     TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     e = &table[idx];
-    if (e->active != 0) {
+    if (e->b3 != 0) {
         u8 *mes;
-        switch (e->kind) {
+        switch (e->b2) {
         case 1:
             TkMenuDrawMenuCommand(e->id, x, y, 0);
             break;
@@ -425,7 +419,7 @@ void MenuLimit_WindowDraw(Task *t)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     if (t->data.learn.active != 0) {
         TkMn2DrawRectPlate(&g_TkMenuLimitWindowPlate);
         scratch.text = TkMn2GetCommandName(e->id);
@@ -651,7 +645,7 @@ loop:
         if (g_TkMenuLimitModeWindow != 0) {
             int p2 = TkMenuGetCurrentPlayer();
             if (g_TkMenuLimitModeWindow->selectionStep > 0) {
-                LearnEntry *table = (LearnEntry *)0x1D57300;
+                MenuListRow *table = SYS_TBL;
                 printf(g_TkMenuLimitSndOverdriveMsg);
                 if (TkMn2GetOverDriveType(p2) != table[g_TkMenuLimitModeWindow->selection].id) {
                     printf(g_TkMenuLimitSrcDstFmt, TkMn2GetOverDriveType(p2), table[g_TkMenuLimitModeWindow->selection].id);
@@ -788,7 +782,7 @@ void MenuLimit_Draw(void)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     TkMn2DrawChrStatusPlate(g_TkMenuLimitIconPos[0], g_TkMenuLimitIconPos[1], k);
     DrawLimitPageOverDrive(g_TkMenuLimitPageRect[0], g_TkMenuLimitPageRect[1], k);
     TkMn2DrawKickSyncPacket();
@@ -823,7 +817,7 @@ void MenuLimit_Open(s32 *a0, s32 a1)
         int od;
         int cnt;
         int j;
-        LearnEntry *table = (LearnEntry *)0x1D57300;
+        MenuListRow *table = SYS_TBL;
 
         TkMenuSetCurrentPlayerPos(i);
         p = TkMenuGetPlayerFromIndex2(i);

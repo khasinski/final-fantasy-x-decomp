@@ -223,7 +223,7 @@ int TkMn2SeqGetColorCustom(int a0, const void *a1) {
     return v;
 }
 
-s16 TkMn2SeqGetNum(const void *id) {
+int TkMn2SeqGetNum(const void *id) {
     s16 v;
 
     TOSeqGetNum(1, id, &v);

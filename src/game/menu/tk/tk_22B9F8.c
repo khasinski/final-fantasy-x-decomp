@@ -59,7 +59,7 @@ void MenuEquip_DrawWeaponAbilities(void)
     }
 }
 
-void TkMenuEquip_DrawCursor(void)
+int TkMenuEquip_DrawCursor(void)
 {
     s16 v[2];
 
@@ -67,6 +67,7 @@ void TkMenuEquip_DrawCursor(void)
         TkMn2GetStatusWeaponMesPos(v, g_TkMenuEquipIsArmor);
         TkMn2DrawHandCursor(v[0], v[1], g_TkMenuEquipListOpen);
     }
+    NO_RESULT;
 }
 
 void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
@@ -77,14 +78,14 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
         y -= t->transition / 128;
     }
     if (i >= 0 && i < (u16)t->itemCount) {
-        SysEntry *e = SYS_TBL;
+        MenuListRow *e = SYS_TBL;
 
         e += i;
         TkMn2DrawShapeByKind(x, y, 0);
         TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
-        if (e->h0 != 0) {
-            MsGetSaveWeapon(e->h0, &buf);
-            TkMn2DrawMenuWeapon(e->h0, x, y, 0);
+        if (e->id != 0) {
+            MsGetSaveWeapon(e->id, &buf);
+            TkMn2DrawMenuWeapon(e->id, x, y, 0);
         }
     }
 }
@@ -99,7 +100,7 @@ void MenuWeapon_DrawRows(Task *t, int b, int c, int x, int y)
     y += g_TkMenuEquipListPos[1];
     for (i = -1; i < 6; i++) {
         MenuWeapon_DrawRow(t, x, y, i + c, b);
-        TkMn2DrawKickSyncPacket2_int();
+        TkMn2DrawKickSyncPacket2();
         y += 0x20;
     }
 }
@@ -178,11 +179,11 @@ s32 MenuEquip_IsArmorMode(void)
 
 void MenuEquip_PickItem(void)
 {
-    SysEntry *e = SYS_TBL;
+    MenuListRow *e = SYS_TBL;
 
     e += g_TkMenuEquipWeaponWindow->selection;
-    if (e->h0 != 0) {
-        g_TkMenuEquipAbilityGear = e->h0;
+    if (e->id != 0) {
+        g_TkMenuEquipAbilityGear = e->id;
     } else {
         g_TkMenuEquipAbilityGear = 0xFF;
     }
@@ -496,7 +497,7 @@ again:
         u8 *s_yes;
         u8 *s_no;
         u8 *s_msg;
-        SysEntry *e;
+        MenuListRow *e;
 
         switch (g_TkMenuEquipIsArmor) {
         case 0:
@@ -509,7 +510,7 @@ again:
         type = MenuEquip_IsArmorMode();
         e = SYS_TBL;
         e += g_TkMenuEquipWeaponWindow->results[0];
-        item = (e->h0 != 0) ? e->h0 : 0xFF;
+        item = (e->id != 0) ? e->id : 0xFF;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
         printf(g_TkMenuEquipKeepHpFmt, g_TkMenuEquipKeptHP[chr]);
@@ -577,10 +578,10 @@ again:
     case 23: {
         int chr = TkMenuGetCurrentPlayer();
         int type = MenuEquip_IsArmorMode();
-        SysEntry *e = SYS_TBL;
+        MenuListRow *e = SYS_TBL;
         int item;
         e += g_TkMenuEquipWeaponWindow->results[0];
-        item = (e->h0 != 0) ? e->h0 : 0xFF;
+        item = (e->id != 0) ? e->id : 0xFF;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
         g_TkMenuEquipKeptHP[chr] = TkMenuGetHP(chr);
@@ -626,10 +627,10 @@ void MenuEquip_Draw(void)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    CALL_MenuStatus_DrawPage_INT(0, 0, TkMenuGetCurrentPlayer(), 0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, g_TkMenuEquipFade);
+    MenuStatus_DrawPage(0, 0, TkMenuGetCurrentPlayer(), 0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, g_TkMenuEquipFade);
     TkMn2DrawSheetCellPlate(g_TkMenuEquipFrameRectA[0], g_TkMenuEquipFrameRectA[1], 6);
     TkMn2DrawSheetCellPlate(g_TkMenuEquipFrameRectB[0], g_TkMenuEquipFrameRectB[1], 7);
-    CALL_TkMenuEquip_DrawCursor_INT();
+    TkMenuEquip_DrawCursor();
     MenuEquip_DrawWeaponAbilities();
     TkMn2DrawKickSyncPacket();
 }

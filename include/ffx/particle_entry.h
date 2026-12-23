@@ -6,7 +6,7 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-#define SYS_TBL ((SysEntry *)0x1D57300)
+#define SYS_TBL ((MenuListRow *)0x1D57300)
 
 extern int g_MenuKaizouState;
 extern Task *g_TkMenuAskYesNoWindow;
@@ -22,7 +22,7 @@ extern u8 g_TkMenuScreenX2Flag;
 extern int g_TkMenuMainMode;
 extern int g_TkMenuDrawShadeRatio;
 extern int g_TkMenuDrawShadeRatioStep;
-extern SysIf *g_TkMenuMainSaTask;
+extern struct SaTaskGroup *g_TkMenuMainSaTask;
 extern int g_TkMenuMainIgnoreJoinFlag;
 extern u8 g_TkMenuFrameCount;
 extern int g_TkMenuPlayerListMask;
@@ -79,8 +79,12 @@ extern Task *g_TkMenuIShopGilWindow;
 
 
 
-/* DEBT(NAME): 8-byte table entry, members guessed */
-typedef struct Q6Ent8 { int w0; s16 h4; s16 h6; } Q6Ent8;
+/* Line of the main menu (TkMenuMainGetOptionMenu, TkMenuMainGetOptionEnabled). */
+typedef struct TkMenuMainOption {
+    int menu;
+    s16 enabled;
+    s16 playerSelect; /* 0: opens at once, 1: choose a character first, 2: the same with TkMenuMainSetIgnoreJoinFlag(1) */
+} TkMenuMainOption;
 
 extern int g_TkMenuSaveRequiredKB;
 extern u8 g_TkMenuPlayerList[];
@@ -88,7 +92,7 @@ extern u8 g_TkMenuSummonList[];
 extern u8 *TkMenuHelpMessage;
 extern u8 *g_TkMenuHelpMessagePtr;
 extern int g_TkMenuHelpWindowAnim;
-extern Q6Ent8 g_TkMenuMainOptionTable[];
+extern TkMenuMainOption g_TkMenuMainOptionTable[];
 extern Task *g_TkMenuMainCmdWindow;
 extern int g_TkMenuMainCmdDone;
 extern u8 D_00326438;

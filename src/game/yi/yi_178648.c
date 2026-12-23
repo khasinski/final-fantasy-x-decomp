@@ -40,17 +40,17 @@ void yiSendClutPacket(sptr a) {
 }
 
 void yiSendTexFlush(sptr a) {
-    V2SndReq req;
+    YiTexFlushPacket req;
     V2Quad *q;
 
-    req.w04 = 0x10000000;
-    req.w08 = 0xE;
-    req.w0C = 0;
-    q = &req.sub;
+    req.tag.w4 = 0x10000000;
+    req.tag.w8 = 0xE;
+    req.tag.wC = 0;
+    q = &req.reg;
     q->w0 = 0;
     q->w8 = 0x3F;
     q->w4 = 0;
     q->wC = 0;
-    req.w00 = 0x8001;
+    req.tag.w0 = 0x8001;
     yiSendGifDma((sptr)&req, 2);
 }

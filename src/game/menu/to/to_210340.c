@@ -120,12 +120,6 @@ void TOBtlSetCallback(BattleMenuWindow *o)
 }
 
 extern int D_00307F2C;
-typedef struct {
-    u8 pad0[0x14];
-    u16 h14;
-    u16 h16;
-} PadWorkLocal;
-extern PadWorkLocal _pad_D_003238D0 __asm__("D_003238D0");
 extern s32 _w_g_TOBtlTargetSelectedMask __asm__("g_TOBtlTargetSelectedMask");
 extern s16 _h_g_TOBtlActiveChrIdx __asm__("g_TOBtlActiveChrIdx");
 int TOBtlDrawCommandWindow(BattleMenuWindow *o);
@@ -435,7 +429,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
 {
     s16 prev;
 
-    if (_pad_D_003238D0.h14 & 0x20) {
+    if (D_003238D0.trigger & 0x20) {
         if (TOCheckBtlCommandUse(o->owner, o->selectedItems[o->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -455,7 +449,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (_pad_D_003238D0.h14 & 0x10) {
+    if (D_003238D0.trigger & 0x10) {
         int cmd = MsMenuGetChrSkipCommand(o->owner);
         if (cmd != 0) {
             int bit;
@@ -476,7 +470,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         }
         SndPlayClick(3);
     }
-    if (_pad_D_003238D0.h14 & 4) {
+    if (D_003238D0.trigger & 4) {
         if (MsGetSaveChrSummon(o->owner) == 0) {
             if (TOBtlSetNextAction(o->owner, 0x3002) == 1) {
                 SndPlayClick(1);
@@ -488,7 +482,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (_pad_D_003238D0.h14 & 0x2000) {
+    if (D_003238D0.trigger & 0x2000) {
         if (o->selectionIndex > 0) {
             o->selectedItems[o->selectionIndex] = 0xFF;
             o->selectedRows[o->selectionIndex] = 0xFF;
@@ -507,10 +501,10 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         return;
     }
     prev = o->cursor;
-    if (_pad_D_003238D0.h16 & 0x1000) {
+    if (D_003238D0.repeat & 0x1000) {
         o->cursor -= o->cols;
     }
-    if (_pad_D_003238D0.h16 & 0x4000) {
+    if (D_003238D0.repeat & 0x4000) {
         o->cursor += o->cols;
     }
     if (o->cursor < 0) {
@@ -605,7 +599,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
 {
     s16 prev;
 
-    if (_pad_D_003238D0.h14 & 0x20) {
+    if (D_003238D0.trigger & 0x20) {
         if (TOCheckBtlCommandUse(o->owner, o->selectedItems[o->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -625,7 +619,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (_pad_D_003238D0.h14 & 0x10) {
+    if (D_003238D0.trigger & 0x10) {
         int cmd = MsMenuGetChrSkipCommand(o->owner);
         if (cmd != 0) {
             int bit;
@@ -646,7 +640,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         }
         SndPlayClick(3);
     }
-    if (_pad_D_003238D0.h14 & 4) {
+    if (D_003238D0.trigger & 4) {
         if (MsGetSaveChrSummon(o->owner) == 0) {
             if (TOBtlSetNextAction(o->owner, 0x3002) == 1) {
                 SndPlayClick(1);
@@ -658,7 +652,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         SndPlayClick(3);
         return;
     }
-    if (_pad_D_003238D0.h14 & 0x8000) {
+    if (D_003238D0.trigger & 0x8000) {
         if (o->selectionIndex > 0) {
             o->selectedItems[o->selectionIndex] = 0xFF;
             o->selectedRows[o->selectionIndex] = 0xFF;
@@ -677,10 +671,10 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         return;
     }
     prev = o->cursor;
-    if (_pad_D_003238D0.h16 & 0x1000) {
+    if (D_003238D0.repeat & 0x1000) {
         o->cursor -= o->cols;
     }
-    if (_pad_D_003238D0.h16 & 0x4000) {
+    if (D_003238D0.repeat & 0x4000) {
         o->cursor += o->cols;
     }
     if (o->cursor < 0) {
@@ -1074,18 +1068,18 @@ void TOInitGilInput(int n)
 
     memset(&g_TOBtlGilInputBox, 0, 0x1C);
     max = MsGetGIL();
-    g_TOBtlGilInputBox.w8 = max;
+    g_TOBtlGilInputBox.ownedGil = max;
     if (n < 0 || max < n) {
-        g_TOBtlGilInputBox.wC = max;
+        g_TOBtlGilInputBox.maxGil = max;
     } else {
-        g_TOBtlGilInputBox.wC = n;
+        g_TOBtlGilInputBox.maxGil = n;
     }
-    g_TOBtlGilInputBox.w14 = g_TOBtlGilInputBox.w8;
-    g_TOBtlGilInputBox.w10 = 0;
+    g_TOBtlGilInputBox.remainingGil = g_TOBtlGilInputBox.ownedGil;
+    g_TOBtlGilInputBox.inputGil = 0;
     g_TOBtlGilInputBox.h6 = 0;
-    g_TOBtlGilInputBox.h4 = 0;
-    sprintf(buf, g_TOBtlGilInputFmt, g_TOBtlGilInputBox.wC);
-    g_TOBtlGilInputBox.h2 = strlen(buf) - 1;
+    g_TOBtlGilInputBox.digit = 0;
+    sprintf(buf, g_TOBtlGilInputFmt, g_TOBtlGilInputBox.maxGil);
+    g_TOBtlGilInputBox.lastDigit = strlen(buf) - 1;
     g_TOBtlGilInputAmount = 0;
 }
 
@@ -1109,41 +1103,41 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *work)
     u16 pad = g_TOMenuPadRepeat;
 
     if (pad & 0x8000) {
-        g_TOBtlGilInputBox.h4++;
+        g_TOBtlGilInputBox.digit++;
         SndPlayClick(1);
     }
     if (pad & 0x2000) {
-        g_TOBtlGilInputBox.h4--;
+        g_TOBtlGilInputBox.digit--;
         SndPlayClick(1);
     }
-    if (g_TOBtlGilInputBox.h4 < 0) {
-        g_TOBtlGilInputBox.h4 = g_TOBtlGilInputBox.h2;
+    if (g_TOBtlGilInputBox.digit < 0) {
+        g_TOBtlGilInputBox.digit = g_TOBtlGilInputBox.lastDigit;
     }
-    if (g_TOBtlGilInputBox.h4 > g_TOBtlGilInputBox.h2) {
-        g_TOBtlGilInputBox.h4 = 0;
+    if (g_TOBtlGilInputBox.digit > g_TOBtlGilInputBox.lastDigit) {
+        g_TOBtlGilInputBox.digit = 0;
     }
     if (pad & 0x1000) {
-        if (g_TOBtlGilInputBox.w10 < g_TOBtlGilInputBox.wC) {
+        if (g_TOBtlGilInputBox.inputGil < g_TOBtlGilInputBox.maxGil) {
             SndPlayClick(1);
         }
-        g_TOBtlGilInputBox.w10 += pow10.v[g_TOBtlGilInputBox.h4];
+        g_TOBtlGilInputBox.inputGil += pow10.v[g_TOBtlGilInputBox.digit];
     }
     if (pad & 0x4000) {
-        if (g_TOBtlGilInputBox.w10 > 0) {
+        if (g_TOBtlGilInputBox.inputGil > 0) {
             SndPlayClick(1);
         }
-        g_TOBtlGilInputBox.w10 -= pow10.v[g_TOBtlGilInputBox.h4];
+        g_TOBtlGilInputBox.inputGil -= pow10.v[g_TOBtlGilInputBox.digit];
     }
-    if (g_TOBtlGilInputBox.w10 > g_TOBtlGilInputBox.wC) {
-        g_TOBtlGilInputBox.w10 = g_TOBtlGilInputBox.wC;
+    if (g_TOBtlGilInputBox.inputGil > g_TOBtlGilInputBox.maxGil) {
+        g_TOBtlGilInputBox.inputGil = g_TOBtlGilInputBox.maxGil;
     }
-    if (g_TOBtlGilInputBox.w10 < 0) {
-        g_TOBtlGilInputBox.w10 = 0;
+    if (g_TOBtlGilInputBox.inputGil < 0) {
+        g_TOBtlGilInputBox.inputGil = 0;
     }
-    g_TOBtlGilInputBox.w14 = g_TOBtlGilInputBox.w8 - g_TOBtlGilInputBox.w10;
+    g_TOBtlGilInputBox.remainingGil = g_TOBtlGilInputBox.ownedGil - g_TOBtlGilInputBox.inputGil;
     if (pad & 0x20) {
         if (TOBtlSetNextAction(o->owner, o->items[0]) == 1) {
-            g_TOBtlGilInputAmount = g_TOBtlGilInputBox.w10;
+            g_TOBtlGilInputAmount = g_TOBtlGilInputBox.inputGil;
             SndPlayClick(1);
         } else {
             SndPlayClick(3);
@@ -1222,14 +1216,14 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
     y = o->area[1];
     TOMkpBaseMesFontPlain(o->label[0], o->area[0] - 20, y + 4);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        int off = g_TOBtlGilInputBox.h4 * 12 + 12;
+        int off = g_TOBtlGilInputBox.digit * 12 + 12;
         TODrawBoxXYWHC2(x - off, y + 4, 12, 20, 0x80008080, 0x80008080);
     } else {
-        int off = g_TOBtlGilInputBox.h4 * 9 + 9;
+        int off = g_TOBtlGilInputBox.digit * 9 + 9;
         TODrawBoxXYWHC2(x - off, y + 4, 9, 20, 0x80008080, 0x80008080);
     }
-    TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w10, x, y + 4, 0);
+    TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.inputGil, x, y + 4, 0);
     TOMkpBaseMesFontPlain(o->label[1], o->area[0] - 20, y + 0x22);
-    TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w14, x, y + 0x22, 0);
+    TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.remainingGil, x, y + 0x22, 0);
     return 0;
 }

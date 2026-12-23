@@ -4,6 +4,7 @@
 #include "ffx/opus_operand.h"
 #include "ffx/model_draw.h"
 #include "opu_vu0.h"
+#include "../opp_vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/particle_light.h"
@@ -28,18 +29,17 @@ u16 *opu_world(ScriptThread *o, u16 *p)
 {
     const OpuWorldScale *cmd = (const OpuWorldScale *)p;
     ScriptSub *t;
-    float *f = o->result.values[0];
     int idx;
 
     t = o->sub;
 
     if (o->flags & 0x400) {
-        f[0] = cmd->xyz[0];
-        f[1] = cmd->xyz[1];
-        f[2] = cmd->xyz[2];
-        f[0] *= 0.00390625f;
-        f[1] *= 0.00390625f;
-        f[2] *= 0.00390625f;
+        o->result.values[0][0] = cmd->xyz[0];
+        o->result.values[0][1] = cmd->xyz[1];
+        o->result.values[0][2] = cmd->xyz[2];
+        o->result.values[0][0] *= 0.00390625f;
+        o->result.values[0][1] *= 0.00390625f;
+        o->result.values[0][2] *= 0.00390625f;
         p += 4;
         op_unit_m_scale2(o, o);
     } else {
@@ -311,10 +311,8 @@ u16 *opu_md_etc(ScriptThread *th, u16 *pc)
         void *m = op_oef2_a_get(res, 4, (s16)pc[1]);
         void *m40, *mC0, *loc;
         if (g_OpuMdEtcVnIndexDone == 0) {
-            int t;
             op_md_vn_index(m, (void *)0x6800000, (void *)0x6C00000);
-            t = g_OpuMdEtcVnIndexDone + 1;
-            g_OpuMdEtcVnIndexDone = t;
+            g_OpuMdEtcVnIndexDone++;
         }
         m40 = th->m40[0];
         mC0 = th->mC0[0];
@@ -430,21 +428,6 @@ u16 *opu_part_init(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-/* Square inline op_m_copy: four 128-bit quadwords loaded then stored in strict 0..3 order
- * (volatile: Square's op_m_copy helper uses volatile u_long128 * to preserve quadword order) */
-#define OPU_PART_M_COPY(d, s) \
-    { \
-        u_long128 q0, q1, q2, q3; \
-        q0 = ((volatile u_long128 *)(s))[0]; /* volatile: Square inline op_m_copy quadword order */ \
-        q1 = ((volatile u_long128 *)(s))[1]; /* volatile: Square inline op_m_copy quadword order */ \
-        q2 = ((volatile u_long128 *)(s))[2]; /* volatile: Square inline op_m_copy quadword order */ \
-        q3 = ((volatile u_long128 *)(s))[3]; /* volatile: Square inline op_m_copy quadword order */ \
-        ((volatile u_long128 *)(d))[0] = q0; /* volatile: Square inline op_m_copy quadword order */ \
-        ((volatile u_long128 *)(d))[1] = q1; /* volatile: Square inline op_m_copy quadword order */ \
-        ((volatile u_long128 *)(d))[2] = q2; /* volatile: Square inline op_m_copy quadword order */ \
-        ((volatile u_long128 *)(d))[3] = q3; /* volatile: Square inline op_m_copy quadword order */ \
-    }
-
 u16 *opu_part_run(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -501,19 +484,10 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
     pppSetMatrix(p);
     loc = opus_local_get(th, sub);
     op_m_copy(g_pppCameraMatrix, loc);
-    {
-        register u_long128 *cp __asm__("$6");
-        u_long128 *cq;
-        if (sub->matrixFlags & OPUS_ALT_MATRIX) {
-            cp = (u_long128 *)g_OpViewScreenMatrix;
-            cq = (u_long128 *)g_pppScreenMatrix;
-            OPU_PART_M_COPY(cq, cp);
-        } else {
-            cq = (u_long128 *)th->m2C0;
-            cp = (u_long128 *)g_pppScreenMatrix;
-            __asm__("" : "+r"(cq)); /* DEBT(ORDER): compute both addresses before the quad loads */
-            OPU_PART_M_COPY(cp, cq);
-        }
+    if (sub->matrixFlags & OPUS_ALT_MATRIX) {
+        OPP_COPY_MATRIX(g_pppScreenMatrix, g_OpViewScreenMatrix);
+    } else {
+        OPP_COPY_MATRIX(g_pppScreenMatrix, th->m2C0);
     }
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
@@ -565,11 +539,11 @@ u16 *opu_motion(ScriptThread *th, u16 *pc)
     case 0x2000: {
         int wait;
         if (th->inBattle != 0 && sub->characterId < 0x20) {
-            wait = (MsEffectCheckMotion2(sub->characterId) == 0);
+            wait = MsEffectCheckMotion2(sub->characterId);
             if (wait) {
-                wait = 1;
-            } else {
                 wait = 0;
+            } else {
+                wait = 1;
             }
         } else {
             wait = Ch_GetWaitMotion(owu_chr_hd[sub->characterId]);
@@ -723,17 +697,16 @@ extern u8 g_OpuVEnBoneAxisOrderTable[];
 
 u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
 {
-    register float *r2_2_1 __asm__("$2");
-    register s32 r2_7_1 __asm__("$7");
     ScriptSub *sub = th->sub;
+    int max_bone;
     int flag1 = th->flags & 1;
     u16 bone = pc[1];
     Chr *chr = owu_chr_hd[sub->characterId];
     float scale = Ch_GetDataScale(chr);
     float f;
     float *p30;
-    int max_bone;
     int tmp0;
+    int n;
 
     switch (((s16)th->flags & 0xF000) >> 12) {
     case 0:
@@ -776,10 +749,10 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 3: {
-        int n = Ch_GetNbElem(chr);
-        max_bone = n - 1;
+        int count = Ch_GetNbElem(chr);
+        max_bone = count - 1;
         if (max_bone >= 4) {
-            bone = op_irandom_p(n - 5) + 4;
+            bone = op_irandom_p(count - 5) + 4;
         } else {
             bone = max_bone;
         }
@@ -796,9 +769,9 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         break;
     }
     case 4: {
-        r2_2_1 = sub->params[0].xyz;
-        __asm__("" :  : "r"(r2_2_1)); /* DEBT(ORDER): materialize the vector base before indexing by bone */
-        p30 = r2_2_1;
+        float *base = sub->params[0].xyz;
+        __asm__("" :  : "r"(base)); /* DEBT(ORDER): materialize the vector base before indexing by bone */
+        p30 = base;
         f = p30[bone];
         bone = (u16)(int)f;
         goto case1_body; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -824,17 +797,16 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         }
         pc += 5;
         break;
-    case 6: {
-        r2_7_1 = Ch_GetNbElem(chr) - 1;
-        __asm__("" : "+r"(r2_7_1)); /* DEBT(ORDER): finish subtracting one before the bounds check */
-        max_bone = r2_7_1;
+    case 6:
+        n = Ch_GetNbElem(chr) - 1;
+        max_bone = n;
         tmp0 = (s16)pc[2];
-        if (tmp0 < r2_7_1) {
-            r2_7_1 = tmp0;
+        if (tmp0 < n) {
+            n = tmp0;
         }
         tmp0 = (s16)pc[1];
-        bone = op_irandom_p(r2_7_1 - tmp0) + tmp0;
-        if ((int)bone > max_bone) {
+        bone = op_irandom_p(n - tmp0) + tmp0;
+        if (bone > max_bone) {
             bone = max_bone;
         }
         if (flag1) {
@@ -843,7 +815,6 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         }
         pc += 3;
         break;
-    }
     case 7: {
         s16 *tbl = (s16 *)((u8 *)pc + (s16)pc[1]);
         s16 idx;
@@ -861,61 +832,35 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         break;
     }
     case 8: {
-        int ang;
         float *pC0;
-        register u8 b __asm__("$3") = sub->flags.mode; /* DEBT(REG): keep the selector in v1 across the sine table address load */
+        int axis;
+        u8 mode = sub->flags.mode;
 
-        ang = *(u32 *)&sub->params[1].xyz[2];
-        VU0_FTOI0_INPLACE(ang);
-        ang &= 0xFFF;
+        n = *(u32 *)&sub->params[1].xyz[2];
+        VU0_FTOI0_INPLACE(n);
+        n &= 0xFFF;
         {
             float *sin_tbl;
             MIPS_HI_V(sin_tbl, eff_sin_t); /* DEBT(FAKE): split eff_sin_t load around mode |= 4 */
-            b |= OPUS_SKIP_POSITION_UPDATE;
+            mode |= OPUS_SKIP_POSITION_UPDATE;
             MIPS_LO_V(sin_tbl, eff_sin_t); /* DEBT(FAKE): complete eff_sin_t address */
-            sub->flags.mode = b;
-            f = sin_tbl[ang];
+            sub->flags.mode = mode;
+            f = sin_tbl[n];
             th->result.vectors[0].x = (f * sub->params[1].xyz[0] * 0.0625f) / 0.001f;
-            {
-                int tmp_ang = ang + 0x400;
-                ang = tmp_ang & 0xFFF;
-            }
-            {
-                int sh = ang << 2;
-                f = *(float *)(sh + (uptr)sin_tbl);
-            }
+            n = (n + 0x400) & 0xFFF;
+            f = sin_tbl[n];
         }
         th->result.vectors[0].z = (f * sub->params[1].xyz[0] * 0.0625f) / 0.001f;
         th->result.vectors[0].y = (sub->params[1].xyz[1] * 0.0625f) / 0.001f;
         pC0 = th->mC0[0];
-        {
-            int oidx = ((s16)pc[2] << 18) >> 16;
-            u8 *p0;
-            int i1;
-            int i2;
-            u8 *p1;
-            u8 *p2;
-            float *fp;
-
-            p0 = g_OpuVEnBoneAxisOrderTable + oidx;
-            i1 = oidx + 1;
-            r2_7_1 = *p0;
-            p1 = i1 + g_OpuVEnBoneAxisOrderTable;
-            i2 = oidx + 2;
-            p2 = i2 + g_OpuVEnBoneAxisOrderTable;
-            fp = &pC0[r2_7_1];
-            *fp = th->result.vectors[0].x;
-            r2_7_1 = *p1;
-            fp = &pC0[r2_7_1];
-            *fp = th->result.vectors[0].y;
-            {
-                register u32 b2 __asm__("$6") = *p2; /* DEBT(REG): load the last axis index into a2 before scaling */
-                r2_7_1 = b2 << 2;
-            }
-            r2_2_1 = (float *)((u8 *)pC0 + r2_7_1);
-            __asm__("" : "+r"(r2_2_1)); /* DEBT(ORDER): finish forming the address before loading Z */
-            *r2_2_1 = th->result.vectors[0].z;
-        }
+        axis = (s16)((s16)pc[2] * 4);
+        /* n: byte offset of the component that takes x, y and z */
+        n = g_OpuVEnBoneAxisOrderTable[axis] * sizeof(float);
+        *(float *)((u8 *)pC0 + n) = th->result.vectors[0].x;
+        n = g_OpuVEnBoneAxisOrderTable[axis + 1] * sizeof(float);
+        *(float *)((u8 *)pC0 + n) = th->result.vectors[0].y;
+        n = g_OpuVEnBoneAxisOrderTable[axis + 2] * sizeof(float);
+        *(float *)((u8 *)pC0 + n) = th->result.vectors[0].z;
         opus_chara_root_m_get(th, chr);
         opus_get_bone_matrix(th->m40[0], chr, (s16)pc[1]);
         op_mul_m(th, th, th->m40[0]);
@@ -1024,7 +969,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
         m100 = &th->scratch.draw;
         __asm__(""); /* DEBT(ORDER): compute request address before copying rotation */
         *(u_long128 *)th = OPUS_PARAM_QUAD(sub->params[0]);
-        *(u32 *)th = 0;
+        th->result.words[0] = 0;
         __asm__(""); /* DEBT(ORDER): clear the first component before preparing arguments */
         {
             register void *_a0 __asm__("$4") = slot; /* DEBT(REG): pass the actor matrix in a0 */
@@ -1076,7 +1021,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             *(u_long128 *)th = tmp;
             __asm__("" : : "r"(tmp)); /* DEBT(ORDER): finish the rotation copy before testing flags */
             if ((th->flags & 0x200) == 0) {
-                *(u32 *)th = 0;
+                th->result.words[0] = 0;
             } else {
                 th->result.vectors[0].x = sub->data.localMatrix[0][3];
             }
@@ -1104,10 +1049,8 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
                 float *fp_v1 = OPUS_FLOAT_AT(sub, (s16)pc[6]);
                 float fv, fv2;
                 m100->matrix = mC0;
-                __asm__("" : "+r"(m100)); /* DEBT(ORDER): load the index address between matrix stores */
                 m100->localMatrix = slot;
                 fv = *fp_v1;
-                __asm__("" : "+r"(pc) : "f"(fv)); /* DEBT(ORDER): read the index before advancing pc */
                 pc += 7;
                 fv2 = fv;
                 __asm__("" : "+f"(fv2)); /* DEBT(ORDER): advance pc before converting the index */
@@ -1152,40 +1095,35 @@ u16 *opu_situation(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for assembler delay-slot control, assembly control flow. */
-u16 *opu_matrix_bone(ScriptThread *s2, u16 *s3)
+u16 *opu_matrix_bone(ScriptThread *th, u16 *pc)
 {
-    ScriptSub *s4 = s2->sub;
-    Chr *s5 = owu_chr_hd[s4->characterId];
-    int s0;
-    void *m40, *m80, *mC0;
+    ScriptSub *sub = th->sub;
+    Chr *chr = owu_chr_hd[sub->characterId];
+    int bone;
 
-    switch ((s16)s2->flags & 0xF000) {
+    switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        opu_code_name_print(s2, s3);
-        s0 = (s16)s3[1];
+        opu_code_name_print(th, pc);
+        bone = (s16)pc[1];
         break;
     case 0x1000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(s2, s3);
-        s0 = (int)*(float *)((u8 *)s4 + ((u8 *)s3)[2]);
+        opu_code_name_print(th, pc);
+        bone = (int)*OPUS_FLOAT_AT(sub, (u8)pc[1]);
         break;
     default:
-        return s3;
+        return pc;
     }
-    opus_chara_root_m_get(s2, s5);
-    m40 = (u8 *)s2 + 0x40;
-    opus_get_bone_matrix(m40, s5, s0);
-    m80 = (u8 *)s2 + 0x80;
-    op_mul_m(s2, s2, m40);
-    mC0 = (u8 *)s2 + 0xC0;
-    op_unit_m_scale(m80, 999.99993896484375f);
-    op_xyz_scale((float *)mC0, (float *)((u8 *)s4 + 0x90), 999.99993896484375f);
-    op_rt_m(m80, m80, (u8 *)s4 + 0x30, mC0);
-    op_mul_m(s2, s2, m80);
-    OPU_NORMALIZE_BASIS(s2);
-    s3 += 2;
-    op_mul_m((u8 *)s4 + 0xC0, (u8 *)s2 + 0x280, s2);
-    return s3;
+    opus_chara_root_m_get(th, chr);
+    opus_get_bone_matrix(th->m40, chr, bone);
+    op_mul_m(th, th, th->m40);
+    op_unit_m_scale(th->m80, 999.99993896484375f);
+    op_xyz_scale(th->mC0[0], sub->pos, 999.99993896484375f);
+    op_rt_m(th->m80, th->m80, sub->params[0].xyz, th->mC0);
+    op_mul_m(th, th, th->m80);
+    OPU_NORMALIZE_BASIS(th);
+    pc += 2;
+    op_mul_m(sub->data.localMatrix, th->localMatrix, th);
+    return pc;
 }
 
 float MsGetChrGround(int a);

@@ -7,29 +7,29 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
 
-void rcdtParseDelete(W3Reader *p)
+void rcdtParseDelete(RcdtParse *p)
 {
     rcdtParseFini(p);
     _rcFree(p);
 }
 
-void rcdtParseInit(W3Reader *cs) {
+void rcdtParseInit(RcdtParse *cs) {
     cs->buf = 0;
     cs->cur = 0;
     cs->mode = 0;
     rcdtParseInitSeparators(cs);
 }
 
-void rcdtParseFini(W3Reader *p) {
+void rcdtParseFini(RcdtParse *p) {
 }
 
-void rcdtParseSet(W3Reader *cs, W3Pair *p)
+void rcdtParseSet(RcdtParse *cs, RcdtChunk *p)
 {
     cs->buf = p;
     cs->cur = rcdtChunkGetBegin(p);
 }
 
-void rcdtParseAddSeparators(W3Reader *cs, const u8 *chars)
+void rcdtParseAddSeparators(RcdtParse *cs, const u8 *chars)
 {
     int i;
     int n;
@@ -40,7 +40,7 @@ void rcdtParseAddSeparators(W3Reader *cs, const u8 *chars)
     }
 }
 
-void rcdtParseInitSeparators(W3Reader *cs)
+void rcdtParseInitSeparators(RcdtParse *cs)
 {
     s8 *q;
     int i;
@@ -53,16 +53,16 @@ void rcdtParseInitSeparators(W3Reader *cs)
 }
 
 /* Binary mode (r->mode == 0) reads host-endian values straight from the byte cursor r->cur. */
-u8 *rcdtParseGetBegin(W3Reader *r)
+u8 *rcdtParseGetBegin(RcdtParse *r)
 {
     return rcdtChunkGetBegin(r->buf);
 }
 
-u8 *rcdtChunkHandleGetEnd(W3Reader *r) {
+u8 *rcdtChunkHandleGetEnd(RcdtParse *r) {
     return rcdtChunkGetEnd(r->buf);
 }
 
-int rcdtParseIsEmpty(W3Reader *r) {
+int rcdtParseIsEmpty(RcdtParse *r) {
     int res = 0;
 
     if (r->buf == 0 || rcdtChunkIsEmpty(r->buf) != 0) {
@@ -71,40 +71,40 @@ int rcdtParseIsEmpty(W3Reader *r) {
     return res;
 }
 
-int rcdtParseIsEnd(W3Reader *r)
+int rcdtParseIsEnd(RcdtParse *r)
 {
     return r->cur >= rcdtChunkHandleGetEnd(r);
 }
 
-void rcdtParseAdvance(W3Reader *r, int n)
+void rcdtParseAdvance(RcdtParse *r, int n)
 {
     r->cur += n;
 }
 
-void rcdtParseSeekChar(W3Reader *r, char c)
+void rcdtParseSeekChar(RcdtParse *r, char c)
 {
     r->cur = rcdtParseFindChar(r, c);
 }
 
-void rcdtParseNextToken(W3Reader *r)
+void rcdtParseNextToken(RcdtParse *r)
 {
     r->cur = rcdtParseSkipToken(r);
     r->cur = rcdtParseSkipSeparators(r);
 }
 
-void rcdtParseSkipLine(W3Reader *r)
+void rcdtParseSkipLine(RcdtParse *r)
 {
     rcdtParseSeekChar(r, '\n');
     r->cur++;
 }
 
-void rcdtParseAdvanceLine(W3Reader *r)
+void rcdtParseAdvanceLine(RcdtParse *r)
 {
     rcdtParseSkipLine(r);
     r->cur = rcdtParseSkipSeparators(r);
 }
 
-void rcdtParseSkipBracket(W3Reader *r)
+void rcdtParseSkipBracket(RcdtParse *r)
 {
     u8 *p;
     u8 open;
@@ -134,17 +134,17 @@ void rcdtParseSkipBracket(W3Reader *r)
     }
 }
 
-void rcdtParseSetPos(W3Reader *r, int n)
+void rcdtParseSetPos(RcdtParse *r, int n)
 {
     r->cur = rcdtParseGetBegin(r) + n;
 }
 
-int rcdtParseGetOffset(W3Reader *r)
+int rcdtParseGetOffset(RcdtParse *r)
 {
     return r->cur - rcdtParseGetBegin(r);
 }
 
-u8 *rcdtParseSkipSeparators(W3Reader *r)
+u8 *rcdtParseSkipSeparators(RcdtParse *r)
 {
     u8 *p;
 
@@ -155,7 +155,7 @@ u8 *rcdtParseSkipSeparators(W3Reader *r)
     return p;
 }
 
-u8 *rcdtParseSkipToken(W3Reader *r)
+u8 *rcdtParseSkipToken(RcdtParse *r)
 {
     u8 *p;
 
@@ -166,7 +166,7 @@ u8 *rcdtParseSkipToken(W3Reader *r)
     return p;
 }
 
-u8 *rcdtParseFindChar(W3Reader *r, char c)
+u8 *rcdtParseFindChar(RcdtParse *r, char c)
 {
     u8 *p;
 
@@ -177,12 +177,12 @@ u8 *rcdtParseFindChar(W3Reader *r, char c)
     return p;
 }
 
-int rcdtParseTokenLen(W3Reader *r)
+int rcdtParseTokenLen(RcdtParse *r)
 {
     return rcdtParseSkipToken(r) - r->cur;
 }
 
-float rcdtParseGetFloat(W3Reader *r)
+float rcdtParseGetFloat(RcdtParse *r)
 {
     float f;
 
@@ -196,12 +196,12 @@ float rcdtParseGetFloat(W3Reader *r)
     return f;
 }
 
-float rcdtParsePeekTextFloat(W3Reader *r)
+float rcdtParsePeekTextFloat(RcdtParse *r)
 {
     return (float)atof(r->cur);
 }
 
-s64 rcdtParseGetLong(W3Reader *r)
+s64 rcdtParseGetLong(RcdtParse *r)
 {
     s64 d;
 
@@ -215,7 +215,7 @@ s64 rcdtParseGetLong(W3Reader *r)
     return d;
 }
 
-int rcdtParseGetInt(W3Reader *r)
+int rcdtParseGetInt(RcdtParse *r)
 {
     int v;
 
@@ -229,12 +229,12 @@ int rcdtParseGetInt(W3Reader *r)
     return v;
 }
 
-int rcdtParsePeekTextInt(W3Reader *r)
+int rcdtParsePeekTextInt(RcdtParse *r)
 {
     return atoi(r->cur);
 }
 
-int rcdtParseGetBinInt(W3Reader *r)
+int rcdtParseGetBinInt(RcdtParse *r)
 {
     int v;
 
@@ -243,7 +243,7 @@ int rcdtParseGetBinInt(W3Reader *r)
     return v;
 }
 
-int rcdtParseGetBinShort(W3Reader *r)
+int rcdtParseGetBinShort(RcdtParse *r)
 {
     int v;
 
@@ -252,7 +252,7 @@ int rcdtParseGetBinShort(W3Reader *r)
     return v;
 }
 
-int rcdtParseGetBinByte(W3Reader *r)
+int rcdtParseGetBinByte(RcdtParse *r)
 {
     int v;
 
@@ -261,7 +261,7 @@ int rcdtParseGetBinByte(W3Reader *r)
     return v;
 }
 
-int rcdtParseGetText(W3Reader *r, u8 *buf)
+int rcdtParseGetText(RcdtParse *r, u8 *buf)
 {
     int n;
 
@@ -274,7 +274,7 @@ int rcdtParseGetText(W3Reader *r, u8 *buf)
     return n;
 }
 
-int rcdtParseTokenLenText(W3Reader *r)
+int rcdtParseTokenLenText(RcdtParse *r)
 {
     int n;
 
@@ -285,12 +285,12 @@ int rcdtParseTokenLenText(W3Reader *r)
     return n;
 }
 
-void rcdtParseGetBin(W3Reader *r, void *dst, s32 n) {
+void rcdtParseGetBin(RcdtParse *r, void *dst, s32 n) {
     memcpy(dst, r->cur, n);
     rcdtParseAdvance(r, n);
 }
 
-float rcdtParseGetFloatBE(W3Reader *r) {
+float rcdtParseGetFloatBE(RcdtParse *r) {
     u32 u;
     V2Word w;
 
@@ -300,7 +300,7 @@ float rcdtParseGetFloatBE(W3Reader *r) {
     return w.f;
 }
 
-s64 rcdtParseGetIntBEAsLong(W3Reader *r) {
+s64 rcdtParseGetIntBEAsLong(RcdtParse *r) {
     u32 w;
 
     w = *(u32 *)r->cur;
@@ -309,13 +309,13 @@ s64 rcdtParseGetIntBEAsLong(W3Reader *r) {
     return *(s64 *)&w;
 }
 
-u32 rcdtParseGetIntBE(W3Reader *r) {
+u32 rcdtParseGetIntBE(RcdtParse *r) {
     u32 temp_16 = *(u32 *)r->cur;
     rcdtParseAdvance(r, 4);
     return (temp_16 << 0x18) | ((temp_16 >> 0x18) | (((temp_16 >> 8) & 0xFF00) | ((temp_16 & 0xFF00) << 8)));
 }
 
-s32 rcdtParseGetShortBE(W3Reader *r) {
+s32 rcdtParseGetShortBE(RcdtParse *r) {
     u16 temp_16;
 
     temp_16 = *(u16 *)r->cur;
@@ -323,7 +323,7 @@ s32 rcdtParseGetShortBE(W3Reader *r) {
     return ((temp_16 >> 8) | (temp_16 << 8)) & 0xFFFF;
 }
 
-int rcdtParseGetTokenNo(W3Reader *r, u8 **names)
+int rcdtParseGetTokenNo(RcdtParse *r, u8 **names)
 {
     int ret;
     int len;
@@ -346,21 +346,21 @@ int rcdtParseGetTokenNo(W3Reader *r, u8 **names)
     return ret;
 }
 
-W3Pair *rcdtParseGetChunk(W3Reader *r)
+RcdtChunk *rcdtParseGetChunk(RcdtParse *r)
 {
     return r->buf;
 }
 
-u8 *rcdtParseGetPos(W3Reader *r)
+u8 *rcdtParseGetPos(RcdtParse *r)
 {
     return r->cur;
 }
 
-void rcdtParseSetMode(W3Reader *r, int mode) {
+void rcdtParseSetMode(RcdtParse *r, int mode) {
     r->mode = mode;
 }
 
-int rcdtParseGetMode(W3Reader *r) {
+int rcdtParseGetMode(RcdtParse *r) {
     return r->mode;
 }
 
@@ -412,8 +412,8 @@ int rcdtRsdLoad(RsdData *d, char *file) {
     char dir[0x100];
     char path[0x100];
     char name[0x100];
-    W3Pair *blk;
-    W3Reader *rd;
+    RcdtChunk *blk;
+    RcdtParse *rd;
     char *s;
     int n;
 
@@ -486,8 +486,8 @@ int rcdtRsdLoad(RsdData *d, char *file) {
 }
 
 void rcdtRsdLoad_LoadPly(RsdData *d, char *file) {
-    W3Pair *blk;
-    W3Reader *rd;
+    RcdtChunk *blk;
+    RcdtParse *rd;
     Vec4 *v;
     RsdPrim *p;
     int i;
@@ -569,8 +569,8 @@ void rcdtRsdLoad_LoadMat(RsdData *d, char *file) {
 
 void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file) {
     char type;
-    W3Pair *blk;
-    W3Reader *rd;
+    RcdtChunk *blk;
+    RcdtParse *rd;
     RsdPrim *p;
     int n;
     int i;
@@ -677,8 +677,8 @@ void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file) {
 
 void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file) {
     char type;
-    W3Pair *blk;
-    W3Reader *rd;
+    RcdtChunk *blk;
+    RcdtParse *rd;
     RsdPrim *p;
     int n;
     int i;

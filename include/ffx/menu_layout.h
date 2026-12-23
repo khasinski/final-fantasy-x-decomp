@@ -28,9 +28,9 @@ extern s16 g_TOBtlInfoWinMesScissorY2;
 void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
 
-struct MenuCmd;
-s32 _TOWaitMessageWaitNormal(struct MenuCmd *m);
-void TOTextScrollTick(struct MenuCmd *m);
+struct TOMsgWindow;
+s32 _TOWaitMessageWaitNormal(struct TOMsgWindow *m);
+void TOTextScrollTick(struct TOMsgWindow *m);
 
 int AtelGetHyoukaMenuEnable(void);
 void TOTransTextureMenu(void);
@@ -45,7 +45,7 @@ extern u16 g_TOBtlAllyIds[];
 extern s32 g_TOBtlEnemyCount;
 extern u16 g_TOBtlEnemyIds[];
 
-/* 0x24-byte menu command definitions: handlers copied into MenuCmd.fn[0..4], fD4, fD8, f10C */
+/* 0x24-byte menu command definitions: handlers copied into TOMsgWindow.fn[0..4], fD4, fD8, f10C */
 typedef struct V4MenuDef {
     MessageHandler fn[5];
     MessageHandler draw;
@@ -55,36 +55,30 @@ typedef struct V4MenuDef {
 } V4MenuDef;
 extern V4MenuDef g_TOMessageCallbackTable[];
 s32 TOGetMessageWindowMode(void);
-s32 _TODrawMovieMessageWaitNamesp(struct MenuCmd *m);
+s32 _TODrawMovieMessageWaitNamesp(struct TOMsgWindow *m);
 
 extern s16 g_TOBtlHelpMesWH[]; /* text size (w, h) of g_TOBtlHelpMesText */
 extern s16 D_0069247A; /* height half of the pair above (passed separately to _TOGetMessageWH) */
 
 int MsSetVoice(int id, int a, int b, Actor *c, int *d); /* as defined in c_1DF4E8.c */
 
-/* 16-byte per-member records cleared by TOBtlInitEnemyLimit. DEBT(NAME) */
-typedef struct V4Bar {
-    s32 w0;
-    s32 w4;
+/* Overdrive gauge of an enemy: the drawn width grows by 6 per frame up to targetWidth (TOBtlCtrlEnemyLimit). */
+typedef struct BtlLimitBar {
+    s32 targetWidth;
+    s32 width;
     u8 pad8[8];
-} V4Bar;
-extern V4Bar g_TOBtlEnemyLimitBars[];
+} BtlLimitBar;
+extern BtlLimitBar g_TOBtlEnemyLimitBars[];
 extern s16 g_TOBtlGaugeFillW;
 int MsGetChrLimitBarFlag(int id);
 
 void *TODVDFileReadAuto(int group, int id); /* as defined in c_20C700.c */
 extern void *g_TOMacroDicFile; /* last block returned by TODVDFileReadAuto */
 
-/* 4 x s16 rectangle and 4-byte colour views of MenuSlot members (copied whole by _TODrawWindowHelp) */
 typedef struct V4Rect4 {
     s16 v[4];
 } V4Rect4;
 
-typedef struct V4ColRect {
-    V4Rgba4 col;
-    s16 rc[4];
-    u8 pad0C[0x20 - 0x0C]; /* DEBT(PADDING): rest of the record unknown (frame size) */
-} V4ColRect;
 /* window layout constants (g_TOHelpWinX..) */
 extern s16 g_TOHelpWinX;
 extern s16 g_TOHelpWinY;

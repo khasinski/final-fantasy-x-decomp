@@ -84,7 +84,7 @@ extern char g_AtelStrBattleEndDone[];
 extern char g_AtelStrBattleEndDone2[];
 void Atel_SetLevelVectorsXZ(Actor *a, float x, float z);
 
-extern U0Vec g_SgLookVector;
+extern ChrVector g_SgLookVector;
 extern float g_SgPlayerSpeed1;
 extern float g_SgPlayerSpeed2;
 extern float g_SgPlayerSpeed12;

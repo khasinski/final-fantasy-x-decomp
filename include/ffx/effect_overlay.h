@@ -29,7 +29,7 @@ enum BattleEffectPhase {
  * after loading. Only Opus images continue with OpusPoolCallbacks. */
 typedef struct BattleEffectOverlay {
     int (*start)(int effectId);
-    int (*release)(int); /* DEBT(TYPE): event cleanup needs the int return convention, but ignores the result. */
+    int (*release)(int); /* no caller uses the result; opus_ovl_shutdown leaves it unset */
     BattleEffectEntry callback08;
     void (*beforeCamera)(int);
     void (*drawPass)(int);

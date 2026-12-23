@@ -121,7 +121,7 @@ int MsSetChrWeak(int id, int mode) {
     int s = MsCalcWeakLevel(c->params.currentHp, c->params.maxHp);
     int t;
 
-    if (c->f110 != 0) {
+    if (c->weakMotionOff != 0) {
         mode = 0;
     } else if (mode == -1) {
         mode = s;

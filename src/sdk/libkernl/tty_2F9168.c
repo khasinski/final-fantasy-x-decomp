@@ -6,16 +6,16 @@ extern void WakeupThread(int),RotateThreadReadyQueue(int),SuspendThread(int);
 extern int kprintf(const char *, ...);
 void func_002F9168(void *arg)
 {
-    V7CharQ *queue = arg;
+    KernelThreadRequestQueue *queue = arg;
     for (;;) {
         int index;
         WaitSema(g_KernelThreadRequestSema);
-        index = queue->w0 & 511;
-        queue->w0 = index + 1;
-        switch (queue->ent[index].flag) {
-        case 0: WakeupThread(queue->ent[index].c); break;
-        case 1: RotateThreadReadyQueue(queue->ent[index].c); break;
-        case 2: SuspendThread(queue->ent[index].c); break;
+        index = queue->read & 511;
+        queue->read = index + 1;
+        switch (queue->requests[index].kind) {
+        case 0: WakeupThread(queue->requests[index].arg); break;
+        case 1: RotateThreadReadyQueue(queue->requests[index].arg); break;
+        case 2: SuspendThread(queue->requests[index].arg); break;
         default: kprintf(g_KernelThreadRequestErrMsg); break;
         }
     }
@@ -39,8 +39,8 @@ int func_002F9240(void)
         DeleteSema(g_KernelThreadRequestSema);
         return -1;
     }
-    g_KernelThreadRequestQueue.w0 = 0;
-    g_KernelThreadRequestQueue.count = 0;
+    g_KernelThreadRequestQueue.read = 0;
+    g_KernelThreadRequestQueue.write = 0;
     StartThread(g_KernelThreadRequestThreadId, &g_KernelThreadRequestQueue);
     ChangeThreadPriority(GetThreadId(), 1);
     return g_KernelThreadRequestThreadId;

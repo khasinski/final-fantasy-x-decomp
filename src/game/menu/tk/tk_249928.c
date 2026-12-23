@@ -607,11 +607,11 @@ void TOMenuDrawTimer(u32 val, int x, int y, int c1, int c2)
 }
 
 int TkMenuMainGetOptionMenu(int i) {
-    return g_TkMenuMainOptionTable[i].w0;
+    return g_TkMenuMainOptionTable[i].menu;
 }
 
 int TkMenuMainGetOptionEnabled(int i) {
-    return g_TkMenuMainOptionTable[i].h4;
+    return g_TkMenuMainOptionTable[i].enabled;
 }
 
 int TkMenuMainGetMaxOptions(void) {
@@ -619,7 +619,7 @@ int TkMenuMainGetMaxOptions(void) {
 }
 
 int MenuMain_OptionY(int i) {
-    return g_TkMenuMainOptionTable[i].h6;
+    return g_TkMenuMainOptionTable[i].playerSelect;
 }
 
 void MenuMain_UpdateCmdWindow(Task *window)
@@ -711,15 +711,9 @@ void MenuMain_DrawCmdWindow(Task *window)
     }
 }
 
-typedef struct {
-    s32 w0;
-    s16 h4;
-    s16 h6;
-} MainCmdEntry;
-
 void TkMenuAppearMainCmdWindow(int flag, int mode)
 {
-    MainCmdEntry tmp[32];
+    TkMenuMainOption tmp[32];
     int i;
     int count;
     int mask;
@@ -731,44 +725,44 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
     g_TkMenuMainCursorPlayer = -1;
     switch (mode) {
     case 14:
-        g_TkMenuMainOptionTable[0].w0 = 0xE;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xE;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 24:
-        g_TkMenuMainOptionTable[0].w0 = 0x37;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0x37;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 12:
-        g_TkMenuMainOptionTable[0].w0 = 0xD;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xD;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 13:
-        g_TkMenuMainOptionTable[0].w0 = 0xC;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xC;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 15:
-        g_TkMenuMainOptionTable[0].w0 = 0xA;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xA;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
     case 16:
-        g_TkMenuMainOptionTable[0].w0 = 0xB;
-        g_TkMenuMainOptionTable[0].h4 = 1;
-        g_TkMenuMainOptionTable[0].h6 = 0;
+        g_TkMenuMainOptionTable[0].menu = 0xB;
+        g_TkMenuMainOptionTable[0].enabled = 1;
+        g_TkMenuMainOptionTable[0].playerSelect = 0;
         g_TkMenuMainMaxOptions = 1;
         g_TkMenuMainCmdDone = 0;
         break;
@@ -799,27 +793,27 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
         memset(tmp, 0, sizeof(tmp));
         for (i = 0; i < 32; i++) {
             if ((mask >> i) & 1) {
-                tmp[g_TkMenuMainCmdRowOrder[i]].w0 = i;
-                tmp[g_TkMenuMainCmdRowOrder[i]].h4 = 1;
+                tmp[g_TkMenuMainCmdRowOrder[i]].menu = i;
+                tmp[g_TkMenuMainCmdRowOrder[i]].enabled = 1;
                 switch (i) {
                 case 2:
                 case 3:
                 case 4:
                 case 15:
-                    tmp[g_TkMenuMainCmdRowOrder[i]].h6 = 2;
+                    tmp[g_TkMenuMainCmdRowOrder[i]].playerSelect = 2;
                     break;
                 case 1:
-                    tmp[g_TkMenuMainCmdRowOrder[i]].h6 = 1;
+                    tmp[g_TkMenuMainCmdRowOrder[i]].playerSelect = 1;
                     break;
                 default:
-                    tmp[g_TkMenuMainCmdRowOrder[i]].h6 = 0;
+                    tmp[g_TkMenuMainCmdRowOrder[i]].playerSelect = 0;
                     break;
                 }
             }
         }
         for (i = 0; i < 32; i++) {
-            if (tmp[i].h4 == 1) {
-                *(MainCmdEntry *)&g_TkMenuMainOptionTable[count] = tmp[i];
+            if (tmp[i].enabled == 1) {
+                g_TkMenuMainOptionTable[count] = tmp[i];
                 count++;
             }
         }

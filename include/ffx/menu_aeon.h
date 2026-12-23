@@ -6,11 +6,10 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-/* DEBT(NAME): menu list view; the byte index selects a one-based halfword entry. */
 int TkMn2IsLastAbilitySlotFree(SaveEquipment *equipment);
 
 #ifndef SYS_TBL
-#define SYS_TBL ((SysEntry *)0x1D57300)
+#define SYS_TBL ((MenuListRow *)0x1D57300)
 #endif
 
 extern SgDBuffDc *g_TOMenuDBuffDc; /* draw environment from Sg_GetDBuffDC (TOInitMenuGraph) */
@@ -18,9 +17,7 @@ extern s32 g_TOMenuDrawBuffIdx;
 extern int g_TkMenuWeaponKindCount;
 extern ExcelTable *g_MenuWShopWeaponTable;
 
-/* DEBT(NAME): record with a halfword counter at 0x30 (g_TkMenuNameEntryWindow) */
-typedef struct R5A { u8 pad00[0x30]; u16 h30; } R5A;
-extern R5A *g_TkMenuNameEntryWindow;
+extern Task *g_TkMenuNameEntryWindow;
 extern u8 *g_TkMenuPacketBase;
 extern char g_TkMenuTargetSeqPosLinmLine[];
 extern char g_TkMenuTargetSeqPosRinmLine[];
@@ -66,9 +63,7 @@ int MenuShop_WeaponPrice(SaveEquipment *w);
 void TODapsPrintf(char *fmt, ...);
 s32 Get_g_AtelShopRatio(void);
 
-/* DEBT(NAME): two floats, the second one is an angle kept in [-pi, pi] */
-typedef struct R5Ang { float f0; float ang; } R5Ang;
-extern R5Ang g_TOBtlActiveChrCursorAng;
+extern float g_TOBtlActiveChrCursorAng[4]; /* rotation for sceVu0RotMatrix; only the y angle is used, kept in [-pi, pi] */
 extern u16 g_TkMn2StatusWeaponMesTextOfs[];
 extern u16 g_TkMn2StatusWeaponMesPlateShifted[];
 extern u16 g_TkMn2StatusWeaponMesPlate[];
@@ -158,9 +153,7 @@ extern ShopCount g_TkMenuWShopCount;
 extern ShopCount g_TkMenuIShopCount;
 extern Task *g_TOMenuMainWindowTask;
 
-void TkMenuEquip_DrawCursor(void);
-/* DEBT(TYPE): this caller retains the legacy implicit-int declaration view. */
-#define CALL_TkMenuEquip_DrawCursor_INT EE_PROTO(int (*)(void), TkMenuEquip_DrawCursor)
+int TkMenuEquip_DrawCursor(void);
 
 
 /* Active-character cursor vertices and colors. */

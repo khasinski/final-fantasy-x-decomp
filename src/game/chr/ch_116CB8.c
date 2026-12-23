@@ -49,13 +49,13 @@ void Sg_GsloadSetBase(ChrTextureUpload *t)
     t->pk.bitbltbuf.DBP = t->tbp;
 }
 
-R0Pkt *Ch_TextureUploadPktWrite(R0Pkt *pkt, ChrTextureUpload *t)
+ChrDmaTag *Ch_TextureUploadPktWrite(ChrDmaTag *pkt, ChrTextureUpload *t)
 {
-    R0Pkt *ret;
+    ChrDmaTag *ret;
 
-    pkt->w4 = 0;
-    pkt->q8 = 0;
-    pkt->w0 = 0x10000006;
+    pkt->address = 0;
+    pkt->vif = 0;
+    pkt->tag = 0x10000006;
     pkt++;
     ret = pkt + 6;
     *(V0GsLoadPk *)pkt = t->pk;
@@ -96,14 +96,14 @@ void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t)
     int rrh;
 
     if (in->count <= 16) {
-        t->n.i = 1;
+        t->clutBlocks = 1;
         rrh = 2;
     } else {
-        t->n.i = 4;
+        t->clutBlocks = 4;
         rrh = 16;
     }
     t->data = in->data;
-    t->blocks = t->n.h;
+    t->blocks = t->clutBlocks;
     Sg_GsloadInitPacket(&t->pk, 1, 0, 0, 0, 16, rrh);
 }
 
@@ -116,8 +116,8 @@ void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
     dst->imageIndex = src->imageIndex;
     *(volatile u16 *)&dst->imageWidth = src->width;
     dst->imageHeight = src->height;
-    dst->b11 = src->offsets & 0xFF;
-    dst->b12 = src->offsets >> 8;
+    dst->alphaMode = src->offsets & 0xFF;
+    dst->alphaFix = src->offsets >> 8;
     dst->height = 1;
     dst->width = 1;
     while (dst->height < src->height) {
@@ -167,7 +167,7 @@ s32 func_00117370(void)
 
 void Ch_TextureReMapping(Chr *chr)
 {
-    ChrParamSub *s = chr->param->sub14;
+    ChrParamSub *s = chr->param->textures;
     u8 *work;
     s32 i;
     s32 n;
@@ -216,7 +216,7 @@ void Ch_TextureReMapping(Chr *chr)
 
 u16 Ch_TextureGetNbImage(Chr *chr)
 {
-    ChrParamSub *s = chr->param->sub14;
+    ChrParamSub *s = chr->param->textures;
 
     if (s == 0) {
         return 0;
@@ -226,7 +226,7 @@ u16 Ch_TextureGetNbImage(Chr *chr)
 
 u16 Ch_TextureGetNbClut(Chr *chr)
 {
-    ChrParamSub *s = chr->param->sub14;
+    ChrParamSub *s = chr->param->textures;
 
     if (s == 0) {
         return 0;
@@ -236,7 +236,7 @@ u16 Ch_TextureGetNbClut(Chr *chr)
 
 void *Ch_TextureGetImagePtr(Chr *chr, s32 i, s32 *width, s32 *height)
 {
-    ChrParamSub *s = chr->param->sub14;
+    ChrParamSub *s = chr->param->textures;
     ChrTextureImage *e;
 
     if (s == 0) {
@@ -250,7 +250,7 @@ void *Ch_TextureGetImagePtr(Chr *chr, s32 i, s32 *width, s32 *height)
 
 void *Ch_TextureGetClutPtr(Chr *chr, int i, s32 *out)
 {
-    ChrParamSub *sub = chr->param->sub14;
+    ChrParamSub *sub = chr->param->textures;
     ChrPaletteSource *p;
     void *data;
 
@@ -346,7 +346,7 @@ void Ch_TextureSetup(Chr *chr)
     ChrParamSub *parameters;
     u8 *work;
 
-    parameters = chr->param->sub14;
+    parameters = chr->param->textures;
     if ((parameters != 0) && ((u16) parameters->version >= 0x1029U))
     {
         work = user_malloc((parameters->linkCount * sizeof(ChrTextureInfo)) + (parameters->paletteCount * sizeof(ChrTextureUpload)) + (parameters->imageCount * sizeof(ChrTextureUpload)), 6, g_ChrTextureSrcFileName, 0x170);
@@ -356,7 +356,7 @@ void Ch_TextureSetup(Chr *chr)
         Ch_TextureReMapping(chr);
         if (chr->textureAnim != 0)
         {
-            chr->textureAnimSlot = chr_texanim_set(chr->param->sub14, chr);
+            chr->textureAnimSlot = chr_texanim_set(chr->param->textures, chr);
         }
     }
 }
@@ -393,7 +393,7 @@ static inline s32 clutCopySize(const u8 *src)
 void Ch_ClutMapping(Chr *chr, s32 copy)
 {
     u8 unused[0x20];
-    ChrParamSub *sub = chr->param->sub14;
+    ChrParamSub *sub = chr->param->textures;
     ChrClut *tbl = chr->cluts;
     s32 i, off, dataOff;
 
@@ -424,7 +424,7 @@ extern char g_ChrClutMemLabelFmt[];
 void Ch_ClutCreate(Chr *chr)
 {
     char name[0x20];
-    ChrParamSub *sub = chr->param->sub14;
+    ChrParamSub *sub = chr->param->textures;
     s32 i, off, dataOff;
 
     if (op_get_chr_status_stone(chr) == 0) {
@@ -442,7 +442,7 @@ void Ch_ClutCreate(Chr *chr)
         }
         Sg_MemSetAlign(0x40);
         chr->cluts = user_malloc(off, 6, g_ChrTextureSrcFileName, 0x1CA);
-        sprintf(name, g_ChrClutMemLabelFmt, chr->w04);
+        sprintf(name, g_ChrClutMemLabelFmt, chr->name);
         Sg_MemSetStr(chr->cluts, (u8 *)name, -1);
         Ch_ClutMapping(chr, 1);
         Ch_ClutEnable(chr, 1);

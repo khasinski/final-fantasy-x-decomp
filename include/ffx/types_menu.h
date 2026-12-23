@@ -168,12 +168,9 @@ typedef struct {
     s32 w[4];
 } Quad32;
 
-typedef struct UiRgba {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} UiRgba;
+typedef struct V4Rgba4 {
+    u8 c[4];
+} V4Rgba4;
 
 struct MenuSlot;
 typedef s32 (*WindowHandler)(struct MenuSlot *window);
@@ -208,7 +205,7 @@ typedef struct MenuSlot {
     s16 stepY;
     u8 pad2A[4];
     s16 cur[4];
-    UiRgba color;
+    V4Rgba4 color;
     u8 pad3A[6];
     WindowHandler init;
     WindowHandler opening;
@@ -268,9 +265,6 @@ typedef struct U3Rect {
     s16 x1;
     s16 y1;
 } U3Rect;
-typedef struct V4Rgba4 {
-    u8 c[4];
-} V4Rgba4;
 
 /* Font packet state also saved in the current and previous page slots. */
 typedef struct TextItem {
@@ -391,7 +385,7 @@ typedef union MenuWindowData {
 } MenuWindowData;
 
 /* Event/task (UI element) record handled by the 0x22xxxx-0x24xxxx state-handler callbacks.
-   DEBT(TYPE): only the members touched so far are known; names are offsets until meaning is clear. */
+   x00, x04 and x50 are only cleared, by MenuMain_ResetWindow. */
 typedef struct Task {
     /* 0x00 */ s32 x00;
     /* 0x04 */ s32 x04;
@@ -404,7 +398,7 @@ typedef struct Task {
         s32 step; /* controller state for a full menu */
         MenuSelectionCheck check; /* selection filter for a list window */
     } control;
-    /* 0x20 */ s32 x20;
+    /* 0x20 */ s32 startArg; /* argument of MenuStatus_Start, 0: the main menu comes back at the end */
     /* 0x24 */ u8 *message;
     /* 0x28 */ s32 state;
     /* 0x2C */ s16 results[2];
@@ -421,8 +415,8 @@ typedef struct Task {
     /* 0x40 */ u8 active;
     /* 0x41 */ u8 closeRequested;
     /* 0x42 */ u8 requiredSelections;
-    /* 0x43 */ u8 b43;
-    /* 0x44 */ u8 b44;
+    /* 0x43 */ u8 listMode; /* argument of MenuItem_OpenListWindow, 0: items, 1: important items, 2: abilities */
+    /* 0x44 */ u8 switchMode; /* what L1 and R1 change in a command window, 0: the player, 1: the summon */
     /* 0x45 */ s8 selectionStep; /* negative on cancellation */
     /* 0x46 */ s16 transition;
     /* 0x48 */ s16 selection;
@@ -443,7 +437,6 @@ typedef struct Task {
 #define MENU_RAW(window) (&(window)->data.raw)
 #define MENU_CHILD(window) (&(window)->data.child)
 
-/* DEBT(TYPE): record whose word at 0x08 is a flag (MenuConfig_SetEnglish/MenuConfig_GetEnglish); probably the same family as Task */
 /* Eleven configuration records at 0x325D60, spaced 0x30 bytes apart. */
 typedef struct MenuConfigItem {
     s32 x00;
@@ -469,8 +462,18 @@ typedef struct FlagRec {
     s32 x14;
 } FlagRec;
 
-/* 4-byte table entry (DEBT(NAME): name guessed) */
-typedef struct SysEntry { u16 h0; u8 b2; u8 b3; } SysEntry;
+/* Position read by TkMn2SeqGetPos. */
+typedef struct MenuPos {
+    s16 x;
+    s16 y;
+} MenuPos;
+
+/* One row of the list that TkMn2BuildItemList and the menus fill at 0x1D57300, g_TkMn2ListMax rows are in use. */
+typedef struct MenuListRow {
+    u16 id; /* item, command, equipment or ability */
+    u8 b2;  /* DEBT(NAME): state of the row, but the number of items in the item list */
+    u8 b3;  /* DEBT(NAME): 1 if the row can be chosen, but the index in the upgrade table (0xFF none) in the upgrade lists */
+} MenuListRow;
 
 /* The live and saved timer records each span 0x38 bytes. */
 typedef struct SgTimer {

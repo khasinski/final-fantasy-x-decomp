@@ -54,19 +54,14 @@ extern void MsGetChrPredictPos(int id, float *pos);
 extern void MsSubPoint(float *dst, float *a, float *b);
 extern void MsAddPoint(float *dst, float *a, float *b);
 
-typedef struct S2Ctx {
-    u8 pad0[0x67F38];
-    u32 mode;
-} S2Ctx;
-
 
 extern u32 g_YiClutCbp, g_YiClutCsaCounter, g_YiClutIndex;
 extern int yiImage_GSmallocclut(int n);
 extern int yiClutAlloc_get256(int mode);
-struct R2Sys460;
+struct YiRenderWork;
 struct R2Quad;
-extern void yiClutAlloc_copy256(struct R2Sys460 *o, struct R2Quad *src, int idx);
-extern void yiClutAlloc_copy16(struct R2Sys460 *o, struct R2Quad *src, int idx, int sub);
+extern void yiClutAlloc_copy256(struct YiRenderWork *o, struct R2Quad *src, int idx);
+extern void yiClutAlloc_copy16(struct YiRenderWork *o, struct R2Quad *src, int idx, int sub);
 extern int sceGsSetDefLoadImage(void *buf, short h, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f);
 
 extern void rcefScaleMatrix100(float *v);
@@ -78,21 +73,19 @@ extern float MsPointLen2D(float *a, float *b);
 extern void MsAtelRegistInit(void);extern char g_YiReadMapFileFmt[], g_RcbgPreBgHiResoMsg[];
 extern int Yi_FileGetSize(int h);
 extern int Yi_ReadFileChunked(int h, char *buf, int size);
-void rcbgSceneChkLayer(W3Pool *t);
-void rcbgSceneChkSortLayer(W3Pool *t);
+void rcbgSceneChkLayer(RcbgScene *t);
+void rcbgSceneChkSortLayer(RcbgScene *t);
 extern void rcPrint(char *fmt, ...);extern void rcbgPreDummyInit(void);
 extern void rcbgFpSaveSub(void);
 extern void rcbgPreAddFp(int a);
 extern int MsBattleGetNum(void);
 extern void *rcefObjNew(void);
 extern void rcefObjInit(void *p);
-extern void rcefTaskCtrlAdd(W3Task *t, W3Task *n);/* DEBT(CAST): the 32 twelve-byte command records at D_003172F0 + 0x15D0 (GameState.ent starts 8 bytes earlier) */
-typedef struct S2Cmd { u8 b0, b1, b2, b3, b4, pad5; u16 h6; int w8; } S2Cmd;
-#define S2_CMDQ ((S2Cmd *)((u8 *)&D_003172F0 + 0x15D0))
+extern void rcefTaskCtrlAdd(W3Task *t, W3Task *n);
 extern void MsBtlReadCueManage(void);typedef struct S2RecTail { u8 pad0[0x5B0]; struct { u8 b0; u8 pad1[0x23]; } e[3]; } S2RecTail;
 extern void MsAtelCameraPriority(int a, int b, int c, int d);extern char g_RcbgLoadSrcFileName[], g_RcbgPreSrcFileName[];
 extern float eff_sin_t[];
-extern void rcbgSceneInit(W3Pool *p);
+extern void rcbgSceneInit(RcbgScene *p);
 extern float D_00313910[16];
 
 extern void rcefObjCalcLocalMatrix(RcefObj *o);
@@ -189,7 +182,7 @@ typedef struct S2Vt {
         RcDrawSetup setup;
         u8 bytes[0x70];       /* complete block read by rcbgModelLoad */
     } drawState;
-    W3Obj20 v90;
+    RcBBox v90;
     float fB0, fB4, fB8, fBC;
     float matC0[16];
     float mat100[16];
@@ -212,14 +205,13 @@ extern char D_00319438[], g_MsCdromCdFndPathFmt[], g_MsCdromLcFndPathFmt[];
 #define S2_PcFileTblSet(s, n) (EE_PROTO(void (*)(char *, int), PcFileTblSet)((s) EE_ONLY(, (n)))) /* the callee reads only the string */
 extern void rcfxParticleFiniForces(void *o);
 extern char g_RcbgTrxTexSrcFileName[], g_RcfxSpringSrcName[], g_RcfxNailSrcName[];
-extern void rcbgTrxTexDelete(W3ImgPair *p);
-extern void rcbgTrxTexInit(W3ImgPair *p);
-extern void rcbgTrxTexFini(W3ImgPair *p);
+extern void rcbgTrxTexDelete(RcbgTrxTex *p);
+extern void rcbgTrxTexInit(RcbgTrxTex *p);
+extern void rcbgTrxTexFini(RcbgTrxTex *p);
 extern char g_RcbgFPSrcFileName[], g_RcdtSrcFileName[];
-struct R2Vt2;
-extern void rcbgFPm097Init(struct R2Vt2 *p);
-extern void rcbgFPm173Init(struct R2Vt2 *p);
-extern void rcbgFPm565Init(struct R2Vt2 *p);
+extern void rcbgFPm097Init(RcbgObject *p);
+extern void rcbgFPm173Init(RcbgObject *p);
+extern void rcbgFPm565Init(RcbgObject *p);
 extern void rcbgFPm097Delete(void *p);
 extern void rcbgFPm173Delete(void *p);
 extern void rcbgFPm565Delete(void *p);
@@ -245,10 +237,10 @@ extern void MsBtlReadPlayerProcess(int id, int v);
 extern void MsBtlReadMonsterProcess(int id, int v);
 extern void *MsBtlWeaponRegist(int chr_id, int a1, int slot);
 
-/* DEBT(TYPE): in[] is really 64 entries overlapping t0..; sizes fixed to match stride 0x720 */
+/* View of the texture swap groups in YiRenderWork (wA0108 and grp). */
 typedef struct { int a, b, c, d, e, f, g; } S2ClrIn;
-typedef struct { int w00, w04, w08, w0C, w10, w14, w18, w1C, w20; S2ClrIn in[63]; int t0, t1, t2, t3, t4, t5; } S2ClrEnt;
-typedef struct S2ClrBig { char pad[0xA0108]; S2ClrEnt e[64]; } S2ClrBig;
+typedef struct { int w00, w04, w08, w0C, w10, w14, w18, w1C; S2ClrIn in[64]; } S2ClrEnt;
+typedef struct S2ClrBig { char pad[0xA0108]; int count; S2ClrEnt e[64]; } S2ClrBig;
 
 
 void AtelExecReturn2(int id, int b, int c);

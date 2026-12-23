@@ -9,7 +9,7 @@ extern Chr *g_ChrPool; /* character pool base */
 extern s32 g_ChrPoolCount; /* pool size */
 extern void *g_SgPacketPtr;
 extern RegEntry g_SgRegTable[];
-extern V128 g_SgLightDir0;
+extern ChrVector g_SgLightDir0;
 extern s8 g_ChrDumpMotEv;
 extern s8 g_ChrGuiTalkA;
 extern s8 g_ChrGuiTalkB;
@@ -49,14 +49,14 @@ extern s32 g_SgMapDirSelect;
 extern u8 g_TkFirstCallFlag;
 extern void (*g_HddMenuEnterFunc)(void);
 extern void (*g_HddMenuFunc)(void);
-extern ChrRec1D8 *g_KernelSlotRecords;
-extern W3Owner *g_pMainWork; /* single global instance pointer; DEBT(NAME): the type name W3Owner is a guess */
-extern W3Sched g_RcefTaskSched; /* DEBT(NAME): guess: the global scheduler */
+extern KernelSlotRecord *g_KernelSlotRecords;
+extern RcbgMainWork *g_pMainWork; /* the original name, from an assert string */
+extern RcefTaskCtrl g_RcefTaskSched;
 extern int g_RcefMainColorActive;
 extern int g_RcefMainShakeActive;
 extern int g_RcefMainBlurActive;
 extern u8 g_ScreenMatrix[];
-extern u8 D_003142A0[]; /* DEBT(NAME): unknown block */
+extern u8 D_003142A0[]; /* camera matrix: MsCameraMatrix writes it, MsCopyCameraMatrix copies it */
 extern MsScreen ms_screen[3];
 extern MsCameraState g_MsCameras[];
 extern MsCameraState *ms_camera_now;
@@ -154,7 +154,7 @@ extern BattleRewards btlgetdata_mes;
 extern int g_TkMenuHddCopyTaskActive;
 extern int g_SqsPlayMode;
 extern int g_SqsDebugFlags;
-extern int g_SqsStandbyCounts[2];
+extern volatile int g_SqsStandbyCounts[2]; /* requests sent and done; the SIF RPC end callback (interrupt) advances it */
 extern int *g_SqsRpcSendBuf;
 extern int *g_SqsStandbyRpcSendBuf;
 extern int *g_SqsRpcRecvBuf;
@@ -208,7 +208,7 @@ extern s32 g_ChrAllocateErr;
 extern s32 g_ChrHandleCursor;
 extern s8 g_ChrMemMoveTrigger;
 extern s32 g_ChrFunctionHistoryIdx;
-extern Rec16 g_ChrFunctionHistory[];
+extern ChrFunctionHistory g_ChrFunctionHistory[];
 extern s32 g_ChrTexTbp;
 extern s32 g_ChrTexCbp;
 extern struct ChrTimHeader *g_ChrTimHeader;
@@ -262,8 +262,8 @@ extern float g_ChrEffectColorR;
 extern float g_ChrEffectColorG;
 extern float g_ChrEffectColorB;
 extern s32 g_ChrEffectPacket;
-extern Handle g_CacheHandles[100];
-extern Handle *g_CacheHandleList[100];
+extern CacheEntry g_CacheHandles[100];
+extern CacheEntry *g_CacheHandleList[100];
 extern s32 D_0057F5E0;
 extern sptr g_EffectPacketWritePtr;
 extern s32 g_EffectPacketSize;
@@ -295,7 +295,7 @@ extern s32 g_SgVramAddrDisp;
 extern s16 g_SgAccAlpha;
 extern s16 g_SgBlurAmount;
 extern u16 g_SgFlashCounter; /* g_SgFlashCmd.h4 (u16 counter written by Sg_Flash), declared separately */
-extern u16 g_SgFilterCounter; /* h4 of the filter FxSlot at g_SgFilterCmd (written by Sg_FilterAdd), declared separately */
+extern u16 g_SgFilterCounter; /* counter of the filter FxSlot at g_SgFilterCmd (written by Sg_FilterAdd), declared separately */
 extern s16 g_SgFadeCounter;
 extern s32 g_SgFocusEnable;
 extern s8 g_SgAccDrawMapEnable;
@@ -303,7 +303,7 @@ extern s8 g_SgAccDrawChrEnable;
 extern s8 g_SgAccBgEnable;
 extern s32 g_SgMouseCameraEnable;
 extern u8 g_SgSymLoaded;
-extern Triple *g_SgSymFound;
+extern struct Elf32Sym *g_SgSymFound;
 extern s8 g_SgViewerMode;
 extern s8 D_00580822;
 extern s8 g_SgDispMode;
@@ -359,7 +359,7 @@ extern SqsMusicHeader g_TkSqsMusicHeader;
 extern u8 g_TkFFXConfig[];
 extern AtelRumbleBank g_TkCommonVibrate;
 extern s32 g_TkSqsMusicHeaderSize;
-extern struct W3Whole g_YnSeaMatrix; /* DEBT(NAME): guess: global object operated on by sceVu0CopyMatrix */
+extern struct W3Whole g_YnSeaMatrix; /* sea matrix of Yn_SeaSetMatrix, Yn_SeaResetMatrix and Yn_SeaGetMatrix */
 extern s32 g_MsDebugBattleLabel;
 extern s32 g_BtlMonScriptBinCount;
 extern BattleSoundBank *g_MsBtlReadSoundBank;
@@ -391,7 +391,7 @@ extern int g_TkMenuHelpParamLow;
 extern int g_SqsStraightStreamSendFlags;
 extern int g_SqsBattleWaveSendFlags;
 extern int g_SqsBattleWaveSendBlockedFlags;
-extern int D_0069BF80[]; /* DEBT(NAME): guess, table of ints at 0x69BF80.. */
+extern int D_0069BF80[]; /* status words that the sound IOP module writes (address sent in SqsInitIop); [4] is the straight playback index */
 extern int g_SqsStraightIopPlaybackIndex;
 extern int g_SqsShoutPlayState;
 extern int g_SqsVoicePlayFlag;
@@ -406,7 +406,7 @@ extern int g_SqsVoiceStartFlag;
 extern int g_SqsShoutStartFlag;
 extern char *g_ReadChgNamePatterns[16];
 extern char *g_ReadChgNameReplacements[16];
-extern GlobalWork *lpamng;
+extern AbmWork *lpamng;
 extern struct PppMngFull g_AbmapPppMng;
 extern ExcelTable *g_AbmapExcelTable;
 extern ExcelTable *g_AbmapSphereParams;
@@ -442,10 +442,10 @@ extern s32 g_TkThreadIds[3];
 extern void (*g_TkThreadFuncs[3])(void); /* handlers installed by TkSetSyncVCallback */
 extern s32 g_TkBusyWaitCounter;
 extern s32 g_TkControlerOpenMask[2]; /* per-port bit mask of connected slots */
-extern W10Pad g_TkControlerPads[8][1]; /* DEBT(TYPE): inner dimension 1 reproduces the two equal-stride index terms; real shape unknown */
-extern W10PadInfo g_TkPadInfo[2][1]; /* [port][slot] */
+extern TkControler g_TkControlerPads[2][1]; /* [port][slot] */
+extern u8 g_TkPadInfo[2][1][32]; /* [port][slot] data of scePadRead */
 extern PadBuffer g_TkPadBuffers[2][1]; /* [port][slot] DMA buffers */
-extern u8 g_TkPadButtonMap[8][1][16]; /* DEBT(TYPE): see above; button-bit remap tables */
+extern u8 g_TkPadButtonMap[2][1][16]; /* [port][slot] button-bit remap tables */
 /* volatile: shared with the vblank interrupt handler VsyncHandler (sync ... ei, registered via
  * TkSetVsyncHandler), which bumps B100/B110 in TkIncSyncVCounter and stores GS_CSR into B134; TkSyncV
  * polls B100 and reads B130/B134 in the main thread. */
@@ -468,21 +468,21 @@ extern s32 g_SndStandbyVoiceFlag;
 extern s32 g_SndDataSendingFlag;
 extern u32 D_0078BA1C;
 extern s32 g_SndStreamDVDSectorCount;
-extern W10Evt g_SndFoot3dMask; /* bit flag sets: cur / pend, set bitwise by index */
-extern W10Evt g_SndFootMask;
-extern W10Evt g_SndKinuMask;
-extern W10Evt g_SndEventMask;
+extern SndFootStatus g_SndFoot3dMask;
+extern SndFootStatus g_SndFootMask;
+extern SndFootStatus g_SndKinuMask;
+extern SndFootStatus g_SndEventMask;
 extern s32 g_SndFootKickStay;
 extern AtelSoundRecord *g_SndFoot3dCtrl;
 extern u32 *g_SndEventSoundTable; /* table: word 0 = entry count, entries follow (SndKickFootEvent) */
 extern int g_SndIopSoundStatus[];
 extern s32 g_SndPcToActorFoot[16];
 extern s32 g_SndNowPlayMusic[1]; /* single handle slot, -1 = none (c_2D6260.c loops run i < 1) */
-extern W10Cmd g_SndClearQueue[17];
+extern SndClearQueEntry g_SndClearQueue[17];
 extern s32 g_SndClearQueueCount; /* number of queued commands */
-extern W10Evt g_SndStandbyState;
-extern W10Evt g_SndShoutStreamState;
-extern W10Evt g_SndVagStreamState;
+extern SndStreamState g_SndStandbyState;
+extern SndStreamState g_SndShoutStreamState;
+extern SndStreamState g_SndVagStreamState;
 extern u8 g_SndMusicMute;
 extern u8 g_SndSepLockFlag;
 extern u8 g_SndSoundMode;

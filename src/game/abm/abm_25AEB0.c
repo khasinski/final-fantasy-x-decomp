@@ -557,7 +557,7 @@ void AbmapDrawPanels(void)
 
 void AbmapSetHelpMessage(void) {
     u8 *out;
-    AbmNodeParam *t = abmap_get_node_param(lpamng->ents[lpamng->points[7].nodeIndex].parameterId, &out);
+    AbmNodeParam *t = abmap_get_node_param(lpamng->nodes[lpamng->points[7].nodeIndex].parameterId, &out);
 
     abmap_draw_notice(abmap_get_text_by_hiragana(out, t->help.parts));
 }
@@ -649,7 +649,7 @@ void AbmapDrawMap(void)
         MMI_ZERO_MAT4(model);
         model[0] = model[5] = model[10] = 1.0f;
         VU0_ABM_PACK_XYZ1(&model[12], ent);
-        mat = lpamng->m113D0;
+        mat = lpamng->gridToScreen;
         VU0_ABM_LOAD_PRODUCT(mat, model);
         {
             u8 *s;
@@ -806,7 +806,7 @@ void abmap_draw_cursor_ring(void)
     float s;
 
     param.flags = 4;
-    param.color.packed = g_AbmapPlayerCursorRingColors[((GlobalWork *)base)->currentPlayer];
+    param.color.packed = g_AbmapPlayerCursorRingColors[((AbmWork *)base)->currentPlayer];
     param.color.channel[3] = *(u8 *)(base + 0x11575) >> 1;
     param.drawId = 0x48;
     param.workBuffer = (void *)0x01F00000;
@@ -827,10 +827,10 @@ void abmap_draw_cursor_ring(void)
     placementMatrix[15] = 1.0f;
     MMI_ZERO_MAT4(modelMatrix);
     {
-        GlobalWork *b2 = lpamng;
+        AbmWork *b2 = lpamng;
         s = (b2->pulseSine * 3.0f + 125.0f) * 0.00078125f;
         *(u64 *)&modelMatrix[12] = *(u64 *)b2->lightPositions;
-        mat = b2->m113D0;
+        mat = b2->gridToScreen;
     }
     modelMatrix[14] = 0.0f;
     modelMatrix[15] = 1.0f;
@@ -867,17 +867,17 @@ void AbmapDrawNodesEamap(void)
     int cnt;
     int sel;
     u32 c;
-    WorkEnt *ent;
+    AbmNode *ent;
     int ang;
 
-    ang = ((GlobalWork *)base)->pulseFrame << 11;
-    sel = ((GlobalWork *)base)->currentPlayer;
+    ang = ((AbmWork *)base)->pulseFrame << 11;
+    sel = ((AbmWork *)base)->currentPlayer;
     flag = *(u8 *)(base + 0x11573) == 1;
-    cnt = ((GlobalWork *)base)->fadeFrame;
+    cnt = ((AbmWork *)base)->fadeFrame;
     mask = (1 << sel) & 0xFF;
-    vis = ((GlobalWork *)base)->visibleCells;
-    ent = ((GlobalWork *)base)->ents;
-    tbl = ((GlobalWork *)base)->icons;
+    vis = ((AbmWork *)base)->visibleCells;
+    ent = ((AbmWork *)base)->nodes;
+    tbl = ((AbmWork *)base)->icons;
     {
         int col0 = (eff_sin_t[((ang - 0x4000) & 0xFFFF) >> 4] + 1.0f) * 24.0f + 128.0f;
         n = *(s16 *)(base + 2);
@@ -965,15 +965,15 @@ void AbmapDrawNodeHalos(void)
     u_long128 bright;
     u8 *base = (u8 *)lpamng;
     u8 *hi = base + 0x10000;
-    WorkEnt *rec;
+    AbmNode *rec;
     int n;
     float r2, rinv;
     float *placement;
     int k60 = 0x60;
     int k10000 = 0x10000;
     s32 *dp = &g_AbmapNodeMarkerPulseBright;
-    tbl = ((GlobalWork *)base)->visibleCells;
-    rec = ((GlobalWork *)base)->ents;
+    tbl = ((AbmWork *)base)->visibleCells;
+    rec = ((AbmWork *)base)->nodes;
     n = *(s16 *)(base + 2);
     if (dpcmp(fptodp(*(float *)(hi + 0x1340)), 0.5) >= 0) {
         alpha = 0x80;
@@ -1005,7 +1005,7 @@ void AbmapDrawNodeHalos(void)
     MMI_SQ_ZERO(0x30, placement);
     placementMatrix[15] = 1.0f;
     {
-        GlobalWork *b = lpamng;
+        AbmWork *b = lpamng;
         float f = b->lightRadius;
         param.lightPositions = b->lightPositions;
         r2 = f * f;
@@ -1206,7 +1206,7 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
     w->input[0][2] = 0.0f;
     w->input[0][3] = one;
     {
-        u8 *mat = lpamng->m113D0;
+        u8 *mat = lpamng->gridToScreen;
         VU0_ABM_APPLY_POINT(o0b, mat, w);
     }
     qa = w->projected[0][3];
@@ -1227,7 +1227,7 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
     o1 = w->projected[1];
     v1 = w->input[1];
     {
-        u8 *mat = lpamng->m11490;
+        u8 *mat = lpamng->gridToClip;
         VU0_ABM_APPLY_POINT(o1, mat, v1);
     }
     VU0_ABM_PERSP_DIV_TO(o1, o1, w->projected[0][3]);
@@ -1237,7 +1237,7 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
     w->input[2][2] = z;
     w->input[2][3] = one;
     {
-        u8 *mat = lpamng->m11490;
+        u8 *mat = lpamng->gridToClip;
         VU0_ABM_APPLY_POINT(o2, mat, v2);
     }
     VU0_ABM_PERSP_DIV_TO(o2, o2, w->projected[0][3]);
@@ -1299,7 +1299,7 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
     enter:
         *(u64 *)w->input[0] = s->pairs[0];
         {
-            u8 *mat = lpamng->m113D0;
+            u8 *mat = lpamng->gridToScreen;
             VU0_ABM_APPLY_POINT(o0b, mat, w);
         }
         qb = w->projected[0][3];
@@ -1315,13 +1315,13 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         }
         *(u64 *)w->input[1] = s->pairs[1];
         {
-            u8 *mat = lpamng->m11490;
+            u8 *mat = lpamng->gridToClip;
             VU0_ABM_APPLY_POINT(o1, mat, v1);
         }
         VU0_ABM_PERSP_DIV_TO(o1, o1, w->projected[0][3]);
         *(u64 *)w->input[2] = s->pairs[2];
         {
-            u8 *mat = lpamng->m11490;
+            u8 *mat = lpamng->gridToClip;
             VU0_ABM_APPLY_POINT(o2, mat, v2);
         }
         VU0_ABM_PERSP_DIV_TO(o2, o2, w->projected[0][3]);
@@ -1428,7 +1428,7 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
     o1 = w->projected[1];
     v1 = w->input[1];
     {
-        u8 *mat = lpamng->m11490;
+        u8 *mat = lpamng->gridToClip;
         VU0_ABM_APPLY_POINT_SRC_FIRST(o1, mat, v1);
     }
     PDIV_25DFD0(w->projected[0][3], o1)
@@ -1438,7 +1438,7 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
     w->input[2][2] = z;
     w->input[2][3] = one;
     {
-        u8 *mat = lpamng->m11490;
+        u8 *mat = lpamng->gridToClip;
         VU0_ABM_APPLY_POINT_SRC_FIRST(o2, mat, v2);
     }
     PDIV_25DFD0(w->projected[0][3], o2)
@@ -1516,7 +1516,7 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
     enter:
         *(u64 *)w->input[0] = s->pairs[0];
         {
-            u8 *mat = lpamng->m113D0;
+            u8 *mat = lpamng->gridToScreen;
             VU0_ABM_APPLY_POINT_SRC_FIRST(o0b, mat, w);
         }
         qb = w->projected[0][3];
@@ -1532,13 +1532,13 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         }
         *(u64 *)w->input[1] = s->pairs[1];
         {
-            u8 *mat = lpamng->m11490;
+            u8 *mat = lpamng->gridToClip;
             VU0_ABM_APPLY_POINT_SRC_FIRST(o1, mat, v1);
         }
         PDIV_25DFD0(w->projected[0][3], o1)
         *(u64 *)w->input[2] = s->pairs[2];
         {
-            u8 *mat = lpamng->m11490;
+            u8 *mat = lpamng->gridToClip;
             VU0_ABM_APPLY_POINT_SRC_FIRST(o2, mat, v2);
         }
         PDIV_25DFD0(w->projected[0][3], o2)
@@ -1627,10 +1627,10 @@ void AbmapDrawLinks(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawLinks(void)
 {
     T6_AbmDrawWork *w = abmap_alloc_draw_work(1, 0x1000);
-    GlobalWork *base = lpamng;
-    GlobalWork *b2;
+    AbmWork *base = lpamng;
+    AbmWork *b2;
     u8 *flag;
-    WorkEnt2 *ent;
+    AbmLink *ent;
     int mask;
     int n;
     AbmWeight4 fac;
@@ -1642,8 +1642,8 @@ void AbmapDrawLinks(void)
     t = base->moveProgress * 128.0f;
     flag = base->visibleCells;
     mask = (1 << base->currentPlayer) & 0xFF;
-    n = base->count2;
-    ent = base->ents2;
+    n = base->linkCount;
+    ent = base->links;
     MMI_ABM_SPLAT_V(fac, fac, t);
     {
         register int k __asm__("$3") = 0x3000; /* DEBT(REG) */
@@ -1747,7 +1747,7 @@ void AbmapProjectGrid(void)
     v1p = v1;
     for (v0[1] = -2336.0f; v0[1] <= 2080.0f; v0[1] += 256.0f) {
         for (v0[0] = -2560.0f; v0[0] <= 2560.0f; v0[0] += 256.0f) {
-            u8 *mtx = lpamng->m113D0;
+            u8 *mtx = lpamng->gridToScreen;
             VU0_ABM_APPLY_POINT_SRC_FIRST(v1p, mtx, v0);
             if (v1[3] > z0) {
                 u32 bits;
@@ -2066,7 +2066,7 @@ void AbmapDrawBoard(void)
     OpMdDrawReq param;
     float *view;
     uptr flags;
-    GlobalWork **manager = &lpamng;
+    AbmWork **manager = &lpamng;
     SaveMenu *menu = MsGetSaveMenu();
 
     param.flags = 0x34;
@@ -2147,12 +2147,12 @@ void abmap_draw_chr_rings_and_labels(void)
     base = (u8 *)lpamng;
     {
         u8 *record = base + lpamng->currentPlayer * k;
-        key = ((AbmGridPoint *)(record + offsetof(GlobalWork, points)))->nodeIndex;
+        key = ((AbmGridPoint *)(record + offsetof(AbmWork, points)))->nodeIndex;
     }
     flags = 0x01F00000;
     param.workBuffer = (void *)flags;
     param.specular = 0;
-    ang0 = (*(u16 *)(base + offsetof(GlobalWork, frameCounter)) << 11) & 0xFFFF;
+    ang0 = (*(u16 *)(base + offsetof(AbmWork, frameCounter)) << 11) & 0xFFFF;
     e = lpamng->points;
     {
         void **normals = &param.geometry.tables.normals;
@@ -2221,7 +2221,7 @@ void abmap_draw_chr_rings_and_labels(void)
                 param.color.channel[3] = (int)((float)(a & 0xFF) * f);
             }
             s = e->radius * 0.00125f;
-            mat = lpamng->m113D0;
+            mat = lpamng->gridToScreen;
             *(u64 *)&modelMatrix[12] = *(u64 *)&e->x; /* DEBT(CAST): Copy the two position floats in one 64-bit transfer. */
             modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = s;
             VU0_ABM_MUL_MATRIX_SPLIT(view, mat, model);
@@ -2237,8 +2237,8 @@ void abmap_draw_chr_rings_and_labels(void)
         v2 = vp;
         e = lpamng->points;
         for (n = 7; n != 0; pp++, e++, n--) {
-            u8 *mat = lpamng->m113D0;
-            float *v = e->v10;
+            u8 *mat = lpamng->gridToScreen;
+            float *v = e->labelPos;
             float f;
 
             __asm__("" : : "r"(view), "r"(model), "r"(hi16), "r"(w), "r"(w)); /* DEBT(ORDER): keep both matrix bases and the scratch buffer live across projection */
@@ -2265,7 +2265,7 @@ void abmap_draw_chr_rings_and_labels(void)
             }
         }
     }
-    alpha = (int)(lpamng->f115A4 * 128.0f) & 0xFF;
+    alpha = (int)(lpamng->labelLevel * 128.0f) & 0xFF;
     e = lpamng->points;
     pp = pos;
     n = 7;
@@ -2394,10 +2394,10 @@ void AbmapDrawChrFace(int x, int y)
 
             abmap_packet_add_gs_reg(sc, 0x40);
             p = g_pppPacketPtr;
-            g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->previousPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
+            g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->previousPlayer, x, y, 0x80, 0x80, 0x80, lpamng->textAlpha);
             op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
             p = g_pppPacketPtr;
-            g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x + off, y, 0x80, 0x80, 0x80, lpamng->f11569);
+            g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x + off, y, 0x80, 0x80, 0x80, lpamng->textAlpha);
             op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
             abmap_packet_add_gs_reg(g_GsEnvScissorEntry, 0x40);
             return;
@@ -2408,7 +2408,7 @@ void AbmapDrawChrFace(int x, int y)
     }
 draw_normal:
     p = g_pppPacketPtr;
-    g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
+    g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x, y, 0x80, 0x80, 0x80, lpamng->textAlpha);
     op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
 }
 
@@ -2426,7 +2426,7 @@ void AbmapDrawChrPanel(void)
             pos = (3 - lpamng->windowSlideStep) * 0x28 + 0x20;
         }
         if (++lpamng->windowSlideStep >= 4) {
-            GlobalWork *p = lpamng;
+            AbmWork *p = lpamng;
             p->windowSliding = 0;
             p->windowSlideStep = 0;
         }
@@ -2563,7 +2563,7 @@ void AbmapDrawGridTexture(int a, int b)
 }
 
 void abmap_draw_fade_overlay(void) {
-    float f = lpamng->f11598;
+    float f = lpamng->fadeInLevel;
 
     if (f != 1.0f) {
         AbmapDrawGridTexture((int)((1.0f - f) * 128.0f), 0x4300);

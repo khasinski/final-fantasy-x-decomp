@@ -298,7 +298,7 @@ void *TOAddPktBaseMesFontLClutRGBA_copy(void *list, int a, void *b, int c, int d
     return TOAddPktBaseMesFontLClutTypeRGBA(list, a, b, c, d, e, 0, f, g, h, i);
 }
 
-extern R4CharInfo g_TOGlyphInfo;
+extern TOGlyphInfo g_TOGlyphInfo;
 extern TextItem g_TOTextItem;
 struct TextItem;
 void *TOAddPktChangeMacro(int a0, u8 *s, struct TextItem *it);
@@ -306,7 +306,7 @@ void *TOAddPktChangeMacro(int a0, u8 *s, struct TextItem *it);
 void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x, int y, int clut, int f12, int r, int g, int b, int a)
 {
     u8 *str = (u8 *)str_arg;
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
     memset(glyph, 0, 0x20);
@@ -327,11 +327,11 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x
             if (it->f12 == 1) {
                 _TOMakePktFont1612Edge(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
-                it->box.x0 += glyph->h10 + 4;
+                it->box.x0 += glyph->width + 4;
             } else {
                 _TOMakePktFont1612Shadow(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
-                it->box.x0 += glyph->h10 + 2;
+                it->box.x0 += glyph->width + 2;
             }
             break;
         case 1:
@@ -382,7 +382,7 @@ u8 *TOGetFontInfoInterMode(u8 *s, void *out, int mode);
 
 void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, int g, int b, int a, int inter)
 {
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
     memset(glyph, 0, 0x20);
@@ -400,7 +400,7 @@ void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, in
         TOGetFontInfoInterMode(str, glyph, inter);
         _TOMakePktFont1612Shadow(it, glyph);
         _TOMakePktFont1612Font(it, glyph);
-        it->box.x0 += glyph->h10 + 2;
+        it->box.x0 += glyph->width + 2;
         str = TOSkipCode(str);
     }
     return g_TOPktCursor;

@@ -5,9 +5,10 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
+#include "ffx/rc_bg_ext.h"
 
 void rcbgPreInit(void) {
-    W3Core *core;
+    RcbgPre *core;
 
     rcbgPreFini();
     core = _rcCalloc(1, 0x14, g_RcbgPreSrcFileName, 0x23);
@@ -19,10 +20,10 @@ void rcbgPreInit(void) {
 
 void rcbgPreFini(void)
 {
-    W3Core *core;
+    RcbgPre *core;
     int i;
 
-    core = W3_CORE();
+    core = RCBG_PRE();
     if (core != 0) {
         for (i = 0; i < core->npool; i++) {
             rcbgSceneFini(&core->pools[i]);
@@ -35,7 +36,7 @@ void rcbgPreFini(void)
             _rcFree(core->buf0C);
             core->buf0C = 0;
         }
-        if (W3_CORE() != 0) {
+        if (RCBG_PRE() != 0) {
             _rcFree(g_pMainWork->core);
             g_pMainWork->core = 0;
         }
@@ -44,7 +45,7 @@ void rcbgPreFini(void)
 }
 
 void rcbgPreDummyInit(void) {
-    W3Core *core = 0;
+    RcbgPre *core = 0;
 
     if (g_pMainWork) {
         core = g_pMainWork->core;
@@ -57,7 +58,7 @@ void rcbgPreDummyInit(void) {
     }
     if (core->npool == 0) {
         core->npool = 1;
-        core->pools = _rcAlloc(sizeof(W3Pool), g_RcbgPreSrcFileName, 0x54);
+        core->pools = _rcAlloc(sizeof(RcbgScene), g_RcbgPreSrcFileName, 0x54);
         rcbgSceneInit(core->pools);
         core->pool = core->pools;
     }

@@ -54,8 +54,8 @@ int SndDataSendSync(int a);
 void SndMusicVolumeTranslate(u32 id, int b, int c);
 void SndMusicVolumeDirect(u32 id, int a);
 int SndIsSepPlay(int handle);
-void SndSePitchDirect(int handle, s8 a, int b);
-void SndSePitchTranslate(int handle, int a, s8 b, int c);
+void SndSePitchDirect(int handle, int pitch, int b);
+void SndSePitchTranslate(int handle, int a, int pitch, int c);
 void SndSpuMemorySortSwitch(int a);
 u8 SndGetSpuMemorySortSwitch(void);
 int SndSqsIopSoundSystemStatus(void);
@@ -192,7 +192,6 @@ int sceSifLoadStartModuleBuffer(int a, int b, int c, int *d);
 int sceSifLoadModule(const char *path, int arglen, const char *args);
 int sceSifLoadStartModule(const char *path, int arglen, const char *args, int *res);
 int sceSifLoadElfPart(const char *a, const char *b, int c);
-/* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
 int TkCheckPlayVoice(void);
 SqsStreamStatus *SqsStraightStreamingRecord(void);
 int SqsMusicDataSend(SqsMusicHeader *music);
@@ -219,11 +218,13 @@ int sceMcRead(int fd, void *buffer, int size);
 int sceMcWrite(int fd, void *buffer, int size);
 int sceMcFlush(int a);
 void func_002F8000(int a);
+/* DEBT(TYPE): kernel calls in assembly. They take the number of the cause or channel, which iEnableIntc and the other
+ * three pass on without naming it. */
 void _iEnableIntc(void);
 void _iDisableIntc(void);
 void _iEnableDmac(void);
 void _iDisableDmac(void);
-int Deci2Call(int num, void *args); /* DEBT(NAME): kernel call dispatcher guess */
+int Deci2Call(int num, void *args); /* EE kernel syscall 0x7C */
 void _sceSDC(int a, int b);
 int kputchar(int c);
 void _sceFsSemInit(void);

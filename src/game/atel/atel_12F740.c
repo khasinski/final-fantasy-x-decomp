@@ -11,7 +11,7 @@
 int Native_013e_WorkerSetRunInBattleEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    a->flags34.b.b31 = on;
+    a->flags34.b.runInBattleEnd = on;
     return on;
 }
 
@@ -640,9 +640,9 @@ int Native_0177_WorkerSetRunInBattle(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
     ActorFlags *f = &a->flags34.b;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    f->b22 = on;
+    f->runInBattle = on;
     if (on) {
-        f->b31 = 1;
+        f->runInBattleEnd = 1;
     }
     return on;
 }
@@ -840,7 +840,7 @@ int Native_018c_SfxPitchDirect(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    CALL_SndSePitchDirect(z, y, x);
+    SndSePitchDirect(z, y, x);
     return 1;
 }
 
@@ -850,7 +850,7 @@ int Native_018d_SfxPitchTranslate(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int z = AtelPopStackInteger(a, ctx);
     int w = AtelPopStackInteger(a, ctx);
 
-    CALL_SndSePitchTranslate(w, z, y, x);
+    SndSePitchTranslate(w, z, y, x);
     return 1;
 }
 
@@ -2276,7 +2276,7 @@ int Native_01f9_PartyRemoveClearBit4(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
 
     AtelPushStackInteger(a, ctx, v);
     Native_00cb_PartyRemove(a, op, ctx);
-    CALL_MsSetSavePlyBit4(v, 0);
+    MsSetSavePlyBit4(v, 0);
     return 1;
 }
 

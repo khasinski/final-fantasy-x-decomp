@@ -129,11 +129,11 @@ int KernelSaveCommand_30ea(int chr) {
 }
 
 s32 KernelGetSlotGilCost(int i) {
-    return g_KernelSlotRecords[i].w194;
+    return g_KernelSlotRecords[i].gilCost;
 }
 
 s32 KernelGilAfter(int i) {
-    s32 v = MsGetGIL() - g_KernelSlotRecords[i].w194;
+    s32 v = MsGetGIL() - g_KernelSlotRecords[i].gilCost;
 
     if (v < 0) {
         v = 0;

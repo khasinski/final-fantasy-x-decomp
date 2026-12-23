@@ -135,10 +135,10 @@ void _TOGetWindowRect(s32 i, s32 *x, s32 *y, s32 *w, s32 *h)
 
 void TOSetWindowRGBA(s32 i, u8 a, u8 b, u8 c, u8 d)
 {
-    g_TOWindows[i]->color.r = a;
-    g_TOWindows[i]->color.g = b;
-    g_TOWindows[i]->color.b = c;
-    g_TOWindows[i]->color.a = d;
+    g_TOWindows[i]->color.c[0] = a;
+    g_TOWindows[i]->color.c[1] = b;
+    g_TOWindows[i]->color.c[2] = c;
+    g_TOWindows[i]->color.c[3] = d;
 }
 
 void TOInitLanguage(void);
@@ -556,7 +556,7 @@ void TOInitSceneMessageWindow(void)
 
     for (i = 0; i < 8; i++) {
         R4PT(i)->p10->active = 0;
-        R4PT(i)->p14->w00 = 0;
+        R4PT(i)->p14->open = 0;
         R4PT(i)->input->b0 = 0;
         R4PT(i)->p10->state = 0;
         R4PT(i)->p14->state = 0;
@@ -597,7 +597,7 @@ void TOCloseMessageWindow(int i)
 void TOClearMessageSlot(int i)
 {
     R4PT(i)->p10->active = 0;
-    R4PT(i)->p14->w00 = 0;
+    R4PT(i)->p14->open = 0;
     R4PT(i)->input->b0 = 0;
     R4PT(i)->p10->state = 0;
     R4PT(i)->p14->state = 0;
@@ -637,9 +637,9 @@ void TODrawMessageWindow(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
-        if ((MsGetSaveMenu()->options.flags >> 9 & 1) || D_0068F0A8[i]->p14->x08 != 2
-            || (D_0068F0A8[i]->p14->h1A != 1 && D_0068F0A8[i]->p14->h1A != 3) || D_0068F0A8[i]->p14->h10 == 0x4000
-            || D_0068F0A8[i]->p14->h0C != 0 || g_TOExeMessageWindowArea != 0) {
+        if ((MsGetSaveMenu()->options.flags >> 9 & 1) || D_0068F0A8[i]->p14->type != 2
+            || (D_0068F0A8[i]->p14->fontMode != 1 && D_0068F0A8[i]->p14->fontMode != 3) || D_0068F0A8[i]->p14->albhed == 0x4000
+            || D_0068F0A8[i]->p14->alwaysDraw != 0 || g_TOExeMessageWindowArea != 0) {
             TODrawWindow(i);
             TODrawMessage(i);
         }
@@ -654,7 +654,7 @@ void TODrawMessageWindow(void)
     }
     TOClosePktbuff();
     TODrawKick();
-    D_003238D0.pad00[0] = 1;
+    D_003238D0.scanRequest = 1;
     TOInitAddPkt();
     TODapsDraw();
 }
@@ -689,9 +689,9 @@ void TODrawMessageWindowForMenu(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
-        if ((MsGetSaveMenu()->options.flags >> 9 & 1) || D_0068F0A8[i]->p14->x08 != 2
-            || (D_0068F0A8[i]->p14->h1A != 1 && D_0068F0A8[i]->p14->h1A != 3) || D_0068F0A8[i]->p14->h10 == 0x4000
-            || D_0068F0A8[i]->p14->h0C != 0 || g_TOExeMessageWindowArea != 0) {
+        if ((MsGetSaveMenu()->options.flags >> 9 & 1) || D_0068F0A8[i]->p14->type != 2
+            || (D_0068F0A8[i]->p14->fontMode != 1 && D_0068F0A8[i]->p14->fontMode != 3) || D_0068F0A8[i]->p14->albhed == 0x4000
+            || D_0068F0A8[i]->p14->alwaysDraw != 0 || g_TOExeMessageWindowArea != 0) {
             TODrawWindow(i);
             TODrawMessage(i);
         }
@@ -699,7 +699,7 @@ void TODrawMessageWindowForMenu(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOClosePktbuff();
     TODrawKick();
-    D_003238D0.pad00[0] = 1;
+    D_003238D0.scanRequest = 1;
 }
 
 void TOAllCloseMessageWindow(void)
@@ -718,7 +718,7 @@ void TOAllClearMessageWindow(void)
 
     for (i = 0; i < 8; i++) {
         R4PT(i)->p10->active = 0;
-        R4PT(i)->p14->w00 = 0;
+        R4PT(i)->p14->open = 0;
         R4PT(i)->input->b0 = 0;
         R4PT(i)->p10->state = 0;
         R4PT(i)->p14->state = 0;
@@ -744,9 +744,9 @@ void TOSetMessageWindowPosition(int i, int align, int x, int y)
     R4PT(i)->hC = align;
     R4PT(i)->h8 = x;
     R4PT(i)->hA = y;
-    R4PT(i)->p14->h18 = align;
-    R4PT(i)->p14->h14 = x;
-    R4PT(i)->p14->h16 = y;
+    R4PT(i)->p14->align = align;
+    R4PT(i)->p14->posX = x;
+    R4PT(i)->p14->posY = y;
 
     k = R4PT(i)->p10->style;
     tw = R4PT(i)->p14->w;
@@ -774,14 +774,14 @@ void TOSetMessageWindowPosition(int i, int align, int x, int y)
         break;
     }
 
-    w = R4_CLAMP(w, 0, 0x1FF);
-    x = R4_CLAMP(x, 0, 0x1FF - w);
+    w = MENU_CLAMP(w, 0, 0x1FF);
+    x = MENU_CLAMP(x, 0, 0x1FF - w);
     if (TOGetMessageWindowMode() == 1) {
-        h = R4_CLAMP(h, 4, 0x7F);
-        y = R4_CLAMP(y, 4, 0x7B - h);
+        h = MENU_CLAMP(h, 4, 0x7F);
+        y = MENU_CLAMP(y, 4, 0x7B - h);
     } else {
-        h = R4_CLAMP(h, 4, 0x19F);
-        y = R4_CLAMP(y, 4, 0x19B - h);
+        h = MENU_CLAMP(h, 4, 0x19F);
+        y = MENU_CLAMP(y, 4, 0x19B - h);
     }
     TOPlaceMessageWindow(i, x, y, w, h);
 }
@@ -805,10 +805,10 @@ void TOSetMessageWindowPositionRect(int i, int align, int x, int y, int w, int h
         y -= h;
         break;
     }
-    w = R4_CLAMP(w, 0, 0x1FF);
-    h = R4_CLAMP(h, 4, 0x19B);
-    x = R4_CLAMP(x, 0, 0x1FF - w);
-    y = R4_CLAMP(y, 4, 0x19B - h);
+    w = MENU_CLAMP(w, 0, 0x1FF);
+    h = MENU_CLAMP(h, 4, 0x19B);
+    x = MENU_CLAMP(x, 0, 0x1FF - w);
+    y = MENU_CLAMP(y, 4, 0x19B - h);
     TOPlaceMessageWindow(i, x, y, w, h);
 }
 
@@ -819,9 +819,9 @@ int TOGetMessageWindowWH(int font, u8 *text)
     s16 x = g_TOMessageWindowFrameTable[k].x + g_TOMessageWindowFrameTable[k].w;
     s16 y = g_TOMessageWindowFrameTable[k].y + g_TOMessageWindowFrameTable[k].h;
 
-    _TOGetMessageWH(font, text, &size[0], &size[1], R4PT(font)->p14->h1A, 0);
-    x += R4PT(font)->p14->h3C;
-    y += R4PT(font)->p14->h3E;
+    _TOGetMessageWH(font, text, &size[0], &size[1], R4PT(font)->p14->fontMode, 0);
+    x += R4PT(font)->p14->textW;
+    y += R4PT(font)->p14->textH;
     return (y << 16) | x;
 }
 
@@ -1061,7 +1061,7 @@ void *TOGetSeqBattleAdrs(void)
 
 void TOSwapInternationalEnvInit(int a)
 {
-    MsSetSaveConfigEnglish_void(a);
+    MsSetSaveConfigEnglish(a);
     g_TOSwapEnvNBState = 0;
     switch (a) {
     case 1:
@@ -1255,7 +1255,7 @@ int TOGetMenuLangFileGroup(void)
 
 void TOSwapInternationalEnvInitMenu(int a)
 {
-    MsSetSaveConfigEnglish_void(a);
+    MsSetSaveConfigEnglish(a);
     g_TOSwapEnvMenuState = 0;
     switch (a) {
     case 1:

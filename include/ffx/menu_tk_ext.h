@@ -58,7 +58,7 @@ void TkMenuSetNextSummon(void);
 void Menu_CursorEase(int a, s32 *b, s32 *c, s32 *d, s32 *e);
 
 void TkMn2CalcStatusBGRatio(void);
-void TMn2SetStatusBGDiff(int v);
+int TMn2SetStatusBGDiff(int v); /* returns no value */
 void TkMenuCloseStatusPageWindow(int a);
 Task *TkMenuOpenStatusPageWindow(int a0, int idx, int a2, int a3);
 
@@ -71,7 +71,6 @@ void TOSwapInternationalEnvInitMenu(int a);
 int TOSwapInternationalEnvExecMenu(void);
 void TOClearAllEntries(void);
 
-/* DEBT(TYPE): prototypes inferred from call sites only */
 extern s16 g_TOChrPlateWidth;
 extern s32 g_TOChrPlateColor0;
 extern s32 g_TOChrPlateColor1;
@@ -83,7 +82,7 @@ extern s16 g_TOChrPlateSLvValueDX;
 extern s16 g_TOChrPlateSLvValueDY;
 extern char g_TkBtlEndMaxSLvApStr[];
 u16 Math_ExpEaseLookup(int a);
-void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
+int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 void TOMkpShapeXY(int a, int b, int c);
 int BtlEnd_GetApLeft(int a);
 void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
@@ -110,10 +109,6 @@ void TkMenuSetNextPlayer(void);
 
 void TkMenuMainFreeWindowGroup(int a);
 
-/* DEBT(TYPE): same situation as PLAY_SE for TMn2SetStatusBGDiff, which is defined void in c_228AD8.c */
-#define SET_ANGLE_I(v) EE_PROTO(int (*)(int), TMn2SetStatusBGDiff)(v)
-
-/* DEBT(TYPE): prototypes inferred from the call sites of TkMn2ArmsRefreshArms only */
 int AtelGetTotalActorNumber2(void);
 Chr *TkCh_Allocate(int id);
 void TkCh_BindToElem(int a, Chr *b, Chr *c, int d, int e);
@@ -126,7 +121,5 @@ int AtelGetBoundPcId(Actor *a);
 int ChN_DataDispose(int, int);
 int Ch_DataRead(int);
 
-/* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_TODrawMenuPlateXYWC2_Rfix_INT EE_PROTO(int (*)(int, int, int, int, int, int, int), TODrawMenuPlateXYWC2_Rfix)
 
 #endif

@@ -157,7 +157,7 @@ s32 TOWinInstantEnd(MenuSlot *s)
 
 int TOWinInstantDraw(MenuSlot *w)
 {
-    UiFrame frame;
+    TextItem frame;
 
 
     frame.box.x0 = w->cur[0];
@@ -238,7 +238,7 @@ s32 TOWinSlideFromTopEnd(MenuSlot *s)
 
 int TOWinSlideFromTopDraw(MenuSlot *w)
 {
-    UiFrame f;
+    TextItem f;
 
     f.box.x0 = w->cur[0];
     f.box.y0 = w->cur[1];
@@ -321,7 +321,7 @@ s32 TOWinSlideFromBottomEnd(MenuSlot *s)
 
 int TOWinSlideFromBottomDraw(MenuSlot *w)
 {
-    UiFrame f;
+    TextItem f;
 
     f.box.x0 = w->cur[0];
     f.box.y0 = w->cur[1];
@@ -404,7 +404,7 @@ s32 TOWinSlideFromLeftEnd(MenuSlot *s)
 
 int TOWinSlideFromLeftDraw(MenuSlot *w)
 {
-    UiFrame f;
+    TextItem f;
 
     f.box.x0 = w->cur[0];
     f.box.y0 = w->cur[1];
@@ -487,7 +487,7 @@ s32 TOWinSlideFromRightEnd(MenuSlot *s)
 
 int TOWinSlideFromRightDraw(MenuSlot *w)
 {
-    UiFrame f;
+    TextItem f;
 
     f.box.x0 = w->cur[0];
     f.box.y0 = w->cur[1];
@@ -506,10 +506,10 @@ int TOWinStripInit(MenuSlot *w)
     w->cur[2] = 0x1FF;
     w->cur[3] = 0x1C;
     w->cur[0] = 0;
-    w->color.r = 0x80;
-    w->color.g = 0x80;
-    w->color.b = 0x80;
-    w->color.a = 0x80;
+    w->color.c[0] = 0x80;
+    w->color.c[1] = 0x80;
+    w->color.c[2] = 0x80;
+    w->color.c[3] = 0x80;
     return 0;
 }
 
@@ -542,7 +542,7 @@ s32 TOWinStripEnd(MenuSlot *s)
 
 int _TODrawWindowHelp(MenuSlot *w)
 {
-    UiFrame f;
+    TextItem f;
 
     f.box.x0 = w->cur[0];
     f.box.y0 = w->cur[1];
@@ -550,7 +550,7 @@ int _TODrawWindowHelp(MenuSlot *w)
     f.box.y1 = w->cur[3];
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    EE_PROTO(int (*)(int, int, s16, s16, s16, int, int), TODrawMenuPlateXYWC2_Rfix)(0x10D, 0x10E, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+    TODrawMenuPlateXYWC2_Rfix(0x10D, 0x10E, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
     TODrawMenuPlateXYWC2_Rfix(0xCE, 0xCF, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
     TOMkpShapeXY(0x106, g_TOHelpWinX + 0x50, g_TOHelpWinY);
     TOMakePktScissor(0, 8, 0x1FF, 0x1C);

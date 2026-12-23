@@ -288,7 +288,7 @@ void op_oef2_tex0_remap(Oef2Hdr *base, int a1, int a2, int a3, int a4)
         p = op_oef2_a_get(base, 8, i);
         if (p != 0) {
             for (j = 0; j < p->resourceCount; j++) {
-                q = op_oef2_entry_link((void *)p, j);
+                q = op_oef2_entry_link(p, j);
                 if (q != 0) {
                     EE_PROTO(int (*)(), op_md_tex0_remap)(q, a1, a2, a3, a4);
                 }

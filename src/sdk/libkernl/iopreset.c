@@ -152,8 +152,7 @@ int DIntr(void)
     return initialStatus != 0;
 }
 
-int EIntr_(void) __asm__("EIntr"); /* the header declares it void; callers that need the result cast */
-int EIntr_(void)
+int EIntr(void)
 {
     int st;
     __asm__ volatile("mfc0 %0, $12" : "=r"(st));

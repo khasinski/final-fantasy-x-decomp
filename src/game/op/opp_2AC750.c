@@ -158,13 +158,12 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
             n = sub->data.draw.playback.anim.index;
             if ((s32)n >= a->frameCount) {
                 if ((a->frames + (u16)(n - 1))->flags & 0x80) {
+                reset:
                     sub->data.draw.playback.anim.index = 0;
-                zero:
                     n = 0;
                 } else {
                     if (sub->data.draw.flags & 0x8000) {
-                        sub->data.draw.playback.anim.index = 0;
-                        goto zero; /* DEBT(GOTO): rotated loop; structured loop likely original */
+                        goto reset; /* DEBT(GOTO): both restarts share this block */
                     }
                     opus_draw_off(&b->slots, thread->slotIndex);
                     --thread->listCursor;

@@ -647,12 +647,12 @@ void *TOAdpWindowFrameSheet3F00(void *list, int x0, int y0, int x1, int y1)
     return g_TOPktCursor;
 }
 
-extern R4CharInfo g_TOGlyphInfo;
+extern TOGlyphInfo g_TOGlyphInfo;
 extern TextItem g_TOTextItem;
 
 void *TOAddPktMesFontLChar(void *list, u8 *a, int b, int c)
 {
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it;
 
     memset(glyph, 0, 0x20);
@@ -670,7 +670,7 @@ void *TOAddPktMesFontLChar(void *list, u8 *a, int b, int c)
     TOGetFontInfo(a, glyph);
     _TOMakePktFont1612Shadow(it, glyph);
     _TOMakePktFont1612Font(it, glyph);
-    it->box.x0 += glyph->h10 + 2;
+    it->box.x0 += glyph->width + 2;
     return g_TOPktCursor;
 }
 
@@ -692,7 +692,7 @@ void *TOAddPktMesFontLStyleAlpha(void *list, u8 *a, int b, int c, int d, int e)
 void *TOAddPktMesFontLRGBA(void *list, u8 *s, int x, int y, int style, int r, int g, int b, int a)
 {
     int rx = x;
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
     memset(glyph, 0, 0x20);
@@ -712,7 +712,7 @@ void *TOAddPktMesFontLRGBA(void *list, u8 *s, int x, int y, int style, int r, in
             TOGetFontInfo(s, glyph);
             _TOMakePktFont1612Shadow(it, glyph);
             _TOMakePktFont1612Font(it, glyph);
-            it->box.x0 += glyph->h10 + 2;
+            it->box.x0 += glyph->width + 2;
             break;
         case 2:
             if (*s == 10) {
@@ -754,7 +754,7 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it);
 void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style, int r, int g, int b, int a)
 {
     TextItem *it = &g_TOTextItem;
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
     memset(glyph, 0, 0x20);
     memset(it, 0, 0x14);
@@ -773,7 +773,7 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style
             TOGetFontInfo(s, glyph);
             _TOMakePktFont1612Shadow(it, glyph);
             _TOMakePktFont1612Font(it, glyph);
-            it->box.x0 += glyph->h10 + 2;
+            it->box.x0 += glyph->width + 2;
             break;
         case 1:
             it->box.x0 = x;
@@ -807,7 +807,7 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style
 
 void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
 {
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     u8 c;
 
     memset(glyph, 0, 0x20);
@@ -829,11 +829,11 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
             if (it->f12 == 1) {
                 _TOMakePktFont1612Edge(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
-                it->box.x0 += glyph->h10 + 4;
+                it->box.x0 += glyph->width + 4;
             } else {
                 _TOMakePktFont1612Shadow(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
-                it->box.x0 += glyph->h10 + 2;
+                it->box.x0 += glyph->width + 2;
             }
         }
     }
@@ -845,7 +845,7 @@ void *TOAdpStrFontS(void *list, void *p, int x, int y, int style)
     register int rx __asm__("$17") = x; /* DEBT(REG): break s1/s2 tie between x and y across memset calls */
     u8 *s = (u8 *)p;
     TextItem *it = &g_TOTextItem;
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
     memset(glyph, 0, 32);
     memset(it, 0, 20);
@@ -878,7 +878,7 @@ void *TOAdpValueFontS(void *list, int number, int x, int y, int style)
     char buf[32];
     u8 *s;
     TextItem *it;
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     memset(glyph, 0, 32);
     memset(&g_TOTextItem, 0, 20);
     g_TOPktCursor = list;
@@ -904,7 +904,7 @@ void *TOAdpValueFontSRight(void *list, int number, int x, int y, int style)
     char buf[32];
     u8 *s;
     TextItem *it;
-    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TOGlyphInfo *glyph = &g_TOGlyphInfo;
     memset(glyph, 0, 32);
     memset(&g_TOTextItem, 0, 20);
     g_TOPktCursor = list;

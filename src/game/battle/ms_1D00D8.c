@@ -66,7 +66,7 @@ int MsParseCommand(BattleCommand *ent)
     {
         u16 c16 = cmd_id;
         D_003172F0.effectTitle = cmd_id;
-        D_003172F0.f200C = cmd_id;
+        D_003172F0.parsedCommandId = cmd_id;
         use_mp = -1;
         mot = -1;
         f106 = 0;
@@ -78,8 +78,8 @@ int MsParseCommand(BattleCommand *ent)
 
         D_003172F0.suppressInputCue = (cmd->flags >> 29) & 1;
         D_003172F0.musicLowered = (cmd->flags >> 30) & 1;
-        c->fAD6 = flag48;
-        c->fAD9 = flag48;
+        c->hitEffectOn = flag48;
+        c->hitSoundOn = flag48;
         c->currentCommandId = c16;
         c->soundHitCount = flag44;
     }
@@ -123,16 +123,16 @@ int MsParseCommand(BattleCommand *ent)
 
     wsp = MsGetWeaponSpecial(id, 0);
     if (wsp != 0) {
-        wsp->fA80 = c->fA80;
+        wsp->targets = c->targets;
     }
-    if (c->fAAA == 1) {
+    if (c->actionKind == 1) {
         target_dir = 0;
         mS6 = 0xFFFF;
         mFP = 0x89;
     } else {
-        target_dir = c->fA80;
+        target_dir = c->targets;
     }
-    D_003172F0.f2004 = c->fA80;
+    D_003172F0.touchIgnoredChrs = c->targets;
     if (D_003172F0.musicLowered != 0) {
         MsMusicVolume(0x65, 0x1E);
     }
@@ -445,9 +445,9 @@ int MsParseCommand(BattleCommand *ent)
                 c->directionChangeFlag = 0;
                 req_mcam = 1;
                 mcam_a3 = 0x35;
-                c->f15C = MsGetEscapeDir(id);
+                c->targetDirection = MsGetEscapeDir(id);
                 c->params.statusFlags &= ~8;
-                c->fAAA = 4;
+                c->actionKind = 4;
             } else {
                 mot = 0x37;
                 req_mcam = 1;
@@ -458,7 +458,7 @@ int MsParseCommand(BattleCommand *ent)
             req_mcam = 1;
             D_003172F0.ending.bytes.checkPartyPosition = 1;
             do_act = 0;
-            c->fAAA = 5;
+            c->actionKind = 5;
             mcam_a3 = 0x35;
             c->params.statusFlags &= ~8;
             MsEscapeAll();
@@ -472,7 +472,7 @@ int MsParseCommand(BattleCommand *ent)
                 do_act = 0;
                 req_mcam = 1;
                 D_003172F0.ending.bytes.checkPartyPosition = 1;
-                c->fAAA = 6;
+                c->actionKind = 6;
                 MsExchangeChr(id, t, 0, 0);
                 mcam_a3 = 0x36;
                 MsSetVoiceCheck(t, 0xB, 1, 0, 0);
@@ -480,7 +480,7 @@ int MsParseCommand(BattleCommand *ent)
             break;
         case 0x30FF:
             do_act = 0;
-            D_003172F0.f1753 = 0;
+            D_003172F0.commandEndPending = 0;
             MsExchangeSummon(id, 0xF);
             use_mp = 0;
             req_mcam = 1;
@@ -490,7 +490,7 @@ int MsParseCommand(BattleCommand *ent)
         case 0x3118:
             cmd_u16 = ent->actions[idx].commandIds[1];
             do_act = 0;
-            D_003172F0.f1753 = 0;
+            D_003172F0.commandEndPending = 0;
             use_mp = 0;
             MsExchangeSummon(id, cmd_u16);
             req_mcam = 1;
@@ -511,7 +511,7 @@ int MsParseCommand(BattleCommand *ent)
 
     c->fD3 = flag48;
     c->commandType = f106;
-    if (f106 == 2 && (c->f15 == 0 || c->condition.bytes.stone != 0)) {
+    if (f106 == 2 && (c->shown == 0 || c->condition.bytes.stone != 0)) {
         c->presentation.motion[0] = 0xFF;
         c->presentation.motion[1] = 0xFF;
     }
@@ -525,13 +525,13 @@ int MsParseCommand(BattleCommand *ent)
     if (show_title != 0) {
         MsMenuOpenTitleWindow(cmd_id, 0x3C);
     }
-    c->fBA = fBA;
+    c->nextDoubleAttackDistance = fBA;
     if (mot >= 0) {
         c->attackMotionType = 0;
         MsResetChrPos(id, c);
         MsSetMotion(id, mot, 1, 1, 1, 0, 0);
     }
-    c->fBA = 0;
+    c->nextDoubleAttackDistance = 0;
     MsAtelRequestCamera(0, id, 0x3D, 0xFFFF, 0, 1, 0, 0);
     if (req_mcam != 0) {
         MsAtelRequestMagicCamera(0, id, c->currentCommandId, mcam_a3, mcam_t0, 0, 1, 0, 0);
@@ -562,7 +562,7 @@ void MsCheckChrNear(int a, BtlChr *c) {
     if (c->nearMotionSet != 0) {
         c->nearMotion = c->nearMotionSet;
     } else {
-        c->nearMotion = MsCheckTargetsNear(a, c, c->fA80);
+        c->nearMotion = MsCheckTargetsNear(a, c, c->targets);
     }
 }
 
@@ -580,7 +580,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
     BtlChr *cb = MsGetChr(b);
     int i;
 
-    if (a != 0xFF && ca->f10 != 0) {
+    if (a != 0xFF && ca->inUse != 0) {
         ca->returnPosition.formation = ca->movePosition.formation;
         ca->returnPosition.kind = ca->movePosition.kind;
         ca->returnPosition.index = ca->movePosition.index;
@@ -595,18 +595,18 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
                 ca->participation.bytes.fA8B = 1;
                 ca->f1A = 1;
                 MsSetBtlChrWeight(a, -1);
-                D_003172F0.f2118 = b;
-                D_003172F0.f2119 = a;
+                D_003172F0.summoner = b;
+                D_003172F0.exchangedForSummonId = a;
                 ca->battlePosition.formation = cb->battlePosition.formation;
                 ca->battlePosition.kind = 12;
                 ca->battlePosition.index = b;
                 MsSetDirThetaMode(ca);
                 if (b != 0xFF) {
-                    ca->f1D4[1] = cb->f1D4[cb->f1D1];
+                    ca->battleDirections[1] = cb->battleDirections[cb->battleDirectionIndex];
                 }
                 MsSetMotion(a, 3, 1, 1, 1, 0, 0);
             } else {
-                ca->fF6 = 0;
+                ca->dying = 0;
                 ca->battlePosition.kind += BTL_POS_ESCAPE_DELTA;
                 MsSetMotion(a, 0x12, 1, 1, 1, 0, 0);
             }
@@ -630,7 +630,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
         ca = 0;
     }
 
-    if (b != 0xFF && cb->f10 != 0) {
+    if (b != 0xFF && cb->inUse != 0) {
         s32 f04 = cb->modelId;
         s32 f08 = cb->motionGroupId;
         int cue_type;
@@ -643,8 +643,8 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
                 cb->battlePosition.kind = ca->returnPosition.kind;
                 cb->battlePosition.index = ca->returnPosition.index;
                 cb->distance = ca->distance;
-                cb->f1D4[0] = ca->f1D4[0];
-                cb->f1D4[1] = ca->f1D4[1];
+                cb->battleDirections[0] = ca->battleDirections[0];
+                cb->battleDirections[1] = ca->battleDirections[1];
                 cb->centerChrFlag = ca->centerChrFlag;
                 cb->params.ctb = 0;
             }
@@ -654,7 +654,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
             if (mode > 0) {
                 MsSummonLimitSave(cb);
                 cue_type = 8;
-                cb->f1E = 0;
+                cb->bindEffectPending = 0;
                 cb->appearMotionFlag = 4;
             } else {
                 btlgetdata.present[b] = 1;
@@ -743,12 +743,12 @@ s32 MsInsertScriptCommand(int id, int a, int h) {
     MsStructClear(&e, 0x48);
     e.actionCount = 1;
     e.actions[0].commandIds[0] = h;
-    e.actions[0].targets = D_003172F0.f2000;
+    e.actions[0].targets = D_003172F0.scriptTargets;
     e.actionIndex = 0;
     e.actions[0].commandIds[1] = 0;
     MsInsertInputCue(id, 0, 0, 0, a, 1);
     MsInsertCommandCue(id, &e, 8, 0, 0, 0, a);
-    return D_003172F0.f2000;
+    return D_003172F0.scriptTargets;
 }
 
 int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
@@ -805,7 +805,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
     if (mode == 0) {
         if ((_u64_g_BtlNoEffectLoad & 0x000000FF000000FFULL) != 0 || ret == 0) {
             ret = 0;
-            c->f1E = 1;
+            c->bindEffectPending = 1;
         }
     }
     c->fAB2 = 0;
@@ -873,7 +873,7 @@ void MsReturnSummon(s32 reset)
     s32 index;
     u8 id;
 
-    if (D_003172F0.f2118 != 0)
+    if (D_003172F0.summoner != 0)
     {
         for (index = 0; index < 7; index++)
         {
@@ -890,18 +890,18 @@ void MsReturnSummon(s32 reset)
             }
         }
         MsReturnParty();
-        MsExchangePlayer(D_003172F0.f2118);
+        MsExchangePlayer(D_003172F0.summoner);
         MsChangeMonsterDir();
         D_003172F0.ending.bytes.checkPartyPosition = 1;
-        D_003172F0.f2118 = 0;
-        D_003172F0.f2119 = -1;
+        D_003172F0.summoner = 0;
+        D_003172F0.exchangedForSummonId = -1;
     }
 }
 
 void MsReturnParty(void) {
     int i;
-    if (D_003172F0.f2117 != 0) {
-        D_003172F0.f2117 = 0;
+    if (D_003172F0.summonExchanged != 0) {
+        D_003172F0.summonExchanged = 0;
         for (i = 0; i < 7; i++) {
             u8 id = D_003172F0.savedParty[i];
             D_003172F0.activeParty[i] = id;
@@ -953,8 +953,8 @@ void MsFreePlayer(int id) {
     BtlChr *c = MsGetChr(id);
     c->participation.bytes.active = 0;
     MsCleanInputCue(id, 0);
-    if (D_003172F0.f2114 == id) {
-        D_003172F0.f2114 = -1;
+    if (D_003172F0.turnEndActor == id) {
+        D_003172F0.turnEndActor = -1;
     }
     if (c->chr != 0) {
         MsBtlChrFree(id, 7);
@@ -967,7 +967,7 @@ void MsExchangePlayer(int summonId) {
         u8 id = D_003172F0.activeParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
-            int k = id == D_003172F0.f2119 ? -1 : 0;
+            int k = id == D_003172F0.exchangedForSummonId ? -1 : 0;
             c->battlePosition.formation = c->returnPosition.formation;
             c->battlePosition.kind = c->returnPosition.kind;
             c->battlePosition.index = c->returnPosition.index;
@@ -995,12 +995,12 @@ void MsSortCommand(BtlPlyWin *window) {
 
     MsSortCommandList(window->commands, keys->commands, sizeof(window->commands) / sizeof(u16));
     MsSortCommandList(window->left, keys->left, sizeof(window->left) / sizeof(u16));
-    MsSortCommandList(window->f38, keys->f38, sizeof(window->f38) / sizeof(u16));
-    MsSortCommandList(window->f48, keys->f48, sizeof(window->f48) / sizeof(u16));
-    MsSortCommandList(window->f78, keys->f78, sizeof(window->f78) / sizeof(u16));
-    MsSortCommandList(window->fA8, keys->fA8, sizeof(window->fA8) / sizeof(u16));
-    MsSortCommandList(window->fE8, keys->fE8, sizeof(window->fE8) / sizeof(u16));
-    MsSortCommandList(window->f128, keys->f128, sizeof(window->f128) / sizeof(u16));
+    MsSortCommandList(window->right, keys->right, sizeof(window->right) / sizeof(u16));
+    MsSortCommandList(window->group2, keys->group2, sizeof(window->group2) / sizeof(u16));
+    MsSortCommandList(window->group1, keys->group1, sizeof(window->group1) / sizeof(u16));
+    MsSortCommandList(window->group3, keys->group3, sizeof(window->group3) / sizeof(u16));
+    MsSortCommandList(window->group14, keys->group14, sizeof(window->group14) / sizeof(u16));
+    MsSortCommandList(window->group4, keys->group4, sizeof(window->group4) / sizeof(u16));
 }
 
 void MsSortCommandList(u16 *src, u16 *dst, int n) {

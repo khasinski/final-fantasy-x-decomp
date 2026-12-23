@@ -76,9 +76,12 @@ extern u8 g_BtlPartySaved[7];
 void MsBtlChrFree(int id, int v);
 int MsGetChrInfo(int a, int b, int c, void *d);
 void Ch_NeckSetRot(Chr *chr, float a, float b);
-typedef struct Ent3174A0 { u8 b0; u8 b1; u8 b2; u8 b3; u8 pad4[4]; } Ent3174A0; /* 8-byte entries indexed by BtlChr.fAA4 */
-typedef struct Tbl3174A0 { Ent3174A0 e[620]; s8 id; } Tbl3174A0; /* DEBT(TYPE): length guessed from the offset of id (0x1360) */
-extern Tbl3174A0 g_BtlInputCue;
+/* Both queues of GameState (ent8 and commandQueue). BtlChr.fAA4 is an index of inputs. */
+typedef struct BattleCueQueues {
+    GsEnt8 inputs[62];
+    BattleCommandQueue commands;
+} BattleCueQueues;
+extern BattleCueQueues g_BtlInputCue;
 int MsMessageCueRegist(int op, int arg0, int arg1, int skipBelow, int duration);
 int MsActChangeCommand(int id, int a, int b);
 float MsGetChrGround(int id);
@@ -105,7 +108,7 @@ extern char g_MsSetCommandFmt[];
 int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c);
 int MsSearchScriptTarget(int id, int a, int b, int c, int d, int e);
 int MsCameraFree(int h);
-/* DEBT(NAME): command work has a count at zero and a 0x210-byte stride, indexed by channel 0..2. */
+/* Paths collected by MsMoveSplineRegist and started by MsMoveSpline. */
 extern SplineBuffer g_BtlMoveSplineData[3];
 
 void MsEffectReflect(int id, BtlChr *chr);

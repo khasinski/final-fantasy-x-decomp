@@ -95,7 +95,7 @@ void rcefBlurUpdate(void *o);
 
 void rcefMainProcRunAfter(RcefMainCtx *o)
 {
-    W3Sched *sched = &o->sched;
+    RcefTaskCtrl *sched = &o->sched;
 
     g_PppCurrentHeapMgr = o->heap;
     MsCopyCameraMatrix(g_pppCameraMatrix);
@@ -1218,7 +1218,7 @@ void rcefTaskKill(W3Task *t)
     pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, t);
 }
 
-void rcefTaskCtrlInit(W3Sched *s)
+void rcefTaskCtrlInit(RcefTaskCtrl *s)
 {
     rcefTaskInit(&s->head);
     rcefTaskInit(&s->tail);
@@ -1229,7 +1229,7 @@ void rcefTaskCtrlInit(W3Sched *s)
     s->i178 = 0;
 }
 
-void rcefTaskCtrlFini(W3Sched *s)
+void rcefTaskCtrlFini(RcefTaskCtrl *s)
 {
     while (s->tail.prev != &s->head) {
         rcefTaskKill(s->tail.prev);
@@ -1269,7 +1269,7 @@ void rcefTaskCtrlAdd(W3Task *t, W3Task *n) {
     }
 }
 
-int rcefTaskCtrlIsEnd(W3Sched *s)
+int rcefTaskCtrlIsEnd(RcefTaskCtrl *s)
 {
     return s->head.next == &s->tail;
 }

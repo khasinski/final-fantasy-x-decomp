@@ -9,6 +9,7 @@
 #include "vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
+#include "ffx/particle_slot.h"
 #include "ffx/platform_cd.h"
 #include "op_vu0.h"
 #include "op_md_scratch.h"
@@ -356,17 +357,17 @@ u32 op_ffxambient_to_omdambient(void)
     return res;
 }
 
-void *op_oef2_entry_link(W10PackedResource *resource, int index)
+void *op_oef2_entry_link(HeapCfg *resource, int index)
 {
     uptr entryAddress;
     u32 value;
 
-    entryAddress = resource->entries;
+    entryAddress = resource->res;
     if (entryAddress > 0xFFFFF)
     {
-        entryAddress += index * sizeof(W10PackedResourceEntry);
+        entryAddress += index * sizeof(T6_LtRes);
         /* DEBT(CAST): packed resources store target addresses as 32-bit words. */
-        value = DISC_PTR(W10PackedResourceEntry, entryAddress)->value;
+        value = DISC_PTR(T6_LtRes, entryAddress)->shape;
         if (value == DISC_ADDR(resource))
         {
             value = 0;
@@ -374,10 +375,10 @@ void *op_oef2_entry_link(W10PackedResource *resource, int index)
         return DISC_PTR(void, value);
     }
 
-    entryAddress += index * sizeof(W10PackedResourceEntry);
+    entryAddress += index * sizeof(T6_LtRes);
     /* DEBT(CAST): unresolved table and target words are relative to this resource. */
     entryAddress += (uptr)resource;
-    value = ((W10PackedResourceEntry *)entryAddress)->value;
+    value = ((T6_LtRes *)entryAddress)->shape;
     if (value == 0)
     {
         return 0;
@@ -1482,7 +1483,7 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
                         }
                     }
                 } else {
-                    op_md_white_vectors(omd, (sptr)reqBuf, spr);
+                    op_md_white_vectors(omd, (sptr)reqBuf, MODEL_RENDER(spr));
                 }
             }
         } else {

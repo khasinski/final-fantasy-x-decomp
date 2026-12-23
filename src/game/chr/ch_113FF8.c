@@ -279,22 +279,22 @@ s32 Ch_WindGetEnable(Chr *chr)
 
 void Ch_WindSet(Chr *chr, float x, float y, float z)
 {
-    chr->f810 = y;
-    chr->f814 = z;
-    chr->f818 = x;
+    chr->windDirH = y;
+    chr->windDirV = z;
+    chr->windSpeed = x;
     Ch_WindSetEnable(chr, 1);
 }
 
 void Ch_WindGet(Chr *chr, float *x, float *y, float *z)
 {
     if (y != 0) {
-        *y = chr->f810;
+        *y = chr->windDirH;
     }
     if (z != 0) {
-        *z = chr->f814;
+        *z = chr->windDirV;
     }
     if (x != 0) {
-        *x = chr->f818;
+        *x = chr->windSpeed;
     }
 }
 
@@ -304,21 +304,21 @@ void Sg_MatrixApplyVec3(Vec4 *dst, const Vec4 *basis, const Vec4 *direction)
 }
 
 void Ch_ClothSetFast(Chr *c) {
- c->h81C = 1;
+ c->clothFast = 1;
  c->u828.s.f828 = 0;
- switch(c->h00) {
- case 7: case 107: c->h81E=20; break;
- case 2: case 3: case 45: case 102: case 103: c->h81E=10; c->u828.s.f828=2.0f; break;
- case 6: case 106: c->h81E=15; break;
- case 1: case 4: case 44: case 101: case 104: case 122: c->h81E=10; break;
- default:c->h81E=1;break;
+ switch(c->id) {
+ case 7: case 107: c->clothFastRepeat=20; break;
+ case 2: case 3: case 45: case 102: case 103: c->clothFastRepeat=10; c->u828.s.f828=2.0f; break;
+ case 6: case 106: c->clothFastRepeat=15; break;
+ case 1: case 4: case 44: case 101: case 104: case 122: c->clothFastRepeat=10; break;
+ default:c->clothFastRepeat=1;break;
  }
 }
 
 void Ch_ClothSetAtariJimenCheck(Chr *chr)
 {
     chr->u828.flags2 &= ~(1UL << 35);
-    if (chr->h00 == 2 || chr->h00 == 0x66) {
+    if (chr->id == 2 || chr->id == 0x66) {
         switch (chr->vm.sequence) {
         case 0x2113D:
         case 0x2113E:
@@ -464,8 +464,8 @@ int Sg_ClothStep(Chr *chr)
     }
     has_plane = (u32)(chr->u828.flags2 >> 35) & 1;
     if ((u32)((u64)chr->flags.raw >> 33) & 1) {
-        wind = chr->f818 * scale;
-        Sg_CreateVectorFromHV(&v120, chr->f810, chr->f814);
+        wind = chr->windSpeed * scale;
+        Sg_CreateVectorFromHV(&v120, chr->windDirH, chr->windDirV);
     } else {
         wind = g_SgWindSpeed * scale;
         Sg_CreateVectorFromHV(&v120, g_SgWindDirH, g_SgWindDirV);
@@ -508,9 +508,9 @@ int Sg_ClothStep(Chr *chr)
     repeat = 0;
     f23 *= f20;
     reset = 0;
-    if (chr->h81C != 0 || f24 < dist || ((u32)(chr->u828.flags2 >> 34) & 1)) {
+    if (chr->clothFast != 0 || f24 < dist || ((u32)(chr->u828.flags2 >> 34) & 1)) {
         reset = 1;
-        repeat = chr->h81E;
+        repeat = chr->clothFastRepeat;
     }
     chr->u828.flags2 &= ~(1UL << 34);
     if (has_plane) {
@@ -537,7 +537,7 @@ int Sg_ClothStep(Chr *chr)
                 continue;
             }
             sceVu0MulMatrix(m1, &CF(0x1F0, float), BONE(info->h0));
-            soft = chr->h81C == 0;
+            soft = chr->clothFast == 0;
             if ((s32)(((s64)chr->flags.raw << 9) >> 32) & 1) {
                 v150.x = v150.y = v150.z = 0.0f;
             } else {
@@ -549,7 +549,7 @@ int Sg_ClothStep(Chr *chr)
                 if (f24 < len) {
                     soft = 0;
                     reset = 1;
-                    repeat = chr->h81E;
+                    repeat = chr->clothFastRepeat;
                     v150.x = v150.y = v150.z = 0.0f;
                 } else {
                     len = len / 1.7f;
@@ -785,7 +785,7 @@ int Sg_ClothStep(Chr *chr)
         }
         reset = 0;
     } while (repeat-- != 0);
-    chr->h81C = 0;
+    chr->clothFast = 0;
     chr->flags.raw &= ~0x800000;
     NO_RESULT;
 }

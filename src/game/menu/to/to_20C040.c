@@ -12,6 +12,12 @@ int TOSwapRenewMessage(SwapMessage *);
 void TOSetMessageWindowPosition(int,int,int,int);
 void TOSnapWindowRect(void *);
 void TOSetRectDirect(s16 *,int,int,int,int);
+static inline void setActive(SwapMessage *m,int a,int b,int c)
+{
+    m->active[0]=a;
+    m->active[1]=b;
+    m->active[2]=c;
+}
 void TOSwapInternationalMessageWindow(void)
 {
     int i;
@@ -19,21 +25,11 @@ void TOSwapInternationalMessageWindow(void)
     for (i=0; i<8; i++,window++) {
         SwapMessage *m=(*window)->message;
         if ((unsigned)(m->state-1)<3 && m->active[1]!=0) {
-            int a,b,c;
             if (MsGetSaveConfigEnglish()==0) {
-                m=(*window)->message;
-                a=m->native[0];
-                b=m->native[1];
-                c=m->native[2];
+                setActive((*window)->message,(*window)->message->native[0],(*window)->message->native[1],(*window)->message->native[2]);
             } else {
-                m=(*window)->message;
-                a=m->international[0];
-                b=m->international[1];
-                c=m->international[2];
+                setActive((*window)->message,(*window)->message->international[0],(*window)->message->international[1],(*window)->message->international[2]);
             }
-            m->active[2]=c;
-            m->active[1]=b;
-            m->active[0]=a;
             TOSwapRenewMessage((*window)->message);
             TOSetMessageWindowPosition(i,(*window)->z,(*window)->x,(*window)->y);
             TOSnapWindowRect((*window)->widget);

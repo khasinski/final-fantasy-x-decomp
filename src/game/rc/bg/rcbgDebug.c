@@ -64,8 +64,8 @@ R2AnimFrame *rcbgAnimeGetFrame(R2Anim *a, int i) {
     return 0;
 }
 
-int *rcbgAnimeGetCurrent(Q3Tab *t) {
-    return &t->tab[t->idx];
+R2AnimFrame *rcbgAnimeGetCurrent(R2Anim *a) {
+    return &a->frames[a->cur];
 }
 
 void rcbgDebugInitStub(void) {
@@ -87,15 +87,15 @@ extern char g_RcbgDebugLoadPathFmt[];
 extern char g_RcbgFpLoadEndMsg[];
 void rcbgFpLoadSub(void) {
     char sp[0x100];
-    W3Pair *temp_2;
-    W3Pair *temp_4;
+    RcdtChunk *temp_2;
+    RcdtChunk *temp_4;
 
     rcPrint(g_RcbgFpLoadStartMsg);
     sprintf(sp, g_RcbgFpDataPathFmt, AtelGetNowEventJumpMapNo());
-    temp_4 = g_pMainWork->buf10;
+    temp_4 = g_pMainWork->chunkFp;
     if (temp_4 != 0) {
         rcdtChunkDelete(temp_4);
-        g_pMainWork->buf10 = 0;
+        g_pMainWork->chunkFp = 0;
     }
     temp_2 = rcdtChunkNew();
     if (rcdtChunkLoadFromFile(temp_2, sp) != 0) {
@@ -103,7 +103,7 @@ void rcbgFpLoadSub(void) {
         rcbgDelObjects(0x20006);
         rcbgDelObjects(0x20005);
         rcbgLoadBin(temp_2->ptr);
-        g_pMainWork->buf10 = temp_2;
+        g_pMainWork->chunkFp = temp_2;
     } else if (temp_2 != 0) {
         rcdtChunkDelete(temp_2);
     }
@@ -168,11 +168,11 @@ void rcReloadMapObjects(void)
 {
     char sp[0x100];
     char buf[0x10];
-    W3Pair *chunk;
+    RcdtChunk *chunk;
 
     if (func_2025BF0(AtelGetNowEventJumpMapNo(), buf) != 0) {
         sprintf(sp, g_RcbgMapObjDataPathFmt, buf[0], buf[1], buf[2], buf[3], buf);
-        if (g_pMainWork->buf14 != 0) {
+        if (g_pMainWork->chunkGuide != 0) {
             rcPrint(g_RcbgDebugAssertFmt, g_RcbgAssertChunkGuideNull, g_RcbgDebugSrcFileName, 0x93);
         }
         rcPrint(g_RcbgGuideMapLoadStartMsg);
@@ -180,8 +180,8 @@ void rcReloadMapObjects(void)
         if (rcdtChunkLoadFromFile(chunk, sp) != 0) {
             rcPrint(g_RcbgDebugLoadPathFmt, sp);
             rcbgLoadBin(chunk->ptr);
-            g_pMainWork->buf14 = chunk;
-            rcbgGuideSetModelFromIdMap(g_pMainWork->sub, W3_CORE()->pool->items[0]);
+            g_pMainWork->chunkGuide = chunk;
+            rcbgGuideSetModelFromIdMap(g_pMainWork->guide, RCBG_PRE()->pool->items[0]);
         } else if (chunk != 0) {
             rcdtChunkDelete(chunk);
         }
@@ -433,7 +433,7 @@ void func_00191BF0(void *unused0, void *unused1)
 
 u32 Yn_DepthToScreen(float z);
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw);
-R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p);
+R2Qw *rcbgTrxPacketMake(RcbgTrx *img, R2Qw *p);
 void op_packet_add_ot_model(void *p, int qwc, int a, int b);
 R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
 R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
@@ -446,10 +446,10 @@ extern DbgPsm13 g_RcbgDebugPsmTable;
 
 void rcbgDebugDrawLayerTex(int idx)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgPre *core;
+    RcbgScene *pool;
     u32 z;
-    W3Voice *v;
+    RcbgLayer *v;
     int tw;
     int th;
     int tbw;
@@ -463,9 +463,9 @@ void rcbgDebugDrawLayerTex(int idx)
     }
     pool = 0;
     if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
+        pool = RCBG_SCENE();
     }
-    v = &pool->voices[idx];
+    v = &pool->layers[idx];
     rcCalcTex0Prm(v->i04, v->i08, &tw, &th, &tbw);
     rcbgTrxSetNo(v->sub90.img, 0);
     rcbgPalSetNo(&v->palette, 0);
@@ -655,32 +655,22 @@ void func_001921D8(void) {
 }
 
 void rcbgSetUnitMatrix(float *m) {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgScene *pool;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     rcMat4fSetScale(m, pool->fFC, pool->fFC, pool->fFC);
 }
 
 
 void rcbgSetViewMatrix(void *out, float *eye, float *tgt, void *up, float ang)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgScene *pool;
     float e[4];
     float t[4];
     float *tp;
     int s;
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     s = *(int *)&pool->fFC; /* DEBT(CAST): the scale is moved as raw bits */
     VU0_SCALE_XYZ_VF31(e, eye, s);
     tp = t;
@@ -699,19 +689,15 @@ float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, flo
 {
     MsScreen *scr = &ms_screen[0];
     int flag = 0;
-    W3Core *core;
-    W3Pool *pool;
+    RcbgPre *core;
+    RcbgScene *pool;
     float t;
     float d;
     float dy;
 
     core = (g_pMainWork != 0) ? g_pMainWork->core : 0;
     if (core != 0) {
-        if (g_pMainWork != 0) {
-            V2_POOL(core, pool);
-        } else {
-            pool = 0;
-        }
+        pool = RCBG_SCENE();
         if (pool != 0) {
             flag = pool->i104;
         }
@@ -735,15 +721,10 @@ float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, flo
 
 u32 Yn_DepthToScreen(float z)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgScene *pool;
     float v[4];
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     if (pool != 0) {
         v[0] = 0;
         v[1] = 0;
@@ -761,16 +742,11 @@ u32 Yn_DepthToScreen(float z)
 
 int rcbgGetZ(float z)
 {
-    W3Core *core;
-    W3Pool *pool;
+    RcbgScene *pool;
     float v[4];
     int out[4];
 
-    if (g_pMainWork != 0) {
-        V2_POOL(core, pool);
-    } else {
-        pool = 0;
-    }
+    pool = RCBG_SCENE();
     if (pool != 0) {
         v[0] = 0;
         v[1] = 0;
@@ -902,7 +878,7 @@ struct GuideSrc *rcbgIDLoad(void)
     return ptr;
 }
 
-void rcbgLayerInit(W3Voice *v)
+void rcbgLayerInit(RcbgLayer *v)
 {
     memset(v, 0, 0xC0);
     rcbgAnimeInit(&v->sub90);
@@ -913,7 +889,7 @@ void rcbgLayerInit(W3Voice *v)
     v->f44 = v->f48 = 1.0f;
 }
 
-void rcbgLayerFini(W3Voice *v) {
+void rcbgLayerFini(RcbgLayer *v) {
     if (v->sub90.img != 0) {
         rcbgTrxDelete(&v->sub90.img->item);
         v->sub90.img = 0;
@@ -926,7 +902,7 @@ void rcbgLayerFini(W3Voice *v) {
     rcbgPalFini(&v->palette);
 }
 
-void rcbgLayerProc(W3Voice *v)
+void rcbgLayerProc(RcbgLayer *v)
 {
     R2Anim *anim = &v->sub90;
     R2AnimFrame *fr;
@@ -940,7 +916,7 @@ void rcbgLayerProc(W3Voice *v)
     rcbgLayerMoveProc(v);
 }
 
-void rcbgLayerMoveProc(W3Voice *v)
+void rcbgLayerMoveProc(RcbgLayer *v)
 {
     float t;
 
@@ -966,22 +942,22 @@ void rcbgLayerMoveProc(W3Voice *v)
 
 u64 __fixunssfdi(float x);
 
-void rcbgLayerDrawUpload(W3Voice *v, W3Pool *pool, float *rect);
-void rcbgLayerDrawResident(W3Voice *v, W3Pool *pool, float *rect);
+void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect);
+void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect);
 
-void rcbgLayerDraw(W3Voice *v, int mode)
+void rcbgLayerDraw(RcbgLayer *v, int mode)
 {
     float rect[8];
-    W3Pool *pool;
-    s8 *off;
+    RcbgScene *pool;
+    R2AnimFrame *off;
 
     if (g_pMainWork != 0 && g_pMainWork->core != 0) {
-        register W3Core *p __asm__("$5") = g_pMainWork->core;
+        register RcbgPre *p __asm__("$5") = g_pMainWork->core;
         pool = p->pool;
     } else {
         pool = 0;
     }
-    off = (s8 *)rcbgAnimeGetCurrent((Q3Tab *)&v->sub90);
+    off = rcbgAnimeGetCurrent(&v->sub90);
     rect[0] = (float)v->i0C - (float)pool->i5C * (float)v->i2C * (1.0f / 256.0f);
     rect[1] = (float)v->i10 - (float)pool->i60 * (float)v->i30 * (1.0f / 256.0f);
     rect[2] = (float)v->i04;
@@ -991,8 +967,8 @@ void rcbgLayerDraw(W3Voice *v, int mode)
     rect[6] = (float)v->i04;
     rect[7] = (float)v->i08;
     if (off != 0) {
-        rect[0] += (float)off[2];
-        rect[1] += (float)off[3];
+        rect[0] += (float)off->x;
+        rect[1] += (float)off->y;
     }
     if (pool->i100 == 0) {
         rect[1] *= 2.0f;
@@ -1021,7 +997,7 @@ void rcbgLayerDraw(W3Voice *v, int mode)
 
 void FlushCache(int a);
 
-void rcbgLayerDrawUpload(W3Voice *v, W3Pool *pool, float *rect)
+void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
 {
     int tw;
     int th;
@@ -1029,8 +1005,8 @@ void rcbgLayerDrawUpload(W3Voice *v, W3Pool *pool, float *rect)
     u32 flags = *(u32 *)v;
     int b5;
     int b2;
-    W3Img *img1;
-    W3Img *img2;
+    RcbgTrx *img1;
+    RcbgTrx *img2;
     R2Qw *base;
     R2Qw *q;
     u64 tex0;
@@ -1118,7 +1094,7 @@ void rcbgLayerDrawUpload(W3Voice *v, W3Pool *pool, float *rect)
     pool->pktCur = q;
 }
 
-void rcbgLayerDrawResident(W3Voice *v, W3Pool *pool, float *rect)
+void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
 {
     int tw;
     int th;

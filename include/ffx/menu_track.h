@@ -65,25 +65,26 @@ void TODapsSetPos(int x, int y);
 
 void TODapsPrintf(char *fmt, ...);
 
-/* 2D draw primitive keyframe (c_20E7E0); the low 11 bits of the flags select the kind.
-   R4Msg is a view of the same record. DEBT(NAME): member names are offsets. */
+/* 2D draw primitive keyframe (c_20E7E0); the low 11 bits of the flags select the kind:
+   4 TOSeqDrawRect, 5 TOMkpUiPrimLine, 6 TOMakePktSeqPrimLayout, 7 TOMakePktSeqPrimMes, 10 TOMakePktSeqPrimFunc.
+   p16, p18 and p1E are blended like the others, but nothing reads the result. */
 typedef struct UiPrim {
     /* 0x00 */ u16 flags;
-    /* 0x02 */ u16 arg;
+    /* 0x02 */ u16 arg; /* not used */
     /* 0x04 */ u32 col0; /* RGBA, one byte per channel */
     /* 0x08 */ u32 col1;
     /* 0x0C */ s16 x;
     /* 0x0E */ s16 y;
-    /* 0x10 */ s16 p10;
-    /* 0x12 */ s16 p12;
+    /* 0x10 */ s16 x2; /* rectangle: width, line: end point, layout: scale in percent */
+    /* 0x12 */ s16 y2; /* height, end point or scale */
     /* 0x14 */ union {
         s16 s;
         u16 u;
-    } p14;
+    } layout; /* window layout, from 0xC8 with other banks */
     /* 0x16 */ s16 p16;
     /* 0x18 */ s16 p18;
     /* 0x1A */ u8 pad1A[2];
-    /* 0x1C */ s16 p1C;
+    /* 0x1C */ s16 anim; /* for TOBtlDrawChangeSeqAnm0 */
     /* 0x1E */ s16 p1E;
 } UiPrim;
 
@@ -99,9 +100,8 @@ extern s32 g_TkMenuSceneOffsetY; /* screen offset y */
 void TOSeqDrawRect(UiPrim *p);
 void TOMkpUiPrimLine(UiPrim *p);
 void TOMakePktSeqPrimLayout(UiPrim *p);
-struct R4Msg;
-void TOMakePktSeqPrimMes(struct R4Msg *m);
-void TOMakePktSeqPrimFunc(struct R4Msg *m);
+void TOMakePktSeqPrimMes(UiPrim *p);
+void TOMakePktSeqPrimFunc(UiPrim *p);
 
 /* group of animation tracks: count, then the tracks */
 typedef struct MenuTrackGroup {
@@ -123,8 +123,8 @@ typedef struct R4Frame {
 extern R4Frame g_TOMessageWindowFrameTable[];
 s32 TOGetMessageWindowMode(void);
 
-/* DEBT(NAME): clamp used by the window placement code of c_20A6A8 */
-#define R4_CLAMP(v, lo, hi) ((v) > (hi) ? (hi) : (v) < (lo) ? (lo) : (v))
+/* Limit of a window position; the upper bound is tested first. */
+#define MENU_CLAMP(v, lo, hi) ((v) > (hi) ? (hi) : (v) < (lo) ? (lo) : (v))
 
 /* task handlers installed by TOBtlSetCallback */
 int MsCheckLeftWindow(int id);
@@ -174,7 +174,7 @@ void TOMkpButtonIcon(int c, int x, int y);
 /* GS image upload packet: GIF tag + BITBLTBUF/TRXPOS/TRXREG/TRXDIR (A+D), then the IMAGE tag */
 extern u64 g_TOGsCopyPacket[24];
 
-void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
+int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 
 extern char g_TOMeswinSrcFileName[];
 void TODVDFileRead(int group, int id, void *buf);
@@ -190,7 +190,7 @@ extern char g_TONumberQueueFmt[];
 
 void TOMkpPlainDrawRegs(void);
 
-void MsGetChrTargetPos(int id, s32 *a, s32 *b); /* DEBT(TYPE): defined with a u8 id in c_1B6B40 */
+void MsGetChrTargetPos(int id, s32 *x, s32 *y);
 void TOMkpSetEnvWindowSheet(void);
 void TOMakePktShapeCursor(int kind, int x, int y);
 
@@ -201,18 +201,6 @@ int TkMenuExecScene(int a, int idx);
 int TkMenuGetSceneHandle(int a, const char *name);
 int strcmp(const void *a, const void *b);
 
-/* window frame drawn by the MenuSlot draw callbacks (c_208588) */
-typedef struct UiBox {
-    s16 x0;
-    s16 y0;
-    s16 x1;
-    s16 y1;
-} UiBox;
-typedef struct UiFrame {
-    UiRgba col;
-    UiBox box;
-    u8 pad0C[8]; /* DEBT(PADDING): size taken from the stack frame of the users */
-} UiFrame;
 void TOMkpWindowPlain(int x, int y, int w, int h);
 void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 

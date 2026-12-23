@@ -18,7 +18,7 @@ typedef struct YiObj180618 {
     u32 count;
 } YiObj180618;
 
-void yiImage_CountReferences(Sys597F00 *s)
+void yiImage_CountReferences(YiRenderWork *s)
 {
     u32 i, j;
 
@@ -32,7 +32,7 @@ void yiImage_CountReferences(Sys597F00 *s)
     }
 }
 
-int yiImage_ClampClutAlpha(Sys597F00 *s)
+int yiImage_ClampClutAlpha(YiRenderWork *s)
 {
     u32 i;
     int j;

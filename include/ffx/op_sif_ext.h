@@ -53,12 +53,12 @@ double __floatdidf(s64 u);
 
 /* ---- #99 c_2F8FC8 ---- */
 extern u8 g_Deci2OpenWork[];
-typedef struct G4SifReq { /* DEBT(NAME): 16-byte stack command packet for Deci2Call */
-    int w0;
-    int w4;
-    int w8;
-    int wC;
-} G4SifReq;
+typedef struct Deci2OpenArgs { /* arguments of Deci2Call for sceDeci2Open */
+    int protocol;
+    int argument; /* third argument of the handler, see sceTtyHandler */
+    int handler;
+    int work;
+} Deci2OpenArgs;
 int sceDeci2Open(u16 a, int b, int c);
 
 /* ---- #100 c_2FE618 ---- */

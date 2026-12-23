@@ -265,12 +265,12 @@ void TOBtlCtrlCtbWindow(int a0, int mask)
             }
         }
     }
-    if (D_003238D0.h12 & 8) {
+    if (D_003238D0.hold & 8) {
         if (g_TOBtlCtbScrollTarget == g_TOBtlCtbScrollPos && (s8)g_TOBtlCtbTopIndex > 0) {
             g_TOBtlCtbTopIndex--;
             g_TOBtlCtbScrollTarget += 22;
         }
-    } else if (D_003238D0.h12 & 2) {
+    } else if (D_003238D0.hold & 2) {
         if (g_TOBtlCtbScrollTarget == g_TOBtlCtbScrollPos && (s8)g_TOBtlCtbTopIndex < 8) {
             g_TOBtlCtbTopIndex++;
             g_TOBtlCtbScrollTarget -= 22;
@@ -512,9 +512,9 @@ int TOInitBtlWinChange(BattleMenuWindow *o)
 {
     memset(&g_TOBtlChangeWinSel, 0, 0x18);
     g_TOBtlChangeWinSel.h0 = 3;
-    g_TOBtlChangeWinSel.h2 = o->owner;
+    g_TOBtlChangeWinSel.owner = o->owner;
     o->cursor = 0;
-    o->items = TOGetSaveWindow(o->owner, 10, &g_TOBtlChangeWinSel.wC);
+    o->items = TOGetSaveWindow(o->owner, 10, &g_TOBtlChangeWinSel.count);
     TOSeqInitScene(2);
     TOSeqStartScene(2, g_TOBtlWinSeqBclose);
     return 0;
@@ -555,7 +555,7 @@ int TODrawWaitBtlWinChange(BattleMenuWindow *o)
 
     TOMakePktBoxXYWHRGBA(0, g_TOBtlChangeListY + o->cursor * g_TOBtlSummonListRowPitch, g_TOBtlSummonListX + g_TOBtlSummonPrimW + 16, g_TOBtlSummonPrimH, 0x80, 0x80, 0x80, 0x80);
     TOMkpShapeXY(0x1AC, g_TOBtlSummonListX + 36, g_TOBtlChangeListY);
-    for (; i < g_TOBtlChangeWinSel.wC; i++) {
+    for (; i < g_TOBtlChangeWinSel.count; i++) {
         TOBtlDrawChangePrim(((s16 *)o->items)[i], g_TOBtlSummonListX, g_TOBtlChangeListY + i * g_TOBtlSummonListRowPitch);
     }
     return 0;
@@ -572,21 +572,21 @@ void _TOBtlGetChangePad(BattleMenuWindow *o)
 {
     int prev = o->cursor;
 
-    if (!((D_003238D0.h12 & 0x4004) && (D_003238D0.h12 & 0x1001))) {
-        if ((D_003238D0.h12 & 0x4004) != 0x4004 && (D_003238D0.h16 & 0x4004)) {
+    if (!((D_003238D0.hold & 0x4004) && (D_003238D0.hold & 0x1001))) {
+        if ((D_003238D0.hold & 0x4004) != 0x4004 && (D_003238D0.repeat & 0x4004)) {
             o->cursor++;
         }
-        if (!((D_003238D0.h12 & 0x1000) && (D_003238D0.h12 & 1))) {
-            if ((D_003238D0.h16 & 0x1000) || (D_003238D0.h16 & 1)) {
+        if (!((D_003238D0.hold & 0x1000) && (D_003238D0.hold & 1))) {
+            if ((D_003238D0.repeat & 0x1000) || (D_003238D0.repeat & 1)) {
                 o->cursor--;
             }
         }
     }
-    if (o->cursor >= g_TOBtlChangeWinSel.wC) {
+    if (o->cursor >= g_TOBtlChangeWinSel.count) {
         o->cursor = 0;
     }
     if (o->cursor < 0) {
-        o->cursor = g_TOBtlChangeWinSel.wC - 1;
+        o->cursor = g_TOBtlChangeWinSel.count - 1;
     }
     o->selectedItems[o->selectionIndex] = o->items[o->cursor];
     o->selectedRows[o->selectionIndex] = o->cursor;
@@ -595,7 +595,7 @@ void _TOBtlGetChangePad(BattleMenuWindow *o)
         SndPlayClick(1);
         return;
     }
-    if (D_003238D0.h14 & 0x40) {
+    if (D_003238D0.trigger & 0x40) {
         if (g_BtlActionDepth > 0) {
             u32 next;
             TOBtlSetPrevAction();
@@ -604,7 +604,7 @@ void _TOBtlGetChangePad(BattleMenuWindow *o)
             SndPlayClick(4);
             return;
         }
-    } else if (D_003238D0.h14 & 0x20) {
+    } else if (D_003238D0.trigger & 0x20) {
         if (TOCheckBtlCommandUse(o->owner, (u16)o->selectedItems[0]) >= 0) {
             o->state++;
             TOBtlSetNextAction(o->owner, (u16)o->selectedItems[0]);

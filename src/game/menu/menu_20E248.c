@@ -28,13 +28,13 @@ void TOAsciiToFontCodes(s8 *s, u8 *d)
 
 int TOTextWidthGlyphs(u8 *s)
 {
-    R4CharInfo info;
+    TOGlyphInfo info;
     int w = 0;
 
     while (*s != 0) {
         TOFontGlyphSprite(s, &info);
-        w += 1 + info.h10;
-        if (info.h16 != 0) {
+        w += 1 + info.width;
+        if (info.marks != 0) {
             w += 5;
         }
         s = TOSkipCode(s);
@@ -55,7 +55,7 @@ void TODrawFontString(u8 *s, s16 x, s16 y)
 
 void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
 {
-    R4CharInfo ci;
+    TOGlyphInfo ci;
     TextItem it;
 
     memset(&ci, 0, sizeof(ci));
@@ -77,7 +77,7 @@ void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
 
 extern u8 g_TOFontGlyphTable[][4];
 
-u8 *TOFontGlyphSprite(u8 *s, R4CharInfo *out)
+u8 *TOFontGlyphSprite(u8 *s, TOGlyphInfo *out)
 {
     int c;
     int w;
@@ -89,18 +89,18 @@ u8 *TOFontGlyphSprite(u8 *s, R4CharInfo *out)
     } else {
         c = s[0] - 0x30;
     }
-    out->h2 = 0x14;
+    out->psm = 0x14;
     w = g_TOFontGlyphTable[c][3];
-    out->h12 = 8;
-    out->h10 = w;
+    out->height = 8;
+    out->width = w;
     u = g_TOFontGlyphTable[c][0];
-    out->h6 = u;
+    out->u0 = u;
     v = g_TOFontGlyphTable[c][1];
-    out->hA = u + w;
-    out->h8 = v;
-    out->hC = v + 8;
-    out->h16 = g_TOFontGlyphTable[c][2];
-    out->h4 = (u64)(g_TOFontGlyphTable[c][2] & 8) >> 3;
+    out->u1 = u + w;
+    out->v0 = v;
+    out->v1 = v + 8;
+    out->marks = g_TOFontGlyphTable[c][2];
+    out->clut = (u64)(g_TOFontGlyphTable[c][2] & 8) >> 3;
     return s;
 }
 

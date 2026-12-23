@@ -481,22 +481,22 @@ void op_free(void *a, void *ptr)
 int opd_heap_seg_size_sum(u8 *p)
 {
     int n = ((u16 *)p)[-1];
-    V6Seg *e;
+    OpHeapSeg *e;
     int total = 0;
     int i;
-    int k;
+    u16 k;
 
     if (n == 0) {
         return 0;
     }
-    e = (V6Seg *)(p - 0x20);
+    e = (OpHeapSeg *)(p - 0x20);
     for (i = 0; i < n; i++) {
         total += e->end - e->start;
-        k = e->next;
+        k = e->u.s.next;
         if (k == 0) {
             break;
         }
-        e = (V6Seg *)(p - k * 16);
+        e = (OpHeapSeg *)(p - k * 16);
     }
     return total;
 }
@@ -528,37 +528,37 @@ void func_00293DE8(void) {
 
 void op_fog_param_init(void)
 {
-    V6Env *e = &g_OpFogParam;
+    OpFogParam *e = &g_OpFogParam;
     int unused[4]; /* DEBT(PADDING): the original reserves a 16-byte frame */
 
-    e->v20[0] = 8.0f;
-    e->v20[1] = 0.0f;
-    e->v20[2] = -32.0f;
-    e->v20[3] = 128.0f;
-    e->v30[0] = 0.0f;
-    e->v30[1] = 255.0f;
-    e->v30[2] = 0.0f;
-    e->v30[3] = 255.0f;
-    e->v40[0] = 0.0f;
-    e->v40[1] = 0.0f;
-    e->v40[2] = 128.0f;
-    e->v40[3] = 128.0f;
+    e->colorScale.slope = 8.0f;
+    e->colorScale.min = 0.0f;
+    e->colorScale.offset = -32.0f;
+    e->colorScale.max = 128.0f;
+    e->constantFog.slope = 0.0f;
+    e->constantFog.min = 255.0f;
+    e->constantFog.offset = 0.0f;
+    e->constantFog.max = 255.0f;
+    e->constantScale.slope = 0.0f;
+    e->constantScale.min = 0.0f;
+    e->constantScale.offset = 128.0f;
+    e->constantScale.max = 128.0f;
 }
 
 void op_fog_param_set(void)
 {
-    V6Env *e = &g_OpFogParam;
-    int rgb[8]; /* DEBT(PADDING): yiGetFogColor writes four channels into a 0x20-byte buffer. */
+    OpFogParam *e = &g_OpFogParam;
+    int rgb[8]; /* DEBT(PADDING): 3 used, the original buffer is 0x20 bytes */
 
     yiGetFogColor(rgb);
-    e->col[0] = rgb[0];
-    e->col[1] = rgb[1];
-    e->col[2] = rgb[2];
-    yiGetFogParam(&e->f4, &e->f8, &e->fC);
-    e->f1C = 255.0f;
-    e->f18 = -e->f4;
-    e->f14 = 255.0f - e->fC;
-    e->f10 = -(255.0f / (e->f8 - e->f4));
+    e->color[0] = rgb[0];
+    e->color[1] = rgb[1];
+    e->color[2] = rgb[2];
+    yiGetFogParam(&e->nearDepth, &e->farDepth, &e->amount);
+    e->fog.max = 255.0f;
+    e->fog.offset = -e->nearDepth;
+    e->fog.min = 255.0f - e->amount;
+    e->fog.slope = -(255.0f / (e->farDepth - e->nearDepth));
 }
 
 void op_et_tex_load_triger(int on)

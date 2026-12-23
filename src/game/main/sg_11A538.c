@@ -56,7 +56,7 @@ void Sg_SetDispModeBef(s8 v)
     g_SgDispModeBef = v;
 }
 
-void Sg_SetMovieGomiAvoid(s8 v)
+void Sg_SetMovieGomiAvoid(int v)
 {
     g_SgMovieGomiAvoid = v;
 }
@@ -244,7 +244,7 @@ s8 Sg_GetMainScreenIndex(void)
     return g_SgMainScreenIndex;
 }
 
-void Sg_SetMapAlphaFast(s8 v)
+void Sg_SetMapAlphaFast(int v)
 {
     g_SgMapAlphaFast = v;
 }
@@ -437,7 +437,7 @@ void Sg_MainInit(void) {
     sceDmaReset(1);
     MsBattleMemInit();
     MsDebugInfoRead();
-    temp_16 = ((CALL_FFXGetVideoMode_INT() ^ 1) != 0) ? 2 : 3;
+    temp_16 = FFXGetVideoMode() != 1 ? 2 : 3;
     sceGsResetGraph(0, 1, temp_16, 0);
     sceGsResetPath();
     dmaGif = sceDmaGetChan(2);

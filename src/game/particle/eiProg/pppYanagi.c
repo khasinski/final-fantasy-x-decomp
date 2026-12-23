@@ -189,7 +189,7 @@ void prcPrintPacket(u64 *p, u64 *end)
     }
 }
 
-int pppDrawShapeFieldAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldAlloc(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
@@ -210,9 +210,9 @@ int pppDrawShapeFieldAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void pppDrawShapeFieldCon(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldCon(ScriptWork *o, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
     sceVu0UnitMatrix(s->matrix);
@@ -220,12 +220,12 @@ void pppDrawShapeFieldCon(T6_PObj *o, T6_PrEnt *ctx)
     s->parts = 0;
     s->next = 0;
     s->aux = 0;
-    s->nrec = (life->len2 - life->start2) / 4096 + 1;
+    s->nrec = (def->loopEnd - def->loopStart) / 4096 + 1;
     s->colors = 0;
     s->done = 0;
 }
 
-void pppDrawShapeFieldDes(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldDes(ScriptWork *o, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
@@ -243,9 +243,9 @@ void pppDrawShapeFieldDes(T6_PObj *o, T6_PrEnt *ctx)
     }
 }
 
-void pppDrawShapeFieldDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldDraw(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
     ParticleColor16 *src;
     Particle *p;
@@ -262,7 +262,7 @@ void pppDrawShapeFieldDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (s->parts == 0 && !pppDrawShapeFieldAlloc(o, k, ctx)) {
         return;
     }
-    t = o->t;
+    t = o->frameTime;
     n = t / 4096;
     if (s->done == 0 && n < s->nrec) {
         src = SLOT_WORK(ParticleColor16, o, ctx, 1);
@@ -271,7 +271,7 @@ void pppDrawShapeFieldDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
         s->colors[n].channel[2] = src->channel[2];
         s->colors[n].channel[3] = src->channel[3];
     }
-    if (t >= life->len - 0x1000) {
+    if (t >= def->endTime - 0x1000) {
         p = s->parts;
         n = k->count;
         for (i = 0; i < n; i++, p++) {
@@ -280,7 +280,7 @@ void pppDrawShapeFieldDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
             }
         }
         if (i < n) {
-            o->t = t - 0x1000;
+            o->frameTime = t - 0x1000;
         }
         s->done = 1;
     }
@@ -327,7 +327,7 @@ void pppDrawShapeFieldInitParticle(Particle *p, PtEmitter *k, T6_PSysW *s)
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
-void pppDrawShapeFieldEmit(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldEmit(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
     int i;
@@ -351,7 +351,7 @@ void pppDrawShapeFieldEmit(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
 }
 
 
-void pppDrawShapeFieldRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
+void pppDrawShapeFieldRender(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));
@@ -549,7 +549,7 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
 {
     u8 pad[0x20]; /* DEBT(PADDING): preserve the wave initializer stack frame. */
     OmdH *shape;
-    W3ImgPair *anim;
+    RcbgTrxTex *anim;
     void *p;
     int i;
     T6_LtPt *src;
@@ -704,7 +704,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
         if (k->interval != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->interval) {
-                W3ImgPair *anim = Yn_FpTrxTexGet(k->texture);
+                RcbgTrxTex *anim = Yn_FpTrxTexGet(k->texture);
                 if (anim != 0) {
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
                 }
@@ -804,7 +804,7 @@ int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
     T6_LtPt *vtx = 0;
     OmdH *mdl;
     int i;
-    W3ImgPair *anim;
+    RcbgTrxTex *anim;
 
     u32 id;
 
@@ -1085,7 +1085,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
         if (k->interval != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->interval) {
-                W3ImgPair *anim = Yn_FpTrxTexGet(k->texture);
+                RcbgTrxTex *anim = Yn_FpTrxTexGet(k->texture);
                 if (anim != 0) {
                     w->animation.elapsed = 0;
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
@@ -1751,7 +1751,7 @@ typedef struct YanagiMotion {
 
 void pppDrawMdlCameraTex(YanagiMotionKey *k, YanagiMotion *w) {
     OmdH *shape;
-    W3ImgPair *anim;
+    RcbgTrxTex *anim;
     float f0;
     u32 delay;
 
@@ -1853,7 +1853,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         if (k->frameDelay != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->frameDelay) {
-                W3ImgPair *anim = Yn_FpTrxTexGet(k->animId);
+                RcbgTrxTex *anim = Yn_FpTrxTexGet(k->animId);
                 if (anim != 0) {
                     w->animation.elapsed = 0;
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
@@ -1946,7 +1946,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
-int pppDrawShapeFieldCameraAlloc(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldCameraAlloc(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
@@ -1963,9 +1963,9 @@ int pppDrawShapeFieldCameraAlloc(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void pppDrawShapeFieldCameraCon(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldCameraCon(ScriptWork *o, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
     sceVu0UnitMatrix(s->matrix);
@@ -1973,11 +1973,11 @@ void pppDrawShapeFieldCameraCon(T6_PObj *o, T6_PrEnt *ctx)
     s->next = 0;
     s->parts = 0;
     s->colors = 0;
-    s->nrec = (life->len - life->start) / 4096 + 1;
+    s->nrec = (def->endTime - def->startTime) / 4096 + 1;
     s->done = 0;
 }
 
-void pppDrawShapeFieldCameraDes(T6_PObj *base, T6_PrEnt *ctx)
+void pppDrawShapeFieldCameraDes(ScriptWork *base, T6_PrEnt *ctx)
 {
     T6_PSysB *w = SLOT_WORK(T6_PSysB, base, ctx, 0);
 
@@ -1991,12 +1991,12 @@ void pppDrawShapeFieldCameraDes(T6_PObj *base, T6_PrEnt *ctx)
     }
 }
 
-void pppDrawShapeFieldCameraEmit(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
+void pppDrawShapeFieldCameraEmit(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx);
 void pppDrawShapeFieldCameraStep(PtEmitterB *e, PtOwnerB *o);
 
-void pppDrawShapeFieldCameraDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldCameraDraw(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
-    T6_PLife *life = *o->life;
+    T6_PrDef *def = o->cls->def;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
     ParticleColor16 *src;
     Particle *p;
@@ -2013,7 +2013,7 @@ void pppDrawShapeFieldCameraDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     if (s->parts == 0 && !pppDrawShapeFieldCameraAlloc(o, k, ctx)) {
         return;
     }
-    t = o->t;
+    t = o->frameTime;
     n = t / 4096;
     if (s->done == 0 && n < s->nrec) {
         src = SLOT_WORK(ParticleColor16, o, ctx, 1);
@@ -2022,7 +2022,7 @@ void pppDrawShapeFieldCameraDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
         s->colors[n].channel[2] = src->channel[2];
         s->colors[n].channel[3] = src->channel[3];
     }
-    if (t >= life->len - 0x1000) {
+    if (t >= def->endTime - 0x1000) {
         p = s->parts;
         n = k->count;
         for (i = 0; i < n; i++, p++) {
@@ -2031,7 +2031,7 @@ void pppDrawShapeFieldCameraDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
             }
         }
         if (i < n) {
-            o->t = t - 0x1000;
+            o->frameTime = t - 0x1000;
         }
         s->done = 1;
     }
@@ -2071,7 +2071,7 @@ void pppDrawShapeFieldCameraInitParticle(Particle *p, PtEmitterB *k, T6_PSysB *s
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
-void pppDrawShapeFieldCameraEmit(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldCameraEmit(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
     float mat[4][4];
@@ -2097,7 +2097,7 @@ void pppDrawShapeFieldCameraEmit(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 }
 
 
-void pppDrawShapeFieldCameraRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
+void pppDrawShapeFieldCameraRender(ScriptWork *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));

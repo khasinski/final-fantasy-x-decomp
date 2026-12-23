@@ -97,7 +97,7 @@ extern char g_YiImageMemUseTexUUFmt[];
 extern char g_YiImageMemUseTexEFmt[];
 extern char g_YiImageMemUseClutFmt[];
 
-void yiImage_printusemem(S2Ctx *ctx) {
+void yiImage_printusemem(YiRenderWork *ctx) {
     float total;
     float used;
     float ratio;
@@ -248,7 +248,7 @@ void yiImage_SetClutRange(s32 arg0, s32 arg1) {
     g_YiClutCsaCounter = 0;
 }
 
-int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
+int yiImage_AllocUploadClut(YiRenderWork *ctx, YiImage *d, void *clut) {
     u8 buf[0x60];
 
     switch (d->psm) {
@@ -270,7 +270,7 @@ int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
         d->clutIndex = g_YiClutIndex;
         if (ctx->mode >= 2) {
             if (ctx->mode < 5) {
-                yiClutAlloc_copy16((struct R2Sys460 *)ctx, clut, d->clutIndex, d->csa);
+                yiClutAlloc_copy16(ctx, clut, d->clutIndex, d->csa);
             }
         }
         sceGsSetDefLoadImage(buf, d->cbp, 1, 0, (d->csa & 1) << 3, (s16)((d->csa >> 1) << 1), 8, 2);
@@ -286,7 +286,7 @@ int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
         } else if (ctx->mode < 5) {
             d->clutIndex = yiClutAlloc_get256idx();
             d->cbp = yiClutAlloc_get256(ctx->mode);
-            yiClutAlloc_copy256((struct R2Sys460 *)ctx, clut, d->clutIndex);
+            yiClutAlloc_copy256(ctx, clut, d->clutIndex);
         }
         d->csa = 0;
         sceGsSetDefLoadImage(buf, d->cbp, 1, 0, 0, 0, 0x10, 0x10);
@@ -371,7 +371,7 @@ int yiImage_WidthToTbw(int a) {
     return v;
 }
 
-void yiImage_BuildTexRegs(Sys597F00 *s, YiImage *img)
+void yiImage_BuildTexRegs(YiRenderWork *s, YiImage *img)
 {
     if (img->psm == SCE_GS_PSMT4 || img->psm == SCE_GS_PSMT4HH || img->psm == SCE_GS_PSMT4HL) {
         img->tex0 = (u64)img->bp | ((u64)img->tbw << 14) | ((u64)SCE_GS_PSMT8 << 20) | ((u64)yiLog2Ceil16(s->res[img->res].w) << 26) | ((u64)yiLog2Ceil16(s->res[img->res].h) << 30) | (1ULL << 34) | ((u64)img->cbp << 37) | (3ULL << 61);
@@ -383,7 +383,7 @@ void yiImage_BuildTexRegs(Sys597F00 *s, YiImage *img)
     img->regionClamp = 0xAULL | ((u64)(u32)img->x << 4) | ((u64)(u32)(img->x + img->w - 1) << 14) | ((u64)(u32)img->y << 24) | ((u64)(u32)(img->y + img->h - 1) << 34);
 }
 
-int yiImageRman_entry(Sys597F00 *s, YiImage *img) {
+int yiImageRman_entry(YiRenderWork *s, YiImage *img) {
     u32 i;
     u32 psm;
     int size;
@@ -467,7 +467,7 @@ int yiPow2Ceil(int a) {
     return 0;
 }
 
-int yiImageRman_foecrentry(Sys597F00 *s, YiImage *img) {
+int yiImageRman_foecrentry(YiRenderWork *s, YiImage *img) {
     int w;
     int h;
     int size;
@@ -554,7 +554,7 @@ int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img) {
     return p == 0;
 }
 
-int yiImageRman_serch(Sys597F00 *s, Q3Res *r, YiImage *img) {
+int yiImageRman_serch(YiRenderWork *s, Q3Res *r, YiImage *img) {
     YiImage *p;
 
     for (p = r->list; p != 0; p = p->next) {
@@ -589,7 +589,7 @@ int yiImageRman_serch(Sys597F00 *s, Q3Res *r, YiImage *img) {
     return yiImageRectFree(r, r->list, img) != 0;
 }
 
-int yiImage_dumpall(Sys597F00 *s) {
+int yiImage_dumpall(YiRenderWork *s) {
     u32 i;
     int k;
     YiImage *img;
@@ -821,7 +821,7 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
 extern char g_YiImageReadTim2AssertName[];
 extern char g_YiImageAllocErrorMsg[];
 
-int yiImage_readonlyTIM1(Sys597F00 *s, YiImage *img)
+int yiImage_readonlyTIM1(YiRenderWork *s, YiImage *img)
 {
     u8 buf[0x60];
 
@@ -841,7 +841,7 @@ int yiImage_readonlyTIM1(Sys597F00 *s, YiImage *img)
     return 0;
 }
 
-int yiImage_Upload(Sys597F00 *s, YiImage *img)
+int yiImage_Upload(YiRenderWork *s, YiImage *img)
 {
     u8 buf[0x60];
 
@@ -860,7 +860,7 @@ int yiImage_Upload(Sys597F00 *s, YiImage *img)
     return 0;
 }
 
-int yiImage_DuplicatePixelPairs(Sys597F00 *s, YiImage *img)
+int yiImage_DuplicatePixelPairs(YiRenderWork *s, YiImage *img)
 {
     u8 *p;
     u32 x;
@@ -895,7 +895,7 @@ void func_00180370(void)
 
 void *yiMalloc(int size);
 
-void yiImage_PackHalfWidth(Sys597F00 *s, YiImage *img)
+void yiImage_PackHalfWidth(YiRenderWork *s, YiImage *img)
 {
     u8 *p;
     u8 *dst;
@@ -943,7 +943,7 @@ void func_00180520(void)
 {
 }
 
-int yiImage_UploadByRefCount(Sys597F00 *s)
+int yiImage_UploadByRefCount(YiRenderWork *s)
 {
     u32 i;
     u32 j;

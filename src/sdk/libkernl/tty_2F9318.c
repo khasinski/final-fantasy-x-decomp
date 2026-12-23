@@ -31,10 +31,10 @@ int iWakeupThread(int c)
     if ((u32)t >= 0x100 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = g_KernelThreadRequestQueue.count & 0x1FF;
-    g_KernelThreadRequestQueue.count = i + 1;
-    g_KernelThreadRequestQueue.ent[i].flag = 0;
-    g_KernelThreadRequestQueue.ent[i].c = t;
+    i = g_KernelThreadRequestQueue.write & 0x1FF;
+    g_KernelThreadRequestQueue.write = i + 1;
+    g_KernelThreadRequestQueue.requests[i].kind = 0;
+    g_KernelThreadRequestQueue.requests[i].arg = t;
     iSignalSema(g_KernelThreadRequestSema);
     return t;
 }
@@ -46,10 +46,10 @@ int iRotateThreadReadyQueue(u32 c)
     if (c >= 0x80 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = g_KernelThreadRequestQueue.count & 0x1FF;
-    g_KernelThreadRequestQueue.count = i + 1;
-    g_KernelThreadRequestQueue.ent[i].flag = 1;
-    g_KernelThreadRequestQueue.ent[i].c = c;
+    i = g_KernelThreadRequestQueue.write & 0x1FF;
+    g_KernelThreadRequestQueue.write = i + 1;
+    g_KernelThreadRequestQueue.requests[i].kind = 1;
+    g_KernelThreadRequestQueue.requests[i].arg = c;
     iSignalSema(g_KernelThreadRequestSema);
     return c;
 }
@@ -68,22 +68,22 @@ int iSuspendThread(int c)
     if ((u32)t >= 0x100 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = g_KernelThreadRequestQueue.count & 0x1FF;
-    g_KernelThreadRequestQueue.count = i + 1;
-    g_KernelThreadRequestQueue.ent[i].flag = 2;
-    g_KernelThreadRequestQueue.ent[i].c = t;
+    i = g_KernelThreadRequestQueue.write & 0x1FF;
+    g_KernelThreadRequestQueue.write = i + 1;
+    g_KernelThreadRequestQueue.requests[i].kind = 2;
+    g_KernelThreadRequestQueue.requests[i].arg = t;
     iSignalSema(g_KernelThreadRequestSema);
     return t;
 }
 
 int sceDeci2Open(u16 a, int b, int c)
 {
-    G4SifReq req;
+    Deci2OpenArgs req;
 
-    req.w0 = a;
-    req.w4 = b;
-    req.w8 = c;
-    req.wC = (int)g_Deci2OpenWork | 0x20000000;
+    req.protocol = a;
+    req.argument = b;
+    req.handler = c;
+    req.work = (int)g_Deci2OpenWork | 0x20000000;
     return Deci2Call(1, &req);
 }
 

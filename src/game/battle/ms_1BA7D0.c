@@ -218,7 +218,7 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
 }
 
 int MsCheckRamChrNameConvert(BtlChr *c) {
-    if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0 && c->fA95 != 0) {
+    if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0 && c->nameConvertOn != 0) {
         return -1;
     }
     return 0;

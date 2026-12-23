@@ -312,7 +312,7 @@ D_00313C90	g_RcdtTm2PsmTable	ps2	agent-descr	high	indexed by imageType-1 in rcdt
 D_00313CB0	g_RcefMainCtx	ps2	agent-descr	high	RcefMainCtx global used by rcefScreenShake/Blur/Color; was g_RcefMain (medium)
 D_00313CB4	g_RcefMainEffId	ps2	agent-review	high	RcefMainCtx.eff_id
 D_00313CB8	g_RcefMainEffResource	ps2	agent-review	high	RcefMainCtx.res
-D_00313CCC	g_RcefTaskSched	ps2	agent-descr	high	W3Sched task list of rcef
+D_00313CCC	g_RcefTaskSched	ps2	agent-descr	high	RcefTaskCtrl task list of rcef
 D_00313E48	g_RcefMainCaster	ps2	agent-review	high	RcefMainCtx.caster
 D_00313E4C	g_RcefMainTargetCount	ps2	agent-review	high	RcefMainCtx.target_count
 D_00313EAC	g_RcefMainColorActive	ps2	agent-review	high	RcefMainCtx.color.active (+0x1FC); wait polls it
@@ -3227,7 +3227,7 @@ D_0058FE20	g_MsAtelCameraIdKind0	ps2	agent-descr	high	int[3] camera ids, kind 0
 D_0058FE30	g_MsAtelCameraIdKind2	ps2	agent-descr	high	int[3] camera ids, kind 2
 D_0058FE40	g_MsAtelCameraIdKind3	ps2	agent-descr	high	int[3] camera ids, kind 3
 D_0058FE50	g_MovieWorkBase	ps2	agent-descr	high	CD movie work base address, 0 when inactive
-D_0058FE54	g_MovieWork	ps2	agent-descr	high	pointer to CD movie work struct (S58FE54)
+D_0058FE54	g_MovieWork	ps2	agent-descr	high	pointer to CD movie work struct (MovieStrWork)
 D_0058FE58	g_MovieMemWorkAlloc	ps2	agent-descr	high	mode 2 raw work allocation
 D_0058FE5C	g_MovieMemDataAlloc	ps2	agent-descr	high	mode 2 raw data buffer allocation
 D_0058FE60	g_MovieMemWork	ps2	agent-descr	high	mode 2 aligned MovieWork pointer
@@ -4138,7 +4138,7 @@ D_0078ACB0	g_TkThreadFuncs	ps2	agent-descr	high	per-slot thread callbacks
 D_0078ACBC	g_TkBusyWaitCounter	ps2	agent-descr	high	incremented by TkBusyWait
 D_0078ACC0	g_TkControlerOpenMask	ps2	agent-descr	high	per port slot open bitmask
 D_0078ACC8	g_TkControlerPads	ps2	agent-descr	high	per-pad work array indexed [port][slot]
-D_0078AE80	g_TkPadInfo	ps2	agent-descr	high	W10PadInfo scanned per port/slot
+D_0078AE80	g_TkPadInfo	ps2	agent-descr	high	scePadRead data scanned per port/slot
 D_0078AEC0	g_TkPadBuffers	ps2	agent-descr	high	PadBuffer passed to pad open
 D_0078B0C0	g_TkPadButtonMap	ps2	agent-review	high	written by TkSetPadButtonMap, read by TkGetControlerBind
 D_0078B0E0	g_TkSyncVDICount	ps2	agent-descr	high	inc in TkSyncVDI dec in TkSyncVEI
@@ -4186,11 +4186,11 @@ D_0078BA54	g_SndIopErrorMask	ps2	agent-descr	high	SndSqsIopSoundErrorStatus
 D_0078BA58	g_SndIopSoundStatus	ps2	agent-review	high	copy of SqsReportIopSoundStatus(i), returned by SndSqsReportIopSoundStatus
 D_0078BA98	g_SndPcToActorFoot	ps2	agent-descr	high	SndEventSet/ClearPcToActorFoot
 D_0078BAD8	g_SndNowPlayMusic	ps2	agent-review	high	SndRegist/Get/ClearNowPlayMusic slot, -1 = none
-D_0078BAE0	g_SndClearQueue	ps2	agent-descr	high	W10Cmd clear queue
+D_0078BAE0	g_SndClearQueue	ps2	agent-descr	high	SndClearQueEntry clear queue
 D_0078BB68	g_SndClearQueueCount	ps2	agent-descr	high	queue count
 D_0078BB70	g_SndStandbyState	ps2	agent-review	high	cur/pend of SqsReportStandbyStatus (func_002D5EA8), set by every IOP request (stream start, battle stream, digital mode), not only sep transfer
-D_0078BB80	g_SndShoutStreamState	ps2	agent-descr	high	W10Evt shout stream
-D_0078BB90	g_SndVagStreamState	ps2	agent-descr	high	W10Evt vag stream
+D_0078BB80	g_SndShoutStreamState	ps2	agent-descr	high	SndStreamState of the shout stream
+D_0078BB90	g_SndVagStreamState	ps2	agent-descr	high	SndStreamState of the vag stream
 D_0078BB9C	g_SndMusicMute	ps2	agent-review	high	cleared by SndSetMusicMute; nonzero forces music volume 0
 D_0078BB9D	g_SndSepLockFlag	ps2	agent-descr	high	set by SndSepLock
 D_0078BB9E	g_SndSoundMode	ps2	agent-descr	high	Set/GetSoundMode

@@ -171,7 +171,7 @@ extern float g_MovieCameraScreenDepth;
 void yiRenderEnable(int a);
 void yiSetOverrideMatrix(void *a, void *b);
 
-void set_movie_matrix_sub(S58FE54 *a)
+void set_movie_matrix_sub(MovieStrWork *a)
 {
     int i;
 
@@ -198,7 +198,7 @@ void set_movie_matrix_sub(S58FE54 *a)
 float tanf(float);
 void sceVu0ViewScreenMatrix(float *, float, float, float, float, float, float, float, float, float);
 
-void set_movie_camera_data(float *a0, int a1, int a2, S58FE54 *a3)
+void set_movie_camera_data(float *a0, int a1, int a2, MovieStrWork *a3)
 {
     MsScreen *scr = &ms_screen[0];
     float f20 = (float)a1;

@@ -141,7 +141,7 @@ extern void func_0029A878(void);
 extern void op_oef2_tex_clut_ovl_trans(int);
 extern void op_oef2_tex_clut_ovl_clear(int);
 extern int DIntr(void);
-extern void EIntr(void);
+extern int EIntr(void);
 
 /* Resident functions that overlays call and no other shared header declares */
 struct Vec4;

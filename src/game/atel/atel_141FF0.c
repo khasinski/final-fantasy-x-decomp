@@ -203,7 +203,7 @@ int AtelRegistSignalMain(AtelSignalRequest *r, int x)
         Actor *src = AtelGetBasicWork(sender);
 
         if (src->flags34.w & ATEL_PROPAGATE_CYCLE) {
-            a->flags34.bits.queuedCycles = 1;
+            a->flags34.b.queuedCycles = 1;
         }
     }
     return 1;

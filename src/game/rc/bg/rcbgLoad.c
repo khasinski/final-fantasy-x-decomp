@@ -7,7 +7,7 @@
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_fx_ext.h"
 
-u8 *rcbgLayerGetPalData(W3Voice *v) {
+u8 *rcbgLayerGetPalData(RcbgLayer *v) {
     if (v->palette.img != 0) {
         return rcbgTrxGetEntryData(v->palette.img, 0);
     }
@@ -23,8 +23,8 @@ int rcPad16(int n) {
     return 0;
 }
 
-void rcbgPreLoad(W3Reader *r) {
-    W3Core *core;
+void rcbgPreLoad(RcdtParse *r) {
+    RcbgPre *core;
     int i;
 
     core = 0;
@@ -32,21 +32,21 @@ void rcbgPreLoad(W3Reader *r) {
         core = g_pMainWork->core;
     }
     rcdtParseGetBin(r, core, 4);
-    core->pool = core->pools = _rcAlloc(core->npool * sizeof(W3Pool), g_RcbgLoadSrcFileName, 0x29);
+    core->pool = core->pools = _rcAlloc(core->npool * sizeof(RcbgScene), g_RcbgLoadSrcFileName, 0x29);
     for (i = 0; i < core->npool; i++) {
         rcbgSceneInit(&core->pools[i]);
     }
 }
 
-void rcbgSceneLoad(W3Pool *p, W3Reader *r) {
+void rcbgSceneLoad(RcbgScene *p, RcdtParse *r) {
     int i;
 
     rcdtParseGetBin(r, &p->count, 4);
     rcdtParseAdvance(r, 0xC);
     if (p->count > 0) {
-        p->voices = _rcAlloc(p->count * sizeof(W3Voice), g_RcbgLoadSrcFileName, 0x42);
+        p->layers = _rcAlloc(p->count * sizeof(RcbgLayer), g_RcbgLoadSrcFileName, 0x42);
         for (i = 0; i < p->count; i++) {
-            rcbgLayerLoad(&p->voices[i], r);
+            rcbgLayerLoad(&p->layers[i], r);
         }
     }
     rcdtParseGetBin(r, p->blk70, 0x10);
@@ -58,9 +58,9 @@ void rcbgSceneLoad(W3Pool *p, W3Reader *r) {
     rcbgSceneSetMatrix(p);
 }
 
-void rcbgSceneChkLayer(W3Pool *t) {
+void rcbgSceneChkLayer(RcbgScene *t) {
     int i;
-    W3Voice *e = t->voices;
+    RcbgLayer *e = t->layers;
 
     for (i = 0; i < t->count; i++, e++) {
         if (e->i08 >= 0x1C0) {
@@ -78,12 +78,12 @@ void rcbgSceneChkLayer(W3Pool *t) {
 
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw);
 
-void rcbgSceneChkSortLayer(W3Pool *t) {
+void rcbgSceneChkSortLayer(RcbgScene *t) {
     int overflow = 0;
     int addr = 0;
-    W3Voice *e = t->voices;
+    RcbgLayer *e = t->layers;
     int n = t->count;
-    W3Voice *e0 = e;
+    RcbgLayer *e0 = e;
     int i;
 
     for (i = 0; i < n; i++, e++) {
@@ -124,8 +124,8 @@ void rcbgSceneChkSortLayer(W3Pool *t) {
     for (i = 0, e = e0; i < n; i++, e++) {
         if (e->flags & 0x10) {
             s32 prm;
-            W3Img *pA0 = e->sub90.img;
-            W3Img *pBC = e->palette.img;
+            RcbgTrx *pA0 = e->sub90.img;
+            RcbgTrx *pBC = e->palette.img;
             e->cbp = addr / 64;
             rcCalcTex0Prm(e->i04, e->i08, 0, 0, (u32 *)&prm);
             addr += 0x100;
@@ -139,21 +139,21 @@ void rcbgSceneChkSortLayer(W3Pool *t) {
     }
 }
 
-void rcbgSceneModelLoad(W3Pool *owner, W3Reader *r) {
+void rcbgSceneModelLoad(RcbgScene *owner, RcdtParse *r) {
     void *o = rcbgModelNew();
 
     rcbgModelLoad(o, r);
     rcbgSceneAddObject(owner, o);
 }
 
-void rcbgSceneTrxLoad(W3Pool *owner, W3Reader *r) {
-    W3Img *o = rcbgTrxNew();
+void rcbgSceneTrxLoad(RcbgScene *owner, RcdtParse *r) {
+    RcbgTrx *o = rcbgTrxNew();
 
     rcbgTrxLoad(o, r);
     rcbgSceneAddObject(owner, &o->item);
 }
 
-void rcbgLayerLoad(W3Voice *v, W3Reader *r) {
+void rcbgLayerLoad(RcbgLayer *v, RcdtParse *r) {
     R2Anim *anim = &v->sub90;
     RcPaletteAnimation *tex = &v->palette;
     int n;
@@ -179,7 +179,7 @@ void rcbgLayerLoad(W3Voice *v, W3Reader *r) {
     rcbgLayerLoadCalcCenter(v);
 }
 
-void rcbgLayerLoadCalcCenter(W3Voice *v) {
+void rcbgLayerLoadCalcCenter(RcbgLayer *v) {
     float hw = v->i04 * 0.5f;
     float hh = v->i08 * 0.5f;
 
@@ -191,7 +191,7 @@ void rcbgLayerLoadCalcCenter(W3Voice *v) {
     v->f50 = hh;
 }
 
-void rcbgModelLoad(S2Vt *o, W3Reader *r) {
+void rcbgModelLoad(S2Vt *o, RcdtParse *r) {
     int n;
 
     rcdtParseGetBin(r, &o->flags, 4);
@@ -205,7 +205,7 @@ void rcbgModelLoad(S2Vt *o, W3Reader *r) {
     rcdtParseGetBin(r, o->mat100, 0x40);
 }
 
-void rcbgTrxLoad(W3Img *o, W3Reader *r) {
+void rcbgTrxLoad(RcbgTrx *o, RcdtParse *r) {
     rcdtParseGetBin(r, &o->bitbltbuf, 8);
     rcdtParseGetBin(r, &o->trxpos, 8);
     rcdtParseGetBin(r, &o->trxreg, 8);

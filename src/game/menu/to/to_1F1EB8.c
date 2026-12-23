@@ -15,17 +15,17 @@ void TOMkpPlainDrawRegs(void)
     TOCtrlPkt();
 }
 
-void TOGlyphAdvance(TextItem *it, R4CharInfo *ci)
+void TOGlyphAdvance(TextItem *it, TOGlyphInfo *ci)
 {
     TOAdpGlyphFill(it, ci);
     TOAdpGlyphEdge(it, ci);
-    if ((ci->h16 & 1) || (ci->h16 & 2)) {
+    if ((ci->marks & 1) || (ci->marks & 2)) {
         TOAdpGlyphDraw(it, ci);
     }
-    it->box.x0 += ci->h10 + 1;
+    it->box.x0 += ci->width + 1;
 }
 
-void TOAdpGlyphEdge(TextItem *it, R4CharInfo *ci)
+void TOAdpGlyphEdge(TextItem *it, TOGlyphInfo *ci)
 {
     GIF_CUR()->ul64[0] = 0x90AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEEEUL;
@@ -33,16 +33,16 @@ void TOAdpGlyphEdge(TextItem *it, R4CharInfo *ci)
     GIF_AD(0x8000000044UL, 0x42);
     GIF_AD(0x3000F, 0x47);
     GIF_AD(0x2005D705A1313D80UL, 6);
-    GIF_AD(((u64)ci->h2 << 20) | ((u64)0x2EB8 << 37) | ((u64)((it->f13 & 0xF) * 2 + ci->h4) << 56), 0x16);
+    GIF_AD(((u64)ci->psm << 20) | ((u64)0x2EB8 << 37) | ((u64)((it->f13 & 0xF) * 2 + ci->clut) << 56), 0x16);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
-    TOGsXY2(ci->h6, ci->h8);
+    TOGsXY2(ci->u0, ci->v0);
     TOGsXYZ2Offset(it->box.x0, it->box.y0);
-    TOGsXY2(ci->hA, ci->hC);
-    TOGsXYZ2Offset(it->box.x0 + ci->h10, it->box.y0 + ci->h12);
+    TOGsXY2(ci->u1, ci->v1);
+    TOGsXYZ2Offset(it->box.x0 + ci->width, it->box.y0 + ci->height);
     TOCtrlPkt();
 }
 
-void TOAdpGlyphFill(TextItem *it, R4CharInfo *ci)
+void TOAdpGlyphFill(TextItem *it, TOGlyphInfo *ci)
 {
     GIF_CUR()->ul64[0] = 0x90AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEEEUL;
@@ -50,37 +50,37 @@ void TOAdpGlyphFill(TextItem *it, R4CharInfo *ci)
     GIF_AD(0x8000000044UL, 0x42);
     GIF_AD(0x3000F, 0x47);
     GIF_AD(0x4005D785A1313D80UL, 6);
-    GIF_AD(((u64)((it->f13 >> 4) * 2 + ci->h4) << 56) | 0x5D785A1413D80UL, 6);
+    GIF_AD(((u64)((it->f13 >> 4) * 2 + ci->clut) << 56) | 0x5D785A1413D80UL, 6);
     TOGsWords4(0x80, 0x80, 0x80, 0x80);
-    TOGsXY2(ci->h6, ci->h8);
+    TOGsXY2(ci->u0, ci->v0);
     TOGsXYZ2Offset(it->box.x0 + 2, it->box.y0 + 1);
-    TOGsXY2(ci->hA, ci->hC);
-    TOGsXYZ2Offset(it->box.x0 + ci->h10 + 2, it->box.y0 + ci->h12 + 1);
+    TOGsXY2(ci->u1, ci->v1);
+    TOGsXYZ2Offset(it->box.x0 + ci->width + 2, it->box.y0 + ci->height + 1);
     TOCtrlPkt();
 }
 
-void TOAdpGlyphDraw(TextItem *it, R4CharInfo *ci)
+void TOAdpGlyphDraw(TextItem *it, TOGlyphInfo *ci)
 {
     TextItem tmp = *it;
 
-    if (ci->h16 & 1) {
-        ci->h6 = 0xC;
-        ci->h8 = 8;
-        ci->hA = 0x18;
-        ci->hC = 0x10;
-        ci->h10 = 0xC;
-        ci->h4 = 0;
+    if (ci->marks & 1) {
+        ci->u0 = 0xC;
+        ci->v0 = 8;
+        ci->u1 = 0x18;
+        ci->v1 = 0x10;
+        ci->width = 0xC;
+        ci->clut = 0;
         tmp.box.y0 -= 7;
         tmp.box.x0 += 5;
         TOAdpGlyphFill(&tmp, ci);
         TOAdpGlyphEdge(&tmp, ci);
     } else {
-        ci->h6 = 0xC;
-        ci->h8 = 8;
-        ci->hA = 0x18;
-        ci->hC = 0x10;
-        ci->h10 = 0xC;
-        ci->h4 = 1;
+        ci->u0 = 0xC;
+        ci->v0 = 8;
+        ci->u1 = 0x18;
+        ci->v1 = 0x10;
+        ci->width = 0xC;
+        ci->clut = 1;
         tmp.box.y0 -= 7;
         tmp.box.x0 += 5;
         TOAdpGlyphFill(&tmp, ci);

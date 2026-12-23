@@ -223,7 +223,7 @@ void Sg_CameraYawStore(void)
     g_SgPlayerDirOffset = 0;
 }
 
-void Sg_PlayerSetDiving(s8 v)
+void Sg_PlayerSetDiving(int v)
 {
     g_SgPlayerDiving = v;
 }

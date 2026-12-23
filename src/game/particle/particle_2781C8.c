@@ -16,9 +16,9 @@ void pppFpPointLightCon(void) {
 void pppFpPointLightCon2(void) {
 }
 
-void pppFpPointLight(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
+void pppFpPointLight(ScriptWork *base, PointLightKey *k, T6_PrEnt *ctx)
 {
-    T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
+    PointLightColor *color = SLOT_WORK(PointLightColor, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
     ParticleModelMatrix *cam = g_pppWorldMatrix;
     float size;
@@ -26,26 +26,26 @@ void pppFpPointLight(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     float y;
     float z;
     int sc;
-    int rx;
-    int ry;
-    int rz;
+    int r;
+    int g;
+    int b;
 
-    sc = (s16)rot->s >> 7;
-    rx = rot->x * sc >> 14;
-    ry = rot->y * sc >> 14;
-    rz = rot->z * sc >> 14;
+    sc = (s16)color->a >> 7;
+    r = color->r * sc >> 14;
+    g = color->g * sc >> 14;
+    b = color->b * sc >> 14;
     x = pos[0] + cam->x;
     y = pos[1] + cam->y;
     z = pos[2] + cam->z;
     if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
-        Sg_PLightDefine(g_pppFpPointLightNext, x, y, z, k->f4, rx, ry, rz, k->b8);
-        size = k->size;
+        Sg_PLightDefine(g_pppFpPointLightNext, x, y, z, k->radius, r, g, b, k->light);
+        size = k->attenuation;
         if (size == 0.0f) {
             size = 2.0f;
         }
         EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
     }
-    g_pppFpPointLightMask |= 1 << k->b8;
+    g_pppFpPointLightMask |= 1 << k->light;
     g_pppFpPointLightNext++;
 }
 
@@ -55,9 +55,9 @@ void pppFpPointLightModelCon(void) {
 void pppFpPointLightModelCon2(void) {
 }
 
-void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
+void pppFpPointLightModel(ScriptWork *base, PointLightKey *k, T6_PrEnt *ctx)
 {
-    T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
+    PointLightColor *color = SLOT_WORK(PointLightColor, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
     ParticleModelMatrix *cam;
     OmdH *shape;
@@ -70,22 +70,22 @@ void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     float py;
     float pz;
     int sc;
-    int rx;
-    int ry;
-    int rz;
+    int r;
+    int g;
+    int b;
     int i;
 
-    if (k->id != 0xFFFF) {
+    if (k->modelId != 0xFFFF) {
         cam = g_pppWorldMatrix;
-        sc = (s16)rot->s >> 7;
-        rx = rot->x * sc >> 14;
-        ry = rot->y * sc >> 14;
-        rz = rot->z * sc >> 14;
-        size = k->size;
+        sc = (s16)color->a >> 7;
+        r = color->r * sc >> 14;
+        g = color->g * sc >> 14;
+        b = color->b * sc >> 14;
+        size = k->attenuation;
         x = pos[0] + cam->x;
         y = pos[1] + cam->y;
         z = pos[2] + cam->z;
-        shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->id].shape);
+        shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->modelId].shape);
         if (size == 0.0f) {
             size = 2.0f;
         }
@@ -95,12 +95,12 @@ void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
             py = pt->y + y;
             pz = pt->z + z;
             if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
-                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
+                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->radius, r, g, b, k->light);
                 EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
             }
             g_pppFpPointLightNext++;
         }
-        g_pppFpPointLightMask |= 1 << k->b8;
+        g_pppFpPointLightMask |= 1 << k->light;
     }
 }
 
@@ -110,9 +110,9 @@ void pppFpPointLightModelSclCon(void) {
 void pppFpPointLightModelSclCon2(void) {
 }
 
-void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
+void pppFpPointLightModelScl(ScriptWork *base, PointLightKey *k, T6_PrEnt *ctx)
 {
-    T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
+    PointLightColor *color = SLOT_WORK(PointLightColor, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
     float *scl = SLOT_WORK(float, base, ctx, 3);
     ParticleModelMatrix *cam;
@@ -126,22 +126,22 @@ void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     float py;
     float pz;
     int sc;
-    int rx;
-    int ry;
-    int rz;
+    int r;
+    int g;
+    int b;
     int i;
 
-    if (k->id != 0xFFFF) {
+    if (k->modelId != 0xFFFF) {
         cam = g_pppWorldMatrix;
-        sc = (s16)rot->s >> 7;
-        rx = rot->x * sc >> 14;
-        ry = rot->y * sc >> 14;
-        rz = rot->z * sc >> 14;
-        size = k->size;
+        sc = (s16)color->a >> 7;
+        r = color->r * sc >> 14;
+        g = color->g * sc >> 14;
+        b = color->b * sc >> 14;
+        size = k->attenuation;
         x = pos[0] + cam->x;
         y = pos[1] + cam->y;
         z = pos[2] + cam->z;
-        shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->id].shape);
+        shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->modelId].shape);
         if (size == 0.0f) {
             size = 2.0f;
         }
@@ -151,12 +151,12 @@ void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
             py = pt->y * scl[1] + y;
             pz = pt->z * scl[2] + z;
             if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
-                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
+                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->radius, r, g, b, k->light);
                 EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
             }
             g_pppFpPointLightNext++;
         }
-        g_pppFpPointLightMask |= 1 << k->b8;
+        g_pppFpPointLightMask |= 1 << k->light;
     }
 }
 
@@ -166,9 +166,9 @@ void pppFpPointLightVsfCon(void) {
 void pppFpPointLightVsfCon2(void) {
 }
 
-void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
+void pppFpPointLightVsf(ScriptWork *base, PointLightGroupKey *k, T6_PrEnt *ctx)
 {
-    T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
+    PointLightColor *color = SLOT_WORK(PointLightColor, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
     T6_LtGrp *grp = &g_PppCurrentHeapMgr->grp[k->grp];
     ParticleModelMatrix *cam;
@@ -182,9 +182,9 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
     float py;
     float pz;
     int sc;
-    int rx;
-    int ry;
-    int rz;
+    int r;
+    int g;
+    int b;
     int i;
 
     if (grp != 0) {
@@ -193,11 +193,11 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             pts = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[grp->res].pts);
         }
         cam = g_pppWorldMatrix;
-        sc = (s16)rot->s >> 7;
-        rx = rot->x * sc >> 14;
-        ry = rot->y * sc >> 14;
-        rz = rot->z * sc >> 14;
-        size = k->size;
+        sc = (s16)color->a >> 7;
+        r = color->r * sc >> 14;
+        g = color->g * sc >> 14;
+        b = color->b * sc >> 14;
+        size = k->attenuation;
         x = pos[0] + cam->x;
         y = pos[1] + cam->y;
         z = pos[2] + cam->z;
@@ -210,12 +210,12 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             py = pt->y + y;
             pz = pt->z + z;
             if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
-                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
+                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->radius, r, g, b, k->light);
                 EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
             }
             g_pppFpPointLightNext++;
         }
-        g_pppFpPointLightMask |= 1 << k->b8;
+        g_pppFpPointLightMask |= 1 << k->light;
     }
 }
 
@@ -225,9 +225,9 @@ void pppFpPointLightVsfSclCon(void) {
 void pppFpPointLightVsfSclCon2(void) {
 }
 
-void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
+void pppFpPointLightVsfScl(ScriptWork *base, PointLightGroupKey *k, T6_PrEnt *ctx)
 {
-    T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
+    PointLightColor *color = SLOT_WORK(PointLightColor, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
     float *scl = SLOT_WORK(float, base, ctx, 3);
     T6_LtGrp *grp = &g_PppCurrentHeapMgr->grp[k->grp];
@@ -242,9 +242,9 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
     float py;
     float pz;
     int sc;
-    int rx;
-    int ry;
-    int rz;
+    int r;
+    int g;
+    int b;
     int i;
 
     if (grp != 0) {
@@ -253,11 +253,11 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             pts = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[grp->res].pts);
         }
         cam = g_pppWorldMatrix;
-        sc = (s16)rot->s >> 7;
-        rx = rot->x * sc >> 14;
-        ry = rot->y * sc >> 14;
-        rz = rot->z * sc >> 14;
-        size = k->size;
+        sc = (s16)color->a >> 7;
+        r = color->r * sc >> 14;
+        g = color->g * sc >> 14;
+        b = color->b * sc >> 14;
+        size = k->attenuation;
         x = pos[0] + cam->x;
         y = pos[1] + cam->y;
         z = pos[2] + cam->z;
@@ -270,11 +270,11 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             py = pt->y * scl[1] + y;
             pz = pt->z * scl[2] + z;
             if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
-                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
+                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->radius, r, g, b, k->light);
                 EE_PROTO(void (*)(int, double), Sg_PLightSetAttenuation)(g_pppFpPointLightNext, fptodp(size));
             }
             g_pppFpPointLightNext++;
         }
-        g_pppFpPointLightMask |= 1 << k->b8;
+        g_pppFpPointLightMask |= 1 << k->light;
     }
 }

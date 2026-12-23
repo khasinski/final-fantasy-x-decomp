@@ -118,8 +118,8 @@ void Ch_EffectPacketStorePoly(EffectVtx *a0, EffectVtx *a1, EffectVtx *a2, int u
             if (g_EffectPacketTexInfo != 0) {
                 g_EffectPolyHdr->w08 = g_EffectPacketTexInfo->tex0.words[0];
                 g_EffectPolyHdr->w0C = g_EffectPacketTexInfo->tex0.words[1];
-                g_EffectPolyHdr->b10 = g_EffectPacketTexInfo->b11;
-                g_EffectPolyHdr->b11 = g_EffectPacketTexInfo->b12;
+                g_EffectPolyHdr->b10 = g_EffectPacketTexInfo->alphaMode;
+                g_EffectPolyHdr->b11 = g_EffectPacketTexInfo->alphaFix;
             } else {
                 g_EffectPolyHdr->w0C = 0;
                 g_EffectPolyHdr->w08 = 0;

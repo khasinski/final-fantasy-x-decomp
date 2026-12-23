@@ -180,21 +180,21 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
     }
     switch (kind) {
     case 4: {
-        int p10 = UI_LERP(a->p10, b->p10, t);
-        int p12 = UI_LERP(a->p12, b->p12, t);
+        int p10 = UI_LERP(a->x2, b->x2, t);
+        int p12 = UI_LERP(a->y2, b->y2, t);
 
         s0.col0 = col0;
         s0.col1 = col1;
         s0.x = x;
         s0.y = y;
-        s0.p10 = p10;
-        s0.p12 = p12;
+        s0.x2 = p10;
+        s0.y2 = p12;
         TOSeqDrawRect(&s0);
         break;
     }
     case 5: {
-        int p10 = UI_LERP(a->p10, b->p10, t);
-        int p12 = UI_LERP(a->p12, b->p12, t);
+        int p10 = UI_LERP(a->x2, b->x2, t);
+        int p12 = UI_LERP(a->y2, b->y2, t);
 
         if (flags & UI_PRIM_SCREEN) {
             p10 += g_TkMenuSceneOffsetX;
@@ -204,14 +204,14 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         s1.col1 = col1;
         s1.x = x;
         s1.y = y;
-        s1.p10 = p10;
-        s1.p12 = p12;
+        s1.x2 = p10;
+        s1.y2 = p12;
         TOMkpUiPrimLine(&s1);
         break;
     }
     case 6: {
-        int b14 = b->p14.u;
-        int a14 = a->p14.u;
+        int b14 = b->layout.u;
+        int a14 = a->layout.u;
         int p14;
         int p10;
         int p12;
@@ -221,55 +221,55 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         } else {
             p14 = (int)(b14 * (1.0f - t) + a14 * t);
         }
-        p10 = UI_LERP(a->p10, b->p10, t);
-        p12 = UI_LERP(a->p12, b->p12, t);
+        p10 = UI_LERP(a->x2, b->x2, t);
+        p12 = UI_LERP(a->y2, b->y2, t);
 
         s2.col0 = col0;
         s2.col1 = col1;
         s2.x = x;
         s2.y = y;
-        s2.p10 = p10;
-        s2.p12 = p12;
-        s2.p14.s = p14;
+        s2.x2 = p10;
+        s2.y2 = p12;
+        s2.layout.s = p14;
         TOMakePktSeqPrimLayout(&s2);
         break;
     }
     case 7: {
-        int p10 = UI_LERP(a->p10, b->p10, t);
-        int p12 = UI_LERP(a->p12, b->p12, t);
-        int p14 = UI_LERP(a->p14.s, b->p14.s, t);
+        int p10 = UI_LERP(a->x2, b->x2, t);
+        int p12 = UI_LERP(a->y2, b->y2, t);
+        int p14 = UI_LERP(a->layout.s, b->layout.s, t);
 
         s3.col0 = col0;
         s3.col1 = col1;
         s3.x = x;
         s3.y = y;
-        s3.p10 = p10;
-        s3.p12 = p12;
-        s3.p14.s = p14;
-        TOMakePktSeqPrimMes((struct R4Msg *)&s3);
+        s3.x2 = p10;
+        s3.y2 = p12;
+        s3.layout.s = p14;
+        TOMakePktSeqPrimMes(&s3);
         break;
     }
     case 10: {
-        int p14 = UI_LERP(a->p14.s, b->p14.s, t);
+        int p14 = UI_LERP(a->layout.s, b->layout.s, t);
         int p16 = UI_LERP(a->p16, b->p16, t);
         int p18 = UI_LERP(a->p18, b->p18, t);
-        int p10 = UI_LERP(a->p10, b->p10, t);
-        int p12 = UI_LERP(a->p12, b->p12, t);
-        int p1C = UI_LERP(a->p1C, b->p1C, t);
+        int p10 = UI_LERP(a->x2, b->x2, t);
+        int p12 = UI_LERP(a->y2, b->y2, t);
+        int p1C = UI_LERP(a->anim, b->anim, t);
         int p1E = UI_LERP(a->p1E, b->p1E, t);
 
         s4.col0 = col0;
         s4.col1 = col1;
         s4.x = x;
         s4.y = y;
-        s4.p10 = p10;
-        s4.p12 = p12;
-        s4.p14.s = p14;
+        s4.x2 = p10;
+        s4.y2 = p12;
+        s4.layout.s = p14;
         s4.p16 = p16;
         s4.p18 = p18;
-        s4.p1C = p1C;
+        s4.anim = p1C;
         s4.p1E = p1E;
-        TOMakePktSeqPrimFunc((struct R4Msg *)&s4);
+        TOMakePktSeqPrimFunc(&s4);
         break;
     }
     }
