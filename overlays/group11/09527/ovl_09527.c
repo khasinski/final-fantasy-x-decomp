@@ -58,7 +58,7 @@ void oef2_cue_tex_and_sound_100(void *res)
 int oblitzerator_dust_init(int eff_id)
 {
     g_effect_id = eff_id;
-    func_00266F40();
+    pppEffectInitStub();
     printf(g_msg_mag0483_eff_init);
     g_target_chr = AtelGetCharHandleFromBindPC2(20);
     printf(g_msg_tgthd, g_target_chr);

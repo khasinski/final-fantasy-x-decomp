@@ -51,6 +51,6 @@ int ultima_fury_init(void)
     ego_effect_start_task(g_scene_task);
     r = MsGetDamageInfo(g_caster_id, g_target_ids, &out, &out, &out);
     MsEffectSetCameraBuf(0, (r - 1) * 85 + 292);
-    func_0029A878();
+    op_et_notice3_origin_off();
     return 0;
 }

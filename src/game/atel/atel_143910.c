@@ -8,7 +8,7 @@ int AtelFindBreakPointer(int id, int b, int a) {
     int i;
 
     AtelGetBasicWork(id);
-    e = D_0058E3D8->breakpoints;
+    e = g_AtelCurCtrlWork->breakpoints;
     for (i = 0; i < 4; i++, e++) {
         if (e->key == a && e->subkey == b) {
             return i;
@@ -19,7 +19,7 @@ int AtelFindBreakPointer(int id, int b, int a) {
 
 int AtelFindBreakPointerFromPC(int id, int off) {
     char *p = AtelGetCodeAddress(AtelGetBasicWork(id), off);
-    AtelBreakpoint *e = D_0058E3D8->breakpoints;
+    AtelBreakpoint *e = g_AtelCurCtrlWork->breakpoints;
     int i;
 
     for (i = 0; i < 4; i++, e++) {
@@ -43,18 +43,18 @@ void AtelRegistBreakPointer(int id, int slot, int a, int b, int c) {
         slot = max;
     }
     work = AtelGetBasicWork(id);
-    prev = D_0058E3D8->breakpoints[slot].key;
-    D_0058E3D8->breakpoints[slot].key = c;
-    D_0058E3D8->breakpoints[slot].subkey = b;
-    D_0058E3D8->breakpoints[slot].resume = 0;
+    prev = g_AtelCurCtrlWork->breakpoints[slot].key;
+    g_AtelCurCtrlWork->breakpoints[slot].key = c;
+    g_AtelCurCtrlWork->breakpoints[slot].subkey = b;
+    g_AtelCurCtrlWork->breakpoints[slot].resume = 0;
     if (c >= 0) {
         p = AtelGetCodeAddress(work, a);
-        D_0058E3D8->breakpoints[slot].address = p;
-        D_0058E3D8->breakpoints[slot].savedOpcode = *p;
+        g_AtelCurCtrlWork->breakpoints[slot].address = p;
+        g_AtelCurCtrlWork->breakpoints[slot].savedOpcode = *p;
         *p = 0x40;
     } else if (prev >= 0) {
-        p = D_0058E3D8->breakpoints[slot].address;
-        *p = D_0058E3D8->breakpoints[slot].savedOpcode;
+        p = g_AtelCurCtrlWork->breakpoints[slot].address;
+        *p = g_AtelCurCtrlWork->breakpoints[slot].savedOpcode;
     }
 }
 
@@ -66,7 +66,7 @@ int AtelFindFreeBreakPointer(void) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (D_0058E3D8->breakpoints[i].key < 0) {
+        if (g_AtelCurCtrlWork->breakpoints[i].key < 0) {
             return i;
         }
     }
@@ -78,7 +78,7 @@ int AtelClearBreakPointerFromPC(int id, int off) {
     char *p = AtelGetCodeAddress(AtelGetBasicWork(id), off);
     AtelBreakpoint *e;
 
-    e = D_0058E3D8->breakpoints;
+    e = g_AtelCurCtrlWork->breakpoints;
     do {
         if (e->key >= 0 && e->address == p) {
             AtelClearBreakPointer(id, i);

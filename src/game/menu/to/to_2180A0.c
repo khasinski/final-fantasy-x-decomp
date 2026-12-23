@@ -133,10 +133,10 @@ void TOBtlSetCommandHelpMes(u16 id)
 
     BattleText *text = MsGetComData(id, &base);
     s = (char *)(base + text->help.parts[0].offset);
-    _TOGetMessageWH(0, (u8 *)s, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
+    _TOGetMessageWH(0, (u8 *)s, g_TOBtlHelpMesWH, &g_TOBtlHelpMesHeight, 0, 0);
     memset(g_TOBtlHelpMesText, 0, 0x80);
     strcpy(g_TOBtlHelpMesText, s);
-    _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
+    _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &g_TOBtlHelpMesHeight, 0, 0);
 }
 
 void TOBtlSetTargetHelpMes(int id)
@@ -182,7 +182,7 @@ void TOBtlSetTargetHelpMes(int id)
         }
     }
     strcat(g_TOBtlHelpMesText, name);
-    _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
+    _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &g_TOBtlHelpMesHeight, 0, 0);
 }
 
 void TOBtlSetChangeHelpMes(unsigned int id)
@@ -204,7 +204,7 @@ void TOBtlSetChangeHelpMes(unsigned int id)
             text = (char *)base + command->help.parts[0].offset;
         }
         strcpy((char *)g_TOBtlHelpMesText, text);
-        _TOGetMessageWH(0, g_TOBtlHelpMesText, &g_TOBtlHelpMesWH[0], &D_0069247A, 0, 0);
+        _TOGetMessageWH(0, g_TOBtlHelpMesText, &g_TOBtlHelpMesWH[0], &g_TOBtlHelpMesHeight, 0, 0);
     }
 }
 
@@ -213,7 +213,7 @@ void TOBtlSetDirectHelpMes(char *s)
     if (s != 0) {
         memset(g_TOBtlHelpMesText, 0, 0x80);
         strcpy(g_TOBtlHelpMesText, s);
-        _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
+        _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &g_TOBtlHelpMesHeight, 0, 0);
     }
 }
 

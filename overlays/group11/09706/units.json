@@ -47,7 +47,7 @@
       "func_002B2730": "0x002B2730",
       "timed_effect_ring_update": "0x01B01440",
       "func_002DA928": "0x002DA928",
-      "func_002DA610": "0x002DA610",
+      "sceGsSyncPath": "0x002DA610",
       "func_002DAC50": "0x002DAC50"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

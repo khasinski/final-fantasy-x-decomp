@@ -21,7 +21,7 @@ void effect_framebuffer_capture(void) {
     DmaChannel *ch;
     Qword *p;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -94,9 +94,9 @@ void effect_framebuffer_capture(void) {
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceGsSetDefStoreImage(&img, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
     sceGsExecStoreImage(&img, g_framebuffer_save_buf);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

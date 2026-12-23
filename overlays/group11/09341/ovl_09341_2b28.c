@@ -87,7 +87,7 @@ typedef struct {
 } DrawFrame;
 
 extern s8 g_KeMdlClutBlockOfs[];
-extern unsigned long D_006F2D10;
+extern unsigned long g_GsEnvZbufEntry;
 extern s32 g_update_paused;
 extern float g_ego_world_screen_mtx[][4];
 extern u_long128 g_chr_ovr_gif_consts[];
@@ -291,7 +291,7 @@ void EgoChrOvr_visit(Visitor *visitor)
         u8 *ctx = (u8 *)&frame.ctx;
         frame.ctx.q08 = node->q80;
         frame.ctx.payload = node->payload;
-        frame.ctx.q58 = D_006F2D10;
+        frame.ctx.q58 = g_GsEnvZbufEntry;
         frame.ctx.vector30 = &frame.v120;
         f94 = node->f94 * scale * 10.0f;
         frame.ctx.f54 = f94;

@@ -187,7 +187,7 @@ void Sg_MFIFOSync(void)
     if (cnt == 0) {
         *(volatile s32 *)0x10003C10 = 9; /* volatile: VIF1_FBRST (HW MMIO) */
         ((struct { s32 x; } *)0x10009000)->x &= ~0x100;
-        DebugPrintf(g_SgVifResetFmt, D_00307F2C);
+        DebugPrintf(g_SgVifResetFmt, g_SgFrameCount);
     }
     *(volatile s32 *)0x1000E000 &= ~0xC; /* volatile: DMA D_CTRL (HW MMIO) */
 }
@@ -235,7 +235,7 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
     prev[1] = 0xFF;
     prev[2] = 0xFF;
     prev[0] = 0xFF;
-    func_00123878(arg->positions, arg->normals);
+    sg_setvtex_and_normal(arg->positions, arg->normals);
     for (i = 0; i < hdr->partCount; i++, sub++) {
         if (prev[1] != sub->material) {
             prev[1] = sub->material;

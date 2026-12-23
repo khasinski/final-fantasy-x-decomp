@@ -404,7 +404,7 @@
     "discovered_code_bytes": 296,
     "functions": 1,
     "syms": {
-      "func_002DA610": "0x002DA610",
+      "sceGsSyncPath": "0x002DA610",
       "effect_get_fog_params": "0x01B06BE0",
       "func_002DB6D8": "0x002DB6D8",
       "func_002DBA28": "0x002DBA28"

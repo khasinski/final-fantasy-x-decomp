@@ -29,9 +29,9 @@ void all_attack_init_targets_seq(W3Task *t)
     float vz[4];
     float vz2[4];
     float mat[4][4];
-    int caster = D_00313CB0.caster;
-    int t0 = D_00313CB0.targets[0];
-    int t1 = D_00313CB0.targets[D_00313CB0.target_count - 1];
+    int caster = g_RcefMainCtx.caster;
+    int t0 = g_RcefMainCtx.targets[0];
+    int t1 = g_RcefMainCtx.targets[g_RcefMainCtx.target_count - 1];
     float half_len;
     float r;
 

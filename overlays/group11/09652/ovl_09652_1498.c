@@ -10,7 +10,7 @@ void op_oef2_set(Oef2Hdr *, void *);
 
 void opus_ovl_boot_with_bank_late(int a)
 {
-    V6DebugState *hw = &D_2008250;
+    V6DebugState *hw = &g_OpDebugControls;
     void *end = g_work_mem;
     Oef2Hdr *h;
     void *p;

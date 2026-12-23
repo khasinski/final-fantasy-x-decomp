@@ -38,7 +38,7 @@ int SndSyncTrans(int a)
 
     r = SndSyncStandby(a);
     if (a == 0) {
-        D_0078BA1C |= r;
+        g_SndStandbyBusy |= r;
     }
     return r;
 }
@@ -58,25 +58,25 @@ void SndSepTransNonblock(void *a, int b)
 {
     SqsSeSeparateDataSend(a, b, 1);
     g_SndStandbyState.pend |= 1;
-    D_0078BA1C |= g_SndStandbyState.pend;
+    g_SndStandbyBusy |= g_SndStandbyState.pend;
 }
 
 void SndSepTransSepOnly(void *a, int b)
 {
     SqsSeSeparateDataSend(a, b, 0);
     g_SndStandbyState.pend |= 1;
-    D_0078BA1C |= g_SndStandbyState.pend;
+    g_SndStandbyBusy |= g_SndStandbyState.pend;
 }
 
 void SndStandbySepWave(void)
 {
-    D_0078BA1C = 1;
+    g_SndStandbyBusy = 1;
     SqsWaveQueueLoad();
 }
 
 void SndStandbyBattleWaveBlock(SqsBankHdr *bank, int size)
 {
-    D_0078BA1C = 1;
+    g_SndStandbyBusy = 1;
     g_SndDataSendingFlag = 1;
     if (size <= 0x2FFFF)
     {
@@ -98,7 +98,7 @@ void SndStandbyBattleWave(SqsBankHdr *bank, int size)
 {
     u32 pending;
 
-    g_SndDataSendingFlag = D_0078BA1C = 1;
+    g_SndDataSendingFlag = g_SndStandbyBusy = 1;
     if (size <= 0x2FFFF)
     {
         if ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0)
@@ -113,7 +113,7 @@ void SndStandbyBattleWave(SqsBankHdr *bank, int size)
         SndSqsIopFrame();
         pending = g_SndStandbyState.pend | 1;
         g_SndStandbyState.pend = pending;
-        D_0078BA1C |= pending;
+        g_SndStandbyBusy |= pending;
     }
 }
 
@@ -133,7 +133,7 @@ void SndSetWaveData(void *arg0)
     if (arg0 == 0) {
         arg0 = (s16 *)g_SndDefaultCommonWaveList;
     }
-    D_0078BA1C = 1;
+    g_SndStandbyBusy = 1;
     p = arg0;
     for (i = 0; i < 16; i++, p++) {
         if (*p != -1) {
@@ -170,7 +170,7 @@ int SndGetWaveSize(SqsBankHdr *bank)
 void SndInitWork(void)
 {
     SndInitFootSepWork();
-    D_0078BA1C = 0;
+    g_SndStandbyBusy = 0;
     g_SndStreamBusyFlags = 0;
     g_SndStandbyVoiceFlag = 0;
     SndInitNowPlayMusic();
@@ -214,6 +214,6 @@ void SndMusicRead(u32 id)
         SqsMusicDataRead(id);
         pending = g_SndStandbyState.pend | 1;
         g_SndStandbyState.pend = pending;
-        D_0078BA1C |= pending;
+        g_SndStandbyBusy |= pending;
     }
 }

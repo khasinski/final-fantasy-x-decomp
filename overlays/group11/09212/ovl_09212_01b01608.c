@@ -75,7 +75,7 @@ extern u8 g_work_mem[];
 void *memcpy(void *, const void *, u32);
 void op_et_tex_load_triger(s32);
 int MsPauseChrEffectAll(s32);
-void func_0029A890(void);
+void op_et_notice3_origin_on(void);
 
 void bahamut_summon_back_color_lerp_step(void *);
 void bahamut_summon_build_mdc_model(void);
@@ -236,7 +236,7 @@ void bahamut_summon_scene_cleanup(void)
     effect_camera_free();
     op_et_tex_load_triger(1);
     MsPauseChrEffectAll(1);
-    func_0029A890();
+    op_et_notice3_origin_on();
     effect_target_bindeff_on(-1);
     effect_set_map_render(1);
 }

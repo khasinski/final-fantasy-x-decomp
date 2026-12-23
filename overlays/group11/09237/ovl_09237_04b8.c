@@ -29,7 +29,7 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 
 void bad_breath_seq_start_motion_delay30(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, bad_breath_caster_motion_7a_wait);
+    rcefMainCreateTask(&g_RcefMainCtx, bad_breath_caster_motion_7a_wait);
     rcefTaskSetSeq(t, bad_breath_seq_setup_cloud_path_bone119);
     rcefTaskWait(t, 0x1E);
 }

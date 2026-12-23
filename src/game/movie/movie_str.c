@@ -12,7 +12,7 @@ void MovieStr_SetWork(MovWork *v) {
 void MovieViewer_Init(MovieStrWork *work, int w, int h, int flag);
 void audioInit(MovieStrWork *s);
 
-extern MovieStrWork *_mov_D_0030DDF0 __asm__("D_0030DDF0");
+extern MovieStrWork *_mov_D_0030DDF0 __asm__("g_MovieStrWork");
 
 int MovieStr_InitFileSource(char *a, char *b, MovieStrWork *e, int f)
 {
@@ -78,7 +78,7 @@ void movie_wait(void) {
 
 void MovieViewer_CameraSetup(void)
 {
-    MovieStrWork *s = (MovieStrWork *)D_0030DDF0;
+    MovieStrWork *s = (MovieStrWork *)g_MovieStrWork;
     u8 *p = s->p5059C;
     int sz = *(int *)p;
     float *data = (float *)(p + 0x10);
@@ -87,7 +87,7 @@ void MovieViewer_CameraSetup(void)
     s->p5059C = p + n;
     if (n != 0x10) {
         set_movie_camera_data(data, s->w5051C, 0x1C0, s);
-        ((MovieStrWork *)D_0030DDF0)->b5076D = 1;
+        ((MovieStrWork *)g_MovieStrWork)->b5076D = 1;
     }
 }
 
@@ -172,7 +172,7 @@ void MovieViewer_AllocBuffers(void)
 }
 
 void MovieViewer_PlayLoopTask(void) {
-    func_00171530(D_0030DDF0 + 0x80, 0x10000, MovieViewer_PlayLoop, 0);
+    SaCallOnStack(g_MovieStrWork + 0x80, 0x10000, MovieViewer_PlayLoop, 0);
 }
 
 typedef struct MovieMainWork {
@@ -223,7 +223,7 @@ typedef struct MovieMainWork {
     s8 b50764;
 } MovieMainWork;
 
-extern MovieMainWork *_movm_D_0030DDF0 __asm__("D_0030DDF0");
+extern MovieMainWork *_movm_D_0030DDF0 __asm__("g_MovieStrWork");
 extern char g_MovieAssertEndAdrsMagic[];
 extern char _movm_g_MovieAssertEndAdrsMagic[] __asm__("g_MovieAssertEndAdrsMagic");
 void MovieSetDolbyFromSaveOption(void);
@@ -250,20 +250,20 @@ void MovieViewer_PlayLoop(void)
 
     {
         register u32 off5 __asm__("$16") = 0x50000;
-        hdd_rmode_get(*(s8 *)((u8 *)D_0030DDF0 + off5 + 0x764));
-        *(s8 *)((u8 *)D_0030DDF0 + off5 + 0x75D) = 0;
-        if (*(s8 *)&D_005661F4 != 0) {
-            int rm = hdd_rmode_get(*(s8 *)((u8 *)D_0030DDF0 + off5 + 0x764));
+        hdd_rmode_get(*(s8 *)((u8 *)g_MovieStrWork + off5 + 0x764));
+        *(s8 *)((u8 *)g_MovieStrWork + off5 + 0x75D) = 0;
+        if (*(s8 *)&g_HddMode != 0) {
+            int rm = hdd_rmode_get(*(s8 *)((u8 *)g_MovieStrWork + off5 + 0x764));
             __asm__("" : : : "$17", "$18");
             if (rm != 0) {
-                *(s8 *)((u8 *)D_0030DDF0 + off5 + 0x75D) = 1;
+                *(s8 *)((u8 *)g_MovieStrWork + off5 + 0x75D) = 1;
             }
         }
     }
     {
         typedef struct { u8 pad[0x84]; void (*f84)(int); } Vt84;
         int dead_a, dead_b;
-        Vt84 *vt = (Vt84 *)&D_0078E498;
+        Vt84 *vt = (Vt84 *)&g_CdSys;
         __asm__("" : "=r"(dead_a), "=r"(dead_b) : "r"(_movm_D_0030DDF0), "r"(dead_a));
         vt->f84((s8)TkGetFFXCofingAdrs()[0xF]);
     }
@@ -522,7 +522,7 @@ void mpegstrendsub(MovieStrWork *s, int a)
                 MovieFrameWait(a);
             }
             func_206C630(s->w50544);
-        } else if (((MovieStrWork *)D_0030DDF0)->b5075C != 0) {
+        } else if (((MovieStrWork *)g_MovieStrWork)->b5075C != 0) {
             while ((st = syncStrCheck(s)) != 0) {
                 if (st != -1) {
                     sa_read_flag_init();
@@ -562,7 +562,7 @@ void mpegstrendsub(MovieStrWork *s, int a)
     }
 }
 
-typedef struct MovieStrView { /* DEBT(NAME): overlay of D_0030DDF0 for MovieViewer_PictureSetup */
+typedef struct MovieStrView { /* DEBT(NAME): overlay of g_MovieStrWork for MovieViewer_PictureSetup */
     u8 pad0[0x50514];
     s32 w50514;
     s32 w50518;
@@ -579,10 +579,10 @@ typedef struct MovieStrView { /* DEBT(NAME): overlay of D_0030DDF0 for MovieView
     s8 b50760;
 } MovieStrView;
 
-extern MovieStrView *_mov2_D_0030DDF0 __asm__("D_0030DDF0"); /* DEBT(TYPE): local view of D_0030DDF0 */
+extern MovieStrView *_mov2_D_0030DDF0 __asm__("g_MovieStrWork"); /* DEBT(TYPE): local view of g_MovieStrWork */
 /* The stack trampoline leaves the decoder result in v0. */
 extern int runMovieDecoder(void *stack, int size, int (*decode)(void *), void *arg)
-    __asm__("func_00171530");
+    __asm__("SaCallOnStack");
 int MovieViewer_IntraDecode(void *arg);
 int MovieViewer_PredictedDecode(void *arg);
 
@@ -642,7 +642,7 @@ void MovieViewer_FrameOut(void)
     int started = 0;
     int buf_idx = 0;
     int prev_idx = 1;
-    u8 *base = D_0030DDF0 + 0x50000;
+    u8 *base = g_MovieStrWork + 0x50000;
     int mb_w = *(s32 *)(base + 0x514);
     int mb_h = *(s32 *)(base + 0x518);
     int total = mb_w * mb_h * 0x180;
@@ -653,7 +653,7 @@ void MovieViewer_FrameOut(void)
     int row;
 
     {
-        u8 *b = D_0030DDF0 + 0x50000;
+        u8 *b = g_MovieStrWork + 0x50000;
         y_off = *(s32 *)(b + 0x6E0);
         if (*(s8 *)(b + 0x75F) == 0) {
             y_off += 0 / *(s32 *)(b + 0x51C);
@@ -663,18 +663,18 @@ void MovieViewer_FrameOut(void)
         }
     }
 
-    func_002DA610(0, 0);
-    TexAnim_LoadImage101(*(sptr *)(D_0030DDF0 + 0x503CC), total);
+    sceGsSyncPath(0, 0);
+    TexAnim_LoadImage101(*(sptr *)(g_MovieStrWork + 0x503CC), total);
 
     row = 0;
-    while (row < *(s32 *)(D_0030DDF0 + 0x50518)) {
-        u8 *b = D_0030DDF0 + 0x50000;
+    while (row < *(s32 *)(g_MovieStrWork + 0x50518)) {
+        u8 *b = g_MovieStrWork + 0x50000;
         u32 cmd;
         loadImage(*(void **)((b + (buf_idx << 2)) + 0x3C0), *(s32 *)(b + 0x514) << 10);
         cmd = (flg62 << 26) | 0x70000000U;
-        *(volatile u32 *)0x10002000 = ((flg61 << 27) | *(s32 *)(D_0030DDF0 + 0x50514)) | cmd; /* volatile: IPU_CMD (HW MMIO) */
+        *(volatile u32 *)0x10002000 = ((flg61 << 27) | *(s32 *)(g_MovieStrWork + 0x50514)) | cmd; /* volatile: IPU_CMD (HW MMIO) */
         if (started != 0) {
-            u8 *b2 = D_0030DDF0 + 0x50000;
+            u8 *b2 = g_MovieStrWork + 0x50000;
             if (*(s32 *)(b2 + 0x524) == 0) {
                 IpuBuildUploadChain(
                     *(uptr *)(b2 + 0x3D0),
@@ -690,8 +690,8 @@ void MovieViewer_FrameOut(void)
                     flg6E
                 );
             }
-            func_002DA610(0, 0);
-            GsGifDmaStartChain((sptr)(*(void **)(D_0030DDF0 + 0x503D0)));
+            sceGsSyncPath(0, 0);
+            GsGifDmaStartChain((sptr)(*(void **)(g_MovieStrWork + 0x503D0)));
         }
         prev_idx ^= 1;
         buf_idx ^= 1;
@@ -704,7 +704,7 @@ void MovieViewer_FrameOut(void)
     }
 
     {
-        u8 *b2 = D_0030DDF0 + 0x50000;
+        u8 *b2 = g_MovieStrWork + 0x50000;
         if (*(s32 *)(b2 + 0x524) == 0) {
             IpuBuildUploadChain(
                 *(uptr *)(b2 + 0x3D0),
@@ -721,11 +721,11 @@ void MovieViewer_FrameOut(void)
             );
         }
     }
-    func_002DA610(0, 0);
-    GsGifDmaStartChain((sptr)(*(void **)(D_0030DDF0 + 0x503D0)));
+    sceGsSyncPath(0, 0);
+    GsGifDmaStartChain((sptr)(*(void **)(g_MovieStrWork + 0x503D0)));
     while ((*(volatile u32 *)0x1000B400 >> 8) & 1) /* volatile: DMA D4_CHCR (toIPU) (HW MMIO) */
         ;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 extern char g_MovieDbgFmtEe[];
@@ -738,7 +738,7 @@ extern char g_MovieDbgFmtFuka[];
 void print_sound_debug_info(void)
 {
     char buf[0x80];
-    int *p = (int *)(D_0030DDF0 + 0x50730);
+    int *p = (int *)(g_MovieStrWork + 0x50730);
 
     sprintf(buf, g_MovieDbgFmtEe, p[0], p[1]);
     MovieDebug_PrintStub(0x20, 0x66, buf);
@@ -753,7 +753,7 @@ void print_sound_debug_info(void)
 void movie_csc(void)
 {
     char buf[0x80];
-    u8 *p = D_0030DDF0;
+    u8 *p = g_MovieStrWork;
     int v;
 
     sprintf(buf, g_MovieDbgFmtFrame, *(int *)(p + 0x50528), *(int *)(p + 0x50708));
@@ -767,7 +767,7 @@ void MovieViewer_FrameOut(void);
 
 void MovieViewer_FrameOutWithMessage(void)
 {
-    if (*(s32 *)(D_0030DDF0 + 0x506DC) == 0) {
+    if (*(s32 *)(g_MovieStrWork + 0x506DC) == 0) {
         return;
     }
     if (FFXGetVideoMode() != 0) {
@@ -777,7 +777,7 @@ void MovieViewer_FrameOutWithMessage(void)
     }
     *(volatile int *)0x10002010 = 0x40000000; /* volatile: IPU_CTRL (HW MMIO) */
     MovieSetFrameOutFlag();
-    func_00171530(g_MovieDecodeWork->decoderStack, sizeof(g_MovieDecodeWork->decoderStack), MovieViewer_FrameOut, 0);
+    SaCallOnStack(g_MovieDecodeWork->decoderStack, sizeof(g_MovieDecodeWork->decoderStack), MovieViewer_FrameOut, 0);
     if (TODebugGetPadPrintFlag() != 0) {
         movie_csc();
     }
@@ -813,7 +813,7 @@ int MovieViewer_IntraDecode(void *arg)
     register u32 r2_2_1 __asm__("$2");
     register uptr r2_4_1 __asm__("$4");
     u32 r2_5_1;
-    MovieFrameHeader *hdr = *(MovieFrameHeader **)(D_0030DDF0 + 0x5059C);
+    MovieFrameHeader *hdr = *(MovieFrameHeader **)(g_MovieStrWork + 0x5059C);
     volatile int sz;
     register u32 bE __asm__("$7"); /* DEBT(REG): shift the frame control byte in a3 */
     register u32 ctrl_flags __asm__("$19"); /* DEBT(REG): retain IPU flags across macroblock transfers in s3 */
@@ -853,7 +853,7 @@ int MovieViewer_IntraDecode(void *arg)
         ;
     idx = -1;
     mb = 0;
-    TexAnim_LoadImage101((sptr)(*(u8 **)(D_0030DDF0 + 0x5059C) += sizeof(MovieFrameHeader)), sz);
+    TexAnim_LoadImage101((sptr)(*(u8 **)(g_MovieStrWork + 0x5059C) += sizeof(MovieFrameHeader)), sz);
     {
         r2_2_1 = ctrl_flags + 0x01200000;
         ipu_ctrl = r2_2_1;
@@ -876,7 +876,7 @@ int MovieViewer_IntraDecode(void *arg)
             ;
         while ((*(volatile u32 *)0x1000B000 >> 8) & 1) /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
             ;
-        TexAnim_LoadImageRegs(*(sptr *)(D_0030DDF0 + 0x503C8) + idx * 0x300, g_MovieDecodeWork->decoded, 0x300);
+        TexAnim_LoadImageRegs(*(sptr *)(g_MovieStrWork + 0x503C8) + idx * 0x300, g_MovieDecodeWork->decoded, 0x300);
         while ((*(volatile u32 *)0x1000D000 >> 8) & 1) /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             ;
         MovieViewer_BlockStep(idx, 0, 0, 2);
@@ -906,7 +906,7 @@ int MovieViewer_IntraDecode(void *arg)
         } MovOff59C;
         r2_5_1 = 0x50000;
         {
-            MovOff59C *base = (MovOff59C *)(D_0030DDF0 + (int)r2_5_1);
+            MovOff59C *base = (MovOff59C *)(g_MovieStrWork + (int)r2_5_1);
             r2_4_1 = (uptr)base->p59C;
             r2_5_1 = sz;
             base->p59C = (u8 *)r2_4_1 + (int)r2_5_1;
@@ -924,7 +924,7 @@ int MovieViewer_PredictedDecode(void *arg)
     register u32 r2_3_1 __asm__("$3");
     register uptr r2_2_1 __asm__("$2");
     register uptr r2_5_1 __asm__("$5");
-    MovieFrameHeader *hdr = *(MovieFrameHeader **)(D_0030DDF0 + 0x5059C);
+    MovieFrameHeader *hdr = *(MovieFrameHeader **)(g_MovieStrWork + 0x5059C);
     volatile int b9; /* DEBT(FAKE): stack slot the original keeps */
     int sz;
     register u32 bE __asm__("$7"); /* DEBT(REG): shift the frame control byte in a3 */
@@ -966,7 +966,7 @@ int MovieViewer_PredictedDecode(void *arg)
         ;
     mvx = 0;
     mvy = 0;
-    TexAnim_LoadImage101((sptr)(*(u8 **)(D_0030DDF0 + 0x5059C) += sizeof(MovieFrameHeader)), sz);
+    TexAnim_LoadImage101((sptr)(*(u8 **)(g_MovieStrWork + 0x5059C) += sizeof(MovieFrameHeader)), sz);
     __asm__(""); /* DEBT(ORDER): start macroblock processing after input DMA setup */
     mb = 0;
     goto check_mb; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1118,11 +1118,11 @@ int MovieViewer_PredictedDecode(void *arg)
         ;
     while ((*(volatile u32 *)0x1000D000 >> 8) & 1) /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
         ;
-    *(u8 **)(D_0030DDF0 + 0x5059C) += sz;
+    *(u8 **)(g_MovieStrWork + 0x5059C) += sz;
     return 0;
 }
 
-extern MovieStrWork *_mov_s58fe54 __asm__("D_0030DDF0");
+extern MovieStrWork *_mov_s58fe54 __asm__("g_MovieStrWork");
 
 void MovieViewer_Audio(void)
 {
@@ -1184,7 +1184,7 @@ typedef struct {
     u8 b50771;
 } __attribute__((aligned(8))) MovStrAudioCtx;
 
-extern MovStrAudioCtx *_movaud_D_0030DDF0 __asm__("D_0030DDF0");
+extern MovStrAudioCtx *_movaud_D_0030DDF0 __asm__("g_MovieStrWork");
 void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, MovieStrWork *s);
 void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, MovieStrWork *s);
 void alreadyStarted_inc(MovieStrWork *s);
@@ -1298,7 +1298,7 @@ void MovieDecoder_runCommand(void)
 
 void IpuLoadMacroblock(int mb, int dx, int dy)
 {
-    int w = *(s32 *)(D_0030DDF0 + 0x50514);
+    int w = *(s32 *)(g_MovieStrWork + 0x50514);
     int mb_y = mb / w;
     int mb_x = mb % w;
     int ref_y = mb_y + dy / 16;
@@ -1316,11 +1316,11 @@ void IpuLoadMacroblock(int mb, int dx, int dy)
     px = mb_x * 16 + dx;
     py = mb_y * 16 + dy;
     ref_mb = ref_y * w + ref_x;
-    GsSetFrameRegs(g_MovieDecodeWork->reference[0], *(sptr *)(D_0030DDF0 + 0x503C8) + ref_mb * 0x300, 0x600);
+    GsSetFrameRegs(g_MovieDecodeWork->reference[0], *(sptr *)(g_MovieStrWork + 0x503C8) + ref_mb * 0x300, 0x600);
     while ((*(volatile u32 *)0x1000D000 >> 9) & 1) { /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
     }
-    GsSetFrameRegs(g_MovieDecodeWork->reference[2], *(sptr *)(D_0030DDF0 + 0x503C8) + (ref_mb + *(s32 *)(D_0030DDF0 + 0x50514)) * 0x300, 0x600);
-    if (px < 0 || px > *(s32 *)(D_0030DDF0 + 0x5051C) - 16 || py < 0 || py > *(s32 *)(D_0030DDF0 + 0x50520) - 16) {
+    GsSetFrameRegs(g_MovieDecodeWork->reference[2], *(sptr *)(g_MovieStrWork + 0x503C8) + (ref_mb + *(s32 *)(g_MovieStrWork + 0x50514)) * 0x300, 0x600);
+    if (px < 0 || px > *(s32 *)(g_MovieStrWork + 0x5051C) - 16 || py < 0 || py > *(s32 *)(g_MovieStrWork + 0x50520) - 16) {
         int mask[4];
         int i;
 
@@ -1346,19 +1346,19 @@ void IpuLoadMacroblock(int mb, int dx, int dy)
             mask[2] = 1;
             mask[3] = 1;
         }
-        if (px > *(s32 *)(D_0030DDF0 + 0x5051C) - 16) {
+        if (px > *(s32 *)(g_MovieStrWork + 0x5051C) - 16) {
             mask[1] = 1;
             mask[3] = 1;
         }
-        if (py > *(s32 *)(D_0030DDF0 + 0x50520) - 16) {
+        if (py > *(s32 *)(g_MovieStrWork + 0x50520) - 16) {
             mask[2] = 1;
             mask[3] = 1;
         }
-        if (px >= *(s32 *)(D_0030DDF0 + 0x5051C)) {
+        if (px >= *(s32 *)(g_MovieStrWork + 0x5051C)) {
             mask[0] = 1;
             mask[2] = 1;
         }
-        if (py >= *(s32 *)(D_0030DDF0 + 0x50520)) {
+        if (py >= *(s32 *)(g_MovieStrWork + 0x50520)) {
             mask[0] = 1;
             mask[1] = 1;
         }
@@ -1371,7 +1371,7 @@ void IpuLoadMacroblock(int mb, int dx, int dy)
 }
 
 void SaMovPackDecodedToU8(void *p, int offset);
-void func_00170E14(void *p);
+void SaMovClearMacroblock(void *p);
 void SaMovAddMotionPrediction(void *p);
 
 void MovieViewer_BlockStep(int a, int b, int c, int d)
@@ -1380,7 +1380,7 @@ void MovieViewer_BlockStep(int a, int b, int c, int d)
         SaMovPackDecodedToU8(g_MovieDecodeWork, b);
     }
     if (d == 3) {
-        func_00170E14(g_MovieDecodeWork->decoded);
+        SaMovClearMacroblock(g_MovieDecodeWork->decoded);
     }
     if (d & 1) {
         b %= 16;
@@ -1476,19 +1476,19 @@ extern u8 g_MovClutBufB[];
 
 void MovieViewer_ClutUpload(void)
 {
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceIpuInit();
     movieHardWareInit();
-    MovReorderQuantMatrix(D_0030DDF0, g_MovClutBufA, 0);
-    MovReorderQuantMatrix(D_0030DDF0 + 0x40, g_MovClutBufB, 0);
+    MovReorderQuantMatrix(g_MovieStrWork, g_MovClutBufA, 0);
+    MovReorderQuantMatrix(g_MovieStrWork + 0x40, g_MovClutBufB, 0);
     FlushCache(0);
-    TexAnim_LoadImage101((sptr)D_0030DDF0, 0x40);
+    TexAnim_LoadImage101((sptr)g_MovieStrWork, 0x40);
     *(volatile int *)0x10002000 = 0x50000000; /* volatile: IPU_CMD (HW MMIO) */
     while (((*(volatile u32 *)0x1000B000 >> 8) & 1) != 0) { /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
     }
     while (*(volatile int *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }
-    TexAnim_LoadImage101((sptr)(D_0030DDF0 + 0x40), 0x40);
+    TexAnim_LoadImage101((sptr)(g_MovieStrWork + 0x40), 0x40);
     *(volatile int *)0x10002000 = 0x58000000; /* volatile: IPU_CMD (HW MMIO) */
     while (((*(volatile u32 *)0x1000B000 >> 8) & 1) != 0) { /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
     }
@@ -1522,7 +1522,7 @@ typedef struct {
     s8 b50764;
 } MovieStrOpen;
 
-extern MovieStrOpen *_movopen_D_0030DDF0 __asm__("D_0030DDF0");
+extern MovieStrOpen *_movopen_D_0030DDF0 __asm__("g_MovieStrWork");
 extern char g_MovieAssertHddFdValid[];
 int MovieCdRead(int a, int size, u8 *buf, MovieStrWork *s);
 int func_206C550(char *a, u8 *b, MovieStrOpen *s);
@@ -1667,7 +1667,7 @@ typedef struct {
     u8 buf50780[1];
 } MovieStrInit;
 
-extern MovieStrInit *_movinit_D_0030DDF0 __asm__("D_0030DDF0");
+extern MovieStrInit *_movinit_D_0030DDF0 __asm__("g_MovieStrWork");
 
 void MovieViewer_Init(MovieStrWork *buf, int w, int h, int flag)
 {
@@ -1773,7 +1773,7 @@ void movieHardWareInit(void)
 
 int MovieTakeSizes(int a)
 {
-    MovieStrWork *s = (MovieStrWork *)D_0030DDF0;
+    MovieStrWork *s = (MovieStrWork *)g_MovieStrWork;
     int sum = 0;
     int v;
     int next;
@@ -1796,9 +1796,9 @@ int MovieTakeSizes(int a)
 
 void MovieMemReadAndDecodeTask(MovieWork *work)
 {
-    D_0078E498.f10(work->group);
-    D_0078E498.readFile(work->source, work->buffer, 0, 0);
-    D_0078E498.f8(0);
+    g_CdSys.f10(work->group);
+    g_CdSys.readFile(work->source, work->buffer, 0, 0);
+    g_CdSys.f8(0);
     FlushCache(0);
     MovieMemDecodeLoop(work, work->buffer);
 }
@@ -1891,7 +1891,7 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
                         *(volatile u32 *)0x10002000 = 0x40000020; /* volatile: IPU_CMD (HW MMIO) */
                     }
                 }
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 if (arg->flags & 0x400) {
                     Sg_GetDBuffDC(&buf_idx);
                     r2_2_1 = buf_idx;
@@ -1920,14 +1920,14 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
     }
     while (1) {
     exit:
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         arg->stop = 0;
         return;
     }
 }
 
 void MovieInitIpuAndHardware(void) {
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     sceIpuInit();
     movieHardWareInit();
 }
@@ -1984,11 +1984,11 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
                 if (frame < p->frames) {
                     *(volatile u32 *)0x10002000 = 0x40000020; /* volatile: IPU_CMD (HW MMIO) */
                 }
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 GsGifDmaStartChain((sptr)arg->state.displayTags);
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 if (arg->state.stop != 0) {
-                    func_002DA610(0, 0);
+                    sceGsSyncPath(0, 0);
                     arg->state.stop = 0;
                     return;
                 }
@@ -2001,15 +2001,15 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
 }
 
 void *texanim_malloc_memory_get(int i) {
-    return D_0078D898[i].work;
+    return g_TexAnimSlots[i].work;
 }
 
 void texanim_malloc_memory_set(int i, int v) {
-    D_0078D898[i].work = (u8 *)D_0078D898[i].work + v;
+    g_TexAnimSlots[i].work = (u8 *)g_TexAnimSlots[i].work + v;
 }
 
 void chr_texanim_memory_move(ChrParamSub *a, int b) {
-    switch (D_0078D898[b].version) {
+    switch (g_TexAnimSlots[b].version) {
     case 0:
         chr_texanim_memory_move_old(a, b);
         break;
@@ -2028,7 +2028,7 @@ void chr_texanim_set_new(int i, Chr *b, ChrParamSub *a);
 int chr_texanim_set(ChrParamSub *sub, Chr *owner)
 {
     int i;
-    TexAnimSlot *p = D_0078D898;
+    TexAnimSlot *p = g_TexAnimSlots;
 
     for (i = 0; i < 0x40; i++, p++) {
         if (p->header == 0) {
@@ -2067,7 +2067,7 @@ int chr_texanim_set(ChrParamSub *sub, Chr *owner)
 void chr_texanim_count(s32 *used, s32 *capacity)
 {
     int count = 0;
-    TexAnimSlot *slot = D_0078D898;
+    TexAnimSlot *slot = g_TexAnimSlots;
     TexAnimSlot *end = slot + 64;
 
     do {
@@ -2090,31 +2090,31 @@ void chr_texanim_del(int i)
     if (i >= 0x40) {
         movie_err(g_TexAnimAssertIdBelowMax, g_MovieStrSrcFileName, 0xB10);
     }
-    switch (D_0078D898[i].kind) {
+    switch (g_TexAnimSlots[i].kind) {
     case 1:
-        p = D_0078D898[i].work;
+        p = g_TexAnimSlots[i].work;
         if (p != 0) {
             p->state.task->leave.fn();
-            user_free(D_0078D898[i].work, 0xA);
-            D_0078D898[i].work = 0;
+            user_free(g_TexAnimSlots[i].work, 0xA);
+            g_TexAnimSlots[i].work = 0;
             g_ChrMovieActive = 0;
             g_ChrMovieIndex = -1;
         }
         break;
     case 2:
-        if (D_0078D898[i].work != 0) {
-            user_free(D_0078D898[i].work, 0xA);
-            D_0078D898[i].work = 0;
+        if (g_TexAnimSlots[i].work != 0) {
+            user_free(g_TexAnimSlots[i].work, 0xA);
+            g_TexAnimSlots[i].work = 0;
         }
         break;
     }
-    D_0078D898[i].animation = 0;
-    D_0078D898[i].header = 0;
+    g_TexAnimSlots[i].animation = 0;
+    g_TexAnimSlots[i].header = 0;
 }
 
 void chr_movie_main(int i)
 {
-    ChrMovieBuf *p = D_0078D898[i].work;
+    ChrMovieBuf *p = g_TexAnimSlots[i].work;
     SaTaskGroup *t;
     SaTask *r;
 
@@ -2123,9 +2123,9 @@ void chr_movie_main(int i)
         p = (ChrMovieBuf *)user_malloc(sizeof(ChrMovieBuf), 0xA, g_MovieStrSrcFileName, 0xB2E);
         t = sa_task_init(1);
         p->state.task = t;
-        p->state.file = D_0078D898[i].header;
+        p->state.file = g_TexAnimSlots[i].header;
         r = t->call.characterMovie(chr_movie_decode_loop, 1, 0);
-        D_0078D898[i].work = p;
+        g_TexAnimSlots[i].work = p;
         r->args.characterMovie = p;
         p->state.stop = 0;
     }

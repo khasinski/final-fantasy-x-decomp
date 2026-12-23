@@ -3,12 +3,12 @@
 
 sptr sg_getvtex(void)
 {
-    return D_00580E00;
+    return g_SgVtexTable;
 }
 
 sptr sg_getnorm(void)
 {
-    return D_00580E04;
+    return g_SgNormTable;
 }
 
 /* The next routine starts on a 16-byte boundary. */

@@ -141,14 +141,14 @@ int Atel_AddSepLoad(int id, int flags)
 
 int AtelGetHyoukaMenuEnable(void) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
-    int enable = (D_0058E3D8->flags.u >> 12) & 1;
+    int enable = (g_AtelCurCtrlWork->flags.u >> 12) & 1;
 
     if (TkGetTGS() != 0) {
         enable = 0;
     }
     if (MsBattleCheck_thunk() != 0) {
         enable = 0;
-    } else if ((D_0058E3D8->flags.u & 0x87200403) != 3) {
+    } else if ((g_AtelCurCtrlWork->flags.u & 0x87200403) != 3) {
         enable = 0;
     }
     if (SndIsReadStatus() != 0 || MovieIsActive() != 0) {
@@ -169,7 +169,7 @@ void AtelDebugSetHyoukaMenuDisable(int v)
     if (ffx_debugmode) {
         old = AtelChangeCurrentCtrl(0);
         on = v != 0;
-        D_0058E3D8->flags.u = (D_0058E3D8->flags.u & ~0x200000) | (on << 21);
+        g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & ~0x200000) | (on << 21);
         AtelSetCurrentCtrl(old);
     }
 }
@@ -245,8 +245,8 @@ float AtelGetGuideMapAng(void) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     float v;
 
-    if ((D_0058E3D8->flags.u & 1) && D_0058E3D8->script != 0) {
-        v = AtelGetBinHdrExpandGuideAng(D_0058E3D8->script);
+    if ((g_AtelCurCtrlWork->flags.u & 1) && g_AtelCurCtrlWork->script != 0) {
+        v = AtelGetBinHdrExpandGuideAng(g_AtelCurCtrlWork->script);
     } else {
         v = 0.0f;
     }
@@ -258,8 +258,8 @@ float AtelGetGuideMapAngEx(int i) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     float v;
 
-    if ((D_0058E3D8->flags.u & 1) && D_0058E3D8->script != 0) {
-        v = Atel_GetBinHdrFloat(D_0058E3D8->script, i);
+    if ((g_AtelCurCtrlWork->flags.u & 1) && g_AtelCurCtrlWork->script != 0) {
+        v = Atel_GetBinHdrFloat(g_AtelCurCtrlWork->script, i);
     } else {
         v = 0.0f;
     }
@@ -273,9 +273,9 @@ s32 AtelGetGuideMapActorNumber(void) {
     ScrBlobQ *temp_4;
 
     temp_17 = AtelChangeCurrentCtrl(0);
-    if (D_0058E3D8->flags.u & 1) {
+    if (g_AtelCurCtrlWork->flags.u & 1) {
         var_16 = 0;
-        temp_4 = D_0058E3D8->script;
+        temp_4 = g_AtelCurCtrlWork->script;
         if (temp_4 != 0) {
             var_16 = AtelGetBinHdrGuideActorCount(temp_4);
         }
@@ -296,10 +296,10 @@ int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
     int res = 0;
     EvGameState *old = AtelChangeCurrentCtrl(0);
 
-    if ((D_0058E3D8->flags.u & 1) && D_0058E3D8->script != 0 && out != 0) {
-        if (idx < AtelGetBinHdrGuideActorCount(D_0058E3D8->script)) {
-            int id = AtelGetBinHdrGuideActorId(D_0058E3D8->script, idx);
-            int flags = AtelGetBinHdrGuideActorFlags(D_0058E3D8->script, idx);
+    if ((g_AtelCurCtrlWork->flags.u & 1) && g_AtelCurCtrlWork->script != 0 && out != 0) {
+        if (idx < AtelGetBinHdrGuideActorCount(g_AtelCurCtrlWork->script)) {
+            int id = AtelGetBinHdrGuideActorId(g_AtelCurCtrlWork->script, idx);
+            int flags = AtelGetBinHdrGuideActorFlags(g_AtelCurCtrlWork->script, idx);
             Actor *a = AtelGetBasicWork(id);
             int overrideFlags;
 
@@ -309,7 +309,7 @@ int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
             if (overrideFlags < 0) {
                 flags = overrideFlags & 0x7FFFFFFF;
             }
-            if (D_0058E3D8->flags.u & 0x800000) {
+            if (g_AtelCurCtrlWork->flags.u & 0x800000) {
                 if (id == AtelEventGetNowCtrlTopId()) {
                     flags |= 0x800;
                 }
@@ -349,7 +349,7 @@ int AtelSetGuideMapDrawBlizFlag(int v)
 {
     int on = v != 0;
     EvGameState *old = AtelChangeCurrentCtrl(0);
-    EvGameState *s = D_0058E3D8;
+    EvGameState *s = g_AtelCurCtrlWork;
     u32 w = s->flags.u;
     int prev;
 
@@ -363,7 +363,7 @@ int AtelSetGuideMapDrawFlag(int v)
 {
     int on = v != 0;
     EvGameState *old = AtelChangeCurrentCtrl(0);
-    EvGameState *s = D_0058E3D8;
+    EvGameState *s = g_AtelCurCtrlWork;
     u32 w = s->flags.u;
     int prev;
 
@@ -377,7 +377,7 @@ int AtelSetGuideMapForceDrawFlag(int v)
 {
     int on = v != 0;
     EvGameState *old = AtelChangeCurrentCtrl(0);
-    EvGameState *s = D_0058E3D8;
+    EvGameState *s = g_AtelCurCtrlWork;
     u32 w = s->flags.u;
     int prev;
 
@@ -447,7 +447,7 @@ void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
         if (flags & 2) {
             int play = 0;
 
-            if ((D_0058E3D8->flags.u & 0x80000) && (u32)D_0058E3D8->activeFrames >= 4) {
+            if ((g_AtelCurCtrlWork->flags.u & 0x80000) && (u32)g_AtelCurCtrlWork->activeFrames >= 4) {
                 if (flags & 0x100) {
                     play = on ? play : 1;
                 }
@@ -484,8 +484,8 @@ void Atel_SetEventWaterFlag(int v)
 
     if (v != r->effectMode) {
         r->effectMode = v;
-        if (D_0058E3D8->script) {
-            Atel_KickBGSepsOnFlag(D_0058E3D8->script, v);
+        if (g_AtelCurCtrlWork->script) {
+            Atel_KickBGSepsOnFlag(g_AtelCurCtrlWork->script, v);
         }
         Atel_ShowWaterFps(v);
     }
@@ -504,13 +504,13 @@ void AtelExecEventSound(void)
 
     table1 = AtelChangeCurrentCtrl(0);
     AtelClearCameraMatrixFlag();
-    flags = D_0058E3D8->flags.u;
-    if ((flags & 1) && (D_0058E3D8->script != 0))
+    flags = g_AtelCurCtrlWork->flags.u;
+    if ((flags & 1) && (g_AtelCurCtrlWork->script != 0))
     {
         if (((flags & 0x03000008) == 8) && (MsBattleCheck_thunk() == 0))
         {
-            table = AtelGetBinHdrSoundTable(D_0058E3D8->script);
-            context = D_0058E3D8->activeFrames;
+            table = AtelGetBinHdrSoundTable(g_AtelCurCtrlWork->script);
+            context = g_AtelCurCtrlWork->activeFrames;
             if (table != 0)
             {
                 for (i = 0; i < table->count; i++)
@@ -520,7 +520,7 @@ void AtelExecEventSound(void)
                     Snd3dFootRequest(&record->work, 0, context);
                 }
             }
-            flagsAfter = D_0058E3D8->flags.u;
+            flagsAfter = g_AtelCurCtrlWork->flags.u;
             if (flagsAfter & 0x40000)
             {
                 mode = (flagsAfter >> 0x11) & 1;
@@ -1077,20 +1077,20 @@ u16 AtelGetSphereMonitor(void)
 
 s32 Atel_GetBattleMapId(s32 def)
 {
-    if (D_0030B8B8 >= 1) {
-        def = D_0030B8B8;
+    if (g_AtelForceBattleMapId >= 1) {
+        def = g_AtelForceBattleMapId;
     }
     return def;
 }
 
 s32 Get_g_AtelForceBattleMapId(void)
 {
-    return D_0030B8B8;
+    return g_AtelForceBattleMapId;
 }
 
 void AtelSetForceBattleMapId(s32 v)
 {
-    D_0030B8B8 = v;
+    g_AtelForceBattleMapId = v;
 }
 
 s32 AtelGetHelpEventFlag(s32 a) {
@@ -1124,12 +1124,12 @@ void AtelSetHelpEventFlag(s32 a, s32 b) {
 
 void AtelSetShopRatio(s32 v)
 {
-    D_0058E41C = v;
+    g_AtelShopRatio = v;
 }
 
 s32 Get_g_AtelShopRatio(void)
 {
-    return D_0058E41C;
+    return g_AtelShopRatio;
 }
 
 void AtelBindElemOff(Actor *actor, s32 index)

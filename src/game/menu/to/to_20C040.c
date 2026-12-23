@@ -6,7 +6,7 @@ typedef struct {
     u8 pad70[16]; int active[3];
 } SwapMessage;
 typedef struct { u8 pad0[8]; s16 x,y,z; u8 padE[2]; void *widget; SwapMessage *message; } SwapWindow;
-extern SwapWindow *D_0068F0A8[];
+extern SwapWindow *g_TOMessageWindows[];
 int MsGetSaveConfigEnglish(void);
 int TOSwapRenewMessage(SwapMessage *);
 void TOSetMessageWindowPosition(int,int,int,int);
@@ -21,7 +21,7 @@ static inline void setActive(SwapMessage *m,int a,int b,int c)
 void TOSwapInternationalMessageWindow(void)
 {
     int i;
-    SwapWindow **window = D_0068F0A8;
+    SwapWindow **window = g_TOMessageWindows;
     for (i=0; i<8; i++,window++) {
         SwapMessage *m=(*window)->message;
         if ((unsigned)(m->state-1)<3 && m->active[1]!=0) {

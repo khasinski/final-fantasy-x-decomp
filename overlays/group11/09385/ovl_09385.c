@@ -99,7 +99,7 @@ void oef2_cue_tex_and_sound_100(void *res)
 int gagazet_seymour_init(int eff_id)
 {
     g_effect_id = eff_id;
-    func_00266F40();
+    pppEffectInitStub();
     g_seymour_chr = AtelGetCharHandleFromBindPC2(7);
     g_monster1_chr = AtelGetCharHandleFromBindPC2(20);
     oef2_cue_tex_and_sound_100(g_effect_oef2_data);

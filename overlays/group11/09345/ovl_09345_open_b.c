@@ -11,7 +11,7 @@ void all_attack_second_volley_fire_seq(W3Task *t)
 {
     float off[4];
     float pos[4];
-    RcefMainCtx *c = &D_00313CB0;
+    RcefMainCtx *c = &g_RcefMainCtx;
     int caster = c->caster;
     RcefObj *o;
 

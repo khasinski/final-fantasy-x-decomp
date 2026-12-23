@@ -12,7 +12,7 @@ typedef struct {
 } Packet;
 typedef struct { u8 colors[3][4]; u16 vertex[3], unused, uv[3][2]; } Triangle;
 
-extern int func_002DA610(int, int);
+extern int sceGsSyncPath(int, int);
 extern void sceVu0MulMatrix(void *, void *, void *);
 extern void PROJECTION_MATRICES(Matrix *, Matrix *);
 extern void DEPTH_PARAMS(float *, void *);
@@ -50,7 +50,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
     Word *setup;
 
     setup = SETUP;
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     setup->q = 0;
     setup->w[0] = 0x70000003;
     setup++;
@@ -122,7 +122,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                 addr->d[1] = gs;
                 addr->d[0] = (hi << 32) | lo;
             }
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSend(channel, (void *)((uptr)SETUP | 0x80000000U));
             if (packet->type == 16) {
                 int limit = packet->count;
@@ -155,7 +155,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                                 p->w[2] -= 4096;
                             }
                             if (++count >= 20) {
-                                func_002DA610(0, 0);
+                                sceGsSyncPath(0, 0);
                                 side ^= 1;
                                 sceDmaSend(channel, (void *)((uptr)bank | 0x80000000U));
                                 out = !side ? base_bank : (Word *)0x70002100;
@@ -177,7 +177,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                 bank->w[0] = 0x70000000 | (count * 10);
                 side ^= 1;
                 out = !side ? base_bank : (Word *)0x70002100;
-                func_002DA610(0, 0);
+                sceGsSyncPath(0, 0);
                 sceDmaSend(channel, (void *)((uptr)bank | 0x80000000U));
                 out->q = 0;
                 bank = out;
@@ -189,5 +189,5 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
             packet = (Packet *)tri;
         } while (remaining > 0);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

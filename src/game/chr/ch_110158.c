@@ -37,13 +37,13 @@ void Ch_SetPos(Chr *chr, float x, float z)
 
 void Ch_GetPosSg(void)
 {
-    D_00303860 = 0x1;
+    g_ChrSkipNextSetPos3 = 0x1;
 }
 
 void Ch_SetPos3(Chr *chr, float x, float y, float z)
 {
-    if (D_00303860 != 0) {
-        D_00303860 = 0;
+    if (g_ChrSkipNextSetPos3 != 0) {
+        g_ChrSkipNextSetPos3 = 0;
         return;
     }
     chr->position.x = x;

@@ -30,7 +30,7 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
     }
 
     effect_framebuffer_restore();
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
     n = 10;
     y = 0x72F8;
@@ -49,7 +49,7 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
     p->d[0] = 0x0000008000000044ULL;
     p->d[1] = 0x42ULL;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     a = ((n - g_limit_fade_timer) << 6) / n;
     p = (Qword *)0x70000000;
@@ -78,7 +78,7 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
         p->w[3] = 0;
     }
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     a = ((10 - g_limit_fade_timer) << 7) / 10;
     p = (Qword *)0x70000000;
@@ -128,7 +128,7 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
         p->w[0] = 0x8FF8; p->w[1] = yc; p->w[2] = 0; p->w[3] = 0;
     }
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -141,5 +141,5 @@ void effect_limit_overlay_draw(void *arg0, void *arg1)
     p->d[0] = g_GsEnvTestEntry[0];
     p->d[1] = 0x47ULL;
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

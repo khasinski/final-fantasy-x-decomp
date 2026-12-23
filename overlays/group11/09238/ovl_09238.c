@@ -53,25 +53,25 @@ void gastric_juice_seq_fire_bolt(W3Task *t)
 {
     rcefPlaySe(0);
     rcefPlaySe(1);
-    rcefMainCreateTask(&D_00313CB0, gastric_juice_muzzle_par_task);
-    rcefMainCreateTask(&D_00313CB0, gastric_juice_bolt_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, gastric_juice_muzzle_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, gastric_juice_bolt_par_task);
     rcefTaskSetSeq(t, gastric_juice_seq_spawn_impact);
     rcefTaskWait(t, 10);
 }
 
 void gastric_juice_seq_spawn_impact(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, gastric_juice_impact_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, gastric_juice_impact_par_task);
     rcefTaskSetSeq(t, gastric_juice_seq_damage_wait_motion);
     rcefTaskWait(t, 2);
 }
 
 void gastric_juice_seq_damage_wait_motion(W3Task *t)
 {
-    rcefSetDamage(D_00313CB0.targets[0], 0);
+    rcefSetDamage(g_RcefMainCtx.targets[0], 0);
     rcefTaskSetSeq(t, rcef_seq_reset_caster_wait_only);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
-    t->frame[t->sp].count = D_00313CB0.caster;
+    t->frame[t->sp].count = g_RcefMainCtx.caster;
 }
 
 void rcef_seq_reset_caster_wait_only(W3Task *t)
@@ -90,7 +90,7 @@ void gastric_juice_muzzle_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 140);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 140);
     o->pos[0] = -1.9f;
     o->pos[1] = 0;
     o->pos[2] = 0;
@@ -101,7 +101,7 @@ void gastric_juice_muzzle_par_task(W3Task *t)
     o->rot[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.2f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -117,8 +117,8 @@ void gastric_juice_bolt_par_task(W3Task *t)
     float k;
 
     o->flagsBC |= 0x2000;
-    rcefGetChrPos(D_00313CB0.caster, 140, p);
-    rcefGetChrPosOpt(D_00313CB0.targets[0], 6, q);
+    rcefGetChrPos(g_RcefMainCtx.caster, 140, p);
+    rcefGetChrPosOpt(g_RcefMainCtx.targets[0], 6, q);
     VEC3_SUB(d, q, p);
     rcVec3fNormalize((Vec4 *)d);
     k = 14.0f;
@@ -154,7 +154,7 @@ void gastric_juice_bolt_par_task(W3Task *t)
     o->rgba_vel[1] = 0;
     o->rgba_vel[2] = 0;
     o->rgba_vel[3] = -0.09f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskWait(t, 10);
 }
@@ -164,11 +164,11 @@ void gastric_juice_impact_par_task(W3Task *t)
     RcefObj *o = (RcefObj *)t;
 
     rcefPlaySe(2);
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 6);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 6);
     rcefObjSetMode(o, 16);
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.2f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -176,7 +176,7 @@ void gastric_juice_impact_par_task(W3Task *t)
 void gastric_juice_chr_overlay_init(W3Task *t)
 {
     g_target_rcef_chr = rcefChrAlloc();
-    rcefChrNew(g_target_rcef_chr, D_00313E50, 1, 1);
+    rcefChrNew(g_target_rcef_chr, g_RcefMainFirstTarget, 1, 1);
     rcefTaskSetSeq(t, gastric_juice_chr_overlay_draw);
 }
 
@@ -196,32 +196,32 @@ void gastric_juice_chr_overlay_finish(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
-    rcefMainCreateTask(&D_00313CB0, gastric_juice_seq_wait_cue_idle);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, gastric_juice_seq_wait_cue_idle);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 

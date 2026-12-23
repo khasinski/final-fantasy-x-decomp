@@ -123,7 +123,7 @@ int shield_break_particle_update(void)
     if ((u8 *)g_anim_particle_packet_ptr >= (u8 *)g_anim_particle_packet_buf + 0x80000) {
         effect_debug_error(g_msg_packet_oanm_overflow);
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     return anim_particle_pool_count_active(&g_mote_pool) != 0;
 }
 
