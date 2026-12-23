@@ -1789,15 +1789,9 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         op_rt_m(th->m80, m40, p->rotation, th);
         op_mul_m(th->m80, opus_local_get(th_arg, sub_arg), th->m80);
         op_mul_m(mC0, th->m2C0, th->m80);
-        {
-            u8 *packet;
-            OmdH *mdl;
-            ctx->viewMatrix = th->m80;
-            packet = ((volatile OpusPool *)pool)->packetCursor; /* DEBT(FAKE): keeps the load order */
-            mdl = ((volatile EncGrid *)grid)->model; /* DEBT(FAKE): keeps the load order */
-            ctx->packet = packet;
-            pool->packetCursor = op1_md_draw((OmdH *)mdl, ctx);
-        }
+        ctx->viewMatrix = th->m80;
+        ctx->packet = pool->packetCursor;
+        pool->packetCursor = op1_md_draw(grid->model, ctx);
     }
 }
 
@@ -2150,11 +2144,10 @@ void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader
                 float s0;
                 float c1;
                 float s1;
-                s32 ringStride = ENC_RING_POINTS; /* DEBT(FAKE): set early and used late so the loop pass still hoists the constant */
                 /* DEBT(ORDER): empty asm statements keep the statement order of the original */
                 po = i << 10;
                 t = a8 + 0x400;
-                n = i * ringStride;
+                n = i * ENC_RING_POINTS;
                 __asm__ volatile("" : "+r"(t) : "r"(n));
                 a4 = t & 0xFFF;
                 ib = a8 + 0x100;
@@ -2557,12 +2550,11 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, Scr
     for (i = 0; i < a0->count; i++, p++) {
         int ang = (int)p->angle & 0x3FFF;
         float r = p->radius;
-        register float f2 __asm__("$f2") = no->params[0].w; /* DEBT(REG): retain the radial adjustment in f2 */
+        float radialX;
         float sc = 0.000244140625f;
         float f1 = p->displacement.y;
         float f3 = p->initialY;
-        register float f6 __asm__("$f6") = p->displacement.x; /* DEBT(REG): hold X displacement in f6 */
-        float f5 = p->displacement.z;
+        float x;
         float f9;
 
         {
@@ -2571,22 +2563,21 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, Scr
             f3 += f1;
             f9 = s0 * r;
             c20000 = 20000.0f;
-            f2 = f9 * f2;
-            f2 = f2 * sc;
-            p->position[0] = f2;
-            f6 = f2 + f6;
+            radialX = f9 * no->params[0].w * sc;
+            p->position[0] = radialX;
+            x = radialX + p->displacement.x;
             {
                 float c1 = eff_sin_t[(ang + 0x400) & 0xFFF];
                 f0 = no->params[0].w;
                 f9 = c1 * r;
                 p->position[1] = f3;
-                p->position[0] = f6;
+                p->position[0] = x;
                 f0 = f9 * f0;
                 f0 = f0 * sc;
-                f0 = f0 + f5;
+                f0 = f0 + p->displacement.z;
                 p->position[2] = f0;
             }
-            if (f6 > c20000 || f6 < -20000.0f) {
+            if (x > c20000 || x < -20000.0f) {
                 p->active = 0;
             }
         }
@@ -2620,7 +2611,7 @@ void opus_encount4_draw(void *models, void *command)
     OpusPool *pool = group->pool;
     ScriptSub *source = group->sub;
     ScriptSub *no;
-    int i = 0;
+    int i;
     float sc = 1.0f / 512.0f;
     OpMdDrawReq *ctx;
     Vec4 *projectedMatrix;
@@ -2629,7 +2620,6 @@ void opus_encount4_draw(void *models, void *command)
     u16 *drawId;
     s16 *lightArgs;
 
-    __asm__("" : "+r"(i)); /* DEBT(ORDER): initialize the loop index before resolving the script slot */
     no = opus_no_get(pool, source, pc->slot);
     opus_view_screen_matrix(camera);
 
@@ -2654,28 +2644,24 @@ void opus_encount4_draw(void *models, void *command)
     opps_md_point4_init(ctx, 0, pool, source, lightArgs);
 
     {
-        u32 n = group->count;
-        if (n != 0) {
-            do {
-                if (p->active != 0) {
-                    op_xyz_scale(vec_pos, p->position, 1.0f / 512.0f);
-                    op_xyz_scale(vec_rot, p->spin,
-                                  (no->params[0].w - 4096.0f) * (1.0f / 64.0f) + (float)p->age * 4.0f);
-                    scale[0] = sc;
-                    scale[1] = sc * 0.5f;
-                    scale[2] = sc;
-                    op_unit_m_scale2(localMatrix, scale);
-                    op_rt_m(localMatrix, localMatrix, vec_rot, vec_pos);
-                    op_mul_m(projectedMatrix, camera, group->local);
-                    op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
-                    ctx->geometry.vectors.points = p->vertices;
-                    ctx->geometry.vectors.normals = p->normals;
-                    op1_md_draw(p->model, ctx);
-                    n = group->count;
-                }
-                i++;
-                p++;
-            } while (i < (s32)n);
+        int n = group->count;
+        for (i = 0; i < n; i++, p++) {
+            if (p->active != 0) {
+                op_xyz_scale(vec_pos, p->position, 1.0f / 512.0f);
+                op_xyz_scale(vec_rot, p->spin,
+                              (no->params[0].w - 4096.0f) * (1.0f / 64.0f) + (float)p->age * 4.0f);
+                scale[0] = sc;
+                scale[1] = sc * 0.5f;
+                scale[2] = sc;
+                op_unit_m_scale2(localMatrix, scale);
+                op_rt_m(localMatrix, localMatrix, vec_rot, vec_pos);
+                op_mul_m(projectedMatrix, camera, group->local);
+                op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
+                ctx->geometry.vectors.points = p->vertices;
+                ctx->geometry.vectors.normals = p->normals;
+                op1_md_draw(p->model, ctx);
+                n = group->count;
+            }
         }
     }
 }

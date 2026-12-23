@@ -696,8 +696,6 @@ int op_mdc_triangle_count(MdcHdr *mdc)
             e++;
             tag = p->type;
             if (tag == triangleType) {
-                int next_i = i + 1;
-
                 do {
                     int k = p->count;
 
@@ -706,12 +704,8 @@ int op_mdc_triangle_count(MdcHdr *mdc)
                     p = (MdcTriangleGroup *)((u8 *)p + n);
                     p++;
                 } while (p->type == triangleType);
-                i = next_i;
-            } else {
-                tag = i + 1;
-                __asm__("" :  : "r"(tag)); /* DEBT(ORDER): finish the index increment on the skipped group path */
-                i = tag;
             }
+            i++;
         } while (i < count);
     }
     return total;
@@ -815,6 +809,15 @@ typedef struct {
     u64 primitive;
 } OmdExtendedGroup;
 
+static inline void opMdCopyRequest(OpMdDrawReq *dst, const u8 *src)
+{
+    OP_MD_COPY_REQUEST(dst, src, 0);
+    OP_MD_COPY_REQUEST(&dst->uv, src + 0x10, 1);
+    OP_MD_COPY_REQUEST(&dst->matrix, src + 0x20, 2);
+    OP_MD_COPY_REQUEST(&dst->viewMatrix, src + 0x30, 3);
+    OP_MD_COPY_REQUEST(&dst->x40, src + 0x40, 4);
+}
+
 u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
 {
     u32 stackPad[8]; /* DEBT(PADDING): 0x0..0x1F($sp) — preserve original 0x150 stack frame */
@@ -850,14 +853,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
         spTab[spIdx] = nextSpr;
     }
 
-    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
-    {
-        u8 *src4 = reqPtr + 0x40;
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
-    }
+    opMdCopyRequest(reqBuf, reqPtr);
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     {
@@ -1212,14 +1208,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
         ((u8 **)r5)[spIdx] = (u8 *)r3;
     }
 
-    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
-    {
-        u8 *src4 = reqPtr + 0x40;
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
-    }
+    opMdCopyRequest(reqBuf, reqPtr);
     reqPtr = (u8 *)reqBuf;
     __asm__("" : "+r"(reqBuf)); /* DEBT(ORDER): keep reqBuf in $s6 for 0x34/0x38 accesses */
     MMI_SQ_ZERO(0x1E0, spr2);
@@ -1772,7 +1761,6 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *reqArg)
     u8 *fbTmp;
     s32 tmp2;
     register u64 reglist8 __asm__("$8"); /* DEBT(REG): stage the GIF register list in $8 before the packet store. */
-    register void *r5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
 
     (void)stackPad;
     __asm__(""); /* DEBT(ORDER): keep prologue saves before g_OpScratchStackIdx load */
@@ -1780,25 +1768,22 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *reqArg)
     spIdx = g_OpScratchStackIdx;
     {
         u8 *nextSpr;
-        r5 = g_OpScratchStack.cursor;
-        spr = ((u8 **)r5)[spIdx];
+        u8 **stack = g_OpScratchStack.cursor;
+        spr = stack[spIdx];
         spIdx++;
         g_OpScratchStackIdx = spIdx;
         spr2 = spr;
         nextSpr = spr + 0x1800;
         reqBuf = &MODEL_RENDER(spr)->state.request;
         __asm__("" : "+r"(reqBuf) : "r"(spr2), "r"(nextSpr)); /* DEBT(ORDER): move $t9, addiu $v1 before addiu $s6 */
-        ((u8 **)r5)[spIdx] = nextSpr;
+        stack[spIdx] = nextSpr;
     }
 
     OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
     OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
     OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
     OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
-    {
-        r5 = reqPtr + 0x40;
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, (u8 *)r5, 4);
-    }
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, reqPtr + 0x40, 4);
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
 
@@ -2340,14 +2325,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
         spTab[spIdx] = nextSpr;
     }
 
-    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
-    {
-        u8 *src4 = reqPtr + 0x40;
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
-    }
+    opMdCopyRequest(reqBuf, reqPtr);
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     {
@@ -2600,14 +2578,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *reqArg)
         spTab[spIdx] = (u8 *)st3;
     }
 
-    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
-    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
-    {
-        u8 *src4 = reqPtr + 0x40;
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
-    }
+    opMdCopyRequest(reqBuf, reqPtr);
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
     {
@@ -3102,7 +3073,7 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaReg
     u32 alphaReg;
     register sptr count __asm__("$19"); /* DEBT(REG): pass the primitive count to the VU loop in $19. */
     register u8 *spr2 __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register u8 *spr __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr;
     OpMdDrawReq *reqBuf;
     register u8 *normBuf __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
     OmdPrimH *prim;
@@ -3123,10 +3094,10 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaReg
         spr = spTab[spIdx];
         spIdx++;
         g_OpScratchStackIdx = spIdx;
-        spr2 = spr;
         spTab[spIdx] = spr + 0x1800;
     }
     reqBuf = op_md_spr_init(omd, reqBuf, spr);
+    spr2 = spr;
     MMI_SQ_ZERO(0x1E0, spr2);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);

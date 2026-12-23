@@ -548,7 +548,7 @@ void op_fog_param_init(void)
 void op_fog_param_set(void)
 {
     V6Env *e = &g_OpFogParam;
-    int rgb[8]; /* DEBT(PADDING): 3 used, the original buffer is 0x20 bytes */
+    int rgb[8]; /* DEBT(PADDING): yiGetFogColor writes four channels into a 0x20-byte buffer. */
 
     yiGetFogColor(rgb);
     e->col[0] = rgb[0];
@@ -662,10 +662,10 @@ void op_oef2_sound_init(void)
     s->maxPan = 96.0f;
     s->minPan = 32.0f;
     /* DEBT(ORDER): set f28 before the volume coefficients to preserve the floating-point load order. */
-    s->f28 = 64.0f;
-    s->volumeSlope = -0.06458333134651184f;
-    s->volumeIntercept = 129.06666564941406f;
-    s->panScale = 1.0f / 24.0f;
+    s->f28 = (s->minPan + s->maxPan) * 0.5f;
+    s->volumeSlope = (s->minVolume - s->maxVolume) / (s->f04 - s->f00);
+    s->volumeIntercept = s->maxVolume - s->volumeSlope * s->f00;
+    s->panScale = (s->maxPan - s->f28) / s->f14;
 }
 
 int op_oef2_sep_is_loaded(Oef2SoundCue *o) {
