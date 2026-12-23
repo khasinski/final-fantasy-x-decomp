@@ -14,7 +14,7 @@ extern void *g_pppPacketPtr;
 extern int func_01B02430(char *, ...);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
-int func_01B01E88(void)
+int macalania_spring1_effect_update(void)
 {
     if (D_01B0065C == 0) {
         return 0;

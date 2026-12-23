@@ -13,7 +13,7 @@ extern char D_01B02850[];
 
 extern int func_01B02430(char *, ...);
 
-int func_01B015A8(Slot80 *p)
+int macalania_spring1_legmove_init(Slot80 *p)
 {
     int idx;
 
@@ -41,7 +41,7 @@ int func_01B015A8(Slot80 *p)
     return 1;
 }
 
-int func_01B016B8(Slot80 *p)
+int macalania_spring1_legmove_update(Slot80 *p)
 {
     float m0[4][4];
     float m1[4][4];

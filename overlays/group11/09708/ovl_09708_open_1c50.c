@@ -27,7 +27,7 @@ extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B01C50(int a0)
+int macalania_spring1_effect_init(int a0)
 {
     func_01B02430(D_01B028D0);
     D_01B00660 = &D_01B57AC0;

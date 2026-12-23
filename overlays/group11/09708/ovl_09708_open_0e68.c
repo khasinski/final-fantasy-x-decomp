@@ -15,7 +15,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void func_01B00E68(void *out, struct Chr *a1, float f0, float f1)
+void lake_build_surface_mtx_bone3(void *out, struct Chr *a1, float f0, float f1)
 {
     float m0[4][4];
     float m1[4][4];
@@ -32,7 +32,7 @@ void func_01B00E68(void *out, struct Chr *a1, float f0, float f1)
     sceVu0MulMatrix(out, m0, m2);
 }
 
-int func_01B00F08(Slot80 *p)
+int macalania_spring1_dive_init(Slot80 *p)
 {
     func_01B02430(D_01B027C8, D_01B00C30);
     g_PppCurrentHeapMgr = &D_01B00678;
@@ -50,7 +50,7 @@ int func_01B00F08(Slot80 *p)
     return 1;
 }
 
-int func_01B00FB8(Slot80 *p)
+int macalania_spring1_dive_update(Slot80 *p)
 {
     Ch_ElemGetPos(D_01B00C34, 3, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.position.y = D_01B0064C;

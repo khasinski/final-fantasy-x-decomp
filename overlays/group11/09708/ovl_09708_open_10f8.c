@@ -15,7 +15,7 @@ extern char D_01B027F0[];
 
 extern int func_01B02430(char *, ...);
 
-int func_01B010F8(Slot80 *p)
+int macalania_spring1_ripple2_init(Slot80 *p)
 {
     func_01B02430(D_01B027F0, D_01B00C30);
     g_PppCurrentHeapMgr = &D_01B00678;
@@ -38,19 +38,19 @@ int func_01B010F8(Slot80 *p)
     return 1;
 }
 
-int func_01B011D0(Slot80 *p)
+int macalania_spring1_ripple2_update(Slot80 *p)
 {
     float m[4][4];
 
     if (p - D_01B00A30 == 0) {
-        func_01B00E68(m, D_01B00C34, D_01B00644, p->pose.scale[0]);
+        lake_build_surface_mtx_bone3(m, D_01B00C34, D_01B00644, p->pose.scale[0]);
         if (D_01B00C40 >= 0xB91) {
             if (FadeParticleAlpha(p, 0x199) <= 0) {
                 return 0;
             }
         }
     } else {
-        func_01B00E68(m, D_01B00C38, D_01B00648, p->pose.scale[0]);
+        lake_build_surface_mtx_bone3(m, D_01B00C38, D_01B00648, p->pose.scale[0]);
     }
     sceVu0CopyMatrix(&g_pppWorldMatrix, m);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);

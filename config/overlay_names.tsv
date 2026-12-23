@@ -3061,3 +3061,24 @@ overlays/group11/09705/ovl_09705_part_2f00.c	func_01B02F00	celestial_mirror_ligh
 overlays/group11/09705/ovl_09705_part_2f00.c	func_01B02F88	celestial_mirror_light_close	Logs s1_hikari_close and frees primary light beam PObject
 overlays/group11/09705/ovl_09705_open_2fd8.c	func_01B02FD8	celestial_mirror_effect_init	Logs op_effect_init, initializes PPP and all 14 weapon upgrade TtRings in 09705
 overlays/group11/09705/ovl_09705_open_2fd8.c	func_01B031E8	celestial_mirror_effect_update	Main frame loop calling celestial_mirror_update_weapon_rings and terminating on Atel flag
+overlays/group11/09708/ovl_09708_open_0e68.c	func_01B00E68	lake_build_surface_mtx_bone3	Builds horizontal water-surface ripple matrix from character bone 3 at height f0 with uniform scale f1
+overlays/group11/09708/ovl_09708_open_0e68.c	func_01B00F08	macalania_spring1_dive_init	Logs s1_dive_init and starts dive splash PPP part 6
+overlays/group11/09708/ovl_09708_open_0e68.c	func_01B00FB8	macalania_spring1_dive_update	Tracks character bone 3 and steps dive splash PPP part 6
+overlays/group11/09708/ovl_09708_simple0.c	func_01B010A8	macalania_spring1_dive_close	Logs s1_dive_close and frees dive splash PObject
+overlays/group11/09708/ovl_09708_open_10f8.c	func_01B010F8	macalania_spring1_ripple2_init	Logs s1_hamon2_init and starts secondary water ripple PPP part
+overlays/group11/09708/ovl_09708_open_10f8.c	func_01B011D0	macalania_spring1_ripple2_update	Updates secondary water ripple surface matrix and steps PPP slot
+overlays/group11/09708/ovl_09708_simple1.c	func_01B01328	macalania_spring1_ripple2_close	Logs s1_hamon2_close and frees secondary water ripple PObject
+overlays/group11/09708/ovl_09708_open_1378.c	func_01B01378	lake_ripple_light_init	shared/func_01B01378_09708.inc.c: logs s1_hamonlight_init and starts water ripple light PPP part 5
+overlays/group11/09708/ovl_09708_open_1378.c	func_01B01428	lake_ripple_light_update	shared/func_01B01428_09708.inc.c: updates looping water ripple light PPP part 5 on lake surface
+overlays/group11/09708/ovl_09708_simple2.c	func_01B01558	macalania_spring1_ripple_light_close	Logs s1_hamonlight_close and frees ripple light PObject
+overlays/group11/09708/ovl_09708_open_15a8.c	func_01B015A8	macalania_spring1_legmove_init	Logs s1_legmove_init and starts leg wake PPP part
+overlays/group11/09708/ovl_09708_open_15a8.c	func_01B016B8	macalania_spring1_legmove_update	Builds leg wake matrix from character limb bone and steps PPP slot
+overlays/group11/09708/ovl_09708_simple3.c	func_01B017F8	macalania_spring1_legmove_close	Logs s1_legmove_close and frees leg wake PObject
+overlays/group11/09708/ovl_09708_open_1848.c	func_01B01848	macalania_spring1_leg_init	Logs s1_leg_init and starts leg ripple PPP part
+overlays/group11/09708/ovl_09708_open_1848.c	func_01B018F8	macalania_spring1_leg_update	Tracks character leg bone 0xBA and steps leg ripple PPP slot
+overlays/group11/09708/ovl_09708_simple4.c	func_01B01A08	macalania_spring1_leg_close	Logs s1_leg_close and frees leg ripple PObject
+overlays/group11/09708/ovl_09708_open_1a58.c	func_01B01A58	macalania_spring1_ripple_init	Logs s1_hamon_init and starts primary water ripple PPP part
+overlays/group11/09708/ovl_09708_open_1a58.c	func_01B01B08	macalania_spring1_ripple_update	Builds primary water ripple surface matrix and steps PPP slot
+overlays/group11/09708/ovl_09708_simple5.c	func_01B01C00	macalania_spring1_ripple_close	Logs s1_hamon_close and frees primary water ripple PObject
+overlays/group11/09708/ovl_09708_open_1c50.c	func_01B01C50	macalania_spring1_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds PC_Tidus and PC_Yuna for 09708
+overlays/group11/09708/ovl_09708_open_1e88.c	func_01B01E88	macalania_spring1_effect_update	Main frame loop stepping 09708 Macalania Spring TtRings under Atel flags
