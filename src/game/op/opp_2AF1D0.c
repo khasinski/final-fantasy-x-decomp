@@ -371,6 +371,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     s0 = pool->packetCursor;
     {
+        /* DEBT(ORDER): prepare the scratch pointers between the two GIF tag stores and interleave the first marker writes. */
         u64 k2;
         float sc;
         float step;
@@ -437,6 +438,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
     {
+        /* DEBT(ORDER): load both Z coordinates before reloading the endpoints for X. */
         u8 *scratch = targets[2].scratch;
         ScriptSub *endpoint;
         float radius;
@@ -460,6 +462,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     *(u64 *)(s0 + 0x18) = 0x441EULL;
     s0 += 0x20;
     if (n > 0) {
+        /* DEBT(ORDER): clear the high corner before ALPHA and interleave the colour stores with the projection arguments. */
         u64 alphaReg = 0x42ULL;
         s32 m10;
         col = -0x80;

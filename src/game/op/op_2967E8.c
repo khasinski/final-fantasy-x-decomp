@@ -2278,30 +2278,26 @@ void op_et_astatus_effect_change(Chr *key, int v)
 
 void op_et_astatus_effect_off(Chr *key)
 {
-    OpCharacterStatus *temp_17;
-    s32 temp_16;
-    s32 temp_2;
-    u8 temp_3;
+    int index = opus_get_chr_status_index(key, 0, 0);
+    OpCharacterStatus *status;
+    int inBattle;
 
-    temp_2 = opus_get_chr_status_index(key, 0, 0);
-    if (temp_2 >= 0)
-    {
-        temp_17 = &owu_chr_status[temp_2];
-        DebugPrintf(&g_OpEtAstatusChangeOffFmt, temp_17->key, key);
-        opu_et_unit_free_by_id(temp_2 + 0x60004000);
-        temp_16 = MsBattleChrStart() != 0;
-        temp_17->primaryRgba = 0x80808080;
-        temp_17->secondaryRgba = 0x80808080;
-        opus_chara_rgba_set(key, 0x80808080, temp_16);
-        opus_chara_status_rgb_set(key, temp_16);
-        temp_3 = temp_17->statusFlags;
-        if (temp_3 & 1)
-        {
-            temp_17->statusFlags = temp_3 & 0xFE;
-            Ch_ClutDispose(temp_17->chr);
-        }
-        temp_17->statusFlags = 0;
+    if (index < 0) {
+        return;
     }
+    status = &owu_chr_status[index];
+    DebugPrintf(&g_OpEtAstatusChangeOffFmt, status->key, key);
+    opu_et_unit_free_by_id(index + 0x60004000);
+    inBattle = MsBattleChrStart() != 0;
+    status->primaryRgba = 0x80808080;
+    status->secondaryRgba = 0x80808080;
+    opus_chara_rgba_set(key, 0x80808080, inBattle);
+    opus_chara_status_rgb_set(key, inBattle);
+    if (status->statusFlags & 1) {
+        status->statusFlags &= ~1;
+        Ch_ClutDispose(status->chr);
+    }
+    status->statusFlags = 0;
 }
 
 void op_et_astatus_effect_off_all(void) {
