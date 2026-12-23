@@ -48,7 +48,7 @@ extern u8 g_data_0840[];
 extern u8 g_data_0870[];
 extern EgoClass g_vtbl_19b0; /* EgoMovMat */
 
-void ovl_09526_2a90(OvlInitArgs *args)
+void EgoMovMat_init(OvlInitArgs *args)
 {
     EgoMovMat *n;
     EgoMovMat *p;

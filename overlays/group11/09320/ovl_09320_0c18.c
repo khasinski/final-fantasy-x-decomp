@@ -11,14 +11,14 @@ typedef struct {
 extern FadeState_09320 g_fade_6060;
 extern int g_fade_done_606c;
 
-extern void func_01B00E58(int, int, int, int, int, int, int, int);
+extern void effect_draw_jittered_screen_strips(int, int, int, int, int, int, int, int);
 
 static inline int lerp_chan(int a, int b, int t, int d)
 {
     return ((t * a + (d - t) * b) / d) & 0xFF;
 }
 
-void ovl_09320_0c18(void)
+void sonic_tail_strip_fade_task(void)
 {
     int r, g, b, a;
 
@@ -71,6 +71,6 @@ void ovl_09320_0c18(void)
     }
 
     if (g_fade_done_606c == 0) {
-        func_01B00E58(0xC, 2, 0x80, 0x40, r, g, b, a);
+        effect_draw_jittered_screen_strips(0xC, 2, 0x80, 0x40, r, g, b, a);
     }
 }

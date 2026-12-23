@@ -17,7 +17,7 @@ extern void D_01B00DA0(Flight *);
 extern P8Motion D_01B05D28;
 extern const P8MotCmd D_01B00418[];
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void D_01B00BB8(P8Task *);
+extern void effect_motion_particles_done_task(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_target_get_pos(s32, void *, s32);
@@ -95,7 +95,7 @@ s32 ovl_09224_08b0(void)
     n->group = 1;
     effect_task_enqueue(n);
     simple_particle_pool_init((FlightParticle *)(s6 + 0x160000), 128);
-    n = effect_task_alloc(D_01B00BB8);
+    n = effect_task_alloc(effect_motion_particles_done_task);
     n->group = 2;
     effect_task_enqueue(n);
     return 0;

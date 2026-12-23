@@ -7,7 +7,7 @@ void scene_ppp_step_part(void *);
 void scene_curve_pool_draw(void);
 void scene_line_trail_pool_draw(void);
 
-void func_01B069D0(void)
+void scene_after_ot3d_draw_pools(void)
 {
     g_pppPacketPtr = D_01B1DA8C;
     scene_ppp_step_part(D_01B0CF60);

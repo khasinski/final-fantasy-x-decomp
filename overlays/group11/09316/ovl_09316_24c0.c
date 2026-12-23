@@ -21,7 +21,7 @@ typedef struct {
     u32 pad[2];
 } Param2_09316_24c0;
 
-void func_01B024C0(u8 *a0, u8 *a1, void *a2) {
+void ego_build_ground_omd_256(u8 *a0, u8 *a1, void *a2) {
     float mat[16];
     float v0[4];
     float v1[4];

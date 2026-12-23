@@ -50,7 +50,7 @@ extern u8 D_01B0E130[];
 extern void *D_01B0E15C;
 extern int D_01B018C8;
 
-extern void func_01B024C0(void *, void *, void *);
+extern void ego_build_ground_omd_256(void *, void *, void *);
 extern void EgoChrs_init(void *);
 extern void EgoChrDraw_mark_done(void *);
 extern void EgoChrDraw_init(void *);
@@ -71,7 +71,7 @@ typedef union {
     u32 u;
 } Reg26A0;
 
-void ovl_09316_26a0(EgoTaskCall *arg0)
+void leaping_swing_scene_task(EgoTaskCall *arg0)
 {
     register u8 *r_3_1 __asm__("$3");
     register Reg26A0 r_4_1 __asm__("$4");
@@ -188,7 +188,7 @@ again:
             __asm__ volatile("" : "+r"(p1420)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             p1420 += 0x1420;
             __asm__("" :  : "r"(p1420));
-            func_01B024C0(r_4_1.p, p1460, p1420);
+            ego_build_ground_omd_256(r_4_1.p, p1460, p1420);
             __asm__("" :  : "r"(st->sub40), "r"(st->sub40), "r"(&args.p10));
         }
         st->state = 10;

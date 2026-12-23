@@ -49,11 +49,11 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B00B70(P8Task *);
-extern void func_01B00C00(void);
-extern void func_01B00C18(P8Task *);
+extern void effect_motion_particles_done_task(P8Task *);
+extern void sonic_tail_attach_bone77_cb(void);
+extern void sonic_tail_strip_fade_task(P8Task *);
 
-int func_01B00930(void)
+int sonic_tail_scene_init(void)
 {
     float vec[4];
     u8 *p = D_01B2C580;
@@ -71,7 +71,7 @@ int func_01B00930(void)
     particle_mgr_start(mgr, ctx, 1, 0x16, 0, 0, 0.15f);
     effect_target_get_pos(-1, ctx->fD0, 0);
     ctx->fC4 = effect_target_get_yaw(-1);
-    ctx->w104 = (void *)func_01B00C00;
+    ctx->w104 = (void *)sonic_tail_attach_bone77_cb;
     p += 0x140000;
     effect_sound_seq_init(p, res, D_01B004C8);
     ctx->w110 = p;
@@ -89,7 +89,7 @@ int func_01B00930(void)
     D_01B06060.w08 = 0;
     D_01B0606C = 0;
     effect_motion_seq_init(-1, &D_01B056B8, D_01B004E0);
-    effect_task_enqueue(effect_task_alloc(func_01B00C18));
-    effect_task_enqueue(effect_task_alloc(func_01B00B70));
+    effect_task_enqueue(effect_task_alloc(sonic_tail_strip_fade_task));
+    effect_task_enqueue(effect_task_alloc(effect_motion_particles_done_task));
     return 0;
 }

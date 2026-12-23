@@ -5,16 +5,16 @@
 #include "common.h"
 
 extern u8 D_01B00A80[];
-void func_01B02068(void *);
+void jecht_beam_motion_task(void *);
 void EgoTask_init(void *m);
 void EgoTaskTag_push_back(void *m);
 
-void func_01B02168(u8 *a0, int a1)
+void jecht_beam_motion_start(u8 *a0, int a1)
 {
     void *m[4];
 
     m[0] = a0;
-    m[1] = func_01B02068;
+    m[1] = jecht_beam_motion_task;
     m[2] = a0;
     EgoTask_init(m);
     m[0] = D_01B00A80;

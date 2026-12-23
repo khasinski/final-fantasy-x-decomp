@@ -45,7 +45,7 @@ extern u8 D_01B009A8[], D_01B009C8[], D_01B010A0[], D_01B00F78[], D_01B00F20[], 
     D_01B00FD0[], D_01B02238[], D_01B01D00[], D_01B01C00[], D_01B02200[], D_01B00780[], D_01B0EE70[];
 extern u8 *MsGetTargetList(int, int *);
 extern s8 MsEffectGetTargetFlag(unsigned char);
-extern void func_01B02F70(void *, void *, void *), double_reaper_slash_start(void *, void *, int),
+extern void ego_build_ground_omd_256(void *, void *, void *), double_reaper_slash_start(void *, void *, int),
     double_reaper_hit_burst_start(void *, void *, int);
 extern void EgoChrs_init(void *), func_01B06268(void *), func_01B06A48(void *), EgoShake_init(void *),
     EgoChrDraw_init(void *), EgdBlur_init(void *), func_01B097E8(void *), func_01B09CB8(void *),
@@ -354,7 +354,7 @@ again:
         pos->v[1] = D_01B005D8;
         call_func_01B09CB8(model, D_01B009A8);
         call_func_01B069D8(cam, data);
-        func_01B02F70(w->follow, pos, model);
+        ego_build_ground_omd_256(w->follow, pos, model);
         w->state = 10;
         break;
     }

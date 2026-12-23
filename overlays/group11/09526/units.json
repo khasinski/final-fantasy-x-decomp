@@ -421,7 +421,7 @@
     "discovered_code_bytes": 108,
     "syms": {
       "D_01B00A80": "0x01B00A80",
-      "func_01B02068": "0x01B02068",
+      "jecht_beam_motion_task": "0x01B02068",
       "EgoTask_init": "0x01B0D628",
       "EgoTaskTag_push_back": "0x01B0DA30"
     }
@@ -508,20 +508,20 @@
       "func_01B04150": "0x01B04150",
       "func_01B0AF58": "0x01B0AF58",
       "func_01B08350": "0x01B08350",
-      "func_01B02A90": "0x01B02A90",
+      "EgoMovMat_init": "0x01B02A90",
       "func_01B0C678": "0x01B0C678",
       "func_01B071C8": "0x01B071C8",
       "EgoBgVal_start_fade": "0x01B072F8",
       "func_01B0BE08": "0x01B0BE08",
       "func_01B0BDD0": "0x01B0BDD0",
-      "func_01B02168": "0x01B02168",
+      "jecht_beam_motion_start": "0x01B02168",
       "EgoBgVal_start_fade_with_threshold": "0x01B073D8",
       "EgoNode_detach": "0x01B03058",
       "func_01B02F88": "0x01B02F88",
       "func_01B045D0": "0x01B045D0",
       "func_01B044C8": "0x01B044C8",
       "EgoListItm_unlink": "0x01B0D6D0",
-      "func_01B021D8": "0x01B021D8"
+      "jecht_beam_scene_task": "0x01B021D8"
     }
   }
 ]

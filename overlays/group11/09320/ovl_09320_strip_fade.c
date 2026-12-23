@@ -17,7 +17,7 @@ static __inline__ void setWords(StripQword *p, u32 x, u32 y, u32 z, u32 w)
     p->w[3] = w;
 }
 
-void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
+void effect_draw_jittered_screen_strips(int horizontalJitter, int verticalJitter, int maxHeight,
                     int stripCount, u8 red, u8 green, u8 blue, u8 alpha)
 {
     int left;

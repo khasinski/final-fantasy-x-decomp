@@ -69,7 +69,7 @@ extern void EgoTgts_init(void *), func_01B093D8(void *), func_01B0BE50(void *), 
 extern int MsSetChrTransparent(int id, float f, int b), MsSetChrVisible(int a, int b);
 extern int MsGetDamageInfo(int, int, int *, int *, int *), MsEffectCheckMotion(int v);
 extern void MsEffectEndMotion(int id, int value), MsEffectPlayEndMotion(int);
-extern void func_01B030F0(DamageEffect *, TargetGroup_09489_3370 *, float *, int, float);
+extern void ultima_fury_blast_start(DamageEffect *, TargetGroup_09489_3370 *, float *, int, float);
 extern u8 *MsGetBattleList(int, int *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
@@ -169,7 +169,7 @@ static __inline__ void start_color(ColorTransition *transition, float step, int 
 #undef SHARED_S2
 #undef SHARED_S3
 
-void func_01B03370(Update_09489_3370 *u)
+void ultima_fury_scene_task(Update_09489_3370 *u)
 {
     Controller_09489_3370 *s = u->controller;
     TargetGroup_09489_3370 *targets = &D_01B00C00;
@@ -279,7 +279,7 @@ again:
             DamageEffect *effect = &s->effects[j];
             float *center = D_01B01140[0].value;
             float scale = (frnd() - 0.99f) * 0.4f + 0.8f;
-            func_01B030F0(effect, targets, center, s->emitted == 0, scale);
+            ultima_fury_blast_start(effect, targets, center, s->emitted == 0, scale);
         }
         s->remaining--;
         s->emitted++;

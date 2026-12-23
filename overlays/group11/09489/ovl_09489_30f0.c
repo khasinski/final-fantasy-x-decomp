@@ -22,7 +22,7 @@ extern u8 D_01B008A0[];
 extern u8 D_01B008D0[];
 extern u8 D_01B0EA60[];
 
-extern void func_01B02F78(void *);
+extern void ultima_fury_blast_task(void *);
 extern void func_01B093D8(void *);
 extern void func_01B0A560(void *);
 extern void func_01B0BE18(void *);
@@ -31,7 +31,7 @@ extern void func_01B0C6C0(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B030F0(Work30F0 *w, void *a1, float *a2, int a3, float f12)
+void ultima_fury_blast_start(Work30F0 *w, void *a1, float *a2, int a3, float f12)
 {
     union {
         void *c[6];
@@ -46,7 +46,7 @@ void func_01B030F0(Work30F0 *w, void *a1, float *a2, int a3, float f12)
     u8 *sub2E4 = w->sub2E4;
 
     u.c[0] = w;
-    u.c[1] = (void *)func_01B02F78;
+    u.c[1] = (void *)ultima_fury_blast_task;
     u.c[2] = w;
     EgoTask_init(u.c);
 

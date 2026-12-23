@@ -12,7 +12,7 @@ void *effect_target_get_handle(int a0);
 void effect_target_set_rot(float a0);
 float effect_target_get_height(int a0);
 
-void func_01B018E8(float a0)
+void hellbiter_set_target_yaw(float a0)
 {
     register float c __asm__("$f1") = 4.712389f; /* DEBT(REG): pin to match ee-gcc register allocation */
     float f = c - a0;
@@ -25,7 +25,7 @@ void func_01B018E8(float a0)
     effect_target_set_rot(f);
 }
 
-void func_01B01958(int a0, float *a1, int a2)
+void hellbiter_target_get_pos(int a0, float *a1, int a2)
 {
     float tmp[4];
     void *chr;

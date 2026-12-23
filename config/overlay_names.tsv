@@ -5372,3 +5372,31 @@ overlays/group11/09294/ovl_09294_0c78.c	ovl_09294_0c78	thwack_main_task	Thwack (
 overlays/group11/09294/ovl_09294_0c78.c	ovl_09294_0da0	thwack_path_dust_cb	Character-path callback spawning rising dust sprite every other frame along path.
 overlays/group11/09294/ovl_09294_0ec8.c	ovl_09294_0ec8	thwack_path_debris_cb	Character-path callback emitting randomized impact debris sprites while remaining < 19.
 overlays/group11/09294/ovl_09294_13a8.c	ovl_09294_13a8	thwack_return_path_cb	Character-path completion callback returning caster to battle home position over 12 frames.
+overlays/group11/09316/ovl_09316_2438.c	ovl_09316_2438	leaping_swing_delay_task	Leaping Swing/Shinryudan timer Ego task waiting 0x5A frames before unlinking.
+overlays/group11/09316/ovl_09316_24c0.c	func_01B024C0	ego_build_ground_omd_256	Shared [9316, 9317] builds textured ground rectangle OMD (size 0x100) via yiRectToOMD and yiRectToOMD_maketex.
+overlays/group11/09316/ovl_09316_26a0.c	ovl_09316_26a0	leaping_swing_scene_task	Leaping Swing/Shinryudan main scene Ego state-machine task ending caster motion and EgoChrDraw on completion.
+overlays/group11/09316/ovl_09316_2da0.c	ovl_09316_2da0	leaping_swing_init	Leaping Swing/Shinryudan overlay init configuring battle targets, Ego task tag, particle env, cues, and scene task.
+overlays/group11/09320/ovl_09320_0930.c	func_01B00930	sonic_tail_scene_init	Sonic Tail/Space-Time Vorpal scene init configuring particle mgr, strip fade state, motion seq, and tasks.
+overlays/group11/09320/ovl_09320_0b70.c	ovl_09320_0b70	effect_motion_particles_done_task	Shared [9320, 9224] main task updating motion seq and particle mgr and terminating once done flag is set.
+overlays/group11/09320/ovl_09320_0c00.c	ovl_09320_0c00	sonic_tail_attach_bone77_cb	Sonic Tail particle callback tracking caster bone 0x77 position into particle translation.
+overlays/group11/09320/ovl_09320_0c18.c	ovl_09320_0c18	sonic_tail_strip_fade_task	Sonic Tail task stepping 3-phase RGBA ramp and rendering jittered horizontal screen strip distortion.
+overlays/group11/09320/ovl_09320_strip_fade.c	func_01B00E58	effect_draw_jittered_screen_strips	Submits scratchpad GIF DMA packet rendering horizontally/vertically jittered framebuffer strips with RGBA tint.
+overlays/group11/09489/ovl_09489_2f78.c	func_01B02F78	ultima_fury_blast_task	Ultima Fury per-blast Ego task applying target damage at frame 90 and tearing down blast nodes.
+overlays/group11/09489/ovl_09489_30f0.c	func_01B030F0	ultima_fury_blast_start	Initializes EgoTask for ultima_fury_blast_task, configures randomized blast offset, and binds target list.
+overlays/group11/09489/ovl_09489_3370.c	func_01B03370	ultima_fury_scene_task	Ultima Fury main scene Ego state-machine task spawning blasts, restoring ambient light, and unlinking.
+overlays/group11/09489/ovl_09489_3d48.c	func_01B03D48	ultima_fury_init	Ultima Fury overlay init setting up targets, particle env, cues, camera buffer from hit count, and scene task.
+overlays/group11/09489/ovl_09489_3ea0.c	func_01B03EA0	ego_effect_cleanup_clear_flag	Shared [9489, 9190] overlay cleanup invoking func_0029A890 to clear bit 1 of D_00703FF0.bE.
+overlays/group11/09526/ovl_09526_2068.c	ovl_09526_2068	jecht_beam_motion_task	Jecht Beam caster motion Ego task switching to motion 0x7A/0x8A after delay and unlinking when finished.
+overlays/group11/09526/ovl_09526_2168.c	func_01B02168	jecht_beam_motion_start	Initializes EgoTask for jecht_beam_motion_task and pushes onto Ego task tag.
+overlays/group11/09526/ovl_09526_21d8.c	func_01B021D8	jecht_beam_scene_task	Jecht Beam main scene Ego state-machine task driving beam nodes and teardown.
+overlays/group11/09526/ovl_09526_2a90.c	ovl_09526_2a90	EgoMovMat_init	EgoMovMat constructor attaching node to parent, initializing identity matrices and default vector, and setting vtable.
+overlays/group11/09635/ovl_09635_09c0.c	func_01B009C0	hellbiter_ready_poll	Waits for cues and head character load, marks effect ready, runs hellbiter_scene_init, and installs update hooks.
+overlays/group11/09635/ovl_09635_1020.c	func_01B01020	hellbiter_fade_dim_cb	Starts 30-frame gray screen dim fade from 1.0 to 0.5 during Hellbiter.
+overlays/group11/09635/ovl_09635_1540.c	func_01B01540	hellbiter_fade_restore_cb	Starts 30-frame gray screen restore fade from 0.5 back to 1.0 during Hellbiter.
+overlays/group11/09635/ovl_09635_18e8.c	func_01B018E8	hellbiter_set_target_yaw	Wraps angle 3*pi/2 - a0 into [-pi, pi] and applies via effect_target_set_rot.
+overlays/group11/09635/ovl_09635_18e8.c	func_01B01958	hellbiter_target_get_pos	Reads target character world/optpos/ground position according to mode selector a2.
+overlays/group11/09655/ovl_09655_more500_23d8.c	func_01B023D8	scene_pad_get_held	Returns current held controller button bitmask for pad index i.
+overlays/group11/09655/ovl_09655_more500_23f0.c	func_01B023F0	scene_pad_get_released	Returns newly released controller button bitmask for pad index i.
+overlays/group11/09655/ovl_09655_more500_2408.c	func_01B02408	scene_pad_get_trigger	Returns newly pressed (trigger) controller button bitmask for pad index i.
+overlays/group11/09655/ovl_09655_more500_6918.c	func_01B06918	scene_camera_start_script	Selects camera script index, resets frame/counters, and applies initial keyframe.
+overlays/group11/09655/ovl_09655_more500_69d0.c	func_01B069D0	scene_after_ot3d_draw_pools	After-OT3D callback stepping PPP part and drawing curve and line-trail pools.

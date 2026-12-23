@@ -28,7 +28,7 @@ typedef struct {
     Work2F78 *w;        /* 0x04 */
 } Arg2F78;
 
-void func_01B02F78(Arg2F78 *a)
+void ultima_fury_blast_task(Arg2F78 *a)
 {
     Work2F78 *w = a->w;
     void *m0;

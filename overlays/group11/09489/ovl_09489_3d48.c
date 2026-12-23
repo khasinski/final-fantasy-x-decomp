@@ -22,7 +22,7 @@ extern HeapCfg *D_01B0EA8C;
 extern u8 D_01BCBF80[];
 extern u8 D_01CCBF80[];
 
-int func_01B03D48(void)
+int ultima_fury_init(void)
 {
     void *msg[2];
     void *msg2;

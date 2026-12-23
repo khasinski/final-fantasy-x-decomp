@@ -13,7 +13,7 @@ void effect_run_update_tasks(void);
 int hellbiter_load_head_chr_poll(void);
 void hellbiter_scene_init(void);
 
-int func_01B009C0(void)
+int hellbiter_ready_poll(void)
 {
     int ready;
 
