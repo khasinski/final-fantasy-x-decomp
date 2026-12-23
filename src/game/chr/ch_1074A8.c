@@ -8,22 +8,6 @@
 #include "ffx/globals.h"
 #include "vu0.h"
 
-/* Float constants. The EE reads them from the small-data section, at an offset below the global pointer ($gp); other
- * compilers use the value. GP_BARRIER makes the EE compiler read the next constant after this point. */
-#if defined(_R5900) || defined(__R5900__)
-/* DEBT(REG): address float constants relative to the EE global pointer ($gp). */
-register u8 *gp __asm__("$28");
-#define GP_FLOAT(offset, value) (*(float *)(gp - (offset)))
-#define GP_FLOAT_VOLATILE(offset, value) (*(volatile float *)(gp - (offset)))
-#define GP_BARRIER() __asm__("" : "+r"(gp))
-#define GP_BARRIER_VOLATILE() __asm__ volatile("" : "+r"(gp))
-#else
-#define GP_FLOAT(offset, value) (value)
-#define GP_FLOAT_VOLATILE(offset, value) (value)
-#define GP_BARRIER() ((void)0)
-#define GP_BARRIER_VOLATILE() ((void)0)
-#endif
-
 s32 Ch_GetFuka(s32 i)
 {
     return g_ChrFuka[i];
@@ -34,26 +18,22 @@ void Ch_SetFuka(s32 i, s32 v)
     g_ChrFuka[i] = v;
 }
 
+static inline float wrap_angle(float angle)
+{
+    while (angle > 3.141592f) {
+        angle -= 2.0f * 3.141592f;
+    }
+    while (angle < -3.141592f) {
+        angle += 2.0f * 3.141592f;
+    }
+    return angle;
+}
+
 float Sg_AngleApproach(float a, float b, float step)
 {
-    float diff;
-    register float c __asm__("$f2");
+    float diff = wrap_angle(a - b);
     float res;
 
-    MIPS_LWC1_GP(c, 0x7F64, 3.141592f);
-    diff = a - b;
-    if (diff > c) {
-        do {
-            diff -= GP_FLOAT(0x7F60, 6.283184f);
-        } while (diff > c);
-    }
-    __asm__("");
-    c = GP_FLOAT(0x7F5C, -3.141592f);
-    if (diff < c) {
-        do {
-            diff += GP_FLOAT(0x7F58, 6.283184f);
-        } while (diff < c);
-    }
     if (diff == 0.0f) {
         return b;
     }
@@ -68,34 +48,10 @@ float Sg_AngleApproach(float a, float b, float step)
         }
         res = a + step;
     }
-    diff = GP_FLOAT(0x7F54, 3.141592f);
-    if (res > diff) {
-        do {
-            res -= GP_FLOAT(0x7F50, 6.283184f);
-        } while (res > diff);
-    }
-    GP_BARRIER();
-    diff = GP_FLOAT(0x7F4C, -3.141592f);
-    if (res < diff) {
-        do {
-            res += GP_FLOAT(0x7F48, 6.283184f);
-        } while (res < diff);
-    }
-    return res;
+    return wrap_angle(res);
 }
 
 void Ch_Sound(Chr *chr, s32 a);
-
-static inline float wrap_angle(float angle)
-{
-    while (angle > 3.141592f) {
-        angle -= 2.0f * 3.141592f;
-    }
-    while (angle < -3.141592f) {
-        angle += 2.0f * 3.141592f;
-    }
-    return angle;
-}
 
 #define SET_MOTION_OR_SEQUENCE(chr, mode, id) { \
     int motion = (id); \
@@ -394,43 +350,11 @@ void Apply_Envelope(Chr *chr)
 
 void Ch_SetRotX(Chr *chr, float a, float b)
 {
-    float c;
-
     if (b != 0.0f) {
-        c = GP_FLOAT(0x7EEC, 3.141592f);
-        if (a > c) {
-            do {
-                a -= GP_FLOAT(0x7EE8, 6.283184f);
-            } while (a > c);
-        }
-        GP_BARRIER();
-        c = GP_FLOAT(0x7EE4, -3.141592f);
-        if (a < c) {
-            do {
-                a += GP_FLOAT(0x7EE0, 6.283184f);
-            } while (a < c);
-        }
-        GP_BARRIER_VOLATILE();
-        c = GP_FLOAT(0x7EDC, 3.141592f);
-        chr->f16C = a;
-        chr->f170 = b * c / 180.0f;
+        chr->f16C = wrap_angle(a);
+        chr->f170 = b * 3.141592f / 180.0f;
     } else {
-        __asm__("");
-        c = GP_FLOAT(0x7ED8, 3.141592f);
-        if (a > c) {
-            do {
-                a -= GP_FLOAT(0x7ED4, 6.283184f);
-            } while (a > c);
-        }
-        GP_BARRIER();
-        c = GP_FLOAT(0x7ED0, -3.141592f);
-        if (a < c) {
-            do {
-                a += GP_FLOAT(0x7ECC, 6.283184f);
-            } while (a < c);
-        }
-        chr->f16C = a;
-        chr->f168 = a;
+        chr->f168 = chr->f16C = wrap_angle(a);
         chr->f170 = 0.0f;
     }
 }
@@ -500,7 +424,7 @@ void Ch_CalcElement(Chr *chr)
         {
             float f30 = chr->param->f30;
             one = chr->param->f38;
-            one = f30 / one * GP_FLOAT(0x7EC8, 0.01f);
+            one = f30 / one * 0.01f;
         }
         SPAD_MAT[0][0] = chr->f60 * one;
         SPAD_MAT[1][1] = chr->f64 * one;
@@ -510,23 +434,23 @@ void Ch_CalcElement(Chr *chr)
             sceVu0RotMatrixX(SPAD_MAT, SPAD_MAT, chr->f168);
         }
         {
-            register float c7ec4 __asm__("$f1") = GP_FLOAT(0x7EC4, 1.570796f);
+            register float c7ec4 __asm__("$f1") = 1.570796f;
             f0 = chr->f164;
             ry = -f0 - c7ec4;
         }
         ry2 = ry;
-        if (!(ry < GP_FLOAT(0x7EC0, 62.83184f) && ry > GP_FLOAT(0x7EBC, -62.83184f))) {
+        if (!(ry < 62.83184f && ry > -62.83184f)) {
             func_002F0008(g_SgStringWorkBuf, g_ChrRadianErrorFmt, func_002ED038(ry));
         }
-        pi = GP_FLOAT_VOLATILE(0x7EB8, 3.141592f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+        pi = 3.141592f;
         if (ry2 > pi) {
             do {
-                ry -= GP_FLOAT_VOLATILE(0x7EB4, 6.283184f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+                ry -= 6.283184f;
             } while (ry > pi);
         }
-        f0 = GP_FLOAT_VOLATILE(0x7EB0, -3.141592f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+        f0 = -3.141592f;
         while (ry < f0) {
-            ry += GP_FLOAT(0x7EAC, 6.283184f);
+            ry += 6.283184f;
         }
         sceVu0RotMatrixY(SPAD_MAT, SPAD_MAT, ry);
         SPAD_MAT[3][0] = chr->position.value.x + chr->f70;
@@ -619,11 +543,8 @@ s32 Ch_ElemGetAttr(Chr *chr, s32 key, void *attr, void *vec)
                 return 0;
             case 0x4000:
                 if (d != 0) {
-                    float c;
-                    float s;
+                    float s = 10000.0f / p->f30 / p->f30 * p->f38;
 
-                    MIPS_LWC1_GP(c, 0x7EA8, 10000.0f);
-                    s = c / p->f30 / p->f30 * p->f38;
                     d->x = e->offset[0] * s;
                     d->y = e->offset[1] * s;
                     d->z = e->offset[2] * s;
@@ -725,7 +646,7 @@ void Ch_OptposCalc(Chr *chr)
     if (t == 0) {
         return;
     }
-    s = GP_FLOAT(0x7EA4, 10000.0f) / p->f30 / p->f30 * p->f38;
+    s = 10000.0f / p->f30 / p->f30 * p->f38;
     n = t->entries[2].count;
     e = DISC_PTR(ParamEntry, t->entries[2].address);
     for (i = 0; i < n; i++, e++) {
@@ -772,7 +693,7 @@ void Ch_OptposCalc(Chr *chr)
     if (dy2 < 0.0f) {
         dy2 = -dy2;
     }
-    v2.value.y -= dy1 * GP_FLOAT(0x7EA0, 0.8f);
+    v2.value.y -= dy1 * 0.8f;
     chr->f520 = dy2;
     chr->v6D0 = v2;
 }
@@ -1053,9 +974,9 @@ void Ch_CalcMain(void)
 
             tmp = p->f174;
             if (Sg_GetKeepFps() == 2 && FLAGS_BIT(p, 20)) {
-                spd = p->f160 * GP_FLOAT(0x7E9C, 0.05f) * g_SgFrameStepScale;
+                spd = p->f160 * 0.05f * g_SgFrameStepScale;
             } else {
-                spd = p->f160 * GP_FLOAT(0x7E98, 0.05f);
+                spd = p->f160 * 0.05f;
             }
             p->displacement[0] = func_002E8648(tmp) * spd;
             p->displacement[2] = func_002E89C0(tmp) * spd;
@@ -1099,7 +1020,7 @@ void Ch_CalcMain(void)
         case 2: {
             float damp;
             float target;
-            float g = GP_FLOAT_VOLATILE(0x7E94, 0.32688832f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+            float g = 0.32688832f;
 
             tmp = 0.0f;
             if (g_SgWaterSurfaceY < p->position.value.y - 8.5f) {
@@ -1207,7 +1128,7 @@ typedef struct {
 } MouthWork;
 
 void Ch_MouthInit(Chr *chr) {
-    ((MouthWork *)&chr->b4E0)->f04 = GP_FLOAT(0x7E90, 1234.0f);
+    ((MouthWork *)&chr->b4E0)->f04 = 1234.0f;
 }
 
 extern u8 g_ChrMouthTalkTable[];
@@ -1276,43 +1197,29 @@ void Ch_Mouth(Chr *chr)
 
     elem_idx = Ch_OptposGetElement(chr, 0xD, 0);
     if (elem_idx != 0) {
-        float pi;
-        float ang2;
         ChrSlot *elem = &chr->slots[elem_idx];
         ChrParam *info = chr->param;
         register float f44 __asm__("$f4");
         float f48;
-        float neg_pi;
-        float ang;
+        float angle;
+        float deg;
+        float tmp;
 
-        {
-            register float deg __asm__("$f2");
-            deg = (float)m->h08;
-            deg /= 10.0f;
-            if ((s8)info->b43 != 0) {
-                deg = -deg;
-            }
-            pi = GP_FLOAT(0x7E8C, 3.141592f);
-            prod = deg * pi;
-            a = prod / 180.0f;
-            if (a > pi) {
-                do {
-                    a -= GP_FLOAT_VOLATILE(0x7E88, 6.283184f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
-                } while (a > pi);
-            }
-            GP_BARRIER();
-            neg_pi = GP_FLOAT(0x7E84, -3.141592f);
-            if (a < neg_pi) {
-                float two_pi = GP_FLOAT(0x7E80, 6.283184f);
-                do {
-                    a += two_pi;
-                } while (a < neg_pi);
-            }
-            ang = a;
+        deg = m->h08;
+        deg /= 10.0f;
+        if ((s8)info->b43 != 0) {
+            deg = -deg;
         }
-
+        prod = deg * 3.141592f;
+        a = prod / 180.0f;
+        while (a > 3.141592f) {
+            a -= 6.283184f;
+        }
+        while (a < -3.141592f) {
+            a += 6.283184f;
+        }
         f44 = info->f44;
-        ang2 = ang;
+        angle = a;
         elem->rotation[0] = f44;
         f48 = info->f48;
         elem->rotation[1] = f48;
@@ -1320,73 +1227,34 @@ void Ch_Mouth(Chr *chr)
         elem->rotation[2] = a;
         switch ((s8)info->b42) {
         case 0:
-            {
-                float tmp;
-                prod = f44 + ang2;
-                __asm__("");
-                pi = GP_FLOAT(0x7E7C, 3.141592f);
-                tmp = ang2;
-                elem->rotation[0] = prod;
-                if (tmp > pi) {
-                    float two_pi = GP_FLOAT(0x7E78, 6.283184f);
-                    do {
-                        tmp -= two_pi;
-                    } while (tmp > pi);
-                }
-                GP_BARRIER();
-                neg_pi = GP_FLOAT(0x7E74, -3.141592f);
-                if (tmp < neg_pi) {
-                    float two_pi = GP_FLOAT(0x7E70, 6.283184f);
-                    do {
-                        tmp += two_pi;
-                    } while (tmp < neg_pi);
-                }
+            prod = f44 + angle;
+            tmp = angle;
+            elem->rotation[0] = prod;
+            while (tmp > 3.141592f) {
+                tmp -= 6.283184f;
+            }
+            while (tmp < -3.141592f) {
+                tmp += 6.283184f;
             }
             break;
         case 1:
-            {
-                float tmp;
-                float sum;
-                pi = GP_FLOAT(0x7E6C, 3.141592f);
-                sum = f48 + ang2;
-                tmp = ang2;
-                elem->rotation[1] = sum;
-                if (tmp > pi) {
-                    float two_pi = GP_FLOAT(0x7E68, 6.283184f);
-                    do {
-                        tmp -= two_pi;
-                    } while (tmp > pi);
-                }
-                GP_BARRIER();
-                neg_pi = GP_FLOAT(0x7E64, -3.141592f);
-                if (tmp < neg_pi) {
-                    float two_pi = GP_FLOAT(0x7E60, 6.283184f);
-                    do {
-                        tmp += two_pi;
-                    } while (tmp < neg_pi);
-                }
+            elem->rotation[1] = f48 + angle;
+            tmp = angle;
+            while (tmp > 3.141592f) {
+                tmp -= 6.283184f;
+            }
+            while (tmp < -3.141592f) {
+                tmp += 6.283184f;
             }
             break;
         case 2:
-            {
-                float sum = a + ang2;
-                pi = GP_FLOAT(0x7E5C, 3.141592f);
-                a = ang2;
-                elem->rotation[2] = sum;
-                if (a > pi) {
-                    float two_pi = GP_FLOAT(0x7E58, 6.283184f);
-                    do {
-                        a -= two_pi;
-                    } while (a > pi);
-                }
-                GP_BARRIER();
-                neg_pi = GP_FLOAT(0x7E54, -3.141592f);
-                if (a < neg_pi) {
-                    float two_pi = GP_FLOAT(0x7E50, 6.283184f);
-                    do {
-                        a += two_pi;
-                    } while (a < neg_pi);
-                }
+            elem->rotation[2] = a + angle;
+            a = angle;
+            while (a > 3.141592f) {
+                a -= 6.283184f;
+            }
+            while (a < -3.141592f) {
+                a += 6.283184f;
             }
             break;
         }
