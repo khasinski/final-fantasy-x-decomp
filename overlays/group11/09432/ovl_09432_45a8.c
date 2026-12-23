@@ -3,17 +3,6 @@
 
 extern struct Oef2Hdr *D_01B00780;
 
-extern void EgoFlash_start_fade(void *);
-
-static __inline__ void ego_flash_start_fade(ColorTransition *flash, float rate, int repetitions)
-{
-    ColorTransitionMessage m;
-    m.transition = flash;
-    m.step = rate;
-    m.repetitions = repetitions;
-    EgoFlash_start_fade(&m);
-}
-
 void ego_spark_shower_task(EgoTaskCall *call)
 {
     EgoFloat4 center;
