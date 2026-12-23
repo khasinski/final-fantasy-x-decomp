@@ -1,4 +1,4 @@
-#include "common.h"
+#include "scan_draw_env.h"
 
 #include "ovl_resident.h"
 typedef unsigned long u64;
@@ -33,7 +33,7 @@ extern u128 g_GsEnvInitPacket[];
 
 void scan_ot_blend_scratch_to_fb(PktD088 *pkt, float alpha, float u0, float v0, float u1, float v1, float x0, float y0, float x1, float y1)
 {
-    volatile s32 idx; /* DEBT(FAKE): volatile delays reload of idx until after packet setup */
+    s32 idx;
     u8 *db = (u8 *)Sg_GetDBuffDC(&idx);
     u8 *env;
     u128 *tbl = g_GsEnvInitPacket;
@@ -59,7 +59,7 @@ void scan_ot_blend_scratch_to_fb(PktD088 *pkt, float alpha, float u0, float v0, 
     pkt->d70[0] = 97;
     pkt->d70[1] = 20;
 
-    env = (idx & 1) ? (db + 0x1D0) : (db + 0x60);
+    env = scan_draw_env(db, &idx);
     pkt->d60[0] = ((u64)(s32)(*(u64 *)env & 0x1FF) | 0x01080000ULL) | 0x0000000100000000ULL;
     pkt->d60[1] = 76;
 

@@ -1039,12 +1039,12 @@
       "D_01B1C130": "0x01B1C130",
       "D_01B1C15C": "0x01B1C15C",
       "EgoTgts_start_fall": "0x01B0E068",
-      "func_01B15578": "0x01B15578",
-      "func_01B11998": "0x01B11998",
-      "func_01B16D98": "0x01B16D98",
-      "func_01B19D70": "0x01B19D70",
-      "func_01B19500": "0x01B19500",
-      "func_01B194C8": "0x01B194C8",
+      "EgoVec_init": "0x01B15578",
+      "EgoChr_get_ground_pos": "0x01B11998",
+      "EgoStdMat_init": "0x01B16D98",
+      "EgoNdPart_init": "0x01B19D70",
+      "EgoSe_init": "0x01B19500",
+      "EgoSe_start": "0x01B194C8",
       "EgoListItm_unlink": "0x01B1ADC8"
     }
   },

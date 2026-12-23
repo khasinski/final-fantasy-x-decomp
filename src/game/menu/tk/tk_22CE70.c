@@ -683,23 +683,13 @@ int MenuSummon_Window2SelectionCheck(Task *window, int index, int action) { retu
 
 Task *MenuSummon_OpenWindow2(void)
 {
-    int two;
-    int one;
     int k = TkMenuGetCurrentSummon();
     Task *t = TkMenuMainAllocWindow();
 
-    two = 2;
-    t->selection = 0;
-    one = 1;
-    t->firstRow = 0;
-    t->targetRow = 0;
     t->onRegister = MenuSummon_Window2InitNop;
-    t->update = MenuSummon_WindowCtrl;
-    t->draw = MenuSummon_Window2Draw;
-    t->canClose = MenuSummon_Window2CanClose;
-    t->layer = two;
+    TkMenuInitWindow(t, MenuSummon_WindowCtrl, MenuSummon_Window2Draw, MenuSummon_Window2CanClose, 2);
     t->control.check = MenuSummon_Window2SelectionCheck;
-    t->requiredSelections = one;
+    t->requiredSelections = 1;
     t->itemCount = 10;
     t->group = 3;
     t->extent = 9;
@@ -740,6 +730,47 @@ extern s32 g_TkMenuSummonGrowHasItemsMask;
 void MenuSummon_OpenWindow(void);
 void MenuSummon_RestartWindow(void);
 u8 *TOMenuGetStatusMes(int);
+
+static inline void TkMenuSummonOpenGrowDialog(s32 *state)
+{
+    MenuListRow *row = SYS_TBL;
+    u8 *message;
+    u8 *yes;
+    u8 *no;
+    Task *dialog;
+
+    row += g_TkMenuSummonGrowWindow->selection;
+    TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
+    TkMn2SetMacroParam(1, 0x35, (int)row->id);
+    switch (row->b2) {
+    case 4:
+        message = TkMenuSummonMes(0xA);
+        yes = TkMenuSummonMes(0xB);
+        no = TkMenuSummonMes(0xC);
+        TkMenuOpenSubCmdWindow(message, yes, no);
+        dialog = TOMenuGetYesNoWindow();
+        dialog->layer = 3;
+        dialog->playSound = 0;
+        PLAY_SE(0x80000001);
+        *state = 0x15;
+        return;
+    case 5:
+        message = TkMenuSummonMes(8);
+        break;
+    case 7:
+        message = TkMenuSummonMes(6);
+        break;
+    case 6:
+    default:
+        message = TkMenuSummonMes(7);
+        break;
+    }
+    TkMenuOpenSubCmdWindow(message, 0, 0);
+    dialog = TOMenuGetYesNoWindow();
+    dialog->layer = 3;
+    PLAY_SE(0x80000003);
+    *state = 0x14;
+}
 
 void TkMenuCtrlSummon(Task *t)
 {
@@ -867,43 +898,7 @@ again:
         }
         break;
     case 19:
-        {
-            MenuListRow *e = SYS_TBL;
-            u8 *m0;
-            u8 *m1;
-            u8 *m2;
-            Task *yn;
-            e += g_TkMenuSummonGrowWindow->selection;
-            TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
-            TkMn2SetMacroParam(1, 0x35, (int)e->id);
-            switch (e->b2) {
-            case 4:
-                m0 = TkMenuSummonMes(0xA);
-                m1 = TkMenuSummonMes(0xB);
-                m2 = TkMenuSummonMes(0xC);
-                TkMenuOpenSubCmdWindow(m0, m1, m2);
-                    yn = TOMenuGetYesNoWindow();
-                    yn->layer = 3;
-                    yn->playSound = 0;
-                    MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), st, 0x15);
-                    break;
-            case 5:
-                m0 = TkMenuSummonMes(8);
-                goto show_err; /* DEBT(GOTO): preserve ee-gcc CFG */
-            case 7:
-                m0 = TkMenuSummonMes(6);
-                goto show_err; /* DEBT(GOTO): preserve ee-gcc CFG */
-            case 6:
-            default:
-                m0 = TkMenuSummonMes(7);
-            show_err:
-                TkMenuOpenSubCmdWindow(m0, 0, 0);
-                yn = TOMenuGetYesNoWindow();
-                yn->layer = 3;
-                MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000003), st, 0x14);
-                break;
-            }
-        }
+        TkMenuSummonOpenGrowDialog(st);
         break;
     case 21:
         {
@@ -1141,7 +1136,7 @@ void MenuSummon_CmdWindowCtrl(Task *o)
     Menu_CursorEase(1, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
     switch (o->state) {
     case 0:
-        EE_PROTO(int (*)(void), TkMenuRefreshSubCmdHelp)(); /* DEBT(TYPE): int view of a void function */
+        TkMenuRefreshSubCmdHelp();
         o->openStep = 0x155;
         *state = 1;
     case 1:

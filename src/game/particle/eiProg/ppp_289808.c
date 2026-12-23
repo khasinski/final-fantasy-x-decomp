@@ -39,7 +39,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     int n;
     int idx0;
     int idx;
-    int old;
+    int last;
     int div;
     int frames;
     u32 time;
@@ -86,7 +86,6 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     seg = n;
     sceVu0SubVector(&wk.previous, &wk.color, &wk.current);
     sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
-    /* DEBT(ORDER): the table slot's address in a variable puts the x18 store before the load */
     ref = &g_PppCurrentHeapMgr->tbl[ev->animation];
     wk.shape.draw.field18 = 0;
     anm = DISC_PTR(ShapeAnimation, *ref);
@@ -109,11 +108,12 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     idx = w->index;
     idx0 = idx;
     pts = w->points;
+    last = TAIL_POINTS - 1;
     sceVu0CopyVector(&wk.current, &pts[idx]);
     idx++;
     sceVu0CopyVector(&wk.previous, &wk.current);
     rest = step;
-    if (idx0 == TAIL_POINTS - 1) {
+    if (idx0 == last) {
         idx = 0;
     }
     sceVu0CopyVector(&wk.next, &pts[idx]);
@@ -129,11 +129,11 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     if (ev->drawFirst == 0) {
         goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
-    for (;;) {
+    while (1) {
         seed = (seed * 0x80D + 7) & 0xFFFF;
         r = (float)seed / 65535.0f;
         shape = shapePacketAt(anm, anm->frames[((time + seed) / div) % frames].offset);
-        VU0_KE_FTOI0_SB4(&wk.shape.draw.color.channel[0], &wk.color);
+        keVecToBytes(&wk.shape.draw.color.channel[0], &wk.color);
         r = 1.0f - r * ev->scaleVariation;
         wk.tmp.x = t * r;
         VU0_TAIL_AXES_POS(&wk.tmp);
@@ -150,13 +150,13 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
         VU0_TAIL_LOAD_STATE(buf);
     skip:
         if (n == 0) {
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+            break;
         }
-        VU0_KE_SUB_XYZW(&wk.color, &wk.color, &wk.colorStep);
+        keVecSub(&wk.color, &wk.color, &wk.colorStep);
         step -= dstep;
         t -= dt;
         if (step <= 0.0f) {
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+            break;
         }
         for (;;) {
             if (step <= acc) {
@@ -166,10 +166,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
                 acc -= step;
                 break;
             }
-            /* DEBT(ORDER): the old index in a variable of its own gives the original's move/xori/addiu order */
-            old = idx;
-            idx++;
-            if (old == TAIL_POINTS - 1) {
+            if (idx++ == last) {
                 idx = 0;
             }
             if (idx == idx0) {
@@ -282,28 +279,39 @@ static inline void hazeSetFlags(KeHazeArg *a, s32 flags)
     __builtin_memcpy(&a->offset[3], &flags, sizeof(flags));
 }
 
+/* The z and w parts of the roll matrix are constant. The 2x2 rotation is filled in for every copy. */
+static inline void hazeInitRoll(Vec4 *roll)
+{
+    roll[0].z = 0.0f;
+    roll[0].w = 0.0f;
+    roll[1].z = 0.0f;
+    roll[1].w = 0.0f;
+    roll[2].x = 0.0f;
+    roll[2].y = 0.0f;
+    roll[2].z = 1.0f;
+    roll[2].w = 0.0f;
+    roll[3].x = 0.0f;
+    roll[3].y = 0.0f;
+    roll[3].z = 0.0f;
+    roll[3].w = 1.0f;
+}
+
 /* The trail drawer of KeShpRibbon_Draw with a refraction ("Pht") quad drawn behind every copy: draws the shape n times
  * along the ring of recorded positions with fading colour and scale, each copy optionally rolled by a random angle. */
 void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
 {
-    /* DEBT(FAKE): the work data is one struct, so that each member address is a single frame-pointer sum (see
-     * KeShpTrailGrad_Draw in particle_288570.c). */
-    struct {
-        Vec4 m0[4];
-        Vec4 m1[4];
-        Vec4 rot[4];
-        Vec4 cur;
-        Vec4 prev;
-        Vec4 diff;
-        Vec4 next;
-        Vec4 col;
-        Vec4 dcol;
-        KeHazeArg ctx;
-        ShapeDrawParams draw;
-        u8 padDraw[16];
-        float sx;
-        float sy;
-    } wk;
+    Vec4 basis[4];
+    Vec4 projected[4];
+    Vec4 roll[4];
+    Vec4 current;
+    Vec4 previous;
+    Vec4 delta;
+    Vec4 next;
+    Vec4 color;
+    Vec4 colorStep;
+    KeHazeArg haze;
+    ShapeDrawWork shapeWork;
+    float size[2];
     s32 dbIdx;
     Vec4 *pts;
     ShapeAnimation *anm;
@@ -322,7 +330,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     u8 *p;
     int n;
     int idx;
-    int old;
+    int last;
     int frames;
     u32 seed;
     float t;
@@ -341,47 +349,47 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     }
     c = SLOT_WORK(u16, base, ctx, 1);
     w = SLOT_WORK(TailHazeWork, base, ctx, 0);
-    wk.ctx.color[0] = (s16)c[0] >> 7;
-    wk.ctx.color[1] = (s16)c[1] >> 7;
-    wk.ctx.color[2] = (s16)c[2] >> 7;
+    haze.color[0] = (s16)c[0] >> 7;
+    haze.color[1] = (s16)c[1] >> 7;
+    haze.color[2] = (s16)c[2] >> 7;
     al = (s16)c[3] >> 7;
     step = al * (1.0f / 128.0f);
-    wk.col.x = (s16)w->colors.start[0] >> 7;
-    wk.col.y = (s16)w->colors.start[1] >> 7;
-    wk.col.z = (s16)w->colors.start[2] >> 7;
-    wk.col.w = ((s16)w->colors.start[3] >> 7) * step;
+    color.x = (s16)w->colors.start[0] >> 7;
+    color.y = (s16)w->colors.start[1] >> 7;
+    color.z = (s16)w->colors.start[2] >> 7;
+    color.w = ((s16)w->colors.start[3] >> 7) * step;
     q = w->colors.end;
-    wk.cur.x = (s16)q[0] >> 7;
-    wk.cur.y = (s16)q[1] >> 7;
-    wk.cur.z = (s16)q[2] >> 7;
-    wk.cur.w = ((s16)q[3] >> 7) * step;
-    wk.ctx.color[3] = al;
+    current.x = (s16)q[0] >> 7;
+    current.y = (s16)q[1] >> 7;
+    current.z = (s16)q[2] >> 7;
+    current.w = ((s16)q[3] >> 7) * step;
+    haze.color[3] = al;
     n = ev->count - 1;
     seg = n;
-    sceVu0SubVector(&wk.prev, &wk.col, &wk.cur);
-    sceVu0DivVector(&wk.dcol, &wk.prev, seg);
+    sceVu0SubVector(&previous, &color, &current);
+    sceVu0DivVector(&colorStep, &previous, seg);
     ref = &g_PppCurrentHeapMgr->tbl[ev->animation];
-    wk.draw.field18 = 0;
-    wk.draw.flags = 0x80;
+    shapeWork.draw.field18 = 0;
+    shapeWork.draw.flags = 0x80;
     anm = DISC_PTR(ShapeAnimation, *ref);
-    wk.draw.params.depthBias = 0;
-    wk.draw.params.otIndex = 0;
-    wk.draw.params.p1 = 0;
-    wk.draw.params.p0 = 0;
-    wk.draw.matrix = wk.m1;
-    wk.draw.secondMatrix = 0;
-    sceVu0CopyMatrix(wk.m0, base->m10);
-    sceVu0UnitMatrix(wk.m1);
-    wk.ctx.mtx = g_pppScreenMatrix;
-    wk.ctx.tbl = g_pppScreenMatrix;
-    wk.sx = ev->width * mng->pose.scale[0];
-    wk.sy = ev->height * mng->pose.scale[1];
+    shapeWork.draw.params.depthBias = 0;
+    shapeWork.draw.params.otIndex = 0;
+    shapeWork.draw.params.p1 = 0;
+    shapeWork.draw.params.p0 = 0;
+    shapeWork.draw.matrix = projected;
+    shapeWork.draw.secondMatrix = 0;
+    sceVu0CopyMatrix(basis, base->m10);
+    sceVu0UnitMatrix(projected);
+    haze.mtx = g_pppScreenMatrix;
+    haze.tbl = g_pppScreenMatrix;
+    size[0] = ev->width * mng->pose.scale[0];
+    size[1] = ev->height * mng->pose.scale[1];
     dbuf = Sg_GetDBuffDC(&dbIdx);
-    wk.ctx.offset[0] = wk.ctx.offset[2] = wk.ctx.offset[3] = 0.0f;
-    wk.ctx.offset[1] = -w->offset.value;
-    hazeSelectFrame(&wk.ctx, dbuf, dbIdx + ev->bufferOffset);
-    sceVu0ApplyMatrix(wk.ctx.offset, w2, wk.ctx.offset);
-    hazeSetFlags(&wk.ctx, ev->flags);
+    haze.offset[0] = haze.offset[2] = haze.offset[3] = 0.0f;
+    haze.offset[1] = -w->offset.value;
+    hazeSelectFrame(&haze, dbuf, dbIdx + ev->bufferOffset);
+    sceVu0ApplyMatrix(haze.offset, w2, haze.offset);
+    hazeSetFlags(&haze, ev->flags);
     t = ev->startScale;
     step = ev->spacing;
     dt = (t - ev->endScale) / seg;
@@ -392,107 +400,87 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     idx = w->index;
     idx0 = idx;
     pts = w->points;
-    sceVu0CopyVector(&wk.cur, &pts[idx]);
+    last = TAIL_HAZE_POINTS - 1;
+    sceVu0CopyVector(&current, &pts[idx]);
     idx++;
-    sceVu0CopyVector(&wk.prev, &wk.cur);
+    sceVu0CopyVector(&previous, &current);
     rest = step;
-    if (idx0 == TAIL_HAZE_POINTS - 1) {
+    if (idx0 == last) {
         idx = 0;
     }
-    sceVu0CopyVector(&wk.next, &pts[idx]);
-    sceVu0SubVector(&wk.diff, &wk.next, &wk.prev);
-    acc = KeVu0VecLen(&wk.diff);
+    sceVu0CopyVector(&next, &pts[idx]);
+    sceVu0SubVector(&delta, &next, &previous);
+    acc = KeVu0VecLen(&delta);
     seg = acc;
     div = anm->frames[0].duration;
     time = w->time;
     frames = anm->packetCount;
-    /* roll matrix: the z/w part is constant, the 2x2 rotation is filled in per copy.
-     * DEBT(FAKE): the two 1.0 stores go through a block-scope pointer, as in the original (register-relative stores,
-     * and the address temporary is created here, after those of the vectors above). */
-    {
-        Vec4 *rot = wk.rot;
-
-        wk.rot[0].z = 0.0f;
-        wk.rot[0].w = 0.0f;
-        wk.rot[1].z = 0.0f;
-        wk.rot[1].w = 0.0f;
-        wk.rot[2].x = 0.0f;
-        wk.rot[2].y = 0.0f;
-        rot[2].z = 1.0f;
-        wk.rot[2].w = 0.0f;
-        wk.rot[3].x = 0.0f;
-        wk.rot[3].y = 0.0f;
-        wk.rot[3].z = 0.0f;
-        rot[3].w = 1.0f;
-    }
+    hazeInitRoll(roll);
     seed = w->seed;
     if (ev->drawFirst == 0) {
         goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
-    for (;;) {
+    while (1) {
         seed = (seed * 0x80D + 7) & 0xFFFF;
         r = (float)seed / 65535.0f;
         shape = shapePacketAt(anm, anm->frames[((time + seed) / div) % frames].offset);
-        VU0_KE_FTOI0_SB4(&wk.draw.color.channel[0], &wk.col);
+        keVecToBytes(&shapeWork.draw.color.channel[0], &color);
         r = 1.0f - r * ev->scaleVariation;
-        VU0_KE_SCALE_XYZ(&wk.m1[0], &wk.m0[0], t * mng->pose.scale[0] * r);
-        VU0_KE_SCALE_XYZ(&wk.m1[1], &wk.m0[1], t * mng->pose.scale[1] * r);
-        VU0_KE_APPLY_MATRIX(&wk.m1[3], g_pppWorldViewMatrix, &wk.cur);
-        *(u_long128 *)wk.ctx.pos = *(u_long128 *)&wk.m1[3];
+        VU0_KE_SCALE_XYZ(&projected[0], &basis[0], t * mng->pose.scale[0] * r);
+        VU0_KE_SCALE_XYZ(&projected[1], &basis[1], t * mng->pose.scale[1] * r);
+        keVecApplyMatrix(&projected[3], g_pppWorldViewMatrix, &current);
+        *(u_long128 *)haze.pos = *(u_long128 *)&projected[3];
         if (ev->randomRoll != 0) {
             sn = eff_sin_t[seed >> 4];
             cs = eff_sin_t[((seed + 0x4000) >> 4) & 0xFFF];
-            wk.rot[0].y = sn;
-            wk.rot[1].x = -sn;
-            wk.rot[0].x = cs;
-            wk.rot[1].y = cs;
-            VU0_MUL_MATRIX(wk.m1, wk.m1, wk.rot);
+            roll[0].y = sn;
+            roll[1].x = -sn;
+            roll[0].x = cs;
+            roll[1].y = cs;
+            VU0_MUL_MATRIX(projected, projected, roll);
         }
-        VU0_MUL_MATRIX(wk.m1, g_pppScreenMatrix, wk.m1);
-        wk.draw.packet = g_pppPacketPtr;
-        p = op_shape_draw(shape, &wk.draw);
-        wk.ctx.out = p + 0x10;
-        wk.ctx.color[3] = wk.col.w;
+        VU0_MUL_MATRIX(projected, g_pppScreenMatrix, projected);
+        shapeWork.draw.packet = g_pppPacketPtr;
+        p = op_shape_draw(shape, &shapeWork.draw);
+        haze.out = p + 0x10;
+        haze.color[3] = color.w;
         g_pppPacketPtr = p;
-        wk.ctx.width = wk.sx * t * r;
-        wk.ctx.height = wk.sy * t * r;
-        KeHaze_InitDrawRegs(&wk.ctx);
-        if (KeHaze_MkGifPk(&wk.ctx) != 0) {
-            op_packet_add_ot_model(g_pppPacketPtr, (u32)(wk.ctx.out - (u8 *)g_pppPacketPtr) >> 4, wk.ctx.depth / 0x3000, 0);
-            g_pppPacketPtr = wk.ctx.out;
+        haze.width = size[0] * t * r;
+        haze.height = size[1] * t * r;
+        KeHaze_InitDrawRegs(&haze);
+        if (KeHaze_MkGifPk(&haze) != 0) {
+            op_packet_add_ot_model(g_pppPacketPtr, (u32)(haze.out - (u8 *)g_pppPacketPtr) >> 4, haze.depth / 0x3000, 0);
+            g_pppPacketPtr = haze.out;
         }
     skip:
         if (n == 0) {
-            goto done; /* DEBT(FAKE): a break here makes the compiler rotate the loop */ /* DEBT(GOTO): preserve ee-gcc CFG */
+            break;
         }
-        VU0_KE_SUB_XYZW(&wk.col, &wk.col, &wk.dcol);
+        keVecSub(&color, &color, &colorStep);
         step -= dstep;
         t -= dt;
         if (step <= 0.0f) {
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+            break;
         }
         for (;;) {
             if (step <= acc) {
-                VU0_KE_SCALE_XYZW(&wk.cur, &wk.diff, rest / seg);
-                VU0_KE_ADD_XYZW(&wk.cur, &wk.prev, &wk.cur);
+                keVecScale(&current, &delta, rest / seg);
+                keVecAdd(&current, &previous, &current);
                 rest += step;
                 acc -= step;
                 break;
             }
-            /* DEBT(ORDER): the old index in a variable of its own gives the original's move/xori/addiu order */
-            old = idx;
-            idx++;
-            if (old == TAIL_HAZE_POINTS - 1) {
+            if (idx++ == last) {
                 idx = 0;
             }
             if (idx == idx0) {
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            VU0_KE_COPY_XYZW(&wk.prev, &wk.next);
-            VU0_KE_COPY_XYZW(&wk.next, (Vec4 *)((idx << 4) + (uptr)pts)); /* DEBT(CAST): index-first sum */
-            VU0_KE_SUB_XYZW(&wk.diff, &wk.next, &wk.prev);
+            keVecCopy(&previous, &next);
+            keVecCopy(&next, &pts[idx]);
+            keVecSub(&delta, &next, &previous);
             rest -= seg;
-            seg = VU0_KE_LENGTH_XYZ(&wk.diff);
+            seg = VU0_KE_LENGTH_XYZ(&delta);
             acc += seg;
         }
         n--;

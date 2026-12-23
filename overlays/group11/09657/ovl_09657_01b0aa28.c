@@ -37,6 +37,27 @@ static __inline__ void ego_tgts_init(TargetGroup *group, EgoNode *parent, int so
     EgoTgts_init_special_center(&m);
 }
 
+/* Hides a character that is not a target; three models stay visible. */
+static __inline__ void hide_bystander(TargetGroup *group, u8 *id)
+{
+    int i;
+
+    for (i = 0; i < group->count; i++) {
+        if (*id == group->targets[i].character.id) {
+            return;
+        }
+    }
+    switch (MsGetChrModelID(*id)) {
+    case 0x106A:
+    case 0x10F8:
+    case 0x10FA:
+        break;
+    default:
+        MsSetChrVisible(*id, 0);
+        break;
+    }
+}
+
 void thors_hammer_uw_camera_task(EgoTaskCall *call)
 {
     EgoFloat4 inverse[4];
@@ -60,8 +81,8 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
     EgoVec *groupPos = &D_01B06E10;
     EgoBoneMat *bone = &D_01B06BF0;
     int count;
-    int i, j;
     u8 *id;
+    int i;
 
     switch (obj->state) {
     case 0:
@@ -137,21 +158,7 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
             if (*id == D_01B00908) {
                 continue;
             }
-            for (j = 0; j < group->count; j++) {
-                if (*id == group->targets[j].character.id) {
-                    goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-            }
-            switch (MsGetChrModelID(*id)) {
-            case 0x106A:
-            case 0x10F8:
-            case 0x10FA:
-                break;
-            default:
-                MsSetChrVisible(*id, 0);
-                break;
-            }
-        next:;
+            hide_bystander(group, id);
         }
         obj->state++;
         /* fallthrough */
