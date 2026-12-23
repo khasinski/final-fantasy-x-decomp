@@ -120,8 +120,6 @@ void TOBtlSetCallback(BattleMenuWindow *o)
 }
 
 extern int D_00307F2C;
-extern s32 _w_g_TOBtlTargetSelectedMask __asm__("g_TOBtlTargetSelectedMask");
-extern s16 _h_g_TOBtlActiveChrIdx __asm__("g_TOBtlActiveChrIdx");
 int TOBtlDrawCommandWindow(BattleMenuWindow *o);
 
 void TOBtlSetWindowLayout(BattleMenuWindow *o)
@@ -458,13 +456,13 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
             g_TOBtlPendingCommand.actions[0].commandIds[0] = cmd;
             g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
             bit = 1 << o->owner;
-            _w_g_TOBtlTargetSelectedMask = bit;
+            toTarget.selectedMask = bit;
             g_TOBtlPendingCommand.actions[0].targets = bit;
             MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
-            TOClearBtlActiveChr(_h_g_TOBtlActiveChrIdx);
+            TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
             TOBtlCloseHelpWin();
             TOSeqInitAllScene(2);
-            _h_g_TOBtlActiveChrIdx = 0xFF;
+            g_TOBtlActiveChrIdx = 0xFF;
             SndPlayClick(1);
             return;
         }
@@ -628,13 +626,13 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
             g_TOBtlPendingCommand.actions[0].commandIds[0] = cmd;
             g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
             bit = 1 << o->owner;
-            _w_g_TOBtlTargetSelectedMask = bit;
+            toTarget.selectedMask = bit;
             g_TOBtlPendingCommand.actions[0].targets = bit;
             MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
-            TOClearBtlActiveChr(_h_g_TOBtlActiveChrIdx);
+            TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
             TOBtlCloseHelpWin();
             TOSeqInitAllScene(2);
-            _h_g_TOBtlActiveChrIdx = 0xFF;
+            g_TOBtlActiveChrIdx = 0xFF;
             SndPlayClick(1);
             return;
         }

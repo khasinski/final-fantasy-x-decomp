@@ -59,9 +59,7 @@ void opp_main(u16 id)
         }
         c = sub->drawSelector;
         if (c & OPUS_POOL_DRAW) {
-            /* DEBT(REG): Load the draw table in the indirect call register. */
-            register OpusDrawHandler *draw __asm__("$2") = r->callbacks->draw;
-            draw[c & 0x7F](th, r);
+            r->callbacks->draw[c & 0x7F](th, r);
         } else {
             g_OppDrawHandlerTable[c](th, r);
         }
@@ -87,16 +85,16 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
     ScriptSub *sub = thread->sub;
     ShapeDrawParams *dst = &thread->result.shape;
     s8 *t;
-    s32 h;
+    s32 value;
     float scale;
     float rot;
     uptr r3;
 
     dst->color.word = sub->data.draw.color.word;
-    h = sub->data.draw.playback.anim.scale;
-    scale = h;
-    h = sub->data.draw.playback.anim.rotation;
-    rot = h;
+    value = sub->data.draw.playback.anim.scale;
+    scale = value;
+    value = sub->data.draw.playback.anim.rotation;
+    rot = value;
     t = (s8 *)sub->a8.ub;
     switch (t[0]) {
     case 1:
@@ -152,11 +150,11 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
         ShapeAnimation *a = sub->data.draw.playback.anim.animation;
         sub->data.draw.playback.anim.delay -= sub->data.draw.playback.anim.tick;
         if ((s16)sub->data.draw.playback.anim.delay == 0) {
-            u32 n;
+            s32 n;
             ShapeFrame *e;
             sub->data.draw.playback.anim.index++;
             n = sub->data.draw.playback.anim.index;
-            if ((s32)n >= a->frameCount) {
+            if (n >= a->frameCount) {
                 if ((a->frames + (u16)(n - 1))->flags & 0x80) {
                 reset:
                     sub->data.draw.playback.anim.index = 0;
@@ -172,11 +170,11 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
                 }
             }
             e = &a->frames[n];
-            __asm__("" : "+r"(e)); /* DEBT(ORDER): Compute the frame address before storing it in the slot. */
             sub->data.draw.playback.anim.current = e;
-            sub->data.draw.playback.anim.packet = (OpShapePacket *)(e->offset + (sptr)a);
-            e = (ShapeFrame *)(uptr)(u16)e->duration; /* DEBT(TYPE): the frame pointer variable is reused to hold the frame duration so it stays in v0 */
-            sub->data.draw.playback.anim.delay = (u32)(uptr)e;
+            n = e->offset;
+            sub->data.draw.playback.anim.packet = (OpShapePacket *)(n + (sptr)a);
+            value = (u16)e->duration;
+            sub->data.draw.playback.anim.delay = value;
         }
     }
     if (!(owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask)) {

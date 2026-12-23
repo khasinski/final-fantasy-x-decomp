@@ -71,45 +71,40 @@ u16 *opu_world(ScriptThread *o, u16 *p)
 void sceVu0CameraMatrix(void *arg0, float *arg1, void *arg2, s32 *arg3);
 extern float g_OpuLocalEtcUpVec[];
 
-u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
+u16 *opu_local_etc(ScriptThread *th, u16 *pc)
 {
-    register void *s0 __asm__("$16") = &s2->pool; /* DEBT(REG): retain the pool across both script lookups. */
-    ScriptSub *s3 = s2->sub;
-    ScriptSub *s1 = opus_no_get(s0, s3, (s16)s4[1]);
-    register ScriptSub *a0 __asm__("$4") = opus_no_get(s0, s3, (s16)s4[2]); /* DEBT(REG): a0 in $4 holds the incoming vector address for the initial VU load. */
-
+    ScriptSub *sub = th->sub;
+    ScriptSub *from = opus_no_get(&th->pool, sub, (s16)pc[1]);
+    register ScriptSub *to __asm__("$4") = opus_no_get(&th->pool, sub, (s16)pc[2]); /* DEBT(REG): a0 holds the vector address for the VU load. */
+    float (*m)[4];
+    u32 one;
     register u32 flag __asm__("$3"); /* DEBT(REG): flag in $3 holds the branch selector for choosing the vector initialization. */
 
-    {
-        u32 one = 0x3F800000;
-        __asm__("" : "+r"(one) : "r"(a0)); /* DEBT(ORDER): materialize 1.0f after opus_no_get return */
-        OPU_POS_DELTA(s2, s1, a0);
-        s2->result.bits[3] = one;
-        __asm__(""); /* DEBT(ORDER): Keep memory accesses on their original side of the update of flag. */
-    }
-    flag = s2->flags & 0x400;
+    one = 0x3F800000;
+    __asm__("" : "+r"(one) : "r"(to)); /* DEBT(ORDER): materialize 1.0f after opus_no_get return */
+    OPU_POS_DELTA(th, from, to);
+    th->result.bits[3] = one;
+    __asm__(""); /* DEBT(ORDER): Keep memory accesses on their original side of the update of flag. */
+    flag = th->flags & 0x400;
     if (flag) {
-        MMI_SQ_ZERO(0x10, s2);
-        s0 = (u8 *)s2 + 0x40;
-        op_vector_m(s0, (u8 *)s2 + 0x10, s2);
+        MMI_SQ_ZERO(0x10, th);
+        m = th->m40;
+        op_vector_m(m[0], th->result.values[1], th->result.values[0]);
     } else {
-        s0 = (u8 *)s2 + 0x40;
-        EE_PROTO(void (*)(float *, void *, float *), op_vector_m)(s0, s3->pos, s2);
-        {
-            u32 one = 0x3F800000;
-            __asm__("" : "+r"(one), "+r"(s0)); /* DEBT(ORDER): materialize 1.0f and keep s0 base before VU0 block */
-            OPU_SET_TRANSLATION(s0, s3);
-            *(u32 *)((u8 *)s0 + 0x3C) = one;
-        }
+        m = th->m40;
+        op_vector_m(m[0], sub->pos, th->result.values[0]);
+        one = 0x3F800000;
+        OPU_SET_TRANSLATION(m, sub);
+        *(u32 *)&m[3][3] = one;
     }
-    if ((s16)s2->flags & 0x8000) {
-        op_mul_m(s3->data.localMatrix, s2->localMatrix, s0);
-    } else if (s2->flags & 0x200) {
-        sceVu0CameraMatrix(s3->data.localMatrix, (float *)(s3->pos), s2, (s32 *)g_OpuLocalEtcUpVec);
+    if ((s16)th->flags & 0x8000) {
+        op_mul_m(sub->data.localMatrix, th->localMatrix, m);
+    } else if (th->flags & 0x200) {
+        sceVu0CameraMatrix(sub->data.localMatrix, sub->pos, th, (s32 *)g_OpuLocalEtcUpVec);
     } else {
-        op_m_copy(s3->data.localMatrix, s0);
+        op_m_copy(sub->data.localMatrix, m);
     }
-    return s4 + 3;
+    return pc + 3;
 }
 
 void opus_get_bone_matrix(void *dst, Chr *chr, int bone);

@@ -4,17 +4,7 @@
 #include "common.h"
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_light.h"
-
-/* The two matrices hold the source basis and the projected copy.
- * The point vectors also serve as scratch space during color setup. */
-/* DEBT(FAKE): these four renderers require one stack object so each
- * vector and draw parameter is addressed directly from the frame. */
-typedef struct ParticleTrailDrawWork {
-    Vec4 basis[4], projected[4];
-    Vec4 current, previous, delta, next;
-    Vec4 color, colorStep;
-    ShapeDrawWork shape;
-} ParticleTrailDrawWork;
+#include "ke_vector.h"
 
 static inline void particleTrailReset(ScriptWork *base, T6_PrEnt *ctx)
 {
@@ -55,12 +45,6 @@ static inline void particleTrailRecord(ScriptWork *base, T6_PrEnt *ctx)
 static inline void particleScaleRow(Vec4 *dst, Vec4 *src, float f)
 {
     VU0_KE_SCALE_XYZ(dst, src, f);
-}
-
-static inline Vec4 *particleTrailPoint(Vec4 *points, int index)
-{
-    /* DEBT(CAST): EE adds the scaled index before the ring base. */
-    return (Vec4 *)(index * sizeof(Vec4) + (uptr)points);
 }
 
 static inline void particleTrailAdvanceFrame(ParticleTrail *w, const u16 *rate,

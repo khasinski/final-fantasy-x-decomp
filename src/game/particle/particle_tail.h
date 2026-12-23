@@ -2,6 +2,7 @@
 #define PARTICLE_TAIL_H
 
 #include "ffx/particle_light.h"
+#include "ke_vector.h"
 
 /* The two matrices hold the source basis and the projected copy.
  * The point vectors also serve as scratch space during color setup. */

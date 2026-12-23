@@ -463,10 +463,11 @@ void TkMenuSaveLoadCloseWindow2(void) {
     }
 }
 
-void TkMenuRestartSelFileWindow(Task *o) {
+int TkMenuRestartSelFileWindow(Task *o) {
     if (o != 0) {
         o->state = 1;
     }
+    NO_RESULT;
 }
 
 void TkMenuCtrlSelFileWindow(Task *t)

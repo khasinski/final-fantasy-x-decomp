@@ -58,8 +58,7 @@ static __inline__ void init_resources(u8 **work, int id, void **middle, u8 *aren
 
 int scan_ovl_init(int id)
 {
-    volatile int effect_flag; /* DEBT(FAKE): volatile keeps stack slot and load order */
-    volatile int target_flag; /* DEBT(FAKE): volatile keeps stack slot and load order */
+    struct { int effect, target; } status;
     int flags[4] __attribute__((aligned(16)));
     int i;
 
@@ -87,9 +86,9 @@ int scan_ovl_init(int id)
     D_01B0A7A8 = Sg_GetFocus(0);
     D_01B0A7AC = Sg_GetFocus(1);
     MsGetDamageStatus(D_01B0045C, *D_01B00464, 0, 0, flags, 0, 0, 0);
-    effect_flag = flags[0] & 1;
-    target_flag = MsMenuBitStatus2(*D_01B00464) & 1;
-    if (effect_flag == 0 && target_flag == 0) {
+    status.effect = flags[0] & 1;
+    status.target = MsMenuBitStatus2(*D_01B00464) & 1;
+    if (status.effect == 0 && status.target == 0) {
         D_01B00340 = 0;
     } else {
         D_01B00340 = 1;
