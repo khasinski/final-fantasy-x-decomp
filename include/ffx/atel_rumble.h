@@ -140,7 +140,7 @@ extern struct OpTim2 *g_AtelShapeTexture;
 int Atel_BattleEndMovieStep(s32 *state);
 int AtelCommandHasOperand(int a);
 int MsEventEffectRead(int a);
-void yiScreff_disable(void);
+int yiScreff_disable(void);
 AtelRumbleSlot *TkGetVibratePad(int i);
 void Atel_BattleEndTranslateBGSeps(void);
 void AtelRegistBattleEndMovieFadeout(int, int, int);
