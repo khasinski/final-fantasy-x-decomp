@@ -894,9 +894,7 @@ void AbmapDrawNodeHalos(void)
     AbmNode *rec;
     int n;
     float r2, rinv;
-    float *placement;
     int k60 = 0x60;
-    int k10000 = 0x10000;
     s32 *dp = &g_AbmapNodeMarkerPulseBright;
     tbl = ((AbmWork *)base)->visibleCells;
     rec = ((AbmWork *)base)->nodes;
@@ -912,7 +910,6 @@ void AbmapDrawNodeHalos(void)
     ang = lpamng->frameCounter << 11;
     param.workBuffer = (void *)0x01F00000;
     view = viewMatrix;
-    placement = placementMatrix;
     param.specular = 0;
     param.x0A = 0;
     param.geometry.tables.normals = 0;
@@ -921,14 +918,14 @@ void AbmapDrawNodeHalos(void)
     param.uv.packed = 0;
     param.x40 = 0;
     param.matrix = view;
-    param.secondMatrix = placement;
+    param.secondMatrix = placementMatrix;
     param.lightPositions = 0;
     param.lightColors = 0;
     param.localMatrix = modelMatrix;
-    MMI_SQ_ZERO(0x0, placement);
-    MMI_SQ_ZERO(0x10, placement);
-    MMI_SQ_ZERO(0x20, placement);
-    MMI_SQ_ZERO(0x30, placement);
+    MMI_SQ_ZERO(0x0, placementMatrix);
+    MMI_SQ_ZERO(0x10, placementMatrix);
+    MMI_SQ_ZERO(0x20, placementMatrix);
+    MMI_SQ_ZERO(0x30, placementMatrix);
     placementMatrix[15] = 1.0f;
     {
         AbmWork *b = lpamng;
@@ -943,25 +940,20 @@ void AbmapDrawNodeHalos(void)
         do {
             if (rec->parameterId != 0xFFFF && tbl[rec->cell] != 0) {
                 AbmNodeIcon *obj = &lpamng->icons[rec->parameterId];
-                register float *pos __asm__("$20"); /* DEBT(REG) */
                 float s;
                 int bits;
                 int d;
                 u32 mask;
-                register AbmOffset *offs __asm__("$22"); /* DEBT(REG) */
+                AbmOffset *offs;
                 s = obj->scale;
-                MMI_SQ_ZERO(0x0, modelMatrix);
-                MMI_SQ_ZERO(0x10, modelMatrix);
-                MMI_SQ_ZERO(0x20, modelMatrix);
-                MMI_SQ_ZERO(0x30, modelMatrix);
-                pos = &modelMatrix[12];
+                MMI_ZERO_MAT4(modelMatrix);
                 modelMatrix[10] = s;
                 modelMatrix[5] = s;
                 modelMatrix[0] = s;
-                VU0_ABM_PACK_XYZ1(pos, rec);
+                VU0_ABM_PACK_XYZ1(&modelMatrix[12], rec);
                 {
                     Vec4 *c = lpamng->lightPositions;
-                    VU0_ABM_DIST2(bits, pos, c);
+                    VU0_ABM_DIST2(bits, &modelMatrix[12], c);
                 }
                 if (*(float *)&bits < r2) {
                     int q;
@@ -983,7 +975,7 @@ void AbmapDrawNodeHalos(void)
                     {
                         int e;
 
-                        d = k10000 - d;
+                        d = 0x10000 - d;
                         e = (k60 * d) >> 16;
                         param.drawId = 0x48;
                         param.color.packed = 0x80808080;
@@ -1015,13 +1007,8 @@ void AbmapDrawNodeHalos(void)
                     int k80, k2c, k24;
                     float fa, fb, fc;
 
-                    {
-                        u32 ma = rec->flags;
-                        u32 mb = ((u8 *)lpamng + k10000)[0x1579];
-
-                        mask = ma & mb;
-                    }
                     offs = obj->offsets;
+                    mask = rec->flags & lpamng->joinedMask;
                     if (mask != 0) {
                         int k = k60;
                         int v;
@@ -1052,22 +1039,16 @@ void AbmapDrawNodeHalos(void)
                             placementMatrix[14] = fb;
                         }
                         s = obj->scale;
-                        MMI_SQ_ZERO(0x0, modelMatrix);
-                        MMI_SQ_ZERO(0x10, modelMatrix);
-                        MMI_SQ_ZERO(0x20, modelMatrix);
-                        MMI_SQ_ZERO(0x30, modelMatrix);
+                        MMI_ZERO_MAT4(modelMatrix);
                         modelMatrix[10] = s;
                         modelMatrix[5] = s;
                         modelMatrix[0] = s;
-                        VU0_ABM_PACK_XYZ1(pos, rec);
-                        MMI_SQ_ZERO(0x0, modelMatrix);
-                        MMI_SQ_ZERO(0x10, modelMatrix);
-                        MMI_SQ_ZERO(0x20, modelMatrix);
-                        MMI_SQ_ZERO(0x30, modelMatrix);
+                        VU0_ABM_PACK_XYZ1(&modelMatrix[12], rec);
+                        MMI_ZERO_MAT4(modelMatrix);
                         modelMatrix[10] = fc;
                         modelMatrix[5] = fc;
                         modelMatrix[0] = fc;
-                        VU0_ABM_PACK_XY_OFS(pos, rec, offs);
+                        VU0_ABM_PACK_XY_OFS(&modelMatrix[12], rec, offs);
                         {
                             u8 *mat = (u8 *)lpamng + matoff;
                             VU0_ABM_MUL_MATRIX(view, mat, modelMatrix);
@@ -2027,10 +2008,7 @@ void abmap_draw_chr_rings_and_labels(void)
                     u64 c;
 
                     VU0_ABM_PERSP_DIV_V1(v2, w->projected[0][3]);
-                    c = ABM_SCREEN_LOW;
-                    VU0_ABM_SET_LOW(c);
-                    c = ABM_SCREEN_HIGH;
-                    VU0_ABM_RANGE_XY(cflag, v2, c);
+                    VU0_ABM_ON_SCREEN(cflag, v2, c);
                     if ((cflag & 0xC0) == 0) {
                         VU0_ABM_FTOI4XY(w->previous, v2);
                         pp->x = (w->previous[0].x + e->labelOffsetX16) >> 4;

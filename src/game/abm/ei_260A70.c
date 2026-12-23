@@ -110,26 +110,33 @@ float abmap_get_tilt_angle(void)
     }
 }
 
+/* The two tilt buttons step through the three presets and start the turn to the new angle */
+static inline void abmap_ReadTiltButtons(void)
+{
+    if (g_AbmapMenuState->activeSlot >= 0) {
+        return;
+    }
+    if (lpamng->input.pressed & 2) {
+        if (++lpamng->tiltPreset >= 3) {
+            lpamng->tiltPreset = 0;
+        }
+    } else if (lpamng->input.pressed & 1) {
+        if (--lpamng->tiltPreset >= 3) {
+            lpamng->tiltPreset = 2;
+        }
+    } else {
+        return;
+    }
+    lpamng->tiltFrames = 30;
+    lpamng->tilt.start = (float)lpamng->rotation[0];
+    lpamng->tilt.target = abmap_get_tilt_angle();
+}
+
 void AbmapCtrlTilt(void)
 {
     AbmWork *w;
 
-    if (g_AbmapMenuState->activeSlot < 0) {
-        if (lpamng->input.pressed & 2) {
-            if (++lpamng->tiltPreset >= 3) {
-                lpamng->tiltPreset = 0;
-            }
-            goto set_rot; /* DEBT(GOTO): preserve ee-gcc CFG */
-        } else if (lpamng->input.pressed & 1) {
-            if (--lpamng->tiltPreset >= 3) {
-                lpamng->tiltPreset = 2;
-            }
-        set_rot:
-            lpamng->tiltFrames = 30;
-            lpamng->tilt.start = (float)lpamng->rotation[0];
-            lpamng->tilt.target = abmap_get_tilt_angle();
-        }
-    }
+    abmap_ReadTiltButtons();
     w = lpamng;
     if (w->tiltFrames > 0) {
         if (--w->tiltFrames == 0) {

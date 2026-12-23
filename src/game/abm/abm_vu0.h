@@ -330,8 +330,10 @@ static inline u32 vu0m_range_xy(const void *p, u64 high)
 /*   MMI_ABM_SPLAT(w4, tmp, v)          w4 = v in four words, by way of tmp
  *   MMI_ABM_SPLAT_V(w4, v)             the same in one block, which keeps its place
  *   MMI_ABM_COLOR_SCALE_BY(k, c)       k = the four bytes of the word c, each (byte * k) >> 7; k comes in as the weight
- *                                      and leaves as the colour. The block unpacks c in its own register, although it
- *                                      declares c as an input only: do not use c after it */
+ *                                      and leaves as the colour
+ * DEBT(FAKE): the block unpacks c in its own register but declares it as an input only. Forms that say so do not give the
+ * original registers: c as a second output or a matched temporary 23 to 29, blocks of their own 9, the load of c inside the
+ * block 1 (one addu with its operands swapped). The only user does not read c again. */
 #if VU0_ASM
 #define MMI_ABM_SPLAT(w4, tmp, v) \
     __asm__("pextlw %0, %1, %2" : "=r"(tmp) : "r"(v), "r"(v)); \
