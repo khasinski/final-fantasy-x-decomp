@@ -15,6 +15,7 @@ int instant_death_part3_start(Slot80 *a0) {
     float mat[4][4];
     float vec[4];
     int diff;
+    Oef2SoundCue **cue;
 
     {
         HeapCfg *cfg = D_01B006AC;
@@ -29,29 +30,15 @@ int instant_death_part3_start(Slot80 *a0) {
         a0->pose.position.y = (float)((double)vec[1] - 8.996623);
     }
 
-    {
-        /* DEBT(ORDER): preserve the scale stores before initializing angles. */
-        volatile Slot80 *ordered = a0;
-        float f0 = 0.0728f;
-        float f1 = 1.0f;
-        /* DEBT(REG): hold the rotation flag in v0 until the last angle store. */
-        register int one __asm__("$2");
-        float *pa1;
-        /* DEBT(ORDER): materialize unit scale before loading the rotation flag. */
-        __asm__("" : "+f"(f1) : : "$2");
-        one = 1;
-        ordered->pose.scale[2] = f0;
-        pa1 = &a0->pose.position.x;
-        /* DEBT(ORDER): form the position pointer before storing unit scale. */
-        __asm__("" : "+f"(f1));
-        ordered->pose.scale[3] = f1;
-        ordered->pose.scale[0] = f0;
-        ordered->pose.scale[1] = f0;
-        ordered->pose.angles[0] = 0;
-        ordered->pose.angles[1] = 0;
-        ordered->pose.angles[2] = 0;
-        ordered->pose.angles[3] = one;
-        op_oef2_se_3d_on(D_01B006A4, pa1, 0x100);
-    }
+    cue = &D_01B006A4;
+    a0->pose.scale[0] = 0.0728f;
+    a0->pose.scale[1] = 0.0728f;
+    a0->pose.scale[2] = 0.0728f;
+    a0->pose.scale[3] = 1.0f;
+    a0->pose.angles[0] = 0;
+    a0->pose.angles[1] = 0;
+    a0->pose.angles[2] = 0;
+    a0->pose.angles[3] = 1;
+    op_oef2_se_3d_on(*cue, &a0->pose.position.x, 0x100);
     return 1;
 }

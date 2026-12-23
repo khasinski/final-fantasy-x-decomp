@@ -9,7 +9,7 @@ typedef struct Chr Chr;
 
 typedef struct P5Vec {
     float x, y, z, w;
-} P5Vec;
+} __attribute__((aligned(16))) P5Vec;
 
 /* DEBT(NAME): object the effect script binds to a battle character (names offset-derived) */
 typedef struct P5Org P5Org;

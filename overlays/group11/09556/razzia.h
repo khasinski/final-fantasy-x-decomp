@@ -117,7 +117,6 @@ typedef struct {
     int timer;                  /* 0x0054 */
     u8 pad58[8];
     EgoTgts targets;            /* 0x0060 */
-    u8 pad594[0x0C];
     EgoChr sandy;               /* 0x05A0 */
     EgoVec sandyPosition;       /* 0x0640 */
     EgoVec sandyScale;          /* 0x0670 */

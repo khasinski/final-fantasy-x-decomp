@@ -208,16 +208,18 @@ void TkMenuDrawShadeRatioDiff(int v) {
     g_TkMenuDrawShadeRatio = v;
 }
 
-void TkMenuSetDrawShadeRatioStep(int v) {
+int TkMenuSetDrawShadeRatioStep(int v) {
     g_TkMenuDrawShadeRatioStep = v;
+    NO_RESULT;
 }
 
 SaTaskGroup *MenuMain_GetTask(void) {
     return g_TkMenuMainSaTask;
 }
 
-void TkMenuMainSetIgnoreJoinFlag(int v) {
+int TkMenuMainSetIgnoreJoinFlag(int v) {
     g_TkMenuMainIgnoreJoinFlag = v;
+    NO_RESULT;
 }
 
 int TkMenuMainGetIgnoreJoinFlag(void) {

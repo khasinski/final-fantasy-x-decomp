@@ -42,11 +42,9 @@ void TOValueToMesFontL(int val, void *out, int width)
 
 extern s32 g_TOPowersOfTen[];
 
-int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
+int TOIntToMes(int val, u8 *dst, int width, int mode)
 {
-    int width = width_arg;
-    u8 *dst = dst_arg;
-    int mode = mode_arg;
+    int max;
     int len;
     char buf[16];
     int i;
@@ -57,52 +55,30 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
         sprintf(buf, g_TOValueToMesFmt, val);
         len = strlen(buf);
         if (len > width) {
-            register int off __asm__("$3") = width << 2; /* DEBT(REG): pin to match ee-gcc allocation */
-            register int div __asm__("$3") = *(s32 *)((u8 *)g_TOPowersOfTen + off); /* DEBT(REG): pin to match ee-gcc allocation */
-            int rem;
-            __asm__("" : "+r"(mode)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            rem = val % div;
-            val = rem;
+            max = g_TOPowersOfTen[width];
+            val %= max;
             sprintf(buf, g_TOValueToMesFmt, val);
             len = strlen(buf);
         }
-        if (len < width) {
-            register int c5d __asm__("$21") = 0x5D; /* DEBT(REG): pin to match ee-gcc allocation */
-            register int cfe __asm__("$20") = 0xFE; /* DEBT(REG): pin to match ee-gcc allocation */
-            len = width - len;
-            do {
-                if (TOGetFFXLang() == 0) {
-                    if (MsGetSaveConfigEnglish() == 0) {
-                        *dst = c5d;
-                    } else {
-                        *dst = cfe;
-                    }
-                } else {
-                    *dst = cfe;
-                }
-                dst++;
-                len--;
-            } while (len != 0);
-            len = width;
+        for (; len < width; len++) {
+            if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+                *dst = 0x5D;
+            } else {
+                *dst = 0xFE;
+            }
+            dst++;
         }
         for (i = len - width; i < len; i++) {
             *dst++ = buf[i];
         }
     }
     if (mode == 1) {
-        s32 *tp = &g_TOPowersOfTen[width];
-        register int raw __asm__("$4") = *tp; /* DEBT(REG): pin to match ee-gcc allocation */
-        register int max __asm__("$3") = raw - 1; /* DEBT(REG): pin to match ee-gcc allocation */
+        max = g_TOPowersOfTen[width] - 1;
         val = val > max ? max : val < 0 ? 0 : val;
         sprintf(buf, g_TOValueToMesFmt, val);
         len = strlen(buf);
-        if (len < width) {
-            len = width - len;
-            do {
-                *dst++ = '0';
-                len--;
-            } while (len != 0);
-            len = width;
+        for (; len < width; len++) {
+            *dst++ = '0';
         }
         for (i = 0; i < len; i++) {
             *dst++ = buf[i];

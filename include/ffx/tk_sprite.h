@@ -48,7 +48,7 @@ void MenuWeapon_BuildKindList(int a, int b);
 Task *TkMenuMainAllocWindow(void);
 void TkMenuMainRegistWindow(Task *o);
 int MenuShop_WeaponSellPrice(SaveEquipment *w);
-void MenuStatus_DrawSummonPlate(int a, int b, int c, int mode);
+void MenuStatus_DrawSummonPlate(int x, int y, int chr, int mode, s32 *slideRatio, s32 *slideFrom, s32 *slideTo, s32 *playerPos);
 void TkMenuDrawRect(int x, int y, int w, int h, u32 c0, u32 c1);
 extern int g_TkMenuListIsItemFlag, g_TkMenuItemCursorMode;
 extern char g_MenuItemSeqScene0[];
@@ -105,9 +105,10 @@ typedef struct V5Proc {
     /* 0x0C */ void (*activate)(struct V5Proc *p, int arg);
     /* 0x10 */ void (*sleep)(struct V5Proc *p);
     /* 0x14 */ void (*remove)(struct V5Proc *p);
-    /* 0x18 */ s8 b18; /* 1 = active */
-    /* 0x19 */ u8 b19;
-    /* 0x1A */ u8 pad1A[2];
+    /* 0x18 */ s8 b18; /* 1 = active; b18 or b1A set: update is called */
+    /* 0x19 */ u8 b19; /* b19 or b1B set: draw is called */
+    /* 0x1A */ u8 b1A;
+    /* 0x1B */ u8 b1B;
     /* 0x1C */ int w1C;
 } V5Proc;
 extern V5Proc g_TkMenuWShopProcs, g_TkMenuIShopProcs;

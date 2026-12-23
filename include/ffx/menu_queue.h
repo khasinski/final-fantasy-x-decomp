@@ -62,7 +62,14 @@ extern u8 g_TOFreeBuff[];
 
 extern s32 g_TOAddPktEnabled;
 
-extern u8 g_TOFFXToAlbhedTable[];
+typedef struct AlbhedTbl {
+    u8 f0;
+    u8 f1;
+    u8 f2;
+    u8 f3;
+} AlbhedTbl;
+
+extern AlbhedTbl g_TOFFXToAlbhedTable[];
 
 
 extern u8 g_TOMesTextBuildDateString[];
@@ -150,9 +157,9 @@ extern s32 g_TOMenuHelpExtArg;
 
 extern s32 g_BtlGetDataGil;
 
-extern sptr g_TkMn2DrawEndMax;
+extern CmdRec *g_TkMn2DrawEndMax;
 
-extern s32 g_TkMn2DrawUsedMax;
+extern u32 g_TkMn2DrawUsedMax;
 
 extern s32 g_TkMn2ListMax;
 
@@ -193,7 +200,7 @@ extern s32 g_TkMn2FontShade3[]; /* 2 entries, [0] is current */
 
 extern s32 g_TkMn2SummonGrowMax;
 
-extern sptr g_TOPktBuf;
+extern u32 *g_TOPktBuf;
 
 extern sptr g_TOPktBufEnd;
 

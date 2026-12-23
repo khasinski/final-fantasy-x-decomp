@@ -137,86 +137,84 @@ void MenuShop_BuyWindowCtrl(Task *o)
     }
     st = o->state;
     state = &o->state;
-    /* DEBT(GOTO): state machine re-dispatches with goto (no loop alignment in the original) */
     for (;;) {
-        {
-            switch (st) {
-            case 0:
-                *state = 1;
-                return;
-            case 1:
-                st = 2;
+        switch (st) {
+        case 0:
+            *state = 1;
+            return;
+        case 1:
+            st = 2;
+            continue;
+        case 2:
+            *state = 3;
+            /* fallthrough */
+        case 3:
+            if (trig & 0x20) {
+                st = 4;
                 continue;
-            case 2:
-                *state = 3;
-            case 3:
-                if (trig & 0x20) {
-                    st = 4;
-                    continue;
-                }
-                if (trig & 0x40) {
-                    st = 6;
-                    continue;
-                }
-                if (held & 0x4000) {
-                    if (o->selection < 2) {
-                        return;
-                    }
-                    PLAY_SE(0x80000001);
-                    o->selection -= 10;
-                    if (o->selection > 0) {
-                        return;
-                    }
-                    o->selection = 1;
+            }
+            if (trig & 0x40) {
+                st = 6;
+                continue;
+            }
+            if (held & 0x4000) {
+                if (o->selection < 2) {
                     return;
                 }
-                if (held & 0x1000) {
-                    if (o->selection >= n) {
-                        return;
-                    }
-                    PLAY_SE(0x80000001);
-                    o->selection += 10;
-                    if (n < o->selection) {
-                        o->selection = n;
-                    }
+                PLAY_SE(0x80000001);
+                o->selection -= 10;
+                if (o->selection > 0) {
                     return;
                 }
-                if (held & 0x8000) {
-                    if (o->selection < 2) {
-                        return;
-                    }
-                    PLAY_SE(0x80000001);
-                    o->selection -= 1;
-                    return;
-                }
-                if (held & 0x2000) {
-                    if (o->selection >= n) {
-                        return;
-                    }
-                    PLAY_SE(0x80000001);
-                    o->selection += 1;
-                }
-                return;
-            case 4:
-                o->selectionStep = 1;
-                PLAY_SE(0x8000000E);
-                MsSaveItemUse(MENU_SHOP(o)->item, o->selection);
-                MsPayGIL(o->selection * MENU_SHOP(o)->price);
-                st = 5;
-                break;
-            case 6:
-                o->selectionStep = -1;
-                PLAY_SE(0x80000004);
-                st = 7;
-                break;
-            case 5:
-            case 7:
-            default:
+                o->selection = 1;
                 return;
             }
-            *state = st;
+            if (held & 0x1000) {
+                if (o->selection >= n) {
+                    return;
+                }
+                PLAY_SE(0x80000001);
+                o->selection += 10;
+                if (n < o->selection) {
+                    o->selection = n;
+                }
+                return;
+            }
+            if (held & 0x8000) {
+                if (o->selection < 2) {
+                    return;
+                }
+                PLAY_SE(0x80000001);
+                o->selection -= 1;
+                return;
+            }
+            if (held & 0x2000) {
+                if (o->selection >= n) {
+                    return;
+                }
+                PLAY_SE(0x80000001);
+                o->selection += 1;
+            }
+            return;
+        case 4:
+            o->selectionStep = 1;
+            PLAY_SE(0x8000000E);
+            MsSaveItemUse(MENU_SHOP(o)->item, o->selection);
+            MsPayGIL(o->selection * MENU_SHOP(o)->price);
+            st = 5;
+            break;
+        case 6:
+            o->selectionStep = -1;
+            PLAY_SE(0x80000004);
+            st = 7;
+            break;
+        case 5:
+        case 7:
+        default:
+            return;
         }
-        break;
+        *state = st;
+        return;
     }
 }
 
@@ -276,86 +274,84 @@ void MenuShop_SellWindowCtrl(Task *o)
     trig = TOMenuGetControlPadTrg();
     n = MENU_SHOP(o)->owned;
     st = o->state;
-    /* DEBT(GOTO): state machine re-dispatches with goto (no loop alignment in the original) */
     for (;;) {
-        {
-            switch (st) {
-            case 0:
-                *state = 1;
-                return;
-            case 1:
-                st = 2;
+        switch (st) {
+        case 0:
+            *state = 1;
+            return;
+        case 1:
+            st = 2;
+            continue;
+        case 2:
+            *state = 3;
+            /* fallthrough */
+        case 3:
+            if (trig & 0x20) {
+                st = 4;
                 continue;
-            case 2:
-                *state = 3;
-            case 3:
-                if (trig & 0x20) {
-                    st = 4;
-                    continue;
-                }
-                if (trig & 0x40) {
-                    st = 6;
-                    continue;
-                }
-                if (held & 0x4000) {
-                    if (o->selection < 2) {
-                        return;
-                    }
-                    PLAY_SE(0x80000001);
-                    o->selection -= 10;
-                    if (o->selection > 0) {
-                        return;
-                    }
-                    o->selection = 1;
+            }
+            if (trig & 0x40) {
+                st = 6;
+                continue;
+            }
+            if (held & 0x4000) {
+                if (o->selection < 2) {
                     return;
                 }
-                if (held & 0x1000) {
-                    if (o->selection >= n) {
-                        return;
-                    }
-                    PLAY_SE(0x80000001);
-                    o->selection += 10;
-                    if (n < o->selection) {
-                        o->selection = n;
-                    }
+                PLAY_SE(0x80000001);
+                o->selection -= 10;
+                if (o->selection > 0) {
                     return;
                 }
-                if (held & 0x8000) {
-                    if (o->selection < 2) {
-                        return;
-                    }
-                    PLAY_SE(0x80000001);
-                    o->selection -= 1;
-                    return;
-                }
-                if (held & 0x2000) {
-                    if (o->selection >= n) {
-                        return;
-                    }
-                    PLAY_SE(0x80000001);
-                    o->selection += 1;
-                }
-                return;
-            case 4:
-                o->selectionStep = 1;
-                PLAY_SE(0x8000000E);
-                MsSaveItemUse(MENU_SHOP(o)->item, -o->selection);
-                MsPayGIL(o->selection * -MENU_SHOP(o)->price);
-                st = 5;
-                break;
-            case 6:
-                o->selectionStep = -1;
-                PLAY_SE(0x80000004);
-                st = 7;
-                break;
-            case 5:
-            case 7:
-            default:
+                o->selection = 1;
                 return;
             }
-            *state = st;
+            if (held & 0x1000) {
+                if (o->selection >= n) {
+                    return;
+                }
+                PLAY_SE(0x80000001);
+                o->selection += 10;
+                if (n < o->selection) {
+                    o->selection = n;
+                }
+                return;
+            }
+            if (held & 0x8000) {
+                if (o->selection < 2) {
+                    return;
+                }
+                PLAY_SE(0x80000001);
+                o->selection -= 1;
+                return;
+            }
+            if (held & 0x2000) {
+                if (o->selection >= n) {
+                    return;
+                }
+                PLAY_SE(0x80000001);
+                o->selection += 1;
+            }
+            return;
+        case 4:
+            o->selectionStep = 1;
+            PLAY_SE(0x8000000E);
+            MsSaveItemUse(MENU_SHOP(o)->item, -o->selection);
+            MsPayGIL(o->selection * -MENU_SHOP(o)->price);
+            st = 5;
+            break;
+        case 6:
+            o->selectionStep = -1;
+            PLAY_SE(0x80000004);
+            st = 7;
+            break;
+        case 5:
+        case 7:
+        default:
+            return;
         }
-        break;
+        *state = st;
+        return;
     }
 }
 
@@ -494,7 +490,7 @@ void MenuIShop_BuyListDraw(Task *t)
     TkMn2DrawInitPacket();
     list = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
     TkMn2DrawCommonWindow(&g_TkMn2IShopBuyListPlate);
-    EE_PROTO(int (*)(int, int, int), TkMn2DrawSheetCellPlateShade)(g_TkMn2IShopMojiPlate1Rect[0], g_TkMn2IShopMojiPlate1Rect[1], 9);
+    TkMn2DrawSheetCellPlateShade(g_TkMn2IShopMojiPlate1Rect[0], g_TkMn2IShopMojiPlate1Rect[1], 9);
     px = g_TkMn2IShopBuyListPlate.rect[0] + g_TkMn2IShopBuyListRowOfs[0];
     py = g_TkMn2IShopBuyListPlate.rect[1] + g_TkMn2IShopBuyListRowOfs[1];
     TkMn2DrawShapeXY(px, py, 0xFD);
@@ -751,6 +747,19 @@ void TkMenuIShopCloseWindow3(void) {
 extern s32 g_TkMenuIShopStockSize;
 extern s32 g_TkMenuIShopPart3Size;
 
+/* Checks whether the selected item can be bought, with sound. Returns the next state of TkMenuCtrlIShop. */
+static inline int MenuIShop_BuySelected(void)
+{
+    ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
+
+    if (MenuShop_CanBuy(p->ids[g_TkMenuIShopSelWindow->selection]) != 0) {
+        PLAY_SE(0x80000001);
+        return 0xB;
+    }
+    PLAY_SE(0x80000003);
+    return 0xD;
+}
+
 void TkMenuCtrlIShop(Task *o)
 {
     s32 *state = &o->control.step;
@@ -856,16 +865,8 @@ again:
             break;
         }
         if (g_TkMenuIShopSelWindow->selectionStep != 0) {
-            ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
-            if (MenuShop_CanBuy(p->ids[g_TkMenuIShopSelWindow->selection]) != 0) {
-                PLAY_SE(0x80000001);
-                st = 0xB;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-            } else {
-                PLAY_SE(0x80000003);
-                st = 0xD;
-                goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-            }
+            st = MenuIShop_BuySelected();
+            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
     case 0xB:

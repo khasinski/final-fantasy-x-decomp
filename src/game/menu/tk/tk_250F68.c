@@ -44,8 +44,7 @@ void TkMenuCtrlHdd(Task *t)
     }
 }
 
-/* DEBT(NAME): module guessed: event/command queue (SqsIopCommandAppend posts a request, Sqs_CallRpc waits for the reply);
- * many tiny wrappers below only differ in the command id. No source file name found in the ELF strings. */
+/* Callbacks of the HDD menu; most of them have nothing to do. */
 
 void func_00251068(void) {
 }

@@ -9,7 +9,6 @@
 
 extern void TOMkpWindowPlain(int x, int y, int w, int h);
 extern void TOMkpBaseMesFontL(int a, void *b, int c, int d);
-/* DEBT(TYPE): this caller reserves v0 after drawing text. */
 extern void TOSeqSetScenePosByName(int a, char *b, int c, int d);
 
 void TOMenuDrawYesNoWindow(Task *t)
@@ -76,12 +75,12 @@ void TOMenuDrawYesNoWindow(Task *t)
         x = (0x200 - max_w) / 2;
         wy = y + h0;
         y = wy + 8;
-        EE_PROTO(int (*)(void *, int, int), TOMkpBaseMesFontPlain)(t->data.prompt.first, x, y);
+        TOMkpBaseMesFontPlain(t->data.prompt.first, x, y);
         if (t->selection == 0) {
             TOMakePktShapeCursor(0, x, y);
         }
         y = wy + 0x1A;
-        EE_PROTO(int (*)(void *, int, int), TOMkpBaseMesFontPlain)(t->data.prompt.second, x, y);
+        TOMkpBaseMesFontPlain(t->data.prompt.second, x, y);
         if (t->selection != 0) {
             TOMakePktShapeCursor(0, x, y);
         }
@@ -241,13 +240,14 @@ Task *TOMenuGetYesNoWindow(void) {
 #define CHOICE_HELP(window, index) ((window)->data.list.choices.words[(index) * MENU_CHOICE_STRIDE + MENU_CHOICE_HELP].text)
 #define CHOICE_WIDTH(window, index) ((window)->data.list.choices.words[(index) * MENU_CHOICE_STRIDE + MENU_CHOICE_WIDTH].width)
 
-void TkMenuRefreshSubCmdHelp(void)
+int TkMenuRefreshSubCmdHelp(void)
 {
     Task *t = g_TkMenuSubCmdWindow0;
 
     if (t != 0) {
         TkMenuSetHelpMessage(CHOICE_HELP(t, t->selection));
     }
+    NO_RESULT;
 }
 
 void MenuSubCmd_FlipWindowCtrl(Task *o)
@@ -676,14 +676,16 @@ void TkMenuCloseSubCmdWindow1(void) {
     }
 }
 
-void MenuSubCmd_SetValue(int v) {
+int MenuSubCmd_SetValue(int v) {
     if (g_TkMenuSubCmdWindow0) {
         g_TkMenuSubCmdWindow0->transitionStep = v;
     }
+    NO_RESULT;
 }
 
-void MenuSubCmd_SetValue2(int v) {
+int MenuSubCmd_SetValue2(int v) {
     if (g_TkMenuSubCmdWindow1) {
         g_TkMenuSubCmdWindow1->transitionStep = v;
     }
+    NO_RESULT;
 }
