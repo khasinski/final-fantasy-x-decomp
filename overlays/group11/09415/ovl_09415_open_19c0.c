@@ -23,7 +23,7 @@ extern void func_01B01D40(int, int);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
 
-#define SHARED_FN func_01B019C0
+#define SHARED_FN sahagin_splash_update
 #define SHARED_S1 D_01B00578
 #define SHARED_S2 D_01B005B8
 #define SHARED_S3 D_01B005A0

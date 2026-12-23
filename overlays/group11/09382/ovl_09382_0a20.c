@@ -13,7 +13,7 @@ extern P8PObj g_ovl_objs[];
 extern unsigned char g_ovl_dat_9fc0[];
 
 extern void effect_poll_particles_and_terminate(P8Task *);
-extern void fn_ovl_0bf0(struct ScriptWork *, void *);
+extern void curse_droplet_floor_hit_cb(struct ScriptWork *, void *);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
 extern float effect_target_get_ground_y(int);
@@ -24,7 +24,7 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, float);
 extern void particle_obj_pool_init(void *, int);
 
-int ovl_09382_0a20(void) {
+int curse_scene_init(void) {
     unsigned char *p;
     P8PppMgr *mgr;
     P8PObj *obj;
@@ -52,7 +52,7 @@ int ovl_09382_0a20(void) {
     effect_target_get_pos(0, &obj->trans, 2);
     *(obj->rot.f + 1) = effect_target_get_yaw(0);
     obj->trans.f[1] += 6.0f;
-    g_ovl_cb_cfg[2] = fn_ovl_0bf0;
+    g_ovl_cb_cfg[2] = curse_droplet_floor_hit_cb;
     obj->partCallbacks = g_ovl_cb_cfg;
 
     g_ovl_floor_y = effect_target_get_ground_y(0);

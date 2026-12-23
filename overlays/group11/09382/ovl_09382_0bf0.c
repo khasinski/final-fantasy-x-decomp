@@ -34,7 +34,7 @@ extern void sceVu0CopyVectorXYZ(float *, OvlVec3_09382_0bf0 *);
 extern OvlObj_09382_0bf0 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, OvlObj_09382_0bf0 *, int, int, int, void *, float);
 
-void ovl_09382_0bf0(OvlPart_09382_0bf0 *part) {
+void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part) {
     float mat[16];
     float pos[4];
     OvlObj_09382_0bf0 *base = &g_ovl_objs[0];

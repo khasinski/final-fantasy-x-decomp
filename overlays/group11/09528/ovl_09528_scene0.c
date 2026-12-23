@@ -209,7 +209,7 @@ int func_01B00D70(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00E30(void)
+int salvage_light_update(void)
 {
     if (D_01B00494 == 0) { return 0; }
     g_PppCurrentHeapMgr = &D_01B004B0;

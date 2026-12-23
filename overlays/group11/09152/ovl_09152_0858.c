@@ -22,7 +22,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_poll_particles_and_terminate(P8Task *);
 
-int ovl_09152_0858(void)
+int cure_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;

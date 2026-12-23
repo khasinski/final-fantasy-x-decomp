@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 960,
     "syms": {
-      "fn_ovl_0dc0": "0x01B00DC0",
+      "blizzaga_fury_main_task": "0x01B00DC0",
       "effect_env_tri_draw_shape1_rot094": "0x01B00ED0",
       "effect_env_tri_draw_shape8_rot0": "0x01B00F60",
       "effect_target_get_chr_id": "0x01B01158",

@@ -46,9 +46,9 @@ extern void vec3_add_rotated_offset(Vec4 *, Vec4 *, Vec4 *);
 extern void effect_chr_path_start(P8CharacterPath *, int, Vec4 *, int, float, float, float);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
-void ovl_09243_0bd0(P8Task *a0);
+void gnaw_main_task(P8Task *a0);
 
-int ovl_09243_0900(void)
+int gnaw_scene_init(void)
 {
     u8 *p = D_01B9B5C0;
     P8PppMgr *mgr;
@@ -95,11 +95,11 @@ int ovl_09243_0900(void)
     effect_sound_follower_start(&D_01B056A0, D_01B0AAA0, D_01B004A0, 1);
     D_01B056A0.target = -1;
     effect_motion_seq_init(-1, &D_01B05168, D_01B004B8);
-    effect_task_enqueue(effect_task_alloc(ovl_09243_0bd0));
+    effect_task_enqueue(effect_task_alloc(gnaw_main_task));
     return 0;
 }
 
-void ovl_09243_0bd0(P8Task *a0)
+void gnaw_main_task(P8Task *a0)
 {
     int r = effect_motion_seq_update(&D_01B05168);
     if (particle_mgr_update(&D_01B05700, D_01B05744) == 1 && r == 1 && (D_01B05520.flags & P8_PATH_COMPLETE)) {

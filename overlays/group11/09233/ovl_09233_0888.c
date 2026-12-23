@@ -42,7 +42,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-int func_01B00888(void)
+int sonic_wave_scene_init(void)
 {
     float v0[4];
     float v1[4];

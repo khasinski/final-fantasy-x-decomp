@@ -22,7 +22,7 @@ extern s32 effect_task_alloc(void *);
 extern void effect_task_enqueue(s32);
 extern void effect_script_particles_poll(void);
 
-s32 ovl_09413_0898(void)
+s32 field_aura_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;

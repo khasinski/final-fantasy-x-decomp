@@ -30,7 +30,7 @@ extern void func_01B0ACB8(EgoGroupMotion *);
 extern void func_01B0B528(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B02DA8(EgoGroupCallback *arg)
+void reflex_scene_task(EgoGroupCallback *arg)
 {
     union {
         void *p[6];

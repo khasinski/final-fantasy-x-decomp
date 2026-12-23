@@ -18,7 +18,7 @@ extern void effect_target_set_visible(int, int);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09608_0c60(P8Task *a0)
+void party_withdraw_main_task(P8Task *a0)
 {
     int i;
     int r0, r1, r2;

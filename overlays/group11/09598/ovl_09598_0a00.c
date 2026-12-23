@@ -21,9 +21,9 @@ extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_poll_particles_and_terminate(P8Task *);
-extern void fn_ovl_0c28(P8PObj *);
+extern void boss_attach_bone153_cb(P8PObj *);
 
-int ovl_09598_0a00(void)
+int boss_negation_variant_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;
@@ -55,7 +55,7 @@ int ovl_09598_0a00(void)
     ctx++;
     particle_mgr_start(mgr, ctx, 1, 0, 2.0f, 0, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
-    ctx->on_tick = fn_ovl_0c28;
+    ctx->on_tick = boss_attach_bone153_cb;
     {
         u8 *q2 = p + 0x140040;
         effect_sound_seq_init(q2, g_ovl_res, g_ovl_dat_0558);

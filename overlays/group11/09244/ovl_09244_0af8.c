@@ -18,7 +18,7 @@ void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, fl
 int effect_motion_seq_update(P8Motion *);
 int particle_mgr_update(void *, void *);
 
-void func_01B00AF8(P8Task *t)
+void blades_main_task(P8Task *t)
 {
     Vec4 v;
     int done = 0;

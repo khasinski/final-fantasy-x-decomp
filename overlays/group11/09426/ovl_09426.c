@@ -34,7 +34,7 @@ void megiddo_flame_ready_seq(W3Task *t);
 void megiddo_flame_cast_motion_seq(W3Task *t);
 void megiddo_flame_charge_motion_seq(W3Task *t);
 void megiddo_flame_charge_start_seq(W3Task *t);
-void func_01B008F8(W3Task *t);
+void megiddo_flame_orb_start_seq(W3Task *t);
 void megiddo_flame_orb_delay_seq(W3Task *t);
 void megiddo_flame_orb_spawn_seq(W3Task *t);
 void megiddo_flame_recover_motion_seq(W3Task *t);
@@ -90,11 +90,11 @@ void megiddo_flame_charge_start_seq(W3Task *t)
 {
     rcefPlaySe(0);
     rcefMainCreateTask(&D_00313CB0, megiddo_flame_charge_aura_seq);
-    rcefTaskSetSeq(t, func_01B008F8);
+    rcefTaskSetSeq(t, megiddo_flame_orb_start_seq);
     rcefTaskWait(t, 35);
 }
 
-void func_01B008F8(W3Task *t)
+void megiddo_flame_orb_start_seq(W3Task *t)
 {
     rcefTaskSetSeq(t, megiddo_flame_orb_delay_seq);
 }

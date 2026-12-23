@@ -614,7 +614,7 @@
       "func_01B049F8": "0x01B049F8",
       "hellfire_slab_phase1_update": "0x01B04F20",
       "hellfire_debris_particle_step": "0x01B052C0",
-      "hellfire_draw_slab_particles": "0x01B02488"
+      "hellfire_draw_model_particles": "0x01B02488"
     }
   },
   {

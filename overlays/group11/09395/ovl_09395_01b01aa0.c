@@ -2,7 +2,7 @@
 
 extern void reaper_reset_calc_norm(void);
 
-int func_01B01590(void)
+int reaper_end_reset_calc_norm(void)
 {
     reaper_reset_calc_norm();
     return 1;

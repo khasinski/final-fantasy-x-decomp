@@ -17,7 +17,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
 
-int ovl_09427_09d8(void)
+int ice_crack_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;

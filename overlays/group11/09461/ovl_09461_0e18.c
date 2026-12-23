@@ -13,7 +13,7 @@ extern u8 D_01B06D78;
 
 extern void effect_target_get_bone_pos(s32, s32, s32, float *);
 extern float effect_target_get_yaw(s32);
-extern ScaledImpactParticle *func_1B01440(void);
+extern ScaledImpactParticle *scaled_impact_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
@@ -82,7 +82,7 @@ void stone_breath_emit_cloud_step(void)
 
     for (i = 0; i < 2; i++) {
         {
-            ScaledImpactParticle *p1 = func_1B01440();
+            ScaledImpactParticle *p1 = scaled_impact_particle_pool_alloc();
             float sc;
             if (p1 == 0) {
                 return;
@@ -117,7 +117,7 @@ void stone_breath_emit_cloud_step(void)
         }
 
         {
-            ScaledImpactParticle *p2 = func_1B01440();
+            ScaledImpactParticle *p2 = scaled_impact_particle_pool_alloc();
             float sc;
             if (p2 == 0) {
                 return;
@@ -151,7 +151,7 @@ void stone_breath_emit_cloud_step(void)
     }
 
     {
-        ScaledImpactParticle *p3 = func_1B01440();
+        ScaledImpactParticle *p3 = scaled_impact_particle_pool_alloc();
         float sc;
         if (p3 == 0) {
             return;

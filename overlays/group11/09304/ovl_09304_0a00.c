@@ -22,7 +22,7 @@ extern u8 *g_ptr_7630;
 extern u8 *g_ptr_7634;
 extern u8 g_buf_01B58C00[];
 
-extern void func_01B00E78(ParticleProjectile *);
+extern void spines_impact_cb(ParticleProjectile *);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, float *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -35,7 +35,7 @@ extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 extern void particle_projectile_start(void *, int, float);
 
-int func_01B00A00(void)
+int spines_scene_init(void)
 {
     float mtx[16];
     float vec40[4];
@@ -105,7 +105,7 @@ int func_01B00A00(void)
 
         proj->index = i;
         proj->manager = &g_mgr_7258;
-        proj->onHit = func_01B00E78;
+        proj->onHit = spines_impact_cb;
         proj->delay = val;
         proj->trailScale = 0.03f;
         proj->onMove = 0;

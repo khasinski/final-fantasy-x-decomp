@@ -30,9 +30,9 @@ extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0a08(P8Task *);
+extern void bio_uw_main_task(P8Task *);
 
-int ovl_09145_0828(void)
+int bio_uw_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     u8 *res = g_ovl_res;
@@ -67,7 +67,7 @@ int ovl_09145_0828(void)
     effect_screen_fade_gray_start(&fade[1], 16, 74, 0.5f, 1.0f);
     fade[1].start[1] = 0.7f;
     effect_set_map_color_mod(1);
-    t = effect_task_alloc(fn_ovl_0a08);
+    t = effect_task_alloc(bio_uw_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

@@ -33,7 +33,7 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
-int ovl_09488_0a00(void)
+int flare_fury_scene_init(void)
 {
     signed char ids[16];
     u8 *p = g_ovl_buf;

@@ -10,7 +10,7 @@
     "discovered_code_bytes": 596,
     "syms": {
       "effect_env_tri_particles_task": "0x01B00B28",
-      "fn_ovl_0bb0": "0x01B00BB0",
+      "blizzara_uw_draw_ice_cb": "0x01B00BB0",
       "effect_target_get_chr_id": "0x01B00D98",
       "effect_target_get_yaw": "0x01B00EC0",
       "effect_target_get_pos": "0x01B00FE8",

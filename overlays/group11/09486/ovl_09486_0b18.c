@@ -39,7 +39,7 @@ extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-s32 ovl_09486_0b18(void)
+s32 demi_fury_scene_init(void)
 {
     P8Vec v0;
     P8Vec v1;

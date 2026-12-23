@@ -189,7 +189,7 @@ void gastric_juice_chr_overlay_draw(W3Task *t)
     }
 }
 
-void func_01B00B30(W3Task *t)
+void gastric_juice_chr_overlay_finish(W3Task *t)
 {
     t->flags |= 4;
 }

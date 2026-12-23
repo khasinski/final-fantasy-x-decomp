@@ -6,7 +6,7 @@
 extern double func_002EBBB0(double, double);
 extern double func_002EBC70(double, double);
 
-extern FrameParticle *func_01B00B70(void);
+extern FrameParticle *earthquake_debris_alloc(void);
 extern int D_01D01ED0;
 extern void earthquake_yaw_to_dir(float *, int);
 
@@ -26,7 +26,7 @@ void earthquake_debris_emit(float *base)
     v[0] = v[0] * -40.0f;
     v[2] = v[2] * -40.0f;
     do {
-        p = func_01B00B70();
+        p = earthquake_debris_alloc();
         if (p == 0) {
             return;
         }

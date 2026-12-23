@@ -33,7 +33,7 @@ extern u8 g_ovl_dat_8b0[];
 extern void *g_ovl_ptr_4d8;
 extern void *g_ovl_ptr_eddc;
 
-void ovl_09662_3cc8(Work9662_09662 *w, void *target, float scale)
+void heat_blaster_uw_burst_start(Work9662_09662 *w, void *target, float scale)
 {
     void *p[10];
     u8 *sub220 = w->sub220;

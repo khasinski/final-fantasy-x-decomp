@@ -5,7 +5,7 @@ extern int g_ovl_64a0;
 extern int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC);
 extern int effect_target_get_chr_id(int);
 
-int ovl_09535_0d40(void)
+int osmose_beam_get_damage_tier(void)
 {
     int dmg;
 

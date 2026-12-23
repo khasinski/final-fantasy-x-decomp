@@ -26,7 +26,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
 
-int ovl_09516_07b8(void)
+int enter_shell_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;

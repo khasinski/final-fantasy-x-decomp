@@ -28,7 +28,7 @@ static __inline__ void call_c4b8(void *p0)
     EgoListItm_unlink(m);
 }
 
-void func_01B01668(Ovl9141Msg1668 *msg)
+void fira_uw_task(Ovl9141Msg1668 *msg)
 {
     Ovl9141Eff1668 *eff;
     float t;

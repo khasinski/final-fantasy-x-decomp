@@ -46,7 +46,7 @@ typedef struct {
     u16 h2D4;           /* 0x2D4 = 724 */
 } Ovl9124Eff_09124_1338;
 
-void ovl_09124_1338(Ovl9124Eff_09124_1338 *eff)
+void water_start(Ovl9124Eff_09124_1338 *eff)
 {
     ComponentCommandBuffer message;
     ComponentTransformInit *transform;

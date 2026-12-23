@@ -35,7 +35,7 @@ extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-int ovl_09719_0910(void)
+int snow_flurry_scene_init(void)
 {
     s8 order[16];
     u8 *heap = g_heap_base;

@@ -13,7 +13,7 @@ extern u8 g_data_0570[];
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 
-void ovl_09304_0e78(ParticleProjectile *o)
+void spines_impact_cb(ParticleProjectile *o)
 {
     P8PObj *s = &g_slots_6c20[o->index];
     P8PObjFn extra = o->index == 0 ? effect_apply_damage_all : 0;

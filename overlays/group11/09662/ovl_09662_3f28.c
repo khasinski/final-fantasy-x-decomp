@@ -92,7 +92,7 @@ typedef struct {
     u8 slots[6][1488];
 } Ovl9662Ctx;
 
-void ovl_09662_3f28(void **arg)
+void heat_blaster_scene_task(void **arg)
 {
     Ovl9662Ctx *ctx = (Ovl9662Ctx *)arg[1];
     Ovl9662Mgr *b10 = (Ovl9662Mgr *)g_9d0;

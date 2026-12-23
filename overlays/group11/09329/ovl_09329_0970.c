@@ -50,14 +50,14 @@ extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void shape_projectile_launch_trail(void *);
-extern void func_01B00F60(void *);
+extern void doze_ball_impact_cb(void *);
 extern void shape_projectile_ground_impact_cb(void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void bounce_particle_pool_init(void *, s32);
 
-s32 ovl_09329_0970(void)
+s32 doze_ball_scene_init(void)
 {
     Vec4 v00;
     Vec4 v10;
@@ -110,7 +110,7 @@ s32 ovl_09329_0970(void)
         effect_target_get_pos(0, &s1->pos260, 1);
         s4++;
         s1->w290 = 4;
-        s1->cb284 = func_01B00F60;
+        s1->cb284 = doze_ball_impact_cb;
         s1->cb280 = 0;
         s1->w294 = 0;
         s5 = 6;

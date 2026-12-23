@@ -41,7 +41,7 @@ void particle_mgr_start(void *, void *, int, int, float, int, void *);
 void effect_screen_shake_start(ParticleShake *, int);
 void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B01140(void)
+void hellbiter_boss_impact_cb(void)
 {
     Work09393_09393_1140 *w = D_01B07C10;
     Ovl09393Ctx *ctx = w->ctx;

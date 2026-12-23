@@ -32,7 +32,7 @@ extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, void *, void *);
 
-P8PObj *ovl_09732_0c90(int idx)
+P8PObj *overpass_expl1_start_entry(int idx)
 {
     SpawnTbl9732 *e = &g_4f0[idx];
     P8PObj *ctx = &g_78bc[idx];
@@ -47,7 +47,7 @@ P8PObj *ovl_09732_0c90(int idx)
 
 void overpass_expl1_start_cb(OvlArg9732 *arg)
 {
-    ovl_09732_0c90(arg->idx);
+    overpass_expl1_start_entry(arg->idx);
 }
 
 void overpass_expl1_emit_debris(void)

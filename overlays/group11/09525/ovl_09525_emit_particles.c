@@ -21,7 +21,7 @@ typedef struct {
     u8 pad2A[6];
 } Particle_09525;
 
-extern Particle_09525 *func_01B02D80(void);
+extern Particle_09525 *salvage_sin_particle_alloc(void);
 extern unsigned short Ch_GetNbElem(void *);
 struct Chr;
 struct Vec4;
@@ -38,7 +38,7 @@ void salvage_sin_debris_emit(void *model, int count, float bias, float scale)
     float rate = 0.001f;
     /* Keep the pre-decrement in the loop test, after the particle stores. */
     while (--count != end) {
-        Particle_09525 *p = func_01B02D80();
+        Particle_09525 *p = salvage_sin_particle_alloc();
         double z;
         if (!p)
             break;

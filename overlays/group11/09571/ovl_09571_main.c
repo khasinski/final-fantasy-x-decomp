@@ -137,7 +137,7 @@ int func_01B00BE8(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00CA8(void)
+int celestial_sphere_update(void)
 {
     if (Sg_GetCurExecFrames() == 0 || D_01B005F0 == 0) {
         return 0;

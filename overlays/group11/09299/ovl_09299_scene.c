@@ -83,7 +83,7 @@ int func_01B01098(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-#define SHARED_FN func_01B01158
+#define SHARED_FN timed_effect_flag_update
 #define SHARED_S1 D_01B00730
 #define SHARED_S2 D_01B00748
 #define SHARED_S3 D_01B00738

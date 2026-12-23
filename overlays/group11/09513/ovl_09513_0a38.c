@@ -24,9 +24,9 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
-extern void fn_ovl_0c78(P8PObj *);
+extern void boss_attach_bone153_cb(P8PObj *);
 
-int ovl_09513_0a38(void)
+int boss_gravija_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     u8 *res = g_ovl_res;
@@ -51,7 +51,7 @@ int ovl_09513_0a38(void)
     ctx++;
     particle_mgr_start(mgr, ctx, 1, 0, 2.0f, 0, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
-    ctx->on_tick = fn_ovl_0c78;
+    ctx->on_tick = boss_attach_bone153_cb;
     p += 0x140040;
     effect_sound_seq_init(p, res, g_ovl_dat_05d0);
     ctx->attachment = p;

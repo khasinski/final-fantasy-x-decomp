@@ -274,7 +274,7 @@
     "functions": 1,
     "src": "ovl_09525_emit_particles.c",
     "syms": {
-      "func_01B02D80": "0x01B02D80"
+      "salvage_sin_particle_alloc": "0x01B02D80"
     },
     "text_end": "0x01B02FCC",
     "text_start": "0x01B02DB8"

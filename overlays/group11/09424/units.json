@@ -133,7 +133,7 @@
       "desperado_hit_scan_task": "0x01B010D0",
       "func_01B012A8": "0x01B012A8",
       "desperado_muzzle_attach_cb": "0x01B012B0",
-      "func_01B01330": "0x01B01330",
+      "desperado_get_actor_handle": "0x01B01330",
       "effect_motion_seq_init": "0x01B031B0",
       "effect_task_alloc": "0x01B03D88",
       "effect_task_enqueue": "0x01B03F50",

@@ -56,7 +56,7 @@ extern void func_01B0B090(EgoGroupMotion *);
 extern void func_01B0B900(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B020F8(EgoGroupCallback *arg)
+void auto_life_scene_task(EgoGroupCallback *arg)
 {
     union {
         void *p[6];

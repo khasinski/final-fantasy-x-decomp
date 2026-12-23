@@ -52,7 +52,7 @@
       "D_01C13CC0": "0x01C13CC0",
       "D_01C93CC0": "0x01C93CC0",
       "D_01D13CC0": "0x01D13CC0",
-      "func_01B00E18": "0x01B00E18",
+      "boss_appear_main_task": "0x01B00E18",
       "effect_task_alloc": "0x01B03830",
       "effect_task_enqueue": "0x01B039F8",
       "particle_mgr_init": "0x01B03AB8",

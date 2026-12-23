@@ -28,7 +28,7 @@ extern void func_01B166A8(EgoGroupMotion64 *);
 extern void func_01B16F18(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B0F228(EgoGroupCallback *arg)
+void boss_thunder_scene_task(EgoGroupCallback *arg)
 {
     union {
         void *p[6];

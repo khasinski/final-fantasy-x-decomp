@@ -37,7 +37,7 @@ extern int timed_effect_ring_end_quiet(void *);
 #undef SHARED_S3
 #undef SHARED_S4
 
-#define SHARED_FN func_01B011B8
+#define SHARED_FN luca_water_lines_update
 #define SHARED_S1 D_01B004E8
 #define SHARED_S2 D_01B00528
 #define SHARED_S3 D_01B00510

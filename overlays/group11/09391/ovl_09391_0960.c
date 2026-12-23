@@ -40,7 +40,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void animated_particle_pool_init(void *, int);
 
-int ovl_09391_0960(void)
+int drain_fury_scene_init(void)
 {
     int count;
     u8 *p = g_ovl_buf;

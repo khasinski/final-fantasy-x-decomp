@@ -58,7 +58,7 @@ void desperado_blur_shake_reset(void)
     o2->w1C = 0;
 }
 
-void *ovl_09424_1330(void)
+void *desperado_get_actor_handle(void)
 {
     return MsGetChrHandle(20);
 }

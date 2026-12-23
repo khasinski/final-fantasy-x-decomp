@@ -57,7 +57,7 @@ void effect_color_flash_start(void *a0, int a1);
 void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
 void effect_sound_follower_start(P8SoundFollower *a0, void *a1, void *a2, int a3);
 
-int func_01B01898(void)
+int dissolve_death_scene_init(void)
 {
     u8 *base = D_01BB65C0;
     float v00[4];

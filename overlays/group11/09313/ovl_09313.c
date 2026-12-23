@@ -82,7 +82,7 @@ void gatling_gun_packet_reset_task(P8Task *task);
 void gatling_gun_fire_start_task(P8Task *a0);
 void gatling_gun_wait_end_task(P8Task *a0);
 void gatling_gun_shell_draw(void *a0, u8 a1);
-Particle9313 *func_01B00E98(void);
+Particle9313 *gatling_gun_particle_alloc(void);
 void gatling_gun_shell_spawn_task(P8Task *a0);
 void gatling_gun_shell_update_task(P8Task *task);
 void gatling_gun_hit_spawner_task(P8Task *a0);
@@ -253,7 +253,7 @@ void gatling_gun_shell_draw(void *a0, u8 a1)
     D_01B06330 = op1_md_draw(h, p);
 }
 
-Particle9313 *func_01B00E98(void)
+Particle9313 *gatling_gun_particle_alloc(void)
 {
     Particle9313 *p = D_01B06328;
     int i;
@@ -277,7 +277,7 @@ void gatling_gun_shell_spawn_task(P8Task *a0)
         effect_task_free(a0);
         return;
     }
-    p = func_01B00E98();
+    p = gatling_gun_particle_alloc();
     if (p == 0) {
         return;
     }

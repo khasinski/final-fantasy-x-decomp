@@ -12,7 +12,7 @@ void rifle_seq_aim_motion_delay(W3Task *t);
 void rifle_seq_fire_and_wait_motion(W3Task *t);
 void rifle_seq_recoil_motion_wait(W3Task *t);
 void rcef_seq_reset_caster_wait_only(W3Task *t);
-void func_01B006D0(W3Task *t);
+void rcef_seq_dispatch_finish(W3Task *t);
 void rcef_seq_task_finish(W3Task *t);
 void rifle_muzzle_flash_par_task(W3Task *t);
 void rifle_target_hit_par_task(W3Task *t);
@@ -62,14 +62,14 @@ void rifle_seq_recoil_motion_wait(W3Task *t)
 void rcef_seq_reset_caster_wait_only(W3Task *t)
 {
     rcefResetCasterMotion();
-    rcefTaskSetSeq(t, func_01B006D0);
+    rcefTaskSetSeq(t, rcef_seq_dispatch_finish);
     rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
-void func_01B006D0(W3Task *t)
+void rcef_seq_dispatch_finish(W3Task *t)
 {
     rcefTaskSetSeq(t, rcef_seq_task_finish);
-    rcefTaskCallSeq(t, func_01B006D0);
+    rcefTaskCallSeq(t, rcef_seq_dispatch_finish);
 }
 
 void rcef_seq_task_finish(W3Task *t)

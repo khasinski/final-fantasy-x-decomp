@@ -69,7 +69,7 @@ typedef union {
     u32 u;
 } Slot1498;
 
-void ovl_09339_1498(Ovl09339Ctx *a0)
+void contamination_scene_task(Ovl09339Ctx *a0)
 {
     Ovl09339State *st = a0->st;
     union {

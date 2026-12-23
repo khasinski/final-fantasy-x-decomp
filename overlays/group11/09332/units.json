@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 280,
     "syms": {
-      "fn_ovl_0998": "0x01B00998",
+      "crane_main_task": "0x01B00998",
       "effect_motion_seq_init": "0x01B029A8",
       "effect_sound_seq_init": "0x01B03068",
       "effect_task_alloc": "0x01B03580",
@@ -41,7 +41,7 @@
         "text_start": "0x01B00880",
         "text_end": "0x01B00998",
         "syms": {
-          "fn_ovl_0998": "0x01B00998",
+          "crane_main_task": "0x01B00998",
           "effect_motion_seq_init": "0x01B029A8",
           "effect_sound_seq_init": "0x01B03068",
           "effect_task_alloc": "0x01B03580",

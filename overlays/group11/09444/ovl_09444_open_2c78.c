@@ -31,7 +31,7 @@ extern void func_01B0AE68(EgoGroupMotion *);
 extern void func_01B0B6D8(EgoPartArg *);
 extern void EgoListItm_unlink(void *);
 
-void func_01B02C78(EgoGroupCallback *arg)
+void hot_spurs_scene_task(EgoGroupCallback *arg)
 {
     union {
         void *p[6];

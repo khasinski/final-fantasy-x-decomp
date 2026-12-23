@@ -14,7 +14,7 @@ extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void EgoListItm_unlink(void *msg);
 extern int fn_sys_1bb3f0(void *a0, void *a1, int *a2, int *a3, int *a4);
 extern float fn_sys_1aced8(void);
-extern void fn_ovl_3eb8(void *a0, void *a1, float farg);
+extern void rolling_thunder_burst_start(void *a0, void *a1, float farg);
 extern void fn_sys_1cdd38(void *a0);
 extern int fn_sys_1ce1a8(void *a0);
 extern void fn_sys_1ce2f0(void *a0, int a1);
@@ -92,7 +92,7 @@ typedef struct {
     u8 slots[6][1488];
 } Ovl9483Ctx;
 
-void ovl_09483_41f8(void **arg) {
+void thundaga_fury_scene_task(void **arg) {
     Ovl9483Ctx *ctx = (Ovl9483Ctx *)arg[1];
     Ovl9483Cf0 *cf0 = (Ovl9483Cf0 *)g_ovl_dat_cf0;
     u8 *c30 = g_ovl_dat_c30;
@@ -145,7 +145,7 @@ void ovl_09483_41f8(void **arg) {
                 if (r < ctx->probs[dummy]) break;
                 r -= ctx->probs[dummy];
             }
-            fn_ovl_3eb8(ctx->slots[i], cf0->items[dummy],
+            rolling_thunder_burst_start(ctx->slots[i], cf0->items[dummy],
                         (fn_sys_1aced8() - 0.99f) * 0.4f + 0.8f);
             ctx->total -= 1;
             if (ctx->total == 0) {

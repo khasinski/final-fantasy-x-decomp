@@ -16,7 +16,7 @@ extern char D_01B02338[];
 extern int func_01B010B8(const char *, int);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
-int func_01B00BA0(void)
+int bevelle_transform_update(void)
 {
     if (D_01B003C4 == 0) {
         return 0;

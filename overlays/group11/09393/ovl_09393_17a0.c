@@ -25,7 +25,7 @@ float op_random_p(float a0);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, float f0, int t0, void *t1);
 void effect_screen_fade_gray_start(void *a0, int a1, int a2, float f0, float f1);
 
-void func_01B017A0(void)
+void hellbiter_boss_finish_cb(void)
 {
     Work09393_09393_17a0 *w = D_01B07C10;
     u8 *p = w->unk4C0[0];

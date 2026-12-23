@@ -4381,7 +4381,7 @@
     "functions": 1,
     "discovered_code_bytes": 940,
     "syms": {
-      "fn_ovl_0d98": "0x01B00D98",
+      "sonic_wings_main_task": "0x01B00D98",
       "effect_target_get_pos": "0x01B01230",
       "effect_motion_seq_init": "0x01B02C18",
       "effect_sound_seq_init": "0x01B032D8",
@@ -4417,7 +4417,7 @@
         "text_start": "0x01B009E8",
         "text_end": "0x01B00D94",
         "syms": {
-          "fn_ovl_0d98": "0x01B00D98",
+          "sonic_wings_main_task": "0x01B00D98",
           "effect_target_get_pos": "0x01B01230",
           "effect_motion_seq_init": "0x01B02C18",
           "effect_sound_seq_init": "0x01B032D8",

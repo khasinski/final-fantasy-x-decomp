@@ -20,7 +20,7 @@ static inline void add_angle(float *p, float d)
     *p = ang;
 }
 
-void ovl_09724_0d88(P8Task *task)
+void icefall_main_task(P8Task *task)
 {
     add_angle(&g_ovl_ang, 0.15707963705062866f);
     vu0_env_tri_set_pkt_buf(g_ovl_ptr_5310);

@@ -38,7 +38,7 @@
     "discovered_code_bytes": 464,
     "syms": {
       "effect_poll_particles_and_terminate": "0x01B00B38",
-      "fn_ovl_0b90": "0x01B00B90",
+      "mighty_guard_vibrate_cb": "0x01B00B90",
       "effect_target_get_chr_id": "0x01B00D38",
       "effect_target_get_yaw": "0x01B00E60",
       "effect_target_get_pos": "0x01B00F88",
@@ -69,7 +69,7 @@
         "text_end": "0x01B00B38",
         "syms": {
           "effect_poll_particles_and_terminate": "0x01B00B38",
-          "fn_ovl_0b90": "0x01B00B90",
+          "mighty_guard_vibrate_cb": "0x01B00B90",
           "effect_target_get_chr_id": "0x01B00D38",
           "effect_target_get_yaw": "0x01B00E60",
           "effect_target_get_pos": "0x01B00F88",

@@ -24,9 +24,9 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
-extern void fn_ovl_0df8(P8PObj *);
+extern void convergence_attach_bone11_cb(P8PObj *);
 
-int ovl_09358_0b10(void)
+int convergence_scene_init(void)
 {
     P8PppMgr *mgr;
     u8 *p = g_ovl_buf;
@@ -67,7 +67,7 @@ int ovl_09358_0b10(void)
         particle_mgr_start(mgr, ctx, 2, 0, 0.1f, 0, 0);
         ctx->param.chr = i;
         ctx->rot.v.y = ang;
-        ctx->on_tick = fn_ovl_0df8;
+        ctx->on_tick = convergence_attach_bone11_cb;
     }
     effect_motion_seq_init(-1, &g_ovl_dat_45f8, g_ovl_dat_06d0);
     effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));

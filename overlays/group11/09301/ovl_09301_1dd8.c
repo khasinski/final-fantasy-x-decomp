@@ -81,7 +81,7 @@ typedef struct {
     s32 a2;
 } CallArgs36F8;
 
-void func_01B01DD8(Ovl09301Arg *a0)
+void ego_death_scene_task(Ovl09301Arg *a0)
 {
     union {
         CallArgs6 c6;

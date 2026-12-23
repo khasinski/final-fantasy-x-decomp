@@ -167,7 +167,7 @@
     "syms": {
       "D_01D01ED0": "0x01D01ED0",
       "D_01D01EE0": "0x01D01EE0",
-      "func_01B00B70": "0x01B00B70",
+      "earthquake_debris_alloc": "0x01B00B70",
       "earthquake_yaw_to_dir": "0x01B00D28"
     }
   },

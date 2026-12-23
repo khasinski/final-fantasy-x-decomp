@@ -9,7 +9,7 @@ typedef struct {
 
 extern void effect_target_get_bone_pos(int, int, float *, float *);
 
-void ovl_09318_0d98(Ovl09318Ctx *ctx)
+void stone_gaze_attach_bone14_cb(Ovl09318Ctx *ctx)
 {
     float v[4];
 

@@ -41,7 +41,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-s32 ovl_09291_08d0(void)
+s32 hundred_thorns_scene_init(void)
 {
     float v0[4];
     float v1[4];

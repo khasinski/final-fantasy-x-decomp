@@ -94,7 +94,7 @@ typedef struct {
 
 static __inline__ void call_14820(void *p) { void *m = p; EgoListItm_unlink(&m); }
 
-void ovl_09217_9828(OvlCtx9828 *ctx)
+void ego_breath_scene_task(OvlCtx9828 *ctx)
 {
     register Slot9828 ha0 __asm__("$4"); /* DEBT(REG): keep $a0 for split base/loop-bound/flag temps across case 20/21 */
     register Slot9828 ha1 __asm__("$5"); /* DEBT(REG): keep $a1 for split base/flag temps across case 20/21 */

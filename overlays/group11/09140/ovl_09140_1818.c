@@ -66,7 +66,7 @@ extern void fn_ovl_ace8(void *);
 extern void fn_ovl_6008(void *);
 extern void EgoBgVal_start_fade(void *);
 
-void ovl_09140_1818(Arg09140 *arg0)
+void waterga_start(Arg09140 *arg0)
 {
     union {
         void *m0[10];

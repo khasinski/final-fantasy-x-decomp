@@ -21,9 +21,9 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0998(P8Task *);
+extern void crane_main_task(P8Task *);
 
-int ovl_09332_0880(void)
+int crane_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     u8 *res;
@@ -45,6 +45,6 @@ int ovl_09332_0880(void)
     motion = g_ovl_snd;
     effect_motion_seq_init(0, &motion[0], g_ovl_dat_0430);
     effect_motion_seq_init(-1, &motion[1], g_ovl_dat_0440);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0998));
+    effect_task_enqueue(effect_task_alloc(crane_main_task));
     return 0;
 }

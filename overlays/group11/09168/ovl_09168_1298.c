@@ -8,7 +8,7 @@ typedef struct {
 extern PartCallback D_01B003F8[10];
 extern PartBinding D_01B00420[];
 
-void func_01B01298(Obj09168 *obj, struct PppMngFull *owner, int key, int callbackIndex)
+void opus_ovl_part_bind_callbacks(Obj09168 *obj, struct PppMngFull *owner, int key, int callbackIndex)
 {
     int i;
     PartBinding *p;

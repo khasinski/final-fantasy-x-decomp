@@ -43,7 +43,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_sound_follower_start(void *, void *, void *, s32);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void *func_01B01330(void);
+extern void *desperado_get_actor_handle(void);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void desperado_main_task(P8Task *);
@@ -98,7 +98,7 @@ s32 desperado_scene_init(void)
     effect_sound_follower_start(D_01B082A0, D_01B0D9B0, D_01B00580, 0);
     effect_motion_seq_init(-1, &D_01B06358, D_01B005B0);
     effect_motion_seq_init(-1, &D_01B06378, D_01B005C8);
-    D_01B06378.handle.chr = func_01B01330();
+    D_01B06378.handle.chr = desperado_get_actor_handle();
     D_01B06378.kind = 2;
 
     D_01B08250.onFinish = 0;
