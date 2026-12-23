@@ -368,7 +368,7 @@ typedef u_long128 AbmWeight4;
     __asm__ volatile("pextlw %0, %1, %2" : "=r"(tmp) : "r"(v), "r"(v)); \
     __asm__ volatile("pextlw %0, %1, %2" : "=r"(w4) : "r"(tmp), "r"(tmp))
 #define MMI_ABM_COLOR_SCALE_BY(k, c) \
-    MMI_ABM_SPLAT(k, k, k); \
+    MMI_ABM_SPLAT_V(k, k, k); \
     __asm__ volatile("pextlb %0, $0, %1" : "=r"(c) : "r"(c)); \
     __asm__ volatile("pextlb %0, $0, %1" : "=r"(c) : "r"(c)); \
     __asm__("pmulth %0, %1, %2" : "=r"(k) : "r"(c), "r"(k)); \

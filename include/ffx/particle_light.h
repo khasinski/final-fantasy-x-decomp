@@ -698,11 +698,6 @@ typedef struct AbmStripPoint {
     int x, y, z, w;
 } AbmStripPoint;
 
-typedef union AbmScreenPoint {
-    AbmStripPoint pos;
-    u_long128 q;
-} AbmScreenPoint;
-
 typedef union AbmColorQuad {
     int w[4];
     u_long128 q;
@@ -723,8 +718,8 @@ typedef struct AbmPlainStrip {
 typedef struct AbmLitStrip {
     float input[3][4];
     float projected[3][4];
-    AbmScreenPoint previous[7];
-    AbmScreenPoint current[7];
+    AbmStripPoint previous[7];
+    AbmStripPoint current[7];
     int colors[8];
     AbmColorQuad unvisited[2];
     AbmColorQuad traversed[2];

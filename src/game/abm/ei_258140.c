@@ -1189,55 +1189,40 @@ void AbmapSetupKindShapes(void)
     for (i = 0; i < 0x82; i++) {
         AbmNodeIcon *dst = &lpamng->icons[i];
         AbmNodeParam *p = abmap_get_node_param(i, &out);
-        ShapeAnimation *hdr;
-        OpShapePacket *tex;
-        int off;
-        OpShapePacket *tmp;
-        register int wshift __asm__("$6"); /* DEBT(REG): match the register used for icon width arithmetic */
-        u32 flags;
-        int wcmp;
-        register u32 w __asm__("$3"); /* DEBT(REG): match the register used for icon width arithmetic */
+        ShapeAnimation *anim;
+        OpShapePacket *shape;
 
-        hdr = g_AbmapIconShapePrimaryTable[p->icon];
-        off = hdr->frames[0].offset;
-        tmp = (OpShapePacket *)((u8 *)hdr + off);
-        dst->active = tmp;
-        tex = tmp;
-        hdr = g_AbmapIconShapeSecondaryTable[p->icon];
-        off = hdr->frames[0].offset;
-        tmp = (OpShapePacket *)((u8 *)hdr + off);
-        dst->inactive = tmp;
-        if (tex != 0) {
-            s16 *v = tex->vertices;
+        anim = g_AbmapIconShapePrimaryTable[p->icon];
+        shape = (OpShapePacket *)((u8 *)anim + anim->frames[0].offset);
+        dst->active = shape;
+        anim = g_AbmapIconShapeSecondaryTable[p->icon];
+        shape = (OpShapePacket *)((u8 *)anim + anim->frames[0].offset);
+        dst->inactive = shape;
+        if (dst->active != 0) {
+            s16 *v = dst->active->vertices;
             dst->width = (v[6] - v[0]) >> 4;
             dst->height = (v[7] - v[1]) >> 4;
         } else {
             dst->width = c16;
             dst->height = c16;
         }
-        wcmp = dst->width;
-        w = (u16)dst->width;
-        if (wcmp < 0x18) {
-            hdr = &g_AbmapNodeHighlightShapeSmall;
-        } else if (wcmp < 0x20) {
-            hdr = &g_AbmapNodeHighlightShapeMedium;
+        if (dst->width < 0x18) {
+            anim = &g_AbmapNodeHighlightShapeSmall;
+        } else if (dst->width < 0x20) {
+            anim = &g_AbmapNodeHighlightShapeMedium;
         } else {
-            hdr = &g_AbmapNodeHighlightShapeLarge;
+            anim = &g_AbmapNodeHighlightShapeLarge;
         }
-        wshift = w << 16;
-        off = hdr->frames[0].offset;
-        flags = p->flags;
-        tmp = (OpShapePacket *)((u8 *)hdr + off);
-        dst->highlight = tmp;
-        dst->scale = (float)(wshift >> 16) * 0.000078125f;
-        if (flags == 0 || (flags & 0x8000)) {
+        shape = (OpShapePacket *)((u8 *)anim + anim->frames[0].offset);
+        dst->highlight = shape;
+        dst->scale = dst->width * 0.000078125f;
+        if (p->flags == 0 || (p->flags & 0x8000)) {
             dst->offsets[0].x = 0x1000;
         } else {
             AbmOffset *q = dst->offsets;
             float rad;
             float ang = 0.0f;
-            w = wshift >> 17;
-            rad = (float)(int)w + 3.0f;
+            rad = (dst->width >> 1) + 3.0f;
             j = 7;
             do {
                 int idx = (int)ang;

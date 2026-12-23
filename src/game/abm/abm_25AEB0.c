@@ -593,6 +593,17 @@ typedef struct { s64 tag[2]; s64 tex0; s64 reg; struct { float st[4]; u_long128 
     MIPS_MFC1(bits, w); \
     VU0_ABM_PERSP_DIV_Q(p, bits, q)
 
+/* Waits for the GIF channel, then sends qwc quadwords from the scratchpad. */
+static inline void abmap_SendGif(void *pkt, int qwc)
+{
+    while (GIF_CHCR & 0x100) {
+    }
+    DMA_STATUS = DMA_GIF_COMPLETE;
+    DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(pkt);
+    DMA_GIF_QWC = qwc;
+    GIF_CHCR = 0x100;
+}
+
 /* Draws the map marker quads: each entry is transformed, perspective-divided, clip-tested and sent as one GS quad over GIF DMA. */
 void AbmapDrawMap(void)
 {
@@ -640,7 +651,6 @@ void AbmapDrawMap(void)
         float *uv0, *uv3;
         Pkt25C350 *pkt;
         u_long128 c;
-        int qwc;
 
         tex = g_AbmapMapTexTable[ent->sizeIndex];
         hd = tex + *(s16 *)(tex + 0x10);
@@ -775,13 +785,7 @@ void AbmapDrawMap(void)
         pkt->v[2].rgba = c;
         pkt->v[1].rgba = c;
         pkt->v[0].rgba = c;
-        qwc = 14;
-        while (GIF_CHCR & 0x100) {
-        }
-        DMA_STATUS = DMA_GIF_COMPLETE;
-        DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(pkt);
-        DMA_GIF_QWC = qwc;
-        GIF_CHCR = 0x100;
+        abmap_SendGif(pkt, 14);
     }
     abmap_free_gif_buffers();
 }
@@ -856,13 +860,7 @@ void AbmapDrawNodesEamap(void)
     u8 *vis;
     AbmNodeIcon *tbl;
     AbmNodeIcon *e;
-    float *view;
-    float *placement;
-    float *trans;
     register int col __asm__("$23"); /* DEBT(REG): Keep col in s7 so loop invariants take s3..s6. */
-    u32 off;
-    u32 c1;
-    u32 c2;
     int n;
     int cnt;
     int sel;
@@ -887,24 +885,17 @@ void AbmapDrawNodesEamap(void)
         col = col0;
     }
     c = g_AbmapPlayerLinkPalettes[sel].core;
-    __asm__(""); /* DEBT(ORDER): keep the table load ahead of the MMI colour scaling */
     /* col = (rgba of c) * col >> 7, per byte */
     MMI_ABM_COLOR_SCALE_BY(col, c);
-    view = viewMatrix;
-    placement = placementMatrix;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.field18 = 0;
-    shapeWork.draw.matrix = view;
-    shapeWork.draw.secondMatrix = placement;
-    MMI_ZERO_MAT4(placement);
+    shapeWork.draw.matrix = viewMatrix;
+    shapeWork.draw.secondMatrix = placementMatrix;
+    MMI_ZERO_MAT4(placementMatrix);
     shapeWork.draw.flags = 0x14;
     placementMatrix[14] = 16384.0f;
     placementMatrix[15] = 1.0f;
     if (n-- != 0) {
-        trans = &modelMatrix[12];
-        off = 0x113D0;
-        c1 = 0x80606060;
-        c2 = 0x80252424;
         do {
             u32 none = 0xFFFF;
 
@@ -914,16 +905,16 @@ void AbmapDrawNodesEamap(void)
 
                 MMI_ZERO_MAT4(modelMatrix);
                 modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = 1.0f;
-                VU0_ABM_PACK_XYZ1(trans, ent);
-                mat = (u8 *)lpamng + off;
+                VU0_ABM_PACK_XYZ1(&modelMatrix[12], ent);
+                mat = lpamng->gridToScreen;
                 /* view = lpamng matrix (0x113D0) * model */
-                VU0_ABM_MUL_MATRIX_SRC_FIRST(view, mat, modelMatrix);
+                VU0_ABM_MUL_MATRIX_SRC_FIRST(viewMatrix, mat, modelMatrix);
                 e = &tbl[ent->parameterId];
                 if (ent->flags & mask) {
-                    shapeWork.draw.color.word = c1;
+                    shapeWork.draw.color.word = 0x80606060;
                     a0 = e->active;
                 } else {
-                    shapeWork.draw.color.word = c2;
+                    shapeWork.draw.color.word = 0x80252424;
                     a0 = e->inactive;
                 }
                 op_shape_draw(a0, &shapeWork.draw);
@@ -1179,15 +1170,7 @@ typedef struct { s64 tag[2]; AbmStrip5Vtx v[5]; } AbmStrip5Pkt;
 
 void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
 {
-    float *o0 = w->projected[0];
-    float *o0b = o0;
-    float *o1;
-    float *o2;
-    float *v1;
-    float *v2;
-    float z;
     float qa, qb;
-    float one = 1.0f;
     u32 flag;
     u64 c;
     AbmStrip5Pkt *p;
@@ -1200,52 +1183,47 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
 
     *(u64 *)w->input[0] = src->pairs[0];
     w->input[0][2] = 0.0f;
-    w->input[0][3] = one;
+    w->input[0][3] = 1.0f;
     {
         u8 *mat = lpamng->gridToScreen;
-        VU0_ABM_APPLY_POINT(o0b, mat, w);
+        VU0_ABM_APPLY_POINT(w->projected[0], mat, w);
     }
     qa = w->projected[0][3];
-    z = 0.0f;
-    if (qa <= z) {
+    if (qa <= 0.0f) {
         return;
     }
-    VU0_ABM_PERSP_DIV_TO(o0, o0, qa);
+    VU0_ABM_PERSP_DIV_TO(w->projected[0], w->projected[0], qa);
     VU0_ABM_CLEAR_LOW();
     c = 0x4580000045800000ULL;
-    VU0_ABM_CLIP_XY(flag, o0, c);
+    VU0_ABM_CLIP_XY(flag, w->projected[0], c);
     if (flag & 0xC0) {
         return;
     }
     *(u64 *)w->input[1] = src->pairs[1];
-    w->input[1][2] = z;
-    w->input[1][3] = one;
-    o1 = w->projected[1];
-    v1 = w->input[1];
+    w->input[1][2] = 0.0f;
+    w->input[1][3] = 1.0f;
     {
         u8 *mat = lpamng->gridToClip;
-        VU0_ABM_APPLY_POINT(o1, mat, v1);
+        VU0_ABM_APPLY_POINT(w->projected[1], mat, w->input[1]);
     }
-    VU0_ABM_PERSP_DIV_TO(o1, o1, w->projected[0][3]);
+    VU0_ABM_PERSP_DIV_TO(w->projected[1], w->projected[1], w->projected[0][3]);
     *(u64 *)w->input[2] = src->pairs[2];
-    o2 = w->projected[2];
-    v2 = w->input[2];
-    w->input[2][2] = z;
-    w->input[2][3] = one;
+    w->input[2][2] = 0.0f;
+    w->input[2][3] = 1.0f;
     {
         u8 *mat = lpamng->gridToClip;
-        VU0_ABM_APPLY_POINT(o2, mat, v2);
+        VU0_ABM_APPLY_POINT(w->projected[2], mat, w->input[2]);
     }
-    VU0_ABM_PERSP_DIV_TO(o2, o2, w->projected[0][3]);
-    VU0_ABM_FTOI4_XY(&w->previous[0], o0);
-    VU0_ABM_FTOI4_XY(&w->previous[1], o1);
+    VU0_ABM_PERSP_DIV_TO(w->projected[2], w->projected[2], w->projected[0][3]);
+    VU0_ABM_FTOI4_XY(&w->previous[0], w->projected[0]);
+    VU0_ABM_FTOI4_XY(&w->previous[1], w->projected[1]);
     STEP_25D7E8(w->projected[1], w->previous[1], w->previous[0]);
-    VU0_ABM_FTOI4_XY(&w->previous[3], o1);
+    VU0_ABM_FTOI4_XY(&w->previous[3], w->projected[1]);
     w->previous[3].x += w->previous[0].x;
     w->previous[3].y += w->previous[0].y;
-    VU0_ABM_FTOI4_XY(&w->previous[2], o2);
+    VU0_ABM_FTOI4_XY(&w->previous[2], w->projected[2]);
     STEP_25D7E8(w->projected[2], w->previous[2], w->previous[0]);
-    VU0_ABM_FTOI4_XY(&w->previous[4], o2);
+    VU0_ABM_FTOI4_XY(&w->previous[4], w->projected[2]);
     w->previous[4].x += w->previous[0].x;
     w->previous[4].y += w->previous[0].y;
     cnt = n - 1;
@@ -1296,40 +1274,40 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         *(u64 *)w->input[0] = s->pairs[0];
         {
             u8 *mat = lpamng->gridToScreen;
-            VU0_ABM_APPLY_POINT(o0b, mat, w);
+            VU0_ABM_APPLY_POINT(w->projected[0], mat, w);
         }
         qb = w->projected[0][3];
         if (qb <= 0.0f) {
             return;
         }
-        VU0_ABM_PERSP_DIV_TO(o0, o0, qb);
+        VU0_ABM_PERSP_DIV_TO(w->projected[0], w->projected[0], qb);
         VU0_ABM_CLEAR_LOW();
     c = 0x4580000045800000ULL;
-    VU0_ABM_CLIP_XY(flag, o0b, c);
+    VU0_ABM_CLIP_XY(flag, w->projected[0], c);
         if (flag & 0xC0) {
             return;
         }
         *(u64 *)w->input[1] = s->pairs[1];
         {
             u8 *mat = lpamng->gridToClip;
-            VU0_ABM_APPLY_POINT(o1, mat, v1);
+            VU0_ABM_APPLY_POINT(w->projected[1], mat, w->input[1]);
         }
-        VU0_ABM_PERSP_DIV_TO(o1, o1, w->projected[0][3]);
+        VU0_ABM_PERSP_DIV_TO(w->projected[1], w->projected[1], w->projected[0][3]);
         *(u64 *)w->input[2] = s->pairs[2];
         {
             u8 *mat = lpamng->gridToClip;
-            VU0_ABM_APPLY_POINT(o2, mat, v2);
+            VU0_ABM_APPLY_POINT(w->projected[2], mat, w->input[2]);
         }
-        VU0_ABM_PERSP_DIV_TO(o2, o2, w->projected[0][3]);
-        VU0_ABM_FTOI4_XY(&w->current[0], o0);
-        VU0_ABM_FTOI4_XY(&w->current[1], o1);
+        VU0_ABM_PERSP_DIV_TO(w->projected[2], w->projected[2], w->projected[0][3]);
+        VU0_ABM_FTOI4_XY(&w->current[0], w->projected[0]);
+        VU0_ABM_FTOI4_XY(&w->current[1], w->projected[1]);
         STEP_25D7E8(w->projected[1], w->current[1], w->current[0]);
-        VU0_ABM_FTOI4_XY(&w->current[3], o1);
+        VU0_ABM_FTOI4_XY(&w->current[3], w->projected[1]);
         w->current[3].x += w->current[0].x;
         w->current[3].y += w->current[0].y;
-        VU0_ABM_FTOI4_XY(&w->current[2], o2);
+        VU0_ABM_FTOI4_XY(&w->current[2], w->projected[2]);
         STEP_25D7E8(w->projected[2], w->current[2], w->current[0]);
-        VU0_ABM_FTOI4_XY(&w->current[4], o2);
+        VU0_ABM_FTOI4_XY(&w->current[4], w->projected[2]);
         x = g_AbmapPacketBufIndex ^ 1;
         p = (AbmStrip5Pkt *)g_AbmapGifPackets[x];
         i = 0x10;
@@ -1372,87 +1350,73 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
 typedef struct { s64 col; s64 one; s64 xy; int z; int f; s64 xy2; int z2; int f2; } AbmStripVtx;
 typedef struct { s64 tag[2]; AbmStripVtx v[7]; } AbmStripPkt;
 
-#define PDIV_25DFD0(qv, p) { \
-    float q_ = (qv); \
-    VU0_ABM_PERSP_DIV(p, q_); }
 #define STEP_25DFD0(o, d, base) \
-    (o)[0] += (o)[0]; (d).pos.x += (base).pos.x; (d).pos.y += (base).pos.y; (o)[1] += (o)[1]
+    (o)[0] += (o)[0]; (d).x += (base).x; (d).y += (base).y; (o)[1] += (o)[1]
 
 void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
 {
-    float *o0 = w->projected[0];
-    float *o0b = o0;
-    float *o1, *o2, *v1, *v2;
-    float z;
+    float *o1, *o2;
     float qa, qb;
-    float one = 1.0f;
     u32 flag;
     u64 c;
     AbmStripPkt *p;
-    register int i __asm__("$18"); /* DEBT(REG): setup pass counter, then the DMA QWC */
-    register int r2 __asm__("$2"); /* DEBT(REG): reuse v0 for matrix offset and GIF_CHCR start bit */
+    int i;
     int cnt;
-    s64 e;
     int x, r, g, r6, g6, r0, g0;
     u_long128 t0, t5, t6, t1, t2, t3, t4;
     AbmLinkSample *s;
 
     *(u64 *)w->input[0] = src->pairs[0];
     w->input[0][2] = 0.0f;
-    w->input[0][3] = one;
+    w->input[0][3] = 1.0f;
     {
-        u8 *mat;
-        r2 = 0x113D0;
-        mat = (u8 *)lpamng + r2;
-        VU0_ABM_APPLY_POINT_SRC_FIRST(o0b, mat, w);
+        u8 *mat = lpamng->gridToScreen;
+        VU0_ABM_APPLY_POINT_SRC_FIRST(w->projected[0], mat, w);
     }
     qa = w->projected[0][3];
-    z = 0.0f;
-    if (qa <= z) {
+    if (qa <= 0.0f) {
         return;
     }
-    PDIV_25DFD0(qa, o0)
+    VU0_ABM_PERSP_DIV_TO(w->projected[0], w->projected[0], qa);
     VU0_ABM_CLEAR_LOW();
     c = 0x4580000045800000ULL;
-    VU0_ABM_CLIP_XY(flag, o0, c);
+    VU0_ABM_CLIP_XY(flag, w->projected[0], c);
     if (flag & 0xC0) {
         return;
     }
     *(u64 *)w->input[1] = src->pairs[1];
-    w->input[1][2] = z;
-    w->input[1][3] = one;
+    w->input[1][2] = 0.0f;
+    w->input[1][3] = 1.0f;
     o1 = w->projected[1];
-    v1 = w->input[1];
     {
         u8 *mat = lpamng->gridToClip;
-        VU0_ABM_APPLY_POINT_SRC_FIRST(o1, mat, v1);
+        VU0_ABM_APPLY_POINT_SRC_FIRST(o1, mat, w->input[1]);
     }
-    PDIV_25DFD0(w->projected[0][3], o1)
+    VU0_ABM_PERSP_DIV_TO(o1, o1, w->projected[0][3]);
     *(u64 *)w->input[2] = src->pairs[2];
     o2 = w->projected[2];
-    v2 = w->input[2];
-    w->input[2][2] = z;
-    w->input[2][3] = one;
+    w->input[2][2] = 0.0f;
+    w->input[2][3] = 1.0f;
     {
         u8 *mat = lpamng->gridToClip;
-        VU0_ABM_APPLY_POINT_SRC_FIRST(o2, mat, v2);
+        VU0_ABM_APPLY_POINT_SRC_FIRST(o2, mat, w->input[2]);
     }
-    PDIV_25DFD0(w->projected[0][3], o2)
-    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[0], o0);
+    VU0_ABM_PERSP_DIV_TO(o2, o2, w->projected[0][3]);
+    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[0], w->projected[0]);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[1], o1);
     STEP_25DFD0(w->projected[1], w->previous[1], w->previous[0]);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[3], o1);
     STEP_25DFD0(w->projected[1], w->previous[3], w->previous[0]);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[5], o1);
-    w->previous[5].pos.x += w->previous[0].pos.x;
-    w->previous[5].pos.y += w->previous[0].pos.y;
+    w->previous[5].x += w->previous[0].x;
+    w->previous[5].y += w->previous[0].y;
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[2], o2);
     STEP_25DFD0(w->projected[2], w->previous[2], w->previous[0]);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[4], o2);
     STEP_25DFD0(w->projected[2], w->previous[4], w->previous[0]);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[6], o2);
-    w->previous[6].pos.x += w->previous[0].pos.x;
-    w->previous[6].pos.y += w->previous[0].pos.y;
+    w->previous[6].x += w->previous[0].x;
+    w->previous[6].y += w->previous[0].y;
     cnt = n - 1;
     s = src + 1;
     while (GIF_CHCR & 0x100) {
@@ -1513,43 +1477,43 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         *(u64 *)w->input[0] = s->pairs[0];
         {
             u8 *mat = lpamng->gridToScreen;
-            VU0_ABM_APPLY_POINT_SRC_FIRST(o0b, mat, w);
+            VU0_ABM_APPLY_POINT_SRC_FIRST(w->projected[0], mat, w);
         }
         qb = w->projected[0][3];
         if (qb <= 0.0f) {
             return;
         }
-        PDIV_25DFD0(qb, o0)
+        VU0_ABM_PERSP_DIV_TO(w->projected[0], w->projected[0], qb);
         VU0_ABM_CLEAR_LOW();
         c = 0x4580000045800000ULL;
-        VU0_ABM_CLIP_XY(flag, o0b, c);
+        VU0_ABM_CLIP_XY(flag, w->projected[0], c);
         if (flag & 0xC0) {
             return;
         }
         *(u64 *)w->input[1] = s->pairs[1];
         {
             u8 *mat = lpamng->gridToClip;
-            VU0_ABM_APPLY_POINT_SRC_FIRST(o1, mat, v1);
+            VU0_ABM_APPLY_POINT_SRC_FIRST(o1, mat, w->input[1]);
         }
-        PDIV_25DFD0(w->projected[0][3], o1)
+        VU0_ABM_PERSP_DIV_TO(o1, o1, w->projected[0][3]);
         *(u64 *)w->input[2] = s->pairs[2];
         {
             u8 *mat = lpamng->gridToClip;
-            VU0_ABM_APPLY_POINT_SRC_FIRST(o2, mat, v2);
+            VU0_ABM_APPLY_POINT_SRC_FIRST(o2, mat, w->input[2]);
         }
-        PDIV_25DFD0(w->projected[0][3], o2)
-        VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[0], o0);
+        VU0_ABM_PERSP_DIV_TO(o2, o2, w->projected[0][3]);
+        VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[0], w->projected[0]);
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[1], o1);
         STEP_25DFD0(w->projected[1], w->current[1], w->current[0]);
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[3], o1);
         STEP_25DFD0(w->projected[1], w->current[3], w->current[0]);
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[5], o1);
-        w->current[5].pos.x += w->current[0].pos.x;
-        w->current[5].pos.y += w->current[0].pos.y;
+        w->current[5].x += w->current[0].x;
+        w->current[5].y += w->current[0].y;
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[2], o2);
         STEP_25DFD0(w->projected[2], w->current[2], w->current[0]);
         {
-            AbmScreenPoint *d = &w->current[4];
+            AbmStripPoint *d = &w->current[4];
             VU0_ABM_FTOI4_XY_SRC_FIRST(d, o2);
             STEP_25DFD0(w->projected[2], w->current[4], w->current[0]);
             d = &w->current[6];
@@ -1557,17 +1521,16 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         }
         x = g_AbmapPacketBufIndex ^ 1;
         p = (AbmStripPkt *)g_AbmapGifPackets[x];
-        i = 0x16;
-        g6 = w->current[6].pos.y;
-        r6 = w->current[6].pos.x;
-        r0 = w->current[0].pos.x;
-        g0 = w->current[0].pos.y;
+        g6 = w->current[6].y;
+        r6 = w->current[6].x;
+        r0 = w->current[0].x;
+        g0 = w->current[0].y;
         r = r6 + r0;
         g = g6 + g0;
         p->v[0].xy = *(s64 *)&w->previous[1];
         cnt--;
-        w->current[6].pos.x = r;
-        w->current[6].pos.y = g;
+        w->current[6].x = r;
+        w->current[6].y = g;
         p->v[0].xy2 = *(s64 *)&w->current[1];
         g_AbmapPacketBufIndex = x;
         p->v[1].xy = *(s64 *)&w->previous[2];
@@ -1581,36 +1544,24 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         p->v[5].xy = *(s64 *)&w->previous[6];
         p->v[5].xy2 = *(s64 *)&w->current[6];
         p->v[6].xy = *(s64 *)&w->previous[0];
-        t0 = w->current[0].q;
-        t1 = w->current[1].q;
-        t2 = w->current[2].q;
-        t3 = w->current[3].q;
-        t4 = w->current[4].q;
-        t5 = w->current[5].q;
-        t6 = w->current[6].q;
-        e = *(s64 *)&w->current[0];
-        p->v[6].xy2 = e;
-        /* DEBT(FAKE): empty asm (no instruction); gives the QWC constant a dependent so it is scheduled ahead of the hoisted GIF_CHCR address */
-        __asm__("" : "+r"(i) : "r"(e));
-        {
-            while (GIF_CHCR & 0x100) {
-            }
-            DMA_STATUS = DMA_GIF_COMPLETE;
-            DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(p);
-            DMA_GIF_QWC = i;
-            r2 = 0x100;
-            w->previous[0].q = t0;
-            GIF_CHCR = r2;
-            w->previous[1].q = t1;
-            w->previous[2].q = t2;
-            w->previous[3].q = t3;
-            w->previous[4].q = t4;
-            w->previous[5].q = t5;
-            w->previous[6].q = t6;
-        }
+        t0 = *(u_long128 *)&w->current[0];
+        t1 = *(u_long128 *)&w->current[1];
+        t2 = *(u_long128 *)&w->current[2];
+        t3 = *(u_long128 *)&w->current[3];
+        t4 = *(u_long128 *)&w->current[4];
+        t5 = *(u_long128 *)&w->current[5];
+        t6 = *(u_long128 *)&w->current[6];
+        p->v[6].xy2 = *(s64 *)&w->current[0];
+        abmap_SendGif(p, 0x16);
+        *(u_long128 *)&w->previous[0] = t0;
+        *(u_long128 *)&w->previous[1] = t1;
+        *(u_long128 *)&w->previous[2] = t2;
+        *(u_long128 *)&w->previous[3] = t3;
+        *(u_long128 *)&w->previous[4] = t4;
+        *(u_long128 *)&w->previous[5] = t5;
+        *(u_long128 *)&w->previous[6] = t6;
     } while (cnt != 0);
 }
-#undef PDIV_25DFD0
 #undef STEP_25DFD0
 
 void abmap_send_gs_reg(s64 a, s64 b);
@@ -1818,7 +1769,6 @@ void AbmapDrawGridCells(void)
                 AbmGridVtx *v2 = v + 21;
                 AbmGridVtx *v3 = v + 22;
                 AbmGsQuadPkt *p;
-                int qwc;
                 float z;
                 float fq1, fq2, fq3;
                 u_long128 c;
@@ -1871,13 +1821,7 @@ void AbmapDrawGridCells(void)
                 __asm__("" : "+r"(p));
                 p->v[1].rgba.q = c;
                 p->v[2].rgba.q = c;
-                qwc = 13;
-                while (GIF_CHCR & 0x100) {
-                }
-                DMA_STATUS = DMA_GIF_COMPLETE;
-                DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(p);
-                DMA_GIF_QWC = qwc;
-                GIF_CHCR = 0x100;
+                abmap_SendGif(p, 13);
             }
             v++;
         }
