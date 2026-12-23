@@ -1,4 +1,4 @@
-#define UPDATE_FORMATION_SCENE func_01B072A8
+#define UPDATE_FORMATION_SCENE delta_attack_formation_scene_update
 #define SCENE_SHORT_OPENING
 #define SCENE_MODEL_PARTS
 #define SCENE_CHARACTER D_01B0B9C0

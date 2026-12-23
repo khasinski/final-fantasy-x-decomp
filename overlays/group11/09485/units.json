@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 1208,
     "syms": {
-      "fn_ovl_2ad0": "0x01B02AB8",
+      "water_fury_ego_scene_init": "0x01B02AB8",
       "EgoTgts_init": "0x01B03588",
       "fn_ovl_78a0": "0x01B078D8",
       "EgoBgVal_start_fade": "0x01B07A08",
@@ -38,7 +38,7 @@
         "text_start": "0x01B02D78",
         "text_end": "0x01B03230",
         "syms": {
-          "fn_ovl_2ad0": "0x01B02AB8",
+          "water_fury_ego_scene_init": "0x01B02AB8",
           "EgoTgts_init": "0x01B03588",
           "fn_ovl_78a0": "0x01B078D8",
           "EgoBgVal_start_fade": "0x01B07A08",

@@ -26,7 +26,7 @@ extern u8 D_01C69B80[];
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B01DA8(void *);
-extern void func_01B01318(void *);
+extern void elemental_spell_ego_scene_init(void *);
 
 static __inline__ void call_9f60(void *a0)
 {
@@ -60,6 +60,6 @@ int ego_effect_init_with_stream_1m(void)
     op_oef2_tex_clut_cue_multi(D_01B00460, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B00460, 0, 1000, 2);
     op_oef2_stream_cue(op_oef2_a_get(D_01B00460, 6, 1), 0, 2);
-    func_01B01318(D_01B009A0);
+    elemental_spell_ego_scene_init(D_01B009A0);
     return 0;
 }

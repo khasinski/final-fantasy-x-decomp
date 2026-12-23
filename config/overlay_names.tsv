@@ -4406,3 +4406,18 @@ overlays/group11/09614/ovl_09614_random_particle_update.c	func_01B0B4B8	ego_rand
 overlays/group11/09641/ovl_09641_random_particle_update.c	func_01B0B5E8	ego_random_debris_particle_step	State-machine particle callback giving each debris model randomized VU0 velocity, gravity, and spin.
 overlays/group11/09196/ovl_09196_ribbon_battle_scene.c	func_01B07A38	anima_summon_scene_task	Main battle-scene state machine driving Anima summon camera, ribbons, and Ego tasks.
 overlays/group11/09577/ovl_09577_ribbon_battle_scene.c	func_01B07338	anima_summon_scene_task	Main battle-scene state machine driving Anima summon camera, ribbons, and Ego tasks.
+overlays/group11/09559/ovl_09559_formation_scene.c	func_01B072A8	delta_attack_formation_scene_update	Main staged formation-scene sequencer for Delta Attack (opening, gather, descent, ascent, flight, storm, burst, finale).
+overlays/group11/09655/ovl_09655_formation_scene.c	func_01B072A8	delta_attack_formation_scene_update	Main staged formation-scene sequencer for Delta Attack (opening, gather, descent, ascent, flight, storm, burst, finale).
+overlays/group11/09711/ovl_09711_formation_scene.c	func_01B06DD0	delta_attack_formation_scene_update	Main staged formation-scene sequencer for Delta Attack (opening, gather, descent, ascent, flight, storm, burst, finale).
+overlays/group11/09712/ovl_09712_formation_scene.c	func_01B06DD0	delta_attack_formation_scene_update	Main staged formation-scene sequencer for Delta Attack (opening, gather, descent, ascent, flight, storm, burst, finale).
+overlays/group11/09076/ovl_09076_0970.c	ovl_09076_0970	item_distiller_scene_init	Initializes particle manager, target emitter, sound sequence, and termination polling task for Distiller/Ether item effects.
+overlays/group11/09090/ovl_09090_0920.c	ovl_09090_0920	item_distiller_scene_init	Initializes particle manager, target emitter, sound sequence, and termination polling task for Distiller/Ether item effects.
+overlays/group11/09261/ovl_09261_0880.c	ovl_09261_0880	item_distiller_scene_init	Initializes particle manager, target emitter, sound sequence, and termination polling task for Distiller/Ether item effects.
+overlays/group11/09458/ovl_09458_2a10.c	ovl_09458_2a10	water_fury_ego_scene_init	Builds Ego scene graph, tasks, and emitters for Watera/Waterga Fury overlays.
+overlays/group11/09485/ovl_09485_2ab8.c	ovl_09485_2ab8	water_fury_ego_scene_init	Builds Ego scene graph, tasks, and emitters for Watera/Waterga Fury overlays.
+overlays/group11/09665/ovl_09665_2990.c	ovl_09665_2990	water_fury_ego_scene_init	Builds Ego scene graph, tasks, and emitters for Watera/Waterga Fury overlays.
+overlays/group11/09122/ovl_09122_1408.c	ovl_09122_1408	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
+overlays/group11/09123/ovl_09123_1408.c	ovl_09123_1408	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
+overlays/group11/09125/ovl_09125_1318.c	ovl_09125_1318	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
+overlays/group11/09130/ovl_09130_1890.c	ovl_09130_1890	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
+overlays/group11/09133/ovl_09133_1650.c	ovl_09133_1650	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
