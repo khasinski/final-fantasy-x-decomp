@@ -1,30 +1,14 @@
 /* Group 11 effect 09114. Camera controller at 0x01B0B778. */
+#include "ixion_scene.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
-#include "../../effect_character.h"
 #include "../../camera_commands.h"
 #include "../../blur_node.h"
-#include "../../scene_translation.h"
 #include "../../scene_transform.h"
 #include "../../color_and_scalar_fade.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct {
-    u8 pad00[0x18];
-    u32 state;      /* 0x18 */
-    float f1C;      /* 0x1C */
-    u8 pad20[0x14];
-    s32 totalFrames;        /* 0x34 */
-    s32 stateFrames;        /* 0x38 */
-    u32 angularStep;        /* 0x3C */
-} ObjB778;
-
-typedef struct {
-    void *node;
-    ObjB778 *obj;
-} ArgB778;
-
 typedef struct {
     u8 pad00[0x1C];
     s8 b1C;         /* 0x1C */
@@ -121,9 +105,7 @@ typedef union {
 extern s32 D_01B00B84;
 extern EgoVec D_01B00CA0;
 extern SceneVectorNode D_01B00CD0;
-extern ComponentTransformNode D_01B00D30;
 extern EgoNode D_01B00F90;
-extern u8 D_01B00FB0[];
 extern SceneVectorNode D_01B00FF0;
 extern SceneVectorNode D_01B01020;
 extern SceneRotationNode D_01B01050;
@@ -132,11 +114,8 @@ extern Obj4280_09114_b778 D_01B04280;
 extern BlurNode D_01B04330;
 extern CameraTargetState D_01B043B0;
 extern ColorTransition D_01B04A90;
-extern EgoChr D_01B04AF0;
-extern SceneTranslation D_01B04C80[4];
 extern SceneVectorNode D_01B04EB0[10];
 extern SceneRotationNode D_01B05120[5];
-extern ComponentTransformNode D_01B05210[12];
 
 extern void Ch_MotionSetHokan(struct Chr *, int);
 extern void MsGetMapCenter(u_long128 *);
@@ -178,7 +157,7 @@ extern void func_01B197B8(ComponentTransformInit *);
 
 typedef struct { void *obj; } PtrMsg_09114_b778;
 
-void ixion_summon_camera_task(ArgB778 *update)
+void ixion_summon_camera_task(EgoTaskCall *update)
 {
     /* DEBT(PADDING): The retail frame leaves 64 bytes before its first live vector. */
     u8 reserved00[0x40];
@@ -204,7 +183,7 @@ void ixion_summon_camera_task(ArgB778 *update)
     SceneTranslation *baseNode = p4d70 - 2;
     ComponentTransformNode *p5600 = &D_01B05210[3];
     BlurNode *p4330 = &D_01B04330;
-    ObjB778 *controller = update->obj;
+    IxionCamera *controller = update->context;
 
     switch (controller->state) {
     case 0:
@@ -403,7 +382,7 @@ void ixion_summon_camera_task(ArgB778 *update)
         {
             SceneCommand *message = &work.withVector.command;
             work.withVector.command.p.p0 = p4280;
-            message->p.p4 = D_01B00FB0;
+            message->p.p4 = &D_01B00FB0;
             EgdBlur_init_zero_flag(&work.withVector.command);
         }
         {
@@ -442,7 +421,7 @@ void ixion_summon_camera_task(ArgB778 *update)
             {
                 SceneCommand *message = &work.withVector.command;
                 work.withVector.command.p.p0 = p4a90;
-                message->p.p4 = D_01B00FB0;
+                message->p.p4 = &D_01B00FB0;
                 EgoFlash_init(&work.withVector.command);
             }
             p4a90->current.b = 255.0f;
@@ -545,14 +524,14 @@ void ixion_summon_camera_task(ArgB778 *update)
             ((CameraLinearAxes *)&work.withVector.command)->mode = 0;
             EgoCam_start_screen_offset(message);
         }
-        controller->f1C = 3.0f;
+        controller->offset = 3.0f;
         controller->state++;
         break;
     }
 
     case 201:
-        p4d70->translation[2] -= controller->f1C;
-        controller->f1C *= 0.975f;
+        p4d70->translation[2] -= controller->offset;
+        controller->offset *= 0.975f;
         if (p4d70->translation[2] <= 23.0f) {
             p4d70->translation[2] = 23.0f;
             controller->state = 202;
@@ -572,7 +551,7 @@ void ixion_summon_camera_task(ArgB778 *update)
     case 410: {
         SceneCommand *sceneCommand = &work.withVector.command;
         work.withVector.command.blur.object = p4330;
-        sceneCommand->blur.parent = D_01B00FB0;
+        sceneCommand->blur.parent = &D_01B00FB0;
         sceneCommand->blur.position = &D_01B00CA0;
         sceneCommand->blur.transform = &D_01B00D30;
         EgdBlur2_init(&sceneCommand->blur);
@@ -643,12 +622,12 @@ void ixion_summon_camera_task(ArgB778 *update)
         if (controller->stateFrames >= 25) {
             controller->angularStep = 0x10;
             controller->state++;
-            controller->f1C = 0.0f;
+            controller->offset = 0.0f;
         }
     case 413:
-        controller->f1C += 0.05f;
+        controller->offset += 0.05f;
         if (p4d70->translation[2] < 30.0f) {
-            p4d70->translation[2] += controller->f1C;
+            p4d70->translation[2] += controller->offset;
         }
         controller->angularStep += 8;
         p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + controller->angularStep);
@@ -672,9 +651,9 @@ void ixion_summon_camera_task(ArgB778 *update)
         }
     }
     case 402:
-        controller->f1C += 0.05f;
+        controller->offset += 0.05f;
         if (p4d70->translation[2] < 30.0f) {
-            p4d70->translation[2] += controller->f1C;
+            p4d70->translation[2] += controller->offset;
         }
         controller->angularStep += 8;
         if (p51e0->angles[0] >= -0x7FF) {
@@ -828,7 +807,7 @@ void ixion_summon_camera_task(ArgB778 *update)
             message->object = p43b0;
             EgoCam_set_screen_offset(message);
         }
-        controller->f1C = -100.0f;
+        controller->offset = -100.0f;
         controller->state++;
     }
     case 171:
@@ -838,13 +817,13 @@ void ixion_summon_camera_task(ArgB778 *update)
             CameraPosition *message = &work.withVector.command.cameraPosition;
             message->position = vec40;
             p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + 0x60U);
-            vec40[0] = controller->f1C;
+            vec40[0] = controller->offset;
             message->object = p43b0;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
             EgoCam_set_screen_offset(message);
         }
-        controller->f1C = (controller->f1C + 3.0f) - 1.0f;
+        controller->offset = (controller->offset + 3.0f) - 1.0f;
         p4d70->translation[2] -= 0.45f;
         break;
     }
@@ -903,7 +882,7 @@ void ixion_summon_camera_task(ArgB778 *update)
             vec40[2] = 0.0f;
             EgoCam_set_screen_offset(message);
         }
-        controller->f1C = 0.05f;
+        controller->offset = 0.05f;
         controller->stateFrames = 0;
         controller->state++;
         break;
@@ -927,7 +906,7 @@ void ixion_summon_camera_task(ArgB778 *update)
         }
     }
     case 1003:
-        controller->f1C += 1.0f;
+        controller->offset += 1.0f;
         p4d70->translation[0] += 2.0f;
         p4d70->translation[1] += 1.5f;
         p4d70->translation[2] -= 2.5f;
@@ -938,7 +917,7 @@ void ixion_summon_camera_task(ArgB778 *update)
         SceneTranslation *src = &D_01B04C80[0];
         sceVu0CopyVector(vec40, src->translation);
         vec40[2] += 2.0f;
-        vec40[1] -= controller->f1C;
+        vec40[1] -= controller->offset;
         sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
@@ -1071,7 +1050,7 @@ void ixion_summon_camera_task(ArgB778 *update)
                 ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
                 ego_color_scalar_fade_start(message);
             }
-            controller->f1C = 0.0f;
+            controller->offset = 0.0f;
             controller->stateFrames = 0;
             controller->state++;
         }
@@ -1079,8 +1058,8 @@ void ixion_summon_camera_task(ArgB778 *update)
     }
 
     case 902: {
-        p4d70->translation[2] += controller->f1C;
-        controller->f1C += 0.1f;
+        p4d70->translation[2] += controller->offset;
+        controller->offset += 0.1f;
         if (controller->stateFrames >= 20) {
             vec40[0] = -7.0f;
             vec40[1] = -40.0f;
@@ -1141,7 +1120,7 @@ void ixion_summon_camera_task(ArgB778 *update)
         func_01B11878(&m2);
         m3.obj = p43b0;
         func_01B11278(&m3);
-        m4.obj = update->node;
+        m4.obj = update->task;
         EgoListItm_unlink(&m4);
         break;
     }

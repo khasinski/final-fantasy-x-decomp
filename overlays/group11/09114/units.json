@@ -3067,7 +3067,7 @@
     "discovered_code_bytes": 96,
     "functions": 1,
     "syms": {
-      "g_sym_b778": "0x01B0B778",
+      "ixion_summon_camera_task": "0x01B0B778",
       "g_sym_0f40": "0x01B00F40",
       "EgoTask_init": "0x01B1D740",
       "EgoTaskTag_push_back": "0x01B1DB48"
@@ -3078,7 +3078,7 @@
         "text_start": "0x01B0D1F8",
         "text_end": "0x01B0D258",
         "syms": {
-          "g_sym_b778": "0x01B0B778",
+          "ixion_summon_camera_task": "0x01B0B778",
           "g_sym_0f40": "0x01B00F40",
           "EgoTask_init": "0x01B1D740",
           "EgoTaskTag_push_back": "0x01B1DB48"
@@ -3089,7 +3089,7 @@
         "text_start": "0x01B0D1E8",
         "text_end": "0x01B0D248",
         "syms": {
-          "g_sym_b778": "0x01B0B6F8",
+          "ixion_summon_camera_task": "0x01B0B6F8",
           "g_sym_0f40": "0x01B00F40",
           "EgoTask_init": "0x01B1C1B8",
           "EgoTaskTag_push_back": "0x01B1C5C0"

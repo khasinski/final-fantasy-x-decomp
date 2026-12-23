@@ -1,35 +1,17 @@
 #include "ffx/oef2.h"
 #include "vu0.h"
 #include "../../directional_sprite_emitter.h"
-#include "../../scene_controller_state.h"
+#include "ixion_scene.h"
 #include "../../blur_node.h"
 #include "../../model_light_fade.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
-#include "../../effect_character.h"
 #include "../../effect_resource_nodes.h"
-#include "../../scene_translation.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
 struct Chr;
 struct Oef2Hdr;
-
-typedef struct {
-    u8 pad00[0x18];
-    u32 state;      /* 0x18 */
-    u8 pad1C[4];
-    float zStep;      /* 0x20 */
-    float yStep;      /* 0x24 */
-    u8 pad28[4];
-    u32 totalFrames;        /* 0x2C */
-    s32 stateFrames;        /* 0x30 */
-} ObjD258;
-
-typedef struct {
-    void *node;
-    ObjD258 *obj;
-} ArgD258;
 
 typedef struct {
     SceneCharacterTransform transform;
@@ -152,9 +134,7 @@ extern u8 D_01B00CA0[];
 extern u8 D_01B00CC0[];
 extern u8 D_01B00CD0[];
 extern u8 D_01B00D00[];
-extern ComponentTransformNode D_01B00D30;
 extern EgoNode D_01B00F70;
-extern EgoNode D_01B00FB0;
 extern EgoVec D_01B00FF0;
 extern u8 D_01B011D0[];
 extern BlurNode D_01B042B0;
@@ -191,16 +171,13 @@ extern PositionTransition D_01B04650;
 extern JointAttachment D_01B046B0[2];
 extern ModelLight D_01B04970;
 extern ColorTransition D_01B04A30;
-extern EgoChr D_01B04AF0;
 extern EgoChr D_01B04B90;
 extern SceneTranslation D_01B04C30;
-extern SceneTranslation D_01B04C80[4];
 extern EgoVec D_01B04DC0[18];
 extern EgoIVec D_01B05120[];
 extern EgoIVec D_01B05150;
 extern EgoIVec D_01B05180;
 extern EgoIVec D_01B051B0;
-extern ComponentTransformNode D_01B05210[12];
 extern AnimationNode D_01B065D0;
 extern AnimationNode D_01B069D0;
 extern ComponentTransformNode D_01B058A0;
@@ -209,7 +186,6 @@ extern AnimationNode D_01B061D0[9];
 extern EgoAncBldDirectional D_01B06AD0;
 extern ResourceNode D_01B0AB50[6];
 
-extern SceneControllerState D_01B0ACA8; /* Updated by ixion_summon_camera_task. */
 extern AnimationPrograms *D_01B1EB7C;
 extern AnimationPrograms *D_01B1EB7C_c62b __asm__("D_01B1EB7C");
 
@@ -276,7 +252,7 @@ extern EgoIVec D_01B05150_c52b __asm__("D_01B05150");
 extern u8 D_01B00CA0_c93[] __asm__("D_01B00CA0");
 
 #define p5210 (&D_01B05210[0])
-void ixion_summon_scene_task(ArgD258 *update)
+void ixion_summon_scene_task(EgoTaskCall *update)
 {
     register ResourceNode *r_17_1 __asm__("$17");
     register void *r_18_p __asm__("$18");
@@ -333,7 +309,7 @@ void ixion_summon_scene_task(ArgD258 *update)
     ComponentTransformNode *p5f30;
     AnimationNode *slot7;
     AnimationNode *slot3;
-    ObjD258 *s8;
+    IxionAction *action;
     ComponentTransformNode *p5600;
     u8 *p44f0;
     EgoChr *p4af0;
@@ -350,7 +326,7 @@ void ixion_summon_scene_task(ArgD258 *update)
 
     p4f70 = &D_01B04DC0[9];
     p5600 = &D_01B05210[3];
-    s8 = update->obj;
+    action = update->context;
     p5090 = p4f70 + 6;
     p62d0 = &D_01B061D0[1];
     p50c0 = p4f70 + 7;
@@ -369,7 +345,7 @@ void ixion_summon_scene_task(ArgD258 *update)
     p5360 = &D_01B05210[1];
 
 retry:
-    switch (s8->state) {
+    switch (action->state) {
     case 0: {
         Msg60 *m;
         SceneTranslation *t;
@@ -403,7 +379,7 @@ retry:
         (&m60.lightInit)->object = &D_01B04970;
         (&m->lightInit)->parent = &D_01B00FB0;
         func_01B16D50(&m->lightInit);
-        s8->state = 10;
+        action->state = 10;
     }
     case 10: {
         Msg60 *m = &m60;
@@ -418,12 +394,12 @@ retry:
         (&m->light)->rate = 0.02f;
         (&m60.light)->mode = 0;
         EgoBgVal_start_fade(&m->light);
-        s8->state++;
+        action->state++;
         break;
     }
 
     case 11:
-        s8->state = 12;
+        action->state = 12;
         break;
 
     case 12:
@@ -547,13 +523,13 @@ retry:
             (&m2->particle)->data = D_01B1EB50;
             (&m60.particle)->index = 0;
             func_01B1C790(&m2->particle);
-            s8->stateFrames = 0;
-            s8->state = 30;
+            action->stateFrames = 0;
+            action->state = 30;
         }
         break;
 
     case 30:
-        if (s8->stateFrames >= 80) {
+        if (action->stateFrames >= 80) {
             Msg60 *m = &m60;
             EgoVec *pos = &D_01B04DC0[2];
             ComponentTransformNode *xf = &D_01B05210[1];
@@ -561,7 +537,7 @@ retry:
             EgoVec *scale;
             ResourceNode *effect;
             m60.p.p0 = pos;
-            D_01B0ACA8.state = 160;
+            D_01B0ACA8.camera.state = 160;
             (&m->p)->p4 = &D_01B00F70;
             func_01B17A08(m);
             m60.p.p4 = &pos->v;
@@ -612,20 +588,20 @@ retry:
             m60.countdown.object = effect;
             m60.countdown.frames = 0;
             func_01B1BEE8(&m->countdown);
-            s8->stateFrames = 0;
-            s8->state++;
+            action->stateFrames = 0;
+            action->state++;
         }
         break;
 
     case 31:
-        if (s8->stateFrames >= 80) {
+        if (action->stateFrames >= 80) {
             MsEffectSetMotion(D_01B00B90, 0xDA);
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 32:
-        if (s8->stateFrames >= 90) {
+        if (action->stateFrames >= 90) {
             Msg60 *command = &m60;
             r_2.p = &D_01B00FB0;
             r_5.p = &D_01B00D30;
@@ -637,12 +613,12 @@ retry:
             m60.blur.object = &D_01B042B0;
             EgdBlur2_init(&m60.blur);
             START_BLUR_FADE(m60, command, colorFade, &D_01B042B0, ego_color_scalar_fade_start, 0.05f);
-            s8->state = 60;
+            action->state = 60;
         }
         break;
 
     case 60:
-        if (s8->stateFrames >= 117) {
+        if (action->stateFrames >= 117) {
             Msg60 *command = &m60;
             (&command->p)->p0 = p4a30;
             (&command->p)->p4 = &D_01B00FB0;
@@ -670,18 +646,18 @@ retry:
                 p4a30->target.b = r_f1_1;
             }
             EgoFlash_start_fade(&command->color);
-            s8->stateFrames = 0;
-            s8->state++;
+            action->stateFrames = 0;
+            action->state++;
         }
     case 61:
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
             MsEffectSetMotion(D_01B00B90, 0xDB);
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 62:
-        if (s8->stateFrames >= 8) {
+        if (action->stateFrames >= 8) {
             Msg60 *m = &m60;
             float black;
             {
@@ -695,7 +671,7 @@ retry:
                 __asm__("" : "+f"(black));
                 __asm__("" : "+f"(r_f0) : "f"(black));
                 ((volatile ColorTransitionMessage *)&m->color)->step = rate;
-                *(volatile s32 *)&D_01B0ACA8.state = 180;
+                *(volatile s32 *)&D_01B0ACA8.camera.state = 180;
             }
             *(volatile float *)&p4a30->current.b = r_f0;
             *(volatile float *)&p4a30->current.g = r_f0;
@@ -799,29 +775,29 @@ retry:
                 }
                 func_01B1C790(&m->particle);
             }
-            s8->stateFrames = 0;
-            s8->state = 50;
+            action->stateFrames = 0;
+            action->state = 50;
         }
         break;
 
     case 50:
-        if (s8->stateFrames >= 20) {
-            D_01B0ACA8.state = 410;
-            s8->state++;
+        if (action->stateFrames >= 20) {
+            D_01B0ACA8.camera.state = 410;
+            action->state++;
         }
         break;
 
     case 51:
-        if (s8->stateFrames >= 30) {
+        if (action->stateFrames >= 30) {
             op_oef2_tex_clut_cue_multi(D_01B00960, 10, 11, 2);
             MsEffectSetMotion(D_01B00B90, 0xDC);
-            s8->stateFrames = 0;
-            s8->state++;
+            action->stateFrames = 0;
+            action->state++;
         }
         break;
 
     case 52:
-        if (s8->stateFrames >= 33) {
+        if (action->stateFrames >= 33) {
             Msg60 *m;
             u8 *pos4610 = D_01B04610;
             EgoIVec *rot;
@@ -1084,11 +1060,11 @@ retry:
                 m60.p.p18 = joint;
                 m60.p.p0 = owner;
                 EgoThCst_init(m);
-                D_01B0ACA8.state = 400;
+                D_01B0ACA8.camera.state = 400;
                 owner->flags34 |= 0x18;
                 owner->flags54 |= 1;
             }
-            s8->state = 40;
+            action->state = 40;
         }
         break;
 
@@ -1176,22 +1152,22 @@ retry:
             (&command->particle)->data = D_01B1EB50;
             (&command->particle)->index = 4;
             func_01B1C790(&command->particle);
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 41:
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
             MsEffectSetMotion(D_01B00B90, 0xDD);
-            s8->stateFrames = 0;
-            s8->state = 70;
+            action->stateFrames = 0;
+            action->state = 70;
         }
         break;
 
     case 70:
-        if (s8->stateFrames >= 40) {
+        if (action->stateFrames >= 40) {
             struct Oef2Hdr *header;
-            D_01B0ACA8.state = 700;
+            D_01B0ACA8.camera.state = 700;
             op_et_bindeff(p4b90->chr);
             TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00960, 5, 0));
             header = D_01B00960;
@@ -1211,12 +1187,12 @@ retry:
             m60.countdown.object = r_17_1;
             m60.countdown.frames = 0;
             func_01B1BEE8(&m60.countdown);
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 71:
-        if (s8->stateFrames >= 54) {
+        if (action->stateFrames >= 54) {
             Msg60 *initial = &m60;
             m60.p.p4 = 0;
             m60.p.p0 = p4b90;
@@ -1259,26 +1235,26 @@ retry:
                 }
                 func_01B1C790(&m->particle);
             }
-            s8->zStep = 1.0f;
-            s8->yStep = 0.01f;
-            s8->state++;
+            action->zStep = 1.0f;
+            action->yStep = 0.01f;
+            action->state++;
         }
         break;
 
     case 72:
-        if (s8->stateFrames >= 112) {
-            s8->state++;
+        if (action->stateFrames >= 112) {
+            action->state++;
         }
     case 73:
-        s8->zStep *= 0.95f;
+        action->zStep *= 0.95f;
         {
             EgoVec *p73 = &D_01B04DC0[9];
-            p73->v.z -= s8->zStep;
+            p73->v.z -= action->zStep;
         }
-        if (s8->stateFrames >= 116) {
+        if (action->stateFrames >= 116) {
             int next = 20;
-            s8->stateFrames = 0;
-            s8->state = next;
+            action->stateFrames = 0;
+            action->state = next;
         }
         break;
 
@@ -1288,13 +1264,13 @@ retry:
         m->w.w4 = 0xDE;
         func_01B13B50(m);
     }
-        D_01B0ACA8.state = 170;
-        s8->stateFrames = 0;
-        s8->state++;
+        D_01B0ACA8.camera.state = 170;
+        action->stateFrames = 0;
+        action->state++;
         break;
 
     case 21:
-        if (s8->stateFrames >= 2) {
+        if (action->stateFrames >= 2) {
             Msg60 *c1 = &m60;
             m60.p.p0 = p62d0;
             m60.p.p4 = 0;
@@ -1306,24 +1282,24 @@ retry:
                 m60.p.p0 = slot3;
                 func_01B1C6E8(&m60);
             }
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 22:
-        if (s8->stateFrames >= 89) {
-            D_01B0ACA8.state = 1000;
-            s8->state = 100;
+        if (action->stateFrames >= 89) {
+            D_01B0ACA8.camera.state = 1000;
+            action->state = 100;
         }
         break;
 
     case 100:
-        s8->stateFrames = 0;
-        s8->state = 101;
+        action->stateFrames = 0;
+        action->state = 101;
         break;
 
     case 101:
-        if (s8->stateFrames > 0) {
+        if (action->stateFrames > 0) {
             D_01B00FF0.v.x = 0.0f;
             D_01B00FF0.v.y = -50.0f;
             D_01B00FF0.v.z = -50.0f;
@@ -1338,12 +1314,12 @@ retry:
                 func_01B1C6E8(command);
             }
             MsEffectSetMotion(D_01B00B84, 0xB1);
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 102:
-        if (s8->stateFrames >= 12) {
+        if (action->stateFrames >= 12) {
             SceneTranslation *c80 = &D_01B04C80[0];
             Msg60 *command = &m60;
             EgoAncBldDirectional *emitter;
@@ -1400,32 +1376,32 @@ retry:
             m60.countdown.object = effect;
             m60.countdown.frames = 0;
             func_01B1BEE8(&command->countdown);
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 103:
-        if (s8->stateFrames >= 12) {
-            s8->zStep = 2.0f;
-            s8->yStep = -0.5f;
-            s8->state = 104;
-            s8->stateFrames = 0;
+        if (action->stateFrames >= 12) {
+            action->zStep = 2.0f;
+            action->yStep = -0.5f;
+            action->state = 104;
+            action->stateFrames = 0;
         }
         break;
 
     case 104: {
         int beforeTransition;
         EgoVec *position = &D_01B04DC0[9];
-        float step = s8->yStep;
-        int frames = s8->stateFrames;
+        float step = action->yStep;
+        int frames = action->stateFrames;
         float z = position->v.z;
         float y = position->v.y;
 
         beforeTransition = frames < 30;
         position->v.y = y + step;
-        position->v.z = z - s8->zStep;
+        position->v.z = z - action->zStep;
         if (!beforeTransition) {
-            s8->state = 90;
+            action->state = 90;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
@@ -1435,26 +1411,26 @@ retry:
         m60.p.p4 = &p4f70->v;
         m60.p.p0 = p4af0;
         func_01B13E28(&m60);
-        D_01B0ACA8.state = 800;
+        D_01B0ACA8.camera.state = 800;
         p51b0->v.x = 0;
-        s8->stateFrames = 0;
+        action->stateFrames = 0;
         p4f70->v.y -= 60.0f;
         p4f70->v.z += 160.0f;
-        s8->state++;
+        action->state++;
         break;
     }
 
     case 81:
         p4f70->v.z -= 6.0f;
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
-            s8->state = 90;
+            action->state = 90;
         }
         break;
 
     case 90:
-        D_01B0ACA8.state = 900;
+        D_01B0ACA8.camera.state = 900;
         TkSetVibrateStream(7, 2, op_oef2_a_get(D_01B00960, 5, 0));
-        s8->state++;
+        action->state++;
         break;
 
     case 91:
@@ -1493,12 +1469,12 @@ retry:
         }
         MsEffectSetMotion(D_01B00B84, 0xB3);
         Ch_MotionSetHokan(p4b90->chr, 0);
-        s8->stateFrames = 0;
-        s8->state++;
+        action->stateFrames = 0;
+        action->state++;
         break;
 
     case 92:
-        if (s8->stateFrames >= 32) {
+        if (action->stateFrames >= 32) {
             u8 *rotation;
             ComponentTransformNode *componentData;
             s32 i;
@@ -1551,13 +1527,13 @@ retry:
                 func_01B1C790(&command->particle);
                 jointIds++;
             }
-            s8->stateFrames = 0;
-            s8->state++;
+            action->stateFrames = 0;
+            action->state++;
         }
         break;
 
     case 93:
-        if (s8->stateFrames >= 53) {
+        if (action->stateFrames >= 53) {
             Msg60 *command = &m60;
             {
                 ResourceNodeInit *message = &command->resource;
@@ -1583,12 +1559,12 @@ retry:
             (&command->countdown)->object = r_17_1;
             m60.countdown.frames = 0;
             func_01B1BEE8(&command->countdown);
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 94:
-        if (s8->stateFrames >= 60) {
+        if (action->stateFrames >= 60) {
             float height = 2.5f;
             AnimationNodeInit *message = &m60.particle;
             /* DEBT(REG): Hold the animation table in t0 through the object and parent stores. */
@@ -1634,12 +1610,12 @@ retry:
             m60.countdown.object = r_17_1;
             m60.countdown.frames = 0;
             func_01B1BEE8(&m60.countdown);
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 95:
-        if (s8->stateFrames >= 100) {
+        if (action->stateFrames >= 100) {
             D_01B04970.factors[3] = 1.0f;
             D_01B04970.factors[2] = 1.0f;
             D_01B04970.factors[1] = 1.0f;
@@ -1655,23 +1631,23 @@ retry:
                 fade->endThreshold = 1.0f;
                 EgoBgVal_start_fade_with_threshold(fade);
             }
-            s8->state++;
+            action->state++;
         }
         break;
 
     case 96:
-        if (s8->stateFrames >= 125) {
-            s8->state = 10000;
+        if (action->stateFrames >= 125) {
+            action->state = 10000;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
     case 10000:
-        s8->stateFrames = 0;
-        s8->state = 10001;
+        action->stateFrames = 0;
+        action->state = 10001;
     case 10001:
-        D_01B0ACA8.state = 10000;
-        s8->state++;
+        D_01B0ACA8.camera.state = 10000;
+        action->state++;
         break;
 
     case 10002: {
@@ -1720,13 +1696,13 @@ retry:
         func_01B14158(&mE8);
         mEC = p4b90;
         func_01B14050(&mEC);
-        mF0 = update->node;
+        mF0 = update->task;
         EgoListItm_unlink(&mF0);
-        s8->state = 20000;
+        action->state = 20000;
         break;
     }
     }
 
-    s8->stateFrames = (s32)((u32)s8->stateFrames + 1U);
-    s8->totalFrames++;
+    action->stateFrames = (s32)((u32)action->stateFrames + 1U);
+    action->totalFrames++;
 }

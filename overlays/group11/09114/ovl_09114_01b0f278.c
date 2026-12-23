@@ -1,30 +1,20 @@
-#include "common.h"
+#include "ixion_scene.h"
 
-typedef struct {
-    u8 pad00[0x18];
-    int f18;
-    u8 pad1C[0x10];
-    int f2C;
-} ObjF278;
-
-extern void ixion_summon_scene_task(void);
-extern u8 D_01B00F58[];
+extern EgoTaskTag D_01B00F58;
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void ixion_summon_scene_start(ObjF278 *a0)
+void ixion_summon_scene_start(IxionAction *action)
 {
-    void *m[4];
+    union { EgoTaskInit init; EgoTaskArg queue; } message;
 
-    m[0] = a0;
-    m[1] = (void *)ixion_summon_scene_task;
-    m[2] = a0;
-    EgoTask_init(m);
-
-    m[0] = D_01B00F58;
-    m[1] = a0;
-    EgoTaskTag_push_back(m);
-
-    a0->f2C = 0;
-    a0->f18 = 0;
+    message.init.obj = &action->task;
+    message.init.func = ixion_summon_scene_task;
+    message.init.context = action;
+    EgoTask_init(&message.init);
+    message.queue.task = &D_01B00F58;
+    message.queue.link = &action->task.link;
+    EgoTaskTag_push_back(&message.queue);
+    action->totalFrames = 0;
+    action->state = 0;
 }
