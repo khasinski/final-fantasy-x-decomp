@@ -276,7 +276,7 @@ s8 Sg_GetEnableChDrawMain(void)
 
 s32 Sg_ToggleResource9(void)
 {
-    g_SgResource9 = ((u8)g_SgResource9 + 1) & 1; /* DEBT(TYPE): read unsigned here, signed below */
+    g_SgResource9 = (g_SgResource9 + 1) & 1;
     Sg_RegStoreResource9(g_SgResource9);
     return 1 - g_SgResource9;
 }
@@ -498,7 +498,7 @@ void Sg_MainInit(void) {
     Sg_SetMovieGomiAvoid(0);
     g_SgMainPrevCount = g_SgVCount;
     D_00307F2C = 0;
-    EE_PROTO(void (*)(int, int, s8), TkSetupScene)((ffx_debugmode != 0) ? 0 : 0x17 EE_ONLY(, g_SgVCount, ffx_debugmode)); /* DEBT(TYPE): tklib.c reads only the first argument */
+    TkSetupScene(ffx_debugmode != 0 ? 0 : 0x17);
     Sg_SetScreenCenter(0x100, 0xD0);
     EE_PROTO(s32 (*)(void), Sg_CalcScreenMatrix)();
 }
