@@ -26,7 +26,7 @@ int SHARED_FN(void)
         op_oef2_se_on(D_01B00B44, 64, 256);
     }
     op_chara_hsv_make(D_01D00C10, D_01D00C30);
-    func_01B008A0(D_01D00C10, D_01D00C30, D_01D00C00, 0, 15, 0, 64);
-    func_01B008A0(D_01D00C10, D_01D00C30, D_01D00C00, 15, 30, 64, 0);
+    chr_hsv_fade_step(D_01D00C10, D_01D00C30, D_01D00C00, 0, 15, 0, 64);
+    chr_hsv_fade_step(D_01D00C10, D_01D00C30, D_01D00C00, 15, 30, 64, 0);
     return 0;
 }

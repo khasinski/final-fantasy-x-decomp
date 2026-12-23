@@ -4514,3 +4514,24 @@ overlays/group11/09563/ovl_09563_01b04968.c	func_01B04A10	event_particle_entry_s
 overlays/group11/09563/ovl_09563_01b04968.c	func_01B04A58	event_particle_groups_clear_heap	Clears active flags across both 12-entry particle groups and resets the PPP heap.
 overlays/group11/09563/ovl_09563_01b04968.c	func_01B04AC0	event_scene_ovl_update	Main AtelEffectFlag-driven timeline update spawning bone-attached cutscene effects, camera cutaways, and cleanup.
 overlays/group11/09563/ovl_09563_01b04968.c	func_01B056C8	event_scene_ovl_draw	Updates both cutscene particle groups and renders timed flash/framebuffer-fade overlays each frame.
+overlays/group11/09559/ovl_09559_01b048a8.c	func_01B048A8	scene_screen_flash_draw	Draws a timed fade-in/fade-out fullscreen colored flash quad (matches canonical scene_screen_flash_draw in 09711).
+overlays/group11/09744/ovl_09744.c	func_01B00508	extract_cue_resources	Binds OEF2 resource, cues textures and sounds, and caches sound effect 0 for Extract skills.
+overlays/group11/09744/ovl_09744.c	func_01B00720	extract_power_init	Initializes extract_power target handles, PPP heap, target opt-16 particle part, CLUT copy, and HSV buffer.
+overlays/group11/09744/ovl_09744.c	func_01B008A0	chr_hsv_fade_step	Interpolates character HSV saturation/value shift over a frame window via op_chara_hsv.
+overlays/group11/09744/ovl_09744.c	func_01B008F0	extract_power_update	Waits for cue/ready/motion/signal, plays SE then applies damage, and runs target HSV flash fade-in/out.
+overlays/group11/09744/ovl_09744.c	func_01B00A40	extract_power_draw	Gated on D_01D00C00 >= 0; updates Extract Power particle slot, disposes CLUT, and terminates on finish.
+overlays/group11/09745/ovl_09745.c	func_01B00508	extract_cue_resources	Binds OEF2 resource, cues textures and sounds, and caches sound effect 0 for Extract skills.
+overlays/group11/09745/ovl_09745.c	func_01B00720	extract_mana_init	Initializes extract_mana target handles, PPP heap, target opt-16 particle part, CLUT copy, and HSV buffer.
+overlays/group11/09745/ovl_09745.c	func_01B008A0	chr_hsv_fade_step	Interpolates character HSV saturation/value shift over a frame window via op_chara_hsv.
+overlays/group11/09745/ovl_09745.c	func_01B008F0	extract_effect_update	Waits for cue/ready/motion/signal, applies damage and SE, and runs target HSV flash fade-in/out.
+overlays/group11/09745/ovl_09745.c	func_01B00A40	extract_effect_draw	Updates the Extract particle slot and disposes CLUT and terminates effect once finished.
+overlays/group11/09746/ovl_09746.c	func_01B00508	extract_cue_resources	Binds OEF2 resource, cues textures and sounds, and caches sound effect 0 for Extract skills.
+overlays/group11/09746/ovl_09746.c	func_01B00720	extract_speed_init	Initializes extract_speed target handles, PPP heap, target opt-16 particle part, CLUT copy, and HSV buffer.
+overlays/group11/09746/ovl_09746.c	func_01B008A0	chr_hsv_fade_step	Interpolates character HSV saturation/value shift over a frame window via op_chara_hsv.
+overlays/group11/09746/ovl_09746.c	func_01B008F0	extract_effect_update	Waits for cue/ready/motion/signal, applies damage and SE, and runs target HSV flash fade-in/out.
+overlays/group11/09746/ovl_09746.c	func_01B00A40	extract_effect_draw	Updates the Extract particle slot and disposes CLUT and terminates effect once finished.
+overlays/group11/09747/ovl_09747.c	func_01B00508	extract_cue_resources	Binds OEF2 resource, cues textures and sounds, and caches sound effect 0 for Extract skills.
+overlays/group11/09747/ovl_09747.c	func_01B00720	extract_ability_init	Initializes extract_ability target handles, PPP heap, target opt-16 particle part, CLUT copy, and HSV buffer.
+overlays/group11/09747/ovl_09747.c	func_01B008A0	chr_hsv_fade_step	Interpolates character HSV saturation/value shift over a frame window via op_chara_hsv.
+overlays/group11/09747/ovl_09747.c	func_01B008F0	extract_effect_update	Waits for cue/ready/motion/signal, applies damage and SE, and runs target HSV flash fade-in/out.
+overlays/group11/09747/ovl_09747.c	func_01B00A40	extract_effect_draw	Updates the Extract particle slot and disposes CLUT and terminates effect once finished.

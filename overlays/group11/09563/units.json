@@ -167,7 +167,7 @@
       "scene_camera_seq_stop": "0x01B04090",
       "scene_camera_seq_step": "0x01B040A0",
       "event_scene_draw_fb_fade_quad": "0x01B04178",
-      "func_01B04350": "0x01B04350",
+      "scene_screen_flash_draw": "0x01B04350",
       "event_particle_group_bind_chr": "0x01B04498",
       "event_particle_group_update": "0x01B04500",
       "event_hide_all_chr_effects": "0x01B047C8",

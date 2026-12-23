@@ -56,7 +56,7 @@ extern void scene_camera_seq_start(void *);
 extern void scene_camera_seq_stop(void);
 extern void scene_camera_seq_step(void);
 extern void event_scene_draw_fb_fade_quad(int);
-extern void func_01B04350(int, int, int, int, int, int, int, int);
+extern void scene_screen_flash_draw(int, int, int, int, int, int, int, int);
 extern void event_particle_group_update(void *);
 extern void event_hide_all_chr_effects(void);
 extern void event_show_all_chr_effects(void);
@@ -312,7 +312,7 @@ int event_scene_ovl_draw(void) {
     event_particle_group_update(&D_01B060A0[1]);
 
     if (D_01B06FCC >= 0x11E && D_01B06FCC < 0x13C) {
-        func_01B04350(D_01B06FCC, 0x11E, 4, 15, 0x80, 0x80, 0x80, 0x48);
+        scene_screen_flash_draw(D_01B06FCC, 0x11E, 4, 15, 0x80, 0x80, 0x80, 0x48);
     } else if (D_01B06FD8 >= 0xA0) {
         int t = D_01B06FD8 - 0xA0;
         if (t >= 0) {

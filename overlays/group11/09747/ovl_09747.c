@@ -24,7 +24,7 @@ extern void *D_01D00C30;
 extern HeapCfg D_01D00C50;
 extern u8 D_01D1E710[];
 
-void func_01B00508(void *res)
+void extract_cue_resources(void *res)
 {
     void **p = &D_01B00B44;
 
@@ -68,7 +68,7 @@ void particle_slot_update_active(Slot80 *o)
     }
 }
 
-int func_01B00720(int eff_id)
+int extract_ability_init(int eff_id)
 {
     int targetCount;
     int size;
@@ -80,7 +80,7 @@ int func_01B00720(int eff_id)
     D_01D00C0C = MsGetChrHandle(D_01D00C04);
     D_01D00C10 = MsGetChrHandle(D_01D00C08);
     D_01D00C00 = -1;
-    func_01B00508(D_01D1E710);
+    extract_cue_resources(D_01D1E710);
     _pppInitData(&D_01D00C50, D_01B00040);
     pppInitEnv(&D_01B00BD0, &D_01D00C50, D_01B00C00, 0x100000);
     particle_slot_start_transform(&D_01B00B50, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.04f, 0.04f, 0.04f);
@@ -103,15 +103,15 @@ int func_01B00898(void)
     return 0;
 }
 
-#define SHARED_FN func_01B008A0
+#define SHARED_FN chr_hsv_fade_step
 #include "shared/func_01B008A0_09744.inc.c"
 #undef SHARED_FN
 
-#define SHARED_FN func_01B008F0
+#define SHARED_FN extract_effect_update
 #include "shared/func_01B008F0_09745.inc.c"
 #undef SHARED_FN
 
-int func_01B00A40(void)
+int extract_effect_draw(void)
 {
     if (D_01B004F8 == 0) {
         return 0;
