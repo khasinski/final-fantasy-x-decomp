@@ -30,115 +30,115 @@ float rcVec3fLength(Vec4 *v);
 void rcVec3fNormalize(Vec4 *v);
 
 void rcefTaskWaitAnimeEndSeq(W3Task *t);
-void func_01B007A8(W3Task *t);
-void func_01B007F0(W3Task *t);
-void func_01B00860(W3Task *t);
-void func_01B008A0(W3Task *t);
+void megiddo_flame_ready_seq(W3Task *t);
+void megiddo_flame_cast_motion_seq(W3Task *t);
+void megiddo_flame_charge_motion_seq(W3Task *t);
+void megiddo_flame_charge_start_seq(W3Task *t);
 void func_01B008F8(W3Task *t);
-void func_01B00908(W3Task *t);
-void func_01B00958(W3Task *t);
-void func_01B009B0(W3Task *t);
-void func_01B00A20(W3Task *t);
-void func_01B00A60(W3Task *t);
-void func_01B00A70(W3Task *t);
-void func_01B00B20(W3Task *t);
-void func_01B00D18(W3Task *t);
-void func_01B00EF8(W3Task *t);
-void func_01B00F38(W3Task *t);
-void func_01B00FC0(W3Task *t);
-void func_01B01048(W3Task *t);
-void func_01B01100(W3Task *t);
-void func_01B01228(W3Task *t);
-void func_01B01428(W3Task *t);
-void func_01B014D8(W3Task *t);
-void func_01B01578(W3Task *t);
+void megiddo_flame_orb_delay_seq(W3Task *t);
+void megiddo_flame_orb_spawn_seq(W3Task *t);
+void megiddo_flame_recover_motion_seq(W3Task *t);
+void megiddo_flame_finish_seq(W3Task *t);
+void megiddo_flame_task_end_seq(W3Task *t);
+void megiddo_flame_caster_spark_seq(W3Task *t);
+void megiddo_flame_orb_charge_seq(W3Task *t);
+void megiddo_flame_orb_launch_seq(W3Task *t);
+void megiddo_flame_orb_impact_seq(W3Task *t);
+void megiddo_flame_follow_orb_pos_seq(W3Task *t);
+void megiddo_flame_ember_emitter_seq(W3Task *t);
+void megiddo_flame_impact_hit_seq(W3Task *t);
+void megiddo_flame_orb_flare_seq(W3Task *t);
+void megiddo_flame_orb_ember_seq(W3Task *t);
+void megiddo_flame_charge_aura_seq(W3Task *t);
+void megiddo_flame_shadow_init_seq(W3Task *t);
+void megiddo_flame_shadow_track_seq(W3Task *t);
 
-void func_01B00760(W3Task *t)
+void megiddo_flame_init_seq(W3Task *t)
 {
     RcefObj **p = &D_01B01740;
 
     D_01B01744 = 0;
     *p = 0;
-    rcefTaskSetSeq(t, func_01B007A8);
+    rcefTaskSetSeq(t, megiddo_flame_ready_seq);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
-void func_01B007A8(W3Task *t)
+void megiddo_flame_ready_seq(W3Task *t)
 {
     rcefEffectReady(0);
-    rcefTaskSetSeq(t, func_01B008A0);
+    rcefTaskSetSeq(t, megiddo_flame_charge_start_seq);
     rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
-void func_01B007F0(W3Task *t)
+void megiddo_flame_cast_motion_seq(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
     rcefSetMotion(caster, 184);
-    rcefTaskSetSeq(t, func_01B00860);
+    rcefTaskSetSeq(t, megiddo_flame_charge_motion_seq);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
-void func_01B00860(W3Task *t)
+void megiddo_flame_charge_motion_seq(W3Task *t)
 {
     rcefSetMotion(g_RcefMainCaster, 185);
-    rcefTaskSetSeq(t, func_01B008A0);
+    rcefTaskSetSeq(t, megiddo_flame_charge_start_seq);
 }
 
-void func_01B008A0(W3Task *t)
+void megiddo_flame_charge_start_seq(W3Task *t)
 {
     rcefPlaySe(0);
-    rcefMainCreateTask(&D_00313CB0, func_01B01428);
+    rcefMainCreateTask(&D_00313CB0, megiddo_flame_charge_aura_seq);
     rcefTaskSetSeq(t, func_01B008F8);
     rcefTaskWait(t, 35);
 }
 
 void func_01B008F8(W3Task *t)
 {
-    rcefTaskSetSeq(t, func_01B00908);
+    rcefTaskSetSeq(t, megiddo_flame_orb_delay_seq);
 }
 
-void func_01B00908(W3Task *t)
+void megiddo_flame_orb_delay_seq(W3Task *t)
 {
     D_01B01748 = 0;
     D_01B0174C = D_01B01750;
-    rcefTaskSetSeq(t, func_01B00958);
+    rcefTaskSetSeq(t, megiddo_flame_orb_spawn_seq);
     rcefTaskWait(t, 8);
 }
 
-void func_01B00958(W3Task *t)
+void megiddo_flame_orb_spawn_seq(W3Task *t)
 {
-    RcefObj *r = rcefMainCreateTask(&D_00313CB0, func_01B00B20);
+    RcefObj *r = rcefMainCreateTask(&D_00313CB0, megiddo_flame_orb_charge_seq);
 
     D_01B01740 = r;
-    rcefTaskSetSeq(t, func_01B009B0);
+    rcefTaskSetSeq(t, megiddo_flame_recover_motion_seq);
     rcefTaskWait(t, 20);
 }
 
-void func_01B009B0(W3Task *t)
+void megiddo_flame_recover_motion_seq(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
     rcefSetMotion(caster, 186);
-    rcefTaskSetSeq(t, func_01B00A20);
+    rcefTaskSetSeq(t, megiddo_flame_finish_seq);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
-void func_01B00A20(W3Task *t)
+void megiddo_flame_finish_seq(W3Task *t)
 {
     rcefResetCasterMotion();
-    rcefTaskSetSeq(t, func_01B00A60);
+    rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
-void func_01B00A60(W3Task *t)
+void megiddo_flame_task_end_seq(W3Task *t)
 {
     t->flags |= 4;
 }
 
-void func_01B00A70(W3Task *t)
+void megiddo_flame_caster_spark_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -150,11 +150,11 @@ void func_01B00A70(W3Task *t)
     o->pos[1] = o->pos[0] = 2.5f;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.02f;
     rcefMainKickPar_k(&D_00313CB0, o, 0, 0);
-    rcefTaskSetSeq(t, func_01B00A60);
+    rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B00B20(W3Task *t)
+void megiddo_flame_orb_charge_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     int tgt;
@@ -190,9 +190,9 @@ void func_01B00B20(W3Task *t)
         D_01B01750 = len;
         D_01B0174C = len;
         VEC3_SCALE(D_01B01790, D_01B01790, 1.0f / (float)len);
-        r = rcefMainCreateTask(&D_00313CB0, func_01B014D8);
+        r = rcefMainCreateTask(&D_00313CB0, megiddo_flame_shadow_init_seq);
         D_01B01744 = r;
-        rcefTaskSetSeqCont(t, func_01B00D18);
+        rcefTaskSetSeqCont(t, megiddo_flame_orb_launch_seq);
     }
     o->pos[0] = D_01B01760[0];
     o->pos[1] = D_01B01760[1];
@@ -202,7 +202,7 @@ void func_01B00B20(W3Task *t)
     o->scale[3] = 0;
 }
 
-void func_01B00D18(W3Task *t)
+void megiddo_flame_orb_launch_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float a[4];
@@ -242,22 +242,22 @@ void func_01B00D18(W3Task *t)
     o->acc[1] = c1;
     o->acc[2] = c2;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.03f;
-    rcefMainCreateTask(&D_00313CB0, func_01B00FC0);
+    rcefMainCreateTask(&D_00313CB0, megiddo_flame_ember_emitter_seq);
     D_01B01744->pos[0] = D_01B01760[0];
     D_01B01744->pos[1] = -0.1f;
     D_01B01744->pos[2] = D_01B01760[2];
     D_01B01744->pos[3] = 0.0f;
-    rcefTaskSetSeq(t, func_01B00EF8);
+    rcefTaskSetSeq(t, megiddo_flame_orb_impact_seq);
     rcefTaskWait(t, D_01B01750);
 }
 
-void func_01B00EF8(W3Task *t)
+void megiddo_flame_orb_impact_seq(W3Task *t)
 {
-    rcefMainCreateTask(&D_00313CB0, func_01B01048);
+    rcefMainCreateTask(&D_00313CB0, megiddo_flame_impact_hit_seq);
     t->flags |= 4;
 }
 
-void func_01B00F38(W3Task *t)
+void megiddo_flame_follow_orb_pos_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float p[4];
@@ -277,20 +277,20 @@ void func_01B00F38(W3Task *t)
     }
 }
 
-void func_01B00FC0(W3Task *t)
+void megiddo_flame_ember_emitter_seq(W3Task *t)
 {
     if (--D_01B0174C >= 0) {
         int i;
 
         for (i = 0; i < 6; i++) {
-            rcefMainCreateTask(&D_00313CB0, func_01B01228);
+            rcefMainCreateTask(&D_00313CB0, megiddo_flame_orb_ember_seq);
         }
     } else {
-        rcefTaskSetSeq(t, func_01B00A60);
+        rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     }
 }
 
-void func_01B01048(W3Task *t)
+void megiddo_flame_impact_hit_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     int tgt = D_00313CB0.targets[0];
@@ -302,11 +302,11 @@ void func_01B01048(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = 0.075f;
     rcefMainKickPar_k(&D_00313CB0, o, 0, 1);
     rcefSetDamage(tgt, 0);
-    rcefTaskSetSeq(t, func_01B00A60);
+    rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B01100(W3Task *t)
+void megiddo_flame_orb_flare_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float fs;
@@ -332,11 +332,11 @@ void func_01B01100(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = sc;
     o->rgba_vel[3] = -0.09f;
     rcefObjAnimeStart(&D_00313CB0, o, 0);
-    rcefTaskSetSeq(t, func_01B00A60);
+    rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
 
-void func_01B01228(W3Task *t)
+void megiddo_flame_orb_ember_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float fs;
@@ -378,11 +378,11 @@ void func_01B01228(W3Task *t)
     o->rgba[3] = 1.0f;
     o->rgba_vel[3] = -0.09f;
     rcefObjAnimeStart(&D_00313CB0, o, 1);
-    rcefTaskSetSeq(t, func_01B00A60);
+    rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
 
-void func_01B01428(W3Task *t)
+void megiddo_flame_charge_aura_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -394,11 +394,11 @@ void func_01B01428(W3Task *t)
     o->pos[1] = o->pos[0] = 2.5f;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.04f;
     rcefMainKickPar_k(&D_00313CB0, o, 0, 3);
-    rcefTaskSetSeq(t, func_01B00A60);
+    rcefTaskSetSeq(t, megiddo_flame_task_end_seq);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-void func_01B014D8(W3Task *t)
+void megiddo_flame_shadow_init_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
@@ -413,10 +413,10 @@ void func_01B014D8(W3Task *t)
     o->rgba[3] = 0.4f;
     rcefObjSetupDraw(&D_00313CB0, o, 2);
     ((u8 *)o)[0x3D8] = 0x48;
-    rcefTaskSetSeq(t, func_01B01578);
+    rcefTaskSetSeq(t, megiddo_flame_shadow_track_seq);
 }
 
-void func_01B01578(W3Task *t)
+void megiddo_flame_shadow_track_seq(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     float p[4];
@@ -439,7 +439,7 @@ void func_01B01578(W3Task *t)
 int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B017A0, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00720, (struct HeapMgr *)D_01B00728);
-    rcefMainCreateTask(&D_00313CB0, func_01B00760);
+    rcefMainCreateTask(&D_00313CB0, megiddo_flame_init_seq);
     return 0;
 }
 

@@ -2092,3 +2092,25 @@ overlays/group11/09404/ovl_09404_0d68.c	func_01B00D68	mortar_shell_arc_par_task	
 overlays/group11/09404/ovl_09404_1048.c	func_01B01048	mortar_smoke_trail_emitter_task	Spawns a mortar smoke puff anime task each frame while shell flight counter D_01B01374 >= 0
 overlays/group11/09404/ovl_09404_1048.c	func_01B01080	mortar_smoke_puff_anime_task	Spawns translucent white smoke puff anime 0 at current Mortar shell position D_01B01370->pos
 overlays/group11/09404/ovl_09404_1048.c	func_01B011B0	mortar_ground_blast_par_task	Kicks scale-0.5f ground explosion particle 0 at (0,-0.1f,0) and waits for particle end
+overlays/group11/09426/ovl_09426.c	func_01B00760	megiddo_flame_init_seq	Clears orb and shadow task globals and waits for cue idle in 09426 Megiddo Flame
+overlays/group11/09426/ovl_09426.c	func_01B007A8	megiddo_flame_ready_seq	Calls rcefEffectReady(0) and waits for motion level before Megiddo Flame charge
+overlays/group11/09426/ovl_09426.c	func_01B007F0	megiddo_flame_cast_motion_seq	Starts caster motion 184 and waits for motion completion in Megiddo Flame
+overlays/group11/09426/ovl_09426.c	func_01B00860	megiddo_flame_charge_motion_seq	Starts caster motion 185 and transitions to Megiddo Flame charge start
+overlays/group11/09426/ovl_09426.c	func_01B008A0	megiddo_flame_charge_start_seq	Plays SE 0, spawns caster charge aura particle task, and waits 35 frames
+overlays/group11/09426/ovl_09426.c	func_01B00908	megiddo_flame_orb_delay_seq	Resets charge counter, copies flight frame count, and waits 8 frames before orb spawn
+overlays/group11/09426/ovl_09426.c	func_01B00958	megiddo_flame_orb_spawn_seq	Creates Megiddo Flame orb task in D_01B01740 and waits 20 frames
+overlays/group11/09426/ovl_09426.c	func_01B009B0	megiddo_flame_recover_motion_seq	Plays caster recovery motion 186 and waits for motion completion
+overlays/group11/09426/ovl_09426.c	func_01B00A20	megiddo_flame_finish_seq	Resets caster motion and waits until only the root Megiddo Flame task remains
+overlays/group11/09426/ovl_09426.c	func_01B00A60	megiddo_flame_task_end_seq	Sets W3Task finish flag 4 to terminate a Megiddo Flame subtask
+overlays/group11/09426/ovl_09426.c	func_01B00A70	megiddo_flame_caster_spark_seq	Attaches scale-0.02 spark particle (0, 0) to caster bone 41 and waits for particle end
+overlays/group11/09426/ovl_09426.c	func_01B00B20	megiddo_flame_orb_charge_seq	Scales orb particle (0, 2) at caster bone 41 for 50 frames, computes flight vector, and spawns ground shadow
+overlays/group11/09426/ovl_09426.c	func_01B00D18	megiddo_flame_orb_launch_seq	Computes curved parabolic velocity and acceleration toward target, starts ember emitter, and flies orb
+overlays/group11/09426/ovl_09426.c	func_01B00EF8	megiddo_flame_orb_impact_seq	Spawns target impact hit task on orb arrival and ends the orb task
+overlays/group11/09426/ovl_09426.c	func_01B00F38	megiddo_flame_follow_orb_pos_seq	Copies current task position into shadow object D_01B01744 each frame until flight ends
+overlays/group11/09426/ovl_09426.c	func_01B00FC0	megiddo_flame_ember_emitter_seq	Spawns 6 trailing ember tasks per frame while flight counter D_01B0174C remains non-negative
+overlays/group11/09426/ovl_09426.c	func_01B01048	megiddo_flame_impact_hit_seq	Plays SE 1, attaches impact particle (0, 1) to target opt 6, and triggers rcefSetDamage(tgt, 0)
+overlays/group11/09426/ovl_09426.c	func_01B01100	megiddo_flame_orb_flare_seq	Spawns randomly rotated fading billboard anime 0 at orb position
+overlays/group11/09426/ovl_09426.c	func_01B01228	megiddo_flame_orb_ember_seq	Spawns red fading ember anime 1 at orb position with backward jittered velocity
+overlays/group11/09426/ovl_09426.c	func_01B01428	megiddo_flame_charge_aura_seq	Attaches scale-0.04 charge aura particle (0, 3) to caster bone 41 and waits for particle end
+overlays/group11/09426/ovl_09426.c	func_01B014D8	megiddo_flame_shadow_init_seq	Initializes ground shadow mesh (scale 3.0, rotX 90, alpha 0.4) via rcefObjSetupDraw(2)
+overlays/group11/09426/ovl_09426.c	func_01B01578	megiddo_flame_shadow_track_seq	Updates ground shadow XZ position under orb at y=-0.1f until flight finishes
