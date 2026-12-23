@@ -4,6 +4,8 @@
     python3 -P tools/ctrace.py src/game/op/op_2B6B50.c op_md_tex0_change_tbp_cbp
     python3 -P tools/ctrace.py FILE.c FUNCTION --all       # also the parts of the trace that agree
     python3 -P tools/ctrace.py FILE.c FUNCTION --rev HEAD~3
+    python3 -P tools/ctrace.py FILE.c FUNCTION --dump L      # the compiler's own dump of a pass instead of the trace:
+                                 r rtl, j jump, s cse, G gcse, L loop, t cse2, f flow, c combine, S sched, l lreg, g greg, R sched2
     python3 -P tools/ctrace.py FILE.c FUNCTION --try variants.c    # compare many versions at once
 
 A variants file holds complete definitions of the function, each after a line "//// title". A variant may start with
@@ -92,6 +94,7 @@ def main():
     ap.add_argument("--rev", default="HEAD", help="revision with the matching code")
     ap.add_argument("--all", action="store_true", help="trace both versions, not only the new one")
     ap.add_argument("--try", dest="variants", metavar="FILE", help="compile every variant in FILE and rank them")
+    ap.add_argument("--dump", default="", metavar="LETTERS", help="print these compiler dumps (gcc -d) of the function")
     a = ap.parse_args()
     work = ROOT / "build/ctrace"
     if not (work / "cc1").exists():
@@ -105,10 +108,15 @@ def main():
     if a.variants:
         return try_variants(a, src, old, work)
     names = [f"{os.getpid()}.{v}" for v in ("old", "new")]
+    dump = "-d" + a.dump if a.dump else ""
+    new = src if not a.dump else src.with_name(ref.stem + "_new.c")
+    dumps = {}
     try:
         (ROOT / ref).write_text(old)
-        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {FLAGS} -I{src.parent} {f} -o build/ctrace/{n}.s"
-                        for n, f in zip(names, (ref, src)))
+        if new != src:
+            (ROOT / new).write_text((ROOT / src).read_text())
+        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {FLAGS} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
+                        for n, f in zip(names, (ref, new)))
         r = subprocess.run(["docker", "run", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c", cmd],
                            capture_output=True, text=True)
         try:
@@ -116,8 +124,17 @@ def main():
             trace = [(work / f"{n}.txt").read_text() for n in names]
         except FileNotFoundError:
             sys.exit(r.stderr)
+        for i, f in enumerate((ref, new) if a.dump else ()):
+            for d in sorted(ROOT.glob(f.name + ".*")):
+                part = re.search(rf"^;; Function {re.escape(a.function)}\n(.*?)(?=^;; Function |\Z)", d.read_text(errors="replace"), re.M | re.S)
+                dumps[i, d.name[len(f.name) + 1:]] = part[1] if part else "(nothing)"
     finally:
         (ROOT / ref).unlink()
+        if new != src:
+            (ROOT / new).unlink()
+            for f in (ref, new):
+                for d in ROOT.glob(f.name + ".*"):
+                    d.unlink()
         for n in names:
             for ext in ("s", "txt"):
                 (work / f"{n}.{ext}").unlink(missing_ok=True)
@@ -125,6 +142,11 @@ def main():
         print(f"{a.function}: same assembly, {len(asm[0])} lines")
     else:
         print("\n".join(difflib.unified_diff(*asm, "matching", "working tree", lineterm="", n=2)))
+    for (i, name), text in dumps.items():
+        if i or a.all:
+            print(f"\n######## {name}, {('matching', 'working tree')[i]}\n{text}")
+    if a.dump:
+        return
     for title, text in list(zip(("matching", "working tree"), trace))[0 if a.all else 1:]:
         print(f"\n######## trace, {title}")
         for part in text.split("\n== ")[1:]:
