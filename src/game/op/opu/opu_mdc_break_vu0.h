@@ -7,6 +7,13 @@
  * each carries its mnemonic in a comment.
  */
 
+/* An address that the draw block loads as a word. Written through this union the two keep their place among the other
+ * stores of the setup. */
+typedef union {
+    void *pointer;
+    u32 word;
+} MdcBreakAddress;
+
 /* OP_MDC_BREAK_DRAW_PIECE alternates two 0x800-byte DMA buffers. */
 typedef struct {
     Vec4 viewLocal[4];
@@ -18,8 +25,8 @@ typedef struct {
     u32 batchPieces;
     u8 reserved20C[0x14];
     u32 packingMasks[2][4];
-    void *base;
-    void *cursor;
+    MdcBreakAddress base;
+    MdcBreakAddress cursor;
     u32 bufferIndex;
 } MdcBreakContext;
 
@@ -378,15 +385,15 @@ static inline void vu0m_mdc_break_send(MdcBreakContext *ctx, MdcBreakScratch *sp
     gif->qwc = 0;
     gif->chcr.word = 0x105;
     ctx->bufferIndex ^= 1;
-    ctx->cursor = &spr->buffers[ctx->bufferIndex][2];
+    ctx->cursor.pointer = &spr->buffers[ctx->bufferIndex][2];
 }
 
 static inline void vu0m_mdc_break_draw(const MdcBreakPiece *piece, MdcBreakContext *ctx, MdcBreakScratch *spr)
 {
-    if (vu0m_mdc_break_piece(ctx->cursor, piece, ctx->viewPiece, &vu0_regs.vf[27])) {
+    if (vu0m_mdc_break_piece(ctx->cursor.pointer, piece, ctx->viewPiece, &vu0_regs.vf[27])) {
         ctx->batchPieces++;
         ctx->pieces++;
-        ctx->cursor = (Qword *)ctx->cursor + 10;
+        ctx->cursor.pointer = (Qword *)ctx->cursor.pointer + 10;
         if (ctx->batchPieces >= 8) {
             vu0m_mdc_break_send(ctx, spr);
         }
