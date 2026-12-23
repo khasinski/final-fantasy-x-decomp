@@ -18,7 +18,7 @@ extern EffSlot_09411_0e80 g_slot_7a30;
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 
-void ovl_09411_0e80(void)
+void klikk_appear_start_ripples(void)
 {
     EffSlot_09411_0e80 *s = &g_slot_7a30;
 

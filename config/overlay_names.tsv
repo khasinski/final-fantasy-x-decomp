@@ -5231,3 +5231,30 @@ overlays/group11/09732/ovl_09732_0a60.c	ovl_09732_0c10	overpass_expl1_particles_
 overlays/group11/09732/ovl_09732_0a60.c	ovl_09732_0c78	overpass_expl1_work_init	Clears work done flag for Zanarkand Overpass Explosion (1).
 overlays/group11/09732/ovl_09732_0c90.c	ovl_09732_0d18	overpass_expl1_start_cb	Script callback forwarding arg->idx to overpass explosion starter.
 overlays/group11/09732/ovl_09732_0c90.c	ovl_09732_0d20	overpass_expl1_emit_debris	Spawns animated explosion debris particle from random target bone with radial velocity and drag.
+overlays/group11/09755/ovl_09755_main.c	func_01B00630	vram_swap_draw_cb	Stores two 256x256 VRAM regions to EE RAM, cues event textures, draws, and reloads saved VRAM regions.
+overlays/group11/09755/ovl_09755_main.c	func_01B007B8	billboard_event_part0_start	Starts timed particle part 0 at fixed world coordinates with uniform scale 0.091646.
+overlays/group11/09755/ovl_09755_main.c	func_01B00870	billboard_event_part0_update	Builds camera-facing billboard matrix from inverse camera matrix and steps/restarts particle part 0.
+overlays/group11/09755/ovl_09755_main.c	func_01B009D8	billboard_event_part0_end	Frees all particle objects for timed particle part 0.
+overlays/group11/09755/ovl_09755_main.c	func_01B00A08	billboard_event_init	Overlay init partitioning scratch/VRAM-save buffers, binding particle resources, and initializing timed effect ring.
+overlays/group11/09755/ovl_09755_helpers.c	func_01B00D90	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
+overlays/group11/09755/ovl_09755_helpers.c	func_01B01288	timed_effect_ring_init_quiet	Clears TtRing, binds entries table and count, and enables all n slots without debug logging.
+overlays/group11/09755/ovl_09755_helpers.c	func_01B01460	timed_effect_ring_end_quiet	shared/func_01B034E0_09142.inc.c: invokes on_end for all enabled TtRing slots without debug logging.
+overlays/group11/09541/ovl_09541_open_05e8.c	func_01B005E8	bevelle_transform_lights_start	Allocates and defines 3 point lights around Yuna and enables character point lighting and normal calc.
+overlays/group11/09541/ovl_09541_open_05e8.c	func_01B006F0	bevelle_transform_lights_update	Updates 3 point light positions around Yuna each frame during Bevelle Tower of Light transform.
+overlays/group11/09541/ovl_09541_open_05e8.c	func_01B007A0	bevelle_transform_lights_end	Disables character point lighting and normal calc and disposes allocated point lights.
+overlays/group11/09541/ovl_09541_open_05e8.c	func_01B007F8	bevelle_transform_part0_start	Starts Bevelle Tower of Light transform particle part 0 at fixed world pose.
+overlays/group11/09541/ovl_09541_simple0.c	func_01B008C8	bevelle_transform_part0_update	Updates particle world/view/screen matrices and steps Bevelle transform particle part 0.
+overlays/group11/09541/ovl_09541_simple0.c	func_01B00950	bevelle_transform_part0_end	Frees particle objects for Bevelle transform particle part 0.
+overlays/group11/09541/ovl_09541_open_09a0.c	func_01B009A0	bevelle_transform_init	Bevelle Tower of Light Yuna Transform overlay init binding particle resources, timed ring, and Yuna char handle.
+overlays/group11/09411/ovl_09411_0b00.c	ovl_09411_0b00	klikk_appear_scene_init	Klikk Appearance scene init configuring field targets, particle mgr, effect script, simple particle pool, and tasks.
+overlays/group11/09411/ovl_09411_0cc8.c	ovl_09411_0cc8	klikk_appear_attach_opt2_cb	Particle callback copying target optpos 2 matrix into particle transform.
+overlays/group11/09411/ovl_09411_0d20.c	ovl_09411_0d20	klikk_appear_start_spray	Starts left and right water-spray particle emitters attached to Klikk optpos 2.
+overlays/group11/09411/ovl_09411_0e18.c	ovl_09411_0e18	klikk_appear_start_splash	Starts Klikk appearance splash particle part 4 at world origin.
+overlays/group11/09411/ovl_09411_0e80.c	ovl_09411_0e80	klikk_appear_start_ripples	Starts Klikk appearance water-ripple particle part 0 at target position and yaw.
+overlays/group11/09411/ovl_09411_0f10.c	ovl_09411_0f10	klikk_appear_emit_droplets	Spawns 1 to 3 animated water-droplet particles with randomized velocity and scale at given position.
+overlays/group11/09411/ovl_09411_1168.c	ovl_09411_1168	klikk_appear_footstep_check	Checks Klikk motion frame and emits water droplets at leg optpos pairs (5,7) or (4,8).
+overlays/group11/09571/ovl_09571_init.c	func_01B007E0	celestial_sphere_part0_start	Starts Macalania Celestial Sphere timed particle part 0 at origin with scale 0.14.
+overlays/group11/09571/ovl_09571_main.c	func_01B00898	celestial_sphere_busy_wait	Executes five 100000-iteration countdown busy-wait loops.
+overlays/group11/09571/ovl_09571_main.c	func_01B00968	celestial_sphere_part0_update	Tracks Tidus bone 0x2B position and steps Celestial Sphere particle part 0.
+overlays/group11/09571/ovl_09571_main.c	func_01B00A60	celestial_sphere_part0_end	Frees particle objects for Macalania Celestial Sphere part 0.
+overlays/group11/09571/ovl_09571_main.c	func_01B00AB0	celestial_sphere_init	Macalania Celestial Sphere overlay init binding particle resources, timed ring, and player char handle.

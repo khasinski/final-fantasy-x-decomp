@@ -216,7 +216,7 @@
       "particle_mgr_start": "0x01B03F08",
       "g_mgr_7f50": "0x01B07F50",
       "g_slots_7c90": "0x01B07C90",
-      "ovl_09411_0cc8": "0x01B00CC8"
+      "klikk_appear_attach_opt2_cb": "0x01B00CC8"
     },
     "cflags": [
       "-O2"
@@ -270,7 +270,7 @@
     "functions": 1,
     "discovered_code_bytes": 188,
     "syms": {
-      "func_01B00F10": "0x01B00F10",
+      "klikk_appear_emit_droplets": "0x01B00F10",
       "effect_target_get_handle": "0x01B01430",
       "effect_target_get_opt_pos": "0x01B01AE8"
     },

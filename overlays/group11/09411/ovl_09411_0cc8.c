@@ -15,7 +15,7 @@ struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void Ch_OptposGetMatrix(struct Chr *a, s32 b, sptr c, void *d);
 
-void ovl_09411_0cc8(EffObj_09411 *o)
+void klikk_appear_attach_opt2_cb(EffObj_09411 *o)
 {
     Ch_OptposGetMatrix(effect_target_get_handle(-1), 2, 0, o->b80);
     o->b126 = 2;

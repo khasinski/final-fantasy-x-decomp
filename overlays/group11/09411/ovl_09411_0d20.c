@@ -15,21 +15,21 @@ typedef struct {
 
 extern EffSlot_09411_0d20 g_slots_7c90[2];
 
-extern void ovl_09411_0cc8(void *);
+extern void klikk_appear_attach_opt2_cb(void *);
 
-void ovl_09411_0d20(void)
+void klikk_appear_start_spray(void)
 {
     EffSlot_09411_0d20 *s = &g_slots_7c90[0];
 
     particle_mgr_start(g_mgr_7f50, s, 2, 0, 0, 0, 0.02f);
-    s->p104 = (void *)ovl_09411_0cc8;
+    s->p104 = (void *)klikk_appear_attach_opt2_cb;
     s->fE0 = 3000.0f;
     s->fE4 = 100.0f;
     s->fE8 = 650.0f;
 
     s++;
     particle_mgr_start(g_mgr_7f50, s, 2, 0, 0, 0, 0.02f);
-    s->p104 = (void *)ovl_09411_0cc8;
+    s->p104 = (void *)klikk_appear_attach_opt2_cb;
     s->fE0 = 3000.0f;
     s->fE4 = 100.0f;
     s->fE8 = -650.0f;

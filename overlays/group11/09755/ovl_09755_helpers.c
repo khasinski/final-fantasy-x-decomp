@@ -14,7 +14,7 @@ void mtx_copy_z_axis(float *dst, float *src)
     sceVu0CopyVector(dst, src + 8);
 }
 
-void func_01B00D90(float *dst, float *src)
+void mat4_copy_row2(float *dst, float *src)
 {
     sceVu0CopyVector(dst, src + 8);
 }
@@ -96,7 +96,7 @@ void func_01B01280(void)
 {
 }
 
-void func_01B01288(TtRing *r, TtEnt *tbl, int n)
+void timed_effect_ring_init_quiet(TtRing *r, TtEnt *tbl, int n)
 {
     int i;
 
@@ -114,6 +114,6 @@ int timed_effect_ring_update(TtRing *r)
 #include "timed_effect_update.inc"
 }
 
-#define SHARED_FN func_01B01460
+#define SHARED_FN timed_effect_ring_end_quiet
 #include "shared/func_01B034E0_09142.inc.c"
 #undef SHARED_FN

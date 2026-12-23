@@ -44,7 +44,7 @@ extern void timed_effect_ring_end_quiet(void *);
 struct Chr;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
-void func_01B00898(void)
+void celestial_sphere_busy_wait(void)
 {
     int i;
     /* Five separate busy waits. EE GCC emits the loop delay slots. */
@@ -60,7 +60,7 @@ void func_01B00898(void)
     do { i--; } while (i != 0);
 }
 
-int func_01B00968(void)
+int celestial_sphere_part0_update(void)
 {
     float pos[4];
 
@@ -78,7 +78,7 @@ int func_01B00968(void)
     return _pppRunPart(&D_01B00640, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00A60(void)
+int celestial_sphere_part0_end(void)
 {
     g_PppCurrentHeapMgr = &D_01B00610;
     _pppAllFreePObject(&D_01B00640);
@@ -91,7 +91,7 @@ int func_01B00AA8(void)
     return 1;
 }
 
-int func_01B00AB0(int arg)
+int celestial_sphere_init(int arg)
 {
     HeapCfg *c;
 

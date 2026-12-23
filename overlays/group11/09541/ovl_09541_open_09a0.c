@@ -24,7 +24,7 @@ extern void func_01B010E8(const char *);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int func_01B009A0(void *arg)
+int bevelle_transform_init(void *arg)
 {
     HeapCfg *c;
 

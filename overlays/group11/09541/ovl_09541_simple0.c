@@ -8,7 +8,7 @@ extern char D_01B02300[];
 extern int D_01B00490;
 int func_01B010B8(char *fmt, ...);
 
-int func_01B008C8(Slot80 *p)
+int bevelle_transform_part0_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -17,7 +17,7 @@ int func_01B008C8(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00950(Slot80 *p)
+int bevelle_transform_part0_end(Slot80 *p)
 {
     func_01B010B8(D_01B02300, D_01B00490);
     g_PppCurrentHeapMgr = &D_01B003E0;

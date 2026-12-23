@@ -41,9 +41,9 @@ extern u8 D_01B01870[];
 extern u8 D_01BB9DC0[];
 
 extern void mtx_make_scale_uniform(float *, float);
-extern void func_01B01288(void *, void *, int);
+extern void timed_effect_ring_init_quiet(void *, void *, int);
 extern void timed_effect_ring_update(void *);
-extern int func_01B01460(void *);
+extern int timed_effect_ring_end_quiet(void *);
 
 extern void op_oef2_tex_clut_cue_trans(int);
 extern int TkGetControlerHist(int, int, int);
@@ -53,7 +53,7 @@ extern int sceGsExecLoadImage(void *, void *);
 extern int sceGsExecStoreImage(void *, void *);
 extern void FlushCache(int);
 
-void func_01B00630(void *arg0, void *arg1)
+void vram_swap_draw_cb(void *arg0, void *arg1)
 {
     sceGsSetDefStoreImage(D_01B01510, 0x2E00, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
@@ -76,7 +76,7 @@ void func_01B00630(void *arg0, void *arg1)
     sceGsExecLoadImage(D_01B016D0 + 0x60, D_01B003E8);
 }
 
-int func_01B007B8(Slot80 *o)
+int billboard_event_part0_start(Slot80 *o)
 {
     g_PppCurrentHeapMgr = &D_01B00408;
     _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B00404->parts, 0), 1);
@@ -95,7 +95,7 @@ int func_01B007B8(Slot80 *o)
     return 1;
 }
 
-int func_01B00870(Slot80 *o)
+int billboard_event_part0_update(Slot80 *o)
 {
     float m0[16];
     float m1[16];
@@ -126,14 +126,14 @@ int func_01B00870(Slot80 *o)
     return 1;
 }
 
-int func_01B009D8(Slot80 *o)
+int billboard_event_part0_end(Slot80 *o)
 {
     g_PppCurrentHeapMgr = &D_01B00408;
     _pppAllFreePObject(o);
     return 1;
 }
 
-int func_01B00A08(int arg)
+int billboard_event_init(int arg)
 {
     HeapCfg *c;
 
@@ -151,7 +151,7 @@ int func_01B00A08(int arg)
     pppInitEnv(&D_01B00408, D_01B00404, D_01B003DC, 0x80000);
     c = D_01B00404;
     BindParticleResources(&D_01B00408, c);
-    func_01B01288(&D_01B00518, D_01B003B8, 1);
+    timed_effect_ring_init_quiet(&D_01B00518, D_01B003B8, 1);
     return 1;
 }
 
@@ -192,7 +192,7 @@ int func_01B00BF0(void)
     g_pppPacketPtr = D_01B003E0;
     if (AtelGetEffectFlag(0) != 0) {
         if (D_01B003B0 == 0) {
-            D_01B003FC = op_func_before_wot_set(func_01B00630, 0, 0, 0);
+            D_01B003FC = op_func_before_wot_set(vram_swap_draw_cb, 0, 0, 0);
             op_wot_triger(1);
             D_01B003B0++;
         }
@@ -200,7 +200,7 @@ int func_01B00BF0(void)
     if (AtelGetEffectFlag(1) != 0) {
         op_func_before_wot_free(D_01B003FC);
         op_wot_triger(0);
-        func_01B01460(&D_01B00518);
+        timed_effect_ring_end_quiet(&D_01B00518);
         MsEffectTerminate(D_01B003F8);
         return 1;
     }
