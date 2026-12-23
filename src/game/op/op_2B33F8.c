@@ -32,7 +32,6 @@ typedef struct SplVtx {
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
 {
-    u_long128 r2_2_1;
     float v[4];
     u8 *head = pkt;
     SplVtx *p;
@@ -74,15 +73,9 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
                 op_spline_xyz(r4, tt, r5, r6, r7);
             }
         }
-        {
-            float one = 1.0f;
-            pv[3] = one;
-        }
+        pv[3] = 1.0f;
         sceVu0RotTransPers(&p->a, mtx, pv, 0);
-        {
-            r2_2_1 = p->a.q;
-            p->b.q = r2_2_1;
-        }
+        p->b.q = p->a.q;
         {
             /* DEBT(ORDER): statement order of the original preserved */
             int more;
@@ -137,16 +130,8 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
         i = n;
         do {
             pv[3] = 1.0f;
-            {
-                void *r4 = &p->a;
-                void *r5 = mtx;
-                void *r6 = pv;
-                sceVu0RotTransPers(r4, r5, r6, 0);
-            }
-            {
-                r2_2_1 = p->a.q;
-                p->b.q = r2_2_1;
-            }
+            sceVu0RotTransPers(&p->a, mtx, pv, 0);
+            p->b.q = p->a.q;
             {
                 s32 x0;
                 s32 y0;
