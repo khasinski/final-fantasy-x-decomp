@@ -20,7 +20,7 @@ void scene_camera_set_ref_table_until(void *, int, int);
 void scene_camera_set_ref_table_eased_until(void *, void *, int, int);
 void scene_camera_set_depth_table_eased_until(void *, void *, int, int);
 void scene_camera_set_depth_lerp_until(float, float, int);
-void func_01B06810(float, float, int);
+void scene_camera_set_roll_lerp_until(float, float, int);
 
 void scene_camera_apply_keyframe(Keyframe *a0) {
     if (a0->unk10 == 0) {
@@ -32,5 +32,5 @@ void scene_camera_apply_keyframe(Keyframe *a0) {
         scene_camera_set_ref_table_eased_until(a0->unk08, a0->unk10, a0->unk0C, a0->unk24);
         scene_camera_set_depth_table_eased_until(&a0->unk14, a0->unk10, 2, a0->unk24);
     }
-    func_01B06810(a0->unk1C, a0->unk20, a0->unk24);
+    scene_camera_set_roll_lerp_until(a0->unk1C, a0->unk20, a0->unk24);
 }

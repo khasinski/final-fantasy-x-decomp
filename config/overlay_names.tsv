@@ -1558,3 +1558,20 @@ overlays/group11/09575/ovl_09575_2a28.c	func_01B02A28	effect_debug_print_vec4_ar
 overlays/group11/09575/ovl_09575_2a28.c	func_01B02AE8	spline_init_linear_segment	shared/func_01B04218_09142.inc.c: identical linear spline initializer
 overlays/group11/09575/ovl_09575_0b28.c	func_01B00B18	effect_filter_fade_out_start	Initializes additive screen filter alpha D_01B008B8 = 128 for fade-out
 overlays/group11/09575/ovl_09575_0b28.c	func_01B00B28	effect_filter_fade_out_step	Decrements D_01B008B8 by 128/D_01B00738, clamps to [0,128], calls Sg_FilterAdd(0x60,0x60,0x60,alpha), returns alpha!=0
+overlays/group11/09711/ovl_09711_43b8.c	func_01B043B8	scene_ppp_start_part	Starts PPP particle D_01B1D4D0[id] on Slot80 with explicit pos/rot/scale and sets slotIndex=1
+overlays/group11/09711/ovl_09711_43b8.c	func_01B044C8	scene_ppp_step_part	Updates active Slot80 matrix and runs _pppRunPart, clearing slotIndex=0 when done
+overlays/group11/09711/ovl_09711_43b8.c	func_01B04560	scene_screen_fade_in_draw	shared/func_01B047B8_09559.inc.c: submits fullscreen GS fade-in overlay ramping alpha 0..128 over fin frames
+overlays/group11/09711/ovl_09711_43b8.c	func_01B04650	scene_screen_flash_draw	shared/func_01B048A8_09559.inc.c: submits fullscreen GS flash overlay ramping alpha 0..128..0 over fin+fout frames
+overlays/group11/09711/ovl_09711_5010.c	func_01B05010	scene_actor_init_from_chr	Populates SceneActor/ChrInfo from MsGetChrHandle, MsGetChrPos, Ch_GetRootGlobalMatrix, MsGetChrBtlDir, width/height, and Ch_GetDataScale
+overlays/group11/09711/ovl_09711_5830.c	func_01B05830	scene_line_trail_pool_add	Allocates an entry from the 512-slot line trail ring buffer D_01B10490 and stores endpoints, shape, count, color, and scale
+overlays/group11/09711/ovl_09711_5f20.c	func_01B05F20	scene_sprite_pool_spawn_on_bones	Spawns n animated sprites at random character bones via Ch_GetNbElem and Ch_ElemGetPos with scene_sprite_step_anim
+overlays/group11/09711/ovl_09711_6448.c	func_01B06448	scene_camera_set_roll_lerp_until	Calls effect_camera_roll_set_lerp on camera 0 with duration a2 - cam->frame
+overlays/group11/09711/ovl_09711_65a0.c	func_01B065A0	scene_camera_seq_step	Advances camera keyframe sequence pointer D_01B1D4A0 when frame reaches target and applies next keyframe via scene_camera_apply_keyframe
+overlays/group11/09559/ovl_09559_01b04610.c	func_01B04610	scene_ppp_start_part	Identical body to 09711 scene_ppp_start_part
+overlays/group11/09559/ovl_09559_01b04610.c	func_01B04720	scene_ppp_step_part	Identical body to 09711 scene_ppp_step_part
+overlays/group11/09559/ovl_09559_47b8.c	func_01B047B8	scene_screen_fade_in_draw	shared/func_01B047B8_09559.inc.c: identical body to 09711 scene_screen_fade_in_draw
+overlays/group11/09559/ovl_09559_01b05268.c	func_01B05268	scene_actor_init_from_chr	Populates SceneActor/ChrInfo from character handle, position, root matrix, direction, and scale
+overlays/group11/09559/ovl_09559_01b05bf8.c	func_01B05BF8	scene_line_trail_pool_add	Identical body to 09711 scene_line_trail_pool_add
+overlays/group11/09559/ovl_09559_01b062e8.c	func_01B062E8	scene_sprite_pool_spawn_on_bones	Identical body to 09711 scene_sprite_pool_spawn_on_bones
+overlays/group11/09559/ovl_09559_01b06810.c	func_01B06810	scene_camera_set_roll_lerp_until	Identical body to 09711 scene_camera_set_roll_lerp_until
+overlays/group11/09559/ovl_09559_01b06968.c	func_01B06968	scene_camera_seq_step	Identical body to 09711 scene_camera_seq_step

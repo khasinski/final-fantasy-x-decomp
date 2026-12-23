@@ -19,7 +19,7 @@
 #define SCENE_RESET_ACTOR scene_actor_set_draw_situation
 #define SCENE_RESET_VIEW scene_targets_set_draw_situation
 #define SCENE_UPDATE_SCENE scene_curve_pool_tick
-#define SCENE_UPDATE_PARTICLES func_01B065A0
+#define SCENE_UPDATE_PARTICLES scene_camera_seq_step
 #define SCENE_DRAW_ACTORS scene_actors_build_matrices
 #define SCENE_DRAW_SECONDARY func_01B02320
 #define SCENE_SET_CENTER scene_camera_set_yaw_pos
@@ -28,7 +28,7 @@
 #define SCENE_CIRCLE_PARTY scene_actors_place_in_circle
 #define SCENE_START_SCRIPT func_01B06550
 #define SCENE_START_SPRITE scene_curve_init
-#define SCENE_START_EFFECT func_01B043B8
+#define SCENE_START_EFFECT scene_ppp_start_part
 #define SCENE_FORMATION_ORIGIN D_01B0CB30
 #define SCENE_FORMATION_SOUND D_01B0C114
 #define SCENE_FORMATION_PARTICLES D_01B0C5A0
@@ -41,7 +41,7 @@
 #define SCENE_RESET_PATH func_01B05EB0
 #define SCENE_SELECT_VIEW scene_targets_set_visible
 #define SCENE_PLACE_ACTOR scene_actor_set_pos
-#define SCENE_MOVE_ALONG_PATH func_01B05F20
+#define SCENE_MOVE_ALONG_PATH scene_sprite_pool_spawn_on_bones
 #define SCENE_DESCENT_STARTED D_01B0CAE2
 #define SCENE_DESCENT_FRAME D_01B0CB0E
 #define SCENE_DESCENT_SCRIPT D_01B00CD0
@@ -138,7 +138,7 @@
 #define SCENE_BEAM_COUNT D_01B18494
 #define SCENE_DIRECTION_ANGLE atan2_to_u16_angle
 #define SCENE_DIRECTION_MATRIX mtx_look_dir
-#define SCENE_BEAM func_01B05830
+#define SCENE_BEAM scene_line_trail_pool_add
 #define SCENE_CLEAR_BEAMS func_01B057F0
 #define SCENE_ALLOCATE_SPRITE scene_curve_pool_alloc
 #include "../../update_formation_scene.inc.c"

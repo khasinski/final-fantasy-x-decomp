@@ -28,7 +28,7 @@ void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out)
 PartEnt_09559_01b062e8 *func_01B062B0(void);
 void scene_sprite_step_anim(void);
 
-void func_01B062E8(ChrMin_09559_01b062e8 *c, int a1, int n, float scale)
+void scene_sprite_pool_spawn_on_bones(ChrMin_09559_01b062e8 *c, int a1, int n, float scale)
 {
     int nbones;
     PartEnt_09559_01b062e8 *p;

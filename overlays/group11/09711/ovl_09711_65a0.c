@@ -12,7 +12,7 @@ extern int D_01B1D4A8;
 int func_01B060D0(void);
 int scene_camera_apply_keyframe(StepEnt *);
 
-int func_01B065A0(void)
+int scene_camera_seq_step(void)
 {
     int v;
 

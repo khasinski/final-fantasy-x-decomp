@@ -5,7 +5,7 @@
 extern HeapMgr D_01B0D100;
 extern HeapCfg D_01B1DBC0;
 
-void func_01B04610(Slot80 *o, int id,
+void scene_ppp_start_part(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -26,7 +26,7 @@ void func_01B04610(Slot80 *o, int id,
     o->pose.scale[3] = 1.0f;
 }
 
-void func_01B04720(Slot80 *o)
+void scene_ppp_step_part(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);

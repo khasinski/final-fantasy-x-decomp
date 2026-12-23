@@ -26,7 +26,7 @@ static inline RingEnt_09559_01b05bf8 *alloc_ring(void)
     return e;
 }
 
-RingEnt_09559_01b05bf8 *func_01B05BF8(u_long128 *v0, u_long128 *v1, int a2, u8 *hdr, int a4, int a5, float f0)
+RingEnt_09559_01b05bf8 *scene_line_trail_pool_add(u_long128 *v0, u_long128 *v1, int a2, u8 *hdr, int a4, int a5, float f0)
 {
     RingEnt_09559_01b05bf8 *e = alloc_ring();
     void *tex = hdr + *(s16 *)(hdr + 16);

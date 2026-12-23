@@ -7,7 +7,7 @@ extern PppPdt **D_01B1D4D0;
 
 void op_packet_add_ot_after_ppp(void *p, int a, int b, int c);
 
-void func_01B043B8(Slot80 *o, int id,
+void scene_ppp_start_part(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -28,7 +28,7 @@ void func_01B043B8(Slot80 *o, int id,
     o->pose.scale[3] = 1.0f;
 }
 
-void func_01B044C8(Slot80 *o)
+void scene_ppp_step_part(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
@@ -41,10 +41,10 @@ void func_01B044C8(Slot80 *o)
     }
 }
 
-#define SHARED_FN func_01B04560
+#define SHARED_FN scene_screen_fade_in_draw
 #include "shared/func_01B047B8_09559.inc.c"
 #undef SHARED_FN
 
-#define SHARED_FN func_01B04650
+#define SHARED_FN scene_screen_flash_draw
 #include "shared/func_01B048A8_09559.inc.c"
 #undef SHARED_FN

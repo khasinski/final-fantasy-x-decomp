@@ -23,9 +23,9 @@ extern u8 D_01D986F0[];
 
 void op_zbuf_fill(int);
 void scene_draw_formation_ground_model(void);
-void func_01B044C8(void *);
+void scene_ppp_step_part(void *);
 void Ch_DrawMainSituation(int);
-void func_01B04560(int, int, int, u8, u8, u8);
+void scene_screen_fade_in_draw(int, int, int, u8, u8, u8);
 void func_01B04650(int, int, int, int, u8, u8, u8, int);
 void scene_sprite_pool_draw(void);
 
@@ -47,35 +47,35 @@ int func_01B0A6C0(void)
         scene_draw_formation_ground_model();
     }
     g_pppPacketPtr = D_01D986F0;
-    func_01B044C8(&D_01B0C120);
-    func_01B044C8(&D_01B0C1A0);
-    func_01B044C8(&D_01B0C220);
-    func_01B044C8(&D_01B0C2A0[0]);
-    func_01B044C8(&D_01B0C2A0[1]);
-    func_01B044C8(&D_01B0C2A0[2]);
-    func_01B044C8(&D_01B0C420);
-    func_01B044C8(&D_01B0C4A0);
-    func_01B044C8(&D_01B0C520);
-    func_01B044C8(&D_01B0C5A0);
-    func_01B044C8(&D_01B0C620);
-    func_01B044C8(&D_01B0C6A0[0]);
-    func_01B044C8(&D_01B0C6A0[1]);
-    func_01B044C8(&D_01B0C6A0[2]);
-    func_01B044C8(&D_01B0C820);
-    func_01B044C8(&D_01B0C8A0);
-    func_01B044C8(&D_01B0C920);
+    scene_ppp_step_part(&D_01B0C120);
+    scene_ppp_step_part(&D_01B0C1A0);
+    scene_ppp_step_part(&D_01B0C220);
+    scene_ppp_step_part(&D_01B0C2A0[0]);
+    scene_ppp_step_part(&D_01B0C2A0[1]);
+    scene_ppp_step_part(&D_01B0C2A0[2]);
+    scene_ppp_step_part(&D_01B0C420);
+    scene_ppp_step_part(&D_01B0C4A0);
+    scene_ppp_step_part(&D_01B0C520);
+    scene_ppp_step_part(&D_01B0C5A0);
+    scene_ppp_step_part(&D_01B0C620);
+    scene_ppp_step_part(&D_01B0C6A0[0]);
+    scene_ppp_step_part(&D_01B0C6A0[1]);
+    scene_ppp_step_part(&D_01B0C6A0[2]);
+    scene_ppp_step_part(&D_01B0C820);
+    scene_ppp_step_part(&D_01B0C8A0);
+    scene_ppp_step_part(&D_01B0C920);
     if (D_01B0C1A0.slotIndex != 0) {
         Ch_DrawMainSituation(1);
     }
     switch (D_01B0CAD8) {
     case 1:
         if ((D_01B0C1A0.currentTime >> 12) >= (D_01B0C1A0.duration >> 12) - 65) {
-            func_01B04560(D_01B0C1A0.currentTime >> 12, (D_01B0C1A0.duration >> 12) - 65, 20, 0, 0, 0);
+            scene_screen_fade_in_draw(D_01B0C1A0.currentTime >> 12, (D_01B0C1A0.duration >> 12) - 65, 20, 0, 0, 0);
         }
         break;
     case 3:
         if (D_01B0CB0C < 40) {
-            func_01B04560(40 - D_01B0CB0C, 0, 40, 0, 0, 0);
+            scene_screen_fade_in_draw(40 - D_01B0CB0C, 0, 40, 0, 0, 0);
         }
         break;
     case 16:
@@ -87,13 +87,13 @@ int func_01B0A6C0(void)
         if (D_01B0CB18 > 145) {
             int t = D_01B0CB18 - 145;
             if (t <= 60) {
-                func_01B04560(t, 0, 60, 255, 255, 255);
+                scene_screen_fade_in_draw(t, 0, 60, 255, 255, 255);
             }
         }
         break;
     case 23:
         if (D_01B0CB1A < 30) {
-            func_01B04560(30 - D_01B0CB1A, 0, 30, 255, 255, 255);
+            scene_screen_fade_in_draw(30 - D_01B0CB1A, 0, 30, 255, 255, 255);
         }
         break;
     }

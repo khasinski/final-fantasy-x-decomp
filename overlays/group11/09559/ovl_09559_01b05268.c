@@ -29,7 +29,7 @@ float MsGetChrHeight(int);
 int MsGetChrScale(int, float *);
 float Ch_GetDataScale(void *);
 
-void func_01B05268(ChrInfo *c)
+void scene_actor_init_from_chr(ChrInfo *c)
 {
     float sc[4];
 
