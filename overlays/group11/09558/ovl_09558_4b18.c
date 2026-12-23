@@ -20,7 +20,7 @@ loop:
         s->count = 16;
         s->timer = 0;
         s->state++;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 2:
         if (s->timer > 0) {
             break;
@@ -34,7 +34,7 @@ loop:
             } else {
                 passado_needle_hit_start(&s->secondary[v], s->target, s->targetChr, s->rotation, 1);
                 s->state = 10000;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;

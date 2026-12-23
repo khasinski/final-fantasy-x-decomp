@@ -46,7 +46,7 @@ again:
     case 2:
         if (w->timer <= 0) {
             w->state = 20;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -111,7 +111,7 @@ again:
             ego_part_start_color_fade(&w->parts[0], &v, 10);
             sceVu0CopyVector(&w->tracking.position, &w->target);
             w->state = 50;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -161,7 +161,7 @@ again:
     case 53:
         if (w->timer <= 0) {
             w->state = 30;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -184,7 +184,7 @@ again:
             ego_part_free(&w->parts[2]);
             ego_part_stop(&w->parts[2]);
             w->state = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -251,7 +251,7 @@ again:
             sceVu0AddVector(&w->tracking.position, &w->start, &w->target);
             w->tracking.position.w = 1.0f;
             w->state = 60;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -280,7 +280,7 @@ again:
         }
         if (finished) {
             w->state = 10000;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }

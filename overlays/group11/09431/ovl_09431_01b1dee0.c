@@ -90,7 +90,7 @@ loop:
         ego_se_start(&w->se, 0);
         total_annihilation_caster_motion_start(&w->casterMotion, &D_01B00C10);
         w->state = 10;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         if (w->frame >= 40) {
@@ -101,7 +101,7 @@ loop:
     case 11:
         if (w->frame >= 52) {
             w->state = 30;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -110,7 +110,7 @@ loop:
             total_annihilation_barrage_start(&w->barrage, &D_01B00C10, &w->targets, &w->shake);
             total_annihilation_damage_seq_start(&w->damage, &w->targets);
             w->state = 20;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -127,7 +127,7 @@ loop:
             light_set_target(&D_01B00B50, 1.0f);
             ego_bg_val_start_fade_with_threshold(&D_01B00B50, 0, 0.02f, 1.0f);
             w->state = 10000;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

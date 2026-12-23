@@ -43,7 +43,7 @@ loop:
         passado_mindy_anim_start(&w->animation, &w->character);
         passado_chr_glow_start(&w->model, &w->character, &w->source, (MdcHdr *)D_01B11100, 0x20000);
         w->state = 10;
-        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         if (w->frame < 40) {
@@ -57,7 +57,7 @@ loop:
             break;
         }
         w->state = 30;
-        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 30:
         passado_emitter_start(&w->emitter, &w->source, &w->target, &w->targets.chrs[0], &w->rotation);
@@ -79,7 +79,7 @@ loop:
         w->emitter.state = 10000;
         w->attached.state = 20;
         w->state = 20;
-        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
         w->timer = 20;
@@ -92,7 +92,7 @@ loop:
         light_set_target(&D_01B00BE0, 1.0f);
         ego_bg_val_start_fade_with_threshold(&D_01B00BE0, 0, 0.02f, 1.0f);
         w->state = 10000;
-        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10000:
         /* Every part of the effect sets this value when it has finished. */

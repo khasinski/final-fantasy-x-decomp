@@ -43,7 +43,7 @@ again:
         ego_cam_set_eye_src(&w->camera, &w->eye.node);
         ego_cam_set_target_src(&w->camera, &w->target.node);
         w->state = 100;
-        goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 100:
         w->focus.v.x = D_01B17E80;
         w->focus.v.y = -25.0f;
@@ -76,7 +76,7 @@ again:
         w->turn *= 0.9f;
         if (w->timer <= 0) {
             w->state = 150;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 150:
@@ -103,7 +103,7 @@ again:
         w->rotation.v.y += 0x10;
         if (w->timer <= 0) {
             w->state = 160;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 160:
@@ -143,7 +143,7 @@ again:
         w->target.translation[2] = w->base - (250.0f - w->speed);
         if (w->timer <= 0) {
             w->state = 170;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 170:
@@ -206,7 +206,7 @@ again:
         sceVu0AddVector(w->eye.translation, &D_01B00CF0, &v);
         if (w->timer <= 0) {
             w->state = 410;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 410:
@@ -286,7 +286,7 @@ again:
         w->target.translation[2] = w->base - (w->speed + w->turn);
         if (w->timer <= 0) {
             w->state = 500;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 500:
@@ -356,7 +356,7 @@ again:
         w->rotation.v.y += w->turnX;
         if (w->timer <= 0) {
             w->state = 600;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 600:
@@ -382,7 +382,7 @@ again:
     case 601:
         if (w->timer <= 0) {
             w->state = 10000;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

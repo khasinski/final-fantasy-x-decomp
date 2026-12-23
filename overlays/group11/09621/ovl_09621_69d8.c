@@ -44,7 +44,7 @@ again:
         break;
     case 12:
         w->state = 10000;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000: {
         u32 finished = w->glow.flags & 4;
 

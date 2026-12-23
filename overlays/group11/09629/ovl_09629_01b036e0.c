@@ -57,7 +57,7 @@ retry:
                 o->state = 1;
             } else {
                 o->state = 50;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
@@ -72,7 +72,7 @@ retry:
                 o->fB0 = 1.0f;
                 o->fB4 = 1.0f;
                 o->state = 10;
-                goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
@@ -82,7 +82,7 @@ retry:
     case 11:
         if (o->timer <= 0) {
             o->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

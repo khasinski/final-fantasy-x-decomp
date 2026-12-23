@@ -123,7 +123,7 @@ again:
             o->flash.targetColor.w = o->flash.targetColor.x = o->flash.targetColor.y = o->flash.targetColor.z = 0.0f;
             ego_flash_start_fade_and_detach(&o->flash, 0.05f, 1);
             o->state = 10;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -152,7 +152,7 @@ again:
     case 13:
         if (o->timer <= 0) {
             o->state = 10000;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

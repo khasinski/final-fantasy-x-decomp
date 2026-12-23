@@ -24,7 +24,7 @@ loop:
     case 2:
         if (burst->part.flags & 4) {
             burst->state = 10000;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

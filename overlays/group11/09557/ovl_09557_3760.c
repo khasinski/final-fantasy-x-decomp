@@ -63,7 +63,7 @@ loop:
         ego_se_start(&w->casterSe, 0);
         camisade_cindy_anim_start(&w->motion, &w->caster, &w->position, &w->start);
         w->state = 10;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10:
         camisade_charge_burst_start(&w->chargeBurst, &w->start, &w->rotation);
@@ -75,7 +75,7 @@ loop:
             break;
         }
         w->state = 30;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 30:
         w->velocity.base.v.y = -10.0f;
@@ -92,7 +92,7 @@ loop:
             break;
         }
         w->state = 20;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
         w->motion.state = 30;
@@ -130,7 +130,7 @@ loop:
         ego_se_init(&w->landingSe, &D_01B00A28, &D_01B00800, &w->position, D_01B00640, 2);
         ego_se_start(&w->landingSe, 0);
         w->state = 60;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 60:
         w->motion.state = 10000;
@@ -144,7 +144,7 @@ loop:
         light_set_target(&D_01B00AB0, 1.0f);
         ego_bg_val_start_fade_with_threshold(&D_01B00AB0, 0, 0.02f, 1.0f);
         w->state = 10000;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10000:
         if (w->motion.state & 20000) {

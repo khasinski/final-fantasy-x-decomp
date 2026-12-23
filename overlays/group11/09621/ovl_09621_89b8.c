@@ -74,7 +74,7 @@ again:
         ego_std_mat_init(&w->rightFrame, &D_01B00BB0, &D_01B00970, &w->right.node, &D_01B00940, &w->handScale);
         ego_part_init(&w->rightGlow, &D_01B00BF0, &w->rightFrame, D_01B17EB4, &D_01B17E88, 6);
         w->state = 20;
-        goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 20:
         w->timer = 110;
         w->state++;
@@ -96,7 +96,7 @@ again:
             ego_bg_val_l_init(&w->light, &D_01B00BF0);
             screen_shake_start(w->shake, 1.0f, 2.0f, 4.0f, 8.0f, 1.0f, 0.0f, 15.0f, 0);
             w->state = 40;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 40:
@@ -114,7 +114,7 @@ again:
             w->position.v.w = 1.0f;
             jecht_shot_impact_burst_start(&w->burst, &w->bodyFrame, &w->position);
             w->state = 30;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 30:
@@ -153,7 +153,7 @@ again:
             ego_part_init(&w->effect, &D_01B00BF0, &w->effectFrame, D_01B17EB4, &D_01B17E88, 3);
             jecht_shot_meteor_start(&w->meteor, &w->footBone.base, &w->bodyFrame, w->shake);
             w->state = 50;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 50:
@@ -166,7 +166,7 @@ again:
         if (D_01B00D20.state >= 410) {
             ego_part_set_active(&w->effect, 1);
             w->state = 60;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 60:
@@ -286,7 +286,7 @@ again:
     case 66:
         if (w->timer <= 0) {
             w->state = 10000;
-            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

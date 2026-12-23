@@ -29,7 +29,7 @@ loop:
     case 1:
         if (missile->rotation.v.x <= 0x4000) {
             missile->state = 0x10;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -45,7 +45,7 @@ loop:
             break;
         }
         missile->state = 0x20;
-        goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 0x20:
         ego_chr_get_optpos17(missile->target, &missile->targetPos);
@@ -70,7 +70,7 @@ loop:
         sceVu0Normalize(&direction, &missile->velocity.v);
         if (sceVu0InnerProduct(&toTarget, &direction) < 0.0f || length <= 15.0f) {
             missile->state = 0x50;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         {
             float turn = missile->turn;
@@ -105,7 +105,7 @@ loop:
         if (missile->timer <= 0) {
             missile->trail.state = 0x1000;
             missile->state = 0x1000;
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

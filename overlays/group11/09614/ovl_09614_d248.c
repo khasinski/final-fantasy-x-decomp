@@ -850,7 +850,7 @@ retry:
             EgoNdPart_free(&m94);
             s->timer = 0;
             s->state = 50;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
@@ -861,19 +861,19 @@ retry:
         s->state++;
     case 52:
         s->state = 40;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 40:
         if (op_oef2_tex_clut_cue_check(2) == 0) {
             s->state++;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 
     case 41:
         s->timer = 0;
         s->state = 70;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 70:
         if (s->timer >= 34) {
@@ -1074,7 +1074,7 @@ retry:
         n->vector[2] -= s->zStep;
         if (s->timer >= 30) {
             s->state = 90;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }
@@ -1335,7 +1335,7 @@ retry:
     case 96:
         if (s->timer >= 125) {
             s->state = 10000;
-            goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

@@ -26,7 +26,7 @@ again:
     case 2:
         if (MsEffectCheckMotion(w->actor->id)) {
             w->state = 30;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 30:
@@ -44,7 +44,7 @@ again:
         if (MsEffectCheckMotion(w->actor->id)) {
             ego_chr_set_hide(w->actor, 1);
             w->state = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10:
@@ -97,7 +97,7 @@ again:
         if (MsEffectCheckMotion(w->actor->id)) {
             ego_chr_set_hide(w->actor, 1);
             w->state = 10000;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

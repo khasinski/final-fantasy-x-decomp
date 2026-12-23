@@ -16,7 +16,7 @@ top:
             break;
         }
         s->state = 0x2710;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x2710:
         if ((s->part.flags & 4) != 0) {
             ego_std_mat_detach(&s->transform);

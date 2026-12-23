@@ -18,7 +18,7 @@ top:
             break;
         }
         s->state = 0x1E;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x1E:
         s->timer = 0x28;
         s->state++;
@@ -29,7 +29,7 @@ top:
         s->pulses = 0x10;
         s->timer = 0;
         s->state++;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0x20:
         if (s->draw.lightLevel != 0) {
             s->draw.lightLevel -= 0x20;
@@ -50,7 +50,7 @@ top:
             break;
         }
         s->state = 0xA;
-        goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 0xA:
         s->timer = 0x14;
         s->state++;

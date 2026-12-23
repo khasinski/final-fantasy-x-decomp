@@ -41,7 +41,7 @@ retry:
         break;
     case 3:
         o->state = 10000;
-        goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10000:
         ego_task_unlink(call->task);
         o->state = 20000;
