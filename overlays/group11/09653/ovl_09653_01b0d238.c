@@ -5,7 +5,7 @@
 
 extern EgoClass g_vtbl_d238; /* EgoGrpPos */
 
-void ovl_09653_01b0d238(EgoIter *visit)
+void EgoThLine_visit(EgoIter *visit)
 {
     UpdateParticleTracker(visit);
 }
@@ -15,7 +15,7 @@ typedef struct {
     EgoNode *child;
 } AppendChild;
 
-void ovl_09653_01b0d320(AppendChild *message)
+void EgoThLine_append_child(AppendChild *message)
 {
     EgoNode *parent = message->parent;
     EgoNode *child = message->child;
@@ -27,7 +27,7 @@ void ovl_09653_01b0d320(AppendChild *message)
     child->parent = parent;
 }
 
-void ovl_09653_01b0d358(ParticleTracker **tracker)
+void EgoThLine_detach(ParticleTracker **tracker)
 {
     EgoNode *n = &(*tracker)->node;
     EgoNode *p = n->parent;
@@ -49,7 +49,7 @@ void ovl_09653_01b0d358(ParticleTracker **tracker)
     }
 }
 
-void ovl_09653_01b0d3c0(GroupPositionInit *init)
+void EgoGrpPos_init(GroupPositionInit *init)
 {
     EgoLinkChild(&init->object->node, init->parent);
     init->object->group = init->group;

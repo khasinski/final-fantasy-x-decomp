@@ -35,7 +35,7 @@ void func_01B04A38(void *m);
 void func_01B04BE0(void *m);
 void func_01B04AD8(void *m);
 
-void func_01B03200(CtorArg3200 *a0)
+void EgoChrs_init(CtorArg3200 *a0)
 {
     struct {
         u8 *item;
@@ -79,7 +79,7 @@ void func_01B03200(CtorArg3200 *a0)
     }
 }
 
-void func_01B03308(EgoChrs **a0)
+void EgoChrs_cleanup(EgoChrs **a0)
 {
     u8 *m0;
     u8 *m1;

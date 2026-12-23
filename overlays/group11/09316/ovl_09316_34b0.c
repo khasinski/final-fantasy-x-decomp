@@ -40,12 +40,12 @@ void func_01B03308(void *m);
 void EgoNode_detach(void *m);
 void func_01B03538(void *m);
 
-void func_01B034B0(EgoChrDraw **a0)
+void EgoChrDraw_mark_done(EgoChrDraw **a0)
 {
     (*a0)->flags |= 1;
 }
 
-void func_01B034C8(CtorArg34C8 *a0)
+void EgoChrDraw_init(CtorArg34C8 *a0)
 {
     EgoChrDraw *s = a0->self;
     EgoChrDraw *p = a0->parent;
@@ -76,7 +76,7 @@ void func_01B03538(void *m)
     (void)m;
 }
 
-void func_01B03540(UpdArg3540 *a0)
+void EgoChrDraw_visit(UpdArg3540 *a0)
 {
     void *m0;
     void *m1;

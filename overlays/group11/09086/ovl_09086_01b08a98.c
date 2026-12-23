@@ -59,7 +59,7 @@ extern u8 *D_01B00048;
 extern float D_01B00AC0[4][4];
 
 
-void func_01B08A98(Ovl09086BCtx *arg0) {
+void EgdBlur2_visit(Ovl09086BCtx *arg0) {
     float mat[4][4];            /* 0x00 */
     BlurParams3D p;             /* 0x40 */
     float proj[4];              /* 0x90 */

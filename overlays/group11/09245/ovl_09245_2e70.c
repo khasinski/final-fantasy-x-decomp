@@ -73,8 +73,8 @@ extern u8 D_01B01F50[];
 extern u8 D_01B020B0[];
 
 extern void MsEffectSetSpeed(int, int);
-extern void func_01B042B0(void *);
-extern void func_01B044D0(void *);
+extern void EgoChrDraw_mark_done(void *);
+extern void EgoShake_start(void *);
 extern void func_01B091B8(void *);
 extern void func_01B0B728(void *);
 extern void func_01B0B760(void *);
@@ -187,7 +187,7 @@ retry:
             sc.c44d0.f10 = 10.0f;
             sc.c44d0.f14 = 20.0f;
             sc.c44d0.w18 = 1;
-            func_01B044D0(&sc.c44d0);
+            EgoShake_start(&sc.c44d0);
 
             sc.c6.p00 = D_01B020B0;
             sc.c6.p04 = D_01B00A48;
@@ -239,7 +239,7 @@ retry:
     case 10001:
         if (ctx->timer >= 24) {
             p30 = D_01B02050;
-            func_01B042B0(&p30);
+            EgoChrDraw_mark_done(&p30);
             p34 = arg->p00;
             EgoListItm_unlink(&p34);
         }

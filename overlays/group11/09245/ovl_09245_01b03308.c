@@ -64,7 +64,7 @@ extern u8 D_01B01710[];
 float MsGetChrHeight(s32);
 float MsGetChrBtlPosHeight(s32);
 void func_01B02E70(void *);
-void func_01B042C8(void *);
+void EgoChrDraw_init(void *);
 void func_01B05650(void *);
 void func_01B05768(void *);
 void func_01B05848(void *);
@@ -91,7 +91,7 @@ typedef struct {
 DEF_CALL3(EgoTask_init)
 DEF_CALL2(EgoTaskTag_push_back)
 DEF_CALL2(func_01B05B20)
-DEF_CALL4(func_01B042C8)
+DEF_CALL4(EgoChrDraw_init)
 DEF_CALL2(func_01B08CE8)
 DEF_CALL2(func_01B05B90)
 DEF_CALL2(func_01B091B8)
@@ -125,7 +125,7 @@ void func_01B03308(Ovl09245Task *a0, EgoChr *a1, Ovl09245Table_09245_01b03308 *a
         call_func_01B05768(&a2->entries[i], 0xFF);
     }
 
-    call_func_01B042C8(D_01B02050, D_01B00A68, a2, (void *)0xFF);
+    call_EgoChrDraw_init(D_01B02050, D_01B00A68, a2, (void *)0xFF);
     call_func_01B08CE8(D_01B01260.f30, D_01B00A30.f18);
     call_func_01B05B90(a1, &D_01B01260.f50);
     D_01B01260.f5C = 1.0f;

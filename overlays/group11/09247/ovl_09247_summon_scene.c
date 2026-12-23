@@ -80,10 +80,10 @@ extern Child_09247_summon_scene D_01B0F790[16];
 extern VectorNode_09247_summon_scene D_01B01410[3];
 extern Light D_01B00CE0;
 extern ColorTransition D_01B00C80;
-extern void func_01B04B00(void *), func_01B06670(void *), func_01B0A0C8(void *), func_01B0A598(void *),
-    func_01B06600(void *), func_01B05058(void *), func_01B0CB40(void *), func_01B0CB08(void *),
+extern void EgoChrs_init(void *), func_01B06670(void *), func_01B0A0C8(void *), func_01B0A598(void *),
+    func_01B06600(void *), EgoShake_init(void *), func_01B0CB40(void *), func_01B0CB08(void *),
     func_01B09410(void *), EgoBgVal_start_fade(void *), func_01B0B250(void *), func_01B0D3B0(void *),
-    func_01B05E90(void *), func_01B04DC8(void *), func_01B06280(void *), func_01B04FF8(void *),
+    func_01B05E90(void *), func_01B04DC8(void *), func_01B06280(void *), EgoShake_start(void *),
     func_01B04128(void *), EgoFlash_init(void *), EgoFlash_start_fade(void *), EgoFlash_start_fade_and_detach(void *),
     EgoBgVal_start_fade_with_threshold(void *), func_01B04DB0(void *), EgoListItm_unlink(void *);
 extern void func_01B02970(void *, Actor *);
@@ -102,7 +102,7 @@ DEF_CALL1(EgoListItm_unlink)
 DEF_CALL2(func_01B0A0C8)
 DEF_CALL2(func_01B0A598)
 DEF_CALL2(func_01B06600)
-DEF_CALL2(func_01B05058)
+DEF_CALL2(EgoShake_init)
 DEF_CALL2(func_01B09410)
 DEF_CALL2(EgoFlash_init)
 
@@ -113,7 +113,7 @@ static __inline__ void start_group(Group_09247_summon_scene *group, void *parent
     m[1].p = parent;
     m[2].i = actor;
     m[3].i = mode;
-    func_01B04B00(m);
+    EgoChrs_init(m);
 }
 
 static __inline__ void start_actor(Actor *actor, void *parent, int id, u8 flags)
@@ -237,7 +237,7 @@ static __inline__ void shake(void *node, float a, float b, float c, float d, flo
     m[4].f = d;
     m[5].f = e;
     m[6].i = mode;
-    func_01B04FF8(m);
+    EgoShake_start(m);
 }
 
 static __inline__ void blend_color(ColorTransition *transition, float step, int repetitions)
@@ -335,7 +335,7 @@ void func_01B02F90(Update_09247_summon_scene *update)
         D_01B01410[1].value[1] -= 0.2f;
         call_func_01B0A598(rotation, D_01B00C38);
         call_func_01B06600(&D_01B01370, angle);
-        call_func_01B05058(D_01B01300, D_01B00C58);
+        call_EgoShake_init(D_01B01300, D_01B00C58);
         start_sound(&D_01B01990[2], D_01B00C38, D_01B00A10, D_01B00980, D_01B00848, 2);
         play_sound(&D_01B01990[2], 0);
         call_func_01B09410(&D_01B00CE0, D_01B00C58);

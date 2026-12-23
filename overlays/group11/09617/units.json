@@ -180,7 +180,7 @@
     "functions": 1,
     "syms": {
       "func_01B05F08": "0x01B05F08",
-      "func_01B04490": "0x01B04490",
+      "EgoChrDraw_init": "0x01B04490",
       "func_01B0C310": "0x01B0C310",
       "EgoOptpos_init": "0x01B09178",
       "func_01B03168": "0x01B03168",
@@ -197,7 +197,7 @@
       "func_001C5E90": "0x001C5E90",
       "EgoNdPart_free": "0x01B0DB88",
       "func_01B0DA80": "0x01B0DA80",
-      "func_01B04478": "0x01B04478",
+      "EgoChrDraw_mark_done": "0x01B04478",
       "func_01B060B0": "0x01B060B0",
       "func_01B05FA8": "0x01B05FA8",
       "EgoListItm_unlink": "0x01B0EA88",

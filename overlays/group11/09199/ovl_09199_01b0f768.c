@@ -1,6 +1,6 @@
 #include "particle_tracker.h"
 
-void func_01B0F768(ParticlePositionQuery *a)
+void EgoThCst_sample_pos(ParticlePositionQuery *a)
 {
     ParticleNode *o = a->particle;
     ParticlePath *path = o->pathState.path;

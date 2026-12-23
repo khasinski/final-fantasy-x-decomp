@@ -12,7 +12,7 @@ typedef struct ObjA780 {
 
 extern void func_01B0AB78(EgoIter *);
 extern void ego_vec3_scale(void *, void *, float);
-extern void func_01B0AC00(void *, void *, void *);
+extern void vu0_vec3_sub(void *, void *, void *);
 
 void func_01B0A780(register EgoIter *s0)
 {
@@ -34,7 +34,7 @@ void func_01B0A780(register EgoIter *s0)
         v[1] = v[1] - o->f38;
         t = v[1] / o->v[1];
         ego_vec3_scale(w, o->v, t);
-        func_01B0AC00(v, o->v, w);
+        vu0_vec3_sub(v, o->v, w);
         k = -o->f30;
         o->v[1] = w[1] * k;
         v[1] = o->f38 + w[1] * k;

@@ -39,7 +39,7 @@ extern float D_01B1B6E8;
 
 extern void func_01B0A880(void *, void *);
 extern void func_01B0ACA8(void *, void *);
-extern void func_01B0D3C0(GroupPositionInit *);
+extern void EgoGrpPos_init(GroupPositionInit *);
 extern void EgoCam_set_eye_src(CameraTarget *);
 extern void EgoCam_set_target_src(CameraTarget *);
 extern void EgoCam_set_target_damp(CameraValue *);
@@ -201,7 +201,7 @@ static inline void initGroupPosition(GroupPosition *object, EgoNode *parent, Tar
     message.object = object;
     message.parent = parent;
     message.group = group;
-    func_01B0D3C0(&message);
+    EgoGrpPos_init(&message);
 }
 
 static inline void call_15010(SceneTranslation *node, void *parent, ComponentTransformNode *source) {

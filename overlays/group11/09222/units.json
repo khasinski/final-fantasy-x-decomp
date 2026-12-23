@@ -46,7 +46,7 @@
     "functions": 1,
     "syms": {
       "ego_vec3_scale": "0x01B089B8",
-      "func_01B08A60": "0x01B08A60",
+      "vu0_vec3_sub": "0x01B08A60",
       "func_01B08BD8": "0x01B08BD8"
     },
     "container_layouts": [
@@ -56,7 +56,7 @@
         "text_end": "0x01B088E8",
         "syms": {
           "ego_vec3_scale": "0x01B089B8",
-          "func_01B08A60": "0x01B08A60",
+          "vu0_vec3_sub": "0x01B08A60",
           "func_01B08BD8": "0x01B08BD8"
         }
       },
@@ -66,7 +66,7 @@
         "text_end": "0x01B08978",
         "syms": {
           "ego_vec3_scale": "0x01B08A48",
-          "func_01B08A60": "0x01B08AF0",
+          "vu0_vec3_sub": "0x01B08AF0",
           "func_01B08BD8": "0x01B08C68"
         }
       }
@@ -88,7 +88,7 @@
     "syms": {
       "func_01B07FD8": "0x01B07FD8",
       "func_01B08A00": "0x01B08A00",
-      "func_01B08A60": "0x01B08A60",
+      "vu0_vec3_sub": "0x01B08A60",
       "EgoNode_attach": "0x01B08AA0",
       "ego_vec_angle_xz": "0x01B0EB20"
     },
@@ -100,7 +100,7 @@
         "syms": {
           "func_01B07FD8": "0x01B07FD8",
           "func_01B08A00": "0x01B08A00",
-          "func_01B08A60": "0x01B08A60",
+          "vu0_vec3_sub": "0x01B08A60",
           "EgoNode_attach": "0x01B08AA0",
           "ego_vec_angle_xz": "0x01B0EB20"
         }
@@ -112,7 +112,7 @@
         "syms": {
           "func_01B07FD8": "0x01B08068",
           "func_01B08A00": "0x01B08A90",
-          "func_01B08A60": "0x01B08AF0",
+          "vu0_vec3_sub": "0x01B08AF0",
           "EgoNode_attach": "0x01B08B30",
           "ego_vec_angle_xz": "0x01B0EBB0"
         }

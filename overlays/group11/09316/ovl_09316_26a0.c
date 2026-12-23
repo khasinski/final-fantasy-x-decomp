@@ -51,9 +51,9 @@ extern void *D_01B0E15C;
 extern int D_01B018C8;
 
 extern void func_01B024C0(void *, void *, void *);
-extern void func_01B03200(void *);
-extern void func_01B034B0(void *);
-extern void func_01B034C8(void *);
+extern void EgoChrs_init(void *);
+extern void EgoChrDraw_mark_done(void *);
+extern void EgoChrDraw_init(void *);
 extern void func_01B04258(void *);
 extern void func_01B07CA8(void *);
 extern void func_01B07D30(void *);
@@ -99,7 +99,7 @@ again:
             p10 = (void *)0x10;
             args.parent = p908;
             args.pC = p10;
-            func_01B03200(a0);
+            EgoChrs_init(a0);
         }
         for (i = 0; i < p950->count; i++) {
             if (p950->entries[i].actor == *D_01B00540) {
@@ -127,7 +127,7 @@ again:
             args.pC = pff;
             __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             args.p8 = p950;
-            func_01B034C8(a0);
+            EgoChrDraw_init(a0);
             args.p8 = st->node;
             args.node = p1460;
             args.parent = p908_s0;
@@ -332,7 +332,7 @@ again:
     case 10000:
         if (D_01B018C8 & 4) {
             detach = D_01B00E80;
-            func_01B034B0(&detach);
+            EgoChrDraw_mark_done(&detach);
             MsEffectEndMotion(D_01B00530, 0);
             release = &arg0->task->link;
             EgoListItm_unlink(&release);

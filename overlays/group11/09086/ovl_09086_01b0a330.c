@@ -135,7 +135,7 @@ static inline void update_base(Ovl09086Ctx_09086 *ctx)
     }
 }
 
-void func_01B0A330(Ovl09086Ctx_09086 *ctx)
+void EgoCamMat_visit(Ovl09086Ctx_09086 *ctx)
 {
     float v0[4];
     float v10[4];

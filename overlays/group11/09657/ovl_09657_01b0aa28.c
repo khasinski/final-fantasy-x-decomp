@@ -40,7 +40,7 @@ extern u8 D_01B08100_d[];
 extern float D_01B1B3F8;
 
 
-extern void func_01B0CF90(void *);
+extern void EgoGrpPos_init(void *);
 extern void func_01B0D438(void *);
 extern void EgoCam_set_eye_src(void *);
 extern void EgoCam_set_target_src(void *);
@@ -236,7 +236,7 @@ void func_01B0AA28(ControllerTask *a0)
                     frame.u.m0.p[0] = r2_5_1;
                     m->p[1] = c_r2;
                     frame.u.m0.p[2] = r2_6_1;
-                    func_01B0CF90(m);
+                    EgoGrpPos_init(m);
                 }
 
                 {

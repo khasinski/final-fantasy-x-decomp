@@ -27,7 +27,7 @@ typedef struct {
 
 extern void func_01B08BD8(Msg8660 *);
 extern void ego_vec3_scale(void *, void *, float);
-extern void func_01B08A60(void *, void *, void *);
+extern void vu0_vec3_sub(void *, void *, void *);
 
 void func_01B08660(register Msg8660 *s0)
 {
@@ -53,7 +53,7 @@ void func_01B08660(register Msg8660 *s0)
             t30 = f38 / n->vy;
             n->vy = n->vy * -f34;
             ego_vec3_scale(v20, &n->vx, t30);
-            func_01B08A60(v10, &n->vx, v20);
+            vu0_vec3_sub(v10, &n->vx, v20);
             f34 = n->f34;
             v10[0] = v10[0] + (p->vx + v20[0] * f34);
             v10[1] = v10[1] + n->f3C;

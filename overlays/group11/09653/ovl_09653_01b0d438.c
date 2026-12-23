@@ -32,7 +32,7 @@ typedef struct {
 extern u8 g_01b00a50[];
 extern void fn_01b0d5d0(void *);
 
-void ovl_09653_01b0d438(CtxD438 *a0) {
+void EgoGrpPos_visit(CtxD438 *a0) {
     CtxD438 sub;
     void *msg[3];
     NodeD438 *s2 = a0->node;
@@ -66,7 +66,7 @@ void ovl_09653_01b0d438(CtxD438 *a0) {
     }
 }
 
-void ovl_09653_01b0d530(ArgD438 *a0) {
+void EgoGrpPos_push_front(ArgD438 *a0) {
     NodeD438 *v0 = a0->obj;
     NodeD438 *a1 = a0->child;
     a1->prev = v0;
@@ -77,7 +77,7 @@ void ovl_09653_01b0d530(ArgD438 *a0) {
     a1->parent = v0;
 }
 
-void ovl_09653_01b0d568(ArgD438 *a0) {
+void EgoGrpPos_detach(ArgD438 *a0) {
     NodeD438 *n = a0->obj;
     NodeD438 *p = n->parent;
     if (p != 0) {

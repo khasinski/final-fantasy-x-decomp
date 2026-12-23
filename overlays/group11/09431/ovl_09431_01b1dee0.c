@@ -51,7 +51,7 @@ extern void *D_01B00640;
 extern int D_01B00734;
 extern s8 MsEffectGetTargetFlag(unsigned char);
 extern int MsGetChrBtlPos(int, float *);
-extern void func_01B22798(void *), EgoTgts_init(void *), func_01B1ECC0(void *), func_01B25538(void *),
+extern void func_01B22798(void *), EgoTgts_init(void *), EgoShake_init(void *), func_01B25538(void *),
     EgoBgVal_start_fade(void *), EgoBonePos_init(void *), func_01B2B428(void *), func_01B2B3F0(void *),
     EgoBgVal_start_fade_with_threshold(void *), func_01B1EF20(void *), effect_clear_screen_offset(void *), EgoRing_detach(void *),
     func_01B212F8(void *), func_01B22940(void *), func_01B22838(void *), EgoListItm_unlink(void *);
@@ -106,7 +106,7 @@ static __inline__ void start_group(void *object, void *parent)
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 
-DEF_CALL2(func_01B1ECC0)
+DEF_CALL2(EgoShake_init)
 DEF_CALL2(func_01B2B3F0)
 DEF_CALL1(func_01B1EF20)
 DEF_CALL1(effect_clear_screen_offset)
@@ -219,7 +219,7 @@ loop:
         FadeTarget_09431_01b1dee0 *fade;
         start_scene(D_01B00C10, D_01B00B08);
         start_group(w->actor, D_01B00B08);
-        call_func_01B1ECC0(w->motion, D_01B00B28);
+        call_EgoShake_init(w->motion, D_01B00B28);
         call_func_01B25538(&D_01B00B50, D_01B00B28);
         fade = &D_01B00B50;
         fade_in(fade, 0.03f, 0.5f);

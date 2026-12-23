@@ -14,7 +14,7 @@ typedef struct {
     void *p08;
 } ArgDE30;
 
-void func_01B0DE30(ArgDE30 *a)
+void EgoGrpPos_init(ArgDE30 *a)
 {
     ObjDE30 *o = a->obj;
     EgoNode *p = a->parent;

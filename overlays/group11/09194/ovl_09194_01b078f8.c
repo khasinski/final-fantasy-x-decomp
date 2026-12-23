@@ -39,7 +39,7 @@ extern void EgoTaskTag_run_tasks(Msg78F8B *);
 extern void func_01B127C8(Msg78F8 *);
 extern void EgoCtrl_visit(Msg78F8 *);
 
-int func_01B078F8(void)
+int ego_effect_tick_tasks_first(void)
 {
     Msg78F8 m0;
     Msg78F8B m1;

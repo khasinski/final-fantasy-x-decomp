@@ -70,11 +70,11 @@ int MsSetDamage(int a, int v, int z);
 
 void func_01B02C90(void *, void *, void *);
 void func_01B03308(void *, void *, void *, void *);
-void func_01B044D0(void *);
-void func_01B04530(void *);
+void EgoShake_start(void *);
+void EgoShake_init(void *);
 void effect_clear_screen_offset(void *);
 void EgoNode_detach(void *);
-void func_01B04930(void *);
+void EgoChrs_init(void *);
 void func_01B05A08(void *);
 void func_01B05AE8(void *);
 void func_01B05C38(void *);
@@ -196,7 +196,7 @@ retry:
                 st.m4930.c = D_01B00670;
                 st.m4930.d = (void *)0x10;
                 st.m4930.a = pA90;
-                func_01B04930(&st.m4930);
+                EgoChrs_init(&st.m4930);
             }
             count = pA90->count;
             for (i = 0; i < count; i++) {
@@ -269,7 +269,7 @@ retry:
 
                 st.p[0] = D_01B00FC0;
                 st.p[1] = D_01B00A68;
-                func_01B04530(st.p);
+                EgoShake_init(st.p);
                 ctx->state = 10;
             }
         }
@@ -562,7 +562,7 @@ retry:
                         m44->f = f10;
                         m44->c = f1;
                         st.s10.u10.m44d0.g = 0;
-                        func_01B044D0(a0);
+                        EgoShake_start(a0);
                     }
                 }
                 {

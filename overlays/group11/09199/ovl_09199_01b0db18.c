@@ -39,7 +39,7 @@ extern void func_01B16E20(MsgDB18 *);
 extern void EgoTaskTag_run_tasks(MsgDB18B *);
 extern void EgoCtrl_visit(MsgDB18 *);
 
-int func_01B0DB18(void)
+int ego_effect_tick(void)
 {
     MsgDB18 m0;
     MsgDB18B m1;

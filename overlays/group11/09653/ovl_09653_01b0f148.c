@@ -41,7 +41,7 @@ typedef struct {
 } ArgF148;
 
 
-void ovl_09653_01b0f148(CtxF148 *a0) {
+void EgoThTgt_visit(CtxF148 *a0) {
     CtxF148 sub1;
     CtxF148 sub2;
     NodeF148 *s2 = a0->node;
@@ -81,7 +81,7 @@ void ovl_09653_01b0f148(CtxF148 *a0) {
     }
 }
 
-void ovl_09653_01b0f258(ArgF148 *a0) {
+void EgoThTgt_push_front(ArgF148 *a0) {
     NodeF148 *v0 = a0->obj;
     NodeF148 *a1 = a0->parent;
     a1->prev = v0;
@@ -92,7 +92,7 @@ void ovl_09653_01b0f258(ArgF148 *a0) {
     a1->parent = v0;
 }
 
-void ovl_09653_01b0f290(ArgF148 *a0) {
+void EgoThTgt_detach(ArgF148 *a0) {
     NodeF148 *n = a0->obj;
     NodeF148 *p = n->parent;
     if (p != 0) {

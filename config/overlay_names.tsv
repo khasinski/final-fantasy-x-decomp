@@ -1353,3 +1353,31 @@ overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01CB0	vu0_ftoi4_xy	Identi
 overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01CC8	effect_debug_draw_line_3d	Subdivides a 3D line into 8 segments, projects and clips via sceVu0ClipScreen, and draws visible segments with effect_debug_draw_line_3d_gs
 overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01E78	effect_debug_draw_axis_cross	Draws +/-50 X/Y/Z axis debug lines around SHARED_S1 via shared/func_01B04028_09142.inc.c
 overlays/group11/09541/ovl_09541_shared_1fa8.c	func_01B01FA8	effect_debug_print_vec4_array	Prints n rows of 4 floats via func_002EF240
+overlays/group11/09086/ovl_09086_01b0a330.c	func_01B0A330	EgoCamMat_visit	EgoCamMat::visit (docs/ego-methods.tsv): updates camera-oriented EgoStdMat transform matrix from camera/parent/target nodes
+overlays/group11/09086/ovl_09086_01b08a98.c	func_01B08A98	EgdBlur2_visit	EgdBlur2::visit (docs/ego-methods.tsv): visits children and submits fullscreen GS blur overlay passes
+overlays/group11/09086/ovl_09086_01b10738.c	func_01B10738	EgoSumVec_visit	EgoSumVec::visit (same 4 containers as EgoSumVec): visits operand nodes p30 and p34 and stores sceVu0AddVector(v20, p30->v20, p34->v20)
+overlays/group11/09194/ovl_09194_01b078f8.c	func_01B078F8	ego_effect_tick_tasks_first	Variant of ego_effect_tick that runs EgoTaskTag_run_tasks before visiting the root EgoCtrl tree
+overlays/group11/09194/ovl_09194_01b087d0.c	ovl_09194_01b087d0	EgoLookAng_visit	EgoLookAng::visit (docs/ego-methods.tsv): computes look-at pitch/yaw from src0-src1 vector and lerps parent Euler angles by rate
+overlays/group11/09199/ovl_09199_01b0db18.c	func_01B0DB18	ego_effect_tick	Identical body to ego_effect_tick: syncs camera/pause, visits root EgoCtrl, runs EgoTaskTag tasks, visits two EgoCtrl trees, calls MsEffectTerminate when done
+overlays/group11/09199/ovl_09199_01b0de30.c	func_01B0DE30	EgoGrpPos_init	Initializes EgoGrpPos node with g_vt_de30 (EgoGrpPos), links into parent, and stores target group pointer p30
+overlays/group11/09199/ovl_09199_01b0dea8.c	func_01B0DEA8	EgoGrpPos_visit	EgoGrpPos::visit (docs/ego-methods.tsv): visits children and updates position from target group
+overlays/group11/09199/ovl_09199_01b0f768.c	func_01B0F768	EgoThCst_sample_pos	Samples EgoThCst ParticlePath position at sampleTime/samplePeriod, clamping to lastSample and setting atEnd
+overlays/group11/09199/ovl_09199_01b0f8c0.c	func_01B0F8C0	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv): visits children and updates thunderbolt caster path control points
+overlays/group11/09653/ovl_09653_01b0d238.c	ovl_09653_01b0d238	EgoThLine_visit	EgoThLine::visit (same address as ovl_09199_01b0dca8.c:EgoThLine_visit): calls UpdateParticleTracker
+overlays/group11/09653/ovl_09653_01b0d238.c	ovl_09653_01b0d320	EgoThLine_append_child	Appends child EgoNode to tail of parent doubly-linked child list and increments parent->count
+overlays/group11/09653/ovl_09653_01b0d238.c	ovl_09653_01b0d358	EgoThLine_detach	Unlinks EgoNode from its parent doubly-linked child list, decrements parent->count, and resets links
+overlays/group11/09653/ovl_09653_01b0d238.c	ovl_09653_01b0d3c0	EgoGrpPos_init	Identical body and address to ovl_09199_01b0de30.c:EgoGrpPos_init: links node into parent, stores group, sets EgoGrpPos klass
+overlays/group11/09653/ovl_09653_01b0d438.c	ovl_09653_01b0d438	EgoGrpPos_visit	Identical body and address to ovl_09199_01b0dea8.c:EgoGrpPos_visit
+overlays/group11/09653/ovl_09653_01b0d438.c	ovl_09653_01b0d530	EgoGrpPos_push_front	Inserts child EgoNode at head of parent doubly-linked child list and increments parent->child_count
+overlays/group11/09653/ovl_09653_01b0d438.c	ovl_09653_01b0d568	EgoGrpPos_detach	Unlinks EgoNode from its parent doubly-linked child list, decrements parent->child_count, and resets links
+overlays/group11/09653/ovl_09653_01b0f148.c	ovl_09653_01b0f148	EgoThTgt_visit	Identical body to ovl_09114_01b11d58.c:EgoThTgt_visit: visits children and f40/f44, copies f40->f20..28, stores f44 pointer in f3C
+overlays/group11/09653/ovl_09653_01b0f148.c	ovl_09653_01b0f258	EgoThTgt_push_front	Inserts child EgoNode at head of parent doubly-linked child list and increments parent->child_count
+overlays/group11/09653/ovl_09653_01b0f148.c	ovl_09653_01b0f290	EgoThTgt_detach	Unlinks EgoNode from its parent doubly-linked child list, decrements parent->child_count, and resets links
+overlays/group11/09245/ovl_09245_01b044d0.c	func_01B044D0	EgoShake_start	Configures EgoShake node range/delta/decay parameters f1C..f2C and sets active bit f30|=1 (and f30|=2 if f18!=0)
+overlays/group11/09245/ovl_09245_01b044d0.c	func_01B04530	EgoShake_init	Initializes EgoShake node with D_01B025B0 (EgoShake), links into parent, and clears f30=0
+overlays/group11/09316/ovl_09316_3200.c	func_01B03200	EgoChrs_init	Initializes EgoChrs node with D_01B01DA0 (EgoChrs), queries MsGetBattleList, and initializes each EgoChr item
+overlays/group11/09316/ovl_09316_3200.c	func_01B03308	EgoChrs_cleanup	EgoChrs class-specific teardown (docs/ego-methods.tsv): iterates s->count EgoChr items invoking cleanup and detach helpers
+overlays/group11/09316/ovl_09316_34b0.c	func_01B034B0	EgoChrDraw_mark_done	Sets (*a0)->flags |= 1 on EgoChrDraw so next EgoChrDraw_visit tears down p1C and detaches the node
+overlays/group11/09316/ovl_09316_34b0.c	func_01B034C8	EgoChrDraw_init	Initializes EgoChrDraw node with D_01B01DC0 (EgoChrDraw), links into parent, and stores p1C and situation f20
+overlays/group11/09316/ovl_09316_34b0.c	func_01B03540	EgoChrDraw_visit	EgoChrDraw::visit (docs/ego-methods.tsv): visits children, calls Ch_DrawMainSituation(f20), and tears down/detaches when flags&1
+overlays/group11/09222/ovl_09222_vector_subtract.c	func_01B08A60	vu0_vec3_sub	Computes 3-component vector difference dst = left - right via OVL_VEC3_SUB

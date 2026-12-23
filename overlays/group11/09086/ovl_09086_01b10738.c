@@ -21,7 +21,7 @@ struct Msg10738 {
 
 extern void func_01B10A30(Msg10738 *);
 
-void func_01B10738(register Msg10738 *s0)
+void EgoSumVec_visit(register Msg10738 *s0)
 {
     func_01B10A30(s0);
     if (!(s0->flags & 1)) {

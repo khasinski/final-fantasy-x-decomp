@@ -47,12 +47,12 @@ extern u8 *MsGetTargetList(int, int *);
 extern s8 MsEffectGetTargetFlag(unsigned char);
 extern void func_01B02F70(void *, void *, void *), func_01B039E0(void *, void *, int),
     func_01B03268(void *, void *, int);
-extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *), func_01B05430(void *),
-    func_01B047C0(void *), func_01B04E48(void *), func_01B097E8(void *), func_01B09CB8(void *),
+extern void EgoChrs_init(void *), func_01B06268(void *), func_01B06A48(void *), EgoShake_init(void *),
+    EgoChrDraw_init(void *), func_01B04E48(void *), func_01B097E8(void *), func_01B09CB8(void *),
     func_01B069D8(void *), func_01B065E8(void *), func_01B06968(void *), func_01B06508(void *),
     func_01B068F8(void *), func_01B068C0(void *), func_01B0A970(void *), func_01B0CAD0(void *),
     func_01B0C260(void *), func_01B0C228(void *), func_01B04DC8(void *), func_01B06658(void *),
-    func_01B06310(void *), func_01B053D0(void *), func_01B06818(void *), func_01B06BF0(void *),
+    func_01B06310(void *), EgoShake_start(void *), func_01B06818(void *), func_01B06BF0(void *),
     func_01B06AE8(void *), EgoListItm_unlink(void *);
 
 /* Each message is built in the frame of an inline helper, so the frames of consecutive calls share
@@ -63,7 +63,7 @@ extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *),
 DEF_CALL1(func_01B06BF0)
 DEF_CALL1(func_01B06AE8)
 DEF_CALL1(EgoListItm_unlink)
-DEF_CALL2(func_01B05430)
+DEF_CALL2(EgoShake_init)
 DEF_CALL2(func_01B04E48)
 static __inline__ void init_transform(void *transform, void *parent)
 {
@@ -108,7 +108,7 @@ static __inline__ void start_collection(void *c, void *parent, int target, int f
     m[1].p = parent;
     m[2].i = target;
     m[3].i = flags;
-    func_01B04B18(m);
+    EgoChrs_init(m);
 }
 
 static __inline__ void show_actor(void *actor, u8 alpha)
@@ -143,7 +143,7 @@ static __inline__ void start_group(void *group, void *parent, void *collection, 
     m[1].p = parent;
     m[2].p = collection;
     m[3].i = alpha;
-    func_01B047C0(m);
+    EgoChrDraw_init(m);
 }
 
 static __inline__ void aim_camera(void *camera, int motion, void *target, float speed)
@@ -273,7 +273,7 @@ static __inline__ void quake(void *camera, int a, float b, float c, float d, flo
     m.f4 = d;
     m.f5 = e;
     m.f6 = f;
-    func_01B053D0(&m);
+    EgoShake_start(&m);
 }
 
 static __inline__ void calc_center(float *dst)
@@ -346,7 +346,7 @@ again:
         }
         center = pos->v;
         start_camera(cameraInit, D_01B009A8, kind, 0);
-        call_func_01B05430(D_01B00F78, D_01B009A8);
+        call_EgoShake_init(D_01B00F78, D_01B009A8);
         start_group(D_01B00F20, D_01B009C8, c, 255);
         call_func_01B04E48(D_01B00F48, D_01B009C8);
         init_transform(pos, D_01B009A8);

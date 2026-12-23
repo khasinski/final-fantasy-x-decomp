@@ -36,7 +36,7 @@ typedef struct {
 
 extern EgoClass D_01B025B0; /* EgoShake */
 
-void func_01B044D0(Msg44D0_09245_01b044d0 *a0)
+void EgoShake_start(Msg44D0_09245_01b044d0 *a0)
 {
     EgoShake *n = a0->node;
 
@@ -51,7 +51,7 @@ void func_01B044D0(Msg44D0_09245_01b044d0 *a0)
     }
 }
 
-void func_01B04530(Msg4530 *a0)
+void EgoShake_init(Msg4530 *a0)
 {
     EgoShake *n = a0->node;
     EgoShake *p = a0->parent;

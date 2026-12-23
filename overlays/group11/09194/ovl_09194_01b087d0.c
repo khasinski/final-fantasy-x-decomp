@@ -32,7 +32,7 @@ struct Ovl09194Ctx87D0 {
 extern float ego_vec_angle_wy(float *v);
 extern float ego_vec_angle_xz(float *v);
 
-void ovl_09194_01b087d0(Ovl09194Ctx87D0 *ctx) {
+void EgoLookAng_visit(Ovl09194Ctx87D0 *ctx) {
     EgoLookAng *node = ctx->node;
 
     if (node->tick == ctx->tick) {

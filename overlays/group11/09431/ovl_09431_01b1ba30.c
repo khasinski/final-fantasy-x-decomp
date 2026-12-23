@@ -279,7 +279,7 @@ static inline void ba30_spawn_ring(int src, float scale)
     m.src = src;
     link->f14 = 20.0f;
     m.f18 = 0;
-    func_01B1EC60(link);
+    EgoShake_start(link);
 }
 
 void func_01B1BA30(MsgBA30 *a0)

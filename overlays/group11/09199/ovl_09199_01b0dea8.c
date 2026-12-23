@@ -33,7 +33,7 @@ typedef struct {
 extern u8 D_01B00A40[];
 extern void func_01B0E040(ArgDEA8 *);
 
-void func_01B0DEA8(MsgDEA8 *a0)
+void EgoGrpPos_visit(MsgDEA8 *a0)
 {
     EgoGrpPos *node = a0->node;
 

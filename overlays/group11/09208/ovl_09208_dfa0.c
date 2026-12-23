@@ -65,14 +65,14 @@ extern void func_01B0CD88(SceneEffectGroup *object, void *firstEffect, void *sec
                           void *firstNode, void *secondNode, void *controller);
 extern void func_01B0FCC8(ParticleTrackerInit *);
 extern void func_01B0FD48(void *);
-extern void func_01B0FE70(void *);
-extern void func_01B0FED8(void *);
+extern void EgoThLine_detach(void *);
+extern void EgoGrpPos_init(void *);
 extern void func_01B11A10(ParticleNodeInit *);
 extern void func_01B11AD0(void *);
 extern void func_01B11CB8(void *);
 extern void EgoThTgt_init(LinkedEffectInit *);
 extern void func_01B11D90(void *);
-extern void func_01B11EE0(void *);
+extern void EgoThTgt_detach(void *);
 extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
@@ -408,7 +408,7 @@ dispatch:
         command.slots[0].pointer = node8c00;
         message->slots[1].pointer = &D_01B00CF0;
         command.slots[2].pointer = source7240;
-        func_01B0FED8(message);
+        EgoGrpPos_init(message);
         {
             r17 = &D_01B00CF0;
             message->transform.parent = r17;
@@ -1106,11 +1106,11 @@ dispatch:
             mA4 = particleObject3;
             func_01B1BFD8(&mA4);
             mA8 = positionEffect0;
-            func_01B0FE70(&mA8);
+            EgoThLine_detach(&mA8);
             mAC = positionEffect0;
             func_01B0FD48(&mAC);
             mB0 = positionEffect1;
-            func_01B0FE70(&mB0);
+            EgoThLine_detach(&mB0);
             mB4 = positionEffect1;
             func_01B0FD48(&mB4);
             mB8 = particle0;
@@ -1122,11 +1122,11 @@ dispatch:
             mC4 = particle1;
             func_01B11AD0(&mC4);
             mC8 = linked0;
-            func_01B11EE0(&mC8);
+            EgoThTgt_detach(&mC8);
             mCC = linked0;
             func_01B11D90(&mCC);
             mD0 = linked1;
-            func_01B11EE0(&mD0);
+            EgoThTgt_detach(&mD0);
             mD4 = linked1;
             func_01B11D90(&mD4);
             frame = object->stateFrames;

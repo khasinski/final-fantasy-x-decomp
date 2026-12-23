@@ -85,7 +85,7 @@ static inline void iter_children(CtxF8C0 *a0)
     a0->f04 = 1;
 }
 
-void func_01B0F8C0(CtxF8C0 *a0)
+void EgoThCst_visit(CtxF8C0 *a0)
 {
     u8 unused[0x40];
     Vec4F vec = D_01B1C180;

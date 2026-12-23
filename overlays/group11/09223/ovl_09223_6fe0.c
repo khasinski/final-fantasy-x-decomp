@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 extern void EgoNode_attach(void *);
-extern void func_01B073C0(void *, void *, void *);
+extern void vu0_vec3_sub(void *, void *, void *);
 extern float func_01B07360(void *);
 extern float ego_vec_angle_xz(void *);
 extern s32 ego_solve_arc_intercept(void *, float, float, float, float, float *, float *);
@@ -33,7 +33,7 @@ void func_01B06FE0(register Arg6FE0 *a0) {
     p0 = a0->unk00;
     p1 = a0->unk04;
     EgoNode_attach(a0);
-    func_01B073C0(v0, a0->unk08, p1->unk20);
+    vu0_vec3_sub(v0, a0->unk08, p1->unk20);
     v0[3] = func_01B07360(v0);
     v1[1] = -ego_vec_angle_xz(v0);
     v0[0] = a0->unk0C;

@@ -174,7 +174,7 @@
     "syms": {
       "func_01B0AB78": "0x01B0AB78",
       "ego_vec3_scale": "0x01B0ABB8",
-      "func_01B0AC00": "0x01B0AC00",
+      "vu0_vec3_sub": "0x01B0AC00",
       "func_01B0A780": "0x01B0A780"
     }
   },

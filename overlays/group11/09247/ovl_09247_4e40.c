@@ -9,7 +9,7 @@ typedef struct {
     int flags;
 } Obj4DB0_09247_4e40;
 
-extern void func_01B04C08(void **);
+extern void EgoChrs_cleanup(void **);
 extern void func_01B04D48(void **);
 extern void func_01B04F90(void **);
 extern void func_01B06710(void **);
@@ -54,7 +54,7 @@ void func_01B04E48(EgoShortVisit *a)
             t2 = obj->p20;
             func_01B04D48(&t2);
             t3 = obj->p20;
-            func_01B04C08(&t3);
+            EgoChrs_cleanup(&t3);
             t4 = obj;
             func_01B04F90(&t4);
             t5 = obj;

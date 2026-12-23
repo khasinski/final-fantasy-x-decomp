@@ -2,7 +2,7 @@
 
 #include "ovl_msg_types.h"
 extern void func_01B05F08(void *);
-extern void func_01B04490(void *);
+extern void EgoChrDraw_init(void *);
 extern void func_01B0C310(void *);
 extern void EgoOptpos_init(void *);
 extern void func_01B03168(void *, void *);
@@ -13,7 +13,7 @@ extern void func_01B02DB0(void *, void *, void *);
 extern void func_01B0D9C0(void *);
 extern void EgoNdPart_free(void *);
 extern void func_01B0DA80(void *);
-extern void func_01B04478(void *);
+extern void EgoChrDraw_mark_done(void *);
 extern void func_01B060B0(void *);
 extern void func_01B05FA8(void *);
 
@@ -67,7 +67,7 @@ typedef struct {
 
 static __inline__ void call_db88(void *p) { void *m = p; EgoNdPart_free(&m); }
 static __inline__ void call_da80(void *p) { void *m = p; func_01B0DA80(&m); }
-static __inline__ void call_4478(void *p) { void *m = p; func_01B04478(&m); }
+static __inline__ void call_4478(void *p) { void *m = p; EgoChrDraw_mark_done(&m); }
 static __inline__ void call_60b0(void *p) { void *m = p; func_01B060B0(&m); }
 static __inline__ void call_5fa8(void *p) { void *m = p; func_01B05FA8(&m); }
 static __inline__ void call_ea88(void *p) { void *m = p; EgoListItm_unlink(&m); }
@@ -138,7 +138,7 @@ retry:
                 ((MsgAA58 *)p)->b = (ObjB *)D_01B00B38;
                 ((MsgAA58 *)p)->d = (ObjD *)0xFF;
                 ((MsgAA58 *)&arg.p)->c = (ObjC *)s2;
-                func_01B04490(p);
+                EgoChrDraw_init(p);
             }
 
             {

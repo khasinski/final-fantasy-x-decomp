@@ -204,7 +204,7 @@ again:
                 msg.eff.f2 = y;
                 msg.eff.f3 = z;
             }
-            func_01B1EC60(updateArgs);
+            EgoShake_start(updateArgs);
             r5.i = obj->index;
 
             if (r5.i == 0) {

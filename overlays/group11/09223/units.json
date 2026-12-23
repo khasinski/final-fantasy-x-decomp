@@ -182,7 +182,7 @@
     "functions": 1,
     "syms": {
       "func_01B07360": "0x01B07360",
-      "func_01B073C0": "0x01B073C0",
+      "vu0_vec3_sub": "0x01B073C0",
       "EgoNode_attach": "0x01B07440",
       "ego_vec_angle_xz": "0x01B0C600",
       "ego_solve_arc_intercept": "0x01B0CE28"
