@@ -850,7 +850,7 @@ int sceCdPowerOff(int *out)
     return r;
 }
 
-int sceCdReadClock(R7Pair *out)
+int sceCdReadClock(void *clock)
 {
     int *recv;
     int r;
@@ -866,7 +866,7 @@ int sceCdReadClock(R7Pair *out)
         SignalSema(g_SceCdSCmdSema);
         return 0;
     }
-    *out = *(R7Pair *)UNCACHED(recv + 1);
+    *(R7Pair *)clock = *(R7Pair *)UNCACHED(recv + 1);
     if (g_SceCdDebugLevel > 0) {
         scePrintf(g_SceCdReadClockCall2Msg);
     }

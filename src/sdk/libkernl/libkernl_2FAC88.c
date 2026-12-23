@@ -1,12 +1,10 @@
 /* tu_371 0x2fac88-0x2fbbe8: medium; unk_2FAC88 (config/tu_map.tsv) */
-#define sceSifExitRpc _hdr_sceSifExitRpc
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 #include "ffx/sif_rpc.h"
-#undef sceSifExitRpc
 
 enum {
     SIF_RPC_END = 0x80000008,

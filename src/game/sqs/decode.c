@@ -168,8 +168,6 @@ float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, in
 }
 
 extern float g_MovieCameraScreenDepth;
-void MsCameraMatrix(void *a, void *b, void *c, void *d, float f);
-void MsSetCameraMatrix(float f, s32 a, void *b, void *c, void *d, void *e);
 void yiRenderEnable(int a);
 void yiSetOverrideMatrix(void *a, void *b);
 

@@ -35,7 +35,7 @@ int _printf_r(W11Reent *ptr, const char *fmt, ...)
     return _vfprintf_r(ptr, ptr->_stdout, fmt, ap);
 }
 
-int func_002EF240(char *fmt, ...)
+int func_002EF240(const char *fmt, ...)
 {
     int ret;
     va_list ap;

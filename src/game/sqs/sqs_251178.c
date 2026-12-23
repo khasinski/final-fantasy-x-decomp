@@ -1,5 +1,4 @@
 /* tu_276 0x251178-0x254028: medium; ~Sqs (config/tu_map.tsv) */
-#define SqsIopCommandSend _hdr_SqsIopCommandSend
 #include "common.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_abm_ext.h"
@@ -9,7 +8,6 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
-#undef SqsIopCommandSend
 
 int SqsIopCommandSend(void);
 
@@ -25,6 +23,7 @@ int Sqs_CallRpc(int cmd, int nowait)
         for (i = 0x10000; i != -1; i--) {
         }
     }
+    NO_RESULT;
 }
 
 void Sqs_CallRpc2(int cmd, int nowait, SifRpcEndFunc endfunc, volatile void *efarg) /* volatile: SIF RPC async callback arg */

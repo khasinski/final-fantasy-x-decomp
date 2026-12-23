@@ -1,14 +1,10 @@
 /* tu_341 0x2d7090-0x2d7c20: low; ~Snd (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: pad/event glue (see w10.h). */
-#define SndStartShoutStream _hdr_SndStartShoutStream
-#define Atel_StreamSeek _hdr_Atel_StreamSeek
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/platform_sound_ext.h"
-#undef SndStartShoutStream
-#undef Atel_StreamSeek
 
 s32 SndSep_IsValidHandle(s32 a) {
     u32 m = a & 0x80000000;
@@ -289,7 +285,7 @@ void SndStandbyShoutStream(void *buffer, int size)
 void SndStartShoutStream(s32 arg0, s32 arg1, s32 arg2) {
     u32 temp_2;
 
-    ((void (*)(s32, s32, s32))SqsShoutStreamingStart)(arg0, arg1, (TkCheckPlayVoice() != 0) ? arg2 : 0); /* DEBT(TYPE): SqsShoutStreamingStart reads only the first argument */
+    EE_PROTO(void (*)(s32, s32, s32), SqsShoutStreamingStart)(arg0 EE_ONLY(, arg1, (TkCheckPlayVoice() != 0) ? arg2 : 0)); /* DEBT(TYPE): SqsShoutStreamingStart reads only the first argument */
     temp_2 = g_SndShoutStreamState.pend | 1;
     g_SndShoutStreamState.pend = temp_2;
     g_SndShoutStreamBusy |= temp_2;

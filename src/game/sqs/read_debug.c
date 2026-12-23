@@ -1,8 +1,4 @@
 /* tu_278 0x254a38-0x255a08: low; read_debug (config/tu_map.tsv) */
-#define pc_ReadWholeFile _hdr_pc_ReadWholeFile
-#define pc_ReadWholeFileDebugMem _hdr_pc_ReadWholeFileDebugMem
-#define set_read_chgname _hdr_set_read_chgname
-#define CDfileSize_PC _hdr_CDfileSize_PC
 #include "common.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
@@ -10,10 +6,6 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/status_history.h"
 #include "ffx/particle_light.h"
-#undef pc_ReadWholeFile
-#undef pc_ReadWholeFileDebugMem
-#undef set_read_chgname
-#undef CDfileSize_PC
 
 #ifndef NULL
 #define NULL ((void *)0)
@@ -138,8 +130,6 @@ char *pc_module_file_name(int i, int a)
 /* libmscd / sce file I/O */
 int CDfileSize_CD(int i);
 int Cd_GetHddInstallSize(int type, int id);
-extern int sceOpen(const char *, int, ...);
-extern int sceRead(int, void *, int);
 void *user_mallocD(s32 size, s32 align, u8 *name, s32 line);
 extern s32 g_CdModuleId;
 
@@ -366,7 +356,7 @@ void sa_HddExFileRead(void)
                         {
                             g_CdBGRequest = 1;
                             g_CdDecodeWork.request = req;
-                            ((int (*)(void))TkSignalSemaBGThread)();
+                            EE_PROTO(int (*)(void), TkSignalSemaBGThread)();
                             if (g_CdBGRequest) {
                                 do {
                                     task_wait(1);

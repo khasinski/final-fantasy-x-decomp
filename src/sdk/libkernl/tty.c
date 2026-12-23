@@ -100,13 +100,11 @@ INCLUDE_HASM("sdk/libkernl/tty", iSetAlarm);
 void iReleaseAlarm(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReleaseAlarm);
 
-void CreateThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", CreateThread);
 
 void DeleteThread(s32 tid);
 INCLUDE_HASM("sdk/libkernl/tty", DeleteThread);
 
-void StartThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", StartThread);
 
 void ExitThread(void);

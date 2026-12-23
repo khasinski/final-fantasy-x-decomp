@@ -89,7 +89,7 @@ int sceDevVu0PutCnd(u8 *buf)
     u8 *p = buf;
     int v;
 
-    if (sceDevVu0CheckBusy() != 0) {
+    if (EE_PROTO(int (*)(void), sceDevVu0CheckBusy)(HOST_ONLY(buf)) != 0) {
         return 0;
     }
     VU0_STORE_UNIT_W(p);

@@ -1,5 +1,4 @@
 /* tu_372 0x2fbbe8-0x2ff270: medium; ~sce (config/tu_map.tsv) */
-#define func_002EEF1C _hdr_func_002EEF1C
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
@@ -7,7 +6,6 @@
 #include "ffx/sif_rpc.h"
 #include "ffx/platform_libc_ext.h"
 #include "ffx/op_sif_ext.h"
-#undef func_002EEF1C
 
 #ifndef NULL
 #define NULL ((void *)0)
@@ -1541,7 +1539,7 @@ s64 sceLseek64(s32 fd, s64 b, s32 c) {
     return sp30;
 }
 
-s32 sceDevctl(s8 *dev, s32 cmd, u8 *arg, s32 arglen, void *buf, s32 buflen) {
+s32 sceDevctl(char *dev, s32 cmd, void *arg, s32 arglen, void *buf, s32 buflen) {
     PktDevctl *pkt = &g_FioRequest.devctl;
     SemaParam sp10;
     s32 sp30;
@@ -1566,7 +1564,7 @@ s32 sceDevctl(s8 *dev, s32 cmd, u8 *arg, s32 arglen, void *buf, s32 buflen) {
         return -0x16;
     }
     for (var_5_2 = 0; var_5_2 < (u32)arglen; var_5_2++) {
-        pkt->buf[var_5_2] = arg[var_5_2];
+        pkt->buf[var_5_2] = ((u8 *)arg)[var_5_2];
     }
     pkt->cmd = cmd;
     pkt->arglen = arglen;

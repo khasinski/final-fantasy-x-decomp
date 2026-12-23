@@ -1,13 +1,9 @@
 /* tu_339 0x2d5b90-0x2d6808: low; ~Snd (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: event flag pairs (cur,pend) (see w10.h). */
-#define SndSeqIopCommandSendMain _hdr_SndSeqIopCommandSendMain
-#define SndClearMusicMute _hdr_SndClearMusicMute
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
-#undef SndClearMusicMute
-#undef SndSeqIopCommandSendMain
 
 s32 SndGetStreamDVDSectorCount(void) {
     return g_SndStreamDVDSectorCount;
@@ -167,7 +163,7 @@ u8 SndGetSoundType(void) {
     return g_SndSoundType;
 }
 
-void SndClearMusicMute() {
+void SndClearMusicMute(int unused) {
     g_SndMusicMute = 0;
 }
 
@@ -359,8 +355,8 @@ s32 SndIsReadShoutVoiceStatus(void) {
     return g_SndShoutStreamBusy;
 }
 
-s32 SndReportStandbyStatus(int unused) {
-    s32 v = ((int (*)(void))SqsReportStandbyStatus)(); /* DEBT(TYPE): called without the wait argument */
+s32 SndReportStandbyStatus(int wait) {
+    s32 v = SqsReportStandbyStatus(wait);
 
     D_0078BA1C |= v;
     g_SndStandbyState.pend |= v;

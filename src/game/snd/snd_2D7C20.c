@@ -1,10 +1,8 @@
 /* tu_342 0x2d7c20-0x2d81e8: low; ~Snd (config/tu_map.tsv) */
-#define SndSetWaveData _hdr_SndSetWaveData
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
-#undef SndSetWaveData
 
 void SndSepClearAll(void)
 {
@@ -127,7 +125,7 @@ void SndSortCommonWave(void *p)
     SqsWaveSlotFreeAll(p);
 }
 
-void SndSetWaveData(s16 *arg0)
+void SndSetWaveData(void *arg0)
 {
     int i;
     s16 *p;

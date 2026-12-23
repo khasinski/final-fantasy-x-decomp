@@ -376,7 +376,7 @@ int sceGsSwapDBuff(SgDBuff *base, int side)
 void VSync(void);
 long VSync2(void);
 
-int sceGsSyncV(void)
+int sceGsSyncV(int mode)
 {
     GsGParam *state = sceGsGetGParam();
 
@@ -501,8 +501,9 @@ int func_002DA610(int mode, int timeout)
 extern char g_SceGsSetDefLoadImageTooBigMsg[];
 
 
-int sceGsSetDefLoadImage(GsLoadImage *p, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h)
+int sceGsSetDefLoadImage(void *image, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h)
 {
+    GsLoadImage *p = image;
     int qwc = 0;
 
     switch (dpsm) {

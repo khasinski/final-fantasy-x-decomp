@@ -79,7 +79,7 @@ void sceIpuRestartDMA(IpuDmaEnv *env)
     }
 }
 
-u32 sceIpuSync(int mode)
+u32 sceIpuSync(int mode, int timeout)
 {
     u32 ret = 0;
 

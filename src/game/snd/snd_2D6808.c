@@ -233,7 +233,6 @@ s32 SndKickFootEvent(u32 idx) {
     return tbl[idx + 1];
 }
 
-extern int AtelClearCameraMatrixFlag(void);
 extern void Snd3dFootRequest(Snd3dWork *a, int b, int c);
 
 void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
@@ -245,7 +244,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
     AtelSoundRecord *wk;
 
     if (kind == 0xFF) {
-        AtelClearCameraMatrixFlag();
+        EE_PROTO(int (*)(void), AtelClearCameraMatrixFlag)();
         mask = g_SndEventMask.cur;
         sep = SndKickFootEvent(var);
     } else {
@@ -255,7 +254,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
         if (ch < 0) {
             return;
         }
-        AtelClearCameraMatrixFlag();
+        EE_PROTO(int (*)(void), AtelClearCameraMatrixFlag)();
         switch (kind) {
         case 4:
             mask = g_SndKinuMask.cur;

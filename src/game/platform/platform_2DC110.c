@@ -38,7 +38,7 @@ u32 sceDmaRestart(u32 *p, u32 v)
     return (old >> 8) & 1;
 }
 
-int sceDevVu0CheckBusy(void)
+int sceDevVu0CheckBusy(void *buf)
 {
     u32 v;
 
