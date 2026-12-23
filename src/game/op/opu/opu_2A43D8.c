@@ -354,23 +354,24 @@ void opus_md_tex0_reset_multi(Oef2Hdr *a, int lo, int hi, u64 arg)
 u16 *ope_draw(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
+    u8 selector;
 
     switch ((s16)th->flags & 0xF000) {
-    case 0x0000: {
-        register u8 b __asm__("$3") = pc[1];
-        sub->drawSelector = b;
+    case 0x0000:
+        selector = pc[1];
+        sub->drawSelector = selector;
         sub->a8.operands[0] = pc[2];
         sub->a8.operands[1] = pc[3];
         pc += 4;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
-    }
     case 0x1000:
         sub->data.draw.flags = pc[1] | sub->data.draw.flags;
         pc += 2;
         break;
     case 0x2000:
-        sub->drawSelector = pc[1];
+        selector = pc[1];
+        sub->drawSelector = selector;
         sub->a8.p = pc + 3;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         pc = (u16 *)((u8 *)pc + (u16)((s16)pc[2] * 2) + 6);
@@ -454,83 +455,82 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
     void *loc;
     u8 *base;
 
-    if (sub->drawSelector == OPUS_PARTICLE_DRAW) {
-        if (th->updatesPaused != 0) {
-            g_pppUpdatePaused = -1;
+    if (sub->drawSelector != OPUS_PARTICLE_DRAW) {
+        return opusJumpAt(pc, 1);
+    }
+    if (th->updatesPaused != 0) {
+        g_pppUpdatePaused = -1;
+    } else {
+        g_pppUpdatePaused = 0;
+    }
+    g_pppChrScale.x = 1.0f;
+    g_pppChrScale.y = 1.0f;
+    g_pppChrScale.z = 1.0f;
+    g_pppChrScale.w = 1.0f;
+    p = sub->work.particle;
+    if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
+        p->scale[0] = 0;
+        p->scale[1] = 0;
+        p->scale[2] = 0;
+        p->scale[3] = 0;
+    } else {
+        u8 *c = sub->data.particle.color;
+        p->scale[0] = c[0] << 5;
+        p->scale[1] = c[1] << 5;
+        p->scale[2] = c[2] << 5;
+        p->scale[3] = c[3] << 5;
+    }
+    base = (u8 *)sub->data.particle.config;
+    e = base + (sub->data.particle.partIndex * 16 + 0x20);
+    p->pose.position.x = sub->pos[0];
+    p->pose.position.y = sub->pos[1];
+    p->pose.position.z = sub->pos[2];
+    p->pose.position.w = 1.0f;
+    f[0] = sub->params[0].xyz[0] * 16.0f;
+    f[1] = sub->params[0].xyz[1] * 16.0f;
+    f[2] = sub->params[0].xyz[2] * 16.0f;
+    f[3] = 1.0f;
+    {
+        base = (u8 *)p->pose.angles;
+        if (sub->data.particle.flags & 1) {
+            f[1] = -f[1];
+        }
+        vu0_ftoi0_vf31(base, th);
+    }
+    sceVu0ScaleVector(p->pose.scale, e, sub->data.particle.scale * sub->params[0].w * 0.00390625f);
+    pppSetMatrix(p);
+    loc = opus_local_get(th, sub);
+    op_m_copy(g_pppCameraMatrix, loc);
+    {
+        register u_long128 *cp __asm__("$6");
+        u_long128 *cq;
+        if (sub->matrixFlags & OPUS_ALT_MATRIX) {
+            cp = (u_long128 *)g_OpViewScreenMatrix;
+            cq = (u_long128 *)g_pppScreenMatrix;
+            OPU_PART_M_COPY(cq, cp);
         } else {
-            g_pppUpdatePaused = 0;
-        }
-        g_pppChrScale.x = 1.0f;
-        g_pppChrScale.y = 1.0f;
-        g_pppChrScale.z = 1.0f;
-        g_pppChrScale.w = 1.0f;
-        p = sub->work.particle;
-        if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
-            p->scale[0] = 0;
-            p->scale[1] = 0;
-            p->scale[2] = 0;
-            p->scale[3] = 0;
-        } else {
-            u8 *c = sub->data.particle.color;
-            p->scale[0] = c[0] << 5;
-            p->scale[1] = c[1] << 5;
-            p->scale[2] = c[2] << 5;
-            p->scale[3] = c[3] << 5;
-        }
-        base = (u8 *)sub->data.particle.config;
-        e = base + (sub->data.particle.partIndex * 16 + 0x20);
-        p->pose.position.x = sub->pos[0];
-        p->pose.position.y = sub->pos[1];
-        p->pose.position.z = sub->pos[2];
-        p->pose.position.w = 1.0f;
-        f[0] = sub->params[0].xyz[0] * 16.0f;
-        f[1] = sub->params[0].xyz[1] * 16.0f;
-        f[2] = sub->params[0].xyz[2] * 16.0f;
-        f[3] = 1.0f;
-        {
-            base = (u8 *)p->pose.angles;
-            if (sub->data.particle.flags & 1) {
-                f[1] = -f[1];
-            }
-            vu0_ftoi0_vf31(base, th);
-        }
-        sceVu0ScaleVector(p->pose.scale, e, sub->data.particle.scale * sub->params[0].w * 0.00390625f);
-        pppSetMatrix(p);
-        loc = opus_local_get(th, sub);
-        op_m_copy(g_pppCameraMatrix, loc);
-        {
-            register u_long128 *cp __asm__("$6");
-            u_long128 *cq;
-            if (sub->matrixFlags & OPUS_ALT_MATRIX) {
-                cp = (u_long128 *)g_OpViewScreenMatrix;
-                cq = (u_long128 *)g_pppScreenMatrix;
-                OPU_PART_M_COPY(cq, cp);
-            } else {
-                cq = (u_long128 *)th->m2C0;
-                cp = (u_long128 *)g_pppScreenMatrix;
-                __asm__("" : "+r"(cq)); /* DEBT(ORDER): compute both addresses before the quad loads */
-                OPU_PART_M_COPY(cp, cq);
-            }
-        }
-        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-        if (sub->flags.mode & OPUS_GLOBAL_PACKET) {
-            g_pppPacketPtr = (u8 *)g_OpGlobalPacketCursor;
-        } else {
-            g_pppPacketPtr = th->pool.packetCursor;
-        }
-        r = th->pool.callbacks->pool.runParticle(th->sub);
-        if (sub->flags.mode & OPUS_GLOBAL_PACKET) {
-            g_OpGlobalPacketCursor = (sptr)g_pppPacketPtr;
-        } else {
-            th->pool.packetCursor = g_pppPacketPtr;
-        }
-        if (r == 0) {
-            goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
+            cq = (u_long128 *)th->m2C0;
+            cp = (u_long128 *)g_pppScreenMatrix;
+            __asm__("" : "+r"(cq)); /* DEBT(ORDER): compute both addresses before the quad loads */
+            OPU_PART_M_COPY(cp, cq);
         }
     }
-    return opusJumpAt(pc, 1);
-next:
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    if (sub->flags.mode & OPUS_GLOBAL_PACKET) {
+        g_pppPacketPtr = (u8 *)g_OpGlobalPacketCursor;
+    } else {
+        g_pppPacketPtr = th->pool.packetCursor;
+    }
+    r = th->pool.callbacks->pool.runParticle(th->sub);
+    if (sub->flags.mode & OPUS_GLOBAL_PACKET) {
+        g_OpGlobalPacketCursor = (sptr)g_pppPacketPtr;
+    } else {
+        th->pool.packetCursor = g_pppPacketPtr;
+    }
+    if (r != 0) {
+        return opusJumpAt(pc, 1);
+    }
     return pc + 2;
 }
 
@@ -703,7 +703,6 @@ do_chara:
         th->m40[0][1] = sub->params[1].w * 0.00390625f * 0.001f;
         op_unit_m_scale2(th, th->m40[0]);
         op_rt_m(th, th, sub->params[0].xyz, sub->pos);
-do_jack:
         if (th->flags & 0x800) {
             op_mul_m(sub->data.localMatrix, loc, th);
         } else {
