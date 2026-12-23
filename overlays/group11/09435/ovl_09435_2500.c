@@ -24,17 +24,17 @@ extern const P8MotCmd D_01B006C0[];
 extern const P8MotCmd D_01B006D0[];
 extern P8Motion D_01B09228;
 
-extern void func_01B01790(Sub2500 *);
+extern void slice_dice_compute_dash_path(Sub2500 *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float angle_unwrap_signed(float, float);
 
-void func_01B02500(Sub2500 *s)
+void slice_dice_return_start(Sub2500 *s)
 {
     float ang;
     const P8MotCmd *tbl;
 
-    func_01B01790(s);
+    slice_dice_compute_dash_path(s);
     ang = angle_unwrap_signed(s->v720[1], s->v730[1]);
     if (s->v720[1] <= ang) {
         tbl = D_01B006C0;

@@ -3701,3 +3701,26 @@ overlays/group11/09494/ovl_09494_2fd8.c	func_01B02FD8	blitz_ace_ball_shot_update
 overlays/group11/09494/ovl_09494_3188.c	func_01B03188	blitz_ace_uw_landing_start	Restores Tidus to start pos and fades screen gray 0.5 to 1.0.
 overlays/group11/09494/ovl_09494_3188.c	func_01B031C0	blitz_ace_uw_return_start	Flips Tidus X rotation by pi and sets 60-frame underwater return descent from 80 units up.
 overlays/group11/09494/ovl_09494_3188.c	func_01B03260	blitz_ace_uw_return_update	Smooth-samples position and angle tables over 60 frames to return Tidus underwater.
+overlays/group11/09435/ovl_09435_0bf8.c	func_01B00BF8	slice_dice_scene_start	Carves Slice & Dice work arena, initializes P8 mgr, animated particle pool, EffectScript, and tasks.
+overlays/group11/09435/ovl_09435_0bf8.c	func_01B00D08	slice_dice_script_task	Steps EffectScript and Tidus motion sequence, resets target weights and frees task on completion.
+overlays/group11/09435/ovl_09435_0bf8.c	func_01B00DA8	slice_dice_particle_task	Steps particle_mgr_update and calls MsEffectTerminate once finished and pools drain.
+overlays/group11/09435/ovl_09435_0e28.c	func_01B00E28	slice_dice_init_state	Records Tidus origin/yaw, matches battle scene or model ID preset table, and computes arena radius.
+overlays/group11/09435/ovl_09435_1030.c	func_01B01030	slice_dice_restore_target_weights	Restores all target hit weights to 1 via slice_dice_set_target_weights.
+overlays/group11/09435/ovl_09435_1030.c	func_01B01038	slice_dice_set_target_weights	Sets weight on every battle target via effect_target_set_weight.
+overlays/group11/09435/ovl_09435_1030.c	func_01B010A8	slice_dice_afterimage_start	Starts Tidus weapon afterimage trail via op_et_weapon_afterimage.
+overlays/group11/09435/ovl_09435_10f8.c	func_01B010F8	slice_dice_intersect_arena_circle	Intersects dash ray p1->p2 with arena circle around map center at given radius.
+overlays/group11/09435/ovl_09435_1518.c	func_01B01518	slice_dice_select_preset_waypoint	Selects next dash waypoint from scene or model preset table around target 0.
+overlays/group11/09435/ovl_09435_1790.c	func_01B01790	slice_dice_compute_dash_path	Computes next dash approach and exit destination clamped to arena circle with clearance.
+overlays/group11/09435/ovl_09435_1cd8.c	func_01B01CD8	slice_dice_dash_setup	Initializes Tidus dash motion sequence, turn rotation, and frame count for next strike.
+overlays/group11/09435/ovl_09435_1e48.c	func_01B01E48	slice_dice_near_waypoint_xz	Returns nonzero when caster XZ distance to strike waypoint is under 30 units.
+overlays/group11/09435/ovl_09435_1e48.c	func_01B01EA0	slice_dice_near_dest_xz	Returns nonzero when caster XZ distance to dash destination is under 30 units.
+overlays/group11/09435/ovl_09435_1e48.c	func_01B01EF8	slice_dice_combo_init	Picks weighted hit targets, sets initial dash phase, and configures body-hit and move flags.
+overlays/group11/09435/ovl_09435_1e48.c	func_01B01F68	slice_dice_set_pos_clamped	Updates caster position unless arena radius limit is active and exceeded.
+overlays/group11/09435/ovl_09435_1e48.c	func_01B01FF0	slice_dice_dash_step_xz	Steps caster XZ position by dash velocity vector and decrements remaining frames.
+overlays/group11/09435/ovl_09435_1e48.c	func_01B02078	slice_dice_emit_skid_dust	Spawns animated ground skid dust particle beneath Tidus feet during deceleration.
+overlays/group11/09435/ovl_09435_1e48.c	func_01B02220	slice_dice_decel_step	Blends caster position along 5-point curve during turn/skid and emits skid dust.
+overlays/group11/09435/ovl_09435_2358.c	func_01B02358	slice_dice_strike_start	Chooses left/right slash motion, plays SE/vibration, and spawns damage hit particle on target.
+overlays/group11/09435/ovl_09435_2500.c	func_01B02500	slice_dice_return_start	Starts left/right return motion back toward pivot origin over 26 frames.
+overlays/group11/09435/ovl_09435_2590.c	func_01B02590	slice_dice_combo_update	Drives the multi-phase Slice & Dice dash, strike, turn, and return state machine.
+overlays/group11/09435/ovl_09435_27e0.c	func_01B027E0	slice_dice_afterimage_fade	Fades active weapon afterimage via op_et_weapon_afterimage_fade and clears handle.
+overlays/group11/09435/ovl_09435_3970.c	func_01B03970	slice_dice_set_targets_visible	Sets visibility on all battle targets via effect_target_set_visible.

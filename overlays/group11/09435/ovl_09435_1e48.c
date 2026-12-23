@@ -53,7 +53,7 @@ extern float vec3_distance_xz(Vec4_09435 *, Vec4_09435 *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-int func_01B01E48(Sub9435 *sub)
+int slice_dice_near_waypoint_xz(Sub9435 *sub)
 {
     Vec4_09435 pos;
 
@@ -61,7 +61,7 @@ int func_01B01E48(Sub9435 *sub)
     return vec3_distance_xz(&pos, &sub->v770) < 30.0f;
 }
 
-int func_01B01EA0(Sub9435 *sub)
+int slice_dice_near_dest_xz(Sub9435 *sub)
 {
     Vec4_09435 pos;
 
@@ -69,7 +69,7 @@ int func_01B01EA0(Sub9435 *sub)
     return vec3_distance_xz(&pos, &sub->v750) < 30.0f;
 }
 
-void func_01B01EF8(void)
+void slice_dice_combo_init(void)
 {
     Work9435_09435_1e48 *w = D_01B09248;
     Sub9435 *sub = &w->sub;
@@ -87,7 +87,7 @@ void func_01B01EF8(void)
     effect_target_set_move_flag(-1, 1);
 }
 
-void func_01B01F68(Vec4_09435 *pos)
+void slice_dice_set_pos_clamped(Vec4_09435 *pos)
 {
     Sub9435 *sub = &D_01B09248->sub;
 
@@ -101,7 +101,7 @@ void func_01B01F68(Vec4_09435 *pos)
     effect_target_set_pos(-1, pos);
 }
 
-int func_01B01FF0(Sub9435 *sub)
+int slice_dice_dash_step_xz(Sub9435 *sub)
 {
     Vec4_09435 pos;
 
@@ -111,12 +111,12 @@ int func_01B01FF0(Sub9435 *sub)
     effect_target_get_pos(-1, &pos, 0);
     pos.v[0] += sub->v780.v[0];
     pos.v[2] += sub->v780.v[2];
-    func_01B01F68(&pos);
+    slice_dice_set_pos_clamped(&pos);
     sub->w960--;
     return sub->w960 <= 0;
 }
 
-void func_01B02078(void)
+void slice_dice_emit_skid_dust(void)
 {
     Vec4_09435 pos;
     ShapeAnimation *tex;
@@ -149,7 +149,7 @@ void func_01B02078(void)
     }
 }
 
-int func_01B02220(Sub9435 *sub)
+int slice_dice_decel_step(Sub9435 *sub)
 {
     Vec4_09435 pos;
     float t;
@@ -163,9 +163,9 @@ int func_01B02220(Sub9435 *sub)
         float d = sub->v7C0.v[i] - sub->v7B0.v[i];
         pos.v[i] = sub->v7B0.v[i] + curve_blend_5pt(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
     }
-    func_01B01F68(&pos);
+    slice_dice_set_pos_clamped(&pos);
     if (sub->w960 < 20) {
-        func_01B02078();
+        slice_dice_emit_skid_dust();
     }
     return sub->w960 <= 0;
 }

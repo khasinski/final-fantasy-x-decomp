@@ -30,42 +30,42 @@ typedef struct {
 extern Work2590 *D_01B09248;
 extern u8 D_01B09228[];
 
-extern void func_01B01CD8(Sub2590 *);
-extern int func_01B01E48(Sub2590 *);
-extern int func_01B01EA0(Sub2590 *);
-extern int func_01B01FF0(Sub2590 *);
-extern int func_01B02220(Sub2590 *);
-extern void func_01B02358(Sub2590 *);
-extern void func_01B02500(Sub2590 *);
+extern void slice_dice_dash_setup(Sub2590 *);
+extern int slice_dice_near_waypoint_xz(Sub2590 *);
+extern int slice_dice_near_dest_xz(Sub2590 *);
+extern int slice_dice_dash_step_xz(Sub2590 *);
+extern int slice_dice_decel_step(Sub2590 *);
+extern void slice_dice_strike_start(Sub2590 *);
+extern void slice_dice_return_start(Sub2590 *);
 extern void effect_target_set_yaw(int, float);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_motion_seq_end(void *, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 
-void func_01B02590(EffectScript *a0)
+void slice_dice_combo_update(EffectScript *a0)
 {
     float pos[4];
     Sub2590 *s = &D_01B09248->sub;
 
     switch (s->f96C) {
     case 0:
-        func_01B01CD8(s);
+        slice_dice_dash_setup(s);
         s->f96C = 1;
         s->f958++;
         break;
     case 1:
         {
-            int r1 = func_01B01FF0(s);
-            int r2 = func_01B01E48(s);
+            int r1 = slice_dice_dash_step_xz(s);
+            int r2 = slice_dice_near_waypoint_xz(s);
             if (r2 == 1 || r1 == 1) {
-                func_01B02358(s);
+                slice_dice_strike_start(s);
                 s->f96C = 2;
             }
         }
         break;
     case 2:
         {
-            int r1 = func_01B02220(s);
+            int r1 = slice_dice_decel_step(s);
             if (r1 == 1) {
                 if (s->f958 < s->f95C) {
                     s->f96C = 0;
@@ -82,15 +82,15 @@ void func_01B02590(EffectScript *a0)
         }
         break;
     case 3:
-        func_01B01CD8(s);
+        slice_dice_dash_setup(s);
         s->f96C = 4;
         break;
     case 4:
         {
-            int r1 = func_01B01FF0(s);
-            int r2 = func_01B01EA0(s);
+            int r1 = slice_dice_dash_step_xz(s);
+            int r2 = slice_dice_near_dest_xz(s);
             if (r2 == 1 || r1 == 1) {
-                func_01B02500(s);
+                slice_dice_return_start(s);
                 s->f96C = 2;
             }
         }

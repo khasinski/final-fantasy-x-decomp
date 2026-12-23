@@ -37,9 +37,9 @@ extern float effect_target_get_yaw(int);
 extern int effect_target_get_model_id(int);
 extern void effect_get_map_center(void *);
 extern float vec3_distance_xz(void *, void *);
-extern void effect_targets_apply_int(int);
+extern void slice_dice_set_target_weights(int);
 
-void func_01B00E28(void)
+void slice_dice_init_state(void)
 {
     float tmp[4];
     Big9248 *s1 = D_01B09248;
@@ -109,7 +109,7 @@ void func_01B00E28(void)
         s0->f978 = 0;
     }
     s0->f97C = 0;
-    effect_targets_apply_int(-1);
+    slice_dice_set_target_weights(-1);
     s1->fD34 = -1;
     s1->fD38 = 0;
     D_01B09228.f14 = 1;

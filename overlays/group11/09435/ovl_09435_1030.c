@@ -17,14 +17,14 @@ extern Work9435_09435_1030 *D_01B09248;
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_weight(int, int);
 
-void func_01B01038(int);
+void slice_dice_set_target_weights(int);
 
-void func_01B01030(void)
+void slice_dice_restore_target_weights(void)
 {
-    func_01B01038(1);
+    slice_dice_set_target_weights(1);
 }
 
-void func_01B01038(int a0)
+void slice_dice_set_target_weights(int a0)
 {
     int i;
 
@@ -33,7 +33,7 @@ void func_01B01038(int a0)
     }
 }
 
-void func_01B010A8(void)
+void slice_dice_afterimage_start(void)
 {
     Work9435_09435_1030 *w = D_01B09248;
 
