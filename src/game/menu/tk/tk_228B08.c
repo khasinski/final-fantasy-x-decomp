@@ -11,12 +11,9 @@
 Task *MenuStatus_OpenMainWindow(void);
 
 /* tk_224930 draw helpers (not in funcs.h: other units call them without a prototype) */
-void TkMn2SetFontShade(int r, int g, int b, int a);
 void TkMn2SaveFontShade(void);
 void TkMn2RestoreFontShade(void);
-void TkMn2DrawSheetCellPlateShade(int x, int y, int k);
 void MenuDrawChrNameOrCommand(int id, int x, int y, int z);
-void TkMenuDrawMenuCommand(int id, int x, int y, int z);
 void TkMenuDrawMenuAbility(int id, int x, int y, int z);
 
 void TkMn2InitStatusBG(void)
@@ -66,8 +63,8 @@ void TkMn2GetStatusWeaponMesPos2(s16 *dst, int a1)
 
 void TkMn2GetStatusPos(void)
 {
-    g_TkMn2StatusBGColor0 = ((u32 (*)(const void *))TkMn2SeqGetColor)(g_TkMn2StatusSeqColMenubg0); /* DEBT(TYPE): stored into u32 without conversion */
-    g_TkMn2StatusBGColor1 = ((u32 (*)(const void *))TkMn2SeqGetColor)(g_TkMn2StatusSeqColMenubg1);
+    g_TkMn2StatusBGColor0 = EE_PROTO(u32 (*)(const void *), TkMn2SeqGetColor)(g_TkMn2StatusSeqColMenubg0); /* DEBT(TYPE): stored into u32 without conversion */
+    g_TkMn2StatusBGColor1 = EE_PROTO(u32 (*)(const void *), TkMn2SeqGetColor)(g_TkMn2StatusSeqColMenubg1);
     TkMn2SeqGetRect(g_TkMn2StatusSeqRect3nameplt, g_TkMn2StatusNamePlateRect);
     TkMn2SeqGetPos(g_TkMn2StatusSeqPos6nameplt, g_TkMn2SummonNamePlatePos);
     TkMn2SeqGetRect(g_TkMn2StatusSeqRectWpnbplt, g_TkMn2StatusWeaponPlateBRect);
@@ -451,7 +448,6 @@ void MenuStatus_OffsetRect(int dx, int dy, U3Box *dst, U3Box *src, int size)
 extern u16 g_TkMenuSummonCommands[];
 
 extern void TkMn2DrawCommonPlateL(FlagRec *);
-extern void TkMn2DrawCommonPlateR(FlagRec *);
 extern void TkMn2DrawWeaponName(int, int, int, int);
 
 void DrawLimitPageOverDrive(int x, int y, int chr)
@@ -661,7 +657,7 @@ void MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int 
     switch (mode) {
     case 0:
         chr = TkMenuGetCurrentPlayer();
-        ((int (*)(int))TkMn2TransFaceTex)(0); /* DEBT(TYPE): header declares void, compiled as returning int */
+        EE_PROTO(int (*)(int), TkMn2TransFaceTex)(0); /* DEBT(TYPE): header declares void, compiled as returning int */
         MenuPlayer_DrawFaceSlide(x + g_TkMn2StatusFaceSlidePos[0], y + g_TkMn2StatusFaceSlidePos[1], *p4, *p5, *p6);
         break;
     case 3:
@@ -669,7 +665,7 @@ void MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int 
         break;
     case 1:
         chr = TkMenuGetCurrentSummon();
-        ((int (*)(int))TkMn2TransFaceTex)(1);
+        EE_PROTO(int (*)(int), TkMn2TransFaceTex)(1);
         MenuSummon_DrawFaceSlide(x + g_TkMn2FaceSlideOfs[0], y + g_TkMn2FaceSlideOfs[1], *p4, *p5, *p6);
         break;
     }

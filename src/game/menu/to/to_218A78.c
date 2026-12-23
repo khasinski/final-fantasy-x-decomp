@@ -1,5 +1,4 @@
 /* tu_243 0x218a78-0x21d048: low; ~TOBtlDrawInfoWin (config/tu_map.tsv) */
-#define MsMenuCheckChrLive _hdr_MsMenuCheckChrLive
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_queue.h"
@@ -11,7 +10,6 @@
 #include "ffx/text.h"
 #include "ffx/menu_track.h"
 #include "ffx/globals.h"
-#undef MsMenuCheckChrLive
 
 void TOMkpBtlRatioNumber(float f, int x, int y, u32 c);
 void TOBtlSetInfoWinMes(int id);
@@ -106,11 +104,10 @@ void TOBtlDrawInfoWin(int id, int x, int y)
             } else {
                 TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x16, 5);
             }
-            ((int (*)(int, int, int))TOBtlDrawInfoWinStatus)(id, x1, y1 + 2);
+            EE_PROTO(int (*)(int, int, int), TOBtlDrawInfoWinStatus)(id, x1, y1 + 2);
         }
     }
 }
-
 
 void TOBtlInitInfoWinMes(void)
 {
@@ -198,11 +195,9 @@ void TOBtlCtrlInfoWinMes(void)
     g_TOBtlInfoWinMesCount = n;
 }
 
-extern u8 *_to_MsGetMenuChrInfo(s32, s32) __asm__("MsGetMenuChrInfo");
-extern void _to_TOMkpBaseMesFontPlain(u8 *, int, int) __asm__("TOMkpBaseMesFontPlain");
 extern R4Fx _to_limit_timer __asm__("g_TOBtlLimitTimer");
 
-void TOBtlDrawInfoWinMes(void)
+void TOBtlDrawInfoWinMes(int id)
 {
     int i;
 
@@ -216,7 +211,6 @@ void TOBtlDrawInfoWinMes(void)
         TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     }
 }
-
 
 void TOBtlSetInfoWinParam(int id)
 {
@@ -544,7 +538,6 @@ void TOBtlLibraSetState6(void)
     g_TOBtlLibraState.phase = 6;
 }
 
-
 void _TOBtlDrawLibraLeft(s32 x, s32 y)
 {
     s16 dim[2];
@@ -566,7 +559,7 @@ void _TOBtlDrawLibraLeft(s32 x, s32 y)
     TOMkpShapeXY(0x1F8, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F8X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F8Y);
     TOMkpValueFontMClutRight(MsGetRamChrStr(g_TOBtlLibraState.info.character), x + g_TOBtlLibraStrValueX, y + g_TOBtlLibraStrValueY, 0);
     TOMkpShapeXY(0x1F9, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F9X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F9Y);
-    TOMkpValueFontMClutRight(MsGetRamChrMag(g_TOBtlLibraState.info.character), x + g_TOBtlLibraMagValueX, y + g_TOBtlLibraMagValueY, 0);
+    EE_PROTO(int (*)(int, int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrMag(g_TOBtlLibraState.info.character), x + g_TOBtlLibraMagValueX, y + g_TOBtlLibraMagValueY, 0);
     px = x + g_TOBtlLibraElementX;
     py = y + g_TOBtlLibraElementY;
     for (i = 0; i < 4; i++) {
@@ -600,13 +593,13 @@ void _TOBtlDrawLibraRight(s32 a, s32 b)
     s32 heightDiff;
     u8 *text;
 
-    text = _to_MsGetMenuChrInfo((s32) g_TOBtlLibraChr, 2);
+    text = MsGetMenuChrInfo((s32) g_TOBtlLibraChr, 2);
     _TOGetMessageWH(0, text, &dimensions[0], &dimensions[1], 0, 0);
     /* DEBT(ORDER): independent width/height differences retain original scheduling. */
     widthDiff = g_TOBtlLibraRightRectW - dimensions[0];
     /* DEBT(CAST): unsigned halfword read followed by signed height conversion. */
     heightDiff = g_TOBtlLibraRightRectH - (s16) (u16) dimensions[1];
-    _to_TOMkpBaseMesFontPlain(text, a + g_TOBtlLibraRightRectX + widthDiff / 2, b + g_TOBtlLibraRightRectY + heightDiff / 2);
+    TOMkpBaseMesFontPlain(text, a + g_TOBtlLibraRightRectX + widthDiff / 2, b + g_TOBtlLibraRightRectY + heightDiff / 2);
 }
 
 void TOBtlInitLimitTimer(void)
@@ -659,7 +652,6 @@ void TOBtlCtrlLimitTimer(void)
         }
     }
 }
-
 
 void TOBtlDrawLimitTimer(void)
 {
@@ -1382,7 +1374,6 @@ void TOBtlInitStatusWin(void)
 }
 
 void TOBtlSetStatusWinMode(s8 v);
-s32 TOBtlGetChrParamFontColor(int hp, int maxHp);
 
 void TOBtlCtrlStatusWin(void)
 {
@@ -1573,7 +1564,7 @@ void TOBtlDrawStatusWin(void)
                 TOMkpShapeXY(0xE9, p60[0], p60[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, p70[0], p70[1], g_TOBtlStatusWinEnt[i].pad19[0]);
                 TOMkpEasyStrFontM(g_TOBtlValueSlashStr, p70[0] + 8, p70[1]);
-                ((void (*)(int, int, int))TOMkpValueFontMClutRight)(MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]), p90[0], p90[1]);
+                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]), p90[0], p90[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].pad19[0])); /* bug of the original: no colour */
                 break;
             case 1:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
@@ -1593,7 +1584,7 @@ void TOBtlDrawStatusWin(void)
                 TOMkpShapeXY(0xEA, p60[0], p60[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, p70[0], p70[1], g_TOBtlStatusWinEnt[i].pad19[0]);
                 TOMkpEasyStrFontM(g_TOBtlValueSlashStr, p70[0] + 8, p70[1]);
-                ((void (*)(int, int, int))TOMkpValueFontMClutRight)(MsGetRamChrMPmax(g_TOBtlStatusWinChrIds[i]), p90[0], p90[1]);
+                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrMPmax(g_TOBtlStatusWinChrIds[i]), p90[0], p90[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].pad19[0])); /* bug of the original: no colour */
                 break;
             case 2:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {

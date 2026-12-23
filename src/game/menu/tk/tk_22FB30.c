@@ -11,7 +11,6 @@
 
 char *AtelGetSummonNameforFinalBattleSelector(int id);
 
-void TkMenuDrawMenuCommand(int id, int x, int y, int f);
 u16 TkMn2StringWidth(u8 *text);
 void MenuLimit_WindowDraw(Task *t);
 int MenuLimit_WindowCanClose(Task *window);
@@ -78,7 +77,6 @@ void TkMn2DrawSelItemsHelp(Task *t)
     TkMenuSetHelpMessage(r);
 }
 
-int func_002429E0(int);
 
 void TkMn2CtrlSelItemsWindow(Task *o)
 {
@@ -97,7 +95,7 @@ loop:
         *statep = 2;
         break;
     case 2:
-        func_002429E0(1);
+        EE_PROTO(int (*)(int), func_002429E0)(1);
         if (((s2 & s4) & 0xFFFF) == 0) {
             break;
         }
@@ -118,13 +116,13 @@ loop:
                 }
             }
             if (t->playSound != 0) {
-                ((int (*)(int))SndSepPlaySimple)(0x80000001);
+                SndSepPlaySimple(0x80000001);
             }
             *statep = 12;
             break;
         }
         if (s2 & 0x40) {
-            ((int (*)(int))SndSepPlaySimple)(0x80000004);
+            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *statep = 14;
             break;
         }
@@ -132,7 +130,7 @@ loop:
             if (!(t->selection & 1)) {
                 break;
             }
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             t->selection &= ~1;
             TkMn2DrawSelItemsHelp(o);
             break;
@@ -149,7 +147,7 @@ loop:
                 }
                 t->selection -= 1;
             }
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            SndSepPlaySimple(0x80000001);
             TkMn2DrawSelItemsHelp(o);
             break;
         }
@@ -162,7 +160,7 @@ loop:
                 break;
             }
             t->targetRow = dst;
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            SndSepPlaySimple(0x80000001);
             func_002429E0(0);
             state = 6;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -180,14 +178,14 @@ loop:
                 break;
             }
             t->targetRow = dst;
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            SndSepPlaySimple(0x80000001);
             func_002429E0(0);
             state = 10;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         if ((s4 & 0x1000) && row > 0) {
             row--;
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             t->selection -= 2;
             TkMn2DrawSelItemsHelp(o);
             if (row >= t->firstRow) {
@@ -198,7 +196,7 @@ loop:
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         if ((s4 & 0x4000) && row < maxrow - 1) {
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            SndSepPlaySimple(0x80000001);
             if (t->selection < (u16)t->itemCount - 2) {
                 t->selection += 2;
                 row++;
@@ -229,7 +227,7 @@ loop:
             t->selection -= (t->firstRow - t->targetRow) * 2;
             t->firstRow = t->targetRow;
             TkMn2DrawSelItemsHelp(o);
-            func_002429E0(1);
+            EE_PROTO(int (*)(int), func_002429E0)(1);
             *statep = 3;
             state = 3;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -246,7 +244,7 @@ loop:
             t->selection -= (t->firstRow - t->targetRow) * 2;
             t->firstRow = t->targetRow;
             TkMn2DrawSelItemsHelp(o);
-            func_002429E0(1);
+            EE_PROTO(int (*)(int), func_002429E0)(1);
             *statep = 3;
             state = 3;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -268,7 +266,7 @@ loop:
                 t->selection = (u16)t->itemCount - 1;
             }
             s2 = 0;
-            func_002429E0(1);
+            EE_PROTO(int (*)(int), func_002429E0)(1);
             *statep = 3;
             state = 3;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -288,7 +286,7 @@ loop:
             }
             s2 = 0;
             TkMn2DrawSelItemsHelp(o);
-            func_002429E0(1);
+            EE_PROTO(int (*)(int), func_002429E0)(1);
             *statep = 3;
             state = 3;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -559,8 +557,6 @@ extern s32 g_TkMenuLimitListScrolls[16];
 extern s32 g_TkMenuLimitListCursors[16];
 extern char g_TkMenuLimitSndOverdriveMsg[];
 extern char g_TkMenuLimitSrcDstFmt[];
-int TkMenuRestartSubCmdWindow2(void);
-int func_002EF240(const char *, ...);
 int TkMn2GetOverDriveType(int);
 void TkMn2SetOverDriveId(int, int);
 int TkMenuGetPlayerListMax(void);
@@ -588,7 +584,7 @@ loop:
         state = 3;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 2:
-        TkMenuRestartSubCmdWindow2();
+        EE_PROTO(int (*)(void), TkMenuRestartSubCmdWindow2)();
         *statep = 3;
         state = 3;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -801,13 +797,10 @@ void MenuLimit_Draw(void)
 void MenuLimit_InitScene(void) { MenuLimit_LoadLayout(); }
 
 int TkMenuGetCurrentPlayerPos(void);
-int TkMenuGetPlayerListMax2(void);
 void TkMenuSetCurrentPlayerPos(int);
 int TkMenuGetPlayerFromIndex2(int);
 u8 *TOMenuGetStatusMes(int);
 u8 *TOMenuGetStatusHelp(int);
-void MenuSubCmd_CenterOpen(void);
-void TkMenuSetSubCmdWindowCursor(int);
 
 void MenuLimit_Open(s32 *a0, s32 a1)
 {

@@ -1,16 +1,11 @@
 /* tu_225 0x200c58-0x201760: low; unk_200C58 (config/tu_map.tsv) */
-#define TODrawMenuPlateXYWC2_Rfix _hdr_TODrawMenuPlateXYWC2_Rfix
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_caption.h"
-#undef TODrawMenuPlateXYWC2_Rfix
 
-extern void TODrawMenuPlateXYWC2_Rfix(int, int, int, int, int, int, int);
-extern void TOMkpBaseMesFont(void *a, int b, int c, int d);
-extern void TOMkpValueFontMClutRight(int, int, int, int);
 extern s16 g_TOChrPlateWidth, g_TOChrPlateNameX, g_TOChrPlateNameY, g_TOChrPlateHpIconX, g_TOChrPlateHpIconY;
 extern s16 g_TOChrPlateHpX, g_TOChrPlateHpY, g_TOChrPlateMpIconX, g_TOChrPlateMpIconY, g_TOChrPlateMpX, g_TOChrPlateMpY;
 extern s16 g_TOChrPlateApBaseX, g_TOChrPlateApBaseY, g_TOChrPlateSLvValueDX, g_TOChrPlateSLvValueDY;

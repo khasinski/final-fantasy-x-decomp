@@ -1,12 +1,4 @@
 /* tu_244 0x21d048-0x21f9a8: low; ~TOBtlMakeStatusBuff (config/tu_map.tsv) */
-#define TOBtlMakeTargetListBit _hdr_TOBtlMakeTargetListBit
-#define MsMenuBitStatus _hdr_MsMenuBitStatus
-#define MsMenuCountStatus _hdr_MsMenuCountStatus
-#define MsMenuBitStatus2 _hdr_MsMenuBitStatus2
-#define MsGetChrLimitGauge _hdr_MsGetChrLimitGauge
-#define MsGetChrLimitGaugeMax _hdr_MsGetChrLimitGaugeMax
-#define MsGetChrDist _hdr_MsGetChrDist
-#define MsGetChrCursorFlag _hdr_MsGetChrCursorFlag
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -17,14 +9,6 @@
 #include "ffx/menu_panel.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/globals.h"
-#undef TOBtlMakeTargetListBit
-#undef MsMenuBitStatus
-#undef MsMenuCountStatus
-#undef MsMenuBitStatus2
-#undef MsGetChrLimitGauge
-#undef MsGetChrLimitGaugeMax
-#undef MsGetChrDist
-#undef MsGetChrCursorFlag
 
 
 int MsMenuBitStatus(int id);
@@ -326,8 +310,6 @@ extern PadDirTbl g_TOBtlTargetPadMasks;
 int TOBtlSearchRevNearTarget(void);
 void MsSetBtlTarget(int, s32);
 void MsResetBtlTarget(int);
-int TOBtlSetPrevAction(void);
-int TOBtlSetNextAction(int, int);
 
 void TOBtlMakeTargetTargetBit(void)
 {

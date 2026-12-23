@@ -1,12 +1,10 @@
 /* tu_337 0x2d3d68-0x2d41a8: low; ~Tk (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: pad module (ports/slots) (see w10.h). */
-#define TkSyncV _hdr_TkSyncV
 #include "common.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/platform_cd.h"
 #include "ffx/sif_rpc.h"
-#undef TkSyncV
 
 s32 func_002D3D68(void) {
     return 12;

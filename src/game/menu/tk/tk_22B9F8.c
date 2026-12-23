@@ -26,7 +26,7 @@ void TkMenuEquipLoadLayout(void)
 
 void MenuWeapon_BuildKindList(int a, int b)
 {
-    TkMn2BuildItemList_thunk(0x14);
+    TkMn2BuildItemList_thunk(0x14, b);
     g_TkMenuWeaponKindCount = TkMn2GetListMax();
 }
 
@@ -334,7 +334,6 @@ extern char g_TkMenuEquipMaskFmt[];
 extern char g_TkMenuEquipNoWindowMsg[];
 extern char g_TkMenuEquipModelQueueName[];
 int AtelCheckCallbackQue(int);
-void TkMenuRestartSubCmdWindow2(void);
 u8 *TkMenuMainHelp(int);
 void TkMenuSetHelpMessage(u8 *);
 int TkMenuGetPlayerListMax(void);
@@ -344,7 +343,6 @@ void TkMenuSetNextPlayer(void);
 void TkMenuSetHP(int, int);
 void TkMenuSetMP(int, int);
 Task *TOMenuGetYesNoWindow(void);
-void TOMenuCloseYesNoWindow(void);
 void TkMsSetSaveParamAll(void);
 void TkMenuMainSleepMenu(int);
 

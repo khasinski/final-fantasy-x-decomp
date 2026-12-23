@@ -1,5 +1,4 @@
 /* tu_258 0x232c88-0x234910: low; ~Tk (config/tu_map.tsv) */
-#define TkMn2TransFaceTex _hdr_TkMn2TransFaceTex
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"
@@ -7,7 +6,6 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
-#undef TkMn2TransFaceTex
 
 extern U4Id4 g_TkMenuNameEntryNoCharInfoJp;
 extern U4Id4 g_TkMenuNameEntryNoCharInfoIntl;
@@ -144,14 +142,14 @@ void MenuNameEntry_DrawTargetFace(Task *window)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    ((void (*)(void))TkMn2DrawInitPacket)();
-    TkMn2DrawStatusBG(TkMn2GetStatusBG(), 4);
+    TkMn2DrawInitPacket();
+    EE_PROTO(int (*)(int, int), TkMn2DrawStatusBG)(TkMn2GetStatusBG(), 4);
     if (g_TkMenuNameEntryChrId >= 0) {
         if (g_TkMenuNameEntryChrId < 8) {
-            TkMn2TransFaceTex(0);
+            EE_PROTO(int (*)(int), TkMn2TransFaceTex)(0);
             MenuPlayer_DrawFaceSlide(g_TkMenuNameEntryFacePos[0], g_TkMenuNameEntryFacePos[1], g_TkMenuFaceSlideRatio, g_TkMenuFaceSlideFromPos, g_TkMenuFaceSlideToPos);
         } else {
-            TkMn2TransFaceTex(1);
+            EE_PROTO(int (*)(int), TkMn2TransFaceTex)(1);
             MenuNameEntry_DrawSummonFaceSlide(g_TkMenuNameEntryFacePos[0], g_TkMenuNameEntryFacePos[1], g_TkMenuFaceSlideRatio, g_TkMenuFaceSlideFromPos, g_TkMenuFaceSlideToPos);
         }
     }
@@ -209,7 +207,7 @@ void MenuNameEntry_DrawSideNames(Task *a)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    ((void (*)(void))TkMn2DrawInitPacket)();
+    TkMn2DrawInitPacket();
     x = g_TkMenuNameEntrySidePlate.rect[0];
     y = g_TkMenuNameEntrySidePlate.rect[1];
     box = g_TkMenuNameEntrySidePlate;
@@ -413,7 +411,7 @@ void MenuNameEntry_WindowCtrl(Task *t)
         }
         break;
     case 2:
-        TkMn2SetMainFrameRatioDiff(-0x10);
+        EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(-0x10);
         *state = 4;
     case 3:
         *state = 4;
@@ -626,12 +624,12 @@ void MenuNameEntry_WindowCtrl(Task *t)
 
         if (yn != 0) {
             if (yn->selectionStep < 0) {
-                ((int (*)(void))TOMenuCloseYesNoWindow)();
+                EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
                 *state = 3;
             } else if (yn->selectionStep != 0) {
                 int sel = yn->selection;
 
-                ((int (*)(void))TOMenuCloseYesNoWindow)();
+                TOMenuCloseYesNoWindow();
                 switch (sel) {
                 case 0:
                     *state = 5;
@@ -818,7 +816,7 @@ void MenuNameEntry_Draw(Task *a)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    ((void (*)(void))TkMn2DrawInitPacket)(); /* DEBT(CAST): the original call site sees a void declaration */
+    TkMn2DrawInitPacket();
     box = g_TkMenuNameEntryFramePlate;
     TkMn2DrawCommonWindow(&box);
     MenuNameEntry_DrawTypedName(a);
@@ -831,7 +829,6 @@ int MenuNameEntry_WindowCanClose(Task *window) { return 1; }
 
 extern char g_TkMenuNameEntryEmptyName[];
 int TkMn2GetMenuMode(void);
-void TkMn2InitStatusBG(void);
 
 Task *TkMenuOpenNameEntryWindow(int a0, int a1)
 {

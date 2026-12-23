@@ -1,12 +1,10 @@
 /* tu_335 0x2d1d68-0x2d25c8: low; ~Tk (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: timed callback queue (see w10.h). */
-#define TkTermThreads _hdr_TkTermThreads
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/op_sif_ext.h"
-#undef TkTermThreads
 
 void TkBusyWait(s32 n) {
     s32 i;

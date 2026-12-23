@@ -134,7 +134,6 @@ extern int sceSifRebootIop(char *);
 extern int sceSifSyncIop(void);
 extern int sceCdMmode(int);
 extern int sceFsReset(void);
-extern s32 func_00164A70(int);
 extern void func_2031988(void);
 
 void TkSg_IOPInit(void)
@@ -252,7 +251,7 @@ void TkSg_IOPInit(void)
         }
 
     func_001660B8();
-    func_00164A70(hdd_flag);
+    EE_PROTO(s32 (*)(int), func_00164A70)(hdd_flag);
     if (ffx_debugmode != 0) {
         func_2031988();
     }

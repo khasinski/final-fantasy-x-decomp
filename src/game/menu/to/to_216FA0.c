@@ -1,6 +1,4 @@
 /* tu_241 0x216fa0-0x2180a0: low; ~inputSetInputInfoToCurrentFrame (config/tu_map.tsv) */
-#define TODrawMenuPlateXYWC2_Rfix _hdr_TODrawMenuPlateXYWC2_Rfix
-#define TOBtlInitSimpleHelpMes _hdr_TOBtlInitSimpleHelpMes
 #include "common.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
@@ -9,10 +7,7 @@
 #include "ffx/menu_layout.h"
 #include "ffx/menu_queue.h"
 #include "ffx/globals.h"
-#undef TODrawMenuPlateXYWC2_Rfix
-#undef TOBtlInitSimpleHelpMes
 
-int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 
 
 
@@ -31,7 +26,7 @@ void TOBtlCtrlSimpleHelpMesNop(int a) {
 void TOBtlDrawSimpleHelpMes(int i)
 {
     if (g_TOBtlSimpleHelpMes[i].visible != 0) {
-        TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+        EE_PROTO(int (*)(int, int, int, int, int, u32, u32), TODrawMenuPlateXYWC2_Rfix)(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
         TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
         TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
         TOMkpBaseMesFontLClutTypeRGBA(g_TOBtlSimpleHelpMes[i].font, g_TOBtlSimpleHelpMes[i].text, (0x200 - g_TOBtlSimpleHelpMes[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);

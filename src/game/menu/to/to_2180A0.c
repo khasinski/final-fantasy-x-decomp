@@ -1,6 +1,4 @@
 /* tu_242 0x2180a0-0x218a78: low; ~TOBtlCtrlHelpWin (config/tu_map.tsv) */
-#define TOBtlDrawHelpWin _hdr_TOBtlDrawHelpWin
-#define MsMenuCheckChrLive _hdr_MsMenuCheckChrLive
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -9,12 +7,9 @@
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_tk_ui_ext.h"
-#undef TOBtlDrawHelpWin
-#undef MsMenuCheckChrLive
 
 void *MsGetMenuChrInfo(int id, int kind);
 
-int MsMenuCheckLook(void);
 int MsMenuCheckChrLive(int id);
 void TOBtlSetInfoWinParam(int id);
 
@@ -107,7 +102,7 @@ void TOBtlDrawHelpWin(void)
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
         if (g_TOBtlHelpWinOpenFlag == 1) {
             TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-            TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+            EE_PROTO(int (*)(int, int, int, int, int, u32, u32), TODrawMenuPlateXYWC2_Rfix)(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
             TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
             TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
             TOMkpBaseMesFontLClut(0, g_TOBtlHelpMesText, 0x28, 0xC, 0);

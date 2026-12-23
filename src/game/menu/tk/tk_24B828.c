@@ -12,8 +12,6 @@
 #include "ffx/status_history.h"
 Task *TkMenuOpenNameEntryWindow(int a, int b);
 int TkMenuGetArmor(int idx);
-u8 TkMenuGetPlayerFromIndex(int i); /* also in t6.h, which conflicts with s5.h here */
-u8 TkMenuGetSummonFromIndex(int i);
 extern u16 g_TkMenuUseItemId;
 int TkMenuGetWeapon(int idx);
 void Menu_DrawWeaponAbilities(int x, int y, void *w);
@@ -61,7 +59,6 @@ extern char g_MenuItemSortGearMaskPosFmt[];
 extern char g_MenuItemSortGearMaskBitFmt[];
 extern char g_MenuItemSortGearSrcDstFmt[];
 extern char g_MenuItemSortGearExchangeFmt[];
-int func_002EF240();
 
 void MenuItem_SortGear(SysEntry *tbl, int ofs, int count)
 {
@@ -293,7 +290,6 @@ void MenuItem_DrawGearCursor(Task *t, int x, int y) {
     TkMn2DrawHandCursor(x + g_TkMn2WShopListOfs.x, y + g_TkMn2WShopListOfs.y + ((t->selection - t->firstRow) << 5), 0);
 }
 
-void TkMn2DrawMenuWeapon2(SaveEquipment *equipment, int b, int c, int d);
 
 void MenuItem_DrawGearRow(Task *t, int x, int y, int i, int b)
 {
@@ -338,7 +334,7 @@ void MenuItem_DrawRows(Task *task, s32 mode, s32 firstRow, s32 dx, s32 dy) {
         MenuItem_DrawGearRow(task, x, y, index, mode);
         row += 1;
         nextY += 0x20;
-        ((int (*)(void))TkMn2DrawKickSyncPacket2)();
+        EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)();
         y = nextY;
     } while (row < 10);
 }
@@ -367,7 +363,7 @@ void MenuItem_DrawGearInfo(Task *t) {
         } else {
             wpn = 0;
         }
-        TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, chr);
+        EE_PROTO(int (*)(int, int, int), TkMn2DrawChrSmallPlate)(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, chr);
         if (e->h0 != 0 && e->b2 != 0) {
             int eq;
             SaveEquipment *cur;
@@ -384,7 +380,7 @@ void MenuItem_DrawGearInfo(Task *t) {
             TkMn2DrawCommonPlateL(&g_TkMn2WShopComparePlate);
             TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon0Pos[0], g_TkMn2WShopCompareIcon0Pos[1], 0x12);
             if (cur != 0) {
-                ((int (*)(int, int, void *))Menu_DrawWeaponAbilities)(g_TkMn2WShopCompareAbilitiesPos0[0], g_TkMn2WShopCompareAbilitiesPos0[1], cur);
+                EE_PROTO(int (*)(int, int, void *), Menu_DrawWeaponAbilities)(g_TkMn2WShopCompareAbilitiesPos0[0], g_TkMn2WShopCompareAbilitiesPos0[1], cur);
                 TkMn2DrawMenuWeapon2(cur, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
             } else {
                 int x = g_TkMn2WShopComparePlate.rect[0] + 0x1D;
@@ -395,7 +391,7 @@ void MenuItem_DrawGearInfo(Task *t) {
             Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos1[0], g_TkMn2WShopCompareAbilitiesPos1[1], wpn);
         }
     } else {
-        TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, -1);
+        EE_PROTO(int (*)(int, int, int), TkMn2DrawChrSmallPlate)(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, -1);
     }
     TkMn2DrawKickSyncPacket2();
 }
@@ -485,7 +481,7 @@ void TkMenuItemCloseWindow3(void)
 u8 *MsSaveItemNumBuffer(s32 *max);
 int TkMenuSummonEnableMask(void);
 
-int TkMenuItemRefresh(int mode)
+void TkMenuItemRefresh(int mode)
 {
     s32 max;
     u8 *buf;
@@ -1151,8 +1147,6 @@ void TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1);
 void TOMkpShapeXY(int id, int x, int y);
 void TOMkpValueFont3d80(int val, int x, int y, int a3);
 int TkMenuGetFrameCount(void);
-void TOMkpBaseMesFont(void *id, int x, int y, int z);
-void TOMakePktShapeCursor(int kind, int x, int y);
 int MenuPlayer_DamageClass(int chr);
 
 void MenuItem_TargetWindowDraw(Task *t)
@@ -1412,7 +1406,6 @@ void MenuItem_RefreshHelp(Task *o)
     }
 }
 
-void func_002429E0(int a);
 
 void MenuItem_ListWindowCtrl(Task *o)
 {
@@ -1446,16 +1439,16 @@ loop:
         if (MENU_GRID(o)->count != 0 && (trg & 0x20)) {
             if (o->control.check != 0) {
                 if (o->control.check(o, o->selection * 2 + MENU_GRID(o)->positions[0], o->selectionStep) == 0) {
-                    ((int (*)(int))SndSepPlaySimple)(0x80000003);
+                    SndSepPlaySimple(0x80000003);
                     break;
                 }
             }
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             *state = 17;
             break;
         }
         if (trg & 0x40) {
-            ((int (*)(int))SndSepPlaySimple)(0x80000004);
+            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000004);
             *state = 19;
             break;
         }
@@ -1464,25 +1457,25 @@ loop:
         }
         if (trg & 0x8000) {
             if (MENU_GRID(o)->positions[o->selectionStep] != 0) {
-                ((int (*)(int))SndSepPlaySimple)(0x80000001);
+                EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
                 MENU_GRID(o)->positions[o->selectionStep] = !MENU_GRID(o)->positions[o->selectionStep];
                 MenuItem_RefreshHelp(o);
             }
         } else if (trg & 0x2000) {
             if (MENU_GRID(o)->positions[o->selectionStep] == 0) {
                 if (o->selection * 2 < MENU_GRID(o)->count - 1) {
-                    ((int (*)(int))SndSepPlaySimple)(0x80000001);
+                    EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
                     MENU_GRID(o)->positions[o->selectionStep] = !MENU_GRID(o)->positions[o->selectionStep];
                     MenuItem_RefreshHelp(o);
                 } else if (o->selection != 0) {
-                    ((int (*)(int))SndSepPlaySimple)(0x80000001);
+                    SndSepPlaySimple(0x80000001);
                     o->selection--;
                     MENU_GRID(o)->positions[o->selectionStep] = !MENU_GRID(o)->positions[o->selectionStep];
                     MenuItem_RefreshHelp(o);
                 }
             }
         } else if ((rep & 0x1000) && o->selection > 0) {
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             o->selection--;
             MenuItem_RefreshHelp(o);
             if (o->selection < o->firstRow) {
@@ -1491,7 +1484,7 @@ loop:
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         } else if ((rep & 0x4000) && o->selection < (u16)o->itemCount - 1) {
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             o->selection++;
             if (o->selection * 2 + MENU_GRID(o)->positions[o->selectionStep] >= MENU_GRID(o)->count) {
                 MENU_GRID(o)->positions[o->selectionStep] = 0;
@@ -1535,7 +1528,7 @@ loop:
     }
     case 9:
         trg = 0;
-        ((int (*)(int))SndSepPlaySimple)(0x80000001);
+        EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
         o->transition = 0x1000;
         *state = 11;
         o->targetRow = o->firstRow = o->firstRow - 1;
@@ -1543,7 +1536,7 @@ loop:
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 10:
         trg = 0;
-        ((int (*)(int))SndSepPlaySimple)(0x80000001);
+        EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
         o->transition = 0x1000;
         *state = 12;
         st = 12;
@@ -1556,7 +1549,7 @@ loop:
             o->selection -= o->firstRow - o->targetRow;
             o->firstRow = o->targetRow;
             MenuItem_RefreshHelp(o);
-            ((int (*)(int))func_002429E0)(1);
+            EE_PROTO(int (*)(int), func_002429E0)(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1570,7 +1563,7 @@ loop:
             o->selection -= o->firstRow - o->targetRow;
             o->firstRow = o->targetRow;
             MenuItem_RefreshHelp(o);
-            ((int (*)(int))func_002429E0)(1);
+            EE_PROTO(int (*)(int), func_002429E0)(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1578,7 +1571,7 @@ loop:
         break;
     case 13:
         trg = 0;
-        ((int (*)(int))SndSepPlaySimple)(0x80000001);
+        EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
         o->transition = -0x1000;
         *state = 15;
         o->targetRow = o->firstRow = o->firstRow + 1;
@@ -1586,7 +1579,7 @@ loop:
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 14:
         trg = 0;
-        ((int (*)(int))SndSepPlaySimple)(0x80000001);
+        EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
         o->transition = -0x1000;
         *state = 16;
         st = 16;
@@ -1602,7 +1595,7 @@ loop:
             }
             trg = 0;
             MenuItem_RefreshHelp(o);
-            ((int (*)(int))func_002429E0)(1);
+            EE_PROTO(int (*)(int), func_002429E0)(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1619,7 +1612,7 @@ loop:
             }
             trg = 0;
             MenuItem_RefreshHelp(o);
-            ((int (*)(int))func_002429E0)(1);
+            EE_PROTO(int (*)(int), func_002429E0)(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1721,7 +1714,6 @@ void TkMenuItemClearWindow(void)
 void func_0024ECE0(void) {
 }
 
-void TkMenuDrawMenuCommand(int a, int b, int c, int d);
 
 void MenuItem_DrawListRow(Task *t, int x, int y, int idx, int mode)
 {
@@ -1854,7 +1846,7 @@ void MenuItem_ListWindowDraw(Task *t) {
             for (i = -1; i < t->extent + 1; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 0);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 0);
-                ((int (*)(void))TkMn2DrawKickSyncPacket2)();
+                EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)();
             }
         } else {
             int i;
@@ -1863,14 +1855,14 @@ void MenuItem_ListWindowDraw(Task *t) {
             for (i = 0; i < t->extent; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 2);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 2);
-                ((int (*)(void))TkMn2DrawKickSyncPacket2)();
+                EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)();
             }
             y = baseY - (t->transition * 0x13F) / 4096;
             TkMn2DrawScissorWipeY(baseY - 8, h + 8, 2, t->transition);
             for (i = 0; i < t->extent; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 1);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 1);
-                ((int (*)(void))TkMn2DrawKickSyncPacket2)();
+                EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)();
             }
         }
     }
@@ -1932,11 +1924,7 @@ void MenuItem_SortInventory(void)
 }
 
 extern Task *g_TkMenuItemNameEntryWindow;
-int TkMenuMainGetMenuActiveMask(void);
-int MenuSubCmd_SetValue(int a);
-int MenuSubCmd_SetValue2(int a);
 void TkMenuRestartSubCmdWindow1(void);
-void TkMenuRestartSubCmdWindow2(void);
 void TkMenuCloseSubCmdWindow1(void);
 
 void TkMenuCtrlItem(Task *o)
@@ -1987,8 +1975,8 @@ loop:
         }
         break;
     case 7:
-        ((void (*)(int))TkMenuItemRefresh)(0);
-        ((void (*)(int, int))TkMenuMainActiveMenu)(23, 0);
+        TkMenuItemRefresh(0);
+        EE_PROTO(void (*)(int, int), TkMenuMainActiveMenu)(23, 0);
         *state = 8;
         /* fallthrough */
     case 8:
@@ -2073,7 +2061,7 @@ loop:
             MenuItem_UseOnTargets(target);
             break;
         case 3:
-            ((int (*)(int))SndSepPlaySimple)(0x80000001);
+            EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001);
             *state = 17;
             st = 17;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -2085,7 +2073,7 @@ loop:
         SysEntry *e;
 
         MsSaveItemUse(g_TkMenuUseItemId, -1);
-        ((void (*)(int))TkMenuItemRefresh)(0);
+        EE_PROTO(void (*)(int), TkMenuItemRefresh)(0);
         e = (SysEntry *)0x1D57300;
         e += g_TkMenuItemListWindow->selection * 2 + MENU_GRID(g_TkMenuItemListWindow)->positions[0];
         if (e->b2 != 0) {
@@ -2104,7 +2092,7 @@ loop:
         *state = 20;
         break;
     case 20:
-        ((void (*)(int))TkMenuItemRefresh)(4);
+        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
         *state = 52;
         st = 52;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -2131,7 +2119,7 @@ loop:
         b[0] = TkMenuItemHelp(4);
         TkMenuOpenSubCmdWindowBeside(0, a, b, 2, 2);
         MenuSubCmd_SetValue(-0x199);
-        MenuSubCmd_SetValue2(0x199);
+        EE_PROTO(int (*)(int), MenuSubCmd_SetValue2)(0x199);
         *state = 22;
         break;
     }
@@ -2142,7 +2130,7 @@ loop:
         TkMenuRestartSubCmdWindow1();
         /* fallthrough */
     case 23:
-        ((void (*)(int))TkMenuItemRefresh)(4);
+        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
         *state = 25;
         break;
     case 25:
@@ -2165,7 +2153,7 @@ loop:
         TkMenuItemClearWindow();
         g_TkMenuItemListWindow->requiredSelections = 2;
         g_TkMenuItemListWindow->control.step = 0;
-        ((void (*)(int))TkMenuItemRefresh)(4);
+        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
         *state = 27;
         /* fallthrough */
     case 27:
@@ -2204,7 +2192,7 @@ loop:
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 52:
         TkMenuRestartSubCmdWindow2();
-        MenuSubCmd_SetValue(0x199);
+        EE_PROTO(int (*)(int), MenuSubCmd_SetValue)(0x199);
         *state = 53;
         break;
     case 53:
@@ -2265,7 +2253,7 @@ loop:
         b[0] = TkMenuItemHelp(13);
         TkMenuOpenSubCmdWindowBeside(0, a, b, 2, 2);
         MenuSubCmd_SetValue(-0x199);
-        MenuSubCmd_SetValue2(0x199);
+        EE_PROTO(int (*)(int), MenuSubCmd_SetValue2)(0x199);
         *state = 31;
         break;
     }
@@ -2381,7 +2369,7 @@ loop:
         MenuSubCmd_SetValue2(-0x199);
         MenuSubCmd_SetValue(0x199);
         TkMenuCloseSubCmdWindow1();
-        ((void (*)(int))TkMenuItemRefresh)(4);
+        EE_PROTO(void (*)(int), TkMenuItemRefresh)(4);
         *state = 51;
         /* fallthrough */
     case 49:

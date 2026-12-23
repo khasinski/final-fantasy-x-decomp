@@ -46,7 +46,7 @@ void MenuKaizou_BuildItemList(int a0)
 {
     u8 *buf;
 
-    TkMn2BuildItemList_thunk(5, MsGetSaveWeapon(g_MenuKaizouWeaponList[a0], &buf));
+    TkMn2BuildItemList_thunk(5, (sptr)MsGetSaveWeapon(g_MenuKaizouWeaponList[a0], &buf));
 }
 
 int MenuEquip_IsSelectable(int id, int b)
@@ -92,7 +92,7 @@ void UpdateGearCustomizationMenuState(Task *t)
     s32 *state;
     int st;
 
-    ((int (*)(void))TkMn2CalcStatusBGRatio)();
+    EE_PROTO(int (*)(void), TkMn2CalcStatusBGRatio)();
     state = &g_MenuKaizouState;
     st = *state;
 loop:
@@ -109,7 +109,7 @@ loop:
         st = 2;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 2:
-        ((int (*)(Task *))TkMenuCtrlSelFileWindow)(t);
+        EE_PROTO(int (*)(Task *), TkMenuCtrlSelFileWindow)(t);
         if (t->selectionStep > 0) {
             if (MenuEquip_IsSelectable(g_MenuKaizouWeaponList[t->selection], 0) != 0) {
                 PLAY_SE(0x80000001);
@@ -139,7 +139,7 @@ loop:
         Task *yn = TOMenuGetYesNoWindow();
 
         if (yn != 0 && yn->selectionStep != 0) {
-            ((int (*)(void))TOMenuCloseYesNoWindow)();
+            EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
             *state = 1;
         }
         break;
@@ -164,7 +164,7 @@ loop:
             u8 *mes;
 
             slot += g_MenuKaizouItemWindow->selection;
-            ((int (*)(int, int, int))TkMn2SetMacroParam)(1, 0x35, slot->h0);
+            EE_PROTO(int (*)(int, int, int), TkMn2SetMacroParam)(1, 0x35, slot->h0);
             switch (slot->b2) {
             case 0xB:
                 PLAY_SE(0x80000001);
@@ -195,7 +195,7 @@ loop:
     case 8:
         TkMn2SeqStopScene(g_TkMenuKaizouSeqScene23);
         TkMenuKaizouCloseWindow2();
-        TkMn2InitStatusBG();
+        EE_PROTO(int (*)(void), TkMn2InitStatusBG)();
         *state = 1;
         break;
     case 9:
@@ -205,7 +205,7 @@ loop:
         Task *yn = TOMenuGetYesNoWindow();
 
         if (yn != 0 && yn->selectionStep != 0) {
-            ((int (*)(void))TOMenuCloseYesNoWindow)();
+            EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
             *state = 6;
         }
         break;
@@ -229,14 +229,14 @@ loop:
         if (yn->selectionStep < 0) {
             func_002EF240(g_TkMenuKaizouCloseMsg);
             func_002EF240(g_TkMenuKaizouSelCounterFmt, yn->selectionStep);
-            ((int (*)(void))TOMenuCloseYesNoWindow)();
+            EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
             *state = 6;
         } else if (yn->selectionStep != 0) {
             int sel;
 
             func_002EF240(g_TkMenuKaizouSelCounterFmt, yn->selectionStep);
             sel = yn->selection;
-            ((int (*)(void))TOMenuCloseYesNoWindow)();
+            TOMenuCloseYesNoWindow();
             if (sel == 0) {
                 st = 0xD;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -545,7 +545,7 @@ void DrawGearCustomizationMenu(Task *t)
         cost = 100;
     }
     if (item >= 0) {
-        TkMn2ItemRequireWindow(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
+        EE_PROTO(int (*)(int, int, int, int, int), TkMn2ItemRequireWindow)(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
         TkMn2DrawSheetCellPlate(g_TkMenuKaizouMojiPlate3Rect[0], g_TkMenuKaizouMojiPlate3Rect[1], 0x10);
     }
     TkMenuGetCurrentPlayer();

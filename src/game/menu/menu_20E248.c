@@ -67,7 +67,7 @@ void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
     it.col.c[2] = 0x80;
     it.col.c[3] = 0x80;
     it.f13 = a;
-    TOMkpPlainDrawRegs();
+    EE_PROTO(int (*)(void), TOMkpPlainDrawRegs)();
     while (*s) {
         TOFontGlyphSprite(s, &ci);
         TOGlyphAdvance(&it, &ci);

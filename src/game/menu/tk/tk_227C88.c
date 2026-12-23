@@ -9,13 +9,11 @@
 #include "ffx/menu_aeon.h"
 #include "ffx/particle_tables.h"
 
-extern void _tk_TOSeqGetPoint(int, const char *, s32 *, s32 *) __asm__("TOSeqGetPoint");
-
 void TkMn2DrawGillPlate(int p, int x, int y)
 {
     s32 v[2];
 
-    _tk_TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &v[0], &v[1]);
+    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &v[0], &v[1]);
     TkMn2DrawShapeXY(p + 0x60, x, 0xD5);
     TkMn2DrawShapeXY(p + 0x60 + v[0], x, 0xD6);
     TkMn2DrawValueSR(p + g_TkMn2GillPlateValueOfs[0] - g_TkMn2GillPlateBaseOfs[0] + 0x60, x + g_TkMn2GillPlateValueOfs[1] - g_TkMn2GillPlateBaseOfs[1], y, 0x25);
@@ -201,8 +199,6 @@ void *TkMn2GetExcelData(int id, ExcelTable *table) {
     return MsGetExcelData(id, table, &text);
 }
 
-extern void _tk_TkMn2DrawMenuItem(int, int, int, int) __asm__("TkMn2DrawMenuItem"); /* DEBT(TYPE): funcs.h declares int */
-
 void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int unit_price, int gil)
 {
     FlagRec plate;
@@ -233,7 +229,7 @@ void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int un
     py = y + g_TkMn2IShopBuySellItemPlate.rect[1] - g_TkMn2IShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellItemOfs[1];
     TkMn2DrawShapeByKind(px, py, 8);
     TkMn2DrawShapeXY(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
-    _tk_TkMn2DrawMenuItem(item, px, py, 0);
+    TkMn2DrawMenuItem(item, px, py, 0);
 
     px = x + g_TkMn2IShopBuySellItemPlate.rect[0] - g_TkMn2IShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellCountIconOfs[0];
     py = y + g_TkMn2IShopBuySellItemPlate.rect[1] - g_TkMn2IShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellCountIconOfs[1];
@@ -244,7 +240,7 @@ void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int un
     px = x + g_TkMn2IShopBuySellGilPlateRect[0] - g_TkMn2IShopBuySellPlate.rect[0];
     py = y + g_TkMn2IShopBuySellGilPlateRect[1] - g_TkMn2IShopBuySellPlate.rect[1];
     TkMn2DrawSheetCellPlate(px, py, 0x14);
-    _tk_TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &pt0, &pt1);
+    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &pt0, &pt1);
     TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD5);
     TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60 + pt0, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD6);
     TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs2[0] + 0x60, py + g_TkMn2IShopBuySellGilShapeOfs2[1], 0xD5);
@@ -292,7 +288,7 @@ void TkMn2WeaponBuySellWindow(int x, int y, sptr item, int price, int gil)
     px = x + g_TkMn2WShopBuySellGilPlateRect[0] - g_TkMn2WShopBuySellPlate.rect[0];
     py = y + g_TkMn2WShopBuySellGilPlateRect[1] - g_TkMn2WShopBuySellPlate.rect[1];
     TkMn2DrawSheetCellPlate(px, py, 0x14);
-    _tk_TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &pt0, &pt1);
+    TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &pt0, &pt1);
     TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD5);
     TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60 + pt0, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD6);
     TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs2[0] + 0x60, py + g_TkMn2WShopBuySellGilShapeOfs2[1], 0xD5);

@@ -10,8 +10,6 @@
 extern void TOMkpWindowPlain(int x, int y, int w, int h);
 extern void TOMkpBaseMesFontL(int a, void *b, int c, int d);
 /* DEBT(TYPE): this caller reserves v0 after drawing text. */
-extern int _TOMkpBaseMesFontPlain(void *a, int b, int c) __asm__("TOMkpBaseMesFontPlain");
-extern void TOMakePktShapeCursor(int a, int b, int c);
 extern void TOSeqSetScenePosByName(int a, char *b, int c, int d);
 
 void TOMenuDrawYesNoWindow(Task *t)
@@ -76,12 +74,12 @@ void TOMenuDrawYesNoWindow(Task *t)
         int ox = (0x200 - max_w) / 2;
         wy = ty + h0;
         ty = wy + 8;
-        _TOMkpBaseMesFontPlain(t->data.prompt.first, ox, ty);
+        EE_PROTO(int (*)(void *, int, int), TOMkpBaseMesFontPlain)(t->data.prompt.first, ox, ty);
         if (t->selection == 0) {
             TOMakePktShapeCursor(0, ox, ty);
         }
         ty = wy + 0x1A;
-        _TOMkpBaseMesFontPlain(t->data.prompt.second, ox, ty);
+        EE_PROTO(int (*)(void *, int, int), TOMkpBaseMesFontPlain)(t->data.prompt.second, ox, ty);
         if (t->selection != 0) {
             TOMakePktShapeCursor(0, ox, ty);
         }
@@ -453,7 +451,7 @@ void MenuSubCmd_DrawRow(Task *o)
         col = (ok == 0);
         TODrawScissorXYWH(sc_x, 0, sc_w2, 0x19F);
         TOMkpBaseMesFont(txt, curx, ty, col);
-        ((int (*)(int, int, int, int))TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
+        EE_PROTO(int (*)(int, int, int, int), TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
         if (i == o->selection) {
             if (o->selectionStep <= 0) {
                 TOMakePktShapeCursor(0, curx, ty);
@@ -501,7 +499,7 @@ void MenuSubCmd_DrawItems(Task *o)
             ok = 1;
         }
         TOMkpBaseMesFont(txt, curx, ty, ok == 0);
-        ((int (*)(int, int, int, int))TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
+        EE_PROTO(int (*)(int, int, int, int), TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
         if (i == o->selection) {
             if (o->selectionStep <= 0) {
                 if (o->transition == 0x1000) {

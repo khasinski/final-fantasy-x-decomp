@@ -861,7 +861,7 @@ void TOMkpPadButtonData(int pad0, int x, int y)
     TOCtrlPkt();
 }
 
-int TOMkpPadShapeByIndex(int n, int x, int y)
+void TOMkpPadShapeByIndex(int n, int x, int y)
 {
     V4IconTbl a = g_TOPadDpadShapeIds;
     V4IconTbl2 b = g_TOPadButtonShapeIds;
@@ -875,7 +875,7 @@ int TOMkpPadShapeByIndex(int n, int x, int y)
     if ((u32)(n - 0x10) < 0x7F1) {
         TOMkpShapeXY(b.id[n - 0x10], x, y);
     }
-    return TOCtrlPkt();
+    TOCtrlPkt();
 }
 
 void TOMkpBtlRatioNumber(float value, int b, int c, u32 rgba)

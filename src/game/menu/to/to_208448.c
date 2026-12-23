@@ -550,8 +550,8 @@ int _TODrawWindowHelp(MenuSlot *w)
     f.box.y1 = w->cur[3];
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    ((int (*)(int, int, s16, s16, s16, int, int))TODrawMenuPlateXYWC2_Rfix)(0x10D, 0x10E, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
-    ((int (*)(int, int, s16, s16, s16, int, int))TODrawMenuPlateXYWC2_Rfix)(0xCE, 0xCF, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
+    EE_PROTO(int (*)(int, int, s16, s16, s16, int, int), TODrawMenuPlateXYWC2_Rfix)(0x10D, 0x10E, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+    TODrawMenuPlateXYWC2_Rfix(0xCE, 0xCF, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
     TOMkpShapeXY(0x106, g_TOHelpWinX + 0x50, g_TOHelpWinY);
     TOMakePktScissor(0, 8, 0x1FF, 0x1C);
     return 0;

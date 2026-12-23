@@ -9,7 +9,6 @@
 void TODrawScissorXYWH(int x, int y, int w, int h);
 void TOMkpBtlWindowFrame(int x, int y, int w, int h);
 void *TOAddPktMenuIcon(void *list, int x, int y, u8 icon);
-void TOMkpBaseMesFontPlain(void *a, int b, int c);
 
 void TOBtlDrawWeaponAbilityWindow(int id, int x, int y)
 {

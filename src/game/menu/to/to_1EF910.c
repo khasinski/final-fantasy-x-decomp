@@ -15,10 +15,8 @@ void TOInitScreen(void)
 }
 
 extern u32 *_to_pkt_buf __asm__("g_TOPktBuf");
-extern Quad32 *_to_TOAdpWords4(void *, int, int, int, int) __asm__("TOAdpWords4");
 
-/* DEBT(TYPE): declared int without a return value; a void callee would be tail-called by TOCtrlPkt */
-int TOOpenPktbuff(void)
+void TOOpenPktbuff(void)
 {
     g_TOPktCursor = _to_pkt_buf;
     GIF_CUR()->ul128 = 0;
@@ -47,14 +45,13 @@ void TODrawKick(void)
     }
 }
 
-/* DEBT(TYPE): int return, no value on the early exits (TOOpenPktbuff is the tail call and is not sibcalled) */
-int TOCtrlPkt(void)
+void TOCtrlPkt(void)
 {
     if (g_TOAddPktEnabled != 0) {
         if (!(g_TOPktCursor < (void *)g_TOPktBuffKickLimit)) {
             TOClosePktbuff();
             TODrawKick();
-            return TOOpenPktbuff();
+            EE_PROTO(int (*)(void), TOOpenPktbuff)(); /* the original does not turn this into a jump */
         }
     }
 }
@@ -123,7 +120,7 @@ Quad32 *TOAdpBoxXY2RGBA(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, in
     p->reg = 0x441EE;
     p = TOAdpALPHA(p + 1, 0, 1, 0, 1, 0x80);
     p = TOAdpTEST(p, 1, 7, 0, 0, 0, 0, 0, 0);
-    q = _to_TOAdpWords4(p, r, g, b, a);
+    q = TOAdpWords4(p, r, g, b, a);
     q = TOAdpXYZ2Offset(q, x0, y0);
     return TOAdpXYZ2Offset(q, x1, y1);
 }

@@ -1,6 +1,4 @@
 /* tu_231 0x209460-0x20cc98: low; ~TOSetExeWindowArea (config/tu_map.tsv) */
-#define TODrawMessageWindowForMenu _hdr_TODrawMessageWindowForMenu
-#define TODrawMessageWindow _hdr_TODrawMessageWindow
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -11,8 +9,6 @@
 #include "ffx/menu_panel.h"
 #include "ffx/menu_tk_ui_ext.h"
 #include "ffx/globals.h"
-#undef TODrawMessageWindow
-#undef TODrawMessageWindowForMenu
 
 void TOSortMessageWindowPriority(s16 *out);
 
@@ -72,7 +68,7 @@ int TOControlWindow(int i)
     return m->update(m);
 }
 
-int TOCloseWindow(int i)
+void TOCloseWindow(int i)
 {
     MenuSlot *s = g_TOWindows[i];
 
@@ -107,7 +103,7 @@ int TOGetWindowStatus(int i)
     return g_TOWindows[i]->state;
 }
 
-int TOSetWindowKind(int i, int v)
+void TOSetWindowKind(int i, int v)
 {
     MenuSlot *s = g_TOWindows[i];
 
@@ -191,7 +187,7 @@ void TOInit(void)
     TkMenuSetSceneDataAdrs(1, g_TOSeqMenuData);
     TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
     TOSeqInitParam();
-    MacroDic_Load();
+    EE_PROTO(int (*)(void), MacroDic_Load)();
     D_00323910[0] = 0x12;
     D_00323910[1] = 0x50;
     D_00323910[2] = 0;
@@ -581,7 +577,7 @@ void TOInitMessageWindow(int i)
     R4PT(i)->p14->handlePad = TOFuncPadMessageNewPage;
 }
 
-int TOOpenMessageWindow(int w)
+void TOOpenMessageWindow(int w)
 {
     D_0068F0A8[w]->w00 = 1;
     TOOpenWindow(w);
@@ -919,7 +915,7 @@ void TOSortMessageWindowPriority(s16 *out)
     }
 }
 
-int TOSetMessageWindowFocus(int i)
+void TOSetMessageWindowFocus(int i)
 {
     int j;
 

@@ -19,7 +19,6 @@ void TODrawPlainTextStyle(u8 *text, int b, int c, u8 d)
 }
 
 extern TextItem g_TOTextItem;
-void TOMakePktFont1612(void *p, void *q);
 
 void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4)
 {

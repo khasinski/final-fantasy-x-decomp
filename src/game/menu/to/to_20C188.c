@@ -1,6 +1,4 @@
 /* tu_231 0x209460-0x20cc98: low; ~TOSetExeWindowArea (config/tu_map.tsv) */
-#define TODrawMessageWindowForMenu _hdr_TODrawMessageWindowForMenu
-#define TODrawMessageWindow _hdr_TODrawMessageWindow
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/dma_channel.h"
@@ -11,8 +9,6 @@
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_panel.h"
-#undef TODrawMessageWindow
-#undef TODrawMessageWindowForMenu
 
 
 u8 *TOGetSaveChrName(int i)
@@ -36,7 +32,7 @@ void TOInitPadData(void)
     D_003238D0.b21 = 0x80;
 }
 
-typedef struct {
+typedef struct FtcHdr {
     u8 pad00[4];
     u16 h04;
     u16 pad06;

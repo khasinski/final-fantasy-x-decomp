@@ -419,7 +419,7 @@ void TkMenuCtrlConfig(Task *t)
             }
             break;
         case 10:
-            ((int (*)(void))TOMenuCloseYesNoWindow)();
+            EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
             *step = 11;
             break;
         case 11:
@@ -490,7 +490,7 @@ void MenuConfig_DrawRows(int unused)
 
     for (i = 0; i < g_TkMenuConfigRows; i++) {
         MenuConfig_DrawOptionRow(0, 0, i);
-        ((int (*)(void))TkMn2DrawKickSyncPacket2)(); /* DEBT(CAST): the original call site sees an int-returning declaration */
+        EE_PROTO(int (*)(void), TkMn2DrawKickSyncPacket2)(); /* DEBT(CAST): the original call site sees an int-returning declaration */
     }
 }
 

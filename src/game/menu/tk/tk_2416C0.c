@@ -27,7 +27,7 @@ void Math_SemicircleTable(s16 *arr, int n, int scale)
     base[n - 1] = 0;
 }
 
-typedef struct {
+typedef struct TkBoxParam {
     u32 c0;
     u32 c1;
     u32 c2;

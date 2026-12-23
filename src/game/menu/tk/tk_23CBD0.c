@@ -1,5 +1,4 @@
 /* tu_266 0x23cbd0-0x2414f0: medium; ~Tk (config/tu_map.tsv) */
-#define TOMenuCloseYesNoWindow _hdr_TOMenuCloseYesNoWindow
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"
@@ -8,8 +7,9 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/globals.h"
-#undef TOMenuCloseYesNoWindow
-int TOMenuCloseYesNoWindow(void);
+
+/* The EE code of this file was made with an int result. */
+#define TOMenuCloseYesNoWindow EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)
 
 void MenuSave_PathData(char *dst, int n)
 {
@@ -158,7 +158,6 @@ void TkMenuCopyLoadedSave(SaveData *dst, SaveFile *src)
 }
 
 void TkSetEvSaveStatus(SaveData *p);
-int TkMenuGetPlayerListMax2(void);
 int TkMenuGetPlayerFromIndex2(int i);
 int TkMenuGetGil(void);
 u8 AtelGetAlbhedRikku(void);
@@ -265,7 +264,6 @@ void TkMenuCtrlSaveChoiceNop(Task *window) {
 extern s32 g_TkMenuSaveChoiceRow;
 void TOMkpWindowPlain(int, int, int, int);
 void TOMkpShapeXY(int, int, int);
-void TOMkpBaseMesFont(void *a, int b, int c, int d);
 
 void TkMenuDrawSaveChoice(Task *window)
 {
@@ -818,7 +816,6 @@ void TkMenuDrawSavePartyFaces(Task *o, int x, int y)
 }
 
 void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode);
-void TODrawScrollBar(int a0, int a1, int a2, int a3, int t0, int t1, int t2);
 
 void MenuSaveLoad_DrawSlotList(Task *o)
 {
@@ -1294,7 +1291,7 @@ loop:
         if (trg & 0x20) {
             if (g_TkMenuSaveChoiceEnabled[g_TkMenuSaveChoiceRow] != 0) {
                 PLAY_SE(0x80000001);
-                ((int (*)(int))TkMcSetExecPort)(g_TkMenuSaveChoiceRow);
+                EE_PROTO(int (*)(int), TkMcSetExecPort)(g_TkMenuSaveChoiceRow);
                 *state = 0x10;
             } else {
                 PLAY_SE(0x80000003);

@@ -1,6 +1,4 @@
 /* tu_264 0x23a450-0x23c658: medium; ~Tk (config/tu_map.tsv) */
-#define TOMenuCloseYesNoWindow _hdr_TOMenuCloseYesNoWindow
-#define TkMn2SetMainFrameRatioDiff _hdr_TkMn2SetMainFrameRatioDiff
 #include "common.h"
 #include "ffx/menu_transition.h"
 #include "ffx/menu_aeon.h"
@@ -12,11 +10,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/globals.h"
-#undef TOMenuCloseYesNoWindow
-#undef TkMn2SetMainFrameRatioDiff
 
-int TOMenuCloseYesNoWindow(void); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
-int TkMn2SetMainFrameRatioDiff(int a); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
 
 void TkMn2GetIShopPos(void)
 {
@@ -103,7 +97,7 @@ int MenuShop_SellPrice(int a0)
 {
     ShopPrice *price = TkMn2GetExcelData(a0 & 0xFFF, g_TkMenuIShopPriceTable);
 
-    return NkzGetItemSellPrice(g_TkMenuIShopShopId, price->gil);
+    return EE_PROTO(long long (*)(int, int), NkzGetItemSellPrice)(g_TkMenuIShopShopId, price->gil);
 }
 
 void MenuIShop_CountSlots(void)
@@ -501,7 +495,7 @@ void MenuIShop_BuyListDraw(Task *t)
     V5_TkMn2DrawInitPacket_void();
     list = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
     TkMn2DrawCommonWindow(&g_TkMn2IShopBuyListPlate);
-    TkMn2DrawSheetCellPlateShade(g_TkMn2IShopMojiPlate1Rect[0], g_TkMn2IShopMojiPlate1Rect[1], 9);
+    EE_PROTO(int (*)(int, int, int), TkMn2DrawSheetCellPlateShade)(g_TkMn2IShopMojiPlate1Rect[0], g_TkMn2IShopMojiPlate1Rect[1], 9);
     px = g_TkMn2IShopBuyListPlate.rect[0] + g_TkMn2IShopBuyListRowOfs[0];
     py = g_TkMn2IShopBuyListPlate.rect[1] + g_TkMn2IShopBuyListRowOfs[1];
     TkMn2DrawShapeXY(px, py, 0xFD);
@@ -808,7 +802,7 @@ again:
         st = 7;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 6:
-        TkMenuRestartSubCmdWindow2();
+        EE_PROTO(int (*)(void), TkMenuRestartSubCmdWindow2)();
         *state = 7;
         st = 7;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -896,7 +890,7 @@ again:
         Task *yn = TOMenuGetYesNoWindow();
 
         if (yn != 0 && yn->selectionStep != 0) {
-            MENU_CALL_AND_SET_STATE(TOMenuCloseYesNoWindow(), state, 9);
+            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)(), state, 9);
         }
         break;
     }
@@ -968,7 +962,7 @@ again:
     case 0x1E:
         MenuIShop_CloseSellWindow();
         MenuIShop_CloseSelWindow();
-        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, 0x1F);
+        MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(0x10), state, 0x1F);
         break;
     case 0x1F:
         if (TkMn2GetMainFrameRatio() < 0x80) {
@@ -1010,7 +1004,6 @@ void TkMenuIShopCloseAll(void) {
 void TkMenuIShopRemoveNop(void) {
 }
 
-s32 TkMenuDebugPrintTaskState(char *label, Task *t);
 void TkMenuDebugPrintProcState(char *label, V5Proc *p);
 
 void TkMenuIShopDebugDraw(void)
@@ -1027,16 +1020,16 @@ void TkMenuIShopDebugDraw(void)
         TODapsPrintf(g_TkMenuIShopDebugNewlineStr);
         TODapsPrintf(g_TkMenuIShopDebugMaxFmt, TkMn2GetDrawEndMax());
         TODapsPrintf(g_TkMenuIShopDebugFreeFmt, TkMenuMainCountFreeWindows());
-        ((void (*)(const char *, ...))TODapsPrintf)(g_TkMenuIShopDebugTimerFmt, TkMenuGetFrameCount());
+        TODapsPrintf(g_TkMenuIShopDebugTimerFmt, TkMenuGetFrameCount());
         TODapsPrintf(g_TkMenuIShopDebugShopIdFmt, g_TkMenuIShopShopId);
         TODapsPrintf(g_TkMenuIShopDebugRatioFmt, Get_g_AtelShopRatio());
         TODapsPrintf(g_TkMenuIShopDebugPadFmt, pad);
         TODapsPrintf(g_TkMenuIShopDebugPadRepeatFmt, rep);
-        ((void (*)(const char *, ...))TODapsPrintf)(g_TkMenuIShopDebugPadTriggerFmt, trg);
-        TkMenuDebugPrintTaskState(g_TkMenuIShopDebugSubLabel, g_TkMenuSubCmdWindow0);
-        TkMenuDebugPrintTaskState(g_TkMenuIShopDebugBuyLabel, g_TkMenuIShopSelWindow);
-        TkMenuDebugPrintTaskState(g_TkMenuIShopDebugSellLabel, g_TkMenuIShopSellListWindow);
-        TkMenuDebugPrintTaskState(g_TkMenuIShopDebugBuyNumLabel, g_TkMenuIShopBuyWindow);
+        TODapsPrintf(g_TkMenuIShopDebugPadTriggerFmt, trg);
+        EE_PROTO(s32 (*)(char *, Task *), TkMenuDebugPrintTaskState)(g_TkMenuIShopDebugSubLabel, g_TkMenuSubCmdWindow0);
+        EE_PROTO(s32 (*)(char *, Task *), TkMenuDebugPrintTaskState)(g_TkMenuIShopDebugBuyLabel, g_TkMenuIShopSelWindow);
+        EE_PROTO(s32 (*)(char *, Task *), TkMenuDebugPrintTaskState)(g_TkMenuIShopDebugSellLabel, g_TkMenuIShopSellListWindow);
+        EE_PROTO(s32 (*)(char *, Task *), TkMenuDebugPrintTaskState)(g_TkMenuIShopDebugBuyNumLabel, g_TkMenuIShopBuyWindow);
         TkMenuDebugPrintTaskState(g_TkMenuIShopDebugSellNumLabel, g_TkMenuIShopSellWindow);
         TkMenuDebugPrintProcState(g_TkMenuIShopDebugCtrlLabel, &g_TkMenuIShopProcs);
     }

@@ -263,7 +263,7 @@ void MsExchangeSaveWeapon(void)
     SwapSaveGear(g_BtlEndSaveWeaponList[g_BtlEndSpoilWeaponTop + g_TkBtlEndSpoilWeaponCursor[0]], btlgetdata.equipmentIds[g_TkBtlEndSpoilWeaponCursor[1]]);
 }
 
-void BtlEnd_SelectedWeapon(void)
+SaveEquipment *BtlEnd_SelectedWeapon(void)
 {
     u8 *pos;
     int id = g_BtlEndSpoilWeaponSide;
@@ -276,7 +276,7 @@ void BtlEnd_SelectedWeapon(void)
     } else {
         id = btlgetdata.equipmentIds[g_BtlEndEquipSlot];
     }
-    MsGetSaveWeapon(id, &pos);
+    return MsGetSaveWeapon(id, &pos);
 }
 
 void TOMenuFieldMusic(void)
@@ -330,7 +330,6 @@ void TODebugClearPrintFlag(void);
 int AtelGetKeepPlayStatusFanfare(void);
 int TkSndReportStatus(void);
 int SndSyncMusicStandby(int a);
-s8 AtelCheckMenuOtakaraFlag(void);
 int AtelGetKeepPlayStatusFadeIn(void);
 void Sg_FadeIn(int a);
 
@@ -619,7 +618,7 @@ again:
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         if (trg & 0x20) {
-            if (((u8 *(*)(void))BtlEnd_SelectedWeapon)()[6] != 0xFF) {
+            if (BtlEnd_SelectedWeapon()->equippedBy != 0xFF) {
                 SndSepPlaySimple(0x80000003);
             } else {
                 SndSepPlaySimple(0x80000001);
@@ -955,7 +954,6 @@ void BtlEnd_TakeSpoils(void)
     }
 }
 
-int MsAddEquipment(void *a);
 void Math_SemicircleTable(void *a, int b, int c);
 int MsGetSaveWeaponAmount(s32 *a);
 extern s32 D_00693344;
@@ -1109,9 +1107,6 @@ void BtlEnd_DrawCursor(void)
     BtlEnd_DrawSheetCellPlate(10, 0x94, 0x2D);
 }
 
-/* DEBT(TYPE): both are void (menu_1F4818 / to_1F5060); this unit was compiled against int-returning declarations */
-int TOMkpShapeByKind(int x, int y, int sel);
-int TOMkpMenuIconItemName(int a, int x, int y, int d);
 void TOMkpMenuIconWeaponName(int id, int x, int y, int d);
 
 void BtlEnd_DrawItemPage(s32 x)
@@ -1126,8 +1121,8 @@ void BtlEnd_DrawItemPage(s32 x)
     BtlEnd_DrawSheetCellPlate(0xB, x + 0x1C, 0x2D);
     TOMenuOpenPktBuffTmp();
     for (i = 0; i < btlgetdata.itemCount; i++) {
-        TOMkpShapeByKind(px, py, 0xA);
-        TOMkpMenuIconItemName(btlgetdata.itemIds[i], px, py, 0);
+        EE_PROTO(int (*)(int, int, int), TOMkpShapeByKind)(px, py, 0xA);
+        EE_PROTO(int (*)(int, int, int, int), TOMkpMenuIconItemName)(btlgetdata.itemIds[i], px, py, 0);
         TOMkpValueFontMClutRight(btlgetdata.quantities[i], x + 0xF1, py + 6, 0);
         py += 0x20;
     }
@@ -1265,7 +1260,6 @@ void BtlEnd_DrawSpoilListPage(int y)
 
 void TOMkpMenuIconAbilityName(int, int, int, int);
 int TkMenuGetFrameCount(void);
-void TOMakePktShapeCursor(int, int, int);
 void BtlEnd_DrawSheetCellPlate(int, int, int);
 
 void BtlEnd_DrawExchangePage(int x)
@@ -1436,7 +1430,7 @@ void TkBtlEndDrawLegendNotice(void)
 void BtlEnd_DrawFrame(void)
 {
     TOMenuOpenPktBuffTmp();
-    ((int (*)())TODrawMenuPlateXYWC2_Rfix)(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1); /* DEBT(TYPE): called as returning int */
+    EE_PROTO(int (*)(), TODrawMenuPlateXYWC2_Rfix)(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1); /* DEBT(TYPE): called as returning int */
     TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpPlateColor0, g_TOHelpPlateColor1);
     TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
     if (g_BtlEndMessage != 0) {
@@ -1552,7 +1546,7 @@ void BtlEnd_InitState(int a)
 {
     switch ((u8)a) {
     default:
-        AtelSetBattleEndKeepRecoverType(a);
+        EE_PROTO(int (*)(s32), AtelSetBattleEndKeepRecoverType)(a);
         g_TkBtlEndState = 1;
         break;
     case 1:

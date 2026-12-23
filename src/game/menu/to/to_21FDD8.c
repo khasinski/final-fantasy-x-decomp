@@ -1,12 +1,10 @@
 /* tu_246 0x21fdd8-0x2207e8: low; ~TOMenuInit (config/tu_map.tsv) */
-#define TOInitMenuGraph _hdr_TOInitMenuGraph
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
-#undef TOInitMenuGraph
 
 void TOMenuInit(void)
 {

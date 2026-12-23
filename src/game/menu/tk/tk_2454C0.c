@@ -606,7 +606,7 @@ int TkMenuDrawWindow1612(int x, int y, int w, int h)
     return 0;
 }
 
-void TkMenuDrawCurvedBox(int a, int b) {
+void TkMenuDrawCurvedBox(int a, struct TkBoxParam *b) {
     u8 *p = g_TkMenuPacketPtr;
     TkDmaTag *tag = (TkDmaTag *)p;
 

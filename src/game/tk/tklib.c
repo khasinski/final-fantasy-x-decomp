@@ -148,7 +148,7 @@ int TkGetEventNewGame(void)
     return TkGetSaveEventAddress()->x2B;
 }
 
-int TkSetEventNewGame(int v)
+void TkSetEventNewGame(int v)
 {
     TkGetSaveEventAddress()->x2B = v;
 }
@@ -1022,7 +1022,6 @@ void func_20645E0(void);
 void TkInitDeci2(void);
 void TkInitThreads(void);
 void TkInitMc(void);
-s32 read_thread_init(void);
 void printf_cut(void);
 void TOInit(void);
 void AtelInitTotal(void);
@@ -1065,11 +1064,11 @@ void TkInit(void)
     }
     {
         u8 *c = TkGetFFXCofingAdrs();
-        ((void (*)(int))SndClearMusicMute)((s8)c[0xD]);
+        SndClearMusicMute((s8)c[0xD]);
         D_005661F4 = c[0xE];
     }
     TkInitStartMap();
-    read_thread_init();
+    EE_PROTO(s32 (*)(void), read_thread_init)();
     if (g_FFXPcFlag == 0) {
         printf_cut();
     }

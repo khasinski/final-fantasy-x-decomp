@@ -551,7 +551,7 @@ void TkMn2DrawHLine(int x, int y, int w, u32 c0, u32 c1)
     }
 }
 
-int TkMn2DrawRect(int x, int y, int w, int h, int c0, int c1) /* DEBT(TYPE): declared int in funcs.h, no value returned */
+void TkMn2DrawRect(int x, int y, int w, int h, int c0, int c1)
 {
     u8 *p = (u8 *)g_TkMn2DrawCursor;
     CmdRec *tag = (CmdRec *)p;
@@ -588,7 +588,7 @@ int TkMn2DrawRect(int x, int y, int w, int h, int c0, int c1) /* DEBT(TYPE): dec
     }
 }
 
-int TkMn2DrawScissorRect(int x, int y, int w, int h) /* DEBT(TYPE): declared int in funcs.h, no value returned */
+void TkMn2DrawScissorRect(int x, int y, int w, int h)
 {
     u8 *p;
     CmdRec *tag;
@@ -875,7 +875,7 @@ void TkMn2DrawChrStatusPlate(int x, int y, int k)
     p->wC = 0x50000000 | (n - 1);
 }
 
-int TkMn2DrawChrSmallPlate(int x, int y, int k) /* DEBT(TYPE): declared int in u4.h, no value returned */
+void TkMn2DrawChrSmallPlate(int x, int y, int k)
 {
     CmdRec *p;
     u32 n;

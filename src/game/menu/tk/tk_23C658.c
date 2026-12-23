@@ -56,10 +56,8 @@ void TkMenuRefreshPartyList(void);
 void TkMenuUpdateAllPara(void);
 void TkMsSetSaveParamAll(void);
 void TOMenuAtelReq(int a, int b, int c);
-int TkMn2SetMainFrameRatioDiff(int a);
 int TkMenuGetPlayerListMax(void);
 int TkMenuGetSummonListMax(void);
-int TkMenuMainGetMenuActiveMask(void);
 void SndSepLock(int a);
 
 void TkMenuCtrlTuto(Task *o)
@@ -110,8 +108,8 @@ void TkMenuCtrlTuto(Task *o)
     case 5:
         TOMenuAtelReq(1, 0, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
         func_002EF240(g_TkMenuTutoRequestFmt, g_TkMenuTutoIndex, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
-        TkMn2SetMainFrameRatioDiff(-16);
-        ((void (*)(int, int))TkMenuMainActiveMenu)(g_TkMenuTutoTable[g_TkMenuTutoIndex].w0, 0);
+        EE_PROTO(int (*)(int), TkMn2SetMainFrameRatioDiff)(-16);
+        EE_PROTO(void (*)(int, int), TkMenuMainActiveMenu)(g_TkMenuTutoTable[g_TkMenuTutoIndex].w0, 0);
         func_002EF240(g_TkMenuTutoOpenMenuFmt, g_TkMenuTutoTable[g_TkMenuTutoIndex].w0);
         func_002EF240(g_TkMenuTutoPlayerCountFmt, TkMenuGetPlayerListMax());
         func_002EF240(g_TkMenuTutoSummonCountFmt, TkMenuGetSummonListMax());

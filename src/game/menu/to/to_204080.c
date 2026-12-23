@@ -153,7 +153,7 @@ int TOControlMessage(int i)
     return c->fn[5](c);
 }
 
-int TOCloseMessage(int i)
+void TOCloseMessage(int i)
 {
     MenuCmd *m = D_00668740[i];
 
@@ -608,7 +608,6 @@ s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
 }
 
 int TOGetMessageWindowMode(void);
-void _TOScanSelecterWH(int a, u8 *s, int b, int c);
 int TOGetChangeMacroWidth(int a, u8 *s, int b);
 u8 *TOGetChangeMacroAddress(int a, u8 *s);
 
@@ -900,7 +899,6 @@ int TOGetEasyMesWHFontL(u8 *text, int *w, int *h)
 
 s32 TOConvAlbhedWord(u8 *s, u8 *buf);
 void TOSetMessageChoice(int a, int b, int c, int d, int e);
-s32 _TOIntToMes(int a, u8 *b, int c, int d) __asm__("TOIntToMes");
 
 u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
 {
@@ -999,7 +997,7 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
                 }
                 if (*s == 0x10 && id >= 0) {
                     if (s[1] >= 0x50 && s[1] < 0x60) {
-                        _TOIntToMes(g_TOMsgSelects[id]->value, numBuf, s[1] - 0x4F, 1);
+                        TOIntToMes(g_TOMsgSelects[id]->value, numBuf, s[1] - 0x4F, 1);
                         _TOGetMessageWH(id, numBuf, &subW, &subH, a4, 0);
                         D_00668740[id]->w1E = 1;
                         curW += subW;
@@ -1110,7 +1108,7 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
                 }
                 if (*s == 0x10) {
                     if (s[1] >= 0x50 && s[1] < 0x60) {
-                        _TOIntToMes(g_TOMsgSelects[id]->value, numBuf, s[1] - 0x4F, 1);
+                        TOIntToMes(g_TOMsgSelects[id]->value, numBuf, s[1] - 0x4F, 1);
                         _TOGetMessageWH(id, numBuf, &subW, &subH, a2, 0);
                         TOSetMessageChoice(id, s[1] - 0x4F, curW, curH, subW);
                         curW += subW;
@@ -1155,7 +1153,7 @@ void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v)
     D_0066AB00[r][c]->value = v;
 }
 
-int TOBtlSetMacroCommandType(int r, int c, int v)
+void TOBtlSetMacroCommandType(int r, int c, int v)
 {
     D_0066AB00[r][c]->baseType = v;
     D_0066AB00[r][c]->type = v;
@@ -1180,7 +1178,6 @@ sptr TOGetMacroCommandValue(int r, int c)
 {
     return D_0066AB00[r][c]->value;
 }
-
 
 void MacroDic_Load(void)
 {
@@ -1217,7 +1214,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
 {
     u8 tmp[16];
     u8 *base;
-    u8 *ret;
+    u8 *ret HOST_ONLY(= 0); /* not set in the original for commands 0x14, 0x15 and 0x18 */
     u8 *tbl;
     u16 off;
     u8 idx = s[1] - 0x30;
@@ -1270,7 +1267,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                     return g_TOMacroFallbackText;
                 }
                 if (b->gil > 0) {
-                    _TOIntToMes(b->gil, g_TOMacroTextBuf, 0, 0);
+                    EE_PROTO(s32 (*)(int, u8 *, int, int), TOIntToMes)(b->gil, g_TOMacroTextBuf, 0, 0);
                     ret = g_TOMacroTextBuf;
                     break;
                 }
@@ -1296,7 +1293,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                 ret = TOGetChangeMacroAddress(id, tmp);
             }
             if ((u8)D_0066AB00[id][idx]->type >= 0x2B && (u8)D_0066AB00[id][idx]->type <= 0x32) {
-                _TOIntToMes(D_0066AB00[id][idx]->value, g_TOMacroTextBuf, D_0066AB00[id][idx]->type - 0x2A, 0);
+                EE_PROTO(s32 (*)(int, u8 *, int, int), TOIntToMes)(D_0066AB00[id][idx]->value, g_TOMacroTextBuf, D_0066AB00[id][idx]->type - 0x2A, 0);
                 ret = g_TOMacroTextBuf;
             }
         } else {
@@ -1337,7 +1334,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
         break;
     case 0x10:
         if ((u8)(s[1] - 0x50) < 8) {
-            g_TOMsgSelects[id]->value = _TOIntToMes(g_TOMsgSelects[id]->value, g_TOMacroTextBuf, s[1] - 0x4F, 1);
+            g_TOMsgSelects[id]->value = TOIntToMes(g_TOMsgSelects[id]->value, g_TOMacroTextBuf, s[1] - 0x4F, 1);
             ret = g_TOMacroTextBuf;
         } else {
             ret = 0;
@@ -1405,8 +1402,6 @@ int TOGetChangeMacroWidth(int a, u8 *b, int flags)
     return n;
 }
 
-void TOMakePktFont1612(TextItem *item, void *info);
-
 int TODrawChangeMacroLimit(int id, u8 *s, TextItem *item, int count, int limit)
 {
     func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
@@ -1432,8 +1427,6 @@ int TODrawChangeMacroLimit(int id, u8 *s, TextItem *item, int count, int limit)
     }
     return count;
 }
-
-void TOMakePktMovieFont1612(TextItem *item, void *info);
 
 void TODrawChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
 {

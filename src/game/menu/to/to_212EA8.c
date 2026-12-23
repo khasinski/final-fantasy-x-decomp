@@ -372,7 +372,7 @@ void TODrawBtlCtbParts(int id, int val, int x, int y)
         val = 0x14;
     }
     if (id < 8) {
-        if (id == 6 && ((int (*)(void))AtelGetScenarioFlag)() < 0x434) {
+        if (id == 6 && EE_PROTO(int (*)(void), AtelGetScenarioFlag)() < 0x434) {
             TOMkpShapeXY(0x1D4, x + val, y);
         } else {
             TOMkpShapeXY(id + 0x1B8, x + val, y);
@@ -499,7 +499,7 @@ void TOBtlDrawChangePrim(int id, int x, int y)
     TOMkpBtlWindowFrame(x, y, g_TOBtlSummonPrimW, g_TOBtlSummonPrimH);
     if (id >= 8) {
         TOMkpShapeXY(0x1C0, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
-    } else if (id == 6 && ((int (*)(void))AtelGetScenarioFlag)() < 0x434) {
+    } else if (id == 6 && EE_PROTO(int (*)(void), AtelGetScenarioFlag)() < 0x434) {
         TOMkpShapeXY(0x1D4, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
     } else {
         TOMkpShapeXY(id + 0x1B8, x + g_TOBtlChangePrimShapeOfsX, y + g_TOBtlChangePrimShapeOfsY);
@@ -567,8 +567,6 @@ int TODrawCloseBtlWinChangeNop(BattleMenuWindow *window)
 }
 
 void TOBtlSetChangeHelpMes(int id);
-int TOBtlSetPrevAction(void);
-int TOBtlSetNextAction(int a, int b);
 
 void _TOBtlGetChangePad(BattleMenuWindow *o)
 {

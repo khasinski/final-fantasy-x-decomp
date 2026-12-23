@@ -1,5 +1,4 @@
 /* tu_233 0x20d058-0x20dfc8: low; ~TOSetEnvMovieMessage (config/tu_map.tsv) */
-#define TOOpenPktbuff _hdr_TOOpenPktbuff
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -8,8 +7,6 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_popup.h"
-#undef TOOpenPktbuff
-void TOOpenPktbuff(void);
 
 void TOSetEnvMovieMessage(void)
 {
@@ -45,8 +42,6 @@ void TOInitMovieMessage(int x, int y)
     }
 }
 
-void _to_TOMkpMovieMessageImage(s32, s32, s32, s32, s32) __asm__("TOMkpMovieMessageImage");
-
 void TODrawMovieMessage(void)
 {
     s32 unused[4];
@@ -76,7 +71,7 @@ void TODrawMovieMessage(void)
         TOClosePktbuff();
         TODrawKick();
         if (Sg_GetDispMode() != 0 && Sg_GetDispMode() != 6) {
-            TOOpenPktbuff();
+            EE_PROTO(void (*)(void), TOOpenPktbuff)();
             if ((dc & 1) == 0) {
                 TOMakePktFrame(db->page[0].draw[0].bits.frame.FBP, db->page[0].draw[0].bits.frame.FBW, db->page[0].draw[0].bits.frame.PSM, (s32)db->page[0].draw[0].bits.frame.FBMSK);
             } else {
@@ -84,7 +79,7 @@ void TODrawMovieMessage(void)
             }
             TOMakePktXYOffset(0x7000, 0x7300);
             TOMakePktScissor(0, 0, 0x27F, 0x19F);
-            _to_TOMkpMovieMessageImage(0x2100, 0, 0x120, 0x280, 0x80);
+            TOMkpMovieMessageImage(0x2100, 0, 0x120, 0x280, 0x80);
             if ((dc & 1) == 0) {
                 TOMakePktXYOffset(db->page[0].draw[0].bits.xyoffset.OFX, db->page[0].draw[0].bits.xyoffset.OFY);
             } else {
@@ -113,7 +108,7 @@ extern s8 _to_g_TOMovieMessageEnable __asm__("g_TOMovieMessageEnable");
 extern s8 _to_g_TOMovieMessageFlagB __asm__("g_TOMovieMessageFlagB");
 extern s8 _to_g_TOMovieMessageFlagC __asm__("g_TOMovieMessageFlagC");
 
-int TOMovieMessageEnd(void)
+void TOMovieMessageEnd(void)
 {
     ToGsPmode pmode;
 

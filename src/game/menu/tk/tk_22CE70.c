@@ -1,5 +1,4 @@
 /* tu_255 0x22ce70-0x22fb30: high; ~Tk (config/tu_map.tsv) */
-#define SndSepPlaySimple _hdr_SndSepPlaySimple
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"
@@ -8,9 +7,6 @@
 #include "ffx/menu_transition.h"
 #include "ffx/menu_popup.h"
 #include "ffx/tk_sprite.h"
-#undef SndSepPlaySimple
-
-int SndSepPlaySimple(u32 id); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
 
 void TkMenuSummonLoadLayout(void)
 {
@@ -178,7 +174,7 @@ void MenuSummon_StatusWindowDraw(void)
     TkMn2DrawInitPacket();
     MenuStatus_DrawPage(0, 0, k, 1, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, 0x1000);
     TkMn2MainStatusPlayerStatus(0, 0, k, 0x1000);
-    ((void (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *))MenuStatus_DrawSummonPlate)(0, 0, k, 1, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos); /* DEBT(TYPE): callee reads only the first four arguments */
+    EE_PROTO(void (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *), MenuStatus_DrawSummonPlate)(0, 0, k, 1 EE_ONLY(, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos)); /* DEBT(TYPE): callee reads only the first four arguments */
     TkMn2DrawStatusBG(TkMn2GetStatusBG(), 1);
     TkMn2DrawKickSyncPacket();
 }
@@ -211,7 +207,7 @@ void MenuSummon_OpenStatusWindow(void)
 void MenuSummon_CloseStatusWindow(void)
 {
     if (g_TkMenuSummonStatusWindow) {
-        TkMn2InitStatusBG();
+        EE_PROTO(int (*)(void), TkMn2InitStatusBG)();
         g_TkMenuSummonStatusWindow->closeRequested = 1;
         g_TkMenuSummonStatusWindow = 0;
         TkMn2SeqStopScene(g_TkMenuSummonSeqScene11);
@@ -230,7 +226,7 @@ void MenuSummon_DrawGrowItemRow(Task *t, int x, int y, int i, int b)
         SysEntry *e;
 
         TkMn2DrawShapeByKind(x, y, 0x10);
-        ((int (*)(int, int, int))TkMn2DrawShapeXY)(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         e = SYS_TBL;
         e += i;
         if (e->b2 != 0) {
@@ -261,7 +257,6 @@ typedef struct {
 } Box16;
 
 void TkMn2DrawCommonWindow(FlagRec *a);
-void TkMn2ItemRequireWindow(int x, int y, int id, int a3, int a4);
 void TkMn2DrawScissorWipeY(int y, int h, int mode, int a3);
 void TkMn2DrawVertBar(int a, int b, int c, int d, int e, int f, int g);
 
@@ -292,7 +287,7 @@ void MenuSummon_GrowWindowDraw(Task *t)
     }
     MenuStatus_DrawPage(0, 0, chr, 3, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, 0x1000);
     /* DEBT(CAST): header declares fewer args for MenuStatus_DrawSummonPlate */
-    ((int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *))MenuStatus_DrawSummonPlate)(0, 0, chr, 3, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
+    EE_PROTO(int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *), MenuStatus_DrawSummonPlate)(0, 0, chr, 3 EE_ONLY(, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos));
     TkMn2DrawSheetCellPlate(g_TkMenuSummonWindowFrameRectA[0], g_TkMenuSummonWindowFrameRectA[1], 0xF);
     if (item >= 0) {
         TkMn2DrawSheetCellPlate(g_TkMenuSummonWindowFrameRectB[0], g_TkMenuSummonWindowFrameRectB[1], 0x10);
@@ -319,7 +314,7 @@ void MenuSummon_GrowWindowDraw(Task *t)
     box.x0C = g_TkMn2StatusCommonPlate.x0C;
     box.rect[0] = x;
     TkMn2DrawCommonWindow(&box);
-    ((int (*)(int, int, int))TkMn2DrawShapeXY)(box.rect[0] + g_TkMn2StatusIconOfs[0], box.rect[1] + g_TkMn2StatusIconOfs[1], 0xF3);
+    TkMn2DrawShapeXY(box.rect[0] + g_TkMn2StatusIconOfs[0], box.rect[1] + g_TkMn2StatusIconOfs[1], 0xF3);
     TkMn2DrawMesL(box.rect[0] + g_TkMn2StatusLabelOfs[0], box.rect[1] + g_TkMn2StatusLabelOfs[1], TOMenuGetSummonMes(5), 0);
     TkMn2DrawStatusBG(TkMn2GetStatusBG(), 1);
     TkMn2DrawKickSyncPacket();
@@ -343,7 +338,7 @@ void MenuSummon_GrowWindowCtrl(Task *t)
 
     TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
-    ((int (*)(void))TkMn2CalcStatusBGRatio)();
+    EE_PROTO(int (*)(void), TkMn2CalcStatusBGRatio)();
     st = &g_TkMenuSummonGrowState;
     s = g_TkMenuSummonGrowState;
 again:
@@ -664,7 +659,7 @@ void MenuSummon_Window2Draw(Task *t)
     }
     MenuStatus_DrawPage(0, 0, chr, 3, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, 0x1000);
     /* DEBT(CAST): header declares fewer args for MenuStatus_DrawSummonPlate */
-    ((int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *))MenuStatus_DrawSummonPlate)(0, 0, chr, 3, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
+    EE_PROTO(int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *), MenuStatus_DrawSummonPlate)(0, 0, chr, 3 EE_ONLY(, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos));
     TkMn2DrawSheetCellPlate(g_TkMenuSummonWindowFrameRectA[0], g_TkMenuSummonWindowFrameRectA[1], 0x11);
     if (item >= 0) {
         TkMn2DrawSheetCellPlate(g_TkMenuSummonWindowFrameRectB[0], g_TkMenuSummonWindowFrameRectB[1], 0x10);
@@ -749,13 +744,9 @@ extern char g_TkMenuSummonLearnFmt[];
 extern char g_TkMenuSummonSnd102Msg[];
 extern char g_TkMenuSummonSnd103Msg[];
 extern s32 g_TkMenuSummonGrowHasItemsMask;
-int MsSetSaveCommand(int, int, int);
-void TkMenuRestartSubCmdWindow2(void);
 void MenuSummon_OpenWindow(void);
 void MenuSummon_RestartWindow(void);
 u8 *TOMenuGetStatusMes(int);
-int func_002EF240(const char *, ...);
-int _ret_TOMenuCloseYesNoWindow(void) __asm__("TOMenuCloseYesNoWindow");
 
 void TkMenuCtrlSummon(Task *t)
 {
@@ -901,7 +892,7 @@ again:
                     yn = TOMenuGetYesNoWindow();
                     yn->layer = 3;
                     yn->playSound = 0;
-                    MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000001), st, 0x15);
+                    MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), st, 0x15);
                     break;
             case 5:
                 m0 = TkMenuSummonMes(8);
@@ -916,7 +907,7 @@ again:
                 TkMenuOpenSubCmdWindow(m0, 0, 0);
                 yn = TOMenuGetYesNoWindow();
                 yn->layer = 3;
-                MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000003), st, 0x14);
+                MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000003), st, 0x14);
                 break;
             }
         }
@@ -925,11 +916,11 @@ again:
         {
             Task *yn = TOMenuGetYesNoWindow();
             if (yn->selectionStep < 0) {
-                _ret_TOMenuCloseYesNoWindow();
+                EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
                 *st = 0x11;
             } else if (yn->selectionStep != 0) {
                 s16 sel = yn->selection;
-                _ret_TOMenuCloseYesNoWindow();
+                TOMenuCloseYesNoWindow();
                 switch (sel) {
                 case 0:
                     {
@@ -950,7 +941,7 @@ again:
                         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 case 1:
-                    MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000001), st, 0x11);
+                    MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), st, 0x11);
                     break;
                 }
             }
@@ -965,7 +956,7 @@ again:
         {
             Task *yn = TOMenuGetYesNoWindow();
             if (yn != 0 && yn->selectionStep != 0) {
-                _ret_TOMenuCloseYesNoWindow();
+                EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
                 *st = 0x11;
             }
         }
@@ -1008,7 +999,7 @@ again:
                 yn = TOMenuGetYesNoWindow();
                 yn->layer = 3;
                 yn->playSound = 0;
-                MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000001), st, 0x1D);
+                MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), st, 0x1D);
             } else {
                 if ((g_TkMenuSummonGrowHasItemsMask >> idx) & 1) {
                     m0 = TkMenuSummonMes(9);
@@ -1018,7 +1009,7 @@ again:
                 TkMenuOpenSubCmdWindow(m0, 0, 0);
                 yn = TOMenuGetYesNoWindow();
                 yn->layer = 3;
-                MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000003), st, 0x1C);
+                MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000003), st, 0x1C);
             }
         }
         break;
@@ -1026,11 +1017,11 @@ again:
         {
             Task *yn = TOMenuGetYesNoWindow();
             if (yn->selectionStep < 0) {
-                _ret_TOMenuCloseYesNoWindow();
+                EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
                 *st = 0x19;
             } else if (yn->selectionStep != 0) {
                 s16 sel = yn->selection;
-                _ret_TOMenuCloseYesNoWindow();
+                TOMenuCloseYesNoWindow();
                 if (sel == 0) {
                     int idx = g_TkMenuSummonWindow2->selection;
                     MenuSummon_GrowStat(idx, TkMenuGetCurrentSummon());
@@ -1039,7 +1030,7 @@ again:
                     MenuSummon_RefreshGrowMasks(TkMenuGetCurrentSummon());
                     *st = 0x1E;
                 } else {
-                    MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000001), st, 0x19);
+                    MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), st, 0x19);
                 }
             }
         }
@@ -1063,7 +1054,7 @@ again:
         {
             Task *yn = TOMenuGetYesNoWindow();
             if (yn != 0 && yn->selectionStep != 0) {
-                _ret_TOMenuCloseYesNoWindow();
+                EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
                 *st = 0x19;
             }
         }
@@ -1093,9 +1084,6 @@ void MenuSummon_DrawNop(void) {
 void MenuSummon_InitScene(void) { TkMenuSummonLoadLayout(); }
 
 int MenuSummon_SubCmdSelectionCheck(Task *window, int index, int action) { return 1; }
-
-void MenuSubCmd_CenterOpen(void);
-void TkMenuSetSubCmdWindowCursor(int a);
 
 void MenuSummon_Open(Task *t)
 {
@@ -1160,7 +1148,7 @@ void MenuSummon_CmdWindowCtrl(Task *o)
     Menu_CursorEase(1, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
     switch (o->state) {
     case 0:
-        ((int (*)(void))TkMenuRefreshSubCmdHelp)(); /* DEBT(TYPE): int view of a void function */
+        EE_PROTO(int (*)(void), TkMenuRefreshSubCmdHelp)(); /* DEBT(TYPE): int view of a void function */
         o->openStep = 0x155;
         *state = 1;
     case 1:
@@ -1212,7 +1200,6 @@ void MenuSummon_CmdWindowCtrl(Task *o)
 }
 
 void TkMn2DrawCommonWindow(FlagRec *a);
-u8 TkMenuGetSummonFromIndex(int i);
 
 void TkMn2DrawCrossSummonBattleCountPlate(int x, int y, int id)
 {

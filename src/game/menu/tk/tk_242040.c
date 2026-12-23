@@ -1,5 +1,4 @@
 /* tu_269 0x242040-0x2454c0: low; ~Tk (config/tu_map.tsv) */
-#define TOMenuAtelStart _hdr_TOMenuAtelStart
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/menu_transition.h"
@@ -9,9 +8,6 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/menu_aeon.h"
-#undef TOMenuAtelStart
-
-int TOMenuAtelStart(void); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
 
 extern GsStoreImage g_TkMenuStoreImage;
 extern GsLoadImage g_TkMenuLoadImage;
@@ -339,7 +335,7 @@ extern int g_TkMenuPlayerJoinedMask;
 extern u8 *MsGetSaveInParty(int *);
 extern u8 *MsGetSaveOutParty(int *);
 
-int TOPlayerListInit(int a)
+void TOPlayerListInit(int a)
 {
     int sp0;
     int mode = a & 0xFFFF0000;
@@ -388,9 +384,9 @@ int TOPlayerListInit(int a)
     g_TkMenuCurrentPlayerPos = 0;
 }
 
-void TkMenuExchangePlayerPos(int first, int unused_a1)
+void TkMenuExchangePlayerPos(int first, int target)
 {
-    int a1_in;
+    int a1_in HOST_ONLY(= target); /* the EE code reads the second argument from $a1 */
     int count[2];
     int position = a1_in;
     int player = g_TkMenuPlayerList[first];
@@ -778,7 +774,7 @@ void TOMenuFirstReadProc(Task *o)
         break;
     case 8:
         if (TODVDFileReadPoll() == 0) {
-            MENU_CALL_AND_SET_STATE(TOMenuAtelStart(), state, 9);
+            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(void), TOMenuAtelStart)(), state, 9);
         }
         break;
     case 9:
@@ -870,7 +866,7 @@ void TkMenuMainRegistMenu(int i, V5Proc *p)
     }
 }
 
-int TkMenuMainActiveMenu(int i, int b)
+void TkMenuMainActiveMenu(int i, int b)
 {
     V5Proc *p;
 
@@ -1032,7 +1028,6 @@ extern V5Proc g_TkMenuAbilityMap2Procs, g_TkMenuStatusProcs, g_TkMenuFirstReadPr
 extern V5Proc g_TkMenuItemProcs, g_TkMenuSummonProcs, g_TkMenuAbilityProcs, g_TkMenuConfigProcs, g_TkMenuWorldMapProcs;
 extern V5Proc g_TkMenuHelpProcs, g_TkMenuLimitProcs, g_TkMenuHddProcTable, g_TkMenuEquipProcs, g_TkMenuKaizouProcs;
 extern V5Proc g_TkMenuBtlEndProcs, g_TkMenuNameEntryProcs, g_TkMenuIShopProcs, g_TkMenuWShopProcs, g_TkMenuTutoProcs, g_TkMenuMainProcs;
-extern void _void_TkMenuMainActiveMenu(int, int) __asm__("TkMenuMainActiveMenu");
 extern void TkMenuAppearMainCmdWindow(int, int);
 
 void TkMenuMainOpenMode(u32 a0, u32 a1)
@@ -1058,12 +1053,12 @@ void TkMenuMainOpenMode(u32 a0, u32 a1)
     switch (a0) {
     case 0x10000:
         TkMenuMainRegistMenu(0x11, &g_TkMenuBtlEndProcs);
-        _void_TkMenuMainActiveMenu(0x11, 0);
+        TkMenuMainActiveMenu(0x11, 0);
         break;
     case 0x80000:
         TkMenuMainRegistMenu(0, &g_TkMenuFirstReadProcs);
         TkMenuMainRegistMenu(0xE, &g_TkMenuNameEntryProcs);
-        _void_TkMenuMainActiveMenu(0xE, a1);
+        TkMenuMainActiveMenu(0xE, a1);
         if (a1 >= 0x20) {
             TkMenuAppearMainCmdWindow(0, 0x18);
         } else {
@@ -1233,12 +1228,10 @@ void TkMenuSwapDBuffDc(SgDBuffDc *env, int i)
     func_002DA610(0, 0);
 }
 
-
 extern void TOInitMenuGraph(void);
-int AtelEnterMenuCallback(int mode);
+void AtelEnterMenuCallback(int mode);
 extern void AtelExecVibrate(int);
 extern void TOMenuGetPadStatus(void);
-extern void FileReadMain(void);
 extern void AtelExecMenuCtrl(void);
 extern void TkMenuUpdateAll(void);
 extern void TOControlMessageWindowForMenu(void);
@@ -1388,7 +1381,7 @@ void TkMenuPause(int flag)
 
     prev = AtelChangeCurrentCtrl(0);
     work = (u8 *)AtelGetCurCtrlWork();
-    TkMn2SetFontShade(0x80, 0x80, 0x80, 0x80);
+    EE_PROTO(int (*)(s32, s32, s32, s32), TkMn2SetFontShade)(0x80, 0x80, 0x80, 0x80);
     if (flag != 0) {
         mask = 0xFFFF;
     }
@@ -1495,15 +1488,11 @@ extern int D_0032648C;
 extern void TkMenuPause(int);
 extern void TkMn2InitWork(void);
 extern void TkMn2GetMainPos(void);
-extern void TkMenuDrawShadeRatioDiff(int);
-extern void TkMenuSetDrawShadeRatioStep(int);
-extern void TkMenuMainSetIgnoreJoinFlag(int);
 extern int TkCalcImportantListMax(void);
 extern void TkMenuMainLoop(int);
 extern int sa_task_buff_size_get(int);
 extern void *sa_task_init2(int, void *, int);
 void yiAssert(int cont, char *file, char *fmt, ...);
-extern s32 TkCdSize(int, int);
 
 typedef struct {
     void (*enter)(void);
