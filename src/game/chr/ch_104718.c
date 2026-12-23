@@ -128,7 +128,7 @@ void SG_RelocateGroup(sptr top)
     }
 }
 
-int SG_AddMotionGroup(sptr top, int h4, int h6, int w8)
+void SG_AddMotionGroup(sptr top, int h4, int h6, int w8)
 {
     RelTop *p = (RelTop *)top;
     s32 i;
@@ -154,7 +154,7 @@ int SG_AddMotionGroup(sptr top, int h4, int h6, int w8)
     }
 }
 
-s32 SG_DisposeMotionGroup(int mode, int b, int c)
+void SG_DisposeMotionGroup(int mode, int b, int c)
 {
     RelTop *p = (RelTop *)SG_FindMotionGroup(mode, b, c);
     Chr *chr;
@@ -367,7 +367,6 @@ struct MotionTblOld2 {
 };
 
 extern s8 g_ChrSysMotionTblIndex[];
-void Ch_TextureSetAnim(Chr *chr, int group, int index);
 
 void Ch_SetSysMotion(Chr *chr, int grp, int idx)
 {
@@ -851,7 +850,6 @@ s32 Ch_MotionGetSequence(Chr *chr)
     return chr->vm.sequence;
 }
 
-int Ch_ClothSetAtariJimenCheck(Chr *chr); /* implicit-int cross-TU call in original file */
 
 int Ch_SetSequence(Chr *chr, u32 seq)
 {
@@ -925,7 +923,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
         vm->h30 = 1;
     }
     vm->sequence = seq;
-    Ch_ClothSetAtariJimenCheck(chr);
+    EE_PROTO(int (*)(Chr *), Ch_ClothSetAtariJimenCheck)(chr);
     seq &= 0xFFFF;
     {
         hdl = g_ChrSequenceHead;

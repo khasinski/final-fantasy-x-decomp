@@ -1,7 +1,4 @@
 /* tu_008 0x1074a8-0x10ad70: low; ~Ch (config/tu_map.tsv) */
-#define Ch_ElemCalcQuaternion _hdr_Ch_ElemCalcQuaternion
-#define tex_anim_no_set _hdr_tex_anim_no_set
-#define Ch_ElemGetAttr _hdr_Ch_ElemGetAttr
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -10,9 +7,6 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
 #include "vu0.h"
-#undef Ch_ElemCalcQuaternion
-#undef tex_anim_no_set
-#undef Ch_ElemGetAttr
 
 /* Float constants. The EE reads them from the small-data section, at an offset below the global pointer ($gp); other
  * compilers use the value. GP_BARRIER makes the EE compiler read the next constant after this point. */
@@ -272,7 +266,7 @@ void Ch_SetCalcNorm2(Chr *chr, s32 v)
     FLAGS_SET(chr, 2, v);
 }
 
-int Ch_AllSetCalcNorm(int v) /* DEBT(TYPE): declared int in q2.h, returns nothing */
+void Ch_AllSetCalcNorm(int v)
 {
     Chr *p;
 
@@ -336,7 +330,6 @@ void Ch_DrawReserveCalcNorm(void)
     }
 }
 
-void sceVu0InversMatrix(void *dst, void *src);
 void Sg_EnvelopeVtexWeight16(const u16 *records, Vec4 *dst, const Vec4 *matrix);
 void Sg_EnvelopeVtexWeight8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
 void Sg_EnvelopeNormWeight16(const u16 *records, Vec4 *dst, const Vec4 *matrix);
@@ -448,7 +441,6 @@ void sceVu0CopyMatrix(void *, void *);
 void sceVu0RotMatrixX(void *, void *, float);
 void sceVu0RotMatrixY(void *, void *, float);
 void sceVu0RotMatrixZ(void *, void *, float);
-void sceVu0ApplyMatrix(void *, void *, void *);
 float Sg_AngleApproach(float, float, float);
 void Ch_ElemCalcQuaternion(ChrSlot *slot);
 
@@ -593,12 +585,13 @@ s32 Ch_ElemGetDirect(Chr *chr, s32 key)
     return 0;
 }
 
-s32 Ch_ElemGetAttr(Chr *chr, s32 key, s32 *out, void *vec)
+s32 Ch_ElemGetAttr(Chr *chr, s32 key, void *attr, void *vec)
 {
     Vec4 *d = (Vec4 *)vec;
     ChrParam *p;
     ParamTbl *t;
     ParamEntry *e;
+    s32 *out = attr;
     s32 n;
 
     *out = 0;
@@ -708,7 +701,6 @@ void Ch_OptposGetTop(Chr *chr, V128 *dst)
     *dst = chr->v6B0.packed;
 }
 
-void sceVu0ApplyMatrix(void *dst, void *m, void *v);
 
 void Ch_OptposCalc(Chr *chr)
 {
@@ -950,7 +942,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
         for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
             if (chr->active && chr->param == blk) {
                 Ch_CbMapping(chr, blk);
-                ((s32 (*)(Chr *))Ch_TextureReMapping)(chr);
+                EE_PROTO(s32 (*)(Chr *), Ch_TextureReMapping)(chr);
                 if (chr->textureAnim != 0) {
                     chr_texanim_memory_move(chr->param->sub14, chr->textureAnimSlot);
                 }
@@ -984,7 +976,6 @@ void Ch_ClothResetAll(void)
     }
 }
 
-int Sg_MemGetSize(u8 *p);
 extern char g_ChrBlkSrcFileName[];
 
 void MoveChrBlk_(void)

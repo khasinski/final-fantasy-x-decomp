@@ -13,8 +13,6 @@
 Chr *Ch_HandleGetNext(void);
 
 /* character, battle and oef2 entry points used by the effect script commands below */
-void Ch_TextureLoadImage(Chr *chr, int v);
-void Ch_TextureLoadClut(Chr *chr, int v);
 void MsEffectReady(int id, int flag);
 void MsSetMove(int id, int mode, int target, float speed, int frames, int d0, int d1,
                float offset, float scale, float z, float accel);

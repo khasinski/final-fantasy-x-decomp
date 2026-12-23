@@ -1,5 +1,4 @@
 /* tu_160 0x19a708-0x19bad8: low; rcbgFP (config/tu_map.tsv) */
-#define rcbgFPm173Start _hdr_rcbgFPm173Start
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -8,7 +7,6 @@
 #include "ffx/rc_bg_ext.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/rc_vu0.h"
-#undef rcbgFPm173Start
 
 void rcbgSetWorldMatrix(void *dst) {
     sceVu0CopyMatrix(g_RcbgWorldMatrix, dst);

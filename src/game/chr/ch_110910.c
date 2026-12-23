@@ -1,11 +1,9 @@
 /* tu_016 0x110910-0x110cd8: low; ~Ch (config/tu_map.tsv) */
-#define Ch_AllSetThicknessEvent _hdr_Ch_AllSetThicknessEvent
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
-#undef Ch_AllSetThicknessEvent
 
 float Ch_GetThickness(Chr *chr)
 {

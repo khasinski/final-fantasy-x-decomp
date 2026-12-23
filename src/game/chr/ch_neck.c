@@ -58,10 +58,10 @@ void Ch_NeckSetTarget(Chr *chr, Chr *target)
     Ch_NeckSetEnable(chr, 1);
 }
 
-void Ch_NeckSetTargetPos(Chr *chr, Cmd16 *src)
+void Ch_NeckSetTargetPos(Chr *chr, void *src)
 {
     chr->neckMode = 3;
-    chr->neck.cmd = *src;
+    chr->neck.cmd = *(Cmd16 *)src;
     Ch_NeckSetEnable(chr, 1);
 }
 
@@ -118,7 +118,6 @@ void Ch_NeckInit(Chr *chr)
 
 int Ch_CheckHandle(Chr *chr);
 struct Chr;
-void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 float *Sg_CameraGetPos(float *out);
 int Ch_OptposGetExist(Chr *chr, int idx);
 double func_002E8C28(double y, double x);
@@ -310,8 +309,6 @@ Chr *Ch_TextureAnimGetHandle(s32 v)
 
 void Ch_Mouth(Chr *chr);
 void Ch_Neck(Chr *chr);
-void Ch_CalcElement(Chr *chr);
-void Ch_OptposCalc(Chr *chr);
 void chr_texanim_main(s32 a);
 
 void Ch_CalcMiddle_Batch(void)

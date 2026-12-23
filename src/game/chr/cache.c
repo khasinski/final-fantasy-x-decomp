@@ -9,7 +9,7 @@
 void Cache_DumpEntryStub(Handle *h) {
 }
 
-void Cache_Dump(void)
+void Cache_Dump(const char *title)
 {
     int i;
 
@@ -264,7 +264,7 @@ void Cache_Lock(s32 a, s32 b)
     }
 }
 
-s32 Cache_Use(int a, int b)
+void Cache_Use(int a, int b)
 {
     s32 i;
     Handle *h;
@@ -313,7 +313,7 @@ void Cache_Entry_NotYet(int a, int b, int c)
             return;
         }
     }
-    ((s32 (*)(s32))Sg_MemDump)(0);
+    EE_PROTO(s32 (*)(s32), Sg_MemDump)(0);
     yiAssert(0, g_CacheAssertModuleName, g_CacheNotFoundFmt, c, ch_create_name(b), b >> 16, a == 1 ? g_CacheKindNameChr : (a == 2 ? g_CacheKindNameMot : g_CacheAssertEmptyTypeName));
 }
 

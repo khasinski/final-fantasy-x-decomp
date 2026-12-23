@@ -1,6 +1,4 @@
 /* tu_169 0x19fc00-0x1a21e0: low; ~rcef (config/tu_map.tsv) */
-#define Sg_Blur _hdr_Sg_Blur
-#define MsGetEff2Chr _hdr_MsGetEff2Chr
 #include "ffx/model_draw.h"
 #include "ffx/dma_channel.h"
 #include "common.h"
@@ -13,11 +11,8 @@
 #include "ffx/rc_bg_ext.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/rc_vu0.h"
-#undef MsGetEff2Chr
-#undef Sg_Blur
 
 
-void Sg_Blur(int);
 int MsGetEff2Chr(int);
 
 
@@ -93,7 +88,6 @@ void rcefMainSetEnv2(RcefMainCtx *o)
 extern float g_pppCameraMatrix[16];
 extern float g_pppScreenMatrix[16];
 extern float D_00313EF0[16];
-void sceVu0InversMatrix(void *dst, void *src);
 void MsEffectTerminate(int key);
 
 void rcefScreenShake(RcefMainCtx *o);
@@ -586,9 +580,7 @@ void rcefObjProc(RcefObj *o) {
     rcefObjDraw(&o->draw);
 }
 
-void rcMat4fSetScaleVec3f(float *, float *);
 void rcVec3fMul(float *, float *, float *);
-void op_rt_m_yxz(float *, float *, float *, float *);
 
 /* VU transfers operate on four floats and the scalar normalizer uses Vec4. */
 typedef union RcefVector {

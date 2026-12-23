@@ -1,12 +1,10 @@
 /* tu_145 0x18ef98-0x18fce0: medium; rcBBox (config/tu_map.tsv) */
-#define rcBBoxSet _hdr_rcBBoxSet
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
-#undef rcBBoxSet
 
 int rcLog2(int n) {
     int i;
@@ -109,17 +107,17 @@ void rcBBoxInit(W3Obj20 *o) {
     v[7] = 1.0f;
 }
 
-typedef struct {
-    float min[4];
-    float max[4];
-} RcBBox;
-
-void rcBBoxSet(RcBBox *box, float (*v)[4], int n)
+void rcBBoxSet(W3Obj20 *obj, Vec4 *points, int n)
 {
+    struct {
+        float min[4];
+        float max[4];
+    } *box = (void *)obj;
+    float (*v)[4] = (float (*)[4])points;
     int i;
     int j;
 
-    rcBBoxInit((W3Obj20 *)box);
+    rcBBoxInit(obj);
     for (i = 0; i < n; i++) {
         for (j = 0; j < 3; j++) {
             if (box->min[j] > v[i][j]) {

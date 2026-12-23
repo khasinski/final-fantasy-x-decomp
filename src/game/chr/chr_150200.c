@@ -82,7 +82,7 @@ int Native_4037_GlobalGetWind(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_4038_MemDump(void) {
-    Sg_MemDump();
+    EE_PROTO(void (*)(void), Sg_MemDump)(HOST_ONLY(0)); /* no argument in the original: $a0 still holds the actor, which selects heap 0 */
     return 0;
 }
 

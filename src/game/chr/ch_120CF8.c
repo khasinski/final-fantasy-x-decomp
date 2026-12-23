@@ -296,8 +296,6 @@ check_next:
     return Sg_IdWalk(chr, pos, next_idx);
 }
 
-void sceVu0ApplyMatrix(void *out, void *m, void *in);
-void sceVu0InversMatrix(void *dst, void *src);
 
 void Sg_IdSlideEdge(float *pos, float *out)
 {

@@ -1,12 +1,10 @@
 /* tu_023 0x116cb8-0x117d38: medium; ~Ch (config/tu_map.tsv) */
-#define Ch_TextureSendSpecular _hdr_Ch_TextureSendSpecular
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_fx_slot.h"
 #include "ffx/chr_gs_packet.h"
-#undef Ch_TextureSendSpecular
 
 
 void Ch_TexDataMapping(ChrParamSub *s)

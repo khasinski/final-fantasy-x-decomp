@@ -719,7 +719,7 @@ int Native_5048_ChrSetSequenceOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_5049_ChrWaitMotionOf(Actor *a, Chr **work, ScriptCtx *ctx)
+void Native_5049_ChrWaitMotionOf(Actor *a, Chr **work, ScriptCtx *ctx)
 {
     *work = AtelGetCharHandle(AtelGetBasicWork(AtelPopStackInteger(a, ctx)));
 }

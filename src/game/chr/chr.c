@@ -272,7 +272,6 @@ void Ch_CbArcMapping(ChrParam *r, ParamTbl *arc_in)
 }
 
 extern char g_ChrFmtEffectData[];
-int Sg_MemGetSize(u8 *p);
 
 ChrParam *Ch_BlkAllocate(s32 id, ParamTbl *arc)
 {
@@ -454,8 +453,6 @@ extern s32 g_ChrDbCounts[];
 void Chb_AttachMotionTBL_OLD(ChrParam *r);
 char *ch_create_name(s32 id);
 char *ch_create_section(s32 id);
-s32 Ch_DataRead(s32 id);
-s32 Ch_ReadSync(s32 a);
 s32 Cache_CheckYet(s32 a, s32 id);
 
 ChrParam *Ch_BlkGetHandle(s32 id)
@@ -1256,7 +1253,6 @@ void Ch_ElemRemapping(Chr *chr, int d)
 }
 
 extern char g_ChrSourceFileName[];
-extern int Sg_MemMoveWork(void *, int *);
 extern void Ch_MotionRemappingFcurve(Chr *, int);
 extern void *texanim_malloc_memory_get(int i);
 extern void texanim_malloc_memory_set(int i, int v);
@@ -1502,8 +1498,6 @@ void Sg_EventjumpDispose(void)
 }
 
 /* DEBT(TYPE): The original call passes 1000000 in a0. The callee reads f12. */
-void _chr_Sg_SetSuimen(s32) __asm__("Sg_SetSuimen");
-void _chr_Light_Set(s32, s32, s32, s32, s32, s32) __asm__("Light_Set");
 
 void Sg_EventjumpInit(s32 n)
 {
@@ -1522,14 +1516,14 @@ void Sg_EventjumpInit(s32 n)
     Sg_EnableCalcChr(1);
     Sg_SetMapAlphaFast(1);
     Sg_SetMovieGomiAvoid(0);
-    Sg_PlayerSetDirFix(0, 0);
+    EE_PROTO(int (*)(), Sg_PlayerSetDirFix)(0, 0);
     Ch_SysDrawSetSituation(0);
-    _chr_Sg_SetSuimen(1000000);
+    EE_PROTO(void (*)(s32), Sg_SetSuimen)(1000000);
     Sg_SetWaterLimit(1000000.0f);
-    _chr_Light_Set(0, 0x53, 0x53, 0x53, 0x82, 0x4C);
-    _chr_Light_Set(1, 0x37, 0x37, 0x37, 0x136, 0xE);
-    _chr_Light_Set(2, 0x12, 0x12, 0xD, 0x82, 0x11C);
-    _chr_Light_Set(3, 0x50, 0x5A, 0x69, 0, 0);
+    Light_Set(0, 0x53, 0x53, 0x53, 0x82, 0x4C);
+    Light_Set(1, 0x37, 0x37, 0x37, 0x136, 0xE);
+    Light_Set(2, 0x12, 0x12, 0xD, 0x82, 0x11C);
+    Light_Set(3, 0x50, 0x5A, 0x69, 0, 0);
     Sg_SetPlayerCameraFollowBit1(1);
     Sg_GlobalInitWind();
     Ch_DrawSetShadowSemi(1);

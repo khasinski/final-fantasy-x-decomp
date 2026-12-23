@@ -13,7 +13,6 @@ void Ch_SoundSetId(Chr *chr, int vArg)
 }
 
 struct Chr;
-void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 void op_et_bindeff2_walk(Chr *chr, void *pos, int a, int b);
 
 void Ch_SoundFootEffect(Chr *chr)
@@ -212,7 +211,6 @@ s32 Ch_ElemGetParent(Chr *chr, s32 i)
     return chr->slots[i].parent->index;
 }
 
-/* DEBT(TYPE): legacy callers declare an integer result; no return value is consumed here. */
 void Ch_ElemGetPos(Chr *chr, int bone, Vec4 *in, Vec4 *out)
 {
     float matrix[4][4];

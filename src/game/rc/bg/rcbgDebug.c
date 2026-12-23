@@ -1,6 +1,4 @@
 /* tu_148 0x190f20-0x193c80: medium; rcbgDebug (config/tu_map.tsv) */
-#define rcbgFpSaveSub _hdr_rcbgFpSaveSub
-#define rcbgGuideAxisMarkerUnit _hdr_rcbgGuideAxisMarkerUnit
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
@@ -12,8 +10,6 @@
 #include "ffx/rc_bg_ext.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/rc_vu0.h"
-#undef rcbgGuideAxisMarkerUnit
-#undef rcbgFpSaveSub
 
 R2AnimFrame *rcbgLayerAnimStep(R2Anim *a) {
     u32 flags = a->flags;
@@ -253,7 +249,6 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1)
 extern u8 g_RcbgDebugColors[][0x10];
 void rcbgScaleMatrix100(float *matrix);
 void rcCalcPersMatrix(void *, void *);
-void sceVu0ApplyMatrix(void *, void *, void *);
 void sceVu0DivVectorXYZ(void *, void *, float);
 void rcPacketRect(void *, void *, float, float, float, float);
 void rcPacketLine(void *, void *, float, float, float, float);
@@ -671,7 +666,6 @@ void rcbgSetUnitMatrix(float *m) {
     rcMat4fSetScale(m, pool->fFC, pool->fFC, pool->fFC);
 }
 
-void MsCameraMatrix(float *dst, float *eye, float *at, float *up, float roll);
 
 void rcbgSetViewMatrix(void *out, float *eye, float *tgt, void *up, float ang)
 {

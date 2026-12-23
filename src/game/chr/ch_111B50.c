@@ -518,7 +518,7 @@ void Ch_MotionApply(Chr *chr)
 
 void Ch_MotionSetupFcurve(Chr *chr, void *arg);
 
-s32 Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y)
+int Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y)
 {
     ChrVm *vm = &chr->vm;
 
@@ -544,6 +544,7 @@ s32 Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y)
     }
     chr->flags.raw &= ~0x10000L;
     vm->h1C = 1;
+    NO_RESULT;
 }
 
 void Ch_AnimCopy2(Chr *chr)
@@ -645,7 +646,6 @@ s32 Ch_MotionGetHalf(void)
     return g_ChrMotionHalf;
 }
 
-s32 Ch_SeqFrame(Chr *chr);
 typedef struct { u64 a, b; } BoneQ16;
 
 void Ch_Anim(Chr *chr, s32 apply)
@@ -697,7 +697,7 @@ void Ch_Anim(Chr *chr, s32 apply)
             }
         }
         chr->h762 = step;
-        Ch_SeqFrame(chr);
+        EE_PROTO(s32 (*)(Chr *), Ch_SeqFrame)(chr);
         if (g_ChrMotionHalf != 0) {
             step /= 2;
         }

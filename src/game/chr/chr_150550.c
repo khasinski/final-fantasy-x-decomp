@@ -29,7 +29,7 @@ int Native_403c_SetWaterLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_4001_SetSuimen(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    ((void (*)(double))Sg_SetSuimen)(func_002ED038(AtelPopStackFloat(a, ctx))); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
+    EE_PROTO(void (*)(double), Sg_SetSuimen)(func_002ED038(AtelPopStackFloat(a, ctx))); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
     return 0;
 }
 
