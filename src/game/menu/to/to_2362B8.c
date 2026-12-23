@@ -17,14 +17,15 @@ void TOMenuDrawYesNoWindow(Task *t)
     s16 w;
     s16 h;
     int h0;
-    register int icon_dx __asm__("$17") = 0; /* DEBT(REG): pin icon_dx to $s1 */
+    int icon_dx = 0;
     int icon_dy = 0;
     int max_w = 0;
     int text_dx;
     int text_dy;
     int wx;
     int wy;
-    int ty;
+    int x;
+    int y;
 
     TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
@@ -59,29 +60,30 @@ void TOMenuDrawYesNoWindow(Task *t)
     wx = (0x200 - w) / 2;
     wy = (0x1A0 - h) / 2 + t->data.prompt.offsetY;
     TOMkpWindowPlain(wx, wy, w, h);
-    icon_dx = wx + icon_dx;
-    ty = wy + icon_dy;
+    x = wx + icon_dx;
+    y = wy + icon_dy;
     if (t->data.prompt.style == 1) {
-        TOMkpShapeXY(0xF3, icon_dx, ty);
+        TOMkpShapeXY(0xF3, x, y);
     }
     if (t->data.prompt.style == 2) {
         TOSeqStartScene(1, g_TOMenuYesNoSeqScene7);
         TOSeqSetScenePosByName(1, g_TOMenuYesNoSeqScene7, wx, wy);
     }
-    ty = wy + text_dy;
-    TOMkpBaseMesFontL(0, t->message, wx + text_dx, ty);
+    x = wx + text_dx;
+    y = wy + text_dy;
+    TOMkpBaseMesFontL(0, t->message, x, y);
     if (t->data.prompt.first != 0) {
-        int ox = (0x200 - max_w) / 2;
-        wy = ty + h0;
-        ty = wy + 8;
-        EE_PROTO(int (*)(void *, int, int), TOMkpBaseMesFontPlain)(t->data.prompt.first, ox, ty);
+        x = (0x200 - max_w) / 2;
+        wy = y + h0;
+        y = wy + 8;
+        EE_PROTO(int (*)(void *, int, int), TOMkpBaseMesFontPlain)(t->data.prompt.first, x, y);
         if (t->selection == 0) {
-            TOMakePktShapeCursor(0, ox, ty);
+            TOMakePktShapeCursor(0, x, y);
         }
-        ty = wy + 0x1A;
-        EE_PROTO(int (*)(void *, int, int), TOMkpBaseMesFontPlain)(t->data.prompt.second, ox, ty);
+        y = wy + 0x1A;
+        EE_PROTO(int (*)(void *, int, int), TOMkpBaseMesFontPlain)(t->data.prompt.second, x, y);
         if (t->selection != 0) {
-            TOMakePktShapeCursor(0, ox, ty);
+            TOMakePktShapeCursor(0, x, y);
         }
     }
     TOMenuDrawKickTmp();

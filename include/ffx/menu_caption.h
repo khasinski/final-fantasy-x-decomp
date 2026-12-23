@@ -254,7 +254,7 @@ void *TODrawFont3d80Glyph(void *list, char *s, int b, int c, int d, int e, int f
 
 void TOBtlSetLibraWindowParam(int v);
 void TOBtlDrawChangeSeqAnm0(int a, int b, int c);
-void *TOAdpStrFontS(void *list, void *p, int a, int b, int c);
+void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style);
 void TONumberFontString(const char *s, u8 *d);
 extern char g_TOSeqPrimMesTestStr[];
 typedef struct R4Rgb3 {
