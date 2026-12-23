@@ -754,6 +754,7 @@ void func_002EA328(int code);
  * packet stores on EE GCC. Direct union reads change the schedule. */
 static inline u16 opTextureBase(const u16 *base) { return *base; }
 static inline u32 opUvOffset(const s32 *offset) { return *offset; }
+static inline u32 opTex0Word(const u32 *words, int index) { return words[index]; }
 
 /* DEBT(CAST): direct union loads change the scheduling of TEX0 and the DMA tag. */
 #define MODEL_TEX0_WORDS(prim) ((const u32 *)((const u8 *)(prim) + offsetof(OmdPrimH, tex0)))
@@ -1000,8 +1001,8 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->dma[0] = 0x2000000DULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0xC02DC00000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412EEEULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_DRAW(spr)->tex0.reg = 6ULL;
             {
                 u32 *texTab = g_OpTexSizeTable;
@@ -1048,8 +1049,8 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->dma[0] = 0x20000010ULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0xF02E400000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412EEEULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_DRAW(spr)->tex0.reg = 6ULL;
             {
                 u32 *texTab = g_OpTexSizeTable;
@@ -1294,8 +1295,8 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->dma[0] = 0x2000000DULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0xC03DC00000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412EEEULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_DRAW(spr)->tex0.reg = 6ULL;
             {
                 u32 *texTab = g_OpTexSizeTable;
@@ -1330,8 +1331,8 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->dma[0] = 0x20000010ULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0xF03E400000008001ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412EEEULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_DRAW(spr)->tex0.reg = 6ULL;
             {
                 u32 *texTab = g_OpTexSizeTable;
@@ -1557,9 +1558,9 @@ next_prim:
     case OMD_GT3L:
         {
             MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             ncnt = (sptr)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)ncnt, reqBuf);
         }
@@ -1612,9 +1613,9 @@ next_prim:
     case OMD_GT4L:
         {
             MODEL_RENDER(spr)->primitiveTag.control = 0xC02E400000008001ULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             ncnt = (sptr)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)ncnt, reqBuf);
         }
@@ -1668,9 +1669,9 @@ next_prim:
         }
         {
             MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
         }
         {
             u32 *texTabLocal = g_OpTexSizeTable;
@@ -1875,9 +1876,9 @@ next_prim:
 
     case OMD_GT3:
         MODEL_RENDER(spr)->primitiveTag.control = 0x903DC00000008001ULL;
-        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
+        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
-        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
         count = (sptr)g_OpTexSizeTable;
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         count = prim->pc;
@@ -1905,9 +1906,9 @@ next_prim:
 
     case OMD_GT4:
         MODEL_RENDER(spr)->primitiveTag.control = 0xC03E400000008001ULL;
-        MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
+        MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
-        MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+        MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
         count = (sptr)g_OpTexSizeTable;
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         count = prim->pc;
@@ -2204,11 +2205,11 @@ next_prim:
     case OMD_GT3L:
         {
             u64 reglist = 0x412ULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.control = 0x302DC00000008000ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = reglist;
             MODEL_RENDER(spr)->clipTag.control = 0x302EC00000008000ULL;
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_RENDER(spr)->clipTag.registers = reglist;
             count = (sptr)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
@@ -2249,11 +2250,11 @@ next_prim:
     case OMD_GT4L:
         {
             u64 reglist = 0x412ULL;
-            MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
+            MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.control = 0x302E400000008000ULL;
             MODEL_RENDER(spr)->primitiveTag.registers = reglist;
             MODEL_RENDER(spr)->clipTag.control = 0x302EC00000008000ULL;
-            MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
+            MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_RENDER(spr)->clipTag.registers = reglist;
             count = (sptr)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
