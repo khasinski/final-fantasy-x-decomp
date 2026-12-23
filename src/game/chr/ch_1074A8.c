@@ -543,7 +543,7 @@ s32 Ch_ElemGetAttr(Chr *chr, s32 key, void *attr, void *vec)
                 return 0;
             case 0x4000:
                 if (d != 0) {
-                    float s = 10000.0f / p->f30 / p->f30 * p->f38;
+                    float s = 10000.0f / p->dataScale / p->dataScale * p->motionScale;
 
                     d->x = e->offset[0] * s;
                     d->y = e->offset[1] * s;
