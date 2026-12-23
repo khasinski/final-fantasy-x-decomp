@@ -2,6 +2,6 @@
 
 extern u8 *D_01B0A480;
 
-void func_01B031C8(void) {
+void yojimbo_summon_gate_rise_step(void) {
     *(float *)(D_01B0A480 + 0xCC4) -= 5.0f;
 }

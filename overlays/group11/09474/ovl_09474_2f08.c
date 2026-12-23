@@ -31,7 +31,7 @@ extern void effect_task_enqueue(P8Task *);
 #include "shared/copy_q_09474.inc.c"
 #undef SHARED_FN
 
-void func_01B02F08(P8Task *task)
+void yojimbo_summon_petals_loop_task(P8Task *task)
 {
     WorkA480 *w = D_01B0A480;
     EffObj_09474_2f08 *e;
@@ -56,19 +56,19 @@ void func_01B02F08(P8Task *task)
     }
 }
 
-void func_01B02FF8(void)
+void yojimbo_summon_petals_loop_start(void)
 {
     WorkA480 *s2 = D_01B0A480;
     P8Task *s0;
 
     s2->wED4 = 1;
-    s0 = effect_task_alloc(func_01B02F08);
+    s0 = effect_task_alloc(yojimbo_summon_petals_loop_task);
     s0->group = 1;
     effect_task_enqueue(s0);
     s2->pEC0 = s0;
 }
 
-void func_01B03058(void)
+void yojimbo_summon_petals_loop_stop(void)
 {
     WorkA480 *s0 = D_01B0A480;
 

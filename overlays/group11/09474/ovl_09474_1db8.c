@@ -20,9 +20,9 @@ extern void shape_draw_work_reset(void);
 extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
-extern void func_01B02160(void);
+extern void yojimbo_summon_scene_cleanup(void);
 
-void func_01B01DB8(void *a0) {
+void yojimbo_summon_script_task(void *a0) {
     u8 *s = D_01B0A480;
     s32 r;
 
@@ -42,7 +42,7 @@ void func_01B01DB8(void *a0) {
         effect_camera_update_all();
     } else {
         *(s32 *)(s + 0xEDC) = 1;
-        func_01B02160();
+        yojimbo_summon_scene_cleanup();
         effect_task_free(a0);
     }
 }

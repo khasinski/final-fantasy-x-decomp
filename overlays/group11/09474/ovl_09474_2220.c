@@ -16,12 +16,12 @@ extern void effect_target_set_hide_effect(int, int);
 extern void effect_chr_load_start(int);
 extern void *effect_chr_alloc_with_mgrp(int);
 
-void func_01B02220(void)
+void yojimbo_summon_load_gate(void)
 {
     effect_chr_load_start(0x3016);
 }
 
-void func_01B02228(void)
+void yojimbo_summon_alloc_gate(void)
 {
     OvlEA8 *s0 = &D_01B00EA8;
     void *v0 = effect_chr_alloc_with_mgrp(0x3016);

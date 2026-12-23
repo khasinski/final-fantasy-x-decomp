@@ -11,7 +11,7 @@ extern void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 extern void effect_target_set_org_mtx(s32 a0, void *a1);
 extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, void *a2);
 
-void func_01B03098(void) {
+void yojimbo_summon_daigoro_place(void) {
     float v0[4];
     float v1[4];
     u8 *s = D_01B0A480;

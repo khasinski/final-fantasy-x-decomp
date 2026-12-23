@@ -10,7 +10,7 @@ extern Ovl09474Work *D_01B0A480;
 extern void MsEffectTerminate(int);
 extern int particle_mgr_update(void *, void *);
 
-void func_01B01EC0(void)
+void yojimbo_summon_particle_task(void)
 {
     Ovl09474Work *s0 = D_01B0A480;
 

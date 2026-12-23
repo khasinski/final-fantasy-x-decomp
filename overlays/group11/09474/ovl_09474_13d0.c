@@ -7,7 +7,7 @@ static inline float lerp(float a, float b, float t)
     return (1.0f - t) * a + t * b;
 }
 
-void func_01B013D0(float *out, float arg)
+void warp_grid_build_uvs(float *out, float arg)
 {
     float y = 0.0f;
     float s_arg = func_002E89C0(arg);

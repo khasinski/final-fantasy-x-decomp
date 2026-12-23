@@ -22,7 +22,7 @@ extern void effect_get_saved_back_color(void *);
 extern void particle_mgr_free(void *, void *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
-void func_01B02BD8(void) {
+void yojimbo_summon_portal_close_fade(void) {
     int c[4];
     Ovl09474State_01b02bd8 *s = D_01B0A480;
     u8 *p = s->bufE40;

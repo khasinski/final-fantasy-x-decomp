@@ -249,7 +249,7 @@
     "functions": 1,
     "src": "ovl_09632_warp_grid.c",
     "syms": {
-      "func_01B01080": "0x01B01080"
+      "warp_grid_build_uvs": "0x01B01080"
     },
     "text_end": "0x01B018D8",
     "text_start": "0x01B01360"

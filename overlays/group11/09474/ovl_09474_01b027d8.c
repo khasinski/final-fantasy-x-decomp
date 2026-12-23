@@ -44,18 +44,18 @@ extern Ovl09474State_01b027d8 *D_01B0A480;
 extern int D_01B0A48C;
 
 extern void sceVu0CopyVectorXYZ(void *, void *);
-extern void func_01B02598(void *arg0, void *arg1);
+extern void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_color_flash_start(void *, int);
 
-void func_01B027D8(void) {
+void yojimbo_summon_warp_grid_start(void) {
     Ovl09474State_01b027d8 *s = D_01B0A480;
-    D_01B0A48C = op_func_after_ot3d_set(func_01B02598, 0, 0, 0);
+    D_01B0A48C = op_func_after_ot3d_set(yojimbo_summon_warp_grid_cb, 0, 0, 0);
     s->fECC = 50;
     s->fED0 = 0;
 }
 
-void func_01B02828(void) {
+void yojimbo_summon_portal_open_start(void) {
     int c[4];
     Ovl09474State_01b027d8 *s = D_01B0A480;
     Ovl09474Obj_01b027d8 *obj;
@@ -89,7 +89,7 @@ void func_01B02828(void) {
     yiSetBackColor(c);
 }
 
-void func_01B02928(Ovl09474Arg *a0, Ovl09474Obj_01b027d8 *a1) {
+void yojimbo_summon_emit_point_light(Ovl09474Arg *a0, Ovl09474Obj_01b027d8 *a1) {
     float mat[16];
     float v[4];
     Ovl09474State_01b027d8 *s = D_01B0A480;

@@ -15,7 +15,7 @@ void effect_camera_free(void);
 void particle_mgr_free_all(void *a0);
 void func_0029A890(void);
 
-void func_01B02160(void)
+void yojimbo_summon_scene_cleanup(void)
 {
     Ch_Dispose(effect_target_get_handle(2));
     effect_chr_dispose_with_mgrp(0x3016);

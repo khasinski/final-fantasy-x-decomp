@@ -19,7 +19,7 @@ extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_target_set_visible_appear(s32, s32);
 extern void effect_target_set_visible(s32, s32);
 
-void func_01B01F98(void) {
+void yojimbo_summon_init_state(void) {
     float v0[4];
     float v1[4];
     int ofs;

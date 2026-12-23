@@ -12,12 +12,12 @@ typedef struct {
 
 extern Ovl09474State_01b02e50 *D_01B0A480;
 
-extern void func_01B02C88(P8Task *);
+extern void yojimbo_summon_draw_yuna_mdc_task(P8Task *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B02E50(void) {
+void yojimbo_summon_yuna_mdc_start(void) {
     Ovl09474State_01b02e50 *s = D_01B0A480;
     P8Task *h;
     s->vecBD0[3][0] = 0.0f;
@@ -29,12 +29,12 @@ void func_01B02E50(void) {
     s->vecC10[3][2] = 0.0f;
     s->vecC10[3][3] = 1.0f;
     s->fED8 = 100;
-    h = effect_task_alloc(func_01B02C88);
+    h = effect_task_alloc(yojimbo_summon_draw_yuna_mdc_task);
     effect_task_enqueue(h);
     s->fEC4 = h;
 }
 
-void func_01B02EC8(void) {
+void yojimbo_summon_yuna_mdc_stop(void) {
     Ovl09474State_01b02e50 *s = D_01B0A480;
     if (s->fEC4 != 0) {
         effect_task_free(s->fEC4);

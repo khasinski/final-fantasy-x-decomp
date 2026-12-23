@@ -4004,3 +4004,38 @@ overlays/group11/09642/ovl_09642_18e0.c	func_01B018E0	shiva_summon_short_cloak_d
 overlays/group11/09642/ovl_09642_1970.c	func_01B01970	shiva_summon_short_cloak_sparkle_step	Translates cloak prop (poses[2]) laterally and emits two sparkle particles per frame from random bones of target 1.
 overlays/group11/09642/ovl_09642_1b88.c	func_01B01B88	shiva_summon_short_yuna_reposition_fade_out	Turns and offsets Yuna and cloak prop (target 1 / poses[2]) and fades screen desaturation back out.
 overlays/group11/09642/ovl_09642_1ce0.c	func_01B01CE0	summon_hide_yuna_weapon	Hides Yuna's staff weapon effect via Ch_SetHideEffect(handle, 1).
+overlays/group11/09474/ovl_09474_11b0.c	func_01B011B0	yojimbo_summon_effect_init	Initializes Yojimbo Summon overlay, clears VRAM, cues OEF2 textures/sounds and sound streams 3 and 4.
+overlays/group11/09474/ovl_09474_13d0.c	func_01B013D0	warp_grid_build_uvs	Shared [9474, 9632] builder computing wavy 33x33 screen distortion UV grid for Yojimbo summon portal.
+overlays/group11/09474/ovl_09474_warp_grid.c	func_01B016B0	warp_grid_draw	Draws full-screen distorted framebuffer grid via warp_grid.inc.c.
+overlays/group11/09474/ovl_09474_1c28.c	func_01B01C28	yojimbo_summon_scene_start	Carves Yojimbo Summon arena, registers Daigoro (0x1E), initializes P8/particle/anim pools, captures Yuna MDC, and starts scripts/tasks.
+overlays/group11/09474/ovl_09474_1db8.c	func_01B01DB8	yojimbo_summon_script_task	Runs Yojimbo Summon dual EffectScripts, 4 character/prop transforms and motion sequences, and triggers cleanup on completion.
+overlays/group11/09474/ovl_09474_1ec0.c	func_01B01EC0	yojimbo_summon_particle_task	Updates Yojimbo Summon P8 particle manager and calls MsEffectTerminate once finished.
+overlays/group11/09474/ovl_09474_1f28.c	func_01B01F28	yojimbo_summon_capture_yuna_mdc	Captures Yuna's (target 0) MDC geometry via op_mdc_all_make_delhide for point-lit overlay rendering.
+overlays/group11/09474/ovl_09474_1f98.c	func_01B01F98	yojimbo_summon_init_state	Initializes Yuna and Yojimbo transforms, hides Yojimbo initially, and resets 4 motion sequences.
+overlays/group11/09474/ovl_09474_20f0.c	func_01B020F0	yojimbo_summon_camera_init	Shared [9474, 9644] camera initializer aligning camera slot 0 to summon heading and origin.
+overlays/group11/09474/ovl_09474_2160.c	func_01B02160	yojimbo_summon_scene_cleanup	Disposes gate prop 0x3016, restores Yuna/Yojimbo/Daigoro/opponent state, frees camera/particles, and restores scene state.
+overlays/group11/09474/ovl_09474_2220.c	func_01B02220	yojimbo_summon_load_gate	Starts async character load for Yojimbo summon gate prop 0x3016.
+overlays/group11/09474/ovl_09474_2220.c	func_01B02228	yojimbo_summon_alloc_gate	Allocates summon gate prop 0x3016 into target slot 2, disables clipping, and hides it initially.
+overlays/group11/09474/ovl_09474_2280.c	func_01B02280	yojimbo_summon_fade_in	Sets camera focus depths and starts 30-frame screen desaturation fade-in.
+overlays/group11/09474/ovl_09474_22d8.c	func_01B022D8	yojimbo_summon_get_staff_tip_pos	Queries Yuna's staff optional point 0xE world position via Ch_OptposGet.
+overlays/group11/09474/ovl_09474_01b02310.c	func_01B02310	yojimbo_summon_staff_sparks_cb	Tracks Yuna's staff tip and emits rising sparkle particles until frame 0x79.
+overlays/group11/09474/ovl_09474_01b02310.c	func_01B02448	yojimbo_summon_staff_snap_pos_cb	One-shot callback snapping P8 object position to Yuna's staff tip.
+overlays/group11/09474/ovl_09474_01b02310.c	func_01B02478	yojimbo_summon_staff_aura_start	Starts P8 emitters 4, 3, and 2 around Yuna and her staff tip.
+overlays/group11/09474/ovl_09474_01b02310.c	func_01B02598	yojimbo_summon_warp_grid_cb	After-OT3D callback driving 50-frame ramp-in and 50-frame ramp-out of warp_grid_draw.
+overlays/group11/09474/ovl_09474_2708.c	func_01B02708	yojimbo_summon_staff_burst_start	Starts P8 emitter slot 6 burst positioned at Yuna's staff tip.
+overlays/group11/09474/ovl_09474_01b027d8.c	func_01B027D8	yojimbo_summon_warp_grid_start	Registers yojimbo_summon_warp_grid_cb after OT3D with 50-frame phase timer.
+overlays/group11/09474/ovl_09474_01b027d8.c	func_01B02828	yojimbo_summon_portal_open_start	Starts portal P8 emitter slot 8, triggers dark flash, and sets background color to black.
+overlays/group11/09474/ovl_09474_01b027d8.c	func_01B02928	yojimbo_summon_emit_point_light	Transforms particle position into Yuna MDC point light array vecBD0/vecC10.
+overlays/group11/09474/ovl_09474_2a40.c	func_01B02A40	yojimbo_summon_petals_lights_start	Starts emitters 1, 0, and 7 offset at Y-3000 and binds yojimbo_summon_emit_point_light callbacks.
+overlays/group11/09474/ovl_09474_01b02bd8.c	func_01B02BD8	yojimbo_summon_portal_close_fade	Starts 75-frame gray fade-out, frees portal emitter 8, snaps petal emitters to ground, and restores saved back color.
+overlays/group11/09474/ovl_09474_2c88.c	func_01B02C88	yojimbo_summon_draw_yuna_mdc_task	Draws captured Yuna MDC mesh lit by dynamic particle point lights while fading over 100 frames.
+overlays/group11/09474/ovl_09474_01b02e50.c	func_01B02E50	yojimbo_summon_yuna_mdc_start	Clears light slot 3, sets 100-frame fade timer, and enqueues yojimbo_summon_draw_yuna_mdc_task.
+overlays/group11/09474/ovl_09474_01b02e50.c	func_01B02EC8	yojimbo_summon_yuna_mdc_stop	Frees active yojimbo_summon_draw_yuna_mdc_task.
+overlays/group11/09474/ovl_09474_2f08.c	func_01B02F08	yojimbo_summon_petals_loop_task	Every 100 frames allocates two pooled P8 objects and starts falling petal emitters 1 and 0.
+overlays/group11/09474/ovl_09474_2f08.c	func_01B02FF8	yojimbo_summon_petals_loop_start	Enqueues group-1 periodic falling petal spawner task yojimbo_summon_petals_loop_task.
+overlays/group11/09474/ovl_09474_2f08.c	func_01B03058	yojimbo_summon_petals_loop_stop	Frees active yojimbo_summon_petals_loop_task.
+overlays/group11/09474/ovl_09474_3098.c	func_01B03098	yojimbo_summon_daigoro_place	Offsets Yuna by (-20, 0, -50) and binds Daigoro (target 1) transform to match.
+overlays/group11/09474/ovl_09474_3158.c	func_01B03158	yojimbo_summon_gate_show	Binds summon gate prop (target 2) transform to Yojimbo origin and unhides it.
+overlays/group11/09474/ovl_09474_31c8.c	func_01B031C8	yojimbo_summon_gate_rise_step	Raises summon gate prop Y coordinate by -5.0 units.
+overlays/group11/09474/ovl_09474_31e8.c	func_01B031E8	yojimbo_summon_load_gate_tex	Loads summon gate prop (target 2) image and CLUT textures at VRAM 0x3540/0x3BD0.
+overlays/group11/09474/ovl_09474_31e8.c	func_01B03248	yojimbo_summon_offset_yojimbo	Shared [9474, 9644] helper offsetting Yojimbo's position by rotated (-20, 0, -10).
