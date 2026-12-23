@@ -452,7 +452,7 @@
       "D_01B00A48": "0x01B00A48",
       "D_01B00A80": "0x01B00A80",
       "effect_chr_get_team_side": "0x01B00F80",
-      "func_01B02798": "0x01B02798"
+      "mtx_look_at": "0x01B02798"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -521,7 +521,7 @@
       "D_01B009D0": "0x01B009D0",
       "D_01B00A50": "0x01B00A50",
       "func_01B02610": "0x01B02610",
-      "func_01B026A0": "0x01B026A0"
+      "mtx_look_dir": "0x01B026A0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

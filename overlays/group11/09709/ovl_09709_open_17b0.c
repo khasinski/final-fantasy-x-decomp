@@ -12,7 +12,7 @@ extern char D_01B02620[];
 
 int func_01B02170(char *, ...);
 void func_01B01D08(void *, int, float (*)[4]);
-void func_01B01E98(float (*)[4], float *);
+void mtx_look_dir(float (*)[4], float *);
 void func_01B01E08(float (*)[4], float);
 
 int func_01B017B0(Slot80 *p)
@@ -44,7 +44,7 @@ int func_01B01860(Slot80 *p)
     sceVu0CopyVector(v, m1[0]);
     v[1] = 0.0f;
     sceVu0ScaleVectorXYZ(v, v, -1.0f);
-    func_01B01E98(m0, v);
+    mtx_look_dir(m0, v);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = D_01B00630;
     func_01B01E08(m2, p->pose.scale[0]);

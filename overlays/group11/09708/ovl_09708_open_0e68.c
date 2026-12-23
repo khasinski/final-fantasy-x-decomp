@@ -25,7 +25,7 @@ void func_01B00E68(void *out, struct Chr *a1, float f0, float f1)
     func_01B01FC8(a1, 3, m1);
     sceVu0CopyVector(v0, m1[1]);
     v0[1] = 0.0f;
-    func_01B02158(m0, v0);
+    mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = f0;
     func_01B020C8(m2, f1);

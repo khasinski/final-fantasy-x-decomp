@@ -55,7 +55,7 @@ int func_01B016B8(Slot80 *p)
     }
     sceVu0CopyVector(v0, m1[0]);
     v0[1] = 0.0f;
-    func_01B02158(m0, v0);
+    mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = D_01B00634;
     func_01B020C8(m2, p->pose.scale[0]);

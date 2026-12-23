@@ -2448,3 +2448,59 @@ overlays/group11/09702/ovl_09702_scene.c	func_01B00AD8	timed_effect_ready_poll	s
 overlays/group11/09705/ovl_09705_open_2fd8.c	func_01B03130	timed_effect_ready_poll	shared/func_01B01A08_09089.inc.c: polls Sg_GetCurExecFrames, op_et_cue_busy_check(0x2000), MsEffectReady, and MsEffectMotionLevel
 overlays/group11/09709/ovl_09709_open_19d0.c	func_01B01B38	timed_effect_ready_poll	shared/func_01B01A08_09089.inc.c: polls Sg_GetCurExecFrames, op_et_cue_busy_check(0x2000), MsEffectReady, and MsEffectMotionLevel
 overlays/group11/09755/ovl_09755_main.c	func_01B00B38	timed_effect_ready_poll	shared/func_01B01A08_09089.inc.c: polls Sg_GetCurExecFrames, op_et_cue_busy_check(0x2000), MsEffectReady, and MsEffectMotionLevel
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01DC8	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09089/ovl_09089_helpers.c	func_01B01EC0	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B026A0	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09232/ovl_09232_next500_math.c	func_01B02798	mtx_look_at	shared/func_01B03018_09142.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09250/ovl_09250_more_math0.c	func_01B01B70	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09250/ovl_09250_more_math0.c	func_01B01C68	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09299/ovl_09299_helpers.c	func_01B01400	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09299/ovl_09299_helpers.c	func_01B014F8	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B03948	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09395/ovl_09395_next500_math.c	func_01B03A40	mtx_look_at	shared/func_01B03018_09142.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09473/ovl_09473_math.c	func_01B00FF0	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09473/ovl_09473_math.c	func_01B010E8	mtx_look_at	shared/func_01B03018_09142.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04EC8	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09487/ovl_09487_next500_math.c	func_01B04FC0	mtx_look_at	shared/func_01B03018_09142.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09541/ovl_09541_helpers.c	func_01B00DE0	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09541/ovl_09541_helpers.c	func_01B00ED8	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09542/ovl_09542.c	func_01B01060	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09542/ovl_09542.c	func_01B01158	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09549/ovl_09549_helpers.c	func_01B06118	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09549/ovl_09549_helpers.c	func_01B06210	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B01850	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09574/ovl_09574_next300_b_math.c	func_01B01948	mtx_look_at	shared/func_01B03018_09142.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09575/ovl_09575_more_math.c	func_01B017F0	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09575/ovl_09575_more_math.c	func_01B018E8	mtx_look_at	shared/func_01B03018_09142.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01298	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09580/ovl_09580_next_b_helpers.c	func_01B01390	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B02118	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09584/ovl_09584_next300_b_helpers.c	func_01B02210	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09605/ovl_09605_helpers.c	func_01B00DA0	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09605/ovl_09605_helpers.c	func_01B00E98	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09660/ovl_09660.c	func_01B00D10	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09660/ovl_09660.c	func_01B00E08	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09661/ovl_09661_helpers.c	func_01B00EE8	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09661/ovl_09661_helpers.c	func_01B00FE0	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B02638	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09685/ovl_09685_next500_b_mathdebug.c	func_01B02730	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09702/ovl_09702_math.c	func_01B00E38	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09702/ovl_09702_math.c	func_01B00F30	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09705/ovl_09705_helpers.c	func_01B03470	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09705/ovl_09705_helpers.c	func_01B03568	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09706/ovl_09706_math.c	func_01B00FE0	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09706/ovl_09706_math.c	func_01B010D8	mtx_look_at	shared/func_01B03018_09142.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09708/ovl_09708_helpers.c	func_01B02158	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09708/ovl_09708_helpers.c	func_01B02250	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09709/ovl_09709_helpers.c	func_01B01E98	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09709/ovl_09709_helpers.c	func_01B01F90	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03698	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09710/ovl_09710_more200_helpers.c	func_01B03790	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B02500	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09713/ovl_09713_next500_b_mathdebug.c	func_01B025F8	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04DC0	mtx_look_dir	shared/func_01B02F20_09142.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09730/ovl_09730_next500_b_math.c	func_01B04EB8	mtx_look_at	shared/func_01B03018_09142.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B025A8	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09734/ovl_09734_next500_b_mathdebug.c	func_01B026A0	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector
+overlays/group11/09755/ovl_09755_helpers.c	func_01B00EF8	mtx_look_dir	shared/func_01B01DC8_09089.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
+overlays/group11/09755/ovl_09755_helpers.c	func_01B00FF0	mtx_look_at	shared/func_01B01EC0_09089.inc.c: identical to mtx_look_at, builds orthonormal look-at basis from (to - from) and up vector

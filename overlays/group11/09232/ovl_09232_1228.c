@@ -7,7 +7,7 @@ extern s32 D_01B00A40;
 extern s32 D_01B00A48;
 extern float D_01B00A80[4];
 
-extern void func_01B02798(void *, void *, void *);
+extern void mtx_look_at(void *, void *, void *);
 
 void func_01B01228(void *s1) {
     float m0[16];
@@ -25,16 +25,16 @@ void func_01B01228(void *s1) {
         float vB0[4];
         sceVu0CopyVector(vB0, D_01B00A80);
         vB0[1] = D_01B009D0[1];
-        func_01B02798(m1, vB0, D_01B009D0);
+        mtx_look_at(m1, vB0, D_01B009D0);
     } else if (team[0] == 0 && team[1] == 0) {
         float vC0[4];
         sceVu0CopyVector(vC0, D_01B00A80);
         vC0[1] = D_01B009D0[1];
-        func_01B02798(m1, vC0, D_01B009D0);
+        mtx_look_at(m1, vC0, D_01B009D0);
     } else {
         MsGetChrPos(D_01B00A48, v80);
         MsGetChrPos(D_01B00A40, v90);
-        func_01B02798(m1, v80, v90);
+        mtx_look_at(m1, v80, v90);
     }
     sceVu0MulMatrix(s1, m1, s1);
     sceVu0TransMatrix(s1, s1, D_01B009D0);

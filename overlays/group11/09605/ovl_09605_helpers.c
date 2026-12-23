@@ -38,13 +38,13 @@ void func_01B00D50(float *a, float *b)
     sceVu0CopyVector(b, tmp);
 }
 
-#define SHARED_FN func_01B00DA0
+#define SHARED_FN mtx_look_dir
 #define SHARED_S1 D_01B01480
 #include "shared/func_01B01DC8_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
-#define SHARED_FN func_01B00E98
+#define SHARED_FN mtx_look_at
 #define SHARED_S1 D_01B01480
 #include "shared/func_01B01EC0_09089.inc.c"
 #undef SHARED_FN

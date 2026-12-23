@@ -21,8 +21,8 @@
       "func_01B01680": "0x01B01680",
       "func_01B01760": "0x01B01760",
       "func_01B017A0": "0x01B017A0",
-      "func_01B017F0": "0x01B017F0",
-      "func_01B018E8": "0x01B018E8"
+      "mtx_look_dir": "0x01B017F0",
+      "mtx_look_at": "0x01B018E8"
     },
     "text_end": "0x01B01A04",
     "text_start": "0x01B015E8"

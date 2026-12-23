@@ -10,7 +10,7 @@ int SHARED_FN(Slot80 *p)
     sceVu0CopyVector(v0, m1[1]);
     v0[1] = 0.0f;
     sceVu0ScaleVectorXYZ(v0, v0, 1.0f);
-    func_01B03698(m0, v0);
+    mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = SHARED_S1;
     func_01B04860(m0, 20.0f);
