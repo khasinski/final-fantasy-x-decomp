@@ -130,7 +130,7 @@ static inline void update_base(Ovl09086Ctx_09086 *ctx)
             sceVu0MulMatrix(node->mtxE0, parent->mtxE0, node->mtx60);
             sceVu0MulMatrix(node->mtxA0, parent->mtxA0, node->mtx20);
             sceVu0ApplyMatrix(node->mtxA0[3], parent->mtxE0, node->mtx20[3]);
-            OVL_VEC3_ADD_SPLIT_IN3(node->mtxA0[3], node->mtxA0[3], parent->mtxA0[3]); /* DEBT(ORDER) */
+            OVL_VEC3_ADD(node->mtxA0[3], node->mtxA0[3], parent->mtxA0[3]);
         }
     }
 }
