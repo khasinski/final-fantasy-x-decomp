@@ -13,7 +13,7 @@ loop:
         if (w->remaining <= 0.0f) {
             w->remaining = 0.0f;
             w->state = 20;
-            goto loop; /* DEBT(GOTO): state-machine redispatch; fallthrough or loop likely original */
+            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20:

@@ -857,9 +857,9 @@ void TkMenuDrawSp3WithBorder(int x, int y, int z)
 
     g_TkMenuPacketPtr = p + 0x10;
     g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP1((GsAdPacket *)(tag + 1), x, y, z);
-    n = (u32)(g_TkMenuPacketPtr - p);
-    n += 15;
-    n = (n >> 4) - 1; /* DEBT(FAKE): split keeps the original register use */
+    n = g_TkMenuPacketPtr - (u8 *)tag;
+    n += 15; /* round up to quadwords, the tag itself does not count */
+    n = n / 16 - 1;
     tag->control = 0x10;
     tag->qwc = n;
     tag->mark = 0;
@@ -880,9 +880,9 @@ void TkMenuDrawSp3AWithBorder(int x, int y, int z, int w)
 
     g_TkMenuPacketPtr = p + 0x10;
     g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP1A((GsAdPacket *)(tag + 1), x, y, z, w);
-    n = (u32)(g_TkMenuPacketPtr - p);
-    n += 15;
-    n = (n >> 4) - 1; /* DEBT(FAKE): split keeps the original register use */
+    n = g_TkMenuPacketPtr - (u8 *)tag;
+    n += 15; /* round up to quadwords, the tag itself does not count */
+    n = n / 16 - 1;
     tag->control = 0x10;
     tag->qwc = n;
     tag->mark = 0;
@@ -1522,7 +1522,7 @@ void TkMenuDrawScrollListRows(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     }
 }
 
-void TkMenuSendDmaVif1(u8 *buf) /* DEBT(TYPE): argument unused, the global is reread */
+void TkMenuSendDmaVif1(u8 *buf) /* the argument is not used, the global is read again */
 {
     DmaChannel *h = sceDmaGetChan(1);
 

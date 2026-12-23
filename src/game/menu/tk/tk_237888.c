@@ -825,7 +825,7 @@ void MenuWShop_RestartListWindow(void)
     Task *t;
 
     if (g_MenuWShopListWindow != 0) {
-        EE_PROTO(s32 (*)(Task *), TkMenuRestartSelFileWindow)(g_MenuWShopListWindow);
+        TkMenuRestartSelFileWindow(g_MenuWShopListWindow);
         t = g_MenuWShopListWindow;
         t->state = 0;
         t->selectionStep = 0;
@@ -848,7 +848,7 @@ void MenuWShop_ClampSubWindow1(void)
             }
         }
         g_MenuWShopSubWindow1->targetRow = g_MenuWShopSubWindow1->firstRow;
-        EE_PROTO(s32 (*)(Task *), TkMenuRestartSelFileWindow)(g_MenuWShopSubWindow1);
+        TkMenuRestartSelFileWindow(g_MenuWShopSubWindow1);
         g_MenuWShopSubWindow1->state = 0;
         g_MenuWShopSubWindow1->selectionStep = 0;
     }
@@ -865,7 +865,7 @@ void MenuWShop_SubWindow4Draw(Task *window)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    EE_PROTO(int (*)(int, int, int), TkMn2DrawChrSmallPlate)(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, g_MenuWShopStockOwner);
+    TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, g_MenuWShopStockOwner);
     if (g_MenuWShopListWindow != 0) {
         MenuWShop_DrawCompare(g_MenuWShopListWindow, 1);
     } else if (g_MenuWShopSubWindow1 != 0) {
@@ -902,6 +902,19 @@ Task *MenuWShop_OpenSubWindow4(void) {
 
 extern char g_TkMn2WShopModelQueueName[];
 extern s32 g_TkMenuWShopPart0Size, g_TkMenuWShopPart4Size, g_TkMenuWShopPart2Size;
+
+/* Checks whether the selected weapon can be bought, with sound. Returns the next state of TkMenuCtrlWShop. */
+static inline int MenuWShop_BuySelected(void)
+{
+    ShopStock *p = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
+
+    if (MenuWShop_CanAfford(MenuWShop_GetRecord(p->ids[g_MenuWShopListWindow->selection])) != 0) {
+        SndSepPlaySimple(0x80000001);
+        return 0xD;
+    }
+    SndSepPlaySimple(0x80000003);
+    return 0xF;
+}
 
 void TkMenuCtrlWShop(Sub1C *t)
 {
@@ -1026,14 +1039,7 @@ again:
                 return;
             }
             if (g_MenuWShopListWindow->selectionStep != 0) {
-                ShopStock *p = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
-                if (MenuWShop_CanAfford(MenuWShop_GetRecord(p->ids[g_MenuWShopListWindow->selection])) != 0) {
-                    SndSepPlaySimple(0x80000001);
-                    st = 0xD;
-                    goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
-                }
-                SndSepPlaySimple(0x80000003);
-                st = 0xF;
+                st = MenuWShop_BuySelected();
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             return;

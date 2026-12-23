@@ -10,12 +10,12 @@
 #include "ffx/particle_tables.h"
 #include "ffx/menu_draw.h"
 
-sptr TkMn2GetDrawEndMax(void)
+void *TkMn2GetDrawEndMax(void)
 {
     return g_TkMn2DrawEndMax;
 }
 
-s32 TkMn2GetDrawUsedMax(void)
+u32 TkMn2GetDrawUsedMax(void)
 {
     return g_TkMn2DrawUsedMax;
 }
@@ -685,15 +685,13 @@ void TkVU1SyncPath_thunk(void) { TkVU1SyncPath(); }
 
 void TkMn2DrawKickPacketBody(int a)
 {
-    u32 used = (uptr)g_TkMn2DrawCursor - (uptr)g_TkMn2DrawBase; /* DEBT(TYPE): high-water marks kept as addresses */
-    uptr cur;
+    u32 used = (u8 *)g_TkMn2DrawCursor - (u8 *)g_TkMn2DrawBase;
 
-    if ((u32)g_TkMn2DrawUsedMax < used) {
+    if (g_TkMn2DrawUsedMax < used) {
         g_TkMn2DrawUsedMax = used;
     }
-    cur = (uptr)g_TkMn2DrawCursor;
-    if ((uptr)g_TkMn2DrawEndMax < cur) {
-        g_TkMn2DrawEndMax = cur;
+    if (g_TkMn2DrawEndMax < g_TkMn2DrawCursor) {
+        g_TkMn2DrawEndMax = g_TkMn2DrawCursor;
     }
     if (a != 0) {
         TkMn2DrawScissorClear();
@@ -821,12 +819,13 @@ void TkMn2DrawScreenStrip(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void TkMn2TransFaceTex(int a0) {
+int TkMn2TransFaceTex(int a0) {
     if (a0 != 0) {
         TOMenuTransFaceSmnTex();
     } else {
         TOMenuTransFacePlyTex();
     }
+    NO_RESULT;
 }
 
 void *TOAdpScrollBar(void *pkt, int x, int y, int w, int h, int pos, int page, int total);
@@ -871,7 +870,7 @@ void TkMn2DrawChrStatusPlate(int x, int y, int k)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void TkMn2DrawChrSmallPlate(int x, int y, int k)
+int TkMn2DrawChrSmallPlate(int x, int y, int k)
 {
     CmdRec *p;
     u32 n;
@@ -890,6 +889,7 @@ void TkMn2DrawChrSmallPlate(int x, int y, int k)
     p->w4 = 0;
     p->w8 = 0;
     p->wC = 0x50000000 | (n - 1);
+    NO_RESULT;
 }
 
 void TkMn2DrawChrHpMpPlate(int a, int b, int c, int d)
@@ -940,7 +940,7 @@ void TkMn2DrawSheetCellPlate(int a, int b, int c)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void TkMn2DrawSheetCellPlateShade(int a, int b, int c)
+int TkMn2DrawSheetCellPlateShade(int a, int b, int c)
 {
     CmdRec *p;
     u32 col = g_TkMn2FontShade0[0] | (g_TkMn2FontShade1[0] << 8) | (g_TkMn2FontShade2[0] << 16) | (g_TkMn2FontShade3[0] << 24);
@@ -956,6 +956,7 @@ void TkMn2DrawSheetCellPlateShade(int a, int b, int c)
     p->w4 = 0;
     p->w8 = 0;
     p->wC = 0x50000000 | (n - 1);
+    NO_RESULT;
 }
 
 void TkMn2DrawMesL(int a, int b, u8 *c, int d)
