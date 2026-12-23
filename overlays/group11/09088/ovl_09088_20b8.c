@@ -39,11 +39,11 @@ s32 particle_mgr_update_2d_sound(ParticleManager *mgr, void *a1)
     float m40[4][4];
     float v80[4];
     s32 cnt;
-    ParticleList *list = &mgr->list;
+    P8List *list = &mgr->list;
     SceneParticle *e;
     float (*m40p)[4];
 
-    list->links.val = list->links.prev;
+    list->links.iter.cur = list->links.node.prev;
     cnt = 0;
     g_PppCurrentHeapMgr = mgr;
     if (a1 != 0) {

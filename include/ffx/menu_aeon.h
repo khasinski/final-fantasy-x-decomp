@@ -63,19 +63,19 @@ void TODapsPrintf(char *fmt, ...);
 s32 Get_g_AtelShopRatio(void);
 
 extern float g_TOBtlActiveChrCursorAng[4]; /* rotation for sceVu0RotMatrix; only the y angle is used, kept in [-pi, pi] */
-extern u16 g_TkMn2StatusWeaponMesTextOfs[];
-extern u16 g_TkMn2StatusWeaponMesPlateShifted[];
-extern u16 g_TkMn2StatusWeaponMesPlate[];
-extern u16 g_TkMn2StatusWeaponMes2PlateShifted[];
-extern u16 g_TkMn2StatusWeaponMes2Plate[];
+extern s16 g_TkMn2StatusWeaponMesTextOfs[2];
+extern FlagRec g_TkMn2StatusWeaponMesPlateShifted;
+extern FlagRec g_TkMn2StatusWeaponMesPlate;
+extern FlagRec g_TkMn2StatusWeaponMes2PlateShifted;
+extern FlagRec g_TkMn2StatusWeaponMes2Plate;
 extern char g_TkMn2StatusSeqScene11[];
 extern char g_TkMn2StatusSeqScene12[];
 extern char g_TkMenuSummonSeqScene11[];
 extern Task *g_TkMenuSummonStatusWindow;
 extern s16 g_TkMenuSelListRightColPos[];
 extern s16 g_TkMenuSelListRowPos[2]; /* x, y */
-extern u32 g_TkMn2StatusBGColor0;
-extern u32 g_TkMn2StatusBGColor1;
+extern s32 g_TkMn2StatusBGColor0;
+extern s32 g_TkMn2StatusBGColor1;
 extern s16 g_TkMenuKaizouIconPosY;
 extern u8 g_TkMenuConfigCursor;
 extern MenuConfigItem **g_TkMenuConfigRowList;

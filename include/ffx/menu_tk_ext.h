@@ -57,7 +57,7 @@ void TkMenuSetPrevSummon(void);
 void TkMenuSetNextSummon(void);
 void Menu_CursorEase(int a, s32 *b, s32 *c, s32 *d, s32 *e);
 
-void TkMn2CalcStatusBGRatio(void);
+int TkMn2CalcStatusBGRatio(void); /* no return value */
 int TMn2SetStatusBGDiff(int v); /* returns no value */
 void TkMenuCloseStatusPageWindow(int a);
 Task *TkMenuOpenStatusPageWindow(int a0, int idx, int a2, int a3);

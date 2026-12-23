@@ -722,10 +722,7 @@ u16 *opu_v_u2(ScriptThread *th, u16 *pc)
         weightOffset = ((u8 *)pc)[6];
         weight = *OPUS_FLOAT_AT(sub, weightOffset);
         if (heightOffset != 0) {
-            float *q = OPUS_FLOAT_AT(sub, heightOffset);
-            float k = 0.0625f;
-            __asm__(""); /* DEBT(ORDER): prepare the height address and multiplier before loading the value */
-            height = *q * k;
+            height = *OPUS_FLOAT_AT(sub, heightOffset) * 0.0625f;
         } else {
             height = 0.0f;
         }
@@ -921,35 +918,29 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
         sub->pos[1] = y;
         sub->params[1].xyz[1] = y * 16.0f;
         break;
-    case 0x5000:
-        {
-            OpPointFifo *fifo = sub->work.fifo;
-            OpFifoPoint *base = fifo->points;
-            s32 previous = (s32)fifo->head - 1;
-            s32 capacity = fifo->capacity;
-            register s32 idx __asm__("$4") = previous % capacity; /* DEBT(REG): keep the remainder in a0 for the point stride. */
-            OpFifoPoint *entry;
-            u32 f16;
-            __asm__("" :  : "r"(idx)); /* DEBT(ORDER): keep the remainder in a0 before scaling the index. */
-            entry = base + idx;
-            __asm__(""); /* DEBT(ORDER): finish the point address before loading 16.0f. */
-            f16 = 0x41800000;
-            OPU_VELOCITY_FROM_POINT(sub, entry, f16);
-            pc += 2;
-        }
+    case 0x5000: {
+        OpPointFifo *fifo = sub->work.fifo;
+        OpFifoPoint *point = fifo->points;
+        register s32 idx __asm__("$4") = (fifo->head - 1) % fifo->capacity; /* DEBT(REG): keep the remainder in a0 for the point stride. */
+
+        __asm__("" : : "r"(idx)); /* DEBT(ORDER): keep the remainder in a0 before scaling the index. */
+        point += idx;
+        __asm__(""); /* DEBT(ORDER): finish the point address before loading 16.0f. */
+        OPU_VELOCITY_FROM_POINT(sub, point, 0x41800000);
+        pc += 2;
         break;
-    case 0x6000:
-        {
-            u64 v;
-            u32 w;
-            opu_code_name_print(th, pc);
-            MsGetMapCenter(th);
-            OPU_COPY_XYZ(sub->pos, th, v, w);
-            __asm__(""); /* DEBT(ORDER): store Z before preparing the scale argument. */
-            pc += 1;
-            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
-        }
+    }
+    case 0x6000: {
+        u32 z;
+
+        opu_code_name_print(th, pc);
+        MsGetMapCenter(th);
+        OPU_COPY_RESULT_TO_POS(sub, th, z);
+        __asm__(""); /* DEBT(ORDER): store Z before preparing the scale argument. */
+        pc += 1;
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
+    }
     case 0x7000:
         pc += 1;
         y = Sg_GetSuimen();
@@ -1203,22 +1194,14 @@ u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
         float r0 = (float)(s16)pc[4] * 0.00390625f;
         float r1 = (float)(s16)pc[5] * 0.00390625f;
         float r2 = (float)(s16)pc[6] * 0.00390625f;
-        u64 v;
-        u32 v32;
+        u32 z;
 
         th->result.vectors[0].x = op_random_min_ratio((float)(s16)pc[1], r0);
         th->result.vectors[0].y = op_random_min_ratio((float)(s16)pc[2], r1);
         th->result.vectors[0].z = op_random_min_ratio((float)(s16)pc[3], r2);
-        {
-            u16 ofs;
-            void *a0 = th->result.values[0];
-            void *a1;
-            a1 = th->result.values[0];
-            ofs = pc[7];
-            op_rot_m_y_apply(a0, a1, *OPUS_FLOAT_AT(sub, ofs));
-        }
-        OPU_ADD_PARAM_XYZ(sub, th, v, v32);
-        __asm__("");
+        op_rot_m_y_apply(th->result.values[0], th->result.values[0], *OPUS_FLOAT_AT(sub, pc[7]));
+        OPU_ADD_PARAM_XYZ(sub, th, z);
+        __asm__(""); /* DEBT(ORDER): store Z before preparing the scale argument. */
         op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
         pc += 8;
         break;

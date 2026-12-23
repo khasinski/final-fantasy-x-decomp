@@ -24,10 +24,10 @@ typedef struct OpTrailPair {
 } OpTrailPair;
 
 typedef struct OpWeaponTrail {
-    u16 sampleCount;
-    u16 historyCapacity;
-    u16 subdivisions;
-    u16 segmentCapacity;
+    s16 sampleCount;
+    s16 historyCapacity;
+    s16 subdivisions;
+    s16 segmentCapacity;
     s16 visiblePairs;
     s16 firstPair;
     u8 pad0C[0xC];
