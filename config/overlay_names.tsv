@@ -3306,3 +3306,24 @@ overlays/group11/09702/ovl_09702_scene.c	func_01B00960	sin_pyrefly_close	Logs s1
 overlays/group11/09337/ovl_09337.c	func_01B007B0	timed_effect_single_ring_init	shared/func_01B007B0_09337.inc.c: logs op_effect_init, cues OEF2, initializes PPP and single 1-entry TtRing
 overlays/group11/09412/ovl_09412.c	func_01B00758	timed_effect_single_ring_init	shared/func_01B007B0_09337.inc.c: logs op_effect_init, cues OEF2, initializes PPP and single 1-entry TtRing
 overlays/group11/09702/ovl_09702_scene.c	func_01B009B0	timed_effect_single_ring_init	shared/func_01B007B0_09337.inc.c: logs op_effect_init, cues OEF2, initializes PPP and single 1-entry TtRing
+overlays/group11/09713/ovl_09713_0e08.c	func_01B00E08	yu_yevon_s1_path_init	Logs s1_path_init %d, initializes spline table via op_spline_xyz_table, and resets path t to 0.
+overlays/group11/09713/ovl_09713_0e08.c	func_01B00E58	yu_yevon_s1_path_update	Evaluates Yu Yevon s1_path spline position via op_spline_xyz and advances t until > 1.0.
+overlays/group11/09713/ovl_09713_1010.c	func_01B00E08	yu_yevon_s1_path2_init	Logs s1_path2_init %d, initializes spline table via op_spline_xyz_table, and resets path2 t to 0.
+overlays/group11/09713/ovl_09713_1010.c	func_01B00E58	yu_yevon_s1_path2_update	Evaluates Yu Yevon s1_path2 spline position via op_spline_xyz and advances t until > 1.0.
+overlays/group11/09713/ovl_09713_0fe0.c	func_01B0_X	yu_yevon_stage_log_close	Logs stage close message (s1_path_close / s1_path2_close / s1_tail_genko_close) with frame counter and returns 1.
+overlays/group11/09713/ovl_09713_1218.c	func_01B01218	yu_yevon_tail_genko_spawn_red	Allocates an animated particle with random pos/vel/rot/scale and red tint (255,32,32) for Yu Yevon tail.
+overlays/group11/09713/ovl_09713_14a0.c	func_01B014A0	yu_yevon_tail_genko_spawn_white	Allocates an animated particle with random pos/vel/rot/scale and default color for Yu Yevon tail.
+overlays/group11/09713/ovl_09713_1718.c	func_01B01718	yu_yevon_s1_tail_genko_init	Logs s1_tail_genko_init, fetches two OEF2 textures, and initializes the 500-slot tail particle pool.
+overlays/group11/09713/ovl_09713_17e8.c	func_01B017E8	yu_yevon_s1_tail_genko_update	Spawns red and white tail particles at current path pos, updates active count, and draws the pool.
+overlays/group11/09713/ovl_09713_1a30.c	func_01B01A30	yu_yevon_s1_spirit_init	Logs s1_spirit_init %d and starts particle part 1 at origin with initial scale 0.1276.
+overlays/group11/09713/ovl_09713_1a30.c	func_01B01AE0	yu_yevon_s1_spirit_update	Moves Yu Yevon s1_spirit particle to current path pos, updates matrices, and restarts part 1 on completion.
+overlays/group11/09713/ovl_09713_1bd8.c	func_01B01008	yu_yevon_s1_spirit_close	Logs s1_spirit_close %d and frees all PObjects on the Yu Yevon particle heap.
+overlays/group11/09713/ovl_09713_1c28.c	func_01B01C28	yu_yevon_s1_spirit2_init	Logs s1_spirit2_init %d and starts particle part 2 at origin with initial scale 0.1276.
+overlays/group11/09713/ovl_09713_1c28.c	func_01B01CD8	yu_yevon_s1_spirit2_update	Steps Yu Yevon s1_spirit2 particle part 2 with uniform scale and restarts on completion.
+overlays/group11/09713/ovl_09713_1dc0.c	func_01B01008	yu_yevon_s1_spirit2_close	Logs s1_spirit2_close %d and frees all PObjects on the Yu Yevon particle heap.
+overlays/group11/09713/ovl_09713_1e10.c	func_01B01E10	yu_yevon_s1_flash_init	Logs s1_flash_init %d and starts particle part 0 at (-11, -80, -7).
+overlays/group11/09713/ovl_09713_1e10.c	func_01B01ED8	yu_yevon_s1_flash_update	Steps Yu Yevon s1_flash particle part 0 with uniform scale and returns 0 when finished.
+overlays/group11/09713/ovl_09713_1f80.c	func_01B01008	yu_yevon_s1_flash_close	Logs s1_flash_close %d and frees all PObjects on the Yu Yevon particle heap.
+overlays/group11/09713/ovl_09713_1fd0.c	func_01B01FD0	yu_yevon_effect_init	Logs op_effect_init, carves 1MB particle/packet/workmem buffers, binds P8 particle resources, and inits 5-stage timed ring.
+overlays/group11/09713/ovl_09713_2248.c	func_01B02248	yu_yevon_effect_update	Copies screen/camera matrices, updates timed_effect_ring on Atel flag 0, and calls MsEffectTerminate on flag 1.
+overlays/group11/09713/ovl_09713_35c0.c	func_01B035C0	effect_debug_line_draw_clip_log	Transforms and near-plane clips a 3D debug line segment with debug printf logging and draws it in 12.4 screen coords.

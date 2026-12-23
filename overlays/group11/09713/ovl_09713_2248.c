@@ -17,7 +17,7 @@ extern void *g_pppPacketPtr;
 extern int func_DBG(char *, ...);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
-int func_01B02248(void)
+int yu_yevon_effect_update(void)
 {
     if (D_53C == 0) {
         return 0;

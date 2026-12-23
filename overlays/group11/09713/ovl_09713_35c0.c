@@ -18,7 +18,7 @@ extern void func_01B03490(s32, s32, s32, s32, s32, s32, unsigned long);
 
 #define print_vec(fmt, name, v) func_01B02830((fmt), (name), (v)[0], (v)[1], (v)[2], (v)[3])
 
-s32 func_01B035C0(float *a0, float *a1, unsigned long a2)
+s32 effect_debug_line_draw_clip_log(float *a0, float *a1, unsigned long a2)
 {
     register struct vector_frame *vectors __asm__("$29"); /* DEBT(REG): pin to match ee-gcc register allocation */
     struct vector_frame {

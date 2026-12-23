@@ -22,7 +22,7 @@ extern char D_STR[];
 extern int func_DBG(char *, ...);
 extern PartItem_09713_14a0 *anim_particle_pool_alloc(void *, void *);
 
-void func_01B014A0(void *a0, void *a1, float *a2)
+void yu_yevon_tail_genko_spawn_white(void *a0, void *a1, float *a2)
 {
     PartItem_09713_14a0 *p;
 

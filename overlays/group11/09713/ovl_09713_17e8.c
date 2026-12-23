@@ -10,14 +10,14 @@ extern int D_01B00B28;
 extern u8 D_01B00B40[];
 extern char D_01B04A10[];
 
-extern void func_01B01218(void *, void *, void *);
-extern void func_01B014A0(void *, void *, void *);
+extern void yu_yevon_tail_genko_spawn_red(void *, void *, void *);
+extern void yu_yevon_tail_genko_spawn_white(void *, void *, void *);
 extern void anim_particle_pool_update(void *);
 extern int anim_particle_pool_count_active(void *);
 extern u8 *anim_particle_pool_draw(void *, void *, u8 *, float);
 extern void func_01B02808(char *, ...);
 
-int func_01B017E8(void)
+int yu_yevon_s1_tail_genko_update(void)
 {
     float pos[4];
     int i;
@@ -27,10 +27,10 @@ int func_01B017E8(void)
     D_01B00854 = (D_01B00854 < 1.0f) ? 1.0f : ((D_01B00854 > 50.0f) ? 50.0f : D_01B00854);
 
     for (i = 0; i < (int)D_01B00850; i++) {
-        func_01B01218(D_01B00AB0, D_01B00A60, pos);
+        yu_yevon_tail_genko_spawn_red(D_01B00AB0, D_01B00A60, pos);
     }
     for (i = 0; i < (int)D_01B00854; i++) {
-        func_01B014A0(D_01B00AB0, D_01B00A64, pos);
+        yu_yevon_tail_genko_spawn_white(D_01B00AB0, D_01B00A64, pos);
     }
     anim_particle_pool_update(D_01B00AB0);
     D_01B00B28 = anim_particle_pool_count_active(D_01B00AB0);

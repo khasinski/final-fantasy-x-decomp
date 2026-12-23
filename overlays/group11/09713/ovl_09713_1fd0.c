@@ -26,7 +26,7 @@ extern u8 D_01B75560[];
 extern int func_01B027D8(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 
-int func_01B01FD0(void *a0)
+int yu_yevon_effect_init(void *a0)
 {
     func_01B027D8(D_01B04AD8);
     D_01B00884 = D_01B75560;

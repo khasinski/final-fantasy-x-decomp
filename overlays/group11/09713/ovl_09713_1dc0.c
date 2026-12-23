@@ -7,7 +7,7 @@
 
 
 
-int func_01B01008(void *o)
+int yu_yevon_s1_spirit2_close(void *o)
 {
     func_01B020A0(D_01B02B78, D_01B008B0);
     g_PppCurrentHeapMgr = D_01B005F8;

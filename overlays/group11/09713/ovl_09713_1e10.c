@@ -12,7 +12,7 @@ extern char D_01B04AA8[];
 
 extern void func_01B027D8(char *, ...);
 
-int func_01B01E10(Slot80 *p)
+int yu_yevon_s1_flash_init(Slot80 *p)
 {
     func_01B027D8(D_01B04AA8, D_01B00B20);
     g_PppCurrentHeapMgr = &D_01B008A8;
@@ -30,7 +30,7 @@ int func_01B01E10(Slot80 *p)
     return 1;
 }
 
-int func_01B01ED8(Slot80 *p)
+int yu_yevon_s1_flash_update(Slot80 *p)
 {
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = D_01B00874;
     p->pose.scale[3] = 1.0f;
