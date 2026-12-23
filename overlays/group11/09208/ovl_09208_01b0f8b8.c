@@ -27,7 +27,7 @@ extern void g_fn_df40(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
-int func_01B0F8B8(void)
+int ego_effect_init_1m(void)
 {
     void *m[4];
     void *p1;

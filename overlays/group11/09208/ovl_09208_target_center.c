@@ -36,7 +36,7 @@ typedef struct {
 
 extern void func_01B13A60(PositionQuery *);
 
-void func_01B100E8(CenterCommand *cmd)
+void EgoTgts_compute_center(CenterCommand *cmd)
 {
     CenterFrame buffers;
     /* DEBT(REG): EE places the three vectors at the bottom of the stack frame. */

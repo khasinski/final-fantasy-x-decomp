@@ -29,9 +29,9 @@ extern u8 D_01B01F10[];
 extern u8 D_01B10570[];
 extern void *D_01B1059C;
 extern void MsSetBindToElem(s32, s32, s32);
-extern void func_01B03A10(void *);
-extern void func_01B03C38(void *);
-extern void func_01B03C60(void *);
+extern void EgoSpinAng_init(void *);
+extern void EgoMoveVec_rebind(void *);
+extern void EgoMoveVec_init(void *);
 extern void func_01B04120(void *);
 extern void func_01B04EC0(void *);
 extern void func_01B05128(void *);
@@ -77,7 +77,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
                 p.word[2] = first;
                 p.word[0] = obj1520;
                 p.word[1] = obj0A78;
-                func_01B03C60(p.word);
+                EgoMoveVec_init(p.word);
                 p.word[0] = obj1000;
                 p.word[1] = (void *)0xF;
                 p.word[2] = (obj1520 + 0x30);
@@ -136,7 +136,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
             }
             p.word[1] = obj1360;
             p.word[0] = obj1520;
-            func_01B03C38(p.word);
+            EgoMoveVec_rebind(p.word);
             {
                 float zero = 0.0f;
                 u8 *data = D_01B00A78;
@@ -149,7 +149,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
                 F32(obj1520, 0x50) = zero;
                 p.word[0] = obj10E0;
             }
-            func_01B03A10(p.word);
+            EgoSpinAng_init(p.word);
             {
                 s32 z = *(volatile s32 *)(obj1130 + 0x28); /* DEBT(FAKE): volatile read steers load order */
                 s32 x = *(volatile s32 *)(obj1130 + 0x20); /* DEBT(FAKE): volatile read steers load order */
@@ -205,7 +205,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
         sceVu0CopyVector((obj1520 + 0x30), (obj1520 + 0x20));
         p.word[1] = obj14C0;
         p.word[0] = obj1520;
-        func_01B03C38(p.word);
+        EgoMoveVec_rebind(p.word);
 
         *(volatile float *)(obj1520 + 0x48) = 0.4f;
         *(volatile float *)(obj1520 + 0x4c) = -0.001f;

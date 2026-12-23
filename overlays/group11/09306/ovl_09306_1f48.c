@@ -73,9 +73,9 @@ extern Sub14F0 D_01B014F0;
 extern void MsSetBindToElem(s32 a0, s32 a1, s32 a2);
 extern void MsEffectSetSpeed(s32 a0, s32 a1);
 
-extern void func_01B02D68(void *msg);
-extern void func_01B02D90(void *msg);
-extern void func_01B03010(void *msg);
+extern void EgoMoveVec_rebind(void *msg);
+extern void EgoMoveVec_init(void *msg);
+extern void EgoSpinAng_init(void *msg);
 extern void func_01B03348(void *msg);
 extern void func_01B03470(void *msg);
 extern void func_01B041A8(void *msg);
@@ -170,7 +170,7 @@ void func_01B01F48(Arg1F48 *a0)
             msg0[0] = s1;
             msg0[1] = r18.p;
             msg0[2] = v0;
-            func_01B02D90(msg0);
+            EgoMoveVec_init(msg0);
 
             {
                 r_3_1.p = &D_01B009F0;
@@ -300,7 +300,7 @@ void func_01B01F48(Arg1F48 *a0)
 
             msg0[0] = s0;
             msg0[1] = s4;
-            func_01B02D68(msg0);
+            EgoMoveVec_rebind(msg0);
 
             {
                 float z = 0.0f;
@@ -311,7 +311,7 @@ void func_01B01F48(Arg1F48 *a0)
                 msg0[0] = s1;
                 msg0[1] = s6;
                 ((float *)msg0)[2] = 0.95f;
-                func_01B03010(a0m2);
+                EgoSpinAng_init(a0m2);
             }
 
             {

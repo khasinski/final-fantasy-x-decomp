@@ -14,7 +14,7 @@ typedef struct {
     float f08;
 } Arg3010;
 
-void func_01B03010(Arg3010 *a)
+void EgoSpinAng_init(Arg3010 *a)
 {
     Obj3010 *o = a->obj;
     EgoNode *p = a->parent;

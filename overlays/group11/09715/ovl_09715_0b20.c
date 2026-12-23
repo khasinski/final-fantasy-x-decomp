@@ -32,10 +32,10 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);
 extern void Sg_FadeInW(int);
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
-extern void fn_ovl_0920(void *arg0, void *arg1);
+extern void screen_overlay_draw_white_flash_cb(void *arg0, void *arg1);
 extern void particle_mgr_free_all(void *);
 
-void ovl_09715_0b20(Ovl09715Ctx *ctx)
+void screen_overlay_sync_cam_cb(Ovl09715Ctx *ctx)
 {
     Vec4 mat0[4];
     Vec4 mat1[4];
@@ -57,19 +57,19 @@ void ovl_09715_0b20(Ovl09715Ctx *ctx)
     ctx->f60 = s;
 }
 
-void ovl_09715_0bd0(void)
+void screen_overlay_start_flash_cb(void)
 {
     Ovl09715Ctx *ctx;
 
     Sg_FadeInW(1);
     ctx = &g_ovl_ctx;
     particle_mgr_start(g_ovl_mgr, ctx, 0, 30, 0.003f, 0, 0);
-    ctx->fn104 = (void *)ovl_09715_0b20;
+    ctx->fn104 = (void *)screen_overlay_sync_cam_cb;
     ctx->b126 = 2;
-    g_ovl_w6a14 = op_func_after_ot3d_set(fn_ovl_0920, 0, 0, 0);
+    g_ovl_w6a14 = op_func_after_ot3d_set(screen_overlay_draw_white_flash_cb, 0, 0, 0);
 }
 
-void ovl_09715_0c60(EffectScript *scr)
+void screen_overlay_wait_end_cb(EffectScript *scr)
 {
     if (g_ovl_w6a18 == 1) {
         particle_mgr_free_all(g_ovl_mgr);

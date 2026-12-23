@@ -8,7 +8,7 @@ typedef struct {
 extern void g_fn_3dd8(void *);
 extern void g_fn_9000(void *);
 
-void func_01B10828(Arg0828 *a)
+void EgoTgts_cleanup(Arg0828 *a)
 {
     void *m[4];
     u8 *obj = a->obj;

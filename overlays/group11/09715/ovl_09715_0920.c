@@ -13,7 +13,7 @@ extern SprQword g_GsEnvTestEntry;
 
 extern void particle_mgr_update(void *, void *);
 
-void ovl_09715_0920(void *arg0, void *arg1)
+void screen_overlay_draw_white_flash_cb(void *arg0, void *arg1)
 {
     DmaChannel *ch;
     SprQword *p;

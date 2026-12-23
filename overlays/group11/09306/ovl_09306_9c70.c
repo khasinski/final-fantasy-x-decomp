@@ -14,7 +14,7 @@ typedef struct {
 extern void func_01B09EF0(Arg9C70 *);
 extern void func_01B09E68(void *);
 
-void func_01B09C70(register Arg9C70 *a)
+void EgoOfsIVec_init(register Arg9C70 *a)
 {
     func_01B09EF0(a);
     func_01B09E68(a->p08);

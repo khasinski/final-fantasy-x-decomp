@@ -33,7 +33,7 @@ struct Ctx3088 {
     u8 unk05;
 };
 
-void func_01B03088(Ctx3088 *ctx) {
+void EgoSpinAng_visit(Ctx3088 *ctx) {
     EgoSpinAng *n = ctx->node;
 
     if (n->unk1A == ctx->unk05) {

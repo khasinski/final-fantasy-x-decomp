@@ -1575,3 +1575,31 @@ overlays/group11/09559/ovl_09559_01b05bf8.c	func_01B05BF8	scene_line_trail_pool_
 overlays/group11/09559/ovl_09559_01b062e8.c	func_01B062E8	scene_sprite_pool_spawn_on_bones	Identical body to 09711 scene_sprite_pool_spawn_on_bones
 overlays/group11/09559/ovl_09559_01b06810.c	func_01B06810	scene_camera_set_roll_lerp_until	Identical body to 09711 scene_camera_set_roll_lerp_until
 overlays/group11/09559/ovl_09559_01b06968.c	func_01B06968	scene_camera_seq_step	Identical body to 09711 scene_camera_seq_step
+overlays/group11/09383/ovl_09383.c	func_01B004E0	rcef_seq_wait_cue_idle	RCEF initial sequence calling rcefTaskWaitCueIdleSeq before transitioning to ready step
+overlays/group11/09383/ovl_09383.c	func_01B00518	rcef_seq_ready_wait_motion	Calls rcefEffectReady(1) and rcefTaskWaitMotionLevelSeq before spawning Silence particle
+overlays/group11/09383/ovl_09383.c	func_01B00560	rcef_seq_spawn_target_par_darken	Darkens screen via rcefColorSet(0,0,0,64,15), creates Silence particle task, and waits 30 frames
+overlays/group11/09383/ovl_09383.c	func_01B005C8	rcef_seq_apply_damage_wait_only	Applies damage via rcefSetDamage(D_00313E50, 0) and waits via rcefTaskWaitOnlyTaskSeq
+overlays/group11/09383/ovl_09383.c	func_01B00618	rcef_seq_restore_color_wait	Calls rcefColorSwap() and waits via rcefTaskWaitColorSeq
+overlays/group11/09383/ovl_09383.c	func_01B00658	rcef_seq_reset_caster_motion	Calls rcefResetCasterMotion() and advances immediately to rcef_seq_task_finish
+overlays/group11/09383/ovl_09383.c	func_01B00688	rcef_seq_task_finish	Marks W3Task done by setting t->flags |= 4
+overlays/group11/09383/ovl_09383.c	func_01B00698	rcef_par_target_opt3_mode40_scale01	Attaches RcefObj to targets[0] opt 3 with mode 0x40 and scale 0.1f, plays SE 0, kicks particle 0, and waits for particle end
+overlays/group11/09208/ovl_09208_01b0f8b8.c	func_01B0F8B8	ego_effect_init_1m	Initializes Ego battle scene without stream cue using 0x100000 PPP heap, two EgoTaskTags, four EgoCtrl nodes, and OEF2 tex/sound cues
+overlays/group11/09208/ovl_09208_01b10250.c	func_01B10250	EgoTgts_start_fall	Identical body to 09199 EgoTgts_start_fall: lifts targets, flips upside down, sets random spin, initial fall speed, and gravity
+overlays/group11/09208/ovl_09208_01b10828.c	func_01B10828	EgoTgts_cleanup	EgoTgts class-specific teardown (docs/ego-methods.tsv): identical body to 09199 EgoTgts_cleanup
+overlays/group11/09208/ovl_09208_01b108e0.c	ovl_09208_01b108e0	EgoTgts_visit_fall	EgoTgts::visit (docs/ego-methods.tsv): identical body to 09199 EgoTgts_visit_fall
+overlays/group11/09208/ovl_09208_01b108e0.c	ovl_09208_01b10b80	EgoTgts_push_front	Inserts child EgoNode at head of EgoTgts child list
+overlays/group11/09208/ovl_09208_01b10bb8.c	func_01B10BB8	EgoTgts_detach_children	Identical body to 09199 EgoTgts_detach_children: detaches each target EgoChr and sub-node
+overlays/group11/09208/ovl_09208_target_center.c	func_01B100E8	EgoTgts_compute_center	Computes average position of targets in TargetGroup relative to cmd->origin (or group->origin - cmd->origin when flags & 8)
+overlays/group11/09306/ovl_09306_2d68.c	func_01B02D68	EgoMoveVec_rebind	Rebinds an existing EgoMoveVec node to a new target/source pointer p04 and zeroes w44/w54 without re-linking
+overlays/group11/09306/ovl_09306_2d68.c	func_01B02D90	EgoMoveVec_init	Initializes EgoMoveVec node with D_01B01810 (EgoMoveVec), links into parent, sets f2C=1.0f, and zeroes motion state
+overlays/group11/09306/ovl_09306_3010.c	func_01B03010	EgoSpinAng_init	Initializes EgoSpinAng node with D_01B01830 (EgoSpinAng), links into parent, and stores damping factor f48
+overlays/group11/09306/ovl_09306_3088.c	func_01B03088	EgoSpinAng_visit	EgoSpinAng::visit (docs/ego-methods.tsv): damps angular velocity unk3C..44 by unk48 and updates angle unk20..28
+overlays/group11/09306/ovl_09306_9c70.c	func_01B09C70	EgoOfsIVec_init	Initializes EgoOfsIVec node (docs/ego-methods.tsv [09306,09307]) via base IVec init and stores parent IVec source p3C
+overlays/group11/09306/ovl_09306_01b09d08.c	func_01B09D08	EgoOfsIVec_visit	EgoOfsIVec::visit (docs/ego-methods.tsv [09306,09307]): visits parent IVec p3C and sets v20[0..2] = p->v20[0..2] + v30[0..2]
+overlays/group11/09715/ovl_09715_0808.c	ovl_09715_0808	screen_overlay_effect_init	Initializes 256KB PPP heap, starts EffectScript g_ovl_script, and enqueues screen_overlay_script_task
+overlays/group11/09715/ovl_09715_0808.c	ovl_09715_08d0	screen_overlay_script_task	Ticks EffectScript g_ovl_script and calls MsEffectTerminate(g_ovl_arg0) when script completes
+overlays/group11/09715/ovl_09715_0808.c	ovl_09715_0908	screen_overlay_request_end	Sets g_ovl_w6a18 = 1 to signal screen_overlay_wait_end_cb to tear down the overlay
+overlays/group11/09715/ovl_09715_0920.c	ovl_09715_0920	screen_overlay_draw_white_flash_cb	After-OT3D callback submitting scratchpad GS GIF packets for a fullscreen white flash sprite and updating particles
+overlays/group11/09715/ovl_09715_0b20.c	ovl_09715_0b20	screen_overlay_sync_cam_cb	Camera-sync particle callback placing overlay sprite at (0,0,5) in camera space scaled by depth_scale * 0.003f
+overlays/group11/09715/ovl_09715_0b20.c	ovl_09715_0bd0	screen_overlay_start_flash_cb	Calls Sg_FadeInW(1), starts camera-locked overlay particle 0, and registers screen_overlay_draw_white_flash_cb
+overlays/group11/09715/ovl_09715_0b20.c	ovl_09715_0c60	screen_overlay_wait_end_cb	Waits until g_ovl_w6a18 == 1, then frees all particles, unregisters after-OT3D callback, and resumes EffectScript

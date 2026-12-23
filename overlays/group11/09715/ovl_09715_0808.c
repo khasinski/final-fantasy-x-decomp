@@ -20,9 +20,9 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int effect_script_run(EffectScript *);
 extern void MsEffectTerminate(int);
-void ovl_09715_08d0(P8Task *);
+void screen_overlay_script_task(P8Task *);
 
-int ovl_09715_0808(void)
+int screen_overlay_effect_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;
@@ -35,20 +35,20 @@ int ovl_09715_0808(void)
     g_ovl_w6a14 = -1;
     g_ovl_w6a18 = 0;
     effect_script_start(&g_ovl_script, g_ovl_dat_0310);
-    task = effect_task_alloc(ovl_09715_08d0);
+    task = effect_task_alloc(screen_overlay_script_task);
     task->group = 2;
     effect_task_enqueue(task);
     return 0;
 }
 
-void ovl_09715_08d0(P8Task *task)
+void screen_overlay_script_task(P8Task *task)
 {
     if (effect_script_run(&g_ovl_script) == 1) {
         MsEffectTerminate(g_ovl_arg0);
     }
 }
 
-int ovl_09715_0908(void)
+int screen_overlay_request_end(void)
 {
     g_ovl_w6a18 = 1;
     return 0;

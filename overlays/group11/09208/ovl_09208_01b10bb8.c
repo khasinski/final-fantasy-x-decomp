@@ -6,7 +6,7 @@ typedef struct {
 } Arg0BB8;
 
 
-void func_01B10BB8(Arg0BB8 *a)
+void EgoTgts_detach_children(Arg0BB8 *a)
 {
     void *m[2];
     u8 *obj = a->obj;

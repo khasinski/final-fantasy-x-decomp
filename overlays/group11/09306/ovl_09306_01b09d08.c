@@ -18,7 +18,7 @@ typedef struct {
 extern void func_01B09F58(Msg9D08 *);
 extern void func_01B09E90(Node9D08 *, u8);
 
-void func_01B09D08(register Msg9D08 *s0)
+void EgoOfsIVec_visit(register Msg9D08 *s0)
 {
     func_01B09F58(s0);
     if (!(s0->flags & 1)) {
