@@ -10,7 +10,6 @@
 extern u8 D_007649A1;
 extern int g_SceDmaDebugLevel;
 extern int g_SceTtyInitFlag;
-extern u32 g_LibcLconv[];
 extern SifCmdState g_SifCmdState;
 extern int g_SifCmdSregs[];
 
@@ -140,7 +139,6 @@ extern int g_CdPowerOffCallbackArg;
 extern int g_SceCdPowerOffBusy;
 extern void (**g_CrtFuncListCursor)(void);
 
-extern int errno; /* DEBT(NAME): errno set by the syscall stubs, copied into reent->_errno by the *_r wrappers */
 u32 sbrk(int a);
 int write(int fd, const void *buf, int n);
 int read(int fd, void *buf, int n);

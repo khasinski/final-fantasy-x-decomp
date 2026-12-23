@@ -154,7 +154,6 @@ void SHARED_FN(void)
     }
 
     sceVu0SubVector(vec, cam->ref, cam->eye);
-    fptodp(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]);
     cam->dist = (float)sqrt((double)(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]));
 
     op_num(SHARED_S25, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);

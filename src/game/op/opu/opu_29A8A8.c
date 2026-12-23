@@ -376,7 +376,6 @@ do_tgt:
                             angle = t;
                         }
                         angle += dz * dz;
-                        (void)fptodp(angle);
                         dx = (float)sqrt((double)angle);
                         if (dx >= (float)hw->maxCameraDistance) {
                             dx = (float)hw->maxCameraDistance;

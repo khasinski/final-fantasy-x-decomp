@@ -113,17 +113,13 @@ void sceVu0RotMatrix(void *m, void *src, float *v);
 void sceVu0NormalLightMatrix(float *m, void *r0, void *r1, void *r2);
 void sceVu0LightColorMatrix(Vec4 *m, void *r0, void *r1, void *r2, void *r3);
 void sceVu0RotTransPers(void *a, void *b, void *c, int flag);
-double cos(double x); /* newlib libm sin (s_sin.c) */
+double cos(double x); /* newlib libm cos (s_cos.c) */
 double fabs(double x); /* newlib libm fabs (s_fabs.c) */
-int finite(double x); /* newlib libm finite (s_finite.c) */
-int isnan(double x); /* newlib libm isnan (s_isnan.c) */
-float copysignf(float x, float y); /* newlib libm copysignf (sf_copysign.c) */
-double sin(double x); /* newlib libm cos (s_cos.c) */
+double sin(double x); /* newlib libm sin (s_sin.c) */
 float atanf(float x); /* newlib libm atanf (sf_atan.c) */
 float fabsf(float x); /* newlib libm fabsf (sf_fabs.c) */
-int isnanf(float x); /* newlib libm isnanf (sf_isnan.c) */
 double __pack_d(fp_number_type *src); /* libgcc fp-bit.c pack_d */
-void __unpack_d(FLO_union_type *src, fp_number_type *dst); /* libgcc fp-bit.c unpack_d */
+void __unpack_d(double *value, fp_number_type *dst); /* libgcc fp-bit.c unpack_d */
 fp_number_type *_fpadd_parts_d(fp_number_type *a, fp_number_type *b, fp_number_type *tmp); /* libgcc fp-bit.c _fpadd_parts */
 double dpadd(double arg_a, double arg_b); /* libgcc fp-bit.c __adddf3 */
 double dpsub(double arg_a, double arg_b); /* libgcc fp-bit.c __subdf3 */
@@ -137,7 +133,7 @@ double __negdf2(double arg_a); /* libgcc fp-bit.c __negdf2 */
 double __make_dp(fp_class_type class, unsigned int sign, int exp, fractype frac); /* libgcc fp-bit.c __make_dp */
 float dptofp(double arg_a); /* libgcc fp-bit.c __truncdfsf2 */
 float __pack_f(fp_number_sf *src); /* libgcc fp-bit.c pack_f */
-void __unpack_f(float *src_f, fp_number_sf *dst); /* libgcc fp-bit.c unpack_f */
+void __unpack_f(float *value, fp_number_sf *dst); /* libgcc fp-bit.c unpack_f */
 fp_number_sf *_fpadd_parts_f(fp_number_sf *a, fp_number_sf *b, fp_number_sf *tmp); /* libgcc fp-bit.c _fpadd_parts (single) */
 float fpadd(float arg_a, float arg_b); /* libgcc fp-bit.c __addsf3 */
 float fpsub(float arg_a, float arg_b); /* libgcc fp-bit.c __subsf3 */
@@ -155,23 +151,11 @@ double atof(const char *s);
 int atoi(const char *s);
 long atol(const char *s);
 void bzero(u8 *p, u32 n);
-W11Reent *__errno(void); /* DEBT(NAME): __getreent guess: returns _impure_ptr */
-void _cleanup_r(W11Reent *r);
+int *__errno(void); /* the address of errno (newlib) */
 void _cleanup(void);
-char *_getenv_r(W11Reent *r, const char *name);
-void __malloc_lock(W11Reent *ptr); /* __malloc_lock */
-void __malloc_unlock(W11Reent *ptr); /* __malloc_unlock */
 void srand(u32 seed);
 int rand(void);
-int lflush(W11File *fp);
-int __sclose(void *cookie);
-float strtodf(const char *s, char **end);
-int _system_r(W11Reent *ptr, int fd);
 int vprintf(const char *fmt, va_list ap);
-void __env_lock(W11Reent *ptr); /* __env_lock */
-void __env_unlock(W11Reent *ptr); /* __env_unlock */
-W11Bigint *_i2b(W11Reent *r, int i);
-int isinf(double x); /* newlib libm isinf (s_isinf.c) */
 int open(const char *path, int flags, int mode);
 int kill(int a, int b);
 int func_002F8B38(void);
@@ -234,14 +218,6 @@ int sceMcGetEntSpace(int port, int slot, const char *path);
 int sceMcRead(int fd, void *buffer, int size);
 int sceMcWrite(int fd, void *buffer, int size);
 int sceMcFlush(int a);
-int fflush(W11File *fp); /* newlib fflush */
-int _fwalk(W11Reent *r, int (*function)(W11File *)); /* newlib _fwalk */
-char *_findenv_r(W11Reent *r, const char *name, int *offset); /* newlib _findenv_r */
-double strtod(const char *s, char **end); /* newlib strtod: _strtod_r(_REENT, ...) */
-long strtol(const char *s, char **end, int base); /* newlib strtol: _strtol_r(_REENT, ...) */
-int vfprintf(W11File *fp, const char *fmt, void *ap);
-int _close_r(void *a, int b);
-W11Bigint *_Balloc(W11Reent *r, int k);
 void func_002F8000(int a);
 void _iEnableIntc(void);
 void _iDisableIntc(void);

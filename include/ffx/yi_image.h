@@ -306,10 +306,9 @@ extern OmdPrimName g_RcbgOmdPrimTypeNames;
 extern char g_RcDumpTex0TextureFmt[], g_RcDumpTex0ClutFmt[], g_RcdtRsdDumpBeginMsg[], g_RcdtRsdDumpVertexCountFmt[], g_RcdtRsdDumpVectorFmt[], g_RcdtRsdDumpNormalCountFmt[], g_RcdtRsdDumpPolygonCountFmt[], g_RcdtRsdDumpPolygonFmt[], g_RcdtRsdDumpEndMsg[];
 extern char g_RcbgOmdDumpHeaderMsg[], g_RcbgOmdDumpFlagFmt[], g_RcbgOmdDumpAddrsFmt[], g_RcbgOmdDumpCountsFmt[], g_RcbgOmdDumpAlphaFmt[], g_RcbgOmdDumpReservedFmt[], g_RcbgOmdDumpVnaFmt[], g_RcbgOmdDumpPrimHeaderMsg[];
 extern char g_RcbgOmdDumpPrimTypeFmt[], g_RcbgOmdDumpPrimCountFmt[], g_RcbgOmdDumpPrimTexFmt[], g_RcbgOmdDumpPrimTex0Fmt[], g_RcbgOmdDumpEndMsg[], g_RcFopenModeWriteText[];
-extern W11File *g_RcBBoxDumpFile;
-W11File *fopen(const char *file, const char *mode); /* fopen */
-struct W11File;
-int fclose(struct W11File *fp);
+extern FILE *g_RcBBoxDumpFile;
+FILE *fopen(const char *file, const char *mode);
+int fclose(FILE *fp);
 /* GIF packet helpers of c_1921B8 (R2Pkt = DMA packet being built) */
 typedef struct R2DbgWork { u8 pad0[0x174]; char dir[1]; } R2DbgWork; /* DEBT(NAME): only the members used so far */
 void rcPacketDataInit(R2Pkt *pkt);

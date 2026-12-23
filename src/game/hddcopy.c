@@ -1199,11 +1199,14 @@ extern HddPatch31 g_HddResourcePatch31;
 extern void *g_HddResourceData;
 int sceLseek(int, int, int);
 
+/* DEBT(TYPE): memcpy as an ordinary call; the compiler's own memcpy gives other registers here */
+#define CALL_memcpy_INT EE_PROTO(void *(*)(void *, const void *, int), memcpy)
+
 int HddResourceWrite(int fd)
 {
     HddMetaHdr hdr;
     u8 *buf = g_HddCopyBuf0;
-    register int len __asm__("$17");
+    int len;
     int off2;
     int ret;
     int i;
@@ -1231,10 +1234,7 @@ int HddResourceWrite(int fd)
     for (i = 0; i < 3; i++) {
         int off = hdr.ent[i].off;
         int sz = hdr.ent[i].sz;
-        {
-            register int tmp __asm__("$3") = (sz + 0x1FF) / 0x200;
-            len = tmp * 0x200;
-        }
+        len = (sz + 0x1FF) / 0x200 * 0x200;
 
         memset(buf, 0, len);
         {
@@ -1257,7 +1257,7 @@ int HddResourceWrite(int fd)
             goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */
         case1:
             {
-                void *r = (void *)memcpy(buf, g_HddIconSysText, sz);
+                void *r = (void *)CALL_memcpy_INT(buf, g_HddIconSysText, sz);
                 *(HddPatch31 *)(buf + 0xE) = g_HddResourcePatch31;
                 __asm__("" : : "r"(r));
                 goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */

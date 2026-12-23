@@ -201,8 +201,8 @@ typedef struct V2Save17A {
 } V2Save17A;
 void yiCopyVec4(void *dst, void *src);
 
-int tolower(int c); /* toupper */
-int toupper(int c); /* tolower */
+int tolower(int c);
+int toupper(int c);
 
 /* ======== 0x17A1xx: debug dumps ======== */
 /* printf (printf) is called without a prototype here: these callers evaluate the arguments in K&R order. DEBT(TYPE) */

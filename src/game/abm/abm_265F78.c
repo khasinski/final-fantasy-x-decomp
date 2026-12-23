@@ -394,7 +394,7 @@ int abmap_para_get_special(int action, int nodeIndex, int player)
 
 int NkzAeonGainHp(int a, int n)
 {
-    int r = dptoli(dpadd(dpmul(sqrt(litodp(n)), 0.25), 16.0));
+    int r = sqrt(n) * 0.25 + 16.0;
 
     if (r == 0) {
         r = 1;
@@ -404,8 +404,7 @@ int NkzAeonGainHp(int a, int n)
 
 int NkzAeonGainMp(int a, int n)
 {
-    double d = sqrt(litodp(n));
-    int r = dptoli(dpadd(dpdiv(dpadd(d, d), 3.0), 10.0));
+    int r = sqrt(n) * 2.0 / 3.0 + 10.0;
 
     if (r == 0) {
         r = 1;

@@ -340,10 +340,7 @@ float op_deg_get(float *dist, float x0, float y0, float x1, float y1)
     float dy = y0 - y1;
 
     if (dist) {
-        float d = dx * dx + dy * dy;
-        /* DEBT(FAKE): The original converts d to double once more than it uses; the dead copy keeps that call. */
-        double dd = d;
-        *dist = sqrt(d);
+        *dist = sqrt(dx * dx + dy * dy);
     }
     return (int)(-((float)atan2(dy, dx) * 2048.0f / 3.141592f) + -1024.0f) & 0xFFF;
 }
@@ -628,8 +625,7 @@ int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0,
     if (dpcmp(dly, fptodp(r)) > 0) {
         return 0;
     }
-    fptodp(r * r - ly * ly);
-    dx = dptofp(sqrt(fptodp(r * r - ly * ly)));
+    dx = sqrt(r * r - ly * ly);
     op_rot_point(cx, cy, angle, cx + dx, cy - ly, rx, ry);
     if (dx == 0.0f) {
         return 1;

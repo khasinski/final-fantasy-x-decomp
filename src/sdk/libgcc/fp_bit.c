@@ -60,15 +60,17 @@ double __pack_d(fp_number_type *src)
     return dst.value;
 }
 
-void __unpack_d(FLO_union_type *src, fp_number_type *dst)
+void __unpack_d(double *value, fp_number_type *dst)
 {
+    FLO_union_type src;
     fractype fraction;
     int exp;
     int sign;
 
-    fraction = src->bits.fraction;
-    exp = src->bits.exp;
-    sign = src->bits.sign;
+    src.value = *value;
+    fraction = src.bits.fraction;
+    exp = src.bits.exp;
+    sign = src.bits.sign;
 
     dst->sign = sign;
     if (exp == 0) {
@@ -206,12 +208,9 @@ double dpadd(double arg_a, double arg_b)
     fp_number_type a;
     fp_number_type b;
     fp_number_type tmp;
-    FLO_union_type au, bu;
 
-    au.value = arg_a;
-    bu.value = arg_b;
-    __unpack_d(&au, &a);
-    __unpack_d(&bu, &b);
+    __unpack_d(&arg_a, &a);
+    __unpack_d(&arg_b, &b);
     return __pack_d(_fpadd_parts_d(&a, &b, &tmp));
 }
 
@@ -220,12 +219,9 @@ double dpsub(double arg_a, double arg_b)
     fp_number_type a;
     fp_number_type b;
     fp_number_type tmp;
-    FLO_union_type au, bu;
 
-    au.value = arg_a;
-    bu.value = arg_b;
-    __unpack_d(&au, &a);
-    __unpack_d(&bu, &b);
+    __unpack_d(&arg_a, &a);
+    __unpack_d(&arg_b, &b);
     b.sign ^= 1;
     return __pack_d(_fpadd_parts_d(&a, &b, &tmp));
 }
@@ -332,12 +328,9 @@ double dpmul(double arg_a, double arg_b)
     fp_number_type a;
     fp_number_type b;
     fp_number_type tmp;
-    FLO_union_type au, bu;
 
-    au.value = arg_a;
-    bu.value = arg_b;
-    __unpack_d(&au, &a);
-    __unpack_d(&bu, &b);
+    __unpack_d(&arg_a, &a);
+    __unpack_d(&arg_b, &b);
     return __pack_d(fpmul_parts(&a, &b, &tmp));
 }
 
@@ -408,12 +401,9 @@ double dpdiv(double arg_a, double arg_b)
 {
     fp_number_type a;
     fp_number_type b;
-    FLO_union_type au, bu;
 
-    au.value = arg_a;
-    bu.value = arg_b;
-    __unpack_d(&au, &a);
-    __unpack_d(&bu, &b);
+    __unpack_d(&arg_a, &a);
+    __unpack_d(&arg_b, &b);
     return __pack_d(fpdiv_parts(&a, &b));
 }
 
@@ -460,12 +450,9 @@ int dpcmp(double arg_a, double arg_b)
 {
     fp_number_type a;
     fp_number_type b;
-    FLO_union_type au, bu;
 
-    au.value = arg_a;
-    bu.value = arg_b;
-    __unpack_d(&au, &a);
-    __unpack_d(&bu, &b);
+    __unpack_d(&arg_a, &a);
+    __unpack_d(&arg_b, &b);
     return __fpcmp_parts_d(&a, &b);
 }
 
@@ -499,11 +486,9 @@ double litodp(int arg_a)
 int dptoli(double arg_a)
 {
     fp_number_type a;
-    FLO_union_type au;
     int tmp;
 
-    au.value = arg_a;
-    __unpack_d(&au, &a);
+    __unpack_d(&arg_a, &a);
 
     if (iszero(&a)) {
         return 0;
@@ -526,10 +511,8 @@ int dptoli(double arg_a)
 unsigned int dptoul(double arg_a)
 {
     fp_number_type a;
-    FLO_union_type au;
 
-    au.value = arg_a;
-    __unpack_d(&au, &a);
+    __unpack_d(&arg_a, &a);
 
     if (iszero(&a)) {
         return 0;
@@ -556,10 +539,8 @@ unsigned int dptoul(double arg_a)
 double __negdf2(double arg_a)
 {
     fp_number_type a;
-    FLO_union_type au;
 
-    au.value = arg_a;
-    __unpack_d(&au, &a);
+    __unpack_d(&arg_a, &a);
     a.sign = !a.sign;
     return __pack_d(&a);
 }
@@ -578,11 +559,9 @@ double __make_dp(fp_class_type class, unsigned int sign, int exp, fractype frac)
 float dptofp(double arg_a)
 {
     fp_number_type in;
-    FLO_union_type au;
     unsigned int sf;
 
-    au.value = arg_a;
-    __unpack_d(&au, &in);
+    __unpack_d(&arg_a, &in);
 
     sf = in.fraction.ll >> 30;
     if (in.fraction.ll & 0x3fffffff) {
@@ -646,17 +625,17 @@ float __pack_f(fp_number_sf *src)
     return dst.value;
 }
 
-/* DEBT(TYPE): libgcc passes a FLO_union_sf *, but only a plain float local reproduces the swc1 stores in the callers */
-void __unpack_f(float *src_f, fp_number_sf *dst)
+void __unpack_f(float *value, fp_number_sf *dst)
 {
-    FLO_union_sf *src = (FLO_union_sf *)src_f; /* DEBT(CAST): see above */
+    FLO_union_sf src;
     unsigned int fraction;
     int exp;
     int sign;
 
-    fraction = src->bits.fraction;
-    exp = src->bits.exp;
-    sign = src->bits.sign;
+    src.value = *value;
+    fraction = src.bits.fraction;
+    exp = src.bits.exp;
+    sign = src.bits.sign;
 
     dst->sign = sign;
     if (exp == 0) {
@@ -781,12 +760,9 @@ float fpadd(float arg_a, float arg_b)
     fp_number_sf a;
     fp_number_sf b;
     fp_number_sf tmp;
-    float au, bu;
 
-    au = arg_a;
-    bu = arg_b;
-    __unpack_f(&au, &a);
-    __unpack_f(&bu, &b);
+    __unpack_f(&arg_a, &a);
+    __unpack_f(&arg_b, &b);
     return __pack_f(_fpadd_parts_f(&a, &b, &tmp));
 }
 
@@ -795,12 +771,9 @@ float fpsub(float arg_a, float arg_b)
     fp_number_sf a;
     fp_number_sf b;
     fp_number_sf tmp;
-    float au, bu;
 
-    au = arg_a;
-    bu = arg_b;
-    __unpack_f(&au, &a);
-    __unpack_f(&bu, &b);
+    __unpack_f(&arg_a, &a);
+    __unpack_f(&arg_b, &b);
     b.sign ^= 1;
     return __pack_f(_fpadd_parts_f(&a, &b, &tmp));
 }
@@ -884,12 +857,9 @@ float fpmul(float arg_a, float arg_b)
     fp_number_sf a;
     fp_number_sf b;
     fp_number_sf tmp;
-    float au, bu;
 
-    au = arg_a;
-    bu = arg_b;
-    __unpack_f(&au, &a);
-    __unpack_f(&bu, &b);
+    __unpack_f(&arg_a, &a);
+    __unpack_f(&arg_b, &b);
     return __pack_f(fpmul_parts_sf(&a, &b, &tmp));
 }
 
@@ -960,12 +930,9 @@ float fpdiv(float arg_a, float arg_b)
 {
     fp_number_sf a;
     fp_number_sf b;
-    float au, bu;
 
-    au = arg_a;
-    bu = arg_b;
-    __unpack_f(&au, &a);
-    __unpack_f(&bu, &b);
+    __unpack_f(&arg_a, &a);
+    __unpack_f(&arg_b, &b);
     return __pack_f(fpdiv_parts_sf(&a, &b));
 }
 
@@ -1014,12 +981,9 @@ int fpcmp(float arg_a, float arg_b)
 {
     fp_number_sf a;
     fp_number_sf b;
-    float au, bu;
 
-    au = arg_a;
-    bu = arg_b;
-    __unpack_f(&au, &a);
-    __unpack_f(&bu, &b);
+    __unpack_f(&arg_a, &a);
+    __unpack_f(&arg_b, &b);
     return __fpcmp_parts_f(&a, &b);
 }
 
@@ -1052,11 +1016,9 @@ float sitofp(int arg_a)
 int fptosi(float arg_a)
 {
     fp_number_sf a;
-    float au;
     int tmp;
 
-    au = arg_a;
-    __unpack_f(&au, &a);
+    __unpack_f(&arg_a, &a);
 
     if (iszero_sf(&a)) {
         return 0;
@@ -1079,10 +1041,8 @@ int fptosi(float arg_a)
 unsigned int fptoui(float arg_a)
 {
     fp_number_sf a;
-    float au;
 
-    au = arg_a;
-    __unpack_f(&au, &a);
+    __unpack_f(&arg_a, &a);
 
     if (iszero_sf(&a)) {
         return 0;
@@ -1109,10 +1069,8 @@ unsigned int fptoui(float arg_a)
 float __negsf2(float arg_a)
 {
     fp_number_sf a;
-    float au;
 
-    au = arg_a;
-    __unpack_f(&au, &a);
+    __unpack_f(&arg_a, &a);
     a.sign = !a.sign;
     return __pack_f(&a);
 }
@@ -1131,9 +1089,7 @@ float __make_fp(fp_class_type class, unsigned int sign, int exp, unsigned int fr
 double fptodp(float arg_a)
 {
     fp_number_sf in;
-    float au;
 
-    au = arg_a;
-    __unpack_f(&au, &in);
+    __unpack_f(&arg_a, &in);
     return __make_dp(in.class, in.sign, in.normal_exp, (fractype)in.fraction.ll << 30);
 }

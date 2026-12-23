@@ -36,13 +36,14 @@ The port matching catalogued **3,304** PS2 functions (**2,147 high**, **743 medi
 `tools/apply_names.py` applies high-confidence game symbol names (`0x00100000..0x002DDA00`) across `src/`, `include/`, `asm/`, and `config/`. `config/names_applied.tsv` lists every applied symbol.
 
 Selection rules enforced by `tools/apply_names.py`:
-- Only `confidence=high` entries are applied. In `sdk/` units, and for `sce*` names, only the sources `ico` and `scedb` count.
-- Compiler builtins, standard C library names (`main`, `memcpy`, `memcmp`, `setjmp`, etc.), C keywords, duplicate mappings (`DUPNAME`), conflicts (`CONFLICT`), and case-insensitive filename collisions are skipped and logged in `config/names_skipped.tsv`.
+- Only `confidence=high` entries are applied. In `sdk/` units, and for `sce*` names, only the sources `newlib`, `ico` and `scedb` count.
+- Compiler builtins, standard C library names (`main`, `memcpy`, `memcmp`, `setjmp`, etc.), C keywords, duplicate mappings (`DUPNAME`), conflicts (`CONFLICT`), and case-insensitive filename collisions are skipped and logged in `config/names_skipped.tsv`. Library functions in `sdk/` units are the exception: they keep their standard names.
 - All tools (`tools/m.sh`, `tools/fdiff.py`, `tools/draft.sh`) accept both the applied name and the original `func_XXXXXXXX` / `D_XXXXXXXX` identifier via `tools/ffxsyms.py`.
 
 ```sh
 python3 -P tools/apply_names.py --plan      # preview candidates and skip reasons
 python3 -P tools/apply_names.py --check     # verify consistency of applied names
+python3 -P tools/apply_names.py --refresh --dir sdk/newlib sdk/libgcc   # after a merge: applied names in code that still has the old ones
 ```
 
 ## Other sources
@@ -52,11 +53,13 @@ python3 -P tools/apply_names.py --check     # verify consistency of applied name
 
 - `ico` / `ico-mainmap-sizeseq`: Sony library names from ICO's retail MAIN.MAP, aligned by function-size
   sequence. Only the high rows are usable: the medium ones were often one entry off.
+- `newlib` / `source`: the function or variable was compiled from newlib's own source to the same bytes (`src/sdk/newlib`), so
+  the name is certain. Static functions are included. libgcc has `_fpadd_parts` twice, as a static function of the double and
+  the single precision object; the suffixes `_d` and `_f` are ours.
 - `scedb`: Sony SDK, newlib and libgcc names from the symbol database of `LostTemplarRH/sce-symbol-scanner`
   (built from games that shipped with symbols). Method `bytes`: the function has the same bytes once the
   relocated fields are masked; `bytes+calls`: matching callers also refer to it by that name; `calls`: only
-  the callers do. C library and libgcc names that the compiler treats specially (`memcpy`, `__divdi3`) stay in
-  the table and are not applied. Very short functions match by chance outside `sdk/`, so do not use it there.
+  the callers do. Very short functions match by chance outside `sdk/`, so do not use it there.
 - `ico` / `syscall-number`: the kernel stubs `0x002F7FF0..0x002F8850`, named by the syscall number in the stub.
   The size sequence cannot order them, because all the stubs have the same size.
 - `ffxparser` / `native-table`: internal names of 414 script functions from
@@ -97,6 +100,11 @@ are used only when the row fills more than one slot.
 
 A name that is a `_`-bounded part of an applied name (`op_rt_m` and `op_rt_m_yxz`) is skipped as
 `collision-comment-or-part`: `--revert --only` the longer names first, then `--apply` all of them together.
+
+The declared type of a C library function matters. If it is exactly the type that the compiler knows for `memcpy`, a small call
+is expanded in place; with `int` as the size it stays a call.
+`sqrt` declared as `double sqrt(double)` evaluates its argument twice when that needs a call: a plain `sqrt(x)` with a float `x`
+gives two `fptodp`. Do not write the extra conversion by hand.
 
 A name can change the code: ee-gcc 2.9 sometimes picks another register for a `%hi` when a global is renamed. Only
 `func_002C19A0` has reacted so far (`g_GsEnvPacketBase` for `D_006F2CE0`; `g_GsEnvInitPacket` matches). To find the culprit,

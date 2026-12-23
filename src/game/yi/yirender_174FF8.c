@@ -646,14 +646,10 @@ void yiRender_setfrustum(float a, float b)
 {
     g_YiFrustumRatioX = ((b * 3.0f + 512.0f) / 1.6f) / a;
     g_YiFrustumRatioY = ((b * 3.0f + 416.0f) / 1.6f) / a;
-    fptodp(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
     g_YiFrustumCosX = sqrt(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
-    fptodp(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
     g_YiFrustumCosY = sqrt(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
-    fptodp(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f);
-    g_YiFrustumNegCosX = -dpdiv(1.0, sqrt(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
-    fptodp(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f);
-    g_YiFrustumNegCosY = -dpdiv(1.0, sqrt(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
+    g_YiFrustumNegCosX = -(1.0 / sqrt(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    g_YiFrustumNegCosY = -(1.0 / sqrt(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
 }
 
 void func_00176360(void) {

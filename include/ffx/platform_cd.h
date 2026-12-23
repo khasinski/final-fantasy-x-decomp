@@ -22,24 +22,12 @@ typedef struct R7Pair { int w0; int w4; } R7Pair;
 extern SifCmdSlot *g_SifCmdStateSysTable;
 extern SifCmdSlot *g_SifCmdStateUserTable;
 
-int _puts_r(W11Reent *r, const char *s);
-char *strtok_r(char *s, const char *delim, char **lasts); /* strtok_r */
-u32 *_localeconv_r(W11Reent *r);
 u32 sceSifGetReg(u32 reg);
 void supplement_crt0(void);
 void InitAlarm(void);
 int func_002F9240(void);
-int _open_r(W11Reent *ptr, const char *path, int flags, int mode); /* _open_r */
-W11File *_fopen_r(W11Reent *r, const char *file, const char *mode); /* _fopen_r */
 void __do_global_dtors(void);
 void func_001000B8(int a);
-
-extern u8 g_LibcCtypeByChar[]; /* ctype table (bit0 upper, bit1 lower) */
-
-double _strtod_r(W11Reent *r, const char *s, char **end);
-char *_setlocale_r(W11Reent *r, int category, const char *locale);
-long _strtol_r(W11Reent *r, const char *s, char **end, int base);
-unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int base);
 
 /* variadic argument pointer of the EE gcc: first anonymous argument = register save area just below next_arg;
    nreg = number of argument registers (8) minus named parameters */
@@ -47,7 +35,6 @@ unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int ba
 
 typedef struct R7Blk20 { int w[5]; } R7Blk20;
 extern R7Blk20 g_SceDmaEnv;
-
 
 /* DMAC registers: global enable (read) / write ports and SPR channels */
 #define DMAC_ENABLER (*(volatile u32 *)0x1000F520) /* volatile: DMA D_ENABLER (HW MMIO) */
@@ -72,7 +59,6 @@ extern char g_SceCdReadClockCall1Msg[];
 extern char g_SceCdReadClockCall2Msg[];
 
 int scePrintf(const char *fmt, ...);
-
 
 /* libcdvd read request (sent with sceSifCallRpc, 0x18 bytes) */
 typedef struct R7CdMode {
@@ -105,7 +91,6 @@ int sceCdNcmdDiskReady(void);
 int _sceCd_ncmd_prechk(int a);
 void _sceCd_cd_read_intr(volatile void *data); /* volatile: SIF RPC end-callback argument */
 
-
 extern int g_SceFsIobSema;
 extern int g_SceFsSemaSlotsSema;
 
@@ -121,42 +106,12 @@ void op_rt_m_xzy(void *a, void *b, void *c, void *d);
 void op_rt_m_yzx(void *a, void *b, void *c, void *d);
 void op_rt_m_zxy(void *a, void *b, void *c, void *d);
 
-
 void func_002E06A8(void);
-long _read_r(W11Reent *ptr, int fd, void *buf, int n);
 extern SifClientData g_PadRpcClients[2];
 
-
-float __kernel_cosf(float x, float y); /* fdlibm __kernel_cosf (kf_cos.c) */
-float __kernel_sinf(float x, float y, int iy); /* fdlibm __kernel_sinf (kf_sin.c) */
-int __ieee754_rem_pio2f(float x, float *y); /* fdlibm __ieee754_rem_pio2f (ef_rem_pio2.c) */
-
-int __kernel_rem_pio2f(float *x, float *y, int e0, int nx, int prec, const int *ipio2); /* fdlibm __kernel_rem_pio2f (kf_rem_pio2.c) */
-extern int g_LibmNpio2Hwf[]; /* npio2_hw */
-extern int g_LibmTwoOverPiF[]; /* two_over_pi */
-
-extern double g_LibmKernelCosC6; /* __kernel_cos C6 */
-extern double g_LibmKernelCosC5; /* C5 */
-extern double g_LibmKernelCosC4; /* C4 */
-extern double g_LibmKernelCosC3; /* C3 */
-extern double g_LibmKernelCosC2; /* C2 */
-extern double g_LibmKernelCosC1; /* C1 */
-
 float floorf(float x); /* newlib libm floorf (sf_floor.c) */
-float scalbnf(float x, int n); /* newlib libm scalbnf (sf_scalbn.c) */
-extern int g_LibmRemPio2fInitJk[]; /* init_jk */
-extern float g_LibmRemPio2fPIo2[]; /* PIo2 */
-
-extern float g_LibmKernelTanfT[]; /* __kernel_tanf T[13] */
-
-extern float g_LibmAtanfHi[]; /* atanf: atanhi[4] */
-extern float g_LibmAtanfLo[]; /* atanlo[4] */
-extern float g_LibmAtanfCoef[]; /* aT[11] */
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
 #define CALL_EIntr_INT EE_PROTO(int (*)(void), EIntr)
-
-/* DEBT(TYPE): soft-double libcall takes raw double bits in general-purpose argument registers. */
-#define CALL_dpcmp_BITS EE_PROTO(int (*)(s64, s64), dpcmp)
 
 #endif

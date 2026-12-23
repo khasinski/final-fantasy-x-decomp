@@ -1107,7 +1107,7 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
         }
     }
     if (i == 11) {
-        fprintf(*(void **)((u8 *)_impure_ptr + 0xC), "Error : width is not 2^n\n");
+        fprintf(stderr, "Error : width is not 2^n\n");
         return -1;
     }
     for (i = 0; i < 11; i++) {
@@ -1116,7 +1116,7 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
         }
     }
     if (i == 11) {
-        fprintf(*(void **)((u8 *)_impure_ptr + 0xC), "Error : width is not 2^n\n");
+        fprintf(stderr, "Error : width is not 2^n\n");
         return -1;
     }
 

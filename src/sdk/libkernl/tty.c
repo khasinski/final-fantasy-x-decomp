@@ -469,7 +469,7 @@ int read(int fd, void *buf, int n)
 
 int open(const char *path, int flags, int mode)
 {
-    __errno()->_errno = 5;
+    *__errno() = 5;
     return -1;
 }
 
@@ -505,7 +505,7 @@ u32 sbrk(int a)
     }
     end = g_SbrkCurrentPtr + a;
     if (((u32(*)(void))EndOfHeap)() < end) {
-        __errno()->_errno = 12;
+        *__errno() = 12;
         if (en) {
             EI();
         }
@@ -546,13 +546,13 @@ int kill(int a, int b)
 
 int func_002F8B38(void)
 {
-    __errno()->_errno = 5;
+    *__errno() = 5;
     return -1;
 }
 
 int func_002F8B60(void)
 {
-    __errno()->_errno = 5;
+    *__errno() = 5;
     return -1;
 }
 

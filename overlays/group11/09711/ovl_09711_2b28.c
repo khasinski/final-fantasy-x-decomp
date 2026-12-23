@@ -202,7 +202,6 @@ void scene_camera_debug_print_edit(void)
         }
     }
     sceVu0SubVector(delta, c->ref, c->eye);
-    fptodp(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
     c->dist = (float)sqrt((double)(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]));
     op_num(D_01B0AF28, (double)c->pitch, (double)c->yaw, (double)c->roll);
     op_num(D_01B0AF38, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
