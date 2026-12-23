@@ -33,7 +33,7 @@ int func_01B011C0(char *fmt, ...);
 void func_01B011F0(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
-int func_01B008A0(Slot80 *p)
+int dome_death_dissolve_init(Slot80 *p)
 {
     func_01B011C0(D_01B01548, D_01B00784);
     g_PppCurrentHeapMgr = &D_01B005D0;
@@ -52,7 +52,7 @@ int func_01B008A0(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B00968(Slot80 *p)
+int dome_death_dissolve_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -67,7 +67,7 @@ int func_01B00968(Slot80 *p)
     return 1;
 }
 
-int func_01B00A30(Slot80 *p)
+int dome_death_dissolve_close(Slot80 *p)
 {
     func_01B011C0(D_01B01558, D_01B00784);
     g_PppCurrentHeapMgr = &D_01B005D0;
@@ -75,7 +75,7 @@ int func_01B00A30(Slot80 *p)
     return 1;
 }
 
-int func_01B00A80(int a)
+int dome_death_effect_init(int a)
 {
     u8 *base;
     HeapCfg *c;

@@ -30,7 +30,7 @@ extern u8 D_01B0E610[];
 int func_01B01078(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
-void func_01B006F0(Slot80 *p)
+void luca_harbor_flash_init(Slot80 *p)
 {
     func_01B01078(D_01B01400, D_01B005D4);
     g_PppCurrentHeapMgr = &D_01B00498;
@@ -53,7 +53,7 @@ void func_01B006F0(Slot80 *p)
     func_01B01078(D_01B01418, p->scale[3]);
 }
 
-int func_01B007F8(Slot80 *p)
+int luca_harbor_flash_update(Slot80 *p)
 {
     p->scale[0] = (int)D_01B00468[0];
     p->scale[1] = (int)D_01B00468[1];
@@ -72,7 +72,7 @@ int func_01B007F8(Slot80 *p)
     return 1;
 }
 
-int func_01B00908(Slot80 *p)
+int luca_harbor_flash_close(Slot80 *p)
 {
     func_01B01078(D_01B01420, D_01B005D4);
     g_PppCurrentHeapMgr = &D_01B00498;
@@ -80,7 +80,7 @@ int func_01B00908(Slot80 *p)
     return 1;
 }
 
-int func_01B00958(int a0)
+int luca_harbor_effect_init(int a0)
 {
     func_01B01078(D_01B01438);
     D_01B00484 = D_01B0E610;

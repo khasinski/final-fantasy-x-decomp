@@ -53,7 +53,7 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end(TtRing *r);
 
-int func_01B00700(Slot80 *p)
+int dome_column_trans_init(Slot80 *p)
 {
     func_01B00FE8(D_01B01370, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B00528;
@@ -72,7 +72,7 @@ int func_01B00700(Slot80 *p)
     p->pose.scale[3] = 1.0f;
 }
 
-int func_01B007C8(Slot80 *p)
+int dome_column_trans_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -81,7 +81,7 @@ int func_01B007C8(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00850(Slot80 *p)
+int dome_column_trans_close(Slot80 *p)
 {
     func_01B00FE8(D_01B01388, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B00528;
@@ -89,7 +89,7 @@ int func_01B00850(Slot80 *p)
     return 1;
 }
 
-int func_01B008A0(int a)
+int dome_column_effect_init(int a)
 {
     u8 *base;
     HeapCfg *c;
@@ -137,7 +137,7 @@ int func_01B009E0(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-int func_01B00AA0(void)
+int dome_column_effect_update(void)
 {
     int running = 1;
 

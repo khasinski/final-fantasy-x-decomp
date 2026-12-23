@@ -90,7 +90,7 @@ int func_01B00710(void)
     return 1;
 }
 
-#define SHARED_FN func_01B00758
+#define SHARED_FN timed_effect_single_ring_init
 #define SHARED_S1 func_01B00AF8
 #define SHARED_S2 D_01B00E80
 #define SHARED_S3 D_01B2B0B0

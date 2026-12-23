@@ -37,7 +37,7 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end(TtRing *r);
 
-int func_01B00810(Slot80 *p)
+int sin_pyrefly_init(Slot80 *p)
 {
     func_01B01110(D_01B014A8, D_01B006F0);
     g_PppCurrentHeapMgr = &D_01B00640;
@@ -57,7 +57,7 @@ int func_01B00810(Slot80 *p)
     return 1;
 }
 
-int func_01B008D8(Slot80 *p)
+int sin_pyrefly_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -66,7 +66,7 @@ int func_01B008D8(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00960(Slot80 *p)
+int sin_pyrefly_close(Slot80 *p)
 {
     func_01B01110(D_01B014C0, D_01B006F0);
     g_PppCurrentHeapMgr = &D_01B00640;
@@ -74,7 +74,7 @@ int func_01B00960(Slot80 *p)
     return 1;
 }
 
-#define SHARED_FN func_01B009B0
+#define SHARED_FN timed_effect_single_ring_init
 #define SHARED_S1 func_01B01110
 #define SHARED_S2 D_01B014D8
 #define SHARED_S3 D_01B38840

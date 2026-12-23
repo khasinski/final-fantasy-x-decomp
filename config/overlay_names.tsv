@@ -3287,3 +3287,22 @@ overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00D50	home_pyrefly_sp
 overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00DE8	home_pyrefly_spinball_close	Logs s0_spinball_close, resets Ch_DrawSetSituation, and frees spinning orb PObject in 09580
 overlays/group11/09580/ovl_09580_next_b_particle.c	func_01B00E48	home_pyrefly_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds MC_monster1 in 09580
 overlays/group11/09580/ovl_09580_next_b_scene_b.c	func_01B01058	home_pyrefly_effect_update	Main frame loop stepping 09580 Home Pyrefly TtRings under Atel flags
+overlays/group11/09605/ovl_09605_scene_a.c	func_01B006F0	luca_harbor_flash_init	Logs s1_flash_init and starts sparkle flash PPP part in 09605
+overlays/group11/09605/ovl_09605_scene_a.c	func_01B007F8	luca_harbor_flash_update	Updates flash color/scale and steps PPP slot in 09605
+overlays/group11/09605/ovl_09605_scene_a.c	func_01B00908	luca_harbor_flash_close	Logs s1_flash_close and frees sparkle flash PObject in 09605
+overlays/group11/09605/ovl_09605_scene_a.c	func_01B00958	luca_harbor_effect_init	Logs op_effect_init and initializes PPP and TtRing for 09605 Luca Harbor Sparkle
+overlays/group11/09660/ovl_09660.c	func_01B00700	dome_column_trans_init	Logs s1_trans_init and starts Zanarkand Dome black column PPP part in 09660
+overlays/group11/09660/ovl_09660.c	func_01B007C8	dome_column_trans_update	Steps black column PPP slot paired with s1_trans_close in 09660
+overlays/group11/09660/ovl_09660.c	func_01B00850	dome_column_trans_close	Logs s1_trans_close and frees black column PObject in 09660
+overlays/group11/09660/ovl_09660.c	func_01B008A0	dome_column_effect_init	Logs op_effect_init, initializes PPP and TtRing, and binds PC_Lulu in 09660
+overlays/group11/09660/ovl_09660.c	func_01B00AA0	dome_column_effect_update	Main frame loop stepping 09660 Dome Black Column TtRing under Atel flags
+overlays/group11/09661/ovl_09661_scene_a.c	func_01B008A0	dome_death_dissolve_init	Logs s1_dead_init and starts Zanarkand Dome death dissolve PPP part in 09661
+overlays/group11/09661/ovl_09661_scene_a.c	func_01B00968	dome_death_dissolve_update	Steps death dissolve PPP slot paired with s1_dead_close in 09661
+overlays/group11/09661/ovl_09661_scene_a.c	func_01B00A30	dome_death_dissolve_close	Logs s1_dead_close and frees death dissolve PObject in 09661
+overlays/group11/09661/ovl_09661_scene_a.c	func_01B00A80	dome_death_effect_init	Logs op_effect_init, initializes PPP and TtRing, and binds PC_Lulu in 09661
+overlays/group11/09702/ovl_09702_scene.c	func_01B00810	sin_pyrefly_init	Logs s1_genko_init and starts Sin pyrefly PPP part 0 in 09702
+overlays/group11/09702/ovl_09702_scene.c	func_01B008D8	sin_pyrefly_update	Steps Sin pyrefly PPP slot paired with s1_genko_close in 09702
+overlays/group11/09702/ovl_09702_scene.c	func_01B00960	sin_pyrefly_close	Logs s1_genko_close and frees Sin pyrefly PObject in 09702
+overlays/group11/09337/ovl_09337.c	func_01B007B0	timed_effect_single_ring_init	shared/func_01B007B0_09337.inc.c: logs op_effect_init, cues OEF2, initializes PPP and single 1-entry TtRing
+overlays/group11/09412/ovl_09412.c	func_01B00758	timed_effect_single_ring_init	shared/func_01B007B0_09337.inc.c: logs op_effect_init, cues OEF2, initializes PPP and single 1-entry TtRing
+overlays/group11/09702/ovl_09702_scene.c	func_01B009B0	timed_effect_single_ring_init	shared/func_01B007B0_09337.inc.c: logs op_effect_init, cues OEF2, initializes PPP and single 1-entry TtRing
