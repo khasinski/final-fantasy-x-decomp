@@ -48,8 +48,8 @@ extern void particle_apply_damage(P8PObj *);
 extern void particle_apply_hit_motion_only(P8PObj *);
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void effect_target_get_yaw(int);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern float effect_target_get_yaw(int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void particle_obj_pool_init(void *, int);
@@ -84,10 +84,7 @@ int rainbow_scene_init(void)
     g_ptr_68dc = heap + 0x140000;
     {
         P8PppMgr *mgr = &g_mgr_68e0;
-        int k0 = 0;
-        /* DEBT(REG): Keep the odd object index in s4 across both spawn calls. */
-        register int k1 __asm__("$20") = 1;
-        P8PObj *o1;
+        int chr = 0;
 
         mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
         particle_mgr_init(mgr, g_hdr_40, g_ptr_6920, 0x40000);
@@ -95,30 +92,23 @@ int rainbow_scene_init(void)
 
         t = 40;
         obj = (P8PObj *)(heap + 0x165000);
-        o1 = obj + 1;
         for (i = 0; i < 11; i++) {
             particle_mgr_start(mgr, obj, 1, 0.15f, t, 0, 0);
-            obj->param.chr = k0;
+            obj->param.chr = chr++;
             obj->on_tick = rainbow_attach_bone_cb;
             obj->mode = 2;
-            particle_mgr_start(mgr, o1, 1, 0.15f, t, 0, 0);
-            o1->param.chr = k1;
-            o1->on_tick = rainbow_attach_bone_cb;
-            o1->mode = 2;
-            obj += 2;
-            o1 += 2;
-            k0 += 2;
-            k1 += 2;
+            obj++;
+            particle_mgr_start(mgr, obj, 1, 0.15f, t, 0, 0);
+            obj->param.chr = chr++;
+            obj->on_tick = rainbow_attach_bone_cb;
+            obj->mode = 2;
+            obj++;
             t += 4;
         }
     }
 
     for (i = 0; i < g_738.w04; i++) {
-        int c912 = 912;
-        int off = i * c912;
-        int c6a20 = 0x166A20;
-        off += c6a20;
-        obj = (P8PObj *)(heap + off);
+        obj = (P8PObj *)(heap + 0x166A20 + i * 912);
         effect_target_get_pos(i, v00, 0);
         t = 140;
         for (j = 0; j < 3; j++) {
@@ -139,41 +129,28 @@ int rainbow_scene_init(void)
     attached_particle_pool_init((AttachedParticle *)(heap + 0x168720), 32);
 
     t = 0;
-    i = 0;
-    {
-        int cm1 = -1;
-        int c40 = 40;
-        int c15 = 15;
-        for (; i < 22; i++) {
-            /* DEBT(ORDER): Preserve the store order from joint through scaleFrame. */
-            volatile AttachedParticle *ordered;
-            AttachedParticle *n = attached_particle_pool_alloc();
-            if (n == 0) {
-                break;
-            }
-            shape_player_init(&n->animation, *particle_mgr_get_shape_anim(&g_mgr_68e0, 3));
-            /* DEBT(FAKE): Keep s4 out of the loop constants across animation setup. */
-            __asm__("" : : : "$20");
-            n->target = cm1;
-            n->baseScale = 0.2f;
-            {
-                int v = g_tbl_0688[i];
-                n->delay = t;
-                ordered = n;
-                ordered->joint = v;
-            }
-            if (i & 1) {
-                t += 2;
-            }
-            ordered->angle = 0.0f;
-            ordered->angularVelocity = 0.0f;
-            ordered->life = c40;
-            ordered->colorDuration = 0;
-            ordered->scaleFactor = 0.0f;
-            ordered->growFrames = c15;
-            ordered->holdFrames = 10;
-            ordered->shrinkFrames = c15;
-            ordered->scaleFrame = 0;
+    for (i = 0; i < 22; i++) {
+        AttachedParticle *n = attached_particle_pool_alloc();
+
+        if (n == 0) {
+            break;
+        }
+        shape_player_init(&n->animation, *particle_mgr_get_shape_anim(&g_mgr_68e0, 3));
+        n->target = -1;
+        n->baseScale = 0.2f;
+        n->joint = g_tbl_0688[i];
+        n->angle = 0.0f;
+        n->angularVelocity = 0.0f;
+        n->life = 40;
+        n->colorDuration = 0;
+        n->scaleFactor = 0.0f;
+        n->growFrames = 15;
+        n->holdFrames = 10;
+        n->shrinkFrames = 15;
+        n->scaleFrame = 0;
+        n->delay = t;
+        if (i & 1) {
+            t += 2;
         }
     }
 
