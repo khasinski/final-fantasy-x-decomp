@@ -21,7 +21,7 @@ extern void func_01B01F48(int, int);
 extern void timed_effect_ring_update(void *);
 extern int timed_effect_ring_end(void *);
 
-int func_01B01B68(void)
+int sahagin_eaten_effect_update(void)
 {
     if (D_01B00448 == 0) {
         return 0;

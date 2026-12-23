@@ -5,7 +5,7 @@ int func_01B01EB0(char *,...);
 extern char D_01B02B48[];
 extern Slot80 D_01B00530;
 
-int func_01B016A0(void)
+int sahagin_eaten_pole_close(void)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
     _pppAllFreePObject(&D_01B00530);

@@ -7,7 +7,7 @@ extern int D_01B00458;
 int func_01B01EB0(char *,...);
 extern char D_01B02AB0[];
 
-int func_01B00D28(Slot80 *p)
+int sahagin_eaten_rock_update(Slot80 *p)
 {
     pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
@@ -16,7 +16,7 @@ int func_01B00D28(Slot80 *p)
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
-int func_01B00DB0(Slot80 *p)
+int sahagin_eaten_rock_close(Slot80 *p)
 {
     func_01B01EB0(D_01B02AB0,D_01B00458);
     g_PppCurrentHeapMgr = &D_01B00478;

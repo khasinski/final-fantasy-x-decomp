@@ -3184,3 +3184,22 @@ overlays/group11/09533/ovl_09533_next300_b_particle3.c	func_01B02478	ss_liki_spl
 overlays/group11/09533/ovl_09533_24c8.c	func_01B024C8	ss_liki_effect_init	Logs op_effect_init, initializes PPP and TtRings for 09533 S.S. Liki Battle Start
 overlays/group11/09533/ovl_09533_2778.c	func_01B02778	timed_effect_ready_poll_ungated	Polls op_et_cue_busy_check(0x2000), MsEffectReady, and MsEffectMotionLevel without Sg_GetCurExecFrames gate
 overlays/group11/09533/ovl_09533_2820.c	func_01B02820	ss_liki_effect_update	Main frame loop stepping 09533 S.S. Liki TtRings under Atel flags
+overlays/group11/09414/ovl_09414_open_0bf8.c	func_01B00BF8	sahagin_eaten_rock_init	Starts falling rock PPP part paired with s2_rock_close
+overlays/group11/09414/ovl_09414_particle0.c	func_01B00D28	sahagin_eaten_rock_update	Steps falling rock PPP slot paired with s2_rock_close
+overlays/group11/09414/ovl_09414_particle0.c	func_01B00DB0	sahagin_eaten_rock_close	Logs s2_rock_close and frees falling rock PObject
+overlays/group11/09414/ovl_09414_open_0e00.c	func_01B00E00	sahagin_eaten_spawn_blood_particle	Allocates blood droplet AnimatedParticle (logs per_overflow on fail)
+overlays/group11/09414/ovl_09414_open_0e00.c	func_01B00FC8	sahagin_eaten_blood_init	Logs s3_blood_init and initializes blood particle pool
+overlays/group11/09414/ovl_09414_open_0e00.c	func_01B01100	sahagin_eaten_blood_update	Emits blood particles from bone 0x3C and updates/draws pool
+overlays/group11/09414/ovl_09414_open_0e00.c	func_01B01288	sahagin_eaten_blood_close	Logs s3_blood_close and returns 1
+overlays/group11/09414/ovl_09414_open_0e00.c	func_01B012B8	sahagin_eaten_smoke_init	Logs s1_smoke_init and starts stage-1 underwater smoke PPP part
+overlays/group11/09414/ovl_09414_open_0e00.c	func_01B01390	sahagin_eaten_smoke_update	Copies matrices and steps stage-1 smoke PPP slot
+overlays/group11/09414/ovl_09414_particle1.c	func_01B014A0	sahagin_eaten_smoke_close	Frees stage-1 smoke PObject and logs s1_smoke_close
+overlays/group11/09414/ovl_09414_open_14e8.c	func_01B014E8	sahagin_eaten_pole_init	Logs s2_pole_init and starts temple pillar PPP part
+overlays/group11/09414/ovl_09414_open_14e8.c	func_01B015D8	sahagin_eaten_pole_update	Copies matrices and steps temple pillar PPP slot
+overlays/group11/09414/ovl_09414_particle2.c	func_01B016A0	sahagin_eaten_pole_close	Frees temple pillar PObject and logs s2_pole_close
+overlays/group11/09414/ovl_09414_open_16e8.c	func_01B016E8	sahagin_eaten_sahagin_init	Logs s3_sahagin_init and starts Sahagin chomp PPP part
+overlays/group11/09414/ovl_09414_open_16e8.c	func_01B01798	sahagin_eaten_sahagin_update	Copies matrices and steps Sahagin chomp PPP slot
+overlays/group11/09414/ovl_09414_particle3.c	func_01B018A0	sahagin_eaten_sahagin_close	Frees Sahagin chomp PObject and logs s3_sahagin_close
+overlays/group11/09414/ovl_09414_open_18f0.c	func_01B018F0	sahagin_eaten_effect_init	Logs op_effect_init, initializes PPP and TtRings, and binds MC_monster4/MC_monster1 for 09414
+overlays/group11/09414/ovl_09414_open_1b68.c	func_01B01B68	sahagin_eaten_effect_update	Main frame loop stepping 09414 Sahagin Being Eaten TtRings under Atel flags
+overlays/group11/09414/ovl_09414_open_1cd0.c	func_01B01CD0	mtx_look_at	Builds orthonormal look-at basis from (at - eye) direction and up vector D_01B02C10

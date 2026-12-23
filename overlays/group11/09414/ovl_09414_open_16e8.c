@@ -18,7 +18,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-int func_01B016E8(void)
+int sahagin_eaten_sahagin_init(void)
 {
     func_01B01EB0(D_01B02B60, D_01B00458);
     g_PppCurrentHeapMgr = &D_01B00478;
@@ -36,7 +36,7 @@ int func_01B016E8(void)
     return 1;
 }
 
-int func_01B01798(void)
+int sahagin_eaten_sahagin_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
     MsCopyScreenMatrix(&g_pppScreenMatrix);

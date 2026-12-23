@@ -44,7 +44,7 @@ extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B018F0(TtArg *a0)
+int sahagin_eaten_effect_init(TtArg *a0)
 {
     func_01B01EB0(D_01B02B90);
     D_01B0044C = a0;

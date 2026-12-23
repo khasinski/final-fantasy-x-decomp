@@ -4,7 +4,7 @@ extern HeapCfg *D_01B00474;
 extern HeapMgr D_01B00478;
 extern Slot80 D_01B005B0[];
 
-void func_01B00BF8(Slot80 *p)
+void sahagin_eaten_rock_init(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
     _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00474->parts, 3), 1);

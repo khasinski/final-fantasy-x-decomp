@@ -35,7 +35,7 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void func_01B00E00(void *a0, void *a1, float *a2, int a3)
+void sahagin_eaten_spawn_blood_particle(void *a0, void *a1, float *a2, int a3)
 {
     AnimatedParticle *p;
 
@@ -67,7 +67,7 @@ void func_01B00E00(void *a0, void *a1, float *a2, int a3)
     }
 }
 
-void func_01B00FC8(void)
+void sahagin_eaten_blood_init(void)
 {
     int i;
     void *tex = 0;
@@ -91,7 +91,7 @@ void func_01B00FC8(void)
     }
 }
 
-int func_01B01100(void)
+int sahagin_eaten_blood_update(void)
 {
     float pos[4];
     int i;
@@ -99,12 +99,12 @@ int func_01B01100(void)
     Ch_ElemGetPos(D_01B00454, 0x3C, 0, (struct Vec4 *)pos);
     if ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f > 0.0f) {
         for (i = 0; i < 1; i++) {
-            func_01B00E00(&D_01B00AE0[0], D_01B00A60[0], pos, 0);
+            sahagin_eaten_spawn_blood_particle(&D_01B00AE0[0], D_01B00A60[0], pos, 0);
         }
     }
     if (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) < 0.25f) {
         for (i = 0; i < 1; i++) {
-            func_01B00E00(&D_01B00AE0[1], D_01B00A60[1], pos, 1);
+            sahagin_eaten_spawn_blood_particle(&D_01B00AE0[1], D_01B00A60[1], pos, 1);
         }
     }
     for (i = 0; i < 2; i++) {
@@ -114,13 +114,13 @@ int func_01B01100(void)
     return 1;
 }
 
-int func_01B01288(void)
+int sahagin_eaten_blood_close(void)
 {
     func_01B01EB0(D_01B02AF0, D_01B00458);
     return 1;
 }
 
-int func_01B012B8(void)
+int sahagin_eaten_smoke_init(void)
 {
     func_01B01EB0(D_01B02B08, D_01B00458);
     g_PppCurrentHeapMgr = &D_01B00478;
@@ -138,7 +138,7 @@ int func_01B012B8(void)
     return 1;
 }
 
-int func_01B01390(void)
+int sahagin_eaten_smoke_update(void)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
     MsCopyScreenMatrix(&g_pppScreenMatrix);
