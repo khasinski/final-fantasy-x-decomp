@@ -2137,11 +2137,14 @@ loop:
             switch (g_TkMenuSubCmdWindow1->selection) {
             case 1:
                 st = 28;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                break;
             case 0:
                 st = 26;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                break;
+            default:
+                return;
             }
+            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
     case 26:
@@ -2271,11 +2274,14 @@ loop:
             switch (g_TkMenuSubCmdWindow1->selection) {
             case 0:
                 st = 38;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                break;
             case 1:
                 st = 37;
-                goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+                break;
+            default:
+                return;
             }
+            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         break;
     case 35:

@@ -32,9 +32,7 @@ void TOBtlInit(void)
     }
     for (i = 0; i < 18; i++) {
         for (j = 0; j < 10; j++) {
-            /* DEBT(CAST): add the column and row offsets before the base address. */
-            memset((u8 *)g_TOBtlCursorSaveTable + (j * sizeof(BattleCursorSave) + i * sizeof(g_TOBtlCursorSaveTable[0])),
-                          0, sizeof(BattleCursorSave));
+            g_TOBtlCursorSaveTable[i][j] = (BattleCursorSave){0};
             for (k = 0; k < 4; k++) {
                 g_TOBtlCursorSaveTable[i][j].selectedItems[k] = 0xFF;
             }
