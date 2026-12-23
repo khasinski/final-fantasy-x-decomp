@@ -11,7 +11,7 @@ extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
 extern void effect_camera_free(void);
 
-void ovl_09644_1478(void)
+void yojimbo_summon_short_scene_cleanup(void)
 {
     Ch_Dispose(effect_target_get_handle(2));
     effect_chr_dispose_with_mgrp(0x3016);

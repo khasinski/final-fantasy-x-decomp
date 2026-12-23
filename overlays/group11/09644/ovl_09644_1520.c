@@ -15,7 +15,7 @@ extern OvlA90 D_01B00A90;
 extern void effect_target_set_hide_effect(int, int);
 extern void *effect_chr_alloc_with_mgrp(int);
 
-void ovl_09644_1520(void)
+void yojimbo_summon_alloc_gate(void)
 {
     OvlA90 *s0 = &D_01B00A90;
     void *v0 = effect_chr_alloc_with_mgrp(0x3016);

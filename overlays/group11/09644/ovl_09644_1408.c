@@ -10,7 +10,7 @@ extern Ovl09474Work_20f0 *D_01B08A90;
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);
 
-#define SHARED_FN ovl_09644_1408
+#define SHARED_FN yojimbo_summon_camera_init
 #define SHARED_S1 D_01B08A90
 #define SHARED_S2 effect_camera_init
 #define SHARED_S3 effect_camera_get_slot

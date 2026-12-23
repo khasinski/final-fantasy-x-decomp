@@ -8,7 +8,7 @@ extern Ovl09474Work *D_01B08A90;
 extern void MsEffectTerminate(int);
 extern int particle_mgr_update(void *, void *);
 
-void ovl_09644_1260(void)
+void yojimbo_summon_particle_task(void)
 {
     Ovl09474Work *s0 = D_01B08A90;
 

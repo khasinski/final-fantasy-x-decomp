@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern void *effect_target_get_handle(int);
 
-void ovl_09644_1838(void)
+void yojimbo_summon_load_gate_tex(void)
 {
     void *s0 = effect_target_get_handle(2);
 

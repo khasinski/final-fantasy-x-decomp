@@ -4039,3 +4039,23 @@ overlays/group11/09474/ovl_09474_3158.c	func_01B03158	yojimbo_summon_gate_show	B
 overlays/group11/09474/ovl_09474_31c8.c	func_01B031C8	yojimbo_summon_gate_rise_step	Raises summon gate prop Y coordinate by -5.0 units.
 overlays/group11/09474/ovl_09474_31e8.c	func_01B031E8	yojimbo_summon_load_gate_tex	Loads summon gate prop (target 2) image and CLUT textures at VRAM 0x3540/0x3BD0.
 overlays/group11/09474/ovl_09474_31e8.c	func_01B03248	yojimbo_summon_offset_yojimbo	Shared [9474, 9644] helper offsetting Yojimbo's position by rotated (-20, 0, -10).
+overlays/group11/09644/ovl_09644_0da0.c	ovl_09644_0da0	yojimbo_summon_short_effect_init	Initializes short Yojimbo Summon overlay, loads gate prop 0x3016, cues OEF2 assets and stream 1.
+overlays/group11/09644/ovl_09644_0e60.c	ovl_09644_0e60	effect_teardown_screen_state	Restores saved screen color, disables map color mod, clears blur/offset, and calls cleanup hook.
+overlays/group11/09644/ovl_09644_0f50.c	ovl_09644_0f50	effect_run_camera_tasks	Clears screen offset, runs task group 1, and applies MsScreenOffset.
+overlays/group11/09644/ovl_09644_0fa0.c	ovl_09644_0fa0	effect_run_update_tasks	Runs task groups 0 and 2.
+overlays/group11/09644/ovl_09644_0fd0.c	ovl_09644_0fd0	yojimbo_summon_load_gate	Shared [9632, 9644] helper starting async load for Yojimbo summon gate prop 0x3016.
+overlays/group11/09644/ovl_09644_0fd8.c	ovl_09644_0fd8	yojimbo_summon_poll_gate	Polls whether summon gate prop 0x3016 finished loading via effect_chr_load_poll.
+overlays/group11/09644/ovl_09644_1000.c	func_01B01000	yojimbo_summon_short_scene_start	Carves short Yojimbo Summon arena, registers Daigoro (0x1E), initializes P8/particle/anim pools, and starts scripts/tasks.
+overlays/group11/09644/ovl_09644_1170.c	ovl_09644_1170	yojimbo_summon_short_script_task	Runs short Yojimbo Summon dual EffectScripts, 4 transforms and 2 motion sequences, and calls cleanup on completion.
+overlays/group11/09644/ovl_09644_1260.c	ovl_09644_1260	yojimbo_summon_particle_task	Updates Yojimbo Summon P8 particle manager and calls MsEffectTerminate once finished.
+overlays/group11/09644/ovl_09644_12c8.c	func_01B012C8	yojimbo_summon_short_init_state	Initializes Yuna and Yojimbo transforms and resets 2 motion sequences for short Yojimbo Summon.
+overlays/group11/09644/ovl_09644_1408.c	ovl_09644_1408	yojimbo_summon_camera_init	Shared [9474, 9644] camera initializer aligning camera slot 0 to summon heading and origin.
+overlays/group11/09644/ovl_09644_1478.c	ovl_09644_1478	yojimbo_summon_short_scene_cleanup	Disposes gate prop 0x3016, restores Yuna/Yojimbo/Daigoro/opponent state, and frees camera and particles.
+overlays/group11/09644/ovl_09644_1520.c	ovl_09644_1520	yojimbo_summon_alloc_gate	Allocates summon gate prop 0x3016 into target slot 2, disables clipping, and hides it initially.
+overlays/group11/09644/ovl_09644_1578.c	ovl_09644_1578	yojimbo_summon_short_fade_flash_in	Sets camera focus depths, starts 1-frame gray fade-in, and triggers 20-frame white screen flash.
+overlays/group11/09644/ovl_09644_1620.c	func_01B01620	yojimbo_summon_petals_loop_task	Every 100 frames allocates two pooled P8 objects and starts falling petal emitters 1 and 0.
+overlays/group11/09644/ovl_09644_1710.c	ovl_09644_1710	yojimbo_summon_petals_loop_start	Enqueues group-1 periodic falling petal spawner task yojimbo_summon_petals_loop_task.
+overlays/group11/09644/ovl_09644_1770.c	ovl_09644_1770	yojimbo_summon_petals_loop_stop	Frees active yojimbo_summon_petals_loop_task.
+overlays/group11/09644/ovl_09644_17b0.c	ovl_09644_17b0	yojimbo_summon_short_gate_show_raised	Binds summon gate prop (target 2) transform, raises Y by -5.0, and unhides it.
+overlays/group11/09644/ovl_09644_1838.c	ovl_09644_1838	yojimbo_summon_load_gate_tex	Loads summon gate prop (target 2) image and CLUT textures at VRAM 0x3540/0x3BD0.
+overlays/group11/09644/ovl_09644_1898.c	ovl_09644_1898	yojimbo_summon_offset_yojimbo	Shared [9474, 9644] helper offsetting Yojimbo's position by rotated (-20, 0, -10).
