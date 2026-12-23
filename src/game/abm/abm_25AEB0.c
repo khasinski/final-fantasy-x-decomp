@@ -918,11 +918,7 @@ void AbmapDrawNodesEamap(void)
                 mat = (u8 *)lpamng + off;
                 /* view = lpamng matrix (0x113D0) * model */
                 VU0_ABM_MUL_MATRIX_SRC_FIRST(view, mat, modelMatrix);
-                {
-                    int k = sizeof(AbmNodeIcon); /* DEBT(FAKE): size loaded before the index (register order) */
-
-                    e = (AbmNodeIcon *)((u8 *)tbl + ent->parameterId * k);
-                }
+                e = &tbl[ent->parameterId];
                 if (ent->flags & mask) {
                     shapeWork.draw.color.word = c1;
                     a0 = e->active;
@@ -2385,9 +2381,7 @@ void AbmapDrawChrFace(int x, int y)
     anim:
         if (++lpamng->portraitSlideStep >= 5) {
             lpamng->portraitSlideMode = 0;
-            goto draw_normal; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        {
+        } else {
             int x0 = (x >= 0) ? x : 0;
             int x1 = (x + 0x5C < 0x200) ? (x + 0x5C) : 0x1FF;
             u64 sc = (u64)x0 | ((u64)x1 << 16) | ((u64)y << 32) | ((u64)(y + 0x61) << 48);
@@ -2406,7 +2400,6 @@ void AbmapDrawChrFace(int x, int y)
         off = -(lpamng->portraitSlideStep * 0x5B) / 4 + 0x50;
         goto anim; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
-draw_normal:
     p = g_pppPacketPtr;
     g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x, y, 0x80, 0x80, 0x80, lpamng->textAlpha);
     op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
