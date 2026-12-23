@@ -22,12 +22,12 @@ extern void *D_01B1D4AC;
 extern u8 D_01D986F0[];
 
 void op_zbuf_fill(int);
-void func_01B06CB8(void);
+void scene_draw_formation_ground_model(void);
 void func_01B044C8(void *);
 void Ch_DrawMainSituation(int);
 void func_01B04560(int, int, int, u8, u8, u8);
 void func_01B04650(int, int, int, int, u8, u8, u8, int);
-void func_01B05C70(void);
+void scene_sprite_pool_draw(void);
 
 int func_01B0A6C0(void)
 {
@@ -44,7 +44,7 @@ int func_01B0A6C0(void)
     SelectParticleHeap(&D_01B0CA20);
     if (D_01B0C1A0.slotIndex != 0) {
         op_zbuf_fill(0);
-        func_01B06CB8();
+        scene_draw_formation_ground_model();
     }
     g_pppPacketPtr = D_01D986F0;
     func_01B044C8(&D_01B0C120);
@@ -99,7 +99,7 @@ int func_01B0A6C0(void)
     }
     /* DEBT(FAKE): force the original s0 save and restore with a dummy output. */
     __asm__ volatile("" : "=r"(_s0));
-    func_01B05C70();
+    scene_sprite_pool_draw();
     if (g_pppUpdatePaused == 0) {
         D_01B0CAD8 = D_01B0CAD4;
         D_01B0CAD0++;

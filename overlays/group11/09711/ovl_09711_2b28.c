@@ -29,7 +29,7 @@ extern int D_01B0C0E0;
 int func_01B02180(int);
 int func_01B021B0(int);
 int effect_camera_get_active_index(void);
-void func_01B02528(int);
+void effect_camera_set_active(int);
 SceneCamera *func_01B025B8(int);
 void op_num(const char *, ...);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
@@ -79,9 +79,9 @@ void func_01B02B28(void)
 
     if (pad1_t & 0x10) {
         if (effect_camera_get_active_index() == 0) {
-            func_01B02528(1);
+            effect_camera_set_active(1);
         } else {
-            func_01B02528(0);
+            effect_camera_set_active(0);
         }
     }
     btn_b = pad1_t & 0x2;

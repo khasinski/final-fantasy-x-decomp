@@ -20,7 +20,7 @@ typedef struct {
     float unkA0;
 } Obj5318;
 
-void func_01B05318(Obj5318 *o, u_long128 *pts, int count, int a3, int t0, int rev,
+void scene_curve_init(Obj5318 *o, u_long128 *pts, int count, int a3, int t0, int rev,
                    u8 *tex, int t3, float f12, float f13, float f14, int sp0, int sp8)
 {
     int i;

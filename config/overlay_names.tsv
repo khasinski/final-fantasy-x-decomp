@@ -1331,3 +1331,25 @@ overlays/group11/09559/ovl_09559_more500_51a8.c	func_01B051A8	scene_actor_set_dr
 overlays/group11/09559/ovl_09559_01b051b0.c	func_01B051B0	scene_targets_set_draw_situation	Calls scene_actor_set_draw_situation across all target actors D_01B0D510[0..D_01B0D260]
 overlays/group11/09559/ovl_09559_more500_5230.c	func_01B05230	scene_actor_find_by_id	Linearly searches SceneActor[n] for matching p->id == id and returns pointer or NULL
 overlays/group11/09559/ovl_09559_01b05460.c	func_01B05460	scene_actors_place_in_circle	Places a1 SceneActors evenly around center a2 at radius f12 from start angle a3 with facing offset a4
+overlays/group11/09559/ovl_09559_01b05638_sub.c	func_01B05638	scene_curve_pool_init	Clears shape/used=0 across all 32 slots in the spline curve pool D_01B0F590[32]
+overlays/group11/09559/ovl_09559_01b05638_sub.c	func_01B05670	scene_curve_pool_tick	Increments frame/age across all 32 slots in the spline curve pool D_01B0F590[32]
+overlays/group11/09559/ovl_09559_01b05638_sub.c	func_01B056A8	scene_curve_pool_alloc	Returns first unused slot in dynamic spline curve pool D_01B0F7A0[29] (slots 3..31)
+overlays/group11/09559/ovl_09559_draw_curve.c	func_01B05780	scene_curve_pool_draw	Evaluates and draws active spline curves in D_01B0F590[32] via op_spline_xyz and op_shape_draw
+overlays/group11/09559/ovl_09559_draw_trails.c	func_01B05C68	scene_line_trail_pool_draw	Renders active interpolated start-to-end point trails in D_01B10B90[512] via op_shape_draw with depth bias
+overlays/group11/09559/ovl_09559_01b05f18.c	func_01B05F18	scene_sprite_step_anim	Advances SceneSlot80 animation timer by 0x200, increments frame past duration, and clears animation at packetCount
+overlays/group11/09559/ovl_09559_01b05f18.c	func_01B05F78	scene_sprite_step_motion	Integrates SceneSlot80 scale/scaleVel/scaleAcc and pos/vel/acc, clearing animation when scale < 0.002
+overlays/group11/09559/ovl_09559_render_pool.c	func_01B06038	scene_sprite_pool_draw	Renders active billboard or Z-rotated sprites in D_01B18BA0[256] via op_shape_draw and invokes sprite->update
+overlays/group11/09559/ovl_09559_01b07190.c	ovl_09559_01b07190	scene_draw_formation_ground_model	Draws g_PppCurrentHeapMgr->sub->mdl at formation ground origin D_01B0D210 (y+0.2f) via op1_md_draw
+overlays/group11/09711/ovl_09711_2528.c	func_01B02528	effect_camera_set_active	Validates camera slot id < 4, deactivates previous SceneCamera slot, activates new slot, and returns previous index
+overlays/group11/09711/ovl_09711_5318.c	func_01B05318	scene_curve_init	Initializes Curve control points (forward or reversed), shape/color/scale/duration, and builds spline table via op_spline_xyz_table
+overlays/group11/09541/ovl_09541_shared_1448.c	func_01B01448	effect_debug_pad_transform_ctrl	Polls controller 1 via TkGetControlerHist to adjust debug pos/rot/scale interactively and print values
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01958	effect_gif_dma_send_scratchpad	Identical body to effect_gif_dma_send_scratchpad: waits for GIF ready, syncs DMA_GIF_CHANNEL, and sends scratchpad chain
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B019B8	effect_debug_line_pkt_alloc	Allocates double-buffered 0x90-byte debug GIF line packet buffers via op_spr_alloc(0x90)
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B019F8	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01A18	effect_debug_draw_line_3d_gs	Builds and sends GS LINE primitive packet with 3D screen-space endpoints (x0,y0,z0)-(x1,y1,z1) and rgba
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01B28	effect_debug_draw_line_2d_gs	Builds and sends GS LINE primitive packet with 2D fixed-point endpoints at fixed z=0xFFFF00 and rgba
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01C30	effect_debug_draw_line_2d	Allocates scratchpad line packets, draws a 2D pixel-space debug line via effect_debug_draw_line_2d_gs, and frees packets
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01CB0	vu0_ftoi4_xy	Identical body to vu0_ftoi4_xy: converts float XY to 12.4 fixed-point via OVL_FTOI4XY_NR
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01CC8	effect_debug_draw_line_3d	Subdivides a 3D line into 8 segments, projects and clips via sceVu0ClipScreen, and draws visible segments with effect_debug_draw_line_3d_gs
+overlays/group11/09541/ovl_09541_shared_1958.c	func_01B01E78	effect_debug_draw_axis_cross	Draws +/-50 X/Y/Z axis debug lines around SHARED_S1 via shared/func_01B04028_09142.inc.c
+overlays/group11/09541/ovl_09541_shared_1fa8.c	func_01B01FA8	effect_debug_print_vec4_array	Prints n rows of 4 floats via func_002EF240

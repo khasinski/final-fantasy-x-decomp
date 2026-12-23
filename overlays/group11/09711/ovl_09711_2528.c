@@ -12,7 +12,7 @@ static inline SceneCamera *get_slot(int i)
     return &D_01B0B430[i];
 }
 
-int func_01B02528(int id)
+int effect_camera_set_active(int id)
 {
 #include "shared/func_01B02528_09563_body.inc.c"
 }

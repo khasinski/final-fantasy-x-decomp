@@ -21,7 +21,7 @@ extern int func_002EC198(double, double);
 #define LERP_POINT(dst, start, end, t) \
     OVL_LERP_XYZ(dst, start, end, t)
 
-void func_01B05C68(void)
+void scene_line_trail_pool_draw(void)
 {
     ShapeDraw draw;
     float model[4][4], projected[4][4], depth[4][4], point[4];

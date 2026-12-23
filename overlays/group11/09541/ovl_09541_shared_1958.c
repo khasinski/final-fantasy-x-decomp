@@ -44,26 +44,26 @@ extern void *op_spr_alloc(int);
 extern void op_spr_free(int);
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 
-void func_01B01958(void *p)
+void effect_gif_dma_send_scratchpad(void *p)
 {
     while (func_002DA610(1, 0) & 0x10) {}
     sceDmaSync(DMA_GIF_CHANNEL, 0, 0);
     sceDmaSend(DMA_GIF_CHANNEL, DMA_SCRATCHPAD_CHAIN(p));
 }
 
-void func_01B019B8(void)
+void effect_debug_line_pkt_alloc(void)
 {
     D_01B03460[0] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
     D_01B03460[1] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
 }
 
-void func_01B019F8(void)
+void effect_debug_line_pkt_free(void)
 {
     op_spr_free(0x90);
     op_spr_free(0x90);
 }
 
-void func_01B01A18(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
+void effect_debug_draw_line_3d_gs(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
 {
     DbgPkt_09541_shared_1958 *pkt;
 
@@ -90,10 +90,10 @@ void func_01B01A18(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
     pkt->q78 = 0xEULL;
     pkt->q80 = g_GsEnvInitPacket[6];
     pkt->q88 = g_GsEnvInitPacket[7];
-    func_01B01958(pkt);
+    effect_gif_dma_send_scratchpad(pkt);
 }
 
-void func_01B01B28(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
+void effect_debug_draw_line_2d_gs(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
 {
     DbgPkt_09541_shared_1958 *pkt;
 
@@ -120,22 +120,22 @@ void func_01B01B28(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
     pkt->q78 = 0xEULL;
     pkt->q80 = g_GsEnvInitPacket[6];
     pkt->q88 = g_GsEnvInitPacket[7];
-    func_01B01958(pkt);
+    effect_gif_dma_send_scratchpad(pkt);
 }
 
-void func_01B01C30(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
+void effect_debug_draw_line_2d(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
 {
-    func_01B019B8();
-    func_01B01B28((x0 << 4) + 0x8000, (y0 << 4) + 0x8000, (x1 << 4) + 0x8000, (y1 << 4) + 0x8000, rgba);
-    func_01B019F8();
+    effect_debug_line_pkt_alloc();
+    effect_debug_draw_line_2d_gs((x0 << 4) + 0x8000, (y0 << 4) + 0x8000, (x1 << 4) + 0x8000, (y1 << 4) + 0x8000, rgba);
+    effect_debug_line_pkt_free();
 }
 
-void func_01B01CB0(s32 *dst, float *src)
+void vu0_ftoi4_xy(s32 *dst, float *src)
 {
     OVL_FTOI4XY_NR(dst, src);
 }
 
-void func_01B01CC8(void *mtx, float *p0, float *p1, u64 rgba)
+void effect_debug_draw_line_3d(void *mtx, float *p0, float *p1, u64 rgba)
 {
     float cur[4];
     float step[4];
@@ -151,7 +151,7 @@ void func_01B01CC8(void *mtx, float *p0, float *p1, u64 rgba)
     cur[1] = p0[1];
     cur[2] = p0[2];
     cur[3] = 1.0f;
-    func_01B019B8();
+    effect_debug_line_pkt_alloc();
     i = 9;
     do {
         float w;
@@ -160,7 +160,7 @@ void func_01B01CC8(void *mtx, float *p0, float *p1, u64 rgba)
         if (w > 0.0f) {
             sceVu0DivVectorXYZ(proj, proj, w);
             if (sceVu0ClipScreen(proj) == 0) {
-                func_01B01CB0(&vcur.x, proj);
+                vu0_ftoi4_xy(&vcur.x, proj);
                 vcur.f10 = proj[3];
                 vcur.clipped = 0;
             } else {
@@ -170,7 +170,7 @@ void func_01B01CC8(void *mtx, float *p0, float *p1, u64 rgba)
             vcur.clipped = 1;
         }
         if (i != 9 && vcur.clipped == 0 && vprev.clipped == 0) {
-            func_01B01A18(vprev.x, vprev.y, vprev.z, vcur.x, vcur.y, vcur.z, rgba);
+            effect_debug_draw_line_3d_gs(vprev.x, vprev.y, vprev.z, vcur.x, vcur.y, vcur.z, rgba);
         }
         i--;
         vprev = vcur;
@@ -178,12 +178,12 @@ void func_01B01CC8(void *mtx, float *p0, float *p1, u64 rgba)
         cur[1] += step[1];
         cur[2] += step[2];
     } while (i != 0);
-    func_01B019F8();
+    effect_debug_line_pkt_free();
 }
 
-#define SHARED_FN func_01B01E78
+#define SHARED_FN effect_debug_draw_axis_cross
 #define SHARED_S1 D_01B005D0
-#define SHARED_S2 func_01B01CC8
+#define SHARED_S2 effect_debug_draw_line_3d
 #include "shared/func_01B04028_09142.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

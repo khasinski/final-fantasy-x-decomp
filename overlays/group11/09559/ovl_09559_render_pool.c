@@ -32,7 +32,7 @@ extern void pppGetRotMatrixZ(void *, u32);
 extern void mtx_scale_3x3(void *, void *, float);
 extern void *op_shape_draw(void *, void *);
 
-void func_01B06038(void)
+void scene_sprite_pool_draw(void)
 {
     ShapeDraw draw;
     float model[4][4], transformed[4][4];

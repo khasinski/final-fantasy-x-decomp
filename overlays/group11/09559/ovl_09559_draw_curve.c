@@ -46,7 +46,7 @@ extern int func_002EC198(double, double);
         }                                                                                          \
     }
 
-void func_01B05780(void) {
+void scene_curve_pool_draw(void) {
     ShapeDraw draw;
     float model[4][4], projected[4][4], point[4];
     int i;

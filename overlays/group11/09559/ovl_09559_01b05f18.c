@@ -1,7 +1,7 @@
 /* Overlay 09559: rank 39 pool80 animation & physics callbacks (0x01B05F18..0x01B06034). */
 #include "scene_objects.h"
 
-void func_01B05F18(SceneSlot80 *p, ShapeFrame *a1) {
+void scene_sprite_step_anim(SceneSlot80 *p, ShapeFrame *a1) {
     p->timer += 0x200;
     if (p->timer >= a1->duration) {
         p->timer -= a1->duration;
@@ -12,7 +12,7 @@ void func_01B05F18(SceneSlot80 *p, ShapeFrame *a1) {
     }
 }
 
-void func_01B05F78(SceneSlot80 *p) {
+void scene_sprite_step_motion(SceneSlot80 *p) {
     p->scale += p->scaleVel;
     if (p->scale < 0.002) {
         p->animation = 0;

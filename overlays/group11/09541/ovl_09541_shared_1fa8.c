@@ -6,7 +6,7 @@
 extern char D_01B02418[];
 extern int func_002EF240(const char *, ...);
 
-void func_01B01FA8(float (*m)[4], int n)
+void effect_debug_print_vec4_array(float (*m)[4], int n)
 {
     int i;
 

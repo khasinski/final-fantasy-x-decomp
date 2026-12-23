@@ -48,7 +48,7 @@ extern s32 g_SgPacketPtr;
 struct OpMdDrawReq;
 extern int op1_md_draw(void *a, struct OpMdDrawReq *req);
 
-void ovl_09559_01b07190(void)
+void scene_draw_formation_ground_model(void)
 {
     DrawParam7190 param;
     float mtx[4][4];

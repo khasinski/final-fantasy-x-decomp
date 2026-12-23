@@ -109,9 +109,9 @@ void func_01B05268(ChrInfo_09559 *);
 int scene_actor_find_by_id(ChrInfo_09559 *, int, int);
 void scene_cue_dual_oef2_textures(void);
 void effect_camera_init_prio8(int);
-void func_01B02780(int);
+void effect_camera_set_active(int);
 void func_01B06278(void);
-void func_01B05638(void);
+void scene_curve_pool_init(void);
 void func_01B05BB8(void);
 void func_01B069D0(void *arg0, void *arg1);
 
@@ -277,9 +277,9 @@ int func_01B06A08(int eff_id)
     D_01B0D1B4 = 0;
     D_01B0D268 = 0;
     effect_camera_init_prio8(0);
-    func_01B02780(0);
+    effect_camera_set_active(0);
     func_01B06278();
-    func_01B05638();
+    scene_curve_pool_init();
     func_01B05BB8();
     D_01B0D26C = op_func_after_ot3d_set(func_01B069D0, 0, 0, 0);
     return 0;

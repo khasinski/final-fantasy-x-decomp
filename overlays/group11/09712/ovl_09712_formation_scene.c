@@ -19,16 +19,16 @@
 #define SCENE_APPLY_ACTORS scene_actors_restore_battle_pos
 #define SCENE_RESET_ACTOR scene_actor_set_draw_situation
 #define SCENE_RESET_VIEW scene_targets_set_draw_situation
-#define SCENE_UPDATE_SCENE func_01B052A8
+#define SCENE_UPDATE_SCENE scene_curve_pool_tick
 #define SCENE_UPDATE_PARTICLES func_01B065A0
 #define SCENE_DRAW_ACTORS scene_actors_build_matrices
 #define SCENE_DRAW_SECONDARY func_01B02320
 #define SCENE_SET_CENTER scene_camera_set_yaw_pos
 #define SCENE_SET_MOTION scene_actor_set_motion
-#define SCENE_RESET_SPRITES func_01B05270
+#define SCENE_RESET_SPRITES scene_curve_pool_init
 #define SCENE_CIRCLE_PARTY scene_actors_place_in_circle
 #define SCENE_START_SCRIPT func_01B06550
-#define SCENE_START_SPRITE func_01B05318
+#define SCENE_START_SPRITE scene_curve_init
 #define SCENE_START_EFFECT func_01B043B8
 #define SCENE_FORMATION_ORIGIN D_01B0CA00
 #define SCENE_FORMATION_SOUND D_01B0BFE4
@@ -116,7 +116,7 @@
 #define SCENE_SPARKS_STARTED D_01B0C9BE
 #define SCENE_ENDING_SCRIPTS D_01B01388
 #define SCENE_SPARK_TEXTURE D_01BE9570
-#define SCENE_TICK_SPARK func_01B05BB0
+#define SCENE_TICK_SPARK scene_sprite_step_motion
 #define SCENE_RESET_SPARKS scene_actors_restore_shadows
 #define SCENE_REFRESH_ACTORS scene_actors_bindeff_draw_on
 #define SCENE_ALLOCATE_SPARK func_01B05EE8
@@ -136,5 +136,5 @@
 #define SCENE_DIRECTION_MATRIX mtx_look_dir
 #define SCENE_BEAM func_01B05830
 #define SCENE_CLEAR_BEAMS func_01B057F0
-#define SCENE_ALLOCATE_SPRITE func_01B052E0
+#define SCENE_ALLOCATE_SPRITE scene_curve_pool_alloc
 #include "../../update_formation_scene.inc.c"
