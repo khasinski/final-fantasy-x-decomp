@@ -149,8 +149,8 @@ void Ch_AutoMotion(Chr *chr)
                 SET_MOTION_OR_SEQUENCE(chr, 2, chr->moves[19]);
             }
             chr->vm.waitMotion = 0;
-            if (dpcmp(fptodp(chr->grav), 1.0) < 0) {
-                chr->grav = dptofp(dpadd(fptodp(chr->grav), 0.15));
+            if (chr->grav < 1.0) {
+                chr->grav += 0.15;
             }
         } else {
             SET_MOTION_OR_SEQUENCE(chr, 2, chr->moves[16]);
@@ -967,8 +967,7 @@ void Ch_CalcMain(void)
             }
         }
         {
-            s32 gt = (p->speed > p->runSpeed);
-            FLAGS_SET(p, 17, gt);
+            p->flags.motion.running = p->speed > p->runSpeed;
         }
         if (p->speed != 0.0f) {
             float spd;
@@ -983,8 +982,8 @@ void Ch_CalcMain(void)
             p->displacement[2] = sinf(tmp) * spd;
             p->flags.raw |= (1ULL << 25);
         } else {
-            *(volatile float *)&p->displacement[2] = 0.0f;
-            *(volatile float *)&p->displacement[0] = 0.0f;
+            p->displacement[0] = 0.0f;
+            p->displacement[2] = 0.0f;
         }
         p->previousPosition = p->position;
     }
@@ -1000,10 +999,7 @@ void Ch_CalcMain(void)
             continue;
         }
         {
-            s32 sub = (g_SgWaterSurfaceY < p->position.y - 8.5f);
-            register s64 flg __asm__("$4") = p->flags.raw; /* DEBT(REG): update the movement flag in a0 before the next character */
-            flg = (flg & ~(1LL << 29)) | ((s64)sub << 29);
-            p->flags.raw = flg;
+            p->flags.motion.underWater = g_SgWaterSurfaceY < p->position.y - 8.5f;
         }
         switch (p->gravityMode) {
         case 0:

@@ -1104,12 +1104,8 @@ Chr *Ch_Allocate(s32 id)
     Ch_NeckSetSpeed(chr, 0.0f);
     Ch_TextureAnimSetEnable(chr, 1);
     Ch_SetOrgMatrixScale(chr, 1.0f);
-    Cache_SetLock(1, id, 1);
-    {
-        register u64 f __asm__("$3") = chr->flags.raw; /* DEBT(REG): update bit 42 in v1 across character initialization */
-        f |= (1ULL << 42);
-        chr->flags.raw = f;
-    }
+    EE_PROTO(int (*)(s32, s32, s32), Cache_SetLock)(1, id, 1); /* no prototype in the original: an int result is assumed */
+    chr->flags.raw |= 1ULL << 42;
     SG_InitBones(chr);
     Ch_TextureSetup(chr);
     Ch_TextureSetImageBase(chr, -1, -1);
@@ -1419,12 +1415,7 @@ void Ch_FunctionHistoryPush(s32 *a0)
 {
     s32 ra_save;
 
-    {
-        register void *t7 __asm__("$15"); /* DEBT(REG): Pass the return-address slot in t7 to MIPS_STORE_RA. */
-        __asm__(""); /* DEBT(ORDER): prevent move t7,sp hoisting into prologue */
-        t7 = &ra_save;
-        MIPS_STORE_RA(t7);
-    }
+    MIPS_STORE_RA_T7(&ra_save);
     strncpy((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], DISC_PTR(void, a0[1]), 7);
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].ra = ra_save;
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].arg = D_00307F2C;

@@ -372,15 +372,13 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
 {
     ChrParam *m;
 
-    __asm__("");
     m = chr->param;
 
     if (m->identity.flagsWord & 1) {
         s32 seq;
-        register ChrParam *m2 __asm__("$3") = m;
     retry:
         {
-            ParamTblEntry *entry = &m2->tbl6C->entries[g_ChrSysMotionTblIndex[grp]];
+            ParamTblEntry *entry = &chr->param->tbl6C->entries[g_ChrSysMotionTblIndex[grp]];
             s32 *seqs = DISC_PTR(s32, entry->address);
             if (seqs == 0) {
                 return;
@@ -396,7 +394,6 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
             if (grp != 0) {
                 grp = 0;
                 idx = 0;
-                m2 = chr->param;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
@@ -853,11 +850,11 @@ s32 Ch_MotionGetSequence(Chr *chr)
 
 int Ch_SetSequence(Chr *chr, u32 seq)
 {
-    register sptr v __asm__("$2");
     char buf[0x80]; /* DEBT(PADDING): unused 0x80-byte frame slot in the original */
     ChrVm *vm = &chr->vm;
     u32 grp = seq >> 16;
     ChrSequence *hdl;
+    s32 i;
     ChrParam *m;
 
     chr->boneRemap = 0;
@@ -865,11 +862,10 @@ int Ch_SetSequence(Chr *chr, u32 seq)
     if (chr->id != grp) {
         if (m->identity.flagsWord & 1) {
             u32 *arr = m->boneRemaps;
+
             if (arr != 0) {
-                s32 i = 0;
-                v = m->boneRemapCount;
-                if (v > 0) {
-                    s32 n = v;
+                i = 0;
+                if (m->boneRemapCount > 0) {
                     do {
                         if ((s16)DISC_PTR(ChrBoneRemap, *arr)->group == (s32)grp) {
                             chr->boneRemap = DISC_PTR(ChrBoneRemap, *arr);
@@ -877,34 +873,14 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                         }
                         i++;
                         arr++;
-                    } while (i < n);
+                    } while (i < m->boneRemapCount);
                 }
             }
-        } else {
-            register MotionTblOld2 *old __asm__("$4") = m->p10C;
-            register MotionTblOld2 *old2 __asm__("$6") = old;
-            if (old != 0) {
-                s32 i = 0;
-                if (old->count > 0) {
-                    ChrBoneRemap *p0 = DISC_PTR(ChrBoneRemap, old->ptrs[0]);
-                    if ((s16)p0->group == (s32)grp) {
-                        chr->boneRemap = p0;
-                    } else {
-                        s32 hv;
-                        do {
-                            v = old2->count;
-                            i++;
-                            if (i >= v) {
-                                goto done_old; /* DEBT(GOTO): structured if/loop likely original */
-                            }
-                            v = (sptr)old + (i << 2);
-                            __asm__("" : "+r"(v));
-                            v = ((MotionTblOld2 *)v)->ptrs[0];
-                            hv = (s16)DISC_PTR(ChrBoneRemap, v)->group;
-                        } while (hv != (s32)grp);
-                        chr->boneRemap = DISC_PTR(ChrBoneRemap, v);
-                    done_old:;
-                    }
+        } else if (m->p10C != 0) {
+            for (i = 0; i < m->p10C->count; i++) {
+                if ((s16)DISC_PTR(ChrBoneRemap, m->p10C->ptrs[i])->group == (s32)grp) {
+                    chr->boneRemap = DISC_PTR(ChrBoneRemap, m->p10C->ptrs[i]);
+                    break;
                 }
             }
         }

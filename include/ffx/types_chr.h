@@ -288,6 +288,12 @@ typedef union ChrFlagWord {
         u32 pad16 : 14;
         u32 b30 : 1;
     } collision;
+    struct { /* the same word written as 64-bit fields (Ch_CalcMain) */
+        unsigned long pad0 : 17;
+        unsigned long running : 1;    /* speed above runSpeed */
+        unsigned long pad18 : 11;
+        unsigned long underWater : 1; /* 8.5 units below the water surface */
+    } motion;
 } ChrFlagWord;
 
 enum {

@@ -439,6 +439,7 @@ QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
 s32 Ch_PacketSetTexMode(QwPkt *pkt, s32 mode)
 {
     s32 ret = 0;
+    ChrTextureInfo *p;
 
     if (mode == 0 && g_ChrPacketTexMode != 0) {
         g_ChrPacketTexMode = 0;
@@ -454,43 +455,36 @@ s32 Ch_PacketSetTexMode(QwPkt *pkt, s32 mode)
         pkt->d[0] = g_ChrPacketGifTag[0];
         pkt->d[1] = g_ChrPacketGifTag[1];
         pkt++;
-        {
-            register ChrTextureInfo *p78 __asm__("$3") = g_ChrPacketTexEntry; /* DEBT(REG): test the active texture in v1. */
-            if (p78 != 0) {
-                u_long128 z = 0;
-                register ChrTextureInfo *p __asm__("$5") = p78; /* DEBT(REG): keep the texture in a1 across tag writes. */
-                u64 c17 = 0x17;
-                u32 tag2;
-                pkt->q = z;
-                pkt->w[3] = 0x6C0100DF;
-                pkt++;
-                pkt->d[0] = p->tex0.value;
-                pkt->d[1] = c17;
-                pkt++;
-                tag2 = 0x6C0102CB;
-                pkt->q = z;
-                pkt->w[3] = tag2;
-                pkt++;
-                pkt->d[0] = p->tex0.value;
-                pkt->d[1] = c17;
-            } else {
-                pkt->q = 0;
-                pkt->w[3] = 0x6C0100DF;
-                pkt++;
-                pkt->d[0] = 0;
-                pkt->d[1] = 1;
-                pkt++;
-                pkt->q = 0;
-                pkt->w[3] = 0x6C0102CB;
-                pkt++;
-                pkt->d[0] = 0;
-                pkt->d[1] = 1;
-            }
+        if (g_ChrPacketTexEntry != 0) {
+            p = g_ChrPacketTexEntry;
+            pkt->q = 0;
+            pkt->w[3] = 0x6C0100DF;
+            pkt++;
+            pkt->d[0] = p->tex0.value;
+            pkt->d[1] = 0x17;
+            pkt++;
+            pkt->q = 0;
+            pkt->w[3] = 0x6C0102CB;
+            pkt++;
+            pkt->d[0] = p->tex0.value;
+            pkt->d[1] = 0x17;
+        } else {
+            pkt->q = 0;
+            pkt->w[3] = 0x6C0100DF;
+            pkt++;
+            pkt->d[0] = 0;
+            pkt->d[1] = 1;
+            pkt++;
+            pkt->q = 0;
+            pkt->w[3] = 0x6C0102CB;
+            pkt++;
+            pkt->d[0] = 0;
+            pkt->d[1] = 1;
         }
         ret = 6;
     } else if (mode == 2) {
-        ChrTextureInfo *p = g_ChrPacketTexEntry;
-        if (p != 0) {
+        if (g_ChrPacketTexEntry != 0) {
+            p = g_ChrPacketTexEntry;
             pkt->q = 0;
             pkt->w[3] = 0x6C010027;
             pkt++;

@@ -114,7 +114,7 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
         vp->z = g_ChrCircleSin[i] * r;
         vp->w = 1.0f;
     }
-    pkt->q.q0 = 0; /* DEBT(FAKE): the original clears the tag before publishing the packet. */
+    pkt->q.q0 = 0; /* cleared before the packet is published */
     g_ChrShadowPacketHead = pkt;
     pkt->q.q0 = 0x0126C00000008001ULL;
     pkt->q.q8 = 0x4444444444444E4EULL;
@@ -339,6 +339,7 @@ s32 Ch_CullByDistance(Chr *chr)
 void Ch_TextureSetTex0(Chr *chr)
 {
     ChrTextureInfo *base = chr->textureLinks;
+    ChrTextureUpload *up;
     int i;
 
     D_003036A8 = base;
@@ -346,12 +347,10 @@ void Ch_TextureSetTex0(Chr *chr)
         return;
     }
     for (i = 0; i < chr->textureLinkCount; i++) {
-        u32 h02 = base[i].imageIndex;
-        register u32 tbp __asm__("$2") = chr->imageUploads[h02].tbp; /* DEBT(REG): pass the image base through v0 into TEX0. */
-        register u32 cbp __asm__("$2"); /* DEBT(REG): reuse v0 for the palette base. */
-        base[i].tex0.bits.TBP0 = tbp;
-        cbp = chr->clutUploads[base[i].clutIndex].tbp;
-        base[i].tex0.bits.CBP = cbp;
+        up = chr->imageUploads;
+        base[i].tex0.bits.TBP0 = up[base[i].imageIndex].tbp;
+        up = chr->clutUploads;
+        base[i].tex0.bits.CBP = up[base[i].clutIndex].tbp;
     }
 }
 
@@ -528,19 +527,9 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
                 if (first == -1) {
                     first = g_ChrClutVramCursor;
                 }
-                {
-                    s32 cur = g_ChrClutVramCursor;
-                    ChrTextureUpload *tp;
-                    u16 sz;
-                    u16 tbp;
-                    tp = t;
-                    sz = t->blocks;
-                    tbp = g_ChrClutVramCursor;
-                    cur = cur + (s32)sz;
-                    t->tbp = tbp;
-                    g_ChrClutVramCursor = cur;
-                    Sg_GsloadSetBase(tp);
-                }
+                t->tbp = g_ChrClutVramCursor;
+                g_ChrClutVramCursor += t->blocks;
+                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
                 pkt = Ch_TextureUploadPktWrite(pkt, t);
                 {
                     TexDataHdr *h = DISC_PTR(TexDataHdr, t->data - 0x8000);
@@ -562,8 +551,7 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
         first = -1;
         prev_end = g_ChrImagePrevEnd;
         for (; i < chr->imageCount; i++, t++) {
-            register s32 h68 __asm__("$2") = (s16)t->fixedBase; /* DEBT(REG): test the signed fixed base in v0 before allocating VRAM. */
-            if (h68 == -1) {
+            if ((s16)t->fixedBase == -1) {
                 u16 size = t->blocks;
                 if (g_ChrTexDynCursor + size > g_ChrTexDynLimit) {
                     g_ChrTexDynCursor = g_ChrTexDynBase;
@@ -574,33 +562,13 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
                         need_flush = 0;
                     }
                 }
-                {
-                    register s32 sz __asm__("$2") = t->blocks; /* DEBT(REG): load the image block count into v0 before the sentinel check. */
-                    register s32 neg1 __asm__("$4") = -1; /* DEBT(REG): keep the first-allocation sentinel in a0. */
-                    s32 cur = g_ChrTexDynCursor;
-                    register s32 cond __asm__("$6"); /* DEBT(REG): hold the first-allocation test in a2 while computing the next address. */
-                    register u16 tbp __asm__("$7"); /* DEBT(REG): keep the image base in a3 until the halfword store. */
-                    register s32 sz2 __asm__("$5"); /* DEBT(REG): copy the block count to a1 for the range end. */
-                    register s32 nxt __asm__("$2"); /* DEBT(REG): reuse v0 for the next image allocation. */
-                    s32 le;
-                    __asm__("" : "+r"(neg1)); /* DEBT(ORDER): load the block count before testing the first allocation. */
-                    cond = first ^ neg1;
-                    tbp = g_ChrTexDynCursor;
-                    __asm__("" : "+r"(tbp)); /* DEBT(ORDER): compute the sentinel comparison before copying the base. */
-                    sz2 = sz;
-                    nxt = cur + sz;
-                    if (cond == 0) {
-                        first = cur;
-                    }
-                    __asm__("" :  : "r"(cond)); /* DEBT(ORDER): finish the first-address selection before writing the base. */
-                    t->tbp = tbp;
-                    __asm__("" :  : "r"(sz2)); /* DEBT(ORDER): keep the second block count live across the base store. */
-                    le = cur + sz2;
-                    __asm__("" : "+r"(nxt) : "r"(le)); /* DEBT(ORDER): retain the separate range-end calculation. */
-                    last_end = le;
-                    g_ChrTexDynCursor = nxt;
-                    EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
+                last_end = g_ChrTexDynCursor + t->blocks;
+                if (first == -1) {
+                    first = g_ChrTexDynCursor;
                 }
+                t->tbp = g_ChrTexDynCursor;
+                g_ChrTexDynCursor += t->blocks;
+                EE_PROTO(s32 (*)(struct ChrTextureUpload *), Sg_GsloadSetBase)(t);
                 if (t->data != 0) {
                     pkt = Ch_TextureUploadPktWrite(pkt, t);
                     {
@@ -1081,9 +1049,10 @@ void Ch_DrawMain(void)
 {
     u32 timer;
     Chr *p;
+    Chr *head;
     s32 count;
     s32 sum;
-    void **list;
+    struct Chr **list;
     s32 i;
     void *pkt;
 
@@ -1149,7 +1118,7 @@ void Ch_DrawMain(void)
             p->lastDrawPosition = p->position;
         }
 
-        list = (void **)0x70000000;
+        list = (struct Chr **)0x70000000;
         sum = 0;
         count = 0;
         for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
@@ -1171,7 +1140,7 @@ void Ch_DrawMain(void)
             if (p->drawSituation != g_ChrDrawSituation) {
                 continue;
             }
-            ((void * *)list)[count++] = p;
+            list[count++] = p;
             {
                 ChrParam *param = p->param;
                 u64 fl = p->flags.raw;
@@ -1187,10 +1156,10 @@ void Ch_DrawMain(void)
         if (count != 0) {
             qsort(list, count, 4, Ch_CompareDrawOrder);
             for (i = 0; i < count - 1; i++) {
-                ((Chr *)list[i])->drawNext = list[i + 1];
+                list[i]->drawNext = list[i + 1];
             }
-            p = list[0];
-            ((Chr *)list[count - 1])->drawNext = 0;
+            head = list[0];
+            list[count - 1]->drawNext = 0;
 
             EE_PROTO(s32 (*)(void), Ch_DrawReserveCalcNorm)();
             *(volatile u32 *)0x10000000 = 0; /* volatile: EE T0_COUNT (HW MMIO) */
@@ -1199,19 +1168,14 @@ void Ch_DrawMain(void)
             if (sum != 0 || g_ChrDrawFourceSpec != 0) {
                 pkt = Ch_TextureSendSpecular(pkt);
             }
-            __asm__("" : "+r"(pkt)); /* DEBT(ORDER): keep pkt move in SendSpadToMFIFO delay slot */
             SendSpadToMFIFO(pkt);
-            {
-                g_ChrTexDynBase = g_ChrTexDynCursor = 0x3C00;
-                g_ChrTexDynLimit = 0x4000;
-                g_ChrClutVramCursor = 0x2EE0;
-                g_ChrClutVramBase = 0x2EE0;
-                g_ChrClutVramLimit = (g_ChrImagePrevStart = (g_ChrImagePrevEnd = 0x4000) - 1, 0x2EF8);
-                g_ChrClutPrevStart = (g_ChrClutPrevEnd = 0x2EF8) - 1;
-                __asm__("" : "+r"(p) : "r"(pkt));
-            }
-
-            for (; p != 0; p = p->drawNext) {
+            g_ChrTexDynBase = g_ChrTexDynCursor = 0x3C00;
+            g_ChrTexDynLimit = 0x4000;
+            g_ChrClutVramBase = g_ChrClutVramCursor = 0x2EE0;
+            g_ChrClutVramLimit = 0x2EF8;
+            g_ChrImagePrevStart = (g_ChrImagePrevEnd = 0x4000) - 1;
+            g_ChrClutPrevStart = (g_ChrClutPrevEnd = 0x2EF8) - 1;
+            for (p = head; p != 0; p = p->drawNext) {
                 pkt = Ch_EffectPacketAddRefTag(p, Sg_GetSpadPtr());
                 pkt = Ch_TextureUploadDynamic(p, pkt);
                 if ((s32)((u64)p->flags.raw >> 39) & 1) {
