@@ -1,50 +1,11 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
+#include "ffx/types.h"
+#include "opus_subdiv.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
 typedef unsigned long u_long64;
-
-
-typedef struct F4bTri {
-    u_long64 tag00;
-    u8 pad08;
-    s8 b09;
-    u8 pad0A[6];
-    u8 uv0[0x0C];
-    s8 a0;
-    u8 pad1D[3];
-    u8 uv1[0x0C];
-    s8 a1;
-    u8 pad2D[3];
-    u8 uv2[0x0C];
-    s8 a2;
-    u8 pad3D[3];
-    u_long128 v0;
-    u_long128 v1;
-    u_long128 v2;
-    u_long128 center;
-} F4bTri; /* size 0x80 */
-
-typedef struct F4bTris {
-    u16 count;
-    u8 pad02[0x3E];
-    F4bTri ents[1];
-} F4bTris;
-
-typedef struct F4bSub {
-    u8 pad00[0xC2];
-    u8 bC2;
-    u8 bC3;
-} F4bSub;
-
-typedef struct F4bNode {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    u8 pad38[0x58];
-    u_long128 v90;
-} F4bNode;
 
 typedef struct F4bSetupPkt {
     u_long64 dma_lo;
@@ -145,9 +106,9 @@ wait:
     }
 }
 
-void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
+void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
 {
-    F4bSub *sub = sub_arg;
+    ScriptSub *sub = sub_arg;
     void *mtx1 = mtx1_arg;
     void *mtx2 = mtx2_arg;
     F4bBuf *buf;
@@ -170,8 +131,8 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
         t_ce0 = g_GsEnvInitPacket;
         t_d90 = g_OpMdGsEnvPacket;
         buf2 = buf;
-        setup->alpha_lo = sub->bC2;
-        setup->alpha_hi = sub->bC3;
+        setup->alpha_lo = sub->data.draw.mode.alpha.low;
+        setup->alpha_hi = sub->data.draw.mode.alpha.high;
         setup->alpha_reg = 0x42ULL;
     }
     func_002DA610(0, 0);
@@ -189,28 +150,28 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
         *(u_long128 *)(p1100 + 0x20) = t_d90[3];
     }
     op_mul_m(buf, mtx2, mtx1);
-    OVL_LOAD_MATRICES_LIMITS(mtx0_arg, buf2, &node->v90, &buf2->f1200);
+    OVL_LOAD_MATRICES_LIMITS(mtx0_arg, buf2, node->pos, &buf2->f1200);
 
-    buf->f1200 = node->f30;
+    buf->f1200 = node->params[0].xyz[0];
     {
-        float diff = node->f30 - node->f34;
+        float diff = node->params[0].xyz[0] - node->params[0].xyz[1];
         if (diff < 0.0f) {
             diff = 0.0f;
         }
         buf->f1204 = diff;
     }
-    if (node->f34 >= 0.1f) {
-        buf->f1208 = 128.0f / node->f34;
+    if (node->params[0].xyz[1] >= 0.1f) {
+        buf->f1208 = 128.0f / node->params[0].xyz[1];
     } else {
         buf->f1208 = 0.0f;
     }
-    buf->v1210 = node->v90;
+    buf->v1210 = *(u_long128 *)node->pos;
 
     OVL_ZERO_2(buf, 0x1020, 0x1030);
 
     {
         register u32 ir __asm__("$14"); /* DEBT(REG): pin to match ee-gcc loop allocation */
-        register F4bTri *tr __asm__("$12"); /* DEBT(REG): pin to match ee-gcc loop allocation */
+        register OpusSubdivTriangle *tr __asm__("$12"); /* DEBT(REG): pin to match ee-gcc loop allocation */
         u32 nvert_r;
         u8 *p10 = (u8 *)&buf->pkt.setup.gif_lo;
 
@@ -221,7 +182,7 @@ void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *
         nvert_r = 0;
         if (tris->count != 0) {
             do {
-                register F4bTri *next_tr __asm__("$10"); /* DEBT(REG): pin to match ee-gcc allocation */
+                register OpusSubdivTriangle *next_tr __asm__("$10"); /* DEBT(REG): pin to match ee-gcc allocation */
                 u32 tri_cnt;
 
                 OVL_CORNER_DISTANCES_YZ(tr, buf);

@@ -1,10 +1,14 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
+#include "ffx/types.h"
+#include "opus_subdiv.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "ovl_globals.h"
 
 typedef unsigned long u_long64;
+
+typedef union { u_long128 q; float v[4]; } OrbitPoint;
 
 typedef struct F7Particle {
     u16 h00;
@@ -26,48 +30,6 @@ typedef struct F7Pool {
     u8 pad08[8];
     F7Particle ents[1];
 } F7Pool;
-
-typedef struct F7EmitEntry {
-    u8 pad00[9];
-    s8 b09;
-    u8 pad0A[0x66];
-    float f70;
-    float f74;
-    float f78;
-    u8 pad7C[4];
-} F7EmitEntry; /* size 0x80 */
-
-typedef struct F7EmitList {
-    u16 count;
-    u8 pad02[0x3E];
-    F7EmitEntry ents[1];
-} F7EmitList;
-
-typedef struct F7Sub {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    u8 pad38[4];
-    float f3C;
-    float f40;
-    float f44;
-    float f48;
-    float f4C;
-    u8 pad50[0x72];
-    u8 bC2;
-    u8 bC3;
-} F7Sub;
-
-typedef struct F7Node {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    u8 pad38[0x58];
-    union {
-        u_long128 q;
-        float f[4];
-    } v90;
-} F7Node;
 
 typedef struct F7SetupPkt {
     u_long64 dma_lo;
@@ -147,7 +109,7 @@ wait:
     }
 }
 
-void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
+void opus_orbit_particles_draw(F7Pool *pool, OpusSubdivMesh *emit, ScriptSub *sub, ScriptSub *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
 {
     F7Buf *buf;
     /* DEBT(REG): Keep the packet byte length and DMA tag word in a2 across both flushes. */
@@ -166,8 +128,8 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
         setup->dma_hi = 0;
         setup->gif_lo = 0x3000000000008001ULL;
         setup->gif_hi = 0xEEEEEEEEULL;
-        setup->alpha_lo = sub->bC2;
-        setup->alpha_hi = sub->bC3;
+        setup->alpha_lo = sub->data.draw.mode.alpha.low;
+        setup->alpha_hi = sub->data.draw.mode.alpha.high;
         setup->alpha_reg = 0x42ULL;
         setup->reg30 = g_GsEnvInitPacket[3];
         setup->test_val = 0x3000DULL;
@@ -178,7 +140,7 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
     func_002DA610(0, 0);
 
     {
-        void *v90p = &node_arg->v90;
+        void *v90p = node_arg->pos;
         buf->tag0.u64.lo = 0x2024400000000001ULL;
         buf->tag0.u64.hi = 0x41ULL;
 
@@ -186,32 +148,32 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
     }
 
     if (flag == 0) {
-        F7EmitEntry *e = emit->ents;
+        OpusSubdivTriangle *e = emit->ents;
         s32 acc = 0;
 
         for (i = 0; i < emit->count; e++, i++) {
             if (e->b09 != 0) {
-                acc += (s32)sub->f3C;
+                acc += (s32)sub->params[0].w;
                 while (acc > 0) {
                     F7Particle *p_base = pool->ents;
                     float r;
                     u32 idx = pool->cur_idx % pool->count;
 
                     pt = (F7Particle *)((u8 *)p_base + idx * 48);
-                    pt->f10 = e->f70 + op_random(2.0f);
-                    pt->f14 = sub->f40 * (1.0f / 256.0f);
-                    pt->f18 = sub->f44 * (1.0f / 4096.0f);
-                    r = op_deg_get(&pt->f08, node_arg->v90.f[1], node_arg->v90.f[2], e->f74, e->f78);
-                    pt->f08 = (node_arg->f30 - node_arg->f34) + op_random(2.0f);
-                    pt->f0C = (sub->f48 + op_random(sub->f48 * (1.0f / 64.0f))) * (1.0f / 256.0f);
+                    pt->f10 = e->center[0] + op_random(2.0f);
+                    pt->f14 = sub->params[1].xyz[0] * (1.0f / 256.0f);
+                    pt->f18 = sub->params[1].xyz[1] * (1.0f / 4096.0f);
+                    r = op_deg_get(&pt->f08, ((OrbitPoint *)node_arg->pos)->v[1], ((OrbitPoint *)node_arg->pos)->v[2], e->center[1], e->center[2]);
+                    pt->f08 = (node_arg->params[0].xyz[0] - node_arg->params[0].xyz[1]) + op_random(2.0f);
+                    pt->f0C = (sub->params[1].xyz[2] + op_random(sub->params[1].xyz[2] * (1.0f / 64.0f))) * (1.0f / 256.0f);
                     pt->h1C = (s16)(s32)r;
-                    pt->h1E = (s16)((float)(s16)(s32)(sub->f30 + op_random(sub->f34)) * (1.0f / 256.0f));
-                    pt->v20 = node_arg->v90.q;
-                    /* DEBT(ORDER): Finish copying v20 before loading sub->f4C and decrementing acc. */
+                    pt->h1E = (s16)((float)(s16)(s32)(sub->params[0].xyz[0] + op_random(sub->params[0].xyz[1])) * (1.0f / 256.0f));
+                    pt->v20 = ((OrbitPoint *)node_arg->pos)->q;
+                    /* DEBT(ORDER): Finish copying v20 before loading sub->params[1].w and decrementing acc. */
                     __asm__("" : : : "memory");
                     acc -= 256;
                     pool->cur_idx++;
-                    pt->h00 = (u16)(s32)sub->f4C;
+                    pt->h00 = (u16)(s32)sub->params[1].w;
                 }
             }
         }

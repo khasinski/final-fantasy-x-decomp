@@ -34,16 +34,10 @@ typedef struct P3EdgePkt {
     P3EdgeQuad quad[0x740];     /* 0x80 */
 } P3EdgePkt;
 
-typedef struct P3EdgeOwner {
-    u8 pad00[0x212];
-    s16 paused;         /* 0x212 */
-} P3EdgeOwner;
-
-
 int func_002DA610(int a, int b);
 void FlushCache(int a);
 
-void opus_screen_edge_draw(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3EdgePkt *pkt)
+void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, P3Edge *ed, float *pos, P3EdgePkt *pkt)
 {
     P3EdgePart *p;
     P3EdgeQuad *q;
@@ -56,7 +50,7 @@ void opus_screen_edge_draw(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *p
 
     pkt->d10 = 0x5000000000000001LL;
     pkt->d18 = 0xEEEEE;
-    pkt->d30 = ((u8 *)sub)[0xCB];
+    pkt->d30 = sub->data.draw.color.channel[3];
     pkt->d38 = 0x3B;
     pkt->d40 = 5;
     pkt->d48 = 8;
@@ -70,20 +64,20 @@ void opus_screen_edge_draw(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *p
         register float f4c __asm__("$f0") = sub->params[1].w;
         float f48;
         a1 = (int)f4c;
-        pkt->w60 = ((u8 *)sub)[0xC2];
+        pkt->w60 = sub->data.draw.mode.alpha.low;
         c80 = 0x80;
         f48 = sub->params[1].xyz[2];
         a0 = (int)f48;
     }
     px = pos[0];
     py = pos[1];
-    pkt->w64 = ((u8 *)sub)[0xC3];
+    pkt->w64 = sub->data.draw.mode.alpha.high;
     pkt->w68 = 0x42;
     pkt->d50 = 0x264A21A00LL;
     pkt->d58 = 6;
     {
         int i = 0x73F;
-        int paused = th->paused;
+        int paused = th->updatesPaused;
         do {
             if (paused == 0) {
                 p->t0 += p->dt0;
