@@ -12,7 +12,7 @@ void effect_camera_get_slot(s32);
 void mtx_rot_zxy(void *, void *);
 void effect_copy_screen_camera_mtx(void *, void *);
 void effect_get_light_color_mtx(void *);
-void fn_01b02960(void);
+void effect_gs_set_test_tex1_zbuf_clamp(void);
 void *effect_target_get_handle(s32);
 void fn_01b02b30(void *, void *, void *, void *, void *, void *, s32, s32, s32);
 void effect_gs_restore_test_zbuf(void);
@@ -49,7 +49,7 @@ void ovl_09206_4078(P8Task *task) {
     finalWeight = work->blend.finalWeight;
     overlayWeight = work->blend.overlayWeight;
     effect_get_light_color_mtx(m_D0);
-    fn_01b02960();
+    effect_gs_set_test_tex1_zbuf_clamp();
 
     s7 = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(s7, -1, 15360);

@@ -10,8 +10,8 @@
     "discovered_code_bytes": 916,
     "syms": {
       "fn_ovl_0d88": "0x01B00D88",
-      "fn_ovl_0e78": "0x01B00E78",
-      "fn_ovl_0f08": "0x01B00F08",
+      "effect_env_tri_draw_shape1_rot094": "0x01B00E78",
+      "effect_env_tri_draw_shape8_rot0": "0x01B00F08",
       "effect_target_get_chr_id": "0x01B01100",
       "effect_target_get_yaw": "0x01B01228",
       "effect_target_get_pos": "0x01B01350",

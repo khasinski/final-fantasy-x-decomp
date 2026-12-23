@@ -117,7 +117,7 @@ extern void func_01B03BA8(Pkt27D8 *);
 extern void func_01B04178(Pkt27D8 *);
 extern void func_01B042B8(void **);
 extern void EgoNode_detach(void **);
-extern void func_01B047A0(Pkt27D8 *);
+extern void EgoLookAng_init(Pkt27D8 *);
 extern void func_01B04AE0(Pkt27D8 *);
 extern void EgoTgts_init(Pkt27D8 *);
 extern void func_01B09188(Pkt27D8 *);
@@ -477,7 +477,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p.w[1].p = p_1260;
         p.w[2].p = p_1050;
         p.w[3].p = p_1000;
-        func_01B047A0(&p);
+        EgoLookAng_init(&p);
         p_1330->w38 = -0x4000;
         p_1330->f48 = f20_1;
         p_1330->f4C = f20_1;

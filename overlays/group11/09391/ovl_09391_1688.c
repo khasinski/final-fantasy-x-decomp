@@ -3,7 +3,7 @@
 extern int g_ovl_count;
 extern int effect_target_get_chr_id(int);
 
-int ovl_09391_1688(int chr)
+int effect_targets_find_chr_index(int chr)
 {
     int n = g_ovl_count;
     int found = 0;

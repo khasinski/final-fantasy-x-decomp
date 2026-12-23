@@ -25,7 +25,7 @@ extern void effect_task_enqueue(Ovl09491Task *);
 extern void ovl_task1(void);
 extern void ovl_task2(void);
 
-int ovl_09491_0c48(void)
+int effect_script_scene_init(void)
 {
     u8 *heap = g_heap_buf;
     P8PppMgr *mgr = &g_mgr;

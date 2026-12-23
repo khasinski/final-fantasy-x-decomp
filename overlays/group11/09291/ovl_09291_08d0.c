@@ -28,7 +28,7 @@ extern P8SoundFollower D_01B063F0;
 extern u8 D_01B00450[];
 extern P8Motion D_01B04E68;
 extern const P8MotCmd D_01B00480[];
-extern void D_01B00BE0(P8Task *);
+extern void effect_motion_particles_damage_on_end_task(P8Task *);
 
 extern double sqrt(double);
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -91,6 +91,6 @@ s32 ovl_09291_08d0(void)
     effect_sound_follower_start(&D_01B063F0, D_01B0BEC0, D_01B00450, 1);
     D_01B063F0.target = -1;
     effect_motion_seq_init(-1, &D_01B04E68, D_01B00480);
-    effect_task_enqueue(effect_task_alloc(D_01B00BE0));
+    effect_task_enqueue(effect_task_alloc(effect_motion_particles_damage_on_end_task));
     return 0;
 }

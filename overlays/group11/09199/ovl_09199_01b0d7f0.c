@@ -26,7 +26,7 @@ extern void g_fn_bfa0(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
-int func_01B0D7F0(void)
+int ego_effect_init_1m_no_mask4(void)
 {
     void *m[4];
     void *p1;

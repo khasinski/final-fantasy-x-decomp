@@ -10,7 +10,7 @@
     "discovered_code_bytes": 716,
     "syms": {
       "ego_chr_is_flying": "0x01B01298",
-      "fn_ovl_12b8": "0x01B015E8",
+      "ego_multi_hit_strike_damage_fade_task_05s": "0x01B015E8",
       "fn_ovl_29e8": "0x01B02E50",
       "fn_ovl_2c88": "0x01B030F0",
       "fn_ovl_5a28": "0x01B06B48",
@@ -46,7 +46,7 @@
         "text_end": "0x01B019BC",
         "syms": {
           "ego_chr_is_flying": "0x01B01298",
-          "fn_ovl_12b8": "0x01B015E8",
+          "ego_multi_hit_strike_damage_fade_task_05s": "0x01B015E8",
           "fn_ovl_29e8": "0x01B02E50",
           "fn_ovl_2c88": "0x01B030F0",
           "fn_ovl_5a28": "0x01B06B48",

@@ -105,7 +105,7 @@
     "discovered_code_bytes": 96,
     "syms": {
       "D_01B0A568": "0x01B0A568",
-      "func_01B023B8": "0x01B023B8"
+      "debris_ballistic_spin_step": "0x01B023B8"
     },
     "container_layouts": [
       {
@@ -114,7 +114,7 @@
         "text_end": "0x01B02630",
         "syms": {
           "D_01B0A568": "0x01B0A568",
-          "func_01B023B8": "0x01B023B8"
+          "debris_ballistic_spin_step": "0x01B023B8"
         }
       },
       {
@@ -123,7 +123,7 @@
         "text_end": "0x01B02AC0",
         "syms": {
           "D_01B0A568": "0x01B0AB88",
-          "func_01B023B8": "0x01B02848"
+          "debris_ballistic_spin_step": "0x01B02848"
         }
       }
     ]

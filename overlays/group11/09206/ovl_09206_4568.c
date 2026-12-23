@@ -9,7 +9,7 @@ extern struct Oef2Hdr D_01B11E30;
 
 extern void sceVu0RotMatrix(void *, void *, float *);
 extern void func_01B01A90(void *, void *, void *, s32, s32, s32);
-extern void func_01B02788(void);
+extern void effect_gs_copy_fb_to_vram_d00(void);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
 static inline void wrap_angle(float *p, float d) {
@@ -31,7 +31,7 @@ void func_01B04568(P8Task *task)
     s32 i;
 
     wrap_angle(&s2->mesh.rotation.vectors.reflection[1], 0.015707964f);
-    func_01B02788();
+    effect_gs_copy_fb_to_vram_d00();
     effect_copy_screen_camera_mtx(m1, m2);
     sceVu0UnitMatrix(m0);
     m0[2][2] = 0.002f;

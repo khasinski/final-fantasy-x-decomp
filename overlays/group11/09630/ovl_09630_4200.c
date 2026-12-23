@@ -6,7 +6,7 @@
 extern P8PppMgr D_01B0BF48;
 extern MeshEffect09630 *D_01B0C0B0;
 
-extern void func_01B02538(void);
+extern void effect_gs_copy_fb_to_vram_d00(void);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, float *);
 extern void func_01B01840(void *, void *, void *, s32, s32, s32);
@@ -30,7 +30,7 @@ void func_01B04200(P8Task *task) {
         ang += 6.2831855f;
     }
     *p = ang;
-    func_01B02538();
+    effect_gs_copy_fb_to_vram_d00();
 
     effect_copy_screen_camera_mtx(m1, m2);
     sceVu0UnitMatrix(m0);

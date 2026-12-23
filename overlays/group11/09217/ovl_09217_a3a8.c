@@ -33,7 +33,7 @@ typedef struct {
     u8 pad08[0x08];
 } UpdateCtx;
 
-void ovl_09217_a3a8(UpdateCtx *ctx)
+void EgoThTgt_visit_with_aux(UpdateCtx *ctx)
 {
     EgoThTgt *self = ctx->node;
 

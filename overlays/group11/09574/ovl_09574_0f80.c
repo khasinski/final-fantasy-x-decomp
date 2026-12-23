@@ -10,7 +10,7 @@ extern void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
 struct PtrHolder8;
 extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, const float *a, int b);
 
-int func_01B00F80(Slot80 *p)
+int effect_ppp_start_part_with_3d_se(Slot80 *p)
 {
     float mtx[16];
 

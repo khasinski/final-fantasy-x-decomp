@@ -7,7 +7,7 @@ typedef unsigned long u64;
 
 extern u64 g_GsEnvInitPacket[];
 
-void func_01B02788(void) {
+void effect_gs_copy_fb_to_vram_d00(void) {
     s32 info;
     DmaChannel *ch;
     Qword *p;

@@ -12,7 +12,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, int);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09210_0a48(P8Task *t)
+void effect_motion_particles_hide_caster_task(P8Task *t)
 {
     int a;
     int b;

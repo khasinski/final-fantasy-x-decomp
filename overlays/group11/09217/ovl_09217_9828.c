@@ -64,7 +64,7 @@ extern void *D_01B15BA4;
 
 extern void MsEffectEndMotion(u32, s32);
 
-extern void func_01B0A318(void *);
+extern void EgoThTgt_init_with_aux(void *);
 extern void func_01B0A550(void *);
 extern void func_01B0A598(void *);
 extern void EgoTgts_init(void *);
@@ -248,7 +248,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                     msg.w[1].p = D_01B00AD8;
                     p80a0 += 0x50;
                     msg.w[3].u = 0;
-                    func_01B0A318(&msg);
+                    EgoThTgt_init_with_aux(&msg);
 
                     {
                         float f2 = 15.0f;

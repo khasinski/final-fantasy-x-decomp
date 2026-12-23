@@ -29,7 +29,7 @@ typedef struct {
 
 extern EgoClass g_vtable_a318; /* EgoThTgt */
 
-void ovl_09217_a318(InitArgsA *args)
+void EgoThTgt_init_with_aux(InitArgsA *args)
 {
     EgoThTgt *node = args->node;
     EgoThTgt *parent = args->parent;

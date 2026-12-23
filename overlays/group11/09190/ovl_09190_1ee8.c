@@ -40,7 +40,7 @@ extern int D_01B006A8[4];
 extern u8 D_01B00AB8[];
 
 extern void func_01B090B0(void *);
-extern void func_01B03518(void *);
+extern void EgoThTgt_init_with_aux(void *);
 extern void func_01B031A8(void *);
 extern void func_01B03148(void *);
 extern void KeVu0CopyVecXYZ(void *, void *);
@@ -82,7 +82,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                 sp00[1] = pa98;
                 sp00[2] = D_01B01180;
                 sp00[3] = 0;
-                func_01B03518(sp00);
+                EgoThTgt_init_with_aux(sp00);
 
                 *(int *)(sF70 + 0x34) = 0;
                 *(int *)(sF70 + 0x38) = 0;

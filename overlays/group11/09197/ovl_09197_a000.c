@@ -23,7 +23,7 @@ typedef struct {
     void *p0C;
 } ArgA000_09197_a000;
 
-void func_01B0A000(ArgA000_09197_a000 *a)
+void EgoLookAng_init(ArgA000_09197_a000 *a)
 {
     ObjA000_09197_a000 *o = a->obj;
     EgoNode *p = a->parent;

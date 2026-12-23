@@ -37,7 +37,7 @@ extern Ovl9141ObjC30 D_01B00C30;
 extern u8 D_01B0D800[];
 extern void *D_01B0D82C;
 
-extern void func_01B01668(void *);
+extern void ego_multi_hit_strike_damage_fade_task_095s(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void func_01B03138(void *);
@@ -57,7 +57,7 @@ void func_01B01778(Ovl9141Eff *eff)
     ComponentTransformInit *command;
 
     message.words[0] = eff;
-    message.words[1] = (void *)func_01B01668;
+    message.words[1] = (void *)ego_multi_hit_strike_damage_fade_task_095s;
     message.words[2] = eff;
     EgoTask_init(message.words);
 

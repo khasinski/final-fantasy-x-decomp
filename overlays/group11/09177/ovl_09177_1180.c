@@ -14,7 +14,7 @@ extern void effect_task_free(P8Task *);
 extern float bezier_eval_cubic(float, float, float, float, float);
 extern void animated_trail_draw(AnimatedTrail *, void *, void *);
 
-void ovl_09177_1180(P8Task *task)
+void bezier_trail_flight_task(P8Task *task)
 {
     sceVu0FMATRIX mat;
     sceVu0FVECTOR pos;
