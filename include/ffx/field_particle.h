@@ -245,10 +245,10 @@ extern void MsBtlReadPlayerProcess(int id, int v);
 extern void MsBtlReadMonsterProcess(int id, int v);
 extern void *MsBtlWeaponRegist(int chr_id, int a1, int slot);
 
-/* DEBT(TYPE): in[] is really 64 entries overlapping t0..; sizes fixed to match stride 0x720 */
+/* View of the texture swap groups in Sys597F00 (wA0108 and grp). */
 typedef struct { int a, b, c, d, e, f, g; } S2ClrIn;
-typedef struct { int w00, w04, w08, w0C, w10, w14, w18, w1C, w20; S2ClrIn in[63]; int t0, t1, t2, t3, t4, t5; } S2ClrEnt;
-typedef struct S2ClrBig { char pad[0xA0108]; S2ClrEnt e[64]; } S2ClrBig;
+typedef struct { int w00, w04, w08, w0C, w10, w14, w18, w1C; S2ClrIn in[64]; } S2ClrEnt;
+typedef struct S2ClrBig { char pad[0xA0108]; int count; S2ClrEnt e[64]; } S2ClrBig;
 
 
 void AtelExecReturn2(int id, int b, int c);

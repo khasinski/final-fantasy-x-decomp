@@ -99,10 +99,15 @@ typedef union {
 #define SET_FLOAT_WORD(d, i) \
     do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 
-/* DEBT(NAME): persistent sound-device record, with the two flags cleared by TkInitDeci2. */
-typedef struct W11SoundDevice { u8 pad0[8]; u8 b08, b09; u16 h0A; char buf0C[0x100]; } W11SoundDevice;
-extern W11SoundDevice g_TkDeci2Packet;
-int func_2064278(W11SoundDevice *state, int a, int b, int c, int d); /* DEBT(TYPE): external entry's call signature inferred from argument registers. */
+/* Debug message for the host, sent by TkSendDeci2String as one DECI2 packet of 0x10C bytes. */
+typedef struct TkDeci2Packet {
+    u8 header[8];               /* DECI2 header */
+    u8 b08, b09;
+    u16 length;                 /* of the text */
+    char text[0x100];
+} TkDeci2Packet;
+extern TkDeci2Packet g_TkDeci2Packet;
+int func_2064278(TkDeci2Packet *packet, int a, int b, int c, int d); /* DEBT(TYPE): external entry's call signature inferred from argument registers. */
 
 extern char g_SceDmaSyncTimeoutMsg[];
 

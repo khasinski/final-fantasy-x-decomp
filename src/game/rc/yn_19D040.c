@@ -8,7 +8,9 @@
 
 sptr Yn_PSimGetHandle_Inner(int a)
 {
-    return rcbgFpGetWork(a + 0x5B, 6, 2)->w00;
+    W3Obj *obj = rcbgFpGetWork(a + 0x5B, 6, 2);
+
+    return obj->w00;
 }
 
 int func_0019D068(void)

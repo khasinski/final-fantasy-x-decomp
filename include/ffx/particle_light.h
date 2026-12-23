@@ -498,8 +498,8 @@ int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg);
 /* DEBT(CAST): SndDataSendSync is void but this caller tests the value left in v0 (SqsDataSendingCompleted's result) */
 
 /* ---- op_oef2_se_3d_on ---- */
-void DebugPrintf(char *fmt, ...); /* DEBT(NAME): debug print */
-extern Oef2SoundCue *g_OpOef2StreamCueRefs[2]; /* DEBT(NAME): the two entries currently on the streaming channels */
+void DebugPrintf(char *fmt, ...);
+extern Oef2SoundCue *g_OpOef2StreamCueRefs[2]; /* cues on the two stream channels, set by op_oef2_stream_load */
 extern char g_OpStreamFalseFmt[];
 
 /* ---- op_oef2_se_3d_move ---- */
@@ -677,8 +677,6 @@ enum {
 extern char g_BtlFatIndexFileName[], g_BtlGroupOffsetsFileName[], g_BtlFileNamesFileName[];
 extern char g_CdIdxFatFileName[], g_CdIdxGroupOffsetsFileName[], g_CdIdxSizeTblFileName[], g_CdIdxModuleSizeFileName[];
 extern s8 D_005661F4;
-/* DEBT(TYPE): the helper returns int; its shared declaration is still void. */
-#define CALL_MsSetCountryName_INT EE_PROTO(int (*)(void *), MsSetCountryName)
 
 /* DEBT(NAME)/DEBT(TYPE): payload attribute views inferred from KeThAttr_Step. */
 typedef struct T6AttributeDelta {

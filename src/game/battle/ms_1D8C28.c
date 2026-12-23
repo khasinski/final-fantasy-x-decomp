@@ -332,7 +332,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
             }
         }
         if (found != 0) {
-            ent = (GsEnt8 *)g_BtlInputCue.e;
+            ent = g_BtlInputCue.inputs;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
                 if (ent->f3 == 0) {
@@ -342,7 +342,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
             }
         }
         if ((a & 0xF0) != 0) {
-            ent = (GsEnt8 *)&g_BtlInputCue.e[pos];
+            ent = &g_BtlInputCue.inputs[pos];
             for (i = pos; i < n; i++, ent++) {
                 if ((ent->f4 & 0xF0) == 0 || ent->f4 > a) {
                     pos = i;
@@ -353,13 +353,13 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
                 pos = i;
             }
         }
-        ent = (GsEnt8 *)g_BtlInputCue.e;
+        ent = g_BtlInputCue.inputs;
         for (i = n; i > pos; i--) {
             ent[i] = ent[i - 1];
         }
         ch = MsGetChr(id);
         ch->fAA6++;
-        ent = (GsEnt8 *)&g_BtlInputCue.e[pos];
+        ent = &g_BtlInputCue.inputs[pos];
         ent->f4 = a;
         ent->id = id;
         ent->f2 = b;
@@ -368,7 +368,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
         if (c == 0) {
             ch->params.ctb = 0;
         }
-        g_BtlInputCue.id = n + 1;
+        g_BtlInputCue.commands.inputCount = n + 1;
         return -1;
     }
     return 0;
@@ -384,8 +384,8 @@ GsEnt8 *MsGetInputCue(void)
 
 int MsDeleteInputCue(int id, int idx, int a2, int flag)
 {
-    Ent3174A0 *tbl = g_BtlInputCue.e;
-    int n = g_BtlInputCue.id;
+    GsEnt8 *tbl = g_BtlInputCue.inputs;
+    int n = g_BtlInputCue.commands.inputCount;
     if (n > 0 && idx != 0xFF) {
         int act = 0;
         BtlChr *chr = MsGetChr(id);
@@ -394,7 +394,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
         int deleted;
 
         for (i = 0, dst = 0, deleted = 0; i < n; i++) {
-            if (i == idx && tbl[i].b0 == id && (i != chr->fAA4 || flag == 0)) {
+            if (i == idx && tbl[i].id == id && (i != chr->fAA4 || flag == 0)) {
                 if (i == chr->fAA4) {
                     chr->fAA4 = 0xFF;
                 }
@@ -404,7 +404,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
                 MsDefenseEndProcess();
                 MsCheckStatusAfterInput();
                 MsCheckLimitUp(id, chr);
-                if (tbl[i].b1 == 0) {
+                if (tbl[i].sub == 0) {
                     chr->params.ctb += MsGetNextCTB(chr, chr->fAA8, chr->params.statusTurns[BTL_HASTE], chr->params.statusTurns[BTL_SLOW]);
                     MsCheckStatusAfterAction(id, chr);
                     MsUseChrMpLimit(id);
@@ -443,12 +443,12 @@ int MsCleanInputCue(int a, int b) {
 
 int MsExeInputCue(int id, int v) {
     int r = 0;
-    if (g_BtlInputCue.id > 0) {
+    if (g_BtlInputCue.commands.inputCount > 0) {
         BtlChr *c = MsGetChr(id);
         if (c->fAA4 != 0xFF) {
-            Ent3174A0 *e = &g_BtlInputCue.e[c->fAA4];
-            if (e->b0 == id) {
-                e->b3 = v;
+            GsEnt8 *e = &g_BtlInputCue.inputs[c->fAA4];
+            if (e->id == id) {
+                e->f3 = v;
                 r = 1;
             }
         }
@@ -458,12 +458,12 @@ int MsExeInputCue(int id, int v) {
 
 int MsCheckTurnInputCue(int id) {
     int r = 0;
-    if (g_BtlInputCue.id > 0) {
+    if (g_BtlInputCue.commands.inputCount > 0) {
         BtlChr *c = MsGetChr(id);
         if (c->fAA4 != 0xFF) {
-            Ent3174A0 *e = &g_BtlInputCue.e[c->fAA4];
-            if (e->b0 == id) {
-                r = e->b2 != 0;
+            GsEnt8 *e = &g_BtlInputCue.inputs[c->fAA4];
+            if (e->id == id) {
+                r = e->f2 != 0;
             }
         }
     }

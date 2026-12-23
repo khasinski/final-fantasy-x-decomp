@@ -311,7 +311,6 @@ W11File *func_002ED670(const char *file, const char *mode); /* fopen */
 struct W11File;
 int func_002ED128(struct W11File *fp);
 /* GIF packet helpers of c_1921B8 (R2Pkt = DMA packet being built) */
-typedef struct R2DbgWork { u8 pad0[0x174]; char dir[1]; } R2DbgWork; /* DEBT(NAME): only the members used so far */
 void rcPacketDataInit(R2Pkt *pkt);
 void rcPacketDataOpenAdr(R2Pkt *pkt, void *buf);
 int rcPacketDataCloseAdr(R2Pkt *pkt);
@@ -322,8 +321,6 @@ void rcbgPalInit(RcPaletteAnimation *p);
 void rcbgPalFini(RcPaletteAnimation *p);
 void *Sg_MemGetTmp(s32 size);
 extern char g_RcbgMapIdPathFmt[];
-/* debug work area; its pointer is kept at the fixed address 0x02000088 (devkit memory above the 32 MB of retail RAM) */
-#define R2_DBGWORK (*(struct R2DbgWork **)0x02000088)
 void rcbgLayerInit(W3Voice *v);
 /* frame-animation block at W3Voice+0x90 (0x20 bytes, cleared by rcbgAnimeInit) */
 void rcbgAnimeSetDataCnt(R2Anim *a, int n);

@@ -426,16 +426,9 @@ extern char g_HddCopySrcFileName[];
 extern char g_HddPathJoinSlashFmt[];
 extern char g_HddPathJoinFmt[];
 
-typedef struct {
-    s32 w00;
-    s32 mode;
-    u8 pad08[0x38];
-    char name[0x110];
-} HddDent;
-
 int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
 {
-    HddDent dent;
+    DirEnt dent;
     int fd;
     int n;
     int i;
@@ -462,7 +455,7 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
     list = (DirListEnt *)user_malloc(n * sizeof(DirListEnt), 10, g_HddCopySrcFileName, 0x480);
     n = 0;
     while (sceDread(fd, &dent) > 0) {
-        list[n].is_dir = dent.mode & 0x20;
+        list[n].is_dir = dent.attr & 0x20;
         for (i = 0; ; i++) {
             list[n].name[i] = dent.name[i];
             if (dent.name[i] == 0) {
@@ -969,7 +962,7 @@ int hdd_CountDirMode0BySize(char *path, int mode)
         return 0;
     }
     while (sceDread(fd, &ent) > 0) {
-        if (ent.w0 == 0 && ent.size == mode) {
+        if (ent.mode == 0 && ent.size == mode) {
             n++;
         }
     }

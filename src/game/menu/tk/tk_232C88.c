@@ -55,9 +55,9 @@ void MenuNameEntry_LoadLayout(void)
     TkMn2GetCommonPlate(&g_TkMenuNameEntrySidePlate, g_TkMenuNameEntrySeqRectFchplt, g_TkMenuNameEntrySeqColFchplt, g_TkMenuNameEntrySeqColFchplt, 0xDA, 0xDB);
     TkMn2GetCommonPlate(&g_TkMenuNameEntryFramePlate, g_TkMenuNameEntrySeqRectNmfwnd, g_TkMenuNameEntrySeqColNmfwnd0, g_TkMenuNameEntrySeqColNmfwnd1, 0, 0);
     TkMn2GetCommonPlate(&g_TkMenuNameEntryKeyUsePlate, g_TkMenuNameEntrySeqRectNmnplt, g_TkMenuNameEntrySeqColNmnplt, g_TkMenuNameEntrySeqColNmnplt, 0, 0);
-    g_TkMenuNameEntrySideNameStepY = V5_TkMn2SeqGetNum_int(g_TkMenuNameEntrySeqNumFchplt);
-    g_TkMenuNameEntryKeyColWidth = V5_TkMn2SeqGetNum_int(g_TkMenuNameEntrySeqNumName1);
-    g_TkMenuNameEntryKeyRowHeight = V5_TkMn2SeqGetNum_int(g_TkMenuNameEntrySeqNumName2);
+    g_TkMenuNameEntrySideNameStepY = TkMn2SeqGetNum(g_TkMenuNameEntrySeqNumFchplt);
+    g_TkMenuNameEntryKeyColWidth = TkMn2SeqGetNum(g_TkMenuNameEntrySeqNumName1);
+    g_TkMenuNameEntryKeyRowHeight = TkMn2SeqGetNum(g_TkMenuNameEntrySeqNumName2);
     g_TkMenuNameEntryKeyUseColor = TkMn2SeqGetColor(g_TkMenuNameEntrySeqColNmline);
     TkMn2SeqGetPos(g_TkMenuNameEntrySeqPosNface, g_TkMenuNameEntryFacePos);
     TkMn2SeqGetPos(g_TkMenuNameEntrySeqPosFchfont, &g_TkMenuNameEntrySideNamePos);

@@ -60,8 +60,8 @@ extern R7Blk20 g_SceDmaEnv;
 /* IOP RPC client (libcdvd): sceSifCallRpc and helpers */
 void sceSifWriteBackDCache(void *addr, int size);
 int _sceCd_scmd_prechk(int cmd);
-int DIntr(void); /* DEBT(TYPE): DI wrapper, returns the old status */
-void EIntr(void);
+int DIntr(void); /* disables interrupts, returns 1 if they were enabled */
+int EIntr(void); /* enables interrupts, returns 1 if they were enabled before */
 extern int g_SceCdSCmdRecvBuf[];
 extern SifClientData g_SceCdSCmdClient;
 extern int g_SceCdMmodeSendBuf;
@@ -75,17 +75,11 @@ int scePrintf(const char *fmt, ...);
 
 
 /* libcdvd read request (sent with sceSifCallRpc, 0x18 bytes) */
-typedef struct R7CdMode {
-    u8 trycount;
-    u8 spindlctrl;
-    u8 datapattern;
-} R7CdMode;
-
 typedef struct R7CdRead {
     int lbn;
     int sectors;
     void *buf;
-    R7CdMode mode;
+    sceCdRMode mode;
     u8 pad0F;
     void *p10;
     void *p14;
@@ -108,12 +102,6 @@ void _sceCd_cd_read_intr(volatile void *data); /* volatile: SIF RPC end-callback
 
 extern int g_SceFsIobSema;
 extern int g_SceFsSemaSlotsSema;
-
-/* DEBT(NAME): thread argument of TkBGThreadEntry */
-typedef struct R7Thr {
-    u8 pad00[0x20];
-    int idx;
-} R7Thr;
 
 void op_rt_m(void *a, void *b, void *c, void *d);
 void op_rt_m_xyz(void *a, void *b, void *c, void *d);
@@ -152,11 +140,5 @@ extern float g_LibmKernelTanfT[]; /* __kernel_tanf T[13] */
 extern float g_LibmAtanfHi[]; /* atanf: atanhi[4] */
 extern float g_LibmAtanfLo[]; /* atanlo[4] */
 extern float g_LibmAtanfCoef[]; /* aT[11] */
-
-/* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_EIntr_INT EE_PROTO(int (*)(void), EIntr)
-
-/* DEBT(TYPE): soft-double libcall takes raw double bits in general-purpose argument registers. */
-#define CALL_func_002EC198_BITS EE_PROTO(int (*)(s64, s64), func_002EC198)
 
 #endif

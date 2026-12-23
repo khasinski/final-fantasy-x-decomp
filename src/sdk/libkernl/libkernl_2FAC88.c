@@ -525,7 +525,7 @@ void sceSifExecRequest(SifServeData *sd) {
     } else {
         pkt = _sceRpcGetFPacket(&g_SifRpcState);
     }
-    CALL_EIntr_INT();
+    EIntr();
     {
         SifClientData *client = sd->client;
         pkt->data.call.command = SIF_RPC_CALL;

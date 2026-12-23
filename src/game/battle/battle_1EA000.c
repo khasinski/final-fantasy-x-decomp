@@ -374,7 +374,7 @@ int MsSearchScriptTarget(int id, int a, int b, int c, int d, int e)
 {
     int out;
     int m = MsGetChrBit(id, b, 0, 1);
-    int r = MsActTargetSearch_int(id, b, c, d, 4, e, 0, &out);
+    int r = MsActTargetSearch(id, b, c, d, 4, e, 0, &out);
 
     MsSetChrTarget(id, MsGetSameTarget(id, m, r, a));
     return out;
@@ -1471,7 +1471,7 @@ int Native_70c9_btlSoundEffect3(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     int r = 0;
 
     if (i >= 0) {
-        r = MsChrSePlayUnhasted_i(i, key);
+        r = MsChrSePlayUnhasted(i, key);
     }
     return r;
 }
@@ -1518,7 +1518,7 @@ int Native_70cb_btlRegSoundEffect3(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     int r = 0;
 
     if (i >= 0) {
-        r = MsRegSEplay3_i(i, key);
+        r = MsRegSEplay3(i, key);
     }
     return r;
 }

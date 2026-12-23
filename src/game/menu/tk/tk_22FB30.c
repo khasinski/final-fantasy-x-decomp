@@ -425,7 +425,7 @@ void MenuLimit_WindowDraw(Task *t)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     if (t->data.learn.active != 0) {
         TkMn2DrawRectPlate(&g_TkMenuLimitWindowPlate);
         scratch.text = TkMn2GetCommandName(e->id);
@@ -788,7 +788,7 @@ void MenuLimit_Draw(void)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     TkMn2DrawChrStatusPlate(g_TkMenuLimitIconPos[0], g_TkMenuLimitIconPos[1], k);
     DrawLimitPageOverDrive(g_TkMenuLimitPageRect[0], g_TkMenuLimitPageRect[1], k);
     TkMn2DrawKickSyncPacket();

@@ -1061,7 +1061,7 @@ void *TOGetSeqBattleAdrs(void)
 
 void TOSwapInternationalEnvInit(int a)
 {
-    MsSetSaveConfigEnglish_void(a);
+    MsSetSaveConfigEnglish(a);
     g_TOSwapEnvNBState = 0;
     switch (a) {
     case 1:
@@ -1255,7 +1255,7 @@ int TOGetMenuLangFileGroup(void)
 
 void TOSwapInternationalEnvInitMenu(int a)
 {
-    MsSetSaveConfigEnglish_void(a);
+    MsSetSaveConfigEnglish(a);
     g_TOSwapEnvMenuState = 0;
     switch (a) {
     case 1:

@@ -840,7 +840,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x2000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         if (sub->characterId < 8) {
             pc = opusJumpAt(pc, 1);
         } else {
@@ -908,7 +908,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x6000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         idx = opus_get_chr_status_index(owu_chr_hd[sub->characterId], 0, 0);
         re = &owu_chr_status[idx];
         if (re->statusFlags & OP_STATUS_STONE) {

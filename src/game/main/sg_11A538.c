@@ -437,7 +437,7 @@ void Sg_MainInit(void) {
     sceDmaReset(1);
     MsBattleMemInit();
     MsDebugInfoRead();
-    temp_16 = ((CALL_FFXGetVideoMode_INT() ^ 1) != 0) ? 2 : 3;
+    temp_16 = FFXGetVideoMode() != 1 ? 2 : 3;
     sceGsResetGraph(0, 1, temp_16, 0);
     sceGsResetPath();
     dmaGif = sceDmaGetChan(2);

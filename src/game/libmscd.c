@@ -387,8 +387,7 @@ typedef struct {
 
 extern Mode1631F0 g_CdReadMode;
 extern s32 g_CdReadRetryCount;
-struct R7CdMode;
-int sceCdRead(int lbn, int sectors, void *buf, struct R7CdMode *mode);
+int sceCdRead(int lbn, int sectors, void *buf, sceCdRMode *mode);
 
 int CdReadDirect(int a0, int a1, void *a2, void *a3)
 {
@@ -440,7 +439,7 @@ int CdWaitDisc(void)
                     sa_read_flag_init();
                     s = cd_module_file_sector(1, 1);
                     FlushCache(0);
-                    if (sceCdRead(s, 1, _mscd_g_CdReadBuffer, (struct R7CdMode *)&_mscd_g_CdDefaultReadMode) == 0) {
+                    if (sceCdRead(s, 1, _mscd_g_CdReadBuffer, (sceCdRMode *)&_mscd_g_CdDefaultReadMode) == 0) {
                         goto next_outer; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                     while ((r = MovieCdGetReadStatus()) != 0) {
@@ -1414,20 +1413,15 @@ void CdSetReadModeSpindle(int v)
     }
 }
 
-typedef struct {
-    u8 pad0;
-    u8 mode;
-} CdWorkMode;
-
 void cd_SetBlockFlag(int v)
 {
     switch (v) {
     case 0:
     default:
-        ((CdWorkMode *)MovieGetCdModeTable())->mode = 1;
+        MovieGetCdModeTable()->spindlctrl = 1;
         break;
     case 1:
-        ((CdWorkMode *)MovieGetCdModeTable())->mode = 0;
+        MovieGetCdModeTable()->spindlctrl = 0;
         break;
     }
 }

@@ -247,7 +247,7 @@ void _iEnableIntc(void);
 void _iDisableIntc(void);
 void _iEnableDmac(void);
 void _iDisableDmac(void);
-int Deci2Call(int num, void *args); /* DEBT(NAME): kernel call dispatcher guess */
+int Deci2Call(int num, void *args); /* EE kernel syscall 0x7C */
 void _sceSDC(int a, int b);
 int kputchar(int c);
 void _sceFsSemInit(void);

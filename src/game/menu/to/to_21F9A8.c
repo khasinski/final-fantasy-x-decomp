@@ -40,9 +40,9 @@ void TOBtlInitActiveChrCursor(void)
 
 void TOBtlCtrlActiveChrCursor(void)
 {
-    g_TOBtlActiveChrCursorAng.ang += 0.10471976f;
-    if (g_TOBtlActiveChrCursorAng.ang > 3.1415927f) {
-        g_TOBtlActiveChrCursorAng.ang -= 6.2831855f;
+    g_TOBtlActiveChrCursorAng[1] += 0.10471976f;
+    if (g_TOBtlActiveChrCursorAng[1] > 3.1415927f) {
+        g_TOBtlActiveChrCursorAng[1] -= 6.2831855f;
     }
 }
 
@@ -55,7 +55,7 @@ void TOBtlDrawActiveChrCursor(int character)
     MsCopyScreenMatrix(g_TOBtlScreenMtx);
     MsCopyCameraMatrix(g_TOBtlCameraMtx);
     sceVu0UnitMatrix(g_TOBtlActiveChrCursorUnitMtx);
-    sceVu0RotMatrix(g_TOBtlActiveChrCursorWorldMtx, g_TOBtlActiveChrCursorUnitMtx, &g_TOBtlActiveChrCursorAng);
+    sceVu0RotMatrix(g_TOBtlActiveChrCursorWorldMtx, g_TOBtlActiveChrCursorUnitMtx, g_TOBtlActiveChrCursorAng);
     sceVu0TransMatrix(g_TOBtlActiveChrCursorWorldMtx, g_TOBtlActiveChrCursorWorldMtx, g_TOBtlActiveChrHeadPos);
     sceVu0MulMatrix(g_TOBtlActiveChrCursorViewMtx, g_TOBtlCameraMtx, g_TOBtlActiveChrCursorWorldMtx);
     sceVu0MulMatrix(g_TOBtlActiveChrCursorScreenMtx, g_TOBtlScreenMtx, g_TOBtlActiveChrCursorViewMtx);

@@ -11,7 +11,7 @@ extern int g_MovieFrameNo;
 
 extern int g_MovieDispMode;
 
-extern u8 g_MovieCdModeTable[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern sceCdRMode g_MovieCdModeTable; /* read mode of the movie stream */
 
 extern struct MovWork *g_MovieDecodeWork;
 
@@ -211,11 +211,11 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large obje
 
 extern Sys597F00 g_YiRenderWork;
 
-extern u8 g_YiColorScale[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern float g_YiColorScale[4]; /* vector, set and read with sceVu0CopyVector */
 
-extern u8 g_YiColorShift[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern float g_YiColorShift[4]; /* vector, set and read with sceVu0CopyVector */
 
-extern u8 g_YiFogCoef[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern float g_YiFogCoef[4]; /* vector, read with sceVu0CopyVector */
 
 extern int g_SgVCount;
 
@@ -227,7 +227,7 @@ extern sptr g_MovieWorkBase;
 
 extern int D_00307F2C;
 
-extern u8 g_RcbgWorldMatrix[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern float g_RcbgWorldMatrix[16];
 
 void rcefObjClearMode(RcefObj *o);
 
@@ -241,11 +241,6 @@ extern SgDBuffDc *g_YiGsPrintDbuff;
 
 extern int D_0030E9E4;
 
-typedef struct Q3Link { /* DEBT(NAME): guessed: node with a link at 0x14 */
-    u8 pad_00[0x14];
-    struct Q3Link *link14;
-} Q3Link;
-
 extern int g_MsScreenWidth;
 
 extern int g_MsScreenHeight;
@@ -256,7 +251,7 @@ extern char g_CdSrcFileName[]; /* "libmscd.c" */
 
 extern char g_CdAssertDvdModeOnlyPcLoad[]; /* assert text "PCload  DVD MODE ONLY" */
 
-extern u8 g_SaReadBuf[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern u8 g_SaReadBuf[0x4000]; /* stack for the completion callback, see sa_read_callback */
 
 extern int D_0030D414;
 
@@ -302,13 +297,6 @@ extern TexAnimSlot D_0078D898[64];
 extern Rec597490 D_00597490[];
 
 extern s8 g_HddInstallInfo;
-
-typedef struct Q3Tab { /* DEBT(NAME): table of words indexed by a halfword at 6 */
-    u8 pad_00[6];
-    s16 idx;
-    u8 pad_08[4];
-    int *tab;
-} Q3Tab;
 
 extern char g_YiMemorySrcFileName[]; /* "yiMemory.c", source file name handed to the allocator */
 
@@ -423,12 +411,6 @@ void yiRender_resetobj(Sys597F00 *s);
 
 extern u8 g_YiImageEmptyName;
 
-typedef struct Obj190E38 { /* DEBT(NAME): named after its chunk */
-    u8 pad_00[0x14];
-    s32 w14;
-    u8 pad_18[8];
-} Obj190E38;
-
 
 typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, only these words are known */
     u8 pad_00000[0x10100];
@@ -518,11 +500,6 @@ extern S58FE54 *g_MovieWork;
 
 extern char g_MovieSyncWaitMsg[]; /* "SYNC WAIT !!!" */
 
-typedef struct Obj190E70 { /* DEBT(NAME): named after its chunk; owns a buffer at 0xC */
-    u8 pad_00[0xC];
-    void *buf;
-} Obj190E70;
-
 
 extern int g_MovieMode;
 
@@ -551,13 +528,6 @@ extern char g_RcdtParseSrcFileName[]; /* "rcdtParse.c", source file name handed 
 extern char g_RcfxParticleSrcName[]; /* "rcfxParticle.c", source file name handed to the allocator */
 
 extern char g_RcfxDampSrcName[]; /* "rcfxDamp.c", source file name handed to the allocator */
-
-typedef struct Obj199038 { /* DEBT(NAME): named after its chunk; 0x120 bytes */
-    s32 w00;
-    u8 pad_04[0xF8];
-    float fFC;
-    u8 pad_100[0x20];
-} Obj199038;
 
 extern char g_RcfxWindSrcName[]; /* "rcfxWind.c", source file name handed to the allocator */
 

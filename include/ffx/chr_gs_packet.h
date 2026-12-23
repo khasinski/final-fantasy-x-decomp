@@ -152,9 +152,9 @@ void Atel_CalcSpline3(float *out, ScriptSpline *path, float f); /* same as q1.h 
 int Math_InRadius(float w, float x, float y, float z);
 float Math_WrapAngle(float a);
 float Math_MinAbs(float a, float b);
-void Atel_SetSpriteColor(int v, int b, int c, int d); /* DEBT(TYPE): asm (c_14C478); argument roles unknown */
+void Atel_SetSpriteColor(int i, int r, int g, int b);
 
-void Math_PolarToVector(float *out, float a, float b, float c); /* DEBT(TYPE): asm, argument roles from the caller */
+void Math_PolarToVector(float *out, float a, float b, float c);
 
 float sqrtf(float x); /* libm, linked at 0x2E9708 */
 void Script_GetWorkerPos(int id, float *px, float *py, float *pz);

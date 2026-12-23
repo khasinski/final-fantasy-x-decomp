@@ -114,8 +114,6 @@ extern V5Proc g_TkMenuWShopProcs, g_TkMenuIShopProcs;
 
 /* call a void(void) function through an int-returning type (caller compiled against an int prototype) */
 #define V5_INT0(f) EE_PROTO(int (*)(void), f) /* DEBT(TYPE) */
-#define V5_TkMn2SeqGetNum_int(n) (EE_PROTO(int (*)(const void *), TkMn2SeqGetNum)(n)) /* DEBT(TYPE): defined returning s16, these callers were compiled against int */
-#define V5_TkMn2DrawInitPacket_void() (EE_PROTO(void (*)(void), TkMn2DrawInitPacket)()) /* DEBT(TYPE): funcs.h declares int, this caller uses it as void */
 
 /* resource tables filled by the loaders (TkMn2GetStatusPos, TkMn2GetWShopPos, TkMn2GetIShopPos, ...) */
 extern char g_TkMn2WShopSeqRectWshplt[], g_TkMn2WShopSeqRectWshscrol[], g_TkMn2WShopSeqRectWgokei[], g_TkMn2WShopSeqRectWgokeiw[], g_TkMn2WShopSeqRectGomojiplt2[], g_TkMn2WShopSeqRectWmojiplt1[], g_TkMn2WShopSeqRectWmojiplt2[], g_TkMn2WShopSeqPosWshnmplt[], g_TkMn2WShopSeqPosWshnm[], g_TkMn2WShopSeqPosWsobipplt[], g_TkMn2WShopSeqPosWabplt[], g_TkMn2WShopSeqPosWshabplt[], g_TkMn2WShopSeqPosWgokeiw[], g_TkMn2WShopSeqPosWsobiplt[], g_TkMn2WShopSeqPosGomojiplt2[], g_TkMn2WShopSeqPosWgilshape1[], g_TkMn2WShopSeqPosWgilshape2[], g_TkMn2WShopSeqPosWgil1[], g_TkMn2WShopSeqPosWgil2[], g_TkMn2WShopSeqColWgokeiw[], g_TkMn2WShopSeqColWgilshape1[], g_TkMn2WShopSeqColWgilshape2[], g_TkMn2WShopSeqColWshplt1[], g_TkMn2WShopSeqColWshplt2[], g_TkMn2WShopSeqColMssgwind0[], g_TkMn2WShopSeqColMssgwind1[];

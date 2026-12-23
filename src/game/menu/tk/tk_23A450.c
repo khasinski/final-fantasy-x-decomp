@@ -491,7 +491,7 @@ void MenuIShop_BuyListDraw(Task *t)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     list = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
     TkMn2DrawCommonWindow(&g_TkMn2IShopBuyListPlate);
     EE_PROTO(int (*)(int, int, int), TkMn2DrawSheetCellPlateShade)(g_TkMn2IShopMojiPlate1Rect[0], g_TkMn2IShopMojiPlate1Rect[1], 9);
@@ -633,7 +633,7 @@ void MenuIShop_DrawSellWindow(Task *t)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
     y = g_TkMenuIShopRowPairPos[1];
     if (t->firstRow == t->targetRow) {

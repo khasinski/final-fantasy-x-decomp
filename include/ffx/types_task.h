@@ -218,7 +218,7 @@ typedef struct W3Obj { /* returned by Yn_SeaGetWork; 0xE8+ bytes */
 typedef struct R2AnimFrame {
     u8 cell;
     u8 time;
-    u16 h2;
+    s8 x, y;        /* offset of the layer, see rcbgLayerDraw */
 } R2AnimFrame;
 
 typedef struct R2Anim {

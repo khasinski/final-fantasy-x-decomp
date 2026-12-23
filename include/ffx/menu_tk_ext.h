@@ -71,7 +71,6 @@ void TOSwapInternationalEnvInitMenu(int a);
 int TOSwapInternationalEnvExecMenu(void);
 void TOClearAllEntries(void);
 
-/* DEBT(TYPE): prototypes inferred from call sites only */
 extern s16 g_TOChrPlateWidth;
 extern s32 g_TOChrPlateColor0;
 extern s32 g_TOChrPlateColor1;
@@ -113,7 +112,6 @@ void TkMenuMainFreeWindowGroup(int a);
 /* DEBT(TYPE): same situation as PLAY_SE for TMn2SetStatusBGDiff, which is defined void in c_228AD8.c */
 #define SET_ANGLE_I(v) EE_PROTO(int (*)(int), TMn2SetStatusBGDiff)(v)
 
-/* DEBT(TYPE): prototypes inferred from the call sites of TkMn2ArmsRefreshArms only */
 int AtelGetTotalActorNumber2(void);
 Chr *TkCh_Allocate(int id);
 void TkCh_BindToElem(int a, Chr *b, Chr *c, int d, int e);

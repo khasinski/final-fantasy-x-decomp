@@ -380,7 +380,7 @@ void MenuKaizou_Draw(Task *t)
     s16 y;
 
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     TkMenuGetCurrentPlayer();
     y = g_TkMenuKaizouRowsPos.y;
     if (t->firstRow == t->targetRow) {
@@ -534,7 +534,7 @@ void DrawGearCustomizationMenu(Task *t)
     int y;
 
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     slot = base + t->selection * 4;
     if (slot[3] != 0xFF) {
         BattleUpgrade *tbl = &TkMn2GetKaizou()[slot[3]];

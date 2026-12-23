@@ -42,13 +42,13 @@ void pppDrawFilterCon2(void);
 void pppDrawFilterDes(void);
 void pppDrawFilterPacketFinalDraw(void *packet, void *unused);
 void KeThVtx_DetachChildren(KeThVtx *vertex, int flags);
-KeThBP *KeThResHd_BPAlloc(Pool *pool); /* DEBT(NAME): pool alloc */
-void KeThResHd_Init(Pool *pool, u8 count, u8 size); /* DEBT(NAME): pool init */
+KeThBP *KeThResHd_BPAlloc(Pool *pool); /* takes a node from the free list */
+void KeThResHd_Init(Pool *pool, u8 count, u8 size);
 void KeThCp_Init(Pair *p);
 void KeRandSeedStep(void);
 void KeVu0GetDist(Vec4 *a, Vec4 *b);
-u16 KeIdPoolAlloc(IdPool *pool); /* DEBT(NAME): id alloc */
-void KeIdPoolInit(IdPool *pool, u16 *next, u16 count); /* DEBT(NAME): id pool init */
+u16 KeIdPoolAlloc(IdPool *pool); /* 0xFFFF if no id is free */
+void KeIdPoolInit(IdPool *pool, u16 *next, u16 count);
 void pppKeThDes(void);
 void pppKeThPathCon(ScriptWork *base, T6_PrEnt *ctx);
 void pppKeThResCon(ScriptWork *base, T6_PrEnt *ctx);
@@ -305,8 +305,8 @@ void KeLnsScaleOt_Draw(void *context, int index, int frame);
 void op_oef2_sound_cue_loop(void);
 void opus_draw_on(IdList *o, s16 id); /* id list add */
 void opus_draw_off(IdList *o, s16 id); /* id list remove */
-/* DEBT(TYPE): script callers reserve v0 after the dispatch. */
-void opu_code_name_print(void *thread, u16 *pc);
+/* Declared int, as its callers show, but it returns no value. */
+int opu_code_name_print(void *thread, u16 *pc);
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey);
 void opu_et_oef2_free(struct Oef2Hdr *a);
 void op_et_monster_free(Chr *key);
@@ -592,7 +592,7 @@ void *op_shape_draw(OpShapePacket *shape, ShapeDrawParams *draw);
 void op_shape_tex0_set_range(ShapeAnimation *address, s64 value, int first, int last);
 void op_shape_tex0_set_uv_range(ShapeAnimation *a, s32 b, s32 c, s32 d, s32 e);
 void TkSetVsyncHandler(void (*fn)(void));
-void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info); /* DEBT(TYPE): asm reads (int a, int b); C callers c_2D2F20.c:64 pass 3 */
+void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info);
 void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info);
 void Pad_InitWork(s32 a, s32 b);
 void VsyncHandler(void);

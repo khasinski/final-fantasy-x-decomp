@@ -6,7 +6,6 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-/* DEBT(NAME): menu list view; the byte index selects a one-based halfword entry. */
 int TkMn2IsLastAbilitySlotFree(SaveEquipment *equipment);
 
 #ifndef SYS_TBL
@@ -66,9 +65,7 @@ int MenuShop_WeaponPrice(SaveEquipment *w);
 void TODapsPrintf(char *fmt, ...);
 s32 Get_g_AtelShopRatio(void);
 
-/* DEBT(NAME): two floats, the second one is an angle kept in [-pi, pi] */
-typedef struct R5Ang { float f0; float ang; } R5Ang;
-extern R5Ang g_TOBtlActiveChrCursorAng;
+extern float g_TOBtlActiveChrCursorAng[4]; /* rotation for sceVu0RotMatrix; only the y angle is used, kept in [-pi, pi] */
 extern u16 g_TkMn2StatusWeaponMesTextOfs[];
 extern u16 g_TkMn2StatusWeaponMesPlateShifted[];
 extern u16 g_TkMn2StatusWeaponMesPlate[];

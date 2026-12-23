@@ -64,8 +64,8 @@ R2AnimFrame *rcbgAnimeGetFrame(R2Anim *a, int i) {
     return 0;
 }
 
-int *rcbgAnimeGetCurrent(Q3Tab *t) {
-    return &t->tab[t->idx];
+R2AnimFrame *rcbgAnimeGetCurrent(R2Anim *a) {
+    return &a->frames[a->cur];
 }
 
 void rcbgDebugInitStub(void) {
@@ -973,7 +973,7 @@ void rcbgLayerDraw(W3Voice *v, int mode)
 {
     float rect[8];
     W3Pool *pool;
-    s8 *off;
+    R2AnimFrame *off;
 
     if (g_pMainWork != 0 && g_pMainWork->core != 0) {
         register W3Core *p __asm__("$5") = g_pMainWork->core;
@@ -981,7 +981,7 @@ void rcbgLayerDraw(W3Voice *v, int mode)
     } else {
         pool = 0;
     }
-    off = (s8 *)rcbgAnimeGetCurrent((Q3Tab *)&v->sub90);
+    off = rcbgAnimeGetCurrent(&v->sub90);
     rect[0] = (float)v->i0C - (float)pool->i5C * (float)v->i2C * (1.0f / 256.0f);
     rect[1] = (float)v->i10 - (float)pool->i60 * (float)v->i30 * (1.0f / 256.0f);
     rect[2] = (float)v->i04;
@@ -991,8 +991,8 @@ void rcbgLayerDraw(W3Voice *v, int mode)
     rect[6] = (float)v->i04;
     rect[7] = (float)v->i08;
     if (off != 0) {
-        rect[0] += (float)off[2];
-        rect[1] += (float)off[3];
+        rect[0] += (float)off->x;
+        rect[1] += (float)off->y;
     }
     if (pool->i100 == 0) {
         rect[1] *= 2.0f;

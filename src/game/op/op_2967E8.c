@@ -65,7 +65,7 @@ extern char g_OpuCodeNamePartCharaScaleMsg[];
 extern char g_OpuCodeNameMotionIdleMsg[];
 extern char g_OpuCodeNameMotionIdleDeathMsg[];
 
-void opu_code_name_print(void *thread, u16 *pc)
+int opu_code_name_print(void *thread, u16 *pc)
 {
     int low;
     int mid;
@@ -84,119 +84,120 @@ void opu_code_name_print(void *thread, u16 *pc)
             switch (hi) {
             case 0x1000:
                 DebugPrintf(g_OpuCodeNameVpEnCenterMsg);
-                return;
+                NO_RESULT;
             case 0x2000:
                 DebugPrintf(g_OpuCodeNameVpEnAllMsg);
-                return;
+                NO_RESULT;
             case 0x3000:
                 DebugPrintf(g_OpuCodeNameVpEnBaseMsg);
-                return;
+                NO_RESULT;
             case 0x5000:
                 DebugPrintf(g_OpuCodeNameVpEnAllExMsg);
-                return;
+                NO_RESULT;
             }
         case 0x48:
             switch (hi) {
             case 0x3000:
                 DebugPrintf(g_OpuCodeNameEnMoveOnMsg);
-                return;
+                NO_RESULT;
             case 0x4000:
                 DebugPrintf(g_OpuCodeNameEnMoveOffMsg);
-                return;
+                NO_RESULT;
             case 0x5000:
                 DebugPrintf(g_OpuCodeNameEnMoveBaseMsg);
-                return;
+                NO_RESULT;
             case 0x6000:
                 DebugPrintf(g_OpuCodeNameMoveNormalTargetMsg);
-                return;
+                NO_RESULT;
             case 0x7000:
                 DebugPrintf(g_OpuCodeNameMoveNormalBaseMsg);
-                return;
+                NO_RESULT;
             }
         case 0x72:
             switch (hi) {
             case 0x3000:
                 DebugPrintf(g_OpuCodeNameREnNormalMsg);
-                return;
+                NO_RESULT;
             case 0x4000:
                 DebugPrintf(g_OpuCodeNameREnAllGwMsg);
-                return;
+                NO_RESULT;
             case 0x6000:
                 DebugPrintf(g_OpuCodeNameREnBaseGwMsg);
-                return;
+                NO_RESULT;
             }
         case 0x8C:
             switch (hi) {
             case 0x0000:
                 DebugPrintf(g_OpuCodeNameVpYGroundMsg);
-                return;
+                NO_RESULT;
             case 0x4000:
                 DebugPrintf(g_OpuCodeNameVpYFlyMsg);
-                return;
+                NO_RESULT;
             case 0x6000:
                 DebugPrintf(g_OpuCodeNameVpMapCenterMsg);
-                return;
+                NO_RESULT;
             }
         case 0x8E:
             switch (hi) {
             case 0x0000:
                 DebugPrintf(g_OpuCodeNamePyBleGroundMsg);
-                return;
+                NO_RESULT;
             case 0x1000:
                 DebugPrintf(g_OpuCodeNamePyBgeGroundMsg);
-                return;
+                NO_RESULT;
             }
         case 0xA1:
             switch (hi) {
             case 0x1000:
             case 0x2000:
                 DebugPrintf(g_OpuCodeNameEffectMsg);
-                return;
+                NO_RESULT;
             case 0x3000:
                 DebugPrintf(g_OpuCodeNameEnNoMoveJMsg);
-                return;
+                NO_RESULT;
             case 0x4000:
                 DebugPrintf(g_OpuCodeNameEnNoJumpJMsg);
-                return;
+                NO_RESULT;
             }
         case 0x1E:
             if (mid == 0x200) {
                 DebugPrintf(g_OpuCodeNameSloopDamagecMsg);
-                return;
+                NO_RESULT;
             }
         case 0x22:
         case 0x97:
             DebugPrintf(g_OpuCodeNameDamageMsg);
-            return;
+            NO_RESULT;
         case 0x35:
             DebugPrintf(g_OpuCodeNameDeathMsg);
-            return;
+            NO_RESULT;
         case 0x4F:
             switch (hi) {
             case 0x0000:
                 DebugPrintf(g_OpuCodeNamePrimOvlAreaMsg);
-                return;
+                NO_RESULT;
             case 0x1000:
                 DebugPrintf(g_OpuCodeNamePrimOvlAreaOffMsg);
-                return;
+                NO_RESULT;
             }
         case 0xDC:
             switch (hi) {
             case 0x1000:
                 DebugPrintf(g_OpuCodeNamePartCharaScaleMsg);
-                return;
+                NO_RESULT;
             }
         case 0x41:
             switch (hi) {
             case 0x1000:
                 DebugPrintf(g_OpuCodeNameMotionIdleMsg);
-                return;
+                NO_RESULT;
             case 0x2000:
                 DebugPrintf(g_OpuCodeNameMotionIdleDeathMsg);
-                return;
+                NO_RESULT;
             }
         }
     }
+    NO_RESULT;
 }
 
 #include "vu0.h"

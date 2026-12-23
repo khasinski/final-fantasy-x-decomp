@@ -190,7 +190,7 @@ extern char g_TONumberQueueFmt[];
 
 void TOMkpPlainDrawRegs(void);
 
-void MsGetChrTargetPos(int id, s32 *a, s32 *b); /* DEBT(TYPE): defined with a u8 id in c_1B6B40 */
+void MsGetChrTargetPos(int id, s32 *x, s32 *y);
 void TOMkpSetEnvWindowSheet(void);
 void TOMakePktShapeCursor(int kind, int x, int y);
 

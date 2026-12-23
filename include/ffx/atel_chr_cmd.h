@@ -31,7 +31,7 @@ extern char g_SgViewerUserName[];
 void func_2031678(int a);
 extern s32 D_003038E8;
 extern char g_SgMemCheckMcbAssertName[], g_SgMemMcbBrokenFmt[];
-void yiAssert(int a, char *b, char *c, ...); /* DEBT(TYPE): some callers pass a 4th argument, some do not */
+void yiAssert(int cont, char *file, char *fmt, ...);
 typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by Ch_EffectPacketAddRefTag */
 
 void SG_AddMotionGroup(sptr a, int b, int c, int d);
@@ -83,7 +83,16 @@ extern u8 *g_SgDbBufferStart;
 extern char g_SgDbSrcFileName[];
 typedef struct R0Blk32 { V128 a, b; } R0Blk32;
 
-typedef struct R0Sort { u8 pad00[4]; s32 w04; u8 pad08[4]; u8 b0C; } R0Sort; /* DEBT(NAME): record compared by Sg_SymCompare */
+/* Symbol table entry of an ELF32 file (System V ABI). */
+typedef struct Elf32Sym {
+    u32 st_name;
+    u32 st_value;
+    u32 st_size;
+    u8 st_info; /* binding in the high, type in the low four bits */
+    u8 st_other;
+    u16 st_shndx;
+} Elf32Sym;
+enum { ELF_LOCAL_FUNC = 0x02, ELF_GLOBAL_FUNC = 0x12 };
 
 void func_002E9C18(void);
 void Sg_MemSetup(void);
@@ -105,8 +114,5 @@ void TkChangeOwnPriority(int a);
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
 #define CALL_func_002ED0E0_INT EE_PROTO(int (*)(void *, u32), func_002ED0E0)
-
-/* DEBT(TYPE): Sg_MainInit uses an int-returning view of the PAL check. */
-#define CALL_FFXGetVideoMode_INT EE_PROTO(s32 (*)(void), FFXGetVideoMode)
 
 #endif /* FFX_R0_H */

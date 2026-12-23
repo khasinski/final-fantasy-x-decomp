@@ -505,7 +505,6 @@ int AtelRequestMapCamera(ScrBlobQ *a);
 void Atel_FreeLineSignals(Actor *a);
 void Atel_ResetLineTable(Actor *a);
 
-/* DEBT(TYPE): callers use only the side effects; no return-value contract recovered. */
 void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *entry);
 
 void Atel_GetEventActorRot(int id, float *a, float *b, float *c);

@@ -8,29 +8,22 @@
 
 void *Sg_PcReadL(char *filename, void *buf, int offset, int len);
 
-int Sg_SymCompare(R0Sort *a, R0Sort *b)
+int Sg_SymCompare(Elf32Sym *a, Elf32Sym *b)
 {
     int kb = 1;
     int ka = 1;
 
-    if (a->b0C == 2 || a->b0C == 0x12) {
+    if (a->st_info == ELF_LOCAL_FUNC || a->st_info == ELF_GLOBAL_FUNC) {
         ka = 0;
     }
-    if (b->b0C == 2 || b->b0C == 0x12) {
+    if (b->st_info == ELF_LOCAL_FUNC || b->st_info == ELF_GLOBAL_FUNC) {
         kb = 0;
     }
     if (ka != kb) {
         return ka - kb;
     }
-    return b->w04 - a->w04;
+    return b->st_value - a->st_value;
 }
-
-typedef struct {
-    s32 w0;
-    u32 w4;
-    s32 w8;
-    s32 wC;
-} Rec16_119F30;
 
 typedef struct {
     u8 e_ident[16];
@@ -70,12 +63,12 @@ extern char g_SgSymTopCountFmt[];
 extern char g_SgEmptyFuncName[];
 extern s32 g_SgSymFuncStart;
 extern s32 g_SgSymCount;
-extern Rec16_119F30 *g_SgSymTable;
+extern Elf32Sym *g_SgSymTable;
 extern char *g_SgSymStrings;
 
 void *SgMalloc(s32);
 void SgFree(void *h);
-void func_002EF340(void *, s32, s32, int (*)(R0Sort *, R0Sort *));
+void func_002EF340(void *, s32, s32, int (*)(Elf32Sym *, Elf32Sym *));
 
 void Sg_LoadElfSymbols(char *filename)
 {
@@ -125,7 +118,7 @@ void Sg_LoadElfSymbols(char *filename)
         if (shdr[i].sh_type == 2) {
             sym_shdr = &shdr[i];
             num_syms = sym_shdr->sh_size / sym_shdr->sh_entsize;
-            g_SgSymTable = (Rec16_119F30 *)addr;
+            g_SgSymTable = (Elf32Sym *)addr;
             Sg_PcReadL(filename, addr, sym_shdr->sh_offset, sym_shdr->sh_size);
             addr += sym_shdr->sh_size;
             while ((uptr)addr & 0xF) {
@@ -144,7 +137,7 @@ void Sg_LoadElfSymbols(char *filename)
         g_SgSymCount = 0;
         g_SgSymFuncStart = 0;
         for (i = 0; i < num_syms; i++) {
-            if (((R0Sort *)g_SgSymTable)[i].b0C == 2 || ((R0Sort *)g_SgSymTable)[i].b0C == 0x12) {
+            if (g_SgSymTable[i].st_info == ELF_LOCAL_FUNC || g_SgSymTable[i].st_info == ELF_GLOBAL_FUNC) {
                 g_SgSymFuncStart = i;
                 break;
             }
@@ -152,8 +145,8 @@ void Sg_LoadElfSymbols(char *filename)
         i = g_SgSymFuncStart;
         if (i < num_syms) {
             do {
-                u8 info = ((R0Sort *)g_SgSymTable)[i].b0C;
-                if (info == 2 || info == 0x12) {
+                u8 info = g_SgSymTable[i].st_info;
+                if (info == ELF_LOCAL_FUNC || info == ELF_GLOBAL_FUNC) {
                     g_SgSymCount++;
                 } else {
                     break;
@@ -176,7 +169,7 @@ void Sg_LoadElfSymbols(char *filename)
 
 char *Sg_GetFuncName(uptr a)
 {
-    Rec16_119F30 *p;
+    Elf32Sym *p;
     s32 n;
 
     g_SgSymFound = 0;
@@ -186,9 +179,9 @@ char *Sg_GetFuncName(uptr a)
     p = &g_SgSymTable[g_SgSymFuncStart];
     n = g_SgSymCount;
     for (n--; n != -1; n--, p++) {
-        if (a >= p->w4) {
-            g_SgSymFound = (Triple *)p;
-            return g_SgSymStrings + p->w0;
+        if (a >= p->st_value) {
+            g_SgSymFound = p;
+            return g_SgSymStrings + p->st_name;
         }
     }
     return g_SgEmptyFuncName;
@@ -202,7 +195,7 @@ s32 Sg_SymGetAddr(void)
     if (g_SgSymLoaded == 0) {
         return 0;
     }
-    return g_SgSymFound->w4;
+    return g_SgSymFound->st_value;
 }
 
 s32 Sg_SymGetSize(void)
@@ -213,5 +206,5 @@ s32 Sg_SymGetSize(void)
     if (g_SgSymLoaded == 0) {
         return 0;
     }
-    return g_SgSymFound->w8;
+    return g_SgSymFound->st_size;
 }

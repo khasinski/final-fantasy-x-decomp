@@ -137,8 +137,9 @@ void yiAnimInfo_init(YiAnimInfo *info) {
 
 void yiTexSwap_init(S2ClrBig *p) {
     int i, j;
-    p->e[0].w00 = 0;
+    p->count = 0;
     for (i = 0; i < 64; i++) {
+        p->e[i].w00 = 0;
         p->e[i].w04 = 0;
         p->e[i].w08 = 0;
         p->e[i].w0C = 0;
@@ -146,7 +147,6 @@ void yiTexSwap_init(S2ClrBig *p) {
         p->e[i].w14 = 0;
         p->e[i].w18 = 0;
         p->e[i].w1C = 0;
-        p->e[i].w20 = 0;
         for (j = 0; j < 64; j++) {
             p->e[i].in[j].a = 0;
             p->e[i].in[j].b = 0;

@@ -124,7 +124,7 @@ ChrTimView *Ch_TimGetView(ChrTimView *out);
 void func_002EA328(s32 status) __attribute__((noreturn)); /* never returns: the error exit */
 
 /* c_111500 */
-extern Handle *g_CacheSweepList[]; /* DEBT(TYPE): second pointer table of handles, sorted by Cache_SortSweepList */
+extern Handle *g_CacheSweepList[]; /* the handles Cache_SweepBG may move, sorted by Cache_SortSweepList */
 extern char g_CacheAssertModuleName[], g_CacheNotFoundFmt[], g_CacheKindNameMot[], g_CacheAssertEmptyTypeName[], g_CacheKindNameChr[];
 char *ch_create_name(int v);
 void Cache_SortSweepList(int n, int desc);
@@ -136,8 +136,8 @@ void Sg_GsSCISSOR2(int a, int b, int c, int d);
 void Sg_GsSCISSOR(int a, int b, int c, int d);
 void Sg_GsXYZF2(int x, int y);
 
-/* c_11C0B0: heap block helpers (DEBT(TYPE): prototypes inferred from the asm) */
-void *func_002EEFCC(void *dst, const void *source, int count);
+/* src/game/main/mem.c: heap block helpers */
+void *func_002EEFCC(void *dst, const void *source, int count); /* memmove */
 void Sg_MemSetFree(R0Blk *blk);
 void *Sg_MemCache_SlideNextFree(void *mem);
 R0Blk *Sg_MemMergeFree(R0Blk *blk);

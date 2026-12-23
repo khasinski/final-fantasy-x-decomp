@@ -52,11 +52,19 @@ typedef struct W10Pad {
 /* ---- c_2D5180: event flag sets / command queue (module name unknown) ---- */
 
 
-typedef struct W10Cmd {     /* DEBT(NAME): guessed; entry of the 17-slot queue at g_SndClearQueue */
-    s16 id;
-    s16 val;
-    s32 arg;
-} W10Cmd;
+/* Delayed stop of a music or a SEP, see SndExecMusicClearQue. */
+typedef struct SndClearQueEntry {
+    s16 music;      /* for SndMusicClear, -1: stop the SEP */
+    s16 frames;     /* counted down once per call, 0 when done */
+    s32 sep;        /* for SndSepStop */
+} SndClearQueEntry;
+
+/* libcdvd read mode, the last argument of sceCdRead */
+typedef struct sceCdRMode {
+    u8 trycount;
+    u8 spindlctrl;
+    u8 datapattern;
+} sceCdRMode;
 
 typedef struct ThreadParam {    /* EE kernel ThreadParam (sceThreadParam layout) */
     s32 status;
@@ -230,7 +238,7 @@ typedef struct W11Reent {
     W11File __sf[3];
 } W11Reent;
 
-/* DEBT(NAME): ring buffer layout inferred from QueuePeekWriteDone/QueuePeekReadDone */
+/* character ring of the TTY (g_TtyQueue), used by QueueInit, QueuePeekWriteDone and QueuePeekReadDone */
 typedef struct W11Ring {
     int size;
     int count;

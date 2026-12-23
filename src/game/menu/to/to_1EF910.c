@@ -39,7 +39,7 @@ void TODrawKick(void)
 {
     if ((((char *)g_TOPktCursor - (char *)_to_pkt_buf) >> 4) >= 3) {
         FlushCache(0);
-        func_002DA610_int(0, 0);
+        func_002DA610(0, 0);
         sceDmaSend(g_TODmaChannel, _to_pkt_buf);
         func_002DA610(0, 0);
     }

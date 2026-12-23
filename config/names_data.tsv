@@ -4239,7 +4239,7 @@ D_0078BA54	g_SndIopErrorMask	ps2	agent-descr	high	SndSqsIopSoundErrorStatus
 D_0078BA58	g_SndIopSoundStatus	ps2	agent-review	high	copy of SqsReportIopSoundStatus(i), returned by SndSqsReportIopSoundStatus
 D_0078BA98	g_SndPcToActorFoot	ps2	agent-descr	high	SndEventSet/ClearPcToActorFoot
 D_0078BAD8	g_SndNowPlayMusic	ps2	agent-review	high	SndRegist/Get/ClearNowPlayMusic slot, -1 = none
-D_0078BAE0	g_SndClearQueue	ps2	agent-descr	high	W10Cmd clear queue
+D_0078BAE0	g_SndClearQueue	ps2	agent-descr	high	SndClearQueEntry clear queue
 D_0078BB68	g_SndClearQueueCount	ps2	agent-descr	high	queue count
 D_0078BB70	g_SndStandbyState	ps2	agent-review	high	cur/pend of SqsReportStandbyStatus (func_002D5EA8), set by every IOP request (stream start, battle stream, digital mode), not only sep transfer
 D_0078BB80	g_SndShoutStreamState	ps2	agent-descr	high	W10Evt shout stream

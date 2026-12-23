@@ -87,7 +87,7 @@ void SndDataSendStraightStream(void *a, void *b, void *c, int d);
 /* c_15ACC0 */
 extern s8 g_MovieCdReadPending;
 int MovieCdGetReadStatus(void);
-void CdReadSectors(int a, int n, sptr buf, u8 *mode, struct S58FE54 *s);
+void CdReadSectors(int a, int n, sptr buf, sceCdRMode *mode, struct S58FE54 *s);
 int hdd_MovieDiscWait(int a, struct S58FE54 *s);
 int func_206C650(int a, struct S58FE54 *s); /* DEBT(NAME): target outside the main image */
 int hdd_DiskChangedCached(struct S58FE54 *s);
@@ -105,7 +105,7 @@ extern int g_MovieCdReqLsn;
 extern int g_MovieCdLastLsn;
 extern int g_MovieCdReqSectors;
 extern int g_MovieCdLastSectors;
-void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, struct S58FE54 *s); /* DEBT(TYPE) */
+void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, struct S58FE54 *s);
 /* IPU scratchpad layout initialized by IpuInitBlockPointers. */
 typedef struct MovWork {
     u8 *blk[4];
@@ -163,12 +163,16 @@ extern s64 g_HddInstallDone;
 int sceDopen(char *path); /* dopen */
 int sceDread(int fd, void *ent); /* dread */
 int sceDclose(int fd); /* dclose */
-/* DEBT(NAME): directory entry filled by sceDread (iox_dirent_t-like) */
+/* Directory entry filled by sceDread: the iox_dirent_t of the IOP (iop/sdk/hdd/hdd.h), a 0x40-byte status block and the name. */
 typedef struct DirEnt {
-    int w0;
-    u8 pad4[4];
-    int size;
-    u8 padC[0x150 - 0xC];
+    u32 mode;
+    u32 attr;
+    u32 size;
+    u8 ctime[8], atime[8], mtime[8];
+    u32 hisize;
+    u32 private_[6];
+    char name[0x100];
+    u32 unknown;
 } DirEnt;
 
 /* DEBT(TYPE): 20-float backing view; divisors occupy [0..3], output aliases g_YiBattleCenter at [16..19]. */

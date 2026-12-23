@@ -280,16 +280,16 @@ int TOBtlElementLampFlags(int id, int kind)
 
     switch (kind) {
     case 0:
-        r = U3_ID_CALL(MsMenuWeakElement, id);
+        r = MsMenuWeakElement(id);
         break;
     case 1:
-        r = U3_ID_CALL(MsMenuAbsElement, id);
+        r = MsMenuAbsElement(id);
         break;
     case 2:
-        r = U3_ID_CALL(MsMenuInvElement, id);
+        r = MsMenuInvElement(id);
         break;
     case 3:
-        r = U3_ID_CALL(MsMenuHalfElement, id);
+        r = MsMenuHalfElement(id);
         break;
     }
     return r;

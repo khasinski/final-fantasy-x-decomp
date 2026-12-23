@@ -9,7 +9,6 @@
 
 #include "ffx/chr_misc_ext.h"
 
-/* Callees of q0 wrappers not yet declared in funcs.h. DEBT(TYPE): argument counts/types guessed from the callee's register use. */
 void Cache_Clear(void);
 void Cache_ClearFast(void);
 void Sg_MemFree(void *payload, s32 kind);
@@ -147,8 +146,7 @@ extern s32 g_ChrShadowDirElev;
 extern DmaChannel *dmaGif;
 extern sptr D_00580E00;
 extern sptr D_00580E04;
-typedef int Quad __attribute__((mode(TI))); /* DEBT(TYPE): 128-bit value (lq/sq) */
-extern Quad D_00580DF0;
+extern u_long128 D_00580DF0;
 extern s32 g_SgMenuPendingId;
 extern s32 g_SgIdColorBySurface;
 extern s32 g_SgFocusTable[];

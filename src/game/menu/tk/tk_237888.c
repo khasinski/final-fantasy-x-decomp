@@ -354,7 +354,7 @@ void MenuWShop_DrawBuyList(Task *t)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     ids = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
     y = g_TkMn2WShopListOfs.y;
     if (t->firstRow == t->targetRow) {
@@ -484,7 +484,7 @@ void MenuWShop_DrawSellList(Task *t)
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     ids = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
     y = g_TkMn2WShopListOfs.y;
     if (t->firstRow == t->targetRow) {
@@ -629,7 +629,7 @@ void MenuWShop_DrawBuyPanel(Task *t) {
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     TkMn2WeaponBuySellWindow(g_TkMn2WShopPanelPos.x, g_TkMn2WShopPanelPos.y, MENU_SHOP(t)->item, MENU_SHOP(t)->price, MENU_SHOP(t)->gil);
     TkMn2DrawKickSyncPacket();
 }
@@ -742,7 +742,7 @@ void MenuWShop_DrawSellPanel(Task *t) {
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     TkMn2WeaponBuySellWindow(g_TkMn2WShopPanelPos.x, g_TkMn2WShopPanelPos.y, MENU_SHOP(t)->item, -MENU_SHOP(t)->price, MENU_SHOP(t)->gil);
     TkMn2DrawKickSyncPacket();
 }
@@ -1253,7 +1253,7 @@ void TkMenuWShopDrawDebug(void) {
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
-    V5_TkMn2DrawInitPacket_void();
+    TkMn2DrawInitPacket();
     TkMn2DrawKickSyncPacket();
     TkMenuWShopDebugDraw();
 }

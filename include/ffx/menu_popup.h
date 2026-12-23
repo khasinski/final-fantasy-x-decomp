@@ -21,13 +21,7 @@ typedef struct U3Box {
 extern U3Box g_TkMn2LimitPageSummonGaugePlate;
 void BtlEnd_BuildList(void);
 
-/* DEBT(TYPE): funcs.h declares func_002DA610 void; TODrawKick was compiled against an int-returning prototype */
-#define func_002DA610_int(a, b) (EE_PROTO(int (*)(int, int), func_002DA610)(a, b))
-
 void TOMkpWindowPlain(int x, int y, int w, int h);
-
-/* DEBT(TYPE): MsSetSaveConfigEnglish returns int, but the callers in c_20B6A8 were compiled against a void prototype */
-#define MsSetSaveConfigEnglish_void(a) (EE_PROTO(void (*)(int), MsSetSaveConfigEnglish)(a))
 
 void TkMenuCloseSubCmdWindow(void);
 void TkMenuSummonCloseWindow(void);
@@ -47,10 +41,6 @@ extern char g_MsRandCheckDebugFmt[];
 
 void TOMakePktShapeCursor(int kind, int x, int y);
 
-/* DEBT(TYPE): defined with a u8 id in c_1DF4E8.c, but the script callers in c_1ED130 pass the id unmasked */
-#define MsChrSePlayUnhasted_i(id, b) (EE_PROTO(int (*)(int, int), MsChrSePlayUnhasted)(id, b))
-#define MsRegSEplay3_i(id, b) (EE_PROTO(int (*)(int, int), MsRegSEplay3)(id, b))
-
 void TOMoveEntry(int i, int x, int y, int v);
 void TOMoveWindowEntry(int i, int x, int y, int v);
 CmdRec *TOAddPktWindowEntryBar(int a, CmdRec *p);
@@ -69,9 +59,6 @@ typedef struct U3Sel {
 } U3Sel;
 extern U3Sel g_TOBtlChangeWinSel;
 extern CmdRec *g_TkMn2DrawBase;
-
-/* DEBT(TYPE): funcs.h gives these u8 id parameters; TOBtlElementLampFlags passes the id unmasked (int prototype) */
-#define U3_ID_CALL(f, id) (EE_PROTO(u8 (*)(int), f)(id))
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
 void TOMkpEasyMesFontLCenter(void *a, int b, int c);
@@ -158,9 +145,6 @@ extern s32 g_TOMesBoxColor1;
 void TkMn2DrawEndTag(void);
 extern char g_TkMn2PacketOverMsg[];
 
-/* DEBT(TYPE): TkMn2DrawInitPacket returns int, but MenuStatus_DrawMainWindow was compiled against a void prototype */
-#define TkMn2DrawInitPacket_void() (EE_PROTO(void (*)(void), TkMn2DrawInitPacket)())
-
 int TkMenuGetFrameCount(void);
 CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p, int a, int b, int c);
 extern char g_TkMenuLimitSeqPos4nameplt[];
@@ -179,10 +163,6 @@ int MsGetSameTarget(int a, int b, int c, int d);
 struct MenuSlot *TOGetWindowStructAdrs(s32 idx);
 struct MenuCmd *_TOGetMessageStructAdrs(s32 idx);
 struct MessageInput *_TOGetSelectStructAdrs(s32 idx);
-
-/* DEBT(TYPE): funcs.h declares MsActTargetSearch void, MsSearchScriptTarget uses its result */
-typedef int (*U3D5590Fn)(int a, int b, int c, int d, int e, int f, int g, int *out);
-#define MsActTargetSearch_int ((U3D5590Fn)MsActTargetSearch)
 
 void TOInitMessage(int i);
 
@@ -204,14 +184,6 @@ void MenuSummon_DrawList(int v, int a, int b);
 
 extern char g_TOMacroCmdValueFmt[];
 extern char g_TONumberFmtBuf[];
-/* Number item formatted by TOFuncMacroCmdValue. DEBT(NAME) */
-typedef struct U3NumFmt {
-    s8 b0;
-    s8 b1; /* 2: insert separators */
-    u8 pad02[2];
-    s32 w4;
-} U3NumFmt;
-
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
 #define CALL_MenuStatus_DrawPage_INT EE_PROTO(int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *, int), MenuStatus_DrawPage)
 

@@ -112,7 +112,7 @@ int rcbgFPmStartList(FieldParticleEntry *e, int n) {
     return ok;
 }
 
-W3Obj *rcbgFpGetWork(int id, int i, int j)
+void *rcbgFpGetWork(int id, int i, int j)
 {
     Slot80 *s;
     ScriptWork *m;
@@ -133,10 +133,10 @@ W3Obj *rcbgFpGetWork(int id, int i, int j)
             }
         }
     }
-    return (W3Obj *)r;
+    return r;
 }
 
-W3Obj *rcbgFpGetWork2(int id, int n, int i, int j)
+void *rcbgFpGetWork2(int id, int n, int i, int j)
 {
     Slot80 *s;
     ScriptWork *m;
@@ -163,7 +163,7 @@ W3Obj *rcbgFpGetWork2(int id, int n, int i, int j)
             }
         }
     }
-    return (W3Obj *)r;
+    return r;
 }
 
 void *rcbgFPm097New(void) {
@@ -583,8 +583,8 @@ void rcbgFPm565Proc001(void) {
 
     m = (void *)Yn_SeaGetMatrix();
     if (m != 0) {
-        p1 = (FpWork565 *)rcbgFpGetWork(0x5A, 6, 2);
-        p2 = (FpWork565 *)rcbgFpGetWork2(0x5A, 1, 6, 2);
+        p1 = rcbgFpGetWork(0x5A, 6, 2);
+        p2 = rcbgFpGetWork2(0x5A, 1, 6, 2);
         if (p1 != 0 && p2 != 0) {
             sceVu0CopyMatrix(p1, m);
             p1->bE5 = 1;

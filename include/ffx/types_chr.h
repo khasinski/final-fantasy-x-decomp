@@ -619,8 +619,6 @@ struct ChrEnt { /* size 0x30 */
     u8 pad19[0x17];
 };
 
-typedef struct { s32 w0, w4, w8; } Triple; /* DEBT(NAME) */
-
 typedef struct { u16 key; s16 val; float offset[3]; } ParamEntry;
 
 /* Archive entries start at +0x10. address is relocated in place, what it points to depends on the slot. */

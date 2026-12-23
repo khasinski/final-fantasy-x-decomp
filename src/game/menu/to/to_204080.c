@@ -1208,7 +1208,7 @@ void MacroDic_Load(void)
 
 extern u8 g_TOMacroFallbackText[];
 extern u8 g_TOMacroTextBuf[];
-char *TOFuncMacroCmdValue(U3NumFmt *f);
+char *TOFuncMacroCmdValue(MenuMacroArg *arg);
 
 u8 *TOGetChangeMacroAddress(int id, u8 *s)
 {
@@ -1229,10 +1229,10 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                 ret = (u8 *)D_0066AB00[id][idx]->value;
             }
             if (D_0066AB00[id][idx]->type == 1) {
-                ret = (u8 *)TOFuncMacroCmdValue((U3NumFmt *)D_0066AB00[id][idx]);
+                ret = (u8 *)TOFuncMacroCmdValue(D_0066AB00[id][idx]);
             }
             if (D_0066AB00[id][idx]->type == 2) {
-                ret = (u8 *)TOFuncMacroCmdValue((U3NumFmt *)D_0066AB00[id][idx]);
+                ret = (u8 *)TOFuncMacroCmdValue(D_0066AB00[id][idx]);
             }
             if (D_0066AB00[id][idx]->type == 0x33) {
                 ret = TOStdGetItemName(D_0066AB00[id][idx]->value);
@@ -1484,7 +1484,7 @@ void TODrawMovieChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
     }
 }
 
-char *TOFuncMacroCmdValue(U3NumFmt *f)
+char *TOFuncMacroCmdValue(MenuMacroArg *arg)
 {
     char buf[0x20];
     char *s;
@@ -1492,12 +1492,12 @@ char *TOFuncMacroCmdValue(U3NumFmt *f)
     int n;
     int i;
 
-    func_002F0008(buf, g_TOMacroCmdValueFmt, f->w4);
+    func_002F0008(buf, g_TOMacroCmdValueFmt, (s32)arg->value);
     n = func_002F0840(buf);
     s = buf;
     d = g_TONumberFmtBuf;
     for (i = 0; n > 0; i++, n--) {
-        if (n % 3 == 0 && i > 0 && f->b1 == 2) {
+        if (n % 3 == 0 && i > 0 && arg->type == 2) { /* type 2: with separators */
             *d++ = 0x46;
         }
         *d++ = *s++;

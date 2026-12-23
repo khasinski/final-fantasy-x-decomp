@@ -26,7 +26,7 @@ void TkMenuSummonLoadLayout(void)
     TkMn2SeqGetPos(g_TkMenuSummonSeqPos5nameplt, g_TkMenuSummonListPos);
     TkMn2SeqGetPos(g_TkMenuSummonSeqPosNamestr, g_TkMenuSummonListCursorPos);
     TkMn2SeqGetPos(g_TkMenuSummonSeqPosShabplt, g_TkMenuSummonGrowRowsPos);
-    g_TkMenuSummonListRowOffsetY = V5_TkMn2SeqGetNum_int(g_TkMenuSummonSeqNum5nameplt);
+    g_TkMenuSummonListRowOffsetY = TkMn2SeqGetNum(g_TkMenuSummonSeqNum5nameplt);
 }
 
 void MenuSummon_StatusWindowCtrl(Task *o)

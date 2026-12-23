@@ -103,14 +103,6 @@ typedef struct AbmMenuState {
     AbmMenuReqFn onChoice;
 } AbmMenuState;
 
-/* DEBT(NAME): guess, object with a state word at 0x28 and a flag byte at 0x45 (pointed to by g_TkMenuItemGearWindow.. globals) */
-typedef struct StateObj {
-    u8 pad0[0x28];
-    int state;
-    u8 pad2C[0x45 - 0x2C];
-    u8 flag;
-} StateObj;
-
 /* DEBT(NAME): guess, big global work area (lpamng), only the touched members are described */
 enum {
     ABM_MAX_LINKS = 5,

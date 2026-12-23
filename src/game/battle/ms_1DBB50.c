@@ -272,23 +272,27 @@ int MsMenuCheckChrLive(int arg)
     return MsGetChr(id)->params.statusFlags2 & 1;
 }
 
-u8 MsMenuAbsElement(u8 id)
+u8 MsMenuAbsElement(int arg)
 {
+    u8 id = arg;
     return MsGetChr(id)->params.elementAbsorb;
 }
 
-u8 MsMenuInvElement(u8 id)
+u8 MsMenuInvElement(int arg)
 {
+    u8 id = arg;
     return MsGetChr(id)->params.elementNull;
 }
 
-u8 MsMenuHalfElement(u8 id)
+u8 MsMenuHalfElement(int arg)
 {
+    u8 id = arg;
     return MsGetChr(id)->params.elementResist;
 }
 
-u8 MsMenuWeakElement(u8 id)
+u8 MsMenuWeakElement(int arg)
 {
+    u8 id = arg;
     return MsGetChr(id)->params.elementWeak;
 }
 

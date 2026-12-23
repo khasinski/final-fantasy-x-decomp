@@ -232,7 +232,7 @@ void Sg_MapInit(void)
 }
 
 
-int Sg_IdProject(Quad *out, void *a1, void *a2)
+int Sg_IdProject(u_long128 *out, void *a1, void *a2)
 {
     s32 tmp[4];
 
@@ -253,7 +253,7 @@ int Sg_IdProject(Quad *out, void *a1, void *a2)
         return 1;
     }
     tmp[3] = 0;
-    *out = *(Quad *)tmp;
+    *out = *(u_long128 *)tmp;
     return 0;
 }
 
@@ -322,7 +322,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             v[0][1] = y;
             v[0][2] = z;
         }
-        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 1], v[0], a2) != 0) {
+        if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 1], v[0], a2) != 0) {
             continue;
         }
         {
@@ -334,7 +334,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             v[1][1] = y;
             v[1][2] = z;
         }
-        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 3], v[1], a2) != 0) {
+        if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 3], v[1], a2) != 0) {
             continue;
         }
         {
@@ -346,7 +346,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             v[2][1] = y;
             v[2][2] = z;
         }
-        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 5], v[2], a2) != 0) {
+        if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 5], v[2], a2) != 0) {
             continue;
         }
         {
@@ -424,7 +424,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             v[0][1] = y;
             v[0][2] = z;
         }
-        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 1], v[0], a2) != 0) {
+        if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 1], v[0], a2) != 0) {
             continue;
         }
         {
@@ -436,7 +436,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             v[1][1] = y;
             v[1][2] = z;
         }
-        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 2], v[1], a2) != 0) {
+        if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 2], v[1], a2) != 0) {
             continue;
         }
         {
@@ -448,7 +448,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             v[2][1] = y;
             v[2][2] = z;
         }
-        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 3], v[2], a2) != 0) {
+        if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 3], v[2], a2) != 0) {
             continue;
         }
         {

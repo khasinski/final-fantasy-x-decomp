@@ -369,9 +369,9 @@ void *TOAdpEasyShapeXYWHC2(void *list, int b, int c, int d, int e, int f, u32 g,
 u8 *TOSkipCode(u8 *s); /* next character of a text string (handles multibyte codes) */
 void TOCloseMessage(int i);
 int TOSetMessageType(int i, int v);
-u8 *TOGetFontWidth(u8 *s, int flags, int *width, int mode); /* DEBT(NAME): measures one glyph/cell, returns next char */ /* DEBT(TYPE): asm reads (int a, int b, int c, int d, int e); C callers c_205228.c:6,c_205228.c:12,... pass 4 */
+u8 *TOGetFontWidth(u8 *s, int flags, int *width, int dict); /* measures one glyph/cell, returns next char */
 int TOSetMessageAuto(int w, u8 *primary, u8 *alternate);
-/* measures string: width and height out. DEBT(TYPE): all args guessed */
+/* measures string: width and height out */
 u8 *_TOGetMessageWH(int font, u8 *text, s16 *w, s16 *h, int style, int flags);
 void TOBtlSetMacroCommandType(int a, int b, int c);
 u16 *MacroDic_SaveDicSection(int i);
@@ -409,7 +409,7 @@ int TOBtlOpenSimpleHelpMes(int index, u8 *text);
 void _TOBtlGetTargetPad(BattleMenuWindow *arg);
 int TkMenuGetDummyControlerFlag(void);
 int TOMenuGetDummyAnalogControler(int a);
-int func_002DA610(int a, int b); /* DEBT(TYPE): asm reads (int a); C callers c_2203B8.c:36 pass 2 */
+int func_002DA610(int mode, int timeout); /* sceGsSyncPath, src/sdk/libgraph/libgraph.c */
 
 /* ---- functions of the w7 chunks, 0x223DC0-0x24DA50 ---- */
 int BtlEnd_InParty(int v);
@@ -467,7 +467,7 @@ void TkMn2SeqGetRect(const void *name, void *rect_);
 void TkMn2SeqGetRectCustom(int a0, const void *a1, s16 *rect);
 int TkMn2SeqGetColor(const void *id);
 int TkMn2SeqGetColorCustom(int a0, const void *a1);
-s16 TkMn2SeqGetNum(const void *id);
+int TkMn2SeqGetNum(const void *id);
 s16 TkMn2SeqGetNumCustom(int a0, const void *a1);
 void TkMn2SeqGetPos(const void *name, void *out_);
 void TkMn2DrawScissorWipeY(int y, int h, int mode, int ratio);
@@ -718,7 +718,7 @@ void TkMenuDrawBarCaps_thunk(int a0, int a1, int a2);
 void func_00246218(int a0, int a1, int a2);
 void TkMenuDrawSp30(int a0, int a1, int a2);
 void func_00246228(void);
-void TkMenuDrawSp3R0(int a0, int a1, int a2); /* DEBT(TYPE): asm reads (int a, int b); C callers c_245658.c:48 pass 3 */
+void TkMenuDrawSp3R0(int a0, int a1, int a2); /* ignores a2, like TkMenuDrawSp30 */
 int TkMenuDrawWindow1612(int x, int y, int w, int h);
 void TkMenuDrawScissorWipeYTrimTop10(MenuClipBounds *o, int mode, int v);
 GsAdPacket *MenuDraw_SpriteP(GsAdPacket *q, int x, int y, int id);

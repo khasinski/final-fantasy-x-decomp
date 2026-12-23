@@ -194,10 +194,10 @@ void rcbgPSimCreateFromOMD(R2ObjA8 *o, sptr omd, float f) {
 }
 
 void rcbgPSimClearOMD(void *a) {
-    Q3Link *n = a;
+    R2ObjA8 *o = a;
 
-    if (n->link14 != 0) {
-        n->link14->link14 = 0;
+    if (o->model != 0) {
+        o->model->data = 0;
     }
 }
 

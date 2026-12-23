@@ -37,7 +37,7 @@ int MovieIsActive(void);
 int func_0015A560(void);
 struct S58FE54;
 void AudioMixHalves(s16 *buf, void *sub, struct S58FE54 *s);
-void *MovieGetCdModeTable(void);
+sceCdRMode *MovieGetCdModeTable(void);
 CdCallback MovieCdSetCallback(CdCallback cb);
 void movie_wait(void);
 void tex_anim_pos_set(int a, int channel, int value);
@@ -563,7 +563,7 @@ int hdd_rmode_get(int i);
 s64 hdd_head_sectors(s32 arg0);
 int get_hdd_inst_info(void);
 void *Kernel_GetItemName(int text_id);
-char *Kernel_GetAbilityName(int text_id); /* DEBT(NAME): text/string lookup, 0 -> default */
+char *Kernel_GetAbilityName(int id); /* TkMn2GetAbilityMes, but id 0 gives the empty text */
 SaTask *task_create_asm(SaTaskEntry entry, int arg, int priority);
 SaTask *task_create_asm_thunk(SaTaskEntry entry, int arg, int priority);
 void task_wait(int n);
@@ -800,7 +800,7 @@ void rcbgTrxPairSetNo_thunk(W3ImgPair *o, int frame);
 int Yn_FpTrxTexGetCnt(W3ImgPair *o);
 void Yn_FpTrxTexSetAddr(W3ImgPair *o, V2Tex0 tex);
 void rcbgTrxTexDraw(W3ImgPair *o);
-W3Obj *rcbgFpGetWork(int a, int b, int c); /* DEBT(TYPE): returns an object by (group, table, index); the W3Obj return type is a guess (groups 0x5A and 0x5B+n share one layout here) */
+void *rcbgFpGetWork(int id, int i, int j); /* work of program entry i, block j; its type depends on the particle program */
 void rcbgFPm173Start(void *p, int a, int b, int c);
 void rcbgFPm173End(void *p);
 void Yn_PreBgSetData(void *a);

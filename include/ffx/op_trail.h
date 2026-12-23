@@ -63,35 +63,7 @@ void op_m_copy(void *dst, void *src);
 
 void func_2067600(void);
 
-typedef struct SlotTbl18 { /* DEBT(NAME): object with a table at +0x18, either absolute pointer or offset from the object */
-    u8 pad00[0x18];
-    u32 tab;
-} SlotTbl18;
-
-typedef struct SlotTbl14 { /* DEBT(NAME): same with 0x20-byte records, table at +0x14 */
-    u8 pad00[0x14];
-    u32 tab;
-} SlotTbl14;
-
-typedef struct SndReq { /* DEBT(NAME): request block built on the stack, 0x70 bytes */
-    int w00;
-    int w04;
-    s16 h08;
-    u8 pad0A[2];
-    int w0C;
-    u64 d10;
-    int w18;
-    int w1C;
-    int w20;
-    u8 pad24[0x10];
-    int w34;
-    u64 d38;
-    int w40;
-    int w44;
-    u8 pad48[0x28];
-} SndReq;
-
-extern int g_TkMcLastPort; /* DEBT(NAME): copy of g_TkMcExecPort/g_TkMcPortSel made before each sound command */
+extern int g_TkMcLastPort; /* port of the last memory card command */
 int sceMcFormat(int a, int b);
 
 float Math_AngleStep(float a, float b, float c);
@@ -140,7 +112,6 @@ extern int g_CdPowerOffCallbackArg;
 extern int g_SceCdPowerOffBusy;
 extern void (**g_CrtFuncListCursor)(void);
 
-extern int g_LibcErrno; /* DEBT(NAME): errno set by the syscall stubs, copied into reent->_errno by the *_r wrappers */
 u32 func_002F8A38(int a);
 int func_002F8900(int fd, const void *buf, int n);
 int func_002F8980(int fd, void *buf, int n);
@@ -155,8 +126,8 @@ extern u32 *g_McInfoTypePtr;
 extern u32 *g_McInfoFreePtr;
 extern u32 *g_McInfoFormatPtr;
 extern CdCallback g_CdCallback;
-int DIntr(void); /* DEBT(TYPE): DI wrapper, returns the old status */
-void EIntr(void);
+int DIntr(void); /* returns 1 if interrupts were enabled before */
+int EIntr(void);
 
 void AtelSetEffectFlag(int a);
 void sceVu0ViewScreenMatrix(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
@@ -257,8 +228,5 @@ extern char g_ScePadEmptyStr;
 /* DEBT(NAME): four-float per-entry multipliers, accessed through the +0x390 table. */
 typedef struct W10MultiplierCount { u8 pad0[0x14]; s16 count; } W10MultiplierCount;
 typedef struct W10MultiplierTable { u8 pad0[0x390]; Vec4 *values; } W10MultiplierTable;
-
-/* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_TkSyncV_INT EE_PROTO(int (*)(s32), TkSyncV)
 
 #endif

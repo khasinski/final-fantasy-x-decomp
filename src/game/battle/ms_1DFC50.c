@@ -175,8 +175,9 @@ u32 MsChrSePlay2(int id, int b) {
     return 0;
 }
 
-int MsChrSePlayUnhasted(u8 id, int b)
+int MsChrSePlayUnhasted(int arg, int b)
 {
+    u8 id = arg;
     int r = 0;
 
     if (MsGetChr(id)->params.statusTurns[BTL_HASTE] == 0) {
@@ -230,8 +231,9 @@ u32 MsRegSEplay2(int id, u32 v) {
     return 0;
 }
 
-int MsRegSEplay3(u8 id, int key)
+int MsRegSEplay3(int arg, int key)
 {
+    u8 id = arg;
     int r = 0;
 
     if (MsGetChr(id)->params.statusTurns[BTL_HASTE] == 0) {

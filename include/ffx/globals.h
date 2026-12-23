@@ -56,7 +56,7 @@ extern int g_RcefMainColorActive;
 extern int g_RcefMainShakeActive;
 extern int g_RcefMainBlurActive;
 extern u8 g_ScreenMatrix[];
-extern u8 D_003142A0[]; /* DEBT(NAME): unknown block */
+extern u8 D_003142A0[]; /* camera matrix: MsCameraMatrix writes it, MsCopyCameraMatrix copies it */
 extern MsScreen ms_screen[3];
 extern MsCameraState g_MsCameras[];
 extern MsCameraState *ms_camera_now;
@@ -302,7 +302,7 @@ extern s8 g_SgAccDrawChrEnable;
 extern s8 g_SgAccBgEnable;
 extern s32 g_SgMouseCameraEnable;
 extern u8 g_SgSymLoaded;
-extern Triple *g_SgSymFound;
+extern struct Elf32Sym *g_SgSymFound;
 extern s8 g_SgViewerMode;
 extern s8 D_00580822;
 extern s8 g_SgDispMode;
@@ -358,7 +358,7 @@ extern SqsMusicHeader g_TkSqsMusicHeader;
 extern u8 g_TkFFXConfig[];
 extern AtelRumbleBank g_TkCommonVibrate;
 extern s32 g_TkSqsMusicHeaderSize;
-extern struct W3Whole g_YnSeaMatrix; /* DEBT(NAME): guess: global object operated on by sceVu0CopyMatrix */
+extern struct W3Whole g_YnSeaMatrix; /* sea matrix of Yn_SeaSetMatrix, Yn_SeaResetMatrix and Yn_SeaGetMatrix */
 extern s32 g_MsDebugBattleLabel;
 extern s32 g_BtlMonScriptBinCount;
 extern BattleSoundBank *g_MsBtlReadSoundBank;
@@ -441,10 +441,10 @@ extern s32 g_TkThreadIds[3];
 extern void (*g_TkThreadFuncs[3])(void); /* handlers installed by TkSetSyncVCallback */
 extern s32 g_TkBusyWaitCounter;
 extern s32 g_TkControlerOpenMask[2]; /* per-port bit mask of connected slots */
-extern W10Pad g_TkControlerPads[8][1]; /* DEBT(TYPE): inner dimension 1 reproduces the two equal-stride index terms; real shape unknown */
+extern W10Pad g_TkControlerPads[2][1]; /* [port][slot] */
 extern W10PadInfo g_TkPadInfo[2][1]; /* [port][slot] */
 extern PadBuffer g_TkPadBuffers[2][1]; /* [port][slot] DMA buffers */
-extern u8 g_TkPadButtonMap[8][1][16]; /* DEBT(TYPE): see above; button-bit remap tables */
+extern u8 g_TkPadButtonMap[2][1][16]; /* [port][slot] button-bit remap tables */
 /* volatile: shared with the vblank interrupt handler VsyncHandler (sync ... ei, registered via
  * TkSetVsyncHandler), which bumps B100/B110 in TkIncSyncVCounter and stores GS_CSR into B134; TkSyncV
  * polls B100 and reads B130/B134 in the main thread. */
@@ -477,7 +477,7 @@ extern u32 *g_SndEventSoundTable; /* table: word 0 = entry count, entries follow
 extern int g_SndIopSoundStatus[];
 extern s32 g_SndPcToActorFoot[16];
 extern s32 g_SndNowPlayMusic[1]; /* single handle slot, -1 = none (c_2D6260.c loops run i < 1) */
-extern W10Cmd g_SndClearQueue[17];
+extern SndClearQueEntry g_SndClearQueue[17];
 extern s32 g_SndClearQueueCount; /* number of queued commands */
 extern W10Evt g_SndStandbyState;
 extern W10Evt g_SndShoutStreamState;
