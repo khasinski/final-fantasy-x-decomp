@@ -7,7 +7,7 @@
 #include "ffx/yi_snd_req.h"
 
 void rcbgAnimeInit(R2Anim *a) {
-    func_002EF0D0(a, 0, sizeof(R2Anim));
+    memset(a, 0, sizeof(R2Anim));
     a->speed = 0x100;
 }
 
@@ -23,7 +23,7 @@ void rcbgAnimeSetDataCnt(R2Anim *a, int n) {
     if (a->n < n) {
         int size = (n - a->n) * 4;
 
-        func_002EF0D0(a->frames + a->n, 0, size);
+        memset(a->frames + a->n, 0, size);
     }
     a->n = n;
 }

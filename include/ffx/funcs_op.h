@@ -610,10 +610,10 @@ void SndClearFootSepWork(s32 a); /* callee asm reads no argument register (unuse
 void sceVu0Normalize(void *a, void *b);
 s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf);
 s32 scePadInfoAct(s32 a, s32 b, s32 c, s32 d);
-float func_002E8648(float x); /* newlib libm cosf (sf_cos.c) */
-float func_002E89C0(float x); /* newlib libm sinf (sf_sin.c) */
-float func_002E8AB0(float x); /* newlib libm tanf (sf_tan.c) */
-float func_002E94A0(float y, float x);
+float cosf(float x); /* newlib libm cosf (sf_cos.c) */
+float sinf(float x); /* newlib libm sinf (sf_sin.c) */
+float tanf(float x); /* newlib libm tanf (sf_tan.c) */
+float atan2f(float y, float x);
 void DeleteThread(s32 tid); /* DeleteThread */
 void TerminateThread(s32 tid); /* TerminateThread */
 s32 GetThreadId(void); /* GetThreadId */

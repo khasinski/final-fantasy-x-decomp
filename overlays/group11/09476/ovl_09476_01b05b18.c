@@ -13,7 +13,7 @@ void cubic_spline_3d_init(float *work, float (*pts)[4], float *t, float *bx, flo
         float dy = pts[i][1] - pts[i - 1][1];
         float dz = pts[i][2] - pts[i - 1][2];
         double prev = t[i - 1];
-        t[i] = prev + func_002E9290((double)(dx * dx + dy * dy + dz * dz));
+        t[i] = prev + sqrt((double)(dx * dx + dy * dy + dz * dz));
     }
     {
         float total = t[n - 1];

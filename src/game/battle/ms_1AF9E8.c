@@ -397,7 +397,7 @@ void Mon_LoadAll(void) {
 
         if (c->file.buffer != 0) {
             n++;
-            func_002F0008(name, g_MsMonsterNameFmt, c->fE & 0x3FF);
+            sprintf(name, g_MsMonsterNameFmt, c->fE & 0x3FF);
             MsAtelRegist(1, name, c->battleScript);
         }
         i++;

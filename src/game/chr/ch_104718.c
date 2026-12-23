@@ -190,7 +190,7 @@ char *ch_create_chrpath(int id)
 {
     int kind = (id >> 12) & 0xF;
 
-    func_002F0008(g_ChrPathBuf, g_ChrPathFmtDataTypeId, sg_getdbname(kind), sg_getdbtype(kind), id & 0xFFF);
+    sprintf(g_ChrPathBuf, g_ChrPathFmtDataTypeId, sg_getdbname(kind), sg_getdbtype(kind), id & 0xFFF);
     return g_ChrPathBuf;
 }
 
@@ -468,7 +468,7 @@ void Chb_AttachMotionTBL_OLD(ChrParam *blk)
     s32 diff;
     s32 i;
 
-    func_002F0008(buf, g_ChrFmtSysmotTbl, name);
+    sprintf(buf, g_ChrFmtSysmotTbl, name);
     p1 = Sg_PcRead(buf);
     blk->p108 = p1;
     if (p1 != 0) {
@@ -480,7 +480,7 @@ void Chb_AttachMotionTBL_OLD(ChrParam *blk)
             }
         }
     }
-    func_002F0008(buf, g_ChrFmtRelationTbl, name);
+    sprintf(buf, g_ChrFmtRelationTbl, name);
     p2 = Sg_PcRead(buf);
     blk->p10C = p2;
     if (p2 != 0) {
@@ -786,7 +786,7 @@ char *Ch_MotionGetName(int id)
     MotionNameCacheEntry *empty;
     int i;
 
-    func_002F0008(g_ChrMotionIdNameBuf, g_ChrFmtNameHex, ch_create_name(cid), id);
+    sprintf(g_ChrMotionIdNameBuf, g_ChrFmtNameHex, ch_create_name(cid), id);
     if (ffx_debugmode == 0) {
         return g_ChrMotionIdNameBuf;
     }
@@ -809,7 +809,7 @@ char *Ch_MotionGetName(int id)
         return g_ChrMotionIdNameBuf;
     }
     if (found == 0) {
-        func_002F0008(buf, g_ChrFmtMotionTbl, ch_create_chrpath(cid));
+        sprintf(buf, g_ChrFmtMotionTbl, ch_create_chrpath(cid));
         empty->file = Sg_PcReadD(buf);
         empty->characterId = cid;
         if (empty->file != 0) {
@@ -825,7 +825,7 @@ char *Ch_MotionGetName(int id)
         MotionNameRecord *rec = found->file->records;
         for (i = 0; i < found->count; i++, rec++) {
             if (rec->id == id) {
-                func_002F0008(g_ChrMotionNameBuf, g_ChrFmtNameUnderscore, ch_create_name(cid), rec->name);
+                sprintf(g_ChrMotionNameBuf, g_ChrFmtNameUnderscore, ch_create_name(cid), rec->name);
                 return g_ChrMotionNameBuf;
             }
         }

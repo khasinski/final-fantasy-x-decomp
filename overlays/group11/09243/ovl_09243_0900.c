@@ -75,7 +75,7 @@ int gnaw_scene_init(void)
         ctx->pos.y += op_random(4.0f);
         ctx->pos.z += op_random(2.0f);
         ctx->fC4 = rot;
-        ctx->w114 += func_002EFD78() % 8;
+        ctx->w114 += rand() % 8;
     }
 
     particle_mgr_start(mgr, ctx, 0.35f, 0, 28, 0, effect_apply_damage_all);

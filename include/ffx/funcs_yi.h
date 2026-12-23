@@ -827,10 +827,9 @@ void pppFpDispDebug(void);
 int op_oef2_sound_cue_check(int a); /* callee asm reads no argument register (unused parameter); C callers c_293C08.c:81,c_29B560.c:59,... pass 1 */
 void sceVu0UnitMatrix(void *w);
 void sceVu0CopyVectorXYZ(void *dst, float *src);
-void *func_002EEF1C(void *dst, const void *src, int n); /* DEBT(NAME): memcpy */
-void *func_002EF0D0(void *dst, int c, int n);
-int func_002F0978(const char *a, const char *b, u32 n); /* newlib strncasecmp (tolower compare) */
-char *func_002F0C10(char *dst, const char *src, unsigned n); /* DEBT(NAME): strncpy */
+void *memset(void *dst, int c, int n);
+int strncasecmp(const char *a, const char *b, u32 n); /* newlib strncasecmp (tolower compare) */
+char *strncpy(char *dst, const char *src, unsigned n);
 void func_2023C10(void);
 
 #endif /* FFX_FUNCS_YI_H */

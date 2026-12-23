@@ -6,7 +6,7 @@ extern int D_01B087D0[64];
 extern Slot80 D_01B088D0[64];
 extern HeapMgr D_01B0A8D0;
 
-extern int func_002EF240(char *fmt, ...);
+extern int printf(char *fmt, ...);
 
 void opus_ovl_run_post_unchecked(void)
 {
@@ -25,7 +25,7 @@ void opus_ovl_run_post_unchecked(void)
 #define SHARED_FN opus_ovl_part_start
 #define SHARED_S1 D_01B0A8D0
 #define SHARED_S2 D_01B087D0
-#define SHARED_S3 func_002EF240
+#define SHARED_S3 printf
 #define SHARED_S4 D_01B085B8
 #define SHARED_S5 D_01B088D0
 #include "shared/func_01B007C0_09044.inc.c"

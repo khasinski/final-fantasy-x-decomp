@@ -612,7 +612,7 @@ int Sg_ClothStep(Chr *chr)
                     damp = grp->f18;
                 }
                 {
-                    int r = func_002EFD78() % 1000;
+                    int r = rand() % 1000;
 
                     v100 = v120;
                     len = (float)r * wind;

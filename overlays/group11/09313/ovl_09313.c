@@ -202,7 +202,7 @@ void gatling_gun_fire_start_task(P8Task *a0)
 
     effect_targets_pick_weighted_hits(D_01B06320);
     D_01B06170.idx = 0;
-    D_01B06170.wait = func_002EFD78() % 7;
+    D_01B06170.wait = rand() % 7;
     D_01B06170.count = 8;
 
     t = effect_task_alloc(gatling_gun_hit_spawner_task);
@@ -465,6 +465,6 @@ void gatling_gun_hit_spawner_task(P8Task *a0)
         }
     }
     sp->idx++;
-    sp->wait = (func_002EFD78() % 7) + 7;
+    sp->wait = (rand() % 7) + 7;
     sp->count--;
 }

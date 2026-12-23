@@ -19,11 +19,11 @@ void TkMcMakeFilePath(char *arg0, char *arg1, int arg2)
 {
     char sp[0x400];
 
-    func_002F0008(sp, arg1, arg2);
+    sprintf(sp, arg1, arg2);
     *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
-    func_002F032C(arg0, sp);
-    func_002F032C(arg0, (const char *)&g_TkMcPathSlash);
-    func_002F032C(arg0, sp);
+    strcat(arg0, sp);
+    strcat(arg0, (const char *)&g_TkMcPathSlash);
+    strcat(arg0, sp);
 }
 
 /* DEBT(CAST) */
@@ -31,10 +31,10 @@ void TkMcMakePath(char *arg0, char *arg1) {
     char sp[0x400];
     char *temp_2;
 
-    func_002F0008(sp, arg1, 0);
+    sprintf(sp, arg1, 0);
     *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
-    func_002F032C(arg0, sp);
-    temp_2 = (char *)(func_002F0840(arg0) + (sptr)arg0);
+    strcat(arg0, sp);
+    temp_2 = (char *)(strlen(arg0) + (sptr)arg0);
     *(temp_2 - 1) = '?';
     *(temp_2 - 2) = '?';
 }
@@ -45,7 +45,7 @@ int TkParseLast2Digits(const char *s)
     const char *end;
     int tens, ones;
 
-    end = &s[func_002F0840(s)];
+    end = &s[strlen(s)];
     tens = *(end - 2) - '0';
     ones = *(end - 1) - '0';
     return ones + tens * 10;
@@ -73,7 +73,7 @@ int TkInitHddEnable(void)
     } else {
         ok = 0;
     }
-    ret = func_002EF240(g_TkHddEnableFmt, ok);
+    ret = printf(g_TkHddEnableFmt, ok);
     D_005661EC = ok;
     return ret;
 }
@@ -88,7 +88,7 @@ int TkCopyIopModuleArgs(char *dst, const char *src)
         *dst = 0;
         return 0;
     }
-    len = func_002F0840(src) + 1;
+    len = strlen(src) + 1;
     do {
         c = *src++;
         d = c;
@@ -163,7 +163,7 @@ void TkSg_IOPInit(void)
 
     sceSifInitRpc(0);
     sceCdInit(0);
-    func_002F0008(buf, g_TkIopImagePathFmt, dir, g_TkIopImageFileName);
+    sprintf(buf, g_TkIopImagePathFmt, dir, g_TkIopImageFileName);
 
     if (_const_g_FFXPcFlag == 0) {
         if (g_TkIopRebootFlag != 0) {
@@ -206,15 +206,15 @@ void TkSg_IOPInit(void)
         }
         if ((m->b3 != 0 && g_TkIopModFromHostFlag != 0) || _const_g_FFXPcFlag != 0) {
                 if (m->b2 != 0 && g_TkIopModHostRootFlag != 0) {
-                    func_002F0008(buf, g_TkIopIrxHostPathFmt, m->name);
+                    sprintf(buf, g_TkIopIrxHostPathFmt, m->name);
                 } else {
-                    func_002F0008(buf, g_TkIopIrxHostProjPathFmt, m->name);
+                    sprintf(buf, g_TkIopIrxHostProjPathFmt, m->name);
                 }
             } else {
                 char *p;
 
-                func_002F0008(buf, g_TkIopIrxCdPathFmt, dir, m->name);
-                p = buf + func_002F0840(dir);
+                sprintf(buf, g_TkIopIrxCdPathFmt, dir, m->name);
+                p = buf + strlen(dir);
                 while (*p != 0) {
                     if ((u8)(*p - 'a') < 26) {
                         *p -= 0x20;

@@ -36,7 +36,7 @@ int TkGetControlerBindAnalogIndex(int a, int b, int c) {
     c -= 4;
     v = TkFindPadButton(a, b, c);
     if (v < 0) {
-        func_002EF240(g_TkPadIllegalControllerFmt, c);
+        printf(g_TkPadIllegalControllerFmt, c);
         return 0;
     }
     for (i = 0, p = g_TkPadButtonBitTable; ; i++) {

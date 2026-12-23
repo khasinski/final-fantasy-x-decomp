@@ -79,9 +79,9 @@ void TkSendDeci2String(char *s)
 
     if (TkIsDebug()) {
         W11SoundDevice *p;
-        func_002F072C(g_TkDeci2Packet.buf0C, s);
+        strcpy(g_TkDeci2Packet.buf0C, s);
         p = &g_TkDeci2Packet;
-        p->h0A = func_002F0840(g_TkDeci2Packet.buf0C);
+        p->h0A = strlen(g_TkDeci2Packet.buf0C);
         while (func_20645B0() != 0)
             ;
         for (i = 0; i < 0x80; i++) {

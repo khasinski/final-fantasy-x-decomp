@@ -81,7 +81,7 @@ void hellfire_targets_fall_start(void) {
         shake->delay = trigger;
         shake->flags |= 3;
         shake++;
-        delay += (func_002EFD78() % 10) + 1;
+        delay += (rand() % 10) + 1;
     }
 
     effect_target_set_org_mtx(-1, 0);

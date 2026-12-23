@@ -25,8 +25,8 @@ void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4)
     TextItem *p = &g_TOTextItem;
     u8 *q = g_TOGlyphInfo;
 
-    func_002EF0D0(q, 0, 0x20);
-    func_002EF0D0(p, 0, 0x14);
+    memset(q, 0, 0x20);
+    memset(p, 0, 0x14);
     p->box.x0 = x;
     p->box.y0 = y;
     p->col.c[0] = 0x80;
@@ -82,8 +82,8 @@ void TODrawMacroMessageText(s32 a0, u8 *s, int x, int y, int b13)
     TextItem *p = &g_TOTextItem;
     u8 *q = g_TOGlyphInfo;
 
-    func_002EF0D0(q, 0, 0x20);
-    func_002EF0D0(p, 0, 0x14);
+    memset(q, 0, 0x20);
+    memset(p, 0, 0x14);
     p->box.x0 = x;
     p->box.y0 = y;
     g_TOTextItem.col.c[0] = 0x80;
@@ -117,7 +117,7 @@ void TODrawMacroMessageText(s32 a0, u8 *s, int x, int y, int b13)
 void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2) {
     u8 *p;
 
-    func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
+    memset(g_TOGlyphInfo, 0, 0x20);
     p = TOGetChangeMacroAddress(arg0, arg1);
     if (p != 0) {
         while (*p != 0) {

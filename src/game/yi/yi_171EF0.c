@@ -132,14 +132,14 @@ void yiMapSetup(char *vpa, char *txa)
 
     yiReset();
     yiSplitPath(txa, dir, name, ext);
-    func_002F0008(path, g_YiMapTxaPathFmt, dir, name);
+    sprintf(path, g_YiMapTxaPathFmt, dir, name);
     p = yiLibReadmalloc(path);
     if (p != 0) {
         yiArc_readmem(&g_YiRenderWork, p);
         yiFree(p);
     }
     yiSplitPath(vpa, dir, name, ext);
-    func_002F0008(path, g_YiMapVpaPathFmt, dir, name);
+    sprintf(path, g_YiMapVpaPathFmt, dir, name);
     p = yiLibReadmalloc(path);
     if (p != 0) {
         yiArc_readmem(&g_YiRenderWork, p);
@@ -1141,8 +1141,8 @@ void yiLoadFieldParticleNo(int n)
     char bin[0x100];
     char pdt[0x100];
 
-    func_002F0008(bin, g_YiFieldParticleBinPathFmt, n);
-    func_002F0008(pdt, g_YiFieldParticlePdtPathFmt, n);
+    sprintf(bin, g_YiFieldParticleBinPathFmt, n);
+    sprintf(pdt, g_YiFieldParticlePdtPathFmt, n);
     yiLoadFieldParticle(bin, pdt);
 }
 
@@ -1151,8 +1151,8 @@ void yiLoadBattleFieldParticleNo(int n)
     char bin[0x100];
     char pdt[0x100];
 
-    func_002F0008(bin, g_YiBattleFieldParticleBinPathFmt, n);
-    func_002F0008(pdt, g_YiBattleFieldParticlePdtPathFmt, n);
+    sprintf(bin, g_YiBattleFieldParticleBinPathFmt, n);
+    sprintf(pdt, g_YiBattleFieldParticlePdtPathFmt, n);
     yiLoadFieldParticle(bin, pdt);
 }
 

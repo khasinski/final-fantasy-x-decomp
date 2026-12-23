@@ -173,7 +173,7 @@ void hdd_set_pass_names(void)
 }
 
 char *get_hdd_name(int a) {
-    func_002F0008(g_HddNameBuf, g_HddModuleFilePathFmt, a);
+    sprintf(g_HddNameBuf, g_HddModuleFilePathFmt, a);
     return g_HddNameBuf;
 }
 
@@ -229,7 +229,7 @@ int hdd_mount_dev(void)
 
     if (g_HddMounted == 0) {
         hdd_set_pass_names_x();
-        func_002F0008(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
+        sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
         hdd_set_pass_names();
         TkyiAssert(g_HddMountInMsg);
         if (sceMount(g_HddPfsMountPoint, path, 0, 0, 0) < 0) {
@@ -476,8 +476,8 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
     for (i = 0; i < n; i++) {
         if (list[i].is_dir != 0) {
             if (list[i].name[0] != '.') {
-                func_002EF0D0(tmp, 0, 0x100);
-                func_002F0008(tmp, g_HddPathJoinSlashFmt, path, list[i].name);
+                memset(tmp, 0, 0x100);
+                sprintf(tmp, g_HddPathJoinSlashFmt, path, list[i].name);
                 ret = hdd_WalkInstallDir(tmp, cnt, out);
                 if (ret != 0) {
                     break;
@@ -486,8 +486,8 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
         } else {
             HddInstallEntry *ent;
             int j;
-            func_002EF0D0(tmp, 0, 0x100);
-            func_002F0008(tmp, g_HddPathJoinFmt, path, list[i].name);
+            memset(tmp, 0, 0x100);
+            sprintf(tmp, g_HddPathJoinFmt, path, list[i].name);
             ent = &out[*cnt];
             for (j = 0; ; j++) {
                 ent->name[j] = tmp[9 + j];
@@ -531,15 +531,15 @@ int hdd_ins_check(HddInstallEntry *out)
         return 0;
     }
     tmp = (HddInstallEntry *)user_malloc(count * sizeof(HddInstallEntry), 10, g_HddCopySrcFileName, 0x4BA);
-    func_002EEF1C(tmp, out, count * sizeof(HddInstallEntry));
+    memcpy(tmp, out, count * sizeof(HddInstallEntry));
     for (i = 0; i < count; i++) {
-        func_002F0008(buf, g_HddExFilePathFmt2, tmp[i].name);
+        sprintf(buf, g_HddExFilePathFmt2, tmp[i].name);
         fd = sceOpen(buf, 1);
         if (fd >= 0) {
             sceRead(fd, &subcount, 4);
             for (j = 0; j < subcount; j++) {
                 sceRead(fd, &out[total], offsetof(HddInstallEntry, name));
-                func_002EF0D0(out[total].name, 0, sizeof(out[total].name));
+                memset(out[total].name, 0, sizeof(out[total].name));
                 k = 0;
                 out[total].name[0] = tmp[i].name[0];
                 while (tmp[i].name[k] != 0) {
@@ -583,7 +583,7 @@ int hdd_init_sub(void)
 
     hdd_set_pass_names_x();
     hdd_unmount_dev();
-    func_002F0008(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
+    sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
     fd = sceOpen(path, 2);
     if (fd >= 0) {
         sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
@@ -593,7 +593,7 @@ int hdd_init_sub(void)
     retry_busy = 0;
     retry_io = 0;
 retry: /* DEBT(GOTO): original retries partition open/create via backward goto (no loop hoisting) */
-    func_002F0008(path, g_HddFormatPartitionFmt, GetSaveProductCode(), g_HddPassNameF, g_HddPassNameR);
+    sprintf(path, g_HddFormatPartitionFmt, GetSaveProductCode(), g_HddPassNameF, g_HddPassNameR);
     fd = sceOpen(path, 0x203);
     if (fd < 0) {
         switch (fd) {
@@ -616,7 +616,7 @@ retry: /* DEBT(GOTO): original retries partition open/create via backward goto (
     }
     n = hdd_InstalledMb(0) / 128;
     for (i = 0; i < n; i++) {
-        if (sceIoctl2(fd, 0x6801, g_HddSubPartitionSize, func_002F0840(g_HddSubPartitionSize) + 1, 0, 0) < 0) {
+        if (sceIoctl2(fd, 0x6801, g_HddSubPartitionSize, strlen(g_HddSubPartitionSize) + 1, 0, 0) < 0) {
             sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
             retry_io++;
             sceClose(fd);
@@ -628,7 +628,7 @@ retry: /* DEBT(GOTO): original retries partition open/create via backward goto (
         }
     }
     sceClose(fd);
-    func_002F0008(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
+    sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
     if (sceFormat(g_HddPfsDeviceName, path, (u8 *)&arg, 4) < 0) {
         hdd_set_pass_names();
         return 1;
@@ -714,7 +714,7 @@ int hdd_CopyDvdFiles(void)
     register int off __asm__("$17");
     s32 stride = 24;
 
-    func_002F0008(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
+    sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
     n = g_HddHeadCount;
     for (i = 0; i < n; i++) {
         if (hdd_rmode_get(i) != 0) {
@@ -738,7 +738,7 @@ int hdd_CopyDvdFiles(void)
     do {
         {
             s32 d2;
-            if (func_002EEE88(g_HddCopyBuf0, dvd_hdd_copy_system_cnf_buff, 0x20) != 0) {
+            if (memcmp(g_HddCopyBuf0, dvd_hdd_copy_system_cnf_buff, 0x20) != 0) {
                 i = 0;
                 goto restart_file; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -782,7 +782,7 @@ int hdd_CopyDvdFiles(void)
                 if (ret != rem) {
                     break;
                 }
-                if (func_002EEE88(buf1, buf2, chunk2) == 0) {
+                if (memcmp(buf1, buf2, chunk2) == 0) {
                     break;
                 }
                 ret = sceLseek(fd, neg_c2, 1);
@@ -828,7 +828,7 @@ int hdd_CopyDvdFiles(void)
             if (ret != max_chunk) {
                 break;
             }
-            if (func_002EEE88(buf1, buf2, 0x100000) != 0) {
+            if (memcmp(buf1, buf2, 0x100000) != 0) {
                 ret = sceLseek(fd, -0x100000, 1);
                 if (ret < 0) {
                     continue;
@@ -1017,7 +1017,7 @@ void hdd_ins_size_check(void)
         hdd_unmount_dev();
     }
     hdd_set_pass_names_x();
-    func_002F0008(path, g_HddProductPassPathFmt, GetSaveProductCode(), g_HddPassNameR);
+    sprintf(path, g_HddProductPassPathFmt, GetSaveProductCode(), g_HddPassNameR);
     fd = sceOpen(path, 1);
     if (fd >= 0) {
         cur_size = sceIoctl2(fd, 0x6803, 0, 0, 0, 0);
@@ -1088,7 +1088,7 @@ int hdd_InstallPercent(void)
     if (g_HddInstallTotal == 0) {
         return 0;
     }
-    pct = func_002E9C38(g_HddInstallDone * 100, g_HddInstallTotal);
+    pct = __divdi3(g_HddInstallDone * 100, g_HddInstallTotal);
     if (pct >= 100) {
         pct = 100;
     }
@@ -1199,23 +1199,26 @@ extern HddPatch31 g_HddResourcePatch31;
 extern void *g_HddResourceData;
 int sceLseek(int, int, int);
 
+/* DEBT(TYPE): memcpy as an ordinary call; the compiler's own memcpy gives other registers here */
+#define CALL_memcpy_INT EE_PROTO(void *(*)(void *, const void *, int), memcpy)
+
 int HddResourceWrite(int fd)
 {
     HddMetaHdr hdr;
     u8 *buf = g_HddCopyBuf0;
-    register int len __asm__("$17");
+    int len;
     int off2;
     int ret;
     int i;
 
-    func_002F0C10(hdr.magic, g_HddIconMagic, 9);
-    func_002EF0D0(hdr.magic + 9, 0, 3);
+    strncpy(hdr.magic, g_HddIconMagic, 9);
+    memset(hdr.magic + 9, 0, 3);
     hdr.ent[0].off = 0x200;
     len = g_HddSystemCnfSize;
     hdr.ent[0].sz = len;
     hdr.unk0C = 0;
     hdr.ent[1].off = ((len + 0x1FF) / 0x200) * 0x200 + 0x200;
-    len = func_002F0840(g_HddIconSysText);
+    len = strlen(g_HddIconSysText);
     hdr.ent[1].sz = len;
     off2 = hdr.ent[1].off + ((len + 0x1FF) / 0x200) * 0x200;
     len = g_HddResourceSize;
@@ -1223,7 +1226,7 @@ int HddResourceWrite(int fd)
     hdr.ent[2].sz = len;
     hdr.off28 = off2;
     hdr.sz2C = len;
-    func_002EF0D0(hdr.pad30, 0, 0x1D0);
+    memset(hdr.pad30, 0, 0x1D0);
     ret = sceWrite(fd, &hdr, 0x200);
     if (ret < 0) {
         return ret;
@@ -1231,12 +1234,9 @@ int HddResourceWrite(int fd)
     for (i = 0; i < 3; i++) {
         int off = hdr.ent[i].off;
         int sz = hdr.ent[i].sz;
-        {
-            register int tmp __asm__("$3") = (sz + 0x1FF) / 0x200;
-            len = tmp * 0x200;
-        }
+        len = (sz + 0x1FF) / 0x200 * 0x200;
 
-        func_002EF0D0(buf, 0, len);
+        memset(buf, 0, len);
         {
             register int one __asm__("$2") = 1;
             if (i == one) {
@@ -1253,17 +1253,17 @@ int HddResourceWrite(int fd)
             }
             goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */
         case0:
-            func_002EEF1C(buf, dvd_hdd_copy_system_cnf_buff, sz);
+            memcpy(buf, dvd_hdd_copy_system_cnf_buff, sz);
             goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */
         case1:
             {
-                void *r = (void *)func_002EEF1C(buf, g_HddIconSysText, sz);
+                void *r = (void *)CALL_memcpy_INT(buf, g_HddIconSysText, sz);
                 *(HddPatch31 *)(buf + 0xE) = g_HddResourcePatch31;
                 __asm__("" : : "r"(r));
                 goto sw_done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         case2:
-            func_002EEF1C(buf, g_HddResourceData, sz);
+            memcpy(buf, g_HddResourceData, sz);
         sw_done:;
         }
         ret = sceLseek(fd, off, 0);
@@ -1298,7 +1298,7 @@ void hdd_thread_main(void)
 
             hdd_unmount_dev();
             hdd_set_pass_names_x();
-            func_002F0008(path, g_HddFormatPartitionFmt, GetSaveProductCode(), g_HddPassNameF, g_HddPassNameR);
+            sprintf(path, g_HddFormatPartitionFmt, GetSaveProductCode(), g_HddPassNameF, g_HddPassNameR);
             hdd_set_pass_names();
             fd = sceOpen(path, 3);
             if (fd >= 0) {
@@ -1377,7 +1377,7 @@ void hdd_HelpPicture(int idx, int tbp)
 
     pal = g_HddProgressPicData + (idx << 10);
     src = g_HddProgressPicData + (idx * 0x24C1 + 0x10400);
-    func_002EF0D0(g_HelpPictureBuf, 0, 0x4000);
+    memset(g_HelpPictureBuf, 0, 0x4000);
     for (y = 0; y < 0x61; y++) {
         for (x = 0; x < 0x61; x++) {
             g_HelpPictureBuf[(y << 7) + x] = *src++;
@@ -1413,7 +1413,7 @@ void hdd_WallFrame(int idx, int tbp)
     }
     pal = g_HddWallPicData + ((idx * 4) << 8);
     src = g_HddWallPicData + (sum + 0x1400);
-    func_002EF0D0(g_HelpPictureBuf, 0, 0x40000);
+    memset(g_HelpPictureBuf, 0, 0x40000);
     i = 0;
     for (y = 0; y < g_HddWallFrameH[idx]; y++) {
         for (x = 0; x < g_HddWallFrameW[idx]; x++) {
@@ -1437,7 +1437,7 @@ void hdd_DrawProgress(void)
     if (g_HddInstallTotal == 0) {
         pct = 0;
     } else {
-        pct = func_002E9C38(g_HddInstallDone << 6, g_HddInstallTotal);
+        pct = __divdi3(g_HddInstallDone << 6, g_HddInstallTotal);
     }
     if (pct != g_HddProgressFrame) {
         g_HddProgressFrame = pct;
@@ -1453,7 +1453,7 @@ void hdd_kabe_disp(void)
     if (g_HddInstallTotal == 0) {
         pct = 0;
     } else {
-        pct = func_002E9C38(g_HddInstallDone << 6, g_HddInstallTotal);
+        pct = __divdi3(g_HddInstallDone << 6, g_HddInstallTotal);
     }
     if (D_0057CB88 == pct) {
         D_0057CB88 += 14;
@@ -1593,7 +1593,7 @@ int hdd_ReadModuleFiles(void)
                         task_wait(1);
                     }
                     FlushCache(0);
-                    if (func_002EEE88(buf_dvd, buf_hdd, chunk) != 0) {
+                    if (memcmp(buf_dvd, buf_hdd, chunk) != 0) {
                         g_HddVerifyResults[i].failed = 1;
                         g_HddVerifyResults[i].mismatch = 1;
                         g_HddVerifyResults[i].mismatchLba = lba_cur_s;
@@ -1646,7 +1646,7 @@ int hdd_ReadModuleFiles(void)
                     task_wait(1);
                 }
                 FlushCache(0);
-                if (func_002EEE88(buf_dvd, buf_hdd, 0x100000) != 0) {
+                if (memcmp(buf_dvd, buf_hdd, 0x100000) != 0) {
                     g_HddVerifyResults[i].failed = 1;
                     g_HddVerifyResults[i].mismatch = 1;
                     g_HddVerifyResults[i].mismatchLba = lba_cur;

@@ -168,7 +168,7 @@ void TOMenuGetPadStatus(void)
 
 void TOMenuClearControlPadBuff(void)
 {
-    func_002EF0D0(&D_003238D0, 0, 0x40);
+    memset(&D_003238D0, 0, 0x40);
     D_003238D0.b1E = 0x80;
     D_003238D0.b1F = 0x80;
     D_003238D0.b20 = 0x80;

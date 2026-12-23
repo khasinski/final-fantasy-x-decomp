@@ -34,13 +34,13 @@ void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
     c->params.guardedId = saved;
     MsVectorRect2Polar(sp10, pos, &a2, 0, 0);
     a2 = MsNearRag(a1, a2);
-    if (func_002EC198(func_002ED038(a2 - a1), 0) < 0) {
+    if (dpcmp(fptodp(a2 - a1), 0) < 0) {
         angle = -angle;
     }
     x = pos[0];
     z = pos[2];
-    s = func_002E89C0(angle);
-    cs = func_002E8648(angle);
+    s = sinf(angle);
+    cs = cosf(angle);
     pos[0] = cs * x - s * z;
     pos[2] = s * x + cs * z;
 }

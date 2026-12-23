@@ -21,8 +21,8 @@ void saHostTaskYield(SaTask *task);
 void saTaskBody(SaTask *task); /* supplied by the game */
 
 /* ---- printf (sa_task.c) ----
- * printf_hook_set patches the code of the SDK's printf, func_002EF240, so that it jumps to the hook. The C version stores the
- * function here. The port writes func_002EF240, which has to call the hook with its arguments if there is one.
+ * printf_hook_set patches the code of the SDK's printf, printf, so that it jumps to the hook. The C version stores the
+ * function here. The port writes printf, which has to call the hook with its arguments if there is one.
  *
  * saHostPrint       prints a finished string, as the printf without the hook would. */
 extern void (*g_SaPrintfHook)(void);

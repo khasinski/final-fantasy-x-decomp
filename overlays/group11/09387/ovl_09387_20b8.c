@@ -238,7 +238,7 @@ void ego_vanish_death_scene_task(Arg20B8 *arg)
         if (s->total < 280) {
             break;
         }
-        func_002EF0D0(buf, 0, 16);
+        memset(buf, 0, 16);
         buf[1] = 30.0f;
         call_3c60(&g_1090, buf, 0.02f);
 

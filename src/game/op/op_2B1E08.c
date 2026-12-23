@@ -177,7 +177,7 @@ void op_gs1_transfer(void)
 
 void op_random_seed(void)
 {
-    register int seed __asm__("$3") = func_002EFD78();
+    register int seed __asm__("$3") = rand();
 
     VU0_RAND_SEED(seed);
 }

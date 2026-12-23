@@ -27,7 +27,7 @@ void effect_camera_depth_step_checked(CameraDepth *a0, float *a1) {
             effect_camera_depth_step_table_eased(a0, a1);
             break;
         default:
-            func_002EF240(D_01B0B6F0, a0->mode);
+            printf(D_01B0B6F0, a0->mode);
             effect_debug_error_screen(14, D_01B0B4D0, 0x723);
             break;
     }

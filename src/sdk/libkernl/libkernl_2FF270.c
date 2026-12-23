@@ -44,9 +44,9 @@ int _lf_version(void)
     u8 *p = g_SifRpcVersionString;
     int ret = 0;
 
-    if (func_002EEE88(&D_795368, p, 4) != 0) {
-        if (func_002EEE88(&D_795368, g_SceLoadFileVersionString, 4) != 0) {
-            ret = func_002EEE88(p, g_SceLoadFileVersionString, 4) != 0;
+    if (memcmp(&D_795368, p, 4) != 0) {
+        if (memcmp(&D_795368, g_SceLoadFileVersionString, 4) != 0) {
+            ret = memcmp(p, g_SceLoadFileVersionString, 4) != 0;
         }
     }
     return ret;
@@ -55,7 +55,7 @@ int _lf_version(void)
 int sceSifLoadFileReset(void)
 {
     g_SceLoadFileBindState = -1;
-    func_002EF0D0(&D_795368, 0, 4);
+    memset(&D_795368, 0, 4);
     return 0;
 }
 
@@ -75,7 +75,7 @@ int _sceSifLoadModuleBuffer(int id, int arglen, int args_i, int *res)
             __builtin_memcpy(g_LoadFileBuf.arg, args, 0xFC);
             g_LoadFileBuf.w4 = 0xFC;
         } else {
-            func_002EEF1C(g_LoadFileBuf.arg, args, arglen);
+            memcpy(g_LoadFileBuf.arg, args, arglen);
             g_LoadFileBuf.w4 = arglen;
         }
     } else {
@@ -107,7 +107,7 @@ int sceSifStopModule(int id, int arglen, const char *args, int *res)
             __builtin_memcpy(g_LoadFileBuf.arg, args, 0xFC);
             g_LoadFileBuf.w4 = 0xFC;
         } else {
-            func_002EEF1C(g_LoadFileBuf.arg, args, arglen);
+            memcpy(g_LoadFileBuf.arg, args, arglen);
             g_LoadFileBuf.w4 = arglen;
         }
     } else {
@@ -146,7 +146,7 @@ int sceSifSearchModuleByName(const char *path)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    func_002F0C10(g_LoadFileBuf.u.path, path, 0xFC);
+    strncpy(g_LoadFileBuf.u.path, path, 0xFC);
     g_LoadFileBuf.u.path[0xFB] = 0;
     if (sceSifCallRpc(&D_795340, 9, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, 4, 0, 0) < 0) {
         return -0x10001;
@@ -189,14 +189,14 @@ int _sceSifLoadModule(const char *path, int arglen, const char *args, int *res, 
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    func_002F0C10(g_LoadFileBuf.u.path, path, 0xFC);
+    strncpy(g_LoadFileBuf.u.path, path, 0xFC);
     g_LoadFileBuf.u.path[0xFB] = 0;
     if (args != 0) {
         if (arglen >= 0xFD) {
             __builtin_memcpy(g_LoadFileBuf.arg, args, 0xFC);
             g_LoadFileBuf.r.i = 0xFC;
         } else {
-            func_002EEF1C(g_LoadFileBuf.arg, args, arglen);
+            memcpy(g_LoadFileBuf.arg, args, arglen);
             g_LoadFileBuf.r.i = arglen;
         }
     } else {
@@ -235,9 +235,9 @@ int _sceSifLoadElfPart(const char *path, const char *arg, int result, int rpc)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    func_002F0C10(g_LoadFileBuf.u.path, path, 0xFC);
+    strncpy(g_LoadFileBuf.u.path, path, 0xFC);
     g_LoadFileBuf.u.path[0xFB] = 0;
-    func_002F0C10(g_LoadFileBuf.arg, arg, 0xFC);
+    strncpy(g_LoadFileBuf.arg, arg, 0xFC);
     g_LoadFileBuf.arg[0xFB] = 0;
     if (sceSifCallRpc(&D_795340, rpc, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, 0x10, 0, 0) < 0) {
         return -0x10001;

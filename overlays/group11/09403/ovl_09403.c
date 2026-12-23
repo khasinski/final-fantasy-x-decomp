@@ -177,7 +177,7 @@ void body_splash_bone27_dust_anime_task(W3Task *t)
     float frac;
 
     frac = (float)(D_01B00F30 + 1) / (float)D_01B00F34;
-    ang = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
+    ang = (float)rand() * 4.656612873077393e-10f * 360.0f;
     rcefObjAttachChr(o, D_00313CB0.caster, 27);
     rcefObjSetMode(o, 64);
     o->flagsBC |= 0x4000;
@@ -206,7 +206,7 @@ void body_splash_bone43_dust_anime_task(W3Task *t)
     float frac;
 
     frac = (float)(D_01B00F30 + 1) / (float)D_01B00F34;
-    ang = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
+    ang = (float)rand() * 4.656612873077393e-10f * 360.0f;
     rcefObjAttachChr(o, D_00313CB0.caster, 43);
     rcefObjSetMode(o, 64);
     o->flagsBC |= 0x4000;

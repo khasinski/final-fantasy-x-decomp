@@ -277,7 +277,7 @@ int pppDrawShapeFieldSpdAlloc(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     if (s->parts == 0) {
         return 0;
     }
-    func_002EF0D0(s->parts, 0, k->count * sizeof(*s->parts));
+    memset(s->parts, 0, k->count * sizeof(*s->parts));
     s->aux = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, 0xC);
     if (s->aux == 0) {
         return 0;
@@ -286,12 +286,12 @@ int pppDrawShapeFieldSpdAlloc(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     if (s->colors == 0) {
         return 0;
     }
-    func_002EF0D0(s->colors, 0, s->nrec * sizeof(*s->colors));
+    memset(s->colors, 0, s->nrec * sizeof(*s->colors));
     s->velocities = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->nrec * sizeof(*s->velocities));
     if (s->velocities == 0) {
         return 0;
     }
-    func_002EF0D0(s->velocities, 0, s->nrec * sizeof(*s->velocities));
+    memset(s->velocities, 0, s->nrec * sizeof(*s->velocities));
     return 1;
 }
 
@@ -657,12 +657,12 @@ int pppDrawShapeFieldGlobalAlloc(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
     if (s->parts == 0) {
         return 0;
     }
-    func_002EF0D0(s->parts, 0, k->count * sizeof(*s->parts));
+    memset(s->parts, 0, k->count * sizeof(*s->parts));
     s->colors = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->nrec * sizeof(*s->colors));
     if (s->colors == 0) {
         return 0;
     }
-    func_002EF0D0(s->colors, 0, s->nrec * sizeof(*s->colors));
+    memset(s->colors, 0, s->nrec * sizeof(*s->colors));
     return 1;
 }
 

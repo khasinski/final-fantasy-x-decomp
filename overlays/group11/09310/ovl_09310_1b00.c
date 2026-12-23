@@ -49,7 +49,7 @@ void blender_emit_sparks_step(void)
     p->velocity[2] = (frnd() - 1.5f) * 0.4f;
     p->angle = op_random(3.1415927f);
     p->scale = 0.17f;
-    t = ((func_002EFD78() % 33) & 0xfffffffeU) + 32;
+    t = ((rand() % 33) & 0xfffffffeU) + 32;
     p->life = t;
     p->colorDuration = t >> 1;
     p->colorFrame = -(t >> 1);
@@ -75,7 +75,7 @@ void blender_emit_sparks_step(void)
     p->velocity[2] = (frnd() - 1.5f) * 0.4f;
     p->angle = 0.0f;
     p->scale = 0.17f;
-    t = ((func_002EFD78() % 25) & 0xfffffffeU) + 24;
+    t = ((rand() % 25) & 0xfffffffeU) + 24;
     p->life = t;
     p->colorDuration = t >> 1;
     p->colorFrame = -(t >> 1);

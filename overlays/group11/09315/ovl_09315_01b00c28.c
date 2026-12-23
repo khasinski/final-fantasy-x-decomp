@@ -102,7 +102,7 @@ void karma_spawn_trails_task(P8Task *arg0) {
         effect_task_enqueue(t);
     }
 
-    w->spawnDelay = (func_002EFD78() % 6) + 1;
+    w->spawnDelay = (rand() % 6) + 1;
     if (w->pending <= 0) {
         P8PObj *s0 = &D_01B06490;
         u8 *b1f00;

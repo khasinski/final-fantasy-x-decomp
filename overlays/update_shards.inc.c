@@ -27,7 +27,7 @@ extern void sceVu0UnitMatrix(Matrix), sceVu0RotMatrixZ(Matrix, Matrix, float), s
     sceVu0RotMatrixY(Matrix, Matrix, float);
 struct OmdH;
 extern void DRAW_SHARD(struct OmdH *, struct OmdH *, Matrix, Matrix, u64, u64, int, int, int, int, float, float);
-extern int func_002EFD78(void);
+extern int rand(void);
 extern float op_random(float), op_random_p(float);
 extern AnimatedParticleSlot *ALLOC_PARTICLE(void);
 extern ShapeAnimation **GET_MATERIAL(void *, int);
@@ -155,7 +155,7 @@ void UPDATE_SHARDS(void)
     }
     END_SHARDS();
     for (i = 0; i < 2; i++) {
-        s = &w->shards[func_002EFD78() % 100];
+        s = &w->shards[rand() % 100];
         if (s->delay > 0 || s->scaleLeft < 11)
             continue;
         p = ALLOC_PARTICLE();
@@ -182,7 +182,7 @@ void UPDATE_SHARDS(void)
     }
     for (i = 0; i < 2; i++) {
         ShapeAnimation **m;
-        s = &w->shards[func_002EFD78() % 100];
+        s = &w->shards[rand() % 100];
         if (s->delay > 0 || s->scaleLeft < 51)
             continue;
         p = ALLOC_PARTICLE();

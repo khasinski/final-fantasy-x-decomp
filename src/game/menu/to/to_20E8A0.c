@@ -8,7 +8,7 @@
 
 void TODapsInit(void)
 {
-    func_002EF0D0(g_TODapsBuf, 0, 0x800);
+    memset(g_TODapsBuf, 0, 0x800);
     g_TODapsBufPos = 0;
     g_TODapsPosX = 10;
     g_TODapsPosY = 10;
@@ -27,10 +27,10 @@ void TODapsSetPos(int x, int y)
 
 void TODapsString(char *s)
 {
-    int n = func_002F0840(s);
+    int n = strlen(s);
 
     if (n != 0 && g_TODapsBufPos + n < 0x7C0) {
-        func_002F072C(g_TODapsBuf + g_TODapsBufPos, s);
+        strcpy(g_TODapsBuf + g_TODapsBufPos, s);
         g_TODapsBufPos += n;
     }
 }
@@ -39,7 +39,7 @@ void TODapsInteger(int a)
 {
     char buf[0x20];
 
-    func_002F0008(buf, g_TODapsIntegerFmt, a);
+    sprintf(buf, g_TODapsIntegerFmt, a);
     TODapsString(buf);
 }
 
@@ -49,7 +49,7 @@ void TODapsPrintf(char *fmt, ...)
     va_list ap;
 
     R4_VA_START(ap, fmt);
-    func_002F46B0(buf, fmt, ap);
+    vsprintf(buf, fmt, ap);
     TODapsString(buf);
 }
 

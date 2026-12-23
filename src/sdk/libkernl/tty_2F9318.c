@@ -440,10 +440,10 @@ void printfloat(double x)
         kprintf(g_SceTtyFloatNegExpFmt, exp);
     }
 }
-long func_002E9C38(long, long);
-long func_002EA5C8(long, long);
-unsigned long func_002EAC90(unsigned long, unsigned long);
-unsigned long func_002EB260(unsigned long, unsigned long);
+long __divdi3(long, long);
+long __moddi3(long, long);
+unsigned long __udivdi3(unsigned long, unsigned long);
+unsigned long __umoddi3(unsigned long, unsigned long);
 
 int func_002F9EE0(const char *fmt, va_list ap)
 {
@@ -565,8 +565,8 @@ int func_002F9EE0(const char *fmt, va_list ap)
                         g_SceTtyPutcharFunc('-');
                     }
                     while (v != 0) {
-                        *--p = func_002EA5C8(v, 10) + '0';
-                        v = func_002E9C38(v, 10);
+                        *--p = __moddi3(v, 10) + '0';
+                        v = __divdi3(v, 10);
                     }
                 }
                 if (pad != 0 && pad < p) {
@@ -590,8 +590,8 @@ int func_002F9EE0(const char *fmt, va_list ap)
                     *--p = '0';
                 } else {
                     while (uv != 0) {
-                        *--p = func_002EB260(uv, 10) + '0';
-                        uv = func_002EAC90(uv, 10);
+                        *--p = __umoddi3(uv, 10) + '0';
+                        uv = __udivdi3(uv, 10);
                     }
                 }
                 if (pad != 0 && pad < p) {

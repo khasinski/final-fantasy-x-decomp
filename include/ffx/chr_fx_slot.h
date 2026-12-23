@@ -20,7 +20,7 @@ extern char g_AtelChNDataDisposeFmt[];
 u32 AtelGetBindMaskStatus(void);
 void Atel_SetBindMask(int id); /* v0: was u16; the asm compares and divides it signed */
 int Ch_DataReadSync(int chr);
-int func_002EF240(const char *fmt, ...);
+int printf(const char *fmt, ...);
 void MsBindOffCamera(Actor *a);
 
 /* c_1402F8 */
@@ -137,7 +137,7 @@ void Sg_GsSCISSOR(int a, int b, int c, int d);
 void Sg_GsXYZF2(int x, int y);
 
 /* c_11C0B0: heap block helpers (DEBT(TYPE): prototypes inferred from the asm) */
-void *func_002EEFCC(void *dst, const void *source, int count);
+void *memmove(void *dst, const void *source, int count);
 void Sg_MemSetFree(R0Blk *blk);
 void *Sg_MemCache_SlideNextFree(void *mem);
 R0Blk *Sg_MemMergeFree(R0Blk *blk);

@@ -353,7 +353,7 @@ void TkMenuDrawBaseMesClutNonEmpty(char *s, int x, int y, int a)
     TkDmaTag *c = (TkDmaTag *)g_TkMenuPacketPtr;
     u8 *end;
 
-    if (func_002F0840(s) != 0) {
+    if (strlen(s) != 0) {
         g_TkMenuPacketPtr = (u8 *)(c + 1);
         end = TOAddPktBaseMesFont(c + 1, s, x, y, a);
         g_TkMenuPacketPtr = (u8 *)end;

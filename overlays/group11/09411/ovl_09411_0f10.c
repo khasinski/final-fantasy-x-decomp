@@ -20,7 +20,7 @@ extern void shape_player_init(OvlPart7650 *, void *);
 void klikk_appear_emit_droplets(u128 *src)
 {
     int i;
-    int n = func_002EFD78() % 3 + 1;
+    int n = rand() % 3 + 1;
     OvlPart7650 *p;
 
     for (i = 0; i < n; i++) {

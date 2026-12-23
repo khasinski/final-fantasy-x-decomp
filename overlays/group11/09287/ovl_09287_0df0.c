@@ -55,7 +55,7 @@ void bash_charge_emit_dust_task(void)
         s0->velocity[2] = (frnd() - 1.5f) * 0.6f;
         s0->angle = op_random(3.1415927f);
         s0->scale = (op_random(1.0f) + 1.0f) * 0.03f;
-        sz = (func_002EFD78() % 16) + 16;
+        sz = (rand() % 16) + 16;
         s0->endColor.rgba[3] = 0;
         s0->life = sz;
         s0->colorDuration = sz;
@@ -85,7 +85,7 @@ void bash_charge_emit_dust_task(void)
         s0->velocity[2] = (frnd() - 1.5f) * 0.6f;
         s0->angle = op_random(3.1415927f);
         s0->scale = (op_random(1.0f) + 1.0f) * 0.15f;
-        sz = (func_002EFD78() % 16) + 16;
+        sz = (rand() % 16) + 16;
         s0->startColor.rgba[3] = 64;
         s0->endColor.rgba[3] = 0;
         s0->startColor.rgba[1] = 160;

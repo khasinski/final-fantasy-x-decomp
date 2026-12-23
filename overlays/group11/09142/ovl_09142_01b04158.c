@@ -6,7 +6,7 @@ void effect_debug_print_vec4_array(float (*v)[4], int n)
 {
     int i;
     for (i = 0; i < n; i++, v++) {
-        func_002EF240(D_01B047A8, (*v)[0], (*v)[1], (*v)[2], (*v)[3], i);
+        printf(D_01B047A8, (*v)[0], (*v)[1], (*v)[2], (*v)[3], i);
     }
 }
 

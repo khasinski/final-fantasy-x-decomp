@@ -68,7 +68,7 @@ void rcbgPreSetSceneNo(int i)
 }
 
 void rcbgSceneInit(W3Pool *o) {
-    func_002EF0D0(o, 0, 0x120);
+    memset(o, 0, 0x120);
     o->flags = 1;
     o->fFC = 10.0f;
 }
@@ -403,7 +403,7 @@ void rcbgSceneWaveC0Update(W3Pool *pool)
             break;
         }
         if (p->iD8 > 0) {
-            f = (float)(p->iD4 + func_002EFD78() % p->iD8);
+            f = (float)(p->iD4 + rand() % p->iD8);
         } else {
             f = (float)p->iD4;
         }

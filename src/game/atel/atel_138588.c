@@ -889,7 +889,7 @@ int AtelGetMapIndex(ScrBlobQ *p, int i) {
     AtelExpansionExtra *s;
 
     if (v == 0) {
-        func_002EF240(g_AtelMapIndexNoneFmt);
+        printf(g_AtelMapIndexNoneFmt);
         return -1;
     }
     v = ((CamInfo *)((char *)p + v))[i].mapIndex;
@@ -908,12 +908,12 @@ int AtelGetMapIndex(ScrBlobQ *p, int i) {
                 lang = 0;
             }
             v = ((int *)((char *)p + s->localizedMapsOffset))[lang];
-            func_002EF240(g_AtelMapIndexCountryFmt, v, lang);
+            printf(g_AtelMapIndexCountryFmt, v, lang);
         } else {
-            func_002EF240(g_AtelMapIndexDefaultFmt, v);
+            printf(g_AtelMapIndexDefaultFmt, v);
         }
     } else {
-        func_002EF240(g_AtelMapIndexDefaultFmt, v);
+        printf(g_AtelMapIndexDefaultFmt, v);
     }
     return v;
 }

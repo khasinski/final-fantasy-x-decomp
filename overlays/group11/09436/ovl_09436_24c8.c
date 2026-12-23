@@ -117,7 +117,7 @@ void energy_rain_explosion_start(void) {
         copy_vec(it->unkA0, it->vec70);
         effect_target_set_org_mtx(i, it->mat40);
 
-        dur = func_002EFD78() % 6 + 45;
+        dur = rand() % 6 + 45;
         it->unkD4 = dur;
         it->unkD0 = dur;
         half_neg = (float)dur * -0.5f;
@@ -133,7 +133,7 @@ void energy_rain_explosion_start(void) {
             it->unk80 = 0.0f;
             it->unk84 = 0.0f;
             it->unk88 = 0.0f;
-            if ((func_002EFD78() & 1) == 0) {
+            if ((rand() & 1) == 0) {
                 it->unk90 = 6.2831855f;
             } else {
                 it->unk90 = -6.2831855f;

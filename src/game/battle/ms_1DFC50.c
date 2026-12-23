@@ -290,7 +290,7 @@ void MsInitBallSpline(s32 id) {
 
 extern double D_0056F7E8;
 extern double D_0056F7F0;
-double func_002ED038(float);
+double fptodp(float);
 void MsMoveSplineSet(int v);
 void MsAddPoint(float *dst, float *a, float *b);
 void MsVectorNormal2(float *dst, float *a, float *b, float f);
@@ -364,9 +364,9 @@ void MsSetBallSpline(int id) {
             MsMoveSplineRegist(2, 0, 0, tmp);
             {
                 double _d;
-                _x = func_002ED038(dt);
+                _x = fptodp(dt);
                 MIPS_LD_CONST_AFTER(_d, D_0056F7E8, _x, 0.001);
-                dt = func_002EC440(func_002EBC08(_x, _d));
+                dt = dptofp(dpsub(_x, _d));
             }
         }
         MsMoveSplineRegist(2, 0, 0, pos);
@@ -397,9 +397,9 @@ void MsSetBallSpline(int id) {
                 MsMoveSplineRegist(2, 0, 0, tmp);
                 {
                     double _d;
-                    _x = func_002ED038(dt);
+                    _x = fptodp(dt);
                     MIPS_LD_CONST_AFTER(_d, D_0056F7F0, _x, 0.001);
-                    dt = func_002EC440(func_002EBC08(_x, _d));
+                    dt = dptofp(dpsub(_x, _d));
                 }
             }
             MsMoveSplineRegist(2, 0, 0, opt);

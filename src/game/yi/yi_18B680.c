@@ -94,11 +94,11 @@ void yiPalette_AddBlueBias(Sys597F00 *p)
     u8 *q;
     int i;
 
-    func_002EF0D0(a, 0, 0x10);
+    memset(a, 0, 0x10);
     q = (u8 *)p + offsetof(Sys597F00, source[0].colors);
     i = YI_PALETTE_COUNT - 1;
     a[0] = 1.0f;
-    func_002EF0D0(b, 0, 0x10);
+    memset(b, 0, 0x10);
     {
         register volatile int *reg __asm__("$2") = (volatile int *)0x10000000; /* DEBT(REG): issue the timer reset via v0. */
         __asm__("" : "+r"(reg)); /* DEBT(ORDER): load the timer address before setting the blue bias. */
@@ -402,7 +402,7 @@ void yiColor_TransformMulAdd(u32 *dst_p, u32 *src_p, const float *mul_p, const f
     volatile u32 *src; /* DEBT(FAKE): keeps the loads in place */
     int i;
 
-    func_002EF0D0(v, 0, 0x10);
+    memset(v, 0, 0x10);
     v[1] = 255.0f;
     YI_COLOR_LOAD_MUL_ADD(&m1, &m2, v, mul_p, add_p);
     src = (u32 *)src_p;
@@ -438,7 +438,7 @@ void yiColor_TransformGamma(void *dst_p, void *src_p, int n, float gamma)
     YiMat48 *p1;
     YiMat48 *p2;
 
-    func_002EF0D0(v, 0, 0x10);
+    memset(v, 0, 0x10);
     v[1] = 255.0f;
     p1 = &m1;
     lut = (float *)VU0_DATA_MEM;
@@ -528,7 +528,7 @@ void yiPalette_TransformAll(Sys597F00 *sys)
     int x;
     int k;
 
-    func_002EF0D0(clamp, 0, 0x10);
+    memset(clamp, 0, 0x10);
     clamp[1] = 255.0f;
 
     mul[0] = sys->palette.mul[0];

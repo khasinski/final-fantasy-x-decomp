@@ -34,14 +34,14 @@ void sahagin_dive_spawn_bubble(void *a0, void *a1, float *a2)
         return;
     }
     p->remaining = 0x20;
-    p->pos[0] = a2[0] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[1] = a2[1] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[2] = a2[2] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->velocity[0] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
-    p->velocity[1] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
-    p->velocity[2] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
-    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.015;
+    p->pos[0] = a2[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[1] = a2[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->pos[2] = a2[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
+    p->velocity[0] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
+    p->velocity[1] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
+    p->velocity[2] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.015;
 }
 
 int sahagin_dive_emit_bubbles(int idx)

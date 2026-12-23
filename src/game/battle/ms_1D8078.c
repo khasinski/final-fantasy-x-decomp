@@ -212,7 +212,7 @@ void MsNumberDrawProcess(void)
                 int n, j, xoff;
 
                 c->countdownPhase += (float)spd / (float)(cnt + 1) * 0.125f;
-                s = func_002E89C0(c->countdownPhase) + 1.0f;
+                s = sinf(c->countdownPhase) + 1.0f;
                 r = (u8)(s * 12.0f + 140.0f);
                 g = (u8)(s * 12.0f + 50.0f);
                 b = (u8)(s * 6.0f + 60.0f);

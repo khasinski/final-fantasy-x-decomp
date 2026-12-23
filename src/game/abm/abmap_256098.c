@@ -72,7 +72,7 @@ extern char g_AbmapDumpMatrixFmt[];
 
 void dumpMatrix(char *name, float *m)
 {
-    func_002EF240(g_AbmapDumpMatrixFmt, name,
+    printf(g_AbmapDumpMatrixFmt, name,
                   m[0], m[1], m[2], m[3],
                   m[4], m[5], m[6], m[7],
                   m[8], m[9], m[10], m[11],
@@ -361,20 +361,20 @@ void abmap_dump_bytes(int a, u8 *p, int n)
 {
     int i;
 
-    func_002EF240(g_AbmapDumpBytesHeaderFmt, a, p);
+    printf(g_AbmapDumpBytesHeaderFmt, a, p);
     for (i = 0; i < n; i++) {
         if ((i & 0xF) == 0xF) {
-            func_002EF240(g_AbmapDumpBytesByteNewlineFmt, *p);
+            printf(g_AbmapDumpBytesByteNewlineFmt, *p);
         } else {
-            func_002EF240(g_AbmapDumpBytesByteFmt, *p);
+            printf(g_AbmapDumpBytesByteFmt, *p);
         }
         p++;
     }
-    func_002EF240(g_AbmapDumpBytesNewlineStr);
+    printf(g_AbmapDumpBytesNewlineStr);
 }
 
 void abmap_dump_panel(R6Dump *d) {
-    func_002EF240(g_AbmapDumpPanelFmt, d->h0, d->h4, d->h8, d->hC, d->h10, d->h12, d->b14, d->b15, d->b16);
+    printf(g_AbmapDumpPanelFmt, d->h0, d->h4, d->h8, d->hC, d->h10, d->h12, d->b14, d->b15, d->b16);
 }
 
 AbmNodeParam *abmap_get_node_param(int a, u8 **out)

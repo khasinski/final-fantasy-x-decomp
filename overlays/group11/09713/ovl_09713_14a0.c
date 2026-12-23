@@ -33,12 +33,12 @@ void yu_yevon_tail_genko_spawn_white(void *a0, void *a1, float *a2)
     }
     p->flags = 2;
     p->max_life = p->life = (int)D_528;
-    p->pos[0] = a2[0] + D_518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[1] = a2[1] + D_518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[2] = a2[2] + D_518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->vel[0] = D_530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->vel[1] = D_530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->vel[2] = D_530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->rot = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->scale = D_520 * 0.899999976f + (D_520 * 0.100000001f) * ((float)(func_002EFD78() & 0x7FFF) / 32767.0f);
+    p->pos[0] = a2[0] + D_518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->pos[1] = a2[1] + D_518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->pos[2] = a2[2] + D_518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->vel[0] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->vel[1] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->vel[2] = D_530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->rot = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->scale = D_520 * 0.899999976f + (D_520 * 0.100000001f) * ((float)(rand() & 0x7FFF) / 32767.0f);
 }

@@ -475,7 +475,7 @@ void rcefScreenShake(RcefMainCtx *o)
     if (mode >= 3 && o->shake.duration > 0) {
         s *= (float)(o->shake.duration - o->shake.elapsed) / (float)o->shake.duration;
     }
-    amp = (float)(o->shake.amplitude + func_002EFD78() % o->shake.randomRange);
+    amp = (float)(o->shake.amplitude + rand() % o->shake.randomRange);
     if (odd != 0) {
         x = s * amp;
         y = 0.0f;
@@ -543,7 +543,7 @@ void rcefObjInit(void *p)
 {
     RcefObj *o = p;
 
-    func_002EF0D0(o, 0, sizeof(*o));
+    memset(o, 0, sizeof(*o));
     rcefTaskInit(&o->task);
     o->scale[3] = 0;
     o->particleScale[3] = 0;
@@ -879,7 +879,7 @@ void rcefObjClearMode(RcefObj *o) {
 }
 
 void rcefParInit(RcefPar *o) {
-    func_002EF0D0(o, 0, sizeof(*o));
+    memset(o, 0, sizeof(*o));
     o->part.pose.angles[3] = 1;
     o->part.pose.position.w = 1.0f;
     o->sx = 1.0f;
@@ -966,7 +966,7 @@ void rcefParProc(void *b)
 
 
 void rcefAnimeInit(RcefAnimation *o) {
-    func_002EF0D0(o, 0, sizeof(*o));
+    memset(o, 0, sizeof(*o));
     o->step = 0x200;
 }
 
@@ -1051,7 +1051,7 @@ void rcefAnimeStep(RcefAnimation *o)
 }
 
 void rcefModelInit(RcefDrawObj *b) {
-    func_002EF0D0(b, 0, sizeof(*b));
+    memset(b, 0, sizeof(*b));
 }
 
 void rcefModelFini(void *b)
@@ -1126,7 +1126,7 @@ void func_001A1BE8(RcefDrawObj *unused)
 
 void rcefTaskInit(W3Task *t)
 {
-    func_002EF0D0(t, 0, sizeof(W3Task));
+    memset(t, 0, sizeof(W3Task));
     t->flags |= 1;
     t->fnCleanup = rcefTaskFini;
     t->prio = 0x8000;

@@ -157,78 +157,13 @@ typedef struct {
     } fraction;
 } fp_number_sf;
 
-/*
- * newlib 1.x pieces (libc area 0x2ED000-0x2F2300): struct _reent and friends.
- * DEBT(PADDING): only the members used by the matched functions are named.
- */
-typedef int (*W11ReadFn)(void *cookie, char *buf, int n);
-typedef int (*W11WriteFn)(void *cookie, const char *buf, int n);
-typedef long (*W11SeekFn)(void *cookie, long off, int whence);
-typedef int (*W11CloseFn)(void *cookie);
+/* newlib's own headers are in src/sdk/newlib/libc/include. The game needs only this much of them. */
+typedef struct __sFILE FILE;
 
-typedef struct W11File {
-    u8 *_p;
-    int _r;
-    int _w;
-    short _flags;
-    short _file;
-    u8 *_bf_base;
-    int _bf_size;
-    int _lbfsize;
-    void *_cookie;
-    W11ReadFn _read;
-    W11WriteFn _write;
-    W11SeekFn _seek;
-    W11CloseFn _close;
-    u8 *_ub_base;
-    int _ub_size;
-    u8 *_up;
-    int _ur;
-    u8 _ubuf[3];
-    u8 _nbuf[1];
-    u8 *_lb_base;
-    int _lb_size;
-    int _blksize;
-    int _offset;
-    struct W11Reent *_data;
-} W11File; /* newlib FILE, 0x58 bytes */
-
-typedef struct W11Bigint {
-    struct W11Bigint *_next;
-    int _k;
-    int _maxwds;
-    int _sign;
-    int _wds;
-    u32 _x[1];
-} W11Bigint; /* newlib Bigint (dtoa/strtod) */
-
-struct W11Glue {
-    struct W11Glue *_next;
-    int _niobs;
-    W11File *_iobs;
-};
-
-typedef struct W11Reent {
+struct _reent {     /* the first members */
     int _errno;
-    W11File *_stdin;
-    W11File *_stdout;
-    W11File *_stderr;
-    u8 pad0[0x30 - 0x10];
-    int _current_category;
-    const char *_current_locale;
-    int __sdidinit;
-    void (*__cleanup)(struct W11Reent *);
-    struct W11Bigint *_result;
-    int _result_k;
-    struct W11Bigint *_p5s;
-    W11Bigint **_freelist;
-    u8 pad0b[0x58 - 0x50];
-    u32 _rand_next;
-    char *_strtok_last;
-    u8 pad1[0x1D8 - 0x60];
-    struct W11Glue __sglue;
-    W11File __sf[3];
-} W11Reent;
+    FILE *_stdin, *_stdout, *_stderr;
+};
 
 /* DEBT(NAME): ring buffer layout inferred from QueuePeekWriteDone/QueuePeekReadDone */
 typedef struct W11Ring {

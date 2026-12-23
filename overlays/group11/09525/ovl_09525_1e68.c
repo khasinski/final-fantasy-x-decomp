@@ -22,7 +22,7 @@ void debug_mem_snapshot_save(u32 *a0, u32 *a1, u32 *a2)
     D_01B06320 = a0;
     D_01B06324 = a1;
     D_01B06328 = a2;
-    func_002EF240(D_01B04600, a0, a1, a2);
+    printf(D_01B04600, a0, a1, a2);
     cond = (a0 < a1);
     if (cond) {
         do {
@@ -40,9 +40,9 @@ void debug_mem_snapshot_diff(int a0)
     while (p < end) {
         if (*q != *p) {
             if (a0 != 0) {
-                func_002EF240(D_01B04620);
+                printf(D_01B04620);
             }
-            func_002EF240(D_01B04628, p, *q, *p);
+            printf(D_01B04628, p, *q, *p);
         }
         p++;
         q++;

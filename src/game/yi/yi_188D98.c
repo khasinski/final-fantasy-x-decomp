@@ -290,15 +290,15 @@ void yiScreff_draw(Sys597F00 *s)
                 yj = yj + 0x730;
                 ss = (float)i * 0.125f;
                 tt = (float)j * 0.1015625f;
-                ss += func_002E89C0(a) * s->fC0E00 * alpha;
-                tt += func_002E89C0(ph) * s->fC0E00 * alpha;
+                ss += sinf(a) * s->fC0E00 * alpha;
+                tt += sinf(ph) * s->fC0E00 * alpha;
                 ph += step;
                 if (ph > 3.141592653589793) {
                     ph -= 6.283185307179586;
                 }
                 ph2 = fmodf((float)(j * 52) * (s->fC0DFC * 3.0f) + -s->fC0DEC * 3.0f, 6.2831855f);
-                ss += func_002E89C0(b) * s->fC0E00 / 3.0f * alpha;
-                tt += func_002E89C0(ph2) * s->fC0E00 / 3.0f * alpha;
+                ss += sinf(b) * s->fC0E00 / 3.0f * alpha;
+                tt += sinf(ph2) * s->fC0E00 / 3.0f * alpha;
                 ph2 += step;
                 if (ph2 > 3.141592653589793) {
                     ph2 -= 6.283185307179586;
@@ -379,14 +379,14 @@ void yiScreff_draw(Sys597F00 *s)
             p++;
             ss = ((float)i + 1.0f) * 0.125f;
             tt = fj * 0.1015625f;
-            ss += func_002E89C0(a) * s->fC0E00 * alpha;
-            tt += func_002E89C0(ph) * s->fC0E00 * alpha;
+            ss += sinf(a) * s->fC0E00 * alpha;
+            tt += sinf(ph) * s->fC0E00 * alpha;
             ph += step;
             if (ph > 3.141592653589793) {
                 ph -= 6.283185307179586;
             }
-            ss += func_002E89C0(b) * s->fC0E00 / 3.0f * alpha;
-            tt += func_002E89C0(ph2) * s->fC0E00 / 3.0f * alpha;
+            ss += sinf(b) * s->fC0E00 / 3.0f * alpha;
+            tt += sinf(ph2) * s->fC0E00 / 3.0f * alpha;
             ph2 += step;
             if (ph2 > 3.141592653589793) {
                 ph2 -= 6.283185307179586;

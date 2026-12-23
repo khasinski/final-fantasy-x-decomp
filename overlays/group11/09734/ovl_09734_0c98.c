@@ -45,7 +45,7 @@ void doom_draw_glow_model(float arg0) {
     mat0[0][0] = 0.00100000005f;
     mat0[1][1] = 0.00100000005f;
     mat0[2][2] = 0.00100000005f;
-    func_002EF0D0(&param, 0, 112);
+    memset(&param, 0, 112);
 
     param.w00 = 28;
     param.b18 = 200;

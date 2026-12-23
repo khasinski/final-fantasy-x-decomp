@@ -70,7 +70,7 @@ void pollen_emit_cloud_task(Ovl09421TaskObj *task)
         p->colorDuration = c50;
         p->startColor.rgba[0] = 0xB0;
         p->startColor.rgba[1] = 0xB0;
-        p->startColor.rgba[2] = (func_002EFD78() % 16) + 0x38;
+        p->startColor.rgba[2] = (rand() % 16) + 0x38;
         p->startColor.rgba[3] = 0x60;
         p->endColor.rgba[0] = p->startColor.rgba[0];
         p->endColor.rgba[1] = p->startColor.rgba[1];

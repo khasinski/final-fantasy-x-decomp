@@ -883,7 +883,7 @@ void TOMkpBtlRatioNumber(float value, int b, int c, u32 rgba)
     char buf[0x10];
     int i;
 
-    func_002F0008(buf, g_TOFmtFixed2, func_002ED038(value));
+    sprintf(buf, g_TOFmtFixed2, fptodp(value));
     for (i = 0; i < 16 && buf[i] != 0; i++, b += 20) {
         if (buf[i] >= '0' && buf[i] <= '9') {
             TOMkpShapeXYC2(buf[i] + 0x1B0, b, c, rgba, rgba);
@@ -900,7 +900,7 @@ void TOMkpBtlLimitLuluMidareCounter(int a, int b, int c, u32 rgba)
     char buf[0x10];
     int i;
 
-    func_002F0008(buf, g_TOFmtDecimal2, a);
+    sprintf(buf, g_TOFmtDecimal2, a);
     for (i = 0; i < 8 && buf[i] != 0; i++, b += 16) {
         if (buf[i] >= '0' && buf[i] <= '9') {
             TOMkpShapeXYC2(buf[i] + 0x1BA, b, c, rgba, rgba);

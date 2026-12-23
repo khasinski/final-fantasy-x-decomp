@@ -96,7 +96,7 @@ s32 doze_ball_scene_init(void)
     particle_mgr_start(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
     MMI_COPY_VEC_A3(&s4->trans, &v00);
     {
-        s32 r = func_002EFD78() % 5;
+        s32 r = rand() % 5;
         s4->rot.v.y = f20;
         s4->trans.v.y += D_01B004C8[r];
     }
@@ -120,7 +120,7 @@ s32 doze_ball_scene_init(void)
             particle_mgr_start(ctx, s4, ARG_A2, s5, ARG_T0, 0, 0.12f);
             MMI_COPY_VEC_A3(&s4->trans, &v00);
             s4->rot.v.y = f20;
-            s4->trans.v.y += D_01B004C8[func_002EFD78() % 5];
+            s4->trans.v.y += D_01B004C8[rand() % 5];
             {
                 void *p = &s1->pos;
                 MMI_COPY_VEC_A3(p, &s4->trans);

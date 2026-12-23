@@ -46,14 +46,14 @@ typedef struct {
     float matrix[16];
 } AnimatedParticlePool;
 
-void *func_002EF0D0(void *, int, int);
+void *memset(void *, int, int);
 void *op_shape_draw(void *, ShapeDrawParams *);
 void sceVu0CopyMatrix(void *, void *);
 void sceVu0CopyVector(void *, void *);
 void sceVu0ApplyMatrix(void *, void *, void *);
-double func_002ED038(float);
-double func_002E9290(double);
-float func_002EC440(double);
+double fptodp(float);
+double sqrt(double);
+float dptofp(double);
 
 /* DEBT(CAST): The signed displacement must be the first addend on EE. */
 static inline void *ParticleFrameImage(ShapeAnimation *data, int offset)
@@ -63,7 +63,7 @@ static inline void *ParticleFrameImage(ShapeAnimation *data, int offset)
 
 static inline void InitParticleAnimation(ParticleAnimation *p, ShapeAnimation *data)
 {
-    func_002EF0D0(p, 0, sizeof(*p));
+    memset(p, 0, sizeof(*p));
     p->data = data;
     p->frame = data->frames;
     p->image = ParticleFrameImage(data, data->frames[0].offset);
@@ -100,7 +100,7 @@ static inline void ApplyParticleForces(AnimatedParticlePool *pool, AnimatedParti
         p->velocity[1] += pool->gravity;
     }
     if (pool->drag_on) {
-        len = func_002EC440(func_002E9290(func_002ED038(
+        len = dptofp(sqrt(fptodp(
             p->velocity[0] * p->velocity[0] +
             p->velocity[1] * p->velocity[1] +
             p->velocity[2] * p->velocity[2])));

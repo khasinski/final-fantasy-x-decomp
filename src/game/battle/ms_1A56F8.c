@@ -380,7 +380,7 @@ int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start)
                 double s = start;
                 double d = target - start;
 
-                *cur = s + d * (-func_002E8648(fade->time * 3.1415927f / fade->total) + 1.0) * 0.5;
+                *cur = s + d * (-cosf(fade->time * 3.1415927f / fade->total) + 1.0) * 0.5;
             }
             break;
         }
@@ -1415,7 +1415,7 @@ int MsCameraLimits(MsCameraTrack *rec, MsCameraArea *area) {
             pt[2] = pz;
             if (lim->type == 0) {
                 dist = sqrtf(dx * dx + dz * dz);
-                scale = func_002E8370(dist * lim->k) / lim->k;
+                scale = atanf(dist * lim->k) / lim->k;
                 if (dist != 0.0) {
                     pt[0] = (scale * dx) / dist + pt[0];
                     pt[2] = (scale * dz) / dist + pt[2];
@@ -1435,13 +1435,13 @@ int MsCameraLimits(MsCameraTrack *rec, MsCameraArea *area) {
             dist = lim->x - rec->v50[1];
             if (dist > 0.0) {
                 hit++;
-                scale = func_002E8370(dist * lim->k) / lim->k;
+                scale = atanf(dist * lim->k) / lim->k;
                 rec->v50[1] = lim->x - scale;
             }
             dist = rec->v50[1] - lim->z;
             if (dist > 0.0) {
                 hit++;
-                scale = func_002E8370(dist * lim->k) / lim->k;
+                scale = atanf(dist * lim->k) / lim->k;
                 rec->v50[1] = lim->z + scale;
             }
             break;
@@ -1876,7 +1876,7 @@ int MsCameraReset(int id, int which) {
     struct MsCameraSlotParams *ent;
     MsCameraArea *area;
 
-    func_002EF240(g_MsCameraResetDebugFmt, which, MsCameraGetID(id), id, Cam_IsMoving(id, which));
+    printf(g_MsCameraResetDebugFmt, which, MsCameraGetID(id), id, Cam_IsMoving(id, which));
     cur = MsCameraGetID(id);
     if (cur == id) {
         int k = (cur & 0xFF00) >> 8;
@@ -2499,7 +2499,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
     }
     switch (s->mode) {
     case 1:
-        v = func_002E89C0(t) * s->amp * (r + 32) * 0.03125f;
+        v = sinf(t) * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = (v * s->timer) / s->total;
             if (--s->timer < 0) {
@@ -2509,7 +2509,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     case 2:
-        v = func_002E89C0(t) * s->amp * (r + 32) * 0.03125f;
+        v = sinf(t) * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = (v * (s->total - s->timer)) / s->total;
             if (--s->timer < 0) {
@@ -2519,7 +2519,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     case 3:
-        v = (func_002E89C0(t) + func_002E8648(t + 0.3)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        v = (sinf(t) + cosf(t + 0.3)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = (v * s->timer) / s->total;
             if (--s->timer < 0) {
@@ -2529,7 +2529,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     case 4:
-        v = (func_002E89C0(t) + func_002E8648(t + 0.3)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        v = (sinf(t) + cosf(t + 0.3)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = (v * (s->total - s->timer)) / s->total;
             if (--s->timer < 0) {
@@ -2540,7 +2540,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         break;
     case 5: {
         int k = brnd(9) & 0xF;
-        v = (func_002E89C0(t) + func_002E8648(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        v = (sinf(t) + cosf(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             if ((s->timer & 1) || k == 0) {
                 v = s->prev * 0.5f;
@@ -2556,7 +2556,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
     }
     case 6: {
         int k = brnd(9) & 0xF;
-        v = (func_002E89C0(t) + func_002E8648(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        v = (sinf(t) + cosf(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             if ((s->timer & 1) || k == 0) {
                 v = s->prev * 0.5f;
@@ -2571,7 +2571,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         break;
     }
     case 7:
-        v = func_002E89C0(t) * s->amp * (r + 32) * 0.03125f;
+        v = sinf(t) * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = v;
             if (--s->timer < 0 && s->total > 0) {
@@ -2581,8 +2581,8 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     case 8: {
-        double d = func_002E89C0(t);
-        v = (d + func_002E7B28(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        double d = sinf(t);
+        v = (d + cos(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = v;
             if (--s->timer < 0 && s->total > 0) {

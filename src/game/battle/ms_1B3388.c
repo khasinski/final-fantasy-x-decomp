@@ -10,8 +10,8 @@
 void MsCopyPointsOffset(u8 *src_base, u8 *dst_base, int idx);
 void MsAddPoint(float *dst, float *a, float *b);
 void MsDivVector(float *v, float s);
-float func_002E8648(float x);
-float func_002E89C0(float x);
+float cosf(float x);
+float sinf(float x);
 
 void MsBtlListInit(void) {
     GsTbl *t = D_003172F0.pF4;
@@ -414,8 +414,8 @@ void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out)
         break;
     }
     if (dist != 0.0f) {
-        out[0] += (func_002E8648(dir) - func_002E89C0(dir)) * dist;
-        out[2] += (func_002E89C0(dir) + func_002E8648(dir)) * dist;
+        out[0] += (cosf(dir) - sinf(dir)) * dist;
+        out[2] += (sinf(dir) + cosf(dir)) * dist;
     }
 }
 

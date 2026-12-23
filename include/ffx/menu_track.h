@@ -7,8 +7,8 @@ void TOBtlStandbyLimitTimer(void);
 float TOBtlGetLimitTimerNowTime(void);
 float TOBtlGetLimitTimerStartTime(void);
 
-int func_002EEE88(const void *a, const void *b, int n);
-void *func_002EEFCC(void *dst, const void *source, int count);
+int memcmp(const void *a, const void *b, int n);
+void *memmove(void *dst, const void *source, int count);
 
 /* stick-rotation patterns (c_21A660): copied from the rodata object; the original was likely a local
    initialiser, which would put a gcc .rodata block into a switch chunk */
@@ -110,7 +110,7 @@ typedef struct MenuTrackGroup {
 } MenuTrackGroup;
 
 void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t);
-float func_002E8648(float x);
+float cosf(float x);
 float MenuScene_KeyEase(u16 flags, int t, int dur);
 
 /* window frame metrics, indexed by R4Hdr.h4 */
@@ -199,7 +199,7 @@ void TOMkpSetEnvSubFont(void);
 int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs);
 int TkMenuExecScene(int a, int idx);
 int TkMenuGetSceneHandle(int a, const char *name);
-int func_002F05E8(const void *a, const void *b);
+int strcmp(const void *a, const void *b);
 
 /* window frame drawn by the MenuSlot draw callbacks (c_208588) */
 typedef struct UiBox {

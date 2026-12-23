@@ -508,7 +508,7 @@ void pppKeShpTailPhtCon(ScriptWork *base, T6_PrEnt *ctx)
     w->haze.index = 0;
     w->haze.unk1F0 = 0;
     w->haze.time = 0;
-    w->haze.seed = func_002EFD78();
+    w->haze.seed = rand();
     tailClearColors(w);
     w->haze.offset.value = w->haze.offset.velocity = w->haze.offset.acceleration = 0.0f;
 }

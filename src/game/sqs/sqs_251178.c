@@ -56,20 +56,20 @@ void SqsIopCommandAppend(int cmd, sptr a, int b, int c, int d, int e, int f, int
     case 0x34:
         if ((int *)(_pkt_g_SqsCmdPacketCursor + 4) > &g_SqsIopWaveInfoBuf) {
             if (g_SqsDebugFlags & 1) {
-                func_002EF240(g_SqsRequestOverMsg);
+                printf(g_SqsRequestOverMsg);
             }
             SqsIopCommandSend();
         }
         _pkt_g_SqsCmdPacketCursor->w0 = cmd;
         _pkt_g_SqsCmdPacketCursor->w4 = b;
         _pkt_g_SqsCmdPacketCursor->w8 = c;
-        func_002F072C((char *)&_pkt_g_SqsCmdPacketCursor->wC, (const char *)a);
+        strcpy((char *)&_pkt_g_SqsCmdPacketCursor->wC, (const char *)a);
         _pkt_g_SqsCmdPacketCursor += 4;
         break;
     case 0xE:
         if ((int *)(_pkt_g_SqsCmdPacketCursor + 2) > &g_SqsIopWaveInfoBuf) {
             if (g_SqsDebugFlags & 1) {
-                func_002EF240(g_SqsRequestOverMsg);
+                printf(g_SqsRequestOverMsg);
             }
             SqsIopCommandSend();
         }
@@ -84,7 +84,7 @@ void SqsIopCommandAppend(int cmd, sptr a, int b, int c, int d, int e, int f, int
     default:
         if ((int *)(_pkt_g_SqsCmdPacketCursor + 1) > &g_SqsIopWaveInfoBuf) {
             if (g_SqsDebugFlags & 1) {
-                func_002EF240(g_SqsRequestOverMsg);
+                printf(g_SqsRequestOverMsg);
             }
             SqsIopCommandSend();
         }
@@ -390,7 +390,7 @@ void SqsBattleWaveDataSend(SqsBankHdr *p, int unusedSize)
     size = w4 + v0;
     g_SqsBattleWaveSendFlags = bf | 1;
     if (size > 0x31000) {
-        func_002EF240(g_SqsWaveSendSizeErrFmt, g_SqsSoundTagStr, g_SqsAnsiRedUnderlineStr, size, g_SqsAnsiResetStr);
+        printf(g_SqsWaveSendSizeErrFmt, g_SqsSoundTagStr, g_SqsAnsiRedUnderlineStr, size, g_SqsAnsiResetStr);
         size = 0x31000;
     }
     SqsSifDmaStart(1, p, g_SqsIopWaveBufAddr, size);
@@ -425,13 +425,13 @@ extern char *_sqs_arg_str __asm__("g_SqsRpcSendBuf");
 
 void SqsInitWaveInfoHdd(const char *a)
 {
-    func_002F072C(_sqs_arg_str, a);
+    strcpy(_sqs_arg_str, a);
     Sqs_CallRpc(6, 0);
 }
 
 void SqsInitMusicInfoHdd(const char *a)
 {
-    func_002F072C(_sqs_arg_str, a);
+    strcpy(_sqs_arg_str, a);
     Sqs_CallRpc(7, 0);
 }
 
@@ -449,7 +449,7 @@ int SqsMusicDataSend(SqsMusicHeader *m)
         if (g_SqsDebugFlags & 1) {
             /* DEBT(CAST): the original error path dereferences the invalid magic as an address. */
             u8 *head = (u8 *)(uptr)magic;
-            func_002EF240(g_SqsMusicHeadErrFmt, head[0], head[1], head[2], head[3]);
+            printf(g_SqsMusicHeadErrFmt, head[0], head[1], head[2], head[3]);
         }
         size = -1;
     } else if (size > 0 && size <= 0x10000) {
@@ -458,7 +458,7 @@ int SqsMusicDataSend(SqsMusicHeader *m)
         SqsIopCommandAppend(0x14, 0, 0, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
-        func_002EF240(g_SqsMusicSizeErrFmt, size);
+        printf(g_SqsMusicSizeErrFmt, size);
     }
     return size;
 }
@@ -593,7 +593,7 @@ void SqsSeBlockDataSend(SqsSeBlockHeader *data)
         SqsIopCommandAppend(0x26, 0, 0, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
-        func_002EF240(g_SqsSeBlockSendSizeErrFmt, g_SqsSoundTagStr, data->size);
+        printf(g_SqsSeBlockSendSizeErrFmt, g_SqsSoundTagStr, data->size);
     }
 }
 
@@ -614,7 +614,7 @@ void SqsSeSeparateDataSend(void *a, int b, int c)
         SqsIopCommandAppend(0x27, b, c, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
-        func_002EF240(g_SqsSeSepSendSizeErrFmt, g_SqsSoundTagStr, b);
+        printf(g_SqsSeSepSendSizeErrFmt, g_SqsSoundTagStr, b);
     }
 }
 
@@ -869,7 +869,7 @@ int SqsStraightStreamingNextHalf(void)
 
     g_SqsStraightPlaybackIndex = D_0069BF80[4];
     if (g_SqsDebugFlags & 2) {
-        func_002EF240(g_SqsStraightPlaybackIndexFmt, g_SqsSoundTagStr, g_SqsStraightPlaybackIndex);
+        printf(g_SqsStraightPlaybackIndexFmt, g_SqsSoundTagStr, g_SqsStraightPlaybackIndex);
     }
     g_SqsStraightStreamStatus.playbackIndex = g_SqsStraightPlaybackIndex;
     if (g_SqsStraightStreamActive != 0) {
@@ -899,7 +899,7 @@ int SqsStraightStreamingDataEnableStatus(void)
     g_SqsStraightStreamStatus.missedHalf = 0;
     g_SqsStraightPlaybackIndex = g_SqsStraightIopPlaybackIndex;
     if (g_SqsDebugFlags & 2) {
-        func_002EF240(g_SqsStraightPlaybackIndexFmt, g_SqsSoundTagStr, g_SqsStraightPlaybackIndex);
+        printf(g_SqsStraightPlaybackIndexFmt, g_SqsSoundTagStr, g_SqsStraightPlaybackIndex);
     }
     g_SqsStraightStreamStatus.playbackIndex = g_SqsStraightPlaybackIndex;
     if (g_SqsStraightStreamActive != 0) {
@@ -1041,7 +1041,7 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
     }
     if (a0 != 0) {
         if (g_SqsDebugFlags & 2) {
-            func_002EF240(g_SqsStraightDataSendFmt, g_SqsSoundTagStr, half, g_SqsStraightWriteCount, g_SqsStraightPlaybackIndex, *(int *)a0);
+            printf(g_SqsStraightDataSendFmt, g_SqsSoundTagStr, half, g_SqsStraightWriteCount, g_SqsStraightPlaybackIndex, *(int *)a0);
         }
         g_SqsStraightStreamStatus.writeHalf = half;
         g_SqsStraightStreamStatus.blockIndex = a3;
@@ -1161,7 +1161,7 @@ int SqsShoutStreamingPlayState(int a)
 
 int SqsSetProjectBase(const char *a)
 {
-    func_002F072C(_sqs_arg_str, a);
+    strcpy(_sqs_arg_str, a);
     Sqs_CallRpc(2, 1);
     return *g_SqsRpcRecvBuf;
 }
@@ -1173,7 +1173,7 @@ int *SqsGetIopBuildDate(void)
 }
 
 void SqsGetBuildDate(char *buf) {
-    func_002F0008(buf, g_SqsBuildDateFmt, g_SqsBuildDateStr);
+    sprintf(buf, g_SqsBuildDateFmt, g_SqsBuildDateStr);
 }
 
 void SqsSetDebugFlag(int bit, int set)
@@ -1290,10 +1290,10 @@ int SqsReportIopSoundLoad(void)
     if (total != 0) {
         a = (long)p[1];
         prod = a * 100;
-        result = (int)func_002E9C38(prod, total);
+        result = (int)__divdi3(prod, total);
         a = prod - result * total;
         result *= 1000;
-        result |= (int)func_002E9C38(a * 1000, total);
+        result |= (int)__divdi3(a * 1000, total);
     }
     return result;
 }

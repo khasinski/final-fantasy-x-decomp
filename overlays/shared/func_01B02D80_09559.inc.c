@@ -135,11 +135,11 @@ void SHARED_FN(void)
     }
 
     if (t1 & 0x80) {
-        func_002EF240(SHARED_S12, cam->frame);
-        func_002EF240(SHARED_S13, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
-        func_002EF240(SHARED_S14, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);
-        func_002EF240(SHARED_S15, (double)cam->ref[0], (double)cam->ref[1], (double)cam->ref[2]);
-        func_002EF240(SHARED_S16, (double)cam->dist, (double)cam->screenDepth);
+        printf(SHARED_S12, cam->frame);
+        printf(SHARED_S13, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
+        printf(SHARED_S14, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);
+        printf(SHARED_S15, (double)cam->ref[0], (double)cam->ref[1], (double)cam->ref[2]);
+        printf(SHARED_S16, (double)cam->dist, (double)cam->screenDepth);
     } else if (t1 & 8) {
         if (SHARED_S17 >= 0) {
             SHARED_S17--;
@@ -154,8 +154,7 @@ void SHARED_FN(void)
     }
 
     sceVu0SubVector(vec, cam->ref, cam->eye);
-    fptodp(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]);
-    cam->dist = (float)func_002E9290((double)(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]));
+    cam->dist = (float)sqrt((double)(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]));
 
     op_num(SHARED_S25, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
     op_num(SHARED_S26, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);

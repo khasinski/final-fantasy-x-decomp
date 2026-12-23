@@ -1,6 +1,6 @@
 #include "p1_overlay.h"
 
-double func_002E9290(double x);
+double sqrt(double x);
 void op_unit_m_scale(void *m, float s);
 struct OpMdDrawReq;
 int op1_md_draw(void *a, struct OpMdDrawReq *req);
@@ -141,7 +141,7 @@ void opus_screen_dome_draw(P1Th *th, P1Sub *sub)
 
         for (x = 0; x < 33; x++, vtx += 3) {
             float fx = (float)x * 8.0f - 128.0f;
-            float d = (float)func_002E9290((double)(fx * fx + fy2 + z0sq));
+            float d = (float)sqrt((double)(fx * fx + fy2 + z0sq));
             float k = (d - (d - sub->pos[0]) * scale) / d;
 
             vtx[0] = (s16)(fx * k * 128.0f);

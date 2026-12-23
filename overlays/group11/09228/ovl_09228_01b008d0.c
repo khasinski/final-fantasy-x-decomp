@@ -56,6 +56,6 @@ s32 regurgitate_init(s32 arg0) {
     D_01B019E0.slotIndex = 1;
     D_01B01960.slotIndex = 1;
     regurgitate_debris_clear();
-    func_002EF240(D_01B018F8, D_01B01908, 0x142);
+    printf(D_01B018F8, D_01B01908, 0x142);
     return 0;
 }

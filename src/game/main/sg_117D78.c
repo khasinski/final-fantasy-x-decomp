@@ -257,7 +257,7 @@ void Sg_FocusReset(void)
 
 void Sg_InitFilter(void)
 {
-    CALL_func_002ED0E0_INT(g_SgFxSlots, 0x50U);
+    CALL_bzero_INT(g_SgFxSlots, 0x50U);
     g_SgFilterActiveMask = 0;
     g_SgFocusMask = 0;
     Sg_FocusReset();

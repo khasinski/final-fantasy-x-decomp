@@ -7,7 +7,7 @@ void SHARED_FN(TtRing *r, TtEnt *tbl, int n)
     if (n > 32) {
         SHARED_S3(SHARED_S2);
     }
-    func_002EF0D0(r, 0, sizeof(*r));
+    memset(r, 0, sizeof(*r));
     r->entries = tbl;
     r->count = n;
     r->active = n;

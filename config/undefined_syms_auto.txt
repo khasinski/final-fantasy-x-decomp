@@ -212,7 +212,6 @@ D_00567EB2 = 0x567EB2;
 g_FFXAsiaMode = 0x567EB3;
 D_00569642 = 0x569642;
 g_FFXPcFlag = 0x576479;
-g_LibcCtypeByChar = 0x5780C9;
 g_ChrVu1SetupRefTag = 0x578E00;
 g_YiRenderVu1ProgramPacket = 0x579B00;
 D_795340 = 0x795340;

@@ -120,9 +120,9 @@ int Ch_CheckHandle(Chr *chr);
 struct Chr;
 float *Sg_CameraGetPos(float *out);
 int Ch_OptposGetExist(Chr *chr, int idx);
-double func_002E8C28(double y, double x);
-float func_002E89C0(float x);
-float func_002E8648(float x);
+double atan2(double y, double x);
+float sinf(float x);
+float cosf(float x);
 float sqrtf(float x);
 void Sg_VectorToMatrix2(float (*m)[4], float *v);
 void Sg_QuaternionSlerp(float *dst, float *q0, float *q1, float t);
@@ -197,7 +197,7 @@ void Ch_Neck(Chr *chr)
             p13[1] -= p14[1];
             p13[2] -= p14[2];
             {
-                double a0 = func_002E8C28(p13[2], p13[0]);
+                double a0 = atan2(p13[2], p13[0]);
                 double hd;
                 __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                 __asm__("" : : "r"(neck->m60)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -224,7 +224,7 @@ void Ch_Neck(Chr *chr)
         dir[2] -= target[2];
         sceVu0Normalize(dir, dir);
         {
-            double a = func_002E8C28(dir[2], dir[0]);
+            double a = atan2(dir[2], dir[0]);
             float dx, dz, f10;
             double hd;
             float ang;
@@ -275,9 +275,9 @@ void Ch_Neck(Chr *chr)
 
             horiz = sqrtf(dir[0] * dir[0] + dir[2] * dir[2]);
         }
-        vec[0] = func_002E89C0(rad);
-        vec[2] = func_002E8648(rad);
-        vec[1] = func_002E89C0((float)func_002E8C28(dir[1], horiz));
+        vec[0] = sinf(rad);
+        vec[2] = cosf(rad);
+        vec[1] = sinf((float)atan2(dir[1], horiz));
         if (*((s8 *)chr->param + 0x40) == 1) {
             vec[1] = -vec[1];
             vec[2] = -vec[2];

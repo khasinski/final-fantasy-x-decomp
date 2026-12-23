@@ -353,10 +353,10 @@ void name(V2Vec4 *pos, V2Vec4 *color, const ScriptWorkRef *ref) \
         pos->vec.y = source->y; \
         pos->vec.z = source->z; \
         pos->vec.w = w->radius.value; \
-        color->vec.x = func_002EC440(func_002EBC70(func_002ED038(channels->channel[0]), 1.0 / PARTICLE_LIGHT_ONE)); \
-        color->vec.y = func_002EC440(func_002EBC70(func_002ED038(channels->channel[1]), 1.0 / PARTICLE_LIGHT_ONE)); \
-        color->vec.z = func_002EC440(func_002EBC70(func_002ED038(channels->channel[2]), 1.0 / PARTICLE_LIGHT_ONE)); \
-        color->vec.w = func_002EC440(func_002EBC70(func_002ED038(channels->channel[3]), 1.0 / PARTICLE_LIGHT_ONE)); \
+        color->vec.x = dptofp(dpmul(fptodp(channels->channel[0]), 1.0 / PARTICLE_LIGHT_ONE)); \
+        color->vec.y = dptofp(dpmul(fptodp(channels->channel[1]), 1.0 / PARTICLE_LIGHT_ONE)); \
+        color->vec.z = dptofp(dpmul(fptodp(channels->channel[2]), 1.0 / PARTICLE_LIGHT_ONE)); \
+        color->vec.w = dptofp(dpmul(fptodp(channels->channel[3]), 1.0 / PARTICLE_LIGHT_ONE)); \
     } else { \
         pos->q = 0; \
         color->q = 0; \
@@ -399,8 +399,8 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);
-        draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
-        draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
+        draw.lightLevel = dptoul(dpmul(fptodp(p->light.value), 128.0));
+        draw.baseLevel = dptoul(dpmul(fptodp(p->base.value), 128.0));
         pppNeiMdlLightSetup(&g_pppLightPositions.rows[0], &g_pppLightColors.rows[0], &param->lights.light[0]);
         pppNeiMdlLightSetup(&g_pppLightPositions.rows[1], &g_pppLightColors.rows[1], &param->lights.light[1]);
         pppNeiMdlLightSetup(&g_pppLightPositions.rows[2], &g_pppLightColors.rows[2], &param->lights.light[2]);
@@ -450,8 +450,8 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);
-        draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
-        draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
+        draw.lightLevel = dptoul(dpmul(fptodp(p->light.value), 128.0));
+        draw.baseLevel = dptoul(dpmul(fptodp(p->base.value), 128.0));
         pppNeiMdlSemiLightSetup(&g_pppLightPositions.rows[0], &g_pppLightColors.rows[0], &param->lights.light[0]);
         pppNeiMdlSemiLightSetup(&g_pppLightPositions.rows[1], &g_pppLightColors.rows[1], &param->lights.light[1]);
         pppNeiMdlSemiLightSetup(&g_pppLightPositions.rows[2], &g_pppLightColors.rows[2], &param->lights.light[2]);
@@ -517,8 +517,8 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);
-        draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
-        draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
+        draw.lightLevel = dptoul(dpmul(fptodp(p->light.value), 128.0));
+        draw.baseLevel = dptoul(dpmul(fptodp(p->base.value), 128.0));
         pppNeiMdlTsLightSetup(&g_pppLightPositions.rows[0], &g_pppLightColors.rows[0], &param->lights.light[0]);
         pppNeiMdlTsLightSetup(&g_pppLightPositions.rows[1], &g_pppLightColors.rows[1], &param->lights.light[1]);
         pppNeiMdlTsLightSetup(&g_pppLightPositions.rows[2], &g_pppLightColors.rows[2], &param->lights.light[2]);
@@ -715,8 +715,8 @@ void pppNeiChrPointLightDraw(ScriptWork *base, const ModelEvent *event, T6_PrEnt
         work = SLOT_WORK(ModelLightWork, base, ctx, 0);
         if (work->enabled != 0) {
             levels = scriptWorkRef(&event->lights.levels);
-            work->lightLevel = func_002EC338(func_002EBC70(func_002ED038(levels->light.value), 128.0));
-            work->baseLevel = func_002EC338(func_002EBC70(func_002ED038(levels->base.value), 128.0));
+            work->lightLevel = dptoul(dpmul(fptodp(levels->light.value), 128.0));
+            work->baseLevel = dptoul(dpmul(fptodp(levels->base.value), 128.0));
             pppPObjPosRot(&work->pos[0], &work->color[0], &event->lights.light[0]);
             pppPObjPosRot(&work->pos[1], &work->color[1], &event->lights.light[1]);
             pppPObjPosRot(&work->pos[2], &work->color[2], &event->lights.light[2]);

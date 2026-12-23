@@ -106,7 +106,7 @@ int ss_liki_effect_init(s32 a0)
     D_01B006D0.w24 = w18;
     D_01B006D0.w28 = w1c;
 
-    func_002EF0D0(&D_01B00C80, 0, 0x30);
+    memset(&D_01B00C80, 0, 0x30);
     D_01B00C80.h02 = 0x80;
 
     timed_effect_ring_init(D_01B00E68, D_01B00540, 4);

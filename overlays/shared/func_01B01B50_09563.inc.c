@@ -18,7 +18,7 @@ void SHARED_FN(SceneCamera *s)
             if (mode == 1) {
                 SHARED_S4(s);
             } else {
-                func_002EF240(SHARED_S5, mode);
+                printf(SHARED_S5, mode);
                 SHARED_S6(14, SHARED_S7, 305);
             }
         }

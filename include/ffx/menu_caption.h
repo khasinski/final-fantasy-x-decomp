@@ -235,7 +235,7 @@ void TOSeqInitScene(int a);
 
 #include "ffx/varargs.h"
 #define R4_VA_START(ap, last) VA_START_SLOTS(ap, last, 7)
-int func_002F46B0(char *buf, char *fmt, va_list ap);
+int vsprintf(char *buf, char *fmt, va_list ap);
 
 int TOSeqGetSceneStatus(int i, const char *name);
 int TOSeqHasScene(int i, const char *name);

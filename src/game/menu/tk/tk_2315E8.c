@@ -227,14 +227,14 @@ loop:
         Task *yn = TOMenuGetYesNoWindow();
 
         if (yn->selectionStep < 0) {
-            func_002EF240(g_TkMenuKaizouCloseMsg);
-            func_002EF240(g_TkMenuKaizouSelCounterFmt, yn->selectionStep);
+            printf(g_TkMenuKaizouCloseMsg);
+            printf(g_TkMenuKaizouSelCounterFmt, yn->selectionStep);
             EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
             *state = 6;
         } else if (yn->selectionStep != 0) {
             int sel;
 
-            func_002EF240(g_TkMenuKaizouSelCounterFmt, yn->selectionStep);
+            printf(g_TkMenuKaizouSelCounterFmt, yn->selectionStep);
             sel = yn->selection;
             TOMenuCloseYesNoWindow();
             if (sel == 0) {
@@ -242,7 +242,7 @@ loop:
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             PLAY_SE(0x80000001);
-            func_002EF240(g_TkMenuKaizouOkCancelMsg);
+            printf(g_TkMenuKaizouOkCancelMsg);
             *state = 6;
         }
         break;
@@ -256,15 +256,15 @@ loop:
         slot += g_MenuKaizouItemWindow->selection;
         tbl = &TkMn2GetKaizou()[slot->b3];
         w = MsGetSaveWeapon(g_MenuKaizouWeaponList[g_MenuKaizouWeaponWindow->selection], &name);
-        func_002F072C(g_TkMenuKaizouNameBufA, (char *)name);
+        strcpy(g_TkMenuKaizouNameBufA, (char *)name);
         MenuKaizou_AddAbility(w, slot->h0);
         MsSetWeaponName(w);
         MsSaveItemUse(tbl->materialId, -tbl->amount);
-        func_002EF240(g_TkMenuKaizouSndMsg);
+        printf(g_TkMenuKaizouSndMsg);
         SndSepPlaySimple(0x80000063);
         MsGetSaveWeapon(g_MenuKaizouWeaponList[g_MenuKaizouWeaponWindow->selection], &name);
-        func_002F072C(g_TkMenuKaizouNameBufB, (char *)name);
-        if (func_002F05E8(g_TkMenuKaizouNameBufB, g_TkMenuKaizouNameBufA) == 0) {
+        strcpy(g_TkMenuKaizouNameBufB, (char *)name);
+        if (strcmp(g_TkMenuKaizouNameBufB, g_TkMenuKaizouNameBufA) == 0) {
             mes = TOMenuGetSummonMes(0x1E);
         } else {
             mes = TOMenuGetSummonMes(0x1F);

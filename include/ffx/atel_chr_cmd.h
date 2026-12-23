@@ -85,7 +85,7 @@ typedef struct R0Blk32 { V128 a, b; } R0Blk32;
 
 typedef struct R0Sort { u8 pad00[4]; s32 w04; u8 pad08[4]; u8 b0C; } R0Sort; /* DEBT(NAME): record compared by Sg_SymCompare */
 
-void func_002E9C18(void);
+void __main(void);
 void Sg_MemSetup(void);
 void Sg_InitViewerArgs(int argc, char **argv);
 void Sg_MainInit(void);
@@ -104,7 +104,7 @@ void TkChangeOwnPriority(int a);
 
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_func_002ED0E0_INT EE_PROTO(int (*)(void *, u32), func_002ED0E0)
+#define CALL_bzero_INT EE_PROTO(int (*)(void *, u32), bzero)
 
 /* DEBT(TYPE): Sg_MainInit uses an int-returning view of the PAL check. */
 #define CALL_FFXGetVideoMode_INT EE_PROTO(s32 (*)(void), FFXGetVideoMode)

@@ -95,13 +95,13 @@ float Native_1003_Tan(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 float Native_1004_Atan(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
-    return func_002E8370(AtelPopStackFloat(a, ctx));
+    return atanf(AtelPopStackFloat(a, ctx));
 }
 
 float Native_1005_Atan2(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x = AtelPopStackFloat(a, ctx);
 
-    return func_002E94A0(AtelPopStackFloat(a, ctx), x);
+    return atan2f(AtelPopStackFloat(a, ctx), x);
 }
 
 float Native_1006_Sqrt(Actor *a, AtelOpState *op, ScriptCtx *ctx)

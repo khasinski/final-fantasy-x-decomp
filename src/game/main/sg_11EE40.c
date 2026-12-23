@@ -35,7 +35,7 @@ void *Sg_PcReadL(char *filename, void *buf, int offset, int len)
     char path[0x80];
     int fd = 0;
 
-    if (ffx_debugmode == 0 || (func_002F0008(path, g_SgHostPathFmt, filename), (fd = sceOpen(path, 1)) < 0)) {
+    if (ffx_debugmode == 0 || (sprintf(path, g_SgHostPathFmt, filename), (fd = sceOpen(path, 1)) < 0)) {
         if (g_SgPcReadErrIgnore != 0) {
             g_SgPcReadErrIgnore = 1;
             return 0;
@@ -55,7 +55,7 @@ void *_Sg_PcRead(const char *filename, s32 mode)
     int fd;
     void *buf;
 
-    func_002F0008(path, g_SgHostPathFmt, filename);
+    sprintf(path, g_SgHostPathFmt, filename);
     fd = sceOpen(path, 1);
     if (fd < 0) {
         if (g_SgPcReadErrIgnore != 0) {
@@ -113,7 +113,7 @@ void Sg_PcWrite(int *data, int bytes, int index)
     char path[0x100];
     int fd;
     if (ffx_debugmode != 0) {
-        func_002F0008(path, g_SgPathConcatFmt, g_SgHostPrefix, index);
+        sprintf(path, g_SgPathConcatFmt, g_SgHostPrefix, index);
         fd = sceOpen(path, 0x602);
         if (fd < 0) {
             yiAssert(0, g_SgPcWriteAssertName, g_SgPcWriteOpenErrorFmt, index);
@@ -186,7 +186,7 @@ void Sg_CaptureToFile(char *name)
         tbp2 = 0;
         tbp1 = 0xD00;
     }
-    func_002F0008(path, g_SgPathConcatFmt, g_SgHostPrefix, name);
+    sprintf(path, g_SgPathConcatFmt, g_SgHostPrefix, name);
     fd = sceOpen(path, 0x602);
     buf1 = (u8 *)user_mallocD(0xD0000, 6, g_SgEmptyStr, 0x103);
     buf2 = (u8 *)user_mallocD(0xD0000, 6, g_SgEmptyStr, 0x104);
@@ -269,7 +269,7 @@ void Sg_CaptureToFile(char *name)
     }
     sceWrite(fd, out, bytes);
     sceClose(fd);
-    func_002F0008(path, g_SgChmodCmdFmt, name);
+    sprintf(path, g_SgChmodCmdFmt, name);
     func_202CF08(path, out);
     user_free(buf2, 6);
     user_free(buf1, 6);
@@ -288,7 +288,7 @@ void Sg_CaptureToFileZ(char *name)
     int y;
     int x;
 
-    func_002F0008(path, g_SgPathConcatFmt, g_SgHostPrefix, name);
+    sprintf(path, g_SgPathConcatFmt, g_SgHostPrefix, name);
     fd = sceOpen(path, 0x602);
     buf1 = (u8 *)user_malloc(0xD0000, 6, g_SgEmptyStr, 0x19D);
     buf2 = (u8 *)user_malloc(0xD0000, 6, g_SgEmptyStr, 0x19E);
@@ -333,7 +333,7 @@ void Sg_CaptureToFileZ(char *name)
         sceWrite(fd, line, 0xC00);
     }
     sceClose(fd);
-    func_002F0008(path, g_SgChmodCmdFmt, name);
+    sprintf(path, g_SgChmodCmdFmt, name);
     func_202CF08(path, line);
     user_free(line, 6);
     user_free(buf2, 6);

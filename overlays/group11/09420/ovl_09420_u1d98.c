@@ -7,7 +7,7 @@ extern int D_01B01258;
 extern char D_01B044F8[];
 
 int func_01B03858(char *, ...);
-int func_002EFD78(void);
+int rand(void);
 
 void geosgano_fallrock_init(Slot80 *p)
 {
@@ -47,6 +47,6 @@ void geosgano_fallrock_init(Slot80 *p)
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.03f + 0.07f;
+    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.03f + 0.07f;
     p->pose.scale[3] = 1.0f;
 }

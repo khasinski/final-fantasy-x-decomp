@@ -44,7 +44,7 @@ int TOTextWidthGlyphs(u8 *s)
 
 void TONumberQueueClear(void)
 {
-    func_002EF0D0(g_TONumberQueue, 0, 0x180);
+    memset(g_TONumberQueue, 0, 0x180);
     g_TONumberQueueCount = 0;
 }
 
@@ -58,8 +58,8 @@ void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
     R4CharInfo ci;
     TextItem it;
 
-    func_002EF0D0(&ci, 0, sizeof(ci));
-    func_002EF0D0(&it, 0, sizeof(it));
+    memset(&ci, 0, sizeof(ci));
+    memset(&it, 0, sizeof(it));
     it.box.x0 = x;
     it.box.y0 = y;
     it.col.c[0] = 0x80;
@@ -140,7 +140,7 @@ void TODrawNumberQueue(void)
 
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     for (i = 0; i < g_TONumberQueueCount; i++) {
-        func_002F0008(buf, g_TONumberQueueFmt, g_TONumberQueue[i].w8);
+        sprintf(buf, g_TONumberQueueFmt, g_TONumberQueue[i].w8);
         TONumberFontString(buf, work);
         TOMkpFont3d80String(work, g_TONumberQueue[i].h4, g_TONumberQueue[i].h6);
     }
@@ -201,15 +201,15 @@ int TOTextWidth12(u8 *s)
 
 int TOStrWidth12(const char *s)
 {
-    return func_002F0840(s) * 12;
+    return strlen(s) * 12;
 }
 
 int TOStrWidth10(const char *s)
 {
-    return func_002F0840(s) * 10;
+    return strlen(s) * 10;
 }
 
 int TOStrWidth10_2(const char *s)
 {
-    return func_002F0840(s) * 10;
+    return strlen(s) * 10;
 }

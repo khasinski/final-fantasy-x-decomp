@@ -652,9 +652,9 @@ loop:
             int p2 = TkMenuGetCurrentPlayer();
             if (g_TkMenuLimitModeWindow->selectionStep > 0) {
                 LearnEntry *table = (LearnEntry *)0x1D57300;
-                func_002EF240(g_TkMenuLimitSndOverdriveMsg);
+                printf(g_TkMenuLimitSndOverdriveMsg);
                 if (TkMn2GetOverDriveType(p2) != table[g_TkMenuLimitModeWindow->selection].id) {
-                    func_002EF240(g_TkMenuLimitSrcDstFmt, TkMn2GetOverDriveType(p2), table[g_TkMenuLimitModeWindow->selection].id);
+                    printf(g_TkMenuLimitSrcDstFmt, TkMn2GetOverDriveType(p2), table[g_TkMenuLimitModeWindow->selection].id);
                     SndSepPlaySimple(0x80000064);
                 } else {
                     SndSepPlaySimple(0x80000003);

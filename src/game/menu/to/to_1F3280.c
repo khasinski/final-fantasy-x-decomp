@@ -175,9 +175,9 @@ void *TOAdpValueFontLClutRightRGBA(void *list, int id, int x, int y, int d, int 
 
     TOValueToMesFontL(id, buf, 0);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        x -= func_002F0840(buf) * 12;
+        x -= strlen(buf) * 12;
     } else {
-        x -= func_002F0840(buf) * 9;
+        x -= strlen(buf) * 9;
     }
     return TOAddPktBaseMesFontLClutTypeRGBA(list, -1, buf, x, y, d, 0, e, f, g, h);
 }
@@ -188,9 +188,9 @@ void *TOAdpValueFontLClutRight(void *list, int id, int x, int y, int d)
 
     TOValueToMesFontL(id, buf, 0);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        x -= func_002F0840(buf) * 12;
+        x -= strlen(buf) * 12;
     } else {
-        x -= func_002F0840(buf) * 9;
+        x -= strlen(buf) * 9;
     }
     return TOAddPktBaseMesFontLClutTypeRGBA(list, -1, buf, x, y, d, 0, 0x80, 0x80, 0x80, 0x80);
 }
@@ -233,9 +233,9 @@ void *TOAdpValueFontLClutRightTypeRGBA(void *list, int a, int id, int x, int y, 
 
     TOValueToMesFontL(id, buf, a);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        x -= func_002F0840(buf) * 12;
+        x -= strlen(buf) * 12;
     } else {
-        x -= func_002F0840(buf) * 9;
+        x -= strlen(buf) * 9;
     }
     return TOAddPktBaseMesFontLClutTypeRGBA(list, -1, buf, x, y, d, 0, e, f, g, h);
 }
@@ -246,9 +246,9 @@ void *TOAdpValueFontLClutRightType(void *list, int a, int id, int x, int y, int 
 
     TOValueToMesFontL(id, buf, a);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        x -= func_002F0840(buf) * 12;
+        x -= strlen(buf) * 12;
     } else {
-        x -= func_002F0840(buf) * 9;
+        x -= strlen(buf) * 9;
     }
     return TOAddPktBaseMesFontLClutTypeRGBA(list, -1, buf, x, y, d, 0, 0x80, 0x80, 0x80, 0x80);
 }
@@ -309,8 +309,8 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x
     R4CharInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
-    func_002EF0D0(glyph, 0, 0x20);
-    func_002EF0D0(it, 0, 0x14);
+    memset(glyph, 0, 0x20);
+    memset(it, 0, 0x14);
     g_TOPktCursor = list;
     it->box.x0 = x;
     it->box.y0 = y;
@@ -385,8 +385,8 @@ void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, in
     R4CharInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
-    func_002EF0D0(glyph, 0, 0x20);
-    func_002EF0D0(it, 0, 0x14);
+    memset(glyph, 0, 0x20);
+    memset(it, 0, 0x14);
     g_TOPktCursor = list;
     it->box.x0 = x;
     it->box.y0 = y;

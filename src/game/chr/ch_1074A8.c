@@ -149,8 +149,8 @@ void Ch_AutoMotion(Chr *chr)
                 SET_MOTION_OR_SEQUENCE(chr, 2, chr->w768[19]);
             }
             chr->vm.b2A = 0;
-            if (func_002EC198(func_002ED038(chr->f510), 1.0) < 0) {
-                chr->f510 = func_002EC440(func_002EBBB0(func_002ED038(chr->f510), 0.15));
+            if (dpcmp(fptodp(chr->f510), 1.0) < 0) {
+                chr->f510 = dptofp(dpadd(fptodp(chr->f510), 0.15));
             }
         } else {
             SET_MOTION_OR_SEQUENCE(chr, 2, chr->w768[16]);
@@ -440,7 +440,7 @@ void Ch_CalcElement(Chr *chr)
         }
         ry2 = ry;
         if (!(ry < 62.83184f && ry > -62.83184f)) {
-            func_002F0008(g_SgStringWorkBuf, g_ChrRadianErrorFmt, func_002ED038(ry));
+            sprintf(g_SgStringWorkBuf, g_ChrRadianErrorFmt, fptodp(ry));
         }
         pi = 3.141592f;
         if (ry2 > pi) {
@@ -910,7 +910,7 @@ void MoveChrBlk_(void)
 
             Sg_MemSetAlign(0x80);
             mem = user_malloc(size, 6, g_ChrBlkSrcFileName, 0x4B8);
-            func_002EEF1C(mem, old, size);
+            memcpy(mem, old, size);
             user_free(old, 6);
             Ch_MoveChrBlk(mem, old);
         }
@@ -933,8 +933,8 @@ void Ch_GetVel2(Chr *chr, float *out)
 
 void Ch_MoveMotion(Chr *chr);
 void Ch_AutoMotion(Chr *chr);
-float func_002E8648(float);
-float func_002E89C0(float);
+float cosf(float);
+float sinf(float);
 void Sg_ChrMovePushApart(void);
 void Ch_Anim(Chr *chr, s32 a);
 
@@ -978,8 +978,8 @@ void Ch_CalcMain(void)
             } else {
                 spd = p->f160 * 0.05f;
             }
-            p->displacement[0] = func_002E8648(tmp) * spd;
-            p->displacement[2] = func_002E89C0(tmp) * spd;
+            p->displacement[0] = cosf(tmp) * spd;
+            p->displacement[2] = sinf(tmp) * spd;
             p->flags.raw |= (1ULL << 25);
         } else {
             *(volatile float *)&p->displacement[2] = 0.0f;
@@ -1154,7 +1154,7 @@ void Ch_Mouth(Chr *chr)
     }
 
     if (m->b0D == 0) {
-        m->h0A = func_002EFD78() >> 5;
+        m->h0A = rand() >> 5;
         if (m->h0A < 0) {
             m->h0A = -m->h0A;
         }
@@ -1169,9 +1169,9 @@ void Ch_Mouth(Chr *chr)
         }
         m->h0A = 0;
     pick_rand:
-        m->b0D = ((func_002EFD78() >> 5) & 3) + 1;
+        m->b0D = ((rand() >> 5) & 3) + 1;
         {
-            register u32 r __asm__("$4") = (u8)(func_002EFD78() >> 5);
+            register u32 r __asm__("$4") = (u8)(rand() >> 5);
             m->b0F = (r % 20) + 1;
         }
     }

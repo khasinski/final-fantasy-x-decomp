@@ -26,7 +26,7 @@ void opus_ovl_init_debug_direct(OvlR6Obj *th)
     slot = D_01B09EB0;
     cnt = D_01B09DB0;
     for (i = 0; i < 0x40; i++) {
-        func_002EF0D0(slot, 0, sizeof(*slot));
+        memset(slot, 0, sizeof(*slot));
         slot->slotIndex = i;
         *cnt = 0;
         slot++;
@@ -35,7 +35,7 @@ void opus_ovl_init_debug_direct(OvlR6Obj *th)
     for (i = 0x3F; i >= 0; i--) {
         D_01B09BB0[i] = 0;
     }
-    func_002EF0D0(&D_01B0BEB0, 0, sizeof(HeapMgr));
+    memset(&D_01B0BEB0, 0, sizeof(HeapMgr));
     th->p0C = (u8 *)th + 0x21200;
 }
 

@@ -99,7 +99,7 @@ int stone_breath_scene_init(void)
     {
         int t49 = t + 0x49;
         for (i = 0; i < n; i++, ctx++) {
-            int r = func_002EFD78() % 10;
+            int r = rand() % 10;
             particle_mgr_start(mgr, ctx, 1, 0.2f, t49 + r, 0, particle_apply_damage);
             effect_target_get_pos(i, ctx->trans.f, 1);
             ctx->param.chr = effect_target_get_chr_id(i);

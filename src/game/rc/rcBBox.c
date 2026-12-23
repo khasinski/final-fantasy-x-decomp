@@ -225,13 +225,13 @@ void func_0018FB18(void) {
 
 void rcBBoxDumpFileOpen(char *name) {
     if (g_RcBBoxDumpFile == 0) {
-        g_RcBBoxDumpFile = func_002ED670(name, g_RcFopenModeWriteText);
+        g_RcBBoxDumpFile = fopen(name, g_RcFopenModeWriteText);
     }
 }
 
 void rcBBoxDumpFileClose(void) {
     if (g_RcBBoxDumpFile != 0) {
-        func_002ED128(g_RcBBoxDumpFile);
+        fclose(g_RcBBoxDumpFile);
         g_RcBBoxDumpFile = 0;
     }
 }
@@ -244,7 +244,7 @@ void *_rcCalloc(int n, int size, const char *file, int line) {
     int total = n * size;
     void *p = user_malloc(total, 0xB, file, line);
 
-    func_002EF0D0(p, 0, total);
+    memset(p, 0, total);
     return p;
 }
 
@@ -263,7 +263,7 @@ void *_rcRealloc(void *p, int size, const char *file, int line)
         if (size != old) {
             n = size < old ? size : old;
             q = user_malloc(size, 0xB, file, line);
-            func_002EEF1C(q, p, n);
+            memcpy(q, p, n);
             user_free(p, 0xB);
             return q;
         }

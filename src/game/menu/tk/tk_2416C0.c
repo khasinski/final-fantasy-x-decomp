@@ -21,7 +21,7 @@ void Math_SemicircleTable(s16 *arr, int n, int scale)
         if (x < -1.0f) {
             x = -1.0f;
         }
-        *arr = (s16)(func_002E89C0(acosf(x)) * (float)scale * 16.0f);
+        *arr = (s16)(sinf(acosf(x)) * (float)scale * 16.0f);
     }
     base[0] = 0;
     base[n - 1] = 0;

@@ -9,8 +9,8 @@ void vec3_dir_to_pitch_yaw(float out[3], float from[3], float to[3])
     float dy = to[1] - from[1];
     float a;
 
-    out[0] = func_002E94A0(dy, func_002E9290(dx * dx + dz * dz));
-    a = 4.712389f - func_002E94A0(dz, dx);
+    out[0] = atan2f(dy, sqrt(dx * dx + dz * dz));
+    a = 4.712389f - atan2f(dz, dx);
     if (a > 3.1415927f) {
         a -= 6.2831855f;
     } else if (a < -3.1415927f) {

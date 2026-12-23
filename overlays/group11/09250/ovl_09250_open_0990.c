@@ -49,15 +49,15 @@ void shield_break_spawn_blue_mote(void *a0, void *a1, float *a2)
     }
     p->flags = 2;
     p->life = p->remaining = (int)D_01B00524;
-    p->pos[0] = a2[0] + D_01B00518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[1] = a2[1] + D_01B00518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[2] = a2[2] + D_01B00518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[0] = D_01B0052C * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[1] = D_01B0052C * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[2] = D_01B0052C * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = D_01B0051C * 0.899999976f + (D_01B0051C * 0.100000001f) * ((float)(func_002EFD78() & 0x7FFF) / 32767.0f);
-    func_002EFD78();
+    p->pos[0] = a2[0] + D_01B00518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->pos[1] = a2[1] + D_01B00518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->pos[2] = a2[2] + D_01B00518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->velocity[0] = D_01B0052C * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->velocity[1] = D_01B0052C * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->velocity[2] = D_01B0052C * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.scale = D_01B0051C * 0.899999976f + (D_01B0051C * 0.100000001f) * ((float)(rand() & 0x7FFF) / 32767.0f);
+    rand();
     p->anim.r = 0x4B;
     p->anim.g = 0x81;
     p->anim.b = 0xCF;
@@ -74,14 +74,14 @@ void shield_break_spawn_white_mote(void *a0, void *a1, float *a2)
     }
     p->flags = 2;
     p->life = p->remaining = (int)D_01B00528;
-    p->pos[0] = a2[0] + D_01B00518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[1] = a2[1] + D_01B00518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[2] = a2[2] + D_01B00518 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[0] = D_01B00530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[1] = D_01B00530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[2] = D_01B00530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = D_01B00520 * 0.899999976f + (D_01B00520 * 0.100000001f) * ((float)(func_002EFD78() & 0x7FFF) / 32767.0f);
+    p->pos[0] = a2[0] + D_01B00518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->pos[1] = a2[1] + D_01B00518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->pos[2] = a2[2] + D_01B00518 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->velocity[0] = D_01B00530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->velocity[1] = D_01B00530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->velocity[2] = D_01B00530 * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
+    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.scale = D_01B00520 * 0.899999976f + (D_01B00520 * 0.100000001f) * ((float)(rand() & 0x7FFF) / 32767.0f);
 }
 
 int shield_break_particle_init(void)
@@ -89,7 +89,7 @@ int shield_break_particle_init(void)
     func_01B01E48(D_01B02A60);
     D_01B00794 = op_oef2_a_get(D_01B00558, 4, 1);
     D_01B00790 = op_oef2_a_get(D_01B00558, 4, 0);
-    func_002EF0D0(&D_01B007A0, 0, 0x30);
+    memset(&D_01B007A0, 0, 0x30);
     D_01B007A0.draw.color.word = 0x80808080;
     D_01B007A0.draw.flags = 0x80;
     anim_particle_pool_init(&D_01B007E0, D_01B007D0, 500);

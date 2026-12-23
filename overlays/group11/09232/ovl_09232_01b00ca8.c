@@ -22,7 +22,7 @@ void doom_draw_glow_model(float f20)
     mat0[0][0] = 0.0010000001f;
     mat0[1][1] = 0.0010000001f;
     mat0[2][2] = 0.0010000001f;
-    func_002EF0D0(param, 0, 0x70);
+    memset(param, 0, 0x70);
 
     *(int *)(param + 0x00) = 0x1C;
     *(u8 *)(param + 0x18) = 0xC8;

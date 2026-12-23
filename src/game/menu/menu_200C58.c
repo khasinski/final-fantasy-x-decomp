@@ -22,10 +22,10 @@ void *TOMenuDrawChrStatusPlate(void *list, int a, int b, int c)
         TODrawMenuPlateXYWC2_Rfix(4, 5, b, c, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
         TOMkpBaseMesFont(TOGetSaveChrName(a), b + g_TOChrPlateNameX, c + g_TOChrPlateNameY, MenuPlayer_DamageClass(a));
         TOMkpShapeXY(0x21, b + g_TOChrPlateHpIconX, c + g_TOChrPlateHpIconY);
-        func_002F0008(buf, g_TOMenuHpFmt, TkMenuGetHP(a), TkMenuGetMaxHP(a));
+        sprintf(buf, g_TOMenuHpFmt, TkMenuGetHP(a), TkMenuGetMaxHP(a));
         TOMkpFont3d80StringColour(buf, b + g_TOChrPlateHpX, c + g_TOChrPlateHpY, 0x25);
         TOMkpShapeXY(0x22, b + g_TOChrPlateMpIconX, c + g_TOChrPlateMpIconY);
-        func_002F0008(buf, g_TOMenuMpFmt, TkMenuGetMP(a), TkMenuGetMaxMP(a));
+        sprintf(buf, g_TOMenuMpFmt, TkMenuGetMP(a), TkMenuGetMaxMP(a));
         TOMkpFont3d80StringColour(buf, b + g_TOChrPlateMpX, c + g_TOChrPlateMpY, 0x25);
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);
         TOMkpShapeXY(0x107, b + g_TOChrPlateApBaseX + 0x68, c + g_TOChrPlateApBaseY);
@@ -51,10 +51,10 @@ void *TOMenuDrawChrSmallPlate(void *list, int a, int b, int c)
         TODrawMenuPlateXYWC2_Rfix(4, 5, b, c, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
         TOMkpBaseMesFont(TOGetSaveChrName(a), b + g_TOChrPlateNameX, c + g_TOChrPlateNameY, MenuPlayer_DamageClass(a));
         TOMkpShapeXY(0x21, b + g_TOChrPlateHpIconX, c + g_TOChrPlateHpIconY);
-        func_002F0008(buf, g_TOMenuHpFmt, TkMenuGetHP(a), TkMenuGetMaxHP(a));
+        sprintf(buf, g_TOMenuHpFmt, TkMenuGetHP(a), TkMenuGetMaxHP(a));
         TOMkpFont3d80StringColour(buf, b + g_TOChrPlateHpX, c + g_TOChrPlateHpY, 0x25);
         TOMkpShapeXY(0x22, b + g_TOChrPlateMpIconX, c + g_TOChrPlateMpIconY);
-        func_002F0008(buf, g_TOMenuMpFmt, TkMenuGetMP(a), TkMenuGetMaxMP(a));
+        sprintf(buf, g_TOMenuMpFmt, TkMenuGetMP(a), TkMenuGetMaxMP(a));
         TOMkpFont3d80StringColour(buf, b + g_TOChrPlateMpX, c + g_TOChrPlateMpY, 0x25);
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);
     } else {
@@ -84,10 +84,10 @@ void *TOMenuDrawChrHpMpPlate(void *list, int a, int b, int c, int d)
     TODrawMenuPlateXYWC2_Rfix(0xCC, 0xCD, b, c, g_TOChrPlateWidth, g_TOChrPlateAltColor0, g_TOChrPlateAltColor1);
     TOMkpBaseMesFont(TOGetSaveChrName(a), b + g_TOChrPlateNameX, c + g_TOChrPlateNameY, d);
     TOMkpShapeXY(0xE9, b + g_TOChrPlateHpIconX, c + g_TOChrPlateHpIconY);
-    func_002F0008(buf, g_TOMenuHpFmt, TkMenuGetHP(a), TkMenuGetMaxHP(a));
+    sprintf(buf, g_TOMenuHpFmt, TkMenuGetHP(a), TkMenuGetMaxHP(a));
     TOMkpFont3d80StringColour(buf, b + g_TOChrPlateHpX, c + g_TOChrPlateHpY, 0x25);
     TOMkpShapeXY(0xEA, b + g_TOChrPlateMpIconX, c + g_TOChrPlateMpIconY);
-    func_002F0008(buf, g_TOMenuMpFmt, TkMenuGetMP(a), TkMenuGetMaxMP(a));
+    sprintf(buf, g_TOMenuMpFmt, TkMenuGetMP(a), TkMenuGetMaxMP(a));
     TOMkpFont3d80StringColour(buf, b + g_TOChrPlateMpX, c + g_TOChrPlateMpY, 0x25);
     TOMkpShapeXYWHC2(0xE7, b, c, 0x200, 0, 0x80808080, 0x80808080);
     return g_TOPktCursor;
@@ -113,10 +113,10 @@ void TOMenuDrawStatusPlayerPlate(int a, int b, int c)
     TODrawMenuPlateXYWC2_Rfix(4, 5, b, c, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
     TOMkpBaseMesFont(TOGetSaveChrName(a), b + g_TOChrPlateNameX, c + g_TOChrPlateNameY, MenuPlayer_DamageClass(a));
     TOMkpShapeXY(0x21, b + g_TOChrPlateHpIconX, c + g_TOChrPlateHpIconY);
-    func_002F0008(buf, g_TOMenuHpFmt, TkMenuGetHP(a), TkMenuGetMaxHP(a));
+    sprintf(buf, g_TOMenuHpFmt, TkMenuGetHP(a), TkMenuGetMaxHP(a));
     TOMkpFont3d80StringColour(buf, b + g_TOChrPlateHpX, c + g_TOChrPlateHpY, 0x25);
     TOMkpShapeXY(0x22, b + g_TOChrPlateMpIconX, c + g_TOChrPlateMpIconY);
-    func_002F0008(buf, g_TOMenuMpFmt, TkMenuGetMP(a), TkMenuGetMaxMP(a));
+    sprintf(buf, g_TOMenuMpFmt, TkMenuGetMP(a), TkMenuGetMaxMP(a));
     TOMkpFont3d80StringColour(buf, b + g_TOChrPlateMpX, c + g_TOChrPlateMpY, 0x25);
     TOMakePktBoxXYWHRGBA(0, c + 0x21, 0x200, 3, 0, 0, 0, 0x80);
     TOMkpShapeXY(0x107, b + g_TOChrPlateApBaseX + 0x68, c + g_TOChrPlateApBaseY);

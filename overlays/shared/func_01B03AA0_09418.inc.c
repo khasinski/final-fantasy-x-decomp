@@ -27,7 +27,7 @@ void SHARED_FN(float *a0, u_long128 *pts, int n)
             }
         }
         *cur = SHARED_S2;
-        func_002EF240(SHARED_S8, ((float *)cur)[0], ((float *)cur)[1], ((float *)cur)[2]);
+        printf(SHARED_S8, ((float *)cur)[0], ((float *)cur)[1], ((float *)cur)[2]);
         op_spline_xyz_table(a0, (float *)pts, n);
     }
     SHARED_S9();

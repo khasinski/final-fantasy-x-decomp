@@ -43,7 +43,7 @@ void home_pyreflies_part_start(Slot80 *p)
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    s = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * (0.1f - 0.07f) + 0.07f;
+    s = ((float)(rand() & 0x7FFF) / 32767.0f) * (0.1f - 0.07f) + 0.07f;
     p->pose.scale[0] = s;
     p->pose.scale[1] = s;
     p->pose.scale[2] = s;

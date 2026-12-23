@@ -196,12 +196,12 @@ float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
         ActorBind *b;
         char *fmt;
         int id;
-        func_002EF240(g_AtelPopStackFloatFmt);
+        printf(g_AtelPopStackFloatFmt);
         b = AtelGetSlotBind(a, a->slotIdx);
         fmt = g_AtelStackIdPcFmt;
         id = a->id;
         a2 = AtelGetBindPCOffset(a, b);
-        func_002EF240(fmt, id, a2);
+        printf(fmt, id, a2);
         AtelReportError(a, 2);
         return 0.0f;
     }
@@ -1115,16 +1115,16 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
         case ATEL_MOVE_ACCEL_XYZ: {
             float sx;
         do_dir:
-            sx = func_002E89C0(st->movePitch) * spd;
-            spd *= func_002E8648(st->movePitch);
+            sx = sinf(st->movePitch) * spd;
+            spd *= cosf(st->movePitch);
             Ch_SetVelY(a->character, sx);
             break;
         }
         case ATEL_MOVE_SPLINE:
         case ATEL_MOVE_SPLINE_ALT: {
             float sx;
-            spd *= func_002E8648(st->movePitch);
-            sx = func_002E89C0(st->movePitch) * spd;
+            spd *= cosf(st->movePitch);
+            sx = sinf(st->movePitch) * spd;
             spd *= 10.0f;
             Ch_SetVelY(a->character, sx * 10.0f);
             break;
@@ -1416,8 +1416,8 @@ void Atel_CheckBoxTouch(Actor *a, ActorBind *op)
         cur_y = st2->y;
         cur_z = st2->z;
     }
-    s = func_002E89C0(angle);
-    c = func_002E8648(angle);
+    s = sinf(angle);
+    c = cosf(angle);
     prev_x -= sx;
     prev_z -= sz;
     cur_x -= sx;
@@ -1548,15 +1548,15 @@ void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *target)
     hz = st->pose.box.halfDepth;
     halfHeight = st->halfHeight;
     cur_x -= t;
-    p1 = func_002E8648(angle) * prev_x;
-    t = p1 - func_002E89C0(angle) * prev_z;
-    p2 = func_002E89C0(angle) * prev_x;
+    p1 = cosf(angle) * prev_x;
+    t = p1 - sinf(angle) * prev_z;
+    p2 = sinf(angle) * prev_x;
     prev_x = t;
-    prev_z = p2 + func_002E8648(angle) * prev_z;
-    p3 = func_002E8648(angle) * cur_x;
-    t = p3 - func_002E89C0(angle) * cur_z;
-    p4 = func_002E89C0(angle) * cur_x;
-    p4 = p4 + func_002E8648(angle) * cur_z;
+    prev_z = p2 + cosf(angle) * prev_z;
+    p3 = cosf(angle) * cur_x;
+    t = p3 - sinf(angle) * cur_z;
+    p4 = sinf(angle) * cur_x;
+    p4 = p4 + cosf(angle) * cur_z;
     a->flags34.w &= ~ATEL_TRIGGER_DIRTY;
     code1 = 0;
     if (prev_x >= hx) {

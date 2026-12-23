@@ -211,14 +211,14 @@ void fire_breath_smoke_puff_anime_task(W3Task *t)
     float k;
     int ki;
 
-    a = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
-    b = (float)func_002EFD78() * 4.656612873077393e-10f * 0.15f + 0.15f;
+    a = (float)rand() * 4.656612873077393e-10f * 360.0f;
+    b = (float)rand() * 4.656612873077393e-10f * 0.15f + 0.15f;
     o->flagsBC |= 0x4000;
     VEC3_COPY(p, par->pos);
     VEC3_COPY(q, par->vel);
     k = 0.06f;
     VEC3_SCALE_L(q, q, k);
-    c = (float)func_002EFD78() * 4.656612873077393e-10f * 0.1f + 0.1f;
+    c = (float)rand() * 4.656612873077393e-10f * 0.1f + 0.1f;
     q[1] = q[1] - c;
     o->rot[2] = a;
     o->scale[0] = b;
@@ -268,8 +268,8 @@ void fire_breath_ember_puff_anime_task(W3Task *t)
     float k;
     int ki;
 
-    a = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
-    b = (float)func_002EFD78() * 4.656612873077393e-10f * 0.15f + 0.25f;
+    a = (float)rand() * 4.656612873077393e-10f * 360.0f;
+    b = (float)rand() * 4.656612873077393e-10f * 0.15f + 0.25f;
     o->flagsBC |= 0x4000;
     VEC3_COPY(p, par->pos);
     VEC3_COPY(q, par->vel);

@@ -60,7 +60,7 @@ int geosgano_effect_init(int a0)
     _pppInitData(D_01B00878, D_01B00040);
     pppInitEnv(&D_01B00880, D_01B00878, D_01B0085C, 0x100000);
     BindParticleResources(&D_01B00880, D_01B00878);
-    func_002EF0D0(&D_01B01130, 0, 0x30);
+    memset(&D_01B01130, 0, 0x30);
     D_01B01130.h02 = 0x80;
     timed_effect_ring_init(D_01B01260, D_01B005E0, 8);
     timed_effect_ring_init(D_01B01370, D_01B006A0, 1);

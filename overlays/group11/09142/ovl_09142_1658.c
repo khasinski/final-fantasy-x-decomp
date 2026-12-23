@@ -18,7 +18,7 @@ void death_mdc_delhide_init(void)
         D_01B00828 = D_01B00858;
         op_mdc_all_make_delhide(D_01B00828, D_01B00658, 2, g_SgPacketPtr);
     }
-    func_002EF0D0(D_01B00E90, 0, 0x70);
+    memset(D_01B00E90, 0, 0x70);
     D_01B00F04 = D_01B00F00 = 0;
     D_01B00F0C = D_01B00F08 = 0x1CCC8;
 }

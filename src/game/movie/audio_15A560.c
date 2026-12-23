@@ -164,7 +164,7 @@ void audioDma(s16 *buf, void *sub, S58FE54 *s0)
         }
         idx = (s->w50724[0] > s->w50724[1]);
         s->b5076A[idx] = 1;
-        func_002EEF1C((u8 *)s + idx * 0x7800 + 0x3CDC0, buf, s->w50758);
+        memcpy((u8 *)s + idx * 0x7800 + 0x3CDC0, buf, s->w50758);
         if (s->w50714 != 0 && sub != 0) {
             s->buf4BDC0[idx] = *(AudioSubBlk *)sub;
             s->b50768[idx] = 1;
@@ -184,7 +184,7 @@ void audioDma(s16 *buf, void *sub, S58FE54 *s0)
             sub_ptr = &s->buf4BDC0[idx];
         }
         SndDataSendStraightStream_sub(s->buf3CDC0[idx], sub_ptr, 0, s->w50724[idx], s0);
-        func_002EEF1C((void *)((idx * 0x7800 + (uptr)s) + 0x3CDC0), buf, s->w50758);
+        memcpy((void *)((idx * 0x7800 + (uptr)s) + 0x3CDC0), buf, s->w50758);
         if (s->w50714 != 0 && sub != 0) {
             s->buf4BDC0[idx] = *(AudioSubBlk *)sub;
             s->b50768[idx] = 1;
@@ -337,7 +337,7 @@ void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, S58FE54 *s)
         /* DEBT(PADDING): the original keeps 16 unused bytes of outgoing-argument space and still ends in a
            tail call. A call with a ninth argument that is compiled and then dropped as unreachable leaves
            exactly that (a local would cost the tail call). Which call it was is not known. */
-        func_002EF240(0, 0, 0, 0, 0, 0, 0, 0, 0);
+        printf(0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
     AudioMixHalves(buf, sub, s);
 }
@@ -372,7 +372,7 @@ void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, S58FE54 *s)
     }
     if (0) {
         /* DEBT(PADDING): 16 unused bytes of outgoing-argument space, as in AudioDeltaDecode. */
-        func_002EF240(0, 0, 0, 0, 0, 0, 0, 0, 0);
+        printf(0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
     AudioMixHalves(out, sub, s);
 }

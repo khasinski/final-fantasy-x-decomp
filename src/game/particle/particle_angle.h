@@ -16,15 +16,15 @@ static inline int particleDirectionAngle(const Vec4 *v, float *out)
         if (x > 0.0f) {
             a = 0.0f;
         }
-        t = func_002E76D0(func_002ED038(y / x));
-        a = func_002EC440(func_002EBBB0(func_002ED038(a), t));
+        t = atan(fptodp(y / x));
+        a = dptofp(dpadd(fptodp(a), t));
     } else if (a < 0.0f) {
         a = -1.5707964f;
         if (y > 0.0f) {
             a = 1.5707964f;
         }
-        t = func_002E76D0(func_002ED038(x / y));
-        a = func_002EC440(func_002EBC08(func_002ED038(a), t));
+        t = atan(fptodp(x / y));
+        a = dptofp(dpsub(fptodp(a), t));
     } else if (x != 0.0f) {
         a = 3.1415927f;
         if (x > 0.0f) {

@@ -525,7 +525,7 @@ extern char g_YiGuiFogColorFmt[];
 extern char g_YiGuiFogRangeValueFmt[];
 
 extern void *Sg_MemGetTmp(int size);
-extern void *func_002EF0D0(void *dst, int value, int count);
+extern void *memset(void *dst, int value, int count);
 extern void yiRender_setfogparam(void *p);
 extern void yiRender_setupparamGS(void *p);
 extern void *func_202F3B0(void *w);
@@ -561,7 +561,7 @@ int yiGui_setfogparam_proc(void *win, int msg, int param)
     switch (msg) {
     case 0x8001: {
         void *p = Sg_MemGetTmp(0x54);
-        func_002EF0D0(p, 0, 0x54);
+        memset(p, 0, 0x54);
         func_202F3A8(win, p);
         func_202F3F0(win, g_YiGuiFogTitleStr);
         func_202F768(win, 1, g_YiGuiFogRedLabel, 0, 0, 0x30, 0xA);

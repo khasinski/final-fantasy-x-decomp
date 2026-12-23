@@ -179,7 +179,7 @@ void rcbgFPm097Delete(void *p) {
 }
 
 void rcbgFPm097Init(R2Vt2 *o) {
-    func_002EF0D0(o, 0, 0x40);
+    memset(o, 0, 0x40);
     o->id = 0x20008;
     o->p4 = (u8 *)rcbgFPm097New + 0x40; /* DEBT(CAST) */
     o->p8 = (u8 *)rcbgFPm097Fini + 8; /* DEBT(CAST) */
@@ -406,7 +406,7 @@ void rcbgFPmRestart(int id, Chr *chr, int bone)
 }
 
 void rcbgFPm173Init(R2Vt2 *o) {
-    func_002EF0D0(o, 0, 0x28);
+    memset(o, 0, 0x28);
     o->id = 0x20008;
     o->p4 = (u8 *)rcbgFPm173New + 0x40; /* DEBT(CAST) */
     o->p8 = (u8 *)rcbgFPm173Fini + 8; /* DEBT(CAST) */
@@ -537,7 +537,7 @@ void rcbgFPm565Delete(void *p) {
 }
 
 void rcbgFPm565Init(R2Vt2 *o) {
-    func_002EF0D0(o, 0, 0x10);
+    memset(o, 0, 0x10);
     o->id = 0x20008;
     o->p4 = (u8 *)rcbgFPm565New + 0x40; /* DEBT(CAST) */
     o->p8 = (u8 *)rcbgFPm565Fini + 8; /* DEBT(CAST) */

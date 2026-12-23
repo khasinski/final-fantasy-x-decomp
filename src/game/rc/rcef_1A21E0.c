@@ -111,7 +111,7 @@ void rcefChrInit(void *arg0)
     obj->w00 = 0;
     obj->chr = 0;
     obj->buf = 0;
-    func_002EF0D0(&obj->draw, 0, sizeof(obj->draw));
+    memset(&obj->draw, 0, sizeof(obj->draw));
     sub->flags = 0x1C;
     sub->workBuffer = g_SgPacketPtr;
     *(u8 *)&sub->drawId = 0x44;
@@ -213,7 +213,7 @@ void rcefSetTargets(int a, int b, int c, int d)
     RcefTarget *slot;
     RcefMainCtx *cb;
 
-    func_002EF0D0(&g_RcefTargetGroup, 0, sizeof(g_RcefTargetGroup));
+    memset(&g_RcefTargetGroup, 0, sizeof(g_RcefTargetGroup));
     cb = &D_00313CB0;
     g_RcefTargetGroup.count = cb->target_count;
     if (g_RcefTargetGroup.count > 16) {
@@ -392,7 +392,7 @@ void rcefShuffleTargets(void) {
     s32 i;
 
     for (i = 0; i < count; i++) {
-        s32 j = func_002EFD78() % (count - i);
+        s32 j = rand() % (count - i);
         s32 tmp = ctx->targets[i];
         ctx->targets[i] = ctx->targets[j];
         ctx->targets[j] = tmp;
@@ -580,13 +580,13 @@ float rcefGetChrDir(int id) {
     return v;
 }
 
-double func_002E8D40(double, double);
+double fmod(double, double);
 
 float rcefAngleWrap(float angle) {
     if (angle < 0.0f) {
-        angle = (float)((double)6.2831855f - func_002E8D40((double)(-angle), (double)6.2831855f));
+        angle = (float)((double)6.2831855f - fmod((double)(-angle), (double)6.2831855f));
     } else if (angle > 6.2831855f) {
-        angle = (float)func_002E8D40((double)angle, (double)6.2831855f);
+        angle = (float)fmod((double)angle, (double)6.2831855f);
     }
     return angle;
 }
@@ -601,9 +601,9 @@ float rcefVecToAngle(Vec4 *v) {
 }
 
 void rcefAngleToDir(Vec4 *out, float a) {
-    out->x = -func_002E89C0(a);
+    out->x = -sinf(a);
     out->y = 0.0f;
-    out->z = -func_002E8648(a);
+    out->z = -cosf(a);
     out->w = 0.0f;
 }
 
@@ -615,13 +615,13 @@ float rcefDirToAngle(float a)
 
 float rcAngleDiff(float a, float b)
 {
-    double d = func_002ED038(a - b);
+    double d = fptodp(a - b);
     float r;
 
-    if (func_002EC198(d, 0.0) < 0) {
-        d = func_002EBC08(0.0, d);
+    if (dpcmp(d, 0.0) < 0) {
+        d = dpsub(0.0, d);
     }
-    r = func_002EC440(d);
+    r = dptofp(d);
     if (r > 3.1415927f) {
         r = 6.2831855f - r;
     }
@@ -653,9 +653,9 @@ void rcefWeapon2SetHide(s32 arg0, s32 arg1) {
 void rcefRandomDir3D(Vec4 *v)
 {
     do {
-        v->x = (float)func_002EFD78() * 4.656612873077393e-10f * 2.0f - 1.0f;
-        v->y = (float)func_002EFD78() * 4.656612873077393e-10f * 2.0f - 1.0f;
-        v->z = (float)func_002EFD78() * 4.656612873077393e-10f * 2.0f - 1.0f;
+        v->x = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
+        v->y = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
+        v->z = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
         v->w = 0.0f;
         rcVec3fNormalize(v);
     } while (v->x == 0.0f && v->y == 0.0f && v->z == 0.0f);
@@ -664,8 +664,8 @@ void rcefRandomDir3D(Vec4 *v)
 void rcRandomDirXZ(Vec4 *v)
 {
     do {
-        v->x = (float)func_002EFD78() * 4.656612873077393e-10f * 2.0f - 1.0f;
-        v->z = (float)func_002EFD78() * 4.656612873077393e-10f * 2.0f - 1.0f;
+        v->x = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
+        v->z = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
         v->y = v->w = 0.0f;
         rcVec3fNormalize(v);
     } while (v->x == 0.0f && v->z == 0.0f);

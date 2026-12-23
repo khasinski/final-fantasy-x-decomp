@@ -216,7 +216,7 @@ int death_aura_nodes_step(void)
         if (p->w30 == 0) {
             if (--p->w28 == 0) {
                 p->f24 = op_random_p(20.0f) + 20.0f;
-                p->w28 = p->w2C = func_002EFD78() % 21 + 20;
+                p->w28 = p->w2C = rand() % 21 + 20;
                 if (D_01B0818C == 1) {
                     p->w30 = 1;
                 }

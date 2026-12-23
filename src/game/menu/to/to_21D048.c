@@ -86,7 +86,7 @@ void TOBtlInitEnemyLimit(void)
 {
     int i;
 
-    func_002EF0D0(g_TOBtlEnemyLimitBars, 0, 0x80);
+    memset(g_TOBtlEnemyLimitBars, 0, 0x80);
     for (i = 0; i < g_TOBtlEnemyCount; i++) {
         if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
             int cur = MsGetChrLimitGauge(g_TOBtlEnemyIds[i]);
@@ -172,7 +172,7 @@ void TOBtlInitTargetWork(int a, int b)
 {
     BattleMenuWindow *r;
 
-    func_002EF0D0(&toTarget, 0, sizeof(toTarget));
+    memset(&toTarget, 0, sizeof(toTarget));
     toTarget.owner = a;
     toTarget.commandId = b;
     r = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
@@ -202,7 +202,7 @@ void TOBtlMakeTargetGroupBit(void)
     int grp;
     int i;
 
-    func_002EF0D0(grp_arr, 0, sizeof(toTarget.groups));
+    memset(grp_arr, 0, sizeof(toTarget.groups));
     grp = (com->targeting >> 2) & 3;
     toTarget.groupMode = grp;
     switch (grp) {
@@ -317,8 +317,8 @@ void TOBtlMakeTargetTargetBit(void)
     int bit;
     BattleMenuWindow *r;
 
-    func_002EF0D0(toTarget.allyGroups, 0, sizeof(toTarget.allyGroups));
-    func_002EF0D0(toTarget.enemyGroups, 0, sizeof(toTarget.enemyGroups));
+    memset(toTarget.allyGroups, 0, sizeof(toTarget.allyGroups));
+    memset(toTarget.enemyGroups, 0, sizeof(toTarget.enemyGroups));
     com = MsGetComData(toTarget.commandId, &buf);
     toTarget.eligibleMask = toTarget.cursorMask & toTarget.eventMask & toTarget.aliveMask & toTarget.rangeMask;
     toTarget.allyCount = 0;
@@ -493,8 +493,8 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     }
 }
 
-extern double func_002E9290(double);
-extern double func_002E8B38(double);
+extern double sqrt(double);
+extern double acos(double);
 
 int TOBtlSearchRevNearTarget(void)
 {
@@ -513,7 +513,7 @@ int TOBtlSearchRevNearTarget(void)
     float min_dist;
     float best_score;
 
-    func_002EF0D0(ally_center, 0, sizeof(ally_center));
+    memset(ally_center, 0, sizeof(ally_center));
     for (i = 0; i < toTarget.allyCount; i++) {
         for (j = 0; j < 0x14; j++) {
             if ((toTarget.allyGroups[i] >> j) & 1) {
@@ -539,7 +539,7 @@ int TOBtlSearchRevNearTarget(void)
         }
     }
 
-    func_002EF0D0(enemy_center, 0, sizeof(enemy_center));
+    memset(enemy_center, 0, sizeof(enemy_center));
     for (i = 0; i < toTarget.enemyCount; i++) {
         for (j = 0x14; j < 0x1C; j++) {
             if ((toTarget.enemyGroups[i] >> j) & 1) {
@@ -577,7 +577,7 @@ int TOBtlSearchRevNearTarget(void)
                     tmp_pos[0] -= cur_pos[0];
                     tmp_pos[1] -= cur_pos[1];
                     tmp_pos[2] -= cur_pos[2];
-                    d = (float)func_002E9290((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
+                    d = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
                     if (i == 0) {
                         min_dist = d;
                     } else if (d < min_dist) {
@@ -605,7 +605,7 @@ int TOBtlSearchRevNearTarget(void)
                     tmp_pos[0] -= cur_pos[0];
                     tmp_pos[1] -= cur_pos[1];
                     tmp_pos[2] -= cur_pos[2];
-                    d = (float)func_002E9290((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
+                    d = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
                     if (i == 0) {
                         min_dist = d;
                     } else if (d < min_dist) {
@@ -629,15 +629,15 @@ int TOBtlSearchRevNearTarget(void)
                 tmp_pos[1] -= cur_pos[1];
                 tmp_pos[2] -= cur_pos[2];
                 dot = dir[0] * tmp_pos[0] + dir[1] * tmp_pos[1] + dir[2] * tmp_pos[2];
-                len_dir = (float)func_002E9290((double)(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]));
-                len_v = (float)func_002E9290((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
+                len_dir = (float)sqrt((double)(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]));
+                len_v = (float)sqrt((double)(tmp_pos[0] * tmp_pos[0] + tmp_pos[1] * tmp_pos[1] + tmp_pos[2] * tmp_pos[2]));
                 if (len_dir == 0.0 || len_v == 0.0 || dot == 0.0) {
                     cos_v = 1.0f;
                 } else {
                     cos_v = dot / (len_dir * len_v);
                 }
                 len_v /= min_dist;
-                score = (float)(func_002E8B38((double)cos_v) * 180.0 / (double)3.1415927f) * len_v;
+                score = (float)(acos((double)cos_v) * 180.0 / (double)3.1415927f) * len_v;
                 if (i == 0) {
                     best_score = score;
                     best_idx = 0;
@@ -817,7 +817,7 @@ void TOBtlSetDefaultCursorPos(void)
 void TOBtlResetCursorQueue(void)
 {
     g_TOBtlCursorQueueCount = 0;
-    func_002EF0D0(g_TOBtlCursorQueue, 0, 0x20);
+    memset(g_TOBtlCursorQueue, 0, 0x20);
 }
 
 void TOBtlDrawCursorQueue(void)
@@ -845,7 +845,7 @@ void TOBtlDrawDamageValue2(void)
     int sp;
     int i;
 
-    func_002EF0D0(&sp, 0, 4);
+    memset(&sp, 0, 4);
     TOMkpSetEnvSubFont();
     for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
         BattleDamageGlyph *base = g_TOBtlDamageGlyphs;

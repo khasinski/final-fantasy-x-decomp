@@ -7,7 +7,7 @@ extern ShapeDrawWork D_01B007A0;
 
 void shape_draw_work_reset(void)
 {
-    func_002EF0D0(&D_01B007A0, 0, sizeof(D_01B007A0));
+    memset(&D_01B007A0, 0, sizeof(D_01B007A0));
     D_01B007A0.draw.flags |= 0x80;
 }
 

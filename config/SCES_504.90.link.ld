@@ -29,77 +29,10 @@ D_00600110 = 0x00600110;
 D_0069247A = 0x0069247a;
 D_0057CB88 = 0x0057cb88;
 D_0057CB8C = 0x0057cb8c;
+errno = 0x0057CBC0;      /* a common symbol: the linker would place it at the end */
 /* data inside .text that splat folds into padding: absolute aliases */
 func_0017A540 = 0x17A540;
-/* newlib: names that code outside of it still uses */
-func_002E76D0 = atan;
-func_002E7B28 = cos;
-func_002E8278 = sin;
-func_002E8370 = atanf;
-func_002E8648 = cosf;
-func_002E89C0 = sinf;
-func_002E8AB0 = tanf;
-func_002E8B38 = acos;
-func_002E8C28 = atan2;
-func_002E8D40 = fmod;
-func_002E8E60 = pow;
-func_002E9290 = sqrt;
-func_002E94A0 = atan2f;
-func_002ED098 = atoi;
-func_002ED0C0 = atol;
-func_002ED0E0 = bzero;
-func_002ED118 = __errno;
-func_002ED128 = fclose;
-func_002ED4F0 = _cleanup;
-func_002ED670 = fopen;
-func_002ED6A0 = fprintf;
-func_002EEE88 = memcmp;
-func_002EEF1C = memcpy;
-func_002EEFCC = memmove;
-func_002EF0D0 = memset;
-func_002EF240 = printf;
-func_002EF340 = qsort;
-func_002EFD68 = srand;
-func_002EFD78 = rand;
-func_002F0008 = sprintf;
-func_002F032C = strcat;
-func_002F0458 = strchr;
-func_002F05E8 = strcmp;
-func_002F072C = strcpy;
-func_002F0840 = strlen;
-func_002F0978 = strncasecmp;
-func_002F0A58 = strncmp;
-func_002F0C10 = strncpy;
-func_002F0DD0 = strrchr;
-func_002F2110 = tolower;
-func_002F2130 = toupper;
-func_002F46B0 = vsprintf;
-g_LibcImpurePtr = _impure_ptr;
-/* the system calls that newlib expects */
-_open = func_002F89F8;
-_close = func_002F8A20;
-_read = func_002F8980;
-_write = func_002F8900;
-_lseek = func_002F8A30;
-_fstat = fstat;
-_sbrk = func_002F8A38;
-errno = 0x0057CBC0;
-/* ee-gcc soft-float libcall names (what the compiler emits for double arithmetic/conversions) */
-dpadd = func_002EBBB0;
-dpsub = func_002EBC08;
-dpdiv = func_002EBF18;
-dpcmp = func_002EC198;
-litodp = func_002EC1E8;
-dptoli = 0x2EC2A0;
-dptoul = func_002EC338;
-dptofp = func_002EC440;
-fptoui = 0x2ECF38;
-fptodp = func_002ED038;
 __fixdfdi = 0x300350;
-__fixunssfdi = func_002EA358;
-__udivdi3 = func_002EAC90;
-__umoddi3 = func_002EB260;
-__muldi3 = func_002EAC30;
 SECTIONS
 {
     . = 0x100000;
@@ -1652,10 +1585,6 @@ SECTIONS
 /* Existing data points inside the full 122-entry character jump table. */
 D_005699AC = 0x005699AC;
 
-/* EE compiler helpers used by unsigned double-to-integer conversion. */
-dpmul = func_002EBC70;
-__floatdidf = func_002EA450;
-__floatdisf = func_002EA4E8;
 
 D_0056C448 = 0x56c448;
 g_YiSwizzleWidthErrorMsg = 0x56c450;

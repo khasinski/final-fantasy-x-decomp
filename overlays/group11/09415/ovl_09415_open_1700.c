@@ -62,7 +62,7 @@ int sahagin_dive_effect_init(void *a0)
     if (D_01B00588[2] == 0) {
         func_01B01CD8(D_01B029A0);
     }
-    func_002EF0D0(&D_01B00C10, 0, 0x30);
+    memset(&D_01B00C10, 0, 0x30);
     D_01B00C10.draw.flags = 0x80;
     return 1;
 }

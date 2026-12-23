@@ -31,43 +31,43 @@ int MsSetCountryName(char *s) {
     case 0:
         r = 0;
         if (s != 0) {
-            func_002F0008(s, g_MsCountryNameJp);
+            sprintf(s, g_MsCountryNameJp);
         }
         break;
     case 1:
         r = 0;
         if (s != 0) {
-            func_002F0008(s, g_MsCountryNameUs);
+            sprintf(s, g_MsCountryNameUs);
         }
         break;
     case 2:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, g_MsCountryNameDe);
+            sprintf(s, g_MsCountryNameDe);
         }
         break;
     case 3:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, g_MsCountryNameFr);
+            sprintf(s, g_MsCountryNameFr);
         }
         break;
     case 4:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, g_MsCountryNameIt);
+            sprintf(s, g_MsCountryNameIt);
         }
         break;
     case 5:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, g_MsCountryNameEs);
+            sprintf(s, g_MsCountryNameEs);
         }
         break;
     case 6:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, g_MsCountryNameUk);
+            sprintf(s, g_MsCountryNameUk);
         }
         break;
     }
@@ -78,10 +78,10 @@ void MsDebugInfoRead(void) {
     int status;
     g_MsVideoMode = FFXGetVideoMode();
     if (FFXIsDebug() != 0) {
-        func_002F0008((char *)g_MsBtlEnvPath, (char *)g_MsDebugInfoHostPathFmt, g_MsBtlEnvFileName);
+        sprintf((char *)g_MsBtlEnvPath, (char *)g_MsDebugInfoHostPathFmt, g_MsBtlEnvFileName);
         g_MsDebugBattleLabel = func_204CC78(g_MsBtlEnvPath, &status);
         if (status != 0) {
-            func_002F0008((char *)g_MsBtlEnvPath, (char *)g_MsDebugInfoUserPathFmt, Sg_GetUserName(), g_MsBtlEnvFileName);
+            sprintf((char *)g_MsBtlEnvPath, (char *)g_MsDebugInfoUserPathFmt, Sg_GetUserName(), g_MsBtlEnvFileName);
             g_MsDebugBattleLabel = func_204CC78(g_MsBtlEnvPath, &status);
         }
         if (FFXGetAsiaMode() != 0) {
@@ -99,10 +99,10 @@ void MsEnvInit(void)
     if (FFXIsDebug()) {
         MsSetCountryName(D_00319438);
         if (g_BtlDebugPcFileTblSelect == 1) {
-            func_002F0008(buf, g_MsCdromCdFndPathFmt, D_00319438);
+            sprintf(buf, g_MsCdromCdFndPathFmt, D_00319438);
             S2_PcFileTblSet(buf, 0xD);
         } else if (g_BtlDebugPcFileTblSelect == 2) {
-            func_002F0008(buf, g_MsCdromLcFndPathFmt, D_00319438);
+            sprintf(buf, g_MsCdromLcFndPathFmt, D_00319438);
             S2_PcFileTblSet(buf, 0xD);
         }
     }
@@ -475,7 +475,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     int eff_arg;
 
     if (FFXIsDebug() != 0 && flag == 0) {
-        func_002F0008(g_MsSoundProjectBase, g_MsSoundDirPathFmt, D_00319438);
+        sprintf(g_MsSoundProjectBase, g_MsSoundDirPathFmt, D_00319438);
         SsSetProjectBase(g_MsSoundProjectBase);
     }
     MsEventEffectFree();
@@ -648,7 +648,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         D_003172F0.encounterName[i] = D_003172F0.currentField->name[i];
     }
     D_003172F0.encounterName[i] = 0;
-    func_002F0008(D_003172F0.encounterName, g_MsEncounterNameFmt, D_003172F0.encounterName, D_003172F0.currentMember->sceneId);
+    sprintf(D_003172F0.encounterName, g_MsEncounterNameFmt, D_003172F0.encounterName, D_003172F0.currentMember->sceneId);
     if (flag != 0) {
         D_003172F0.battlePhase = 5;
     } else {

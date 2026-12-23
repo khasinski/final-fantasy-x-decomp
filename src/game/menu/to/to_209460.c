@@ -14,7 +14,7 @@ void TOSortMessageWindowPriority(s16 *out);
 
 void TOClearWindowSlot(s32 i)
 {
-    func_002EF0D0(g_TOWindows[i], 0, sizeof(MenuSlot));
+    memset(g_TOWindows[i], 0, sizeof(MenuSlot));
 }
 
 void TOSetExeWindowArea(int a)
@@ -569,11 +569,11 @@ void TOTermNop(void) {
 
 void TOInitMessageWindow(int i)
 {
-    func_002EF0D0(D_0068F0A8[i], 0, 0x1C);
+    memset(D_0068F0A8[i], 0, 0x1C);
     R4PT(i)->p10 = TOGetWindowStructAdrs(i);
     R4PT(i)->p14 = _TOGetMessageStructAdrs(i);
     R4PT(i)->input = _TOGetSelectStructAdrs(i);
-    func_002EF0D0(R4PT(i)->p10, 0, 0x5C);
+    memset(R4PT(i)->p10, 0, 0x5C);
     TOInitMessage(i);
     R4PT(i)->p10->id = i;
     R4PT(i)->p14->id = i;
@@ -913,7 +913,7 @@ void TOSortMessageWindowPriority(s16 *out)
             }
         }
     }
-    func_002EF0D0(out, -1, 0x10);
+    memset(out, -1, 0x10);
     for (i = 0; i < 8 && arr[i].id != 0x7FFF; i++) {
         *out++ = arr[i].id;
     }

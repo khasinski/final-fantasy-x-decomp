@@ -38,7 +38,7 @@ void blitzoff_bubble_init(void)
 {
     func_01B063F0(D_01B07068);
     D_01B005F0 = op_oef2_a_get(D_01B004B8, 4, 0);
-    func_002EF0D0(&D_01B00600, 0, 0x30);
+    memset(&D_01B00600, 0, 0x30);
     D_01B00600.draw.flags = 0x80;
     D_01B00600.draw.color.word = 0x80808080;
     anim_particle_pool_init(&D_01B05130, &D_01B00630, 100);
@@ -81,7 +81,7 @@ int blitzoff_effect_init(void *a0)
         func_01B06420(D_01B07088);
     }
     D_01B005F0 = op_oef2_a_get(D_01B004B8, 4, 0);
-    func_002EF0D0(&D_01B00600, 0, 0x30);
+    memset(&D_01B00600, 0, 0x30);
     D_01B00600.draw.flags = 0x80;
     D_01B00600.draw.color.word = 0x80808080;
     anim_particle_pool_init(&D_01B05130, &D_01B00630, 100);

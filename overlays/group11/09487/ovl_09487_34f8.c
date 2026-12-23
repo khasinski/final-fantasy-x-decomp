@@ -40,7 +40,7 @@ void death_fury_draw_glow_model(float f0) {
     m1[0][0] = 0.0010000001f;
     m1[1][1] = 0.0010000001f;
     m1[2][2] = 0.0010000001f;
-    func_002EF0D0(&d, 0, sizeof(d));
+    memset(&d, 0, sizeof(d));
     d.w00 = 28;
     d.b18 = 200;
     d.b19 = 30;

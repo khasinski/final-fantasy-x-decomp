@@ -12,7 +12,7 @@ OpMdDrawReq *rcbgPSimGetDrawRequest(R2ObjA8 *sim) {
 
 void rcbgPalInit(RcPaletteAnimation *p)
 {
-    func_002EF0D0(p, 0, sizeof(*p));
+    memset(p, 0, sizeof(*p));
 }
 
 void rcbgPalFini(RcPaletteAnimation *p)
@@ -106,8 +106,8 @@ void rcbgPalRotate(RcPaletteAnimation *anim)
     int bytes = (256 - offset) * 4;
     W3Img *img;
 
-    func_002EEF1C(dst, paletteAt(src, offset * 4), bytes);
-    func_002EEF1C(paletteAt(dst, bytes), src, anim->colorOffset * 4);
+    memcpy(dst, paletteAt(src, offset * 4), bytes);
+    memcpy(paletteAt(dst, bytes), src, anim->colorOffset * 4);
     img = anim->img;
     rcbgTrxSetNo(img, img->frameCount - 1);
     advancePalette(anim);
@@ -121,8 +121,8 @@ void rcbgPalShift(RcPaletteAnimation *anim)
     int bytes = (256 - offset) * 4;
     W3Img *img;
 
-    func_002EEF1C(dst, paletteAt(src, offset * 4), bytes);
-    func_002EF0D0(dst + bytes, 0, anim->colorOffset * 4);
+    memcpy(dst, paletteAt(src, offset * 4), bytes);
+    memset(dst + bytes, 0, anim->colorOffset * 4);
     img = anim->img;
     rcbgTrxSetNo(img, img->frameCount - 1);
     advancePalette(anim);

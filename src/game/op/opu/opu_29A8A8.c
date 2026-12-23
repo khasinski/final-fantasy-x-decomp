@@ -68,8 +68,8 @@ void op_oef2_tex_clut_ovl_clear(u32 mask);
 void op_vram_clear(s32, s32);
 int opus_chr_handle_count(void);
 void opd_camera_change(int a);
-double func_002E9290(double a);
-double func_002ED038(float a);
+double sqrt(double a);
+double fptodp(float a);
 extern u32 g_OpPad1State;
 extern float g_OpuDebugCamDist;
 extern float g_OpuDebugCamHeight;
@@ -374,8 +374,7 @@ do_tgt:
                                 angle = t;
                             }
                             angle += dz * dz;
-                            (void)func_002ED038(angle);
-                            dx = (float)func_002E9290((double)angle);
+                            dx = (float)sqrt((double)angle);
                             if (dx >= (float)hw->maxCameraDistance) {
                                 dx = (float)hw->maxCameraDistance;
                             }
@@ -385,9 +384,9 @@ do_tgt:
                     angle = 3.141592f;
                     angle = (float)g_OpuDebugCamAngle * angle;
                     angle /= 2048.0f;
-                    g_OpuDebugCamPos.z = (float)(func_002E8278((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.z);
+                    g_OpuDebugCamPos.z = (float)(sin((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.z);
                     g_OpuDebugCamPos.y = g_OpuDebugCamHeight;
-                    g_OpuDebugCamPos.x = (float)(func_002E7B28((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.x);
+                    g_OpuDebugCamPos.x = (float)(cos((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.x);
                     g_OpuDebugCamDir.x = g_OpuDebugCamTarget.x - g_OpuDebugCamPos.x;
                     g_OpuDebugCamDir.y = g_OpuDebugCamTarget.y - g_OpuDebugCamPos.y;
                     g_OpuDebugCamDir.z = g_OpuDebugCamTarget.z - g_OpuDebugCamPos.z;

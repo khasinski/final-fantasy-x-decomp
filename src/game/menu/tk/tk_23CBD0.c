@@ -15,51 +15,51 @@ void MenuSave_PathData(char *dst, int n)
 {
     char buf[64];
 
-    func_002F0008(buf, g_MenuSaveFilePath, n);
+    sprintf(buf, g_MenuSaveFilePath, n);
     __builtin_memcpy(dst, g_MenuSavePathSlash, sizeof(g_MenuSavePathSlash));
-    func_002F032C(dst, buf);
-    func_002F032C(dst, g_MenuSavePathSlash);
-    func_002F032C(dst, buf);
+    strcat(dst, buf);
+    strcat(dst, g_MenuSavePathSlash);
+    strcat(dst, buf);
 }
 
 void MenuSave_PathIcon(char *dst, int n)
 {
     char buf[64];
 
-    func_002F0008(buf, g_MenuSaveFilePath, n);
+    sprintf(buf, g_MenuSaveFilePath, n);
     __builtin_memcpy(dst, g_MenuSavePathSlash, sizeof(g_MenuSavePathSlash));
-    func_002F032C(dst, buf);
-    func_002F032C(dst, g_MenuSavePathSlash);
-    func_002F0008(buf, g_MenuSaveIconFileName, n);
-    func_002F032C(dst, buf);
+    strcat(dst, buf);
+    strcat(dst, g_MenuSavePathSlash);
+    sprintf(buf, g_MenuSaveIconFileName, n);
+    strcat(dst, buf);
 }
 
 void MenuSave_IconName(char *dst, int a1)
 {
     char buf[0x40];
 
-    func_002F0008(buf, g_MenuSaveIconFileName, a1);
-    func_002F072C(dst, buf);
+    sprintf(buf, g_MenuSaveIconFileName, a1);
+    strcpy(dst, buf);
 }
 
 void MenuSave_PathIconSys(char *dst, int n)
 {
     char buf[64];
 
-    func_002F0008(buf, g_MenuSaveFilePath, n);
+    sprintf(buf, g_MenuSaveFilePath, n);
     __builtin_memcpy(dst, g_MenuSavePathSlash, sizeof(g_MenuSavePathSlash));
-    func_002F032C(dst, buf);
-    func_002F032C(dst, g_MenuSavePathSlash);
-    func_002F032C(dst, g_MenuSaveIconSysFileName);
+    strcat(dst, buf);
+    strcat(dst, g_MenuSavePathSlash);
+    strcat(dst, g_MenuSaveIconSysFileName);
 }
 
 void MenuSave_PathDir(char *dst, int n)
 {
     char buf[64];
 
-    func_002F0008(buf, g_MenuSaveFilePath, n);
+    sprintf(buf, g_MenuSaveFilePath, n);
     __builtin_memcpy(dst, g_MenuSavePathSlash, sizeof(g_MenuSavePathSlash));
-    func_002F032C(dst, buf);
+    strcat(dst, buf);
 }
 
 /* Cached summaries for the 99 memory card slots. */
@@ -87,19 +87,19 @@ void MenuSave_FormatNumberSJIS(char *dst, int number, int digits, int pad)
     char code[3];
     char *s;
     int started;
-    if (digits == 3) func_002F0008(buf, g_MenuSaveNumber3DigitFmt, number);
-    if (digits == 2) func_002F0008(buf, g_MenuSaveNumber2DigitFmt, number);
+    if (digits == 3) sprintf(buf, g_MenuSaveNumber3DigitFmt, number);
+    if (digits == 2) sprintf(buf, g_MenuSaveNumber2DigitFmt, number);
     s = buf;
     *dst = 0;
     started = 0;
     while (digits > 0) {
         if (digits != 1 && *s == '0' && pad != 0 && started == 0) {
-            func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
+            strcat(dst, g_MenuSaveSjisSpaceSlash);
         } else {
             code[0] = g_MenuSaveSjisDigitBase[0];
             code[1] = g_MenuSaveSjisDigitBase[1] + (unsigned char)*s - '0';
             code[2] = 0;
-            func_002F032C(dst, code);
+            strcat(dst, code);
             started = 1;
         }
         digits--;
@@ -122,33 +122,33 @@ void MenuSave_DicText(char *dst, int slot, int secs, int area)
     if (h >= 1000) {
         h = 999;
     }
-    func_002F072C(dst, g_MenuSaveTitleFF10Sjis);
+    strcpy(dst, g_MenuSaveTitleFF10Sjis);
     if (TOGetFFXLang() == 0) {
-        func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
-        func_002F032C(dst, g_MenuSaveTitleInterSjis);
+        strcat(dst, g_MenuSaveSjisSpaceSlash);
+        strcat(dst, g_MenuSaveTitleInterSjis);
     }
-    func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
-    func_002F032C(dst, g_MenuSaveSjisBracketOpen);
+    strcat(dst, g_MenuSaveSjisSpaceSlash);
+    strcat(dst, g_MenuSaveSjisBracketOpen);
     MenuSave_FormatNumberSJIS(buf, slot + 1, 2, 0);
-    func_002F032C(dst, buf);
-    func_002F032C(dst, g_MenuSaveSjisBracketClose);
-    func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
+    strcat(dst, buf);
+    strcat(dst, g_MenuSaveSjisBracketClose);
+    strcat(dst, g_MenuSaveSjisSpaceSlash);
     if (TOGetFFXLang() == 0) {
-        func_002F032C(dst, g_MenuSaveSjisSpaceSlash);
+        strcat(dst, g_MenuSaveSjisSpaceSlash);
     } else {
         MenuSave_FormatNumberSJIS(buf, h, 3, 1);
-        func_002F032C(dst, buf);
-        func_002F032C(dst, g_MenuSaveSjisColon);
+        strcat(dst, buf);
+        strcat(dst, g_MenuSaveSjisColon);
         MenuSave_FormatNumberSJIS(buf, m, 2, 0);
-        func_002F032C(dst, buf);
+        strcat(dst, buf);
     }
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         TOMesToSjis(AtelGetSaveDicName(area, MsGetSaveConfigEnglish()), buf);
-        func_002F032C(dst, buf);
+        strcat(dst, buf);
     } else {
         u8 *tbl = (u8 *)MacroDic_SaveDicSection(MsGetSaveConfigEnglish());
         TOMesToSjis(tbl + *(u16 *)(tbl + area * 4 + 2), buf);
-        func_002F032C(dst, buf);
+        strcat(dst, buf);
     }
 }
 
@@ -173,7 +173,7 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
     int i;
     u32 crc;
 
-    func_002EF0D0(hdr, 0, sizeof(*hdr));
+    memset(hdr, 0, sizeof(*hdr));
     file->body = *src;
     TkSetEvSaveStatus(&file->body);
     cnt = g_MenuSaveCounter;
@@ -198,7 +198,7 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
     hdr->version = 1;
     hdr->alternatePortrait = AtelGetAlbhedRikku();
     hdr->language = MsGetSaveConfigEnglish();
-    func_002F072C(hdr->name, MsGetSaveChrName(0));
+    strcpy(hdr->name, MsGetSaveChrName(0));
     body->checksum = 0;
     crc = TkCalcCrc16(sizeof(SaveData), body) & 0xFFFF;
     body->checksum = crc;
@@ -236,7 +236,7 @@ void MenuSave_BuildIconSys(int arg0, int arg1, int arg2)
     char buf[0x100];
     McIconSys *sys = (McIconSys *)0x01D5E000;
 
-    func_002EF0D0(sys, 0, sizeof(*sys));
+    memset(sys, 0, sizeof(*sys));
     sys->head[0] = 'P';
     sys->head[1] = 'S';
     sys->head[2] = '2';
@@ -248,11 +248,11 @@ void MenuSave_BuildIconSys(int arg0, int arg1, int arg2)
     sys->b80 = g_MenuSaveIconSysLightColors;
     sys->bB0 = g_MenuSaveIconSysAmbient;
     MenuSave_DicText(buf, arg0, arg1, arg2);
-    func_002F072C(sys->title, buf);
+    strcpy(sys->title, buf);
     MenuSave_IconName(buf, arg0);
-    func_002F072C(sys->icon1, buf);
-    func_002F072C(sys->icon2, buf);
-    func_002F072C(sys->icon3, buf);
+    strcpy(sys->icon1, buf);
+    strcpy(sys->icon2, buf);
+    strcpy(sys->icon3, buf);
 }
 
 void TkMenuCtrlSaveChoiceNop(Task *window) {
@@ -691,7 +691,7 @@ void *MenuSave_KindText(int sel, SaveSummary *summary) {
 }
 
 extern char g_MenuSaveNumber2DigitFmt[];
-int func_002F0008(char *buf, const char *fmt, ...);
+int sprintf(char *buf, const char *fmt, ...);
 void TOMkpStrFontM(char *text, int x, int y, int style);
 
 void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
@@ -748,7 +748,7 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
         int a0 = 0x10C;
         TOMkpShapeXY(a0, x + 0x1BD, y);
     }
-    func_002F0008(buf, g_MenuSaveNumber2DigitFmt, idx + 1);
+    sprintf(buf, g_MenuSaveNumber2DigitFmt, idx + 1);
     {
         int a1 = x5a;
         TOMkpStrFontM(buf, a1, y + 2, 0x25);
@@ -2662,36 +2662,36 @@ void TOMenuMakeSaveFileName(void)
 {
     switch (TOGetFFXLang()) {
     case 0:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSlps25088);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSlps25088);
         break;
     case 1:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSlus20312);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSlus20312);
         break;
     case 2:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50490);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50490);
         break;
     case 3:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50492);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50492);
         break;
     case 4:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50491);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50491);
         break;
     case 5:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50493);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50493);
         break;
     case 6:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSces50494);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSces50494);
         break;
     case 16:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSlps25088);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSlps25088);
         break;
     case 17:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductSlpm65115);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductSlpm65115);
         break;
     case 18:
-        func_002F072C(g_MenuSaveFilePath, g_MenuSaveProductTestKr);
+        strcpy(g_MenuSaveFilePath, g_MenuSaveProductTestKr);
         break;
     }
-    func_002F032C(g_MenuSaveFilePath, g_MenuSaveFileSuffixFmt);
+    strcat(g_MenuSaveFilePath, g_MenuSaveFileSuffixFmt);
     g_TkMenuSaveLoadLangSwapPending = 0;
 }

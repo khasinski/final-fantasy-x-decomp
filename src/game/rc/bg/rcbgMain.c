@@ -315,7 +315,7 @@ int rcbgChkId(char *tag) {
     int r = -1;
 
     for (i = 0; g_rcbgChunkTags[i] != 0; i++) {
-        if (func_002F0A58(tag, g_rcbgChunkTags[i], 4) == 0) {
+        if (strncmp(tag, g_rcbgChunkTags[i], 4) == 0) {
             r = i;
             break;
         }

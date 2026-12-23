@@ -253,7 +253,7 @@ void *TOAdpValueFontM(void *list, int n, int x, int y, int d)
 {
     char buf[32];
 
-    func_002F0008(buf, g_TOFmtDecimal, n);
+    sprintf(buf, g_TOFmtDecimal, n);
     return TOAdpStrFontM(list, buf, x, y, d, 0x80, 0x80, 0x80, 0x80);
 }
 
@@ -261,9 +261,9 @@ void *TOAdpValueFontMClutRight(void *list, int n, int x, int y, int d)
 {
     char buf[32];
 
-    func_002F0008(buf, g_TOFmtDecimal, n);
+    sprintf(buf, g_TOFmtDecimal, n);
     x += 2;
-    return TOAdpStrFontM(list, buf, x - func_002F0840(buf) * 12, y, d, 0x80, 0x80, 0x80, 0x80);
+    return TOAdpStrFontM(list, buf, x - strlen(buf) * 12, y, d, 0x80, 0x80, 0x80, 0x80);
 }
 
 void *TOAdpStrFontM(void *list, char *s, int x, int y, int a, int b, int c, int d, int e)
@@ -322,9 +322,9 @@ void *TOAdpValueFont3d80(void *list, int n, int x, int y, int d)
 {
     char buf[32];
 
-    func_002F0008(buf, g_TOFmtDecimal, n);
+    sprintf(buf, g_TOFmtDecimal, n);
     x += 2;
-    return TODrawFont3d80String(list, buf, x - func_002F0840(buf) * 10, y, d, 0x80, 0x80, 0x80, 0x80);
+    return TODrawFont3d80String(list, buf, x - strlen(buf) * 10, y, d, 0x80, 0x80, 0x80, 0x80);
 }
 
 void TOMkpFont3d80String(char *a, int b, int c)
@@ -655,8 +655,8 @@ void *TOAddPktMesFontLChar(void *list, u8 *a, int b, int c)
     R4CharInfo *glyph = &g_TOGlyphInfo;
     TextItem *it;
 
-    func_002EF0D0(glyph, 0, 0x20);
-    func_002EF0D0(&g_TOTextItem, 0, 0x14);
+    memset(glyph, 0, 0x20);
+    memset(&g_TOTextItem, 0, 0x14);
     g_TOPktCursor = list;
     it = &g_TOTextItem;
     it->box.x0 = b;
@@ -695,8 +695,8 @@ void *TOAddPktMesFontLRGBA(void *list, u8 *s, int x, int y, int style, int r, in
     R4CharInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
-    func_002EF0D0(glyph, 0, 0x20);
-    func_002EF0D0(it, 0, 0x14);
+    memset(glyph, 0, 0x20);
+    memset(it, 0, 0x14);
     g_TOPktCursor = list;
     it->box.x0 = rx;
     it->box.y0 = y;
@@ -756,8 +756,8 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style
     TextItem *it = &g_TOTextItem;
     R4CharInfo *glyph = &g_TOGlyphInfo;
 
-    func_002EF0D0(glyph, 0, 0x20);
-    func_002EF0D0(it, 0, 0x14);
+    memset(glyph, 0, 0x20);
+    memset(it, 0, 0x14);
     g_TOPktCursor = list;
     it->box.x0 = x;
     it->box.y0 = y;
@@ -810,7 +810,7 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
     R4CharInfo *glyph = &g_TOGlyphInfo;
     u8 c;
 
-    func_002EF0D0(glyph, 0, 0x20);
+    memset(glyph, 0, 0x20);
     s = TOGetChangeMacroAddress(a0, s);
     if (s == 0) {
         return g_TOPktCursor;
@@ -847,8 +847,8 @@ void *TOAdpStrFontS(void *list, void *p, int x, int y, int style)
     TextItem *it = &g_TOTextItem;
     R4CharInfo *glyph = &g_TOGlyphInfo;
 
-    func_002EF0D0(glyph, 0, 32);
-    func_002EF0D0(it, 0, 20);
+    memset(glyph, 0, 32);
+    memset(it, 0, 20);
     g_TOPktCursor = list;
     it->box.x0 = rx;
     it->box.y0 = y;
@@ -879,10 +879,10 @@ void *TOAdpValueFontS(void *list, int number, int x, int y, int style)
     u8 *s;
     TextItem *it;
     R4CharInfo *glyph = &g_TOGlyphInfo;
-    func_002EF0D0(glyph, 0, 32);
-    func_002EF0D0(&g_TOTextItem, 0, 20);
+    memset(glyph, 0, 32);
+    memset(&g_TOTextItem, 0, 20);
     g_TOPktCursor = list;
-    func_002F0008(buf, g_TOFmtDecimal, number);
+    sprintf(buf, g_TOFmtDecimal, number);
     it = &g_TOTextItem;
     it->box.x0 = x;
     it->box.y0 = y;
@@ -905,11 +905,11 @@ void *TOAdpValueFontSRight(void *list, int number, int x, int y, int style)
     u8 *s;
     TextItem *it;
     R4CharInfo *glyph = &g_TOGlyphInfo;
-    func_002EF0D0(glyph, 0, 32);
-    func_002EF0D0(&g_TOTextItem, 0, 20);
+    memset(glyph, 0, 32);
+    memset(&g_TOTextItem, 0, 20);
     g_TOPktCursor = list;
-    func_002F0008(buf, g_TOFmtDecimal, number);
-    x -= func_002F0840(buf) * 11;
+    sprintf(buf, g_TOFmtDecimal, number);
+    x -= strlen(buf) * 11;
     it = &g_TOTextItem;
     it->box.x0 = x;
     it->box.y0 = y;
@@ -930,6 +930,6 @@ void *TOAdpValueFontLRight(void *list, int v, int x, int y, int d)
 {
     char buf[32];
 
-    func_002F0008(buf, g_TOFmtDecimal, v);
-    return TOAddPktMesFontLStyle(list, buf, x - func_002F0840(buf) * 12, y, d);
+    sprintf(buf, g_TOFmtDecimal, v);
+    return TOAddPktMesFontLStyle(list, buf, x - strlen(buf) * 12, y, d);
 }

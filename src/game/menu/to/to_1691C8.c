@@ -1720,9 +1720,9 @@ void sa_menu_start(u32 arg0)
     }
 
     _to_g_SaMenuValueSlots = (ToRegVal *)HelpMem_Get(1, 0x400);
-    func_002EF0D0(_to_g_SaMenuValueSlots, 0, 0x400);
+    memset(_to_g_SaMenuValueSlots, 0, 0x400);
     _bce0_B8 = (void *)HelpMem_Get(1, 0x4000);
-    func_002EF0D0(_bce0_B8, 0, 0x4000);
+    memset(_bce0_B8, 0, 0x4000);
 
     g_KernelSlotRecords = (ChrRec1D8 *)0;
     _bce0_D0 = 0;
