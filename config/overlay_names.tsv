@@ -3353,3 +3353,30 @@ overlays/group11/09487/ovl_09487_next500_callbacks_39b8.c	func_01B039B8	particle
 overlays/group11/09487/ovl_09487_next500_callbacks_3e70.c	func_01B03E70	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
 overlays/group11/09487/ovl_09487_next500_callbacks_40b0.c	func_01B040B0	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
 overlays/group11/09487/ovl_09487_next500_callbacks_4510.c	func_01B04510	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09730/ovl_09730_36a0.c	func_01B036A0	reaper_reset_calc_norm	Disables character normal recalculation via Ch_SetCalcNorm(chr, 0) and clears active flag.
+overlays/group11/09730/ovl_09730_36a0.c	func_01B036D0	reaper_compute_anchor_mtx	Builds normalized Grim Reaper anchor matrix offset behind character thickness and saves position.
+overlays/group11/09730/ovl_09730_3900.c	func_01B03900	reaper_targets_init	Queries MsGetDamageStatus and bone 0x10 optpos for each target and starts death_fury_ppp_start_part.
+overlays/group11/09730/ovl_09730_3a08.c	func_01B03A08	reaper_targets_update	Plays 3D SE at frame 35, steps target particles, applies MsSetDamage at frame 20, and frees on 0.
+overlays/group11/09730/ovl_09730_3b90.c	func_01B03B90	reaper_aura_part2_init	Starts particle part 2 at Grim Reaper anchor position with Y offset and scaled size.
+overlays/group11/09730/ovl_09730_3c48.c	func_01B03C48	reaper_aura_part2_update	Updates Grim Reaper part 2 anchor/scale, restarts on completion, and fades alpha when done flag is set.
+overlays/group11/09730/ovl_09730_3d88.c	func_01B03D88	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09730/ovl_09730_3db8.c	func_01B03DB8	reaper_orbit_part3_init	Starts particle part 3 with initial orbit offset (0, 5.0, -8.6, 1) and scaled size.
+overlays/group11/09730/ovl_09730_3e90.c	func_01B03E90	reaper_orbit_part3_update	Rotates orbit offset vector, transforms by anchor matrix, loops part 3, and fades alpha when done.
+overlays/group11/09730/ovl_09730_3fc8.c	func_01B03FC8	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09730/ovl_09730_3fc8.c	func_01B03FF8	reaper_fade_init	Calls effect_chr_build_mdc_delhide and sets Grim Reaper fade alpha to 1.0.
+overlays/group11/09730/ovl_09730_4028.c	func_01B04028	reaper_fade_update	Decrements Grim Reaper alpha, calls Ch_SetTransparent and death_fury_draw_glow_model, and sets done flag at 0.
+overlays/group11/09730/ovl_09730_4120.c	func_01B04120	reaper_fade_close	Calls reaper_reset_calc_norm on fade stage close and returns 1.
+overlays/group11/09730/ovl_09730_4120.c	func_01B04140	reaper_render_enable_init	Calls yiRenderEnable(4) and initializes alpha/factor to 1.0.
+overlays/group11/09730/ovl_09730_42d0.c	func_01B042D0	reaper_portal_part0_init	Starts particle part 0 at anchor + Y=1 with scale factor 0.057.
+overlays/group11/09730/ovl_09730_43a0.c	ovl_09730_43a0	particle_step_pobject_alive	Updates world-view/screen matrices, selects particle heap, and steps PObject returning nonzero while alive.
+overlays/group11/09730/ovl_09730_4428.c	func_01B04428	particle_free_pobject_done	Selects overlay particle heap, frees all PObjects for slot, and returns 1.
+overlays/group11/09730/ovl_09730_4428.c	func_01B04458	reaper_chr_init	Allocates character 0x3015 (Grim Reaper), loads system MGRP, configures field/grav modes, and starts motion sequence.
+overlays/group11/09730/ovl_09730_4428.c	func_01B04528	farplane_wind_chr_update	Scales fixed Grim Reaper matrix by 0.001, sets Ch_SetOrgMatrix, and updates motion sequence.
+overlays/group11/09730/ovl_09730_45b0.c	func_01B045B0	effect_plight_init_4	Allocates 4 point lights (light 0 white, 1-3 dim), enables all 4 on character, and enables Ch_SetCalcNorm.
+overlays/group11/09730/ovl_09730_45b0.c	func_01B046B8	reaper_plight_update	Updates point lights 0 and 3 at Grim Reaper anchor + light offset until fade completion.
+overlays/group11/09730/ovl_09730_4790.c	func_01B04790	reaper_effect_setup	Sets up Farplane Wind arenas, OEF2 textures/SEs, P8 particle env, character 0x3015 data, targets, and timed effect ring.
+overlays/group11/09730/ovl_09730_49f8.c	func_01B049F8	timed_effect_ready_poll_motion	Polls op_et_cue_busy_check(0x2000), signals MsEffectReady, and waits for MsEffectMotionLevel > 0.
+overlays/group11/09730/ovl_09730_49f8.c	func_01B04AB8	reaper_main_update	Updates matrices and timed_effect_ring, fires 3D SE on frame 5, and calls MsEffectTerminate when ring completes.
+overlays/group11/09232/ovl_09232_1e50.c	func_01B01E50	effect_plight_init_4	Allocates 4 point lights (light 0 white, 1-3 dim), enables all 4 on character, and enables Ch_SetCalcNorm.
+overlays/group11/09395/ovl_09395_01b02cf8.c	func_01B02CF8	effect_plight_init_4	Allocates 4 point lights (light 0 white, 1-3 dim), enables all 4 on character, and enables Ch_SetCalcNorm.
+overlays/group11/09142/ovl_09142_01b02ad0.c	func_01B02AD0	timed_effect_ready_poll_motion	Polls op_et_cue_busy_check(0x2000), signals MsEffectReady, and waits for MsEffectMotionLevel > 0.

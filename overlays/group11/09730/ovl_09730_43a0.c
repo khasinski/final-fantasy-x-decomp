@@ -4,7 +4,7 @@
 #include "ovl_globals.h"
 extern HeapMgr D_01B007B8;
 
-int ovl_09730_43a0(Slot80 *a0)
+int particle_step_pobject_alive(Slot80 *a0)
 {
     pppSetMatrix(a0);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);

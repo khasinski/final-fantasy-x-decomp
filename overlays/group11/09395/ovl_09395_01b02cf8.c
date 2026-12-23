@@ -12,7 +12,7 @@ extern int D_01B01004;
 extern void Sg_PLightDefine(int, float, float, float, int, int, int, int, float);
 struct Chr;
 
-#define SHARED_FN func_01B02CF8
+#define SHARED_FN effect_plight_init_4
 #define SHARED_S1 D_01B00788
 #include "shared/func_01B01E50_09232.inc.c"
 #undef SHARED_FN

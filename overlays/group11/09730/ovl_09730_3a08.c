@@ -1,4 +1,4 @@
-#define OVL_9487_FUNC func_01B03A08
+#define OVL_9487_FUNC reaper_targets_update
 #define OVL_9487_D0 D_01B007A0
 #define OVL_9487_D1 D_01B007AC
 #define OVL_9487_D2 D_01B00AA4

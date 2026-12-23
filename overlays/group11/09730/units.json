@@ -33,7 +33,7 @@
       "D_01B00750": "0x01B00750",
       "D_01B00768": "0x01B00768",
       "D_01B00A00": "0x01B00A00",
-      "func_01B036D0": "0x01B036D0",
+      "reaper_compute_anchor_mtx": "0x01B036D0",
       "mtx_normalize_3x3": "0x01B04BB8"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -138,7 +138,7 @@
     "discovered_code_bytes": 80,
     "syms": {
       "D_01B00A80": "0x01B00A80",
-      "func_01B036A0": "0x01B036A0"
+      "reaper_reset_calc_norm": "0x01B036A0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

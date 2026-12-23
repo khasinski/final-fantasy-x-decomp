@@ -20,7 +20,7 @@ extern int g_pppPacketPtr;
 
 extern int timed_effect_ring_update(void *);
 
-#define SHARED_FN func_01B049F8
+#define SHARED_FN timed_effect_ready_poll_motion
 #define SHARED_S1 D_01B00784
 #define SHARED_S2 D_01B00788
 #define SHARED_S3 D_01B007A0
@@ -32,7 +32,7 @@ extern int timed_effect_ring_update(void *);
 #undef SHARED_S3
 #undef SHARED_S4
 
-#define SHARED_FN func_01B04AB8
+#define SHARED_FN reaper_main_update
 #define SHARED_S1 D_01B0078C
 #define SHARED_S2 D_01B007B8
 #define SHARED_S3 D_01B00794

@@ -9,7 +9,7 @@ extern int D_01B00AA8;
 
 extern void death_fury_draw_glow_model(float);
 
-#define SHARED_FN func_01B04028
+#define SHARED_FN reaper_fade_update
 #define SHARED_S1 D_01B00AA4
 #define SHARED_S2 D_01B00AA0
 #define SHARED_S3 D_01B00754

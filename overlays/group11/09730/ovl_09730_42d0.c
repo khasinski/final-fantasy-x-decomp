@@ -7,6 +7,6 @@ extern HeapMgr D_01B007B8;
 extern u8 D_01B00A00[];
 
 
-#define SHARED_FN func_01B042D0
+#define SHARED_FN reaper_portal_part0_init
 #include "shared/func_01B042D0_09487.inc.c"
 #undef SHARED_FN

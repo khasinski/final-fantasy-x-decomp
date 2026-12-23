@@ -19,14 +19,14 @@ extern void effect_sys_motion_seq_init(void *, void *, int);
 extern void effect_sys_motion_seq_update(void *);
 struct Chr;
 
-int func_01B04428(void *a0)
+int particle_free_pobject_done(void *a0)
 {
     g_PppCurrentHeapMgr = &D_01B007B8;
     _pppAllFreePObject(a0);
     return 1;
 }
 
-#define SHARED_FN func_01B04458
+#define SHARED_FN reaper_chr_init
 #define SHARED_S1 D_01B00AA8
 #define SHARED_S2 D_01B00A20
 #define SHARED_S3 D_01B00748
@@ -44,7 +44,7 @@ int func_01B04428(void *a0)
 #undef SHARED_S6
 #undef SHARED_S7
 
-int func_01B04528(void)
+int farplane_wind_chr_update(void)
 {
     float mat[4][4];
 
