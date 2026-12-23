@@ -45,9 +45,8 @@ extern void PROJECT_VERTICES(Vec *, Vec *, int);
 /* Face normal of the projected triangle (corners stay in vf22..vf24); returns its z. */
 static inline float face_z(Vec normal, Triangle *tri, Vec *projected)
 {
-    /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
-    OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected, tri->vertex[1] * 16 + (uptr)projected,
-                tri->vertex[2] * 16 + (uptr)projected);
+    ovl_triangle_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]],
+                        projected[tri->vertex[2]]);
     return normal[2];
 }
 

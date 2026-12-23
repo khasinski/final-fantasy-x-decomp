@@ -163,9 +163,8 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
             for (i = 0; i < group->pc; i++, tri++, overlay++) {
                 u32 clipped;
 
-                /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
-                OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected, tri->vertex[1] * 16 + (uptr)projected,
-                            tri->vertex[2] * 16 + (uptr)projected);
+                ovl_triangle_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]],
+                                    projected[tri->vertex[2]]);
                 if (normal[2] < 0.0f) {
                     continue;
                 }

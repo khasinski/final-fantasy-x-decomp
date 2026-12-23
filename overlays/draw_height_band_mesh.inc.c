@@ -198,9 +198,8 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
             if (group->kind == 16)
                 for (j = 0; j < group->count; j++, face++) {
                     unsigned flags;
-                    /* DEBT(ORDER): projected[face->vertex[k]] flips addu operands due to sll canonicalization */
-                    OVL_LOAD_CORNERS(face->vertex[0] * 16 + (uptr)projected, face->vertex[1] * 16 + (uptr)projected,
-                                     face->vertex[2] * 16 + (uptr)projected);
+                    ovl_load_triangle(projected[face->vertex[0]], projected[face->vertex[1]],
+                                      projected[face->vertex[2]]);
                     OVL_FACE_NORMAL_LOADED_SPLIT(cross);
                     if (cross[2] >= 0)
                         continue;

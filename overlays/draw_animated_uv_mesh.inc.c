@@ -204,9 +204,8 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
-                    /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
-                    OVL_FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected,
-                                tri->vertex[1] * 16 + (uptr)projected, tri->vertex[2] * 16 + (uptr)projected);
+                    ovl_triangle_normal(normal, projected[tri->vertex[0]], projected[tri->vertex[1]],
+                                        projected[tri->vertex[2]]);
                     if (normal[2] > 0.0f) {
                         continue;
                     }
