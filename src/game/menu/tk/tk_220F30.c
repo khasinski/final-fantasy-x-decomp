@@ -1154,16 +1154,16 @@ void BtlEnd_DrawWeaponPage(int x)
 
 void BtlEnd_DrawGilPage(int y)
 {
-    s32 w[2];
+    union { s16 low; s32 word; } iconX, iconY;
 
     BtlEnd_DrawSheetCellPlate(12, y + 0x1C, 0x14A);
     TOMenuOpenPktBuffTmp();
-    TOSeqGetPoint(1, g_TkBtlEndSeqPosGilshape2, (s16 *)&w[0], (s16 *)&w[1]); /* DEBT(CAST): filled as words here */
+    TOSeqGetPoint(1, g_TkBtlEndSeqPosGilshape2, &iconX.low, &iconY.low);
     TOMkpShapeXY(0xD5, y + 0xB8, 0x163);
-    TOMkpShapeXY(0xD6, y + w[0] + 0xB8, 0x163);
+    TOMkpShapeXY(0xD6, y + iconX.word + 0xB8, 0x163);
     TOMkpValueFont3d80(g_BtlEndGilLeft, y + 0xB8, 0x167, 0x25);
     TOMkpShapeXY(0xD5, y + 0xB8, 0x175);
-    TOMkpShapeXY(0xD6, y + w[0] + 0xB8, 0x175);
+    TOMkpShapeXY(0xD6, y + iconX.word + 0xB8, 0x175);
     TOMkpValueFont3d80(BtlEnd_GetGil(), y + 0xB8, 0x179, 0x25);
     TOMenuDrawKickTmp();
 }

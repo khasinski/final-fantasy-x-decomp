@@ -21,7 +21,7 @@ void MenuTuto_RestoreNames(void)
     for (i = 0; i < 18; i++) {
         name = MsGetSaveChrName(i);
         ofs = name - (char *)&g_SaveData;
-        strcpy(name, (char *)g_MenuTutoSaveBackupPtr + ofs); /* DEBT(CAST): same offset inside the backup copy of g_SaveData */
+        strcpy(name, (char *)g_MenuTutoSaveBackupPtr + ofs); /* DEBT(CAST): the same bytes in the backup copy of g_SaveData */
     }
     rec->alternatePortrait = bak->alternatePortrait;
 }
