@@ -185,13 +185,10 @@ int immolation_update(void)
         MsEffectReady(D_01B01280, 0);
     }
     if (D_01B00728 == 0) {
-        if (MsEffectMotionLevel(D_01B01280) > 0) {
-            D_01B00728 += 1;
-        } else {
-            /* DEBT(ORDER): keep this early return separate from the common exit. */
-            __asm__("");
+        if (MsEffectMotionLevel(D_01B01280) <= 0) {
             return 0;
         }
+        D_01B00728++;
     }
     if (Sg_GetCurExecFrames() == 0) {
         g_pppUpdatePaused = 1;
@@ -199,7 +196,9 @@ int immolation_update(void)
         g_pppUpdatePaused = 0;
     }
     if (g_pppUpdatePaused != 0) {
-        return g_pppUpdatePaused;
+        /* The original has no value here and leaves the flag in the result register. */
+        EE_ONLY(return;)
+        HOST_ONLY(return g_pppUpdatePaused;)
     }
     if (D_01D013C0 == 0) {
         op_oef2_se_on(D_01B01284, 64, 256);

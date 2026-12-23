@@ -51,7 +51,6 @@ int party_withdraw_scene_init(void)
     Obj04E0 *obj;
     P8PppMgr *mgr;
     s32 idx;
-    s32 who;
     int i;
     P8PObj *s;
 
@@ -83,11 +82,11 @@ int party_withdraw_scene_init(void)
     particle_mgr_init(mgr, g_data_0050, g_ptr_4ae0, 0x40000);
 
     for (i = 0; i < 3; i++) {
-        who = g_tbl_0040[i];
-        if (MsGetChrStatDeath(effect_target_get_chr_id(who)) == 0) {
+        idx = g_tbl_0040[i];
+        if (MsGetChrStatDeath(effect_target_get_chr_id(idx)) == 0) {
             g_arr_45c8[i] = g_tbl_0488[i];
-            effect_motion_seq_init(who, &g_arr_4568[i], g_data_0498);
-            switch (who) {
+            effect_motion_seq_init(idx, &g_arr_4568[i], g_data_0498);
+            switch (idx) {
             case -1:
                 s = g_slot_4750;
                 particle_mgr_start(mgr, s, 1, 0.3f, 0xB, 0, 0);
@@ -116,14 +115,12 @@ int party_withdraw_scene_init(void)
                 break;
             }
         } else {
-            effect_target_set_transparent(who, 0x1E, 0.0f);
+            effect_target_set_transparent(idx, 0x1E, 0.0f);
             g_arr_4568[i].done = 1;
             g_arr_45c8[i] = 0;
         }
     }
 
-    /* DEBT(REG): Keep who live across the loop so it does not coalesce with s in s0. */
-    __asm__("" : : "r"(who));
     effect_se_play(g_buf_a130, 0, 0x40, 0x100);
     effect_task_enqueue(effect_task_alloc(party_withdraw_main_task));
     return 0;

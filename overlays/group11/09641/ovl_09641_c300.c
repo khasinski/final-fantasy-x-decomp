@@ -110,9 +110,8 @@ loop:
             EgoBoneMat *boneMat = &D_01B04810;
 
             ego_bone_mat_init(boneMat, &D_01B00F70, &D_01B00CA0, &D_01B00D00, &D_01B00CD0);
-            /* DEBT(TYPE): retail loads chr before it stores bone, as if both had one type; the union does that. */
-            ((P5Val *)&boneMat->bone)->i = 114;
-            boneMat->chr = target->chr;
+            boneMat->bone = 114;
+            boneMat->chr = (Chr *)*(sptr *)&target->chr; /* DEBT(CAST): the original copies the handle as an int, like `bone` */
             ego_rt_pos2_init(focus, &D_01B00F70, &boneMat->base);
             focus->translation[0] = 0.5f;
             focus->translation[1] = 5.0f;

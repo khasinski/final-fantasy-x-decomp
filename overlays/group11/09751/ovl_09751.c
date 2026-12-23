@@ -188,13 +188,10 @@ int separation_update(void)
         MsEffectReady(D_01B00F40, 0);
     }
     if (D_01B00688 == 0) {
-        if (MsEffectMotionLevel(D_01B00F40) > 0) {
-            D_01B00688 += 1;
-        } else {
-            /* DEBT(ORDER): keep this early return separate from the common exit. */
-            __asm__("");
+        if (MsEffectMotionLevel(D_01B00F40) <= 0) {
             return 0;
         }
+        D_01B00688++;
     }
     if (Sg_GetCurExecFrames() == 0) {
         g_pppUpdatePaused = 1;
@@ -202,7 +199,9 @@ int separation_update(void)
         g_pppUpdatePaused = 0;
     }
     if (g_pppUpdatePaused != 0) {
-        return g_pppUpdatePaused;
+        /* The original has no value here and leaves the flag in the result register. */
+        EE_ONLY(return;)
+        HOST_ONLY(return g_pppUpdatePaused;)
     }
     if (D_01D01780 == 0) {
         penance_actor_set_motion(&D_01D01788, 200);
@@ -255,9 +254,10 @@ int separation_draw(void)
     P51Part *p;
     int i;
 
-    if (D_01B00688 == 0 || D_01D01780 < 0) {
-        /* DEBT(ORDER): keep this early return separate from the common exit. */
-        __asm__("");
+    if (D_01B00688 == 0) {
+        return 0;
+    }
+    if (D_01D01780 < 0) {
         return 0;
     }
     g_pppPacketPtr = D_01C00F80;

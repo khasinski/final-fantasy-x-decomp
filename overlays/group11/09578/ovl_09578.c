@@ -161,16 +161,17 @@ void fire_breath_bone48_stream_par_task(W3Task *t)
     float d[4];
     int n;
     float k;
-    register int cn __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    int caster = D_00313CB0.caster;
+    int idx;
     int tgt;
     float z = 0;
 
     d[2] = z;
     d[1] = z;
     d[0] = z;
-    cn = t->frame[t->sp].count;
-    tgt = D_00313CB0.targets[cn];
-    rcefGetChrElemPos(D_00313CB0.caster, 0x48, d, a);
+    idx = t->frame[t->sp].count;
+    tgt = D_00313CB0.targets[idx];
+    rcefGetChrElemPos(caster, 0x48, d, a);
     rcefGetChrPosOpt(tgt, 6, b);
     VEC3_SUB(c, b, a);
     n = (int)(rcVec3fLength((Vec4 *)c) / 6.0f);
