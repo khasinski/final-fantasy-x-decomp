@@ -22,10 +22,15 @@ CC = "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
 FLAGS = "-O2 -G0 -g0 -Iinclude -Ioverlays -DINCLUDE_ASM_USE_MACRO_INC=0"
 
 
-def newlib(path):
-    """The extra flags of config/cflags.txt for the files of newlib."""
-    line = re.search(r"^sdk/newlib/ (.*)$", (ROOT / "config/cflags.txt").read_text(), re.M)
-    return line[1] if "src/sdk/newlib/" in f"{path}/" else ""
+def unit_flags(path):
+    """The flags of config/cflags.txt that change the compiler output of a source file (not those for the assembler)."""
+    unit = str(path).split("src/", 1)[-1].removesuffix(".c")
+    flags = []
+    for line in (ROOT / "config/cflags.txt").read_text().splitlines():
+        name, _, extra = line.partition(" ")
+        if name and (unit == name or name.endswith("/") and unit.startswith(name)):
+            flags += [f for f in extra.split() if not f.startswith(("-B", "-Wa,"))]
+    return " ".join(flags)
 
 
 def function(asm, name):
@@ -69,9 +74,10 @@ def old_headers(rev):
             shutil.rmtree(part)
     return f"-I{ref}/include -I{ref}/overlays "
 
-def compile_all(sources, folder, old):
-    """Compile (path, output) pairs, at most three at a time. The first one uses the headers in the options `old`."""
-    jobs = "\n".join(f"EE_TRACE=build/ctrace/{o}.txt {CC} -S -Bbuild/ctrace/ {'' if i else old}{FLAGS} {newlib(folder)} -I{folder} {f} -o build/ctrace/{o}.s 2>build/ctrace/{o}.err"
+
+def compile_all(sources, src, old):
+    """Compile (path, output) pairs, variants of src, at most three at a time. The first one uses the headers in the options `old`."""
+    jobs = "\n".join(f"EE_TRACE=build/ctrace/{o}.txt {CC} -S -Bbuild/ctrace/ {'' if i else old}{FLAGS} {unit_flags(src)} -I{src.parent} {f} -o build/ctrace/{o}.s 2>build/ctrace/{o}.err"
                      for i, (f, o) in enumerate(sources))
     subprocess.run(["docker", "run", "-i", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c",
                     "xargs -P3 -d '\\n' -n1 sh -c"], input=jobs, capture_output=True, text=True)
@@ -87,7 +93,7 @@ def try_variants(a, src, old, work):
     try:
         for (f, _), body in zip(files, [None] + [b for _, b in tries]):
             (ROOT / f).write_text(old if body is None else text[:begin] + body.strip("\n") + "\n" + text[end:])
-        compile_all(files, src.parent, old_headers(a.rev))
+        compile_all(files, src, old_headers(a.rev))
         asm = []
         for (_, o) in files:
             s = work / f"{o}.s"
@@ -139,7 +145,7 @@ def main():
         (ROOT / ref).write_text(old)
         if new != src:
             (ROOT / new).write_text((ROOT / src).read_text())
-        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {h}{FLAGS} {newlib(src)} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
+        cmd = "; ".join(f"EE_TRACE=build/ctrace/{n}.txt {CC} -S -Bbuild/ctrace/ {h}{FLAGS} {unit_flags(src)} {dump} -I{src.parent} {f} -o build/ctrace/{n}.s"
                         for n, f, h in zip(names, (ref, new), (old_headers(a.rev), "")))
         r = subprocess.run(["docker", "run", "--rm", "-v", f"{ROOT}:/work", "-w", "/work", "ffx-decomp", "sh", "-c", cmd],
                            capture_output=True, text=True)
