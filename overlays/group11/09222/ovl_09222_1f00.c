@@ -50,7 +50,7 @@ extern u8 D_01B00E50[];
 
 extern void func_01B0C458(void *);
 
-void ovl_09222_1f00(Arg8_09222_1f00 *ctx)
+void seed_cannon_shot_task(Arg8_09222_1f00 *ctx)
 {
     u32 pad00[12];
     union {

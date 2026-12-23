@@ -5285,3 +5285,32 @@ overlays/group11/09197/ovl_09197_a870.c	func_01B0A870	EgoAncBld_init_anchor	EgoA
 overlays/group11/09197/ovl_09197_01b0b8b8.c	ovl_09197_01b0b8b8	ego_color_scalar_fade_start	Starts color and scalar fade interpolation on an EgdBlur/Ego fade target node.
 overlays/group11/09197/ovl_09197_color_init.c	func_01B0C320	EgoBgAmb_init	EgoBgAmb constructor attaching node, setting initial color offset via yiSetColorOffset, and enabling render flag 4.
 overlays/group11/09197/ovl_09197_01b0c680.c	ovl_09197_01b0c680	EgoBgAmb_start_fade	Starts ambient color fade interpolation on an EgoBgAmb node by computing end-start delta.
+overlays/group11/09245/ovl_09245_2c08.c	func_01B02C08	heave_delay_task	Heave/Pop Fly timer Ego task waiting 0x5A frames before unlinking itself.
+overlays/group11/09245/ovl_09245_2c90.c	func_01B02C90	heave_build_ground_omd	Initializes ground effect node and builds textured ground rectangle OMD via yiRectToOMD and yiRectToOMD_maketex.
+overlays/group11/09245/ovl_09245_2e70.c	func_01B02E70	heave_launch_task	Heave/Pop Fly target-launch Ego state-machine task spinning and elevating target then marking EgoChrDraw done.
+overlays/group11/09245/ovl_09245_01b03308.c	func_01B03308	heave_launch_start	Initializes EgoTask for heave_launch_task, sets up EgoChrDraw and launch height parameters.
+overlays/group11/09245/ovl_09245_3628.c	func_01B03628	heave_scene_task	Heave/Pop Fly main scene Ego state-machine task orchestrating ground OMD, target launch, and cleanup.
+overlays/group11/09245/ovl_09245_3f78.c	func_01B03F78	heave_init	Heave/Pop Fly overlay init configuring battle targets, Ego task tag, particle env, cues, and starting scene task.
+overlays/group11/09310/ovl_09310_1278.c	func_01B01278	blender_scene_init	Blender scene init setting up particle mgr, target spin works, screen blur, and enqueueing main task.
+overlays/group11/09310/ovl_09310_1740.c	func_01B01740	blender_main_task	Blender main task stepping animated UV draw, sound/motion seqs, target spin, particles, and cleanup.
+overlays/group11/09310/ovl_09310_1858.c	func_01B01858	blender_spin_targets_step	Updates per-target orbital spin offsets and scale/rotation matrices for Blender.
+overlays/group11/09310/ovl_09310_1b00.c	func_01B01B00	blender_emit_sparks_step	Allocates and spawns a simple spark particle from caster bone 62 during Blender.
+overlays/group11/09310/ovl_09310_1d88.c	func_01B01D88	blender_build_caster_mdc	Builds caster MDC mesh buffer with temporary texture base for animated UV overlay.
+overlays/group11/09310/ovl_09310_1de8.c	func_01B01DE8	blender_draw_uv_overlay	Steps overlay alpha fade and renders scrolling UV mesh over caster via mesh_draw_animated_uv.
+overlays/group11/09319/ovl_09319_0b50.c	ovl_09319_0b50	voodoo_scene_init	Voodoo scene init setting up particle mgr, sound follower, motion seq, and enqueueing doll and main tasks.
+overlays/group11/09319/ovl_09319_0df0.c	ovl_09319_0df0	voodoo_main_task	Voodoo main task updating motion seq and particles and scheduling termination once doll sequence completes.
+overlays/group11/09319/ovl_09319_0e80.c	ovl_09319_0e80	voodoo_doll_task	Voodoo state-machine task scaling, fading, and drawing the target clone doll via voodoo_draw_clone.
+overlays/group11/09319/ovl_09319_1200.c	ovl_09319_1200	voodoo_spawn_clone	Allocates target character clone, builds MDC mesh, sets pose motion, and initializes HSV CLUT buffer.
+overlays/group11/09319/ovl_09319_1200.c	ovl_09319_1318	voodoo_set_clone_scale	Selects clone display scale from table indexed by target character ID.
+overlays/group11/09319/ovl_09319_1200.c	ovl_09319_1360	voodoo_draw_clone	Applies HSV desaturation, uploads clone texture/CLUT, and draws clone MDC mesh via op1_mdc_draw.
+overlays/group11/09342/ovl_09342_0990.c	ovl_09342_0990	earthquake_crack_scene_init	Earthquake (402A) scene init setting up particle mgr, blur, ground crack OMD, draw situation, motion seq, and main task.
+overlays/group11/09342/ovl_09342_0990.c	ovl_09342_0d50	earthquake_crack_build_omd	Builds textured ground crack rectangle OMD at caster ground position via yiRectToOMD and yiRectToOMD_maketex.
+overlays/group11/09342/ovl_09342_0ed0.c	ovl_09342_0ed0	earthquake_crack_main_task	Earthquake (402A) main task updating motion/particles, waiting for all target launches, restoring draw situation, and terminating.
+overlays/group11/09342/ovl_09342_0ed0.c	ovl_09342_0fb0	earthquake_crack_target_launch_task	Task integrating target knockup velocity/acceleration, applying damage, and restoring gravity on landing.
+overlays/group11/09342/ovl_09342_0ed0.c	ovl_09342_10d0	earthquake_crack_set_all_draw_situation	Applies draw situation flag to both party (list 9) and enemy (list 11) battle character lists.
+overlays/group11/09342/ovl_09342_0ed0.c	ovl_09342_1128	earthquake_crack_set_list_draw_situation	Sets Ch_DrawSetSituation on each character and its weapon handles in a battle list.
+overlays/group11/09222/ovl_09222_1f00.c	ovl_09222_1f00	seed_cannon_shot_task	Seed Cannon projectile Ego state-machine task tracking flight, fading out, and unlinking.
+overlays/group11/09222/ovl_09222_2188.c	func_01B02188	seed_cannon_shot_start	Sets up Ego projectile nodes and launches Seed Cannon shot task.
+overlays/group11/09222/ovl_09222_2588.c	ovl_09222_2588	seed_cannon_scene_task	Seed Cannon main scene Ego task playing caster motion 0xB2, launching shot at 0.85s, and ending motion.
+overlays/group11/09222/ovl_09222_26f0.c	ovl_09222_26f0	seed_cannon_init	Seed Cannon overlay init configuring battle targets, Ego task tag, particle env, cues, and starting scene task.
+overlays/group11/09222/ovl_09222_2a58.c	ovl_09222_2a58	seed_cannon_cleanup	Shared [9222, 9464] Seed Cannon cleanup releasing both Ego character/effect nodes.

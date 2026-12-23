@@ -5,7 +5,7 @@ extern u8 D_01B00D40[];
 
 extern void func_01B04088(Arg4 *);
 
-int ovl_09222_2a58(void)
+int seed_cannon_cleanup(void)
 {
     Arg4 a0;
     Arg4 a1;

@@ -14,7 +14,7 @@ typedef struct {
 
 void EgoListItm_unlink(void *);
 
-void func_01B02C08(Arg2C08 *a0)
+void heave_delay_task(Arg2C08 *a0)
 {
     void *arg[1];
     Sub2C08 *s0 = a0->sub;

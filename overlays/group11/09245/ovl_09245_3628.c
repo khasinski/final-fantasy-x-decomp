@@ -68,8 +68,8 @@ void MsSetChrShadow(u8, s32);
 int MsCheckChrDisableJump(s32);
 int MsSetDamage(int a, int v, int z);
 
-void func_01B02C90(void *, void *, void *);
-void func_01B03308(void *, void *, void *, void *);
+void heave_build_ground_omd(void *, void *, void *);
+void heave_launch_start(void *, void *, void *, void *);
 void EgoShake_start(void *);
 void EgoShake_init(void *);
 void effect_clear_screen_offset(void *);
@@ -173,9 +173,9 @@ typedef union {
     Ovl09245Table *p;
 } Reg3628Flag;
 
-void func_01B03628(Ovl09245Arg3628 *arg)
+void heave_scene_task(Ovl09245Arg3628 *arg)
 {
-    register void *r2_7_1 __asm__("$7"); /* DEBT(REG): keep D_01B0E3BC / arg3 in $a3 in case 21 BFD0 and func_01B03308 */
+    register void *r2_7_1 __asm__("$7"); /* DEBT(REG): keep D_01B0E3BC / arg3 in $a3 in case 21 BFD0 and heave_launch_start */
     register Reg3628Flag flag __asm__("$6"); /* DEBT(REG): keep BFD0 flag / arg2 in $a2 in case 51 and case 21 */
     register u8 *a68 __asm__("$3"); /* DEBT(REG): keep D_01B00A68 in $v1 in case 51 and case 21 BFD0 */
     register u8 *r_17_1 __asm__("$17"); /* DEBT(REG): keep D_01B00A48 (case 0) and D_01B02078 (case 51) in $s1 */
@@ -265,7 +265,7 @@ retry:
                 }
 
                 p1B00->b14C = 1;
-                func_01B02C90(ctx->sub70, &D_01B01410.a, ctx->sub40);
+                heave_build_ground_omd(ctx->sub70, &D_01B01410.a, ctx->sub40);
 
                 st.p[0] = D_01B00FC0;
                 st.p[1] = D_01B00A68;
@@ -566,9 +566,9 @@ retry:
                     }
                 }
                 {
-                    __asm__("" : "=r"(r2_7_1) : "0"(p1120)); /* DEBT(ORDER): keep move a3,s6 before addiu a0,8424 for func_01B03308 */
+                    __asm__("" : "=r"(r2_7_1) : "0"(p1120)); /* DEBT(ORDER): keep move a3,s6 before addiu a0,8424 for heave_launch_start */
                     flag.p = pA90;
-                    func_01B03308(D_01B020E8, ctx->p1C, flag.p, r2_7_1);
+                    heave_launch_start(D_01B020E8, ctx->p1C, flag.p, r2_7_1);
                 }
                 MsSetChrShadow(D_01B00680, 0);
             } else {

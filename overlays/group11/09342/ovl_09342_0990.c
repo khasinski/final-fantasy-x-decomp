@@ -34,9 +34,9 @@ extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, u
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 extern void sceVu0RotMatrix(float *, float *, float *);
 
-extern void fn_ovl_0ed0(P8Task *);
-extern void fn_ovl_0fb0(P8Task *);
-extern void fn_ovl_10d0(int);
+extern void earthquake_crack_main_task(P8Task *);
+extern void earthquake_crack_target_launch_task(P8Task *);
+extern void earthquake_crack_set_all_draw_situation(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_ground_y(int);
@@ -52,9 +52,9 @@ extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 
-void ovl_09342_0d50(void);
+void earthquake_crack_build_omd(void);
 
-int ovl_09342_0990(void)
+int earthquake_crack_scene_init(void)
 {
     float m[16];
     float pos0[4];
@@ -124,7 +124,7 @@ int ovl_09342_0990(void)
         work->target = i;
         work->done = 0;
 
-        t = effect_task_alloc(fn_ovl_0fb0);
+        t = effect_task_alloc(earthquake_crack_target_launch_task);
         t->arg.work = work;
         effect_task_enqueue(t);
     }
@@ -147,16 +147,16 @@ int ovl_09342_0990(void)
     f->delay = 71;
     effect_screen_blur_start(f, 80);
 
-    ovl_09342_0d50();
-    fn_ovl_10d0(1);
+    earthquake_crack_build_omd();
+    earthquake_crack_set_all_draw_situation(1);
     effect_motion_seq_init(-1, &g_ovl_55f8, g_ovl_dat_0520);
-    t = effect_task_alloc(fn_ovl_0ed0);
+    t = effect_task_alloc(earthquake_crack_main_task);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;
 }
 
-void ovl_09342_0d50(void)
+void earthquake_crack_build_omd(void)
 {
     float m[16];
     float inv[16];

@@ -27,7 +27,7 @@ extern P8PObj D_01B05740[];
 extern u8 D_01B0B310[];
 
 
-extern void func_01B01360(P8Vec *, int);
+extern void voodoo_draw_clone(P8Vec *, int);
 extern void *effect_target_get_handle(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
 extern void effect_target_make_scale_rot_mtx(int, P8Vec *, Work09319_09319 *);
@@ -35,7 +35,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_task_free(void *);
 extern int particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
-void ovl_09319_0e80(void *task)
+void voodoo_doll_task(void *task)
 {
     P8Vec mat[4];
     float scale[4];
@@ -125,5 +125,5 @@ void ovl_09319_0e80(void *task)
     sceVu0ScaleVectorXYZ(&mat[1], &mat[1], scale[1]);
     sceVu0ScaleVectorXYZ(&mat[2], &mat[2], scale[2]);
     VEC_COPY(&mat[3], &w->v10);
-    func_01B01360(mat, alpha);
+    voodoo_draw_clone(mat, alpha);
 }

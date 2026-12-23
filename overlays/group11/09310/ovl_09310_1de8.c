@@ -12,7 +12,7 @@ extern void effect_gs_set_overlay_blend_state(void);
 extern void mesh_draw_animated_uv(int, void *, float *, float *, unsigned long, float, int, float);
 extern void effect_gs_restore_test_zbuf(void);
 
-void func_01B01DE8(void)
+void blender_draw_uv_overlay(void)
 {
     float m0[16];
     float m1[16];

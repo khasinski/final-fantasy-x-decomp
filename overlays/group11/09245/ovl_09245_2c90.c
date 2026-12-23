@@ -20,7 +20,7 @@ typedef struct {
     u32 pad[2];
 } Param2_09245_2c90;
 
-void func_01B02C90(u8 *a0, u8 *a1, void *a2) {
+void heave_build_ground_omd(u8 *a0, u8 *a1, void *a2) {
     float mat[16];
     float v0[4];
     float v1[4];

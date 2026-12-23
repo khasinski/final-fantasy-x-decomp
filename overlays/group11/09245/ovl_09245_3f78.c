@@ -21,7 +21,7 @@ void EgoTaskTag_init(void *);
 void func_01B05118(void *);
 void ego_effect_start_task(void *);
 
-int func_01B03F78(void)
+int heave_init(void)
 {
     struct {
         void *a;
