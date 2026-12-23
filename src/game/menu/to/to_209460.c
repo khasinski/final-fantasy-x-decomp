@@ -524,16 +524,20 @@ void TOSetExeMessageWindowArea(int a)
 void func_0020A758(void) {
 }
 
-s32 TOGetInternationalBaseDicType(void) {
-    /* DEBT(REG): Merge both dictionary type selections in v1. */
-    register s32 var_3 __asm__("$3");
+s32 TOGetInternationalBaseDicType(void)
+{
+    s32 type;
 
     if (TOGetFFXLang() == 0) {
-        var_3 = (MsGetSaveConfigEnglish() == 0) ? 0 : 4;
+        if (MsGetSaveConfigEnglish() == 0) {
+            type = 0;
+        } else {
+            type = 4;
+        }
     } else {
-        var_3 = 4;
+        type = 4;
     }
-    return var_3;
+    return type;
 }
 
 s32 TOGetExeMessageWindowArea(void)

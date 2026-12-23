@@ -209,7 +209,7 @@ void TkMenuDrawBarCaps(int a, int b, int c)
 void TkMenuDrawCursor2(int a, int b) {
     u8 *p = g_TkMenuPacketPtr;
     TkDmaTag *tag = (TkDmaTag *)p;
-    int y = b - 3; /* DEBT(ORDER): temporaries steer argument evaluation order */
+    int y = b - 3;
     int x = a - 0x16;
 
     g_TkMenuPacketPtr = p + 0x10;
