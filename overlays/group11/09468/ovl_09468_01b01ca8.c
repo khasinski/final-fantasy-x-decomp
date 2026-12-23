@@ -245,7 +245,7 @@ dispatch:
     case 72:
         if (scene->frame >= 4) {
             scene->state = 80;
-            goto dispatch; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 80:
@@ -257,7 +257,7 @@ dispatch:
             call_func_01B0A7E8(scene->second, D_01B00B18, D_01B008F0, D_01B01160, D_01B00730, (void *)1);
             call_func_01B0A7B0(scene->second, 0);
             scene->state = 60;
-            goto dispatch; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 60:
@@ -277,7 +277,7 @@ dispatch:
         if (scene->frame >= 15) {
             fade_out(&D_01B00B60, 0.05f, 1);
             scene->state = 10000;
-            goto dispatch; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 10000:

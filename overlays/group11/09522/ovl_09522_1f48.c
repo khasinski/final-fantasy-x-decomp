@@ -26,7 +26,7 @@ again:
             break;
         }
         w->state = 20;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
         w->timer = 25;
@@ -37,7 +37,7 @@ again:
         w->speed -= 0.02f;
         if (w->speed <= 0.0f) {
             w->state = 10;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         w->squash -= w->speed;
         break;
@@ -57,7 +57,7 @@ again:
             break;
         }
         w->state = 30;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 30:
         w->reaction = 10;
@@ -68,7 +68,7 @@ again:
         if (w->squash >= 1.0f) {
             w->squash = 1.0f;
             w->state = 10000;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
 

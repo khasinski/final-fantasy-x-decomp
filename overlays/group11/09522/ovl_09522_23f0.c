@@ -42,7 +42,7 @@ again:
         ego_se_start(&w->sound, 0);
         jecht_bomber_hit_start(&w->hit, &w->targets.chrs[0]);
         w->state = 20;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 20:
         w->timer = 45;
@@ -55,7 +55,7 @@ again:
         light_set_target(&g_ovl_b80, 1.0f);
         ego_bg_val_start_fade_with_threshold(&g_ovl_b80, 0, 0.03f, 1.0f);
         w->state = 10000;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 10000:
         ego_tgts_detach(&w->targets);
