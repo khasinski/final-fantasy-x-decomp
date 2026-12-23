@@ -158,9 +158,8 @@ void MenuCursorBlocked(void)
         return;
     }
     for (i = 0; i < g_SaMenuListCount; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (sptr)g_SaMenuLists);
-        To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
-        int n = *(s16 *)(hdr + 1);
+        To169278Ent *p = (To169278Ent *)(g_SaMenuData + g_SaMenuLists[i].off);
+        int n = g_SaMenuLists[i].cnt;
         int j;
 
         for (j = 0; j < n; j++, p++) {
@@ -406,11 +405,9 @@ void menu_list_step(void)
 retry_top:
     g_SaMenuCurRecordFlag = 0;
     if (g_SaMenuLists != 0) {
-        s32 *hdr;
         idx = g_SaMenuCurList;
-        hdr = (s32 *)((idx * 8) + (sptr)g_SaMenuLists);
-        p = (To169278Ent *)(g_SaMenuData + hdr[0]);
-        n = *(s16 *)(hdr + 1);
+        p = (To169278Ent *)(g_SaMenuData + g_SaMenuLists[idx].off);
+        n = g_SaMenuLists[idx].cnt;
 
         for (i = 0; i < n; i++, p++) {
             switch (p->b110) {
@@ -431,12 +428,10 @@ retry_top:
     if (g_SaMenuRequest == 0 && g_SaMenuLists != 0) {
         int changed;
         int curIdx;
-        s32 *hdr;
 
         idx = g_SaMenuCurList;
-        hdr = (s32 *)((idx * 8) + (sptr)g_SaMenuLists);
-        p = (To169278Ent *)(g_SaMenuData + hdr[0]);
-        n = *(s16 *)(hdr + 1);
+        p = (To169278Ent *)(g_SaMenuData + g_SaMenuLists[idx].off);
+        n = g_SaMenuLists[idx].cnt;
         curIdx = idx;
         changed = (p != g_SaMenuShownList);
         if (g_SaMenuCurRecord == 0) {
@@ -1468,10 +1463,9 @@ typedef struct {
 
 void ResetRecords(void)
 {
-    SaMenuList *hdr = (SaMenuList *)((g_SaMenuCurList * 8) + (sptr)g_SaMenuLists); /* DEBT(CAST): index-first address sum, as in MenuCursorBlocked */
     int j;
-    int n = hdr->cnt;
-    To16B838Ent *p = (To16B838Ent *)((u8 *)g_SaMenuData + hdr->off);
+    int n = g_SaMenuLists[g_SaMenuCurList].cnt;
+    To16B838Ent *p = (To16B838Ent *)((u8 *)g_SaMenuData + g_SaMenuLists[g_SaMenuCurList].off);
 
     for (j = 0; j < n; j++, p++) {
         p->h114 = p->h120;
@@ -1493,9 +1487,8 @@ void FindRecordFlagged(void)
         return;
     }
     for (i = 0; i < g_SaMenuListCount; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (sptr)g_SaMenuLists);
-        To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
-        int n = *(s16 *)(hdr + 1);
+        To169278Ent *p = (To169278Ent *)(g_SaMenuData + g_SaMenuLists[i].off);
+        int n = g_SaMenuLists[i].cnt;
         int j;
 
         ResetRecords();
@@ -1531,9 +1524,8 @@ void FindRecordAt(void)
         return;
     }
     for (i = 0; i < g_SaMenuListCount; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (sptr)g_SaMenuLists);
-        To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
-        int n = *(s16 *)(hdr + 1);
+        To169278Ent *p = (To169278Ent *)(g_SaMenuData + g_SaMenuLists[i].off);
+        int n = g_SaMenuLists[i].cnt;
         int j;
 
         ResetRecords();
@@ -1570,7 +1562,7 @@ sptr HelpMem_Get(int a0, int a1)
     ret = TOMenuGetHelpWorkAdrs() + g_HelpMemUsed;
     g_HelpMemUsed += a1;
     if (g_HelpMemUsed >= max) {
-        yiAssert(0, g_AssertErrPrefix, g_HelpMemGetAssertMsg, g_HelpMemUsed, max); /* DEBT(CAST) */
+        yiAssert(0, g_AssertErrPrefix, g_HelpMemGetAssertMsg, g_HelpMemUsed, max);
     }
     return ret;
 }

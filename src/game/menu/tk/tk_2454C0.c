@@ -857,9 +857,9 @@ void TkMenuDrawSp3WithBorder(int x, int y, int z)
 
     g_TkMenuPacketPtr = p + 0x10;
     g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP1((GsAdPacket *)(tag + 1), x, y, z);
-    n = (u32)(g_TkMenuPacketPtr - p);
-    n += 15;
-    n = (n >> 4) - 1; /* DEBT(FAKE): split keeps the original register use */
+    n = g_TkMenuPacketPtr - (u8 *)tag;
+    n += 15; /* round up to quadwords, the tag itself does not count */
+    n = n / 16 - 1;
     tag->control = 0x10;
     tag->qwc = n;
     tag->mark = 0;
@@ -880,9 +880,9 @@ void TkMenuDrawSp3AWithBorder(int x, int y, int z, int w)
 
     g_TkMenuPacketPtr = p + 0x10;
     g_TkMenuPacketPtr = (u8 *)MenuDraw_SpriteP1A((GsAdPacket *)(tag + 1), x, y, z, w);
-    n = (u32)(g_TkMenuPacketPtr - p);
-    n += 15;
-    n = (n >> 4) - 1; /* DEBT(FAKE): split keeps the original register use */
+    n = g_TkMenuPacketPtr - (u8 *)tag;
+    n += 15; /* round up to quadwords, the tag itself does not count */
+    n = n / 16 - 1;
     tag->control = 0x10;
     tag->qwc = n;
     tag->mark = 0;

@@ -528,16 +528,16 @@ void TkMn2DrawVertBar(int, int, int, int, int, int, int);
 
 void DrawGearCustomizationMenu(Task *t)
 {
-    u8 *base = (u8 *)0x01D57300; /* DEBT(CAST): hardcoded table address 0x01D57300 */
-    u8 *slot;
+    MenuListRow *list = SYS_TBL;
+    MenuListRow *row;
     int item, cost;
     int y;
 
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    slot = base + t->selection * 4;
-    if (slot[3] != 0xFF) {
-        BattleUpgrade *tbl = &TkMn2GetKaizou()[slot[3]];
+    row = &list[t->selection];
+    if (row->b3 != 0xFF) {
+        BattleUpgrade *tbl = &TkMn2GetKaizou()[row->b3];
         item = tbl->materialId;
         cost = tbl->amount;
     } else {

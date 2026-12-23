@@ -683,7 +683,6 @@ void TkMenuHelpWindowUpdate(Task *window)
     }
 }
 
-/* DEBT(CAST): integer-width views follow the existing shared interfaces. */
 void TkMenuHelpWindowDraw(Task *window)
 {
     if (!(TkMenuMainGetMenuActiveMask() & 0x80800))
@@ -692,7 +691,7 @@ void TkMenuHelpWindowDraw(Task *window)
         TOMenuOpenPktBuffTmp();
         TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
         TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpPlateColor0, g_TOHelpPlateColor1);
-        TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, (s32) g_TOHelpWinY);
+        TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
         if (TkMenuHelpMessage != 0)
         {
             TOMkpBaseMesFontPlain(TkMenuHelpMessage, g_TOHelpPlateX + g_TOHelpTextOfsX, g_TOHelpPlateY + g_TOHelpTextOfsY);
@@ -890,7 +889,6 @@ void TkMenuMainActiveMenu(int i, int b)
     }
 }
 
-/* DEBT(CAST): the b18/b1A flags are tested through a word view. */
 void TkMenuUpdateAll(void)
 {
     int (*update)();
@@ -903,7 +901,7 @@ void TkMenuUpdateAll(void)
     entry = g_TkMenuMainMenus;
     do {
         handle = *entry;
-        if (handle != 0 && !((g_TkMenuDrawSkipMask >> index) & 1) && (*(u32 *)&handle->b18 & 0xFF00FF)) {
+        if (handle != 0 && !((g_TkMenuDrawSkipMask >> index) & 1) && (handle->b18 || handle->b1A)) {
             update = handle->update;
             if (update != 0) {
                 update(handle);
@@ -923,7 +921,6 @@ void TkMenuUpdateAll(void)
     TOSeqCtrl(1);
 }
 
-extern int _tk_g_TkMenuDrawSkipMask __asm__("D_0069a870");
 extern u8 g_TkMenuColor0R, g_TkMenuColor0B, g_TkMenuColor0G, g_TkMenuColor0A;
 extern u8 g_TkMenuColor1R, g_TkMenuColor1B, g_TkMenuColor1G, g_TkMenuColor1A;
 
@@ -952,7 +949,7 @@ void TkMenuDrawAll(void)
     entry = g_TkMenuMainMenus;
     do {
         handle = *entry;
-        if (handle != 0 && !((_tk_g_TkMenuDrawSkipMask >> index) & 1) && (*(u32 *)&handle->b18 & 0xFF00FF00)) { /* DEBT(CAST): flags tested through a word view */
+        if (handle != 0 && !((g_TkMenuDrawSkipMask >> index) & 1) && (handle->b19 || handle->b1B)) {
             draw = handle->draw;
             if (draw != 0) {
                 draw(handle);
