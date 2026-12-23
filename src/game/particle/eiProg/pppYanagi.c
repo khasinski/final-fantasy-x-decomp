@@ -1695,9 +1695,10 @@ void pppDrawRainGetCameraPos(void *buf) {
 }
 
 /* This property keeps the first event until the object slot is reset. */
-void pppDrawSpriteInit(PropertyEvent *event, PropertyEvent **slot)
+s32 pppDrawSpriteInit(PropertyEvent *event, PropertyEvent **slot)
 {
     *slot = event;
+    NO_RESULT;
 }
 
 void pppDrawSpriteCon(ScriptWork *base, T6_PrEnt *ctx)
@@ -1708,14 +1709,14 @@ void pppDrawSpriteCon(ScriptWork *base, T6_PrEnt *ctx)
 void pppDrawSpriteDes(void) {
 }
 
-void pppDrawSprite(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
+s32 pppDrawSprite(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
 {
     PropertyEvent **w = SLOT_WORK(PropertyEvent *, base, ctx, 1);
 
     if (*w == 0) {
-        pppDrawSpriteInit(ev, w);
-        __asm__(""); /* DEBT(ORDER): keep the callback from becoming a tail jump. */
+        return pppDrawSpriteInit(ev, w);
     }
+    NO_RESULT;
 }
 
 typedef struct YanagiMotionKey {

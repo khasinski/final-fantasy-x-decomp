@@ -268,7 +268,7 @@ void pppSpawnChildRadialCon(ScriptWork *base, T6_PrEnt *ctx);
 void prcPacketDataDrawPtr(const void *chain);
 void func_00271788(ParticleGifPacket *packet);
 struct YanagiGridWork *pppDrawMdlInfGetActive(void);
-void pppDrawSpriteInit(PropertyEvent *event, PropertyEvent **slot);
+s32 pppDrawSpriteInit(PropertyEvent *event, PropertyEvent **slot);
 void pppDrawSpriteCon(ScriptWork *base, T6_PrEnt *ctx);
 void pppDrawSpriteDes(void);
 void pppDrawMdlCameraCon(ScriptWork *base, T6_PrEnt *ctx);
