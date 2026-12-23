@@ -69,7 +69,7 @@ void AtelInitTotal(void)
     AtelSetOverlayStatus(0);
     g_AtelErrorCount = 0;
     g_AtelPlayTimeFrames = 0;
-    ((s32 (*)(s32, void (*)(void)))TkSetThreadFunc)(2, Atel_PlayTimeUpdate);
+    EE_PROTO(s32 (*)(s32, void (*)(void)), TkSetThreadFunc)(2, Atel_PlayTimeUpdate);
     g_AtelBattleEndStatus = ATEL_END_DEFAULT;
     AtelSetEffectState(0);
     AtelRegistEventHooks(0, 0);
@@ -426,7 +426,6 @@ void AtelEventSetUpForBattle(int unused)
     AtelEventRemoveGuideMap();
 }
 
-extern int yiGetDrawMask(void);
 extern void Atel_SaveLights(void);
 extern int Yn_GuideMapGetMapNo(void);
 
@@ -638,7 +637,7 @@ int Atel_BattleEndSepStep(s32 *state)
         g_AtelBattleEndSepGroup = 0;
         *state = 1;
     case 1:
-        if (((int (*)(u32))op_oef2_sound_cue_check)(0xFFFFFFFF) == 0) {
+        if (EE_PROTO(int (*)(u32), op_oef2_sound_cue_check)(0xFFFFFFFF) == 0) {
             *state = 4;
         }
         break;
@@ -695,9 +694,6 @@ void AtelRegistBattleEndSepStep(void)
     AtelRegistCallbackQue2(0, Atel_BattleEndSepStep, g_AtelStrBattleEndSndReg);
 }
 
-/* DEBT(TYPE): ATEL reserves v0 after the void loader as if it returned int. */
-extern int loadFieldParticles(const FieldParticleSnapshot *) __asm__("pppFpLoadStat");
-
 int Atel_BattleEndMapStep(s32 *state)
 {
     int busy = 0;
@@ -731,7 +727,7 @@ int Atel_BattleEndMapStep(s32 *state)
         yiPopRenderState();
         FlushCache(0);
         Yn_GuideMapSetMapNo(g_AtelBattleGuideMapNo);
-        loadFieldParticles(&g_AtelBattleFieldParticles);
+        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles);
         *state = 5;
     case 5:
         busy = 1;
@@ -755,13 +751,12 @@ void Atel_BattleEndMapStart(int a)
         yiPopRenderState();
         AtelSetMapIdPage(TkGetNowEventJumpMapIdNo());
         Yn_GuideMapSetMapNo(g_AtelBattleGuideMapNo);
-        loadFieldParticles(&g_AtelBattleFieldParticles);
+        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles);
         yiSetDrawMask(g_AtelBattleDrawMask);
         AtelSetGuideMapFlag();
         Yn_Dummy();
     }
 }
-
 
 void Atel_ReturnActorFromBattle(Actor *a, s32 arg1) {
     u32 w38 = a->flags38.raw;
@@ -815,7 +810,6 @@ void Atel_ReturnActorFromBattle(Actor *a, s32 arg1) {
 
 extern s32 g_AtelChrRegIndex;
 extern s32 g_AtelChrRegTotal;
-extern int Ch_DataReadSync(int);
 extern void AtelBindElemOff(Actor *, int);
 extern Chr *TkCh_Allocate2(int, int);
 extern Chr *TkCh_Allocate(int);
@@ -1076,7 +1070,7 @@ loop:
         break;
     case 2:
         MovieStartById(g_AtelBattleEndMovieId, g_AtelBattleEndMovieArg);
-        MovieReleaseStartHold();
+        EE_PROTO(int (*)(void), MovieReleaseStartHold)();
         *state = 3;
         break;
     case 3:
@@ -1373,7 +1367,6 @@ void AtelResetForSoftReset(void)
     AtelSetCurrentCtrl(prev);
 }
 
-
 void AtelResetForGameOver(void) {
     EvGameState *temp_16;
 
@@ -1491,7 +1484,7 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
             }
             AtelRegistBattleEndDone(ok);
             if (ok) {
-                ((s32 (*)(s32))Sg_MenuSetReserve)(0x40010002);
+                EE_PROTO(s32 (*)(s32), Sg_MenuSetReserve)(0x40010002);
                 g_AtelBattleEndKeepStatus &= ~ATEL_END_MODE_MASK;
             }
         }

@@ -7,7 +7,6 @@
 
 extern float g_AtelSndActorCameraMatrix[16];
 extern float g_AtelSndCameraMatrix[16];
-void sceVu0InversMatrix(void *dst, void *src);
 
 void AtelSetSndCameraPos(void)
 {

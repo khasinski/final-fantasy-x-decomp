@@ -1,19 +1,13 @@
 /* tu_081 0x14b260-0x14c3a8: low; ~Atel (config/tu_map.tsv) */
-#define SndMusicStop _hdr_SndMusicStop
-#define SndMusicClear _hdr_SndMusicClear
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_motion_names.h"
 #include "ffx/chr_atel_ext.h"
-#undef SndMusicStop
-#undef SndMusicClear
 
 int get_hdd_inst_info(void);
 void TkRefreshHDDMode(void);
-void SndMusicStop(int id);
-void SndMusicClear(int id);
 
 void TkRefreshHDD(void)
 {
@@ -56,8 +50,8 @@ void AtelStopSoundAll(void)
             TkSndUpdate();
         }
     }
-    SndMusicStop(-1);
-    SndMusicClear(-1);
+    EE_PROTO(void (*)(int), SndMusicStop)(-1);
+    EE_PROTO(void (*)(int), SndMusicClear)(-1);
     TkSyncV(0);
     TkSndUpdate();
     for (i = 0; i < 0x100; i++) {
@@ -70,8 +64,8 @@ void AtelStopSoundAll(void)
     }
     TkSyncV(0);
     TkSndUpdate();
-    SndMusicStop(-1);
-    SndMusicClear(-1);
+    EE_PROTO(void (*)(int), SndMusicStop)(-1);
+    EE_PROTO(void (*)(int), SndMusicClear)(-1);
     TkSyncV(0);
     TkSndUpdate();
     SndSqsAllVoiceTerminate();

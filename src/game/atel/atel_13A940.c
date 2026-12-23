@@ -1,10 +1,8 @@
 /* tu_072 0x13a940-0x13ca30: low; ~Atel (config/tu_map.tsv) */
-#define Script_StopMove _hdr_Script_StopMove
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
-#undef Script_StopMove
 
 void AtelUpdatePadState(void)
 {
@@ -815,7 +813,7 @@ void AtelStartTurnBlock(Actor *a, int p, int q, int h) {
     AtelShareTurnBlock(a, a->slotIdx, p, q);
 }
 
-int Atel_CopyTurnAngles(Actor *a, int mask) {
+void Atel_CopyTurnAngles(Actor *a, int mask) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorRotation *b = AtelGetSlotBind(a, a->slotIdx)->rotation;
 
@@ -1026,7 +1024,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
         w->f210.b.b4 = 1;
     } else {
         func_002F0008(buf, g_AtelCtrlEventInitFmt, w->w20C);
-        AtelPs2DebugString(buf);
+        EE_PROTO(int (*)(const char *), AtelPs2DebugString)(buf);
         w->w20C++;
     }
 }

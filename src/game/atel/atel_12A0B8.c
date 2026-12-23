@@ -39,14 +39,10 @@ int Native_0069_MsgSetInitialCancelChoice(Actor *a, AtelOpState *op, ScriptCtx *
 }
 
 extern int AtelSetUpMesWin(AtelMessageWindow *, int);
-extern void _w238_TOInitMessageWindow(int) __asm__("TOInitMessageWindow");
 extern void TOSetWindowRGBA(int, u8, u8, u8, u8);
-extern void _w238_TOSetMessageWindowType(int, int, u32) __asm__("TOSetMessageWindowType");
 extern void TOSetInputValueMessageWindow(int, int, int, int);
 extern void TOSetMessageWindowPositionRect(int, int, int, int, int, int);
-extern int _w238_TOSetMessageWindowFocus(int) __asm__("TOSetMessageWindowFocus");
 extern void TOSetSelectMessageWindow(int, int, int, int);
-extern int _w238_TOOpenMessageWindow(int) __asm__("TOOpenMessageWindow");
 
 int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *c_a0 = a;
@@ -73,24 +69,24 @@ int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     r = w & 0xFF;
     al = w >> 24;
     has40 = flags & 0x40;
-    _w238_TOInitMessageWindow(id);
+    TOInitMessageWindow(id);
     TOSetWindowRGBA(id, b, g, r, al);
-    _w238_TOSetMessageWindowType(id, e->mode, e->messageType | e->extraTypeFlags);
+    TOSetMessageWindowType(id, e->mode, e->messageType | e->extraTypeFlags);
     if (has40) {
         TOSetInputValueMessageWindow(id, e->initialDigit, e->cancelDigit, e->initialValue);
     }
-    ((void (*)(int, u8 *, u8 *))TOSetMessageAuto)(id, e->message, e->alternateMessage);
+    EE_PROTO(void (*)(int, u8 *, u8 *), TOSetMessageAuto)(id, e->message, e->alternateMessage);
     if (flags & 8) {
         TOSetMessageWindowPositionRect(id, e->alignment, e->x, e->y, e->width, e->height);
     } else {
         TOSetMessageWindowPosition(id, e->alignment, e->x, e->y);
     }
     TOSetMessageWindowPriority(id, id);
-    _w238_TOSetMessageWindowFocus(id);
+    TOSetMessageWindowFocus(id);
     if (!has40 && (flags & 2)) {
         TOSetSelectMessageWindow(id, e->initialChoice, e->cancelChoice, e->requiredChoices);
     }
-    _w238_TOOpenMessageWindow(id);
+    TOOpenMessageWindow(id);
     return id;
 }
 
@@ -289,7 +285,6 @@ int Native_0075_TurnSetFrameLimitAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
 int Native_0079_Echo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return AtelPopStackInteger(a, ctx);
 }
-
 
 int Native_007a_LineExtend(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *pos = AtelGetPosWorkAdrs(a);

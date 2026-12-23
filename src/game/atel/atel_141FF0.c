@@ -380,7 +380,7 @@ check_b3:
     }
 }
 
-int AtelFlushSignalsFromLevel(Actor *a, int b, int c) {
+void AtelFlushSignalsFromLevel(Actor *a, int b, int c) {
     AtelSignal *n = a->signals.first;
     AtelSignal *next;
     int kind;
@@ -424,7 +424,7 @@ void AtelSkipReqLevel(int id, int x) {
 }
 
 void AtelSkipReqLevel2(int id, int v) {
-    AtelFlushSignalsFromLevel_v(AtelGetBasicWork(id), v, 1);
+    AtelFlushSignalsFromLevel(AtelGetBasicWork(id), v, 1);
 }
 
 int AtelGetActorType(int id) {
@@ -607,7 +607,7 @@ void Atel_GetEventActorRot(int id, float *a, float *b, float *c) {
     AtelSetCurrentCtrl(old);
 }
 
-int AtelSetBattleStatus(int v) {
+void AtelSetBattleStatus(int v) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
 
     D_0058E3D8->f210.b.b0 = (v != 0);
@@ -622,7 +622,7 @@ int AtelGetBattleStatus(void) {
     return r;
 }
 
-int Atel_SetSaveEvent13Bit1(int v) {
+void Atel_SetSaveEvent13Bit1(int v) {
     TkGetSaveEventAddress()->control10.b.b25 = (v != 0);
 }
 

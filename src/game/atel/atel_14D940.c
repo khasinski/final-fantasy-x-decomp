@@ -354,7 +354,6 @@ void AtelSetPauseFlag(void)
     g_AtelPauseFlag = 1;
 }
 
-extern int MovieIsActive(void);
 extern int AtelGetTotalActorNumber2(void);
 extern int get_hdd_err(void);
 
@@ -449,7 +448,7 @@ void Atel_CheckPause(void)
         ok = 0;
     }
     if (ok != 0 && g_AtelPauseFlag != 0) {
-        ((int (*)(s32))Sg_MenuSetReserve)(hdd | 0x41000000U);
+        EE_PROTO(int (*)(s32), Sg_MenuSetReserve)(hdd | 0x41000000U);
         gs->f210.w |= 4;
         AtelClearPauseFlag();
         g_AtelPauseDelay = 12;
@@ -667,7 +666,6 @@ extern void func_2058750(void);
 extern int AtelGetBinHdrExpandSpFlags(ScrBlobQ *);
 extern int AtelGetMapIndex(ScrBlobQ *, int);
 extern void MsBattleInitAtEvent(int);
-extern int TOFTCTransfer(char *);
 extern int func_20590E8(int, int);
 extern void func_2058FE8(int, int);
 extern char *func_2058D28(int, int);

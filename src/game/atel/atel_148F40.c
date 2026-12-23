@@ -7,7 +7,6 @@
 #include "ffx/actor_resources.h"
 
 void Atel_QueueSepLoads(ScrBlobQ *p);
-void AtelClearSepQueue(void);
 void AtelPushSepQueue(int a, int b);
 int Atel_BinTableCount(ScrBlobQ *p);
 int Atel_BinTableEntryA(ScrBlobQ *p, int i);

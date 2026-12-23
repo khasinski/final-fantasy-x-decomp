@@ -1061,7 +1061,7 @@ void AtelApplyChrRot(Actor *a, ActorBind *op) {
 done:;
 }
 
-int Atel_SetLevelTarget(Actor *a, int v) {
+void Atel_SetLevelTarget(Actor *a, int v) {
     ActorBind *b = AtelGetSlotBind(a, a->slotIdx);
     ActorState *st = AtelGetPosWorkAdrs(AtelGetBasicWork(v));
 
@@ -1079,7 +1079,7 @@ void Atel_TurnToPoint(Actor *a, float x, float y, float z) {
     s->target.pitch = out[1];
 }
 
-int Atel_TurnToWorker(Actor *a, int v) {
+void Atel_TurnToWorker(Actor *a, int v) {
     ActorBind *b = AtelGetSlotBind(a, a->slotIdx);
     ActorState *st;
 
@@ -1189,7 +1189,7 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
         }
         if (s->flags & ATEL_MOVE_REACHED) {
             if ((u8)AtelMoveMode(s->flags)) {
-                Script_StopMove(a, -1);
+                EE_PROTO(void (*)(Actor *, s32), Script_StopMove)(a, -1);
                 s->flags &= ATEL_MOVE_SNAP_POSITION;
             }
         }
@@ -1376,7 +1376,7 @@ void Atel_CheckLineTouch(Actor *a, ActorBind *op, Actor *target) {
     }
 }
 
-int Atel_CheckBoxTouch(Actor *a, ActorBind *op)
+void Atel_CheckBoxTouch(Actor *a, ActorBind *op)
 {
     ActorState *st;
     float sx, sy, sz;
@@ -1674,6 +1674,7 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *a2)
     float halfHeight;
     float dist;
     u32 flags;
+    HOST_ONLY(hit = ret;)
     __asm__("" : "=r"(hit) : "0"(ret)); /* DEBT(ORDER): start the collision result in a separate live range */
 
     {
@@ -1802,7 +1803,7 @@ void Atel_WorkerPlaceChr(Actor *a, ActorBind *op)
         ActorState *pos = AtelGetPosWorkAdrs(a);
 
         Ch_SetPos3_thunk(a->character, pos->x, pos->y - 0.1f, pos->z);
-        Ch_ClothReset(a->character);
+        EE_PROTO(s32 (*)(void *), Ch_ClothReset)(a->character);
         a->flags38.raw &= ~1;
     }
     Atel_SyncWorkerPos(a, op);
@@ -1993,7 +1994,6 @@ void Script_OpReq(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
 }
 
 extern int g_ScriptOp75ConstTable[];
-int MsBattleCheck_thunk(void);
 int AtelGetEntryPoint(Actor *a, int n);
 int AtelGetPartyWorker(int id);
 int Script_Op7a(Actor *a, int id, int signalEntry);

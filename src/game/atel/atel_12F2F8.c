@@ -88,7 +88,6 @@ void Native_013d_SndTransSepGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int SndIsReadStatus_thunk(void);
 int AtelSndTransSepSPKDataGroup(ScrBlobQ *a, AtelSepHeader *b, int c);
-void SndStandbySepWave(void);
 
 int Native_013d_SndTransSepGroup_Poll(Actor *a, AtelOpState *op)
 {

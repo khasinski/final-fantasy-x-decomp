@@ -25,7 +25,7 @@ void AtelRecoverFromMenuCallback(void)
     AtelSetOverlayStatus(6);
 }
 
-int AtelEnterMenuCallback(int unusedMode)
+void AtelEnterMenuCallback(int unusedMode)
 {
     Yn_GuideMapSetDispProg(0);
     TkSetVibrateMask(0);
@@ -33,7 +33,7 @@ int AtelEnterMenuCallback(int unusedMode)
     AtelSetMenuExecStatus(1);
     Atel_ResetMsgWindowBank(1);
     TkMenuInitDummyControler();
-    return ((int (*)(int))AtelSetOverlayStatus)(3); /* DEBT(CAST): the original returns the value of AtelSetOverlayStatus (void here) */
+    EE_PROTO(void (*)(int), AtelSetOverlayStatus)(3);
 }
 
 void AtelSetSaveLocationArea(int v)
@@ -87,7 +87,7 @@ void AtelSetBattleSceneGroup(int v)
     TkGetSaveEventAddress()->control10.bytes[0] = v;
 }
 
-int AtelSetSaveDicIndex(int idx)
+void AtelSetSaveDicIndex(int idx)
 {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ScrBlobQ *p = D_0058E3D8->script;

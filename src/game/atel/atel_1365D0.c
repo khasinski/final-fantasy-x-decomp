@@ -107,7 +107,9 @@ int Native_c00c_LoadFieldParticle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     if (TkIsDebug() != 0) {
         func_002EF240(g_AtelMsgLoadFieldParticleWarn);
-        return yiLoadFieldParticleNo(v);
+        /* The loader leaves -1 in $v0. */
+        EE_ONLY(return ((int (*)(int))yiLoadFieldParticleNo)(v);)
+        HOST_ONLY(yiLoadFieldParticleNo(v); return -1;)
     }
     return 1;
 }
@@ -117,7 +119,9 @@ int Native_c00b_LoadBtlFieldParticle(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
 
     if (TkIsDebug() != 0) {
         func_002EF240(g_AtelMsgLoadBtlFieldParticleWarn);
-        return yiLoadBattleFieldParticleNo(v);
+        /* The loader leaves -1 in $v0. */
+        EE_ONLY(return ((int (*)(int))yiLoadBattleFieldParticleNo)(v);)
+        HOST_ONLY(yiLoadBattleFieldParticleNo(v); return -1;)
     }
     return 1;
 }
