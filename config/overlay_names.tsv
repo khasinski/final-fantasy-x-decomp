@@ -4059,3 +4059,23 @@ overlays/group11/09644/ovl_09644_1770.c	ovl_09644_1770	yojimbo_summon_petals_loo
 overlays/group11/09644/ovl_09644_17b0.c	ovl_09644_17b0	yojimbo_summon_short_gate_show_raised	Binds summon gate prop (target 2) transform, raises Y by -5.0, and unhides it.
 overlays/group11/09644/ovl_09644_1838.c	ovl_09644_1838	yojimbo_summon_load_gate_tex	Loads summon gate prop (target 2) image and CLUT textures at VRAM 0x3540/0x3BD0.
 overlays/group11/09644/ovl_09644_1898.c	ovl_09644_1898	yojimbo_summon_offset_yojimbo	Shared [9474, 9644] helper offsetting Yojimbo's position by rotated (-20, 0, -10).
+overlays/group11/09632/ovl_09632_0e70.c	func_01B00E70	dark_yojimbo_summon_effect_init	Initializes Dark Yojimbo Summon overlay, clears VRAM, cues OEF2 assets and sound stream 2.
+overlays/group11/09632/ovl_09632_warp_grid.c	func_01B01360	warp_grid_draw	Draws full-screen distorted framebuffer grid via warp_grid.inc.c.
+overlays/group11/09632/ovl_09632_18d8.c	func_01B018D8	dark_yojimbo_summon_scene_start	Carves Dark Yojimbo Summon arena, initializes P8/particle/anim pools, dual EffectScripts, and script/particle tasks.
+overlays/group11/09632/ovl_09632_1a20.c	func_01B01A20	dark_yojimbo_summon_script_task	Runs Dark Yojimbo Summon dual EffectScripts, 2 transforms and motion sequences, and calls cleanup on completion.
+overlays/group11/09632/ovl_09632_1a20.c	func_01B01AF0	yojimbo_summon_particle_task	Updates Yojimbo Summon P8 particle manager and calls MsEffectTerminate once finished.
+overlays/group11/09632/ovl_09632_1b58.c	func_01B01B58	dark_yojimbo_summon_init_state	Initializes Dark Yojimbo (-1) transform, hides him initially, and resets 2 motion sequences.
+overlays/group11/09632/ovl_09632_1c50.c	func_01B01C50	yojimbo_summon_camera_init	Initializes camera slot 0 transform aligned to summon heading and origin.
+overlays/group11/09632/ovl_09632_1c50.c	func_01B01CC0	dark_yojimbo_summon_scene_cleanup	Disposes gate prop 0x3016 (target 1), restores Dark Yojimbo and Daigoro/allies/opponents visibility, and frees camera and particles.
+overlays/group11/09632/ovl_09632_1d68.c	func_01B01D68	dark_yojimbo_summon_alloc_gate	Allocates summon gate prop 0x3016 into target slot 1, disables clipping, and hides it initially.
+overlays/group11/09632/ovl_09632_1de8.c	func_01B01DE8	yojimbo_summon_warp_grid_cb	After-OT3D callback driving 50-frame ramp-in and 50-frame ramp-out of warp_grid_draw.
+overlays/group11/09632/ovl_09632_1f58.c	func_01B01F58	yojimbo_summon_warp_grid_start	Registers yojimbo_summon_warp_grid_cb after OT3D with 50-frame phase timer.
+overlays/group11/09632/ovl_09632_1fa8.c	func_01B01FA8	yojimbo_summon_portal_open_start	Starts portal P8 emitter slot 8, triggers dark flash, and sets background color to black.
+overlays/group11/09632/ovl_09632_20a8.c	func_01B020A8	dark_yojimbo_summon_petals_start	Starts petal P8 emitters 1 and 0 offset at Y-3000 without Yuna point lights.
+overlays/group11/09632/ovl_09632_20a8.c	func_01B02198	dark_yojimbo_summon_portal_close_fade	Starts 1-frame gray fade-out, frees portal emitter 8, snaps petal emitters to ground, and restores saved back color.
+overlays/group11/09632/ovl_09632_20a8.c	func_01B02230	yojimbo_summon_petals_loop_task	Every 100 frames allocates two pooled P8 objects and starts falling petal emitters 1 and 0.
+overlays/group11/09632/ovl_09632_20a8.c	func_01B02320	yojimbo_summon_petals_loop_start	Enqueues group-1 periodic falling petal spawner task yojimbo_summon_petals_loop_task.
+overlays/group11/09632/ovl_09632_20a8.c	func_01B02380	yojimbo_summon_petals_loop_stop	Frees active yojimbo_summon_petals_loop_task.
+overlays/group11/09632/ovl_09632_20a8.c	func_01B023C0	dark_yojimbo_summon_gate_show_raised	Binds summon gate prop (target 1) transform, raises Y by -5.0, and unhides it.
+overlays/group11/09632/ovl_09632_20a8.c	func_01B02448	dark_yojimbo_summon_load_gate_tex	Loads summon gate prop (target 1) image and CLUT textures at VRAM 0x3540/0x3BD0.
+overlays/group11/09632/ovl_09632_20a8.c	func_01B024A8	yojimbo_summon_offset_yojimbo	Offsets Dark Yojimbo's position by rotated (-20, 0, -10).

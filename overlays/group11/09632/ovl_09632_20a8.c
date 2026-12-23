@@ -59,9 +59,9 @@ extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern P8PObj *particle_obj_pool_alloc(void);
 
-void func_01B02230(P8Task *);
+void yojimbo_summon_petals_loop_task(P8Task *);
 
-void func_01B020A8(void)
+void dark_yojimbo_summon_petals_start(void)
 {
     Ovl09632State_20a8 *s = D_01B096A0;
     P8PObj *m1 = &s->sub130;
@@ -77,7 +77,7 @@ void func_01B020A8(void)
     s->sub000.trans.f[1] -= 3000.0f;
 }
 
-void func_01B02198(void)
+void dark_yojimbo_summon_portal_close_fade(void)
 {
     u8 buf[0x10];
     Ovl09632State_20a8 *s = D_01B096A0;
@@ -93,7 +93,7 @@ void func_01B02198(void)
     yiSetBackColor(buf);
 }
 
-void func_01B02230(P8Task *task)
+void yojimbo_summon_petals_loop_task(P8Task *task)
 {
     Ovl09632State_20a8 *s = D_01B096A0;
     P8PObj *m;
@@ -120,19 +120,19 @@ void func_01B02230(P8Task *task)
     m->rot.v.y = s->fE08;
 }
 
-void func_01B02320(void)
+void yojimbo_summon_petals_loop_start(void)
 {
     Ovl09632State_20a8 *s = D_01B096A0;
     P8Task *t;
 
     s->wE14 = 1;
-    t = effect_task_alloc(func_01B02230);
+    t = effect_task_alloc(yojimbo_summon_petals_loop_task);
     t->group = 1;
     effect_task_enqueue(t);
     s->taskE00 = t;
 }
 
-void func_01B02380(void)
+void yojimbo_summon_petals_loop_stop(void)
 {
     Ovl09632State_20a8 *s = D_01B096A0;
 
@@ -142,7 +142,7 @@ void func_01B02380(void)
     }
 }
 
-void func_01B023C0(void)
+void dark_yojimbo_summon_gate_show_raised(void)
 {
     Ovl09632State_20a8 *s = D_01B096A0;
 
@@ -154,7 +154,7 @@ void func_01B023C0(void)
     effect_target_set_hide_effect(1, 0);
 }
 
-void func_01B02448(void)
+void dark_yojimbo_summon_load_gate_tex(void)
 {
     void *p = effect_target_get_handle(1);
 
@@ -164,7 +164,7 @@ void func_01B02448(void)
     Ch_TextureLoadClut(p, -1);
 }
 
-void func_01B024A8(void)
+void yojimbo_summon_offset_yojimbo(void)
 {
     float v0[4];
     float v1[4];

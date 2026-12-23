@@ -35,7 +35,7 @@ extern void effect_target_make_scale_rot_mtx(int, float *, float *);
 extern void effect_target_set_visible_appear(int, int);
 extern void effect_target_set_visible(int, int);
 
-void func_01B01B58(void)
+void dark_yojimbo_summon_init_state(void)
 {
     float v0[4];
     float v1[4];
