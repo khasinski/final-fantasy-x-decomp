@@ -69,12 +69,12 @@ extern void effect_target_set_org_mtx(int, void *);
 void func_01B028B8(SubObj_09437_2918 *o);
 void func_01B02A88(SubObj_09437_2918 *o);
 
-void func_01B02790(void)
+void blitz_ace_ball_clear_mtx(void)
 {
     effect_target_set_org_mtx(1, 0);
 }
 
-void func_01B027A0(void)
+void blitz_ace_place_partner(void)
 {
     Ovl09494Work_09437_2918 *w = D_01B0A310;
     float a;

@@ -45,7 +45,7 @@ extern u8 D_01B0A508[];
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 
-void func_01B033E0(void) {
+void blitz_ace_landing_start(void) {
     Ovl09437Work *w = D_01B0A5F0;
     Ovl09437Obj *o;
 
@@ -57,7 +57,7 @@ void func_01B033E0(void) {
     effect_screen_fade_gray_start(w->f1E10, 30, 60, 0.5f, 1.0f);
 }
 
-void func_01B03488(void) {
+void blitz_ace_backflip_return_start(void) {
     Ovl09437Work *w = D_01B0A5F0;
 
     copy_vec(&w->v1C30, &w->v1BA0);

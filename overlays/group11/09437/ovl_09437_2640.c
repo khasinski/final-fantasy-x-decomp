@@ -12,7 +12,7 @@ static inline void copy_vec_m(void *dst, void *src) {
     OVL_SQ_A3_M(dst);
 }
 
-void func_01B02640(void)
+void blitz_ace_ball_toss_init(void)
 {
     float v0[4];
     float v1[4];

@@ -10,13 +10,13 @@ extern EffectScript D_01B0A550;
 extern P8Motion D_01B0A5B0;
 extern P8Motion D_01B0A5D0;
 
-extern void func_01B01E58(void);
+extern void blitz_ace_cleanup(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern void shape_draw_work_reset(void);
 extern s32 effect_script_run(EffectScript *);
 
-void func_01B01C18(void *a0)
+void blitz_ace_script_task(void *a0)
 {
     u8 *s0 = D_01B0A5F0;
     s32 s2;
@@ -36,6 +36,6 @@ void func_01B01C18(void *a0)
         return;
     }
     *(s32 *)(s0 + 0x1F30) = 1;
-    func_01B01E58();
+    blitz_ace_cleanup();
     effect_task_free(a0);
 }

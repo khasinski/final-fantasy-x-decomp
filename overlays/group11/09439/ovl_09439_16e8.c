@@ -26,7 +26,7 @@ void effect_task_free(P8Task *a0);
 int particle_mgr_update(void *a0, void *a1);
 void effect_target_get_pos(int a0, void *a1, int a2);
 float effect_target_get_yaw(int a0);
-void func_01B00B08(void);
+void effect_overdrive_slot_reset(void);
 void *effect_target_get_handle(int a0);
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
@@ -80,7 +80,7 @@ void func_01B017F0(void)
     w->ready = 0;
     w->characterKey = -1;
     D_01B08194 = 1;
-    func_01B00B08();
+    effect_overdrive_slot_reset();
 }
 
 void func_01B01848(void)

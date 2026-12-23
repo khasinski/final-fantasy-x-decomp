@@ -2,6 +2,6 @@
 
 extern s32 D_01B0A5FC;
 
-void func_01B00FD0(void) {
+void effect_overdrive_slot_reset(void) {
     D_01B0A5FC = -1;
 }

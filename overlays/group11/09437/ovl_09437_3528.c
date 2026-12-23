@@ -30,7 +30,7 @@ static inline void lerp_vec(void *dst, float *a, float *b, float t) {
     copy_vec(dst, v);
 }
 
-void func_01B03528(void)
+void blitz_ace_backflip_return_update(void)
 {
     u8 *s0 = D_01B0A5F0;
 

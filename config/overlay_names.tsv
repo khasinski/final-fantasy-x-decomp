@@ -3634,3 +3634,39 @@ overlays/group11/09656/ovl_09656_2f40.c	func_01B02F40	dark_hellfire_targets_hit_
 overlays/group11/09656/ovl_09656_3330.c	func_01B03330	dark_hellfire_ground_cam_local	Transforms scene->ground into camera slot 0 local space via inverse matrix.
 overlays/group11/09656/ovl_09656_3330.c	func_01B03388	dark_hellfire_cam_target_y50	Writes camera-local ground XZ and Y=-50 into camera parameter D_01B00984.
 overlays/group11/09656/ovl_09656_3330.c	func_01B033C8	dark_hellfire_cam_target_y10	Writes camera-local ground XZ and Y=-10 into camera parameter D_01B009A0.
+overlays/group11/09437/ovl_09437_0fd0.c	func_01B00FD0	effect_overdrive_slot_reset	Resets overdrive timing slot state global to -1 across 16 overdrive overlays.
+overlays/group11/09437/ovl_09437_1ab0.c	func_01B01AB0	blitz_ace_set_partner_cam_buf	Queries MsEffectChrGetLoveLoveMax and writes highest-affection partner index to camera buffer 0.
+overlays/group11/09437/ovl_09437_1ae0.c	func_01B01AE0	blitz_ace_scene_start	Carves Blitz Ace work arena, initializes P8 particle manager, object/animated pools, EffectScript, and tasks.
+overlays/group11/09437/ovl_09437_1c18.c	func_01B01C18	blitz_ace_script_task	Steps EffectScript and Tidus/partner motion sequences, syncs transform positions, and cleans up on finish.
+overlays/group11/09437/ovl_09437_1d00.c	func_01B01D00	blitz_ace_particle_task	Steps particle_mgr_update, unhides Tidus weapon, and calls MsEffectTerminate when done.
+overlays/group11/09437/ovl_09437_1d98.c	func_01B01D98	blitz_ace_init_state	Records Tidus start pos/yaw, queries affection partner and cues partner voice stream, and resets state.
+overlays/group11/09437/ovl_09437_1e58.c	func_01B01E58	blitz_ace_cleanup	Clears pause, disposes blitzball chr 1 and optional affection partner chr 2, and clears caster org mtx.
+overlays/group11/09437/ovl_09437_1e58.c	func_01B01EC0	blitz_ace_load_extra_chrs	Starts loading blitzball model 0x4029 and optional affection partner model.
+overlays/group11/09437/ovl_09437_2000.c	func_01B01F90	blitz_ace_afterimage_start	Starts weapon afterimage trail on caster via op_et_weapon_afterimage.
+overlays/group11/09437/ovl_09437_2000.c	func_01B01FE0	blitz_ace_afterimage_fade	Fades active weapon afterimage via op_et_weapon_afterimage_fade and clears handle.
+overlays/group11/09437/ovl_09437_2088.c	func_01B02088	blitz_ace_dash_start	Starts dash aura part 10 at Tidus start pos, sets org matrix, and fades screen gray 1.0 to 0.5.
+overlays/group11/09437/ovl_09437_2190.c	func_01B02190	blitz_ace_approach_target	Places Tidus width+35 units in front of target and starts ground dust particles.
+overlays/group11/09437/ovl_09437_2380.c	func_01B02380	blitz_ace_combo_slashes_start	Spawns 8 staggered random-oriented slash hit particles calling effect_apply_damage_all.
+overlays/group11/09437/ovl_09437_24f0.c	func_01B024F0	blitz_ace_track_caster_opt8_once	Snaps particle position to caster optpos 8 and clears its update callback.
+overlays/group11/09437/ovl_09437_2528.c	func_01B02528	blitz_ace_backflip_fx_start	Starts backflip dust part 9 and weapon glint part 8 at caster optpos 8.
+overlays/group11/09437/ovl_09437_25f8.c	func_01B025F8	blitz_ace_jump_back_pos	Moves Tidus 40 units above start pos and notifies camera/target position.
+overlays/group11/09437/ovl_09437_25f8.c	func_01B02628	blitz_ace_has_no_partner	Returns nonzero when no affection partner character model was selected (w1F1C == -1).
+overlays/group11/09437/ovl_09437_2640.c	func_01B02640	blitz_ace_ball_toss_init	Computes 45-frame blitzball toss trajectory from partner offset to overhead catch point.
+overlays/group11/09437/ovl_09437_27e0.c	func_01B027E0	blitz_ace_ball_toss_update	Interpolates blitzball along 45-frame toss arc and spins its X rotation.
+overlays/group11/09437/ovl_09437_2918.c	func_01B02790	blitz_ace_ball_clear_mtx	Clears blitzball chr 1 override matrix via effect_target_set_org_mtx(1, 0).
+overlays/group11/09437/ovl_09437_2918.c	func_01B027A0	blitz_ace_place_partner	Places affection partner chr 2 at start pos and faces Tidus via Ch_SetDirF.
+overlays/group11/09437/ovl_09437_2a40.c	func_01B02A40	blitz_ace_play_partner_voice	Plays the selected affection partner voice cue via effect_se_play.
+overlays/group11/09437/ovl_09437_2a60.c	func_01B02A60	blitz_ace_speedlines_update	Locks speedlines particle 5 units in front of camera, scales by depth, and fades in/out.
+overlays/group11/09437/ovl_09437_2b90.c	func_01B02B90	blitz_ace_kick_pose_start	Binds blitzball to Tidus bone 18, starts camera speedlines part 7, and hides weapon.
+overlays/group11/09437/ovl_09437_2c80.c	func_01B02C80	blitz_ace_is_kick_timed_miss	Returns nonzero if the Blitz Ace overdrive timing gauge flag is 0.
+overlays/group11/09437/ovl_09437_2c90.c	func_01B02A88	blitz_ace_track_ball_opt6_once	Snaps kick flash particle to blitzball chr 1 optpos 6 and clears update callback.
+overlays/group11/09437/ovl_09437_2cc8.c	func_01B02CC8	blitz_ace_kick_flash_start	Starts kick impact flash part 5 at blitzball optpos 6.
+overlays/group11/09437/ovl_09437_2d48.c	func_01B02B40	blitz_ace_ball_unbind	Detaches blitzball chr 1 from Tidus bone via Ch_BindToElem(h, 0, 0).
+overlays/group11/09437/ovl_09437_2d48.c	func_01B02B68	blitz_ace_speedlines_stop	Frees camera-front speedlines particle s850.
+overlays/group11/09437/ovl_09437_2d88.c	func_01B02B80	blitz_ace_ball_trail_track	Copies current blitzball position v1C00 into particle model position.
+overlays/group11/09437/ovl_09437_2da8.c	func_01B02DA8	blitz_ace_ball_shot_init	Sets up 12-frame blitzball shot trajectory toward target with tracking trail particle.
+overlays/group11/09437/ovl_09437_2f78.c	func_01B02F78	blitz_ace_ball_shot_sparks_emit	Emits particle objects and animated trail sparks along the blitzball shot path.
+overlays/group11/09437/ovl_09437_3210.c	func_01B03210	blitz_ace_ball_shot_update	Interpolates blitzball to target over 12 frames then triggers explosion, flash, and effect_apply_damage_all.
+overlays/group11/09437/ovl_09437_33e0.c	func_01B033E0	blitz_ace_landing_start	Restores Tidus to start pos, starts landing dust part 9, and fades screen gray 0.5 to 1.0.
+overlays/group11/09437/ovl_09437_33e0.c	func_01B03488	blitz_ace_backflip_return_start	Flips Tidus X rotation by pi and initializes 20-frame return descent from above start pos.
+overlays/group11/09437/ovl_09437_3528.c	func_01B03528	blitz_ace_backflip_return_update	Interpolates Tidus down to start pos over 20 frames while rotating back upright.

@@ -39,9 +39,9 @@ typedef struct {
 extern void effect_target_get_opt_pos(int, int, void *);
 
 void func_01B028B8(SubObj_09437_2c90 *o);
-void func_01B02A88(SubObj_09437_2c90 *o);
+void blitz_ace_track_ball_opt6_once(SubObj_09437_2c90 *o);
 
-void func_01B02A88(SubObj_09437_2c90 *o)
+void blitz_ace_track_ball_opt6_once(SubObj_09437_2c90 *o)
 {
     effect_target_get_opt_pos(1, 6, &o->vD0);
     o->p104 = 0;

@@ -5,7 +5,7 @@
 
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
-void func_01B02088(void)
+void blitz_ace_dash_start(void)
 {
     u8 *s0 = D_01B0A5F0;
     u8 *s1 = s0 + 0xBE0;

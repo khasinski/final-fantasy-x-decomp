@@ -3,7 +3,7 @@
 
 extern int MsEffectChrGetLoveLoveMax(void);
 
-void func_01B01AB0(void)
+void blitz_ace_set_partner_cam_buf(void)
 {
     int v = MsEffectChrGetLoveLoveMax();
     int m = -1;

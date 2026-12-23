@@ -25,7 +25,7 @@ void effect_task_free(void *a0);
 int particle_mgr_update(void *a0, void *a1);
 void effect_target_get_pos(int a0, void *a1, int a2);
 float effect_target_get_yaw(int a0);
-void func_01B00C58(void);
+void effect_overdrive_slot_reset(void);
 void *effect_target_get_handle(int a0);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
 void effect_se_play(void *a0, int a1, int a2, int a3);
@@ -84,7 +84,7 @@ void func_01B01980(void)
     w->ready = 0;
     w->characterKey = -1;
     D_01B0A2B4 = 1;
-    func_01B00C58();
+    effect_overdrive_slot_reset();
 }
 
 void func_01B019D8(void)

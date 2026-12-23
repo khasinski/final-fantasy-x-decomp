@@ -6,7 +6,7 @@
 extern void func_0029A860(void);
 extern s32 particle_mgr_update(void *, void *);
 
-void func_01B01D00(void)
+void blitz_ace_particle_task(void)
 {
     u8 *s0 = D_01B0A5F0;
     s32 r;

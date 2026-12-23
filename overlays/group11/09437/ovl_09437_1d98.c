@@ -6,12 +6,12 @@ extern s32 D_01B0A5C4;
 extern s32 D_01B0A5E4;
 
 extern int MsGetChrModelID(s32);
-extern void func_01B00FD0(void);
+extern void effect_overdrive_slot_reset(void);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_sound_stream_cue(void *, s32, s32);
 
-void func_01B01D98(void)
+void blitz_ace_init_state(void)
 {
     u8 *s1 = D_01B0A5F0;
     s32 s0;
@@ -33,5 +33,5 @@ void func_01B01D98(void)
     *(s32 *)(s1 + 0x1F14) = -1;
     D_01B0A5C4 = 1;
     D_01B0A5E4 = 1;
-    func_01B00FD0();
+    effect_overdrive_slot_reset();
 }

@@ -25,7 +25,7 @@ static inline void lerp_vec(void *dst, float *a, float *b, float t) {
     copy_vec(dst, v);
 }
 
-void func_01B027E0(void)
+void blitz_ace_ball_toss_update(void)
 {
     u8 *t0 = D_01B0A5F0;
     float t;

@@ -3,10 +3,10 @@
 #include "vector_ops.h"
 #include "externs.h"
 
-extern void func_01B024F0(void);
+extern void blitz_ace_track_caster_opt8_once(void);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
-void func_01B02528(void)
+void blitz_ace_backflip_fx_start(void)
 {
     u8 *s1 = D_01B0A5F0;
     u8 *s2 = s1 + 0xAB0;
@@ -18,5 +18,5 @@ void func_01B02528(void)
     s2 = s1 + 0x980;
     particle_mgr_start(D_01B0A508, s2, 8, 0x22, 0, 0, 0.01f);
     *(float *)(s2 + 0xC4) = *(float *)(s1 + 0x1F10);
-    *(void (**)(void))(s2 + 0x104) = func_01B024F0;
+    *(void (**)(void))(s2 + 0x104) = blitz_ace_track_caster_opt8_once;
 }

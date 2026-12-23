@@ -11,7 +11,7 @@ extern void *effect_target_get_handle(int);
 extern void effect_target_set_org_mtx(int, int);
 extern void effect_chr_load_start(int);
 
-void func_01B01E58(void)
+void blitz_ace_cleanup(void)
 {
     Work1E58 *w = D_01B0A5F0;
     Sg_SetPause(0);
@@ -22,7 +22,7 @@ void func_01B01E58(void)
     effect_target_set_org_mtx(-1, 0);
 }
 
-void func_01B01EC0(void)
+void blitz_ace_load_extra_chrs(void)
 {
     Work1E58 *w = D_01B0A5F0;
     effect_chr_load_start(0x4029);

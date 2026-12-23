@@ -14,13 +14,13 @@ extern Ovl09494Work_09437 *D_01B0A310;
 
 extern void *effect_target_get_handle(int);
 
-void func_01B01F90(void)
+void blitz_ace_afterimage_start(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
     w->w1F14 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
-void func_01B01FE0(void)
+void blitz_ace_afterimage_fade(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
     op_et_weapon_afterimage_fade(w->w1F14);

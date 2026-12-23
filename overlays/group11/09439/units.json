@@ -123,7 +123,7 @@
       "particle_mgr_update": "0x01B04B20",
       "effect_target_get_pos": "0x01B02120",
       "effect_target_get_yaw": "0x01B01FF8",
-      "func_01B00B08": "0x01B00B08",
+      "effect_overdrive_slot_reset": "0x01B00B08",
       "effect_target_get_handle": "0x01B01F68",
       "particle_mgr_start": "0x01B04A40",
       "effect_sound_seq_init": "0x01B041C8",

@@ -5,7 +5,7 @@ extern s32 D_01B00590[];
 
 extern float effect_target_get_yaw(s32);
 extern void effect_get_enemies_center_pos(void *);
-extern void func_01B00C70(P8Motion *);
+extern void effect_overdrive_slot_reset(P8Motion *);
 
 void func_01B01958(void) {
     float v[4];
@@ -49,7 +49,7 @@ void func_01B01958(void) {
             register P8Motion *q __asm__("$4") = &D_01B09388;
             s->targetYaw = y;
             q->done = 1;
-            func_01B00C70(q);
+            effect_overdrive_slot_reset(q);
         }
     }
 }

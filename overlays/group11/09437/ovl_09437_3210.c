@@ -4,7 +4,7 @@
 #include "externs.h"
 extern u8 effect_apply_damage_all[];
 
-extern void func_01B02F78(void);
+extern void blitz_ace_ball_shot_sparks_emit(void);
 extern void effect_target_set_visible(s32, s32);
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void effect_color_flash_start(void *, s32);
@@ -20,13 +20,13 @@ static inline void lerp_vec(void *dst, float *a, float *b, float t) {
     copy_vec(dst, v);
 }
 
-void func_01B03210(void)
+void blitz_ace_ball_shot_update(void)
 {
     u8 *s2 = D_01B0A5F0;
     float t;
 
     if (*(s32 *)(s2 + 0x1F24) > 0) {
-        func_01B02F78();
+        blitz_ace_ball_shot_sparks_emit();
         *(s32 *)(s2 + 0x1F24) -= 1;
         t = (float)(*(s32 *)(s2 + 0x1F24)) / 12.0f;
     } else {

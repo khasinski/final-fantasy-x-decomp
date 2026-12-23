@@ -39,7 +39,7 @@ extern int D_01B0A304;
 extern Ovl09494Work_09494 *D_01B0A310;
 extern void *D_01B0A318;
 
-extern void func_01B00FD0(void);
+extern void effect_overdrive_slot_reset(void);
 extern void *effect_target_get_handle(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
@@ -102,7 +102,7 @@ void func_01B01D80(void)
     w->w1F14 = -1;
     D_01B0A2E4 = 1;
     D_01B0A304 = 1;
-    func_01B00FD0();
+    effect_overdrive_slot_reset();
 }
 
 void func_01B01DE8(void)

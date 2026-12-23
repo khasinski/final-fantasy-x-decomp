@@ -15,7 +15,7 @@ extern void TOBtlInitWakkaLimitWindow(void);
 extern void TOBtlOpenWakkaLimitWindow(void);
 extern void TOBtlCloseWakkaLimitWindow(void);
 extern s32 TOBtlGetWakkaLimitWindowStatus(void);
-extern void func_01B01550(void);
+extern void effect_overdrive_slot_reset(void);
 extern void reels_limit_window_draw(void *arg0, void *arg1);
 extern void reels_slot_start(void);
 extern s32 reels_slot_update(void);
@@ -77,5 +77,5 @@ void reels_limit_window_free(void) {
 
 void func_01B020B0(void) {
     D_01B0E194 = -1;
-    func_01B01550();
+    effect_overdrive_slot_reset();
 }

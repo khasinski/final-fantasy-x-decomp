@@ -25,7 +25,7 @@ void effect_target_get_pos(int a0, void *a1, int a2);
 float effect_target_get_yaw(int a0);
 float effect_target_get_width(int a0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
-void func_01B00A38(void);
+void effect_overdrive_slot_reset(void);
 void *effect_target_get_handle(int a0);
 void effect_target_set_pos(int a0, void *a1);
 float vec3_distance_xz(void *a0, void *a1);
@@ -93,7 +93,7 @@ void func_01B01760(void)
     w->ready = 0;
     w->characterKey = -1;
     D_01B0904C = 1;
-    func_01B00A38();
+    effect_overdrive_slot_reset();
 }
 
 void func_01B01828(void)
