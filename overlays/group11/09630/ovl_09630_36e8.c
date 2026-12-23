@@ -13,9 +13,9 @@ extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_set_visible_appear(s32, s32);
 extern void effect_target_set_visible(s32, s32);
 extern void effect_target_set_effect_level(s32, s32);
-extern void func_01B01060(void);
+extern void shiva_summon_build_crystal_uvs(void);
 
-void func_01B036E8(void) {
+void dark_shiva_summon_init_state(void) {
     float sp0[4];
     float sp10[4];
     float sp20[4];
@@ -49,7 +49,7 @@ void func_01B036E8(void) {
     sp20[2] = 24.0f;
     vec3_add_rotated_offset(sp10, s0->restorePosition.f, sp20);
 
-    func_01B01060();
+    shiva_summon_build_crystal_uvs();
     s0->finished = 0;
     s0->mesh.rotation.values[0] = 0.0f;
     s0->mesh.rotation.values[1] = 0.0f;

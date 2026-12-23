@@ -5,7 +5,7 @@ extern MeshEffect09630 *D_01B0C0B0;
 extern void effect_task_free(void *);
 extern void *effect_target_get_handle(int);
 
-void func_01B04128(void)
+void shiva_summon_blend_draw_stop(void)
 {
     MeshEffect09630 *s0 = D_01B0C0B0;
     void *h;

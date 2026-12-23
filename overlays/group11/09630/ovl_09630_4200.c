@@ -9,12 +9,12 @@ extern MeshEffect09630 *D_01B0C0B0;
 extern void effect_gs_copy_fb_to_vram_d00(void);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, float *);
-extern void func_01B01840(void *, void *, void *, s32, s32, s32);
+extern void mesh_draw_three_pass(void *, void *, void *, s32, s32, s32);
 extern void particle_mgr_free(void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
-void func_01B04200(P8Task *task) {
+void shiva_summon_crystal_draw_task(P8Task *task) {
     float m0[16];
     float m1[16];
     float m2[16];
@@ -44,11 +44,11 @@ void func_01B04200(P8Task *task) {
 
     for (i = 0; i < 20; i++) {
         void *q = op_oef2_a_get(&D_01B11810, 4, i);
-        func_01B01840(q, m0, D_01B0C0B0->mesh.uv[i], 0x50, 0x80, 0x20);
+        mesh_draw_three_pass(q, m0, D_01B0C0B0->mesh.uv[i], 0x50, 0x80, 0x20);
     }
 }
 
-void func_01B04380(void) {
+void dark_shiva_summon_crystal_draw_start(void) {
     float sp0[4];
     float sp10[4];
     MeshEffect09630 *s1 = D_01B0C0B0;
@@ -101,7 +101,7 @@ void func_01B04380(void) {
         s1->restorePose = 0;
     }
 
-    s0 = effect_task_alloc(func_01B04200);
+    s0 = effect_task_alloc(shiva_summon_crystal_draw_task);
     effect_task_enqueue(s0);
     s1->meshTask = s0;
 }

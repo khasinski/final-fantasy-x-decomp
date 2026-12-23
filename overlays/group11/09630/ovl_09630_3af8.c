@@ -8,7 +8,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 
-void func_01B03AF8(void) {
+void shiva_summon_ice_pillar_start(void) {
     MeshEffect09630 *s0 = D_01B0C0B0;
     P8PObj *s1 = &s0->objects[3];
     BlurTrack *v1;

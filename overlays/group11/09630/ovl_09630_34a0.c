@@ -17,10 +17,10 @@ extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
 extern void effect_screen_fade_gray_start(P8Fade *, s32, s32, float, float);
-extern void func_01B03908(void);
+extern void dark_shiva_summon_scene_cleanup(void);
 extern void effect_task_free(void *);
 
-void func_01B034A0(void *s2) {
+void dark_shiva_summon_script_task(void *s2) {
     MeshEffect09630 *s1 = D_01B0C0B0;
     s32 s0;
 
@@ -39,7 +39,7 @@ void func_01B034A0(void *s2) {
     } else {
         effect_screen_fade_gray_start(&s1->fades[1], 1, 0, 0.5f, 1.0f);
         s1->finished = 1;
-        func_01B03908();
+        dark_shiva_summon_scene_cleanup();
         effect_task_free(s2);
     }
 }

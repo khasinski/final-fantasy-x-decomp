@@ -20,7 +20,7 @@ extern u8 D_01B0C050[];
 extern MeshEffect09630 *D_01B0C0B0;
 
 
-extern void func_01B03688(void);
+extern void shiva_summon_capture_prop_mdc(void);
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_effect_level(int, int);
 extern void effect_target_set_visible(int, int);
@@ -39,7 +39,7 @@ extern EffectCamera *effect_camera_get_slot(int);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
-void func_01B03890(void)
+void shiva_summon_camera_init(void)
 {
     MeshEffect09630 *w = D_01B0C0B0;
     EffectCamera *o;
@@ -52,7 +52,7 @@ void func_01B03890(void)
     copy_vec(&o->transform.m[3], &w->poses[0].position);
 }
 
-void func_01B03908(void)
+void dark_shiva_summon_scene_cleanup(void)
 {
     Ch_Dispose(effect_target_get_handle(1));
     Ch_Dispose(effect_target_get_handle(2));
@@ -73,13 +73,13 @@ void func_01B03908(void)
     MsEffectCameraEnd(0);
 }
 
-void func_01B039D8(void)
+void shiva_summon_load_props(void)
 {
     effect_chr_load_start(0x3011);
     effect_chr_load_start(0x3013);
 }
 
-void func_01B039F8(void)
+void shiva_summon_alloc_props(void)
 {
     StateB48_09630_3890 *s = &D_01B00B48;
     void *h;
@@ -95,10 +95,10 @@ void func_01B039F8(void)
     Ch_EnClip(h, 0);
 
     s->w04 = 3;
-    func_01B03688();
+    shiva_summon_capture_prop_mdc();
 }
 
-void func_01B03A70(void)
+void shiva_summon_fade_blur_in(void)
 {
     MeshEffect09630 *w = D_01B0C0B0;
     BlurTrack *p;

@@ -4,9 +4,9 @@ extern MeshEffect09630 *D_01B0C0B0;
 extern void effect_target_set_calc_norm(int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03D10(P8Task *);
+extern void dark_shiva_summon_blend_draw_task(P8Task *);
 
-void func_01B04088(void)
+void shiva_summon_blend_draw_start(void)
 {
     MeshEffect09630 *s0 = D_01B0C0B0;
     P8Task *h;
@@ -20,7 +20,7 @@ void func_01B04088(void)
     s0->mesh.rotation.vectors.overlay[1] = 0;
     s0->mesh.rotation.vectors.overlay[0] = -0.9424779f;
     s0->mesh.rotation.vectors.overlay[2] = 1.5707964f;
-    h = effect_task_alloc(func_01B03D10);
+    h = effect_task_alloc(dark_shiva_summon_blend_draw_task);
     effect_task_enqueue(h);
     s0->drawTask = h;
 }
