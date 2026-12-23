@@ -58,6 +58,7 @@ int yiImage_ClampClutAlpha(Sys597F00 *s)
             }
         }
     }
+    NO_RESULT;
 }
 
 int Yi_OpenHostFile(char *name) {
@@ -92,6 +93,7 @@ int Yi_ReadFileChunked(int fd, char *buf, int size) {
         buf += n;
     }
     FlushCache(0);
+    NO_RESULT;
 }
 
 int Yi_FileSeek(int a, int b, int c) {

@@ -1,6 +1,4 @@
 /* tu_132 0x180b70-0x184ea0: medium; ~yi (config/tu_map.tsv) */
-#define func_001812C0 _hdr_func_001812C0
-#define yiPacketConvToOMD _hdr_yiPacketConvToOMD
 #include "common.h"
 #include "ffx/model_work.h"
 #include "ffx/yi_scene_ext.h"
@@ -9,8 +7,6 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_vu0.h"
-#undef func_001812C0
-#undef yiPacketConvToOMD
 
 void *yiMalloc(int size);
 
@@ -387,6 +383,7 @@ int yiScanGifTags(void *unused, int *arg1, u32 arg2) {
             }
         }
     }
+    NO_RESULT;
 }
 
 extern u32 g_YiVifInitPacket[4];
@@ -436,7 +433,7 @@ typedef struct {
     u32 w14;
 } YiOmdSub;
 
-typedef struct {
+typedef struct YiOmdHdr {
     u32 w00;
     u32 w04;
     u32 w08;
@@ -645,9 +642,6 @@ extern YiVifCtx yiSplit_ctx __asm__("g_YiSplitCtx");
  * short loop and padded with four nops.  Announcing the symbol with its size (what gcc itself prints at the end of
  * the file) before the function avoids that; it emits no code or data. */
 ASM_EXTERN_SIZE(g_YiSplitCtx, 0x4090);
-void *yiSplit_alloc(int) __asm__("yiMallocQuiet");
-void yiSplit_free(void *h) __asm__("yiFree");
-void yiSplit_sceVu0ApplyMatrix(void *, void *, void *) __asm__("sceVu0ApplyMatrix");
 
 static inline int yiSplit_in_tri(float *a, float *b, float *c, float *p)
 {
@@ -690,7 +684,7 @@ static inline int yiSplit_clip(float (*pts)[4], float *min, float *max, float *m
     if (mtx != 0) {
         for (i = 0; i < 3; i++) {
             v[i].w[3] = 0x3F800000;
-            yiSplit_sceVu0ApplyMatrix(&tri[i], mtx, &v[i]);
+            sceVu0ApplyMatrix(&tri[i], mtx, &v[i]);
         }
     } else {
         YiSplitVec *d = tri;
@@ -698,7 +692,7 @@ static inline int yiSplit_clip(float (*pts)[4], float *min, float *max, float *m
         if (colour) {
             /* DEBT(FAKE): in the untextured path the original keeps a block-local copy of the destination pointer
              * (lw v0; move a0,v0) that copy propagation removes here; the empty asm keeps the copy alive. */
-            __asm__("" : "=r"(d) : "0"(tri));
+            __asm__("" : "=r"(d) : "0"(tri)); /* d is tri already */
         }
         for (i = 0; i < 3; i++) {
             d[i].x = v[i].w[0];
@@ -766,7 +760,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     for (t = (uptr)node; t != 0; t = *(uptr *)(t + 0x54)) {
         total += *(u32 *)(t + 0x48);
     }
-    vbase2 = yiSplit_alloc(total << 4);
+    vbase2 = yiMallocQuiet(total << 4);
     vout2 = vbase2;
     if (vbase2 == 0) {
         hdr.w00 = 0x400;
@@ -787,7 +781,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         memcpy(p2, &hdr, 0x20);
         return 0;
     }
-    vbase1 = yiSplit_alloc(total << 4);
+    vbase1 = yiMallocQuiet(total << 4);
     vout1 = vbase1;
     if (vbase1 == 0) {
         hdr.w00 = 0x400;
@@ -1096,7 +1090,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         ((u32 *)q)[2] = ((u32 *)vout1)[2];
         ((u32 *)q)[3] = 0x3F800000;
         if (mtx != 0) {
-            yiSplit_sceVu0ApplyMatrix(q, mtx, q);
+            sceVu0ApplyMatrix(q, mtx, q);
         }
         vout1 += 0x10;
         q += 0x10;
@@ -1114,17 +1108,16 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         ((u32 *)q)[2] = ((u32 *)vout2)[2];
         ((u32 *)q)[3] = 0x3F800000;
         if (mtx != 0) {
-            yiSplit_sceVu0ApplyMatrix(q, mtx, q);
+            sceVu0ApplyMatrix(q, mtx, q);
         }
         vout2 += 0x10;
         q += 0x10;
     }
     *size2 = ((u32 *)p2 - (u32 *)dst2) + (s16)dst2->h12 * 4;
-    yiSplit_free((void *)vbase2);
-    yiSplit_free((void *)vbase1);
+    yiFree((void *)vbase2);
+    yiFree((void *)vbase1);
     return 0;
 }
-
 
 int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, float *min, float *max, int flag)
 {
@@ -1417,7 +1410,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
         __asm__(""); /* DEBT(ORDER): keeps the constant store behind the three copies */
         ((u32 *)q)[3] = 0x3F800000;
         if (mtx != 0) {
-            yiSplit_sceVu0ApplyMatrix(q, mtx, q);
+            sceVu0ApplyMatrix(q, mtx, q);
         }
         vout += 0x10;
         q += 0x10;

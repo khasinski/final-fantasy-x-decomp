@@ -296,7 +296,7 @@ void MovieViewer_PlayLoop(void)
     MovieSetDolbyFromSaveOption();
 
     for (;;) {
-        ((int (*)(int))SndDataSendSync)(1);
+        SndDataSendSync(1);
         MovieViewer_Start(_movm_D_0030DDF0->b505C4, _movm_D_0030DDF0->b50644);
         _movm_D_0030DDF0->w50708 = 0;
         while (_movm_D_0030DDF0->a10100[_movm_D_0030DDF0->w50708] != 0) {
@@ -343,7 +343,7 @@ void MovieViewer_PlayLoop(void)
             _movm_D_0030DDF0->b50760 = _movm_D_0030DDF0->b5075F = 6;
         }
         MovieSetDispMode(_movm_D_0030DDF0->b5075F);
-        ((void (*)(int, int))Sg_SetDispMode)(_movm_D_0030DDF0->b5075F, 0);
+        SET_DISP_MODE(_movm_D_0030DDF0->b5075F);
         if (_movm_D_0030DDF0->b5075F != 0) {
             _movm_D_0030DDF0->w50754 = 5;
         }
@@ -509,7 +509,7 @@ void MovieViewer_PlayLoop(void)
     if (*_movm_D_0030DDF0->p503D4 != 0x12345678) {
         movie_err(_movm_g_MovieAssertEndAdrsMagic, (char *)g_MovieStrSrcFileName, 0x2DF);
     }
-    ((void (*)(int, int))Sg_SetDispMode)(0, 0);
+    SET_DISP_MODE(0);
     MovieSetDispMode(0);
     MovieEndMessageAndCamera();
     __asm__("" : : : "$17", "$18");
@@ -642,9 +642,9 @@ void MovieViewer_PictureSetup(void)
     }
     if (_mov2_D_0030DDF0->b5075F != _mov2_D_0030DDF0->b50760) {
         _mov2_D_0030DDF0->b50760 = _mov2_D_0030DDF0->b5075F;
-        ((void (*)(int, int))Sg_SetDispMode)(_mov2_D_0030DDF0->b5075F, 0); /* DEBT(TYPE): movie calls clear a1 */
+        SET_DISP_MODE(_mov2_D_0030DDF0->b5075F);
         MovieSetDispMode(_mov2_D_0030DDF0->b5075F);
-        TOMovieMessageEnd();
+        EE_PROTO(int (*)(void), TOMovieMessageEnd)();
         TOInitMovieMessage(_mov2_D_0030DDF0->w5051C, _mov2_D_0030DDF0->w50520);
         MovieViewer_AllocBuffers();
     }
@@ -784,7 +784,7 @@ void movie_csc(void)
 
     func_002F0008(buf, g_MovieDbgFmtFrame, *(int *)(p + 0x50528), *(int *)(p + 0x50708));
     MovieDebug_PrintStub(0x20, 0x20, buf);
-    v = ((int (*)(int))Sg_GetFukaTotal)(0);
+    v = EE_PROTO(int (*)(int), Sg_GetFukaTotal)(EE_ONLY(0));
     func_002F0008(buf, g_MovieDbgFmtFuka, v);
     MovieDebug_PrintStub(0x20, 0x36, buf);
 }
@@ -1149,7 +1149,6 @@ int MovieViewer_PredictedDecode(void *arg)
 }
 
 extern S58FE54 *_mov_s58fe54 __asm__("D_0030DDF0");
-extern void _mov_AudioMixHalves(s16 *buf, void *sub, struct S58FE54 *s) __asm__("AudioMixHalves");
 
 void MovieViewer_Audio(void)
 {
@@ -1171,10 +1170,10 @@ void MovieViewer_AudioMixHalves(void)
 
     switch (s->w506C8) {
     case 0:
-        _mov_AudioMixHalves((s16 *)(s->p5059C + 0x10), 0, s);
+        AudioMixHalves((s16 *)(s->p5059C + 0x10), 0, s);
         break;
     case 1:
-        _mov_AudioMixHalves((s16 *)(s->p5059C + 0x10), s->p5059C + (s->w50758 + 0x10), s);
+        AudioMixHalves((s16 *)(s->p5059C + 0x10), s->p5059C + (s->w50758 + 0x10), s);
         break;
     }
 }
@@ -1216,7 +1215,6 @@ void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, struct S58FE54 *s);
 void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, struct S58FE54 *s);
 void alreadyStarted_inc(struct S58FE54 *s);
 void SndDataSendStraightStream_sub(void *a, void *b, void *c, int d, struct S58FE54 *s);
-void SndDataSendSync(int);
 int SqsStraightStreamingDataEnableStatus(void);
 
 void MovieDecoder_runCommand(void)
@@ -2155,7 +2153,6 @@ void chr_texanim_del(int i)
     D_0078D898[i].animation = 0;
     D_0078D898[i].header = 0;
 }
-
 
 void chr_movie_main(int i)
 {

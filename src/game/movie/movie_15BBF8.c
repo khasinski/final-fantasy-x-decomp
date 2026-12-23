@@ -11,7 +11,6 @@ void TexAnim_setTag(int *packet, u32 b, u32 c, u32 d, int flag);
 void TexAnim_SetTrxPos(int *p, u32 b, u32 c, u32 d);
 void TexAnim_SetTrxReg(int *p, u32 b, u32 c);
 void TexAnim_SetTrxDir(int *p, u32 b);
-void SaPackRgba32ToRgb24(uptr, int);
 
 void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int bw, int tbp, int step_y, int psm_mode, int flag)
 {
@@ -35,7 +34,7 @@ void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int 
         stride = 0x400;
     }
     if (flag == 0) {
-        SaPackRgba32ToRgb24(data, w * h);
+        SaPackRgba32ToRgb24((const u64 *)data, w * h);
         stride = 0x300;
     }
     {

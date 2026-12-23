@@ -4,9 +4,8 @@
 #include "ffx/model_work.h"
 #include "ffx/model_draw.h"
 #include "ffx/yi_snd_req.h"
+#include "ffx/funcs.h"
 
-void Sg_MFIFOSync(void);
-void FlushCache();
 void yiDrawAcc_SendPacket(void *arg0, s32 arg1) {
     DmaChannel *temp_2;
 
@@ -219,6 +218,7 @@ int yiBoundsMinMax(YiMesh1854D8 *m, float *min, float *max)
         }
         v += 4;
     }
+    NO_RESULT;
 }
 
 typedef struct {

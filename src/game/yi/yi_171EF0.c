@@ -100,7 +100,6 @@ int yiLibFilesize(char *path)
     return size;
 }
 
-
 void *yiReadFileToWorkBuf(char *path) {
     int fd;
     u32 size;
@@ -227,7 +226,7 @@ void yiCdQueryFileSize(int a, int b)
 
 YiMapHeader *yiCdReadFileAlloc(int a, int b)
 {
-    CdReadArgs req; /* No completion handler consumes the uninitialized caller words. */
+    CdReadArgs req HOST_ONLY(= { 0 }); /* No completion handler consumes the uninitialized caller words. */
     SysVt *vt = GetCD();
     int size;
     void *buf;
@@ -243,7 +242,7 @@ YiMapHeader *yiCdReadFileAlloc(int a, int b)
     return buf;
 }
 
-int yiMapReadMaster(int a, int b, int c, int d, int e) { /* DEBT(TYPE): the success path leaves v0 to yiAnimAttachDefault */
+int yiMapReadMaster(int a, int b, int c, int d, int e) {
     YiMapHeader *p;
     void *h;
 
@@ -316,9 +315,8 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) { /* DEBT(TYPE): the succ
         g_YiRenderWork.w67F24 = 0xFFFFFFF7;
     }
     yiAnimAttachDefault(&g_YiRenderWork);
+    HOST_ONLY(return 0;) /* $v0 of yiAnimAttachDefault, zero from its last loop test */
 }
-
-extern int _int_TkRestartSyncH(int) __asm__("TkRestartSyncH"); /* DEBT(TYPE): funcs.h declares void; caller reserves $v0 */
 
 void yiObjReadCallback(CdReadRequest *req)
 {
@@ -334,7 +332,7 @@ void yiObjReadCallback(CdReadRequest *req)
     e = req->user.model.level;
     g_YiRenderWork.mapFile = p;
     TkFlushSyncH(5);
-    _int_TkRestartSyncH(5);
+    TkRestartSyncH(5);
     h = yiMapGetSection(p, 0);
     if (h != 0) {
         g_YiRenderWork.preBgData = h;
@@ -343,14 +341,14 @@ void yiObjReadCallback(CdReadRequest *req)
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    _int_TkRestartSyncH(5);
+    TkRestartSyncH(5);
     h = yiMapGetSection(p, 1);
     if (h != 0) {
         yiArc_readmem(&g_YiRenderWork, h);
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    _int_TkRestartSyncH(5);
+    EE_PROTO(int (*)(int), TkRestartSyncH)(5);
     if (!(e < 8)) {
         BREAK();
     }
@@ -360,7 +358,7 @@ void yiObjReadCallback(CdReadRequest *req)
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    _int_TkRestartSyncH(5);
+    TkRestartSyncH(5);
     h = yiMapGetSection(p, 10);
     if (h != 0) {
         g_YiRenderWork.particleData = h;
@@ -368,34 +366,34 @@ void yiObjReadCallback(CdReadRequest *req)
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    _int_TkRestartSyncH(5);
+    TkRestartSyncH(5);
     h = yiMapGetSection(p, 12);
     if (h != 0) {
         Yn_FpSetData(h);
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    _int_TkRestartSyncH(5);
+    TkRestartSyncH(5);
     h = yiMapGetSection(p, 11);
     if (h != 0) {
         Yn_GuideMapSetData(h);
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    _int_TkRestartSyncH(5);
+    TkRestartSyncH(5);
     g_YiRenderWork.w67F20 |= 0x11;
     if (MsBattleGetMapCircleOn()) {
         g_YiRenderWork.w67F24 = 0xFFFFFFFF;
     } else {
         g_YiRenderWork.w67F24 = 0xFFFFFFF7;
     }
-    ((int (*)(void *))yiAnimAttachDefault)(&g_YiRenderWork);
+    EE_PROTO(int (*)(void *), yiAnimAttachDefault)(&g_YiRenderWork);
     g_YiRenderWork.w67F48 = req->user.model.index;
     g_YiRenderWork.w67F20 &= 0xFFFFFFDF;
     g_YiRenderWork.w67F20 &= 0xFFFFFF7F;
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    _int_TkRestartSyncH(5);
+    TkRestartSyncH(5);
     for (i = 0; i < n; i++) {
     }
 }
@@ -450,7 +448,7 @@ int yiObjReadNB(int id, int n, int c)
         vt->f10(id);
         return vt->readFile(file, buf, yiObjReadCallback, &req);
     }
-    /* DEBT(TYPE): no return value when already loaded */
+    HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */
 }
 
 int yiTexReadNB(int id, int n)
@@ -479,7 +477,7 @@ int yiTexReadNB(int id, int n)
         vt->f10(id);
         return vt->readFile(file, buf, yiTexReadCallback, &req.args);
     }
-    /* DEBT(TYPE): no return value here, as in the original (v0 is whatever yiClearLoadedObjTexIds left) */
+    HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */
 }
 
 int yiFieldTexReadNB(int a) {
@@ -500,7 +498,7 @@ int yiFieldObjReadNB(int a, int b)
 
 int yiBattleObjReadNB(int a, int b)
 {
-    int r; /* never set; the original returns whatever is in s0 */
+    int r HOST_ONLY(= 0); /* never set; the original returns whatever is in s0 */
 
     yiObjReadNB(0x1A, a, b);
     g_YiRenderWork.w67F20 |= 0x1000;
@@ -880,7 +878,7 @@ int yiRectToOMD_maketex_old(struct YiMesh1854D8 *mesh, float *min, float *max, u
     return yiPacketConvToOMD_DRAWACC(&g_YiRenderWork, mesh, min, max, 0x100, frame, scissor, scale);
 }
 
-typedef struct {
+typedef struct YiVec4 {
     float v[4];
 } YiVec4;
 
@@ -1075,11 +1073,12 @@ int yiAttachAnimDObj(int a, int b, int c) {
     return yiKeyFrame_attachDObj(&g_YiRenderWork, a, b, c);
 }
 
-int yiDisposeAnimDObj(int a, int b) {
+void yiDisposeAnimDObj(int a, int b) {
     if (b < 0) {
-        return yiAnimDetachAll(&g_YiRenderWork, a, b);
+        EE_PROTO(int (*)(void *, int, int), yiAnimDetachAll)(&g_YiRenderWork, a, b);
+    } else {
+        EE_PROTO(int (*)(void *, int, int), yiAnimDetach)(&g_YiRenderWork, a, b);
     }
-    return yiAnimDetach(&g_YiRenderWork, a, b);
 }
 
 u32 yiGetDObjStatus(u32 i) {
@@ -1295,7 +1294,7 @@ void yiPushRenderState(void)
     }
 }
 
-int yiPopRenderState(void)
+void yiPopRenderState(void)
 {
     int i;
 

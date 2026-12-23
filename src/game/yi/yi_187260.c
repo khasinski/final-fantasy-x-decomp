@@ -1,12 +1,10 @@
 /* tu_134 0x187260-0x188d98: low; ~yiAnimInfo_init (config/tu_map.tsv) */
-#define yiKeyFrame_attachChrDObj _hdr_yiKeyFrame_attachChrDObj
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
-#undef yiKeyFrame_attachChrDObj
 
 void yiHermiteVec4(float t, float *p0, float *p1, float *m0, float *m1, float *out) {
     float t2 = t * t;
@@ -108,7 +106,7 @@ void yiAnimInfo_init(YiAnimInfo *info) {
     i = 63;
     entry = info->entries;
 
-    g_YiUseVCount = ((int (*)(void))Sg_GetKeepFps)(); /* DEBT(TYPE): compiled against an int-returning prototype */
+    g_YiUseVCount = EE_PROTO(int (*)(void), Sg_GetKeepFps)(); /* DEBT(TYPE): compiled against an int-returning prototype */
     info->activeCount = 0;
     do {
         i--;
@@ -322,6 +320,7 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
         BREAK();
         return 0;
     }
+    NO_RESULT;
 }
 
 int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
@@ -362,6 +361,7 @@ int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
         BREAK();
         return 0;
     }
+    NO_RESULT;
 }
 
 int yiKeyFrame_attachChrDObj(void *arg0, int id, sptr a, int b)
@@ -406,13 +406,14 @@ int yiKeyFrame_attachChrDObj(void *arg0, int id, sptr a, int b)
         BREAK();
         return 0;
     }
+    NO_RESULT;
 }
 
-int yiAnimDetachAll(void *p, int id, int unused) { /* DEBT(TYPE): funcs.h declares int and a third argument the body ignores */
+void yiAnimDetachAll(void *p, int id, int unused) {
     YiAnimSysFull *t = p;
     u32 seen = 0;
     int i;
-    int u;
+    int u HOST_ONLY(= 0); /* never set: the times of a removed entry are not used */
     for (i = 0; i < 0x40; i++) {
         if ((t->anim.entries[i].flags & 1) != 0) {
             if (t->anim.entries[i].targetId == id) {
@@ -432,11 +433,11 @@ int yiAnimDetachAll(void *p, int id, int unused) { /* DEBT(TYPE): funcs.h declar
     }
 }
 
-int yiAnimDetach(void *p, int id, int id2) { /* DEBT(TYPE): funcs.h declares int; the body leaves v0 undefined */
+void yiAnimDetach(void *p, int id, int id2) {
     YiAnimSysFull *t = p;
     u32 seen = 0;
     int i;
-    int u;
+    int u HOST_ONLY(= 0); /* never set: the times of a removed entry are not used */
     for (i = 0; i < 0x40; i++) {
         if ((t->anim.entries[i].flags & 1) != 0) {
             if (t->anim.entries[i].targetId == id && t->anim.entries[i].type == id2) {
@@ -550,7 +551,6 @@ void yiKeyFrame_main(YiAnimSysFull *s, YiAnimEnt *e, u32 t)
     }
 }
 
-void sceVu0TransMatrix(void *d, void *a, void *b);
 
 void yiAnim_UpdateAll(void *arg0)
 {

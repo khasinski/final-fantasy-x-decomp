@@ -71,6 +71,7 @@ s32 yiHighestBit16(s32 arg0) {
         __asm__("" :  : "r"(var_2));
         var_3 = var_2;
     } while (var_3 < 0x10);
+    HOST_ONLY(ret = var_5;)
     return ret;
 }
 
@@ -83,7 +84,6 @@ typedef struct YiMat4 { /* DEBT(TYPE): 8-byte aligned 4x4 matrix (copied with ld
 } __attribute__((aligned(8))) YiMat4;
 
 extern const YiVec4 g_YiScreffFadeLinePointInit;
-void sceVu0InversMatrix(void *dst, void *src);
 
 float yiScreff_CalcFadeLine(Sys597F00 *s) {
     YiMat4 m;

@@ -10,9 +10,8 @@
 /* DEBT(TYPE): Map mode 4 passes promoted doubles to an integer entry.
  * Hue reaches mtc1 as a word and blend is spilled with sw/lw. The other
  * two registers pass through intact to 64-bit stores in op_hsv_to_rgba. */
-void op_map_hsv(void *, const void *, int, double, double, double, double);
 void yiPalette_TransformAll(Sys597F00 *sys);
-int yiColor_TransformMulAdd(u32 *dst, u32 *src, const float *mul, const float *add, int n);
+void yiColor_TransformMulAdd(u32 *dst, u32 *src, const float *mul, const float *add, int n);
 
 void yiPalette_Update(void *arg)
 {
@@ -30,7 +29,7 @@ void yiPalette_Update(void *arg)
 
         do {
             i--;
-            op_map_hsv(dst, src, YI_PALETTE_COLORS,
+            EE_PROTO(void (*)(void *, const void *, int, double, double, double, double), op_map_hsv)(dst, src, YI_PALETTE_COLORS,
                 HSV_PARAMS[0], HSV_PARAMS[1], HSV_PARAMS[2], HSV_PARAMS[3]);
             src += sizeof(YiPaletteRow);
             dst += sizeof(YiPaletteRow);
@@ -390,7 +389,7 @@ extern const YiMat48 g_YiColorYiqToRgbMatrix;
 extern const YiMat48 g_YiColorRgbToYiqMatrixTransposed;
 extern const YiMat48 g_YiColorYiqToRgbMatrixTransposed;
 
-int yiColor_TransformMulAdd(u32 *dst_p, u32 *src_p, const float *mul_p, const float *add_p, int n)
+void yiColor_TransformMulAdd(u32 *dst_p, u32 *src_p, const float *mul_p, const float *add_p, int n)
 {
     volatile s32 tmp[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     u8 pad10[0x10];
@@ -474,7 +473,7 @@ typedef struct {
 
 extern YiConst16 g_YiColorContrastVuConsts;
 
-int yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
+void yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
 {
     s32 tmp[4][4];
     u8 pad[0x10];
@@ -562,7 +561,7 @@ void yiPalette_TransformAll(Sys597F00 *sys)
     }
 }
 
-int yiColor_ScaleContrast(void *dst, void *src, int n, float scale);
+void yiColor_ScaleContrast(void *dst, void *src, int n, float scale);
 
 int yiPalette_ApplyFadeContrast(Sys597F00 *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
 {
@@ -600,7 +599,7 @@ int yiPalette_ApplyFadeContrast(Sys597F00 *ctx) /* DEBT(TYPE): declared int with
         }
         if (cnt > 0) {
             a[0] = ctx->ent[ctx->images[i].fadeIndex].fadeScale;
-            yiColor_ScaleContrast(buf, ctx->images[i].clutData, cnt, a[0]);
+            EE_PROTO(int (*)(void *, void *, int, float), yiColor_ScaleContrast)(buf, ctx->images[i].clutData, cnt, a[0]);
             switch (ctx->images[i].psm) {
             case 0x14:
             case 0x24:
@@ -614,4 +613,5 @@ int yiPalette_ApplyFadeContrast(Sys597F00 *ctx) /* DEBT(TYPE): declared int with
             }
         }
     }
+    NO_RESULT;
 }

@@ -1,20 +1,10 @@
 /* tu_130 0x17dc98-0x180618: low; ~yiImage (config/tu_map.tsv) */
-#define yiImage_AllocVram _hdr_yiImage_AllocVram
-#define yiImageVramAlloc _hdr_yiImageVramAlloc
-#define yiImage_dumpall _hdr_yiImage_dumpall
-#define func_00180370 _hdr_func_00180370
-#define func_00180520 _hdr_func_00180520
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
-#undef yiImage_AllocVram
-#undef yiImageVramAlloc
-#undef yiImage_dumpall
-#undef func_00180370
-#undef func_00180520
 
 void yiImage_GSSInit(int a, int mode)
 {
@@ -49,8 +39,9 @@ void yiImage_GSSInit(int a, int mode)
     g_YiPsmt4PageCache = 0xFFFFFFFF;
 }
 
-u32 yiImage_AllocVram(s32 size, s32 fmt)
+u32 yiImage_AllocVram(u32 bytes, s32 fmt)
 {
+    s32 size = bytes;
     s32 n = (size + 0x3F) / 64;
 
     size = n << 6;
@@ -211,6 +202,7 @@ int yiImageVramAlloc(Q3Res *r) {
         r->bp = yiImage_AllocVram(0x10000, 0);
         break;
     }
+    NO_RESULT;
 }
 
 extern u8 g_YiLastAreaPsmt4Flag;
@@ -250,6 +242,7 @@ int yiImageTakeLastPage(Q3Res *a, YiImage *b) {
         }
         return 0;
     }
+    HOST_ONLY(return 1;) /* the caller tests $v0, which holds the page address: not zero */
 }
 
 void yiImage_SetClutRange(s32 arg0, s32 arg1) {
@@ -308,6 +301,7 @@ int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
     FlushCache(0);
     func_002DA610(0, 0);
     sceGsExecLoadImage(buf, clut);
+    NO_RESULT;
 }
 
 u32 yiImage_GetClutNext(void) {
@@ -323,6 +317,7 @@ int yiImage_GSmallocclut(int n) {
     } else {
         return p;
     }
+    HOST_ONLY(return p;) /* not set in the original */
 }
 
 void yiImage_ResetEntry(YiImage *o) {
@@ -625,6 +620,7 @@ int yiImage_dumpall(Sys597F00 *s) {
             func_002EF240(g_YiImageDumpTotalFmt, (double)(pct * 100.0f));
         }
     }
+    NO_RESULT;
 }
 
 extern char g_YiImageHostPathFmt[];
@@ -745,7 +741,7 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
     YiTimColor clutBuf[0x100];
     YiTimRgba tmp[8];
     int fd;
-    int clutSize;
+    int clutSize HOST_ONLY(= 0); /* not set in the original when the file has no palette */
     int allocSize;
     int imgSize;
     int i;
@@ -894,6 +890,7 @@ int yiImage_DuplicatePixelPairs(Sys597F00 *s, YiImage *img)
         }
         break;
     }
+    NO_RESULT;
 }
 
 void func_00180370(void)
@@ -902,7 +899,7 @@ void func_00180370(void)
 
 void *yiMalloc(int size);
 
-int yiImage_PackHalfWidth(Sys597F00 *s, YiImage *img)
+void yiImage_PackHalfWidth(Sys597F00 *s, YiImage *img)
 {
     u8 *p;
     u8 *dst;
@@ -972,4 +969,5 @@ int yiImage_UploadByRefCount(Sys597F00 *s)
         }
         yiImage_readonlyTIM1(s, &s->images[best_idx]);
     }
+    NO_RESULT;
 }

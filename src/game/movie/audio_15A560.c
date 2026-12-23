@@ -147,7 +147,6 @@ typedef struct {
 } __attribute__((aligned(8))) AudioDmaCtx;
 
 int SqsStraightStreamingDataEnableStatus(void);
-void SndDataSendSync(int);
 
 void audioDma(s16 *buf, void *sub, S58FE54 *s0)
 {
@@ -302,7 +301,6 @@ void AudioMixHalves(s16 *buf, void *sub, S58FE54 *s)
     audioDma(buf, sub, s);
 }
 
-int func_002EF240(char *fmt, ...); /* newlib printf, as declared in ffx/t2.h */
 
 /* Sign-extends the 7-bit value of a delta byte.
    DEBT(ORDER): the do/while (0) is needed. Its loop notes keep the index increment behind the shifts in the
@@ -413,7 +411,7 @@ void null_ac3_data_ten(int frames, S58FE54 *s0)
         if (SqsStraightStreamingDataEnableStatus() != 0) {
             SndDataSendStraightStream_sub(pcm, ac3, 0, s->w50720, s0);
             i++;
-            ((int (*)(int))SndDataSendSync)(1);
+            SndDataSendSync(1);
             s->w50720++;
         }
         alreadyStarted_inc(s0);

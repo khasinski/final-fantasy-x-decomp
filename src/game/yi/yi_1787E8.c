@@ -152,6 +152,7 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
             x += 8;
         }
     }
+    NO_RESULT;
 }
 
 extern const u8 g_YiAsciiFont8x16[];
@@ -366,7 +367,9 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   func_002EF240(g_YiAssertBannerStr);
   func_002EF240(g_YiAssertFileFmt, file);
   func_002EF240(g_YiAssertMsgBeginStr);
+  HOST_ONLY(va_start(ap, fmt);)
   vprintf(fmt, ap); /* original bug: ap is used before va_start */
+  HOST_ONLY(va_end(ap);)
   func_002EF240(g_YiAssertMsgEndStr);
   for (i = 0x77; i >= 0; i--)
   {

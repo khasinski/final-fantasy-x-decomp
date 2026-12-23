@@ -1,11 +1,9 @@
 /* tu_136 0x18aa10-0x18b680: low; ~yiClutAlloc (config/tu_map.tsv) */
-#define yiClutAlloc_get256 _hdr_yiClutAlloc_get256
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/yi_snd_req.h"
-#undef yiClutAlloc_get256
 
 extern s32 g_YiClutAllocBase;
 extern s32 g_YiClutAllocNext;
@@ -171,6 +169,7 @@ int yiClutAlloc_ReadbackAllToPacket(R2Sys460 *o, int count, int mode) /* DEBT(TY
             sceGsExecStoreImage(&tag, o->rec[i].q);
         }
     }
+    NO_RESULT;
 }
 
 void yiClutAlloc_UploadAll(u8 *dst, int count, int mode)

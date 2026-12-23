@@ -1,9 +1,4 @@
 /* tu_101 0x157798-0x15a560: low; ~movie (config/tu_map.tsv) */
-#define MovieDrawMemFrame _hdr_MovieDrawMemFrame
-#define MovieSetDolbyFromSaveOption _hdr_MovieSetDolbyFromSaveOption
-#define MovieStopAndRelease _hdr_MovieStopAndRelease
-#define Sg_SetDispMode _hdr_Sg_SetDispMode
-#define MovieBuildFramePacket _hdr_MovieBuildFramePacket
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/atel_rumble.h"
@@ -15,18 +10,11 @@
 #include "ffx/cd_hdd_install.h"
 #include "ffx/movie_work.h"
 #include "ffx/chr_motion_names.h"
-#undef MovieBuildFramePacket
-#undef Sg_SetDispMode
-#undef MovieStopAndRelease
-#undef MovieSetDolbyFromSaveOption
-#undef MovieDrawMemFrame
 
 /* DEBT(TYPE): Both resets clear six GPRs. The disabled camera ignores the missing f12 value. */
-void MsSetCameraMatrix(int a, int b, int c, int d, int e, int f);
 
 
 /* DEBT(TYPE): movie calls clear a1. The single-argument startup call leaves a1 untouched. */
-void Sg_SetDispMode(int v, int unused);
 
 u8 *MovieGetBuildDateString(void)
 {
@@ -116,7 +104,6 @@ int read_err_disp_check(void);
 void func_20700F8(void);
 void ChrMovie_MainIfActive(void);
 void func_20728C0(void);
-int Sg_GetCurExecFrames(void);
 
 void MovieMainUpdate(void)
 {
@@ -162,7 +149,7 @@ void MovieMainUpdate(void)
                 set_movie_matrix_sub(g_MovieWork);
                 g_MovieCameraMatrixActive = 1;
             }
-            Sg_SetDispMode(g_MovieDispMode, 0);
+            SET_DISP_MODE(g_MovieDispMode);
             if (g_MovieDispMode == 0 && g_MovieWork->w506DC != 0) {
                 Sg_DrawSetClearIgnore(1);
                 Sg_DrawSetClearIgnoreZ(1);
@@ -401,7 +388,6 @@ void MovieBuildFramePacket(MovGifQword *p, u32 tbp0, int x, int y, int w, int h,
     p[12].w.w0 = 0x70000000;
 }
 
-void FileReadMain(void);
 
 void MovieDrawMemFrame(void) {
     s32 mode = g_MovieMode;
@@ -473,7 +459,7 @@ void MovieEndMessageAndCamera(void)
         }
     }
     if (g_MovieCameraMatrixActive != 0) {
-        MsSetCameraMatrix(0, 0, 0, 0, 0, 0);
+        EE_PROTO(void (*)(int, int, int, int, int, int), MsSetCameraMatrix)(0, 0, 0, 0, 0, 0);
         g_MovieCameraMatrixActive = 0;
     }
 }
@@ -484,7 +470,7 @@ void MovieResetCameraMatrix(void)
         if (g_MovieWork != 0) {
             g_MovieWork->b5076D = 0;
         }
-        MsSetCameraMatrix(0, 0, 0, 0, 0, 0);
+        EE_PROTO(void (*)(int, int, int, int, int, int), MsSetCameraMatrix)(0, 0, 0, 0, 0, 0);
         g_MovieCameraMatrixActive = 0;
     }
 }
@@ -618,7 +604,7 @@ int Native_b004_MovieClose_Poll(void)
         g_MovieWork->b50772 = 0;
         switch (g_MovieCloseStep) {
         case 0:
-            ((int (*)(void *, int))audioStop)(g_MovieWork, 0);
+            EE_PROTO(int (*)(void *, int), audioStop)((void *)g_MovieWork EE_ONLY(, 0));
             g_MovieCloseStep = 1;
             /* fallthrough */
         case 1:
@@ -641,7 +627,7 @@ int Native_b004_MovieClose_Poll(void)
                 if (syncStrCheck(g_MovieWork) != 0) {
                     break;
                 }
-                ((int (*)(int))func_206C630)(g_MovieWork->w50544);
+                EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->w50544);
                 g_MovieCloseStep = 40;
                 goto step40; /* DEBT(GOTO): structured if/loop likely original */
             case 10:
@@ -649,7 +635,7 @@ int Native_b004_MovieClose_Poll(void)
             if (syncStrCheckPC_HDD(g_MovieWork) != 0) {
                 break;
             }
-            ((int (*)(int))func_206C630)(g_MovieWork->w50544);
+            EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->w50544);
             g_MovieCloseStep = 40;
             goto step40; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 30:
@@ -684,12 +670,12 @@ int Native_b004_MovieClose_Poll(void)
                 /* fallthrough */
             case 100:
             }
-            ((void (*)(s32 *))Sg_GetDBuffDC)(&dc);
+            EE_PROTO(void (*)(s32 *), Sg_GetDBuffDC)(&dc);
             if (!(dc & 1)) {
                 break;
             }
             if (g_MovieDispMode != 0) {
-                Sg_SetDispMode(0, 0);
+                SET_DISP_MODE(0);
                 g_MovieDispMode = 0;
             }
             MovieEndMessageAndCamera();
@@ -725,7 +711,7 @@ void MovieStopAndRelease(void)
         g_MovieWork->b50772 = 0;
         mpegstrendsub(g_MovieWork, 0);
         if (g_MovieDispMode != 0) {
-            Sg_SetDispMode(0, 0);
+            SET_DISP_MODE(0);
             g_MovieDispMode = 0;
             MovieEndMessageAndCamera();
             MovieReleaseTaskAndWork();
@@ -1304,7 +1290,7 @@ int MovieCheckEndAndRelease(void)
         }
         if (g_MovieWork->w505C0 & 0x8000) {
             if (g_MovieDispMode != 0) {
-                Sg_SetDispMode(0, 0);
+                SET_DISP_MODE(0);
                 g_MovieDispMode = 0;
                 MovieEndMessageAndCamera();
                 MovieReleaseTaskAndWork();
@@ -1370,7 +1356,7 @@ int Native_b001_MovieWait_Poll(int a, int *p)
             if (g_MovieWork->w505C0 & 0x8000) {
                 *p = 1;
                 if (g_MovieDispMode != 0) {
-                    Sg_SetDispMode(0, 0);
+                    SET_DISP_MODE(0);
                     g_MovieDispMode = 0;
                 }
                 MovieEndMessageAndCamera();
