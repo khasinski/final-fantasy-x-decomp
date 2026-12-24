@@ -158,8 +158,12 @@ void SndKickFoot(int a, int b, int c, int d);
 
 int Ch_EnableSetTexture(int v);
 
-/* DEBT(CAST): raw byte base of the record returned by TkGetSaveEventAddress (offsets are script-supplied) */
-#define REC124828_BASE() ((char *)TkGetSaveEventAddress())
+/* ATEL natives C047..C04E take a byte offset from the script stack.
+ * The opcode selects the field width and whether the value is a float. */
+static inline void *atelSaveEventField(int byteOffset)
+{
+    return (u8 *)TkGetSaveEventAddress() + byteOffset;
+}
 void MovieStopAndRelease(void);
 
 void TOSetAlbhedFlg(int v);
