@@ -61,15 +61,13 @@ static __inline__ void call_chr_get_yaw16_to_pos(EgoChr *target, EgoInt4 *angles
 
 void tail_scene_task(EgoTaskCall *ctx)
 {
-    /* DEBT(REG): Keep effect in $s6 across the state machine. */
-    register Effect *effect __asm__("$22") = ctx->context;
+    Effect *effect = ctx->context;
     EgoTgts *tgts = &D_01B00A20;
     EgoIVec *rots = g_target_part_rots;
     EgoVec *poss = D_01B01180;
     EgoVec *scls = g_target_part_scales;
     EgoStdMat *mats = g_target_part_mats;
     EgoNdPart *parts = g_target_parts;
-    EgoNdPart *casterPart = &g_caster_part;
     EgoIVec *spinRot = &g_caster_rot - 1; /* D_01B00F60 (adjacent before g_caster_rot) */
     float *mA0 = &D_01B012A0[0].mA0[0].x;
     Vector direction;
@@ -103,6 +101,7 @@ retry:
             EgoVec *vec = &g_caster_ground_pos[1];
             EgoChr *chr = &g_caster_ego_chr;
             EgoVec *scl;
+            EgoNdPart *casterPart = &g_caster_part;
             ego_ivec_init(&g_caster_rot, &g_scene_root);
             ego_chr_get_yaw16(chr, &g_caster_rot.v);
             scl = &vec[1];

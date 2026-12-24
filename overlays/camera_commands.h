@@ -61,12 +61,17 @@ typedef struct {
     u32 set;
 } CameraFlag;
 
-/* Mode selects the camera's interpolation behavior. Both callbacks traverse all three axes. */
+/* Mode selects the camera's interpolation behavior (enum type, distinct from s32 angles). Both callbacks traverse all three axes. */
+enum CameraOrbitMode {
+    CAMERA_ORBIT_START = 0,
+    CAMERA_ORBIT_CHANGE = 1
+};
+
 typedef struct {
     void *object;
     const s32 *angles;
     const float *rates;
-    s32 mode;
+    enum CameraOrbitMode mode;
 } CameraAngularAxes;
 
 typedef struct {
