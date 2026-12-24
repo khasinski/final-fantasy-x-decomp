@@ -131,21 +131,21 @@ void *TOAddPktBaseMesFontLClutRGBA(void *list, int a, void *b, int c, int d, int
 void *TOAddPktBaseMesFontLClutRGBA_copy(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 int _TOOpenMessageNoWaitNormal(TOMsgWindow *m);
 void TODapsString(char *s);
-void TOBtlSetLimitTimerDuration(float f);
+void TOBtlSetLimitTimerDuration(float seconds);
 
 float TOEaseOutSquare(int step, int count);
 void TOSetMessageArea(int i, int x, int y, int w, int h);
 void TOSetWindowRect(int i, int x, int y, int w, int h);
 int TOGetInternationalBaseDicType(void);
 u16 *MenuScene_TrackJump(u16 *pc, MenuTrack *track, u8 *root, int position, s32 *commands, int savePrevious);
-void TOBtlSetTargetCallback(BattleMenuWindow *o);
+void TOBtlSetTargetCallback(BattleMenuWindow *window);
 int TOWaitBtlWinStart(BattleMenuWindow *window);
 void TOBtlInitSimpleHelpMes(int index);
 void TOMkpButtonIconCode(u8 *s, int b, int c);
 int TOIsMessageStatus3Pressed(int a);
 
 int TOOpenBtlWinTarget(BattleMenuWindow *window);
-int TOWaitBtlWinMain(BattleMenuWindow *o);
+int TOWaitBtlWinMain(BattleMenuWindow *window);
 
 extern int g_TODrawFbp;
 
@@ -233,7 +233,7 @@ void TOSeqClearSlots(void);
 void TOSeqInitParam(void);
 int TOControlMessage(int i);
 
-u16 *TOGetSaveWindow(int a, int b, s32 *out);
+u16 *TOGetSaveWindow(int chr, int kind, s32 *out);
 void TOSeqInitScene(int bank);
 
 #include "ffx/varargs.h"
@@ -255,8 +255,8 @@ extern char g_TOFmtDecimal[];
 void *TOAdpFontMCode(void *list, u8 *s, int x, int y, int a, int b, int c, int d, int e);
 void *TODrawFont3d80Glyph(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
 
-void TOBtlSetLibraWindowParam(int v);
-void TOBtlDrawChangeSeqAnm0(int a, int b, int c);
+void TOBtlSetLibraWindowParam(int chr);
+void TOBtlDrawChangeSeqAnm0(int chr, int x, int y);
 void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style);
 void TONumberFontString(const char *text, u8 *out);
 extern char g_TOSeqPrimMesTestStr[];
@@ -325,7 +325,7 @@ typedef struct BattleTargetSelection {
 extern BattleTargetSelection toTarget __attribute__((aligned(8)));
 extern BattleTargetSelection g_TOBtlSavedTargetSelection __attribute__((aligned(8)));
 extern s8 g_BtlActionDepth;
-int TOCheckBtlCommandTarget(int a, int b);
+int TOCheckBtlCommandTarget(int owner, int commandId);
 void *TOAdpShapePair(void *list, int a, int b, int c, int d, int e, u32 f, u32 g);
 void *TOAdpMenuSheetCell(void *list, int cell, int x, int y, u32 color);
 extern s32 g_TOSwapEnvMenuState;

@@ -67,7 +67,7 @@ extern s32 g_TkMenuConfigEnglish;
 extern Task *g_TkMenuConfigWindows;
 void MenuConfig_CursorNext(void);
 int TOSwapInternationalEnvExecNonBlock(void);
-void TOSwapInternationalEnvInitMenu(int a);
+void TOSwapInternationalEnvInitMenu(int english);
 int TOSwapInternationalEnvExecMenu(void);
 void TOClearAllEntries(void);
 

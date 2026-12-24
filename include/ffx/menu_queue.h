@@ -18,7 +18,9 @@ typedef struct MenuMacroArg {
 extern MenuMacroArg *g_TOMacroCmds[][32];
 
 /* Pad state of the menus, 0x40 bytes: TOGetPadStatus and TOMenuGetPadStatus fill it. The words at 0x12..0x1C are also
-   g_TOMenuPadHold, g_TOMenuPadTrigger, g_TOMenuPadRepeat and g_TOMenuPadHold2 to g_TOMenuPadRepeat2. */
+   g_TOMenuPadHold, g_TOMenuPadTrigger, g_TOMenuPadRepeat and g_TOMenuPadHold2 to g_TOMenuPadRepeat2.
+   The bits are those of op_pad.h, with one exception: for all languages but Japanese Pad_ReadCurrDevice exchanges circle
+   and cross of the first pad, so OP_PAD_CIRCLE is always the button that confirms and OP_PAD_CROSS the one that cancels. */
 typedef struct PadBlock {
     /* 0x00 */ s8 scanRequest; /* set after each drawn frame, cleared by TOGetPadStatus */
     /* 0x01 */ s8 b1;
@@ -447,7 +449,7 @@ extern LimitTimerState g_TOBtlLimitTimer;
 
 void TOInitPadData(void);
 
-void TOSetExeMessageWindowArea(int a);
+void TOSetExeMessageWindowArea(int area);
 
 extern s32 g_TOBtlWindowActive;
 
@@ -505,7 +507,7 @@ extern s32 g_TkBtlEndSpoilWeaponCursor[];
 extern u16 *g_BtlEndSaveWeaponList;
 
 
-void _TOBtlGetMainPad(BattleMenuWindow *wk);
+void _TOBtlGetMainPad(BattleMenuWindow *window);
 
 extern u32 g_TkBtlEndGilStep;
 

@@ -3,6 +3,7 @@
  * to the GS, and copies a frame buffer into a work buffer in VRAM, which a movie script command uses. */
 #include "common.h"
 #include "ffx/gs_regs.h"
+#include "ffx/gs_psm.h"
 #include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG */
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
@@ -13,7 +14,6 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 #include "op_vu0.h"
-
 
 /* Removes the callback with number id from a bank and closes the gap in the list of active ones. */
 void op_func_ot_free(u32 id, s32 bank)
@@ -41,19 +41,23 @@ void op_func_ot_free(u32 id, s32 bank)
     }
 }
 
-void op_func_before_ot_free(u32 id) {
+void op_func_before_ot_free(u32 id)
+{
     op_func_ot_free(id, OP_TIMED_BANK_0);
 }
 
-void op_func_after_ot3d_free(u32 id) {
+void op_func_after_ot3d_free(u32 id)
+{
     op_func_ot_free(id, OP_TIMED_BANK_1);
 }
 
-void op_func_before_wot_free(u32 id) {
+void op_func_before_wot_free(u32 id)
+{
     op_func_ot_free(id, OP_TIMED_BANK_2);
 }
 
-void op_func_final_free(u32 id) {
+void op_func_final_free(u32 id)
+{
     op_func_ot_free(id, OP_TIMED_BANK_3);
 }
 
@@ -162,135 +166,105 @@ void op_flash_path3_forced(int color, u8 blend, u8 fix)
     op_flash_path3(color, blend, fix);
 }
 
-void FlushCache(int);
+/* Packet of op_frame_draw_acc_path3: eight registers, one sprite, five registers as they were. */
+typedef struct OpFrameDrawPacket {
+    /* 0x000 */ u64 dmaTag;
+    /* 0x008 */ u64 dmaPad;
+    /* 0x010 */ struct { u64 tag, registers; } setupGif;
+    /* 0x020 */ GsAdPacket texflush;
+    /* 0x030 */ GsAdPacket clamp;
+    /* 0x040 */ GsAdPacket test;
+    /* 0x050 */ GsAdPacket frame;
+    /* 0x060 */ GsAdPacket tex0;
+    /* 0x070 */ GsAdPacket texa;
+    /* 0x080 */ struct { u32 abcd, fix, reg, pad; } alpha;
+    /* 0x090 */ GsAdPacket tex1;
+    /* 0x0A0 */ GsAdPacket scissor;
+    /* 0x0B0 */ struct { u64 tag, registers; } spriteGif;
+    /* 0x0C0 */ struct { u32 s, t; float q; u32 pad; } st0; /* s = t = 0 */
+    /* 0x0D0 */ u_long128 rgba;
+    /* 0x0E0 */ struct { u32 x, y, z, f; } xyz0;
+    /* 0x0F0 */ struct { float s, t, q; u32 pad; } st1;
+    /* 0x100 */ struct { u32 x, y, z, f; } xyz1;
+    /* 0x110 */ struct { u64 tag, registers; } restoreGif;
+    /* 0x120 */ u_long128 restoreTest;
+    /* 0x130 */ u_long128 restoreFrame;
+    /* 0x140 */ u_long128 restoreTex1;
+    /* 0x150 */ u_long128 restoreScissor;
+    /* 0x160 */ u_long128 restoreTexa;
+} OpFrameDrawPacket;
 
-typedef struct {
-    u64 dma_tag;      /* 0x00 */
-    u64 dma_pad;      /* 0x08 */
-    u64 gif0_lo;      /* 0x10 */
-    u64 gif0_hi;      /* 0x18 */
-    u64 texflush;     /* 0x20 */
-    u64 texflush_reg; /* 0x28 */
-    u64 clamp;        /* 0x30 */
-    u64 clamp_reg;    /* 0x38 */
-    u64 test;         /* 0x40 */
-    u64 test_reg;     /* 0x48 */
-    u64 frame;        /* 0x50 */
-    u64 frame_reg;    /* 0x58 */
-    u64 tex0;         /* 0x60 */
-    u64 tex0_reg;     /* 0x68 */
-    u64 texa;         /* 0x70 */
-    u64 texa_reg;     /* 0x78 */
-    u32 alpha_lo;     /* 0x80 */
-    u32 alpha_hi;     /* 0x84 */
-    u32 alpha_reg;    /* 0x88 */
-    u32 alpha_pad;    /* 0x8C */
-    u64 tex1;         /* 0x90 */
-    u64 tex1_reg;     /* 0x98 */
-    u64 scissor;      /* 0xA0 */
-    u64 scissor_reg;  /* 0xA8 */
-    u64 gif1_lo;      /* 0xB0 */
-    u64 gif1_hi;      /* 0xB8 */
-    u32 st0_s;        /* 0xC0 */
-    u32 st0_t;        /* 0xC4 */
-    float st0_q;      /* 0xC8 */
-    u32 st0_pad;      /* 0xCC */
-    u_long128 rgbaq;  /* 0xD0 */
-    u32 xyz0_x;       /* 0xE0 */
-    u32 xyz0_y;       /* 0xE4 */
-    u32 xyz0_z;       /* 0xE8 */
-    u32 xyz0_f;       /* 0xEC */
-    float st1_s;      /* 0xF0 */
-    float st1_t;      /* 0xF4 */
-    float st1_q;      /* 0xF8 */
-    u32 st1_pad;      /* 0xFC */
-    u32 xyz1_x;       /* 0x100 */
-    u32 xyz1_y;       /* 0x104 */
-    u32 xyz1_z;       /* 0x108 */
-    u32 xyz1_f;       /* 0x10C */
-    u64 gif2_lo;      /* 0x110 */
-    u64 gif2_hi;      /* 0x118 */
-    u_long128 gs6;    /* 0x120 */
-    u_long128 gs2;    /* 0x130 */
-    u_long128 gs7;    /* 0x140 */
-    u_long128 gs5;    /* 0x150 */
-    u_long128 gs8;    /* 0x160 */
-} Pkt2B3168;
-
-void op_frame_draw_acc_path3(int arg0)
+/* Draws a frame buffer (the one in use, or the other one) into the copy behind the two buffers. A script command of the movie library
+ * calls it. */
+void op_frame_draw_acc_path3(int otherBuffer)
 {
-    Pkt2B3168 pkt;
-    GsEnvPacket *gs;
-    u16 fbp;
-    u_long128 col;
-    u32 c;
+    OpFrameDrawPacket packet;
+    GsEnvPacket *env;
+    u16 frameBase;
 
     op_gs1_transfer();
-    gs = &g_GsEnvInitPacket;
-    fbp = gs->frame.ad.data & 0x1FF;
-    if (arg0 == 0) {
-        if (fbp != 0) {
-            fbp = 0xD00;
+    env = &g_GsEnvInitPacket;
+    frameBase = env->frame.ad.data & 0x1FF;
+    if (otherBuffer == 0) {
+        if (frameBase != 0) {
+            frameBase = OP_FRAME_BLOCKS;
         }
     } else {
-        if (fbp == 0) {
-            fbp = 0xD00;
+        if (frameBase == 0) {
+            frameBase = OP_FRAME_BLOCKS;
         } else {
-            fbp = 0;
+            frameBase = 0;
         }
     }
-    pkt.gif0_lo = 0x9000000000000001ULL;
-    pkt.gif0_hi = 0xEEEEEEEEEEULL;
-    pkt.texflush = 0ULL;
-    pkt.texflush_reg = 0x3FULL;
-    pkt.clamp = 0x5ULL;
-    pkt.clamp_reg = 0x8ULL;
-    pkt.test = 0x30003ULL;
-    pkt.test_reg = 0x47ULL;
-    pkt.frame = 0x00010A0800D0ULL;
-    pkt.frame_reg = 0x4CULL;
-    pkt.tex0 = 0x000264120000ULL | fbp;
-    pkt.tex0_reg = 0x6ULL;
-    pkt.texa = 0x80ULL;
-    pkt.texa_reg = 0x3BULL;
-    pkt.alpha_lo = 0x44;
-    pkt.alpha_hi = 0;
-    pkt.alpha_reg = 0x42;
-    pkt.tex1 = 0x1ULL;
-    pkt.tex1_reg = 0x14ULL;
-    pkt.scissor = 0x019F000001FF0000ULL;
-    pkt.scissor_reg = 0x40ULL;
-    pkt.gif1_lo = 0x502B400000000001ULL;
-    pkt.gif1_hi = 0x42412ULL;
-    pkt.st0_s = 0;
-    pkt.st0_t = 0;
-    pkt.st0_q = 1.0f;
-    pkt.st1_s = 1.0f;
-    pkt.st1_t = 0.8125f;
-    pkt.st1_q = 1.0f;
-    pkt.xyz0_x = 0x7000;
-    pkt.xyz0_y = 0x7300;
-    pkt.xyz0_z = 1;
-    pkt.xyz0_f = 0;
-    pkt.xyz1_x = 0x9000;
-    pkt.xyz1_y = 0x8D00;
-    pkt.xyz1_z = 1;
-    pkt.xyz1_f = 0;
-    c = 0x80808080;
-    MMI_EXPAND_U8X4(col, c);
-    pkt.rgbaq = col;
-    pkt.gif2_hi = 0xEEEEEEEEEEULL;
-    __asm__(""); /* DEBT(ORDER): without it other registers hold the constants of the packet */
-    pkt.gif2_lo = 0x5000000000008001ULL;
-    pkt.gs2 = gs->frame.quad;
-    pkt.gs6 = gs->test.quad;
-    pkt.gs7 = gs->tex1.quad;
-    pkt.gs5 = gs->scissor.quad;
-    pkt.gs8 = gs->texa.quad;
-    pkt.dma_tag = 0x70000016ULL;
-    pkt.dma_pad = 0ULL;
+    packet.setupGif.tag = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 9);
+    packet.setupGif.registers = 0xEEEEEEEEEEULL; /* A+D */
+    packet.texflush.data = 0ULL;
+    packet.texflush.reg = GS_REG_TEXFLUSH;
+    packet.clamp.data = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+    packet.clamp.reg = GS_REG_CLAMP_1;
+    packet.test.data = SCE_GS_SET_TEST(1, 1, 0, 0, 0, 0, 1, 1); /* everything passes */
+    packet.test.reg = GS_REG_TEST_1;
+    packet.frame.data = SCE_GS_SET_FRAME(OP_FRAME_COPY_BASE / GS_BLOCKS_PER_PAGE, 8, SCE_GS_PSMCT16S, 1);
+    packet.frame.reg = GS_REG_FRAME_1;
+    packet.tex0.data = SCE_GS_SET_TEX0(0, 8, SCE_GS_PSMCT24, 9, 9, 0, 0, 0, 0, 0, 0, 0) | frameBase;
+    packet.tex0.reg = GS_REG_TEX0_1;
+    packet.texa.data = 0x80ULL; /* alpha of all texels */
+    packet.texa.reg = GS_REG_TEXA;
+    packet.alpha.abcd = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0); /* source over destination */
+    packet.alpha.fix = 0;
+    packet.alpha.reg = GS_REG_ALPHA_1;
+    packet.tex1.data = SCE_GS_SET_TEX1(1, 0, 0, 0, 0, 0, 0); /* no filter */
+    packet.tex1.reg = GS_REG_TEX1_1;
+    packet.scissor.data = SCE_GS_SET_SCISSOR(0, 511, 0, 415);
+    packet.scissor.reg = GS_REG_SCISSOR_1;
+    packet.spriteGif.tag = SCE_GIF_SET_TAG(1, 0, 1, 0x56, 0, 5); /* sprite with TME and ABE */
+    packet.spriteGif.registers = 0x42412ULL; /* ST, RGBAQ, XYZF2, ST, XYZF2 */
+    packet.st0.s = 0;
+    packet.st0.t = 0;
+    packet.st0.q = 1.0f;
+    packet.st1.s = 1.0f;
+    packet.st1.t = 416.0f / 512.0f;
+    packet.st1.q = 1.0f;
+    packet.xyz0.x = 0x7000;
+    packet.xyz0.y = 0x7300;
+    packet.xyz0.z = 1;
+    packet.xyz0.f = 0;
+    packet.xyz1.x = 0x9000;
+    packet.xyz1.y = 0x8D00;
+    packet.xyz1.z = 1;
+    packet.xyz1.f = 0;
+    op_store_rgba_words(&packet.rgba, 0x80808080);
+    packet.restoreGif.registers = 0xEEEEEEEEEEULL;
+    packet.restoreGif.tag = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 5);
+    packet.restoreFrame = env->frame.quad;
+    packet.restoreTest = env->test.quad;
+    packet.restoreTex1 = env->tex1.quad;
+    packet.restoreScissor = env->scissor.quad;
+    packet.restoreTexa = env->texa.quad;
+    packet.dmaTag = DMA_TAG_END(sizeof(packet) / sizeof(Qword) - 1);
+    packet.dmaPad = 0ULL;
     sceGsSyncPath(0, 0);
     FlushCache(0);
-    sceDmaSend(g_OpDmaGif, &pkt);
+    sceDmaSend(g_OpDmaGif, &packet);
     sceGsSyncPath(0, 0);
 }

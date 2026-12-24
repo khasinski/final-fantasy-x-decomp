@@ -115,8 +115,8 @@ extern s16 g_TOMovieMessageX;
 extern s16 g_TOMovieMessageY;
 
 void TOApplyMacroCommandBaseType(int i);
-void TOSetMacroCommandBaseType(int r, int c, int v);
-void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v);
+void TOSetMacroCommandBaseType(int id, int index, int type);
+void TOSetMacroCommandNumber(int id, int index, MenuMacroValue value);
 extern u8 *g_BtlEndLegendText;
 
 /* icon tables copied to the stack by TOBtlDrawInfoWinElementLamp */
@@ -132,7 +132,7 @@ void TOFuncPadMessageInputValue(int id);
 extern V4Rgba4 g_TOFontNumberSymbolChars; /* replacement characters for '-', '.', '/' (TONumberFontString) */
 
 /* c_21D038 initialisers */
-void TOBtlInitTargetWork(int a, int b);
+void TOBtlInitTargetWork(int owner, int commandId);
 int TOBtlMakeTargetListBit(void);
 void TOBtlMakeTargetGroupBit(void);
 void TOBtlMakeTargetChrStatusBit(void);

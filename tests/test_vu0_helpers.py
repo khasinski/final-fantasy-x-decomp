@@ -401,6 +401,7 @@ CASES.update({
                          "T_SEL(OPP_ANM_ADD_LERP(a0), vu0m_anm_add_lerp(a0 + 0xC0, a0 + 0xD0)); T_STORE3(16, a2);"),
     "OPP_ANM_MATRIX": ("pppt", "T_LOAD(16, a2); T_SEL(OPP_ANM_MATRIX(a0, a1, a3), "
                        "vu0m_anm_matrix(a1 + 0x80, a1 + 0x40, a1 + 0x2C0, (float *)a3, T_H(a0, 0x3C), T_H(a0, 0xC)));"),
+    "op_store_rgba_words": ("pb", "int v; LOAD_WORD(v, 4, a1); op_store_rgba_words((u_long128 *)(a0 + 32), v);"),
     "MMI_EXPAND_U8X4": ("p", "T_SEL(u_long128 q; MMI_EXPAND_U8X4(q, 0x12F48056), u_long128 q; MMI_EXPAND_U8X4(q, 0x12F48056)); T_STOREQ(q, a0);"),
     "MIPS_CVT_W_S": ("Xf", "T_SEL(MIPS_CVT_W_S(a0, a1), a0 = vu0m_ftoi(a1));"),
     "VU0_UNIT_MATRIX_VF4": call("VU0_UNIT_MATRIX_VF4", "p"),
@@ -1462,7 +1463,7 @@ class Program:
                     ops.append(env[e])
                     outs.append(e)
                     continue
-                memory = re.fullmatch(r"\*\s*\(float \*\)\s*(\w+)", e) if m[1] == "m" else None
+                memory = re.fullmatch(r"\*\s*(?:\(float \*\)\s*)?(\w+)", e) if "m" in m[1] else None
                 if memory:
                     ops.append(list(env[memory[1]]))
                     continue
