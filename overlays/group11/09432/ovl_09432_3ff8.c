@@ -1,91 +1,70 @@
-#include "p6_overlay.h"
-#include "externs.h"
+#include "ego_spark.h"
 
-typedef struct {
-    u8 pad00[0x18];
-    u32 state;
-    int timer;
-    int w20;
-    float f24;
-    float f28;
-    EgoStdMat *p2C;
-} State3FF8;
-
-typedef struct {
-    u32 w00;
-    State3FF8 *st;
-} Ctx3FF8;
-
-
-void ego_rise_and_drift_task(Ctx3FF8 *a0)
+void ego_rise_and_drift_task(EgoTaskCall *call)
 {
-    State3FF8 *st = a0->st;
-    u32 arg0;
-    u32 arg1;
+    EgoRiseAndDrift *drift = call->context;
 
 top:
-    switch (st->state) {
+    switch (drift->state) {
     case 0:
-        st->state = 20;
+        drift->state = 20;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 20:
-        st->timer = 0x3C;
-        st->f24 = 7.0f;
-        st->state = 21;
+        drift->timer = 60;
+        drift->speed = 7.0f;
+        drift->state = 21;
     case 21:
-        st->f24 *= 0.8f;
-        st->p2C->n0->v.y += st->f24;
-        if (st->timer > 0) {
+        drift->speed *= 0.8f;
+        drift->transform->n0->v.y += drift->speed;
+        if (drift->timer > 0) {
             break;
         }
-        st->state = 10;
+        drift->state = 10;
         goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     case 10:
-        st->w20 = 0;
-        st->state = 11;
-        st->f24 = 0.0f;
-        st->f28 = 0.0f;
+        drift->spinSpeed = 0;
+        drift->state = 11;
+        drift->speed = 0.0f;
+        drift->riseSpeed = 0.0f;
     case 11:
-        st->f24 += 0.006f;
-        st->f28 += 0.003f;
-        st->w20 += 2;
-        st->p2C->n0->v.x -= st->f24;
-        st->p2C->n1->v.y += st->w20;
-        st->p2C->n0->v.y -= st->f28;
-        st->p2C->n0->v.z += st->f24;
-        if (st->w20 >= 0x80) {
-            st->timer = 0x50;
-            st->state++;
+        drift->speed += 0.006f;
+        drift->riseSpeed += 0.003f;
+        drift->spinSpeed += 2;
+        drift->transform->n0->v.x -= drift->speed;
+        drift->transform->n1->v.y += drift->spinSpeed;
+        drift->transform->n0->v.y -= drift->riseSpeed;
+        drift->transform->n0->v.z += drift->speed;
+        if (drift->spinSpeed >= 0x80) {
+            drift->timer = 80;
+            drift->state++;
         }
         break;
     case 12:
-        st->p2C->n0->v.x -= st->f24;
-        st->p2C->n1->v.y += st->w20;
-        st->p2C->n0->v.y -= st->f28;
-        st->p2C->n0->v.z += st->f24;
-        if (st->timer <= 0) {
-            st->timer = 0xF0;
-            st->state++;
+        drift->transform->n0->v.x -= drift->speed;
+        drift->transform->n1->v.y += drift->spinSpeed;
+        drift->transform->n0->v.y -= drift->riseSpeed;
+        drift->transform->n0->v.z += drift->speed;
+        if (drift->timer <= 0) {
+            drift->timer = 240;
+            drift->state++;
         }
         break;
     case 13:
-        st->w20 -= 4;
-        st->p2C->n1->v.y += st->w20;
-        if (st->w20 <= 0) {
-            st->state++;
+        drift->spinSpeed -= 4;
+        drift->transform->n1->v.y += drift->spinSpeed;
+        if (drift->spinSpeed <= 0) {
+            drift->state++;
         }
     case 14:
-        st->p2C->n0->v.x -= st->f24;
-        st->p2C->n0->v.y -= st->f28;
-        st->p2C->n0->v.z += st->f24;
+        drift->transform->n0->v.x -= drift->speed;
+        drift->transform->n0->v.y -= drift->riseSpeed;
+        drift->transform->n0->v.z += drift->speed;
         break;
     case 10000:
-        arg0 = a0->w00;
-        EgoListItm_unlink(&arg0);
-        arg1 = a0->w00;
-        EgoTask_free(&arg1);
-        st->state = 20000;
+        ego_task_unlink(call->task);
+        ego_task_free(call->task);
+        drift->state = 20000;
         break;
     }
-    st->timer--;
+    drift->timer--;
 }

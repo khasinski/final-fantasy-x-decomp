@@ -1,4 +1,5 @@
 #include "ego_objects.h"
+#include "ego_anc_bld.h"
 #include "ovl_resident.h"
 
 /* Scene in which the fiend appears. */
@@ -9,20 +10,12 @@ typedef struct SpawnScene {
     int timer;                  /* 0x28 */
 } SpawnScene;
 
-typedef struct {
-    u8 pad00[0x54];
-    void *p54;
-    void *p58;
-    u8 pad5C[0x08];
-    u32 w64;
-} Obj930;
-
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoIVec g_root_rot;           /* default rotation */
 extern EgoStdMat g_root_mat;         /* world */
 extern EgoNode g_scene_root;           /* parent of the transforms */
 extern EgoNode g_effect_root;           /* parent of the drawn objects */
-extern Obj930 g_anchored_billboards;
+extern EgoAncBld g_anchored_billboards;
 extern EgoChr g_spherimorph_ego_chr;
 extern EgoVec g_spawn_part_pos_scale[2];        /* position and scale */
 extern EgoStdMat g_spawn_part_mat;
@@ -51,15 +44,16 @@ static __inline__ int ego_chr_check_motion(EgoChr *chr)
     return m.result;
 }
 
-static __inline__ void anc_bld_init_source(Obj930 *anchor, EgoNode *parent, void *a2, u16 a3, u16 a4, EgoChr *chr)
+static __inline__ void ego_anc_bld_init_source(EgoAncBld *billboards, EgoNode *parent, SpriteParticle *storage,
+                                               u16 capacity, u16 stride, EgoChr *source)
 {
-    struct { Obj930 *anchor; EgoNode *parent; void *a2; u16 a3; u16 a4; EgoChr *chr; } m;
-    m.anchor = anchor;
+    EgoAncBldInit m;
+    m.object = billboards;
     m.parent = parent;
-    m.a2 = a2;
-    m.a3 = a3;
-    m.a4 = a4;
-    m.chr = chr;
+    m.storage = storage;
+    m.capacity = capacity;
+    m.stride = stride;
+    m.source = source;
     EgoAncBld_init_source(&m);
 }
 
@@ -119,11 +113,11 @@ top:
             break;
         }
         {
-            Obj930 *anchor = &g_anchored_billboards;
+            EgoAncBld *billboards = &g_anchored_billboards;
             EgoChr *chr = &g_spherimorph_ego_chr;
-            anc_bld_init_source(anchor, &g_effect_root, 0, 0, 0, chr);
-            anchor->p54 = op_oef2_a_get(g_effect_oef2, 9, 0);
-            anchor->p58 = op_oef2_a_get(g_effect_oef2, 9, 0);
+            ego_anc_bld_init_source(billboards, &g_effect_root, 0, 0, 0, chr);
+            billboards->anims[0] = op_oef2_a_get(g_effect_oef2, 9, 0);
+            billboards->anims[1] = op_oef2_a_get(g_effect_oef2, 9, 0);
         }
         scene->phase++;
         scene->timer = 0;
@@ -136,7 +130,7 @@ top:
         g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 1.0f;
         g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 1.0f;
         ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.01f, 1.0f);
-        g_anchored_billboards.w64 = 1;
+        g_anchored_billboards.finished = 1;
         scene->phase++;
         break;
 
