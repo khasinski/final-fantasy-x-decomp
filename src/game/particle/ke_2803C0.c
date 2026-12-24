@@ -165,7 +165,8 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     s->start = start;
     s->pkt = (KeQw *)start;
     s->stride = sizeof(KeThVtx);
-    /* DEBT(FAKE): the tag table is an operand of the original block that the block does not use */
+    /* The block does not use its last operand, but the original has it: 0x281060 sets $7 to the address of the table, and
+     * 0x2811C0 overwrites $7 unread.  Without the operand 9 instructions differ. */
     KE_STRIP_SETUP(a->camMtx, a->color, a->scale, a->texData, g_KeThGifTagTable);
     bp = a->bp;
     if (!(bp->flags & 0x1000)) {
@@ -1323,7 +1324,6 @@ typedef struct KeThWorkReset {
 extern double g_pppKeThAnglePi;
 extern double g_pppKeThAngleDegToRad;
 
-/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
 {
     u8 mat[0x40];
@@ -1394,6 +1394,7 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
         {
             double x = (double)(s32)ev->h54;
             double d;
+            /* DEBT(FAKE): the original loads the literals 3.141592654 and pi / 180 from its constant pool through $at */
             MIPS_LD_CONST_SPLIT(d, g_pppKeThAnglePi);
             x = dpmul(x, d);
             MIPS_LD_CONST_SPLIT(d, g_pppKeThAngleDegToRad);
@@ -2218,7 +2219,6 @@ extern double g_KeBornPtOriTimedPiRotX;
 double dpdiv(double a, double b);
 int dptoli(double a);
 
-/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
 {
     const ParticleOrientationKey *ev = &event->orientation;
@@ -2255,6 +2255,7 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     if (KeBornPtAtan2(&v, &ang) != 0) {
         double x = fptodp(ang * 32768.0f);
         double d;
+        /* DEBT(FAKE): the original loads the literal 3.141592654 from its constant pool through $at, here and below */
         MIPS_LD_CONST(d, g_KeBornPtOriTimedPiRotZ);
         rot[2] = dptoli(dpdiv(x, d));
     }

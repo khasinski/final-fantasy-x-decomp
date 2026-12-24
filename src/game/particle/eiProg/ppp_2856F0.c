@@ -125,7 +125,6 @@ float KeVu0Sqrt(float x);
 extern double g_KeDirAnglePiRotZ;
 extern double g_KeDirAnglePiRotX;
 
-/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
     Vec4 *direction;
     s32 *angles;
@@ -144,6 +143,7 @@ void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
             if (KeDirAtan2(&v, &out) != 0) {
                 double scaled = fptodp(out * 32768.0f);
                 double d;
+                /* DEBT(FAKE): the original loads the literal 3.141592654 from its constant pool through $at, here and below */
                 MIPS_LD_CONST(d, g_KeDirAnglePiRotZ);
                 angles[2] = dptoli(dpdiv(scaled, d));
             }
@@ -654,7 +654,7 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
             p = (OmdPrimH *)(ent + i);
             for (; i > 0; i--, ent++) {
                 /* DEBT(ORDER): the three u coordinates are read again into a, b, c after their first use (the
-                 * original has the raw loads plus register copies) */
+                 * original has the raw loads plus register copies; with one read 19 off) */
                 buf->f[0] = ent->st[2][0] - ent->st[1][0];
                 buf->f[4] = ent->st[0][0] - (a = ent->st[2][0]);
                 b = ent->st[1][0];
@@ -781,7 +781,7 @@ void pppKeMdlBmpCon2(void) {
  * without the inner one 2 (the first argument of the call is set two places too early), without both 19; `continue` and
  * a while loop with n-- at its end give the same 19.  Assumption, not proven: the original clip branches were part of
  * the asm text, where the compiler does not see them; our trial of that form did not match retail either. */
-#define KE_BMP_BARRIER() __asm__("") /* DEBT(ORDER): see above */
+#define KE_BMP_BARRIER() __asm__("") /* see above */
 
 extern s32 g_KeMdlBmpLastDbg;
 extern char g_KeMdlBmpDbgRuleMsg[], g_KeMdlBmpDbgPosAFmt[], g_KeMdlBmpDbgPosBFmt[], g_KeMdlBmpDbgPosCFmt[], g_KeMdlBmpDbgTexAFmt[], g_KeMdlBmpDbgTexBFmt[], g_KeMdlBmpDbgTexCFmt[];
@@ -790,7 +790,6 @@ void op_packet_add_ot_model(void *, s32, s32, s32);
 /* Draws the triangles of a bump-mapped model: for each triangle the vertices, colours, texture coordinates and
  * normals are unpacked into the work area, lit and projected on VU0 and written as one GS packet (0x390 bytes).  A
  * triangle with a vertex off screen is dropped (and, as in the original, the triangle and face pointers then stay). */
-/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-scheduled VU0 packet stages combine projection, lighting, stores and scalar constant loading. */
 void pppKeMdlBmpDraw(KeBmpReq *req)
 {
     OmdH *mdl = req->mdl;
