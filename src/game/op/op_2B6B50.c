@@ -1800,28 +1800,15 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
     spIdx = g_OpScratchStackIdx;
     {
         u8 **stack = g_OpScratchStack.cursor;
-        u8 *nextSpr;
         spr = stack[spIdx];
         spIdx++;
         g_OpScratchStackIdx = spIdx;
         spr2 = spr;
-        nextSpr = spr + 0x1800;
         reqBuf = &MODEL_RENDER(spr)->state.request;
-        __asm__("" : "+r"(reqBuf) : "r"(spr2), "r"(nextSpr)); /* DEBT(ORDER): move $s4, addiu $v1 before addiu $s6 */
-        stack[spIdx] = nextSpr;
+        stack[spIdx] = spr + 0x1800;
     }
 
-    {
-        u8 *reqPtr = (u8 *)reqArg;
-        OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
-        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
-        {
-            u8 *src4 = reqPtr + 0x40;
-            OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
-        }
-    }
+    opMdCopyRequest(reqBuf, (u8 *)reqArg);
     MMI_SQ_ZERO(0x1E0, spr2);
 
     {
@@ -1833,9 +1820,13 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
         }
     }
     {
-        u8 *normSrc = reqBuf->geometry.tables.normals;
-        if (normSrc == 0) {
+        void *table = reqBuf->geometry.tables.normals;
+        u8 *normSrc;
+
+        if (table == 0) {
             normSrc = (u8 *)omd + omd->na;
+        } else {
+            normSrc = table;
         }
         reqBuf->geometry.tables.normals = normSrc;
     }
