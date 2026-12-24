@@ -336,8 +336,6 @@ SECTIONS
         build/src/game/abm/ei_260A70.c.o(.text)
         build/src/game/abm/abm_265F78.c.o(.text)
         build/src/game/particle/particle_266A48.c.o(.text)
-        build/src/game/particle/particle_266A48_266EB8.c.o(.text)
-        build/src/game/particle/particle_266A48_266EE8.c.o(.text)
         build/src/game/particle/eiProg/ppp_266F10.c.o(.text)
         build/src/game/particle/eiProg/ppp_268680.c.o(.text)
         build/src/game/particle/eiProg/ppp_26A9A8.c.o(.text)
