@@ -2212,7 +2212,7 @@ void op_et_astatus_effect_change(Chr *key, int v)
     int i = opus_get_chr_status_index(key, 0, 0);
     int id;
     int e;
-    register ScriptSub *sub __asm__("$16"); /* DEBT(REG): without the pin sub and bits swap $16 and $17 */
+    ScriptSub *sub;
     u16 bits;
     s16 *p;
 

@@ -1359,6 +1359,11 @@ class Program:
                 if not m:
                     continue
                 e = bare(o[m.end() - 1:].strip())
+                cell = re.fullmatch(r"\*\(u_long128 \*\)\((\w+)\)|\(\(u32 \*\)\((\w+)\)\)\[(\d+)\]", e)
+                if "m" in m[1] and cell:    # a quadword or word in memory: the pointer with its offset
+                    template = re.sub(r"%%%d\b" % len(ops), "%d(%%%d)" % (4 * int(cell[3] or 0), len(ops)), template)
+                    ops.append(list(self.value(cell[1] or cell[2], env)))
+                    continue
                 if k == 0 and "m" not in m[1]:
                     if "+" not in m[1]:
                         env[e] = env.get(e) or [None] * 4

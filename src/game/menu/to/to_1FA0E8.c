@@ -98,26 +98,26 @@ void TOMkpWindowFrame(int x, int y, int w, int h, int c0, int c1)
 
 void TOMkpBtlWindowFrame(int x, int y, int w, int h)
 {
-    register int x_r __asm__("$16") = x;
-    register u32 c1 __asm__("$9");
+    int px;
+    int py;
 
-    TOMkpShapeXYWHC2(0x194, x_r, y, w, h, 0x80808080, 0x80808080);
-    c1 = 0x80800000;
-    __asm__("" : "+r"(y) : "r"(c1));
-    TOMkpShapeXYWHC2(0x190, x_r, y, 0, 0, c1 | 0x8080, 0x80808080);
-    c1 = 0x80800000;
-    __asm__("" : "+r"(y) : "r"(c1));
-    TOMkpShapeXYWHC2(0x191, x_r, y, 0, h, c1 | 0x8080, 0x80808080);
-    TOMkpShapeXYWHC2(0x192, x_r, y + h, 0, 0, 0x80808080, 0x80808080);
-    c1 = 0x80800000;
-    __asm__("" : "+r"(y) : "r"(c1));
-    TOMkpShapeXYWHC2(0x193, x_r, y, w, 0, c1 | 0x8080, 0x80808080);
-    TOMkpShapeXYWHC2(0x195, x_r, y + h, w, 0, 0x80808080, 0x80808080);
-    c1 = 0x80800000;
-    __asm__("" : "+r"(y) : "r"(c1));
-    TOMkpShapeXYWHC2(0x196, x_r + w, y, 0, 0, c1 | 0x8080, 0x80808080);
-    TOMkpShapeXYWHC2(0x197, x_r + w, y, 0, h, 0x80808080, 0x80808080);
-    TOMkpShapeXYWHC2(0x198, x_r + w, y + h, 0, 0, 0x80808080, 0x80808080);
+    px = x;
+    py = y;
+    TOMkpShapeXYWHC2(0x194, x, y, w, h, 0x80808080, 0x80808080);
+    TOMkpShapeXYWHC2(0x190, px, py, 0, 0, 0x80808080, 0x80808080);
+    TOMkpShapeXYWHC2(0x191, px, py, 0, h, 0x80808080, 0x80808080);
+    py = y + h;
+    TOMkpShapeXYWHC2(0x192, px, py, 0, 0, 0x80808080, 0x80808080);
+    py = y;
+    TOMkpShapeXYWHC2(0x193, px, py, w, 0, 0x80808080, 0x80808080);
+    py = y + h;
+    TOMkpShapeXYWHC2(0x195, px, py, w, 0, 0x80808080, 0x80808080);
+    px = x + w;
+    py = y;
+    TOMkpShapeXYWHC2(0x196, px, py, 0, 0, 0x80808080, 0x80808080);
+    TOMkpShapeXYWHC2(0x197, px, py, 0, h, 0x80808080, 0x80808080);
+    py = y + h;
+    TOMkpShapeXYWHC2(0x198, px, py, 0, 0, 0x80808080, 0x80808080);
     TOCtrlPkt();
 }
 
