@@ -834,14 +834,14 @@ static inline u32 modelPacketWord(const u8 *scratch)
 
 #define OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, texTab, reqBuf) \
     { \
-        register u32 scrollU __asm__("$9") = opUvOffset(&(reqBuf)->uv.offset.u); /* DEBT(REG): preserve the UV input register across packet stores. */ \
-        register u32 scrollV __asm__("$8") = opUvOffset(&(reqBuf)->uv.offset.v); /* DEBT(REG): preserve the UV input register across packet stores. */ \
+        u32 scrollU = opUvOffset(&(reqBuf)->uv.offset.u); \
+        u32 scrollV = opUvOffset(&(reqBuf)->uv.offset.v); \
         OP_MD_ENV_UV_SCROLL_AND_KICK(spr2, texTab, scrollU, scrollV); \
     }
 
 #define OP_MD_ADD_STAT_S8(field, cnt) \
     { \
-        register OpDrawStats *stats __asm__("$8") = &g_OpDrawStats; /* DEBT(REG): retain the counter base in $8 during primitive setup. */ \
+        OpDrawStats *stats = &g_OpDrawStats; \
         s32 submitted = stats->field; \
         stats->field = submitted + (cnt); \
     }
@@ -1393,7 +1393,6 @@ u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
     uptr vertexCount;
     u8 *normalDst;
     OmdH *omd;
-    register u32 *texTab __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
     s32 count;
     OmdPrimH *prim;
     register u8 *spr2 __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -1541,8 +1540,7 @@ next_prim:
             MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
             MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-            texTab = g_OpTexSizeTable;
-            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, texTab, reqBuf);
+            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         }
         {
             s32 litType;
@@ -1590,8 +1588,7 @@ next_prim:
             MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
             MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-            texTab = g_OpTexSizeTable;
-            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, texTab, reqBuf);
+            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         }
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
@@ -1607,7 +1604,7 @@ next_prim:
 
     case OMD_EXTENDED_G3:
         {
-            register s32 records __asm__("$9") = prim->pc; /* DEBT(REG): carry the extended group count over the empty-group branch in $9. */
+            s32 records = prim->pc;
             if (records == 0) {
                 prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
                 goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -1709,7 +1706,7 @@ next_prim:
 u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
 {
     u32 stackPad[40]; /* DEBT(PADDING): preserve original 0x130 leaf stack frame */
-    register sptr count __asm__("$19"); /* DEBT(REG): pass the primitive count to the VU loop in $19. */
+    sptr count;
     register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
     register OmdPrimH *prim __asm__("$24"); /* DEBT(REG): retain the advancing primitive cursor through the VU draw loop in $24. */
     register u8 *spr2 __asm__("$25"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -1819,8 +1816,7 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
         MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        count = (sptr)g_OpTexSizeTable;
-        OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
+        OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         count = prim->pc;
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
@@ -1843,8 +1839,7 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
         MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        count = (sptr)g_OpTexSizeTable;
-        OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
+        OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
         prim++;
@@ -2097,8 +2092,7 @@ next_prim:
             MODEL_RENDER(spr)->clipTag.control = MODEL_VERTEX_TAG(MODEL_CLIPPED | GS_PRIM_TEXTURED, 3);
             MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_RENDER(spr)->clipTag.registers = registerList;
-            count = (sptr)g_OpTexSizeTable;
-            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
+            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         }
         count = prim->pc;
         {
@@ -2139,8 +2133,7 @@ next_prim:
             MODEL_RENDER(spr)->clipTag.control = MODEL_VERTEX_TAG(MODEL_CLIPPED | GS_PRIM_TEXTURED, 3);
             MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_RENDER(spr)->clipTag.registers = registerList;
-            count = (sptr)g_OpTexSizeTable;
-            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
+            OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         }
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
@@ -2684,12 +2677,10 @@ void op_md_ref_nolight(OmdH *omd, OpMdDrawReq *reqBuf, const Oef2Texture *envTex
     s32 count;
     u8 *spr;
     u8 *normBuf;
-    register OmdPrimH *prim __asm__("$24"); /* DEBT(REG): retain the advancing primitive cursor through the VU draw loop in $24. */
+    OmdPrimH *prim;
     register u8 *vtxBuf __asm__("$25"); /* DEBT(REG): hold vertex buffer for VU setup. */
     u8 *envBuf;
     register s64 tex0 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register u32 *texTab __asm__("$8"); /* DEBT(REG): keep the UV table base live across packet writes. */
-    register u32 scrollV __asm__("$9"); /* DEBT(REG): preserve the UV input register across packet stores. */
 
     __asm__(""); /* DEBT(ORDER): keep prologue save order before spr alloc */
     spr = (u8 *)op_spr_alloc(MODEL_SCRATCH_SIZE);
@@ -2726,11 +2717,8 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
         tex0 = envTex->header.tex0;
-        texTab = g_OpTexSizeTable;
-        count = opUvOffset(&reqBuf->uv.offset.u);
-        scrollV = opUvOffset(&reqBuf->uv.offset.v);
         ((ModelPackedTex *)spr)->tex0.data = tex0;
-        OP_MD_ENV_UV_SCROLL_AND_KICK(spr, texTab, count, scrollV);
+        OP_MD_ENV_UV_SCROLL_AND_KICK(spr, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
@@ -2741,11 +2729,8 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
         tex0 = envTex->header.tex0;
-        texTab = g_OpTexSizeTable;
-        count = opUvOffset(&reqBuf->uv.offset.u);
-        scrollV = opUvOffset(&reqBuf->uv.offset.v);
         ((ModelPackedTex *)spr)->tex0.data = tex0;
-        OP_MD_ENV_UV_SCROLL_AND_KICK(spr, texTab, count, scrollV);
+        OP_MD_ENV_UV_SCROLL_AND_KICK(spr, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
         prim++;
@@ -2756,11 +2741,8 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
         tex0 = envTex->header.tex0;
-        texTab = g_OpTexSizeTable;
-        count = opUvOffset(&reqBuf->uv.offset.u);
-        scrollV = opUvOffset(&reqBuf->uv.offset.v);
         ((ModelPackedTex *)spr)->tex0.data = tex0;
-        OP_MD_ENV_UV_SCROLL_AND_KICK(spr, texTab, count, scrollV);
+        OP_MD_ENV_UV_SCROLL_AND_KICK(spr, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
@@ -2823,7 +2805,7 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
     u8 *spr;
     u8 *vtxBuf;
     register u8 *normBuf __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register sptr count __asm__("$19"); /* DEBT(REG): pass the primitive count to the VU loop in $19. Also holds the texture size table. */
+    sptr count;
     OmdPrimH *prim;
     GsEnvPacket *env;
     u16 vertexCount;
@@ -2907,7 +2889,6 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValueArg, u32 frameM
     OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 
     {
-        register u32 reserved __asm__("$7"); /* DEBT(REG): ee-gcc 2.9 picks $7 over $8 for %hi(g_OpDrawStats) after OP_MD_KICK_STATE */
         register s64 registers __asm__("$8"); /* DEBT(REG): pin to match ee-gcc register allocation */
 
 next_prim:
@@ -2931,8 +2912,7 @@ next_prim:
         MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
         MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        count = (sptr)g_OpTexSizeTable;
-        OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
+        OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         count = prim->pc;
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
@@ -2951,7 +2931,6 @@ next_prim:
         {
             prim++;
             g_OpDrawStats.submittedQuads += count;
-            __asm__("" : : "r"(reserved)); /* DEBT(ORDER): reserve $7 so %hi(g_OpDrawStats) uses $8 */
         }
         OP_MD_DRAW_SHADOW_QUAD_UNTEX(prim, count, spr2, vtxBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -2961,13 +2940,12 @@ next_prim:
         MODEL_DRAW(spr)->tex0.words[0] = opTex0Word(prim->tex0.words, 0) + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
         MODEL_DRAW(spr)->tex0.words[1] = opTex0Word(prim->tex0.words, 1) + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        count = (sptr)g_OpTexSizeTable;
-        OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
+        OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
         count = prim->pc;
         {
             prim++;
             g_OpDrawStats.submittedQuads += count;
-            __asm__("" : : "r"(reserved), "r"(normBuf)); /* DEBT(ORDER): reserve $7 for %hi(g_OpDrawStats) and retain dead normBuf load in s7 */
+            __asm__("" : : "r"(normBuf)); /* DEBT(ORDER): retain dead normBuf load in s7 */
         }
         OP_MD_DRAW_SHADOW_QUAD_TEX(prim, count, spr2, vtxBuf);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

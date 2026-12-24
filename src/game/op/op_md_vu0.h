@@ -1102,110 +1102,12 @@ typedef char OmdDrawRecordCheck[
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "memory")
 
-/* INLINE_ASM: Scroll the environment-map UVs and kick the GS state packet over GIF DMA. Evidence: MMI/128-bit
- * instructions; .set noreorder with hand-filled delay slots; trapping add/addi arithmetic; explicit nop padding. */
+/* Scroll the environment-map UVs and kick the GS state packet over GIF DMA. */
 #define OP_MD_ENV_UV_SCROLL_AND_KICK(spr, tex_tab, scroll_u, scroll_v) \
-    __asm__ volatile( \
-        ".set noreorder\n\t" \
-        ".set noat\n\t" \
-        "sq $0, %4(%0)\n\t" \
-        "ld $2, " OP_MD_SPR(tex0) "(%0)\n\t" \
-        "dsra $2, $2, 24\n\t" \
-        "andi $3, $2, 0x3C\n\t" \
-        "dsra $2, $2, 4\n\t" \
-        "andi $4, $2, 0x3C\n\t" \
-        "add $3, $3, %1\n\t" \
-        "add $4, $4, %1\n\t" \
-        "lw $3, 0x0($3)\n\t" \
-        "lw $4, 0x0($4)\n\t" \
-        "dsll $5, $3, 16\n\t" \
-        "bnez $5, 1f\n\t" \
-        "div $0, %2, $5\n\t" \
-        "break 0, 7\n\t" \
-        "1:\n\t" \
-        "addiu $1, $0, -0x1\n\t" \
-        "bne $5, $1, 2f\n\t" \
-        "lui $1, 0x8000\n\t" \
-        "bne %2, $1, 2f\n\t" \
-        "nop\n\t" \
-        "break 0, 6\n\t" \
-        "2:\n\t" \
-        "mflo %2\n\t" \
-        "mfhi $5\n\t" \
-        "dsra $5, $5, 4\n\t" \
-        "bnez $3, 3f\n\t" \
-        "div $0, $5, $3\n\t" \
-        "break 0, 7\n\t" \
-        "3:\n\t" \
-        "addiu $1, $0, -0x1\n\t" \
-        "bne $3, $1, 4f\n\t" \
-        "lui $1, 0x8000\n\t" \
-        "bne $5, $1, 4f\n\t" \
-        "nop\n\t" \
-        "break 0, 6\n\t" \
-        "4:\n\t" \
-        "mflo $5\n\t" \
-        "mflo $5\n\t" \
-        "sw $5, %4(%0)\n\t" \
-        "dsll $5, $4, 16\n\t" \
-        "bnez $5, 5f\n\t" \
-        "div $0, %3, $5\n\t" \
-        "break 0, 7\n\t" \
-        "5:\n\t" \
-        "addiu $1, $0, -0x1\n\t" \
-        "bne $5, $1, 6f\n\t" \
-        "lui $1, 0x8000\n\t" \
-        "bne %3, $1, 6f\n\t" \
-        "nop\n\t" \
-        "break 0, 6\n\t" \
-        "6:\n\t" \
-        "mflo %3\n\t" \
-        "mfhi $5\n\t" \
-        "dsra $5, $5, 4\n\t" \
-        "bnez $4, 7f\n\t" \
-        "div $0, $5, $4\n\t" \
-        "break 0, 7\n\t" \
-        "7:\n\t" \
-        "addiu $1, $0, -0x1\n\t" \
-        "bne $4, $1, 8f\n\t" \
-        "lui $1, 0x8000\n\t" \
-        "bne $5, $1, 8f\n\t" \
-        "nop\n\t" \
-        "break 0, 6\n\t" \
-        "8:\n\t" \
-        "mflo $5\n\t" \
-        "mflo $5\n\t" \
-        "sw $5, %5(%0)\n\t" \
-        "lui $2, 0x1000\n\t" \
-        "ori $2, $2, 0xa000\n\t" \
-        "9:\n\t" \
-        "lw $3, 0x0($2)\n\t" \
-        "nop\n\t" \
-        "nop\n\t" \
-        "nop\n\t" \
-        "nop\n\t" \
-        "andi $3, $3, 0x100\n\t" \
-        "bne $0, $3, 9b\n\t" \
-        "addi $4, %0, " OP_MD_SPR(chainTag) "\n\t" \
-        "lui $5, 0x8000\n\t" \
-        "or $4, $5, $4\n\t" \
-        "addiu $5, $0, -0x1\n\t" \
-        "lw $6, 0x30($2)\n\t" \
-        "bnel $6, $5, 10f\n\t" \
-        "sw $4, 0x30($2)\n\t" \
-        "10:\n\t" \
-        "lui $4, 0xffff\n\t" \
-        "ori $4, $4, 0xfff3\n\t" \
-        "sw $0, 0x20($2)\n\t" \
-        "and $4, $4, $3\n\t" \
-        "ori $4, $4, 0x105\n\t" \
-        "sw $4, 0x0($2)\n\t" \
-        ".set at\n\t" \
-        ".set reorder\n\t" \
-        : : "r"(spr), "r"(tex_tab), "r"(scroll_u), "r"(scroll_v), \
-            "i"(offsetof(ModelRenderScratch, state.shading.uvScroll[0])), \
-            "i"(offsetof(ModelRenderScratch, state.shading.uvScroll[1])) \
-        : "$1", "$2", "$3", "$4", "$5", "$6", "memory")
+    { \
+        OP_MD_OT_UV_SCROLL(spr, tex_tab, scroll_u, scroll_v); \
+        OP_MD_KICK_STATE(spr); \
+    }
 
 /* INLINE_ASM: Clip, project and emit environment-mapped vertex-coloured triangles. Evidence: vnop padding for VU0
  * pipeline hazards; COP2 macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder
@@ -2080,7 +1982,8 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "memory")
 
 /* INLINE_ASM: Wait for GIF DMA and kick the GS state packet. Evidence: .set noreorder with hand-filled delay slots;
- * trapping add/addi arithmetic; explicit nop padding. */
+ * trapping add/addi arithmetic; explicit nop padding.
+ * DEBT(REG): clobbers beyond the text: $7, $10-$18 (op_md_path3_fog, op_md_ref_nolight) */
 #define OP_MD_KICK_STATE(spr) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -2110,7 +2013,8 @@ typedef char OmdDrawRecordCheck[
         "sw $4, 0x0($2)\n\t" \
         ".set reorder\n\t" \
         : : "r"(spr) \
-        : "$2", "$3", "$4", "$5", "$6", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", \
+            "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory")
 
 /* INLINE_ASM: Clip, project and emit untextured planar-shadow triangles. Evidence: vnop padding for VU0 pipeline
  * hazards; COP2 macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder with
