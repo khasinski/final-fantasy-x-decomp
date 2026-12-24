@@ -34,10 +34,19 @@ wait:
     }
 }
 
-typedef union {
-    u8 *p;
-    u32 u;
-} OpusDrawCursor;
+/* Closes the packet between buf->pkt_start and buf->pkt_cur and starts its DMA transfer. */
+#define FLUSH_TRIANGLES() { \
+    p = (u8 *)buf->last_giftag; \
+    *(u32 *)p |= 0x8000; \
+    p = (u8 *)buf->pkt_start; \
+    diff = (s32)((u8 *)buf->pkt_cur - p); \
+    p -= 16; \
+    MMI_SQ_ZERO(0, p); \
+    diff = (diff / 16) + 0x70000000; \
+    *(u32 *)p = diff; \
+    d2_wait(); \
+    OVL_GIF_DMA_KICK(p); \
+}
 
 void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
 {
@@ -48,12 +57,8 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
     u_long128 *t_ce0;
     u_long128 *t_d90;
     OpusDrawScratch *buf2;
-    register u8 *r2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register s32 r6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register u8 *r8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc allocation */
-    /* DEBT(TYPE): The cursor union keeps the packet stores before the tag update and holds the loop index in $9. */
-    register OpusDrawCursor r9 __asm__("$9"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register s32 a2v __asm__("$11"); /* DEBT(REG): pin to match ee-gcc allocation */
+    u8 *p;
+    s32 diff;
 
     buf = (OpusDrawScratch *)op_spr_alloc(0x1300);
     {
@@ -73,16 +78,11 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
     sceDmaSend(g_OpDmaGif, (void *)((uptr)buf | 0x80000000U));
     sceGsSyncPath(0, 0);
 
-    {
-        u_long128 q3 = t_ce0[3];
-        u8 *p1100 = (u8 *)&buf->tags;
-        register u_long64 tag_lo __asm__("$2") = 0xB02DC00000000001ULL; /* DEBT(REG): keep tag_lo in $2 before jal */
-        register u_long64 tag_hi __asm__("$7") = 0x0412412412EEULL; /* DEBT(REG): keep tag_hi in $7 before jal */
-        *(u_long128 *)(p1100 + 0x10) = q3;
-        *(u_long64 *)&buf->tags.tag0.u64.lo = tag_lo;
-        *(u_long64 *)(p1100 + 8) = tag_hi;
-        *(u_long128 *)(p1100 + 0x20) = t_d90[3];
-    }
+    p = (u8 *)&buf->tags;
+    ((u_long64 *)p)[0] = 0xB02DC00000000001ULL;
+    ((u_long64 *)p)[1] = 0x0412412412EEULL;
+    ((u_long128 *)p)[1] = t_ce0[3];
+    ((u_long128 *)p)[2] = t_d90[3];
     op_mul_m(buf, mtx2, mtx1);
     OVL_LOAD_MATRICES_LIMITS(mtx0_arg, buf2, node->pos, &buf2->f1200);
 
@@ -104,31 +104,27 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
     OVL_ZERO_2(buf, 0x1020, 0x1030);
 
     {
-        register u32 ir __asm__("$14"); /* DEBT(REG): pin to match ee-gcc loop allocation */
-        register OpusSubdivTriangle *tr __asm__("$12"); /* DEBT(REG): pin to match ee-gcc loop allocation */
-        u32 nvert_r;
-        u8 *p10 = (u8 *)&buf->pkt.setup.gif_lo;
+        s32 i;
+        OpusSubdivTriangle *tr;
+        u32 nvert;
+        uptr first;
+        register s32 n __asm__("$11"); /* DEBT(REG): the last alpha, then the test for a full packet; $9 without the pin */
 
-        *(u8 **)&buf->pkt_start = p10;
-        ir = 0;
+        first = (uptr)&buf->pkt.setup.gif_lo;
+        buf->pkt_start = first;
         tr = tris->ents;
-        *(u8 **)&buf->pkt_cur = p10;
-        nvert_r = 0;
-        if (tris->count != 0) {
-            do {
-                register OpusSubdivTriangle *next_tr __asm__("$10"); /* DEBT(REG): pin to match ee-gcc allocation */
-                u32 tri_cnt;
-
-                OVL_CORNER_DISTANCES_YZ(tr, buf);
-
+        buf->pkt_cur = first;
+        nvert = 0;
+        for (i = 0; i < tris->count; tr++, i++) {
+            u8 *pkt;
+            OVL_CORNER_DISTANCES_YZ(tr, buf);
             {
-                register float r0 __asm__("$f0") = buf->f1200; /* DEBT(REG): pin to match ee-gcc FPU allocation */
+                register float r0 __asm__("$f0") = buf->f1200; /* DEBT(REG): the distances get this register without the pin */
                 float r1 = buf->f1204;
                 float sc = buf->f1208;
                 float d0, d1, d2;
 
                 tr->b09 = 0;
-
                 d0 = buf->d0[0];
                 if (d0 >= r0) {
                     d0 = 0.0f;
@@ -140,7 +136,6 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                     d0 *= sc;
                 }
                 tr->a0 = (s8)(s32)d0;
-
                 d1 = buf->d1[0];
                 if (d1 >= r0) {
                     d1 = 0.0f;
@@ -152,7 +147,6 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                     d1 *= sc;
                 }
                 tr->a1 = (s8)(s32)d1;
-
                 d2 = buf->d2[0];
                 if (d2 >= r0) {
                     d2 = 0.0f;
@@ -163,74 +157,33 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                     tr->b09 = 1;
                     d2 *= sc;
                 }
-                a2v = (s32)d2;
-                tr->a2 = (s8)a2v;
+                n = (s32)d2;
+                tr->a2 = n;
             }
 
-            {
-                OVL_PUT_FADED_TRIANGLE(r9, tr, buf);
-                r9.p += sizeof(F4bTriPkt);
-                nvert_r++;
-                buf->pkt_cur = r9.u;
-            }
+            OVL_PUT_FADED_TRIANGLE(pkt, tr, buf);
+            pkt += sizeof(F4bTriPkt);
+            nvert++;
+            buf->pkt_cur = (uptr)pkt;
+            __asm__(""); /* DEBT(ORDER): the cursor is stored before the comparison */
+            n = (s32)nvert < 8;
+            if (!n) {
+                uptr next;
 
-            __asm__(""); /* DEBT(ORDER): publish pkt_cur before batch limit branch */
-            a2v = ((s32)nvert_r < 8);
-            if (!a2v) {
-                u32 idx;
-                u8 *next;
-
-                r8 = (u8 *)buf->last_giftag;
-                *(u32 *)r8 |= 0x8000;
-                r8 = (u8 *)buf->pkt_start;
-                r2 = (u8 *)buf->pkt_cur;
-                r6 = r2 - r8;
-                __asm__(""); /* DEBT(ORDER): compute diff before decrementing start */
-                r8 -= 0x10;
-                MMI_SQ_ZERO(0, r8);
-                next_tr = tr + 1;
-                r9.u = ir + 1;
-                r6 = (r6 / 16) + 0x70000000;
-                *(u32 *)r8 = (u32)r6;
-                tri_cnt = tris->count;
-
-                d2_wait();
-                OVL_GIF_DMA_KICK(r8);
-                idx = (buf->buf_idx + 1) & 1;
-                buf->total_verts += nvert_r;
-                buf->buf_idx = idx;
-                next = buf->pkt.bank[idx];
-                nvert_r = 0;
-                buf->pkt_cur = (uptr)next;
-                buf->pkt_start = (uptr)next;
-            } else {
-                next_tr = tr + 1;
-                r9.u = ir + 1;
-                tri_cnt = tris->count;
+                FLUSH_TRIANGLES();
+                diff = buf->buf_idx;
+                buf->total_verts += nvert;
+                diff = (diff + 1) & 1;
+                buf->buf_idx = diff;
+                nvert = 0;
+                next = (uptr)(buf->pkt.data + (diff << 11));
+                buf->pkt_cur = next;
+                buf->pkt_start = next;
             }
-            ir = r9.u;
-            tr = next_tr;
-            if ((s32)ir < (s32)tri_cnt) {
-                continue;
-            }
-            break;
-        } while (1);
         }
-
-        if (nvert_r != 0) {
-            r8 = (u8 *)buf->last_giftag;
-            *(u32 *)r8 |= 0x8000;
-            r8 = (u8 *)buf->pkt_start;
-            r2 = (u8 *)buf->pkt_cur;
-            r6 = r2 - r8;
-            __asm__(""); /* DEBT(ORDER): compute diff before decrementing start */
-            r8 -= 0x10;
-            MMI_SQ_ZERO(0, r8);
-            r6 = (r6 / 16) + 0x70000000;
-            *(u32 *)r8 = (u32)r6;
-            d2_wait();
-            OVL_GIF_DMA_KICK(r8);
-            buf->total_verts += nvert_r;
+        if (nvert != 0) {
+            FLUSH_TRIANGLES();
+            buf->total_verts += nvert;
         }
         g_OpDrawStats[1] += buf->total_verts;
         g_OpDrawStats[4] += buf->total_verts;
