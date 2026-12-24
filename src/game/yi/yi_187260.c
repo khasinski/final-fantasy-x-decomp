@@ -106,7 +106,7 @@ void yiAnimInfo_init(YiAnimInfo *info) {
     i = 63;
     entry = info->entries;
 
-    g_YiUseVCount = EE_PROTO(int (*)(void), Sg_GetKeepFps)(); /* DEBT(TYPE): compiled against an int-returning prototype */
+    g_YiUseVCount = Sg_GetKeepFps();
     info->activeCount = 0;
     do {
         i--;

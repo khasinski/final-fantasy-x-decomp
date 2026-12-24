@@ -536,7 +536,8 @@ void yiPalette_TransformAll(YiRenderWork *sys)
     }
 }
 
-int yiPalette_ApplyFadeContrast(YiRenderWork *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
+/* int, but it returns nothing: with void the branch at the end of the loop is bne, in the original it is bnel. */
+int yiPalette_ApplyFadeContrast(YiRenderWork *ctx)
 {
     u8 buf[0x400];
     float a[4];

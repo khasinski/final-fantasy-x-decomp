@@ -713,8 +713,10 @@ void yiLoadVramImage(YiRenderWork *ctx, void *texture, void *pixels)
     Q3Res *tex = texture;
     u32 *src = pixels;
     u32 *dst = (u32 *)(ctx->textureData + ((tex->bp - 0x3C00) << 8));
-    int page = (s32)tex->bp / 32; /* DEBT(FAKE): not used. The original has an unused signed division here (its -1 stays in a
-                                   * register for the two below); bp / 64 and tbw / 64 give the same code */
+    /* DEBT(FAKE): not used, field and divisor are guessed. The code fits an unused signed division here, whose -1 stays in a
+     * register for the two below. Fitting: bp, tbw or psm divided by a power of two from 4 up (tried to 8192), and bp % 32.
+     * Not fitting: w, h, a division by 2, 3 or 10. */
+    int page = (s32)tex->bp / 32;
     int i, j, n;
 
     switch (tex->psm) {

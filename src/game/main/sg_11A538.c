@@ -370,7 +370,7 @@ s32 Sg_SetKeepFps(int v)
     return old;
 }
 
-s8 Sg_GetKeepFps(void)
+int Sg_GetKeepFps(void)
 {
     return g_SgKeepFps;
 }

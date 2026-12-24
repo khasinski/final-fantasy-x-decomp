@@ -63,9 +63,9 @@ s32 yiHighestBit16(s32 arg0) {
     return ret;
 }
 
-typedef struct YiVec4 { /* DEBT(TYPE): 8-byte aligned float vector (copied with ld/sd) */
+typedef struct YiVec4 { /* a vector for VU0, which loads it with lqc2 */
     float x, y, z, w;
-} __attribute__((aligned(8))) YiVec4;
+} __attribute__((aligned(16))) YiVec4;
 
 extern const YiVec4 g_YiScreffFadeLinePointInit;
 
