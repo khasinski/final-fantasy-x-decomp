@@ -701,7 +701,7 @@ int opus_prog_on_id(OpusPool *pool, s16 slot, int listIndex)
 
     for (entry = 0; entry < last; entry++) {
         if (opSlotFree(&list[entry])) {
-            goto found_slot; /* DEBT(GOTO): the structured forms tried put the tail inside the loop */
+            goto found_slot; /* DEBT(GOTO): it jumps past a return. With the tail right behind the loop gcc computes &list[entry] again */
         }
     }
     return -1;
