@@ -585,8 +585,6 @@ extern char g_OpEtMonsterFreeFmt[];
 extern char g_OpEtMonsterFreeEternalMsg[];
 void op_et_bindeff2_off(Chr *chr);
 int op_et_chr_count_same_no(Chr *chr);
-extern OpCharacterStatus _mfree_owu_chr_status[] __asm__("owu_chr_status.NON_MATCHING");
-extern HandlePool _mfree_g_OpusHandlePool __asm__("g_OpusHandlePool.NON_MATCHING");
 
 void op_et_monster_free(Chr *key)
 {
@@ -606,7 +604,7 @@ void op_et_monster_free(Chr *key)
         DebugPrintf(g_OpEtMonsterFreeDebugModeMsg);
         return;
     }
-    e = &_mfree_owu_chr_status[i];
+    e = &owu_chr_status[i];
     op_et_bindeff_off(e->chr);
     op_et_bindeff2_off(e->chr);
     op_et_astatus_effect_off(e->chr);
@@ -625,9 +623,9 @@ void op_et_monster_free(Chr *key)
                     mask <<= 1;
                 }
                 op_oef2_sep_free_all(mask);
-                opu_et_oef2_free(_mfree_g_OpusHandlePool.resources[idx]);
-                _mfree_g_OpusHandlePool.resources[idx] = 0;
-                _mfree_g_OpusHandlePool.textureMask.bits[idx] = 0;
+                opu_et_oef2_free(g_OpusHandlePool.resources[idx]);
+                g_OpusHandlePool.resources[idx] = 0;
+                g_OpusHandlePool.textureMask.bits[idx] = 0;
                 opus_mdc_free(e->effect, key, o->heap);
             }
         }
@@ -1202,20 +1200,29 @@ int opus_get_chr_status_index(Chr *chr, int key, int add)
                     }
                 }
                 if (res != 0) {
-                    for (j = OP_BATTLE_HANDLES; j < OP_CHARACTER_COUNT; j++) {
+                    j = OP_BATTLE_HANDLES;
+                    do {
                         if (owu_chr_hd[j] == 0) {
-                            goto found; /* DEBT(GOTO): search hit: leave the nested scans */
+                            break;
                         }
-                    }
-                    return -1;
+                        j++;
+                        if (j >= OP_CHARACTER_COUNT) {
+                            return -1;
+                        }
+                    } while (1);
                 } else {
-                    for (j = OP_CHARACTER_COUNT - 1; j >= OP_BATTLE_HANDLES; j--) {
+                    j = OP_CHARACTER_COUNT - 1;
+                    do {
                         if (owu_chr_hd[j] == 0) {
-                            goto found; /* DEBT(GOTO): search hit: leave the nested scans */
+                            break;
                         }
-                    }
-                    return -1;
+                        j--;
+                        if (j < OP_BATTLE_HANDLES) {
+                            return -1;
+                        }
+                    } while (1);
                 }
+                goto found; /* DEBT(GOTO): search hit: leave the nested scans */
             }
         }
     }
@@ -1455,7 +1462,6 @@ extern char g_OpEtBindOnFmt[];
 
 void op_et_bindeff(Chr *key)
 {
-    extern u8 _bind_g_OpEtBindEffOff __asm__("g_OpEtBindEffOff.NON_MATCHING");
     HwRegs2008250 *hw = &g_OpDebugControls;
     int i;
     OpCharacterStatus *e;
@@ -1464,7 +1470,7 @@ void op_et_bindeff(Chr *key)
     s16 saved_h40;
     int id;
 
-    if (_bind_g_OpEtBindEffOff != 0) {
+    if (g_OpEtBindEffOff != 0) {
         return;
     }
     if (key != 0) {
@@ -2136,8 +2142,8 @@ u16 *opu_end_all(ScriptThread *th, u16 *pc)
     return 0;
 }
 
-extern char _oeas_g_OpuEndAllErrMsg[] __asm__("g_OpuEndAllErrMsg");
-extern char _oeas_g_OpuEndAllOvlTerminateFmt[] __asm__("g_OpuEndAllOvlTerminateFmt");
+extern char g_OpuEndAllErrMsg[];
+extern char g_OpuEndAllOvlTerminateFmt[];
 
 void opus_end_all_sub(int a)
 {
@@ -2180,21 +2186,20 @@ void opus_end_all_sub(int a)
                 }
             }
         }
-        DebugPrintf(_oeas_g_OpuEndAllErrMsg);
+        DebugPrintf(g_OpuEndAllErrMsg);
         return;
     }
 found:
     if (key >= 0x1B00000 && key <= 0x1F00000) {
         int h = e->key;
         opus_free_eff_status(h);
-        DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e);
+        DebugPrintf(g_OpuEndAllOvlTerminateFmt, h, e);
         MsEffectTerminate(h);
     }
 }
 
 
 extern char g_OpEtAstatusChangeFmt[];
-extern OpEffectStatus _astatus_owu_eff_status[] __asm__("owu_eff_status.NON_MATCHING");
 
 void op_et_astatus_effect_change(Chr *key, int v)
 {
@@ -2215,7 +2220,7 @@ void op_et_astatus_effect_change(Chr *key, int v)
             opu_et_unit(g_OpusHandlePool.cur, 0, 0x40, id);
             sub = g_OpuCurrentScriptSub;
         } else {
-            OpEffectStatus *se = &_astatus_owu_eff_status[e];
+            OpEffectStatus *se = &owu_eff_status[e];
 
             sub = se->sub;
         }
