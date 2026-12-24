@@ -20,6 +20,7 @@ typedef struct CdPackedSize {
 } CdPackedSize;
 
 extern u8 *g_CdPackedSizes;
+extern s32 *g_HddModuleSectorCounts; /* size in sectors of every module file */
 
 /* The installation index stores the first 0x24 bytes. The scan appends the file name. */
 typedef struct HddInstallEntry {

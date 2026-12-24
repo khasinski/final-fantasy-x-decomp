@@ -1193,7 +1193,7 @@ void CdEnvInit(int mode)
         read_chgname_init();
         pc_fat_index_filename_set();
         g_CdPackedSizes = pc_module_sizetbl_set();
-        *(s32 **)((u8 *)&g_CdDecodeWork + 4) = pc_sizetbl_set();
+        g_HddModuleSectorCounts = pc_sizetbl_set();
         hdd_head_init();
     } else {
         int fd;
@@ -1265,9 +1265,9 @@ void CdEnvInit(int mode)
                 }
                 sz = sceLseek(fd, 0, 2);
                 Sg_MemSetAlign(0x40);
-                *(void **)((u8 *)&g_CdDecodeWork + 4) = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x732);
+                g_HddModuleSectorCounts = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x732);
                 sceLseek(fd, 0, 0);
-                if (sceRead(fd, *(void **)((u8 *)&g_CdDecodeWork + 4), sz) != sz) {
+                if (sceRead(fd, g_HddModuleSectorCounts, sz) != sz) {
                     BREAK();
                 }
                 sceClose(fd);
@@ -1344,8 +1344,8 @@ void CdEnvInit(int mode)
             sz = CDfileSize_CD(dvd_cd_modulesize_file());
             Sg_MemSetAlign(0x40);
             sz += 0x7FF;
-            *(void **)((u8 *)&g_CdDecodeWork + 4) = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x79C);
-            while (CdReadDirect(cd_file_sector(dvd_cd_modulesize_file()), sz, *(void **)((u8 *)&g_CdDecodeWork + 4), &g_CdDefaultReadMode) == 0) {
+            g_HddModuleSectorCounts = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x79C);
+            while (CdReadDirect(cd_file_sector(dvd_cd_modulesize_file()), sz, g_HddModuleSectorCounts, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(1) != 2);
