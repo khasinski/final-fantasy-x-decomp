@@ -260,7 +260,7 @@ int hd_file_read(u32 sector, u8 *buf, int size, int i)
     char *path;
     s64 offset;
     int fd;
-    s64 r;
+    int r;
 
     if (g_HddHeads[i].size == 0) {
         return 0;
@@ -273,9 +273,7 @@ int hd_file_read(u32 sector, u8 *buf, int size, int i)
         BREAK();
     }
     if (offset > 0x7FFFFFFF) {
-        r = sceLseek64(fd, offset, 0) << 32;
-        __asm__("" :  : "r"(r)); /* DEBT(ORDER): keeps the shifts apart, the second fills the delay slot; a plain (int) conversion is 2 off */
-        r >>= 32;
+        r = sceLseek64(fd, offset, 0);
     } else {
         r = sceLseek(fd, offset, 0);
     }
@@ -354,7 +352,7 @@ void hd_file_read_th_main(void)
     char *path = g_HddReadReqPath;
     s64 offset = g_HddReadReqOffset;
     int fd;
-    s64 r;
+    int r;
 
     fd = sceOpen(path, 1);
     g_CdSys.fd5C = fd;
@@ -363,9 +361,7 @@ void hd_file_read_th_main(void)
         return;
     }
     if (offset > 0x7FFFFFFF) {
-        r = sceLseek64(fd, offset, 0) << 32;
-        __asm__("" :  : "r"(r)); /* DEBT(ORDER): keeps the shifts apart, the second fills the delay slot; a plain (int) conversion is 2 off */
-        r >>= 32;
+        r = sceLseek64(fd, offset, 0);
     } else {
         r = sceLseek(fd, offset, 0);
     }
