@@ -22,6 +22,12 @@ typedef struct {
     s32 ticks;
 } SceneWork_09115;
 
+typedef struct {
+    EgoChr *chr;
+    s32 bone;
+    void *out;
+} BonePosQuery;
+
 extern u8 g_target_ids;
 extern EgoNode g_effect_root;
 extern ModelLight g_bg_light;
@@ -54,6 +60,10 @@ void aerospark_scene_task(EgoTaskCall *task)
             Word prefix[12];
             EgoAncBldInit init;
         } emitter;
+        struct {
+            Word prefix[8];
+            BonePosQuery query;
+        } bonePos;
         float start[4];
     } scratch;
     void *t0;
@@ -301,13 +311,10 @@ again:
             MsEffectSetMotion(g_caster_id, 0x59);
             pB90 = &g_sprite_burst;
             {
-                Word *q = &scratch.words[8];
-                void *p2c = &g_ego_chrs[0];
-                /* DEBT(REG): Load the effect ID in the first argument register before the call. */
-                register s32 c __asm__("$4") = 0x122;
-                scratch.words[8].p = p2c;
-                q[1].i = c;
-                q[2].p = &scratch.words[4];
+                BonePosQuery *q = &scratch.bonePos.query;
+                q->chr = &g_ego_chrs[0];
+                q->bone = 0x122;
+                q->out = &scratch.words[4];
                 EgoChr_get_bone_pos_thunk(q);
             }
             {
