@@ -29,11 +29,7 @@ typedef struct EgoOvrMat {
     u8 sub180[0x50];
     u8 sub1D0[0x18];
     float f1E8;
-    /* DEBT(TYPE): union keeps alias set 0 so f1EC store stays ordered with int loads/stores. */
-    union {
-        struct Chr *p;
-        int i;
-    } f1EC;
+    sptr f1EC;                  /* handle, a Chr * */
     int f1F0;
     int f1F4;
     int f1F8;
@@ -46,11 +42,7 @@ typedef struct Arg4178_09230 {
     int f8;
     int fC;
     int f10;
-    /* DEBT(TYPE): union keeps alias set 0 with sibling int fields. */
-    union {
-        struct Chr *p;
-        int i;
-    } f14;
+    sptr f14;                   /* handle, a Chr * */
     int f18;
     int f1C;
 } Arg4178_09230;
@@ -88,12 +80,12 @@ void EgoOvrMat_init(Arg4178_09230 *a0)
     }
 
     {
-        struct Chr *x = arg->f14.p;
+        sptr x = arg->f14;
         void *s0 = n->sub150;
         int f8 = arg->f8;
         void *a2 = s0;
         int y;
-        n->f1EC.p = x;
+        n->f1EC = x;
         n->f140 = f8;
         y = arg->f18;
         n->f1FC = 0;
@@ -113,7 +105,7 @@ void EgoOvrMat_init(Arg4178_09230 *a0)
             n->f148 = fC;
             n->f144 = f10;
             n->f1F8 = z;
-            Ch_ElemGetMatrix(x, y, a2);
+            Ch_ElemGetMatrix((struct Chr *)x, y, a2);
             scale_vec_1e6(s0);
             scale_vec_1e6(n->sub160);
             scale_vec_1e6(n->sub170);

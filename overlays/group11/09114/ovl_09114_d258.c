@@ -526,8 +526,7 @@ loop:
             mat->n0 = &g_arc_waypoint_pos[1].node;
             mat->n1 = targetAngles;
             mat->n2->v.w = 0.126f;
-            /* DEBT(TYPE): LinkedEffectNode.source is declared as EgoVec, but the store does not alias mat->n0 (an EgoVec) in retail. */
-            *(EgoNode **)&firstLink->source = &focus->node.node;
+            firstLink->source = &focus->node.node;
             ego_std_mat_visit(mat, D_01B00964);
             ego_part_init(part, &D_01B00FB0, mat, g_particle_cfg, &D_01B1EB50, 4);
             work->state++;

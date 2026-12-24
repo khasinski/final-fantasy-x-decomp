@@ -40,7 +40,7 @@ s32 P1_MD_7938_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdArg4
 
     spr->u420 = arg4->u0C;
     spr->s424 = arg5;
-    spr->u430.p = arg4->data30;
+    spr->pieces = (uptr)arg4->data30;
     vtx_buf = spr->vtx_buf;
     nrm_buf = spr->nrm_buf;
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);

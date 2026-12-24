@@ -15,5 +15,5 @@ void EgoOmd_init_base(register EgoOmdInit *s0)
     EgoNode_attach(s0);
     n->transform = s0->transform;
     n->mesh = s0->mesh;
-    *(u32 *)((u8 *)n + 0x24) = 0x80808080; /* DEBT(CAST): -O0 requires explicit addiu; direct member access shrinks .text by 4B */
+    *(u32 *)&n->red = 0x80808080;   /* all four, unchanged */
 }

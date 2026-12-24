@@ -132,8 +132,7 @@ typedef struct {
     u32 u420;                 /* 0x420 */
     s32 s424;                 /* 0x424 */
     u8 pad428[8];             /* 0x428 */
-    /* DEBT(TYPE): alias-set-0 union keeps omd->prim_off load ordered after spr->u430 store. */
-    union { u8 *p; u32 u; } u430; /* 0x430 */
+    uptr pieces;              /* 0x430 address of the state of the pieces, for the drawing block */
 } P1MdSprExt;
 
 /* The registers that a drawing block saves */
@@ -2907,7 +2906,7 @@ static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void
         P1MdPieces _pieces; \
         _pieces.index = (const s16 *)(uptr)(spr)->u420; \
         _pieces.face = &(spr)->s424; \
-        _pieces.pieces = (spr)->u430.p; \
+        _pieces.pieces = (u8 *)(spr)->pieces; \
         P1_MD_RUN(prim, count, vtx, shift, nrm, spr, &_pieces, form); \
     } while (0)
 #define P1_MD_DRAW_TRIS_73A8(prim, count, vtx_buf, nrm_buf, spr) \

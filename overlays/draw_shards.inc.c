@@ -33,10 +33,9 @@ typedef struct {
 /* Scratchpad work area.  The packet loop reads and writes the bucket table and packet cursor as plain words. */
 typedef struct {
     u8 pad0[16];
-    /* DEBT(TYPE): alias-set-0 unions keep set->count / s->packet loads ordered after u32/s32 stores. */
-    union { OpChain10 *p; u32 u; } buckets; /* OpChain10 * */
+    uptr buckets;               /* address of the ordering table, OpChain10 [] */
     u8 pad14[12];
-    union { void *p; u32 u; } packet; /* ShardPacket *: next free packet */
+    uptr packet;                /* address of the next free ShardPacket */
     int count, drawn;
     u8 pad2C[0xD4];
     /* Packet header template, copied in front of every shard triangle. */
@@ -263,7 +262,7 @@ extern void op_rot_m(void *dst, void *src, void *rotation);
 #else
 static inline void drawShards(const P4Shard *p, Scratch *s)
 {
-    ShardPacket *out = s->packet.p;
+    ShardPacket *out = (ShardPacket *)s->packet;
     int left, i;
 
     s->drawn = 0;
@@ -300,14 +299,14 @@ static inline void drawShards(const P4Shard *p, Scratch *s)
             depth += out->vertex[i].xyzf2.w[2];
         }
         depth /= 0x9000;
-        bucket = s->buckets.p + (depth < 0 ? 0 : depth > 4095 ? 4095 : depth);
+        bucket = (OpChain10 *)s->buckets + (depth < 0 ? 0 : depth > 4095 ? 4095 : depth);
         bucket->last->next = (void *)out;
         bucket->last = (void *)out;
         out->header.dma.chain.next = bucket + 1;
         out++;
         s->drawn++;
     }
-    s->packet.p = out;
+    s->packet = (uptr)out;
 }
 #define DRAW_SHARDS_EMIT_PACKETS(p, out, s) drawShards(p, s)
 #endif
@@ -366,7 +365,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         int clampBothAxes = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
         s->setup.clamp[0] = clampBothAxes;
     }
-    s->buckets.p = g_OpModelOrderingTable;
+    s->buckets = (uptr)g_OpModelOrderingTable;
     s->setup.clamp[1] = GS_REG_CLAMP_1;
     p = set->shard;
     remaining = set->count;
@@ -410,7 +409,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         ++p;
         --remaining;
     }
-    s->packet.p = list->packet;
+    s->packet = (uptr)list->packet;
     p = first;
     count = set->count;
     s->drawn = 0;
@@ -419,7 +418,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
     DRAW_SHARDS_EMIT_PACKETS(p, out, s);
     g_OpDrawStats[1] += (u32)count;
     g_OpDrawStats[4] += (u32)s->drawn;
-    list->packet = s->packet.p;
+    list->packet = (void *)s->packet;
     if (!s->drawn) {
         prm->flags |= prm->param->completionFlags;
         opus_draw_off(&list->ids, thread->draw_id);

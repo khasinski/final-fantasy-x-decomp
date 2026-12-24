@@ -30,11 +30,6 @@ typedef struct {
     Arc arcs[1];
 } ArcList;
 
-typedef union {
-    u8 *p;
-    u32 u;
-} ArcBufPtr; /* DEBT(TYPE): alias-set-0 union keeps buf->cur/start from reordering past *(u32 *)p |= 0x8000 and list->count */
-
 typedef struct {
     u8 data[0x1000];
     s32 alpha, alpha_step, pad1008, pad100C, angle_step, segments;
@@ -42,7 +37,7 @@ typedef struct {
     u32 pad1020, total_vertices, pad1028, pad102C;
     u32 diff;
     u8 pad1034[12];
-    ArcBufPtr start, cur, last;
+    uptr start, cur, last;      /* addresses in the packet, handed to the DMA controller */
     u8 pad104C[0xB4];
     u_long128 point_tag, strip_tag;
 } ArcBuffer;
@@ -58,10 +53,10 @@ extern u32 sceGsSyncPath(s32, s32);
 
 /* Finalize the GIF packet and submit its DMA chain. Full buffers alternate between scratch pages. */
 #define FLUSH_ARCS(swap_buffers) { \
-    p = buf->last.p; \
+    p = (u8 *)buf->last; \
     *(u32 *)p |= 0x8000; \
-    p = buf->start.p; \
-    diff = (s32)(buf->cur.p - p); \
+    p = (u8 *)buf->start; \
+    diff = (s32)((u8 *)buf->cur - p); \
     p -= 16; \
     MMI_SQ_ZERO(0, p); \
     diff = (diff / 16) + 0x70000000; \
@@ -73,7 +68,7 @@ extern u32 sceGsSyncPath(s32, s32);
         buf->total_vertices += vertex_count; \
         diff = (diff + 1) & 1; \
         buf->diff = diff; \
-        buf->start.p = buf->cur.p = buf->data + (diff << 11); \
+        buf->start = buf->cur = (uptr)(buf->data + (diff << 11)); \
     } else { \
         buf->total_vertices += vertex_count; \
     } \
@@ -104,7 +99,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
     ((u_long64 *)p)[2] = 0x2025400000000001UL;
     ((u_long64 *)p)[3] = 0x41;
     OVL_ZERO_2(buf, 0x1020, 0x1030);
-    buf->cur.p = buf->start.p = buf->data + 16;
+    buf->cur = buf->start = (uptr)(buf->data + 16);
     arc = list->arcs;
     vertex_count = 0;
     for (arc_index = 0; arc_index < list->count; arc++, arc_index++) {
