@@ -71,7 +71,7 @@ void TODrawMovieMessage(void)
         TOClosePktbuff();
         TODrawKick();
         if (Sg_GetDispMode() != 0 && Sg_GetDispMode() != 6) {
-            EE_PROTO(void (*)(void), TOOpenPktbuff)();
+            TOOpenPktbuff();
             if ((dc & 1) == 0) {
                 TOMakePktFrame(db->page[0].draw[0].bits.frame.FBP, db->page[0].draw[0].bits.frame.FBW, db->page[0].draw[0].bits.frame.PSM, (s32)db->page[0].draw[0].bits.frame.FBMSK);
             } else {
@@ -104,17 +104,13 @@ typedef struct {
     unsigned int p1;
 } ToGsPmode;
 
-extern s8 _to_g_TOMovieMessageEnable __asm__("g_TOMovieMessageEnable");
-extern s8 _to_g_TOMovieMessageFlagB __asm__("g_TOMovieMessageFlagB");
-extern s8 _to_g_TOMovieMessageFlagC __asm__("g_TOMovieMessageFlagC");
-
 void TOMovieMessageEnd(void)
 {
     ToGsPmode pmode;
 
     TOClearMessageSlot(0);
-    _to_g_TOMovieMessageEnable = 0;
-    if (_to_g_TOMovieMessageFlagB != 0) {
+    g_TOMovieMessageEnable = 0;
+    if (g_TOMovieMessageFlagB != 0) {
         pmode.EN1 = 0;
         pmode.EN2 = 1;
         pmode.MMOD = 0;
@@ -122,12 +118,12 @@ void TOMovieMessageEnd(void)
         pmode.SLBG = 0;
         pmode.ALP = 0x80;
         *(volatile u64 *)0x12000000 = *(u64 *)&pmode; /* volatile: GS PMODE (HW MMIO) */
-        if (_to_g_TOMovieMessageFlagC == 1) {
+        if (g_TOMovieMessageFlagC == 1) {
             TOTransImageHL(g_TOMovieMsgImageBuf, 0x2100, 0x1B, 0, 0, 0x200, 0x80);
         }
         TOSetMessageWindowMode(0);
-        _to_g_TOMovieMessageFlagB = 0;
-        _to_g_TOMovieMessageFlagC = 0;
+        g_TOMovieMessageFlagB = 0;
+        g_TOMovieMessageFlagC = 0;
     }
 }
 

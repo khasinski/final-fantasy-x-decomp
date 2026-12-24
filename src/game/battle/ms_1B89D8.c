@@ -131,8 +131,6 @@ void MsSetRamChrParam(int id);
 int MsSetChrImageDamageAttack(void *c);
 void MsBuildGearList(int id);
 
-extern u8 _ram_g_SaveData[] __asm__("g_SaveData");
-
 void MsSetRamChrData(void)
 {
     int i;
@@ -267,7 +265,7 @@ void MsSetRamChrData(void)
         g_BtlParty[i] = 0xFF;
     }
     for (i = 0; i < 0x11; i++) {
-        g_MsPartyReserveList[i] = _ram_g_SaveData[offsetof(SaveData, party.reserve) + i];
+        g_MsPartyReserveList[i] = g_SaveData.party.members[i + 3];
     }
     for (i = 0; i < 0x12; i++) {
         c = MsGetChr(i);

@@ -726,7 +726,8 @@ void *TOAddPktMesFontLRGBA(void *list, u8 *s, int x, int y, int style, int r, in
                 }
             }
             if (*s == 11) {
-                *(void *volatile *)&g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
+                list = TOAdpButtonIcon(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
+                g_TOPktCursor = list;
                 it->box.x0 += 0x16;
             }
             break;

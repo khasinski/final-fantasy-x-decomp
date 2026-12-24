@@ -285,7 +285,7 @@ void SndStandbyShoutStream(void *buffer, int size)
 void SndStartShoutStream(s32 arg0, s32 arg1, s32 arg2) {
     u32 temp_2;
 
-    EE_PROTO(void (*)(s32, s32, s32), SqsShoutStreamingStart)(arg0 EE_ONLY(, arg1, (TkCheckPlayVoice() != 0) ? arg2 : 0)); /* DEBT(TYPE): SqsShoutStreamingStart reads only the first argument */
+    SqsShoutStreamingStart(arg0, arg1, (TkCheckPlayVoice() != 0) ? arg2 : 0);
     temp_2 = g_SndShoutStreamState.pend | 1;
     g_SndShoutStreamState.pend = temp_2;
     g_SndShoutStreamBusy |= temp_2;

@@ -23,8 +23,6 @@ void abmap_select_nodes_by_cost(int n, u8 mode);
 
 
 
-/* EE quadword copies of aligned Sphere Grid vectors. */
-#define ABM_QUAD(ptr) (*(u_long128 *)(ptr))
 extern u_long128 g_AbmapPlayerLightColors[];
 extern float eff_sin_t[];
 
@@ -112,26 +110,33 @@ float abmap_get_tilt_angle(void)
     }
 }
 
+/* The two tilt buttons step through the three presets and start the turn to the new angle */
+static inline void abmap_ReadTiltButtons(void)
+{
+    if (g_AbmapMenuState->activeSlot >= 0) {
+        return;
+    }
+    if (lpamng->input.pressed & 2) {
+        if (++lpamng->tiltPreset >= 3) {
+            lpamng->tiltPreset = 0;
+        }
+    } else if (lpamng->input.pressed & 1) {
+        if (--lpamng->tiltPreset >= 3) {
+            lpamng->tiltPreset = 2;
+        }
+    } else {
+        return;
+    }
+    lpamng->tiltFrames = 30;
+    lpamng->tilt.start = (float)lpamng->rotation[0];
+    lpamng->tilt.target = abmap_get_tilt_angle();
+}
+
 void AbmapCtrlTilt(void)
 {
     AbmWork *w;
 
-    if (g_AbmapMenuState->activeSlot < 0) {
-        if (lpamng->input.pressed & 2) {
-            if (++lpamng->tiltPreset >= 3) {
-                lpamng->tiltPreset = 0;
-            }
-            goto set_rot; /* DEBT(GOTO): preserve ee-gcc CFG */
-        } else if (lpamng->input.pressed & 1) {
-            if (--lpamng->tiltPreset >= 3) {
-                lpamng->tiltPreset = 2;
-            }
-        set_rot:
-            lpamng->tiltFrames = 30;
-            lpamng->tilt.start = (float)lpamng->rotation[0];
-            lpamng->tilt.target = abmap_get_tilt_angle();
-        }
-    }
+    abmap_ReadTiltButtons();
     w = lpamng;
     if (w->tiltFrames > 0) {
         if (--w->tiltFrames == 0) {
@@ -591,21 +596,17 @@ void AbmapState_MovingToTarget(void)
     float v2[4] __attribute__((aligned(16)));
     AbmLink *ent2;
     AbmGridPoint *pt;
+    AbmNode *node;
 
     lpamng->moveProgress += lpamng->moveStep;
     pt = &lpamng->points[lpamng->movingPlayer];
 loop:
     {
         int cur = lpamng->moveNode;
-        register int off __asm__("$2"); /* DEBT(REG): keep the node offset separate from the address */
-        register AbmNode *e0 __asm__("$4"); /* DEBT(REG): node address before path lookup */
-        register int ex __asm__("$3"); /* DEBT(REG): x coordinate before float conversion */
-        off = cur * sizeof(AbmNode) + offsetof(AbmWork, nodes);
-        e0 = (AbmNode *)((u8 *)lpamng + off);
-        __asm__("" : "+r"(e0)); /* DEBT(ORDER): compute the node address before the coordinate loads */
-        ex = e0->x;
-        v0[0] = ex;
-        v0[1] = e0->y;
+
+        node = &lpamng->nodes[cur];
+        v0[0] = node->x;
+        v0[1] = node->y;
         v0[2] = 0.0f;
         v0[3] = 1.0f;
         if (lpamng->moveProgress >= 1.0f) {
@@ -634,9 +635,9 @@ finish:
                 pt->nodeIndex = v->moveNode;
             }
             {
-                AbmNode *e1 = &lpamng->nodes[lpamng->moveNode];
-                v0[0] = e1->x;
-                v0[1] = e1->y;
+                node = &lpamng->nodes[lpamng->moveNode];
+                v0[0] = node->x;
+                v0[1] = node->y;
             }
             {
                 float dist;

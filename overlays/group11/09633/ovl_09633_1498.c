@@ -23,8 +23,7 @@ typedef struct {
     u8 b18;
     u8 b19;
     u8 pad1A[0x2A];
-    /* DEBT(TYPE): alias-set-0 union keeps arr44[id] store ordered before w04 = 3. */
-    union { void *p; s32 i; } arr44[0x20];
+    uptr arr44[0x20];       /* struct Chr *, kept as numbers: the store of w04 stays behind them */
     void *pC4;
     void *pC8;
     void *pCC;
@@ -144,9 +143,9 @@ s32 dark_magus_summon_scene_init(void)
     f98 = &g_targets;
     id = effect_target_get_chr_id(-1);
     f98->b15 = --id;
-    f98->arr44[id].p = MsGetChrHandle(id);
+    f98->arr44[id] = (uptr)MsGetChrHandle(id);
     f98->b16 = --id;
-    f98->arr44[id].p = MsGetChrHandle(id);
+    f98->arr44[id] = (uptr)MsGetChrHandle(id);
     f98->w04 = 3;
 
     mgr = &g_particle_mgr;
