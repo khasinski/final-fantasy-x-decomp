@@ -51,8 +51,7 @@ void EgoLzr_draw_strip(TrailEffect *effect, void *unused)
   register s32 i __asm__("$20");
   s32 cnt;
   float (*src)[4];
-  /* DEBT(REG): Retain the vertex index across point copies. */
-  register s32 idx __asm__("$23");
+  s32 idx;
   float *world;
   float *view;
   u16 *cnts;
