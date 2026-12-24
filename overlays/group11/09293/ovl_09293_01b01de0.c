@@ -61,16 +61,9 @@ void death_blade_spark_emitter_task(P8Task *a0)
         a0->arg.half[0]--;
         return;
     }
-    {
-        int v = (u16)a0->arg.half[1] - 1;
-        int t = v << 16;
-        /* DEBT(ORDER): Keep v separate from t so sh fills the branch delay slot. */
-        __asm__("");
-        a0->arg.half[1] = v;
-        if (t == 0) {
-            effect_task_free(a0);
-            return;
-        }
+    if (--a0->arg.half[1] == 0) {
+        effect_task_free(a0);
+        return;
     }
     p = simple_particle_pool_alloc();
     if (p != 0) {

@@ -11,18 +11,21 @@ extern u8 g_particle_mgr[];
 extern void particle_model_track_caster_bone(ParticleModel *);
 
 
-void hellfire_hand_flames_start(void)
+ParticleModel *hellfire_hand_flames_start(void)
 {
     ParticleScene9351 *g = g_scene_work;
     ParticleModel *it = &g->items[8];
+    ParticleModel *started;
 
     particle_mgr_start(g_particle_mgr, it, 11, 0.05f, 0, 0, 0);
     it->arg.value = 0x11;
     it->update = particle_model_track_caster_bone;
 
     it = &g->items[9];
-    particle_mgr_start(g_particle_mgr, it, 11, 0.05f, 0, 0, 0);
-    BindSecondBeamModel(it, particle_model_track_caster_bone);
+    started = particle_mgr_start(g_particle_mgr, it, 11, 0.05f, 0, 0, 0);
+    it->arg.value = 0x37;
+    it->update = particle_model_track_caster_bone;
+    return started;
 }
 
 void hellfire_bezier_beams_task(P8Task *a0)
