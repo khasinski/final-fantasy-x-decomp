@@ -62,18 +62,6 @@ static __inline__ void p6_94d8(void *a0, void *a1)
     func_01B094D8(&msg);
 }
 
-static __inline__ void p6_7fb0_c0(OrbitFollower *a0, void *a1, OrbitNode *a2, EgoIVec *rot, s32 zval)
-{
-    AttachFollower msg;
-    msg.node = a0;
-    /* DEBT(ORDER): keep rot->v.z = 0x1000 after msg.node store in sched. */
-    __asm__("" : "+r"(zval), "+m"(msg.node));
-    rot->v.z = zval;
-    msg.parent = a1;
-    msg.basis = a2;
-    EgoCirPos_init(&msg);
-}
-
 static __inline__ void p6_7fb0(OrbitFollower *a0, void *a1, OrbitNode *a2)
 {
     AttachFollower msg;
@@ -97,6 +85,7 @@ again:
             EgoStdMat *obj = &g_orbit_stream_mats[0][0];
             EgoIVec *rot = &g_orbit_stream_rots[0];
             EgoNdPart *part = &g_orbit_stream_parts[0][0];
+            OrbitNode *orbit;
 
             ego_vec_init(node, &g_scene_root);
             node->v.x = 1.0f;
@@ -105,12 +94,10 @@ again:
             node->v.w = 0.12f;
 
             ego_ivec_init(rot, &g_scene_root);
+            orbit = &g_orbit_circle;
             p6_94d8(&g_ego_chrs, &rot->v);
-            {
-                /* DEBT(REG): keep &g_orbit_circle in $5 (a1) instead of $6 (a2) in case 0 stream 0. */
-                register OrbitNode *b0 __asm__("$5") = &g_orbit_circle;
-                p6_7fb0_c0(fol, &g_scene_root, b0, rot, 0x1000);
-            }
+            rot->v.z = 0x1000;
+            p6_7fb0(fol, &g_scene_root, orbit);
             fol->step = 0.065f;
             fol->multiplier = 0.8f;
 
