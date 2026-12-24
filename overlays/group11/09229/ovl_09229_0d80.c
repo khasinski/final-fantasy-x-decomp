@@ -1,5 +1,5 @@
 #include "../frame_particle.h"
-#include "../particle_random.h"
+#include "vu0.h"
 
 #include "ovl_resident.h"
 extern FrameParticle *earthquake_debris_alloc(void);
@@ -15,7 +15,6 @@ void earthquake_debris_emit(float *base)
     float r;
     float len;
     int a;
-    int odd;
     float s = 0.3f;
 
     earthquake_yaw_to_dir(v, g_caster_yaw16);
@@ -26,31 +25,22 @@ void earthquake_debris_emit(float *base)
         if (p == 0) {
             return;
         }
-        PARTICLE_RANDOM_FLOAT(r);
-        odd = c & 1;
-        /* DEBT(ORDER): Compute parity before converting the random angle. */
-        __asm__("");
+        VU0_RAND_UNIT(r);
         a = (int)(r * 8192.0f);
-        if (odd) {
+        if (c & 1) {
             a = -a;
         }
-        {
-            /* DEBT(REG): Load the base angle into $6 before adding the signed offset. */
-            register int e __asm__("$6") = g_caster_yaw16;
-            earthquake_yaw_to_dir(w, e + a);
-        }
-        PARTICLE_RANDOM_FLOAT(r);
+        earthquake_yaw_to_dir(w, g_caster_yaw16 + a);
+        VU0_RAND_UNIT(r);
         len = r * 20.0f + 30.0f;
         p->position[0] = base[0] + v[0] + w[0] * len;
         p->position[1] = base[1] - 5.0f;
         p->position[2] = base[2] + v[2] + w[2] * len;
         p->position[3] = 1.0f;
-        PARTICLE_RANDOM_FLOAT(r);
-        c--;
-        /* DEBT(ORDER): Decrement before calculating the scale. */
-        __asm__("");
+        VU0_RAND_UNIT(r);
         p->scale = (r * 3.0f + 1.0) * s;
         p->timer = 0;
         p->frame = 0;
+        c--;
     } while (c != -1);
 }
