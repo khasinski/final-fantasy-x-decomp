@@ -16,16 +16,16 @@ void besaid_splash_busy_wait_delay(void)
 {
     int i;
 
-    i = 1000000;
-    do { i--; MIPS_NOP(); } while (i != 0);
-    i = 1000000;
-    do { i--; MIPS_NOP(); } while (i != 0);
-    i = 1000000;
-    do { i--; MIPS_NOP(); } while (i != 0);
-    i = 1000000;
-    do { i--; MIPS_NOP(); } while (i != 0);
-    i = 1000000;
-    do { i--; MIPS_NOP(); } while (i != 0);
+    for (i = 0; i < 1000000; i++) {
+    }
+    for (i = 0; i < 1000000; i++) {
+    }
+    for (i = 0; i < 1000000; i++) {
+    }
+    for (i = 0; i < 1000000; i++) {
+    }
+    for (i = 0; i < 1000000; i++) {
+    }
 }
 
 int besaid_splash_effect_update(void)
