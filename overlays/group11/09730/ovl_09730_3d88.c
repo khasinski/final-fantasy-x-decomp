@@ -1,9 +1,9 @@
 #include "externs.h"
 extern unsigned char g_particle_heap_mgr[];
 
-int particle_free_pobject_done(void *a0)
+int particle_free_pobject_done(void *object)
 {
     g_PppCurrentHeapMgr = g_particle_heap_mgr;
-    _pppAllFreePObject(a0);
+    _pppAllFreePObject(object);
     return 1;
 }

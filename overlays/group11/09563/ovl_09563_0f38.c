@@ -1,4 +1,3 @@
-/* Overlay 09559: control, actor and pool helpers. */
 #include "common.h"
 
 int effect_sync_h_flush_get(void);

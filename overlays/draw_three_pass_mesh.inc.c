@@ -6,6 +6,7 @@
 #include "vu0.h"
 #include "three_pass_mesh_state.h"
 #include "vu0_overlay.h"
+#include "color_modulate.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
@@ -71,12 +72,6 @@ static inline void copy_qword(void *dst, void *src)
        table to retail's size; as the one block of MMI_COPY_VEC_A3 only the order of the spill slots differs. */
     MMI_COPY_LQ_A3(src);
     MMI_COPY_SQ_A3(dst);
-}
-
-/* value * alpha with full as 1.0 */
-static inline int modulate(int value, int alpha, int full)
-{
-    return value * alpha / full;
 }
 
 /* One corner: STQ of each pass, the face color (pass 2) shared by the other two passes with their own alpha,

@@ -1,4 +1,3 @@
-/* Overlay 09559: control, actor and pool helpers. */
 #include "scene_camera.h"
 
 extern SceneCamera g_scene_cameras[];

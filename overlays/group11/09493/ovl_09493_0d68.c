@@ -2,17 +2,17 @@
 #include "p8_particle_setup.h"
 
 extern u8 g_particle_prop_ops[];
-extern EffectScriptWord D_01B007A8[];
+extern EffectScriptWord g_scene_script_code[];
 extern void energy_rain_script_task(P8Task *);
 extern void energy_rain_uw_particle_task(P8Task *);
 extern P8PppMgr g_particle_mgr;
-extern void *D_01B08DA0;
+extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern void *g_scene_work;
 extern void *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
-extern u8 D_01BD8DC0[];
+extern u8 g_work_mem[];
 
 extern void energy_rain_uw_init_state(void);
 extern void effect_set_map_color_mod(int);
@@ -22,9 +22,9 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 
 #define SHARED_FN energy_rain_scene_start
-#define SHARED_S1 D_01BD8DC0
+#define SHARED_S1 g_work_mem
 #define SHARED_S2 g_particle_mgr
-#define SHARED_S3 D_01B08DA0
+#define SHARED_S3 g_particle_heap_buf
 #define SHARED_S4 g_ppp_packet_buf
 #define SHARED_S5 g_shape_packet_buf
 #define SHARED_S6 g_scene_work
@@ -33,7 +33,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 #define SHARED_S9 energy_rain_uw_init_state
 #define SHARED_S10 effect_script_start
 #define SHARED_S11 g_scene_script
-#define SHARED_S12 D_01B007A8
+#define SHARED_S12 g_scene_script_code
 #define SHARED_S13 effect_set_map_color_mod
 #define SHARED_S14 effect_task_alloc
 #define SHARED_S15 energy_rain_script_task

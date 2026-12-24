@@ -10,7 +10,7 @@ extern void seeded_trail_draw(SeededTrail *, float (*)[4], float *);
 void reels_elem_charge_trail_task(P8Task *task) {
     float mat[4][4];
     float pos[4];
-    FlightScene *base = g_scene;
+    ReelsScene *base = g_scene;
     TrailGroup *blk = &base->group;
     SeededTrail *sub;
 

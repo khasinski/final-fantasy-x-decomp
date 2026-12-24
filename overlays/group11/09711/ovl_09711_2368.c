@@ -1,7 +1,5 @@
 #include "scene_camera.h"
 
-             /* 0x190 */
-
 extern char D_01B0ADF0[];
 extern char g_kacam_file_name[];
 extern char g_msg_field_len[];

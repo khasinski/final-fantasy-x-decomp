@@ -43,6 +43,7 @@ s32 earthquake_update(void) {
         u32 d = (u32)(f - 0x28);
         g_pppPacketPtr = g_ppp_packet_mem;
         if (d < 0x43) {
+            /* DEBT(ORDER): Keep d live across the branch so global-alloc assigns $6 instead of coalescing into $3 (diff=4). */
             __asm__("" : : "r"(d));
             sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix);
             earthquake_debris_draw();

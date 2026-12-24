@@ -8,7 +8,7 @@ void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 float Ch_GetJimen(void *chr);
 void Ch_GetPos(void *chr, float *x, float *y, float *z);
 
-void *effect_target_get_handle(int a0);
+void *effect_target_get_handle(int idx);
 void effect_target_set_rot(int index, float yaw);
 float effect_target_get_height(int a0);
 
@@ -23,43 +23,43 @@ void hellbiter_set_target_yaw(int index, float yaw)
     effect_target_set_rot(index, yaw);
 }
 
-void hellbiter_target_get_pos(int a0, float *a1, int a2)
+void hellbiter_target_get_pos(int idx, float *pos, int mode)
 {
-    float tmp[4];
+    float point[4];
     void *chr;
-    float h;
+    float height;
 
-    chr = effect_target_get_handle(a0);
-    Ch_GetPos(chr, &a1[0], &a1[1], &a1[2]);
-    switch (a2) {
+    chr = effect_target_get_handle(idx);
+    Ch_GetPos(chr, &pos[0], &pos[1], &pos[2]);
+    switch (mode) {
     case 0:
         break;
     case 1:
-        Ch_OptposGet(chr, 6, tmp);
-        a1[1] = tmp[1];
+        Ch_OptposGet(chr, 6, point);
+        pos[1] = point[1];
         break;
     case 2:
-        h = effect_target_get_height(a0);
-        Ch_OptposGet(chr, 6, tmp);
-        a1[1] = tmp[1] - h * 0.5f;
+        height = effect_target_get_height(idx);
+        Ch_OptposGet(chr, 6, point);
+        pos[1] = point[1] - height * 0.5f;
         break;
     case 3:
-        a1[1] = Ch_GetJimen(chr);
+        pos[1] = Ch_GetJimen(chr);
         break;
     case 4:
-        Ch_OptposGet(chr, 0x10, a1);
+        Ch_OptposGet(chr, 0x10, pos);
         break;
     case 5:
-        Ch_OptposGet(chr, 0x11, a1);
+        Ch_OptposGet(chr, 0x11, pos);
         break;
     case 6:
-        Ch_OptposGet(chr, 0x10, a1);
-        a1[1] = Ch_GetJimen(chr);
+        Ch_OptposGet(chr, 0x10, pos);
+        pos[1] = Ch_GetJimen(chr);
         break;
     case 7:
-        Ch_OptposGet(chr, 0x11, a1);
-        a1[1] = Ch_GetJimen(chr);
+        Ch_OptposGet(chr, 0x11, pos);
+        pos[1] = Ch_GetJimen(chr);
         break;
     }
-    a1[3] = 1.0f;
+    pos[3] = 1.0f;
 }

@@ -136,7 +136,7 @@ u16 *opf_cirz_gw(ScriptThread *th, u16 *pc)
 u16 *opf_sph(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    float *point = th->m40[0];
+    float *point = th->workMatrix.values[0];
     ScriptSub *origin = opus_no_get(&th->pool, sub, sub->motion.id[0]);
     u_long128 q;
     u32 z;
@@ -152,45 +152,13 @@ u16 *opf_sph(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-/* Store xyz only. The fourth lane belongs to the script. */
-static inline void opfStorePosition(float *dst, u_long128 q)
-{
-    u32 z;
-    OPF_STORE_XY(dst, 0, q);
-    OPF_GET_Z(z, q);
-    __builtin_memcpy(&dst[2], &z, sizeof(z));
-}
-
 u16 *opf_rel(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    OpusPool *pool = &th->pool;
-    ScriptSub *first;
-    ScriptSub *second;
-    float *factor;
-    register float *dst __asm__("$5"); /* DEBT(REG): Use a1 for the output across the VU interpolation. */
-    float *start;
-    register float *end __asm__("$4"); /* DEBT(REG): Pass the second endpoint to the VU load via a0. */
-    u_long128 q;
+    ScriptSub *first = opus_no_get(&th->pool, sub, sub->motion.id[0]);
+    ScriptSub *second = opus_no_get(&th->pool, sub, sub->motion.id[1]);
 
-    {
-        s16 idx1 = sub->motion.id[0];
-        ScriptSub *owner = sub;
-        first = opus_no_get(pool, owner, idx1);
-    }
-    {
-        int idx2 = sub->motion.id[1];
-        ScriptSub *owner;
-        owner = sub;
-        second = opus_no_get(pool, owner, idx2);
-    }
-    dst = sub->pos;
-    start = first->pos;
-    end = second->pos;
-    factor = sub->params[1].xyz;
-    __asm__("" :  : "r"(factor)); /* DEBT(ORDER): Form both addresses before loading the scale. */
-    q = opf_lerp(factor, start, end);
-    opfStorePosition(dst, q);
+    OPF_LERP_POS(sub->pos, sub->params[1].xyz, first->pos, second->pos);
     return pc;
 }
 
@@ -198,22 +166,11 @@ u16 *opf_rel2(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *target = opus_no_get(&th->pool, sub, sub->motion.id[0]);
-    float x = sub->interpolationStartX;
-    register float *dst __asm__("$6"); /* DEBT(REG): Keep the destination in a2 while staging the start point. */
-    register float *end __asm__("$5"); /* DEBT(REG): Use a1 for the end position during the VU loads. */
-    register float *factor __asm__("$4"); /* DEBT(REG): Use a0 for the interpolation factor. */
-    u_long128 q;
 
-    dst = sub->pos;
-    end = target->pos;
-    factor = sub->params[1].xyz;
-    __asm__("" :  : "r"(factor)); /* DEBT(ORDER): Prepare the factor and endpoint before staging XYZ. */
-    th->result.vectors[0].x = x;
+    th->result.vectors[0].x = sub->interpolationStartX;
     th->result.vectors[0].y = sub->params[1].xyz[1];
     th->result.vectors[0].z = sub->params[1].xyz[2];
-    __asm__(""); /* DEBT(ORDER): Publish all three components before the VU load. */
-    q = opf_lerp(factor, th->result.values[0], end);
-    opfStorePosition(dst, q);
+    OPF_LERP_POS(sub->pos, sub->params[1].xyz, th->result.values[0], target->pos);
     return pc;
 }
 

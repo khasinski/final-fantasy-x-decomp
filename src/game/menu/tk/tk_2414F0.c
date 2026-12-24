@@ -6,8 +6,8 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-void TkMenuSetDummyControlerFlag(int v) {
-    g_TkMenuDummyControlerFlag = v;
+void TkMenuSetDummyControlerFlag(int flag) {
+    g_TkMenuDummyControlerFlag = flag;
 }
 
 int TkMenuGetDummyControlerFlag(void) {
@@ -26,8 +26,8 @@ int TkMenuGetDummyControlerT(void) {
     return g_TkMenuDummyControler[0];
 }
 
-int TOMenuGetDummyAnalogControler(int i) {
-    switch (i) {
+int TOMenuGetDummyAnalogControler(int axis) {
+    switch (axis) {
     case 2:
         return g_TkMenuDummyAnalogLeft[0];
     case 3:
@@ -40,23 +40,23 @@ int TOMenuGetDummyAnalogControler(int i) {
     return 0x80;
 }
 
-void TkMenuSetDummyControlerPending(int v) {
-    g_TkMenuDummyControlerPending = v;
+void TkMenuSetDummyControlerPending(int pad) {
+    g_TkMenuDummyControlerPending = pad;
 }
 
-void TOMenuSetDummyAnalogControler(int i, u8 v) {
-    switch (i) {
+void TOMenuSetDummyAnalogControler(int axis, u8 value) {
+    switch (axis) {
     case 2:
-        g_TkMenuDummyAnalogLeft[1] = v;
+        g_TkMenuDummyAnalogLeft[1] = value;
         break;
     case 3:
-        g_TkMenuDummyAnalogLeft[3] = v;
+        g_TkMenuDummyAnalogLeft[3] = value;
         break;
     case 0:
-        g_TkMenuDummyAnalogRight[1] = v;
+        g_TkMenuDummyAnalogRight[1] = value;
         break;
     case 1:
-        g_TkMenuDummyAnalogRight[3] = v;
+        g_TkMenuDummyAnalogRight[3] = value;
         break;
     }
 }

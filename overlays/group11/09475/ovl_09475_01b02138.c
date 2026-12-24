@@ -8,30 +8,30 @@ s32 kozuka_find_hit_triangles(Hit *out, Matrix transform, float *reference) {
     float high[4];
     MdcHdr *model;
     Vec *projected;
-    s32 ret;
+    s32 tri_count;
 
     kozuka_capture_target_mdc();
     model = g_target_mdc;
     projected = Sg_PacketGetPtr();
-    ret = kozuka_project_target_bounds(model, transform, projected, low, high);
-    if (ret < 3) {
-        return ret;
+    tri_count = kozuka_project_target_bounds(model, transform, projected, low, high);
+    if (tri_count < 3) {
+        return tri_count;
     }
-    ret = kozuka_filter_hit_triangles(out, reference, low, high, projected, 10.0f, 1, 1, 1);
-    if (ret >= 3) {
-        return ret;
+    tri_count = kozuka_filter_hit_triangles(out, reference, low, high, projected, 10.0f, 1, 1, 1);
+    if (tri_count >= 3) {
+        return tri_count;
     }
-    ret = kozuka_filter_hit_triangles(out, reference, low, high, projected, 10.0f, 0, 1, 1);
-    if (ret >= 3) {
-        return ret;
+    tri_count = kozuka_filter_hit_triangles(out, reference, low, high, projected, 10.0f, 0, 1, 1);
+    if (tri_count >= 3) {
+        return tri_count;
     }
-    ret = kozuka_filter_hit_triangles(out, reference, low, high, projected, 10.0f, 0, 0, 1);
-    if (ret >= 3) {
-        return ret;
+    tri_count = kozuka_filter_hit_triangles(out, reference, low, high, projected, 10.0f, 0, 0, 1);
+    if (tri_count >= 3) {
+        return tri_count;
     }
-    ret = kozuka_filter_hit_triangles(out, reference, low, high, projected, 1000.0f, 0, 0, 1);
-    if (ret >= 3) {
-        return ret;
+    tri_count = kozuka_filter_hit_triangles(out, reference, low, high, projected, 1000.0f, 0, 0, 1);
+    if (tri_count >= 3) {
+        return tri_count;
     }
     return kozuka_filter_hit_triangles(out, reference, low, high, projected, 1000.0f, 0, 0, 0);
 }

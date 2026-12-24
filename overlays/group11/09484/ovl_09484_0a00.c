@@ -3,7 +3,7 @@
 #include "p8_hit_effect.h"
 /* 09484 effect init (960 B). */
 
-#include "vu0.h"
+#include "vector_ops.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -39,11 +39,6 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
-
-static inline void copy_vec(float *dst, float *src)
-{
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 int blizzaga_fury_scene_init(void)
 {

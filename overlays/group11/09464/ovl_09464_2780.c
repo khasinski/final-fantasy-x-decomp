@@ -1,6 +1,5 @@
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
-#include "particle_scene_410.h"
 #include "effect.h"
 #include "ovl_resident.h"
 #include "externs.h"
@@ -12,17 +11,14 @@ extern u8 g_packet_buf[];
 
 extern int MsSetChrRot(s32, float);
 extern float ego_vec_angle_xz(EgoFloat4 *);
-extern void ego_targets_init_battle(void);
+extern void ego_targets_init_battle(int id);
 extern void ronso_seed_cannon_init_stub_1(void);
 extern void ronso_seed_cannon_init_stub_2(void);
 extern void ego_effect_start_task_clear_frame(void);
 
-int ronso_seed_cannon_init(void)
+int ronso_seed_cannon_init(int id)
 {
-    /* DEBT(REG): keep the overlay base in s7 across resource lookups. */
-    register ParticleScene410 *scene __asm__("$23") = (ParticleScene410 *)0x01B00000;
-
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
     g_packet_buf_start = g_packet_buf;
 
     ego_task_tag_init(&g_task_tag);
@@ -66,13 +62,13 @@ int ronso_seed_cannon_init(void)
         g_hit_effect_scale.v.w = 2.0f;
     }
 
-    op_oef2_set2(scene->resource);
-    g_particle_cfg = (EgoPartRes *)P8ParticleConfig(scene->resource, 0);
+    op_oef2_set2(g_effect_oef2);
+    g_particle_cfg = (EgoPartRes *)P8ParticleConfig(g_effect_oef2, 0);
     _pppInitData(&g_particle_cfg->config, &g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg->config, g_work_mem, 0x100000);
-    op_oef2_tex_clut_cue_multi(scene->resource, 0, 1000, 2);
-    op_oef2_sound_cue_multi(scene->resource, 0, 1000, 2);
-    op_oef2_stream_cue(op_oef2_a_get(scene->resource, 6, 2), 0, 2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 2), 0, 2);
     ronso_seed_cannon_init_stub_1();
     ronso_seed_cannon_init_stub_2();
     ego_effect_start_task_clear_frame();

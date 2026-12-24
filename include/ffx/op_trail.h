@@ -50,6 +50,7 @@ extern OpScratchStack g_OpScratchStack;
 extern OpScratchStack g_OpSprTailStack;
 extern s8 g_OpScratchStackIdx;
 extern s8 g_OpSprTailTop;
+#define EE_T0_COUNT (*(volatile u32 *)0x10000000) /* volatile: EE T0_COUNT (HW MMIO) */
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 
 int op_mdc_size_get_main(Chr *chr, int b, int c, int d);

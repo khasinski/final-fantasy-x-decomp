@@ -16,9 +16,9 @@ void ego_death_sprite_batch_task(EgoTaskCall *call)
     float mat[4][4];
     float screen[4][4];
     float second[4][4];
-    EgoFloat4 vector;           /* not used */
+    EgoFloat4 vector;           /* DEBT(PADDING): not used, stack space of the original */
     EgoFloat4 offset;
-    EgoFloat4 vector2;          /* not used */
+    EgoFloat4 vector2;          /* DEBT(PADDING): not used, stack space of the original */
     SpriteDraw draw;
     DeathSprites *work = call->context;
     int i, end;

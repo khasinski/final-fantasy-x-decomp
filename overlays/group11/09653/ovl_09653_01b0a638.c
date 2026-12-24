@@ -11,89 +11,89 @@ typedef struct {
 
 void thors_hammer_short_caster_task(EgoTaskCall *call)
 {
-    ShortCaster *w = call->context;
+    ShortCaster *work = call->context;
     MotionCall msg0;
     MotionCall msg1;
     MotionCall msg2;
     MotionCall msg3;
 
 loop:
-    switch (w->state) {
+    switch (work->state) {
     case 0:
     case 1:
         break;
     case 10:
-        msg0.chr = w->chr;
+        msg0.chr = work->chr;
         msg0.motion = 0xB8;
         EgoChr_play_motion_thunk(&msg0);
-        w->state++;
+        work->state++;
         break;
     case 11:
-        msg0.chr = w->chr;
+        msg0.chr = work->chr;
         EgoChr_check_motion_thunk(&msg0);
         if (msg0.motion != 0) {
-            w->state = 20;
+            work->state = 20;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 20: {
         MotionCall *p = &msg1;
-        p->chr = w->chr;
+        p->chr = work->chr;
         p->motion = 0xB9;
         EgoChr_play_motion_thunk(p);
-        w->state++;
+        work->state++;
         break;
     }
     case 21:
         break;
     case 30: {
         MotionCall *p = &msg1;
-        p->chr = w->chr;
+        p->chr = work->chr;
         p->motion = 0xBA;
         EgoChr_play_motion_thunk(p);
-        w->state++;
+        work->state++;
         break;
     }
     case 31:
-        msg1.chr = w->chr;
+        msg1.chr = work->chr;
         EgoChr_check_motion_thunk(&msg1);
         if (msg1.motion != 0) {
-            w->state = 40;
+            work->state = 40;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     case 40: {
         MotionCall *p = &msg2;
-        p->chr = w->chr;
+        p->chr = work->chr;
         p->motion = 0xBB;
         EgoChr_play_motion_thunk(p);
-        w->state++;
+        work->state++;
         break;
     }
     case 41:
         break;
     case 50:
-        w->state = 51;
+        work->state = 51;
         break;
     case 51:
         break;
     case 60: {
         MotionCall *p = &msg2;
-        p->chr = w->chr;
+        p->chr = work->chr;
         p->motion = 0xBD;
         EgoChr_play_motion_thunk(p);
-        w->state++;
+        work->state++;
         break;
     }
     case 61:
-        msg2.chr = w->chr;
+        msg2.chr = work->chr;
         EgoChr_check_motion_thunk(&msg2);
         if (msg2.motion != 0) {
             MotionCall *p = &msg3;
-            p->chr = w->chr;
+            p->chr = work->chr;
             p->motion = 0xBC;
             EgoChr_play_motion_thunk(p);
-            w->state++;
+            work->state++;
         }
         break;
     case 62:
@@ -103,6 +103,6 @@ loop:
         break;
     }
 
-    w->stateFrames++;
-    w->frames++;
+    work->stateFrames++;
+    work->frames++;
 }

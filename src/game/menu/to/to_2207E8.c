@@ -219,48 +219,48 @@ u8 *TOMenuGetArmsHelp(int id)
 
 u8 *TOMenuGetGetImportantHelp(int id)
 {
-    u8 *pos;
-    int sel = AtelGetSaveConfigHiragana() != 0;
-    KeyItemData *t = MsImportantPtr(id, &pos);
+    u8 *text;
+    int isKana = AtelGetSaveConfigHiragana() != 0;
+    KeyItemData *item = MsImportantPtr(id, &text);
 
-    pos += t->help.parts[sel].offset;
-    return pos;
+    text += item->help.parts[isKana].offset;
+    return text;
 }
 
 u8 *TOMenuGetGetImportantName(int id)
 {
-    u8 *pos;
-    int sel = AtelGetSaveConfigHiragana() != 0;
-    KeyItemData *t = MsImportantPtr(id, &pos);
+    u8 *text;
+    int isKana = AtelGetSaveConfigHiragana() != 0;
+    KeyItemData *item = MsImportantPtr(id, &text);
 
-    pos += t->name.parts[sel].offset;
-    return pos;
+    text += item->name.parts[isKana].offset;
+    return text;
 }
 
 u8 *TOMenuGetGetCommandName(int id)
 {
-    u8 *pos;
-    int sel = AtelGetSaveConfigHiragana() != 0;
-    PlayerCommandData *t = MsGetRomPlyCommand(id, &pos);
+    u8 *text;
+    int isKana = AtelGetSaveConfigHiragana() != 0;
+    PlayerCommandData *command = MsGetRomPlyCommand(id, &text);
 
-    pos += t->action.name.parts[sel].offset;
-    return pos;
+    text += command->action.name.parts[isKana].offset;
+    return text;
 }
 
 u8 *TOMenuGetGetCommandHelp(int id)
 {
-    u8 *pos;
-    int sel = AtelGetSaveConfigHiragana() != 0;
-    PlayerCommandData *t = MsGetRomPlyCommand(id, &pos);
+    u8 *text;
+    int isKana = AtelGetSaveConfigHiragana() != 0;
+    PlayerCommandData *command = MsGetRomPlyCommand(id, &text);
 
-    pos += t->action.help.parts[sel].offset;
-    return pos;
+    text += command->action.help.parts[isKana].offset;
+    return text;
 }
 
-void TOMenuHelpSetExtMode(s32 a, s32 b)
+void TOMenuHelpSetExtMode(s32 mode, s32 arg)
 {
-    g_TOMenuHelpExtMode = a;
-    g_TOMenuHelpExtArg = b;
+    g_TOMenuHelpExtMode = mode;
+    g_TOMenuHelpExtArg = arg;
 }
 
 s32 TOMenuHelpGetExtMode(void)
