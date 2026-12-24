@@ -6,22 +6,10 @@
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
 
-/* EE RAM buffer addresses, sizes, and GS VRAM block pointers for menu/TO subsystem */
-#define TO_BUF_MAIN_ADDR     0x1C80000
-#define TO_BUF_MAIN_SIZE     0x100000
+/* Help menu work and GS VRAM block pointers; the other areas are in menu_work_addr.h */
 #define TO_BUF_WORK_ADDR     0x800000
 #define TO_BUF_WORK_SIZE     0x200000
-#define TO_BUF_PKT_TMP_ADDR  0x1D80000
-#define TO_BUF_PKT_TMP_SIZE  0x80000
-#define TO_BUF_TK_MENU_ADDR  0x1E00000
-#define TO_BUF_TK_MENU_SIZE  0x100000
-#define TO_BUF_CMD_REC_ADDR  0x1F00000
-#define TO_BUF_CMD_REC_SIZE  0x100000
-#define TO_BUF_SUB0_ADDR     0x1C80000
-#define TO_BUF_SUB0_SIZE     0x20000
 #define TO_VRAM_TBP0         0x2ED0
-#define TO_BUF_SUB1_ADDR     0x1CA0000
-#define TO_BUF_SUB1_SIZE     0x20000
 #define TO_VRAM_TBP1         0x2ED4
 
 void func_002207E8(void) {
@@ -109,7 +97,7 @@ u32 TOMenuGetFaceSmnTexCbp(void)
 
 void TOMenuOpenPktBuffTmp(void)
 {
-    TOSetPktBuffAdrs(0x1D80000, 0x80000, 0x75300);
+    TOSetPktBuffAdrs(TO_BUF_PKT_TMP_ADDR, TO_BUF_PKT_TMP_SIZE, 0x75300);
     TOOpenPktbuff();
 }
 

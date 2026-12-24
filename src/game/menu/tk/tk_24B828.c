@@ -161,7 +161,7 @@ int Menu_FindFlagged(MenuListRow *tbl, int i, int end) {
 }
 
 void MenuItem_PackGear(void) {
-    MenuListRow *table = (MenuListRow *)0x1d57300;
+    MenuListRow *table = SYS_TBL;
     int next = 0;
     int count = TkMn2GetListCount();
     int i;
@@ -181,7 +181,7 @@ void MenuItem_PackGear(void) {
 
 void MenuItem_CountGearByOwner(void) {
     u8 *buf;
-    MenuListRow *e = (MenuListRow *)0x1d57300;
+    MenuListRow *e = SYS_TBL;
     int i;
     int j;
     int count = TkMn2GetListCount();
@@ -217,7 +217,7 @@ int MenuItem_SortGearByOwner(void)
 {
     u8 owner[0x400];
     u8 *buf;
-    MenuListRow *table = (MenuListRow *)0x1D57300;
+    MenuListRow *table = SYS_TBL;
     int count = TkMn2GetListCount();
     int i;
     int j;
@@ -252,7 +252,7 @@ int MenuItem_SortGearByKind(void)
 {
     u8 kind[0x400];
     u8 *buf;
-    MenuListRow *table = (MenuListRow *)0x1D57300;
+    MenuListRow *table = SYS_TBL;
     int count = TkMn2GetListCount();
     int i;
     int j;
@@ -293,7 +293,7 @@ void MenuItem_DrawGearCursor(Task *t, int x, int y) {
 
 void MenuItem_DrawGearRow(Task *t, int x, int y, int i, int b)
 {
-    u8 *e = (u8 *)0x01D57300;
+    MenuListRow *e = SYS_TBL;
     FlagRec rec;
     u8 *buf;
 
@@ -304,7 +304,7 @@ void MenuItem_DrawGearRow(Task *t, int x, int y, int i, int b)
         return;
     }
     rec = g_TkMn2IShopRowPlate;
-    e += i * 4;
+    e += i;
     rec.rect[0] = x;
     rec.rect[1] = y;
     TkMn2DrawShapeByKind(x, y, 0);
@@ -312,8 +312,8 @@ void MenuItem_DrawGearRow(Task *t, int x, int y, int i, int b)
     if (t->selectionStep > 0 && i == t->results[0]) {
         TkMn2DrawHandCursor(x + 2, y - 1, 1);
     }
-    if (e[2] != 0) {
-        TkMn2DrawMenuWeapon2(MsGetSaveWeapon(*(u16 *)e, &buf), x, y, 0);
+    if (e->b2 != 0) {
+        TkMn2DrawMenuWeapon2(MsGetSaveWeapon(e->id, &buf), x, y, 0);
         TkMn2DrawKickSyncPacket2();
     }
 }
@@ -352,7 +352,7 @@ void MenuItem_DrawGearInfo(Task *t) {
     int chr = -1;
 
     if (g_TkMenuItemGearMode != 0) {
-        MenuListRow *e = (MenuListRow *)0x1D57300;
+        MenuListRow *e = SYS_TBL;
         SaveEquipment *wpn;
         e += t->selection;
         if (e->id != 0 && e->b2 != 0) {
@@ -477,8 +477,8 @@ void TkMenuItemRefresh(int mode)
 {
     s32 max;
     u8 *buf;
-    MenuListRow *e = (MenuListRow *)0x1D57300;
-    u16 *numTbl = (u16 *)0x1D56F00;
+    MenuListRow *e = SYS_TBL;
+    u16 *numTbl = SYS_TBL2;
     u16 *typeBuf;
     u8 *numBuf;
     int i;
@@ -494,8 +494,8 @@ void TkMenuItemRefresh(int mode)
     }
     typeBuf = (u16 *)MsSaveItemTypeBuffer(&max);
     numBuf = MsSaveItemNumBuffer(&max);
-    e = (MenuListRow *)0x1D57300;
-    numTbl = (u16 *)0x1D56F00;
+    e = SYS_TBL;
+    numTbl = SYS_TBL2;
     g_TkMenuListFirstUsable = -1;
     g_TkMenuItemListMax = 0;
     for (i = 0; i < max; i++) {
@@ -621,7 +621,7 @@ int TkCalcImportantListMax(void)
 void TkMenuItemImportantRefresh(void)
 {
     u8 *pos;
-    u16 *p = (u16 *)0x1D56B00;
+    u16 *p = SYS_TBL_IMPORTANT;
     int i = 0;
     int max = TkMenuImportantListMax();
 
@@ -629,7 +629,7 @@ void TkMenuItemImportantRefresh(void)
         *p++ = 0;
     }
     g_TkMenuImportantCounter = 0;
-    p = (u16 *)0x1D56B00;
+    p = SYS_TBL_IMPORTANT;
     for (i = 0; i < max; i++) {
         int id = i + 0xA000;
 
@@ -1367,7 +1367,7 @@ void MenuItem_RefreshHelp(Task *o)
             break;
         case 1:
             if (idx < TkMenuImportantListMax()) {
-                idx = ((u16 *)0x1D56B00)[idx];
+                idx = SYS_TBL_IMPORTANT[idx];
 
                 if (idx != 0 && TkMsImportantGet(idx) != 0) {
                     help = TkMenuGetImportantHelp(idx);
@@ -1751,7 +1751,7 @@ void MenuItem_DrawListRow(Task *t, int x, int y, int idx, int mode)
         if (idx < 0 || idx >= TkMenuImportantListMax()) {
             return;
         }
-        idx = ((u16 *)0x1D56B00)[idx];
+        idx = SYS_TBL_IMPORTANT[idx];
         if (idx != 0 && TkMsImportantGet(idx) != 0) {
             TkMn2DrawShapeByKind(x, y, 1);
             TkMn2DrawMenuImportant(idx, x, y, 0);
@@ -2023,7 +2023,7 @@ loop:
         break;
     case 11: {
         u8 *buf;
-        MenuListRow *e = (MenuListRow *)0x1D57300;
+        MenuListRow *e = SYS_TBL;
 
         e += g_TkMenuItemListWindow->selection * 2 + MENU_GRID(g_TkMenuItemListWindow)->positions[0];
         if (MsGetRomItem(e->id, &buf)->action.menuTargetFlags & 8) {
@@ -2046,7 +2046,7 @@ loop:
     }
     case 12: {
         u8 *buf;
-        MenuListRow *e = (MenuListRow *)0x1D57300;
+        MenuListRow *e = SYS_TBL;
 
         e += g_TkMenuItemListWindow->selection * 2 + MENU_GRID(g_TkMenuItemListWindow)->positions[0];
         if (MsGetRomItem(e->id, &buf)->action.menuTargetFlags & 8) {
@@ -2077,7 +2077,7 @@ loop:
 
         MsSaveItemUse(g_TkMenuUseItemId, -1);
         TkMenuItemRefresh(0);
-        e = (MenuListRow *)0x1D57300;
+        e = SYS_TBL;
         e += g_TkMenuItemListWindow->selection * 2 + MENU_GRID(g_TkMenuItemListWindow)->positions[0];
         if (e->b2 != 0) {
             TkMenuItemClearWindow2();
@@ -2337,7 +2337,7 @@ loop:
         g_TkMenuItemGearMode = 0;
         break;
     case 42: {
-        MenuListRow *tbl = (MenuListRow *)0x1D57300;
+        MenuListRow *tbl = SYS_TBL;
         u16 b = tbl[g_TkMenuItemGearWindow->selection].id;
         u16 a = tbl[g_TkMenuItemGearWindow->results[0]].id;
 
@@ -2657,7 +2657,7 @@ loop:
         st = 16;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 7: {
-        MenuListRow *tbl = (MenuListRow *)0x1D57300;
+        MenuListRow *tbl = SYS_TBL;
         int side = 2;
         int idx = g_TkMenuItemListWindow->selection * 2 + MENU_GRID(g_TkMenuItemListWindow)->positions[0];
         int kind;
