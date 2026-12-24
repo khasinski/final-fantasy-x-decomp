@@ -5,7 +5,6 @@
 
 extern int g_emit_frame;
 
-void rcefPlayStream(int a0, int a1);
 
 void rcef_seq_ready0_wait_motion(W3Task *t);
 void bad_breath_seq_start_motion_delay30(W3Task *t);

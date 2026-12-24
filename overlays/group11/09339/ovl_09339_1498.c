@@ -48,10 +48,8 @@ extern u8 g_particle_heap_mgr[];
 extern void *g_particle_cfg;
 
 struct Chr;
-extern struct Chr *MsGetChrHandle(int arg);
 extern void MsSetMove(int, int, int, int, int, int, float, float, float, float, float);
 extern int MsSetChrDirTarget(int, int, int, int, int, int);
-extern void MsEffectEndMotion(int, int);
 
 extern void EgoChrPos_init(void *);
 extern void EgoOptpos_init(void *);

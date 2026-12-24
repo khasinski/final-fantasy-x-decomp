@@ -1,6 +1,7 @@
 #include "color_track.h"
 #include "p8_motion.h"
 #include "p8_effects.h"
+#include "p8_api.h"
 
 extern int g_ovl_delays[];
 extern float g_burst_offset_x[];
@@ -20,12 +21,7 @@ extern P8PObj g_vanish_particle;
 extern unsigned char g_ovl_res[];
 
 extern void boss_flash_death_main_task(P8Task *);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, float *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
-extern void effect_color_flash_start(ColorTrack *, int);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 void boss_flash_death_burst_task(P8Task *t) {
     unsigned char *mgr;

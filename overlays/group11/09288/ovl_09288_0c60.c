@@ -1,5 +1,6 @@
 #include "ffx/oef2.h"
 #include "p8_types.h"
+#include "p8_api.h"
 
 extern u8 g_particle_prop_ops_cfg0[];
 extern u8 g_particle_prop_ops_cfg1[];
@@ -14,10 +15,7 @@ extern u8 g_ppp_packet_mem_cfg0[];
 extern u8 g_particle_heap_mem_cfg1[];
 extern u8 g_ppp_packet_mem_cfg1[];
 
-extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 s32 boss_appear_scene_init(void)
 {

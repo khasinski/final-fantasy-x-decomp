@@ -1,6 +1,7 @@
 #include "p8_motion.h"
 #include "p8_types.h"
 #include "ovl_msg_types.h"
+#include "p8_api.h"
 /* 09289 task update & completion check (284 B). */
 
 extern OvlHdr g_ovl_hdr;
@@ -9,11 +10,6 @@ extern int g_ovl_timers[];
 extern char g_ovl_mgr[];
 extern void *g_ppp_packet_buf;
 
-extern int effect_target_get_chr_id(int);
-extern void effect_apply_damage(int, int);
-extern int effect_motion_seq_update(P8Motion *);
-extern int particle_mgr_update(void *, void *);
-extern void effect_task_terminate_after_delay(P8Task *);
 
 void toxic_cloud_main_task(P8Task *t)
 {

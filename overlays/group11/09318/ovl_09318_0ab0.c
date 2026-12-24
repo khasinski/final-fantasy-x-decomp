@@ -1,6 +1,7 @@
 #include "p8_motion.h"
 #include "color_track.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 /* 09318 effect initializer (612 B). */
 
 extern u8 g_ovl_buf[];
@@ -17,16 +18,7 @@ extern P8PObj g_particles[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_yaw(int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_color_flash_start(void *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_script_particles_poll(P8Task *);
 extern void stone_gaze_attach_bone14_cb(P8PObj *);
 
 int stone_gaze_scene_init(void)

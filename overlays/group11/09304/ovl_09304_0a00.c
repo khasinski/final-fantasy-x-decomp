@@ -6,12 +6,12 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern s32 g_spine_extra_delay_frames[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void effect_script_particles_poll(P8Task *);
 extern P8Motion g_caster_motion_seq;
 extern ParticleProjectile g_spines[];
 extern u8 *g_shape_packet_buf;
@@ -23,15 +23,7 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_work_mem[];
 
 extern void spines_impact_cb(ParticleProjectile *);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, float *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(void *);
-extern void particle_mgr_init(void *, void *, void *, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 extern void particle_projectile_start(void *, int, float);
 

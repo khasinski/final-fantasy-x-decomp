@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern P8Targets g_targets;
 extern u8 g_particle_prop_ops[];
@@ -26,18 +27,8 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void blender_main_task(P8Task *);
 extern void blender_emit_sparks_step(P8Task *);
 extern void blender_build_caster_mdc(void);
-extern float effect_target_get_yaw(int);
-extern void effect_target_set_org_mtx(int, void *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_apply_damage_all(void);
-extern void vec3_add_rotated_offset(float *, float *, float *);
-extern void *simple_particle_pool_init(void *, int);
-extern void effect_screen_blur_start(BlurTrack *, int);
 
 static inline float wrap_angle(float v)
 {

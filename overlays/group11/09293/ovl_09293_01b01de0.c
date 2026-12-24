@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 
 typedef struct Ovl09293Node {
     u_long128 q00;
@@ -19,30 +20,15 @@ typedef struct Ovl09293Node {
 } Ovl09293Node;
 
 extern u_long128 g_dissolve_sphere_centers[];
-extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion g_caster_motion_seq;
 extern Ovl09293Node g_dissolve_spheres[];
 extern u8 *g_caster_mdc;
 extern u8 g_particle_mgr[];
-extern int g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 
 struct Chr;
 
 void mesh_draw_influence_spheres(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, int a6);
-void *effect_target_get_handle(int a0);
-void effect_target_get_bone_pos(int a0, int a1, float *a2, float *a3);
-void effect_target_get_root_mtx(int a0, void *a1);
-void effect_target_get_bone_mtx_unscaled(int a0, int a1, void *a2);
-void effect_target_set_visible(int a0, int a1);
-void effect_target_set_draw_en_effect(int a0, int a1);
-void effect_target_get_root_light_mtx(int a0, void *a1);
-void effect_get_light_color_mtx(void *a0);
-void effect_target_set_texture_base(int a0, int a1, int a2);
-extern int effect_motion_seq_update(P8Motion *);
-void effect_task_free(void);
-int particle_mgr_update(void *a0, int a1);
-float bezier_eval_quad(float a0, float a1, float a2, float a3);
-void shape_player_init(ShapeParticle *a0, void *a1);
 ShapeParticle *simple_particle_pool_alloc(void);
 
 int death_aura_draw_update(void);
@@ -84,7 +70,7 @@ void death_blade_spark_emitter_task(P8Task *a0)
         __asm__("");
         a0->arg.half[1] = v;
         if (t == 0) {
-            effect_task_free();
+            effect_task_free(a0);
             return;
         }
     }

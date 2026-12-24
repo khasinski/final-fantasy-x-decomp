@@ -3,6 +3,7 @@
 #include "ffx/dma_channel.h"
 #include "p1_overlay.h"
 #include "ego_chr_ovr.h"
+#include "ovl_resident.h"
 
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 #define GIF_CHANNEL_BUSY 0x100
@@ -83,13 +84,8 @@ extern Copy16 g_vec4_ones;
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
 extern float Ch_GetDataScale(P1Chr *);
-extern void *op_spr_alloc(s32 size);
-extern void op_spr_free(s32 size);
 extern int sceGsSetDefLoadImage(void *, s16, s16, s16, s16, s16, s16, s16);
 extern s32 sceGsExecLoadImage(void *, void *);
-extern void sceVu0Normalize(float *, float *);
-extern void sceVu0InversMatrix(void *, void *);
-extern void FlushCache(s32);
 
 extern int EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoNode_detach(EgoChrOvr **);

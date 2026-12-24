@@ -2,14 +2,9 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_api.h"
 extern int MsSetChrPos(int, P8Point *);
 
-extern int effect_target_get_chr_id(int);
-extern int effect_motion_seq_update(P8Motion *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_free(P8Task *);
-extern void effect_task_enqueue(P8Task *);
-extern float curve_blend_5pt(float, float, float, float, float, float);
 
 void effect_chr_path_task(P8Task *a0);
 

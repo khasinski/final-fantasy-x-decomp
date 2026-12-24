@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
@@ -15,7 +16,6 @@ static inline void copy_vec(void *dst, void *src)
 extern int MsGetChrDir(s32, void *);
 extern ShapeParticle *simple_particle_pool_alloc(void);
 extern BounceParticle *bounce_particle_pool_alloc(void);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void thwack_launch_debris_cb(P8CharacterPath *arg)
 {

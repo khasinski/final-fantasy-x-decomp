@@ -3,6 +3,7 @@
 #include "p8_particle_setup.h"
 #include "vu0.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[];
 extern u8 *g_particle_heap_buf;
@@ -19,14 +20,7 @@ extern const P8MotCmd g_caster_motion_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void effect_motion_particles_done_task(P8Task *);
 
-extern void particle_mgr_init(void *, void *, void *, s32);
-extern void effect_target_get_pos(s32, void *, s32);
-extern float effect_target_get_yaw(s32);
-extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void simple_particle_pool_init(FlightParticle *, s32);
 
 s32 water_spurt_scene_init(void)
 {

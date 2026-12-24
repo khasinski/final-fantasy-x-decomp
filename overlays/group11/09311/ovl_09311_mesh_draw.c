@@ -4,14 +4,13 @@
 #include "vu0_overlay.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u64 g_GsEnvInitPacket[];
 
 extern void *sceDmaGetChan(s32);
 extern void sceDmaSend(void *, void *);
 extern void vu0_project_points_both(float *, float *, int, float *, float *);
-extern void effect_copy_screen_camera_mtx(float *, float *);
-extern float bezier_eval_quad(float, float, float, float);
 extern double fabs(double);
 
 static inline void copy_qword(void *dst, void *src)

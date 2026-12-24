@@ -3,12 +3,10 @@
 #include "animated_particle_slot.h"
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 extern u8 g_particle_mgr[];
 
-extern void effect_target_get_pos(int, P8Vec *, int);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void bulldoze_path_dust_cb(P8CharacterPath *path)

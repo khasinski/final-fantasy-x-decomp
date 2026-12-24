@@ -3,11 +3,11 @@
 #include "p8_particle_setup.h"
 #include "ovl_vec.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern void effect_task_terminate_after_delay(P8Task *);
 extern u8 effect_apply_damage_all[];
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_hit_particles[];
@@ -19,19 +19,8 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern int effect_motion_seq_update(P8Motion *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern int particle_mgr_update(void *, void *);
-extern void vec3_dir_to_pitch_yaw(Vec4 *, Vec4 *, Vec4 *);
-extern void vec3_add_rotated_offset(Vec4 *, Vec4 *, Vec4 *);
 extern void effect_chr_path_start(P8CharacterPath *, int, Vec4 *, int, float, float, float);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 void gnaw_main_task(P8Task *a0);
 

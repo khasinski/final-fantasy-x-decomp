@@ -81,7 +81,6 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern void Ch_CalcElement(Chr *);
-extern void MsEffectEndMotion(s32, s32);
 extern void EgoSpinVec_init(void *);
 extern void EgoFixMat_init(void *);
 extern void EgoFixMat_copy_from(void *);

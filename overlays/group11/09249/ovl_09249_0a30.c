@@ -1,4 +1,5 @@
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[];
 extern u8 *g_scene_work;
@@ -13,14 +14,7 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void rising_actor_main_task(P8Task *);
 extern void rising_actor_particles_task(P8Task *);
 
-extern void effect_chr_load_start(s32);
-extern s32 effect_chr_load_poll(s32);
-extern void particle_mgr_init(void *, void *, void *, s32);
 extern void rising_actor_work_init(void);
-extern void effect_set_map_color_mod(s32);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void animated_particle_pool_init(void *, s32);
 
 void rising_actor_load_start(void)
 {

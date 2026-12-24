@@ -6,17 +6,14 @@
 
 #include "ovl_vec.h"
 #include "externs.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 extern P8Motion g_caster_motion_seq;
 extern P8CharacterPath g_caster_paths[2];
 extern u8 g_particle_mgr[];
 
-extern void effect_task_terminate_after_delay(P8Task *);
 
-int effect_target_get_chr_id(int);
-s32 MsGetChrBtlPos(int, float *);
 void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
-int effect_motion_seq_update(P8Motion *);
-int particle_mgr_update(void *, void *);
 
 void blades_main_task(P8Task *t)
 {

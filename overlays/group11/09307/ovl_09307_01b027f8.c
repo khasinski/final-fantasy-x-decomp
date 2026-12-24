@@ -1,6 +1,7 @@
 struct Oef2Hdr;
 #include "ego_init.h"
 #include "ovl_resident.h"
+#include "externs.h"
 
 typedef struct {
     EgoTask task;
@@ -52,7 +53,6 @@ extern void MsSetBindToElem(s32, s32, s32);
 extern void EgoSpinAng_init(void *);
 extern void EgoMoveVec_rebind(void *);
 extern void EgoMoveVec_init(void *);
-extern void effect_calc_target_group_center(void *);
 extern void EgoTgts_free(void *);
 extern void EgoChr_play_motion_loop_thunk(void *);
 extern void EgoChr_get_optpos_thunk(void *);

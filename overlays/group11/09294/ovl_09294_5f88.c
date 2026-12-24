@@ -1,14 +1,14 @@
 #include "bounce_particle.h"
+#include "p8_api.h"
 
 extern BounceParticle *g_bounce_particle_pool;
 extern s32 g_bounce_particle_next_index;
 extern s32 g_bounce_particle_pool_size;
 
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void bounce_particle_pool_update(P8Task *);
 
-P8Task *bounce_particle_pool_init(BounceParticle *buf, s32 count) {
+P8Task *bounce_particle_pool_init(void *arg, s32 count) {
+    BounceParticle *buf = arg;
     s32 i;
     P8Task *task;
 

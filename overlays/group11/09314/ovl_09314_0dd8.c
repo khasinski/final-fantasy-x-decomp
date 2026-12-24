@@ -3,6 +3,7 @@
 #include "p8_effects.h"
 #include "color_track.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern u8 g_work_mem[];
 extern s32 g_effect_id;
@@ -22,17 +23,9 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void mana_beam_main_task(P8Task *);
 
 extern void effect_targets_sort_list(s32, s32);
-extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_color_flash_start(void *, s32);
 extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
-extern void effect_set_map_color_mod(s32);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void mana_beam_select_script(void);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void simple_particle_pool_init(void *, s32);
 
 s32 mana_beam_scene_init(void)
 {

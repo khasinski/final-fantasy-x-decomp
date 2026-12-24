@@ -4,6 +4,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 #define VEC_COPY(dst, src) do { MMI_COPY_VEC_A3((dst), (src)); } while (0)
 
 extern u8 g_particle_prop_ops[];
@@ -24,14 +25,7 @@ extern u8 g_work_mem[];
 
 extern void voodoo_spawn_clone(void);
 extern void voodoo_set_clone_scale(void);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, P8Vec *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 static inline float wrap_angle(float a)
 {

@@ -2,6 +2,7 @@
 #include "shape_particle.h"
 #include "ovl_vec.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 /* 09286 projectile/particle update task (528 B). */
 
 typedef struct {
@@ -18,14 +19,9 @@ extern u8 g_ovl_mgr[];
 
 extern void effect_get_caster_bone_pos_indexed(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
-extern float bezier_eval_quad(float, float, float, float);
-extern void particle_mgr_free(void *, void *);
-extern int effect_task_free(void *);
 extern ShapeParticle *simple_particle_pool_alloc(void);
-extern int *particle_mgr_get_shape_anim(void *, int);
-extern void shape_player_init(void *, int);
 
-void thrown_item_arc_spark_task(void *arg0)
+void thrown_item_arc_spark_task(P8Task *arg0)
 {
     Ovl09286State_0c78 *st = &g_thrown_item_arc;
     P8PObj *ctx;

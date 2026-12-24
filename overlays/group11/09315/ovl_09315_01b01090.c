@@ -1,8 +1,8 @@
 #include "vu0.h"
 #include "haze_scene.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
-extern float bezier_eval_cubic(float, float, float, float, float);
-extern void sceVu0UnitMatrix(float (*)[4]);
 extern void seeded_trail_draw_haze(SeededTrail *, float (*)[4], float *);
 
 void karma_trail_update_task(P8Task *task)

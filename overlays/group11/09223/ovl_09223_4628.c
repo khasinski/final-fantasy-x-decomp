@@ -3,6 +3,7 @@
 #include "ovl_msg_types.h"
 #include "externs.h"
 extern void seed_burst_seed_task(void *);
+/* Keeping void * return here: ovl_resident.h's void prototype differs by 4 insns (16 B) at 0xa0. */
 extern void *sceVu0CopyVector(void *, void *);
 extern void EgoVecThrow_init(void *);
 

@@ -5,6 +5,7 @@
 /* 09343 effect init (916 B). */
 
 #include "vu0.h"
+#include "p8_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -14,7 +15,6 @@ extern u8 g_caster_particle_sound_cmds[];
 extern u8 g_target_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Targets g_targets;
-extern u8 particle_apply_damage[];
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_hit_particles[];
 extern BlurTrack g_screen_blurs[];
@@ -25,22 +25,8 @@ extern P8PObj g_caster_particle;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 
-extern void effect_script_particles_poll(P8Task *);
-extern int effect_target_get_chr_id(int);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_set_map_color_mod(int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
 extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern float vec3_distance(void *, void *);
-extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 int ochu_dance_scene_init(void)
 {

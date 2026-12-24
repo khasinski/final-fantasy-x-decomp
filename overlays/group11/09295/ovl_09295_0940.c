@@ -8,6 +8,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
@@ -30,21 +31,8 @@ extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_target_motion_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 
-extern void particle_mgr_init(void *, void *, void *, s32);
-extern void effect_targets_get_center_pos(void *);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern float effect_target_get_yaw(s32);
 extern void effect_chr_path_start(P8CharacterPath *, s32, float *, s32, float, float, float);
-extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
-extern void effect_target_get_pos(s32, void *, s32);
-extern void effect_target_set_org_mtx(s32, void *);
-extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
-extern void simple_particle_pool_init(void *, s32);
-extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
-extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void thwack_launch_main_task(P8Task *);
 extern void thwack_launch_path_task(P8Task *);

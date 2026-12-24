@@ -2,6 +2,7 @@
 #include "p8_character_path.h"
 #include "ffx/oef2.h"
 #include "p8_effects.h"
+#include "p8_api.h"
 
 #define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
 
@@ -27,19 +28,8 @@ extern u8 *g_ppp_packet_buf;
 extern Oef2Hdr g_effect_oef2_data;
 extern u8 g_work_mem[];
 
-extern void effect_target_get_pos(int, P8Vec *, int);
-extern void effect_target_get_btl_pos(int, P8Vec *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
-extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
-extern float vec3_distance(P8Vec *, P8Vec *);
 extern void effect_chr_path_start(P8CharacterPath *, int, P8Vec *, float, float, float, int);
-extern void animated_particle_pool_init(void *, int);
-extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 int bulldoze_scene_init(void)
 {

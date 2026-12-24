@@ -1,5 +1,6 @@
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 
 extern unsigned char g_ovl_buf[];
 extern unsigned char g_particle_prop_ops[];
@@ -12,11 +13,6 @@ extern unsigned char *g_ppp_packet_buf;
 extern unsigned char g_ovl_res[];
 
 extern void boss_flash_death_burst_task(P8Task *);
-extern void effect_targets_init_field(int);
-extern void effect_set_map_color_mod(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 int boss_flash_death_scene_init(void) {

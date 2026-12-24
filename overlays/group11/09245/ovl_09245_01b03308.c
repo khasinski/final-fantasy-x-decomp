@@ -17,8 +17,6 @@ void EgoChr_set_org_mtx_thunk(void *);
 void EgoChr_play_motion_loop_thunk(void *);
 void EgoChr_get_pos_thunk(void *);
 void EgoChr_get_yaw16_thunk(void *);
-void func_01B08CE8(void *);
-void func_01B09E70(void *);
 
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }

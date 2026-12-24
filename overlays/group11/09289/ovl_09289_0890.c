@@ -1,6 +1,8 @@
 #include "p8_motion.h"
 #include "p8_effects.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -17,15 +19,7 @@ extern P8Targets g_ovl_hdr;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_caster_particle;
 
-extern void particle_mgr_init(void *, void *, void *, int);
 extern P8PObj *particle_mgr_start(void *, void *, int, int, float, int, int);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_yaw(int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern double sqrt(double);
-extern void effect_sound_follower_start(void *, void *, void *, int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 
 int toxic_cloud_scene_init(void) {
     float vec[4];

@@ -2,21 +2,14 @@
 #include "p8_types.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern int g_target_count;
 extern MotionPath9295 g_target_paths[];
-extern int g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 extern u8 g_particle_mgr[];
 extern u16 g_caster_path_flags;
-extern void effect_task_terminate_after_delay(P8Task *);
 
-extern int particle_mgr_update(void *, int);
-extern void effect_target_set_org_mtx(int, int);
-extern void effect_target_set_visible(int, int);
-extern float bezier_eval_cubic(float, float, float, float, float);
-extern void effect_target_make_scale_rot_mtx(int, void *, void *);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_free(void *);
 
 void thwack_launch_main_task(P8Task *task)
 {

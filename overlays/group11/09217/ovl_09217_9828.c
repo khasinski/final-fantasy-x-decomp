@@ -66,7 +66,6 @@ extern EgoSe g_breath_ses[2];
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern Chr *MsGetChrHandle(int arg);
 extern void EgoThTgt_init_with_aux(void *);
 extern void EgoThCst_get_flag_800(void *);
 extern void EgoThCst_init(void *);

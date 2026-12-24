@@ -2,6 +2,7 @@
 #include "particle_projectile.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern Sequence g_breath_sequence;
 extern int g_target_count;
@@ -10,18 +11,8 @@ extern P8PppMgr g_particle_mgr;
 extern P8PObj g_breath_start_particles[], g_hit_particles[];
 extern ParticleProjectile g_breath_projectiles[];
 extern u8 g_projectile_sound_seqs[][64], g_effect_oef2_data[], g_projectile_sound_cmds[];
-extern void effect_caster_face_target(int, int, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(P8PppMgr *, void *, int, int, int, void (*)(P8PObj *), float);
-extern void effect_target_get_pos(int, float *, int);
-extern float effect_target_get_yaw(int);
-extern int effect_target_get_chr_id(int);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
-extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void burst_breath_emit_sparks_cb(ParticleProjectile *);
-extern void particle_apply_damage(P8PObj *);
-extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void animated_trail_init(AnimatedTrail *, void *, float *);
 extern void particle_projectile_start(ParticleProjectile *, int, float);
 

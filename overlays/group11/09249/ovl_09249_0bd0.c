@@ -1,4 +1,5 @@
 #include "task_transition.h"
+#include "p8_api.h"
 
 typedef struct {
     u8 pad00[0x46C];
@@ -13,10 +14,8 @@ typedef struct {
 extern Work62B0_09249_0bd0 *g_scene_work;
 extern u8 g_particle_mgr[];
 extern void *g_ppp_packet_buf;
-extern void effect_task_terminate_after_delay(P8Task *);
 extern s32 g_actor_motion_seq_done;
 
-extern s32 particle_mgr_update(void *, void *);
 
 void rising_actor_particles_task(P8Task *s1)
 {

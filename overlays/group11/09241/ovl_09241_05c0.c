@@ -1,15 +1,11 @@
 #include "ovl_resident.h"
+#include "p8_api.h"
 /* Shared 09241-family overlay setup (120 B, 4+ containers). */
 
 extern int g_effect_id;
 extern int g_ready_sent;
 extern unsigned char g_ovl_res[];
 
-extern void effect_save_screen_color(void);
-extern void effect_task_pool_init(void);
-extern void effect_list_pool_init(void);
-extern void effect_tex_clut_cue_range(void *, int, int);
-extern void effect_sound_cue_range(void *, int, int);
 
 int effect_ovl_init_no_targets(int arg)
 {

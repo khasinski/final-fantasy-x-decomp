@@ -11,6 +11,7 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
+#include "p8_api.h"
 typedef struct Particle9313 {
     float rot[4];     /* 0x00 */
     float rvel[4];    /* 0x10 */
@@ -53,29 +54,11 @@ extern P8PObj g_caster_ground_particle;
 extern s8 g_hit_target_indices[];
 extern Spawner9313 g_hit_spawner;
 extern int g_targets[];
-extern void particle_apply_damage(P8PObj *);
-extern void effect_task_terminate_after_delay(P8Task *task);
 
-void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
 void effect_screen_fade_gray_start(void *a0, float f0, float f1, int a1, int a2);
-void effect_set_map_color_mod(int a0);
 void particle_obj_pool_init(void *a0, int a1);
-void effect_sound_follower_start(void *a0, void *a1, void *a2, int a3);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-P8Task *effect_task_alloc(P8TaskFn fn);
-void effect_task_enqueue(P8Task *t);
-void *Sg_PacketGetPtr(void);
-extern int effect_motion_seq_update(P8Motion *);
-float effect_target_get_yaw(int a0);
 P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
-void effect_target_get_pos(int a0, void *a1, int a2);
 void effect_targets_pick_weighted_hits(void *a0);
-int particle_mgr_update(P8PppMgr *a0, void *a1);
-int effect_target_get_chr_id(int a0);
-void MsEffectEndMotion(int a0, int a1);
-void effect_copy_screen_camera_mtx(void *a0, void *a1);
-void effect_task_free(P8Task *a0);
-void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 P8PObj *particle_obj_pool_alloc(void);
 
 void gatling_gun_shell_draw_init(void);

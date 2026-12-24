@@ -9,6 +9,7 @@
 #include "p8_types.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 typedef struct Slot9392 {
     u8 pad00[0xC4];
     float fC4;
@@ -80,39 +81,15 @@ extern Obj9392 *g_scene_work;
 extern u8 *g_caster_mdc;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-extern void particle_mgr_init(void *, void *, void *, int);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void effect_set_map_color_mod(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_light_mgr_init(void *);
-extern int effect_script_run(EffectScript *);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_free(void *);
-extern int particle_mgr_update(void *, void *);
-extern void effect_set_party_visible(int);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_light_mgr_restore(void *);
 struct Chr;
-extern struct Chr *effect_target_get_handle(int);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void effect_light_mgr_set_color(void *, int, void *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
-extern void effect_screen_shake_start(ParticleShake *, int);
-extern void effect_gs_set_overlay_blend_state(void);
-extern void effect_target_get_root_mtx(int, void *);
 extern void mesh_draw_animated_uv(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
-extern void effect_gs_restore_test_zbuf(void);
 extern void triangle_particles_gs_setup(void);
 extern int triangle_particles_update_draw(void *, void *, void *, int);
 extern void triangle_particles_gs_restore(void);
 extern void triangle_particles_init_from_mesh(void *, void *);
 extern void pppFpIDdispOff(int);
-extern void effect_color_flash_start(void *, int);
-extern void effect_target_get_bone_pos(int, int, int, void *);
-extern void effect_light_mgr_set_dir(void *, int, void *, int);
-extern void effect_target_set_effect_level(int, int);
 
 void metamorphosis1_script_task(P8Task *a0);
 void metamorphosis1_particles_task(P8Task *);

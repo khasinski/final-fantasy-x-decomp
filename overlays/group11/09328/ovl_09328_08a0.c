@@ -6,6 +6,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "p8_api.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
@@ -23,19 +24,11 @@ extern u8 g_caster_sound_cmds[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 
-extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_obj_pool_init(void *, s32);
-extern float effect_target_get_yaw(s32);
-extern void vec3_add_rotated_offset(void *, void *, void *);
 extern P8PObj *particle_obj_pool_alloc(void);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void shape_projectile_launch_trail(Flight *);
 extern int effect_targets_pick_weighted_hits(s8 *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void blitzball_rush_main_task(P8Task *);
 extern void blitzball_rush_ground_hit_cb(Flight *);

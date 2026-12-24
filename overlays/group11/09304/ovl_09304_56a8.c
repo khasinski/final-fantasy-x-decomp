@@ -1,9 +1,8 @@
 #include "particle_projectile.h"
 
 #include "ovl_resident.h"
-extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
+#include "externs.h"
+#include "p8_api.h"
 extern void particle_projectile_move_task(P8Task *);
 
 void particle_projectile_start(ParticleProjectile *o, int mode, float speed)

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "externs.h"
+#include "ovl_resident.h"
 
 extern int MsEffectSetMotionAlias(s32, s32);
 extern s32 MsTestCheckMotion(s32);
 extern void seed_burst_volley_start(void *);
-extern void MsEffectEndMotion(s32, s32);
 
 extern u16 g_scene_state;
 extern float g_state_time_sec;

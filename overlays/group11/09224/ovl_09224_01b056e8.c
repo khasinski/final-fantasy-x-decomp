@@ -2,13 +2,13 @@
 #include "ffx/types.h"
 #include "p9_overlay.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 extern ShapeDrawParams g_shape_draw_work;
 extern FlightParticle *g_simple_particle_pool;
 extern int g_simple_particle_pool_size;
 extern int g_active_particle_count;
 
-void effect_copy_screen_camera_mtx(float m1[4][4], float m2[4][4]);
 void sceVu0CopyMatrix(float dst[4][4], float src[4][4]);
 
 void simple_particle_pool_update(void)

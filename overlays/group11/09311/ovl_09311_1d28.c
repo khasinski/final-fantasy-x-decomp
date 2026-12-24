@@ -1,15 +1,11 @@
 #include "p8_motion.h"
 #include "task_transition.h"
 #include "externs.h"
+#include "p8_api.h"
 
-extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion g_caster_motion_seq;
 extern u8 g_particle_mgr[];
 
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_sound_seq_update(void *);
-extern void effect_vec_copy(void *, void *);
-extern int particle_mgr_update(void *, void *);
 
 void orb_death_main_task(P8Task *task)
 {

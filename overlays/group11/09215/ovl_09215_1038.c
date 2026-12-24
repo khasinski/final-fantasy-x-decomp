@@ -3,11 +3,10 @@
 #include "particle_projectile.h"
 #include "shape_particle.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern P8PppMgr g_ovl_mgr;
 
-extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void shape_player_init(void *, void *);
 extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void burst_breath_emit_sparks_cb(ParticleProjectile *obj)

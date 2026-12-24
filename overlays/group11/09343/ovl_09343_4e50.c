@@ -1,8 +1,8 @@
 #include "blur_track.h"
 #include "p8_types.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
-extern void effect_task_free(P8Task *);
 
 void effect_screen_blur_task(P8Task *t) {
     BlurTrack *b = t->arg.work;

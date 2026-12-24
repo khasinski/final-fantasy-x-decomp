@@ -1,5 +1,6 @@
 struct Oef2Hdr;
 #include "scene.h"
+#include "ovl_resident.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;
@@ -28,7 +29,6 @@ extern EgoPartRes *g_particle_cfg;
 
 void MsSetChrShadow(u8, s32);
 int MsCheckChrDisableJump(s32);
-int MsSetDamage(int a, int v, int z);
 
 void heave_build_ground_omd(void *, EgoVec *, EgoIVec *);
 void heave_launch_start(HeaveLaunchWork *, EgoChr *, EgoChrs *, EgoChr *);

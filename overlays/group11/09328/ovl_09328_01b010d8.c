@@ -3,10 +3,10 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-void shape_player_init(ShapePlayer *, ShapeAnimation *);
 void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 BounceParticle *bounce_particle_pool_alloc(void);
 void shape_projectile_start(Flight *, float);

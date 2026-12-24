@@ -6,6 +6,7 @@
 #include "p8_particle_setup.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern u8 g_heap_buf[];
 extern void *g_particle_heap_buf;
@@ -22,30 +23,10 @@ extern EffectScriptWord g_scene_script_code[];
 extern float g_camera_position_keys[];
 extern float g_camera_target_keys[];
 
-extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void effect_target_bindeff_off(int);
-extern void effect_camera_init(int);
-extern void effect_camera_set_active(int);
-extern EffectCamera *effect_camera_get_slot(int);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern int effect_script_run(EffectScript *);
-extern int particle_mgr_update(P8PppMgr *, void *);
-extern void effect_motion_seq_end(P8Motion *, int);
-extern void effect_target_set_visible_appear(int, int);
-extern void effect_camera_free(void);
-extern void effect_task_terminate_after_delay(P8Task *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_yaw(int);
-extern void effect_target_set_gravity(int, int);
-extern int effect_target_get_handle(int);
-extern void Ch_EnMapID(int, int);
+extern void Ch_EnMapID(void *, int);
 extern void effect_camera_track_set_table(EffectCamera *, int, float *, int, int);
-extern void effect_screen_shake_start(ParticleShake *, int);
 
 void sink_death_main_task(P8Task *task);
 

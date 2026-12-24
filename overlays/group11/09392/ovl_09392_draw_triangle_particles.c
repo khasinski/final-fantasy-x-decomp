@@ -8,6 +8,7 @@
 #include "../../textured_mesh_matrix.h"
 #include "ovl_qword.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 typedef float Matrix[4][4];
 
 static inline int clip_status(void) {
@@ -22,7 +23,6 @@ static inline void copy_qword(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
-extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 static inline void add_xyz(float *d, float *a, float *b) {
     VU0_ADD_XYZ(d, a, b);
 }

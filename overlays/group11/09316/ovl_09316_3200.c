@@ -2,10 +2,10 @@
  * Shared across open battle-effect containers (2 functions, 384 bytes)
  */
 #include "ego_chrs.h"
+#include "ovl_resident.h"
 
 extern EgoClass g_ego_chrs_class; /* EgoChrs */
 
-u8 *MsGetBattleList(int chr, int *out_cnt);
 void EgoChr_init(void *m);
 void EgoChr_detach_thunk(void *m);
 void EgoChr_restore_thunk(void *m);

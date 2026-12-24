@@ -1,5 +1,6 @@
 #include "p8_motion.h"
 #include "p8_particle_setup.h"
+#include "p8_api.h"
 /* 09226 effect initializer (424 B). */
 
 extern u8 g_ovl_buf[];
@@ -14,16 +15,7 @@ extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_target_center_particle[];
 
-extern void particle_mgr_init(void *, void *, void *, int);
 extern P8PObj *particle_mgr_start(void *, void *, int, int, float, int, void *);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_targets_get_center_pos(void *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern void vec3_dir_to_pitch_yaw(float *, float *, void *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_script_particles_poll(P8Task *);
 
 int sonic_boom_scene_init(void)
 {

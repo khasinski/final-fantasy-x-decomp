@@ -1,5 +1,6 @@
 #include "p8_motion.h"
 #include "p8_types.h"
+#include "p8_api.h"
 /* Shared 09291/09703 task completion check (176 B, 2 containers). */
 
 extern P8Motion g_caster_motion_seq;
@@ -7,10 +8,6 @@ extern int g_damage_applied;
 extern char g_ovl_mgr[];
 extern void *g_ppp_packet_buf;
 
-extern int particle_mgr_update(void *, void *);
-extern void effect_apply_damage(int, int);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_terminate_after_delay(P8Task *);
 
 void effect_motion_particles_damage_on_end_task(P8Task *t)
 {

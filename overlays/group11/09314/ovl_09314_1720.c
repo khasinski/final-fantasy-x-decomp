@@ -1,15 +1,12 @@
 #include "scene.h"
 #include "effect_script.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern void mana_beam_charge_sparks_task(P8Task *);
 extern void mana_beam_hit_sparks_task(P8Task *);
 extern ManaBeamHitEmitter g_hit_spark_emitters[];
 
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern s32 effect_target_get_chr_id(s32);
-extern s32 effect_apply_damage(s32, s32);
 
 void mana_beam_sync_caster_yaw(P8PObj *s0)
 {

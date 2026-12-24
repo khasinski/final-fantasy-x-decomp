@@ -1,20 +1,19 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #include "target_group.h"
 #include "p6_short_visit.h"
+#include "externs.h"
+#include "ovl_resident.h"
 
 typedef struct {
     EgoNode *obj;
     EgoNode *parent;
 } EgoNodeAttachArg;
 
-extern void *g_caster_id;
-extern void sceVu0CopyVector(void *, void *);
-extern void EgoChr_get_ground_pos_thunk(void *);
+extern int g_caster_id;
 extern float MsGetChrHeight(s32);
 extern s32 MsGetChrFly(s32);
 extern float MsGetChrBtlPosHeight(s32);
 extern void EgoChr_get_yaw16_thunk(void *);
-extern void MsSetDamage(void *, s32, s32);
 
 static inline void call_3bb0(void *a, void *b) {
     void *m[2];

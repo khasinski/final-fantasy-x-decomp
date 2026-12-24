@@ -1,13 +1,11 @@
 #include "p8_motion.h"
 #include "scene.h"
 #include "externs.h"
+#include "p8_api.h"
 
-extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion g_caster_motion_seq;
 extern VoodooWork *g_scene_work;
 
-extern int effect_motion_seq_update(P8Motion *);
-extern int particle_mgr_update(void *, void *);
 
 void voodoo_main_task(P8Task *a0)
 {

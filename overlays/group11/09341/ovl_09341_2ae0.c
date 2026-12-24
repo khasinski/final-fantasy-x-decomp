@@ -1,7 +1,6 @@
 #include "ego_chr_ovr.h"
+#include "ovl_resident.h"
 
-extern s32 Ch_TextureSetImageBase(void *, int, int);
-extern int Ch_TextureSetClutBase(void *, int, int);
 
 int EgoChrOvr_cleanup(EgoChrOvr **a)
 {

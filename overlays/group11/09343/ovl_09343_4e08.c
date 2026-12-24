@@ -1,11 +1,11 @@
 #include "blur_track.h"
 #include "p8_types.h"
+#include "p8_api.h"
 
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void effect_screen_blur_task(P8Task *);
 
-void effect_screen_blur_start(BlurTrack *b, int dur) {
+void effect_screen_blur_start(void *arg, int dur) {
+    BlurTrack *b = arg;
     P8Task *t;
 
     b->flags = 0;

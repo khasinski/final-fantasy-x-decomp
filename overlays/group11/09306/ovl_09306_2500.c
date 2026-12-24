@@ -35,9 +35,6 @@ extern u8 g_pull_task[];
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern Chr *MsGetChrHandle(int arg);
-extern s32 MsEffectCheckMotion(s32);
-extern void MsEffectEndMotion(s32, s32);
 
 extern void ego_swallow_pull_start(void *);
 extern void EgoChr_start_return_lerp_thunk(void *);

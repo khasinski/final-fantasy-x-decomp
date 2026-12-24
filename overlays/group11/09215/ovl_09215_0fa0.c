@@ -1,14 +1,12 @@
 #include "sequence.h"
 #include "p8_types.h"
+#include "p8_api.h"
 /* 09215 main update (148 B). */
 
 extern Sequence g_breath_sequence;
 extern u8 g_ovl_mgr[];
 extern void *g_ppp_packet_buf;
 
-extern void effect_task_terminate_after_delay(P8Task *);
-extern int effect_motion_seq_update(P8Motion *);
-extern int particle_mgr_update(void *, void *);
 
 void burst_breath_main_task(P8Task *task)
 {

@@ -5,6 +5,7 @@
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 #ifndef ARG_A2
 #define ARG_A2 1
 #endif
@@ -26,22 +27,12 @@ extern Flight g_projectiles[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
-extern void effect_script_particles_poll(P8Task *);
 extern u8 g_bounce_particles[];
 
-extern void particle_mgr_init(void *, void *, void *, s32);
-extern float effect_target_get_yaw(s32);
-extern void effect_target_get_pos(s32, void *, s32);
-extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void effect_sound_seq_init(void *, void *, void *);
 extern void shape_projectile_launch_trail(Flight *);
 extern void doze_ball_impact_cb(Flight *);
 extern void shape_projectile_ground_impact_cb(Flight *);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void bounce_particle_pool_init(void *, s32);
 
 s32 doze_ball_scene_init(void)
 {

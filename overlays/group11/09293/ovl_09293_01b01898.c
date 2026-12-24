@@ -4,6 +4,7 @@
 #include "p8_particle_setup.h"
 #include "vu0.h"
 #include "externs.h"
+#include "p8_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
@@ -29,20 +30,8 @@ extern u8 g_work_mem[];
 
 void death_aura_nodes_init(void);
 void death_target_apply_tex_and_mdc(void);
-void effect_targets_init_field(int a0);
-float effect_target_get_yaw(int a0);
-void effect_target_get_pos(int a0, float *a1, int a2);
-void effect_target_set_draw_en_effect(int a0, int a1);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void effect_set_map_color_mod(int a0);
-P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_enqueue(P8Task *a0);
-void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
-void simple_particle_pool_init(void *a0, int a1);
-void effect_color_flash_start(void *a0, int a1);
 void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
-void effect_sound_follower_start(P8SoundFollower *a0, void *a1, void *a2, int a3);
 
 int dissolve_death_scene_init(void)
 {

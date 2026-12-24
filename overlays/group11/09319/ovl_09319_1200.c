@@ -3,6 +3,7 @@
 #include "scene.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 /* Same layout as P8Targets; typed pC4 avoids pointer-to-sptr cast on handles[0x20]. */
 typedef struct {
@@ -20,7 +21,6 @@ extern MdcHdr *g_clone_mdc;
 extern VoodooWork *g_scene_work;
 extern u8 *g_clone_hsv_palette;
 
-extern void *Sg_PacketGetPtr(void);
 extern void Ch_SetSysMotion(void *, int, int);
 extern void Ch_SetMotionSpeed(void *, int);
 extern void Ch_MotionSetNextHokan(void *, int);
@@ -30,13 +30,6 @@ extern void op_chara_hsv_make(void *, void *);
 extern void op_chara_hsv(void *, void *, int, int, int, int);
 struct Chr;
 
-extern int effect_target_get_chr_id(int);
-extern void *effect_target_get_handle(int);
-extern void *effect_target_get_model_id(int);
-extern void effect_target_set_draw_en_effect(int, int);
-extern void *effect_chr_alloc_with_mgrp(void *);
-extern void effect_copy_screen_camera_mtx(float (*)[4], float (*)[4]);
-extern void effect_target_set_texture_base(int, int, int);
 
 void voodoo_spawn_clone(void)
 {

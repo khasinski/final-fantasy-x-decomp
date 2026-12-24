@@ -1,10 +1,9 @@
 #include "p8_types.h"
+#include "p8_api.h"
 
 extern P8Targets g_targets;
 extern P8PObj g_hit_particles[];
 
-extern float effect_target_get_yaw(s32);
-extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 
 void bash_charge_orient_targets_cb(void)
 {

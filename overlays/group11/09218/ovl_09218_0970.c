@@ -4,6 +4,7 @@
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 typedef struct {
     P8PObj obj;                 /* 0x000 */
@@ -28,8 +29,6 @@ extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Targets g_targets;
-extern void effect_task_terminate_after_delay(P8Task *);
-extern u8 particle_apply_damage[];
 extern P8Motion g_caster_motion_seq;
 extern ShadeBreathHit g_target_hits[];
 extern P8PppMgr g_particle_mgr;
@@ -40,22 +39,9 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
 extern float atan2f(float, float);
-extern double sqrt(double);
 
-extern s32 effect_target_get_chr_id(int);
-extern void effect_target_get_pos(int, void *, int);
-extern float effect_target_get_ground_y(int);
-extern void effect_target_get_bone_pos(int, int, int, void *);
-extern void effect_target_get_bone_mtx_unscaled(int, int, float (*)[4]);
 extern void effect_target_set_shade_color(int, float, float, float, int);
-extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_sound_seq_init(void *, void *, void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void particle_mgr_init(void *, void *, void *, int);
 extern P8PObj *particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern int particle_mgr_update(void *, void *);
 
 void shade_breath_main_task(P8Task *a0);
 int shade_breath_update_targets(void);

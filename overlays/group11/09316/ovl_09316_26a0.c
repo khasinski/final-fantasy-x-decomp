@@ -33,7 +33,6 @@ extern void EgoChrPos2_init(void *);
 extern void EgoChrPos2_visit_thunk(void *);
 
 extern void MsSetMove(int, int, int, int, int, int, float, float, float, float, float);
-extern void MsEffectEndMotion(int, int);
 
 struct Oef2Hdr;
 extern struct Oef2Hdr *g_effect_oef2;

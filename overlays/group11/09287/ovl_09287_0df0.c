@@ -4,13 +4,11 @@
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern s32 g_dust_emit_frames_left;
 extern u8 g_particle_mgr[];
 
-extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern ShapeParticle *simple_particle_pool_alloc(void);
-extern void **particle_mgr_get_shape_anim(void *, s32);
-extern void shape_player_init(void *, void *);
 
 void bash_charge_emit_dust_task(void)
 {

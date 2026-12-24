@@ -1,4 +1,5 @@
 #include "p8_types.h"
+#include "p8_api.h"
 #include "simple_particle.h"
 /* 09286 particle pool init & alloc (288 B, 2 funcs). */
 
@@ -7,12 +8,11 @@ extern int g_simple_particle_next_index;
 extern int g_simple_particle_pool_size;
 extern int g_part_unk;
 
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern void simple_particle_pool_update(P8Task *);
 
-void *simple_particle_pool_init(SimpleParticle *buf, int count)
+void *simple_particle_pool_init(void *arg, int count)
 {
+    SimpleParticle *buf = arg;
 #include "shared/pool_part_09286_body.inc.c"
 }
 

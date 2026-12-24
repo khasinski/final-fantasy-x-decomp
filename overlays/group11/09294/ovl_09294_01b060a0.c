@@ -2,11 +2,11 @@
 #include "p8_math.h"
 #include "ffx/types.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern BounceParticle *g_bounce_particle_pool;
 extern s32 g_bounce_particle_pool_size;
 extern ShapeDrawParams g_shape_draw_work;
 
-extern void effect_copy_screen_camera_mtx(float (*m1)[4], float (*m2)[4]);
 extern void *op_shape_draw(void *a0, ShapeDrawParams *a1);
 
 static inline double my_fabs(double x)

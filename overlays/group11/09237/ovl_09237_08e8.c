@@ -8,7 +8,6 @@ extern int g_cloud_life_frames;
 extern float g_breath_start_pos[4];
 extern float g_cloud_velocity[4];
 
-void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 
 void bad_breath_seq_emit_clouds_loop(W3Task *t);
 void bad_breath_seq_apply_all_damage_wait(W3Task *t);

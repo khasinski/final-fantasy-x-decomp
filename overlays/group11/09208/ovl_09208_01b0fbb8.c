@@ -1,5 +1,6 @@
 #include "p6_node.h"
 #include "ovl_msg_types.h"
+#include "ovl_resident.h"
 
 extern int g_start_state;
 extern u8 g_particle_heap_mgr[];
@@ -16,7 +17,6 @@ extern void ego_sync_camera_and_pause(void);
 extern void EgoStdMat_visit_thunk(void *);
 extern void EgoTaskTag_run_tasks(void *);
 extern void EgoCtrl_visit(void *);
-extern void MsEffectTerminate(int);
 
 int thors_hammer_update(void)
 {
