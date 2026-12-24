@@ -18,7 +18,7 @@ void effect_targets_fill_damage_info(int eff, P7Targets *t, u8 *list)
         P8Dmg *d = &t->dmg[i];
 
         t->ids[i] = id;
-        t->handles[id] = effect_chr_get_handle(id);
+        t->handles[id] = (sptr)effect_chr_get_handle(id);
         d->amount = MsGetDamageInfo(eff, id, &d->a, &d->b, &d->c);
         d->e = MsGetDamageStatus(eff, id, &d->f, 0, &d->g, 0, 0, 0);
         total += d->amount;

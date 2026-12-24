@@ -48,7 +48,7 @@ int yojimbo_summon_short_scene_start(void)
         void *chr = MsGetChrHandle(0x1E);
         mgr = &g_particle_mgr;
         g_targets.count = 2;
-        g_targets.handles[0x1E] = (uptr)chr;
+        g_targets.handles[0x1E] = (sptr)chr;
     }
     mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);

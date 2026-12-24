@@ -19,7 +19,7 @@ typedef struct P7Targets {
     int mode;           /* 0x00C 0: battle chr ids, 1: ids[] / handles[] set by effect_targets_init_field */
     struct Chr *handle; /* 0x010 owner handle */
     u8 ids[48];         /* 0x014 */
-    struct Chr *handles[48]; /* 0x044 indexed by chr id */
+    sptr handles[48];   /* 0x044 indexed by chr id: handles, Chr * (the loop over `count` loads it again after each store) */
     P8Dmg dmg[8];       /* 0x104 indexed by target list position */
     int total;          /* 0x1E4 sum of damage amounts */
     int arg;            /* 0x1E8 */

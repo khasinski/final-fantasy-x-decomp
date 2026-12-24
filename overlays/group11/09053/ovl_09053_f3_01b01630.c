@@ -9,7 +9,7 @@ void *effect_target_get_handle(int idx)
     if (idx == -1) {
         return t->handle;
     }
-    return t->handles[t->list[idx]];
+    return (void *)t->handles[t->list[idx]];
 }
 
 void *effect_target_get_weapon_handle(int idx, int a1)

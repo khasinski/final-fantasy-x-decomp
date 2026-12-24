@@ -32,8 +32,7 @@ typedef struct P8Dmg {
     int g;              /* 0x18 */
 } P8Dmg;
 
-/* Same layout as P7Targets. In effect_targets_init_field_no_arg (09490)
- * integer stores keep the loop's count load after the handle store. */
+/* Same layout as P7Targets. */
 typedef struct P8Targets {
     int chr;            /* 0x000 effect owner */
     int count;          /* 0x004 number of targets */
@@ -41,7 +40,7 @@ typedef struct P8Targets {
     int mode;           /* 0x00C */
     struct Chr *handle; /* 0x010 owner handle */
     u8 ids[48];         /* 0x014 */
-    sptr handles[48];   /* 0x044 indexed by chr id; DEBT(TYPE): character handles */
+    sptr handles[48];   /* 0x044 indexed by chr id: handles, Chr * (the loop over `count` loads it again after each store) */
     P8Dmg dmg[8];       /* 0x104 */
     int total;          /* 0x1E4 sum of dmg[].amount */
     int arg;            /* 0x1E8 */

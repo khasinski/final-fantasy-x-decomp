@@ -51,7 +51,7 @@ s32 yojimbo_summon_scene_start(void) {
     }
 
     g_targets.ids[1] = 0x1E;
-    g_targets.handles[0x1E] = (uptr)MsGetChrHandle(0x1E);
+    g_targets.handles[0x1E] = (sptr)MsGetChrHandle(0x1E);
     g_targets.count = 2;
 
     mgr = &g_particle_mgr;

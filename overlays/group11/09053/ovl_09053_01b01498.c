@@ -5,18 +5,14 @@ void effect_targets_init_field(int arg)
 {
     P7Targets *t = &g_targets;
     int i;
-    int chr;
 
     t->arg = arg;
     t->mode = 1;
     t->handle = effect_chr_get_handle(t->chr);
     for (i = 0; i < t->count; i++) {
-        sptr *handles;
+        u8 chr = t->ids[i];
 
-        chr = t->ids[i];
-        handles = (sptr *)t->handles;
-        /* DEBT(CAST): integer store aliases t->count and the unsigned add matches addu s0,s3,s0. */
-        *(sptr *)((uptr)handles + (uptr)(chr << (sizeof(*handles) == 8 ? 3 : 2))) = (sptr)effect_chr_get_handle(chr);
+        t->handles[chr] = (sptr)effect_chr_get_handle(chr);
     }
     t->list = t->ids;
 }
