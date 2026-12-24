@@ -27,7 +27,7 @@ void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
 int MenuAbility_RefreshList(int player);
 int MenuAbility_GetRows(void);
-void MenuItem_RefreshHelp(Task *t);
+void MenuItem_RefreshHelp(Task *window);
 int MenuAbility_CommandTargetMask(int id);
 void TkMenuMainFreeWindowGroup(int group);
 void MenuItem_OpenTargetWindow(int kind, int mode, int side);

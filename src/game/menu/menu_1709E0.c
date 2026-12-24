@@ -9,32 +9,32 @@
 
 void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h);
 
-void KernelPostRequest1(int a) {
+void KernelPostRequest1(int arg) {
     if (g_SaMenuRequest == 0) {
         g_KernelPostRequestKind = 1;
         g_SaMenuRequest = 1;
-        g_KernelPostRequestArg = a;
+        g_KernelPostRequestArg = arg;
     }
 }
 
-void KernelPostRequest0(int a) {
+void KernelPostRequest0(int arg) {
     if (g_SaMenuRequest == 0) {
         g_KernelPostRequestKind = 0;
-        g_KernelPostRequestArg = a;
+        g_KernelPostRequestArg = arg;
         g_SaMenuRequest = 1;
     }
 }
 
-void KernelPostRequest3(int a) {
+void KernelPostRequest3(int arg) {
     if (g_SaMenuRequest == 0) {
         g_KernelPostRequestKind = 3;
-        g_KernelPostRequestArg = a;
+        g_KernelPostRequestArg = arg;
         g_SaMenuRequest = 1;
     }
 }
 
-void KernelPlaySfx(int h) {
-    SndSepPlaySimple(h | 0x80000000);
+void KernelPlaySfx(int sound) {
+    SndSepPlaySimple(sound | 0x80000000);
 }
 
 void SaMenuSetFuncNop(void) {
@@ -66,8 +66,8 @@ void hdd_DrawWallSprite(void)
     sceGsSyncPath(0, 0);
 }
 
-void hdd_SetMode(int a) {
-    if (a == 0) {
+void hdd_SetMode(int mode) {
+    if (mode == 0) {
         g_HddMode = 0;
     } else {
         g_HddMode = 1;

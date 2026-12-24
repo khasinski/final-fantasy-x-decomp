@@ -7,7 +7,7 @@
 void *TOAdpMenuIconWeaponName2(void *list, SaveEquipment *it, int x, int y, int d);
 void *TOAddPktBaseMesFontRGBA(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
 void *TOAddPktBaseMesFontLClutRGBA(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
-void *TOAdpShapeByKind(void *list, int a, int b, int sel);
+void *TOAdpShapeByKind(void *list, int x, int y, int kind);
 void *TOAdpStrFontMCode(void *list, u8 *s, int x, int y, int a, int b, int c, int d, int e);
 void *TOAddPktMesFontLChar(void *list, u8 *a, int b, int c);
 void *TOAddPktMesFontL(void *list, u8 *a, int b, int c);
@@ -31,6 +31,6 @@ void *TOAdpShapePair(void *list, int a, int b, int x, int y, int w, u32 c0, u32 
 void *TOAdpShapeLeftRight(void *list, int a, int b, int x, int y, int w, u32 c0, u32 c1);
 void *TOMenuDrawChrHpMpPlate(void *list, int a, int b, int c, int d);
 void *TOMenuDrawChrNamePlate(void *list, int a, int b, int c, int d);
-void *TOAddPktSheetCellPlate(void *list, int a, int x, int y);
+void *TOAddPktSheetCellPlate(void *list, int cell, int x, int y);
 
 #endif

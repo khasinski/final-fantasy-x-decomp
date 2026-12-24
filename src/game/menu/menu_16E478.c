@@ -133,10 +133,10 @@ s32 KernelGetSlotGilCost(int i) {
 }
 
 s32 KernelGilAfter(int i) {
-    s32 v = MsGetGIL() - g_KernelSlotRecords[i].gilCost;
+    s32 remaining = MsGetGIL() - g_KernelSlotRecords[i].gilCost;
 
-    if (v < 0) {
-        v = 0;
+    if (remaining < 0) {
+        remaining = 0;
     }
-    return v;
+    return remaining;
 }

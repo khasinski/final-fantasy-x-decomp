@@ -97,8 +97,8 @@ s8 Native_70cf_btlGetReverbe(void);
 float Native_70f0_btlGetCameraCount(void);
 u8 *TOGetFontImageAdrs(int i);
 u8 *TOGetFontWidthTblAdrs(int i);
-void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a);
-void TODrawFontString(u8 *s, s16 x, s16 y);
+void TODrawFontStringEx(u8 *text, s16 x, s16 y, int clut);
+void TODrawFontString(u8 *text, s16 x, s16 y);
 void TOBtlHideSimpleHelpMes(int index);
 void TOBtlCloseSimpleHelpMes(void);
 void TOBtlCloseSignWindow(void);
@@ -133,7 +133,7 @@ int _TOOpenMessageNoWaitNormal(TOMsgWindow *m);
 void TODapsString(char *s);
 void TOBtlSetLimitTimerDuration(float f);
 
-float TOEaseOutSquare(int a, int b);
+float TOEaseOutSquare(int step, int count);
 void TOSetMessageArea(int i, int x, int y, int w, int h);
 void TOSetWindowRect(int i, int x, int y, int w, int h);
 int TOGetInternationalBaseDicType(void);
@@ -177,7 +177,7 @@ extern int g_TODrawFbp;
 
 u8 *TOSkipCode(u8 *s);
 int TOGetGroup(u8 c);
-void TONumberQueuePush(int a, int b, int c);
+void TONumberQueuePush(int x, int y, int value);
 MenuScene *TkMenuIsStartScene(int bank, int handle);
 MenuScene *TkMenuIsTermScene(int bank, int handle);
 u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *track, int op, int savePrevious);
@@ -258,7 +258,7 @@ void *TODrawFont3d80Glyph(void *list, char *s, int b, int c, int d, int e, int f
 void TOBtlSetLibraWindowParam(int v);
 void TOBtlDrawChangeSeqAnm0(int a, int b, int c);
 void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style);
-void TONumberFontString(const char *s, u8 *d);
+void TONumberFontString(const char *text, u8 *out);
 extern char g_TOSeqPrimMesTestStr[];
 /* TOBtlPadScrollUp and TOBtlPadScrollDown copy {5, 4, 5} to the stack.
  * Neither routine reads the local copy. */
@@ -327,7 +327,7 @@ extern BattleTargetSelection g_TOBtlSavedTargetSelection __attribute__((aligned(
 extern s8 g_BtlActionDepth;
 int TOCheckBtlCommandTarget(int a, int b);
 void *TOAdpShapePair(void *list, int a, int b, int c, int d, int e, u32 f, u32 g);
-void *TOAdpMenuSheetCell(void *list, int a, int b, int c, u32 d);
+void *TOAdpMenuSheetCell(void *list, int cell, int x, int y, u32 color);
 extern s32 g_TOSwapEnvMenuState;
 extern s32 g_TOSwapEnvMenuLanguage;
 extern s32 g_TOSwapEnvMenuDone;
@@ -361,7 +361,7 @@ void _TOMakePktFont1612Font(TextItem *it, TOGlyphInfo *glyph);
 void _TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *glyph);
 void _TOMakePktFont1612Edge(TextItem *it, TOGlyphInfo *glyph);
 
-u8 *TOFontGlyphSprite(u8 *s, TOGlyphInfo *out);
+u8 *TOFontGlyphSprite(u8 *text, TOGlyphInfo *out);
 
 extern CtbSlideSteps g_TOBtlCtbAnimInSteps, g_TOBtlCtbAnimOutStepsX;
 

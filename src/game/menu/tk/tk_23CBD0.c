@@ -159,11 +159,8 @@ void TkMenuCopyLoadedSave(SaveData *dst, SaveFile *src)
 }
 
 void TkSetEvSaveStatus(SaveData *p);
-int TkMenuGetPlayerFromIndex2(int i);
-int TkMenuGetGil(void);
 u8 AtelGetAlbhedRikku(void);
-int MsGetSaveConfigEnglish(void);
-int TkCalcCrc16(int size, void *p);
+int TkCalcCrc16(int size, u8 *data);
 
 int MenuSave_PackSave(SaveFile *file, SaveData *src, int slot)
 {
@@ -259,8 +256,7 @@ void TkMenuCtrlSaveChoiceNop(Task *window) {
 }
 
 extern s32 g_TkMenuSaveChoiceRow;
-void TOMkpWindowPlain(int, int, int, int);
-void TOMkpShapeXY(int, int, int);
+void TOMkpWindowPlain(int x, int y, int w, int h);
 
 void TkMenuDrawSaveChoice(Task *window)
 {
@@ -410,8 +406,8 @@ void TkMenuSaveLoad_CloseSubWindow(void) {
     }
 }
 
-void TODrawMesBox(u8 *text, int x, int y, int a3);
-void TODrawMesBoxFit(u8 *text, int x, int y, int a3);
+void TODrawMesBox(u8 *text, int x, int y, int color);
+void TODrawMesBoxFit(u8 *text, int x, int y, int color);
 
 void MenuSave_DrawMesBox(Task *window)
 {
@@ -699,7 +695,6 @@ void *MenuSave_KindText(int sel, SaveSummary *summary) {
 }
 
 extern char g_MenuSaveNumber2DigitFmt[];
-int sprintf(char *buf, const char *fmt, ...);
 void TOMkpStrFontM(char *text, int x, int y, int style);
 
 void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
@@ -779,7 +774,6 @@ void TkMenuDrawSelectedRowBarCaps(Task *window, int x, int y) { TkMenuDrawBarCap
 
 void TkMenuDrawSelectedRowSp30(Task *window, int x, int y) { TkMenuDrawSp30(x, y + (window->selection - window->firstRow) * 15, 0x80); }
 
-void TOMenuTransSmallFacePlyTex(void);
 void TOMkpFaceSprite(int id, int x, int y);
 
 void TkMenuDrawSavePartyFaces(Task *window, int x, int y)
@@ -805,7 +799,7 @@ void TkMenuDrawSavePartyFaces(Task *window, int x, int y)
     }
 }
 
-void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode);
+void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode);
 
 void MenuSaveLoad_DrawSlotList(Task *window)
 {
@@ -1016,7 +1010,6 @@ extern s32 g_TkMenuMcFileHandle;
 extern s32 g_TkMenuMcFreeKB;
 extern s32 g_TkMenuMcFormatState;
 extern s32 g_TkMenuSaveScanResult;
-int TkMcClose(int);
 
 int MenuSaveLoad_ScanSlots(int port)
 {
@@ -1207,9 +1200,8 @@ extern McTblGetDir g_AtelCardDirEntry;
 extern Task *g_TkMenuSaveSubCmdWindow;
 extern s32 g_TkMenuSaveSelectedSlot;
 extern s32 g_TkMenuSaveCursorSlot;
-void TkMenuSetHelpRatioDiff2(int);
+void TkMenuSetHelpRatioDiff2(int diff);
 int TkMcFormat(void);
-int TkCalcCrc16(int, void *);
 void TOMenuHelpSetExtMode(int, int);
 int TkMn2GetMenuMode(void);
 void TOSwapInternationalEnvInit(int);
