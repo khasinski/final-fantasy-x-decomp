@@ -22,7 +22,6 @@ extern char g_OpSprRevAllocErrMsg[];
 extern char g_OpSprFreeErrMsg[];
 extern char g_OpSprRevFreeErrMsg[];
 extern double g_OpSplineDrawStep;
-double dpmul(double, double);
 
 /* A sprite of the spline drawing: a colored rectangle around a point */
 typedef struct SplineMark {
@@ -44,10 +43,10 @@ void op_spline_draw_path3(float *points, float *table, int pointCount, void *mat
     float phase;
     int pulse;
     int i;
+    int steps = SPLINE_STEPS;
     float *point;
-    int dmaEnd;
 
-    *(u64 *)(packet + 0x10) = (u64)((pointCount + SPLINE_STEPS) | 0x8000) | SCE_GIF_SET_TAG(0, 0, 1, 6, 0, 3); /* EOP, sprites */
+    *(u64 *)(packet + 0x10) = (u64)((pointCount + steps) | 0x8000) | SCE_GIF_SET_TAG(0, 0, 1, 6, 0, 3); /* EOP, sprites */
     *(u64 *)(packet + 0x18) = 0x441; /* RGBAQ, XYZF2, XYZF2 */
     mark = (SplineMark *)(packet + 0x20);
     phase = (float)(g_OpFrameCounter & 0xF);
@@ -59,70 +58,28 @@ void op_spline_draw_path3(float *points, float *table, int pointCount, void *mat
     } else {
         pulse <<= 3;
     }
-    for (i = 0;;) {
-        {
-            double step;
-            double time;
-            double stepSize;
-            float t;
-            step = fptodp((float)i++);
-            /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
-            MIPS_LD_CONST_SPLIT(stepSize, g_OpSplineDrawStep);
-            time = dpmul(step, stepSize);
-            t = dptofp(dpadd(time, fptodp(phase)));
-            {
-                /* DEBT(REG)/DEBT(ORDER): integer argument registers loaded before the float one */
-                float *knots = table;
-                register float *dst __asm__("$4") = point; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
-                float *pts = points;
-                int count = pointCount;
-                op_spline_xyz(dst, t, pts, knots, count);
-            }
-        }
+    for (i = 0; i < steps; i++) {
+        double step = (float)i;
+        double stepSize;
+        float t;
+
+        /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
+        MIPS_LD_CONST_SPLIT(stepSize, g_OpSplineDrawStep);
+        t = step * stepSize + phase;
+        op_spline_xyz(point, t, points, table, pointCount);
         point[3] = 1.0f;
         sceVu0RotTransPers(&mark->corner0, matrix, point, 0);
-        mark->corner1.ul128 = mark->corner0.ul128;
-        {
-            /* DEBT(ORDER): statement order of the original preserved */
-            int more;
-            s32 alpha;
-            s32 shade;
-            s32 x0;
-            s32 y0;
-            s32 x1;
-            s32 y1;
-            __asm__(""); /* DEBT(ORDER): copy the point before reading its corners */
-            x0 = mark->corner0.ui32[0];
-            alpha = 0x80;
-            __asm__ volatile("" : "+r"(alpha)); /* DEBT(ORDER): the constant stands between the loads of x0 and y0 */
-            y0 = mark->corner0.ui32[1];
-            shade = alpha - pulse;
-            x1 = mark->corner1.ui32[0];
-            x0 -= 8;
-            y1 = mark->corner1.ui32[1];
-            y0 -= 8;
-            x1 += 8;
-            __asm__("" :  : "r"(x1)); /* DEBT(ORDER): x1 is complete before x0 is stored */
-            mark->corner0.ui32[0] = x0;
-            y1 += 8;
-            mark->corner1.ui32[0] = x1;
-            mark->corner0.ui32[1] = y0;
-            __asm__("" :  : "r"(y1)); /* DEBT(ORDER): y1 is complete before it is stored */
-            mark->corner1.ui32[1] = y1;
-            more = i < SPLINE_STEPS;
-            mark->rgba[2] = shade;
-            __asm__("" : "+r"(shade) :  : "memory"); /* DEBT(ORDER): store blue before alpha */
-            mark->rgba[3] = alpha;
-            mark->rgba[0] = shade;
-            __asm__(""); /* DEBT(ORDER): store red before green */
-            mark->rgba[1] = shade;
-            mark++;
-            if (!more) {
-                break;
-            }
-        }
+        MMI_COPY_VEC_V0_MEM(&mark->corner1, &mark->corner0);
+        mark->corner0.ui32[0] -= 8;
+        mark->corner0.ui32[1] -= 8;
+        mark->corner1.ui32[0] += 8;
+        mark->corner1.ui32[1] += 8;
+        mark->rgba[0] = 0x80 - pulse;
+        mark->rgba[1] = 0x80 - pulse;
+        mark->rgba[2] = 0x80 - pulse;
+        mark->rgba[3] = 0x80;
+        mark++;
     }
-    dmaEnd = DMA_TAG_END(0);
     pulse = g_OpFrameCounter & 0x1F;
     point = points;
     if (pulse >= 0x10) {
@@ -130,49 +87,25 @@ void op_spline_draw_path3(float *points, float *table, int pointCount, void *mat
     } else {
         pulse <<= 3;
     }
-    if (pointCount > 0) {
-        int alpha = 0x80;
-        int shade = alpha - pulse;
-        i = pointCount;
-        do {
-            point[3] = 1.0f;
-            sceVu0RotTransPers(&mark->corner0, matrix, point, 0);
-            mark->corner1.ul128 = mark->corner0.ul128;
-            {
-                s32 x0;
-                s32 y0;
-                s32 x1;
-                s32 y1;
-                __asm__(""); /* DEBT(ORDER): copy the point before reading its corners */
-                x0 = mark->corner0.ui32[0];
-                point += 4;
-                y0 = mark->corner0.ui32[1];
-                i--;
-                x1 = mark->corner1.ui32[0];
-                x0 -= 0x30;
-                y1 = mark->corner1.ui32[1];
-                y0 -= 0x18;
-                x1 += 0x30;
-                mark->corner0.ui32[0] = x0;
-                y1 += 0x18;
-                mark->corner0.ui32[1] = y0;
-                mark->corner1.ui32[0] = x1;
-                mark->corner1.ui32[1] = y1;
-            }
-            mark->rgba[0] = shade;
-            mark->rgba[1] = shade;
-            mark->rgba[2] = shade;
-            mark->rgba[3] = alpha;
-            mark++;
-        } while (i != 0);
+    for (i = 0; i < pointCount; i++) {
+        point[3] = 1.0f;
+        sceVu0RotTransPers(&mark->corner0, matrix, point, 0);
+        MMI_COPY_VEC_V0_MEM(&mark->corner1, &mark->corner0);
+        mark->corner0.ui32[0] -= 0x30;
+        mark->corner0.ui32[1] -= 0x18;
+        mark->corner1.ui32[0] += 0x30;
+        mark->corner1.ui32[1] += 0x18;
+        mark->rgba[0] = 0x80 - pulse;
+        mark->rgba[1] = 0x80 - pulse;
+        mark->rgba[2] = 0x80 - pulse;
+        mark->rgba[3] = 0x80;
+        mark++;
+        point += 4;
     }
     i = (u8 *)mark - packet;
-    {
-        register int q __asm__("$3") = i / 16; /* DEBT(REG): the quotient stays in $3 */
-        i = q - 1;
-    }
+    i = i / 16 - 1; /* quadwords behind the DMA tag */
     MMI_SQ_ZERO(0x0, head);
-    *(u32 *)packet = i + dmaEnd;
+    *(u32 *)packet = i + DMA_TAG_END(0);
     FlushCache(0);
     EE_PROTO(void (*)(int, int), sceGsSyncPath)(0, 0);
     sceDmaSend(g_OpDmaGif, packet);
