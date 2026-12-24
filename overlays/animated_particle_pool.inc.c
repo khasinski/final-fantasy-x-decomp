@@ -66,7 +66,7 @@ void *ANIM_PART_POOL_FN_DRAW(AnimatedParticlePool *p, ShapeDrawParams *draw, voi
     return packet;
 }
 
-void ANIM_PART_POOL_FN_SET_FORCES(AnimatedParticlePool *p, float *matrix, float gravity, float drag)
+void ANIM_PART_POOL_FN_SET_FORCES(AnimatedParticlePool *p, float gravity, float drag, float *matrix)
 {
     if (gravity != 0.0f) {
         p->gravity_on = 1;

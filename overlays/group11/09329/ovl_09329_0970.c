@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
-#include "p8_types.h"
+#include "particle_flight.h"
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
@@ -11,20 +11,6 @@
 #ifndef ARG_T0
 #define ARG_T0 0
 #endif
-
-typedef struct {
-    u8 pad00[0x10];
-    Vec4 pos;
-    u8 pad20[0x240];
-    Vec4 pos260;
-    u8 pad270[0x10];
-    void *cb280;
-    void *cb284;
-    u8 pad288[0x8];
-    s32 w290;
-    s32 w294;
-    u8 pad298[0x8];
-} Work2A0_09329_0970;
 
 extern u8 g_work_mem[];
 extern u8 *g_particle_heap_buf;
@@ -36,7 +22,7 @@ extern u8 g_particle_prop_ops[];
 extern P8PObj g_launch_particles[];
 extern float g_launch_y_offsets[];
 extern u8 g_caster_sound_cmds[];
-extern Work2A0_09329_0970 g_projectiles[];
+extern Flight g_projectiles[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 extern void shape_draw_work_reset_packet(P8Task *);
@@ -49,9 +35,9 @@ extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void shape_projectile_launch_trail(void *);
-extern void doze_ball_impact_cb(void *);
-extern void shape_projectile_ground_impact_cb(void *);
+extern void shape_projectile_launch_trail(Flight *);
+extern void doze_ball_impact_cb(Flight *);
+extern void shape_projectile_ground_impact_cb(Flight *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -105,14 +91,14 @@ s32 doze_ball_scene_init(void)
     s4->attachment = mem;
 
     {
-        Work2A0_09329_0970 *s1 = g_projectiles;
+        Flight *s1 = g_projectiles;
         MMI_COPY_VEC_A3(&s1->pos, &s4->trans);
-        effect_target_get_pos(0, &s1->pos260, 1);
+        effect_target_get_pos(0, &s1->target, 1);
         s4++;
-        s1->w290 = 4;
-        s1->cb284 = doze_ball_impact_cb;
-        s1->cb280 = 0;
-        s1->w294 = 0;
+        s1->delay = 4;
+        s1->cbHit = doze_ball_impact_cb;
+        s1->cbMove = 0;
+        s1->index = 0;
         s5 = 6;
         shape_projectile_launch_trail(s1);
         s1++;
@@ -125,18 +111,18 @@ s32 doze_ball_scene_init(void)
                 void *p = &s1->pos;
                 MMI_COPY_VEC_A3(p, &s4->trans);
             }
-            effect_target_get_pos(0, &s1->pos260, 3);
+            effect_target_get_pos(0, &s1->target, 3);
             s4++;
             v20.x = op_random(15.0f);
             v20.y = 10.0f;
             v20.z = 5.0f - op_random_p(40.0f);
-            vec3_add_rotated_offset(&v10, &s1->pos260, &v20);
+            vec3_add_rotated_offset(&v10, &s1->target, &v20);
             {
-                void (*fn)(void *) = shape_projectile_ground_impact_cb;
-                s1->w290 = s5;
-                s1->w294 = i;
-                s1->cb280 = (void *)fn;
-                s1->cb284 = 0;
+                void (*fn)(Flight *) = shape_projectile_ground_impact_cb;
+                s1->delay = s5;
+                s1->index = i;
+                s1->cbMove = fn;
+                s1->cbHit = 0;
             }
             shape_projectile_launch_trail(s1);
         }

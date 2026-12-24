@@ -46,7 +46,7 @@ int yojimbo_summon_short_scene_start(void)
         g_targets.count = 2;
         g_targets.handles[0x1E] = (uptr)chr;
     }
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, base, 0x40000);
     yojimbo_summon_short_init_state();
     yojimbo_summon_camera_init();

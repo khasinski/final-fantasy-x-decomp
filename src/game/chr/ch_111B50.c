@@ -712,7 +712,7 @@ void Ch_Anim(Chr *chr, s32 apply)
             }
         }
         chr->currentStep = step;
-        EE_PROTO(s32 (*)(Chr *), Ch_SeqFrame)(chr);
+        Ch_SeqFrame(chr);
         if (g_ChrMotionHalf != 0) {
             step /= 2;
         }

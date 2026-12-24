@@ -84,7 +84,7 @@ void yiAnimEnt_Clear(YiAnimEnt *o) {
 
 extern s32 g_YiUseVCount; /* != 0: animation timing follows the vblank counter (Sg_GetKeepFps) */
 
-void yiAnimInfo_init(YiAnimInfo *info) {
+int yiAnimInfo_init(YiAnimInfo *info) {
     u32 *headers;
     u32 *keys;
     u32 *counts;
@@ -133,9 +133,10 @@ void yiAnimInfo_init(YiAnimInfo *info) {
         counts++;
         e++;
     } while (i >= 0);
+    NO_RESULT;
 }
 
-void yiTexSwap_init(S2ClrBig *p) {
+int yiTexSwap_init(S2ClrBig *p) {
     int i, j;
     p->count = 0;
     for (i = 0; i < 64; i++) {
@@ -154,6 +155,7 @@ void yiTexSwap_init(S2ClrBig *p) {
             p->e[i].in[j].d = 0;
         }
     }
+    NO_RESULT;
 }
 
 void yiAnimAttachDefault(YiRenderWork *s) {

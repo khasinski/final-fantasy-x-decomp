@@ -1,6 +1,6 @@
 #include "particle_runtime.h"
 
-extern const float g_hit_part_scale;
+extern float g_hit_part_scale;
 extern void *g_hit_sound_cue;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
@@ -27,7 +27,8 @@ int blaster_hit_part_start(Slot80 *p)
     {
         /* DEBT(REG): keep the character handle in a0 during the transform writes. */
         register sptr actor __asm__("$4");
-        float s = g_hit_part_scale;
+        /* DEBT(CAST): the scale is no constant (0db0 reads it anew after stores); read as one, it does not hold up the stores. */
+        float s = *(const float *)&g_hit_part_scale;
         p->pose.angles[3] = 1;
         /* DEBT(ORDER): Preserve the original memory access order during initialization. */
         actor = *(volatile sptr *)&g_target_chr;

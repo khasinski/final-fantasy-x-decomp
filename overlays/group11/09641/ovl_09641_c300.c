@@ -2,12 +2,13 @@
 #include "../../ego_scene_calls.h"
 #include "aerospark_uw_work.h"
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 
 extern struct Oef2Hdr *g_effect_oef2;  /* resources of the effect */
-extern int D_01B00B78[];        /* bones that are hit */
+extern int g_spark_bones[];        /* bones that are hit */
 extern int g_caster_id;          /* target */
 extern EgoVec g_root_pos;       /* position 0 */
-extern EgoVec D_01B00CD0;       /* scale 1 */
+extern EgoVec g_ego_unit_scale;       /* scale 1 */
 extern EgoIVec g_root_rot;      /* rotation 0 */
 extern EgoStdMat g_root_mat;    /* world */
 extern EgoNode g_scene_root;      /* parent of the positions, matrices and sounds */
@@ -23,7 +24,7 @@ extern EgoIVec g_scene_rots[];
 extern EgoStdMat g_scene_mats[];
 extern EgoNdPart g_caster_bone_part[];
 extern EgoSe g_cast_start_se[];
-extern struct HeapMgr D_01B1A040;
+extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern void op_et_bindeff(Chr *);
@@ -59,7 +60,7 @@ loop:
         }
         break;
     case 90:
-        TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, 5, 0));
+        TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         {
             EgoVec *targetPosition = &g_scene_vecs_tail[4];
             EgoIVec *angles = &g_scene_rots[3];
@@ -91,7 +92,7 @@ loop:
         {
             EgoBoneMat *boneMat = &g_caster_bone_mat;
 
-            ego_bone_mat_init(boneMat, &g_scene_root, &g_root_pos, &g_root_rot, &D_01B00CD0);
+            ego_bone_mat_init(boneMat, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
             boneMat->bone = 114;
             boneMat->chr = (Chr *)*(sptr *)&target->chr; /* DEBT(CAST): the original copies the handle as an int, like `bone` */
             ego_rt_pos2_init(focus, &g_scene_root, &boneMat->base);
@@ -138,11 +139,11 @@ loop:
                 EgoNdPart *part = &g_caster_bone_part[5 + i];
 
                 ego_vec_init(spark, &g_scene_root);
-                ego_chr_get_bone_pos(target, D_01B00B78[i], &spark->v);
+                ego_chr_get_bone_pos(target, g_spark_bones[i], &spark->v);
                 spark->v.w = 1.0f;
                 ego_std_mat_init(mat, &g_scene_root, &g_root_mat, spark, &g_root_rot, scale);
                 mat->order = 1;
-                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &D_01B1A040, 5);
+                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 5);
             }
             work->stateFrames = 0;
             work->state++;
@@ -180,7 +181,7 @@ loop:
         if (work->stateFrames >= 60) {
             EgoStdMat *mat = &g_scene_mats[0];
 
-            ego_part_init(&g_caster_bone_part[0], &g_effect_root, mat, g_particle_cfg, &D_01B1A040, 8);
+            ego_part_init(&g_caster_bone_part[0], &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 8);
             ego_se_init(&g_cast_start_se[4], &g_scene_root, mat, &g_root_pos, g_effect_oef2, 0);
             ego_se_start(&g_cast_start_se[4], 0);
             work->state++;

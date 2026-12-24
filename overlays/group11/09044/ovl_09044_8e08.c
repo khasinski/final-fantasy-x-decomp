@@ -2,91 +2,18 @@
 #include "ffx/dma_channel.h"
 #include "ffx/types.h"
 #include "opus_subdiv.h"
+#include "opus_draw_packet.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
 typedef unsigned long u_long64;
 
-typedef struct F4bSetupPkt {
-    u_long64 dma_lo;
-    u_long64 dma_hi;
-    u_long64 gif_lo;
-    u_long64 gif_hi;
-    u32 alpha_lo;
-    u32 alpha_hi;
-    u_long64 alpha_reg;
-} F4bSetupPkt;
-
-typedef struct F4bTags {
-    union {
-        u_long128 q;
-        struct {
-            u_long64 lo;
-            u_long64 hi;
-        } u64;
-    } tag0;
-    u_long128 tag1;
-    u_long128 tag2;
-} F4bTags;
-
-typedef struct F4bVert {
-    u_long128 st;
-    union {
-        u_long128 q;
-        struct {
-            u8 pad[12];
-            s8 a;
-            u8 pad2[3];
-        } b;
-    } rgba;
-    struct {
-        u32 xyz[3];
-        u32 pad;
-    } xyz2;
-} F4bVert; /* size 0x30 */
-
 typedef struct F4bTriPkt {
     u_long64 tex0_val;
     u_long64 tex0_reg;
     u_long128 tag2;
-    F4bVert v[3];
+    OpusDrawVertex v[3];
 } F4bTriPkt; /* size 0xB0 */
-
-typedef union {
-    u8 *p;
-    u32 u;
-} F4bPtr; /* DEBT(TYPE): alias-set-0 union keeps pkt_cur/start from reordering past *(u32 *)r8 |= 0x8000 and preserves $9 reg */
-
-typedef struct F4bBuf {
-    union {
-        F4bSetupPkt setup;
-        u8 bank[2][0x800];
-        u8 data[0x1020];
-    } pkt;
-    u32 u1020;
-    u32 total_verts;
-    u32 u1028;
-    u32 u102C;
-    u32 buf_idx;
-    u32 u1034;
-    u32 u1038;
-    u32 u103C;
-    F4bPtr pkt_start;
-    F4bPtr pkt_cur;
-    F4bPtr last_giftag;
-    u8 pad104C[0xB4];
-    F4bTags tags;
-    u8 pad1130[0xD0];
-    float f1200;
-    float f1204;
-    float f1208;
-    u32 pad120C;
-    u_long128 v1210;
-    u8 pad1220[0x60];
-    float d0[4];
-    float d1[4];
-    float d2[4];
-} F4bBuf;
 
 extern u_long128 g_GsEnvInitPacket[];
 extern u_long128 g_OpMdGsEnvPacket[];
@@ -111,19 +38,20 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
     ScriptSub *sub = sub_arg;
     void *mtx1 = mtx1_arg;
     void *mtx2 = mtx2_arg;
-    F4bBuf *buf;
+    OpusDrawScratch *buf;
     u_long128 *t_ce0;
     u_long128 *t_d90;
-    F4bBuf *buf2;
+    OpusDrawScratch *buf2;
     register u8 *r2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 r6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
     register u8 *r8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register F4bPtr r9 __asm__("$9"); /* DEBT(REG): pin to match ee-gcc allocation */
+    /* DEBT(TYPE): The cursor union keeps the packet stores before the tag update and holds the loop index in $9. */
+    register OpusDrawCursor r9 __asm__("$9"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 a2v __asm__("$11"); /* DEBT(REG): pin to match ee-gcc allocation */
 
-    buf = (F4bBuf *)op_spr_alloc(0x1300);
+    buf = (OpusDrawScratch *)op_spr_alloc(0x1300);
     {
-        F4bSetupPkt *setup = &buf->pkt.setup;
+        OpusDrawSetup *setup = &buf->pkt.setup;
         setup->dma_lo = 0x70000002ULL;
         setup->dma_hi = 0;
         setup->gif_lo = 0x1000000000008001ULL;
@@ -235,7 +163,7 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
 
             {
                 OVL_PUT_FADED_TRIANGLE(r9, tr, buf);
-                r9.p += 0xB0;
+                r9.p += sizeof(F4bTriPkt);
                 nvert_r++;
                 buf->pkt_cur.p = r9.p;
             }

@@ -1952,7 +1952,7 @@ void abmap_draw_chr_rings_and_labels(void)
                     u32 cflag;
                     u64 c;
 
-                    VU0_ABM_PERSP_DIV_V1(v2, w->projected[0][3]);
+                    VU0_ABM_PERSP_DIV_TO(v2, v2, w->projected[0][3]);
                     VU0_ABM_ON_SCREEN(cflag, v2, c);
                     if ((cflag & 0xC0) == 0) {
                         VU0_ABM_FTOI4XY(w->previous, v2);

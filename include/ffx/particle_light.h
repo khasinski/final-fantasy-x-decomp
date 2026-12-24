@@ -49,7 +49,7 @@ void AbmapDrawScrollBar(s16 x, s16 y, s16 h, int pos, int count, int view);
 void AbmapDrawPadArrow(AbmMenuWindow *w, int top, int ofs);
 
 /* ---- NkzSetLuluLimitTbl: per-level growth digit tables ("1122333344444444") ---- */
-void TOBtlSetLuluLimitTbl(u8 *s);
+void TOBtlSetLuluLimitTbl(u8 *digits);
 extern u8 g_NkzLuluLimitSteps1122333344444444[];
 extern u8 g_NkzLuluLimitSteps1111222222233333[];
 extern u8 g_NkzLuluLimitSteps1111122222222222[];
@@ -502,8 +502,8 @@ extern char g_OpStreamFalseFmt[];
 void SndVagStreamPanDirect(int v);
 
 /* ---- opu_end ---- */
-int opus_prog_on_id(OpusPool *pool, s16 id, int key);
-void opus_prog_off(OpusPool *pool, s16 id);
+int opus_prog_on_id(OpusPool *pool, s16 slot, int listIndex);
+void opus_prog_off(OpusPool *pool, s16 slot);
 void func_2069EB8(int id); /* DEBT(NAME): jal target outside the image (address 0x2069EB8) */
 
 /* ---- opu_et_end ---- */
@@ -554,7 +554,7 @@ int MsSetChrDirF(int id, float v);
 int MsSetChrPos(int id, float *pos);
 
 /* ---- opus_osu_set ---- */
-int opus_prog_on(OpusPool *pool, int key);
+int opus_prog_on(OpusPool *pool, int listIndex);
 void opus_osu_copy(OpusPool *pool, ScriptSub *sub, ScriptSub *parent);
 ScriptSub *opus_osu_set(OpusPool *pool, ScriptSub *parent, u16 *pc, int key);
 

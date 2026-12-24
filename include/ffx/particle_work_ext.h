@@ -70,7 +70,7 @@ extern T6_PrOps g_pppPropOps[];
 extern u8 *g_OpEffectPacketBufPtr;
 extern u8 *g_OpEffectPacketCursor;
 extern u8 *g_OpEffectPacketEnd;
-void opu_main_host(int a, int b);
+void opu_main_host(int poolIndex, int list);
 
 int Ch_IdGetEffectTable(Chr *c);
 extern char g_OpuBind2NoGroundIdFmt[]; /* "(op)\topu_bind2\t\tno ground id(%d)\n" */

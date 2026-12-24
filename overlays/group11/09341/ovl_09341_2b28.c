@@ -1,50 +1,7 @@
 #include "p6_short_visit.h"
 #include "chr_vu0.h"
 #include "p1_overlay.h"
-
-typedef struct {
-    u8 pad[0x58];
-    P1Chr *chr;
-} EffectOwner;
-
-typedef struct EgoChrOvr {
-    EgoClass *klass;
-    u8 pad04[4];
-    struct EgoChrOvr *next;
-    u8 pad0C[4];
-    struct EgoChrOvr *child;
-    u8 pad14[6];
-    u8 visit_stamp;
-    u8 pad1B[5];
-    u8 tex_buf[0x60];
-    unsigned long q80;
-    EffectOwner *owner;
-    struct {
-        u8 pad00[0xA0];
-        float matrix[4][4];
-    } *transform;
-    void *payload;
-    float f94;
-    float f98;
-    float f9C;
-    float fA0;
-    float fA4;
-    float fA8;
-    u8 *clut;
-    s16 hB0;
-    u8 padB2[2];
-    u16 flags;
-    u8 padB6[2];
-    u16 ramp_width;
-    s16 countdown;
-    u8 bBC;
-} EgoChrOvr;
-
-typedef struct {
-    EgoChrOvr *node;
-    u8 active;
-    u8 stamp;
-} Visitor;
+#include "ego_chr_ovr.h"
 
 typedef struct {
     unsigned long a;
@@ -100,11 +57,8 @@ extern void *op_spr_alloc(s32 size);
 extern void op_spr_free(s32 size);
 extern void sceGsSetDefLoadImage(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 sceGsExecLoadImage(void *, void *);
-extern void sceVu0ApplyMatrix(float *, float (*)[4], float *);
-extern void sceVu0MulMatrix(float (*)[4], float (*)[4], float (*)[4]);
 extern void sceVu0Normalize(float *, float *);
-extern void sceVu0InversMatrix(float (*)[4], float (*)[4]);
-extern void sceVu0ScaleVector(float *, float *, float);
+extern void sceVu0InversMatrix(void *, void *);
 extern void FlushCache(s32);
 
 extern void EgoChrOvr_cleanup(EgoChrOvr **);
@@ -146,7 +100,7 @@ typedef union {
     s32 i;
 } Reg2B28; /* DEBT(TYPE): splitting $3/$5/$6/$8 into separate int and pointer vars alters CLUT/DMA reg allocation */
 
-void EgoChrOvr_visit(Visitor *visitor)
+void EgoChrOvr_visit(EgoShortVisit *visitor)
 {
     register Reg2B28 r_3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
     register Reg2B28 r_5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
@@ -154,31 +108,31 @@ void EgoChrOvr_visit(Visitor *visitor)
     register s32 r_7 __asm__("$7"); /* DEBT(REG): pin to match ee-gcc allocation */
     register Reg2B28 r_8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc allocation */
     DrawFrame frame;
-    EgoChrOvr *root = visitor->node;
+    EgoNode *root = visitor->cur;
     EgoChrOvr *node;
     float scale;
     float f94;
     float f98;
 
-    if (root->visit_stamp == visitor->stamp) {
-        visitor->active = 0;
+    if (root->mark == visitor->mark) {
+        visitor->done = 0;
     } else {
-        EgoChrOvr *child = root->child;
+        EgoNode *child = root->last;
         while (child != root) {
-            visitor->node = child;
-            child = child->next;
-            visitor->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)visitor);
+            visitor->cur = child;
+            child = child->prev;
+            EgoVisitShortNode(visitor->cur, visitor);
         }
-        visitor->node = root;
-        root->visit_stamp = visitor->stamp;
-        visitor->active = 1;
+        visitor->cur = root;
+        root->mark = visitor->mark;
+        visitor->done = 1;
     }
 
-    if ((visitor->active & 1) == 0) {
+    if ((visitor->done & 1) == 0) {
         return;
     }
 
-    node = visitor->node;
+    node = (EgoChrOvr *)visitor->cur;
     if (g_update_paused == 0) {
         if (--node->countdown == -1) {
             frame.arg1 = node;
@@ -187,18 +141,18 @@ void EgoChrOvr_visit(Visitor *visitor)
             EgoChrOvr_cleanup(&frame.arg2);
             return;
         }
-        if (node->flags & 4) {
-            float v = node->f94 + node->fA0;
-            node->f94 = v;
-            if (node->fA0 > 0.0f) {
-                if (v > node->f9C) {
-                    node->f94 = node->f9C;
-                    node->flags &= ~4;
+        if (node->flags & EGO_CHR_OVR_FOG_MOVES) {
+            float v = node->fogEdgeY + node->fogEdgeYStep;
+            node->fogEdgeY = v;
+            if (node->fogEdgeYStep > 0.0f) {
+                if (v > node->fogEdgeYGoal) {
+                    node->fogEdgeY = node->fogEdgeYGoal;
+                    node->flags &= ~EGO_CHR_OVR_FOG_MOVES;
                 }
             } else {
-                if (v < node->f9C) {
-                    node->f94 = node->f9C;
-                    node->flags &= ~4;
+                if (v < node->fogEdgeYGoal) {
+                    node->fogEdgeY = node->fogEdgeYGoal;
+                    node->flags &= ~EGO_CHR_OVR_FOG_MOVES;
                 }
             }
         }
@@ -207,26 +161,26 @@ void EgoChrOvr_visit(Visitor *visitor)
     frame.v120.copy = g_vec4_ones;
     frame.v130.copy = frame.v120.copy;
 
-    if (node->flags & 2) {
-        Ch_TextureLoadImage(node->owner->chr, -1);
-        Ch_TextureLoadClut(node->owner->chr, -1);
+    if (node->flags & EGO_CHR_OVR_LOAD_TEXTURE) {
+        Ch_TextureLoadImage(node->chr->chr, -1);
+        Ch_TextureLoadClut(node->chr->chr, -1);
     }
 
-    if (node->flags & 8) {
+    if (node->flags & EGO_CHR_OVR_ALPHA_FADE) {
         s32 zero_cnt;
         s32 width;
         if (g_update_paused == 0) {
-            node->fA4 -= node->fA8;
+            node->progress -= node->step;
         }
-        r_8.i = (s32)(node->fA4 * 256.0f);
+        r_8.i = (s32)(node->progress * 256.0f);
         r_6.i = r_8.i;
         __asm__("" : "+r"(r_6)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         if (r_6.i < 0) {
             r_6.i = 0;
         }
-        width = node->ramp_width;
+        width = node->rampWidth;
         for (; r_6.i < 256 && r_6.i < r_8.i + width; r_6.i++) {
-            u8 *p = node->clut + ((r_6.i & 0xE0) << 2);
+            u8 *p = node->clutData + ((r_6.i & 0xE0) << 2);
             p += g_KeMdlClutBlockOfs[r_6.i & 0x1F] << 2;
             p[3] = (u8)(s32)(((float)(r_6.i - r_8.i) / (float)width) * 128.0f);
         }
@@ -239,7 +193,7 @@ void EgoChrOvr_visit(Visitor *visitor)
                 do {
                     u8 *p;
                     r_5.i = g_KeMdlClutBlockOfs[r_7 & 0x1F];
-                    p = node->clut + ((r_7 & 0xE0) << 2);
+                    p = node->clutData + ((r_7 & 0xE0) << 2);
                     r_5.p = p + (r_5.i << 2);
                     __asm__("" : "+r"(r_5)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                     r_5.p[3] = 0;
@@ -248,9 +202,9 @@ void EgoChrOvr_visit(Visitor *visitor)
                 } while (r_7 < 256);
             }
         }
-        sceGsSetDefLoadImage(node->tex_buf, node->hB0, 4, node->bBC, 0, 0, 16, 16);
+        sceGsSetDefLoadImage(node->loadImage, node->clutAddress, 4, node->clutFormat, 0, 0, 16, 16);
         FlushCache(0);
-        sceGsExecLoadImage(node->tex_buf, node->clut);
+        sceGsExecLoadImage(node->loadImage, node->clutData);
         if (zero_cnt >= 256) {
             frame.arg3 = node;
             EgoNode_detach(&frame.arg3);
@@ -269,7 +223,7 @@ void EgoChrOvr_visit(Visitor *visitor)
     light_get_dir(1, frame.light_dir[1]);
     light_get_dir(2, frame.light_dir[2]);
 
-    sceVu0InversMatrix(frame.mtx, node->transform->matrix);
+    sceVu0InversMatrix(frame.mtx, node->transform->mA0);
 
     normalize_row(frame.mtx[0]);
     negate_row(frame.mtx[0]);
@@ -282,24 +236,24 @@ void EgoChrOvr_visit(Visitor *visitor)
     transform_light(frame.light_dir[1], frame.mtx);
     transform_light(frame.light_dir[2], frame.mtx);
 
-    sceVu0MulMatrix(frame.mtx, g_ego_world_screen_mtx, node->transform->matrix);
+    sceVu0MulMatrix(frame.mtx, g_ego_world_screen_mtx, node->transform->mA0);
 
-    scale = Ch_GetDataScale(node->owner->chr);
+    scale = Ch_GetDataScale(node->chr->chr);
     frame.v130.values[3] = scale;
 
     {
         u8 *ctx = (u8 *)&frame.ctx;
-        frame.ctx.q08 = node->q80;
-        frame.ctx.payload = node->payload;
+        frame.ctx.q08 = node->tex0;
+        frame.ctx.payload = node->mdc;
         frame.ctx.q58 = g_GsEnvZbufEntry;
         frame.ctx.vector30 = &frame.v120;
-        f94 = node->f94 * scale * 10.0f;
+        f94 = node->fogEdgeY * scale * 10.0f;
         frame.ctx.f54 = f94;
         frame.ctx.vector4C = &frame.v130;
         frame.ctx.light_colors = frame.light_col;
         frame.ctx.light_directions = frame.light_dir;
         frame.ctx.matrix = frame.mtx;
-        frame.ctx.f50 = f94 + node->f98 * scale * 10.0f;
+        frame.ctx.f50 = f94 + node->fogBlendHeight * scale * 10.0f;
         {
             ChrSpr *spr;
             u8 *nrm_base;

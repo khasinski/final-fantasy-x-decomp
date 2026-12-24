@@ -1,22 +1,19 @@
+#include "p8_types.h"
 #include "p8_character_path.h"
 #include "animated_particle_slot.h"
 #include "ovl_resident.h"
 #include "vu0.h"
 
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec4;
-
 extern u8 g_particle_mgr[];
 
-extern void effect_target_get_pos(int, Vec4 *, int);
+extern void effect_target_get_pos(int, P8Vec *, int);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void bulldoze_path_dust_cb(P8CharacterPath *path)
 {
-    Vec4 v0;
+    P8Vec v0;
     AnimatedParticleSlot *p;
 
     effect_target_get_pos(-1, &v0, 0);

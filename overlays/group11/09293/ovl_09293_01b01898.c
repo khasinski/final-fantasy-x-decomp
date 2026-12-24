@@ -5,23 +5,10 @@
 #include "vu0.h"
 #include "externs.h"
 
-typedef struct Ovl09293Fade {
-    u8 pad00[0x04];
-    float f04;
-    u8 pad08[0x0C];
-    float f14;
-    u8 pad18[0x28];
-} Ovl09293Fade;
-
-typedef union Ovl09293Vec {
-    float f[4];
-    u_long128 q;
-} Ovl09293Vec;
-
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern int g_targets[];
+extern P8Targets g_targets;
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void death_effect_update_task(P8Task *);
 extern void death_blade_spark_emitter_task(P8Task *);
@@ -31,7 +18,7 @@ extern int g_effect_id;
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_death_particles[];
 extern ColorTrack g_screen_flash;
-extern Ovl09293Fade g_screen_fades[];
+extern P8Fade g_screen_fades[];
 extern P8SoundFollower g_caster_sound_follower;
 extern u8 *g_caster_mdc;
 extern u8 *g_shape_packet_buf;
@@ -71,8 +58,8 @@ int dissolve_death_scene_init(void)
     g_shape_packet_buf = base + 0x140000;
     g_caster_mdc = base + 0x150000;
 
-    g_targets[0] = 0x14;
-    g_targets[1] = 0;
+    g_targets.chr = 0x14;
+    g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
 
     mgr = &g_particle_mgr;
@@ -143,9 +130,9 @@ int dissolve_death_scene_init(void)
     effect_color_flash_start(&g_screen_flash, 0x18);
 
     effect_screen_fade_gray_start(&g_screen_fades[0], 0x5A, 0, 1.0f, 0.45f);
-    g_screen_fades[0].f14 = 0.5f;
+    g_screen_fades[0].end[1] = 0.5f;
     effect_screen_fade_gray_start(&g_screen_fades[1], 0x5A, 0x15E, 0.45f, 1.0f);
-    g_screen_fades[1].f04 = 0.5f;
+    g_screen_fades[1].start[1] = 0.5f;
 
     effect_set_map_color_mod(1);
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);

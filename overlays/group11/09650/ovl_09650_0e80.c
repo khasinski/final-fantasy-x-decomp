@@ -1,13 +1,9 @@
-#include "common.h"
-#include "ffx/dma_channel.h"
-
-#include "ovl_qword.h"
-#include "ovl_resident.h"
-typedef unsigned long u64;
+#include "gs_packet.h"
 
 extern void effect_get_fog_params(s32 *, s32 *);
 
-void effect_gs_setup_shards_fog(void) {
+void effect_gs_setup_shards_fog(void)
+{
     s32 fogParams[4];
     s32 fogColor[4];
     DmaChannel *ch;
@@ -16,36 +12,11 @@ void effect_gs_setup_shards_fog(void) {
     sceGsSyncPath(0, 0);
     effect_get_fog_params(fogParams, fogColor);
     ch = sceDmaGetChan(2);
-
-    p = (Qword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000006;
-    p++;
-
-    p->q = 0;
-    p->d[0] = 0x1000000000008005ULL;
-    p->d[1] = 0xEULL;
-    p++;
-
-    p->d[0] = 0x5000DULL;
-    p->d[1] = 0x47ULL;
-    p++;
-
-    p->d[0] = 0x21ULL;
-    p->d[1] = 0x14ULL;
-    p++;
-
-    p->d[0] = 0x0000000131000108ULL;
-    p->d[1] = 0x4EULL;
-    p++;
-
-    p->d[0] = 0ULL;
-    p->d[1] = 0x08ULL;
-    p++;
-
-    p->d[0] = (u64)fogColor[0] | ((u64)fogColor[1] << 8) | ((u64)fogColor[2] << 16);
-    p->d[1] = 0x3DULL;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 5);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2), GS_REG_TEST_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEX1(1, 0, 1, 0, 0, 0, 0), GS_REG_TEX1_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_ZBUF(0x108, 0x31, 1), GS_REG_ZBUF_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), GS_REG_CLAMP_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_FOGCOL(fogColor[0], fogColor[1], fogColor[2]), GS_REG_FOGCOL);
+    GS_PACKET_SEND(ch);
 }

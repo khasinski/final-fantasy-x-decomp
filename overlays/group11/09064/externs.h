@@ -16,6 +16,5 @@ extern unsigned char g_particle_heap_mgr[];
 extern int g_blur_stop_layer;
 extern unsigned char g_scan_libra_tt_scene[];
 extern void effect_debug_screen_locate(int, int);
-extern void scan_dma_blend_fb_offset(void *, float, float, float, float, float, float, float, float, float);
 
 #endif /* OVL_09064_EXTERNS_H */

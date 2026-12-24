@@ -162,8 +162,8 @@ extern u8 g_TkMenuPlayerList[];
 extern int g_TkMenuPartyBits;
 
 extern GsAdPacket *g_TkMenuPacketPtr;
-void *TOAdpCursorFlip(void *list, int a, int b, int c);
-void *TOAdpBlackBarXYWDefault(void *list, int a, int b, int c);
+void *TOAdpCursorFlip(void *list, int x, int y, int flip);
+void *TOAdpBlackBarXYWDefault(void *list, int x, int y, int w);
 struct TkBoxParam;
 GsAdPacket *MenuDraw_CurvedBox(GsAdPacket *packet, int flags, struct TkBoxParam *box);
 

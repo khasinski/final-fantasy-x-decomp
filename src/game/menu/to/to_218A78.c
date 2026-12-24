@@ -11,44 +11,46 @@
 #include "ffx/text.h"
 #include "ffx/menu_track.h"
 #include "ffx/globals.h"
+#include "ffx/gs_psm.h"
+#include "ffx/op_pad.h"
 
-void TOMkpBtlRatioNumber(float f, int x, int y, u32 c);
-void TOBtlSetInfoWinMes(int id);
+void TOMkpBtlRatioNumber(float value, int x, int y, u32 color);
+void TOBtlSetInfoWinMes(int chr);
 
 extern u16 g_TOBtlInfoWinMesLastTarget;
 
 extern char g_TOBtlValueSlashStr[];
-extern void TOBtlDrawGradientBarThreePart(int x, int y, int w, int h, int c);
-void TOBtlDrawInfoWinElementLamp(int id, int kind, int x, int y);
-void TOBtlDrawInfoWinStatus(int a, int x, int y);
+void TOBtlDrawGradientBarThreePart(int x, int y, int w, int h, int bar);
+void TOBtlDrawInfoWinElementLamp(int chr, int kind, int x, int y);
+void TOBtlDrawInfoWinStatus(int unusedChr, int x, int y);
 
-void TOBtlDrawInfoWin(int id, int x, int y)
+void TOBtlDrawInfoWin(int chr, int x, int y)
 {
     s16 h;
-    s16 y1;
-    s16 x1;
-    int y2;
-    int f0;
-    int f1;
-    int f2;
-    int f3;
+    s16 rowY;
+    s16 rowX;
+    int hpY;
+    int weak;
+    int absorbed;
+    int immune;
+    int halved;
 
     if (g_TOBtlInfoWinOpen != 0) {
-        f0 = TOBtlElementLampFlags(id, 0);
-        f1 = TOBtlElementLampFlags(id, 1);
-        f2 = TOBtlElementLampFlags(id, 2);
-        f3 = TOBtlElementLampFlags(id, 3);
+        weak = TOBtlElementLampFlags(chr, 0);
+        absorbed = TOBtlElementLampFlags(chr, 1);
+        immune = TOBtlElementLampFlags(chr, 2);
+        halved = TOBtlElementLampFlags(chr, 3);
         h = 0x16;
-        if (f0 != 0) {
+        if (weak != 0) {
             h = 0x26;
         }
-        if (f1 != 0) {
+        if (absorbed != 0) {
             h += 0x10;
         }
-        if (f2 != 0) {
+        if (immune != 0) {
             h += 0x10;
         }
-        if (f3 != 0) {
+        if (halved != 0) {
             h += 0x10;
         }
         if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
@@ -63,49 +65,46 @@ void TOBtlDrawInfoWin(int id, int x, int y)
         TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
         TOMkpBtlWindowFrame(x, y, 0xA9, h);
         TOMkpShapeXY(0x1AA, x + 0x24, y);
-        y1 = y + 3;
-        x1 = x + 3;
-        y2 = y1 + 2;
-        TOMkpShapeXY(0xE9, x1 + 2, y2);
-        TOMkpValueFont3d80(MsGetRamChrHP(id), x1 + 0x54, y2, 0);
-        TOMkpFont3d80String(g_TOBtlValueSlashStr, x1 + 0x5A, y2);
-        TOMkpValueFont3d80(MsGetRamChrHPmax(id), x1 + 0xA0, y2, 0);
-        {
-            int tmp = y1 + 0x10;
-            y1 = tmp;
+        rowY = y + 3;
+        rowX = x + 3;
+        hpY = rowY + 2;
+        TOMkpShapeXY(0xE9, rowX + 2, hpY);
+        TOMkpValueFont3d80(MsGetRamChrHP(chr), rowX + 0x54, hpY, 0);
+        TOMkpFont3d80String(g_TOBtlValueSlashStr, rowX + 0x5A, hpY);
+        TOMkpValueFont3d80(MsGetRamChrHPmax(chr), rowX + 0xA0, hpY, 0);
+        rowY += 0x10;
+        if (weak != 0) {
+            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 0);
+            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 1, 6);
+            TOBtlDrawInfoWinElementLamp(chr, 0, rowX, rowY);
+            rowY += 0x10;
         }
-        if (f0 != 0) {
-            TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x10, 0);
-            TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 1, 6);
-            TOBtlDrawInfoWinElementLamp(id, 0, x1, y1);
-            y1 += 0x10;
+        if (absorbed != 0) {
+            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 1);
+            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 1, 6);
+            TOBtlDrawInfoWinElementLamp(chr, 1, rowX, rowY);
+            rowY += 0x10;
         }
-        if (f1 != 0) {
-            TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x10, 1);
-            TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 1, 6);
-            TOBtlDrawInfoWinElementLamp(id, 1, x1, y1);
-            y1 += 0x10;
+        if (immune != 0) {
+            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 2);
+            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 1, 6);
+            TOBtlDrawInfoWinElementLamp(chr, 2, rowX, rowY);
+            rowY += 0x10;
         }
-        if (f2 != 0) {
-            TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x10, 2);
-            TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 1, 6);
-            TOBtlDrawInfoWinElementLamp(id, 2, x1, y1);
-            y1 += 0x10;
-        }
-        if (f3 != 0) {
-            TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x10, 3);
-            TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 1, 6);
-            TOBtlDrawInfoWinElementLamp(id, 3, x1, y1);
-            y1 += 0x10;
+        if (halved != 0) {
+            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 3);
+            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 1, 6);
+            TOBtlDrawInfoWinElementLamp(chr, 3, rowX, rowY);
+            rowY += 0x10;
         }
         if (g_TOBtlInfoWinParam.statusCount > 0) {
-            y1 += 2;
+            rowY += 2;
             if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-                TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x10, 5);
+                TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 5);
             } else {
-                TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x16, 5);
+                TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x16, 5);
             }
-            EE_PROTO(int (*)(int, int, int), TOBtlDrawInfoWinStatus)(id, x1, y1 + 2);
+            EE_PROTO(int (*)(int, int, int), TOBtlDrawInfoWinStatus)(chr, rowX, rowY + 2);
         }
     }
 }
@@ -137,9 +136,9 @@ void TOBtlInitInfoWinMes(void)
 
 void TOBtlCtrlInfoWinMes(void)
 {
-    BattleMessagePopup tmp[4];
+    BattleMessagePopup popups[4];
     int i;
-    int n;
+    int count;
 
     if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget != 1) {
         g_TOBtlInfoWinMesOpen = 0;
@@ -164,7 +163,7 @@ void TOBtlCtrlInfoWinMes(void)
     if (g_TOBtlInfoWinMesPopups[0].state == 8) {
         return;
     }
-    memset(tmp, 0, sizeof(tmp));
+    memset(popups, 0, sizeof(popups));
     for (i = 0; i < 4; i++) {
         if (g_TOBtlInfoWinMesPopups[i].state != 0) {
             g_TOBtlInfoWinMesPopups[i].x -= 2;
@@ -185,19 +184,19 @@ void TOBtlCtrlInfoWinMes(void)
             g_TOBtlInfoWinMesPopups[i].state = 0;
         }
     }
-    n = 0;
+    count = 0;
     for (i = 0; i < 4; i++) {
         if (g_TOBtlInfoWinMesPopups[i].state != 0) {
-            tmp[n] = g_TOBtlInfoWinMesPopups[i];
-            n++;
+            popups[count] = g_TOBtlInfoWinMesPopups[i];
+            count++;
         }
     }
-    __builtin_memcpy(g_TOBtlInfoWinMesPopups, tmp, sizeof(tmp));
-    g_TOBtlInfoWinMesCount = n;
+    __builtin_memcpy(g_TOBtlInfoWinMesPopups, popups, sizeof(popups));
+    g_TOBtlInfoWinMesCount = count;
 }
 
 
-void TOBtlDrawInfoWinMes(int id)
+void TOBtlDrawInfoWinMes(int unusedChr)
 {
     int i;
 
@@ -212,31 +211,31 @@ void TOBtlDrawInfoWinMes(int id)
     }
 }
 
-void TOBtlSetInfoWinParam(int id)
+void TOBtlSetInfoWinParam(int chr)
 {
     s16 w;
     s16 h;
     int bits;
     int i;
-    u8 *cnt;
-    u8 *info;
+    u8 *turns;
+    u8 *text;
 
     memset(&g_TOBtlInfoWinParam, 0, sizeof(InfoWinParam));
-    g_TOBtlInfoWinParam.character = id;
+    g_TOBtlInfoWinParam.character = chr;
     g_TOBtlInfoWinParam.framesLeft = 0x14;
     g_TOBtlInfoWinParam.statusIndex = 0;
     g_TOBtlInfoWinParam.statusCount = 0;
-    g_TOBtlInfoWinParam.hp = MsGetRamChrHP(id);
-    g_TOBtlInfoWinParam.maxHp = MsGetRamChrHPmax(id);
+    g_TOBtlInfoWinParam.hp = MsGetRamChrHP(chr);
+    g_TOBtlInfoWinParam.maxHp = MsGetRamChrHPmax(chr);
     bits = MsMenuBitStatus(g_TOBtlInfoWinParam.character);
     for (i = 0; i < 0xC; i++) {
         if ((bits >> i) & 1) {
             g_TOBtlInfoWinParam.statusText[g_TOBtlInfoWinParam.statusCount++] = i + 0x1006;
         }
     }
-    cnt = MsMenuCountStatus(g_TOBtlInfoWinParam.character);
-    for (i = 0; i < 0xD; i++) {
-        if (cnt[i] != 0) {
+    turns = MsMenuCountStatus(g_TOBtlInfoWinParam.character);
+    for (i = 0; i < BTL_TIMED_COUNT; i++) {
+        if (turns[i] != 0) {
             g_TOBtlInfoWinParam.statusText[g_TOBtlInfoWinParam.statusCount++] = i + 0x1012;
         }
     }
@@ -246,21 +245,21 @@ void TOBtlSetInfoWinParam(int id)
             g_TOBtlInfoWinParam.statusText[g_TOBtlInfoWinParam.statusCount++] = i + 0x1020;
         }
     }
-    info = MsGetMenuChrInfo(id, 1);
-    _TOGetMessageWH(0, info, &w, &h, 0, 0);
+    text = MsGetMenuChrInfo(chr, 1);
+    _TOGetMessageWH(0, text, &w, &h, 0, 0);
     g_TOBtlInfoWinMesPopups[0].state = 2;
     g_TOBtlInfoWinMesPopups[0].textWidth = w;
-    g_TOBtlInfoWinMesPopups[0].text = info;
+    g_TOBtlInfoWinMesPopups[0].text = text;
     g_TOBtlInfoWinMesCount = 1;
 }
 
-void TOBtlSetInfoWinMes(int a)
+void TOBtlSetInfoWinMes(int chr)
 {
     s16 size[2];
     u8 *text;
 
     TOBtlInitInfoWinMes();
-    text = MsGetMenuChrInfo(a, 1);
+    text = MsGetMenuChrInfo(chr, 1);
     _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
     if (size[0] < g_TOBtlInfoWinMesPopups[0].windowWidth) {
         g_TOBtlInfoWinMesPopups[0].state = 8;
@@ -274,51 +273,51 @@ void TOBtlSetInfoWinMes(int a)
     g_TOBtlInfoWinMesPopups[0].text = text;
 }
 
-int TOBtlElementLampFlags(int id, int kind)
+int TOBtlElementLampFlags(int chr, int kind)
 {
-    int r;
+    int elements;
 
     switch (kind) {
     case 0:
-        r = MsMenuWeakElement(id);
+        elements = MsMenuWeakElement(chr);
         break;
     case 1:
-        r = MsMenuAbsElement(id);
+        elements = MsMenuAbsElement(chr);
         break;
     case 2:
-        r = MsMenuInvElement(id);
+        elements = MsMenuInvElement(chr);
         break;
     case 3:
-        r = MsMenuHalfElement(id);
+        elements = MsMenuHalfElement(chr);
         break;
     }
-    return r;
+    return elements;
 }
 
-void TOBtlDrawInfoWinElementLamp(int id, int kind, int x, int y)
+void TOBtlDrawInfoWinElementLamp(int chr, int kind, int x, int y)
 {
     V4Rect4 icon = g_TOBtlElementLampIconShapeIds;
-    V4Rect4 mark = g_TOBtlElementLampOffShapeIds;
-    u32 f = TOBtlElementLampFlags(id, kind);
+    V4Rect4 off = g_TOBtlElementLampOffShapeIds;
+    u32 elements = TOBtlElementLampFlags(chr, kind);
 
     TOMkpShapeXY(icon.v[kind], x + 0x18, y);
-    if (!(f & 1)) {
-        TOMkpShapeXY(mark.v[0], x + 0x18, y);
+    if (!(elements & BTL_ELEM_FIRE)) {
+        TOMkpShapeXY(off.v[0], x + 0x18, y);
     }
-    if (!((f >> 2) & 1)) {
-        TOMkpShapeXY(mark.v[1], x + 0x18, y);
+    if (!((elements >> 2) & 1)) {
+        TOMkpShapeXY(off.v[1], x + 0x18, y);
     }
-    if (!((f >> 3) & 1)) {
-        TOMkpShapeXY(mark.v[2], x + 0x18, y);
+    if (!((elements >> 3) & 1)) {
+        TOMkpShapeXY(off.v[2], x + 0x18, y);
     }
-    if (!((f >> 1) & 1)) {
-        TOMkpShapeXY(mark.v[3], x + 0x18, y);
+    if (!((elements >> 1) & 1)) {
+        TOMkpShapeXY(off.v[3], x + 0x18, y);
     }
 }
 
-void TOBtlDrawInfoWinStatus(int a, int x, int y)
+void TOBtlDrawInfoWinStatus(int unusedChr, int x, int y)
 {
-    int w[2];
+    int size[2];
     u8 *text;
 
     if (--g_TOBtlInfoWinParam.framesLeft == -1) {
@@ -329,11 +328,11 @@ void TOBtlDrawInfoWinStatus(int a, int x, int y)
     }
     text = MsMenuGetText(1, g_TOBtlInfoWinParam.statusText[g_TOBtlInfoWinParam.statusIndex], 1);
     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        TOTextWidth12Out(text, &w[0]);
-        TOMkpStrFontMCode(text, x + (0xA9 - w[0]) / 2, y);
+        TOTextWidth12Out(text, &size[0]);
+        TOMkpStrFontMCode(text, x + (0xA9 - size[0]) / 2, y);
     } else {
-        _TOGetMessageWH(0, text, (s16 *)&w[0], (s16 *)&w[1], 0, 0);
-        TOMkpBaseMesFontPlain(text, x + (0xA9 - w[0]) / 2, y);
+        _TOGetMessageWH(0, text, (s16 *)&size[0], (s16 *)&size[1], 0, 0);
+        TOMkpBaseMesFontPlain(text, x + (0xA9 - size[0]) / 2, y);
     }
 }
 
@@ -343,69 +342,69 @@ typedef struct {
 
 extern LibraBarPal g_TOBtlThreePartBarPal;
 
-void TOBtlDrawGradientBarThreePart(int x, int y, int w, int h, int col)
+void TOBtlDrawGradientBarThreePart(int x, int y, int w, int h, int bar)
 {
-    R4Quad q;
-    LibraBarPal pal = g_TOBtlThreePartBarPal;
-    s16 mid = w - 0x50;
-    int x2;
+    R4Quad quad;
+    LibraBarPal palette = g_TOBtlThreePartBarPal;
+    s16 middleW = w - 0x50;
+    int middleX;
 
-    TOSetPolyG4A_XYWH(&q, x, y, 0x28, h);
-    TOSetPolyG4A_RGBA(&q, 0, pal.c[col][0][0], pal.c[col][0][1], pal.c[col][0][2], pal.c[col][0][3]);
-    TOSetPolyG4A_RGBA(&q, 1, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
-    TOSetPolyG4A_RGBA(&q, 2, pal.c[col][0][0], pal.c[col][0][1], pal.c[col][0][2], pal.c[col][0][3]);
-    TOSetPolyG4A_RGBA(&q, 3, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
-    TODrawPolyG4A(&q);
+    TOSetPolyG4A_XYWH(&quad, x, y, 0x28, h);
+    TOSetPolyG4A_RGBA(&quad, 0, palette.c[bar][0][0], palette.c[bar][0][1], palette.c[bar][0][2], palette.c[bar][0][3]);
+    TOSetPolyG4A_RGBA(&quad, 1, palette.c[bar][1][0], palette.c[bar][1][1], palette.c[bar][1][2], palette.c[bar][1][3]);
+    TOSetPolyG4A_RGBA(&quad, 2, palette.c[bar][0][0], palette.c[bar][0][1], palette.c[bar][0][2], palette.c[bar][0][3]);
+    TOSetPolyG4A_RGBA(&quad, 3, palette.c[bar][1][0], palette.c[bar][1][1], palette.c[bar][1][2], palette.c[bar][1][3]);
+    TODrawPolyG4A(&quad);
 
-    x2 = x + 0x28;
-    TOSetPolyG4A_XYWH(&q, x2, y, mid, h);
-    TOSetPolyG4A_RGBA(&q, 0, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
-    TOSetPolyG4A_RGBA(&q, 1, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
-    TOSetPolyG4A_RGBA(&q, 2, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
-    TOSetPolyG4A_RGBA(&q, 3, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
-    TODrawPolyG4A(&q);
+    middleX = x + 0x28;
+    TOSetPolyG4A_XYWH(&quad, middleX, y, middleW, h);
+    TOSetPolyG4A_RGBA(&quad, 0, palette.c[bar][1][0], palette.c[bar][1][1], palette.c[bar][1][2], palette.c[bar][1][3]);
+    TOSetPolyG4A_RGBA(&quad, 1, palette.c[bar][2][0], palette.c[bar][2][1], palette.c[bar][2][2], palette.c[bar][2][3]);
+    TOSetPolyG4A_RGBA(&quad, 2, palette.c[bar][1][0], palette.c[bar][1][1], palette.c[bar][1][2], palette.c[bar][1][3]);
+    TOSetPolyG4A_RGBA(&quad, 3, palette.c[bar][2][0], palette.c[bar][2][1], palette.c[bar][2][2], palette.c[bar][2][3]);
+    TODrawPolyG4A(&quad);
 
-    TOSetPolyG4A_XYWH(&q, x2 + mid, y, 0x28, h);
-    TOSetPolyG4A_RGBA(&q, 0, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
-    TOSetPolyG4A_RGBA(&q, 1, pal.c[col][3][0], pal.c[col][3][1], pal.c[col][3][2], pal.c[col][3][3]);
-    TOSetPolyG4A_RGBA(&q, 2, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
-    TOSetPolyG4A_RGBA(&q, 3, pal.c[col][3][0], pal.c[col][3][1], pal.c[col][3][2], pal.c[col][3][3]);
-    TODrawPolyG4A(&q);
+    TOSetPolyG4A_XYWH(&quad, middleX + middleW, y, 0x28, h);
+    TOSetPolyG4A_RGBA(&quad, 0, palette.c[bar][2][0], palette.c[bar][2][1], palette.c[bar][2][2], palette.c[bar][2][3]);
+    TOSetPolyG4A_RGBA(&quad, 1, palette.c[bar][3][0], palette.c[bar][3][1], palette.c[bar][3][2], palette.c[bar][3][3]);
+    TOSetPolyG4A_RGBA(&quad, 2, palette.c[bar][2][0], palette.c[bar][2][1], palette.c[bar][2][2], palette.c[bar][2][3]);
+    TOSetPolyG4A_RGBA(&quad, 3, palette.c[bar][3][0], palette.c[bar][3][1], palette.c[bar][3][2], palette.c[bar][3][3]);
+    TODrawPolyG4A(&quad);
 }
 
-void TOBtlSetLibraWindowParam(int v)
+void TOBtlSetLibraWindowParam(int chr)
 {
     int i;
-    u8 *p;
-    u16 b;
+    u8 *resist;
+    u16 flags;
 
     g_TOBtlLibraState.info.framesLeft = 20;
-    g_TOBtlLibraState.info.character = v;
+    g_TOBtlLibraState.info.character = chr;
     g_TOBtlLibraState.info.statusIndex = 0;
     g_TOBtlLibraState.info.statusCount = 0;
-    g_TOBtlLibraState.info.hp = MsGetRamChrHP(v);
-    g_TOBtlLibraState.info.maxHp = MsGetRamChrHPmax(v);
-    p = MsMenuDefBitStatus(v);
+    g_TOBtlLibraState.info.hp = MsGetRamChrHP(chr);
+    g_TOBtlLibraState.info.maxHp = MsGetRamChrHPmax(chr);
+    resist = MsMenuDefBitStatus(chr);
     for (i = 0; i < 12; i++) {
-        if (i == 11) {
-            if (p[11] == 0) {
+        if (i == BTL_ST_THREATEN) {
+            if (resist[BTL_ST_THREATEN] == 0) {
                 g_TOBtlLibraState.info.statusText[g_TOBtlLibraState.info.statusCount++] = 0x1011;
             }
         } else {
-            if (p[i] == 0xFF) {
+            if (resist[i] == 0xFF) {
                 g_TOBtlLibraState.info.statusText[g_TOBtlLibraState.info.statusCount++] = i + 0x1006;
             }
         }
     }
-    p = MsMenuDefCountStatus(v);
-    for (i = 0; i < 13; i++) {
-        if (p[i] == 0xFF) {
+    resist = MsMenuDefCountStatus(chr);
+    for (i = 0; i < BTL_TIMED_COUNT; i++) {
+        if (resist[i] == 0xFF) {
             g_TOBtlLibraState.info.statusText[g_TOBtlLibraState.info.statusCount++] = i + 0x1012;
         }
     }
-    b = MsMenuDefBitStatus2(v);
+    flags = MsMenuDefBitStatus2(chr);
     for (i = 0; i < 15; i++) {
-        if (i != 9 && ((b >> i) & 1)) {
+        if (i != BTL_ST2_AUTO_LIFE && ((flags >> i) & 1)) {
             g_TOBtlLibraState.info.statusText[g_TOBtlLibraState.info.statusCount++] = i + 0x1020;
         }
     }
@@ -487,7 +486,7 @@ void TOBtlCtrlLibraWindow(void)
         }
         break;
     case 4:
-        if (!(g_TOMenuPadTrigger & 0x20)) {
+        if (!(g_TOMenuPadTrigger & OP_PAD_CIRCLE)) {
             break;
         }
         SndPlayClick(1);
@@ -526,11 +525,11 @@ void TOBtlDrawLibraWindow(void)
     }
 }
 
-void TOBtlOpenLibraWindow(int v)
+void TOBtlOpenLibraWindow(int chr)
 {
     g_TOBtlLibraState.phase = 1;
-    g_TOBtlLibraState.info.character = v;
-    TOBtlSetLibraWindowParam(v);
+    g_TOBtlLibraState.info.character = chr;
+    TOBtlSetLibraWindowParam(chr);
 }
 
 void TOBtlLibraSetState6(void)
@@ -540,35 +539,35 @@ void TOBtlLibraSetState6(void)
 
 void _TOBtlDrawLibraLeft(s32 x, s32 y)
 {
-    s16 dim[2];
-    int px;
-    int py;
-    int py1;
+    s16 size[2];
+    int partX;
+    int partY;
+    int valueY;
     int i;
 
-    _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlLibraState.info.character), &dim[0], &dim[1], 0, 0);
-    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlLibraState.info.character), x + g_TOBtlLibraNameRectX + (g_TOBtlLibraNameRectW - dim[0]) / 2, y + g_TOBtlLibraNameRectY, 0);
-    px = x + g_TOBtlLibraHpX;
-    py = y + g_TOBtlLibraHpY;
-    TODrawBoxXYWHC2(px, py, 0x9D, 0xE, 0x42000000, 0x42000000);
-    TOMkpShapeXY(0xE9, px, py);
-    py1 = py + 1;
-    TOMkpValueFont3d80(MsGetRamChrHP(g_TOBtlLibraState.info.character), px + 0x50, py1, 0);
-    TOMkpFont3d80String(g_TOBtlValueSlashStr, px + 0x55, py1);
-    TOMkpValueFont3d80(MsGetRamChrHPmax(g_TOBtlLibraState.info.character), px + 0x9B, py1, 0);
+    _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlLibraState.info.character), &size[0], &size[1], 0, 0);
+    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlLibraState.info.character), x + g_TOBtlLibraNameRectX + (g_TOBtlLibraNameRectW - size[0]) / 2, y + g_TOBtlLibraNameRectY, 0);
+    partX = x + g_TOBtlLibraHpX;
+    partY = y + g_TOBtlLibraHpY;
+    TODrawBoxXYWHC2(partX, partY, 0x9D, 0xE, 0x42000000, 0x42000000);
+    TOMkpShapeXY(0xE9, partX, partY);
+    valueY = partY + 1;
+    TOMkpValueFont3d80(MsGetRamChrHP(g_TOBtlLibraState.info.character), partX + 0x50, valueY, 0);
+    TOMkpFont3d80String(g_TOBtlValueSlashStr, partX + 0x55, valueY);
+    TOMkpValueFont3d80(MsGetRamChrHPmax(g_TOBtlLibraState.info.character), partX + 0x9B, valueY, 0);
     TOMkpShapeXY(0x1F8, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F8X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F8Y);
     TOMkpValueFontMClutRight(MsGetRamChrStr(g_TOBtlLibraState.info.character), x + g_TOBtlLibraStrValueX, y + g_TOBtlLibraStrValueY, 0);
     TOMkpShapeXY(0x1F9, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F9X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F9Y);
     TOMkpValueFontMClutRight(MsGetRamChrMag(g_TOBtlLibraState.info.character), x + g_TOBtlLibraMagValueX, y + g_TOBtlLibraMagValueY, 0);
-    px = x + g_TOBtlLibraElementX;
-    py = y + g_TOBtlLibraElementY;
+    partX = x + g_TOBtlLibraElementX;
+    partY = y + g_TOBtlLibraElementY;
     for (i = 0; i < 4; i++) {
-        TOBtlDrawGradientBarThreePart(px, py, 0xA3, 0x10, i);
-        TOBtlDrawGradientBarThreePart(px, py, 0xA3, 1, 6);
-        TOBtlDrawInfoWinElementLamp(g_TOBtlLibraState.info.character, i, px, py);
-        py += 0x10;
+        TOBtlDrawGradientBarThreePart(partX, partY, 0xA3, 0x10, i);
+        TOBtlDrawGradientBarThreePart(partX, partY, 0xA3, 1, 6);
+        TOBtlDrawInfoWinElementLamp(g_TOBtlLibraState.info.character, i, partX, partY);
+        partY += 0x10;
     }
-    TOBtlDrawGradientBarThreePart(px, py, 0xA3, 1, 6);
+    TOBtlDrawGradientBarThreePart(partX, partY, 0xA3, 1, 6);
     TOMkpShapeXY(0x1FA, x + g_TOBtlLibraShape1FAX, y + g_TOBtlLibraShape1FAY);
     if (g_TOBtlLibraState.info.statusCount > 0) {
         u8 *text;
@@ -581,23 +580,23 @@ void _TOBtlDrawLibraLeft(s32 x, s32 y)
             }
         }
         text = MsMenuGetText(1, g_TOBtlLibraState.info.statusText[g_TOBtlLibraState.info.statusIndex], 1);
-        _TOGetMessageWH(0, text, &dim[0], &dim[1], 0, 0);
-        TOMkpBaseMesFont(text, x + g_TOBtlLibraTextRectX + (g_TOBtlLibraTextRectW - dim[0]) / 2, y + g_TOBtlLibraTextRectY, 0);
+        _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
+        TOMkpBaseMesFont(text, x + g_TOBtlLibraTextRectX + (g_TOBtlLibraTextRectW - size[0]) / 2, y + g_TOBtlLibraTextRectY, 0);
     }
 }
 
-void _TOBtlDrawLibraRight(s32 a, s32 b)
+void _TOBtlDrawLibraRight(s32 x, s32 y)
 {
-    s16 dimensions[2];
+    s16 size[2];
     s32 widthDiff;
     s32 heightDiff;
     u8 *text;
 
     text = MsGetMenuChrInfo((s32) g_TOBtlLibraChr, 2);
-    _TOGetMessageWH(0, text, &dimensions[0], &dimensions[1], 0, 0);
-    widthDiff = g_TOBtlLibraRightRectW - dimensions[0];
-    heightDiff = g_TOBtlLibraRightRectH - dimensions[1];
-    TOMkpBaseMesFontPlain(text, a + g_TOBtlLibraRightRectX + widthDiff / 2, b + g_TOBtlLibraRightRectY + heightDiff / 2);
+    _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
+    widthDiff = g_TOBtlLibraRightRectW - size[0];
+    heightDiff = g_TOBtlLibraRightRectH - size[1];
+    TOMkpBaseMesFontPlain(text, x + g_TOBtlLibraRightRectX + widthDiff / 2, y + g_TOBtlLibraRightRectY + heightDiff / 2);
 }
 
 void TOBtlInitLimitTimer(void)
@@ -614,23 +613,23 @@ void TOBtlInitLimitTimer(void)
     }
 }
 
-void TOBtlSetLimitTimerPos(s16 a, s16 b)
+void TOBtlSetLimitTimerPos(s16 x, s16 y)
 {
-    g_TOBtlLimitTimer.x = a;
-    g_TOBtlLimitTimer.y = b;
+    g_TOBtlLimitTimer.x = x;
+    g_TOBtlLimitTimer.y = y;
 }
 
-void TOBtlSetLimitTimerDuration(float f)
+void TOBtlSetLimitTimerDuration(float seconds)
 {
-    g_TOBtlLimitTimer.duration = f;
-    g_TOBtlLimitTimer.remaining = f;
-    g_TOBtlLimitTimer.displayed = f;
+    g_TOBtlLimitTimer.duration = seconds;
+    g_TOBtlLimitTimer.remaining = seconds;
+    g_TOBtlLimitTimer.displayed = seconds;
     g_TOBtlLimitTimer.state = 1;
 }
 
 void TOBtlCtrlLimitTimer(void)
 {
-    int r;
+    int hundredths;
 
     if (g_TOBtlLimitTimer.state == 2) {
         g_TOBtlLimitTimer.elapsedFrames += 1.0f;
@@ -643,8 +642,8 @@ void TOBtlCtrlLimitTimer(void)
             g_TOBtlLimitTimer.remaining = 0.0f;
             g_TOBtlLimitTimer.displayed = 0.0f;
         } else {
-            r = MsRnd() % 10;
-            g_TOBtlLimitTimer.displayed = (float)((int)(g_TOBtlLimitTimer.remaining * 10.0f) * 10 + r) / 100.0f;
+            hundredths = MsRnd() % 10;
+            g_TOBtlLimitTimer.displayed = (float)((int)(g_TOBtlLimitTimer.remaining * 10.0f) * 10 + hundredths) / 100.0f;
         }
     }
 }
@@ -827,24 +826,24 @@ void TOBtlDrawAuronLimitWindow(void)
 
 void TOBtlOpenAuronLimitWindow(int kind)
 {
-    int sel = 0;
+    int level = 0;
 
     switch (kind) {
     case 0x22:
-        sel = 0;
+        level = 0;
         break;
     case 0x32:
-        sel = 1;
+        level = 1;
         break;
     case 0x42:
-        sel = 2;
+        level = 2;
         break;
     case 0x52:
-        sel = 3;
+        level = 3;
         break;
     }
-    TOBtlSetLimitTimerDuration(NkzGetAuronLimitTime(sel));
-    g_TOBtlAuronLimitWin.buttons = (u16 *)NkzGetAuronLimitButtonData(sel);
+    TOBtlSetLimitTimerDuration(NkzGetAuronLimitTime(level));
+    g_TOBtlAuronLimitWin.buttons = (u16 *)NkzGetAuronLimitButtonData(level);
     for (g_TOBtlAuronLimitWin.buttonCount = 0; g_TOBtlAuronLimitWin.buttons[g_TOBtlAuronLimitWin.buttonCount] != 0xFFFF; g_TOBtlAuronLimitWin.buttonCount++) {
     }
     g_TOBtlAuronLimitWin.state = 1;
@@ -892,18 +891,18 @@ void TOBtlCtrlTidusLimitWindow(void)
         g_TOBtlTidusLimitWin.state++;
         break;
     case 4: {
-        int t1;
-        int t0;
+        int previousTrigger;
+        int trigger;
         int cursorX;
 
         TOBtlStartLimitTimer();
-        t1 = TkGetControlerTrigHist(0, 0, -1);
-        t0 = TkGetControlerTrigHist(0, 0, 0);
+        previousTrigger = TkGetControlerTrigHist(0, 0, -1);
+        trigger = TkGetControlerTrigHist(0, 0, 0);
         if (TOBtlGetLimitTimerNowTime() <= 0.0f) {
             g_TOBtlTidusLimitWin.state = 7;
             break;
         }
-        if (t1 & 0x20) {
+        if (previousTrigger & OP_PAD_CIRCLE) {
             cursorX = g_TOBtlTidusLimitWin.cursorX;
             if (cursorX >= g_TOBtlTidusLimitWin.targetLeft && cursorX <= g_TOBtlTidusLimitWin.targetRight) {
                 g_TOBtlTidusLimitWin.state = 5;
@@ -912,7 +911,7 @@ void TOBtlCtrlTidusLimitWindow(void)
             SndPlayClick(3);
             g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
             g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
-        } else if (t0 & 0x20) {
+        } else if (trigger & OP_PAD_CIRCLE) {
             cursorX = g_TOBtlTidusLimitWin.cursorX;
             if (cursorX >= g_TOBtlTidusLimitWin.targetLeft && cursorX <= g_TOBtlTidusLimitWin.targetRight) {
                 g_TOBtlTidusLimitWin.state = 5;
@@ -996,26 +995,26 @@ void TOBtlDrawTidusLimitWindow(void)
 
 void TOBtlOpenTidusLimitWindow(int kind)
 {
-    int sel = 0;
+    int level = 0;
 
     switch (kind) {
     case 0x20:
-        sel = 0;
+        level = 0;
         break;
     case 0x30:
-        sel = 1;
+        level = 1;
         break;
     case 0x40:
-        sel = 2;
+        level = 2;
         break;
     case 0x50:
-        sel = 3;
+        level = 3;
         break;
     }
-    TOBtlSetLimitTimerDuration(NkzGetTidusLimitTime(sel));
-    g_TOBtlTidusLimitWin.cursorSpeed = NkzGetTidusLimitCursorSpeed(sel);
+    TOBtlSetLimitTimerDuration(NkzGetTidusLimitTime(level));
+    g_TOBtlTidusLimitWin.cursorSpeed = NkzGetTidusLimitCursorSpeed(level);
     g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
-    g_TOBtlTidusLimitWin.targetWidth = NkzGetTidusLimitTargetWidth(sel);
+    g_TOBtlTidusLimitWin.targetWidth = NkzGetTidusLimitTargetWidth(level);
     g_TOBtlTidusLimitWin.targetLeft = g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width / 2 - g_TOBtlTidusLimitWin.targetWidth / 2;
     g_TOBtlTidusLimitWin.targetRight = g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width / 2 + g_TOBtlTidusLimitWin.targetWidth / 2;
     g_TOBtlTidusLimitWin.state = 1;
@@ -1047,8 +1046,8 @@ void TOBtlInitLuluLimitWindow(void)
 
 void TOBtlCtrlLuluLimitWindow(void)
 {
-    DirSeq8 cw = g_TOBtlLuluLimitClockwiseSeq;
-    DirSeq8 ccw = g_TOBtlLuluLimitCounterClockwiseSeq;
+    DirSeq8 clockwise = g_TOBtlLuluLimitClockwiseSeq;
+    DirSeq8 counterClockwise = g_TOBtlLuluLimitCounterClockwiseSeq;
     int dir = 0xFF;
     int i;
 
@@ -1075,23 +1074,23 @@ void TOBtlCtrlLuluLimitWindow(void)
             break;
         }
         for (i = 0; i < 2; i++) {
-            u8 ax;
-            u8 ay;
+            u8 stickX;
+            u8 stickY;
 
             if (i == 0) {
-                ax = TkGetControlerAnalogHist(0, 0, 0, -1);
-                ay = TkGetControlerAnalogHist(0, 0, 1, -1);
+                stickX = TkGetControlerAnalogHist(0, 0, 0, -1);
+                stickY = TkGetControlerAnalogHist(0, 0, 1, -1);
             } else {
-                ax = TkGetControlerAnalogHist(0, 0, 0, 0);
-                ay = TkGetControlerAnalogHist(0, 0, 1, 0);
+                stickX = TkGetControlerAnalogHist(0, 0, 0, 0);
+                stickY = TkGetControlerAnalogHist(0, 0, 1, 0);
             }
-            if (ax >= 0xA0 && ay < 0x60) {
+            if (stickX >= 0xA0 && stickY < 0x60) {
                 dir = 4;
-            } else if (ax >= 0xA0 && ay >= 0xA0) {
+            } else if (stickX >= 0xA0 && stickY >= 0xA0) {
                 dir = 5;
-            } else if (ax < 0x60 && ay >= 0xA0) {
+            } else if (stickX < 0x60 && stickY >= 0xA0) {
                 dir = 6;
-            } else if (ax < 0x60 && ay < 0x60) {
+            } else if (stickX < 0x60 && stickY < 0x60) {
                 dir = 7;
             }
             if (dir != 0xFF) {
@@ -1106,8 +1105,8 @@ void TOBtlCtrlLuluLimitWindow(void)
         if (g_TOBtlLuluLimitWin.seqCount >= 5) {
             s8 first = g_TOBtlLuluLimitWin.seq[0];
 
-            if (memcmp(g_TOBtlLuluLimitWin.seq, &cw.d[first - 4], 5) == 0
-                || memcmp(g_TOBtlLuluLimitWin.seq, &ccw.d[7 - first], 5) == 0) {
+            if (memcmp(g_TOBtlLuluLimitWin.seq, &clockwise.d[first - 4], 5) == 0
+                || memcmp(g_TOBtlLuluLimitWin.seq, &counterClockwise.d[7 - first], 5) == 0) {
                 TOSeqStartScene(2, g_TOBtlLuluLimitSeqBgoodl);
                 if (g_TOBtlLuluLimitWin.casts >= 0x10) {
                     g_TOBtlLuluLimitWin.casts = 0x10;
@@ -1176,9 +1175,9 @@ void TOBtlDrawLuluLimitWindow(void)
     }
 }
 
-void TOBtlOpenLuluLimitWindow(s32 id)
+void TOBtlOpenLuluLimitWindow(s32 commandId)
 {
-    s32 kind = id - 0x3078;
+    s32 kind = commandId - 0x3078;
 
     TOBtlSetLimitTimerDuration(NkzGetLuluLimitTime(kind));
     NkzSetLuluLimitTbl(kind);
@@ -1193,17 +1192,18 @@ void TOBtlCloseLuluLimitWindow(void)
     g_TOBtlLuluLimitWin.state = 7;
 }
 
-void TOBtlSetLuluLimitTbl(u8 *s)
+/* Sixteen digits: the turns of the stick that each further cast needs. */
+void TOBtlSetLuluLimitTbl(u8 *digits)
 {
     int i;
 
     for (i = 0; i < 16; i++) {
         if (i == 0) {
-            g_TOBtlLuluLimitThresholdTbl[0] = s[0] - '0';
+            g_TOBtlLuluLimitThresholdTbl[0] = digits[0] - '0';
         } else {
-            int n = s[i] - '0';
+            int step = digits[i] - '0';
 
-            g_TOBtlLuluLimitThresholdTbl[i] = g_TOBtlLuluLimitThresholdTbl[i - 1] + n;
+            g_TOBtlLuluLimitThresholdTbl[i] = g_TOBtlLuluLimitThresholdTbl[i - 1] + step;
         }
     }
 }
@@ -1254,7 +1254,7 @@ void TOBtlDrawWakkaLimitWindow(void)
 
     if (g_TOBtlWakkaLimitWinState != 0) {
         TOTransTexture();
-        TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, 0x13, 0, 0, 0x100, 0x100);
+        TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
         TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
         TOOpenPktbuff();
         TOSeqDraw(2, 4);
@@ -1268,44 +1268,45 @@ void TOBtlDrawWakkaLimitWindow(void)
     }
 }
 
-void TOBtlPadScrollNop(BattleMenuWindow *wk) {
+void TOBtlPadScrollNop(BattleMenuWindow *window)
+{
 }
 
-void TOBtlPadScrollUp(BattleMenuWindow *o)
+void TOBtlPadScrollUp(BattleMenuWindow *window)
 {
     BtlPadScrollData scroll = D_00571140;
 
-    o->scrollY -= TOGetLineFeedHeight();
-    o->draw = TOBtlPadScrollNop;
+    window->scrollY -= TOGetLineFeedHeight();
+    window->draw = TOBtlPadScrollNop;
 }
 
-void TOBtlPadScrollDown(BattleMenuWindow *o)
+void TOBtlPadScrollDown(BattleMenuWindow *window)
 {
     BtlPadScrollData scroll = D_00571140;
 
     if (D_003249B4 == 0) {
-        g_TOBtlPadScrollStart = o->scrollY;
+        g_TOBtlPadScrollStart = window->scrollY;
     }
-    o->scrollY += TOGetLineFeedHeight();
-    o->draw = TOBtlPadScrollNop;
+    window->scrollY += TOGetLineFeedHeight();
+    window->draw = TOBtlPadScrollNop;
 }
 
-void TODrawCommandValue(int owner, int id, int kind, int x, int y, int c)
+void TODrawCommandValue(int owner, int commandId, int kind, int x, int y, int color)
 {
-    u8 *base;
-    int text;
-    BattleActionData *t = MsGetComData(id, &base);
+    u8 *textBase;
+    int value;
+    BattleActionData *command = MsGetComData(commandId, &textBase);
 
     switch (kind) {
     case 0x100:
-        text = MsGetCommandMP(owner, t);
+        value = MsGetCommandMP(owner, command);
         break;
     case 0x200:
-        text = MsGetSaveItemNum(id);
+        value = MsGetSaveItemNum(commandId);
         break;
     }
-    if (text != 0) {
-        TOMkpValueFontLClutRightType(2, text, x, y, c);
+    if (value != 0) {
+        TOMkpValueFontLClutRightType(2, value, x, y, color);
     }
 }
 
@@ -1315,23 +1316,25 @@ typedef struct {
     s32 hp_disp;
     s32 hp_step;
     u8 hp_flag;
-    u8 pad19[0xB];
+    u8 hp_color;
+    u8 pad1A[0xA];
     s32 mp;
     s32 mp_disp;
     s32 mp_step;
     u8 mp_flag;
-    u8 pad31[3];
+    u8 mp_color;
+    u8 pad32[2];
     s32 lim;
     s32 lim_disp;
     s16 timer;
-    s16 pad3E;
+    s16 st_index;
     s16 st_cnt;
     u16 st_buf[0x27];
 } BtlStatusWinEnt;
 
 extern u16 g_TOBtlStatusWinChrIds[3];
 extern BtlStatusWinEnt g_TOBtlStatusWinEnt[3];
-int TOBtlMakeStatusBuff(int id, u16 *buf);
+int TOBtlMakeStatusBuff(int chr, u16 *textIds);
 
 void TOBtlInitStatusWin(void)
 {
@@ -1346,9 +1349,8 @@ void TOBtlInitStatusWin(void)
     }
     for (i = 0; i < 3; i++) {
         if (g_TOBtlStatusWinChrIds[i] != 0xFF) {
-            int v;
-            int g;
-            int gmax;
+            int gauge;
+            int gaugeMax;
 
             g_TOBtlStatusWinEnt[i].hp_disp = g_TOBtlStatusWinEnt[i].hp = MsGetRamChrHP(g_TOBtlStatusWinChrIds[i]);
             g_TOBtlStatusWinEnt[i].hp_step = 0;
@@ -1358,20 +1360,20 @@ void TOBtlInitStatusWin(void)
             g_TOBtlStatusWinEnt[i].mp_step = 0;
             g_TOBtlStatusWinEnt[i].mp_flag = 0;
 
-            g = MsGetChrLimitGauge(g_TOBtlStatusWinChrIds[i]);
-            gmax = MsGetChrLimitGaugeMax(g_TOBtlStatusWinChrIds[i]);
-            g_TOBtlStatusWinEnt[i].lim_disp = g_TOBtlStatusWinEnt[i].lim = (g * g_TOBtlGaugeFillW) / gmax;
+            gauge = MsGetChrLimitGauge(g_TOBtlStatusWinChrIds[i]);
+            gaugeMax = MsGetChrLimitGaugeMax(g_TOBtlStatusWinChrIds[i]);
+            g_TOBtlStatusWinEnt[i].lim_disp = g_TOBtlStatusWinEnt[i].lim = (gauge * g_TOBtlGaugeFillW) / gaugeMax;
             g_TOBtlStatusWinEnt[i].st_cnt = TOBtlMakeStatusBuff(g_TOBtlStatusWinChrIds[i], g_TOBtlStatusWinEnt[i].st_buf);
             g_TOBtlStatusWinEnt[i].timer = 0x14;
         }
     }
 }
 
-void TOBtlSetStatusWinMode(s8 v);
+void TOBtlSetStatusWinMode(s8 mode);
 
 void TOBtlCtrlStatusWin(void)
 {
-    u8 *dummy;
+    u8 *textBase;
     s32 count;
     u16 *ids;
     int i;
@@ -1379,10 +1381,10 @@ void TOBtlCtrlStatusWin(void)
     if (g_TOBtlActiveChrIdx == 0xFF) {
         TOBtlSetStatusWinMode(3);
     } else {
-        BattleActionData *com = MsGetComData(g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId, &dummy);
-        u8 b = com->menuTargetFlags;
-        if (b & 1) {
-            int mode = (b >> 1) & 3;
+        BattleActionData *command = MsGetComData(g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId, &textBase);
+        u8 flags = command->menuTargetFlags;
+        if (flags & 1) {
+            int mode = (flags >> 1) & 3;
             if (g_TOBtlStatusWinMode != mode) {
                 TOBtlInitStatusWin();
             }
@@ -1402,7 +1404,7 @@ void TOBtlCtrlStatusWin(void)
         if (g_TOBtlStatusWinChrIds[i] != 0xFF) {
             int hp = MsGetRamChrHP(g_TOBtlStatusWinChrIds[i]);
             int mp = MsGetRamChrMP(g_TOBtlStatusWinChrIds[i]);
-            int hp_max = MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]);
+            int maxHp = MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]);
             MsGetRamChrMPmax(g_TOBtlStatusWinChrIds[i]);
 
             if (hp != g_TOBtlStatusWinEnt[i].hp) {
@@ -1419,7 +1421,7 @@ void TOBtlCtrlStatusWin(void)
                 g_TOBtlStatusWinEnt[i].hp_step = 0;
                 g_TOBtlStatusWinEnt[i].hp_flag = 0;
             }
-            g_TOBtlStatusWinEnt[i].pad19[0] = TOBtlGetChrParamFontColor(g_TOBtlStatusWinEnt[i].hp_disp, hp_max);
+            g_TOBtlStatusWinEnt[i].hp_color = TOBtlGetChrParamFontColor(g_TOBtlStatusWinEnt[i].hp_disp, maxHp);
 
             if (mp != g_TOBtlStatusWinEnt[i].mp) {
                 int diff = mp - g_TOBtlStatusWinEnt[i].mp;
@@ -1435,12 +1437,12 @@ void TOBtlCtrlStatusWin(void)
                 g_TOBtlStatusWinEnt[i].mp_step = 0;
                 g_TOBtlStatusWinEnt[i].mp_flag = 0;
             }
-            g_TOBtlStatusWinEnt[i].pad31[0] = 0;
+            g_TOBtlStatusWinEnt[i].mp_color = 0;
 
             if (MsGetChrLimitGaugeMax(g_TOBtlStatusWinChrIds[i]) > 0) {
-                int g = MsGetChrLimitGauge(g_TOBtlStatusWinChrIds[i]);
-                int gmax = MsGetChrLimitGaugeMax(g_TOBtlStatusWinChrIds[i]);
-                g_TOBtlStatusWinEnt[i].lim = (g * g_TOBtlGaugeFillW) / gmax;
+                int gauge = MsGetChrLimitGauge(g_TOBtlStatusWinChrIds[i]);
+                int gaugeMax = MsGetChrLimitGaugeMax(g_TOBtlStatusWinChrIds[i]);
+                g_TOBtlStatusWinEnt[i].lim = (gauge * g_TOBtlGaugeFillW) / gaugeMax;
             } else {
                 g_TOBtlStatusWinEnt[i].lim = 0;
             }
@@ -1460,22 +1462,22 @@ extern s32 g_TOBtlStatusWinColorB0;
 extern s32 g_TOBtlStatusWinColorB1;
 
 void ToMakeBtlEasyEdgeFontChrName(int x0, int y0, int x1, int y1, u32 c0, u32 c1);
-void TOBtlDrawStatusLimitGauge(int val, int x, int y);
+void TOBtlDrawStatusLimitGauge(int fillW, int x, int y);
 
 void TOBtlDrawStatusWin(void)
 {
-    s16 p00[2];
-    s32 c10[2];
-    s32 c20[2];
-    s16 p30[2];
-    s16 p40[4];
-    u8 col[4];
-    s16 p60[2];
-    s16 p70[2];
-    s16 p80[2];
-    s16 p90[2];
-    s16 pA0[4];
-    s16 pB0[4];
+    s16 pos[2];
+    s32 activeColor[2];
+    s32 targetColor[2];
+    s16 namePos[2];
+    s16 plateRect[4];
+    u8 plateColor[4];
+    s16 hpIconPos[2];
+    s16 hpValuePos[2];
+    s16 mpIconPos[2];
+    s16 mpValuePos[2];
+    s16 gaugeFrameRect[4];
+    s16 gaugeFillRect[4];
     s16 w;
     s16 h;
     s16 width;
@@ -1484,128 +1486,128 @@ void TOBtlDrawStatusWin(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     for (i = 0; i < 3; i++) {
         if (g_TOBtlStatusWinChrIds[i] != 0xFF) {
-            p00[0] = g_TOBtlStatusWinX;
-            p00[1] = g_TOBtlStatusWinY + i * g_TOBtlStatusWinRowStep;
+            pos[0] = g_TOBtlStatusWinX;
+            pos[1] = g_TOBtlStatusWinY + i * g_TOBtlStatusWinRowStep;
             width = g_TOBtlStatusWinWidth;
-            c10[0] = g_TOBtlStatusWinColorA0;
-            c10[1] = g_TOBtlStatusWinColorA1;
-            c20[0] = g_TOBtlStatusWinColorB0;
-            c20[1] = g_TOBtlStatusWinColorB1;
-            p30[0] = p00[0] + g_TOBtlStatusWinPartOfsX;
-            p30[1] = p00[1] + g_TOBtlStatusWinPartOfsY;
-            p40[0] = p00[0] + g_TOBtlStatusWinParamOfsX;
-            p40[1] = p00[1] + g_TOBtlStatusWinParamOfsY;
-            p40[2] = g_TOBtlParamPlateW;
-            p40[3] = g_TOBtlStatusWinParamOfsY;
-            col[0] = g_TOBtlParamPlateColorR;
-            col[1] = g_TOBtlParamPlateColorG;
-            col[2] = g_TOBtlParamPlateColorB;
-            col[3] = g_TOBtlParamPlateColorA;
-            p60[0] = g_TOBtlParamPlateHpIconOfsX + p40[0];
-            p60[1] = g_TOBtlParamPlateHpIconOfsY + p40[1];
-            p70[0] = g_TOBtlParamPlateHpValueOfsX + p40[0];
-            p70[1] = g_TOBtlParamPlateHpValueOfsY + p40[1];
-            p80[0] = g_TOBtlParamPlateMpIconOfsX + p40[0];
-            p80[1] = g_TOBtlParamPlateMpIconOfsY + p40[1];
-            p90[0] = g_TOBtlParamPlateMpValueOfsX + p40[0];
-            p90[1] = g_TOBtlParamPlateMpValueOfsY + p40[1];
-            pA0[0] = g_TOBtlGaugeFrameX + p40[0];
-            pA0[1] = g_TOBtlGaugeFrameY + p40[1];
-            pA0[2] = g_TOBtlGaugeFrameW;
-            pA0[3] = g_TOBtlGaugeFrameH;
-            pB0[0] = g_TOBtlGaugeFillOfsX + pA0[0];
-            pB0[1] = g_TOBtlGaugeFillOfsY + pA0[1];
-            pB0[2] = g_TOBtlGaugeFillW;
-            pB0[3] = g_TOBtlGaugeFillH;
+            activeColor[0] = g_TOBtlStatusWinColorA0;
+            activeColor[1] = g_TOBtlStatusWinColorA1;
+            targetColor[0] = g_TOBtlStatusWinColorB0;
+            targetColor[1] = g_TOBtlStatusWinColorB1;
+            namePos[0] = pos[0] + g_TOBtlStatusWinPartOfsX;
+            namePos[1] = pos[1] + g_TOBtlStatusWinPartOfsY;
+            plateRect[0] = pos[0] + g_TOBtlStatusWinParamOfsX;
+            plateRect[1] = pos[1] + g_TOBtlStatusWinParamOfsY;
+            plateRect[2] = g_TOBtlParamPlateW;
+            plateRect[3] = g_TOBtlStatusWinParamOfsY;
+            plateColor[0] = g_TOBtlParamPlateColorR;
+            plateColor[1] = g_TOBtlParamPlateColorG;
+            plateColor[2] = g_TOBtlParamPlateColorB;
+            plateColor[3] = g_TOBtlParamPlateColorA;
+            hpIconPos[0] = g_TOBtlParamPlateHpIconOfsX + plateRect[0];
+            hpIconPos[1] = g_TOBtlParamPlateHpIconOfsY + plateRect[1];
+            hpValuePos[0] = g_TOBtlParamPlateHpValueOfsX + plateRect[0];
+            hpValuePos[1] = g_TOBtlParamPlateHpValueOfsY + plateRect[1];
+            mpIconPos[0] = g_TOBtlParamPlateMpIconOfsX + plateRect[0];
+            mpIconPos[1] = g_TOBtlParamPlateMpIconOfsY + plateRect[1];
+            mpValuePos[0] = g_TOBtlParamPlateMpValueOfsX + plateRect[0];
+            mpValuePos[1] = g_TOBtlParamPlateMpValueOfsY + plateRect[1];
+            gaugeFrameRect[0] = g_TOBtlGaugeFrameX + plateRect[0];
+            gaugeFrameRect[1] = g_TOBtlGaugeFrameY + plateRect[1];
+            gaugeFrameRect[2] = g_TOBtlGaugeFrameW;
+            gaugeFrameRect[3] = g_TOBtlGaugeFrameH;
+            gaugeFillRect[0] = g_TOBtlGaugeFillOfsX + gaugeFrameRect[0];
+            gaugeFillRect[1] = g_TOBtlGaugeFillOfsY + gaugeFrameRect[1];
+            gaugeFillRect[2] = g_TOBtlGaugeFillW;
+            gaugeFillRect[3] = g_TOBtlGaugeFillH;
 
             switch (g_TOBtlStatusWinMode) {
             case 3:
                 if (g_TOBtlActiveChrIdx == g_TOBtlStatusWinChrIds[i]) {
-                    TOMkpShapePair(0x199, 0x19A, p00[0], p00[1], width, c10[0], c10[1]);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1], p00[0] + 0x32, p00[1], 0x00808080, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1], p00[0] + 0x32 + width, p00[1], 0x80A0A0A0, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1] + 0x13, p00[0] + 0x32, p00[1] + 0x13, 0x00808080, 0x80000000);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1] + 0x13, p00[0] + 0x32 + width, p00[1] + 0x13, 0x80000000, 0x80000000);
+                    TOMkpShapePair(0x199, 0x19A, pos[0], pos[1], width, activeColor[0], activeColor[1]);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1], pos[0] + 0x32, pos[1], 0x00808080, 0x80A0A0A0);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1], pos[0] + 0x32 + width, pos[1], 0x80A0A0A0, 0x80A0A0A0);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1] + 0x13, pos[0] + 0x32, pos[1] + 0x13, 0x00808080, 0x80000000);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1] + 0x13, pos[0] + 0x32 + width, pos[1] + 0x13, 0x80000000, 0x80000000);
                 }
                 if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
-                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0], 1);
+                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color, 1);
                 } else {
                     _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0);
-                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0]);
+                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 }
-                TOMkpShapeXY(0xE9, p60[0], p60[1]);
-                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, p70[0], p70[1], g_TOBtlStatusWinEnt[i].pad19[0]);
-                TOMkpShapeXY(0xEA, p80[0], p80[1]);
-                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, p90[0], p90[1], g_TOBtlStatusWinEnt[i].pad31[0]);
-                TOBtlDrawStatusLimitGauge(g_TOBtlStatusWinEnt[i].lim_disp, pA0[0], pA0[1]);
+                TOMkpShapeXY(0xE9, hpIconPos[0], hpIconPos[1]);
+                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
+                TOMkpShapeXY(0xEA, mpIconPos[0], mpIconPos[1]);
+                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, mpValuePos[0], mpValuePos[1], g_TOBtlStatusWinEnt[i].mp_color);
+                TOBtlDrawStatusLimitGauge(g_TOBtlStatusWinEnt[i].lim_disp, gaugeFrameRect[0], gaugeFrameRect[1]);
                 break;
             case 0:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
-                    TOMkpShapePair(0x199, 0x19A, p00[0], p00[1], width, c20[0], c20[1]);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1], p00[0] + 0x32, p00[1], 0x00808080, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1], p00[0] + 0x32 + width, p00[1], 0x80A0A0A0, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1] + 0x13, p00[0] + 0x32, p00[1] + 0x13, 0x00808080, 0x80000000);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1] + 0x13, p00[0] + 0x32 + width, p00[1] + 0x13, 0x80000000, 0x80000000);
+                    TOMkpShapePair(0x199, 0x19A, pos[0], pos[1], width, targetColor[0], targetColor[1]);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1], pos[0] + 0x32, pos[1], 0x00808080, 0x80A0A0A0);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1], pos[0] + 0x32 + width, pos[1], 0x80A0A0A0, 0x80A0A0A0);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1] + 0x13, pos[0] + 0x32, pos[1] + 0x13, 0x00808080, 0x80000000);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1] + 0x13, pos[0] + 0x32 + width, pos[1] + 0x13, 0x80000000, 0x80000000);
                 }
                 if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
-                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0], 1);
+                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color, 1);
                 } else {
                     _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0);
-                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0]);
+                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 }
-                TOMkpShapeXY(0xE9, p60[0], p60[1]);
-                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, p70[0], p70[1], g_TOBtlStatusWinEnt[i].pad19[0]);
-                TOMkpEasyStrFontM(g_TOBtlValueSlashStr, p70[0] + 8, p70[1]);
-                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]), p90[0], p90[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].pad19[0])); /* bug of the original: no colour */
+                TOMkpShapeXY(0xE9, hpIconPos[0], hpIconPos[1]);
+                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
+                TOMkpEasyStrFontM(g_TOBtlValueSlashStr, hpValuePos[0] + 8, hpValuePos[1]);
+                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]), mpValuePos[0], mpValuePos[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].hp_color)); /* bug of the original: no colour */
                 break;
             case 1:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
-                    TOMkpShapePair(0x199, 0x19A, p00[0], p00[1], width, c20[0], c20[1]);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1], p00[0] + 0x32, p00[1], 0x00808080, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1], p00[0] + 0x32 + width, p00[1], 0x80A0A0A0, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1] + 0x13, p00[0] + 0x32, p00[1] + 0x13, 0x00808080, 0x80000000);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1] + 0x13, p00[0] + 0x32 + width, p00[1] + 0x13, 0x80000000, 0x80000000);
+                    TOMkpShapePair(0x199, 0x19A, pos[0], pos[1], width, targetColor[0], targetColor[1]);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1], pos[0] + 0x32, pos[1], 0x00808080, 0x80A0A0A0);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1], pos[0] + 0x32 + width, pos[1], 0x80A0A0A0, 0x80A0A0A0);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1] + 0x13, pos[0] + 0x32, pos[1] + 0x13, 0x00808080, 0x80000000);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1] + 0x13, pos[0] + 0x32 + width, pos[1] + 0x13, 0x80000000, 0x80000000);
                 }
                 if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
-                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0], 1);
+                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color, 1);
                 } else {
                     _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0);
-                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0]);
+                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 }
-                TOMkpShapeXY(0xEA, p60[0], p60[1]);
-                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, p70[0], p70[1], g_TOBtlStatusWinEnt[i].pad19[0]);
-                TOMkpEasyStrFontM(g_TOBtlValueSlashStr, p70[0] + 8, p70[1]);
-                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrMPmax(g_TOBtlStatusWinChrIds[i]), p90[0], p90[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].pad19[0])); /* bug of the original: no colour */
+                TOMkpShapeXY(0xEA, hpIconPos[0], hpIconPos[1]);
+                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
+                TOMkpEasyStrFontM(g_TOBtlValueSlashStr, hpValuePos[0] + 8, hpValuePos[1]);
+                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrMPmax(g_TOBtlStatusWinChrIds[i]), mpValuePos[0], mpValuePos[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].hp_color)); /* bug of the original: no colour */
                 break;
             case 2:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
-                    TOMkpShapePair(0x199, 0x19A, p00[0], p00[1], width, c20[0], c20[1]);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1], p00[0] + 0x32, p00[1], 0x00808080, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1], p00[0] + 0x32 + width, p00[1], 0x80A0A0A0, 0x80A0A0A0);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1] + 0x13, p00[0] + 0x32, p00[1] + 0x13, 0x00808080, 0x80000000);
-                    ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1] + 0x13, p00[0] + 0x32 + width, p00[1] + 0x13, 0x80000000, 0x80000000);
+                    TOMkpShapePair(0x199, 0x19A, pos[0], pos[1], width, targetColor[0], targetColor[1]);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1], pos[0] + 0x32, pos[1], 0x00808080, 0x80A0A0A0);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1], pos[0] + 0x32 + width, pos[1], 0x80A0A0A0, 0x80A0A0A0);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0], pos[1] + 0x13, pos[0] + 0x32, pos[1] + 0x13, 0x00808080, 0x80000000);
+                    ToMakeBtlEasyEdgeFontChrName(pos[0] + 0x32, pos[1] + 0x13, pos[0] + 0x32 + width, pos[1] + 0x13, 0x80000000, 0x80000000);
                 }
                 if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
-                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0], 1);
+                    TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color, 1);
                 } else {
                     _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0);
-                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0]);
+                    TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), namePos[0] - w, namePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 }
                 if (g_TOBtlStatusWinEnt[i].st_cnt != 0) {
                     if (g_TOBtlStatusWinEnt[i].timer-- <= 0) {
                         g_TOBtlStatusWinEnt[i].timer = 0x14;
-                        if (++g_TOBtlStatusWinEnt[i].pad3E >= g_TOBtlStatusWinEnt[i].st_cnt) {
-                            g_TOBtlStatusWinEnt[i].pad3E = 0;
+                        if (++g_TOBtlStatusWinEnt[i].st_index >= g_TOBtlStatusWinEnt[i].st_cnt) {
+                            g_TOBtlStatusWinEnt[i].st_index = 0;
                         }
                     }
                     if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-                        TOMkpStrFontMCode(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].pad3E], 1), p60[0], p70[1]);
+                        TOMkpStrFontMCode(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].st_index], 1), hpIconPos[0], hpValuePos[1]);
                     } else {
-                        TOMkpBaseMesFontPlain(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].pad3E], 1), p60[0], p70[1]);
+                        TOMkpBaseMesFontPlain(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].st_index], 1), hpIconPos[0], hpValuePos[1]);
                     }
                 }
                 break;
@@ -1614,7 +1616,7 @@ void TOBtlDrawStatusWin(void)
     }
 }
 
-void TOBtlSetStatusWinMode(s8 v)
+void TOBtlSetStatusWinMode(s8 mode)
 {
-    g_TOBtlStatusWinMode = v;
+    g_TOBtlStatusWinMode = mode;
 }

@@ -1,41 +1,23 @@
-#include "p6_node.h"
+#include "ego_ofs_vec.h"
 
-typedef struct Ctx8B Ctx8B;
+extern void EgoVec_visit(EgoOfsVecVisit *);
 
-typedef struct Node8B {
-    EgoClass *klass;
-    u8 pad04[0x1C];
-    float v20[3];
-    u8 pad2C[0x04];
-    float v30[3];
-    struct Node8B *child;
-} Node8B;
-
-struct Ctx8B {
-    Node8B *node;
-    u8 flag04;
-    u8 flag05;
-    u8 pad06[0x0A];
-};
-
-extern void EgoVec_visit(Ctx8B *);
-
-void EgoOfsVec_visit(register Ctx8B *ctx)
+void EgoOfsVec_visit(register EgoOfsVecVisit *ctx)
 {
-    Node8B *n;
-    Node8B *c;
-    Ctx8B sub;
+    EgoOfsVec *n;
+    EgoVec *source;
+    EgoIter sub;
 
     EgoVec_visit(ctx);
-    if (!(ctx->flag04 & 1)) {
+    if (!(ctx->done & 1)) {
         return;
     }
     n = ctx->node;
-    c = n->child;
-    sub.flag05 = ctx->flag05;
-    sub.node = n->child;
-    sub.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub);
-    n->v20[0] = c->v20[0] + n->v30[0];
-    n->v20[1] = c->v20[1] + n->v30[1];
-    n->v20[2] = c->v20[2] + n->v30[2];
+    source = n->source;
+    sub.mark = ctx->mark;
+    sub.cur = &n->source->node;
+    sub.cur->klass->methods[EGO_NODE_VISIT].visit(&sub);
+    n->position.v.x = source->v.x + n->offset[0];
+    n->position.v.y = source->v.y + n->offset[1];
+    n->position.v.z = source->v.z + n->offset[2];
 }

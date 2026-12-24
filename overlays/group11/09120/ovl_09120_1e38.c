@@ -1,12 +1,12 @@
+#include "ego_targets_init.h"
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
+#include "scene.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *msg);
 extern void EgoCtrl_init(void *msg);
-extern void fire_burst_start(void *);
 
 extern void *g_packet_buf_start;
 extern u8 g_packet_buf[];
@@ -14,14 +14,14 @@ extern HeapCfg *g_particle_cfg;
 extern T6_PrOps g_particle_prop_ops;
 extern HeapMgr g_ovl_mgr;
 extern u8 g_ovl_buf[];
-extern u8 g_scene_task[];
+extern FireBurstScene g_scene_task;
 
-int fire_init(void) {
+int fire_init(int id) {
     void *m0[4];
     void *m16;
     HeapCfg *p;
 
-    ego_targets_init_battle();
+    ego_targets_init_battle(id);
 
     g_packet_buf_start = g_packet_buf;
     m16 = g_task_tag;
@@ -44,6 +44,6 @@ int fire_init(void) {
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 1), 0, 2);
-    fire_burst_start(g_scene_task);
+    fire_burst_start(&g_scene_task);
     return 0;
 }
