@@ -743,32 +743,18 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
             break;
         }
     } else {
-        int tmp = state ^ 1;
-        gray = (tmp != 0);
+        gray = (state != 1);
     }
     TOMkpWindowFrame(x, y, 0x7A, 0x27, 0x80372D22, 0x80524641);
     x5a = x + 0x5A;
-    {
-        int a0 = 0x10F;
-        TOMkpShapeXY(a0, x, y);
-    }
+    TOMkpShapeXY(0x10F, x, y);
     TODrawBoxXYWHC2(x + 0x7A, y, 0x143, 0x27, 0x8048211D, 0x805C393C);
-    {
-        int a0 = 0x10C;
-        TOMkpShapeXY(a0, x + 0x1BD, y);
-    }
+    TOMkpShapeXY(0x10C, x + 0x1BD, y);
     sprintf(buf, g_MenuSaveNumber2DigitFmt, idx + 1);
-    {
-        int a1 = x5a;
-        TOMkpStrFontM(buf, a1, y + 2, 0x25);
-        x5a = x + 0x92;
-    }
-    {
-        int a0;
-        a0 = idx;
-        x92 = x5a;
-        rec = TkMenuGetSaveFileInfo(a0);
-    }
+    TOMkpStrFontM(buf, x5a, y + 2, 0x25);
+    x5a = x + 0x92;
+    x92 = x5a;
+    rec = TkMenuGetSaveFileInfo(idx);
     title = MenuSave_KindText(state, rec);
     if (TOGetFFXLang() == 0) {
         if (state == 1) {
