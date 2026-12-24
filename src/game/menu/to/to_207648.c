@@ -4,11 +4,12 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
 #include "ffx/menu_popup.h"
+#include "ffx/op_pad.h"
 
 extern char g_TOValueWidthFmtFmt[];
 extern char g_TOValueToMesFmt[];
 
-void TOValueToMesFontL(int val, void *out, int width)
+void TOValueToMesFontL(int value, void *out, int width)
 {
     char fmt[16];
     char buf[32];
@@ -17,9 +18,9 @@ void TOValueToMesFontL(int val, void *out, int width)
 
     if (width > 0) {
         sprintf(fmt, g_TOValueWidthFmtFmt, width);
-        sprintf(buf, fmt, val);
+        sprintf(buf, fmt, value);
     } else {
-        sprintf(buf, g_TOValueToMesFmt, val);
+        sprintf(buf, g_TOValueToMesFmt, value);
     }
     for (i = 0; (u32)i < strlen(buf); i++) {
         if (buf[i] >= '0' && buf[i] <= '9') {
@@ -42,22 +43,22 @@ void TOValueToMesFontL(int val, void *out, int width)
 
 extern s32 g_TOPowersOfTen[];
 
-int TOIntToMes(int val, u8 *dst, int width, int mode)
+int TOIntToMes(int value, u8 *dst, int width, int mode)
 {
     int max;
     int len;
     char buf[16];
     int i;
 
-    val = val < 0 ? 0 : val;
+    value = value < 0 ? 0 : value;
 
     if (mode == 0) {
-        sprintf(buf, g_TOValueToMesFmt, val);
+        sprintf(buf, g_TOValueToMesFmt, value);
         len = strlen(buf);
         if (len > width) {
             max = g_TOPowersOfTen[width];
-            val %= max;
-            sprintf(buf, g_TOValueToMesFmt, val);
+            value %= max;
+            sprintf(buf, g_TOValueToMesFmt, value);
             len = strlen(buf);
         }
         for (; len < width; len++) {
@@ -74,8 +75,8 @@ int TOIntToMes(int val, u8 *dst, int width, int mode)
     }
     if (mode == 1) {
         max = g_TOPowersOfTen[width] - 1;
-        val = val > max ? max : val < 0 ? 0 : val;
-        sprintf(buf, g_TOValueToMesFmt, val);
+        value = value > max ? max : value < 0 ? 0 : value;
+        sprintf(buf, g_TOValueToMesFmt, value);
         len = strlen(buf);
         for (; len < width; len++) {
             *dst++ = '0';
@@ -85,7 +86,7 @@ int TOIntToMes(int val, u8 *dst, int width, int mode)
         }
     }
     *dst = 0;
-    return val;
+    return value;
 }
 
 void TOSetMessageChoice(int id, int count, int x, int y, int width)
@@ -107,14 +108,14 @@ void TOSetMessageChoice(int id, int count, int x, int y, int width)
     }
 }
 
-int TOGetMessageInputValue(int i)
+int TOGetMessageInputValue(int id)
 {
-    return g_TOMsgSelects[i]->value;
+    return g_TOMsgSelects[id]->value;
 }
 
 void TOFuncPadMessageNewPage(int id)
 {
-    if (g_TOMenuPadTrigger & 0x20) {
+    if (g_TOMenuPadTrigger & OP_PAD_CIRCLE) {
         TOSetNewPageMessage(id);
     }
 }
@@ -122,14 +123,14 @@ void TOFuncPadMessageNewPage(int id)
 void TOFuncPadMessageSelect(int id)
 {
     int previous = g_TOMsgSelects[id]->cursor;
-    if (toPad.trigger & 0x40) {
+    if (toPad.trigger & OP_PAD_CROSS) {
         if (g_TOMsgSelects[id]->cursor != g_TOMsgSelects[id]->cancelCursor) {
             g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->cancelCursor;
             SndPlayClick(4);
         }
         return;
     }
-    if (toPad.trigger & 0x20) {
+    if (toPad.trigger & OP_PAD_CIRCLE) {
         g_TOMsgSelects[id]->choices[g_TOMsgSelects[id]->choiceCount++] = g_TOMsgSelects[id]->cursor;
         if (g_TOMsgSelects[id]->choiceCount == g_TOMsgSelects[id]->requiredChoices)
             g_TOMsgSelects[id]->state = 2;
@@ -137,8 +138,8 @@ void TOFuncPadMessageSelect(int id)
         return;
     }
     {
-        if (toPad.repeat & 0x6000) g_TOMsgSelects[id]->cursor++;
-        if (toPad.repeat & 0x9000) g_TOMsgSelects[id]->cursor--;
+        if (toPad.repeat & (OP_PAD_RIGHT | OP_PAD_DOWN)) g_TOMsgSelects[id]->cursor++;
+        if (toPad.repeat & (OP_PAD_UP | OP_PAD_LEFT)) g_TOMsgSelects[id]->cursor--;
         if (g_TOMsgSelects[id]->cursor >= g_TOMsgSelects[id]->limit)
             g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->first;
         if (g_TOMsgSelects[id]->cursor < g_TOMsgSelects[id]->first)
@@ -150,24 +151,24 @@ void TOFuncPadMessageSelect(int id)
 void TOFuncPadMessageInputValue(int id)
 {
     s8 digits[16];
-    int val;
+    int value;
     int i;
 
     memset(digits, 0, 16);
-    val = g_TOMsgSelects[id]->value;
+    value = g_TOMsgSelects[id]->value;
     for (i = 7; i >= 0; i--) {
-        digits[i] = val / g_TOPowersOfTen[i];
-        val %= g_TOPowersOfTen[i];
+        digits[i] = value / g_TOPowersOfTen[i];
+        value %= g_TOPowersOfTen[i];
     }
-    if (toPad.repeat & 0x2000) {
+    if (toPad.repeat & OP_PAD_RIGHT) {
         g_TOMsgSelects[id]->cursor++;
         SndPlayClick(1);
     }
-    if (toPad.repeat & 0x8000) {
+    if (toPad.repeat & OP_PAD_LEFT) {
         g_TOMsgSelects[id]->cursor--;
         SndPlayClick(1);
     }
-    if (toPad.repeat & 0x1000) {
+    if (toPad.repeat & OP_PAD_UP) {
         int pos = g_TOMsgSelects[id]->cursor + 1;
         int idx = g_TOMsgSelects[id]->limit - pos;
 
@@ -178,7 +179,7 @@ void TOFuncPadMessageInputValue(int id)
         }
         SndPlayClick(1);
     }
-    if (toPad.repeat & 0x4000) {
+    if (toPad.repeat & OP_PAD_DOWN) {
         int pos = g_TOMsgSelects[id]->cursor + 1;
         int idx = g_TOMsgSelects[id]->limit - pos;
 
@@ -194,22 +195,21 @@ void TOFuncPadMessageInputValue(int id)
         : (g_TOMsgSelects[id]->cursor < g_TOMsgSelects[id]->first
             ? (s8)(g_TOMsgSelects[id]->cursor + (g_TOMsgSelects[id]->limit - g_TOMsgSelects[id]->first))
             : g_TOMsgSelects[id]->cursor);
-    if (toPad.trigger & 0x40) {
+    if (toPad.trigger & OP_PAD_CROSS) {
         g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->cancelCursor;
         g_TOMsgSelects[id]->value = g_TOMsgSelects[id]->initialValue;
         SndPlayClick(4);
     }
-    if (toPad.trigger & 0x20) {
+    if (toPad.trigger & OP_PAD_CIRCLE) {
         g_TOMsgSelects[id]->state = 2;
         SndPlayClick(1);
     }
 }
 
-int TOIsMessageStatus3Pressed(int a)
+int TOIsMessageStatus3Pressed(int id)
 {
-    a = TOGetMessageStatus(a);
-    if (a == 3) {
-        if (g_TOMenuPadTrigger & 0x20) {
+    if (TOGetMessageStatus(id) == 3) {
+        if (g_TOMenuPadTrigger & OP_PAD_CIRCLE) {
             return 1;
         }
     }

@@ -199,7 +199,8 @@ int MsChrSEplayMotion(int id, int b) {
     return r;
 }
 
-int MsChrSeFade(u8 id, int unused, int v) {
+int MsChrSeFade(int arg, int unused, int v) {
+    u8 id = arg;
     u32 h = MsChrSeGet(id, unused);
     if (h != 0) {
         MsSEP3DfadeOut(h, v);

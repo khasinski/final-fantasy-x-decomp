@@ -262,7 +262,7 @@ void V6_RT0_FN_UNLOAD(Oef2Hdr *res)
     void *p;
 
     for (i = 0; i < res->cnt[8]; i++) {
-        p = op_oef2_a_get(res, 8, i);
+        p = op_oef2_a_get(res, OEF2_TABLE_PARTICLES, i);
         if (p != 0) {
             for (j = 0; j < 64; j++) {
                 if (V6_RT0_CFGS[j] == p) {
@@ -301,7 +301,7 @@ int V6_RT0_FN_FIND_CFG(void *target)
 
     if (res != 0) {
         for (i = 0; i < res->cnt[8]; i++) {
-            if (op_oef2_a_get(res, 8, i) == target) {
+            if (op_oef2_a_get(res, OEF2_TABLE_PARTICLES, i) == target) {
                 return i;
             }
         }
@@ -326,9 +326,9 @@ void V6_RT0_FN_BOOT(int effectKey)
     h = (&g_OpusHandlePool)->ovl;
     op_oef2_set2(h);
 #ifdef V6_RT0_FN_INIT
-    V6_RT0_FN_INIT(opu_init(1, op_oef2_a_get(h, 1, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
+    V6_RT0_FN_INIT(opu_init(1, op_oef2_a_get(h, OEF2_TABLE_SCRIPTS, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
 #else
-    V6_RT0_FN_INIT_DECL(opu_init(1, op_oef2_a_get(h, 1, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
+    V6_RT0_FN_INIT_DECL(opu_init(1, op_oef2_a_get(h, OEF2_TABLE_SCRIPTS, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
 #endif
 }
 #endif

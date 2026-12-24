@@ -1,13 +1,9 @@
-#include "particle_step.h"
+#include "looping_particle.h"
 /* Battle-effect overlay 09709: 0x01B017B0..0x01B0197C */
-#include "particle_runtime.h"
 
 #include "ovl_resident.h"
-#include "ovl_globals.h"
 #include "externs.h"
 extern float g_swimmove_surface_y;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern char g_msg_s1_swimmove_init[];
 
 int effect_debug_log(char *, ...);
@@ -20,16 +16,9 @@ int macalania_spring2_swimmove_init(Slot80 *p)
     effect_debug_log(g_msg_s1_swimmove_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 4), 1);
-    p->pose.position.x = 0.0f;
-    p->pose.position.y = 0.0f;
-    p->pose.position.z = 0.0f;
-    p->pose.position.w = 1.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.230594993f;
-    p->pose.scale[3] = 1.0f;
+    SetPartPosition(p, 0.0f, 0.0f, 0.0f);
+    SetPartAngles(p, 0, 0, 0);
+    SetPartScale(p, 0.230594993f);
     return 1;
 }
 

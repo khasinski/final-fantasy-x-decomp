@@ -14,7 +14,6 @@ Task *MenuStatus_OpenMainWindow(void);
 void TkMn2SaveFontShade(void);
 void TkMn2RestoreFontShade(void);
 void MenuDrawChrNameOrCommand(int id, int x, int y, int color);
-void TkMenuDrawMenuAbility(int id, int x, int y, int color);
 
 int TkMn2InitStatusBG(void)
 {
@@ -450,7 +449,6 @@ void MenuStatus_OffsetRect(int dx, int dy, FlagRec *dst, FlagRec *src, int useSu
 
 extern u16 g_TkMenuSummonCommands[];
 
-extern void TkMn2DrawCommonPlateL(FlagRec *plate);
 extern void TkMn2DrawWeaponName(int x, int y, int weapon, int color);
 
 void DrawLimitPageOverDrive(int x, int y, int chr)
@@ -836,7 +834,7 @@ int TkMenuGetCommandOffset(MenuCommandEntry *entry, int flag, int group, int sub
     return 0;
 }
 
-extern int MsGetSaveCommandMenuPanel(int);
+extern int MsGetSaveCommandMenuPanel(int cmd);
 
 void TkMenuFlushSummonCommand(int chr)
 {

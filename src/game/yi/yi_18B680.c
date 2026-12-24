@@ -13,7 +13,7 @@
 void yiPalette_TransformAll(YiRenderWork *sys);
 void yiColor_TransformMulAdd(u32 *dst, u32 *src, const float *mul, const float *add, int n);
 
-void yiPalette_Update(void *arg)
+int yiPalette_Update(void *arg)
 {
     YiRenderWork *ctx = arg;
     int i;
@@ -29,6 +29,7 @@ void yiPalette_Update(void *arg)
         yiPalette_TransformAll(ctx);
         break;
     }
+    NO_RESULT;
 }
 
 void yiPalette_ApplyMulAddAll(YiRenderWork *sys, const float *mul, const float *add)
@@ -448,7 +449,7 @@ typedef struct {
 
 extern YiConst16 g_YiColorContrastVuConsts;
 
-void yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
+int yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
 {
     s32 tmp[4][4];
     u8 pad[0x10];
@@ -488,6 +489,7 @@ void yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
             } while (++i < limit);
         }
     }
+    NO_RESULT;
 }
 
 void yiPalette_TransformAll(YiRenderWork *sys)
@@ -573,7 +575,7 @@ int yiPalette_ApplyFadeContrast(YiRenderWork *ctx)
         }
         if (cnt > 0) {
             a[0] = ctx->ent[ctx->images[i].fadeIndex].fadeScale;
-            EE_PROTO(int (*)(void *, void *, int, float), yiColor_ScaleContrast)(buf, ctx->images[i].clutData, cnt, a[0]);
+            yiColor_ScaleContrast(buf, ctx->images[i].clutData, cnt, a[0]);
             switch (ctx->images[i].psm) {
             case 0x14:
             case 0x24:

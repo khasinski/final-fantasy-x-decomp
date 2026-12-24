@@ -319,7 +319,7 @@ void Counters_Snapshot(void)
     g_SgCountersSnapshot = g_SgCounters;
 }
 
-s32 Sg_GetFukaTotal(void)
+s32 Sg_GetFukaTotal(int unused)
 {
     return g_SgCountersSnapshot.counters[0];
 }
@@ -494,13 +494,14 @@ void Sg_MainInit(void) {
     g_SgFrameCount = 0;
     TkSetupScene(ffx_debugmode != 0 ? 0 : 0x17);
     Sg_SetScreenCenter(0x100, 0xD0);
-    EE_PROTO(s32 (*)(void), Sg_CalcScreenMatrix)();
+    EE_PROTO(s32 (*)(void), Sg_CalcScreenMatrix)(); /* a plain call at the end becomes a jump */
 }
 
-void Sg_MenuSetReserve(s32 a)
+int Sg_MenuSetReserve(s32 a)
 {
     g_SgMenuPendingId = a;
     g_SgMenuResult = -1;
+    NO_RESULT;
 }
 
 s32 Sg_MenuGetResult(void)
@@ -653,7 +654,7 @@ void Sg_MainLoop(void)
                     Ch_SysSetScreenMatrix(m1);
                     Sg_DrawSetEnvironment(i);
                     Counters_Flush(3);
-                    EE_PROTO(int (*)(void), Sg_AccSetFrameMap)();
+                    Sg_AccSetFrameMap();
                     if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                         Sg_AccSetFrameChr();
                         yiDisp();
@@ -725,7 +726,7 @@ void Sg_MainLoop(void)
         MovieDrawMemFrame();
         Counters_Flush(7);
         Sg_DrawFilter();
-        EE_PROTO(int (*)(void), sg_AccSetCurrent)();
+        sg_AccSetCurrent();
         if (g_SgDispMode == 0) {
             if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                 yiScreff_entryIfEnabled();
@@ -740,7 +741,7 @@ void Sg_MainLoop(void)
                 func_002B4340();
             }
             Counters_Flush(0xB);
-            EE_PROTO(void (*)(void), Sg_MainDebug)(HOST_ONLY(0));
+            EE_PROTO(void (*)(void), Sg_MainDebug)(HOST_ONLY(0)); /* called without its argument in the original */
             Counters_Flush(1);
             op_loop_end_ffx();
             Counters_Flush(0xB);

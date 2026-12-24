@@ -1,32 +1,19 @@
 #include "common.h"
 #include "ffx/oef2.h"
+#include "particle_runtime.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x14];
-    int first;
-    void **second;
-    char *third;
-} ParticleData_09395;
 
-typedef struct {
-    u8 pad00[0x20];
-    int first;
-    void **second;
-    char *third;
-} ParticleEnvironment_09395;
-
-extern u8 g_work_mem[], g_effect_oef2_data[], g_particle_prop_ops[], g_effect_timeline[];
+extern u8 g_work_mem[], g_effect_oef2_data[], g_effect_timeline[];
+extern T6_PrOps g_particle_prop_ops[];
 extern u8 *g_particle_heap_buf, *g_ppp_packet_buf, *g_model_draw_work_buf, *g_reaper_mdc_buf, *g_anim_particle_packet_buf, *g_anim_particle_buf;
 extern int g_effect_id;
 extern void *g_effect_oef2, *g_sound_cue_0, *g_sound_cue_1, *g_sound_cue_2, *g_wisp_particles;
-extern ParticleData_09395 *g_particle_cfg;
-extern ParticleEnvironment_09395 g_particle_heap_mgr;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
 extern u8 *g_target_chr_ids;
 extern int g_target_count, g_target_death_flags[3], g_no_target_dies, g_flash_frames, g_tt_scene;
 extern float g_reaper_pos[4];
-extern void _pppInitData(void *, void *);
-extern void pppInitEnv(void *, void *, void *, int);
 extern int Ch_DataRead(int);
 extern void ChN_ReadSystemMGRPstart(int, int);
 extern u8 *MsGetTargetSortList(int, int *, int);
@@ -50,11 +37,11 @@ static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
     *oef2 = g_effect_oef2_data;
 }
 
-static __inline__ void apply_resources(int first, void **slot, void **second, void *arena, char *third)
+static __inline__ void apply_resources(struct T6_LtRes *res, void **slot, DISC_WORD(ShapeAnimation) *tbl, void *arena, struct T6_LtGrp *grp)
 {
-    g_particle_heap_mgr.first = first;
-    g_particle_heap_mgr.second = second;
-    g_particle_heap_mgr.third = third;
+    g_particle_heap_mgr.res = res;
+    g_particle_heap_mgr.tbl = tbl;
+    g_particle_heap_mgr.grp = grp;
     *slot = arena;
 }
 
@@ -74,8 +61,9 @@ int mega_death_effect_setup(int effect)
     g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
-    apply_resources(g_particle_cfg->first, &g_wisp_particles, g_particle_cfg->second,
-                    g_anim_particle_buf, g_particle_cfg->third);
+    apply_resources(DISC_PTR(struct T6_LtRes, g_particle_cfg->res), &g_wisp_particles,
+                    DISC_PTR(DISC_WORD(ShapeAnimation), g_particle_cfg->tbl),
+                    g_anim_particle_buf, DISC_PTR(struct T6_LtGrp, g_particle_cfg->grp));
     Ch_DataRead(0x3015);
     ChN_ReadSystemMGRPstart(0x3015, 1);
     g_target_chr_ids = MsGetTargetSortList(g_effect_id, &g_target_count, 0);

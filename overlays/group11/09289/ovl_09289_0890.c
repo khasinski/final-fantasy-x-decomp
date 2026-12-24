@@ -1,15 +1,6 @@
 #include "p8_motion.h"
+#include "p8_effects.h"
 #include "p8_particle_setup.h"
-
-typedef struct {
-    int w00;
-    int count;
-} Ovl09289Hdr;
-
-typedef struct {
-    u8 pad00[0x64];
-    float f64;
-} OvlNode_09289_0890;
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
@@ -18,16 +9,16 @@ extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 extern u8 g_ovl_dat_0428[];
 extern void toxic_cloud_main_task(P8Task *);
-extern int g_caster_sound_follower[];
+extern P8SoundFollower g_caster_sound_follower;
 extern int g_target_hit_frames_left[];
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
-extern Ovl09289Hdr g_ovl_hdr;
+extern P8Targets g_ovl_hdr;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_caster_particle;
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern OvlNode_09289_0890 *particle_mgr_start(void *, void *, int, int, float, int, int);
+extern P8PObj *particle_mgr_start(void *, void *, int, int, float, int, int);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -41,7 +32,7 @@ int toxic_cloud_scene_init(void) {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr = &g_ovl_mgr;
     P8PObj *ctx;
-    OvlNode_09289_0890 *node;
+    P8PObj *node;
     int i;
 
     g_ppp_packet_buf = p + 0x50000;
@@ -54,7 +45,7 @@ int toxic_cloud_scene_init(void) {
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 0.2f;
-    node->f64 = 0.8f;
+    node->scale.v.y = 0.8f;
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
 
     for (i = 0; i < g_ovl_hdr.count; i++) {
@@ -66,8 +57,8 @@ int toxic_cloud_scene_init(void) {
         g_target_hit_frames_left[i] = (int)(d * 0.2f) + 34;
     }
 
-    effect_sound_follower_start(g_caster_sound_follower, g_ovl_res, g_ovl_dat_0428, 1);
-    g_caster_sound_follower[21] = -1;
+    effect_sound_follower_start(&g_caster_sound_follower, g_ovl_res, g_ovl_dat_0428, 1);
+    g_caster_sound_follower.target = -1;
     effect_task_enqueue(effect_task_alloc(toxic_cloud_main_task));
     return 0;
 }

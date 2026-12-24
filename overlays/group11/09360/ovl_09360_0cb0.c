@@ -1,15 +1,7 @@
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "effect_script.h"
-#include "p8_types.h"
-
-typedef struct {
-    u8 pad000[0xA0];
-    u8 subA0[0x40];
-    u8 subE0[0x40];
-    int w120;
-    int w124;
-} Obj9360;
+#include "scene.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];
@@ -17,14 +9,14 @@ extern u8 g_brighten_particle_sound_cmds[];
 extern u8 g_fade_out_particle_sound_cmds[];
 extern EffectScriptWord g_scene_script_code[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern int g_targets[];
+extern P8Targets g_targets;
 extern u8 *g_shape_packet_ptr;
 extern void effect_task_terminate_after_delay(P8Task *);
 extern int g_effect_id;
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
 extern u8 *g_shape_packet_buf;
-extern Obj9360 *g_scene_work;
+extern SparkDeathWork *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 extern P8PObj g_particles[2];
 extern u8 *g_particle_heap_buf;
@@ -63,15 +55,15 @@ int spark_death_scene_init(void)
     P8PObj *s3;
     u8 *p1;
     u8 *p2;
-    Obj9360 *obj;
+    SparkDeathWork *obj;
     P8Task *task;
     float fs0;
 
     g_particle_heap_buf = s4;
     g_ppp_packet_buf = s4 + 0x40000;
     g_shape_packet_buf = s4 + 0x140000;
-    g_targets[0] = 0x14;
-    g_targets[1] = 0;
+    g_targets.chr = 0x14;
+    g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
 
     s1 = &g_particle_mgr;
@@ -105,10 +97,10 @@ int spark_death_scene_init(void)
     effect_sound_seq_init(p2, g_effect_oef2_data, g_fade_out_particle_sound_cmds);
     s3->attachment = p2;
 
-    obj = (Obj9360 *)(s4 + 0x180000);
+    obj = (SparkDeathWork *)(s4 + 0x180000);
     g_scene_work = obj;
-    effect_screen_fade_gray_start(obj->subA0, 0x40, 0, 1.0f, 0.5f);
-    effect_screen_fade_gray_start(obj->subE0, 0x34, 0x1C7, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&obj->fades[0], 0x40, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&obj->fades[1], 0x34, 0x1C7, 0.5f, 1.0f);
     effect_set_map_color_mod(1);
     effect_se_play(g_effect_oef2_data, 0, 0x40, 0x100);
     effect_se_play(g_effect_oef2_data, 1, 0x40, 0x100);
@@ -134,19 +126,19 @@ int spark_death_scene_init(void)
 
 void spark_death_script_task(P8Task *task)
 {
-    Obj9360 *s0 = g_scene_work;
+    SparkDeathWork *s0 = g_scene_work;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
-    s0->w124 = effect_script_run(&g_scene_script);
-    s0->w120 = effect_motion_seq_update(&g_caster_motion_seq);
+    s0->scriptDone = effect_script_run(&g_scene_script);
+    s0->motionDone = effect_motion_seq_update(&g_caster_motion_seq);
 }
 
 void spark_death_particles_task(P8Task *a0)
 {
-    Obj9360 *s0 = g_scene_work;
+    SparkDeathWork *s0 = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->w120 == 1 && s0->w124 == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->motionDone == 1 && s0->scriptDone == 1) {
         a0->arg.value = 3;
         a0->top->fn = effect_task_terminate_after_delay;
     }

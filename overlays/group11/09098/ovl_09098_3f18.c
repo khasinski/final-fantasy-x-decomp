@@ -1,9 +1,6 @@
 /* Shared 09098-family tail-call helpers (76 B, 5 functions). */
 
-typedef struct {
-    unsigned char pad00[0x120];
-    int w120;
-} Ovl09098Ctx;
+#include "p8_types.h"
 
 extern void effect_apply_damage(int, int);
 
@@ -17,17 +14,17 @@ void effect_apply_damage_all_no_motion(void)
     effect_apply_damage(-5, 2);
 }
 
-void particle_apply_damage(Ovl09098Ctx *ctx)
+void particle_apply_damage(P8PObj *ctx)
 {
-    effect_apply_damage(ctx->w120, 0);
+    effect_apply_damage(ctx->param.chr, 0);
 }
 
-void particle_apply_hit_motion_only(Ovl09098Ctx *ctx)
+void particle_apply_hit_motion_only(P8PObj *ctx)
 {
-    effect_apply_damage(ctx->w120, 8);
+    effect_apply_damage(ctx->param.chr, 8);
 }
 
-void particle_apply_damage_no_motion(Ovl09098Ctx *ctx)
+void particle_apply_damage_no_motion(P8PObj *ctx)
 {
-    effect_apply_damage(ctx->w120, 2);
+    effect_apply_damage(ctx->param.chr, 2);
 }

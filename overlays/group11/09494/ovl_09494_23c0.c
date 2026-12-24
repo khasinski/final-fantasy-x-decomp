@@ -5,7 +5,7 @@
 
 void blitz_ace_uw_ascend_update(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     float t;
 
     if (w->pathFrames > 0) {
@@ -19,7 +19,7 @@ void blitz_ace_uw_ascend_update(void)
 
 void blitz_ace_uw_reset_pose(void)
 {
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
 
     w->casterRotation.f[0] = 0.0f;
     effect_target_make_scale_rot_mtx(-1, &w->casterMatrix, &w->casterRotation);

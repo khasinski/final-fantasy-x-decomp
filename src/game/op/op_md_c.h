@@ -766,6 +766,7 @@ static inline void OP_MD_FLUSH_ONE8_OT(void *spr)
 /* color / 128 as four floats in $vf31 */
 #define OP_MD_UNPACK_COLOR(color) (vu0_regs.vf[31] = vu0m_scalev(opMdBytes(color), 1.0f / 128.0f, 4))
 #define OP_MD_STORE_COLOR(spr) vu0m_store(&((ModelRenderScratch *)(spr))->state.shading.color, vu0_regs.vf[31])
+#define OP_MD_UNPACK_COLOR_STORE(color, spr) (OP_MD_UNPACK_COLOR(color), OP_MD_STORE_COLOR(spr))
 #define OP_MD_UNPACK_SPECULAR(word, spr) \
     vu0m_store(&((ModelRenderScratch *)(spr))->state.shading.specular, opMdBytes(*(const u32 *)(word)))
 #define OP_MD_UNPACK_COLOR_SPECULAR(req, rgba, spr) \

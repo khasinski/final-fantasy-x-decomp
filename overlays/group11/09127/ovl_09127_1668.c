@@ -1,56 +1,32 @@
-/* EE Battle-Effect Overlay: group 0x11, file 09141 (shared by 9140, 9141)
- * .text: 0x01B01668..0x01B01778 (1 function, 272B).
- */
-#include "p6_overlay.h"
+#include "ego_objects.h"
 #include "ovl_9141_types.h"
 #include "ovl_resident.h"
 
 extern int g_caster_id;
-extern Ovl9141ObjC30 g_bg_light;
+extern ModelLight g_bg_light;
 
-extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void EgoListItm_unlink(void *);
-
-static __inline__ void call_60e8(Ovl9141ObjC30 *o, void *p1, float f2, float f3)
+void fira_uw_task(EgoTaskCall *msg)
 {
-    Ovl9141Msg60E8 m;
-    m.p0 = o;
-    m.p1 = p1;
-    m.f2 = f2;
-    m.f3 = f3;
-    EgoBgVal_start_fade_with_threshold(&m);
-}
-
-static __inline__ void call_c4b8(void *p0)
-{
-    void *m[1];
-    m[0] = p0;
-    EgoListItm_unlink(m);
-}
-
-void fira_uw_task(Ovl9141Msg1668 *msg)
-{
-    Ovl9141Eff1668 *eff;
+    ElementalSpell *eff = msg->context;
     float t;
 
-    eff = msg->eff;
-    t = eff->f2D0 + (1.0f / 30.0f);
-    eff->f2D0 = t;
-    switch (eff->h2D4) {
+    t = eff->elapsed + (1.0f / 30.0f);
+    eff->elapsed = t;
+    switch (eff->state) {
     case 0:
         if (t >= 0.25f) {
             u16 h;
             MsSetDamage(g_caster_id, -5, 0);
-            h = eff->h2D4;
-            eff->h2D4 = h + 1;
+            h = eff->state;
+            eff->state = h + 1;
         }
         break;
     case 1:
         if (t >= 1.0f) {
-            g_bg_light.f60 = g_bg_light.f64 = g_bg_light.f68 = g_bg_light.f6C = 1.0f;
-            g_bg_light.f30 = g_bg_light.f34 = g_bg_light.f38 = 1.0f;
-            call_60e8(&g_bg_light, 0, 0.05f, 1.0f);
-            call_c4b8(msg->p00);
+            g_bg_light.factors[0] = g_bg_light.factors[1] = g_bg_light.factors[2] = g_bg_light.factors[3] = 1.0f;
+            g_bg_light.color[0] = g_bg_light.color[1] = g_bg_light.color[2] = 1.0f;
+            ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.05f, 1.0f);
+            ego_task_unlink(msg->task);
         }
         break;
     }

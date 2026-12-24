@@ -55,6 +55,13 @@ constants out of it, so a loop leaves traces. One of these is enough:
 - the loop forms (`for (;;)` with `continue`, with the common tail inside and outside) were compiled, all differ, and the first
   difference comes from the loop: the alignment, a constant moved in front of it, or the larger frame for such constants.
 
+That excludes a loop, but not a step function that calls itself: `static inline void step(Task *task, int state)` with
+`step(task, NEXT); return;` for every jump back. The compiler turns this self call into a jump and leaves no trace of a loop.
+So new evidence must also say why this form is excluded: it was compiled and differs, the function keeps an array on its
+stack (the self call then stays a real call), or a case ends in a tail call (`j f`; such a function is not inlined).
+
+A tail call in a case can also be the evidence against the loop, when the loop forms were compiled and have `jal f` there.
+
 Mark it `/* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */` and list the function with its evidence there. Without an
 entry it stays `DEBT(GOTO)`. The rule is only for state machines: a `goto` for an early return, an `else`, a `break` or a shared
 tail follows the points above, and failed attempts alone do not make it genuine.

@@ -7,11 +7,8 @@
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_tk_ui_ext.h"
-
-void *MsGetMenuChrInfo(int id, int kind);
-
-int MsMenuCheckChrLive(int id);
-void TOBtlSetInfoWinParam(int id);
+#include "ffx/op_pad.h"
+#include "ffx/text.h"
 
 void TOBtlClearHelpText(void)
 {
@@ -24,7 +21,7 @@ void TOBtlCloseHelpWin(void);
 void TOBtlSetCommandHelpMes(u16 id);
 void TOBtlSetTargetHelpMes(int id);
 void TOBtlSetChangeHelpMes(unsigned int id);
-void TOBtlSetDirectHelpMes(char *s);
+void TOBtlSetDirectHelpMes(char *text);
 
 void TOBtlCtrlHelpWin(void)
 {
@@ -32,19 +29,19 @@ void TOBtlCtrlHelpWin(void)
         TOBtlCloseHelpWin();
         return;
     }
-    if (g_TOMenuPadTrigger & 0x100) {
-        if (((MsGetSaveMenu()->options.flags >> 10) & 1) == 0) {
-            MsGetSaveMenu()->options.flags = MsGetSaveMenu()->options.flags | 0x400;
+    if (g_TOMenuPadTrigger & OP_PAD_SELECT) {
+        if (((MsGetSaveMenu()->options.flags >> SAVE_OPTION_BATTLE_HELP) & 1) == 0) {
+            MsGetSaveMenu()->options.flags = MsGetSaveMenu()->options.flags | (1 << SAVE_OPTION_BATTLE_HELP);
         } else {
-            MsGetSaveMenu()->options.flags = MsGetSaveMenu()->options.flags & 0xFFFFFBFF;
+            MsGetSaveMenu()->options.flags = MsGetSaveMenu()->options.flags & ~(1U << SAVE_OPTION_BATTLE_HELP);
         }
     }
     if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 0) {
-        switch ((g_TOBtlMenuWindowStack + g_BtlActionDepth)->commandId) {
+        switch (g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId) {
         case 0x3002:
         case 0x3117:
         case 0x3118: {
-            s16 id = (g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[(g_TOBtlMenuWindowStack + g_BtlActionDepth)->cursor];
+            s16 id = (g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[g_TOBtlMenuWindowStack[g_BtlActionDepth].cursor];
             if (id == 0xFF) {
                 TOBtlCloseHelpWin();
                 return;
@@ -58,11 +55,11 @@ void TOBtlCtrlHelpWin(void)
             TOBtlSetDirectHelpMes(MsGetRomBtlText(0x3014, 0));
             break;
         default: {
-            if ((g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[(g_TOBtlMenuWindowStack + g_BtlActionDepth)->cursor] == 0xFF) {
+            if ((g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[g_TOBtlMenuWindowStack[g_BtlActionDepth].cursor] == 0xFF) {
                 TOBtlCloseHelpWin();
                 return;
             }
-            TOBtlSetCommandHelpMes((u16)(g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[(g_TOBtlMenuWindowStack + g_BtlActionDepth)->cursor]);
+            TOBtlSetCommandHelpMes((u16)(g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[g_TOBtlMenuWindowStack[g_BtlActionDepth].cursor]);
             break;
         }
         }
@@ -70,11 +67,11 @@ void TOBtlCtrlHelpWin(void)
         return;
     }
     if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 1) {
-        if ((g_TOBtlMenuWindowStack + g_BtlActionDepth)->commandId == 0x3056) {
+        if (g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId == 0x3056) {
             if (toTarget.selectedMask & 0x38000) {
                 u8 *base;
-                BattleText *com = MsGetComData(0x30FF, &base);
-                TOBtlSetDirectHelpMes((char *)base + com->name.parts[0].offset);
+                BattleText *command = MsGetComData(0x30FF, &base);
+                TOBtlSetDirectHelpMes((char *)base + command->name.parts[0].offset);
             } else {
                 TOBtlSetTargetHelpMes((u16)toTarget.selectedId);
             }
@@ -90,16 +87,14 @@ void TOBtlCtrlHelpWin(void)
     TOBtlCloseHelpWin();
 }
 
-void TOMkpBaseMesFontLClut(int a, void *text, int x, int y, int e);
-
 void TOBtlDrawHelpWin(void)
 {
-    if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
+    if ((MsGetSaveMenu()->options.flags >> SAVE_OPTION_BATTLE_HELP) & 1) {
         TOSeqStartSceneNoErase(2, g_TOBtlHelpWinSeqBhline);
     } else {
         TOSeqStopScene(2, g_TOBtlHelpWinSeqBhline);
     }
-    if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
+    if ((MsGetSaveMenu()->options.flags >> SAVE_OPTION_BATTLE_HELP) & 1) {
         if (g_TOBtlHelpWinOpenFlag == 1) {
             TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
             TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
@@ -113,7 +108,7 @@ void TOBtlDrawHelpWin(void)
 void TOBtlOpenHelpWin(void)
 {
     g_TOBtlHelpWinOpenFlag = 1;
-    if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
+    if ((MsGetSaveMenu()->options.flags >> SAVE_OPTION_BATTLE_HELP) & 1) {
         TOSeqStartSceneNoErase(2, g_TOBtlHelpWinSeqBhline);
     }
 }
@@ -121,7 +116,7 @@ void TOBtlOpenHelpWin(void)
 void TOBtlCloseHelpWin(void)
 {
     g_TOBtlHelpWinOpenFlag = 0;
-    if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
+    if ((MsGetSaveMenu()->options.flags >> SAVE_OPTION_BATTLE_HELP) & 1) {
         TOSeqStopScene(2, g_TOBtlHelpWinSeqBhline);
     }
 }
@@ -129,56 +124,56 @@ void TOBtlCloseHelpWin(void)
 void TOBtlSetCommandHelpMes(u16 id)
 {
     u8 *base;
-    char *s;
+    char *text;
 
-    BattleText *text = MsGetComData(id, &base);
-    s = (char *)(base + text->help.parts[0].offset);
-    _TOGetMessageWH(0, (u8 *)s, g_TOBtlHelpMesWH, &g_TOBtlHelpMesHeight, 0, 0);
+    BattleText *command = MsGetComData(id, &base);
+    text = (char *)(base + command->help.parts[0].offset);
+    _TOGetMessageWH(0, (u8 *)text, g_TOBtlHelpMesWH, &g_TOBtlHelpMesHeight, 0, 0);
     memset(g_TOBtlHelpMesText, 0, 0x80);
-    strcpy(g_TOBtlHelpMesText, s);
+    strcpy(g_TOBtlHelpMesText, text);
     _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &g_TOBtlHelpMesHeight, 0, 0);
 }
 
 void TOBtlSetTargetHelpMes(int id)
 {
-    char b0[0x10];
-    char b1[0x10];
-    char b2[0x10];
+    char prefix[0x10];
+    char numberText[0x10];
+    char separator[0x10];
     char *name;
 
     if (id == 0xFF) {
         return;
     }
-    strcpy(b0, (char *)MsMenuGetText(1, 0x1047, 0));
-    strcpy(b1, (char *)MsMenuGetText(1, 0x1048, 0));
-    strcpy(b2, (char *)MsMenuGetText(1, 0x1049, 0));
+    strcpy(prefix, (char *)MsMenuGetText(1, 0x1047, 0));
+    strcpy(numberText, (char *)MsMenuGetText(1, 0x1048, 0));
+    strcpy(separator, (char *)MsMenuGetText(1, 0x1049, 0));
     memset(g_TOBtlHelpMesText, 0, 0x80);
     name = (char *)MsGetRamChrName(id);
     if (id >= 0x14) {
         int kind = MsGetRamChrIconType(id);
 
         if (kind == 0x14) {
-            int sub = MsGetRamChrIconNumber(id);
+            int number = MsGetRamChrIconNumber(id);
 
             if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                 g_TOBtlHelpMesText[0] = 0x2C;
-                g_TOBtlHelpMesText[1] = sub + 0x30;
+                g_TOBtlHelpMesText[1] = number + 0x30;
                 g_TOBtlHelpMesText[2] = 0;
             } else {
-                g_TOBtlHelpMesText[0] = sub + 0x50;
+                g_TOBtlHelpMesText[0] = number + 0x50;
                 g_TOBtlHelpMesText[1] = 0;
             }
-            strcat(g_TOBtlHelpMesText, b2);
+            strcat(g_TOBtlHelpMesText, separator);
         }
         if (kind == 0x15) {
-            strcpy(g_TOBtlHelpMesText, b0);
-            strcat(g_TOBtlHelpMesText, b2);
+            strcpy(g_TOBtlHelpMesText, prefix);
+            strcat(g_TOBtlHelpMesText, separator);
         }
         if (kind == 0x16) {
-            b1[1] += MsGetRamChrIconNumber(id);
-            strcpy(g_TOBtlHelpMesText, b0);
-            strcat(g_TOBtlHelpMesText, b1);
-            strcat(g_TOBtlHelpMesText, b2);
+            numberText[1] += MsGetRamChrIconNumber(id);
+            strcpy(g_TOBtlHelpMesText, prefix);
+            strcat(g_TOBtlHelpMesText, numberText);
+            strcat(g_TOBtlHelpMesText, separator);
         }
     }
     strcat(g_TOBtlHelpMesText, name);
@@ -208,11 +203,11 @@ void TOBtlSetChangeHelpMes(unsigned int id)
     }
 }
 
-void TOBtlSetDirectHelpMes(char *s)
+void TOBtlSetDirectHelpMes(char *text)
 {
-    if (s != 0) {
+    if (text != 0) {
         memset(g_TOBtlHelpMesText, 0, 0x80);
-        strcpy(g_TOBtlHelpMesText, s);
+        strcpy(g_TOBtlHelpMesText, text);
         _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &g_TOBtlHelpMesHeight, 0, 0);
     }
 }

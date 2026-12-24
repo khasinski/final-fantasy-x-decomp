@@ -4,6 +4,7 @@
  * Load base: 0x01B00000, .text: 0x01B00618..0x01B019A8 (20 functions)
  */
 #include "oef_particle_slot.h"
+#include "fade_quad_packet.h"
 
 typedef struct ObliterationActor {
     int id;             /* 0x00 */
@@ -26,7 +27,6 @@ extern int g_ready_sent;
 extern int g_motion_ready;
 extern float g_attached_part_offsets[][4];
 extern Blk176 g_gs_env_restore_packet;
-extern u8 g_fb_fade_packet[];
 extern int g_effect_id;
 extern void *g_sound_cue_0;
 extern void *g_sound_cue_1;
@@ -72,8 +72,6 @@ int MsGetChrPos(int chr, float *pos);
 void yiSetColorScale(float *scale);
 void yiRenderEnable(int flags);
 void yiRenderDisable(int flags);
-struct SgDBuffDc;
-struct SgDBuffDc *Sg_GetDBuffDC(s32 *index);
 float frnd(void);
 
 void vec3_from_yaw_len(float *out, int angle, float len)
@@ -97,8 +95,8 @@ void obliteration_cue_resources(void *res)
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    *cue0 = op_oef2_a_get(res, 6, 0);
-    *cue1 = op_oef2_a_get(res, 6, 1);
+    *cue0 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 0);
+    *cue1 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 1);
 }
 
 void obliteration_actor_init(ObliterationActor *actor, int chr)
@@ -168,70 +166,12 @@ void effect_ot_restore_gs_env(void)
 void obliteration_fb_fade_quad_step(int cur, int start, int fin, int hold, int fout, int alpha)
 {
     float amount;
-    s32 idx;
-    u8 *base;
-    unsigned long long *rec;
-    unsigned long long *quads;
-    int *words;
-    float *floats;
 
     amount = effect_trapezoid_envelope(cur, start, fin, hold, fout);
     if (amount != 0.0f) {
         alpha = (int)((float)alpha * amount);
-        base = (u8 *)Sg_GetDBuffDC(&idx);
-        quads = (unsigned long long *)g_fb_fade_packet;
-        words = (int *)g_fb_fade_packet;
-        floats = (float *)g_fb_fade_packet;
-        rec = (unsigned long long *)(((idx & 1) == 0) ? base + 0x1D0 : base + 0x60);
-        quads[2] = 0xE02A400000008001ULL;
-        quads[3] = 0x005252525216EEEEULL;
-        quads[4] = 0x0000008000000080ULL;
-        quads[5] = 0x3B;
-        quads[6] = 0x44;
-        quads[7] = 0x42;
-        quads[8] = rec[4];
-        quads[9] = 0x18;
-        quads[10] = 0x067C007FC00AULL;
-        words[30] = 0x80;
-        quads[11] = 8;
-        quads[12] = 0x24020000ULL | (long long)(((int)(rec[0] & 0x1FF)) << 5) | 0x240000000ULL;
-        quads[13] = 0;
-        floats[32] = 0.0f;
-        words[29] = 0x80;
-        floats[33] = 0.0f;
-        floats[34] = 1.0f;
-        words[31] = alpha;
-        words[28] = 0x80;
-        floats[35] = 0.0f;
-        words[36] = 0x6FE0;
-        words[37] = 0x72E0;
-        words[45] = 0x72E0;
-        words[38] = 0xFFFFFF;
-        words[39] = 0;
-        floats[40] = 1.0f;
-        floats[41] = 0.0f;
-        floats[42] = 1.0f;
-        floats[43] = 0.0f;
-        words[44] = 0x9010;
-        words[46] = 0xFFFFFF;
-        words[47] = 0;
-        floats[48] = 0.0f;
-        floats[49] = 0.8125f;
-        floats[50] = 1.0f;
-        floats[51] = 0.0f;
-        words[52] = 0x6FE0;
-        words[53] = 0x8D10;
-        words[54] = 0xFFFFFF;
-        words[55] = 0;
-        floats[57] = 0.8125f;
-        floats[56] = 1.0f;
-        floats[58] = 1.0f;
-        floats[59] = 0.0f;
-        words[60] = 0x9010;
-        words[63] = 0;
-        words[61] = 0x8D10;
-        words[62] = 0xFFFFFF;
-        op_packet_add_ot_after_ppp(g_fb_fade_packet, 0x10, 1, 0);
+        fade_quad_fill(alpha);
+        op_packet_add_ot_after_ppp(&g_fb_fade_packet, 0x10, 1, 0);
         effect_ot_restore_gs_env();
     }
 }

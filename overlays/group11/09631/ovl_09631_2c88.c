@@ -1,14 +1,5 @@
 #include "scene.h"
-
-static inline void wrap_angle(float *p, float d) {
-    float a = *p + d;
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *p = a;
-}
+#include "p8_math.h"
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void bahamut_summon_draw_fading_model(void);

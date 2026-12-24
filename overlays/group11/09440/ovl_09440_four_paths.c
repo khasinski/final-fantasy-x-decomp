@@ -1,5 +1,6 @@
 /* Set up four curved paths from the effect origin to the target: two high arcs and two low side arcs. */
 #include "paths.h"
+#include "p8_math.h"
 
 void banishing_blade_four_paths_start(void)
 {
@@ -8,18 +9,12 @@ void banishing_blade_four_paths_start(void)
     Vec rotation;
     EffectWork *work = g_scene_work;
     void *shape = *particle_mgr_get_shape_anim(&g_particle_mgr, 3);
-    float angle;
     CurvedPath *path;
     P8Task *task;
     int delay, i;
 
     rotation[0] = 0.0f;
-    angle = work->angle - 0.31415927f;
-    if (angle > 3.1415927f)
-        angle -= 6.2831855f;
-    else if (angle < -3.1415927f)
-        angle += 6.2831855f;
-    rotation[1] = angle;
+    rotation[1] = wrapped_angle(work->angle - 0.31415927f);
     rotation[2] = 0.0f;
     rotation[3] = 0.0f;
     offset[1] = 0.0f;

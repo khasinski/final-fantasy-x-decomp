@@ -1,132 +1,93 @@
+#include "ego_init.h"
 #include "p6_short_visit.h"
 #include "ovl_resident.h"
 
-typedef struct EgoThCst EgoThCst;
-typedef struct CtxF8C0 CtxF8C0;
+#include "scene.h"
+#include "ego_th_cst.h"
 
+/* The lightning arc stores three typed sources where ParticleNode has
+ * generic pointers. Its basis provides the second world matrix vector. */
 typedef struct {
-    float v[4];
-} Vec4F __attribute__((aligned(16)));
+    EgoNode node;
+    u8 pad1C[4];
+    float f20[4];
+    struct {
+        ParticlePath *path;
+        u8 flag;
+        u8 pad05[0x0B];
+    } pathState;
+    ParticlePathTiming *timing;
+    SceneTranslation *origin;
+    EgoBoneMat *basis;
+    LinkedEffectNode *target;
+    struct Pool *pool;
+    u8 flag54;
+} EgoThCst;
 
-typedef struct {
-    float v[2];
-} Vec2F_09199_01b0f8c0;
+#ifdef __R5900__
+typedef char EgoThCstLayout[
+    sizeof(EgoThCst) == sizeof(ParticleNode) &&
+    offsetof(EgoThCst, pathState) == offsetof(ParticleNode, pathState) &&
+    offsetof(EgoThCst, timing) == offsetof(ParticleNode, p40) &&
+    offsetof(EgoThCst, origin) == offsetof(ParticleNode, p44) &&
+    offsetof(EgoThCst, basis) == offsetof(ParticleNode, p48) &&
+    offsetof(EgoThCst, target) == offsetof(ParticleNode, p4C) &&
+    offsetof(EgoThCst, pool) == offsetof(ParticleNode, pool) &&
+    offsetof(EgoThCst, flag54) == offsetof(ParticleNode, flag54) ? 1 : -1];
+#endif
 
-typedef struct Obj40F8C0 Obj40F8C0;
-typedef struct Obj50F8C0 Obj50F8C0;
-
-struct EgoThCst {
-    EgoClass *klass;
-    u8 pad04[0x04];
-    EgoThCst *next;
-    u8 pad0C[0x04];
-    EgoThCst *child;
-    u8 pad14[0x06];
-    u8 f1A;
-    u8 pad1B[0x05];
-    u8 f20[0x10];
-    u8 f30[0x10];
-    Obj40F8C0 *f40;
-    u8 *f44;
-    u8 *f48;
-    u8 *f4C;
-    Obj50F8C0 *f50;
-    u8 f54;
-};
-
-struct CtxF8C0 {
-    EgoThCst *obj;
-    u8 f04;
-    u8 f05;
-};
-
-typedef struct {
-    u8 *f00;
-    float *f04;
-    Obj40F8C0 *f08;
-    Obj50F8C0 *f0C;
-    float *f10;
-    float *f14;
-} KeThCpArg;
-
-typedef struct {
-    void *f00;
-    u8 *f04;
-    float *f08;
-} MsgF8C0;
-
-extern const Vec4F g_arc_start_dir;
-extern const Vec2F_09199_01b0f8c0 g_arc_draw_scale;
+extern const EgoFloat4 g_arc_start_dir;
+extern const ArcDrawScale g_arc_draw_scale;
 extern int g_update_paused;
 extern u8 g_ego_packet_ptr[];
 extern u8 g_ego_world_screen_mtx[];
 
-extern void EgoThCst_add_bp(void *);
-extern void KeThCp_Update(void *);
-extern void KeThCp_Draw(void *, void *, float *, void *, void *, unsigned long, unsigned long, void *);
+extern void KeThCp_Update(ThCpUpdate *);
+extern void KeThCp_Draw(void *, void *, float *, void *, void *, unsigned long, unsigned long, float *);
 
-static inline void iter_children(CtxF8C0 *a0)
-{
-    EgoThCst *s2 = a0->obj;
-    EgoThCst *s0;
-
-    if (s2->f1A == a0->f05) {
-        a0->f04 = 0;
-        return;
-    }
-    s0 = s2->child;
-    while (s0 != s2) {
-        a0->obj = s0;
-        s0 = s0->next;
-        a0->obj->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
-    }
-    a0->obj = s2;
-    s2->f1A = a0->f05;
-    a0->f04 = 1;
-}
-
-static __inline__ float *normalize_vec(float *dst, void *src)
+static __inline__ EgoFloat4 *normalize_vec(EgoFloat4 *dst, EgoFloat4 *src)
 {
     sceVu0Normalize(dst, src);
     return dst;
 }
 
-static inline void ego_th_cst_add_bp(EgoThCst *node, u8 *position, float *direction)
+static inline void ego_th_cst_add_bp(void *node, EgoFloat4 *position, EgoFloat4 *direction)
 {
-    MsgF8C0 msg;
-    msg.f00 = node;
-    msg.f04 = position;
-    msg.f08 = direction;
+    EgoThCstAddBp msg;
+    msg.node = node;
+    msg.position = position;
+    msg.direction = direction;
     EgoThCst_add_bp(&msg);
 }
 
-void EgoThCst_visit(CtxF8C0 *a0)
+void EgoThCst_visit(EgoShortVisit *visit)
 {
     u8 unused[0x40];
-    Vec4F vec = g_arc_start_dir;
-    KeThCpArg arg;
-    Vec2F_09199_01b0f8c0 scale = g_arc_draw_scale;
+    EgoFloat4 vec = g_arc_start_dir;
+    ThCpUpdate arg;
+    ArcDrawScale scale = g_arc_draw_scale;
     (void)unused;
 
-    iter_children(a0);
+    EgoVisitShortChildren(visit);
 
-    if (a0->f04 & 1) {
-        EgoThCst *s0 = a0->obj;
-        if (s0->f54 & 1) {
-            ego_th_cst_add_bp(s0, s0->f44 + 0x20, vec.v);
-            s0->f54 &= 0xFE;
+    if (visit->done & 1) {
+        void *object = visit->cur;
+        EgoThCst *s0 = object;
+        if (s0->flag54 & 1) {
+            ego_th_cst_add_bp(s0, &s0->origin->node.v, &vec);
+            s0->flag54 &= 0xFE;
         }
-        normalize_vec(vec.v, s0->f48 + 0xB0);
-        vec.v[3] = 1.0f;
-        arg.f04 = (float *)(s0->f4C + 0x20);
-        arg.f0C = s0->f50;
-        arg.f08 = s0->f40;
-        arg.f10 = (float *)(s0->f44 + 0x20);
-        arg.f14 = vec.v;
-        arg.f00 = s0->f30;
+        normalize_vec(&vec, &s0->basis->base.mA0[1]);
+        vec.w = 1.0f;
+        arg.target = &s0->target->node.v;
+        arg.pool = s0->pool;
+        arg.timing = s0->timing;
+        arg.position = &s0->origin->node.v;
+        arg.direction = &vec;
+        arg.paths = &s0->pathState;
         if (g_update_paused == 0) {
             KeThCp_Update(&arg);
         }
-        KeThCp_Draw(s0->f30, g_ego_world_screen_mtx, scale.v, s0->f40, g_ego_packet_ptr, 0x48, 0x51801UL, s0->f20);
+        KeThCp_Draw(&s0->pathState, g_ego_world_screen_mtx, scale.v, s0->timing, g_ego_packet_ptr, 0x48, 0x51801UL, s0->f20);
     }
 }

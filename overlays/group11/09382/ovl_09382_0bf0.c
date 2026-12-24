@@ -1,52 +1,37 @@
 #include "ovl_resident.h"
-typedef struct {
-    float x;
-    float y;
-    float z;
-} OvlVec3_09382_0bf0;
-
-typedef struct {
-    unsigned char pad0[0x60];
-    float f60;
-    float f64;
-    float f68;
-    unsigned char pad6C[0x54];
-    OvlVec3_09382_0bf0 rot;
-    unsigned char padCC[0x04];
-    OvlVec3_09382_0bf0 pos;
-    unsigned char padDC[0x54];
-} OvlObj_09382_0bf0;
+#include "ovl_vec.h"
+#include "p8_types.h"
 
 typedef struct {
     unsigned char pad0[0x0C];
     unsigned int w0C;
     unsigned char pad10[0xC0];
-    OvlVec3_09382_0bf0 vD0;
+    Vec3 vD0;
     unsigned char padDC[0x24];
-    OvlVec3_09382_0bf0 v100;
+    Vec3 v100;
 } OvlPart_09382_0bf0;
 
 extern float g_target_ground_y;
 extern unsigned char g_ovl_mgr[];
-extern OvlObj_09382_0bf0 g_particles[];
+extern P8PObj g_particles[];
 
-extern void sceVu0CopyVectorXYZ(float *, OvlVec3_09382_0bf0 *);
-extern OvlObj_09382_0bf0 *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(void *, OvlObj_09382_0bf0 *, int, int, int, void *, float);
+extern void sceVu0CopyVectorXYZ(float *, float *);
+extern P8PObj *particle_obj_pool_alloc(void);
+extern void particle_mgr_start(void *, P8PObj *, int, int, int, void *, float);
 
 void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part) {
     float mat[16];
     float pos[4];
-    OvlObj_09382_0bf0 *base = &g_particles[0];
-    OvlVec3_09382_0bf0 *v2 = &part->v100;
-    OvlVec3_09382_0bf0 *v1 = &part->vD0;
+    P8PObj *base = &g_particles[0];
+    Vec3 *v2 = &part->v100;
+    Vec3 *v1 = &part->vD0;
 
     sceVu0UnitMatrix(mat);
-    mat[0] = base->f60;
-    mat[5] = base->f64;
-    mat[10] = base->f68;
-    sceVu0RotMatrix(mat, mat, &base->rot);
-    sceVu0CopyVectorXYZ(&mat[12], &base->pos);
+    mat[0] = base->scale.v.x;
+    mat[5] = base->scale.v.y;
+    mat[10] = base->scale.v.z;
+    sceVu0RotMatrix(mat, mat, base->rot.f);
+    sceVu0CopyVectorXYZ(&mat[12], base->trans.f);
 
     pos[0] = v2->x - v1->x;
     pos[1] = v2->y - v1->y;
@@ -55,13 +40,13 @@ void curse_droplet_floor_hit_cb(OvlPart_09382_0bf0 *part) {
     sceVu0ApplyMatrix(pos, mat, pos);
 
     if (pos[1] >= g_target_ground_y) {
-        OvlObj_09382_0bf0 *it = particle_obj_pool_alloc();
+        P8PObj *it = particle_obj_pool_alloc();
         if (it != 0) {
             particle_mgr_start(g_ovl_mgr, it, 2, 1, 0, 0, 0.01f);
-            it->rot.y = op_random(6.2831854820251465f);
-            it->pos.x = pos[0];
-            it->pos.y = g_target_ground_y - 0.5f;
-            it->pos.z = pos[2];
+            it->rot.v.y = op_random(6.2831854820251465f);
+            it->trans.v.x = pos[0];
+            it->trans.v.y = g_target_ground_y - 0.5f;
+            it->trans.v.z = pos[2];
         }
         part->w0C = 0xFFFF0000;
     }

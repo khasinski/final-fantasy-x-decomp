@@ -209,22 +209,32 @@ typedef char OmdDrawRecordCheck[
 #define OP_MD_STORE_COLOR(base) \
     __asm__ volatile("sqc2 $vf31, %1(%0)" : : "r"(base), "i"(offsetof(ModelRenderScratch, state.shading.color)))
 
+/* The colour in %0, scaled by 1/128, to $vf31 */
+#define OP_MD_UNPACK_COLOR_INSNS \
+    "daddu $2, %0, $0\n\t" \
+    "pextlb $2, $0, $2\n\t" \
+    "pextlh $2, $0, $2\n\t" \
+    "qmtc2.ni $2, $vf31\n\t" \
+    "lui $3, 0x3c00\n\t" \
+    "pextlw $3, $3, $3\n\t" \
+    "pextlw $3, $3, $3\n\t" \
+    "qmtc2.ni $3, $vf30\n\t" \
+    "vitof0.xyzw $vf31, $vf31\n\t" \
+    "vmul.xyzw $vf31, $vf31, $vf30\n\t"
+
 /* INLINE_ASM: Unpack an RGBA8 colour into a VU0 float vector. Evidence: COP2 macro-mode instructions, which ee-gcc
  * never emits; MMI/128-bit instructions. */
 #define OP_MD_UNPACK_COLOR(color) \
-    __asm__ volatile( \
-        "daddu $2, %0, $0\n\t" \
-        "pextlb $2, $0, $2\n\t" \
-        "pextlh $2, $0, $2\n\t" \
-        "qmtc2.ni $2, $vf31\n\t" \
-        "lui $3, 0x3c00\n\t" \
-        "pextlw $3, $3, $3\n\t" \
-        "pextlw $3, $3, $3\n\t" \
-        "qmtc2.ni $3, $vf30\n\t" \
-        "vitof0.xyzw $vf31, $vf31\n\t" \
-        "vmul.xyzw $vf31, $vf31, $vf30\n\t" \
-        : : "r"(color) \
-        : "$2", "$3")
+    __asm__ volatile(OP_MD_UNPACK_COLOR_INSNS : : "r"(color) : "$2", "$3")
+
+/* INLINE_ASM: The same with the store into the shading slot. Evidence: as above. op_md_path3_clip and the overlays use the
+ * two statements OP_MD_UNPACK_COLOR and OP_MD_STORE_COLOR.
+ * DEBT(REG): clobbers beyond the text: $4, $5 (op_md_chara_path3, users of OP_MD_SETUP_COLOR_SPECULAR) */
+#define OP_MD_UNPACK_COLOR_STORE(rgba, spr) \
+    __asm__ volatile(OP_MD_UNPACK_COLOR_INSNS \
+        "sqc2 $vf31, %2(%1)\n\t" \
+        : : "r"(rgba), "r"(spr), "i"(offsetof(ModelRenderScratch, state.shading.color)) \
+        : "$2", "$3", "$4", "$5", "memory")
 
 /* INLINE_ASM: Load fog and specular parameters into VU0 registers. Evidence: COP2 macro-mode instructions, which
  * ee-gcc never emits; MMI/128-bit instructions. */
@@ -339,7 +349,8 @@ typedef char OmdDrawRecordCheck[
             "i"(offsetof(ModelClipData, bounds[2])))
 
 /* INLINE_ASM: Unpack the primitive colour into a VU0 float vector. Evidence: COP2 macro-mode instructions, which
- * ee-gcc never emits; MMI/128-bit instructions. */
+ * ee-gcc never emits; MMI/128-bit instructions.
+ * DEBT(REG): clobbers beyond the text: $3 (op_md_chara_path3) */
 #define OP_MD_UNPACK_PRIM_COLOR(prim, spr) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -351,7 +362,7 @@ typedef char OmdDrawRecordCheck[
         "sqc2 $vf31, " OP_MD_SPR(primColor) "(%1)\n\t" \
         ".set reorder\n\t" \
         : : "r"(prim), "r"(spr) \
-        : "$2", "memory")
+        : "$2", "$3", "memory")
 
 /* INLINE_ASM: Scroll the texture UVs and kick the GS state packet over GIF DMA. Evidence: MMI/128-bit instructions;
  * .set noreorder with hand-filled delay slots; trapping add/addi arithmetic; explicit nop padding. */
@@ -961,7 +972,8 @@ typedef char OmdDrawRecordCheck[
 /* --- op_md_ref_nolight (env-mapped model renderer) --- */
 
 /* INLINE_ASM: Unpack the specular colour into a VU0 float vector. Evidence: COP2 macro-mode instructions, which
- * ee-gcc never emits; MMI/128-bit instructions. */
+ * ee-gcc never emits; MMI/128-bit instructions.
+ * DEBT(REG): clobbers beyond the text: $3 (op_md_prim_ot, op_md_ref_nolight) */
 #define OP_MD_UNPACK_SPECULAR(spec_ptr, spr) \
     __asm__ volatile( \
         "lw $2, 0x0(%0)\n\t" \
@@ -972,7 +984,7 @@ typedef char OmdDrawRecordCheck[
         "sqc2 $vf31, %2(%1)\n\t" \
         : : "r"(spec_ptr), "r"(spr), \
             "i"(offsetof(ModelRenderScratch, state.shading.specular)) \
-        : "$2", "memory")
+        : "$2", "$3", "memory")
 
 /* INLINE_ASM: Unpack the colour (scaled by 1/128) and the specular colour of a draw request into the shading slots.
  * Evidence: COP2 macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions. In retail the whole block

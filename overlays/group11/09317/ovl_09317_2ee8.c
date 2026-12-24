@@ -1,17 +1,10 @@
-#include "ego.h"
-
-typedef struct {
-    EgoTask task;
-    unsigned int state;
-    u8 pad1C[0x20];
-    int timer;
-} Ovl9317Ctx;
+#include "scene.h"
 
 extern void EgoListItm_unlink(EgoListItm **);
 
 void double_reaper_delay_unlink_task(EgoTaskCall *arg)
 {
-    Ovl9317Ctx *ctx = (Ovl9317Ctx *)arg->context;
+    DoubleReaperDelayWork *ctx = (DoubleReaperDelayWork *)arg->context;
     EgoListItm *m_end;
 
 top:

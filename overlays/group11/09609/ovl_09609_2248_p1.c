@@ -1,11 +1,9 @@
 #include "common.h"
-#include "ffx/dma_channel.h"
 #include "ffx/op_timed.h"
 
-#include "ffx/gs_image.h"
-#include "ovl_resident.h"
 #include "externs.h"
 #include "reels_slot.h"
+#include "gs_packet.h"
 
 extern s32 g_reel_stop_bounce_offsets[];
 extern s32 g_effect_id;
@@ -271,21 +269,9 @@ void effect_gs_set_test_always(void) {
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
-    p = (Qword *)0x70000000;
-    p->ul128 = 0;
-    p->ui32[0] = 0x70000002;
-    p++;
-
-    p->ul128 = 0;
-    p->ul64[0] = 0x1000000000008001ULL;
-    p->ul64[1] = 0xEULL;
-    p++;
-
-    p->ul64[0] = 0x0003000DULL;
-    p->ul64[1] = 0x47ULL;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 1);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    GS_PACKET_SEND(ch);
 }
 
 void effect_gs_restore_test(void) {
@@ -295,19 +281,7 @@ void effect_gs_restore_test(void) {
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
-    p = (Qword *)0x70000000;
-    p->ul128 = 0;
-    p->ui32[0] = 0x70000002;
-    p++;
-
-    p->ul128 = 0;
-    p->ul64[0] = 0x1000000000008001ULL;
-    p->ul64[1] = 0xEULL;
-    p++;
-
-    p->ul64[0] = g_GsEnvInitPacket[12];
-    p->ul64[1] = 0x47ULL;
-
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 1);
+    GS_PACKET_ADD(p, g_GsEnvInitPacket[12], GS_REG_TEST_1);
+    GS_PACKET_SEND(ch);
 }

@@ -27,5 +27,5 @@ void opus_tri_fade_pool_init(P3FadePool *pool, void *res, void *a2, int n)
     for (i = 0; i < cnt; i++) {
         *map++ = -1;
     }
-    op_md_list_bounds(res, a2, pool->x10, pool->x20);
+    op_md_list_bounds(res, a2, pool->min, pool->max);
 }

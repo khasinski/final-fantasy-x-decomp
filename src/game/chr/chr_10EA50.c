@@ -19,16 +19,18 @@ void Ch_PacketSetCull(int vArg)
     g_ChrPacketCull = v;
 }
 
-void Ch_PacketSetTexture(int vArg)
+int Ch_PacketSetTexture(int vArg)
 {
     s8 v = vArg;
     g_ChrPacketTexture = v;
+    NO_RESULT;
 }
 
-void Ch_PacketSetShadow(int vArg)
+int Ch_PacketSetShadow(int vArg)
 {
     s8 v = vArg;
     g_ChrPacketShadow = v;
+    NO_RESULT;
 }
 
 void Ch_PacketSetShadowSemi(u8 v)
@@ -36,23 +38,26 @@ void Ch_PacketSetShadowSemi(u8 v)
     g_ChrPacketShadowSemi = v;
 }
 
-void Ch_PacketSetShadowColor(int a, int b, int c)
+int Ch_PacketSetShadowColor(int a, int b, int c)
 {
     g_ChrPacketShadowColorR = a;
     g_ChrPacketShadowColorG = b;
     g_ChrPacketShadowColorB = c;
+    NO_RESULT;
 }
 
-void Ch_PacketSetShadowTexture(int vArg)
+int Ch_PacketSetShadowTexture(int vArg)
 {
     s8 v = vArg;
     g_ChrPacketShadowTexture = v;
+    NO_RESULT;
 }
 
-void Ch_PacketSetFSpecular(int vArg)
+int Ch_PacketSetFSpecular(int vArg)
 {
     s8 v = vArg;
     g_ChrPacketFSpecular = v;
+    NO_RESULT;
 }
 
 void Ch_PacketSetSpecular(s8 v)
