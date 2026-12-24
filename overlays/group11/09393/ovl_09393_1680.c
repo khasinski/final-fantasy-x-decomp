@@ -2,35 +2,40 @@
  * Load base: 0x01B00000, .text: 0x01B01680..0x01B017A0 (1 function)
  */
 #include "common.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern u8 g_targets[];
 
-int rand(void);
-void hellbiter_bite_strike_task(void);
-u8 *effect_task_alloc(void *fn);
-void effect_task_enqueue(void *p);
+void hellbiter_bite_strike_task(P8Task *);
 
 void hellbiter_spawn_bite_tasks(void)
 {
     int n = *(int *)(g_targets + 4) - 3;
     int i;
-    u8 *t;
+    P8Task *t;
 
     for (i = 0; i < n; i++) {
+        void *raw;
+        u8 *b;
         t = effect_task_alloc(hellbiter_bite_strike_task);
-        t[0x14] = i * 10 + (rand() % 6);
-        t[0x15] = i;
-        t[0x16] = i;
-        t[0x17] = i;
-        t[0x18] = 1;
+        raw = t;
+        b = raw;
+        b[0x14] = i * 10 + (rand() % 6);
+        b[0x15] = i;
+        b[0x16] = i;
+        b[0x17] = i;
+        b[0x18] = 1;
         effect_task_enqueue(t);
 
         t = effect_task_alloc(hellbiter_bite_strike_task);
-        t[0x14] = i * 10 + 30 + (rand() % 6);
-        t[0x15] = i;
-        t[0x16] = i;
-        t[0x17] = i + 3;
-        t[0x18] = 1;
+        raw = t;
+        b = raw;
+        b[0x14] = i * 10 + 30 + (rand() % 6);
+        b[0x15] = i;
+        b[0x16] = i;
+        b[0x17] = i + 3;
+        b[0x18] = 1;
         effect_task_enqueue(t);
     }
 }

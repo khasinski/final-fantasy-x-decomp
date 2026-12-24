@@ -9,7 +9,6 @@ extern void *g_reaper_mdc;
 extern void *g_reaper_mdc_buf;
 
 extern void *g_SgPacketPtr;
-extern s32 Ch_SetCalcNorm(struct Chr *, s32);
 
 void effect_chr_build_mdc_delhide(void)
 {

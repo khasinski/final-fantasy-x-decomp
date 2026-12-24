@@ -1,8 +1,8 @@
 #include "common.h"
+#include "ovl_resident.h"
 
-extern int g_reaper_chr;
-extern int g_reaper_mdc;
-extern int Ch_SetCalcNorm(int, int);
+extern void *g_reaper_chr;
+extern void *g_reaper_mdc;
 
 void reaper_reset_calc_norm(void)
 {

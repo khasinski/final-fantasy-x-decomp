@@ -11,7 +11,6 @@ extern int g_effect_id;
 extern HeapMgr g_particle_heap_mgr;
 extern u8 *g_target_chr_ids;
 struct Chr;
-extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
 int mega_death_target_part2_init(Slot80 *p)
 {

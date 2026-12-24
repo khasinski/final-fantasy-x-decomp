@@ -1,11 +1,11 @@
 #include "particle_runtime.h"
+#include "p8_api.h"
 
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern char g_msg_s1_shield_init[];
 
-extern int effect_debug_log(char *, ...);
 
 int shield_break_shield_init(Slot80 *p)
 {

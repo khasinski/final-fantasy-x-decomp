@@ -5,6 +5,7 @@
 #include "p8_types.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 typedef struct {
     u8 pad0000[0xE40];
     int wE40;
@@ -35,25 +36,8 @@ extern u8 *g_caster_mdc;
 extern u8 *g_caster_hsv_palette;
 extern u8 g_effect_oef2_data[];
 
-extern void effect_targets_init_field(int);
-extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_obj_pool_init(void *, int);
-extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void effect_set_map_color_mod(int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_light_mgr_init(void *);
-extern int effect_script_run(EffectScript *);
-extern int effect_motion_seq_update(P8Motion *);
-extern void effect_task_free(void *);
-extern int particle_mgr_update(void *, void *);
-extern float effect_target_get_yaw(int);
-extern void effect_target_get_pos(int, void *, int);
-extern void effect_light_mgr_restore(void *);
 struct Chr;
-extern struct Chr *effect_target_get_handle(int);
-extern void effect_target_set_calc_norm(int, int);
-extern void effect_target_set_draw_en_effect(int, int);
 extern void Ch_ClutCreate(struct Chr *);
 struct T6_PackBuf;
 extern void op_chara_hsv_make(struct Chr *chr, struct T6_PackBuf *buf);

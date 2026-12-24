@@ -2,19 +2,14 @@
 #include "p8_particle_setup.h"
 #include "animated_particle_slot.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern SparkDeathWork *g_scene_work;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-extern void effect_task_free(void *);
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern void effect_target_get_pos(int, float *, int);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_set_shade_color(int, int, float, float, float);
 extern void effect_target_set_transparent(int, int, float);
-extern void effect_target_set_visible(int, int);
-extern void effect_color_flash_start(void *, int);
 
 void spark_death_hide_target_cb(P8PObj *obj);
 

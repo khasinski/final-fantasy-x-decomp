@@ -28,9 +28,6 @@ typedef struct {
 
 extern Obj9394_3 *g_scene_work;
 
-extern void effect_target_get_bone_pos(int, int, int, void *);
-extern void effect_light_mgr_set_dir(void *, int, void *, int);
-extern void effect_light_mgr_set_color(void *, int, void *, int);
 
 void metamorphosis2_hand_flares_start(void)
 {

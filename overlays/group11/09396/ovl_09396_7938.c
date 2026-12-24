@@ -4,10 +4,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-void effect_target_get_pos(int a0, void *a1, int a2);
-void effect_target_get_bone_pos(int a0, int a1, void *a2, void *a3);
-EffectCamera *effect_camera_get_slot(int a0);
-void effect_copy_screen_camera_mtx(void *a0, void *a1);
+#include "p8_api.h"
 void sceVu0RotTransPers(void *dst, void *m, void *v, int a3);
 
 void effect_project_target_to_screen(ScreenProjection *a0)

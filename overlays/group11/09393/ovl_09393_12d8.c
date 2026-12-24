@@ -2,11 +2,10 @@
  * Load base: 0x01B00000, .text: 0x01B012D8..0x01B01344 (2 functions)
  */
 #include "scene.h"
+#include "p8_api.h"
 
 extern HellbiterWork *g_scene_work;
 
-void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
-void effect_target_set_damage_motion(int a0, int a1);
 
 void hellbiter_snap_par_to_head_cb(P8PObj *a0)
 {

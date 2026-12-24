@@ -2,12 +2,10 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-extern float effect_target_get_yaw(s32);
-extern void effect_target_get_pos(s32, float *, s32);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void spark_death_burst_particles(void)

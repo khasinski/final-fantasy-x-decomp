@@ -1,6 +1,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 typedef struct {
     float velocity[4], acceleration[4];
     u16 spin[3];
@@ -13,7 +14,6 @@ typedef struct {
     float direction[4];
 } Model_09348;
 
-extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 /* Add the acceleration to xyz while preserving the original w component. */
 #define ADD_ACCELERATION(velocity, accel) \

@@ -3,11 +3,10 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "p8_api.h"
 
 extern PartScene9348 *g_scene_work;
 
-extern void effect_camera_init(int);
-extern EffectCamera *effect_camera_get_slot(int);
 
 void ifrit_summon_camera_init(void)
 {

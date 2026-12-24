@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
+#include "p8_api.h"
 extern float g_reaper_scale;
 extern float g_finger_beam_scale;
 extern float g_finger_beam_offset_y;
@@ -11,7 +12,6 @@ extern HeapMgr g_particle_heap_mgr;
 extern float g_reaper_pos[4];
 extern float g_target_root_pos[4];
 
-extern void mtx_make_scale_uniform(void *, float);
 extern void mtx_look_dir(void *, void *);
 
 s32 doom_finger_beam_part0_update(Slot80 *s4) {

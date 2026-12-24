@@ -1,12 +1,12 @@
 #include "particle_runtime.h"
-
 #include "ovl_resident.h"
+
 extern float g_aura_part_scale;
 extern void *g_sound_cue_0;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
+extern int op_oef2_se_on(void *, int, int);
 
-extern int op_oef2_se_on(void *, s32, s32);
 
 s32 mega_death_aura_part0_init(Slot80 *s0) {
     float f;

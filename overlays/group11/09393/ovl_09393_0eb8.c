@@ -3,6 +3,8 @@
  */
 #include "p8_motion.h"
 #include "scene.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 /* Same layout as P8Targets; typed chrs[] avoids pointer-to-sptr cast on handles[0x20..0x22]. */
 typedef struct Cfg09393_09393_0eb8 {
@@ -21,18 +23,7 @@ extern int g_caster_motion_seq_done;
 extern P8Motion g_head_motion_seqs[3];
 extern HellbiterWork *g_scene_work;
 
-void Ch_Dispose(void *v);
-int Ch_EnClip(void *chr, int enable);
-void MsEffectTerminate(int eff_id);
 
-void *effect_target_get_handle(int idx);
-float effect_target_get_yaw(int a0);
-void effect_target_get_pos(int a0, void *a1, int a2);
-void effect_target_set_hide_effect(int idx, int val);
-void effect_target_set_org_mtx(int idx, void *dst);
-void *effect_chr_alloc_with_mgrp(int id);
-void effect_chr_dispose_with_mgrp(int id);
-int particle_mgr_update(void *a0, void *a1);
 
 void hellbiter_particles_task(void)
 {

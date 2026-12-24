@@ -2,8 +2,8 @@
  * Load base: 0x01B00000, .text: 0x01B05FF0..0x01B06020 (1 function)
  */
 #include "common.h"
+#include "ovl_resident.h"
 
-float MsCameraGetScrDpt(void);
 
 float effect_camera_get_depth_scale(void)
 {

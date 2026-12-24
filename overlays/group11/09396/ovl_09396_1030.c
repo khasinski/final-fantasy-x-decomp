@@ -7,17 +7,16 @@
 typedef unsigned long u64;
 
 #include "../../types/SprQword.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 extern u8 *g_scene_work;
 extern u8 *g_screen_capture_buf;
 extern u64 g_GsEnvInitPacket[];
 
 void mind_blast_calc_camera_front_pose(void *a0, float *a1);
-int sceGsSyncPath(int a0, int a1);
 int sceGsSetDefLoadImage(void *a0, short a1, short a2, short a3, short a4, short a5, short a6, short a7);
-void FlushCache(int a0);
 int sceGsExecLoadImage(void *a0, void *a1);
-void effect_task_free(void *a0);
 
 void mind_blast_upload_capture_cb(u8 *a0)
 {

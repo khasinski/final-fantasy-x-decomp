@@ -19,4 +19,7 @@ typedef char SparkDeathWorkLayout[
     offsetof(SparkDeathWork, scriptDone) == 0x124 ? 1 : -1];
 #endif
 
+struct AnimatedParticleSlot;
+extern struct AnimatedParticleSlot *animated_particle_pool_alloc(void);
+
 #endif

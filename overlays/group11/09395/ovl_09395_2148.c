@@ -19,7 +19,7 @@ extern float g_soul_path_t[];
 extern float g_soul_path_step[];
 extern const s32 g_flash_frames;
 
-extern void op_spline_xyz(void *, void *, void *, s32, float);
+extern void op_spline_xyz(void *, float, void *, void *, s32);
 extern void op_oef2_se_3d_move(void *, void *, s32);
 
 s32 mega_death_soul_spline_update(Slot80 *s3)
@@ -42,7 +42,7 @@ s32 mega_death_soul_spline_update(Slot80 *s3)
         if (*p11d0 > 1.0f) {
             *p11d0 = 1.0f;
         }
-        op_spline_xyz(&g_soul_positions[idx], &g_soul_path_points[idx], &g_soul_path_spline_tables[i], 4, *p11d0);
+        op_spline_xyz(&g_soul_positions[idx], *p11d0, &g_soul_path_points[idx], &g_soul_path_spline_tables[i], 4);
     }
     g_soul_positions[i].f[3] = 1.0f;
     sceVu0CopyVector(&s3->pose.position.x, &g_soul_positions[i]);

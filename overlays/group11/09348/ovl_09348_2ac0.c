@@ -3,12 +3,10 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "externs.h"
 extern PartScene9348 *g_scene_work;
 extern u8 g_particle_mgr_cfg2[];
 
-extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);

@@ -3,15 +3,13 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 
 extern Metamorphosis2Work *g_scene_work;
 extern s32 g_mote_bone_ids[5];
 extern u8 g_particle_mgr[];
 
-extern void effect_target_get_bone_pos(s32, s32, s32, float *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
-extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void metamorphosis2_bone_motes_step(void)
 {

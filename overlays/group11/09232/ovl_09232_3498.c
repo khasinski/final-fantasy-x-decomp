@@ -2,14 +2,13 @@
 
 #include "ovl_resident.h"
 #include "clip_vert.h"
+#include "externs.h"
 typedef unsigned long u64;
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
 extern float g_debug_cursor_pos[3];
 
-extern void effect_debug_line_pkt_alloc(void);
-extern void effect_debug_line_pkt_free(void);
 extern void effect_debug_emit_line_xyz(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba);
 extern void vu0_ftoi4_xy(s32 *dst, float *src);
 extern void sceVu0DivVectorXYZ(float *, float *, float);

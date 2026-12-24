@@ -2,6 +2,7 @@
 #include "scene.h"
 #include "ovl_qword.h"
 #include "externs.h"
+#include "ovl_resident.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09396 (0x01B01378..0x01B01798)
  * Load base: 0x01B00000, .text: 0x01B01378..0x01B01798 (1 function)
  */
@@ -14,19 +15,10 @@ extern void *g_screen_capture_buf;
 extern void mind_blast_upload_capture_cb(P8PObj *);
 extern void mind_blast_white_fade_task(P8Task *);
 
-int sceGsSyncPath(int, int);
 struct SgDBuffDc;
-struct SgDBuffDc *Sg_GetDBuffDC(int *);
 int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, short);
-void FlushCache(int);
 int sceGsExecStoreImage(void *, void *);
-void particle_mgr_free(void *, P8PObj *);
-float effect_camera_get_depth_scale(void);
 P8PObj *particle_mgr_start(void *, P8PObj *, int, int, float, int, void *);
-void effect_color_flash_start(ColorTrack *, int);
-void effect_zoom_blur_start(ScreenProjection *, int);
-P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_enqueue(P8Task *);
 
 void mind_blast_shatter_screen_start(void)
 {

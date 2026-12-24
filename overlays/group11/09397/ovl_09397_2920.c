@@ -47,10 +47,6 @@ extern int g_flash_duration_frames[];
 extern Obj9397_B *g_scene_work;
 extern void dissolve_death_uv_shell_task(P8Task *);
 
-extern void effect_light_mgr_set_color(void *, int, float *, int);
-extern void effect_light_mgr_set_dir(void *, int, float *, int);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
 extern Spawn9397 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 

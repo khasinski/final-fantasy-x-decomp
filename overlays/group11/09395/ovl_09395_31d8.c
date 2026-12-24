@@ -14,8 +14,6 @@ extern HeapMgr g_particle_heap_mgr;
 extern u8 *g_target_chr_ids;
 extern int g_target_count, g_target_death_flags[3], g_no_target_dies, g_flash_frames, g_tt_scene;
 extern float g_reaper_pos[4];
-extern int Ch_DataRead(int);
-extern void ChN_ReadSystemMGRPstart(int, int);
 extern u8 *MsGetTargetSortList(int, int *, int);
 extern void timed_effect_ring_init_quiet(void *, void *, int);
 

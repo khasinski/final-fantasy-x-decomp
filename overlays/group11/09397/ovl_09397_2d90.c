@@ -68,19 +68,7 @@ extern Obj9397_D *g_scene_work;
 extern void particle_fade_out_60f_tick(Slot9397_D *);
 
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void effect_screen_shake_start(ParticleShake *, int);
-extern float bezier_eval_quad(float, float, float, float);
-extern void effect_target_get_root_mtx(int, void *);
-extern void effect_target_get_root_light_mtx(int, void *);
-extern void effect_get_light_color_mtx(void *);
-extern struct Chr *effect_target_get_handle(int);
 extern void mesh_draw_influence_spheres(struct Chr *, void *, void *, void *, void *, void *, int);
-extern void effect_task_free(void *);
-extern P8Task *effect_task_alloc(P8TaskFn);
-extern void effect_task_enqueue(P8Task *);
-extern void effect_light_mgr_set_dir(void *, int, void *, int);
-extern void effect_light_mgr_set_color(void *, int, void *, int);
-extern void particle_mgr_free(void *, void *);
 
 void dissolve_death_arm_fade60_cb(Slot9397_D *a0)
 {

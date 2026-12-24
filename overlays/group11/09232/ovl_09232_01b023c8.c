@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+#include "p8_api.h"
 extern int g_motion_ready;
 extern int g_pppUpdatePaused;
 extern void *g_PppCurrentHeapMgr;
@@ -13,7 +14,6 @@ extern u8 g_tt_scene[];
 extern int g_effect_id;
 extern int D_01B009C0;
 
-extern int timed_effect_ring_update(void *);
 
 #define SHARED_FN timed_effect_pause_ring_update
 #define SHARED_S1 g_particle_heap_mgr

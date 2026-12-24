@@ -1,6 +1,7 @@
 #include "p8_motion.h"
 #include "scene.h"
 #include "ovl_resident.h"
+#include "p8_api.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B01348..0x01B0167C, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B01348..0x01B0167C (1 function)
  */
@@ -22,20 +23,13 @@ extern u8 g_effect_oef2_data[];
 
 extern void hellbiter_snap_par_to_head_cb(P8PObj *);
 extern void hellbiter_trigger_hit_motion_cb(void);
-extern void particle_apply_damage(void);
-extern void particle_apply_hit_motion_only(void);
 
 void particle_mgr_start(void *, void *, int, int, float, int, void *);
-void effect_target_get_pos(int, void *, int);
-extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
-void effect_target_make_scale_rot_mtx(int, void *, void *);
-void effect_target_set_hide_effect(int, int);
-int effect_target_get_chr_id(int);
-void effect_sound_seq_init(void *, void *, void *);
-void effect_task_free(void *);
 
-void hellbiter_bite_strike_task(Task09393 *t)
+void hellbiter_bite_strike_task(P8Task *task)
 {
+    void *raw = task;
+    Task09393 *t = raw;
     HellbiterWork *w = g_scene_work;
     int flip;
     float vec[4];
@@ -110,6 +104,6 @@ void hellbiter_bite_strike_task(Task09393 *t)
         buf = w->biteSoundSeq[idx];
         effect_sound_seq_init(buf, g_effect_oef2_data, g_bite_sound_cmds);
         ctx->attachment = buf;
-        effect_task_free(t);
+        effect_task_free(task);
     }
 }

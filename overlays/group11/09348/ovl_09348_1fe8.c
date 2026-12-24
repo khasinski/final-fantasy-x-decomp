@@ -1,4 +1,6 @@
 #include "particle_part_scene.h"
+#include "p8_api.h"
+#include "ovl_resident.h"
 
 
 extern int g_effect_id;
@@ -8,10 +10,8 @@ extern u8 g_particle_mgr_cfg1[];
 extern u8 g_particle_mgr_cfg2[];
 extern PartScene9348 *g_scene_work;
 
-extern void MsEffectTerminate(int);
-extern int particle_mgr_update(void *, void *);
 
-void ifrit_summon_particles_task(void)
+void ifrit_summon_particles_task(P8Task *task)
 {
     PartScene9348 *s = g_scene_work;
     int r0, r1, r2;

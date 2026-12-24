@@ -10,10 +10,6 @@ extern u8 g_reaper_motion_cmds[];
 extern void *g_target_chr;
 extern u8 g_target_optpos16[];
 
-extern struct Chr *Ch_Allocate(s32);
-extern void Ch_SetMotionType(struct Chr *, s32);
-extern void Ch_SetFieldMode(struct Chr *, s32);
-extern void Ch_SetGravMode(struct Chr *, s32);
 extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 
 s32 doom_chr_init(void)
