@@ -413,9 +413,9 @@ u16 Ch_GetNbElem(Chr *chr)
     return chr->hdr->boneCount;
 }
 
-s32 *Ch_PacketGetLocalLightMatrixPtr(void)
+QwVec4 *Ch_PacketGetLocalLightMatrixPtr(void)
 {
-    return &g_ChrPacketLocalLightMatrix;
+    return g_ChrPacketLocalLightMatrix;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
@@ -788,11 +788,6 @@ float Ch_DrawGetModelAlpha(Chr *chr, s32 i)
     return chr->ents[i].alpha * chr->tweens[CHR_TWEEN_ALPHA].cur;
 }
 
-extern float g_ChrPacketLocalScreenMatrix[4][4];
-extern float g_ChrPacketLocalClipMatrix[4][4];
-extern float g_ChrPacketShadowClipMatrix[4][4];
-extern float g_ChrPacketShadowScreenMatrix[4][4];
-
 void Ch_PacketSetCull(s32);
 void Ch_PacketSetShadowSemi(u8);
 void Ch_PacketSetSpecular(s8);
@@ -889,7 +884,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
         if (ent->hidden == 0 && ent->alpha != 0.0f) {
             Ch_EffectSetAlpha(ent->alpha * alpha);
             sceVu0MulMatrix(mat0, chr->rootBone.matrix50, chr->slots[*(u16 *)ent->data].baseMatrix);
-            sceVu0MulMatrix(&g_ChrPacketLocalLightMatrix, camMat, mat0);
+            sceVu0MulMatrix(g_ChrPacketLocalLightMatrix, camMat, mat0);
             sceVu0MulMatrix(g_ChrPacketLocalWorldMatrix, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].baseMatrix);
             sceVu0MulMatrix(g_ChrPacketLocalClipMatrix, mat140, g_ChrPacketLocalWorldMatrix);
             sceVu0MulMatrix(g_ChrPacketLocalScreenMatrix, g_ChrWorldToScreen, g_ChrPacketLocalWorldMatrix);
