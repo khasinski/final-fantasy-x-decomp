@@ -131,7 +131,7 @@ void *TOAddPktBaseMesFontLClutRGBA(void *list, int a, void *b, int c, int d, int
 void *TOAddPktBaseMesFontLClutRGBA_copy(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 int _TOOpenMessageNoWaitNormal(TOMsgWindow *m);
 void TODapsString(char *s);
-void TOBtlSetLimitTimerDuration(float f);
+void TOBtlSetLimitTimerDuration(float seconds);
 
 float TOEaseOutSquare(int a, int b);
 void TOSetMessageArea(int i, int x, int y, int w, int h);
@@ -255,7 +255,7 @@ extern char g_TOFmtDecimal[];
 void *TOAdpFontMCode(void *list, u8 *s, int x, int y, int a, int b, int c, int d, int e);
 void *TODrawFont3d80Glyph(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
 
-void TOBtlSetLibraWindowParam(int v);
+void TOBtlSetLibraWindowParam(int chr);
 void TOBtlDrawChangeSeqAnm0(int chr, int x, int y);
 void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style);
 void TONumberFontString(const char *s, u8 *d);

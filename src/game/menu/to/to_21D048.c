@@ -9,6 +9,7 @@
 #include "ffx/menu_panel.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/globals.h"
+#include "ffx/op_pad.h"
 
 
 int MsGetStatusThreat(int id);
@@ -18,7 +19,7 @@ void TOMakePktBtlDamageNumRGBA(int digit, int x, int y, u8 r, u8 g, u8 b, u8 a);
 void TOMakePktBtlIconA(int icon, int x, int y, u8 a);
 
 /* Text ids of the statuses of a character, for the status window; returns their number. */
-int TOBtlMakeStatusBuff(int chr, s16 *textIds)
+int TOBtlMakeStatusBuff(int chr, u16 *textIds)
 {
     int count = 0;
     int i;
@@ -474,11 +475,11 @@ void _TOBtlGetTargetPad(BattleMenuWindow *window)
     windows[g_BtlActionDepth].targetMask = toTarget.selectedMask;
     windows[g_BtlActionDepth].targetSide = toTarget.side;
     MsSetBtlTarget((u16)toTarget.owner, toTarget.selectedMask);
-    if (toPad.trigger & 0x40) {
+    if (toPad.trigger & OP_PAD_CROSS) {
         MsResetBtlTarget(window->owner);
         TOBtlSetPrevAction();
         SndPlayClick(4);
-    } else if (toPad.trigger & 0x20) {
+    } else if (toPad.trigger & OP_PAD_CIRCLE) {
         if (TOBtlSetNextAction(window->owner, 0x3115) >= 0) {
             SndPlayClick(1);
         } else {

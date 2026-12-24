@@ -7,6 +7,7 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_panel.h"
+#include "ffx/op_pad.h"
 
 void TOBtlInitAnm(void)
 {
@@ -427,7 +428,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *window)
 {
     s16 previousCursor;
 
-    if (toPad.trigger & 0x20) {
+    if (toPad.trigger & OP_PAD_CIRCLE) {
         if (TOCheckBtlCommandUse(window->owner, window->selectedItems[window->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -447,7 +448,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *window)
         SndPlayClick(3);
         return;
     }
-    if (toPad.trigger & 0x10) {
+    if (toPad.trigger & OP_PAD_TRIANGLE) {
         int command = MsMenuGetChrSkipCommand(window->owner);
         if (command != 0) {
             int mask;
@@ -468,7 +469,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *window)
         }
         SndPlayClick(3);
     }
-    if (toPad.trigger & 4) {
+    if (toPad.trigger & OP_PAD_L1) {
         if (MsGetSaveChrSummon(window->owner) == 0) {
             if (TOBtlSetNextAction(window->owner, 0x3002) == 1) {
                 SndPlayClick(1);
@@ -480,7 +481,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *window)
         SndPlayClick(3);
         return;
     }
-    if (toPad.trigger & 0x2000) {
+    if (toPad.trigger & OP_PAD_RIGHT) {
         if (window->selectionIndex > 0) {
             window->selectedItems[window->selectionIndex] = 0xFF;
             window->selectedRows[window->selectionIndex] = 0xFF;
@@ -499,10 +500,10 @@ void _TOBtlGetLeftPad(BattleMenuWindow *window)
         return;
     }
     previousCursor = window->cursor;
-    if (toPad.repeat & 0x1000) {
+    if (toPad.repeat & OP_PAD_UP) {
         window->cursor -= window->cols;
     }
-    if (toPad.repeat & 0x4000) {
+    if (toPad.repeat & OP_PAD_DOWN) {
         window->cursor += window->cols;
     }
     if (window->cursor < 0) {
@@ -597,7 +598,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *window)
 {
     s16 previousCursor;
 
-    if (toPad.trigger & 0x20) {
+    if (toPad.trigger & OP_PAD_CIRCLE) {
         if (TOCheckBtlCommandUse(window->owner, window->selectedItems[window->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -617,7 +618,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *window)
         SndPlayClick(3);
         return;
     }
-    if (toPad.trigger & 0x10) {
+    if (toPad.trigger & OP_PAD_TRIANGLE) {
         int command = MsMenuGetChrSkipCommand(window->owner);
         if (command != 0) {
             int mask;
@@ -638,7 +639,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *window)
         }
         SndPlayClick(3);
     }
-    if (toPad.trigger & 4) {
+    if (toPad.trigger & OP_PAD_L1) {
         if (MsGetSaveChrSummon(window->owner) == 0) {
             if (TOBtlSetNextAction(window->owner, 0x3002) == 1) {
                 SndPlayClick(1);
@@ -650,7 +651,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *window)
         SndPlayClick(3);
         return;
     }
-    if (toPad.trigger & 0x8000) {
+    if (toPad.trigger & OP_PAD_LEFT) {
         if (window->selectionIndex > 0) {
             window->selectedItems[window->selectionIndex] = 0xFF;
             window->selectedRows[window->selectionIndex] = 0xFF;
@@ -669,10 +670,10 @@ void _TOBtlGetRightPad(BattleMenuWindow *window)
         return;
     }
     previousCursor = window->cursor;
-    if (toPad.repeat & 0x1000) {
+    if (toPad.repeat & OP_PAD_UP) {
         window->cursor -= window->cols;
     }
-    if (toPad.repeat & 0x4000) {
+    if (toPad.repeat & OP_PAD_DOWN) {
         window->cursor += window->cols;
     }
     if (window->cursor < 0) {
@@ -1103,11 +1104,11 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *window)
     Pow10Tbl pow10 = g_TOBtlGilInputPow10Tbl;
     u16 pad = g_TOMenuPadRepeat;
 
-    if (pad & 0x8000) {
+    if (pad & OP_PAD_LEFT) {
         g_TOBtlGilInputBox.digit++;
         SndPlayClick(1);
     }
-    if (pad & 0x2000) {
+    if (pad & OP_PAD_RIGHT) {
         g_TOBtlGilInputBox.digit--;
         SndPlayClick(1);
     }
@@ -1117,13 +1118,13 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *window)
     if (g_TOBtlGilInputBox.digit > g_TOBtlGilInputBox.lastDigit) {
         g_TOBtlGilInputBox.digit = 0;
     }
-    if (pad & 0x1000) {
+    if (pad & OP_PAD_UP) {
         if (g_TOBtlGilInputBox.inputGil < g_TOBtlGilInputBox.maxGil) {
             SndPlayClick(1);
         }
         g_TOBtlGilInputBox.inputGil += pow10.v[g_TOBtlGilInputBox.digit];
     }
-    if (pad & 0x4000) {
+    if (pad & OP_PAD_DOWN) {
         if (g_TOBtlGilInputBox.inputGil > 0) {
             SndPlayClick(1);
         }
@@ -1136,7 +1137,7 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *window)
         g_TOBtlGilInputBox.inputGil = 0;
     }
     g_TOBtlGilInputBox.remainingGil = g_TOBtlGilInputBox.ownedGil - g_TOBtlGilInputBox.inputGil;
-    if (pad & 0x20) {
+    if (pad & OP_PAD_CIRCLE) {
         if (TOBtlSetNextAction(window->owner, window->items[0]) == 1) {
             g_TOBtlGilInputAmount = g_TOBtlGilInputBox.inputGil;
             SndPlayClick(1);
@@ -1145,7 +1146,7 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *window)
         }
         NO_RESULT;
     }
-    if (pad & 0x40) {
+    if (pad & OP_PAD_CROSS) {
         if (g_BtlActionDepth > 0) {
             g_TOBtlGilInputAmount = 0;
             TOBtlSetPrevAction();

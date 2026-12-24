@@ -8,6 +8,7 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 #include "ffx/globals.h"
+#include "ffx/op_pad.h"
 
 extern char g_TOBtlWindowSeqDumm79[];
 
@@ -711,7 +712,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
         return;
     }
 
-    if (toPad.trigger & 0x10) {
+    if (toPad.trigger & OP_PAD_TRIANGLE) {
         int command = MsMenuGetChrSkipCommand(window->owner);
         if (command != 0) {
             g_TOBtlPendingCommand.id = window->owner;
@@ -731,7 +732,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
         SndPlayClick(3);
     }
 
-    if (toPad.trigger & 4) {
+    if (toPad.trigger & OP_PAD_L1) {
         if (MsGetSaveChrSummon(window->owner) != 0) {
             SndPlayClick(3);
             return;
@@ -744,7 +745,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
         return;
     }
 
-    if (toPad.trigger & 0x8000) {
+    if (toPad.trigger & OP_PAD_LEFT) {
         if (MsCheckLeftWindow(window->owner) > 0) {
             TOBtlSetNextAction(window->owner, 0xFFFF);
             SndPlayClick(1);
@@ -752,7 +753,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
         }
     }
 
-    if (toPad.trigger & 0x2000) {
+    if (toPad.trigger & OP_PAD_RIGHT) {
         TOGetSaveWindow(window->owner, 0xD, &count);
         if (count == 0) {
             SndPlayClick(3);
@@ -764,10 +765,10 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
     }
 
     previousCursor = window->cursor;
-    if (toPad.repeat & 0x1000) {
+    if (toPad.repeat & OP_PAD_UP) {
         window->cursor -= window->cols;
     }
-    if (toPad.repeat & 0x4000) {
+    if (toPad.repeat & OP_PAD_DOWN) {
         window->cursor += window->cols;
     }
     if (window->cursor < 0) {
@@ -784,7 +785,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
     window->selectedItems[window->selectionIndex] = window->items[window->cursor];
     window->selectedRows[window->selectionIndex] = window->cursor;
 
-    if (toPad.trigger & 0x40) {
+    if (toPad.trigger & OP_PAD_CROSS) {
         if (window->selectionIndex > 0) {
             window->selectedItems[window->selectionIndex] = 0xFF;
             window->selectedRows[window->selectionIndex] = 0xFF;
@@ -804,7 +805,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *window)
         return;
     }
 
-    if (toPad.trigger & 0x20) {
+    if (toPad.trigger & OP_PAD_CIRCLE) {
         if (TOCheckBtlCommandUse(window->owner, window->selectedItems[window->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -861,7 +862,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
         return;
     }
 
-    if (g_BtlActionDepth == 0 && (toPad.trigger & 0x10)) {
+    if (g_BtlActionDepth == 0 && (toPad.trigger & OP_PAD_TRIANGLE)) {
         int command = MsMenuGetChrSkipCommand(window->owner);
         if (command != 0) {
             SndPlayClick(1);
@@ -881,7 +882,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
         SndPlayClick(3);
     }
 
-    if (toPad.trigger & 4) {
+    if (toPad.trigger & OP_PAD_L1) {
         if (g_BtlActionDepth != 0) {
             SndPlayClick(3);
             return;
@@ -899,14 +900,14 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
     }
 
     if (g_BtlActionDepth == 0) {
-        if (toPad.trigger & 0x8000) {
+        if (toPad.trigger & OP_PAD_LEFT) {
             if (MsCheckLeftWindow(window->owner) > 0) {
                 TOBtlSetNextAction(window->owner, 0xFFFF);
                 SndPlayClick(1);
                 return;
             }
         }
-        if (toPad.trigger & 0x2000) {
+        if (toPad.trigger & OP_PAD_RIGHT) {
             TOGetSaveWindow(window->owner, 0xD, &count);
             if (count == 0) {
                 SndPlayClick(3);
@@ -919,23 +920,23 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
     }
 
     previousCursor = window->cursor;
-    if ((toPad.hold & 0x9000) != 0x9000
-        && (toPad.hold & 0x3000) != 0x3000
-        && (toPad.hold & 0xC000) != 0xC000
-        && (toPad.hold & 0x6000) != 0x6000) {
-        if (toPad.repeat == 0x1000) {
+    if ((toPad.hold & (OP_PAD_UP | OP_PAD_LEFT)) != (OP_PAD_UP | OP_PAD_LEFT)
+        && (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT)) != (OP_PAD_UP | OP_PAD_RIGHT)
+        && (toPad.hold & (OP_PAD_DOWN | OP_PAD_LEFT)) != (OP_PAD_DOWN | OP_PAD_LEFT)
+        && (toPad.hold & (OP_PAD_RIGHT | OP_PAD_DOWN)) != (OP_PAD_RIGHT | OP_PAD_DOWN)) {
+        if (toPad.repeat == OP_PAD_UP) {
             window->cursor -= window->cols;
         }
-        if (toPad.repeat == 0x4000) {
+        if (toPad.repeat == OP_PAD_DOWN) {
             window->cursor += window->cols;
         }
-        if (toPad.repeat == 0x8000) {
+        if (toPad.repeat == OP_PAD_LEFT) {
             window->cursor--;
         }
-        if (toPad.repeat == 0x2000) {
+        if (toPad.repeat == OP_PAD_RIGHT) {
             window->cursor++;
         }
-        if (toPad.repeat == 0x1000 || toPad.repeat == 0x4000) {
+        if (toPad.repeat == OP_PAD_UP || toPad.repeat == OP_PAD_DOWN) {
             if (window->cursor < 0) {
                 window->cursor += window->cols;
             }
@@ -947,7 +948,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
                 }
             }
         }
-        if (toPad.repeat == 0x8000 || toPad.repeat == 0x2000) {
+        if (toPad.repeat == OP_PAD_LEFT || toPad.repeat == OP_PAD_RIGHT) {
             if (window->cursor < 0) {
                 window->cursor = 0;
             }
@@ -960,7 +961,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
     window->selectedItems[window->selectionIndex] = window->items[window->cursor];
     window->selectedRows[window->selectionIndex] = window->cursor;
 
-    if (toPad.trigger & 0x40) {
+    if (toPad.trigger & OP_PAD_CROSS) {
         if (window->selectionIndex > 0) {
             window->selectedItems[window->selectionIndex] = 0xFF;
             window->selectedRows[window->selectionIndex] = 0xFF;
@@ -980,7 +981,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *window)
         return;
     }
 
-    if (toPad.trigger & 0x20) {
+    if (toPad.trigger & OP_PAD_CIRCLE) {
         if (TOCheckBtlCommandUse(window->owner, window->selectedItems[window->selectionIndex]) < 0) {
             SndPlayClick(3);
             return;
@@ -1036,7 +1037,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *window)
         return;
     }
 
-    if (toPad.trigger & 0x40) {
+    if (toPad.trigger & OP_PAD_CROSS) {
         if (window->selectionIndex > 0) {
             window->selectedItems[window->selectionIndex] = 0xFF;
             window->selectedRows[window->selectionIndex] = 0xFF;
@@ -1056,7 +1057,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *window)
         return;
     }
 
-    if (toPad.trigger & 0x20) {
+    if (toPad.trigger & OP_PAD_CIRCLE) {
         if (TOCheckBtlCommandUse(window->owner, window->items[window->cursor]) < 0) {
             SndPlayClick(3);
             return;
@@ -1077,29 +1078,29 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *window)
         return;
     }
 
-    if (toPad.trigger & 4) {
+    if (toPad.trigger & OP_PAD_L1) {
         SndPlayClick(3);
         return;
     }
 
     previousCursor = window->cursor;
-    if ((toPad.hold & 0x9000) != 0x9000
-        && (toPad.hold & 0x3000) != 0x3000
-        && (toPad.hold & 0xC000) != 0xC000
-        && (toPad.hold & 0x6000) != 0x6000) {
-        if (toPad.repeat == 0x1000) {
+    if ((toPad.hold & (OP_PAD_UP | OP_PAD_LEFT)) != (OP_PAD_UP | OP_PAD_LEFT)
+        && (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT)) != (OP_PAD_UP | OP_PAD_RIGHT)
+        && (toPad.hold & (OP_PAD_DOWN | OP_PAD_LEFT)) != (OP_PAD_DOWN | OP_PAD_LEFT)
+        && (toPad.hold & (OP_PAD_RIGHT | OP_PAD_DOWN)) != (OP_PAD_RIGHT | OP_PAD_DOWN)) {
+        if (toPad.repeat == OP_PAD_UP) {
             window->cursor -= window->cols;
         }
-        if (toPad.repeat == 0x4000) {
+        if (toPad.repeat == OP_PAD_DOWN) {
             window->cursor += window->cols;
         }
-        if (toPad.repeat == 0x8000) {
+        if (toPad.repeat == OP_PAD_LEFT) {
             window->cursor--;
         }
-        if (toPad.repeat == 0x2000) {
+        if (toPad.repeat == OP_PAD_RIGHT) {
             window->cursor++;
         }
-        if (toPad.repeat == 0x1000 || toPad.repeat == 0x4000) {
+        if (toPad.repeat == OP_PAD_UP || toPad.repeat == OP_PAD_DOWN) {
             if (window->cursor < 0) {
                 window->cursor += window->cols;
             }
@@ -1111,7 +1112,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *window)
                 }
             }
         }
-        if (toPad.repeat == 0x8000 || toPad.repeat == 0x2000) {
+        if (toPad.repeat == OP_PAD_LEFT || toPad.repeat == OP_PAD_RIGHT) {
             if (window->cursor < 0) {
                 window->cursor = 0;
             }

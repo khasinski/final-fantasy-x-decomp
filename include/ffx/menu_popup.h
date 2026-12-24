@@ -69,10 +69,10 @@ void MenuWeapon_DrawRow(struct Task *t, int x, int y, int index, int mode);
 void MenuSummon_DrawGrowItemRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
-u8 *TOGetChangeMacroAddress(int a, u8 *b);
-int TOGetChangeMacroWordCount(int a, u8 *b);
+u8 *TOGetChangeMacroAddress(int id, u8 *code);
+int TOGetChangeMacroWordCount(int id, u8 *code);
 
-void TOSetMessageFunc(int i, int v);
+void TOSetMessageFunc(int id, int func);
 void TOGetControlPadStatus(int i);
 
 typedef struct BattleMessagePopup {
@@ -96,9 +96,9 @@ extern R4Ptrs g_TOMessageWindowBufB[8];
 extern MenuSlot g_TOWindowBufA[8];
 extern MenuSlot g_TOWindowBufB[8];
 void TOGetPadStatus(void);
-void TOStoreExeMessageWindowArea(int a);
-void TOSetExeWindowArea(int a);
-void TOSetExeMessageArea(int a);
+void TOStoreExeMessageWindowArea(int area);
+void TOSetExeWindowArea(int area);
+void TOSetExeMessageArea(int area);
 
 void TOMkpBtlWindowFrame(int x, int y, int w, int h);
 extern s16 g_TOBtlSummonPrimW;
