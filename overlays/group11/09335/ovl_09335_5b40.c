@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ffx/mdc_model.h"
+#include "ffx/types.h"
 
 #include "ovl_resident.h"
 typedef unsigned long u_long64;
@@ -51,15 +52,14 @@ typedef struct F3aCtx_09335_5b40 {
     void *ptrs[1];
 } F3aCtx_09335_5b40;
 
-void *opus_no_get(void *a0, void *a1, s32 a2);
+ScriptSub *opus_no_get(void *a0, void *a1, s32 a2);
 MdcHdr *opps_mdc_init(void *a0, void *a1, void *a2, void *a3, s32 a4);
 void opps_mdc_point4_init(void *a0, void *a1, void *a2, void *a3, void *a4);
 void *opus_local_get(void *a0, void *a1);
 void opus_rt_m_chara(void *dst, u32 a1, float f0, void *a2, void *a3, s32 a4);
 s32 opus_md_draw_band_nofog(void *a0, void *a1, void *a2, void *a3);
-struct T6_Blk;
 struct T6_BlkPool;
-struct T6_Blk *opus_osu_set(struct T6_BlkPool *p, void *arg, void *w, int key);
+ScriptSub *opus_osu_set(struct T6_BlkPool *p, void *arg, void *w, int key);
 void op_apply_m_w1(void *dst, void *a, void *b);
 void op_xyz_scale(void *dst, void *src, float f0);
 
@@ -72,7 +72,7 @@ u8 *opus_cmd_md_band_spawn_nofog(F3aCtx_09335_5b40 *ctx, u8 *cmd)
     F3aSub_09335_5b40 *sub = ctx->sub;
     u8 *p300 = ctx->m300;
     void *p0 = ctx->ptrs[sub->b1E];
-    u8 *obj;
+    ScriptSub *obj;
     MdcHdr *list;
     MdcModelEntry *ent;
 
@@ -85,18 +85,18 @@ u8 *opus_cmd_md_band_spawn_nofog(F3aCtx_09335_5b40 *ctx, u8 *cmd)
         u8 *sub90 = sub->m90;
         void *tmp;
 
-        obj = (u8 *)opus_no_get(p300, sub, *(s16 *)(cmd + 2));
+        obj = opus_no_get(p300, sub, *(s16 *)(cmd + 2));
         list = opps_mdc_init(work, ctx, p300, sub, *(s16 *)(cmd + 4));
         opps_mdc_point4_init(work, ctx, p300, sub, cmd + 4);
         pC0 = &ctx->mC0;
         p80 = &ctx->m80;
         work->b4D = 0;
-        *(volatile u8 *)&work->b4C = 0x80;
-        *(volatile u_long64 *)&work->u10 = 0;
-        work->u18 = *(volatile u32 *)(obj + 0xC8); /* DEBT(FAKE): volatile read steers load/store order */
-        *(volatile u32 *)&work->u1C = 0;
-        *(volatile u16 *)&sub->hA8 = 0;
-        *(volatile u16 *)&sub->hAA = 0;
+        work->b4C = 0x80;
+        work->u10 = 0;
+        work->u18 = obj->data.shadow.color;
+        work->u1C = 0;
+        sub->hA8 = 0;
+        sub->hAA = 0;
         tmp = opus_local_get(ctx, sub);
         op_mul_m(&m1, &ctx->m2C0, tmp);
         opus_rt_m_chara(&m2, sub->b18, 256.0f, sub->m30, sub90, ctx->b21E);
@@ -122,7 +122,7 @@ u8 *opus_cmd_md_band_spawn_nofog(F3aCtx_09335_5b40 *ctx, u8 *cmd)
             return cmd + 6;
         }
         if (sub->hA8 != 0) {
-            obj = (void *)opus_osu_set((struct T6_BlkPool *)p300, sub, cmd + *(s16 *)(cmd + 2), 1);
+            obj = opus_osu_set((struct T6_BlkPool *)p300, sub, cmd + *(s16 *)(cmd + 2), 1);
             if (obj != 0) {
                 u32 idx;
                 u8 *data;
@@ -137,9 +137,9 @@ u8 *opus_cmd_md_band_spawn_nofog(F3aCtx_09335_5b40 *ctx, u8 *cmd)
 
                 opus_rt_m_chara(ctx, sub->b18, 256.0f, sub->m30, sub->m90, ctx->b21E);
                 op_mul_m(ctx, ctx, ent->mat);
-                op_apply_m_w1(obj + 0x90, ctx, vert);
-                op_xyz_scale(obj + 0x40, obj + 0x90, 16.0f);
-                *(u32 *)(obj + 0x4C) = 0;
+                op_apply_m_w1(obj->pos, ctx, vert);
+                op_xyz_scale(&obj->params[1], obj->pos, 16.0f);
+                *(u32 *)&obj->params[1].w = 0;
             }
         }
         cmd += 6;
