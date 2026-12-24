@@ -248,6 +248,7 @@
     "syms": {
       "g_packet_buf_start": "0x01B0004C",
       "g_particle_prop_ops": "0x01B00050",
+      "g_effect_oef2": "0x01B00410",
       "g_caster_id": "0x01B00418",
       "g_target_ids": "0x01B00428",
       "g_root_mat": "0x01B005D0",

@@ -32,7 +32,7 @@
 | `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
 | `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
-Total: 195 in 24 functions.
+Total: 176 in 22 functions.
 
 ## Overlays
 
@@ -51,16 +51,12 @@ Total: 195 in 24 functions.
 | `group11/09208/ovl_09208_01b0c458.c` | `thors_hammer_caster_task` | 2 | label at 0x01b0c474 (mod 8 == 4) |
 | `group11/09208/ovl_09208_dfa0.c` | `thors_hammer_scene_task` | 8 | label at 0x01b0dff4 (mod 8 == 4); non-redispatch goto check3F stays DEBT(GOTO) |
 | `group11/09230/ovl_09230_27d8.c` | `blast_punch_scene_task` | 2 | forms A/B/C all differ (dist 785/773/779): hoisted &D_01B01780, &D_01B01160 and floats into extra saved regs ($19, $23, $f20-$f21) |
-| `group11/09245/ovl_09245_2c08.c` | `heave_delay_task` | 1 | forms A/B/C all differ (dist 36/36/36): hoisted constants 1, 10000, 90 into $7/$5/$6 before loop |
 | `group11/09245/ovl_09245_2e70.c` | `heave_launch_task` | 1 | label at 0x01b02ea4 (mod 8 == 4) |
 | `group11/09245/ovl_09245_3628.c` | `heave_scene_task` | 2 | forms A/B/C all differ (dist 679/679/691): hoisted &D_01B00A90, &D_01B013E0, &D_01B01120, &D_01B01380+48, $sp+16 and $f21-$f22 before loop |
 | `group11/09246/ovl_09246_24f8.c` | `tail_scene_task` | 1 | label at 0x01b02534 (mod 8 == 4) |
-| `group11/09247/ovl_09247_2698.c` | `meteor_decal_wait_task` | 1 | forms A/B/C all differ (dist 36/36/36): hoisted constants 1, 10000, 90 into $7/$5/$6 before loop |
 | `group11/09247/ovl_09247_29e8.c` | `meteor_rock_task` | 1 | label at 0x01b02a14 (mod 8 == 4) |
 | `group11/09251/ovl_09251_2a78.c` | `electrocute_scene_task` | 3 | label at 0x01b02ab4 (mod 8 == 4) |
-| `group11/09316/ovl_09316_2438.c` | `leaping_swing_delay_task` | 1 | forms A/B/C all differ (dist 36/36/36): hoisted constants 1, 10000, 90 into $7/$5/$6 before loop |
 | `group11/09316/ovl_09316_26a0.c` | `leaping_swing_scene_task` | 4 | forms A/B/C all differ (dist 523/523/535): hoisted %hi(D_01B00530) and floats into extra saved regs ($fp, $f21) before loop |
-| `group11/09317/ovl_09317_2ee8.c` | `double_reaper_delay_unlink_task` | 1 | forms A/B/C all differ (dist 36/36/36): hoisted constants 1, 10000, 90 into $7/$5/$6 before loop |
 | `group11/09317/ovl_09317_32e0.c` | `double_reaper_slash_task` | 4 | forms A/B/C all differ (dist 322/322/407): frame 304->320 (+s.s $f20) and hoisted &D_01B01270+32 before loop |
 | `group11/09317/ovl_09317_target_scene.c` | `double_reaper_scene_task` | 3 | forms A/B/C all differ (dist 963/963/1057): frame 288->304 and hoisted &D_01B011E0+144 into $23 before loop |
 | `group11/09341/ovl_09341_1b78.c` | `ego_chr_ovr_death_scene_task` | 3 | forms A/B/C all differ (dist 470/470/484): frame 240->288 (+s.s $f21-$f24) and hoisted &D_01B00A00, &D_01B00A60, 1, $sp+16 before loop |
@@ -129,4 +125,4 @@ Total: 195 in 24 functions.
 | `group11/09693/ovl_09693_b768.c` | `power_wave_side_beam_task` | 4 | label at 0x01B0B784 (mod 8 = 4) |
 | `group11/09693/ovl_09693_c098.c` | `power_wave_parented_scene_task` | 2 | label at 0x01B0C0D4 (mod 8 = 4) |
 
-Total: 228 in 90 functions.
+Total: 224 in 86 functions.

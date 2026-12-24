@@ -7,7 +7,6 @@ void leaping_swing_delay_task(EgoTaskCall *arg)
     LeapingSwingDelayWork *ctx = (LeapingSwingDelayWork *)arg->context;
     EgoListItm *m_end;
 
-top:
     switch (ctx->state) {
     case 0:
         ctx->timer = 0x5A;
@@ -18,7 +17,8 @@ top:
             break;
         }
         ctx->state = 10000;
-        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        leaping_swing_delay_task(arg);
+        return;
     case 10000:
         m_end = &arg->task->link;
         EgoListItm_unlink(&m_end);

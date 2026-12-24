@@ -35,7 +35,7 @@ extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
-    *dst = op_oef2_a_get(res, 6, idx);
+    *dst = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx);
 }
 
 static __inline__ void init_resources(int id, u8 **block1, u8 **block2,
@@ -61,7 +61,7 @@ int doom_effect_setup(int a0)
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     load_se(&g_sound_cue_0, g_effect_oef2, 0);
-    g_vibrate_bank = op_oef2_a_get(g_effect_oef2, 5, 0);
+    g_vibrate_bank = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
