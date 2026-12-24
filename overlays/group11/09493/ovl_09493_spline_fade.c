@@ -43,7 +43,7 @@ void energy_rain_uw_beams_task(void)
             if (beam->remaining == 0) {
                 P8PObj *burst = &beam->burst;
 
-                particle_mgr_start(&g_particle_mgr, burst, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
+                particle_mgr_start(&g_particle_mgr, burst, 2, (op_random(0.5f) + 1.0f) * 0.3f, 0, 0, 0);
                 burst->rot.f[1] = w->swimRotation.f[1];
                 copy_vec(&burst->trans, &beam->points[3]);
                 copy_vec(&beam->position, &beam->points[3]);

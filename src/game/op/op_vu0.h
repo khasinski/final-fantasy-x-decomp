@@ -269,7 +269,7 @@ static inline void OPUS_MOTION_INTEGRATE(void *p)
     vu0m_store((Vu0Vec *)(p) + 6, vu0_regs.vf[21] = vu0m_scalev(vu0_regs.vf[21], vu0_regs.vf[26].f[0], 4))
 #endif
 
-/* ---- random numbers (op_2B33F8.c) ----
+/* ---- random numbers (op_2B33F8.c, opp_vu0.h) ----
  * r = next number of the VU0 generator, in [1, 2). The value is r * 2 - 3 (signed, [-1, 1)) or r - 1 (unsigned, [0, 1)),
  * times range. The generator restarts from the bits of r - 1.8872: 23 bits, the exponent does not matter. */
 #if VU0_ASM
@@ -321,15 +321,19 @@ static inline void OPUS_MOTION_INTEGRATE(void *p)
         __asm__ volatile(OP_RAND_UNSIGNED_INSNS("qmtc2.ni %0, $vf30\n\t") : : "r"(_range.u) : "$3", "$5"); \
         __asm__ volatile(OP_RAND_FLOAT_RESULT_INSNS : "=r"(bits), "=f"(out)); \
     }
-/* The two shifts widen the 32-bit result to the whole register.
- * DEBT(REG): clobbers beyond the text: $2, and an early clobber the text does not need (op_irandom) */
+/* The two integer blocks are not volatile although they restart the generator, because only then do the bytes of
+ * oppAddRandomScale, opp_anmm_branch_random and opp_anmm_wait_random match: the compiler may join two equal calls in one basic block, so use them once per value.
+ * The two shifts widen the 32-bit result to the whole register.
+ * DEBT(REG): clobbers beyond the text: $2, and an early clobber the text does not need (op_irandom, opp_anmm_branch_random,
+ * oppAddRandomScale) */
 #define OP_RAND_INT(out, range) \
-    __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_SIGNED_INSNS("vitof0.xyzw $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
+    __asm__("qmtc2.ni %1, $vf30\n\t" OP_RAND_SIGNED_INSNS("vitof0.xyzw $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
                      "\n\tdsll32   %0, %0, 0\n\tdsra32   %0, %0, 0" \
                      : "=&r"(out) : "r"(range) : "$2", "$3", "$4", "$5")
-/* DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_seq, op_irandom_p) */
+/* DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_seq, op_irandom_p,
+ * opp_anmm_wait_random) */
 #define OP_RAND_INT_POSITIVE(out, range) \
-    __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_UNSIGNED_INSNS("vitof0.x $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
+    __asm__("qmtc2.ni %1, $vf30\n\t" OP_RAND_UNSIGNED_INSNS("vitof0.x $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
                      : "=&r"(out) : "r"(range) : "$2", "$3", "$4", "$5")
 #else
 static inline float vu0m_op_rand(int signedRange)
@@ -548,6 +552,23 @@ static inline void op_store_rgba_words(u_long128 *dst, u32 color)
 #else
 #define OP_TEX0_SET_BASES(tex0, tbp, cbp) \
     ((tex0) = ((tex0) & ~(0x3FFFULL << 37 | 0x3FFF)) | ((u64)(tbp) & 0x3FFF) | ((u64)(cbp) & 0x3FFF) << 37)
+#endif
+
+/* tex0 (a u64 variable) = a TEX0 with only the texture and palette base address, the low 14 bits of tbp and cbp: the last lines of
+ * OP_TEX0_SET_BASES with the same scratch registers. gcc could write each of these instructions; the evidence is that sister block and the
+ * register of the result, the first one that is free while both arguments still live, which C does not give. Only for
+ * op_md_tex0_change_tbp_cbp and op_md_tex0_change_limit_tbp_cbp. */
+#if VU0_ASM
+#define OP_TEX0_FROM_BASES(tex0, tbp, cbp) \
+    __asm__ volatile("andi   $2, %1, 0x3fff\n\t" \
+                     "andi   $3, %2, 0x3fff\n\t" \
+                     "dsll32 $3, $3, 5\n\t" \
+                     "or     %0, $2, $3" \
+                     : "=&r"(tex0) \
+                     : "r"(tbp), "r"(cbp) \
+                     : "$2", "$3")
+#else
+#define OP_TEX0_FROM_BASES(tex0, tbp, cbp) ((tex0) = ((u64)(tbp) & 0x3FFF) | ((u64)(cbp) & 0x3FFF) << 37)
 #endif
 
 /* group->tex0 = the 64-bit value v, stored as two words. hi is a scratch variable. */

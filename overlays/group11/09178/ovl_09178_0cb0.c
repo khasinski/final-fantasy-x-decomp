@@ -29,7 +29,7 @@ void drain_beam_launch_setup(BeamWork *work)
 
     effect_target_get_pos(work->target, p0, 5);
     effect_target_get_pos(-1, p1, 5);
-    particle_mgr_start(&g_ovl_mgr, &work->projectile, 0, 0, 16, particle_apply_damage, 0.06f);
+    particle_mgr_start(&g_ovl_mgr, &work->projectile, 0, 0.06f, 0, 16, particle_apply_damage);
     MMI_COPY_VEC_A3(work->projectile.trans.f, p0);
     work->projectile.rot.v.y = effect_target_get_yaw(0);
     work->projectile.param.chr = effect_target_get_chr_id(work->target);

@@ -24,7 +24,7 @@ void blitz_ace_uw_dash_start(void)
     BlitzAceWork *w = g_scene_work;
     P8PObj *dash = &w->particles[2];
 
-    particle_mgr_start(&g_particle_mgr, dash, 2, 0, 0, 0, 0.015f);
+    particle_mgr_start(&g_particle_mgr, dash, 2, 0.015f, 0, 0, 0);
     copy_vec(&dash->trans, &w->origin);
     dash->rot.f[1] = w->yaw;
     dash->trans.f[1] -= 0.5f;

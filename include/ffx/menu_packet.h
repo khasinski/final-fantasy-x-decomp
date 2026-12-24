@@ -3,6 +3,25 @@
 
 #include "common.h"
 #include "ffx/types.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
+
+/* Register lists of the menu: the primitive, then the corners. */
+#define MENU_REGS_LINE \
+    (GIF_REGS4(GIF_REG_PRIM, GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_RGBAQ) | (GIF_REGS2(GIF_REG_XYZ2, GIF_REG_NOP) << 16))
+#define MENU_REGS_SPRITE \
+    (GIF_REGS4(GIF_REG_PRIM, GIF_REG_UV, GIF_REG_XYZ2, GIF_REG_UV) | (GIF_REGS2(GIF_REG_XYZ2, GIF_REG_NOP) << 16))
+#define MENU_REGS_TRIANGLE \
+    (GIF_REGS4(GIF_REG_PRIM, GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_RGBAQ) | \
+     (GIF_REGS4(GIF_REG_XYZ2, GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_NOP) << 16))
+/* Four corners, each with a color. */
+#define MENU_REGS_QUAD \
+    (GIF_REGS4(GIF_REG_PRIM, GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_RGBAQ) | \
+     (GIF_REGS4(GIF_REG_XYZ2, GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_RGBAQ) << 16) | (GIF_REGS2(GIF_REG_XYZ2, GIF_REG_NOP) << 32))
+/* Two edges, each with a color. */
+#define MENU_REGS_BOX \
+    (GIF_REGS4(GIF_REG_PRIM, GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_XYZ2) | \
+     (GIF_REGS4(GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_XYZ2, GIF_REG_NOP) << 16))
 
 /* First quadword of a menu packet: DMA tag and two VIF codes, 0x10 bytes. */
 typedef struct TkDmaTag {
@@ -32,13 +51,13 @@ static inline void tkFinishPacket(void *packet, void *end)
 /* Texture filter (TEX1), then the texture (TEX0) and the colour (RGBAQ) of the next primitive. */
 static inline GsAdPacket *tkPutTex0(GsAdPacket *cur, u64 tex, u32 color)
 {
-    cur[0].data = 0x1000000000000001UL;
-    cur[0].reg = 0xE;
-    cur[1].data = 1;
-    cur[1].reg = 0x14;
+    cur[0].data = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
+    cur[0].reg = GIF_REG_AD;
+    cur[1].data = SCE_GS_SET_TEX1(1, 0, 0, 0, 0, 0, 0);
+    cur[1].reg = GS_REG_TEX1_1;
     cur += 2;
-    cur[0].data = 0x2400000000008001UL;
-    cur[0].reg = 0x16;
+    cur[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 2);
+    cur[0].reg = GIF_REGS2(GIF_REG_TEX0_1, GIF_REG_RGBAQ);
     cur[1].data = tex;
     cur[1].reg = color;
     cur += 2;

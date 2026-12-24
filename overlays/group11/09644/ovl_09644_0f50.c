@@ -4,7 +4,7 @@ extern float g_screen_offset_x;
 extern float g_screen_offset_y;
 
 extern void MsScreenOffset(float, float);
-extern void effect_task_run_group(int);
+extern int effect_task_run_group(int);
 
 int effect_run_camera_tasks(void)
 {

@@ -21,7 +21,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void animated_particle_pool_init(void *, int);
+extern void *animated_particle_pool_init(void *, int);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 extern void ovl_0c88(void);

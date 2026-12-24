@@ -54,7 +54,7 @@ void op_packet_add_ot_main(OpChain10 *, int, int, int);
 
 extern s8 g_OpsInitDrawDone;
 extern u8 g_OpEffectPacketBuf[];
-extern s32 g_OpGlobalPacketBufPtr;
+extern sptr g_OpGlobalPacketBufPtr;
 extern u8 g_OpInitUnitMatrices[];
 extern s16 g_OpLoopEndSyncH[3];
 extern DmaChannel *g_OpDmaVif0;

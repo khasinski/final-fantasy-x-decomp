@@ -13,7 +13,7 @@ extern P8PObj g_target_particle;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int effect_target_is_party(int);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -34,12 +34,12 @@ int soft_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     if (effect_target_is_party(0) == 1) {
         ctx = &g_target_particle;
-        particle_mgr_start(mgr, ctx, 0, 0, 20, effect_apply_damage_all, 0.06f);
+        particle_mgr_start(mgr, ctx, 0, 0.06f, 0, 20, effect_apply_damage_all);
         effect_target_get_pos(0, &ctx->trans.v.x, 1);
         ctx->trans.v.y -= 2.0f;
     } else {
         ctx = &g_target_particle;
-        particle_mgr_start(mgr, ctx, 0, 0, 20, effect_apply_damage_all, 0.06f);
+        particle_mgr_start(mgr, ctx, 0, 0.06f, 0, 20, effect_apply_damage_all);
         effect_target_get_pos(0, &ctx->trans.v.x, 4);
     }
     ctx->rot.v.x = -0.2617994f;

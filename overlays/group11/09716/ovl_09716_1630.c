@@ -3,14 +3,14 @@
 #include "common.h"
 #include "externs.h"
 
-extern int g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
 extern int g_caster_motion_seq_done;
 
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-extern int particle_mgr_update(void *, int);
+extern int particle_mgr_update(void *, void *);
 extern void boss_hsv_death_cleanup(void);
 extern void MsEffectTerminate(int);
 extern float effect_target_get_yaw(int);

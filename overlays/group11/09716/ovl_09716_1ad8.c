@@ -7,7 +7,7 @@
 extern void *g_caster_hsv_palette;
 
 extern P8PObj *particle_obj_pool_alloc(void);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void op_chara_hsv(struct Chr *, void *, int, int, int, int);
@@ -36,7 +36,7 @@ void boss_hsv_death_spawn_sparks1_step(EffectScript *script)
         p = particle_obj_pool_alloc();
         if (p != 0) {
             float f = op_random(0.2f);
-            particle_mgr_start(&g_particle_mgr, p, 1, 0, 0, 0, (f + 1.0f) * 0.3f);
+            particle_mgr_start(&g_particle_mgr, p, 1, (f + 1.0f) * 0.3f, 0, 0, 0);
             copy_vec(&p->trans, &work->position);
             p->rot.v.y = work->rotation.v.y;
             p->offset.v.x = op_random(30.0f) + 30.0f;
@@ -57,7 +57,7 @@ void boss_hsv_death_spawn_sparks0_step(EffectScript *script)
         p = particle_obj_pool_alloc();
         if (p != 0) {
             float f = op_random(0.2f);
-            particle_mgr_start(&g_particle_mgr, p, 0, 0, 0, 0, (f + 1.0f) * 0.3f);
+            particle_mgr_start(&g_particle_mgr, p, 0, (f + 1.0f) * 0.3f, 0, 0, 0);
             copy_vec(&p->trans, &work->position);
             p->rot.v.y = work->rotation.v.y;
             p->offset.v.x = op_random(30.0f) + 30.0f;

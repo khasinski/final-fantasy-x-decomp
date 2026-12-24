@@ -39,7 +39,7 @@ void energy_rain_explosion_start(void) {
     }
 
     obj = &w->particles[idx];
-    particle_mgr_start(&g_particle_mgr, obj, idx, 0, 0, 0, 0.3f);
+    particle_mgr_start(&g_particle_mgr, obj, idx, 0.3f, 0, 0, 0);
     obj->rot.f[1] = w->backflipRotation.f[1];
     copy_vec(&obj->trans, &w->center);
     obj->trans.f[1] -= 0.5f;

@@ -7,9 +7,8 @@
 - A, B and C are the loop forms that were compiled: A is `for (;;)` with `continue`, B has the common tail inside the loop, C has it after the
   loop. The numbers count the assembly lines that differ from the original.
 
-| File in src/game | Function | goto | Evidence | Jumps land | Tail call |
-|---|---|---|---|---|---|
-| `atel/atel_145938.c` | `Atel_BattleEndMovieStep` | 1 | label at 0x00147A48; A/B/C differ by 95/95/96 lines: constants moved out of the loop, frame 160 instead of 64 | 0x00147A48, 0 | none |
+| File in src/game | Function | goto | Evidence |
+|---|---|---|---|
 | `menu/tk/tk_22B9F8.c` | `TkMenuCtrlEquip` | 8 | label at 0x0022C4E4 (mod 8 = 4); self call 56 off, a step cannot keep its four tail calls | 0x0022C4E4, 4 | 4 |
 | `menu/tk/tk_22CE70.c` | `MenuSummon_GrowWindowCtrl` | 1 | label at 0x0022DB54 (mod 8 = 4); self call 377 off, a step with a tail call is not inlined | 0x0022DB54, 4 | 1 |
 | `menu/tk/tk_22CE70.c` | `TkMenuCtrlSummon` | 7 | label at 0x0022E934 (mod 8 = 4); self call 28 off, its two tail calls become `jal` | 0x0022E934, 4 | 2 |
@@ -33,17 +32,12 @@
 | `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
 | `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
-Total: 169 in 23 functions.
+Total: 168 in 22 functions.
 
 ## Overlays
 
-"Jumps land" is the address in the original where the jumps back arrive, and its remainder by 8. At 4 no loop starts there: the compiler aligns that
-place in a loop. The one exception: the jumps arrive at the load of the state itself, and the next label behind it is a multiple of 8. The load in front of
-the loop and the one at its end can then be one instruction, outside the alignment. "Tail call" counts the `j function` behind that place. One is enough to
-rule out every loop: the compiler makes no tail call inside a loop. Form D reads the state once in front of the loop and once at the end of each pass.
-
-| File in overlays | Function | goto | Evidence | Jumps land | Tail call |
-|---|---|---|---|---|---|
+| File in overlays | Function | goto | Evidence |
+|---|---|---|---|
 | `group11/09086/ovl_09086_effect_sequence.c` | `anima_summon_event_scene_task` | 2 | label at 0x01b06c9c (mod 8 == 4) | 0x01B06C9C, 4 | none |
 | `group11/09114/ovl_09114_d258.c` | `ixion_summon_scene_task` | 2 | label at 0x01b0d2d4 (mod 8 == 4); form D 1518 off | 0x01B0D2D4, 4 | none |
 | `group11/09115/ovl_09115_01b05698.c` | `aerospark_orbit_streams_task` | 2 | forms A/B/C all differ (dist 939/1041/1041): hoisted &D_01B00A88, $sp+16 and floats into extra saved regs ($23, $fp, $f21-$f23) | 0x01B056D8, 0 | none |

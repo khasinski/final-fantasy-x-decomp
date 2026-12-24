@@ -977,7 +977,7 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
                     curW += text[1] - 0xE0;
                 }
             } else {
-                if (*text == MESSAGE_SPACING) {
+                if (*text == MESSAGE_FONT) {
                     if (text[1] == 0x40 && padFlag == 0) {
                         padFlag = 1;
                     }

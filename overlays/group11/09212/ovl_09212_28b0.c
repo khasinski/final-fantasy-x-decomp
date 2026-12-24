@@ -10,7 +10,7 @@ void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void sceVu0UnitMatrix(void *a0);
 void sceVu0RotMatrixY(void *a0, void *a1, float a2);
 void sceVu0MulMatrix(void *a0, void *a1, void *a2);
-int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+int particle_mgr_start(void *a0, void *a1, int a2, float f0, int a3, int a4, void *a5);
 void particle_mgr_free(void *a0, void *a1);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
 void model_trail_init(ModelTrail *trail, TrailRes *resource);
@@ -60,7 +60,7 @@ void bahamut_summon_start_emblem_burst(void)
     u8 *s0 = g_scene_work;
     u8 *s1 = s0 + 0x4C0;
 
-    particle_mgr_start(g_particle_mgr, s1, 4, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, s1, 4, 0.8f, 0, 0, 0);
     {
         u8 *dst = s0 + 0x590;
         u8 *src = s0 + 0xAC0;
@@ -81,7 +81,7 @@ void bahamut_summon_start_ascent_burst(void)
     int i;
 
     particle_mgr_free(g_particle_mgr, s3 + 0x5F0);
-    particle_mgr_start(g_particle_mgr, s1, 3, 0, 0, 0, 0.8f);
+    particle_mgr_start(g_particle_mgr, s1, 3, 0.8f, 0, 0, 0);
     {
         u8 *dst = s3 + 0x460;
         MMI_COPY_VEC_A3(dst, s2);

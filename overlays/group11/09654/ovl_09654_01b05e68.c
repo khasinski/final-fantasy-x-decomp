@@ -9,7 +9,7 @@ void zanmato_screen_overlay_start(void)
     P8PObj *overlay = &g_scene->particles.objects[2];
     float scale = effect_camera_get_depth_scale() * 0.0005f;
 
-    particle_mgr_start(g_particle_mgr, overlay, 2, 0, 0, 0, scale);
+    particle_mgr_start(g_particle_mgr, overlay, 2, scale, 0, 0, 0);
     overlay->mode = 2;
     overlay->on_tick = zanmato_screen_overlay_sync_cam;
 }

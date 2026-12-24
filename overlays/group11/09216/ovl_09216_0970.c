@@ -48,7 +48,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern P8PObj *particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern P8PObj *particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern int particle_mgr_update(void *, void *);
 
 void stream_breath_main_task(P8Task *a0);
@@ -77,7 +77,7 @@ int stream_breath_scene_init(void)
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     ctx = &g_breath_particle;
-    obj = particle_mgr_start(mgr, ctx, 0.14f, 1, 16, 0, 0);
+    obj = particle_mgr_start(mgr, ctx, 1, 0.14f, 16, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v, 1);
     {
         float *scaleZ = &obj->scale.v.z;
@@ -141,7 +141,7 @@ void stream_breath_update_targets(void)
                 sceVu0AddVector(&tmp, &tmp, &e->originPos);
                 sceVu0SubVector(&diff, &tmp, &e->targetPos);
                 if ((float)sqrt((double)(diff.x * diff.x + diff.z * diff.z)) < e->distance * e->distance * 0.0018f) {
-                    particle_mgr_start(&g_particle_mgr, e, 0.1f, 0, 0, 0, particle_apply_damage);
+                    particle_mgr_start(&g_particle_mgr, e, 0, 0.1f, 0, 0, particle_apply_damage);
                     effect_target_get_pos(i, &e->obj.trans.v, 1);
                     e->obj.param.chr = effect_target_get_chr_id(i);
                     e->hit = 1;

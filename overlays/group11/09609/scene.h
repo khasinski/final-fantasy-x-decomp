@@ -25,7 +25,7 @@ extern P8PppMgr g_particle_mgr;
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(P8Task *);
 extern void effect_task_enqueue(P8Task *);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern int particle_mgr_free(P8PppMgr *, P8PObj *);
 
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, s32);

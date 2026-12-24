@@ -19,9 +19,9 @@ extern char g_msg_s3_time[];
 extern char g_msg_effect_terminate[];
 
 int effect_debug_log(char *, ...);
-void effect_debug_screen_print(char *, ...);
+int effect_debug_screen_print(char *, ...);
 void effect_debug_screen_locate(int, int);
-void timed_effect_ring_update(void *);
+int timed_effect_ring_update(void *);
 int timed_effect_ring_end_quiet(void *);
 
 int geosgano_effect_update(void)

@@ -43,7 +43,7 @@ int op_oef2_se_on(void *se, int pan, int volumeScale);
 int op_et_cue_busy_check(int id);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
-void Ch_ModelSetHide(void *chr, int index, int hide);
+s8 Ch_ModelSetHide(void *chr, int index, int hide);
 
 void vec3_from_yaw_len(float *out, int angle, float len)
 {

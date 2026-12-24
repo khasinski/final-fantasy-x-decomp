@@ -11,7 +11,7 @@ extern u8 g_impact_sound_cmds[];
 extern int g_limit_mode;
 extern void shooting_star_eject_flight_task(P8Task *);
 
-void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 void effect_sound_seq_init(void *g, void *resource, void *commands);
 int effect_apply_damage(int, int);
 void effect_target_set_visible_appear(int, int);
@@ -32,7 +32,7 @@ void shooting_star_impact_start(void)
     u8 *attachment;
     ColorTrack *color;
 
-    particle_mgr_start(&g_particle_mgr, &w->object, 0, 0, 0, 0, 0.35f);
+    particle_mgr_start(&g_particle_mgr, &w->object, 0, 0.35f, 0, 0, 0);
     copy_vec(w->object.trans.f, w->target);
     w->object.trans.f[1] = w->origin[1] - 10.0f;
     w->object.offset.f[2] = 8.0f;

@@ -15,7 +15,7 @@ extern void *effect_target_get_handle(int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern void effect_target_set_pos(int, void *);
-extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_color_flash_start(ColorTrack *, int);
 
@@ -75,7 +75,7 @@ void spiral_cut_uw_impact_start(void)
         soundCmds = g_impact_miss_sound_cmds;
     }
     obj = &w->particles[idx];
-    particle_mgr_start(&g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
+    particle_mgr_start(&g_mgr, obj, idx, 0.15f, 0, 2, effect_apply_damage_all);
     effect_target_get_pos(0, &obj->trans, 4);
     obj->rot.f[1] = w->yaw;
     effect_sound_seq_init(&w->hitSound, g_res_data, soundCmds);

@@ -345,7 +345,7 @@ void yiObjReadCallback(CdReadRequest *req)
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
-    EE_PROTO(int (*)(int), TkRestartSyncH)(5); /* an int result is reserved here; overlays declare it void */
+    TkRestartSyncH(5);
     if (!(e < 8)) {
         BREAK();
     }

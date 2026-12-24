@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 extern int g_motion_ready;
-extern int g_ppp_packet_buf;
+extern void *g_ppp_packet_buf;
 extern int g_effect_id;
 extern struct PtrHolder8 *g_reaper_sound_cue;
 extern u8 g_particle_heap_mgr;
@@ -14,7 +14,7 @@ extern void *g_PppCurrentHeapMgr;
 extern u8 g_pppCameraMatrix;
 extern u8 g_pppScreenMatrix;
 extern int g_pppUpdatePaused;
-extern int g_pppPacketPtr;
+extern void *g_pppPacketPtr;
 
 extern int timed_effect_ring_update(void *);
 

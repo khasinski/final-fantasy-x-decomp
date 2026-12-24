@@ -42,11 +42,11 @@ void razzia_lance_trail_task(EgoTaskCall *call)
     EgoFloat4 *history;
     ShapeAnimation *shape;
     int index;
-    int copies;
-    int stop;
+    int spritesLeft;
+    int oldest;                 /* the walk ends here */
     unsigned int seed;
-    int first;
-    float opacity, scale, spacing, remaining, distance, length;
+    int newest;                 /* the sample of this frame; the history runs backwards */
+    float opacity, scale, spacing, along, segmentLeft, segmentLength;
 
     work.visit.cur = &trail->source->node;
     work.visit.mark = g_ego_visit_mark;
@@ -75,15 +75,16 @@ retry:
         }
         index = trail->samples % 16;
         index = 15 - index;
-        first = index;
+        newest = index;
         sceVu0CopyVector(&trail->history[index], &trail->source->mA0[3]);
         if (++trail->samples < 2)
             break;
         {
             int duration, frameCount;
             unsigned int clock;
-            float fade = 0.003968254f;
-            copies = 64;
+            float shrink = 0.003968254f;    /* from 0.3 to 0.05 in 63 steps */
+            /* 64 sprites from the newest sample backwards, each a little smaller, closer and darker than the one before. */
+            spritesLeft = 64;
             work.color[0] = 128;
             seed = 0;
             work.color[1] = 110;
@@ -110,20 +111,20 @@ retry:
             work.basis[1][1] *= 0.2f;
             work.basis[2][2] *= 0.2f;
             sceVu0UnitMatrix(work.matrix);
-            stop = trail->samples < 17 ? 0 : first;
+            oldest = trail->samples < 17 ? 0 : newest;
             sceVu0CopyVector(work.current, &history[index]);
             index++;
             sceVu0CopyVector(work.previous, work.current);
-            if (first == 15)
+            if (newest == 15)
                 index = 0;
             sceVu0CopyVector(work.next, &history[index]);
             sceVu0SubVector(work.difference, work.next, work.previous);
-            distance = KeVu0VecLen(work.difference);
+            segmentLeft = KeVu0VecLen(work.difference);
             clock = trail->ticks;
             duration = shape->frames[0].duration;
             frameCount = shape->packetCount;
-            length = distance;
-            remaining = spacing = scale;
+            segmentLength = segmentLeft;
+            along = spacing = scale;
             for (;;) {
                 unsigned int frame;
                 u8 *image;
@@ -140,19 +141,19 @@ retry:
                 VU0_MUL_MATRIX(work.matrix, g_ego_screen_mtx, work.matrix);
                 work.draw.packet = g_ego_packet_ptr;
                 g_ego_packet_ptr = op_shape_draw(image, &work.draw);
-                if (--copies == 0)
+                if (--spritesLeft == 0)
                     goto endTrail; /* DEBT(GOTO): a `return` in total_annihilation_orb_trail_task (09431) */
                 VU0_KE_SUB_XYZW(work.color, work.color, work.colorStep);
-                spacing -= fade;
-                scale -= fade;
+                spacing -= shrink;
+                scale -= shrink;
                 if (spacing <= 0)
                     goto endTrail; /* DEBT(GOTO): a `return` in total_annihilation_orb_trail_task (09431) */
                 for (;;) {
-                    if (spacing <= distance) {
-                        VU0_KE_SCALE_XYZW(work.current, work.difference, remaining / length);
+                    if (spacing <= segmentLeft) {
+                        VU0_KE_SCALE_XYZW(work.current, work.difference, along / segmentLength);
                         VU0_KE_ADD_XYZW(work.current, work.previous, work.current);
-                        remaining += spacing;
-                        distance -= spacing;
+                        along += spacing;
+                        segmentLeft -= spacing;
                         break;
                     }
                     {
@@ -161,14 +162,14 @@ retry:
                         if (previousIndex == 15)
                             index = 0;
                     }
-                    if (index == stop)
+                    if (index == oldest)
                         goto endTrail; /* DEBT(GOTO): a `return` in total_annihilation_orb_trail_task (09431) */
                     VU0_KE_COPY_XYZW(work.previous, work.next);
                     VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(EgoFloat4) + (uptr)history));
                     VU0_KE_SUB_XYZW(work.difference, work.next, work.previous);
-                    remaining -= length;
-                    length = VU0_KE_LENGTH_XYZ(work.difference);
-                    distance += length;
+                    along -= segmentLength;
+                    segmentLength = VU0_KE_LENGTH_XYZ(work.difference);
+                    segmentLeft += segmentLength;
                 }
             }
         }

@@ -28,7 +28,7 @@ extern HazeScene *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 extern Oef2Hdr g_effect_oef2_data;
 
-P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 void effect_task_free(P8Task *);

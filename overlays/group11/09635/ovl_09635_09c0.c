@@ -8,10 +8,10 @@ extern void *g_overlay_header[];
 extern int g_effect_id;
 extern int g_ready_sent;
 
-void effect_run_camera_tasks(void);
-void effect_run_update_tasks(void);
+int effect_run_camera_tasks(void);
+int effect_run_update_tasks(void);
 int hellbiter_load_head_chr_poll(void);
-void hellbiter_scene_init(void);
+int hellbiter_scene_init(void);
 
 int hellbiter_ready_poll(void)
 {

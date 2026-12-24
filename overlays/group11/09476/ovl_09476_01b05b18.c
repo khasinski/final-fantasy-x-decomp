@@ -1,9 +1,11 @@
+/* Natural cubic splines through n points. The parameter t runs from 0 to 1 along the length of the straight lines between the
+ * points. z holds one sixth of the second derivative at every point; it comes from a tridiagonal system. */
 #include "p9_overlay.h"
 
-void cubic_spline_1d_solve(float (*pts)[4], float *t, float *z, float *h, float *d, int axis, int n);
+void cubic_spline_1d_solve(float (*pts)[4], float *t, float *z, float *step, float *diagonal, int axis, int n);
 float cubic_spline_1d_eval(float u, float (*pts)[4], float *t, float *z, int axis, int n);
 
-void cubic_spline_3d_init(float *work, float (*pts)[4], float *t, float *bx, float *by, float *bz, int n)
+void cubic_spline_3d_init(float *work, float (*pts)[4], float *t, float *zx, float *zy, float *zz, int n)
 {
     int i;
 
@@ -12,8 +14,8 @@ void cubic_spline_3d_init(float *work, float (*pts)[4], float *t, float *bx, flo
         float dx = pts[i][0] - pts[i - 1][0];
         float dy = pts[i][1] - pts[i - 1][1];
         float dz = pts[i][2] - pts[i - 1][2];
-        double prev = t[i - 1];
-        t[i] = prev + sqrt((double)(dx * dx + dy * dy + dz * dz));
+        double before = t[i - 1];
+        t[i] = before + sqrt((double)(dx * dx + dy * dy + dz * dz));
     }
     {
         float total = t[n - 1];
@@ -21,65 +23,65 @@ void cubic_spline_3d_init(float *work, float (*pts)[4], float *t, float *bx, flo
             t[i] /= total;
         }
     }
-    cubic_spline_1d_solve(pts, t, bx, work, work + n, 0, n);
-    cubic_spline_1d_solve(pts, t, by, work, work + n, 1, n);
-    cubic_spline_1d_solve(pts, t, bz, work, work + n, 2, n);
+    cubic_spline_1d_solve(pts, t, zx, work, work + n, 0, n);
+    cubic_spline_1d_solve(pts, t, zy, work, work + n, 1, n);
+    cubic_spline_1d_solve(pts, t, zz, work, work + n, 2, n);
 }
 
-void cubic_spline_3d_eval(EffectVec *out, EffectVec *pts, float *t, float *bx, float *by, float *bz, int n, float u)
+void cubic_spline_3d_eval(EffectVec *out, EffectVec *pts, float *t, float *zx, float *zy, float *zz, int n, float u)
 {
-    out->x = cubic_spline_1d_eval(u, (float (*)[4])pts, t, bx, 0, n);
-    out->y = cubic_spline_1d_eval(u, (float (*)[4])pts, t, by, 1, n);
-    out->z = cubic_spline_1d_eval(u, (float (*)[4])pts, t, bz, 2, n);
+    out->x = cubic_spline_1d_eval(u, (float (*)[4])pts, t, zx, 0, n);
+    out->y = cubic_spline_1d_eval(u, (float (*)[4])pts, t, zy, 1, n);
+    out->z = cubic_spline_1d_eval(u, (float (*)[4])pts, t, zz, 2, n);
     out->w = 1.0f;
 }
 
-void cubic_spline_1d_solve(float (*pts)[4], float *t, float *z, float *h, float *d, int axis, int n)
+void cubic_spline_1d_solve(float (*pts)[4], float *t, float *z, float *step, float *diagonal, int axis, int n)
 {
     int i;
-    int m = n - 1;
+    int last = n - 1;
 
     z[0] = 0.0f;
-    z[m] = 0.0f;
-    for (i = 0; i < m; i++) {
-        h[i] = t[i + 1] - t[i];
-        d[i + 1] = (pts[i + 1][axis] - pts[i][axis]) / h[i];
+    z[last] = 0.0f;
+    for (i = 0; i < last; i++) {        /* diagonal holds the slopes until the elimination replaces them */
+        step[i] = t[i + 1] - t[i];
+        diagonal[i + 1] = (pts[i + 1][axis] - pts[i][axis]) / step[i];
     }
-    z[1] = d[2] - d[1];
-    d[1] = 2.0f * (t[2] - t[0]);
+    z[1] = diagonal[2] - diagonal[1];
+    diagonal[1] = 2.0f * (t[2] - t[0]);
     for (i = 1; i < n - 2; i++) {
-        float r = h[i] / d[i];
-        z[i + 1] = d[i + 2] - d[i + 1] - z[i] * r;
-        d[i + 1] = 2.0f * (t[i + 2] - t[i]) - h[i] * r;
+        float factor = step[i] / diagonal[i];
+        z[i + 1] = diagonal[i + 2] - diagonal[i + 1] - z[i] * factor;
+        diagonal[i + 1] = 2.0f * (t[i + 2] - t[i]) - step[i] * factor;
     }
-    z[m - 1] -= h[m - 1] * z[m];
+    z[last - 1] -= step[last - 1] * z[last];
     for (i = n - 2; i > 0; i--) {
-        z[i] = (z[i] - h[i] * z[i + 1]) / d[i];
+        z[i] = (z[i] - step[i] * z[i + 1]) / diagonal[i];
     }
 }
 
 float cubic_spline_1d_eval(float u, float (*pts)[4], float *t, float *z, int axis, int n)
 {
     int i;
-    int j;
-    int k;
-    float h;
-    float d;
+    int high;
+    int middle;
+    float step;
+    float offset;
 
     i = 0;
-    j = n - 1;
-    while (i < j) {
-        k = (i + j) / 2;
-        if (t[k] < u) {
-            i = k + 1;
+    high = n - 1;
+    while (i < high) {
+        middle = (i + high) / 2;
+        if (t[middle] < u) {
+            i = middle + 1;
         } else {
-            j = k;
+            high = middle;
         }
     }
     if (i > 0) {
         i--;
     }
-    h = t[i + 1] - t[i];
-    d = u - t[i];
-    return (((z[i + 1] - z[i]) * d / h + z[i] * 3.0f) * d + ((pts[i + 1][axis] - pts[i][axis]) / h - (z[i] * 2.0f + z[i + 1]) * h)) * d + pts[i][axis];
+    step = t[i + 1] - t[i];
+    offset = u - t[i];
+    return (((z[i + 1] - z[i]) * offset / step + z[i] * 3.0f) * offset + ((pts[i + 1][axis] - pts[i][axis]) / step - (z[i] * 2.0f + z[i + 1]) * step)) * offset + pts[i][axis];
 }

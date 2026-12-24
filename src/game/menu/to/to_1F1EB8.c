@@ -11,6 +11,7 @@
 #include "ffx/menu_layout.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
+#include "ffx/menu_screens.h"
 
 int TOMkpPlainDrawRegs(void)
 {
@@ -112,7 +113,7 @@ void TOMkpSetEnvWindowSheet(void)
 
 void TOMkpHandCursorResetScissor(int x, int y, int hidden)
 {
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     if (hidden == 0) {
         TOMkpShapeXY(0x2D, x, y);
     }
@@ -173,8 +174,8 @@ void TODrawPolyG4A(R4Quad *quad)
     GIF_AD(SCE_GIF_SET_TAG(4, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND, 0, 2), 0x41);
     for (i = 0; i < 4; i++) {
         TOGsWords4(quad->r[i], quad->g[i], quad->b[i], quad->a[i]);
-        GIF_CUR()->ui32[0] = (quad->x[i] + 0x700) << 4;
-        GIF_CUR()->ui32[1] = (quad->y[i] + 0x730) << 4;
+        GIF_CUR()->ui32[0] = (quad->x[i] + MENU_ORIGIN_X) << 4;
+        GIF_CUR()->ui32[1] = (quad->y[i] + MENU_ORIGIN_Y) << 4;
         GIF_CUR()->ui32[2] = 0x4000;
         GIF_CUR()->ui32[3] = 0;
         GIF_NEXT();
@@ -186,7 +187,7 @@ void TOMakePktBarCaps(int x, int y, int w)
 {
     GIF_AD_TAG(5);
     GIF_AD(0, GS_REG_TEXFLUSH);
-    GIF_AD(SCE_GS_SET_SCISSOR(0, 0x1FF, 0, 0x19F), GS_REG_SCISSOR_1);
+    GIF_AD(SCE_GS_SET_SCISSOR(0, MENU_SCREEN_W - 1, 0, MENU_SCREEN_H - 1), GS_REG_SCISSOR_1);
     GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
     GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_BTL_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_BTL_MENU, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
@@ -219,7 +220,7 @@ void TOMakePktBarCapsRGBA(int x, int y, int w, int r, int g, int b, int a)
 {
     GIF_AD_TAG(5);
     GIF_AD(0, GS_REG_TEXFLUSH);
-    GIF_AD(SCE_GS_SET_SCISSOR(0, 0x1FF, 0, 0x19F), GS_REG_SCISSOR_1);
+    GIF_AD(SCE_GS_SET_SCISSOR(0, MENU_SCREEN_W - 1, 0, MENU_SCREEN_H - 1), GS_REG_SCISSOR_1);
     GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
     GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_BTL_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_BTL_MENU, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);

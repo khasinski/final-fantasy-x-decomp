@@ -7,7 +7,7 @@
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_vault_motion_cmds[];
 
-int effect_target_get_handle(int idx);
+void *effect_target_get_handle(int idx);
 int op_et_weapon_afterimage(int key, int, int, int, int, int, int);
 void effect_target_make_scale_rot_mtx(int id, void *m, void *rot);
 void effect_target_set_org_mtx(int idx, void *m);
@@ -27,7 +27,7 @@ void energy_rain_dash_start(void)
     P8Vec *origin = &w->origin;
     P8Mtx *matrix;
 
-    particle_mgr_start(&g_particle_mgr, dash, 7, 0, 0, 0, 0.15f);
+    particle_mgr_start(&g_particle_mgr, dash, 7, 0.15f, 0, 0, 0);
     copy_vec(&w->particles[7].trans, origin);
     matrix = &w->casterMatrix;
     dash->rot.f[1] = w->yaw;

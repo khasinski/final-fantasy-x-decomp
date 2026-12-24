@@ -1580,7 +1580,7 @@ void BtlEnd_InitState(int kind)
 {
     switch ((u8)kind) {
     default:
-        EE_PROTO(int (*)(s32), AtelSetBattleEndKeepRecoverType)(kind);
+        AtelSetBattleEndKeepRecoverType(kind);
         g_TkBtlEndState = BTLEND_FANFARE;
         break;
     case 1:

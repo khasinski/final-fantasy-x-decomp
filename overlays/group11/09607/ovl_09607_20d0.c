@@ -5,7 +5,7 @@
 extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;
 
-extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 void hellfire_darken_focus_start(void)
@@ -52,7 +52,7 @@ void hellfire_ifrit_dive_init(void)
 void hellfire_front_flame_start(void)
 {
     ParticleScene9607 *w = g_scene_work;
-    particle_mgr_start(g_particle_mgr, &w->startModel, 0, 0, 0, 0, 0.12f);
+    particle_mgr_start(g_particle_mgr, &w->startModel, 0, 0.12f, 0, 0, 0);
     MMI_COPY_VEC_A3(w->startModel.position, w->start);
     w->startModel.heading = w->heading;
     w->startModel.position[1] -= 1.0f;

@@ -715,7 +715,7 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
     s32 i;
     OpShapePacket *model;
     register u32 id __asm__("$8"); /* DEBT(REG): character id of case 5; case 4 loads a constant that nothing reads into it */
-    register s64 paused __asm__("$12"); /* DEBT(REG): the update flag in t4 behind the matrix block. 64 bits: a 32-bit zero is stored again below */
+    s64 paused; /* 64 bits: a 32-bit zero is stored again below */
 
     sub = th->sub;
     list = sub->a8.animations;

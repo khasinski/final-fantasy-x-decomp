@@ -13,6 +13,8 @@
 #include "ffx/globals.h"
 #include "ffx/gs_psm.h"
 #include "ffx/op_pad.h"
+#include "ffx/menu_screens.h"
+#include "ffx/btl_menu_window.h"
 
 void TOMkpBtlRatioNumber(float value, int x, int y, u32 color);
 void TOBtlSetInfoWinMes(int chr);
@@ -62,13 +64,13 @@ void TOBtlDrawInfoWin(int chr, int x, int y)
                 h += 0x18;
             }
         }
-        TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+        TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
         TOMkpBtlWindowFrame(x, y, 0xA9, h);
         TOMkpShapeXY(0x1AA, x + 0x24, y);
         rowY = y + 3;
         rowX = x + 3;
         hpY = rowY + 2;
-        TOMkpShapeXY(0xE9, rowX + 2, hpY);
+        TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_HP), rowX + 2, hpY);
         TOMkpValueFont3d80(MsGetRamChrHP(chr), rowX + 0x54, hpY, 0);
         TOMkpFont3d80String(g_TOBtlValueSlashStr, rowX + 0x5A, hpY);
         TOMkpValueFont3d80(MsGetRamChrHPmax(chr), rowX + 0xA0, hpY, 0);
@@ -208,7 +210,7 @@ void TOBtlDrawInfoWinMes(int unusedChr)
                 TOMkpBaseMesFontPlain(g_TOBtlInfoWinMesPopups[i].text, g_TOBtlInfoWinMesPopups[i].x, g_TOBtlInfoWinMesPopups[i].y);
             }
         }
-        TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+        TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     }
 }
 
@@ -551,14 +553,14 @@ void _TOBtlDrawLibraLeft(s32 x, s32 y)
     partX = x + g_TOBtlLibraHpX;
     partY = y + g_TOBtlLibraHpY;
     TODrawBoxXYWHC2(partX, partY, 0x9D, 0xE, 0x42000000, 0x42000000);
-    TOMkpShapeXY(0xE9, partX, partY);
+    TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_HP), partX, partY);
     valueY = partY + 1;
     TOMkpValueFont3d80(MsGetRamChrHP(g_TOBtlLibraState.info.character), partX + 0x50, valueY, 0);
     TOMkpFont3d80String(g_TOBtlValueSlashStr, partX + 0x55, valueY);
     TOMkpValueFont3d80(MsGetRamChrHPmax(g_TOBtlLibraState.info.character), partX + 0x9B, valueY, 0);
-    TOMkpShapeXY(0x1F8, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F8X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F8Y);
+    TOMkpShapeXY(MENU_SHAPE_LIBRA_STRENGTH, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F8X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F8Y);
     TOMkpValueFontMClutRight(MsGetRamChrStr(g_TOBtlLibraState.info.character), x + g_TOBtlLibraStrValueX, y + g_TOBtlLibraStrValueY, 0);
-    TOMkpShapeXY(0x1F9, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F9X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F9Y);
+    TOMkpShapeXY(MENU_SHAPE_LIBRA_MAGIC, g_TOBtlLibraWinRectX + g_TOBtlLibraShape1F9X, g_TOBtlLibraWinRectY + g_TOBtlLibraShape1F9Y);
     TOMkpValueFontMClutRight(MsGetRamChrMag(g_TOBtlLibraState.info.character), x + g_TOBtlLibraMagValueX, y + g_TOBtlLibraMagValueY, 0);
     partX = x + g_TOBtlLibraElementX;
     partY = y + g_TOBtlLibraElementY;
@@ -820,7 +822,7 @@ void TOBtlDrawAuronLimitWindow(void)
         }
         text = MsGetRomBtlText(0x3011, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
-        TOMkpBaseMesFont(text, (0x200 - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
+        TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
         break;
     }
 }
@@ -989,7 +991,7 @@ void TOBtlDrawTidusLimitWindow(void)
         TOMkpShapeXY(0x1DD, g_TOBtlTidusLimitWin.cursorX, g_TOBtlTidusLimitWin.y);
         text = MsGetRomBtlText(0x3010, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
-        TOMkpBaseMesFont(text, (0x200 - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
+        TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
         break;
     }
 }
@@ -1171,7 +1173,7 @@ void TOBtlDrawLuluLimitWindow(void)
         TOMkpShapeThreePartBar(g_TOBtlLuluLimitWin.x, g_TOBtlLuluLimitWin.y, g_TOBtlLuluLimitWin.width);
         text = MsGetRomBtlText(0x3012, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
-        TOMkpBaseMesFont(text, (0x200 - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
+        TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
         break;
     }
 }
@@ -1262,7 +1264,7 @@ void TOBtlDrawWakkaLimitWindow(void)
         if (TOSeqGetSceneStatus(2, g_TOBtlWakkaLimitSeqBwakk) == 3) {
             text = MsGetRomBtlText(0x3013, 0);
             _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
-            TOMkpBaseMesFont(text, (0x200 - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
+            TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
         }
         TOClosePktbuff();
         TODrawKick();
@@ -1344,7 +1346,7 @@ void TOBtlInitStatusWin(void)
     int i;
 
     memset(g_TOBtlStatusWinEnt, 0, sizeof(g_TOBtlStatusWinEnt));
-    ids = TOGetSaveWindow(0, 0x12, &count);
+    ids = TOGetSaveWindow(0, BTL_WINDOW_STATUS, &count);
     for (i = 0; i < 3; i++) {
         g_TOBtlStatusWinChrIds[i] = ids[i];
     }
@@ -1396,7 +1398,7 @@ void TOBtlCtrlStatusWin(void)
         }
     }
 
-    ids = TOGetSaveWindow(0, 0x12, &count);
+    ids = TOGetSaveWindow(0, BTL_WINDOW_STATUS, &count);
     if (memcmp(ids, g_TOBtlStatusWinChrIds, 6) != 0) {
         TOBtlInitStatusWin();
     }
@@ -1468,7 +1470,7 @@ void TOBtlDrawStatusLimitGauge(int fillW, int x, int y);
 /* Mark behind a row: a bar with a light upper and a dark lower edge, both fade in over the first 50 pixels */
 #define DRAW_ROW_MARK(x, y, width, color) \
     { \
-        TOMkpShapePair(0x199, 0x19A, x, y, width, color[0], color[1]); \
+        TOMkpShapePair(MENU_SHAPE_STATUS_MARK, MENU_SHAPE_STATUS_MARK_BAR, x, y, width, color[0], color[1]); \
         ToMakeBtlEasyEdgeFontChrName(x, y, x + 0x32, y, 0x00808080, 0x80A0A0A0); \
         ToMakeBtlEasyEdgeFontChrName(x + 0x32, y, x + 0x32 + width, y, 0x80A0A0A0, 0x80A0A0A0); \
         ToMakeBtlEasyEdgeFontChrName(x, y + 0x13, x + 0x32, y + 0x13, 0x00808080, 0x80000000); \
@@ -1506,7 +1508,7 @@ void TOBtlDrawStatusWin(void)
     s16 width;
     int i;
 
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     for (i = 0; i < 3; i++) {
         if (g_TOBtlStatusWinChrIds[i] != 0xFF) {
             pos[0] = g_TOBtlStatusWinX;
@@ -1549,9 +1551,9 @@ void TOBtlDrawStatusWin(void)
                     DRAW_ROW_MARK(pos[0], pos[1], width, activeColor);
                 }
                 DRAW_ROW_NAME(i, namePos[0], namePos[1]);
-                TOMkpShapeXY(0xE9, hpIconPos[0], hpIconPos[1]);
+                TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_HP), hpIconPos[0], hpIconPos[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
-                TOMkpShapeXY(0xEA, mpIconPos[0], mpIconPos[1]);
+                TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_MP), mpIconPos[0], mpIconPos[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, mpValuePos[0], mpValuePos[1], g_TOBtlStatusWinEnt[i].mp_color);
                 TOBtlDrawStatusLimitGauge(g_TOBtlStatusWinEnt[i].lim_disp, gaugeFrameRect[0], gaugeFrameRect[1]);
                 break;
@@ -1560,7 +1562,7 @@ void TOBtlDrawStatusWin(void)
                     DRAW_ROW_MARK(pos[0], pos[1], width, targetColor);
                 }
                 DRAW_ROW_NAME(i, namePos[0], namePos[1]);
-                TOMkpShapeXY(0xE9, hpIconPos[0], hpIconPos[1]);
+                TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_HP), hpIconPos[0], hpIconPos[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 TOMkpEasyStrFontM(g_TOBtlValueSlashStr, hpValuePos[0] + 8, hpValuePos[1]);
                 EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]), mpValuePos[0], mpValuePos[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].hp_color)); /* bug of the original: no colour */
@@ -1570,7 +1572,7 @@ void TOBtlDrawStatusWin(void)
                     DRAW_ROW_MARK(pos[0], pos[1], width, targetColor);
                 }
                 DRAW_ROW_NAME(i, namePos[0], namePos[1]);
-                TOMkpShapeXY(0xEA, hpIconPos[0], hpIconPos[1]);
+                TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_MP), hpIconPos[0], hpIconPos[1]);
                 TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
                 TOMkpEasyStrFontM(g_TOBtlValueSlashStr, hpValuePos[0] + 8, hpValuePos[1]);
                 EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrMPmax(g_TOBtlStatusWinChrIds[i]), mpValuePos[0], mpValuePos[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].hp_color)); /* bug of the original: no colour */

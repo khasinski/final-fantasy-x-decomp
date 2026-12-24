@@ -37,7 +37,7 @@ extern void effect_se_play(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern void *particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
@@ -69,24 +69,24 @@ int sin_death_scene_init(void)
     yaw = effect_target_get_yaw(-1);
 
     ctx = &g_caster_particles[2];
-    particle_mgr_start(mgr, ctx, 0.4f, 2, 0, 0, 0);
+    particle_mgr_start(mgr, ctx, 2, 0.4f, 0, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &pos);
     ctx->rot.v.y = yaw;
     ctx->offset.v.z = -14.0f;
 
     ctx = &g_caster_particles[0];
-    particle_mgr_start(mgr, ctx, 0.4f, 0, 30, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 0.4f, 30, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &pos);
     ctx->rot.v.y = yaw;
 
     ctx = &g_caster_particles[3];
-    particle_mgr_start(mgr, ctx, 1.5f, 3, 150, 0, 0);
+    particle_mgr_start(mgr, ctx, 3, 1.5f, 150, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &pos);
     ctx->rot.v.y = yaw;
     ctx->trans.v.y += 40.0f;
 
     ctx = &g_caster_particles[1];
-    particle_mgr_start(mgr, ctx, 0.6f, 1, 300, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 0.6f, 300, 0, 0);
     MMI_COPY_VEC_A3(&ctx->trans, &pos);
     ctx->rot.v.y = yaw;
 

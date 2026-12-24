@@ -31,6 +31,18 @@ enum {
 #define MD_BATCH_CLIP_VERTICES 20
 #define MD_ONE8_CHAIN_LIMIT 0xF0000 /* start another DMA tag when a chain reaches this size */
 #define MD_NO_KICK 0x8000
+#define MD_TAG_EOP 0x8000 /* end of packet, above the number of loops in a GIF tag */
+#define MD_BUCKET_DEPTH 0x3000 /* depth of one bucket of the ordering table, 28.4 */
+
+/* CHCR of a DMA channel */
+#define MD_DMA_START 0x100
+#define MD_DMA_SEND_CHAIN (MD_DMA_START | 0x5) /* from memory, tags in the packet */
+
+/* Scratchpad behind the ModelRenderScratch: the table of MD_ENV and two packet buffers */
+#define MD_ENV_TABLE 0x400
+#define MD_BUFFERS 0x800
+#define MD_BUFFER_SIZE 0x800
+#define MD_BUFFER_SIZE_OT 0x1000 /* ordering table and one8 */
 
 /* One face of any record type */
 typedef struct {
@@ -48,7 +60,7 @@ static inline u32 opMdWaitDma(DmaChannel *channel)
 
     do {
         control = channel->chcr.word;
-    } while (control & 0x100);
+    } while (control & MD_DMA_START);
     return control;
 }
 
@@ -59,7 +71,7 @@ static inline void opMdStartGif(const void *chain, u32 control)
         DMA_GIF_CHANNEL->tadr = DMA_SCRATCHPAD_ADDR(chain);
     }
     DMA_GIF_CHANNEL->qwc = 0;
-    DMA_GIF_CHANNEL->chcr.word = (control & ~0xCU) | 0x105;
+    DMA_GIF_CHANNEL->chcr.word = (control & ~0xCU) | MD_DMA_SEND_CHAIN;
 }
 
 /* Copies qwc quadwords from the scratchpad to memory. The transfer runs on after the return. */
@@ -69,7 +81,7 @@ static inline void opMdCopyFromSpr(const void *scratch, void *memory, u32 qwc)
     DMA_FROM_SPR_CHANNEL->sadr = (u32)(uptr)scratch;
     DMA_FROM_SPR_CHANNEL->madr = (u32)(uptr)memory;
     DMA_FROM_SPR_CHANNEL->qwc = qwc;
-    DMA_FROM_SPR_CHANNEL->chcr.word = 0x100;
+    DMA_FROM_SPR_CHANNEL->chcr.word = MD_DMA_START;
 }
 
 /* Bucket of the ordering table for a depth: 0..0xFFF */
@@ -144,12 +156,12 @@ static inline const u8 *opMdReadFace(const u8 *record, int form, OpMdFace *face)
     return record + (form & MD_FACE20 ? sizeof(OmdTriangle20) : sizeof(OmdG3));
 }
 
-/* Back side of the triangle p[0..2], to be dropped if flag 0x10 is set */
+/* True for the back side of the triangle p[0..2] if the request drops it */
 static inline int opMdBackFace(const ModelRenderScratch *scratch, int form, const Vu0Vec *p)
 {
     s32 side;
 
-    if (!(scratch->state.request.flags & 0x10)) {
+    if (!(scratch->state.request.flags & MODEL_REQ_CULL_BACK)) {
         return 0;
     }
     side = vu0m_ftoi(((p[0].f[0] - p[1].f[0]) * (p[2].f[1] - p[1].f[1]) -
@@ -215,7 +227,7 @@ static inline Vu0Vec opMdFaceUv(const ModelRenderScratch *scratch, int form, con
     Vu0Vec uv;
 
     if ((form & MD_ENV) == MD_ENV) {
-        const Vu0Vec *table = *(const Vu0Vec *const *)((const u8 *)scratch + 0x400);
+        const Vu0Vec *table = *(const Vu0Vec *const *)((const u8 *)scratch + MD_ENV_TABLE);
 
         /* the original gives the fourth corner of a quad the coordinates of the third */
         uv = vu0m_load(&table[face->n[k == 3 ? 2 : k]]);
@@ -284,10 +296,16 @@ static inline s32 *opMdDrawnCount(ModelRenderScratch *scratch, int form)
     return form & MD_QUAD ? &scratch->quads : &scratch->triangles;
 }
 
+/* Registers per loop of a GIF tag (NREG) */
+static inline int opMdTagRegisters(const void *tag)
+{
+    return ((const u8 *)tag)[7] >> 4;
+}
+
 /* packetQwords, packetBytes = size of one face: the registers of its GIF tag plus extra quadwords */
 static inline void opMdSetPacketSize(ModelRenderScratch *scratch, int extra)
 {
-    scratch->packetQwords = (((const u8 *)&scratch->primitiveTag)[7] >> 4) + extra;
+    scratch->packetQwords = opMdTagRegisters(&scratch->primitiveTag) + extra;
     scratch->packetBytes = scratch->packetQwords * 16;
 }
 
@@ -308,7 +326,7 @@ static inline const u8 *opMdDrawDirect(const void *prim, s32 count, void *spr, c
         s32 depth;
 
         buffer ^= 1;
-        base = (u8 *)spr + 0x800 + (buffer << 11);
+        base = (u8 *)spr + MD_BUFFERS + buffer * MD_BUFFER_SIZE;
         out = base + 0x20;
         vu0m_copy(base + 0x10, &scratch->primitiveTag);
         do {
@@ -326,7 +344,7 @@ static inline const u8 *opMdDrawDirect(const void *prim, s32 count, void *spr, c
         }
         control = opMdWaitDma(DMA_GIF_CHANNEL);
         base[0x10] = faces;
-        tag[0] = 0x70000000 | ((base[0x17] >> 4) * faces + 1);
+        tag[0] = DMA_TAG_END(opMdTagRegisters(base + 0x10) * faces + 1);
         __builtin_memcpy(base, tag, sizeof(tag));
         opMdStartGif(base, control);
     }
@@ -338,12 +356,12 @@ static inline const u8 *opMdDrawDirect(const void *prim, s32 count, void *spr, c
 static inline const u8 *opMdDrawSorted(const void *prim, s32 count, void *spr, const void *vtx, const void *rows, int form)
 {
     ModelRenderScratch *scratch = spr;
-    const u8 *record = prim, *settings = (const u8 *)spr + 0x100;
+    const u8 *record = prim;
     int buffer = 0;
 
     opMdSetPacketSize(scratch, 2);
     while (count > 0) {
-        u8 *base = (u8 *)spr + 0x800 + (buffer << 12), *out = base;
+        u8 *base = (u8 *)spr + MD_BUFFERS + buffer * MD_BUFFER_SIZE_OT, *out = base;
         OpChain10 *bucket[MD_BATCH_FACES];
         u8 *packet = scratch->state.request.packet;
         int faces = 0, i;
@@ -354,14 +372,14 @@ static inline const u8 *opMdDrawSorted(const void *prim, s32 count, void *spr, c
             u8 *end = opMdWriteFace(face, &record, scratch, vtx, rows, form, &depth);
 
             if (end != 0) {
-                vu0m_copy(out, settings);
+                vu0m_copy(out, MODEL_DRAW(spr)->dma);
                 vu0m_copy(out + 0x10, &scratch->primitiveTag);
                 if (form & MD_TEX) {
-                    vu0m_copy(out + 0x20, settings + 0x20);
+                    vu0m_copy(out + 0x20, &MODEL_DRAW(spr)->tex0);
                 }
-                vu0m_copy(face - 0x20, settings + 0x30);
-                vu0m_copy(face - 0x10, settings + 0x60);
-                bucket[faces] = opMdBucket(scratch->orderingTable, depth / (form & MD_QUAD ? 0xC000 : 0x9000));
+                vu0m_copy(face - 0x20, &MODEL_DRAW(spr)->blend);
+                vu0m_copy(face - 0x10, &MODEL_FULL(spr)->clamp);
+                bucket[faces] = opMdBucket(scratch->orderingTable, depth / ((form & MD_QUAD ? 4 : 3) * MD_BUCKET_DEPTH));
                 /* While the batch is built, the last packet of the bucket is the one in the scratchpad, so that the
                  * next face can still write its link; the address in memory replaces it below. */
                 opMdLinkPacket(bucket[faces], out, packet + scratch->packetBytes * faces);
@@ -392,7 +410,7 @@ static inline s32 opMdOne8ClosePrimitive(ModelRenderScratch *scratch)
     s32 faces = (s32)(scratch->state.request.packet - scratch->primitiveStart) / scratch->packetBytes;
 
     if (faces != 0) {
-        u32 loops = (u32)faces | 0x8000;
+        u32 loops = (u32)faces | MD_TAG_EOP;
 
         opMdWaitDma(DMA_FROM_SPR_CHANNEL);
         vu0m_copy(scratch->primitiveStart, &scratch->primitiveTag);
@@ -407,7 +425,7 @@ static inline void opMdOne8CloseChain(ModelRenderScratch *scratch)
     u8 *start = scratch->dmaStart;
     u32 tag[4] = { 0, 0, 0, 0 };
 
-    tag[0] = 0x20000000 | (u16)((scratch->state.request.packet - start) / 16 - 1);
+    tag[0] = DMA_TAG_NEXT((u16)((scratch->state.request.packet - start) / 16 - 1));
     __builtin_memcpy(start, tag, sizeof(tag));
     opMdLinkPacket((OpChain10 *)scratch->bucket, start, start);
 }
@@ -426,13 +444,13 @@ static inline const u8 *opMdDrawOne8(const void *prim, s32 count, void *spr, con
     opMdSetPacketSize(scratch, 0);
     if (form & MD_TEX) {
         vu0m_copy(packet, &scratch->adTag);
-        vu0m_copy(packet + 0x10, (const u8 *)spr + 0x120);
+        vu0m_copy(packet + 0x10, &MODEL_DRAW(spr)->tex0);
         packet += 0x20;
     }
     scratch->primitiveStart = packet;
     scratch->state.request.packet = packet + 0x10;
     while (count > 0) {
-        u8 *base = (u8 *)spr + 0x800 + (buffer << 12), *out = base;
+        u8 *base = (u8 *)spr + MD_BUFFERS + buffer * MD_BUFFER_SIZE_OT, *out = base;
         int faces = 0;
         s32 depth;
 
@@ -505,7 +523,7 @@ static inline void opMdCloseTag(u8 *tag, const u8 *end)
     s32 bytes = (s32)(end - tag) - 0x10;
 
     if (bytes > 0) {
-        tag[0] = bytes / ((tag[7] >> 4) * 16);
+        tag[0] = bytes / (opMdTagRegisters(tag) * 16);
     }
 }
 
@@ -599,7 +617,7 @@ static inline const u8 *opMdDrawClipped(const void *prim, s32 count, void *spr, 
         u32 control;
 
         buffer ^= 1;
-        base = (u8 *)spr + 0x800 + (buffer << 11);
+        base = (u8 *)spr + MD_BUFFERS + buffer * MD_BUFFER_SIZE;
         out = base + 0x20;
         vu0m_copy(base + 0x10, &scratch->primitiveTag);
         scratch->activeTag = (ModelGifTag *)(base + 0x10);
@@ -677,7 +695,7 @@ static inline const u8 *opMdDrawClipped(const void *prim, s32 count, void *spr, 
 #define OP_MD_DRAW_SHADOW_TRI_UNTEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, 0)
 #define OP_MD_DRAW_SHADOW_TRI_TEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_TEX)
 #define OP_MD_DRAW_SHADOW_QUAD_UNTEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_QUAD)
-#define OP_MD_DRAW_SHADOW_QUAD_TEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_QUAD | MD_TEX)
+#define OP_MD_DRAW_SHADOW_QUAD_TEX(prim, count, spr, vtx, rows) OP_MD_DIRECT(prim, count, spr, vtx, rows, MD_QUAD | MD_TEX)
 
 #define OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, 0)
 #define OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_TEX)
@@ -737,12 +755,12 @@ static inline void OP_MD_INIT_ONE8_OT(void *spr)
     u8 *packet = scratch->state.request.packet;
     const Vu0Vec *matrix = scratch->state.request.secondMatrix;
 
-    opMdCopyFromSpr((u8 *)spr + 0x100, packet, 7);
+    opMdCopyFromSpr(MODEL_DRAW(spr)->dma, packet, 7);
     scratch->dmaStart = packet;
     scratch->primitiveStart = 0;
     scratch->state.request.packet = packet + 7 * 16;
     scratch->bucket = (u8 *)opMdBucket(scratch->orderingTable,
-                                       vu0m_ftoi(matrix[3].f[2] * vu0m_div(1.0f, matrix[3].f[3]) * 16.0f) / 0x3000);
+                                       vu0m_ftoi(matrix[3].f[2] * vu0m_div(1.0f, matrix[3].f[3]) * 16.0f) / MD_BUCKET_DEPTH);
 }
 
 /* Links the packet if its last primitive is not empty */
@@ -787,8 +805,8 @@ static inline void OP_MD_INIT_FOG_SPECULAR(const void *specular, s32 alpha, u32 
     (vu0_regs.vf[27] = vu0m_load(&(clip)->bounds[0]), vu0_regs.vf[28] = vu0m_load(&(clip)->bounds[1]), \
      vu0_regs.vf[29] = vu0m_load(&(clip)->bounds[2]))
 
-/* Texture scroll of the request in texels, 4.12 fixed point. The size of the texture comes from the TEX0 register at
- * scratchpad offset 0x120. */
+/* Texture scroll of the request in texels, 4.12 fixed point. The size of the texture comes from the TEX0
+ * register of the settings. */
 static inline s32 opMdScroll(s32 scroll, s32 size)
 {
     return (scroll % (size << 16) >> 4) / size;
@@ -799,14 +817,14 @@ static inline void OP_MD_OT_UV_SCROLL(void *spr, const u32 *sizes, s32 u, s32 v)
     s32 *out = ((ModelRenderScratch *)spr)->state.shading.uvScroll;
     u64 tex0;
 
-    __builtin_memcpy(&tex0, (const u8 *)spr + 0x120, sizeof(tex0));
+    __builtin_memcpy(&tex0, &MODEL_DRAW(spr)->tex0, sizeof(tex0));
     out[0] = opMdScroll(u, sizes[tex0 >> 26 & 0xF]);
     out[1] = opMdScroll(v, sizes[tex0 >> 30 & 0xF]);
     out[2] = out[3] = 0;
 }
 
-/* Sends the settings at scratchpad offset 0x100 */
-#define OP_MD_KICK_STATE(spr) opMdStartGif((const u8 *)(spr) + 0x100, opMdWaitDma(DMA_GIF_CHANNEL))
+/* Sends the settings, the chain of ModelDrawScratch */
+#define OP_MD_KICK_STATE(spr) opMdStartGif(MODEL_DRAW(spr)->dma, opMdWaitDma(DMA_GIF_CHANNEL))
 #define OP_MD_ENV_UV_SCROLL_AND_KICK(spr, sizes, u, v) (OP_MD_OT_UV_SCROLL(spr, sizes, u, v), OP_MD_KICK_STATE(spr))
 #define OP_MD_UV_SCROLL_AND_KICK_STATE(req, spr) \
     OP_MD_ENV_UV_SCROLL_AND_KICK(spr, g_OpTexSizeTable, (req)->uv.offset.u, (req)->uv.offset.v)
@@ -856,8 +874,8 @@ static inline void opMdTransform(const OmdH *omd, OpMdDrawReq *req, ModelRenderS
         req->secondMatrix = req->matrix;
     }
     if (fog != 0) {
-        value = vu0m_load(&fog[req->flags & 0x200 ? 1 : 3]);
-        scale = vu0m_load(&fog[req->flags & 0x100 ? 2 : 4]);
+        value = vu0m_load(&fog[req->flags & MODEL_REQ_FOG_VALUE ? 1 : 3]);
+        scale = vu0m_load(&fog[req->flags & MODEL_REQ_FOG_SCALE ? 2 : 4]);
     }
     for (i = 0; i < (u16)omd->vc; i++) {
         Vu0Vec v = opMdPoint(points, i, packed);

@@ -1038,9 +1038,9 @@ int op_et_chr_draw_off(Chr *chr) {
 /* DEBT(FAKE): The restore path keeps two copies of the same index to reproduce separate read and clear addresses. */
 int op_et_draw_flags_switch(Chr *chr, int off)
 {
-    int index = opus_get_chr_status_index(chr, 0, 0);
+    sptr index = opus_get_chr_status_index(chr, 0, 0);
     OpCharacterStatus *status;
-    int characterIndex;
+    sptr characterIndex;
     u8 *drawOff;
     u8 old;
 
@@ -1053,15 +1053,15 @@ int op_et_draw_flags_switch(Chr *chr, int off)
     drawOff = &owu_chr_drawoff[characterIndex];
     old = *drawOff;
     if (off == 0) {
-        sptr clearIndex = characterIndex;
         u8 *back = owu_chr_drawoff_back;
-        u8 *restore;
         u8 saved;
-        __asm__("" : "+r"(clearIndex)); /* DEBT(ORDER): keep the two character indices distinct until address calculation. */
-        restore = back + characterIndex;
-        clearIndex += (sptr)back;
-        saved = *restore;
-        *(u8 *)clearIndex = 0;
+
+        /* both indices become the address of the saved byte: one to read it, one to clear it */
+        index = characterIndex;
+        characterIndex += (sptr)back;
+        index += (sptr)back;
+        saved = *(u8 *)characterIndex;
+        *(u8 *)index = 0;
         *drawOff = saved | 0x80;
     } else {
         u8 *back = owu_chr_drawoff_back;

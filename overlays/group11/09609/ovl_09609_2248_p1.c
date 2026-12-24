@@ -23,7 +23,7 @@ extern void TOBtlStartWakkaSuccessAnm(void);
 extern s32 TOBtlGetWakkaSuccessAnmStatus(void);
 extern void reels_slot_group_init(ReelsSlot *);
 extern void effect_se_play(void *, s32, s32, s32);
-extern s32 effect_controller_get_trig_hist(s32);
+extern u16 effect_controller_get_trig_hist(s32);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 
 void reels_slot_commit_result(void);

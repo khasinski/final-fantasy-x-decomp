@@ -10,7 +10,7 @@ extern u8 g_particle_mgr[];
 extern HellbiterWork *g_scene_work;
 
 float op_random_p(float);
-void particle_mgr_start(void *, P8PObj *, int, int, float, int, void *);
+void particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 void effect_screen_shake_start(ParticleShake *, int);
 void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
@@ -24,8 +24,8 @@ void hellbiter_boss_impact_cb(void)
     int i;
 
     for (i = 0; i < 5; i++) {
-        particle_mgr_start(g_particle_mgr, ctx, 2, g_impact_particle_delay_frames[i],
-                      (op_random_p(0.5f) + 1.0f) * 0.15f, 0, 0);
+        particle_mgr_start(g_particle_mgr, ctx, 2,
+                      (op_random_p(0.5f) + 1.0f) * 0.15f, g_impact_particle_delay_frames[i], 0, 0);
         ctx->rot.v.y = w->casterYaw;
         {
             P8Vec *vp = &ctx->trans;

@@ -33,7 +33,7 @@ int op_et_cue_busy_check(int id);
 int op_oef2_se_on(void *se, int pan, int volumeScale);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
-void Ch_ModelSetHide(void *chr, int index, int hide);
+s8 Ch_ModelSetHide(void *chr, int index, int hide);
 float frnd(void);
 
 OefParticleSlot *particle_slot_pool_alloc(OefParticleSlot *slot, int count)

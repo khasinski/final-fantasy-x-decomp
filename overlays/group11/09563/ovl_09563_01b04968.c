@@ -18,7 +18,7 @@ extern u8 g_work_mem[];
 extern u8 g_ppp_packet_mem[];
 
 extern void yiGetBackColor(int *);
-extern int MsEffectCameraGet(int, int, int);
+extern int MsEffectCameraGet(int, u32, int);
 extern void pppCreateHeap(HeapMgr *, void *, int);
 
 extern void particle_slot_start_transform(Slot80 *slot, int part, float x, float y, float z,
@@ -27,8 +27,8 @@ extern void scene_camera_update_all(void);
 extern void scene_camera_set_yaw_pos(void *, int);
 extern void scene_camera_seq_stop(void);
 extern int scene_camera_seq_step(void);
-extern void event_scene_draw_fb_fade_quad(int);
-extern void scene_screen_flash_draw(int, int, int, int, int, int, int, int);
+extern void event_scene_draw_fb_fade_quad(u32);
+extern void scene_screen_flash_draw(int, int, int, int, u8, u8, u8, int);
 extern void event_hide_all_chr_effects(void);
 extern void event_show_all_chr_effects(void);
 

@@ -2,7 +2,7 @@
 
 extern int g_camera_keyframe, g_camera_keyframe_frames, g_camera_keyframe_index;
 void scene_camera_frame_reset(void);
-void scene_camera_apply_keyframe(int);
+int scene_camera_apply_keyframe(int);
 
 void scene_camera_start_script(int script)
 {

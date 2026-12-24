@@ -5,6 +5,7 @@
 #include "ffx/menu_caption.h"
 #include "ffx/menu_track.h"
 #include "ffx/menu_popup.h"
+#include "ffx/menu_screens.h"
 
 void TODapsInit(void)
 {
@@ -63,7 +64,7 @@ void TODapsMakePkt(void)
 
     TOMkpSetEnvSubFont();
     if (Sg_GetDispMode() != 4) {
-        TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+        TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     } else {
         TOMakePktScissor(0, 0, 0x27F, 0x19F);
     }

@@ -1049,7 +1049,7 @@ u16 *opu_situation(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0:
-        EE_PROTO(void (*)(Chr *, s16), Ch_DrawSetSituation)(owu_chr_hd[sub->characterId], (s16)pc[1]);
+        Ch_DrawSetSituation(owu_chr_hd[sub->characterId], (s16)pc[1]);
         pc += 2;
         break;
     case 0x1000:

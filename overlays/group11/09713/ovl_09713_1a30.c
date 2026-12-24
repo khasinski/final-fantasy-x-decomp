@@ -6,7 +6,7 @@ extern u8 g_spirit_path_pos;
 extern char g_msg_s1_spirit_init[];
 
 
-extern void effect_debug_log(char *, ...);
+extern int effect_debug_log(char *, ...);
 
 int yu_yevon_s1_spirit_init(Slot80 *p)
 {

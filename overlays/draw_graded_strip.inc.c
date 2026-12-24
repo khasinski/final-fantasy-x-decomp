@@ -6,7 +6,8 @@
 
 typedef float Matrix[4][4];
 typedef struct {
-    u32 flags, context;
+    u32 flags;
+    void *context; /* the work buffer of the model drawing */
     u16 material, unusedA;
     u32 zeroC;
     unsigned long offset;
@@ -30,7 +31,7 @@ typedef struct {
 extern u8 STRIP_HEADER[] __attribute__((aligned(16)));
 extern void *g_ego_packet_ptr;
 extern Matrix g_ego_camera_mtx, g_ego_world_screen_mtx, g_ego_screen_mtx, g_root_world_mtx;
-extern u32 g_SgPacketPtr;
+extern void *g_SgPacketPtr;
 extern void QUERY_TRAIL(TrailQuery *);
 extern float frnd(void);
 extern void sceVu0AddVector(void *, void *, void *), sceVu0SubVector(void *, void *, void *),

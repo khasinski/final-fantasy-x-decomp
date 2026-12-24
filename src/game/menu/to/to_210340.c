@@ -9,6 +9,7 @@
 #include "ffx/menu_panel.h"
 #include "ffx/op_pad.h"
 #include "ffx/btl_menu_window.h"
+#include "ffx/menu_screens.h"
 
 void TOBtlInitAnm(void)
 {
@@ -858,7 +859,7 @@ s32 TODrawWaitBtlWinSummon(BattleMenuWindow *window)
     s16 summon;
 
     TOBtlDrawCommandWindow(window);
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     summon = window->items[window->cursor];
     if (summon == 0x30FF) {
         TOBtlDrawSummonPrim(0xF, g_TOBtlSummonListX, 0xB4);

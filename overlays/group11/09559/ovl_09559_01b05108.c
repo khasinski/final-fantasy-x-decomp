@@ -2,7 +2,7 @@
 #include "scene_objects.h"
 
 int MsSetChrPos(int, float *);
-void MsSetChrDirF(int, float);
+int MsSetChrDirF(int, float);
 
 void scene_actors_restore_battle_pos(SceneActor *actor, int count) {
     while (count-- != 0) {

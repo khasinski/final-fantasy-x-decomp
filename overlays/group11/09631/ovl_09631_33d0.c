@@ -3,9 +3,9 @@
 #include "ovl_resident.h"
 #include "scene.h"
 
-void particle_mgr_free(void *mgr, void *particle);
+int particle_mgr_free(void *mgr, void *particle);
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
-int particle_mgr_start(void *mgr, void *particle, int index, int delay, int trigger, void *onFrame, float scale);
+void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_screen_blur_start(BlurTrack *track, int frames);
 void effect_screen_shake_start(ParticleShake *track, int frames);
 void effect_set_map_draw_group2(int on);
@@ -31,11 +31,11 @@ void dark_bahamut_summon_landing_impact_start(void)
     scene->angles[1] = scene->set.yaw;
     scene->position[1] = scene->origin[1];
     effect_target_make_scale_rot_mtx(-1, scene->model, scene->angles);
-    particle_mgr_start(g_particle_mgr, dust, 2, 0x15, 0, 0, 0.15f);
+    particle_mgr_start(g_particle_mgr, dust, 2, 0.15f, 0x15, 0, 0);
     copy_vec(dust->position, scene->origin);
     dust->rotation[1] = scene->set.yaw;
     dust->position[1] = scene->position[1] - 120.0f;
-    particle_mgr_start(g_particle_mgr, &scene->actors[0], 0, 0x3A, 0, 0, 0.22500001f);
+    particle_mgr_start(g_particle_mgr, &scene->actors[0], 0, 0.22500001f, 0x3A, 0, 0);
     copy_vec(scene->actors[0].position, scene->origin);
     scene->actors[0].rotation[1] = scene->set.yaw;
     scene->actors[0].position[1] -= 1.0f;

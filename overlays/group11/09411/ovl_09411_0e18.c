@@ -10,7 +10,7 @@ void klikk_appear_start_splash(void)
 {
     P8PObj *splash = &g_splash_part;
 
-    particle_mgr_start(g_particle_mgr, splash, 4, 0, 0, 0, 0.1f);
+    particle_mgr_start(g_particle_mgr, splash, 4, 0.1f, 0, 0, 0);
     splash->trans.v.x = 0.0f;
     splash->trans.v.y = 0.0f;
     splash->trans.v.z = 0.0f;

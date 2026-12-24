@@ -51,9 +51,10 @@ A state machine that jumps back to its `switch` (`again: switch (state) { ... go
 from the compiler for that function. This compiler aligns the top of every real loop to 8 bytes (`.align 3`) and moves
 constants out of it, so a loop leaves traces. One of these is enough:
 
-- the label is at an address that is not a multiple of 8, so there is no loop;
-- the loop forms (`for (;;)` with `continue`, with the common tail inside and outside) were compiled, all differ, and the first
-  difference comes from the loop: the alignment, a constant moved in front of it, or the larger frame for such constants.
+- the address where the jumps land (not the entry in front of it) is not a multiple of 8, so there is no loop;
+- the loop forms (`for (;;)` with `continue`, with the common tail inside and outside, and with the switch value in a variable that
+  is read in front of the loop and at the end of each pass) were compiled, all differ, and the first difference comes from the
+  loop: the alignment, a constant moved in front of it, or the larger frame for such constants.
 
 That excludes a loop, but not a step function that calls itself: `static inline void step(Task *task, int state)` with
 `step(task, NEXT); return;` for every jump back. The compiler turns this self call into a jump and leaves no trace of a loop.

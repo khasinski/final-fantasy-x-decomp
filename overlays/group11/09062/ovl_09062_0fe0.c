@@ -6,7 +6,7 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_coin_hit_sound_cmds[];
 extern void effect_apply_damage_all(P8PObj *);
 
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float effect_target_get_ground_y(int);
 
@@ -28,7 +28,7 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
         } else {
             cb = 0;
         }
-        particle_mgr_start(&g_particle_mgr, sub, 7, 0, 0, cb, base->impactScale);
+        particle_mgr_start(&g_particle_mgr, sub, 7, base->impactScale, 0, 0, cb);
     }
     sceVu0CopyVector(sub->trans.f, obj->target);
     ang = obj->object.rot.v.y + 3.1415927f;

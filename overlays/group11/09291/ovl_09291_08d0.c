@@ -28,7 +28,7 @@ extern void effect_motion_particles_damage_on_end_task(P8Task *);
 extern double sqrt(double);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_target_get_pos(s32, void *, s32);
-extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
+extern void particle_mgr_start(void *, void *, s32, float, s32, s32, void *);
 extern s32 effect_target_get_chr_id(s32);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
@@ -64,7 +64,7 @@ s32 hundred_thorns_scene_init(void)
             P8PObj *ctx = &g_hit_particles[i][j];
             Sub40_09291_08d0 *sub;
 
-            particle_mgr_start(mgr, ctx, 0, delay, 0.3f, 0, particle_apply_hit_motion_only);
+            particle_mgr_start(mgr, ctx, 0, 0.3f, delay, 0, particle_apply_hit_motion_only);
             effect_target_get_pos(i, ctx->trans.f, 1);
             ctx->rot.v.x += 0.34906587f;
             ctx->trans.f[0] += op_random(5.0f);

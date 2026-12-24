@@ -28,7 +28,7 @@ void effect_target_get_pos(int actor_idx, void *pos, int mode);
 float effect_target_get_yaw(int idx);
 void effect_overdrive_slot_reset(void);
 void *effect_target_get_handle(int idx);
-void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 void effect_sound_seq_init(void *g, void *resource, void *commands);
 void effect_color_flash_start(ColorTrack *flash, int duration);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -102,7 +102,7 @@ void dragon_fang_slam_start(void)
     u8 *attachment;
     ColorTrack *color;
 
-    particle_mgr_start(&g_particle_mgr, slam, 4, 8, 0, 0, 0.05f);
+    particle_mgr_start(&g_particle_mgr, slam, 4, 0.05f, 8, 0, 0);
     MMI_COPY_VEC_A3(slam->trans.f, work->origin);
     slam->rot.v.y = work->yaw;
     slam->trans.v.y -= 0.5f;
@@ -169,11 +169,11 @@ void dragon_fang_target_bursts_start(void)
                 effectId = 3;
                 scale = 0.09f;
             }
-            particle_mgr_start(&g_particle_mgr, object, effectId, delay, 0, particle_apply_damage, scale);
+            particle_mgr_start(&g_particle_mgr, object, effectId, scale, delay, 0, particle_apply_damage);
             effect_target_get_pos(id, object->trans.f, 6);
             object->trans.v.y -= 0.5f;
         } else {
-            particle_mgr_start(&g_particle_mgr, object, g_limit_mode == 0, delay, 0, particle_apply_damage, 0.09f);
+            particle_mgr_start(&g_particle_mgr, object, g_limit_mode == 0, 0.09f, delay, 0, particle_apply_damage);
             effect_target_get_pos(id, object->trans.f, 4);
         }
         object->rot.v.y = work->yaw;

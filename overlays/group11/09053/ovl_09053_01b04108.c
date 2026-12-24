@@ -4,7 +4,7 @@
 
 extern void particle_obj_init(P8PObj *, int, int, P8PObjFn);
 
-P8PObj *particle_mgr_start(P8PppMgr *mgr, P8PObj *o, int idx, int delay, int trigger, P8PObjFn on_frame, float scale)
+P8PObj *particle_mgr_start(P8PppMgr *mgr, P8PObj *o, int idx, float scale, int delay, int trigger, P8PObjFn on_frame)
 {
     /* EE GCC changes store scheduling with indexed union members. */
     *o->position.f = *(o->position.f + 1) = *(o->position.f + 2) = 0.0f;

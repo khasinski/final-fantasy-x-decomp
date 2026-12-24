@@ -5,7 +5,7 @@
 
 extern Qword g_GsEnvTestEntry;
 
-extern void particle_mgr_update(void *, void *);
+extern int particle_mgr_update(void *, void *);
 
 void screen_overlay_draw_white_flash_cb(void *unused0, void *unused1)
 {

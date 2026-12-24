@@ -22,7 +22,7 @@ void ego_sync_camera_and_pause(void);
 void EgoTaskTag_run_tasks(void *);
 void EgoStdMat_visit_thunk(void *);
 void EgoCtrl_visit(void *);
-int effect_debug_pad_transform_ctrl(void *, void *, void *);
+u16 effect_debug_pad_transform_ctrl(void *, void *, void *);
 void debug_draw_axis_cross(void);
 extern void MsEffectTerminate(int);
 int geosgano_collapse_update(void)

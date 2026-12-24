@@ -31,7 +31,7 @@ void energy_rain_beams_task(void) {
             animated_trail_draw(it->trail, mat, vec);
             if (it->frames == 0) {
                 P8PObj *hit = &it->hit;
-                particle_mgr_start(&g_particle_mgr, hit, 1, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
+                particle_mgr_start(&g_particle_mgr, hit, 1, (op_random(0.5f) + 1.0f) * 0.3f, 0, 0, 0);
                 hit->rot.f[1] = w->backflipRotation.f[1];
                 copy_vec(&it->hit.trans, it->points[3]);
                 hit->trans.f[1] -= 0.5f;

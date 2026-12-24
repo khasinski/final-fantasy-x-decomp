@@ -24,7 +24,7 @@ extern int particle_mgr_update(P8PppMgr *, void *);
 extern void shape_draw_work_reset(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern int effect_script_run(EffectScript *);
-extern void animated_particle_pool_init(void *, int);
+extern void *animated_particle_pool_init(void *, int);
 extern int animated_particle_pool_get_active_count(void);
 
 void slice_dice_script_task(P8Task *);

@@ -28,11 +28,11 @@ void SHARED_FN(void)
     scene->angles[1] = scene->set.yaw;
     scene->position[1] = scene->origin[1];
     SHARED_S5(-1, scene->model, scene->angles);
-    SHARED_S6(SHARED_S3, dust, 2, 0x15, 0, 0, 0.15f);
+    SHARED_S6(SHARED_S3, dust, 2, 0.15f, 0x15, 0, 0);
     MMI_COPY_VEC_A3(dust->position, scene->origin);
     dust->rotation[1] = scene->set.yaw;
     dust->position[1] = scene->position[1] - 120.0f;
-    SHARED_S6(SHARED_S3, &scene->actors[0], 0, 0x3A, 0, 0, 0.22500001f);
+    SHARED_S6(SHARED_S3, &scene->actors[0], 0, 0.22500001f, 0x3A, 0, 0);
     MMI_COPY_VEC_A3(scene->actors[0].position, scene->origin);
     scene->actors[0].rotation[1] = scene->set.yaw;
     scene->actors[0].position[1] -= 1.0f;

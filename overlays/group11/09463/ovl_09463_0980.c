@@ -32,7 +32,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
+extern void particle_mgr_start(void *, void *, s32, float, s32, s32, void *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance(float *, float *);
@@ -75,7 +75,7 @@ s32 bomb_self_destruct_scene_init(void) {
         vec3_add_rotated_offset(direction, to, offset);
 
         path_frames = (s32)(vec3_distance(caster_pos, to) / 3.0f);
-        particle_mgr_start(mgr, &g_explosion_particle, 0, path_frames + 3, 2, effect_apply_damage_all, 0.07f);
+        particle_mgr_start(mgr, &g_explosion_particle, 0, 0.07f, path_frames + 3, 2, effect_apply_damage_all);
         effect_target_get_pos(-1, &g_explosion_particle.trans.v.x, 3);
         g_explosion_particle.rot.v.y = effect_target_get_yaw(-1);
         g_explosion_particle.trans.v.y -= 20.0f;

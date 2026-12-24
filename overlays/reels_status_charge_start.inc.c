@@ -9,7 +9,7 @@ void reels_status_charge_start(EffectScript *script) {
     volley->mode = status;
     id = g_status_charge_particle_ids[status];
     object = &scene->objects[id];
-    particle_mgr_start(&g_particle_mgr, object, id, 0, 0, 0, 0.12f);
+    particle_mgr_start(&g_particle_mgr, object, id, 0.12f, 0, 0, 0);
     volley->source = object;
     object->on_tick = effect_caster_weapon_sync_pobj_pos;
     *(object->rot.f + 1) = scene->yaw;

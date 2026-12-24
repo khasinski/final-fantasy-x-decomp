@@ -26,7 +26,7 @@ extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_update(void *);
 extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 extern void *anim_particle_pool_draw(void *, void *, void *, float);
-extern void anim_particle_pool_set_forces(void *, float, float, int);
+extern void anim_particle_pool_set_forces(void *, float, float, float *);
 
 void luca_water_spawn_bubble(void *pool, void *shape_anim, float *center)
 {

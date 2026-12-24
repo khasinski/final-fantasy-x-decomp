@@ -23,7 +23,7 @@ extern void mana_beam_main_task(P8Task *);
 
 extern void effect_targets_sort_list(s32, s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, void *, s32, float, s32, s32, s32);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_color_flash_start(void *, s32);
 extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
@@ -58,7 +58,7 @@ s32 mana_beam_scene_init(void)
         u8 *s5;
         void (*s3)(P8PObj *);
         s6 = g_caster_particles;
-        particle_mgr_start(s1, s6, 0, 16, 0, 0, 0.192f);
+        particle_mgr_start(s1, s6, 0, 0.192f, 16, 0, 0);
         s5 = (u8 *)s6->trans.f;
         effect_target_get_pos(-1, s5, 0);
         s6->trans.v.y -= 28.0f;
@@ -69,14 +69,14 @@ s32 mana_beam_scene_init(void)
         s6->attachment = s4 + 0x16C000;
         s6++;
 
-        particle_mgr_start(s1, s6, 1, 122, 0, 0, 0.216f);
+        particle_mgr_start(s1, s6, 1, 0.216f, 122, 0, 0);
         effect_target_get_pos(-1, s6->trans.f, 0);
         s6->trans.v.y -= 23.0f;
         s6->offset.v.z -= 30.0f;
         s6->on_tick = s3;
 
         s6 = (P8PObj *)(s5 + 400);
-        particle_mgr_start(s1, s6, 2, 16, 0, 0, 1.08f);
+        particle_mgr_start(s1, s6, 2, 1.08f, 16, 0, 0);
         effect_target_get_pos(-1, s5 + 608, 3);
         s6->trans.v.y -= 0.1f;
         s6->offset.v.z -= 30.0f;

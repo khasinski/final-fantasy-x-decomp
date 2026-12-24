@@ -11,7 +11,7 @@ extern u8 g_spirit_path_pos;
 extern float g_path_spline_table[];
 extern char g_msg_s1_path2_init[];
 
-extern void effect_debug_log(char *, ...);
+extern int effect_debug_log(char *, ...);
 extern void func_01B033E8(void *, int, int, float, int, float);
 extern void func_01B04678(void *, float);
 extern void op_spline_xyz(void *, float, void *, void *, int);

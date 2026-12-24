@@ -6,7 +6,7 @@ extern PartScene9348 *g_scene_work;
 
 extern void Ch_Vu1SetClipmode(void *, int);
 extern void *effect_target_get_weapon_handle(int, int);
-extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(void *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
@@ -38,7 +38,7 @@ void ifrit_summon_landing_impact_start(void) {
     u8 *p;
     float y;
 
-    particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 21, 0, 0, 0.3f);
+    particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 0.3f, 21, 0, 0);
     copy_vec(obj->trans.f, s->vec1570);
     *(obj->rot.f + 1) = s->f1840;
     *(obj->trans.f + 1) -= 2.0f;

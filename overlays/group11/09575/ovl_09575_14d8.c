@@ -12,7 +12,7 @@ extern void *g_pppPacketPtr;
 
 extern void effect_debug_screen_locate(int, int);
 extern int timed_effect_ring_update(void *);
-extern void timed_effect_ring_end_quiet(void *);
+extern int timed_effect_ring_end_quiet(void *);
 
 int blaster_update(void)
 {

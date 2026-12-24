@@ -1,4 +1,8 @@
 #include "ffx/dma_channel.h"
+#include "ffx/types.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
 #include "vu0.h"
 
 #include "ribbon.h"
@@ -12,9 +16,12 @@
 #define RIBBON_SAMPLE_SPLINE cubic_spline_3d_eval
 #endif
 
+#define RIBBON_POINTS 9     /* pairs of points that a ribbon remembers */
+#define RIBBON_STEPS 16     /* quads between two of them */
+
 typedef struct {
     float x[12], y[12], z[12];
-} Coefficients;
+} RibbonSpline;
 
 extern void *Sg_PacketGetPtr(void);
 extern void RIBBON_PREPARE_SPLINE(float *, RibbonVector *, float *, float *, float *, float *, int);
@@ -39,105 +46,105 @@ static __inline__ void packXyz(RibbonVector *dst, RibbonVector *src)
     OVL_FTOI4XY(dst, src);
 }
 
-void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
+void RIBBON_DRAW(Ribbon *ribbon, RibbonVector *left, RibbonVector *right)
 {
-    RibbonVector matrix[4], m1[4], m2[4];
-    RibbonVector prev0, prev1, next0, next1, scr0, scr1, scr2, scr3;
-    RibbonVector a[9], b[9], color0, color1;
-    float knotsA[12], knotsB[12];
-    Coefficients ca, cb;
+    RibbonVector matrix[4], screenMatrix[4], cameraMatrix[4];
+    RibbonVector prevLeft, prevRight, nextLeft, nextRight, screen0, screen1, screen2, screen3;
+    RibbonVector leftPoints[RIBBON_POINTS], rightPoints[RIBBON_POINTS], leftColor, rightColor;
+    float leftKnots[12], rightKnots[12];
+    RibbonSpline leftSpline, rightSpline;
     DmaChannel *dma;
     float *work;
     RibbonVector *p, *packet;
     int i, newest, steps, segments, submitted;
 
     dma = sceDmaGetChan(2);
-    p = (RibbonVector *)0x70000000;
+    p = (RibbonVector *)SCRATCHPAD_BANK(0);
     p->quad = 0;
-    p->i[0] = 0x70000002;
+    p->i[0] = DMA_TAG_END(2);
     p++;
     p->quad = 0;
-    p->halves[0] = 0x1000000000008001ULL;
-    p->halves[1] = 14;
+    p->halves[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+    p->halves[1] = GIF_REG_AD;
     p++;
-    p->halves[0] = 0x8000000048ULL;
-    p->halves[1] = 0x42;
-    sceDmaSend(dma, (void *)0xF0000000U);
+    p->halves[0] = SCE_GS_SET_ALPHA(0, 2, 0, 1, 128);     /* added to the picture */
+    p->halves[1] = GS_REG_ALPHA_1;
+    sceDmaSend(dma, DMA_SCRATCHPAD_CHAIN(SCRATCHPAD_BANK(0)));
     sceGsSyncPath(0, 0);
-    copyQuad(&r->left[r->next], left);
-    copyQuad(&r->right[r->next], right);
-    newest = r->next;
-    if (++r->next >= 9) r->next = 0;
-    if (r->count < 9) ++r->count;
-    if (r->count < 3) return;
+    copyQuad(&ribbon->left[ribbon->next], left);
+    copyQuad(&ribbon->right[ribbon->next], right);
+    newest = ribbon->next;
+    if (++ribbon->next >= RIBBON_POINTS) ribbon->next = 0;
+    if (ribbon->count < RIBBON_POINTS) ++ribbon->count;
+    if (ribbon->count < 3) return;
     for (i = 0; i < 2; ++i) {
-        p = (i & 1) == 0 ? (RibbonVector *)0x70000000 : (RibbonVector *)0x70002000;
+        p = (RibbonVector *)SCRATCHPAD_BANK(i & 1);
         p->quad = 0;
-        p->i[0] = 0x70000009;
+        p->i[0] = DMA_TAG_END(9);
         p++;
         p->quad = 0;
-        p->halves[0] = 0x2026400000008004ULL;
-        p->halves[1] = 0x51;
+        p->halves[0] = SCE_GIF_SET_TAG(4, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE_STRIP, 1, 0, 0, 1, 0, 0, 0, 0), 0, 2);
+        p->halves[1] = GIF_REGS2(GIF_REG_RGBAQ, GIF_REG_XYZ2);
     }
-    RIBBON_MATRICES(m1, m2);
+    RIBBON_MATRICES(screenMatrix, cameraMatrix);
     sceVu0UnitMatrix(matrix);
-    sceVu0MulMatrix(matrix, m2, matrix);
-    sceVu0MulMatrix(matrix, m1, matrix);
-    color0.i[0] = r->colors[0].channel[0];
-    color0.i[1] = r->colors[0].channel[1];
-    color0.i[2] = r->colors[0].channel[2];
-    color0.i[3] = r->colors[0].channel[3];
-    color1.i[0] = r->colors[1].channel[0];
-    color1.i[1] = r->colors[1].channel[1];
-    color1.i[2] = r->colors[1].channel[2];
-    for (i = 0; i < r->count; ++i) {
-        copyQuad(&a[i], &r->left[newest]);
-        copyQuad(&b[i], &r->right[newest]);
-        if (--newest < 0) newest = 8;
+    sceVu0MulMatrix(matrix, cameraMatrix, matrix);
+    sceVu0MulMatrix(matrix, screenMatrix, matrix);
+    leftColor.i[0] = ribbon->colors[0].channel[0];
+    leftColor.i[1] = ribbon->colors[0].channel[1];
+    leftColor.i[2] = ribbon->colors[0].channel[2];
+    leftColor.i[3] = ribbon->colors[0].channel[3];
+    rightColor.i[0] = ribbon->colors[1].channel[0];
+    rightColor.i[1] = ribbon->colors[1].channel[1];
+    rightColor.i[2] = ribbon->colors[1].channel[2];
+    for (i = 0; i < ribbon->count; ++i) {
+        copyQuad(&leftPoints[i], &ribbon->left[newest]);
+        copyQuad(&rightPoints[i], &ribbon->right[newest]);
+        if (--newest < 0) newest = RIBBON_POINTS - 1;
     }
     work = Sg_PacketGetPtr();
-    RIBBON_PREPARE_SPLINE(work, a, knotsA, ca.x, ca.y, ca.z, r->count);
+    RIBBON_PREPARE_SPLINE(work, leftPoints, leftKnots, leftSpline.x, leftSpline.y, leftSpline.z, ribbon->count);
     submitted = 0;
-    RIBBON_PREPARE_SPLINE(work, b, knotsB, cb.x, cb.y, cb.z, r->count);
-    steps = 16 * r->count;
-    segments = steps - 16;
-    RIBBON_SAMPLE_SPLINE(&prev0, a, knotsA, ca.x, ca.y, ca.z, r->count, 0);
-    RIBBON_SAMPLE_SPLINE(&prev1, b, knotsB, cb.x, cb.y, cb.z, r->count, 0);
+    RIBBON_PREPARE_SPLINE(work, rightPoints, rightKnots, rightSpline.x, rightSpline.y, rightSpline.z, ribbon->count);
+    steps = RIBBON_STEPS * ribbon->count;
+    segments = steps - RIBBON_STEPS;
+    RIBBON_SAMPLE_SPLINE(&prevLeft, leftPoints, leftKnots, leftSpline.x, leftSpline.y, leftSpline.z, ribbon->count, 0);
+    RIBBON_SAMPLE_SPLINE(&prevRight, rightPoints, rightKnots, rightSpline.x, rightSpline.y, rightSpline.z, ribbon->count, 0);
     for (i = 0; i < segments; ++i) {
-        float t = (float)(i + 1) / steps;
-        color1.i[3] = r->colors[1].channel[3] * (segments - i) / segments;
-        RIBBON_SAMPLE_SPLINE(&next0, a, knotsA, ca.x, ca.y, ca.z, r->count, t);
-        RIBBON_SAMPLE_SPLINE(&next1, b, knotsB, cb.x, cb.y, cb.z, r->count, t);
-        p = (submitted & 1) == 0 ? (RibbonVector *)0x70000000 : (RibbonVector *)0x70002000;
+        float position = (float)(i + 1) / steps;
+        rightColor.i[3] = ribbon->colors[1].channel[3] * (segments - i) / segments;
+        RIBBON_SAMPLE_SPLINE(&nextLeft, leftPoints, leftKnots, leftSpline.x, leftSpline.y, leftSpline.z, ribbon->count, position);
+        RIBBON_SAMPLE_SPLINE(&nextRight, rightPoints, rightKnots, rightSpline.x, rightSpline.y, rightSpline.z, ribbon->count, position);
+        p = (RibbonVector *)SCRATCHPAD_BANK(submitted & 1);
         packet = p;
         p += 2;
-        copyQuad(p, &color0);
+        copyQuad(p, &leftColor);
         p++;
-        projectPoint(&scr0, matrix, &prev0);
-        packXyz(p, &scr0);
+        projectPoint(&screen0, matrix, &prevLeft);
+        packXyz(p, &screen0);
         p++;
-        copyQuad(p, &color1);
+        copyQuad(p, &rightColor);
         p++;
-        projectPoint(&scr1, matrix, &prev1);
-        packXyz(p, &scr1);
+        projectPoint(&screen1, matrix, &prevRight);
+        packXyz(p, &screen1);
         p++;
-        copyQuad(p, &color0);
+        copyQuad(p, &leftColor);
         p++;
-        projectPoint(&scr2, matrix, &next0);
-        packXyz(p, &scr2);
+        projectPoint(&screen2, matrix, &nextLeft);
+        packXyz(p, &screen2);
         p++;
-        copyQuad(p, &color1);
+        copyQuad(p, &rightColor);
         p++;
-        projectPoint(&scr3, matrix, &next1);
-        packXyz(p, &scr3);
-        if (!sceVu0ClipScreen3(&scr0, &scr1, &scr2) &&
-            !sceVu0ClipScreen3(&scr1, &scr2, &scr3)) {
+        projectPoint(&screen3, matrix, &nextRight);
+        packXyz(p, &screen3);
+        if (!sceVu0ClipScreen3(&screen0, &screen1, &screen2) &&
+            !sceVu0ClipScreen3(&screen1, &screen2, &screen3)) {
             sceGsSyncPath(0, 0);
             ++submitted;
             sceDmaSend(dma, DMA_SCRATCHPAD_CHAIN(packet));
         }
-        copyQuad(&prev0, &next0);
-        copyQuad(&prev1, &next1);
+        copyQuad(&prevLeft, &nextLeft);
+        copyQuad(&prevRight, &nextRight);
     }
     sceGsSyncPath(0, 0);
 }

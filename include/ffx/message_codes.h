@@ -9,9 +9,10 @@ enum {
     MESSAGE_PAGE = 1, MESSAGE_PAGE_2 = 2,       /* end of a page; no difference between the two is known */
     MESSAGE_NEWLINE = 3,
     MESSAGE_POSITION = 7,                       /* second byte: MESSAGE_POSITION_... */
-    MESSAGE_WAIT = 9,
+    MESSAGE_WAIT = 9,                           /* second byte from 0xC0 on: frames to wait; from 0x31 on: characters in a second, 0x30: no limit */
+    MESSAGE_COLOR = 0xA,                        /* second byte: lower half - 1 and upper half - 4 are the two halves of TextItem.clut */
     MESSAGE_BUTTON = 0xB,                       /* icon of a pad button */
-    MESSAGE_SPACING = 0xE,                      /* second byte 0x40: the line gets 5 pixels more at its end, 0x41: at once, then no longer */
+    MESSAGE_FONT = 0xE,                         /* second byte 0x30 to 0x33: TextItem.fontMode, 0x40: mode 3, 0x41: mode 1 and 5 pixels more */
     MESSAGE_INPUT = 0x10,                       /* second byte 0x30 and up: a choice begins, 0x50 and up: number to enter, 0x50 has one digit, 0xFF: end of a choice */
     MESSAGE_MACRO_COMMAND = 0x12,               /* 0x12 to 0x23: a text from elsewhere, TOGetChangeMacroAddress */
     MESSAGE_MACRO_CHARACTER = 0x13,

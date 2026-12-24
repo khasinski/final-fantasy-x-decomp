@@ -21,7 +21,7 @@ extern void *g_ppp_packet_buf;
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
@@ -51,12 +51,12 @@ int dual_fade_death_scene_init(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     ctx = &g_caster_particles[1];
-    particle_mgr_start(mgr, ctx, 1, 120, 110, dual_fade_death_dissolve_cb, 0.35f);
+    particle_mgr_start(mgr, ctx, 1, 0.35f, 120, 110, dual_fade_death_dissolve_cb);
     effect_target_get_pos(-1, &ctx->trans.v.x, 3);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 10.0f;
     ctx--;
-    particle_mgr_start(mgr, ctx, 0, 0, 0, 0, 0.15f);
+    particle_mgr_start(mgr, ctx, 0, 0.15f, 0, 0, 0);
     effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.v.y -= 1.0f;

@@ -9,6 +9,7 @@
 #include "ffx/menu_caption.h"
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
+#include "ffx/message_text.h"
 extern TOGlyphInfo g_TOGlyphInfo;
 
 
@@ -31,14 +32,7 @@ void TODrawPlainText(u8 *text, int x, int y, u8 clut, u8 alpha)
 
     memset(glyph, 0, 0x20);
     memset(item, 0, 0x14);
-    item->box.x0 = x;
-    item->box.y0 = y;
-    item->col.c[0] = 0x80;
-    item->col.c[1] = 0x80;
-    item->col.c[2] = 0x80;
-    item->col.c[3] = alpha;
-    item->fontMode = 0;
-    item->clut = clut;
+    messageItemInit(item, x, y, 0x80, 0x80, 0x80, alpha, 0, clut);
     while (*text != 0) {
         text = TOGetFontInfo(text, glyph);
         TOMakePktFont1612(item, glyph);
@@ -98,19 +92,19 @@ void TODrawMacroMessageText(s32 id, u8 *text, int x, int y, int clut)
     item->fontMode = 0;
     while (*text != 0) {
         switch (TOGetGroup(*text)) {
-        case 4:
+        case MESSAGE_GROUP_CHARACTER:
             TOGetFontInfo(text, glyph);
             TOMakePktFont1612(item, glyph);
             break;
-        case 2:
-            if (*text == 0x10 && (u32)(text[1] - 0x50) < 8) {
+        case MESSAGE_GROUP_CONTROL:
+            if (*text == MESSAGE_INPUT && (u32)(text[1] - 0x50) < 8) {
                 TODrawMacroExpansion(id, text, item);
-            } else if (*text == 0x0B) {
+            } else if (*text == MESSAGE_BUTTON) {
                 TOMakePktButtonIconBox(text[1], item->box.x0, item->box.y0);
                 item->box.x0 += TOGetButtonIconWidth(text[1]);
             }
             break;
-        case 3:
+        case MESSAGE_GROUP_MACRO:
             TODrawMacroExpansion(id, text, item);
             break;
         }
@@ -125,11 +119,11 @@ void TODrawMacroExpansion(s32 id, u8 *code, TextItem *item) {
     text = TOGetChangeMacroAddress(id, code);
     if (text != 0) {
         while (*text != 0) {
-            if (*text == 7) {
+            if (*text == MESSAGE_POSITION) {
                 if ((u32)((text[1] + 0x20) & 0xFF) < 0x10U) {
                     item->box.x0 += text[1] + 0xFF20;
                 }
-            } else if (TOGetGroup(*text) == 3) {
+            } else if (TOGetGroup(*text) == MESSAGE_GROUP_MACRO) {
                 TODrawMacroExpansion(id, text, item);
                 text = TOSkipCode(text);
                 continue;

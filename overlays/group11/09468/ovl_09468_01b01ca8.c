@@ -32,7 +32,8 @@ extern float g_root_pos_vec[];
 extern EgoVec g_center_pos_scale_vecs[2];       /* centre of the targets, scale of the particle */
 extern float g_center_pos_vec[];                /* g_center_pos_scale_vecs[0].v */
 extern ModelLight g_bg_light;
-extern void op_wot_triger(int), Sg_EnFocus(int);
+extern void op_wot_triger(int);
+extern s32 Sg_EnFocus(int);
 extern s8 MsEffectGetTargetFlag(unsigned char);
 extern u8 *MsGetBattleList(int, int *);
 extern int MsSetChrTransparent(int id, float f, int b);

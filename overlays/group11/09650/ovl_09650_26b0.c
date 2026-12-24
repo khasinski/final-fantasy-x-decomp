@@ -9,7 +9,7 @@ extern u8 g_particle_mgr[];
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void effect_target_set_motion_speed(int, int);
 extern void effect_target_set_shade_color(int, float, float, float, int);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 
 void diamond_dust_short_gray_fade_in(void)
@@ -70,7 +70,7 @@ void diamond_dust_snap_spark_start(void)
     P8PObj *spark = &work->particles[6];
     float ang;
 
-    particle_mgr_start(g_particle_mgr, spark, 6, 0, 0, 0, 0.015f);
+    particle_mgr_start(g_particle_mgr, spark, 6, 0.015f, 0, 0, 0);
     diamond_dust_get_hand_pos(spark->trans.f);
     spark->rot.v.x = 0.7853982f;
     ang = work->yaw + 0.7853982f;

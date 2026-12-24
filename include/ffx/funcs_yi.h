@@ -555,7 +555,7 @@ int Sg_GetPlayerCameraFollowBit1(void);
 void Sg_CameraYawStore(void);
 int Sg_MemDump(int a);
 Chr *AtelGetCharHandle(Actor *a);
-u16 AtelGetScenarioFlag(void);
+int AtelGetScenarioFlag(void);
 u16 AtelGetSphereMonitor(void);
 void MsBattleCameraFree(void);
 int hdd_rmode_get(int i);

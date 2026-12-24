@@ -14,7 +14,7 @@ static inline void copy_vec(void *dst, void *src) {
 void reels_status_hit_start(TrailFlight *item, float *rot, s32 idx) {
     P8PObj *sub = &item->impact;
 
-    particle_mgr_start(&g_particle_mgr, sub, g_status_hit_particle_ids[idx], 0, 0, &particle_apply_damage, g_status_hit_scales[idx]);
+    particle_mgr_start(&g_particle_mgr, sub, g_status_hit_particle_ids[idx], g_status_hit_scales[idx], 0, 0, &particle_apply_damage);
     copy_vec(item->impact.trans.f, item->end);
     *sub->rot.f = rot[0];
     *(sub->rot.f + 1) = rot[1];

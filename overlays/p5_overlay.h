@@ -22,7 +22,7 @@ struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 void Ch_OptposGetBottom(Chr *chr, void *dst);
 void Ch_DrawEnEffect(Chr *chr, s32 v);
-void Ch_DrawSetSituation(Chr *chr, u8 v); /* DEBT(TYPE): resident decl has s8; these callers pass the byte unextended */
+void Ch_DrawSetSituation(Chr *chr, int v);
 float Ch_GetJimen(Chr *chr);
 void Ch_GetPos(Chr *chr, float *x, float *y, float *z);
 float Ch_GetRot(Chr *chr);

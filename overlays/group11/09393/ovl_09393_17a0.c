@@ -10,7 +10,7 @@ extern u8 g_particle_mgr[];
 extern HellbiterWork *g_scene_work;
 
 float op_random_p(float a0);
-void particle_mgr_start(void *a0, P8PObj *a1, int a2, int a3, float f0, int t0, void *t1);
+void particle_mgr_start(void *a0, P8PObj *a1, int a2, float f0, int a3, int t0, void *t1);
 void effect_screen_fade_gray_start(P8Fade *a0, int a1, int a2, float f0, float f1);
 
 void hellbiter_boss_finish_cb(void)
@@ -25,7 +25,7 @@ void hellbiter_boss_finish_cb(void)
         P8Vec *d0;
         P8Vec *d1;
 
-        particle_mgr_start(g_particle_mgr, p, 3, g_finish_particle_delay_frames[i], r, 0, 0);
+        particle_mgr_start(g_particle_mgr, p, 3, r, g_finish_particle_delay_frames[i], 0, 0);
         p->rot.v.y = w->casterYaw;
         d0 = &p->trans;
         MMI_COPY_VEC_A3(d0, &w->casterPos);

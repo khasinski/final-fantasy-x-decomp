@@ -10,6 +10,7 @@
 #include "ffx/menu_panel.h"
 #include "ffx/menu_tk_ui_ext.h"
 #include "ffx/globals.h"
+#include "ffx/menu_screens.h"
 
 void TOSortMessageWindowPriority(s16 *order);
 
@@ -637,7 +638,7 @@ void TODrawMessageWindow(void)
     TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
     TOOpenPktbuff();
     TOSortMessageWindowPriority(order);
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
         if ((MsGetSaveMenu()->options.flags >> 9 & 1) || g_TOMessageWindows[i]->message->type != 2
@@ -647,11 +648,11 @@ void TODrawMessageWindow(void)
             TODrawMessage(i);
         }
     }
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TODrawBtlWindow();
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TODrawNumberQueue();
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     if (g_TODebugPrintFlag != 0) {
         TOMkpPadButtonState(0xA, 0x172);
     }
@@ -689,7 +690,7 @@ void TODrawMessageWindowForMenu(void)
     TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
     TOOpenPktbuff();
     TOSortMessageWindowPriority(order);
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
         if ((MsGetSaveMenu()->options.flags >> 9 & 1) || g_TOMessageWindows[i]->message->type != 2
@@ -699,7 +700,7 @@ void TODrawMessageWindowForMenu(void)
             TODrawMessage(i);
         }
     }
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOClosePktbuff();
     TODrawKick();
     toPad.scanRequest = 1;
@@ -776,13 +777,13 @@ void TOSetMessageWindowPosition(int id, int align, int x, int y)
         break;
     }
 
-    w = MENU_CLAMP(w, 0, 0x1FF);
-    x = MENU_CLAMP(x, 0, 0x1FF - w);
+    w = MENU_CLAMP(w, 0, MENU_SCREEN_W - 1);
+    x = MENU_CLAMP(x, 0, MENU_SCREEN_W - 1 - w);
     if (TOGetMessageWindowMode() == 1) {
         h = MENU_CLAMP(h, 4, 0x7F);
         y = MENU_CLAMP(y, 4, 0x7B - h);
     } else {
-        h = MENU_CLAMP(h, 4, 0x19F);
+        h = MENU_CLAMP(h, 4, MENU_SCREEN_H - 1);
         y = MENU_CLAMP(y, 4, 0x19B - h);
     }
     TOPlaceMessageWindow(id, x, y, w, h);
@@ -807,9 +808,9 @@ void TOSetMessageWindowPositionRect(int id, int align, int x, int y, int w, int 
         y -= h;
         break;
     }
-    w = MENU_CLAMP(w, 0, 0x1FF);
+    w = MENU_CLAMP(w, 0, MENU_SCREEN_W - 1);
     h = MENU_CLAMP(h, 4, 0x19B);
-    x = MENU_CLAMP(x, 0, 0x1FF - w);
+    x = MENU_CLAMP(x, 0, MENU_SCREEN_W - 1 - w);
     y = MENU_CLAMP(y, 4, 0x19B - h);
     TOPlaceMessageWindow(id, x, y, w, h);
 }

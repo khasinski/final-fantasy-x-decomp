@@ -30,7 +30,7 @@ extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 int flare_fury_scene_init(void)
@@ -70,7 +70,7 @@ int flare_fury_scene_init(void)
             tp++;
         }
 
-        particle_mgr_start(mgr, ctx, 0, delay, 30, particle_apply_damage, scale);
+        particle_mgr_start(mgr, ctx, 0, scale, delay, 30, particle_apply_damage);
         effect_target_get_pos(id, ctx->trans.f, mode);
         ctx->rot.v.y = ang;
         ctx->trans.f[1] -= 0.5f;

@@ -1,17 +1,20 @@
-/* EE Battle-Effect Overlay: group 0x11, file 09573
- * Load base: 0x01B00000, .text: 0x01B006C0..0x01B01130 (25 functions)
- */
+/* Overlay 09573, death of a boss: the model gives off sparks, turns transparent and disappears. */
 #include "rcef_overlay.h"
 #include "rcef_pose.h"
+#include "ffx/model_draw_types.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[];
-extern int g_dissolve_frame;  /* frame counter */
-extern int *g_caster_rcef_chr; /* screen-effect object */
-extern int g_caster_id;  /* caster */
-extern struct Chr *g_caster_chr;  /* caster chr handle */
+extern int g_dissolve_frame;
+extern int *g_caster_rcef_chr; /* model of the caster, drawn by this effect (rcefChrInit) */
+extern int g_caster_id;
+extern struct Chr *g_caster_chr;
 extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
+
+/* How the model is drawn, 0x10 behind its start (RcefObj100 of rcef_1A21E0.c). */
+#define CASTER_DRAW (&((OpMdDrawBlock *)(g_caster_rcef_chr + 4))->request)
+#define FADE_OUT_FRAMES 130
 
 void rcefMainColorUpdate(void);
 void rcefColorSetManual(int a0);
@@ -44,12 +47,12 @@ void boss_death_chr_dissolve_fade_out(W3Task *task);
 void boss_death_seq_init_wait_cue(W3Task *task)
 {
     int caster = g_RcefMainCaster;
-    struct Chr *h;
+    struct Chr *chr;
 
     g_caster_id = caster;
-    h = rcefGetChrHandle(caster);
-    g_caster_chr = h;
-    Ch_ModelSetHide(h, 0, 0);
+    chr = rcefGetChrHandle(caster);
+    g_caster_chr = chr;
+    Ch_ModelSetHide(chr, 0, 0);
     Ch_ModelSetHide(g_caster_chr, 1, 1);
     Ch_ModelSetHide(g_caster_chr, 2, 0);
     g_dissolve_frame = 0;
@@ -117,40 +120,40 @@ void boss_death_ground_burst_par_task(W3Task *task)
 void boss_death_outward_spark_par_task(W3Task *task)
 {
     RcefObj *obj = (RcefObj *)task;
-    float d[4] __attribute__((aligned(16))); /* VU0 reads and writes a full quadword. */
-    float q[4];
+    float position[4] __attribute__((aligned(16))); /* VU0 reads and writes a full quadword. */
+    float velocity[4];
     float one = 1.0f;
-    float s;
-    float h;
+    float scale;
+    float distance;
     int caster = g_RcefMainCtx.caster;
 
-    d[0] = RCEF_RANDOM() * 2.0f - one;
-    d[1] = -(RCEF_RANDOM()) * 0.5f - 0.5;
-    d[2] = RCEF_RANDOM() * 2.0f - one;
-    sceVu0Normalize(d, d);
-    sceVu0ScaleVectorXYZ(q, d, 0.001f);
-    h = RCEF_RANDOM() * 5.0f + 20.0f;
-    sceVu0ScaleVectorXYZ(d, d, h);
-    d[1] = d[1] * 0.8f;
-    d[2] = d[2] * 1.8f;
-    s = RCEF_RANDOM() * 0.15f + 0.1f;
+    position[0] = RCEF_RANDOM() * 2.0f - one;
+    position[1] = -(RCEF_RANDOM()) * 0.5f - 0.5;
+    position[2] = RCEF_RANDOM() * 2.0f - one;
+    sceVu0Normalize(position, position);
+    sceVu0ScaleVectorXYZ(velocity, position, 0.001f);
+    distance = RCEF_RANDOM() * 5.0f + 20.0f;
+    sceVu0ScaleVectorXYZ(position, position, distance);
+    position[1] = position[1] * 0.8f;
+    position[2] = position[2] * 1.8f;
+    scale = RCEF_RANDOM() * 0.15f + 0.1f;
     obj->flagsBC |= RCEF_OBJ_FACE_VELOCITY;
     rcefObjAttachChrOpt(obj, caster, 0);
-    obj->scale[0] = s;
-    obj->scale[1] = s;
-    obj->scale[2] = s;
+    obj->scale[0] = scale;
+    obj->scale[1] = scale;
+    obj->scale[2] = scale;
     obj->pos[3] = 0;
     obj->vel[3] = 0;
     obj->rot[1] = 0;
     obj->rot[2] = 0;
     obj->rot[3] = 0;
     obj->scale[3] = 0;
-    obj->pos[0] = d[0];
-    obj->pos[1] = d[1];
-    obj->pos[2] = d[2];
-    obj->vel[0] = q[0];
-    obj->vel[1] = q[1];
-    obj->vel[2] = q[2];
+    obj->pos[0] = position[0];
+    obj->pos[1] = position[1];
+    obj->pos[2] = position[2];
+    obj->vel[0] = velocity[0];
+    obj->vel[1] = velocity[1];
+    obj->vel[2] = velocity[2];
     obj->rot[0] = 90.0f;
     rcefMainKickPar(&g_RcefMainCtx, obj, 0, 1);
     rcefTaskSetSeq(task, rcef_seq_task_finish);
@@ -187,10 +190,10 @@ void boss_death_motion_75_finish(W3Task *task)
 
 void boss_death_chr_dissolve_init(W3Task *task)
 {
-    void *o = rcefChrAlloc();
+    void *model = rcefChrAlloc();
 
-    g_caster_rcef_chr = o;
-    rcefChrNew(o, g_caster_id, 1, 1);
+    g_caster_rcef_chr = model;
+    rcefChrNew(model, g_caster_id, 1, 1);
     rcefColorSet(0, 0, 0, 64, 15);
     rcefColorSetManual(1);
     rcefTaskSetSeq(task, boss_death_chr_dissolve_sparks);
@@ -198,15 +201,15 @@ void boss_death_chr_dissolve_init(W3Task *task)
 
 void boss_death_chr_dissolve_sparks(W3Task *task)
 {
-    int n;
+    int frame;
 
-    n = ++g_dissolve_frame;
-    if (n < 150) {
-        if (n < 75) {
-            if (n % 12 == 0) {
+    frame = ++g_dissolve_frame;
+    if (frame < 150) {
+        if (frame < 75) {
+            if (frame % 12 == 0) {
                 rcefMainCreateTask(&g_RcefMainCtx, boss_death_outward_spark_par_task);
             }
-        } else if ((n & 7) == 0) {
+        } else if ((frame & 7) == 0) {
             rcefMainCreateTask(&g_RcefMainCtx, boss_death_outward_spark_par_task);
         }
     } else {
@@ -220,9 +223,9 @@ void boss_death_chr_dissolve_sparks(W3Task *task)
 
 void boss_death_chr_dissolve_pause(W3Task *task)
 {
-    g_dissolve_frame = g_dissolve_frame + 1;
+    g_dissolve_frame++;
     if (g_dissolve_frame >= 5) {
-        g_caster_rcef_chr[4] &= ~8;
+        CASTER_DRAW->flags &= ~8;
         g_dissolve_frame = 0;
         rcefTaskSetSeq(task, boss_death_chr_dissolve_fade_out);
     }
@@ -237,13 +240,13 @@ void boss_death_chr_dissolve_fade_out(W3Task *task)
             rcefMainCreateTask(&g_RcefMainCtx, boss_death_outward_spark_par_task);
         }
     }
-    ((u8 *)g_caster_rcef_chr)[0x2B] = (130 - g_dissolve_frame) * 128 / 130;
-    if (g_dissolve_frame != 130) {
+    CASTER_DRAW->color.channel[3] = (FADE_OUT_FRAMES - g_dissolve_frame) * 128 / FADE_OUT_FRAMES;
+    if (g_dissolve_frame != FADE_OUT_FRAMES) {
         rcefMainColorUpdate();
     }
     rcefChrDraw(g_caster_rcef_chr);
-    g_dissolve_frame = g_dissolve_frame + 1;
-    if (g_dissolve_frame > 130) {
+    g_dissolve_frame++;
+    if (g_dissolve_frame > FADE_OUT_FRAMES) {
         rcefSetDamage(g_caster_id, 10);
         MsSetChrVisible(g_caster_id, 0);
         rcefChrDelete(g_caster_rcef_chr);
