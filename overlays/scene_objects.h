@@ -47,10 +47,10 @@ typedef struct {
 typedef struct {
     float pos[4], vel[3], acc[3];
     ShapeAnimation *animation;
-    int flag2C;
+    int inViewSpace;            /* 0x2C pos is a camera-space position: no rotation, no camera matrix */
     void *cb;
     float scale, scaleVel, scaleAcc;
-    s16 unk40, pad42;
+    s16 rotation, pad42;
     u32 color;
     s16 timer, frame;
     u8 pad4C[4];

@@ -27,11 +27,11 @@ void scene_sprite_pool_draw(void)
     for (i = 256; i != 0; i--, sprite++) {
         if (sprite->animation) {
             ShapeFrame *frame;
-            if (sprite->flag2C) {
+            if (sprite->inViewSpace) {
                 model[0][0] = model[1][1] = model[2][2] = sprite->scale;
                 *(u_long128 *)model[3] = *(u_long128 *)sprite->pos;
             } else {
-                pppGetRotMatrixZ(model, sprite->unk40);
+                pppGetRotMatrixZ(model, sprite->rotation);
                 mtx_scale_3x3(model, model, sprite->scale);
                 *(u_long128 *)model[3] = *(u_long128 *)sprite->pos;
                 VU0_ABM_MUL_MATRIX(model, g_pppCameraMatrix, model);
