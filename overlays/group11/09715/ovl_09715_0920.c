@@ -1,49 +1,32 @@
-/* 09715/09757 GS scratchpad fade/sprite draw callback (512 B). */
+/* 09715, 09757: the white flash of the screen, a sprite over the whole picture. */
 
-#include "common.h"
-#include "ffx/dma_channel.h"
-
-typedef unsigned long u64;
-
-#include "../../types/SprQword.h"
-#include "ovl_resident.h"
+#include "gs_packet.h"
 #include "externs.h"
 
-extern SprQword g_GsEnvTestEntry;
+extern Qword g_GsEnvTestEntry;
 
 extern void particle_mgr_update(void *, void *);
 
 void screen_overlay_draw_white_flash_cb(void *unused0, void *unused1)
 {
     DmaChannel *ch;
-    SprQword *p;
+    Qword *p;
 
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
-    p = (SprQword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000003;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008002ULL;
-    p->d[1] = 0x0EULL;
-    p++;
-    p->d[0] = 0x0003000DULL;
-    p->d[1] = 0x47ULL;
-    p++;
-    p->d[0] = 0x0000008000000044ULL;
-    p->d[1] = 0x42ULL;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 2);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_ALPHA(0, 1, 0, 1, 128), GS_REG_ALPHA_1);
+    GS_PACKET_SEND(ch);
 
-    p = (SprQword *)0x70000000;
+    p = GS_PACKET;
     p->q = 0;
     p->w[0] = 0x70000004;
     p++;
     p->q = 0;
-    p->d[0] = 0x3023400000008001ULL;
-    p->d[1] = 0x551ULL;
+    p->d[0] = SCE_GIF_SET_TAG(1, 1, 1, 0x46, 0, 3);     /* one sprite, blended */
+    p->d[1] = 0x551;                                    /* RGBAQ, XYZ2, XYZ2 */
     p++;
     p->w[0] = 255;
     p->w[1] = 255;
@@ -59,21 +42,11 @@ void screen_overlay_draw_white_flash_cb(void *unused0, void *unused1)
     p->w[1] = 0x8CF8;
     p->w[2] = 0;
     p->w[3] = 0;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_SEND(ch);
 
-    p = (SprQword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000002;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 0x0EULL;
-    p++;
-    p->d[0] = g_GsEnvTestEntry.d[0];
-    p->d[1] = 0x47ULL;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_BEGIN(p, 1);
+    GS_PACKET_ADD(p, g_GsEnvTestEntry.d[0], GS_REG_TEST_1);
+    GS_PACKET_SEND(ch);
 
     particle_mgr_update(g_ovl_mgr, g_ppp_packet_buf);
 }

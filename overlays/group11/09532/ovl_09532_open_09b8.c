@@ -2,6 +2,7 @@
 #include "particle_runtime.h"
 #include "animated_particle.h"
 
+#include "random_unit.h"
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
@@ -36,11 +37,11 @@ void luca_water_spawn_bubble(void *pool, void *shape_anim, float *center)
         return;
     }
     p->remaining = 0x10;
-    p->pos[0] = center[0] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[1] = center[1] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->pos[2] = center[2] + (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = ((float)(rand() & 0x7FFF) / 32767.0f) * 0.0625f;
+    p->pos[0] = center[0] + RANDOM_SIGNED() * 7.0f;
+    p->pos[1] = center[1] + RANDOM_SIGNED() * 7.0f;
+    p->pos[2] = center[2] + RANDOM_SIGNED() * 7.0f;
+    p->anim.rotation = TkDegtoRad(RANDOM_UNIT() * 360.0f);
+    p->anim.scale = RANDOM_UNIT() * 0.0625f;
 }
 
 int luca_water_saha_bubble_init(void)

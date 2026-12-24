@@ -1,21 +1,10 @@
 #include "common.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 #include "scene.h"
 
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
-
-static inline void wrap_angle(float *angle, float step)
-{
-    float a = *angle + step;
-
-    if (a > 3.1415927f) {
-        a -= 6.2831855f;
-    } else if (a < -3.1415927f) {
-        a += 6.2831855f;
-    }
-    *angle = a;
-}
 
 void bahamut_summon_approach_spin_step(void)
 {
