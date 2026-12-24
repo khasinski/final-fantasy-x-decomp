@@ -1038,20 +1038,17 @@ void AtelEventRequestBattleEndEntries(int a, int battleKey)
     AtelSetCurrentCtrl(v1);
 }
 
-int Atel_BattleEndMovieStep(s32 *state)
+/* One step of the movie after a battle: wait for the disc and the sound, start the movie, wait for its end. ret is a parameter as in
+ * Atel_ChrRegCallback, where it can change on the way; here only the last step sets it. */
+static inline int Atel_BattleEndMovieNext(s32 *state, int step, int ret)
 {
-    int ret = 0;
-    int s = *state;
-
-loop:
-    switch (s) {
+    switch (step) {
     case 0:
         *state = 1;
     case 1:
         if (GetCD()->f8(1) == 0 && SndIsReadStatus() == 0) {
             *state = 2;
-            s = 2;
-            goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            return Atel_BattleEndMovieNext(state, 2, ret);
         }
         break;
     case 2:
@@ -1081,6 +1078,11 @@ loop:
         break;
     }
     return ret;
+}
+
+int Atel_BattleEndMovieStep(s32 *state)
+{
+    return Atel_BattleEndMovieNext(state, *state, 0);
 }
 
 void AtelRegistBattleEndMovie(s32 a, s32 b)
