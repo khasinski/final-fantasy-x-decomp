@@ -157,57 +157,23 @@ void MsAtelRequestAdd(int a, int b, int c, int d) {
 }
 
 MsAtelTarget *MsAtelFindTarget(MsAtelRequestTable *p, int idx, int *out) {
-    register u8 *base __asm__("$7") = (u8 *)p; /* DEBT(REG): preserve the table base in a3 while a0 becomes the map count. */
-    u8 *tbl = base + offsetof(MsAtelRequestTable, map);
+    if (p != 0) {
+        int entry = *out;
+        u8 *map = p->map;
+        int count = p->count;
 
-    if (base != 0) {
-        int val = *out;
-        register u8 *ent_p __asm__("$8"); /* DEBT(REG): keep the indexed map address in t0 before the slot load. */
-        u32 ent_idx;
+        if (map[idx] != 0xFF && idx < count) {
+            MsAtelTarget *target = (MsAtelTarget *)((u8 *)p + ((count + 1) & ~1) + offsetof(MsAtelRequestTable, map));
+            u16 *entries;
 
-        ent_p = tbl + idx;
-        __asm__("" : "+r"(base), "+r"(tbl), "+r"(ent_p) : "r"(val)); /* DEBT(ORDER): read the requested entry before indexing the map. */
-        ent_idx = *ent_p;
-        {
-            register u32 cnt __asm__("$4"); /* DEBT(REG): load the count into a0 in the sentinel branch delay slot. */
-            cnt = ((MsAtelRequestTable *)base)->count;
-            if (ent_idx != 0xFF && idx < (int)cnt) {
-                register u8 *aligned __asm__("$2") = base + ((cnt + 1) & ~1); /* DEBT(REG): keep the even-aligned table base in v0. */
-                register int ent_off __asm__("$4") = ent_idx; /* DEBT(REG): reuse a0 for the scaled target index after checking the count. */
-                register u8 *ent_base __asm__("$5"); /* DEBT(REG): build the returned target pointer in a1. */
-                MsAtelTarget *ent;
-                register s32 off __asm__("$3"); /* DEBT(REG): load the signed list displacement into v1. */
-                MsAtelEntryList *list;
-                register u16 *sub __asm__("$3"); /* DEBT(REG): reuse v1 for the entries following the list count. */
-                int n;
-                int r;
-
-                __asm__("" :  : "r"(ent_off)); /* DEBT(ORDER): add the padded map length before scaling the target index. */
-                ent_off *= (int)sizeof(MsAtelTarget);
-                __asm__(""); /* DEBT(ORDER): finish scaling before adding the two-byte header. */
-                ent_base = aligned + offsetof(MsAtelRequestTable, map);
-                ent = (MsAtelTarget *)(ent_base + ent_off);
-                off = ent->listOffset;
-                list = (MsAtelEntryList *)(base + off);
-                n = list->count;
-                sub = list->entries;
-                if (val < n) {
-                    r = sub[val];
-                    if (r == 0xFFFF) {
-                        goto set_neg1; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-store:
-                    {
-                        MsAtelTarget *ret = ent;
-                        __asm__("" : "+r"(r)); /* DEBT(ORDER): keep the return pointer live before the output store. */
-                        *out = r;
-                        return ret;
-                    }
-                }
-set_neg1:
-                r = -1;
-                goto store; /* DEBT(GOTO): preserve ee-gcc CFG */
+            target += map[idx];
+            entries = (u16 *)((u8 *)p + target->listOffset);
+            if (entry < *entries++ && entries[entry] != 0xFFFF) {
+                *out = entries[entry];
+                return target;
             }
+            *out = -1;
+            return target;
         }
     }
     return 0;
