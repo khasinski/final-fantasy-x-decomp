@@ -319,7 +319,7 @@ extern char g_OpuTcNoBlockMonsterMsg[];
 int opus_get_monster_gstex(int idx);
 int opus_get_monster_gsclut(int idx);
 struct Oef2Hdr;
-void op_oef2_tex0_remap(struct Oef2Hdr *base, int oldTexture, int oldClut, int newTexture, int newClut);
+void op_oef2_tex0_remap(struct Oef2Hdr *base, u16 oldTexture, u16 oldClut, u16 newTexture, u16 newClut);
 void func_002EA328(int code);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
 
@@ -403,10 +403,10 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
                 tex = op_oef2_a_get(effect, 2, arg);
                 clut = op_oef2_a_get(effect, 3, arg);
                 if (tex->relocated == 0) {
-                    u32 oldTexture = tex->header.halfwords[0] & 0x3FFF;
-                    int newTexture = op_oef2_tex_pos_set(tex, texturePage);
-                    u32 oldClut = clut->address;
-                    int newClut = op_oef2_clut_change_monster(clut, clutPage);
+                    u16 oldTexture = tex->header.halfwords[0] & 0x3FFF;
+                    u16 newTexture = op_oef2_tex_pos_set(tex, texturePage);
+                    u16 oldClut = clut->address;
+                    u16 newClut = op_oef2_clut_change_monster(clut, clutPage);
                     op_oef2_tex0_remap(effect, oldTexture, oldClut, newTexture, newClut);
                 }
                 for (i = 0; i < 2; i++) {
