@@ -58,7 +58,7 @@ typedef struct EgoStdMat {
     struct {
         int x, y, z;
     } rot;                      /* 0x120 world rotation angles */
-    EgoNode *parent;            /* 0x12C EgoStdMat */
+    struct EgoStdMat *parent;   /* 0x12C */
     EgoFloat4 scale;            /* 0x130 world scale */
     EgoVec *n0;           /* 0x140 position */
     EgoVec *n2;           /* 0x144 scale */

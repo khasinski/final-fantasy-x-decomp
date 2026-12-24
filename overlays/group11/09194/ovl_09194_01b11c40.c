@@ -37,7 +37,7 @@ void EgoChrMat_visit(register EgoChrMatVisit *arg)
     }
     if (node->parent != 0) {
         EgoIter c;
-        c.cur = node->parent;
+        c.cur = &node->parent->node;
         c.mark = arg->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
