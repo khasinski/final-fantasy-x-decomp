@@ -21,9 +21,9 @@ void reels_status_hit_start(TrailFlight *item, float *rot, s32 idx) {
     sub->param.chr = effect_target_get_chr_id(item->target);
 }
 
-void reels_status_ball_flight_task(P8Task *arg0) {
+void reels_status_ball_flight_task(P8Task *task) {
     float pos[4];
-    TrailFlight *item = arg0->arg.work;
+    TrailFlight *item = task->arg.work;
     TrailVolley *blk = &g_scene->volley;
     float t;
     s32 i;
@@ -47,6 +47,6 @@ void reels_status_ball_flight_task(P8Task *arg0) {
         reels_status_hit_start(item, item->angles, blk->mode);
         particle_mgr_free(&g_particle_mgr, &item->moving);
         blk->completed++;
-        effect_task_free(arg0);
+        effect_task_free(task);
     }
 }

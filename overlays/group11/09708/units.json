@@ -165,9 +165,9 @@
     "functions": 21,
     "discovered_code_bytes": 2076,
     "syms": {
-      "D_01B02920": "0x01B02920",
-      "D_01B02930": "0x01B02930",
-      "D_01B02940": "0x01B02940"
+      "g_look_at_up": "0x01B02920",
+      "g_msg_tt_scene_init": "0x01B02930",
+      "g_msg_tt_scene_close": "0x01B02940"
     }
   },
   {
@@ -234,7 +234,7 @@
       "g_effect_frame": "0x01B00C30",
       "g_tidus_chr": "0x01B00C34",
       "g_yuna_chr": "0x01B00C38",
-      "D_01B02820": "0x01B02820",
+      "g_msg_s1_hamonlight_init": "0x01B02820",
       "lake_build_surface_mtx_bone3": "0x01B00E68",
       "effect_debug_log": "0x01B02430"
     }

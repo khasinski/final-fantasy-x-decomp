@@ -9,10 +9,11 @@
 #include "screen_projection.h"
 
 typedef struct {
-    float m0[4][4], m1[4][4];
+    float m0[4][4], m1[4][4];       /* of the upper and of the lower half */
     float rot[3], deceleration;
     float drot[3], speed;
-    void *pA0, *pA4, *pA8;
+    void *upperMesh, *lowerMesh;    /* 0xA0: the two halves, see zanmato_slice_target_mesh */
+    void *vertices;                 /* 0xA8: of both */
     float planeY, height;
     int alpha, delay, fadeDelay, fadeFrames, mode;
     u32 padC8[2];

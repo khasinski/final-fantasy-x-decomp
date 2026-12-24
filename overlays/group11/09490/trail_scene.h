@@ -43,7 +43,7 @@ ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 void particle_apply_damage(P8PObj *);
 
 extern AnimatedParticleSlot *g_animated_particle_pool;
-void effect_color_flash_start(TrailFlash *, int);
+void effect_color_flash_start(ColorTrack *, int);
 void effect_color_flash_task_gated(P8Task *);
 P8Task *animated_particle_pool_init(AnimatedParticleSlot *, int);
 void animated_particle_pool_update_gated(P8Task *);

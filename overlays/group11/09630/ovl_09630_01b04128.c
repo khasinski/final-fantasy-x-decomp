@@ -7,12 +7,12 @@ extern void *effect_target_get_handle(int);
 
 void shiva_summon_blend_draw_stop(void)
 {
-    MeshEffect09630 *s0 = g_scene_work;
+    MeshEffect09630 *work = g_scene_work;
     void *h;
 
-    if (s0->drawTask != 0) {
-        effect_task_free(s0->drawTask);
-        s0->drawTask = 0;
+    if (work->drawTask != 0) {
+        effect_task_free(work->drawTask);
+        work->drawTask = 0;
     }
     h = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(h, -1, -1);

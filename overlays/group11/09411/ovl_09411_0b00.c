@@ -2,14 +2,9 @@
 #include "p8_particle_setup.h"
 /* 09411 main init (276 B, 09411 @ 0x01B00B00). */
 
-typedef struct {
-    int w00;
-    int w04;
-} StatePair;
-
 extern u8 g_work_mem[];
 extern int g_effect_id;
-extern StatePair g_targets;
+extern P8Targets g_targets;
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 *g_shape_packet_buf;
@@ -36,8 +31,8 @@ int klikk_appear_scene_init(void)
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
     g_shape_packet_buf = p + 0x140000;
-    g_targets.w00 = 0x14;
-    g_targets.w04 = 0;
+    g_targets.chr = 0x14;
+    g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
     {
         P8PppMgr *mgr = &g_particle_mgr;

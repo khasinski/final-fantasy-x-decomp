@@ -546,35 +546,35 @@ int TOCountLineBreaks(u8 *s)
 }
 
 s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
-    TOMsgWindow **temp_20;
-    TOMsgWindow *temp_2_3;
-    TOMsgWindow *temp_3;
-    TOMsgWindow *temp_3_2;
-    TOMsgWindow *temp_4;
-    s32 temp_2;
-    s32 temp_2_2;
-    u8 *var_17;
+    TOMsgWindow **slot;
+    TOMsgWindow *altWin;
+    TOMsgWindow *win;
+    TOMsgWindow *primaryWin;
+    TOMsgWindow *initWin;
+    s32 swapFlag;
+    s32 swapFlag2;
+    u8 *altText;
 
-    var_17 = b;
-    temp_2 = TOGetFFXLangSwapFlag();
-    if ((temp_2 == 1) && (MsGetSaveConfigEnglish() == temp_2)) {
-        var_17 = ((g_TkMenuTutoActive ^ 1) == 0) ? a : var_17;
+    altText = b;
+    swapFlag = TOGetFFXLangSwapFlag();
+    if ((swapFlag == 1) && (MsGetSaveConfigEnglish() == swapFlag)) {
+        altText = ((g_TkMenuTutoActive ^ 1) == 0) ? a : altText;
     }
-    temp_20 = &g_TOMsgWindows[w];
-    temp_3 = *temp_20;
-    temp_3->primaryText = a;
-    temp_3->alternateText = var_17;
-    temp_3->primaryPage = a;
-    temp_3->alternatePage = var_17;
-    temp_2_2 = TOGetFFXLangSwapFlag();
-    if ((temp_2_2 == 1) && (MsGetSaveConfigEnglish() == temp_2_2)) {
-        temp_2_3 = *temp_20;
-        temp_2_3->messageStart = temp_2_3->alternateText;
-        temp_2_3->pageStart = temp_2_3->alternatePage;
+    slot = &g_TOMsgWindows[w];
+    win = *slot;
+    win->primaryText = a;
+    win->alternateText = altText;
+    win->primaryPage = a;
+    win->alternatePage = altText;
+    swapFlag2 = TOGetFFXLangSwapFlag();
+    if ((swapFlag2 == 1) && (MsGetSaveConfigEnglish() == swapFlag2)) {
+        altWin = *slot;
+        altWin->messageStart = altWin->alternateText;
+        altWin->pageStart = altWin->alternatePage;
     } else {
-        temp_3_2 = g_TOMsgWindows[w];
-        temp_3_2->messageStart = temp_3_2->primaryText;
-        temp_3_2->pageStart = temp_3_2->primaryPage;
+        primaryWin = g_TOMsgWindows[w];
+        primaryWin->messageStart = primaryWin->primaryText;
+        primaryWin->pageStart = primaryWin->primaryPage;
     }
     g_TOMsgWindows[w]->macroColumn = 0;
     if (MsGetSaveConfigCreditName() == 1) {
@@ -582,8 +582,8 @@ s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
     } else {
         g_TOMsgWindows[w]->creditName = 0;
     }
-    temp_4 = g_TOMsgWindows[w];
-    return temp_4->initText(temp_4);
+    initWin = g_TOMsgWindows[w];
+    return initWin->initText(initWin);
 }
 
 int TOGetMessageWindowMode(void);
@@ -879,7 +879,7 @@ int TOGetEasyMesWHFontL(u8 *text, int *w, int *h)
 s32 TOConvAlbhedWord(u8 *s, u8 *buf);
 void TOSetMessageChoice(int a, int b, int c, int d, int e);
 
-u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
+u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int fontMode, int scanMode)
 {
     u8 buf[0x10];
     u8 numBuf[0x20];
@@ -890,27 +890,27 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
     int maxH = 0;
     int curW = 0;
     int lineSp;
-    int flagHi = a5 & 0xFF00;
+    int flagHi = scanMode & 0xFF00;
     int running = 1;
     int curH;
     int padFlag;
 
-    a5 &= 0xF;
-    if (a4 == 1 || a4 == 3) {
+    scanMode &= 0xF; /* from here on where to stop, 0: at the end of the text, 1: of the page, 3: of the line */
+    if (fontMode == 1 || fontMode == 3) {
         lineSp = 4;
     } else {
         lineSp = 2;
     }
     curH = lineSp + 18;
-    padFlag = (a4 == 3);
+    padFlag = (fontMode == 3);
     do {
         switch (TOGetGroup(*s)) {
         case 4:
             if (id >= 0 && g_TOMsgWindows[id]->albhed == 0x4000) {
                 TOConvAlbhedWord(s, buf);
-                TOGetFontWidthInterMode(buf, a4, &charW);
+                TOGetFontWidthInterMode(buf, fontMode, &charW);
             } else {
-                TOGetFontWidthInterMode(s, a4, &charW);
+                TOGetFontWidthInterMode(s, fontMode, &charW);
             }
             curW += charW;
             break;
@@ -935,13 +935,13 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
                     maxH = curH;
                 }
                 curH = lineSp + 18;
-                if (a5 != 0) {
+                if (scanMode != 0) {
                     running = 0;
                 }
                 break;
             case 3:
                 curH += 18 + lineSp;
-                if (a5 == 3) {
+                if (scanMode == 3) {
                     if (curH > maxH) {
                         maxH = curH;
                         running = 0;
@@ -953,7 +953,7 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
         case 2:
             if (*s == 7) {
                 if (id >= 0 && s[1] == 0x38 && g_TOMsgWindows[id]->prefixWords == 0) {
-                    ((s16 *)g_TOMsgWindows[id])[7] = 1;
+                    g_TOMsgWindows[id]->centered = 1;
                 }
                 if ((s8)(s[1] - 0x40) >= 0) {
                     curW = (s[1] - 0x40) * 4;
@@ -977,7 +977,7 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
                 if (*s == 0x10 && id >= 0) {
                     if (s[1] >= 0x50 && s[1] < 0x60) {
                         TOIntToMes(g_TOMsgSelects[id]->value, numBuf, s[1] - 0x4F, 1);
-                        _TOGetMessageWH(id, numBuf, &subW, &subH, a4, 0);
+                        _TOGetMessageWH(id, numBuf, &subW, &subH, fontMode, 0);
                         g_TOMsgWindows[id]->hasInput = 1;
                         curW += subW;
                     }
@@ -988,7 +988,7 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
             }
             break;
         case 3:
-            curW += TOGetChangeMacroWidth(id, s, a4);
+            curW += TOGetChangeMacroWidth(id, s, fontMode);
             break;
         }
         s = TOSkipCode(s);
@@ -998,14 +998,14 @@ u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
     return s;
 }
 
-void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
+void _TOScanSelecterWH(int id, u8 *s, int fontMode, int scanFlags)
 {
     u8 numBuf[0x20];
     u8 buf[0x10];
     s16 subW;
     s16 subH;
     int charW;
-    int mode = a3 & 0xF;
+    int mode = scanFlags & 0xF;
     int maxH = 0;
     int lineSp;
     MessageInputEntry *curEnt = 0;
@@ -1014,7 +1014,7 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
     int curH;
     int i;
 
-    if (a2 == 1 || a2 == 3) {
+    if (fontMode == 1 || fontMode == 3) {
         lineSp = 4;
     } else {
         lineSp = 2;
@@ -1027,9 +1027,9 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
         case 4:
             if (g_TOMsgWindows[id]->albhed == 0x4000) {
                 TOConvAlbhedWord(s, buf);
-                TOGetFontWidthInterMode(buf, a2, &charW);
+                TOGetFontWidthInterMode(buf, fontMode, &charW);
             } else {
-                TOGetFontWidthInterMode(s, a2, &charW);
+                TOGetFontWidthInterMode(s, fontMode, &charW);
             }
             curW += charW;
             break;
@@ -1039,9 +1039,9 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
                 curEnt = 0;
             }
             curW = 0;
-            if (((s16 *)g_TOMsgWindows[id])[7] == 1) {
-                _TOGetMessageWH(id, s + 1, &subW, &subH, a2, 3);
-                curW = (((s16 *)g_TOMsgWindows[id])[0x22] - ((s16 *)g_TOMsgWindows[id])[0x20] - subW) / 2;
+            if (g_TOMsgWindows[id]->centered == 1) {
+                _TOGetMessageWH(id, s + 1, &subW, &subH, fontMode, 3);
+                curW = (g_TOMsgWindows[id]->box.x1 - g_TOMsgWindows[id]->box.x0 - subW) / 2;
             }
             switch (*s) {
             case 0:
@@ -1067,12 +1067,12 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
             break;
         case 2:
             if (*s == 7) {
-                _TOGetMessageWH(id, s + 2, &subW, &subH, a2, 3);
+                _TOGetMessageWH(id, s + 2, &subW, &subH, fontMode, 3);
                 if (s[1] == 0x38) {
-                    curW = (((s16 *)g_TOMsgWindows[id])[0x22] - ((s16 *)g_TOMsgWindows[id])[0x20] - subW) / 2;
+                    curW = (g_TOMsgWindows[id]->box.x1 - g_TOMsgWindows[id]->box.x0 - subW) / 2;
                 } else {
                     if (s[1] == 0x31) {
-                        curW = (((s16 *)g_TOMsgWindows[id])[0x22] - ((s16 *)g_TOMsgWindows[id])[0x20] - subW) / 2;
+                        curW = (g_TOMsgWindows[id]->box.x1 - g_TOMsgWindows[id]->box.x0 - subW) / 2;
                     }
                     if ((s8)(s[1] - 0x40) >= 0) {
                         curW = (s[1] - 0x40) * 4;
@@ -1088,7 +1088,7 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
                 if (*s == 0x10) {
                     if (s[1] >= 0x50 && s[1] < 0x60) {
                         TOIntToMes(g_TOMsgSelects[id]->value, numBuf, s[1] - 0x4F, 1);
-                        _TOGetMessageWH(id, numBuf, &subW, &subH, a2, 0);
+                        _TOGetMessageWH(id, numBuf, &subW, &subH, fontMode, 0);
                         TOSetMessageChoice(id, s[1] - 0x4F, curW, curH, subW);
                         curW += subW;
                     } else {
@@ -1109,7 +1109,7 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
             }
             break;
         case 3:
-            curW += TOGetChangeMacroWidth(id, s, a2);
+            curW += TOGetChangeMacroWidth(id, s, fontMode);
             break;
         }
         s = TOSkipCode(s);
@@ -1193,7 +1193,7 @@ char *TOFuncMacroCmdValue(MenuMacroArg *arg);
 
 u8 *TOGetChangeMacroAddress(int id, u8 *s)
 {
-    u8 tmp[16];
+    u8 macroCode[16];
     u8 *base;
     u8 *ret HOST_ONLY(= 0); /* not set in the original for commands 0x14, 0x15 and 0x18 */
     u8 *tbl;
@@ -1268,10 +1268,10 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
             if ((u8)g_TOMacroCmds[id][idx]->type >= 0x13 && (u8)g_TOMacroCmds[id][idx]->type <= 0x23) {
                 g_TOMacroCmds[id][idx]->type += g_TOMacroCmds[id][idx]->value / 0xD0;
                 g_TOMacroCmds[id][idx]->value %= 0xD0;
-                tmp[0] = g_TOMacroCmds[id][idx]->type;
-                tmp[1] = g_TOMacroCmds[id][idx]->value + 0x30;
-                tmp[2] = 0;
-                ret = TOGetChangeMacroAddress(id, tmp);
+                macroCode[0] = g_TOMacroCmds[id][idx]->type;
+                macroCode[1] = g_TOMacroCmds[id][idx]->value + 0x30;
+                macroCode[2] = 0;
+                ret = TOGetChangeMacroAddress(id, macroCode);
             }
             if ((u8)g_TOMacroCmds[id][idx]->type >= 0x2B && (u8)g_TOMacroCmds[id][idx]->type <= 0x32) {
                 TOIntToMes(g_TOMacroCmds[id][idx]->value, g_TOMacroTextBuf, g_TOMacroCmds[id][idx]->type - 0x2A, 0);

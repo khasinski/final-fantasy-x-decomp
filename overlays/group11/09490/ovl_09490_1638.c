@@ -7,17 +7,17 @@ extern s32 g_SgFrameCount;
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void reels_elem_spawn_ice_particles(float *arg0) {
-    ShapeAnimation *val;
+void reels_elem_spawn_ice_particles(float *origin) {
+    ShapeAnimation *shape;
     AnimatedParticleSlot *p;
 
-    val = *particle_mgr_get_shape_anim(&g_particle_mgr, 0);
+    shape = *particle_mgr_get_shape_anim(&g_particle_mgr, 0);
     p = animated_particle_pool_alloc();
     if (p != 0) {
-        shape_player_init(&p->animation, val);
-        p->pos[0] = arg0[0] + op_random(2.0f);
-        p->pos[1] = arg0[1];
-        p->pos[2] = arg0[2] + op_random(2.0f);
+        shape_player_init(&p->animation, shape);
+        p->pos[0] = origin[0] + op_random(2.0f);
+        p->pos[1] = origin[1];
+        p->pos[2] = origin[2] + op_random(2.0f);
         p->pos[3] = 1.0f;
         p->velocity[0] = op_random(0.1f);
         p->velocity[1] = -(op_random_p(0.1f) + 0.2f);
@@ -38,11 +38,11 @@ void reels_elem_spawn_ice_particles(float *arg0) {
         if ((g_SgFrameCount & 7) == 0) {
             p = animated_particle_pool_alloc();
             if (p != 0) {
-                val = *particle_mgr_get_shape_anim(&g_particle_mgr, 10);
-                shape_player_init(&p->animation, val);
-                p->pos[0] = arg0[0] + op_random(2.0f);
-                p->pos[1] = arg0[1];
-                p->pos[2] = arg0[2] + op_random(2.0f);
+                shape = *particle_mgr_get_shape_anim(&g_particle_mgr, 10);
+                shape_player_init(&p->animation, shape);
+                p->pos[0] = origin[0] + op_random(2.0f);
+                p->pos[1] = origin[1];
+                p->pos[2] = origin[2] + op_random(2.0f);
                 p->pos[3] = 1.0f;
                 p->velocity[0] = op_random(0.25f);
                 p->velocity[1] = -op_random_p(0.5f);
@@ -60,18 +60,18 @@ void reels_elem_spawn_ice_particles(float *arg0) {
     }
 }
 
-void reels_elem_spawn_water_particles(float *arg0) {
+void reels_elem_spawn_water_particles(float *origin) {
     AnimatedParticleSlot *p;
-    ShapeAnimation *val;
+    ShapeAnimation *shape;
 
     if ((g_SgFrameCount & 3) == 0) {
         p = animated_particle_pool_alloc();
         if (p != 0) {
-            val = *particle_mgr_get_shape_anim(&g_particle_mgr, 14);
-            shape_player_init(&p->animation, val);
-            p->pos[0] = arg0[0] + op_random(2.0f);
-            p->pos[1] = arg0[1];
-            p->pos[2] = arg0[2] + op_random(2.0f);
+            shape = *particle_mgr_get_shape_anim(&g_particle_mgr, 14);
+            shape_player_init(&p->animation, shape);
+            p->pos[0] = origin[0] + op_random(2.0f);
+            p->pos[1] = origin[1];
+            p->pos[2] = origin[2] + op_random(2.0f);
             p->pos[3] = 1.0f;
             p->velocity[0] = op_random(0.25f);
             p->velocity[1] = -(op_random_p(0.5f) + 0.5f);
@@ -89,11 +89,11 @@ void reels_elem_spawn_water_particles(float *arg0) {
 
             p = animated_particle_pool_alloc();
             if (p != 0) {
-                val = *particle_mgr_get_shape_anim(&g_particle_mgr, 15);
-                shape_player_init(&p->animation, val);
-                p->pos[0] = arg0[0] + op_random(2.0f);
-                p->pos[1] = arg0[1];
-                p->pos[2] = arg0[2] + op_random(2.0f);
+                shape = *particle_mgr_get_shape_anim(&g_particle_mgr, 15);
+                shape_player_init(&p->animation, shape);
+                p->pos[0] = origin[0] + op_random(2.0f);
+                p->pos[1] = origin[1];
+                p->pos[2] = origin[2] + op_random(2.0f);
                 p->pos[3] = 1.0f;
                 p->velocity[0] = op_random(0.1f);
                 p->velocity[1] = -(op_random_p(0.3f) + 0.2f);

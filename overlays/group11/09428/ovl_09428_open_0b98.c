@@ -44,8 +44,8 @@ void aqua_breath_sweep_out_seq(W3Task *t)
         o->vel[3] = 0.0f;
     }
     for (i = 1; i < 2; i++) {
-        RcefObj *o3 = rcefMainCreateTask(&g_RcefMainCtx, rcef_spark_trail_parent_task_thunk);
-        aqua_breath_ring_particle_spawn(o3, ang, i, 2);
+        RcefObj *ring_obj = rcefMainCreateTask(&g_RcefMainCtx, rcef_spark_trail_parent_task_thunk);
+        aqua_breath_ring_particle_spawn(ring_obj, ang, i, 2);
     }
     g_breath_frame++;
     if (g_breath_frame >= 26) {
@@ -84,8 +84,8 @@ void aqua_breath_sweep_back_seq(W3Task *t)
         o->vel[3] = 0.0f;
     }
     for (i = 1; i < 2; i++) {
-        RcefObj *o3 = rcefMainCreateTask(&g_RcefMainCtx, rcef_spark_trail_parent_task_thunk);
-        aqua_breath_ring_particle_spawn(o3, ang, i, 2);
+        RcefObj *ring_obj = rcefMainCreateTask(&g_RcefMainCtx, rcef_spark_trail_parent_task_thunk);
+        aqua_breath_ring_particle_spawn(ring_obj, ang, i, 2);
     }
     g_breath_frame++;
     if (g_breath_frame >= 51) {

@@ -26,8 +26,6 @@ void Sg_EnvelopeNormWeight16(const u16 *records, Vec4 *dst, const Vec4 *matrix)
 }
 #endif
 
-__asm__(".align 3");
-
 void sg_normalize(Vec4 *vectors, int count)
 {
     Vec4 *end;

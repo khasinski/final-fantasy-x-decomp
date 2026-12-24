@@ -15,7 +15,7 @@ extern sceCdRMode g_MovieCdModeTable; /* read mode of the movie stream */
 
 extern struct MovWork *g_MovieDecodeWork;
 
-extern u8 g_CdDiskOpenCheck;
+extern s8 g_CdDiskOpenCheck;
 
 extern u8 *g_CdReadBuffer;
 
@@ -531,7 +531,7 @@ extern s8 g_HddInstallInfo;
 
 extern char g_YiMemorySrcFileName[]; /* "yiMemory.c", source file name handed to the allocator */
 
-extern u8 g_CdDefaultReadModeSpindle;
+extern sceCdRMode g_CdDefaultReadMode; /* read mode of all normal reads */
 
 extern SaTaskGroup *g_CdTaskGroup;
 

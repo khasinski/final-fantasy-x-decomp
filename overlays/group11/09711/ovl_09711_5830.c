@@ -26,19 +26,19 @@ static inline RingEnt_09711_5830 *alloc_ring(void)
     return e;
 }
 
-RingEnt_09711_5830 *scene_line_trail_pool_add(u_long128 *v0, u_long128 *v1, int a2, u8 *hdr, int a4, int a5, float f0)
+RingEnt_09711_5830 *scene_line_trail_pool_add(u_long128 *end_pos, u_long128 *start_pos, int duration, u8 *hdr, int color, int count, float scale)
 {
     RingEnt_09711_5830 *e = alloc_ring();
-    u_long128 q0 = *v0;
+    u_long128 end = *end_pos;
     int off = *(s16 *)(hdr + 16);
 
-    e->v0 = q0;
-    e->a24 = a5;
+    e->v0 = end;
+    e->a24 = count;
     e->tex = hdr + off;
-    e->v1 = *v1;
-    e->a2c = a2;
-    e->f34 = f0;
-    e->a30 = a4;
+    e->v1 = *start_pos;
+    e->a2c = duration;
+    e->f34 = scale;
+    e->a30 = color;
     e->a28 = 0;
     return e;
 }

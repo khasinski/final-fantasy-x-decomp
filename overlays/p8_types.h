@@ -125,6 +125,7 @@ struct P8PObj {
     union {
         int chr;       /* 0x120: target character */
         int countdown; /* 09440 uses this word for the fade callback */
+        int index;     /* 09475: hit triangle that the particle follows */
     } param;
     u16 flags;         /* 0x124: 0x8000 live, 0x4000 kill, 0x0001 paused */
     u8 mode;           /* 0x126: basis 0 euler zxy, 1 sceVu0RotMatrix, 2 mtx */

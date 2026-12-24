@@ -15,7 +15,7 @@ static inline float wrap_angle(float a) {
     return a;
 }
 
-void kozuka_embedded_knives_task(SceneTask *task) {
+void kozuka_embedded_knives_task(P8Task *task) {
     float m0[4][4];
     float m1[4][4];
     float m2[4][4];

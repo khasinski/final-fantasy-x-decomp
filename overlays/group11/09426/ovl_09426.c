@@ -208,9 +208,9 @@ void megiddo_flame_orb_launch_seq(W3Task *t)
     float b[4];
     float c[4];
     float m;
-    float c0;
-    float c1;
-    float c2;
+    float accel_x;
+    float accel_y;
+    float accel_z;
 
     VEC3_COPY(a, g_orb_velocity);
     rcVec3fNormalize((Vec4 *)a);
@@ -220,13 +220,13 @@ void megiddo_flame_orb_launch_seq(W3Task *t)
     b[3] = 0;
     rcVec3fMul(c, a, b);
     VEC3_SCALE(c, c, 0.2f);
-    c0 = c[0];
-    c1 = c[1];
-    c2 = c[2];
+    accel_x = c[0];
+    accel_y = c[1];
+    accel_z = c[2];
     m = (float)(g_orb_flight_frames / 2 + 1);
-    g_orb_velocity[0] += -c0 * m;
-    g_orb_velocity[1] += -c1 * m;
-    g_orb_velocity[2] += -c2 * m;
+    g_orb_velocity[0] += -accel_x * m;
+    g_orb_velocity[1] += -accel_y * m;
+    g_orb_velocity[2] += -accel_z * m;
     o->pos[0] = g_orb_start_pos[0];
     o->pos[1] = g_orb_start_pos[1];
     o->pos[2] = g_orb_start_pos[2];
@@ -237,9 +237,9 @@ void megiddo_flame_orb_launch_seq(W3Task *t)
     o->vel[3] = 0;
     o->acc[3] = 0.0f;
     o->scale[3] = 0;
-    o->acc[0] = c0;
-    o->acc[1] = c1;
-    o->acc[2] = c2;
+    o->acc[0] = accel_x;
+    o->acc[1] = accel_y;
+    o->acc[2] = accel_z;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.03f;
     rcefMainCreateTask(&g_RcefMainCtx, megiddo_flame_ember_emitter_seq);
     g_shadow_obj->pos[0] = g_orb_start_pos[0];

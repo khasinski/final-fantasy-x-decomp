@@ -115,7 +115,7 @@ void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
 
     dst->clutIndex = src->clutIndex;
     dst->imageIndex = src->imageIndex;
-    *(volatile u16 *)&dst->imageWidth = src->width;
+    *(volatile u16 *)&dst->imageWidth = src->width; /* DEBT(FAKE): the original reads the width back for TBW; distance 30 without it */
     dst->imageHeight = src->height;
     dst->alphaMode = src->offsets & 0xFF;
     dst->alphaFix = src->offsets >> 8;

@@ -1,14 +1,6 @@
 #include "vu0.h"
 #include "vu0_overlay.h"
-
-typedef struct {
-    float velocity[4];
-    float acceleration[4];
-    u16 age;
-    u8 state;
-    u8 pad;
-    int spin[3];
-} Particle;
+#include "debris_particle.h"
 
 typedef struct {
     u8 pad00[0xA0];
@@ -20,7 +12,7 @@ typedef struct {
     void *data;
 } Model;
 
-extern Particle PARTICLES[];
+extern DebrisParticle PARTICLES[];
 extern int PARTICLE_INDEX;
 extern u8 MODEL_DATA[];
 extern u32 MsRnd(void);
@@ -32,7 +24,7 @@ extern u32 MsRnd(void);
 
 void UPDATE_PARTICLE(Model *model)
 {
-    Particle *p = &PARTICLES[PARTICLE_INDEX];
+    DebrisParticle *p = &PARTICLES[PARTICLE_INDEX];
     float params[4];
     float *position;
     int *rotation;

@@ -14,12 +14,12 @@ extern void effect_camera_free(void);
 
 void zanmato_finish_camera_restore(void)
 {
-    Scene9478 *s0 = g_scene;
-    P8Task *p = s0->scene.reflectionTask;
+    Scene9478 *work = g_scene;
+    P8Task *p = work->scene.reflectionTask;
 
     if (p != 0) {
         effect_task_free(p);
-        s0->scene.reflectionTask = 0;
+        work->scene.reflectionTask = 0;
     }
     effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(g_motion_seq, 0);
@@ -28,5 +28,5 @@ void zanmato_finish_camera_restore(void)
     effect_set_opponents_visible(1);
     MsEffectCameraEnd(0);
     effect_camera_free();
-    s0->cleanedUp = 1;
+    work->cleanedUp = 1;
 }

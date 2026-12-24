@@ -29,10 +29,10 @@ extern void timed_effect_ring_init(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int sahagin_dive_effect_init(void *a0)
+int sahagin_dive_effect_init(void *effect_id)
 {
     effect_debug_log(g_msg_effect_init, g_effect_frame);
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     g_particle_heap_buf = &g_work_mem;
     g_ppp_packet_buf = (u8 *)g_particle_heap_buf + 0x80000;
     g_shape_packet_buf = (u8 *)g_ppp_packet_buf + 0x80000;

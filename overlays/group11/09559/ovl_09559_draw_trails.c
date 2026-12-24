@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "shape_draw.h"
+#include "sprite_animation.h"
 #include "transform_point.h"
 #include "scene.h"
 
@@ -8,7 +8,6 @@
 
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern int dpcmp(double, double);
-extern void *op_shape_draw(void *, ShapeDraw *);
 
 /* Interpolate the xyz coordinates of two trail endpoints. */
 #define LERP_POINT(dst, start, end, t) \
@@ -16,15 +15,15 @@ extern void *op_shape_draw(void *, ShapeDraw *);
 
 void scene_line_trail_pool_draw(void)
 {
-    ShapeDraw draw;
+    SpriteDraw draw;
     float model[4][4], projected[4][4], depth[4][4], point[4];
     LineTrail *trail = g_line_trail_pool;
     int i = 512;
     draw.flags = 4;
     draw.matrix = projected;
-    draw.matrix1C = depth;
-    draw.flags08 = 0;
-    draw.flags18 = 0;
+    draw.secondMatrix = depth;
+    draw.packedParams = 0;
+    draw.field18 = 0;
     sceVu0UnitMatrix(model);
     MMI_ZERO_MAT4(depth);
     for (; i != 0; trail++, i--) {

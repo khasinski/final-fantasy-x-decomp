@@ -5,10 +5,6 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-typedef struct {
-    u8 pad00[0x70];
-} PartPool70;
-
 struct Chr;
 extern struct Chr *g_monster1_chr;
 extern void *g_effect_oef2;
@@ -18,7 +14,7 @@ extern Slot80 g_smoke_part;
 extern void *g_blood_shape_anims[2];
 extern ShapeDrawWork g_blood_draw_works[2];
 extern void *g_blood_particles[2];
-extern PartPool70 g_blood_pools[2];
+extern AnimatedParticlePool g_blood_pools[2];
 extern char g_msg_particle_overflow[];
 extern char g_msg_blood_init[];
 extern char g_msg_blood_close[];
@@ -35,26 +31,26 @@ struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void sahagin_eaten_spawn_blood_particle(void *a0, void *a1, float *a2, int a3)
+void sahagin_eaten_spawn_blood_particle(void *pool, void *shape_anim, float *spawn_pos, int variant)
 {
     AnimatedParticle *p;
 
-    p = anim_particle_pool_alloc(a0, a1);
+    p = anim_particle_pool_alloc(pool, shape_anim);
     if (p == 0) {
         effect_debug_log(g_msg_particle_overflow);
         return;
     }
     p->remaining = 0x10;
     p->life = 0x10;
-    p->pos[0] = a2[0];
-    p->pos[1] = a2[1];
-    p->pos[2] = a2[2];
+    p->pos[0] = spawn_pos[0];
+    p->pos[1] = spawn_pos[1];
+    p->pos[2] = spawn_pos[2];
     p->velocity[0] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
     p->velocity[1] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
     p->velocity[2] = (((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
     p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = 0.1875f;
-    if (a3 == 0) {
+    if (variant == 0) {
         p->anim.r = 0x18;
         p->anim.g = 0x7;
         p->anim.b = 0x6;

@@ -62,9 +62,9 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
     strip = r->strip;
     symbols = strip->symbols;
 
-    r->blink++;
-    if (r->blink > 3) {
-        r->blink = -3;
+    r->pulse_phase++;
+    if (r->pulse_phase > 3) {
+        r->pulse_phase = -3;
     }
 
     for (i = 0; i < 4; i++) {
@@ -72,7 +72,7 @@ void reels_slot_draw_reel(Reel *r, s32 x, s32 y) {
         s32 rgb;
         if (sym == 10) {
             s32 d = 3;
-            rgb = r->blink;
+            rgb = r->pulse_phase;
             if (rgb < 0) rgb = -rgb;
             rgb = (rgb * 0x80 + (d - rgb) * 0xF0) / d;
         } else {

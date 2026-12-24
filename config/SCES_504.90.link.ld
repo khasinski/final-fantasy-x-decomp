@@ -27,6 +27,7 @@ D_0069bbf8 = 0x0069BBF8;
 /* Projection work backing view starts inside an existing BSS allocation. */
 D_00600110 = 0x00600110;
 g_TOBtlHelpMesHeight = 0x0069247a;
+g_HddModuleSectorCounts = 0x0057cb84;
 g_HddWallNextProgress = 0x0057cb88;
 g_HddWallFrameIndex = 0x0057cb8c;
 errno = 0x0057CBC0;      /* a common symbol: the linker would place it at the end */
@@ -1349,7 +1350,15 @@ SECTIONS
         . = 0x5743d0 - 0x568f00;
         build/src/game/particle/eiProg/pppYanagi.c.o(.rodata.cjt1)
         . = 0x5743e8 - 0x568f00;
-        build/asm/data/rodata/piece_005743E8.s.o(.rodata)
+        build/build/cut/piece_005743E8_005743E8.s.o(.rodata)
+        . = 0x574408 - 0x568f00;
+        build/src/game/particle/eiProg/ppp_2856F0.c.o(.rodata)
+        . = 0x574418 - 0x568f00;
+        build/build/cut/piece_005743E8_00574418.s.o(.rodata)
+        . = 0x5744a8 - 0x568f00;
+        build/src/game/particle/eiProg/ppp_28B480.c.o(.rodata)
+        . = 0x5744b0 - 0x568f00;
+        build/build/cut/piece_005743E8_005744B0.s.o(.rodata)
         . = 0x575470 - 0x568f00;
         build/src/game/op/opu/opu_29A8A8.c.o(.rodata.cjt0)
         . = 0x5754a0 - 0x568f00;
@@ -1648,3 +1657,6 @@ D_0056C334 = 0x56c334;
 D_0056F7E8 = 0x56f7e8;
 D_0056F7F0 = 0x56f7f0;
 D_0056F8D8 = 0x56f8d8;
+g_KeDirAnglePiRotZ = 0x574408;
+g_KeDirAnglePiRotX = 0x574410;
+g_pppKeHitChkPxBMinTime = 0x5744a8;

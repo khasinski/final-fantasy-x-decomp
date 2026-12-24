@@ -4,33 +4,29 @@
  * and, if needed:
  *   LAST_HIT_MOTION                            starts the motion of the caster after the last hit
  *   WAIT_FOR_MOTION                            the director ends together with this motion
- *   SCENE_ROOT, EFFECT_ROOT                    when they have other names there
  * Without LIGHT_LEVEL the light stays as it is; then there is no frame counter and no END_FRAMES either. */
 #include "multi_hit.h"
 #include "ovl_resident.h"
 
-#ifndef SCENE_ROOT
-#define SCENE_ROOT g_scene_root
-#define EFFECT_ROOT g_effect_root
-#endif
+enum { STRIKE_FREE = 255 };     /* state of a slot */
 
 typedef struct {
     EgoTask task;
     u32 state;                  /* 0x18 */
-    float share[8];             /* 0x1C of the remaining hits, for each target */
-    int timer;                  /* 0x3C frames until the next hit */
+    float shares[8];            /* 0x1C; part of the remaining hits that belongs to each target */
+    int delay;                  /* 0x3C; frames until the next hit */
 #ifdef LIGHT_LEVEL
     int frame;
 #endif
-    int total;                  /* hits that are left */
-    int hits[10];               /* the same for each target */
+    int hitsLeft;               /* of all targets */
+    int targetHitsLeft[8];
     STRIKE_TYPE slots[6];       /* 0x70 */
 } DirectorWork;
 
 extern EgoTgts g_target_group;
 extern ModelLight g_bg_light;
-extern EgoNode SCENE_ROOT;
-extern EgoNode EFFECT_ROOT;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 extern int g_effect_id;
 extern int g_caster_id;
 
@@ -48,52 +44,52 @@ void DIRECTOR_TASK(EgoTaskCall *call)
 
     switch (work->state) {
     case 0:
-        ego_tgts_init(targets, &SCENE_ROOT, g_effect_id, 0, 1);
+        ego_tgts_init(targets, &g_scene_root, g_effect_id, 0, 1);
 #ifdef LIGHT_LEVEL
-        ego_bg_val_init(light, &EFFECT_ROOT);
+        ego_bg_val_init(light, &g_effect_root);
         SET_LIGHT_LEVEL(light, LIGHT_LEVEL);
         ego_bg_val_start_fade(light, 0, 0.1f);
 #endif
         work->state = 10;
         /* fallthrough */
     case 10:
-        work->total = 0;
+        work->hitsLeft = 0;
         for (i = 0; i < targets->count; i++) {
             EgoChr *target = &targets->chrs[i];
             int n = MsGetDamageInfo(g_caster_id, target->id, &dummy, &dummy, &dummy);
-            work->hits[i] = n;
-            work->total += n;
+            work->targetHitsLeft[i] = n;
+            work->hitsLeft += n;
         }
         {
-            float total = (float)work->total;
+            float total = (float)work->hitsLeft;
             for (i = 0; i < targets->count; i++) {
-                work->share[i] = (float)work->hits[i] / total;
+                work->shares[i] = (float)work->targetHitsLeft[i] / total;
             }
         }
         for (i = 0; i < 6; i++) {
             STRIKE_TYPE *slot = &work->slots[i];
-            slot->state = 255;
+            slot->state = STRIKE_FREE;
         }
-        work->timer = 0;
+        work->delay = 0;
         work->state++;
         /* fallthrough */
     case 11:
-        if (work->timer-- > 0) {
+        if (work->delay-- > 0) {
             break;
         }
-        i = work->total % 5;
-        if (work->slots[i].state != 255) {
+        i = work->hitsLeft % 5;
+        if (work->slots[i].state != STRIKE_FREE) {
             break;
         }
         {
             float r = frnd() - 0.99f;
             for (dummy = 0; dummy < targets->count - 1; dummy++) {
-                if (r < work->share[dummy]) break; /* braces here change the registers of the loop */
-                r -= work->share[dummy];
+                if (r < work->shares[dummy]) break; /* braces here change the registers of the loop */
+                r -= work->shares[dummy];
             }
             START_STRIKE(&work->slots[i], &targets->chrs[dummy], (frnd() - 0.99f) * 0.4f + 0.8f);
-            work->total--;
-            if (work->total == 0) {
+            work->hitsLeft--;
+            if (work->hitsLeft == 0) {
 #ifdef LAST_HIT_MOTION
                 LAST_HIT_MOTION;
 #endif
@@ -105,10 +101,10 @@ void DIRECTOR_TASK(EgoTaskCall *call)
 #endif
                 break;
             }
-            work->hits[dummy]--;
-            work->timer = HIT_INTERVAL;
+            work->targetHitsLeft[dummy]--;
+            work->delay = HIT_INTERVAL;
             for (i = 0; i < targets->count; i++) {
-                work->share[i] = (float)work->hits[i] / (float)work->total;
+                work->shares[i] = (float)work->targetHitsLeft[i] / (float)work->hitsLeft;
             }
         }
         break;

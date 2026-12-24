@@ -22,8 +22,8 @@ extern void rcefGetChrPosOptY0(int, int, float *);
 
 void aqua_breath_init_bone0b_seq(W3Task *t)
 {
-    float v0[4];
-    float v1[4];
+    float offset[4];
+    float bone_pos[4];
     float max_ang;
     float base_ang;
     int i;
@@ -37,11 +37,11 @@ void aqua_breath_init_bone0b_seq(W3Task *t)
     g_target_count = g_RcefMainCtx.target_count;
     g_breath_distance = max_ang;
     base_ang = rcefTargetGetOriginAngle();
-    v0[0] = max_ang;
-    v0[1] = max_ang;
-    v0[2] = max_ang;
-    v0[3] = max_ang;
-    rcefGetChrElemPos(g_RcefMainCtx.caster, 0xB, v0, v1);
+    offset[0] = max_ang;
+    offset[1] = max_ang;
+    offset[2] = max_ang;
+    offset[3] = max_ang;
+    rcefGetChrElemPos(g_RcefMainCtx.caster, 0xB, offset, bone_pos);
     for (i = 0; i < g_target_count; i++) {
         float dist;
         dist = rcefTargetGetDist(i) + 20.0f;

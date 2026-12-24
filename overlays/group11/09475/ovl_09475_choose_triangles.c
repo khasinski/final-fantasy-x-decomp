@@ -1,8 +1,7 @@
 #include "triangle_scene.h"
-#include "vu0.h"
 
 #include "ovl_resident.h"
-#include "vu0_overlay.h"
+#include "vector_ops.h"
 extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
@@ -17,12 +16,6 @@ extern void effect_target_set_hide_effect(int, int);
 /* Tier 1.5: dst = src * s over xyzw, s passed as its IEEE bits in a GPR. */
 #define VEC_SCALE(dst, src, bits)                                                                  \
     OVL_SCALE_XYZW_SRC_FIRST(dst, src, bits)
-
-static inline void copy_vec(void *dst, void *src)
-{
-    /* DEBT(FAKE): Handwritten template uses lq to control the emitted instructions. */
-    MMI_COPY_VEC_A3(dst, src);
-}
 
 void kozuka_choose_hit_triangles(void)
 {

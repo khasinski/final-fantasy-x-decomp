@@ -13,8 +13,8 @@ extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 
-s32 reels_overdrive_ovl_init(void *arg0) {
-    g_effect_id = arg0;
+s32 reels_overdrive_ovl_init(void *effect_id) {
+    g_effect_id = effect_id;
     effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();

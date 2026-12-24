@@ -1,9 +1,9 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B00784;
-extern int D_01B00788;
-extern int D_01B0078C;
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
 extern int D_01B00794;
 extern int g_effect_id;
 extern struct PtrHolder8 *D_01B007A8;
@@ -21,10 +21,10 @@ extern int g_pppPacketPtr;
 extern int timed_effect_ring_update(void *);
 
 #define SHARED_FN timed_effect_ready_poll_motion
-#define SHARED_S1 D_01B00784
-#define SHARED_S2 D_01B00788
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
-#define SHARED_S4 D_01B0078C
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B02AD0_09142.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -33,7 +33,7 @@ extern int timed_effect_ring_update(void *);
 #undef SHARED_S4
 
 #define SHARED_FN reaper_main_update
-#define SHARED_S1 D_01B0078C
+#define SHARED_S1 g_motion_ready
 #define SHARED_S2 g_particle_heap_mgr
 #define SHARED_S3 D_01B00794
 #define SHARED_S4 timed_effect_ring_update

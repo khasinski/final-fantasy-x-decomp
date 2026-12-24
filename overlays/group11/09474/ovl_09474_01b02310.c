@@ -14,23 +14,23 @@ extern void yojimbo_summon_get_staff_tip_pos(void *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void yojimbo_summon_staff_sparks_cb(P8PObj *a0) {
+void yojimbo_summon_staff_sparks_cb(P8PObj *pobj) {
     AnimatedParticleSlot *p;
     ShapeAnimation *t;
     float vz;
 
-    if (a0->frame >= 0x79) {
-        a0->on_tick = 0;
+    if (pobj->frame >= 0x79) {
+        pobj->on_tick = 0;
         return;
     }
-    yojimbo_summon_get_staff_tip_pos(a0->trans.f);
+    yojimbo_summon_get_staff_tip_pos(pobj->trans.f);
     p = animated_particle_pool_alloc();
     if (p == 0) {
         return;
     }
     t = op_oef2_a_get(&g_effect_oef2_data, 9, 0);
     shape_player_init(&p->animation, t);
-    copy_vec(p->pos, a0->trans.f);
+    copy_vec(p->pos, pobj->trans.f);
     p->velocity[0] = op_random(0.03f);
     p->velocity[1] = op_random(0.04f) + 0.1f;
     vz = op_random(0.03f);
@@ -48,9 +48,9 @@ void yojimbo_summon_staff_sparks_cb(P8PObj *a0) {
     p->endColor.rgba[3] = 0x50;
 }
 
-void yojimbo_summon_staff_snap_pos_cb(P8PObj *a0) {
-    yojimbo_summon_get_staff_tip_pos(a0->trans.f);
-    a0->on_tick = 0;
+void yojimbo_summon_staff_snap_pos_cb(P8PObj *pobj) {
+    yojimbo_summon_get_staff_tip_pos(pobj->trans.f);
+    pobj->on_tick = 0;
 }
 
 void yojimbo_summon_staff_aura_start(void) {

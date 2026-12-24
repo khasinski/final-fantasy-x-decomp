@@ -18,7 +18,7 @@ extern void shape_draw_work_reset(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern s32 effect_script_run(EffectScript *);
 
-void reels_overdrive_script_task(P8Task *arg0) {
+void reels_overdrive_script_task(P8Task *task) {
     Scene9688 *work = g_scene;
 
     shape_draw_work_reset();
@@ -38,7 +38,7 @@ void reels_overdrive_script_task(P8Task *arg0) {
         }
         break;
     case 2: {
-        SceneSlot *slot = &work->slots[work->slot_idx];
+        FlightSlot *slot = &work->slots[work->slot_idx];
         work->cur_slot = slot;
         effect_script_start(&g_scene_script, g_reel_result_scripts[slot->scriptIndex]);
         work->state = 3;
@@ -49,7 +49,7 @@ void reels_overdrive_script_task(P8Task *arg0) {
             if (work->slot_idx >= work->num_slots) {
                 work->done = 1;
                 reels_scene_cleanup_unpause();
-                effect_task_free(arg0);
+                effect_task_free(task);
             } else {
                 work->state = 2;
             }

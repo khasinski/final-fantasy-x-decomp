@@ -1,10 +1,10 @@
-#include "common.h"
+#include "sys_motion_seq.h"
 #include "ovl_resident.h"
 
 
-void effect_sys_motion_seq_init(void **a0, void *a1, void *a2)
+void effect_sys_motion_seq_init(SysMotionSeq *seq, SysMotionEntry *entries, struct Chr *chr)
 {
-    memset(a0, 0, 16);
-    a0[0] = a1;
-    a0[1] = a2;
+    memset(seq, 0, sizeof(*seq));
+    seq->entries = entries;
+    seq->chr = chr;
 }

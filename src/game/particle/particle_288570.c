@@ -280,7 +280,7 @@ void KeShpTrail_Draw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
                 idx = 0;
             }
             if (idx == idx0) {
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto done; /* DEBT(GOTO): leaves both loops when the ring wraps (without it 157 off) */
             }
             keVecCopy(&previous, &next);
             keVecCopy(&next, &pts[idx]);
@@ -396,7 +396,7 @@ void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ct
     acc = KeVu0VecLen(&delta);
     seg = acc;
     if (ev->drawFirst == 0) {
-        goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto skip; /* DEBT(GOTO): enters the loop behind the first copy (without it 229 off) */
     }
     while (1) {
         keVecToBytes(SHAPE_RGBA(shapeWork.draw), &color);
@@ -428,7 +428,7 @@ void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ct
                 idx = 0;
             }
             if (idx == idx0) {
-                goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto done; /* DEBT(GOTO): leaves both loops when the ring wraps (without it 138 off) */
             }
             keVecCopy(&previous, &next);
             keVecCopy(&next, &pts[idx]);

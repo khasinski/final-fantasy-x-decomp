@@ -4,21 +4,11 @@
  * GCSE hoists the ring and spawn addresses in retail's spill-slot order.
  */
 #include "p6_visit.h"
-#include "sprite_ring.h"
-#include "effect_character.h"
+#include "ego_anc_bld.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
-typedef struct {
-    EgoRing ring;
-    u8 pad38[8];
-    float v40[4];
-    EgoChr *attached;
-    ShapeAnimation *anims[2];
-    s32 live;
-    u32 cooldown, finished;
-} State_09433;
 
 extern void *g_ego_packet_ptr;
 extern float g_ego_camera_mtx[16];
@@ -141,12 +131,12 @@ void EgoAncBld_visit(EgoIter *arg)
     }
 
     {
-        State_09433 *st = (State_09433 *)arg->cur;
+        EgoAncBld *st = (EgoAncBld *)arg->cur;
         {
-            EgoChr *attached = st->attached;
+            EgoChr *source = st->source;
             child.mark = arg->mark;
-            child.cur = (EgoNode *)attached;
-            attached->klass->methods[EGO_NODE_VISIT].visit(&child);
+            child.cur = (EgoNode *)source;
+            source->klass->methods[EGO_NODE_VISIT].visit(&child);
         }
 
         if (!st->finished) {
@@ -163,7 +153,7 @@ void EgoAncBld_visit(EgoIter *arg)
                 amplitude = 0.05f;
                 {
                     JointPosition *q = &work.query;
-                    q->character = st->attached;
+                    q->character = st->source;
                     q->joint = 50;
                     q->out = &origin;
                     EgoChr_get_bone_pos_thunk(q);

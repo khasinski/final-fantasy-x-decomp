@@ -1,17 +1,18 @@
 #include "ovl_09468_node.h"
 
-void EgoWotPart_cleanup(MsgObj *m) {
-    Ovl9468Node *o;
-    Ovl9468Node *p;
-    op_func_before_wot_free((u32)m->obj->callbackId);
-    o = m->obj;
-    p = o->parent;
-    if (p != 0) {
-        p->child_cnt--;
-        if (o->prev == p) { p->head = o->next; } else { o->prev->next = o->next; }
-        if (o->next == p) { p->tail = o->prev; } else { o->next->prev = o->prev; }
-        o->next = o;
-        o->prev = o;
-        o->parent = 0;
+void EgoWotPart_cleanup(EgoWotPartRef *m) {
+    EgoNode *node;
+    EgoNode *parent;
+
+    op_func_before_wot_free((u32)m->part->callbackId);
+    node = &m->part->node;
+    parent = node->parent;
+    if (parent != 0) {
+        parent->count--;
+        if (node->next == parent) { parent->last = node->prev; } else { node->next->prev = node->prev; }
+        if (node->prev == parent) { parent->first = node->next; } else { node->prev->next = node->next; }
+        node->prev = node;
+        node->next = node;
+        node->parent = 0;
     }
 }

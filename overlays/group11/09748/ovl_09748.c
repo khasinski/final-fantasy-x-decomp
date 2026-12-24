@@ -1,19 +1,11 @@
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
+#include "penance_actor.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09748
  * Load base: 0x01B00000, .text: 0x01B00738..0x01B01258 (14 functions)
  */
 #include "oef_particle_slot.h"
 
-typedef struct P48Ent {
-    int chr;           /* 0x00 */
-    struct Chr *hnd;   /* 0x04 */
-    int state;         /* 0x08 */
-    int dur;           /* 0x0C */
-    int cnt;           /* 0x10 */
-    short a14;         /* 0x14 */
-    short a16;         /* 0x16 */
-} P48Ent;
 
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
@@ -33,7 +25,7 @@ extern int g_caster_id;
 extern int g_target_id;
 extern struct Chr *g_caster_chr;
 extern struct Chr *g_target_chr;
-extern P48Ent g_penance_actors[3];
+extern PenanceActor g_penance_actors[3];
 extern HeapCfg g_particle_cfg_data;
 extern u8 g_effect_oef2_data[];
 
@@ -87,26 +79,26 @@ void immolation_cue_resources(void *res)
     *p2 = op_oef2_a_get(res, 6, 2);
 }
 
-void penance_actor_init(P48Ent *e, int chr)
+void penance_actor_init(PenanceActor *e, int chr)
 {
     int v;
     int pad[4];
 
-    e->chr = chr;
+    e->id = chr;
     if (chr != 255) {
-        e->hnd = MsGetChrHandle(e->chr);
-        v = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
-        e->a16 = v;
-        e->a14 = v;
+        e->handle = MsGetChrHandle(e->id);
+        v = (int)(MsGetChrBtlDir(e->id) * 32768.0f / 3.1415927f);
+        e->yaw = v;
+        e->battleYaw = v;
     }
 }
 
-void penance_actor_set_motion(P48Ent *e, int state)
+void penance_actor_set_motion(PenanceActor *e, int motion)
 {
-    if (e->chr != 255) {
-        e->cnt = 0;
-        e->state = state;
-        e->dur = MsEffectSetMotion(e->chr, state);
+    if (e->id != 255) {
+        e->frame = 0;
+        e->motion = motion;
+        e->endFrame = MsEffectSetMotion(e->id, motion);
     }
 }
 
@@ -153,7 +145,7 @@ int immolation_init(int eff_id)
     immolation_cue_resources(g_effect_oef2_data);
     _pppInitData(&g_particle_cfg_data, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg_data, g_particle_heap_mem, 0x100000);
-    Ch_ModelSetHide(g_penance_actors[0].hnd, 0, 1);
+    Ch_ModelSetHide(g_penance_actors[0].handle, 0, 1);
     return 0;
 }
 
@@ -171,7 +163,7 @@ int immolation_update(void)
 {
     int i;
     int j;
-    P48Ent *e;
+    PenanceActor *e;
     float v[4];
 
     if (g_cue_done == 0) {
@@ -208,25 +200,25 @@ int immolation_update(void)
     }
     e = g_penance_actors;
     for (i = 0; i < 3; i++, e++) {
-        switch (e->state) {
+        switch (e->motion) {
         case 176:
-            if (e->cnt == e->dur) {
+            if (e->frame == e->endFrame) {
                 penance_actor_set_motion(e, 177);
             }
             break;
         case 177:
-            if (i == 0 && e->cnt == 34) {
+            if (i == 0 && e->frame == 34) {
                 particle_slot_start_transform(&g_caster_part, 0, 0.0f, 0.0f, 0.0f, 0.0f,
-                    (float)(-e->a16 - 0x4000), 0.0f, 0.15f, 0.15f, 0.15f);
-                Ch_ElemGetPos(g_penance_actors[0].hnd, 38, 0, &g_caster_part.runtime.pose.position);
-                vec3_from_yaw_len(v, g_penance_actors[0].a16, 10.0f);
+                    (float)(-e->yaw - 0x4000), 0.0f, 0.15f, 0.15f, 0.15f);
+                Ch_ElemGetPos(g_penance_actors[0].handle, 38, 0, &g_caster_part.runtime.pose.position);
+                vec3_from_yaw_len(v, g_penance_actors[0].yaw, 10.0f);
                 g_caster_part.effect.position[0] += v[0];
                 g_caster_part.effect.position[1] -= 20.0f;
                 g_caster_part.effect.position[2] += v[2];
                 g_caster_part.effect.position[3] = 1.0f;
                 op_oef2_se_on(g_sound_cue_1, 64, 256);
             }
-            if (e->cnt == 90) {
+            if (e->frame == 90) {
                 penance_actor_set_motion(e, 178);
             }
             break;
@@ -251,7 +243,7 @@ int immolation_update(void)
         j = 2;
         e = g_penance_actors;
         do {
-            e->cnt++;
+            e->frame++;
             e++;
         } while (--j >= 0);
     }
@@ -262,7 +254,7 @@ int immolation_draw(void)
 {
     u32 n;
     int i;
-    P48Ent *e;
+    PenanceActor *e;
 
     if (g_motion_ready == 0 || g_effect_frame < 0) {
         return 0;
@@ -283,10 +275,10 @@ int immolation_draw(void)
     }
     particle_slot_update_active(&g_caster_part);
     particle_slot_update_active(&g_target_part);
-    if (g_penance_actors[0].state == 178 && g_penance_actors[0].cnt == g_penance_actors[0].dur) {
+    if (g_penance_actors[0].motion == 178 && g_penance_actors[0].frame == g_penance_actors[0].endFrame) {
         e = g_penance_actors;
         for (i = 2; i >= 0; i--, e++) {
-            MsEffectEndMotion(e->chr, 0);
+            MsEffectEndMotion(e->id, 0);
         }
         MsEffectTerminate(g_effect_id);
     }

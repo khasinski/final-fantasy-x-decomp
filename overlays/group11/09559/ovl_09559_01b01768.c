@@ -32,7 +32,7 @@ int scene_pad_get_trigger(int);
 u16 TkGetControlerTrigHist(int, int, int);
 u16 TkGetControlerReptHist(int, int, int);
 
-void effect_debug_error_screen(int a0, int a1, int a2) {
+void effect_debug_error_screen(int error, int file, int line) {
     DBuff db;
     char str[256];
     int frame = 0;
@@ -55,12 +55,12 @@ void effect_debug_error_screen(int a0, int a1, int a2) {
         op_num_xy_set(2, 2);
         op_num(g_msg_ka_error_trap);
         op_num_xy_set(2, 4);
-        sprintf(str, g_msg_error_status, g_error_status_names[a0]);
+        sprintf(str, g_msg_error_status, g_error_status_names[error]);
         op_num(str);
         op_num_xy_set(2, 6);
-        sprintf(str, g_msg_file, a1);
+        sprintf(str, g_msg_file, file);
         op_num(str);
-        op_num(g_msg_line, a2);
+        op_num(g_msg_line, line);
         op_num(g_msg_exit_shikaku_sankaku);
         func_002B4340();
     }

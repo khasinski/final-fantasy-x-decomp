@@ -9,18 +9,18 @@ void effect_camera_roll_step_table(CameraRoll *, float *);
 int printf(const char *, ...);
 void effect_debug_error_screen(int, const char *, int);
 
-void effect_camera_roll_step_checked(CameraRoll *a0, float *a1) {
-    switch (a0->mode) {
+void effect_camera_roll_step_checked(CameraRoll *roll, float *out) {
+    switch (roll->mode) {
         case 0:
             break;
         case 1:
-            effect_camera_roll_step_lerp(a0, a1);
+            effect_camera_roll_step_lerp(roll, out);
             break;
         case 2:
-            effect_camera_roll_step_table(a0, a1);
+            effect_camera_roll_step_table(roll, out);
             break;
         default:
-            printf(g_msg_illegal_rot_camera_sts, a0->mode);
+            printf(g_msg_illegal_rot_camera_sts, roll->mode);
             effect_debug_error_screen(14, g_kacam_file_name, 0x6BA);
             break;
     }

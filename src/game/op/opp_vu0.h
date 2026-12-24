@@ -10,7 +10,8 @@
 /* ---- random numbers ---- */
 
 /* OPP_RANDOM_SCALED: out = (int)((2 * r - 3) * scale) with r the next random number in [1, 2), so -scale..scale.
- * The generator is reseeded from r. */
+ * The generator is reseeded from r.
+ * DEBT(REG): clobbers beyond the text: $2, and an early clobber the text does not need (opp_anmm_branch_random, oppAddRandomScale) */
 #if VU0_ASM
 /* INLINE_ASM: Scale VU0 RNG into signed integer in $vf30.x and reseed R from $vf25.w.
  * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions (vrnext/vitof0/qmtc2/vmul/vsub/vftoi0/qmfc2/vrinit).
@@ -34,9 +35,9 @@
         "vftoi0.x $vf30, $vf30\n\t" \
         "qmfc2.ni %0, $vf30\n\t" \
         "vrinit   R, $vf25w" \
-        : "=r"(out) \
+        : "=&r"(out) \
         : "r"(scale) \
-        : "$3", "$4", "$5")
+        : "$2", "$3", "$4", "$5")
 #else
 #define OPP_RANDOM_SCALED(out, scale) ((out) = vu0m_ftoi((vu0m_rand_reseed() * 2.0f - 3.0f) * (float)(s32)(scale)))
 #endif
@@ -217,11 +218,12 @@ static inline u8 vu0m_clamp_byte(float f)
 
 /* OPP_LOAD_FTOI0(i, sub, field): i = (int)sub->field, a float field of a ScriptSub. One block of the original: the word is loaded
  * into the output register and converted there through $vf31. The compiler does not know that the block reads memory (the original
- * moves it between stores to a packet), so use it only where the function has not stored to the field before. */
+ * moves it between stores to a packet), so use it only where the function has not stored to the field before.
+ * DEBT(REG): clobbers beyond the text: $1 (opp_blur, opus_frame_grab_path3) */
 #if VU0_ASM
 #define OPP_LOAD_FTOI0(i, sub, field) \
     __asm__("lw %0, %2(%1)\n\tqmtc2.ni %0, $vf31\n\tvftoi0.xyzw $vf31, $vf31\n\tqmfc2.ni %0, $vf31" \
-            : "=r"(i) : "r"(sub), "i"(offsetof(ScriptSub, field)))
+            : "=r"(i) : "r"(sub), "i"(offsetof(ScriptSub, field)) : "$1")
 #else
 #define OPP_LOAD_FTOI0(i, sub, field) ((i) = vu0m_ftoi((sub)->field))
 #endif

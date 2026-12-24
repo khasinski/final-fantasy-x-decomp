@@ -774,8 +774,8 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
                     entry->position.quad = OPUS_PARAM_QUAD(orig_sub->params[1]);
                 }
             }
-            /* DEBT(FAKE): Preserve the original unconditional store. If the target
-             * lacks draw selector 9, entry is uninitialized on this path. */
+            /* Bug of the original: the store is unconditional, so entry may be unset here
+             * (when the target does not have draw selector 9). */
             HOST_ONLY(if (entry != 0))
             entry->acceleration.parts.angle.word = 0;
         }

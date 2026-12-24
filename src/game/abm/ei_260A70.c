@@ -1819,11 +1819,7 @@ void eiAbmCalc(void)
             p->fadeInLevel = 1.0f;
         }
         p = lpamng;
-        {
-            float f = p->fadeInLevel;
-            p->f115A0 = f;
-            p->f1159C = f;
-        }
+        p->fadeInCopies[0] = p->fadeInCopies[1] = p->fadeInLevel;
         t = p->openingFrame - 10;
         if (t <= 0) {
             p->labelLevel = 0.0f;
