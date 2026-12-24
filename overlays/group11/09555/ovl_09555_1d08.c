@@ -24,10 +24,10 @@ extern void animated_trail_draw(AnimatedTrail *, void *, void *);
 extern void effect_camera_free(void);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void magus_summon_clear_zbuf_cb(MagusParticle *o);
+void magus_summon_clear_zbuf_cb(MagusParticle *particle);
 void magus_summon_set_back_color(s32 r, s32 g, s32 b);
 void magus_summon_get_staff_tip_pos(float *pos);
-void magus_summon_follow_staff_tip_cb(MagusParticle *o);
+void magus_summon_follow_staff_tip_cb(MagusParticle *particle);
 void magus_summon_staff_trail_task(P8Task *task);
 
 #define MAGUS_SISTERS 1
@@ -38,47 +38,47 @@ void magus_summon_brighten_screen(void)
     effect_screen_fade_gray_start(&g_scene_work->fades[0], 0x1E, 0, 1.0f, 1.2f);
 }
 
-void magus_summon_clear_zbuf_cb(MagusParticle *o)
+void magus_summon_clear_zbuf_cb(MagusParticle *particle)
 {
     op_zbuf_fill(0);
 }
 
 void magus_summon_start_dome_particle(void)
 {
-    MagusSummonWork *w = g_scene_work;
-    MagusParticle *s = &w->particles[12];
+    MagusSummonWork *work = g_scene_work;
+    MagusParticle *particle = &work->particles[12];
 
-    particle_mgr_start(&g_particle_mgr, s, 0xC, 0, 0, 0, 0.0055f);
-    copy_vec(s->trans, &w->origin);
-    s->on_tick = magus_summon_clear_zbuf_cb;
-    w->domeFrames = 40;
-    s->rot[1] = w->yaw;
-    s->trans[1] -= 10.0f;
+    particle_mgr_start(&g_particle_mgr, particle, 0xC, 0, 0, 0, 0.0055f);
+    copy_vec(particle->trans, &work->origin);
+    particle->on_tick = magus_summon_clear_zbuf_cb;
+    work->domeFrames = 40;
+    particle->rot[1] = work->yaw;
+    particle->trans[1] -= 10.0f;
 }
 
 void magus_summon_grow_dome_particle(void)
 {
-    MagusSummonWork *w = g_scene_work;
-    MagusParticle *s;
-    float t;
-    float sc;
+    MagusSummonWork *work = g_scene_work;
+    MagusParticle *particle;
+    float start; /* the part of the first size, 1 to 0 */
+    float scale;
 
-    if (w->domeFrames > 0) {
-        w->domeFrames--;
+    if (work->domeFrames > 0) {
+        work->domeFrames--;
     }
-    t = (float)w->domeFrames / 40.0f;
-    sc = (1.0f - t) * 0.0165f + t * 0.0055f;
-    s = &w->particles[12];
-    s->scale[3] = sc;
-    s->scale[2] = sc;
-    s->scale[1] = sc;
-    s->scale[0] = sc;
+    start = (float)work->domeFrames / 40.0f;
+    scale = (1.0f - start) * 0.0165f + start * 0.0055f;
+    particle = &work->particles[12];
+    particle->scale[3] = scale;
+    particle->scale[2] = scale;
+    particle->scale[1] = scale;
+    particle->scale[0] = scale;
 }
 
 void magus_summon_flash_white_long(void)
 {
-    MagusSummonWork *w = g_scene_work;
-    ColorTrack *flash = &w->flashes[0];
+    MagusSummonWork *work = g_scene_work;
+    ColorTrack *flash = &work->flashes[0];
 
     flash->end[2] = 0xFF;
     flash->end[1] = 0xFF;
@@ -94,7 +94,7 @@ void magus_summon_flash_white_long(void)
     effect_color_flash_start(flash, 0x14);
     flash->hold = 1;
 
-    flash = &w->flashes[1];
+    flash = &work->flashes[1];
     flash->start[2] = 0xFF;
     flash->start[1] = 0xFF;
     flash->start[0] = 0xFF;
@@ -118,48 +118,48 @@ void magus_summon_get_staff_tip_pos(float *pos)
     Ch_OptposGet(effect_target_get_weapon_handle(0, 0), 0xE, pos);
 }
 
-void magus_summon_follow_staff_tip_cb(MagusParticle *o)
+void magus_summon_follow_staff_tip_cb(MagusParticle *particle)
 {
-    magus_summon_get_staff_tip_pos(o->trans);
+    magus_summon_get_staff_tip_pos(particle->trans);
 }
 
 void magus_summon_start_staff_glow(void)
 {
-    MagusSummonWork *w = g_scene_work;
-    MagusParticle *s = &w->particles[5];
+    MagusSummonWork *work = g_scene_work;
+    MagusParticle *particle = &work->particles[5];
 
-    particle_mgr_start(&g_particle_mgr, s, 5, 0, 0, 0, 0.007f);
-    s->rot[1] = w->yaw;
-    s->on_tick = magus_summon_follow_staff_tip_cb;
+    particle_mgr_start(&g_particle_mgr, particle, 5, 0, 0, 0, 0.007f);
+    particle->rot[1] = work->yaw;
+    particle->on_tick = magus_summon_follow_staff_tip_cb;
 }
 
 void magus_summon_staff_trail_task(P8Task *task)
 {
-    float mat[4][4];
+    float matrix[4][4];
     float pos[4];
-    MagusSummonWork *w = g_scene_work;
+    MagusSummonWork *work = g_scene_work;
     AnimatedParticleSlot *spark;
     s32 i;
 
-    if (w->trailFrames > 0) {
-        w->trailFrames--;
+    if (work->trailFrames > 0) {
+        work->trailFrames--;
     }
-    if (w->trailFrames <= 0) {
-        if (w->staffTrail.steps <= 8) {
+    if (work->trailFrames <= 0) {
+        if (work->staffTrail.steps <= 8) {
             effect_task_free(task);
             return;
         }
-        w->staffTrail.steps -= 8;
+        work->staffTrail.steps -= 8;
     }
 
-    sceVu0UnitMatrix(mat);
-    mat[2][2] = 0.04f;
-    mat[1][1] = 0.04f;
-    mat[0][0] = 0.04f;
+    sceVu0UnitMatrix(matrix);
+    matrix[2][2] = 0.04f;
+    matrix[1][1] = 0.04f;
+    matrix[0][0] = 0.04f;
     magus_summon_get_staff_tip_pos(pos);
-    animated_trail_draw(&w->staffTrail, mat, pos);
-    if (w->sparkFrames > 0) {
-        w->sparkFrames--;
+    animated_trail_draw(&work->staffTrail, matrix, pos);
+    if (work->sparkFrames > 0) {
+        work->sparkFrames--;
         for (i = 0; i < 2; i++) {
             spark = animated_particle_pool_alloc();
             if (spark == 0) {
@@ -182,7 +182,7 @@ void magus_summon_staff_trail_task(P8Task *task)
             spark->colorDuration = 0;
             spark->life = 0x11;
         }
-        if (w->sparkFrames >= 9) {
+        if (work->sparkFrames >= 9) {
             for (i = 0; i < 2; i++) {
                 spark = animated_particle_pool_alloc();
                 if (spark == 0) {
