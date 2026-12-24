@@ -67,10 +67,10 @@ u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 /* Adds a random number between -arg and arg to the 16-bit field that the channel in the flags selects. */
 static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork *w)
 {
-    register u32 channel __asm__("$9") = o->flags & 0x7000; /* DEBT(REG): the original leaves $2 free around the random block. */
-    register s16 *table __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): as channel */
-    register s32 range __asm__("$11") = p->arg; /* DEBT(REG): as channel, and not in the register of the result */
-    register s32 value __asm__("$8"); /* DEBT(REG): as channel */
+    u32 channel = o->flags & 0x7000;
+    register s16 *table __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): without it table and range have each other's register */
+    s32 range = p->arg;
+    register s32 value __asm__("$8"); /* DEBT(REG): the sum is computed in the register of the random number */
     s64 random;
     u16 *dst;
 
@@ -158,20 +158,19 @@ OppCmd16 *opp_anmm_scale_random_unused(ScriptThread *o, OpusPool *b, OppCmd16 *p
 u8 *opp_anmm_branch_random(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     OppCmdRandomJump *p = (OppCmdRandomJump *)pc;
-    register s32 n256 __asm__("$7") = 0x100; /* DEBT(REG): n256 in $7 holds the 256-valued bound for the randomized command. */
-    register s64 r __asm__("$6"); /* DEBT(REG): r in $6 holds the random vector result transferred into the integer assignment. */
-    register s32 lim __asm__("$8"); /* DEBT(REG): lim in $8 holds the animation command scalar passed to the random vector calculation. */
-    s32 rv;
-    register int off __asm__("$2"); /* DEBT(REG): off in $2 holds the animation channel selector used to index the destination offsets. */
+    s64 random;
+    s32 value;
+    register s32 threshold __asm__("$8"); /* DEBT(REG): the original leaves $2 free although nothing holds it here */
+    int offset;
 
-    OPP_RANDOM_SCALED(r, n256);
-    rv = r;
-    lim = p->threshold;
-    off = sizeof(*p);
-    if ((s16)rv < lim) {
-        off = p->jump;
+    OPP_RANDOM_SCALED(random, 0x100);
+    value = random;
+    threshold = p->threshold;
+    offset = sizeof(*p);
+    if ((s16)value < threshold) {
+        offset = p->jump;
     }
-    return pc + off;
+    return pc + offset;
 }
 
 u8 *opp_anmm_rgba3(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
