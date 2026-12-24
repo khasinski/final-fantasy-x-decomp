@@ -40,6 +40,7 @@ game/platform/ffx_2DC7D8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/platform_2DC1A0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/platform_2DC2B0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 
+game/battle/ms_1ACFD8 -Btools/cc/ee-as-delay-r5900/
 game/battle/battle_1EED50 -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 # Assembly task helpers start at an address aligned to four bytes.
