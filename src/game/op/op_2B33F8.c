@@ -1,9 +1,15 @@
 /* tu_328 0x2b33f8-0x2b4630: low; ~op (config/tu_map.tsv) */
+/* Low-level helpers of the effect scripts in op/. Main groups: a stack allocator for the scratchpad, also used by the
+ * Sphere Grid and the movie player; random numbers from VU0; and the ring buffers of points from which opp_2AC750.c
+ * draws trails. Most of the rest is for debugging: pad state, reading test files, memory dumps, text output and
+ * drawing a spline on the screen. */
 /* DEBT(NAME): module and names guessed: EE kernel thread/semaphore wrappers (SDK) (see w10.h). */
 #include "common.h"
+#include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG */
 #include "ffx/assert_funcs.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
+#include "ffx/op_pad.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/op_sif_ext.h"
@@ -18,158 +24,158 @@ extern char g_OpSprRevFreeErrMsg[];
 extern double g_OpSplineDrawStep;
 double dpmul(double, double);
 
-typedef union SplQuad {
-    u_long128 q;
-    s32 w[4];
-} SplQuad; /* DEBT(NAME) */
-
-typedef struct SplVtx {
+/* A sprite of the spline drawing: a colored rectangle around a point */
+typedef struct SplineMark {
     s32 rgba[4];
-    SplQuad a;
-    SplQuad b;
-} SplVtx; /* DEBT(NAME) */
+    Qword corner0;
+    Qword corner1;
+} SplineMark;
+
+#define SPLINE_STEPS 50
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
-void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
+/* Draws a spline for debugging: SPLINE_STEPS small marks that move along it with the frame counter, and a large mark at
+ * each of its points, all pulsing in gray. The packet goes to the GS over PATH3. */
+void op_spline_draw_path3(float *points, float *table, int pointCount, void *matrix, u8 *packet)
 {
-    float v[4];
-    u8 *head = pkt;
-    SplVtx *p;
-    float ph;
-    int c;
+    float position[4];
+    u8 *head = packet;
+    SplineMark *mark;
+    float phase;
+    int pulse;
     int i;
-    float *pv;
+    float *point;
     int dmaEnd;
 
-    *(u64 *)(pkt + 0x10) = (u64)((n + 0x32) | 0x8000) | 0x3003400000000000ULL;
-    *(u64 *)(pkt + 0x18) = 0x441;
-    p = (SplVtx *)(pkt + 0x20);
-    ph = (float)(g_OpFrameCounter & 0xF);
-    ph = ph * 0.0625f / 50.0f;
-    c = g_OpFrameCounter & 0x1F;
-    pv = v;
-    if (c >= 0x10) {
-        c = (0x1F - c) << 3;
+    *(u64 *)(packet + 0x10) = (u64)((pointCount + SPLINE_STEPS) | 0x8000) | SCE_GIF_SET_TAG(0, 0, 1, 6, 0, 3); /* EOP, sprites */
+    *(u64 *)(packet + 0x18) = 0x441; /* RGBAQ, XYZF2, XYZF2 */
+    mark = (SplineMark *)(packet + 0x20);
+    phase = (float)(g_OpFrameCounter & 0xF);
+    phase = phase * (1.0f / 16.0f) / SPLINE_STEPS;
+    pulse = g_OpFrameCounter & 0x1F;
+    point = position;
+    if (pulse >= 0x10) {
+        pulse = (0x1F - pulse) << 3;
     } else {
-        c <<= 3;
+        pulse <<= 3;
     }
     for (i = 0;;) {
         {
-            double d;
-            double e;
-            double k;
-            float tt;
-            d = fptodp((float)i++);
+            double step;
+            double time;
+            double stepSize;
+            float t;
+            step = fptodp((float)i++);
             /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
-            MIPS_LD_CONST_SPLIT(k, g_OpSplineDrawStep);
-            e = dpmul(d, k);
-            tt = dptofp(dpadd(e, fptodp(ph)));
+            MIPS_LD_CONST_SPLIT(stepSize, g_OpSplineDrawStep);
+            time = dpmul(step, stepSize);
+            t = dptofp(dpadd(time, fptodp(phase)));
             {
                 /* DEBT(REG)/DEBT(ORDER): integer argument registers loaded before the float one */
-                float *tbl = table;
-                register float *dst __asm__("$4") = pv; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
-                float *pts = spl;
-                int count = n;
-                op_spline_xyz(dst, tt, pts, tbl, count);
+                float *knots = table;
+                register float *dst __asm__("$4") = point; /* DEBT(REG): place the output vector in a0 before passing the interpolation parameter */
+                float *pts = points;
+                int count = pointCount;
+                op_spline_xyz(dst, t, pts, knots, count);
             }
         }
-        pv[3] = 1.0f;
-        sceVu0RotTransPers(&p->a, mtx, pv, 0);
-        p->b.q = p->a.q;
+        point[3] = 1.0f;
+        sceVu0RotTransPers(&mark->corner0, matrix, point, 0);
+        mark->corner1.ul128 = mark->corner0.ul128;
         {
             /* DEBT(ORDER): statement order of the original preserved */
             int more;
-            s32 c80;
-            s32 cc;
+            s32 alpha;
+            s32 shade;
             s32 x0;
             s32 y0;
             s32 x1;
             s32 y1;
             __asm__(""); /* DEBT(ORDER): copy the point before reading its corners */
-            x0 = p->a.w[0];
-            c80 = 0x80;
-            __asm__ volatile("" : "+r"(c80)); /* DEBT(ORDER): the constant stands between the loads of x0 and y0 */
-            y0 = p->a.w[1];
-            cc = c80 - c;
-            x1 = p->b.w[0];
+            x0 = mark->corner0.ui32[0];
+            alpha = 0x80;
+            __asm__ volatile("" : "+r"(alpha)); /* DEBT(ORDER): the constant stands between the loads of x0 and y0 */
+            y0 = mark->corner0.ui32[1];
+            shade = alpha - pulse;
+            x1 = mark->corner1.ui32[0];
             x0 -= 8;
-            y1 = p->b.w[1];
+            y1 = mark->corner1.ui32[1];
             y0 -= 8;
             x1 += 8;
             __asm__("" :  : "r"(x1)); /* DEBT(ORDER): x1 is complete before x0 is stored */
-            p->a.w[0] = x0;
+            mark->corner0.ui32[0] = x0;
             y1 += 8;
-            p->b.w[0] = x1;
-            p->a.w[1] = y0;
+            mark->corner1.ui32[0] = x1;
+            mark->corner0.ui32[1] = y0;
             __asm__("" :  : "r"(y1)); /* DEBT(ORDER): y1 is complete before it is stored */
-            p->b.w[1] = y1;
-            more = i < 0x32;
-            p->rgba[2] = cc;
-            __asm__("" : "+r"(cc) :  : "memory"); /* DEBT(ORDER): store blue before alpha */
-            p->rgba[3] = c80;
-            p->rgba[0] = cc;
+            mark->corner1.ui32[1] = y1;
+            more = i < SPLINE_STEPS;
+            mark->rgba[2] = shade;
+            __asm__("" : "+r"(shade) :  : "memory"); /* DEBT(ORDER): store blue before alpha */
+            mark->rgba[3] = alpha;
+            mark->rgba[0] = shade;
             __asm__(""); /* DEBT(ORDER): store red before green */
-            p->rgba[1] = cc;
-            p++;
+            mark->rgba[1] = shade;
+            mark++;
             if (!more) {
                 break;
             }
         }
     }
-    dmaEnd = 0x70000000;
-    c = g_OpFrameCounter & 0x1F;
-    pv = spl;
-    if (c >= 0x10) {
-        c = (0x1F - c) << 3;
+    dmaEnd = DMA_TAG_END(0);
+    pulse = g_OpFrameCounter & 0x1F;
+    point = points;
+    if (pulse >= 0x10) {
+        pulse = (0x1F - pulse) << 3;
     } else {
-        c <<= 3;
+        pulse <<= 3;
     }
-    if (n > 0) {
-        int c80 = 0x80;
-        int cc = c80 - c;
-        i = n;
+    if (pointCount > 0) {
+        int alpha = 0x80;
+        int shade = alpha - pulse;
+        i = pointCount;
         do {
-            pv[3] = 1.0f;
-            sceVu0RotTransPers(&p->a, mtx, pv, 0);
-            p->b.q = p->a.q;
+            point[3] = 1.0f;
+            sceVu0RotTransPers(&mark->corner0, matrix, point, 0);
+            mark->corner1.ul128 = mark->corner0.ul128;
             {
                 s32 x0;
                 s32 y0;
                 s32 x1;
                 s32 y1;
                 __asm__(""); /* DEBT(ORDER): copy the point before reading its corners */
-                x0 = p->a.w[0];
-                pv += 4;
-                y0 = p->a.w[1];
+                x0 = mark->corner0.ui32[0];
+                point += 4;
+                y0 = mark->corner0.ui32[1];
                 i--;
-                x1 = p->b.w[0];
+                x1 = mark->corner1.ui32[0];
                 x0 -= 0x30;
-                y1 = p->b.w[1];
+                y1 = mark->corner1.ui32[1];
                 y0 -= 0x18;
                 x1 += 0x30;
-                p->a.w[0] = x0;
+                mark->corner0.ui32[0] = x0;
                 y1 += 0x18;
-                p->a.w[1] = y0;
-                p->b.w[0] = x1;
-                p->b.w[1] = y1;
+                mark->corner0.ui32[1] = y0;
+                mark->corner1.ui32[0] = x1;
+                mark->corner1.ui32[1] = y1;
             }
-            p->rgba[0] = cc;
-            p->rgba[1] = cc;
-            p->rgba[2] = cc;
-            p->rgba[3] = c80;
-            p++;
+            mark->rgba[0] = shade;
+            mark->rgba[1] = shade;
+            mark->rgba[2] = shade;
+            mark->rgba[3] = alpha;
+            mark++;
         } while (i != 0);
     }
-    i = (u8 *)p - pkt;
+    i = (u8 *)mark - packet;
     {
         register int q __asm__("$3") = i / 16; /* DEBT(REG): the quotient stays in $3 */
         i = q - 1;
     }
     MMI_SQ_ZERO(0x0, head);
-    *(u32 *)pkt = i + dmaEnd;
+    *(u32 *)packet = i + dmaEnd;
     FlushCache(0);
     EE_PROTO(void (*)(int, int), sceGsSyncPath)(0, 0);
-    sceDmaSend(g_OpDmaGif, pkt);
+    sceDmaSend(g_OpDmaGif, packet);
     sceGsSyncPath(0, 0);
 }
 
@@ -181,7 +187,7 @@ void op_view_screen_set(void)
 
 int op_gif_dma_wait(void)
 {
-    if (GIF_CHCR & 0x100) {
+    if (GIF_CHCR & 0x100) { /* STR: the transfer runs */
         op_gif_dma_wait();
     }
     NO_RESULT;
@@ -210,76 +216,71 @@ void ops_init_spr(void)
 void func_002B37F0(void) {
 }
 
-typedef struct OpPadState {
-    int now;
-    int last;
-    int pressed;
-    int repeat;
-    int timer;
-} OpPadState;
-
-
 extern OpPadState g_OpPadState[];
 
-void op_pad_set(int pad, int unused_arg, u16 in)
+/* Buttons of a pad for the debug functions; repeat gives a held button again after 12 calls, then at each call. */
+void op_pad_set(int pad, int unused_arg, u16 buttons)
 {
     u8 unused_stack[0x20]; /* DEBT(PADDING): the original frame has 32 unused bytes here */
-    HwRegs2008250 *hw = &g_OpDebugControls;
-    OpPadState *p;
+    HwRegs2008250 *debug = &g_OpDebugControls;
+    OpPadState *state;
 
     if (g_OpDebugMode != 0) {
-        p = &g_OpPadState[pad];
-        if (hw->b8 == 0) {
-            in = 0;
+        state = &g_OpPadState[pad];
+        if (debug->b8 == 0) {
+            buttons = 0;
         }
-        p->last = p->now;
-        if (in != p->now) {
-            p->repeat = in;
-            p->timer = 12;
-        } else if (--p->timer != 0) {
-            p->repeat = 0;
+        state->last = state->now;
+        if (buttons != state->now) {
+            state->repeat = buttons;
+            state->timer = 12;
+        } else if (--state->timer != 0) {
+            state->repeat = 0;
         } else {
-            p->repeat = in;
-            p->timer = 1;
+            state->repeat = buttons;
+            state->timer = 1;
         }
-        p->now = in;
-        p->pressed = (in ^ p->last) & in;
+        state->now = buttons;
+        state->pressed = (buttons ^ state->last) & buttons;
     }
 }
 
 void func_002EA328(int) __attribute__((noreturn));
 
+/* Takes size bytes from the lower end of the scratchpad. The blocks form a stack: op_spr_free needs the same size. */
 void *op_spr_alloc(s32 size) {
-    s32 idx = g_OpScratchStackIdx;
+    s32 level = g_OpScratchStackIdx;
     sptr address;
     sptr end;
-    if (idx < OP_SCRATCH_DEPTH - 1) {
-        address = g_OpScratchStack.address[idx];
+    if (level < OP_SCRATCH_DEPTH - 1) {
+        address = g_OpScratchStack.address[level];
         end = address + size;
         if (end <= (sptr)g_OpSprTailStack.address[g_OpSprTailTop]) {
-            idx++;
-            g_OpScratchStackIdx = idx;
-            g_OpScratchStack.address[idx] = end;
+            level++;
+            g_OpScratchStackIdx = level;
+            g_OpScratchStack.address[level] = end;
             return (void *)address;
         }
     }
-    *(s32 *)0x70003FE0 = size;
+    *(s32 *)0x70003FE0 = size; /* for the crash dump */
     MIPS_STORE_RA_SPR(0x3FF0);
     DebugPrintf(g_OpSprAllocErrMsg);
     func_002EA328(1);
 }
 
+/* The same from the upper end. It reserves nothing: the new entry gets the old top, not the address of the block. The
+ * lower limit is read with the level of this stack, not that of the other one. */
 sptr op_spr_rev_alloc(s32 size) {
-    s32 idx = g_OpSprTailTop;
+    s32 level = g_OpSprTailTop;
     sptr top;
     sptr address;
-    if (idx < OP_SCRATCH_DEPTH - 1) {
-        top = g_OpSprTailStack.address[idx];
+    if (level < OP_SCRATCH_DEPTH - 1) {
+        top = g_OpSprTailStack.address[level];
         address = top - size;
-        if (address >= (sptr)g_OpScratchStack.address[idx]) {
-            idx++;
-            g_OpSprTailTop = idx;
-            g_OpSprTailStack.address[idx] = top;
+        if (address >= (sptr)g_OpScratchStack.address[level]) {
+            level++;
+            g_OpSprTailTop = level;
+            g_OpSprTailStack.address[level] = top;
             return address;
         }
     }
@@ -288,29 +289,29 @@ sptr op_spr_rev_alloc(s32 size) {
     NO_RESULT;
 }
 
-void op_spr_free(s32 n) {
-    s32 idx = g_OpScratchStackIdx;
+void op_spr_free(s32 size) {
+    s32 level = g_OpScratchStackIdx;
     s32 prev;
-    if (idx > 0) {
-        prev = idx - 1;
-        if ((s32)(g_OpScratchStack.address[idx] - g_OpScratchStack.address[prev]) == n) {
+    if (level > 0) {
+        prev = level - 1;
+        if ((s32)(g_OpScratchStack.address[level] - g_OpScratchStack.address[prev]) == size) {
             g_OpScratchStackIdx = prev;
             return;
         }
     }
-    *(s32 *)0x70003FE0 = n;
+    *(s32 *)0x70003FE0 = size; /* for the crash dump */
     MIPS_STORE_RA_SPR(0x3FF0);
     DebugPrintf(g_OpSprFreeErrMsg);
     func_002EA328(1);
 }
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-managed return address. */
-void op_spr_rev_free(s32 n) {
-    s32 idx = g_OpSprTailTop;
+void op_spr_rev_free(s32 size) {
+    s32 level = g_OpSprTailTop;
     s32 prev;
-    if (idx > 0) {
-        prev = idx - 1;
-        if ((s32)(g_OpSprTailStack.address[prev] - g_OpSprTailStack.address[idx]) == n) {
+    if (level > 0) {
+        prev = level - 1;
+        if ((s32)(g_OpSprTailStack.address[prev] - g_OpSprTailStack.address[level]) == size) {
             g_OpSprTailTop = prev;
             return;
         }
@@ -346,6 +347,7 @@ void op_file_read_forced(const char *path, void *buffer)
 extern char g_OpFileOpenErrFmt[];
 extern char g_OpFileReadFmt[];
 
+/* Reads a whole file from the host; returns its size, or 0. Only for debugging. */
 int op_file_read(const char *path, void *buffer)
 {
     char msg[0x400];
@@ -371,7 +373,9 @@ int op_file_read(const char *path, void *buffer)
     FlushCache(0);
     return size;
 }
-int op_debug_file_size_get(const char *a)
+
+/* Size of a file on the host, 0 if there is none or outside debug mode */
+int op_debug_file_size_get(const char *path)
 {
     u8 unused[0x400]; /* DEBT(PADDING): the original frame has 1024 unused bytes, perhaps a path buffer */
     int fd;
@@ -380,9 +384,9 @@ int op_debug_file_size_get(const char *a)
     if (g_OpDebugMode == 0) {
         return 0;
     }
-    fd = sceOpen(a, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
-        DebugPrintf(g_OpFileOpenErrFmt, a);
+        DebugPrintf(g_OpFileOpenErrFmt, path);
         return 0;
     }
     size = sceLseek(fd, 0, 2);
@@ -390,31 +394,20 @@ int op_debug_file_size_get(const char *a)
     return size;
 }
 
-static inline int opRandomInteger(int range, int signedRange)
-{
-    register s32 input __asm__("$6") = range; /* DEBT(REG): input in $6 holds the integer range transferred to the VU before scaling. */
-    register s64 result __asm__("$7"); /* DEBT(REG): result in $7 holds the vector-unit result before narrowing it to a scalar integer. */
-    s32 integer;
-
-    if (signedRange) {
-        OP_RAND_INT(result, input);
-        result = (s32)result;
-    } else {
-        OP_RAND_INT_POSITIVE(result, input);
-    }
-    HOST_ONLY(integer = result;)
-    __asm__("" : "=r"(integer) : "0"(result)); /* DEBT(FAKE): Narrow s64 result to s32 without re-sign-extending. */
-    return integer;
-}
-
 int op_irandom(int range)
 {
-    return opRandomInteger(range, 1);
+    int value;
+
+    OP_RAND_INT(value, range);
+    return value;
 }
 
 int op_irandom_p(int range)
 {
-    return opRandomInteger(range, 0);
+    int value;
+
+    OP_RAND_INT_POSITIVE(value, range);
+    return value;
 }
 
 static inline float scaledOpRandom(float range, int signedRange)
@@ -547,6 +540,7 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
 
 extern char g_OpDumpWordsHeaderFmt[];
 extern char g_OpDumpWordsRowFmt[];
+/* Prints size bytes as words, eight in a line. */
 void op_dump_words(const int *p, const char *label, int size)
 {
     int n = size / 32;
@@ -579,21 +573,21 @@ void op_num(const char *fmt, ...)
     OP_NUM_FORWARD(&g_OpRuntimeState, fmt);
 }
 
-void func_002B4220(s32 a) {
+void func_002B4220(s32 address) {
     if (g_OpRuntimeState.primary) {
-        func_20662E8(a);
+        func_20662E8(address);
     }
     if (g_OpRuntimeState.mirror) {
-        func_20662E8(a);
+        func_20662E8(address);
     }
 }
 
-void func_002B4280(s32 a) {
+void func_002B4280(s32 address) {
     if (g_OpRuntimeState.primary) {
-        func_20663D0(a);
+        func_20663D0(address);
     }
     if (g_OpRuntimeState.mirror) {
-        func_20663D0(a);
+        func_20663D0(address);
     }
 }
 
@@ -615,12 +609,12 @@ void func_002B4340(void) {
     }
 }
 
-void op_num_xy_set(s32 a, s32 b) {
+void op_num_xy_set(s32 x, s32 y) {
     if (g_OpRuntimeState.primary) {
-        func_20675D8(a, b);
+        func_20675D8(x, y);
     }
     if (g_OpRuntimeState.mirror) {
-        func_20675D8(a, b);
+        func_20675D8(x, y);
     }
 }
 

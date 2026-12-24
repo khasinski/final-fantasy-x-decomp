@@ -38,8 +38,8 @@
       "D_01B01D48": "0x01B01D48",
       "D_01B01D78": "0x01B01D78",
       "D_01B01D80": "0x01B01D80",
-      "D_01B034B0": "0x01B034B0",
-      "D_01B034C0": "0x01B034C0"
+      "g_msg_tt_scene_init": "0x01B034B0",
+      "g_msg_tt_scene_close": "0x01B034C0"
     }
   },
   {

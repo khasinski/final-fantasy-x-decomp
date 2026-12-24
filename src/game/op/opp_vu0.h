@@ -11,13 +11,16 @@
 
 /* OPP_RANDOM_SCALED: out = (int)((2 * r - 3) * scale) with r the next random number in [1, 2), so -scale..scale.
  * The generator is reseeded from r.
+ * The result is an s32, which the block itself extends to 64 bits at its end.
+ * The block is not volatile although it reseeds R, because only then do the bytes match: the compiler may join two equal calls in
+ * one basic block, so use it once per value.
  * DEBT(REG): clobbers beyond the text: $2, and an early clobber the text does not need (opp_anmm_branch_random, oppAddRandomScale) */
 #if VU0_ASM
 /* INLINE_ASM: Scale VU0 RNG into signed integer in $vf30.x and reseed R from $vf25.w.
  * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions (vrnext/vitof0/qmtc2/vmul/vsub/vftoi0/qmfc2/vrinit).
- * Consumes: scale (int); produces: out (s64); clobbers: $3, $4, $5 (explicitly written by lui/ori). */
+ * Consumes: scale (int); produces: out (s32); clobbers: $3, $4, $5 (explicitly written by lui/ori). */
 #define OPP_RANDOM_SCALED(out, scale) \
-    __asm__ volatile( \
+    __asm__( \
         "qmtc2.ni %1, $vf30\n\t" \
         "lui      $3, 0x4000\n\t" \
         "lui      $4, 0x4040\n\t" \
@@ -34,7 +37,9 @@
         "vmul.x   $vf30, $vf31, $vf30\n\t" \
         "vftoi0.x $vf30, $vf30\n\t" \
         "qmfc2.ni %0, $vf30\n\t" \
-        "vrinit   R, $vf25w" \
+        "vrinit   R, $vf25w\n\t" \
+        "dsll32   %0, %0, 0\n\t" \
+        "dsra32   %0, %0, 0" \
         : "=&r"(out) \
         : "r"(scale) \
         : "$2", "$3", "$4", "$5")
@@ -45,7 +50,9 @@
 /* A random integer from 0 to count - 1, as (int)((r - 1) * count) with r as above:
  *   OPP_RANDOM_COUNT(count)       keeps the count in $vf30
  *   OPP_RANDOM_BELOW(out, one)    out = the number; one holds the bits of 1.0f
- *   OPP_RANDOM_BELOW_SPLIT(...)   both, in single statements; one and offset are the caller's variables for the constants */
+ *   OPP_RANDOM_BELOW_COUNT(out, count)   both in one block. The block is not volatile although it reseeds R, because only then
+ *                                 do the bytes match: the compiler may join two equal calls in one basic block, so use it once per value.
+ * DEBT(REG): clobbers beyond the text: $2, $4, and an early clobber the text does not need (opp_anmm_wait_random) */
 #if VU0_ASM
 #define OPP_RANDOM_COUNT(count) __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(count))
 #define OPP_RANDOM_BELOW(out, one) \
@@ -65,30 +72,32 @@
         : "=r"(out) \
         : "r"(one) \
         : "$5")
-#define OPP_RANDOM_BELOW_SPLIT(out, count, one, offset) \
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(count) : "$2", "$4"); \
-    one = 0x3F800000; \
-    offset = 0x3FF19120; \
-    __asm__ volatile("vrnext.xyzw $vf31, R"); \
-    __asm__ volatile("vitof0.x $vf30, $vf30"); \
-    __asm__ volatile("qmtc2.ni %0, $vf29" : : "r"(one)); \
-    __asm__ volatile("qmtc2.ni %0, $vf27" : : "r"(offset)); \
-    __asm__ volatile("vsub.x $vf31, $vf31, $vf29"); \
-    __asm__ volatile("vsubx.w $vf25, $vf31, $vf27x"); \
-    __asm__ volatile("vmul.x $vf30, $vf31, $vf30"); \
-    __asm__ volatile("vftoi0.x $vf30, $vf30"); \
-    __asm__ volatile("qmfc2.ni %0, $vf30" : "=r"(out)); \
-    __asm__ volatile("vrinit R, $vf25w")
+#define OPP_RANDOM_BELOW_COUNT(out, count) \
+    __asm__("qmtc2.ni    %1, $vf30\n\t" \
+            "lui         $3, 0x3f80\n\t" \
+            "lui         $5, 0x3ff1\n\t" \
+            "ori         $5, $5, 0x9120\n\t" \
+            "vrnext.xyzw $vf31, R\n\t" \
+            "vitof0.x    $vf30, $vf30\n\t" \
+            "qmtc2.ni    $3, $vf29\n\t" \
+            "qmtc2.ni    $5, $vf27\n\t" \
+            "vsub.x      $vf31, $vf31, $vf29\n\t" \
+            "vsubx.w     $vf25, $vf31, $vf27x\n\t" \
+            "vmul.x      $vf30, $vf31, $vf30\n\t" \
+            "vftoi0.x    $vf30, $vf30\n\t" \
+            "qmfc2.ni    %0, $vf30\n\t" \
+            "vrinit      R, $vf25w" \
+            : "=&r"(out) : "r"(count) : "$2", "$3", "$4", "$5")
 #else
 #define OPP_RANDOM_COUNT(count) (vu0_regs.vf[30].i[0] = (count))
 #define OPP_RANDOM_BELOW(out, one) ((out) = vu0m_ftoi((vu0m_rand_reseed() - 1.0f) * (float)vu0_regs.vf[30].i[0]))
-#define OPP_RANDOM_BELOW_SPLIT(out, count, one, offset) (OPP_RANDOM_COUNT(count), OPP_RANDOM_BELOW(out, one))
+#define OPP_RANDOM_BELOW_COUNT(out, count) ((out) = vu0m_ftoi((vu0m_rand_reseed() - 1.0f) * (float)(s32)(count)))
 #endif
 
 /* ---- copies ---- */
 
 /* OPP_COPY_MATRIX: 4x4 matrix copy through $v0, $v1, $a0, $a1. OPP_ZERO_TWO_MATRICES: a = b = 0 (64 bytes each).
- * OPP_COPY_SUB_POS(dst, sub): dst = sub->pos ($vf30), OPP_COPY_SUB_POS_TO_M40(th, sub): th->m40[0] = sub->pos ($v0) */
+ * OPP_COPY_SUB_POS(dst, sub): dst = sub->pos ($vf30), OPP_COPY_SUB_POS_TO_M40(th, sub): th->workMatrix.values[0] = sub->pos ($v0) */
 #if VU0_ASM
 #define OPP_COPY_MATRIX(dst, src) \
     __asm__ volatile("lq       $2, 0x00(%1)\n\t" \
@@ -136,7 +145,7 @@ static inline void OPP_COPY_MATRIX(void *dst, const void *src)
 }
 #define OPP_ZERO_TWO_MATRICES(a, b) (vu0m_zero(a, 64), vu0m_zero(b, 64))
 #define OPP_COPY_SUB_POS(dst, sub) vu0m_copy(dst, (sub)->pos)
-#define OPP_COPY_SUB_POS_TO_M40(th, sub) vu0m_copy((th)->m40[0], (sub)->pos)
+#define OPP_COPY_SUB_POS_TO_M40(th, sub) vu0m_copy((th)->workMatrix.values[0], (sub)->pos)
 #endif
 
 /* ---- colours ---- */
@@ -188,20 +197,21 @@ static inline u8 vu0m_clamp_byte(float f)
 #define OPP_CLAMP_ALPHA(sub, index, draw, scratch) { (draw)->color.channel[3] = vu0m_clamp_byte((sub)->params[index].w); }
 #endif
 
-/* OPP_UNPACK_COLOR(dst, src, scratch): dst = the four bytes at src as floats */
+/* OPP_UNPACK_COLOR(dst, src): dst = the four bytes at src as floats
+ * DEBT(REG): clobbers beyond the text: $3 (opp_dtt) */
 #if VU0_ASM
-#define OPP_UNPACK_COLOR(dst, src, scratch) \
-    __asm__ volatile("lw       %0, 0(%1)\n" \
-                     "pextlb   %0, $0, %0\n" \
-                     "pextlh   %0, $0, %0\n" \
-                     "qmtc2.ni %0, $vf31\n" \
-                     "vitof0.xyzw $vf31, $vf31\n" \
-                     "sqc2     $vf31, 0(%2)" \
-                     : "=&r"(scratch) \
+#define OPP_UNPACK_COLOR(dst, src) \
+    __asm__ volatile("lw          $2, 0(%0)\n\t" \
+                     "pextlb      $2, $0, $2\n\t" \
+                     "pextlh      $2, $0, $2\n\t" \
+                     "qmtc2.ni    $2, $vf31\n\t" \
+                     "vitof0.xyzw $vf31, $vf31\n\t" \
+                     "sqc2        $vf31, 0(%1)" \
+                     : \
                      : "r"(src), "r"(dst) \
-                     : "memory")
+                     : "$2", "$3", "memory")
 #else
-#define OPP_UNPACK_COLOR(dst, src, scratch) vu0m_store(dst, vu0m_itofv(vu0m_unpack_u8x4(*(const u32 *)(src)), 0, 4))
+#define OPP_UNPACK_COLOR(dst, src) vu0m_store(dst, vu0m_itofv(vu0m_unpack_u8x4(*(const u32 *)(src)), 0, 4))
 #endif
 
 /* n = (int)f, where n is an integer variable that comes in with the bits of the float f (two statements, $vf31) */
@@ -440,12 +450,12 @@ static inline void vu0m_point_light_mdc(const void *light, float level, float fa
 
 /* ---- trails: rings of OpFifoPoint, (x, y, z, distance from the newest point) ---- */
 
-/* Point at distance t between two neighbours: th->mC0[3].xyz = a + (b - a) * (t - a.distance) / |b - a|, just a if both are at the
+/* Point at distance t between two neighbours: th->drawMatrix[3].xyz = a + (b - a) * (t - a.distance) / |b - a|, just a if both are at the
  * same place. w is 1 there and left over from earlier code otherwise; the C version always sets 1.
  *   OPP_TRAIL_LERP(th, a, b, t, scratch)                 one block
  *   OPP_TRAIL_LOAD_A(a), _LOAD_B(b), _LOAD_T(t), _LERP_LOADED(th)   the same in four */
 #if VU0_ASM
-/* INLINE_ASM: Interpolate between adjacent trail FIFO points in VU0 and store result to th->mC0[3].
+/* INLINE_ASM: Interpolate between adjacent trail FIFO points in VU0 and store result to th->drawMatrix[3].
  * Evidence (docs/ASM_POLICY.md §6 rule 2): `.set noreorder` branch `b 2f` shares `vdiv` in its
  * delay slot with the `bnez` target `1:`, plus explicit trailing `nop`. */
 #define OPP_TRAIL_LERP_INSNS(scratch, th) \
@@ -499,15 +509,15 @@ static inline void vu0m_trail_lerp(void *out, Vu0Vec a, Vu0Vec b, float t)
     vu0m_store(out, d);
 }
 #define OPP_TRAIL_LERP(th, a, b, t, scratch) \
-    vu0m_trail_lerp((th)->mC0[3], vu0m_load((const void *)(uptr)(a)), vu0m_load((const void *)(uptr)(b)), t)
+    vu0m_trail_lerp((th)->drawMatrix[3], vu0m_load((const void *)(uptr)(a)), vu0m_load((const void *)(uptr)(b)), t)
 #define OPP_TRAIL_LOAD_A(a) (vu0_regs.vf[31] = vu0m_load(a))
 #define OPP_TRAIL_LOAD_B(b) (vu0_regs.vf[30] = vu0m_load(b))
 #define OPP_TRAIL_LOAD_T(t) (vu0_regs.vf[28].f[0] = (t))
 #define OPP_TRAIL_LERP_LOADED(th) \
-    vu0m_trail_lerp((th)->mC0[3], vu0_regs.vf[31], vu0_regs.vf[30], vu0_regs.vf[28].f[0])
+    vu0m_trail_lerp((th)->drawMatrix[3], vu0_regs.vf[31], vu0_regs.vf[30], vu0_regs.vf[28].f[0])
 #endif
 
-/* One step of a rope hanging from its newest point: p follows p[1] at a distance of len after moving by th->m40[0], gets its
+/* One step of a rope hanging from its newest point: p follows p[1] at a distance of len after moving by th->workMatrix.values[0], gets its
  * trail distance t, and stops at the height ground (y grows downwards). hits counts the points that did. */
 #if VU0_ASM
 /* INLINE_ASM: Evidence: `.set noreorder`, a branch with an explicit nop in its delay slot inside the block. */
@@ -561,7 +571,7 @@ static inline void vu0m_trail_follow(void *p, const void *move, float len, float
     vu0m_store(point, d);
 }
 #define OPP_TRAIL_FOLLOW(p, th, len, t, ground, hits) \
-    vu0m_trail_follow(p, (th)->m40[0], len, t, ground, (s32 *)&(hits))
+    vu0m_trail_follow(p, (th)->workMatrix.values[0], len, t, ground, (s32 *)&(hits))
 #endif
 
 /* Loop bookkeeping that the original wrote as asm next to that block: i++, p-- (a point is 16 bytes), v = hits */
@@ -578,6 +588,7 @@ static inline void vu0m_trail_follow(void *p, const void *move, float len, float
 /* Colour of a trail drawn in `count` segments (w is an OppTrailDrawState: color at 0x10, step at 0x20, four floats each).
  *   OPP_TRAIL_COLOR_RAMP(w, from, to, count, first)   step = (to - from) / count, color = from + step * first; from and to
  *                                                     are packed colours in variables that the block overwrites
+ *                                                    two statements: compute in $vf27, $vf28 and $vf31, then store
  *   OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c)  draw->color = the bytes of (int)color, then color += step; c is a
  *                                                     scratch variable, regDraw the register that holds draw */
 #if VU0_ASM
@@ -597,12 +608,13 @@ static inline void vu0m_trail_follow(void *p, const void *move, float len, float
                      "qmtc2.ni %3, $vf27\n\t" \
                      "vitof0.xyzw $vf27, $vf27\n\t" \
                      "vwaitq\n\t" \
-                     "vmulq.xyzw $vf28, $vf28, Q\n\t" \
-                     "sqc2 $vf28, 0x20(%4)\n\t" \
+                     "vmulq.xyzw $vf28, $vf28, Q" \
+                     : "+r"(from), "+r"(to) : "r"(count), "r"(first)); \
+    __asm__ volatile("sqc2 $vf28, 0x20(%0)\n\t" \
                      "vmulx.xyzw $vf28, $vf28, $vf27x\n\t" \
                      "vadd.xyzw $vf31, $vf31, $vf28\n\t" \
-                     "sqc2 $vf31, 0x10(%4)" \
-                     : "+r"(from), "+r"(to) : "r"(count), "r"(first), "r"(w) : "memory")
+                     "sqc2 $vf31, 0x10(%0)" \
+                     : : "r"(w) : "memory")
 #define OPP_TRAIL_COLOR_NEXT(w, draw, regDraw, c) \
     __asm__ volatile("lqc2 $vf31, 0x10(%1)\n\t" \
                      "lqc2 $vf30, 0x20(%1)\n\t" \
@@ -694,15 +706,16 @@ static inline u32 vu0m_add_u8x4(u32 a, u32 b)
 /* Steps from script units to the position of the sprite, on $vf16. k holds the bits of a factor (1/16).
  *   OPP_ANM_SCALE(k)              $vf16 *= k, k stays in $vf31x
  *   OPP_ANM_SCALE_VF27(k)         the same with $vf27x
- *   OPP_ANM_LOAD_POLAR(k, th)     $vf16 = th->mC0[0], k goes to $vf31x
+ *   OPP_ANM_LOAD_POLAR(th)        $vf16 = th->drawMatrix[0], $vf31x = 1/16
  *   OPP_ANM_SCALE_KEPT()          $vf16 *= $vf31x
  *   OPP_ANM_ADD_VF30_SCALE()      $vf16.xyz += $vf30, then $vf16 *= $vf31x
- *   OPP_ANM_ADD_LERP(th)          $vf16.xyz += th->mC0[0] + (th->mC0[1] - th->mC0[0]) * $vf29z
- *   OPP_ANM_SAVE(th), _RELOAD(th) $vf16 to and from th->mC0[0], around calls */
+ *   OPP_ANM_ADD_LERP(th)          $vf16.xyz += th->drawMatrix[0] + (th->drawMatrix[1] - th->drawMatrix[0]) * $vf29z
+ *   OPP_ANM_SAVE(th), _RELOAD(th) $vf16 to and from th->drawMatrix[0], around calls */
 #if VU0_ASM
 #define OPP_ANM_SCALE(k) __asm__ volatile("qmtc2.ni %0, $vf31\nvmulx.xyzw $vf16, $vf16, $vf31x" : : "r"(k))
 #define OPP_ANM_SCALE_VF27(k) __asm__ volatile("qmtc2.ni %0, $vf27\nvmulx.xyzw $vf16, $vf16, $vf27x" : : "r"(k))
-#define OPP_ANM_LOAD_POLAR(k, th) __asm__ volatile("qmtc2.ni %0, $vf31\nlqc2 $vf16, 0xC0(%1)" : : "r"(k), "r"(th) : "memory")
+#define OPP_ANM_LOAD_POLAR(th) \
+    __asm__ volatile("lui $2, 0x3d80\nqmtc2.ni $2, $vf31\nlqc2 $vf16, 0xC0(%0)" : : "r"(th) : "$2", "memory")
 #define OPP_ANM_SCALE_KEPT() __asm__ volatile("vmulx.xyzw $vf16, $vf16, $vf31x")
 #define OPP_ANM_ADD_VF30_SCALE() __asm__ volatile("vadd.xyz $vf16, $vf16, $vf30\nvmulx.xyzw $vf16, $vf16, $vf31x")
 #define OPP_ANM_ADD_LERP(th) \
@@ -721,7 +734,7 @@ static inline u32 vu0m_add_u8x4(u32 a, u32 b)
 #define OPP_ANM_SCALE_KEPT() (vu0_regs.vf[16] = vu0m_scalev(vu0_regs.vf[16], vu0_regs.vf[31].f[0], 3))
 #define OPP_ANM_SCALE(k) (vu0_regs.vf[31].u[0] = (k), OPP_ANM_SCALE_KEPT())
 #define OPP_ANM_SCALE_VF27(k) (vu0_regs.vf[16] = vu0m_scalev(vu0_regs.vf[16], vu0m_float((s32)(k)), 3))
-#define OPP_ANM_LOAD_POLAR(k, th) (vu0_regs.vf[31].u[0] = (k), vu0_regs.vf[16] = vu0m_load((th)->mC0[0]))
+#define OPP_ANM_LOAD_POLAR(th) (vu0_regs.vf[31].u[0] = 0x3D800000, vu0_regs.vf[16] = vu0m_load((th)->drawMatrix[0]))
 #define OPP_ANM_ADD_VF30_SCALE() (vu0_regs.vf[16] = vu0m_addv(vu0_regs.vf[16], vu0_regs.vf[30], 3), OPP_ANM_SCALE_KEPT())
 static inline void vu0m_anm_add_lerp(const void *a, const void *b)
 {
@@ -729,13 +742,13 @@ static inline void vu0m_anm_add_lerp(const void *a, const void *b)
 
     vu0_regs.vf[16] = vu0m_addv(vu0_regs.vf[16], vu0m_addv(d, from, 3), 3);
 }
-#define OPP_ANM_ADD_LERP(th) vu0m_anm_add_lerp((th)->mC0[0], (th)->mC0[1])
-#define OPP_ANM_SAVE(th) vu0m_store((th)->mC0[0], vu0_regs.vf[16])
-#define OPP_ANM_RELOAD(th) (vu0_regs.vf[16] = vu0m_load((th)->mC0[0]))
+#define OPP_ANM_ADD_LERP(th) vu0m_anm_add_lerp((th)->drawMatrix[0], (th)->drawMatrix[1])
+#define OPP_ANM_SAVE(th) vu0m_store((th)->drawMatrix[0], vu0_regs.vf[16])
+#define OPP_ANM_RELOAD(th) (vu0_regs.vf[16] = vu0m_load((th)->drawMatrix[0]))
 #endif
 
-/* Matrix of the sprite: th->m80 = th->m2C0 * (rotation about z by e's angle * e's scale / 4096, translation
- * th->m40 * ($vf16.xyz, 1)). sines is the table of 4096 steps for a full turn. */
+/* Matrix of the sprite: th->modelMatrix = th->screenMatrix * (rotation about z by e's angle * e's scale / 4096, translation
+ * th->workMatrix.values * ($vf16.xyz, 1)). sines is the table of 4096 steps for a full turn. */
 #if VU0_ASM
 #define OPP_ANM_MATRIX(e, th, sines) \
     __asm__ volatile("paddw    $2, $0, $0\n\t" \
@@ -826,7 +839,7 @@ static inline void vu0m_anm_matrix(void *out, const void *local, const void *pro
     vu0m_mul_matrix(out, projection, row);
 }
 #define OPP_ANM_MATRIX(e, th, sines) \
-    vu0m_anm_matrix((th)->m80, (th)->m40, (th)->m2C0, sines, (e)->acceleration.parts.angle.parts.value, (e)->scale.parts.value)
+    vu0m_anm_matrix((th)->modelMatrix, (th)->workMatrix.values, (th)->screenMatrix, sines, (e)->acceleration.parts.angle.parts.value, (e)->scale.parts.value)
 #endif
 
 #endif /* FFX_OPP_VU0_H */

@@ -10,6 +10,23 @@ typedef struct Oef2Hdr {
     u16 cnt[16];
 } __attribute__((aligned(8))) Oef2Hdr;
 
+/* The tables of a file (index into off and cnt). DEBT(NAME): the names are taken from the users of each table; the C
+ * code has none for 0, 7 and 10 to 14. */
+enum {
+    OEF2_TABLE_SCRIPTS = 1,    /* directories of scripts, see oef2ObjectAt */
+    OEF2_TABLE_TEXTURES = 2,   /* Oef2Texture */
+    OEF2_TABLE_CLUTS = 3,      /* Oef2Clut */
+    OEF2_TABLE_MODELS = 4,     /* OmdH or ShapeAnimation */
+    OEF2_TABLE_VIBRATIONS = 5, /* AtelRumbleBank, for TkSetVibrateStream */
+    OEF2_TABLE_SOUNDS = 6,     /* Oef2SoundCue */
+    OEF2_TABLE_PARTICLES = 8,  /* HeapCfg */
+    OEF2_TABLE_DATA = 9,       /* pictures, palettes, shapes and others */
+    OEF2_RELOCATION = 15       /* the relocation header */
+};
+
+/* Address of a table of a file or relocation header */
+#define OEF2_TABLE_AT(file, table) ((file)->off[table] + (uptr)(file))
+
 /* Tables 2 and 3 hold inline descriptors. Relocation fills their data addresses. */
 typedef struct Oef2Texture {
     union {

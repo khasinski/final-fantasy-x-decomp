@@ -4,7 +4,7 @@
 extern char g_msg_tt_scene_init[];
 extern char g_msg_tt_scene_close[];
 
-void *memset(void *p, int v, int n);
+void *memset(void *p, int v, __SIZE_TYPE__ n);
 double fptodp(float f);
 double sqrt(double d);
 float dptofp(double d);

@@ -2,9 +2,9 @@
 #include "yojimbo_scene.h"
 #include "vector_ops.h"
 
-extern void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
-extern void effect_target_set_org_mtx(s32 a0, void *a1);
-extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, void *a2);
+extern void vec3_add_rotated_offset(void *rotation, void *position, void *offset);
+extern void effect_target_set_org_mtx(s32 target, void *matrix);
+extern void effect_target_make_scale_rot_mtx(s32 target, void *matrix, void *rotation);
 
 void yojimbo_summon_daigoro_place(void) {
     float rot[4];

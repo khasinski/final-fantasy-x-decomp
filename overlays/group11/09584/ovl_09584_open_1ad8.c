@@ -42,9 +42,9 @@ extern u8 g_work_mem[];
 
 void seymour_pyrefly_before_ot_cb(void *arg0, void *arg1);
 int effect_debug_log(char *, ...);
-void effect_debug_error(char *);
+void effect_debug_error(char *, ...);
 void timed_effect_ring_init(void *, void *, int);
-void timed_effect_ring_update(void *);
+int timed_effect_ring_update(void *);
 int timed_effect_ring_end(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
