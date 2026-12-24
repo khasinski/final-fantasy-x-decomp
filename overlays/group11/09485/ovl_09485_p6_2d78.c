@@ -1,16 +1,16 @@
 #include "ovl_9664_types.h"
 
-extern u8 g_ovl_dat_b10[];
-extern u8 g_ovl_dat_a50[];
-extern u8 g_ovl_dat_a08[];
-extern u8 g_ovl_dat_a28[];
+extern u8 g_target_group[];
+extern u8 g_bg_light[];
+extern u8 g_scene_root[];
+extern u8 g_effect_root[];
 extern void *g_ovl_ptr_630;
 extern void *g_ovl_ptr_634;
 extern void *g_ovl_ptr_65c;
 extern void *g_ovl_ptr_658;
 
 extern void EgoTgts_init(void *msg);
-extern void fn_ovl_78a0(void *msg);
+extern void EgoBgVal_init(void *msg);
 extern void EgoBgVal_start_fade(void *msg);
 extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void EgoListItm_unlink(void *msg);
@@ -35,7 +35,7 @@ static __inline__ void call_78a0(void *a, void *b) {
     void *m[2];
     m[0] = a;
     m[1] = b;
-    fn_ovl_78a0(m);
+    EgoBgVal_init(m);
 }
 
 static __inline__ void call_79d0(void *a, void *b, float c) {
@@ -57,16 +57,16 @@ static __inline__ void call_7ab0(void *a, void *b, float c, float d) {
 
 void ovl_09485_p6_2d78(void **arg) {
     Ovl9664Ctx *ctx = (Ovl9664Ctx *)arg[1];
-    Ovl9664B10 *b10 = (Ovl9664B10 *)g_ovl_dat_b10;
-    u8 *a50 = g_ovl_dat_a50;
+    Ovl9664B10 *b10 = (Ovl9664B10 *)g_target_group;
+    u8 *a50 = g_bg_light;
     int i;
     int dummy;
     void *m_end;
 
     switch (ctx->state) {
     case 0:
-        call_3550(b10, g_ovl_dat_a08, g_ovl_ptr_630, 0, 1);
-        call_78a0(a50, g_ovl_dat_a28);
+        call_3550(b10, g_scene_root, g_ovl_ptr_630, 0, 1);
+        call_78a0(a50, g_effect_root);
         *(float *)(a50 + 108) = 0.3f;
         *(float *)(a50 + 104) = 0.3f;
         *(float *)(a50 + 100) = 0.3f;

@@ -293,7 +293,7 @@ void pppDrawShapeFieldDraw(ScriptWork *o, PtEmitter *k, T6_PrEnt *ctx)
     }
 }
 
-void func_00271788(ParticleGifPacket *packet)
+void pppDrawShapeFieldPacketDraw(ParticleGifPacket *packet)
 {
     prcPacketDataDraw(packet);
 }

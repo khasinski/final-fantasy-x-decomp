@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern int D_01B0BB00;
+extern int g_active_camera_index;
 
 int effect_camera_get_active_index(void)
 {
-    return D_01B0BB00;
+    return g_active_camera_index;
 }

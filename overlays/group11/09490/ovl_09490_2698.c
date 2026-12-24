@@ -1,7 +1,7 @@
 #include "trail_scene.h"
 #include "vu0.h"
 
-extern s32 D_01B00D2C;
+extern s32 g_target_count;
 extern void reels_status_ball_flight_task(P8Task *);
 
 extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
@@ -9,9 +9,9 @@ extern float vec3_distance(float *, float *);
 
 void reels_status_throw_all_targets(void) {
     float pos[4];
-    TrailVolley *blk = &D_01B0B398->volley;
+    TrailVolley *blk = &g_scene->volley;
     TrailFlight *item = blk->items;
-    s32 count = D_01B00D2C;
+    s32 count = g_target_count;
     s32 i;
 
     effect_caster_weapon_get_pos(pos);
@@ -36,6 +36,6 @@ void reels_status_throw_all_targets(void) {
 
     blk->count = count;
     blk->completed = 0;
-    particle_mgr_free(&D_01B0B2D0, blk->source);
+    particle_mgr_free(&g_particle_mgr, blk->source);
     effect_caster_weapon_hide();
 }

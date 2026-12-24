@@ -21,7 +21,7 @@ void shape_draw_object_list_gated(ShapeInstance *arg0, float *arg1, s32 arg2) {
     s32 i;
 
     effect_copy_screen_camera_mtx(mat1, mat2);
-    draw = &D_01B00F20;
+    draw = &g_shape_draw_work;
     draw->matrix = mat0;
     draw->secondMatrix = 0;
 

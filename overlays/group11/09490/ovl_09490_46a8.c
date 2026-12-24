@@ -1,8 +1,8 @@
 #include "p8_types.h"
 
 /* Polymorphic 8-byte tail-call thunk shared across 24 containers (calls different targets). */
-extern void func_01B03E00(float *);
+extern void effect_get_anchor_pos(float *);
 
-void func_01B046A8(P8PObj *obj) {
-    func_01B03E00(obj->trans.f);
+void effect_anchor_sync_pobj_pos(P8PObj *obj) {
+    effect_get_anchor_pos(obj->trans.f);
 }

@@ -3,8 +3,8 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern PartScene9612 *D_01B0A568;
-extern u8 D_01B0A448[];
+extern PartScene9612 *g_scene_work;
+extern u8 g_particle_mgr_cfg2[];
 
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
@@ -24,7 +24,7 @@ void ifrit_summon_spawn_burst_embers(void) {
     float vec0[4];
     float vec1[4];
     float pos[4];
-    float *src_pos = D_01B0A568->vec1500;
+    float *src_pos = g_scene_work->vec1500;
     s32 i;
     s32 j;
     float *vec1_p;
@@ -52,7 +52,7 @@ void ifrit_summon_spawn_burst_embers(void) {
             if (p == 0) {
                 break;
             }
-            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0A448, 3));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(g_particle_mgr_cfg2, 3));
             sceVu0RotMatrixY(mat1_p, mat0, op_random(3.1415927f));
             vec0[2] = op_random_p(50.0f) + op_random_p(50.0f) + 10.0f;
             sceVu0ApplyMatrix(vec1_p, mat1_p, vec0_p);

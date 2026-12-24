@@ -5,10 +5,10 @@
 #include "ovl_resident.h"
 typedef float Mtx44[4][4];
 
-extern AnimatedParticleSlot *D_01B0A190;
-extern s32 D_01B0A198;
-extern s32 D_01B0A19C;
-extern ShapeDrawParams D_01B002F0;
+extern AnimatedParticleSlot *g_animated_particle_pool;
+extern s32 g_animated_particle_pool_size;
+extern s32 g_active_particle_count;
+extern ShapeDrawParams g_shape_draw_work;
 
 void effect_copy_screen_camera_mtx(Mtx44 m1, Mtx44 m2);
 void *op_shape_draw(void *p, ShapeDrawParams *ctx);
@@ -40,14 +40,14 @@ void animated_particle_pool_update(void)
         return;
     }
 
-    p = D_01B0A190;
+    p = g_animated_particle_pool;
     effect_copy_screen_camera_mtx(mtx1, mtx2);
-    ctx = &D_01B002F0;
+    ctx = &g_shape_draw_work;
     ctx->matrix = mtx3;
     sceVu0UnitMatrix(mtx0);
 
     active = 0;
-    for (i = 0; i < D_01B0A198; i++, p++) {
+    for (i = 0; i < g_animated_particle_pool_size; i++, p++) {
         float sc;
         float rot;
         ShapePlayer *anim;
@@ -139,5 +139,5 @@ void animated_particle_pool_update(void)
         }
     }
 
-    D_01B0A19C = active;
+    g_active_particle_count = active;
 }

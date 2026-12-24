@@ -1,7 +1,7 @@
 /* One function shared by containers 09044, 09335: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
 void SHARED_FN(int a)
 {
-    V6DebugState *hw = &D_2008250;
+    V6DebugState *hw = &g_OpDebugControls;
     void *end = SHARED_S1;
     Oef2Hdr *h;
 

@@ -15,8 +15,8 @@ typedef struct {
     u8 sub390[0x10];
 } Obj9517_2;
 
-extern u8 D_01B086E8[];
-extern Obj9517_2 *D_01B087B0;
+extern u8 g_particle_mgr[];
+extern Obj9517_2 *g_scene_work;
 extern void giga_graviton_uv_shell_task(P8Task *);
 
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
@@ -50,10 +50,10 @@ void giga_graviton_start_shell_and_lights(void)
     float v3[4];
     float v2[2];
     float zero;
-    Obj9517_2 *s1 = D_01B087B0;
+    Obj9517_2 *s1 = g_scene_work;
     void *s0 = s1->sub390;
 
-    particle_mgr_start(D_01B086E8, s1, 0, 0, 0, 0, 0.15f);
+    particle_mgr_start(g_particle_mgr, s1, 0, 0, 0, 0, 0.15f);
     zero = 0.0f;
     effect_target_get_pos(-1, &s1->fD0, 0);
     s1->fC4 = effect_target_get_yaw(-1);
@@ -85,7 +85,7 @@ void giga_graviton_start_shell_and_lights(void)
 
 void giga_graviton_white_flash(void)
 {
-    ColorTrack *v0 = &D_01B087B0->sub130;
+    ColorTrack *v0 = &g_scene_work->sub130;
 
     v0->start[2] = 0xFF;
     v0->start[1] = 0xFF;
@@ -109,5 +109,5 @@ void giga_graviton_fade_out_white(void)
 void giga_graviton_apply_damage_and_clear(void)
 {
     effect_apply_damage(-5, 0);
-    particle_mgr_free_all(D_01B086E8);
+    particle_mgr_free_all(g_particle_mgr);
 }

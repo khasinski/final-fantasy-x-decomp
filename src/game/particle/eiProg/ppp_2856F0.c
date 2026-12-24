@@ -122,8 +122,8 @@ int KeDirAtan2(const Vec4 *v, float *out)
 }
 
 float KeVu0Sqrt(float x);
-extern double D_00574408;
-extern double D_00574410;
+extern double g_KeDirAnglePiRotZ;
+extern double g_KeDirAnglePiRotX;
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
@@ -144,7 +144,7 @@ void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
             if (KeDirAtan2(&v, &out) != 0) {
                 double scaled = fptodp(out * 32768.0f);
                 double d;
-                MIPS_LD_CONST(d, D_00574408);
+                MIPS_LD_CONST(d, g_KeDirAnglePiRotZ);
                 angles[2] = dptoli(dpdiv(scaled, d));
             }
             v.x = KeVu0Sqrt(y * y + x * x);
@@ -152,7 +152,7 @@ void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
             if (KeDirAtan2(&v, &out) != 0) {
                 double scaled = fptodp(out * 32768.0f);
                 double d;
-                MIPS_LD_CONST(d, D_00574410);
+                MIPS_LD_CONST(d, g_KeDirAnglePiRotX);
                 angles[0] = dptoli(dpdiv(scaled, d));
             }
         }

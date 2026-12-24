@@ -10,8 +10,8 @@
     "functions": 1,
     "discovered_code_bytes": 80,
     "syms": {
-      "D_01B001E8": "0x01B001E8",
-      "D_01B00040": "0x01B00040",
+      "g_target_new_status_flags": "0x01B001E8",
+      "g_hit_delay_frames": "0x01B00040",
       "effect_get_caster_chr_id": "0x01B015F0"
     },
     "cflags": [
@@ -23,8 +23,8 @@
         "text_start": "0x01B01328",
         "text_end": "0x01B01378",
         "syms": {
-          "D_01B001E8": "0x01B001E8",
-          "D_01B00040": "0x01B00040",
+          "g_target_new_status_flags": "0x01B001E8",
+          "g_hit_delay_frames": "0x01B00040",
           "effect_get_caster_chr_id": "0x01B015F0"
         }
       },
@@ -33,8 +33,8 @@
         "text_start": "0x01B01340",
         "text_end": "0x01B01390",
         "syms": {
-          "D_01B001E8": "0x01B001E8",
-          "D_01B00040": "0x01B00040",
+          "g_target_new_status_flags": "0x01B001E8",
+          "g_hit_delay_frames": "0x01B00040",
           "effect_get_caster_chr_id": "0x01B016B0"
         }
       }
@@ -50,19 +50,19 @@
     "functions": 1,
     "discovered_code_bytes": 268,
     "syms": {
-      "D_01B001E8": "0x01B001E8",
-      "D_01B00040": "0x01B00040",
-      "D_01B00060": "0x01B00060",
-      "D_01B00088": "0x01B00088",
-      "D_01B053E8": "0x01B053E8",
-      "D_01B05410": "0x01B05410",
-      "D_01B05420": "0x01B05420",
-      "D_01B05480": "0x01B05480",
-      "D_01B05484": "0x01B05484",
-      "D_01B05488": "0x01B05488",
-      "D_01B0548C": "0x01B0548C",
-      "D_01B0B510": "0x01B0B510",
-      "D_01B0B6C0": "0x01B0B6C0",
+      "g_target_new_status_flags": "0x01B001E8",
+      "g_hit_delay_frames": "0x01B00040",
+      "g_target_sound_cmds": "0x01B00060",
+      "g_caster_motion_cmds": "0x01B00088",
+      "g_caster_motion_seq": "0x01B053E8",
+      "g_target_base_pos": "0x01B05410",
+      "g_target_sound_follower": "0x01B05420",
+      "g_target_mdc": "0x01B05480",
+      "g_threaten_frame": "0x01B05484",
+      "g_hit_frames_left": "0x01B05488",
+      "g_threaten_succeeded": "0x01B0548C",
+      "g_sound_oef2_data": "0x01B0B510",
+      "g_work_mem": "0x01B0B6C0",
       "effect_get_caster_chr_id": "0x01B015F0",
       "effect_target_get_pos": "0x01B01C98",
       "threaten_target_apply_tex_and_mdc": "0x01B01610",
@@ -87,10 +87,10 @@
     "functions": 1,
     "discovered_code_bytes": 356,
     "syms": {
-      "D_01B053E8": "0x01B053E8",
-      "D_01B05484": "0x01B05484",
-      "D_01B05488": "0x01B05488",
-      "D_01B0548C": "0x01B0548C",
+      "g_caster_motion_seq": "0x01B053E8",
+      "g_threaten_frame": "0x01B05484",
+      "g_hit_frames_left": "0x01B05488",
+      "g_threaten_succeeded": "0x01B0548C",
       "effect_motion_seq_update": "0x01B03738",
       "effect_target_set_motion_speed": "0x01B026C0",
       "threaten_target_shake_step": "0x01B017D8",

@@ -27,31 +27,31 @@ typedef struct {
     u16 state;          /* 0x584 */
 } Work9126_09126_1c38;
 
-extern struct Oef2Hdr *D_01B004D8;
-extern u8 D_01B004F0;
-extern EgoVec D_01B00600;
-extern EgoStdMat D_01B00690;
-extern EgoTaskTag D_01B008A0;
-extern EgoNode D_01B008B8;
-extern EgoNode D_01B008D8;
-extern EgoIVec D_01B00940;
-extern EgoStdMat D_01B009D0;
-extern EgoSe D_01B00B20[2];
-extern EgoChr D_01B00B90;
-extern ObjC30_09126_1c38 D_01B00C30;
-extern struct HeapMgr D_01B0DDF0;
-extern EgoPartRes *D_01B0DE1C;
+extern struct Oef2Hdr *g_effect_oef2;
+extern u8 g_target_ids;
+extern EgoVec g_root_pos;
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern EgoIVec g_target_ang;
+extern EgoStdMat g_target_mat;
+extern EgoSe g_scene_ses[2];
+extern EgoChr g_target_ego_chr;
+extern ObjC30_09126_1c38 g_bg_light;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern void fira_single_task(EgoTaskCall *);
 extern void fira_multi_task(EgoTaskCall *);
 extern int ego_chr_is_flying(u32);
-extern void func_01B064D0(void *);
+extern void EgoBgVal_init(void *);
 extern void EgoBgVal_start_fade(void *);
 
 static __inline__ void init_bg(ObjC30_09126_1c38 *obj, EgoNode *parent) {
     struct { ObjC30_09126_1c38 *obj; EgoNode *parent; } m;
     m.obj = obj; m.parent = parent;
-    func_01B064D0(&m);
+    EgoBgVal_init(&m);
 }
 static __inline__ void fade_bg(ObjC30_09126_1c38 *obj, int mode, float rate) {
     struct { ObjC30_09126_1c38 *obj; int mode; float rate; } m;
@@ -61,55 +61,55 @@ static __inline__ void fade_bg(ObjC30_09126_1c38 *obj, int mode, float rate) {
 
 void fira_start(Work9126_09126_1c38 *w)
 {
-    ObjC30_09126_1c38 *o = &D_01B00C30;
+    ObjC30_09126_1c38 *o = &g_bg_light;
 
-    ego_chr_init(&D_01B00B90, &D_01B008B8, D_01B004F0, 0);
+    ego_chr_init(&g_target_ego_chr, &g_scene_root, g_target_ids, 0);
 
-    if (ego_chr_is_flying(D_01B004F0) != 0) {
+    if (ego_chr_is_flying(g_target_ids) != 0) {
         ego_task_init(&w->task, fira_single_task, w);
-        ego_task_push_back(&D_01B008A0, &w->task);
+        ego_task_push_back(&g_task_tag, &w->task);
 
         w->f580 = 0.0f;
         w->state = 0;
 
-        ego_vec_init(&w->pos220, &D_01B008B8);
-        ego_chr_get_optpos17_grounded(&D_01B00B90, &w->pos220.v, 0);
+        ego_vec_init(&w->pos220, &g_scene_root);
+        ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->pos220.v, 0);
 
-        ego_vec_init(&w->scl280, &D_01B008B8);
+        ego_vec_init(&w->scl280, &g_scene_root);
         w->scl280.v.x = 1.0f;
         w->scl280.v.y = 1.0f;
         w->scl280.v.z = 1.0f;
         w->scl280.v.w = 1.0f;
-        ego_std_mat_init(&w->mat2E0, &D_01B008B8, &D_01B00690, &w->pos220, &D_01B00940, &w->scl280);
+        ego_std_mat_init(&w->mat2E0, &g_scene_root, &g_root_mat, &w->pos220, &g_target_ang, &w->scl280);
 
-        ego_part_init(&w->part20, &D_01B008D8, &w->mat2E0, D_01B0DE1C, &D_01B0DDF0, 2);
+        ego_part_init(&w->part20, &g_effect_root, &w->mat2E0, g_particle_cfg, &g_particle_heap_mgr, 2);
     } else {
         ego_task_init(&w->task, fira_multi_task, w);
-        ego_task_push_back(&D_01B008A0, &w->task);
+        ego_task_push_back(&g_task_tag, &w->task);
 
         w->f580 = 0.0f;
         w->state = 0;
 
-        ego_vec_init(&w->pos220, &D_01B008B8);
-        ego_chr_get_optpos17_grounded(&D_01B00B90, &w->pos220.v, 0);
+        ego_vec_init(&w->pos220, &g_scene_root);
+        ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->pos220.v, 0);
 
-        ego_vec_init(&w->scl280, &D_01B008B8);
+        ego_vec_init(&w->scl280, &g_scene_root);
         w->scl280.v.x = 1.0f;
         w->scl280.v.y = 1.0f;
         w->scl280.v.z = 1.0f;
         w->scl280.v.w = 1.0f;
-        ego_std_mat_init(&w->mat2E0, &D_01B008B8, &D_01B00690, &w->pos220, &D_01B00940, &w->scl280);
+        ego_std_mat_init(&w->mat2E0, &g_scene_root, &g_root_mat, &w->pos220, &g_target_ang, &w->scl280);
 
-        ego_part_init(&w->part20, &D_01B008D8, &w->mat2E0, D_01B0DE1C, &D_01B0DDF0, 1);
+        ego_part_init(&w->part20, &g_effect_root, &w->mat2E0, g_particle_cfg, &g_particle_heap_mgr, 1);
     }
 
-    ego_se_init(&D_01B00B20[0], &D_01B008B8, &D_01B009D0, &D_01B00600, D_01B004D8, 0);
-    ego_se_start(&D_01B00B20[0], 0);
+    ego_se_init(&g_scene_ses[0], &g_scene_root, &g_target_mat, &g_root_pos, g_effect_oef2, 0);
+    ego_se_start(&g_scene_ses[0], 0);
 
-    ego_se_init(&D_01B00B20[1], &D_01B008B8, &D_01B009D0, &D_01B00600, D_01B004D8, 1);
-    ego_se_start(&D_01B00B20[1], 0);
+    ego_se_init(&g_scene_ses[1], &g_scene_root, &g_target_mat, &g_root_pos, g_effect_oef2, 1);
+    ego_se_start(&g_scene_ses[1], 0);
 
-    init_bg(o, &D_01B008D8);
+    init_bg(o, &g_effect_root);
 
     o->f6C = 0.5f;
     o->f68 = 0.5f;

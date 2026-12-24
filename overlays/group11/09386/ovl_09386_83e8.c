@@ -15,7 +15,7 @@ typedef struct {
     void *p0c;
 } Ovl9386Msg83e8;
 extern void EgoNode_attach(Ovl9386Msg83e8 *msg);
-extern EgoClass g_ovl_vtbl_3060; /* EgoBonePos */
+extern EgoClass g_ego_bone_pos_class; /* EgoBonePos */
 
 void EgoBonePos_init(Ovl9386Msg83e8 *msg) {
     EgoNode_attach(msg);
@@ -26,5 +26,5 @@ void EgoBonePos_init(Ovl9386Msg83e8 *msg) {
     msg->obj->w34 = 0;
     msg->obj->w38 = 0;
     msg->obj->w3c = 0;
-    msg->obj->klass = &g_ovl_vtbl_3060;
+    msg->obj->klass = &g_ego_bone_pos_class;
 }

@@ -3,10 +3,10 @@
  */
 #include "rcef_overlay.h"
 
-extern int D_01B01390;
-extern int D_01B01394;
-extern float D_01B013B0[4];
-extern float D_01B013D0[4];
+extern int g_emit_frame;
+extern int g_cloud_life_frames;
+extern float g_breath_start_pos[4];
+extern float g_cloud_velocity[4];
 
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 
@@ -27,14 +27,14 @@ void bad_breath_seq_play_se0_emit(W3Task *t)
 
 void bad_breath_seq_emit_clouds_loop(W3Task *t)
 {
-    if (D_01B01390 >= 0x14) {
+    if (g_emit_frame >= 0x14) {
         rcefTaskSetSeq(t, bad_breath_seq_apply_all_damage_wait);
-        rcefTaskWait(t, D_01B01394 - 0x23);
+        rcefTaskWait(t, g_cloud_life_frames - 0x23);
     } else {
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
-        rcefMainCreateTask(&D_00313CB0, bad_breath_cloud_puff_spawn_task);
-        D_01B01390++;
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
+        rcefMainCreateTask(&g_RcefMainCtx, bad_breath_cloud_puff_spawn_task);
+        g_emit_frame++;
     }
 }
 
@@ -44,9 +44,9 @@ void bad_breath_seq_apply_all_damage_wait(W3Task *t)
     W3Task *r;
 
     rcefPlaySe(1);
-    for (i = 0; i < D_00313CB0.target_count; i++) {
-        rcefSetDamage(D_00313CB0.targets[i], 0);
-        r = RcefStartTask(&D_00313CB0, bad_breath_target_hit_par_task);
+    for (i = 0; i < g_RcefMainCtx.target_count; i++) {
+        rcefSetDamage(g_RcefMainCtx.targets[i], 0);
+        r = RcefStartTask(&g_RcefMainCtx, bad_breath_target_hit_par_task);
         r->frame[r->sp].count = i;
     }
     rcefTaskSetSeq(t, rcef_seq_reset_caster_wait_sound);
@@ -69,7 +69,7 @@ void bad_breath_bone119_mouth_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChr(o, D_00313CB0.caster, 0x119);
+    rcefObjAttachChr(o, g_RcefMainCtx.caster, 0x119);
     rcefObjSetMode(o, 0x10);
     o->pos[0] = 0;
     o->pos[1] = 0;
@@ -79,15 +79,15 @@ void bad_breath_bone119_mouth_par_task(W3Task *t)
     o->scale[0] = 0.5f;
     o->scale[1] = 0.5f;
     o->scale[2] = 0.5f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 #define SHARED_FN bad_breath_cloud_puff_spawn_task
-#define SHARED_S1 D_01B01394
-#define SHARED_S2 D_01B013B0
-#define SHARED_S3 D_01B013D0
+#define SHARED_S1 g_cloud_life_frames
+#define SHARED_S2 g_breath_start_pos
+#define SHARED_S3 g_cloud_velocity
 #define SHARED_S4 bad_breath_cloud_puff_wave_tick
 #include "shared/func_01B00BB8_09237.inc.c"
 #undef SHARED_FN

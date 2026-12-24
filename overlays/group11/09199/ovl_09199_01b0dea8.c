@@ -30,8 +30,8 @@ typedef struct {
     void *p8;
 } ArgDEA8;
 
-extern u8 D_01B00A40[];
-extern void func_01B0E040(ArgDEA8 *);
+extern u8 g_root_pos_vec[];
+extern void EgoTgts_get_center(ArgDEA8 *);
 
 void EgoGrpPos_visit(MsgDEA8 *a0)
 {
@@ -61,8 +61,8 @@ void EgoGrpPos_visit(MsgDEA8 *a0)
             m.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m);
             arg.p0 = s0->p30;
             arg.p4 = s0->v20;
-            arg.p8 = D_01B00A40;
-            func_01B0E040(&arg);
+            arg.p8 = g_root_pos_vec;
+            EgoTgts_get_center(&arg);
             s0->f2C = 1.0f;
         }
     }

@@ -112,5 +112,5 @@ void scan_dma_capture_fb_half(PktE250 *pkt)
     ch->chcr.word |= 0x40;
     FlushCache(0);
     sceDmaSend(ch, pkt);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

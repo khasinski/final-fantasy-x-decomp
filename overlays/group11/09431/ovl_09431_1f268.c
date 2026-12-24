@@ -1,7 +1,7 @@
 #include "total_annihilation.h"
 #include "p6_attach.h"
 
-extern EgoClass D_01B199E0; /* EgoLzrMv */
+extern EgoClass g_ego_lzr_mv_class; /* EgoLzrMv */
 
 void EgoLzrMv_init(EgoLzrMvInit *msg)
 {
@@ -14,7 +14,7 @@ void EgoLzrMv_init(EgoLzrMvInit *msg)
     msg->emitter->ring.cursor = 0;
     msg->emitter->ring.count = 0;
     msg->emitter->ring.index = 0;
-    msg->emitter->ring.node.klass = &D_01B199E0;
+    msg->emitter->ring.node.klass = &g_ego_lzr_mv_class;
     emitter->position.w = 1.0f;
     emitter->rotation.x = 0;
     emitter->rotation.y = 0;

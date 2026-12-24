@@ -1,7 +1,7 @@
 #include "trail_scene.h"
 
 void reels_attack_volley_init(void) {
-    TrailScene *work = D_01B0B398;
+    TrailScene *work = g_scene;
     BounceGroup *blk = &work->bounce;
     s32 cnt = 12;
 

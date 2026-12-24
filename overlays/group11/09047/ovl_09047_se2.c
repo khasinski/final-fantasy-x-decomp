@@ -25,7 +25,7 @@ void EgoSe_start(register EgoSeStart *a)
     a->obj->flags |= 1;
 }
 
-void EgoSe_init(register EgoSeInit *a)
+void EgoSe_init_base(register EgoSeInit *a)
 {
     EgoSe *obj = a->obj;
 

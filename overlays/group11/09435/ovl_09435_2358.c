@@ -1,11 +1,11 @@
 #include "motion.h"
 #include "ovl_resident.h"
 
-extern u8 D_01B00610[];
-extern const P8MotCmd D_01B00660[];
-extern const P8MotCmd D_01B00678[];
-extern const P8MotCmd D_01B00690[];
-extern const P8MotCmd D_01B006A8[];
+extern u8 g_strike_sound_cmds[];
+extern const P8MotCmd g_strike_pos_side_turn_pos_motion_cmds[];
+extern const P8MotCmd g_strike_neg_side_turn_pos_motion_cmds[];
+extern const P8MotCmd g_strike_pos_side_turn_neg_motion_cmds[];
+extern const P8MotCmd g_strike_neg_side_turn_neg_motion_cmds[];
 extern void particle_apply_damage(P8PObj *);
 
 extern int effect_target_get_chr_id(int);
@@ -28,30 +28,30 @@ void slice_dice_strike_start(TargetMotion_09435 *motion)
     angle = angle_unwrap_signed(motion->initialRotation[1], motion->targetRotation[1]);
     if (side == 0) {
         if (motion->initialRotation[1] <= angle) {
-            commands = D_01B00660;
+            commands = g_strike_pos_side_turn_pos_motion_cmds;
         } else {
-            commands = D_01B00690;
+            commands = g_strike_pos_side_turn_neg_motion_cmds;
         }
     } else {
         if (motion->initialRotation[1] <= angle) {
-            commands = D_01B00678;
+            commands = g_strike_neg_side_turn_pos_motion_cmds;
         } else {
-            commands = D_01B006A8;
+            commands = g_strike_neg_side_turn_neg_motion_cmds;
         }
     }
-    effect_motion_seq_init(-1, &D_01B09228, commands);
+    effect_motion_seq_init(-1, &g_caster_motion_seq, commands);
 
     scale = (op_random(0.2f) + 1.0f) * 0.35f;
     hit = motion->next - 1;
     effect = &motion->parts[hit];
-    particle_mgr_start(&D_01B09180, effect, 1, 3, 0, particle_apply_damage, scale);
+    particle_mgr_start(&g_particle_mgr, effect, 1, 3, 0, particle_apply_damage, scale);
     effect_target_get_pos(motion->targets[hit], effect->trans.f, 4);
     effect->rot.v.y = motion->initialRotation[1];
     effect->param.chr = effect_target_get_chr_id(motion->targets[hit]);
     sound = motion->attachments[hit];
-    effect_sound_seq_init(sound, D_01B0ED00, D_01B00610);
+    effect_sound_seq_init(sound, g_effect_oef2_data, g_strike_sound_cmds);
     effect->attachment = sound;
-    effect_vibrate_stream_play(D_01B0ED00, 1, 0);
+    effect_vibrate_stream_play(g_effect_oef2_data, 1, 0);
     effect_target_get_pos(-1, motion->start, 0);
     copy_vec4_a3(motion->end, motion->pivot);
     motion->duration = 0x24;

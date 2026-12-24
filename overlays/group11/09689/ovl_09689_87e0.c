@@ -3,7 +3,7 @@
 #include "externs.h"
 
 extern void ego_death_burst_spawner_task(EgoTaskCall *);
-extern float D_01B12CF0;
+extern float g_burst_origin_offset_z;
 
 void ego_death_burst_spawner_start(DeathBurstSpawner *spawner, EgoChr *character) {
     EgoFloat4 matrix[4];
@@ -11,7 +11,7 @@ void ego_death_burst_spawner_start(DeathBurstSpawner *spawner, EgoChr *character
     s32 i;
 
     ego_task_init(&spawner->task, ego_death_burst_spawner_task, spawner);
-    ego_task_push_back(&D_01B009E0, &spawner->task);
+    ego_task_push_back(&g_task_tag, &spawner->task);
 
     for (i = 0; i < 2; i++) {
         spawner->bursts[i].state = 20000;
@@ -19,7 +19,7 @@ void ego_death_burst_spawner_start(DeathBurstSpawner *spawner, EgoChr *character
 
     offset.x = 0.0f;
     offset.y = 0.0f;
-    offset.z = D_01B12CF0;
+    offset.z = g_burst_origin_offset_z;
     offset.w = 1.0f;
     ego_chr_get_root_mtx(character, matrix);
     sceVu0ApplyMatrix(spawner->position, matrix, &offset);

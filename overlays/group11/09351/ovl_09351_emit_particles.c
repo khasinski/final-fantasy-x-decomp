@@ -3,11 +3,11 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vu0.h"
-extern ParticleScene9351 *D_01B0E828;
-extern ParticleModel D_01B0D700;
+extern ParticleScene9351 *g_scene_work;
+extern ParticleModel g_slab_burst_model;
 extern struct {
     int unused, count;
-} D_01B011F0;
+} g_targets;
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
 extern void particle_model_inv_cam_mtx(ParticleModel *);
 extern void effect_color_flash_start(ColorTrack *, int);
@@ -15,7 +15,7 @@ extern void effect_zoom_blur_start(Burst *, int);
 
 void hellfire_slab_phase1_update(void) {
     float matrix[4][4], point[4];
-    ParticleScene9351 *effect = D_01B0E828;
+    ParticleScene9351 *effect = g_scene_work;
     Emitter *emitter = &effect->emitter;
     Particle *p;
     float (*transform)[4];
@@ -60,8 +60,8 @@ void hellfire_slab_phase1_update(void) {
         p->spin[2] = op_random(0.08726647f);
     }
 
-    model = &D_01B0D700;
-    particle_mgr_start(D_01B0D6B8, model, 0, 0, 0, 0, 0.2f);
+    model = &g_slab_burst_model;
+    particle_mgr_start(g_particle_mgr, model, 0, 0, 0, 0, 0.2f);
     model->update = particle_model_inv_cam_mtx;
     model->mode = 2;
     MMI_COPY_VEC_A3(model->position, effect->origin);
@@ -87,7 +87,7 @@ void hellfire_slab_phase1_update(void) {
     second->delay = 43;
     effect_color_flash_start(second, 60);
 
-    for (i = 0; i < D_01B011F0.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         effect_target_set_damage_motion(i, 6);
     }
     burst = &effect->burst;

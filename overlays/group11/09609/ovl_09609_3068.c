@@ -12,7 +12,7 @@ void reels_slot_draw_reel_shade(s32 x, s32 y) {
     s32 x0, x1;
     s32 y0, y1;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
@@ -140,6 +140,6 @@ void reels_slot_draw_reel_shade(s32 x, s32 y) {
     p++;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     reels_slot_draw_frame_border(x, y, 0x37, 0x69, 0xC0, 0x50, 0x80);
 }

@@ -1,19 +1,19 @@
 #include "common.h"
 
 #include "ovl_msg_types.h"
-extern u8 D_01B00D40[];
+extern u8 g_target_ego_chr[];
 
-extern void func_01B04088(Arg4 *);
+extern void EgoChr_restore_thunk(Arg4 *);
 
 int seed_cannon_cleanup(void)
 {
     Arg4 a0;
     Arg4 a1;
-    u8 *s0 = D_01B00D40;
+    u8 *s0 = g_target_ego_chr;
 
     a0.p00 = s0;
-    func_01B04088(&a0);
+    EgoChr_restore_thunk(&a0);
     a1.p00 = s0 - 0xA0;
-    func_01B04088(&a1);
+    EgoChr_restore_thunk(&a1);
     return 0;
 }

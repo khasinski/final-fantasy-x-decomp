@@ -77,38 +77,38 @@ typedef struct
 {
   Word27D8 w[8];
 } Pkt27D8;
-extern s32 D_01B005F0;
-extern s32 D_01B005F4;
-extern s32 D_01B005F8;
+extern s32 g_effect_oef2;
+extern s32 g_effect_id;
+extern s32 g_caster_id;
 #define OVL_HI  ((u8 *) 0x01B00000)
 #define OVL_HI1 ((u8 *) 0x01B10000)
-extern u8 D_01B00720[];
-extern u8 D_01B00750[];
-extern u8 D_01B00780[];
-extern u8 D_01B007B0[];
-extern u8 D_01B009F8_11[] __asm__("D_01B009F8");
-extern u8 D_01B106A0_11[] __asm__("D_01B106A0");
-extern u8 D_01B00A18[];
-extern u8 D_01B00A50[];
-extern u8 D_01B00A88[];
-extern u8 D_01B00AC0[];
-extern VecNode27D8 D_01B010A0[2];
-extern VecNode27D8 D_01B01160[2];
-extern u8 D_01B011C0[];
-extern u8 D_01B01221;
-extern RotNode27D8 D_01B01230;
-extern RotNode27D8 D_01B01290[2];
-extern Trans27D8 D_01B01390;
-extern Trans27D8 D_01B01780;
-extern u8 D_01B018E0[];
-extern u8 D_01B018E0_a[] __asm__("D_01B018E0");
-extern u8 D_01B018E0_b[] __asm__("D_01B018E0");
-extern Trans27D8 D_01B01A30;
-extern Inst27D8 D_01B01C40[2];
-extern Inst27D8 D_01B01E40;
-extern Inst27D8 D_01B01F40;
-extern u8 D_01B106A0[];
-extern void *D_01B106CC;
+extern u8 g_root_pos[];
+extern u8 g_ego_unit_scale[];
+extern u8 g_root_rot[];
+extern u8 g_root_mat[];
+extern u8 g_effect_root_alias1[] __asm__("g_effect_root");
+extern u8 g_particle_heap_mgr_alias1[] __asm__("g_particle_heap_mgr");
+extern u8 g_fist_launch_se[];
+extern u8 g_start_se[];
+extern u8 g_fist_return_se[];
+extern u8 g_target_group[];
+extern VecNode27D8 g_fist_bone_vecs[2];
+extern VecNode27D8 g_fist_return_vecs[2];
+extern u8 g_fist_flight[];
+extern u8 g_fist_flight_done;
+extern RotNode27D8 g_fist_bone_rot;
+extern RotNode27D8 g_fist_spins[2];
+extern Trans27D8 g_fist_flight_part_mat;
+extern Trans27D8 g_fist_bone_mat;
+extern u8 g_fist_bone_mat_copy[];
+extern u8 g_fist_bone_mat_copy_alias1[] __asm__("g_fist_bone_mat_copy");
+extern u8 g_fist_bone_mat_copy_alias2[] __asm__("g_fist_bone_mat_copy");
+extern Trans27D8 g_fist_override_mat;
+extern Inst27D8 g_arm_parts[2];
+extern Inst27D8 g_fist_flight_part;
+extern Inst27D8 g_hit_part;
+extern u8 g_particle_heap_mgr[];
+extern void *g_particle_cfg;
 extern void Ch_CalcElement(void *);
 extern void MsEffectEndMotion(s32, s32);
 extern void EgoSpinVec_init(Pkt27D8 *);
@@ -120,18 +120,18 @@ extern void EgoNode_detach(void **);
 extern void EgoLookAng_init(Pkt27D8 *);
 extern void EgoGoTgt_init(Pkt27D8 *);
 extern void EgoTgts_init(Pkt27D8 *);
-extern void func_01B09188(Pkt27D8 *);
-extern void func_01B09658(Pkt27D8 *);
+extern void EgoVec_init(Pkt27D8 *);
+extern void EgoChrPos2_init(Pkt27D8 *);
 extern void EgoBonePos_init(Pkt27D8 *);
-extern void func_01B0A678(Pkt27D8 *);
-extern void func_01B0B330(Pkt27D8 *);
-extern void func_01B0B380(void **);
-extern void func_01B0B428(void **);
-extern void func_01B0CBE8(Pkt27D8 *);
-extern void func_01B0DA60(Pkt27D8 *);
-extern void func_01B0DA98(Pkt27D8 *);
-extern void func_01B0E308(Pkt27D8 *);
-extern void func_01B0E358(void **);
+extern void EgoIVec_init(Pkt27D8 *);
+extern void EgoStdMat_init(Pkt27D8 *);
+extern void EgoStdMat_free_thunk(void **);
+extern void EgoStdMat_detach_thunk(void **);
+extern void EgoBoneMat_init(Pkt27D8 *);
+extern void EgoSe_start_thunk(Pkt27D8 *);
+extern void EgoSe_init(Pkt27D8 *);
+extern void EgoNdPart_init(Pkt27D8 *);
+extern void EgoNdPart_stop_thunk(void **);
 extern void EgoNdPart_free(void **);
 extern void EgoListItm_unlink(void **);
 void blast_punch_scene_task(Ctx27D8 *ctx)
@@ -161,9 +161,9 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
   switch (st->state)
   {
     case 0:
-      p.w[0].p = D_01B00AC0;
-      p.w[1].p = D_01B009D8;
-      p.w[2].i = D_01B005F4;
+      p.w[0].p = g_target_group;
+      p.w[1].p = g_scene_root;
+      p.w[2].i = g_effect_id;
       p.w[3].i = 0;
       p.w[4].b[0] = 1;
       EgoTgts_init(&p);
@@ -171,29 +171,29 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
 
     case 10:
     {
-      u8 *p_9d8 = D_01B009D8;
-      VecNode27D8 *p_10a0 = &D_01B010A0[0];
+      u8 *p_9d8 = g_scene_root;
+      VecNode27D8 *p_10a0 = &g_fist_bone_vecs[0];
       VecNode27D8 *p_10d0 = p_10a0 + 1;
-      Trans27D8 *p_1780 = &D_01B01780;
-      RotNode27D8 *p_1230 = &D_01B01230;
-      Inst27D8 *p_1c40 = &D_01B01C40[0];
+      Trans27D8 *p_1780 = &g_fist_bone_mat;
+      RotNode27D8 *p_1230 = &g_fist_bone_rot;
+      Inst27D8 *p_1c40 = &g_arm_parts[0];
       p.w[0].p = p_10d0;
       p.w[1].p = p_9d8;
-      func_01B09188(&p);
+      EgoVec_init(&p);
       p_10d0->v[2] = 0.0f;
       p_10d0->v[0] = 1500.0f;
       p_10d0->v[1] = 0.0f;
       p_10d0->v[3] = 1.0f;
       p.w[0].p = p_10a0;
       p.w[1].p = p_9d8;
-      func_01B09188(&p);
+      EgoVec_init(&p);
       p_10a0->v[0] = 1.0f;
       p_10a0->v[1] = 1.0f;
       p_10a0->v[2] = 1.0f;
       p_10a0->v[3] = 0.03f;
       p.w[0].p = p_1230;
       p.w[1].p = p_9d8;
-      func_01B0A678(&p);
+      EgoIVec_init(&p);
       p_1230->a0 = 0;
       p_1230->a1 = -0x4000;
       p_1230->a2 = 0;
@@ -202,27 +202,27 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
       p.w[2].p = p_10d0;
       p.w[3].p = p_1230;
       p.w[4].p = p_10a0;
-      func_01B0CBE8(&p);
+      EgoBoneMat_init(&p);
       p_1780->enabled = 1;
-      p_1780->w150 = MsGetChrHandle(D_01B005F8);
+      p_1780->w150 = MsGetChrHandle(g_caster_id);
       p_1780->w154 = 0x63;
       p.w[0].p = p_1c40;
-      p.w[1].p = D_01B009F8;
+      p.w[1].p = g_effect_root;
       p.w[2].p = p_1780;
-      p.w[3].p = D_01B106CC;
-      p.w[4].p = D_01B106A0;
+      p.w[3].p = g_particle_cfg;
+      p.w[4].p = g_particle_heap_mgr;
       p.w[5].i = 0;
-      func_01B0E308(&p);
-      p.w[0].p = D_01B00A50;
+      EgoNdPart_init(&p);
+      p.w[0].p = g_start_se;
       p.w[1].p = p_9d8;
       p.w[2].p = p_1780;
-      p.w[3].p = D_01B00720;
-      p.w[4].i = D_01B005F0;
+      p.w[3].p = g_root_pos;
+      p.w[4].i = g_effect_oef2;
       p.w[5].i = 0;
-      func_01B0DA98(&p);
-      p.w[0].p = D_01B00A50;
+      EgoSe_init(&p);
+      p.w[0].p = g_start_se;
       p.w[1].i = 0;
-      func_01B0DA60(&p);
+      EgoSe_start_thunk(&p);
       st->timer = 0;
       st->state++;
       break;
@@ -246,17 +246,17 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         s32 id;
         v1_hi = OVL_HI;
         __asm__("" : "+r"(v1_hi));
-        p_11c0 = D_01B011C0;
-        r2_18_1 = &D_01B01780;
+        p_11c0 = g_fist_flight;
+        r2_18_1 = &g_fist_bone_mat;
         id = *(s32 *) (v1_hi + 0x5F8);
         MsEffectSetMotion(id, 0xBA);
       }
       {
         u8 *v0_18e0;
-        p_9d8 = D_01B009D8;
-        v0_18e0 = D_01B018E0_a;
+        p_9d8 = g_scene_root;
+        v0_18e0 = g_fist_bone_mat_copy_alias1;
         __asm__("");
-        p_1d40 = &D_01B01C40[1];
+        p_1d40 = &g_arm_parts[1];
         *((void * volatile *) (&p.w[2].p)) = r2_18_1;
         *((void * volatile *) (&p.w[0].p)) = v0_18e0;
         {
@@ -270,19 +270,19 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         __asm__ __volatile__("" : "+r"(p_1000));
         {
           Pkt27D8 *a0r = &p;
-          v1_hi = D_01B106CC;
+          v1_hi = g_particle_cfg;
           p.w[0].p = p_1d40;
           r_2_1 = 3;
           __asm__ volatile("" : "+r"(a0r));
           p.w[3].p = v1_hi;
           p.w[5].i = r_2_1;
-          v1_hi = D_01B009F8_11;
+          v1_hi = g_effect_root_alias1;
           p.w[1].p = v1_hi;
-          r_2_1 = (sptr) D_01B018E0;
+          r_2_1 = (sptr) g_fist_bone_mat_copy;
           p.w[2].p = (void *) r_2_1;
-          v1_hi = D_01B106A0_11;
+          v1_hi = g_particle_heap_mgr_alias1;
           p.w[4].p = v1_hi;
-          func_01B0E308(a0r);
+          EgoNdPart_init(a0r);
         }
       }
       {
@@ -326,7 +326,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
       p.w[1].p = p_9d8;
       EgoSpinVec_init(&p);
       {
-        s32 id = D_01B005F8;
+        s32 id = g_caster_id;
         void *r;
         __asm__("");
         p_1290->w30 = 0x1555;
@@ -334,7 +334,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         p.w[0].p = r_s5;
         p.w[1].p = p_9d8;
         p.w[2].p = p_11c0;
-        p.w[4].p = D_01B00750;
+        p.w[4].p = g_ego_unit_scale;
         *((void * volatile *) (&p.w[5].p)) = r;
         p.w[3].p = p_1290;
         p.w[6].i = 0x63;
@@ -344,7 +344,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
       p.w[0].p = p_1100;
       ((Trans27D8 *) r_s5)->enabled = 1;
       p.w[1].p = p_9d8;
-      func_01B09188(&p);
+      EgoVec_init(&p);
       p_1100->v[0] = 1.0f;
       p_1100->v[1] = 1.0f;
       p_1100->v[2] = 1.0f;
@@ -356,34 +356,34 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         s32 v1_w30 = p_1290->w30;
         ((RotNode27D8 *) r_s1)->a1 = -0x4000;
         ((RotNode27D8 *) r_s1)->w38 = v1_w30;
-        s2_720 = D_01B00720;
+        s2_720 = g_root_pos;
         p.w[5].p = p_1100;
         p.w[2].p = r_s5;
         p.w[4].p = r_s1;
         p.w[0].p = p_1390;
         p.w[1].p = p_9d8;
         p.w[3].p = s2_720;
-        func_01B0B330(&p);
+        EgoStdMat_init(&p);
       }
       {
         r_a0 = (uptr) &p;
-        r_2_1 = (sptr) D_01B106CC;
-        v1_hi = (u8 *) &D_01B01E40;
+        r_2_1 = (sptr) g_particle_cfg;
+        v1_hi = (u8 *) &g_fist_flight_part;
         p.w[2].p = p_1390;
         p.w[3].p = (void *) r_2_1;
         p.w[0].p = v1_hi;
         __asm__("");
-        p.w[4].p = D_01B106A0;
-        p.w[1].p = D_01B009F8;
+        p.w[4].p = g_particle_heap_mgr;
+        p.w[1].p = g_effect_root;
         __asm__("");
         v1_hi = (u8 *) 2;
         p.w[5].p = v1_hi;
-        func_01B0E308((Pkt27D8 *) r_a0);
+        EgoNdPart_init((Pkt27D8 *) r_a0);
       }
       {
-        u8 *s0_a18_loc = D_01B00A18;
-        s32 v1_5f0 = D_01B005F0;
-        r_2_1 = (sptr) D_01B018E0_b;
+        u8 *s0_a18_loc = g_fist_launch_se;
+        s32 v1_5f0 = g_effect_oef2;
+        r_2_1 = (sptr) g_fist_bone_mat_copy_alias2;
         p.w[1].p = p_9d8;
         p.w[4].i = v1_5f0;
         {
@@ -394,11 +394,11 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
           p.w[3].p = s2_720;
           p.w[5].p = v1_hi;
           p.w[0].p = s0_a18_loc;
-          func_01B0DA98(a0r);
+          EgoSe_init(a0r);
         }
         p.w[0].p = s0_a18_loc;
         p.w[1].i = 0;
-        func_01B0DA60(&p);
+        EgoSe_start_thunk(&p);
       }
       st->state = 20;
       break;
@@ -412,7 +412,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
       Trans27D8 *p_14e0;
       Node1050 *p_1050;
       u8 *p_9d8;
-      if (!D_01B01221)
+      if (!g_fist_flight_done)
       {
         break;
       }
@@ -447,7 +447,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         __asm__ volatile("" : "+r"(r2_18_1) : "r"(p_1330));
         {
           s32 v1_99;
-          p_9d8 = D_01B009D8;
+          p_9d8 = g_scene_root;
           v1_99 = 0x63;
           __asm__("" :  : "r"(p_9d8)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
           *((void **) (&p.w[2].p)) = r;
@@ -462,7 +462,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         p.w[0].p = p_1050;
         p.w[2].p = p_ac0 + 0x20;
         p.w[1].p = p_9d8;
-        func_01B09658(&p);
+        EgoChrPos2_init(&p);
         {
           u8 v0_3 = 3;
           Pkt27D8 *a0r;
@@ -471,7 +471,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
           a0r = &p;
           __asm__ volatile("" : "+r"(a0r) : "r"(p_9d8));
           p.w[1].p = p_9d8;
-          func_01B0A678(a0r);
+          EgoIVec_init(a0r);
         }
         p.w[0].p = p_1330;
         p.w[1].p = p_1260;
@@ -484,20 +484,20 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         p_1330->f44 = f20_1;
         p.w[0].p = r2_18_1;
         p.w[1].p = p_9d8;
-        func_01B09188(&p);
+        EgoVec_init(&p);
         ((VecNode27D8 *) r2_18_1)->v[2] = f20_1;
         ((VecNode27D8 *) r2_18_1)->v[3] = 0.05f;
         p.w[1].p = p_9d8;
-        p.w[2].p = D_01B007B0;
+        p.w[2].p = g_root_mat;
         p.w[3].p = p_1050;
         p.w[4].p = p_1260;
         p.w[5].p = r2_18_1;
         ((VecNode27D8 *) r2_18_1)->v[1] = f20_1;
         ((VecNode27D8 *) r2_18_1)->v[0] = f20_1;
         p.w[0].p = p_14e0;
-        func_01B0B330(&p);
+        EgoStdMat_init(&p);
         {
-          void *a3_cc = D_01B106CC;
+          void *a3_cc = g_particle_cfg;
           void *v1_9f8 = OVL_HI;
           r_a1 = (uptr) OVL_HI1;
           {
@@ -509,7 +509,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
           r_a1 = r_a1 + 0x6A0;
           __asm__("");
           {
-            void *v0_1f40 = &D_01B01F40;
+            void *v0_1f40 = &g_hit_part;
             Pkt27D8 *a0r = &p;
             r_a2 = 1;
             __asm__("" : "+r"(a0r) : "r"(v0_1f40), "r"(r_a2) : "memory");
@@ -519,14 +519,14 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
             p.w[3].p = a3_cc;
             p.w[4].p = (void *) r_a1;
             p.w[5].i = (s32) r_a2;
-            func_01B0E308(a0r);
+            EgoNdPart_init(a0r);
           }
         }
       }
       {
         s32 id;
         __asm__ __volatile__("" : "=r"(r_2_1));
-        id = D_01B005F8;
+        id = g_caster_id;
         {
           s32 a1_m5 = -5;
           MsSetDamage(id, a1_m5, 0);
@@ -541,7 +541,7 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
     }
 
     case 21:
-      if (MsEffectCheckMotion(D_01B005F8))
+      if (MsEffectCheckMotion(g_caster_id))
     {
       st->state = 30;
       goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -550,49 +550,49 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
 
     case 30:
     {
-      Trans27D8 *p_1390 = &D_01B01390;
-      Inst27D8 *p_1e40 = &D_01B01E40;
+      Trans27D8 *p_1390 = &g_fist_flight_part_mat;
+      Inst27D8 *p_1e40 = &g_fist_flight_part;
       Trans27D8 *p_1a30;
       d0 = p_1390;
-      func_01B0B428(&d0);
+      EgoStdMat_detach_thunk(&d0);
       d1 = p_1390;
-      func_01B0B380(&d1);
-      p_1a30 = &D_01B01A30;
+      EgoStdMat_free_thunk(&d1);
+      p_1a30 = &g_fist_override_mat;
       if (!(p_1e40->flags & 4))
       {
         d2 = p_1e40;
         EgoNdPart_free(&d2);
       }
       d3 = p_1e40;
-      func_01B0E358(&d3);
+      EgoNdPart_stop_thunk(&d3);
       d4 = p_1a30;
       EgoNode_detach(&d4);
       d5 = p_1a30;
       EgoOvrMat_cleanup(&d5);
-      MsEffectEndMotion(D_01B005F8, 0);
+      MsEffectEndMotion(g_caster_id, 0);
       st->timer = 0;
       st->state++;
     }
 
     case 31:
     {
-      VecNode27D8 *p_1160 = &D_01B01160[0];
-      u8 *p_9d8 = D_01B009D8;
-      RotNode27D8 *p_1290 = &D_01B01290[0];
-      Trans27D8 *p_1a30 = &D_01B01A30;
+      VecNode27D8 *p_1160 = &g_fist_return_vecs[0];
+      u8 *p_9d8 = g_scene_root;
+      RotNode27D8 *p_1290 = &g_fist_spins[0];
+      Trans27D8 *p_1a30 = &g_fist_override_mat;
       p.w[0].p = p_1160;
       p.w[1].p = p_9d8;
-      func_01B09188(&p);
+      EgoVec_init(&p);
       p_1160->v[0] = 0.05f;
       p_1160->v[2] = 0.012f;
       p_1160->v[3] = 1.0f;
       p_1160->v[1] = 0.0f;
-      Ch_CalcElement(MsGetChrHandle(D_01B005F8));
+      Ch_CalcElement(MsGetChrHandle(g_caster_id));
       {
-        void *r = MsGetChrHandle(D_01B005F8);
+        void *r = MsGetChrHandle(g_caster_id);
         p.w[1].p = p_9d8;
         p.w[2].p = p_1160;
-        p.w[4].p = D_01B00750;
+        p.w[4].p = g_ego_unit_scale;
         p.w[5].p = r;
         p.w[6].i = 0x63;
         p.w[0].p = p_1a30;
@@ -623,14 +623,14 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
 
     case 32:
     {
-      VecNode27D8 *p_1160 = &D_01B01160[0];
+      VecNode27D8 *p_1160 = &g_fist_return_vecs[0];
       if (p_1160->v[0] <= 0.0f)
       {
-        void *v0_1780 = &D_01B01780;
+        void *v0_1780 = &g_fist_bone_mat;
         register Trans27D8 *p_1a30 __asm__("$22");
         u8 *p_9d8;
         void *v0_780;
-        r_s1 = D_01B018E0;
+        r_s1 = g_fist_bone_mat_copy;
         p_1a30 = (Trans27D8 *) OVL_HI;
         r2_18_1 = (Inst27D8 *) OVL_HI;
         r_s5 = OVL_HI;
@@ -645,13 +645,13 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         __asm__("");
         EgoFixMat_copy_from(&p);
         p.w[0].p = p_1160;
-        p_9d8 = D_01B009D8;
+        p_9d8 = g_scene_root;
         p.w[1].p = p_9d8;
-        func_01B09188(&p);
-        v0_780 = D_01B00780;
+        EgoVec_init(&p);
+        v0_780 = g_root_rot;
         p_1160->v[2] = 1.0f;
         p_1160->v[3] = 5.0f;
-        p_1000 = D_01B00720;
+        p_1000 = g_root_pos;
         p.w[5].p = p_1160;
         p.w[2].p = r_s1;
         p.w[4].p = v0_780;
@@ -660,30 +660,30 @@ void blast_punch_scene_task(Ctx27D8 *ctx)
         p.w[0].p = r_s5;
         p.w[1].p = p_9d8;
         p.w[3].p = p_1000;
-        func_01B0B330(&p);
+        EgoStdMat_init(&p);
         d6 = r2_18_1;
-        func_01B0E358(&d6);
+        EgoNdPart_stop_thunk(&d6);
         p.w[0].p = r2_18_1;
-        p.w[1].p = D_01B009F8;
+        p.w[1].p = g_effect_root;
         p.w[2].p = r_s5;
-        p.w[3].p = D_01B106CC;
-        p.w[4].p = D_01B106A0;
+        p.w[3].p = g_particle_cfg;
+        p.w[4].p = g_particle_heap_mgr;
         p.w[5].i = 4;
-        func_01B0E308(&p);
+        EgoNdPart_init(&p);
         d7 = p_1a30;
         EgoNode_detach(&d7);
         d8 = p_1a30;
         EgoOvrMat_cleanup(&d8);
-        p.w[0].p = D_01B00A88;
+        p.w[0].p = g_fist_return_se;
         p.w[1].p = p_9d8;
         p.w[2].p = r_s5;
         p.w[3].p = p_1000;
-        p.w[4].i = D_01B005F0;
+        p.w[4].i = g_effect_oef2;
         p.w[5].i = 1;
-        func_01B0DA98(&p);
-        p.w[0].p = D_01B00A88;
+        EgoSe_init(&p);
+        p.w[0].p = g_fist_return_se;
         p.w[1].i = 0;
-        func_01B0DA60(&p);
+        EgoSe_start_thunk(&p);
         st->state = 10000;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
       }

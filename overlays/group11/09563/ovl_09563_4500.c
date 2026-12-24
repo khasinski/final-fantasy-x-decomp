@@ -21,7 +21,7 @@ typedef struct {
     EntryA0 entries[12];
 } Obj4500;
 
-extern HeapMgr D_01B06068;
+extern HeapMgr g_particle_heap_mgr;
 
 struct Chr;
 struct Vec4;
@@ -79,7 +79,7 @@ void event_particle_group_update(Obj4500 *a0) {
                 *(float *)(g_pppWorldMatrix + 0x3C) = 1.0f;
                 sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
                 sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-                SelectParticleHeap(&D_01B06068);
+                SelectParticleHeap(&g_particle_heap_mgr);
                 if (_pppRunPart(sub, PARTICLE_STEP_CALLBACKS) != 0) {
                     sub->slotIndex = 0;
                 }

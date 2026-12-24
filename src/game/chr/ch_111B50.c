@@ -708,7 +708,7 @@ void Ch_Anim(Chr *chr, s32 apply)
         step = step * chr->motionFps / 0x1E00;
         if (FLAGS_BIT(chr, 20)) {
             if (Sg_GetKeepFps() != 0) {
-                step = (u32)(step * D_00307F38) >> 8;
+                step = (u32)(step * g_SgFrameStepFixed) >> 8;
             }
         }
         chr->currentStep = step;

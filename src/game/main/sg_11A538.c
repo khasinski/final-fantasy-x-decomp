@@ -20,7 +20,7 @@ int TkSyncV(s32);
 SgDBuffDc *Sg_GetDBuffDC(s32 *p)
 {
     if (p != 0) {
-        *p = D_00307F2C;
+        *p = g_SgFrameCount;
     }
     return &g_SgDBuffDc;
 }
@@ -382,7 +382,7 @@ float Sg_GetFrameStepScale(void)
 
 s32 Sg_GetFrameStepFixed(void)
 {
-    return D_00307F38;
+    return g_SgFrameStepFixed;
 }
 
 void Sg_SyncVCallback(void)
@@ -418,7 +418,7 @@ int sceDmaReset(s32);
 void sceDevVu0Reset();
 void sceDevVu1Reset();
 void sceDevVif0Reset();
-void func_002DDAE8();
+void sceVpu0Reset();
 int scePadInit(s32);
 void func_202C7C8();
 void func_2031620();
@@ -426,14 +426,14 @@ void op_init_ffx();
 void op_loop_ffx_after();
 void yiInit();
 extern DmaChannel *g_SgDmaVif0Chan;
-extern DmaChannel *D_00307F4C;
+extern DmaChannel *dmaVif1;
 void Sg_MainInit(void) {
     s32 temp_16;
 
     sceDevVif0Reset();
     sceDevVu0Reset();
     sceDevVu1Reset();
-    func_002DDAE8();
+    sceVpu0Reset();
     sceDmaReset(1);
     MsBattleMemInit();
     MsDebugInfoRead();
@@ -442,8 +442,8 @@ void Sg_MainInit(void) {
     sceGsResetPath();
     dmaGif = sceDmaGetChan(2);
     g_SgDmaVif0Chan = sceDmaGetChan(0);
-    D_00307F4C = sceDmaGetChan(1);
-    func_002DA610(0, 0);
+    dmaVif1 = sceDmaGetChan(1);
+    sceGsSyncPath(0, 0);
     Sg_SetDispMode(0);
     sceGsResetGraph(0, 1, temp_16, 0);
     Sg_SetDBuffDc(1);
@@ -497,7 +497,7 @@ void Sg_MainInit(void) {
     TkSetSyncVCallback(1, &Sg_SyncVCallback);
     Sg_SetMovieGomiAvoid(0);
     g_SgMainPrevCount = g_SgVCount;
-    D_00307F2C = 0;
+    g_SgFrameCount = 0;
     TkSetupScene(ffx_debugmode != 0 ? 0 : 0x17);
     Sg_SetScreenCenter(0x100, 0xD0);
     EE_PROTO(s32 (*)(void), Sg_CalcScreenMatrix)();
@@ -538,11 +538,11 @@ void Sg_MainCalcRate(void)
 {
     u32 diff = (g_SgVCount - g_SgMainPrevCount) << 7;
 
-    D_00307F38 = diff;
+    g_SgFrameStepFixed = diff;
     g_SgFrameStepScale = (float)diff * (1.0f / 256.0f);
     g_SgMainPrevCount = g_SgVCount;
     if (Sg_GetCurExecFrames() != 1) {
-        D_00307F38 = 0x100;
+        g_SgFrameStepFixed = 0x100;
         g_SgFrameStepScale = 1.0f;
     }
 }
@@ -621,7 +621,7 @@ void Sg_MainLoop(void)
         g_SgDispModeBef = g_SgDispMode;
         MovieMainUpdate();
         Counters_Flush(7);
-        Sg_SetDBuffDc(D_00307F2C);
+        Sg_SetDBuffDc(g_SgFrameCount);
         if (g_SgDispMode != 0) {
             Sg_DrawSetEnvironmentInitMovie();
         }
@@ -646,11 +646,11 @@ void Sg_MainLoop(void)
                         g_SgMainScreenIndex = i;
                     }
                     if ((s8)g_SgEffectMatrix != 0) {
-                        func_00293158(m1, m0);
+                        pppEffectMatrixHookStub(m1, m0);
                     } else {
                         MsCopyCameraMatrix(m1);
                         MsCopyScreenMatrix(m0);
-                        func_00293160(m1, m0);
+                        pppCameraMatrixHookStub(m1, m0);
                     }
                     yiSetScaleFactor(v);
                     yiSetScreenMatrix(m0);
@@ -753,16 +753,16 @@ void Sg_MainLoop(void)
         }
     }
     FlushCache(0);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     Cache_SweepBG(1);
     Ch_MemMove();
     Counters_Flush(3);
     Counters_Snapshot();
     TkSyncV(2);
-    D_00307F2C++;
-    sceGsSwapDBuffDc(&g_SgDBuffDc, D_00307F2C);
+    g_SgFrameCount++;
+    sceGsSwapDBuffDc(&g_SgDBuffDc, g_SgFrameCount);
     Sg_SetTkAntiXYB(0, 1, 0x80);
-    Sg_SetDispTkAnti(&g_SgDBuffDc.disp[D_00307F2C & 1]);
+    Sg_SetDispTkAnti(&g_SgDBuffDc.disp[g_SgFrameCount & 1]);
     if (MovieGetFrameOutFlag() != 0) {
         TOSetEnvMovieMessage();
     }

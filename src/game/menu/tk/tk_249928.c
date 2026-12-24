@@ -906,12 +906,12 @@ void TkMenuDrawAbilityMap2(Task *o) {
 void TOMenuEndScreenX2(Task *t) {
     t->control.step = 0;
     TkMenuSetScreenX2Flag(0);
-    D_00326438 = 1;
+    g_TkMenuAbmActive = 1;
 }
 
 void TkMenuAbmExit(void) {
     eiAbmExitNop();
-    D_00326438 = 0;
+    g_TkMenuAbmActive = 0;
 }
 
 void TkMenuAbmTerm(void) { eiAbmTerm(); }

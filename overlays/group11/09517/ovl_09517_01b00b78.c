@@ -39,5 +39,5 @@ void effect_gs_set_test_tex1_zbuf_texa(void)
     spad->d[1] = 8;
 
     sceDmaSend(ch, (void *)0xF0000000U);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

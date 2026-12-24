@@ -1,10 +1,10 @@
 #include "p8_overlay.h"
 
 extern void effect_task_pop_child(P8Task *n);
-extern P8Task *g_ovl_head_6090;
-extern P8Task *g_ovl_tail_6094;
-extern P8Task *g_ovl_free_6098;
-extern P8Task *g_ovl_cur_609c;
+extern P8Task *g_task_list_head;
+extern P8Task *g_task_list_tail;
+extern P8Task *g_task_free_ring;
+extern P8Task *g_task_run_cursor;
 extern unsigned short g_cnt;
 
 void effect_task_free(P8Task *task) {
@@ -17,26 +17,26 @@ void effect_task_free(P8Task *task) {
     if (task->next != 0) {
         task->next->prev = task->prev;
     }
-    if (g_ovl_head_6090 == task) {
-        g_ovl_head_6090 = task->next;
+    if (g_task_list_head == task) {
+        g_task_list_head = task->next;
     }
-    if (g_ovl_tail_6094 == task) {
-        g_ovl_tail_6094 = task->prev;
+    if (g_task_list_tail == task) {
+        g_task_list_tail = task->prev;
     }
-    if (g_ovl_cur_609c == task) {
-        g_ovl_cur_609c = task->next;
+    if (g_task_run_cursor == task) {
+        g_task_run_cursor = task->next;
     }
-    if (g_ovl_free_6098 != 0) {
-        task->next = g_ovl_free_6098;
-        task->prev = g_ovl_free_6098->prev;
-        g_ovl_free_6098->prev = task;
+    if (g_task_free_ring != 0) {
+        task->next = g_task_free_ring;
+        task->prev = g_task_free_ring->prev;
+        g_task_free_ring->prev = task;
     } else {
         task->next = task;
         task->prev = task;
     }
-    g_ovl_free_6098 = task;
+    g_task_free_ring = task;
     g_cnt++;
     if (g_cnt == 256) {
-        g_ovl_head_6090 = 0;
+        g_task_list_head = 0;
     }
 }

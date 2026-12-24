@@ -341,7 +341,7 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     p += 0x60;
     FlushCache(0);
     sceGsExecStoreImage(&store_img, p);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     z = v10[2] >> 4;
     for (i = 0; i < s5; i++) {
         for (j = 0; j < s2; j++) {
@@ -761,7 +761,7 @@ void pppKeHitBornCon(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u8, base, ctx, 2) = 0;
 }
 
-extern float D_005744A8;
+extern float g_pppKeHitChkPxBMinTime;
 
 void pppKeHitChkPxB(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
 {
@@ -794,7 +794,7 @@ void pppKeHitChkPxB(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
                 sceVu0SubVector(&ball.origin, position, sphere->center);
                 sceVu0CopyVector(&ball.displacement, velocity);
                 if (KeVu0ItrsBallLine(&ball) != 0) {
-                    if (!(ball.t < D_005744A8) && !(ball.t > 1.0f)) {
+                    if (!(ball.t < g_pppKeHitChkPxBMinTime) && !(ball.t > 1.0f)) {
                         hit->flags |= PARTICLE_HIT_FOUND;
                         sceVu0ScaleVector(&offset, &ball.displacement, ball.t);
                         sceVu0AddVector(&offset, &offset, &ball.origin);
@@ -994,6 +994,6 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
     sceGsSetDefLoadImage(&image, (u16)tex0.cbp, 4, (u16)tex0.cpsm, 0, 0, 16, 16);
     FlushCache(0);
     sceGsExecLoadImage(&image, buf);
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     op_spr_free(sizeof(ParticleClutBuffer));
 }

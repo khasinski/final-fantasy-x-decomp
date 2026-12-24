@@ -3,9 +3,9 @@
 
 /* Shared extern declarations for overlay container 09584. */
 extern void *g_pppPacketPtr;
-extern void *D_01B00910;
-extern int D_01B00D60;
-extern void *D_01B00D68[9];
-extern unsigned char D_01B00DA0[];
+extern void *g_ppp_packet_buf;
+extern int g_effect_frame;
+extern void *g_scene_chrs[9];
+extern unsigned char g_dark_tt_scene[];
 
 #endif /* OVL_09584_EXTERNS_H */

@@ -12,7 +12,7 @@ typedef struct EffectMotObj {
     u8 pad[8];
 } EffectMotObj;
 
-extern ShapeDrawWork D_01B007A0;
+extern ShapeDrawWork g_shape_draw_work;
 
 void effect_copy_screen_camera_mtx(float a[4][4], float b[4][4]);
 
@@ -25,7 +25,7 @@ void shape_draw_object_list(EffectMotObj *obj, float mtx[4][4], int count)
     int i;
 
     effect_copy_screen_camera_mtx(rot, wld);
-    ctx = &D_01B007A0.draw;
+    ctx = &g_shape_draw_work.draw;
     ctx->matrix = m;
     ctx->secondMatrix = 0;
     for (i = 0; i < count; i++, obj++) {

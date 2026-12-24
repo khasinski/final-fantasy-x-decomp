@@ -1,16 +1,16 @@
 #include "v6_runtime.h"
 
-extern Oef2Hdr *D_00703E24;
+extern Oef2Hdr *g_OpusOverlayOef2Hdr;
 
 /* 0x01B00DD8 */
-void func_01B00DD8(void)
+void opus_ovl_optional_callbacks_stub(void)
 {
 }
 
 /* 0x01B00DE0: find the ppp env for sub a0 (-1 = none) */
 int opus_ovl_part_find_cfg(void *sub)
 {
-    Oef2Hdr *env = D_00703E24;
+    Oef2Hdr *env = g_OpusOverlayOef2Hdr;
     int i;
 
     if (env != 0) {

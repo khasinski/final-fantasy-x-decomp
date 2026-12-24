@@ -11,23 +11,23 @@
 #include "ovl_resident.h"
 extern int D_01B00520;
 extern int D_01B00524;
-extern int D_01B00528;
-extern u8 *D_01B0052C;
-extern u8 *D_01B00530;
-extern int D_01B00534;
-extern Oef2Hdr *D_01B00538;
-extern HeapCfg *D_01B0053C;
-extern HeapMgr D_01B00540;
-extern TtRing D_01B00698;
-extern TtEnt D_01B004D0[];
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B01390[];
-extern u8 D_01B2D720[];
-extern char D_01B01328[];
+extern int g_motion_ready;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern TtRing g_tt_scene;
+extern TtEnt g_effect_timeline[];
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
+extern char g_msg_op_effect_init[];
 
 extern void *g_pppPacketPtr;
 
-int func_01B00F88(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 
 void home_pyreflies_lerp_origin(void);
@@ -38,29 +38,29 @@ int home_pyreflies_init(int a)
     HeapCfg *c;
 
     home_pyreflies_lerp_origin();
-    func_01B00F88(D_01B01328);
-    base = D_01B2D720;
-    D_01B0052C = base;
-    D_01B00530 = base + 0x80000;
-    D_01B00534 = a;
-    D_01B00538 = (Oef2Hdr *)D_01B01390;
-    op_oef2_set2(D_01B00538);
-    op_oef2_tex_clut_cue_multi(D_01B00538, 0, 1000, 0x2000);
-    D_01B0053C = op_oef2_a_get(D_01B00538, 8, 0);
-    _pppInitData(D_01B0053C, D_01B00040);
-    pppInitEnv(&D_01B00540, D_01B0053C, D_01B0052C, 0x80000);
-    c = D_01B0053C;
-    BindParticleResources(&D_01B00540, c);
-    timed_effect_ring_init(&D_01B00698, D_01B004D0, 2);
+    effect_debug_log(g_msg_op_effect_init);
+    base = g_work_mem;
+    g_particle_heap_buf = base;
+    g_ppp_packet_buf = base + 0x80000;
+    g_effect_id = a;
+    g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    c = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 2);
     return 1;
 }
 
-int func_01B00CF0(void)
+int effect_release_stub(void)
 {
     return 1;
 }
 
-int func_01B00CF8(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
@@ -68,8 +68,8 @@ int func_01B00CF8(void)
 #define SHARED_FN timed_effect_ready_poll
 #define SHARED_S1 D_01B00520
 #define SHARED_S2 D_01B00524
-#define SHARED_S3 D_01B00534
-#define SHARED_S4 D_01B00528
+#define SHARED_S3 g_effect_id
+#define SHARED_S4 g_motion_ready
 #include "shared/func_01B010A0_09299.inc.c"
 #include "ovl_globals.h"
 #undef SHARED_FN
@@ -78,11 +78,11 @@ int func_01B00CF8(void)
 #undef SHARED_S3
 #undef SHARED_S4
 
-extern int D_01B00694;
-extern char D_01B01338[];
-extern char D_01B01340[];
-int func_01B00FE0(char *fmt, ...);
-void func_01B01020(int, int);
+extern int g_effect_frame;
+extern char g_msg_time[];
+extern char g_msg_effect_terminate_time[];
+int effect_debug_screen_print(char *fmt, ...);
+void effect_debug_screen_locate(int, int);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
@@ -91,24 +91,24 @@ int home_pyreflies_update(void)
     /* DEBT(PADDING): unused local matching original 0x30 stack frame. */
     int pad[4];
     (void)pad;
-    if (Sg_GetCurExecFrames() == 0 || D_01B00528 == 0) {
+    if (Sg_GetCurExecFrames() == 0 || g_motion_ready == 0) {
         return 0;
     }
-    g_PppCurrentHeapMgr = &D_01B00540;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = D_01B00530;
+    g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        func_01B01020(0x820, 0x80E);
-        func_01B00FE0(D_01B01338, D_01B00698.frame);
-        timed_effect_ring_update(&D_01B00698);
+        effect_debug_screen_locate(0x820, 0x80E);
+        effect_debug_screen_print(g_msg_time, g_tt_scene.frame);
+        timed_effect_ring_update(&g_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        timed_effect_ring_end_quiet(&D_01B00698);
-        func_01B00F88(D_01B01340, D_01B00694);
-        MsEffectTerminate(D_01B00534);
+        timed_effect_ring_end_quiet(&g_tt_scene);
+        effect_debug_log(g_msg_effect_terminate_time, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    D_01B00694++;
+    g_effect_frame++;
     return 1;
 }

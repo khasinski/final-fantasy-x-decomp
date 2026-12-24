@@ -25,7 +25,7 @@ typedef struct {
     EgoFadeDraw draw;
 } EgoFadeModel;
 
-extern void EgoChr_set_shade_color(void *);
+extern void EgoChr_set_shade_color_thunk(void *);
 extern void EgoChrOvr_init(void *);
 extern void EgoChrOvr_build_mdc(void *);
 extern void EgoChrOvr_mark_done(void *);
@@ -38,7 +38,7 @@ static __inline__ void ego_chr_set_shade_color(EgoChr *chr, float red, float gre
     m.green = green;
     m.blue = blue;
     m.frames = frames;
-    EgoChr_set_shade_color(&m);
+    EgoChr_set_shade_color_thunk(&m);
 }
 
 static __inline__ void ego_chr_ovr_init(EgoFadeDraw *draw, EgoNode *parent, EgoChr *chr, EgoStdMat *transform, void *texture)

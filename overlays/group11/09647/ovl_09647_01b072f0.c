@@ -17,14 +17,14 @@ typedef struct {
     EgdBlur *parent;
 } Arg72F0;
 
-extern EgoClass g_vt_72f0; /* EgdBlur */
+extern EgoClass g_egd_blur_class; /* EgdBlur */
 
 void EgdBlur_init(Arg72F0 *a0)
 {
     EgdBlur *n = a0->node;
     EgdBlur *p = a0->parent;
 
-    n->klass = &g_vt_72f0;
+    n->klass = &g_egd_blur_class;
     n->b1A = 0xFF;
     n->head = n;
     n->tail = n;

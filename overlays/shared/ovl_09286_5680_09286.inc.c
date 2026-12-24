@@ -2,12 +2,12 @@
 OvlPoolPart *SHARED_FN(void)
 {
     int i;
-    int idx = g_part_cur;
+    int idx = g_simple_particle_next_index;
 
-    for (i = 0; i < g_part_max; i++) {
-        OvlPoolPart *p = &g_part_buf[idx];
+    for (i = 0; i < g_simple_particle_pool_size; i++) {
+        OvlPoolPart *p = &g_simple_particle_pool[idx];
         idx++;
-        if (idx >= g_part_max) {
+        if (idx >= g_simple_particle_pool_size) {
             idx = 0;
         }
         if (!p->active) {
@@ -15,7 +15,7 @@ OvlPoolPart *SHARED_FN(void)
             p->w44 = 0x80808080;
             p->w40 = 0;
             p->w48 = 0x80808080;
-            g_part_cur = idx;
+            g_simple_particle_next_index = idx;
             p->h50 = 0;
             return p;
         }

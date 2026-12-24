@@ -394,7 +394,7 @@ u32 Battle_ChrMoveFlags(BtlChr *c)
     return flags;
 }
 
-float func_001D57A8(BtlChr *c) {
+float Battle_ChrAttackDistance(BtlChr *c) {
     float f = c->attackDistance;
     if (c->doubleAttackDistance != 0) {
         f += f;

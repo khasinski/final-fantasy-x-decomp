@@ -14,17 +14,17 @@ typedef struct {
     EgoSe sounds[8];
 } IxionHits;
 
-extern struct Oef2Hdr *D_01B00848;
-extern EgoVec D_01B00A20;
-extern EgoStdMat D_01B00AB0;
-extern EgoNode D_01B00CF0;
-extern EgoNode D_01B00D30;
-extern EgoVec D_01B07450[2][8]; /* positions and scales */
-extern EgoIVec D_01B07750[2];
-extern EgoStdMat D_01B08230[8];
-extern EgoNdPart D_01B092B0[8];
-extern struct HeapMgr D_01B1C130;
-extern EgoPartRes *D_01B1C15C;
+extern struct Oef2Hdr *g_effect_oef2;
+extern EgoVec g_root_pos;
+extern EgoStdMat g_root_mat;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern EgoVec g_target_part_vecs[2][8]; /* positions and scales */
+extern EgoIVec g_scene_rots[2];
+extern EgoStdMat g_target_part_mats[8];
+extern EgoNdPart g_target_parts[8];
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 
 extern float MsGetChrWidth(int);
 extern void EgoTgts_start_fall(void *);
@@ -44,7 +44,7 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
     TargetGroup *targets = w->targets;
     EgoVec *center = &targets->center;
     EgoIVec *rotation = &targets->rotation;
-    EgoIVec *casterRot = &D_01B07750[0];
+    EgoIVec *casterRot = &g_scene_rots[0];
     int i;
 
     switch (w->state) {
@@ -98,25 +98,25 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
             Target *target = &targets->targets[i];
 
             if (((w->pending >> i) & 1) && target->h284 != 0) {
-                EgoVec *position = &D_01B07450[0][i];
-                EgoVec *scale = &D_01B07450[1][i];
-                EgoStdMat *mat = &D_01B08230[i];
-                EgoNdPart *part = &D_01B092B0[i];
+                EgoVec *position = &g_target_part_vecs[0][i];
+                EgoVec *scale = &g_target_part_vecs[1][i];
+                EgoStdMat *mat = &g_target_part_mats[i];
+                EgoNdPart *part = &g_target_parts[i];
 
-                ego_vec_init(position, &D_01B00CF0);
+                ego_vec_init(position, &g_scene_root);
                 ego_chr_get_ground_pos(&target->character, &position->v);
                 position->v.y -= 1.0f;
                 position->v.w = 1.0f;
-                ego_vec_init(scale, &D_01B00CF0);
+                ego_vec_init(scale, &g_scene_root);
                 scale->v.x = 1.0f;
                 scale->v.y = 1.0f;
                 scale->v.z = 1.0f;
                 scale->v.w = MsGetChrWidth(target->character.id) * (1.0f / 60.0f);
-                ego_std_mat_init(mat, &D_01B00CF0, &D_01B00AB0, position, casterRot, scale);
-                ego_part_init(part, &D_01B00D30, mat, D_01B1C15C, &D_01B1C130, 1);
-                ego_se_init(&w->sounds[i], &D_01B00CF0, mat, &D_01B00A20, D_01B00848, 4);
+                ego_std_mat_init(mat, &g_scene_root, &g_root_mat, position, casterRot, scale);
+                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 1);
+                ego_se_init(&w->sounds[i], &g_scene_root, mat, &g_root_pos, g_effect_oef2, 4);
                 ego_se_start(&w->sounds[i], 0);
-                TkSetVibrateStream(7, 2, op_oef2_a_get(D_01B00848, 5, 0));
+                TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, 5, 0));
                 w->pending &= ~(1 << i);
             }
         }

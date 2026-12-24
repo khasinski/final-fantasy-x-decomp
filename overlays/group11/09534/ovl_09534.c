@@ -14,24 +14,24 @@
 extern int D_01B003A0;
 extern int D_01B003A4;
 extern int D_01B003A8;
-extern u8 *D_01B003AC;
-extern u8 *D_01B003B0;
-extern int D_01B003B4;
-extern Oef2Hdr *D_01B003B8;
-extern HeapCfg *D_01B003BC;
-extern HeapMgr D_01B003C0;
-extern Slot80 D_01B003F0;
-extern void *D_01B00470;
-extern char D_01B00E80[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern Slot80 g_splash_part;
+extern void *g_wakka_chr;
+extern char g_msg_splash_hd[];
 void *AtelGetCharHandleFromBindPC2(int);
-extern int D_01B00474;
-extern TtRing D_01B00478;
-extern TtEnt D_01B00388[];
-extern T6_PrOps D_01B00040[];
-extern u8 D_01B00EF0[];
-extern u8 D_01B35A40[];
-extern char D_01B00E58[];
-extern char D_01B00E70[];
+extern int g_effect_frame;
+extern TtRing g_tt_scene;
+extern TtEnt g_effect_timeline[];
+extern T6_PrOps g_particle_prop_ops[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
+extern char g_msg_splash_close[];
+extern char g_msg_effect_init[];
 extern char D_01B00E90[];
 extern char D_01B00EA0[];
 extern char D_01B00EC0[];
@@ -44,25 +44,25 @@ extern u8 g_pppScreenMatrix[];
 extern u8 g_pppWorldScreenMatrix[];
 extern void *g_pppPacketPtr;
 
-int func_01B00AE8(char *fmt, ...);
-void func_01B00B18(char *fmt, ...);
-int func_01B00B40(char *fmt, ...);
-void func_01B00B80(int a, int b);
+int effect_debug_log(char *fmt, ...);
+void effect_debug_error(char *fmt, ...);
+int effect_debug_screen_print(char *fmt, ...);
+void effect_debug_screen_locate(int a, int b);
 void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end_quiet(TtRing *r);
 
-int func_01B00590(void)
+int effect_unused_stub_return_1(void)
 {
     return 1;
 }
 
 int ss_liki_splash_part0_start(void)
 {
-    Slot80 *p = &D_01B003F0;
+    Slot80 *p = &g_splash_part;
 
-    g_PppCurrentHeapMgr = &D_01B003C0;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B003BC->parts, 0), 1);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     p->pose.position.x = 76.98818969726562f;
     p->pose.position.y = 1.8793909549713135f;
     p->pose.position.z = 289.6595764160156f;
@@ -80,18 +80,18 @@ int ss_liki_splash_part0_start(void)
 
 int ss_liki_splash_part0_update(void)
 {
-    pppSetMatrix(&D_01B003F0);
+    pppSetMatrix(&g_splash_part);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &D_01B003C0;
-    return _pppRunPart(&D_01B003F0, PARTICLE_STEP_CALLBACKS) == 0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    return _pppRunPart(&g_splash_part, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int ss_liki_splash_part0_end(void)
 {
-    func_01B00AE8(D_01B00E58, D_01B00474);
-    g_PppCurrentHeapMgr = &D_01B003C0;
-    _pppAllFreePObject(&D_01B003F0);
+    effect_debug_log(g_msg_splash_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_splash_part);
     return 1;
 }
 
@@ -100,33 +100,33 @@ int ss_liki_splash_init(int a)
     u8 *base;
     HeapCfg *c;
 
-    func_01B00AE8(D_01B00E70);
-    base = D_01B35A40;
-    D_01B003AC = base;
-    D_01B003B0 = base + 0x80000;
-    D_01B003B4 = a;
-    D_01B003B8 = (Oef2Hdr *)D_01B00EF0;
-    op_oef2_set2(D_01B003B8);
-    op_oef2_tex_clut_cue_multi(D_01B003B8, 0, 1000, 0x2000);
-    D_01B003BC = op_oef2_a_get(D_01B003B8, 8, 0);
-    _pppInitData(D_01B003BC, D_01B00040);
-    pppInitEnv(&D_01B003C0, D_01B003BC, D_01B003AC, 0x80000);
-    c = D_01B003BC;
-    BindParticleResources(&D_01B003C0, c);
-    timed_effect_ring_init(&D_01B00478, D_01B00388, 1);
-    D_01B00470 = AtelGetCharHandleFromBindPC2(4);
-    if (D_01B00470 == 0) {
-        func_01B00B18(D_01B00E80);
+    effect_debug_log(g_msg_effect_init);
+    base = g_work_mem;
+    g_particle_heap_buf = base;
+    g_ppp_packet_buf = base + 0x80000;
+    g_effect_id = a;
+    g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    c = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 1);
+    g_wakka_chr = AtelGetCharHandleFromBindPC2(4);
+    if (g_wakka_chr == 0) {
+        effect_debug_error(g_msg_splash_hd);
     }
     return 1;
 }
 
-int func_01B00870(void)
+int effect_release_stub(void)
 {
     return 1;
 }
 
-int func_01B00878(void)
+int effect_callback08_stub(void)
 {
     return 1;
 }
@@ -134,7 +134,7 @@ int func_01B00878(void)
 #define SHARED_FN ss_liki_splash_ready_check
 #define SHARED_S1 D_01B003A0
 #define SHARED_S2 D_01B003A4
-#define SHARED_S3 D_01B003B4
+#define SHARED_S3 g_effect_id
 #define SHARED_S4 D_01B003A8
 #include "shared/func_01B03510_09420.inc.c"
 #undef SHARED_FN
@@ -145,18 +145,18 @@ int func_01B00878(void)
 
 #define SHARED_FN timed_effect_atel_main_update
 #define SHARED_S1 D_01B003A8
-#define SHARED_S2 D_01B003C0
-#define SHARED_S3 D_01B003B0
-#define SHARED_S4 func_01B00B80
-#define SHARED_S5 func_01B00B40
+#define SHARED_S2 g_particle_heap_mgr
+#define SHARED_S3 g_ppp_packet_buf
+#define SHARED_S4 effect_debug_screen_locate
+#define SHARED_S5 effect_debug_screen_print
 #define SHARED_S6 D_01B00E90
-#define SHARED_S7 D_01B00478
+#define SHARED_S7 g_tt_scene
 #define SHARED_S8 timed_effect_ring_update
 #define SHARED_S9 timed_effect_ring_end_quiet
-#define SHARED_S10 func_01B00AE8
+#define SHARED_S10 effect_debug_log
 #define SHARED_S11 D_01B00EA0
-#define SHARED_S12 D_01B00474
-#define SHARED_S13 D_01B003B4
+#define SHARED_S12 g_effect_frame
+#define SHARED_S13 g_effect_id
 #include "shared/func_01B00990_09337.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -173,12 +173,12 @@ int func_01B00878(void)
 #undef SHARED_S12
 #undef SHARED_S13
 
-int func_01B00A18(void)
+int effect_callback3c_stub(void)
 {
     return 1;
 }
 
-int func_01B00A20(void)
+int effect_optional_callbacks_stub(void)
 {
     return 1;
 }
@@ -188,16 +188,16 @@ float vec3_normalize_len(float *v)
     OVL_VEC3_NORMALIZE_LEN_BODY(v);
 }
 
-int func_01B00AE8(char *fmt, ...)
+int effect_debug_log(char *fmt, ...)
 {
     return 0;
 }
 
-void func_01B00B18(char *fmt, ...)
+void effect_debug_error(char *fmt, ...)
 {
 }
 
-int func_01B00B40(char *fmt, ...)
+int effect_debug_screen_print(char *fmt, ...)
 {
     return 0;
 }
@@ -210,14 +210,14 @@ void func_01B00B78(void)
 {
 }
 
-void func_01B00B80(int a, int b)
+void effect_debug_screen_locate(int a, int b)
 {
 }
 
 #define SHARED_FN timed_effect_ring_init
-#define SHARED_S1 func_01B00AE8
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B00EC0
-#define SHARED_S3 func_01B00B18
+#define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -230,7 +230,7 @@ int timed_effect_ring_update(TtRing *r)
 }
 
 #define SHARED_FN timed_effect_ring_end_quiet
-#define SHARED_S1 func_01B00B18
+#define SHARED_S1 effect_debug_error
 #define SHARED_S2 D_01B00ED0
 #include "shared/func_01B01098_09336.inc.c"
 #undef SHARED_FN

@@ -37,7 +37,7 @@ void effect_target_get_pos(int a0, float *out, int mode)
 
 void effect_target_set_pos(int a0, float *v)
 {
-    if (D_01B0062C == 0) {
+    if (g_targets_mode == 0) {
         MsSetChrPos(effect_target_get_chr_id(a0), v);
     } else {
         struct Chr *chr = effect_target_get_handle(a0);

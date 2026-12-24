@@ -105,7 +105,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
 
     g_pppFpDispFlag = 1;
     g_pppFpPdt = pdt;
-    _pppInitData(&pdt->header, D_0036F210);
+    _pppInitData(&pdt->header, g_pppPropOps);
     pppInitEnv(&g_pppFpHeapMgr, &g_pppFpPdt->header, g_pppFpHeapBuf, 0x40000);
 
     if (g_pppFpHeapBlock == 0) {

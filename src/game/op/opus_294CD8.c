@@ -60,8 +60,8 @@ void opu_main_host(int id_, int chr_)
         register u8 *s __asm__("$8");
         u8 *d;
         OpusPool **slot;
-        D_0054D5E0 = th;
-        r2_2_1 = (uptr)D_0054D5E8;
+        g_OpActiveThread = th;
+        r2_2_1 = (uptr)g_OpusPools;
         slot = &((OpusPool **)r2_2_1)[id];
         s = (u8 *)g_OpCameraMatrix;
         /* DEBT(ORDER): Keep the pointer independent of its base at this use. */
@@ -254,7 +254,7 @@ done:
     O4_M_COPY(res, 0x40, pool, 0x40);
     O4_M_COPY(res, 0x80, pool, 0x80);
     O4_M_COPY(res, 0xC0, pool, 0xC0);
-    D_0054D5E0 = 0;
+    g_OpActiveThread = 0;
     op_spr_free(0x400);
 }
 
@@ -663,7 +663,7 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
 }
 
 void opus_osu_init_group(u16 i, u16 n) {
-    u_long128 *p = (u_long128 *)D_0054D5E8[i]->slots.subs;
+    u_long128 *p = (u_long128 *)g_OpusPools[i]->slots.subs;
     int cnt = n;
 
     for (; cnt != 0; cnt--) {
@@ -785,8 +785,8 @@ void opus_prog_off(OpusPool *pool, s16 id)
     s16 *p;
     int v;
 
-    if (D_0054D5E0 != 0) {
-        o = &D_0054D5E0->pool;
+    if (g_OpActiveThread != 0) {
+        o = &g_OpActiveThread->pool;
     } else {
         o = pool;
     }
@@ -944,7 +944,7 @@ ScriptSub *opus_get_osu_by_draw(OpusPool *o, ScriptSub *sub, u8 type, int any)
     u8 id;
 
     if (o == 0) {
-        o = D_0054D5E8[0];
+        o = g_OpusPools[0];
         any = 1;
         sub = o->slots.subs;
         p = o->slots.draw_list;

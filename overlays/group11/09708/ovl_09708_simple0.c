@@ -1,14 +1,14 @@
 #include "particle_runtime.h"
 
-extern HeapMgr D_01B00678;
-extern char D_01B027D8[];
-extern int D_01B00C30;
-int func_01B02430(char *fmt, ...);
+extern HeapMgr g_particle_heap_mgr;
+extern char g_msg_s1_dive_close[];
+extern int g_effect_frame;
+int effect_debug_log(char *fmt, ...);
 
 int macalania_spring1_dive_close(Slot80 *p)
 {
-    func_01B02430(D_01B027D8, D_01B00C30);
-    g_PppCurrentHeapMgr = &D_01B00678;
+    effect_debug_log(g_msg_s1_dive_close, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     _pppAllFreePObject(p);
     return 1;
 }

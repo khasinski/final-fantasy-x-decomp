@@ -42,14 +42,14 @@ void animated_particle_pool_update_gated(P8Task *task) {
         return;
     }
 
-    p = D_01B10470;
+    p = g_animated_particle_pool;
     effect_copy_screen_camera_mtx(&m1, &m2);
     active = 0;
-    draw = &D_01B00F20;
+    draw = &g_shape_draw_work;
     draw->matrix = &m3;
     sceVu0UnitMatrix(&m0);
 
-    for (i = 0; i < D_01B10478; i++, p++) {
+    for (i = 0; i < g_animated_particle_pool_size; i++, p++) {
         float sc;
         ShapeFrame *frame;
         s32 show;
@@ -146,5 +146,5 @@ void animated_particle_pool_update_gated(P8Task *task) {
         }
     }
 
-    D_01B1047C = active;
+    g_active_particle_count = active;
 }

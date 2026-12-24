@@ -15,7 +15,7 @@ void Atel_StepSprites(void) {
     int frame;
     int t;
 
-    if (g_AtelShapeBuffer != 0 && MsBattleCheck_thunk() == 0 && D_0058F7F4 != 0) {
+    if (g_AtelShapeBuffer != 0 && MsBattleCheck_thunk() == 0 && g_AtelShapeEnable != 0) {
         for (i = 0x7F; i >= 0; i--, e++) {
             if (e->active != 0) {
                 frame = e->frame;
@@ -89,7 +89,7 @@ void AtelExecDrawShape(void) {
     if (MsBattleCheck_thunk() != 0) {
         return;
     }
-    if (D_0058F7F4 == 0) {
+    if (g_AtelShapeEnable == 0) {
         return;
     }
     e = atelShapeSlots;
@@ -147,12 +147,12 @@ void AtelSetupShape(u64 *buffer, s32 size, struct OpTim2 *texture)
     g_AtelShapeBuffer = buffer;
     g_AtelShapeBufferLimit = (u8 *)buffer + size - 0xA0;
     g_AtelShapeTexture = texture;
-    D_0058F7F4 = 1;
+    g_AtelShapeEnable = 1;
 }
 
 void AtelSetShapeEnable(s32 v)
 {
-    D_0058F7F4 = v;
+    g_AtelShapeEnable = v;
 }
 
 void AtelRegistShape(int i, ShapeAnimation *animation)

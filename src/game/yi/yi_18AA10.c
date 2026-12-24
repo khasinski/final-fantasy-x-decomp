@@ -103,7 +103,7 @@ void yiClutAlloc_ReadbackAll(u8 *dst, int count, int mode)
         if ((u32)i < g_YiClutAllocSplit) {
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
             FlushCache(0);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceGsExecStoreImage(&tag, dst);
             if (sub >= 4) {
                 sub = 0;
@@ -113,7 +113,7 @@ void yiClutAlloc_ReadbackAll(u8 *dst, int count, int mode)
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
             FlushCache(0);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceGsExecStoreImage(&tag, dst);
         }
     }
@@ -152,7 +152,7 @@ int yiClutAlloc_ReadbackAllToPacket(YiRenderWork *o, int count, int mode) /* DEB
         if ((u32)i < g_YiClutAllocSplit) {
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
             FlushCache(0);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceGsExecStoreImage(&tag, o->source[i].colors);
             if (sub >= 4) {
                 sub = 0;
@@ -162,7 +162,7 @@ int yiClutAlloc_ReadbackAllToPacket(YiRenderWork *o, int count, int mode) /* DEB
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
             FlushCache(0);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceGsExecStoreImage(&tag, o->source[i].colors);
         }
     }
@@ -202,7 +202,7 @@ void yiClutAlloc_UploadAll(u8 *dst, int count, int mode)
         if ((u32)i < g_YiClutAllocSplit) {
             sceGsSetDefLoadImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
             FlushCache(0);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceGsExecLoadImage(&tag, dst);
             if (sub >= 4) {
                 sub = 0;
@@ -212,7 +212,7 @@ void yiClutAlloc_UploadAll(u8 *dst, int count, int mode)
             sceGsSetDefLoadImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
             FlushCache(0);
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceGsExecLoadImage(&tag, dst);
         }
     }

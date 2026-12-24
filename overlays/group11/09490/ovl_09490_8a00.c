@@ -25,7 +25,7 @@ void animated_trail_draw_gated(AnimatedTrail *tr, EffectVec *basis, EffectVec *c
 
     effect_copy_screen_camera_mtx(m1, m2);
     cur = ShapePlayerTickGated(&tr->animation);
-    draw = &D_01B00F20;
+    draw = &g_shape_draw_work;
     draw->matrix = mat0;
     draw->secondMatrix = 0;
     if (Sg_GetCurExecFrames() != 0) {

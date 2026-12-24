@@ -37,9 +37,9 @@ typedef struct {
     int done;
 } Work9434_09434;
 
-extern Work9434_09434 *g_work;
-extern u8 g_6a8[];
-extern u8 g_6c0[];
+extern Work9434_09434 *g_scene_work;
+extern u8 g_impact_success_sound_cmds[];
+extern u8 g_impact_miss_sound_cmds[];
 extern u8 effect_apply_damage_all[];
 
 extern void *effect_target_get_handle(int);
@@ -59,7 +59,7 @@ extern void effect_color_flash_start(void *, int);
 
 void spiral_cut_afterimage_start(void)
 {
-    Work9434_09434 *w = g_work;
+    Work9434_09434 *w = g_scene_work;
 
     w->fc9c = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
@@ -81,7 +81,7 @@ void spiral_cut_leap_start(void)
     float tmp[4];
     float v0[4];
     float v1[4];
-    Work9434_09434 *w = g_work;
+    Work9434_09434 *w = g_scene_work;
     int i;
     float d;
 
@@ -126,7 +126,7 @@ void spiral_cut_leap_start(void)
 void spiral_cut_leap_update(void)
 {
     float pos[4];
-    Work9434_09434 *w = g_work;
+    Work9434_09434 *w = g_scene_work;
     float t;
     int i;
 
@@ -147,7 +147,7 @@ void spiral_cut_leap_update(void)
 
 void spiral_cut_impact_start(void)
 {
-    Work9434_09434 *w = g_work;
+    Work9434_09434 *w = g_scene_work;
     int idx;
     void *tbl;
     SubObj9434 *obj;
@@ -155,10 +155,10 @@ void spiral_cut_impact_start(void)
 
     if (w->fca4 != 0) {
         idx = 0;
-        tbl = g_6a8;
+        tbl = g_impact_success_sound_cmds;
     } else {
         idx = 4;
-        tbl = g_6c0;
+        tbl = g_impact_miss_sound_cmds;
     }
     obj = &w->objs[idx];
     particle_mgr_start(g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
@@ -186,7 +186,7 @@ void spiral_cut_impact_start(void)
 
 void spiral_cut_afterimage_fade(void)
 {
-    Work9434_09434 *w = g_work;
+    Work9434_09434 *w = g_scene_work;
 
     op_et_weapon_afterimage_fade(w->fc9c);
     w->fc9c = -1;

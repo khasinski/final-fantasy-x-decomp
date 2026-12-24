@@ -142,7 +142,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         s->pkt = (KeQw *)((u8 *)s->pkt + 0xD0);
     }
     /* next segment position into $vf11 */
-    void func_00280F90(void)
+    void KeThBP_MkGifPkLoadFirst(void)
     {
         KeStrip *s = st;
         u8 *cur = s->cur;
@@ -152,7 +152,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         st->left--;
     }
     /* next segment position into $vf12 */
-    void func_00280FD0(void)
+    void KeThBP_MkGifPkLoadSecond(void)
     {
         KeStrip *s = st;
         u8 *cur = s->cur;
@@ -200,13 +200,13 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     if (st->count0 != 0) {
         st->left = st->count0;
         st->cur = st->src0;
-        func_00280F90();
+        KeThBP_MkGifPkLoadFirst();
         if (st->left == 0) {
             st->cur = st->src1;
             st->left = st->count1;
             goto second; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        func_00280FD0();
+        KeThBP_MkGifPkLoadSecond();
         if (st->left == 0) {
             st->cur = st->src1;
             st->left = st->count1;
@@ -225,9 +225,9 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     } else {
         st->cur = st->src1;
         st->left = st->count1;
-        func_00280F90();
+        KeThBP_MkGifPkLoadFirst();
     second:
-        func_00280FD0();
+        KeThBP_MkGifPkLoadSecond();
     third:
         KeThBP_MkGifPkStripStart();
     rest:
@@ -829,7 +829,7 @@ void KeThCp_Draw(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u6
         DmaChannel *ch = sceDmaGetChan(2);
         *d.gifTag |= 0x8000;
         prev->id = 0x70;
-        func_002DA610(0, 0);
+        sceGsSyncPath(0, 0);
         FlushCache(0);
         sceDmaSend(ch, *pbuf);
         *pbuf = cur;
@@ -1341,8 +1341,8 @@ typedef struct KeThWorkReset {
     u64 h70[4];
 } KeThWorkReset;
 
-extern double D_005743E8;
-extern double D_005743F0;
+extern double g_pppKeThAnglePi;
+extern double g_pppKeThAngleDegToRad;
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
@@ -1415,9 +1415,9 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
         {
             double x = (double)(s32)ev->h54;
             double d;
-            MIPS_LD_CONST_SPLIT(d, D_005743E8);
+            MIPS_LD_CONST_SPLIT(d, g_pppKeThAnglePi);
             x = dpmul(x, d);
-            MIPS_LD_CONST_SPLIT(d, D_005743F0);
+            MIPS_LD_CONST_SPLIT(d, g_pppKeThAngleDegToRad);
             sub->angle = dptofp(dpmul(x, d));
         }
         sub->depthMax = ev->b56;
@@ -2234,8 +2234,8 @@ int KeBornPtAtan2(const Vec4 *v, float *out)
     return particleDirectionAngle(v, out);
 }
 
-extern double D_005743F8;
-extern double D_00574400;
+extern double g_KeBornPtOriTimedPiRotZ;
+extern double g_KeBornPtOriTimedPiRotX;
 double dpdiv(double a, double b);
 int dptoli(double a);
 
@@ -2276,7 +2276,7 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     if (KeBornPtAtan2(&v, &ang) != 0) {
         double x = fptodp(ang * 32768.0f);
         double d;
-        MIPS_LD_CONST(d, D_005743F8);
+        MIPS_LD_CONST(d, g_KeBornPtOriTimedPiRotZ);
         rot[2] = dptoli(dpdiv(x, d));
     }
     v.x = KeVu0Sqrt(vy * vy + vx * vx);
@@ -2284,7 +2284,7 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     if (KeBornPtAtan2(&v, &ang) != 0) {
         double x = fptodp(ang * 32768.0f);
         double d;
-        MIPS_LD_CONST(d, D_00574400);
+        MIPS_LD_CONST(d, g_KeBornPtOriTimedPiRotX);
         rot[0] = dptoli(dpdiv(x, d));
     }
     rot[1] = 0;

@@ -4,9 +4,9 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void *D_01B00000[];
-extern int D_01B07500;
-extern int D_01B07504;
+extern void *g_overlay_header[];
+extern int g_effect_id;
+extern int g_ready_sent;
 
 void effect_run_camera_tasks(void);
 void effect_run_update_tasks(void);
@@ -24,15 +24,15 @@ int hellbiter_ready_poll(void)
     if (ready != 1) {
         return 0;
     }
-    if (D_01B07504 == 0) {
-        MsEffectReady(D_01B07500, 1);
-        D_01B07504 = ready;
+    if (g_ready_sent == 0) {
+        MsEffectReady(g_effect_id, 1);
+        g_ready_sent = ready;
     }
-    if (MsEffectMotionLevel(D_01B07500) <= 0) {
+    if (MsEffectMotionLevel(g_effect_id) <= 0) {
         return 0;
     }
     hellbiter_scene_init();
-    D_01B00000[3] = effect_run_camera_tasks;
-    D_01B00000[4] = effect_run_update_tasks;
+    g_overlay_header[3] = effect_run_camera_tasks;
+    g_overlay_header[4] = effect_run_update_tasks;
     return 0;
 }

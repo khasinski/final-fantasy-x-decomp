@@ -11,9 +11,9 @@ typedef struct {
     u8 pad52[0x0E];
 } OvlPoolPart_09286_55e8;
 
-extern OvlPoolPart_09286_55e8 *g_part_buf;
-extern int g_part_cur;
-extern int g_part_max;
+extern OvlPoolPart_09286_55e8 *g_simple_particle_pool;
+extern int g_simple_particle_next_index;
+extern int g_simple_particle_pool_size;
 extern int g_part_unk;
 
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -28,12 +28,12 @@ void *simple_particle_pool_init(OvlPoolPart_09286_55e8 *buf, int count)
 OvlPoolPart_09286_55e8 *simple_particle_pool_alloc(void)
 {
     int i;
-    int idx = g_part_cur;
+    int idx = g_simple_particle_next_index;
 
-    for (i = 0; i < g_part_max; i++) {
-        OvlPoolPart_09286_55e8 *p = &g_part_buf[idx];
+    for (i = 0; i < g_simple_particle_pool_size; i++) {
+        OvlPoolPart_09286_55e8 *p = &g_simple_particle_pool[idx];
         idx++;
-        if (idx >= g_part_max) {
+        if (idx >= g_simple_particle_pool_size) {
             idx = 0;
         }
         if (!p->active) {
@@ -41,7 +41,7 @@ OvlPoolPart_09286_55e8 *simple_particle_pool_alloc(void)
             p->w44 = 0x80808080;
             p->w40 = 0;
             p->w48 = 0x80808080;
-            g_part_cur = idx;
+            g_simple_particle_next_index = idx;
             p->h50 = 0;
             return p;
         }

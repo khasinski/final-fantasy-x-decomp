@@ -108,31 +108,31 @@ void pppFree(HHead *h, HBlk *p)
     }
 }
 
-void func_0026AB90(void) {
+void pppEmptyProg1_Step(void) {
 }
 
-void func_0026AB98(void) {
+void pppEmptyProg1_Con(void) {
 }
 
-void func_0026ABA0(void) {
+void pppEmptyProg1_Des(void) {
 }
 
-void func_0026ABA8(void) {
+void pppEmptyProg2_Step(void) {
 }
 
-void func_0026ABB0(void) {
+void pppEmptyProg2_Con(void) {
 }
 
-void func_0026ABB8(void) {
+void pppEmptyProg2_Des(void) {
 }
 
-void func_0026ABC0(void) {
+void pppEmptyProg3_Step(void) {
 }
 
-void func_0026ABC8(void) {
+void pppEmptyProg4_Step(void) {
 }
 
-void func_0026ABD0(void) {
+void pppEmptyProg4_Con(void) {
 }
 
 void pppCallSlotCallback(ScriptWork *base, ParticleCallbackKey *ev, T6_PrEnt *ctx)

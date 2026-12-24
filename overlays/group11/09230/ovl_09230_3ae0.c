@@ -1,6 +1,6 @@
 #include "../transform_copy.h"
 
-extern EgoClass D_01B023A0; /* EgoFixMat */
+extern EgoClass g_ego_fix_mat_class; /* EgoFixMat */
 
 void EgoFixMat_init(TransformCopy *args)
 {

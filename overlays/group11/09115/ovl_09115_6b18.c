@@ -1,8 +1,8 @@
 #include "p6_attach.h"
 
-extern EgoClass D_01B08BF0; /* EgoTbl */
+extern EgoClass g_ego_tbl_class; /* EgoTbl */
 
 void EgoTbl_init(EgoTblInit *a)
 {
-    EgoAttachBuffer(a, &D_01B08BF0);
+    EgoAttachBuffer(a, &g_ego_tbl_class);
 }

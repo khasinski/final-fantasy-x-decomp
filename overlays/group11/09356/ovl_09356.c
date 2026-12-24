@@ -7,17 +7,17 @@
 
 extern int rcefGetChrElemNo(int, int);
 
-extern int D_01B005B8[];
-extern u8 D_01B005C0[0x38];
-extern int D_01B013D0;
+extern int g_particle_prop_ops_tbl[];
+extern u8 g_particle_heap_mgr[0x38];
+extern int g_target_motion_frame;
 extern int D_01B013C0[];
-extern u8 D_01B013E0[];
-extern float D_01B01420[4];
-extern float D_01B01430[4];
-extern float D_01B01440[4];
-extern float D_01B01450[3];
-extern Chr *D_01B01460;
-extern u8 D_01B01470[];
+extern u8 g_target_base_mtx[];
+extern float g_target_offset[4];
+extern float g_target_velocity[4];
+extern float g_target_accel[4];
+extern float g_target_scale[3];
+extern Chr *g_target_chr;
+extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
@@ -61,13 +61,13 @@ void thrust_kick_seq_init_stream1_wait_cue(W3Task *t)
     int c;
     float z = 0;
 
-    c = D_00313CB0.targets[0];
+    c = g_RcefMainCtx.targets[0];
     D_01B013C0[4] = 0;
-    D_01B01420[0] = D_01B01420[1] = D_01B01420[2] = D_01B01420[3] = z;
-    D_01B01430[0] = D_01B01430[1] = D_01B01430[2] = D_01B01430[3] = z;
-    D_01B01440[0] = D_01B01440[1] = D_01B01440[2] = D_01B01440[3] = z;
-    D_01B01460 = rcefGetChrHandle(c);
-    Ch_GetScale(D_01B01460, &D_01B01450[0], &D_01B01450[1], &D_01B01450[2]);
+    g_target_offset[0] = g_target_offset[1] = g_target_offset[2] = g_target_offset[3] = z;
+    g_target_velocity[0] = g_target_velocity[1] = g_target_velocity[2] = g_target_velocity[3] = z;
+    g_target_accel[0] = g_target_accel[1] = g_target_accel[2] = g_target_accel[3] = z;
+    g_target_chr = rcefGetChrHandle(c);
+    Ch_GetScale(g_target_chr, &g_target_scale[0], &g_target_scale[1], &g_target_scale[2]);
     rcefPlayStream(1, 0);
     rcefTaskSetSeq(t, rcef_seq_ready0_wait_motion);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
@@ -83,16 +83,16 @@ void rcef_seq_ready0_wait_motion(W3Task *t)
 void thrust_kick_seq_approach_kick_motion(W3Task *t)
 {
     int v;
-    int tgt = D_00313CB0.targets[0];
-    int caster = D_00313CB0.caster;
+    int tgt = g_RcefMainCtx.targets[0];
+    int caster = g_RcefMainCtx.caster;
     float z;
 
     rcefPlaySe(0);
-    func_001BB930_x(D_00313CB0.eff_id, tgt, 0, 0, &v, 0, 0, 0);
+    func_001BB930_x(g_RcefMainCtx.eff_id, tgt, 0, 0, &v, 0, 0, 0);
     if ((v >> 8) & 1) {
-        rcefMainCreateTask(&D_00313CB0, thrust_kick_eject_setup_delay18);
+        rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_eject_setup_delay18);
     } else {
-        rcefMainCreateTask(&D_00313CB0, thrust_kick_stagger_setup_delay18);
+        rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_stagger_setup_delay18);
     }
     z = 0;
     rcefSetMove(caster, 2, 0, 20, 32, 32, z, 15.0f, z, z, z);
@@ -104,11 +104,11 @@ void thrust_kick_seq_approach_kick_motion(W3Task *t)
 
 void thrust_kick_seq_impact_burst_delay24(W3Task *t)
 {
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
-    rcefMainCreateTask(&D_00313CB0, thrust_kick_caster_opt7_par_task);
-    rcefMainCreateTask(&D_00313CB0, thrust_kick_target_opt6_par_task);
-    rcefMainCreateTask(&D_00313CB0, thrust_kick_target_dust_delay23);
+    rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_caster_opt7_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_target_opt6_par_task);
+    rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_target_dust_delay23);
     rcefSetMotion(caster, 177);
     rcefTaskSetSeq(t, thrust_kick_seq_wait_kick_motion);
     rcefTaskWait(t, 24);
@@ -159,7 +159,7 @@ void rcef_seq_task_finish(W3Task *t)
 void thrust_kick_caster_opt7_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
-    int caster = D_00313CB0.caster;
+    int caster = g_RcefMainCtx.caster;
 
     rcefObjSetMode(o, 16);
     rcefObjAttachChrOpt(o, caster, 7);
@@ -175,7 +175,7 @@ void thrust_kick_caster_opt7_par_task(W3Task *t)
     o->scale[1] = 0.1f;
     o->scale[2] = 0.1f;
     o->scale[3] = 0;
-    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 0);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -184,12 +184,12 @@ void thrust_kick_target_opt6_par_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 6);
+    rcefObjAttachChrOpt(o, g_RcefMainCtx.targets[0], 6);
     o->scale[3] = 0;
     o->scale[0] = 0.1f;
     o->scale[1] = 0.1f;
     o->scale[2] = 0.1f;
-    rcefMainKickPar(&D_00313CB0, o, 0, 1);
+    rcefMainKickPar(&g_RcefMainCtx, o, 0, 1);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
@@ -198,7 +198,7 @@ void thrust_kick_target_dust_delay23(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    rcefObjAttachChrOpt(o, D_00313E50, 6);
+    rcefObjAttachChrOpt(o, g_RcefMainFirstTarget, 6);
     rcefObjSetMode(o, 64);
     o->pos[0] = 0;
     o->pos[1] = -7.0f;
@@ -214,28 +214,28 @@ void thrust_kick_target_dust_delay23(W3Task *t)
 
 void thrust_kick_kick_par2_wait(W3Task *t)
 {
-    rcefMainKickPar(&D_00313CB0, (RcefObj *)t, 0, 2);
+    rcefMainKickPar(&g_RcefMainCtx, (RcefObj *)t, 0, 2);
     rcefTaskSetSeq(t, rcef_seq_task_finish);
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void thrust_kick_eject_setup_delay18(W3Task *t)
 {
-    float y = D_01B01450[1];
+    float y = g_target_scale[1];
 
-    D_01B01430[1] = y * -2.5f;
-    D_01B01440[1] = y * 4.75f / 20.0f;
+    g_target_velocity[1] = y * -2.5f;
+    g_target_accel[1] = y * 4.75f / 20.0f;
     rcefTaskSetSeq(t, thrust_kick_eject_spin_phase1);
     rcefTaskWait(t, 18);
 }
 
 #define SHARED_FN thrust_kick_eject_spin_phase1
-#define SHARED_S1 D_01B013D0
-#define SHARED_S2 D_01B013E0
-#define SHARED_S3 D_01B01420
-#define SHARED_S4 D_01B01430
-#define SHARED_S5 D_01B01440
-#define SHARED_S6 D_01B01450
+#define SHARED_S1 g_target_motion_frame
+#define SHARED_S2 g_target_base_mtx
+#define SHARED_S3 g_target_offset
+#define SHARED_S4 g_target_velocity
+#define SHARED_S5 g_target_accel
+#define SHARED_S6 g_target_scale
 #define SHARED_S7 thrust_kick_eject_spin_phase2
 #include "shared/func_01B00D30_09356.inc.c"
 #undef SHARED_FN
@@ -249,24 +249,24 @@ void thrust_kick_eject_setup_delay18(W3Task *t)
 
 void thrust_kick_eject_spin_phase2(W3Task *t)
 {
-    int tgt = D_00313E50;
+    int tgt = g_RcefMainFirstTarget;
     int hnd;
     float p[4];
 
     hnd = rcefGetChrElemNo(tgt, 6);
     p[0] = 0;
     p[1] = rcefGetChrDir(tgt);
-    p[2] = (float)D_01B013D0 * 1.5707964f / 30.0f + 3.1415927f;
-    rcefCalcChrElemRotMatrix(tgt, hnd, D_01B013E0, p);
-    VEC3_ADD(D_01B013E0 + 48, D_01B013E0 + 48, D_01B01420);
-    VEC3_ADD(D_01B01420, D_01B01420, D_01B01430);
-    VEC3_ADD(D_01B01430, D_01B01430, D_01B01440);
-    rcefSetChrBaseMatrix(tgt, (float *)D_01B013E0, 0);
-    if (D_01B013D0 == 5) {
+    p[2] = (float)g_target_motion_frame * 1.5707964f / 30.0f + 3.1415927f;
+    rcefCalcChrElemRotMatrix(tgt, hnd, g_target_base_mtx, p);
+    VEC3_ADD(g_target_base_mtx + 48, g_target_base_mtx + 48, g_target_offset);
+    VEC3_ADD(g_target_offset, g_target_offset, g_target_velocity);
+    VEC3_ADD(g_target_velocity, g_target_velocity, g_target_accel);
+    rcefSetChrBaseMatrix(tgt, (float *)g_target_base_mtx, 0);
+    if (g_target_motion_frame == 5) {
         rcefColorFade(255, 255, 255, 64, 0, 0, 0, 0, 16);
     }
-    D_01B013D0++;
-    if (D_01B013D0 >= 31) {
+    g_target_motion_frame++;
+    if (g_target_motion_frame >= 31) {
         rcefSetDamage(tgt, 0);
         rcefResetChrBaseMatrix(tgt);
         rcefTaskSetSeq(t, rcef_seq_task_finish);
@@ -275,33 +275,33 @@ void thrust_kick_eject_spin_phase2(W3Task *t)
 
 void thrust_kick_stagger_setup_delay18(W3Task *t)
 {
-    D_01B01430[1] = D_01B01440[1] = 0;
+    g_target_velocity[1] = g_target_accel[1] = 0;
     rcefTaskSetSeq(t, thrust_kick_stagger_step_task);
     rcefTaskWait(t, 18);
 }
 
 void thrust_kick_stagger_step_task(W3Task *t)
 {
-    int tgt = D_00313E50;
+    int tgt = g_RcefMainFirstTarget;
     int hnd;
     float p[4];
     float z;
 
     hnd = rcefGetChrElemNo(tgt, 6);
-    if (D_01B013D0 == 0) {
+    if (g_target_motion_frame == 0) {
         MsDamageSetMotion(tgt, 5, 1);
     }
     z = 0;
     p[0] = z;
     p[1] = rcefGetChrDir(tgt);
     p[2] = z;
-    rcefCalcChrElemRotMatrix(tgt, hnd, D_01B013E0, p);
-    VEC3_ADD(D_01B013E0 + 48, D_01B013E0 + 48, D_01B01420);
-    VEC3_ADD(D_01B01420, D_01B01420, D_01B01430);
-    VEC3_ADD(D_01B01430, D_01B01430, D_01B01440);
-    rcefSetChrBaseMatrix(tgt, (float *)D_01B013E0, 0);
-    D_01B013D0++;
-    if (D_01B013D0 >= 21) {
+    rcefCalcChrElemRotMatrix(tgt, hnd, g_target_base_mtx, p);
+    VEC3_ADD(g_target_base_mtx + 48, g_target_base_mtx + 48, g_target_offset);
+    VEC3_ADD(g_target_offset, g_target_offset, g_target_velocity);
+    VEC3_ADD(g_target_velocity, g_target_velocity, g_target_accel);
+    rcefSetChrBaseMatrix(tgt, (float *)g_target_base_mtx, 0);
+    g_target_motion_frame++;
+    if (g_target_motion_frame >= 21) {
         rcefSetDamage(tgt, 0);
         rcefResetChrBaseMatrix(tgt);
         t->flags |= 4;
@@ -310,36 +310,36 @@ void thrust_kick_stagger_step_task(W3Task *t)
 
 int rcef_ovl_init(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B01470, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B005B8, (struct HeapMgr *)D_01B005C0);
-    rcefMainCreateTask(&D_00313CB0, thrust_kick_seq_init_stream1_wait_cue);
+    rcefMainInit(&g_RcefMainCtx, eff_id, g_effect_oef2_packet, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, g_particle_prop_ops_tbl, (struct HeapMgr *)g_particle_heap_mgr);
+    rcefMainCreateTask(&g_RcefMainCtx, thrust_kick_seq_init_stream1_wait_cue);
     return 0;
 }
 
 int rcef_ovl_fini(void)
 {
-    rcefMainFini((void *)&D_00313CB0);
+    rcefMainFini((void *)&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    rcefMainSetEnv(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_set_env2(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    rcefMainSetEnv2(&g_RcefMainCtx);
     return 0;
 }
 
 int rcef_ovl_run_after(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainProcRunAfter(&g_RcefMainCtx);
     return 0;
 }
 
-int func_01B013A0(void) { return 0; }
-int func_01B013A8(void) { return 0; }
-int func_01B013B0(void) { return 0; }
-int func_01B013B8(void) { return 0; }
+int rcef_ovl_callback14_stub(void) { return 0; }
+int rcef_ovl_callback18_stub(void) { return 0; }
+int rcef_ovl_callback3c_stub(void) { return 0; }
+int rcef_ovl_callback20_stub(void) { return 0; }

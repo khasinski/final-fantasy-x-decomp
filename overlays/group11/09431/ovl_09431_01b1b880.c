@@ -4,20 +4,20 @@
 void total_annihilation_orb_trail_start(PositionTrail *trail, EgoStdMat *source)
 {
     ego_task_init(&trail->task, total_annihilation_orb_trail_task, trail);
-    ego_task_push_back(&D_01B00AF0, &trail->task);
+    ego_task_push_back(&g_task_tag, &trail->task);
 
-    ego_vec_init(&trail->position, &D_01B00B08);
+    ego_vec_init(&trail->position, &g_scene_root);
     sceVu0CopyVector(&trail->position.v, &source->mA0[3]);
-    ego_vec_init(&trail->scale, &D_01B00B08);
+    ego_vec_init(&trail->scale, &g_scene_root);
     sceVu0CopyVector(&trail->scale.v, &source->n2->v);
     trail->scale.v.w *= 350.0f;
-    ego_ivec_init(&trail->rotation, &D_01B00B08);
+    ego_ivec_init(&trail->rotation, &g_scene_root);
     trail->rotation.v.x = source->n1->v.x + 0x8000;
     trail->rotation.v.y = source->n1->v.y;
     trail->rotation.v.z = source->n1->v.z;
-    ego_std_mat_init(&trail->transform, &D_01B00B08, &D_01B008E0, &trail->position, &trail->rotation, &trail->scale);
-    ego_part_init(&trail->part, &D_01B00B28, &trail->transform, D_01B2E0D4, &D_01B2E0A8, 7);
+    ego_std_mat_init(&trail->transform, &g_scene_root, &g_root_mat, &trail->position, &trail->rotation, &trail->scale);
+    ego_part_init(&trail->part, &g_effect_root, &trail->transform, g_particle_cfg, &g_particle_heap_mgr, 7);
     trail->source = source;
-    trail->animation = op_oef2_a_get(D_01B00640, 9, 0);
+    trail->animation = op_oef2_a_get(g_effect_oef2, 9, 0);
     trail->state = 0;
 }

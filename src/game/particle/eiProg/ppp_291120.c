@@ -735,10 +735,10 @@ void pppOtListInit(void) {
     pppCallbackListInit(&g_pppOtList);
 }
 
-void func_00293158(void *unused1, void *unused2) {
+void pppEffectMatrixHookStub(void *unused1, void *unused2) {
 }
 
-void func_00293160(void *unused1, void *unused2) {
+void pppCameraMatrixHookStub(void *unused1, void *unused2) {
 }
 
 void func_00293168(void) {
@@ -754,6 +754,6 @@ void func_00293190(void) {
 void func_00293198(void) {
 }
 
-void *func_002931A0(void) {
-    return D_00370918;
+void *pppGetPropOpsFull(void) {
+    return g_pppPropOpsFull;
 }

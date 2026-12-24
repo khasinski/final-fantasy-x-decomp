@@ -2,8 +2,8 @@
 
 #include "ovl_resident.h"
 extern s32 D_01B0AA58;
-extern s32 D_01B0AA5C;
-extern u8 D_01B10320[];
+extern s32 g_ready_sent;
+extern u8 g_effect_oef2_data[];
 extern u8 D_01BEC260[];
 
 extern void effect_targets_init_battle(void);

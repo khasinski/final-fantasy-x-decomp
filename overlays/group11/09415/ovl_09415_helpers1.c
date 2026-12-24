@@ -6,13 +6,13 @@ extern char D_01B02A10[];
 
 void *memset(void *p, int v, int n);
 
-int func_01B01CA8(char *fmt, ...);
-void func_01B01CD8(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
+void effect_debug_error(char *fmt, ...);
 
 #define SHARED_FN timed_effect_ring_init
-#define SHARED_S1 func_01B01CA8
+#define SHARED_S1 effect_debug_log
 #define SHARED_S2 D_01B02A00
-#define SHARED_S3 func_01B01CD8
+#define SHARED_S3 effect_debug_error
 #include "shared/func_01B02158_09089.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -25,7 +25,7 @@ int timed_effect_ring_update(TtRing *r)
 }
 
 #define SHARED_FN timed_effect_ring_end_quiet
-#define SHARED_S1 func_01B01CD8
+#define SHARED_S1 effect_debug_error
 #define SHARED_S2 D_01B02A10
 #include "shared/func_01B01098_09336.inc.c"
 #undef SHARED_FN

@@ -39,26 +39,26 @@ typedef struct {
     s32 w1F2C;      /* 0x1F2C */
 } Ovl09437Work;
 
-extern Ovl09437Work *D_01B0A5F0;
-extern u8 D_01B0A508[];
+extern Ovl09437Work *g_scene_work;
+extern u8 g_particle_mgr[];
 
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 
 void blitz_ace_landing_start(void) {
-    Ovl09437Work *w = D_01B0A5F0;
+    Ovl09437Work *w = g_scene_work;
     Ovl09437Obj *o;
 
     copy_vec(&w->v1BA0, &w->v1C10);
     o = &w->obj[9];
-    particle_mgr_start(D_01B0A508, o, 9, 96, 0, 0, 0.016f);
+    particle_mgr_start(g_particle_mgr, o, 9, 96, 0, 0, 0.016f);
     copy_vec(&o->pos, &w->v1C10);
     o->rot[1] = w->f1F10;
     effect_screen_fade_gray_start(w->f1E10, 30, 60, 0.5f, 1.0f);
 }
 
 void blitz_ace_backflip_return_start(void) {
-    Ovl09437Work *w = D_01B0A5F0;
+    Ovl09437Work *w = g_scene_work;
 
     copy_vec(&w->v1C30, &w->v1BA0);
     w->v1C30.y = w->v1C10.y - 100.0f;

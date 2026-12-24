@@ -2,11 +2,11 @@
 #define OVL_09419_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09419. */
-extern int D_01B007C0;
-extern int D_01B007D0;
-extern int D_01B007D8;
-extern void *D_01B007DC;
-extern int D_01B01058;
-extern void func_01B03438(char *);
+extern int g_motion_ready;
+extern int g_anim_particle_packet_ptr;
+extern int g_effect_id;
+extern void *g_effect_oef2;
+extern int g_effect_frame;
+extern void effect_debug_error(char *);
 
 #endif /* OVL_09419_EXTERNS_H */

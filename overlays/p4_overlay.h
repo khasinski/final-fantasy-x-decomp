@@ -159,7 +159,7 @@ float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 void *op_spr_alloc(int size);
 void op_spr_free(int size);
 void FlushCache(int a);
-int func_002DA610(int a, int b);
+int sceGsSyncPath(int a, int b);
 void *op_malloc(void *heap, int size);
 P4Prm *opus_no_get(void *list, P4Prm *prm, s16 id);
 void op_unit_m(float *m);

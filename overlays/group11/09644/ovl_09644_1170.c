@@ -25,12 +25,12 @@ typedef struct {
     int wEDC;
 } Ovl09644Work;
 
-extern void *D_01B00CA4;
-extern EffectScript D_01B08990;
-extern EffectScript D_01B089F0;
-extern P8Motion D_01B08A50;
-extern P8Motion D_01B08A70;
-extern Ovl09644Work *D_01B08A90;
+extern void *g_shape_packet_ptr;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern P8Motion g_caster_motion_seq;
+extern P8Motion g_gate_motion_seq;
+extern Ovl09644Work *g_scene;
 
 extern void yojimbo_summon_short_scene_cleanup(void);
 extern int effect_motion_seq_update(P8Motion *);
@@ -40,13 +40,13 @@ extern int effect_script_run(EffectScript *);
 
 void yojimbo_summon_short_script_task(void *s2)
 {
-    Ovl09644Work *s1 = D_01B08A90;
+    Ovl09644Work *s1 = g_scene;
     int s0;
 
     shape_draw_work_reset();
-    D_01B00CA4 = D_01B08A94;
-    s0 = effect_script_run(&D_01B08990);
-    effect_script_run(&D_01B089F0);
+    g_shape_packet_ptr = g_shape_packet_buf;
+    s0 = effect_script_run(&g_scene_script);
+    effect_script_run(&g_camera_script);
     if (s0 == 0) {
         {
             u_long128 *dst = &s1->vB00;
@@ -68,8 +68,8 @@ void yojimbo_summon_short_script_task(void *s2)
             u_long128 *src = &s1->vCC0;
             MMI_COPY_VEC_A3(dst, src);
         }
-        effect_motion_seq_update(&D_01B08A50);
-        effect_motion_seq_update(&D_01B08A70);
+        effect_motion_seq_update(&g_caster_motion_seq);
+        effect_motion_seq_update(&g_gate_motion_seq);
         effect_camera_update_all();
     } else {
         s1->wEDC = 1;

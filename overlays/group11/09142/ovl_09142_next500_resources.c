@@ -1,10 +1,10 @@
 #include "ovl_resident.h"
 /* Overlay 09142: allocate and release paired sprite resources. */
-extern void *D_01B057F0[2];
+extern void *g_debug_line_pkts[2];
 void effect_debug_line_pkt_alloc(void)
 {
-    D_01B057F0[0] = op_spr_alloc(0x90);
-    D_01B057F0[1] = op_spr_alloc(0x90);
+    g_debug_line_pkts[0] = op_spr_alloc(0x90);
+    g_debug_line_pkts[1] = op_spr_alloc(0x90);
 }
 void effect_debug_line_pkt_free(void)
 {

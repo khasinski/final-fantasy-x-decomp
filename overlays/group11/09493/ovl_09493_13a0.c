@@ -16,7 +16,7 @@ typedef struct {
     int w5724;
 } Ovl09493Work_13a0;
 
-extern Ovl09493Work_13a0 *D_01B08E28;
+extern Ovl09493Work_13a0 *g_scene_work;
 
 extern void energy_rain_charge_orb_start(void);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
@@ -25,7 +25,7 @@ extern float angle_unwrap_signed(float, float);
 
 void energy_rain_uw_swim_back_step(EffectScript *arg)
 {
-    Ovl09493Work_13a0 *s2 = D_01B08E28;
+    Ovl09493Work_13a0 *s2 = g_scene_work;
     float t;
     int i;
     float ang;

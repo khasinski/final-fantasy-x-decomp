@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern s32 D_01B00710[][5];
+extern s32 g_caster_motion_ids[][5];
 
 void triumphant_grasp_caster_motion_task(EgoTaskCall *call) {
     EgoFloat4 unused; /* DEBT(PADDING): 16 bytes of the stack, nothing uses them */
@@ -11,12 +11,12 @@ void triumphant_grasp_caster_motion_task(EgoTaskCall *call) {
 retry:
     switch (o->state) {
         case 0:
-            MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][0]);
+            MsEffectSetMotion(o->caster->id, g_caster_motion_ids[o->motionSet][0]);
             o->state++;
             break;
         case 1:
             if (MsEffectCheckMotion(o->caster->id) != 0) {
-                MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][1]);
+                MsEffectSetMotion(o->caster->id, g_caster_motion_ids[o->motionSet][1]);
                 o->timer = 69;
                 o->state++;
             }
@@ -28,12 +28,12 @@ retry:
             }
             break;
         case 10:
-            MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][2]);
+            MsEffectSetMotion(o->caster->id, g_caster_motion_ids[o->motionSet][2]);
             o->state++;
             break;
         case 11:
             if (MsEffectCheckMotion(o->caster->id) != 0) {
-                MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][3]);
+                MsEffectSetMotion(o->caster->id, g_caster_motion_ids[o->motionSet][3]);
                 o->timer = 30;
                 o->state++;
             }
@@ -45,7 +45,7 @@ retry:
             }
             break;
         case 10000:
-            MsEffectSetMotion(o->caster->id, D_01B00710[o->motionSet][4]);
+            MsEffectSetMotion(o->caster->id, g_caster_motion_ids[o->motionSet][4]);
             o->state++;
             break;
         case 10001:

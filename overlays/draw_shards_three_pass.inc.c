@@ -66,7 +66,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     int k, left, next, used, info;
     int i = 0;
 
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
     colors[0].w[0] = 128;
     colors[0].w[1] = 128;
     colors[0].w[2] = 128;
@@ -183,7 +183,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
                 WRITE_VERTEX(24, 2);
                 p += 23;
                 if (++used >= 10) {
-                    func_002DA610(0, 0);
+                    sceGsSyncPath(0, 0);
                     sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                     used = 0;
                     info ^= 1;
@@ -199,7 +199,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
             pkt->q = 0;
             pkt->w[0] = (used * 34) | 0x70000000;
             used = 0;
-            func_002DA610(0, 0);
+            sceGsSyncPath(0, 0);
             sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
             info ^= 1;
             p = info == 0 ? (ShardQword *)0x70000000 : (ShardQword *)0x70002000;
@@ -210,5 +210,5 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
         }
         otherGroup = (OmdPrimH *)overlay;
     }
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }

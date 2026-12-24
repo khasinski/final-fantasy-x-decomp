@@ -19,13 +19,13 @@
       "particle_mgr_init": "0x01B03670",
       "particle_mgr_start": "0x01B03748",
       "g_ovl_buf": "0x01B8B900",
-      "g_ovl_ctx": "0x01B04290",
-      "g_ovl_dat_0040": "0x01B00040",
-      "g_ovl_dat_0428": "0x01B00428",
+      "g_target_particle": "0x01B04290",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_target_sound_cmds": "0x01B00428",
       "effect_apply_damage_all": "0x01B03CE8",
       "g_ovl_mgr": "0x01B04248",
-      "g_ovl_ptr_43c0": "0x01B043C0",
-      "g_ovl_ptr_43c4": "0x01B043C4",
+      "g_particle_heap_buf": "0x01B043C0",
+      "g_ppp_packet_buf": "0x01B043C4",
       "g_ovl_res": "0x01B0BF10"
     },
     "cflags": [
@@ -47,13 +47,13 @@
           "particle_mgr_init": "0x01B03670",
           "particle_mgr_start": "0x01B03748",
           "g_ovl_buf": "0x01B8B900",
-          "g_ovl_ctx": "0x01B04290",
-          "g_ovl_dat_0040": "0x01B00040",
-          "g_ovl_dat_0428": "0x01B00428",
+          "g_target_particle": "0x01B04290",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_target_sound_cmds": "0x01B00428",
           "effect_apply_damage_all": "0x01B03CE8",
           "g_ovl_mgr": "0x01B04248",
-          "g_ovl_ptr_43c0": "0x01B043C0",
-          "g_ovl_ptr_43c4": "0x01B043C4",
+          "g_particle_heap_buf": "0x01B043C0",
+          "g_ppp_packet_buf": "0x01B043C4",
           "g_ovl_res": "0x01B0BF10"
         }
       }

@@ -5,7 +5,7 @@ typedef struct {
     int w1444;
 } Obj9397_C;
 
-extern Obj9397_C *D_01B09E00;
+extern Obj9397_C *g_scene_work;
 extern void dissolve_death_hsv_desat_task(P8Task *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -14,7 +14,7 @@ void dissolve_death_hsv_desat_start(void)
 {
     P8Task *v0;
 
-    D_01B09E00->w1444 = 80;
+    g_scene_work->w1444 = 80;
     v0 = effect_task_alloc(dissolve_death_hsv_desat_task);
     v0->group = 1;
     effect_task_enqueue(v0);

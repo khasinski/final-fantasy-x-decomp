@@ -2,26 +2,26 @@
 #include "effect_script.h"
 #include "p8_particle_setup.h"
 
-extern u8 D_01C0D9C0[];
-extern u8 D_01B00040[];
-extern EffectScriptWord D_01B006A8[];
-extern EffectScriptWord D_01B00A40[];
-extern P8PppMgr D_01B0C700;
-extern s32 D_01B0C740;
-extern u8 *D_01B0C744;
-extern EffectScript D_01B0C748;
-extern EffectScript D_01B0C7A8;
-extern MeshSceneWork *D_01B0C888;
-extern u8 *D_01B0C88C;
-extern u8 *D_01B0C890;
-extern u8 *D_01B0C894;
-extern u8 D_01B11E30[];
+extern u8 g_work_mem[];
+extern u8 g_particle_prop_ops[];
+extern EffectScriptWord g_scene_script_code[];
+extern EffectScriptWord g_camera_script_code[];
+extern P8PppMgr g_particle_mgr;
+extern s32 g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern EffectScript g_scene_script;
+extern EffectScript g_camera_script;
+extern MeshSceneWork *g_scene_work;
+extern u8 *g_shape_packet_buf;
+extern u8 *g_shiva_mdc;
+extern u8 *g_prop_mdc;
+extern u8 g_effect_oef2_data[];
 
-extern void func_01B036F0(P8Task *task);
-extern void func_01B037F8(P8Task *task);
-extern void func_01B03868(void);
-extern void func_01B03928(void);
-extern void func_01B03B28(void);
+extern void mesh_scene_script_task(P8Task *task);
+extern void shiva_summon_particle_task(P8Task *task);
+extern void shiva_summon_capture_shiva_mdc(void);
+extern void mesh_scene_init_state(void);
+extern void shiva_summon_camera_init(void);
 extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -31,30 +31,30 @@ extern void animated_particle_pool_init(void *, s32);
 
 s32 three_pass_mesh_scene_init(void)
 {
-    u8 *s1 = D_01C0D9C0;
+    u8 *s1 = g_work_mem;
     P8PppMgr *s0;
     P8Task *p;
 
-    D_01B0C740 = 0;
-    D_01B0C744 = s1 + 0x40000;
-    D_01B0C88C = s1 + 0x120000;
-    D_01B0C890 = s1 + 0x160000;
-    D_01B0C894 = s1 + 0x1A0000;
-    D_01B0C888 = (MeshSceneWork *)(s1 + 0x1D0000);
-    s0 = &D_01B0C700;
-    s0->cfg = P8ParticleConfig(D_01B11E30, 0);
-    particle_mgr_init(s0, D_01B00040, s1, 0x40000);
-    func_01B03868();
-    func_01B03928();
-    func_01B03B28();
-    effect_script_start(&D_01B0C748, D_01B006A8);
-    effect_script_start(&D_01B0C7A8, D_01B00A40);
+    g_particle_heap_buf = 0;
+    g_ppp_packet_buf = s1 + 0x40000;
+    g_shape_packet_buf = s1 + 0x120000;
+    g_shiva_mdc = s1 + 0x160000;
+    g_prop_mdc = s1 + 0x1A0000;
+    g_scene_work = (MeshSceneWork *)(s1 + 0x1D0000);
+    s0 = &g_particle_mgr;
+    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
+    shiva_summon_capture_shiva_mdc();
+    mesh_scene_init_state();
+    shiva_summon_camera_init();
+    effect_script_start(&g_scene_script, g_scene_script_code);
+    effect_script_start(&g_camera_script, g_camera_script_code);
     effect_set_map_color_mod(1);
-    p = effect_task_alloc(func_01B036F0);
+    p = effect_task_alloc(mesh_scene_script_task);
     p->group = 1;
     effect_task_enqueue(p);
     animated_particle_pool_init(s1 + 0x1B0000, 0x400);
-    p = effect_task_alloc(func_01B037F8);
+    p = effect_task_alloc(shiva_summon_particle_task);
     p->group = 2;
     effect_task_enqueue(p);
     return 0;

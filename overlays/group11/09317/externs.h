@@ -11,7 +11,7 @@ typedef struct {
     void *p34;
 } SceneTask09317;
 
-extern EgoTaskTag D_01B00990;
+extern EgoTaskTag g_task_tag;
 extern void EgoTask_init(EgoTaskInit *);
 extern void EgoTaskTag_push_back(EgoTaskArg *);
 

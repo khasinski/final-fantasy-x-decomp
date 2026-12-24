@@ -3,9 +3,9 @@
              /* 0x190 */
 
 extern char D_01B0ADF0[];
-extern char D_01B0AE10[];
-extern char D_01B0AE20[];
-extern int D_01B0B41C;
+extern char g_kacam_file_name[];
+extern char g_msg_field_len[];
+extern int g_effect_camera_id;
 
 int Sg_GetCurExecFrames(void);
 void effect_camera_track_step_checked(CameraTrack *, float *);
@@ -30,10 +30,10 @@ void op_num(const char *, ...);
 #define SHARED_S4 effect_camera_shake_apply
 #define SHARED_S5 D_01B0ADF0
 #define SHARED_S6 effect_debug_error_screen
-#define SHARED_S7 D_01B0AE10
-#define SHARED_S8 D_01B0B41C
+#define SHARED_S7 g_kacam_file_name
+#define SHARED_S8 g_effect_camera_id
 #define SHARED_S9 effect_get_map_center
-#define SHARED_S10 D_01B0AE20
+#define SHARED_S10 g_msg_field_len
 #define SHARED_S11 vec3_distance
 #include "shared/func_01B01B50_09563.inc.c"
 #undef SHARED_FN

@@ -3,18 +3,18 @@
  */
 #include "particle_runtime.h"
 
-extern int D_01B00458;
-extern HeapCfg *D_01B00468;
-extern HeapMgr D_01B00470;
-extern char D_01B01500[];
+extern int g_effect_frame;
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern char g_msg_s0_heading_init[];
 
-int func_01B01190(char *fmt, ...);
+int effect_debug_log(char *fmt, ...);
 
 void besaid_swim_part1_start(Slot80 *p)
 {
-    func_01B01190(D_01B01500, D_01B00458);
-    g_PppCurrentHeapMgr = &D_01B00470;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00468->parts, 1), 1);
+    effect_debug_log(g_msg_s0_heading_init, g_effect_frame);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
     p->pose.position.x = -182.49248f;
     p->pose.position.y = -15.108843f;
     p->pose.position.z = -265.34714f;

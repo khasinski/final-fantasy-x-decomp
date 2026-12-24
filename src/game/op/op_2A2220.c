@@ -318,18 +318,18 @@ u16 *opu_ffxlight(ScriptThread *o, u16 *instruction)
 }
 
 void opus_ffxfocus_free(void) {
-    if (D_00703FF0.hasSavedFocus) {
-        Sg_EnFocus(D_00703FF0.savedFocus);
-        D_00703FF0.hasSavedFocus = 0;
+    if (g_OpSysFlags.hasSavedFocus) {
+        Sg_EnFocus(g_OpSysFlags.savedFocus);
+        g_OpSysFlags.hasSavedFocus = 0;
     }
 }
 
 void opus_ffxfocus_off(void) {
     s32 v = Sg_EnFocus(0);
 
-    if (!D_00703FF0.hasSavedFocus) {
-        D_00703FF0.savedFocus = v;
-        D_00703FF0.hasSavedFocus = 1;
+    if (!g_OpSysFlags.hasSavedFocus) {
+        g_OpSysFlags.savedFocus = v;
+        g_OpSysFlags.hasSavedFocus = 1;
     }
 }
 
@@ -364,7 +364,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x1000:
-        if (g_OpRuntimeState.mirror == 0 || !(D_2008250.h40 & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
+        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.h40 & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
             idx = opus_get_monster_index(src);
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -397,7 +397,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x2000:
-        if (g_OpRuntimeState.mirror == 0 || !(D_2008250.h40 & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
+        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.h40 & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
             idx = opus_get_monster_index(src);
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -900,10 +900,10 @@ void opus_frame_grab_path3(ScriptThread *p, u8 *t, int flag)
         A38_T(0x150) = t3;
         t2 = g->texa.quad;
         A38_T(0x160) = t2;
-        func_002DA610(z0, z1);
+        sceGsSyncPath(z0, z1);
     }
     sceDmaSend(g_OpDmaGif, (void *)((sptr)p - (s32)0x80000000));
-    func_002DA610(0, 0);
+    sceGsSyncPath(0, 0);
 }
 
 
