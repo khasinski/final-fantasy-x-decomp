@@ -12,9 +12,8 @@
 typedef float Matrix[4][4];
 
 static inline int clip_status(void) {
-    /* DEBT(REG): retail reads the clip flags through a3 and masks them into v1 inside the block. */
-    register int status __asm__("$3");
-    OVL_OFF_SCREEN_SPLIT(status);
+    int status;
+    OVL_OFF_SCREEN_BLOCK(status);
     return status;
 }
 
@@ -26,21 +25,14 @@ static inline void copy_qword(void *dst, void *src)
 static inline void add_xyz(float *d, float *a, float *b) {
     VU0_ADD_XYZ(d, a, b);
 }
-#define PROJECT(v, vf) \
-    { \
-        OVL_LOAD_S16_VF31(v); \
-        OVL_PROJECT_VF31(vf); \
-    }
+#define PROJECT(v, vf) OVL_PROJECT_S16_VF31(vf, v)
 #define EMIT(k, vf) \
     { \
-        OVL_LOAD_UV_VF31(tri->uv[k]); \
-        OVL_STQ_VF31(vf); \
-        VU0_SQC2(31, 0, p); \
+        OVL_PUT_STQ_S16(vf, p, tri->uv[k]); \
         p++; \
         copy_qword(p, col); \
         p++; \
-        OVL_XYZF_VF31(vf); \
-        VU0_SQC2(31, 0, p); \
+        OVL_PUT_XYZF(vf, p); \
         p++; \
     }
 /* Draw the live triangle particles of a mesh: each one moves, spins and fades, then its triangle is
@@ -53,16 +45,13 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
     Triangle *tri;
     Qword *p;
     Qword *pkt;
-    int i, k, next;
+    int i, k;
     unsigned long tex;
     DmaChannel *ch;
     Vertex *vertices;
     int left, info, cnt, drawn;
     float *pos;
     u32 *col;
-    float *acc;
-    /* DEBT(REG): retail loads the middle vertex index into v1. */
-    register u32 idx __asm__("$3");
     u32 tag;
     Qword *bank;
 
@@ -74,8 +63,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
     color[3] = alpha;
 
     /* Prefill both scratchpad banks with the triangle GIF tags and the base color. */
-    for (i = 0; i < 2; i = next) {
-        next = i + 1;
+    for (i = 0; i < 2; i++) {
         p = SCRATCHPAD_BANK_AT(i & 1, 16);
         p->q = 0;
         p->w[0] = 0x70000000 | 200;
@@ -106,7 +94,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
     drawn = 0;
     multiply_matrix(combined, view, model);
     multiply_matrix(combined, screen, combined);
-    OVL_LOAD_ROWS4_PAIRS(10, 11, 12, 13, combined);
+    OVL_LOAD_ROWS4(10, 11, 12, 13, combined);
     for (left = mesh->count; left > 0; left -= grp->count, grp = (Group *)tri) {
         bank = SCRATCHPAD_BANK_AT(0, 16);
         tag = 0x70000000 | 200;
@@ -123,9 +111,7 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
                 }
                 part->remaining--;
                 color[3] = alpha * part->remaining / part->lifetime;
-                acc = part->acceleration;
-                /* DEBT(REG): the loop scope weights these references so the allocator ranks them as retail. */
-                do { add_xyz(part->velocity, part->velocity, acc); } while (0);
+                add_xyz(part->velocity, part->velocity, part->acceleration);
                 add_xyz(part->offset, part->offset, part->velocity);
                 add_xyz(part->spin, part->spin, part->damping);
                 add_xyz(part->angles, part->angles, part->spin);
@@ -136,11 +122,10 @@ int triangle_particles_update_draw(Mesh *mesh, Particle *part, Matrix model, int
                 sceVu0RotMatrixX(local, local, part->angles[0]);
                 add_xyz(pos, part->center, part->offset);
                 multiply_matrix(local, combined, local);
-                OVL_LOAD_ROWS4_PAIRS(10, 11, 12, 13, local);
+                OVL_LOAD_ROWS4(10, 11, 12, 13, local);
                 VU0_LQC2(19, 0, part->center);
                 PROJECT(&vertices[tri->index[0]], 22);
-                idx = tri->index[1];
-                PROJECT(&vertices[idx], 23);
+                PROJECT(&vertices[tri->index[1]], 23);
                 PROJECT(&vertices[tri->index[2]], 24);
                 if (clip_status() != 0) {
                     continue;
