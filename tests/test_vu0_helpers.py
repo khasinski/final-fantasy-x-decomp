@@ -371,6 +371,8 @@ CASES.update({
     "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
     "OPP_PARALLEL_LIGHT": ("pppp", "T_SEL(OPP_PARALLEL_LIGHT(a0, a1, a2, a3), vu0m_parallel_light(a0 + 0x90, a1 + 0x90, "
                            "T_F(a1, 0x3C), T_F(a1, 0x4C), T_U(a1, 0xC8), a2, a3));"),
+    "OPP_POINT_LIGHT": ("ppp", "T_SEL(OPP_POINT_LIGHT(a0, a1, a2), vu0m_point_light(a0 + 0x90, T_F(a0, 0x4C), T_U(a0, 0xC8), a1, a2));"),
+    "OPP_POINT_LIGHT_MDC": ("ppp", "T_SEL(OPP_POINT_LIGHT_MDC(a0, a1, a2), vu0m_point_light_mdc(a0 + 0x90, T_F(a0, 0x3C), T_F(a0, 0x4C), T_U(a0, 0xC8), a1, a2));"),
     "OPP_SCALE_BITS": ("Xf", "T_RAW(a0, a1); OPP_SCALE_BITS(a0, 0x3D800000);"),
     "OPP_COLOR_SCALED": ("puu", "OPP_COLOR_SCALED(a0, a1, a2, 0x3C800000);"),
     "OPP_POINT_LIGHT_COLOR": ("ppu", "T_SEL(OPP_POINT_LIGHT_COLOR(a0, a2, a1), vu0m_point_light_color(T_U(a0, 0xC8), T_F(a0, 0x3C), a1));"),

@@ -720,7 +720,7 @@ void opps_md_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *po
 void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     Vec4 *colors = req->lightColors;
-    register Vec4 *positions __asm__("$17") = req->lightPositions; /* DEBT(REG): advance the position vector in s1 */
+    Vec4 *positions = req->lightPositions;
     const s16 *ids = args + 1;
     u32 scratch;
     u32 zero;
@@ -739,16 +739,8 @@ void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
     for (i = 3; i >= 0; colors++, positions++, ids++, i--) {
         if (*ids != 0) {
             register ScriptSub *light __asm__("$4") = opus_no_get(pool, sub, *ids); /* DEBT(REG): keep the light in a0 for the VU loads */
-            u32 level;
-            u32 rgba;
-            u_long128 words;
 
-            OPP_COPY_SUB_POS(positions, light);
-            level = *(u32 *)&light->params[1].w;
-            OPP_SCALE_BITS(level, 0x3D800000);
-            *(u32 *)&positions->w = level;
-            rgba = light->data.draw.color.word;
-            OPP_COLOR_SCALED(colors, words, rgba, 0x3C800000);
+            OPP_POINT_LIGHT(light, positions, colors);
             __asm__ volatile("" : : "r"(scratch), "r"(zero)); /* DEBT(ORDER): the match keeps the scratchpad address and a zero in registers through the loop, no instruction reads them */
         }
     }
@@ -934,7 +926,7 @@ void opps_mdc_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *p
 int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     Vec4 *colors = req->lightColors;
-    register Vec4 *positions __asm__("$17") = req->lightPositions; /* DEBT(REG): advance the position vector in s1 */
+    Vec4 *positions = req->lightPositions;
     const s16 *ids = args + 1;
     u32 scratch;
     u32 zero;
@@ -953,13 +945,8 @@ int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
     for (i = 3; i >= 0; colors++, positions++, ids++, i--) {
         if (*ids != 0) {
             ScriptSub *light = opus_no_get(pool, sub, *ids);
-            u32 level;
 
-            OPP_COPY_SUB_POS(positions, light);
-            level = *(u32 *)&light->params[1].w;
-            OPP_SCALE_BITS(level, 0x3D800000);
-            *(u32 *)&positions->w = level;
-            OPP_POINT_LIGHT_COLOR(light, level, colors);
+            OPP_POINT_LIGHT_MDC(light, positions, colors);
             __asm__ volatile("" : : "r"(scratch), "r"(zero)); /* DEBT(ORDER): the match keeps the scratchpad address and a zero in registers through the loop, no instruction reads them */
         }
     }
