@@ -15,7 +15,15 @@ struct Pool;
 typedef struct {
     EgoTask task;
     u32 state;
-    u8 pad1C[0x2C];
+    LinkedEffectNode *firstTarget;
+    LinkedEffectNode *lastTarget;   /* 0x20 */
+    ParticleNode *arc;
+    ParticleNode *thinArcs;
+    ParticleTracker *tracker;       /* 0x2C head of the lightning */
+    u8 pad30[0x0C];
+    int totalFrames;                /* 0x3C */
+    int stateFrames;                /* 0x40 */
+    u8 pad44[4];
 } ShortArcs;
 
 typedef struct {

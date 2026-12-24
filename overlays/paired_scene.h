@@ -4,6 +4,7 @@
 #include "color_track.h"
 #include "mesh_pose.h"
 #include "p8_effects.h"
+#include "particle_pose.h"
 #include "ribbon.h"
 #include "screen_projection.h"
 
@@ -16,12 +17,6 @@ typedef struct {
     int alpha, delay, fadeDelay, fadeFrames, mode;
     u32 padC8[2];
 } ReflectionItem;
-
-typedef struct {
-    u8 pad00[0xC0];
-    float rotation[4], translation[4];
-    u8 padE0[0x50];
-} ParticlePoseView;
 
 typedef struct {
     union {
