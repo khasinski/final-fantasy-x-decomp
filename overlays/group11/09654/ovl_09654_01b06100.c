@@ -1,7 +1,8 @@
-#include "common.h"
+#include "paired_scene.h"
 
 #include "ovl_resident.h"
-extern u8 *g_scene;
+extern PairedScene *g_scene;
+
 typedef struct {
     float x, y, z;
 } Vec3_6158;
@@ -13,10 +14,10 @@ extern void *effect_camera_get_slot(int);
 void zanmato_get_cam_local_target_pos(void *a0)
 {
     u8 mat[0x40];
-    u8 *st = g_scene;
+    PairedScene *scene = g_scene;
 
     sceVu0InversMatrix(mat, effect_camera_get_slot(0));
-    sceVu0ApplyMatrix(a0, mat, st + 0xCB0);
+    sceVu0ApplyMatrix(a0, mat, &scene->targetPosition);
 }
 
 void zanmato_update_cam_target_pair(void)

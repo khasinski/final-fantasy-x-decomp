@@ -68,7 +68,7 @@ static inline Qword *stq(Qword *out, Vec st, float w)
 static inline void copy_qword(void *dst, void *src)
 {
     /* DEBT(ORDER): Keep lq/sq split so ee-gcc preserves the 560-byte stack frame and s1..s7 save offsets (merging shrinks frame to 544B). */
-    MMI_COPY_LQ_A3(dst, src);
+    MMI_COPY_LQ_A3(src);
     MMI_COPY_SQ_A3(dst);
 }
 

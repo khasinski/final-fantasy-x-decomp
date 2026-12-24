@@ -33,21 +33,19 @@ void rcbgUpdateMatrix(void) {
 }
 
 int rcbgClipVertex(char *m, char *v, int n) {
-    register int f __asm__("$2");
-    int c;
+    int flags;
 
     vu0_clip_begin(m);
-    f = 0x3F;
+    flags = 0x3F;
 loop:
-    RC_CLIP_NEXT(v, c);
-    f &= c;
-    if (f != 0) {
+    VU0_CLIP_NEXT(v, flags);
+    if (flags != 0) {
         MIPS_ADDI(n, -1);
         if (n > 0) {
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* DEBT(GOTO): a do/while loop would be aligned to 8 bytes, the label of the original is not */
         }
     }
-    return f;
+    return flags;
 }
 
 void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub)

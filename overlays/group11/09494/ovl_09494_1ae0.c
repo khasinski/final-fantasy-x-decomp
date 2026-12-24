@@ -1,13 +1,12 @@
 #include "effect_script.h"
 #include "p8_particle_setup.h"
+#include "scene.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
-extern P8PppMgr g_particle_mgr;
 extern int g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern EffectScript g_scene_script;
-extern u8 *g_scene_work;
 extern u8 *g_framebuffer_save_buf;
 extern u8 *g_shape_packet_buf;
 extern u8 g_effect_oef2_data[];
@@ -34,7 +33,7 @@ int blitz_ace_scene_start(void)
     g_ppp_packet_buf = p + 0x40000;
     g_shape_packet_buf = p + 0x140000;
     g_framebuffer_save_buf = p + 0x180000;
-    g_scene_work = p + 0x1F5000;
+    g_scene_work = (BlitzAceUwWork *)(p + 0x1F5000);
     mgr = &g_particle_mgr;
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, p, 0x40000);

@@ -95,13 +95,10 @@ void thwack_launch_debris_cb(P8CharacterPath *arg)
         p->angle = op_random(3.1415927f);
         p->angularVelocity = 0.0f;
         p->scale = (op_random_p(0.4f) + 1.0f) * 0.006f;
-        {
-            volatile BounceParticle *fade = p; /* DEBT(FAKE): volatile pointer only steers field store order */
-            fade->endColor.rgba[3] = 0;
-            fade->life = 6;
-            fade->colorDuration = 6;
-            fade->colorFrame = 0;
-        }
+        p->life = 6;
+        p->colorDuration = 6;
+        p->colorFrame = 0;
+        p->endColor.rgba[3] = 0;
     }
 
     for (i = 0; i < 3; i++) {
@@ -124,12 +121,9 @@ void thwack_launch_debris_cb(P8CharacterPath *arg)
         p->velocity[2] = op_random(2.0f);
         p->angle = op_random(3.1415927f);
         p->scale = (op_random_p(0.4f) + 1.0f) * 0.05f;
-        {
-            volatile ShapeParticle *fade = p; /* DEBT(FAKE): volatile pointer only steers field store order */
-            fade->endColor.rgba[3] = 0;
-            fade->life = 6;
-            fade->colorDuration = 6;
-            fade->colorFrame = 0;
-        }
+        p->life = 6;
+        p->colorDuration = 6;
+        p->colorFrame = 0;
+        p->endColor.rgba[3] = 0;
     }
 }

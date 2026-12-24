@@ -180,26 +180,22 @@ float Math_MinAbs(float a, float b)
 
 float Math_AngleStep(float a, float b, float c)
 {
-    register float b_tmp __asm__("$f22") = b;
-    float b_save;
-    float diff;
+    float target = b;
     float step;
 
-    __asm__("" : "+f"(b_tmp));
-    b_save = b_tmp;
-    __asm__("" : "+f"(b_save));
-    diff = Math_WrapAngle(b_save - a);
-    step = Math_MinAbs(diff, c);
+    b = Math_WrapAngle(b - a);
+    step = Math_MinAbs(b, c);
     if (step == c) {
-        if (diff < 0.0f) {
+        if (b < 0.0f) {
             a -= step;
         } else {
             a += step;
         }
     } else {
-        a = b_save;
+        a = target;
     }
-    return Math_WrapAngle(a);
+    b = Math_WrapAngle(a);
+    return b;
 }
 
 float Math_AngleStepTo(float a, float b, float c)

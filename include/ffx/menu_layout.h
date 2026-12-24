@@ -73,7 +73,7 @@ extern s16 g_TOBtlGaugeFillW;
 int MsGetChrLimitBarFlag(int id);
 
 void *TODVDFileReadAuto(int group, int id); /* as defined in c_20C700.c */
-extern void *g_TOMacroDicFile; /* last block returned by TODVDFileReadAuto */
+extern struct MacroDic *g_TOMacroDicFile; /* last block returned by TODVDFileReadAuto */
 
 typedef struct V4Rect4 {
     s16 v[4];

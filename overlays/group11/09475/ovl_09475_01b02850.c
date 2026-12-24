@@ -30,9 +30,6 @@ extern void effect_target_get_root_mtx(s32, void *);
 extern void effect_target_set_hide_effect(s32, s32);
 extern void effect_target_set_org_mtx(s32, void *);
 extern s32 effect_chr_alloc_with_mgrp(s32);
-extern void func_01B05078(float (*)[4], float (*)[4]);
-extern void func_01B05228(float (*)[4]);
-extern void func_01B05258(float (*)[4]);
 
 static inline void add_angle(float *p, float d) {
     float ang = *p + d;

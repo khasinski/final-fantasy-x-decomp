@@ -1,25 +1,22 @@
 #include "vu0.h"
 #include "common.h"
+#include "paired_scene.h"
 #include "externs.h"
 
-
+extern Scene9478 *g_scene;
 extern void particle_mgr_free(void *, void *);
-extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void zanmato_slash_wave_start(void)
 {
-    u8 *s1 = g_scene;
+    Scene9478 *w = g_scene;
+    P8PObj *wave = &w->scene.particles.objects[0];
 
-    particle_mgr_free(D_01B101A8, s1 + 0x980);
-    particle_mgr_start(D_01B101A8, s1, 0, 0, 0, 0, 0.009f);
-    {
-        float f = *(float *)(s1 + 0x1B08);
-        u_long128 *dst = (u_long128 *)(s1 + 0xD0);
-        u_long128 *src = (u_long128 *)(s1 + 0xCA0);
-        *(float *)(s1 + 0xC4) = f;
-        MMI_COPY_VEC_A3(dst, src);
-    }
-    *(float *)(s1 + 0xE0) = 2.0f;
-    *(float *)(s1 + 0xE8) = -11.5f;
-    *(float *)(s1 + 0xD4) -= 0.5f;
+    particle_mgr_free(D_01B101A8, &w->scene.particles.objects[8]);
+    particle_mgr_start(D_01B101A8, wave, 0, 0, 0, 0, 0.009f);
+    wave->rot.f[1] = w->scene.heading;
+    MMI_COPY_VEC_A3(&wave->trans, &w->scene.origin);
+    wave->offset.f[0] = 2.0f;
+    wave->offset.f[2] = -11.5f;
+    wave->trans.f[1] -= 0.5f;
 }

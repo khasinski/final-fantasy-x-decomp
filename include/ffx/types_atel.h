@@ -106,11 +106,13 @@ typedef struct ActorRotation {
 
 enum {
     ATEL_TRIGGER_ENABLED = 1 << 7,
-    ATEL_TRIGGER_DIRTY = 1 << 16
+    ATEL_TRIGGER_DIRTY = 1 << 16,
+    ATEL_CAMERA_ATTACHED = 1 << 20,
+    ATEL_CAMERA_OP_UNATTACHED = 1 << 21
 };
 
-/* Flag word of an Actor. The scripts set most bits through natives, which give them their names.
-   DEBT(NAME): b0 and b15 are only cleared, and AtelCallNative only sets b21. */
+/* AtelInitBasicWork clears bits 0 and 15. Neither is tested or set again.
+ * AtelCallNative records group 6 dispatches without a camera in bit 21. No reader tests it. */
 typedef struct ActorFlags {
     unsigned b0 : 1;
     unsigned enabled : 1;            /* Native_00a8_WorkerEnable */
@@ -129,7 +131,7 @@ typedef struct ActorFlags {
     unsigned crossingSide : 2;
     unsigned ucCtrlCharEnabled : 1;  /* AtelSetActorUcEnableCtrlChar */
     unsigned cameraAttached : 1;     /* Native_0002_AttachCamera */
-    unsigned b21 : 1;
+    unsigned cameraOpUnattached : 1;
     unsigned runInBattle : 1;        /* Native_0177_WorkerSetRunInBattle */
     unsigned activeCycles : 2;
     unsigned queuedCycles : 2;

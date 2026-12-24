@@ -136,9 +136,7 @@ void yiImage_printusemem(YiRenderWork *ctx) {
 
     switch (ctx->mode) {
     case 0:
-        goto mode01; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 1:
-    mode01:
         total = (float)(u32)(g_YiClutEnd - g_YiClutBase);
         used = (float)(u32)(g_YiClutNext - g_YiClutBase);
         total *= 0.25f;
@@ -146,11 +144,16 @@ void yiImage_printusemem(YiRenderWork *ctx) {
         ratio = used / total;
         break;
     case 2:
-        goto mode234; /* DEBT(GOTO): preserve ee-gcc CFG */
+        used = (float)yiClutAlloc_get256idx();
+        total = 72.0f;
+        ratio = used / total;
+        break;
     case 3:
-        goto mode234; /* DEBT(GOTO): preserve ee-gcc CFG */
+        used = (float)yiClutAlloc_get256idx();
+        total = 72.0f;
+        ratio = used / total;
+        break;
     case 4:
-    mode234:
         used = (float)yiClutAlloc_get256idx();
         total = 72.0f;
         ratio = used / total;

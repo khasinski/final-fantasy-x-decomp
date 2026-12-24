@@ -21,7 +21,6 @@ extern s8 EnableClothSystem;
 extern s8 g_ChrDrawParaEdit;
 extern s8 g_ChrDrawFourceSpec;
 extern s8 g_ChrDrawDisableSpec;
-extern s32 g_ChrPacketLocalLightMatrix;
 extern s32 g_ChrEffectTexLinear;
 extern s8 g_ChrSkipNextSetPos3;
 extern s32 g_ChrDefaultMoves[];

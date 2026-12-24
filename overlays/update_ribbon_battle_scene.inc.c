@@ -142,7 +142,7 @@ extern s32 actors[2] __asm__(SYM_actors);
 extern s32 leadActor __asm__(SYM_leadActor);
 extern s32 soundOwner __asm__("D_01B00730");
 extern Obj sourceNode __asm__("D_01B02420");
-extern Obj offsetRoot __asm__("D_01B01F90");
+extern NodeF offsetRoot __asm__("D_01B01F90");
 extern NodeI spinRoot __asm__("D_01B01FF0");
 extern LinkRoot linkARoot __asm__("D_01B01F50");
 extern Mesh linkBRoot __asm__("D_01B02020");
@@ -484,8 +484,7 @@ again:
 
                 VU0_RIBBON_COPY_XYZ(dst, src);
             }
-            /* DEBT(TYPE): a plain float node view keeps this store out of the int alias set so the lead actor load is free to move. */
-            ((NodeF *)&offsetRoot)->v20.f[1] -= 200.0f;
+            offsetRoot.v20.f[1] -= 200.0f;
             linkARoot.link = &pc;
             linkBRoot.source = secondCamera;
             motion(leadActor, 1, 179);
@@ -515,9 +514,9 @@ again:
             break;
         }
         {
-            ((s32 *)offsetRoot.v20.f)[1] = 0;
-            ((s32 *)w->n30.v20.f)[1] = 0;
-            ((s32 *)w->n00.v20.f)[1] = 0;
+            offsetRoot.v20.f[1] = 0.0f;
+            w->n30.v20.f[1] = 0.0f;
+            w->n00.v20.f[1] = 0.0f;
             copyVec(&w->translationNode.v20, position);
             w->translationNode.v20.f[1] -= 7.5f;
             w->scaleNode.v20.f[3] = 0.2f;
@@ -546,7 +545,7 @@ again:
             phase = 20;
             call1_unlinkSpin(&w->n60);
             offsetRoot.v20.f[1] -= sourceNode.v20.f[1] * 150.0f;
-            ((s32 *)w->n00.v20.f)[1] = 0;
+            w->n00.v20.f[1] = 0.0f;
             w->n30.v20.f[1] = -0.012f;
             motion(leadActor, 1, 176);
             blend(leadActor, 0);

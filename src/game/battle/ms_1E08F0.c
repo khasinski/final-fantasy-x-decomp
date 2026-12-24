@@ -523,7 +523,7 @@ int MsSystemMessageCheck(void) {
 
 int MsGetMonsterCapture(int i)
 {
-    return g_SaveData.history.monsterCaptures[i & 0xFFF];
+    return saveCaptureCounts(&g_SaveData)[i & 0xFFF];
 }
 
 void MsSetMonsterCheck(int i, u16 *bits)
@@ -555,7 +555,7 @@ int AddMonsterCapture(int idx, int delta)
         if (v > 10) {
             v = 10;
         }
-        g_SaveData.history.monsterCaptures[i] = v;
+        saveCaptureCounts(&g_SaveData)[i] = v;
     }
     return v;
 }

@@ -666,26 +666,21 @@ extern s32 g_AbmapPlyTagTextOffsetYLower;
 
 void AbmapSetupPlyTag(AbmGridPoint *h)
 {
-    s32 w = 14;
-    /* DEBT(REG): Keep the name width in s5 so the height store uses s4 for its address. */
-    register s32 x __asm__("$21") = h->nameWidth;
-    s32 y = h->nameHeight;
-
-    g_AbmapPlyTagNameWidth = x;
-    g_AbmapPlyTagLabelHeight = y + 2;
-    h->labelHeight = (s16)g_AbmapPlyTagLabelHeight;
-    g_AbmapPlyTagNameHeight = y;
-    g_AbmapPlyTagLabelWidth = x + w;
+    h->labelPadding = 14;
+    g_AbmapPlyTagNameWidth = h->nameWidth;
+    g_AbmapPlyTagNameHeight = h->nameHeight;
+    g_AbmapPlyTagLabelWidth = g_AbmapPlyTagNameWidth + 14;
+    g_AbmapPlyTagLabelHeight = g_AbmapPlyTagNameHeight + 2;
     g_AbmapPlyTagLabelOffsetX = 0;
     g_AbmapPlyTagLabelOffsetY = 0;
-    g_AbmapPlyTagLabelOffsetXAlt = ((y + 4) / 2) << 4;
-    g_AbmapPlyTagLabelOffsetYAlt = (y + 4) << 4;
+    g_AbmapPlyTagLabelOffsetXAlt = (g_AbmapPlyTagLabelHeight + 2) / 2 * 16;
+    g_AbmapPlyTagLabelOffsetYAlt = (g_AbmapPlyTagLabelHeight + 2) * 16;
     g_AbmapPlyTagTextOffsetXRight = 11;
     g_AbmapPlyTagTextMarginLeft = 10;
     g_AbmapPlyTagTextOffsetYUpper = -18;
     g_AbmapPlyTagTextOffsetYLower = 0;
     h->halfLabelHeight = g_AbmapPlyTagLabelHeight >> 1;
-    h->labelPadding = w;
+    h->labelHeight = g_AbmapPlyTagLabelHeight;
 }
 
 AbmGridPoint *AbmapPositionPlyTag(int i)
