@@ -1,5 +1,6 @@
 #include "particle_runtime.h"
 #include "animated_particle.h"
+#include "random_unit.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -32,7 +33,7 @@ extern void anim_particle_pool_init(void *, void *, int);
 extern void anim_particle_pool_update(void *);
 extern AnimatedParticle *anim_particle_pool_alloc(void *, void *);
 extern void *anim_particle_pool_draw(void *, void *, void *, float);
-extern void anim_particle_pool_set_forces(void *, int, float, float);
+extern void anim_particle_pool_set_forces(void *, float gravity, float drag, float *matrix);
 extern int anim_particle_pool_count_active(void *);
 struct Chr;
 struct Vec4;
@@ -49,14 +50,14 @@ void shield_break_spawn_blue_mote(void *a0, void *a1, float *a2)
     }
     p->flags = 2;
     p->life = p->remaining = (int)g_blue_mote_life_frames;
-    p->pos[0] = a2[0] + g_mote_spread * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[1] = a2[1] + g_mote_spread * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[2] = a2[2] + g_mote_spread * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[0] = g_blue_mote_speed * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[1] = g_blue_mote_speed * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[2] = g_blue_mote_speed * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = g_blue_mote_scale * 0.899999976f + (g_blue_mote_scale * 0.100000001f) * ((float)(rand() & 0x7FFF) / 32767.0f);
+    p->pos[0] = a2[0] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[1] = a2[1] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[2] = a2[2] + g_mote_spread * RANDOM_SIGNED();
+    p->velocity[0] = g_blue_mote_speed * RANDOM_SIGNED();
+    p->velocity[1] = g_blue_mote_speed * RANDOM_SIGNED();
+    p->velocity[2] = g_blue_mote_speed * RANDOM_SIGNED();
+    p->anim.rotation = TkDegtoRad(RANDOM_UNIT() * 360.0f);
+    p->anim.scale = g_blue_mote_scale * 0.899999976f + (g_blue_mote_scale * 0.100000001f) * RANDOM_UNIT();
     rand();
     p->anim.r = 0x4B;
     p->anim.g = 0x81;
@@ -74,14 +75,14 @@ void shield_break_spawn_white_mote(void *a0, void *a1, float *a2)
     }
     p->flags = 2;
     p->life = p->remaining = (int)g_white_mote_life_frames;
-    p->pos[0] = a2[0] + g_mote_spread * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[1] = a2[1] + g_mote_spread * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->pos[2] = a2[2] + g_mote_spread * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[0] = g_white_mote_speed * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[1] = g_white_mote_speed * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->velocity[2] = g_white_mote_speed * ((((float)(rand() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->anim.rotation = TkDegtoRad(((float)(rand() & 0x7FFF) / 32767.0f) * 360.0f);
-    p->anim.scale = g_white_mote_scale * 0.899999976f + (g_white_mote_scale * 0.100000001f) * ((float)(rand() & 0x7FFF) / 32767.0f);
+    p->pos[0] = a2[0] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[1] = a2[1] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[2] = a2[2] + g_mote_spread * RANDOM_SIGNED();
+    p->velocity[0] = g_white_mote_speed * RANDOM_SIGNED();
+    p->velocity[1] = g_white_mote_speed * RANDOM_SIGNED();
+    p->velocity[2] = g_white_mote_speed * RANDOM_SIGNED();
+    p->anim.rotation = TkDegtoRad(RANDOM_UNIT() * 360.0f);
+    p->anim.scale = g_white_mote_scale * 0.899999976f + (g_white_mote_scale * 0.100000001f) * RANDOM_UNIT();
 }
 
 int shield_break_particle_init(void)
@@ -93,7 +94,7 @@ int shield_break_particle_init(void)
     g_shape_draw_work.draw.color = 0x80808080;
     g_shape_draw_work.draw.flags = 0x80;
     anim_particle_pool_init(&g_mote_pool, g_mote_particles, 500);
-    anim_particle_pool_set_forces(&g_mote_pool, 0, 0.0f, 0.0f);
+    anim_particle_pool_set_forces(&g_mote_pool, 0.0f, 0.0f, 0);
     return 1;
 }
 

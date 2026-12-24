@@ -1,4 +1,5 @@
 #include "common.h"
+#include "random_unit.h"
 
 #include "ovl_resident.h"
 typedef struct {
@@ -29,9 +30,9 @@ void mega_death_build_jittered_path(float *s5, float *a1, float *s0, s32 s3) {
         if (i != 0 && i != s3 - 1) {
             sceVu0OuterProduct(side, &up, diff);
             sceVu0Normalize(side, side);
-            sceVu0ScaleVectorXYZ(tmp, side, g_soul_path_side_jitter * (((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f));
+            sceVu0ScaleVectorXYZ(tmp, side, g_soul_path_side_jitter * RANDOM_SIGNED());
             sceVu0AddVector(s0, s0, tmp);
-            s0[1] += g_soul_path_y_jitter * (((float)(rand() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f);
+            s0[1] += g_soul_path_y_jitter * RANDOM_SIGNED();
         }
     }
 }
