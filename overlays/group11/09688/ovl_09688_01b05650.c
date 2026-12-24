@@ -22,7 +22,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
     float offset[4];
     Scene9688 *g = g_scene;
     BurstGroup *group = &g->attack;
-    SceneMotion *ent;
+    TrailFlight *ent;
     s32 target;
     s32 frames;
     P8Task *t;
@@ -38,7 +38,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
         effect_caster_weapon_get_pos(start_pos);
     }
 
-    ent = &group->entries[group->next];
+    ent = &group->items[group->next];
     yaw_rot[0] = 0.0f;
     yaw_rot[1] = g->heading;
     yaw_rot[2] = 0.0f;
@@ -62,7 +62,7 @@ void reels_attack_throw_step_selected(EffectScript *script)
         ent->end[2] += op_random(4.0f);
     }
 
-    vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
+    vec3_dir_to_pitch_yaw(ent->angles, ent->start, ent->end);
     frames = (s32)(vec3_distance(ent->start, ent->end) / 10.0f) + 1;
     ent->remaining = frames;
     if (frames < 0) {
@@ -88,7 +88,7 @@ void reels_attack_wait_done(EffectScript *script)
 {
     BurstGroup *group = &g_scene->attack;
     if (group->count == group->completed) {
-        group->done = 1;
+        group->finished = 1;
         script->state = EFFECT_SCRIPT_RUNNING;
     }
 }

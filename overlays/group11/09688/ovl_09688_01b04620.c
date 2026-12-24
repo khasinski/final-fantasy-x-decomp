@@ -11,7 +11,7 @@ static inline void copy_vec(void *dst, void *src)
 extern void reels_elem_ball_flight_task_underwater(P8Task *);
 
 extern void reels_elem_fire_trail_init(SeededTrail *a0);
-extern void reels_elem_ball_aura_start(SceneMotion *a0, s32 a1);
+extern void reels_elem_ball_aura_start(TrailFlight *a0, s32 a1);
 extern void effect_caster_weapon_hide(void);
 
 void reels_elem_throw_selected_targets(void *a0)
@@ -19,7 +19,7 @@ void reels_elem_throw_selected_targets(void *a0)
     float start_pos[4];
     Scene9688 *g = g_scene;
     TrailGroup *group = &g->elem;
-    SceneMotion *ent = group->entries;
+    TrailFlight *ent = group->items;
     s32 count = g->cur_slot->count;
     s32 i;
 
@@ -31,7 +31,7 @@ void reels_elem_throw_selected_targets(void *a0)
 
         copy_vec(ent->start, start_pos);
         effect_target_get_pos(target, ent->end, 4);
-        vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
+        vec3_dir_to_pitch_yaw(ent->angles, ent->start, ent->end);
         frames = (s32)(vec3_distance(ent->start, ent->end) / 6.0f);
         ent->remaining = frames;
         if (frames < 0) {
@@ -42,7 +42,7 @@ void reels_elem_throw_selected_targets(void *a0)
             reels_elem_fire_trail_init(&ent->trail);
         }
         reels_elem_ball_aura_start(ent, group->mode);
-        copy_vec(ent->object.rot.f, ent->rotation);
+        copy_vec(ent->moving.rot.f, ent->angles);
         ent->index = i;
         ent->target = target;
         t = effect_task_alloc(reels_elem_ball_flight_task_underwater);
@@ -60,7 +60,7 @@ void reels_elem_wait_done(EffectScript *script)
 {
     TrailGroup *group = &g_scene->elem;
     if (group->count == group->completed) {
-        group->done = 1;
+        group->finished = 1;
         script->state = EFFECT_SCRIPT_RUNNING;
     }
 }

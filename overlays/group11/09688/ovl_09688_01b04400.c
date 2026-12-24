@@ -8,7 +8,7 @@ static inline void copy_vec(void *dst, void *src)
 }
 #define COPY_VEC(dst, src) copy_vec((dst), (src))
 
-extern void reels_elem_hit_start_with_se(SceneMotion *a0, float *a1, s32 a2);
+extern void reels_elem_hit_start_with_se(TrailFlight *a0, float *a1, s32 a2);
 extern void sceVu0UnitMatrix(float (*m)[4]);
 extern void seeded_trail_draw_zbias(SeededTrail *a0, float (*m)[4], float *v);
 
@@ -16,7 +16,7 @@ void reels_elem_ball_flight_task_underwater(P8Task *task)
 {
     float basis[4][4];
     float pos[4];
-    SceneMotion *ent = task->arg.work;
+    TrailFlight *ent = task->arg.work;
     TrailGroup *group = &g_scene->elem;
     SeededTrail *trail = &ent->trail;
 
@@ -33,12 +33,12 @@ void reels_elem_ball_flight_task_underwater(P8Task *task)
         }
         pos[3] = 1.0f;
         reels_elem_spawn_particles(group->mode, pos);
-        blitz_weapon_draw_mdc_underwater(ent->rotation, pos, 0x80);
-        COPY_VEC(ent->object.trans.f, pos);
+        blitz_weapon_draw_mdc_underwater(ent->angles, pos, 0x80);
+        COPY_VEC(ent->moving.trans.f, pos);
         if (ent->remaining == 0) {
             s32 mode;
-            reels_elem_hit_start_with_se(ent, ent->rotation, group->mode);
-            particle_mgr_free(&g_particle_mgr, &ent->object);
+            reels_elem_hit_start_with_se(ent, ent->angles, group->mode);
+            particle_mgr_free(&g_particle_mgr, &ent->moving);
             mode = group->mode;
             if (mode == 0) {
                 ent->remaining--;

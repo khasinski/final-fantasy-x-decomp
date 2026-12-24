@@ -81,9 +81,9 @@ void reels_aurochs_throw_flash_start(void)
 void reels_aurochs_ball_flight_task_underwater(P8Task *task)
 {
     float pos[4];
-    SceneMotion *sub = task->arg.work;
+    TrailFlight *sub = task->arg.work;
     Scene9688 *base = g_scene;
-    FinalGroup *group = &base->aurochs;
+    TrailBurst *group = &base->aurochs;
     s32 rem;
     float t;
     float omt;
@@ -103,8 +103,8 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
     }
     pos[3] = 1.0f;
     {
-        float *rotation = sub->rotation;
-        position = &sub->object.trans.q;
+        float *rotation = sub->angles;
+        position = &sub->moving.trans.q;
         blitz_weapon_draw_mdc_underwater(rotation, pos, 128);
     }
     MMI_COPY_VEC_A3(position, pos);
@@ -123,9 +123,9 @@ void reels_aurochs_ball_flight_task_underwater(P8Task *task)
         MMI_COPY_VEC_A3(&w->trans.q, sub->end);
         w->rot.v.y = base->heading;
         w->trans.v.y -= 0.5f;
-        particle_mgr_free(&g_particle_mgr, &sub->object);
+        particle_mgr_free(&g_particle_mgr, &sub->moving);
         {
-            FinalGroup *ab = group;
+            TrailBurst *ab = group;
             ab->completed += 1;
         }
         effect_task_free(task);
@@ -139,8 +139,8 @@ void reels_aurochs_throw_triple_underwater(void)
     float yaw_rot[4];
     float offset[4];
     Scene9688 *base = g_scene;
-    FinalGroup *group = &base->aurochs;
-    SceneMotion *sub = group->entries;
+    TrailBurst *group = &base->aurochs;
+    TrailFlight *sub = group->items;
     s32 i;
 
     effect_caster_weapon_get_pos(start_pos);
@@ -172,7 +172,7 @@ void reels_aurochs_throw_triple_underwater(void)
             break;
         }
         vec3_add_rotated_offset(yaw_rot, sub->end, offset);
-        vec3_dir_to_pitch_yaw(sub->rotation, sub->start, sub->end);
+        vec3_dir_to_pitch_yaw(sub->angles, sub->start, sub->end);
         sub->remaining = (s32)(vec3_distance(sub->start, sub->end) / 10.0f);
         if (sub->remaining < 0) {
             sub->remaining = 1;
@@ -181,10 +181,10 @@ void reels_aurochs_throw_triple_underwater(void)
             sub->remaining += 2;
         }
         sub->duration = sub->remaining;
-        particle_mgr_start(&g_particle_mgr, &sub->object, 3, 0, 0, 0, 0.08f);
+        particle_mgr_start(&g_particle_mgr, &sub->moving, 3, 0, 0, 0, 0.08f);
         {
-            void *dst = &sub->object.rot.q;
-            MMI_COPY_VEC_A3(dst, sub->rotation);
+            void *dst = &sub->moving.rot.q;
+            MMI_COPY_VEC_A3(dst, sub->angles);
         }
         sub->target = i;
         {
@@ -203,10 +203,10 @@ void reels_aurochs_throw_triple_underwater(void)
 
 void reels_aurochs_wait_done(EffectScript *task)
 {
-    FinalGroup *group = &g_scene->aurochs;
+    TrailBurst *group = &g_scene->aurochs;
 
     if (group->count == group->completed) {
-        group->done = 1;
+        group->finished = 1;
         task->state = EFFECT_SCRIPT_RUNNING;
     }
 }

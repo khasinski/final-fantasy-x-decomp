@@ -11,9 +11,9 @@ extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance(float *, float *);
 
-void reels_aurochs_ball_flight_task(P8Task *arg0) {
+void reels_aurochs_ball_flight_task(P8Task *task) {
     float pos[4];
-    TrailFlight *item = arg0->arg.work;
+    TrailFlight *item = task->arg.work;
     TrailScene *work = g_scene;
     TrailBurst *blk = &work->burst;
     float t;
@@ -52,55 +52,55 @@ void reels_aurochs_ball_flight_task(P8Task *arg0) {
         sub->trans.f[1] -= 0.5f;
         particle_mgr_free(&g_particle_mgr, &item->moving);
         blk->completed++;
-        effect_task_free(arg0);
+        effect_task_free(task);
     }
 }
 
 void reels_aurochs_throw_triple(void) {
-    float v0[4];
-    float v1[4];
-    float v2[4];
-    float v3[4];
+    float start_pos[4];
+    float target_pos[4];
+    float yaw_rot[4];
+    float offset[4];
     TrailScene *work = g_scene;
     TrailBurst *blk = &work->burst;
     P8PObj *source = &work->objects[34];
     TrailFlight *item;
     s32 i;
 
-    effect_caster_weapon_get_pos(v0);
-    v2[0] = 0.0f;
-    v2[1] = work->yaw;
-    v2[2] = 0.0f;
-    v2[3] = 0.0f;
-    v3[3] = 1.0f;
-    effect_targets_get_center_pos(v1);
-    v1[1] = effect_target_get_ground_y(0);
+    effect_caster_weapon_get_pos(start_pos);
+    yaw_rot[0] = 0.0f;
+    yaw_rot[1] = work->yaw;
+    yaw_rot[2] = 0.0f;
+    yaw_rot[3] = 0.0f;
+    offset[3] = 1.0f;
+    effect_targets_get_center_pos(target_pos);
+    target_pos[1] = effect_target_get_ground_y(0);
 
     item = blk->items;
     for (i = 0; i < 3; i++, item++) {
         P8Task *task;
 
-        OVL_COPY_VEC2_A3(item->start, v0, item->end, v1);
+        OVL_COPY_VEC2_A3(item->start, start_pos, item->end, target_pos);
 
         switch (i) {
             case 0:
-                v3[0] = 0.0f;
-                v3[1] = -25.0f;
-                v3[2] = 0.0f;
+                offset[0] = 0.0f;
+                offset[1] = -25.0f;
+                offset[2] = 0.0f;
                 break;
             case 1:
-                v3[0] = 40.0f;
-                v3[1] = 0.0f;
-                v3[2] = op_random(15.0f);
+                offset[0] = 40.0f;
+                offset[1] = 0.0f;
+                offset[2] = op_random(15.0f);
                 break;
             case 2:
-                v3[0] = -40.0f;
-                v3[1] = 0.0f;
-                v3[2] = op_random(15.0f);
+                offset[0] = -40.0f;
+                offset[1] = 0.0f;
+                offset[2] = op_random(15.0f);
                 break;
         }
 
-        vec3_add_rotated_offset(v2, item->end, v3);
+        vec3_add_rotated_offset(yaw_rot, item->end, offset);
         vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
         item->remaining = (s32)(vec3_distance(item->start, item->end) / 10.0f);
         if (item->remaining < 0) {
@@ -112,8 +112,8 @@ void reels_aurochs_throw_triple(void) {
         item->duration = item->remaining;
         particle_mgr_start(&g_particle_mgr, &item->moving, 3, 0, 0, 0, 0.08f);
         {
-            float *c0 = item->moving.rot.f;
-            MMI_COPY_VEC_A3(c0, item->angles);
+            float *moving_rot = item->moving.rot.f;
+            MMI_COPY_VEC_A3(moving_rot, item->angles);
         }
         item->target = i;
         task = effect_task_alloc(reels_aurochs_ball_flight_task);

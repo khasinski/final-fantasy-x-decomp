@@ -6,7 +6,7 @@ extern void effect_caster_weapon_sync_pobj_pos(P8PObj *);
 
 void reels_status_charge_start(EffectScript *script) {
     Scene9688 *work = g_scene;
-    DirectGroup *sub = &work->status;
+    TrailVolley *sub = &work->status;
     s32 idx;
     s32 slotIdx;
     P8PObj *slot;

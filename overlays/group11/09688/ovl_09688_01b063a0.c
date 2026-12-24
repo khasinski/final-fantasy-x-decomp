@@ -25,7 +25,7 @@ void reels_overdrive_build_target_slots(void)
     s32 script_index;
     Scene9688 *w = g_scene;
     s32 sceneTargets = g_target_count;
-    SceneSlot *slot = w->slots;
+    FlightSlot *slot = w->slots;
     s32 count = 0;
     s32 i;
 

@@ -30,7 +30,7 @@ extern int effect_debug_log(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int geosgano_escape_effect_init(int a0)
+int geosgano_escape_effect_init(int effect_id)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = &g_work_mem;
@@ -38,7 +38,7 @@ int geosgano_escape_effect_init(int a0)
     g_anim_particle_packet_buf = g_ppp_packet_buf + 0x80000;
     g_anim_particle_buf = g_anim_particle_packet_buf + 0x80000;
     g_bubble_particles = g_anim_particle_buf;
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     g_effect_oef2 = &g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

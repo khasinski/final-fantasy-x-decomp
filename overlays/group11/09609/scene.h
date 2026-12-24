@@ -5,11 +5,6 @@
 #include "effect_script.h"
 
 typedef struct {
-    s32 scriptIndex, count;
-    u8 targets[32];
-} FlightSlot;
-
-typedef struct {
     BounceFlight items[4];
     int count, completed, finished;
 } FinalVolley;
@@ -18,7 +13,8 @@ typedef struct {
 typedef struct {
     P8PObj objects[40];
     P8Vec origin;             /* 0x2F80 */
-    TrailFlash flash;         /* 0x2F90 */
+    ColorTrack flash;         /* 0x2F90 */
+    u8 pad3030[0x80];
     TrailGroup group;         /* 0x30B0 */
     TrailVolley volley;       /* 0x5C30 */
     BounceGroup bounce;       /* 0x8550 */

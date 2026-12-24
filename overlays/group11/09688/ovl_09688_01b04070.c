@@ -26,14 +26,14 @@ void reels_elem_charge_trail_task(P8Task *a0)
     if (group->remaining <= 0) {
         if (group->mode == 0 && trail->steps > 0) {
             trail->steps--;
-            COPY_VEC(pos, group->position);
+            COPY_VEC(pos, group->lastPosition);
         } else {
             effect_task_free(a0);
             return;
         }
     } else {
         reels_elem_spawn_particles(group->mode, pos);
-        COPY_VEC(group->position, pos);
+        COPY_VEC(group->lastPosition, pos);
     }
 
     if (group->mode == 0) {

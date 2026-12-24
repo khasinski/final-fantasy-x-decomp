@@ -8,13 +8,13 @@ static inline void copy_vec(void *dst, void *src)
 #define COPY_VEC(dst, src) copy_vec((dst), (src))
 
 extern void blitz_weapon_draw_mdc_underwater(float *a0, float *a1, s32 a2);
-extern void reels_status_hit_start_with_se(SceneMotion *a0, float *a1, s32 a2);
+extern void reels_status_hit_start_with_se(TrailFlight *a0, float *a1, s32 a2);
 
 void reels_status_ball_flight_task_underwater(P8Task *task)
 {
     float pos[4];
-    SceneMotion *ent = task->arg.work;
-    DirectGroup *group = &g_scene->status;
+    TrailFlight *ent = task->arg.work;
+    TrailVolley *group = &g_scene->status;
     float t;
     float omt;
     s32 i;
@@ -28,12 +28,12 @@ void reels_status_ball_flight_task_underwater(P8Task *task)
         pos[i] = ent->end[i] * omt + ent->start[i] * t;
     }
     pos[3] = 1.0f;
-    blitz_weapon_draw_mdc_underwater(ent->rotation, pos, 0x80);
-    COPY_VEC(ent->object.trans.f, pos);
+    blitz_weapon_draw_mdc_underwater(ent->angles, pos, 0x80);
+    COPY_VEC(ent->moving.trans.f, pos);
     if (ent->remaining <= 0) {
         s32 cnt;
-        reels_status_hit_start_with_se(ent, ent->rotation, group->mode);
-        particle_mgr_free(&g_particle_mgr, &ent->object);
+        reels_status_hit_start_with_se(ent, ent->angles, group->mode);
+        particle_mgr_free(&g_particle_mgr, &ent->moving);
         cnt = group->completed;
         group->completed = cnt + 1;
         effect_task_free(task);
