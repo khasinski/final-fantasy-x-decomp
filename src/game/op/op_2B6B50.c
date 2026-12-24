@@ -628,7 +628,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
         marker->color = *markerColor++;
         marker++;
     }
-    op_packet_add_ot_after_ppp((u8 *)buffer, ((u8 *)marker - (u8 *)buffer) / 16, 0, 0);
+    op_packet_add_ot_after_ppp((OpChain10 *)buffer, ((u8 *)marker - (u8 *)buffer) / 16, 0, 0);
     sceVu0InversMatrix((u_long128 *)local, (const u_long128 *)local);
     block.request.flags = MODEL_REQ_FLOAT_VERTICES | MODEL_REQ_CULL_BACK | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_PATH3;
     block.request.workBuffer = packet;
@@ -2742,6 +2742,10 @@ typedef struct {
 /* DEBT(CAST): a separate local pointer changes scheduling of the DMA setup. */
 #define MODEL_GS(spr) ((ModelGsScratch *)(spr))
 
+/* The number of vertices as the signed value of OmdH. A function of its own only because the bytes of op_md_draw_zbuf ask for it:
+ * its loop repeats half of the sign extension in every pass, which a cast in place does not give. */
+static inline s16 omdVertexCount(u16 count) { return count; }
+
 /* Draws a model over PATH3 with every vertex at the depth zValue, whatever the depth buffer holds: a packet in front
  * sets TEST, FRAME (with frameMask as write mask) and ZBUF, one behind it restores them. Only the types without light. */
 u8 *op_md_draw_zbuf(OmdH *omd, OpMdDrawReq *reqBuf, s32 zValue, u32 frameMask)
@@ -2756,12 +2760,10 @@ u8 *op_md_draw_zbuf(OmdH *omd, OpMdDrawReq *reqBuf, s32 zValue, u32 frameMask)
     u16 vertexCount;
     int spIdx;
     int value; /* the size of a row of vertices, then the depth of the scratch stack */
-    s32 work; /* the flags of the request, then the number of vertices */
 
     __asm__ volatile("" : : ); /* DEBT(ORDER): empty in retail; volatile with operand lists: the prologue stays apart and the call below gets its arguments moved again */
 
-    work = reqBuf->flags | MODEL_REQ_MODEL_ZBUF;
-    reqBuf->flags = work;
+    reqBuf->flags |= MODEL_REQ_MODEL_ZBUF;
     spIdx = g_OpScratchStackIdx;
     {
         u8 **stack = g_OpScratchStack.cursor;
@@ -2793,12 +2795,10 @@ u8 *op_md_draw_zbuf(OmdH *omd, OpMdDrawReq *reqBuf, s32 zValue, u32 frameMask)
     /* the same depth for every vertex */
     {
         float z = (float)zValue;
-        s32 limit = vertexCount << 16;
         Vec4 *vertex = (Vec4 *)MODEL_RENDER(spr)->vertices;
 
-        for (count = 0; count < (work = limit >> 16); count++, vertex++) {
+        for (count = 0; count < omdVertexCount(vertexCount); count++, vertex++) {
             vertex->z = z;
-            __asm__("" : "+r"(limit), "+r"(vertex)); /* DEBT(ORDER): shift limit in every pass, after the store */
         }
     }
 
@@ -2911,22 +2911,25 @@ typedef struct {
     u64 registers;
 } ShapeGifTag;
 
-/* The standard chain sets CLAMP before the primitives. With TEST or ZBUF
- * overrides the setup grows by two A+D entries and a restore follows the draw. */
+/* Head of the packet: CLAMP is set in front of the primitives. */
 typedef struct {
     s64 dma;
     u64 reserved;
     ShapeGifTag setup;
     u64 clamp[2]; /* Only the low half of this packed GIF register is written. */
-    union {
-        ShapeGifTag draw;
-        struct {
-            GsAdPacket test;
-            GsAdPacket zbuf;
-            ShapeGifTag draw;
-        } override;
-    } body;
-} ShapeChainHeader;
+    ShapeGifTag draw;
+} ShapeHead;
+
+/* The same with TEST and ZBUF in front of the primitives; a ShapeRestore follows them. */
+typedef struct {
+    s64 dma;
+    u64 reserved;
+    ShapeGifTag setup;
+    u64 clamp[2];
+    GsAdPacket test;
+    GsAdPacket zbuf;
+    ShapeGifTag draw;
+} ShapeStateHead;
 
 typedef struct {
     ShapeGifTag setup;
@@ -2964,31 +2967,23 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x80 stack frame */
     u8 *cursor; /* end of the packet so far */
-    register OpShapePacket *shape __asm__("$17") = shapeArg; /* DEBT(REG): retain the shape in s1 through VU setup. */
-    ShapeChainHeader *hdr;
-    u16 flags;
-    u16 shapeFlags;
+    register OpShapePacket *shape __asm__("$17") = shapeArg; /* DEBT(REG): shape gets s0 and cursor s1, retail has them the other way round */
+    ShapeHead *hdr;
     s16 *vertices;
-    union {
-        u8 *attrs;
-        u32 count;
-    } stream; /* DEBT(TYPE): one register for the attributes of the VU0 blocks, then the number of primitives drawn */
-    union {
-        u32 count;
-        ShapeRestore *restore;
-    } drawn; /* DEBT(TYPE): one register for the count from the VU0 blocks, then the packet that restores the GS state */
+    u8 *attrs;
+    u32 num; /* primitives drawn by the blocks, then the registers of the setup tag */
+    u32 count;
+    ShapeRestore *restore;
     u32 total; /* tells whether the packet changes the GS state, then the number of shapes drawn so far */
     u32 primFog;
     s32 qwc;
     s32 otIdx;
 
     (void)stackPad;
-    flags = draw->flags;
-    if (!(flags & SHAPE_DRAW_PATH3)) {
+    if (!(draw->flags & SHAPE_DRAW_PATH3)) {
         cursor = (u8 *)(((uptr)draw->packet + 0xF) & ~(uptr)0xF);
     } else {
         cursor = (u8 *)op_spr_alloc(SHAPE_SCRATCH_SIZE);
-        flags = draw->flags;
     }
 
     {
@@ -3000,102 +2995,102 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
         ModelClipData *clipBounds;
         attrOffset = shape->attrOffset;
         submitted = stats->submittedShapes;
-        stream.attrs = (u8 *)shape + attrOffset;
+        attrs = (u8 *)shape + attrOffset;
         clipBounds = &g_OpClipBounds;
         newSubmitted = submitted + shapeCount;
-        hdr = (ShapeChainHeader *)cursor;
+        hdr = (ShapeHead *)cursor;
         stats->submittedShapes = newSubmitted;
         vertices = shape->vertices;
         OP_VU0_LOAD_CLIP_BOUNDS(clipBounds);
     }
 
-    cursor += offsetof(ShapeChainHeader, body.draw) + sizeof(ShapeGifTag);
-    shapeFlags = shape->flags;
+    cursor += sizeof(ShapeHead);
     /* room for TEST and ZBUF in front of the primitives */
-    total = flags & (SHAPE_DRAW_ALPHA_ONLY | SHAPE_DRAW_Z_WRITE);
+    total = draw->flags & (SHAPE_DRAW_ALPHA_ONLY | SHAPE_DRAW_Z_WRITE);
     if (total) {
         cursor += 2 * sizeof(GsAdPacket);
     }
 
     /* the blocks write the corners at cursor, move it on, and count what they did not drop */
-    if (!(shapeFlags & SHAPE_QUADS)) {
-        if (!(flags & SHAPE_DRAW_FOG)) {
+    if (!(shape->flags & SHAPE_QUADS)) {
+        if (!(draw->flags & SHAPE_DRAW_FOG)) {
             if (draw->secondMatrix == 0) {
-                OP_SHAPE_TRANSFORM_SPRITE(shape, draw, vertices, stream.attrs, cursor, drawn.count);
+                OP_SHAPE_TRANSFORM_SPRITE(shape, draw, vertices, attrs, cursor, num);
             } else {
-                OP_SHAPE_TRANSFORM_SPRITE_DUAL(shape, draw, vertices, stream.attrs, cursor, drawn.count);
+                OP_SHAPE_TRANSFORM_SPRITE_DUAL(shape, draw, vertices, attrs, cursor, num);
             }
         } else {
-            OP_SHAPE_TRANSFORM_SPRITE_FOG(shape, draw, vertices, stream.attrs, cursor, drawn.count);
+            OP_SHAPE_TRANSFORM_SPRITE_FOG(shape, draw, vertices, attrs, cursor, num);
         }
     } else {
-        if (!(flags & SHAPE_DRAW_FOG)) {
+        if (!(draw->flags & SHAPE_DRAW_FOG)) {
             if (draw->secondMatrix == 0) {
-                OP_SHAPE_TRANSFORM_QUAD(shape, draw, vertices, stream.attrs, cursor, drawn.count);
+                OP_SHAPE_TRANSFORM_QUAD(shape, draw, vertices, attrs, cursor, num);
             } else {
-                OP_SHAPE_TRANSFORM_QUAD_DUAL(shape, draw, vertices, stream.attrs, cursor, drawn.count);
+                OP_SHAPE_TRANSFORM_QUAD_DUAL(shape, draw, vertices, attrs, cursor, num);
             }
         } else {
-            OP_SHAPE_TRANSFORM_QUAD_FOG(shape, draw, vertices, stream.attrs, cursor, drawn.count);
+            OP_SHAPE_TRANSFORM_QUAD_FOG(shape, draw, vertices, attrs, cursor, num);
         }
     }
-    __asm__("" : "+r"(flags), "+r"(shapeFlags)); /* DEBT(ORDER): recompute flag tests after VU0 loop */
 
     {
-        stream.count = drawn.count;
-        total = g_OpDrawStats.drawnShapes + stream.count;
+        count = num;
+        total = g_OpDrawStats.drawnShapes + count;
         g_OpDrawStats.drawnShapes = total;
-        primFog = (flags & SHAPE_DRAW_FOG_VALUE) ? GS_PRIM_FOG : 0;
-        if (stream.count != 0) {
-            if (flags & (SHAPE_DRAW_ALPHA_ONLY | SHAPE_DRAW_Z_WRITE)) {
+        primFog = (draw->flags & SHAPE_DRAW_FOG_VALUE) ? GS_PRIM_FOG : 0;
+        if (count != 0) {
+            if (draw->flags & (SHAPE_DRAW_ALPHA_ONLY | SHAPE_DRAW_Z_WRITE)) {
                 GsEnvPacket *env = &g_GsEnvInitPacket;
+                ShapeStateHead *head = (ShapeStateHead *)hdr;
 
-                drawn.restore = (ShapeRestore *)cursor;
-                hdr->setup.control = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 3);
-                hdr->setup.registers = GIF_REGS_AD(2) << 4 | GS_REG_CLAMP_1;
-                hdr->clamp[0] = GS_CLAMP_EDGE;
-                hdr->body.override.test.reg = GS_REG_TEST_1;
-                if (flags & SHAPE_DRAW_ALPHA_ONLY) {
-                    hdr->body.override.test.data = GS_TEST_ALPHA_ONLY;
+                restore = (ShapeRestore *)cursor;
+                num = 3; /* DEBT(FAKE): the variable of the count is set again so that the copy `count` stays; that it holds the number of registers of the tag is a guess */
+                head->setup.control = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, num);
+                head->setup.registers = GIF_REGS_AD(2) << 4 | GS_REG_CLAMP_1;
+                head->clamp[0] = GS_CLAMP_EDGE;
+                head->test.reg = GS_REG_TEST_1;
+                if (draw->flags & SHAPE_DRAW_ALPHA_ONLY) {
+                    head->test.data = GS_TEST_ALPHA_ONLY;
                 } else {
-                    hdr->body.override.test.data = env->test.ad.data;
+                    head->test.data = gsEnvData(&env->test);
                 }
-                hdr->body.override.zbuf.reg = GS_REG_ZBUF_1;
-                if (flags & SHAPE_DRAW_Z_WRITE) {
-                    hdr->body.override.zbuf.data = env->zbuf.ad.data & ~GS_ZBUF_ZMSK;
+                head->zbuf.reg = GS_REG_ZBUF_1;
+                if (draw->flags & SHAPE_DRAW_Z_WRITE) {
+                    head->zbuf.data = gsEnvData(&env->zbuf) & ~GS_ZBUF_ZMSK;
                 } else {
-                    hdr->body.override.zbuf.data = env->zbuf.ad.data;
-                }
-
-                if (shapeFlags & SHAPE_QUADS) {
-                    hdr->body.override.draw.registers = SHAPE_REGS_QUAD;
-                    hdr->body.override.draw.control = SCE_GIF_SET_TAG((u16)stream.count, 0, 1, primFog | SHAPE_QUAD, 0, 14);
-                } else {
-                    hdr->body.override.draw.registers = SHAPE_REGS_SPRITE;
-                    hdr->body.override.draw.control = SCE_GIF_SET_TAG((u16)stream.count, 0, 1, primFog | SHAPE_SPRITE, 0, 7);
+                    head->zbuf.data = gsEnvData(&env->zbuf);
                 }
 
-                drawn.restore->setup.control = MODEL_AD_TAG(2);
-                drawn.restore->test = gsEnvQuad(&env->test);
-                drawn.restore->setup.registers = GIF_REGS_AD(2);
-                drawn.restore->zbuf = gsEnvQuad(&env->zbuf);
+                if (shape->flags & SHAPE_QUADS) {
+                    head->draw.registers = SHAPE_REGS_QUAD;
+                    head->draw.control = SCE_GIF_SET_TAG((u16)count, 0, 1, primFog | SHAPE_QUAD, 0, 14);
+                } else {
+                    head->draw.registers = SHAPE_REGS_SPRITE;
+                    head->draw.control = SCE_GIF_SET_TAG((u16)count, 0, 1, primFog | SHAPE_SPRITE, 0, 7);
+                }
+
+                restore->setup.control = MODEL_AD_TAG(2);
+                restore->test = gsEnvQuad(&env->test);
+                restore->setup.registers = GIF_REGS_AD(2);
+                restore->zbuf = gsEnvQuad(&env->zbuf);
                 cursor += sizeof(ShapeRestore);
             } else {
-                hdr->setup.control = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
+                num = 1; /* DEBT(FAKE): as num = 3 above */
+                hdr->setup.control = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, num);
                 hdr->setup.registers = GS_REG_CLAMP_1;
                 hdr->clamp[0] = GS_CLAMP_EDGE;
-                if (shapeFlags & SHAPE_QUADS) {
-                    hdr->body.draw.control = SCE_GIF_SET_TAG((u16)stream.count, 1, 1, primFog | SHAPE_QUAD, 0, 14);
-                    hdr->body.draw.registers = SHAPE_REGS_QUAD;
+                if (shape->flags & SHAPE_QUADS) {
+                    hdr->draw.control = SCE_GIF_SET_TAG((u16)count, 1, 1, primFog | SHAPE_QUAD, 0, 14);
+                    hdr->draw.registers = SHAPE_REGS_QUAD;
                 } else {
-                    hdr->body.draw.control = SCE_GIF_SET_TAG((u16)stream.count, 1, 1, primFog | SHAPE_SPRITE, 0, 7);
-                    hdr->body.draw.registers = SHAPE_REGS_SPRITE;
+                    hdr->draw.control = SCE_GIF_SET_TAG((u16)count, 1, 1, primFog | SHAPE_SPRITE, 0, 7);
+                    hdr->draw.registers = SHAPE_REGS_SPRITE;
                 }
             }
-            __asm__("" :  : "r"(stream.count), "r"(primFog)); /* DEBT(ORDER): keeps the count in a register of its own, else it stays in the one of drawn */
 
             qwc = (s32)(cursor - (u8 *)hdr) / 16;
-            if (flags & SHAPE_DRAW_PATH3) {
+            if (draw->flags & SHAPE_DRAW_PATH3) {
                 hdr->dma = (s32)DMA_TAG_END(0) + (qwc - 1); /* the tag itself does not count */
                 op_gif_dma_wait();
                 sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(hdr));
@@ -3104,7 +3099,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
                 return draw->packet;
             }
 
-            if (flags & SHAPE_DRAW_MAIN_OT) {
+            if (draw->flags & SHAPE_DRAW_MAIN_OT) {
                 otIdx = draw->params.otIndex;
                 if (otIdx < 0) {
                     otIdx = 0;
@@ -3125,7 +3120,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
                 return cursor;
             }
         } else {
-            if (flags & SHAPE_DRAW_PATH3) {
+            if (draw->flags & SHAPE_DRAW_PATH3) {
                 op_spr_free(SHAPE_SCRATCH_SIZE);
             }
             return cursor;

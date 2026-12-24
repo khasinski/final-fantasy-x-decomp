@@ -46,7 +46,10 @@
 
 /* INLINE_ASM: 2-vertex sprite loop (single matrix, no fog). Evidence: vnop padding for VU0 pipeline hazards; COP2
  * macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder with hand-filled delay
- * slots; trapping add/addi arithmetic. */
+ * slots; trapping add/addi arithmetic.
+ * No "memory" clobber although the block writes the packet: op_shape_draw keeps draw->flags and shape->flags in registers
+ * across it (gcse; the original does not load them again behind the loops). It must not be used where C keeps a value of
+ * the written packet across the block. */
 #define OP_SHAPE_TRANSFORM_SPRITE(shape, draw, verts, attrs, pkt, drawn) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -188,11 +191,12 @@
         ".set reorder\n\t" \
         : "+r"(pkt), "=&r"(drawn), "+r"(verts), "+r"(attrs) \
         : "r"(shape), "r"(draw) \
-        : "$2", "$3", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15")
 
 /* INLINE_ASM: 2-vertex sprite loop (dual matrix, no fog). Evidence: vnop padding for VU0 pipeline hazards; COP2
  * macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder with hand-filled delay
- * slots; trapping add/addi arithmetic. */
+ * slots; trapping add/addi arithmetic.
+ * No "memory" clobber although the block writes the packet, see OP_SHAPE_TRANSFORM_SPRITE. */
 #define OP_SHAPE_TRANSFORM_SPRITE_DUAL(shape, draw, verts, attrs, pkt, drawn) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -354,11 +358,12 @@
         ".set reorder\n\t" \
         : "+r"(pkt), "=&r"(drawn), "+r"(verts), "+r"(attrs) \
         : "r"(shape), "r"(draw) \
-        : "$2", "$3", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15")
 
 /* INLINE_ASM: 2-vertex sprite loop (dual matrix + fog/z-offset). Evidence: vnop padding for VU0 pipeline hazards;
  * COP2 macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder with hand-filled
- * delay slots; trapping add/addi arithmetic; explicit nop padding. */
+ * delay slots; trapping add/addi arithmetic; explicit nop padding.
+ * No "memory" clobber although the block writes the packet, see OP_SHAPE_TRANSFORM_SPRITE. */
 #define OP_SHAPE_TRANSFORM_SPRITE_FOG(shape, draw, verts, attrs, pkt, drawn) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -547,11 +552,12 @@
         ".set reorder\n\t" \
         : "+r"(pkt), "=&r"(drawn), "+r"(verts), "+r"(attrs) \
         : "r"(shape), "r"(draw) \
-        : "$2", "$3", "$4", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$4", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15")
 
 /* INLINE_ASM: 4-vertex quad loop (single matrix, no fog). Evidence: vnop padding for VU0 pipeline hazards; COP2
  * macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder with hand-filled delay
- * slots; trapping add/addi arithmetic. */
+ * slots; trapping add/addi arithmetic.
+ * No "memory" clobber although the block writes the packet, see OP_SHAPE_TRANSFORM_SPRITE. */
 #define OP_SHAPE_TRANSFORM_QUAD(shape, draw, verts, attrs, pkt, drawn) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -755,11 +761,12 @@
         ".set reorder\n\t" \
         : "+r"(pkt), "=&r"(drawn), "+r"(verts), "+r"(attrs) \
         : "r"(shape), "r"(draw) \
-        : "$2", "$3", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15")
 
 /* INLINE_ASM: 4-vertex quad loop (dual matrix, no fog). Evidence: vnop padding for VU0 pipeline hazards; COP2
  * macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder with hand-filled delay
- * slots; trapping add/addi arithmetic. */
+ * slots; trapping add/addi arithmetic.
+ * No "memory" clobber although the block writes the packet, see OP_SHAPE_TRANSFORM_SPRITE. */
 #define OP_SHAPE_TRANSFORM_QUAD_DUAL(shape, draw, verts, attrs, pkt, drawn) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -998,11 +1005,12 @@
         ".set reorder\n\t" \
         : "+r"(pkt), "=&r"(drawn), "+r"(verts), "+r"(attrs) \
         : "r"(shape), "r"(draw) \
-        : "$2", "$3", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15")
 
 /* INLINE_ASM: 4-vertex quad loop (dual matrix + fog/z-offset). Evidence: vnop padding for VU0 pipeline hazards; COP2
  * macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions; .set noreorder with hand-filled delay
- * slots; trapping add/addi arithmetic; explicit nop padding. */
+ * slots; trapping add/addi arithmetic; explicit nop padding.
+ * No "memory" clobber although the block writes the packet, see OP_SHAPE_TRANSFORM_SPRITE. */
 #define OP_SHAPE_TRANSFORM_QUAD_FOG(shape, draw, verts, attrs, pkt, drawn) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -1272,7 +1280,7 @@
         ".set reorder\n\t" \
         : "+r"(pkt), "=&r"(drawn), "+r"(verts), "+r"(attrs) \
         : "r"(shape), "r"(draw) \
-        : "$2", "$3", "$4", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$4", "$6", "$8", "$10", "$11", "$12", "$13", "$14", "$15")
 
 #else /* C versions */
 
