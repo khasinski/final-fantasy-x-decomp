@@ -150,7 +150,7 @@ extern BattleEffectTables g_BtlEffectTables;
 extern BattleStatusEffect g_StatusTable2[16 + 1]; /* includes terminator */
 extern BattleRewards btlgetdata;
 extern BattleRewards btlgetdata_mes;
-extern int g_TkMenuHddCopyTaskActive;
+extern volatile int g_TkMenuHddCopyTaskActive; /* DEBT(VOLATILE): set by another menu task, not by an interrupt; the only evidence is the code of TkMenuCtrlHdd */
 extern int g_SqsPlayMode;
 extern int g_SqsDebugFlags;
 extern volatile int g_SqsStandbyCounts[2]; /* requests sent and done; the SIF RPC end callback (interrupt) advances it */

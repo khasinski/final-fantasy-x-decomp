@@ -95,7 +95,7 @@ int rainbow_scene_init(void)
         P8PppMgr *mgr = &g_particle_mgr;
         int chr = 0;
 
-        mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
+        mgr->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
         particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
         effect_target_get_yaw(-1);
 

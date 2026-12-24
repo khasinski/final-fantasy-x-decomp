@@ -1,22 +1,12 @@
 #include "p8_particle_setup.h"
 #include "particle_runtime.h"
-#include "common.h"
-
+#include "p6_node.h"
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x1B];
-    u8 b1B;
-} Ovl908;
-
-typedef struct {
-    void *p00;
-    void *p04;
-} Arg8_09316_2da0;
 
 extern T6_PrOps g_particle_prop_ops;
 extern u8 g_task_tag[];
-extern Ovl908 g_scene_root;
+extern EgoNode g_scene_root;
 extern u8 g_effect_root[];
 extern u8 g_scene_task[];
 extern void *g_packet_buf_start;
@@ -29,12 +19,15 @@ extern u8 g_ground_omd_buf[];
 
 extern void ego_targets_init_battle(void);
 extern void ego_effect_start_task(void *);
-extern void EgoCtrl_init(Arg8_09316_2da0 *);
+extern void EgoCtrl_init(void *);
 extern void EgoTaskTag_init(Arg4 *);
 
 int leaping_swing_init(void)
 {
-    Arg8_09316_2da0 a0;
+    struct {
+        void *p00;
+        void *p04;
+    } a0;
     Arg4 a1;
     u8 *p;
 

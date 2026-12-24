@@ -12,16 +12,16 @@ void blitz_ace_ball_shot_update(void)
     BlitzAceWork *w = g_scene_work;
     float t;
 
-    if (w->ballFrames > 0) {
+    if (w->pathFrames > 0) {
         blitz_ace_ball_shot_sparks_emit();
-        w->ballFrames -= 1;
-        t = (float)w->ballFrames / 12.0f;
+        w->pathFrames -= 1;
+        t = (float)w->pathFrames / 12.0f;
     } else {
         t = 1.0f;
     }
     lerp_vec(&w->ballPosition, w->pathStart.f, w->pathEnd.f, t);
 
-    if (w->ballFrames == 0) {
+    if (w->pathFrames == 0) {
         s32 idx;
         P8PObj *hit;
         ColorTrack *f;
@@ -47,6 +47,6 @@ void blitz_ace_ball_shot_update(void)
         f->fix = 0;
         effect_color_flash_start(f, 0x14);
         effect_target_set_visible(1, 0);
-        w->ballFrames -= 1;
+        w->pathFrames -= 1;
     }
 }

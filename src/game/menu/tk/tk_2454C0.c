@@ -11,7 +11,6 @@
 #include "ffx/menu_draw.h"
 
 u64 TOGetGsRegWord(void);
-void TkMenuDrawScissorRect(int x, int y, int w, int h);
 GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *q, int x, int y, int id, int w, int flag);
 GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *q, int x, int y, int id, int w, int flag);
 GsAdPacket *MenuDraw_BarV(GsAdPacket *q, int w, TkSpr *spr, int x, int y);
@@ -71,10 +70,8 @@ void TkMenuDrawEnv(void)
     g_TkMenuPacketPtr = q;
 }
 
-void TkMenuDrawSp3StretchD(TkSpr *spr, int x, int y, int h);
 void TkMenuDrawSp3AUR(int x, int y, int id, int alpha);
 void TkMenuDrawSp3A(int x, int y, int id, int alpha);
-void TkMenuDrawSp3(int x, int y, int id);
 int TkMenuGetFrameCount(void);
 
 void TkMenuDrawScrollBar(int x, int y, int h, int top, int page, int total)

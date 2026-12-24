@@ -11,7 +11,7 @@ void blitz_ace_ball_shot_init(void)
     float position[4];
     float rotation[4];
     float offset[4];
-    BlitzAceUwWork *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     P8PObj *trail;
 
     particle_mgr_free(&g_particle_mgr, &w->particles[5]);

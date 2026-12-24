@@ -6,6 +6,7 @@ typedef Vec4 Mat4[4] __attribute__((aligned(16)));
 
 #include "../../types/OvlDraw70.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 
 extern void *g_reaper_mdc;
 extern void *g_model_draw_work_buf;
@@ -39,7 +40,7 @@ void death_fury_draw_glow_model(float alpha) {
     Mat4 scale_mtx;
     void *res;
 
-    res = op_oef2_a_get(g_effect_oef2, 2, 5);
+    res = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 5);
     sceVu0UnitMatrix(ref_mtx);
     sceVu0UnitMatrix(ident_mtx);
     ref_mtx[0][0] = 0.0010000001f;

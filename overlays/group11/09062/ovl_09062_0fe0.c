@@ -1,24 +1,6 @@
-#include "particle_projectile.h"
-
+#include "scene.h"
 #include "ovl_resident.h"
-typedef struct {
-    float rot[4];
-    float vel[4];
-    ParticleProjectile *obj;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    int w3C;
-    int w40;
-    u8 pad44[0x0C];
-} Ovl09062Slot50;
 
-extern CoinEffect *g_coins;
-extern Ovl09062Slot50 *g_bouncing_coins;
-extern P8PppMgr g_particle_mgr[];
 extern u8 g_coin_hit_sound_seq[];
 extern u8 g_effect_oef2_data[];
 extern u8 g_coin_hit_sound_cmds[];
@@ -34,7 +16,7 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
     float vec[4];
     CoinEffect *base;
     P8PObj *sub;
-    Ovl09062Slot50 *s;
+    BouncingCoin *s;
     float ang;
 
     base = &g_coins[obj->index];
@@ -46,7 +28,7 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
         } else {
             cb = 0;
         }
-        particle_mgr_start(g_particle_mgr, sub, 7, 0, 0, cb, base->impactScale);
+        particle_mgr_start(&g_particle_mgr, sub, 7, 0, 0, cb, base->impactScale);
     }
     sceVu0CopyVector(sub->trans.f, obj->target);
     ang = obj->object.rot.v.y + 3.1415927f;
@@ -62,10 +44,10 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
     }
 
     s = &g_bouncing_coins[obj->index];
-    s->rot[0] = op_random(0.8f);
-    s->rot[1] = op_random(0.8f);
-    s->rot[2] = op_random(0.8f);
-    s->rot[3] = 0.0f;
+    s->spin[0] = op_random(0.8f);
+    s->spin[1] = op_random(0.8f);
+    s->spin[2] = op_random(0.8f);
+    s->spin[3] = 0.0f;
 
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixY(mat, mat, op_random(3.1415927f));
@@ -75,18 +57,18 @@ void spare_change_coin_hit_cb(ParticleProjectile *obj)
     vec[3] = 1.0f;
     sceVu0ApplyMatrix(vec, mat, vec);
 
-    s->vel[0] = vec[0];
-    s->vel[1] = -op_random_p(1.8f);
-    s->vel[2] = vec[2];
-    s->vel[3] = 0.0f;
+    s->velocity[0] = vec[0];
+    s->velocity[1] = -op_random_p(1.8f);
+    s->velocity[2] = vec[2];
+    s->velocity[3] = 0.0f;
 
-    s->obj = obj;
-    s->f24 = 0.0f;
-    s->f28 = 0.15f;
-    s->f2C = effect_target_get_ground_y(0) - 1.0f;
-    s->f30 = 0.95f;
-    s->f34 = 0.6f;
-    s->f38 = op_random_p(1.0f);
-    s->w3C = 20;
-    s->w40 = 0;
+    s->flight = obj;
+    s->accY = 0.0f;
+    s->gravity = 0.15f;
+    s->floorY = effect_target_get_ground_y(0) - 1.0f;
+    s->drag = 0.95f;
+    s->bounce = 0.6f;
+    s->jitter = op_random_p(1.0f);
+    s->fadeFrames = 20;
+    s->state = 0;
 }

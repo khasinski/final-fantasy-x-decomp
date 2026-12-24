@@ -2,6 +2,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vector_ops.h"
+#include "p8_math.h"
 
 extern u8 g_hit_sound_cmds[];
 extern P8Targets g_targets;
@@ -31,7 +32,6 @@ void wakizashi_waves_launch(void)
         float distance;
         int mode;
         float scale;
-        float yaw;
         P8PObj *hit;
         P8SoundSequence *sound;
 
@@ -70,13 +70,7 @@ void wakizashi_waves_launch(void)
         hit->param.chr = effect_target_get_chr_id(i);
         copy_vec(&hit->trans, &targetPos);
 
-        yaw = wave->object.rot.v.y + 3.1415927f;
-        if (yaw > 3.1415927f) {
-            yaw -= 6.2831855f;
-        } else if (yaw < -3.1415927f) {
-            yaw += 6.2831855f;
-        }
-        hit->rot.v.y = yaw;
+        hit->rot.v.y = wrapped_angle(wave->object.rot.v.y + 3.1415927f);
 
         sound = &scene->hitSounds[i].sound;
         effect_sound_seq_init(sound, g_effect_oef2_data, g_hit_sound_cmds);

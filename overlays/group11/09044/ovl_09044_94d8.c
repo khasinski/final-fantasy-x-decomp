@@ -2,94 +2,13 @@
 #include "ffx/dma_channel.h"
 #include "ffx/types.h"
 #include "opus_subdiv.h"
+#include "orbit_particles.h"
+#include "opus_draw_packet.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "ovl_globals.h"
 
-typedef unsigned long u_long64;
-
 typedef union { u_long128 q; float v[4]; } OrbitPoint;
-
-typedef struct F7Particle {
-    u16 h00;
-    u8 b02;
-    u8 pad03[5];
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
-    float f18;
-    s16 h1C;
-    s16 h1E;
-    u_long128 v20;
-} F7Particle; /* size 0x30 */
-
-typedef struct F7Pool {
-    u32 count;
-    u32 cur_idx;
-    u8 pad08[8];
-    F7Particle ents[1];
-} F7Pool;
-
-typedef struct F7SetupPkt {
-    u_long64 dma_lo;
-    u_long64 dma_hi;
-    u_long64 gif_lo;
-    u_long64 gif_hi;
-    u32 alpha_lo;
-    u32 alpha_hi;
-    u_long64 alpha_reg;
-    u_long128 reg30;
-    u_long64 test_val;
-    u_long64 test_reg;
-} F7SetupPkt;
-
-typedef struct F7VertPkt {
-    union {
-        u_long128 q;
-        struct {
-            u8 pad[12];
-            u8 a;
-            u8 pad2[3];
-        } b;
-    } rgba;
-    struct {
-        u32 xyz[3];
-        u32 pad;
-    } xyz2;
-} F7VertPkt; /* size 0x20 */
-
-typedef union {
-    u8 *p;
-    u32 u;
-} F7Ptr; /* DEBT(TYPE): alias-set-0 union keeps pkt_cur/start from reordering past *(u32 *)start |= 0x8000 and pool->count */
-
-typedef struct F7Buf {
-    union {
-        F7SetupPkt setup;
-        u8 bank[2][0x800];
-        u8 data[0x1020];
-    } pkt;
-    u32 u1020;
-    u32 total_verts;
-    u32 u1028;
-    u32 u102C;
-    u32 buf_idx;
-    u32 u1034;
-    u32 u1038;
-    u32 u103C;
-    F7Ptr pkt_start;
-    F7Ptr pkt_cur;
-    F7Ptr last_giftag;
-    u8 pad104C[0xB4];
-    union {
-        u_long128 q;
-        struct {
-            u_long64 lo;
-            u_long64 hi;
-        } u64;
-    } tag0;
-} F7Buf;
 
 extern u_long128 g_GsEnvInitPacket[];
 extern u32 g_OpDrawStats[];
@@ -109,28 +28,29 @@ wait:
     }
 }
 
-void opus_orbit_particles_draw(F7Pool *pool, OpusSubdivMesh *emit, ScriptSub *sub, ScriptSub *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
+void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, ScriptSub *sub, ScriptSub *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
 {
-    F7Buf *buf;
+    /* DEBT(TYPE): The cursor union preserves the order of packet stores and the pool count load. */
+    OpusDrawScratch *buf;
     /* DEBT(REG): Keep the packet byte length and DMA tag word in a2 across both flushes. */
     register s32 diff __asm__("$6");
     /* DEBT(REG): Load pkt_cur into v0 before subtracting start. */
     register u8 *cur __asm__("$2");
-    F7Particle *pt;
+    OpusOrbitParticle *pt;
     s32 i;
     u32 nvert;
     u8 *start;
 
-    buf = (F7Buf *)op_spr_alloc(0x1300);
+    buf = (OpusDrawScratch *)op_spr_alloc(0x1300);
     {
-        F7SetupPkt *setup = &buf->pkt.setup;
-        setup->dma_lo = 0x70000004ULL;
-        setup->dma_hi = 0;
-        setup->gif_lo = 0x3000000000008001ULL;
-        setup->gif_hi = 0xEEEEEEEEULL;
-        setup->alpha_lo = sub->data.draw.mode.alpha.low;
-        setup->alpha_hi = sub->data.draw.mode.alpha.high;
-        setup->alpha_reg = 0x42ULL;
+        OpusOrbitSetup *setup = &buf->pkt.orbit;
+        setup->base.dma_lo = 0x70000004ULL;
+        setup->base.dma_hi = 0;
+        setup->base.gif_lo = 0x3000000000008001ULL;
+        setup->base.gif_hi = 0xEEEEEEEEULL;
+        setup->base.alpha_lo = sub->data.draw.mode.alpha.low;
+        setup->base.alpha_hi = sub->data.draw.mode.alpha.high;
+        setup->base.alpha_reg = 0x42ULL;
         setup->reg30 = g_GsEnvInitPacket[3];
         setup->test_val = 0x3000DULL;
         setup->test_reg = 0x47ULL;
@@ -141,8 +61,8 @@ void opus_orbit_particles_draw(F7Pool *pool, OpusSubdivMesh *emit, ScriptSub *su
 
     {
         void *v90p = node_arg->pos;
-        buf->tag0.u64.lo = 0x2024400000000001ULL;
-        buf->tag0.u64.hi = 0x41ULL;
+        buf->tags.tag0.u64.lo = 0x2024400000000001ULL;
+        buf->tags.tag0.u64.hi = 0x41ULL;
 
         OVL_LOAD_MATRICES(mtx1_arg, mtx2_arg, v90p);
     }
@@ -155,25 +75,25 @@ void opus_orbit_particles_draw(F7Pool *pool, OpusSubdivMesh *emit, ScriptSub *su
             if (e->b09 != 0) {
                 acc += (s32)sub->params[0].w;
                 while (acc > 0) {
-                    F7Particle *p_base = pool->ents;
+                    OpusOrbitParticle *p_base = pool->particles;
                     float r;
-                    u32 idx = pool->cur_idx % pool->count;
+                    u32 idx = pool->head % pool->count;
 
-                    pt = (F7Particle *)((u8 *)p_base + idx * 48);
+                    pt = &p_base[idx];
                     pt->f10 = e->center[0] + op_random(2.0f);
-                    pt->f14 = sub->params[1].xyz[0] * (1.0f / 256.0f);
-                    pt->f18 = sub->params[1].xyz[1] * (1.0f / 4096.0f);
+                    pt->velocityX = sub->params[1].xyz[0] * (1.0f / 256.0f);
+                    pt->accelerationX = sub->params[1].xyz[1] * (1.0f / 4096.0f);
                     r = op_deg_get(&pt->f08, ((OrbitPoint *)node_arg->pos)->v[1], ((OrbitPoint *)node_arg->pos)->v[2], e->center[1], e->center[2]);
                     pt->f08 = (node_arg->params[0].xyz[0] - node_arg->params[0].xyz[1]) + op_random(2.0f);
-                    pt->f0C = (sub->params[1].xyz[2] + op_random(sub->params[1].xyz[2] * (1.0f / 64.0f))) * (1.0f / 256.0f);
+                    pt->radiusStep = (sub->params[1].xyz[2] + op_random(sub->params[1].xyz[2] * (1.0f / 64.0f))) * (1.0f / 256.0f);
                     pt->h1C = (s16)(s32)r;
-                    pt->h1E = (s16)((float)(s16)(s32)(sub->params[0].xyz[0] + op_random(sub->params[0].xyz[1])) * (1.0f / 256.0f));
+                    pt->angleStep = (s16)((float)(s16)(s32)(sub->params[0].xyz[0] + op_random(sub->params[0].xyz[1])) * (1.0f / 256.0f));
                     pt->v20 = ((OrbitPoint *)node_arg->pos)->q;
                     /* DEBT(ORDER): Finish copying v20 before loading sub->params[1].w and decrementing acc. */
                     __asm__("" : : : "memory");
                     acc -= 256;
-                    pool->cur_idx++;
-                    pt->h00 = (u16)(s32)sub->params[1].w;
+                    pool->head++;
+                    pt->frames = (u16)(s32)sub->params[1].w;
                 }
             }
         }
@@ -182,32 +102,32 @@ void opus_orbit_particles_draw(F7Pool *pool, OpusSubdivMesh *emit, ScriptSub *su
     OVL_ZERO_2(buf, 0x1020, 0x1030);
 
     i = 0;
-    buf->pkt_start.p = (u8 *)&buf->pkt.setup.gif_lo;
-    pt = pool->ents;
-    buf->pkt_cur.p = (u8 *)&buf->pkt.setup.gif_lo;
+    buf->pkt_start.p = (u8 *)&buf->pkt.orbit.base.gif_lo;
+    pt = pool->particles;
+    buf->pkt_cur.p = (u8 *)&buf->pkt.orbit.base.gif_lo;
     nvert = 0;
 
     if (pool->count != 0) {
         do {
-            if (pt->h00 != 0) {
+            if (pt->frames != 0) {
                 /* DEBT(REG): Keep the packet cursor in t1 across OVL_PUT_ORBIT_POINT. */
                 register u8 *pkt __asm__("$9");
 
                 if (flag == 0) {
-                    pt->f14 += pt->f18;
-                    pt->h00--;
-                    pt->f08 += pt->f0C;
-                    pt->f10 += pt->f14;
-                    pt->h1C += pt->h1E;
-                    if (pt->h00 >= 32) {
+                    pt->velocityX += pt->accelerationX;
+                    pt->frames--;
+                    pt->f08 += pt->radiusStep;
+                    pt->f10 += pt->velocityX;
+                    pt->h1C += pt->angleStep;
+                    if (pt->frames >= 32) {
                         pt->b02 = 128;
                     } else {
-                        pt->b02 = (pt->h00 * 128) / 32;
+                        pt->b02 = (pt->frames * 128) / 32;
                     }
                 }
 
                 OVL_PUT_ORBIT_POINT(pkt, pt, buf, eff_sin_t);
-                pkt += 0x20;
+                pkt += sizeof(OpusDrawPoint);
                 nvert++;
                 buf->pkt_cur.p = pkt;
                 /* DEBT(ORDER): Publish pkt_cur before the batch limit branch. */
@@ -242,7 +162,7 @@ void opus_orbit_particles_draw(F7Pool *pool, OpusSubdivMesh *emit, ScriptSub *su
             }
             {
                 /* DEBT(REG): Advance the particle pointer in t0 so i stays in t3. */
-                register F7Particle *next_p __asm__("$8") = pt + 1;
+                register OpusOrbitParticle *next_p __asm__("$8") = pt + 1;
                 /* DEBT(ORDER): Prevent CSE from folding next_p back into pt. */
                 __asm__("" : "+r"(next_p));
                 i++;

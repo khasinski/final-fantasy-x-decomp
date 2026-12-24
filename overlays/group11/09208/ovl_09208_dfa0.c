@@ -1,12 +1,7 @@
 struct Oef2Hdr;
-#include "ego_init.h"
+#define TARGET_GROUP_SPECIAL_CENTER
+#include "ego_objects.h"
 #include "p8_particle_setup.h"
-#include "../../particle_tracker.h"
-#include "../../model_light_fade.h"
-#include "../../color_transition.h"
-#include "../../blur_node.h"
-#include "../../particle_node_init.h"
-#include "../../effect_resource_nodes.h"
 #include "../../scene_controller_state.h"
 #include "ovl_resident.h"
 
@@ -18,19 +13,7 @@ typedef struct {
     s32 stateFrames; /* 0x2C */
     float position[4]; /* 0x30 */
     float savedVector[4]; /* 0x40 */
-} SceneController_09208;
-
-typedef struct {
-    EgoVec node;
-    float translation[4];
-    EgoStdMat *source;
-    u8 pad44[0x0C];
-} SceneTrans;
-
-typedef struct {
-    u8 pad00[0x16B0];
-    float position[4];
-} ScenePositionSource;
+} ThorsHammerMoveScene;
 
 typedef union {
     EgoVec position;
@@ -40,8 +23,8 @@ typedef union {
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_part_bone_1;
 extern s32 g_caster_part_bone_2;
-extern u8 g_main_arc_path_params[];
-extern u8 g_extra_arc_path_params[];
+extern ParticlePathTiming g_main_arc_path_params;
+extern ParticlePathTiming g_extra_arc_path_params;
 extern s32 g_caster_id;
 extern u8 g_target_ids;
 extern EgoVec g_root_pos;
@@ -57,7 +40,7 @@ extern ParticleNode g_extra_arcs;
 extern LinkedEffectNode g_arc_end_target;
 extern LinkedEffectNode g_arc_waypoint_target;
 extern ScenePositionEffect g_arc_trackers[2];
-extern ScenePositionSource g_target_group;
+extern TargetGroup g_target_group;
 extern EgoBoneMat g_caster_bone_mat;
 extern ModelLight g_bg_light;
 extern EgoVec g_target_center;
@@ -65,7 +48,7 @@ extern BlurNode g_screen_blur;
 extern ColorTransition g_screen_flash;
 extern EgoChr g_summoner_ego_chr;
 extern EgoChr g_caster_ego_chr;
-extern SceneTrans g_arc_points[2];
+extern SceneTranslation g_arc_points[2];
 extern EgoVec g_scene_vecs[9];
 extern EgoIVec g_scene_rots;
 extern EgoStdMat g_scene_mats[6];
@@ -82,118 +65,11 @@ extern s32 MsGetSummonerNum(s32);
 extern void sceVu0AddVector(void *, void *, void *);
 
 extern void thors_hammer_arcs_start(void *, void *, void *, void *, void *, void *);
-extern void EgoThLine_init(void *);
-extern void EgoThLine_free(void *);
-extern void EgoThLine_detach(void *);
-extern void EgoGrpPos_init(void *);
-extern void EgoThCst_init(void *);
-extern void EgoThCst_free(void *);
-extern void EgoThCst_detach(void *);
-extern void EgoThTgt_init(void *);
-extern void EgoThTgt_free(void *);
-extern void EgoThTgt_detach(void *);
-extern void EgdBlur2_init(void *);
-extern void EgdBlur2_free(void *);
-extern void EgdBlur2_detach(void *);
-extern void ego_color_scalar_fade_start(void *);
-extern void EgoFlash_init(void *);
-extern void EgoFlash_start_fade(void *);
-extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B13830(void *);
 extern void func_01B13DD8(void *);
 extern void func_01B13EE0(void *);
-extern void EgoBgVal_init(void *);
-extern void EgoBgVal_start_fade(void *);
-extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void EgoRtPos2_init(void *);
 extern void func_01B19000(void *);
 extern void func_01B190A8(void *);
-
-static __inline__ void call_bgval_init(ModelLight *obj, EgoNode *parent)
-{
-    struct { ModelLight *obj; EgoNode *parent; } m;
-    m.obj = obj;
-    m.parent = parent;
-    EgoBgVal_init(&m);
-}
-
-static __inline__ void call_bgval_start_fade(ModelLight *obj, s32 mode, float rate)
-{
-    struct { ModelLight *obj; s32 mode; float rate; } m;
-    m.obj = obj;
-    m.mode = mode;
-    m.rate = rate;
-    EgoBgVal_start_fade(&m);
-}
-
-static __inline__ void call_bgval_start_fade_thresh(ModelLight *obj, s32 mode, float rate, float thresh)
-{
-    struct { ModelLight *obj; s32 mode; float rate; float thresh; } m;
-    m.obj = obj;
-    m.mode = mode;
-    m.rate = rate;
-    m.thresh = thresh;
-    EgoBgVal_start_fade_with_threshold(&m);
-}
-
-static __inline__ void call_grp_pos_init(EgoVec *obj, EgoNode *parent, void *src)
-{
-    struct { EgoVec *obj; EgoNode *parent; void *src; } m;
-    m.obj = obj;
-    m.parent = parent;
-    m.src = src;
-    EgoGrpPos_init(&m);
-}
-
-static __inline__ void call_scene_trans_init(SceneTrans *obj, EgoNode *parent, EgoStdMat *source)
-{
-    struct { SceneTrans *obj; EgoNode *parent; EgoStdMat *source; } m;
-    m.obj = obj;
-    m.parent = parent;
-    m.source = source;
-    EgoRtPos2_init(&m);
-}
-
-static __inline__ void call_thtgt_init(LinkedEffectNode *node, EgoNode *parent, void *source, LinkedEffectNode *link)
-{
-    struct { LinkedEffectNode *node; EgoNode *parent; void *source; LinkedEffectNode *link; } m;
-    m.node = node;
-    m.parent = parent;
-    m.source = source;
-    m.link = link;
-    EgoThTgt_init(&m);
-}
-
-static __inline__ void call_thcst_init(ParticleNode *node, EgoNode *parent, LinkedEffectNode *p4C, SceneTrans *p44,
-                                       struct Pool *pool, void *p40, EgoBoneMat *p48)
-{
-    struct {
-        ParticleNode *node;
-        EgoNode *parent;
-        LinkedEffectNode *p4C;
-        SceneTrans *p44;
-        struct Pool *pool;
-        void *p40;
-        EgoBoneMat *p48;
-    } m;
-    m.node = node;
-    m.parent = parent;
-    m.p4C = p4C;
-    m.p44 = p44;
-    m.pool = pool;
-    m.p40 = p40;
-    m.p48 = p48;
-    EgoThCst_init(&m);
-}
-
-static __inline__ void call_thline_init(ParticleTracker *node, EgoNode *parent, ParticleNode *particle)
-{
-    struct { ParticleTracker *node; EgoNode *parent; ParticleNode *particle; } m;
-    m.node = node;
-    m.parent = parent;
-    m.particle = particle;
-    EgoThLine_init(&m);
-}
 
 static __inline__ void call_bone_pos(EgoChr *obj, s32 bone, float *pos)
 {
@@ -204,62 +80,8 @@ static __inline__ void call_bone_pos(EgoChr *obj, s32 bone, float *pos)
     func_01B13830(&m);
 }
 
-static __inline__ void call_flash_init(ColorTransition *obj, EgoNode *parent)
-{
-    struct { ColorTransition *obj; EgoNode *parent; } m;
-    m.obj = obj;
-    m.parent = parent;
-    EgoFlash_init(&m);
-}
-
-static __inline__ void call_flash_start_fade(ColorTransition *obj, float step, s32 reps)
-{
-    struct { ColorTransition *obj; float step; s32 reps; } m;
-    m.obj = obj;
-    m.step = step;
-    m.reps = reps;
-    EgoFlash_start_fade(&m);
-}
-
-static __inline__ void call_flash_start_fade_detach(ColorTransition *obj, float step, s32 reps)
-{
-    struct { ColorTransition *obj; float step; s32 reps; } m;
-    m.obj = obj;
-    m.step = step;
-    m.reps = reps;
-    EgoFlash_start_fade_and_detach(&m);
-}
-
-static __inline__ void call_blur_init(BlurNode *obj, EgoNode *parent, EgoVec *pos, EgoStdMat *transform)
-{
-    struct { BlurNode *obj; EgoNode *parent; EgoVec *pos; EgoStdMat *transform; } m;
-    m.obj = obj;
-    m.parent = parent;
-    m.pos = pos;
-    m.transform = transform;
-    EgdBlur2_init(&m);
-}
-
-static __inline__ void call_blur_fade_start(BlurNode *obj, s32 mode, float colorRate, float scalarRate)
-{
-    struct { BlurNode *obj; s32 mode; float colorRate; float scalarRate; } m;
-    m.obj = obj;
-    m.mode = mode;
-    m.colorRate = colorRate;
-    m.scalarRate = scalarRate;
-    ego_color_scalar_fade_start(&m);
-}
-
 static __inline__ void call_190a8(EgoStdMat *p) { EgoStdMat *m = p; func_01B190A8(&m); }
 static __inline__ void call_19000(EgoStdMat *p) { EgoStdMat *m = p; func_01B19000(&m); }
-static __inline__ void call_125c0(BlurNode *p) { BlurNode *m = p; EgdBlur2_detach(&m); }
-static __inline__ void call_11ff0(BlurNode *p) { BlurNode *m = p; EgdBlur2_free(&m); }
-static __inline__ void call_thline_detach(ParticleTracker *p) { ParticleTracker *m = p; EgoThLine_detach(&m); }
-static __inline__ void call_fd48(ParticleTracker *p) { ParticleTracker *m = p; EgoThLine_free(&m); }
-static __inline__ void call_11cb8(ParticleNode *p) { ParticleNode *m = p; EgoThCst_detach(&m); }
-static __inline__ void call_11ad0(ParticleNode *p) { ParticleNode *m = p; EgoThCst_free(&m); }
-static __inline__ void call_thtgt_detach(LinkedEffectNode *p) { LinkedEffectNode *m = p; EgoThTgt_detach(&m); }
-static __inline__ void call_11d90(LinkedEffectNode *p) { LinkedEffectNode *m = p; EgoThTgt_free(&m); }
 static __inline__ void call_13ee0(EgoChr *p) { EgoChr *m = p; func_01B13EE0(&m); }
 static __inline__ void call_13dd8(EgoChr *p) { EgoChr *m = p; func_01B13DD8(&m); }
 
@@ -282,8 +104,8 @@ void thors_hammer_scene_task(EgoTaskCall *arg)
     EgoVec *vectorNode1 = &g_scene_vecs[5];
     EgoVec *node91a0 = &g_scene_vecs[6];
     EgoVec *node9200 = &g_scene_vecs[8];
-    SceneTrans *translation0 = &g_arc_points[0];
-    SceneTrans *translation1 = &g_arc_points[1];
+    SceneTranslation *translation0 = &g_arc_points[0];
+    SceneTranslation *translation1 = &g_arc_points[1];
     ScenePositionEffect *positionEffect0 = &g_arc_trackers[0];
     ScenePositionEffect *positionEffect1 = &g_arc_trackers[1];
     EgoVec *node8c00 = &g_target_center;
@@ -302,27 +124,27 @@ void thors_hammer_scene_task(EgoTaskCall *arg)
     EgoChr *chr8ea0 = &g_caster_ego_chr;
     BlurNode *blur = &g_screen_blur;
     EgoIVec *rotation = &g_scene_rots;
-    ScenePositionSource *source7240 = &g_target_group;
-    u8 *path0 = g_main_arc_path_params;
-    u8 *path1 = g_extra_arc_path_params;
+    TargetGroup *source7240 = &g_target_group;
+    ParticlePathTiming *path0 = &g_main_arc_path_params;
+    ParticlePathTiming *path1 = &g_extra_arc_path_params;
     ModelLight *lighting = &g_bg_light;
     EgoChr *sceneCharacter = &g_summoner_ego_chr;
     ColorTransition *color = &g_screen_flash;
-    SceneController_09208 *object = arg->context;
+    ThorsHammerMoveScene *object = arg->context;
 
 dispatch:
     switch (object->state) {
     case 0: {
         float *position;
-        float *effectVector;
+        EgoFloat4 *effectVector;
         if (MsGetSummonerNum(g_caster_id) == 0xFF) {
             ego_chr_init(sceneCharacter, &g_scene_root, 1, 0);
         } else {
             ego_chr_init(sceneCharacter, &g_scene_root, MsGetSummonerNum(g_caster_id), 0);
         }
         position = object->position;
-        effectVector = source7240->position;
-        call_bgval_init(lighting, &g_effect_root);
+        effectVector = &source7240->center.v;
+        ego_bg_val_init(lighting, &g_effect_root);
         lighting->factors[3] = 0.3f;
         lighting->factors[2] = 0.3f;
         lighting->factors[1] = 0.3f;
@@ -330,7 +152,7 @@ dispatch:
         lighting->color[2] = 0.3f;
         lighting->color[1] = 0.3f;
         lighting->color[0] = 0.3f;
-        call_bgval_start_fade(lighting, 0, 0.02f);
+        ego_bg_val_start_fade(lighting, 0, 0.02f);
 
         {
             float adjusted[4];
@@ -349,32 +171,32 @@ dispatch:
             }
         }
 
-        call_grp_pos_init(node8c00, &g_scene_root, source7240);
+        ego_grp_pos_init(node8c00, &g_scene_root, source7240);
         ego_bone_mat_init(characterTransform, &g_scene_root, &g_root_pos, rotation, &g_ego_unit_scale);
         characterTransform->chr = chr8ea0->chr;
         characterTransform->bone = 114;
 
-        call_scene_trans_init(translation0, &g_scene_root, &characterTransform->base);
+        ego_rt_pos2_init(translation0, &g_scene_root, &characterTransform->base);
         translation0->translation[0] = -0.05f;
         translation0->translation[1] = 3.8f;
         translation0->translation[2] = -0.1f;
 
-        call_scene_trans_init(translation1, &g_scene_root, &characterTransform->base);
+        ego_rt_pos2_init(translation1, &g_scene_root, &characterTransform->base);
         translation1->translation[0] = -0.55f;
         translation1->translation[1] = 15.0f;
         translation1->translation[2] = -0.1f;
 
-        call_thtgt_init(linked0, &g_scene_root, node8c00, 0);
-        call_thtgt_init(linked1, &g_scene_root, translation1, linked0);
+        ego_th_tgt_init(linked0, &g_scene_root, node8c00, 0);
+        ego_th_tgt_init(linked1, &g_scene_root, &translation1->node, linked0);
 
         KeThResHd_Init(pool0, 1, 128);
         KeThResHd_Init(pool1, 4, 96);
 
-        call_thcst_init(particle0, &g_effect_root, linked1, translation0, pool0, path0, characterTransform);
-        call_thcst_init(particle1, &g_effect_root, linked1, translation0, pool1, path1, characterTransform);
+        ego_th_cst_init(particle0, &g_effect_root, linked1, &translation0->node, pool0, path0, characterTransform);
+        ego_th_cst_init(particle1, &g_effect_root, linked1, &translation0->node, pool1, path1, characterTransform);
 
-        call_thline_init(&positionEffect0->tracker, &g_effect_root, particle0);
-        call_thline_init(&positionEffect1->tracker, &g_effect_root, particle0);
+        ego_th_line_init(&positionEffect0->tracker, &g_effect_root, particle0);
+        ego_th_line_init(&positionEffect1->tracker, &g_effect_root, particle0);
 
         thors_hammer_arcs_start(&g_arcs_task, particle0, particle1, linked0, linked1, positionEffect0);
 
@@ -487,7 +309,7 @@ dispatch:
 
     case 32:
         if (object->stateFrames >= 9) {
-            call_flash_init(color, &g_effect_root);
+            ego_flash_init(color, &g_effect_root);
             color->current.b = 255.0f;
             color->current.a = 128.0f;
             color->current.g = 255.0f;
@@ -496,7 +318,7 @@ dispatch:
             color->target.g = 255.0f;
             color->target.r = 255.0f;
             color->target.a = 0.0f;
-            call_flash_start_fade(color, 1.0f / 24.0f, 1);
+            ego_flash_start_fade(color, 1.0f / 24.0f, 1);
 
             ego_vec_init(copiedPosition, &g_scene_root);
             sceVu0CopyVector(&copiedPosition->v, &translation0->node.v);
@@ -646,7 +468,7 @@ dispatch:
 
     case 62:
         if (object->stateFrames >= 8) {
-            call_blur_init(blur, &g_effect_root, vectorNode1, &g_root_mat);
+            ego_blur_init(blur, &g_effect_root, vectorNode1, &g_root_mat);
             blur->fade.currentColor[2] = 64.0f;
             blur->fade.currentColor[1] = 64.0f;
             blur->fade.currentColor[0] = 64.0f;
@@ -657,7 +479,7 @@ dispatch:
             blur->fade.targetColor[3] = 64.0f;
             blur->fade.currentScalar = 1.0f;
             blur->fade.targetScalar = 0.9f;
-            call_blur_fade_start(blur, 0, 1.0f / 29.0f, 1.0f / 29.0f);
+            ego_blur_start_fade(blur, 0, 1.0f / 29.0f, 1.0f / 29.0f);
             object->stateFrames = 0;
             object->state++;
         }
@@ -672,7 +494,7 @@ dispatch:
             color->target.g = 255.0f;
             color->target.r = 255.0f;
             color->target.a = 128.0f;
-            call_flash_start_fade_detach(color, 1.0f / 30.0f, 1);
+            ego_flash_start_fade_and_detach(color, 1.0f / 30.0f, 1);
             object->state++;
         }
         break;
@@ -680,7 +502,7 @@ dispatch:
     case 64:
         if (object->stateFrames >= 58) {
             MsSetChrPos(g_target_ids, object->position);
-            sceVu0CopyVector(source7240->position, object->savedVector);
+            sceVu0CopyVector(&source7240->center.v, object->savedVector);
             object->state = 70;
             goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -696,24 +518,24 @@ dispatch:
 
     case 71:
         if (object->stateFrames > 0) {
-            call_125c0(blur);
-            call_11ff0(blur);
+            ego_blur_detach(blur);
+            ego_blur_free(blur);
             ego_part_free(particleObject5);
             ego_part_stop(particleObject5);
             ego_part_free(particleObject3);
             ego_part_stop(particleObject3);
-            call_thline_detach(&positionEffect0->tracker);
-            call_fd48(&positionEffect0->tracker);
-            call_thline_detach(&positionEffect1->tracker);
-            call_fd48(&positionEffect1->tracker);
-            call_11cb8(particle0);
-            call_11ad0(particle0);
-            call_11cb8(particle1);
-            call_11ad0(particle1);
-            call_thtgt_detach(linked0);
-            call_11d90(linked0);
-            call_thtgt_detach(linked1);
-            call_11d90(linked1);
+            ego_th_line_detach(&positionEffect0->tracker);
+            ego_th_line_free(&positionEffect0->tracker);
+            ego_th_line_detach(&positionEffect1->tracker);
+            ego_th_line_free(&positionEffect1->tracker);
+            ego_th_cst_detach(particle0);
+            ego_th_cst_free(particle0);
+            ego_th_cst_detach(particle1);
+            ego_th_cst_free(particle1);
+            ego_th_tgt_detach(linked0);
+            ego_th_tgt_free(linked0);
+            ego_th_tgt_detach(linked1);
+            ego_th_tgt_free(linked1);
             object->state++;
         }
         break;
@@ -728,7 +550,7 @@ dispatch:
             color->target.g = 255.0f;
             color->target.r = 255.0f;
             color->target.a = 0.0f;
-            call_flash_start_fade_detach(color, 0.1f, 1);
+            ego_flash_start_fade_and_detach(color, 0.1f, 1);
 
             MsSetDamage(g_caster_id, -5, 0);
 
@@ -739,7 +561,7 @@ dispatch:
             lighting->color[2] = 1.0f;
             lighting->color[1] = 1.0f;
             lighting->color[0] = 1.0f;
-            call_bgval_start_fade_thresh(lighting, 0, 0.02f, 1.0f);
+            ego_bg_val_start_fade_with_threshold(lighting, 0, 0.02f, 1.0f);
 
             object->state++;
         }

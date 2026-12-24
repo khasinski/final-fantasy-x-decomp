@@ -1,43 +1,20 @@
-#include "common.h"
-
+#include "ego_trw_gd_hit.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
-typedef struct Node8660 Node8660;
-struct Node8660 {
-    u8 pad00[0x14];
-    Node8660 *parent; /* 0x14 */
-    u8 pad18[0x08];   /* 0x18 */
-    float vx;         /* 0x20 */
-    float vy;         /* 0x24 */
-    float vz;         /* 0x28 */
-    float vw;         /* 0x2C */
-    float f30;        /* 0x30 */
-    float f34;        /* 0x34 */
-    float f38;        /* 0x38 */
-    float f3C;        /* 0x3C */
-    float f40;        /* 0x40 */
-    u16 h44;          /* 0x44 */
-    u16 h46;          /* 0x46 */
-    u16 h48;          /* 0x48 */
-};
 
-typedef struct {
-    Node8660 *node;
-    u8 flags;
-} Msg8660;
-
-extern void EgoVec_visit(Msg8660 *);
+extern void EgoVec_visit(EgoShortVisit *);
 extern void ego_vec3_scale(void *, void *, float);
 extern void vu0_vec3_sub(void *, void *, void *);
 
-void EgoTrwGdHit_visit(register Msg8660 *s0)
+void EgoTrwGdHit_visit(register EgoShortVisit *s0)
 {
     EgoVec_visit(s0);
-    if (!(s0->flags & 1)) {
+    if (!(s0->done & 1)) {
         return;
     }
     {
-        Node8660 *n = s0->node;
-        Node8660 *p = n->parent;
+        EgoTrwGdHit *n = (EgoTrwGdHit *)s0->cur;
+        EgoVec *p = (EgoVec *)n->base.node.parent;
         float v10[4];
         float v20[4];
         float t30;
@@ -45,28 +22,28 @@ void EgoTrwGdHit_visit(register Msg8660 *s0)
         float f38;
         float f3C;
 
-        sceVu0AddVector(v10, &p->vx, &n->vx);
-        f38 = v10[1] - n->f3C;
+        sceVu0AddVector(v10, &p->v, &n->base.v);
+        f38 = v10[1] - n->ground;
         if (0.0f < f38) {
-            f34 = n->f30;
+            f34 = n->bounce;
             f3C = f38 * -f34;
-            t30 = f38 / n->vy;
-            n->vy = n->vy * -f34;
-            ego_vec3_scale(v20, &n->vx, t30);
-            vu0_vec3_sub(v10, &n->vx, v20);
-            f34 = n->f34;
-            v10[0] = v10[0] + (p->vx + v20[0] * f34);
-            v10[1] = v10[1] + n->f3C;
-            v10[2] = v10[2] + (p->vz + v20[2] * f34);
-            n->vx = n->vx * f34;
-            n->vz = n->vz * f34;
-            n->h44++;
+            t30 = f38 / n->base.v.y;
+            n->base.v.y = n->base.v.y * -f34;
+            ego_vec3_scale(v20, &n->base.v, t30);
+            vu0_vec3_sub(v10, &n->base.v, v20);
+            f34 = n->friction;
+            v10[0] = v10[0] + (p->v.x + v20[0] * f34);
+            v10[1] = v10[1] + n->ground;
+            v10[2] = v10[2] + (p->v.z + v20[2] * f34);
+            n->base.v.x = n->base.v.x * f34;
+            n->base.v.z = n->base.v.z * f34;
+            n->bounceCount++;
         }
-        sceVu0CopyVector(&p->vx, v10);
-        n->vy = n->vy + n->f38;
-        n->h46++;
-        if ((float)(n->h46 + 1) >= n->f40) {
-            n->h48 = 1;
+        sceVu0CopyVector(&p->v, v10);
+        n->base.v.y = n->base.v.y + n->gravity;
+        n->ticks++;
+        if ((float)(n->ticks + 1) >= n->flightTime) {
+            n->arrived = 1;
         }
     }
 }

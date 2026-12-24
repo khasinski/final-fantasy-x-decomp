@@ -1,4 +1,5 @@
 #include "scene_camera.h"
+#include "p8_math.h"
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
@@ -41,17 +42,6 @@ float vec3_distance(float *, float *);
 
 void op_num(const char *, ...);
 void Cam_GetPos(int, int, float *, float *, float *);
-
-static inline void wrap_add(float *p, float d)
-{
-    float v = *p + d;
-    if (v > 3.1415927f) {
-        v -= 6.2831855f;
-    } else if (v < -3.1415927f) {
-        v += 6.2831855f;
-    }
-    *p = v;
-}
 
 #define SHARED_FN scene_camera_debug_edit_update
 #define SHARED_S1 scene_pad_get_held

@@ -32,7 +32,7 @@ void MenuConfig_GetSoundMode(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     item->enabled = 1;
-    if (save->options.flags & 1) {
+    if (save->options.flags & (1 << SAVE_OPTION_STEREO)) {
         item->selection = 0;
     } else {
         item->selection = 1;
@@ -46,12 +46,12 @@ void MenuConfig_SetSoundMode(MenuConfigItem *item) {
     switch (item->selection) {
     case 1:
         save->options.flags &= 0xFFFFFF7F;
-        save->options.flags &= 0xFFFFFFFE;
+        save->options.flags &= ~(1U << SAVE_OPTION_STEREO);
         break;
     case 0:
     default:
         save->options.flags &= 0xFFFFFF7F;
-        save->options.flags |= 1;
+        save->options.flags |= 1 << SAVE_OPTION_STEREO;
         break;
     }
     TkRefreshSoundMode();
@@ -61,7 +61,7 @@ void MenuConfig_GetBit8(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     item->enabled = 1;
-    if ((save->options.flags >> 8) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_VOICE) & 1) {
         item->selection = 0;
     } else {
         item->selection = 1;
@@ -73,10 +73,10 @@ void MenuConfig_SetOption1(MenuConfigItem *item) {
     MenuConfigItem *dependent = MenuConfig_GetRow(1);
 
     if (item->selection == 0) {
-        save->options.flags |= 0x100;
+        save->options.flags |= 1 << SAVE_OPTION_VOICE;
         dependent->enabled = 1;
     } else {
-        save->options.flags &= 0xFFFFFEFF;
+        save->options.flags &= ~(1U << SAVE_OPTION_VOICE);
         dependent->enabled = 0;
     }
 }
@@ -84,12 +84,12 @@ void MenuConfig_SetOption1(MenuConfigItem *item) {
 void MenuConfig_GetBit9(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 8) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_VOICE) & 1) {
         item->enabled = 1;
     } else {
         item->enabled = 0;
     }
-    if ((save->options.flags >> 9) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_SUBTITLE) & 1) {
         item->selection = 0;
     } else {
         item->selection = 1;
@@ -99,28 +99,28 @@ void MenuConfig_GetBit9(MenuConfigItem *item) {
 void MenuConfig_SetBit9(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 8) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_VOICE) & 1) {
         item->enabled = 1;
     } else {
         item->enabled = 0;
     }
     if (item->selection == 0) {
-        save->options.flags |= 0x200;
+        save->options.flags |= 1 << SAVE_OPTION_SUBTITLE;
     } else {
-        save->options.flags &= 0xFFFFFDFF;
+        save->options.flags &= ~(1U << SAVE_OPTION_SUBTITLE);
     }
 }
 
 void MenuConfig_GetBit5(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 5) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_CREDIT_NAME) & 1) {
         item->selection = 0;
     } else {
         item->selection = 1;
     }
     item->enabled = 1;
-    if (((save->options.flags >> 8) & 1) == 0) {
+    if (((save->options.flags >> SAVE_OPTION_VOICE) & 1) == 0) {
         item->enabled = 0;
     }
 }
@@ -129,16 +129,16 @@ void MenuConfig_SetBit5(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
-        save->options.flags |= 0x20;
+        save->options.flags |= 1 << SAVE_OPTION_CREDIT_NAME;
     } else {
-        save->options.flags &= 0xFFFFFFDF;
+        save->options.flags &= ~(1U << SAVE_OPTION_CREDIT_NAME);
     }
 }
 
 void MenuConfig_GetBit1(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 1) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_CURSOR_SAVE) & 1) {
         item->selection = 1;
     } else {
         item->selection = 0;
@@ -149,16 +149,16 @@ void MenuConfig_SetBit1(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
-        save->options.flags &= 0xFFFFFFFD;
+        save->options.flags &= ~(1U << SAVE_OPTION_CURSOR_SAVE);
     } else {
-        save->options.flags |= 2;
+        save->options.flags |= 1 << SAVE_OPTION_CURSOR_SAVE;
     }
 }
 
 void MenuConfig_GetBit10(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 10) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_BATTLE_HELP) & 1) {
         item->selection = 0;
     } else {
         item->selection = 1;
@@ -169,16 +169,16 @@ void MenuConfig_SetBit10(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
-        save->options.flags |= 0x400;
+        save->options.flags |= 1 << SAVE_OPTION_BATTLE_HELP;
     } else {
-        save->options.flags &= 0xFFFFFBFF;
+        save->options.flags &= ~(1U << SAVE_OPTION_BATTLE_HELP);
     }
 }
 
 void MenuConfig_GetBit11(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 11) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_FULL_MAGIC_EFFECT) & 1) {
         item->selection = 0;
     } else {
         item->selection = 1;
@@ -189,16 +189,16 @@ void MenuConfig_SetBit11(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
-        save->options.flags |= 0x800;
+        save->options.flags |= 1 << SAVE_OPTION_FULL_MAGIC_EFFECT;
     } else {
-        save->options.flags &= 0xFFFFF7FF;
+        save->options.flags &= ~(1U << SAVE_OPTION_FULL_MAGIC_EFFECT);
     }
 }
 
 void MenuConfig_GetBit6(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 6) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_GUIDE_MAP) & 1) {
         item->selection = 0;
     } else {
         item->selection = 1;
@@ -209,16 +209,16 @@ void MenuConfig_SetBit6(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
-        save->options.flags |= 0x40;
+        save->options.flags |= 1 << SAVE_OPTION_GUIDE_MAP;
     } else {
-        save->options.flags &= 0xFFFFFFBF;
+        save->options.flags &= ~(1U << SAVE_OPTION_GUIDE_MAP);
     }
 }
 
 void MenuConfig_GetVibration(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 4) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_VIBRATE) & 1) {
         item->selection = 0;
     } else {
         item->selection = 1;
@@ -235,9 +235,9 @@ void MenuConfig_SetVibration(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
-        save->options.flags |= 0x10;
+        save->options.flags |= 1 << SAVE_OPTION_VIBRATE;
     } else {
-        save->options.flags &= 0xFFFFFFEF;
+        save->options.flags &= ~(1U << SAVE_OPTION_VIBRATE);
     }
     TkSetControlerActuatorMode();
 }
@@ -261,7 +261,7 @@ void MenuConfig_SetEnglish(MenuConfigItem *item) {
 void MenuConfig_GetHdd(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
-    if ((save->options.flags >> 13) & 1) {
+    if ((save->options.flags >> SAVE_OPTION_HDD) & 1) {
         item->selection = 0;
     } else {
         item->selection = 1;
@@ -286,7 +286,7 @@ void MenuConfig_SetHdd(MenuConfigItem *item)
 
     TkGetFFXCofingAdrs();
     enabled = item->selection == 0;
-    save->options.flags = (save->options.flags & 0xFFFFDFFF) | (enabled << 13);
+    save->options.flags = (save->options.flags & ~(1U << SAVE_OPTION_HDD)) | (enabled << SAVE_OPTION_HDD);
     TkRefreshHDD();
 }
 
@@ -321,11 +321,6 @@ void MenuConfig_CursorNext(void)
 
 extern s32 g_TkMenuConfigVibrationItemEnabled;
 void TOSwapInternationalEnvInit(int a);
-int TOSwapInternationalEnvExecNonBlock(void);
-void TOSwapInternationalEnvInitMenu(int a);
-int TOSwapInternationalEnvExecMenu(void);
-void TkMenuMainSleepMenu(int menu);
-void TOClearAllEntries(void);
 
 void TkMenuCtrlConfig(Task *task)
 {

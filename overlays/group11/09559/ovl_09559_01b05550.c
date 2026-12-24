@@ -1,9 +1,9 @@
 #include "scene_objects.h"
 
 extern int g_is_battle_395_70;
-void scene_actors_place_in_circle(SceneActor *, int, float *, u16, u16);
+void scene_actors_place_in_circle(SceneActor *, int, float *, u16, u16, float);
 
-void delta_attack_place_targets(SceneActor *arr, int count, float *base, u16 startAngle, u16 dir)
+void delta_attack_place_targets(SceneActor *arr, int count, float *base, u16 startAngle, u16 dir, float radius)
 {
     int i;
     SceneActor *p;
@@ -26,6 +26,6 @@ void delta_attack_place_targets(SceneActor *arr, int count, float *base, u16 sta
             p->yaw = dir;
         }
     } else {
-        scene_actors_place_in_circle(arr, count, base, startAngle, dir);
+        scene_actors_place_in_circle(arr, count, base, startAngle, dir, radius);
     }
 }

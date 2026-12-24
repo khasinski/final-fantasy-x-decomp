@@ -5,8 +5,8 @@
 
 void zanmato_screen_slash_sync_cam(P8PObj *particle)
 {
-    u8 screen_mtx[0x40];
-    u8 camera_mtx[0x40];
+    float screen_mtx[4][4];
+    float camera_mtx[4][4];
     float offset[4];
     P8Vec *basis = particle->basis.mtx;
     float scale;

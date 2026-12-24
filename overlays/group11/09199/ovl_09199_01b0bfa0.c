@@ -1,18 +1,13 @@
-#include "common.h"
-#include "externs.h"
+#include "scene.h"
+#include "ego_init.h"
 
+extern void g_fn_cb(EgoTaskCall *);
+extern EgoTaskTag g_precam_task_tag;
 
-void thors_hammer_camera_start(u8 *a0)
+void thors_hammer_camera_start(IxionCamera *camera)
 {
-    void *m[4];
-
-    m[0] = a0;
-    m[2] = a0;
-    m[1] = g_fn_cb;
-    EgoTask_init(m);
-    m[1] = a0;
-    m[0] = g_precam_task_tag;
-    EgoTaskTag_push_back(m);
-    *(int *)(a0 + 0x34) = 0;
-    *(int *)(a0 + 0x18) = 0x64;
+    ego_task_init(&camera->task, g_fn_cb, camera);
+    ego_task_push_back(&g_precam_task_tag, &camera->task);
+    camera->updateCount = 0;
+    camera->state = 0x64;
 }

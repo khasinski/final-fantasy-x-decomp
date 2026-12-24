@@ -1,30 +1,12 @@
-#include "common.h"
+#include "ego_chr_ovr.h"
 
-typedef struct {
-    u8 pad00[0x94];
-    float f94;
-    float f98;
-    float f9C;
-    float fA0;
-    u8 padA4[0x10];
-    u16 hB4;
-} Ovl09341Obj;
-
-typedef struct {
-    Ovl09341Obj *obj;
-    float f04;
-    float f08;
-    float f0C;
-    float f10;
-} Arg20;
-
-void EgoChrOvr_set_fade_range(Arg20 *a)
+void EgoChrOvr_set_fade_range(EgoChrOvrFadeRange *a)
 {
-    Ovl09341Obj *v1 = a->obj;
+    EgoChrOvr *v1 = a->overlay;
 
-    v1->f98 = a->f04;
-    v1->hB4 |= 4;
-    v1->f94 = a->f08;
-    v1->f9C = a->f0C;
-    v1->fA0 = a->f10;
+    v1->fogBlendHeight = a->fogBlendHeight;
+    v1->flags |= EGO_CHR_OVR_FOG_MOVES;
+    v1->fogEdgeY = a->fogEdgeY;
+    v1->fogEdgeYGoal = a->fogEdgeYGoal;
+    v1->fogEdgeYStep = a->fogEdgeYStep;
 }

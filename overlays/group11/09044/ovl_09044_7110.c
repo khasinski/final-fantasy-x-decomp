@@ -1,16 +1,11 @@
-#include "p3_overlay.h"
+#include "common.h"
+#include "ffx/types.h"
+#include "p3_fade_pool.h"
 #include "ffx/mdc_model.h"
 #include "p3_mesh_geometry.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
-
-typedef struct S7110Mesh {
-    u32 u00;
-    u32 u04;
-    u32 u08;
-    u8 pad0C[6];
-    u16 vtx_cnt;
-} S7110Mesh;
+#include "p1_md_vu0.h"
 
 void op_mul_m(void *mat, void *a1, void *a2);
 float op_random(float f);
@@ -28,8 +23,8 @@ void opus_tri_fade_pool_collect(MdcHdr *model, P3FadePool *a1, void *a2, void *a
 
     if ((s32)model->count > 0) {
         do {
-            S7110Mesh *mesh = (S7110Mesh *)sub->pkt;
-            u8 *vsrc = (u8 *)mesh + mesh->u08;
+            P1MdOmd *mesh = (P1MdOmd *)sub->pkt;
+            u8 *vsrc = (u8 *)mesh + mesh->vtx_off;
             P3MeshGroup *group;
 
             op_mul_m(mat, a3, sub->mat);
@@ -43,8 +38,8 @@ void opus_tri_fade_pool_collect(MdcHdr *model, P3FadePool *a1, void *a2, void *a
                 OVL_TRANSFORM_MESH(mat, mesh, vsrc, vb);
             }
             {
-                /* DEBT(REG): keep mesh->u04 offset in a2 for group address calculation. */
-                register u32 off4 __asm__("$6") = mesh->u04;
+                /* DEBT(REG): keep mesh->prim_off offset in a2 for group address calculation. */
+                register u32 off4 __asm__("$6") = mesh->prim_off;
                 s32 c16_top = 16;
                 group = (P3MeshGroup *)((u8 *)mesh + off4);
                 if (group->type == c16_top) {

@@ -1,6 +1,6 @@
 #include "ffx/particle_step.h"
 #include "particle_bindings.h"
-#include "particle_slot.h"
+#include "v6_runtime.h"
 
 extern u8 g_overlay_header[];
 extern T6_PrOps *g_particle_prop_ops_tbl[];
@@ -139,22 +139,22 @@ void opus_ovl_part_reset_all(int a)
     }
 }
 
-int opus_ovl_part_free(V6HeapOwner *o)
+int opus_ovl_part_free(ScriptSub *o)
 {
-    Slot80 *s;
-
-    if (o->state == 3) {
-        s = o->slot;
+    if (o->drawSelector == OPUS_PARTICLE_DRAW) {
+        Slot80 **particle = &o->work.particle;
+        Slot80 *s = *particle;
         if (s != 0) {
             HeapMgr *m = &g_particle_heap_mgr;
 
             g_PppCurrentHeapMgr = m;
             _pppAllFreePObject(s);
             g_particle_slot_keys[s->slotIndex] = 0;
-            o->slot = 0;
-            o->state = 0;
+            *particle = 0;
+            o->drawSelector = 0;
         }
     }
+    NO_RESULT;
 }
 
 void opus_ovl_part_unload_oef2(Oef2Hdr *res)
@@ -221,10 +221,7 @@ int opus_ovl_part_find_cfg(void *target)
 #undef SHARED_S2
 #undef SHARED_S3
 
-void opus_ovl_part_init_slot(V6HeapOwner *o)
-{
-    INIT_PARTICLE_SLOT(o, g_particle_heap_mgr, opus_ovl_part_find_cfg, g_particle_cfgs, g_particle_prop_ops_tbl);
-}
+#include "opus_ovl_part_init_slot.inc.c"
 
 void opus_ovl_callback64_stub(void)
 {

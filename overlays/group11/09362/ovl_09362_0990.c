@@ -3,14 +3,12 @@
 #include "p8_particle_setup.h"
 /* 09362 effect initializer (400 B). */
 
-typedef struct { int w0; int w4; } OvlPair;
-
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
-extern OvlPair g_targets;
+extern P8Targets g_targets;
 extern u8 quick_fade_death_dissolve_cb[];
 extern int g_ovl_w4da0;
 extern P8Motion g_caster_motion_seq;
@@ -40,8 +38,8 @@ int quick_fade_death_scene_init(void)
 
     g_particle_heap_buf = p;
     g_ppp_packet_buf = p + 0x40000;
-    g_targets.w0 = 20;
-    g_targets.w4 = 0;
+    g_targets.chr = 20;
+    g_targets.count = 0;
     effect_targets_init_field(g_ovl_w4da0);
     res = g_ovl_res;
     mgr = &g_ovl_mgr;

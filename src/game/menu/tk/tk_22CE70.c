@@ -183,7 +183,6 @@ void MenuSummon_StatusWindowDraw(Task *unused)
 
 int MenuSummon_StatusWindowCanClose(Task *unused) { return 1; }
 
-void TkMenuFlushSummonCommand(int chr);
 
 void MenuSummon_OpenStatusWindow(void)
 {
@@ -259,8 +258,6 @@ typedef struct {
 } Box16;
 
 void TkMn2DrawCommonWindow(FlagRec *plate);
-void TkMn2DrawScissorWipeY(int y, int h, int mode, int ratio);
-void TkMn2DrawVertBar(int x, int y, int w, int h, int top, int visible, int count);
 
 void MenuSummon_GrowWindowDraw(Task *window)
 {
@@ -729,7 +726,6 @@ extern char g_TkMenuSummonSnd103Msg[];
 extern s32 g_TkMenuSummonGrowHasItemsMask;
 void MenuSummon_OpenWindow(void);
 void MenuSummon_RestartWindow(void);
-u8 *TOMenuGetStatusMes(int);
 
 static inline void TkMenuSummonOpenGrowDialog(s32 *state)
 {
@@ -1187,7 +1183,6 @@ void MenuSummon_CmdWindowCtrl(Task *window)
     }
 }
 
-void TkMn2DrawCommonWindow(FlagRec *plate);
 
 void TkMn2DrawCrossSummonBattleCountPlate(int x, int y, int id)
 {

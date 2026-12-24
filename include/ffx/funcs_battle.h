@@ -490,7 +490,7 @@ void MsNowMusicStop(void);
 void MsMusicVolume(int a, int b);
 void MsChrSEfoot(int id, int v);
 int MsChrSePlayUnhasted(int id, int b);
-int MsChrSeFade(u8 id, int unused, int v);
+int MsChrSeFade(int id, int unused, int v);
 int MsRegSEplay3(int id, int key);
 int MsRegSEfade(int a, u32 key, int c);
 void MsAbilityMapSetCommand(int a, int v);
@@ -523,7 +523,7 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
 int MsLimitTypeEscapeCheck(int a, BtlChr *c);
 void MsSummonLimitSave(BtlChr *c);
 void MsSummonLimitLoad(BtlChr *c);
-int MsEffectLimitSync(u8 id);
+int MsEffectLimitSync(int id);
 void MsRikkuLimitReadDone(CdReadRequest *req);
 void MsCheckLimitUp(int a, BtlChr *c);
 int MsRestartMagicCamera(int id);
@@ -670,8 +670,8 @@ int MsLimitTypeExpGet(int a, int b, int c);
 int MsLimitUp(int a, BtlChr *c, int b);
 int Clamp0To6(int a);
 int MsWaitMotionPick(Chr *w, BtlChr *c, int v);
-int TOIsMessageStatus3Pressed(int a);
-int TOGetWindowStatus(int a);
+int TOIsMessageStatus3Pressed(int id);
+int TOGetWindowStatus(int id);
 int TOBtlOpenSignWindow(u16 id);
 
 #endif /* FFX_FUNCS_BATTLE_H */
