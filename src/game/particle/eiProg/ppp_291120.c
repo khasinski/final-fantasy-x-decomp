@@ -394,8 +394,8 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
     draw.drawId = omdDrawId(mdl);
     draw.x0A = 0;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);
@@ -445,8 +445,8 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     draw.x0A = 0;
     draw.drawId = param->drawId;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);
@@ -512,8 +512,8 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
     draw.drawId = omdDrawId(mdl);
     draw.x0A = 0;
     draw.specular = ppvMng->specular;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     idx = param->lights.levels.classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         LightLevels *p = scriptWorkRef(&param->lights.levels);

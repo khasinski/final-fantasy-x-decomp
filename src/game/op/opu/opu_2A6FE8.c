@@ -1573,7 +1573,7 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
             *(volatile u32 *)&ctx->specular = 0;
             ctx->textureOffsets.packed = offsets;
         }
-        ctx->geometry.packed = 0;
+        __builtin_memset(&ctx->geometry, 0, sizeof(ModelGeometry));
         *(volatile u32 *)&ctx->secondMatrix = 0;
         {
             u32 w40 = sub->data.draw.params.word;
@@ -2242,8 +2242,8 @@ void opus_encount4_draw(void *models, void *command)
                 op_rt_m(localMatrix, localMatrix, vec_rot, vec_pos);
                 op_mul_m(projectedMatrix, camera, group->local);
                 op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
-                ctx->geometry.vectors.points = p->vertices;
-                ctx->geometry.vectors.normals = p->normals;
+                ctx->geometry.points = p->vertices;
+                ctx->geometry.normals = p->normals;
                 op1_md_draw(p->model, ctx);
                 n = group->count;
             }
@@ -2323,8 +2323,8 @@ void opus_encount4_ref_draw(void *models, void *command)
                     op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
                     {
                         float f = no->params[1].w * 16.0f;
-                        ctx->geometry.vectors.points = p->vertices;
-                        ctx->geometry.vectors.normals = p->normals;
+                        ctx->geometry.points = p->vertices;
+                        ctx->geometry.normals = p->normals;
                         op_md_ref_nolight(p->model, ctx, tex, f);
                     }
                     n = group->count;

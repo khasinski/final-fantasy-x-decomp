@@ -1,5 +1,4 @@
 /* tu_109 0x165eb8-0x1691c8: medium; hddcopy (config/tu_map.tsv) */
-#define g_HddMode _hdr_D_005661F4
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
@@ -11,12 +10,10 @@
 #include "ffx/chr_menu_ext.h"
 #include "ffx/globals.h"
 #include "vu0.h"
-#undef g_HddMode
 
 extern s8 g_CdBGRequest; /* DEBT(TYPE): the HDD functions read this flag without volatile, the header has it volatile. */
 int hdd_ReadModuleFiles(void);
 
-extern s8 g_HddMode;
 extern s8 g_CdFatLoadedFromHdd;
 extern u8 *g_HddCopyBuf0;
 extern int g_HddFreeSpaceError;

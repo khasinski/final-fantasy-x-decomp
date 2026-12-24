@@ -136,7 +136,7 @@ static void convert(u8 *m, ModelRenderScratch *s, u8 *ee, int in)
     DATA(s->modelMatrix, 0x240, 64); DATA(s->clipTag, 0x280, 16); PTR(s->activeTag, 0x290); DATA(s->packetBytes, 0x2C0, 4);
     PTR(s->dmaStart, 0x2D0); PTR(s->primitiveStart, 0x2D4); PTR(s->bucket, 0x2D8); DATA(s->adTag, 0x2E0, 16);
     DATA(r->flags, 0x300, 4); DATA(r->uv, 0x310, 8); PTR(r->matrix, 0x320); PTR(r->lightColors, 0x324); PTR(r->lightPositions, 0x328);
-    PTR(r->localMatrix, 0x32C); PTR(r->packet, 0x334); PTR(r->geometry.tables.points, 0x338); PTR(r->geometry.tables.normals, 0x33C);
+    PTR(r->localMatrix, 0x32C); PTR(r->packet, 0x334); PTR(r->geometry.points, 0x338); PTR(r->geometry.normals, 0x33C);
     PTR(r->secondMatrix, 0x344); DATA(r->baseLevel, 0x34C, 2); DATA(s->state.shading.color, 0x350, 0x30);
     PTR(s->normals, 0x390); PTR(s->vertices, 0x394); PTR(s->clip, 0x398); PTR(s->fog, 0x39C);
     if (in) *(void **)((u8 *)s + 0x400) = m + (WORD(0x400) - 0x200000);

@@ -739,8 +739,8 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     draw.localMatrix = base->m10;
     draw.uv.offset.v = (s32)(w->v.offset * 65536.0f);
     draw.packet = g_pppPacketPtr;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.x0A = 0;
     draw.textureOffsets.packed = 0;
     draw.specular = 0;
@@ -1152,13 +1152,13 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
         draw.drawId = k->drawId;
     }
     draw.lightColors = g_pppLightColors.vectors;
-    draw.geometry.tables.points = base->pts;
+    draw.geometry.points = base->pts;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.uv.offset.u = (s32)(w->u.offset * 65536.0f);
     nz = (s32)(k->radius / stepz + 1.0f);
     nx = (s32)(k->radius / stepx + 1.0f);
     draw.uv.offset.v = (s32)(w->v.offset * 65536.0f);
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.normals = base->normals;
     draw.x0A = 0;
     draw.textureOffsets.packed = 0;
     draw.specular = 0;
@@ -1449,8 +1449,8 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     normals = base->normals;
     points = base->pts;
     draw->packet = (u8 *)packetAddress;
-    draw->geometry.tables.points = points;
-    draw->geometry.tables.normals = normals;
+    draw->geometry.points = points;
+    draw->geometry.normals = normals;
     draw->localMatrix = base->m10;
     sim = ((SimulationHandle *)w)->simulation;
     draw->secondMatrix = 0;
@@ -1897,8 +1897,8 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     }
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.geometry.tables.points = base->pts;
-    draw.geometry.tables.normals = base->normals;
+    draw.geometry.points = base->pts;
+    draw.geometry.normals = base->normals;
     draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
     draw.x0A = 0;
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);

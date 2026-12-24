@@ -758,8 +758,8 @@ void abmap_draw_cursor_ring(void)
     param.workBuffer = (void *)0x01F00000;
     param.specular = 0;
     param.x0A = 0;
-    param.geometry.tables.normals = 0;
-    param.geometry.tables.points = 0;
+    param.geometry.normals = 0;
+    param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
     param.x40 = 0;
@@ -912,8 +912,8 @@ void AbmapDrawNodeHalos(void)
     view = viewMatrix;
     param.specular = 0;
     param.x0A = 0;
-    param.geometry.tables.normals = 0;
-    param.geometry.tables.points = 0;
+    param.geometry.normals = 0;
+    param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
     param.x40 = 0;
@@ -1834,8 +1834,8 @@ void AbmapDrawBoard(void)
     param.secondMatrix = placementMatrix;
     param.specular = 0;
     param.x0A = 0;
-    param.geometry.tables.normals = 0;
-    param.geometry.tables.points = 0;
+    param.geometry.normals = 0;
+    param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
     param.x40 = 0;
@@ -1881,99 +1881,66 @@ void abmap_draw_chr_rings_and_labels(void)
     OpMdDrawReq param;
     u8 pad[0x80];
     AbmPlainStrip *w;
-    u8 *base;
     AbmGridPoint *e;
     Pos25F898 *pp;
-    register float *view __asm__("$23"); /* DEBT(REG): preserve the view matrix across model draws */
-    register float *model __asm__("$21"); /* DEBT(REG): keep the model matrix base live across draws */
-    float *placement;
     int key;
     float *vp;
     u32 *tblp;
     u32 ang;
     u32 ang0;
-    register uptr flags __asm__("$6"); /* DEBT(REG): materialize the work buffer address before packet setup */
-    int k = sizeof(AbmGridPoint);
     int i, n;
-    float z;
+    int cursor;
     float z4;
-    register u32 hi16 __asm__("$22"); /* DEBT(REG): reuse the high offset across both rendering passes */
     int alpha;
 
     w = &abmap_alloc_draw_work(0xC1, 0x7000)->plain;
-    base = (u8 *)lpamng;
-    {
-        u8 *record = base + lpamng->currentPlayer * k;
-        key = ((AbmGridPoint *)(record + offsetof(AbmWork, points)))->nodeIndex;
-    }
-    flags = 0x01F00000;
-    param.workBuffer = (void *)flags;
-    param.specular = 0;
-    ang0 = (*(u16 *)(base + offsetof(AbmWork, frameCounter)) << 11) & 0xFFFF;
+    ang0 = (u16)(lpamng->frameCounter << 11);
     e = lpamng->points;
-    {
-        void **normals = &param.geometry.tables.normals;
-        *normals = 0;
-    }
-    view = viewMatrix;
+    key = lpamng->points[lpamng->currentPlayer].nodeIndex;
+    param.specular = 0;
     param.drawId = 0x48;
-    placement = placementMatrix;
     param.x0A = 0;
-    {
-        T6_LtPt **points = &param.geometry.tables.points;
-        *points = 0;
-    }
+    param.geometry.normals = 0;
+    param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
+    param.workBuffer = (void *)0x01F00000;
     param.x40 = 0;
-    param.matrix = view;
-    param.secondMatrix = placement;
+    param.matrix = viewMatrix;
+    param.secondMatrix = placementMatrix;
     param.localMatrix = 0;
     param.lightPositions = 0;
     param.lightColors = 0;
-    MMI_ZERO_MAT4(placement);
+    MMI_SQ_ZERO(0x0, placementMatrix);
+    MMI_SQ_ZERO(0x10, placementMatrix);
+    MMI_SQ_ZERO(0x20, placementMatrix);
+    MMI_SQ_ZERO(0x30, placementMatrix);
     placementMatrix[14] = 28672.0f;
     placementMatrix[15] = 1.0f;
-    model = modelMatrix;
-    MMI_ZERO_MAT4(model);
+    MMI_ZERO_MAT4(modelMatrix);
     modelMatrix[14] = 0.0f;
-    {
-        register float *x __asm__("$2"); /* DEBT(REG): hold the projected vertex address during flag setup */
-        int c;
-        u32 thi;
-
-        x = w->projected[0];
-        c = 0x24;
-        __asm__("" :  : "r"(x), "r"(c), "r"(ang)); /* DEBT(ORDER): no instruction; both temporaries are set up first */
-        /* DEBT(FAKE): the original loads the two halves of the table address apart (lui here, addiu before the loop) */
-        MIPS_HI(thi, g_AbmapChrRingColorTable);
-        __asm__(""); /* DEBT(ORDER): keep flags live through the split table address load */
-        vp = x;
-        z = 0.0f;
-        hi16 = 0x10000;
-        param.flags = c;
-        ang = ang0;
-        modelMatrix[15] = 1.0f;
-        MIPS_LO(tblp, thi, g_AbmapChrRingColorTable);
-    }
+    modelMatrix[15] = 1.0f;
+    vp = w->projected[0];
+    param.flags = 0x24;
+    ang = ang0;
+    tblp = g_AbmapChrRingColorTable;
+    cursor = 7; /* DEBT(FAKE): the cursor is points[7]; a variable only for the register allocation, 23 off with 7 written below */
     for (n = 0; n < 8; n++, e++, ang += 0x2000, tblp++) {
-        if (e->radius > z) {
+        if (e->radius > 0.0f) {
             u8 *mat;
             float s;
             int a;
             float f;
 
             if (key == e->nodeIndex) {
-                int last = 7;
-
-                if (n != ((u8 *)lpamng + hi16)[0x156C] && n != last) {
+                if (n != lpamng->currentPlayer && n != cursor) {
                     continue;
                 }
             }
             param.color.packed = *tblp;
             a = (int)((eff_sin_t[(ang >> 4) & 0xFFF] + 1.0f) * 16.0f) + 0x60;
             param.color.channel[3] = a;
-            f = *(float *)((u8 *)lpamng + hi16 + 0x15A4);
+            f = lpamng->labelLevel;
             if (f < 1.0f) {
                 param.color.channel[3] = (int)((float)(a & 0xFF) * f);
             }
@@ -1981,7 +1948,7 @@ void abmap_draw_chr_rings_and_labels(void)
             mat = lpamng->gridToScreen;
             *(u64 *)&modelMatrix[12] = *(u64 *)&e->x; /* DEBT(CAST): Copy the two position floats in one 64-bit transfer. */
             modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = s;
-            VU0_ABM_MUL_MATRIX_SPLIT(view, mat, model);
+            VU0_ABM_MUL_MATRIX_SPLIT(viewMatrix, mat, modelMatrix);
             op1_md_draw((OmdH *)g_AbmapChrRingModel, &param);
         }
     }
@@ -1998,7 +1965,6 @@ void abmap_draw_chr_rings_and_labels(void)
             float *v = e->labelPos;
             float f;
 
-            __asm__("" : : "r"(view), "r"(model), "r"(hi16), "r"(w), "r"(w)); /* DEBT(ORDER): keep both matrix bases and the scratch buffer live across projection */
             VU0_ABM_APPLY_POINT(v2, mat, v);
             f = e->radius;
             pp->valid = 0;
@@ -2030,7 +1996,6 @@ void abmap_draw_chr_rings_and_labels(void)
             Pkt25F898 *p;
             int x, y, x0, y0, dx, dw, dh;
             u8 *q;
-            u8 *b2;
             int qwc;
 
             p = g_AbmapGifPackets[g_AbmapPacketBufIndex ^= 1];
@@ -2041,7 +2006,6 @@ void abmap_draw_chr_rings_and_labels(void)
             x = p->v[1][0];
             y = p->v[1][1];
             p->v[3][0] = x + e->labelOffsetX16;
-            b2 = (u8 *)lpamng;
             p->v[3][1] = y + e->labelOffsetY16;
             p->v[5][0] = x;
             p->v[5][1] = y + 0x10;
@@ -2050,7 +2014,7 @@ void abmap_draw_chr_rings_and_labels(void)
             p->v[1][2] = p->v[3][2] = p->v[5][2] = p->v[7][2] = 0x7000;
             p->v[1][3] = p->v[3][3] = p->v[5][3] = p->v[7][3] = 0;
             p->v[0][3] = p->v[2][3] = p->v[4][3] = p->v[6][3] = alpha;
-            if (i == b2[0x1156C]) {
+            if (i == lpamng->currentPlayer) {
                 p->v[0][0] = p->v[4][0] = 0xA0;
                 p->v[0][1] = p->v[4][1] = 0x50;
                 p->v[0][2] = p->v[4][2] = 0;

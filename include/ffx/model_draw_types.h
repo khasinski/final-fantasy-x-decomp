@@ -10,6 +10,13 @@ typedef union ModelTextureOffsets {
     struct { u16 texture, palette; } base;
 } ModelTextureOffsets;
 
+/* Vertex and normal tables to draw instead of the model's own; a null pair selects those of the model.
+ * The rows are T6_LtPt, or expanded Vec4 for encounter fragments. */
+typedef struct __attribute__((aligned(8))) ModelGeometry {
+    void *points;
+    void *normals;
+} ModelGeometry;
+
 /* Model draw parameters shared by particle callbacks and the OP renderer. */
 typedef struct OpMdDrawReq {
     s32 flags;
@@ -33,19 +40,7 @@ typedef struct OpMdDrawReq {
     void *localMatrix;
     void *viewMatrix;
     u8 *packet;
-    /* A null pair selects the model's own vertex and normal tables. */
-    union {
-        struct {
-            struct T6_LtPt *points;
-            void *normals;
-        } tables;
-        /* Encounter fragments supply expanded four-float rows. */
-        struct {
-            struct Vec4 *points;
-            struct Vec4 *normals;
-        } vectors;
-        unsigned long packed;
-    } geometry;
+    ModelGeometry geometry;
     u32 x40;
     void *secondMatrix;
     u32 x48;
