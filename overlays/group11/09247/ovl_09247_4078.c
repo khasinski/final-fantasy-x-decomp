@@ -93,12 +93,15 @@ void EgoNdPartL_init(Arg4128 *arg) {
     node->color[3] = 4096.0f;
 }
 
+static __inline__ void *free_particle_slot(void *p) {
+    _pppAllFreePObject(p);
+    return p;
+}
+
 void EgoNdPartL_cleanup(Arg4240 *arg) {
     EffectNode *o = arg->node;
     if (!(o->flags & 4)) {
         g_PppCurrentHeapMgr = o->mgr;
-        _pppAllFreePObject(&o->particle);
-        /* DEBT(ORDER): retain the cleanup return path after freeing the slot. */
-        __asm__("");
+        free_particle_slot(&o->particle);
     }
 }
