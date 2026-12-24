@@ -284,6 +284,12 @@ void op_vram_clear(s32 x0, s32 n)
     op_spr_free(0xC00);
 }
 
+/* One quadword of an image load packet. half[2] of BITBLTBUF is the destination base address. */
+typedef union OpImageQuad {
+    u_long128 quad;
+    u16 half[8];
+} OpImageQuad;
+
 /* DMA tag word of a packet: clears its quadword, then stores the word. The word goes through a variable of the caller. */
 #define OP_PACKET_TAG(packet, offset, tag, value) \
     do { \

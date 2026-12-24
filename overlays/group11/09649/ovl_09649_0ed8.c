@@ -31,7 +31,7 @@ s32 hellfire_scene_start(void)
 {
     u8 *s1;
     P8PppMgr *s0;
-    P8Task *p;
+    P8Task *task;
 
     op_oef2_set2(g_sound_oef2_data);
     s1 = g_work_mem;
@@ -47,12 +47,12 @@ s32 hellfire_scene_start(void)
     hellfire_camera_init();
     effect_set_map_color_mod(1);
     effect_script_start(&g_scene_script, g_scene_script_code);
-    p = effect_task_alloc(hellfire_script_task);
-    p->group = 1;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(hellfire_script_task);
+    task->group = 1;
+    effect_task_enqueue(task);
     animated_particle_pool_init(s1 + 0x210000, 0x200);
-    p = effect_task_alloc(hellfire_particle_task);
-    p->group = 2;
-    effect_task_enqueue(p);
+    task = effect_task_alloc(hellfire_particle_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

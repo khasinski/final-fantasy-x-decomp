@@ -1,4 +1,5 @@
 #include "particle_shake.h"
+#include "p8_types.h"
 #include "common.h"
 #include "vector_ops.h"
 

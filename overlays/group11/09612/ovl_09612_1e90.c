@@ -25,28 +25,28 @@ void dark_ifrit_summon_work_init(void) {
 
     s = g_scene_work;
     effect_target_get_pos(-1, v0, 0);
-    copy_vec(s->vec1510, v0);
+    copy_vec(s->origin, v0);
     v1[0] = 0.0f;
     v1[1] = effect_target_get_yaw(-1);
     {
-        float *p14f0 = s->vec14F0;
+        float *angles = s->angles;
         v1[2] = 0.0f;
         v1_p = v1;
-        copy_vec(p14f0, v1_p);
+        copy_vec(angles, v1_p);
     }
-    copy_vec(s->vec1500, v0);
-    effect_target_set_org_mtx(-1, s->buf14B0);
-    effect_target_make_scale_rot_mtx(-1, s->buf14B0, v1_p);
-    copy_vec(s->vec14E0, s->vec1500);
+    copy_vec(s->position, v0);
+    effect_target_set_org_mtx(-1, s->matrix);
+    effect_target_make_scale_rot_mtx(-1, s->matrix, v1_p);
+    copy_vec(s->matrix[3], s->position);
     effect_target_set_visible_appear(-1, 1);
     effect_target_set_visible(-1, 0);
 
-    s->f1800 = v1[1];
-    copy_vec(s->vec1520, v0);
+    s->yaw = v1[1];
+    copy_vec(s->eruption, v0);
     v2[0] = 0.0f;
     v2[1] = 0.0f;
     v2[2] = -5.0f;
-    vec3_add_rotated_offset(v1_p, s->vec1520, v2);
+    vec3_add_rotated_offset(v1_p, s->eruption, v2);
     s->finished = 0;
     g_caster_motion_seq_done = 1;
 }
