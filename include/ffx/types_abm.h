@@ -190,16 +190,13 @@ typedef struct AbmSphereRequest {
     u8 mask;
 } AbmSphereRequest;
 
-/* DEBT(NAME): w20, w24, w28 and f40 are only set by AbmapInitPlyTag (three colors and 2.0). */
 typedef struct AbmGridPoint {
     float x;
     float y;
     int z;
     float w;
     float labelPos[4];
-    s32 w20;
-    s32 w24;
-    s32 w28;
+    s32 initialColors[3]; /* AbmapInitPlyTag stores the player or cursor colors. No readers. */
     u8 *name;
     s16 nameWidth;
     s16 nameHeight;
@@ -208,7 +205,7 @@ typedef struct AbmGridPoint {
     s16 labelPadding;
     s16 h3A;
     float radius;
-    float f40;
+    float f40;                     /* AbmapInitPlyTag stores 2.0f for both tag types. No readers. */
     u16 nodeIndex;                 /* grid node index */
     s16 labelOffsetX16;
     s16 labelOffsetY16;
