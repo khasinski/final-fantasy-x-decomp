@@ -209,7 +209,7 @@ void MenuSummon_OpenStatusWindow(void)
 void MenuSummon_CloseStatusWindow(void)
 {
     if (g_TkMenuSummonStatusWindow) {
-        EE_PROTO(int (*)(void), TkMn2InitStatusBG)();
+        TkMn2InitStatusBG();
         g_TkMenuSummonStatusWindow->closeRequested = 1;
         g_TkMenuSummonStatusWindow = 0;
         TkMn2SeqStopScene(g_TkMenuSummonSeqScene11);
@@ -340,7 +340,7 @@ void MenuSummon_GrowWindowCtrl(Task *t)
 
     TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
-    EE_PROTO(int (*)(void), TkMn2CalcStatusBGRatio)();
+    TkMn2CalcStatusBGRatio();
     st = &g_TkMenuSummonGrowState;
     s = g_TkMenuSummonGrowState;
 again:

@@ -179,11 +179,12 @@ void op_view_screen_set(void)
     sceVu0ViewScreenMatrix(g_OpViewScreenMatrix, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
-void op_gif_dma_wait(void)
+int op_gif_dma_wait(void)
 {
     if (GIF_CHCR & 0x100) {
         op_gif_dma_wait();
     }
+    NO_RESULT;
 }
 
 void func_002B37A0(void) {
@@ -464,13 +465,14 @@ void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity)
     fifo->head = 0xFFFF;
 }
 
-void op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
+int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
 {
     int i;
 
     for (i = 0; i < fifo->capacity; i++) {
         op_mfifo_set(fifo, point, 0, parameter);
     }
+    NO_RESULT;
 }
 
 void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 parameter)

@@ -515,7 +515,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
         break;
     case 0x1000:
         h = opus_cheight_get(sub->characterId, th->inBattle) * 0.5f;
-        EE_PROTO(s32 (*)(int, float *), opus_get_chr_pos)(sub->characterId, th->result.values[0]);
+        opus_get_chr_pos(sub->characterId, th->result.values[0]);
         if (th->inBattle != 0 && MsGetChrFly(sub->characterId) == 0 && MsBattleWater() == 0) {
             th->result.vectors[0].y -= h;
         }
@@ -590,7 +590,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x3000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             id = e->sources[0];
         } else {
@@ -600,7 +600,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x4000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             id = e->sources[0];
         } else {
@@ -642,7 +642,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 3;
         break;
     case 0x8000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
             t = (int)f;
@@ -653,7 +653,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 0x9000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             HOST_ONLY(f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);) /* not loaded in the original */
             t = (int)f;
@@ -780,7 +780,7 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
         MsSetChrDirTarget(owu_eff_status[sub->effectIndex].sources[0], 2, 0, sub->characterId, 0, 0);
         break;
     case 0x4000:
-        EE_PROTO(int (*)(void *, u16 *), opu_code_name_print)(th, pc);
+        opu_code_name_print(th, pc);
         opus_v_en_all(&owu_eff_status[sub->effectIndex], th->result.values[0], 0);
         dir = op_deg_get(th->result.values[1], sub->pos[0], sub->pos[2], th->result.vectors[0].x, th->result.vectors[0].z);
         ofs1 = ((u8 *)pc)[2];
@@ -951,7 +951,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
         {
             OpEffectStatus *eff = &owu_eff_status[sub->effectIndex];
             s32 n;
-            EE_PROTO(s32 (*)(int, float *), opus_get_chr_pos)(eff->targets[0], th->result.values[0]);
+            opus_get_chr_pos(eff->targets[0], th->result.values[0]);
             n = (s16)pc[1];
             y = (float)n;
             y *= 0.0625f;

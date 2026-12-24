@@ -1663,7 +1663,8 @@ static inline void VU0_UNIT_MATRIX_VF4(void *m)
 
 /* Clear 20 or 32 bytes, or one 0x100-byte record */
 #if VU0_ASM
-#define MMI_ZERO_20(p) __asm__ volatile("sq $0, 0(%0); sw $0, 0x10(%0)" : : "r"(p) : "memory")
+#define MMI_ZERO_20(p) \
+    __asm__ volatile("sq $0, %0; sw $0, %1" : "=m"(*(u_long128 *)(p)), "=m"(((u32 *)(p))[4]) : : "memory")
 #define MMI_ZERO_32(p) __asm__ volatile("sq $0, 0(%0)\n\tsq $0, 0x10(%0)" : : "r"(p) : "memory")
 #define MMI_ZERO_256(p) \
     __asm__ volatile("sq $0, 0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\t" \

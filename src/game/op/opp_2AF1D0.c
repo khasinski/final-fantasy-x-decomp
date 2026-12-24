@@ -191,6 +191,9 @@ void op_rtp_w1(void *, void *, void *);
 void op_packet_add_ot_model(void *, s32, s32, s32);
 void op_mul_m(void *a, void *b, void *c);
 
+/* dst and src: quadword-aligned vectors, copied in one piece */
+#define OP_COPY_QUAD(dst, src) do { *(u_long128 *)(dst) = *(const u_long128 *)(src); } while (0)
+
 static inline u_long128 oppLineColor(u32 rgba)
 {
     u_long128 color;
@@ -608,9 +611,8 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *arg1)
     OpMdDrawReq *p100;
     OmdH *ret;
 
-    __asm__(""); /* DEBT(ORDER): load the scale before the vector copy. */
-    *(u_long128 *)o->result.values[0] = OPUS_PARAM_QUAD(t->params[0]);
-    __asm__(""); /* DEBT(ORDER): finish the quadword copy before zeroing the first component. */
+    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
+    __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
     o->result.words[0] = 0;
     p100 = &o->scratch.draw;
     op_unit_m_scale(p80, sc * (1.0f / 2097152.0f));
@@ -814,8 +816,7 @@ void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
     register s16 *pA8 __asm__("$22") = t->a8.drawArgs; /* DEBT(REG): retain draw arguments in s6 across matrix calls. */
     MdcHdr *ret;
 
-    __asm__(""); /* DEBT(ORDER): retain command, matrix and request pointers across the vector copy */
-    *(u_long128 *)o->result.values[0] = OPUS_PARAM_QUAD(t->params[0]);
+    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
     __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
@@ -833,11 +834,10 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
     void *pC0 = o->mC0;
     OpMdDrawReq *p100 = &o->scratch.draw;
     ScriptSub *t = o->sub;
-    register s16 *pA8 __asm__("$22") = t->a8.drawArgs; /* DEBT(REG): retain draw arguments in s6 across matrix calls. */
+    s16 *pA8 = t->a8.drawArgs;
     MdcHdr *ret;
 
-    __asm__("" :  : "r"(pC0), "r"(p100)); /* DEBT(ORDER): retain command, matrix and request pointers across the vector copy */
-    *(u_long128 *)o->result.values[0] = OPUS_PARAM_QUAD(t->params[0]);
+    OP_COPY_QUAD(o->result.values[0], &t->params[0]);
     __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);

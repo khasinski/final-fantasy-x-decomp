@@ -1548,7 +1548,7 @@ loop:
             o->selection -= o->firstRow - o->targetRow;
             o->firstRow = o->targetRow;
             MenuItem_RefreshHelp(o);
-            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
+            TkMenuSetPlayerSwitchEnabled(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1562,7 +1562,7 @@ loop:
             o->selection -= o->firstRow - o->targetRow;
             o->firstRow = o->targetRow;
             MenuItem_RefreshHelp(o);
-            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
+            TkMenuSetPlayerSwitchEnabled(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1594,7 +1594,7 @@ loop:
             }
             trg = 0;
             MenuItem_RefreshHelp(o);
-            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
+            TkMenuSetPlayerSwitchEnabled(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1611,7 +1611,7 @@ loop:
             }
             trg = 0;
             MenuItem_RefreshHelp(o);
-            EE_PROTO(int (*)(int), TkMenuSetPlayerSwitchEnabled)(1);
+            TkMenuSetPlayerSwitchEnabled(1);
             *state = 2;
             st = 2;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */

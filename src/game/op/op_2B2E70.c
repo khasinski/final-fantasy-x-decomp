@@ -56,7 +56,7 @@ void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3)
 {
     u_long128 qcol;
     u64 t10 = 0x40A3400000008001ULL;
-    register u64 t18 __asm__("$2") = 0x441EULL;
+    register u64 t18 __asm__("$2") = 0x441EULL; /* DEBT(REG): without the pin the two constants swap $2 and $3 */
     u_long128 v0, v1;
 
     *(u64 *)(p + 0x10) = t10;
@@ -77,6 +77,7 @@ void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3)
 
 void op_flash_path3(s32 col, s32 a1, s32 a2)
 {
+    /* DEBT(REG): without the pins col takes $17, b1 and b2 take $18 and $19 */
     register u32 b2 __asm__("$18") = a2 & 0xFF;
     register u32 b1 __asm__("$17") = a1 & 0xFF;
     u8 *p;
@@ -230,7 +231,7 @@ void op_frame_draw_acc_path3(int arg0)
     MMI_EXPAND_U8X4(col, c);
     pkt.rgbaq = col;
     pkt.gif2_hi = 0xEEEEEEEEEEULL;
-    __asm__("");
+    __asm__(""); /* DEBT(ORDER): without it other registers hold the constants of the packet */
     pkt.gif2_lo = 0x5000000000008001ULL;
     pkt.gs2 = gs->frame.quad;
     pkt.gs6 = gs->test.quad;
