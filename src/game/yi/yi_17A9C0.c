@@ -710,68 +710,39 @@ int yiSwizzleImage(int width, int height, u8 *src, u8 *dst);
 
 void yiLoadVramImage(YiRenderWork *ctx, void *texture, void *pixels)
 {
-    register int nextBlock __asm__("$4");
-    int block;
     Q3Res *tex = texture;
-    u32 (*src)[4] = pixels;
-    u32 (*dst)[4] = (void *)(ctx->textureData + ((tex->bp - 0x3C00) << 8));
-    int count;
-    const u32 format = tex->psm;
-    int minBlock = -1;
+    u32 *src = pixels;
+    u32 *dst = (u32 *)(ctx->textureData + ((tex->bp - 0x3C00) << 8));
+    int page = (s32)tex->bp / 32; /* DEBT(FAKE): not used. The original has an unused signed division here (its -1 stays in a
+                                   * register for the two below); bp / 64 and tbw / 64 give the same code */
+    int i, j, n;
 
-    switch (format) {
-    case 0x14: { /* PSMT4 */
-        count = (s32)(tex->w * tex->h);
-        count = count / 32;
-        {
-            block = 0;
-            if (block < count) {
-                do {
-                    nextBlock = block + 1;
-                    {
-                        u32 *write = *dst;
-                        u32 *read = *src++;
-
-                        dst++;
-                        for (block = 3; block >= 0; --block) {
-                            *write++ = *read++;
-                        }
-                    }
-                    block = nextBlock;
-                } while (block < count);
+    switch (tex->psm) {
+    case 0x14: /* PSMT4 */
+        n = tex->w * tex->h;
+        n = n / 32;
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < 4; j++) {
+                dst[j] = src[j];
             }
+            dst += 4;
+            src += 4;
         }
         break;
-    }
-    case 0x13: { /* PSMT8 */
+    case 0x13: /* PSMT8 */
         yiSwizzleImage(tex->w, tex->h, (u8 *)src, (u8 *)dst);
         break;
-    }
-    case 0: { /* PSMCT32 */
-        register u8 *out __asm__("$7") = (u8 *)dst;
-        int width = (s32)tex->w;
-        count = width * tex->h;
-        count = count / 8;
-        {
-            block = 0;
-            if (block > minBlock && block < count) {
-                do {
-                    nextBlock = block + 1;
-                    {
-                        u32 *write = (u32 *)out;
-                        register u32 *read __asm__("$3") = *src++;
-
-                        out += 16;
-                        for (block = 3; block >= 0; --block) {
-                            *write++ = *read++;
-                        }
-                    }
-                    block = nextBlock;
-                } while (block < count);
+    case 0: /* PSMCT32 */
+        n = tex->w * tex->h;
+        n = n / 8;
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < 4; j++) {
+                dst[j] = src[j];
             }
+            dst += 4;
+            src += 4;
         }
         break;
-    }
     }
 }
 
@@ -1250,6 +1221,8 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     u32 i;
     int size;
     u8 *buf;
+    int j;
+    int k;
 
     fd = sceOpen(filename, 0x602);
     EE_PROTO(int (*)(void *), yiArc_ClearFileHeader)(hdr);
@@ -1293,32 +1266,30 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             FlushCache(0);
             break;
         case 0x2C: {
-            int j;
             buf = (u8 *)yiMalloc(size << 3);
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, 0, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             sceGsSyncPath(0, 0);
             FlushCache(0);
-            for (j = 0; j < size; j++) {
-                u8 lo = buf[j * 8 + 3] >> 4;
-                u8 hi = buf[j * 8 + 7] & 0xF0;
+            for (k = 0; k < size; k++) {
+                u8 lo = buf[k * 8 + 3] >> 4;
+                u8 hi = buf[k * 8 + 7] & 0xF0;
                 u8 val = lo | hi;
-                buf[j] = val;
+                buf[k] = val;
             }
             FlushCache(0);
             break;
         }
         case 0x24: {
-            int j;
             buf = (u8 *)yiMalloc(size << 3);
             sceGsSetDefStoreImage(&gs_ctx, (s16)ctx->res[i].bp, (s16)ctx->res[i].tbw, 0, 0, 0, (s16)ctx->res[i].w, (s16)ctx->res[i].h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             sceGsSyncPath(0, 0);
             FlushCache(0);
-            for (j = 0; j < size; j++) {
-                buf[j] = (buf[j * 8 + 3] & 0xF) | (buf[j * 8 + 7] << 4);
+            for (k = 0; k < size; k++) {
+                buf[k] = (buf[k * 8 + 3] & 0xF) | (buf[k * 8 + 7] << 4);
             }
             FlushCache(0);
             break;
@@ -1364,9 +1335,6 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     case 2:
     case 3:
     case 4: {
-        int j;
-        /* DEBT(REG): keep the quadword countdown in a3. */
-        register int k __asm__("$7");
         u32 *dst = (u32 *)buf;
         for (j = 0; j < 0x48; j++) {
             u32 *src = ctx->source[j].colors;

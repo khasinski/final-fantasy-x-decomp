@@ -843,14 +843,18 @@ int yiGetDObjGroup(u32 i) {
 
 int yiCheckDObj(u32 i)
 {
-    u8 unused[0x20];
+    u8 unused[0x20]; /* DEBT(PADDING): the original frame has 0x20 unused bytes */
+    YiPacketNode *node;
 
     if (i >= g_YiRenderWork.w687B8) {
         return -1;
     }
-    /* DEBT(FAKE): no code comes from this. The original still prepares the address of the object here, and any store of a field of
-     * ent[i] to itself gives that; which statement stood here is not known. */
-    g_YiRenderWork.ent[i].h86 &= ~0x10000;
+    /* DEBT(FAKE): the result is not used and no code comes from this. In the original a statement about ent[i] that left no code
+     * stood here, which keeps the branch and the address of the object; which statement it was is not known. This one only reads. */
+    node = g_YiRenderWork.ent[i].head;
+    if (node != 0) {
+        node = node->next;
+    }
     return 0;
 }
 
