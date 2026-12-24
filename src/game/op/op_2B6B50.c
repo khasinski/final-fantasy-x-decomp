@@ -2586,11 +2586,8 @@ next_prim:
         }
         OP_MD_UNPACK_PRIM_COLOR(prim, spr2);
         OP_MD_UV_SCROLL_AND_KICK_STATE(reqBuf, spr2);
+        g_OpDrawStats.submittedTriangles += prim->pc;
         count = prim->pc;
-        {
-            register OpDrawStats *stats __asm__("$4") = &g_OpDrawStats; /* DEBT(REG): keep the submitted triangle counter base in a0. */
-            stats->submittedTriangles += count;
-        }
         prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
         if (reqBuf->flags & MODEL_REQ_UNLIT) {
             OP_MD_DRAW_TRI_UNLIT(prim, count, spr2, vtxBuf);
@@ -2622,26 +2619,16 @@ void op_md_ref_nolight(OmdH *omd, OpMdDrawReq *reqBuf, const Oef2Texture *envTex
     OmdPrimH *prim;
     register u8 *vtxBuf __asm__("$25"); /* DEBT(REG): hold vertex buffer for VU setup. */
     u8 *envBuf;
-    register s64 tex0 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
 
     __asm__(""); /* DEBT(ORDER): keep prologue save order before spr alloc */
     spr = (u8 *)op_spr_alloc(MODEL_SCRATCH_SIZE);
     omd->flag |= OMD_TEXTURE_REPEAT;
     reqBuf = op_md_spr_init(omd, reqBuf, spr);
 
-    {
-        tex0 = (s32)reqBuf->color.packed;
-        OP_MD_UNPACK_COLOR(tex0);
-    }
-    OP_MD_STORE_COLOR(spr);
-    {
-        register u32 *specular __asm__("$7") = &reqBuf->specular; /* DEBT(REG): unpack the specular word through the original argument register. */
-        OP_MD_UNPACK_SPECULAR(specular, spr);
-    }
+    OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr);
 
     {
-        register s32 normalCount __asm__("$4") = omd->nc; /* DEBT(REG): pass normal count in the first argument register. */
-        envBuf = MODEL_RENDER(spr)->normals + (normalCount << 4);
+        envBuf = MODEL_RENDER(spr)->normals + (omd->nc << 4);
         *(u8 **)(spr + 0x400) = envBuf;
     }
 
@@ -2658,8 +2645,7 @@ next_prim:
     case OMD_GT3L:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-        tex0 = envTex->header.tex0;
-        ((ModelPackedTex *)spr)->tex0.data = tex0;
+        ((ModelPackedTex *)spr)->tex0.data = envTex->header.tex0;
         OP_MD_ENV_UV_SCROLL_AND_KICK(spr, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedTriangles += count;
@@ -2670,8 +2656,7 @@ next_prim:
     case OMD_GT4L:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_QUAD | GS_PRIM_TEXTURED, 12);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
-        tex0 = envTex->header.tex0;
-        ((ModelPackedTex *)spr)->tex0.data = tex0;
+        ((ModelPackedTex *)spr)->tex0.data = envTex->header.tex0;
         OP_MD_ENV_UV_SCROLL_AND_KICK(spr, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedQuads += count;
@@ -2682,8 +2667,7 @@ next_prim:
     case MDC_TRIANGLE_GROUP:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(MODEL_TRIANGLE | GS_PRIM_TEXTURED, 9);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_TRI;
-        tex0 = envTex->header.tex0;
-        ((ModelPackedTex *)spr)->tex0.data = tex0;
+        ((ModelPackedTex *)spr)->tex0.data = envTex->header.tex0;
         OP_MD_ENV_UV_SCROLL_AND_KICK(spr, g_OpTexSizeTable, opUvOffset(&reqBuf->uv.offset.u), opUvOffset(&reqBuf->uv.offset.v));
         count = prim->pc;
         g_OpDrawStats.submittedTriangles += count;
