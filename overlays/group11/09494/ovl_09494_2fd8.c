@@ -38,7 +38,7 @@ extern ObjA310_09494_2fd8 *g_scene_work;
 
 extern void blitz_ace_ball_shot_sparks_emit(void);
 extern void particle_mgr_free(void *, void *);
-extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern s32 particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void effect_color_flash_start(ColorTrack *, int);
 extern void effect_target_set_visible(int, int);
 
@@ -75,12 +75,7 @@ void blitz_ace_ball_shot_update(void)
         u8 *a228 = g_particle_mgr;
         particle_mgr_free(a228, s2->f130);
         particle_mgr_start(a228, f390, 0.02f, 3, 0, 0, effect_apply_damage_all);
-        {
-            /* DEBT(REG): Use v1 for the quadword destination. */
-            register float *f460 __asm__("$3") = s2->f390.fD0;
-            OVL_LQ_A3_IN2(f460, s3);
-            MMI_COPY_SQ_A3(f460);
-        }
+        MMI_COPY_VEC_A3(f390->fD0, s3);
         f390->fC4 = s2->f1F10;
         {
             ColorTrack *p = &s2->f1C60;

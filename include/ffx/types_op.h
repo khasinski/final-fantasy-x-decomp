@@ -47,13 +47,6 @@ enum {
     OPUS_POOL_DRAW = 0x80
 };
 
-/* The high address bit selects the second interpreter pass. */
-typedef union OpusTaskPCs {
-    u16 *pc[OPUS_TASK_COUNT];
-    sptr tagged[OPUS_TASK_COUNT];
-    u_long128 packed;
-} OpusTaskPCs;
-
 /* Commands attach one work buffer to a slot. Draw selector 3 releases
  * its particle slot through the pool callback instead of the script heap. */
 typedef union OpusSlotWork {
@@ -109,7 +102,8 @@ typedef union OpusMotionOperands {
 
 /* Each slot is allocated and cleared in 0x100-byte units. */
 typedef struct ScriptSub {
-    OpusTaskPCs tasks;
+    /* PC of each task. The high address bit selects the second interpreter pass. All four are cleared as one quadword. */
+    u16 *tasks[OPUS_TASK_COUNT] __attribute__((aligned(16)));
     u8 waitTicks[OPUS_TASK_COUNT];
     u16 effectIndex;            /* index into owu_eff_status */
     u8 pad16[2];
@@ -314,6 +308,8 @@ typedef struct OpusPool {
     void *heap;
     int heapSize;
     int packetSize;
+    u8 padB4[4];
+    u16 debugMagicNum;          /* if set, replaces the last used magic in script tests (debug mode) */
 } OpusPool;
 
 /* opu_init clears a full header before the four variable-length ID lists.
@@ -370,7 +366,7 @@ typedef struct ScriptThread {
     s16 listCursor;
     u16 flags;
     u8 listIndex;
-    u8 secondPass;
+    s8 secondPass;
     s8 inBattle;                /* MsBattleChrStart selects live character dimensions */
     s8 skipFirstPass;
     ScriptSub *sub;
@@ -378,10 +374,23 @@ typedef struct ScriptThread {
     u8 pad228[0x58];
     float localMatrix[4][4];
     float m2C0[4][4];
-    OpusPool pool;
-    u8 pad3B4[4];
-    u16 h3B8;
+    OpusPool pool;              /* copied in and out as a whole OpusPoolHeader */
 } ScriptThread;
+
+/* Scratchpad bytes of a thread, a multiple of 16 on every host. 0x400 on the EE. */
+#define OPUS_THREAD_SIZE ((offsetof(ScriptThread, pool) + sizeof(OpusPoolHeader) + 15) & ~15)
+
+/* Stops all four tasks of a slot. The original clears them as one quadword. */
+static inline void opusClearTasks(ScriptSub *sub)
+{
+#if defined(_R5900) || defined(__R5900__)
+    u_long128 *tasks = (u_long128 *)sub->tasks;
+
+    *tasks = 0;
+#else
+    __builtin_memset(sub->tasks, 0, sizeof(sub->tasks));
+#endif
+}
 
 /* Each tick adds step to value. Animation setup writes both halves at once. */
 typedef union {

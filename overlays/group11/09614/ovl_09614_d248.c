@@ -317,8 +317,7 @@ loop:
                 EgoBoneMat *boneMat = &g_caster_bone_mat;
 
                 ego_bone_mat_init(boneMat, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
-                /* DEBT(TYPE): retail loads chr before it stores bone, as if both had one type; the union does that. */
-                ((P5Val *)&boneMat->bone)->i = 114;
+                boneMat->bone = 114;
                 boneMat->chr = target->chr;
                 ego_rt_pos2_init(focus, &g_scene_root, &boneMat->base);
                 focus->translation[0] = 0.5f;
