@@ -7,7 +7,7 @@ extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;
 
 float effect_target_get_ground_y(int a0);
-void effect_target_get_bone_pos(int a0, int a1, int a2, float *a3);
+void effect_target_get_bone_pos(int a0, int a1, void *a2, float *a3);
 void effect_task_free(P8Task *a0);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);

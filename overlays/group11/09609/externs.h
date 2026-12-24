@@ -17,7 +17,7 @@ extern void reels_slot_draw_frame_border(int, int, int, int, int, int, int);
 extern void effect_caster_weapon_hide(void);
 extern void effect_caster_weapon_show(void);
 extern int effect_target_get_chr_id(int);
-extern void effect_tex_clut_cue_range(void *, int, int);
+extern void effect_tex_clut_cue_range(void *, u16, u16);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 extern void effect_vibrate_stream_play(void *, int, int);

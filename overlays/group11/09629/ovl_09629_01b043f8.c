@@ -17,7 +17,7 @@ extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 
 extern void ego_targets_init_battle(int id);
-extern void pppFpIDoff(int);
+extern void pppFpIDoff(u16);
 extern void ego_effect_start_task_clear_frame(void *);
 
 int draws_sword_init(int effect_id)

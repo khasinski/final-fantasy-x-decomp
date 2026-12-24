@@ -4,7 +4,7 @@
 extern struct Chr *g_reaper_chr;
 extern float g_reaper_anchor_back_dist;
 extern float g_reaper_anchor_offset_y;
-extern int g_reaper_mdc;
+extern void *g_reaper_mdc;
 extern float g_reaper_anchor_pos[4];
 
 struct Chr;

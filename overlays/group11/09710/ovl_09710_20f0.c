@@ -3,11 +3,11 @@
 extern float g_swim_float_move_y;
 extern Slot80 g_floatmove_parts[];
 extern int g_effect_frame;
-extern int g_yuna_chr;
+extern struct Chr *g_yuna_chr;
 extern char g_msg_s2_floatmove_init[];
 
 
-extern void chr_get_elem_mtx_normalized(int, int, void *);
+extern void chr_get_elem_mtx_normalized(void *, int, void *);
 extern void mtx_make_scale_uniform(void *, float);
 extern void mtx_look_dir(void *, void *);
 extern int effect_debug_log(char *, ...);

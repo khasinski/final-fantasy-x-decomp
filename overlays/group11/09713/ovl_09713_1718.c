@@ -9,7 +9,7 @@ extern void *g_tail_particles;
 extern char g_msg_s1_tail_genko_init[];
 
 extern void anim_particle_pool_init(void *, void *, int);
-extern void anim_particle_pool_set_forces(void *, float, float, int);
+extern void anim_particle_pool_set_forces(void *, float, float, float *);
 
 int yu_yevon_s1_tail_genko_init(void)
 {

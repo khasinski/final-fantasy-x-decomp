@@ -15,11 +15,11 @@ extern EffectScriptWord g_scene_script_code[];
 extern EffectScript g_scene_script;
 extern P8PppMgr g_ovl_mgr;
 
-extern void effect_targets_init_field(u32);
+extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern s32 effect_task_alloc(void *);
-extern void effect_task_enqueue(s32);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
 
 s32 field_aura_scene_init(void)
@@ -36,6 +36,6 @@ s32 field_aura_scene_init(void)
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_script_start(&g_scene_script, g_scene_script_code);
-    effect_task_enqueue(effect_task_alloc((void *)effect_script_particles_poll));
+    effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

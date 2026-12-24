@@ -4,8 +4,8 @@
 
 extern s32 g_start_state;
 extern u8 g_particle_heap_mgr[];
-extern s32 g_refract_cache_start;
-extern s32 g_refract_cache_ptr;
+extern void *g_refract_cache_start;
+extern void *g_refract_cache_ptr;
 extern s32 g_debris_particle_index;
 extern EgoStdMat g_root_mat;
 extern EgoTaskTag g_task_tag;

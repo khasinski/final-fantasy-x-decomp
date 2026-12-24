@@ -5,7 +5,7 @@ extern u8 g_debug_line_screen_mtx[];
 
 extern void sceVu0DivVectorXYZ(float *, float *, float);
 extern void sceVu0FTOI4Vector(int *, float *);
-extern void effect_debug_emit_line_xyz(int, int, int, int, int, int, unsigned long);
+extern void effect_debug_emit_line_xyz(u32, u32, u32, u32, u32, u32, unsigned long);
 
 int effect_debug_line_draw_clip(float *start, float *end, unsigned long rgba)
 {

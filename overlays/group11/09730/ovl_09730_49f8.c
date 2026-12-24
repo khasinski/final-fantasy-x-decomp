@@ -4,7 +4,7 @@
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
-extern int arena_second;
+extern u8 *arena_second;
 extern int g_effect_id;
 extern struct PtrHolder8 *sound_resource_0;
 extern u8 g_particle_heap_mgr;
@@ -16,7 +16,7 @@ extern void *g_PppCurrentHeapMgr;
 extern u8 g_pppCameraMatrix;
 extern u8 g_pppScreenMatrix;
 extern int g_pppUpdatePaused;
-extern int g_pppPacketPtr;
+extern void *g_pppPacketPtr;
 
 extern int timed_effect_ring_update(void *);
 
