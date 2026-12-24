@@ -212,8 +212,8 @@ u8 *opp_anmm_gw_bscale(ScriptThread *o, OpusPool *arg1, u8 *pc, AnimWork *w)
     float scale;
     u8 off = p->dst;
 
-    MsGetChrScale(o->sub->characterId, o->mC0[0]);
-    scale = o->mC0[0][1];
+    MsGetChrScale(o->sub->characterId, o->drawMatrix[0]);
+    scale = o->drawMatrix[0][1];
     if (scale < 0.0f) {
         scale = -scale;
     }
@@ -319,8 +319,8 @@ u8 *opp_anmm_scale_cscale(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
         f *= opus_cwidth_scale_get(sub->characterId, o->inBattle);
         break;
     case 0x800:
-        MsGetChrScale(sub->characterId, o->mC0[0]);
-        f *= o->mC0[0][1];
+        MsGetChrScale(sub->characterId, o->drawMatrix[0]);
+        f *= o->drawMatrix[0][1];
         if (f < 0.0f) {
             f = -f;
         }

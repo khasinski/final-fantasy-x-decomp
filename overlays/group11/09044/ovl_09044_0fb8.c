@@ -45,7 +45,7 @@ void opus_draw_spline_shapes(ScriptThread *obj_arg, OpusPool *ctx_arg)
         op_spline_xyz(*pts, t, curve->path.values, curve->table, curve->count);
     }
 
-    matC0 = obj_arg->mC0;
+    matC0 = obj_arg->drawMatrix;
     node2 = opus_no_get(ctx, node, node->control.local.id);
     op_unit_m_scale(matC0, 1.0f);
     op_rt_m(matC0, matC0, node2->params, node2->pos);
@@ -71,7 +71,7 @@ void opus_draw_spline_shapes(ScriptThread *obj_arg, OpusPool *ctx_arg)
         u8 *packet;
         res_data = shapePacketAt(res, res->frames[0].offset);
         obj_arg->result.shape.flags = 128;
-        m40 = obj_arg->m40;
+        m40 = obj_arg->workMatrix.values;
         a1_tmp = node;
         a0_tmp = obj_arg;
         __asm__ volatile("" : "+r"(a1_tmp), "+r"(a0_tmp)); /* DEBT(ORDER): Keep the packet address and flags live through the transform setup. */
@@ -91,9 +91,9 @@ void opus_draw_spline_shapes(ScriptThread *obj_arg, OpusPool *ctx_arg)
     pts = ctx->slots.workBuffer;
     if (count > 0) {
         do {
-            VU0_ABM_APPLY_POINT(obj_arg->m80[3], matC0, pts);
+            VU0_ABM_APPLY_POINT(obj_arg->modelMatrix[3], matC0, pts);
 
-            if (obj_arg->m80[3][1] > node->pos[1]) {
+            if (obj_arg->modelMatrix[3][1] > node->pos[1]) {
                 node->flags.events |= 0x1000;
                 node2->flags.events |= 0x1000;
                 goto after_loop; /* goto: search hit: keep matching point and skip post-loop pts-- */
@@ -101,9 +101,9 @@ void opus_draw_spline_shapes(ScriptThread *obj_arg, OpusPool *ctx_arg)
 
             {
                 float sc = node->params[0].w * (1.0f / 4096.0f);
-                OVL_SCALE_MATRIX(obj_arg->m80, sc);
-                VU0_ABM_APPLY_POINT(obj_arg->m80[3], mtx_ret, pts);
-                VU0_ABM_MUL_MATRIX(obj_arg->m40, obj_arg->m2C0, obj_arg->m80);
+                OVL_SCALE_MATRIX(obj_arg->modelMatrix, sc);
+                VU0_ABM_APPLY_POINT(obj_arg->modelMatrix[3], mtx_ret, pts);
+                VU0_ABM_MUL_MATRIX(obj_arg->workMatrix.values, obj_arg->screenMatrix, obj_arg->modelMatrix);
             }
             obj_arg->result.shape.packet = op_shape_draw(res_data, &obj_arg->result.shape);
             i++;

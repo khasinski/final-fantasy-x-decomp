@@ -532,7 +532,7 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
 void opus_mdc_rec_init(OpWeaponTrail *l, int history, int subdivisions, int segments);
 int MsDetachWeapon(int a, int b);
 
-/* The second bone matrix spans the regular m80 and mC0 scratch slots. */
+/* The second bone matrix spans the regular modelMatrix and drawMatrix scratch slots. */
 typedef struct {
     float root[4][4];
     float first[4][4];
@@ -1228,11 +1228,11 @@ u16 *opu_mdmap(ScriptThread *th, u16 *pc)
         break;
     case 0x1000:
         pc += 1;
-        op_unit_m_scale(th->m80, sub->params[0].w * (1.0f / 1024));
-        op_rt_m(th->m80, th->m80, sub->params[0].xyz, sub->pos);
-        op_mul_m(th->m80, opus_local_get(th, sub), th->m80);
-        op_mul_m(th->mC0, th->m2C0, th->m80);
-        op_md_draw_map_test((OmdH *)0x6800000, th->mC0, (void *)0x1F00000);
+        op_unit_m_scale(th->modelMatrix, sub->params[0].w * (1.0f / 1024));
+        op_rt_m(th->modelMatrix, th->modelMatrix, sub->params[0].xyz, sub->pos);
+        op_mul_m(th->modelMatrix, opus_local_get(th, sub), th->modelMatrix);
+        op_mul_m(th->drawMatrix, th->screenMatrix, th->modelMatrix);
+        op_md_draw_map_test((OmdH *)0x6800000, th->drawMatrix, (void *)0x1F00000);
         break;
     case 0x2000:
         break;
@@ -1537,7 +1537,7 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
 {
     ScriptThread *th = th_arg;
     ScriptSub *sub = sub_arg;
-    register EncGrid *grid __asm__("$22") = p_arg; /* DEBT(REG): retain grid work in s6 across matrix calls */
+    EncGrid *grid = p_arg;
     OpusPool *pool = &th_arg->pool;
     void *mC0;
     void *m40;
@@ -1559,8 +1559,8 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         float unit;
         uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer */
         ctx->color.packed = 0x80808080;
-        mC0 = th->mC0;
-        m40 = th->m40;
+        mC0 = th->drawMatrix;
+        m40 = th->workMatrix.values;
         value = sub->data.draw.mode.drawId;
         ctx->drawId = value;
         *(u64 *)&ctx->uv.packed = 0;
@@ -1586,8 +1586,7 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         }
         op_unit_m_scale(m40, unit);
     }
-    th->m40[1][1] *= sub->params[1].w * (1.0f / 256.0f);
-    __asm__("" : "+r"(grid) : "m"(th->m40[1][1])); /* DEBT(ORDER): finish scaling before loading grid dimensions */
+    th->workMatrix.values[1][1] *= sub->params[1].w * (1.0f / 256.0f);
 
     span = grid->width << 6;
     halfSpan = (u32)span >> 1;
@@ -1620,10 +1619,10 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         th->result.vectors[0].z = f;
         th->result.vectors[0].w = 1.0f;
 
-        op_rt_m(th->m80, m40, p->rotation, th);
-        op_mul_m(th->m80, opus_local_get(th_arg, sub_arg), th->m80);
-        op_mul_m(mC0, th->m2C0, th->m80);
-        ctx->viewMatrix = th->m80;
+        op_rt_m(th->modelMatrix, m40, p->rotation, th);
+        op_mul_m(th->modelMatrix, opus_local_get(th_arg, sub_arg), th->modelMatrix);
+        op_mul_m(mC0, th->screenMatrix, th->modelMatrix);
+        ctx->viewMatrix = th->modelMatrix;
         ctx->packet = pool->packetCursor;
         pool->packetCursor = op1_md_draw(grid->model, ctx);
     }
@@ -1661,9 +1660,9 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     EncSurfaceCommand *command = w->command;
     OpMdDrawReq *request = &mem->scratch.draw;
     ScriptSub *source = w->sub;
-    void *scaleMatrix = mem->m80;
+    void *scaleMatrix = mem->modelMatrix;
     OpusPool *pool = w->pool;
-    void *projected = mem->mC0;
+    void *projected = mem->drawMatrix;
     ScriptSub *target = w->target;
 
     op_oef2_tex0_get(w->resource, command->texture, &buf);
@@ -2762,8 +2761,8 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
 
     sub = thread->sub;
     pool = &thread->pool;
-    m80 = (Vec4 *)thread->m80;
-    mC0 = (Vec4 *)thread->mC0;
+    m80 = (Vec4 *)thread->modelMatrix;
+    mC0 = (Vec4 *)thread->drawMatrix;
     req = &thread->scratch.draw;
     w = sub->work.mimic;
     __asm__("" : "+r"(w) : "r"(sub), "r"(pool), "r"(m80)); /* DEBT(ORDER): save the three pointers first; makes a0 a reload register */
@@ -2783,14 +2782,14 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
             p->pos[3] = partSub->params[0].xyz[1];
         }
         opus_get_bone_matrix(m80, w->srcEntry->chr, p->boneIdx);
-        OPU_COPY_QUAD(thread->m40[3], thread->m80[3]);
+        OPU_COPY_QUAD(thread->workMatrix.values[3], thread->modelMatrix[3]);
         op_unit_m((float *)m80);
-        *(u_long128 *)thread->m80[3] = *(const u_long128 *)thread->m40[3];
+        *(u_long128 *)thread->modelMatrix[3] = *(const u_long128 *)thread->workMatrix.values[3];
         __asm__("" : : "r"(i)); /* DEBT(ORDER): restore the translation before the scale is set up */
-        op_xyz_scale(thread->m40[0], p->pos, p->pos[3]);
+        op_xyz_scale(thread->workMatrix.values[0], p->pos, p->pos[3]);
         MMI_SQ_ZERO(0x50, thread);
         op_unit_m_scale(thread, partSub->params[0].w * (1.0f / 256.0f));
-        op_rt_m(mC0, thread, thread->m40[0], thread->m40[1]);
+        op_rt_m(mC0, thread, thread->workMatrix.values[0], thread->workMatrix.values[1]);
         op_mul_m(p->mat, m80, mC0);
     }
     if (Ch_GetHide(w->srcEntry->chr) != 0) {
@@ -2846,7 +2845,7 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
         req->localMatrix = m80;
         op_mul_m(mC0, rootMatrix, p->mat);
         op_mul_m(mC0, thread->localMatrix, mC0);
-        op_mul_m(mC0, thread->m2C0, mC0);
+        op_mul_m(mC0, thread->screenMatrix, mC0);
         op_md_chara_path3(mdcModel(entry), req);
     }
 }

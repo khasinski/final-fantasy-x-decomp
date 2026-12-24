@@ -348,9 +348,13 @@ typedef union OpusCommandResult {
 typedef struct ScriptThread {
     OpusCommandResult result;
     float translation[4];
-    float m40[4][4];
-    float m80[4][4];            /* matrices built by opu_mdmap */
-    float mC0[4][4];
+    /* The parent or bone matrix of a command, or up to four work vectors. */
+    union {
+        float values[4][4];
+        Vec4 vectors[4];
+    } workMatrix;
+    float modelMatrix[4][4];            /* matrices built by opu_mdmap */
+    float drawMatrix[4][4];
     /* Character transforms and draw setup reuse this scratch area.
        Keep the thread's four-byte alignment despite the packed UV pair. */
     union {
@@ -373,7 +377,7 @@ typedef struct ScriptThread {
     s16 *activeList;
     u8 pad228[0x58];
     float localMatrix[4][4];
-    float m2C0[4][4];
+    float screenMatrix[4][4];
     OpusPool pool;              /* copied in and out as a whole OpusPoolHeader */
 } ScriptThread;
 
@@ -609,7 +613,7 @@ typedef struct HwRegs2008250 {
     s8 b0A;
     s8 b0B;
     u8 pad0C[0x34];
-    u16 h40; /* OP_TEST_* resource mask */
+    u16 resourceMask; /* OP_TEST_* resource mask */
     s16 h42;
     s16 maxCameraDistance;
     u8 pad46[0x3A];

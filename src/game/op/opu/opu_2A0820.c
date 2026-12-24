@@ -465,8 +465,8 @@ u16 *opu_spl(ScriptThread *th, u16 *pc)
         }
         op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
         op_xyz_scale(th->result.values[1], th->result.values[1], 0.0625f);
-        op_vector_m_to(th->m40, sub->pos, th->result.values[1]);
-        op_mul_m(sub->data.localMatrix, th->localMatrix, th->m40);
+        op_vector_m_to(th->workMatrix.values, sub->pos, th->result.values[1]);
+        op_mul_m(sub->data.localMatrix, th->localMatrix, th->workMatrix.values);
         pc += 3;
         break;
     }
