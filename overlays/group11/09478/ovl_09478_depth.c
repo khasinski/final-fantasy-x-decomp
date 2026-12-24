@@ -42,11 +42,10 @@ void zanmato_compute_target_depth_anchors(void)
     displacement[1] = 0.0f;
     displacement[2] += 20.0f;
     displacement[3] = 1.0f;
-    /* padCB0: the first anchor, a vector without a name in paired_scene.h. */
-    MMI_COPY_VEC_A3_SRC_FIRST(scene->padCB0, scene->origin.f);
-    vec3_add_rotated_offset(rotation, (float *)scene->padCB0, displacement);
+    MMI_COPY_VEC_A3_SRC_FIRST(scene->targetPosition.f, scene->origin.f);
+    vec3_add_rotated_offset(rotation, scene->targetPosition.f, displacement);
     displacement[2] = 100.0f;
-    MMI_COPY_VEC_A3_SRC_FIRST(scene->poses[0].position.f, scene->padCB0);
+    MMI_COPY_VEC_A3_SRC_FIRST(scene->poses[0].position.f, scene->targetPosition.f);
     vec3_add_rotated_offset(rotation, scene->poses[0].position.f, displacement);
     MMI_COPY_VEC_A3_SRC_FIRST(scene->poses[1].position.f, scene->poses[0].position.f);
 }
