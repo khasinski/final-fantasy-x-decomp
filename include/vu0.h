@@ -84,7 +84,7 @@
 #endif
 /* A 128-bit copy through $a3 ($7) as two statements, for the places where one block (MMI_COPY_VEC_A3) gives other registers than the
  * original: each statement prepares only its own pointer.
- * DEBT(ORDER): MMI_COPY_LQ_A3_IN2 also lists the destination, which its text does not use (only ovl_09053_01b00f30.c needs it). */
+ * DEBT(ORDER): MMI_COPY_LQ_A3_IN2 also lists the destination, which its text does not use (only ovl_09053_01b00f30.c and beam_path.inc need it). */
 #if VU0_ASM
 #define MMI_COPY_LQ_A3(src) __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory")
 #define MMI_COPY_LQ_A3_IN2(dst, src) __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory")
