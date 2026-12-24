@@ -26,12 +26,15 @@ MACROS = """TRI_UNLIT TRI_LIT ENV_TRI_VCOL ENV_QUAD_VCOL ENV_TRI_FLAT SHADOW_TRI
     DIRECT_TRI_UNTEX_20 DIRECT_TRI_TEX_22 DIRECT_TRI_UNTEX_LIT DIRECT_TRI_TEX_LIT DIRECT_QUAD_UNTEX_LIT DIRECT_QUAD_TEX_LIT
     OT_FOG_TRI_UNTEX OT_FOG_TRI_TEX OT_FOG_QUAD_UNTEX OT_FOG_QUAD_TEX ONE8_TRI_UNTEX ONE8_TRI_TEX ONE8_QUAD_UNTEX ONE8_QUAD_TEX
     OT_TRI_UNTEX OT_TRI_TEX OT_QUAD_UNTEX OT_QUAD_TEX OT_TRI_UNTEX_LIT OT_TRI_TEX_LIT OT_QUAD_UNTEX_LIT OT_QUAD_TEX_LIT""".split()
-FOUR = {"TRI_UNLIT", "DIRECT_TRI_TEX_22"} | {m for m in MACROS if m.startswith(("SHADOW", "CLIP"))}   # no rows argument
+FOUR = {"TRI_UNLIT", "DIRECT_TRI_UNTEX", "DIRECT_TRI_TEX", "DIRECT_QUAD_UNTEX", "DIRECT_QUAD_TEX", "DIRECT_TRI_UNTEX_20",
+        "OT_TRI_UNTEX", "OT_TRI_TEX", "OT_QUAD_UNTEX", "OT_QUAD_TEX"} | {m for m in MACROS if m.startswith(("SHADOW", "CLIP"))}   # no rows argument
 
 # name: C statements. m = memory image, spr, req = the request in the scratchpad, omd, prim, count
 CASES = {}
 for name in MACROS:
     args = "prim, count, spr, vtx" + ("" if name in FOUR else ", rows")
+    if name == "DIRECT_TRI_TEX_22":     # the loop loads the row pointer again from the caller's copy
+        args += ", *(u_long128 *)savedRows"
     body = "OP_MD_LOAD_CLIP_BOUNDS(bounds); "
     if name.startswith("ONE8"):
         body += "OP_MD_INIT_ONE8_OT(spr); "
@@ -74,7 +77,7 @@ for name in "SPRITE SPRITE_DUAL SPRITE_FOG QUAD QUAD_DUAL QUAD_FOG".split():
 POINTERS = {"prim": PRIM, "vtx": VTX, "rows": ROWS, "clip": CLIP, "spr": SPR, "omd": OMD, "bounds": BOUNDS, "sizes": TEXSIZE,
             "fogParam": FOG, "mat": MATS, "mat2": MATS + 0x40, "points": VIEW, "packed": MATS + 0x400, "out": MATS + 0x800,
             "table": TABLE, "pkt": PACKET, "vna": OMD + 0x410, "shape": OMD + 0x1000, "draw": OMD + 0x2000,
-            "verts": OMD + 0x1020, "attrs": OMD + 0x1800}
+            "verts": OMD + 0x1020, "attrs": OMD + 0x1800, "savedRows": OMD + 0x3100}
 TYPES = {"spr": "void *", "omd": "OmdH *", "bounds": "ModelClipData *", "sizes": "u32 *", "shape": "OpShapePacket *", "verts": "s16 *"}
 
 C_SOURCE = r'''
@@ -117,7 +120,7 @@ u8 g_OpFogParamScale[16] __attribute__((aligned(16)));
 #include "op_md_scratch.h"
 #if !VU0_ASM
 #include "ffx/particle_work_ext.h"
-V6Env g_OpFogParam __attribute__((aligned(16)));
+OpFogParam g_OpFogParam __attribute__((aligned(16)));
 #endif
 #include "op_md_vu0.h"
 #include "op_shape_vu0.h"
@@ -321,6 +324,8 @@ class DrawMachine(Machine):
             return eval(re.sub(r"%(\d+)", lambda m: str(ops[int(m[1])][0]), a))
 
         def addr(a):
+            if "(" not in a:                         # an "m" operand: its address
+                return ops[int(a[1:])][0]
             i = a.rindex("(")
             return reg(a[i + 1:-1])[0] + imm(a[:i]) & U32
 
@@ -516,7 +521,9 @@ class DrawProgram(Program):
             for part in parts[1:3]:
                 for o in split_top(part, ","):
                     m = re.match(r'\s*"([^"]*)"\s*\(', o)
-                    if m:
+                    if m and m[1] == "m":
+                        ops.append(list(env[re.search(r"(\w+)\s*\)*\s*$", o)[1]]))
+                    elif m:
                         ops.append(self.operand(o[m.end():].rstrip()[:-1], env))
             machine.run(template, ops)
 
@@ -647,6 +654,7 @@ def build(name, rng):
     put(mem, ee + 0x390, "4I", at(ROWS + 0x400 if name in ("LIGHT_NORMALS_FFX",) else MATS + 0x2000 if name.startswith("POINT") else ROWS),
         at(VIEW if name.startswith("CLIP_") else VTX), at(CLIP), at(ROWS))
     put(mem, ee + 0x400, "I", at(ENV))
+    put(mem, OMD + 0x3100, "4I", at(ROWS), 0, 0, 0)
 
     # model header with the normal lists of the vertices
     vc = rng.choice((1, 5, 24))
