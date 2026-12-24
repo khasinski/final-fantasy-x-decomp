@@ -712,22 +712,29 @@ static inline GsAdPacket *_tk_PutTex0(GsAdPacket *cur, u64 tex, u32 col)
     return cur;
 }
 
+/* tkFinishPacket with the count computed in steps; the original has both forms. */
+static inline void tkFinishSpritePacket(TkDmaTag *tag, void *end)
+{
+    u32 n = (u8 *)end - (u8 *)tag;
+
+    n += 15; /* round up to quadwords, the tag itself does not count */
+    n = n / 16 - 1;
+    tag->control = 0x10;
+    tag->mark = 0;
+    tag->qwc = n;
+    tag->address = 0;
+    tag->vifNop = 0;
+    tag->vifDirect = 0x50000000 | n;
+}
+
 void TkMenuDrawSp3Tex0(u64 tex, u32 col)
 {
     GsAdPacket *packet = g_TkMenuPacketPtr;
     TkDmaTag *tag = (TkDmaTag *)packet;
-    u32 n;
 
     g_TkMenuPacketPtr = packet + 1;
     g_TkMenuPacketPtr = _tk_PutTex0(packet + 1, tex, col);
-    n = (u8 *)g_TkMenuPacketPtr - (u8 *)packet;
-    n = (n + 15) >> 4;
-    tag->control = 0x10;
-    tag->mark = 0;
-    tag->qwc = n - 1;
-    tag->address = 0;
-    tag->vifNop = 0;
-    tag->vifDirect = 0x50000000 | (n - 1);
+    tkFinishSpritePacket(tag, g_TkMenuPacketPtr);
 }
 
 void TkMenuDrawSp3R(int a, int b, int c)
@@ -782,21 +789,6 @@ void TkMenuDrawSp3AURHalf(int a, int b, int c, int d)
     g_TkMenuPacketPtr = packet + 1;
     g_TkMenuPacketPtr = MenuDraw_SpriteV8A(packet + 1, a, b, c, d);
     tkFinishPacket(packet, g_TkMenuPacketPtr);
-}
-
-/* tkFinishPacket with qwc written before mark. */
-static inline void tkFinishSpritePacket(TkDmaTag *tag, void *end)
-{
-    u32 n = (u8 *)end - (u8 *)tag;
-
-    n += 15; /* round up to quadwords, the tag itself does not count */
-    n = n / 16 - 1;
-    tag->control = 0x10;
-    tag->qwc = n;
-    tag->mark = 0;
-    tag->address = 0;
-    tag->vifNop = 0;
-    tag->vifDirect = 0x50000000 | n;
 }
 
 void TkMenuDrawSp3WithBorder(int x, int y, int z)
