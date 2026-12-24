@@ -122,8 +122,6 @@ int KeDirAtan2(const Vec4 *v, float *out)
 }
 
 float KeVu0Sqrt(float x);
-extern double g_KeDirAnglePiRotZ;
-extern double g_KeDirAnglePiRotX;
 
 void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
     Vec4 *direction;
@@ -141,19 +139,12 @@ void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
             v.x = -y;
             v.y = x;
             if (KeDirAtan2(&v, &out) != 0) {
-                double scaled = fptodp(out * 32768.0f);
-                double d;
-                /* DEBT(FAKE): the original loads the literal 3.141592654 from its constant pool through $at, here and below */
-                MIPS_LD_CONST(d, g_KeDirAnglePiRotZ);
-                angles[2] = dptoli(dpdiv(scaled, d));
+                angles[2] = out * 32768.0f / 3.141592654;
             }
             v.x = KeVu0Sqrt(y * y + x * x);
             v.y = -direction->z;
             if (KeDirAtan2(&v, &out) != 0) {
-                double scaled = fptodp(out * 32768.0f);
-                double d;
-                MIPS_LD_CONST(d, g_KeDirAnglePiRotX);
-                angles[0] = dptoli(dpdiv(scaled, d));
+                angles[0] = out * 32768.0f / 3.141592654;
             }
         }
     }
