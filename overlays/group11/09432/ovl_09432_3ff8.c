@@ -1,14 +1,13 @@
 #include "ego_spark.h"
 
-void ego_rise_and_drift_task(EgoTaskCall *call)
+/* A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline void ego_rise_and_drift_step(EgoTaskCall *call, EgoRiseAndDrift *drift)
 {
-    EgoRiseAndDrift *drift = call->context;
-
-top:
     switch (drift->state) {
     case 0:
         drift->state = 20;
-        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        ego_rise_and_drift_step(call, drift);
+        return;
     case 20:
         drift->timer = 60;
         drift->speed = 7.0f;
@@ -20,7 +19,8 @@ top:
             break;
         }
         drift->state = 10;
-        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        ego_rise_and_drift_step(call, drift);
+        return;
     case 10:
         drift->spinSpeed = 0;
         drift->state = 11;
@@ -67,4 +67,11 @@ top:
         break;
     }
     drift->timer--;
+}
+
+void ego_rise_and_drift_task(EgoTaskCall *call)
+{
+    EgoRiseAndDrift *drift = call->context;
+
+    ego_rise_and_drift_step(call, drift);
 }

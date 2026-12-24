@@ -1,10 +1,10 @@
-#include "ffx/particle_step.h"
 /* Overlay 09528: particle scene and timed callback helpers. */
 #include "ffx/oef2.h"
 #include "timed_effect.h"
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
+#include "looping_particle.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -13,7 +13,6 @@ extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;
 extern Oef2Hdr *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern void *g_lulu_chr;
 extern char g_msg_pc_lulu[];
 void *AtelGetCharHandleFromBindPC2(int);
@@ -96,13 +95,8 @@ int salvage_light_part0_update(Slot80 *p)
         g_light_rise_speed -= 0.3f;
         sceVu0CopyVector(g_light_last_pos, &p->pose.position.x);
     }
-    pppSetMatrix(p);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(p);
+    if (!RunPart(p)) {
+        FreePart(p);
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
     }
@@ -113,9 +107,7 @@ int salvage_light_part0_end(Slot80 *p)
 {
     effect_debug_log(g_msg_s1_light_close, g_effect_frame);
     Sg_PLightDispose();
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 int salvage_light_part1_start(Slot80 *p)
@@ -128,21 +120,16 @@ int salvage_light_part1_start(Slot80 *p)
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
     p->pose.angles[3] = 1;
-    p->pose.scale[0] = 1.3193949460983276f;
-    p->pose.scale[1] = 1.3193949460983276f;
-    p->pose.scale[2] = 1.3193949460983276f;
+    p->pose.scale[0] = 1.319395f;
+    p->pose.scale[1] = 1.319395f;
+    p->pose.scale[2] = 1.319395f;
     p->pose.scale[3] = 1.0f;
 }
 
 int salvage_light_part1_update(Slot80 *p)
 {
-    pppSetMatrix(p);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-        _pppAllFreePObject(p);
+    if (!RunPart(p)) {
+        FreePart(p);
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
     }
@@ -156,9 +143,7 @@ int salvage_light_part1_end(Slot80 *p)
 {
     effect_debug_log(g_msg_s1_flash_close, g_effect_frame);
     Sg_PLightDispose();
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppAllFreePObject(p);
-    return 1;
+    return FreePart(p);
 }
 
 int salvage_light_init(int a)

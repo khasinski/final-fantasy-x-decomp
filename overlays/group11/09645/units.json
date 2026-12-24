@@ -223,8 +223,8 @@
       "EgoNdPart_init": "0x01B12D08",
       "EgoSe_init": "0x01B12498",
       "EgoSe_start_thunk": "0x01B12460",
-      "func_01B0A900": "0x01B0A900",
-      "func_01B0A7F8": "0x01B0A7F8",
+      "EgoChr_detach_thunk": "0x01B0A900",
+      "EgoChr_restore_thunk": "0x01B0A7F8",
       "EgoListItm_unlink": "0x01B13D60"
     }
   }

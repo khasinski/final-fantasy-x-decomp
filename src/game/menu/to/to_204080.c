@@ -10,6 +10,7 @@
 #include "ffx/gs_psm.h"
 #include "ffx/op_pad.h"
 #include "ffx/disc_ptr.h"
+#include "ffx/message_codes.h"
 extern u8 g_TOGlyphInfo[];
 
 u8 *TOSkipWords(u8 *text, int count)
@@ -259,18 +260,18 @@ void TOSetMessageFunc(s32 id, s32 func)
 int TOGetWordCount(int id, u8 *text)
 {
     int count = 0;
-    while (*text >= 3) {
+    while (*text >= MESSAGE_NEWLINE) {
         switch (TOGetGroup(*text)) {
-        case 4:
+        case MESSAGE_GROUP_CHARACTER:
             count++;
             break;
-        case 2:
-            if (*text == 0x10 && (unsigned)(text[1] - 0x50) < 0x10)
+        case MESSAGE_GROUP_CONTROL:
+            if (*text == MESSAGE_INPUT && (unsigned)(text[1] - 0x50) < 0x10)
                 count += TOGetChangeMacroWordCount(id, text);
-            if (*text == 0xB) count++;
-            if (*text == 9 && text[1] >= 0xC0) count++;
+            if (*text == MESSAGE_BUTTON) count++;
+            if (*text == MESSAGE_WAIT && text[1] >= 0xC0) count++;
             break;
-        case 3:
+        case MESSAGE_GROUP_MACRO:
             count += TOGetChangeMacroWordCount(id, text);
             break;
         }
@@ -284,16 +285,16 @@ int TOGetWordCountLimit(int id, u8 *text, int limit)
     int count = 0;
     while (*text > limit) {
         switch (TOGetGroup(*text)) {
-        case 4:
+        case MESSAGE_GROUP_CHARACTER:
             count++;
             break;
-        case 2:
-            if (*text == 0x10 && (unsigned)(text[1] - 0x50) < 0x10)
+        case MESSAGE_GROUP_CONTROL:
+            if (*text == MESSAGE_INPUT && (unsigned)(text[1] - 0x50) < 0x10)
                 count += TOGetChangeMacroWordCount(id, text);
-            if (*text == 0xB) count++;
-            if (*text == 9 && text[1] >= 0xC0) count++;
+            if (*text == MESSAGE_BUTTON) count++;
+            if (*text == MESSAGE_WAIT && text[1] >= 0xC0) count++;
             break;
-        case 3:
+        case MESSAGE_GROUP_MACRO:
             count += TOGetChangeMacroWordCount(id, text);
             break;
         }
@@ -304,7 +305,7 @@ int TOGetWordCountLimit(int id, u8 *text, int limit)
 
 u8 *TOGetPageEndAddress(u8 *text)
 {
-    while (*text > 2) {
+    while (*text > MESSAGE_PAGE_2) {
         text = TOSkipCode(text);
     }
     return text;
@@ -539,7 +540,7 @@ int TOCountLineBreaks(u8 *text)
     int count = 0;
 
     while (*text) {
-        if (*text == 0x10 && text[1] != 0xFF) {
+        if (*text == MESSAGE_INPUT && text[1] != 0xFF) {
             count++;
         }
         text = TOSkipCode(text);
@@ -867,6 +868,33 @@ int TOGetEasyMesWHFontL(u8 *text, int *w, int *h)
     return 0;
 }
 
+/* Space between two lines; the modes 1 and 3 take more */
+static inline int msgLineGap(int fontMode)
+{
+    if (fontMode == 1 || fontMode == 3) {
+        return 4;
+    }
+    return 2;
+}
+
+/* Start of a line of this width in the middle of the window */
+static inline int msgCenterX(TOMsgWindow *window, int width)
+{
+    return (window->box.x1 - window->box.x0 - width) / 2;
+}
+
+static inline void msgFindWidestChoice(int id)
+{
+    int i;
+
+    g_TOMsgSelects[id]->maxWidth = 0;
+    for (i = 0; i < g_TOMsgSelects[id]->limit; i++) {
+        if (g_TOMsgSelects[id]->entries[i].width > g_TOMsgSelects[id]->maxWidth) {
+            g_TOMsgSelects[id]->maxWidth = g_TOMsgSelects[id]->entries[i].width;
+        }
+    }
+}
+
 s32 TOConvAlbhedWord(u8 *s, u8 *buf);
 void TOSetMessageChoice(int id, int count, int x, int y, int width);
 
@@ -887,16 +915,12 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
     int padFlag;
 
     scanMode &= 0xF; /* from here on where to stop, 0: at the end of the text, 1: of the page, 3: of the line */
-    if (fontMode == 1 || fontMode == 3) {
-        lineGap = 4;
-    } else {
-        lineGap = 2;
-    }
+    lineGap = msgLineGap(fontMode);
     curH = lineGap + 18;
     padFlag = (fontMode == 3);
     do {
         switch (TOGetGroup(*text)) {
-        case 4:
+        case MESSAGE_GROUP_CHARACTER:
             if (id >= 0 && g_TOMsgWindows[id]->albhed == 0x4000) {
                 TOConvAlbhedWord(text, buf);
                 TOGetFontWidthInterMode(buf, fontMode, &charW);
@@ -905,7 +929,7 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
             }
             curW += charW;
             break;
-        case 1:
+        case MESSAGE_GROUP_BREAK:
             if (padFlag == 1 && curW > 0) {
                 curW += 5;
             }
@@ -914,14 +938,14 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
             }
             curW = 0;
             switch (*text) {
-            case 0:
+            case MESSAGE_END:
                 if (curH > maxH) {
                     maxH = curH;
                 }
                 running = 0;
                 break;
-            case 1:
-            case 2:
+            case MESSAGE_PAGE:
+            case MESSAGE_PAGE_2:
                 if (curH > maxH) {
                     maxH = curH;
                 }
@@ -930,7 +954,7 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
                     running = 0;
                 }
                 break;
-            case 3:
+            case MESSAGE_NEWLINE:
                 curH += 18 + lineGap;
                 if (scanMode == 3) {
                     if (curH > maxH) {
@@ -941,9 +965,9 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
                 break;
             }
             break;
-        case 2:
-            if (*text == 7) {
-                if (id >= 0 && text[1] == 0x38 && g_TOMsgWindows[id]->prefixWords == 0) {
+        case MESSAGE_GROUP_CONTROL:
+            if (*text == MESSAGE_POSITION) {
+                if (id >= 0 && text[1] == MESSAGE_POSITION_CENTER_FIRST && g_TOMsgWindows[id]->prefixWords == 0) {
                     g_TOMsgWindows[id]->centered = 1;
                 }
                 if ((s8)(text[1] - 0x40) >= 0) {
@@ -953,7 +977,7 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
                     curW += text[1] - 0xE0;
                 }
             } else {
-                if (*text == 0xE) {
+                if (*text == MESSAGE_SPACING) {
                     if (text[1] == 0x40 && padFlag == 0) {
                         padFlag = 1;
                     }
@@ -962,10 +986,10 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
                         padFlag = 0;
                     }
                 }
-                if (*text == 0xB) {
+                if (*text == MESSAGE_BUTTON) {
                     curW += TOGetButtonIconWidth(text[1]);
                 }
-                if (*text == 0x10 && id >= 0) {
+                if (*text == MESSAGE_INPUT && id >= 0) {
                     if (text[1] >= 0x50 && text[1] < 0x60) {
                         TOIntToMes(g_TOMsgSelects[id]->value, numBuf, text[1] - 0x4F, 1);
                         _TOGetMessageWH(id, numBuf, &subW, &subH, fontMode, 0);
@@ -978,7 +1002,7 @@ u8 *_TOGetMessageWH(int id, u8 *text, s16 *outW, s16 *outH, int fontMode, int sc
                 }
             }
             break;
-        case 3:
+        case MESSAGE_GROUP_MACRO:
             curW += TOGetChangeMacroWidth(id, text, fontMode);
             break;
         }
@@ -1003,19 +1027,14 @@ void _TOScanSelecterWH(int id, u8 *text, int fontMode, int scanFlags)
     int curW = 0;
     int running = 1;
     int curH;
-    int i;
 
-    if (fontMode == 1 || fontMode == 3) {
-        lineGap = 4;
-    } else {
-        lineGap = 2;
-    }
+    lineGap = msgLineGap(fontMode);
     g_TOMsgSelects[id]->first = 0;
     g_TOMsgSelects[id]->limit = 0;
     curH = lineGap + 18;
     do {
         switch (TOGetGroup(*text)) {
-        case 4:
+        case MESSAGE_GROUP_CHARACTER:
             if (g_TOMsgWindows[id]->albhed == 0x4000) {
                 TOConvAlbhedWord(text, buf);
                 TOGetFontWidthInterMode(buf, fontMode, &charW);
@@ -1024,7 +1043,7 @@ void _TOScanSelecterWH(int id, u8 *text, int fontMode, int scanFlags)
             }
             curW += charW;
             break;
-        case 1:
+        case MESSAGE_GROUP_BREAK:
             if (entry != 0) {
                 entry->width = curW - (u16)entry->x;
                 entry = 0;
@@ -1032,20 +1051,20 @@ void _TOScanSelecterWH(int id, u8 *text, int fontMode, int scanFlags)
             curW = 0;
             if (g_TOMsgWindows[id]->centered == 1) {
                 _TOGetMessageWH(id, text + 1, &subW, &subH, fontMode, 3);
-                curW = (g_TOMsgWindows[id]->box.x1 - g_TOMsgWindows[id]->box.x0 - subW) / 2;
+                curW = msgCenterX(g_TOMsgWindows[id], subW);
             }
             switch (*text) {
-            case 0:
+            case MESSAGE_END:
                 running = 0;
                 break;
-            case 1:
-            case 2:
+            case MESSAGE_PAGE:
+            case MESSAGE_PAGE_2:
                 curH = lineGap + 18;
                 if (mode != 0) {
                     running = 0;
                 }
                 break;
-            case 3:
+            case MESSAGE_NEWLINE:
                 curH += 18 + lineGap;
                 if (mode == 3) {
                     if (curH > maxH) {
@@ -1056,14 +1075,14 @@ void _TOScanSelecterWH(int id, u8 *text, int fontMode, int scanFlags)
                 break;
             }
             break;
-        case 2:
-            if (*text == 7) {
+        case MESSAGE_GROUP_CONTROL:
+            if (*text == MESSAGE_POSITION) {
                 _TOGetMessageWH(id, text + 2, &subW, &subH, fontMode, 3);
-                if (text[1] == 0x38) {
-                    curW = (g_TOMsgWindows[id]->box.x1 - g_TOMsgWindows[id]->box.x0 - subW) / 2;
+                if (text[1] == MESSAGE_POSITION_CENTER_FIRST) {
+                    curW = msgCenterX(g_TOMsgWindows[id], subW);
                 } else {
-                    if (text[1] == 0x31) {
-                        curW = (g_TOMsgWindows[id]->box.x1 - g_TOMsgWindows[id]->box.x0 - subW) / 2;
+                    if (text[1] == MESSAGE_POSITION_CENTER) {
+                        curW = msgCenterX(g_TOMsgWindows[id], subW);
                     }
                     if ((s8)(text[1] - 0x40) >= 0) {
                         curW = (text[1] - 0x40) * 4;
@@ -1073,10 +1092,10 @@ void _TOScanSelecterWH(int id, u8 *text, int fontMode, int scanFlags)
                     }
                 }
             } else {
-                if (*text == 0xB) {
+                if (*text == MESSAGE_BUTTON) {
                     curW += TOGetButtonIconWidth(text[1]);
                 }
-                if (*text == 0x10) {
+                if (*text == MESSAGE_INPUT) {
                     if (text[1] >= 0x50 && text[1] < 0x60) {
                         TOIntToMes(g_TOMsgSelects[id]->value, numBuf, text[1] - 0x4F, 1);
                         _TOGetMessageWH(id, numBuf, &subW, &subH, fontMode, 0);
@@ -1099,18 +1118,13 @@ void _TOScanSelecterWH(int id, u8 *text, int fontMode, int scanFlags)
                 }
             }
             break;
-        case 3:
+        case MESSAGE_GROUP_MACRO:
             curW += TOGetChangeMacroWidth(id, text, fontMode);
             break;
         }
         text = TOSkipCode(text);
     } while (running != 0);
-    g_TOMsgSelects[id]->maxWidth = 0;
-    for (i = 0; i < g_TOMsgSelects[id]->limit; i++) {
-        if (g_TOMsgSelects[id]->entries[i].width > g_TOMsgSelects[id]->maxWidth) {
-            g_TOMsgSelects[id]->maxWidth = g_TOMsgSelects[id]->entries[i].width;
-        }
-    }
+    msgFindWidestChoice(id);
 }
 
 void TOSetMacroCommandBaseType(int id, int index, int type)
@@ -1190,7 +1204,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *code)
     u8 index = code[1] - 0x30;
 
     switch (code[0]) {
-    case 0x12:
+    case MESSAGE_MACRO_COMMAND:
         if (code[1] < 0x50) {
             if (g_TOMacroCmds[id][index]->type == -1) {
                 return g_TOMacroFallbackText;
@@ -1272,15 +1286,15 @@ u8 *TOGetChangeMacroAddress(int id, u8 *code)
             ret = table + offset;
         }
         break;
-    case 0x13:
+    case MESSAGE_MACRO_CHARACTER:
         ret = TOGetSaveChrName(index);
         break;
     case 0x14:
     case 0x15:
     case 0x18:
         break;
-    case 0x16:
-    case 0x17: {
+    case MESSAGE_MACRO_ITEM:
+    case MESSAGE_MACRO_ITEM_2: {
         BattleItemData *item = MsGetRomItem(index, &textBase);
         ret = (u8 *)(textBase + (u16)item->action.name.parts[0].offset);
         break;
@@ -1299,10 +1313,10 @@ u8 *TOGetChangeMacroAddress(int id, u8 *code)
         offset = ((u16 (*)[2])table)[index][g_TOMsgWindows[id]->macroColumn];
         ret = table + offset;
         break;
-    case 0x23:
+    case MESSAGE_MACRO_KEY_ITEM:
         ret = MsImportantName(index);
         break;
-    case 0x10:
+    case MESSAGE_INPUT:
         if ((u8)(code[1] - 0x50) < 8) {
             g_TOMsgSelects[id]->value = TOIntToMes(g_TOMsgSelects[id]->value, g_TOMacroTextBuf, code[1] - 0x4F, 1);
             ret = g_TOMacroTextBuf;
@@ -1361,7 +1375,7 @@ int TOGetChangeMacroWidth(int id, u8 *code, int flags)
         if (TOGetGroup(*text) == 3) {
             width += TOGetChangeMacroWidth(id, text, flags);
             text = TOSkipCode(text);
-        } else if (*text == 7 && (u8)(text[1] - 0xE1) < 0xF) { /* 0xE1..0xEF */
+        } else if (*text == MESSAGE_POSITION && (u8)(text[1] - 0xE1) < 0xF) { /* 0xE1..0xEF */
             width += text[1] - 0xE0;
             text = TOSkipCode(text);
         } else {
@@ -1380,7 +1394,7 @@ int TODrawChangeMacroLimit(int id, u8 *text, TextItem *item, int count, int limi
         return 0;
     }
     while (*text != 0 && count < limit) {
-        if (*text == 7) {
+        if (*text == MESSAGE_POSITION) {
             if (text[1] >= 0xE0 && text[1] < 0xF0) {
                 item->box.x0 += text[1] - 0xE0;
             }
@@ -1406,7 +1420,7 @@ void TODrawChangeMacro2(TOMsgWindow *window, u8 *text, TextItem *item)
         return;
     }
     while (*text != 0 && window->wordIndex < window->shownWords) {
-        if (*text == 7) {
+        if (*text == MESSAGE_POSITION) {
             if (text[1] >= 0xE0 && text[1] < 0xF0) {
                 item->box.x0 += text[1] - 0xE0;
             }
@@ -1434,7 +1448,7 @@ void TODrawMovieChangeMacro2(TOMsgWindow *window, u8 *text, TextItem *item)
         return;
     }
     while (*text != 0 && window->wordIndex < window->shownWords) {
-        if (*text == 7) {
+        if (*text == MESSAGE_POSITION) {
             if (text[1] >= 0xE0 && text[1] < 0xF0) {
                 item->box.x0 += text[1] - 0xE0;
             }

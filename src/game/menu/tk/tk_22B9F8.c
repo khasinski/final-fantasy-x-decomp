@@ -7,6 +7,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
+#include "ffx/op_pad.h"
 
 extern s32 g_TkMenuEquipKeptHP[];
 extern s32 g_TkMenuEquipKeptMP[];
@@ -187,20 +188,15 @@ void MenuEquip_PickItem(void)
 }
 
 
-int TkMn2ArmsRefreshArms(int *stp)
+/* One step of loading the weapon models. A step that goes on at once calls the function again; the compiler makes a jump of it. */
+static inline int MenuEquip_RefreshModelsStep(int *state, int step, EvGameState *prevCtrl, int total, int ret)
 {
-    int ret = 0;
-    EvGameState *prevCtrl = AtelChangeCurrentCtrl(0);
-    int total = AtelGetTotalActorNumber2();
-    int st = *stp;
-
-again:
-    switch (st) {
+    switch (step) {
     case 0:
         g_TkMn2ArmsRefreshIndex = -1;
         /* fallthrough */
     case 1:
-        *stp = 9;
+        *state = 9;
         /* fallthrough */
     case 9:
         g_TkMn2ArmsRefreshIndex++;
@@ -216,24 +212,21 @@ again:
                 }
             }
             if (ok) {
-                *stp = 2;
-                st = 2;
+                *state = 2;
+                return MenuEquip_RefreshModelsStep(state, 2, prevCtrl, total, ret);
             } else {
-                st = 9;
+                return MenuEquip_RefreshModelsStep(state, 9, prevCtrl, total, ret);
             }
         } else {
-            st = 10;
+            return MenuEquip_RefreshModelsStep(state, 10, prevCtrl, total, ret);
         }
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 2:
-        st = 3;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        return MenuEquip_RefreshModelsStep(state, 3, prevCtrl, total, ret);
     case 3: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         int id = AtelGetBoundPcId(w);
         if (!(w->attachmentMask & 1) || g_TkMenuEquipCharWeaponIds[id] == TkMenuGetWeapon(id)) {
-            st = 6;
-            goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+            return MenuEquip_RefreshModelsStep(state, 6, prevCtrl, total, ret);
         }
         if (w->attachments.bindings.parts.characters[0] != 0) {
             TkCh_Dispose(w->attachments.bindings.parts.characters[0]);
@@ -242,15 +235,14 @@ again:
         w->attachments.bindings.parts.characters[0] = 0;
         w->attachments.modelIds[0] = MsGetSaveChrWeaponModel(id);
         Ch_DataRead(w->attachments.modelIds[0]);
-        *stp = 4;
+        *state = 4;
     }
     case 4: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         if (Ch_DataReadSync(w->attachments.modelIds[0]) == 1) {
             break;
         }
-        st = 5;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        return MenuEquip_RefreshModelsStep(state, 5, prevCtrl, total, ret);
     }
     case 5: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
@@ -260,8 +252,7 @@ again:
         TkCh_BindToElem(w->bindingId, w->attachments.bindings.parts.characters[0], w->character, w->attachments.bindings.parts.elementIds[0], 0);
         Ch_EnClip(w->attachments.bindings.parts.characters[0], w->attachments.clipFlags[0].enabled);
         Ch_Vu1SetClipmode(w->attachments.bindings.parts.characters[0], w->attachments.clipFlags[0].mode);
-        st = 6;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        return MenuEquip_RefreshModelsStep(state, 6, prevCtrl, total, ret);
     }
     case 6: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
@@ -278,21 +269,19 @@ again:
                 w->attachments.modelIds[1] = MsGetSaveChrArmorModel(id);
                 if (w->attachments.modelIds[1] != 0) {
                     Ch_DataRead(w->attachments.modelIds[1]);
-                    *stp = 7;
+                    *state = 7;
                     break;
                 }
             }
         }
-        st = 9;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        return MenuEquip_RefreshModelsStep(state, 9, prevCtrl, total, ret);
     }
     case 7: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         if (Ch_DataReadSync(w->attachments.modelIds[1]) == 1) {
             break;
         }
-        st = 8;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        return MenuEquip_RefreshModelsStep(state, 8, prevCtrl, total, ret);
     }
     case 8: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
@@ -302,8 +291,7 @@ again:
         TkCh_BindToElem(w->bindingId, w->attachments.bindings.parts.characters[1], w->character, w->attachments.bindings.parts.elementIds[1], 1);
         Ch_EnClip(w->attachments.bindings.parts.characters[1], w->attachments.clipFlags[1].enabled);
         Ch_Vu1SetClipmode(w->attachments.bindings.parts.characters[1], w->attachments.clipFlags[1].mode);
-        st = 9;
-        goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
+        return MenuEquip_RefreshModelsStep(state, 9, prevCtrl, total, ret);
     }
     case 10:
         ret = 1;
@@ -313,6 +301,14 @@ again:
     return ret;
 }
 
+int TkMn2ArmsRefreshArms(int *state)
+{
+    int ret = 0;
+    EvGameState *prevCtrl = AtelChangeCurrentCtrl(0);
+    int total = AtelGetTotalActorNumber2();
+
+    return MenuEquip_RefreshModelsStep(state, *state, prevCtrl, total, ret);
+}
 extern int g_TkMenuEquipOldGear;
 extern char g_TkMenuEquipKeepHpFmt[];
 extern char g_TkMenuEquipNowHpFmt[];
@@ -393,17 +389,17 @@ again:
         } else {
             g_TkMenuEquipAbilityGear = TkMenuGetWeapon(TkMenuGetCurrentPlayer());
         }
-        if (padTrg & 0x40) {
+        if (padTrg & OP_PAD_CROSS) {
             PLAY_SE(0x80000004);
             *stp = 13;
             break;
         }
-        if (padTrg & 0x20) {
+        if (padTrg & OP_PAD_CIRCLE) {
             PLAY_SE(0x80000001);
             *stp = 11;
             break;
         }
-        if (padRep & 0x5000) {
+        if (padRep & (OP_PAD_UP | OP_PAD_DOWN)) {
             PLAY_SE(0x80000001);
             g_TkMenuEquipIsArmor = (g_TkMenuEquipIsArmor == 0);
             break;
@@ -414,12 +410,12 @@ again:
         if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
-        if ((padRep & 4) && pad0 == 4) {
+        if ((padRep & OP_PAD_L1) && pad0 == OP_PAD_L1) {
             SndSepPlaySimple(0x80000004);
             TkMenuSetPrevPlayer();
             break;
         }
-        if ((padRep & 8) && pad0 == 8) {
+        if ((padRep & OP_PAD_R1) && pad0 == OP_PAD_R1) {
             SndSepPlaySimple(0x80000004);
             TkMenuSetNextPlayer();
             break;

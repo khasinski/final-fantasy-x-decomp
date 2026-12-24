@@ -1,7 +1,5 @@
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern char g_msg_s3_absorb2_init[];
 
@@ -21,11 +19,7 @@ int geosgano_absorb2_init(Slot80 *p)
     p->pose.position.y = -120.2277374f;
     p->pose.position.z = 149.7311249f;
     p->pose.position.w = 0.0f;
-    p->pose.angles[0] = 0;
-    p->pose.angles[1] = 0x60D0;
-    p->pose.angles[2] = 0;
-    p->pose.angles[3] = 1;
-    p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.2326869965f;
-    p->pose.scale[3] = 1.0f;
+    SetPartAngles(p, 0, 0x60D0, 0);
+    SetPartScale(p, 0.2326869965f);
     return 1;
 }

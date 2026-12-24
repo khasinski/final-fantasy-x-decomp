@@ -1554,6 +1554,8 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
     {
         float unit;
         uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer */
+        u32 word; /* the draw flags, then the draw parameters */
+        u32 offsets;
         ctx->color.packed = 0x80808080;
         mC0 = th->drawMatrix;
         m40 = th->workMatrix.values;
@@ -1563,23 +1565,19 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         f = sub->params[0].w;
         unit = f * (1.0f / 2097152.0f);
         rz = sub->velocity[0].xyz[2];
-        th->scratch.draw.flags = sub->data.draw.flags;
-        {
-            u32 offsets;
-            value = (uptr)*(void *volatile *)&pool->slots.workBuffer; /* DEBT(ORDER): load the work buffer after the draw flags. */
-            offsets = sub->data.draw.textureOffsets.packed;
-            *(volatile u32 *)&ctx->specular = 0; /* DEBT(FAKE): the plain store gives other code */
-            ctx->textureOffsets.packed = offsets;
-        }
+        word = sub->data.draw.flags;
+        th->scratch.draw.flags = word;
+        value = (uptr)pool->slots.workBuffer;
+        offsets = sub->data.draw.textureOffsets.packed;
+        *(volatile u32 *)&ctx->specular = 0; /* DEBT(FAKE): the plain store gives other code */
+        ctx->textureOffsets.packed = offsets;
         __builtin_memset(&ctx->geometry, 0, sizeof(ModelGeometry));
         *(volatile u32 *)&ctx->secondMatrix = 0; /* DEBT(FAKE): the plain store gives other code */
-        {
-            u32 w40 = sub->data.draw.params.word;
-            ctx->x40 = w40;
-            ctx->matrix = mC0;
-            __asm__("" : "+r"(w40), "+r"(value)); /* DEBT(ORDER): load parameters before writing the matrix */
-            *(void **)&ctx->workBuffer = (void *)value; /* DEBT(CAST): stored as void *, with the u8 * type of the field gcc swaps $2 and $5 in the loads before it */
-        }
+        word = sub->data.draw.params.word;
+        ctx->x40 = word;
+        ctx->matrix = mC0;
+        __asm__("" : "+r"(word), "+r"(value)); /* DEBT(ORDER): load parameters before writing the matrix */
+        ctx->workBuffer = (u8 *)value;
         op_unit_m_scale(m40, unit);
     }
     th->workMatrix.values[1][1] *= sub->params[1].w * (1.0f / 256.0f);

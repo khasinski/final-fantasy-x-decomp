@@ -5,6 +5,7 @@
  */
 #include "oef_particle_slot.h"
 #include "fade_quad_packet.h"
+#include "ffx/gs_env.h"
 
 typedef struct ObliterationActor {
     int id;             /* 0x00 */
@@ -17,16 +18,12 @@ typedef struct ObliterationActor {
     float pos[4];       /* 0x20 */
 } ObliterationActor;
 
-typedef struct Blk176 {
-    unsigned long long q[22];
-} Blk176;
-
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
 extern float g_attached_part_offsets[][4];
-extern Blk176 g_gs_env_restore_packet;
+extern GsEnvPacket g_gs_env_restore_packet;
 extern int g_effect_id;
 extern void *g_sound_cue_0;
 extern void *g_sound_cue_1;
@@ -51,7 +48,6 @@ extern ObliterationActor g_target_actors[];
 extern int g_target_count;
 extern HeapCfg g_particle_cfg_data;
 extern u8 g_effect_oef2_data[];
-extern Blk176 g_GsEnvInitPacket;
 
 void pppGetRotMatrixY(void *mtx, int angle);
 void sceVu0ApplyMatrix(void *out, void *matrix, void *in);
@@ -120,18 +116,19 @@ void penance_actor_set_motion(ObliterationActor *actor, int motion)
     }
 }
 
-float effect_trapezoid_envelope(int cur, int start, int fin, int hold, int fout)
+/* 0 to 1 over fadeIn frames from start on, 1 until frame holdEnd, back to 0 over fadeOut frames */
+float effect_trapezoid_envelope(int cur, int start, int fadeIn, int holdEnd, int fadeOut)
 {
     int elapsed = cur - start;
 
     if (elapsed > 0) {
-        hold -= start;
-        if (elapsed < hold + fout) {
-            if (elapsed <= fin) {
-                return (float)elapsed / (float)fin;
+        holdEnd -= start;
+        if (elapsed < holdEnd + fadeOut) {
+            if (elapsed <= fadeIn) {
+                return (float)elapsed / (float)fadeIn;
             }
-            if (elapsed > hold) {
-                return 1.0f - (float)(elapsed - hold) / (float)fout;
+            if (elapsed > holdEnd) {
+                return 1.0f - (float)(elapsed - holdEnd) / (float)fadeOut;
             }
             return 1.0f;
         }
@@ -139,13 +136,13 @@ float effect_trapezoid_envelope(int cur, int start, int fin, int hold, int fout)
     return 0.0f;
 }
 
-void obliteration_color_scale_step(int cur, int start, int fin, int hold, int fout, int unused,
+void obliteration_color_scale_step(int cur, int start, int fadeIn, int holdEnd, int fadeOut, int unused,
     float red, float green, float blue, float alpha)
 {
     float scale[4];
     float amount;
 
-    amount = effect_trapezoid_envelope(cur, start, fin, hold, fout);
+    amount = effect_trapezoid_envelope(cur, start, fadeIn, holdEnd, fadeOut);
     scale[0] = 1.0f - red * amount;
     scale[1] = 1.0f - green * amount;
     scale[2] = 1.0f - blue * amount;
@@ -160,18 +157,18 @@ void obliteration_color_scale_step(int cur, int start, int fin, int hold, int fo
 void effect_ot_restore_gs_env(void)
 {
     g_gs_env_restore_packet = g_GsEnvInitPacket;
-    op_packet_add_ot_after_ppp(&g_gs_env_restore_packet, 0xb, 1, 0);
+    op_packet_add_ot_after_ppp(&g_gs_env_restore_packet, sizeof(GsEnvPacket) / 16, 1, 0);
 }
 
-void obliteration_fb_fade_quad_step(int cur, int start, int fin, int hold, int fout, int alpha)
+void obliteration_fb_fade_quad_step(int cur, int start, int fadeIn, int holdEnd, int fadeOut, int alpha)
 {
     float amount;
 
-    amount = effect_trapezoid_envelope(cur, start, fin, hold, fout);
+    amount = effect_trapezoid_envelope(cur, start, fadeIn, holdEnd, fadeOut);
     if (amount != 0.0f) {
         alpha = (int)((float)alpha * amount);
         fade_quad_fill(alpha);
-        op_packet_add_ot_after_ppp(&g_fb_fade_packet, 0x10, 1, 0);
+        op_packet_add_ot_after_ppp(&g_fb_fade_packet, sizeof(FadeQuadPacket) / 16, 1, 0);
         effect_ot_restore_gs_env();
     }
 }
@@ -249,7 +246,8 @@ void obliteration_get_muzzle_pos(float *out, float len)
 
 int obliteration_update(void)
 {
-    int n;
+    int i;
+    int frame;
     float *offset;
     ObliterationActor *actor;
     float pos[4];
@@ -287,7 +285,7 @@ int obliteration_update(void)
         penance_actor_set_motion(&g_caster_actor, 0xC0);
     }
     actor = &g_caster_actor;
-    for (n = 0; n < 1; n++, actor++) {
+    for (i = 0; i < 1; i++, actor++) {
         switch (actor->motion) {
         case 0xC0:
             if (actor->frame == actor->endFrame) {
@@ -317,8 +315,8 @@ int obliteration_update(void)
             }
         }
     }
-    n = g_effect_frame - 15;
-    if ((unsigned)n < 0x58 && (unsigned)n % 7 == 0) {
+    frame = g_effect_frame - 15;
+    if ((unsigned)frame < 0x58 && (unsigned)frame % 7 == 0) {
         if (g_attached_part_count < 12) {
             offset = g_attached_part_offsets[g_attached_part_count];
             particle_slot_start_transform(&g_attached_parts[g_attached_part_count], 3,
@@ -339,11 +337,11 @@ int obliteration_update(void)
         obliteration_get_muzzle_pos(g_muzzle_second_part.effect.position, 15.0f);
     }
     if (g_muzzle_second_part_frame >= 0 && g_impact_part_count < 16) {
-        n = g_muzzle_second_part_frame - 0x50;
-        if (n == 0) {
+        frame = g_muzzle_second_part_frame - 0x50;
+        if (frame == 0) {
             op_oef2_se_on(g_sound_cue_1, 64, 256);
         }
-        if ((unsigned)n < 0x20 && (n & 1) == 0) {
+        if ((unsigned)frame < 0x20 && (frame & 1) == 0) {
             pos[0] = (float)(((double)(frnd() - 1.0f) - 0.5) * 50.0);
             pos[2] = (float)(((double)(frnd() - 1.0f) - 0.5) * 100.0);
             pos[1] = 0.0f;
@@ -357,7 +355,7 @@ int obliteration_update(void)
                 yaw, 0.0f, scale, scale, scale);
             g_impact_part_count++;
         }
-        if (n == 0x1E) {
+        if (frame == 0x1E) {
             MsSetDamage(g_effect_id, -5, 0);
         }
         g_muzzle_second_part_frame++;
@@ -376,7 +374,7 @@ int obliteration_update(void)
 int obliteration_draw(void)
 {
     float boneMatrix[16];
-    union { float f[4]; u_long128 q; } t;
+    union { float f[4]; u_long128 q; } position;
     OefParticleSlot *p;
     ObliterationActor *actor;
     int i;
@@ -410,10 +408,10 @@ int obliteration_draw(void)
     Ch_ElemGetMatrix(g_caster_actor.handle, 6, boneMatrix);
     for (; i != 0; i--, p++) {
         if (p->effect.enabled != 0) {
-            t.q = p->savedPose.position;
-            sceVu0ApplyMatrix(&p->runtime.pose.position, boneMatrix, &t);
+            position.q = p->savedPose.position;
+            sceVu0ApplyMatrix(&p->runtime.pose.position, boneMatrix, &position);
             particle_slot_update_active(p);
-            p->savedPose.position = t.q;
+            p->savedPose.position = position.q;
         }
     }
     if (g_impact_part_count != 0 && alive != 0) {

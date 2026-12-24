@@ -36,7 +36,8 @@ void *TOMenuDrawChrStatusPlate(void *list, int chr, int x, int y)
         TOMkpValueFontMClutRight(TkMenuGetSP(chr), x + g_TOChrPlateApBaseX + g_TOChrPlateSLvValueDX, y + g_TOChrPlateApBaseY + g_TOChrPlateSLvValueDY, 0);
         TOMkpValueFont3d80(MsGetNextAP(chr) - MsGetSaveNextAP(chr), x + g_TOChrPlateApBaseX + 0x8B, y + g_TOChrPlateApBaseY - 0xD, 0x25);
     } else {
-        /* DEBT(TYPE): this call was compiled with a void prototype */
+        /* DEBT(TYPE): this call was compiled with a void prototype. The other five calls of this file fit void as well, and so
+         * does the definition. The header says int because five other files match only with int or without a prototype. */
         EE_PROTO(void (*)(int, int, int, int, int, u32, u32), TODrawMenuPlateXYWC2_Rfix)(0xCC, 0xCD, x, y, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
         TOMkpShapeXY(0xE9, x + g_TOChrPlateHpIconX, y + g_TOChrPlateHpIconY);
         TOMkpShapeXY(0xEA, x + g_TOChrPlateMpIconX, y + g_TOChrPlateMpIconY);
@@ -63,7 +64,7 @@ void *TOMenuDrawChrSmallPlate(void *list, int chr, int x, int y)
         TOMkpFont3d80StringColour(buf, x + g_TOChrPlateMpX, y + g_TOChrPlateMpY, 0x25);
         TOMkpShapeXYWHC2(0xE7, 0, y, 0x200, 0, 0x80808080, 0x80808080);
     } else {
-        /* DEBT(TYPE): this call was compiled with a void prototype */
+        /* DEBT(TYPE): compiled with a void prototype, see TOMenuDrawChrStatusPlate */
         EE_PROTO(void (*)(int, int, int, int, int, u32, u32), TODrawMenuPlateXYWC2_Rfix)(0xCC, 0xCD, x, y, w, g_TOChrPlateColor0, g_TOChrPlateColor1);
         TOMkpShapeXY(0xE9, x + g_TOChrPlateHpIconX, y + g_TOChrPlateHpIconY);
         TOMkpShapeXY(0xEA, x + g_TOChrPlateMpIconX, y + g_TOChrPlateMpIconY);

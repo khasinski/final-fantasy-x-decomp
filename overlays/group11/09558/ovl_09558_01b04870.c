@@ -1,11 +1,7 @@
 #include "scene.h"
 
-void passado_needle_mesh_task(EgoTaskCall *call)
+static inline void passado_needle_mesh_step(EgoTaskCall *call, MeshEffect *s)
 {
-    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
-    MeshEffect *s = call->context;
-
-top:
     switch (s->state) {
     case 0:
         s->state++;
@@ -16,7 +12,8 @@ top:
             break;
         }
         s->state = 10000;
-        goto top; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+        passado_needle_mesh_step(call, s);
+        return;
     case 10000:
         ego_omd_detach(&s->draw);
         ego_omd_free(&s->draw);
@@ -31,4 +28,11 @@ top:
         break;
     }
     s->timer--;
+}
+
+void passado_needle_mesh_task(EgoTaskCall *call)
+{
+    EgoFloat4 unused; /* DEBT(PADDING): never used; stack space of the original */
+
+    passado_needle_mesh_step(call, call->context);
 }

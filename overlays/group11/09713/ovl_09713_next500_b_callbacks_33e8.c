@@ -1,7 +1,7 @@
 /* Battle-effect overlay 09713: byte-exact C helpers and callbacks. */
 #include "common.h"
 
-void func_01B033E8(void)
+void func_01B033E8(void *point, int arg1, int arg2, float arg3, int arg4, float arg5)
 {
 }
 

@@ -40,12 +40,6 @@ typedef struct {
 } SceneSprite;
 
 typedef struct {
-    u8 pad00[0x20];
-    int active;
-    u8 pad24[0x1C];
-} SceneSlot64;
-
-typedef struct {
     float pos[4], vel[3], acc[3];
     ShapeAnimation *animation;
     int inViewSpace;            /* 0x2C pos is a camera-space position: no rotation, no camera matrix */

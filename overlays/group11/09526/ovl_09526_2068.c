@@ -9,7 +9,6 @@ void jecht_beam_motion_task(EgoTaskCall *call)
 {
     BeamMotion *motion = call->context;
 
-retry:
     switch (motion->state) {
     case 0:
         motion->timer = 10;
@@ -17,7 +16,8 @@ retry:
     case 1:
         if (motion->timer <= 0) {
             motion->state = 10;
-            goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+            jecht_beam_motion_task(call);
+            return;
         }
         break;
     case 10:

@@ -761,7 +761,7 @@ static inline void vu0m_anm_add_lerp(const void *a, const void *b)
                      "lh       $6, 0x3c(%0)\n\t" \
                      "dsll     $6, $6, 2\n\t" \
                      "andi     $6, $6, 0x3ffc\n\t" \
-                     "add      $7, $6, %1\n\t" \
+                     "add      $7, $6, %2\n\t" \
                      "lwu      $7, 0($7)\n\t" \
                      "mtc1     $0, $f14\n\t" \
                      "mtc1     $7, $f13\n\t" \
@@ -770,7 +770,7 @@ static inline void vu0m_anm_add_lerp(const void *a, const void *b)
                      "and      $8, $8, $10\n\t" \
                      "addi     $6, $6, 0x1000\n\t" \
                      "andi     $6, $6, 0x3ffc\n\t" \
-                     "add      $9, $6, %1\n\t" \
+                     "add      $9, $6, %2\n\t" \
                      "lwu      $9, 0($9)\n\t" \
                      "pextlw   $2, $7, $9\n\t" \
                      "pextlw   $3, $9, $8\n\t" \
@@ -781,20 +781,17 @@ static inline void vu0m_anm_add_lerp(const void *a, const void *b)
                      "qmtc2.ni $2, $vf20\n\t" \
                      "qmtc2.ni $3, $vf21\n\t" \
                      "qmtc2.ni $4, $vf22\n\t" \
-                     "qmtc2.ni $5, $vf23" \
-                     : \
-                     : "r"(e), "r"(sines) \
-                     : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$f13", "$f14", "memory"); \
-    __asm__ volatile("vitof0.xyzw $vf26, $vf26\n\t" \
-                     "lqc2     $vf28, 0x40(%0)\n\t" \
-                     "lqc2     $vf29, 0x50(%0)\n\t" \
-                     "lqc2     $vf30, 0x60(%0)\n\t" \
-                     "lqc2     $vf31, 0x70(%0)\n\t" \
+                     "qmtc2.ni $5, $vf23\n\t" \
+                     "vitof0.xyzw $vf26, $vf26\n\t" \
+                     "lqc2     $vf28, 0x40(%1)\n\t" \
+                     "lqc2     $vf29, 0x50(%1)\n\t" \
+                     "lqc2     $vf30, 0x60(%1)\n\t" \
+                     "lqc2     $vf31, 0x70(%1)\n\t" \
                      "vmulx.x  $vf26, $vf26, $vf27x\n\t" \
-                     "lqc2     $vf12, 0x2C0(%0)\n\t" \
-                     "lqc2     $vf13, 0x2D0(%0)\n\t" \
-                     "lqc2     $vf14, 0x2E0(%0)\n\t" \
-                     "lqc2     $vf15, 0x2F0(%0)\n\t" \
+                     "lqc2     $vf12, 0x2C0(%1)\n\t" \
+                     "lqc2     $vf13, 0x2D0(%1)\n\t" \
+                     "lqc2     $vf14, 0x2E0(%1)\n\t" \
+                     "lqc2     $vf15, 0x2F0(%1)\n\t" \
                      "vmulx.xyzw $vf20, $vf20, $vf26x\n\t" \
                      "vmulx.xyzw $vf21, $vf21, $vf26x\n\t" \
                      "vmulx.xyzw $vf22, $vf22, $vf26x\n\t" \
@@ -818,13 +815,13 @@ static inline void vu0m_anm_add_lerp(const void *a, const void *b)
                      "vmadday.xyzw ACC, $vf13, $vf23y\n\t" \
                      "vmaddaz.xyzw ACC, $vf14, $vf23z\n\t" \
                      "vmaddw.xyzw $vf23, $vf15, $vf23w\n\t" \
-                     "sqc2     $vf20, 0x80(%0)\n\t" \
-                     "sqc2     $vf21, 0x90(%0)\n\t" \
-                     "sqc2     $vf22, 0xA0(%0)\n\t" \
-                     "sqc2     $vf23, 0xB0(%0)" \
+                     "sqc2     $vf20, 0x80(%1)\n\t" \
+                     "sqc2     $vf21, 0x90(%1)\n\t" \
+                     "sqc2     $vf22, 0xA0(%1)\n\t" \
+                     "sqc2     $vf23, 0xB0(%1)" \
                      : \
-                     : "r"(th) \
-                     : "memory")
+                     : "r"(e), "r"(th), "r"(sines) \
+                     : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$f13", "$f14", "memory")
 #else
 static inline void vu0m_anm_matrix(void *out, const void *local, const void *projection, const float *sines, s16 angle, s16 scale)
 {

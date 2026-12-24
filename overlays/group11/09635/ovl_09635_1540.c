@@ -7,6 +7,6 @@ void hellbiter_fade_restore_cb(void)
 {
     P8Fade *fade = &g_scene_work->fade;
 
-    effect_screen_fade_gray_start(fade, 0x1E, 0, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(fade, 0.5f, 1.0f, 0x1E, 0);
     fade->start[1] = 0.65f;
 }

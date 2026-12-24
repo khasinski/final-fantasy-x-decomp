@@ -49,7 +49,7 @@ void blitz_ace_script_task(void *task)
     }
 }
 
-void blitz_ace_uw_particle_task(void)
+void blitz_ace_uw_particle_task(P8Task *task)
 {
     BlitzAceWork *w = g_scene_work;
     int r;

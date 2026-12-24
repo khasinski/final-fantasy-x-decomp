@@ -1,20 +1,29 @@
-#include "ffx/dma_channel.h"
-#include "ffx/funcs.h"
-
-typedef union {
-    u_long128 q;
-    u64 d[2];
-    u32 w[4];
-    float f[4];
-} WarpQword;
+#include "ffx/gs_prim.h"
+#include "gs_packet.h"
 
 extern u64 g_GsEnvInitPacket[];
 
 typedef float WarpUV[2];
 
+/* The picture is copied into a frame buffer of its own, which is then the texture of the grid. */
+#define PICTURE_WIDTH 512
+#define PICTURE_HEIGHT 416
+#define COPY_FRAME 0xD0                     /* in pages */
+#define COPY_TEXTURE (COPY_FRAME * 0x20)    /* the same place in blocks */
+#define COPY_TEST SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1)
+
+/* GS coordinates of the picture in pixels, and a place in the 1/16 pixels of XYZ2, half a pixel before the pixel. */
+#define PICTURE_LEFT 0x700
+#define PICTURE_TOP 0x730
+#define GS_PIXEL(pixel) (((pixel) << 4) - 8)
+
+#define GRID_CELLS 32
+#define CELL_WIDTH (PICTURE_WIDTH / GRID_CELLS)
+#define CELL_HEIGHT (PICTURE_HEIGHT / GRID_CELLS)
+
 extern void UPDATE_WARP_UV(float *, float);
 
-static inline void set_uv(WarpQword *p, const float uv[2])
+static inline void set_uv(Qword *p, const float uv[2])
 {
     float v;
     p->f[0] = uv[0];
@@ -23,7 +32,7 @@ static inline void set_uv(WarpQword *p, const float uv[2])
     p->f[1] = v;
 }
 
-static inline void set_xy(WarpQword *p, int x, int y)
+static inline void set_xy(Qword *p, int x, int y)
 {
     p->w[1] = y;
     p->w[0] = x;
@@ -35,8 +44,8 @@ void DRAW_WARP_GRID(float phase, int intensity)
 {
     s32 info;
     DmaChannel *ch;
-    WarpQword *p;
-    WarpQword *packet;
+    Qword *p;
+    Qword *packet;
     WarpUV *uv;
     int x;
     int y;
@@ -50,9 +59,10 @@ void DRAW_WARP_GRID(float phase, int intensity)
     sceGsSyncPath(0, 0);
     ch = sceDmaGetChan(2);
 
-    p = (WarpQword *)0x70000000;
+    /* The copy: one sprite whose texture is one of the two frame buffers of the picture. */
+    p = GS_PACKET;
     p->q = 0;
-    p->w[0] = 0x70000011;
+    p->w[0] = DMA_TAG_END(17);
     p++;
 
     Sg_GetDBuffDC(&info);
@@ -61,16 +71,18 @@ void DRAW_WARP_GRID(float phase, int intensity)
         s32 tbp;
 
         p->q = 0;
-        p->d[0] = 0xB08B400000008001ULL;
-        p->d[1] = 0x0EEE535136EEULL;
+        p->d[0] = SCE_GIF_SET_TAG(1, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0), 0, 11);
+        p->d[1] = GIF_REGS4(GIF_REG_AD, GIF_REG_AD, GIF_REG_TEX0_1, GIF_REG_UV) |
+                  (GIF_REGS4(GIF_REG_RGBAQ, GIF_REG_XYZ2, GIF_REG_UV, GIF_REG_XYZ2) << 16) |
+                  (GIF_REGS3(GIF_REG_AD, GIF_REG_AD, GIF_REG_AD) << 32);
         p++;
 
-        p->d[0] = 0x0A0800D0ULL;
-        p->d[1] = 0x4CULL;
+        p->d[0] = SCE_GS_SET_FRAME(COPY_FRAME, 8, SCE_GS_PSMCT16S, 0);
+        p->d[1] = GS_REG_FRAME_1;
         p++;
 
-        p->d[0] = 0x0003000DULL;
-        p->d[1] = 0x47ULL;
+        p->d[0] = COPY_TEST;
+        p->d[1] = GS_REG_TEST_1;
         p++;
 
         if (field & 1) {
@@ -78,7 +90,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
         } else {
             tbp = 0xD00;
         }
-        p->d[0] = (u64)(tbp | (8 << 14) | (9 << 26)) | ((u64)9 << 30);
+        p->d[0] = SCE_GS_SET_TEX0(tbp, 8, 0, 9, 9, 0, 0, 0, 0, 0, 0, 0);
         p++;
     }
 
@@ -86,83 +98,78 @@ void DRAW_WARP_GRID(float phase, int intensity)
     p->w[1] = 0;
     p++;
 
-    p->w[0] = 0x80;
-    p->w[1] = 0x80;
-    p->w[2] = 0x80;
-    p->w[3] = 0x80;
+    p->w[0] = 128;
+    p->w[1] = 128;
+    p->w[2] = 128;
+    p->w[3] = 128;
     p++;
 
-    p->w[0] = 0x6FF8;
-    p->w[1] = 0x72F8;
+    p->w[0] = GS_PIXEL(PICTURE_LEFT);
+    p->w[1] = GS_PIXEL(PICTURE_TOP);
     p->w[2] = 0;
     p->w[3] = 0;
     p++;
 
-    p->w[0] = 0x2000;
-    p->w[1] = 0x1A00;
+    p->w[0] = PICTURE_WIDTH << 4;
+    p->w[1] = PICTURE_HEIGHT << 4;
     p++;
 
-    p->w[0] = 0x8FF8;
-    p->w[1] = 0x8CF8;
+    p->w[0] = GS_PIXEL(PICTURE_LEFT + PICTURE_WIDTH);
+    p->w[1] = GS_PIXEL(PICTURE_TOP + PICTURE_HEIGHT);
     p->w[2] = 0;
     p->w[3] = 0;
     p++;
 
     p->d[0] = 0;
-    p->d[1] = 0x3FULL;
+    p->d[1] = GS_REG_TEXFLUSH;
     p++;
 
-    p->d[0] = g_GsEnvInitPacket[4];
-    p->d[1] = 0x4CULL;
+    p->d[0] = g_GsEnvInitPacket[GS_ENV_FRAME];
+    p->d[1] = GS_REG_FRAME_1;
     p++;
 
-    p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47ULL;
-
+    p->d[0] = g_GsEnvInitPacket[GS_ENV_TEST];
+    p->d[1] = GS_REG_TEST_1;
     p++;
+
+    /* The registers for the grid. */
     p->q = 0;
-    p->d[0] = 0x1000000000008004ULL;
-    p->d[1] = 0xE;
+    p->d[0] = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
+    p->d[1] = GIF_REG_AD;
     p++;
-    p->d[0] = 0x3000D;
-    p->d[1] = 0x47;
-    p++;
-    p->d[0] = 0x067C007FC00AULL;
-    p->d[1] = 8;
-    p++;
-    p->d[0] = 0x664A21A00ULL;
-    p->d[1] = 6;
-    p++;
-    p->d[0] = 0x8000008080ULL;
-    p->d[1] = 0x3B;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+    GS_PACKET_ADD(p, COPY_TEST, GS_REG_TEST_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_CLAMP(2, 2, 0, PICTURE_WIDTH - 1, 0, PICTURE_HEIGHT - 1), GS_REG_CLAMP_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEX0(COPY_TEXTURE, 8, SCE_GS_PSMCT16S, 9, 9, 1, 0, 0, 0, 0, 0, 0), GS_REG_TEX0_1);
+    GS_PACKET_ADD(p, SCE_GS_SET_TEXA(128, 1, 128), GS_REG_TEXA);
+    GS_PACKET_SEND(ch);
 
     uv = Sg_PacketGetPtr();
     UPDATE_WARP_UV(uv[0], phase);
+
+    /* A cell is a strip of four corners. The colours stay in both banks, the loop below writes the rest. */
     for (x = 0; x < 2; x = next_x) {
         next_x = x + 1;
-        p = (x & 1) == 0 ? (WarpQword *)0x70000000 : (WarpQword *)0x70002000;
+        p = SCRATCHPAD_BANK(x & 1);
         p->q = 0;
-        p->w[0] = 0x7000000D;
+        p->w[0] = DMA_TAG_END(13);
         p++;
         p->q = 0;
-        p->d[0] = 0x300E400000008004ULL;
-        p->d[1] = 0x512;
+        p->d[0] = SCE_GIF_SET_TAG(4, 1, 1, SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE_STRIP, 1, 1, 0, 0, 0, 0, 0, 0), 0, 3);
+        p->d[1] = GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZ2);
         {
-            WarpQword *colors = p + 2;
+            Qword *colors = p + 2;
             for (y = 3; y >= 0; y--) {
                 colors->w[0] = intensity;
                 colors->w[1] = intensity;
                 colors->w[2] = intensity;
-                colors->w[3] = 0x80;
+                colors->w[3] = 128;
                 colors += 3;
             }
         }
     }
 
-    left = 0x700;
-    for (x = 0; x < 32; x = next_x) {
+    left = PICTURE_LEFT;
+    for (x = 0; x < GRID_CELLS; x = next_x) {
         int left_x;
         int right_x;
         int next_col_offset;
@@ -171,23 +178,23 @@ void DRAW_WARP_GRID(float phase, int intensity)
         int col_offset;
         y = 0;
         next_x = x + 1;
-        left_x = (left << 4) - 8;
-        right = left + 16;
-        bottom = 0x73c8;
+        left_x = GS_PIXEL(left);
+        right = left + CELL_WIDTH;
+        bottom = GS_PIXEL(PICTURE_TOP + CELL_HEIGHT);
         col_offset = x * sizeof(WarpUV);
         column = (WarpUV *)((u8 *)uv + col_offset);
-        top = 0x72f8;
-        right_x = (right << 4) - 8;
+        top = GS_PIXEL(PICTURE_TOP);
+        right_x = GS_PIXEL(right);
         next_col_offset = col_offset + sizeof(WarpUV);
-        for (; y < 32; y = next_y) {
+        for (; y < GRID_CELLS; y = next_y) {
             int row_offset;
             int next_row_offset;
-            int stride = 33 * sizeof(WarpUV);
+            int stride = (GRID_CELLS + 1) * sizeof(WarpUV);
             WarpUV *row, *next_row, *corner;
             float component;
             float u;
             float v;
-            p = (y & 1) == 0 ? (WarpQword *)0x70000000 : (WarpQword *)0x70002000;
+            p = SCRATCHPAD_BANK(y & 1);
             packet = p;
             row_offset = y * stride;
             next_y = y + 1;
@@ -210,7 +217,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
             p += 2;
             p->w[1] = top;
             p->w[0] = right_x;
-            top += 0xd0;
+            top += CELL_HEIGHT << 4;
             p->w[2] = 0;
             p->w[3] = 0;
             p++;
@@ -229,7 +236,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
             p += 2;
             p->w[0] = right_x;
             p->w[1] = bottom;
-            bottom += 0xd0;
+            bottom += CELL_HEIGHT << 4;
             p->w[2] = 0;
             p->w[3] = 0;
             p++;
@@ -239,16 +246,8 @@ void DRAW_WARP_GRID(float phase, int intensity)
         left = right;
     }
     sceGsSyncPath(0, 0);
-    p = (WarpQword *)0x70000000;
-    p->q = 0;
-    p->w[0] = 0x70000002;
-    p++;
-    p->q = 0;
-    p->d[0] = 0x1000000000008001ULL;
-    p->d[1] = 0xE;
-    p++;
-    p->d[0] = g_GsEnvInitPacket[12];
-    p->d[1] = 0x47;
-    sceDmaSend(ch, (void *)0xF0000000U);
-    sceGsSyncPath(0, 0);
+
+    GS_PACKET_BEGIN(p, 1);
+    GS_PACKET_ADD(p, g_GsEnvInitPacket[GS_ENV_TEST], GS_REG_TEST_1);
+    GS_PACKET_SEND(ch);
 }

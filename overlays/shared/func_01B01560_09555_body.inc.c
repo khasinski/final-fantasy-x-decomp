@@ -1,5 +1,5 @@
     g_effect_id = a0;
-    effect_targets_init_battle();
+    effect_targets_init_battle(a0);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

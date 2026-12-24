@@ -1,7 +1,5 @@
-#include "particle_runtime.h"
+#include "looping_particle.h"
 
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_pole_parts[];
 extern int g_effect_frame;
 extern char g_msg_s3_pole_init[];
@@ -17,41 +15,20 @@ void geosgano_pole_init(Slot80 *p)
     if (idx == 0) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
-        p->pose.position.x = -189.7202606f;
-        p->pose.position.y = -66.0f;
-        p->pose.position.z = -22.80844879f;
-        p->pose.position.w = 1.0f;
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0;
-        p->pose.angles[2] = 0;
-        p->pose.angles[3] = 1;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.295498997f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, -189.7202606f, -66.0f, -22.80844879f);
+        SetPartAngles(p, 0, 0, 0);
+        SetPartScale(p, 0.295498997f);
     } else if (idx == 1) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 3), 1);
-        p->pose.position.x = -119.7202606f;
-        p->pose.position.y = -42.0f;
-        p->pose.position.z = 26.19155121f;
-        p->pose.position.w = 1.0f;
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0;
-        p->pose.angles[2] = 0;
-        p->pose.angles[3] = 1;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.5804989934f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, -119.7202606f, -42.0f, 26.19155121f);
+        SetPartAngles(p, 0, 0, 0);
+        SetPartScale(p, 0.5804989934f);
     } else if (idx == 2) {
         g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 4), 1);
-        p->pose.position.x = -175.7202606f;
-        p->pose.position.y = -67.0f;
-        p->pose.position.z = 48.19155121f;
-        p->pose.position.w = 1.0f;
-        p->pose.angles[0] = 0;
-        p->pose.angles[1] = 0;
-        p->pose.angles[2] = 0;
-        p->pose.angles[3] = 1;
-        p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.5804989934f;
-        p->pose.scale[3] = 1.0f;
+        SetPartPosition(p, -175.7202606f, -67.0f, 48.19155121f);
+        SetPartAngles(p, 0, 0, 0);
+        SetPartScale(p, 0.5804989934f);
     }
 }

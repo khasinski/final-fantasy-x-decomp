@@ -1074,14 +1074,6 @@ static inline void VU0_WEIGHTED_BLEND_XYZ(void *dst, const void *a, const void *
 #define MIPS_STORE_RA_T7(p) MIPS_STORE_RA(p)
 #endif
 
-/* d = sym, a double declared by the caller, loaded through $at as the assembler macro does */
-#if VU0_ASM
-#define MIPS_LD_CONST(d, sym) \
-    __asm__ volatile(".set noat; lui $1, %%hi(" #sym "); ld %0, %%lo(" #sym ")($1); .set at" : "=r"(d))
-#else
-#define MIPS_LD_CONST(d, sym) ((d) = (sym))
-#endif
-
 /* Stores followed by a written-out nop: MMI_SD_ZERO_NOP clears 8 bytes, VU0_STORE_UNIT_W_NOP stores (0, 0, 0, 1) */
 #if VU0_ASM
 #define MMI_SD_ZERO_NOP(p) __asm__ volatile("sd $0, 0(%0)\n\tnop" : : "r"(p) : "memory")
@@ -1595,17 +1587,6 @@ static inline void VU0_UNIT_MATRIX_VF4(void *m)
 #define MMI_ASM_LQ(r, off, p) (vu0_regs.gpr[r] = vu0m_load((const u8 *)(p) + (off)))
 #define MMI_ASM_LQ_IN2(r, off, n, a, b) MMI_ASM_LQ(r, off, (n) ? (const u8 *)(b) : (const u8 *)(a))
 #define MMI_ASM_SQ(r, off, p) vu0m_store((u8 *)(p) + (off), vu0_regs.gpr[r])
-#endif
-
-/* MIPS_LD_CONST with one instruction per statement. The compiler counts statements when it decides what to move out of a
- * loop, so the two are not interchangeable there. Two bare statements, so do not use it as the body of an if; a block or a do-while
- * around them does not match in every file. */
-#if VU0_ASM
-#define MIPS_LD_CONST_SPLIT(d, sym) \
-    __asm__ volatile(".set noat\nlui $1, %hi(" #sym ")\n.set at"); \
-    __asm__ volatile(".set noat\nld %0, %%lo(" #sym ")($1)\n.set at" : "=r"(d))
-#else
-#define MIPS_LD_CONST_SPLIT(d, sym) MIPS_LD_CONST(d, sym)
 #endif
 
 /* Two written-out nops */

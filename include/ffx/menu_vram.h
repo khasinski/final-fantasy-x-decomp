@@ -1,0 +1,42 @@
+#ifndef FFX_MENU_VRAM_H
+#define FFX_MENU_VRAM_H
+
+#include "ffx/gs_prim.h"
+
+/* Primitives of the 2D interface */
+enum {
+    MENU_PRIM_SPRITE = GS_PRIM_SPRITE | GS_PRIM_TEXTURED | GS_PRIM_BLEND | GS_PRIM_UV,
+    MENU_PRIM_SPRITE_GOURAUD = MENU_PRIM_SPRITE | GS_PRIM_GOURAUD, /* no effect on a sprite */
+    MENU_PRIM_QUAD = GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND | GS_PRIM_UV,
+    MENU_PRIM_BOX = GS_PRIM_SPRITE | GS_PRIM_BLEND,
+    MENU_PRIM_BOX_UV = MENU_PRIM_BOX | GS_PRIM_UV /* no effect without a texture */
+};
+
+/* Textures of the 2D interface in the memory of the GS, see TOTransTexture and TOMenuTransFacePlyTex */
+enum {
+    TO_VRAM_SMALL_FACE = 0x3100,
+    TO_VRAM_SUMMON_FACE = 0x3800, /* also the picture of TODrawUIPicture */
+    TO_VRAM_FACE = 0x3A00,
+    TO_VRAM_FONT = 0x3C00,
+    TO_VRAM_ASCII_FONT = 0x3D80, /* g_TOTextureImage */
+    TO_VRAM_ICON = 0x3DC0,       /* g_TOIconTexAdrs */
+    TO_VRAM_MENU = 0x3E00,       /* g_TOMenuTexAdrs, shapes of sheet A */
+    TO_VRAM_BTL_MENU = 0x3F00,   /* TOGetBtlMenuTexAdrs, shapes of sheet B */
+    TO_VRAM_STR = 0x3F00         /* g_TOStrTexAdrs, in the menus in place of it */
+};
+
+/* Their palettes, all in the image g_TOClutPackAdrs */
+enum {
+    TO_CLUT_MENU = 0x2EA0,
+    TO_CLUT_BTL_MENU = 0x2EA4,
+    TO_CLUT_PICTURE = 0x2EAC,
+    TO_CLUT_FONT = 0x2EB8,   /* text colours 0 to 7 */
+    TO_CLUT_FONT_2 = 0x2EBC, /* text colours 8 to 15, and the shadows */
+    TO_CLUT_MENU_ICON = 0x2EC0,
+    TO_CLUT_ICON = 0x2ECC,
+    TO_CLUT_FACE = 0x2ED0,
+    TO_CLUT_SUMMON_FACE = 0x2ED4,
+    TO_CLUT_SMALL_FACE = 0x2ED8
+};
+
+#endif

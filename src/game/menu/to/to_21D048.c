@@ -10,6 +10,7 @@
 #include "ffx/battle_fx_ext.h"
 #include "ffx/globals.h"
 #include "ffx/op_pad.h"
+#include "ffx/btl_menu_window.h"
 
 
 int MsGetStatusThreat(int id);
@@ -491,6 +492,27 @@ void _TOBtlGetTargetPad(BattleMenuWindow *window)
 extern double sqrt(double);
 extern double acos(double);
 
+static inline float btlVecDot(const float *a, const float *b)
+{
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+static inline void btlVecSub(float *out, const float *a, const float *b)
+{
+    out[0] = a[0] - b[0];
+    out[1] = a[1] - b[1];
+    out[2] = a[2] - b[2];
+}
+
+/* Position of a fighter, seen from origin */
+static inline void btlOffsetToChr(int chr, const float *origin, float *offset)
+{
+    MsGetChrBtlPos(chr, offset);
+    offset[0] -= origin[0];
+    offset[1] -= origin[1];
+    offset[2] -= origin[2];
+}
+
 /* When the cursor changes sides: the group with the smallest product of its angle to the line between the centers of the
  * two sides, seen from the selected fighter, and its distance (1 for the nearest). */
 int TOBtlSearchRevNearTarget(void)
@@ -559,9 +581,7 @@ int TOBtlSearchRevNearTarget(void)
 
     MsGetChrBtlPos((u16)toTarget.selectedId, origin);
     if ((u16)toTarget.selectedId < 0x14) {
-        direction[0] = enemyCenter[0] - allyCenter[0];
-        direction[1] = enemyCenter[1] - allyCenter[1];
-        direction[2] = enemyCenter[2] - allyCenter[2];
+        btlVecSub(direction, enemyCenter, allyCenter);
         firstChr = 0x14;
         endChr = 0x1C;
         groupCount = toTarget.enemyCount;
@@ -570,11 +590,8 @@ int TOBtlSearchRevNearTarget(void)
             for (j = 0x14; j < 0x1C; j++) {
                 if ((toTarget.enemyGroups[i] >> j) & 1) {
                     float distance;
-                    MsGetChrBtlPos(j, offset);
-                    offset[0] -= origin[0];
-                    offset[1] -= origin[1];
-                    offset[2] -= origin[2];
-                    distance = (float)sqrt((double)(offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]));
+                    btlOffsetToChr(j, origin, offset);
+                    distance = (float)sqrt((double)btlVecDot(offset, offset));
                     if (i == 0) {
                         minDistance = distance;
                     } else if (distance < minDistance) {
@@ -584,9 +601,7 @@ int TOBtlSearchRevNearTarget(void)
             }
         }
     } else {
-        direction[0] = allyCenter[0] - enemyCenter[0];
-        direction[1] = allyCenter[1] - enemyCenter[1];
-        direction[2] = allyCenter[2] - enemyCenter[2];
+        btlVecSub(direction, allyCenter, enemyCenter);
         firstChr = 0;
         endChr = 0x14;
         groupCount = toTarget.allyCount;
@@ -598,11 +613,8 @@ int TOBtlSearchRevNearTarget(void)
             for (j = 0; j < 0x14; j++) {
                 if ((toTarget.allyGroups[i] >> j) & 1) {
                     float distance;
-                    MsGetChrBtlPos(j, offset);
-                    offset[0] -= origin[0];
-                    offset[1] -= origin[1];
-                    offset[2] -= origin[2];
-                    distance = (float)sqrt((double)(offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]));
+                    btlOffsetToChr(j, origin, offset);
+                    distance = (float)sqrt((double)btlVecDot(offset, offset));
                     if (i == 0) {
                         minDistance = distance;
                     } else if (distance < minDistance) {
@@ -621,13 +633,10 @@ int TOBtlSearchRevNearTarget(void)
         for (j = firstChr; j < endChr; j++) {
             if ((groups[i] >> j) & 1) {
                 float dot, directionLength, offsetLength, cosine, score;
-                MsGetChrBtlPos(j, offset);
-                offset[0] -= origin[0];
-                offset[1] -= origin[1];
-                offset[2] -= origin[2];
-                dot = direction[0] * offset[0] + direction[1] * offset[1] + direction[2] * offset[2];
-                directionLength = (float)sqrt((double)(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]));
-                offsetLength = (float)sqrt((double)(offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]));
+                btlOffsetToChr(j, origin, offset);
+                dot = btlVecDot(direction, offset);
+                directionLength = (float)sqrt((double)btlVecDot(direction, direction));
+                offsetLength = (float)sqrt((double)btlVecDot(offset, offset));
                 if (directionLength == 0.0 || offsetLength == 0.0 || dot == 0.0) {
                     cosine = 1.0f;
                 } else {
@@ -654,7 +663,7 @@ void TOBtlMemoryCursorPos(void)
     u16 commandId = g_TOBtlMenuWindowStack[1].commandId;
     int i, j;
 
-    if (commandId == 0xFFFE || commandId == 0xFFFF || commandId == 0x3002) {
+    if (commandId == BTL_OPEN_RIGHT_WINDOW || commandId == BTL_OPEN_LEFT_WINDOW || commandId == 0x3002) {
         return;
     }
     for (i = 0; i <= g_BtlActionDepth; i++) {
@@ -677,28 +686,31 @@ void TOBtlMemoryCursorPos(void)
     g_TOBtlCursorMemorySetFlags[g_TOBtlActiveChrIdx] = 1;
 }
 
+/* What the character on turn chose last time at the present depth of the menu */
+#define SAVED_CURSOR g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth]
+
 void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
 {
     BattleMenuWindow *windows = g_TOBtlMenuWindowStack;
     int found = 0;
     int i, j;
 
-    if (windows[g_BtlActionDepth].commandId != g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].commandId) {
+    if (windows[g_BtlActionDepth].commandId != SAVED_CURSOR.commandId) {
         return;
     }
     if (windows[g_BtlActionDepth].isTarget == 0) {
         for (i = 0; i < windows[g_BtlActionDepth].count; i++) {
-            if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].selectedItems[windows[g_BtlActionDepth].selectionIndex] ==
+            if (SAVED_CURSOR.selectedItems[windows[g_BtlActionDepth].selectionIndex] ==
                 windows[g_BtlActionDepth].items[i]) {
                 found = 1;
                 break;
             }
         }
         if (found == 1) {
-            g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget = g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].isTarget;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget = SAVED_CURSOR.isTarget;
             g_TOBtlMenuWindowStack[g_BtlActionDepth].selectedRows[g_TOBtlMenuWindowStack[g_BtlActionDepth].selectionIndex] = i;
-            g_TOBtlMenuWindowStack[g_BtlActionDepth].selectedItems[g_TOBtlMenuWindowStack[g_BtlActionDepth].selectionIndex] = g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].selectedItems[g_TOBtlMenuWindowStack[i].selectionIndex];
-            g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId = g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].commandId;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].selectedItems[g_TOBtlMenuWindowStack[g_BtlActionDepth].selectionIndex] = SAVED_CURSOR.selectedItems[g_TOBtlMenuWindowStack[i].selectionIndex];
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId = SAVED_CURSOR.commandId;
             {
                 BattleMenuWindow *cur = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
                 cur->top = (i / cur->cols) * cur->cols - cur->cols;
@@ -716,7 +728,7 @@ void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
             {
                 BattleMenuWindow *cur2 = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
                 cur2->cursor = i;
-                cur2->targetMask = g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask;
+                cur2->targetMask = SAVED_CURSOR.targetMask;
             }
         } else {
             g_TOBtlMenuWindowStack[g_BtlActionDepth].cursor = 0;
@@ -724,12 +736,12 @@ void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
         }
     }
     if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 1) {
-        if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask != 0) {
-            switch (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMode) {
+        if (SAVED_CURSOR.targetMask != 0) {
+            switch (SAVED_CURSOR.targetMode) {
             case 0:
-                if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetSide == 0) {
+                if (SAVED_CURSOR.targetSide == 0) {
                     for (i = 0; i < 0x14; i++) {
-                        if (toTarget.allyGroups[i] == g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask) {
+                        if (toTarget.allyGroups[i] == SAVED_CURSOR.targetMask) {
                             toTarget.selectedMask = toTarget.allyGroups[i];
                             toTarget.cursor = i;
                             toTarget.side = 0;
@@ -745,7 +757,7 @@ void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
                     }
                 } else {
                     for (i = 0; i < 8; i++) {
-                        if (toTarget.enemyGroups[i] == g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask) {
+                        if (toTarget.enemyGroups[i] == SAVED_CURSOR.targetMask) {
                             toTarget.selectedMask = toTarget.enemyGroups[i];
                             toTarget.side = 1;
                             toTarget.cursor = i;
@@ -762,7 +774,7 @@ void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
                 }
                 break;
             case 2:
-                if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetSide == 0) {
+                if (SAVED_CURSOR.targetSide == 0) {
                     toTarget.selectedMask = toTarget.allyGroups[0];
                     toTarget.groupCount = toTarget.allyCount;
                     toTarget.selectedId = 0xFF;
@@ -780,9 +792,9 @@ void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
                 }
                 break;
             case 1:
-                if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetSide == 0) {
+                if (SAVED_CURSOR.targetSide == 0) {
                     for (i = 0; i < toTarget.allyCount; i++) {
-                        if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask & toTarget.allyGroups[i]) {
+                        if (SAVED_CURSOR.targetMask & toTarget.allyGroups[i]) {
                             toTarget.cursor = i;
                             toTarget.groupCount = toTarget.allyCount;
                             toTarget.selectedMask = toTarget.allyGroups[i];
@@ -794,7 +806,7 @@ void TOBtlSetDefaultCursorPos(BattleMenuWindow *window)
                     }
                 } else {
                     for (i = 0; i < toTarget.enemyCount; i++) {
-                        if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask & toTarget.enemyGroups[i]) {
+                        if (SAVED_CURSOR.targetMask & toTarget.enemyGroups[i]) {
                             toTarget.side = 1;
                             toTarget.cursor = i;
                             toTarget.selectedMask = toTarget.enemyGroups[i];

@@ -2,12 +2,10 @@
 #include "p8_motion.h"
 #include "ovl_vec.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
 
 static __inline__ void copy_vec(void *dst, const void *src)
 {
-    OVL_LQ_A3_IN2(dst, src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 extern MeshEffect09206 *g_scene_work;

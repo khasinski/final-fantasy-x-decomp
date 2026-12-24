@@ -3,11 +3,13 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
+#include "debug_pad.h"
+
 extern s32 g_debug_spline_point_index;
 extern float g_debug_cursor_pos[4];
 extern u8 g_debug_spline_packet_buf[];
 
-void effect_debug_pad_transform_ctrl(void *, s32, s32);
+void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale);
 void effect_debug_print_vec4_array(void *, s32);
 void effect_debug_draw_axis_cross(void);
 
@@ -19,10 +21,10 @@ void effect_debug_spline_editor(float *table, u_long128 *points, s32 count) {
     effect_debug_pad_transform_ctrl(g_debug_cursor_pos, 0, 0);
     if (g_debug_pad_held != 0) {
         u16 pad = g_debug_pad_trig;
-        if (pad & 0x100) {
+        if (pad & OP_PAD_SELECT) {
             effect_debug_print_vec4_array(points, count);
-        } else if (g_debug_move_mode < 2) {
-            if (pad & 2) {
+        } else if (g_debug_move_mode < DEBUG_MOVE_LOCK) {
+            if (pad & OP_PAD_R2) {
                 g_debug_spline_point_index++;
                 if (g_debug_spline_point_index >= count) {
                     g_debug_spline_point_index = 0;
@@ -30,7 +32,7 @@ void effect_debug_spline_editor(float *table, u_long128 *points, s32 count) {
             copy_sel:
                 point = &points[g_debug_spline_point_index];
                 *(u_long128 *)g_debug_cursor_pos = *point;
-            } else if (pad & 1) {
+            } else if (pad & OP_PAD_L2) {
                 g_debug_spline_point_index--;
                 if (g_debug_spline_point_index < 0) {
                     g_debug_spline_point_index = count - 1;
