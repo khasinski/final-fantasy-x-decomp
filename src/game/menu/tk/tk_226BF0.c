@@ -59,7 +59,7 @@ void TkMn2DrawCommonPlateL(FlagRec *a)
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpShapePair(packet + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
+    g_TkMn2DrawCursor = TOAdpShapePair(packet + 1, a->shapeLeft, a->shapeRight, a->rect[0], a->rect[1], a->rect[2], a->color0, a->color1);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
@@ -68,18 +68,18 @@ void TkMn2DrawCommonPlateR(FlagRec *a)
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpShapeLeftRight(packet + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
+    g_TkMn2DrawCursor = TOAdpShapeLeftRight(packet + 1, a->shapeLeft, a->shapeRight, a->rect[0], a->rect[1], a->rect[2], a->color0, a->color1);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
-void TkMn2DrawRectPlate(FlagRec *r) { TkMn2DrawRect(r->rect[0], r->rect[1], r->rect[2], r->rect[3], r->x08, r->x0C); }
+void TkMn2DrawRectPlate(FlagRec *r) { TkMn2DrawRect(r->rect[0], r->rect[1], r->rect[2], r->rect[3], r->color0, r->color1); }
 
 void TkMn2DrawCommonWindow(FlagRec *a)
 {
     GsAdPacket *packet = g_TkMn2DrawCursor;
 
     g_TkMn2DrawCursor = packet + 1;
-    g_TkMn2DrawCursor = TOAdpWindowFrame(packet + 1, a->rect[0], a->rect[1], a->rect[2], a->rect[3], a->x08, a->x0C);
+    g_TkMn2DrawCursor = TOAdpWindowFrame(packet + 1, a->rect[0], a->rect[1], a->rect[2], a->rect[3], a->color0, a->color1);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
 
@@ -118,18 +118,18 @@ void TkMn2GetCommonPlate(void *o_, const void *a1, const void *a2, const void *a
     FlagRec *o = o_;
 
     TkMn2SeqGetRect(a1, o->rect);
-    o->x08 = TkMn2SeqGetColor(a2);
-    o->x0C = TkMn2SeqGetColor(a3);
-    o->x10 = t0;
-    o->x14 = t1;
+    o->color0 = TkMn2SeqGetColor(a2);
+    o->color1 = TkMn2SeqGetColor(a3);
+    o->shapeLeft = t0;
+    o->shapeRight = t1;
 }
 
 void TkMn2GetCommonPlateCustom(int a0, FlagRec *o, const void *a2, const void *a3, const void *t0, int t1, int t2) {
     TkMn2SeqGetRectCustom(a0, a2, o->rect);
-    o->x08 = TkMn2SeqGetColorCustom(a0, a3);
-    o->x0C = TkMn2SeqGetColorCustom(a0, t0);
-    o->x10 = t1;
-    o->x14 = t2;
+    o->color0 = TkMn2SeqGetColorCustom(a0, a3);
+    o->color1 = TkMn2SeqGetColorCustom(a0, t0);
+    o->shapeLeft = t1;
+    o->shapeRight = t2;
 }
 
 void TkMn2SeqGetRect(const void *name, void *rect_) {
@@ -226,8 +226,8 @@ void TkMn2DumpPlate(FlagRec *a)
     printf(g_TkMn2DumpPlateYFmt, a->rect[1]);
     printf(g_TkMn2DumpPlateWFmt, a->rect[2]);
     printf(g_TkMn2DumpPlateHFmt, a->rect[3]);
-    printf(g_TkMn2DumpPlateC0Fmt, a->x08);
-    printf(g_TkMn2DumpPlateC1Fmt, a->x0C);
+    printf(g_TkMn2DumpPlateC0Fmt, a->color0);
+    printf(g_TkMn2DumpPlateC1Fmt, a->color1);
 }
 
 u8 *TkMn2GetCommandName(int id) {

@@ -8,9 +8,7 @@
 
 int TkMn2IsLastAbilitySlotFree(SaveEquipment *equipment);
 
-#ifndef SYS_TBL
-#define SYS_TBL ((MenuListRow *)0x1D57300)
-#endif
+#include "ffx/menu_work_addr.h"
 
 extern SgDBuffDc *g_TOMenuDBuffDc; /* draw environment from Sg_GetDBuffDC (TOInitMenuGraph) */
 extern s32 g_TOMenuDrawBuffIdx;

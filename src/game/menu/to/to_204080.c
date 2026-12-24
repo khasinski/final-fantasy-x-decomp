@@ -1178,9 +1178,9 @@ int MacroDic_Load(void)
         g_TOMacroDic[1] = p;
         for (i = 0; i < 16; i++) {
             if (g_TOMacroDicFile->sections[i] > 0) {
-                ((s32 *)g_TOMacroDic[1])[i] = DISC_ADDR(g_TOMacroDicFile) + g_TOMacroDicFile->sections[i];
+                *(g_TOMacroDic[1]->sections + i) = DISC_ADDR(g_TOMacroDicFile) + g_TOMacroDicFile->sections[i];
             } else {
-                ((s32 *)g_TOMacroDic[1])[i] = 0;
+                *(g_TOMacroDic[1]->sections + i) = 0;
             }
         }
     }

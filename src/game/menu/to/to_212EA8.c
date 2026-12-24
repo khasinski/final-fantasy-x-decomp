@@ -88,8 +88,8 @@ int TOKickOpenLimitBreakSecond(BattleMenuWindow *o)
 int TOWaitBtlWinStart(BattleMenuWindow *o)
 {
     o->state = 4;
-    o->f7C = TOWaitBtlWinMain;
-    o->f7C(o);
+    o->control = TOWaitBtlWinMain;
+    o->control(o);
     return 0;
 }
 
@@ -524,7 +524,7 @@ int TOBtlCloseComWinChange(BattleMenuWindow *o)
 {
     TOSeqInitScene(2);
     o->render = TODrawCloseBtlWinChangeNop;
-    o->f7C = TOCloseBtlWinChange;
+    o->control = TOCloseBtlWinChange;
     return 0;
 }
 

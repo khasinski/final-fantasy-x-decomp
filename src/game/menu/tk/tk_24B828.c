@@ -621,7 +621,7 @@ int TkCalcImportantListMax(void)
 void TkMenuItemImportantRefresh(void)
 {
     u8 *pos;
-    u16 *p = (u16 *)0x1D56B00;
+    u16 *p = SYS_TBL_IMPORTANT;
     int i = 0;
     int max = TkMenuImportantListMax();
 
@@ -629,7 +629,7 @@ void TkMenuItemImportantRefresh(void)
         *p++ = 0;
     }
     g_TkMenuImportantCounter = 0;
-    p = (u16 *)0x1D56B00;
+    p = SYS_TBL_IMPORTANT;
     for (i = 0; i < max; i++) {
         int id = i + 0xA000;
 
@@ -1367,7 +1367,7 @@ void MenuItem_RefreshHelp(Task *o)
             break;
         case 1:
             if (idx < TkMenuImportantListMax()) {
-                idx = ((u16 *)0x1D56B00)[idx];
+                idx = SYS_TBL_IMPORTANT[idx];
 
                 if (idx != 0 && TkMsImportantGet(idx) != 0) {
                     help = TkMenuGetImportantHelp(idx);
@@ -1751,7 +1751,7 @@ void MenuItem_DrawListRow(Task *t, int x, int y, int idx, int mode)
         if (idx < 0 || idx >= TkMenuImportantListMax()) {
             return;
         }
-        idx = ((u16 *)0x1D56B00)[idx];
+        idx = SYS_TBL_IMPORTANT[idx];
         if (idx != 0 && TkMsImportantGet(idx) != 0) {
             TkMn2DrawShapeByKind(x, y, 1);
             TkMn2DrawMenuImportant(idx, x, y, 0);

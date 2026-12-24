@@ -1,5 +1,6 @@
 /* tu_246 0x21fdd8-0x2207e8: low; ~TOMenuInit (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_work_addr.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -278,7 +279,7 @@ void TODrawMenuResetOnZero(int a)
 
 void TOMenuAtelStart(void)
 {
-    AtelCommonSetUp(6, (u8 *)0x1D34B00, (ScrBlobQ *)0x1D36B00, (AtelTextEntry *)0x1D3EB00, 0, 0);
+    AtelCommonSetUp(6, MENU_ATEL_WORK, MENU_ATEL_SCRIPT, MENU_ATEL_TEXT, 0, 0);
     g_TOMenuAtelActiveFlag = 1;
 }
 

@@ -148,29 +148,29 @@ void TOSeqCtrl(int i)
     Ent32 *dst;
 
     for (j = 0; j < 8; j++) {
-        switch (g_TOSeqSlots[i][j].h0) {
+        switch (g_TOSeqSlots[i][j].state) {
         case 1:
-            TkMenuStartScene(i, g_TOSeqSlots[i][j].w1C);
-            g_TOSeqSlots[i][j].h0 = 2;
+            TkMenuStartScene(i, g_TOSeqSlots[i][j].scene);
+            g_TOSeqSlots[i][j].state = 2;
         case 2:
-            if (g_TOSeqSlots[i][j].h4 == 1) {
-                g_TOSeqSlots[i][j].h0 = 3;
-            } else if (TkMenuIsTermScene(i, g_TOSeqSlots[i][j].w1C) != 0) {
-                g_TOSeqSlots[i][j].h0 = 4;
+            if (g_TOSeqSlots[i][j].loop == 1) {
+                g_TOSeqSlots[i][j].state = 3;
+            } else if (TkMenuIsTermScene(i, g_TOSeqSlots[i][j].scene) != 0) {
+                g_TOSeqSlots[i][j].state = 4;
             }
             break;
         case 3:
             break;
         case 4:
-            TkMenuStopScene(i, g_TOSeqSlots[i][j].w1C);
-            g_TOSeqSlots[i][j].h0 = 0;
+            TkMenuStopScene(i, g_TOSeqSlots[i][j].scene);
+            g_TOSeqSlots[i][j].state = 0;
             break;
         }
     }
     memset(tmp, 0, sizeof(tmp));
     dst = tmp;
     for (j = 0; j < 8; j++) {
-        if (g_TOSeqSlots[i][j].h0 != 0) {
+        if (g_TOSeqSlots[i][j].state != 0) {
             *dst++ = g_TOSeqSlots[i][j];
         }
     }
@@ -182,8 +182,8 @@ void TOSeqDraw(int i, int b)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (g_TOSeqSlots[i][j].h0 == 2 || g_TOSeqSlots[i][j].h0 == 3) {
-            TOMenuExecLayerHandle(i, b, g_TOSeqSlots[i][j].w1C);
+        if (g_TOSeqSlots[i][j].state == 2 || g_TOSeqSlots[i][j].state == 3) {
+            TOMenuExecLayerHandle(i, b, g_TOSeqSlots[i][j].scene);
         }
     }
 }
@@ -198,17 +198,17 @@ int TOSeqStartScene(int i, const char *name)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (strcmp(name, &g_TOSeqSlots[i][j].b8) == 0) {
+        if (strcmp(name, g_TOSeqSlots[i][j].name) == 0) {
             return 0;
         }
     }
     for (j = 0; j < 8; j++) {
-        if (g_TOSeqSlots[i][j].h0 == 0) {
-            if ((g_TOSeqSlots[i][j].w1C = TkMenuGetSceneHandle(i, name)) == 0) {
+        if (g_TOSeqSlots[i][j].state == 0) {
+            if ((g_TOSeqSlots[i][j].scene = TkMenuGetSceneHandle(i, name)) == 0) {
                 return 0;
             }
-            g_TOSeqSlots[i][j].h0 = 1;
-            strcpy((char *)&g_TOSeqSlots[i][j].b8, name);
+            g_TOSeqSlots[i][j].state = 1;
+            strcpy(g_TOSeqSlots[i][j].name, name);
             break;
         }
     }
@@ -220,18 +220,18 @@ int TOSeqStartSceneNoErase(int i, const char *name)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (strcmp(name, &g_TOSeqSlots[i][j].b8) == 0) {
+        if (strcmp(name, g_TOSeqSlots[i][j].name) == 0) {
             return 0;
         }
     }
     for (j = 0; j < 8; j++) {
-        if (g_TOSeqSlots[i][j].h0 == 0) {
-            if ((g_TOSeqSlots[i][j].w1C = TkMenuGetSceneHandle(i, name)) == 0) {
+        if (g_TOSeqSlots[i][j].state == 0) {
+            if ((g_TOSeqSlots[i][j].scene = TkMenuGetSceneHandle(i, name)) == 0) {
                 return 0;
             }
-            g_TOSeqSlots[i][j].h0 = 1;
-            g_TOSeqSlots[i][j].h2 = 1;
-            strcpy((char *)&g_TOSeqSlots[i][j].b8, name);
+            g_TOSeqSlots[i][j].state = 1;
+            g_TOSeqSlots[i][j].keep = 1;
+            strcpy(g_TOSeqSlots[i][j].name, name);
             break;
         }
     }
@@ -243,18 +243,18 @@ int TOSeqStartSceneDrawContinue(int i, const char *name)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (strcmp(name, &g_TOSeqSlots[i][j].b8) == 0) {
+        if (strcmp(name, g_TOSeqSlots[i][j].name) == 0) {
             return 0;
         }
     }
     for (j = 0; j < 8; j++) {
-        if (g_TOSeqSlots[i][j].h0 == 0) {
-            if ((g_TOSeqSlots[i][j].w1C = TkMenuGetSceneHandle(i, name)) == 0) {
+        if (g_TOSeqSlots[i][j].state == 0) {
+            if ((g_TOSeqSlots[i][j].scene = TkMenuGetSceneHandle(i, name)) == 0) {
                 return 0;
             }
-            g_TOSeqSlots[i][j].h0 = 1;
-            g_TOSeqSlots[i][j].h4 = 1;
-            strcpy((char *)&g_TOSeqSlots[i][j].b8, name);
+            g_TOSeqSlots[i][j].state = 1;
+            g_TOSeqSlots[i][j].loop = 1;
+            strcpy(g_TOSeqSlots[i][j].name, name);
             break;
         }
     }
@@ -266,9 +266,9 @@ int TOSeqStopScene(int i, const char *name)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if ((u16)(g_TOSeqSlots[i][j].h0 - 1) < 3 && strcmp(name, &g_TOSeqSlots[i][j].b8) == 0) {
-            g_TOSeqSlots[i][j].h0 = 4;
-            g_TOSeqSlots[i][j].b8 = 0;
+        if ((u16)(g_TOSeqSlots[i][j].state - 1) < 3 && strcmp(name, g_TOSeqSlots[i][j].name) == 0) {
+            g_TOSeqSlots[i][j].state = 4;
+            g_TOSeqSlots[i][j].name[0] = 0;
             break;
         }
     }
@@ -281,9 +281,9 @@ void TOSeqStopExecScene(int i)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (p->h2 != 1 && (u16)(p->h0 - 2) < 2) {
-            p->h0 = 4;
-            p->b8 = 0;
+        if (p->keep != 1 && (u16)(p->state - 2) < 2) {
+            p->state = 4;
+            p->name[0] = 0;
         }
         p++;
     }
@@ -295,9 +295,9 @@ void TOSeqInitScene(int i)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (p->h2 != 1 && (u16)(p->h0 - 1) < 3) {
-            p->h0 = 4;
-            p->b8 = 0;
+        if (p->keep != 1 && (u16)(p->state - 1) < 3) {
+            p->state = 4;
+            p->name[0] = 0;
         }
         p++;
     }
@@ -309,9 +309,9 @@ void TOSeqInitAllScene(int i)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if ((u16)(p->h0 - 1) < 3) {
-            p->h0 = 4;
-            p->b8 = 0;
+        if ((u16)(p->state - 1) < 3) {
+            p->state = 4;
+            p->name[0] = 0;
         }
         p++;
     }
@@ -322,7 +322,7 @@ int TOSeqHasScene(int i, const char *name)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (strcmp(name, &g_TOSeqSlots[i][j].b8) == 0) {
+        if (strcmp(name, g_TOSeqSlots[i][j].name) == 0) {
             return 1;
         }
     }
@@ -338,8 +338,8 @@ void TOSeqClearSlots(void)
     for (i = 0; i < 3; i++) {
         p = g_TOSeqSlots[i];
         for (j = 7; j >= 0; j--) {
-            p->h0 = 0;
-            p->b8 = 0;
+            p->state = 0;
+            p->name[0] = 0;
             p++;
         }
     }
@@ -351,8 +351,8 @@ void TOSeqBuffFlashScene(int i)
     int j;
 
     for (j = 7; j >= 0; j--) {
-        p->h0 = 0;
-        p->b8 = 0;
+        p->state = 0;
+        p->name[0] = 0;
         p++;
     }
 }
@@ -362,8 +362,8 @@ int TOSeqGetSceneStatus(int i, const char *name)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (strcmp(name, &g_TOSeqSlots[i][j].b8) == 0) {
-            return g_TOSeqSlots[i][j].h0;
+        if (strcmp(name, g_TOSeqSlots[i][j].name) == 0) {
+            return g_TOSeqSlots[i][j].state;
         }
     }
     return 0;
@@ -375,8 +375,8 @@ int TOSeqCheckTermScene(int i, const char *name)
     int j;
 
     for (j = 0, ok = 1; j < 8; j++) {
-        if (strcmp(name, &g_TOSeqSlots[i][j].b8) == 0) {
-            if (TkMenuIsTermScene(i, g_TOSeqSlots[i][j].w1C) == 0) {
+        if (strcmp(name, g_TOSeqSlots[i][j].name) == 0) {
+            if (TkMenuIsTermScene(i, g_TOSeqSlots[i][j].scene) == 0) {
                 ok = 0;
             }
             return ok;
@@ -390,8 +390,8 @@ void TOSeqSetScenePosByName(int i, const char *name, int c, int d)
     int j;
 
     for (j = 0; j < 8; j++) {
-        if (strcmp(name, &g_TOSeqSlots[i][j].b8) == 0) {
-            TkMenuSetSceneOffset(i, g_TOSeqSlots[i][j].w1C, c, d);
+        if (strcmp(name, g_TOSeqSlots[i][j].name) == 0) {
+            TkMenuSetSceneOffset(i, g_TOSeqSlots[i][j].scene, c, d);
         }
     }
 }

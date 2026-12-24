@@ -19,7 +19,7 @@ GsAdPacket *MenuDraw_Bar(GsAdPacket *q, int n, TkSpr *src, int x, int y);
 GsAdPacket *MenuDraw_Bar2(GsAdPacket *q, int n1, int n, TkSpr *src, int x, int y);
 GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w2);
 
-u32 TkMenuGetSaveFileBuffer(void) { return 0x1D57B00; }
+u32 TkMenuGetSaveFileBuffer(void) { return (uptr)MENU_SAVE_FILE; }
 
 void *TkMenuGetBuildDateStringB(void) {
     return g_TkMenuBuildDateStringB;
@@ -784,15 +784,11 @@ void TkMenuDrawSp3AURHalf(int a, int b, int c, int d)
     tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
-void TkMenuDrawSp3WithBorder(int x, int y, int z)
+/* tkFinishPacket with qwc written before mark. */
+static inline void tkFinishSpritePacket(TkDmaTag *tag, void *end)
 {
-    GsAdPacket *packet = g_TkMenuPacketPtr;
-    TkDmaTag *tag = (TkDmaTag *)packet;
-    u32 n;
+    u32 n = (u8 *)end - (u8 *)tag;
 
-    g_TkMenuPacketPtr = packet + 1;
-    g_TkMenuPacketPtr = MenuDraw_SpriteP1(packet + 1, x, y, z);
-    n = (u8 *)g_TkMenuPacketPtr - (u8 *)packet;
     n += 15; /* round up to quadwords, the tag itself does not count */
     n = n / 16 - 1;
     tag->control = 0x10;
@@ -801,6 +797,16 @@ void TkMenuDrawSp3WithBorder(int x, int y, int z)
     tag->address = 0;
     tag->vifNop = 0;
     tag->vifDirect = 0x50000000 | n;
+}
+
+void TkMenuDrawSp3WithBorder(int x, int y, int z)
+{
+    GsAdPacket *packet = g_TkMenuPacketPtr;
+    TkDmaTag *tag = (TkDmaTag *)packet;
+
+    g_TkMenuPacketPtr = packet + 1;
+    g_TkMenuPacketPtr = MenuDraw_SpriteP1(packet + 1, x, y, z);
+    tkFinishSpritePacket(tag, g_TkMenuPacketPtr);
     TkMenuDrawRect(x, y, 0x5E, 2, 0x40808080, 0x40808080);
     TkMenuDrawRect(x, y + 0x3B, 0x5E, 2, 0x40808080, 0x40808080);
     TkMenuDrawRect(x, y + 2, 0xB, 0x39, 0x40808080, 0x40808080);
@@ -811,19 +817,10 @@ void TkMenuDrawSp3AWithBorder(int x, int y, int z, int w)
 {
     GsAdPacket *packet = g_TkMenuPacketPtr;
     TkDmaTag *tag = (TkDmaTag *)packet;
-    u32 n;
 
     g_TkMenuPacketPtr = packet + 1;
     g_TkMenuPacketPtr = MenuDraw_SpriteP1A(packet + 1, x, y, z, w);
-    n = (u8 *)g_TkMenuPacketPtr - (u8 *)packet;
-    n += 15; /* round up to quadwords, the tag itself does not count */
-    n = n / 16 - 1;
-    tag->control = 0x10;
-    tag->qwc = n;
-    tag->mark = 0;
-    tag->address = 0;
-    tag->vifNop = 0;
-    tag->vifDirect = 0x50000000 | n;
+    tkFinishSpritePacket(tag, g_TkMenuPacketPtr);
     TkMenuDrawRect(x, y, 0x5E, 2, 0x40808080, 0x40808080);
     TkMenuDrawRect(x, y + 0x3B, 0x5E, 2, 0x40808080, 0x40808080);
     TkMenuDrawRect(x, y + 2, 0xB, 0x39, 0x40808080, 0x40808080);

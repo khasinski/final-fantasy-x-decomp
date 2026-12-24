@@ -13,7 +13,7 @@
 typedef struct MenuFont {
     u8 *pixels;
     u8 *widths;
-    u32 w8;
+    u32 pixelSize; /* bytes */
     s16 width;
     s16 height;
 } MenuFont;

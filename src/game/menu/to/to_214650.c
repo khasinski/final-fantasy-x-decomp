@@ -240,7 +240,7 @@ int TOBtlSetNextAction(int id, int cmd_arg)
     int cmd = cmd_arg;
 
     if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 1) {
-        if (g_TOBtlMenuWindowStack[g_BtlActionDepth].h96 >= g_TOBtlMenuWindowStack[g_BtlActionDepth].h94) {
+        if (g_TOBtlMenuWindowStack[g_BtlActionDepth].commandsDone >= g_TOBtlMenuWindowStack[g_BtlActionDepth].commandCount) {
             TOBtlFinishCommand();
             return 1;
         }
@@ -287,12 +287,12 @@ int TOBtlSetNextAction(int id, int cmd_arg)
         g_TOBtlMenuWindowStack[g_BtlActionDepth].owner = id;
         g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId = cmd;
         if (g_BtlActionDepth == 0) {
-            g_TOBtlMenuWindowStack[g_BtlActionDepth].h96 = 0;
-            g_TOBtlMenuWindowStack[g_BtlActionDepth].h94 = 1;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].commandsDone = 0;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].commandCount = 1;
         } else {
             int prev = g_BtlActionDepth - 1;
-            g_TOBtlMenuWindowStack[g_BtlActionDepth].h94 = g_TOBtlMenuWindowStack[prev].h94;
-            g_TOBtlMenuWindowStack[g_BtlActionDepth].h96 = g_TOBtlMenuWindowStack[prev].h96;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].commandCount = g_TOBtlMenuWindowStack[prev].commandCount;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].commandsDone = g_TOBtlMenuWindowStack[prev].commandsDone;
         }
         g_TOBtlMenuWindowStack[g_BtlActionDepth].state = 1;
         if (res < 0x81) {
@@ -349,7 +349,7 @@ int TOBtlSetPrevAction(void)
     }
     if (rec->isTarget == 1) {
         int idx = g_BtlActionDepth - 1;
-        rec->h96 = g_TOBtlMenuWindowStack[idx].h96;
+        rec->commandsDone = g_TOBtlMenuWindowStack[idx].commandsDone;
     }
     g_BtlActionDepth--;
     prev = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
@@ -590,7 +590,7 @@ void TOBtlSetCommand(int idx, int a1, int cmd)
             }
             if (g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId == 0x3029) {
                 g_TOBtlTwoSelectMode = 0x10000;
-                g_TOBtlMenuWindowStack[g_BtlActionDepth].h94 = 2;
+                g_TOBtlMenuWindowStack[g_BtlActionDepth].commandCount = 2;
             }
         }
         break;
@@ -611,7 +611,7 @@ void TOBtlSetTarget(int i, int a, int b)
     TOCheckBtlCommandTarget(a, b);
     r->cursor = toTarget.cursor;
     r->targetMask = toTarget.selectedMask;
-    r->h96++;
+    r->commandsDone++;
     TOBtlSetTargetCallback(r);
 }
 
@@ -700,7 +700,7 @@ void TOBtlScanCommandWH(BattleMenuWindow *o)
     colWidth = w0;
     o->nameWidth = maxW;
     o->colWidth = colWidth;
-    o->h64 = 18;
+    o->rowHeight = 18;
 }
 
 void TOBtlPadScrollDown(BattleMenuWindow *o);
@@ -780,11 +780,11 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
     if (wk->cursor < 0) {
         wk->cursor += wk->cols;
     }
-    if (wk->cursor >= wk->h44) {
-        if (wk->cursor / wk->cols > (wk->h44 - 1) / wk->cols) {
+    if (wk->cursor >= wk->itemCount) {
+        if (wk->cursor / wk->cols > (wk->itemCount - 1) / wk->cols) {
             wk->cursor -= wk->cols;
         } else {
-            wk->cursor = wk->h44 - 1;
+            wk->cursor = wk->itemCount - 1;
         }
     }
 
@@ -797,7 +797,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
             wk->selectedRows[wk->selectionIndex] = 0xFF;
             wk->selectionIndex--;
             wk->cursor = wk->selectedRows[wk->selectionIndex];
-            wk->h1E = wk->selectedItems[wk->selectionIndex];
+            wk->selectedItem = wk->selectedItems[wk->selectionIndex];
             MsSetUseItem(0);
             SndPlayClick(4);
             return;
@@ -840,15 +840,15 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
         wk->top += wk->cols;
         wk->draw = TOBtlPadScrollUp;
     }
-    if (wk->rows * wk->cols < wk->h44) {
-        winCnt = ((wk->h44 + wk->cols - 1) / wk->cols - wk->rows) * wk->cols;
+    if (wk->rows * wk->cols < wk->itemCount) {
+        winCnt = ((wk->itemCount + wk->cols - 1) / wk->cols - wk->rows) * wk->cols;
         wk->top = (wk->top > winCnt) ? winCnt : (wk->top < 0 ? 0 : wk->top);
     } else {
         wk->top = 0;
     }
 
     if (wk->cursor != oldCur) {
-        wk->h1E = wk->items[wk->cursor];
+        wk->selectedItem = wk->items[wk->cursor];
         wk->selectedRows[wk->selectionIndex] = wk->cursor;
         wk->selectedItems[wk->selectionIndex] = wk->items[wk->cursor];
         SndPlayClick(1);
@@ -945,11 +945,11 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
             if (wk->cursor < 0) {
                 wk->cursor += wk->cols;
             }
-            if (wk->cursor >= wk->h44) {
-                if (wk->cursor / wk->cols > (wk->h44 - 1) / wk->cols) {
+            if (wk->cursor >= wk->itemCount) {
+                if (wk->cursor / wk->cols > (wk->itemCount - 1) / wk->cols) {
                     wk->cursor -= wk->cols;
                 } else {
-                    wk->cursor = wk->h44 - 1;
+                    wk->cursor = wk->itemCount - 1;
                 }
             }
         }
@@ -957,8 +957,8 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
             if (wk->cursor < 0) {
                 wk->cursor = 0;
             }
-            if (wk->cursor >= wk->h44) {
-                wk->cursor = wk->h44 - 1;
+            if (wk->cursor >= wk->itemCount) {
+                wk->cursor = wk->itemCount - 1;
             }
         }
     }
@@ -972,7 +972,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
             wk->selectedRows[wk->selectionIndex] = 0xFF;
             wk->selectionIndex--;
             wk->cursor = wk->selectedRows[wk->selectionIndex];
-            wk->h1E = wk->selectedItems[wk->selectionIndex];
+            wk->selectedItem = wk->selectedItems[wk->selectionIndex];
             MsSetUseItem(0);
             SndPlayClick(4);
             return;
@@ -1015,15 +1015,15 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
         wk->top += wk->cols;
         wk->draw = TOBtlPadScrollUp;
     }
-    if (wk->rows * wk->cols < wk->h44) {
-        winCnt = ((wk->h44 + wk->cols - 1) / wk->cols - wk->rows) * wk->cols;
+    if (wk->rows * wk->cols < wk->itemCount) {
+        winCnt = ((wk->itemCount + wk->cols - 1) / wk->cols - wk->rows) * wk->cols;
         wk->top = (wk->top > winCnt) ? winCnt : (wk->top < 0 ? 0 : wk->top);
     } else {
         wk->top = 0;
     }
 
     if (wk->cursor != oldCur) {
-        wk->h1E = wk->items[wk->cursor];
+        wk->selectedItem = wk->items[wk->cursor];
         wk->selectedRows[wk->selectionIndex] = wk->cursor;
         wk->selectedItems[wk->selectionIndex] = wk->items[wk->cursor];
         SndPlayClick(1);
@@ -1047,7 +1047,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
             wk->selectedRows[wk->selectionIndex] = 0xFF;
             wk->selectionIndex--;
             wk->cursor = wk->selectedRows[wk->selectionIndex];
-            wk->h1E = wk->selectedItems[wk->selectionIndex];
+            wk->selectedItem = wk->selectedItems[wk->selectionIndex];
             MsSetUseItem(0);
             SndPlayClick(4);
             return;
@@ -1108,11 +1108,11 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
             if (wk->cursor < 0) {
                 wk->cursor += wk->cols;
             }
-            if (wk->cursor >= wk->h44) {
-                if (wk->cursor / wk->cols > (wk->h44 - 1) / wk->cols) {
+            if (wk->cursor >= wk->itemCount) {
+                if (wk->cursor / wk->cols > (wk->itemCount - 1) / wk->cols) {
                     wk->cursor -= wk->cols;
                 } else {
-                    wk->cursor = wk->h44 - 1;
+                    wk->cursor = wk->itemCount - 1;
                 }
             }
         }
@@ -1120,8 +1120,8 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
             if (wk->cursor < 0) {
                 wk->cursor = 0;
             }
-            if (wk->cursor >= wk->h44) {
-                wk->cursor = wk->h44 - 1;
+            if (wk->cursor >= wk->itemCount) {
+                wk->cursor = wk->itemCount - 1;
             }
         }
     }
@@ -1137,15 +1137,15 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
         wk->top += wk->cols;
         wk->draw = TOBtlPadScrollUp;
     }
-    if (wk->rows * wk->cols < wk->h44) {
-        int maxTop = ((wk->h44 + wk->cols - 1) / wk->cols - wk->rows) * wk->cols;
+    if (wk->rows * wk->cols < wk->itemCount) {
+        int maxTop = ((wk->itemCount + wk->cols - 1) / wk->cols - wk->rows) * wk->cols;
         wk->top = (wk->top > maxTop) ? maxTop : (wk->top < 0 ? 0 : wk->top);
     } else {
         wk->top = 0;
     }
 
     if (wk->cursor != oldCur) {
-        wk->h1E = wk->items[wk->cursor];
+        wk->selectedItem = wk->items[wk->cursor];
         SndPlayClick(1);
     }
 }

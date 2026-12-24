@@ -1,5 +1,6 @@
 /* tu_243 0x218a78-0x21d048: low; ~TOBtlDrawInfoWin (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/menu_work_addr.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -1254,7 +1255,7 @@ void TOBtlDrawWakkaLimitWindow(void)
     if (g_TOBtlWakkaLimitWinState != 0) {
         TOTransTexture();
         TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, 0x13, 0, 0, 0x100, 0x100);
-        TOSetPktBuffAdrs(0x1F00000, 0x100000, 0xF0000);
+        TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
         TOOpenPktbuff();
         TOSeqDraw(2, 4);
         if (TOSeqGetSceneStatus(2, g_TOBtlWakkaLimitSeqBwakk) == 3) {
@@ -1274,7 +1275,7 @@ void TOBtlPadScrollUp(BattleMenuWindow *o)
 {
     R4Rgb3 t = D_00571140;
 
-    o->h3C -= TOGetLineFeedHeight();
+    o->scrollY -= TOGetLineFeedHeight();
     o->draw = TOBtlPadScrollNop;
 }
 
@@ -1283,9 +1284,9 @@ void TOBtlPadScrollDown(BattleMenuWindow *o)
     R4Rgb3 t = D_00571140;
 
     if (D_003249B4 == 0) {
-        g_TOBtlPadScrollStart = o->h3C;
+        g_TOBtlPadScrollStart = o->scrollY;
     }
-    o->h3C += TOGetLineFeedHeight();
+    o->scrollY += TOGetLineFeedHeight();
     o->draw = TOBtlPadScrollNop;
 }
 

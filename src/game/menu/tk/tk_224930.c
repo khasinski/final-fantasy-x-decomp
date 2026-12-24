@@ -84,7 +84,7 @@ void TkMn2BuildItemList(int mode, sptr arg1)
     int flag;
 
     p = SYS_TBL;
-    p2 = (u16 *)0x1D56F00;
+    p2 = SYS_TBL2;
     statusTbl = MsMenuStatusNum(0, &buf30);
     chr = TkMenuGetCurrentPlayer();
     for (i = 0; i < 512; i++, p++, p2++) {

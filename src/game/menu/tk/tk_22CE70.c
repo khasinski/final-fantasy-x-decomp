@@ -312,8 +312,8 @@ void MenuSummon_GrowWindowDraw(Task *t)
     box.rect[1] = g_TkMn2StatusCommonPlate.rect[1];
     box.rect[3] = g_TkMn2StatusCommonPlate.rect[3];
     box.rect[2] = 0x200 - x;
-    box.x08 = g_TkMn2StatusCommonPlate.x08;
-    box.x0C = g_TkMn2StatusCommonPlate.x0C;
+    box.color0 = g_TkMn2StatusCommonPlate.color0;
+    box.color1 = g_TkMn2StatusCommonPlate.color1;
     box.rect[0] = x;
     TkMn2DrawCommonWindow(&box);
     TkMn2DrawShapeXY(box.rect[0] + g_TkMn2StatusIconOfs[0], box.rect[1] + g_TkMn2StatusIconOfs[1], 0xF3);

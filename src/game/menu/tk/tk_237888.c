@@ -915,15 +915,15 @@ static inline int MenuWShop_BuySelected(void)
     return 0xF;
 }
 
-void TkMenuCtrlWShop(Sub1C *t)
+void TkMenuCtrlWShop(V5Proc *t)
 {
-    s32 *st_p = &t->f1C;
+    s32 *st_p = &t->state;
     int st;
 
     TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
-    st = t->f1C;
+    st = t->state;
 again:
     switch (st) {
         case 0: {
@@ -1299,7 +1299,7 @@ void TkMenuDebugPrintProcState(char *label, V5Proc *p)
 {
     char buf[0x20];
 
-    sprintf(buf, g_TkMenuDebugStateFmt, p->w1C);
+    sprintf(buf, g_TkMenuDebugStateFmt, p->state);
     TODapsPrintf(g_TkMenuDebugLabelStateFmt, label, buf);
 }
 
