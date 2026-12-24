@@ -61,12 +61,12 @@ s32 AtelReportError(Actor *a, s32 b) {
     if (b != 0xA) {
         g_AtelErrorCount = 0;
     }
-    /* DEBT(ORDER): preserve the second test of the error code after resetting the counter. */
+    /* DEBT(ORDER): keeps the second test of the error code apart from the first, 15 off without it */
     __asm__("");
     if (b == 0xA) {
         v0 = (g_AtelErrorCount + 1) & 0xFF;
         g_AtelErrorCount = v0;
-        /* DEBT(ORDER): share the return path after storing the incremented counter. */
+        /* DEBT(ORDER): both branches share one return, 5 off without it */
         __asm__("");
     } else {
         v0 = g_AtelErrorCount;

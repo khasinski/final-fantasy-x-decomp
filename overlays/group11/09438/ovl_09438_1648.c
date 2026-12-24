@@ -20,24 +20,24 @@ extern u8 g_skid_sound_cmds[];
 void shape_draw_work_reset(void);
 int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-int particle_mgr_update(P8PppMgr *a0, void *a1);
-void effect_target_get_pos(int a0, void *a1, int a2);
-float effect_target_get_yaw(int a0);
-float effect_target_get_width(int a0);
-void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
+int particle_mgr_update(P8PppMgr *mgr, void *packet);
+void effect_target_get_pos(int actor_idx, void *pos, int mode);
+float effect_target_get_yaw(int idx);
+float effect_target_get_width(int idx);
+void vec3_add_rotated_offset(void *rot, void *pos, void *ofs);
 void effect_overdrive_slot_reset(void);
-void *effect_target_get_handle(int a0);
-void effect_target_set_pos(int a0, void *a1);
-float vec3_distance_xz(void *a0, void *a1);
-void effect_sound_follower_start(SceneEffect *a0, void *a1, void *a2, int a3);
-ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *a0, int a1);
+void *effect_target_get_handle(int idx);
+void effect_target_set_pos(int idx, void *pos);
+float vec3_distance_xz(void *a, void *b);
+void effect_sound_follower_start(SceneEffect *, void *, void *, int);
+ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *mgr, int idx);
 AnimatedParticleSlot *animated_particle_pool_alloc(void);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
-float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
+float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
 
 void effect_clear_pause(void);
 
-void shooting_star_script_task(P8Task *a0)
+void shooting_star_script_task(P8Task *task)
 {
     SceneWork_09438 *w = g_scene_work;
     int r;
@@ -46,11 +46,11 @@ void shooting_star_script_task(P8Task *a0)
     g_shape_packet_ptr = g_shape_packet_buf;
     r = effect_script_run(&g_scene_script);
     if (Sg_GetPause() == 0) {
-        int r2 = effect_motion_seq_update(&g_caster_motion_seq);
-        if (r != 0 && r2 != 0) {
+        int motionDone = effect_motion_seq_update(&g_caster_motion_seq);
+        if (r != 0 && motionDone != 0) {
             w->ready = 1;
             effect_clear_pause();
-            effect_task_free(a0);
+            effect_task_free(task);
         }
     }
 }
@@ -141,7 +141,7 @@ void shooting_star_dash_step(EffectScript *command)
         w->moveFrames = 0x15;
         effect = &w->effect;
         effect_sound_follower_start(effect, &g_effect_oef2_data, g_skid_sound_cmds, 1);
-        effect->word54 = -1;
+        effect->target = -1;
         command->state = EFFECT_SCRIPT_RUNNING;
     }
 }
@@ -207,8 +207,8 @@ void shooting_star_skid_step(EffectScript *command)
 {
     float pos[4];
     SceneWork_09438 *w = g_scene_work;
-    float *p1;
-    float *p0;
+    float *endPos;
+    float *startPos;
     float t;
     int i;
 
@@ -216,11 +216,11 @@ void shooting_star_skid_step(EffectScript *command)
         w->moveFrames--;
     }
     t = (float)w->moveFrames / 21.0f;
-    p1 = w->target;
-    p0 = w->returnPoint;
+    endPos = w->target;
+    startPos = w->returnPoint;
     for (i = 0; i < 3; i++) {
-        float d = p1[i] - p0[i];
-        pos[i] = p0[i] + curve_blend_5pt(d, d, d * 1.2f, d * 0.5f, 0.0f, t);
+        float d = endPos[i] - startPos[i];
+        pos[i] = startPos[i] + curve_blend_5pt(d, d, d * 1.2f, d * 0.5f, 0.0f, t);
     }
     effect_target_set_pos(-1, pos);
     if (w->moveFrames < 0xF) {

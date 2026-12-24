@@ -276,6 +276,9 @@ static inline void vu0m_fill_4w(void *p, u32 v)
  *   OPU_COLOR_LOAD_RESULT(th)             $vf31 = result vector 0 of th
  *   OPU_COLOR_LOAD_WORDS(th)              $vf31 = the four result words of th as floats
  *   OPU_COLOR_PACK(rgba)                  rgba = $vf31 limited to 0..255 as four bytes
+ *   OPU_COLOR_PACK_RESULT(th, sub)        colour of sub = result vector 0 of th limited to 0..255 as four bytes. The block loads and
+ *                                         stores itself.
+ *                                         DEBT(REG): clobbers beyond the text: $3 (opp_mimic)
  *   OPU_COLOR_PACK_IN_PLACE(v)            the same in two statements, v comes in with the bits of 255.0f
  *   OPU_COLOR_STORE_UNIT(th)              result vector 0 of th = $vf31 / 128 limited to 0..1
  *   OPU_PACK_COLOR(rgba, sub)             rgba = sub->params[1] limited to 0..255 as four bytes, in single statements.
@@ -317,6 +320,24 @@ static inline void vu0m_fill_4w(void *p, u32 v)
                      "ppacb    %0, $0, %0" \
                      : "=r"(rgba) \
                      : "r"(0x437F0000))
+#define OPU_COLOR_PACK_RESULT(th, sub) \
+    { \
+        u32 _k; \
+        __asm__ volatile("lqc2     $vf31, 0(%1)\n\t" \
+                         "lui      %0, 0x437F\n\t" \
+                         "ctc2.ni  %0, $vi21\n\t" \
+                         "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
+                         "vminii.xyzw $vf31, $vf31, I\n\t" \
+                         "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
+                         "vftoi0.xyzw $vf31, $vf31\n\t" \
+                         "qmfc2.ni %0, $vf31\n\t" \
+                         "ppach    %0, $0, %0\n\t" \
+                         "ppacb    %0, $0, %0\n\t" \
+                         "sw       %0, 0xC8(%2)" \
+                         : "=&r"(_k) \
+                         : "r"(th), "r"(sub) \
+                         : "$3", "memory"); \
+    }
 #define OPU_COLOR_PACK_IN_PLACE(v) \
     __asm__ volatile("ctc2.ni  %0, $vi21\n" \
                      "vsub.xyzw $vf30, $vf0, $vf0\n" \
@@ -368,6 +389,7 @@ static inline void vu0m_color_shade(const void *color)
 #define OPU_COLOR_LOAD_RESULT(th) (vu0_regs.vf[31] = vu0m_load(th))
 #define OPU_COLOR_LOAD_WORDS(th) (vu0_regs.vf[31] = vu0m_itofv(vu0m_load(th), 0, 4))
 #define OPU_COLOR_PACK(rgba) ((rgba) = vu0m_pack_color(vu0_regs.vf[31]))
+#define OPU_COLOR_PACK_RESULT(th, sub) ((sub)->data.draw.color.word = vu0m_pack_color(vu0m_load(th)))
 #define OPU_COLOR_PACK_IN_PLACE(v) OPU_COLOR_PACK(v)
 #define OPU_COLOR_STORE_UNIT(th) \
     vu0m_store(th, vu0m_clampv(vu0m_scalev(vu0_regs.vf[31], 1.0f / 128.0f, 4), 0.0f, 1.0f, 4))
@@ -378,8 +400,8 @@ static inline void vu0m_color_shade(const void *color)
 
 /*   OPU_BREAK_SET_CENTER(center)          $vf12 = the centre of the break
  *   OPU_BREAK_SET_MATRIX(m)               $vf16-$vf19 = the matrix that places the model
- *   OPU_BREAK_UNPACK_UV(e, a, b, c)       e->uv0, uv1, uv2 = the pairs of 4.12 numbers in a, b, c (overwritten); the lanes behind
- *                                         each pair become 0
+ *   OPU_BREAK_UNPACK_UV(e, t)             e->uv0, uv1, uv2 = the pairs of 4.12 numbers in uv[0..2] of the MdcTriangle t; the lanes
+ *                                         behind each pair become 0
  *   OPU_BREAK_PLACE_PIECE(e)              centroid = m * (centroid, 1); vertices[0..2].xyz turned by m; direction = unit vector from the
  *                                         centre to the centroid, distance = how far that is; rotation and the last four fields = 0
  *   OPU_BREAK_SPIN(e)                     rotation.xyz += spin
@@ -394,19 +416,25 @@ static inline void vu0m_color_shade(const void *color)
                      : \
                      : "r"(m) \
                      : "memory")
-#define OPU_BREAK_UNPACK_UV(e, a, b, c) \
-    __asm__ volatile("pextlh %0, $0, %1" : "=r"(a) : "r"(a)); \
-    __asm__ volatile("pextlh %0, $0, %1" : "=r"(b) : "r"(b)); \
-    __asm__ volatile("pextlh %0, $0, %1" : "=r"(c) : "r"(c)); \
-    __asm__ volatile("qmtc2.ni %0, $vf28" : : "r"(a)); \
-    __asm__ volatile("qmtc2.ni %0, $vf29" : : "r"(b)); \
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(c)); \
-    __asm__ volatile("vitof12.xyzw $vf28, $vf28"); \
-    __asm__ volatile("vitof12.xyzw $vf29, $vf29"); \
-    __asm__ volatile("vitof12.xyzw $vf30, $vf30"); \
-    __asm__ volatile("sqc2 $vf28, 0x30(%0)" : : "r"(e) : "memory"); \
-    __asm__ volatile("sqc2 $vf29, 0x40(%0)" : : "r"(e) : "memory"); \
-    __asm__ volatile("sqc2 $vf30, 0x50(%0)" : : "r"(e) : "memory")
+#define OPU_BREAK_UNPACK_UV(e, t) \
+    __asm__ volatile("lw          $2, 0x8(%1)\n" \
+                     "lw          $3, 0xC(%1)\n" \
+                     "lw          $4, 0x10(%1)\n" \
+                     "pextlh      $2, $0, $2\n" \
+                     "pextlh      $3, $0, $3\n" \
+                     "pextlh      $4, $0, $4\n" \
+                     "qmtc2.ni    $2, $vf28\n" \
+                     "qmtc2.ni    $3, $vf29\n" \
+                     "qmtc2.ni    $4, $vf30\n" \
+                     "vitof12.xyzw $vf28, $vf28\n" \
+                     "vitof12.xyzw $vf29, $vf29\n" \
+                     "vitof12.xyzw $vf30, $vf30\n" \
+                     "sqc2        $vf28, 0x30(%0)\n" \
+                     "sqc2        $vf29, 0x40(%0)\n" \
+                     "sqc2        $vf30, 0x50(%0)" \
+                     : \
+                     : "r"(e), "r"(t) \
+                     : "$2", "$3", "$4", "memory")
 #define OPU_BREAK_PLACE_PIECE(e) \
     __asm__ volatile("lqc2     $vf24, 0x60(%0)\n" \
                      "lqc2     $vf25, 0x0(%0)\n" \
@@ -502,8 +530,8 @@ static inline void vu0m_break_move(MdcBreakPiece *e, const void *center)
 }
 #define OPU_BREAK_SET_CENTER(center) (vu0_regs.vf[12] = vu0m_load(center))
 #define OPU_BREAK_SET_MATRIX(m) vu0m_load4(&vu0_regs.vf[16], m)
-#define OPU_BREAK_UNPACK_UV(e, a, b, c) \
-    (vu0m_unpack_uv((e)->uv0, a), vu0m_unpack_uv((e)->uv1, b), vu0m_unpack_uv((e)->uv2, c))
+#define OPU_BREAK_UNPACK_UV(e, t) \
+    (vu0m_unpack_uv((e)->uv0, (t)->uv[0]), vu0m_unpack_uv((e)->uv1, (t)->uv[1]), vu0m_unpack_uv((e)->uv2, (t)->uv[2]))
 #define OPU_BREAK_PLACE_PIECE(e) vu0m_break_place_piece(e)
 #define OPU_BREAK_SPIN(e) vu0m_add((e)->rotation, (e)->rotation, (e)->spin, 3)
 #define OPU_BREAK_MOVE(e, work) vu0m_break_move(e, &(work)->center)

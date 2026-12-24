@@ -10,12 +10,12 @@
 extern int g_limit_draw_hook_id;
 extern int g_limit_stage;
 
-void effect_limit_overlay_draw(void *arg0, void *arg1);
-int effect_target_get_chr_id(int a0);
-void MsEffectLimitStart(int a0, int a1);
-int MsEffectLimitSync(int a0);
-void Sg_SetPause(signed char a0);
-int MsGetDamageLimit(int a0, int a1);
+void effect_limit_overlay_draw(void *, void *);
+int effect_target_get_chr_id(int idx);
+void MsEffectLimitStart(int, int);
+int MsEffectLimitSync(int id);
+void Sg_SetPause(signed char v);
+int MsGetDamageLimit(int, int);
 
 void effect_limit_overlay_init(void)
 {
@@ -25,7 +25,7 @@ void effect_limit_overlay_init(void)
     g_limit_draw_hook_id = op_func_after_ot3d_set(effect_limit_overlay_draw, 0, 0, 0);
 }
 
-void effect_limit_overlay_step(EffectScript *a0)
+void effect_limit_overlay_step(EffectScript *vm)
 {
     int ch = effect_target_get_chr_id(-1);
 
@@ -45,7 +45,7 @@ void effect_limit_overlay_step(EffectScript *a0)
     case 2:
         if (++g_limit_fade_timer >= 10) {
             g_limit_stage = 3;
-            a0->state = EFFECT_SCRIPT_RUNNING;
+            vm->state = EFFECT_SCRIPT_RUNNING;
         }
         break;
     }

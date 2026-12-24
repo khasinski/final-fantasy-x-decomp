@@ -2,6 +2,7 @@
 #define FFX_09517_SCENE_H
 
 #include "color_track.h"
+#include "light_mgr.h"
 #include "p8_effects.h"
 #include "p8_types.h"
 #include "ffx/mdc_model.h"
@@ -20,7 +21,7 @@ typedef struct {
     ColorTrack flash;       /* 0x130 */
     u8 pad1D0[0x140];
     P8Fade fades[2];        /* 0x310 */
-    u8 lights[0x270];       /* 0x390: light manager of effect_light_mgr_init */
+    LightMgr lights;        /* 0x390 */
     ShellGlow glows[2];     /* 0x600 */
     float scroll[2];        /* 0x650: texture offsets of the shell */
     int shellFrames;        /* 0x658: before the shell fades */

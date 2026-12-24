@@ -8,7 +8,7 @@ extern const P8MotCmd g_leap_off_motion_cmds[];
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_target_set_damage_motion(s32, s32);
 
-void energy_rain_vault_step(EffectScript *a0)
+void energy_rain_vault_step(EffectScript *script)
 {
     EnergyRainWork *w = g_scene_work;
     float *position;
@@ -33,6 +33,6 @@ void energy_rain_vault_step(EffectScript *a0)
     }
     if (w->vaultFrames <= 0) {
         MMI_COPY_VEC_A3(position, w->vaultEnd.f);
-        a0->state = EFFECT_SCRIPT_RUNNING;
+        script->state = EFFECT_SCRIPT_RUNNING;
     }
 }

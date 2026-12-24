@@ -5,10 +5,13 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/menu_to_ext.h"
 
+/* Match the doubleword type of P4Shards.tex0 throughout the packet. */
+typedef unsigned long long ShardGsWord;
+
 typedef union {
     OpChain10 chain;
     u_long128 q;
-    u_long64 d[2];
+    ShardGsWord d[2];
     u32 w[4];
 } Word;
 typedef struct {
@@ -38,14 +41,14 @@ typedef struct {
     u8 pad2C[0xD4];
     /* Packet header template, copied in front of every shard triangle. */
     struct {
-        u_long64 dma[2];
-        u_long64 gif[2];
-        u_long64 tex0[2];
+        ShardGsWord dma[2];
+        ShardGsWord gif[2];
+        ShardGsWord tex0[2];
         u32 alpha[2];
-        u_long64 alphaReg;
+        ShardGsWord alphaReg;
         u_long128 test;
         u_long128 zbuf;
-        u_long64 clamp[2];
+        ShardGsWord clamp[2];
     } setup;
 } Scratch;
 extern OpChain10 g_OpModelOrderingTable[];
@@ -330,9 +333,9 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
     }
     s = op_spr_alloc(512);
     {
-        u_long64 flags = SCE_GIF_SET_TAG(1, 1, 1, 0x5b, 0, 12);
+        ShardGsWord flags = SCE_GIF_SET_TAG(1, 1, 1, 0x5b, 0, 12);
         /* DMA NEXT transfers the quadwords following its own tag. */
-        u_long64 chain = (2u << 28) | (sizeof(ShardPacket) / sizeof(Word) - 1);
+        ShardGsWord chain = (2u << 28) | (sizeof(ShardPacket) / sizeof(Word) - 1);
         u_long128 defaultZbuf;
         const u8 *alphaBytes;
         int fixedAlpha;
@@ -342,9 +345,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         /* Three A+D writes, then ST, RGBAQ and XYZF2 for each triangle vertex. */
         s->setup.gif[1] = 0x412412412eeeUL;
         {
-            /* DEBT(TYPE): The TEX0 word is read with the setup words' type (unsigned long), so the load stays
-             * behind the GIF tag stores. */
-            u_long64 tex0 = *(u_long64 *)&set->tex0;
+            ShardGsWord tex0 = set->tex0;
             s->setup.tex0[1] = GS_REG_TEX0_1;
             s->setup.tex0[0] = tex0;
         }

@@ -3,22 +3,22 @@
 #include "ovl_globals.h"
 
 
-void scene_actors_place_in_circle(SceneActor *a0, int a1, float *a2, u16 a3, u16 a4, float f12) {
+void scene_actors_place_in_circle(SceneActor *actor, int count, float *center, u16 startAngle, u16 yawOffset, float radius) {
     int i;
-    if (a1 == 1) {
-        a0->position.pos[0] = a2[0];
-        a0->rotY = a4;
-        a0->position.pos[1] = a2[1];
-        a0->position.pos[2] = a2[2];
-        a0->position.pos[3] = 1.0f;
+    if (count == 1) {
+        actor->position.pos[0] = center[0];
+        actor->yaw = yawOffset;
+        actor->position.pos[1] = center[1];
+        actor->position.pos[2] = center[2];
+        actor->position.pos[3] = 1.0f;
         return;
     }
-    for (i = 0; i < a1; i++, a0++) {
-        u16 ang = a3 + (i * 0x10000) / a1;
-        a0->rotY = ang + a4;
-        a0->position.pos[0] = a2[0] + eff_sin_t[((u16)(ang + 0x4000)) >> 4] * f12;
-        a0->position.pos[2] = a2[2] + eff_sin_t[ang >> 4] * f12;
-        a0->position.pos[1] = a2[1];
-        a0->position.pos[3] = 1.0f;
+    for (i = 0; i < count; i++, actor++) {
+        u16 ang = startAngle + (i * 0x10000) / count;
+        actor->yaw = ang + yawOffset;
+        actor->position.pos[0] = center[0] + eff_sin_t[((u16)(ang + 0x4000)) >> 4] * radius;
+        actor->position.pos[2] = center[2] + eff_sin_t[ang >> 4] * radius;
+        actor->position.pos[1] = center[1];
+        actor->position.pos[3] = 1.0f;
     }
 }

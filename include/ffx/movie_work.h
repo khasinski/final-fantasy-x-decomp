@@ -1,9 +1,10 @@
 #ifndef FFX_V1_H
 #define FFX_V1_H
 
-/* DEBT(NAME): record and field names follow offsets pending caller analysis. */
+/* func_00175358 clears the numbered fields, sets scale to 1 and fills
+ * eight color bytes with 0x80. No other code accesses this record. */
 /* DEBT(TYPE): record layout inferred from initializer and indexed halfwords. */
-typedef struct V1Record1753 {
+typedef struct YiRenderDefaults {
     s32 w00, w04, w08;
     s16 values[4];
     u8 pad14[8];
@@ -18,7 +19,7 @@ typedef struct V1Record1753 {
     s32 w3C, w40;
     u8 color[8];
     float scale;
-} V1Record1753;
+} YiRenderDefaults;
 
 struct YiRenderWork;
 struct MovieStrWork;

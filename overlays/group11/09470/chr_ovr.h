@@ -59,7 +59,7 @@ extern void EgoChrOvr_cleanup(EgoChrOvr **);
 extern void EgoChrMat_init(void *);
 
 /*
- * The model itself stays hidden while the effect draws it. The type of the first member is not known,
+ * The model itself stays hidden while the effect draws it. DEBT(TYPE): the type of the first member is not known,
  * but it is not EgoChr *: the original orders the store of ovr->source freely against it.
  */
 static __inline__ void ego_chr_set_draw_en_effect(EgoChr *chr, int enable)

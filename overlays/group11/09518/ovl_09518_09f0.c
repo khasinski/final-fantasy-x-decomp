@@ -54,9 +54,9 @@ int boss_gaze_scene_init(void)
     ctx->trans.v.y -= 20.0f;
     ctx->offset.v.z = -150.0f;
     {
-        u8 *q1 = p + 0x140040;
-        effect_sound_seq_init(q1, g_ovl_res, g_caster_sound_cmds);
-        ctx->attachment = q1;
+        u8 *caster_seq = p + 0x140040;
+        effect_sound_seq_init(caster_seq, g_ovl_res, g_caster_sound_cmds);
+        ctx->attachment = caster_seq;
     }
     if ((unsigned int)(effect_target_get_chr_id(0) - 8) < 10) {
         scale = 0.17999999f;
@@ -80,9 +80,9 @@ int boss_gaze_scene_init(void)
     effect_target_get_pos(0, &ctx->trans.v.x, 1);
     ctx->rot.v.y = effect_target_get_yaw(0);
     {
-        u8 *q2 = p + 0x140000;
-        effect_sound_seq_init(q2, g_ovl_res, g_target_sound_cmds);
-        ctx->attachment = q2;
+        u8 *target_seq = p + 0x140000;
+        effect_sound_seq_init(target_seq, g_ovl_res, g_target_sound_cmds);
+        ctx->attachment = target_seq;
     }
     fade = g_screen_fades;
     effect_screen_fade_gray_start(&fade[0], 30, 0, 1.0f, 0.5f);

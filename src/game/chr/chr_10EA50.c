@@ -591,9 +591,9 @@ void Sg_VectorToMatrix(float (*m)[4], float *v, int axes)
     m[r][2] = c[2];
 }
 
-extern QwVec4 g_ChrSpecLightMatrix[4];
-extern QwVec4 g_ChrSpecLightCamPos;
-extern QwVec4 g_ChrSpecLightDir;
+extern V2Vec4 g_ChrSpecLightMatrix[4];
+extern V2Vec4 g_ChrSpecLightCamPos;
+extern V2Vec4 g_ChrSpecLightDir;
 float *Sg_CameraGetPos(float *out);
 void sceVu0TransposeMatrix(void *, void *);
 
@@ -624,8 +624,7 @@ void Ch_PacketBuildSpecLight(Dst10F818 *dst)
     g_ChrSpecLightCamPos.f[0] -= mat0[3][0];
     g_ChrSpecLightCamPos.f[1] -= mat0[3][1];
     g_ChrSpecLightCamPos.f[2] -= mat0[3][2];
-    g_ChrSpecLightDir.d[0] = g_ChrSpecLightCamPos.d[0];
-    g_ChrSpecLightDir.d[1] = g_ChrSpecLightCamPos.d[1];
+    g_ChrSpecLightDir = g_ChrSpecLightCamPos;
     sceVu0TransposeMatrix(mat0, mat0);
     sceVu0ApplyMatrix(g_ChrSpecLightCamPos.f, mat0, g_ChrSpecLightCamPos.f);
     g_ChrSpecLightCamPos.f[0] *= -1000.0f;
@@ -657,13 +656,12 @@ void func_0010F9E0(u8 v)
 typedef struct { s8 a, b, c; } Vu1Mode;
 extern const Vu1Mode g_ChrVu1DrawModeTable[];
 extern QwPkt g_ChrVu1GifTag;
-extern QwVec4 lightColorMatrix[4] __asm__("g_SgLightColorMatrix"); /* DEBT(TYPE): globals.h has it as s32; distance 0 with this type there */
 
 /* Builds the VU1 draw packet for one model: VIF/GIF setup, then one giftag + vertex run per part. */
 QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
 {
     u8 cur[3];
-    volatile s32 wait; /* volatile: Square DMA D9_CHCR busy-wait counter */
+    volatile s32 wait; /* volatile: Square DMA D9_CHCR busy-wait counter; distance 119 without it */
     s32 next;
     s32 last;
     ChrSlotData *hdr = arg->data;
@@ -715,10 +713,10 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     pkt[13].q = g_ChrPacketLocalClipMatrix[1].q;
     pkt[14].q = g_ChrPacketLocalClipMatrix[2].q;
     pkt[15].q = g_ChrPacketLocalClipMatrix[3].q;
-    pkt[16].q = lightColorMatrix[0].q;
-    pkt[17].q = lightColorMatrix[1].q;
-    pkt[18].q = lightColorMatrix[2].q;
-    pkt[19].q = lightColorMatrix[3].q;
+    pkt[16].q = g_SgLightColorMatrix[0].q;
+    pkt[17].q = g_SgLightColorMatrix[1].q;
+    pkt[18].q = g_SgLightColorMatrix[2].q;
+    pkt[19].q = g_SgLightColorMatrix[3].q;
     pkt[20].q = g_ChrPacketLocalLightMatrix[0].q;
     pkt[21].q = g_ChrPacketLocalLightMatrix[1].q;
     pkt[22].q = g_ChrPacketLocalLightMatrix[2].q;

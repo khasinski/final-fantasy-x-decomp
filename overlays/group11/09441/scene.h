@@ -2,6 +2,7 @@
 #define FFX_09441_SCENE_H
 
 #include "p8_motion.h"
+#include "p8_effects.h"
 #include "particle_emit_types.h"
 #include "target_track.h"
 
@@ -21,7 +22,7 @@ typedef struct {
     float origin[4], center[4], destination[4];
     ColorTrack colors[3];
     TargetTrack tracks[8];
-    P8EffectTrack effects[2];
+    P8Fade effects[2];
     u8 attachments[8][0x40];
     TargetMotion_09441 motion[8];
     P8Task *motionTask;
@@ -51,7 +52,7 @@ void effect_target_get_pos(int, float *, int);
 void effect_target_make_scale_rot_mtx(int, float (*)[4], float *);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void vec3_add_rotated_offset(float *, float *, float *);
-void effect_screen_fade_gray_start(P8EffectTrack *, int, int, float, float);
+void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 void effect_color_flash_start(ColorTrack *, int);
 
 #endif

@@ -7,8 +7,8 @@ extern float effect_target_get_ground_y(s32);
 extern float vec3_distance(float *, void *);
 
 void tornado_targets_lift_start(void) {
-    float v0[4];
-    float v1[4];
+    float pos[4];
+    float angles[4];
     SceneWork_09441 *base = g_scene;
     s32 count = g_target_count;
     TargetMotion_09441 *p = base->motion;
@@ -20,16 +20,16 @@ void tornado_targets_lift_start(void) {
         float dy;
         float vel;
 
-        effect_target_get_pos(i, v0, 0);
+        effect_target_get_pos(i, pos, 0);
         h = effect_target_get_ground_y(i);
-        p->position[1] = v0[1];
-        dy = (op_random(5.0f) + 300.0f + (v0[1] - h)) / 499.0f;
-        v0[1] = base->center[1];
-        p->startRadius = vec3_distance(v0, base->center);
+        p->position[1] = pos[1];
+        dy = (op_random(5.0f) + 300.0f + (pos[1] - h)) / 499.0f;
+        pos[1] = base->center[1];
+        p->startRadius = vec3_distance(pos, base->center);
         p->endRadius = 80.0f;
-        vec3_dir_to_pitch_yaw(v1, base->center, v0);
+        vec3_dir_to_pitch_yaw(angles, base->center, pos);
 
-        p->angle = v1[1];
+        p->angle = angles[1];
         p->angularVelocity = 0.0f;
         p->angularAcceleration = -0.006283186f;
         p->velocity[0] = 0.0f;

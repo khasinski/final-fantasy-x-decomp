@@ -12,24 +12,24 @@ extern void mtx_look_dir(void *, void *);
 struct PppMngFull;
 extern int _pppRunPart(struct PppMngFull *, int);
 
-int doom_finger_beam_part0_update(struct PppMngFull *a0)
+int doom_finger_beam_part0_update(struct PppMngFull *slot)
 {
-    float m0[4][4];
-    float m1[4][4];
-    float v0[4];
-    float v1[4];
+    float look_mtx[4][4];
+    float scale_mtx[4][4];
+    float beam_pos[4];
+    float dir[4];
 
-    sceVu0CopyVector(v0, g_reaper_pos);
-    v0[1] = g_reaper_pos[1] + g_finger_beam_offset_y * g_reaper_scale;
-    sceVu0UnitMatrix(m0);
-    mtx_make_scale_uniform(m1, g_finger_beam_scale * g_reaper_scale);
-    sceVu0SubVector(v1, g_target_root_pos, g_reaper_pos);
-    v1[1] = 0.0f;
-    mtx_look_dir(m0, v1);
-    sceVu0TransMatrix(m0, m0, v0);
-    sceVu0MulMatrix(g_pppWorldMatrix, m0, m1);
+    sceVu0CopyVector(beam_pos, g_reaper_pos);
+    beam_pos[1] = g_reaper_pos[1] + g_finger_beam_offset_y * g_reaper_scale;
+    sceVu0UnitMatrix(look_mtx);
+    mtx_make_scale_uniform(scale_mtx, g_finger_beam_scale * g_reaper_scale);
+    sceVu0SubVector(dir, g_target_root_pos, g_reaper_pos);
+    dir[1] = 0.0f;
+    mtx_look_dir(look_mtx, dir);
+    sceVu0TransMatrix(look_mtx, look_mtx, beam_pos);
+    sceVu0MulMatrix(g_pppWorldMatrix, look_mtx, scale_mtx);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = D_01B00800;
-    return _pppRunPart(a0, PARTICLE_STEP_CALLBACKS) == 0;
+    return _pppRunPart(slot, PARTICLE_STEP_CALLBACKS) == 0;
 }

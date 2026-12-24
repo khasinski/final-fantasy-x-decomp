@@ -4,19 +4,19 @@
 extern u32 g_effect_id;
 extern void *g_ppp_packet_buf;
 
-int particle_mgr_update(void *a0, void *a1);
+int particle_mgr_update(void *mgr, void *packet);
 
 void tornado_particle_task(P8Task *task)
 {
-    SceneWork_09441 *s0 = g_scene;
-    int v1;
+    SceneWork_09441 *work = g_scene;
+    int particlesDone;
 
     if (Sg_GetPause() == 0) {
-        v1 = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
+        particlesDone = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
     } else {
-        v1 = 0;
+        particlesDone = 0;
     }
-    if (v1 == 1 && s0->ready == 1) {
+    if (particlesDone == 1 && work->ready == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }

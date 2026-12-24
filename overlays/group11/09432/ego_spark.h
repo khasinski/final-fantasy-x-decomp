@@ -28,21 +28,30 @@ typedef struct EgoSparkShower {
     EgoSpark sparks[12];        /* 0x0D0 */
 } EgoSparkShower;
 
+/* Task that plays one motion of the character after the other; see ego_actor_motion_wait_task. */
+typedef struct EgoActorMotion {
+    EgoTask task;
+    u32 state;                  /* 0x18 */
+    int timer;                  /* 0x1C */
+    EgoChr *chr;                /* 0x20 */
+} EgoActorMotion;
+
 /* Task that moves a transform up, then sideways; see ego_rise_and_drift_task. The field names are guessed from their use. */
 typedef struct EgoRiseAndDrift {
     EgoTask task;
     u32 state;                  /* 0x18 */
     int timer;                  /* 0x1C */
-    int spin;                   /* 0x20 added to the angle every frame */
-    float speed;                /* 0x24 */
-    float riseSpeed;            /* 0x28 */
+    int spinSpeed;              /* 0x20 added to the angle every frame */
+    float speed;                /* 0x24 up at first, then to the side */
+    float riseSpeed;            /* 0x28 while it moves to the side */
     EgoStdMat *transform;       /* 0x2C */
 } EgoRiseAndDrift;
 
 #if defined(__R5900__)
 typedef char EgoSparkLayout[
     offsetof(EgoSpark, part) == 0x1D0 && sizeof(EgoSpark) == 0x2D0 &&
-    offsetof(EgoSparkShower, sparks) == 0xD0 && sizeof(EgoSparkShower) == 0x2290 ? 1 : -1];
+    offsetof(EgoSparkShower, sparks) == 0xD0 && sizeof(EgoSparkShower) == 0x2290 &&
+    offsetof(EgoActorMotion, chr) == 0x20 && offsetof(EgoRiseAndDrift, transform) == 0x2C ? 1 : -1];
 #endif
 
 extern EgoVec g_root_pos;       /* default position */

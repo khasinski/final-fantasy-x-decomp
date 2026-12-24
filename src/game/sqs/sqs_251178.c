@@ -926,8 +926,8 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
 {
     int dst = g_SqsIopWaveBufAddr;
     int buf_addr = g_SqsIopMusicBufAddr + 0x8000;
-    register int half __asm__("$22") = 0; /* DEBT(REG): preserve the write half in s6 across DMA submission. */
-    register int mode __asm__("$23"); /* DEBT(REG): keep the stream mode in s7 until the IOP command. */
+    register int half __asm__("$22") = 0; /* DEBT(REG): preserve the write half in s6 across DMA submission; natural form 1 */
+    register int mode __asm__("$23"); /* DEBT(REG): keep the stream mode in s7 until the IOP command; natural form 1 */
     int n;
     SifDmaTransfer *transfer;
     int d04 = g_SqsPlayMode;
@@ -937,14 +937,14 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
     }
     if (g_SqsStraightStreamActive == 0 && g_SqsStraightHalfReadyMask == 3) {
         int *p3180 = g_SqsAdpcmStateLeft;
-        __asm__("" : "+r"(p3180)); /* DEBT(ORDER): keep the reset cursor separate from the direct global store. */
+        __asm__("" : "+r"(p3180)); /* DEBT(ORDER): keep the reset cursor separate from the direct global store; natural form 1 */
         p3180[1] = 0;
         g_SqsAdpcmStateLeft[0] = 0;
         g_SqsStraightWriteCount = 0;
         p3180[2] = 0;
         p3180[3] = 0;
         g_SqsStraightStreamSendFlags = 0;
-        __asm__("" : "+r"(half)); /* DEBT(ORDER): copy the initial half to mode after resetting stream flags. */
+        __asm__("" : "+r"(half)); /* DEBT(ORDER): copy the initial half to mode after resetting stream flags; natural form 1 */
         mode = half;
         g_SqsStraightPlaybackIndex = 0;
         if (a0 != 0) {
@@ -958,7 +958,7 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
         }
         g_SqsStraightIopPlaybackIndex = 0;
     } else {
-        register int c4 __asm__("$3"); /* DEBT(REG): test the playback index in v1 before toggling halves. */
+        register int c4 __asm__("$3"); /* DEBT(REG): test the playback index in v1 before toggling halves; natural form 1 */
         mode = 1;
         c4 = g_SqsStraightPlaybackIndex;
         half = (c4 & 1) ^ 1;

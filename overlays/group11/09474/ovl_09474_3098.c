@@ -7,20 +7,20 @@ extern void effect_target_set_org_mtx(s32 a0, void *a1);
 extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, void *a2);
 
 void yojimbo_summon_daigoro_place(void) {
-    float v0[4];
-    float v1[4];
+    float rot[4];
+    float offset[4];
     YojimboWork *w = g_scene;
     P8Vec *rotation;
 
-    v0[0] = 0.0f;
-    v0[1] = w->yaw;
-    v0[2] = 0.0f;
-    v0[3] = 0.0f;
-    v1[0] = -20.0f;
-    v1[1] = 0.0f;
-    v1[2] = -50.0f;
-    v1[3] = 1.0f;
-    vec3_add_rotated_offset(v0, &w->yunaPosition, v1);
+    rot[0] = 0.0f;
+    rot[1] = w->yaw;
+    rot[2] = 0.0f;
+    rot[3] = 0.0f;
+    offset[0] = -20.0f;
+    offset[1] = 0.0f;
+    offset[2] = -50.0f;
+    offset[3] = 1.0f;
+    vec3_add_rotated_offset(rot, &w->yunaPosition, offset);
 
     effect_target_set_org_mtx(1, &w->daigoroMatrix);
     rotation = &w->daigoroRotation;

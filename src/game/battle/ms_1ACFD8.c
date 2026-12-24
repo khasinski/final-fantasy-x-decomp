@@ -6,6 +6,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_fx_ext.h"
+#include "vu0.h"
 void MsBtlBridgeBtl2Event(void);
 
 int MsBtlListFieldNum(int a);
@@ -1165,15 +1166,12 @@ int MsBattleGetChrDisposeFlag(void) {
 
 extern void yiGetBattleCenter(float *v);
 
-void MsGetMapCenter(u_long128 *dst)
+void MsGetMapCenter(float *dst)
 {
-    volatile u_long128 *p = (u_long128 *)&btl; /* DEBT(CAST) */
-    if (*((s8 *)p + 0x212D) != 0) {
-        /* DEBT(REG): Copy the battle position through t0. */
-        register u_long128 t __asm__("$8") = *p;
-        *dst = t;
+    if (btl.mapCenterOn != 0) {
+        MMI_COPY_VEC_T0(dst, btl.mapCenter);
     } else {
-        yiGetBattleCenter((float *)dst);
+        yiGetBattleCenter(dst);
     }
 }
 

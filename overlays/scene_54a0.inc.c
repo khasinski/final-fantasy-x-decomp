@@ -1,26 +1,37 @@
 #include "ego_init.h"
+#include "trail_effect.h"
 
-struct TrailModel;
-struct ShapeAnimation;
+enum { BEAM_HITS = 10 };
 
 /* One beam of the energy ray: a laser along the points that its emitter leaves on the ground. */
 typedef struct EnergyRayBeam {
     EgoFloat4 points[64];
     EgoTask damageTask;         /* 0x400 */
     EgoTask motionTask;         /* 0x418 */
-    u8 emitter[0x110];          /* 0x430 EgoLzrMv */
-    u8 laser[0x2440];           /* 0x540 EgoLzr, then the hits of the damage task */
+    TrailAttachment emitter;    /* 0x430 */
+    TrailEffect laser;          /* 0x540 */
+    EgoVec hitScale[BEAM_HITS]; /* 0xEA0, the hits belong to the damage task */
+    EgoStdMat hitMats[BEAM_HITS]; /* 0x1080 */
+    EgoNdPart hitParts[BEAM_HITS]; /* 0x1DA0 */
+    EgoVec hitPos[BEAM_HITS];   /* 0x27A0 */
     EgoVec scale;               /* 0x2980 */
     EgoIVec rotation;           /* 0x29B0 */
     EgoStdMat transform[SCENE_54A0_SUB29E0_SIZE / sizeof(EgoStdMat)]; /* 0x29E0 */
     int spin[3];                /* 0x2B30 for one matrix */
     int damageState;            /* 0x2B3C */
-    int motionState;            /* 0x2B40 */
-    int hitCount;               /* 0x2B44 */
-    float hitTime;              /* 0x2B48 */
-    float nextHit;              /* 0x2B4C */
-    float motionTime;           /* 0x2B50 */
+    int state;                  /* 0x2B40 of the motion task */
+    int hits;                   /* 0x2B44 */
+    float damageTime;           /* 0x2B48 */
+    float nextHitTime;          /* 0x2B4C */
+    float time;                 /* 0x2B50 of the motion task */
 } EnergyRayBeam;
+
+#if defined(__R5900__)
+typedef char EnergyRayBeamLayout[
+    offsetof(EnergyRayBeam, emitter) == 0x430 && offsetof(EnergyRayBeam, laser) == 0x540 &&
+    offsetof(EnergyRayBeam, hitScale) == 0xEA0 && offsetof(EnergyRayBeam, scale) == 0x2980 &&
+    offsetof(EnergyRayBeam, spin) == 0x29E0 + SCENE_54A0_SUB29E0_SIZE ? 1 : -1];
+#endif
 
 extern void energy_ray_beam_damage_task(EgoTaskCall *);
 extern void energy_ray_beam_motion_task(EgoTaskCall *);
@@ -41,12 +52,12 @@ extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern int MsRnd(void);
 
 /* Emitter that leaves its points in a ring buffer of `capacity` entries. */
-static __inline__ void ego_lzr_mv_init_with_mdc(void *emitter, EgoNode *parent, EgoFloat4 *points, u16 capacity,
+static __inline__ void ego_lzr_mv_init_with_mdc(TrailAttachment *emitter, EgoNode *parent, EgoFloat4 *points, u16 capacity,
                                                 u16 stride, EgoStdMat *source, EgoStdMat *target, EgoChr *chr,
                                                 void *mdc)
 {
     struct {
-        void *emitter;
+        TrailAttachment *emitter;
         EgoNode *parent;
         EgoFloat4 *points;
         u16 capacity, stride;
@@ -67,17 +78,17 @@ static __inline__ void ego_lzr_mv_init_with_mdc(void *emitter, EgoNode *parent, 
     EgoLzrMv_init_with_mdc(&m);
 }
 
-static __inline__ void ego_lzr_init(void *laser, EgoNode *parent, EgoStdMat *root, void *emitter, EgoStdMat *tip,
-                                    struct ShapeAnimation *sprite, struct TrailModel *model, int projected)
+static __inline__ void ego_lzr_init(TrailEffect *laser, EgoNode *parent, EgoStdMat *root, TrailAttachment *emitter, EgoStdMat *tip,
+                                    ShapeAnimation *sprite, TrailModel *model, int projected)
 {
     struct {
-        void *laser;
+        TrailEffect *laser;
         EgoNode *parent;
         EgoStdMat *root;
-        void *emitter;
+        TrailAttachment *emitter;
         EgoStdMat *tip;
-        struct ShapeAnimation *sprite;
-        struct TrailModel *model;
+        ShapeAnimation *sprite;
+        TrailModel *model;
         int projected;
     } m;
     m.laser = laser;
@@ -101,7 +112,7 @@ void SCENE_54A0_FUNC(EnergyRayBeam *beam, EgoStdMat *target)
     beam->damageState = 1;
     ego_task_init(&beam->motionTask, energy_ray_beam_motion_task, beam);
     ego_task_push_back(&g_task_tag, &beam->motionTask);
-    beam->motionState = 0;
+    beam->state = 0;
 
     ego_vec_init(&beam->scale, &g_scene_root);
     beam->scale.v.x = 1.0f;
@@ -110,7 +121,7 @@ void SCENE_54A0_FUNC(EnergyRayBeam *beam, EgoStdMat *target)
     beam->scale.v.w = 1.0f;
     ego_ivec_init(&beam->rotation, &g_scene_root);
     ego_std_mat_init(&beam->transform[0], &g_scene_root, &g_root_mat, &g_beam_aim_pos, &beam->rotation, &beam->scale);
-    ego_lzr_mv_init_with_mdc(beam->emitter, &g_scene_root, beam->points, 64, sizeof(EgoFloat4), &beam->transform[0],
+    ego_lzr_mv_init_with_mdc(&beam->emitter, &g_scene_root, beam->points, 64, sizeof(EgoFloat4), &beam->transform[0],
                              target, &g_target_ego_chr, g_target_mdc);
     sceVu0CopyVector(&g_beam_aim_pos.v, &g_beam_sweep_start);
     if (g_target_model_kind == 1) {
@@ -118,13 +129,13 @@ void SCENE_54A0_FUNC(EnergyRayBeam *beam, EgoStdMat *target)
     } else {
         projected = 0;
     }
-    ego_lzr_init(beam->laser, &g_effect_root, &g_root_mat, beam->emitter, target, op_oef2_a_get(g_effect_oef2, 9, 0),
+    ego_lzr_init(&beam->laser, &g_effect_root, &g_root_mat, &beam->emitter, target, op_oef2_a_get(g_effect_oef2, 9, 0),
                  op_oef2_a_get(g_effect_oef2, 4, 0), projected);
 
     beam->spin[0] = ((MsRnd() % 20) << 14) / 90;
     beam->spin[1] = ((MsRnd() % 20) << 14) / 90;
     beam->spin[2] = ((MsRnd() % 20) << 14) / 90;
-    beam->hitTime = 0.0f;
-    beam->nextHit = 1.6f;
-    beam->motionTime = 0.0f;
+    beam->damageTime = 0.0f;
+    beam->nextHitTime = 1.6f;
+    beam->time = 0.0f;
 }

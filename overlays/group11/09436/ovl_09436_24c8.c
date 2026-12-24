@@ -87,8 +87,8 @@ void energy_rain_explosion_start(void) {
         st = effect_target_can_jump(i);
         it->jumps = st;
         if (st == 1) {
-            float r1;
-            float r2;
+            float width;
+            float height;
 
             it->velocity.f[1] = -4.0f;
             it->acceleration.f[1] = -4.0f / half_neg;
@@ -103,9 +103,9 @@ void energy_rain_explosion_start(void) {
             }
             it->spin.f[1] = op_random(0.31415927f);
             it->spin.f[2] = op_random(1.5707964f);
-            r1 = effect_target_get_width(i);
-            r2 = effect_target_get_height(i);
-            if (r1 <= 13.0f && r2 <= 26.0f) {
+            width = effect_target_get_width(i);
+            height = effect_target_get_height(i);
+            if (width <= 13.0f && height <= 26.0f) {
                 it->turns = 1;
             } else {
                 it->turns = 0;

@@ -1,29 +1,12 @@
-#include "common.h"
-#include "externs.h"
+#include "collapse_scene.h"
 
-typedef struct {
-    u8 pad00[0x110];
-    u32 state110;
-} OvlA_09418_01b040c8;
+extern EgoTaskTag g_task_tag;
 
+extern void geosgano_collapse_debris_task(EgoTaskCall *);
 
-extern void geosgano_collapse_debris_task(void *);
-
-void geosgano_collapse_debris_start(OvlA_09418_01b040c8 *a0) {
-    struct {
-        void *p00;
-        void *p04;
-        void *p08;
-    } arg;
-
-    arg.p00 = a0;
-    arg.p04 = geosgano_collapse_debris_task;
-    arg.p08 = a0;
-    EgoTask_init(&arg);
-
-    arg.p00 = &g_task_tag;
-    arg.p04 = a0;
-    EgoTaskTag_push_back(&arg);
-
-    a0->state110 = 0;
+void geosgano_collapse_debris_start(CollapseDebris *debris)
+{
+    ego_task_init(&debris->task, geosgano_collapse_debris_task, debris);
+    ego_task_push_back(&g_task_tag, &debris->task);
+    debris->state = 0;
 }

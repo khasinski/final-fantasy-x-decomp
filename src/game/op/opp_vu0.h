@@ -10,7 +10,8 @@
 /* ---- random numbers ---- */
 
 /* OPP_RANDOM_SCALED: out = (int)((2 * r - 3) * scale) with r the next random number in [1, 2), so -scale..scale.
- * The generator is reseeded from r. */
+ * The generator is reseeded from r.
+ * DEBT(REG): clobbers beyond the text: $2, and an early clobber the text does not need (opp_anmm_branch_random, oppAddRandomScale) */
 #if VU0_ASM
 /* INLINE_ASM: Scale VU0 RNG into signed integer in $vf30.x and reseed R from $vf25.w.
  * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions (vrnext/vitof0/qmtc2/vmul/vsub/vftoi0/qmfc2/vrinit).
@@ -34,9 +35,9 @@
         "vftoi0.x $vf30, $vf30\n\t" \
         "qmfc2.ni %0, $vf30\n\t" \
         "vrinit   R, $vf25w" \
-        : "=r"(out) \
+        : "=&r"(out) \
         : "r"(scale) \
-        : "$3", "$4", "$5")
+        : "$2", "$3", "$4", "$5")
 #else
 #define OPP_RANDOM_SCALED(out, scale) ((out) = vu0m_ftoi((vu0m_rand_reseed() * 2.0f - 3.0f) * (float)(s32)(scale)))
 #endif

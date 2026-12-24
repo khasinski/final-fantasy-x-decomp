@@ -613,9 +613,9 @@ AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
     p->w = 1.0f;
     p->radius = AbmapNodeRadius(idx);
     p->f40 = f;
-    p->w20 = a2;
-    p->w24 = a3;
-    p->w28 = a4;
+    p->initialColors[0] = a2;
+    p->initialColors[1] = a3;
+    p->initialColors[2] = a4;
     p->placement = 0;
     if (i < 7) {
         if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
@@ -733,7 +733,12 @@ AbmGridPoint *AbmapPositionPlyTag(int i)
 
 
 
-void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
+/* The label of a player tag on the screen; left = 1e11: behind the camera. */
+typedef struct AbmTagRect {
+    float left, top, right, bottom;
+} AbmTagRect;
+
+void AbmapPlyTagRect(AbmGridPoint *obj, AbmTagRect *out)
 {
     float v[4];
     float x;
@@ -746,7 +751,7 @@ void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
         VU0_ABM_APPLY_POINT_SRC_FIRST(v, m, p);
     }
     if (v[3] <= 0.0f) {
-        out[0] = 100000000000.0f;
+        out->left = 100000000000.0f;
         return;
     }
     {
@@ -758,46 +763,30 @@ void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
     v[0] = x;
     v[1] = y;
     switch (obj->placement & 3) {
-    case 0: {
-        float h = (float)g_AbmapPlyTagLabelHeight;
-        float w = (float)g_AbmapPlyTagLabelWidth;
-        float t1;
-        ((float *)out)[0] = x;
-        ((float *)out)[3] = y;
-        __asm__ volatile("" :  : "f"(w) : "memory"); /* DEBT(ORDER): preserve the order of projected label bounds calculations */
-        t1 = y - h;
-        out[1] = t1;
-        out[2] = x + w;
+    case 0:
+        out->left = x;
+        out->top = y - (float)g_AbmapPlyTagLabelHeight;
+        out->right = x + (float)g_AbmapPlyTagLabelWidth;
+        out->bottom = y;
         break;
-    }
-    case 1: {
-        float w = (float)g_AbmapPlyTagLabelWidth;
-        float h = (float)g_AbmapPlyTagLabelHeight;
-        out[3] = y;
-        out[2] = x;
-        out[0] = x - w;
-        out[1] = y - h;
+    case 1:
+        out->left = x - (float)g_AbmapPlyTagLabelWidth;
+        out->top = y - (float)g_AbmapPlyTagLabelHeight;
+        out->right = x;
+        out->bottom = y;
         break;
-    }
-    case 2: {
-        float w = (float)g_AbmapPlyTagLabelWidth;
-        float h = (float)g_AbmapPlyTagLabelHeight;
-        out[2] = x;
-        out[1] = y;
-        out[0] = x - w;
-        out[3] = y + h;
+    case 2:
+        out->left = x - (float)g_AbmapPlyTagLabelWidth;
+        out->top = y;
+        out->right = x;
+        out->bottom = y + (float)g_AbmapPlyTagLabelHeight;
         break;
-    }
-    case 3: {
-        float w = (float)g_AbmapPlyTagLabelWidth;
-        register float h __asm__("$f0") = (float)g_AbmapPlyTagLabelHeight; /* DEBT(REG): keep label height live across the output stores */
-        ((float *)out)[0] = x;
-        ((float *)out)[1] = y;
-        __asm__(""); /* DEBT(ORDER): preserve the order of projected label bounds calculations */
-        out[2] = x + w;
-        out[3] = y + h;
+    case 3:
+        out->left = x;
+        out->top = y;
+        out->right = x + (float)g_AbmapPlyTagLabelWidth;
+        out->bottom = y + (float)g_AbmapPlyTagLabelHeight;
         break;
-    }
     }
 }
 
@@ -811,23 +800,23 @@ int AbmapRangesOverlap(float a, float b, float c, float d) {
     return 1;
 }
 
-int AbmapRectsOverlap(float *a, float *b)
+int AbmapRectsOverlap(AbmTagRect *a, AbmTagRect *b)
 {
-    if (a[0] == 99999997952.0f) {
+    if (a->left == 99999997952.0f) {
         return 0;
     }
-    if (b[0] == 99999997952.0f) {
+    if (b->left == 99999997952.0f) {
         return 0;
     }
-    if (AbmapRangesOverlap(a[0], a[2], b[0], b[2]) == 0) {
+    if (AbmapRangesOverlap(a->left, a->right, b->left, b->right) == 0) {
         return 0;
     }
-    return AbmapRangesOverlap(a[1], a[3], b[1], b[3]) != 0;
+    return AbmapRangesOverlap(a->top, a->bottom, b->top, b->bottom) != 0;
 }
 
 void AbmapSpreadPlyTags(void)
 {
-    float box[7][4];
+    AbmTagRect box[7];
     AbmGridPoint *ent;
     int i;
     int idx;
@@ -839,14 +828,14 @@ void AbmapSpreadPlyTags(void)
 
     idx = lpamng->currentPlayer;
     for (i = 0; i < 7; i++) {
-        float *bi = box[i];
+        AbmTagRect *bi = &box[i];
         int j;
 
         ent = &lpamng->points[idx];
         AbmapPlyTagRect(ent, bi);
         while (1) {
             for (j = 0; j < i; j++) {
-                if (AbmapRectsOverlap(bi, box[j]) != 0) {
+                if (AbmapRectsOverlap(bi, &box[j]) != 0) {
                     ent->placement++;
                     AbmapPositionPlyTag(idx);
                     AbmapPlyTagRect(ent, bi);
@@ -864,13 +853,13 @@ void AbmapSpreadPlyTags(void)
 
     idx = lpamng->currentPlayer;
     for (i = 0; i < 7; i++) {
-        float *bi = box[i];
+        AbmTagRect *bi = &box[i];
         int j;
 
         ent = &lpamng->points[idx];
         while (1) {
             for (j = 0; j < 7; j++) {
-                if (i != j && AbmapRectsOverlap(bi, box[j]) != 0) {
+                if (i != j && AbmapRectsOverlap(bi, &box[j]) != 0) {
                     ent->placement++;
                     AbmapPositionPlyTag(idx);
                     AbmapPlyTagRect(ent, bi);

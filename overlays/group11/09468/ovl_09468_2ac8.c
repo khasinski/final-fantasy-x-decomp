@@ -5,39 +5,39 @@
 extern EgoClass g_ego_wot_part_class; /* EgoWotPart */
 extern void EgoWotPart_draw_cb(void *arg0, void *arg1);
 
-void EgoWotPart_init(Msg2AC8 *m) {
-    Ovl9468Node *o = m->obj;
-    Ovl9468Node *p = m->parent;
-    o->klass = &g_ego_wot_part_class;
-    o->b1A = 0xFF;
-    o->head = o;
-    o->tail = o;
-    o->parent = p;
-    o->b1B = 0;
-    if (p != 0) {
-        o->prev = p;
-        o->next = p->head;
-        if (p->head == p) { p->tail = o; } else { p->head->prev = o; }
-        p->head = o;
-        p->child_cnt++;
+void EgoWotPart_init(EgoWotPartInit *m) {
+    EgoWotPart *o = m->part;
+    EgoNode *parent = m->parent;
+    o->node.klass = &g_ego_wot_part_class;
+    o->node.mark = 0xFF;
+    o->node.last = &o->node;
+    o->node.first = &o->node;
+    o->node.parent = parent;
+    o->node.b1B = 0;
+    if (parent != 0) {
+        o->node.next = parent;
+        o->node.prev = parent->last;
+        if (parent->last == parent) { parent->first = &o->node; } else { parent->last->next = &o->node; }
+        parent->last = &o->node;
+        parent->count++;
     }
     o->flags = 0;
     o->delay = 0;
     {
-        ParticleNodeConfig *cfg = m->cfg;
-        int idx = m->idx;
-        HeapMgr *mgr = m->mgr;
-        PppPdt *part = PARTICLE_PART(cfg->config.parts, idx);
-        o->mgr = mgr;
-        o->owner = m->owner;
-        g_PppCurrentHeapMgr = mgr;
+        EgoPartRes *res = m->res;
+        int index = m->index;
+        HeapMgr *heap = m->heap;
+        PppPdt *part = PARTICLE_PART(res->config.parts, index);
+        o->transform = m->transform;
+        o->heap = heap;
+        g_PppCurrentHeapMgr = heap;
         _pppStartPart(&o->particle, 0x1000, part, 1);
     }
     {
-        float *position = m->cfg->vecs[m->idx];
-        sceVu0CopyVector(m->obj->pos20, position);
+        EgoFloat4 *scale = &m->res->scale[m->index];
+        sceVu0CopyVector(&m->part->scale, scale);
     }
-    o->wF8 = 0;
+    o->context = 0;
     o->partCallbacks = 0;
     o->callbackId = op_func_before_wot_set(EgoWotPart_draw_cb, o, 0, 0);
 }

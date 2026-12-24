@@ -20,13 +20,13 @@ extern void effect_build_target_mdc_vram_3c00(void);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void effect_light_mgr_init(void *);
+extern void effect_light_mgr_init(LightMgr *);
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_motion_seq_end(P8Motion *, int);
-extern void effect_light_mgr_restore(void *);
+extern void effect_light_mgr_restore(LightMgr *);
 
 void giga_graviton_script_task(P8Task *task);
 void giga_graviton_particles_task(P8Task *task);
@@ -55,7 +55,7 @@ int giga_graviton_scene_init(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    effect_light_mgr_init(g_scene_work->lights);
+    effect_light_mgr_init(&g_scene_work->lights);
 
     task = effect_task_alloc(giga_graviton_particles_task);
     task->group = 2;
@@ -107,5 +107,5 @@ void giga_graviton_cleanup(void)
     GigaGravitonWork *w = g_scene_work;
 
     effect_motion_seq_end(&g_caster_motion_seq, 0);
-    effect_light_mgr_restore(w->lights);
+    effect_light_mgr_restore(&w->lights);
 }
