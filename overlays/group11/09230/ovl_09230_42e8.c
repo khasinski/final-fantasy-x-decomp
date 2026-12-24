@@ -66,7 +66,7 @@ void EgoOvrMat_visit(EgoIter *ctx)
                 m->fading = 0;
                 m->alpha = m->alphaFrom + m->alphaDelta;
             }
-            Ch_ModelSetAlpha(m->chr, m->modelPart, m->alpha);
+            Ch_ModelSetAlpha((struct Chr *)m->chr, m->modelPart, m->alpha);
         }
         g_ego_rot_mtx_funcs[m->base.order](m->base.m60, &m->base.n1->v);
         sceVu0CopyVector(&m->base.scale, &m->base.n2->v);
@@ -91,11 +91,11 @@ void EgoOvrMat_visit(EgoIter *ctx)
         sceVu0Normalize(&m->base.mE0[2], mats[6]);
         sceVu0ScaleVector(&m->base.mA0[2], &m->base.mE0[2], scale[2]);
         sceVu0CopyVector(&m->base.mA0[3], mats[7]);
-        sceVu0InversMatrix(mats, Ch_GetRootGlobalMatrix(m->chr, 0));
+        sceVu0InversMatrix(mats, Ch_GetRootGlobalMatrix((struct Chr *)m->chr, 0));
         sceVu0MulMatrix(m->replaceMtx, mats, mats[4]);
         m->replaceMtx[3].x *= 1000000.0f;
         m->replaceMtx[3].y *= 1000000.0f;
         m->replaceMtx[3].z *= 1000000.0f;
-        Ch_ElemSetReplaceMatrix(m->chr, m->bone, m->replaceMtx);
+        Ch_ElemSetReplaceMatrix((struct Chr *)m->chr, m->bone, m->replaceMtx);
     }
 }

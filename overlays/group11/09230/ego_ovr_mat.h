@@ -15,7 +15,7 @@ typedef struct EgoOvrMat {
     float alphaFrom;            /* 0x1E0 */
     float alphaDelta;           /* 0x1E4 */
     float alpha;                /* 0x1E8 */
-    struct Chr *chr;            /* 0x1EC */
+    sptr chr;                   /* 0x1EC handle, a Chr * */
     int bone;                   /* 0x1F0 */
     int relative;               /* 0x1F4 base.n0 is an offset in bone axes */
     int modelPart;              /* 0x1F8 its alpha fades */

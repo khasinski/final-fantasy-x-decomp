@@ -1,51 +1,17 @@
-#include "ego.h"
+#include "ego_ovr_mat.h"
 
 #include "ovl_resident.h"
-struct Chr;
 
-typedef struct EgoOvrMat {
-    EgoClass *klass;
-    struct EgoOvrMat *prev;
-    struct EgoOvrMat *next;
-    struct EgoOvrMat *tail;
-    struct EgoOvrMat *head;
-    struct EgoOvrMat *parent;
-    u16 count;
-    u8 flag1A;
-    u8 flag1B;
-    u8 pad1C[0xF4];
-    int f110;
-    int f114;
-    int f118;
-    float f11C;
-    u8 pad120[0x20];
-    int f140;
-    int f144;
-    int f148;
-    int f14C;
-    u8 sub150[0x10];
-    u8 sub160[0x10];
-    u8 sub170[0x10];
-    u8 sub180[0x50];
-    u8 sub1D0[0x18];
-    float f1E8;
-    sptr f1EC;                  /* handle, a Chr * */
-    int f1F0;
-    int f1F4;
-    int f1F8;
-    int f1FC;
-} EgoOvrMat;
-
-typedef struct Arg4178_09230 {
+typedef struct EgoOvrMatInit {
     EgoOvrMat *node;
-    EgoOvrMat *parent;
-    int f8;
-    int fC;
-    int f10;
-    sptr f14;                   /* handle, a Chr * */
-    int f18;
-    int f1C;
-} Arg4178_09230;
+    EgoNode *parent;
+    EgoVec *pos;
+    EgoIVec *rot;
+    EgoVec *scale;
+    sptr chr;                   /* handle, a Chr * */
+    int bone;
+    int modelPart;
+} EgoOvrMatInit;
 
 extern EgoClass g_ego_ovr_mat_class; /* EgoOvrMat */
 
@@ -55,65 +21,54 @@ static inline void *scale_vec_1e6(void *v)
     return v;
 }
 
-void EgoOvrMat_init(Arg4178_09230 *a0)
+void EgoOvrMat_init(EgoOvrMatInit *arg)
 {
-    Arg4178_09230 *arg = a0;
     EgoOvrMat *n = arg->node;
-    EgoOvrMat *p = arg->parent;
+    EgoNode *p = arg->parent;
+    sptr chr;
+    EgoFloat4 *boneMtx;
+    int bone;
 
-    n->klass = &g_ego_ovr_mat_class;
-    n->flag1A = 0xFF;
-    n->head = n;
-    n->tail = n;
-    n->parent = p;
-    n->flag1B = 0;
+    n->base.node.klass = &g_ego_ovr_mat_class;
+    n->base.node.mark = 0xFF;
+    n->base.node.last = &n->base.node;
+    n->base.node.first = &n->base.node;
+    n->base.node.parent = p;
+    n->base.node.b1B = 0;
     if (p != 0) {
-        n->prev = p;
-        n->next = p->head;
-        if (p->head == p) {
-            p->tail = n;
+        n->base.node.next = p;
+        n->base.node.prev = p->last;
+        if (p->last == p) {
+            p->first = &n->base.node;
         } else {
-            p->head->prev = n;
+            p->last->next = &n->base.node;
         }
-        p->head = n;
+        p->last = &n->base.node;
         p->count += 1;
     }
 
+    chr = arg->chr;
+    boneMtx = n->boneMtx;
+    n->chr = chr;
+    n->base.n0 = arg->pos;
+    bone = arg->bone;
+    n->fading = 0;
+    n->bone = bone;
+    n->relative = 0;
     {
-        sptr x = arg->f14;
-        void *s0 = n->sub150;
-        int f8 = arg->f8;
-        void *a2 = s0;
-        int y;
-        n->f1EC = x;
-        n->f140 = f8;
-        y = arg->f18;
-        n->f1FC = 0;
-        n->f1F0 = y;
-        n->f1F4 = 0;
-        __asm__ volatile("" : "+r"(a2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        {
-            float one = 1.0f;
-            int z;
-            int fC;
-            int f10;
-            z = arg->f1C;
-            fC = arg->fC;
-            __asm__("" :  : "r"(z), "r"(fC)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            f10 = arg->f10;
-            n->f1E8 = one;
-            n->f148 = fC;
-            n->f144 = f10;
-            n->f1F8 = z;
-            Ch_ElemGetMatrix((struct Chr *)x, y, a2);
-            scale_vec_1e6(s0);
-            scale_vec_1e6(n->sub160);
-            scale_vec_1e6(n->sub170);
-            sceVu0CopyVector(n->sub1D0, n->sub180);
-            n->f11C = one;
-        }
+        float one = 1.0f;
+        n->alpha = one;
+        n->base.n1 = arg->rot;
+        n->base.n2 = arg->scale;
+        n->modelPart = arg->modelPart;
+        Ch_ElemGetMatrix((struct Chr *)chr, bone, boneMtx);
+        scale_vec_1e6(boneMtx);
+        scale_vec_1e6(&n->boneMtx[1]);
+        scale_vec_1e6(&n->boneMtx[2]);
+        sceVu0CopyVector(&n->boneOrigin, &n->boneMtx[3]);
+        n->base.mE0[3].w = one;
     }
-    n->f114 = 0;
-    n->f110 = 0;
-    n->f118 = 0;
+    n->base.mE0[3].y = 0.0f;
+    n->base.mE0[3].x = 0.0f;
+    n->base.mE0[3].z = 0.0f;
 }
