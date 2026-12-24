@@ -6,73 +6,73 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_popup.h"
 
-void TOSeqGetRect(int a, const char *name, s16 *x, s16 *y, s16 *w, s16 *h)
+void TOSeqGetRect(int bank, const char *name, s16 *x, s16 *y, s16 *w, s16 *h)
 {
-    int idx = TkMenuGetParamHandle(a, name);
+    int handle = TkMenuGetParamHandle(bank, name);
 
-    if (idx == 0) {
+    if (handle == 0) {
         *x = 0;
         *y = 0;
         *w = 0;
         *h = 0;
         return;
     }
-    *x = TkMenuGetParamOffset(a, idx, 0);
-    *y = TkMenuGetParamOffset(a, idx, 1);
-    *w = TkMenuGetParamOffset(a, idx, 2);
-    *h = TkMenuGetParamOffset(a, idx, 3);
+    *x = TkMenuGetParamOffset(bank, handle, 0);
+    *y = TkMenuGetParamOffset(bank, handle, 1);
+    *w = TkMenuGetParamOffset(bank, handle, 2);
+    *h = TkMenuGetParamOffset(bank, handle, 3);
 }
 
-void TOSeqGetColorRGBA(int a, const char *name, u8 *c0, u8 *c1, u8 *c2, u8 *c3)
+void TOSeqGetColorRGBA(int bank, const char *name, u8 *outR, u8 *outG, u8 *outB, u8 *outA)
 {
-    int idx = TkMenuGetParamHandle(a, name);
-    u32 v;
+    int handle = TkMenuGetParamHandle(bank, name);
+    u32 rgba;
 
-    if (idx == 0) {
-        *c0 = 0;
-        *c1 = 0;
-        *c2 = 0;
-        *c3 = 0;
+    if (handle == 0) {
+        *outR = 0;
+        *outG = 0;
+        *outB = 0;
+        *outA = 0;
         return;
     }
-    v = TkMenuGetParamOffset(a, idx, 0);
-    *c0 = v;
-    *c1 = v >> 8;
-    *c2 = v >> 16;
-    *c3 = v >> 24;
+    rgba = TkMenuGetParamOffset(bank, handle, 0);
+    *outR = rgba;
+    *outG = rgba >> 8;
+    *outB = rgba >> 16;
+    *outA = rgba >> 24;
 }
 
-void TOSeqGetColor(int a, const char *name, int *out)
+void TOSeqGetColor(int bank, const char *name, int *out)
 {
-    int v = TkMenuGetParamHandle(a, name);
+    int handle = TkMenuGetParamHandle(bank, name);
 
-    if (v == 0) {
+    if (handle == 0) {
         *out = 0;
     } else {
-        *out = TkMenuGetParamOffset(a, v, 0);
+        *out = TkMenuGetParamOffset(bank, handle, 0);
     }
 }
 
-void TOSeqGetPoint(int a, const char *name, s16 *out0, s16 *out1)
+void TOSeqGetPoint(int bank, const char *name, s16 *x, s16 *y)
 {
-    int v = TkMenuGetParamHandle(a, name);
+    int handle = TkMenuGetParamHandle(bank, name);
 
-    if (v == 0) {
-        *out0 = 0;
-        *out1 = 0;
+    if (handle == 0) {
+        *x = 0;
+        *y = 0;
     } else {
-        *out0 = TkMenuGetParamOffset(a, v, 0);
-        *out1 = TkMenuGetParamOffset(a, v, 1);
+        *x = TkMenuGetParamOffset(bank, handle, 0);
+        *y = TkMenuGetParamOffset(bank, handle, 1);
     }
 }
 
-void TOSeqGetNum(int a, const char *name, s16 *out)
+void TOSeqGetNum(int bank, const char *name, s16 *out)
 {
-    int v = TkMenuGetParamHandle(a, name);
+    int handle = TkMenuGetParamHandle(bank, name);
 
-    if (v == 0) {
+    if (handle == 0) {
         *out = 0;
     } else {
-        *out = TkMenuGetParamOffset(a, v, 0);
+        *out = TkMenuGetParamOffset(bank, handle, 0);
     }
 }

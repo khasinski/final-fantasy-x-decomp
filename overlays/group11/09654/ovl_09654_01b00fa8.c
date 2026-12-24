@@ -35,6 +35,13 @@ static inline u8 *copy_words(u8 *dst, void *src, s32 count)
     return (u8 *)to;
 }
 
+/* The colors, then the vertex numbers and texture coordinates */
+static inline u8 *copy_triangle(u8 *dst, u8 *colors, Triangle *tri)
+{
+    dst = copy_words(dst, colors, 3);
+    return copy_words(dst, tri, 5);
+}
+
 static inline double my_fabs(double x)
 {
     if (x < 0.0) {
@@ -139,16 +146,28 @@ static inline s32 blend(s32 a, s32 b, s32 weight, s32 whole)
     return (a * weight + b * (whole - weight)) / whole;
 }
 
+#define BLEND_UV(out, a, b, weight, whole) \
+    (out)[0] = blend((a)[0], (b)[0], weight, whole); \
+    (out)[1] = blend((a)[1], (b)[1], weight, whole)
+
+/* Of the corners a and b of the triangle; the alpha stays 0x80. */
+#define BLEND_COLOR(out, colors, a, b, weight, whole) \
+    (out)[0] = blend((colors)[(a) * 4], (colors)[(b) * 4], weight, whole); \
+    (out)[1] = blend((colors)[(a) * 4 + 1], (colors)[(b) * 4 + 1], weight, whole); \
+    (out)[2] = blend((colors)[(a) * 4 + 2], (colors)[(b) * 4 + 2], weight, whole)
+
+#define HALF_HEADER_SIZE 0x20    /* a Submesh and padding, the groups follow */
+
 void *zanmato_slice_target_mesh(
     void *chr,
     void *matrix,
     void *lightMatrix,
     Submesh *outMesh,
-    float **p_vtx_io,
-    Submesh **p_out_upper,
-    Submesh **p_out_lower,
-    float *p_out_y1,
-    float *p_out_y2)
+    float **vertexBuffer,
+    Submesh **upperMesh,
+    Submesh **lowerMeshOut,
+    float *planeY,
+    float *height)
 {
     float minV[4];
     float maxV[4];
@@ -165,96 +184,96 @@ void *zanmato_slice_target_mesh(
     u8 col1[4];
     u8 col2[4];
     s32 hit[3];
-    float t0_val;
-    float t1_val;
-    float t2_val;
+    float edge0;
+    float edge1;
+    float edge2;
 
-    MdcModelEntry *ent;
-    MdcHdr *pkt;
-    u8 *cur_in;
-    u8 *up_hdr;
-    u8 *lo_hdr;
-    u8 *lo_ptr;
-    float *vtx_base;
-    float *vtx_cur;
-    u8 *lo_buf;
-    s32 rem_tris;
-    s32 num_vtx;
-    s32 tot_up;
-    s32 tot_lo;
-    s32 cnt_up;
-    s32 cnt_lo;
-    s32 i_tri;
-    s32 in0, in1, in2;
-    u8 *col_src;
-    float half_h, r, mid_y, y_lo, y_hi;
-    s32 i_mesh;
+    MdcModelEntry *entry;
+    MdcHdr *mdc;
+    Group *group;
+    u8 *upperGroup;
+    u8 *lowerGroup;
+    u8 *lowerEnd;
+    float *vertices;
+    float *vertexEnd;
+    u8 *lowerMesh;
+    s32 facesLeft;
+    s32 points;
+    s32 upperFaces;
+    s32 lowerFaces;
+    s32 upperCount;
+    s32 lowerCount;
+    s32 triIndex;
+    s32 above0, above1, above2;
+    u8 *colors;
+    float halfHeight, halfGap, midY, cutFrom, cutTo;
+    s32 partIndex;
 
-    up_hdr = (u8 *)outMesh + 0x20;
-    pkt = Sg_PacketGetPtr();
+    upperGroup = (u8 *)outMesh + HALF_HEADER_SIZE;
+    mdc = Sg_PacketGetPtr();
     Ch_TextureSetImageBase(chr, -1, 0x3C00);
-    tot_up = 0;
-    in0 = 1;
+    upperFaces = 0;
+    above0 = 1;
     Ch_TextureSetClutBase(chr, -1, 0x2EE0);
-    in1 = 1;
-    op_mdc_all_make_delhide(pkt, chr, 1, 0);
-    in2 = 1;
+    above1 = 1;
+    op_mdc_all_make_delhide(mdc, chr, 1, 0);
+    above2 = 1;
 
-    vtx_base = *p_vtx_io;
-    lo_buf = (u8 *)pkt + 0x50000;
-    col_src = (u8 *)pkt + 0xA0000;
-    num_vtx = mesh_light_project_bounds(pkt, matrix, vtx_base, minV, maxV, lightMatrix, col_src);
+    vertices = *vertexBuffer;
+    lowerMesh = (u8 *)mdc + 0x50000;
+    colors = (u8 *)mdc + 0xA0000;
+    points = mesh_light_project_bounds(mdc, matrix, vertices, minV, maxV, lightMatrix, colors);
 
-    half_h = (maxV[1] - minV[1]) * 0.5f;
-    vtx_cur = vtx_base + num_vtx * 4;
-    lo_hdr = lo_buf;
-    tot_lo = 0;
-    r = op_random_p(half_h * 0.3f) + 10.0f + half_h * 0.05f;
+    halfHeight = (maxV[1] - minV[1]) * 0.5f;
+    vertexEnd = vertices + points * 4;
+    lowerGroup = lowerMesh;
+    lowerFaces = 0;
+    halfGap = op_random_p(halfHeight * 0.3f) + 10.0f + halfHeight * 0.05f;
     col0[3] = 0x80;
     col1[3] = 0x80;
     col2[3] = 0x80;
 
-    mid_y = minV[1] + half_h;
-    *p_out_y1 = -(minV[1] + half_h * 0.5f);
-    *p_out_y2 = mid_y;
-    y_lo = mid_y - r;
-    y_hi = mid_y + r;
+    midY = minV[1] + halfHeight;
+    *planeY = -(minV[1] + halfHeight * 0.5f);
+    *height = midY;
+    cutFrom = midY - halfGap;
+    cutTo = midY + halfGap;
     triA[0] = minV[0];
-    triA[1] = y_lo;
+    triA[1] = cutFrom;
     triB[0] = maxV[0];
-    triB[1] = y_lo;
+    triB[1] = cutFrom;
     triC[0] = minV[0];
-    triC[1] = y_hi;
+    triC[1] = cutTo;
 
-    ent = pkt->entries;
-    for (i_mesh = 0; i_mesh < (s32)pkt->count; ent++, i_mesh++) {
-        Submesh *part = (Submesh *)ent->pkt;
-        cur_in = (u8 *)part + part->group_offset;
-        rem_tris = part->faces;
+    entry = mdc->entries;
+    for (partIndex = 0; partIndex < (s32)mdc->count; entry++, partIndex++) {
+        Submesh *part = (Submesh *)entry->pkt;
+        group = (Group *)((u8 *)part + part->group_offset);
+        facesLeft = part->faces;
 
-        while (rem_tris > 0) {
-            u8 *up_ptr;
-            Triangle *tri_src;
+        while (facesLeft > 0) {
+            u8 *upperEnd;
+            Triangle *tri;
 
-            up_ptr = copy_words(up_hdr, cur_in, 8);
-            lo_ptr = copy_words(lo_hdr, cur_in, 8);
+            upperEnd = copy_words(upperGroup, group, 8);
+            lowerEnd = copy_words(lowerGroup, group, 8);
 
-            tri_src = (Triangle *)(cur_in + 0x20);
-            cnt_up = 0;
-            cnt_lo = 0;
-            if (((Group *)cur_in)->kind == 0x10) {
-                for (i_tri = 0; i_tri < ((Group *)cur_in)->count; i_tri++) {
-                    s32 denom = 1024;
-                    float *v0 = vtx_base + tri_src->vertex[0] * 4;
-                    float *v1 = vtx_base + tri_src->vertex[1] * 4;
-                    float *v2 = vtx_base + tri_src->vertex[2] * 4;
-                    s32 le0 = (v0[1] <= y_lo);
-                    s32 le1 = (v1[1] <= y_lo);
-                    s32 le2 = (v2[1] <= y_lo);
-                    s32 ge0 = (v0[1] >= y_hi);
-                    s32 ge1 = (v1[1] >= y_hi);
-                    s32 ge2 = (v2[1] >= y_hi);
-                    s32 state = 0;
+            tri = (Triangle *)(group + 1);
+            upperCount = 0;
+            lowerCount = 0;
+            if (group->kind == 0x10) {
+                for (triIndex = 0; triIndex < group->count; triIndex++) {
+                    s32 whole = 1024;
+                    float *v0 = vertices + tri->vertex[0] * 4;
+                    float *v1 = vertices + tri->vertex[1] * 4;
+                    float *v2 = vertices + tri->vertex[2] * 4;
+                    s32 le0 = (v0[1] <= cutFrom);
+                    s32 le1 = (v1[1] <= cutFrom);
+                    s32 le2 = (v2[1] <= cutFrom);
+                    s32 ge0 = (v0[1] >= cutTo);
+                    s32 ge1 = (v1[1] >= cutTo);
+                    s32 ge2 = (v2[1] >= cutTo);
+                    s32 state = 0;      /* 0: cut in two, 1: in the upper half, 2: in the lower half */
 
                     if (le0 == 1 && le1 == 1 && le2 == 1) {
                         state = 1;
@@ -263,27 +282,27 @@ void *zanmato_slice_target_mesh(
                         state = 2;
                     }
                     if (state == 0) {
-                        in0 = 1;
-                        in1 = 1;
-                        in2 = 1;
+                        above0 = 1;
+                        above1 = 1;
+                        above2 = 1;
                         if (le0 == 0) {
-                            in0 = in_tri(v0, triA, triB, triC);
+                            above0 = in_tri(v0, triA, triB, triC);
                         }
                         if (le1 == 0) {
-                            in1 = in_tri(v1, triA, triB, triC);
+                            above1 = in_tri(v1, triA, triB, triC);
                         }
                         if (le2 == 0) {
-                            in2 = in_tri(v2, triA, triB, triC);
+                            above2 = in_tri(v2, triA, triB, triC);
                         }
-                        if (in0 == 1) {
-                            if (in1 == 1) {
-                                if (in2 == 1) {
+                        if (above0 == 1) {
+                            if (above1 == 1) {
+                                if (above2 == 1) {
                                     state = 1;
                                 }
                             }
                         } else {
-                            if (in1 == 0) {
-                                if (in2 == 0) {
+                            if (above1 == 0) {
+                                if (above2 == 0) {
                                     state = 2;
                                 }
                             }
@@ -295,267 +314,228 @@ void *zanmato_slice_target_mesh(
                     {
                         s32 w0, w1, w2;
                         CutTriangle *t0, *t1, *t2;
-                        hit[0] = intersect_edge(v0, v1, triB, triC, iv0, &t0_val);
-                        hit[1] = intersect_edge(v1, v2, triB, triC, iv1, &t1_val);
-                        hit[2] = intersect_edge(v2, v0, triB, triC, iv2, &t2_val);
+                        hit[0] = intersect_edge(v0, v1, triB, triC, iv0, &edge0);
+                        hit[1] = intersect_edge(v1, v2, triB, triC, iv1, &edge1);
+                        hit[2] = intersect_edge(v2, v0, triB, triC, iv2, &edge2);
                         if (hit[0] + hit[1] + hit[2] != 2) {
-                            up_ptr = copy_words(up_ptr, col_src, 3);
-                            up_ptr = copy_words(up_ptr, tri_src, 5);
-                            cnt_up++;
+                            upperEnd = copy_triangle(upperEnd, colors, tri);
+                            upperCount++;
                         } else if (hit[0] == 0) {
-                            w1 = (s32)(t1_val * 1024.0f);
-                            w2 = (s32)(t2_val * 1024.0f);
+                            w1 = (s32)(edge1 * 1024.0f);
+                            w2 = (s32)(edge2 * 1024.0f);
 
-                            uv1[0] = blend(tri_src->uv[2][0], tri_src->uv[1][0], w1, denom);
-                            uv1[1] = blend(tri_src->uv[2][1], tri_src->uv[1][1], w1, denom);
-                            uv2[0] = blend(tri_src->uv[0][0], tri_src->uv[2][0], w2, denom);
-                            uv2[1] = blend(tri_src->uv[0][1], tri_src->uv[2][1], w2, denom);
-                            col1[0] = blend(col_src[8], col_src[4], w1, denom);
-                            col1[1] = blend(col_src[9], col_src[5], w1, denom);
-                            col1[2] = blend(col_src[10], col_src[6], w1, denom);
-                            col2[0] = blend(col_src[0], col_src[8], w2, denom);
-                            col2[1] = blend(col_src[1], col_src[9], w2, denom);
-                            col2[2] = blend(col_src[2], col_src[10], w2, denom);
+                            BLEND_UV(uv1, tri->uv[2], tri->uv[1], w1, whole);
+                            BLEND_UV(uv2, tri->uv[0], tri->uv[2], w2, whole);
+                            BLEND_COLOR(col1, colors, 2, 1, w1, whole);
+                            BLEND_COLOR(col2, colors, 0, 2, w2, whole);
 
-                            copy_vec(vtx_cur, iv1);
-                            copy_vec(vtx_cur + 4, iv2);
+                            copy_vec(vertexEnd, iv1);
+                            copy_vec(vertexEnd + 4, iv2);
 
-                            if (in0 == 1) {
-                                t0 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                            if (above0 == 1) {
+                                t0 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t1 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                                t1 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t2 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t2 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                cnt_up += 2;
-                                cnt_lo += 1;
+                                upperCount += 2;
+                                lowerCount += 1;
                             } else {
-                                t0 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t0 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t1 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t1 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t2 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                                t2 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                cnt_up += 1;
-                                cnt_lo += 2;
+                                upperCount += 1;
+                                lowerCount += 2;
                             }
-                            vtx_cur += 8;
-                            t0->vertex[2] = num_vtx;
+                            vertexEnd += 8;
+                            t0->vertex[2] = points;
                             t0->uv[2] = *(u32 *)uv1;
                             t0->col[2] = *(u32 *)col1;
-                            t1->vertex[1] = num_vtx;
-                            t1->vertex[2] = num_vtx + 1;
+                            t1->vertex[1] = points;
+                            t1->vertex[2] = points + 1;
                             t1->uv[1] = *(u32 *)uv1;
                             t1->uv[2] = *(u32 *)uv2;
                             t1->col[1] = *(u32 *)col1;
                             t1->col[2] = *(u32 *)col2;
-                            t2->vertex[1] = num_vtx;
-                            t2->vertex[0] = num_vtx + 1;
+                            t2->vertex[1] = points;
+                            t2->vertex[0] = points + 1;
                             t2->uv[0] = *(u32 *)uv2;
                             t2->uv[1] = *(u32 *)uv1;
                             t2->col[0] = *(u32 *)col2;
                             t2->col[1] = *(u32 *)col1;
-                            num_vtx += 2;
+                            points += 2;
                         } else if (hit[1] == 0) {
-                            w0 = (s32)(t0_val * 1024.0f);
-                            w2 = (s32)(t2_val * 1024.0f);
+                            w0 = (s32)(edge0 * 1024.0f);
+                            w2 = (s32)(edge2 * 1024.0f);
 
-                            uv0[0] = blend(tri_src->uv[1][0], tri_src->uv[0][0], w0, denom);
-                            uv0[1] = blend(tri_src->uv[1][1], tri_src->uv[0][1], w0, denom);
-                            uv2[0] = blend(tri_src->uv[0][0], tri_src->uv[2][0], w2, denom);
-                            uv2[1] = blend(tri_src->uv[0][1], tri_src->uv[2][1], w2, denom);
-                            col0[0] = blend(col_src[4], col_src[0], w0, denom);
-                            col0[1] = blend(col_src[5], col_src[1], w0, denom);
-                            col0[2] = blend(col_src[6], col_src[2], w0, denom);
-                            col2[0] = blend(col_src[0], col_src[8], w2, denom);
-                            col2[1] = blend(col_src[1], col_src[9], w2, denom);
-                            col2[2] = blend(col_src[2], col_src[10], w2, denom);
+                            BLEND_UV(uv0, tri->uv[1], tri->uv[0], w0, whole);
+                            BLEND_UV(uv2, tri->uv[0], tri->uv[2], w2, whole);
+                            BLEND_COLOR(col0, colors, 1, 0, w0, whole);
+                            BLEND_COLOR(col2, colors, 0, 2, w2, whole);
 
-                            copy_vec(vtx_cur, iv2);
-                            copy_vec(vtx_cur + 4, iv0);
+                            copy_vec(vertexEnd, iv2);
+                            copy_vec(vertexEnd + 4, iv0);
 
-                            if (in1 == 1) {
-                                t0 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                            if (above1 == 1) {
+                                t0 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t1 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                                t1 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t2 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t2 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                cnt_up += 2;
-                                cnt_lo += 1;
+                                upperCount += 2;
+                                lowerCount += 1;
                             } else {
-                                t0 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t0 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t1 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t1 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t2 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                                t2 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                cnt_up += 1;
-                                cnt_lo += 2;
+                                upperCount += 1;
+                                lowerCount += 2;
                             }
-                            vtx_cur += 8;
-                            t0->vertex[0] = num_vtx;
+                            vertexEnd += 8;
+                            t0->vertex[0] = points;
                             t0->uv[0] = *(u32 *)uv2;
                             t0->col[0] = *(u32 *)col2;
-                            t1->vertex[2] = num_vtx;
-                            t1->vertex[0] = num_vtx + 1;
+                            t1->vertex[2] = points;
+                            t1->vertex[0] = points + 1;
                             t1->uv[0] = *(u32 *)uv0;
                             t1->uv[2] = *(u32 *)uv2;
                             t1->col[0] = *(u32 *)col0;
                             t1->col[2] = *(u32 *)col2;
-                            t2->vertex[2] = num_vtx;
-                            t2->vertex[1] = num_vtx + 1;
+                            t2->vertex[2] = points;
+                            t2->vertex[1] = points + 1;
                             t2->uv[1] = *(u32 *)uv0;
                             t2->uv[2] = *(u32 *)uv2;
                             t2->col[1] = *(u32 *)col0;
                             t2->col[2] = *(u32 *)col2;
-                            num_vtx += 2;
+                            points += 2;
                         } else {
-                            w0 = (s32)(t0_val * 1024.0f);
-                            w1 = (s32)(t1_val * 1024.0f);
+                            w0 = (s32)(edge0 * 1024.0f);
+                            w1 = (s32)(edge1 * 1024.0f);
 
-                            uv0[0] = blend(tri_src->uv[1][0], tri_src->uv[0][0], w0, denom);
-                            uv0[1] = blend(tri_src->uv[1][1], tri_src->uv[0][1], w0, denom);
-                            uv1[0] = blend(tri_src->uv[2][0], tri_src->uv[1][0], w1, denom);
-                            uv1[1] = blend(tri_src->uv[2][1], tri_src->uv[1][1], w1, denom);
-                            col0[0] = blend(col_src[4], col_src[0], w0, denom);
-                            col0[1] = blend(col_src[5], col_src[1], w0, denom);
-                            col0[2] = blend(col_src[6], col_src[2], w0, denom);
-                            col1[0] = blend(col_src[8], col_src[4], w1, denom);
-                            col1[1] = blend(col_src[9], col_src[5], w1, denom);
-                            col1[2] = blend(col_src[10], col_src[6], w1, denom);
+                            BLEND_UV(uv0, tri->uv[1], tri->uv[0], w0, whole);
+                            BLEND_UV(uv1, tri->uv[2], tri->uv[1], w1, whole);
+                            BLEND_COLOR(col0, colors, 1, 0, w0, whole);
+                            BLEND_COLOR(col1, colors, 2, 1, w1, whole);
 
-                            copy_vec(vtx_cur, iv0);
-                            copy_vec(vtx_cur + 4, iv1);
+                            copy_vec(vertexEnd, iv0);
+                            copy_vec(vertexEnd + 4, iv1);
 
-                            if (in2 == 1) {
-                                t0 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                            if (above2 == 1) {
+                                t0 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t1 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                                t1 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                t2 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t2 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                cnt_up += 2;
-                                cnt_lo += 1;
+                                upperCount += 2;
+                                lowerCount += 1;
                             } else {
-                                t0 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t0 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t1 = (CutTriangle *)lo_ptr;
-                                lo_ptr = copy_words(lo_ptr, col_src, 3);
-                                lo_ptr = copy_words(lo_ptr, tri_src, 5);
+                                t1 = (CutTriangle *)lowerEnd;
+                                lowerEnd = copy_triangle(lowerEnd, colors, tri);
 
-                                t2 = (CutTriangle *)up_ptr;
-                                up_ptr = copy_words(up_ptr, col_src, 3);
-                                up_ptr = copy_words(up_ptr, tri_src, 5);
+                                t2 = (CutTriangle *)upperEnd;
+                                upperEnd = copy_triangle(upperEnd, colors, tri);
 
-                                cnt_up += 1;
-                                cnt_lo += 2;
+                                upperCount += 1;
+                                lowerCount += 2;
                             }
-                            vtx_cur += 8;
-                            t0->vertex[1] = num_vtx;
+                            vertexEnd += 8;
+                            t0->vertex[1] = points;
                             t0->uv[1] = *(u32 *)uv0;
                             t0->col[1] = *(u32 *)col0;
-                            t1->vertex[0] = num_vtx;
-                            t1->vertex[1] = num_vtx + 1;
+                            t1->vertex[0] = points;
+                            t1->vertex[1] = points + 1;
                             t1->uv[0] = *(u32 *)uv0;
                             t1->uv[1] = *(u32 *)uv1;
                             t1->col[0] = *(u32 *)col0;
                             t1->col[1] = *(u32 *)col1;
-                            t2->vertex[0] = num_vtx;
-                            t2->vertex[2] = num_vtx + 1;
+                            t2->vertex[0] = points;
+                            t2->vertex[2] = points + 1;
                             t2->uv[0] = *(u32 *)uv0;
                             t2->uv[2] = *(u32 *)uv1;
                             t2->col[0] = *(u32 *)col0;
                             t2->col[2] = *(u32 *)col1;
-                            num_vtx += 2;
+                            points += 2;
                         }
                         break;
                     }
 
                     case 1:
-                        up_ptr = copy_words(up_ptr, col_src, 3);
-                        up_ptr = copy_words(up_ptr, tri_src, 5);
-                        cnt_up++;
+                        upperEnd = copy_triangle(upperEnd, colors, tri);
+                        upperCount++;
                         break;
 
                     case 2:
-                        lo_ptr = copy_words(lo_ptr, col_src, 3);
-                        lo_ptr = copy_words(lo_ptr, tri_src, 5);
-                        cnt_lo++;
+                        lowerEnd = copy_triangle(lowerEnd, colors, tri);
+                        lowerCount++;
                         break;
                     }
 
-                    tri_src++;
-                    col_src += 0x0C;
+                    tri++;
+                    colors += 0x0C;
                 }
             }
 
-            ((Group *)up_hdr)->count = cnt_up;
-            tot_up += cnt_up;
-            ((Group *)lo_hdr)->count = cnt_lo;
-            up_hdr = up_ptr;
-            tot_lo += cnt_lo;
-            lo_hdr = lo_ptr;
-            rem_tris -= ((Group *)cur_in)->count;
-            cur_in = (u8 *)tri_src;
+            ((Group *)upperGroup)->count = upperCount;
+            upperFaces += upperCount;
+            ((Group *)lowerGroup)->count = lowerCount;
+            upperGroup = upperEnd;
+            lowerFaces += lowerCount;
+            lowerGroup = lowerEnd;
+            facesLeft -= group->count;
+            group = (Group *)tri;
         }
     }
 
     {
-        s32 lo_words = (s32)(lo_hdr - lo_buf) / 4;
+        s32 lo_words = (s32)(lowerGroup - lowerMesh) / 4;
         u32 *dst;
         u32 *src;
         s32 k;
 
-        outMesh->faces = tot_up;
-        outMesh->group_offset = 0x20;
-        *p_out_upper = outMesh;
+        outMesh->faces = upperFaces;
+        outMesh->group_offset = HALF_HEADER_SIZE;
+        *upperMesh = outMesh;
 
-        ((Submesh *)up_hdr)->group_offset = 0x20;
-        ((Submesh *)up_hdr)->faces = tot_lo;
-        dst = (u32 *)(up_hdr + 0x20);
-        src = (u32 *)lo_buf;
+        ((Submesh *)upperGroup)->group_offset = HALF_HEADER_SIZE;
+        ((Submesh *)upperGroup)->faces = lowerFaces;
+        dst = (u32 *)(upperGroup + HALF_HEADER_SIZE);
+        src = (u32 *)lowerMesh;
         for (k = 0; k < lo_words; k++) {
             *dst++ = *src++;
         }
-        *p_out_lower = (Submesh *)up_hdr;
-        lo_buf = (u8 *)dst;
+        *lowerMeshOut = (Submesh *)upperGroup;
+        lowerMesh = (u8 *)dst;
     }
 
-    *p_vtx_io = vtx_cur;
+    *vertexBuffer = vertexEnd;
     sceVu0InversMatrix(matrix, matrix);
-    vu0_transform_points(matrix, vtx_base, num_vtx);
-    return lo_buf;
+    vu0_transform_points(matrix, vertices, points);
+    return lowerMesh;
 }

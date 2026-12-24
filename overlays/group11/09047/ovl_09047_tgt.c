@@ -1,3 +1,4 @@
+#include "ego_targets_init.h"
 #include "p6_overlay.h"
 #include "externs.h"
 
@@ -6,11 +7,6 @@
  * .rodata jump table at D_01B0CC20, else MsGetChrFly(id) != 0); it is left out of this unit
  * because verify_overlays.py links .text only and discards .rodata, so the jump-table
  * reference cannot be relocated. This unit starts at the second function. */
-
-typedef struct EgoNodeArg {
-    void *node;
-    int flag;
-} EgoNodeArg;
 
 extern int g_caster_id;
 extern int g_target_count;
@@ -25,8 +21,8 @@ extern u8 g_ego_camera_mtx[];
 extern u8 g_ego_screen_mtx[];
 extern u8 g_ego_world_screen_mtx[];
 
-void EgoVec_init(EgoNodeArg *arg);
-void EgoIVec_init(EgoNodeArg *arg);
+void EgoVec_init(EgoAttachArg *arg);
+void EgoIVec_init(EgoAttachArg *arg);
 void EgoStdMat_init(EgoStdMatInit *arg);
 
 void ego_targets_update_btl_pos(void)
@@ -55,25 +51,25 @@ static inline void init_root_transform(EgoStdMat *obj, EgoVec *pos, EgoIVec *rot
 
 void ego_root_mat_init(void)
 {
-    EgoNodeArg arg;
+    EgoAttachArg arg;
 
-    arg.node = &g_root_pos;
-    arg.flag = 0;
+    arg.node = &g_root_pos.node;
+    arg.parent = 0;
     EgoVec_init(&arg);
     g_root_pos.v.x = 0.0f;
     g_root_pos.v.w = 1.0f;
     g_root_pos.v.y = 0.0f;
     g_root_pos.v.z = 0.0f;
 
-    arg.node = &g_root_rot;
-    arg.flag = 0;
+    arg.node = &g_root_rot.node;
+    arg.parent = 0;
     EgoIVec_init(&arg);
     g_root_rot.v.x = 0;
     g_root_rot.v.y = 0;
     g_root_rot.v.z = 0;
 
-    arg.node = &g_ego_unit_scale;
-    arg.flag = 0;
+    arg.node = &g_ego_unit_scale.node;
+    arg.parent = 0;
     EgoVec_init(&arg);
     g_ego_unit_scale.v.x = 1.0f;
     g_ego_unit_scale.v.y = 1.0f;

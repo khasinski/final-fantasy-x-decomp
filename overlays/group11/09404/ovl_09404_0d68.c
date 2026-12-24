@@ -1,4 +1,5 @@
 #include "rcef_overlay.h"
+#include "rcef_pose.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 
@@ -6,13 +7,13 @@ void rcefGetChrPosOpt(int chr_id, int idx, float *out);
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
-void mortar_smoke_trail_emitter_task(W3Task *t);
-void rcef_seq_task_finish(W3Task *t);
+void mortar_smoke_trail_emitter_task(W3Task *task);
+void rcef_seq_task_finish(W3Task *task);
 
 /* Launch the effect from caster joint 6 toward the average target position. */
-void mortar_shell_arc_par_task(W3Task *t)
+void mortar_shell_arc_par_task(W3Task *task)
 {
-    RcefObj *o = (RcefObj *)t;
+    RcefObj *obj = (RcefObj *)task;
     float p[4];
     float c[4];
     float a[4];
@@ -62,29 +63,26 @@ void mortar_shell_arc_par_task(W3Task *t)
     g[2] = 0;
     g[3] = 0;
     rcefMainCreateTask(&g_RcefMainCtx, mortar_smoke_trail_emitter_task);
-    o->pos[0] = p[0];
-    o->pos[1] = p[1];
-    o->pos[2] = p[2];
-    o->vel[0] = a[0];
-    o->vel[1] = a[1];
-    o->vel[2] = a[2];
-    o->acc[0] = g[0];
-    o->acc[1] = g[1];
-    o->acc[2] = g[2];
-    o->pos[3] = 0;
-    o->vel[3] = 0;
-    o->acc[3] = 0;
-    o->scale[3] = 0;
-    o->scale[0] = 0.26f;
-    o->scale[1] = 0.26f;
-    o->scale[2] = 0.26f;
-    rcefMainKickPar(&g_RcefMainCtx, o, 0, 2);
-    rcefTaskSetSeq(t, rcef_seq_task_finish);
+    obj->pos[0] = p[0];
+    obj->pos[1] = p[1];
+    obj->pos[2] = p[2];
+    obj->vel[0] = a[0];
+    obj->vel[1] = a[1];
+    obj->vel[2] = a[2];
+    obj->acc[0] = g[0];
+    obj->acc[1] = g[1];
+    obj->acc[2] = g[2];
+    obj->pos[3] = 0;
+    obj->vel[3] = 0;
+    obj->acc[3] = 0;
+    rcef_obj_set_scale(obj, 0.26f);
+    rcefMainKickPar(&g_RcefMainCtx, obj, 0, 2);
+    rcefTaskSetSeq(task, rcef_seq_task_finish);
     {
         /* DEBT(REG): Keep held in $23 for the value clear. */
         register int held __asm__("$23") = clear;
         /* DEBT(ORDER): Require held at this point to constrain instruction scheduling. */
         __asm__("" : : "r"(held));
     }
-    rcefTaskWait(t, 54);
+    rcefTaskWait(task, 54);
 }

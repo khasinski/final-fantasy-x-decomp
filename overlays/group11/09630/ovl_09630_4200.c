@@ -3,6 +3,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "ffx/oef2.h"
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09630 *g_scene_work;
 
@@ -43,7 +44,7 @@ void shiva_summon_crystal_draw_task(P8Task *task) {
     sceVu0MulMatrix(mtx, screen_mtx, mtx);
 
     for (i = 0; i < 20; i++) {
-        void *model = op_oef2_a_get(&g_effect_oef2_data, 4, i);
+        void *model = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, i);
         mesh_draw_three_pass(model, mtx, g_scene_work->mesh.uv[i], 0x50, 0x80, 0x20);
     }
 }

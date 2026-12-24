@@ -1,13 +1,8 @@
 /* Shared 09128-family VU0 renderer state helpers (264 B). */
 
-typedef struct {
-    float x;
-    float y;
-    float z;
-    float w;
-} OvlRotVec;
+#include "ovl_vec.h"
 
-extern OvlRotVec g_rot_vec;
+extern Vec4 g_rot_vec;
 extern int g_pkt_base;
 extern int g_env_tri_packet_ptr;
 

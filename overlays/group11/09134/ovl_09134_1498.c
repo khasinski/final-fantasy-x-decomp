@@ -1,52 +1,51 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-extern void EgoSe_start_thunk(void *);
-extern int fn_sys_1c5e90(void *, int, int);
-extern void EgoBgVal_start_fade_with_threshold(void *);
-extern void EgoListItm_unlink(void *);
-extern u8 g_scene_ses[];
-extern void *g_caster_id;
-extern u8 g_bg_light[];
+#include "ego_objects.h"
+#include "ovl_9141_types.h"
 
-typedef struct { void *a; void *b; float c; float d; } Msg5ef0;
+extern int fn_sys_1c5e90(int, int, int);
+extern EgoSe g_scene_ses[];
+extern int g_caster_id;
+extern ModelLight g_bg_light;
 
-void firaga_task(void **arg) {
-    u8 *ctx = (u8 *)arg[1];
-    Msg5ef0 m;
-    void *m_end;
-    *(float *)(ctx + 720) += 1.0f / 30.0f;
-    switch (*(u16 *)(ctx + 724)) {
+void firaga_task(EgoTaskCall *arg) {
+    ElementalSpell *ctx = arg->context;
+    union {
+        ResourceCountdown sound;
+        LightFadeWithThreshold light;
+    } message;
+    EgoTask *task;
+    ctx->elapsed += 1.0f / 30.0f;
+    switch (ctx->state) {
     case 0:
-        if (*(float *)(ctx + 720) >= 0.1f) {
-            m.a = g_scene_ses;
-            m.b = 0;
-            EgoSe_start_thunk(&m);
-            *(u16 *)(ctx + 724) += 1;
+        if (ctx->elapsed >= 0.1f) {
+            message.sound.object = g_scene_ses;
+            message.sound.frames = 0;
+            EgoSe_start_thunk(&message.sound);
+            ctx->state += 1;
         }
         break;
     case 1:
-        if (*(float *)(ctx + 720) >= 0.8f) {
+        if (ctx->elapsed >= 0.8f) {
             fn_sys_1c5e90(g_caster_id, -5, 0);
-            *(u16 *)(ctx + 724) += 1;
+            ctx->state += 1;
         }
         break;
     case 2:
-        if (*(float *)(ctx + 720) >= 2.0f) {
-            u8 *p = g_bg_light;
-            *(float *)(p + 108) = 1.0f;
-            *(float *)(p + 104) = 1.0f;
-            *(float *)(p + 100) = 1.0f;
-            *(float *)(p + 96) = 1.0f;
-            *(float *)(p + 56) = 1.0f;
-            *(float *)(p + 52) = 1.0f;
-            *(float *)(p + 48) = 1.0f;
-            m.a = p;
-            m.b = 0;
-            m.c = 0.05f;
-            m.d = 1.0f;
-            EgoBgVal_start_fade_with_threshold(&m);
-            m_end = arg[0];
-            EgoListItm_unlink(&m_end);
+        if (ctx->elapsed >= 2.0f) {
+            ModelLight *p = &g_bg_light;
+            p->factors[3] = 1.0f;
+            p->factors[2] = 1.0f;
+            p->factors[1] = 1.0f;
+            p->factors[0] = 1.0f;
+            p->color[2] = 1.0f;
+            p->color[1] = 1.0f;
+            p->color[0] = 1.0f;
+            message.light.fade.object = p;
+            message.light.fade.mode = 0;
+            message.light.fade.rate = 0.05f;
+            message.light.endThreshold = 1.0f;
+            EgoBgVal_start_fade_with_threshold(&message.light);
+            task = arg->task;
+            EgoListItm_unlink(&task);
         }
         break;
     }

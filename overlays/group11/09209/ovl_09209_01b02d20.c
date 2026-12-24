@@ -1,14 +1,8 @@
 #include "mdc_draw.h"
-
+#include "scene.h"
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x980];
-    float mtx980[16];       /* 0x980 (2432) */
-    u8 pad9C0[0x58E8];
-    s32 w62A8;              /* 0x62A8 (25256) */
-} Mgr2D20;
 
-extern Mgr2D20 *g_scene_work;
+extern DiamondDustScene *g_scene_work;
 extern MdcHdr *g_shiva_mdc;
 
 struct Chr;
@@ -34,11 +28,11 @@ void diamond_dust_draw_shiva_mdc(void)
     float mtx170[16];       /* sp+0x170 (368) */
     float mtx1B0[16];       /* sp+0x1B0 (432) */
     float vec1F0[4];        /* sp+0x1F0 (496) */
-    Mgr2D20 *mgr = g_scene_work;
+    DiamondDustScene *mgr = g_scene_work;
     struct Chr *id;
 
-    if (mgr->w62A8 > 0) {
-        mgr->w62A8--;
+    if (mgr->shivaMdcFadeFramesLeft > 0) {
+        mgr->shivaMdcFadeFramesLeft--;
     }
 
     effect_target_set_texture_base(-1, 15360, 12000);
@@ -70,11 +64,11 @@ void diamond_dust_draw_shiva_mdc(void)
     draw.x42 = 0;
     draw.clear44 = 0.0f;
     draw.clear48 = 0.0f;
-    draw.baseLevel = lerp_i(128, 64, mgr->w62A8, 20);
-    draw.lightLevel = lerp_i(0, 64, mgr->w62A8, 20);
+    draw.baseLevel = lerp_i(128, 64, mgr->shivaMdcFadeFramesLeft, 20);
+    draw.lightLevel = lerp_i(0, 64, mgr->shivaMdcFadeFramesLeft, 20);
 
     effect_copy_screen_camera_mtx(mtxF0, mtx130);
-    sceVu0CopyMatrix(mtx70, mgr->mtx980);
+    sceVu0CopyMatrix(mtx70, mgr->casterMtx);
     sceVu0MulMatrix(mtxB0, mtx130, mtx70);
     sceVu0MulMatrix(mtxB0, mtxF0, mtxB0);
 

@@ -1,14 +1,10 @@
 #include "animated_particle_slot.h"
+#include "scene.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad000[0xEB4];
-    s32 timer;    /* 0xEB4 */
-    s32 maxTimer; /* 0xEB8 */
-} Work1D80;
 
-extern Work1D80 *g_scene_work;
+extern Metamorphosis2Work *g_scene_work;
 extern s32 g_mote_bone_ids[5];
 extern u8 g_particle_mgr[];
 
@@ -20,19 +16,19 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 void metamorphosis2_bone_motes_step(void)
 {
     float pos[4];
-    Work1D80 *w = g_scene_work;
+    Metamorphosis2Work *w = g_scene_work;
     s32 alpha;
     s32 count;
     s32 i;
     s32 j;
 
-    if (w->timer <= 0) {
+    if (w->moteTimer <= 0) {
         return;
     }
 
-    w->timer--;
-    alpha = (w->timer * 128) / w->maxTimer;
-    count = (w->timer * 4) / w->maxTimer;
+    w->moteTimer--;
+    alpha = (w->moteTimer * 128) / w->moteMaxTimer;
+    count = (w->moteTimer * 4) / w->moteMaxTimer;
 
     for (i = 0; i < 5; i++) {
         effect_target_get_bone_pos(-1, g_mote_bone_ids[i], 0, pos);

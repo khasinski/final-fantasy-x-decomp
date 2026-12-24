@@ -14,6 +14,16 @@ static inline void wrap_angle(float *angle, float delta) {
     *angle = a;
 }
 
+/* The same angle between -pi and pi. */
+static inline float wrapped_angle(float angle) {
+    if (angle > 3.1415927f) {
+        angle -= 6.2831855f;
+    } else if (angle < -3.1415927f) {
+        angle += 6.2831855f;
+    }
+    return angle;
+}
+
 /* From a (t = 0) to b (t = 1), between -pi and pi. */
 static inline float lerp_ang(float a, float b, float t) {
     float r = a * (1.0f - t) + b * t;

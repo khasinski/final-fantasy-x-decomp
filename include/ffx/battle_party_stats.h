@@ -46,11 +46,11 @@ void MsClearBodyHitBits(s32 h);
 int MsBtlReadCueRegistWeapon(int p);
 void MsBtlReadCueRegist(int a, int b, int c, int d, int e);
 void TOBtlInitTidusLimitWindow(void);
-void TOBtlOpenTidusLimitWindow(int a);
+void TOBtlOpenTidusLimitWindow(int kind);
 void TOBtlInitAuronLimitWindow(void);
-void TOBtlOpenAuronLimitWindow(int a);
+void TOBtlOpenAuronLimitWindow(int kind);
 void TOBtlInitLuluLimitWindow(void);
-void TOBtlOpenLuluLimitWindow(int a);
+void TOBtlOpenLuluLimitWindow(int commandId);
 
 /* c_1E8F58, c_1E9F68 */
 int MsSetChrTarget(int id, int mask);

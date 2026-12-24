@@ -22,471 +22,198 @@ extern void QUERY_TRAIL(TrailQuery *);
 extern void *op1_md_draw(OmdH *, TrailDraw *);
 
 /* Half-width direction perpendicular to the XZ tangent from prev to next. */
-static inline void section(Vec *delta, Vec *side, const Vec *next, const Vec *prev)
+static inline void section_side(Vec *side, Vec *delta, const Vec *next, const Vec *prev)
 {
-    u32 tmp;
-    OVL_TRAIL_SIDE(side, delta, prev, next, tmp);
+    u32 half;
+    OVL_TRAIL_SIDE(side, delta, prev, next, half);
 }
 
-void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
+/* Center of the cross-section at `sample`, a little above the ground. */
+static inline void section_center(Vec *center, const Vec *sample)
+{
+    center->x = sample->x;
+    center->z = sample->z;
+    center->w = sample->w;
+    center->y = sample->y - 0.1f;
+}
+
+/* The two outer points: from the center to either side. w of a sample is 0 for the full width and 1 where the trail has faded out. */
+static inline void section_left_edge(Vec *edge, const Vec *center, const Vec *side, const Vec *sample)
+{
+    edge->x = center->x;
+    edge->z = center->z;
+    edge->y = center->y;
+    edge->x += side->x * 4.0f * (1.0f - sample->w);
+    edge->z += side->z * 4.0f * (1.0f - sample->w);
+}
+
+/* y is still that of the left edge. */
+static inline void section_right_edge(Vec *edge, const Vec *center, const Vec *side, const Vec *sample)
+{
+    edge->x = center->x;
+    edge->z = center->z;
+    edge->x -= side->x * 4.0f * (1.0f - sample->w);
+    edge->z -= side->z * 4.0f * (1.0f - sample->w);
+}
+
+/* Two quads between the cross-section at `vertex` and the one before it (vertex - 3): center to left, center to right. */
+static inline void connect_sections(QuadPair *faces, int vertex, u32 centerColor, u32 edgeColor)
+{
+    faces->index[0] = vertex - 3;
+    faces->index[1] = vertex - 2;
+    faces->index[2] = vertex;
+    faces->index[3] = vertex + 1;
+    faces->secondIndex[0] = vertex - 3;
+    faces->secondIndex[1] = vertex - 1;
+    faces->secondIndex[2] = vertex;
+    faces->secondIndex[3] = vertex + 2;
+    faces->colors[0] = faces->colors[2] = faces->secondColors[0] = faces->secondColors[2] = centerColor;
+    faces->colors[1] = faces->colors[3] = faces->secondColors[1] = faces->secondColors[3] = edgeColor;
+}
+
+/* The steps for one sample. They work on the locals of the function below; gcc 2.9 does not inline a function that ends in a call. */
+
+/* Read the sample at the cursor into `next` and find the direction across the trail at `prev`. */
+#define READ_NEXT_SAMPLE() \
+    sceVu0CopyVector(&next, cursor); \
+    section_side(&side, &delta, &next, &prev)
+/* Write the three vertices of the cross-section at `prev`. */
+#define PUT_CROSS_SECTION() \
+    section_center(&center, &prev); \
+    sceVu0CopyVector(vertices, &center); \
+    section_left_edge(&edge, &center, &side, &prev); \
+    sceVu0CopyVector(vertices + 1, &edge); \
+    section_right_edge(&edge, &center, &side, &prev); \
+    sceVu0CopyVector(vertices + 2, &edge)
+/* Connect the cross-sections of `older` and `prev`, except where the trail has faded out. */
+#define PUT_FACES() \
+    if (older.w <= 0.98f && prev.w <= 0.98f) { \
+        connect_sections(faces, vertex, centerColor, edgeColor); \
+        group->pc += 2; \
+        faces++; \
+    }
+
+/* Callback with the TrailEffect as its data. */
+void DRAW_GAP_TRAIL(void *data, int unused)
 {
     Vec tip, prev, next, delta, side, center, edge, older;
     TrailQuery q;
     Matrix world, view, override;
     int counts[2];
     TrailDraw draw;
-    TrailRing *trail;
-    OmdH *h;
-    Vec *verts;
+    Vec *cursor, *firstVertex;
+    TrailEffect *e = data;
+    u32 centerColor, edgeColor;
     TrailPrim *group;
+    TrailRing *trail = &e->trail->ring;
+    OmdH *h;
+    Vec *vertices;
+    int span;
+    int left;
     QuadPair *faces;
-    int vi;
-    Vec *cursor;
-    register Vec *out0 __asm__("$19");
-    /* DEBT(REG): Keep the remaining sample count in s4 through the span switch. */
-    register int left __asm__("$20");
-    u32 centerColor;
-    /* DEBT(REG): Preserve the edge color in s7 across both quad writes. */
-    register u32 edgeColor __asm__("$23");
-    /* Pinning out1 to fp also put the previous sample in fp, corrupting the strip. */
-    Vec *out1;
-    Vec *firstPoint;
-    Vec *worldPtr, *viewPtr, *prevPtr;
-    register int c0 __asm__("$4");
-    Vec *nextPtr;
-    trail = &e->trail->ring;
+    int vertex;
+
     if (trail->count < 2)
         return;
     q.ring = trail;
     QUERY_TRAIL(&q);
     sceVu0CopyVector(&tip, e->tip->world[3]);
-    worldPtr = world;
-    sceVu0MulMatrix(worldPtr, g_ego_world_screen_mtx, trailWorldMatrix(e));
-    viewPtr = view;
-    sceVu0MulMatrix(viewPtr, g_ego_camera_mtx, trailWorldMatrix(e));
-    {
-        Vec *pp = &prev;
-        prevPtr = pp;
-    }
-    {
-        float f100;
-        float f1_0;
-        h = (OmdH *)GAP_TRAIL_HEADER;
-        {
-            OmdH *h0 = (OmdH *)GAP_TRAIL_HEADER;
-            register u32 cnt __asm__("$2") = trail->count;
-            uptr mask;
-            uptr fp_raw;
-            int vc;
-            OmdH *h1;
-            register TrailPrim *g_v0 __asm__("$2");
-            register u32 pa __asm__("$3");
-            register u32 va __asm__("$4");
-            register u8 alpha_v __asm__("$2");
-            u16 pc1;
-            register TrailPrim *g0 __asm__("$2");
-            s8 pt;
-            volatile OmdH *h2; /* DEBT(FAKE): volatile pointer only steers OmdH field store order */
-            TrailPrim *g1;
-            mask = ~(uptr)15u;
-            fp_raw = (uptr)&h0->prim + 15;
-            vc = cnt << 1;
-            __asm__("" : "+r"(fp_raw), "+r"(vc), "+r"(mask));
-            firstPoint = (Vec *)(fp_raw & mask);
-            vc += cnt;
-            verts = firstPoint;
-            __asm__("" :  : "m"(verts));
-            {
-                s32 off = ((s32)(s16)vc) << 4;
-                __asm__("");
-                h1 = (OmdH *)GAP_TRAIL_HEADER;
-                g_v0 = (TrailPrim *)((u8 *)firstPoint + off);
-                __asm__("" :  : "r"(h1) : "$6");
-            }
-            group = g_v0;
-            pa = (u8 *)g_v0 - (u8 *)h1;
-            alpha_v = 0x44;
-            __asm__("");
-            va = (u8 *)firstPoint - (u8 *)h1;
-            __asm__("");
-            h1->blend.bytes.alpha = alpha_v;
-            pc1 = 1;
-            g0 = group;
-            pt = 4;
-            *((s32 *)&((OmdH *)GAP_TRAIL_HEADER)->flag) = 0;
-            faces = (QuadPair *)(g0 + 1);
-            f100 = 100.0f;
-            __asm__ volatile("" : "+r"(pc1) : "f"(f100), "r"(pt), "r"(g0)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-            h2 = (OmdH *)GAP_TRAIL_HEADER;
-            f1_0 = 1.0f;
-            h2->blend.bytes.alphafix = 0;
-            h2->va = va;
-            h2->na = 0;
-            h2->vna = 0;
-            h2->vc = vc;
-            h2->pc = pc1;
-            h2->nc = 0;
-            h2->pa = pa;
-            g1 = group;
-            g1->ptype = pt;
-            g1->flag = 0;
-            {
-                register TrailEffect *e0 __asm__("$4");
-                float op;
-                register TrailEffect *e2 __asm__("$6");
-                int c1;
-                u32 rgb;
-                register u32 alpha __asm__("$2");
-                TrailPrim *g2;
-                __asm__("");
-                e0 = e;
-                __asm__("" : "+r"(e0));
-                g1->pc = 0;
-                op = e0->gapOpacity;
-                e2 = e;
-                __asm__("" : "+r"(e2));
-                op = op * f100;
-                c1 = q.count[1];
-                rgb = e2->center;
-                edgeColor = e0->edge;
-                __asm__ volatile("" : "+r"(edgeColor) : "r"(rgb)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-                alpha = (u32)(s32)op;
-                __asm__("" : "+r"(alpha));
-                counts[1] = c1;
-                g2 = group;
-                __asm__ volatile("" : "+r"(g2)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-                c0 = q.count[0];
-                __asm__("");
-                edge.w = f1_0;
-                alpha <<= 24;
-                g2->tex0 = 0;
-                c0 -= 1;
-                __asm__("" :  : "r"(c0));
-                centerColor = rgb | alpha;
-                counts[0] = c0;
-            }
-        }
-    }
-    cursor = (Vec *)q.points[0];
-    {
-        /* DEBT(REG): Keep &prev in a1 for the VU0 copy instruction. */
-        register Vec *p1 __asm__("$5") = prevPtr;
-        VU0_COPY_VEC_VF31(p1, cursor);
-    }
-    {
-        int *sizes;
-        Vec *out2;
-        TrailDraw *drawPtr;
-        Vec *deltaPtr, *sidePtr, *centerPtr;
-        int span;
-        Vec *edgePtr, *olderPtr;
-        {
-            register Vec *cp __asm__("$3") = &center;
-            register int *sz __asm__("$6") = counts;
-            register Vec *sp_ __asm__("$7");
-            __asm__ volatile("" : "+r"(cp), "+r"(sz)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-            centerPtr = cp;
-            sp_ = &side;
-            {
-                register Vec *vp __asm__("$3") = verts;
-                register Vec *dp __asm__("$2");
-                register Vec *ep __asm__("$5");
-                dp = &delta;
-                ep = &edge;
-                __asm__ volatile("" : "+r"(sp_), "+r"(dp), "+r"(ep)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-                sizes = sz;
-                sidePtr = sp_;
-                __asm__("");
-                left = c0;
-                __asm__("");
-                deltaPtr = dp;
-                {
-                    register Vec *op __asm__("$6") = &older;
-                    register TrailDraw *drp __asm__("$7");
-                    u_long128 z0;
-                    register Vec *o2 __asm__("$4");
-                    int spn;
-                    edgePtr = ep;
-                    drp = &draw;
-                    z0 = 0;
-                    o2 = vp + 2;
-                    spn = 1;
-                    __asm__ volatile("" : "+r"(op), "+r"(drp), "+r"(z0), "+r"(spn) : "r"(o2)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-                    olderPtr = op;
-                    drawPtr = drp;
-                    __asm__("");
-                    nextPtr = &next;
-                    __asm__("");
-                    *((u_long128 *)&delta) = z0;
-                    cursor++;
-                      out2 = o2;
-                         out1 = vp + 1;
-                    __asm__("");
-                    span = spn;
-                    out0 = vp + 3;
-                    vi = 3;
-                }
-            }
-        }
-spin:
-        if (left <= 0) {
-            cursor = (Vec *)q.points[1];
-            goto spin; /* DEBT(GOTO): polling loop; structured while likely original */
-        }
-        goto first; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
-        do {
-            do {
-                {
-                    register Vec *o2m __asm__("$6") = out0 + 2;
-                    out1 = out0 + 1;
-                    __asm__("" :  : "r"(o2m));
-                    out2 = o2m;
-                }
-main:
-                sceVu0CopyVector(nextPtr, cursor);
-                {
-                    register Vec *sp_ __asm__("$7") = sidePtr;
-                    register Vec *dp_ __asm__("$3") = deltaPtr;
-                    register Vec *pp_ __asm__("$4") = prevPtr;
-                    __asm__("" : "+r"(pp_) : "r"(sp_), "r"(dp_));
-                    section(dp_, sp_, nextPtr, pp_);
-                }
-                if (older.w <= 0.98f && prev.w <= 0.98f) {
-                    register u16 i_m2 __asm__("$2") = vi - 2;
-                    register u16 i_p1 __asm__("$3") = vi + 1;
-                    register u16 i_m1 __asm__("$5") = vi - 1;
-                    register u16 i_p2 __asm__("$6") = vi + 2;
-                    register u16 i_m3 __asm__("$4");
-                    register TrailPrim *gp __asm__("$4");
-                    u16 pc;
-                    __asm__("");
-                    *((volatile u16 *)&faces->index[1]) = i_m2;
-                    i_m3 = vi - 3;
-                    *((volatile u16 *)&faces->index[3]) = i_p1;
-                    *((volatile u16 *)&faces->secondIndex[1]) = i_m1;
-                    *((volatile u16 *)&faces->secondIndex[3]) = i_p2;
-                    *((volatile u16 *)&faces->index[2]) = vi;
-                    *((volatile u16 *)&faces->secondIndex[2]) = vi;
-                    *((volatile u32 *)&faces->secondColors[2]) = centerColor;
-                    *((volatile u16 *)&faces->secondIndex[0]) = i_m3;
-                    *((volatile u16 *)&faces->index[0]) = i_m3;
-                    gp = group;
-                    __asm__("" : "+r"(gp));
-                    faces->secondColors[0] = centerColor;
-                    pc = gp->pc;
-                    __asm__("");
-                    *((volatile u32 *)&faces->colors[2]) = centerColor;
-                    pc += 2;
-                    *((volatile u32 *)&faces->colors[0]) = centerColor;
-                    faces->secondColors[3] = edgeColor;
-                    faces->secondColors[1] = edgeColor;
-                    faces->colors[3] = edgeColor;
-                    faces->colors[1] = edgeColor;
-                    gp->pc = pc;
-                    faces++;
-                }
-                goto bottom; /* DEBT(GOTO): rotated loop branch; structured if/else likely original */
-first:
-                sceVu0CopyVector(nextPtr, cursor);
-                {
-                    register Vec *sp_ __asm__("$5") = sidePtr;
-                    register Vec *dp_ __asm__("$6") = deltaPtr;
-                    register Vec *pp_ __asm__("$7") = prevPtr;
-                    __asm__("" : "+r"(pp_) : "r"(sp_), "r"(dp_));
-                    section(dp_, sp_, nextPtr, pp_);
-                }
-                center.x = prev.x;
-                center.z = prev.z;
-                center.w = prev.w;
-                center.y = prev.y - 0.1f;
-                sceVu0CopyVector(firstPoint, centerPtr);
-                edge.y = center.y;
-                edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
-                edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-                sceVu0CopyVector(out1, edgePtr);
-                edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
-                edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-                sceVu0CopyVector(out2, edgePtr);
-                goto tail; /* DEBT(GOTO): rotated loop branch; structured if/else likely original */
-bottom:
-                {
-                    float py = prev.y;
-                    Vec *a0_o = out0;
-                    float c01 = 0.1f;
-                    float px = prev.x;
-                    float pz;
-                    Vec *a1_c;
-                    __asm__("" :  : "f"(c01), "f"(px));
-                    out0 += 3;
-                    __asm__("");
-                    py -= c01;
-                    pz = prev.z;
-                    a1_c = centerPtr;
-                    __asm__("" : "+f"(pz), "+r"(a1_c));
-                    vi += 3;
-                    center.x = px;
-                    center.z = pz;
-                    center.w = prev.w;
-                    center.y = py;
-                    sceVu0CopyVector(a0_o, a1_c);
-                }
-                edge.y = center.y;
-                edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
-                edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-                sceVu0CopyVector(out1, edgePtr);
-                edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
-                edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-                sceVu0CopyVector(out2, edgePtr);
-tail:
-                sceVu0CopyVector(olderPtr, prevPtr);
-                cursor++;
-                sceVu0CopyVector(prevPtr, nextPtr);
-                /* DEBT(ORDER): Recompute edge addresses after copying the previous sample. */
-                __asm__("" : "+r"(out0));
-            } while (--left > 0);
-            {
-                /* DEBT(REG): Hold the trailing negative-edge address in a3 across the span exit. */
-                register Vec *o2e __asm__("$7") = out0 + 2;
-                __asm__("" : "+r"(o2e));
-                out1 = out0 + 1;
-                out2 = o2e;
-            }
-            goto check_span; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
-            do {
-                {
-                    int sp_i = span;
-                    sp_i++;
-                    span = sp_i;
-                }
-check_span:
-                {
-                    /* DEBT(REG): Keep the span index in v1 across the limit check and reload. */
-                    register int s __asm__("$3") = span;
-                    if (s >= 2)
-                        goto last; /* DEBT(GOTO): rotated loop exit; structured loop likely original */
-                    cursor = (Vec *)q.points[1];
-                    left = *(int *)((u8 *)sizes + (s << 2));
-                    if (left > 0) {
-                        span = s + 1;
-                        goto main; /* DEBT(GOTO): rotated loop back-edge; structured loop likely original */
-                    }
-                }
-            } while (1);
-        } while (1);
-last:
-        sceVu0CopyVector(nextPtr, cursor);
-        section(deltaPtr, sidePtr, nextPtr, prevPtr);
-        if (older.w <= 0.98f && prev.w <= 0.98f) {
-            register u16 i_m3 __asm__("$5") = vi - 3;
-            register u16 i_m2 __asm__("$2") = vi - 2;
-            register u16 i_p2 __asm__("$6") = vi + 2;
-            register u16 i_p1 __asm__("$3") = vi + 1;
-            register u16 i_m1 __asm__("$4") = vi - 1;
-            register TrailPrim *gp __asm__("$7");
-            u16 pc;
-            __asm__("");
-            *((volatile u16 *)&faces->index[1]) = i_m2;
-            *((volatile u16 *)&faces->index[3]) = i_p1;
-            *((volatile u16 *)&faces->secondIndex[0]) = i_m3;
-            faces->secondIndex[1] = i_m1;
-            faces->secondIndex[3] = i_p2;
-            faces->index[0] = i_m3;
-            faces->secondIndex[2] = vi;
-            faces->index[2] = vi;
-            *((volatile u32 *)&faces->colors[0]) = centerColor;
-            __asm__("" :  :  : "$7");
-            gp = group;
-            faces->colors[1] = edgeColor;
-            pc = gp->pc;
-            __asm__("" :  : "r"(gp));
-            *((volatile u32 *)&faces->secondColors[2]) = centerColor;
-            pc += 2;
-            *((volatile u32 *)&faces->secondColors[0]) = centerColor;
-            *((volatile u32 *)&faces->colors[2]) = centerColor;
-            faces->secondColors[1] = edgeColor;
-            faces->colors[3] = edgeColor;
-            faces->secondColors[3] = edgeColor;
-            gp->pc = pc;
-            faces++;
-        }
-        center.x = prev.x;
-        center.z = prev.z;
-        center.w = prev.w;
-        center.y = prev.y - 0.1f;
-        sceVu0CopyVector(out0, centerPtr);
-        edge.y = center.y;
-        edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
-        edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-        sceVu0CopyVector(out1, edgePtr);
-        edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
-        edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-        sceVu0CopyVector(out2, edgePtr);
+    sceVu0MulMatrix(world, g_ego_world_screen_mtx, trailWorldMatrix(e));
+    sceVu0MulMatrix(view, g_ego_camera_mtx, trailWorldMatrix(e));
 
-        ((TrailPrim *)faces)->ptype = -1;
-        {
-            u32 fl = 0x404;
-            register u8 mat __asm__("$6") = 0x44;
-            void *ctx;
-            u32 col;
-            u32 proj;
-            __asm__("");
-            ctx = g_SgPacketPtr;
-            col = 0x80808080;
-            proj = e->projected;
-            __asm__("" :  : "r"(mat));
-            draw.flags = fl;
-            draw.material = mat;
-            {
-                register Vec *vp __asm__("$5") = verts;
-                register void *wp __asm__("$6") = (Matrix *)worldPtr;
-                __asm__("" : "+r"(vp) : "m"(draw.flags), "m"(draw.material));
-                draw.vertices = vp;
-                __asm__("" : "+r"(col) : "m"(draw.vertices));
-                draw.context = ctx;
-                draw.color = col;
-                __asm__("");
-                draw.zero1C = 0;
-                draw.normals = 0;
-                draw.zeroC = 0;
-                draw.offset = 0;
-                draw.zero40 = 0;
-                __asm__("" :  : "m"(draw.zero40));
-                draw.projection[0] = wp;
-            }
-            if (proj) {
-            sceVu0CopyMatrix(override, viewPtr);
-            override[3].z -= 10.0f;
-            sceVu0MulMatrix(override, g_ego_screen_mtx, override);
-            draw.override = &override;
-            } else {
-                draw.override = 0;
-            }
+    /* The model: the header, the vertices, then one group of quads. */
+    h = (OmdH *)GAP_TRAIL_HEADER;
+    vertices = (Vec *)(((uptr)&h->prim + 15) & ~(uptr)15);
+    h->vc = trail->count * 3;
+    firstVertex = vertices;
+    group = (TrailPrim *)(vertices + h->vc);
+    h->flag = 0;
+    h->pa = (u8 *)group - (u8 *)h;
+    h->va = (u8 *)vertices - (u8 *)h;
+    h->na = 0;
+    h->pc = 1;
+    h->nc = 0;
+    h->blend.bytes.alpha = 0x44;
+    h->blend.bytes.alphafix = 0;
+    h->vna = 0;
+    faces = (QuadPair *)(group + 1);
+    group->flag = 0;
+    group->ptype = 4;
+    group->pc = 0;
+    group->tex0 = 0;
+
+    edge.w = 1.0f;
+    edgeColor = e->edge;
+    centerColor = e->center | (u32)(int)(e->gapOpacity * 100.0f) << 24;
+    counts[1] = q.count[1];
+    counts[0] = q.count[0] - 1;
+    cursor = (Vec *)q.points[0];
+    OVL_COPY_VEC_VF31_M(&prev, cursor);
+    *(u_long128 *)&delta = 0;
+    cursor++;
+    vertex = 0;
+    span = 0;
+
+    /* The ring gives the samples in two spans. The first cross-section has none before it to connect to. */
+    for (;;) {
+        left = counts[span];
+        if (left > 0) {
+            READ_NEXT_SAMPLE();
+            PUT_CROSS_SECTION();
+            goto advance; /* DEBT(GOTO): the first sample enters the loop behind the faces; retail has this section once in front of the loop and one shared step behind it. 19 loops with a test or with the step written twice differ in 270 instructions or more */
         }
-        {
-            /* DEBT(REG): Keep projection/packet/header/light/request pointers in a2/v0/v1/a0/a1 across g_ego_packet_ptr load so lui picks a3. */
-            register void *wp __asm__("$6");
-            register void *pkt __asm__("$2");
-            register void *vp __asm__("$3");
-            register OmdH *hp __asm__("$4");
-            register TrailDraw *dp __asm__("$5");
-            wp = (Matrix *)worldPtr;
-            pkt = g_ego_packet_ptr;
-            hp = h;
-            vp = (Matrix *)viewPtr;
-            dp = drawPtr;
-            __asm__ volatile("" : "+r"(vp), "+r"(dp), "+r"(hp)); /* DEBT(ORDER): keep light, request, and header loads before the final draw stores */
-            draw.projection[1] = wp;
-            draw.projection[2] = wp;
-            draw.light = vp;
-            draw.projection[3] = wp;
-            draw.packet = pkt;
-            {
-                void *ret = op1_md_draw(hp, dp);
-                u32 e3, e4 __asm__("$4"), e5 __asm__("$5"), e6 __asm__("$6");
-                __asm__ volatile("" : "=r"(e3), "=r"(e4), "=r"(e5), "=r"(e6)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-                g_ego_packet_ptr = ret;
-                __asm__("" : : "r"(e3), "r"(e4), "r"(e5), "r"(e6));
-            }
-        }
+        cursor = (Vec *)q.points[1];
     }
+    do {
+        for (; left > 0; left--) {
+            READ_NEXT_SAMPLE();
+            PUT_FACES()
+            PUT_CROSS_SECTION();
+advance:
+            sceVu0CopyVector(&older, &prev);
+            cursor++;
+            sceVu0CopyVector(&prev, &next);
+            vertices += 3;
+            vertex += 3;
+        }
+        span++;
+        if (span < 2) {
+            cursor = (Vec *)q.points[1];
+            left = counts[span];
+        }
+    } while (span < 2);
+    READ_NEXT_SAMPLE();
+    PUT_FACES()
+    PUT_CROSS_SECTION();
+    ((TrailPrim *)faces)->ptype = -1; /* end of the groups */
+
+    draw.flags = 0x404;
+    draw.material = 0x44;
+    draw.vertices = firstVertex;
+    draw.context = g_SgPacketPtr;
+    draw.color = 0x80808080;
+    draw.zero1C = 0;
+    draw.normals = 0;
+    draw.zeroC = 0;
+    draw.offset = 0;
+    draw.zero40 = 0;
+    draw.projection[0] = &world;
+    if (e->projected) {
+        sceVu0CopyMatrix(override, view);
+        override[3].z -= 10.0f;
+        sceVu0MulMatrix(override, g_ego_screen_mtx, override);
+        draw.override = &override;
+    } else {
+        draw.override = 0;
+    }
+    draw.projection[1] = &world;
+    draw.projection[2] = &world;
+    draw.light = &view;
+    draw.projection[3] = &world;
+    draw.packet = g_ego_packet_ptr;
+    g_ego_packet_ptr = op1_md_draw(h, &draw);
 }
+
+#undef READ_NEXT_SAMPLE
+#undef PUT_CROSS_SECTION
+#undef PUT_FACES

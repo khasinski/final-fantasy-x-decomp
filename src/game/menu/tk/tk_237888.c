@@ -136,8 +136,6 @@ SaveEquipment *MenuWShop_GetRecord(int id)
 
 int AbmapScaledLevelValue(int a, int b, int c);
 int NkzGetWeaponSellPrice(int a, int b);
-void TkMenuDrawMenuAbility(int id, int x, int y, int color);
-void TkMn2DrawCommonPlateL(FlagRec *plate);
 
 void Menu_DrawWeaponAbilities(int x, int y, SaveEquipment *weapon)
 {
@@ -305,7 +303,6 @@ void MenuWShop_StockWindowCtrl(Task *t)
     }
 }
 
-void TkMn2DrawCommonPlateL(FlagRec *plate);
 
 void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int mode, ShopStock *stock)
 {

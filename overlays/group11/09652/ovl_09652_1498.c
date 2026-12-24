@@ -24,7 +24,7 @@ void opus_ovl_boot_with_bank_late(int a)
     }
     h = (&g_OpusHandlePool)->ovl;
     op_oef2_set2(h);
-    p = op_oef2_a_get(h, 1, 0);
+    p = op_oef2_a_get(h, OEF2_TABLE_SCRIPTS, 0);
     op_oef2_set(h, g_tex_data_oef2);
     opus_ovl_init(opu_init(1, p, h, end, 0x200, 0, a));
 }

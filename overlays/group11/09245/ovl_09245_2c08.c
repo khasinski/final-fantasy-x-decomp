@@ -1,23 +1,9 @@
-#include "common.h"
+#include "scene.h"
 
-typedef struct {
-    u8 pad00[0x18];
-    unsigned int state;
-    u8 pad1C[0x24];
-    int timer;
-} Sub2C08;
-
-typedef struct {
-    void *p00;
-    Sub2C08 *sub;
-} Arg2C08;
-
-void EgoListItm_unlink(void *);
-
-void heave_delay_task(Arg2C08 *a0)
+void heave_delay_task(EgoTaskCall *a0)
 {
     void *arg[1];
-    Sub2C08 *s0 = a0->sub;
+    HeaveDelayWork *s0 = a0->context;
 
 retry:
     switch (s0->state) {
@@ -32,7 +18,7 @@ retry:
         }
         break;
     case 10000:
-        arg[0] = a0->p00;
+        arg[0] = a0->task;
         EgoListItm_unlink(arg);
         break;
     }

@@ -7,10 +7,10 @@ extern u8 g_particle_heap_mgr[];
 extern s32 g_refract_cache_start;
 extern s32 g_refract_cache_ptr;
 extern s32 g_debris_particle_index;
-extern EgoStdMat g_sym_0d30;
+extern EgoStdMat g_root_mat;
 extern EgoTaskTag g_task_tag;
-extern EgoNode g_sym_0f70;
-extern EgoNode g_sym_0fb0;     /* root of the effects */
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;     /* root of the effects */
 extern s32 g_precam_task_tag_flags;
 extern int g_effect_id;
 
@@ -29,15 +29,15 @@ s32 aerospark_uw_update(void)
     g_debris_particle_index = 0;
     g_refract_cache_ptr = g_refract_cache_start;
 
-    ego_std_mat_visit(&g_sym_0d30, g_ego_visit_mark);
+    ego_std_mat_visit(&g_root_mat, g_ego_visit_mark);
     ego_task_tag_run_tasks(&g_task_tag);
-    ego_ctrl_visit(&g_sym_0f70, g_ego_visit_mark);
-    ego_ctrl_visit(&g_sym_0fb0, g_ego_visit_mark);
+    ego_ctrl_visit(&g_scene_root, g_ego_visit_mark);
+    ego_ctrl_visit(&g_effect_root, g_ego_visit_mark);
 
     {
         s32 finished = g_task_tag.flags & 1;
         if (finished & g_precam_task_tag_flags) {
-            if (g_sym_0fb0.count == 0) {
+            if (g_effect_root.count == 0) {
                 MsEffectTerminate(g_effect_id);
             }
         }
