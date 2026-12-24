@@ -46,4 +46,25 @@ static __inline__ void ego_se_free(EgoSe *se)
     EgoSe_free(&m);
 }
 
+/* Frees both particles with their transforms and the sound, ends the task and gives the slot back. */
+static __inline__ void multi_hit_burst_end(EgoTaskCall *call, MultiHitBurst *burst)
+{
+    ego_vec_detach(&burst->strikePosition);
+    ego_vec_free(&burst->strikePosition);
+    ego_vec_detach(&burst->strikeScale);
+    ego_vec_free(&burst->strikeScale);
+    ego_std_mat_detach(&burst->strikeTransform);
+    ego_std_mat_free(&burst->strikeTransform);
+    ego_vec_detach(&burst->burstPosition);
+    ego_vec_free(&burst->burstPosition);
+    ego_vec_detach(&burst->burstScale);
+    ego_vec_free(&burst->burstScale);
+    ego_std_mat_detach(&burst->burstTransform);
+    ego_std_mat_free(&burst->burstTransform);
+    ego_se_detach(&burst->se);
+    ego_se_free(&burst->se);
+    ego_task_unlink(call->task);
+    burst->state = 255;
+}
+
 #endif

@@ -1,6 +1,6 @@
 #include "animated_particle_slot.h"
 #include "effect_script.h"
-#include "vector_ops.h"
+#include "p8_math.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -24,6 +24,13 @@ extern void animated_trail_draw(AnimatedTrail *, void *, void *);
 extern void effect_camera_free(void);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
+/* The models of the three sisters: their place in the target list, their battle character and their model file. */
+enum {
+    MAGUS_LEFT_TARGET = 3, MAGUS_CENTER_TARGET, MAGUS_RIGHT_TARGET,
+    MAGUS_LEFT_CHR = 0x20, MAGUS_CENTER_CHR, MAGUS_RIGHT_CHR,
+    MAGUS_LEFT_MODEL = 0x301A, MAGUS_CENTER_MODEL, MAGUS_RIGHT_MODEL
+};
+
 void magus_summon_clear_zbuf_cb(MagusParticle *o);
 void magus_summon_set_back_color(s32 r, s32 g, s32 b);
 void magus_summon_get_staff_tip_pos(float *pos);
@@ -32,21 +39,21 @@ void magus_summon_staff_trail_task(P8Task *task);
 
 void magus_summon_cleanup(void)
 {
-    Ch_Dispose(effect_target_get_handle(3));
-    Ch_Dispose(effect_target_get_handle(4));
-    Ch_Dispose(effect_target_get_handle(5));
-    effect_chr_dispose_with_mgrp(0x301A);
-    effect_chr_dispose_with_mgrp(0x301B);
-    effect_chr_dispose_with_mgrp(0x301C);
+    Ch_Dispose(effect_target_get_handle(MAGUS_LEFT_TARGET));
+    Ch_Dispose(effect_target_get_handle(MAGUS_CENTER_TARGET));
+    Ch_Dispose(effect_target_get_handle(MAGUS_RIGHT_TARGET));
+    effect_chr_dispose_with_mgrp(MAGUS_LEFT_MODEL);
+    effect_chr_dispose_with_mgrp(MAGUS_CENTER_MODEL);
+    effect_chr_dispose_with_mgrp(MAGUS_RIGHT_MODEL);
     effect_set_map_render(1);
     effect_camera_free();
 }
 
 void magus_summon_load_sisters(void)
 {
-    effect_chr_load_start(0x301A);
-    effect_chr_load_start(0x301B);
-    effect_chr_load_start(0x301C);
+    effect_chr_load_start(MAGUS_LEFT_MODEL);
+    effect_chr_load_start(MAGUS_CENTER_MODEL);
+    effect_chr_load_start(MAGUS_RIGHT_MODEL);
 }
 
 void magus_summon_spawn_sisters_hidden(void)
@@ -55,46 +62,46 @@ void magus_summon_spawn_sisters_hidden(void)
     MagusTargets *targets = &g_targets;
     struct Chr *sister;
 
-    sister = effect_chr_alloc_with_mgrp(0x301A);
-    targets->handles[0x20] = (sptr)sister;
-    targets->ids[3] = 0x20;
+    sister = effect_chr_alloc_with_mgrp(MAGUS_LEFT_MODEL);
+    targets->handles[MAGUS_LEFT_CHR] = (sptr)sister;
+    targets->ids[MAGUS_LEFT_TARGET] = MAGUS_LEFT_CHR;
     Ch_EnClip(sister, 0);
 
-    sister = effect_chr_alloc_with_mgrp(0x301B);
-    targets->handles[0x21] = (sptr)sister;
-    targets->ids[4] = 0x21;
+    sister = effect_chr_alloc_with_mgrp(MAGUS_CENTER_MODEL);
+    targets->handles[MAGUS_CENTER_CHR] = (sptr)sister;
+    targets->ids[MAGUS_CENTER_TARGET] = MAGUS_CENTER_CHR;
     Ch_EnClip(sister, 0);
 
-    sister = effect_chr_alloc_with_mgrp(0x301C);
-    targets->handles[0x22] = (sptr)sister;
-    targets->ids[5] = 0x22;
+    sister = effect_chr_alloc_with_mgrp(MAGUS_RIGHT_MODEL);
+    targets->handles[MAGUS_RIGHT_CHR] = (sptr)sister;
+    targets->ids[MAGUS_RIGHT_TARGET] = MAGUS_RIGHT_CHR;
     Ch_EnClip(sister, 0);
 
     targets->count += 3;
 
-    effect_target_set_org_mtx(3, &w->chrMatrices[4]);
+    effect_target_set_org_mtx(MAGUS_LEFT_TARGET, &w->chrMatrices[4]);
     copy_vec(&w->poses[4].rotation, &w->poses[1].rotation);
     copy_vec(&w->poses[4].position, &w->poses[1].position);
     w->poses[4].position.f[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(3, &w->chrMatrices[4], &w->poses[4].rotation);
+    effect_target_make_scale_rot_mtx(MAGUS_LEFT_TARGET, &w->chrMatrices[4], &w->poses[4].rotation);
     mtx_scale_xyz(&w->chrMatrices[4], 0.0f);
-    effect_target_set_org_mtx_scale(3, 0.0001f);
+    effect_target_set_org_mtx_scale(MAGUS_LEFT_TARGET, 0.0001f);
 
-    effect_target_set_org_mtx(4, &w->chrMatrices[5]);
+    effect_target_set_org_mtx(MAGUS_CENTER_TARGET, &w->chrMatrices[5]);
     copy_vec(&w->poses[5].rotation, &w->poses[2].rotation);
     copy_vec(&w->poses[5].position, &w->poses[2].position);
     w->poses[5].position.f[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(4, &w->chrMatrices[5], &w->poses[5].rotation);
+    effect_target_make_scale_rot_mtx(MAGUS_CENTER_TARGET, &w->chrMatrices[5], &w->poses[5].rotation);
     mtx_scale_xyz(&w->chrMatrices[5], 0.0f);
-    effect_target_set_org_mtx_scale(4, 0.0001f);
+    effect_target_set_org_mtx_scale(MAGUS_CENTER_TARGET, 0.0001f);
 
-    effect_target_set_org_mtx(5, &w->chrMatrices[6]);
+    effect_target_set_org_mtx(MAGUS_RIGHT_TARGET, &w->chrMatrices[6]);
     copy_vec(&w->poses[6].rotation, &w->poses[3].rotation);
     copy_vec(&w->poses[6].position, &w->poses[3].position);
     w->poses[6].position.f[1] -= 1.0f;
-    effect_target_make_scale_rot_mtx(5, &w->chrMatrices[6], &w->poses[6].rotation);
+    effect_target_make_scale_rot_mtx(MAGUS_RIGHT_TARGET, &w->chrMatrices[6], &w->poses[6].rotation);
     mtx_scale_xyz(&w->chrMatrices[6], 0.0f);
-    effect_target_set_org_mtx_scale(5, 0.0001f);
+    effect_target_set_org_mtx_scale(MAGUS_RIGHT_TARGET, 0.0001f);
 }
 
 void magus_summon_brighten_screen(void)
@@ -257,18 +264,11 @@ void magus_summon_start_magic_circle(void)
 {
     MagusSummonWork *w = g_scene_work;
     MagusParticle *s = &w->particles[9];
-    float ang;
 
     particle_mgr_free(&g_particle_mgr, &w->particles[10]);
     particle_mgr_start(&g_particle_mgr, s, 9, 0, 0, 0, 0.008f);
     copy_vec(s->trans, &w->origin);
-    ang = w->yaw + 3.1415927f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    s->rot[1] = ang;
+    s->rot[1] = wrapped_angle(w->yaw + 3.1415927f);
     s->offset[2] = -5.0f;
     s->trans[1] -= 0.5f;
 }
@@ -279,7 +279,6 @@ void magus_summon_start_sister_pillars(void)
     float offset[4];
     MagusSummonWork *w = g_scene_work;
     MagusParticle *s;
-    float ang;
 
     rotation[0] = 0.0f;
     rotation[1] = w->yaw;
@@ -295,13 +294,7 @@ void magus_summon_start_sister_pillars(void)
     offset[2] = -0.8f;
     vec3_add_rotated_offset(rotation, s->trans, offset);
     copy_vec(&w->poses[1].position, s->trans);
-    ang = w->yaw - 0.7853982f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    s->rot[1] = ang;
+    s->rot[1] = wrapped_angle(w->yaw - 0.7853982f);
     s->trans[1] -= 0.5f;
 
     s = &w->particles[7];
@@ -321,13 +314,7 @@ void magus_summon_start_sister_pillars(void)
     offset[2] = -0.8f;
     vec3_add_rotated_offset(rotation, s->trans, offset);
     copy_vec(&w->poses[3].position, s->trans);
-    ang = w->yaw + 0.7853982f;
-    if (ang > 3.1415927f) {
-        ang -= 6.2831855f;
-    } else if (ang < -3.1415927f) {
-        ang += 6.2831855f;
-    }
-    s->rot[1] = ang;
+    s->rot[1] = wrapped_angle(w->yaw + 0.7853982f);
     s->trans[1] -= 0.5f;
 }
 
@@ -341,18 +328,18 @@ void magus_summon_scale_in_sisters_task(EffectScript *script)
         script->reg[0].number--;
     }
     t = (float)script->reg[0].number / 20.0f;
-    effect_target_make_scale_rot_mtx(3, &w->chrMatrices[4], &w->poses[4].rotation);
+    effect_target_make_scale_rot_mtx(MAGUS_LEFT_TARGET, &w->chrMatrices[4], &w->poses[4].rotation);
     u = 1.0f - t;
     mtx_scale_xyz(&w->chrMatrices[4], u * 2.2f + t * 0.0f);
-    effect_target_set_org_mtx_scale(3, u * 2.2f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(MAGUS_LEFT_TARGET, u * 2.2f + t * 0.0001f);
 
-    effect_target_make_scale_rot_mtx(4, &w->chrMatrices[5], &w->poses[5].rotation);
+    effect_target_make_scale_rot_mtx(MAGUS_CENTER_TARGET, &w->chrMatrices[5], &w->poses[5].rotation);
     mtx_scale_xyz(&w->chrMatrices[5], u * 2.0f + t * 0.0f);
-    effect_target_set_org_mtx_scale(4, u * 2.0f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(MAGUS_CENTER_TARGET, u * 2.0f + t * 0.0001f);
 
-    effect_target_make_scale_rot_mtx(5, &w->chrMatrices[6], &w->poses[6].rotation);
+    effect_target_make_scale_rot_mtx(MAGUS_RIGHT_TARGET, &w->chrMatrices[6], &w->poses[6].rotation);
     mtx_scale_xyz(&w->chrMatrices[6], u * 2.0f + t * 0.0f);
-    effect_target_set_org_mtx_scale(5, u * 2.0f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(MAGUS_RIGHT_TARGET, u * 2.0f + t * 0.0001f);
 }
 
 void magus_summon_start_sister_auras(void)
@@ -404,7 +391,7 @@ void magus_summon_staff_trail_task(P8Task *task)
     float mat[4][4];
     float pos[4];
     MagusSummonWork *w = g_scene_work;
-    AnimatedParticleSlot *sp;
+    AnimatedParticleSlot *spark;
     s32 i;
 
     if (w->trailFrames > 0) {
@@ -427,49 +414,49 @@ void magus_summon_staff_trail_task(P8Task *task)
     if (w->sparkFrames > 0) {
         w->sparkFrames--;
         for (i = 0; i < 2; i++) {
-            sp = animated_particle_pool_alloc();
-            if (sp == 0) {
+            spark = animated_particle_pool_alloc();
+            if (spark == 0) {
                 return;
             }
-            shape_player_init(&sp->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 2));
-            copy_vec(sp->pos, pos);
-            sp->pos[0] += op_random(1.0f);
-            sp->pos[1] += op_random(1.0f);
-            sp->pos[2] += op_random(1.0f);
-            sp->velocity[0] = op_random(0.1f);
-            sp->velocity[1] = op_random(0.05f) + 0.2f;
-            sp->velocity[2] = op_random(0.1f);
-            sp->angle = 0.0f;
-            sp->acceleration[0] = -sp->velocity[0] * 0.01f;
-            sp->acceleration[1] = sp->velocity[1] * 0.01f;
-            sp->acceleration[2] = -sp->velocity[2] * 0.01f;
-            sp->accelerationScale = 1.0f;
-            sp->baseScale = (op_random(0.2f) + 1.0f) * 0.015f;
-            sp->colorDuration = 0;
-            sp->life = 0x11;
+            shape_player_init(&spark->animation, *particle_mgr_get_shape_anim(&g_particle_mgr, 2));
+            copy_vec(spark->pos, pos);
+            spark->pos[0] += op_random(1.0f);
+            spark->pos[1] += op_random(1.0f);
+            spark->pos[2] += op_random(1.0f);
+            spark->velocity[0] = op_random(0.1f);
+            spark->velocity[1] = op_random(0.05f) + 0.2f;
+            spark->velocity[2] = op_random(0.1f);
+            spark->angle = 0.0f;
+            spark->acceleration[0] = -spark->velocity[0] * 0.01f;
+            spark->acceleration[1] = spark->velocity[1] * 0.01f;
+            spark->acceleration[2] = -spark->velocity[2] * 0.01f;
+            spark->accelerationScale = 1.0f;
+            spark->baseScale = (op_random(0.2f) + 1.0f) * 0.015f;
+            spark->colorDuration = 0;
+            spark->life = 0x11;
         }
         if (w->sparkFrames >= 9) {
             for (i = 0; i < 2; i++) {
-                sp = animated_particle_pool_alloc();
-                if (sp == 0) {
+                spark = animated_particle_pool_alloc();
+                if (spark == 0) {
                     return;
                 }
-                shape_player_init(&sp->animation, op_oef2_a_get(g_effect_oef2_data, 9, 0));
-                copy_vec(sp->pos, pos);
-                sp->pos[0] += op_random(1.0f);
-                sp->pos[1] += op_random(1.0f);
-                sp->pos[2] += op_random(1.0f);
-                sp->velocity[0] = op_random(0.1f);
-                sp->velocity[1] = op_random(0.05f) + 0.2f;
-                sp->velocity[2] = op_random(0.1f);
-                sp->angle = 0.0f;
-                sp->acceleration[0] = -sp->velocity[0] * 0.01f;
-                sp->acceleration[1] = sp->velocity[1] * 0.01f;
-                sp->acceleration[2] = -sp->velocity[2] * 0.01f;
-                sp->accelerationScale = 1.0f;
-                sp->baseScale = (op_random(0.2f) + 1.0f) * 0.015f;
-                sp->colorDuration = 0;
-                sp->life = 0x1C;
+                shape_player_init(&spark->animation, op_oef2_a_get(g_effect_oef2_data, 9, 0));
+                copy_vec(spark->pos, pos);
+                spark->pos[0] += op_random(1.0f);
+                spark->pos[1] += op_random(1.0f);
+                spark->pos[2] += op_random(1.0f);
+                spark->velocity[0] = op_random(0.1f);
+                spark->velocity[1] = op_random(0.05f) + 0.2f;
+                spark->velocity[2] = op_random(0.1f);
+                spark->angle = 0.0f;
+                spark->acceleration[0] = -spark->velocity[0] * 0.01f;
+                spark->acceleration[1] = spark->velocity[1] * 0.01f;
+                spark->acceleration[2] = -spark->velocity[2] * 0.01f;
+                spark->accelerationScale = 1.0f;
+                spark->baseScale = (op_random(0.2f) + 1.0f) * 0.015f;
+                spark->colorDuration = 0;
+                spark->life = 0x1C;
             }
         }
     }

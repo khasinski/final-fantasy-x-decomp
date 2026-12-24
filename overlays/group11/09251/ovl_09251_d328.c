@@ -1,4 +1,4 @@
-#include "p6_overlay.h"
+#include "p6_short_visit.h"
 
 extern void EgoIVec_visit_thunk(void *);
 extern void ego_mtx_mul(float (*dst)[4], float (*a)[4], float (*b)[4]);
@@ -9,9 +9,9 @@ extern float eff_sin_t[];
 
 void ego_ivec_visit(register void *a0, register unsigned char a1)
 {
-    struct { void *p; unsigned char f4; unsigned char f5; } m;
-    m.p = a0;
-    m.f5 = a1;
+    EgoShortVisit m;
+    m.cur = a0;
+    m.mark = a1;
     EgoIVec_visit_thunk(&m);
 }
 

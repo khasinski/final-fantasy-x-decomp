@@ -6,6 +6,7 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
+#include "ffx/op_pad.h"
 
 void TOMenuInit(void)
 {
@@ -110,22 +111,22 @@ void TOMenuGetPadStatus(void)
         toPad.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
         toPad.stickHold = toPad.hold & 0xFFF;
         if (toPad.leftY < 0x18) {
-            toPad.stickHold |= 0x1000;
+            toPad.stickHold |= OP_PAD_UP;
         }
         if (toPad.leftY >= 0xE9) {
-            toPad.stickHold |= 0x4000;
+            toPad.stickHold |= OP_PAD_DOWN;
         }
         if (toPad.leftX < 0x18) {
-            toPad.stickHold |= 0x8000;
+            toPad.stickHold |= OP_PAD_LEFT;
         }
         if (toPad.leftX >= 0xE9) {
-            toPad.stickHold |= 0x2000;
+            toPad.stickHold |= OP_PAD_RIGHT;
         }
         toPad.stickTrigger = toPad.stickHold & (previousHold ^ toPad.stickHold);
         for (button = 0; button < 16; button++) {
             u16 bit = 1 << button;
 
-            if (bit == 0x800 || bit == 0x100) {
+            if (bit == OP_PAD_START || bit == OP_PAD_SELECT) {
                 continue;
             }
             if (toPad.stickTrigger & bit) {
@@ -160,7 +161,7 @@ u16 TOMenuGetControlPad(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadHold;
     }
-    if (toPad.hold & 0xF000) {
+    if (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT)) {
         return toPad.hold;
     }
     return toPad.stickHold;
@@ -171,7 +172,7 @@ u16 TOMenuGetControlPadTrg(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadTrigger;
     }
-    if (toPad.hold & 0xF000) {
+    if (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT)) {
         return toPad.trigger;
     }
     return toPad.stickTrigger;
@@ -182,7 +183,7 @@ u16 TOMenuGetControlPadRep(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadRepeat;
     }
-    if (toPad.hold & 0xF000) {
+    if (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT)) {
         return toPad.repeat;
     }
     return toPad.stickRepeat;
@@ -235,11 +236,11 @@ void TODrawMenuEnvOnly(void)
 
 void TOGetMainMenuDataP(void)
 {
-    if (toPad.trigger & 0x40) {
+    if (toPad.trigger & OP_PAD_CROSS) {
         g_TOMenuOpenParam = 0;
         SndPlayClick(4);
     }
-    if (toPad.trigger & 1) {
+    if (toPad.trigger & OP_PAD_L2) {
         SndPlayClick(1);
         D_00692C3C = 1;
         TOInitMessageWindow(7);

@@ -8,9 +8,6 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-void TkMenuDrawMenuAbility(int id, int x, int y, int a);
-void TkMn2DrawMenuWeapon(int id, int x, int y, int a);
-void TkMn2DrawScissorWipeY(int a, int b, int c, int d);
 extern s32 g_TkMenuEquipKeptHP[];
 extern s32 g_TkMenuEquipKeptMP[];
 extern s32 g_TkMenuEquipFadeStep;
@@ -189,9 +186,6 @@ void MenuEquip_PickItem(void)
     }
 }
 
-int AtelGetTotalActorNumber2(void);
-int MsGetSaveChrWeaponModel(int);
-int MsGetSaveChrArmorModel(int);
 
 int TkMn2ArmsRefreshArms(int *stp)
 {
@@ -325,18 +319,6 @@ extern char g_TkMenuEquipNowHpFmt[];
 extern char g_TkMenuEquipMaskFmt[];
 extern char g_TkMenuEquipNoWindowMsg[];
 extern char g_TkMenuEquipModelQueueName[];
-int AtelCheckCallbackQue(int);
-u8 *TkMenuMainHelp(int);
-void TkMenuSetHelpMessage(u8 *);
-int TkMenuGetPlayerListMax(void);
-int TkMenuGetPlayerSwitchEnabled(void);
-void TkMenuSetPrevPlayer(void);
-void TkMenuSetNextPlayer(void);
-void TkMenuSetHP(int, int);
-void TkMenuSetMP(int, int);
-Task *TOMenuGetYesNoWindow(void);
-void TkMsSetSaveParamAll(void);
-void TkMenuMainSleepMenu(int);
 
 void TkMenuCtrlEquip(Task *t)
 {

@@ -835,7 +835,7 @@ void MsBattleProcess_ChrDamage(void)
         if (MsCheckRestMotion(i, c) != 0) {
             MsSetMotion(i, 0, 0, 0, 1, 0, 0);
         }
-        EE_PROTO(int (*)(int), Sg_Blur)(0);
+        EE_PROTO(int (*)(int), Sg_Blur)(0); /* an int result is reserved here; overlays declare it void */
         {
             int f1753 = btl.commandEndPending;
             if (f1753 != 0 && (MsGetEndBattleStatus(0) == 0 || btl.commandQueue.inputCount != 0 || ret_sum != 0 || btl.forceActionEndCamera != 0)) {

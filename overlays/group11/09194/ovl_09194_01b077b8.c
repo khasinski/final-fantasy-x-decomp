@@ -1,4 +1,4 @@
-#include "common.h"
+#include "p6_node.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
@@ -7,23 +7,16 @@ extern int g_ego_packet_ptr;
 extern int g_packet_buf_start;
 extern u8 g_ego_visit_mark;
 extern int g_effect_id;
-extern u8 g_precam_scene_root[];
-extern u8 g_precam_effect_root[];
+extern EgoNode g_precam_scene_root;
+extern EgoNode g_precam_effect_root;
 
 extern int op_oef2_tex_clut_cue_check(int);
 extern void EgoTaskTag_run_tasks(void *);
 extern void EgoCtrl_visit(void *);
 
-typedef struct {
-    void *node;
-    u8 flags;
-    u8 tag;
-    u8 pad06[10];
-} Msg77B8;
-
 int ego_effect_wait_ready_and_step(void)
 {
-    Msg77B8 m0;
+    EgoIter m0;
     void *m1[4];
 
     for (;;) {
@@ -57,11 +50,11 @@ int ego_effect_wait_ready_and_step(void)
     g_ego_visit_mark++;
     m1[0] = g_precam_task_tag;
     EgoTaskTag_run_tasks(m1);
-    m0.node = g_precam_scene_root;
-    m0.tag = g_ego_visit_mark;
+    m0.cur = &g_precam_scene_root;
+    m0.mark = g_ego_visit_mark;
     EgoCtrl_visit(&m0);
-    m0.node = g_precam_effect_root;
-    m0.tag = g_ego_visit_mark;
+    m0.cur = &g_precam_effect_root;
+    m0.mark = g_ego_visit_mark;
     EgoCtrl_visit(&m0);
     return 0;
 }

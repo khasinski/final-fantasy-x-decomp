@@ -3,6 +3,6 @@
 
 /* Shared legacy text-resource and drawing entry points. */
 void *MsGetMenuChrInfo(int id, int kind);
-int TOMkpBaseMesFontPlain(void *a, int b, int c); /* no return value */
+int TOMkpBaseMesFontPlain(void *text, int x, int y); /* no return value */
 
 #endif

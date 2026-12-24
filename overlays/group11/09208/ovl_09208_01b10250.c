@@ -32,7 +32,7 @@ void EgoTgts_start_fall(EgoTgtsStartFallArg *a0)
         it->position.v.y -= (f - 0.99f) * 300.0f + 100.0f;
         it->rotation.v.z += 0x8000;
         {
-            EgoStdMat **parent = &it->drawable.transform.u120.p.parent;
+            EgoStdMat **parent = &it->drawable.transform.parent;
             *parent = &g_root_mat;
         }
         it->w288 = (1 - (r & 2)) * (r & 0xFFF);

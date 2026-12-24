@@ -1,5 +1,6 @@
 #include "ego_camera.h"
 #include "thors_hammer.h"
+#include "hide_bystander.h"
 #include "ovl_resident.h"
 
 extern EgoCam g_ego_cam;
@@ -17,27 +18,6 @@ static __inline__ void ego_tgts_init(TargetGroup *group, EgoNode *parent, int so
     m.flags = flags;
     m.heightOffset = height;
     EgoTgts_init_height_offset(&m);
-}
-
-/* Hides a character that is not a target; three models stay visible. */
-static __inline__ void hide_bystander(TargetGroup *group, u8 *id)
-{
-    int i;
-
-    for (i = 0; i < group->count; i++) {
-        if (*id == group->targets[i].character.id) {
-            return;
-        }
-    }
-    switch (MsGetChrModelID(*id)) {
-    case 0x106A:
-    case 0x10F8:
-    case 0x10FA:
-        break;
-    default:
-        MsSetChrVisible(*id, 0);
-        break;
-    }
 }
 
 void thors_hammer_short_camera_task(EgoTaskCall *call)

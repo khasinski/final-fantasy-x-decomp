@@ -35,6 +35,7 @@ extern void EgoListItm_unlink(void *) __asm__(SYM_closeOwner);
 #include "vu0_overlay.h"
 #include "ego_objects.h"
 #include "ego_trail.h"
+#include "ffx/oef2.h"
 
 enum { ANIMA_RINGS = 4, ANIMA_BURSTS = 8 };
 
@@ -232,9 +233,9 @@ again:
     switch (w->state) {
     case 0:
         if (MsGetAnimaChainOff()) {
-            TkSetVibrateStream(7, 1, op_oef2_a_get(g_model_se_oef2, 5, 0));
+            TkSetVibrateStream(7, 1, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
         } else {
-            TkSetVibrateStream(7, 0, op_oef2_a_get(g_model_se_oef2, 5, 0));
+            TkSetVibrateStream(7, 0, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
         }
         w->state = 100;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -363,7 +364,7 @@ again:
                              &w->ringRot[w->count],
                              &w->ringScale[w->count]);
             ego_omd_init(&w->ringMeshes[w->count], &g_effect_root, &w->ringMats[w->count],
-                         op_oef2_a_get(g_model_se_oef2, 4, 0));
+                         op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_MODELS, 0));
             w->ringMeshes[w->count].alpha = 64;
             w->phaseTime = 0.0f;
             w->count++;
@@ -388,7 +389,7 @@ again:
             }
             g_prop_pos_offset.v.y -= 200.0f;
             g_prop_pos.b = &g_root_pos;
-            g_prop_mat.u120.p.parent = &g_scene_origin_pos_mat;
+            g_prop_mat.parent = &g_scene_origin_pos_mat;
             Ch_SetSysMotion(g_prop_chr, 1, 179);
             Ch_MotionSetHokan(g_prop_chr, 0);
             for (i = 0; i < 4; i++) {
@@ -427,7 +428,7 @@ again:
             while (op_oef2_sound_cue_check(2)) {
             }
             start_sound(&g_scene_ses[7], &w->smokeMat, 7);
-            op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, 6, 8), 0, 2);
+            op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_SOUNDS, 8), 0, 2);
             start_sound(&g_scene_ses[1], &w->smokeMat, 2);
             g_camera_state = 100;
             w->state++;
@@ -580,7 +581,7 @@ again:
             while (op_oef2_sound_cue_check(2)) {
             }
             start_sound(&g_scene_ses[8], &w->smokeMat, 8);
-            op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, 6, 9), 1, 2);
+            op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_SOUNDS, 9), 1, 2);
             w->frame = 0;
             w->state++;
         }
@@ -640,7 +641,7 @@ again:
             {
                 Scene *shifted = (Scene *)((u8 *)w + k * sizeof(EgoStdMat)); /* its burstMats[0] is w->burstMats[k] */
 
-                shifted->burstMats[0].u120.p.parent = &g_prop_pair_origin_mats[0];
+                shifted->burstMats[0].parent = &g_prop_pair_origin_mats[0];
                 free_particles(&w->burstParts[k]);
                 ego_part_init(&w->burstParts[k], &g_effect_root, shifted->burstMats, g_particle_cfg,
                               &g_particle_heap_mgr, 0);
@@ -692,7 +693,7 @@ again:
                          &g_ego_unit_scale);
         w->propVelocity.v.y = 0.0f;
         {
-            g_prop_mat.u120.p.parent = &g_caster_bone_mat;
+            g_prop_mat.parent = &g_caster_bone_mat;
             g_prop_rot.v.y = 0;
             g_prop_pos.b = &g_root_pos;
             g_prop_pos_offset.v.x = g_caster_scale.v.x + g_caster_scale.v.x;
@@ -706,7 +707,7 @@ again:
         while (op_oef2_sound_cue_check(2)) {
         }
         start_sound(&g_scene_ses[9], &w->smokeMat, 9);
-        op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, 6, 0), 0, 2);
+        op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_SOUNDS, 0), 0, 2);
         op_oef2_tex_clut_cue_multi(g_effect_oef2, 12, 12, 2);
         w->phaseTime = 0.0f;
         w->state++;

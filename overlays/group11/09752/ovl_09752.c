@@ -148,8 +148,8 @@ void penance_death_cue_resources(void *res)
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    *cue0 = op_oef2_a_get(res, 6, 0);
-    *cue1 = op_oef2_a_get(res, 6, 1);
+    *cue0 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 0);
+    *cue1 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 1);
 }
 
 int MsSetChrVisible(int id, int visible);
@@ -469,7 +469,7 @@ int penance_death_draw(void)
     if (g_effect_frame < 0x191) {
         penance_death_draw_morphed_mdc(g_caster_actor.model, &draw.request, g_caster_actor.vertices);
     }
-    envTexture = op_oef2_a_get(&g_effect_oef2_data, 2, 0);
+    envTexture = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 0);
     pppGetRotMatrixX(envMatrix, g_effect_frame << 10);
     draw.request.color.packed = 0x80000080;
     if (g_effect_frame >= 0xF) {

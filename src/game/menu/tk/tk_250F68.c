@@ -36,7 +36,7 @@ void TkMenuCtrlHdd(Task *task)
         task->control.step = 1;
         break;
     case 1:
-        if (*(volatile s32 *)&g_TkMenuHddCopyTaskActive != 0) { /* DEBT(FAKE): set by another menu task, not by an interrupt; the plain read gives other code */
+        if (g_TkMenuHddCopyTaskActive != 0) {
             TkMenuMainSleepMenu(0x14);
             TkMenuMainActiveMenu(1, 0);
         }

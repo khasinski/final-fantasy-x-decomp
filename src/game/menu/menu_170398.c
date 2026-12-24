@@ -125,22 +125,22 @@ s64 Thunk_hdd_head_sectors(s32 i) {
     return hdd_head_sectors(i);
 }
 
-void KernelSetEventByte(int i, int v) {
-    ((u8 *)MsGetSaveEventFlag())[i] = v;
+void KernelSetEventByte(int index, int value) {
+    ((u8 *)MsGetSaveEventFlag())[index] = value;
 }
 
-void KernelSetEventBit(int i, int v) {
-    u8 *p = (u8 *)MsGetSaveEventFlag() + i / 8;
-    int mask = 1 << (i & 7);
+void KernelSetEventBit(int bit, int on) {
+    u8 *byte = (u8 *)MsGetSaveEventFlag() + bit / 8;
+    int mask = 1 << (bit & 7);
 
-    *p &= ~mask;
-    if (v != 0) {
-        *p |= mask;
+    *byte &= ~mask;
+    if (on != 0) {
+        *byte |= mask;
     }
 }
 
-void Thunk_SetTableEntry(int i, int v) {
-    hdd_rmode_set(i, v);
+void Thunk_SetTableEntry(int index, int value) {
+    hdd_rmode_set(index, value);
 }
 
 void Thunk_MsPayGIL(int cost) {

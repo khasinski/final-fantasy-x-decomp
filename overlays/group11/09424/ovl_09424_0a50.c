@@ -86,7 +86,7 @@ s32 desperado_scene_init(void)
     effect_sound_follower_start(g_sound_follower, g_effect_oef2_data, g_sound_cmds, 0);
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_motion_seq_init(-1, &g_monster_motion_seq, g_monster_motion_cmds);
-    g_monster_motion_seq.handle.chr = desperado_get_actor_handle();
+    g_monster_motion_seq.handle = (sptr)desperado_get_actor_handle();
     g_monster_motion_seq.kind = 2;
 
     g_screen_blur.onFinish = 0;

@@ -1,4 +1,5 @@
 #include "p1_overlay.h"
+#include "orbit_particles.h"
 
 s16 *opus_cmd_arcs_and_shatter(P1Th *th, s16 *pc)
 {
@@ -10,7 +11,7 @@ s16 *opus_cmd_arcs_and_shatter(P1Th *th, s16 *pc)
     int n;
     P1Ring *ring;
     P1Th *self;
-    struct P1SlotList *list;
+    OpusOrbitPool *list;
 
     switch (th->op & 0xF000) {
     case 0x0000:
@@ -62,7 +63,7 @@ s16 *opus_cmd_arcs_and_shatter(P1Th *th, s16 *pc)
     case 0x6000:
         n = pc[1];
         pc += 2;
-        list = op_malloc(th->heap, n * 48 + 16);
+        list = op_malloc(th->heap, n * sizeof(OpusOrbitParticle) + sizeof(OpusOrbitPool));
         sub->work = list;
         opus_orbit_particles_init(list, n);
         break;

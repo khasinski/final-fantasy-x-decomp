@@ -6,6 +6,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "scene_scripts.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
@@ -14,18 +15,14 @@ static inline void copy_vec(void *dst, void *src)
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
 extern EffectScriptWord g_camera_script_code[];
-extern u8 *g_shape_packet_ptr;
 extern int g_effect_id;
 extern P8PppMgr g_particle_mgr;
 extern s32 g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
-extern EffectScript g_scene_script;
-extern EffectScript g_camera_script;
 extern P8Motion g_target_motion_seq;
 extern s32 g_target_motion_seq_done;
 extern P8Motion g_caster_motion_seq;
 extern s32 g_caster_motion_seq_done;
-extern u8 *g_shape_packet_buf;
 extern Oef2Hdr g_effect_oef2_data;
 extern u8 g_work_mem[];
 
@@ -44,12 +41,10 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int particle_mgr_update(P8PppMgr *, void *);
 extern void vec3_add_rotated_offset(EffectVec *, EffectVec *, EffectVec *);
-extern void shape_draw_work_reset(void);
 extern void effect_camera_init(int);
 extern void effect_camera_update_all(void);
 extern EffectCamera *effect_camera_get_slot(int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern int effect_script_run(EffectScript *);
 extern void animated_particle_pool_init(void *, int);
 
 void rock_swirl_script_task(P8Task *task);
@@ -67,7 +62,7 @@ int rock_swirl_scene_init(void)
     g_particle_heap_buf = 0;
     g_shape_packet_buf = heap + 0x160000;
     g_scene_work = (RockSwirlScene *)(heap + 0x1C0000);
-    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, 8, 0);
+    mgr->cfg = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_PARTICLES, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, heap + 0x60000, 0x20000);
     rock_swirl_setup_anchors();
     rock_swirl_camera_init();
@@ -89,10 +84,7 @@ void rock_swirl_script_task(P8Task *task)
     RockSwirlScene *work = g_scene_work;
     int finished;
 
-    shape_draw_work_reset();
-    g_shape_packet_ptr = g_shape_packet_buf;
-    finished = effect_script_run(&g_scene_script);
-    effect_script_run(&g_camera_script);
+    finished = run_scene_scripts();
     if (finished == 0) {
         copy_vec(&work->casterMatrix[3], &work->casterPosition);
         effect_motion_seq_update(&g_target_motion_seq);

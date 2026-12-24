@@ -5,5 +5,5 @@
 
 extern int g_combo_slash_frames[];
 
-#define SHARED_WORK BlitzAceUwWork
+#define SHARED_WORK BlitzAceWork
 #include "shared/func_01B02380_09437.inc.c"

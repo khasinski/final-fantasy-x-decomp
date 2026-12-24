@@ -1,4 +1,5 @@
 #include "energy_ray_beam.h"
+#include "ffx/oef2.h"
 
 /* 0x29E0: one matrix in the short version, two in the long one */
 #if SCENE_54A0_SUB29E0_SIZE == 0x150
@@ -104,7 +105,7 @@ void SCENE_54A0_FUNC(SceneBeam *beam, EgoStdMat *target)
         projected = 0;
     }
     ego_lzr_init(&beam->laser, &g_effect_root, &g_root_mat, &beam->emitter, target, op_oef2_a_get(g_effect_oef2, 9, 0),
-                 op_oef2_a_get(g_effect_oef2, 4, 0), projected);
+                 op_oef2_a_get(g_effect_oef2, OEF2_TABLE_MODELS, 0), projected);
 
     beam->spin[0] = ((MsRnd() % 20) << 14) / 90;
     beam->spin[1] = ((MsRnd() % 20) << 14) / 90;

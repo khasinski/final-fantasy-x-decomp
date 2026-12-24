@@ -31,7 +31,7 @@ typedef struct {
     int partner;            /* 0x1F18 */
     int partnerModel;       /* 0x1F1C: -1 = no partner */
     int partnerVoice;       /* 0x1F20 */
-    int ballFrames;         /* 0x1F24: frames left on the path */
+    int pathFrames;         /* 0x1F24: frames left on the path */
     int sparkDelay;         /* 0x1F28 */
     int flipFrames;         /* 0x1F2C */
     int finished;           /* 0x1F30 */

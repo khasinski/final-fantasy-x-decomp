@@ -2,6 +2,7 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
+#include "ffx/oef2.h"
 extern u8 g_work_mem[];
 extern struct Oef2Hdr g_effect_oef2_data;
 extern T6_PrOps g_particle_prop_ops[];
@@ -22,7 +23,7 @@ extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
-    *dst = op_oef2_a_get(res, 6, idx);
+    *dst = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx);
 }
 
 static __inline__ void init_resources(u8 **work, int id, u8 **end, u8 *arena, int *id_slot)

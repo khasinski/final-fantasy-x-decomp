@@ -1,17 +1,24 @@
 /* tu_218 0x1f1eb8-0x1f3280: low; ~To (config/tu_map.tsv) */
+/* More 2D drawing that appends GS packets to the packet buffer of the interface. One group draws a small-font glyph
+ * with its shadow and, if needed, a mark above it; the small text functions call it for every letter. Another draws
+ * gradient quads and lines for the bars of the battle info window and the rows of the battle status window. Most of
+ * the rest set GS registers or are short wrappers that add icons, damage numbers and window frames. */
 #include "common.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_psm.h"
 #include "ffx/menu_caption.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_queue.h"
+#include "ffx/menu_to_ext.h"
 
 int TOMkpPlainDrawRegs(void)
 {
     GIF_AD_TAG(5);
-    GIF_AD(0, 0x3F);
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0xF, 0x47);
-    GIF_AD(0x60, 0x14);
-    GIF_AD(5, 8);
+    GIF_AD(0, GS_REG_TEXFLUSH);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
+    GIF_AD(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), GS_REG_TEX1_1);
+    GIF_AD(SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0), GS_REG_CLAMP_1);
     TOCtrlPkt();
     NO_RESULT;
 }
@@ -31,9 +38,9 @@ void TOAdpGlyphEdge(TextItem *it, TOGlyphInfo *ci)
     GIF_CUR()->ul64[0] = 0x90AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEEEUL;
     GIF_NEXT();
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0x3000F, 0x47);
-    GIF_AD(0x2005D705A1313D80UL, 6);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    GIF_AD(SCE_GS_SET_TEX0(0x3D80, 4, SCE_GS_PSMT8, 8, 6, 1, 0, 0x2EB8, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
     GIF_AD(((u64)ci->psm << 20) | ((u64)0x2EB8 << 37) | ((u64)((it->clut & 0xF) * 2 + ci->clut) << 56), 0x16);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     TOGsXY2(ci->u0, ci->v0);
@@ -48,10 +55,10 @@ void TOAdpGlyphFill(TextItem *it, TOGlyphInfo *ci)
     GIF_CUR()->ul64[0] = 0x90AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEEEUL;
     GIF_NEXT();
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0x3000F, 0x47);
-    GIF_AD(0x4005D785A1313D80UL, 6);
-    GIF_AD(((u64)((it->clut >> 4) * 2 + ci->clut) << 56) | 0x5D785A1413D80UL, 6);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    GIF_AD(SCE_GS_SET_TEX0(0x3D80, 4, SCE_GS_PSMT8, 8, 6, 1, 0, 0x2EBC, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
+    GIF_AD(((u64)((it->clut >> 4) * 2 + ci->clut) << 56) | 0x5D785A1413D80UL, GS_REG_TEX0_1);
     TOGsWords4(0x80, 0x80, 0x80, 0x80);
     TOGsXY2(ci->u0, ci->v0);
     TOGsXYZ2Offset(it->box.x0 + 2, it->box.y0 + 1);
@@ -62,7 +69,7 @@ void TOAdpGlyphFill(TextItem *it, TOGlyphInfo *ci)
 
 void TOAdpGlyphDraw(TextItem *it, TOGlyphInfo *ci)
 {
-    TextItem tmp = *it;
+    TextItem markItem = *it;
 
     if (ci->marks & 1) {
         ci->u0 = 0xC;
@@ -71,10 +78,10 @@ void TOAdpGlyphDraw(TextItem *it, TOGlyphInfo *ci)
         ci->v1 = 0x10;
         ci->width = 0xC;
         ci->clut = 0;
-        tmp.box.y0 -= 7;
-        tmp.box.x0 += 5;
-        TOAdpGlyphFill(&tmp, ci);
-        TOAdpGlyphEdge(&tmp, ci);
+        markItem.box.y0 -= 7;
+        markItem.box.x0 += 5;
+        TOAdpGlyphFill(&markItem, ci);
+        TOAdpGlyphEdge(&markItem, ci);
     } else {
         ci->u0 = 0xC;
         ci->v0 = 8;
@@ -82,10 +89,10 @@ void TOAdpGlyphDraw(TextItem *it, TOGlyphInfo *ci)
         ci->v1 = 0x10;
         ci->width = 0xC;
         ci->clut = 1;
-        tmp.box.y0 -= 7;
-        tmp.box.x0 += 5;
-        TOAdpGlyphFill(&tmp, ci);
-        TOAdpGlyphEdge(&tmp, ci);
+        markItem.box.y0 -= 7;
+        markItem.box.x0 += 5;
+        TOAdpGlyphFill(&markItem, ci);
+        TOAdpGlyphEdge(&markItem, ci);
     }
     it->box.x0 += 5;
 }
@@ -93,20 +100,20 @@ void TOAdpGlyphDraw(TextItem *it, TOGlyphInfo *ci)
 void TOMkpSetEnvWindowSheet(void)
 {
     GIF_AD_TAG(6);
-    GIF_AD(0, 0x3F);
-    GIF_AD(0xF, 0x47);
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0x2005D40621313E00UL, 6);
-    GIF_AD(0x60, 0x14);
-    GIF_AD(0, 8);
+    GIF_AD(0, GS_REG_TEXFLUSH);
+    GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEX0(0x3E00, 4, SCE_GS_PSMT8, 8, 8, 1, 0, 0x2EA0, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
+    GIF_AD(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), GS_REG_TEX1_1);
+    GIF_AD(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), GS_REG_CLAMP_1);
     TOCtrlPkt();
 }
 
-void TOMkpHandCursorResetScissor(int a, int b, int c)
+void TOMkpHandCursorResetScissor(int x, int y, int hidden)
 {
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-    if (c == 0) {
-        TOMkpShapeXY(0x2D, a, b);
+    if (hidden == 0) {
+        TOMkpShapeXY(0x2D, x, y);
     }
     TOCtrlPkt();
 }
@@ -159,9 +166,9 @@ void TODrawPolyG4A(R4Quad *q)
     int i;
 
     GIF_AD(0x1000000000000003UL, 0xE);
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0x3000FUL, 0x47);
-    GIF_AD(0, 8);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    GIF_AD(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), GS_REG_CLAMP_1);
     GIF_AD(0x2026400000008004UL, 0x41);
     for (i = 0; i < 4; i++) {
         TOGsWords4(q->r[i], q->g[i], q->b[i], q->a[i]);
@@ -176,14 +183,12 @@ void TODrawPolyG4A(R4Quad *q)
 
 void TOMakePktBarCaps(int x, int y, int w)
 {
-    GIF_CUR()->ul64[0] = 0x1000000000008005UL;
-    GIF_CUR()->ul64[1] = 0xE;
-    GIF_NEXT();
-    GIF_AD(0, 0x3F);
-    GIF_AD(GS_SET_SCISSOR(0, 0x1FF, 0, 0x19F), 0x40);
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0xF, 0x47);
-    GIF_AD(0x2005D48621313F00UL, 6);
+    GIF_AD_TAG(5);
+    GIF_AD(0, GS_REG_TEXFLUSH);
+    GIF_AD(GS_SET_SCISSOR(0, 0x1FF, 0, 0x19F), GS_REG_SCISSOR_1);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
+    GIF_AD(SCE_GS_SET_TEX0(0x3F00, 4, SCE_GS_PSMT8, 8, 8, 1, 0, 0x2EA4, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
     GIF_CUR()->ul64[0] = 0x30AF400000008006UL;
     GIF_CUR()->ul64[1] = 0x431;
     GIF_NEXT();
@@ -211,14 +216,12 @@ void TOMakePktBarCaps(int x, int y, int w)
 
 void TOMakePktBarCapsRGBA(int x, int y, int w, int r, int g, int b, int a)
 {
-    GIF_CUR()->ul64[0] = 0x1000000000008005UL;
-    GIF_CUR()->ul64[1] = 0xE;
-    GIF_NEXT();
-    GIF_AD(0, 0x3F);
-    GIF_AD(GS_SET_SCISSOR(0, 0x1FF, 0, 0x19F), 0x40);
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0xF, 0x47);
-    GIF_AD(0x2005D48621313F00UL, 6);
+    GIF_AD_TAG(5);
+    GIF_AD(0, GS_REG_TEXFLUSH);
+    GIF_AD(GS_SET_SCISSOR(0, 0x1FF, 0, 0x19F), GS_REG_SCISSOR_1);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
+    GIF_AD(SCE_GS_SET_TEX0(0x3F00, 4, SCE_GS_PSMT8, 8, 8, 1, 0, 0x2EA4, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
     GIF_CUR()->ul64[0] = 0x30AF400000008006UL;
     GIF_CUR()->ul64[1] = 0x431;
     GIF_NEXT();
@@ -247,22 +250,22 @@ void TOMakePktBarCapsRGBA(int x, int y, int w, int r, int g, int b, int a)
     TOCtrlPkt();
 }
 
-void ToMakeBtlEasyEdgeFontChrName(int x0, int y0, int x1, int y1, u32 c0, u32 c1)
+void ToMakeBtlEasyEdgeFontChrName(int x0, int y0, int x1, int y1, u32 color0, u32 color1)
 {
-    int r0 = c0 & 0xFF;
-    int g0 = (c0 >> 8) & 0xFF;
-    int b0 = (c0 >> 16) & 0xFF;
-    int a0 = c0 >> 24;
-    int r1 = c1 & 0xFF;
-    int g1 = (c1 >> 8) & 0xFF;
-    int b1 = (c1 >> 16) & 0xFF;
-    int a1 = c1 >> 24;
+    int r0 = color0 & 0xFF;
+    int g0 = (color0 >> 8) & 0xFF;
+    int b0 = (color0 >> 16) & 0xFF;
+    int a0 = color0 >> 24;
+    int r1 = color1 & 0xFF;
+    int g1 = (color1 >> 8) & 0xFF;
+    int b1 = (color1 >> 16) & 0xFF;
+    int a1 = color1 >> 24;
 
     GIF_CUR()->ul64[0] = 0x6024C00000008001UL;
     GIF_CUR()->ul64[1] = 0x4141EE;
     GIF_NEXT();
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0xF, 0x47);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
     TOGsWords4(r0, g0, b0, a0);
     TOGsXYZOffset(x0, y0, 1);
     TOGsWords4(r1, g1, b1, a1);
@@ -275,8 +278,8 @@ void TOMakePktZClear(int x0, int y0, int x1, int y1, int z)
     GIF_CUR()->ul64[0] = 0x6020C00000008001UL;
     GIF_CUR()->ul64[1] = 0x4141EE;
     GIF_NEXT();
-    GIF_AD(0x8000000044UL, 0x42);
-    GIF_AD(0x32001, 0x47);
+    GIF_AD(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), GS_REG_ALPHA_1);
+    GIF_AD(SCE_GS_SET_TEST(1, 0, 0, 2, 0, 0, 1, 1), GS_REG_TEST_1);
     TOGsWords4(0, 0, 0, 0);
     TOGsXYZOffset(x0, y0, z);
     TOGsWords4(0, 0, 0, 0);
@@ -290,63 +293,63 @@ void TOMkpSetEnvScreenScissor(void)
     TOCtrlPkt();
 }
 
-void TOMkpWindowFrameSheet3E00(int a, int b, int c, int d)
+void TOMkpWindowFrameSheet3E00(int x0, int y0, int x1, int y1)
 {
-    g_TOPktCursor = TOAdpWindowFrameSheet3E00(g_TOPktCursor, a, b, c, d);
+    g_TOPktCursor = TOAdpWindowFrameSheet3E00(g_TOPktCursor, x0, y0, x1, y1);
     TOCtrlPkt();
 }
 
-void TOMkpValueFontSRight(int a, int b, int c, int d)
+void TOMkpValueFontSRight(int value, int x, int y, int clut)
 {
-    g_TOPktCursor = TOAdpValueFontSRight(g_TOPktCursor, a, b, c, d);
+    g_TOPktCursor = TOAdpValueFontSRight(g_TOPktCursor, value, x, y, clut);
     TOCtrlPkt();
 }
 
-void TOMkpButtonIconCode(u8 *s, int b, int c)
+void TOMkpButtonIconCode(u8 *s, int x, int y)
 {
-    g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, s[1] - 0x34, b, c);
+    g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, s[1] - 0x34, x, y);
     TOCtrlPkt();
 }
 
-void TOMkpMenuIcon(int a, int b, int cArg)
+void TOMkpMenuIcon(int x, int y, int icon_arg)
 {
-    u8 c = cArg;
-    g_TOPktCursor = TOAddPktMenuIcon(g_TOPktCursor, a, b, c);
+    u8 icon = icon_arg;
+    g_TOPktCursor = TOAddPktMenuIcon(g_TOPktCursor, x, y, icon);
     TOCtrlPkt();
 }
 
-void TOMakePktBtlIcon(int a, int b, int c)
+void TOMakePktBtlIcon(int icon, int x, int y)
 {
-    g_TOPktCursor = TOAdpBtlIcon(g_TOPktCursor, a, b, c);
+    g_TOPktCursor = TOAdpBtlIcon(g_TOPktCursor, icon, x, y);
     TOCtrlPkt();
 }
 
-void TOMakePktBtlIconA(int a, int b, int c, u8 d)
+void TOMakePktBtlIconA(int icon, int x, int y, u8 alpha)
 {
-    g_TOPktCursor = TOAdpBtlIconRGBA(g_TOPktCursor, a, b, c, 0x80, 0x80, 0x80, d);
+    g_TOPktCursor = TOAdpBtlIconRGBA(g_TOPktCursor, icon, x, y, 0x80, 0x80, 0x80, alpha);
     TOCtrlPkt();
 }
 
-void TOMakePktBtlDamageNumRGBA(int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
+void TOMakePktBtlDamageNumRGBA(int digit, int x, int y, u8 r, u8 g, u8 b, u8 a)
 {
-    g_TOPktCursor = TOAdpBtlDamageNumRGBA(g_TOPktCursor, a, b, c, d, e, f, g);
+    g_TOPktCursor = TOAdpBtlDamageNumRGBA(g_TOPktCursor, digit, x, y, r, g, b, a);
     TOCtrlPkt();
 }
 
-void TOMkpButtonIcon(int a, int b, int c)
+void TOMkpButtonIcon(int id, int x, int y)
 {
-    g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, a, b, c);
+    g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, id, x, y);
     TOCtrlPkt();
 }
 
-void TOMkpBlackBarXYW(int a, int b, int c, u8 d)
+void TOMkpBlackBarXYW(int x, int y, int w, u8 alpha)
 {
-    g_TOPktCursor = TOAdpBlackBarXYW(g_TOPktCursor, a, b, c, 0x80, 0x80, 0x80, d);
+    g_TOPktCursor = TOAdpBlackBarXYW(g_TOPktCursor, x, y, w, 0x80, 0x80, 0x80, alpha);
     TOCtrlPkt();
 }
 
-void TOMkpWindowFrameSheet3F00(int a, int b, int c, int d)
+void TOMkpWindowFrameSheet3F00(int x0, int y0, int x1, int y1)
 {
-    g_TOPktCursor = TOAdpWindowFrameSheet3F00(g_TOPktCursor, a, b, c, d);
+    g_TOPktCursor = TOAdpWindowFrameSheet3F00(g_TOPktCursor, x0, y0, x1, y1);
     TOCtrlPkt();
 }

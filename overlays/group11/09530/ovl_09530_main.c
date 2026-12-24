@@ -4,6 +4,7 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
+#include "splash_part.h"
 extern void *g_pppPacketPtr;
 
 extern T6_PrOps g_particle_prop_ops[];
@@ -18,8 +19,6 @@ extern void *g_anim_particle_packet_buf;
 extern void *g_anim_particle_packet_ptr;
 extern int g_effect_id;
 extern void *g_effect_oef2;
-extern HeapCfg *g_particle_cfg;
-extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_bubble_part;
 extern Slot80 g_smallsplash_part;
 extern Slot80 g_splash_part;
@@ -56,37 +55,12 @@ int effect_unused_stub_return_1(void)
 }
 
 #define SHARED_FN oasis_splash_part0_start
-#define SHARED_S1 effect_debug_log
-#define SHARED_S2 g_msg_s1_bubble_init
-#define SHARED_S3 g_particle_heap_mgr
-#define SHARED_S4 g_bubble_part
-#define SHARED_S5 g_particle_cfg
 #include "shared/func_01B18BE0_09521.inc.c"
-#include "ovl_globals.h"
 #undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
-#undef SHARED_S5
 
-int oasis_splash_part0_update(void)
-{
-    Ch_ElemGetPos((struct Chr *)g_tidus_chr, 0x66, 0, (struct Vec4 *)g_bubble_pos);
-    g_bubble_pos[1] -= 0.2f;
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    MsCopyScreenMatrix(g_pppScreenMatrix);
-    MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_bubble_part.pose.position.x = g_bubble_pos[0];
-    g_bubble_part.pose.position.y = g_bubble_pos[1];
-    g_bubble_part.pose.position.z = g_bubble_pos[2];
-    pppSetMatrix(&g_bubble_part);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppRunPart(&g_bubble_part, PARTICLE_STEP_CALLBACKS);
-    return 1;
-}
+#define SPLASH_BUBBLE_UPDATE oasis_splash_part0_update
+#include "shared/splash_bubble_update.inc.c"
+#undef SPLASH_BUBBLE_UPDATE
 
 int oasis_splash_part0_end(void)
 {
@@ -100,17 +74,7 @@ int oasis_splash_part1_start(void)
 {
     effect_debug_log(g_msg_s2_smallsplash_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(&g_smallsplash_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 1), 1);
-    g_smallsplash_part.pose.position.x = 0.0f;
-    g_smallsplash_part.pose.position.y = 0.0f;
-    g_smallsplash_part.pose.position.z = 0.0f;
-    g_smallsplash_part.pose.position.w = 1.0f;
-    g_smallsplash_part.pose.angles[0] = 0;
-    g_smallsplash_part.pose.angles[1] = 0;
-    g_smallsplash_part.pose.angles[2] = 0;
-    g_smallsplash_part.pose.angles[3] = 1;
-    g_smallsplash_part.pose.scale[2] = g_smallsplash_part.pose.scale[1] = g_smallsplash_part.pose.scale[0] = 0.03125f;
-    g_smallsplash_part.pose.scale[3] = 1.0f;
+    start_splash_part(&g_smallsplash_part, 1, 0.03125f);
     Ch_OptposGet(g_tidus_chr, 6, g_smallsplash_base_pos);
     return 1;
 }
@@ -123,11 +87,7 @@ int oasis_splash_part1_update(void)
     g_smallsplash_part.pose.position.x = g_smallsplash_base_pos[0];
     g_smallsplash_part.pose.position.y = g_smallsplash_base_pos[1] - 0.5f + 0.2f;
     g_smallsplash_part.pose.position.z = g_smallsplash_base_pos[2] + 1.0f;
-    pppSetMatrix(&g_smallsplash_part);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppRunPart(&g_smallsplash_part, PARTICLE_STEP_CALLBACKS);
+    run_splash_part(&g_smallsplash_part);
     return 1;
 }
 
@@ -143,17 +103,7 @@ int oasis_splash_part2_start(void)
 {
     effect_debug_log(g_msg_s2_splash_init);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(&g_splash_part, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 2), 1);
-    g_splash_part.pose.position.x = 0.0f;
-    g_splash_part.pose.position.y = 0.0f;
-    g_splash_part.pose.position.z = 0.0f;
-    g_splash_part.pose.position.w = 1.0f;
-    g_splash_part.pose.angles[0] = 0;
-    g_splash_part.pose.angles[1] = 0;
-    g_splash_part.pose.angles[2] = 0;
-    g_splash_part.pose.angles[3] = 1;
-    g_splash_part.pose.scale[2] = g_splash_part.pose.scale[1] = g_splash_part.pose.scale[0] = 0.0234375f;
-    g_splash_part.pose.scale[3] = 1.0f;
+    start_splash_part(&g_splash_part, 2, 0.0234375f);
     Ch_OptposGet(g_tidus_chr, 6, g_splash_base_pos);
     return 1;
 }
@@ -166,11 +116,7 @@ int oasis_splash_part2_update(void)
     g_splash_part.pose.position.x = g_splash_base_pos[0];
     g_splash_part.pose.position.y = g_splash_base_pos[1] - 0.2f - 0.1f;
     g_splash_part.pose.position.z = g_splash_base_pos[2] + 1.0f;
-    pppSetMatrix(&g_splash_part);
-    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
-    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
-    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppRunPart(&g_splash_part, PARTICLE_STEP_CALLBACKS);
+    run_splash_part(&g_splash_part);
     return 1;
 }
 

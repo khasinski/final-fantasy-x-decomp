@@ -220,7 +220,7 @@ s32 energy_ray_short_init(int id)
     g_beam_sweep_vec[1] = 0.0f;
 
     op_oef2_set2(g_effect_oef2);
-    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
 
     _pppInitData(g_particle_cfg, g_particle_prop_ops);
 
@@ -230,7 +230,7 @@ s32 energy_ray_short_init(int id)
 
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
 
-    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, 6, 4), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_effect_oef2, OEF2_TABLE_SOUNDS, 4), 0, 2);
 
     energy_ray_short_scene_start(g_scene_work_data);
 

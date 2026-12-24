@@ -161,8 +161,8 @@
         "text_end": "0x01B0096C",
         "syms": {
           "g_target_count": "0x01B01AC4",
-          "rcef_0970": "0x01B00970",
-          "rcef_0ea8": "0x01B00EA8",
+          "aqua_breath_sustain_seq": "0x01B00970",
+          "aqua_breath_sweep_seq": "0x01B00EA8",
           "aqua_breath_target_hit_wait_seq": "0x01B017E0"
         }
       },
@@ -172,8 +172,8 @@
         "text_end": "0x01B0097C",
         "syms": {
           "g_target_count": "0x01B01B28",
-          "rcef_0970": "0x01B00980",
-          "rcef_0ea8": "0x01B00EE0",
+          "aqua_breath_sustain_seq": "0x01B00980",
+          "aqua_breath_sweep_seq": "0x01B00EE0",
           "aqua_breath_target_hit_wait_seq": "0x01B01840"
         }
       }

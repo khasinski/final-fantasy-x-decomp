@@ -107,7 +107,7 @@ void eiAbmStart(void);
 void eiAbmCalc(void);
 
 /* also declared in s0.h / r0.h / q5.h (headers these chunks do not include) */
-void *TOAdpWindowFrameSheet3E00(void *list, int a, int b, int c, int d);
+void *TOAdpWindowFrameSheet3E00(void *list, int x0, int y0, int x1, int y1);
 
 extern s16 g_TkMn2IShopChoPlateWidth;
 extern ExcelTable *g_MenuWShopAbilityPriceTable;
@@ -173,7 +173,7 @@ typedef struct U4WrapPos {
 
 void MenuNameEntry_DrawTargetFace(Task *window);
 extern u16 g_TkMenuItemGearCounts[7][2]; /* sizes of the two halves of 7 blocks */
-void MenuItem_SortGear(MenuListRow *tbl, int ofs, int size);
+void MenuItem_SortGear(MenuListRow *tbl, int ofs, int count);
 
 /* script work area that follows a vector source (pppCopyVecFromRef) */
 typedef struct U4VecSrc {
@@ -190,7 +190,7 @@ extern MenuConfigItem *g_TkMenuConfigRowListJpNoHdd[];
 void MenuConfig_LoadLayout(void);
 
 extern struct Pt16s g_TkMenuKaizouRowsPos; /* list origin x, y (Pt16s, q6.h) */
-void MenuKaizou_DrawRow(struct Task *t, int x, int y, int i, int b);
+void MenuKaizou_DrawRow(struct Task *window, int x, int y, int index, int mode);
 void MenuKaizouItem_DrawRow(Task *window, int x, int y, int index, int mode);
 void MenuWShop_StockWindowCtrl(Task *t);
 
@@ -215,11 +215,11 @@ Task *TkMenuOpenNameEntryWindow(int mode, int chr);
 
 void Atel_NameToLang1(u8 *src, u8 *dst); /* as in q1.h */
 
-void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int style); /* as in r4.h */
+void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int clut); /* as in r4.h */
 
-void *TOAddPktMesFontLStyle(void *list, void *a, int b, int c, int d); /* as in r4.h */
+void *TOAddPktMesFontLStyle(void *list, void *text, int x, int y, int clut); /* as in r4.h */
 
-void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d); /* as in q5.h */
+void *TOAddPktBaseMesFont(void *list, void *text, int x, int y, int clut); /* as in q5.h */
 AbmLink *abmap_find_linked_node(AbmLink *p, int id, u16 *out);
 
 void op_fp_effect_init(void);
